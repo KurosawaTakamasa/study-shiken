@@ -1,0 +1,56 @@
+{
+  "id": "alg-0012",
+  "answer": "ウ",
+  "aim": "2分探索木の作られ方と，「自分 → 左 → 右」の順で出力する再帰（前順の走査）の出力順を確認します。",
+  "expl": [
+    {
+      "t": "h",
+      "text": "できあがる2分探索木"
+    },
+    {
+      "t": "svg",
+      "svg": "<svg viewBox=\"0 0 320 226\" width=\"320\" height=\"226\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><line x1=\"147.1\" y1=\"35.1\" x2=\"102.9\" y2=\"72.9\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"172.9\" y1=\"35.1\" x2=\"217.1\" y2=\"72.9\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"80.6\" y1=\"98.1\" x2=\"59.4\" y2=\"129.9\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"99.4\" y1=\"98.1\" x2=\"120.6\" y2=\"129.9\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"220.6\" y1=\"98.1\" x2=\"199.4\" y2=\"129.9\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"239.4\" y1=\"98.1\" x2=\"260.6\" y2=\"129.9\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"123.5\" y1=\"159.7\" x2=\"111.5\" y2=\"188.3\" stroke=\"#333\" stroke-width=\"1.5\"/><circle cx=\"160\" cy=\"24\" r=\"17\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"160\" y=\"24\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"15\" fill=\"#111\">50</text><circle cx=\"90\" cy=\"84\" r=\"17\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"90\" y=\"84\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"15\" fill=\"#111\">30</text><circle cx=\"230\" cy=\"84\" r=\"17\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"230\" y=\"84\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"15\" fill=\"#111\">70</text><circle cx=\"50\" cy=\"144\" r=\"17\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"50\" y=\"144\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"15\" fill=\"#111\">20</text><circle cx=\"130\" cy=\"144\" r=\"17\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"130\" y=\"144\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"15\" fill=\"#111\">40</text><circle cx=\"190\" cy=\"144\" r=\"17\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"190\" y=\"144\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"15\" fill=\"#111\">60</text><circle cx=\"270\" cy=\"144\" r=\"17\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"270\" y=\"144\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"15\" fill=\"#111\">80</text><circle cx=\"105\" cy=\"204\" r=\"17\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"105\" y=\"204\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"15\" fill=\"#111\">35</text></svg>"
+    },
+    {
+      "t": "p",
+      "text": "35 は 50 より小さいので左へ，30 以上なので右へ，40 より小さいので左へ進み，40 の左の子になります。"
+    },
+    {
+      "t": "h",
+      "text": "order(1) の出力"
+    },
+    {
+      "t": "p",
+      "text": "order は「自分の値を出力 → 左の部分木 → 右の部分木」の順に処理します（前順，行きがけ順）。50 を出力した後，左の部分木（30, 20, 40, 35）を同じ規則で出力し，最後に右の部分木（70, 60, 80）を出力するので，**50, 30, 20, 40, 35, 70, 60, 80** となります。"
+    },
+    {
+      "t": "h",
+      "text": "参考"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "出力の行を左右の部分木の呼出しの間に置くと中間順（20, 30, 35, …）になり，2分探索木では昇順に並びます。",
+        "出力の行を最後に置くと後順（帰りがけ順）になります。"
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "ア",
+      "中間順（左 → 自分 → 右）の出力です。2分探索木では昇順になります。"
+    ],
+    [
+      "イ",
+      "追加した順に並べただけです。order は木の構造に従って出力します。"
+    ],
+    [
+      "ウ",
+      "自分 → 左の部分木 → 右の部分木の順（前順）で出力しています。"
+    ],
+    [
+      "エ",
+      "後順（左 → 右 → 自分）の出力です。"
+    ]
+  ]
+}

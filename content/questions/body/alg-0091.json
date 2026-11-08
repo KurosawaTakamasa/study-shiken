@@ -1,0 +1,57 @@
+{
+  "id": "alg-0091",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 2,
+  "theme": "組合せの数を求める再帰関数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "関数 comb は，0 ≦ r ≦ n を満たす整数 n，r を受け取り，n 個から r 個を選ぶ組合せの数を返す。関数 comb を comb(5, 2) として呼び出すと，戻り値は {{a}} であり，関数 comb は最初の呼出しを含めて {{b}} 回呼び出される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: comb(整数型: n, 整数型: r)\n  if ((r が 0 と等しい) or (r が n と等しい))\n    return 1\n  endif\n  return comb(n − 1, r − 1) + comb(n − 1, r)"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "10",
+          "10"
+        ],
+        [
+          "10",
+          "19"
+        ],
+        [
+          "10",
+          "20"
+        ],
+        [
+          "20",
+          "19"
+        ]
+      ],
+      "center": [
+        0,
+        1
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

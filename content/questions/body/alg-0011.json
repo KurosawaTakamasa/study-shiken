@@ -1,0 +1,64 @@
+{
+  "id": "alg-0011",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 2,
+  "theme": "バブルソートの交換回数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 bubbleSort は，整数型の配列 data をバブルソートで昇順に整列し，要素を交換した回数を返す。"
+    },
+    {
+      "t": "p",
+      "text": "関数 bubbleSort を bubbleSort({4, 1, 3, 5, 2}) として呼び出すと，外側の繰返しの1回目（i が 5 のとき）が終わった直後の data は {{a}} であり，戻り値は {{b}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: bubbleSort(整数型の配列: data)\n  整数型: i, j, tmp\n  整数型: cnt ← 0\n  for (i を dataの要素数 から 2 まで 1 ずつ減らす)\n    for (j を 1 から i − 1 まで 1 ずつ増やす)\n      if (data[j] > data[j + 1])\n        tmp ← data[j]\n        data[j] ← data[j + 1]\n        data[j + 1] ← tmp\n        cnt ← cnt + 1\n      endif\n    endfor\n  endfor\n  return cnt"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "{1, 3, 4, 2, 5}",
+          "4"
+        ],
+        [
+          "{1, 3, 4, 2, 5}",
+          "5"
+        ],
+        [
+          "{1, 2, 3, 4, 5}",
+          "5"
+        ],
+        [
+          "{1, 3, 2, 4, 5}",
+          "5"
+        ],
+        [
+          "{1, 3, 4, 2, 5}",
+          "6"
+        ]
+      ],
+      "center": [
+        1
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

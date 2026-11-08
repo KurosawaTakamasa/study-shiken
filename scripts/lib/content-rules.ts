@@ -1,0 +1,228 @@
+/*
+  ================================================================
+  問題プールの形式チェックのルール
+  ================================================================
+  scripts/content-check.ts（npm run content:check）が使うチェックの中身です。
+  ファイルの読み込みはしない純粋な関数にしてあるので、
+  content-rules.test.ts で「わざと壊したデータ」を渡して、エラーを見つけられるかを確かめられます。
+
+  エラー と 警告 の違い：
+    エラー … データとして誤り。直さないと使えない（content:check が失敗する）
+    警告   … 今は許すが、公開までに直すもの（例：subCategory が未分類のまま）
+
+  調べること（docs/spec/06-question-pool.md 5章）：
+    - 本文・正解解説がスキーマ（型）どおりか、ファイル名と id が一致するか
+    - 本文と正解解説が1対1で対応しているか
+    - 解答群がちょうど1つあり、optionCount と選択肢の数が一致するか
+    - 正解が選択肢の範囲にあるか、choiceNotes が全選択肢分（ア から順に）あるか
+    - 本文の名前つき空欄（{{a}} など）と、解答群の見出しが一致するか
+    - 分野と細かい分野（subCategory）の組合せが正しいか
+*/
+
+import { countOptions, findAnswerGroups, findNamedBlanks } from "../../shared/question-blocks";
+import { questionBodySchema, questionKeySchema } from "../../shared/types/question-schema";
+import {
+  CATEGORIES,
+  CATEGORY_LABELS,
+  CHOICES,
+  DIFFICULTIES,
+  SUB_CATEGORIES_BY_CATEGORY,
+  UNCLASSIFIED,
+  type QuestionBody,
+  type QuestionKey,
+} from "../../shared/types/question";
+
+/** 読み込んだファイル1つ分（ファイル名と、まだ確かめていない中身） */
+export type LoadedFile = { name: string; data: unknown };
+
+/** チェックの結果 */
+export type CheckResult = {
+  errors: string[];
+  warnings: string[];
+  bodies: QuestionBody[]; // スキーマのチェックを通った本文（集計の表に使う）
+};
+
+/**
+ * 問題プール全体をチェックする。
+ *
+ * @param bodyFiles body/ フォルダのファイル（name は拡張子なしのファイル名）
+ * @param keyFiles key/ フォルダのファイル
+ * @returns 見つかったエラー・警告と、正しく読めた本文
+ */
+export function checkPool(bodyFiles: LoadedFile[], keyFiles: LoadedFile[]): CheckResult {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+
+  // 1. スキーマのチェック。通ったものだけを、問題IDをキーにした Map に入れる
+  //    （Map ＝「キー → 値」の組を入れておく入れ物。ID から本文・正解解説をすぐ探せる）
+  const bodies = new Map<string, QuestionBody>();
+  for (const f of bodyFiles) {
+    const r = questionBodySchema.safeParse(f.data);
+    if (!r.success) {
+      errors.push(`body/${f.name}.json：形式が違います\n${r.error.message}`);
+    } else if (r.data.id !== f.name) {
+      errors.push(`body/${f.name}.json：ファイル名と id（${r.data.id}）が違います`);
+    } else {
+      bodies.set(r.data.id, r.data);
+    }
+  }
+
+  const keys = new Map<string, QuestionKey>();
+  for (const f of keyFiles) {
+    const r = questionKeySchema.safeParse(f.data);
+    if (!r.success) {
+      errors.push(`key/${f.name}.json：形式が違います\n${r.error.message}`);
+    } else if (r.data.id !== f.name) {
+      errors.push(`key/${f.name}.json：ファイル名と id（${r.data.id}）が違います`);
+    } else {
+      keys.set(r.data.id, r.data);
+    }
+  }
+
+  // 2. 本文と正解解説の対応（片方しかない問題を見つける）
+  //    スキーマで失敗したファイルは上でエラーになっているので、ここでは名前だけで比べる
+  const bodyNames = new Set(bodyFiles.map((f) => f.name));
+  const keyNames = new Set(keyFiles.map((f) => f.name));
+  for (const name of bodyNames) {
+    if (!keyNames.has(name)) errors.push(`${name}：正解・解説（key/${name}.json）がありません`);
+  }
+  for (const name of keyNames) {
+    if (!bodyNames.has(name)) errors.push(`${name}：本文（body/${name}.json）がありません`);
+  }
+
+  // 3. 1問ずつの中身のチェック
+  for (const [id, body] of bodies) {
+    const key = keys.get(id);
+    const r = checkQuestion(body, key);
+    errors.push(...r.errors.map((m) => `${id}：${m}`));
+    warnings.push(...r.warnings.map((m) => `${id}：${m}`));
+  }
+
+  return { errors, warnings, bodies: [...bodies.values()] };
+}
+
+/**
+ * 1問分の中身をチェックする。
+ *
+ * @param body 問題本文（スキーマのチェックを通ったもの）
+ * @param key 正解・解説（なければ undefined。そのときは正解に関するチェックをしない）
+ * @returns エラーと警告のメッセージ（問題IDは付けない）
+ */
+export function checkQuestion(
+  body: QuestionBody,
+  key: QuestionKey | undefined,
+): { errors: string[]; warnings: string[] } {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+
+  // 問題IDの頭（alg / sec）と分野が合っているか
+  const expectedPrefix = body.category === "algorithm" ? "alg-" : "sec-";
+  if (!body.id.startsWith(expectedPrefix)) {
+    errors.push(`分野が ${body.category} なのに、問題IDが ${expectedPrefix} で始まっていません`);
+  }
+
+  // 分野と細かい分野の組合せ。未分類は警告にとどめる（M8 で付けるため）
+  if (body.subCategory === UNCLASSIFIED) {
+    warnings.push("subCategory が未分類（unclassified）です");
+  } else if (!SUB_CATEGORIES_BY_CATEGORY[body.category].includes(body.subCategory)) {
+    errors.push(`subCategory「${body.subCategory}」は分野 ${body.category} では使えません`);
+  }
+
+  // 解答群はちょうど1つ。選択肢の数が optionCount と一致するか
+  const groups = findAnswerGroups(body.blocks);
+  if (groups.length !== 1) {
+    errors.push(`解答群（list / grid / choices）が ${groups.length} 個あります（1個のはず）`);
+  } else {
+    const group = groups[0];
+    const options = countOptions(group);
+    if (options !== body.optionCount) {
+      errors.push(`optionCount は ${body.optionCount} ですが、解答群の選択肢は ${options} 個です`);
+    }
+
+    // 表の形の解答群：各行のセルの数が見出しの数と同じか
+    if (group.t === "choices") {
+      group.rows.forEach((row, i) => {
+        if (row.length !== group.head.length) {
+          errors.push(`解答群の ${CHOICES[i] ?? i + 1} の行のセルが ${row.length} 個です（見出しは ${group.head.length} 個）`);
+        }
+      });
+    }
+
+    // 名前つきの空欄（{{a}} など）があるなら、解答群は表の形で、見出しが空欄の名前と一致するはず
+    const blanks = findNamedBlanks(body.blocks);
+    if (blanks.length > 0) {
+      if (group.t !== "choices") {
+        errors.push(`空欄 ${blanks.join("・")} があるのに、解答群が表の形（choices）ではありません`);
+      } else if (!sameMembers(blanks, group.head)) {
+        errors.push(`本文の空欄（${blanks.join("・")}）と、解答群の見出し（${group.head.join("・")}）が一致しません`);
+      }
+    }
+  }
+
+  if (key) {
+    // 正解の記号が、選択肢の範囲（ア から optionCount 個）に入っているか
+    const answerIndex = CHOICES.indexOf(key.answer);
+    if (answerIndex >= body.optionCount) {
+      errors.push(`正解「${key.answer}」が、選択肢の範囲（${body.optionCount} 個）の外です`);
+    }
+
+    // 選択肢ごとの解説が、ア から順に、全選択肢分そろっているか
+    const expected = CHOICES.slice(0, body.optionCount);
+    const actual = key.choiceNotes.map(([choice]) => choice);
+    if (actual.join() !== expected.join()) {
+      errors.push(`choiceNotes の記号が「${actual.join("")}」です（「${expected.join("")}」のはず）`);
+    }
+
+    // トレース表：各行の列の数が見出しと同じか
+    key.traceTable?.rows.forEach((row, i) => {
+      if (row.length !== key.traceTable!.head.length) {
+        errors.push(`traceTable の ${i + 1} 行目の列の数が見出しと違います`);
+      }
+    });
+  }
+
+  return { errors, warnings };
+}
+
+/** 2つの配列が、並び順を無視して同じ要素を持つか（重複はないものとする） */
+function sameMembers(a: string[], b: string[]): boolean {
+  return a.length === b.length && a.every((x) => b.includes(x));
+}
+
+/**
+ * 分野 × 難易度、分野 × 細かい分野、状態 の問題数の表を、表示用の文字列で作る。
+ * 新しい問題の配分を決めたり、偏りを確かめたりするのに使う。
+ *
+ * @param bodies 問題本文の配列
+ * @returns 画面（ターミナル）に表示する行の配列
+ */
+export function buildSummary(bodies: QuestionBody[]): string[] {
+  const lines: string[] = [];
+  const count = (pred: (b: QuestionBody) => boolean) => bodies.filter(pred).length;
+
+  lines.push("■ 分野 × 難易度（1＝基礎、2＝標準、3＝応用）");
+  lines.push(["分野", ...DIFFICULTIES.map((d) => `難易度${d}`), "合計"].join("\t"));
+  for (const c of CATEGORIES) {
+    const row = DIFFICULTIES.map((d) => count((b) => b.category === c && b.difficulty === d));
+    lines.push([CATEGORY_LABELS[c], ...row, count((b) => b.category === c)].join("\t"));
+  }
+  lines.push(["合計", ...DIFFICULTIES.map((d) => count((b) => b.difficulty === d)), bodies.length].join("\t"));
+
+  lines.push("");
+  lines.push("■ 分野 × 細かい分野（subCategory）");
+  for (const c of CATEGORIES) {
+    const subs = [...SUB_CATEGORIES_BY_CATEGORY[c], UNCLASSIFIED];
+    const parts = subs
+      .map((s) => [s, count((b) => b.category === c && b.subCategory === s)] as const)
+      .filter(([, n]) => n > 0)
+      .map(([s, n]) => `${s} ${n}`);
+    lines.push(`${CATEGORY_LABELS[c]}：${parts.join("、") || "なし"}`);
+  }
+
+  lines.push("");
+  lines.push("■ 状態（status）");
+  const statuses = [...new Set(bodies.map((b) => b.status))].sort();
+  lines.push(statuses.map((s) => `${s} ${count((b) => b.status === s)}`).join("、") || "なし");
+
+  return lines;
+}

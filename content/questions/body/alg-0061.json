@@ -1,0 +1,37 @@
+{
+  "id": "alg-0061",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 1,
+  "theme": "値を範囲内に収める",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{}} に入れる正しい答えを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "関数 clamp は，整数 x，lo，hi（lo ≦ hi）を受け取り，x が lo 未満なら lo を，hi より大きければ hi を，それ以外なら x を返す。関数 max は二つの引数のうち大きい方を，関数 min は小さい方を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: clamp(整数型: x, 整数型: lo, 整数型: hi)\n  return {{}}"
+    },
+    {
+      "t": "list",
+      "items": [
+        "max(lo, min(x, hi))",
+        "min(lo, max(x, hi))",
+        "max(hi, min(x, lo))",
+        "min(max(x, lo), lo)"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# amplify（自動で作られる接続情報。環境ごとに違うので Git に入れない）
+amplify_outputs.json
+
+# playwright（テスト結果の出力）
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# 問題検証で作られる Python のキャッシュ
+content/verify/**/py/__pycache__

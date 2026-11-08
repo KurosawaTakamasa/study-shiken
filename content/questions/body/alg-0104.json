@@ -1,0 +1,57 @@
+{
+  "id": "alg-0104",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 2,
+  "theme": "得点の順位付け",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 ranking は，生徒の得点を格納した整数型の配列 score を受け取り，各生徒の順位を同じ要素番号に格納した配列を返す。順位は「自分より得点が高い生徒の人数 ＋ 1」とする。同じ得点の生徒は同じ順位になる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 ranking を ranking({70, 85, 70, 90, 60}) として呼び出すと，戻り値は {{b}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型の配列: ranking(整数型の配列: score)\n  整数型: n ← scoreの要素数\n  整数型の配列: rank ← {n個の 1}\n  整数型: i, j\n  for (i を 1 から n まで 1 ずつ増やす)\n    for (j を 1 から n まで 1 ずつ増やす)\n      if ({{a}})\n        rank[i] ← rank[i] + 1\n      endif\n    endfor\n  endfor\n  return rank"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "score[j] < score[i]",
+          "{2, 4, 2, 5, 1}"
+        ],
+        [
+          "score[j] > score[i]",
+          "{3, 2, 3, 1, 5}"
+        ],
+        [
+          "score[j] > score[i]",
+          "{3, 2, 4, 1, 5}"
+        ],
+        [
+          "score[j] ≧ score[i]",
+          "{4, 2, 4, 1, 5}"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

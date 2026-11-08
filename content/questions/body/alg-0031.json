@@ -1,0 +1,37 @@
+{
+  "id": "alg-0031",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 1,
+  "theme": "条件を満たす要素の合計",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{}} に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 sumEvenAtOdd は，正の整数を要素にもつ整数型の配列 data を受け取り，要素番号が奇数の要素のうち，値が偶数であるものの合計を返す。例えば，sumEvenAtOdd({4, 7, 6, 2, 3, 8}) として呼び出すと，要素番号 1，3，5 の値 4，6，3 のうち偶数の 4 と 6 を足して 10 を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: sumEvenAtOdd(整数型の配列: data)\n  整数型: s ← 0\n  整数型: i\n  for (i を 1 から dataの要素数 まで 1 ずつ増やす)\n    if ({{}})\n      s ← s + data[i]\n    endif\n  endfor\n  return s"
+    },
+    {
+      "t": "list",
+      "items": [
+        "(i mod 2 が 1 と等しい) and (data[i] mod 2 が 0 と等しい)",
+        "(i mod 2 が 0 と等しい) and (data[i] mod 2 が 1 と等しい)",
+        "(i mod 2 が 1 と等しい) or (data[i] mod 2 が 0 と等しい)",
+        "(i mod 2 が 1 と等しい) and (data[i] mod 2 が 1 と等しい)"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

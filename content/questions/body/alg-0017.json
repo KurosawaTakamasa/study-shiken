@@ -1,0 +1,57 @@
+{
+  "id": "alg-0017",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 1,
+  "theme": "素数の判定",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "関数 isPrime は，2以上の整数 n を受け取り，n が素数であれば true を，素数でなければ false を返す。n が素数でない場合，n は √n 以下の2以上の整数で割り切れることを利用して，調べる範囲を減らしている。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○論理型: isPrime(整数型: n)\n  整数型: i ← 2\n  while ({{a}})\n    if (n mod i が 0 と等しい)\n      return {{b}}\n    endif\n    i ← i + 1\n  endwhile\n  return not {{b}}"
+    },
+    {
+      "t": "note",
+      "text": "注記　not は論理否定を表す。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "i × i < n",
+          "false"
+        ],
+        [
+          "i × i ≦ n",
+          "true"
+        ],
+        [
+          "i × i ≦ n",
+          "false"
+        ],
+        [
+          "i ≦ n",
+          "false"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

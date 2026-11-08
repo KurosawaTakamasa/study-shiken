@@ -1,0 +1,61 @@
+{
+  "id": "alg-0092",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 2,
+  "theme": "最も近い点の探索（最近傍法）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "平面上の点の座標とラベルを，整数型の配列 px，py と文字型の配列 label に，同じ要素番号で格納している。関数 nearest は，点 (qx, qy) からの距離が最も小さい点のラベルを返す。距離が最も小さい点が複数ある場合は，要素番号が最も小さい点のラベルを返す。"
+    },
+    {
+      "t": "p",
+      "text": "ここでの距離は，x 座標の差の絶対値と y 座標の差の絶対値の和とする。関数 abs は，引数の絶対値を返す。"
+    },
+    {
+      "t": "p",
+      "text": "px ＝ {1, 4, 2, 6}，py ＝ {1, 2, 5, 6}，label ＝ {\"A\", \"B\", \"C\", \"D\"} のとき，nearest(3, 4) の戻り値は {{b}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型の配列: px, py\n大域: 文字型の配列: label\n\n○文字型: nearest(整数型: qx, 整数型: qy)\n  整数型: best ← 1\n  整数型: bestD ← abs(px[1] − qx) + abs(py[1] − qy)\n  整数型: i, d\n  for (i を 2 から pxの要素数 まで 1 ずつ増やす)\n    d ← {{a}}\n    if (d < bestD)\n      best ← i\n      bestD ← d\n    endif\n  endfor\n  return label[best]"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "(px[i] − qx) + (py[i] − qy)",
+          "\"A\""
+        ],
+        [
+          "abs(px[i] − qx + py[i] − qy)",
+          "\"B\""
+        ],
+        [
+          "abs(px[i] − qx) + abs(py[i] − qy)",
+          "\"B\""
+        ],
+        [
+          "abs(px[i] − qx) + abs(py[i] − qy)",
+          "\"C\""
+        ]
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

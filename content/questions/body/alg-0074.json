@@ -1,0 +1,45 @@
+{
+  "id": "alg-0074",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 2,
+  "theme": "画像の90度回転",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{}} に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 rotate は，n 行 n 列の整数型の二次元配列 m で表した画像を受け取り，時計回りに90度回転した画像を n 行 n 列の二次元配列で返す。"
+    },
+    {
+      "t": "code",
+      "text": "回転前     回転後\n1 2 3      7 4 1\n4 5 6      8 5 2\n7 8 9      9 6 3"
+    },
+    {
+      "t": "cap",
+      "text": "図　3行3列の画像の回転の例"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型の二次元配列: rotate(整数型の二次元配列: m)\n  整数型: n ← mの行数\n  整数型の二次元配列: r ← {n行n列の 0}\n  整数型: i, j\n  for (i を 1 から n まで 1 ずつ増やす)\n    for (j を 1 から n まで 1 ずつ増やす)\n      {{}} ← m[i, j]\n    endfor\n  endfor\n  return r"
+    },
+    {
+      "t": "list",
+      "items": [
+        "r[n − i + 1, n − j + 1]",
+        "r[j, n − i + 1]",
+        "r[n − j + 1, i]",
+        "r[j, i]"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

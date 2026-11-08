@@ -1,0 +1,61 @@
+{
+  "id": "alg-0026",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 1,
+  "theme": "回文の判定",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 isPalindrome は，1文字以上の文字を格納した文字型の配列 s を受け取り，s が先頭から読んでも末尾から読んでも同じ並び（回文）であれば true を，そうでなければ false を返す。"
+    },
+    {
+      "t": "p",
+      "text": "例えば，s が {\"l\", \"e\", \"v\", \"e\", \"l\"} や {\"a\", \"b\", \"b\", \"a\"} のときは true を，{\"a\", \"b\", \"c\", \"a\"} のときは false を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○論理型: isPalindrome(文字型の配列: s)\n  整数型: left ← 1\n  整数型: right ← sの要素数\n  while ({{a}})\n    if (s[left] が s[right] と等しくない)\n      return false\n    endif\n    left ← left + 1\n    right ← {{b}}\n  endwhile\n  return true"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "left ＜ right",
+          "right + 1"
+        ],
+        [
+          "left ≠ right",
+          "right − 1"
+        ],
+        [
+          "left ＜ right",
+          "right − 1"
+        ],
+        [
+          "right ＜ left",
+          "right − 1"
+        ]
+      ],
+      "center": [
+        0,
+        1
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

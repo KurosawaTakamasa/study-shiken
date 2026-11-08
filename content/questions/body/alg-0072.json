@@ -1,0 +1,60 @@
+{
+  "id": "alg-0072",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 2,
+  "theme": "動的計画法（硬貨の最小枚数）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "1円，4円，6円の3種類の硬貨が十分にある。関数 minCoins は，正の整数 amount を受け取り，ちょうど amount 円を支払うのに必要な硬貨の最小枚数を返す。配列 dp の要素番号 j の要素には，j 円を支払うのに必要な最小枚数を，j の小さい順に求めて格納する。"
+    },
+    {
+      "t": "p",
+      "text": "関数 minCoins を minCoins(8) として呼び出すと，戻り値は {{b}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: minCoins(整数型: amount)\n  整数型の配列: coins ← {1, 4, 6}\n  整数型の配列: dp ← {amount個の 0}\n  整数型: j, k, c\n  for (j を 1 から amount まで 1 ずつ増やす)\n    dp[j] ← 9999\n    for (k を 1 から coinsの要素数 まで 1 ずつ増やす)\n      c ← coins[k]\n      if (c が j と等しい)\n        dp[j] ← 1\n      elseif (c < j)\n        if (dp[j − c] + 1 < dp[j])\n          dp[j] ← {{a}}\n        endif\n      endif\n    endfor\n  endfor\n  return dp[amount]"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "dp[c] + 1",
+          "2"
+        ],
+        [
+          "dp[j − c]",
+          "1"
+        ],
+        [
+          "dp[j − c] + 1",
+          "2"
+        ],
+        [
+          "dp[j − c] + 1",
+          "3"
+        ]
+      ],
+      "center": [
+        1
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "alg-0055",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 2,
+  "theme": "シーザー暗号",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "英大文字だけから成る文字列を，各文字をアルファベット順に k 文字後ろの文字に置き換えて暗号化する。Z の次は A に戻る。ここで，k は0以上25以下の整数である。"
+    },
+    {
+      "t": "p",
+      "text": "関数 code は，英大文字を受け取り，\"A\" なら 0，\"B\" なら 1，…，\"Z\" なら 25 を返す。関数 char は，0以上25以下の整数を受け取り，code の逆の対応で英大文字を返す。演算子 + は文字列の連結を表す。"
+    },
+    {
+      "t": "p",
+      "text": "関数 encrypt を encrypt(\"ZOO\", 3) として呼び出すと，戻り値は {{b}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○文字列型: encrypt(文字列型: s, 整数型: k)\n  文字列型: r ← \"\"\n  整数型: i\n  for (i を 1 から sの文字数 まで 1 ずつ増やす)\n    r ← r + char((code(s の i 文字目の文字) + k) mod 26)\n  endfor\n  return r\n\n○文字列型: decrypt(文字列型: s, 整数型: k)\n  文字列型: r ← \"\"\n  整数型: i, x\n  for (i を 1 から sの文字数 まで 1 ずつ増やす)\n    x ← code(s の i 文字目の文字)\n    r ← r + char({{a}})\n  endfor\n  return r"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "(x + k) mod 26",
+          "\"CRR\""
+        ],
+        [
+          "(x − k + 26) mod 26",
+          "\"BQQ\""
+        ],
+        [
+          "(x − k + 26) mod 26",
+          "\"CRR\""
+        ],
+        [
+          "(x − k + 26) mod 26",
+          "\"WLL\""
+        ]
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

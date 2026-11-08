@@ -1,0 +1,57 @@
+{
+  "id": "alg-0103",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 2,
+  "theme": "単語の数え上げ",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "関数 countWords は，英字と空白から成る文字列 s を受け取り，空白で区切られた単語の個数を返す。単語の間の空白は1文字とは限らず，先頭や末尾に空白がある場合もある。変数 inWord は，直前の文字が単語の一部であるかどうかを表す。"
+    },
+    {
+      "t": "p",
+      "text": "関数 countWords を countWords(\"  I have  a pen \") として呼び出すと，戻り値は {{b}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: countWords(文字列型: s)\n  整数型: cnt ← 0\n  論理型: inWord ← false\n  整数型: i\n  文字型: c\n  for (i を 1 から sの文字数 まで 1 ずつ増やす)\n    c ← s の i 文字目の文字\n    if (c が \" \" と等しい)\n      inWord ← false\n    elseif ({{a}})\n      cnt ← cnt + 1\n      inWord ← true\n    endif\n  endfor\n  return cnt"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "c が \" \" と等しくない",
+          "4"
+        ],
+        [
+          "inWord が false と等しい",
+          "4"
+        ],
+        [
+          "inWord が false と等しい",
+          "5"
+        ],
+        [
+          "inWord が true と等しい",
+          "4"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

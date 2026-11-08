@@ -1,0 +1,53 @@
+{
+  "id": "alg-0085",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 2,
+  "theme": "中央値の計算",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 median は，昇順に整列された要素数1以上の整数型の配列 data を受け取り，中央値を返す。要素数が奇数のときは真ん中の値を，偶数のときは真ん中の二つの値の平均値を中央値とする。例えば，{1, 3, 8} の中央値は 3，{1, 3, 8, 10} の中央値は 5.5 である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○実数型: median(整数型の配列: data)\n  整数型: n ← dataの要素数\n  if (n mod 2 が 1 と等しい)\n    return data[{{a}}]\n  else\n    return (data[{{b}}] + data[n ÷ 2 の商 + 1]) ÷ 2   /* 実数として計算する */\n  endif"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "n ÷ 2 の商",
+          "n ÷ 2 の商"
+        ],
+        [
+          "n ÷ 2 の商",
+          "n ÷ 2 の商 − 1"
+        ],
+        [
+          "n ÷ 2 の商 + 1",
+          "n ÷ 2 の商"
+        ],
+        [
+          "n ÷ 2 の商 + 1",
+          "n ÷ 2 の商 − 1"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

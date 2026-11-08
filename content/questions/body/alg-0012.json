@@ -1,0 +1,45 @@
+{
+  "id": "alg-0012",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 2,
+  "theme": "2分探索木と前順の走査",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "2分探索木を，大域の整数型の配列 val，left，right で表す。節番号 k の節の値は val[k]，左の子の節番号は left[k]，右の子の節番号は right[k] に格納し，子がない場合は 0 を格納する。根の節番号は 1 である。"
+    },
+    {
+      "t": "p",
+      "text": "手続 add は，値 x をもつ節を2分探索木に追加する。x が節の値より小さければ左の部分木へ，そうでなければ右の部分木へたどり，子がない位置に追加する。手続 order は，引数で指定した節を根とする部分木の節の値を出力する。"
+    },
+    {
+      "t": "p",
+      "text": "空の2分探索木に対して，add(50)，add(30)，add(70)，add(20)，add(40)，add(60)，add(80)，add(35) の順に呼び出した後，order(1) を呼び出すと，{{}} の順に出力される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型の配列: val ← {}     // 要素数0の配列\n大域: 整数型の配列: left ← {}\n大域: 整数型の配列: right ← {}\n\n○add(整数型: x)\n  整数型: k, p\n  valの末尾 に x を追加する\n  leftの末尾 に 0 を追加する\n  rightの末尾 に 0 を追加する\n  k ← valの要素数    // 追加した節の節番号\n  if (k が 1 と等しい)\n    return\n  endif\n  p ← 1\n  while (true)\n    if (x < val[p])\n      if (left[p] が 0 と等しい)\n        left[p] ← k\n        return\n      endif\n      p ← left[p]\n    else\n      if (right[p] が 0 と等しい)\n        right[p] ← k\n        return\n      endif\n      p ← right[p]\n    endif\n  endwhile\n\n○order(整数型: p)\n  if (p が 0 と等しい)\n    return\n  endif\n  val[p] を出力する\n  order(left[p])\n  order(right[p])"
+    },
+    {
+      "t": "list",
+      "items": [
+        "20, 30, 35, 40, 50, 60, 70, 80",
+        "50, 30, 70, 20, 40, 60, 80, 35",
+        "50, 30, 20, 40, 35, 70, 60, 80",
+        "20, 35, 40, 30, 60, 80, 70, 50"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

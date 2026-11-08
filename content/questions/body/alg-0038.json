@@ -1,0 +1,60 @@
+{
+  "id": "alg-0038",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 2,
+  "theme": "二つのスタックによるキュー",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "二つの配列 inSt と outSt をスタックとして使い，キューを実現する。手続 enqueue は値を inSt に積む。関数 dequeue は，outSt が空のときだけ inSt の値をすべて outSt に移してから，outSt の末尾の値を取り出して返す。これによって，先に格納した値から順に取り出せる。大域変数 moved は，inSt から outSt に移した値の個数の累計である。"
+    },
+    {
+      "t": "p",
+      "text": "手続 test を呼び出したとき，dequeue は 1，2，3，4，5 の順に値を返し，最後に出力される moved の値は {{b}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型の配列: inSt ← {}    // 要素数0の配列\n大域: 整数型の配列: outSt ← {}\n大域: 整数型: moved ← 0\n\n○enqueue(整数型: x)\n  inStの末尾 に x を追加する\n\n○整数型: dequeue()\n  整数型: v\n  if ({{a}})\n    while (inStの要素数 > 0)\n      outStの末尾 に inSt[inStの要素数] を追加する\n      inStの末尾の要素を削除する\n      moved ← moved + 1\n    endwhile\n  endif\n  v ← outSt[outStの要素数]\n  outStの末尾の要素を削除する\n  return v\n\n○test()\n  enqueue(1)\n  enqueue(2)\n  enqueue(3)\n  dequeue() の戻り値を出力する\n  enqueue(4)\n  enqueue(5)\n  dequeue() の戻り値を出力する\n  dequeue() の戻り値を出力する\n  dequeue() の戻り値を出力する\n  dequeue() の戻り値を出力する\n  moved の値を出力する"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "inStの要素数 が 0 と等しくない",
+          "5"
+        ],
+        [
+          "inStの要素数 が 0 と等しくない",
+          "8"
+        ],
+        [
+          "outStの要素数 が 0 と等しい",
+          "5"
+        ],
+        [
+          "outStの要素数 が 0 と等しい",
+          "8"
+        ]
+      ],
+      "center": [
+        1
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

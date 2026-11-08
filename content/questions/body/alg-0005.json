@@ -1,0 +1,57 @@
+{
+  "id": "alg-0005",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 1,
+  "theme": "最大値の要素番号",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 maxIndex は，要素数1以上の整数型の配列 data を受け取り，最大値が格納されている要素の要素番号を返す。最大値が複数ある場合は，そのうち最も小さい要素番号を返す。例えば，maxIndex({3, 7, 2, 7}) として呼び出すと 2 を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: maxIndex(整数型の配列: data)\n  整数型: i\n  整数型: idx ← 1\n  for (i を 2 から dataの要素数 まで 1 ずつ増やす)\n    if ({{a}})\n      idx ← {{b}}\n    endif\n  endfor\n  return idx"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "data[i] > data[idx]",
+          "i"
+        ],
+        [
+          "data[i] > data[idx]",
+          "data[i]"
+        ],
+        [
+          "data[i] ≧ data[idx]",
+          "i"
+        ],
+        [
+          "data[i] ≧ data[idx]",
+          "data[i]"
+        ],
+        [
+          "data[i] > idx",
+          "i"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

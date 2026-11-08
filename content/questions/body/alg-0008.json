@@ -1,0 +1,64 @@
+{
+  "id": "alg-0008",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 2,
+  "theme": "スタックを使った括弧の対応チェック",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 check は，文字 \"(\"，\")\"，\"[\"，\"]\" だけから成る文字列 s を受け取り，括弧の対応が正しいときは true を，正しくないときは false を返す。例えば，\"([])\" や \"()[]\" は対応が正しく，\"([)]\" や \"(()\" は正しくない。"
+    },
+    {
+      "t": "p",
+      "text": "関数 pair は，閉じ括弧 \")\" を受け取ると \"(\" を，\"]\" を受け取ると \"[\" を返す。"
+    },
+    {
+      "t": "p",
+      "text": "関数 check を check(\"[()]()\") として呼び出したとき，配列 stack の要素数の最大値は {{b}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○論理型: check(文字列型: s)\n  文字型の配列: stack ← {}   // 要素数0の配列\n  整数型: i\n  文字型: c\n  for (i を 1 から sの文字数 まで 1 ずつ増やす)\n    c ← s の i 文字目の文字\n    if ((c が \"(\" と等しい) or (c が \"[\" と等しい))\n      stackの末尾 に c を追加する\n    else\n      if (stackの要素数 が 0 と等しい)\n        return false\n      endif\n      if (stack[stackの要素数] が pair(c) と等しくない)\n        return false\n      endif\n      stackの末尾の要素を削除する\n    endif\n  endfor\n  return {{a}}"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "true",
+          "2"
+        ],
+        [
+          "true",
+          "3"
+        ],
+        [
+          "stackの要素数 が 0 と等しい",
+          "2"
+        ],
+        [
+          "stackの要素数 が 0 と等しい",
+          "3"
+        ]
+      ],
+      "center": [
+        1
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

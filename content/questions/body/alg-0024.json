@@ -1,0 +1,61 @@
+{
+  "id": "alg-0024",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 2,
+  "theme": "計数ソート",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 countingSort は，1以上5以下の整数だけを要素にもつ整数型の配列 data を受け取り，昇順に整列した配列を返す。まず各値の個数を配列 cnt に数え，次に1から順に，その値を個数の分だけ結果の配列 result に追加する。"
+    },
+    {
+      "t": "p",
+      "text": "例えば，data が {3, 1, 3, 2} のとき，cnt は {1, 1, 2, 0, 0} となり，{1, 2, 3, 3} を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型の配列: countingSort(整数型の配列: data)\n  整数型の配列: cnt ← {5個の 0}\n  整数型の配列: result ← {}   // 要素数0の配列\n  整数型: i, j\n  for (i を 1 から dataの要素数 まで 1 ずつ増やす)\n    cnt[data[i]] ← cnt[data[i]] + 1\n  endfor\n  for (i を 1 から 5 まで 1 ずつ増やす)\n    for (j を 1 から {{a}} まで 1 ずつ増やす)\n      resultの末尾 に {{b}} を追加する\n    endfor\n  endfor\n  return result"
+    },
+    {
+      "t": "note",
+      "text": "注記　for 文で終了値が開始値より小さいとき（例えば「1 から 0 まで」のとき），繰返し処理は実行しない。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "cnt[i]",
+          "i"
+        ],
+        [
+          "cnt[i]",
+          "cnt[i]"
+        ],
+        [
+          "data[i]",
+          "i"
+        ],
+        [
+          "data[i]",
+          "cnt[i]"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

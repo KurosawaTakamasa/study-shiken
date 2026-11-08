@@ -1,0 +1,37 @@
+{
+  "id": "alg-0075",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 2,
+  "theme": "再帰呼出しと出力の順序",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "次の手続 p を p(4) として呼び出すと，{{}} の順に出力される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○p(整数型: n)\n  if (n ≦ 0)\n    return\n  endif\n  p(n − 1)\n  n を出力する\n  p(n − 2)"
+    },
+    {
+      "t": "list",
+      "items": [
+        "1, 2, 3, 1, 4, 1, 2",
+        "4, 3, 2, 1, 1, 2, 1",
+        "1, 2, 3, 4",
+        "1, 2, 1, 3, 1, 2, 4"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

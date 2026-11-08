@@ -1,0 +1,53 @@
+{
+  "id": "alg-0033",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 1,
+  "theme": "秒数から時・分・秒への変換",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "手続 printTime は，0以上の整数 sec を受け取り，sec 秒を「時間」「分」「秒」に分けて出力する。例えば，printTime(3725) として呼び出すと，1，2，5 の順に出力する。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○printTime(整数型: sec)\n  整数型: h ← sec ÷ 3600 の商\n  整数型: m ← {{a}}\n  整数型: s ← {{b}}\n  h の値，m の値，s の値 をこの順に出力する"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "(sec mod 3600) ÷ 60 の商",
+          "sec mod 60"
+        ],
+        [
+          "(sec mod 3600) ÷ 60 の商",
+          "sec mod 3600"
+        ],
+        [
+          "sec mod 60",
+          "(sec mod 3600) ÷ 60 の商"
+        ],
+        [
+          "sec ÷ 60 の商",
+          "sec mod 60"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

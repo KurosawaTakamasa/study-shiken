@@ -1,0 +1,65 @@
+{
+  "id": "alg-0016",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 2,
+  "theme": "再帰関数の呼出し回数（フィボナッチ数）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "関数 fib は，正の整数 n を受け取り，フィボナッチ数列の第 n 項を返す。フィボナッチ数列は，第1項と第2項が1で，第3項以降は直前の2項の和となる数列である。"
+    },
+    {
+      "t": "p",
+      "text": "関数 fib を fib(6) として呼び出すと，戻り値は {{a}} であり，関数 fib は最初の呼出しを含めて {{b}} 回呼び出される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: fib(整数型: n)\n  if (n ≦ 2)\n    return 1\n  endif\n  return fib(n − 1) + fib(n − 2)"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "8",
+          "9"
+        ],
+        [
+          "8",
+          "15"
+        ],
+        [
+          "13",
+          "15"
+        ],
+        [
+          "8",
+          "25"
+        ],
+        [
+          "13",
+          "25"
+        ]
+      ],
+      "center": [
+        0,
+        1
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

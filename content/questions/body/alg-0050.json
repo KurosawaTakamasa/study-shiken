@@ -1,0 +1,45 @@
+{
+  "id": "alg-0050",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 1,
+  "theme": "複合条件の判定",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{}} に入れる正しい答えを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "関数 isDiscount は，会員かどうか（member），購入金額（amount），年齢（age）を受け取り，次の規則で割引の対象かどうかを返す。"
+    },
+    {
+      "t": "box",
+      "lines": [
+        "・会員で，購入金額が5,000円以上の場合は，割引の対象とする。",
+        "・年齢が65歳以上の場合は，会員かどうか及び購入金額にかかわらず，割引の対象とする。",
+        "・上記以外の場合は，割引の対象としない。"
+      ]
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○論理型: isDiscount(論理型: member, 整数型: amount, 整数型: age)\n  if ({{}})\n    return true\n  endif\n  return false"
+    },
+    {
+      "t": "list",
+      "items": [
+        "(member and (amount ≧ 5000)) or (age ≧ 65)",
+        "member and ((amount ≧ 5000) or (age ≧ 65))",
+        "(member or (age ≧ 65)) and (amount ≧ 5000)",
+        "member or (amount ≧ 5000) or (age ≧ 65)"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

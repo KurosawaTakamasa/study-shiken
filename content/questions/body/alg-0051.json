@@ -1,0 +1,79 @@
+{
+  "id": "alg-0051",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 2,
+  "theme": "双方向リストからの要素の削除",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "手続 delete は，双方向リストから，引数で指定した要素 e を削除する。e は必ずリストに含まれている。クラス ListElement は双方向リストの要素を表し，表のメンバ変数をもつ。大域変数 listHead には先頭の要素，listTail には末尾の要素の参照が格納されている。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "メンバ変数",
+        "型",
+        "説明"
+      ],
+      "rows": [
+        [
+          "val",
+          "整数型",
+          "要素の値"
+        ],
+        [
+          "prev",
+          "ListElement",
+          "前の要素の参照。前の要素がないときは未定義"
+        ],
+        [
+          "next",
+          "ListElement",
+          "次の要素の参照。次の要素がないときは未定義"
+        ]
+      ],
+      "caption": "表　クラス ListElement のメンバ変数"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: ListElement: listHead\n大域: ListElement: listTail\n\n○delete(ListElement: e)\n  if (e.prev が 未定義)\n    listHead ← e.next\n  else\n    {{a}}\n  endif\n  if (e.next が 未定義)\n    listTail ← e.prev\n  else\n    {{b}}\n  endif"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "e.next.prev ← e.prev",
+          "e.prev.next ← e.next"
+        ],
+        [
+          "e.prev ← e.next",
+          "e.next ← e.prev"
+        ],
+        [
+          "e.prev.next ← e.next",
+          "e.next.prev ← e.prev"
+        ],
+        [
+          "e.prev.next ← e.prev",
+          "e.next.prev ← e.next"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "alg-0073",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 2,
+  "theme": "素因数分解",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "手続 factor は，2以上の整数 n を受け取り，n の素因数を小さい順に出力する。手続 factor を factor(360) として呼び出すと，{{a}} の順に出力され，p ← p + 1 は {{b}} 回実行される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○factor(整数型: n)\n  整数型: p ← 2\n  while (n > 1)\n    if (n mod p が 0 と等しい)\n      p を出力する\n      n ← n ÷ p の商\n    else\n      p ← p + 1\n    endif\n  endwhile"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "2, 2, 2, 3, 3, 5",
+          "3"
+        ],
+        [
+          "2, 2, 2, 3, 3, 5",
+          "4"
+        ],
+        [
+          "2, 3, 5",
+          "3"
+        ],
+        [
+          "2, 3, 5",
+          "4"
+        ]
+      ],
+      "center": [
+        1
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

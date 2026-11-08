@@ -1,0 +1,39 @@
+{
+  "id": "alg-0014",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "unclassified",
+  "difficulty": 1,
+  "theme": "二重ループの実行回数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "次のプログラムを実行すると，{{}} が出力される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "整数型: n ← 5\n整数型: i, j\n整数型: cnt ← 0\nfor (i を 1 から n まで 1 ずつ増やす)\n  for (j を i から n まで 1 ずつ増やす)\n    if ((i × j) mod 2 が 0 と等しい)\n      cnt ← cnt + 1\n    endif\n  endfor\nendfor\ncnt の値を出力する"
+    },
+    {
+      "t": "grid",
+      "items": [
+        "6",
+        "9",
+        "15",
+        "19",
+        "25"
+      ],
+      "cols": 5
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}
