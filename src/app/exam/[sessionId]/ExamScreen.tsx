@@ -416,7 +416,7 @@ export function ExamScreen() {
         title="中断しますか？"
         confirmLabel="中断する"
         cancelLabel="解答に戻る"
-        onConfirm={() => router.push("/mock")}
+        onConfirm={() => router.push(examSet?.mode === "practice" ? "/practice" : "/mock")}
         onCancel={() => setDialog(null)}
       >
         <p>

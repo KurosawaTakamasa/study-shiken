@@ -1,0 +1,140 @@
+/*
+  shared/single-mode.ts（1問ずつモードと解き直しの判断）の単体テスト。
+
+  完了条件（08-roadmap.md の M3）：1問ずつモードで分野・難易度の絞り込みが動く
+*/
+import { describe, expect, it } from "vitest";
+
+import {
+  matchesFilter,
+  orderForSingle,
+  parseFilter,
+  retryQuestionIds,
+  rowsToOvercome,
+  type HistoryRow,
+  type QuestionMeta,
+} from "./single-mode";
+
+const questions: QuestionMeta[] = [
+  { id: "alg-0001", category: "algorithm", subCategory: "array", difficulty: 1 },
+  { id: "alg-0002", category: "algorithm", subCategory: "sort", difficulty: 2 },
+  { id: "alg-0003", category: "algorithm", subCategory: "array", difficulty: 3 },
+  { id: "sec-0001", category: "security", subCategory: "crypto", difficulty: 2 },
+];
+
+/** 記録を1行作る。日時は「11月 day 日」 */
+let rowNo = 0;
+function row(questionId: string, correct: boolean, day: number, overcome = false): HistoryRow {
+  rowNo += 1;
+  return {
+    id: `h${rowNo}`,
+    questionId,
+    correct,
+    answeredAt: `2026-11-${String(day).padStart(2, "0")}T00:00:00.000Z`,
+    overcome,
+  };
+}
+
+describe("parseFilter（画面から届く条件を確かめる）", () => {
+  it("省略・null は「すべて」", () => {
+    expect(parseFilter({})).toEqual({ category: null, subCategory: null, difficulty: null });
+    expect(parseFilter(null)).toEqual({ category: null, subCategory: null, difficulty: null });
+  });
+
+  it("正しい値はそのまま受け付ける", () => {
+    expect(parseFilter({ category: "algorithm", subCategory: "array", difficulty: 2 })).toEqual({
+      category: "algorithm",
+      subCategory: "array",
+      difficulty: 2,
+    });
+  });
+
+  it("決まった値以外は断る", () => {
+    expect(() => parseFilter({ category: "network" })).toThrow();
+    expect(() => parseFilter({ difficulty: 4 })).toThrow();
+    expect(() => parseFilter({ subCategory: "' OR 1=1" })).toThrow();
+  });
+
+  it("分野と細かい分野の組合せがおかしければ断る（未分類はどちらの分野とも組める）", () => {
+    expect(() => parseFilter({ category: "security", subCategory: "array" })).toThrow();
+    expect(parseFilter({ category: "security", subCategory: "unclassified" }).subCategory).toBe("unclassified");
+  });
+});
+
+describe("matchesFilter（絞り込み）", () => {
+  const ids = (f: Parameters<typeof matchesFilter>[1]) =>
+    questions.filter((q) => matchesFilter(q, f)).map((q) => q.id);
+
+  it("分野で絞る", () => {
+    expect(ids({ category: "security", subCategory: null, difficulty: null })).toEqual(["sec-0001"]);
+  });
+
+  it("難易度で絞る", () => {
+    expect(ids({ category: null, subCategory: null, difficulty: 2 })).toEqual(["alg-0002", "sec-0001"]);
+  });
+
+  it("分野・細かい分野・難易度を組み合わせて絞る", () => {
+    expect(ids({ category: "algorithm", subCategory: "array", difficulty: 3 })).toEqual(["alg-0003"]);
+  });
+
+  it("条件なしなら全部", () => {
+    expect(ids({ category: null, subCategory: null, difficulty: null })).toHaveLength(4);
+  });
+});
+
+describe("orderForSingle（出す順番）", () => {
+  it("未解答 → 前回まちがえた → 前回正解した の順", () => {
+    const history = [row("alg-0001", true, 1), row("alg-0002", false, 2)];
+    expect(orderForSingle(questions, history)).toEqual([
+      { id: "alg-0003", progress: "unanswered" },
+      { id: "sec-0001", progress: "unanswered" },
+      { id: "alg-0002", progress: "wrong" },
+      { id: "alg-0001", progress: "correct" },
+    ]);
+  });
+
+  it("「前回」はいちばん新しい記録で決まる（まちがえたあと正解したら「正解」）", () => {
+    const history = [row("alg-0001", false, 1), row("alg-0001", true, 5)];
+    const order = orderForSingle(questions.slice(0, 1), history);
+    expect(order).toEqual([{ id: "alg-0001", progress: "correct" }]);
+  });
+
+  it("同じ状況の中では、古い記録の問題から", () => {
+    const history = [row("alg-0001", false, 9), row("alg-0002", false, 3), row("alg-0003", false, 6)];
+    expect(orderForSingle(questions.slice(0, 3), history).map((x) => x.id)).toEqual([
+      "alg-0002",
+      "alg-0003",
+      "alg-0001",
+    ]);
+  });
+});
+
+describe("retryQuestionIds・rowsToOvercome（解き直しと克服済み）", () => {
+  it("まちがえて、まだ克服していない問題だけが対象", () => {
+    const history = [
+      row("alg-0001", false, 1), //       対象
+      row("alg-0002", false, 2, true), // 克服済み → 対象外
+      row("alg-0003", true, 3), //        正解のみ → 対象外
+    ];
+    expect(retryQuestionIds(history)).toEqual(["alg-0001"]);
+  });
+
+  it("克服したあとに、またまちがえたら、もう一度対象になる", () => {
+    const history = [row("alg-0001", false, 1, true), row("alg-0001", true, 2), row("alg-0001", false, 3)];
+    expect(retryQuestionIds(history)).toEqual(["alg-0001"]);
+  });
+
+  it("まちがえたのが古い問題から出す", () => {
+    const history = [row("sec-0001", false, 8), row("alg-0002", false, 4)];
+    expect(retryQuestionIds(history)).toEqual(["alg-0002", "sec-0001"]);
+  });
+
+  it("正解したら、その問題のまちがいの記録（克服済みでないもの）を克服済みにする", () => {
+    const a = row("alg-0001", false, 1);
+    const b = row("alg-0001", false, 2);
+    const done = row("alg-0001", false, 3, true);
+    const other = row("alg-0002", false, 4);
+    const ok = row("alg-0001", true, 5);
+    expect(rowsToOvercome([a, b, done, other, ok], "alg-0001")).toEqual([a.id, b.id]);
+  });
+});

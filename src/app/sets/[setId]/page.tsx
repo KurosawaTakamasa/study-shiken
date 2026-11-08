@@ -6,8 +6,8 @@
   試験時間を選んで開始します（docs/spec/03-features.md 2-1）。
 
   [setId] のように角かっこで囲んだフォルダ名は「動的ルート」です。
-  /sets/full-01 も /sets/mini-02 も、この1つのファイルで表示し、
-  URL の該当部分（"full-01" など）が params.setId に入ります。
+  /sets/mock-01 も /sets/practice-02 も、この1つのファイルで表示し、
+  URL の該当部分（"mock-01" など）が params.setId に入ります。
 
   この画面の上半分（セットの情報）は、だれが見ても同じなので、サーバー側で作ります。
   試験時間の選択・前回の結果・開始ボタンは、ブラウザの localStorage を使うので、
@@ -18,14 +18,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { countByCategory, getAllSets, getSet } from "@/lib/sets";
+import { countByCategory, getAllSets, getSet, minutesLabel, MODE_PAGES } from "@/lib/sets";
 import { CATEGORY_LABELS } from "@/types/question";
 
 import { StartForm } from "./StartForm";
 
 /*
   generateStaticParams ＝ ビルドのときに作っておくページの一覧を Next.js に教える関数です。
-  セットは12個と決まっているので、すべてビルド時に作ります。
+  セットは sets.json にある数（模擬試験と練習）と決まっているので、すべてビルド時に作ります。
   これがないと、Cache Components では setId が「アクセスされるまで分からない値」として扱われ、
   <Suspense> で囲む必要が出てきます（node_modules/next/dist/docs の dynamic-routes.md）。
 */
@@ -33,7 +33,7 @@ export function generateStaticParams() {
   return getAllSets().map((s) => ({ setId: s.id }));
 }
 
-/** ページの題名を、セット名にする（ブラウザのタブに「本番形式 第1回｜科目B演習」と出る） */
+/** ページの題名を、セット名にする（ブラウザのタブに「模擬試験 第1回｜科目B演習」と出る） */
 export async function generateMetadata({ params }: PageProps<"/sets/[setId]">) {
   const { setId } = await params;
   return { title: getSet(setId)?.title ?? "セットが見つかりません" };
@@ -51,11 +51,6 @@ export async function generateMetadata({ params }: PageProps<"/sets/[setId]">) {
 export default function SetStartPage({ params }: PageProps<"/sets/[setId]">) {
   return (
     <main className="mx-auto w-full max-w-2xl px-4 py-8">
-      <p className="mb-2 text-sm">
-        <Link href="/mock" className="text-navy underline">
-          セットの一覧へ戻る
-        </Link>
-      </p>
       <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
         {params.then(({ setId }) => (
           <SetDetail setId={setId} />
@@ -86,8 +81,15 @@ async function SetDetail({ setId }: { setId: string }) {
     .map((c) => `${CATEGORY_LABELS[c]} ${counts[c]}問`)
     .join("・");
 
+  const list = MODE_PAGES[set.mode];
+
   return (
     <>
+      <p className="mb-2 text-sm">
+        <Link href={list.href} className="text-navy underline">
+          {list.title}の一覧へ戻る
+        </Link>
+      </p>
       <h1 className="mb-4 text-2xl font-bold text-navy">{set.title}</h1>
 
       {/* dl ＝ 「項目名と値」の組を並べる HTML の部品（dt が項目名、dd が値） */}
@@ -97,7 +99,7 @@ async function SetDetail({ setId }: { setId: string }) {
         <dt className="text-sub">構成</dt>
         <dd>{composition}</dd>
         <dt className="text-sub">標準の試験時間</dt>
-        <dd>{set.minutes}分</dd>
+        <dd>{minutesLabel(set.minutes)}</dd>
         <dt className="text-sub">利用</dt>
         <dd>{set.isFree ? "無料（ログインなしでも解けます）" : "🔒 有料会員向け"}</dd>
         <dt className="text-sub">採点</dt>

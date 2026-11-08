@@ -1,6 +1,6 @@
 /*
   ================================================================
-  CBT 演習（M1）の通し確認（ゲスト。M2 からは sandbox のバックエンドが必要）
+  CBT 演習（M1）の通し確認（ゲスト。M2 からは sandbox のバックエンドが必要。M3 から練習 第1回で確かめる）
   ================================================================
   docs/spec/08-roadmap.md の M1 の完了条件を、本物のブラウザで確かめます。
     1. セットを選ぶ→時間を選んで開始→解答→チェック→終了確認→結果と解説
@@ -14,14 +14,14 @@ import path from "node:path";
 
 import { expect, test, type Page } from "@playwright/test";
 
-/** テストに使うセット（お試しセット。無料なのでゲストで解ける） */
-const SET_ID = "sample-01";
+/** テストに使うセット（練習 第1回。無料なのでゲストで解ける） */
+const SET_ID = "practice-01";
 const SESSION_KEY = "kamokub:exam-session";
 
-/** セットの問題IDの一覧を、取り込み済みのデータから読む */
+/** セットの問題IDの一覧を、セットのファイル（content/sets/sets.json）から読む */
 function questionIdsOf(setId: string): string[] {
-  const map = JSON.parse(fs.readFileSync(path.join("content", "questions", "legacy-map.json"), "utf8"));
-  return map.sets.find((s: { id: string }) => s.id === setId).questionIds;
+  const file = JSON.parse(fs.readFileSync(path.join("content", "sets", "sets.json"), "utf8"));
+  return file.sets.find((s: { id: string }) => s.id === setId).questionIds;
 }
 
 /** 問題の「出題のねらい」（正解・解説のファイルにだけある文）を読む */
@@ -30,9 +30,13 @@ function aimOf(questionId: string): string {
   return key.aim;
 }
 
-/** 開始画面から、標準の時間で開始して、解答画面が出るまで待つ */
+/**
+ * 開始画面から、25分で開始して、解答画面が出るまで待つ。
+ * 練習の標準は「制限なし」なので、残り時間や時間切れを確かめるために、時間を選んで始める。
+ */
 async function startExam(page: Page) {
   await page.goto(`/sets/${SET_ID}`);
+  await page.getByLabel("試験時間").selectOption({ label: "25分" });
   await page.getByRole("button", { name: "開始する" }).click();
   await expect(page).toHaveURL(/\/exam\//);
   await expect(page.getByTestId("timer")).toBeVisible();
@@ -51,9 +55,9 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("セットを選んで開始し、解答・チェック・終了確認のあと、結果と解説が出る", async ({ page }) => {
-  await page.goto("/mock");
-  await page.getByRole("link", { name: /お試しセット/ }).click();
-  await expect(page.getByRole("heading", { name: "お試しセット" })).toBeVisible();
+  await page.goto("/practice");
+  await page.locator(`[data-set-id="${SET_ID}"]`).click();
+  await expect(page.getByRole("heading", { name: "練習 第1回" })).toBeVisible();
 
   // 試験時間を選んで開始
   await page.getByLabel("試験時間").selectOption({ label: "15分" });
@@ -90,7 +94,7 @@ test("セットを選んで開始し、解答・チェック・終了確認の�
 
   // 開始画面に、前回の結果が出る
   await page.getByRole("link", { name: "もう一度解く" }).click();
-  await expect(page.getByTestId("last-result")).toContainText("/ 5問 正解");
+  await expect(page.getByTestId("last-result")).toContainText("/5問 正解");
 });
 
 test("提出前のページの HTML と通信に、正解・解説が含まれていない", async ({ page }) => {
@@ -135,7 +139,7 @@ test("閉じて開き直すと、解答と残り時間が戻る（閉じてい�
   const page2 = await context.newPage();
   await page2.goto(url);
   await expect(page2.getByRole("button", { name: "ウ", exact: true })).toHaveAttribute("aria-pressed", "true");
-  // 標準25分から3分以上減っている → 「21:xx」か「22:00」
+  // 25分から3分以上減っている → 「21:xx」か「22:00」
   await expect(page2.getByTestId("timer")).toContainText(/残り時間 2[12]:\d\d/);
 });
 

@@ -1,7 +1,7 @@
 "use client";
 /*
   ================================================================
-  Header：すべての画面の上に出す帯（アプリ名・ログイン状態・ログアウト）
+  Header：すべての画面の上に出す帯（アプリ名・出題モードへのリンク・ログイン状態・ログアウト）
   ================================================================
   ログイン状態は、AmplifyClient の Authenticator.Provider から useAuthenticator で読みます。
   authStatus は "configuring"（確認中）・"authenticated"（ログイン中）・"unauthenticated"（ゲスト）のどれかです。
@@ -16,6 +16,13 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
 import { useMounted } from "@/lib/use-mounted";
+
+/** 出題モードへのリンク（03-features.md 3章） */
+const MODE_LINKS = [
+  { href: "/mock", label: "模擬試験" },
+  { href: "/practice", label: "練習" },
+  { href: "/single", label: "1問ずつ" },
+];
 
 /** ヘッダー */
 export function Header() {
@@ -38,13 +45,24 @@ export function Header() {
 
   return (
     <header className="bg-navy text-white">
-      <div className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-2">
+      {/* flex-wrap ＝ 横に入りきらないときは折り返す（スマホ幅で、リンクが画面の外にはみ出さないように） */}
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2">
         <Link href="/" className="font-bold">
           科目B演習（仮称）
         </Link>
-        <Link href="/mock" className="text-sm underline-offset-2 hover:underline">
-          セット一覧
-        </Link>
+        <nav aria-label="出題モード" className="order-last flex w-full gap-4 text-sm sm:order-none sm:w-auto">
+          {MODE_LINKS.map((m) => (
+            <Link
+              key={m.href}
+              href={m.href}
+              // aria-current ＝ 「今いるページ」を読み上げソフトに伝える属性。下線でも示す
+              aria-current={pathname.startsWith(m.href) ? "page" : undefined}
+              className="underline-offset-4 hover:underline aria-[current=page]:font-bold aria-[current=page]:underline"
+            >
+              {m.label}
+            </Link>
+          ))}
+        </nav>
         <div className="ml-auto flex items-center gap-3 text-sm">
           {authStatus === "authenticated" && (
             <>

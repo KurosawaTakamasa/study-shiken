@@ -12,6 +12,7 @@
     "content:import-legacy": "tsx scripts/import-legacy.ts",
     "content:check": "tsx scripts/content-check.ts",
     "content:review": "tsx scripts/content-review.ts",
+    "content:build-sets": "tsx scripts/build-sets.ts",
     "seed": "tsx scripts/seed.ts",
     "dev:entitlement": "tsx scripts/dev-set-entitlement.ts",
     "sandbox": "ampx sandbox",

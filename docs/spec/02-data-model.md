@@ -77,7 +77,7 @@ type QuestionKey = {
 | --- | --- | --- | --- |
 | `Question` | QuestionBody の全項目（blocks は JSON） | クライアントから直接は不可。Lambda 経由 | 投入スクリプトのみ |
 | `QuestionKey` | QuestionKey の全項目 | クライアントから不可。採点系 Lambda のみ | 投入スクリプトのみ |
-| `ExamSet` | `id`, `mode`（`mock` / `practice`）, `number`, `title`, `minutes`, `questionIds[]`, `isFree` | ゲスト・全ユーザー（一覧表示用。問題IDが見えても、本文・正解は権利のある人にしか返らないので問題ない） | 投入スクリプトのみ |
+| `ExamSet` | `id`, `mode`（`mock` / `practice`）, `number`, `title`, `minutes`（標準の試験時間。練習は制限なしなので空）, `questionIds[]`, `isFree` | ゲスト・全ユーザー（一覧表示用。問題IDが見えても、本文・正解は権利のある人にしか返らないので問題ない） | 投入スクリプトのみ |
 | `ExamSession` | `id`, `userId`, `setId`, `mode`, `startedAt`, `minutes`（選んだ試験時間。制限なしは `null`）, `deadline`（「制限なし」のときは `null`）, `answers`（JSON）, `flags`（JSON）, `current`（開いている問題の番号。再開用）, `status`（`in_progress` / `submitted`） | 本人 | **Lambda のみ**（`startSession` / `saveSession` / `submitAttempt`）。本人が `deadline` や `setId` を書き換えられないようにするため |
 | `Attempt` | `id`, `userId`, `setId`, `mode`, `correctCount`, `total`, `score`, `durationSec`, `byCategory`（JSON）, `late`（締め切りを過ぎて届き、保存済みの解答で採点したか）, `submittedAt` | 本人 | Lambda のみ |
 | `AnswerHistory` | `userId`, `questionId`, `attemptId`, `mode`, `chosen`, `correct`, `timeSec`, `answeredAt`, `overcome` | 本人 | Lambda のみ。GSI：`attemptId`、`userId`＋`answeredAt` |
@@ -113,9 +113,9 @@ type QuestionKey = {
 | `saveSession(sessionId, answers, flags)` | mutation | 本人 | 途中保存。`status` が `in_progress` かつ締め切り（`deadline`＋猶予。2-7）までのみ |
 | `submitAttempt(sessionId, answers?, flags?)` | mutation | 本人 | セッションの `setId` から問題を決めて採点し、権利を再確認してから結果・解説を返す。締め切り（2-7）を過ぎて届いた場合は、**拒否せず**、送られた解答は使わずに保存済みの解答で採点する。Attempt・AnswerHistory・UserStats を保存し、セッションを `submitted` にする（2回目は拒否） |
 | `submitGuestAttempt(setId, answers)` | mutation | ゲスト（**無料セットのみ**） | 採点して結果・解説を返す。保存はしない。シェア用の署名つきトークン（2-5）も返す |
-| `getQuestions(filter)` | query | 有料会員 | 1問ずつモード用。分野・難易度で絞った本文を返す |
+| `getQuestions(filter)` | query | 有料会員 | 1問ずつモード用。分野・細かい分野・難易度で絞り、未解答 → 前回まちがえた → 前回正解の順に、先頭の10問の本文を返す（問題の数と内訳も返す）。条件は決まった値だけ受け付ける |
 | `submitSingle(questionId, chosen)` | mutation | 有料会員 | 1問ずつモードの採点と解説。AnswerHistory・UserStats を保存 |
-| `getRetryQuestions()` | query | 有料会員 | 間違えた（`overcome` でない）問題の本文を返す。採点は `submitSingle` |
+| `getRetryQuestions()` | query | 有料会員 | 間違えた（`overcome` でない）問題の本文を、まちがえたのが古い順に10問返す。採点は `submitSingle`。正解すると、その問題のまちがいの記録をすべて `overcome = true` にする |
 | `getDailyQuestion()` | query | ゲスト・ログインユーザー | 今日の1問の本文。有料会員は苦手分野から、それ以外は無料問題（2-6）から。採点は、無料問題ならゲストも `submitDailyQuestion`、それ以外は `submitSingle` |
 | `submitDailyQuestion(questionId, chosen)` | mutation | ゲスト・ログインユーザー | 今日の1問が無料問題のときの採点と解説。無料問題以外のIDは拒否 |
 | `getReview(attemptId)` | query | 本人 | 過去の受験の解答・正解・解説（AnswerHistory の `attemptId` GSI で取得）。無料会員は直近1回のみ |
@@ -162,11 +162,13 @@ type QuestionKey = {
 | --- | --- | --- | --- | --- | --- |
 | `mock`（模擬試験） | 20 | algorithm 16（問1〜16）＋ security 4（問17〜20） | 100分 | 10 | 第1回のみ |
 | `practice`（練習） | 5 | algorithm 4（問1〜4）＋ security 1（問5） | なし | 30 | 第1〜3回のみ |
-| 1問ずつ | 1 | 分野・難易度を選ぶ | なし | 対象50問 | なし（有料会員のみ） |
+| 1問ずつ | 1 | 分野・難易度を選ぶ | なし | 対象はプール全体 | なし（有料会員のみ） |
 
 - セットは `scripts/build-sets.ts` で問題プールから組み、**固定**する（毎回ランダムにしない。成績を比べられるように）。
 - 模擬試験10セットで、プール200問（algorithm 160、security 40）をちょうど1回ずつ使う。
 - 無料の練習第1〜3回（15問）は、無料問題（模擬試験第1回の20問）からだけ組む。第4〜30回はプール全体から組む。
 - 同じ練習セットの中で問題が重ならないこと、練習セット間の重なりもできるだけ少なくすること。
 - 各セットの難易度の平均がそろうようにする。
+- 1問ずつモードの対象は、プール全体（2026-11-08 開発者の決定。要確認事項 Q4）。練習の第4〜30回でプールの全問がどこかの練習セットに入るため、50問に絞っても「模擬試験の問題を先に見てしまう」ことは防げず、絞る理由がないため。
+- 問題が200問に満たない間（M3〜M8）は、模擬試験は作れる数だけ作る（135問なら6セット）。
 - これらのルールは `shared/set-builder.ts` のチェック関数で確かめ、テストする。

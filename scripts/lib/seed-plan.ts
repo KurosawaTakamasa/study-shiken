@@ -15,31 +15,17 @@
     そのセットだけ黙って飛ばすと、「あるはずのセットがない」ことに気づきにくいためです。
 */
 
-import { isFreeLegacySet, legacyModeOf, type LegacySetGroup } from "../../shared/legacy-sets";
+import type { BuiltSet } from "../../shared/set-builder";
 import { UNCLASSIFIED, type QuestionBody, type QuestionKey } from "../../shared/types/question";
 
 /** 投入先 */
 export type SeedTarget = "sandbox" | "production";
 
-/** legacy-map.json のセット1つ分 */
-export type LegacySet = {
-  id: string;
-  group: LegacySetGroup;
-  title: string;
-  minutes: number;
-  questionIds: string[];
-};
-
-/** DynamoDB の ExamSet に入れる項目 */
-export type ExamSetSeed = {
-  id: string;
-  mode: "mock" | "practice";
-  number: number;
-  title: string;
-  minutes: number;
-  questionIds: string[];
-  isFree: boolean;
-};
+/**
+ * DynamoDB の ExamSet に入れる項目。content/sets/sets.json のセット（BuiltSet）と同じ形。
+ * 無料かどうか（isFree）も sets.json で決まっているので、画面と DB で食い違うことはありません。
+ */
+export type ExamSetSeed = BuiltSet;
 
 /** 投入の計画（何を入れるか、何を入れないか） */
 export type SeedPlan = {
@@ -73,13 +59,13 @@ export function rejectReason(body: QuestionBody, target: SeedTarget): string | n
  *
  * @param bodies すべての問題本文
  * @param keys すべての正解・解説
- * @param sets 仮のセット（legacy-map.json の順）
+ * @param sets セット（content/sets/sets.json の順）
  * @param target 投入先
  */
 export function planSeed(
   bodies: QuestionBody[],
   keys: QuestionKey[],
-  sets: LegacySet[],
+  sets: BuiltSet[],
   target: SeedTarget,
 ): SeedPlan {
   const errors: string[] = [];
@@ -104,7 +90,6 @@ export function planSeed(
   }
 
   const included = new Set(questions.map((q) => q.id));
-  const counters = new Map<LegacySetGroup, number>(); // まとまりごとの「第○回」の番号
   const examSets: ExamSetSeed[] = [];
   for (const set of sets) {
     const missing = set.questionIds.filter((id) => !included.has(id));
@@ -112,17 +97,7 @@ export function planSeed(
       errors.push(`セット ${set.id}：投入しない問題が含まれています（${missing.join("、")}）`);
       continue;
     }
-    const number = (counters.get(set.group) ?? 0) + 1;
-    counters.set(set.group, number);
-    examSets.push({
-      id: set.id,
-      mode: legacyModeOf(set.group),
-      number,
-      title: set.title,
-      minutes: set.minutes,
-      questionIds: set.questionIds,
-      isFree: isFreeLegacySet(set.id),
-    });
+    examSets.push(set);
   }
 
   return { questions, keys: chosenKeys, examSets, skipped, errors };

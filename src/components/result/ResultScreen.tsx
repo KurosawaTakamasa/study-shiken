@@ -225,8 +225,12 @@ export function ResultScreen({ attemptId }: { attemptId?: string }) {
         <Link href={`/sets/${data.setId}`} className="rounded bg-navy px-4 py-2 font-bold text-white hover:bg-navy2">
           もう一度解く
         </Link>
-        <Link href="/mock" className="rounded border border-line bg-white px-4 py-2 hover:border-navy">
-          セットの一覧へ
+        {/* 解いたモード（模擬試験か練習か）の一覧へ戻る */}
+        <Link
+          href={data.result.mode === "practice" ? "/practice" : "/mock"}
+          className="rounded border border-line bg-white px-4 py-2 hover:border-navy"
+        >
+          {data.result.mode === "practice" ? "練習" : "模擬試験"}の一覧へ
         </Link>
       </div>
     </main>

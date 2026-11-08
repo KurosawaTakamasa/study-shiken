@@ -19,7 +19,15 @@ import { fetchAuthSession } from "aws-amplify/auth";
 import { generateClient } from "aws-amplify/data";
 
 import type { Schema } from "../../amplify/data/resource";
-import type { Choice } from "../../shared/types/question";
+import type { QuestionProgress } from "../../shared/single-mode";
+import type {
+  Category,
+  Choice,
+  Difficulty,
+  QuestionBody,
+  QuestionKey,
+  SubCategory,
+} from "../../shared/types/question";
 import type { AttemptResult, ExamSetForClient, GuestResult } from "@/types/exam";
 
 /*
@@ -158,4 +166,87 @@ export async function submitUserAttempt(
     { authMode: "userPool" },
   );
   return unwrap<AttemptResult>(res);
+}
+
+// ---------------------------------------------------------------
+// セット一覧の「前回の得点」（M3）
+// ---------------------------------------------------------------
+
+/** 受験1回分の記録のうち、一覧の表示に使う項目 */
+export type MyAttempt = {
+  setId: string;
+  correctCount: number;
+  total: number;
+  score: number | null;
+  submittedAt: string;
+};
+
+/**
+ * 本人の受験の記録をすべて読む（ログインユーザーのみ）。
+ * Attempt は「本人だけが読める」認可ルールなので、ほかの人の記録は返りません。
+ * 1回で返る件数には上限があるので、続き（nextToken）がなくなるまでくり返します。
+ */
+export async function listMyAttempts(): Promise<MyAttempt[]> {
+  const all: MyAttempt[] = [];
+  let nextToken: string | null | undefined;
+  do {
+    const res = await client.models.Attempt.list({
+      authMode: "userPool",
+      selectionSet: ["setId", "correctCount", "total", "score", "submittedAt"],
+      limit: 1000,
+      nextToken,
+    });
+    for (const a of res.data) all.push({ ...a, score: a.score ?? null });
+    nextToken = res.nextToken;
+  } while (nextToken);
+  return all;
+}
+
+// ---------------------------------------------------------------
+// 1問ずつモード・間違えた問題の解き直し（M3。有料会員のみ）
+// ---------------------------------------------------------------
+
+/** 1問ずつモードの絞り込みの条件（null は「すべて」） */
+export type SingleFilter = {
+  category: Category | null;
+  subCategory: SubCategory | null;
+  difficulty: Difficulty | null;
+};
+
+/** Lambda getQuestions の返り値 */
+export type SingleQuestions = {
+  total: number;
+  counts: { unanswered: number; wrong: number; correct: number };
+  questions: { body: QuestionBody; progress: QuestionProgress }[];
+};
+
+/** 1問ずつモードの問題を受け取る（正解・解説は含まない） */
+export async function fetchSingleQuestions(filter: SingleFilter): Promise<SingleQuestions> {
+  const res = await client.queries.getQuestions(filter, { authMode: "userPool" });
+  return unwrap<SingleQuestions>(res);
+}
+
+/** Lambda getRetryQuestions の返り値 */
+export type RetryQuestions = { total: number; questions: QuestionBody[] };
+
+/** 解き直しの問題（まちがえたまま克服していない問題）を受け取る */
+export async function fetchRetryQuestions(): Promise<RetryQuestions> {
+  const res = await client.queries.getRetryQuestions({ authMode: "userPool" });
+  return unwrap<RetryQuestions>(res);
+}
+
+/** Lambda submitSingle の返り値（採点のあとにだけ、正解・解説が届く） */
+export type SingleResult = {
+  questionId: string;
+  correct: boolean;
+  chosen: Choice;
+  answer: Choice;
+  key: QuestionKey;
+  overcame: boolean; // この正解で「克服済み」になった記録があったか
+};
+
+/** 1問ずつモード・解き直しの採点 */
+export async function submitSingleAnswer(questionId: string, chosen: Choice): Promise<SingleResult> {
+  const res = await client.mutations.submitSingle({ questionId, chosen }, { authMode: "userPool" });
+  return unwrap<SingleResult>(res);
 }

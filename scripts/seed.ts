@@ -2,7 +2,7 @@
   ================================================================
   問題・正解・セットを DynamoDB に投入する（npm run seed）
   ================================================================
-  content/questions/ の問題本文（body）・正解と解説（key）と、仮のセット（legacy-map.json）を、
+  content/questions/ の問題本文（body）・正解と解説（key）と、セット（content/sets/sets.json）を、
   バックエンドのテーブル（Question・QuestionKey・ExamSet）に書き込みます。
 
   使い方：
@@ -20,20 +20,29 @@
   ■ 書き込み方
     同じ ID の項目は上書きします（何回実行しても同じ結果になる）。
     プールから消した問題の項目は、テーブルに残ります（消すのは別の作業として行う）。
+    セットは、sets.json にないもの（M2 までの仮のセット「full-01」など、作り直しで消えたセット）を
+    テーブルから消します。残しておくと、一覧には出ないのに URL を知っていれば開けるセットが残るためです。
     AWS の認証情報は、開発者の AWS CLI のもの（`aws login` でログインしたもの）を使います。
 */
 
 import path from "node:path";
 
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
-import { BatchWriteCommand, DynamoDBDocumentClient, type BatchWriteCommandOutput } from "@aws-sdk/lib-dynamodb";
-import { z } from "zod";
+import {
+  BatchWriteCommand,
+  DeleteCommand,
+  DynamoDBDocumentClient,
+  ScanCommand,
+  type BatchWriteCommandOutput,
+  type ScanCommandOutput,
+} from "@aws-sdk/lib-dynamodb";
 
 import { questionBodySchema, questionKeySchema } from "../shared/types/question-schema";
+import { setsFileSchema } from "../shared/types/set-schema";
 
 import { readAmplifyOutputs } from "./lib/amplify-outputs";
-import { BODY_DIR, KEY_DIR, LEGACY_MAP_FILE, listJsonNames, readJson } from "./lib/content-files";
-import { planSeed, type LegacySet, type SeedTarget } from "./lib/seed-plan";
+import { BODY_DIR, KEY_DIR, SETS_FILE, listJsonNames, readJson } from "./lib/content-files";
+import { planSeed, type SeedTarget } from "./lib/seed-plan";
 
 /** コマンドラインの引数（--target など）を読む */
 function parseArgs(argv: string[]): { target: SeedTarget; outputs?: string; yes: boolean } {
@@ -46,17 +55,23 @@ function parseArgs(argv: string[]): { target: SeedTarget; outputs?: string; yes:
   return { target, outputs: get("--outputs"), yes: argv.includes("--yes") };
 }
 
-const legacyMapSchema = z.object({
-  sets: z.array(
-    z.object({
-      id: z.string(),
-      group: z.enum(["sample", "mini", "full"]),
-      title: z.string(),
-      minutes: z.number().int().positive(),
-      questionIds: z.array(z.string()).min(1),
-    }),
-  ),
-});
+/**
+ * テーブルにある項目の id をすべて読む（Scan ＝ テーブルを端から端まで読む命令）。
+ * 1回で読める量に上限があるので、続き（LastEvaluatedKey）がなくなるまでくり返す。
+ * ExamSet は数十件しかないので、Scan でも負担はほとんどない。
+ */
+async function scanIds(ddb: DynamoDBDocumentClient, table: string): Promise<string[]> {
+  const ids: string[] = [];
+  let startKey: ScanCommandOutput["LastEvaluatedKey"];
+  do {
+    const res: ScanCommandOutput = await ddb.send(
+      new ScanCommand({ TableName: table, ProjectionExpression: "id", ExclusiveStartKey: startKey }),
+    );
+    for (const item of res.Items ?? []) ids.push(item.id as string);
+    startKey = res.LastEvaluatedKey;
+  } while (startKey);
+  return ids;
+}
 
 /**
  * 項目をまとめて書き込む（BatchWrite ＝ 1回に25件まで書ける命令）。
@@ -94,7 +109,7 @@ async function main() {
   // 問題ファイルを読み、形を確かめる（壊れたファイルを DB に入れないため）
   const bodies = listJsonNames(BODY_DIR).map((n) => questionBodySchema.parse(readJson(path.join(BODY_DIR, `${n}.json`))));
   const keys = listJsonNames(KEY_DIR).map((n) => questionKeySchema.parse(readJson(path.join(KEY_DIR, `${n}.json`))));
-  const sets: LegacySet[] = legacyMapSchema.parse(readJson(LEGACY_MAP_FILE)).sets;
+  const sets = setsFileSchema.parse(readJson(SETS_FILE)).sets;
 
   const plan = planSeed(bodies, keys, sets, args.target);
   console.log(`投入先：${args.target}（リージョン ${outputs.auth.aws_region}）`);
@@ -117,6 +132,12 @@ async function main() {
   await batchPut(ddb, t.Question, "Question", plan.questions);
   await batchPut(ddb, t.QuestionKey, "QuestionKey", plan.keys);
   await batchPut(ddb, t.ExamSet, "ExamSet", plan.examSets);
+
+  // sets.json にないセットを消す（ファイル先頭の説明）
+  const keep = new Set(plan.examSets.map((s) => s.id));
+  const stale = (await scanIds(ddb, t.ExamSet)).filter((id) => !keep.has(id));
+  for (const id of stale) await ddb.send(new DeleteCommand({ TableName: t.ExamSet, Key: { id } }));
+  if (stale.length > 0) console.log(`sets.json にないセット ${stale.length} 個を消しました（${stale.join("、")}）。`);
   console.log("投入が終わりました。");
 }
 

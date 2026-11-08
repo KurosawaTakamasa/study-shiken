@@ -5,6 +5,8 @@
   content/questions/body/ と key/ のすべてのファイルを読み込み、形式の誤りを探します。
   最後に、分野・難易度ごとの問題数の表を表示します。
   チェックの中身は lib/content-rules.ts にあります。
+  M3 から、セットのファイル（content/sets/sets.json）が構成ルールを守っているかも確かめます
+  （ルールは shared/set-builder.ts の checkSets）。問題を廃棄したのにセットを作り直し忘れた、などに気づけます。
 
   エラーが1つでもあれば、終了コード 1（失敗）で終わります。
   終了コード＝プログラムが終わるときに返す数字で、0 が成功、それ以外が失敗の意味です。
@@ -13,7 +15,12 @@
 
 import path from "node:path";
 
-import { BODY_DIR, KEY_DIR, listJsonNames, readJson } from "./lib/content-files";
+import fs from "node:fs";
+
+import { checkSets, toPool } from "../shared/set-builder";
+import { setsFileSchema } from "../shared/types/set-schema";
+
+import { BODY_DIR, KEY_DIR, SETS_FILE, listJsonNames, readJson } from "./lib/content-files";
 import { buildSummary, checkPool, type LoadedFile } from "./lib/content-rules";
 
 /** フォルダの中の JSON ファイルをすべて読み込む。JSON として読めないファイルはエラーに入れる */
@@ -38,6 +45,18 @@ function main(): void {
   const result = checkPool(bodyFiles, keyFiles);
   const errors = [...readErrors, ...result.errors];
 
+  // セットのファイル（なければ「作っていない」というエラー）
+  if (!fs.existsSync(SETS_FILE)) {
+    errors.push("content/sets/sets.json がありません（npm run content:build-sets で作ります）");
+  } else {
+    const parsed = setsFileSchema.safeParse(readJson(SETS_FILE));
+    if (!parsed.success) {
+      errors.push(`content/sets/sets.json の形が違います（${parsed.error.message}）`);
+    } else {
+      for (const e of checkSets(parsed.data.sets, toPool(result.bodies))) errors.push(`sets.json：${e}`);
+    }
+  }
+
   for (const line of buildSummary(result.bodies)) console.log(line);
   console.log("");
 
@@ -61,7 +80,7 @@ function main(): void {
     process.exit(1);
   }
 
-  console.log(`エラーなし（${bodyFiles.length} 問）`);
+  console.log(`エラーなし（${bodyFiles.length} 問。セットも構成ルールどおり）`);
 }
 
 main();

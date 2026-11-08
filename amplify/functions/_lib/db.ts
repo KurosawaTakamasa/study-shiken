@@ -19,10 +19,16 @@ import {
   DynamoDBDocumentClient,
   GetCommand,
   PutCommand,
+  QueryCommand,
+  ScanCommand,
+  UpdateCommand,
   type BatchGetCommandOutput,
+  type QueryCommandOutput,
+  type ScanCommandOutput,
 } from "@aws-sdk/lib-dynamodb";
 
 import type { EntitlementLike } from "../../../shared/entitlement";
+import type { HistoryRow, QuestionMeta } from "../../../shared/single-mode";
 import type { Choice, QuestionBody, QuestionKey } from "../../../shared/types/question";
 
 /*
@@ -52,7 +58,7 @@ export type ExamSetItem = {
   mode: "mock" | "practice";
   number: number;
   title: string;
-  minutes: number;
+  minutes: number | null; // 標準の試験時間。練習は制限なしなので null
   questionIds: string[];
   isFree: boolean;
 };
@@ -67,8 +73,14 @@ export async function getExamSet(setId: string): Promise<ExamSetItem | undefined
  * 何件かの項目を、id の順番どおりに読む（BatchGet ＝ まとめて読む命令）。
  * BatchGet は1回に100件までで、読めなかった分（UnprocessedKeys）が返ることもあるので、
  * 読み終わるまでくり返します。1件でも見つからなければエラーにします（データの誤り）。
+ * ただし allowMissing が true なら、見つからないものは飛ばします（解き直しの対象が、
+ * プールから外した問題だった場合など、なくてもおかしくない場面で使う）。
  */
-async function batchGetInOrder(table: string, ids: string[]): Promise<Record<string, unknown>[]> {
+async function batchGetInOrder(
+  table: string,
+  ids: string[],
+  allowMissing = false,
+): Promise<Record<string, unknown>[]> {
   const found = new Map<string, Record<string, unknown>>();
   for (let i = 0; i < ids.length; i += 100) {
     let keys: Record<string, unknown>[] | undefined = ids.slice(i, i + 100).map((id) => ({ id }));
@@ -80,10 +92,13 @@ async function batchGetInOrder(table: string, ids: string[]): Promise<Record<str
       keys = res.UnprocessedKeys?.[table]?.Keys;
     }
   }
-  return ids.map((id) => {
+  return ids.flatMap((id) => {
     const item = found.get(id);
-    if (!item) throw new Error(`問題 ${id} が見つかりません`);
-    return item;
+    if (!item) {
+      if (allowMissing) return [];
+      throw new Error(`問題 ${id} が見つかりません`);
+    }
+    return [item];
   });
 }
 
@@ -91,9 +106,12 @@ async function batchGetInOrder(table: string, ids: string[]): Promise<Record<str
  * 問題の本文を、出題順に読む。
  * DynamoDB の項目には、Amplify が付ける createdAt・updatedAt・__typename なども入っているので、
  * 画面に返す項目だけを取り出します（余計なものを返さないため）。
+ *
+ * @param ids 問題IDの一覧（この順で返す）
+ * @param allowMissing true なら、見つからない問題は飛ばす（省略時は見つからなければエラー）
  */
-export async function getBodies(ids: string[]): Promise<QuestionBody[]> {
-  const items = await batchGetInOrder(tableName("TABLE_QUESTION"), ids);
+export async function getBodies(ids: string[], allowMissing = false): Promise<QuestionBody[]> {
+  const items = await batchGetInOrder(tableName("TABLE_QUESTION"), ids, allowMissing);
   return items.map((q) => ({
     id: q.id,
     source: q.source,
@@ -186,4 +204,85 @@ export async function putModelItem(
       ...(condition ? { ConditionExpression: condition } : {}),
     }),
   );
+}
+
+/**
+ * すべての問題の「分類」だけを読む（1問ずつモードの絞り込みに使う）。
+ *
+ * Scan（テーブルを端から端まで読む命令）で、ProjectionExpression により id・分野・細かい分野・難易度だけを
+ * 取り出します。本文（blocks）まで返すと、Lambda に届くデータが大きくなるためです。
+ * ただし、DynamoDB の読み込みの料金は「項目全体の大きさ」で決まるので、料金は本文ごと読むのと同じです。
+ * 問題は200問ほどなので、1回あたりの費用はごくわずかです（増えてきたら、分類だけの一覧を別に持つ）。
+ */
+export async function listQuestionMetas(): Promise<QuestionMeta[]> {
+  const metas: QuestionMeta[] = [];
+  let startKey: ScanCommandOutput["LastEvaluatedKey"];
+  do {
+    const res: ScanCommandOutput = await ddb.send(
+      new ScanCommand({
+        TableName: tableName("TABLE_QUESTION"),
+        ProjectionExpression: "id, category, subCategory, difficulty",
+        ExclusiveStartKey: startKey,
+      }),
+    );
+    for (const item of res.Items ?? []) metas.push(item as QuestionMeta);
+    startKey = res.LastEvaluatedKey;
+  } while (startKey);
+  // Scan の順番は決まっていないので、ID の順に並べ直す（出す順番を毎回同じにするため）
+  return metas.sort((a, b) => a.id.localeCompare(b.id));
+}
+
+/**
+ * AnswerHistory の「userId ＋ answeredAt」の GSI の名前。
+ * GSI（グローバルセカンダリインデックス）＝ id 以外の項目で検索できるようにする、テーブルの索引。
+ * 名前は Amplify が data/resource.ts の secondaryIndexes から自動で付けたもの。
+ */
+const HISTORY_BY_USER_INDEX = "answerHistoriesByUserIdAndAnsweredAt";
+
+/**
+ * その人の解答の記録をすべて読む（GSI で userId を指定して Query する）。
+ * Query は1回で読める量に上限があるので、続き（LastEvaluatedKey）がなくなるまでくり返します。
+ *
+ * @param sub 本人の sub（event.identity から取り出したもの。画面から届いた値は使わない）
+ */
+export async function listHistory(sub: string): Promise<HistoryRow[]> {
+  const rows: HistoryRow[] = [];
+  let startKey: QueryCommandOutput["LastEvaluatedKey"];
+  do {
+    const res: QueryCommandOutput = await ddb.send(
+      new QueryCommand({
+        TableName: tableName("TABLE_ANSWER_HISTORY"),
+        IndexName: HISTORY_BY_USER_INDEX,
+        KeyConditionExpression: "userId = :sub",
+        ExpressionAttributeValues: { ":sub": sub },
+        ProjectionExpression: "id, questionId, correct, answeredAt, overcome",
+        ExclusiveStartKey: startKey,
+      }),
+    );
+    for (const item of res.Items ?? []) rows.push(item as HistoryRow);
+    startKey = res.LastEvaluatedKey;
+  } while (startKey);
+  return rows;
+}
+
+/**
+ * 解答の記録を「克服済み」（overcome = true）にする。
+ * 条件「userId が本人」を付けているのは、万一ほかの人の記録の id が混ざっても書き換えないため。
+ *
+ * @param ids 書き換える記録の id
+ * @param sub 本人の sub
+ */
+export async function markOvercome(ids: readonly string[], sub: string): Promise<void> {
+  const now = new Date().toISOString();
+  for (const id of ids) {
+    await ddb.send(
+      new UpdateCommand({
+        TableName: tableName("TABLE_ANSWER_HISTORY"),
+        Key: { id },
+        UpdateExpression: "SET overcome = :t, updatedAt = :u",
+        ConditionExpression: "userId = :sub",
+        ExpressionAttributeValues: { ":t": true, ":u": now, ":sub": sub },
+      }),
+    );
+  }
 }

@@ -29,11 +29,14 @@
 
 import { a, defineData, type ClientSchema } from "@aws-amplify/backend";
 
+import { getQuestions } from "../functions/get-questions/resource";
+import { getRetryQuestions } from "../functions/get-retry-questions/resource";
 import { getSet } from "../functions/get-set/resource";
 import { saveSession } from "../functions/save-session/resource";
 import { startSession } from "../functions/start-session/resource";
 import { submitAttempt } from "../functions/submit-attempt/resource";
 import { submitGuestAttempt } from "../functions/submit-guest-attempt/resource";
+import { submitSingle } from "../functions/submit-single/resource";
 
 /** API の操作をすべて止める（画面からは読むことも書くこともできない） */
 const NO_CLIENT_ACCESS = ["queries", "mutations", "subscriptions"] as const;
@@ -81,7 +84,7 @@ const schema = a.schema({
       mode: a.enum(["mock", "practice"]),
       number: a.integer().required(),
       title: a.string().required(),
-      minutes: a.integer().required(),
+      minutes: a.integer(), // 標準の試験時間（分）。練習は制限なしなので空
       questionIds: a.string().array().required(),
       isFree: a.boolean().required(),
     })
@@ -324,6 +327,34 @@ const schema = a.schema({
     .returns(a.json())
     .handler(a.handler.function(submitGuestAttempt))
     .authorization((allow) => [allow.guest(), allow.authenticated()]),
+
+  /*
+    1問ずつモード・解き直し（M3）。認可ルールは「ログインユーザー」までにして、
+    有料会員かどうかは Lambda の中で確かめる（AppSync の認可ルールでは、権利の期限までは分からないため）
+  */
+
+  /** 1問ずつモードの問題（分野・細かい分野・難易度で絞る。どれも省略できる） */
+  getQuestions: a
+    .query()
+    .arguments({ category: a.string(), subCategory: a.string(), difficulty: a.integer() })
+    .returns(a.json())
+    .handler(a.handler.function(getQuestions))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** 1問ずつモード・解き直しの採点 */
+  submitSingle: a
+    .mutation()
+    .arguments({ questionId: a.string().required(), chosen: a.string().required() })
+    .returns(a.json())
+    .handler(a.handler.function(submitSingle))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** 間違えた問題の解き直し（まちがえたまま克服していない問題） */
+  getRetryQuestions: a
+    .query()
+    .returns(a.json())
+    .handler(a.handler.function(getRetryQuestions))
+    .authorization((allow) => [allow.authenticated()]),
 });
 
 /** 画面のコードで使う型（generateClient<Schema>() のように使う） */

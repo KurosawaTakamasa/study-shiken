@@ -21,6 +21,9 @@ export const KEY_DIR = path.join(QUESTIONS_DIR, "key");
 /** バッチ（問題の作成・検証・レビューの単位）の一覧を置くフォルダ */
 export const BATCHES_DIR = path.join(QUESTIONS_DIR, "batches");
 
+/** 模擬試験・練習のセット（scripts/build-sets.ts が作る） */
+export const SETS_FILE = path.join(process.cwd(), "content", "sets", "sets.json");
+
 /** 既存リポジトリの問題と、新しい問題IDの対応表 */
 export const LEGACY_MAP_FILE = path.join(QUESTIONS_DIR, "legacy-map.json");
 

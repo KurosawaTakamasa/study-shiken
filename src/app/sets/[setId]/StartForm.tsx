@@ -21,18 +21,23 @@ import { useEffect, useState } from "react";
 
 import { createSession, TIME_OPTIONS } from "../../../../shared/exam-session";
 import { findInProgressSession, startUserSession } from "@/lib/api";
-import { loadLastResult, loadSession, saveSession } from "@/lib/guest-storage";
+import { loadSession, saveSession } from "@/lib/guest-storage";
+import { lastResultLabel, useLastResults } from "@/lib/use-last-results";
 import { useMounted } from "@/lib/use-mounted";
 
 /**
  * 試験時間の選択肢を作る。先頭は「標準」で、標準と同じ分数は重ねて出さない。
  *
- * @param defaultMinutes セットの標準の試験時間（分）
+ * @param defaultMinutes セットの標準の試験時間（分）。練習のように制限なしなら null
  * @returns 選択肢の一覧。value は <select> の値（文字列）、minutes は分数（null は制限なし）
  */
-function timeChoices(defaultMinutes: number): { value: string; label: string; minutes: number | null }[] {
+function timeChoices(defaultMinutes: number | null): { value: string; label: string; minutes: number | null }[] {
   return [
-    { value: "standard", label: `標準（${defaultMinutes}分）`, minutes: defaultMinutes },
+    {
+      value: "standard",
+      label: `標準（${defaultMinutes === null ? "制限なし" : `${defaultMinutes}分`}）`,
+      minutes: defaultMinutes,
+    },
     ...TIME_OPTIONS.filter((m) => m !== defaultMinutes).map((m) => ({
       value: m === null ? "none" : String(m),
       label: m === null ? "制限なし" : `${m}分`,
@@ -62,7 +67,7 @@ function newGuestSession(setId: string, questionCount: number, minutes: number |
  * 開始画面の操作部分。
  *
  * @param props.setId セットのID
- * @param props.defaultMinutes 標準の試験時間（分）
+ * @param props.defaultMinutes 標準の試験時間（分）。制限なしなら null
  * @param props.questionCount 問題数
  * @param props.isFree 無料のセットか
  */
@@ -73,7 +78,7 @@ export function StartForm({
   isFree,
 }: {
   setId: string;
-  defaultMinutes: number;
+  defaultMinutes: number | null;
   questionCount: number;
   isFree: boolean;
 }) {
@@ -93,7 +98,7 @@ export function StartForm({
   const { authStatus: rawStatus } = useAuthenticator((ctx) => [ctx.authStatus]);
   const authStatus = mounted ? rawStatus : "configuring";
   const signedIn = authStatus === "authenticated";
-  const lastResult = mounted ? loadLastResult(setId) : null;
+  const last = useLastResults([setId]); // 前回の結果（ゲストはこのブラウザ、ログイン中は DB から）
   const saved = mounted && !signedIn ? loadSession() : null;
   const guestResumable = saved && saved.setId === setId ? saved : null; // ゲストの、このセットの解答中のセッション
 
@@ -114,7 +119,8 @@ export function StartForm({
   }, [signedIn, setId]);
 
   const resumeId = signedIn ? serverResumable : (guestResumable?.sessionId ?? null);
-  const minutes = choices.find((c) => c.value === choice)?.minutes ?? defaultMinutes;
+  const picked = choices.find((c) => c.value === choice);
+  const minutes = picked ? picked.minutes : defaultMinutes;
 
   /** 開始ボタン */
   async function start() {
@@ -192,11 +198,10 @@ export function StartForm({
 
       <p className="mb-4 text-sm text-sub" data-testid="last-result">
         前回の結果：
-        {lastResult
-          ? `${lastResult.correctCount} / ${lastResult.total}問 正解` +
-            (lastResult.score !== null ? `（${lastResult.score}点）` : "") +
-            `　${new Date(lastResult.date).toLocaleDateString("ja-JP")}`
-          : "まだありません"}
+        {!last.ready
+          ? "読み込んでいます…"
+          : lastResultLabel(last.bySetId[setId]) +
+            (last.bySetId[setId] ? `　${new Date(last.bySetId[setId].date).toLocaleDateString("ja-JP")}` : "")}
       </p>
 
       {!signedIn && (

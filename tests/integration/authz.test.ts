@@ -9,10 +9,14 @@
     3. 権利のない利用者（ゲスト・無料会員）が、有料セットの本文・解説を取れない
     4. 締め切り（deadline＋猶予）を過ぎて送られた解答は採点に使われず、保存済みの解答で採点される
     5. 2回目の提出は拒否される
+    6. 1問ずつモード・解き直し（M3）は、ゲスト・無料会員には使えない。有料会員は絞り込みと克服済みが動く
 
   画面と同じ Amplify のライブラリで API を呼び、AppSync・Lambda の認可が本当に効いているかを見ます。
   （単体テスト〈npm run test〉とは別に実行します。AWS への通信があり、時間がかかるため）
 */
+
+import fs from "node:fs";
+import path from "node:path";
 
 import { UpdateCommand } from "@aws-sdk/lib-dynamodb";
 import { Amplify } from "aws-amplify";
@@ -29,8 +33,8 @@ import { adminDdb, ensureTestUser, setPremium, type TestUser } from "./test-user
 Amplify.configure(outputs);
 const client = generateClient<Schema>();
 
-const FREE_SET = "full-01"; // 無料セット（20問）
-const PAID_SET = "full-02"; // 有料セット
+const FREE_SET = "mock-01"; // 無料セット（模擬試験 第1回。20問）
+const PAID_SET = "mock-02"; // 有料セット
 
 /** API の結果からデータを取り出す。エラーなら例外にする（Lambda のメッセージ付き） */
 function unwrap(res: { data?: unknown; errors?: { message: string }[] }): Record<string, unknown> {
@@ -195,5 +199,87 @@ describe("締め切りと2回目の提出", () => {
 
     // 2回目の提出は拒否される
     await expect(client.mutations.submitAttempt({ sessionId }).then(unwrap)).rejects.toThrow(/提出済み/);
+  });
+});
+
+// ---------------------------------------------------------------
+// 1問ずつモード・間違えた問題の解き直し（M3）
+// ---------------------------------------------------------------
+
+/** 手元の問題ファイルを読む（テストの答え合わせ用。正解はテストの側だけが知っている） */
+function readContent(kind: "body" | "key", id: string) {
+  return JSON.parse(fs.readFileSync(path.join("content", "questions", kind, `${id}.json`), "utf8"));
+}
+
+/** 手元の問題ファイルから、条件に合う問題の数を数える */
+function countLocal(pred: (b: { category: string; difficulty: number }) => boolean): number {
+  return fs
+    .readdirSync(path.join("content", "questions", "body"))
+    .map((f) => readContent("body", f.replace(/\.json$/, "")))
+    .filter((b) => b.status !== "discarded" && pred(b)).length;
+}
+
+describe("1問ずつモード・解き直し（M3）", () => {
+  it("ゲストは、3つとも呼べない（AppSync の認可ルールで断られる）", async () => {
+    await signOut();
+    const guest = { authMode: "identityPool" as const };
+    await expect(client.queries.getQuestions({}, guest).then(unwrap)).rejects.toBeTruthy();
+    await expect(client.queries.getRetryQuestions(guest).then(unwrap)).rejects.toBeTruthy();
+    await expect(client.mutations.submitSingle({ questionId: "sec-0001", chosen: "ア" }, guest).then(unwrap)).rejects.toBeTruthy();
+  });
+
+  it("無料会員は、3つとも断られる（本文・解説は返らない）", async () => {
+    await loginAs(free);
+    await expect(client.queries.getQuestions({}).then(unwrap)).rejects.toThrow(/有料会員/);
+    await expect(client.queries.getRetryQuestions().then(unwrap)).rejects.toThrow(/有料会員/);
+    await expect(client.mutations.submitSingle({ questionId: "sec-0001", chosen: "ア" }).then(unwrap)).rejects.toThrow(/有料会員/);
+  });
+
+  it("有料会員：分野・難易度で絞り込める。正解・解説は含まれない", async () => {
+    await loginAs(premium);
+    const res = unwrap(await client.queries.getQuestions({ category: "security", difficulty: 1 }));
+    const expected = countLocal((b) => b.category === "security" && b.difficulty === 1);
+    expect(res.total).toBe(expected);
+    const questions = res.questions as { body: Record<string, unknown> }[];
+    expect(questions.length).toBe(Math.min(expected, 10));
+    for (const q of questions) {
+      expect(q.body.category).toBe("security");
+      expect(q.body.difficulty).toBe(1);
+    }
+    // 正解・解説の項目が混ざっていない
+    const text = JSON.stringify(res);
+    expect(text).not.toMatch(/"answer"|"aim"|"choiceNotes"/);
+  });
+
+  it("有料会員：決まっていない条件・選択肢の範囲の外の答えは断られる", async () => {
+    await loginAs(premium);
+    await expect(client.queries.getQuestions({ category: "network" }).then(unwrap)).rejects.toThrow(/条件/);
+    const body = readContent("body", "sec-0002");
+    const outside = ["ア", "イ", "ウ", "エ", "オ", "カ", "キ", "ク", "ケ", "コ"][body.optionCount];
+    await expect(client.mutations.submitSingle({ questionId: "sec-0002", chosen: outside }).then(unwrap)).rejects.toThrow(/範囲/);
+  });
+
+  it("有料会員：まちがえると解き直しの対象になり、正解すると「克服済み」になって外れる", async () => {
+    await loginAs(premium);
+    const id = "sec-0001";
+    const answer = readContent("key", id).answer as string;
+    const wrong = answer === "ア" ? "イ" : "ア";
+
+    const miss = unwrap(await client.mutations.submitSingle({ questionId: id, chosen: wrong }));
+    expect(miss.correct).toBe(false);
+    expect((miss.key as { answer: string }).answer).toBe(answer); // 採点のあとには解説が返る
+
+    const retry1 = unwrap(await client.queries.getRetryQuestions());
+    const ids1 = (retry1.questions as { id: string }[]).map((q) => q.id);
+    // 10問より多くまちがえていると、先頭の10問に入らないことがあるので、数でも確かめる
+    expect(ids1.includes(id) || (retry1.total as number) > 10).toBe(true);
+
+    const hit = unwrap(await client.mutations.submitSingle({ questionId: id, chosen: answer }));
+    expect(hit.correct).toBe(true);
+    expect(hit.overcame).toBe(true);
+
+    const retry2 = unwrap(await client.queries.getRetryQuestions());
+    expect((retry2.questions as { id: string }[]).some((q) => q.id === id)).toBe(false);
+    expect(retry2.total).toBe((retry1.total as number) - 1);
   });
 });

@@ -6,7 +6,9 @@ import { describe, expect, it } from "vitest";
 
 import type { QuestionBody, QuestionKey, QuestionStatus, SubCategory } from "../../shared/types/question";
 
-import { planSeed, rejectReason, type LegacySet } from "./seed-plan";
+import type { BuiltSet } from "../../shared/set-builder";
+
+import { planSeed, rejectReason } from "./seed-plan";
 
 /** テスト用の問題本文を作る */
 function body(id: string, status: QuestionStatus, subCategory: SubCategory = "array"): QuestionBody {
@@ -28,12 +30,14 @@ function key(id: string): QuestionKey {
   return { id, answer: "ア", aim: "ねらい", expl: [], choiceNotes: [] };
 }
 
-const set = (id: string, questionIds: string[]): LegacySet => ({
+const set = (id: string, questionIds: string[], isFree = false): BuiltSet => ({
   id,
-  group: "full",
+  mode: "mock",
+  number: Number(id.slice(-2)),
   title: id,
   minutes: 100,
   questionIds,
+  isFree,
 });
 
 describe("rejectReason", () => {
@@ -60,20 +64,18 @@ describe("planSeed", () => {
   const keys = [key("alg-0001"), key("alg-0002")];
 
   it("本番：投入しない問題を含むセットがあれば、エラーにする（投入を止める）", () => {
-    const plan = planSeed(bodies, keys, [set("full-01", ["alg-0001", "alg-0002"])], "production");
+    const plan = planSeed(bodies, keys, [set("mock-01", ["alg-0001", "alg-0002"])], "production");
     expect(plan.questions.map((q) => q.id)).toEqual(["alg-0001"]);
     expect(plan.skipped.map((s) => s.id)).toEqual(["alg-0002"]);
     expect(plan.errors).toHaveLength(1);
     expect(plan.examSets).toHaveLength(0);
   });
 
-  it("sandbox：全問とセットを入れる。無料セットの印と第○回の番号を付ける", () => {
-    const plan = planSeed(bodies, keys, [set("full-01", ["alg-0001"]), set("full-02", ["alg-0002"])], "sandbox");
+  it("sandbox：全問とセットを入れる。セットの中身（無料の印・番号）は sets.json のまま", () => {
+    const sets = [set("mock-01", ["alg-0001"], true), set("mock-02", ["alg-0002"])];
+    const plan = planSeed(bodies, keys, sets, "sandbox");
     expect(plan.errors).toEqual([]);
-    expect(plan.examSets.map((s) => [s.id, s.number, s.isFree, s.mode])).toEqual([
-      ["full-01", 1, true, "mock"],
-      ["full-02", 2, false, "mock"],
-    ]);
+    expect(plan.examSets).toEqual(sets);
   });
 
   it("正解・解説のファイルがない問題は、エラーにする", () => {

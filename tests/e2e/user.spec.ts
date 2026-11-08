@@ -23,13 +23,13 @@ test("ログインして解き、途中保存から再開して提出すると�
   page.on("dialog", (d) => d.accept()); // ページ離脱の確認などは自動で OK にする
 
   // ログイン（Amplify UI の Authenticator）
-  await page.goto("/login?next=/sets/full-01");
+  await page.goto("/login?next=/sets/mock-01");
   await page.getByLabel("Eメール").or(page.getByLabel("メールアドレス")).first().fill(user.email);
   await page.getByLabel("パスワード", { exact: true }).fill(user.password);
   await page.getByRole("button", { name: "サインイン" }).first().click();
 
   // 戻り先（開始画面）に移動し、ヘッダーが「ログイン中」になる
-  await expect(page).toHaveURL(/\/sets\/full-01/);
+  await expect(page).toHaveURL(/\/sets\/mock-01/);
   await expect(page.getByText("ログイン中")).toBeVisible();
 
   // 有料セットは、無料会員には開始できない（サーバーが断る）
