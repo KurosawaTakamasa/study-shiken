@@ -63,6 +63,7 @@ flowchart LR
 | すべての実装（M0〜M14） | Claude Code（スキル `kamokub-dev`） |
 | 問題の作成 | Claude Code（スキル `kamokub-question-author`） |
 | 問題の検証 | Claude Code の**別セッション**（スキル `kamokub-question-verify`） |
+| SNS（X・インスタグラム）の PR 投稿の企画と下書き | Claude Code（スキル `kamokub-marketing`）。投稿そのものは開発者 |
 | レビュー、動作確認、抜き取りで問題の目視確認 | 開発者 |
 | 下記の手作業 | 開発者 |
 

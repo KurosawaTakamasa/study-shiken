@@ -112,7 +112,7 @@ docs/progress.md       進捗チェックリスト（作業のたびに更新）
 ## 作業の進め方（概要）
 
 - 実装は `docs/spec/08-roadmap.md` のマイルストーン（M0〜M14）の順に進める。**1回の作業は1マイルストーン以内**。
-- 詳しい手順はスキル `kamokub-dev` を使う。問題の作成・検証はスキル `kamokub-question-author` と `kamokub-question-verify` を使う。
+- 詳しい手順はスキル `kamokub-dev` を使う。問題の作成・検証はスキル `kamokub-question-author` と `kamokub-question-verify`、SNS の PR 投稿の下書きはスキル `kamokub-marketing` を使う。
 - 各マイルストーンの終わりに、`build`・`lint`・`test` が通ることを確認し、`docs/progress.md` を更新してからコミットする。
 - 仕様にないことを決める必要が出たら、勝手に決めずに `docs/spec/00-overview.md` の「要確認事項」に追記して、開発者に質問する。
 - 開発者が手作業でやるべきこと（アカウント作成、本人確認、ドメイン購入など）は代わりにやろうとせず、手順を示して待つ。
