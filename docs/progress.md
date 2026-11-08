@@ -37,7 +37,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [ ] ドメイン購入（Route 53）
 - [ ] SES 本番利用申請
 - [ ] X・インスタグラムの配信用アカウントと API の準備（`docs/sns/account-setup.md`。M1.5 の前に）
-- [ ] AWS のログインのし直し（`aws sso login --profile kamokub`。2026-11-08 に期限切れを確認）
+- [ ] AWS のログインのし直し（`aws login`。2026-11-08 に期限切れを確認）
 - [ ] 就業規則の確認
 
 ## 残っている課題・メモ
@@ -72,4 +72,4 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - `@aws-amplify/adapter-nextjs` 1.8.1：peerDependencies が `next >=13.5.0 <17.0.0` で、Next.js 16 に対応している。
   - Amplify Hosting：公式の対応表（Amplify support for Next.js）は「Next.js 15 まで」。Next.js 16 の記載はない。非対応の機能に「Next.js streaming」「On-Demand ISR」「Edge」がある。このアプリは Cache Components（Suspense で後から流し込む部分あり）を使っている。
   - Lambda の Node.js：正式版は `nodejs24.x`（2028-04-30 まで）と `nodejs22.x`。`nodejs26.x` はプレビュー（本番には使わないよう案内あり。正式版は 2026年11月の予定）。手元は v26 なので、Lambda は Node.js 24 にし、型の確認は `@types/node` ^24 のままにする。
-  - AWS CLI のログイン（`kamokub`）が期限切れ。sandbox の起動には `aws sso login --profile kamokub` が必要。
+  - AWS CLI のログインが期限切れ。sandbox の起動の前に、開発者が `aws login` を実行する。

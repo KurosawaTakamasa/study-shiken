@@ -66,7 +66,7 @@
 - Amplify Gen 2 の最小のバックエンド：Lambda `snsDailyPost`、EventBridge Scheduler（毎日 7:30）、`SnsPostLog`、X・インスタグラムのキーの `secret()`
 - 投稿の処理は、X・インスタグラムの API の呼び出しを差し替えられる形にして、単体テストでは本物の API を呼ばない
 
-**開発者の手作業**：X・インスタグラムのアカウントと API の準備（`docs/sns/account-setup.md`）、AWS のログイン（`aws sso login --profile kamokub`）、キーの登録、最初の配信専用の問題のレビューと `queue.json` の承認
+**開発者の手作業**：X・インスタグラムのアカウントと API の準備（`docs/sns/account-setup.md`）、AWS のログイン（`aws login`）、キーの登録、最初の配信専用の問題のレビューと `queue.json` の承認
 
 **完了条件**
 - `/q/sns-0001` で解答・採点・解説が動き、`/q/alg-0001` などは 404（Playwright）
