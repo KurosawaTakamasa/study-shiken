@@ -1,0 +1,35 @@
+# ================================================================
+# Amplify Hosting のビルドの手順
+# ================================================================
+# GitHub にブランチを push すると、Amplify Hosting がこの手順でバックエンドと画面をビルドして公開します。
+#
+#   backend  … amplify/ の定義どおりに、そのブランチ専用のバックエンド（Cognito・DynamoDB・Lambda）を作る・更新する。
+#              ampx pipeline-deploy は、Amplify Hosting の中で使うためのデプロイの命令。
+#              終わると amplify_outputs.json が作られ、画面のビルドがそれを読み込む。
+#   frontend … Next.js をビルドする（npm run build）。.next フォルダが公開される。
+#
+# npm ci ＝ package-lock.json に書かれたとおりの版を、きっちり入れ直す命令（npm install より再現性が高い）。
+# 注意：Amplify Hosting の公式の対応表は Next.js 15 までで、Next.js 16 は試しのデプロイで動作を確かめる
+#       （docs/spec/00-overview.md の要確認事項 Q6）。
+version: 1
+backend:
+  phases:
+    build:
+      commands:
+        - node --version
+        - npm ci --cache .npm --prefer-offline
+        - npx ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID
+frontend:
+  phases:
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - "**/*"
+  cache:
+    paths:
+      - .next/cache/**/*
+      - .npm/**/*
+      - node_modules/**/*
