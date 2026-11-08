@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Amplify が sandbox の起動時に自動で作るファイル（ビルド済みの Lambda など）。自分で書くコードではないので調べない
+    ".amplify/**",
   ]),
 ]);
 

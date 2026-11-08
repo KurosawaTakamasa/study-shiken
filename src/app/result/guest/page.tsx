@@ -9,7 +9,7 @@
   M2 以降、ログインしている人の結果はサーバーに保存し、/result/[attemptId] で表示します。
 */
 
-import { ResultScreen } from "./ResultScreen";
+import { ResultScreen } from "@/components/result/ResultScreen";
 
 export const metadata = { title: "結果" };
 

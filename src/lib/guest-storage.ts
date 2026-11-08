@@ -27,7 +27,7 @@ import { z } from "zod";
 
 import type { ExamSession } from "../../shared/exam-session";
 import { CHOICES } from "../../shared/types/question";
-import type { GuestResult } from "@/types/exam";
+import type { AttemptResult, GuestResult } from "@/types/exam";
 
 /*
   保存するときの名前（キー）。ほかのサイトやアプリの値と混ざらないよう、先頭に "kamokub:" を付けます。
@@ -208,4 +208,29 @@ export function saveGuestResult(r: GuestResult): boolean {
 export function loadGuestResult(): GuestResult | null {
   // 形を確かめたうえで、GuestResult として扱う（上のコメントのとおり、細部までは確かめない）
   return parseWith(guestResultSchema, read(session, GUEST_RESULT_KEY)) as GuestResult | null;
+}
+
+// ---------------------------------------------------------------
+// ログインユーザーの採点結果（/result/<受験ID> で表示する）
+// ---------------------------------------------------------------
+
+/*
+  ログインユーザーの結果は、Attempt・AnswerHistory としてサーバーにも保存されています。
+  ただ、正解・解説をもう一度サーバーから受け取る API（getReview）は M9 で作るので、
+  M2 では、提出のときに受け取った結果（正解・解説を含む）を、このタブの sessionStorage に入れて表示します。
+  タブを閉じたあとに開くと、得点などの記録だけを表示します（/result/[attemptId] の説明）。
+*/
+const ATTEMPT_RESULT_PREFIX = "kamokub:attempt-result:";
+
+/** ログインユーザーの採点結果を保存する */
+export function saveAttemptResult(r: AttemptResult): boolean {
+  return write(session, ATTEMPT_RESULT_PREFIX + r.attemptId, JSON.stringify(r));
+}
+
+/** ログインユーザーの採点結果を読む。なければ null */
+export function loadAttemptResult(attemptId: string): AttemptResult | null {
+  return parseWith(
+    guestResultSchema.and(z.object({ attemptId: z.string(), late: z.boolean() }).loose()),
+    read(session, ATTEMPT_RESULT_PREFIX + attemptId),
+  ) as AttemptResult | null;
 }

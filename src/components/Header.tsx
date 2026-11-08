@@ -1,0 +1,73 @@
+"use client";
+/*
+  ================================================================
+  Header：すべての画面の上に出す帯（アプリ名・ログイン状態・ログアウト）
+  ================================================================
+  ログイン状態は、AmplifyClient の Authenticator.Provider から useAuthenticator で読みます。
+  authStatus は "configuring"（確認中）・"authenticated"（ログイン中）・"unauthenticated"（ゲスト）のどれかです。
+
+  解答中の画面（/exam/...）では、問題に集中できるよう、この帯は出しません
+  （解答画面には、残り時間などを載せた専用の帯がある）。
+  "use client" にしているのは、ログイン状態と今の URL を、ブラウザ側で読むためです。
+*/
+
+import { useAuthenticator } from "@aws-amplify/ui-react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+
+import { useMounted } from "@/lib/use-mounted";
+
+/** ヘッダー */
+export function Header() {
+  const pathname = usePathname();
+  const router = useRouter();
+  /*
+    useAuthenticator の引数（関数）には「どの値が変わったら描き直すか」を書きます。
+    ここでは authStatus（ログイン状態）が変わったときだけ描き直します。
+  */
+  const { authStatus: rawStatus, signOut } = useAuthenticator((ctx) => [ctx.authStatus]);
+  /*
+    サーバーで HTML を作るときは、ログイン状態が分からない（"configuring"）。
+    ブラウザの最初の表示でもそれに合わせないと、サーバーとブラウザで表示が食い違ってエラーになるので、
+    ブラウザで表示が始まるまでは "configuring" として扱う（use-mounted.ts の説明を参照）。
+  */
+  const mounted = useMounted();
+  const authStatus = mounted ? rawStatus : "configuring";
+
+  if (pathname.startsWith("/exam/")) return null;
+
+  return (
+    <header className="bg-navy text-white">
+      <div className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-2">
+        <Link href="/" className="font-bold">
+          科目B演習（仮称）
+        </Link>
+        <Link href="/mock" className="text-sm underline-offset-2 hover:underline">
+          セット一覧
+        </Link>
+        <div className="ml-auto flex items-center gap-3 text-sm">
+          {authStatus === "authenticated" && (
+            <>
+              <span>ログイン中</span>
+              <button
+                type="button"
+                onClick={() => {
+                  signOut();
+                  router.push("/");
+                }}
+                className="rounded border border-white/60 px-3 py-1"
+              >
+                ログアウト
+              </button>
+            </>
+          )}
+          {authStatus === "unauthenticated" && (
+            <Link href="/login" className="rounded bg-white px-3 py-1 font-bold text-navy">
+              ログイン・新規登録
+            </Link>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}

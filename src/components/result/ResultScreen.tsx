@@ -11,34 +11,51 @@
     - 問題番号ごとの正誤一覧（押すと、その問題の解説へ移動）
     - 全問の解説。「不正解の問題だけ」に絞り込める。「問題文を見る」で問題と解説を並べて表示
 
+  ゲストの結果（/result/guest）と、ログインユーザーの結果（/result/<受験ID>）の両方で使います。
+  どちらも、提出のときに受け取った結果（正解・解説を含む）を、そのタブの sessionStorage から読みます。
+  ログインユーザーの結果がタブにない（別のタブで開いた等）ときは、サーバーに保存された記録
+  （得点・正解数）だけを表示します（AttemptSummary）。解説をもう一度見る機能は M9 で作ります。
+
   "use client" にしているのは、sessionStorage を読むことと、絞り込み・開閉のボタンがあるためです。
 */
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
-import { formatDuration } from "../../../../shared/exam-session";
-import type { CategoryStat } from "../../../../shared/grading";
+import { formatDuration } from "../../../shared/exam-session";
+import type { CategoryStat } from "../../../shared/grading";
 import { ExplanationView } from "@/components/question/ExplanationView";
 import { QuestionView } from "@/components/question/QuestionView";
-import { loadFontScale, loadGuestResult } from "@/lib/guest-storage";
+import { loadAttemptResult, loadFontScale, loadGuestResult } from "@/lib/guest-storage";
 import { useMounted } from "@/lib/use-mounted";
 import { CATEGORY_LABELS, SUB_CATEGORY_LABELS } from "@/types/question";
 
-/** 結果画面 */
-export function ResultScreen() {
+import { AttemptSummary } from "./AttemptSummary";
+
+/**
+ * 結果画面。
+ *
+ * @param props.attemptId ログインユーザーの受験ID。省略したらゲストの結果を表示する
+ */
+export function ResultScreen({ attemptId }: { attemptId?: string }) {
   const mounted = useMounted();
   /*
     useMemo ＝ 計算した値を覚えておき、[] の中の値が変わったときだけ計算し直すフック。
     sessionStorage の JSON は大きい（問題本文と解説を含む）ので、描き直すたびに読み直さないようにしています。
   */
-  const data = useMemo(() => (mounted ? loadGuestResult() : null), [mounted]);
+  const data = useMemo(
+    () => (!mounted ? null : attemptId ? loadAttemptResult(attemptId) : loadGuestResult()),
+    [mounted, attemptId],
+  );
   const fontScale = useMemo(() => (mounted ? loadFontScale() : 100), [mounted]);
   const [onlyWrong, setOnlyWrong] = useState(false);
   const [openQuestions, setOpenQuestions] = useState<Set<number>>(new Set()); // 「問題文を見る」を開いている問題番号
 
   if (!mounted) {
     return <p className="p-8 text-center text-sub">読み込んでいます…</p>;
+  }
+  if (!data && attemptId) {
+    return <AttemptSummary attemptId={attemptId} />;
   }
   if (!data) {
     return (
@@ -69,6 +86,22 @@ export function ResultScreen() {
       <p className="mb-6 text-sm text-sub">
         提出：{new Date(data.submittedAt).toLocaleString("ja-JP")}　かかった時間：{formatDuration(data.durationSec)}
       </p>
+
+      {"late" in data && data.late === true && (
+        // 締め切り（終了時刻＋猶予）を過ぎて届いた提出は、保存されていた解答で採点している（02-data-model.md 2-7）
+        <p className="mb-4 rounded border border-accent bg-orange-50 px-3 py-2 text-sm" role="status">
+          時間を過ぎて届いたため、保存されていた解答で採点しました。
+        </p>
+      )}
+      {!attemptId && (
+        <p className="mb-4 text-sm text-sub">
+          この結果は保存されていません（このタブを閉じると消えます）。
+          <Link href="/login" className="text-navy underline">
+            ログインすると、結果を記録できます
+          </Link>
+          。
+        </p>
+      )}
 
       {/* 得点 */}
       <section className="mb-6 rounded-md border border-line bg-paper p-5" aria-label="得点" data-testid="score">

@@ -9,6 +9,11 @@ export default defineConfig({
   testDir: "tests/e2e",
   // 1つのテストの制限時間。開発サーバーは最初に開いたページのコンパイルに時間がかかるので、長めにしている
   timeout: 60_000,
+  /*
+    expect（画面に〜が出るのを待つ）の待ち時間。M2 から画面が AWS の API（Lambda）を呼ぶようになり、
+    最初の呼び出しは Lambda の起動（コールドスタート）で数秒かかることがあるので、標準の5秒より長くする
+  */
+  expect: { timeout: 20_000 },
   use: {
     baseURL: "http://localhost:3000", // page.goto("/") と書いたときの基準の URL
   },

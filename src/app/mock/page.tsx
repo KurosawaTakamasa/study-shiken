@@ -3,7 +3,8 @@
   /mock：セットの一覧
   ================================================================
   M1 では、学校用アプリの12セット（お試し・5問ミニテスト・本番形式）を、まとまりごとに並べます。
-  M3 で、模擬試験のセット（/mock）と練習のセット（/practice）に分け、有料セットに鍵マークを付けます。
+  M3 で、模擬試験のセット（/mock）と練習のセット（/practice）に分けます。
+  有料のセットには鍵マーク（🔒）を付けています（M2 から）。
 
   この画面のデータ（セットの一覧）は、だれが見ても同じで、利用者ごとに変わりません。
   そのため、ビルドのときに HTML を作っておく「静的なページ」になります（毎回サーバーで作らないので速い）。
@@ -38,7 +39,11 @@ export default function SetListPage() {
                     href={`/sets/${s.id}`}
                     className="flex items-center justify-between rounded-md border border-line bg-paper px-4 py-3 hover:border-navy"
                   >
-                    <span className="font-bold">{s.title}</span>
+                    <span className="font-bold">
+                      {s.title}
+                      {/* 無料・有料は、色ではなく文字と記号で示す */}
+                      <span className="ml-2 text-xs font-normal text-sub">{s.isFree ? "無料" : "🔒 有料"}</span>
+                    </span>
                     <span className="text-sm text-sub">
                       {s.questionIds.length}問・{s.minutes}分
                     </span>

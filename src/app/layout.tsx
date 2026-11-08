@@ -14,6 +14,11 @@
 
 import type { Metadata } from "next";
 
+import { Suspense } from "react";
+
+import { AmplifyClient } from "@/components/AmplifyClient";
+import { Header } from "@/components/Header";
+
 import "./globals.css";
 
 /*
@@ -36,7 +41,19 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ja" className="h-full">
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {/*
+          AmplifyClient で全体を包むと、どの画面からもログイン状態を読めるようになります。
+          Header は今の URL（usePathname）を読むので、Cache Components の決まりに従って
+          <Suspense> で囲んでいます（URL は、アクセスされるまで分からない値のため）。
+        */}
+        <AmplifyClient>
+          <Suspense fallback={null}>
+            <Header />
+          </Suspense>
+          {children}
+        </AmplifyClient>
+      </body>
     </html>
   );
 }

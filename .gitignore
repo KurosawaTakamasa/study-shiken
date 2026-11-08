@@ -42,6 +42,8 @@ next-env.d.ts
 
 # amplify（自動で作られる接続情報。環境ごとに違うので Git に入れない）
 amplify_outputs.json
+# Amplify が sandbox の起動時に自動で作るフォルダ
+.amplify/
 
 # playwright（テスト結果の出力）
 /test-results/

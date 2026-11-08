@@ -4,17 +4,23 @@
   開始画面の下半分：試験時間の選択・前回の結果・開始／再開ボタン
   ================================================================
   "use client" ＝ この部品を「ブラウザで動く部品（クライアントコンポーネント）」にする印です。
-  この部品は localStorage（ブラウザの保存場所）を読み書きし、ボタンを押したときに動くので、
-  サーバーではなくブラウザで動かす必要があります。
+  ログイン状態や localStorage（ブラウザの保存場所）を読み、ボタンを押したときに動くので、
+  ブラウザで動かす必要があります。
 
-  開始ボタンを押すと、新しいセッション（解答・見直しチェック・終了時刻）を作って localStorage に保存し、
-  解答画面（/exam/セッションID）へ移動します。
+  ■ 開始のしかた（M2 から）
+    ログインしている人 … サーバーの startSession を呼んでセッションを作る。終了時刻もサーバーが決める。
+                         途中の解答はサーバーに保存され、結果も記録される
+    ゲスト             … 無料セットだけ解ける。セッションはブラウザ（localStorage）に保存し、結果は記録しない
+    ゲストが有料セットを開いたとき … ログインを案内する（サーバーでも断るので、ボタンを隠すだけではない）
 */
 
+import { useAuthenticator } from "@aws-amplify/ui-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { createSession, TIME_OPTIONS } from "../../../../shared/exam-session";
+import { findInProgressSession, startUserSession } from "@/lib/api";
 import { loadLastResult, loadSession, saveSession } from "@/lib/guest-storage";
 import { useMounted } from "@/lib/use-mounted";
 
@@ -36,10 +42,9 @@ function timeChoices(defaultMinutes: number): { value: string; label: string; mi
 }
 
 /**
- * 新しいセッションを、今の時刻で作る。
+ * ゲスト用の新しいセッションを、今の時刻で作る。
  *
  * セッションIDは、crypto.randomUUID()（ブラウザが用意している、推測されにくいランダムな ID を作る関数）で作ります。
- * M2 でログインユーザーのセッションをサーバーに保存するとき、ほかの人に ID を当てられないようにするためです。
  *
  * 部品の外に置いているのは、Date.now() や乱数のように「呼ぶたびに結果が変わる関数」を部品の中に書くと、
  * React のルール（部品は、同じ入力なら同じ表示を返す）の検査（lint）に引っかかるためです。
@@ -49,7 +54,7 @@ function timeChoices(defaultMinutes: number): { value: string; label: string; mi
  * @param questionCount 問題数
  * @param minutes 試験時間（分）。null なら制限なし
  */
-function newSession(setId: string, questionCount: number, minutes: number | null) {
+function newGuestSession(setId: string, questionCount: number, minutes: number | null) {
   return createSession(crypto.randomUUID(), setId, questionCount, minutes, Date.now());
 }
 
@@ -59,15 +64,18 @@ function newSession(setId: string, questionCount: number, minutes: number | null
  * @param props.setId セットのID
  * @param props.defaultMinutes 標準の試験時間（分）
  * @param props.questionCount 問題数
+ * @param props.isFree 無料のセットか
  */
 export function StartForm({
   setId,
   defaultMinutes,
   questionCount,
+  isFree,
 }: {
   setId: string;
   defaultMinutes: number;
   questionCount: number;
+  isFree: boolean;
 }) {
   /*
     useRouter ＝ プログラムから画面を移動するためのフック。router.push("/…") で移動できる。
@@ -76,39 +84,88 @@ export function StartForm({
   const router = useRouter();
   const choices = timeChoices(defaultMinutes);
   const [choice, setChoice] = useState("standard");
+  const [busy, setBusy] = useState(false); //       開始の処理中（ボタンを2回押せないようにする）
+  const [error, setError] = useState(""); //        サーバーに断られたときのメッセージ
+  const [serverResumable, setServerResumable] = useState<string | null>(null); // ログイン中の人の、解答中のセッションID
 
-  // localStorage は、ブラウザで表示が始まってから読む（use-mounted.ts の説明を参照）
+  // localStorage とログイン状態は、ブラウザで表示が始まってから読む（use-mounted.ts の説明を参照）
   const mounted = useMounted();
+  const { authStatus: rawStatus } = useAuthenticator((ctx) => [ctx.authStatus]);
+  const authStatus = mounted ? rawStatus : "configuring";
+  const signedIn = authStatus === "authenticated";
   const lastResult = mounted ? loadLastResult(setId) : null;
-  const saved = mounted ? loadSession() : null;
-  const resumable = saved && saved.setId === setId ? saved : null; // このセットの、解答中のセッション
+  const saved = mounted && !signedIn ? loadSession() : null;
+  const guestResumable = saved && saved.setId === setId ? saved : null; // ゲストの、このセットの解答中のセッション
 
-  /** 開始ボタン：新しいセッションを作って、解答画面へ移動する */
-  function start() {
-    // 別のセットを解答中なら、上書きしてよいかを確かめる（保存できるセッションは1つだけのため）
+  // ログインしている人は、サーバーに「このセットの解答中のセッション」があるかを確かめる
+  useEffect(() => {
+    if (!signedIn) return;
+    let cancelled = false;
+    findInProgressSession(setId)
+      .then((s) => {
+        if (!cancelled) setServerResumable(s?.id ?? null);
+      })
+      .catch(() => {
+        // 確かめられなくても、新しく始めることはできるので、何もしない
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [signedIn, setId]);
+
+  const resumeId = signedIn ? serverResumable : (guestResumable?.sessionId ?? null);
+  const minutes = choices.find((c) => c.value === choice)?.minutes ?? defaultMinutes;
+
+  /** 開始ボタン */
+  async function start() {
+    if (resumeId && !window.confirm("このセットの途中の解答は使わずに、最初から始めますか？")) return;
+    setError("");
+
+    if (signedIn) {
+      setBusy(true);
+      try {
+        const s = await startUserSession(setId, minutes);
+        router.push(`/exam/${s.sessionId}`);
+      } catch (e) {
+        setError((e as Error).message);
+        setBusy(false);
+      }
+      return;
+    }
+
+    // ゲスト：別のセットを解答中なら、上書きしてよいかを確かめる（保存できるセッションは1つだけのため）
     if (saved && saved.setId !== setId) {
       const ok = window.confirm("別のセットを解答中です。新しく始めると、そちらの途中の解答は消えます。始めますか？");
       if (!ok) return;
     }
-    if (resumable) {
-      const ok = window.confirm("このセットの途中の解答は消えます。最初から始めますか？");
-      if (!ok) return;
-    }
-
-    const minutes = choices.find((c) => c.value === choice)?.minutes ?? defaultMinutes;
-    const s = newSession(setId, questionCount, minutes);
+    const s = newGuestSession(setId, questionCount, minutes);
     saveSession(s);
     router.push(`/exam/${s.sessionId}`);
   }
 
+  // ゲストが有料セットを開いたとき：ログインを案内する
+  if (authStatus === "unauthenticated" && !isFree) {
+    return (
+      <div className="rounded-md border border-line bg-paper p-4" data-testid="login-required">
+        <p className="mb-3">🔒 このセットは有料会員向けです。ログインして、有料プランに登録すると解けます。</p>
+        <Link
+          href={`/login?next=/sets/${setId}`}
+          className="inline-block rounded bg-navy px-4 py-2 font-bold text-white hover:bg-navy2"
+        >
+          ログイン・新規登録
+        </Link>
+      </div>
+    );
+  }
+
   return (
     <div className="rounded-md border border-line bg-paper p-4">
-      {resumable && (
+      {resumeId && (
         <div className="mb-4 rounded border border-accent bg-orange-50 p-3">
           <p className="mb-2">このセットを解答中です。続きから再開できます（閉じていた間も時間は進んでいます）。</p>
           <button
             type="button"
-            onClick={() => router.push(`/exam/${resumable.sessionId}`)}
+            onClick={() => router.push(`/exam/${resumeId}`)}
             className="rounded bg-accent px-4 py-2 font-bold text-white hover:opacity-90"
           >
             続きから再開する
@@ -142,14 +199,30 @@ export function StartForm({
           : "まだありません"}
       </p>
 
+      {!signedIn && (
+        <p className="mb-4 text-sm text-sub">
+          ログインしていないので、結果は記録されません。
+          <Link href={`/login?next=/sets/${setId}`} className="text-navy underline">
+            ログインすると記録できます
+          </Link>
+          。
+        </p>
+      )}
+
+      {error && (
+        <p className="mb-4 text-sm text-ng" role="alert">
+          {error}
+        </p>
+      )}
+
       <button
         type="button"
-        onClick={start}
-        // ブラウザでの準備（localStorage の読み込み）が終わるまでは押せないようにする
-        disabled={!mounted}
+        onClick={() => void start()}
+        // ブラウザでの準備（ログイン状態の確認・localStorage の読み込み）が終わるまでは押せないようにする
+        disabled={!mounted || authStatus === "configuring" || busy}
         className="w-full rounded bg-navy px-6 py-3 font-bold text-white hover:bg-navy2 disabled:opacity-50 sm:w-auto"
       >
-        {resumable ? "最初から始める" : "開始する"}
+        {busy ? "準備しています…" : resumeId ? "最初から始める" : "開始する"}
       </button>
     </div>
   );

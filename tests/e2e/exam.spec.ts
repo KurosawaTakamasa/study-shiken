@@ -1,6 +1,6 @@
 /*
   ================================================================
-  CBT 演習（M1）の通し確認
+  CBT 演習（M1）の通し確認（ゲスト。M2 からは sandbox のバックエンドが必要）
   ================================================================
   docs/spec/08-roadmap.md の M1 の完了条件を、本物のブラウザで確かめます。
     1. セットを選ぶ→時間を選んで開始→解答→チェック→終了確認→結果と解説
@@ -14,8 +14,8 @@ import path from "node:path";
 
 import { expect, test, type Page } from "@playwright/test";
 
-/** テストに使うセット（5問ミニテスト 第1回） */
-const SET_ID = "mini-01";
+/** テストに使うセット（お試しセット。無料なのでゲストで解ける） */
+const SET_ID = "sample-01";
 const SESSION_KEY = "kamokub:exam-session";
 
 /** セットの問題IDの一覧を、取り込み済みのデータから読む */
@@ -52,8 +52,8 @@ test.beforeEach(async ({ page }) => {
 
 test("セットを選んで開始し、解答・チェック・終了確認のあと、結果と解説が出る", async ({ page }) => {
   await page.goto("/mock");
-  await page.getByRole("link", { name: /5問ミニテスト 第1回/ }).click();
-  await expect(page.getByRole("heading", { name: "5問ミニテスト 第1回" })).toBeVisible();
+  await page.getByRole("link", { name: /お試しセット/ }).click();
+  await expect(page.getByRole("heading", { name: "お試しセット" })).toBeVisible();
 
   // 試験時間を選んで開始
   await page.getByLabel("試験時間").selectOption({ label: "15分" });

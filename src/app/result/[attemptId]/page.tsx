@@ -1,0 +1,26 @@
+/*
+  ================================================================
+  /result/[attemptId]：ログインユーザーの結果画面
+  ================================================================
+  受験ID（attemptId）は提出のときにサーバーが作るランダムな値で、ビルドのときには分かりません。
+  そのため、URL の値を読む部分を <Suspense> で囲みます（Cache Components の決まり）。
+
+  画面の中身は、ゲストの結果画面と同じ部品（ResultScreen）です。
+  記録は Attempt（本人だけが読める）にあり、他人の受験IDを開いても中身は見えません。
+*/
+
+import { Suspense } from "react";
+
+import { ResultScreen } from "@/components/result/ResultScreen";
+
+export const metadata = { title: "結果" };
+
+export default function AttemptResultPage({ params }: PageProps<"/result/[attemptId]">) {
+  return (
+    <Suspense fallback={<p className="p-8 text-center text-sub">読み込んでいます…</p>}>
+      {params.then(({ attemptId }) => (
+        <ResultScreen attemptId={attemptId} />
+      ))}
+    </Suspense>
+  );
+}

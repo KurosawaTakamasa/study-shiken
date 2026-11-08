@@ -10,14 +10,16 @@
     - 文字の大きさのスライダー
     - 残り時間（終了時刻から計算）と、時間切れの自動提出
     - 解答終了の確認、中断の確認
-    - 途中保存と再開（localStorage）、ページを離れるときの確認
+    - 途中保存と再開、ページを離れるときの確認
 
-  "use client" にしているのは、ボタン操作・タイマー・localStorage など、
-  ブラウザでしかできないことを扱うためです。
+  途中保存の保存先と採点の API は、ゲストとログインユーザーで違います。
+  その違いは src/lib/exam-backend.ts にまとめてあり、この部品は backend.save / backend.submit を呼ぶだけです。
+
+  "use client" にしているのは、ボタン操作・タイマー・保存など、ブラウザでしかできないことを扱うためです。
 
   ■ 正解・解説について
-  この画面がサーバーから受け取るのは、問題本文（getExamSet）だけです。
-  正解・解説は、提出して採点が終わったときに初めて受け取ります（gradeGuestAttempt）。
+  この画面がサーバーから受け取るのは、問題本文（getSet）だけです。
+  正解・解説は、提出して採点が終わったときに初めて受け取ります（submitAttempt / submitGuestAttempt）。
   （CLAUDE.md の「絶対に守るルール」1）
 */
 
@@ -26,7 +28,6 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import {
-  elapsedSec,
   flaggedNumbers,
   isTimeUp,
   remainingMs,
@@ -39,28 +40,19 @@ import { FontScaleSlider } from "@/components/exam/FontScaleSlider";
 import { QuestionNav } from "@/components/exam/QuestionNav";
 import { Timer } from "@/components/exam/Timer";
 import { QuestionView } from "@/components/question/QuestionView";
-import {
-  clearSession,
-  loadFontScale,
-  loadSession,
-  saveFontScale,
-  saveGuestResult,
-  saveLastResult,
-  saveSession,
-} from "@/lib/guest-storage";
-import { useMounted } from "@/lib/use-mounted";
+import { loadExam, type ExamBackend } from "@/lib/exam-backend";
+import { loadFontScale, saveFontScale } from "@/lib/guest-storage";
 import type { ExamSetForClient } from "@/types/exam";
-
-import { getExamSet, gradeGuestAttempt } from "../actions";
 
 /**
  * 画面の段階。
  *   loading    … 問題を読み込み中
  *   ready      … 解答中
  *   submitting … 提出（採点）中
+ *   not-found  … このセッションが見つからない（提出済み・別のブラウザ・他人のもの）
  *   error      … 読み込み・提出に失敗した
  */
-type Phase = "loading" | "ready" | "submitting" | "error";
+type Phase = "loading" | "ready" | "submitting" | "not-found" | "error";
 
 /** 開いている確認ダイアログ（なければ null） */
 type DialogKind = "finish" | "suspend" | null;
@@ -69,12 +61,12 @@ type DialogKind = "finish" | "suspend" | null;
 export function ExamScreen() {
   const { sessionId } = useParams<{ sessionId: string }>();
   const router = useRouter();
-  const mounted = useMounted();
 
   const [session, setSession] = useState<ExamSession | null>(null);
   const [examSet, setExamSet] = useState<ExamSetForClient | null>(null);
   const [phase, setPhase] = useState<Phase>("loading");
   const [errorMessage, setErrorMessage] = useState("");
+  const [saveWarning, setSaveWarning] = useState(""); // 途中保存に失敗したときの注意（ログインユーザー）
   const [now, setNow] = useState(() => Date.now()); // 今の時刻。1秒ごとに更新して、残り時間を計算し直す
   const [fontScale, setFontScale] = useState(100);
   const [dialog, setDialog] = useState<DialogKind>(null);
@@ -86,11 +78,8 @@ export function ExamScreen() {
     最新のセッションや「提出中かどうか」は、ref を通して読みます。
   */
   const sessionRef = useRef<ExamSession | null>(null);
+  const backendRef = useRef<ExamBackend | null>(null); // 保存先（ゲスト用かログインユーザー用か）
   const submittingRef = useRef(false); // 二重に提出しないための印
-
-  // 保存されたセッションが、この URL のものかどうか（ブラウザで表示が始まってから確かめる）
-  const stored = mounted ? loadSession() : null;
-  const notFound = mounted && (!stored || stored.sessionId !== sessionId) && session === null;
 
   /**
    * 解答を提出して採点を受け、結果画面へ移動する。
@@ -98,51 +87,45 @@ export function ExamScreen() {
    * @param s 提出するセッション
    */
   async function submit(s: ExamSession) {
-    if (submittingRef.current) return; // すでに提出中なら何もしない（時間切れとボタンが重なった場合など）
+    const backend = backendRef.current;
+    if (!backend || submittingRef.current) return; // すでに提出中なら何もしない（時間切れとボタンが重なった場合など）
     submittingRef.current = true;
     setDialog(null);
     setPhase("submitting");
     try {
-      /*
-        サーバーへ送るのは「セットID」「解答」「かかった時間」だけです。
-        どの問題を採点するかは、サーバーがセットIDから決めます。
-      */
-      const res = await gradeGuestAttempt(s.setId, s.answers, elapsedSec(s, Date.now()));
-      saveGuestResult(res);
-      saveLastResult(s.setId, {
-        correctCount: res.result.correctCount,
-        total: res.result.total,
-        score: res.result.score,
-        date: res.submittedAt,
-      });
-      clearSession();
+      const url = await backend.submit(s);
       // replace ＝ 履歴を置き換えて移動する。結果画面から「戻る」で解答画面に戻らないようにするため
-      router.replace("/result/guest");
-    } catch {
+      router.replace(url);
+    } catch (e) {
       submittingRef.current = false;
-      setErrorMessage("提出できませんでした。通信の状態を確かめて、もう一度お試しください。解答は保存されています。");
+      setErrorMessage(
+        `提出できませんでした（${(e as Error).message}）。通信の状態を確かめて、もう一度お試しください。`,
+      );
       setPhase("error");
     }
   }
 
   /*
-    ① 最初の読み込み：保存されたセッションを確かめ、サーバーから問題本文を受け取る。
+    ① 最初の読み込み：セッション（このブラウザか、サーバー）を確かめ、問題本文を受け取る。
     useEffect ＝ 画面を表示したあとに動かす処理を書く場所。[] の中の値が変わったときに、もう一度動く。
   */
   useEffect(() => {
-    const s = loadSession();
-    if (!s || s.sessionId !== sessionId) return; // 見つからないときの表示は notFound で行う
-
     let cancelled = false; // 画面を離れたあとに結果が届いても、使わないようにする印
-    getExamSet(s.setId)
-      .then((set) => {
+    loadExam(sessionId, (message) => setSaveWarning(`途中保存できませんでした：${message}`))
+      .then((loaded) => {
         if (cancelled) return;
-        if (!set || set.bodies.length !== s.answers.length) {
+        if (loaded.status !== "ok") {
+          setPhase("not-found");
+          return;
+        }
+        const { session: s, set, backend } = loaded;
+        if (set.bodies.length !== s.answers.length) {
           setErrorMessage("このセットは読み込めませんでした。セットの一覧から選び直してください。");
           setPhase("error");
           return;
         }
         sessionRef.current = s;
+        backendRef.current = backend;
         setSession(s);
         setExamSet(set);
         setFontScale(loadFontScale());
@@ -153,9 +136,9 @@ export function ExamScreen() {
           setPhase("ready");
         }
       })
-      .catch(() => {
+      .catch((e: unknown) => {
         if (cancelled) return;
-        setErrorMessage("問題を読み込めませんでした。通信の状態を確かめて、ページを読み込み直してください。");
+        setErrorMessage(`問題を読み込めませんでした（${(e as Error).message}）。`);
         setPhase("error");
       });
     // 後片付けの関数：画面を離れるときに呼ばれる
@@ -199,7 +182,7 @@ export function ExamScreen() {
   }, [phase]);
 
   /**
-   * セッションを変えて、画面の状態と localStorage の両方に保存する。
+   * セッションを変えて、画面の状態を更新し、保存先にも保存する。
    * 解答・見直しチェック・今の問題が変わるたびに保存するので、いつ閉じても続きから再開できます。
    *
    * @param change 今のセッションから、新しいセッションを作る関数
@@ -210,17 +193,17 @@ export function ExamScreen() {
     const next = change(s);
     sessionRef.current = next;
     setSession(next);
-    saveSession(next);
+    backendRef.current?.save(next);
   }
 
   // ---------------------------------------------------------------
   // 表示
   // ---------------------------------------------------------------
 
-  if (notFound) {
+  if (phase === "not-found") {
     return (
       <Message>
-        <p className="mb-4">解答中のセッションが見つかりませんでした。提出済みか、別のブラウザで始めた可能性があります。</p>
+        <p className="mb-4">解答中のセッションが見つかりませんでした。提出済みか、別のブラウザで始めたか、ログインが切れている可能性があります。</p>
         <Link href="/mock" className="text-navy underline">
           セットの一覧へ
         </Link>
@@ -338,6 +321,12 @@ export function ExamScreen() {
         </aside>
 
         <main className="min-w-0 flex-1">
+          {saveWarning && (
+            // 途中保存の失敗は、解答を続けられるように、画面の上に小さく知らせるだけにする
+            <p className="mb-3 rounded border border-ng bg-red-50 px-3 py-2 text-sm text-ng" role="alert">
+              {saveWarning}
+            </p>
+          )}
           <article className="mb-4 rounded-md border border-line bg-paper p-4 sm:p-6" data-question-id={body.id}>
             <QuestionView question={body} number={current + 1} fontScale={fontScale} />
           </article>

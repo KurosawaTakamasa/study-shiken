@@ -98,11 +98,18 @@ async function SetDetail({ setId }: { setId: string }) {
         <dd>{composition}</dd>
         <dt className="text-sub">標準の試験時間</dt>
         <dd>{set.minutes}分</dd>
+        <dt className="text-sub">利用</dt>
+        <dd>{set.isFree ? "無料（ログインなしでも解けます）" : "🔒 有料会員向け"}</dd>
         <dt className="text-sub">採点</dt>
         <dd>{set.mode === "mock" ? "1000点満点（600点で合格ライン）" : `正解数（${set.questionIds.length}問中）`}</dd>
       </dl>
 
-      <StartForm setId={set.id} defaultMinutes={set.minutes} questionCount={set.questionIds.length} />
+      <StartForm
+        setId={set.id}
+        defaultMinutes={set.minutes}
+        questionCount={set.questionIds.length}
+        isFree={set.isFree}
+      />
     </>
   );
 }
