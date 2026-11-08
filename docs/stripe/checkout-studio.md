@@ -8,7 +8,7 @@
 - 下のプロンプトは一般向けのひな形なので、そのまま実行しません。このプロジェクトとの違いは次のとおりです（04-billing.md に反映済み）。
   - Checkout Session を作るのは Next.js の API ルートではなく、ログインを確認する Lambda `createCheckoutSession`（M4。ログインは M2 で作る）
   - `mode` はプランで切り替える（月額＝`subscription`、3か月パック＝`payment`）。`payment_method_collection` は月額のときだけ付ける
-  - `line_items` の価格は `lookup_key`（`monthly_300` / `pass_90d_800`）で探した Price を使う（`scripts/stripe-setup.ts`）
+  - `line_items` の価格は `lookup_key`（`monthly_500` / `pass_90d_1200`）で探した Price を使う（`scripts/stripe-setup.ts`）
   - 秘密鍵は `.env` ではなく Amplify の `secret()` で渡す。公開鍵（publishable key）だけは画面側で使うので、環境変数で渡してよい
   - Webhook は 04-billing.md 4-2 の決まり（署名の確認、二重処理の防止、最新の状態の取り直し、パックの二重延長の防止）で作る
   - `STRIPE_INTEGRATION_TODO.md` は作らない（残りの作業は `docs/progress.md` で管理する）

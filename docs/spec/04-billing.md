@@ -5,8 +5,8 @@
 | プラン | 料金 | 支払い方 | 有効期間 | 解約 |
 | --- | --- | --- | --- | --- |
 | 無料 | 0円 | — | — | — |
-| 月額プラン | 300円／月（税込） | Stripe のサブスクリプション（自動更新） | 支払いごとに1か月 | いつでも。次の更新日から課金が止まり、それまでは使える |
-| 3か月パック | 800円（税込） | 1回払いの買い切り（自動更新なし） | 購入から90日間 | 不要（自動で終わる） |
+| 月額プラン | 500円／月（税込） | Stripe のサブスクリプション（自動更新） | 支払いごとに1か月 | いつでも。次の更新日から課金が止まり、それまでは使える |
+| 3か月パック | 1,200円（税込。月あたり400円で、月額プランの3か月分より2割安い） | 1回払いの買い切り（自動更新なし） | 購入から90日間 | 不要（自動で終わる） |
 
 料金ページには「3か月パックは自動更新なし。解約し忘れの心配なし」と表示する。
 
@@ -47,11 +47,11 @@ Stripe API（テストモードのキー）で次を作るスクリプト。**�
 | 作るもの | 内容 |
 | --- | --- |
 | 商品 | 「科目B演習 プレミアム」 |
-| 価格（月額） | 300 JPY、`recurring: month`、`lookup_key: monthly_300` |
-| 価格（3か月パック） | 800 JPY、一回払い、`lookup_key: pass_90d_800` |
+| 価格（月額） | 500 JPY、`recurring: month`、`lookup_key: monthly_500` |
+| 価格（3か月パック） | 1200 JPY、一回払い、`lookup_key: pass_90d_1200` |
 | Webhook エンドポイント | 環境ごとの Webhook Lambda の Function URL を登録し、下記のイベントを購読 |
 
-- 日本円は小数のない通貨なので、`unit_amount` は **300 / 800**（30000 などにしない）。
+- 日本円は小数のない通貨なので、`unit_amount` は **500 / 1200**（50000 などにしない）。
 - Stripe の API バージョンは **`2026-03-25.dahlia`** に固定する（`stripe-node` の初期化時に `apiVersion` で指定する。埋め込みフォームにはこのバージョン以降が必要）。SDK はこのバージョンに対応した版を使う。2025年以降のバージョンでは、サブスクリプションの期間の終わり（`current_period_end`）は Subscription 本体ではなく **items 側（`items.data[0].current_period_end`）** にあるので、実装時に使うバージョンの API リファレンスで確認する。
 - Webhook の Lambda は、`defineFunction` に URL の設定がないため、`amplify/backend.ts` で `resources.lambda.addFunctionUrl({ authType: FunctionUrlAuthType.NONE })` を追加し、その URL を `backend.addOutput` で出力する。M4 では sandbox の URL を登録するか、`stripe listen` で手元に転送して確認する。本番の URL 登録は公開前チェックで開発者が行う。
 
@@ -79,7 +79,7 @@ Stripe API（テストモードのキー）で次を作るスクリプト。**�
      | `integration_identifier` | `custom_embedded_web_0001` |
      | `payment_method_collection` | `always`（**月額プランのときだけ**付ける） |
 
-   - `line_items` は、`lookup_key`（`monthly_300` / `pass_90d_800`）で探した Price を数量1で入れる。
+   - `line_items` は、`lookup_key`（`monthly_500` / `pass_90d_1200`）で探した Price を数量1で入れる。
    - 支払いが終わったあとの戻り先（`return_url`）は `/pricing/success`。指定の仕方は、実装時に使う API バージョンのリファレンスで確認する。
    - 画面には Checkout Session の `client_secret` だけを返す（URL へは移動しない）。
 3. 料金ページ（`/pricing`）で支払いフォームを表示する。

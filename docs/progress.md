@@ -49,6 +49,9 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - npm が esbuild のインストール時スクリプトを止めたという警告が出るが、tsx・vitest は動いている。
 - 作業場所（2026-11-08）
   - Dropbox の中に置くと、作ったファイルがすぐ「オンライン専用」にされ、読み込み（git・開発サーバー）が止まるため、`~/dev/kamokub-app` に戻した。Dropbox の `fe-kamokub-app` は使わない。
+- 料金の変更（2026-11-08、開発者の決定）
+  - 月額プラン 300円 → 500円、3か月パック 800円 → 1,200円（どちらも税込）。`04-billing.md`・`07-legal.md`・`docs/stripe/checkout-studio.md` に反映し、Stripe の `lookup_key` を `monthly_500` / `pass_90d_1200` に変えた。
+  - 企画担当のスキル `kamokub-product` を追加（月の収益目標5万円と、必要な人数の概算）。
 - M0.5（2026-11-08）
   - `next.config.ts` の Turbopack の設定が `.module.css` にも Tailwind の処理をかけていて、CSS Modules のクラス名が空になっていた。`.module.css` を除く条件を追加した。
   - 本番（`next start`）で `/preview` が 404 になること、ビルド結果に解説の文が含まれないことを確認した。
