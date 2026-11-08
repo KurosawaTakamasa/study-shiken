@@ -10,7 +10,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] M0.5 問題の表示（表示部品、プレビュー画面、日本語のレイアウト）… 2026-11-08
 - [x] M1 CBT 演習（ローカルのデータで学校用アプリの機能を再現）… 2026-11-08
 - [ ] M1.5 SNS で1日1問の自動配信（配信専用の問題、問題ページ、画像、自動投稿）
-- [ ] M2 バックエンドと認証
+- [ ] M2 バックエンドと認証 … 2026-11-08 実装・自動テスト済み。残り：開発者による新規登録（確認コード）の手動確認、Amplify Hosting への試しのデプロイ（Q6）
 - [ ] M3 3つの出題モード
 - [ ] M4 課金
 - [ ] M5 本番画面の仕上げ
@@ -73,3 +73,14 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - Amplify Hosting：公式の対応表（Amplify support for Next.js）は「Next.js 15 まで」。Next.js 16 の記載はない。非対応の機能に「Next.js streaming」「On-Demand ISR」「Edge」がある。このアプリは Cache Components（Suspense で後から流し込む部分あり）を使っている。
   - Lambda の Node.js：正式版は `nodejs24.x`（2028-04-30 まで）と `nodejs22.x`。`nodejs26.x` はプレビュー（本番には使わないよう案内あり。正式版は 2026年11月の予定）。手元は v26 なので、Lambda は Node.js 24 にし、型の確認は `@types/node` ^24 のままにする。
   - AWS CLI のログインが期限切れ。sandbox の起動の前に、開発者が `aws login` を実行する。
+  - 開発者の決定：まず M1 の画面を Amplify Hosting に試しにデプロイして動くか確かめる（案 A）。M2 はそれと並行して進める。
+- M2（2026-11-08）
+  - バックエンド：auth（メール＋パスワード、確認コード、admin グループ）、data（02-data-model.md の全モデル。本人のデータは userId＝sub で本人だけ読める。書き込みは Lambda のみ＝mutations を作らない。Question・QuestionKey は API なし）、Lambda 5つ（getSet / startSession / saveSession / submitAttempt / submitGuestAttempt、Node.js 24）。関数ごとに必要なテーブルだけ権限を付けた（backend.ts）。
+  - sandbox：東京リージョンに CDK の bootstrap を実施（開発者の了承済み）。`npx ampx sandbox --once` で作成（約6分）。`npm run seed` で 135問・12セットを投入。
+  - 無料セット：M3 までの仮のセットのうち、お試し（sample-01）と本番形式 第1回（full-01）を無料にした（開発者の決定。shared/legacy-sets.ts）。5問ミニテストと本番形式 第2〜5回は有料。
+  - 画面：ログイン画面（Amplify UI を日本語で）、ヘッダーのログイン状態とログアウト、ログイン中は解答をサーバーに途中保存（1件ずつ順番に送る）、結果は Attempt・AnswerHistory に保存して /result/<受験ID> で表示。M1 の Server Action は削除。
+  - テスト：単体テスト 89本、認可のテスト 12本（`npm run test:authz`。他人のデータ、Question・QuestionKey の直接読み取り、ゲスト・無料会員の有料セット、締め切り後の提出、2回目の提出）、E2E 11本（ゲストとログインユーザーの通し）。
+  - 仕様に足したもの：ExamSession に `minutes`・`current`、Attempt に `late`（02-data-model.md に反映）。
+  - あとのマイルストーンに回したもの：UserStats の更新（連続日数。M11）、シェア用の署名つきトークン（M12）、解説を見直す getReview（M9。今は提出したタブでだけ解説を表示し、別のタブでは記録だけ）、UserSettings の本人の書き込み（M9）、Report・Rating の書き込み（M10）、TTL と PITR の設定（M6・M12）、サーバー側でのログイン状態の利用（createServerRunner。必要になったとき）。
+  - Amplify の Cognito は、標準のメール送信（1日50通まで）を使っている。本番の前に SES に切り替える（M7）。
+  - テスト用の利用者（kamokub-test-a/p/b/e2e@example.com）は、sandbox の Cognito に管理者の操作で作っている（tests/integration/test-users.ts）。

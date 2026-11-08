@@ -14,7 +14,8 @@
     "content:review": "tsx scripts/content-review.ts",
     "seed": "tsx scripts/seed.ts",
     "dev:entitlement": "tsx scripts/dev-set-entitlement.ts",
-    "sandbox": "ampx sandbox"
+    "sandbox": "ampx sandbox",
+    "test:authz": "vitest run --config vitest.integration.config.mts"
   },
   "dependencies": {
     "@aws-amplify/adapter-nextjs": "^1.8.1",

@@ -101,6 +101,8 @@ backend.addOutput({
       QuestionKey: tables.QuestionKey.tableName,
       ExamSet: tables.ExamSet.tableName,
       Entitlement: tables.Entitlement.tableName,
+      // 認可のテスト（tests/integration）で、締め切りを過ぎた状態を作るために使う（sandbox のみ）
+      ExamSession: tables.ExamSession.tableName,
     },
   },
 });

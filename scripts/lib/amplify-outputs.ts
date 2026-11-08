@@ -24,6 +24,7 @@ const outputsSchema = z.object({
         QuestionKey: z.string(),
         ExamSet: z.string(),
         Entitlement: z.string(),
+        ExamSession: z.string().optional(),
       }),
     })
     .loose(),

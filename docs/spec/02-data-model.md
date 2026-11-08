@@ -78,8 +78,8 @@ type QuestionKey = {
 | `Question` | QuestionBody の全項目（blocks は JSON） | クライアントから直接は不可。Lambda 経由 | 投入スクリプトのみ |
 | `QuestionKey` | QuestionKey の全項目 | クライアントから不可。採点系 Lambda のみ | 投入スクリプトのみ |
 | `ExamSet` | `id`, `mode`（`mock` / `practice`）, `number`, `title`, `minutes`, `questionIds[]`, `isFree` | ゲスト・全ユーザー（一覧表示用。問題IDが見えても、本文・正解は権利のある人にしか返らないので問題ない） | 投入スクリプトのみ |
-| `ExamSession` | `id`, `userId`, `setId`, `mode`, `startedAt`, `deadline`（「制限なし」のときは `null`）, `answers`（JSON）, `flags`（JSON）, `status`（`in_progress` / `submitted`） | 本人 | **Lambda のみ**（`startSession` / `saveSession` / `submitAttempt`）。本人が `deadline` や `setId` を書き換えられないようにするため |
-| `Attempt` | `id`, `userId`, `setId`, `mode`, `correctCount`, `total`, `score`, `durationSec`, `byCategory`（JSON）, `submittedAt` | 本人 | Lambda のみ |
+| `ExamSession` | `id`, `userId`, `setId`, `mode`, `startedAt`, `minutes`（選んだ試験時間。制限なしは `null`）, `deadline`（「制限なし」のときは `null`）, `answers`（JSON）, `flags`（JSON）, `current`（開いている問題の番号。再開用）, `status`（`in_progress` / `submitted`） | 本人 | **Lambda のみ**（`startSession` / `saveSession` / `submitAttempt`）。本人が `deadline` や `setId` を書き換えられないようにするため |
+| `Attempt` | `id`, `userId`, `setId`, `mode`, `correctCount`, `total`, `score`, `durationSec`, `byCategory`（JSON）, `late`（締め切りを過ぎて届き、保存済みの解答で採点したか）, `submittedAt` | 本人 | Lambda のみ |
 | `AnswerHistory` | `userId`, `questionId`, `attemptId`, `mode`, `chosen`, `correct`, `timeSec`, `answeredAt`, `overcome` | 本人 | Lambda のみ。GSI：`attemptId`、`userId`＋`answeredAt` |
 | `Entitlement` | `id`＝`sub`, `userId`, `stripeCustomerId`, `subscriptionId`, `subscriptionStatus`, `currentPeriodEnd`, `cancelAtPeriodEnd`, `passExpiresAt` | 本人 | Lambda のみ（`createCheckoutSession`、`stripeWebhook`、`deleteAccount`）。GSI：`stripeCustomerId`（Webhook で利用者を探すため） |
 | `UserSettings` | `id`＝`sub`, `userId`, `examDate`, `fontScale` | 本人 | 本人（`examDate`・`fontScale` のみ） |
