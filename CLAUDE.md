@@ -17,7 +17,7 @@
 | 言語 | TypeScript（フロント・バックエンド・Lambda）。問題検証スクリプトのみ Python（uv で管理） |
 | フロント | Next.js 16（App Router、`src/` ディレクトリ、Cache Components 有効）、React 19、Tailwind CSS v4 |
 | バックエンド | AWS Amplify Gen 2（Cognito 認証、Amplify Data＝AppSync＋DynamoDB、Lambda 関数） |
-| 決済 | Stripe（Checkout、Customer Portal、Webhook） |
+| 決済 | Stripe（Checkout の埋め込みフォーム、Customer Portal、Webhook）。API バージョンは `2026-03-25.dahlia` に固定 |
 | メール | Amazon SES |
 | 定期実行 | Amazon EventBridge Scheduler |
 | 秘密情報 | Amplify の `secret()`（裏側は SSM Parameter Store）。Secrets Manager は使わない（費用のため） |

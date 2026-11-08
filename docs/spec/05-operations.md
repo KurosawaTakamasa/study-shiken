@@ -14,7 +14,7 @@
 
 1. Amplify Hosting のカスタムドメインに、ルートドメインと `www` を設定（`www` はルートへリダイレクト）。
 2. SSL 証明書は Amplify のマネージド証明書（ACM）。DNS 検証のレコードが Route 53 に作られ、状態が AVAILABLE になるまで確認。
-3. 新しいドメインに合わせて更新するもの：Cognito のコールバック URL とサインアウト URL、Stripe の Checkout の戻り先と Webhook の URL、OGP 用のサイト URL（環境変数）。
+3. 新しいドメインに合わせて更新するもの：Cognito のコールバック URL とサインアウト URL、Stripe の Checkout の戻り先（`return_url`）と Webhook の URL、OGP 用のサイト URL（環境変数）。
 4. 確認：https で証明書エラーなし、http は https へ転送される。
 
 ## 3. メール（SES）

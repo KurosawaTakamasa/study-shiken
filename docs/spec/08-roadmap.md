@@ -87,7 +87,7 @@
 
 ## M4 課金
 
-**範囲**：04-billing.md のすべて（Stripe 設定スクリプト、Checkout、Webhook〈Function URL を `backend.ts` で追加〉、Customer Portal、料金ページと `/pricing/success`、パック期限のお知らせ）。権利判定そのものは M2 で作成済み
+**範囲**：04-billing.md のすべて（Stripe 設定スクリプト、Checkout〈埋め込みフォーム〉、Webhook〈Function URL を `backend.ts` で追加〉、Customer Portal、料金ページと `/pricing/success`、パック期限のお知らせ）。権利判定そのものは M2 で作成済み
 
 **開発者の手作業**：Stripe のテストキーを `npx ampx sandbox secret set` で登録、SES で自分のメールアドレスを送信元として検証
 

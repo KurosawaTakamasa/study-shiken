@@ -35,7 +35,7 @@ flowchart LR
   appsync --> ddb[(DynamoDB)]
   appsync --> fn[Lambda<br/>採点・出題・権利判定]
   fn --> ddb
-  hosting -->|Checkout へ移動| stripe[Stripe]
+  hosting -->|埋め込みの支払いフォーム| stripe[Stripe]
   stripe -->|Webhook| webhook[Lambda<br/>Stripe Webhook]
   webhook --> ddb
   sched[EventBridge Scheduler] --> xpost[Lambda<br/>X 自動投稿] --> x[X API]
