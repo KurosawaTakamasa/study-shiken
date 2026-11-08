@@ -7,6 +7,8 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "tests/e2e",
+  // 1つのテストの制限時間。開発サーバーは最初に開いたページのコンパイルに時間がかかるので、長めにしている
+  timeout: 60_000,
   use: {
     baseURL: "http://localhost:3000", // page.goto("/") と書いたときの基準の URL
   },

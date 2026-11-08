@@ -17,6 +17,7 @@
     - 正解が選択肢の範囲にあるか、choiceNotes が全選択肢分（ア から順に）あるか
     - 本文の名前つき空欄（{{a}} など）と、解答群の見出しが一致するか
     - 分野と細かい分野（subCategory）の組合せが正しいか
+    - 図（SVG）に、実行されるコード（<script> や onclick= など）が含まれていないか
 */
 
 import { countOptions, findAnswerGroups, findNamedBlanks } from "../../shared/question-blocks";
@@ -159,6 +160,15 @@ export function checkQuestion(
     }
   }
 
+  // 図（SVG）の安全確認。SVG は画面に HTML として流し込むので（BlockView）、
+  // 実行されるコードが含まれていたら、エラーにして表示する前に止める
+  const svgs = [...body.blocks, ...(key?.expl ?? [])].flatMap((b) => (b.t === "svg" ? [b.svg] : []));
+  for (const svg of svgs) {
+    if (UNSAFE_SVG_PATTERN.test(svg)) {
+      errors.push("図（SVG）に、実行されるコード（<script>、on〜= の属性、javascript: など）が含まれています");
+    }
+  }
+
   if (key) {
     // 正解の記号が、選択肢の範囲（ア から optionCount 個）に入っているか
     const answerIndex = CHOICES.indexOf(key.answer);
@@ -183,6 +193,16 @@ export function checkQuestion(
 
   return { errors, warnings };
 }
+
+/*
+  SVG の中で、ブラウザに実行されてしまう書き方を見つけるための正規表現です。
+    <script         … スクリプトのタグ
+    <foreignObject  … SVG の中に HTML を埋め込むタグ（そこから実行できてしまう）
+    \son[a-z]+\s*=  … onclick= や onload= のような、操作されたときに実行される属性
+    javascript:     … リンク先にコードを書く書き方
+  i … 大文字・小文字を区別しない
+*/
+const UNSAFE_SVG_PATTERN = /<script|<foreignObject|\son[a-z]+\s*=|javascript:/i;
 
 /** 2つの配列が、並び順を無視して同じ要素を持つか（重複はないものとする） */
 function sameMembers(a: string[], b: string[]): boolean {

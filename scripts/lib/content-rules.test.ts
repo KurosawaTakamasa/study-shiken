@@ -92,6 +92,13 @@ describe("checkQuestion（1問のチェック）", () => {
     expect(checkQuestion(body({ blocks }), key()).errors.join()).toMatch(/表の形/);
   });
 
+  it("図（SVG）に実行されるコードがあればエラー", () => {
+    const withSvg = (svg: string) => body({ blocks: [...body().blocks, { t: "svg" as const, svg }] });
+    expect(checkQuestion(withSvg('<svg><circle r="5"/></svg>'), key()).errors).toEqual([]);
+    expect(checkQuestion(withSvg("<svg><script>alert(1)</script></svg>"), key()).errors.join()).toMatch(/SVG/);
+    expect(checkQuestion(withSvg('<svg onload="alert(1)"></svg>'), key()).errors.join()).toMatch(/SVG/);
+  });
+
   it("解答群がないとエラー", () => {
     expect(checkQuestion(body({ blocks: [{ t: "p", text: "本文だけ" }] }), key()).errors.join()).toMatch(/解答群/);
   });

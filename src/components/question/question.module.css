@@ -1,0 +1,255 @@
+/*
+  ================================================================
+  問題文・解説の見た目
+  ================================================================
+  学校用アプリ（2026_ymg_fe/index.html）の「問題文」「解説」の CSS を、ほぼそのまま移したものです。
+  本番の試験（IPA の CBT）の問題冊子に近い見た目を目指しています。
+
+  CSS Modules とは：
+    「〜.module.css」という名前の CSS ファイルのことで、ここに書いたクラス名（.content など）は、
+    ビルド時に自動で「ほかと重ならない名前」に変えられます。
+    部品の側では import styles from "./question.module.css" と読み込み、
+    className={styles.content} のように使います。
+    ほかの画面で同じクラス名を使っても、見た目がぶつからないのが利点です。
+
+  文字の大きさは em（親の文字の大きさに対する倍率）で指定しています。
+  そのため、QuestionView の一番外側の文字の大きさを変えるだけで、
+  問題文全体が同じ比率で大きく・小さくなります（文字サイズのスライダーのため）。
+*/
+
+/* 問題文の全体 */
+.content {
+  max-width: 880px;
+  line-height: 1.95;
+}
+
+.content p {
+  margin: 0 0 0.6em;
+  text-indent: 1em; /* 段落の最初を1文字下げる（日本語の文章の決まり） */
+}
+
+/* 問題の最初の指示文。「問1」をぶら下げて表示する */
+.content p.lead {
+  padding-left: 3em;
+  text-indent: -3em;
+  margin-bottom: 1.2em;
+}
+
+.qno {
+  font-weight: bold;
+  display: inline-block;
+  width: 3em;
+  text-indent: 0;
+}
+
+.label {
+  margin: 1.1em 0 0.3em 0.5em;
+}
+
+/* 擬似言語のプログラム。改行と字下げをそのまま表示し、等幅の文字で桁をそろえる */
+.code {
+  font-family: "BIZ UDGothic", "MS Gothic", "Osaka-Mono", "Noto Sans Mono CJK JP", monospace;
+  font-size: 0.95em;
+  line-height: 1.75;
+  margin: 0 0 0.6em 1.8em;
+  white-space: pre;
+  overflow-x: auto; /* スマホなどで横に入りきらないときは、横にスクロールできるようにする */
+}
+
+/* 空欄の枠 */
+.blank {
+  display: inline-block;
+  min-width: 4.2em;
+  border: 1.5px solid #000;
+  text-align: center;
+  line-height: 1.35;
+  padding: 0 0.4em;
+  text-indent: 0;
+  vertical-align: baseline;
+  font-family: inherit;
+}
+
+/* 名前のない空欄でも、枠の高さがつぶれないように、見えない空白を入れる */
+.blank:empty::after {
+  content: "\00a0";
+}
+
+/* 表 */
+.table {
+  border-collapse: collapse;
+  margin: 0.4em 0 0.8em 1.8em;
+}
+
+.table th,
+.table td {
+  border: 1px solid #333;
+  padding: 0.2em 0.8em;
+  line-height: 1.6;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table th {
+  background: #f0f0f0;
+  font-weight: normal;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.table td.center {
+  text-align: center;
+  white-space: nowrap;
+}
+
+/*
+  文章の列に最低限の幅を持たせる。
+  スマホ幅では、折り返さない列（中央揃えの列）に場所を取られて、文章の列が1文字幅まで
+  押しつぶされてしまうため。入りきらない分は、外側の .scroll で表だけを横にスクロールさせる。
+*/
+.table td:not(.center) {
+  min-width: 8em;
+}
+
+/* 表が横に入りきらないときに、表だけを横にスクロールさせるための入れ物 */
+.scroll {
+  overflow-x: auto;
+}
+
+/* 解答群（横に並べる形） */
+.grid {
+  border-collapse: collapse;
+  margin: 0.2em 0 0.8em 1.8em;
+}
+
+.grid td {
+  padding: 0.1em 2.2em 0.1em 0;
+  white-space: nowrap;
+}
+
+/* 解答群（1行に1つずつの形）。記号をぶら下げて表示する */
+.content p.listItem {
+  text-indent: -1.8em;
+  padding-left: 3.6em;
+  margin: 0 0 0.3em;
+}
+
+/* 図（SVG） */
+.fig {
+  margin: 0.6em 0 0.2em 1.8em;
+}
+
+.fig svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 枠で囲んだ図（ルールの一覧など） */
+.figbox {
+  border: 1px solid #333;
+  padding: 0.5em 0.9em;
+  margin: 0.6em 0 0.2em 1.8em;
+  line-height: 1.75;
+  font-size: 0.95em;
+}
+
+/* 「・」で始まる行をぶら下げる */
+.item {
+  padding-left: 1em;
+  text-indent: -1em;
+}
+
+/* 「　・」（全角の空白＋・）で始まる行は、もう1段下げる */
+.item2 {
+  padding-left: 2em;
+  text-indent: -1em;
+}
+
+.content p.cap,
+.cap {
+  text-align: center;
+  margin: 0.3em 0 1em;
+  text-indent: 0;
+}
+
+.content p.note {
+  font-size: 0.88em;
+  margin: -0.6em 0 0.8em 1.8em;
+  text-indent: 0;
+}
+
+.content p.setsumon {
+  margin-top: 1.2em;
+  padding-left: 3em;
+  text-indent: -3em;
+}
+
+.setsumonLabel {
+  font-weight: bold;
+  display: inline-block;
+  width: 3em;
+  text-indent: 0;
+}
+
+.content h4 {
+  margin: 16px 0 4px;
+  font-size: 1em;
+}
+
+.content ul {
+  margin: 0 0 0.5em;
+  padding-left: 1.4em;
+}
+
+/* ---------------- 解説 ---------------- */
+
+.expl {
+  max-width: 880px;
+  line-height: 1.85;
+}
+
+.expl p {
+  margin: 0 0 0.5em;
+  text-indent: 0;
+}
+
+.expl h4 {
+  margin: 16px 0 4px;
+  font-size: 1em;
+  color: var(--color-navy);
+}
+
+/* 解説の見出しの前に「■」を付ける */
+.expl h4::before {
+  content: "■ ";
+}
+
+.expl ul {
+  margin: 0 0 0.5em;
+  padding-left: 1.4em;
+}
+
+.expl li {
+  margin-bottom: 0.2em;
+}
+
+/* 選択肢ごとの解説の表 */
+.notes {
+  border-collapse: collapse;
+  margin: 0.4em 0 0.8em;
+}
+
+.notes td {
+  border: 1px solid var(--color-line);
+  padding: 0.3em 0.8em;
+  vertical-align: top;
+}
+
+.notes td:first-child {
+  white-space: nowrap;
+}
+
+/* 正解の行を目立たせる。色だけに頼らず、「（正解）」という文字も添える（ExplanationView） */
+.notes tr.right td {
+  background: #e3f4ea;
+  font-weight: bold;
+}
