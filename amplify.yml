@@ -8,7 +8,12 @@
 #              終わると amplify_outputs.json が作られ、画面のビルドがそれを読み込む。
 #   frontend … Next.js をビルドする（npm run build）。.next フォルダが公開される。
 #
-# npm ci ＝ package-lock.json に書かれたとおりの版を、きっちり入れ直す命令（npm install より再現性が高い）。
+# npm install ＝ package-lock.json を読んで、パッケージを入れる命令。
+#   本当は npm ci（ロックファイルとずれていたら止まる、より厳密な命令）を使いたいところですが、
+#   Amplify のパッケージ（@aws-amplify/data-construct など）は zod などを自分の中に同梱しており
+#   （bundled dependencies）、npm ci はその同梱の版をロックファイルとの食い違いと判断して止まってしまいます
+#   （2026-11-08 の最初のビルドで発生。ロックファイルを作り直しても直らなかった）。
+#   そのため npm install を使います。ロックファイルどおりの版がほぼそのまま入ります。
 # 注意：Amplify Hosting の公式の対応表は Next.js 15 までで、Next.js 16 は試しのデプロイで動作を確かめる
 #       （docs/spec/00-overview.md の要確認事項 Q6）。
 version: 1
@@ -17,7 +22,7 @@ backend:
     build:
       commands:
         - node --version
-        - npm ci --cache .npm --prefer-offline
+        - npm install --cache .npm --prefer-offline --no-audit --no-fund
         - npx ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID
 frontend:
   phases:
