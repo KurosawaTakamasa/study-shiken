@@ -17,6 +17,7 @@
 | `/pricing/success` | 支払いのあとの画面（権利の反映を待って表示） | ログインユーザー | M4 |
 | `/login` | ログイン・新規登録・パスワード再設定 | 全員 | M2 |
 | `/legal/tokushoho` `/legal/terms` `/legal/privacy` | 法務ページ | 全員 | M6 |
+| `/q/[questionId]` | SNS 配信専用の問題ページ（解答→採点→解説、無料セットへの案内。OGP 画像つき） | 全員（配信専用の問題だけ。それ以外は 404） | M1.5 |
 | `/share/[shareId]` | シェア用の結果ページ（OGP 画像つき） | 全員 | M12 |
 | `/admin/reports` | 誤り報告の管理 | `admin` グループ | M10 |
 | `/preview` | 問題のプレビュー | 開発環境のみ。本番では 404 にする | M0.5 |

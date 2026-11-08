@@ -20,7 +20,7 @@
 | 02-data-model.md | 型とデータモデル・認可ルール |
 | 03-features.md | 画面と機能の仕様 |
 | 04-billing.md | 料金プランと Stripe 決済 |
-| 05-operations.md | ドメイン・メール・予算・バックアップ・退会・X 自動配信 |
+| 05-operations.md | ドメイン・メール・予算・バックアップ・退会・SNS の1日1問の自動配信 |
 | 06-question-pool.md | 問題プールの作り方と AI 検証 |
 | 07-legal.md | 特定商取引法の表記・利用規約・プライバシーポリシー |
 | 08-roadmap.md | 実装の順番（マイルストーン）と完了条件 |
@@ -38,7 +38,7 @@ flowchart LR
   hosting -->|埋め込みの支払いフォーム| stripe[Stripe]
   stripe -->|Webhook| webhook[Lambda<br/>Stripe Webhook]
   webhook --> ddb
-  sched[EventBridge Scheduler] --> xpost[Lambda<br/>X 自動投稿] --> x[X API]
+  sched[EventBridge Scheduler] --> xpost[Lambda<br/>SNS 自動投稿] --> x[X・インスタグラムの API]
   sched --> notify[Lambda<br/>期限のお知らせ] --> ses[SES メール]
 ```
 
@@ -75,7 +75,7 @@ flowchart LR
 - Stripe アカウントの作成、本人確認、振込先口座の登録、テスト用 API キーの発行、本番キーへの切り替え
 - Route 53 でのドメイン購入
 - SES の本番利用申請（サンドボックス解除）
-- X の配信専用アカウント作成、X Developer Portal でのアプリ登録とキー発行、料金プランの確認
+- X とインスタグラムの配信専用アカウントの作成と、API の設定（`docs/sns/account-setup.md`。M1.5 の前に）
 - GitHub リポジトリと Amplify Hosting の接続（コンソール操作）
 - 法務ページの内容確認（必要に応じて専門家に相談）
 - 勤務先の就業規則で副業の扱いを確認、確定申告に向けた経費の記録
@@ -87,7 +87,6 @@ Claude Code は、ここに書かれた項目に関わる実装をするとき�
 | No. | 項目 | 現状の案 |
 | --- | --- | --- |
 | Q1 | アプリ名・ドメイン名 | 未定（仮称「科目B演習」） |
-| Q2 | X で配信する問題の扱い | プール200問とは別に配信用の問題を作り、本文と解説を無料公開する案。プールの問題を使う場合は、無料セットに含まれる問題に限る |
 | Q3 | 特定商取引法の表記に載せる運営者情報 | 住所・電話番号は「請求があれば遅滞なく開示」とする書き方を検討 |
 | Q4 | 1問ずつモードの50問の選び方 | プールから分野・難易度が偏らないように50問を選ぶ |
 | Q5 | 3か月パック購入中に月額プランを申し込んだ場合 | パックの期限まで月額の課金開始を遅らせるか、そのまま重ねるか |

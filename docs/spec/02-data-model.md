@@ -42,7 +42,6 @@ type QuestionBody = {
   blocks: Block[];
   optionCount: number;     // 選択肢の数（解答ボタンの数）。解答群ブロックから自動計算してよい
   status: "draft" | "verified" | "reviewed" | "published" | "discarded";
-  xPublish?: boolean;      // X 配信に使ってよいか（要確認事項 Q2）
 };
 ```
 
@@ -90,7 +89,7 @@ type QuestionKey = {
 | `ShareCard` | `id`（推測できないランダム値）, `mode`, `score`, `correctCount`, `total`, `streak`, `daysToExam`, `createdAt`, `ttl` | ゲスト含む全員。**`get` のみ**（`list` は許可しない） | Lambda `createShareCard` のみ |
 | `ProcessedStripeEvent` | `eventId`, `processedAt`, `ttl` | なし | Webhook Lambda のみ |
 | `PassPurchase` | `id`＝Checkout Session の ID, `userId`, `stripeCustomerId`, `paidAt`, `expiresBefore`, `expiresAfter` | なし | Webhook Lambda のみ（条件つき書き込み。3か月パックの二重延長を防ぐ。04-billing.md 4-2-1） |
-| `XPostLog` | `questionId`, `postedAt`, `postId`, `type`（`question` / `answer`） | なし | X 投稿 Lambda のみ |
+| `SnsPostLog` | `id`＝`${platform}#${questionId}`, `platform`（`x` / `instagram`）, `questionId`, `postedAt`, `postId`, `type`（`question` / `answer`） | なし | SNS 投稿 Lambda `snsDailyPost` のみ（M1.5） |
 
 - `ShareCard` には `userId` を保存しない（公開されるため）。
 - 期限つきのデータ（`ShareCard` 90日、`ProcessedStripeEvent` 30日）は DynamoDB の TTL で自動削除する。
@@ -137,7 +136,8 @@ type QuestionKey = {
 
 - 「無料問題」＝無料の模擬試験（第1回）に含まれる20問。
 - 無料の練習（第1〜3回）は、**無料問題の中からだけ**組む（有料の問題が無料セット経由で見えないようにするため）。
-- 今日の1問（ゲスト・無料会員）、X 配信（要確認事項 Q2 の案の1つ）でも、無料問題を使える。
+- 今日の1問（ゲスト・無料会員）でも、無料問題を使える。
+- SNS の配信には、無料問題ではなく**配信専用の問題**（`content/sns/`、ID は `sns-0001`〜）を使う（05-operations.md 6）。配信専用の問題は、問題プール・セットには入れない。
 
 ### 2-7. 解答の締め切り（時間切れの扱い）
 

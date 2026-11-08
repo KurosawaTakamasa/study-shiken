@@ -1,7 +1,7 @@
 # 08 実装の順番（マイルストーン）
 
 1回の作業は1マイルストーン以内。各マイルストーンの最後に `lint`・`test`・`build` が通ること、`docs/progress.md` の更新、コミットを行う。
-**M0〜M8（M0.5 を含む）が最初の公開（MVP）**、M9〜M14 は公開後に追加する。M8（問題）は M1 以降ならいつでも並行して進めてよい。
+**M0〜M8（M0.5・M1.5 を含む）が最初の公開（MVP）**、M9〜M14 は公開後に追加する。M8（問題）は M1 以降ならいつでも並行して進めてよい。
 
 ## すでに終わっていること
 
@@ -55,6 +55,24 @@
 - ブラウザを閉じて開き直すと、残り時間（閉じていた間も減る）と解答が戻る
 - 提出前のページの HTML とネットワーク通信に、正解・解説が含まれていない
 - スマホ幅（375px）で操作できる
+
+## M1.5 SNS で1日1問の自動配信
+
+**範囲**（05-operations.md 6）
+- 配信専用の問題の置き場所（`content/sns/`）と、形式チェック（`content:check`）の対象への追加。型から `xPublish` を消す
+- 配信の予定 `content/sns/queue.json` の形と、その形式チェック
+- 公開の問題ページ `/q/[questionId]`（配信専用の問題だけ。解答→Server Action で採点→正解・解説→無料セットへの案内）
+- 問題の画像（X 用・インスタグラム用）と OGP。日本語のフォントの同梱
+- Amplify Gen 2 の最小のバックエンド：Lambda `snsDailyPost`、EventBridge Scheduler（毎日 7:30）、`SnsPostLog`、X・インスタグラムのキーの `secret()`
+- 投稿の処理は、X・インスタグラムの API の呼び出しを差し替えられる形にして、単体テストでは本物の API を呼ばない
+
+**開発者の手作業**：X・インスタグラムのアカウントと API の準備（`docs/sns/account-setup.md`）、AWS のログイン（`aws sso login --profile kamokub`）、キーの登録、最初の配信専用の問題のレビューと `queue.json` の承認
+
+**完了条件**
+- `/q/sns-0001` で解答・採点・解説が動き、`/q/alg-0001` などは 404（Playwright）
+- 採点前の `/q/[id]` の HTML に正解・解説が含まれない
+- sandbox で `snsDailyPost` を手動で起動すると、テスト用のアカウント（または本番の配信用アカウント）に1件ずつ投稿され、`SnsPostLog` に記録される。同じ日にもう一度起動しても2回目は投稿されない
+- `approved: false` の項目は投稿されない
 
 ## M2 バックエンドと認証
 
@@ -141,6 +159,6 @@
 | M11 | 受験日カウントダウン、連続学習日数、今日の1問（`getDailyQuestion`、`submitDailyQuestion`）、トレース表つき解説 | 03-features.md 4-3, 6 |
 | M12 | SNS シェア（結果カード、`createShareCard`〈署名つきトークン〉、`/share/[shareId]` の OGP、X、Instagram 用の保存） | 03-features.md 7, 02-data-model.md 2-5 |
 | M13 | PWA | 03-features.md 8 |
-| M14 | X での1日1問の自動配信 | 05-operations.md 6 |
+| M14 | （M1.5 に移動） | — |
 
 それぞれ、仕様の各項目を完了条件とし、ロジック（連続日数、カウントダウンの日数計算など）は単体テストを書く。

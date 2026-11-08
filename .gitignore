@@ -51,3 +51,6 @@ amplify_outputs.json
 
 # 問題検証で作られる Python のキャッシュ
 content/verify/**/py/__pycache__
+
+# 個人情報・お金の記録（会計・サポート・SNS アカウントの情報）。Git に入れない
+/private/
