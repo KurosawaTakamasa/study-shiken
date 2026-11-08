@@ -8,7 +8,7 @@ import type { QuestionBody, QuestionKey, QuestionStatus, SubCategory } from "../
 
 import type { BuiltSet } from "../../shared/set-builder";
 
-import { planSeed, rejectReason } from "./seed-plan";
+import { planSeed, rejectReason, targetMismatch } from "./seed-plan";
 
 /** テスト用の問題本文を作る */
 function body(id: string, status: QuestionStatus, subCategory: SubCategory = "array"): QuestionBody {
@@ -56,6 +56,35 @@ describe("rejectReason", () => {
     expect(rejectReason(body("alg-0001", "verified", "unclassified"), "sandbox")).toBeNull();
     expect(rejectReason(body("alg-0001", "draft"), "sandbox")).toBeNull();
     expect(rejectReason(body("alg-0001", "discarded"), "sandbox")).not.toBeNull();
+  });
+});
+
+describe("rejectReason（dev）", () => {
+  it("dev には、sandbox と同じく、廃棄以外を入れる（verified・未分類も入る）", () => {
+    expect(rejectReason(body("alg-0001", "verified", "unclassified"), "dev")).toBeNull();
+    expect(rejectReason(body("alg-0001", "discarded"), "dev")).not.toBeNull();
+  });
+});
+
+describe("targetMismatch（投入先の取り違えを止める）", () => {
+  it("合っている組合せは通す", () => {
+    expect(targetMismatch("sandbox", "sandbox", "kurosawa")).toBeNull();
+    expect(targetMismatch("dev", "branch", "dev")).toBeNull();
+    expect(targetMismatch("production", "branch", "main")).toBeNull();
+  });
+
+  it("dev のつもりで本番（main）のファイルを指定したら止める", () => {
+    expect(targetMismatch("dev", "branch", "main")).toMatch(/本番/);
+  });
+
+  it("本番のつもりで dev のファイルを指定したら止める", () => {
+    expect(targetMismatch("production", "branch", "dev")).toMatch(/dev/);
+  });
+
+  it("sandbox とブランチの取り違え、ブランチ名がない古いファイルも止める", () => {
+    expect(targetMismatch("sandbox", "branch", "dev")).not.toBeNull();
+    expect(targetMismatch("production", "sandbox", "kurosawa")).not.toBeNull();
+    expect(targetMismatch("dev", "branch", undefined)).not.toBeNull();
   });
 });
 

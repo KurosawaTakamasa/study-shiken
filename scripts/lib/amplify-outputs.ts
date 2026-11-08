@@ -19,6 +19,7 @@ const outputsSchema = z.object({
   custom: z
     .object({
       backendType: z.string(),
+      branchName: z.string().optional(), // M3 のあとに追加した項目なので、古いファイルにはない
       tables: z.object({
         Question: z.string(),
         QuestionKey: z.string(),

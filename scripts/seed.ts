@@ -7,15 +7,20 @@
 
   使い方：
     npm run seed                                   … sandbox に投入（amplify_outputs.json のテーブル）
+    npm run seed -- --target dev --outputs <dev の amplify_outputs.json>
+                                                   … Amplify Hosting の dev ブランチに投入（廃棄以外すべて）
     npm run seed -- --target production --outputs <本番の amplify_outputs.json> --yes
                                                    … 本番に投入（reviewed／published の問題だけ）
+
+    dev・本番の amplify_outputs.json は、次の命令で作れます（<フォルダ> に書き出される）：
+      npx ampx generate outputs --branch <ブランチ名> --app-id <Amplify のアプリID> --out-dir <フォルダ>
 
   ■ 本番への投入について
     - 本番に入れるのは reviewed／published の問題だけです（CLAUDE.md の「絶対に守るルール」6）。
       判断は lib/seed-plan.ts の planSeed で行い、単体テストで確かめています。
     - 本番への投入は開発者が確認してから行う操作なので、--yes を付けないと実行しません。
-    - amplify_outputs.json の backendType が sandbox なのに --target production を指定した場合
-      （またはその逆）は、取り違えなので止めます。
+    - --target と amplify_outputs.json のバックエンド（sandbox か、どのブランチか）が合わないときは、
+      取り違えなので止めます（lib/seed-plan.ts の targetMismatch。単体テストあり）。
 
   ■ 書き込み方
     同じ ID の項目は上書きします（何回実行しても同じ結果になる）。
@@ -42,7 +47,7 @@ import { setsFileSchema } from "../shared/types/set-schema";
 
 import { readAmplifyOutputs } from "./lib/amplify-outputs";
 import { BODY_DIR, KEY_DIR, SETS_FILE, listJsonNames, readJson } from "./lib/content-files";
-import { planSeed, type SeedTarget } from "./lib/seed-plan";
+import { planSeed, targetMismatch, type SeedTarget } from "./lib/seed-plan";
 
 /** コマンドラインの引数（--target など）を読む */
 function parseArgs(argv: string[]): { target: SeedTarget; outputs?: string; yes: boolean } {
@@ -51,7 +56,9 @@ function parseArgs(argv: string[]): { target: SeedTarget; outputs?: string; yes:
     return i >= 0 ? argv[i + 1] : undefined;
   };
   const target = get("--target") ?? "sandbox";
-  if (target !== "sandbox" && target !== "production") throw new Error("--target は sandbox か production です");
+  if (target !== "sandbox" && target !== "dev" && target !== "production") {
+    throw new Error("--target は sandbox・dev・production のどれかです");
+  }
   return { target, outputs: get("--outputs"), yes: argv.includes("--yes") };
 }
 
@@ -98,13 +105,8 @@ async function main() {
   const outputs = readAmplifyOutputs(args.outputs ? path.resolve(args.outputs) : undefined);
 
   // 投入先の取り違えを防ぐ
-  const isSandbox = outputs.custom.backendType === "sandbox";
-  if (args.target === "sandbox" && !isSandbox) {
-    throw new Error(`amplify_outputs.json は sandbox のものではありません（${outputs.custom.backendType}）`);
-  }
-  if (args.target === "production" && isSandbox) {
-    throw new Error("--target production なのに、amplify_outputs.json が sandbox のものです");
-  }
+  const mismatch = targetMismatch(args.target, outputs.custom.backendType, outputs.custom.branchName);
+  if (mismatch) throw new Error(mismatch);
 
   // 問題ファイルを読み、形を確かめる（壊れたファイルを DB に入れないため）
   const bodies = listJsonNames(BODY_DIR).map((n) => questionBodySchema.parse(readJson(path.join(BODY_DIR, `${n}.json`))));

@@ -129,6 +129,12 @@ backend.addOutput({
       誤って書き換えないため）。
     */
     backendType: String(backend.stack.node.tryGetContext("amplify-backend-type") ?? "unknown"),
+    /*
+      ブランチの名前（branch のとき。例："dev"、"main"）。sandbox のときは sandbox の名前が入る。
+      "amplify-backend-name" も、Amplify がデプロイのときに入れる設定値です。
+      投入スクリプトが「dev に入れるつもりで本番（main）に入れてしまう」取り違えを防ぐのに使います。
+    */
+    branchName: String(backend.stack.node.tryGetContext("amplify-backend-name") ?? "unknown"),
     tables: {
       Question: tables.Question.tableName,
       QuestionKey: tables.QuestionKey.tableName,

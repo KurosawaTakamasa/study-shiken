@@ -8,7 +8,8 @@
   ■ 投入してよい問題（CLAUDE.md の「絶対に守るルール」6）
     本番（production）… status が reviewed か published、かつ分類が「未分類」でない問題だけ
                          （未分類の扱いは shared/types/question.ts の UNCLASSIFIED の説明）
-    sandbox（開発用） … discarded（廃棄）以外はすべて。画面の確認に、まだレビュー前の問題も使うため
+    sandbox・dev（開発・確認用） … discarded（廃棄）以外はすべて。画面の確認に、まだレビュー前の問題も使うため
+                                   （dev に verified の問題を入れるのは、2026-11-08 開発者の決定）
 
   ■ セット
     本番では、セットの問題が1問でも投入できないなら、投入そのものを止めます（エラー）。
@@ -18,8 +19,44 @@
 import type { BuiltSet } from "../../shared/set-builder";
 import { UNCLASSIFIED, type QuestionBody, type QuestionKey } from "../../shared/types/question";
 
-/** 投入先 */
-export type SeedTarget = "sandbox" | "production";
+/**
+ * 投入先
+ *   sandbox    … 開発者ごとの開発環境（npx ampx sandbox）
+ *   dev        … Amplify Hosting の dev ブランチ（試しのデプロイ用。公開はしていない確認用の環境）
+ *   production … Amplify Hosting の main ブランチ（本番）
+ */
+export type SeedTarget = "sandbox" | "dev" | "production";
+
+/** 本番のブランチの名前 */
+export const PRODUCTION_BRANCH = "main";
+
+/**
+ * 指定した投入先と、amplify_outputs.json のバックエンドが合っているかを確かめる。
+ * 取り違え（例：dev に入れるつもりで、本番のファイルを指定した）を、書き込む前に止めるためです。
+ *
+ * @param target 指定した投入先（--target）
+ * @param backendType amplify_outputs.json の custom.backendType（"sandbox" か "branch"）
+ * @param branchName amplify_outputs.json の custom.branchName（ブランチの名前）
+ * @returns 合っていれば null、合っていなければ理由
+ */
+export function targetMismatch(
+  target: SeedTarget,
+  backendType: string,
+  branchName: string | undefined,
+): string | null {
+  if (target === "sandbox") {
+    return backendType === "sandbox" ? null : `amplify_outputs.json は sandbox のものではありません（${backendType}）`;
+  }
+  if (backendType !== "branch") return `--target ${target} なのに、amplify_outputs.json が ${backendType} のものです`;
+  if (!branchName) return "amplify_outputs.json にブランチの名前（branchName）がありません";
+  if (target === "production" && branchName !== PRODUCTION_BRANCH) {
+    return `--target production なのに、ブランチが ${branchName} です（本番は ${PRODUCTION_BRANCH}）`;
+  }
+  if (target === "dev" && branchName === PRODUCTION_BRANCH) {
+    return `--target dev なのに、ブランチが本番（${PRODUCTION_BRANCH}）です`;
+  }
+  return null;
+}
 
 /**
  * DynamoDB の ExamSet に入れる項目。content/sets/sets.json のセット（BuiltSet）と同じ形。
