@@ -68,3 +68,8 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - 締め切りの猶予と、時間を過ぎて届いた提出の扱い（02-data-model.md 2-7）は、サーバーで締め切りを管理する M2 で行う。M1 は画面側の時間切れの自動提出だけ。
   - 解答を「未解答」に戻す操作はない（選び直しはできる）。必要なら M5 で相談。
   - スマホ幅では、プログラムの長い行は横にスクロールして読む（M0.5 の設定のまま）。見た目の調整は M5。
+- M2 の最初の確認（2026-11-08）… **止めて開発者に報告**（要確認事項 Q6）
+  - `@aws-amplify/adapter-nextjs` 1.8.1：peerDependencies が `next >=13.5.0 <17.0.0` で、Next.js 16 に対応している。
+  - Amplify Hosting：公式の対応表（Amplify support for Next.js）は「Next.js 15 まで」。Next.js 16 の記載はない。非対応の機能に「Next.js streaming」「On-Demand ISR」「Edge」がある。このアプリは Cache Components（Suspense で後から流し込む部分あり）を使っている。
+  - Lambda の Node.js：正式版は `nodejs24.x`（2028-04-30 まで）と `nodejs22.x`。`nodejs26.x` はプレビュー（本番には使わないよう案内あり。正式版は 2026年11月の予定）。手元は v26 なので、Lambda は Node.js 24 にし、型の確認は `@types/node` ^24 のままにする。
+  - AWS CLI のログイン（`kamokub`）が期限切れ。sandbox の起動には `aws sso login --profile kamokub` が必要。
