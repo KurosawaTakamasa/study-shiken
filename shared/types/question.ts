@@ -87,6 +87,33 @@ export const SUB_CATEGORIES_BY_CATEGORY: Record<Category, readonly SubCategory[]
   security: SECURITY_SUB_CATEGORIES,
 };
 
+/**
+ * 細かい分野を画面に表示するときの日本語（結果画面の分野別の表で使う）。
+ * Record<SubCategory, string> と型を付けているので、分野を増やしたのに
+ * ここを書き忘れると、型チェック（npm run build）でエラーになって気づけます。
+ */
+export const SUB_CATEGORY_LABELS: Record<SubCategory, string> = {
+  basic: "変数・代入・演算",
+  control: "条件分岐・繰返し",
+  array: "配列",
+  string: "文字列処理",
+  search: "探索",
+  sort: "整列",
+  recursion: "再帰",
+  "stack-queue": "スタック・キュー",
+  list: "リスト",
+  "tree-graph": "木・グラフ",
+  numeric: "数値計算・進数",
+  oop: "クラス・オブジェクト",
+  management: "セキュリティ管理・ルール",
+  threat: "脅威と対策",
+  auth: "認証・アクセス制御",
+  crypto: "暗号・電子署名",
+  network: "ネットワークのセキュリティ",
+  incident: "インシデント対応",
+  unclassified: "未分類",
+};
+
 /** 難易度：1＝基礎、2＝標準、3＝応用 */
 export const DIFFICULTIES = [1, 2, 3] as const;
 export type Difficulty = (typeof DIFFICULTIES)[number];

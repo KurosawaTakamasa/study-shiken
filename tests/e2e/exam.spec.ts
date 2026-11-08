@@ -1,0 +1,202 @@
+/*
+  ================================================================
+  CBT 演習（M1）の通し確認
+  ================================================================
+  docs/spec/08-roadmap.md の M1 の完了条件を、本物のブラウザで確かめます。
+    1. セットを選ぶ→時間を選んで開始→解答→チェック→終了確認→結果と解説
+    2. 時間切れで自動提出される（終了時刻を書き換えて、時間を短くして確かめる）
+    3. 閉じて開き直すと、解答と残り時間（閉じていた間も減る）が戻る
+    4. 提出前のページの HTML と通信に、正解・解説が含まれていない
+    5. スマホ幅（375px）で操作できる
+*/
+import fs from "node:fs";
+import path from "node:path";
+
+import { expect, test, type Page } from "@playwright/test";
+
+/** テストに使うセット（5問ミニテスト 第1回） */
+const SET_ID = "mini-01";
+const SESSION_KEY = "kamokub:exam-session";
+
+/** セットの問題IDの一覧を、取り込み済みのデータから読む */
+function questionIdsOf(setId: string): string[] {
+  const map = JSON.parse(fs.readFileSync(path.join("content", "questions", "legacy-map.json"), "utf8"));
+  return map.sets.find((s: { id: string }) => s.id === setId).questionIds;
+}
+
+/** 問題の「出題のねらい」（正解・解説のファイルにだけある文）を読む */
+function aimOf(questionId: string): string {
+  const key = JSON.parse(fs.readFileSync(path.join("content", "questions", "key", `${questionId}.json`), "utf8"));
+  return key.aim;
+}
+
+/** 開始画面から、標準の時間で開始して、解答画面が出るまで待つ */
+async function startExam(page: Page) {
+  await page.goto(`/sets/${SET_ID}`);
+  await page.getByRole("button", { name: "開始する" }).click();
+  await expect(page).toHaveURL(/\/exam\//);
+  await expect(page.getByTestId("timer")).toBeVisible();
+}
+
+/** 解答ボタン（ア・イ…）を押す。押したあと「押された状態」になるまで待つ */
+async function choose(page: Page, choice: string) {
+  const button = page.getByRole("button", { name: choice, exact: true });
+  await button.click();
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+}
+
+test.beforeEach(async ({ page }) => {
+  // 確認ダイアログ（window.confirm やページ離脱の確認）は、自動で「OK」にする
+  page.on("dialog", (d) => d.accept());
+});
+
+test("セットを選んで開始し、解答・チェック・終了確認のあと、結果と解説が出る", async ({ page }) => {
+  await page.goto("/mock");
+  await page.getByRole("link", { name: /5問ミニテスト 第1回/ }).click();
+  await expect(page.getByRole("heading", { name: "5問ミニテスト 第1回" })).toBeVisible();
+
+  // 試験時間を選んで開始
+  await page.getByLabel("試験時間").selectOption({ label: "15分" });
+  await page.getByRole("button", { name: "開始する" }).click();
+  await expect(page.getByTestId("timer")).toContainText("残り時間 1"); // 15分 → 「14:59」など
+
+  // 問1：アを選ぶ。問2：見直しチェックを付ける（解答しない）
+  await choose(page, "ア");
+  await page.getByRole("button", { name: "次へ →" }).click();
+  await page.getByRole("button", { name: /見直しチェックを付ける/ }).click();
+  await expect(page.getByTestId("nav-2")).toHaveAccessibleName(/見直しチェックあり/);
+  await expect(page.getByTestId("nav-1")).toHaveAccessibleName(/解答済み（ア）/);
+
+  // 解答終了 → 確認に未解答と見直しチェックの番号が出る
+  await page.getByRole("button", { name: "解答終了" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("未解答：問2、問3、問4、問5");
+  await expect(dialog).toContainText("見直しチェック：問2");
+  await dialog.getByRole("button", { name: "提出する" }).click();
+
+  // 結果画面
+  await expect(page).toHaveURL(/\/result\/guest/);
+  await expect(page.getByTestId("score")).toContainText("/ 5問 正解");
+  await expect(page.getByTestId("expl-1")).toContainText("出題のねらい");
+  await expect(page.getByTestId("expl-2")).toContainText("あなたの解答：未解答");
+
+  // 「問題文を見る」で、問題文が並んで出る
+  await page.getByTestId("expl-1").getByRole("button", { name: "問題文を見る" }).click();
+  await expect(page.getByTestId("expl-1").getByRole("button", { name: "問題文を閉じる" })).toBeVisible();
+
+  // 「不正解だけ」にすると、未解答の問2は残る
+  await page.getByLabel("不正解の問題だけ表示する").check();
+  await expect(page.getByTestId("expl-2")).toBeVisible();
+
+  // 開始画面に、前回の結果が出る
+  await page.getByRole("link", { name: "もう一度解く" }).click();
+  await expect(page.getByTestId("last-result")).toContainText("/ 5問 正解");
+});
+
+test("提出前のページの HTML と通信に、正解・解説が含まれていない", async ({ page }) => {
+  const aims = questionIdsOf(SET_ID).map(aimOf);
+  const bodies: string[] = [];
+  // ページが受け取った通信の中身を、すべて集めておく
+  page.on("response", async (res) => {
+    try {
+      bodies.push(await res.text());
+    } catch {
+      // 中身を読めない通信（転送など）は飛ばす
+    }
+  });
+
+  await startExam(page);
+  for (let i = 0; i < 5; i++) {
+    await choose(page, "イ");
+    if (i < 4) await page.getByRole("button", { name: "次へ →" }).click();
+  }
+
+  const html = await page.content();
+  for (const aim of aims) {
+    expect(html).not.toContain(aim);
+    for (const b of bodies) expect(b).not.toContain(aim);
+  }
+});
+
+test("閉じて開き直すと、解答と残り時間が戻る（閉じていた間も時間は減る）", async ({ page, context }) => {
+  await startExam(page);
+  await choose(page, "ウ");
+  const url = page.url();
+
+  // 閉じていた間に3分たったことにする（終了時刻を3分早める）
+  await page.evaluate((key) => {
+    const s = JSON.parse(localStorage.getItem(key)!);
+    s.deadline -= 3 * 60 * 1000;
+    localStorage.setItem(key, JSON.stringify(s));
+  }, SESSION_KEY);
+  await page.close();
+
+  // 新しいページで開き直す（localStorage は同じブラウザの中で共有される）
+  const page2 = await context.newPage();
+  await page2.goto(url);
+  await expect(page2.getByRole("button", { name: "ウ", exact: true })).toHaveAttribute("aria-pressed", "true");
+  // 標準25分から3分以上減っている → 「21:xx」か「22:00」
+  await expect(page2.getByTestId("timer")).toContainText(/残り時間 2[12]:\d\d/);
+});
+
+test("時間切れになると、自動で提出されて結果画面に進む", async ({ page }) => {
+  await startExam(page);
+  await choose(page, "エ");
+
+  // 残り3秒にして、読み込み直す
+  await page.evaluate((key) => {
+    const s = JSON.parse(localStorage.getItem(key)!);
+    s.deadline = Date.now() + 3000;
+    localStorage.setItem(key, JSON.stringify(s));
+  }, SESSION_KEY);
+  await page.reload();
+  await expect(page.getByTestId("timer")).toContainText("残りわずか");
+
+  await expect(page).toHaveURL(/\/result\/guest/, { timeout: 15_000 });
+  await expect(page.getByTestId("expl-1")).toContainText("あなたの解答：エ");
+});
+
+test("閉じている間に時間切れになっていたら、開いたときに提出される", async ({ page }) => {
+  await startExam(page);
+  await choose(page, "ア");
+  await page.evaluate((key) => {
+    const s = JSON.parse(localStorage.getItem(key)!);
+    s.deadline = Date.now() - 1000;
+    localStorage.setItem(key, JSON.stringify(s));
+  }, SESSION_KEY);
+  await page.reload();
+  await expect(page).toHaveURL(/\/result\/guest/, { timeout: 15_000 });
+});
+
+test("解答中に再読み込みしようとすると、確認が出る", async ({ browser }) => {
+  // このテストだけは、確認の種類を調べるので、beforeEach の自動 OK とは別のページを使う
+  const page = await browser.newPage();
+  let dialogType = "";
+  page.on("dialog", async (d) => {
+    dialogType = d.type();
+    await d.accept();
+  });
+  await startExam(page);
+  await choose(page, "ア"); // ブラウザは、一度も操作していないページでは確認を出さないため、先に操作する
+  await page.reload();
+  expect(dialogType).toBe("beforeunload");
+  await page.close();
+});
+
+test.describe("スマホ幅（375px）", () => {
+  test.use({ viewport: { width: 375, height: 740 } });
+
+  test("問題一覧を開いて移動し、解答できる", async ({ page }) => {
+    await startExam(page);
+    // スマホでは問題一覧は最初は閉じている
+    await expect(page.getByTestId("nav-3")).toBeHidden();
+    await page.getByRole("button", { name: "問題一覧" }).click();
+    await page.getByTestId("nav-3").click();
+    await expect(page.getByText("問3 / 5")).toBeVisible();
+    await choose(page, "イ");
+
+    // 横にはみ出していない（横スクロールが出ていない）こと
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    expect(overflow).toBe(false);
+  });
+});
