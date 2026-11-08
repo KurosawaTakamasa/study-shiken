@@ -89,6 +89,13 @@ for (const [fn, access] of ACCESS) {
 */
 backend.addOutput({
   custom: {
+    /*
+      このバックエンドが sandbox（開発者ごとの開発環境）か、branch（Amplify Hosting のブランチ環境＝本番など）か。
+      "amplify-backend-type" は、Amplify がデプロイのときに入れる設定値です。
+      権利を書き換えるスクリプトは、これが "sandbox" のときだけ動くようにしています（本番の利用者の権利を
+      誤って書き換えないため）。
+    */
+    backendType: String(backend.stack.node.tryGetContext("amplify-backend-type") ?? "unknown"),
     tables: {
       Question: tables.Question.tableName,
       QuestionKey: tables.QuestionKey.tableName,
