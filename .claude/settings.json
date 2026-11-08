@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(~/.aws/**)",
+      "Read(~/.ssh/**)",
+      "Bash(cat .env:*)",
+      "Bash(cat .env.*:*)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(npx ampx pipeline-deploy:*)",
+      "Bash(npx ampx sandbox delete:*)",
+      "Bash(aws iam:*)",
+      "Bash(aws budgets:*)",
+      "Bash(aws route53:*)",
+      "Bash(aws route53domains:*)",
+      "Bash(aws dynamodb delete-table:*)",
+      "Bash(aws dynamodb delete-item:*)",
+      "Bash(aws cloudformation delete-stack:*)",
+      "Bash(aws s3 rm:*)",
+      "Bash(aws cognito-idp admin-delete-user:*)",
+      "Bash(aws ssm put-parameter:*)",
+      "Bash(stripe:*)"
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+# 06 問題プール
+
+## 1. 構成
+
+| 分野 | 既存（2026_ymg_fe から取り込み） | 新規作成 | 合計 |
+| --- | --- | --- | --- |
+| アルゴリズム・プログラミング（algorithm） | 108 | 52 | 160 |
+| 情報セキュリティ（security） | 27 | 13 | 40 |
+| 合計 | 135 | 65 | **200** |
+
+- 模擬試験10セット（各 algorithm 16＋security 4）で、200問をちょうど1回ずつ使う。
+- 難易度の目安：difficulty 1 が30%、2 が50%、3 が20%。既存問題は「基礎」が多いので、**新規65問は difficulty 2〜3 を多めに**して全体を近づける。
+- subCategory も偏らないようにする。M8 の最初に、既存135問の subCategory と difficulty の分布表を作り、新規65問の配分（分野×難易度の表）を決めて開発者に確認する。
+
+## 2. 既存135問の取り込み（M0・M8）
+
+1. M0：`scripts/import-legacy.ts` で `~/dev/2026_ymg_fe/data/` の問題ファイル（`sets.js` に書かれた順）を読み込み（`npm run content:import-legacy -- ~/dev/2026_ymg_fe/data`）、`content/questions/body/` と `key/` に1問1ファイルで書き出す。
+   - 問題IDは `alg-0001`〜`alg-0108`、`sec-0001`〜`sec-0027`。
+   - 元のセットと問題番号との対応表を `content/questions/legacy-map.json` に保存。
+   - `source: "legacy"`、`status: "verified"`（学校用アプリの作成時に、別の言語で再現して正解を確認済みのため）。
+   - `subCategory` は `unclassified`（未分類）にする。
+   - 変換済みの `scripts/convert-legacy.mjs` と `src/data/` の JSON は、この取り込みに置き換えたら削除する。
+   - すでに `content/questions/body/` に問題があるときは、上書きせずに止まる（M8 で付けた分類などを消さないため）。
+2. M8：1問ずつ問題文とプログラムを読み、`subCategory` を付ける（M0 では仮の値）。あわせて、アルゴリズムの問題には `traceTable` を付ける（解説の中にトレース表がある問題は、それを元にする）。
+3. M8：既存問題も新規問題と同じ AI 検証にかける（取り込み時のミスや、昔の確認漏れを見つけるため）。
+
+## 3. 新規65問の作り方
+
+スキル `kamokub-question-author` を使う。要点：
+
+- IPA の公開問題・サンプル問題は傾向の参考にとどめ、似せない。既存135問ともテーマ・プログラムを重ねない。
+- 10問ずつのバッチで作る。正解・解説は本文と別ファイル。バッチの一覧は `content/questions/batches/<バッチ名>.json` に `{ "name": "batch-20261108-01", "questionIds": [...] }` の形で書く（`scripts/lib/batch.ts`）。
+- アルゴリズムは Python に書き直して動かし、正解とトレース表を確かめてから書く。
+- 実在の企業名・人名・製品名は使わない。
+
+## 4. AI による検証
+
+| 段階 | 誰が | 何をする |
+| --- | --- | --- |
+| 1. 作成 | Claude Code（作成役のセッション） | 問題を作り、`status: "draft"` |
+| 2. 解答 | Claude Code（**別の新しいセッション**、スキル `kamokub-question-verify`） | 本文だけを読み、Python で実行して解く。正解ファイルは読まない |
+| 3. 照合 | `tools/verify/compare.py` | 検証役の解答と正解を照合し、`report.md` を作る |
+| 4. 判定 | 照合スクリプト | 次のすべてを満たせば `status: "verified"`、それ以外は「要確認」：解答が一致、あいまいな点・誤字の指摘なし、confidence が high、（アルゴリズムは）検証役の Python が正常終了、（traceTable があれば）作成役の Python の出力とトレース表が一致 |
+| 5. 修正 | 作成役のセッション | 要確認の問題を直して、2からやり直す。直せないものは `discarded` |
+| 6. 目視 | 開発者 | バッチごとに抜き取りで確認（新規バッチは全問の解説をざっと、既存の問題は1バッチにつき2〜3問）。問題がなければ、**そのバッチの `verified` の問題をまとめて `reviewed` にする**（`npm run content:review <バッチ名>`）。問題が見つかったバッチは作成役に戻す |
+| 7. 公開 | 投入スクリプト | `reviewed` の問題だけを本番の DB に入れ、`published` にする |
+
+### `tools/verify/compare.py` の仕様
+
+- 引数：`content/verify/<バッチ名>`。
+- `answers.json` と、バッチに含まれる問題の `key/<問題ID>.json` の `answer` を比べる。
+- `py/<問題ID>.py` があれば実行して、正常終了するか確認する（タイムアウト10秒）。
+- `traceTable` がある問題は、**作成役**が残した `content/questions/work/<問題ID>.py` を実行し、その出力（トレース表の各行を JSON の配列で `print` する決まり）と `traceTable.rows` が一致するかを確認する。トレース表の正しさは作成役の Python で、正解の正しさは検証役の独立した解答で確かめる、という分担。
+- 結果を `report.md`（人が読む表）と `result.json`（機械用）に書き、上の「4. 判定」の条件をすべて満たした問題の `status` を `verified` に更新する。
+- uv で動かす。`pyproject.toml` を `tools/verify/` に置き、リポジトリの直下から `uv run --project tools/verify tools/verify/compare.py content/verify/<バッチ名>` で実行する。
+
+## 5. 形式チェック（`npm run content:check`）
+
+`scripts/content-check.ts`：
+
+- すべての body / key が型どおりか（zod などで実行時にも検証）
+- body と key の ID が1対1で対応しているか
+- `answer` が選択肢の数の範囲にあるか、`choiceNotes` が全選択肢分あるか
+- 空欄 `{{a}}` が本文にあるのに解答群の見出しにない、などの不整合
+- 分野・難易度ごとの問題数の表を表示（配分の確認用）
+
+## 6. 公開リポジトリについての注意
+
+既存の135問の正解は、公開設定の GitHub リポジトリ `2026_ymg_fe` にも載っている（教員用PDFを含む）。有料で販売する前に、開発者はこのリポジトリを**非公開にする**（00-overview.md の手作業一覧）。

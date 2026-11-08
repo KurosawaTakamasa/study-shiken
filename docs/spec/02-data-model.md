@@ -1,0 +1,172 @@
+# 02 データモデル
+
+## 1. 問題の型（`shared/types/question.ts`）
+
+現在の `src/types/question.ts`（既存データに合わせた型）を、M0 で次のように拡張して `shared/types/question.ts` に移す。
+`src/types/question.ts` は `shared` から再エクスポートするだけにする。
+
+### 1-1. 分類
+
+| 項目 | 型 | 値 |
+| --- | --- | --- |
+| `category` | `"algorithm" \| "security"` | 画面表示は「アルゴリズム・プログラミング」「情報セキュリティ」 |
+| `subCategory` | 下表の文字列 | 分野別の集計・絞り込みに使う |
+| `difficulty` | `1 \| 2 \| 3` | 1＝基礎、2＝標準、3＝応用 |
+| `theme` | `string` | 例：「回文の判定」 |
+
+`subCategory` の値（案。M0 で定数として定義し、増やすときは仕様も直す）：
+
+| category | subCategory |
+| --- | --- |
+| algorithm | `basic`（変数・代入・演算）、`control`（条件分岐・繰返し）、`array`（配列）、`string`（文字列処理）、`search`（探索）、`sort`（整列）、`recursion`（再帰）、`stack-queue`（スタック・キュー）、`list`（リスト）、`tree-graph`（木・グラフ）、`numeric`（数値計算・進数）、`oop`（クラス・オブジェクト） |
+| security | `management`（セキュリティ管理・ルール）、`threat`（脅威と対策）、`auth`（認証・アクセス制御）、`crypto`（暗号・電子署名）、`network`（ネットワークのセキュリティ）、`incident`（インシデント対応） |
+
+取り込み時の仮の値として `unclassified`（未分類）も使える。`content:check` は `unclassified` の問題があると警告を出し、本番用の投入スクリプトは `unclassified` の問題を投入しない。M8 で全問に正式な値を付けたら `unclassified` を消す。
+
+既存データ（`field` / `level`）からの変換：`アルゴリズム→algorithm`、`情報セキュリティ→security`、`基礎→1`、`基礎～応用→2`、`応用→3`。`subCategory` は公開時の集計に使うので、M8 で1問ずつ問題文とプログラムを読んで付ける（M0 の変換時点では `unclassified`）。
+
+### 1-2. 部品（ブロック）
+
+既存データの `Block` / `ExplBlock`（lead, p, label, setsumon, code, cap, note, h, table, box, svg, ul, list, grid, choices）を使う（型の誤りは M0 で直す）。
+
+### 1-3. 問題本文（QuestionBody）
+
+```ts
+type QuestionBody = {
+  id: string;              // "alg-0001" / "sec-0001"
+  source: "legacy" | "original"; // legacy＝既存リポジトリから取り込んだ問題、original＝新しく作った問題
+  category: Category;
+  subCategory: SubCategory;
+  difficulty: 1 | 2 | 3;
+  theme: string;
+  blocks: Block[];
+  optionCount: number;     // 選択肢の数（解答ボタンの数）。解答群ブロックから自動計算してよい
+  status: "draft" | "verified" | "reviewed" | "published" | "discarded";
+  xPublish?: boolean;      // X 配信に使ってよいか（要確認事項 Q2）
+};
+```
+
+### 1-4. 正解・解説（QuestionKey）
+
+```ts
+type QuestionKey = {
+  id: string;                        // QuestionBody.id と同じ
+  answer: Choice;                    // "ア" 〜 "コ"
+  aim: string;                       // 出題のねらい
+  expl: ExplBlock[];                 // 解説
+  choiceNotes: [Choice, string][];   // 全選択肢の解説
+  traceTable?: {                     // アルゴリズムのトレース表（M11 で表示）
+    caption: string;
+    head: string[];                  // 例：["行", "i", "j", "c"]
+    rows: string[][];
+  };
+};
+```
+
+## 2. DynamoDB のモデル（`amplify/data/resource.ts`）
+
+### 2-1. 本人のデータの持ち方（全モデル共通）
+
+- 本人のデータには `userId`（Cognito の `sub`、ただの文字列）を持たせ、認可は `allow.ownerDefinedIn("userId").identityClaim("sub")` で書く。
+  - 理由：Amplify 標準の `owner` 項目は `"<sub>::<username>"` という形で保存されるため、Lambda が `sub` だけを書くと本人が読めなくなる。`userId` に `sub` をそのまま入れる形にそろえれば、Lambda も画面も同じ値を使える。
+  - 本人に書き込みを許すモデルでも、`userId` を書き換えられないようにする（フィールド単位の認可で `userId` は読み取りのみ）。
+- 1人1件のモデル（`Entitlement`、`UserSettings`、`UserStats`）は、`id` を `sub` そのものにする。
+
+### 2-2. 一覧
+
+| モデル | 主な項目 | 誰が読めるか | 誰が書けるか |
+| --- | --- | --- | --- |
+| `Question` | QuestionBody の全項目（blocks は JSON） | クライアントから直接は不可。Lambda 経由 | 投入スクリプトのみ |
+| `QuestionKey` | QuestionKey の全項目 | クライアントから不可。採点系 Lambda のみ | 投入スクリプトのみ |
+| `ExamSet` | `id`, `mode`（`mock` / `practice`）, `number`, `title`, `minutes`, `questionIds[]`, `isFree` | ゲスト・全ユーザー（一覧表示用。問題IDが見えても、本文・正解は権利のある人にしか返らないので問題ない） | 投入スクリプトのみ |
+| `ExamSession` | `id`, `userId`, `setId`, `mode`, `startedAt`, `deadline`（「制限なし」のときは `null`）, `answers`（JSON）, `flags`（JSON）, `status`（`in_progress` / `submitted`） | 本人 | **Lambda のみ**（`startSession` / `saveSession` / `submitAttempt`）。本人が `deadline` や `setId` を書き換えられないようにするため |
+| `Attempt` | `id`, `userId`, `setId`, `mode`, `correctCount`, `total`, `score`, `durationSec`, `byCategory`（JSON）, `submittedAt` | 本人 | Lambda のみ |
+| `AnswerHistory` | `userId`, `questionId`, `attemptId`, `mode`, `chosen`, `correct`, `timeSec`, `answeredAt`, `overcome` | 本人 | Lambda のみ。GSI：`attemptId`、`userId`＋`answeredAt` |
+| `Entitlement` | `id`＝`sub`, `userId`, `stripeCustomerId`, `subscriptionId`, `subscriptionStatus`, `currentPeriodEnd`, `cancelAtPeriodEnd`, `passExpiresAt` | 本人 | Lambda のみ（`createCheckoutSession`、`stripeWebhook`、`deleteAccount`）。GSI：`stripeCustomerId`（Webhook で利用者を探すため） |
+| `UserSettings` | `id`＝`sub`, `userId`, `examDate`, `fontScale` | 本人 | 本人（`examDate`・`fontScale` のみ） |
+| `UserStats` | `id`＝`sub`, `userId`, `currentStreak`, `longestStreak`, `lastStudyDate` | 本人 | Lambda のみ |
+| `Report` | `id`, `userId`, `questionId`, `category`（`wrong-answer` / `unclear` / `typo` / `other`）, `comment`, `status`（`open` / `in_progress` / `done`）, `createdAt` | 本人、`admin` グループ | 作成は Lambda `createReport`。`status` の変更は `admin` のみ |
+| `Rating` | `id`＝`${sub}#${questionId}`, `userId`, `questionId`, `score`（1〜5） | 本人、`admin` | Lambda `rateQuestion`（上書き） |
+| `ShareCard` | `id`（推測できないランダム値）, `mode`, `score`, `correctCount`, `total`, `streak`, `daysToExam`, `createdAt`, `ttl` | ゲスト含む全員。**`get` のみ**（`list` は許可しない） | Lambda `createShareCard` のみ |
+| `ProcessedStripeEvent` | `eventId`, `processedAt`, `ttl` | なし | Webhook Lambda のみ |
+| `PassPurchase` | `id`＝Checkout Session の ID, `userId`, `stripeCustomerId`, `paidAt`, `expiresBefore`, `expiresAfter` | なし | Webhook Lambda のみ（条件つき書き込み。3か月パックの二重延長を防ぐ。04-billing.md 4-2-1） |
+| `XPostLog` | `questionId`, `postedAt`, `postId`, `type`（`question` / `answer`） | なし | X 投稿 Lambda のみ |
+
+- `ShareCard` には `userId` を保存しない（公開されるため）。
+- 期限つきのデータ（`ShareCard` 90日、`ProcessedStripeEvent` 30日）は DynamoDB の TTL で自動削除する。
+- すべてのテーブルでポイントインタイムリカバリ（PITR）を有効にする（M6）。
+
+### 2-3. 「Lambda のみ」「投入スクリプトのみ」の実現方法
+
+- クライアント向けの認可ルールを付けない（または読み取りだけにする）モデルにし、Lambda には `amplify/backend.ts` で `backend.data.resources.tables["モデル名"]` に対して `grantReadData` / `grantReadWriteData` を、**必要なテーブルだけ**付ける。テーブル名は Lambda の環境変数で渡す。
+- `allow.resource(fn)` はスキーマ全体への権限になるので、細かく分けたいここでは使わない（カスタム操作のハンドラーとして登録するのは問題ない）。
+- データのハンドラーで、かつテーブルを直接読み書きする関数は、`defineFunction` で `resourceGroupName: "data"` を指定する（CloudFormation の循環参照を防ぐため）。
+- 投入スクリプト（`scripts/seed.ts`）がテーブル名を知れるように、`backend.addOutput` でテーブル名を `amplify_outputs.json` の `custom` に出力する。スクリプトは開発者の AWS CLI の認証情報（プロファイル `kamokub`）で DynamoDB に直接書き込む。
+
+### 2-4. カスタム操作（Lambda で実装する API）
+
+**原則：クライアントから問題IDの一覧を受け取って、その正解を返すことはしない。** 出題する問題はサーバーが `ExamSet` やセッションから決め、権利（`shared/entitlement.ts`）を毎回確認する。
+
+| 名前 | 種類 | 誰が呼べるか | 内容 |
+| --- | --- | --- | --- |
+| `getSet(setId)` | query | ゲスト・ログインユーザー | セットの本文を返す。`isFree` でなければ有料会員のみ |
+| `startSession(setId, minutes)` | mutation | ログインユーザー | 権利を確認してセッションを作り、`deadline` をサーバーの時刻で決める |
+| `saveSession(sessionId, answers, flags)` | mutation | 本人 | 途中保存。`status` が `in_progress` かつ締め切り（`deadline`＋猶予。2-7）までのみ |
+| `submitAttempt(sessionId, answers?, flags?)` | mutation | 本人 | セッションの `setId` から問題を決めて採点し、権利を再確認してから結果・解説を返す。締め切り（2-7）を過ぎて届いた場合は、**拒否せず**、送られた解答は使わずに保存済みの解答で採点する。Attempt・AnswerHistory・UserStats を保存し、セッションを `submitted` にする（2回目は拒否） |
+| `submitGuestAttempt(setId, answers)` | mutation | ゲスト（**無料セットのみ**） | 採点して結果・解説を返す。保存はしない。シェア用の署名つきトークン（2-5）も返す |
+| `getQuestions(filter)` | query | 有料会員 | 1問ずつモード用。分野・難易度で絞った本文を返す |
+| `submitSingle(questionId, chosen)` | mutation | 有料会員 | 1問ずつモードの採点と解説。AnswerHistory・UserStats を保存 |
+| `getRetryQuestions()` | query | 有料会員 | 間違えた（`overcome` でない）問題の本文を返す。採点は `submitSingle` |
+| `getDailyQuestion()` | query | ゲスト・ログインユーザー | 今日の1問の本文。有料会員は苦手分野から、それ以外は無料問題（2-6）から。採点は、無料問題ならゲストも `submitDailyQuestion`、それ以外は `submitSingle` |
+| `submitDailyQuestion(questionId, chosen)` | mutation | ゲスト・ログインユーザー | 今日の1問が無料問題のときの採点と解説。無料問題以外のIDは拒否 |
+| `getReview(attemptId)` | query | 本人 | 過去の受験の解答・正解・解説（AnswerHistory の `attemptId` GSI で取得）。無料会員は直近1回のみ |
+| `createCheckoutSession(plan)` | mutation | ログインユーザー | 04-billing.md |
+| `createPortalSession()` | mutation | ログインユーザー | 04-billing.md |
+| `createReport(input)` / `rateQuestion(input)` | mutation | 有料会員 | 誤り報告・評価（回数制限あり） |
+| `createShareCard(source)` | mutation | ログインユーザー（`attemptId`）・ゲスト（署名つきトークン） | 数値は**サーバーが保存済みの Attempt か、トークンの中身から**取る（クライアントが送った数値は使わない）。1人1時間10件まで |
+| `deleteAccount()` | mutation | ログインユーザー | 退会（05-operations.md） |
+
+テスト必須：無料会員が有料セットで `getSet` / `startSession` / `submitAttempt` を呼んでも本文・解説が返らない。他人の `sessionId` / `attemptId` を指定しても何も返らない。締め切りを過ぎて送られた解答が採点に使われない。
+
+### 2-5. ゲストの結果の扱い
+
+- ゲストの結果（得点・正誤・解説）は `submitGuestAttempt` の戻り値をブラウザの `sessionStorage` に入れ、`/result/guest` で表示する（タブを閉じると消える。「ログインすると結果を保存できます」と案内）。
+- シェア用に、得点などをサーバーの秘密鍵で署名したトークン（HMAC、有効期限1時間）を返す。`createShareCard` は署名と期限を確かめてからカードを作る。これで、作った数値の偽のカードを作れないようにする。
+
+### 2-6. 無料問題
+
+- 「無料問題」＝無料の模擬試験（第1回）に含まれる20問。
+- 無料の練習（第1〜3回）は、**無料問題の中からだけ**組む（有料の問題が無料セット経由で見えないようにするため）。
+- 今日の1問（ゲスト・無料会員）、X 配信（要確認事項 Q2 の案の1つ）でも、無料問題を使える。
+
+### 2-7. 解答の締め切り（時間切れの扱い）
+
+時間切れの自動提出は、通信の遅れで `deadline` を少し過ぎてからサーバーに届く。`deadline` を過ぎた提出をすべて拒否すると、時間いっぱい解いた人の結果が失われてしまう。そこで次のようにする。
+
+- `deadline` は `startSession` がサーバーの時刻で決める（`startedAt`＋`minutes`）。「制限なし」を選んだときは `null` にし、締め切りの確認をしない。
+- **猶予**：`deadline` から30秒（`shared/session-time.ts` の定数 `SUBMIT_GRACE_SEC`）。**締め切り＝`deadline`＋猶予**。
+- `saveSession`：締め切りまでは受け付ける。過ぎたら拒否する。
+- `submitAttempt(sessionId, answers?, flags?)`：
+  - 締め切りまでに届いた → 送られた解答で採点し、セッションにも保存する。
+  - 締め切りを過ぎて届いた → **拒否はしない**。送られた解答は使わず、セッションに保存済みの解答で採点する（時間切れのあとに解答を書き換えられないようにするため）。結果画面に「時間を過ぎて届いたため、保存されていた解答で採点しました」と表示する。
+  - すでに `submitted` なら拒否する（2回目の提出）。
+- 画面を閉じている間に時間切れになったセッションは、再開しようとしたときに `submitAttempt` を解答なしで呼び、保存済みの解答で提出する。
+- 自動提出の直前に途中保存（`saveSession`）が終わっていなくても、最後に保存された解答は残るため、失うのはその後に選んだ分だけになる。画面側は、解答を選ぶたびに途中保存する。
+- `durationSec`（かかった時間）は、サーバーの時刻で「提出の時刻 − `startedAt`」を計算する。`deadline` があれば `minutes` 分を上限にする。
+- 判定（締め切りを過ぎたか、どの解答で採点するか、かかった時間）は `shared/session-time.ts` の純粋な関数にし、単体テストを書く（`deadline` ちょうど、猶予ちょうど、猶予を過ぎたあと、`deadline` が `null`）。
+- ゲスト（`submitGuestAttempt`）と M1 の Server Action では、時間の管理はブラウザ側で行う。無料セットで結果も保存しないため、サーバーでは締め切りを確認しない。
+
+## 3. セットの構成ルール
+
+| mode | 問題数 | 構成 | 制限時間 | セット数 | 無料 |
+| --- | --- | --- | --- | --- | --- |
+| `mock`（模擬試験） | 20 | algorithm 16（問1〜16）＋ security 4（問17〜20） | 100分 | 10 | 第1回のみ |
+| `practice`（練習） | 5 | algorithm 4（問1〜4）＋ security 1（問5） | なし | 30 | 第1〜3回のみ |
+| 1問ずつ | 1 | 分野・難易度を選ぶ | なし | 対象50問 | なし（有料会員のみ） |
+
+- セットは `scripts/build-sets.ts` で問題プールから組み、**固定**する（毎回ランダムにしない。成績を比べられるように）。
+- 模擬試験10セットで、プール200問（algorithm 160、security 40）をちょうど1回ずつ使う。
+- 無料の練習第1〜3回（15問）は、無料問題（模擬試験第1回の20問）からだけ組む。第4〜30回はプール全体から組む。
+- 同じ練習セットの中で問題が重ならないこと、練習セット間の重なりもできるだけ少なくすること。
+- 各セットの難易度の平均がそろうようにする。
+- これらのルールは `shared/set-builder.ts` のチェック関数で確かめ、テストする。
