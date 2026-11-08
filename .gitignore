@@ -54,3 +54,6 @@ content/verify/**/py/__pycache__
 
 # 個人情報・お金の記録（会計・サポート・SNS アカウントの情報）。Git に入れない
 /private/
+
+# Claude Code の個人用設定（自分の端末だけで使う）
+.claude/settings.local.json
