@@ -6,9 +6,10 @@
   セットの中身は、取り込みのときに作った content/questions/legacy-map.json にあります。
   M3 で、問題プールから模擬試験10セット・練習30セットを作り直し、置き換えます。
 
-  仮のセットの扱い（M1 の計画で開発者が決めたもの）：
+  仮のセットの扱い（開発者が決めたもの。中身は shared/legacy-sets.ts）：
     本番形式（20問）       … 模擬試験（mock）として、1000点換算で採点する
     5問ミニテスト・お試し … 練習（practice）として、正解数／5 で採点する
+    無料のセット           … お試しと本番形式 第1回（M2 から。ほかは有料会員のみ）
 
   サーバー側でだけ使います（ファイルを直接読むため。"server-only"）。
 */
@@ -20,6 +21,7 @@ import path from "node:path";
 import { z } from "zod";
 
 import type { ExamMode } from "../../shared/grading";
+import { isFreeLegacySet, legacyModeOf } from "../../shared/legacy-sets";
 import type { Category } from "../../shared/types/question";
 import { getQuestionBody } from "./questions";
 
@@ -41,6 +43,7 @@ export type ExamSetInfo = {
   title: string; //         例："本番形式 第1回"
   minutes: number; //       標準の試験時間（分）
   questionIds: string[]; // 出題順の問題ID
+  isFree: boolean; //       無料のセットか（有料セットはサーバーで権利を確かめる）
 };
 
 /*
@@ -67,7 +70,7 @@ const legacyMapSchema = z.object({
 const LEGACY_MAP_FILE = path.join(process.cwd(), "content", "questions", "legacy-map.json");
 const ALL_SETS: ExamSetInfo[] = legacyMapSchema
   .parse(JSON.parse(fs.readFileSync(LEGACY_MAP_FILE, "utf8")))
-  .sets.map((s) => ({ ...s, mode: s.group === "full" ? "mock" : "practice" }));
+  .sets.map((s) => ({ ...s, mode: legacyModeOf(s.group), isFree: isFreeLegacySet(s.id) }));
 
 /** すべてのセットを返す（legacy-map.json の順） */
 export function getAllSets(): ExamSetInfo[] {
