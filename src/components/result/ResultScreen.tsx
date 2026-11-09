@@ -12,25 +12,49 @@
     - 全問の解説。「不正解の問題だけ」に絞り込める。「問題文を見る」で問題と解説を並べて表示
 
   ゲストの結果（/result/guest）と、ログインユーザーの結果（/result/<受験ID>）の両方で使います。
-  どちらも、提出のときに受け取った結果（正解・解説を含む）を、そのタブの sessionStorage から読みます。
-  ログインユーザーの結果がタブにない（別のタブで開いた等）ときは、サーバーに保存された記録
-  （得点・正解数）だけを表示します（AttemptSummary）。解説をもう一度見る機能は M9 で作ります。
+  結果を手に入れる場所は、次の順です。
 
-  "use client" にしているのは、sessionStorage を読むことと、絞り込み・開閉のボタンがあるためです。
+    1. そのタブの sessionStorage（提出したときに受け取った結果。正解・解説を含む）
+    2. （ログインユーザーで 1 にないとき）サーバーの getReview に問い合わせる。
+       マイページの履歴から開いたときや、別のタブで開いたときがこれにあたります。
+         - level "full"    … 提出直後と同じ画面（ResultView）で表示する
+         - level "summary" … 得点と正誤だけ（ReviewSummary）。無料会員の、有料セットの直近1回
+         - エラー           … 「有料会員になると…」「見つかりません」などのメッセージを表示する
+
+  正解・解説は、サーバーが返したものだけを表示します。見せてよいかどうかの判定は getReview（サーバー）が行い、
+  この画面では判定しません（画面の判定は、開発者ツールで書き換えられてしまうため。CLAUDE.md の「絶対に守るルール」2）。
+
+  "use client" にしているのは、sessionStorage を読むこと、ログイン状態を見ること、
+  絞り込み・開閉のボタンがあるためです。
 */
 
+import { useAuthenticator } from "@aws-amplify/ui-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { formatDuration } from "../../../shared/exam-session";
 import type { CategoryStat } from "../../../shared/grading";
 import { ExplanationView } from "@/components/question/ExplanationView";
 import { QuestionView } from "@/components/question/QuestionView";
+import { fetchReview } from "@/lib/api";
 import { loadAttemptResult, loadFontScale, loadGuestResult } from "@/lib/guest-storage";
 import { useMounted } from "@/lib/use-mounted";
+import type { AttemptResult, GuestResult } from "@/types/exam";
 import { CATEGORY_LABELS, SUB_CATEGORY_LABELS } from "@/types/question";
 
-import { AttemptSummary } from "./AttemptSummary";
+import { ReviewSummary, type ReviewSummaryData } from "./ReviewSummary";
+
+/**
+ * 結果画面に表示するデータ。
+ * ゲストの結果（GuestResult）か、ログインユーザーの結果（AttemptResult：受験IDと late つき）のどちらか。
+ * getReview の level "full" も、AttemptResult と同じ形に直してから渡します。
+ */
+type ResultData = GuestResult | AttemptResult;
+
+/** 読み込み中の表示（いくつかの場所で同じものを出すので、部品にしておく） */
+function Loading() {
+  return <p className="p-8 text-center text-sub">読み込んでいます…</p>;
+}
 
 /**
  * 結果画面。
@@ -47,26 +71,146 @@ export function ResultScreen({ attemptId }: { attemptId?: string }) {
     () => (!mounted ? null : attemptId ? loadAttemptResult(attemptId) : loadGuestResult()),
     [mounted, attemptId],
   );
-  const fontScale = useMemo(() => (mounted ? loadFontScale() : 100), [mounted]);
-  const [onlyWrong, setOnlyWrong] = useState(false);
-  const [openQuestions, setOpenQuestions] = useState<Set<number>>(new Set()); // 「問題文を見る」を開いている問題番号
 
-  if (!mounted) {
-    return <p className="p-8 text-center text-sub">読み込んでいます…</p>;
+  if (!mounted) return <Loading />;
+  if (data) return <ResultView data={data} />;
+  if (attemptId) {
+    /*
+      key に受験IDを渡すと、受験IDが変わったときに部品が作り直され、
+      前の受験の表示や読み込みの状態が残らないようにできます。
+    */
+    return <SavedResult key={attemptId} attemptId={attemptId} />;
   }
-  if (!data && attemptId) {
-    return <AttemptSummary attemptId={attemptId} />;
-  }
-  if (!data) {
+  return (
+    <main className="mx-auto max-w-xl px-4 py-16 text-center">
+      <p className="mb-4">表示できる結果がありません。結果は、提出したタブを閉じると消えます。</p>
+      <Link href="/mock" className="text-navy underline">
+        セットの一覧へ
+      </Link>
+    </main>
+  );
+}
+
+/** SavedResult の状態（読み込み中 → 3つの結果のどれか） */
+type SavedState =
+  | { kind: "loading" }
+  | { kind: "full"; data: AttemptResult }
+  | { kind: "summary"; review: ReviewSummaryData }
+  | { kind: "error"; message: string };
+
+/**
+ * サーバー（getReview）に保存された受験を読み、内容に合わせた画面を表示する。
+ * ログインしていなければ、ログインの案内を出す（getReview は本人しか呼べないため）。
+ *
+ * @param props.attemptId 受験ID
+ */
+function SavedResult({ attemptId }: { attemptId: string }) {
+  /*
+    useAuthenticator ＝ Amplify UI のフック。ログイン状態（authStatus）を読めます。
+      "configuring"     … まだ確かめている途中
+      "authenticated"   … ログインしている
+      "unauthenticated" … ログインしていない
+  */
+  const { authStatus } = useAuthenticator((ctx) => [ctx.authStatus]);
+  const signedIn = authStatus === "authenticated";
+  const [state, setState] = useState<SavedState>({ kind: "loading" });
+
+  /*
+    useEffect ＝ 画面を表示したあとに動かす処理を書くフック。ここでサーバーに問い合わせます。
+    cancelled は、返事が届く前に画面を離れたとき、もう使わない部品の状態を書き換えないための目印です。
+  */
+  useEffect(() => {
+    if (!signedIn) return;
+    let cancelled = false;
+    fetchReview(attemptId)
+      .then((review) => {
+        if (cancelled) return;
+        if (review.level === "full") {
+          // ResultView で表示できるよう、AttemptResult と同じ形に詰め直す
+          setState({
+            kind: "full",
+            data: {
+              attemptId: review.attemptId,
+              setId: review.setId,
+              title: review.title,
+              late: review.late,
+              result: review.result,
+              bodies: review.bodies,
+              keys: review.keys,
+              durationSec: review.durationSec,
+              submittedAt: review.submittedAt,
+            },
+          });
+        } else {
+          setState({ kind: "summary", review });
+        }
+      })
+      .catch((e: unknown) => {
+        if (cancelled) return;
+        // Lambda が throw したメッセージ（例：「有料会員になると、すべての受験を見直せます」）が届く
+        setState({ kind: "error", message: e instanceof Error ? e.message : "結果を読み込めませんでした。" });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [signedIn, attemptId]);
+
+  if (authStatus === "configuring") return <Loading />;
+
+  if (!signedIn) {
     return (
       <main className="mx-auto max-w-xl px-4 py-16 text-center">
-        <p className="mb-4">表示できる結果がありません。結果は、提出したタブを閉じると消えます。</p>
-        <Link href="/mock" className="text-navy underline">
-          セットの一覧へ
+        <p className="mb-4">受験の記録を見るには、ログインが必要です。</p>
+        <Link
+          href={`/login?next=/result/${encodeURIComponent(attemptId)}`}
+          className="inline-block rounded bg-navy px-4 py-2 font-bold text-white hover:bg-navy2"
+        >
+          ログインする
         </Link>
       </main>
     );
   }
+
+  switch (state.kind) {
+    case "loading":
+      return <Loading />;
+    case "full":
+      return <ResultView data={state.data} />;
+    case "summary":
+      return <ReviewSummary review={state.review} />;
+    case "error": {
+      // 有料会員の話なら料金プランへ、それ以外（見つからない等）はマイページへ案内する
+      const aboutPremium = state.message.includes("有料会員");
+      return (
+        <main className="mx-auto max-w-xl px-4 py-16 text-center">
+          <p className="mb-4" role="alert">
+            {state.message}
+          </p>
+          <Link
+            href={aboutPremium ? "/pricing" : "/mypage"}
+            className="inline-block rounded bg-navy px-4 py-2 font-bold text-white hover:bg-navy2"
+          >
+            {aboutPremium ? "料金プランを見る" : "マイページへ"}
+          </Link>
+        </main>
+      );
+    }
+  }
+}
+
+/**
+ * 結果の表示（得点・分野別・正誤一覧・解説）。
+ * 提出直後の結果（sessionStorage）でも、getReview の level "full" でも、同じこの部品で表示します。
+ *
+ * @param props.data 表示する結果（正解・解説を含む。サーバーが返したもの）
+ */
+function ResultView({ data }: { data: ResultData }) {
+  // 受験IDがあれば、サーバーに保存されたログインユーザーの結果
+  const attemptId = "attemptId" in data ? data.attemptId : undefined;
+  // 文字の大きさは、解答画面で選んだものを引き継ぐ（この部品はブラウザで表示が始まってから使われる）
+  const [fontScale] = useState(() => loadFontScale());
+  const [onlyWrong, setOnlyWrong] = useState(false);
+  const [openQuestions, setOpenQuestions] = useState<Set<number>>(new Set()); // 「問題文を見る」を開いている問題番号
 
   const { result, bodies, keys } = data;
   const shown = result.questions.filter((q) => !onlyWrong || !q.correct);
@@ -87,7 +231,7 @@ export function ResultScreen({ attemptId }: { attemptId?: string }) {
         提出：{new Date(data.submittedAt).toLocaleString("ja-JP")}　かかった時間：{formatDuration(data.durationSec)}
       </p>
 
-      {"late" in data && data.late === true && (
+      {"late" in data && data.late && (
         // 締め切り（終了時刻＋猶予）を過ぎて届いた提出は、保存されていた解答で採点している（02-data-model.md 2-7）
         <p className="mb-4 rounded border border-accent bg-orange-50 px-3 py-2 text-sm" role="status">
           時間を過ぎて届いたため、保存されていた解答で採点しました。
@@ -232,6 +376,11 @@ export function ResultScreen({ attemptId }: { attemptId?: string }) {
         >
           {data.result.mode === "practice" ? "練習" : "模擬試験"}の一覧へ
         </Link>
+        {attemptId && (
+          <Link href="/mypage" className="rounded border border-line bg-white px-4 py-2 hover:border-navy">
+            マイページへ
+          </Link>
+        )}
       </div>
     </main>
   );

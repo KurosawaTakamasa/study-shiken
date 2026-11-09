@@ -31,14 +31,17 @@ import { a, defineData, type ClientSchema } from "@aws-amplify/backend";
 
 import { createCheckoutSession } from "../functions/create-checkout-session/resource";
 import { createPortalSession } from "../functions/create-portal-session/resource";
+import { getMyStats } from "../functions/get-my-stats/resource";
 import { getQuestions } from "../functions/get-questions/resource";
 import { getRetryQuestions } from "../functions/get-retry-questions/resource";
+import { getReview } from "../functions/get-review/resource";
 import { getSet } from "../functions/get-set/resource";
 import { saveSession } from "../functions/save-session/resource";
 import { startSession } from "../functions/start-session/resource";
 import { submitAttempt } from "../functions/submit-attempt/resource";
 import { submitGuestAttempt } from "../functions/submit-guest-attempt/resource";
 import { submitSingle } from "../functions/submit-single/resource";
+import { updateMySettings } from "../functions/update-my-settings/resource";
 
 /** API の操作をすべて止める（画面からは読むことも書くこともできない） */
 const NO_CLIENT_ACCESS = ["queries", "mutations", "subscriptions"] as const;
@@ -131,6 +134,8 @@ const schema = a.schema({
       late: a.boolean(), // 締め切りを過ぎて届き、保存済みの解答で採点したか（02-data-model.md 2-7）
       submittedAt: a.datetime().required(),
     })
+    // マイページ（M9）で、本人の受験を新しい順に読むための索引（GSI）
+    .secondaryIndexes((index) => [index("userId").sortKeys(["submittedAt"])])
     .disableOperations(READ_ONLY)
     .authorization((allow) => [allow.ownerDefinedIn("userId").identityClaim("sub").to(["read"])]),
 
@@ -370,6 +375,35 @@ const schema = a.schema({
     .arguments({ origin: a.string().required() })
     .returns(a.json())
     .handler(a.handler.function(createPortalSession))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /*
+    マイページ（M9）。どれもログインユーザーが、本人の分だけを扱う（だれの分かは Lambda が sub で決める）。
+    受験日の保存も Lambda だけが書く（UserSettings を本人が直接書ける認可ルールにすると、
+    ほかの人の sub を id にした設定を先に作られて、その人が設定を作れなくなるおそれがあるため）
+  */
+
+  /** 過去の受験の見直し。有料会員は全部、無料会員は直近1回だけ（有料セットなら得点と正誤だけ） */
+  getReview: a
+    .query()
+    .arguments({ attemptId: a.id().required() })
+    .returns(a.json())
+    .handler(a.handler.function(getReview))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** マイページの成績（受験の履歴・模擬試験の得点の推移・苦手分野・間違えた問題） */
+  getMyStats: a
+    .query()
+    .returns(a.json())
+    .handler(a.handler.function(getMyStats))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** 本人の設定を保存する。examDate は "YYYY-MM-DD"、空なら削除 */
+  updateMySettings: a
+    .mutation()
+    .arguments({ examDate: a.string() })
+    .returns(a.json())
+    .handler(a.handler.function(updateMySettings))
     .authorization((allow) => [allow.authenticated()]),
 
   /** 間違えた問題の解き直し（まちがえたまま克服していない問題） */

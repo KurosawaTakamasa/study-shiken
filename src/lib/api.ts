@@ -20,6 +20,7 @@ import { generateClient } from "aws-amplify/data";
 
 import type { Schema } from "../../amplify/data/resource";
 import type { QuestionProgress } from "../../shared/single-mode";
+import type { MySettings, MyStats, ReviewResponse } from "../../shared/types/mypage";
 import type {
   Category,
   Choice,
@@ -303,4 +304,48 @@ export async function createCheckout(plan: "monthly" | "pass"): Promise<string> 
 export async function createPortal(): Promise<string> {
   const res = await client.mutations.createPortalSession({ origin: window.location.origin }, { authMode: "userPool" });
   return unwrap<{ url: string }>(res).url;
+}
+
+// ---------------------------------------------------------------
+// マイページ（M9）
+// ---------------------------------------------------------------
+
+/**
+ * 過去の受験の見直し（解答・正解・解説）。本人の受験だけ。
+ * 有料会員は全部、無料会員は直近1回だけ（有料セットなら得点と正誤だけ）。見せられないときは、Lambda のメッセージで例外になる。
+ *
+ * @param attemptId 受験ID
+ */
+export async function fetchReview(attemptId: string): Promise<ReviewResponse> {
+  const res = await client.queries.getReview({ attemptId }, { authMode: "userPool" });
+  return unwrap<ReviewResponse>(res);
+}
+
+/** マイページの成績（受験の履歴・得点の推移・苦手分野・間違えた問題） */
+export async function fetchMyStats(): Promise<MyStats> {
+  const res = await client.queries.getMyStats({ authMode: "userPool" });
+  return unwrap<MyStats>(res);
+}
+
+/**
+ * 本人の設定（受験日）を読む。まだ設定していなければ受験日は null。
+ * UserSettings は「本人だけが読める」認可ルールで、id は本人の sub です。
+ */
+export async function fetchMySettings(): Promise<MySettings> {
+  const session = await fetchAuthSession();
+  const sub = session.tokens?.idToken?.payload.sub;
+  if (!sub) return { examDate: null };
+  const res = await client.models.UserSettings.get({ id: sub }, { authMode: "userPool" });
+  return { examDate: res.data?.examDate ?? null };
+}
+
+/**
+ * 受験日を保存する（サーバーの updateMySettings が、本人の分だけを書く）。
+ *
+ * @param examDate "YYYY-MM-DD"。null なら受験日を消す
+ * @returns 保存したあとの設定
+ */
+export async function saveExamDate(examDate: string | null): Promise<MySettings> {
+  const res = await client.mutations.updateMySettings({ examDate }, { authMode: "userPool" });
+  return unwrap<MySettings>(res);
 }

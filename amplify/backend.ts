@@ -25,8 +25,10 @@ import { auth } from "./auth/resource";
 import { data } from "./data/resource";
 import { createCheckoutSession } from "./functions/create-checkout-session/resource";
 import { createPortalSession } from "./functions/create-portal-session/resource";
+import { getMyStats } from "./functions/get-my-stats/resource";
 import { getQuestions } from "./functions/get-questions/resource";
 import { getRetryQuestions } from "./functions/get-retry-questions/resource";
+import { getReview } from "./functions/get-review/resource";
 import { getSet } from "./functions/get-set/resource";
 import { passExpiryNotice } from "./functions/pass-expiry-notice/resource";
 import { saveSession } from "./functions/save-session/resource";
@@ -35,6 +37,7 @@ import { submitAttempt } from "./functions/submit-attempt/resource";
 import { submitGuestAttempt } from "./functions/submit-guest-attempt/resource";
 import { stripeWebhook } from "./functions/stripe-webhook/resource";
 import { submitSingle } from "./functions/submit-single/resource";
+import { updateMySettings } from "./functions/update-my-settings/resource";
 
 const backend = defineBackend({
   auth,
@@ -51,6 +54,9 @@ const backend = defineBackend({
   createPortalSession,
   stripeWebhook,
   passExpiryNotice,
+  getReview,
+  getMyStats,
+  updateMySettings,
 });
 
 /** データモデルのテーブル（モデルの名前 → テーブル） */
@@ -67,6 +73,7 @@ const TABLE_ENV = {
   TABLE_ENTITLEMENT: "Entitlement",
   TABLE_PASS_PURCHASE: "PassPurchase",
   TABLE_PROCESSED_STRIPE_EVENT: "ProcessedStripeEvent",
+  TABLE_USER_SETTINGS: "UserSettings",
 } as const;
 type TableEnv = keyof typeof TABLE_ENV;
 
@@ -103,6 +110,19 @@ const ACCESS: [typeof backend.getSet, Access][] = [
   ],
   // パックの期限のお知らせ：Entitlement を読むだけ
   [backend.passExpiryNotice, { read: ["TABLE_ENTITLEMENT"], write: [] }],
+  // マイページ（M9）。正解・解説（QuestionKey）を読めるのは、見直しの getReview だけ
+  [
+    backend.getReview,
+    {
+      read: ["TABLE_ATTEMPT", "TABLE_ANSWER_HISTORY", "TABLE_EXAM_SET", "TABLE_QUESTION", "TABLE_QUESTION_KEY", "TABLE_ENTITLEMENT"],
+      write: [],
+    },
+  ],
+  [
+    backend.getMyStats,
+    { read: ["TABLE_ATTEMPT", "TABLE_ANSWER_HISTORY", "TABLE_EXAM_SET", "TABLE_QUESTION", "TABLE_ENTITLEMENT"], write: [] },
+  ],
+  [backend.updateMySettings, { read: [], write: ["TABLE_USER_SETTINGS"] }],
 ];
 
 for (const [fn, access] of ACCESS) {
@@ -185,6 +205,23 @@ backend.passExpiryNotice.resources.lambda.addToRolePolicy(
     だれでも呼べる代わりに、Lambda の中で Stripe の署名を必ず確かめ、正しくなければ何もしません（handler.ts）。
 */
 const webhookUrl = backend.stripeWebhook.resources.lambda.addFunctionUrl({ authType: FunctionUrlAuthType.NONE });
+
+/*
+  ■ マイページ（M9）の索引（GSI）を使った検索の権限
+    getReview・getMyStats は「本人の受験を新しい順に」（Attempt の userId＋submittedAt の索引）、
+    getReview は「その受験の1問ごとの記録」（AnswerHistory の attemptId の索引）を検索します。
+    AnswerHistory の userId の索引（下の HISTORY_INDEX_ARN）は、getMyStats も使います（ACCESS から自動で付く）。
+*/
+const ATTEMPT_BY_USER_INDEX_ARN = `${tables.Attempt.tableArn}/index/attemptsByUserIdAndSubmittedAt`;
+const HISTORY_BY_ATTEMPT_INDEX_ARN = `${tables.AnswerHistory.tableArn}/index/answerHistoriesByAttemptId`;
+for (const fn of [backend.getReview, backend.getMyStats]) {
+  fn.resources.lambda.addToRolePolicy(
+    new PolicyStatement({ actions: ["dynamodb:Query"], resources: [ATTEMPT_BY_USER_INDEX_ARN] }),
+  );
+}
+backend.getReview.resources.lambda.addToRolePolicy(
+  new PolicyStatement({ actions: ["dynamodb:Query"], resources: [HISTORY_BY_ATTEMPT_INDEX_ARN] }),
+);
 
 const HISTORY_INDEX_ARN = `${tables.AnswerHistory.tableArn}/index/answerHistoriesByUserIdAndAnsweredAt`;
 for (const [fn, access] of ACCESS) {

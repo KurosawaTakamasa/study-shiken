@@ -29,7 +29,8 @@ async function login(page: Page, user: TestUser, next: string) {
   await page.getByLabel("パスワード", { exact: true }).fill(user.password);
   await page.getByRole("button", { name: "サインイン" }).first().click();
   await expect(page).toHaveURL(new RegExp(next));
-  await expect(page.getByText("ログイン中")).toBeVisible();
+  // スマホ幅では「ログイン中」の文字を出さないので（M9）、ログアウトのボタンでログインを確かめる
+  await expect(page.getByRole("button", { name: "ログアウト" })).toBeVisible();
 }
 
 /** 横にはみ出していない（横スクロールが出ていない）こと */

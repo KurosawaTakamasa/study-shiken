@@ -154,9 +154,9 @@
 
 | マイルストーン | 内容 | 仕様 |
 | --- | --- | --- |
-| M9 | マイページ（履歴、得点推移〈600点ライン〉、苦手分野、間違えた問題、`getReview`） | 03-features.md 4-2 |
+| M9 | マイページ（履歴、得点推移〈600点ライン〉、苦手分野、間違えた問題、`getReview`）。**2026-11-09 に公開前へ前倒しして完了**（受験日カウントダウンも M11 から前倒し） | 03-features.md 4-2 |
 | M10 | 誤り報告・評価、管理画面、管理者へのメール通知 | 03-features.md 5 |
-| M11 | 受験日カウントダウン、連続学習日数、今日の1問（`getDailyQuestion`、`submitDailyQuestion`）、トレース表つき解説 | 03-features.md 4-3, 6 |
+| M11 | ~~受験日カウントダウン~~（M9 で作成済み）、連続学習日数、今日の1問（`getDailyQuestion`、`submitDailyQuestion`）、トレース表つき解説 | 03-features.md 4-3, 6 |
 | M12 | SNS シェア（結果カード、`createShareCard`〈署名つきトークン〉、`/share/[shareId]` の OGP、X、Instagram 用の保存） | 03-features.md 7, 02-data-model.md 2-5 |
 | M13 | PWA | 03-features.md 8 |
 | M14 | （M1.5 に移動） | — |

@@ -53,10 +53,10 @@ test("ログインして解き、途中保存から再開して提出すると�
   await expect(page).toHaveURL(/\/result\/[0-9a-f-]{36}$/);
   await expect(page.getByTestId("expl-1")).toContainText("あなたの解答：ウ");
 
-  // 別のタブで開くと、保存された記録（正解数）だけが表示される
+  // 別のタブで開いても、サーバーの記録から見直せる（M9：getReview。無料セットなので解説まで出る）
   const page2 = await page.context().newPage();
   await page2.goto(page.url());
-  await expect(page2.getByTestId("summary-correct")).toContainText("/ 20問");
+  await expect(page2.getByTestId("expl-1")).toContainText("あなたの解答：ウ");
   await page2.close();
 
   // ログアウト

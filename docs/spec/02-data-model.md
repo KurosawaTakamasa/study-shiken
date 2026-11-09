@@ -79,10 +79,10 @@ type QuestionKey = {
 | `QuestionKey` | QuestionKey の全項目 | クライアントから不可。採点系 Lambda のみ | 投入スクリプトのみ |
 | `ExamSet` | `id`, `mode`（`mock` / `practice`）, `number`, `title`, `minutes`（標準の試験時間。練習は制限なしなので空）, `questionIds[]`, `isFree` | ゲスト・全ユーザー（一覧表示用。問題IDが見えても、本文・正解は権利のある人にしか返らないので問題ない） | 投入スクリプトのみ |
 | `ExamSession` | `id`, `userId`, `setId`, `mode`, `startedAt`, `minutes`（選んだ試験時間。制限なしは `null`）, `deadline`（「制限なし」のときは `null`）, `answers`（JSON）, `flags`（JSON）, `current`（開いている問題の番号。再開用）, `status`（`in_progress` / `submitted`） | 本人 | **Lambda のみ**（`startSession` / `saveSession` / `submitAttempt`）。本人が `deadline` や `setId` を書き換えられないようにするため |
-| `Attempt` | `id`, `userId`, `setId`, `mode`, `correctCount`, `total`, `score`, `durationSec`, `byCategory`（JSON）, `late`（締め切りを過ぎて届き、保存済みの解答で採点したか）, `submittedAt` | 本人 | Lambda のみ |
+| `Attempt` | `id`, `userId`, `setId`, `mode`, `correctCount`, `total`, `score`, `durationSec`, `byCategory`（JSON）, `late`（締め切りを過ぎて届き、保存済みの解答で採点したか）, `submittedAt` | 本人 | Lambda のみ。GSI：`userId`＋`submittedAt`（M9。本人の受験を新しい順に読む） |
 | `AnswerHistory` | `userId`, `questionId`, `attemptId`, `mode`, `chosen`, `correct`, `timeSec`, `answeredAt`, `overcome` | 本人 | Lambda のみ。GSI：`attemptId`、`userId`＋`answeredAt` |
 | `Entitlement` | `id`＝`sub`, `userId`, `stripeCustomerId`, `subscriptionId`, `subscriptionStatus`, `currentPeriodEnd`, `cancelAtPeriodEnd`, `passExpiresAt` | 本人 | Lambda のみ（`createCheckoutSession`、`stripeWebhook`、`deleteAccount`）。GSI：`stripeCustomerId`（Webhook で利用者を探すため） |
-| `UserSettings` | `id`＝`sub`, `userId`, `examDate`, `fontScale` | 本人 | 本人（`examDate`・`fontScale` のみ） |
+| `UserSettings` | `id`＝`sub`, `userId`, `examDate`, `fontScale` | 本人 | **Lambda のみ**（`updateMySettings`）。M9 で変更：本人が直接書ける認可ルールにすると、ほかの人の sub を `id` にした設定を先に作られ、その人が設定を作れなくなるおそれがあるため |
 | `UserStats` | `id`＝`sub`, `userId`, `currentStreak`, `longestStreak`, `lastStudyDate` | 本人 | Lambda のみ |
 | `Report` | `id`, `userId`, `questionId`, `category`（`wrong-answer` / `unclear` / `typo` / `other`）, `comment`, `status`（`open` / `in_progress` / `done`）, `createdAt` | 本人、`admin` グループ | 作成は Lambda `createReport`。`status` の変更は `admin` のみ |
 | `Rating` | `id`＝`${sub}#${questionId}`, `userId`, `questionId`, `score`（1〜5） | 本人、`admin` | Lambda `rateQuestion`（上書き） |
@@ -118,7 +118,9 @@ type QuestionKey = {
 | `getRetryQuestions()` | query | 有料会員 | 間違えた（`overcome` でない）問題の本文を、まちがえたのが古い順に10問返す。採点は `submitSingle`。正解すると、その問題のまちがいの記録をすべて `overcome = true` にする |
 | `getDailyQuestion()` | query | ゲスト・ログインユーザー | 今日の1問の本文。有料会員は苦手分野から、それ以外は無料問題（2-6）から。採点は、無料問題ならゲストも `submitDailyQuestion`、それ以外は `submitSingle` |
 | `submitDailyQuestion(questionId, chosen)` | mutation | ゲスト・ログインユーザー | 今日の1問が無料問題のときの採点と解説。無料問題以外のIDは拒否 |
-| `getReview(attemptId)` | query | 本人 | 過去の受験の解答・正解・解説（AnswerHistory の `attemptId` GSI で取得）。無料会員は直近1回のみ |
+| `getReview(attemptId)` | query | 本人 | 過去の受験の解答・正解・解説（AnswerHistory の `attemptId` GSI で取得）。有料会員は全部。無料会員は直近1回のみで、そのセットが有料なら得点と正誤だけ（解説なし。2026-11-09 開発者の決定。解約後に有料セットの解説を見られる抜け道を作らないため）。解説つきのときは、**今の正解で採点し直して**表示する（問題の正解を直したあとは、提出時の得点と違って見えることがある） |
+| `getMyStats()` | query | ログインユーザー | M9 で追加。受験の履歴（新しい順）・模擬試験の得点の推移・細かい分野別と難易度別の正答率・間違えた問題（克服済みつき）。解答の記録だけでは問題の分類が分からないので、サーバーで問題の情報と合わせて集計する。無料会員には直近1回の受験だけを返す |
+| `updateMySettings(examDate)` | mutation | ログインユーザー | M9 で追加。本人の受験日を保存（空なら削除）。`id` は必ずログイン情報の sub。日付は `shared/my-stats.ts` の `parseExamDate`（今日より前・2年より先・存在しない日付は断る） |
 | `createCheckoutSession(plan)` | mutation | ログインユーザー | 04-billing.md |
 | `createPortalSession()` | mutation | ログインユーザー | 04-billing.md |
 | `createReport(input)` / `rateQuestion(input)` | mutation | 有料会員 | 誤り報告・評価（回数制限あり） |

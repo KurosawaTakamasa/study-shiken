@@ -1,7 +1,7 @@
 "use client";
 /*
   ================================================================
-  Header：すべての画面の上に出す帯（アプリ名・出題モードへのリンク・ログイン状態・ログアウト）
+  Header：すべての画面の上に出す帯（アプリ名・出題モードへのリンク・ログイン状態・マイページ・ログアウト）
   ================================================================
   ログイン状態は、AmplifyClient の Authenticator.Provider から useAuthenticator で読みます。
   authStatus は "configuring"（確認中）・"authenticated"（ログイン中）・"unauthenticated"（ゲスト）のどれかです。
@@ -66,7 +66,19 @@ export function Header() {
         <div className="ml-auto flex items-center gap-3 text-sm">
           {authStatus === "authenticated" && (
             <>
-              <span>ログイン中</span>
+              {/*
+                マイページへのリンクは、ログイン中だけ出す（ゲストには成績がないため）。
+                スマホ幅（375px）では、アプリ名・マイページ・ログアウトを1行に収めるため、
+                「ログイン中」の文字は sm（640px）以上の幅でだけ出す（マイページとログアウトがあれば、ログイン中だと分かる）。
+              */}
+              <Link
+                href="/mypage"
+                aria-current={pathname.startsWith("/mypage") ? "page" : undefined}
+                className="underline-offset-4 hover:underline aria-[current=page]:font-bold aria-[current=page]:underline"
+              >
+                マイページ
+              </Link>
+              <span className="hidden sm:inline">ログイン中</span>
               <button
                 type="button"
                 onClick={() => {
