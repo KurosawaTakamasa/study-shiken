@@ -28,6 +28,7 @@ import { createPortalSession } from "./functions/create-portal-session/resource"
 import { getQuestions } from "./functions/get-questions/resource";
 import { getRetryQuestions } from "./functions/get-retry-questions/resource";
 import { getSet } from "./functions/get-set/resource";
+import { passExpiryNotice } from "./functions/pass-expiry-notice/resource";
 import { saveSession } from "./functions/save-session/resource";
 import { startSession } from "./functions/start-session/resource";
 import { submitAttempt } from "./functions/submit-attempt/resource";
@@ -49,6 +50,7 @@ const backend = defineBackend({
   createCheckoutSession,
   createPortalSession,
   stripeWebhook,
+  passExpiryNotice,
 });
 
 /** データモデルのテーブル（モデルの名前 → テーブル） */
@@ -99,6 +101,8 @@ const ACCESS: [typeof backend.getSet, Access][] = [
     backend.stripeWebhook,
     { read: [], write: ["TABLE_ENTITLEMENT", "TABLE_PASS_PURCHASE", "TABLE_PROCESSED_STRIPE_EVENT"] },
   ],
+  // パックの期限のお知らせ：Entitlement を読むだけ
+  [backend.passExpiryNotice, { read: ["TABLE_ENTITLEMENT"], write: [] }],
 ];
 
 for (const [fn, access] of ACCESS) {
@@ -147,9 +151,32 @@ const backendName = String(backend.stack.node.tryGetContext("amplify-backend-nam
 const backendNamespace = String(backend.stack.node.tryGetContext("amplify-backend-namespace") ?? "unknown");
 const appOrigins =
   backendType === "sandbox" ? ["http://localhost:3000"] : [`https://${backendName}.${backendNamespace}.amplifyapp.com`];
-for (const fn of [backend.createCheckoutSession, backend.createPortalSession]) {
+for (const fn of [backend.createCheckoutSession, backend.createPortalSession, backend.passExpiryNotice]) {
   fn.addEnvironment("APP_ORIGINS", appOrigins.join(","));
 }
+
+/*
+  ■ パックの期限のお知らせ（M4）に必要な権限
+    - Cognito：メールアドレスを読むために、利用者の情報を1人分読む操作（AdminGetUser）だけ
+    - SES：メールを送る操作（SendEmail）だけ。SES のサンドボックス（本番利用の申請前）では、
+      送信元と送り先の両方が「検証済みの ID」である必要があり、その両方に権限が要るので、
+      このアカウント・リージョンの ID（identity/*）を対象にしています。
+      また、SES に「既定の設定セット」（configuration set ＝ 送信の記録などの設定のまとまり。
+      コンソールで SES を始めたときに自動で作られることがある）があると、それに対する権限も必要なので、
+      設定セット（configuration-set/*）も対象にしています（操作は送信だけ。2026-11-09 開発者の了承済み）
+*/
+const userPool = backend.auth.resources.userPool;
+userPool.grant(backend.passExpiryNotice.resources.lambda, "cognito-idp:AdminGetUser");
+backend.passExpiryNotice.addEnvironment("USER_POOL_ID", userPool.userPoolId);
+backend.passExpiryNotice.resources.lambda.addToRolePolicy(
+  new PolicyStatement({
+    actions: ["ses:SendEmail"],
+    resources: [
+      `arn:aws:ses:${backend.stack.region}:${backend.stack.account}:identity/*`,
+      `arn:aws:ses:${backend.stack.region}:${backend.stack.account}:configuration-set/*`,
+    ],
+  }),
+);
 
 /*
   ■ Webhook の URL（Function URL）
