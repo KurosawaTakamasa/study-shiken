@@ -89,4 +89,3 @@ Claude Code は、ここに書かれた項目に関わる実装をするとき�
 | Q1 | アプリ名・ドメイン名 | 未定（仮称「科目B演習」）。2026-11-08 開発者の方針：試験全般の汎用ドメインを Route 53 で取り、URL は `<ドメイン>/fe/kamokub`（試験／科目）の形にする（Next.js の `basePath`。M7 で設定）。空いている候補：shiken-study.com、sikenlab.com、siken-study.com、studying-siken.com など（.com は年約16ドル＋ホストゾーン月0.5ドル）。siken.com・siken.net・kamokub.com は取得済み |
 | Q3 | 特定商取引法の表記に載せる運営者情報 | 住所・電話番号は「請求があれば遅滞なく開示」とする書き方を検討 |
 | Q5 | 3か月パック購入中に月額プランを申し込んだ場合 | パックの期限まで月額の課金開始を遅らせるか、そのまま重ねるか |
-| Q6 | Amplify Hosting が Next.js 16 に公式対応していない（2026-11-08、M2 の最初の確認で判明） | 公式の対応表は「Next.js 15 まで」。Next.js の streaming も非対応と書かれている。案：(A) M1 の画面を dev ブランチに試しにデプロイして動くか確かめる、(B) Next.js 15 に下げる、(C) Next.js 16 のまま別のホスティングにする。開発者が決める（docs/progress.md の M2 のメモ） |

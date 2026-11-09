@@ -31,6 +31,14 @@
 | main ブランチ | 本番 | Amplify Hosting の main ブランチ環境 | 本番モード（開発者が切り替え） |
 
 - 開発は Mac（bash、Node.js は fnm で `.node-version` に固定）。Docker は使わない。
+- Amplify Hosting と Next.js 16（2026-11-08 に dev ブランチで確認。旧・要確認事項 Q6）：公式の対応表は「Next.js 15 まで」だが、
+  ビルド・サーバー側の表示・Suspense の流し込み（Cache Components）・ログイン・解答から採点まで動いた。
+  ビルド環境の Node.js は v22（`.node-version` は読まれない）。Lambda は Node.js 24。
+  ビルドでは `npm ci` ではなく `npm install` を使う（`amplify.yml` の説明。Amplify のパッケージの同梱の依存関係で `npm ci` が止まるため）。
+- ブランチの使い方：ふだんの作業は `dev` で行い、Amplify Hosting の dev ブランチで確かめる。公開するとき（M7 ごろ）に `main` に合わせ、
+  Amplify Hosting に `main` ブランチ（本番）をつなぐ（2026-11-08 開発者の決定。それまで `main` はつながない）。
+- dev ブランチには、確認のため `verified` の問題も入れる（`npm run seed -- --target dev --outputs <dev の amplify_outputs.json>`）。
+  本番（main）に入れるのは `reviewed`／`published` だけ（CLAUDE.md のルール6）。
 - AWS リージョンは東京（`ap-northeast-1`）。
 - AWS CLI は IAM Identity Center の作業用ユーザー（プロファイル名 `kamokub`）を使う。
 
