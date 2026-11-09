@@ -250,3 +250,57 @@ export async function submitSingleAnswer(questionId: string, chosen: Choice): Pr
   const res = await client.mutations.submitSingle({ questionId, chosen }, { authMode: "userPool" });
   return unwrap<SingleResult>(res);
 }
+
+// ---------------------------------------------------------------
+// 課金（M4）
+// ---------------------------------------------------------------
+
+/** 画面に出す、本人の権利の状態（Entitlement のうち表示に使う項目） */
+export type MyEntitlement = {
+  stripeCustomerId: string | null; // Stripe の Customer（あれば「プランの管理」を出す）
+  subscriptionStatus: string | null;
+  currentPeriodEnd: string | null;
+  cancelAtPeriodEnd: boolean;
+  passExpiresAt: string | null;
+};
+
+/**
+ * 本人の権利の状態を読む（ログインユーザーのみ）。まだ一度も申し込んでいなければ null。
+ * Entitlement は「本人だけが読める」認可ルールで、id は本人の sub です。
+ * ここで読んだ値は表示にだけ使います。有料かどうかの判断は、必ずサーバー（Lambda）が行います。
+ */
+export async function fetchMyEntitlement(): Promise<MyEntitlement | null> {
+  const session = await fetchAuthSession();
+  const sub = session.tokens?.idToken?.payload.sub;
+  if (!sub) return null;
+  const res = await client.models.Entitlement.get({ id: sub }, { authMode: "userPool" });
+  const e = res.data;
+  if (!e) return null;
+  return {
+    stripeCustomerId: e.stripeCustomerId ?? null,
+    subscriptionStatus: e.subscriptionStatus ?? null,
+    currentPeriodEnd: e.currentPeriodEnd ?? null,
+    cancelAtPeriodEnd: e.cancelAtPeriodEnd ?? false,
+    passExpiresAt: e.passExpiresAt ?? null,
+  };
+}
+
+/**
+ * 支払いフォームの準備をして、clientSecret（フォームを表示するための合言葉）を受け取る。
+ * origin（このサイトの URL の先頭部分）は、支払いのあとの戻り先を作るのに使い、サーバーが許可した一覧と照らし合わせます。
+ *
+ * @param plan "monthly"（月額プラン）か "pass"（3か月パック）
+ */
+export async function createCheckout(plan: "monthly" | "pass"): Promise<string> {
+  const res = await client.mutations.createCheckoutSession(
+    { plan, origin: window.location.origin },
+    { authMode: "userPool" },
+  );
+  return unwrap<{ clientSecret: string }>(res).clientSecret;
+}
+
+/** プランの管理画面（Stripe Customer Portal）の URL を受け取る */
+export async function createPortal(): Promise<string> {
+  const res = await client.mutations.createPortalSession({ origin: window.location.origin }, { authMode: "userPool" });
+  return unwrap<{ url: string }>(res).url;
+}

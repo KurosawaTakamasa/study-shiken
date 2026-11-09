@@ -19,9 +19,12 @@
 import { defineBackend } from "@aws-amplify/backend";
 import type { ITable } from "aws-cdk-lib/aws-dynamodb";
 import { PolicyStatement } from "aws-cdk-lib/aws-iam";
+import { FunctionUrlAuthType } from "aws-cdk-lib/aws-lambda";
 
 import { auth } from "./auth/resource";
 import { data } from "./data/resource";
+import { createCheckoutSession } from "./functions/create-checkout-session/resource";
+import { createPortalSession } from "./functions/create-portal-session/resource";
 import { getQuestions } from "./functions/get-questions/resource";
 import { getRetryQuestions } from "./functions/get-retry-questions/resource";
 import { getSet } from "./functions/get-set/resource";
@@ -29,6 +32,7 @@ import { saveSession } from "./functions/save-session/resource";
 import { startSession } from "./functions/start-session/resource";
 import { submitAttempt } from "./functions/submit-attempt/resource";
 import { submitGuestAttempt } from "./functions/submit-guest-attempt/resource";
+import { stripeWebhook } from "./functions/stripe-webhook/resource";
 import { submitSingle } from "./functions/submit-single/resource";
 
 const backend = defineBackend({
@@ -42,6 +46,9 @@ const backend = defineBackend({
   getQuestions,
   submitSingle,
   getRetryQuestions,
+  createCheckoutSession,
+  createPortalSession,
+  stripeWebhook,
 });
 
 /** データモデルのテーブル（モデルの名前 → テーブル） */
@@ -56,6 +63,8 @@ const TABLE_ENV = {
   TABLE_ATTEMPT: "Attempt",
   TABLE_ANSWER_HISTORY: "AnswerHistory",
   TABLE_ENTITLEMENT: "Entitlement",
+  TABLE_PASS_PURCHASE: "PassPurchase",
+  TABLE_PROCESSED_STRIPE_EVENT: "ProcessedStripeEvent",
 } as const;
 type TableEnv = keyof typeof TABLE_ENV;
 
@@ -83,6 +92,13 @@ const ACCESS: [typeof backend.getSet, Access][] = [
     { read: ["TABLE_QUESTION", "TABLE_QUESTION_KEY", "TABLE_ENTITLEMENT"], write: ["TABLE_ANSWER_HISTORY"] },
   ],
   [backend.getRetryQuestions, { read: ["TABLE_QUESTION", "TABLE_ANSWER_HISTORY", "TABLE_ENTITLEMENT"], write: [] }],
+  // 課金（M4）。Entitlement を書けるのは、この2つ（と、M6 の退会）だけ。問題・正解のテーブルは読めない
+  [backend.createCheckoutSession, { read: [], write: ["TABLE_ENTITLEMENT"] }],
+  [backend.createPortalSession, { read: ["TABLE_ENTITLEMENT"], write: [] }],
+  [
+    backend.stripeWebhook,
+    { read: [], write: ["TABLE_ENTITLEMENT", "TABLE_PASS_PURCHASE", "TABLE_PROCESSED_STRIPE_EVENT"] },
+  ],
 ];
 
 for (const [fn, access] of ACCESS) {
@@ -105,6 +121,44 @@ for (const [fn, access] of ACCESS) {
     そこで、AnswerHistory を読む関数にだけ、この1つの索引への Query だけを許可します（最小権限の原則）。
     索引の名前は amplify/functions/_lib/db.ts の HISTORY_BY_USER_INDEX と同じです。
 */
+/*
+  ■ Entitlement の索引（stripeCustomerId）を使った検索の権限（M4）
+    Webhook は「Stripe の Customer ID → どの利用者か」を、この索引で調べます。
+    AnswerHistory と同じ理由（grantReadData では索引への Query が付かない）で、この1つの索引への Query だけを許可します。
+*/
+backend.stripeWebhook.resources.lambda.addToRolePolicy(
+  new PolicyStatement({
+    actions: ["dynamodb:Query"],
+    resources: [`${tables.Entitlement.tableArn}/index/entitlementsByStripeCustomerId`],
+  }),
+);
+
+/*
+  ■ 支払いのあとの戻り先として許可するサイト（環境変数 APP_ORIGINS）
+    createCheckoutSession・createPortalSession は、画面から届いた origin がこの一覧にあるときだけ使います
+    （他人のサイトへ移動させる罠〈オープンリダイレクト〉に使われないように。_lib/stripe.ts の allowedOrigin）。
+      sandbox  … 手元の開発サーバー（http://localhost:3000）
+      ブランチ … Amplify Hosting の URL（https://<ブランチ名>.<アプリID>.amplifyapp.com）
+    独自ドメイン（M7）にしたら、ここに足します。
+    "amplify-backend-namespace" は、ブランチのときは Amplify のアプリID が入る設定値です。
+*/
+const backendType = String(backend.stack.node.tryGetContext("amplify-backend-type") ?? "unknown");
+const backendName = String(backend.stack.node.tryGetContext("amplify-backend-name") ?? "unknown");
+const backendNamespace = String(backend.stack.node.tryGetContext("amplify-backend-namespace") ?? "unknown");
+const appOrigins =
+  backendType === "sandbox" ? ["http://localhost:3000"] : [`https://${backendName}.${backendNamespace}.amplifyapp.com`];
+for (const fn of [backend.createCheckoutSession, backend.createPortalSession]) {
+  fn.addEnvironment("APP_ORIGINS", appOrigins.join(","));
+}
+
+/*
+  ■ Webhook の URL（Function URL）
+    Function URL ＝ Lambda に、インターネットから直接呼べる URL を付ける機能。
+    authType: NONE（だれでも呼べる）にしているのは、呼ぶのが Stripe で、AWS のログイン情報を持っていないためです。
+    だれでも呼べる代わりに、Lambda の中で Stripe の署名を必ず確かめ、正しくなければ何もしません（handler.ts）。
+*/
+const webhookUrl = backend.stripeWebhook.resources.lambda.addFunctionUrl({ authType: FunctionUrlAuthType.NONE });
+
 const HISTORY_INDEX_ARN = `${tables.AnswerHistory.tableArn}/index/answerHistoriesByUserIdAndAnsweredAt`;
 for (const [fn, access] of ACCESS) {
   const usesHistory = [...access.read, ...access.write].includes("TABLE_ANSWER_HISTORY");
@@ -128,13 +182,15 @@ backend.addOutput({
       権利を書き換えるスクリプトは、これが "sandbox" のときだけ動くようにしています（本番の利用者の権利を
       誤って書き換えないため）。
     */
-    backendType: String(backend.stack.node.tryGetContext("amplify-backend-type") ?? "unknown"),
+    backendType,
     /*
       ブランチの名前（branch のとき。例："dev"、"main"）。sandbox のときは sandbox の名前が入る。
       "amplify-backend-name" も、Amplify がデプロイのときに入れる設定値です。
       投入スクリプトが「dev に入れるつもりで本番（main）に入れてしまう」取り違えを防ぐのに使います。
     */
-    branchName: String(backend.stack.node.tryGetContext("amplify-backend-name") ?? "unknown"),
+    branchName: backendName,
+    // Stripe に登録する Webhook の URL（scripts/stripe-setup.ts が読む）
+    stripeWebhookUrl: webhookUrl.url,
     tables: {
       Question: tables.Question.tableName,
       QuestionKey: tables.QuestionKey.tableName,

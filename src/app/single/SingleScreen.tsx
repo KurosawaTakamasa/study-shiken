@@ -222,10 +222,14 @@ export function SingleScreen() {
   if (phase === "checking") return <p className="text-sub">読み込んでいます…</p>;
 
   if (phase === "locked") {
-    // M4 で、料金プランのページ（/pricing）への案内を足す
     return (
       <Notice testId="single-locked">
         <p className="mb-2">🔒 1問ずつモードと、間違えた問題の解き直しは、有料会員向けの機能です。</p>
+        <p className="mb-3">
+          <Link href="/pricing" className="inline-block rounded bg-navy px-4 py-2 font-bold text-white hover:bg-navy2">
+            料金プランを見る
+          </Link>
+        </p>
         <p className="text-sm text-sub">
           無料で解ける
           <Link href="/mock" className="text-navy underline">

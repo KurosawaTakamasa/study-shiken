@@ -214,6 +214,15 @@ export function StartForm({
         </p>
       )}
 
+      {/* 有料セットで「有料会員向けです」と断られたときは、料金プランへの案内も出す（判定はサーバー） */}
+      {error && !isFree && error.includes("有料会員") && (
+        <p className="mb-4 text-sm">
+          <Link href="/pricing" className="text-navy underline">
+            料金プランを見る
+          </Link>
+        </p>
+      )}
+
       {error && (
         <p className="mb-4 text-sm text-ng" role="alert">
           {error}

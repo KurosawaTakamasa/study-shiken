@@ -29,6 +29,8 @@
 
 import { a, defineData, type ClientSchema } from "@aws-amplify/backend";
 
+import { createCheckoutSession } from "../functions/create-checkout-session/resource";
+import { createPortalSession } from "../functions/create-portal-session/resource";
 import { getQuestions } from "../functions/get-questions/resource";
 import { getRetryQuestions } from "../functions/get-retry-questions/resource";
 import { getSet } from "../functions/get-set/resource";
@@ -347,6 +349,27 @@ const schema = a.schema({
     .arguments({ questionId: a.string().required(), chosen: a.string().required() })
     .returns(a.json())
     .handler(a.handler.function(submitSingle))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /*
+    課金（M4）。画面から届いた origin（戻り先のサイト）は、Lambda が許可した一覧と照らし合わせる。
+    支払いが終わっても、ここでは有料にしない（有料にするのは Stripe の Webhook だけ。04-billing.md 4-1）
+  */
+
+  /** 支払いフォームの準備。plan は "monthly"（月額）か "pass"（3か月パック）。返り値は clientSecret */
+  createCheckoutSession: a
+    .mutation()
+    .arguments({ plan: a.string().required(), origin: a.string().required() })
+    .returns(a.json())
+    .handler(a.handler.function(createCheckoutSession))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** プランの管理画面（Stripe Customer Portal）の URL */
+  createPortalSession: a
+    .mutation()
+    .arguments({ origin: a.string().required() })
+    .returns(a.json())
+    .handler(a.handler.function(createPortalSession))
     .authorization((allow) => [allow.authenticated()]),
 
   /** 間違えた問題の解き直し（まちがえたまま克服していない問題） */
