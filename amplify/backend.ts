@@ -198,6 +198,10 @@ backend.addOutput({
       Entitlement: tables.Entitlement.tableName,
       // 認可のテスト（tests/integration）で、締め切りを過ぎた状態を作るために使う（sandbox のみ）
       ExamSession: tables.ExamSession.tableName,
+      // 課金のテスト（tests/integration/billing.test.ts）で、パックの延長の記録を確かめる・戻すために使う
+      AnswerHistory: tables.AnswerHistory.tableName,
+      PassPurchase: tables.PassPurchase.tableName,
+      ProcessedStripeEvent: tables.ProcessedStripeEvent.tableName,
     },
   },
 });

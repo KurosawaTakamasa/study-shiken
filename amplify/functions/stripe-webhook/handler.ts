@@ -12,7 +12,7 @@
     2. 処理済みの通知（ProcessedStripeEvent にある）なら、何もせずに 200
     3. 通知の種類ごとに、することを決める（shared/billing.ts の decideAction）
          サブスクリプション → Stripe から今の状態を取り直して書く（通知の順番が入れ替わっても正しくなる）
-         3か月パック       → 二重に延ばさない工夫をして、期限を延ばす（4-2-1）
+         3か月パック       → 二重に延ばさない工夫をして、期限を延ばす（4-2-1。_lib/pass-extension.ts）
     4. 処理した通知を記録して 200。途中で失敗したら記録せずに 500（Stripe が時間をおいて送り直す）
 
   ■ 冪等性（べきとうせい）
@@ -20,19 +20,18 @@
     この Lambda は「同じ通知が何回届いても、結果が変わらない」ように作っています。
 */
 
-import { GetCommand, PutCommand, TransactWriteCommand } from "@aws-sdk/lib-dynamodb";
+import { GetCommand, PutCommand } from "@aws-sdk/lib-dynamodb";
 import type { LambdaFunctionURLEvent, LambdaFunctionURLResult } from "aws-lambda";
 import type Stripe from "stripe";
 
-import { decideAction, pickSubscription, planPassExtension, subscriptionFields } from "../../../shared/billing";
+import { decideAction, pickSubscription, subscriptionFields } from "../../../shared/billing";
 import { ddb, tableName } from "../_lib/db";
 import { findEntitlementByCustomer, updateEntitlement, type EntitlementItem } from "../_lib/entitlement-db";
+import { extendPassOnce } from "../_lib/pass-extension";
 import { stripe } from "../_lib/stripe";
 
 /** 処理済みの通知の記録を残す日数（それより古い通知が送り直されることはない。02-data-model.md） */
 const PROCESSED_TTL_DAYS = 30;
-/** パックの延長で、別の購入の処理と重なったときに、やり直す回数 */
-const PASS_RETRIES = 3;
 
 /** HTTP の返事を作る */
 function reply(statusCode: number, message: string): LambdaFunctionURLResult {
@@ -67,95 +66,25 @@ async function syncSubscription(customerId: string): Promise<void> {
   console.log(`月額プランを反映しました（状態：${fields.subscriptionStatus ?? "なし"}）`);
 }
 
-/** トランザクションが「条件に合わない」で取り消されたとき、どの書き込みの条件で失敗したか */
-function cancelledAt(e: unknown): number | null {
-  if ((e as { name?: string }).name !== "TransactionCanceledException") return null;
-  const reasons = (e as { CancellationReasons?: { Code?: string }[] }).CancellationReasons ?? [];
-  const i = reasons.findIndex((r) => r.Code === "ConditionalCheckFailed");
-  return i >= 0 ? i : null;
-}
-
 /**
- * 3か月パック：期限を延ばす（04-billing.md 4-2-1）。
- *
- * 同じ支払いで2回延ばさないために、次の2つの書き込みを1つのトランザクション
- * （全部成功するか、全部取り消されるか、のどちらかになる書き込み）にしています。
- *   0. 購入の記録（PassPurchase）を、Checkout Session の ID で追加する。条件：まだその ID がない
- *   1. Entitlement の期限を書き換える。条件：期限が、読んだときの値のまま（その間に別の購入で変わっていない）
- * 同じ通知が同時に2回届いても、0 の条件で片方は必ず失敗するので、延びるのは1回分だけです。
+ * 3か月パック：Checkout Session を Stripe から取り直して支払い済みかを確かめ、期限を延ばす。
+ * 二重延長を防ぐ DB の処理は _lib/pass-extension.ts にあります（04-billing.md 4-2-1）。
  */
-async function extendPassOnce(customerId: string, sessionId: string, paidAt: Date): Promise<void> {
-  // 通知の中身ではなく、Stripe から取り直した Checkout Session で、支払い済みかを確かめる
+async function extendPass(customerId: string, sessionId: string, paidAt: Date): Promise<void> {
+  // 通知の中身ではなく、Stripe から取り直した Checkout Session で確かめる
   const session = await stripe().checkout.sessions.retrieve(sessionId);
-
-  for (let attempt = 1; attempt <= PASS_RETRIES; attempt++) {
-    const { sub, ent } = await subOfCustomer(customerId);
-    const before = ent?.passExpiresAt ?? null;
-    const plan = planPassExtension(session, before, paidAt);
-    if (!plan.ok) {
-      console.log(`パックを延ばしませんでした：${plan.reason}`);
-      return;
-    }
-
-    const now = new Date().toISOString();
-    try {
-      await ddb.send(
-        new TransactWriteCommand({
-          TransactItems: [
-            {
-              Put: {
-                TableName: tableName("TABLE_PASS_PURCHASE"),
-                Item: {
-                  id: sessionId,
-                  userId: sub,
-                  stripeCustomerId: customerId,
-                  paidAt: paidAt.toISOString(),
-                  expiresBefore: before,
-                  expiresAfter: plan.newExpiresAt,
-                  createdAt: now,
-                  updatedAt: now,
-                  __typename: "PassPurchase",
-                },
-                ConditionExpression: "attribute_not_exists(id)",
-              },
-            },
-            {
-              Update: {
-                TableName: tableName("TABLE_ENTITLEMENT"),
-                Key: { id: sub },
-                UpdateExpression:
-                  "SET passExpiresAt = :after, stripeCustomerId = :c, userId = :sub, updatedAt = :now, " +
-                  "createdAt = if_not_exists(createdAt, :now), #tn = if_not_exists(#tn, :tn)",
-                // 読んだときに期限がなかったなら「まだない」、あったなら「同じ値のまま」を条件にする
-                ConditionExpression: before === null ? "attribute_not_exists(passExpiresAt)" : "passExpiresAt = :before",
-                ExpressionAttributeNames: { "#tn": "__typename" },
-                ExpressionAttributeValues: {
-                  ":after": plan.newExpiresAt,
-                  ":c": customerId,
-                  ":sub": sub,
-                  ":now": now,
-                  ":tn": "Entitlement",
-                  ...(before === null ? {} : { ":before": before }),
-                },
-              },
-            },
-          ],
-        }),
-      );
-      console.log(`3か月パックの期限を延ばしました（${before ?? "なし"} → ${plan.newExpiresAt}）`);
-      return;
-    } catch (e) {
-      const at = cancelledAt(e);
-      if (at === 0) {
-        console.log("この支払いは処理済みです（同じ通知が重なって届いた）");
-        return;
-      }
-      if (at === 1 && attempt < PASS_RETRIES) {
-        console.log("別の購入の処理と重なったので、読み直してやり直します");
-        continue;
-      }
-      throw e;
-    }
+  const { sub } = await subOfCustomer(customerId);
+  const result = await extendPassOnce({ sub, customerId, session, paidAt });
+  switch (result.kind) {
+    case "extended":
+      console.log(`3か月パックの期限を延ばしました（${result.before ?? "なし"} → ${result.after}）`);
+      break;
+    case "already-processed":
+      console.log("この支払いは処理済みです（同じ通知が重なって届いた）");
+      break;
+    case "not-extended":
+      console.log(`パックを延ばしませんでした：${result.reason}`);
+      break;
   }
 }
 
@@ -195,7 +124,7 @@ export const handler = async (event: LambdaFunctionURLEvent): Promise<LambdaFunc
         await syncSubscription(action.customerId);
         break;
       case "extend-pass":
-        await extendPassOnce(action.customerId, action.sessionId, action.paidAt);
+        await extendPass(action.customerId, action.sessionId, action.paidAt);
         break;
       case "log-only":
         console.log(action.message);
