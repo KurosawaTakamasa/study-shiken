@@ -31,6 +31,20 @@ import { extendPass } from "./entitlement";
 // プラン
 // ---------------------------------------------------------------
 
+/**
+ * Stripe の API バージョン（04-billing.md 3章で固定）。
+ * Stripe は API の形をバージョンごとに変えるので、使うバージョンを決めておかないと、
+ * Stripe 側の既定のバージョンが変わったときに、急に動かなくなるおそれがあります。
+ * SDK（stripe パッケージ）も、このバージョンに合う 22.0.2 に固定しています。
+ */
+export const STRIPE_API_VERSION = "2026-03-25.dahlia";
+
+/** 商品（Stripe の Product）を見分けるための印（metadata）。設定スクリプトが「もう作ってあるか」を探すのに使う */
+export const PRODUCT_METADATA = { app: "kamokub", product: "premium" } as const;
+
+/** プランごとの価格（日本円。小数のない通貨なので、500 は 500円） */
+export const PLAN_PRICES: Record<"monthly" | "pass", number> = { monthly: 500, pass: 1200 };
+
 /** プラン：monthly＝月額プラン、pass＝3か月パック */
 export type Plan = "monthly" | "pass";
 
