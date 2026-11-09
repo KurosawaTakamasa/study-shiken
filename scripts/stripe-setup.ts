@@ -175,7 +175,7 @@ async function main() {
   } else {
     if (!args.appId) throw new Error("--target dev には --app-id（Amplify のアプリID）が必要です");
     if (outputs.custom.branchName !== "dev") throw new Error("amplify_outputs.json が dev ブランチのものではありません");
-    scope = branchScope(region, args.appId, "dev");
+    scope = await branchScope(region, args.appId, "dev");
   }
 
   const key = await getSecret(scope, "STRIPE_SECRET_KEY");

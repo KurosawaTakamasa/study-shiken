@@ -9,7 +9,8 @@
 
   保存場所（パラメーターの名前）の決まり（Amplify Gen 2）：
     sandbox … /amplify/<package.json の name から記号を除いたもの>/<利用者名>-sandbox-<ランダムな文字>/<秘密の名前>
-    ブランチ … /amplify/<Amplify のアプリID>/<ブランチ名>/<秘密の名前>
+    ブランチ … /amplify/<Amplify のアプリID>/<ブランチ名>/<秘密の名前>（そのブランチ専用）
+               /amplify/shared/<Amplify のアプリID>/<秘密の名前>（全ブランチ共通。専用のものがなければこちらが使われる）
   sandbox の「ランダムな文字」は外から分からないので、すでに登録済みの STRIPE_SECRET_KEY を探して、その場所を使います。
 */
 
@@ -55,13 +56,17 @@ export async function findSandboxScope(region: string, anchor = "STRIPE_SECRET_K
 
 /**
  * ブランチ（Amplify Hosting）の秘密の置き場所。
+ * そのブランチ専用の場所に STRIPE_SECRET_KEY があればそこを、なければ全ブランチ共通の場所を使います
+ * （Amplify も、専用のものがなければ共通のものを Lambda に渡すため）。
  *
  * @param region AWS のリージョン
  * @param appId Amplify のアプリID（例："d2qyfr6ai85ouq"）
  * @param branch ブランチ名（例："dev"）
  */
-export function branchScope(region: string, appId: string, branch: string): SecretScope {
-  return { region, prefix: `/amplify/${appId}/${branch}` };
+export async function branchScope(region: string, appId: string, branch: string): Promise<SecretScope> {
+  const own: SecretScope = { region, prefix: `/amplify/${appId}/${branch}` };
+  if (await getSecret(own, "STRIPE_SECRET_KEY")) return own;
+  return { region, prefix: `/amplify/shared/${appId}` };
 }
 
 /**

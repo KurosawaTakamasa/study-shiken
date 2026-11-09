@@ -104,3 +104,5 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - Next.js 16 は動いた（ビルド、サーバー側の表示、Suspense の流し込み、/preview の 404）。公開された画面に対して、ゲストの E2E（tests/e2e/exam.spec.ts の7本）が通った。新規登録（確認コードのメール）は開発者が確認した。
   - dev のバックエンドに 135問・36セットを投入（`--target dev`。verified の問題も入れる。開発者の決定）。
   - 今後の作業は `dev` ブランチで行う。`main` は公開するとき（M7 ごろ）に合わせる。
+- M4（2026-11-09 時点。途中）
+  - 公開前チェックに足すこと：Amplify の Stripe の秘密（STRIPE_SECRET_KEY・STRIPE_WEBHOOK_SECRET）は、今は全ブランチ共通（shared）に**テストの鍵**で登録している。main（本番）をつなぐときは、main 専用に本番の鍵を登録し、_lib/stripe.ts のテストの鍵だけを受け付ける確認を外す。公開鍵（NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY）もアプリ全体の環境変数なので、main は本番の公開鍵にする。
