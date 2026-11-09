@@ -12,7 +12,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [ ] M1.5 SNS で1日1問の自動配信（配信専用の問題、問題ページ、画像、自動投稿）
 - [x] M2 バックエンドと認証 … 2026-11-08（新規登録の手動確認と、Amplify Hosting の dev ブランチへの試しのデプロイも済み）
 - [x] M3 3つの出題モード … 2026-11-08
-- [ ] M4 課金
+- [x] M4 課金 … 2026-11-09
 - [ ] M5 本番画面の仕上げ
 - [ ] M6 法務・退会・バックアップ
 - [ ] M7 ドメイン・メール・予算
@@ -33,8 +33,8 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] 個人 AWS アカウント、MFA、IAM Identity Center、AWS CLI
 - [ ] 予算アラート（月 20 USD）とコスト異常検出
 - [ ] `2026_ymg_fe` リポジトリを非公開にする
-- [ ] Stripe アカウント作成・本人確認・口座登録・テストキー発行
-- [ ] ドメイン購入（Route 53）
+- [ ] Stripe アカウント作成・本人確認・口座登録・テストキー発行（2026-11-09：アカウント作成とテストキーは済み。本人確認・口座登録は公開前に）
+- [x] ドメイン購入（study-shiken.com、2026-11-09）
 - [ ] SES 本番利用申請
 - [ ] X・インスタグラムの配信用アカウントと API の準備（`docs/sns/account-setup.md`。M1.5 の前に）
 - [ ] AWS のログインのし直し（`aws login`。2026-11-08 に期限切れを確認）
@@ -104,5 +104,15 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - Next.js 16 は動いた（ビルド、サーバー側の表示、Suspense の流し込み、/preview の 404）。公開された画面に対して、ゲストの E2E（tests/e2e/exam.spec.ts の7本）が通った。新規登録（確認コードのメール）は開発者が確認した。
   - dev のバックエンドに 135問・36セットを投入（`--target dev`。verified の問題も入れる。開発者の決定）。
   - 今後の作業は `dev` ブランチで行う。`main` は公開するとき（M7 ごろ）に合わせる。
-- M4（2026-11-09 時点。途中）
-  - 公開前チェックに足すこと：Amplify の Stripe の秘密（STRIPE_SECRET_KEY・STRIPE_WEBHOOK_SECRET）は、今は全ブランチ共通（shared）に**テストの鍵**で登録している。main（本番）をつなぐときは、main 専用に本番の鍵を登録し、_lib/stripe.ts のテストの鍵だけを受け付ける確認を外す。公開鍵（NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY）もアプリ全体の環境変数なので、main は本番の公開鍵にする。
+- M4（2026-11-09）
+  - Stripe（テストモード／sandbox、アカウント AkisawaStudy）：商品・価格2つ（`monthly_500`・`pass_90d_1200`）と Webhook を `npm run stripe:setup` で作成（何度実行しても同じ結果）。`stripe@22.0.2` に固定。
+  - Lambda：`createCheckoutSession`（埋め込みフォーム `ui_mode: form`）、`createPortalSession`、`stripeWebhook`（Function URL）、`passExpiryNotice`（毎日 9:00 Asia/Tokyo、SES）。
+  - 画面：`/pricing`（プラン・支払いフォーム・プランの管理）、`/pricing/success`（権利の反映を待つ）。有料会員でない人への案内から料金ページへのリンク。
+  - 確認：開発者が手で月額・3か月パックを購入 → 有料、Portal で解約 → 「期間末に解約」になる。期限のお知らせのメール2通（7日前・期限切れ）が届いた。
+  - 統合テスト（`tests/integration/billing.test.ts`、sandbox ＋ Stripe テストモード）：署名の確認、パックの二重延長の防止（同じ支払い3回同時 → 90日、別々の2つ同時 → 180日）、月額の申し込み・解約・通知の順番の入れ替わり・2回届く通知、テスト用の時計で期間末に無料に戻る。`npm run test:authz` で認可のテストと一緒に動く（23本）。
+  - テストで見つけた不具合：パックの通知が同時に届くと DynamoDB が `TransactionConflict` で取り消し、500 になっていた → やり直すように修正。
+  - 権限（開発者の了承済み）：Entitlement・AnswerHistory の索引への Query、Webhook の Entitlement・PassPurchase・ProcessedStripeEvent の読み書き、Cognito の AdminGetUser、SES の SendEmail（`identity/*` と `configuration-set/*`。SES に既定の設定セット `my-first-configuration-set` があるため）。
+  - 秘密の値：sandbox は `STRIPE_SECRET_KEY`・`STRIPE_WEBHOOK_SECRET`・`NOTICE_FROM_EMAIL`。Amplify Hosting は全ブランチ共通（shared）に同じ3つ、公開鍵はアプリの環境変数 `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`。
+  - 公開前チェックに足すこと：Amplify の Stripe の秘密は全ブランチ共通（shared）に**テストの鍵**で登録している。main（本番）をつなぐときは、main 専用に本番の鍵を登録し、`amplify/functions/_lib/stripe.ts` のテストの鍵だけを受け付ける確認を外す。公開鍵もアプリ全体の環境変数なので、main は本番の公開鍵にする。本番の Customer Portal の設定と Webhook の登録も行う。
+  - 要確認事項 Q5（パック期間中の月額申し込み）は、仕様どおり「両方の権利をそのまま持つ」で実装（開発者の購入で、両方を持つ状態を確認）。
+  - 名前とドメイン（Q1）：サイト「しけんスタディ」、アプリ「科目B模試」、ドメイン study-shiken.com（開発者が取得。SES は確認待ち。M7 で設定）。

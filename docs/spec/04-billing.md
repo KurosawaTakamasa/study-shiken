@@ -127,7 +127,8 @@ DynamoDB のトランザクション（複数の書き込みを「全部成功�
 ### 4-3. 解約・支払い方法の変更
 
 - マイページの「プランの管理」から Lambda `createPortalSession()` で Stripe Customer Portal を開く。解約・カード変更・領収書は Portal に任せる。
-- Portal の設定（解約は期間末、プラン変更なし）は Stripe ダッシュボードで開発者が行う。手順を `docs/` に残す。
+- Portal の設定（解約は期間末、プラン変更なし）は Stripe ダッシュボードで開発者が行う。手順は `docs/stripe/portal-setup.md`。
+- M4 の間は、「プランの管理」の入口を `/pricing` に置く（マイページは M9。開発者の了承済み）。
 
 ### 4-4. 3か月パックの期限のお知らせ
 
@@ -136,6 +137,9 @@ DynamoDB のトランザクション（複数の書き込みを「全部成功�
 - 月額プランが有効な人には送らない。
 - Entitlement にメールアドレスは持たないので、対象者の `sub` から Cognito の `AdminGetUser` でメールアドレスを取得する（この Lambda に Cognito の読み取り権限だけを付ける）。対象者は Entitlement を走査して探す（利用者が少ないうちはこれで十分。増えたら `passExpiresAt` の GSI を検討）。
 - M4 の時点では独自ドメインがないため、開発者が SES で自分のメールアドレスを送信元として検証し、検証済みのアドレスにだけ送って確認する。
+- 送信元のアドレスは秘密の値 `NOTICE_FROM_EMAIL` で渡す（個人のアドレスをリポジトリに書かないため）。M7 で独自ドメインのアドレスに替える。
+- 起動は Amplify の `defineFunction` の `schedule`（`{ cron: "0 9 * * ? *", timezone: "Asia/Tokyo" }`）。裏側で EventBridge Scheduler が作られる。
+- 手で確かめるときは、Lambda に `{ "now": "<ISO 形式の時刻>" }` を渡して「今」をずらして動かせる。
 
 ## 5. テスト
 
@@ -144,3 +148,15 @@ DynamoDB のトランザクション（複数の書き込みを「全部成功�
 - Webhook：署名なし／不正署名は拒否、同じイベント2回で結果が変わらない、各イベントで Entitlement が正しく変わる（Stripe CLI の `stripe trigger` で確認）。
 - 「権利のない利用者が `getSet` / `startSession` / `submitAttempt` で有料セットの本文・解説を取れない」ことのテスト。
 - イベントの順番が入れ替わっても最終的な状態が正しいことのテスト（Stripe の取得をモックにして確認）。
+
+## 6. 実装で決めたこと（M4、2026-11-09）
+
+- **SDK**：`stripe@22.0.2` に固定（API バージョン `2026-03-25.dahlia` に合う最後の版。23.x は `2026-10-28.endive` 用）。
+- **サブスクリプションの反映**：通知のたびに、その Customer のサブスクリプションを `status: "all"` ですべて取り直し、有効なもの（active・trialing）を優先して1つ選ぶ（`shared/billing.ts` の `pickSubscription`）。1人に解約済みの古いものと新しいものがあるとき、古いものの通知で上書きしないため。期間末の解約は `cancel_at_period_end` か `cancel_at` のどちらかで表されるので、両方を見る。
+- **月額の二重申し込み**：月額プランが有効な人の `createCheckoutSession(monthly)` は断る。
+- **Customer の作成**：冪等キー（`kamokub-customer-<sub>`）と、Entitlement への条件つき書き込みで、同時に呼ばれても1人1つにする。
+- **戻り先の URL**：画面から届いた origin は、環境ごとに許可した一覧（`APP_ORIGINS`。sandbox は `http://localhost:3000`、ブランチは `https://<ブランチ>.<アプリID>.amplifyapp.com`）にあるときだけ使う（オープンリダイレクトの防止）。M7 で独自ドメインを足す。
+- **パックの延長**：4-2-1 のトランザクションに加えて、DynamoDB が同時の書き込みを「ぶつかった」（`TransactionConflict`）として取り消したときも、少し間をおいて読み直してやり直す（最大5回）。統合テストで見つけた（`amplify/functions/_lib/pass-extension.ts`）。
+- **`checkout.session.async_payment_succeeded`** も受け取る（支払いが後から完了する方法のため。カードでは使われない）。
+- **Webhook の署名シークレット**：`scripts/stripe-setup.ts` が Webhook を登録したときに、SSM（Amplify の秘密）に直接保存する（画面に出さない）。秘密の値の書き込みは開発者が実行する。
+- **Stripe CLI**：テストモード（sandbox）に切り替えて使う（`stripe switch`）。本番（live）では何も実行しない。
