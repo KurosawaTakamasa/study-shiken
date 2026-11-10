@@ -53,3 +53,30 @@ def test_商と余りはIPAと同じ():
     assert div(-7, 2) == -3 and mod(-7, 2) == -1  # Python の // と % とは違う
     with pytest.raises(ZeroDivisionError):
         div(1, 0)
+
+
+def test_末尾と先頭の要素の削除():
+    # スタック（末尾から取り出す）とキュー（先頭から取り出す）の操作。取り出したあと、番号は1から詰まる
+    a = Array([1, 2, 3])
+    assert a.remove_last() == 3 and a.to_list() == [1, 2]
+    assert a.remove_first() == 1 and a.to_list() == [2] and a[1] == 2
+    a.remove_last()
+    with pytest.raises(PseudoIndexError):
+        a.remove_last()
+    with pytest.raises(PseudoIndexError):
+        a.remove_first()
+
+
+def test_問題文が0から始まると決めた配列():
+    # base=0 は、問題文が「要素番号は 0 から始まる」と明記している配列だけに使う。範囲の外がエラーなのは同じ
+    a = Array([10, 20], base=0)
+    assert a[0] == 10 and a[1] == 20
+    with pytest.raises(PseudoIndexError):
+        a[2]
+    with pytest.raises(PseudoIndexError):
+        a[-1]
+    t = Array2D.of_size(2, 3, fill=0, base=0)
+    t[1, 2] = 5
+    assert t[1, 2] == 5 and t.to_lists() == [[0, 0, 0], [0, 0, 5]]
+    with pytest.raises(PseudoIndexError):
+        t[2, 0]

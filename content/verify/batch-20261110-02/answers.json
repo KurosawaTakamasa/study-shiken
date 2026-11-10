@@ -1,0 +1,12 @@
+[
+  {"id": "alg-0008", "answer": "ウ", "confidence": "high", "method": "python", "reasoning": "a に true を入れると \"(()\" や \"((\" のように開き括弧が残る文字列でも true を返すため誤り。a=「stackの要素数 が 0 と等しい」なら問題文の例と境界の入力（空文字列、\"(\"、\")\" など）がすべて正しい。check(\"[()]()\") の stack の要素数の最大値は 2（\"[\" と \"(\" を積んだとき）。", "ambiguities": [], "typos": []},
+  {"id": "alg-0020", "answer": "イ", "confidence": "high", "method": "python", "reasoning": "実行すると 3 4 + → 7，2 × → 14，7 5 − → 2，− → 12。st の要素数は 14,7,5 を積んだときに最大 3。例 (3+4)×2 も 14 になることを確認。", "ambiguities": [], "typos": []},
+  {"id": "alg-0028", "answer": "ア", "confidence": "high", "method": "python", "reasoning": "max(...)+1 なら height(A)=4（和の式では節の個数 7 になり誤り）。節7個それぞれで left・right の2回呼び出し、空の部分木8個の呼出しも含めて 15 回。", "ambiguities": [], "typos": []},
+  {"id": "alg-0038", "answer": "ウ", "confidence": "high", "method": "python", "reasoning": "a=「outStの要素数 が 0 と等しい」のとき出力は 1,2,3,4,5 で moved=3+2=5。a=「inStの要素数 が 0 と等しくない」では 2回目の dequeue で 4,5 が outSt の上に積まれ 1,4,5,2,3 の順になり誤り。", "ambiguities": [], "typos": []},
+  {"id": "alg-0040", "answer": "エ", "confidence": "high", "method": "python", "reasoning": "図の辺（1-2,1-5,2-3,2-4,3-6,5-6）と graph の内容が一致することを確認したうえで bfs(1) を実行。出力は 1,2,5,3,4,6。", "ambiguities": [], "typos": []},
+  {"id": "alg-0041", "answer": "エ", "confidence": "high", "method": "python", "reasoning": "n=2,3,4,10,30,50,100 で全探索の素数の一覧と比較。a=i×i, b=j+i だけが全 n で一致。ア は i 自身も消して空，イ は i+1 から始まり奇数を消す，ウ は i×i 以降をすべて消す，オ は i の累乗しか消さない。", "ambiguities": [], "typos": []},
+  {"id": "alg-0043", "answer": "ウ", "confidence": "high", "method": "python", "reasoning": "a=dp[i−1]+dp[i−2]+dp[i−3] で ways(1..9) が全探索と一致し，ways(6)=24。2項の和では ways(4)=6 となり 7 と合わず誤り。", "ambiguities": [], "typos": []},
+  {"id": "alg-0044", "answer": "オ", "confidence": "high", "method": "python", "reasoning": "a と b は同じインスタンスなので a.value=3+5=8，c.add(8) で c.value=8，b←c の後 b.add(1) で c.value=9。出力は 8，9。", "ambiguities": [], "typos": []},
+  {"id": "alg-0047", "answer": "エ", "confidence": "high", "method": "python", "reasoning": "数字 7,0,8,5 を順に total×10+int(c) で連結し 7085。", "ambiguities": [], "typos": []},
+  {"id": "alg-0051", "answer": "ウ", "confidence": "high", "method": "python", "reasoning": "要素数4のリストの先頭・中間・末尾の削除，要素数1・2のリストの削除で，前から・後ろからたどった並びを確認。ウ だけが全ケースで正しい。ア は a・b が逆で，先頭や末尾の削除で未定義の参照（実行時エラー），イ・エ はリストのつながりが壊れる。", "ambiguities": [], "typos": []}
+]

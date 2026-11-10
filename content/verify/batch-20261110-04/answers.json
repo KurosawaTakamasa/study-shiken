@@ -1,0 +1,74 @@
+[
+  {
+    "id": "alg-0088",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "after・cnt が前後関係6組と一致することを確認したうえで order を実行。出力は 1, 3, 4, 2, 5, 6 でアと一致。イも前後関係は守るが order の出力（キューの順）とは違う。ウ・エは前後関係を守らない（6より5が後、3より2が前）。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0089",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "compress を実行。cols={2, 4, 1, 3}，vals={5, 3, 7, 2}（行ごとに左から走査）でウと一致。アの a は rows の値，イ・エの b は値の昇順などで誤り。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0092",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄 a に各式を入れて nearest(3,4) を実行。正しい距離 abs+abs では A=5,B=3,C=2,D=5 で \"C\"。ア（符号付きの和）は B を返し，イ（和の絶対値）は例では C だが別の入力で説明どおりにならない。ウは a は正しいが b が \"B\" で誤り。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0093",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "findPair を実行。(1,2)=11，(1,3)=4，(1,4)=9 で 3回目に見つかり \"1,4\"，cnt=3。アと一致。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0095",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "test を実行。push1,push2,pop→2,push3,push4,pop→4,pop→3 で出力は 2, 4, 3。イと一致。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0100",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "union を順に実行。union(2,4) では find(2)=2 の parent が 4 になる。parent={2, 4, 4, 4, 6, 6, 7}，代表は 4,6,7 で countGroups()=3。イと一致。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0101",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a=0 だと例では counts={2, 1, 0} となりアの b と一致するが，説明の『どのような words に対しても counts[k] は出現回数と等しい』を満たさない（初回の出現が数えられない）。a=1 なら性質を満たし counts={3, 2, 1}。エ。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0108",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "修正後の本文で再検証。L は (m+1) 行 (n+1) 列・行列とも 0 始まり・初期値 0 の配列（範囲外はエラー）として実行。a=L[i−1, j−1]+1 で lcs(\"ABCBD\",\"BDCAB\")=3，境界の入力でも総当たりと一致してイ。エの式も例では 3 になるが，\"AAA\"/\"A\" で 3 を返すなど最長共通部分列の長さにならないので，関数の説明から誤り。ウは例で 3（b=4 と不一致）で，境界の入力でも誤る。アは b=2 が不一致。",
+    "ambiguities": [],
+    "typos": []
+  }
+]

@@ -43,17 +43,18 @@ class PseudoIndexError(IndexError):
     """擬似言語の配列で、ありえない要素番号を使ったときのエラー"""
 
 
-def _check_index(index: Any, length: int, what: str) -> int:
+def _check_index(index: Any, length: int, what: str, base: int = 1) -> int:
     """
-    要素番号が「1以上、要素数以下の整数」かを確かめて、そのまま返す。
+    要素番号が「base 以上、base ＋ 要素数 − 1 以下の整数」かを確かめて、Python の list の位置（0から）にして返す。
 
+    base はふつう 1（IPA の擬似言語の決まり）。問題文が「要素番号は 0 から始まる」と決めている配列だけ 0 にします。
     bool（True/False）は Python では整数の仲間ですが、要素番号に使うのは書き間違いなので断ります。
     """
     if isinstance(index, bool) or not isinstance(index, int):
         raise PseudoIndexError(f"{what}の要素番号が整数ではありません：{index!r}")
-    if index < 1 or index > length:
-        raise PseudoIndexError(f"{what}の要素番号 {index} は範囲の外です（1〜{length}）")
-    return index
+    if index < base or index > base + length - 1:
+        raise PseudoIndexError(f"{what}の要素番号 {index} は範囲の外です（{base}〜{base + length - 1}）")
+    return index - base
 
 
 class Array:
@@ -64,23 +65,26 @@ class Array:
     範囲の外の番号は、読むときも書くときも PseudoIndexError にします。
     """
 
-    def __init__(self, values: Iterable[Any] = ()) -> None:
+    def __init__(self, values: Iterable[Any] = (), base: int = 1) -> None:
         """
         @param values 最初の要素の並び（擬似言語の {1, 2, 3} にあたる）
+        @param base 最初の要素の番号。ふつうは 1。問題文が「0 から始まる」と決めている配列だけ 0 にする
         """
         self._items: list[Any] = list(values)
+        self.base = base
 
     @classmethod
-    def of_length(cls, length: int, fill: Any = None) -> "Array":
+    def of_length(cls, length: int, fill: Any = None, base: int = 1) -> "Array":
         """
         要素数を決めて配列を作る（擬似言語の「要素数 n の配列」）。
 
         @param length 要素数（0以上）
         @param fill 最初に入れておく値。省略すると None（＝擬似言語の「未定義」）
+        @param base 最初の要素の番号（ふつうは 1）
         """
         if isinstance(length, bool) or not isinstance(length, int) or length < 0:
             raise ValueError(f"要素数は0以上の整数にしてください：{length!r}")
-        return cls([fill] * length)
+        return cls([fill] * length, base=base)
 
     @property
     def length(self) -> int:
@@ -94,16 +98,36 @@ class Array:
         if isinstance(index, slice):
             # 擬似言語に「範囲を切り出す」書き方はないので、使ったら書き直しの誤りとして止める
             raise PseudoIndexError("擬似言語の配列では、範囲（スライス）は使えません")
-        return self._items[_check_index(index, len(self._items), "配列") - 1]
+        return self._items[_check_index(index, len(self._items), "配列", self.base)]
 
     def __setitem__(self, index: int, value: Any) -> None:
         if isinstance(index, slice):
             raise PseudoIndexError("擬似言語の配列では、範囲（スライス）は使えません")
-        self._items[_check_index(index, len(self._items), "配列") - 1] = value
+        self._items[_check_index(index, len(self._items), "配列", self.base)] = value
 
     def append(self, value: Any) -> None:
         """末尾に要素を1つ追加する（擬似言語の「data の末尾に x の値を追加する」）"""
         self._items.append(value)
+
+    def remove_last(self) -> Any:
+        """
+        末尾の要素を1つ取り除き、その値を返す（擬似言語の「data の末尾の要素を削除する」。スタックの取り出しに使う）。
+
+        要素がないときに削除するのは、擬似言語のプログラムの誤りなので、PseudoIndexError にします
+        （Python の list.pop() の IndexError と区別して、「範囲の外」の誤りとして扱うため）。
+        """
+        if not self._items:
+            raise PseudoIndexError("要素のない配列から、末尾の要素を削除しようとしました")
+        return self._items.pop()
+
+    def remove_first(self) -> Any:
+        """
+        先頭の要素を1つ取り除き、その値を返す（擬似言語の「queue の先頭の要素を削除する」。キューの取り出しに使う）。
+        残りの要素の番号は1つずつ前に詰まります（2番目だった要素が1番目になる）。
+        """
+        if not self._items:
+            raise PseudoIndexError("要素のない配列から、先頭の要素を削除しようとしました")
+        return self._items.pop(0)
 
     def __iter__(self) -> Iterator[Any]:
         """要素を1番目から順に取り出す（for の書き直しや、結果の表示に使う）"""
@@ -133,22 +157,24 @@ class Array2D:
     1行分を取り出す table[i] は擬似言語にないので使えません（書き直しの誤りを防ぐため）。
     """
 
-    def __init__(self, rows: Iterable[Iterable[Any]]) -> None:
+    def __init__(self, rows: Iterable[Iterable[Any]], base: int = 1) -> None:
         """
         @param rows 行の並び。各行の要素数は同じにする（例：{{1, 2}, {3, 4}}）
+        @param base 行番号・列番号の始まり。ふつうは 1。問題文が「0 から始まる」と決めている配列だけ 0 にする
         """
         self._rows: list[list[Any]] = [list(r) for r in rows]
+        self.base = base
         widths = {len(r) for r in self._rows}
         if len(widths) > 1:
             raise ValueError("二次元配列の各行の要素数がそろっていません")
 
     @classmethod
-    def of_size(cls, rows: int, cols: int, fill: Any = None) -> "Array2D":
-        """行数と列数を決めて作る。中身は fill（省略すると None ＝ 未定義）"""
+    def of_size(cls, rows: int, cols: int, fill: Any = None, base: int = 1) -> "Array2D":
+        """行数と列数を決めて作る。中身は fill（省略すると None ＝ 未定義）。base は番号の始まり（ふつうは 1）"""
         for n in (rows, cols):
             if isinstance(n, bool) or not isinstance(n, int) or n < 0:
                 raise ValueError(f"行数・列数は0以上の整数にしてください：{n!r}")
-        return cls([[fill] * cols for _ in range(rows)])
+        return cls([[fill] * cols for _ in range(rows)], base=base)
 
     @property
     def rows(self) -> int:
@@ -163,9 +189,9 @@ class Array2D:
     def _pos(self, key: Any) -> tuple[int, int]:
         if not (isinstance(key, tuple) and len(key) == 2):
             raise PseudoIndexError("二次元配列は table[行, 列] の形で使います")
-        i = _check_index(key[0], self.rows, "二次元配列の行")
-        j = _check_index(key[1], self.cols, "二次元配列の列")
-        return i - 1, j - 1
+        i = _check_index(key[0], self.rows, "二次元配列の行", self.base)
+        j = _check_index(key[1], self.cols, "二次元配列の列", self.base)
+        return i, j
 
     def __getitem__(self, key: tuple[int, int]) -> Any:
         i, j = self._pos(key)
