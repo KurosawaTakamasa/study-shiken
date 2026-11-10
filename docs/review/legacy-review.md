@@ -17,7 +17,7 @@
 
 ## legacy-alg-01（10問）
 
-- [ ] 確認して `npm run content:review -- legacy-alg-01` を実行した
+- [x] 確認して `npm run content:review -- legacy-alg-01` を実行した
 
 | 区分 | 問題ID | テーマ | 難易度 | 直したこと |
 | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@
 
 ## legacy-alg-02（10問）
 
-- [ ] 確認して `npm run content:review -- legacy-alg-02` を実行した
+- [x] 確認して `npm run content:review -- legacy-alg-02` を実行した
 
 | 区分 | 問題ID | テーマ | 難易度 | 直したこと |
 | --- | --- | --- | --- | --- |
@@ -38,7 +38,7 @@
 
 ## legacy-alg-03（10問）
 
-- [ ] 確認して `npm run content:review -- legacy-alg-03` を実行した
+- [x] 確認して `npm run content:review -- legacy-alg-03` を実行した
 
 | 区分 | 問題ID | テーマ | 難易度 | 直したこと |
 | --- | --- | --- | --- | --- |
@@ -49,7 +49,7 @@
 
 ## legacy-alg-04（10問）
 
-- [ ] 確認して `npm run content:review -- legacy-alg-04` を実行した
+- [x] 確認して `npm run content:review -- legacy-alg-04` を実行した
 
 | 区分 | 問題ID | テーマ | 難易度 | 直したこと |
 | --- | --- | --- | --- | --- |
@@ -59,7 +59,7 @@
 
 ## legacy-alg-05（10問）
 
-- [ ] 確認して `npm run content:review -- legacy-alg-05` を実行した
+- [x] 確認して `npm run content:review -- legacy-alg-05` を実行した
 
 | 区分 | 問題ID | テーマ | 難易度 | 直したこと |
 | --- | --- | --- | --- | --- |
@@ -72,7 +72,7 @@
 
 ## legacy-alg-06（10問）
 
-- [ ] 確認して `npm run content:review -- legacy-alg-06` を実行した
+- [x] 確認して `npm run content:review -- legacy-alg-06` を実行した
 
 | 区分 | 問題ID | テーマ | 難易度 | 直したこと |
 | --- | --- | --- | --- | --- |
@@ -84,7 +84,7 @@
 
 ## legacy-alg-07（10問）
 
-- [ ] 確認して `npm run content:review -- legacy-alg-07` を実行した
+- [x] 確認して `npm run content:review -- legacy-alg-07` を実行した
 
 | 区分 | 問題ID | テーマ | 難易度 | 直したこと |
 | --- | --- | --- | --- | --- |
@@ -94,7 +94,7 @@
 
 ## legacy-alg-08（10問）
 
-- [ ] 確認して `npm run content:review -- legacy-alg-08` を実行した
+- [x] 確認して `npm run content:review -- legacy-alg-08` を実行した
 
 | 区分 | 問題ID | テーマ | 難易度 | 直したこと |
 | --- | --- | --- | --- | --- |
@@ -105,7 +105,7 @@
 
 ## legacy-alg-09（10問）
 
-- [ ] 確認して `npm run content:review -- legacy-alg-09` を実行した
+- [x] 確認して `npm run content:review -- legacy-alg-09` を実行した
 
 | 区分 | 問題ID | テーマ | 難易度 | 直したこと |
 | --- | --- | --- | --- | --- |
@@ -116,7 +116,7 @@
 
 ## legacy-alg-10（10問）
 
-- [ ] 確認して `npm run content:review -- legacy-alg-10` を実行した
+- [x] 確認して `npm run content:review -- legacy-alg-10` を実行した
 
 | 区分 | 問題ID | テーマ | 難易度 | 直したこと |
 | --- | --- | --- | --- | --- |
@@ -126,7 +126,7 @@
 
 ## legacy-alg-11（8問）
 
-- [ ] 確認して `npm run content:review -- legacy-alg-11` を実行した
+- [x] 確認して `npm run content:review -- legacy-alg-11` を実行した
 
 | 区分 | 問題ID | テーマ | 難易度 | 直したこと |
 | --- | --- | --- | --- | --- |
@@ -138,7 +138,7 @@
 
 ## legacy-sec-01（9問）
 
-- [ ] 確認して `npm run content:review -- legacy-sec-01` を実行した
+- [x] 確認して `npm run content:review -- legacy-sec-01` を実行した
 
 | 区分 | 問題ID | テーマ | 難易度 | 直したこと |
 | --- | --- | --- | --- | --- |
@@ -152,7 +152,7 @@
 
 ## legacy-sec-02（9問）
 
-- [ ] 確認して `npm run content:review -- legacy-sec-02` を実行した
+- [x] 確認して `npm run content:review -- legacy-sec-02` を実行した
 
 | 区分 | 問題ID | テーマ | 難易度 | 直したこと |
 | --- | --- | --- | --- | --- |
@@ -165,7 +165,7 @@
 
 ## legacy-sec-03（9問）
 
-- [ ] 確認して `npm run content:review -- legacy-sec-03` を実行した
+- [x] 確認して `npm run content:review -- legacy-sec-03` を実行した
 
 | 区分 | 問題ID | テーマ | 難易度 | 直したこと |
 | --- | --- | --- | --- | --- |

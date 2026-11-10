@@ -16,7 +16,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] M5 本番画面の仕上げ … 2026-11-10 完了（開発者が画面を確認して OK）
 - [ ] M6 法務・退会・バックアップ … 2026-11-10 実装済み・sandbox で結合テストと E2E が通過。dev ブランチへのデプロイ待ち
 - [ ] M7 ドメイン・メール・予算 … 2026-11-10 メールの部分を前倒しで完了：SES の独自ドメイン（DKIM・MAIL FROM `mail.study-shiken.com`・DMARC p=none）、送信元 `noreply@study-shiken.com`（NOTICE_FROM_EMAIL を sandbox と shared に開発者が設定）、SES の本番利用は承認済み、`support@` の受信は ImprovMX で Gmail へ転送。テスト送信を検証済みの Gmail に1通（開発者が SPF・DKIM・DMARC の結果を確認）。残り：Amplify Hosting の独自ドメイン・Cognito/Stripe の URL 更新・basePath・Cognito のメールを SES に切り替え・予算
-- [ ] M8 問題プールを200問にする … 2026-11-10 既存135問を Python で再検証（下のメモ）
+- [ ] M8 問題プールを200問にする … 2026-11-10 既存135問を Python で再検証し、開発者のレビューを経て全問 reviewed（下のメモ）。残り：新しい65問・subCategory の分類・セットの作り直し
 - [ ] 公開前チェック
 
 ## 公開後
@@ -168,4 +168,4 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - これで既存135問は、すべて Python の実行で正解と一致し、あいまいな点の指摘も残っていない（status は全問 verified。reviewed にするのは開発者のレビューの後）。
   - 開発者のレビュー：legacy-* の14バッチを単位にする（開発者の了承 2026-11-10）。`scripts/lib/batch.ts` がバッチ名 `legacy-(alg|sec)-NN` と説明の `note` を受け付けるようにし、legacy-* のバッチファイルを `questionIds` にそろえた。チェック表 `docs/review/legacy-review.md`：問題文・解説を実際に変えた23問は全問、ほかは1バッチ2〜3問の抜き取り（合計65問）。見終わったバッチから `npm run content:review -- legacy-alg-01` のように実行する。
   - 作業中に、確かめるつもりで `content:review -- legacy-alg-01 --help` を実行し、知らないオプションが無視されて本当に reviewed になってしまった（すぐ verified に戻した。コミット・投入の前）。そこで `--dry-run`（変わる問題を表示するだけ）を足し、知らないオプションが付いていたら何も書き換えずに止めるようにした（`parseReviewArgs`。単体テストあり）。
-
+  - 開発者のレビューが終了（2026-11-10）。14バッチを `content:review` で reviewed にし、135問すべてが reviewed（本番に投入できる状態）。sandbox と dev に投入し直した。
