@@ -4,6 +4,7 @@
 */
 import { describe, expect, it } from "vitest";
 
+import { CONTACT_EMAIL, SITE_NAME } from "./brand";
 import { addDays, jstDate } from "./date";
 import { noticeMail, pickNoticeTargets } from "./pass-notice";
 
@@ -75,5 +76,16 @@ describe("noticeMail（メールの文面）", () => {
 
   it("期限切れのお知らせ", () => {
     expect(noticeMail("expired", "2026-11-08T10:00:00.000Z", "https://example.com/pricing").subject).toContain("終わりました");
+  });
+});
+
+describe("noticeMail（送信元が noreply のための書き添え。M7）", () => {
+  it("件名にサイト名、本文に「返信できない」ことと問い合わせ先が入る", () => {
+    for (const kind of ["soon", "expired"] as const) {
+      const m = noticeMail(kind, "2026-11-15T15:30:00.000Z", "https://example.com/pricing");
+      expect(m.subject).toContain(`【${SITE_NAME}】`);
+      expect(m.body).toContain("このメールには返信できません");
+      expect(m.body).toContain(CONTACT_EMAIL);
+    }
   });
 });

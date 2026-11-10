@@ -24,6 +24,21 @@
 - 開発者の手作業：SES の本番利用申請（サンドボックス解除）。解除されるまでは、検証済みのアドレスにしか送れない。
 - Cognito の確認コードのメールは、最初は Cognito 標準の送信機能でよい（1日の上限に注意）。利用者が増えたら SES に切り替える。
 
+### 3-1. 設定した内容（2026-11-10。開発者の確認のうえで実施）
+
+| 項目 | 値 |
+| --- | --- |
+| SES のリージョン | ap-northeast-1（東京） |
+| 送信元 | `noreply@study-shiken.com`（返信を受けないアドレス。本文に問い合わせ先を書く。`shared/pass-notice.ts`） |
+| 問い合わせ先 | `support@study-shiken.com`（受信は無料の転送サービス〈ImprovMX〉で開発者の Gmail へ転送） |
+| DKIM | Easy DKIM（RSA 2048）。Route 53 に CNAME 3つ（`<token>._domainkey.study-shiken.com` → `<token>.dkim.amazonses.com`） |
+| MAIL FROM | `mail.study-shiken.com`（ほかの試験のアプリでも共通に使えるよう、`fe-kamoku-b` から変更）。MX `10 feedback-smtp.ap-northeast-1.amazonses.com`、TXT `v=spf1 include:amazonses.com ~all` |
+| DMARC | `_dmarc.study-shiken.com` TXT `v=DMARC1; p=none;`（まずは様子を見る設定。届き方が安定したら quarantine へ強める） |
+| 受信（転送） | ルートドメインの MX を転送サービスに向ける（`mx1.improvmx.com` 10、`mx2.improvmx.com` 20）。SPF はルートに `v=spf1 include:spf.improvmx.com ~all` |
+
+- 送信元のアドレスは secret の `NOTICE_FROM_EMAIL`（環境ごと。sandbox は `npx ampx sandbox secret set`、dev・main は Amplify コンソール）。開発者が設定する。
+- SES のサンドボックスの解除（本番利用の申請）は開発者が行う。解除までは、SES で検証済みのアドレスにしか届かない。
+
 ## 4. バックアップ
 
 - すべての DynamoDB テーブルでポイントインタイムリカバリ（PITR）を有効にする（`amplify/backend.ts` で CDK の設定を上書き）。

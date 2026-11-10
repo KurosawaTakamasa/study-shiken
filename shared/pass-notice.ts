@@ -12,6 +12,7 @@
   ファイルや DB、メールの送信には触れない純粋な関数なので、pass-notice.test.ts で単体テストしています。
 */
 
+import { APP_NAME, CONTACT_EMAIL, FULL_NAME, SITE_NAME } from "./brand";
 import { addDays, jstDate } from "./date";
 import { isPremium, type EntitlementLike } from "./entitlement";
 
@@ -68,14 +69,18 @@ export function noticeMail(kind: NoticeKind, passExpiresAt: string, pricingUrl: 
     pricingUrl,
     "",
     "このメールは、3か月パックをご購入いただいた方にお送りしています。",
-    "しけんスタディ｜科目B模試",
+    // 送信元は返信を受け付けないアドレス（noreply@）なので、問い合わせ先を書いておく
+    "このメールには返信できません。お問い合わせは、次のアドレスまでお願いいたします。",
+    CONTACT_EMAIL,
+    "",
+    FULL_NAME,
   ];
 
   if (kind === "soon") {
     return {
-      subject: "【科目B模試】3か月パックの期限まで、あと7日です",
+      subject: `【${SITE_NAME}】3か月パックの期限まで、あと7日です`,
       body: [
-        "いつも科目B模試をご利用いただき、ありがとうございます。",
+        `いつも${APP_NAME}をご利用いただき、ありがとうございます。`,
         "",
         `3か月パックのご利用期限は ${dateLabel} です。`,
         "期限のあとも続けて使いたいときは、3か月パックの追加購入（今の期限から90日延びます）か、月額プランへのお申し込みができます。",
@@ -85,9 +90,9 @@ export function noticeMail(kind: NoticeKind, passExpiresAt: string, pricingUrl: 
     };
   }
   return {
-    subject: "【科目B模試】3か月パックの期限が終わりました",
+    subject: `【${SITE_NAME}】3か月パックの期限が終わりました`,
     body: [
-      "いつも科目B模試をご利用いただき、ありがとうございます。",
+      `いつも${APP_NAME}をご利用いただき、ありがとうございます。`,
       "",
       `3か月パックのご利用期限（${dateLabel}）が終わり、無料プランに戻りました。`,
       "これまでの記録は残っています。続けて使いたいときは、もう一度お申し込みいただけます。",
