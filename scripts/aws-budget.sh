@@ -297,7 +297,7 @@ if DESCRIBE_OUTPUT=$(aws budgets describe-budget \
   --region "$AWS_BUDGETS_REGION" \
   --account-id "$ACCOUNT_ID" \
   --budget-name "$BUDGET_NAME" 2>&1); then
-  echo "予算「$BUDGET_NAME」はすでにあります。何も変えずに終わります。"
+  echo "予算「${BUDGET_NAME}」はすでにあります。何も変えずに終わります。"
   echo "（中身を変えたいときは、AWS のコンソールの「予算」で直してください。）"
   exit 0
 fi
@@ -317,7 +317,7 @@ fi
 # 別々に作ると、途中で失敗したときに「予算はあるのに通知がない」状態が残り、
 # 次に実行しても「すでにある」と判断されて通知が作られないままになるためです。
 
-echo "予算「$BUDGET_NAME」を作ります（月 $BUDGET_AMOUNT USD）。"
+echo "予算「${BUDGET_NAME}」を作ります（月 $BUDGET_AMOUNT USD）。"
 
 aws budgets create-budget \
   --region "$AWS_BUDGETS_REGION" \
