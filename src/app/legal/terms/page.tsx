@@ -11,6 +11,7 @@
 import Link from "next/link";
 
 import { PLAN_PRICES } from "../../../../shared/billing";
+import { formatYen } from "../../../../shared/money";
 import { LegalPage, LegalSection, NumberedList } from "@/components/legal/LegalPage";
 import { FULL_NAME, LEGAL_ESTABLISHED, OPERATOR_NAME } from "@/lib/brand";
 
@@ -50,7 +51,7 @@ export default function TermsPage() {
       <LegalSection title="第3条（料金と支払い）">
         <NumberedList
           items={[
-            `本サービスの一部の機能は、有料プラン（月額プラン ${PLAN_PRICES.monthly.toLocaleString("ja-JP")}円〈税込〉／月、3か月パック ${PLAN_PRICES.pass.toLocaleString("ja-JP")}円〈税込〉／90日間）に登録した利用者だけが利用できます。`,
+            `本サービスの一部の機能は、有料プラン（月額プラン ${formatYen(PLAN_PRICES.monthly)}〈税込〉／月、3か月パック ${formatYen(PLAN_PRICES.pass)}〈税込〉／90日間）に登録した利用者だけが利用できます。`,
             "料金の支払いは、クレジットカードにより、運営者が利用する決済サービス（Stripe）を通じて行います。",
             "月額プランは、利用者が解約するまで、毎月の更新日に自動で更新され、料金が請求されます。",
             "3か月パックは、購入の時から90日間利用できます。自動では更新されません。",

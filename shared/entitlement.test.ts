@@ -4,7 +4,7 @@
 */
 import { describe, expect, it } from "vitest";
 
-import { canAccessSet, extendPass, isPremium } from "./entitlement";
+import { canAccessSet, extendPass, isPremium, planStatus } from "./entitlement";
 
 const NOW = new Date("2026-11-08T12:00:00.000Z");
 const BEFORE = "2026-11-08T11:59:59.000Z"; // 今より1秒前
@@ -54,6 +54,51 @@ describe("isPremium（有料会員かどうか）", () => {
   it("日時として読めない値は、有料扱いにしない", () => {
     expect(isPremium({ subscriptionStatus: "active", currentPeriodEnd: "あした" }, NOW)).toBe(false);
     expect(isPremium({ passExpiresAt: "" }, NOW)).toBe(false);
+  });
+});
+
+describe("planStatus（月額プランと3か月パック、それぞれの状態）", () => {
+  const NONE = { subscriptionActive: false, subscriptionEnd: null, passActive: false, passExpiresAt: null };
+
+  it("Entitlement がなければ、どちらも有効ではない", () => {
+    expect(planStatus(null, NOW)).toEqual(NONE);
+    expect(planStatus(undefined, NOW)).toEqual(NONE);
+    expect(planStatus({}, NOW)).toEqual(NONE);
+  });
+
+  it("月額プランだけが有効なら、月額の期限だけが入る", () => {
+    expect(planStatus({ subscriptionStatus: "active", currentPeriodEnd: AFTER }, NOW)).toEqual({
+      ...NONE,
+      subscriptionActive: true,
+      subscriptionEnd: AFTER,
+    });
+  });
+
+  it("3か月パックだけが有効なら、パックの期限だけが入る", () => {
+    expect(planStatus({ passExpiresAt: AFTER }, NOW)).toEqual({ ...NONE, passActive: true, passExpiresAt: AFTER });
+  });
+
+  it("両方が有効なら、両方の期限が入る（3か月パックがあっても、月額の判定は別に行う）", () => {
+    const later = "2027-01-01T00:00:00.000Z";
+    expect(planStatus({ subscriptionStatus: "active", currentPeriodEnd: AFTER, passExpiresAt: later }, NOW)).toEqual({
+      subscriptionActive: true,
+      subscriptionEnd: AFTER,
+      passActive: true,
+      passExpiresAt: later,
+    });
+  });
+
+  it("期限ちょうど・過ぎたあと・past_due は有効ではなく、期限も null（isPremium と同じ境目）", () => {
+    expect(planStatus({ subscriptionStatus: "active", currentPeriodEnd: EXACT, passExpiresAt: BEFORE }, NOW)).toEqual(
+      NONE,
+    );
+    expect(planStatus({ subscriptionStatus: "past_due", currentPeriodEnd: AFTER }, NOW)).toEqual(NONE);
+  });
+
+  it("月額が切れていても、3か月パックが有効なら、パックだけが有効", () => {
+    expect(
+      planStatus({ subscriptionStatus: "canceled", currentPeriodEnd: AFTER, passExpiresAt: AFTER }, NOW),
+    ).toEqual({ ...NONE, passActive: true, passExpiresAt: AFTER });
   });
 });
 

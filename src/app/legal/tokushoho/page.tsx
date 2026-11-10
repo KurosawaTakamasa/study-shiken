@@ -13,13 +13,11 @@
 */
 
 import { PLAN_PRICES } from "../../../../shared/billing";
+import { formatYen } from "../../../../shared/money";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { CONTACT_EMAIL, LEGAL_ESTABLISHED, OPERATOR_NAME } from "@/lib/brand";
 
 export const metadata = { title: "特定商取引法に基づく表記" };
-
-/** 金額を「1,200円」の形にする */
-const yen = (n: number) => `${n.toLocaleString("ja-JP")}円`;
 
 /** 表の行（項目名と内容） */
 const ROWS: { label: string; value: React.ReactNode }[] = [
@@ -38,9 +36,9 @@ const ROWS: { label: string; value: React.ReactNode }[] = [
     label: "販売価格",
     value: (
       <>
-        月額プラン：{yen(PLAN_PRICES.monthly)}（税込）／月
+        月額プラン：{formatYen(PLAN_PRICES.monthly)}（税込）／月
         <br />
-        3か月パック：{yen(PLAN_PRICES.pass)}（税込）／90日間
+        3か月パック：{formatYen(PLAN_PRICES.pass)}（税込）／90日間
       </>
     ),
   },

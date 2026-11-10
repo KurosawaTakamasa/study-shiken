@@ -78,22 +78,23 @@ type QuestionKey = {
 | `Question` | QuestionBody の全項目（blocks は JSON） | クライアントから直接は不可。Lambda 経由 | 投入スクリプトのみ |
 | `QuestionKey` | QuestionKey の全項目 | クライアントから不可。採点系 Lambda のみ | 投入スクリプトのみ |
 | `ExamSet` | `id`, `mode`（`mock` / `practice`）, `number`, `title`, `minutes`（標準の試験時間。練習は制限なしなので空）, `questionIds[]`, `isFree` | ゲスト・全ユーザー（一覧表示用。問題IDが見えても、本文・正解は権利のある人にしか返らないので問題ない） | 投入スクリプトのみ |
-| `ExamSession` | `id`, `userId`, `setId`, `mode`, `startedAt`, `minutes`（選んだ試験時間。制限なしは `null`）, `deadline`（「制限なし」のときは `null`）, `answers`（JSON）, `flags`（JSON）, `current`（開いている問題の番号。再開用）, `status`（`in_progress` / `submitted`） | 本人 | **Lambda のみ**（`startSession` / `saveSession` / `submitAttempt`）。本人が `deadline` や `setId` を書き換えられないようにするため |
-| `Attempt` | `id`, `userId`, `setId`, `mode`, `correctCount`, `total`, `score`, `durationSec`, `byCategory`（JSON）, `late`（締め切りを過ぎて届き、保存済みの解答で採点したか）, `submittedAt` | 本人 | Lambda のみ。GSI：`userId`＋`submittedAt`（M9。本人の受験を新しい順に読む） |
+| `ExamSession` | `id`, `userId`, `setId`, `mode`, `startedAt`, `minutes`（選んだ試験時間。制限なしは `null`）, `deadline`（「制限なし」のときは `null`）, `answers`（JSON）, `flags`（JSON）, `current`（開いている問題の番号。再開用）, `status`（`in_progress` / `submitted`） | 本人 | **Lambda のみ**（`startSession` / `saveSession` / `submitAttempt`）。本人が `deadline` や `setId` を書き換えられないようにするため。GSI：`userId`（M6。退会で本人の分を探して消す。`examSessionsByUserId`） |
+| `Attempt` | `id`, `userId`, `setId`, `mode`, `correctCount`, `total`, `score`, `durationSec`, `byCategory`（JSON）, `late`（締め切りを過ぎて届き、保存済みの解答で採点したか）, `submittedAt` | 本人 | Lambda のみ。GSI：`userId`＋`submittedAt`（M9。本人の受験を新しい順に読む。M6 の退会でも使う） |
 | `AnswerHistory` | `userId`, `questionId`, `attemptId`, `mode`, `chosen`, `correct`, `timeSec`, `answeredAt`, `overcome` | 本人 | Lambda のみ。GSI：`attemptId`、`userId`＋`answeredAt` |
 | `Entitlement` | `id`＝`sub`, `userId`, `stripeCustomerId`, `subscriptionId`, `subscriptionStatus`, `currentPeriodEnd`, `cancelAtPeriodEnd`, `passExpiresAt` | 本人 | Lambda のみ（`createCheckoutSession`、`stripeWebhook`、`deleteAccount`）。GSI：`stripeCustomerId`（Webhook で利用者を探すため） |
 | `UserSettings` | `id`＝`sub`, `userId`, `examDate`, `fontScale` | 本人 | **Lambda のみ**（`updateMySettings`）。M9 で変更：本人が直接書ける認可ルールにすると、ほかの人の sub を `id` にした設定を先に作られ、その人が設定を作れなくなるおそれがあるため |
 | `UserStats` | `id`＝`sub`, `userId`, `currentStreak`, `longestStreak`, `lastStudyDate` | 本人 | Lambda のみ |
-| `Report` | `id`, `userId`, `questionId`, `category`（`wrong-answer` / `unclear` / `typo` / `other`）, `comment`, `status`（`open` / `in_progress` / `done`）, `createdAt` | 本人、`admin` グループ | 作成は Lambda `createReport`。`status` の変更は `admin` のみ |
-| `Rating` | `id`＝`${sub}#${questionId}`, `userId`, `questionId`, `score`（1〜5） | 本人、`admin` | Lambda `rateQuestion`（上書き） |
+| `Report` | `id`, `userId`, `questionId`, `category`（`wrong-answer` / `unclear` / `typo` / `other`）, `comment`, `status`（`open` / `in_progress` / `done`）, `createdAt` | 本人、`admin` グループ | 作成は Lambda `createReport`。`status` の変更は `admin` のみ。退会（`deleteAccount`）では消さずに `userId` を `"deleted"` に置き換える（05-operations.md 5章）。GSI：`userId`（M6。`reportsByUserId`） |
+| `Rating` | `id`＝`${sub}#${questionId}`, `userId`, `questionId`, `score`（1〜5） | 本人、`admin` | Lambda `rateQuestion`（上書き）。GSI：`userId`（M6。退会で本人の分を探して消す。`ratingsByUserId`） |
 | `ShareCard` | `id`（推測できないランダム値）, `mode`, `score`, `correctCount`, `total`, `streak`, `daysToExam`, `createdAt`, `ttl` | ゲスト含む全員。**`get` のみ**（`list` は許可しない） | Lambda `createShareCard` のみ |
 | `ProcessedStripeEvent` | `eventId`, `processedAt`, `ttl` | なし | Webhook Lambda のみ |
-| `PassPurchase` | `id`＝Checkout Session の ID, `userId`, `stripeCustomerId`, `paidAt`, `expiresBefore`, `expiresAfter` | なし | Webhook Lambda のみ（条件つき書き込み。3か月パックの二重延長を防ぐ。04-billing.md 4-2-1） |
+| `PassPurchase` | `id`＝Checkout Session の ID, `userId`, `stripeCustomerId`, `paidAt`, `expiresBefore`, `expiresAfter` | なし | Webhook Lambda のみ（条件つき書き込み。3か月パックの二重延長を防ぐ。04-billing.md 4-2-1）。退会（`deleteAccount`）で本人の分を削除（購入の記録は Stripe 側に残る）。GSI：`userId`（M6。`passPurchasesByUserId`。`queryField(null)` で画面向けの検索 API は作らず、Lambda だけが使う） |
 | `SnsPostLog` | `id`＝`${platform}#${questionId}`, `platform`（`x` / `instagram`）, `questionId`, `postedAt`, `postId`, `type`（`question` / `answer`） | なし | SNS 投稿 Lambda `snsDailyPost` のみ（M1.5） |
 
 - `ShareCard` には `userId` を保存しない（公開されるため）。
 - 期限つきのデータ（`ShareCard` 90日、`ProcessedStripeEvent` 30日）は DynamoDB の TTL で自動削除する。
-- すべてのテーブルでポイントインタイムリカバリ（PITR）を有効にする（M6）。
+- ポイントインタイムリカバリ（PITR）は、**本番（main ブランチ）のすべてのテーブルだけ**で有効にする（M6。`amplify/backend.ts`。sandbox・dev では付けない。理由は 05-operations.md 4章）。
+- 退会（`deleteAccount`）は、本人のデータのモデル（`ExamSession`・`Attempt`・`AnswerHistory`・`Entitlement`・`UserSettings`・`UserStats`・`Rating`・`PassPurchase`）を削除し、`Report` だけは `userId` を置き換えて残す。何件もありうるモデルは `userId` の GSI で探す（`grantReadWriteData` では GSI への Query が付かないので、各索引への `dynamodb:Query` を `backend.ts` で個別に許可。2026-11-10 開発者の了承）。
 
 ### 2-3. 「Lambda のみ」「投入スクリプトのみ」の実現方法
 
@@ -126,7 +127,7 @@ type QuestionKey = {
 | `createPortalSession()` | mutation | ログインユーザー | 04-billing.md |
 | `createReport(input)` / `rateQuestion(input)` | mutation | 有料会員 | 誤り報告・評価（回数制限あり） |
 | `createShareCard(source)` | mutation | ログインユーザー（`attemptId`）・ゲスト（署名つきトークン） | 数値は**サーバーが保存済みの Attempt か、トークンの中身から**取る（クライアントが送った数値は使わない）。1人1時間10件まで |
-| `deleteAccount()` | mutation | ログインユーザー | 退会（05-operations.md） |
+| `deleteAccount()` | mutation | ログインユーザー | M6 で追加。退会（05-operations.md 5章）。引数なし（消す相手はログイン情報の sub だけで決める。引数で userId を受け取ると他人を退会させる悪用ができるため）。Stripe の Customer に退会の印を付けて月額を即時解約 → 本人のデータを削除（`Report` は `userId` を `"deleted"` に置き換え）→ 最後に Cognito のユーザーを削除。冪等（途中で失敗しても、もう一度呼べば残りが進む）。戻り値は `{ deleted: true, stripe, deletedCounts, anonymizedReports }`（`shared/account-deletion.ts`） |
 
 テスト必須：無料会員が有料セットで `getSet` / `startSession` / `submitAttempt` を呼んでも本文・解説が返らない。他人の `sessionId` / `attemptId` を指定しても何も返らない。締め切りを過ぎて送られた解答が採点に使われない。
 

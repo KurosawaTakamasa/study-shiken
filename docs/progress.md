@@ -14,9 +14,9 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] M3 3つの出題モード … 2026-11-08
 - [x] M4 課金 … 2026-11-09
 - [x] M5 本番画面の仕上げ … 2026-11-10 完了（開発者が画面を確認して OK）
-- [ ] M6 法務・退会・バックアップ
+- [ ] M6 法務・退会・バックアップ … 2026-11-10 実装済み・sandbox で結合テストと E2E が通過。dev ブランチへのデプロイ待ち
 - [ ] M7 ドメイン・メール・予算 … 2026-11-10 メールの部分を前倒しで完了：SES の独自ドメイン（DKIM・MAIL FROM `mail.study-shiken.com`・DMARC p=none）、送信元 `noreply@study-shiken.com`（NOTICE_FROM_EMAIL を sandbox と shared に開発者が設定）、SES の本番利用は承認済み、`support@` の受信は ImprovMX で Gmail へ転送。テスト送信を検証済みの Gmail に1通（開発者が SPF・DKIM・DMARC の結果を確認）。残り：Amplify Hosting の独自ドメイン・Cognito/Stripe の URL 更新・basePath・Cognito のメールを SES に切り替え・予算
-- [ ] M8 問題プールを200問にする
+- [ ] M8 問題プールを200問にする … 2026-11-10 既存135問を Python で再検証（下のメモ）
 - [ ] 公開前チェック
 
 ## 公開後
@@ -141,3 +141,23 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - アプリ名を「基本情報技術者試験科目B模試」に変更（2026-11-10 開発者。`src/lib/brand.ts` の APP_NAME。スマホ幅ではロゴの文字を少し小さくした）。
   - 開発者の回答（2026-11-10）と反映：(1) 3つとも入れる → 白黒反転（CSS の invert ＋ hue-rotate で問題文と解答の欄を反転）、境目のドラッグ・← → キーで解答の欄の幅を変える（`src/components/exam/PaneResizer.tsx`）、もう一度押すと未解答に戻る（`shared/exam-session.ts` の toggleAnswer）。白黒反転と幅は localStorage に保存（`src/lib/exam-display.ts`）。(2) Stripe の支払いフォームの色をアプリの色（紺・赤・緑・文字の色）に合わせた。(3) 無料会員のマイページの「料金プランを見る」を secondary（控えめ）にした。テスト：単体 197本（+11）、E2E の解答画面 10本（+3）。
   - 見つけた問題データの課題（M8 で直す）：解答群がア〜エなのに optionCount が5の問題がある。問題文の表の先頭の見出しのセルが空（読み上げの課題。axe の minor）。
+- M6（2026-11-10。実装済み・デプロイと結合テスト待ち。完了のチェックはまとめ役が確認後に付ける）
+  - 退会：mutation `deleteAccount`（`amplify/functions/delete-account/`、`amplify/functions/_lib/user-data-db.ts`、`shared/account-deletion.ts`）。手順：Stripe の Customer に印（metadata `kamokub_deleted_at`）→ subscription を Stripe から取り直して即時解約 → `ExamSession`・`Attempt`・`AnswerHistory`・`Rating`・`PassPurchase` を userId 索引で削除 → `Report` は userId を `"deleted"` に置き換え（comment は残る）→ `UserSettings`・`UserStats`・`Entitlement` を削除 → 最後に Cognito の AdminDeleteUser。冪等（途中で失敗しても、呼び直せば残りが進む）。詳細は 05-operations.md 5章。
+  - 索引の追加：`ExamSession`・`Rating`・`Report`・`PassPurchase` に userId の GSI（`PassPurchase` は `queryField(null)` で画面向けの API を作らない）。
+  - Webhook：退会の印がある Customer の通知は、権利を書かずに 200（04-billing.md 4-2 の 3）。
+  - PITR：本番（main）のすべてのテーブルだけで有効（開発者の決定。sandbox・dev は投入スクリプトで戻せる、費用。05-operations.md 4章）。
+  - 権限（2026-11-10 開発者の了承）：deleteAccount に、本人のデータのテーブルの読み書き、userId 索引への Query、Cognito の AdminDeleteUser、Stripe の秘密の値。
+  - 画面：マイページの一番下に「退会の手続きへ」→ `/mypage/delete`（注意の表示、「上の内容を理解しました」のチェック →「退会する」。開発者の決定）→ `/account-deleted`。ブラウザの `kamokub:` で始まる保存データも消してログアウトする。
+  - 法務の表示：料金ページに「解約・返金について」の要約と、利用規約・特定商取引法の表記へのリンク（`src/components/legal/PurchaseTerms.tsx`）。新規登録に「利用規約とプライバシーポリシーに同意して登録」（`SignUpConsent.tsx`。表示だけで、チェックで必須にはしていない）。
+  - テスト：`shared/account-deletion.test.ts`、`shared/billing.test.ts` に退会の印の判定、`tests/integration/delete-account.test.ts`、`tests/e2e/account-delete.spec.ts`・`legal.spec.ts`、`a11y.spec.ts` に `/mypage/delete` を追加。
+  - sandbox へのデプロイ（2026-11-10）：最初は `shared/brand` の名前が見つからずに止まった。`amplify/` は `"type": "module"`（ESM）なのに `shared/` には指定がなく、Amplify に同梱の tsx（4.19.4）が `shared/*.ts` を CommonJS に変えていたため（`amplify/backend.ts` が読む `shared/account-deletion` も同じ）。`shared/package.json` に `"type": "module"` を置いて解決。
+  - テスト（sandbox）：単体 230本、結合（認可・課金・マイページ・退会）60本、E2E 60本がすべて通過。E2E の `legal.spec.ts` は、法務のリンクが新しいタブで開くことと、同意のチェックがないと「アカウントを作る」が押せないこと（Q8 の決定）に合わせて直した。
+  - 残り：dev ブランチへのデプロイ（push）と、公開された画面での確認。
+  - 開発者の決定（2026-11-10。要確認事項 Q7〜Q9）：退会後も Report の comment は本人と結びつかない形で残す（プライバシーポリシーに明記）、新規登録の同意はチェックボックスで必須、退会では Customer の続いている subscription を全部解約する。3つとも実装と仕様書に反映済み。
+- 既存135問の Python による再検証（2026-11-10。開発者の指示。50人で分担）
+  - 方法：解く役36人（1人3〜5問）が正解を見ずに問題文だけを読み、`tools/verify/pseudo.py` の `Array`・`Array2D`（要素番号は1から。範囲の外はエラー）で擬似言語を Python に書き直して、誤りの選択肢も含めて全部を実行した。別の確かめる役14人（1バッチ1人）が、書き直しの誤りと、誤りの選択肢がたまたま正解に見えないか（意地の悪い入力を足して）を確かめた。照合は `compare.py` だけが正解ファイルを読んで行った。
+  - 結果：**135問すべてで、実行の結果が正解と一致**（条件を満たす選択肢がちょうど1つで、正解と同じ）。不一致は0問。
+  - `compare.py` の合格は91問。要確認の44問は、答えは正解と一致しているが、問題文にあいまいな点の指摘があるもの（`content/verify/<バッチ名>/report.md`）。とくに、読み方によって答えが変わりうるという指摘：sec-0002、sec-0010、sec-0011、sec-0019、sec-0023。そのほか、問われていない注記（alg-0042 の α）、説明の不足（alg-0055）、0から数える配列（alg-0108。問題文に明記あり）など。
+  - 解答群の記号（ア〜エ）が本文のデータにないという指摘は、画面の部品が記号を付ける作りなので除いた（answers.json から除き、元の申告は workflow.json に残した）。
+  - status はまだ変えていない（reviewed にするかは、要確認の44問を開発者が見てから）。
+

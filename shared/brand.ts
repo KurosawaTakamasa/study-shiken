@@ -33,6 +33,13 @@ export const TAGLINE = "基本情報技術者試験 科目B を、本番の CBT 
  */
 export const CONTACT_EMAIL = "support@study-shiken.com";
 
+/**
+ * 利用者に送るメールの送信元（返信を受けないアドレス。SES で独自ドメインを検証済み。docs/spec/05-operations.md 3-1）。
+ * Cognito の確認コードのメール（amplify/auth/resource.ts）で使う。
+ * 3か月パックのお知らせは、環境ごとに secret（NOTICE_FROM_EMAIL）で受け取る。
+ */
+export const NOREPLY_EMAIL = "noreply@study-shiken.com";
+
 /** 法務ページ（特定商取引法の表記・利用規約・プライバシーポリシー）の制定日 */
 export const LEGAL_ESTABLISHED = "2026年11月10日";
 

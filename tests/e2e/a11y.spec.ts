@@ -46,6 +46,8 @@ const PUBLIC_PAGES: { path: string; ready: (page: Page) => Locator }[] = [
   { path: "/legal/terms", ready: (p) => p.getByRole("heading", { name: "利用規約", exact: true }) },
   { path: "/legal/privacy", ready: (p) => p.getByRole("heading", { name: "プライバシーポリシー", exact: true }) },
   { path: "/login", ready: (p) => p.getByRole("heading", { level: 1 }) },
+  // 退会したあとの画面（M6）。ログインしていなくても開ける
+  { path: "/account-deleted", ready: (p) => p.getByRole("heading", { level: 1, name: "退会しました" }) },
 ];
 
 let user: TestUser;
@@ -187,6 +189,22 @@ test.describe("axe：serious・critical の問題が0件", () => {
     await page.goto("/single");
     await expect(page.getByTestId("single-overview")).toBeVisible();
     await expectNoSeriousViolations(page, "/single（有料会員）");
+  });
+
+  test("/mypage/delete（退会の確認画面。ログインした有料会員）", async ({ page }) => {
+    test.setTimeout(150_000);
+    await login(page, "/mypage/delete");
+    await expect(page.getByRole("heading", { level: 1, name: "退会の手続き" })).toBeVisible();
+    /*
+      「退会する」ボタンは押さない（押すと、共有のテスト用の利用者 e2e-a11y が本当に消えてしまうため）。
+      チェックを入れる前（ボタンが押せない状態）と、入れたあと（押せる状態）の両方を調べる。
+      押せないボタンも、読み上げソフトには「押せない」と伝わる必要があるので、どちらの状態も確かめる。
+    */
+    await page.waitForLoadState("networkidle");
+    await expectNoSeriousViolations(page, "/mypage/delete（チェック前）");
+    await page.getByLabel("上の内容を理解しました").check();
+    await expect(page.getByRole("button", { name: "退会する", exact: true })).toBeEnabled();
+    await expectNoSeriousViolations(page, "/mypage/delete（チェック後）");
   });
 });
 

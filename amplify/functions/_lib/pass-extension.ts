@@ -15,6 +15,17 @@
     - 同じ項目に、同時に2つのトランザクションが書こうとすると、DynamoDB は条件を調べる前に
       「ぶつかった」（TransactionConflict）として、両方を取り消すことがある
       → これも、少し間をおいて読み直し、やり直す（やり直したときに 0 や 1 の条件で正しく判断される）
+
+  ■ Entitlement がないときは書かない（退会との行き違いを防ぐ。04-billing.md 4-2）
+    Webhook が「退会の印がない」と確かめたあと、ここで書くまでの間に、退会（deleteAccount）が
+    Entitlement と PassPurchase を消すことがあります。DynamoDB の Update は「項目がなければ作る」ので、
+    そのまま書くと、消したはずの Entitlement を作り直してしまいます
+    （Get が空 → 期限なし（before=null）→ 条件「期限がまだない」が通ってしまう）。
+    そこで、1 の条件に「Entitlement があること」（attribute_exists(id)）も加えます。
+    正しい購入では、Entitlement は必ず先にあります。支払いフォームを作る createCheckoutSession が、
+    フォームより先に Entitlement を作って Stripe の Customer を保存する（ensureCustomer）からです。
+    Entitlement がないと分かったら、やり直さずにすぐエラーにします（Webhook は 500 を返す）。
+    Stripe が送り直したときには Customer に退会の印が付いているので、Webhook がそこで見送ります。
 */
 
 import { GetCommand, TransactWriteCommand } from "@aws-sdk/lib-dynamodb";
@@ -25,6 +36,18 @@ import { ddb, tableName } from "./db";
 /** ほかの処理と重なったときに、やり直す回数 */
 const RETRIES = 5;
 
+/**
+ * Entitlement がないので延ばせなかったときのエラー。
+ * 退会の処理と行き違ったときに起こります（ファイル先頭の「Entitlement がないときは書かない」）。
+ * やり直しても Entitlement は戻ってこないので、やり直しの対象にしません。
+ */
+export class EntitlementMissingError extends Error {
+  constructor(sub: string) {
+    super(`利用者 ${sub} の Entitlement がないため、パックの期限を延ばしませんでした（退会の処理と行き違った可能性があります）`);
+    this.name = "EntitlementMissingError";
+  }
+}
+
 /** 延長の結果 */
 export type PassExtensionResult =
   | { kind: "extended"; before: string | null; after: string }
@@ -33,15 +56,18 @@ export type PassExtensionResult =
 
 /**
  * トランザクションが取り消された理由。
- *   { conditionFailedAt: 0 か 1 } … その書き込みの条件に合わなかった
+ *   { conditionFailedAt: 0 か 1, itemExists } … その書き込みの条件に合わなかった。
+ *       itemExists は「条件に合わなかったときの、その項目があったか」。
+ *       書き込みに ReturnValuesOnConditionCheckFailure: "ALL_OLD"（条件に合わなかったら、そのときの項目を
+ *       エラーに入れて返してもらう指定）を付けたときだけ、DynamoDB が項目を返すので分かる
  *   { conflict: true }             … ほかのトランザクションとぶつかった（やり直せばよい）
  *   null                           … それ以外のエラー
  */
-function cancelReason(e: unknown): { conditionFailedAt: number } | { conflict: true } | null {
+function cancelReason(e: unknown): { conditionFailedAt: number; itemExists: boolean } | { conflict: true } | null {
   if ((e as { name?: string }).name !== "TransactionCanceledException") return null;
-  const reasons = (e as { CancellationReasons?: { Code?: string }[] }).CancellationReasons ?? [];
+  const reasons = (e as { CancellationReasons?: { Code?: string; Item?: unknown }[] }).CancellationReasons ?? [];
   const i = reasons.findIndex((r) => r.Code === "ConditionalCheckFailed");
-  if (i >= 0) return { conditionFailedAt: i };
+  if (i >= 0) return { conditionFailedAt: i, itemExists: reasons[i].Item !== undefined };
   if (reasons.some((r) => r.Code === "TransactionConflict")) return { conflict: true };
   return null;
 }
@@ -64,6 +90,7 @@ function backoff(attempt: number): Promise<void> {
  * @param input.paidAt 支払い時刻（通知の created）
  * @returns 延長の結果
  * @throws 別の購入と重なってやり直しても書けなかったとき（Webhook は 500 を返し、Stripe の送り直しに任せる）
+ * @throws EntitlementMissingError Entitlement がないとき（退会と行き違った。やり直さずにすぐ投げる）
  */
 export async function extendPassOnce(input: {
   sub: string;
@@ -78,7 +105,9 @@ export async function extendPassOnce(input: {
     const res = await ddb.send(
       new GetCommand({ TableName: tableName("TABLE_ENTITLEMENT"), Key: { id: sub }, ConsistentRead: true }),
     );
-    const before = (res.Item?.passExpiresAt as string | undefined) ?? null;
+    // Entitlement がない＝退会で消された（正しい購入なら必ずある）。書くと作り直してしまうので、ここで止める
+    if (!res.Item) throw new EntitlementMissingError(sub);
+    const before = (res.Item.passExpiresAt as string | undefined) ?? null;
 
     const plan = planPassExtension(session, before, paidAt);
     if (!plan.ok) return { kind: "not-extended", reason: plan.reason };
@@ -112,8 +141,16 @@ export async function extendPassOnce(input: {
                 UpdateExpression:
                   "SET passExpiresAt = :after, stripeCustomerId = :c, userId = :sub, updatedAt = :now, " +
                   "createdAt = if_not_exists(createdAt, :now), #tn = if_not_exists(#tn, :tn)",
-                // 読んだときに期限がなかったなら「まだない」、あったなら「同じ値のまま」を条件にする
-                ConditionExpression: before === null ? "attribute_not_exists(passExpiresAt)" : "passExpiresAt = :before",
+                /*
+                  条件は2つ。両方を満たすときだけ書く。
+                    - attribute_exists(id) … Entitlement がまだある（読んだあとに退会で消されていない）
+                    - 読んだときに期限がなかったなら「まだない」、あったなら「同じ値のまま」
+                */
+                ConditionExpression:
+                  "attribute_exists(id) AND " +
+                  (before === null ? "attribute_not_exists(passExpiresAt)" : "passExpiresAt = :before"),
+                // 条件に合わなかったときに、そのときの項目を返してもらう（「ない」のか「期限が変わった」のかを見分けるため）
+                ReturnValuesOnConditionCheckFailure: "ALL_OLD",
                 ExpressionAttributeNames: { "#tn": "__typename" },
                 ExpressionAttributeValues: {
                   ":after": plan.newExpiresAt,
@@ -132,6 +169,10 @@ export async function extendPassOnce(input: {
     } catch (e) {
       const reason = cancelReason(e);
       if (reason && "conditionFailedAt" in reason && reason.conditionFailedAt === 0) return { kind: "already-processed" };
+      // Entitlement の条件に合わず、項目もなかった＝読んだあとに退会で消された。やり直さずにすぐ投げる
+      if (reason && "conditionFailedAt" in reason && reason.conditionFailedAt === 1 && !reason.itemExists) {
+        throw new EntitlementMissingError(sub);
+      }
       const retryable =
         reason !== null && ("conflict" in reason || reason.conditionFailedAt === 1); // ぶつかった・別の購入で期限が変わった
       if (retryable && attempt < RETRIES) {

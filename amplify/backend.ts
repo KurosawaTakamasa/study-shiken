@@ -21,10 +21,12 @@ import type { ITable } from "aws-cdk-lib/aws-dynamodb";
 import { PolicyStatement } from "aws-cdk-lib/aws-iam";
 import { FunctionUrlAuthType } from "aws-cdk-lib/aws-lambda";
 
+import { USER_ID_INDEX, type UserIdIndexModel } from "../shared/account-deletion";
 import { auth } from "./auth/resource";
 import { data } from "./data/resource";
 import { createCheckoutSession } from "./functions/create-checkout-session/resource";
 import { createPortalSession } from "./functions/create-portal-session/resource";
+import { deleteAccount } from "./functions/delete-account/resource";
 import { getMyStats } from "./functions/get-my-stats/resource";
 import { getQuestions } from "./functions/get-questions/resource";
 import { getRetryQuestions } from "./functions/get-retry-questions/resource";
@@ -57,6 +59,7 @@ const backend = defineBackend({
   getReview,
   getMyStats,
   updateMySettings,
+  deleteAccount,
 });
 
 /** データモデルのテーブル（モデルの名前 → テーブル） */
@@ -74,6 +77,9 @@ const TABLE_ENV = {
   TABLE_PASS_PURCHASE: "PassPurchase",
   TABLE_PROCESSED_STRIPE_EVENT: "ProcessedStripeEvent",
   TABLE_USER_SETTINGS: "UserSettings",
+  TABLE_USER_STATS: "UserStats",
+  TABLE_REPORT: "Report",
+  TABLE_RATING: "Rating",
 } as const;
 type TableEnv = keyof typeof TABLE_ENV;
 
@@ -123,6 +129,28 @@ const ACCESS: [typeof backend.getSet, Access][] = [
     { read: ["TABLE_ATTEMPT", "TABLE_ANSWER_HISTORY", "TABLE_EXAM_SET", "TABLE_QUESTION", "TABLE_ENTITLEMENT"], write: [] },
   ],
   [backend.updateMySettings, { read: [], write: ["TABLE_USER_SETTINGS"] }],
+  /*
+    退会（M6）。本人のデータを消すので、利用者のデータのテーブルすべてに読み書き（消す・書き換える）の権限が要る。
+    問題・正解・セットのテーブル（Question・QuestionKey・ExamSet）は読めない（退会には不要なため）。
+    2026-11-10 開発者の了承済み（下の索引への Query・Cognito の AdminDeleteUser も同じ）
+  */
+  [
+    backend.deleteAccount,
+    {
+      read: [],
+      write: [
+        "TABLE_EXAM_SESSION",
+        "TABLE_ATTEMPT",
+        "TABLE_ANSWER_HISTORY",
+        "TABLE_ENTITLEMENT",
+        "TABLE_USER_SETTINGS",
+        "TABLE_USER_STATS",
+        "TABLE_REPORT",
+        "TABLE_RATING",
+        "TABLE_PASS_PURCHASE",
+      ],
+    },
+  ],
 ];
 
 for (const [fn, access] of ACCESS) {
@@ -235,6 +263,43 @@ for (const [fn, access] of ACCESS) {
 }
 
 /*
+  ■ 退会（M6）に必要な、索引への検索と Cognito の権限（2026-11-10 開発者の了承済み。これ以上の権限は付けない）
+    deleteAccount は、本人のデータを「userId の索引（GSI）」で探して消します。
+    grantReadWriteData では索引への Query が付かない（上の AnswerHistory の説明と同じ理由）ので、
+    各テーブルの userId の索引への Query だけを許可します。
+    索引の名前は、Lambda が検索に使うのと同じ一覧（shared/account-deletion.ts の USER_ID_INDEX）から作ります。
+    名前を2か所に手で書くと、片方だけ直したときに「権限のない索引を検索して失敗する」おそれがあるためです。
+    AnswerHistory の userId の索引は、上のくり返しで ACCESS から自動で付くので、ここでは除きます。
+    Cognito は、ユーザーを1人消す操作（AdminDeleteUser）だけを許可します。
+*/
+const DELETE_ACCOUNT_INDEX_ARNS = (Object.keys(USER_ID_INDEX) as UserIdIndexModel[])
+  .filter((model) => model !== "AnswerHistory")
+  .map((model) => `${tables[model].tableArn}/index/${USER_ID_INDEX[model]}`);
+backend.deleteAccount.resources.lambda.addToRolePolicy(
+  new PolicyStatement({ actions: ["dynamodb:Query"], resources: DELETE_ACCOUNT_INDEX_ARNS }),
+);
+userPool.grant(backend.deleteAccount.resources.lambda, "cognito-idp:AdminDeleteUser");
+backend.deleteAccount.addEnvironment("USER_POOL_ID", userPool.userPoolId);
+
+/*
+  ■ バックアップ：ポイントインタイムリカバリ（PITR）（M6。05-operations.md 4章）
+    PITR ＝ DynamoDB のテーブルを、過去35日のうちの好きな時刻の状態に戻せるようにする機能。
+    誤って消した・壊したときに戻せるよう、本番（main ブランチ）のすべてのテーブルで有効にします。
+    sandbox（開発者ごとの環境）と dev ブランチでは有効にしません（開発者の決定）。
+      - そこのデータは、問題は投入スクリプト（content/questions は Git にある）で、利用者のデータはテスト用なので、
+        なくなっても作り直せる
+      - PITR はテーブルの大きさに応じて料金がかかるため、必要のない環境では付けない
+    cfnResources.amplifyDynamoDbTables は、Amplify が作るテーブルの CloudFormation の設定（モデルの名前 → テーブル）。
+    書き方は Amplify Gen 2 の公式ドキュメント
+    https://docs.amplify.aws/react/build-a-backend/data/override-resources/ のとおりです。
+*/
+if (backendType === "branch" && backendName === "main") {
+  for (const table of Object.values(backend.data.resources.cfnResources.amplifyDynamoDbTables)) {
+    table.pointInTimeRecoveryEnabled = true;
+  }
+}
+
+/*
   投入スクリプト（scripts/seed.ts）と、sandbox 専用の権利の書き換えスクリプト
   （scripts/dev-set-entitlement.ts）がテーブル名を知れるように、amplify_outputs.json に出力します。
 */
@@ -266,6 +331,12 @@ backend.addOutput({
       AnswerHistory: tables.AnswerHistory.tableName,
       PassPurchase: tables.PassPurchase.tableName,
       ProcessedStripeEvent: tables.ProcessedStripeEvent.tableName,
+      // 退会のテスト（M6）で、本人のデータが消えた・誤り報告が本人と結びつかなくなったことを確かめるために使う
+      Attempt: tables.Attempt.tableName,
+      UserSettings: tables.UserSettings.tableName,
+      UserStats: tables.UserStats.tableName,
+      Report: tables.Report.tableName,
+      Rating: tables.Rating.tableName,
     },
   },
 });

@@ -11,6 +11,7 @@
     4) 模擬試験の得点の推移（ScoreTrendChart）… 有料会員だけ
     5) 分野別・難易度別の正答率（WeaknessTable）… 有料会員だけ
     6) 間違えた問題（WrongList）             … 有料会員だけ
+    7) 退会                                 … M6 で追加。一番下に小さな文字のリンクで置く（/mypage/delete へ）
 
   ゲスト（ログインしていない人）には、受験日と「ログインすると…」の案内だけを出します。
 
@@ -27,7 +28,7 @@ import { useAuthenticator } from "@aws-amplify/ui-react";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 
-import { isPremium } from "../../../shared/entitlement";
+import { planStatus } from "../../../shared/entitlement";
 import { SCORING_RULES } from "../../../shared/grading";
 import type { MyStats } from "../../../shared/types/mypage";
 import { AttemptHistory, formatScore } from "@/components/mypage/AttemptHistory";
@@ -38,12 +39,8 @@ import { WrongList } from "@/components/mypage/WrongList";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
 import { createPortal, fetchMyEntitlement, fetchMyStats, type MyEntitlement } from "@/lib/api";
+import { dateLabel } from "@/lib/format";
 import { useMounted } from "@/lib/use-mounted";
-
-/** 日時を「2026年12月10日」の形にする（PricingScreen と同じ書き方） */
-function dateLabel(iso: string): string {
-  return new Date(iso).toLocaleDateString("ja-JP", { year: "numeric", month: "long", day: "numeric" });
-}
 
 /**
  * 見出しつきのまとまり（セクション）。白いカード（Card）の中に、見出し（h2）と中身を入れます。
@@ -201,10 +198,11 @@ function PlanStatus({ premium, ent }: { premium: boolean; ent: MyEntitlement | n
     }
   }
 
-  const now = new Date();
-  // 月額プランが有効か（3か月パックの期限は除いて判定する。表示用）
-  const subscriptionActive = !!ent && isPremium({ ...ent, passExpiresAt: null }, now);
-  const passActive = !!ent?.passExpiresAt && Date.parse(ent.passExpiresAt) > now.getTime();
+  /*
+    月額プランと3か月パックが、それぞれ有効か・いつまでか（表示のためだけ。shared/entitlement.ts の planStatus）。
+    退会の画面（DeleteAccountScreen）も、同じ関数で判定しています。
+  */
+  const plan = planStatus(ent, new Date());
 
   return (
     <div data-testid="mypage-plan">
@@ -214,15 +212,15 @@ function PlanStatus({ premium, ent }: { premium: boolean; ent: MyEntitlement | n
           <p className="mb-2 font-bold text-ok">
             <span aria-hidden="true">◯ </span>有料会員です
           </p>
-          {subscriptionActive && ent?.currentPeriodEnd && (
+          {plan.subscriptionEnd && (
             <p>
               月額プラン：
-              {ent.cancelAtPeriodEnd
-                ? `解約の手続き済みです。${dateLabel(ent.currentPeriodEnd)}まで使えます。`
-                : `次の更新日は ${dateLabel(ent.currentPeriodEnd)} です。`}
+              {ent?.cancelAtPeriodEnd
+                ? `解約の手続き済みです。${dateLabel(plan.subscriptionEnd)}まで使えます。`
+                : `次の更新日は ${dateLabel(plan.subscriptionEnd)} です。`}
             </p>
           )}
-          {passActive && ent?.passExpiresAt && <p>3か月パック：{dateLabel(ent.passExpiresAt)}まで使えます。</p>}
+          {plan.passExpiresAt && <p>3か月パック：{dateLabel(plan.passExpiresAt)}まで使えます。</p>}
         </>
       ) : (
         <>
@@ -397,6 +395,24 @@ export function MyPageScreen() {
           </Section>
         </>
       )}
+
+      {/*
+        7) 退会（M6）。間違えて押されないよう、カードにもボタンにもせず、一番下に小さな文字のリンクで置く。
+        リンク先（/mypage/delete）で注意を読んでから、もう一度確かめて退会する流れにしている。
+        成績が読めなかったときも退会はできるように、stats の中には入れない。
+      */}
+      <section aria-labelledby="mypage-delete" className="border-t border-line pt-6 text-sm">
+        <h2 id="mypage-delete" className="mb-1 font-bold text-sub">
+          退会
+        </h2>
+        <p className="mb-1 text-sub">アカウントと学習の記録を消して、退会できます。</p>
+        <Link
+          href="/mypage/delete"
+          className="inline-flex min-h-11 items-center text-navy underline underline-offset-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
+        >
+          退会の手続きへ
+        </Link>
+      </section>
     </div>
   );
 }

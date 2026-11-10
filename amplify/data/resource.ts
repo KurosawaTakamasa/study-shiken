@@ -31,6 +31,7 @@ import { a, defineData, type ClientSchema } from "@aws-amplify/backend";
 
 import { createCheckoutSession } from "../functions/create-checkout-session/resource";
 import { createPortalSession } from "../functions/create-portal-session/resource";
+import { deleteAccount } from "../functions/delete-account/resource";
 import { getMyStats } from "../functions/get-my-stats/resource";
 import { getQuestions } from "../functions/get-questions/resource";
 import { getRetryQuestions } from "../functions/get-retry-questions/resource";
@@ -117,6 +118,8 @@ const schema = a.schema({
       current: a.integer(), //   今開いている問題の番号（再開したときに同じ問題を開くため）
       status: a.enum(["in_progress", "submitted"]),
     })
+    // 退会（M6）で、本人のセッションをすべて探して消すための索引（GSI）。名前は examSessionsByUserId
+    .secondaryIndexes((index) => [index("userId")])
     .disableOperations(READ_ONLY)
     .authorization((allow) => [allow.ownerDefinedIn("userId").identityClaim("sub").to(["read"])]),
 
@@ -214,6 +217,11 @@ const schema = a.schema({
       comment: a.string(),
       status: a.enum(["open", "in_progress", "done"]),
     })
+    /*
+      退会（M6）で、本人の報告を探すための索引（GSI）。名前は reportsByUserId。
+      退会しても報告は消さず、userId を "deleted" に置き換えて内容だけ残す（05-operations.md 5章）
+    */
+    .secondaryIndexes((index) => [index("userId")])
     .disableOperations(READ_ONLY)
     .authorization((allow) => [
       allow.ownerDefinedIn("userId").identityClaim("sub").to(["read"]),
@@ -227,6 +235,8 @@ const schema = a.schema({
       questionId: a.string().required(),
       score: a.integer().required(),
     })
+    // 退会（M6）で、本人の評価をすべて探して消すための索引（GSI）。名前は ratingsByUserId
+    .secondaryIndexes((index) => [index("userId")])
     .disableOperations(READ_ONLY)
     .authorization((allow) => [
       allow.ownerDefinedIn("userId").identityClaim("sub").to(["read"]),
@@ -270,6 +280,13 @@ const schema = a.schema({
       expiresBefore: a.datetime(),
       expiresAfter: a.datetime().required(),
     })
+    /*
+      退会（M6）で、本人の購入の記録をすべて探して消すための索引（GSI）。名前は passPurchasesByUserId。
+      購入の記録そのものは Stripe 側に残るので、アプリの DB からは消してよい（05-operations.md 5章）。
+      queryField(null) ＝ この索引で検索する API（listPassPurchaseByUserId）を作らない指定。
+      このモデルは画面から一切読めない（NO_CLIENT_ACCESS）ので、索引の API も作らず、Lambda だけが使う
+    */
+    .secondaryIndexes((index) => [index("userId").queryField(null)])
     .disableOperations(NO_CLIENT_ACCESS)
     .authorization((allow) => [allow.group("admin").to(["read"])]),
 
@@ -423,6 +440,18 @@ const schema = a.schema({
     .query()
     .returns(a.json())
     .handler(a.handler.function(getRetryQuestions))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /*
+    退会（M6。05-operations.md 5章）。引数はなし。消す相手は Lambda がログイン情報（sub）だけで決める
+    （引数で userId を受け取ると、他人の ID を送って、その人のアカウントを消す悪用ができてしまうため）。
+    月額プランの即時解約 → 本人のデータの削除 → 最後に Cognito のユーザーの削除、の順に進む。
+    途中で失敗しても、もう一度呼べば残りが消える（冪等）。
+  */
+  deleteAccount: a
+    .mutation()
+    .returns(a.json())
+    .handler(a.handler.function(deleteAccount))
     .authorization((allow) => [allow.authenticated()]),
 });
 

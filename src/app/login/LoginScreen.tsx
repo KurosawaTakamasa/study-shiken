@@ -16,6 +16,12 @@
     Authenticator の標準の色は緑がかった青（teal）なので、ThemeProvider でアプリの色（navy）に合わせます。
     ThemeProvider ＝ Amplify UI の「テーマ」（色・角の丸み・文字の書体などの決まり）を、
     中にある部品にまとめて当てる部品です。中身は CSS 変数（--amplify-colors-primary-80 など）を書きかえています。
+
+  ■ 新規登録の同意のチェックボックス（M6。docs/spec/07-legal.md 4章。開発者の決定 2026-11-10）
+    Authenticator の components（部品の差し込み口）を使い、新規登録のタブの入力欄の下に
+    「利用規約とプライバシーポリシーに同意します」のチェックボックス（SignUpConsent）を足します。
+    さらに services（Authenticator の処理を差しかえる口）の validateCustomSignUp で、
+    チェックが入っていないと「アカウントを作る」を押せないようにします（くわしくは SignUpConsent.tsx）。
 */
 
 import "@aws-amplify/ui-react/styles.css";
@@ -23,6 +29,8 @@ import "@aws-amplify/ui-react/styles.css";
 import { Authenticator, ThemeProvider, useAuthenticator, type Theme } from "@aws-amplify/ui-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
+
+import { CONSENT_FIELD, SignUpConsent, validateSignUpConsent } from "@/components/legal/SignUpConsent";
 
 /*
   ログイン画面のテーマ。
@@ -97,6 +105,46 @@ const loginTheme: Theme = {
   },
 };
 
+/*
+  Authenticator に差し込む部品（components）。
+  Amplify UI は、画面ごとに Header（上）・FormFields（入力欄）・Footer（下）を差しかえられるようにしています。
+  Footer は「アカウントを作る」ボタンの下に出るので、ボタンの上に出したい今回は FormFields を使い、
+    1. Authenticator.SignUp.FormFields（標準の入力欄。メールアドレス・パスワードなど）
+    2. その下に SignUpConsent（同意のチェックボックス）
+  の順に並べます。標準の入力欄をそのまま描くので、入力のチェックや送信のしくみは変わりません
+  （Amplify UI の公式の説明にある「新規登録に項目を足す」ときと同じ書き方です）。
+
+  関数の外で1回だけ作るのは、描き直すたびに新しいオブジェクトになって、
+  Authenticator が「部品が変わった」と判断し、入力欄を作り直してしまうのを避けるためです。
+*/
+const authComponents = {
+  SignUp: {
+    FormFields() {
+      /*
+        validationErrors ＝ 入力を確かめる関数（下の authServices）が返したエラーの一覧。
+        useAuthenticator は Authenticator の状態を読むフック（use で始まる、部品の中で使う関数）です。
+      */
+      const { validationErrors } = useAuthenticator((ctx) => [ctx.validationErrors]);
+      const consentError = validationErrors[CONSENT_FIELD];
+      return (
+        <>
+          <Authenticator.SignUp.FormFields />
+          {/* エラーは文字か文字の配列で届くので、文字だけを渡す */}
+          <SignUpConsent error={typeof consentError === "string" ? consentError : undefined} />
+        </>
+      );
+    },
+  },
+};
+
+/*
+  Authenticator に渡す処理（services）。validateCustomSignUp ＝ 新規登録の入力を確かめる関数を差しかえる口です。
+  ここでは「同意のチェックが入っているか」を確かめます。components と同じ理由で、関数の外で1回だけ作ります。
+*/
+const authServices = {
+  validateCustomSignUp: validateSignUpConsent,
+};
+
 /** 戻り先として使ってよい URL か（このサイトの中の画面だけ） */
 function safeNext(next: string | null): string {
   return next && next.startsWith("/") && !next.startsWith("//") ? next : "/mock";
@@ -125,7 +173,12 @@ export function LoginScreen() {
         w-full（幅いっぱい）を当てる、Tailwind の書き方です（Amplify UI の部品には、直接クラスを付けられないため）。
       */}
       <div className="[&_[data-amplify-container]]:w-full">
-        <Authenticator loginMechanisms={["email"]} signUpAttributes={["email"]} />
+        <Authenticator
+          loginMechanisms={["email"]}
+          signUpAttributes={["email"]}
+          components={authComponents}
+          services={authServices}
+        />
       </div>
     </ThemeProvider>
   );

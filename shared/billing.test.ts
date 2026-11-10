@@ -12,6 +12,9 @@ import { describe, expect, it } from "vitest";
 
 import {
   decideAction,
+  DELETED_CUSTOMER_METADATA_KEY,
+  isDeletedCustomer,
+  liveSubscriptionIdsToCancel,
   parsePlan,
   pickSubscription,
   planPassExtension,
@@ -46,6 +49,46 @@ describe("parsePlan", () => {
     expect(parsePlan("pass")).toBe("pass");
     expect(() => parsePlan("yearly")).toThrow();
     expect(() => parsePlan(undefined)).toThrow();
+  });
+});
+
+describe("isDeletedCustomer（退会した人の Customer か）", () => {
+  it("印の名前は deleteAccount との約束（kamokub_deleted_at）", () => {
+    expect(DELETED_CUSTOMER_METADATA_KEY).toBe("kamokub_deleted_at");
+  });
+
+  it("退会の日時が入っていれば、退会した人", () => {
+    expect(isDeletedCustomer({ sub: "user-1", kamokub_deleted_at: "2026-11-10T00:00:00.000Z" })).toBe(true);
+  });
+
+  it("印がない・空の文字列・metadata がない → 退会していない", () => {
+    expect(isDeletedCustomer({ sub: "user-1" })).toBe(false);
+    expect(isDeletedCustomer({ sub: "user-1", kamokub_deleted_at: "" })).toBe(false);
+    expect(isDeletedCustomer({ kamokub_deleted_at: "  " })).toBe(false);
+    expect(isDeletedCustomer(null)).toBe(false);
+    expect(isDeletedCustomer(undefined)).toBe(false);
+  });
+});
+
+describe("liveSubscriptionIdsToCancel（退会した人に残っている subscription）", () => {
+  it("解約済み・始まらなかったもの以外を、解約が必要なものとして返す", () => {
+    const subs = [
+      { id: "sub_active", status: "active" },
+      { id: "sub_canceled", status: "canceled" },
+      { id: "sub_past_due", status: "past_due" },
+      { id: "sub_expired", status: "incomplete_expired" },
+      { id: "sub_incomplete", status: "incomplete" },
+    ];
+    expect(liveSubscriptionIdsToCancel(subs)).toEqual(["sub_active", "sub_past_due", "sub_incomplete"]);
+  });
+
+  it("状態が分からないものも、解約する側に倒す", () => {
+    expect(liveSubscriptionIdsToCancel([{ id: "sub_x", status: "" }])).toEqual(["sub_x"]);
+  });
+
+  it("すべて終わっていれば、空の配列", () => {
+    expect(liveSubscriptionIdsToCancel([{ id: "sub_a", status: "canceled" }])).toEqual([]);
+    expect(liveSubscriptionIdsToCancel([])).toEqual([]);
   });
 });
 

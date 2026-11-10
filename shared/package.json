@@ -1,0 +1,10 @@
+{
+  "//": [
+    "shared/ の .ts を ESM（import / export の形式）として読むための指定です。",
+    "amplify/ には Amplify が作った package.json に \"type\": \"module\" があり、バックエンドの組み立て（npx ampx sandbox）は ESM として動きます。",
+    "shared/ にこの指定がないと、Amplify に同梱の tsx が shared/*.ts を CommonJS（require の形式）に変えてしまい、",
+    "amplify/auth/resource.ts や amplify/backend.ts から import した名前（CONTACT_EMAIL、USER_ID_INDEX など）が見つからずに止まります（2026-11-10 M6 で発生）。",
+    "Next.js・Vitest・Lambda の組み立て（esbuild）は、どちらの形式でも同じように読めます。"
+  ],
+  "type": "module"
+}

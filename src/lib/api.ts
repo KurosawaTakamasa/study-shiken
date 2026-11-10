@@ -361,3 +361,50 @@ export async function saveFontScaleSetting(scale: number | null): Promise<MySett
   const res = await client.mutations.updateFontScale({ fontScale: scale }, { authMode: "userPool" });
   return unwrap<MySettings>(res);
 }
+
+// ---------------------------------------------------------------
+// 退会（M6）
+// ---------------------------------------------------------------
+
+/**
+ * 退会する（本人のアカウントと、本人のデータをすべて消す）。ログインユーザーのみ。
+ *
+ * 実際に消すのはサーバー（Lambda deleteAccount）です。次の順に進みます（docs/spec/05-operations.md 5章）。
+ *   1) 月額プランがあれば、Stripe で即時に解約する
+ *   2) 本人の受験の記録・権利・設定などを、データベースから消す
+ *   3) 最後に、Cognito（ログインのしくみ）のユーザーを消す
+ * 「だれのデータを消すか」は、引数で受け取らず、サーバーがログイン情報（userPool のトークン）から決めます。
+ * 引数で ID を受け取ると、他人の ID を送って、その人のデータを消す悪用ができてしまうためです。
+ *
+ * 途中で失敗したときは、例外になります。そのメッセージは、画面にそのまま出せる「1つの文」です
+ * （何が起きたかと、もう一度押すとどうなるかを、この文だけで伝える。画面側では文を足さない）。
+ * サーバーは「もう一度実行すれば、残りが消える」作りなので、画面ではもう一度試せるようにします。
+ */
+export async function deleteMyAccount(): Promise<void> {
+  /*
+    Lambda 以外で失敗したとき（通信が切れた、ログインの期限が切れた、など）に出す文。
+    この場合はサーバーで何が消えたか分からないので、Lambda の文と同じく「もう一度押せば続きから進む」ことを伝えます。
+  */
+  const fallback =
+    "退会の処理を最後まで終えられませんでした。時間をおいて、もう一度「退会する」を押すと、続きから進みます。";
+
+  let message: string;
+  try {
+    const res = await client.mutations.deleteAccount({ authMode: "userPool" });
+    if (!res.errors || res.errors.length === 0) return; // 成功
+    message = res.errors[0].message;
+  } catch {
+    // 通信のエラーなど、サーバーから返事が来なかったとき
+    throw new Error(fallback);
+  }
+
+  /*
+    Lambda（deleteAccount）が失敗したときは、画面向けのやさしい日本語の文を1つだけ返す作りです。それをそのまま出します。
+    ただし AppSync（Lambda の手前の受付）が返すエラー（"Unauthorized" や、時間切れの "Lambda:Unhandled" など）は
+    英語なので、日本語の文字（ひらがな・カタカナ・漢字）を含まないものは、上の fallback に置き換えます。
+    英語の文を出したり、日本語の文に括弧で添えたりすると、同じことを二度言うことになり、かえって分かりにくいためです
+    （元の英語の文は、サーバーのログ（CloudWatch）で確かめられます）。
+  */
+  const isJapanese = /[\u3040-\u30ff\u4e00-\u9fff]/.test(message);
+  throw new Error(isJapanese ? message : fallback);
+}

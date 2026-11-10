@@ -59,15 +59,73 @@ function toTime(iso: string | null | undefined): number | null {
 export function isPremium(ent: EntitlementLike, now: Date): boolean {
   if (!ent) return false;
   const t = now.getTime();
+  return subscriptionActiveAt(ent, t) || passActiveAt(ent, t);
+}
 
+/**
+ * 月額プランが有効か（状態が active / trialing で、今の期間の終わりより前か）。
+ * isPremium と planStatus の両方で使うので、判定をここ1か所にまとめています
+ * （同じ条件を2か所に書くと、片方だけ直し忘れることがあるため）。
+ *
+ * @param ent 利用者の Entitlement（null ではないもの）
+ * @param t 今の時刻（1970年からのミリ秒）
+ * @returns 有効なら true
+ */
+function subscriptionActiveAt(ent: NonNullable<EntitlementLike>, t: number): boolean {
   const periodEnd = toTime(ent.currentPeriodEnd);
-  const subscriptionOk =
-    !!ent.subscriptionStatus && PREMIUM_STATUSES.has(ent.subscriptionStatus) && periodEnd !== null && periodEnd > t;
+  return !!ent.subscriptionStatus && PREMIUM_STATUSES.has(ent.subscriptionStatus) && periodEnd !== null && periodEnd > t;
+}
 
+/**
+ * 3か月パックが有効か（期限より前か）。
+ *
+ * @param ent 利用者の Entitlement（null ではないもの）
+ * @param t 今の時刻（1970年からのミリ秒）
+ * @returns 有効なら true
+ */
+function passActiveAt(ent: NonNullable<EntitlementLike>, t: number): boolean {
   const passEnd = toTime(ent.passExpiresAt);
-  const passOk = passEnd !== null && passEnd > t;
+  return passEnd !== null && passEnd > t;
+}
 
-  return subscriptionOk || passOk;
+/**
+ * planStatus の返す値（月額プランと3か月パックの、それぞれの状態）。
+ * 期限は、有効なときだけ入れます（有効でなければ null）。
+ */
+export type PlanStatus = {
+  subscriptionActive: boolean; //      月額プランが有効か
+  subscriptionEnd: string | null; //   月額プランの今の期間の終わり（＝次の更新日、または解約済みなら使える最後の日）
+  passActive: boolean; //              3か月パックが有効か
+  passExpiresAt: string | null; //     3か月パックの期限
+};
+
+/**
+ * 月額プランと3か月パックが、それぞれ有効かどうかと、その期限。
+ *
+ * isPremium は「どちらかが有効なら有料会員」という1つの答えだけを返しますが、
+ * マイページ・退会の画面では「月額プランは〇月〇日まで」「3か月パックは〇月〇日まで」と、
+ * 2つを分けて表示したいので、この関数でまとめて調べます。
+ * 判定の条件は isPremium と同じです（同じ関数 subscriptionActiveAt・passActiveAt を使う）。
+ *
+ * 注意：この関数は「表示のため」に画面側でも使います。
+ * データを返してよいかの判定は、これまでどおりサーバー側で isPremium を使って行います。
+ *
+ * @param ent 利用者の Entitlement（なければ null）
+ * @param now 今の時刻
+ * @returns それぞれの「有効か」と「期限」
+ */
+export function planStatus(ent: EntitlementLike, now: Date): PlanStatus {
+  if (!ent) return { subscriptionActive: false, subscriptionEnd: null, passActive: false, passExpiresAt: null };
+  const t = now.getTime();
+  const subscriptionActive = subscriptionActiveAt(ent, t);
+  const passActive = passActiveAt(ent, t);
+  return {
+    subscriptionActive,
+    // 有効なときは、subscriptionActiveAt が currentPeriodEnd を読めた日時だと確かめているので、null にはならない
+    subscriptionEnd: subscriptionActive ? (ent.currentPeriodEnd ?? null) : null,
+    passActive,
+    passExpiresAt: passActive ? (ent.passExpiresAt ?? null) : null,
+  };
 }
 
 /**

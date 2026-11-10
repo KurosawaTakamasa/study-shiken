@@ -59,3 +59,7 @@ content/verify/**/py/__pycache__
 
 # Claude Code の個人用設定（自分の端末だけで使う）
 .claude/settings.local.json
+tools/verify/.venv/
+
+# Python が自動で作るキャッシュ（作り直せるので Git に入れない）
+__pycache__/

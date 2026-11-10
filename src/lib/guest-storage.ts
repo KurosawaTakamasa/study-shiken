@@ -21,6 +21,8 @@
   - プライベートブラウズなどで保存が禁止されていると、localStorage は例外（エラー）を出します。
     保存できなくても演習自体は続けられるよう、例外はここで受け止めます。
   - localStorage は「ブラウザの中」にしかないので、この関数はブラウザ側の部品からだけ呼びます。
+  - 一番下の clearAllAppStorage（退会のあとに呼ぶ）はゲスト専用ではなく、ログインした人の受験日
+    （exam-date-storage.ts）なども含めて、"kamokub:" で始まる値を全部消します。
 */
 
 import { z } from "zod";
@@ -261,4 +263,42 @@ export function loadAttemptResult(attemptId: string): AttemptResult | null {
     guestResultSchema.and(z.object({ attemptId: z.string(), late: z.boolean() }).loose()),
     read(session, ATTEMPT_RESULT_PREFIX + attemptId),
   ) as AttemptResult | null;
+}
+
+// ---------------------------------------------------------------
+// このブラウザに保存した、このアプリのデータを全部消す（M6：退会）
+// ---------------------------------------------------------------
+
+/** このアプリが保存するキーの先頭の文字（上の SESSION_KEY などと、exam-date-storage.ts の受験日も同じ） */
+const APP_KEY_PREFIX = "kamokub:";
+
+/**
+ * 1つの保存場所から、キーが "kamokub:" で始まるものを全部消す。
+ *
+ * 先にキーの一覧を配列に写してから消しています。
+ * storage.key(i) で番号を数えながら消すと、1つ消すたびに番号が前へずれて、消し残しが出るためです。
+ */
+function removeAppKeys(storage: () => Storage): void {
+  try {
+    const s = storage();
+    const keys: string[] = [];
+    for (let i = 0; i < s.length; i++) {
+      const key = s.key(i);
+      if (key !== null && key.startsWith(APP_KEY_PREFIX)) keys.push(key);
+    }
+    for (const key of keys) s.removeItem(key);
+  } catch {
+    // 保存場所が使えない（プライベートブラウズなど）なら、消すものもないので何もしない
+  }
+}
+
+/**
+ * このブラウザに保存した、このアプリのデータ（localStorage と sessionStorage の "kamokub:" で始まるもの）を全部消す。
+ * 退会のあとに呼びます。サーバーのデータを消しても、ブラウザに解答中のセッション・前回の結果・受験日などが
+ * 残っていると、同じパソコンを使うほかの人に見えてしまうおそれがあるためです。
+ * ほかのサイトやアプリの値（"kamokub:" で始まらないもの）には触りません。
+ */
+export function clearAllAppStorage(): void {
+  removeAppKeys(local);
+  removeAppKeys(session);
 }

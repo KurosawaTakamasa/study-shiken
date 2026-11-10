@@ -41,18 +41,56 @@
 
 ## 4. バックアップ
 
-- すべての DynamoDB テーブルでポイントインタイムリカバリ（PITR）を有効にする（`amplify/backend.ts` で CDK の設定を上書き）。
+- DynamoDB のポイントインタイムリカバリ（PITR。過去35日のうちの好きな時刻の状態に戻せる機能）を、**本番（main ブランチ）のすべてのテーブルだけ**で有効にする（M6。`amplify/backend.ts` で `cfnResources.amplifyDynamoDbTables` の設定を上書き）。
+- sandbox と dev ブランチでは有効にしない（2026-11-10 開発者の決定）。理由：
+  - そこの問題データは投入スクリプトで、利用者のデータはテスト用なので、なくなっても作り直せる。
+  - PITR はテーブルの大きさに応じて料金がかかるため、必要のない環境では付けない。
 - 問題データ（`content/questions/`）は Git で管理されているので、DB が壊れても投入スクリプトで戻せる。
+- プライバシーポリシーの「バックアップは最大35日で消える」は、この PITR の保存期間に合わせた書き方。
 
 ## 5. 退会とデータ削除
 
-マイページの「退会する」から Lambda `deleteAccount()`。
+マイページの「退会の手続きへ」（ページの一番下の小さなリンク）→ `/mypage/delete` → mutation `deleteAccount()`（`amplify/functions/delete-account/`）→ `/account-deleted`。
 
-1. 確認画面で注意を表示：「月額プランは解約されます」「3か月パックの残り期間は失われ、返金はありません」「学習履歴はすべて削除され、元に戻せません」。
-2. Stripe の subscription があれば即時に解約する（Customer は売上記録のため Stripe 側に残る）。
-3. 本人の `ExamSession`、`Attempt`、`AnswerHistory`、`Entitlement`、`UserSettings`、`UserStats`、`Rating`、`Report`、`PassPurchase` を削除する（購入の記録は Stripe 側に残る）。`Report` の内容を問題の修正に使いたい場合は、`userId` を消して内容だけ残す。
-4. 最後に Cognito のユーザーを削除する。
-5. 途中で失敗したら、どこまで消えたかをログに残し、もう一度実行すれば残りが消えるようにする。
+### 5-1. 画面（M6）
+
+1. `/mypage/delete` で注意を表示：「月額プランは解約されます」「3か月パックの残り期間は失われ、返金はありません」「学習履歴はすべて削除され、元に戻せません」。購入したことがある人には、退会の前に「プランの管理」で領収書を確かめるよう案内する（退会後は Customer Portal を開けないため）。
+2. 「上の内容を理解しました」にチェックを入れると「退会する」を押せる（2026-11-10 開発者の決定）。
+3. 成功したら、ブラウザに保存したこのアプリのデータ（キーが `kamokub:` で始まる localStorage・sessionStorage。`src/lib/guest-storage.ts` の `clearAllAppStorage`）を消し、ログアウトして `/account-deleted` へ移る（`router.replace` で、戻るボタンで確認画面に戻れないようにする）。
+4. 失敗したら、エラーを表示し、もう一度押せるようにする（下の冪等性により、残りの手順だけが進む）。
+
+### 5-2. Lambda `deleteAccount` の手順（実装の順番）
+
+消す相手は、AppSync が渡すログイン情報の `sub` だけで決める（引数はない）。
+
+1. Entitlement を読み、Stripe の Customer ID・subscription ID を得る。
+2. Stripe の Customer に退会の印（metadata の `kamokub_deleted_at`＝退会の日時）を付ける。すでに付いていれば書き換えない。Customer そのものは売上の記録のため消さない。
+3. その Customer の subscription を**すべて Stripe から取り直して**、終わっていないもの（`canceled`・`incomplete_expired` 以外。状態が分からないときも）は全部、即時に解約する（返金・日割りなし）。Entitlement に記録していない subscription（Webhook の遅れや二重の申し込みで残ったもの）も含める（要確認事項 Q9。2026-11-10 開発者の決定）。退会のあとに引き落としが続かないようにするため。開いている Checkout Session も閉じる（expire）。
+   - 2 を 3 より先にするのは、解約で届く Webhook が印を見て権利を書かずに処理済みにするため（04-billing.md 4-2 の 3）。印より先に解約すると、消すはずの Entitlement を Webhook が作り直すおそれがある。
+4. `ExamSession`・`Attempt`・`AnswerHistory`・`Rating`・`PassPurchase` を、`userId` の GSI で探して削除する（BatchWrite で25件ずつ。購入の記録は Stripe 側に残る）。
+5. `Report` は消さず、`userId` を `"deleted"` に置き換える（下の 5-3）。
+6. 1人1件の `UserSettings`・`UserStats`・`Entitlement` を削除する。`Entitlement` を最後にするのは、それより前で失敗して呼び直したときに、Stripe の ID をもう一度読めるようにするため。
+7. **最後に** Cognito のユーザーを削除する（`AdminDeleteUser`）。先に消すとログインできなくなり、失敗したときに呼び直せないため。
+
+権限（2026-11-10 開発者の了承）：本人のデータのテーブルの読み書き、各 `userId` 索引への `dynamodb:Query`、Cognito の `AdminDeleteUser`、Stripe の秘密の値（`STRIPE_SECRET_KEY`）。問題・正解・セットのテーブルは読めない。
+
+### 5-3. 誤り報告（Report）の扱い
+
+- 内容を問題の修正に使うため、退会しても報告は残し、`userId` を `"deleted"`（`shared/account-deletion.ts` の `DELETED_USER_ID`）に置き換えて本人と結びつかないようにする。`userId` は必須の項目なので空にはできない。Cognito の `sub` は UUID の形なので、`"deleted"` がだれかの本人のデータとして見えることはない。
+- 置き換えは「`userId` がまだ本人」を条件にした書き込みにする（検索してから書き換えるまでの間に変わった項目を、誤って書き換えないため）。
+- 本人が書いた自由記述（`comment`）も残す（要確認事項 Q7。2026-11-10 開発者の決定）。プライバシーポリシーに「退会したときも、問題の誤りのご報告は、本人と結びつかない形にしたうえで残すことがある」と書いている。
+
+### 5-4. 途中で失敗したとき（冪等性）
+
+- どの手順も「もう終わっていたら何もしない（成功として次へ進む）」作りにする：Stripe の「見つからない」（`resource_missing`）、すでに終わった subscription、すでに付いている印、ない項目の削除、Cognito の `UserNotFoundException` は、どれも成功として扱う。
+- 失敗したら、どの手順で止まったか・終わった手順・件数を `console.error`（CloudWatch Logs）に残し、画面には「途中（手順の名前）で止まりました。もう一度お試しください」とだけ返す。秘密の値と、エラーの細かい内部の情報は画面に返さない。
+- **古いトークン**：Cognito のユーザーを消しても、すでに発行されたトークン（1時間ほど有効）は AppSync ではしばらく通る（AppSync は署名と期限だけを見て、Cognito に問い合わせないため）。そのトークンで `deleteAccount` をもう一度呼んでも、成功して何も作り直されないことを統合テストで確かめている。画面は退会のあとすぐにログアウトしてトークンを消す。
+
+### 5-5. テスト
+
+- 単体：`shared/account-deletion.test.ts`（解約が必要かの判定、`resource_missing` の判定、25件ずつの小分け、`"deleted"` が UUID と重ならないこと）、`shared/billing.test.ts`（退会の印の判定）。
+- 統合（sandbox ＋ Stripe テストモード）：`tests/integration/delete-account.test.ts`（ゲストは呼べない、本人のデータと Cognito のユーザーが消える、Report は残って `userId` が置き換わる、ほかの人のデータは消えない、途中まで消えた状態からの再実行、古いトークンでの再実行、月額の即時解約と Customer の印）。
+- E2E：`tests/e2e/account-delete.spec.ts`（退会するとログアウトし、ブラウザの保存データと Cognito のユーザーが消える）、`tests/e2e/a11y.spec.ts` に `/mypage/delete` を追加。
 
 ## 6. SNS（X・インスタグラム）での1日1問の自動配信（M1.5）
 

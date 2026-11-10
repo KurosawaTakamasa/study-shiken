@@ -9,9 +9,15 @@
                    このページの中に Stripe の支払いフォームを表示する
     購入したことがある人 … 「プランの管理」（解約・カードの変更・領収書。Stripe Customer Portal）
 
-  「プランの管理」は、仕様ではマイページ（M9）に置くものです。M4 の間は、ここに置いています（開発者の了承済み）。
+  「プランの管理」は、マイページと料金ページの両方に置いています。
+  どちらの画面から探しても、解約・カードの変更・領収書の画面にたどり着けるようにするためです。
   見た目は docs/design/guidelines.md に合わせ、共通の部品（Card・Notice・Button）を使います（M5）。
   ここで表示する「有料会員です」は、表示のためだけのものです。有料の問題を返すかどうかは、必ずサーバーが判断します。
+
+  ■ 解約・返金の要約（M6。docs/spec/07-legal.md 4章）
+    プランの選択の下と、支払いフォームの画面の両方に「解約・返金について」の要約と、
+    利用規約・特定商取引法の表記へのリンクを出します（PurchaseTerms）。申し込む直前に条件が目に入るようにするためです。
+    リンクは新しいタブで開くので、支払いフォームを出したまま読めます。
 */
 
 import { useAuthenticator } from "@aws-amplify/ui-react";
@@ -19,6 +25,9 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { isPremium } from "../../../shared/entitlement";
+import { PLAN_PRICES } from "../../../shared/billing";
+import { formatYen } from "../../../shared/money";
+import { PurchaseTerms } from "@/components/legal/PurchaseTerms";
 import { CheckoutForm } from "@/components/pricing/CheckoutForm";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
@@ -27,12 +36,16 @@ import { useMounted } from "@/lib/use-mounted";
 
 type Plan = "monthly" | "pass";
 
-/** プランの説明（04-billing.md 1章） */
+/**
+ * プランの説明（04-billing.md 1章）。
+ * 金額は shared/billing.ts の PLAN_PRICES（Stripe に登録する価格と同じ値）から作り、書式は shared/money.ts の formatYen でそろえる。
+ * 手で書くと、価格を変えたときに、表示だけ古い金額のまま残るおそれがあるため。
+ */
 const PLANS: { id: Plan; name: string; price: string; unit: string; note: string; points: string[] }[] = [
   {
     id: "monthly",
     name: "月額プラン",
-    price: "500円",
+    price: formatYen(PLAN_PRICES.monthly),
     unit: "／月（税込）",
     note: "試験まで続けて使いたい人に",
     points: ["毎月自動で更新されます", "いつでも解約でき、次の更新日までは使えます"],
@@ -40,10 +53,13 @@ const PLANS: { id: Plan; name: string; price: string; unit: string; note: string
   {
     id: "pass",
     name: "3か月パック",
-    price: "1,200円",
+    price: formatYen(PLAN_PRICES.pass),
     unit: "（税込・1回払い）",
     note: "試験の前にまとめて使いたい人に",
-    points: ["購入から90日間使えます（月あたり400円）", "自動更新なし。解約し忘れの心配がありません"],
+    points: [
+      `購入から90日間使えます（月あたり${formatYen(Math.round(PLAN_PRICES.pass / 3))}）`,
+      "自動更新なし。解約し忘れの心配がありません",
+    ],
   },
 ];
 
@@ -146,6 +162,8 @@ export function PricingScreen() {
         >
           プランの選択に戻る
         </Button>
+        {/* 支払いフォームのすぐ下に、解約・返金の要約（このカードの見出しは h2 なので、ここは h3） */}
+        <PurchaseTerms headingLevel="h3" className="mt-6 border-t border-line pt-4" />
       </Card>
     );
   }
@@ -231,6 +249,14 @@ export function PricingScreen() {
           <p>{error}</p>
         </Notice>
       )}
+
+      {/*
+        プランの選択の下に、解約・返金の要約（申し込む前に条件が目に入るように）。
+        エラーの表示は申し込みのボタンの近くに出したいので、要約はエラーの下に置く。
+      */}
+      <Card className="mb-6">
+        <PurchaseTerms />
+      </Card>
 
       {signedIn && ent?.stripeCustomerId && (
         <Card as="section" aria-labelledby="manage-heading">

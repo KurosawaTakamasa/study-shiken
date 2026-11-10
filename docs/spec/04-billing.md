@@ -96,6 +96,9 @@ Stripe API（テストモードのキー）で次を作るスクリプト。**�
 2. `ProcessedStripeEvent` にイベントIDがあれば、処理済みとして 200 を返す（冪等性）。
    - ただし、これは同じ通知を何度も処理しないための目印にすぎない。同じ通知がほぼ同時に2回届くと、両方とも「未処理」に見える。状態を取り直して書く処理（下の3）なら2回行っても結果は同じだが、パックの延長は期限に足していく処理なので、2回行うと2回分延びてしまう。そのため、パックの延長は 4-2-1 の方法で防ぐ。
 3. イベントは**届く順番が保証されない**ので、イベントの中身をそのまま書き込まない。イベントから Customer ID を取り出し、Entitlement を `stripeCustomerId` の GSI で探し（見つからなければ Customer の metadata の `sub`）、**Stripe から最新の状態を取得し直して**書き込む（パックの延長だけは例外。4-2-1）。
+   - **退会した人の Customer**（Stripe から取り直した metadata に `kamokub_deleted_at` がある）の通知は、月額・3か月パックのどちらも権利を書かずに処理済みとして 200 を返す（GSI で Entitlement が見つかっても同じ。退会の途中で届いた解約の通知で、消した Entitlement を作り直さないため）。判定は `shared/billing.ts` の `isDeletedCustomer`。
+   - Entitlement への書き込み（月額・3か月パックとも）は、いつも「まだあること」（`attribute_exists(id)`）を条件にする。正しい申し込みでは createCheckoutSession の `ensureCustomer` がフォームより先に Entitlement を作るので、この条件で正しい購入が止まることはない。印を確かめた直後に退会で消された場合は 500 にして（パックの延長も、やり直しの対象にせずすぐ失敗にする。`_lib/pass-extension.ts`）、再送時に上の判定で見送る。
+   - 最後の守り：退会した人の Customer の subscription の通知では、Stripe から取り直して、まだ生きている subscription（`shared/account-deletion.ts` の `shouldCancelSubscription` が true）があれば即時に解約し、`console.error` で知らせる。退会後に届いた3か月パックの支払い（`mode=payment`）は、権利を付けずに `console.error` で知らせる（ログは Customer ID と Checkout Session ID だけ）。返金は自動でせず、開発者が判断する。
 4. イベントごとの処理：
 
 | イベント | 処理 |

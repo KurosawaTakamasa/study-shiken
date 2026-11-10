@@ -25,6 +25,7 @@
     ここでは「延ばしてよい支払いか」と「新しい期限」の計算だけを行います。
 */
 
+import { shouldCancelSubscription } from "./account-deletion";
 import { extendPass } from "./entitlement";
 
 // ---------------------------------------------------------------
@@ -88,6 +89,50 @@ export const WEBHOOK_EVENTS = [
   "customer.subscription.deleted",
   "invoice.payment_failed",
 ] as const;
+
+// ---------------------------------------------------------------
+// 退会した人の Customer（Webhook で権利を書かない相手）
+// ---------------------------------------------------------------
+
+/**
+ * 退会した人の Stripe の Customer に付ける印（metadata の名前）。値は退会した日時（ISO 形式の文字列）。
+ *
+ * 退会（Lambda deleteAccount）では、売上の記録のために Stripe の Customer は消さずに残し、
+ * 代わりにこの印を付けてから、月額プランを解約し、DB の本人のデータ（Entitlement を含む）を消します。
+ * 解約すると Stripe から customer.subscription.deleted などの通知が届くので、
+ * Webhook はこの印を見て「もう権利を書かない相手」だと判断します（04-billing.md 4-2）。
+ * この名前は deleteAccount との約束なので、変えないでください。
+ */
+export const DELETED_CUSTOMER_METADATA_KEY = "kamokub_deleted_at";
+
+/**
+ * Customer が退会した人のものかを調べる。
+ *
+ * @param metadata Stripe の Customer の metadata（Stripe から取り直したもの。ないこともある）
+ * @returns 退会の印（空でない文字列）が付いていれば true
+ */
+export function isDeletedCustomer(metadata: Readonly<Record<string, string>> | null | undefined): boolean {
+  const value = metadata?.[DELETED_CUSTOMER_METADATA_KEY];
+  // Stripe の metadata は「空の文字列を入れる」と項目が消える決まりなので、空の文字列は「印なし」とみなす
+  return typeof value === "string" && value.trim() !== "";
+}
+
+/**
+ * 退会した人の Customer に、まだ生きている（解約が必要な）subscription があれば、その ID を返す。
+ *
+ * 退会（deleteAccount）は subscription をすべて解約しますが、解約したあとに、閉じきれなかった
+ * 支払いフォームから新しい申し込みが完了する、などの行き違いが起こりえます。
+ * Webhook はこの関数で「退会したのに、お金を取り続ける契約が残っていないか」を調べ、
+ * 残っていれば解約します（最後の守り。04-billing.md 4-2）。
+ * 「解約が必要か」の判断は、退会の Lambda と同じ shouldCancelSubscription を使います
+ * （状態が分からないものも「解約する」側に倒す。理由は shared/account-deletion.ts）。
+ *
+ * @param subs その Customer の subscription すべて（Stripe から取り直したもの。解約済みを含む）
+ * @returns 解約が必要な subscription の ID の一覧（なければ空の配列）
+ */
+export function liveSubscriptionIdsToCancel(subs: readonly Pick<SubscriptionLike, "id" | "status">[]): string[] {
+  return subs.filter((s) => shouldCancelSubscription(s.status)).map((s) => s.id);
+}
 
 // ---------------------------------------------------------------
 // 通知（Webhook のイベント）ごとに、何をするか

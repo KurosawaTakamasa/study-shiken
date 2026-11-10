@@ -49,7 +49,8 @@
 
 - 引数：`content/verify/<バッチ名>`。
 - `answers.json` と、バッチに含まれる問題の `key/<問題ID>.json` の `answer` を比べる。
-- `py/<問題ID>.py` があれば実行して、正常終了するか確認する（タイムアウト10秒）。
+- `py/<問題ID>.py` を実行する（**全問に必須**。タイムアウト10秒。2026-11-10 開発者の指示で、セキュリティの問題も含め全問を Python で確かめる）。プログラムは最後に `tools/verify/pseudo.py` の `report()` で「条件を満たした選択肢」と「選択肢ごとの結果」を出す。照合は、この**実行の結果**で行う：条件を満たした選択肢がちょうど1つで正解と一致すること、解答群のすべての選択肢（誤りの選択肢を含む）の結果があること。
+- 擬似言語のプログラムに配列がある問題は、`pseudo.py` の `Array`・`Array2D`（要素番号が1から始まり、範囲の外はエラー）を使っていること（Python の list のまま 0 から数えると番号がずれるため）。
 - `traceTable` がある問題は、**作成役**が残した `content/questions/work/<問題ID>.py` を実行し、その出力（トレース表の各行を JSON の配列で `print` する決まり）と `traceTable.rows` が一致するかを確認する。トレース表の正しさは作成役の Python で、正解の正しさは検証役の独立した解答で確かめる、という分担。
 - 結果を `report.md`（人が読む表）と `result.json`（機械用）に書き、上の「4. 判定」の条件をすべて満たした問題の `status` を `verified` に更新する。
 - uv で動かす。`pyproject.toml` を `tools/verify/` に置き、リポジトリの直下から `uv run --project tools/verify tools/verify/compare.py content/verify/<バッチ名>` で実行する。
