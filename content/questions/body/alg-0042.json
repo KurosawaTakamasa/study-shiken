@@ -12,7 +12,7 @@
     },
     {
       "t": "p",
-      "text": "関数 rle は，英大文字だけから成る1文字以上の文字列 s を受け取り，同じ文字が連続している部分を「文字」と「連続する個数」の組に置き換えた文字列を返す。ここで，演算子 + は文字列の連結を表し，関数 str は整数を文字列に変換する。"
+      "text": "関数 rle は，英大文字だけから成る1文字以上の文字列 s を受け取り，同じ文字が連続している部分を「文字」と「連続する個数」の組に置き換えた文字列を返す。ここで，演算子 + は文字列の連結を表し（文字型の値は，1文字の文字列として連結する），関数 str は整数を文字列に変換する。"
     },
     {
       "t": "p",
@@ -24,7 +24,7 @@
     },
     {
       "t": "code",
-      "text": "○文字列型: rle(文字列型: s)\n  文字列型: out ← \"\"\n  文字型: c ← s の 1 文字目の文字\n  整数型: cnt ← 1\n  整数型: i\n  for (i を 2 から sの文字数 まで 1 ずつ増やす)\n    if (s の i 文字目の文字 が c と等しい)\n      cnt ← cnt + 1\n    else\n      out ← out + c + str(cnt)\n      c ← s の i 文字目の文字\n      cnt ← 1\n    endif\n  endfor\n  out ← out + c + str(cnt)   /*** α ***/\n  return out"
+      "text": "○文字列型: rle(文字列型: s)\n  文字列型: out ← \"\"\n  文字型: c ← s の 1 文字目の文字\n  整数型: cnt ← 1\n  整数型: i\n  for (i を 2 から sの文字数 まで 1 ずつ増やす)\n    if (s の i 文字目の文字 が c と等しい)\n      cnt ← cnt + 1\n    else\n      out ← out + c + str(cnt)\n      c ← s の i 文字目の文字\n      cnt ← 1\n    endif\n  endfor\n  out ← out + c + str(cnt)\n  return out"
     },
     {
       "t": "list",

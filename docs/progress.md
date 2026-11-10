@@ -152,12 +152,16 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - テスト：`shared/account-deletion.test.ts`、`shared/billing.test.ts` に退会の印の判定、`tests/integration/delete-account.test.ts`、`tests/e2e/account-delete.spec.ts`・`legal.spec.ts`、`a11y.spec.ts` に `/mypage/delete` を追加。
   - sandbox へのデプロイ（2026-11-10）：最初は `shared/brand` の名前が見つからずに止まった。`amplify/` は `"type": "module"`（ESM）なのに `shared/` には指定がなく、Amplify に同梱の tsx（4.19.4）が `shared/*.ts` を CommonJS に変えていたため（`amplify/backend.ts` が読む `shared/account-deletion` も同じ）。`shared/package.json` に `"type": "module"` を置いて解決。
   - テスト（sandbox）：単体 230本、結合（認可・課金・マイページ・退会）60本、E2E 60本がすべて通過。E2E の `legal.spec.ts` は、法務のリンクが新しいタブで開くことと、同意のチェックがないと「アカウントを作る」が押せないこと（Q8 の決定）に合わせて直した。
-  - 残り：dev ブランチへのデプロイ（push）と、公開された画面での確認。
+  - dev ブランチへの最初のデプロイ（2026-11-10）は Cognito の設定で失敗した。M7 で前倒しした確認コードのメールの送信元を、Amplify が「メールアドレス単位の SES の ID」（identity/noreply@study-shiken.com）として Cognito に渡すが、SES で確認しているのはドメイン単位の ID だけだったため。`backend.ts` で SourceArn をドメインの ID（identity/study-shiken.com）に上書きして解決（sandbox で確認済み）。
+  - 残り：dev へのデプロイの成功の確認と、公開された画面での確認。
   - 開発者の決定（2026-11-10。要確認事項 Q7〜Q9）：退会後も Report の comment は本人と結びつかない形で残す（プライバシーポリシーに明記）、新規登録の同意はチェックボックスで必須、退会では Customer の続いている subscription を全部解約する。3つとも実装と仕様書に反映済み。
 - 既存135問の Python による再検証（2026-11-10。開発者の指示。50人で分担）
   - 方法：解く役36人（1人3〜5問）が正解を見ずに問題文だけを読み、`tools/verify/pseudo.py` の `Array`・`Array2D`（要素番号は1から。範囲の外はエラー）で擬似言語を Python に書き直して、誤りの選択肢も含めて全部を実行した。別の確かめる役14人（1バッチ1人）が、書き直しの誤りと、誤りの選択肢がたまたま正解に見えないか（意地の悪い入力を足して）を確かめた。照合は `compare.py` だけが正解ファイルを読んで行った。
   - 結果：**135問すべてで、実行の結果が正解と一致**（条件を満たす選択肢がちょうど1つで、正解と同じ）。不一致は0問。
   - `compare.py` の合格は91問。要確認の44問は、答えは正解と一致しているが、問題文にあいまいな点の指摘があるもの（`content/verify/<バッチ名>/report.md`）。とくに、読み方によって答えが変わりうるという指摘：sec-0002、sec-0010、sec-0011、sec-0019、sec-0023。そのほか、問われていない注記（alg-0042 の α）、説明の不足（alg-0055）、0から数える配列（alg-0108。問題文に明記あり）など。
   - 解答群の記号（ア〜エ）が本文のデータにないという指摘は、画面の部品が記号を付ける作りなので除いた（answers.json から除き、元の申告は workflow.json に残した）。
-  - status はまだ変えていない（reviewed にするかは、要確認の44問を開発者が見てから）。
+  - 問題文の修正（2026-11-10。開発者の指示）：要確認の44問のうち、読み方で答えが変わりうるものと、問題文に不足・余分があるもの10問を直した（sec-0002・0010・0011・0019・0023・0024、alg-0019・0042・0045・0055。正解の記号は変えていない）。残りの34問の指摘は「意味は一つに決まる」「答えに影響しない」「誤りの選択肢が例だけではたまたま通る（誤りの選択肢として妥当）」などで、直していない。
+  - 直した10問はバッチ `batch-20261110-01` として、正解を見ない別の検証役2人が再検証した。途中で出た新しい指摘（alg-0045 の負の数の切り捨て、sec-0002 の行動の順）も直して確かめ直し、**10問とも合格**（`compare.py --set-status` で verified に戻した）。sandbox に投入し直し済み。
+  - `compare.py` は、バッチの一覧を `questionIds`（scripts/lib/batch.ts の決まり）と `ids`（legacy-* のバッチ）の両方で読めるようにした。legacy-* のバッチ名は `content:review` の名前の決まり（batch-年月日-連番）に合わないので、reviewed にするときは別の形で行う必要がある。
+  - status は verified のまま（reviewed にするのは開発者のレビューの後）。
 

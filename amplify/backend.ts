@@ -22,6 +22,7 @@ import { PolicyStatement } from "aws-cdk-lib/aws-iam";
 import { FunctionUrlAuthType } from "aws-cdk-lib/aws-lambda";
 
 import { USER_ID_INDEX, type UserIdIndexModel } from "../shared/account-deletion";
+import { NOREPLY_EMAIL } from "../shared/brand";
 import { auth } from "./auth/resource";
 import { data } from "./data/resource";
 import { createCheckoutSession } from "./functions/create-checkout-session/resource";
@@ -214,6 +215,22 @@ for (const fn of [backend.createCheckoutSession, backend.createPortalSession, ba
       設定セット（configuration-set/*）も対象にしています（操作は送信だけ。2026-11-09 開発者の了承済み）
 */
 const userPool = backend.auth.resources.userPool;
+
+/*
+  ■ 確認コードのメールの送信元の SES の ID（M7。auth/resource.ts の senders.email）
+    Amplify は、送信元のアドレスから「メールアドレス単位の ID」の ARN（identity/noreply@study-shiken.com）を作って
+    Cognito に渡します。ところが SES で確認しているのは「ドメイン単位の ID」（identity/study-shiken.com）だけで、
+    アドレス単位の ID はありません。そのため、新しく設定する環境（dev ブランチ）では、Cognito が
+    「Email address is not verified」でデプロイを止めました（2026-11-10）。
+    ドメインを確認していれば、そのドメインのどのアドレスからでも送れるので、ARN をドメインの ID に置き換えます。
+    addPropertyOverride ＝ Amplify が作った CloudFormation の設定のうち、1項目だけを上書きする CDK の機能です。
+*/
+const senderDomain = NOREPLY_EMAIL.split("@")[1];
+backend.auth.resources.cfnResources.cfnUserPool.addPropertyOverride(
+  "EmailConfiguration.SourceArn",
+  `arn:aws:ses:${backend.stack.region}:${backend.stack.account}:identity/${senderDomain}`,
+);
+
 userPool.grant(backend.passExpiryNotice.resources.lambda, "cognito-idp:AdminGetUser");
 backend.passExpiryNotice.addEnvironment("USER_POOL_ID", userPool.userPoolId);
 backend.passExpiryNotice.resources.lambda.addToRolePolicy(

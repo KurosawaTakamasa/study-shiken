@@ -1,0 +1,92 @@
+[
+  {
+    "id": "alg-0019",
+    "answer": "イ",
+    "confidence": "high",
+    "reasoning": "selectionSort({5,3,8,1,4}) を Array で実行すると、i=3 の処理直後の data は {1,3,4,5,8}、戻り値は 2 になった（入れ替えは i=1 と i=3 の2回）。a・b がともに一致するのはイだけで、アは a が、ウは b が、エは a・b の両方が違う。要素数1・同じ値の並び・整列済み・逆順でも実行した。",
+    "ambiguities": [],
+    "typos": [],
+    "method": "python"
+  },
+  {
+    "id": "alg-0042",
+    "answer": "ア",
+    "confidence": "high",
+    "reasoning": "rle(\"AAABCCDDDD\") を実行すると \"A3B1C2D4\" を返した。イは文字と個数の順が逆、ウは繰返しの後で付く最後の連 D4 が抜けている、エは個数1の str(1) が抜けているので、いずれも誤り。境界として \"A\" は A1、\"ABAB\" は A1B1A1B1、12個連続は A12 になった。",
+    "ambiguities": [],
+    "typos": [],
+    "method": "python"
+  },
+  {
+    "id": "alg-0045",
+    "answer": "イ",
+    "confidence": "high",
+    "reasoning": "countAtLeastAvg({4,9,5,6,2}) を Array と div で実行すると、合計は 26、平均は 26÷5 の商で 5 になり、5以上の要素は 9・5・6 の3個なので戻り値は 3 だった。アの 2 は平均を5.2のまま扱った場合の値で、ウ・エは実行結果と合わない。0以上の整数だけの境界の入力でもほかの答えになる入力はなかった。",
+    "ambiguities": [],
+    "typos": [],
+    "method": "python"
+  },
+  {
+    "id": "alg-0055",
+    "answer": "ウ",
+    "confidence": "high",
+    "reasoning": "encrypt(\"ZOO\", 3) を実行すると \"CRR\" になった。空欄aに (x − k + 26) mod 26 を入れると、複数の文字列と k=0,1,3,13,25 のすべてで decrypt(encrypt(s,k),k) が元に戻ったが、(x + k) mod 26（ア）では戻らなかった。a・b の両方を満たすのはウだけ。",
+    "ambiguities": [],
+    "typos": [],
+    "method": "python"
+  },
+  {
+    "id": "sec-0002",
+    "answer": "ア",
+    "confidence": "high",
+    "reasoning": "図1の手順1〜4を判定する関数で各行動を判定した。(二)は手順2、(四)は手順3の「電話で」と手順4、(五)は手順4に反する。(一)はPCを操作しておらず、注記により(三)が気付いた直後の最初の行動と分かるので「直ちに」も満たし、反していないのは(一)(三)のアだけになる。",
+    "ambiguities": [],
+    "typos": [],
+    "method": "python"
+  },
+  {
+    "id": "sec-0010",
+    "answer": "ウ",
+    "confidence": "high",
+    "reasoning": "条項1〜3を関数にして判定した。(二)は承認を得ない再委託なので条項1に違反し、(三)はこの契約に基づく業務の一部が終わったのに顧客情報を削除していないので条項3に違反する。(一)と(四)は違反しないので、ウだけが当てはまる。",
+    "ambiguities": [],
+    "typos": [],
+    "method": "python"
+  },
+  {
+    "id": "sec-0011",
+    "answer": "オ",
+    "confidence": "high",
+    "reasoning": "役職の順位を「部長＞課長＞主任＞担当者」として方針1〜3を判定した。(三)は承認と支払処理の両方をもつので方針1に違反し、(四)は主任に承認の権限を与えているので方針2に違反する。オだけが当てはまる。",
+    "ambiguities": [],
+    "typos": [],
+    "method": "python"
+  },
+  {
+    "id": "sec-0019",
+    "answer": "ウ",
+    "confidence": "high",
+    "reasoning": "(一)は窓口と上司以外の人を含む営業部全員に伝えているのでルール3に違反し、(三)は発見から120分後の第一報なのでルール1に違反する。(二)は伝える項目がそろっていて「確認中」も認められており、(四)は窓口の指示のあとの行動なので、違反は(一)(三)でウになる。",
+    "ambiguities": [],
+    "typos": [],
+    "method": "python"
+  },
+  {
+    "id": "sec-0023",
+    "answer": "オ",
+    "confidence": "high",
+    "reasoning": "取得の直前に障害が起きる最悪の場合を考え、取得間隔が1時間以下ならRPO、業務再開まで4時間以下ならRTOを満たすと判定した。PはRPO、QはRTOを満たさず、残るRとSのうち費用が少ないのはR（500万円）で、並び順ではオにあたる。",
+    "ambiguities": [],
+    "typos": [],
+    "method": "python"
+  },
+  {
+    "id": "sec-0024",
+    "answer": "エ",
+    "confidence": "high",
+    "reasoning": "図1のルールを関数にした。担当から外れた(二)、作業が終わった委託先の(三)、退職した(五)は削除の対象で、(一)と(四)は運用を担当中なので残す。当てはまるのはエだけ。",
+    "ambiguities": [],
+    "typos": [],
+    "method": "python"
+  }
+]

@@ -167,7 +167,10 @@ def main() -> int:
 
     batch_dir: Path = args.batch_dir if args.batch_dir.is_absolute() else ROOT / args.batch_dir
     batch_name = batch_dir.name
-    ids: list[str] = load_json(QUESTIONS / "batches" / f"{batch_name}.json")["ids"]
+    # バッチファイルの問題IDの一覧は、決まり（scripts/lib/batch.ts）では "questionIds"。
+    # 既存135問の再検証のバッチ（legacy-*）は "ids" で書いたので、両方を読めるようにする
+    batch = load_json(QUESTIONS / "batches" / f"{batch_name}.json")
+    ids: list[str] = batch.get("questionIds") or batch["ids"]
     answers_path = batch_dir / "answers.json"
     answers = {a["id"]: a for a in load_json(answers_path)} if answers_path.exists() else {}
 
