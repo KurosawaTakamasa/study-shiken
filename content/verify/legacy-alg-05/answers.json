@@ -1,0 +1,105 @@
+[
+  {
+    "id": "alg-0041",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "isP を Array で作った primes に、空欄 a・b の5つの組を入れて実行し、割り算で求めた素数の一覧と比べた。n は 2〜60 のすべての値で試した。全部の n で一致したのはエ（i×i, j+i）だけだった。アは素数そのものを消して空になり、イは奇数を消し、ウは i×i 以降を全部消し、オは 6 や 10 を消し残す。",
+    "ambiguities": [
+      "解答群が5択（ア〜オ）で、IPA でよくある4択とは違う"
+    ],
+    "typos": []
+  },
+  {
+    "id": "alg-0042",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "rle を1行ずつ書き直して rle(\"AAABCCDDDD\") を実行すると \"A3B1C2D4\" になり、アとだけ一致した。境界の入力 \"A\"、\"AAAA\"、\"ABC\" でも仕様どおりに動いた。",
+    "ambiguities": [
+      "プログラムに /*** α ***/ という注記があるのに、問題文では α について何も問われていない（元は別の設問用の注記と思われ、受験者が迷うおそれがある）",
+      "文字型の c を文字列と + で連結しているが、型の変換について説明がない（軽微）"
+    ],
+    "typos": []
+  },
+  {
+    "id": "alg-0043",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "1・2・3段の並びを全部数える素朴な方法を基準にした。空欄 a の2通りの式を Array で実行し、n=1〜12 で基準と比べた。3項の和の式だけが基準と一致し、ways(6)=24 になる。a と b がどちらも正しいのはウだけ。",
+    "ambiguities": [
+      "空欄 a の候補の式が2種類しかなく、イ〜エは b の値だけで見分ける作りになっている（13 は ways(5)、44 は ways(7) の値）"
+    ],
+    "typos": []
+  },
+  {
+    "id": "alg-0044",
+    "answer": "オ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "参照のとおりに動く Counter クラスで main を実行すると (a.value, c.value)=(8, 9) になり、オとだけ一致した。代入でコピーされると誤解した場合は (3, 3) になり、これはどの選択肢にもない。",
+    "ambiguities": [
+      "解答群が5択で、値の組を「8，9」の形で並べている"
+    ],
+    "typos": []
+  },
+  {
+    "id": "alg-0045",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "Array と div で書き直して実行した。合計26、26 ÷ 5 の商が5なので、5以上の 9, 5, 6 の3個を数えて 3 を返し、イと一致した。境界の入力（{7}、{3,3,3}、{-1,-2}）でも動いた。",
+    "ambiguities": [
+      "問題文は「要素の平均値」と書いているが、プログラムは商（整数への切り捨て）を使っている。説明とずれはあるが、問われているのはプログラムの戻り値なので答えは1つに決まる"
+    ],
+    "typos": []
+  },
+  {
+    "id": "alg-0046",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄に各選択肢の条件を入れた median3 を、-2〜2 の整数の組すべて（同じ値を含む125通り）で実行し、本当の中央値と比べた。全125通りで正しかったのはイだけで、ア・ウ・エはそれぞれ30通りで誤った値を返した。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0047",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "extractNumber を書き直して extractNumber(\"x7y08z5\") を実行すると 7085 になり、エと一致した。空文字列、\"abc\"、\"007\"、\"a1b2c3\" などの境界の入力でも仕様どおりに動いた。",
+    "ambiguities": [
+      "先頭の数字が 0 の場合や、数字が1つもない場合の扱いは問題文に書かれていないが、この問いの答えには影響しない"
+    ],
+    "typos": []
+  },
+  {
+    "id": "alg-0048",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "div と mod で書き直して実行すると、n は 6→3→10→5→16→8→4→2→1 と変わり、cnt=8 でウと一致した。境界の入力（n=1 なら 0回、n=2 なら 1回）でも動きを確かめた。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0049",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄 a・b に各選択肢を入れた removeAll を Array で実行した。入力は問題文の例と境界の入力（要素数1、全部が x、x がない、先頭と末尾が x、x が続く）。すべての入力で正しい k と先頭 k 要素になったのは、data[k] ← data[i] のウだけだった。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0050",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "問題文の3つの規則を関数 rule に書き写した。member（2通り）× amount（0, 4999, 5000, 10000）× age（20, 64, 65, 80）の32通りで、各選択肢の式と比べた。全部で一致したのはアだけだった。",
+    "ambiguities": [],
+    "typos": []
+  }
+]

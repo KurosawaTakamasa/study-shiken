@@ -18,9 +18,57 @@ description: 科目B演習アプリで作った問題を、正解を見ずに解
 ## 手順
 
 1. `content/questions/batches/<バッチ名>.json` から問題IDの一覧を読む。
-2. 1問ずつ、`body/<問題ID>.json` だけを読んで解く。
-   - **アルゴリズムの問題**：擬似言語のプログラムを、自分で Python に書き直して実際に動かす。空欄の選択肢をそれぞれ当てはめて実行し、問題文の条件を満たすものを選ぶ。書いた Python は `content/verify/<バッチ名>/py/<問題ID>.py` に保存する。
-   - **セキュリティの問題**：問題文中の情報だけを根拠に判断する。根拠にした文や表の行を記録する。
+2. 1問ずつ、`body/<問題ID>.json` だけを読んで解く。**全問、必ず Python で実行して確かめる**（2026-11-10 開発者の指示）。
+   書いた Python は `content/verify/<バッチ名>/py/<問題ID>.py` に保存し、
+   `uv run --project tools/verify python content/verify/<バッチ名>/py/<問題ID>.py`（または `PYTHONPATH=tools/verify python3 …`）で実行する。
+
+   **Python の決まり（照合スクリプトが確かめる）**
+   - **すべての選択肢を、誤りの選択肢も含めて実行する。** 正解らしいものが見つかっても止めない。
+     誤りの選択肢が「なぜ誤りか」（出力が違う・実行時エラーになる・条件を満たさない）を、実行の結果で示す。
+   - **擬似言語の配列は、必ず `tools/verify/pseudo.py` の `Array`（一次元）・`Array2D`（二次元）で作る。**
+     要素番号は1から始まり、0・負の数・要素数より大きい番号はその場でエラー（PseudoIndexError）になる。
+     Python の list のまま 0 から数えると番号がずれ、誤りの選択肢が正しく見えることがあるため。
+     「÷ の商」は `div`、「mod」は `mod` を使う（負の数で Python の `//`・`%` と結果が違う）。
+   - 問題文の例（「例えば〜を返す」など）と、自分で考えた境界の入力（要素数1、空、同じ値の並び、最大・最小など）の両方で試す。
+   - プログラムの最後で、`report(条件を満たした選択肢の一覧, 選択肢ごとの結果のメモ)` を1回だけ呼ぶ。
+     解答群のすべての記号について、メモを書く。
+   - **アルゴリズムの問題**：擬似言語のプログラムを書き直し、空欄に各選択肢を当てはめて実行し、問題文の条件を満たすものを選ぶ。
+   - **セキュリティの問題**：問題文中の情報（表・条件・手順）を Python のデータに書き写し、各選択肢が条件を満たすかを
+     関数で判定して実行する（読んで判断しただけで済ませない）。根拠にした文や表の行を、メモとコメントに残す。
+
+   見本（配列の逆順の問題）：
+
+```python
+from pseudo import Array, div, report
+
+def reverse(data, a, b):   # 空欄 a・b に選択肢の式を入れた reverse
+    n = data.length
+    for i in range(1, a(n) + 1):          # for (i を 1 から a まで 1 ずつ増やす)
+        tmp = data[i]
+        data[i] = data[b(n, i)]
+        data[b(n, i)] = tmp
+    return data
+
+OPTIONS = {
+    "ア": (lambda n: n, lambda n, i: n - i),
+    "イ": (lambda n: n, lambda n, i: n - i + 1),
+    "ウ": (lambda n: div(n, 2), lambda n, i: n - i),
+    "エ": (lambda n: div(n, 2), lambda n, i: n - i + 1),
+}
+CASES = [([1, 2, 3, 4, 5], [5, 4, 3, 2, 1]), ([1, 2, 3, 4], [4, 3, 2, 1]), ([7], [7])]
+
+correct, notes = [], {}
+for mark, (a, b) in OPTIONS.items():
+    try:
+        got = [reverse(Array(x), a, b).to_list() for x, _ in CASES]
+        ok = got == [y for _, y in CASES]
+        notes[mark] = f"結果 {got}"
+    except Exception as e:                # 範囲の外の番号などは「誤り」の根拠になる
+        ok, notes[mark] = False, f"実行時エラー：{e}"
+    if ok:
+        correct.append(mark)
+report(correct, notes)
+```
 3. 次のことも記録する。
    - 問題文のあいまいな点（答えが1つに決まらない、条件が足りない、表記ゆれ）
    - 複数の選択肢が正解になりうる、またはどれも正解にならない
@@ -43,7 +91,9 @@ description: 科目B演習アプリで作った問題を、正解を見ずに解
 ```
 
    - `confidence` は `high` / `medium` / `low`。自信がなければ正直に `low` にする。
-   - `method` は `python`（実行して確かめた）または `reasoning`（読んで判断した）。
+   - `method` は全問 `python`（実行して確かめた）。
+   - 照合スクリプトは answers.json の自己申告ではなく、py を実行した `report()` の結果で判定する。
+     実行の結果、条件を満たした選択肢がちょうど1つで、正解と一致しないと「要確認」になる。
 
 5. 照合スクリプトを実行する。
 

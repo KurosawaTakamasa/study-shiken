@@ -1,0 +1,94 @@
+[
+  {
+    "id": "alg-0001",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "py の reverse を擬似言語と1行ずつ見比べた。Array を使い、for の終わりの値も含めていて、翻訳は正しい。実行し直すと、アは data[0] で PseudoIndexError、イは2回入れ替えて元に戻り、ウは位置が1つずれた。例 {1,2,3,4,5}、偶数個、1個、空、同じ値の並び、2個のすべてで逆順になったのはエだけだった。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0002",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "search を Array と div で1行ずつ書き直したものを確かめた。mid は 5→7→6 と動き、戻り値は 3 だった。値が 3 なのはイだけだった。要素数1、先頭・末尾、見つからない値でも、書き直したプログラムは期待どおりに動いた。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0003",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "g を div・mod で書き直し、呼出し回数を数える py を確かめた。g(13) の戻り値は 3、呼出し回数は 5（13→6→3→1→0）で、(3,5) のイだけが一致した。g(0)=(0,1)、g(8)=(1,5) で数え方も確かめた。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0004",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "大域変数を Array.of_length(5) で作り、enqueue・dequeue・test を忠実に書き直した py を確かめた。tail + 1 は queue[6]、(tail + 1) mod 要素数 は queue[0] で実行時エラーになった。(tail mod 要素数) + 1 だけが最後まで動き、α の出力は 50 だった。満杯で false を返すこと、一周したあとの動き、空での未定義も確かめた。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0005",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "for を 2 から要素数まで（要素数を含む）で書き直していることを確かめた。例 {3,7,2,7} を含む8通りの入力で実行し直すと、期待どおりになったのはアだけだった。ウは同じ値のとき最後の番号を返し、例で 4 になった。イ・エは値を代入するので範囲の外のエラーか違う結果になり、オは値と要素番号を比べて誤った。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0006",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "rev を div・mod で書き直した py を確かめた。rev(1230) は 321 で、イだけが一致した。rev(0)=0、rev(1000)=1 で、末尾の 0 が消える動きも確かめた。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0007",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "while (j ≧ 1)、break、data[b] ← key を忠実に書き直していることを確かめた。9通りの入力（ばらばら、整列済み、逆順、重複、要素数1・2、負の数、同じ値だけ）で、sorted と同じになったのはイだけだった。アとエは j=0 で data[0] を使ってエラーになり、ウ・オ・カは昇順にならない入力があった。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0008",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "stack を Array で作り、末尾の要素を stack[stackの要素数] で読んでいることを確かめた。a=true では \"(()\" と \"(\" に true を返して誤りになった。a=「stackの要素数 が 0 と等しい」では、例と境界の入力（空文字列、\")\"、\"[[\" など）がすべて期待どおりだった。check(\"[()]()\") の stack の要素数の最大値は 2 だったので、ウに決まった。",
+    "ambiguities": [
+      "「stackの末尾 に c を追加する」「stackの末尾の要素を削除する」は、IPA の擬似言語の決まった書き方とは少し違う。ただ、意味は一つに決まる。"
+    ],
+    "typos": []
+  },
+  {
+    "id": "alg-0009",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "if・elseif の順を忠実に書き直していることを確かめた。問題文の3つの規則を書いた関数 rule と、西暦1〜3000年のすべてで比べ直した。違いが0個だったのはウだけだった。ア・イは1900年などで誤り（23個）、エは2024年などで誤った（720個）。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0010",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "toBinary を div・mod で書き直し、str を「0 又は 1 だけを受け取る」関数にした py を確かめた。11通りの入力で format(n,'b') と一致したのはイだけで、アは並びが逆になった（6→\"011\"）。ウ・エが str の決まりのせいだけで落ちているのではないかを確かめるため、決まりを外したふつうの文字列変換でも実行した。それでもウ・エは誤った（6→\"310\"、\"013\"）。",
+    "ambiguities": [],
+    "typos": []
+  }
+]

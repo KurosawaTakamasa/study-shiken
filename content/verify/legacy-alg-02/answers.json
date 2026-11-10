@@ -1,0 +1,96 @@
+[
+  {
+    "id": "alg-0011",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "py を擬似言語と1行ずつ見比べた。i は要素数から2まで減らし、j は1から i−1 まで、比較は >、交換回数を数える位置もすべて正しく書き直されている。実行すると i=5 の直後の data は {1,3,4,2,5}、戻り値は5になった（転倒数 (4,1)(4,3)(4,2)(3,2)(5,2) の5個とも一致する）。両方が合うのはイだけだった。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0012",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "add（x < val[p] なら左、そうでなければ右へ進み、空いた所に k を入れる）と order（値を出力してから左、右の順）を Array で忠実に書き直したことを確かめた。実行すると出力は 50,30,20,40,35,70,60,80 で、ウとだけ一致した。手で木を描いても、35 は 40 の左の子になり、前順の並びと合う。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0013",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄 a（増やす／減らす）と b（i／data[i]）の4通りの組合せで findLast を Array を使って実行し、正しい最大の要素番号と比べた。入力は8通り（問題文の例、要素数1で見つかる・見つからない、同じ値の並び、先頭だけ・末尾だけ、偶数個、空）。全部の入力で一致したのはウだけだった。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0014",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "for i 1..n、for j i..n（n を含む）、(i×j) mod 2 = 0 の判定を pseudo の mod で書き直したことを確かめた。n=5 で実行した出力は9。i≦j の組15個から、両方とも奇数の組6個を引く別の数え方でも、n=1〜6 のすべてで一致した。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0015",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "i ← (x mod 要素数)+1 と、ふさがっていたら i ← (i mod 要素数)+1 で次へ進む処理を Array（要素数7、中身は−1）で書き直したことを確かめた。実行した後の table は {13,15,22,8,29,−1,6} で、アと一致した。手で追っても、29 は位置2で衝突して3,4,5と進み、13 は位置7で衝突して先頭の1に入る。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0016",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "n ≦ 2 なら1を返し、そうでなければ fib(n−1)+fib(n−2) を返すとおりに書き直し、呼ばれるたびに回数を数えた。fib(6) は戻り値8、呼出し回数15だった。漸化式 C(n)=C(n−1)+C(n−2)+1（C1=C2=1）で求めた 1,1,3,5,9,15 とも合う。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0017",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄 a・b の4つの組合せそれぞれで isPrime を作り、n=2〜200 のすべてで、素朴な判定（2〜n−1 で割り切れるか）と比べた。全部一致したのはウ（i×i≦n, false）だけだった。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0018",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "文字列を Array に1文字ずつ入れ、i を2から文字数まで回す maxRun を、a=0 と a=1 で実行した。10種類の文字列で、groupby で数えた正しい最大の連続長と比べた。a=1 だけが全部正しく、a=1 のとき maxRun(\"aabbbabbbba\") は4なので、エになる。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0019",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "選択ソートを Array で書き直したことを確かめた（i は1から n−1、j は i+1 から n、比較は <、cnt は i≠m のときだけ増やす、入替えは毎回行う）。実行すると、i=3 の直後の data は {1,3,4,5,8}、cnt は2になった（入替えたのは i=1 と i=3 のときだけ）。a・b の両方が合うのはイだけだった。",
+    "ambiguities": [
+      "プログラムは i=m のときも入替えの3行を実行する（値は変わらない）。問題文の「i と m が異なる状態で行った回数」という言い方と矛盾はしないが、少し読み取りにくい。"
+    ],
+    "typos": []
+  },
+  {
+    "id": "alg-0020",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "calc を Array の st で書き直したことを確かめた（y を先に取り出し、次に x を取り出して x−y を計算する順序、return st[1]）。トークンを1つ処理するたびに st の要素数を記録した。戻り値は (3+4)×2−(7−5)=12、要素数の最大は3（14,7,5 が積まれたとき）で、イと一致した。",
+    "ambiguities": [
+      "「stの末尾の要素を削除する」にあたる操作が pseudo.Array にないため、末尾を除いた配列を作り直す形で書いた（結果は同じ）。"
+    ],
+    "typos": []
+  }
+]

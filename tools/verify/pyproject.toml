@@ -1,0 +1,14 @@
+# 問題の検証用の Python（uv で管理する）。docs/spec/06-question-pool.md 4章
+#   uv run --project tools/verify tools/verify/compare.py content/verify/<バッチ名>
+#   uv run --project tools/verify pytest tools/verify/tests   … pseudo.py の単体テスト
+[project]
+name = "kamokub-verify"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

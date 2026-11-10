@@ -1,0 +1,102 @@
+[
+  {
+    "id": "alg-0051",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "delete の書き直しは擬似言語と1行ずつ合っていた（未定義は None、if/else の位置も同じ）。先頭・中央・末尾・要素1個の削除で、前からたどった並びと後ろからたどった並びの両方を確かめている。py を実行し直すと、条件を満たしたのはウだけだった。アは先頭・末尾の削除で AttributeError、イは並びが崩れるかループになった。",
+    "ambiguities": [
+      "ア・イ・エも、要素が1個のリストの削除では a・b のどちらも実行されないので正しい結果になる。誤りがはっきりするのは要素が2個以上のとき（テストには含まれている）"
+    ],
+    "typos": []
+  },
+  {
+    "id": "alg-0052",
+    "answer": "オ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "insert は Array と div で忠実に書き直されている。短絡評価の and によって、i=1 のときは heap[0] を読まない（注記のとおり）。実行すると {1,5,2,7,6,4,3,8} になった。手で追った結果（1 は 3→2 と入れ替わって根へ、7 は 8 と入れ替わって 5 の下で止まる）とも合い、一致したのはオだけだった。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0053",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "graph を Array の Array（外側も内側も1から）で作り、dfs を再帰のまま書き直している。辺の一覧から作った昇順の隣接リストが、プログラムの初期値と同じであることも assert で確かめている。実行すると 1,2,4,3,5,6 になり、手で追った結果とも合った。一致したのはエだけだった。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0054",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "multiply を Array2D で書き直し、a に B[j,k] と B[k,j] を入れて試した。行列は 2×2、正方でないもの3通り、1×1。B[k,j] だけが正しい積を返した。C[2,1]=3×5+4×7=43 なので、エだけが条件を満たした。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0055",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "encrypt と decrypt は忠実に書き直され、mod は pseudo の mod を使っている。k=0〜25 と、空・A・Z・全アルファベットなどの文字列で、decrypt(encrypt(t,k),k)==t になるかを確かめた。(x−k+26) mod 26 は全部元に戻り、(x+k) mod 26 は戻らなかった。encrypt(\"ZOO\",3) は \"CRR\" なので、両方を満たすのはウだけだった。",
+    "ambiguities": [
+      "問題文に「decrypt は encrypt で暗号化した文字列を元に戻す」という説明がなく、空欄 a の条件を読み手が推し量る必要がある"
+    ],
+    "typos": []
+  },
+  {
+    "id": "alg-0056",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "maxSub は Array で、i を 2 から要素数まで回す形に忠実に書き直されている。例と、要素1個・すべて負・0 の並びなど11通りの入力を、総当たりで求めた最大値と比べた。cur + data[i] は全部一致し、例の戻り値は 6（3−1+4）だった。そのため、a・b の両方を満たすのはイだけだった。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0057",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "hanoi は1行ずつ書き直されている。hanoi(3,\"A\",\"C\",\"B\") の出力は7行で、5行目は「円盤1BからAへ」だった。手で追った手順と一致し、出力どおりに円盤を動かしてもルール違反はなかった。両方を満たすのはアだけだった。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0058",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "addBinary は、i を文字数から 1 まで減らす for、div・mod で忠実に書き直されている。問題文の例と、1〜4桁のすべての組合せを整数の和と比べた。s÷2 の商だけが全部正しかった。",
+    "ambiguities": [
+      "誤りの選択肢ウ（s − 1）でも、問題文の例では正しい \"10001\" が返る。例だけで確かめる受験者は迷うおそれがある（ほかの入力では誤りになるので、正解は1つに決まる）"
+    ],
+    "typos": []
+  },
+  {
+    "id": "alg-0059",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "movingAvg は Array で書き直され、内側の for（j を 0 から k−1 まで）も忠実に移されている。範囲外の参照は PseudoIndexError で止まる。アは data[7] を参照してエラー、イは最後の区間が抜けた。n−k+1 は全ケースで正しく、例の結果は {5,6,5,4}、2番目は 6 なので、エだけが条件を満たした。",
+    "ambiguities": [
+      "戻り値は実数（6.0）だが、解答群の表記は「6」。答えには影響しない"
+    ],
+    "typos": []
+  },
+  {
+    "id": "alg-0060",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "evaluate は if/elseif の順のまま書き直されている。表の定義どおりに数えた tp・fp・fn から求めた出力と、各選択肢の出力を比べた。入力には fp≠fn のものと、TN を含むものを入れてある。どの入力でも正しかったのはエだけだった。",
+    "ambiguities": [
+      "fp と fn が同じ数の入力では、fp と fn を取り違えたア・イでも出力が同じになる（問題としての不備ではない）"
+    ],
+    "typos": []
+  }
+]

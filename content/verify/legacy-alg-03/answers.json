@@ -1,0 +1,94 @@
+[
+  {
+    "id": "alg-0021",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "py の fee を擬似言語と1行ずつ見比べた。≦30 の判定、÷ の商（div）、上限の処理はすべて合っていた。0〜300分のすべてで実行し、規則どおりになったのはウだけだった。アは174件、イは30の倍数ちょうどで5件、エは150件が規則と合わなかった。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0022",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "gcd の while・mod・代入の順番は擬似言語どおりだった。gcd(126, 48) の繰返しは (126,48)→(48,30)→(30,18)→(18,12)→(12,6) の5回で、戻り値は6になった。(6, 5) と一致するのはイだけだった。境界の入力（a=b、a<b、互いに素）でも math.gcd と結果が一致した。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0023",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "insert を擬似言語どおりに書き直していることを確かめた。or の短絡評価（注記のとおり）、while の条件、break、e.next と p.next の順番も合っていた。8種類の挿入順で実行し、昇順で、同じ値は後ろに入ったのはイだけだった。ア・エはリストが輪になり、ウは途中への挿入で順番が崩れた。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0024",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "Array（1から）で countingSort を書き直してあり、for の範囲と、終了値が開始値より小さいと実行しない点も擬似言語と合っていた。例・要素数1・空・同じ値6個・逆順・要素数10で sorted と比べ、すべて一致したのはアだけだった。ウ・エは範囲の外の番号でエラーになるか、結果が違った。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0025",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "merge の3つの while と if/else を1行ずつ確かめた。値に x・y どちらから来たかの印を付けて実行し、昇順で、等しいとき x が先という条件を満たしたのは ≦ だけだった。例での最初の while は6回だったので、b=6 のイだけが残った。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0026",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "Array で書き直してあり、left・right の初期値と更新の順番も擬似言語と合っていた。例3つと境界の入力11個で実行し、すべて期待どおりだったのはウだけだった。アとイ（要素数が偶数のとき）は範囲の外の番号でエラーになり、エは while に一度も入らないので常に true を返した。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0027",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "大域の p は data の要素数＋1個の0で作り、p[i+1] に代入する部分と rangeSum も擬似言語どおりだった。4種類の入力で、p の中身とすべての (l, r) の区間の和を確かめた。すべて正しかったのはエだけだった。アは data[6] が範囲の外でエラー、イは rangeSum(1,1)=0、ウは p[0] を読むのでエラーになった。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0028",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "SVG の座標から、図1を A(B(D,E), C(-, F(G,-))) と読み取り、その木で height(A) を実行した。max 式は戻り値4、和の式は7だった。呼出し回数はどちらも15回（節7個と未定義の子8個）だったので、アだけが条件を満たした。",
+    "ambiguities": [
+      "F・G が左右どちらの子かは図からしか読み取れない。ただし、高さと呼出し回数は子が左右どちらでも変わらないので、答えには影響しない。"
+    ],
+    "typos": []
+  },
+  {
+    "id": "alg-0029",
+    "answer": "オ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "3つの代入を順に実行すると \"8,5\" が出力された。ほかの初期値（0、同じ値、負の数）でも値が入れ替わることを確かめた。解答群の5つの文字列のうち、一致したのはオだけだった。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0030",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "grade の if/elseif の順番は擬似言語どおりだった。score が0〜100のすべてで、表の評価と比べた。表どおりになったのはアだけで、イは20件、ウは60と80の2件、エは41件が表と合わなかった。",
+    "ambiguities": [],
+    "typos": []
+  }
+]
