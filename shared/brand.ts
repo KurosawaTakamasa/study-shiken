@@ -40,6 +40,14 @@ export const CONTACT_EMAIL = "support@study-shiken.com";
  */
 export const NOREPLY_EMAIL = "noreply@study-shiken.com";
 
+/**
+ * 本番のサイトの URL（M7。2026-11-10 開発者が決定）。
+ * ほかの試験のアプリも同じドメインに載せる予定なので、試験ごとにサブドメインを分ける（基本情報技術者試験＝fe）。
+ * ルートの study-shiken.com は、将来の試験の一覧のページのために空けている。
+ * 使う場所：支払いのあとの戻り先の許可（amplify/backend.ts の APP_ORIGINS）など。
+ */
+export const SITE_ORIGIN = "https://fe.study-shiken.com";
+
 /** 法務ページ（特定商取引法の表記・利用規約・プライバシーポリシー）の制定日 */
 export const LEGAL_ESTABLISHED = "2026年11月10日";
 

@@ -22,7 +22,7 @@ import { PolicyStatement } from "aws-cdk-lib/aws-iam";
 import { FunctionUrlAuthType } from "aws-cdk-lib/aws-lambda";
 
 import { USER_ID_INDEX, type UserIdIndexModel } from "../shared/account-deletion";
-import { NOREPLY_EMAIL } from "../shared/brand";
+import { NOREPLY_EMAIL, SITE_ORIGIN } from "../shared/brand";
 import { auth } from "./auth/resource";
 import { data } from "./data/resource";
 import { createCheckoutSession } from "./functions/create-checkout-session/resource";
@@ -192,14 +192,21 @@ backend.stripeWebhook.resources.lambda.addToRolePolicy(
     （他人のサイトへ移動させる罠〈オープンリダイレクト〉に使われないように。_lib/stripe.ts の allowedOrigin）。
       sandbox  … 手元の開発サーバー（http://localhost:3000）
       ブランチ … Amplify Hosting の URL（https://<ブランチ名>.<アプリID>.amplifyapp.com）
-    独自ドメイン（M7）にしたら、ここに足します。
+      main     … 上に加えて、独自ドメイン（M7。shared/brand.ts の SITE_ORIGIN）を先頭に置く
+    先頭のものは、パックの期限のお知らせのメールの中のリンクにも使います（pass-expiry-notice/handler.ts）。
+    本番の利用者には独自ドメインのリンクを送りたいので、main では独自ドメインを先頭にします。
     "amplify-backend-namespace" は、ブランチのときは Amplify のアプリID が入る設定値です。
 */
 const backendType = String(backend.stack.node.tryGetContext("amplify-backend-type") ?? "unknown");
 const backendName = String(backend.stack.node.tryGetContext("amplify-backend-name") ?? "unknown");
 const backendNamespace = String(backend.stack.node.tryGetContext("amplify-backend-namespace") ?? "unknown");
+const branchOrigin = `https://${backendName}.${backendNamespace}.amplifyapp.com`;
 const appOrigins =
-  backendType === "sandbox" ? ["http://localhost:3000"] : [`https://${backendName}.${backendNamespace}.amplifyapp.com`];
+  backendType === "sandbox"
+    ? ["http://localhost:3000"]
+    : backendName === "main"
+      ? [SITE_ORIGIN, branchOrigin]
+      : [branchOrigin];
 for (const fn of [backend.createCheckoutSession, backend.createPortalSession, backend.passExpiryNotice]) {
   fn.addEnvironment("APP_ORIGINS", appOrigins.join(","));
 }
