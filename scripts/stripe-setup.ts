@@ -26,6 +26,16 @@
     npm run stripe:setup                                  … sandbox（amplify_outputs.json の Webhook の URL を登録）
     npm run stripe:setup -- --target dev --app-id <ID> --outputs <dev の amplify_outputs.json>
                                                           … Amplify Hosting の dev ブランチ
+    npm run stripe:setup -- --target main --app-id <ID> --outputs <main の amplify_outputs.json>
+                                                          … main ブランチ（Stripe がテストモードの間だけ。M7）
+
+  ■ main ブランチ（M7。2026-11-10）
+    公開前チェックまで、main（本番）も Stripe のテストモードの鍵で動かします。テストモードなら dev と同じ扱いで
+    よいので、main も選べるようにしました。本番の鍵（ライブモード）の設定は、これまでどおり開発者が手作業で行います
+    （鍵がテストモードでなければ、このスクリプトは何もせずに止まる）。
+    Webhook の署名シークレットは、main 専用の置き場所（/amplify/<アプリID>/main）に書きます。
+    Stripe の鍵は全ブランチ共通（shared）に登録してあるので、同じ shared に書くと dev の署名シークレットを
+    上書きして、dev の Webhook が動かなくなるためです（Amplify は、ブランチ専用の値があればそちらを使う）。
 */
 
 import path from "node:path";
@@ -52,9 +62,9 @@ function parseArgs(argv: string[]) {
     return i >= 0 ? argv[i + 1] : undefined;
   };
   const target = get("--target") ?? "sandbox";
-  if (target !== "sandbox" && target !== "dev") {
-    // 本番（main）は、開発者がダッシュボードで確かめながら手作業で行う（04-billing.md 3章）
-    throw new Error("--target は sandbox か dev です（本番の設定はこのスクリプトでは行いません）");
+  if (target !== "sandbox" && target !== "dev" && target !== "main") {
+    // 本番の鍵（ライブモード）の設定は、開発者がダッシュボードで確かめながら手作業で行う（04-billing.md 3章）
+    throw new Error("--target は sandbox・dev・main のどれかです（main はテストモードの鍵のときだけ動きます）");
   }
   return { target, appId: get("--app-id"), outputs: get("--outputs") };
 }
@@ -167,15 +177,23 @@ async function main() {
   const outputs = readAmplifyOutputs(args.outputs ? path.resolve(args.outputs) : undefined);
   const region = outputs.auth.aws_region;
 
-  // 秘密の値の置き場所（sandbox か、dev ブランチか）
+  /*
+    秘密の値の置き場所。scope は Stripe の鍵を読む場所、webhookScope は Webhook の署名シークレットを書く場所。
+    main だけは、署名シークレットを main 専用の置き場所に書く（上の「main ブランチ」の説明）。
+  */
   let scope: SecretScope;
+  let webhookScope: SecretScope;
   if (args.target === "sandbox") {
     if (outputs.custom.backendType !== "sandbox") throw new Error("amplify_outputs.json が sandbox のものではありません");
     scope = await findSandboxScope(region);
+    webhookScope = scope;
   } else {
-    if (!args.appId) throw new Error("--target dev には --app-id（Amplify のアプリID）が必要です");
-    if (outputs.custom.branchName !== "dev") throw new Error("amplify_outputs.json が dev ブランチのものではありません");
-    scope = await branchScope(region, args.appId, "dev");
+    if (!args.appId) throw new Error(`--target ${args.target} には --app-id（Amplify のアプリID）が必要です`);
+    if (outputs.custom.branchName !== args.target) {
+      throw new Error(`amplify_outputs.json が ${args.target} ブランチのものではありません`);
+    }
+    scope = await branchScope(region, args.appId, args.target);
+    webhookScope = args.target === "main" ? { region, prefix: `/amplify/${args.appId}/main` } : scope;
   }
 
   const key = await getSecret(scope, "STRIPE_SECRET_KEY");
@@ -197,12 +215,12 @@ async function main() {
     console.log("Webhook：amplify_outputs.json に URL がないので、登録を飛ばしました（stripeWebhook をデプロイしてから、もう一度実行）");
     return;
   }
-  const saved = await ensureWebhook(stripe, webhookUrl, scope);
+  const saved = await ensureWebhook(stripe, webhookUrl, webhookScope);
   if (saved) {
     console.log(
       args.target === "sandbox"
         ? "→ Lambda に反映するため、`npx ampx sandbox --once` でデプロイし直してください。"
-        : "→ Lambda に反映するため、Amplify Hosting の dev ブランチをビルドし直してください。",
+        : `→ Lambda に反映するため、Amplify Hosting の ${args.target} ブランチをビルドし直してください。`,
     );
   }
 }
