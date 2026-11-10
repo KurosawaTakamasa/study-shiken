@@ -10,7 +10,7 @@
 2. 各バッチについて、次を見る。
    - **直した問題**：全問。何を直したかは表の「直したこと」。差分は `git diff 81c7d36 HEAD -- content/questions/body/<問題ID>.json content/questions/key/<問題ID>.json`。
    - **抜き取り**：直していない問題から2〜3問（下の候補。分野・難易度がばらけるように選んだ。ほかの問題に替えてもよい）。
-3. 問題がなければ、そのバッチを `npm run content:review -- <バッチ名>` で reviewed にする。問題が見つかったバッチは reviewed にせず、Claude Code に戻す。
+3. 問題がなければ、まず `npm run content:review -- <バッチ名> --dry-run` で reviewed になる問題の一覧を確かめ（ファイルは変わらない）、それから `npm run content:review -- <バッチ名>` で reviewed にする。問題が見つかったバッチは reviewed にせず、Claude Code に戻す。
 
 - 135問は、14個のバッチにちょうど1回ずつ入っている。
 - どの問題も、正解を見ない検証役が Python で全選択肢を実行し、正解と一致し、あいまいな点の指摘なしで合格している（記録：直していない問題は `content/verify/legacy-*/`、直した・指摘のあった問題は `content/verify/batch-20261110-01`〜`05/`）。

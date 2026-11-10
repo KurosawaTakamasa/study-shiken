@@ -62,3 +62,32 @@ export function planReview(
   }
   return plan;
 }
+
+/** content:review の引数を読んだ結果 */
+export type ReviewArgs = { ok: true; batchName: string; dryRun: boolean } | { ok: false; error: string };
+
+/** content:review が受け付けるオプション */
+const REVIEW_OPTIONS = ["--dry-run"];
+
+/**
+ * content:review のコマンドラインの引数を読む。
+ *
+ * --dry-run（ドライラン＝本番の前の「試し」の実行）を付けると、reviewed にする問題の一覧を表示するだけで、
+ * ファイルは書き換えない。
+ * 知らないオプション（--help など）が付いていたら、書き換えずにエラーにする。
+ * 以前は知らないオプションを無視して、そのまま reviewed にしていた。そのため、確かめるつもりで
+ * --help を付けて実行したら、本当に書き換わってしまったことがある（2026-11-10）。
+ *
+ * @param argv process.argv の3番目から後（コマンドの名前とスクリプトのパスを除いたもの）
+ * @returns 読めたらバッチ名と dryRun。読めなければエラーの文
+ */
+export function parseReviewArgs(argv: string[]): ReviewArgs {
+  const usage = "使い方: npm run content:review -- <バッチ名> [--dry-run]";
+  const options = argv.filter((a) => a.startsWith("-"));
+  const unknown = options.filter((a) => !REVIEW_OPTIONS.includes(a));
+  if (unknown.length > 0) return { ok: false, error: `知らないオプションです：${unknown.join(" ")}\n${usage}` };
+
+  const names = argv.filter((a) => !a.startsWith("-"));
+  if (names.length !== 1) return { ok: false, error: usage };
+  return { ok: true, batchName: names[0], dryRun: options.includes("--dry-run") };
+}

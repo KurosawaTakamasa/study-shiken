@@ -167,5 +167,5 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - 34問を正解を見ない検証役4人がバッチ `batch-20261110-02`〜`05` として解き直し、途中の指摘2件（alg-0071 の文、alg-0108 の配列の初期化の書き方）も直して、**34問とも合格**。
   - これで既存135問は、すべて Python の実行で正解と一致し、あいまいな点の指摘も残っていない（status は全問 verified。reviewed にするのは開発者のレビューの後）。
   - 開発者のレビュー：legacy-* の14バッチを単位にする（開発者の了承 2026-11-10）。`scripts/lib/batch.ts` がバッチ名 `legacy-(alg|sec)-NN` と説明の `note` を受け付けるようにし、legacy-* のバッチファイルを `questionIds` にそろえた。チェック表 `docs/review/legacy-review.md`：問題文・解説を実際に変えた23問は全問、ほかは1バッチ2〜3問の抜き取り（合計65問）。見終わったバッチから `npm run content:review -- legacy-alg-01` のように実行する。
-  - 注意：`content:review` には確かめだけの動き（dry run）がなく、バッチ名を渡すとすぐに reviewed にする。作業中に誤って legacy-alg-01 に実行してしまい、すぐ verified に戻した（コミット・投入の前）。
+  - 作業中に、確かめるつもりで `content:review -- legacy-alg-01 --help` を実行し、知らないオプションが無視されて本当に reviewed になってしまった（すぐ verified に戻した。コミット・投入の前）。そこで `--dry-run`（変わる問題を表示するだけ）を足し、知らないオプションが付いていたら何も書き換えずに止めるようにした（`parseReviewArgs`。単体テストあり）。
 
