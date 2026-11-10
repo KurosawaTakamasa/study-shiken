@@ -41,6 +41,10 @@ const PUBLIC_PAGES: { path: string; ready: (page: Page) => Locator }[] = [
   { path: "/sets/mock-01", ready: (p) => p.getByRole("button", { name: "開始する" }) },
   { path: "/single", ready: (p) => p.getByTestId("single-login") },
   { path: "/pricing", ready: (p) => p.getByRole("heading", { name: "料金プラン" }) },
+  // 法務ページ（M5 で開発者の依頼により前倒しで作成。docs/spec/07-legal.md）
+  { path: "/legal/tokushoho", ready: (p) => p.getByRole("heading", { name: "特定商取引法に基づく表記" }) },
+  { path: "/legal/terms", ready: (p) => p.getByRole("heading", { name: "利用規約", exact: true }) },
+  { path: "/legal/privacy", ready: (p) => p.getByRole("heading", { name: "プライバシーポリシー", exact: true }) },
   { path: "/login", ready: (p) => p.getByRole("heading", { level: 1 }) },
 ];
 

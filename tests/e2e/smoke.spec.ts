@@ -10,3 +10,18 @@ test("トップページが開ける", async ({ page }) => {
   expect(response?.ok()).toBe(true);
   await expect(page.locator("body")).toBeVisible();
 });
+
+test("フッターから法務ページ（特定商取引法・利用規約・プライバシーポリシー）を開ける", async ({ page }) => {
+  for (const [label, url] of [
+    ["特定商取引法に基づく表記", "/legal/tokushoho"],
+    ["利用規約", "/legal/terms"],
+    ["プライバシーポリシー", "/legal/privacy"],
+  ]) {
+    await page.goto("/");
+    await page.getByRole("contentinfo").getByRole("link", { name: label }).click();
+    await expect(page).toHaveURL(url);
+    await expect(page.getByRole("heading", { level: 1, name: label })).toBeVisible();
+    // 公開前に埋めるはずの印（【要記入】）が残っていないこと
+    await expect(page.getByText("要記入")).toHaveCount(0);
+  }
+});

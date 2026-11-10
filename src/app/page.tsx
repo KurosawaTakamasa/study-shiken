@@ -28,7 +28,7 @@ import Link from "next/link";
 import { ExamCountdown } from "@/components/mypage/ExamCountdown";
 import { LinkButton } from "@/components/ui/Button";
 import { Card, PageHeader } from "@/components/ui/Card";
-import { FULL_NAME, TAGLINE } from "@/lib/brand";
+import { APP_NAME, SITE_NAME, TAGLINE } from "@/lib/brand";
 
 import { PLAN_PRICES } from "../../shared/billing";
 
@@ -124,7 +124,23 @@ export default function Home() {
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:py-14">
       {/* 1. 名前・一言の説明・主な操作 */}
-      <PageHeader title={FULL_NAME} description={TAGLINE}>
+      {/*
+        見出しは「しけんスタディ｜基本情報技術者試験科目B模試」。
+        スマホ幅では1行に入らず、「基本情報技術／者試験…」のように言葉の途中で折り返してしまうので、
+        サイト名（小さく）とアプリ名を2行に分ける。広い画面では「｜」でつないで1行にする。
+      */}
+      <PageHeader
+        title={
+          <>
+            <span className="block text-base sm:inline sm:text-3xl">
+              {SITE_NAME}
+              <span className="hidden sm:inline">｜</span>
+            </span>
+            <span className="block sm:inline">{APP_NAME}</span>
+          </>
+        }
+        description={TAGLINE}
+      >
         {/* スマホ幅では2つのボタンを縦に並べ（flex-col）、640px 以上で横に並べる（sm:flex-row）。横にはみ出さないようにするため */}
         <div className="mt-2 flex flex-col gap-3 sm:flex-row">
           <LinkButton href="/sets/mock-01" variant="primary" size="lg">

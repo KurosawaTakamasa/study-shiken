@@ -16,7 +16,7 @@ import type { Metadata } from "next";
 import { LinkButton } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/Card";
 
-/* ブラウザのタブに「ページが見つかりません｜しけんスタディ｜科目B模試」と出る（layout.tsx の template） */
+/* ブラウザのタブに「ページが見つかりません｜しけんスタディ｜基本情報技術者試験科目B模試」と出る（layout.tsx の template） */
 export const metadata: Metadata = {
   title: "ページが見つかりません",
 };

@@ -5,8 +5,7 @@
   ================================================================
   ・料金プラン（/pricing）へのリンク
   ・法務ページ（特定商取引法に基づく表記・利用規約・プライバシーポリシー）
-    … M6 で作るので、今は「（準備中）」と文字だけを出す。
-      リンクにすると、押したときに「ページが見つかりません」（404）になってしまうため。
+    … 内容は src/app/legal/ の3つのページ（docs/spec/07-legal.md）
   ・© 年 サイト名
   ・「IPA とは関係ありません」という注記
     … 基本情報技術者試験は IPA（独立行政法人情報処理推進機構）が行う試験です。
@@ -29,8 +28,16 @@ import { SITE_NAME } from "@/lib/brand";
 */
 const COPYRIGHT_YEAR = 2026;
 
-/** 法務ページ（M6 で作る。それまでは文字だけ） */
-const LEGAL_PAGES = ["特定商取引法に基づく表記", "利用規約", "プライバシーポリシー"];
+/** 法務ページ */
+const LEGAL_PAGES = [
+  { href: "/legal/tokushoho", label: "特定商取引法に基づく表記" },
+  { href: "/legal/terms", label: "利用規約" },
+  { href: "/legal/privacy", label: "プライバシーポリシー" },
+];
+
+/** フッターの小さなリンクのクラス（押せる高さ 44px を取る。docs/design/guidelines.md） */
+const SMALL_LINK_CLASS =
+  "inline-flex min-h-11 items-center underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel";
 
 /** フッター（受け取る値はない） */
 export function Footer() {
@@ -52,10 +59,11 @@ export function Footer() {
                 料金プラン
               </Link>
             </li>
-            {LEGAL_PAGES.map((label) => (
-              <li key={label}>
-                {label}
-                <span className="ml-1 text-xs">（準備中）</span>
+            {LEGAL_PAGES.map((p) => (
+              <li key={p.href}>
+                <Link href={p.href} className={SMALL_LINK_CLASS}>
+                  {p.label}
+                </Link>
               </li>
             ))}
           </ul>

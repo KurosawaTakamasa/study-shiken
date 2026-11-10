@@ -3,7 +3,7 @@
   ================================================================
   Header：すべての画面の上に出す帯（サイト名とアプリ名・出題モードへのリンク・ログイン状態・マイページ・ログアウト）
   ================================================================
-  左上のロゴは、サイト名（SITE_NAME「しけんスタディ」）を小さく、アプリ名（APP_NAME「科目B模試」）を大きく、
+  左上のロゴは、サイト名（SITE_NAME「しけんスタディ」）を小さく、アプリ名（APP_NAME「基本情報技術者試験科目B模試」）を大きく、
   2段で出します。名前は src/lib/brand.ts から読みます。
 
   ログイン状態は、AmplifyClient の Authenticator.Provider から useAuthenticator で読みます。
@@ -23,10 +23,57 @@ import { APP_NAME, SITE_NAME } from "@/lib/brand";
 import { useMounted } from "@/lib/use-mounted";
 
 /** 出題モードへのリンク（03-features.md 3章） */
+/*
+  出題モードのアイコン（SVG ＝ 線や図形を数値で書く画像の形式。拡大してもぼやけない）。
+  アイコンのライブラリは入れず、ここに直接書いています（3つだけなので、依存を増やさないため）。
+  stroke="currentColor" ＝ 線の色を、まわりの文字の色（ここでは白）と同じにする。
+  アイコンは飾りなので aria-hidden で読み上げから外し、意味は横の文字で伝えます。
+*/
+const ICON_PROPS = {
+  "aria-hidden": true,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  className: "size-5 shrink-0",
+} as const;
+
+/** 模擬試験：ストップウォッチ（本番と同じ時間で解く） */
+function StopwatchIcon() {
+  return (
+    <svg {...ICON_PROPS}>
+      <circle cx="12" cy="14" r="7" />
+      <path d="M12 14V10.5M10 3h4M12 3v4M18.5 7.5l1.5-1.5" />
+    </svg>
+  );
+}
+
+/** 練習：えんぴつ（短いセットで練習する） */
+function PencilIcon() {
+  return (
+    <svg {...ICON_PROPS}>
+      <path d="M4 20l1-4L16 5l3 3L8 19z" />
+      <path d="M14 7l3 3" />
+    </svg>
+  );
+}
+
+/** 1問ずつ：カード（1枚ずつめくって解く） */
+function CardIcon() {
+  return (
+    <svg {...ICON_PROPS}>
+      <rect x="4" y="4" width="13" height="16" rx="2" />
+      <path d="M20 7v12a2 2 0 0 1-2 2H8M8 9h5M8 13h5" />
+    </svg>
+  );
+}
+
 const MODE_LINKS = [
-  { href: "/mock", label: "模擬試験" },
-  { href: "/practice", label: "練習" },
-  { href: "/single", label: "1問ずつ" },
+  { href: "/mock", label: "模擬試験", Icon: StopwatchIcon },
+  { href: "/practice", label: "練習", Icon: PencilIcon },
+  { href: "/single", label: "1問ずつ", Icon: CardIcon },
 ];
 
 /*
@@ -71,24 +118,27 @@ export function Header() {
       <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-0 px-4 py-2">
         {/*
           ロゴ（トップページへのリンク）。サイト名を小さく・アプリ名を大きく、2段で出す。
-          読み上げソフトでは「しけんスタディ 科目B模試」と続けて読まれる。
+          読み上げソフトでは「しけんスタディ 基本情報技術者試験科目B模試」と続けて読まれる。
         */}
         <Link
           href="/"
           className="flex flex-col py-1 leading-tight focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <span className="text-xs">{SITE_NAME}</span>
-          <span className="text-lg font-bold">{APP_NAME}</span>
+          {/* アプリ名は長い（「基本情報技術者試験科目B模試」）ので、スマホ幅では少し小さくして、ボタンと同じ行に収める */}
+          <span className="text-base font-bold sm:text-lg">{APP_NAME}</span>
         </Link>
-        <nav aria-label="出題モード" className="order-last flex w-full gap-5 text-sm sm:order-none sm:w-auto">
+        {/* 出題モードは、このサイトのいちばん大事な入口なので、ほかのリンク（text-sm）より大きく太くし、アイコンも付ける */}
+        <nav aria-label="出題モード" className="order-last flex w-full gap-5 text-base font-bold sm:order-none sm:w-auto">
           {MODE_LINKS.map((m) => (
             <Link
               key={m.href}
               href={m.href}
               // aria-current ＝ 「今いるページ」を読み上げソフトに伝える属性。下線でも示す
               aria-current={pathname.startsWith(m.href) ? "page" : undefined}
-              className={NAV_LINK_CLASS}
+              className={`${NAV_LINK_CLASS} gap-1.5`}
             >
+              <m.Icon />
               {m.label}
             </Link>
           ))}
