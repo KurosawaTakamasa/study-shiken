@@ -15,7 +15,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] M4 課金 … 2026-11-09
 - [ ] M5 本番画面の仕上げ … 2026-11-10 実装・自動テスト済み。開発者の確認で出た3点（本番の CBT の機能・Stripe の色・マイページのボタン）を反映済み。残り：反映後の画面の OK
 - [ ] M6 法務・退会・バックアップ
-- [ ] M7 ドメイン・メール・予算
+- [ ] M7 ドメイン・メール・予算 … 2026-11-10 メールの部分を前倒しで完了：SES の独自ドメイン（DKIM・MAIL FROM `mail.study-shiken.com`・DMARC p=none）、送信元 `noreply@study-shiken.com`（NOTICE_FROM_EMAIL を sandbox と shared に開発者が設定）、SES の本番利用は承認済み、`support@` の受信は ImprovMX で Gmail へ転送。テスト送信を検証済みの Gmail に1通（開発者が SPF・DKIM・DMARC の結果を確認）。残り：Amplify Hosting の独自ドメイン・Cognito/Stripe の URL 更新・basePath・Cognito のメールを SES に切り替え・予算
 - [ ] M8 問題プールを200問にする
 - [ ] 公開前チェック
 
