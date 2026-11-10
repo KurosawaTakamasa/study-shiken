@@ -180,5 +180,13 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - Cognito のコールバック URL は更新不要（Hosted UI を使わず、画面の中の Authenticator でログインしているため登録していない）。Stripe の Webhook の URL も変わらない（Lambda の URL のため）。
   - `stripe:setup` を main にも使えるように（テストモードの鍵のときだけ）。main の Webhook の署名シークレットは main 専用の置き場所に書く（shared に書くと dev のものを上書きするため）。
   - `playwright.config.ts`：`E2E_HTTP_USER`・`E2E_HTTP_PASSWORD` でアクセス制限のかかった画面にも当てられるように。本番の画面でスモーク・法務の E2E 4本が通過。
-  - 残り：main 用の Stripe の Webhook の作成と main のビルドし直し、本番の DB への問題の投入（どちらも本番への書き込みのため、開発者の実行または許可を待つ）、本番の画面での登録・購入の確認。
+  - main 用の Stripe の Webhook を作成（開発者の許可。we_1UaFj5…、署名シークレットは /amplify/d2qyfr6ai85ouq/main/STRIPE_WEBHOOK_SECRET。shared には触れていない）。反映のため main をビルドし直し中（ジョブ2）。
+  - 本番の DB への問題の投入は、`seed` の決まり（本番には subCategory が未分類の問題を入れない）で135問とも外れ、何も書き込まれていない。分類は M8 で行うので、本番の問題の投入は M8 の後。決まりは弱めていない。
+  - アクセス制限のパスワードを開発者が変更（ユーザー名・パスワードとも kamokub）。2026-11-10 の終わりの時点では、新しいパスワードでまだ 401。main のビルドし直しの後に試し直す。
+  - 次にやること（2026-11-11〜）：
+    1. main のジョブ2が成功したか確かめ、新しいアクセス制限（kamokub / kamokub）で入れるか確かめる。だめなら Amplify のコンソールの設定を開発者と確認する
+    2. 本番の画面で新規登録し、確認コードのメールが SES（noreply@study-shiken.com）から届くか（開発者）
+    3. 本番の画面の料金ページで、テストカードで購入し、Webhook で有料になるか。解約も
+    4. 本番の画面にゲストの E2E を当てる（問題がないので、セットを使うテストは M8 の後）
+    5. 05-operations.md 2章・08-roadmap.md の M7 の完了条件を、実際の構成（fe.study-shiken.com、Cognito の URL の更新は不要）に合わせて直し、M7 を完了にする
 
