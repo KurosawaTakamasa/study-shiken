@@ -93,7 +93,8 @@ function StatList<K extends string>({
   note?: string;
 }) {
   return (
-    <section className="min-w-0 rounded-md border border-line bg-paper p-4">
+    // マイページでは白いカード（Card）の中に置かれるので、ここは影なしの枠だけにする（カードが二重に見えないように）
+    <section className="min-w-0 rounded-md border border-line p-4">
       <h3 className="mb-3 font-bold">{title}</h3>
       {stats.length === 0 ? (
         <p className="text-sm text-sub">まだ解答の記録がありません。</p>

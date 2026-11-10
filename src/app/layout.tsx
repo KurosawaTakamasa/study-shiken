@@ -3,6 +3,7 @@
   すべての画面に共通する「外枠」（ルートレイアウト）
   ================================================================
   <html> と <body> はここで1回だけ書き、各画面（page.tsx）は {children} の位置に入ります。
+  上から順に「ヘッダー → 各画面の本文（<main>）→ フッター」と並べます。
 
   日本語のサイトなので lang="ja" にしています。
   lang は、ブラウザの読み上げ機能や、日本語用の文字の選び方・改行の位置に使われます。
@@ -17,21 +18,25 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { AmplifyClient } from "@/components/AmplifyClient";
+import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { FULL_NAME, TAGLINE } from "@/lib/brand";
 
 import "./globals.css";
 
 /*
-  metadata ＝ ページの題名（ブラウザのタブに出る）や説明。
-  title.template の %s には、各画面で決めた題名が入ります（例：「問題プレビュー｜科目B演習」）。
-  アプリ名は未定のため、仮称にしています（docs/spec/00-overview.md の要確認事項 Q1）。
+  metadata ＝ ページの題名（ブラウザのタブや検索結果に出る）や説明。
+  title.default は、画面が自分で題名を決めていないとき（トップページなど）に使う題名です。
+  title.template の %s には、各画面で決めた題名が入ります
+  （例：「料金プラン｜しけんスタディ｜科目B模試」）。
+  名前は src/lib/brand.ts から読みます（名前を変えるときに、1か所を直せば済むように）。
 */
 export const metadata: Metadata = {
   title: {
-    default: "科目B演習（仮称）",
-    template: "%s｜科目B演習（仮称）",
+    default: FULL_NAME,
+    template: `%s｜${FULL_NAME}`,
   },
-  description: "基本情報技術者試験 科目B の演習アプリ。本番の CBT に近い画面で問題を解けます。",
+  description: TAGLINE,
 };
 
 /**
@@ -41,17 +46,25 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ja" className="h-full">
+      {/*
+        body を「縦に並べる flex」（flex flex-col）にし、高さを画面いっぱい以上（min-h-full）にしています。
+        フッターの側に mt-auto（上の余白を、余っている分だけ取る）を付けているので、
+        本文が短い画面（404 など）でも、フッターが画面の一番下に来ます。
+      */}
       <body className="flex min-h-full flex-col">
         {/*
           AmplifyClient で全体を包むと、どの画面からもログイン状態を読めるようになります。
-          Header は今の URL（usePathname）を読むので、Cache Components の決まりに従って
-          <Suspense> で囲んでいます（URL は、アクセスされるまで分からない値のため）。
+          Header と Footer は今の URL（usePathname）を読む（解答画面では出さないため）ので、
+          Cache Components の決まりに従って <Suspense> で囲んでいます（URL は、アクセスされるまで分からない値のため）。
         */}
         <AmplifyClient>
           <Suspense fallback={null}>
             <Header />
           </Suspense>
           {children}
+          <Suspense fallback={null}>
+            <Footer />
+          </Suspense>
         </AmplifyClient>
       </body>
     </html>

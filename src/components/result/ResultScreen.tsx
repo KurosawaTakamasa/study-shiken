@@ -7,7 +7,7 @@
 
     - 得点（模擬試験は1000点換算と合格ライン、練習は正解数）と、IRT についての注記
     - かかった時間
-    - 分野別の正答数・正答率
+    - 分野別の正答数・正答率（棒グラフと数字）
     - 問題番号ごとの正誤一覧（押すと、その問題の解説へ移動）
     - 全問の解説。「不正解の問題だけ」に絞り込める。「問題文を見る」で問題と解説を並べて表示
 
@@ -24,20 +24,26 @@
   正解・解説は、サーバーが返したものだけを表示します。見せてよいかどうかの判定は getReview（サーバー）が行い、
   この画面では判定しません（画面の判定は、開発者ツールで書き換えられてしまうため。CLAUDE.md の「絶対に守るルール」2）。
 
+  見た目は docs/design/guidelines.md（M5 のデザインの決まり）に合わせています。
+  正誤や合否は、色だけでなく「◯／×」などの記号と文字でも示します（色の見分けがつきにくい人にも伝わるように）。
+
   "use client" にしているのは、sessionStorage を読むこと、ログイン状態を見ること、
-  絞り込み・開閉のボタンがあるためです。
+  絞り込み・開閉のボタンや文字の大きさのスライダーがあるためです。
 */
 
 import { useAuthenticator } from "@aws-amplify/ui-react";
-import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
 
 import { formatDuration } from "../../../shared/exam-session";
 import type { CategoryStat } from "../../../shared/grading";
+import { FontScaleSlider } from "@/components/exam/FontScaleSlider";
 import { ExplanationView } from "@/components/question/ExplanationView";
 import { QuestionView } from "@/components/question/QuestionView";
+import { Button, LinkButton } from "@/components/ui/Button";
+import { Card, Notice, PageHeader } from "@/components/ui/Card";
 import { fetchReview } from "@/lib/api";
-import { loadAttemptResult, loadFontScale, loadGuestResult } from "@/lib/guest-storage";
+import { useFontScale } from "@/lib/font-scale";
+import { loadAttemptResult, loadGuestResult } from "@/lib/guest-storage";
 import { useMounted } from "@/lib/use-mounted";
 import type { AttemptResult, GuestResult } from "@/types/exam";
 import { CATEGORY_LABELS, SUB_CATEGORY_LABELS } from "@/types/question";
@@ -53,7 +59,21 @@ type ResultData = GuestResult | AttemptResult;
 
 /** 読み込み中の表示（いくつかの場所で同じものを出すので、部品にしておく） */
 function Loading() {
-  return <p className="p-8 text-center text-sub">読み込んでいます…</p>;
+  // role="status" ＝ 読み上げソフトに「いまの状態のお知らせ」として伝える
+  return (
+    <p className="p-8 text-center text-sub" role="status">
+      読み込んでいます…
+    </p>
+  );
+}
+
+/**
+ * 結果が表示できないとき（結果がない・ログインが要る・エラー）の、短いお知らせの画面。
+ *
+ * @param props.children お知らせの本文と、次に進むボタン
+ */
+function MessageScreen({ children }: { children: ReactNode }) {
+  return <main className="mx-auto w-full max-w-xl px-4 py-12">{children}</main>;
 }
 
 /**
@@ -82,12 +102,14 @@ export function ResultScreen({ attemptId }: { attemptId?: string }) {
     return <SavedResult key={attemptId} attemptId={attemptId} />;
   }
   return (
-    <main className="mx-auto max-w-xl px-4 py-16 text-center">
-      <p className="mb-4">表示できる結果がありません。結果は、提出したタブを閉じると消えます。</p>
-      <Link href="/mock" className="text-navy underline">
-        セットの一覧へ
-      </Link>
-    </main>
+    <MessageScreen>
+      <Notice kind="info" title="表示できる結果がありません">
+        <p className="mb-4">結果は、提出したタブを閉じると消えます。</p>
+        <LinkButton href="/mock" variant="secondary">
+          セットの一覧へ
+        </LinkButton>
+      </Notice>
+    </MessageScreen>
   );
 }
 
@@ -159,15 +181,12 @@ function SavedResult({ attemptId }: { attemptId: string }) {
 
   if (!signedIn) {
     return (
-      <main className="mx-auto max-w-xl px-4 py-16 text-center">
-        <p className="mb-4">受験の記録を見るには、ログインが必要です。</p>
-        <Link
-          href={`/login?next=/result/${encodeURIComponent(attemptId)}`}
-          className="inline-block rounded bg-navy px-4 py-2 font-bold text-white hover:bg-navy2"
-        >
-          ログインする
-        </Link>
-      </main>
+      <MessageScreen>
+        <Notice kind="info" title="ログインが必要です">
+          <p className="mb-4">受験の記録は、ログインすると見られます。</p>
+          <LinkButton href={`/login?next=/result/${encodeURIComponent(attemptId)}`}>ログインする</LinkButton>
+        </Notice>
+      </MessageScreen>
     );
   }
 
@@ -182,17 +201,17 @@ function SavedResult({ attemptId }: { attemptId: string }) {
       // 有料会員の話なら料金プランへ、それ以外（見つからない等）はマイページへ案内する
       const aboutPremium = state.message.includes("有料会員");
       return (
-        <main className="mx-auto max-w-xl px-4 py-16 text-center">
-          <p className="mb-4" role="alert">
-            {state.message}
-          </p>
-          <Link
-            href={aboutPremium ? "/pricing" : "/mypage"}
-            className="inline-block rounded bg-navy px-4 py-2 font-bold text-white hover:bg-navy2"
-          >
-            {aboutPremium ? "料金プランを見る" : "マイページへ"}
-          </Link>
-        </main>
+        <MessageScreen>
+          {/* kind="error" の Notice は role="alert" になり、読み上げソフトがすぐに読み上げる */}
+          <Notice kind={aboutPremium ? "info" : "error"} title="この結果は表示できません">
+            <p className="mb-4" role={aboutPremium ? "status" : undefined}>
+              {state.message}
+            </p>
+            <LinkButton href={aboutPremium ? "/pricing" : "/mypage"}>
+              {aboutPremium ? "料金プランを見る" : "マイページへ"}
+            </LinkButton>
+          </Notice>
+        </MessageScreen>
       );
     }
   }
@@ -207,8 +226,11 @@ function SavedResult({ attemptId }: { attemptId: string }) {
 function ResultView({ data }: { data: ResultData }) {
   // 受験IDがあれば、サーバーに保存されたログインユーザーの結果
   const attemptId = "attemptId" in data ? data.attemptId : undefined;
-  // 文字の大きさは、解答画面で選んだものを引き継ぐ（この部品はブラウザで表示が始まってから使われる）
-  const [fontScale] = useState(() => loadFontScale());
+  /*
+    文字の大きさは、解答画面と同じフック（useFontScale）で読み書きします。
+    解答画面で選んだ大きさが引き継がれ、ここで変えれば、次に解くときにも同じ大きさになります。
+  */
+  const [fontScale, setFontScale] = useFontScale();
   const [onlyWrong, setOnlyWrong] = useState(false);
   const [openQuestions, setOpenQuestions] = useState<Set<number>>(new Set()); // 「問題文を見る」を開いている問題番号
 
@@ -226,81 +248,64 @@ function ResultView({ data }: { data: ResultData }) {
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-8">
-      <h1 className="mb-1 text-2xl font-bold text-navy">結果：{data.title}</h1>
-      <p className="mb-6 text-sm text-sub">
-        提出：{new Date(data.submittedAt).toLocaleString("ja-JP")}　かかった時間：{formatDuration(data.durationSec)}
-      </p>
+      <PageHeader
+        title={`結果：${data.title}`}
+        description={`提出：${new Date(data.submittedAt).toLocaleString("ja-JP")}`}
+      />
 
       {"late" in data && data.late && (
         // 締め切り（終了時刻＋猶予）を過ぎて届いた提出は、保存されていた解答で採点している（02-data-model.md 2-7）
-        <p className="mb-4 rounded border border-accent bg-orange-50 px-3 py-2 text-sm" role="status">
-          時間を過ぎて届いたため、保存されていた解答で採点しました。
-        </p>
+        <Notice kind="warning" className="mb-6" data-testid="late-notice">
+          <p role="status">時間を過ぎて届いたため、保存されていた解答で採点しました。</p>
+        </Notice>
       )}
       {!attemptId && (
-        <p className="mb-4 text-sm text-sub">
-          この結果は保存されていません（このタブを閉じると消えます）。
-          <Link href="/login" className="text-navy underline">
-            ログインすると、結果を記録できます
-          </Link>
-          。
-        </p>
+        <Notice kind="info" className="mb-6" title="この結果は保存されていません">
+          <p className="mb-3 text-sm">このタブを閉じると消えます。ログインすると、結果を保存して、あとから見直せます。</p>
+          <LinkButton href="/login" variant="secondary">
+            ログインして結果を保存する
+          </LinkButton>
+        </Notice>
       )}
 
-      {/* 得点 */}
-      <section className="mb-6 rounded-md border border-line bg-paper p-5" aria-label="得点" data-testid="score">
-        {result.score !== null && result.maxScore !== null ? (
-          <>
-            <p className="text-3xl font-bold">
-              {result.score}
-              <span className="text-lg font-normal"> / {result.maxScore}点</span>
-              <span className="ml-3 text-base font-normal text-sub">
-                （{result.correctCount} / {result.total}問 正解）
-              </span>
-            </p>
-            <p className={`mt-1 font-bold ${result.passed ? "text-ok" : "text-ng"}`}>
-              {result.passed
-                ? `○ 合格ライン（${result.passLine}点）に到達しました`
-                : `合格ライン（${result.passLine}点）まで、あと${result.pointsToPass}点です`}
-            </p>
-            <p className="mt-2 text-xs text-sub">
-              本番の試験は IRT（項目応答理論。問題ごとの難しさなどをもとに点数を出す方法）で採点されるため、この点数は目安です。
-            </p>
-          </>
-        ) : (
-          <p className="text-3xl font-bold">
-            {result.correctCount}
-            <span className="text-lg font-normal"> / {result.total}問 正解</span>
-          </p>
-        )}
-      </section>
+      <ScoreCard result={result} durationSec={data.durationSec} />
 
       {/* 分野別 */}
-      <section className="mb-6 grid gap-4 sm:grid-cols-2">
-        <StatTable title="分野別" stats={result.byCategory} label={(k) => CATEGORY_LABELS[k]} />
-        <StatTable title="細かい分野別" stats={result.bySubCategory} label={(k) => SUB_CATEGORY_LABELS[k]} />
+      <section className="mb-8" aria-labelledby="stat-title">
+        <h2 id="stat-title" className="mb-3 text-lg font-bold text-navy">
+          分野別の正答率
+        </h2>
+        <div className="grid gap-4 md:grid-cols-2">
+          <StatBars title="分野" stats={result.byCategory} label={(k) => CATEGORY_LABELS[k]} />
+          <StatBars title="細かい分野" stats={result.bySubCategory} label={(k) => SUB_CATEGORY_LABELS[k]} />
+        </div>
       </section>
 
       {/* 正誤一覧 */}
-      <section className="mb-6" aria-labelledby="list-title">
-        <h2 id="list-title" className="mb-2 text-lg font-bold">
+      <section className="mb-8" aria-labelledby="list-title">
+        <h2 id="list-title" className="mb-1 text-lg font-bold text-navy">
           正誤一覧
         </h2>
-        <ol className="flex flex-wrap gap-1.5">
+        <p className="mb-3 text-sm text-sub">番号を押すと、その問題の解説へ移動します。</p>
+        {/*
+          grid の auto-fill ＝ 幅に入るだけ並べて、入りきらない分は次の行へ回す並べ方。
+          スマホ幅（375px）でも横にはみ出しません。
+        */}
+        <ol className="grid grid-cols-[repeat(auto-fill,minmax(3.5rem,1fr))] gap-2">
           {result.questions.map((q) => (
             <li key={q.no}>
               {/* # で始まるリンク：同じページの中の、その問題の解説へ移動する */}
               <a
                 href={`#q-${q.no}`}
                 onClick={() => setOnlyWrong(false)} // 絞り込み中に正解の問題を押しても、移動先があるようにする
-                className={`flex h-12 w-12 flex-col items-center justify-center rounded border-2 text-xs ${
-                  q.correct ? "border-ok text-ok" : "border-ng text-ng"
+                className={`flex min-h-14 flex-col items-center justify-center rounded-md border-2 bg-paper py-1 text-xs focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel ${
+                  q.correct ? "border-ok text-ok hover:bg-green-50" : "border-ng text-ng hover:bg-red-50"
                 }`}
                 aria-label={`問${q.no}、${q.correct ? "正解" : "不正解"}`}
               >
-                <span className="font-bold text-ink">{q.no}</span>
-                <span aria-hidden className="text-base leading-none">
-                  {q.correct ? "○" : "×"}
+                <span className="font-bold text-ink">問{q.no}</span>
+                <span className="font-bold">
+                  <span aria-hidden="true">{q.correct ? "◯" : "×"}</span> {q.correct ? "正解" : "不正解"}
                 </span>
               </a>
             </li>
@@ -310,76 +315,98 @@ function ResultView({ data }: { data: ResultData }) {
 
       {/* 全問の解説 */}
       <section aria-labelledby="expl-title">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 id="expl-title" className="text-lg font-bold">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <h2 id="expl-title" className="text-lg font-bold text-navy">
             解説
           </h2>
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={onlyWrong} onChange={(e) => setOnlyWrong(e.target.checked)} />
-            不正解の問題だけ表示する
-          </label>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            {/* 押せる範囲を広げるため、文字（label）全体を押せるようにし、高さも 44px にしている */}
+            <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={onlyWrong}
+                onChange={(e) => setOnlyWrong(e.target.checked)}
+                className="h-5 w-5 accent-navy"
+              />
+              不正解の問題だけ表示する
+            </label>
+            {/*
+              文字の大きさのスライダー（解答画面と同じ部品）。
+              この部品は解答画面の紺色の帯に置く前提で、つまみが白（accent-white）なので、紺色の枠で囲んでいます。
+            */}
+            <div className="flex min-h-11 items-center rounded-md bg-navy px-3 text-white">
+              <FontScaleSlider value={fontScale} onChange={setFontScale} />
+            </div>
+          </div>
         </div>
 
-        {shown.length === 0 && <p className="text-sub">不正解の問題はありません。全問正解です。</p>}
+        {shown.length === 0 && (
+          <Notice kind="success" title="不正解の問題はありません">
+            全問正解です。
+          </Notice>
+        )}
 
         {shown.map((q) => {
           const i = q.no - 1;
           const open = openQuestions.has(q.no);
           return (
-            <article
-              key={q.no}
-              id={`q-${q.no}`}
-              className="mb-6 scroll-mt-4 rounded-md border border-line bg-paper p-4 sm:p-5"
-              data-testid={`expl-${q.no}`}
-            >
-              <header className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line pb-2">
-                <span className="font-bold">問{q.no}</span>
-                <span className={`font-bold ${q.correct ? "text-ok" : "text-ng"}`}>
-                  {q.correct ? "○ 正解" : "× 不正解"}
-                </span>
-                <span className="text-sm">
-                  あなたの解答：{q.chosen ?? "未解答"}　正解：{q.answer}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => toggleQuestion(q.no)}
-                  aria-expanded={open}
-                  className="ml-auto rounded border border-line px-3 py-1 text-sm hover:border-navy"
-                >
-                  {open ? "問題文を閉じる" : "問題文を見る"}
-                </button>
-              </header>
-              {/* 問題文を開いたときは、大きい画面では左に問題・右に解説を並べる */}
-              <div className={open ? "grid gap-4 lg:grid-cols-2" : ""}>
-                {open && (
-                  <div className="min-w-0 border-line lg:border-r lg:pr-4">
-                    <QuestionView question={bodies[i]} number={q.no} fontScale={fontScale} />
+            /*
+              外側の div に id を付け、正誤一覧のリンク（#q-番号）の移動先にしています。
+              scroll-mt-4 ＝ 移動したとき、画面の上の端に少し余白を空ける。
+            */
+            <div key={q.no} id={`q-${q.no}`} className="mb-6 scroll-mt-4">
+              <Card as="article" aria-labelledby={`q-${q.no}-title`} data-testid={`expl-${q.no}`}>
+                <header className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line pb-3">
+                  <h3 id={`q-${q.no}-title`} className="text-lg font-bold">
+                    問{q.no}
+                  </h3>
+                  <span
+                    className={`rounded-md border-2 px-2 py-0.5 font-bold ${
+                      q.correct ? "border-ok bg-green-50 text-ok" : "border-ng bg-red-50 text-ng"
+                    }`}
+                  >
+                    {q.correct ? "◯ 正解" : "× 不正解"}
+                  </span>
+                  <span className="text-sm">
+                    あなたの解答：<span className="font-bold">{q.chosen ?? "未解答"}</span>　正解：
+                    <span className="font-bold">{q.answer}</span>
+                  </span>
+                  <Button
+                    variant="secondary"
+                    onClick={() => toggleQuestion(q.no)}
+                    aria-expanded={open}
+                    className="ml-auto text-sm"
+                  >
+                    {open ? "問題文を閉じる" : "問題文を見る"}
+                  </Button>
+                </header>
+                {/* 問題文を開いたときは、大きい画面では左に問題・右に解説を並べる */}
+                <div className={open ? "grid gap-4 lg:grid-cols-2" : ""}>
+                  {open && (
+                    <div className="min-w-0 border-line lg:border-r lg:pr-4">
+                      <QuestionView question={bodies[i]} number={q.no} fontScale={fontScale} />
+                    </div>
+                  )}
+                  <div className="min-w-0">
+                    <ExplanationView questionKey={keys[i]} fontScale={fontScale} />
                   </div>
-                )}
-                <div className="min-w-0">
-                  <ExplanationView questionKey={keys[i]} fontScale={fontScale} />
                 </div>
-              </div>
-            </article>
+              </Card>
+            </div>
           );
         })}
       </section>
 
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href={`/sets/${data.setId}`} className="rounded bg-navy px-4 py-2 font-bold text-white hover:bg-navy2">
-          もう一度解く
-        </Link>
+        <LinkButton href={`/sets/${data.setId}`}>もう一度解く</LinkButton>
         {/* 解いたモード（模擬試験か練習か）の一覧へ戻る */}
-        <Link
-          href={data.result.mode === "practice" ? "/practice" : "/mock"}
-          className="rounded border border-line bg-white px-4 py-2 hover:border-navy"
-        >
+        <LinkButton href={data.result.mode === "practice" ? "/practice" : "/mock"} variant="secondary">
           {data.result.mode === "practice" ? "練習" : "模擬試験"}の一覧へ
-        </Link>
+        </LinkButton>
         {attemptId && (
-          <Link href="/mypage" className="rounded border border-line bg-white px-4 py-2 hover:border-navy">
+          <LinkButton href="/mypage" variant="secondary">
             マイページへ
-          </Link>
+          </LinkButton>
         )}
       </div>
     </main>
@@ -387,13 +414,116 @@ function ResultView({ data }: { data: ResultData }) {
 }
 
 /**
- * 分野別の正答数・正答率の表。
+ * 得点のカード。
+ * 模擬試験は「得点 / 1000点」と、合格ライン（600点）に届いたか・あと何点かを大きく表示し、
+ * 合格ラインの位置に印を付けた棒で、今の得点との差が一目で分かるようにします。
+ * 練習は点数を付けない決まり（shared/grading.ts）なので、正解数だけを表示します。
  *
- * @param props.title 表の見出し
+ * @param props.result 採点の結果
+ * @param props.durationSec かかった時間（秒）
+ */
+function ScoreCard({ result, durationSec }: { result: ResultData["result"]; durationSec: number }) {
+  /*
+    模擬試験のときだけ、点数・満点・合格ラインがそろっている（練習は null）。
+    ここで1つにまとめておくと、下の表示で「null かもしれない」を何度も確かめずに済みます。
+  */
+  const points =
+    result.score !== null && result.maxScore !== null && result.passLine !== null
+      ? { score: result.score, max: result.maxScore, passLine: result.passLine }
+      : null;
+  const isPoints = points !== null;
+
+  return (
+    <Card as="section" className="mb-8" aria-labelledby="score-title" data-testid="score">
+      <h2 id="score-title" className="mb-2 text-lg font-bold text-navy">
+        得点
+      </h2>
+
+      {points ? (
+        <>
+          <div className="flex flex-wrap items-end gap-x-6 gap-y-2">
+            <p className="text-5xl font-bold text-ink tabular-nums">
+              {points.score}
+              <span className="text-xl font-normal"> / {points.max}点</span>
+            </p>
+            {/* 合否は色だけでなく、◯／▲ の記号と文字で示す */}
+            <p
+              className={`rounded-md border-2 px-3 py-1 text-lg font-bold ${
+                result.passed ? "border-ok bg-green-50 text-ok" : "border-ng bg-red-50 text-ng"
+              }`}
+            >
+              {result.passed
+                ? `◯ 合格ライン（${points.passLine}点）に到達しました`
+                : `▲ 合格ライン（${points.passLine}点）まで、あと${result.pointsToPass}点です`}
+            </p>
+          </div>
+
+          {/*
+            得点の棒。合格ラインの位置に縦の線を引きます。
+            数字は上に文字で書いてあるので、この棒は見た目の補助として aria-hidden（読み上げない）にしています。
+          */}
+          <div aria-hidden="true" className="mt-5 mb-1">
+            <div className="relative h-4 rounded-full bg-bg">
+              <div
+                className={`h-4 rounded-full ${result.passed ? "bg-ok" : "bg-ng"}`}
+                style={{ width: `${(points.score / points.max) * 100}%` }}
+              />
+              <div
+                className="absolute -top-1 h-6 w-0.5 bg-ink"
+                style={{ left: `${(points.passLine / points.max) * 100}%` }}
+              />
+            </div>
+            <div className="relative h-5 text-xs text-sub">
+              <span
+                className="absolute -translate-x-1/2 whitespace-nowrap"
+                style={{ left: `${(points.passLine / points.max) * 100}%` }}
+              >
+                合格ライン {points.passLine}点
+              </span>
+            </div>
+          </div>
+        </>
+      ) : (
+        <p className="text-5xl font-bold text-ink tabular-nums">
+          {result.correctCount}
+          <span className="text-xl font-normal"> / {result.total}問 正解</span>
+        </p>
+      )}
+
+      {/* dl ＝ 「項目名（dt）と値（dd）」の組を並べるときの HTML の要素 */}
+      <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-2 border-t border-line pt-3">
+        {isPoints && (
+          <div className="flex items-baseline gap-2">
+            <dt className="text-sm text-sub">正解した問題</dt>
+            <dd className="text-lg font-bold tabular-nums">
+              {result.correctCount} / {result.total}問
+            </dd>
+          </div>
+        )}
+        <div className="flex items-baseline gap-2">
+          <dt className="text-sm text-sub">かかった時間</dt>
+          <dd className="text-lg font-bold tabular-nums">{formatDuration(durationSec)}</dd>
+        </div>
+      </dl>
+
+      {isPoints && (
+        <p className="mt-3 text-sm text-sub">
+          本番の試験は IRT（項目応答理論。問題ごとの難しさなどをもとに点数を出す方法）で採点されるため、この点数は目安です。
+        </p>
+      )}
+    </Card>
+  );
+}
+
+/**
+ * 分野別の正答数・正答率を、棒と数字で表示する。
+ * 棒は見た目の補助で、正答数と正答率は文字でも書きます（棒だけだと、読み上げソフトや色の見分けに頼ることになるため）。
+ *
+ * @param props.title 見出し
  * @param props.stats 分野ごとの集計（shared/grading.ts の tally の結果）
  * @param props.label 分野のキーから、表示する日本語を返す関数
  */
-function StatTable<K extends string>({
+function StatBars<K extends string>({
   title,
   stats,
   label,
@@ -403,28 +533,26 @@ function StatTable<K extends string>({
   label: (key: K) => string;
 }) {
   return (
-    <div className="rounded-md border border-line bg-paper p-4">
-      <h2 className="mb-2 font-bold">{title}</h2>
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="border-b border-line text-left text-sub">
-            <th className="py-1 font-normal">分野</th>
-            <th className="py-1 text-right font-normal">正解 / 問題数</th>
-            <th className="py-1 text-right font-normal">正答率</th>
-          </tr>
-        </thead>
-        <tbody>
-          {stats.map((s) => (
-            <tr key={s.key} className="border-b border-line last:border-0">
-              <td className="py-1">{label(s.key)}</td>
-              <td className="py-1 text-right tabular-nums">
-                {s.correct} / {s.total}
-              </td>
-              <td className="py-1 text-right tabular-nums">{Math.round(s.rate * 100)}%</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <Card>
+      <h3 className="mb-3 font-bold">{title}</h3>
+      <ul className="space-y-3">
+        {stats.map((s) => {
+          const percent = Math.round(s.rate * 100);
+          return (
+            <li key={s.key}>
+              <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
+                <span>{label(s.key)}</span>
+                <span className="tabular-nums">
+                  {s.correct} / {s.total}問　<span className="font-bold">{percent}%</span>
+                </span>
+              </div>
+              <div aria-hidden="true" className="h-2.5 rounded-full bg-bg">
+                <div className="h-2.5 rounded-full bg-navy" style={{ width: `${percent}%` }} />
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </Card>
   );
 }

@@ -10,16 +10,19 @@
 import { Suspense } from "react";
 
 import { LoginScreen } from "./LoginScreen";
+import { PageHeader } from "@/components/ui/Card";
 
 export const metadata = { title: "ログイン" };
 
+/** ログイン画面（見出しと、ブラウザ側の部品 LoginScreen を並べる） */
 export default function LoginPage() {
   return (
     <main className="mx-auto w-full max-w-md px-4 py-10">
-      <h1 className="mb-2 text-2xl font-bold text-navy">ログイン・新規登録</h1>
-      <p className="mb-6 text-sm text-sub">
-        ログインすると、解答の途中保存と結果の記録ができます。メールアドレスとパスワードで登録できます。
-      </p>
+      {/* 画面の一番上の見出し（h1）と説明は、どの画面も共通の部品 PageHeader で出す（docs/design/guidelines.md） */}
+      <PageHeader
+        title="ログイン・新規登録"
+        description="登録すると、解いた結果が保存され、マイページで成績や間違えた問題を振り返れます。メールアドレスとパスワードだけで、無料で登録できます。"
+      />
       <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
         <LoginScreen />
       </Suspense>

@@ -44,14 +44,14 @@ function formatDateTime(iso: string): string {
 }
 
 /**
- * 得点の表示を作る。
+ * 得点の表示を作る（マイページの概要「最新の結果」でも使うので export している）。
  *   模擬試験 … 「720点（14/20問）」（1000点換算の得点と、正解数）
  *   練習     … 「3/5問 正解」（練習は点数を付けないため、正解数だけ）
  *
  * @param a 受験1回分の記録
  * @returns 得点の文字列
  */
-function formatScore(a: AttemptRow): string {
+export function formatScore(a: AttemptRow): string {
   if (a.mode === "mock" && a.score !== null) {
     return `${a.score}点（${a.correctCount}/${a.total}問）`;
   }
@@ -77,7 +77,7 @@ export function AttemptHistory({ attempts }: { attempts: AttemptRow[] }) {
           <Link href="/practice" className="text-navy underline">
             練習
           </Link>
-          で、問題を解いてみましょう。
+          で、問題を解いてみよう。
         </p>
       </div>
     );
@@ -95,7 +95,8 @@ export function AttemptHistory({ attempts }: { attempts: AttemptRow[] }) {
             */}
             <Link
               href={`/result/${a.attemptId}`}
-              className="block rounded border border-line bg-paper p-3 hover:border-navy focus-visible:outline-2 focus-visible:outline-navy"
+              // フォーカスの枠は、ボタン（buttonClass）と同じ sel の色にそろえる（docs/design/guidelines.md）
+              className="block min-h-11 rounded-md border border-line bg-paper p-3 transition-colors hover:border-navy hover:bg-bg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
             >
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-sub">
                 {/*
@@ -121,6 +122,10 @@ export function AttemptHistory({ attempts }: { attempts: AttemptRow[] }) {
                 </span>
                 <span className="text-sub">かかった時間：{formatDuration(a.durationSec)}</span>
               </div>
+              {/* 「押すと見直せる」ことを文字でも示す（カード全体がリンクだと気づきにくいため）。矢印は読み上げない */}
+              <p className="mt-1 text-right text-xs font-bold text-navy">
+                結果を見直す<span aria-hidden="true"> ›</span>
+              </p>
             </Link>
           </li>
         );

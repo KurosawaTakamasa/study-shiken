@@ -8,6 +8,7 @@
     - reviewPolicy   … 過去の受験の見直しで、どこまで見せるか（無料会員の抜け道がないこと）
     - examCountdown  … 受験日まであと何日か（日本の日付で数える）
     - parseExamDate  … 画面から届いた受験日の確認
+    - parseFontScale … 画面から届いた文字の大きさ（%）の確認（M5）
 */
 import { describe, expect, it } from "vitest";
 
@@ -15,7 +16,9 @@ import { addDays } from "./date";
 import {
   EXAM_DATE_MAX_DAYS,
   examCountdown,
+  FONT_SCALE_LIMITS,
   parseExamDate,
+  parseFontScale,
   reviewPolicy,
   tallyAnswers,
   wrongQuestions,
@@ -277,5 +280,35 @@ describe("parseExamDate（画面から届いた受験日を確かめる）", () 
     expect(last).toBe("2028-11-08");
     expect(parseExamDate(last, now)).toBe(last);
     expect(() => parseExamDate("2028-11-09", now)).toThrow(/2年以内/);
+  });
+});
+
+// ---------------------------------------------------------------
+// parseFontScale
+// ---------------------------------------------------------------
+
+describe("parseFontScale（画面から届いた文字の大きさを確かめる）", () => {
+  it("null・undefined は「削除」（null を返す）", () => {
+    expect(parseFontScale(null)).toBeNull();
+    expect(parseFontScale(undefined)).toBeNull();
+  });
+
+  it("80〜150 の10刻みの整数は、そのまま返す（両端も含む）", () => {
+    expect(FONT_SCALE_LIMITS).toEqual({ min: 80, max: 150, step: 10 });
+    for (const ok of [80, 90, 100, 110, 120, 130, 140, 150]) {
+      expect(parseFontScale(ok)).toBe(ok);
+    }
+  });
+
+  it("範囲の外・10刻みでない・整数でない値は断る", () => {
+    for (const bad of [70, 75, 155, 160, 85, 101, 100.5, 0, -100, NaN, Infinity]) {
+      expect(() => parseFontScale(bad)).toThrow(/80〜150 の 10 刻み/);
+    }
+  });
+
+  it("数でないもの（文字列の \"100\"・真偽値・オブジェクトなど）は断る", () => {
+    for (const bad of ["100", "", true, {}, [100]]) {
+      expect(() => parseFontScale(bad)).toThrow(/80〜150 の 10 刻み/);
+    }
   });
 });

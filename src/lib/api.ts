@@ -328,15 +328,15 @@ export async function fetchMyStats(): Promise<MyStats> {
 }
 
 /**
- * 本人の設定（受験日）を読む。まだ設定していなければ受験日は null。
+ * 本人の設定（受験日・文字の大きさ）を読む。まだ設定していない項目は null。
  * UserSettings は「本人だけが読める」認可ルールで、id は本人の sub です。
  */
 export async function fetchMySettings(): Promise<MySettings> {
   const session = await fetchAuthSession();
   const sub = session.tokens?.idToken?.payload.sub;
-  if (!sub) return { examDate: null };
+  if (!sub) return { examDate: null, fontScale: null };
   const res = await client.models.UserSettings.get({ id: sub }, { authMode: "userPool" });
-  return { examDate: res.data?.examDate ?? null };
+  return { examDate: res.data?.examDate ?? null, fontScale: res.data?.fontScale ?? null };
 }
 
 /**
@@ -347,5 +347,17 @@ export async function fetchMySettings(): Promise<MySettings> {
  */
 export async function saveExamDate(examDate: string | null): Promise<MySettings> {
   const res = await client.mutations.updateMySettings({ examDate }, { authMode: "userPool" });
+  return unwrap<MySettings>(res);
+}
+
+/**
+ * 問題文の文字の大きさを保存する（ログイン中の人だけ。M5）。
+ * fontScale だけを送り、examDate は送らない（省略した項目は、サーバーが今の値のまま残す）。
+ *
+ * @param scale 文字の大きさ（%。80〜150 の10刻み）。null なら消す
+ * @returns 保存したあとの設定（受験日の今の値も入っている）
+ */
+export async function saveFontScaleSetting(scale: number | null): Promise<MySettings> {
+  const res = await client.mutations.updateFontScale({ fontScale: scale }, { authMode: "userPool" });
   return unwrap<MySettings>(res);
 }

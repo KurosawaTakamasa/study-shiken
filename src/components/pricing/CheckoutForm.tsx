@@ -18,6 +18,8 @@
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 
+import { Notice } from "@/components/ui/Card";
+
 // ---------------------------------------------------------------
 // Stripe.js の型（使う部分だけ）
 // ---------------------------------------------------------------
@@ -130,12 +132,18 @@ export function CheckoutForm({ clientSecret, onConfirmed }: { clientSecret: stri
     <div>
       {/* Stripe.js の読み込み。onReady は、読み込みが終わったとき（読み込み済みのときも）に呼ばれる */}
       <Script src="https://js.stripe.com/dahlia/stripe.js" onReady={() => setScriptReady(true)} />
-      {!scriptReady && <p className="text-sub">支払いフォームを読み込んでいます…</p>}
-      <div ref={containerRef} data-testid="checkout-form" />
-      {error && (
-        <p className="mt-3 text-sm text-ng" role="alert">
-          {error}
+      {!scriptReady && (
+        <p role="status" className="text-sub">
+          支払いフォームを読み込んでいます…
         </p>
+      )}
+      {/* この枠の中に Stripe のフォーム（iframe）が入る。中の見た目は上の APPEARANCE で決まり、ここの CSS は届かない */}
+      <div ref={containerRef} data-testid="checkout-form" className="min-h-40" />
+      {error && (
+        // Notice の error は、自動で role="alert"（読み上げソフトがすぐに読む）になる
+        <Notice kind="error" className="mt-3">
+          <p>{error}</p>
+        </Notice>
       )}
     </div>
   );

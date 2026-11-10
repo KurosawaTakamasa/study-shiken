@@ -64,7 +64,8 @@ export type ReviewResponse =
 
 /** 本人の設定（UserSettings のうち、画面に出す項目） */
 export type MySettings = {
-  examDate: string | null; // 受験日 "YYYY-MM-DD"
+  examDate: string | null; //  受験日 "YYYY-MM-DD"
+  fontScale: number | null; // 問題文の文字の大きさ（%。80〜150 の10刻み）。保存していなければ null（M5）
 };
 
 /** カウントダウンの表示に使う型（shared/my-stats.ts の再エクスポート） */

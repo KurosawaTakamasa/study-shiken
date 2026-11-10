@@ -18,6 +18,11 @@
        - 正しい日付は保存され、本人の UserSettings で読める（他人からは読めない）
        - 形の誤り・過去の日付は断られる。null で削除できる。ゲストは呼べない
        - クライアントから UserSettings を直接作る・書き換える API はない
+    4. updateFontScale（文字の大きさの保存。M5。受験日と別の API にした理由は update-my-settings/handler.ts）
+       - 80〜150 の10刻みは保存され、本人の UserSettings で読める
+       - 範囲の外・10刻みでない値（75・155・85）は断られ、保存済みの値は変わらない
+       - fontScale だけ送っても examDate は消えない。examDate だけ送っても fontScale は消えない
+       - null を送ると、その項目だけが消える
 
   受験の記録は、画面と同じ本物の API（startSession → submitAttempt）で作ります。
   テスト用の利用者は、ほかのテストと混ざらないように、マイページ専用の名前で作ります。
@@ -350,4 +355,70 @@ describe("updateMySettings（受験日の保存）", () => {
       await expect(client.graphql({ query })).rejects.toBeTruthy();
     });
   }
+});
+
+// ---------------------------------------------------------------
+// updateFontScale（文字の大きさの保存。M5）
+// ---------------------------------------------------------------
+
+describe("updateFontScale（文字の大きさの保存）", () => {
+  const fromToday = (days: number) => addDays(jstDate(new Date()), days);
+
+  /** 本人の UserSettings を直接読む（Lambda の返り値だけでなく、本当に保存されたかを確かめるため） */
+  async function stored() {
+    const res = await client.models.UserSettings.get({ id: free.sub });
+    return { examDate: res.data?.examDate ?? null, fontScale: res.data?.fontScale ?? null };
+  }
+
+  it("fontScale を保存して読める（返り値は保存後の設定）", async () => {
+    await loginAs(free);
+    const res = unwrap(await client.mutations.updateFontScale({ fontScale: 120 }));
+    expect(res.fontScale).toBe(120);
+    expect((await stored()).fontScale).toBe(120);
+  });
+
+  it("範囲の外・10刻みでない値（75・155・85）は断られ、保存済みの値は変わらない", async () => {
+    await loginAs(free);
+    for (const bad of [75, 155, 85]) {
+      await expect(client.mutations.updateFontScale({ fontScale: bad }).then(unwrap)).rejects.toThrow(
+        /80〜150 の 10 刻み/,
+      );
+    }
+    expect((await stored()).fontScale).toBe(120);
+  });
+
+  it("fontScale だけを保存しても、examDate は消えない", async () => {
+    await loginAs(free);
+    const date = fromToday(45);
+    unwrap(await client.mutations.updateMySettings({ examDate: date }));
+
+    const res = unwrap(await client.mutations.updateFontScale({ fontScale: 140 }));
+    // 返り値にも、送らなかった examDate の今の値が入っている
+    expect(res).toEqual({ examDate: date, fontScale: 140 });
+    expect(await stored()).toEqual({ examDate: date, fontScale: 140 });
+  });
+
+  it("examDate だけを保存しても、fontScale は消えない", async () => {
+    await loginAs(free);
+    const date = fromToday(60);
+    const res = unwrap(await client.mutations.updateMySettings({ examDate: date }));
+    expect(res).toEqual({ examDate: date, fontScale: 140 });
+    expect(await stored()).toEqual({ examDate: date, fontScale: 140 });
+  });
+
+  it("examDate に null を送ると受験日だけが消え、fontScale は残る", async () => {
+    await loginAs(free);
+    const res = unwrap(await client.mutations.updateMySettings({ examDate: null }));
+    expect(res).toEqual({ examDate: null, fontScale: 140 });
+    expect(await stored()).toEqual({ examDate: null, fontScale: 140 });
+  });
+
+  it("fontScale に null を送ると文字の大きさだけが消え、examDate は残る", async () => {
+    await loginAs(free);
+    const date = fromToday(30);
+    unwrap(await client.mutations.updateMySettings({ examDate: date }));
+    const res = unwrap(await client.mutations.updateFontScale({ fontScale: null }));
+    expect(res).toEqual({ examDate: date, fontScale: null });
+    expect(await stored()).toEqual({ examDate: date, fontScale: null });
+  });
 });

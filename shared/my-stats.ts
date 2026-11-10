@@ -9,6 +9,7 @@
     reviewPolicy     … 過去の受験の「見直し」で、どこまで見せてよいか
     examCountdown    … 受験日まであと何日か（日本の日付で数える）
     parseExamDate    … 画面から届いた受験日の形を確かめる
+    parseFontScale   … 画面から届いた文字の大きさ（%）を確かめる（M5）
 */
 
 import { addDays, jstDate } from "./date";
@@ -199,5 +200,41 @@ export function parseExamDate(value: unknown, now: Date): string | null {
   const today = jstDate(now);
   if (value < today) throw new Error("受験日には、今日より前の日付は選べません");
   if (value > addDays(today, EXAM_DATE_MAX_DAYS)) throw new Error("受験日は2年以内の日付を選んでください");
+  return value;
+}
+
+// ---------------------------------------------------------------
+// 文字の大きさ（M5。docs/spec/03-features.md 2-2）
+// ---------------------------------------------------------------
+
+/**
+  文字の大きさ（%）として受け付ける範囲と刻み。
+  画面側の src/lib/guest-storage.ts の FONT_SCALE_MIN・MAX・STEP と同じ値です。
+  shared は Lambda からも使うため、画面側（src/）のファイルを読み込めないので、ここにも書いています。
+  片方を変えるときは、もう片方も合わせて変えてください。
+*/
+export const FONT_SCALE_LIMITS = { min: 80, max: 150, step: 10 } as const;
+
+/**
+ * 画面から届いた文字の大きさ（%）を確かめる。
+ * サーバー（updateMySettings）は画面を通さずに直接呼ぶこともできるので、
+ * スライダーの範囲の外の値（例：9999）が保存されて、画面が崩れることがないよう、ここで断ります。
+ *
+ * @param value 80〜150 の10刻みの整数か、削除なら null・undefined
+ * @returns 確かめた文字の大きさ（削除なら null）
+ * @throws 数でない・整数でない・範囲の外・10刻みでないならエラー
+ */
+export function parseFontScale(value: unknown): number | null {
+  if (value === null || value === undefined) return null;
+  const { min, max, step } = FONT_SCALE_LIMITS;
+  if (
+    typeof value !== "number" ||
+    !Number.isInteger(value) ||
+    value < min ||
+    value > max ||
+    (value - min) % step !== 0
+  ) {
+    throw new Error(`文字の大きさは ${min}〜${max} の ${step} 刻みで指定してください`);
+  }
   return value;
 }

@@ -3,7 +3,8 @@
   /sets/[setId]：開始画面
   ================================================================
   セット名・問題数・構成（分野ごとの問題数）・標準の試験時間を表示し、
-  試験時間を選んで開始します（docs/spec/03-features.md 2-1）。
+  試験時間を選んで開始します（docs/spec/03-features.md 2-1、見た目は docs/design/guidelines.md）。
+  解く前に知っておきたいこと（時間は閉じても進む、途中の解答は保存される、など）も、ここで説明します。
 
   [setId] のように角かっこで囲んだフォルダ名は「動的ルート」です。
   /sets/mock-01 も /sets/practice-02 も、この1つのファイルで表示し、
@@ -18,8 +19,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { Card, PageHeader } from "@/components/ui/Card";
 import { countByCategory, getAllSets, getSet, minutesLabel, MODE_PAGES } from "@/lib/sets";
 import { CATEGORY_LABELS } from "@/types/question";
+
+import { SCORING_RULES } from "../../../../shared/grading";
 
 import { StartForm } from "./StartForm";
 
@@ -50,7 +54,7 @@ export async function generateMetadata({ params }: PageProps<"/sets/[setId]">) {
  */
 export default function SetStartPage({ params }: PageProps<"/sets/[setId]">) {
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 py-8">
+    <main className="mx-auto w-full max-w-3xl px-4 py-8">
       <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
         {params.then(({ setId }) => (
           <SetDetail setId={setId} />
@@ -82,29 +86,67 @@ async function SetDetail({ setId }: { setId: string }) {
     .join("・");
 
   const list = MODE_PAGES[set.mode];
+  const rule = SCORING_RULES[set.mode];
 
   return (
     <>
-      <p className="mb-2 text-sm">
+      <p className="mb-3 text-sm">
         <Link href={list.href} className="text-navy underline">
           {list.title}の一覧へ戻る
         </Link>
       </p>
-      <h1 className="mb-4 text-2xl font-bold text-navy">{set.title}</h1>
+      <PageHeader title={set.title} description={list.description} />
 
-      {/* dl ＝ 「項目名と値」の組を並べる HTML の部品（dt が項目名、dd が値） */}
-      <dl className="mb-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-md border border-line bg-paper p-4">
-        <dt className="text-sub">問題数</dt>
-        <dd>{set.questionIds.length}問</dd>
-        <dt className="text-sub">構成</dt>
-        <dd>{composition}</dd>
-        <dt className="text-sub">標準の試験時間</dt>
-        <dd>{minutesLabel(set.minutes)}</dd>
-        <dt className="text-sub">利用</dt>
-        <dd>{set.isFree ? "無料（ログインなしでも解けます）" : "🔒 有料会員向け"}</dd>
-        <dt className="text-sub">採点</dt>
-        <dd>{set.mode === "mock" ? "1000点満点（600点で合格ライン）" : `正解数（${set.questionIds.length}問中）`}</dd>
-      </dl>
+      {/* section には見出しを付け、aria-labelledby で結ぶ（読み上げソフトで「どのまとまりか」が伝わるように） */}
+      <Card as="section" aria-labelledby="set-info-heading" className="mb-8">
+        <h2 id="set-info-heading" className="mb-3 text-lg font-bold text-navy">
+          セットの内容
+        </h2>
+        {/*
+          dl ＝ 「項目名と値」の組を並べる HTML の部品（dt が項目名、dd が値）。
+          スマホ幅では項目名と値を縦に、広い画面では横に並べます（sm: は「幅 640px 以上のとき」の意味）。
+        */}
+        <dl className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-[auto_1fr] sm:gap-y-2">
+          <dt className="text-sm text-sub sm:text-base">問題数</dt>
+          <dd className="mb-2 font-bold sm:mb-0">{set.questionIds.length}問</dd>
+          <dt className="text-sm text-sub sm:text-base">構成</dt>
+          <dd className="mb-2 sm:mb-0">{composition}</dd>
+          <dt className="text-sm text-sub sm:text-base">標準の試験時間</dt>
+          <dd className="mb-2 sm:mb-0">{minutesLabel(set.minutes)}</dd>
+          <dt className="text-sm text-sub sm:text-base">利用</dt>
+          <dd className="mb-2 sm:mb-0">
+            {/* 無料・有料は、色だけでなく記号と文字で示す */}
+            {set.isFree ? "無料（ログインしなくても解けます）" : "🔒 有料会員向け"}
+          </dd>
+          <dt className="text-sm text-sub sm:text-base">採点</dt>
+          <dd>
+            {rule.kind === "points"
+              ? `${rule.maxScore}点満点（${rule.passLine}点で合格ライン）`
+              : `正解数（${set.questionIds.length}問中）`}
+          </dd>
+        </dl>
+      </Card>
+
+      <section aria-labelledby="notes-heading" className="mb-8">
+        <h2 id="notes-heading" className="mb-3 text-lg font-bold text-navy">
+          解く前に知っておきたいこと
+        </h2>
+        {/* 今の解答画面の動き（src/app/exam/[sessionId]/ExamScreen.tsx）を、そのまま説明しています */}
+        <ul className="list-disc space-y-2 pl-6">
+          <li>
+            試験時間を決めて始めると、画面を閉じている間も時間は進みます。時間になると、それまでの解答で自動的に提出されます。
+          </li>
+          <li>
+            解答は途中でも保存されます。閉じてしまっても、この画面の「続きから再開する」から続けられます（ログインしているときはアカウントに、ログインしていないときはこのブラウザに保存されます）。
+          </li>
+          <li>ログインしていないときに保存できる「解答中のセット」は、1つだけです。</li>
+          {rule.kind === "points" && (
+            <li>
+              本番の試験は、問題ごとの難しさなども考えて点数を決める方式（IRT）で採点されます。ここでの点数は目安です。
+            </li>
+          )}
+        </ul>
+      </section>
 
       <StartForm
         setId={set.id}

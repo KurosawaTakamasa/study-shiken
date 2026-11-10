@@ -17,11 +17,11 @@
     （表示する中身は本人の間違えた問題の一覧だけで、正解や解説は含まないので、ブラウザに送っても問題ありません）
 */
 
-import Link from "next/link";
 import { useState } from "react";
 
 import { jstDate } from "../../../shared/date";
 import type { WrongQuestion } from "../../../shared/my-stats";
+import { Button, LinkButton } from "@/components/ui/Button";
 import { CATEGORY_LABELS, DIFFICULTY_LABELS, SUB_CATEGORY_LABELS, UNCLASSIFIED } from "@/types/question";
 
 /** 最初に表示する件数。長すぎる一覧でページが重く・読みにくくならないように */
@@ -63,13 +63,12 @@ export function WrongList({ wrong }: { wrong: WrongQuestion[] }) {
         まだ克服していない問題：<span className="font-bold tabular-nums">{notOvercome}問</span>
         <span className="text-sub">（全部で{wrong.length}問）</span>
       </p>
-      <p className="mb-3 text-sm">
-        <Link href="/single" className="text-navy underline">
-          1問ずつモードの「間違えた問題を解き直す」で解き直せます
-        </Link>
-      </p>
+      <p className="mb-2 text-sm text-sub">1問ずつモードの「間違えた問題を解き直す」で、まとめて解き直せます。</p>
+      <LinkButton href="/single" variant="secondary" className="mb-4">
+        1問ずつモードで解き直す
+      </LinkButton>
 
-      <ul className="divide-y divide-line rounded-md border border-line bg-paper">
+      <ul className="divide-y divide-line rounded-md border border-line">
         {shown.map((w) => (
           <li key={w.questionId} className="px-4 py-3">
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -99,13 +98,9 @@ export function WrongList({ wrong }: { wrong: WrongQuestion[] }) {
       </ul>
 
       {!showAll && wrong.length > INITIAL_COUNT && (
-        <button
-          type="button"
-          onClick={() => setShowAll(true)}
-          className="mt-3 rounded border border-line bg-paper px-4 py-2 text-sm hover:border-navy"
-        >
+        <Button variant="secondary" onClick={() => setShowAll(true)} className="mt-3">
           すべて表示（あと{wrong.length - INITIAL_COUNT}問）
-        </button>
+        </Button>
       )}
     </div>
   );

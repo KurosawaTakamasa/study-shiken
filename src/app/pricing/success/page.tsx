@@ -6,16 +6,19 @@
   有料になるのは、Stripe からの通知（Webhook）をサーバーが受け取ったときだけです。
   この画面を開いただけでは有料になりません（URL はだれでも開けるため）。
   通知が届いて権利が反映されるまで、数秒おきに確かめて表示します（SuccessScreen）。
+  見出しは、どの画面も共通の部品 PageHeader で作ります（docs/design/guidelines.md）。
 */
 
 import { SuccessScreen } from "./SuccessScreen";
+import { PageHeader } from "@/components/ui/Card";
 
 export const metadata = { title: "お支払いありがとうございます" };
 
+/** 支払いのあとのページ */
 export default function PricingSuccessPage() {
   return (
-    <main className="mx-auto w-full max-w-xl px-4 py-12">
-      <h1 className="mb-4 text-2xl font-bold text-navy">お支払いありがとうございます</h1>
+    <main className="mx-auto w-full max-w-3xl px-4 py-8">
+      <PageHeader title="お支払いありがとうございます" />
       <SuccessScreen />
     </main>
   );

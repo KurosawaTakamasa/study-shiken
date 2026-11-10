@@ -16,6 +16,8 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
+import { buttonClass } from "@/components/ui/Button";
+
 /**
  * 確認ダイアログ。
  *
@@ -71,15 +73,16 @@ export function ConfirmDialog({
           {title}
         </h2>
         <div className="mb-5 text-sm">{children}</div>
-        <div className="flex justify-end gap-2">
-          <button type="button" onClick={onCancel} className="rounded border border-line px-4 py-2 hover:bg-bg">
+        {/*
+          ボタンは共通の見た目（buttonClass）を使う。高さ 44px 以上で押しやすく、Tab で選んだときに枠が出る。
+          「やめる」を左、「実行する」を右に置く（本番の CBT の確認画面と同じく、進む操作を右にそろえる）。
+          スマホ幅で文字が長くても、はみ出さずに折り返せるように flex-wrap にしている。
+        */}
+        <div className="flex flex-wrap justify-end gap-2">
+          <button type="button" onClick={onCancel} className={buttonClass("secondary")}>
             {cancelLabel}
           </button>
-          <button
-            type="button"
-            onClick={onConfirm}
-            className="rounded bg-navy px-4 py-2 font-bold text-white hover:bg-navy2"
-          >
+          <button type="button" onClick={onConfirm} className={buttonClass("primary")}>
             {confirmLabel}
           </button>
         </div>

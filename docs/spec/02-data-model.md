@@ -121,6 +121,7 @@ type QuestionKey = {
 | `getReview(attemptId)` | query | 本人 | 過去の受験の解答・正解・解説（AnswerHistory の `attemptId` GSI で取得）。有料会員は全部。無料会員は直近1回のみで、そのセットが有料なら得点と正誤だけ（解説なし。2026-11-09 開発者の決定。解約後に有料セットの解説を見られる抜け道を作らないため）。解説つきのときは、**今の正解で採点し直して**表示する（問題の正解を直したあとは、提出時の得点と違って見えることがある） |
 | `getMyStats()` | query | ログインユーザー | M9 で追加。受験の履歴（新しい順）・模擬試験の得点の推移・細かい分野別と難易度別の正答率・間違えた問題（克服済みつき）。解答の記録だけでは問題の分類が分からないので、サーバーで問題の情報と合わせて集計する。無料会員には直近1回の受験だけを返す |
 | `updateMySettings(examDate)` | mutation | ログインユーザー | M9 で追加。本人の受験日を保存（空なら削除）。`id` は必ずログイン情報の sub。日付は `shared/my-stats.ts` の `parseExamDate`（今日より前・2年より先・存在しない日付は断る） |
+| `updateFontScale(fontScale)` | mutation | ログインユーザー | M5 で追加。本人の文字の大きさ（80〜150 の10刻み、null で削除）。中身は updateMySettings と同じ Lambda。受験日と別の API にしたのは、1つの API で両方を受け取ると、送らなかった引数も null として Lambda に届き、「消す」と区別できないため（2026-11-10 に sandbox で確認） |
 | `createCheckoutSession(plan)` | mutation | ログインユーザー | 04-billing.md |
 | `createPortalSession()` | mutation | ログインユーザー | 04-billing.md |
 | `createReport(input)` / `rateQuestion(input)` | mutation | 有料会員 | 誤り報告・評価（回数制限あり） |

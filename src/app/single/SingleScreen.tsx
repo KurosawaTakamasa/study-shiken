@@ -17,6 +17,11 @@
     間違えた問題      … getRetryQuestions（まちがえたまま「克服済み」でない問題）
     採点はどちらも submitSingle。正解すると、その問題は「克服済み」になる。
 
+  ■ 見た目（M5）
+    ボタン・お知らせ・カードは、共通の部品（src/components/ui/）を使い、ほかの画面と見た目をそろえます。
+    解答ボタンは、指でも押しやすいよう大きめ（高さ 56px）にしています。
+    文字の大きさは useFontScale（src/lib/font-scale.ts）で読み書きし、解答画面・結果画面と同じ値を使います。
+
   ■ 正解・解説について
     問題を受け取る時点では、正解・解説はブラウザに届きません。
     解答して submitSingle が採点したあとにだけ、その1問分が届きます（CLAUDE.md の「絶対に守るルール」1）。
@@ -24,12 +29,14 @@
 
 import { useAuthenticator } from "@aws-amplify/ui-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 import type { QuestionProgress } from "../../../shared/single-mode";
 import { FontScaleSlider } from "@/components/exam/FontScaleSlider";
 import { ExplanationView } from "@/components/question/ExplanationView";
 import { QuestionView } from "@/components/question/QuestionView";
+import { Button, LinkButton } from "@/components/ui/Button";
+import { Card, Notice } from "@/components/ui/Card";
 import {
   fetchRetryQuestions,
   fetchSingleQuestions,
@@ -37,7 +44,7 @@ import {
   type SingleFilter,
   type SingleResult,
 } from "@/lib/api";
-import { loadFontScale, saveFontScale } from "@/lib/guest-storage";
+import { useFontScale } from "@/lib/font-scale";
 import { useMounted } from "@/lib/use-mounted";
 import {
   CATEGORIES,
@@ -57,6 +64,12 @@ import {
 
 /** タブ：filter＝1問ずつ（条件で絞る）、retry＝間違えた問題の解き直し */
 type Tab = "filter" | "retry";
+
+/** タブの並びと、タブに出す文字 */
+const TABS: readonly (readonly [Tab, string])[] = [
+  ["filter", "分野・難易度を選ぶ"],
+  ["retry", "間違えた問題を解き直す"],
+];
 
 /** 画面の状態 */
 type Phase =
@@ -102,7 +115,15 @@ export function SingleScreen() {
   const [result, setResult] = useState<SingleResult | null>(null); // 採点の結果（解答する前は null）
   const [busy, setBusy] = useState(false);
   const [score, setScore] = useState({ answered: 0, correct: 0 }); // この画面を開いてから解いた数
-  const [fontScale, setFontScale] = useState(100);
+  // 文字の大きさ（%）。useFontScale は、読み込みと保存をまとめて引き受けるフック
+  const [fontScale, setFontScale] = useFontScale();
+
+  /*
+    useRef ＝ 描き直しても消えない「入れ物」。ここでは画面の部品（問題の枠）そのものを覚えておき、
+    次の問題へ進んだときに、そこへキーボードの位置（フォーカス）を移すのに使う。
+    フォーカスを移さないと、キーボードで操作している人は「次の問題へ」ボタンがあった場所に取り残されるため。
+  */
+  const questionRef = useRef<HTMLElement>(null);
 
   /*
     最初の確認：条件なしで問題を受け取り、有料会員かどうかと、問題の数を知る。
@@ -117,7 +138,6 @@ export function SingleScreen() {
         setOverview(
           `全部で ${res.total} 問（未解答 ${res.counts.unanswered}・前回まちがえた ${res.counts.wrong}・前回正解 ${res.counts.correct}）`,
         );
-        setFontScale(loadFontScale());
         setPhase("setup");
       })
       .catch((e: unknown) => {
@@ -147,7 +167,7 @@ export function SingleScreen() {
         setOverview(
           `条件に合う問題 ${res.total} 問（未解答 ${res.counts.unanswered}・前回まちがえた ${res.counts.wrong}・前回正解 ${res.counts.correct}）`,
         );
-        if (res.total === 0) setMessage("条件に合う問題がありません。条件を変えてください。");
+        if (res.total === 0) setMessage("条件に合う問題がありません。分野や難易度を変えると、問題が見つかるかもしれません。");
       } else {
         const res = await fetchRetryQuestions();
         items = res.questions.map((body) => ({ body, progress: "retry" as const }));
@@ -189,6 +209,8 @@ export function SingleScreen() {
       setChosen(null);
       setResult(null);
       window.scrollTo({ top: 0 });
+      // 描き直しが終わってから、問題の枠にフォーカスを移す（読み上げソフトも新しい問題から読む）
+      requestAnimationFrame(() => questionRef.current?.focus({ preventScroll: true }));
     } else {
       void load(tab, filter);
     }
@@ -202,6 +224,21 @@ export function SingleScreen() {
     if (phase !== "checking" && phase !== "locked") setPhase("setup");
   }
 
+  /*
+    タブのキーボード操作：← → キーで隣のタブへ移る（WAI-ARIA のタブの決まり）。
+    選んでいるタブだけを Tab キーで止まる場所にし（tabIndex=0）、ほかは -1 にする。
+    こうすると、Tab キー1回でタブの並びを抜けて、中身へ進める。
+  */
+  function onTabKeyDown(e: KeyboardEvent<HTMLButtonElement>) {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    const i = TABS.findIndex(([t]) => t === tab);
+    const nextIndex = (i + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length;
+    const nextTab = TABS[nextIndex][0];
+    switchTab(nextTab);
+    document.getElementById(`single-tab-${nextTab}`)?.focus();
+  }
+
   // ---------------------------------------------------------------
   // 表示
   // ---------------------------------------------------------------
@@ -210,11 +247,9 @@ export function SingleScreen() {
 
   if (authStatus === "unauthenticated") {
     return (
-      <Notice testId="single-login">
-        <p className="mb-3">🔒 1問ずつモードは、有料会員向けの機能です。ログインしてお使いください。</p>
-        <Link href="/login?next=/single" className="inline-block rounded bg-navy px-4 py-2 font-bold text-white">
-          ログイン・新規登録
-        </Link>
+      <Notice kind="info" title="🔒 有料会員向けの機能です" data-testid="single-login">
+        <p className="mb-4">1問ずつモードは、ログインしてから使えます。まだの人は、無料で登録できます。</p>
+        <LinkButton href="/login?next=/single">ログイン・新規登録</LinkButton>
       </Notice>
     );
   }
@@ -223,12 +258,10 @@ export function SingleScreen() {
 
   if (phase === "locked") {
     return (
-      <Notice testId="single-locked">
-        <p className="mb-2">🔒 1問ずつモードと、間違えた問題の解き直しは、有料会員向けの機能です。</p>
-        <p className="mb-3">
-          <Link href="/pricing" className="inline-block rounded bg-navy px-4 py-2 font-bold text-white hover:bg-navy2">
-            料金プランを見る
-          </Link>
+      <Notice kind="info" title="🔒 有料会員向けの機能です" data-testid="single-locked">
+        <p className="mb-4">1問ずつモードと、間違えた問題の解き直しは、有料プランで使えます。</p>
+        <p className="mb-4">
+          <LinkButton href="/pricing">料金プランを見る</LinkButton>
         </p>
         <p className="text-sm text-sub">
           無料で解ける
@@ -249,22 +282,23 @@ export function SingleScreen() {
 
   return (
     <div>
-      {/* タブ。role="tablist" などは、読み上げソフトに「タブの切り替え」だと伝えるための属性 */}
-      <div role="tablist" aria-label="解き方" className="mb-4 flex gap-2 border-b border-line">
-        {(
-          [
-            ["filter", "分野・難易度を選ぶ"],
-            ["retry", "間違えた問題を解き直す"],
-          ] as const
-        ).map(([t, label]) => (
+      {/* タブ。role="tablist"・"tab"・"tabpanel" は、読み上げソフトに「タブの切り替え」だと伝えるための属性 */}
+      <div role="tablist" aria-label="解き方" className="mb-4 flex gap-1 border-b-2 border-line">
+        {TABS.map(([t, label]) => (
           <button
             key={t}
+            id={`single-tab-${t}`}
             type="button"
             role="tab"
             aria-selected={tab === t}
+            aria-controls="single-panel"
+            tabIndex={tab === t ? 0 : -1}
             onClick={() => switchTab(t)}
-            className={`-mb-px rounded-t border px-3 py-2 text-sm ${
-              tab === t ? "border-line border-b-paper bg-paper font-bold" : "border-transparent text-sub"
+            onKeyDown={onTabKeyDown}
+            className={`-mb-0.5 min-h-11 rounded-t-md border-2 px-3 py-2 text-sm sm:px-4 sm:text-base focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel ${
+              tab === t
+                ? "border-line border-b-paper bg-paper font-bold text-navy"
+                : "border-transparent text-sub hover:text-navy"
             }`}
           >
             {label}
@@ -272,93 +306,104 @@ export function SingleScreen() {
         ))}
       </div>
 
-      {overview && (
-        <p className="mb-3 text-sm text-sub" data-testid="single-overview">
-          {overview}
-        </p>
-      )}
-
-      {phase === "setup" && tab === "filter" && (
-        <FilterForm value={filter} onChange={setFilter} onStart={() => void load("filter", filter)} />
-      )}
-
-      {phase === "setup" && tab === "retry" && (
-        <Notice>
-          <p className="mb-3">
-            これまでにまちがえた問題（模擬試験・練習・1問ずつのすべて）を、もう一度解きます。
-            正解すると「克服済み」になり、ここには出なくなります。
+      <div id="single-panel" role="tabpanel" aria-labelledby={`single-tab-${tab}`}>
+        {overview && (
+          <p className="mb-3 text-sm text-sub" data-testid="single-overview">
+            {overview}
           </p>
-          <button
-            type="button"
-            onClick={() => void load("retry", filter)}
-            className="rounded bg-navy px-4 py-2 font-bold text-white hover:bg-navy2"
+        )}
+
+        {phase === "setup" && tab === "filter" && (
+          <FilterForm value={filter} onChange={setFilter} onStart={() => void load("filter", filter)} />
+        )}
+
+        {phase === "setup" && tab === "retry" && (
+          <Card>
+            <p className="mb-4">
+              これまでにまちがえた問題（模擬試験・練習・1問ずつのすべて）を、もう一度解けます。
+              正解すると「克服済み」になり、ここには出なくなります。
+            </p>
+            <Button size="lg" className="w-full sm:w-auto" onClick={() => void load("retry", filter)}>
+              解き直しを始める
+            </Button>
+          </Card>
+        )}
+
+        {phase === "loading" && (
+          <p role="status" className="text-sub">
+            問題を受け取っています…
+          </p>
+        )}
+
+        {(phase === "empty" || phase === "error") && (
+          <Notice kind={phase === "error" ? "error" : "info"}>
+            <p className="mb-3">{message}</p>
+            <Button variant="secondary" onClick={() => setPhase("setup")}>
+              {tab === "filter" ? "条件を選び直す" : "戻る"}
+            </Button>
+          </Notice>
+        )}
+
+        {item && (
+          <section
+            ref={questionRef}
+            tabIndex={-1}
+            aria-labelledby="single-question-heading"
+            className="focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-sel"
           >
-            解き直しを始める
-          </button>
-        </Notice>
-      )}
+            {/* 見出しは画面では小さく見せるが、読み上げソフトでは「問題」のまとまりとして伝わる */}
+            <h2 id="single-question-heading" className="sr-only">
+              問題
+            </h2>
+            <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+              <span className="rounded-full border border-navy/40 bg-[#f3f6fb] px-3 py-0.5 font-bold text-navy" data-testid="single-progress">
+                {PROGRESS_LABELS[item.progress]}
+              </span>
+              <span className="text-sub">
+                {CATEGORY_LABELS[item.body.category]}・{DIFFICULTY_LABELS[item.body.difficulty]}
+              </span>
+              <span className="ml-auto font-bold text-ink" data-testid="single-score">
+                この回：{score.correct} / {score.answered} 問 正解
+              </span>
+            </div>
 
-      {phase === "loading" && <p className="text-sub">問題を受け取っています…</p>}
+            {/*
+              文字の大きさのスライダー。部品（FontScaleSlider）は解答画面の濃い色の帯の上で使う前提の色なので、
+              ここでは navy の帯の上に置いて、同じ見た目で使う
+            */}
+            <div className="mb-3 flex justify-end">
+              <div className="rounded-md bg-navy px-3 py-1.5 text-white">
+                <FontScaleSlider value={fontScale} onChange={setFontScale} />
+              </div>
+            </div>
 
-      {(phase === "empty" || phase === "error") && (
-        <Notice>
-          <p className={`mb-3 ${phase === "error" ? "text-ng" : ""}`} role={phase === "error" ? "alert" : undefined}>
-            {message}
-          </p>
-          <button type="button" onClick={() => setPhase("setup")} className="text-navy underline">
-            {tab === "filter" ? "条件を選び直す" : "戻る"}
-          </button>
-        </Notice>
-      )}
-
-      {item && (
-        <section aria-label="問題">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-sm">
-            <span className="rounded border border-line bg-paper px-2 py-0.5" data-testid="single-progress">
-              {PROGRESS_LABELS[item.progress]}
-            </span>
-            <span className="text-sub">
-              {CATEGORY_LABELS[item.body.category]}・{DIFFICULTY_LABELS[item.body.difficulty]}
-            </span>
-            <span className="text-sub" data-testid="single-score">
-              この回：{score.correct} / {score.answered} 問 正解
-            </span>
-          </div>
-          <div className="mb-3 flex items-center gap-2">
-            <FontScaleSlider
-              value={fontScale}
-              onChange={(v) => {
-                setFontScale(v);
-                saveFontScale(v);
-              }}
-            />
-          </div>
-
-          <article className="mb-4 rounded-md border border-line bg-paper p-4 sm:p-6" data-question-id={item.body.id}>
-            <QuestionView question={item.body} fontScale={fontScale} />
-          </article>
-
-          <AnswerButtons
-            optionCount={item.body.optionCount}
-            chosen={result ? result.chosen : chosen}
-            disabled={result !== null || busy}
-            onChoose={setChosen}
-          />
-
-          {!result ? (
-            <button
-              type="button"
-              onClick={() => void answer()}
-              disabled={!chosen || busy}
-              className="mb-6 w-full rounded bg-navy px-6 py-3 font-bold text-white hover:bg-navy2 disabled:opacity-50 sm:w-auto"
+            <article
+              className="mb-4 rounded-lg border border-line bg-paper p-4 shadow-sm sm:p-6"
+              data-question-id={item.body.id}
             >
-              {busy ? "採点しています…" : "解答する"}
-            </button>
-          ) : (
-            <Feedback result={result} fontScale={fontScale} onNext={next} />
-          )}
-        </section>
-      )}
+              <QuestionView question={item.body} fontScale={fontScale} />
+            </article>
+
+            <AnswerButtons
+              optionCount={item.body.optionCount}
+              chosen={result ? result.chosen : chosen}
+              disabled={result !== null || busy}
+              onChoose={setChosen}
+            />
+
+            {!result ? (
+              <div className="mb-6">
+                <Button size="lg" className="w-full sm:w-auto" onClick={() => void answer()} disabled={!chosen || busy}>
+                  {busy ? "採点しています…" : "解答する"}
+                </Button>
+                {!chosen && <p className="mt-2 text-sm text-sub">選択肢から答えを1つ選ぶと、解答できます。</p>}
+              </div>
+            ) : (
+              <Feedback result={result} fontScale={fontScale} onNext={next} />
+            )}
+          </section>
+        )}
+      </div>
     </div>
   );
 }
@@ -366,15 +411,6 @@ export function SingleScreen() {
 // -----------------------------------------------------------------
 // 部品
 // -----------------------------------------------------------------
-
-/** 枠で囲んだ案内 */
-function Notice({ children, testId }: { children: React.ReactNode; testId?: string }) {
-  return (
-    <div className="rounded-md border border-line bg-paper p-4" data-testid={testId}>
-      {children}
-    </div>
-  );
-}
 
 /**
  * 絞り込みの条件を選ぶフォーム。
@@ -398,86 +434,92 @@ function FilterForm({
     ...(value.category ? SUB_CATEGORIES_BY_CATEGORY[value.category] : CATEGORIES.flatMap((c) => SUB_CATEGORIES_BY_CATEGORY[c])),
     UNCLASSIFIED,
   ];
-  const selectClass = "w-full rounded border border-line bg-white px-3 py-2";
+  // min-h-11 ＝ 高さ 44px 以上（指で押しやすい大きさ）。フォーカスの枠は消さずに、はっきりさせる
+  const selectClass =
+    "min-h-11 w-full rounded-md border-2 border-line bg-white px-3 py-2 hover:border-navy focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-sel";
   // label の htmlFor と select の id を同じにして、文字と選択欄を結びつける（読み上げでも「分野」と読まれる）
 
   return (
-    <form
-      className="grid gap-3 rounded-md border border-line bg-paper p-4 sm:grid-cols-3"
-      onSubmit={(e) => {
-        e.preventDefault(); // フォームの送信でページが読み込み直されないようにする
-        onStart();
-      }}
-    >
-      <div>
-        <label htmlFor="filter-category" className="mb-1 block text-sm font-bold">
-          分野
-        </label>
-        <select
-          id="filter-category"
-          className={selectClass}
-          value={value.category ?? ""}
-          onChange={(e) =>
-            onChange({ ...value, category: (e.target.value || null) as Category | null, subCategory: null })
-          }
-        >
-          <option value="">すべて</option>
-          {CATEGORIES.map((c) => (
-            <option key={c} value={c}>
-              {CATEGORY_LABELS[c]}
-            </option>
-          ))}
-        </select>
-      </div>
-      <div>
-        <label htmlFor="filter-subCategory" className="mb-1 block text-sm font-bold">
-          細かい分野
-        </label>
-        <select
-          id="filter-subCategory"
-          className={selectClass}
-          value={value.subCategory ?? ""}
-          onChange={(e) => onChange({ ...value, subCategory: (e.target.value || null) as SubCategory | null })}
-        >
-          <option value="">すべて</option>
-          {subs.map((s) => (
-            <option key={s} value={s}>
-              {SUB_CATEGORY_LABELS[s]}
-            </option>
-          ))}
-        </select>
-      </div>
-      <div>
-        <label htmlFor="filter-difficulty" className="mb-1 block text-sm font-bold">
-          難易度
-        </label>
-        <select
-          id="filter-difficulty"
-          className={selectClass}
-          value={value.difficulty ?? ""}
-          onChange={(e) =>
-            onChange({ ...value, difficulty: e.target.value ? (Number(e.target.value) as Difficulty) : null })
-          }
-        >
-          <option value="">すべて</option>
-          {DIFFICULTIES.map((d) => (
-            <option key={d} value={d}>
-              {DIFFICULTY_LABELS[d]}
-            </option>
-          ))}
-        </select>
-      </div>
-      <div className="sm:col-span-3">
-        <button type="submit" className="w-full rounded bg-navy px-6 py-3 font-bold text-white hover:bg-navy2 sm:w-auto">
-          開始する
-        </button>
-      </div>
-    </form>
+    <Card>
+      <form
+        aria-label="出題の条件"
+        className="grid gap-4 sm:grid-cols-3"
+        onSubmit={(e) => {
+          e.preventDefault(); // フォームの送信でページが読み込み直されないようにする
+          onStart();
+        }}
+      >
+        <div>
+          <label htmlFor="filter-category" className="mb-1 block text-sm font-bold">
+            分野
+          </label>
+          <select
+            id="filter-category"
+            className={selectClass}
+            value={value.category ?? ""}
+            onChange={(e) =>
+              onChange({ ...value, category: (e.target.value || null) as Category | null, subCategory: null })
+            }
+          >
+            <option value="">すべて</option>
+            {CATEGORIES.map((c) => (
+              <option key={c} value={c}>
+                {CATEGORY_LABELS[c]}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="filter-subCategory" className="mb-1 block text-sm font-bold">
+            細かい分野
+          </label>
+          <select
+            id="filter-subCategory"
+            className={selectClass}
+            value={value.subCategory ?? ""}
+            onChange={(e) => onChange({ ...value, subCategory: (e.target.value || null) as SubCategory | null })}
+          >
+            <option value="">すべて</option>
+            {subs.map((s) => (
+              <option key={s} value={s}>
+                {SUB_CATEGORY_LABELS[s]}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="filter-difficulty" className="mb-1 block text-sm font-bold">
+            難易度
+          </label>
+          <select
+            id="filter-difficulty"
+            className={selectClass}
+            value={value.difficulty ?? ""}
+            onChange={(e) =>
+              onChange({ ...value, difficulty: e.target.value ? (Number(e.target.value) as Difficulty) : null })
+            }
+          >
+            <option value="">すべて</option>
+            {DIFFICULTIES.map((d) => (
+              <option key={d} value={d}>
+                {DIFFICULTY_LABELS[d]}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="sm:col-span-3">
+          <Button type="submit" size="lg" className="w-full sm:w-auto">
+            開始する
+          </Button>
+        </div>
+      </form>
+    </Card>
   );
 }
 
 /**
  * 解答ボタン（「ア」「イ」…を選択肢の数だけ並べる）。
+ * 指でも押しやすいよう、1つを 56px 四方にしている（ガイドラインの最低 44px より大きめ）。
  *
  * @param props.optionCount 選択肢の数
  * @param props.chosen 選んでいる答え
@@ -496,21 +538,24 @@ function AnswerButtons({
   onChoose: (c: Choice) => void;
 }) {
   return (
-    <section aria-label="解答" className="mb-4 rounded-md border border-line bg-paper p-3">
-      <p className="mb-2 text-sm font-bold">
+    <section aria-labelledby="single-answer-heading" className="mb-4 rounded-lg border border-line bg-paper p-3 shadow-sm sm:p-4">
+      <h2 id="single-answer-heading" className="mb-3 text-sm font-bold">
         解答
         <span className="ml-2 font-normal text-sub">（選択中：{chosen ?? "なし"}）</span>
-      </p>
-      <div className="flex flex-wrap gap-2">
+      </h2>
+      <div className="flex flex-wrap gap-2 sm:gap-3">
         {CHOICES.slice(0, optionCount).map((c) => (
           <button
             key={c}
             type="button"
+            // aria-pressed ＝ 「押された状態か」を読み上げソフトに伝える属性
             aria-pressed={chosen === c}
             disabled={disabled}
             onClick={() => onChoose(c)}
-            className={`h-11 min-w-11 rounded border-2 px-3 text-lg font-bold disabled:cursor-default ${
-              chosen === c ? "border-sel bg-sel text-white" : "border-line bg-white enabled:hover:border-sel"
+            className={`h-14 min-w-14 rounded-md border-2 px-3 text-xl font-bold transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel disabled:cursor-default ${
+              chosen === c
+                ? "border-sel bg-sel text-white"
+                : "border-line bg-white text-ink enabled:hover:border-sel enabled:hover:bg-[#f3f6fb]"
             }`}
           >
             {c}
@@ -539,27 +584,35 @@ function Feedback({
 }) {
   return (
     <div className="mb-6">
-      {/* 正誤は、色だけでなく ◯・× の記号と文字でも示す */}
-      <p
+      {/*
+        正誤は、色だけでなく ◯・× の大きな記号と文字でも示す（色の見分けがつきにくい人にも伝わるように）。
+        role="status" ＝ 中身が出たときに、読み上げソフトが読んでくれる場所
+      */}
+      <div
         role="status"
         data-testid="single-verdict"
-        className={`mb-3 rounded-md border-2 px-4 py-3 text-lg font-bold ${
+        className={`mb-4 flex items-center gap-3 rounded-lg border-2 px-4 py-3 ${
           result.correct ? "border-ok bg-green-50 text-ok" : "border-ng bg-red-50 text-ng"
         }`}
       >
-        {result.correct ? "◯ 正解です" : `× 不正解です（正解は ${result.answer}）`}
-        {result.overcame && <span className="ml-2 text-base">この問題は「克服済み」になりました</span>}
-      </p>
-      <div className="mb-4 rounded-md border border-line bg-paper p-4 sm:p-6">
-        <ExplanationView questionKey={result.key} fontScale={fontScale} />
+        <span aria-hidden="true" className="text-4xl leading-none font-bold">
+          {result.correct ? "◯" : "×"}
+        </span>
+        <div>
+          <p className="text-lg font-bold">
+            {result.correct ? "正解です" : `不正解です（正解は ${result.answer}）`}
+          </p>
+          {result.overcame && <p className="text-sm font-bold">この問題は「克服済み」になりました</p>}
+        </div>
       </div>
-      <button
-        type="button"
-        onClick={onNext}
-        className="w-full rounded bg-navy px-6 py-3 font-bold text-white hover:bg-navy2 sm:w-auto"
-      >
+
+      <Card as="section" className="mb-4" aria-label="解説">
+        <ExplanationView questionKey={result.key} fontScale={fontScale} />
+      </Card>
+
+      <Button size="lg" className="w-full sm:w-auto" onClick={onNext}>
         次の問題へ
-      </button>
+      </Button>
     </div>
   );
 }

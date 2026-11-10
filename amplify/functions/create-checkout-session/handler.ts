@@ -106,6 +106,8 @@ export const handler: Schema["createCheckoutSession"]["functionHandler"] = async
     // 支払いのあとの戻り先。{CHECKOUT_SESSION_ID} は Stripe が本物の ID に置き換える
     return_url: `${origin}/pricing/success?session_id={CHECKOUT_SESSION_ID}`,
     metadata: { sub, plan },
+    // 支払いフォームの文言を日本語で表示する（指定しないと、ブラウザの言語によっては英語になる。M5）
+    locale: "ja",
   });
 
   if (!session.client_secret) throw new Error("支払いフォームの準備ができませんでした");

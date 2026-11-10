@@ -398,10 +398,22 @@ const schema = a.schema({
     .handler(a.handler.function(getMyStats))
     .authorization((allow) => [allow.authenticated()]),
 
-  /** 本人の設定を保存する。examDate は "YYYY-MM-DD"、空なら削除 */
+  /**
+   * 本人の受験日を保存する。examDate は "YYYY-MM-DD"、null なら削除。
+   * 文字の大きさは別の API（updateFontScale）で保存する。1つの API で両方を受け取ると、
+   * 「送らなかった項目」も null として Lambda に届き、「消す」と区別できないため（M5 で確認）
+   */
   updateMySettings: a
     .mutation()
     .arguments({ examDate: a.string() })
+    .returns(a.json())
+    .handler(a.handler.function(updateMySettings))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** 本人の文字の大きさ（%。80〜150 の10刻み）を保存する。null なら削除。中身は updateMySettings と同じ Lambda */
+  updateFontScale: a
+    .mutation()
+    .arguments({ fontScale: a.integer() })
     .returns(a.json())
     .handler(a.handler.function(updateMySettings))
     .authorization((allow) => [allow.authenticated()]),

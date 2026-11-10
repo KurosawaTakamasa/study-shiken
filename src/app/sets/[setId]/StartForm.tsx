@@ -19,6 +19,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { Button, LinkButton } from "@/components/ui/Button";
+import { Card, Notice } from "@/components/ui/Card";
 import { createSession, TIME_OPTIONS } from "../../../../shared/exam-session";
 import { findInProgressSession, startUserSession } from "@/lib/api";
 import { loadSession, saveSession } from "@/lib/guest-storage";
@@ -152,31 +154,42 @@ export function StartForm({
   // ゲストが有料セットを開いたとき：ログインを案内する
   if (authStatus === "unauthenticated" && !isFree) {
     return (
-      <div className="rounded-md border border-line bg-paper p-4" data-testid="login-required">
-        <p className="mb-3">🔒 このセットは有料会員向けです。ログインして、有料プランに登録すると解けます。</p>
-        <Link
-          href={`/login?next=/sets/${setId}`}
-          className="inline-block rounded bg-navy px-4 py-2 font-bold text-white hover:bg-navy2"
-        >
-          ログイン・新規登録
-        </Link>
-      </div>
+      <Notice kind="warning" title="🔒 このセットは有料会員向けです" data-testid="login-required">
+        <p className="mb-3">ログインして、有料プランに登録すると解けます。</p>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <LinkButton href={`/login?next=/sets/${setId}`} size="lg">
+            ログイン・新規登録
+          </LinkButton>
+          <LinkButton href="/pricing" variant="secondary" size="lg">
+            料金プランを見る
+          </LinkButton>
+        </div>
+      </Notice>
     );
   }
 
+  // 準備中（ログイン状態の確認・localStorage の読み込み）・処理中は、ボタンを押せないようにする
+  const disabled = !mounted || authStatus === "configuring" || busy;
+  const lastResult = last.bySetId[setId];
+
   return (
-    <div className="rounded-md border border-line bg-paper p-4">
+    /*
+      見出しを「試験時間〜」で始めないのは、section の名前（aria-labelledby）が「試験時間」の選択欄の
+      ラベルと重なり、読み上げソフトやテスト（getByLabel("試験時間")）で区別しにくくなるためです。
+    */
+    <Card as="section" aria-labelledby="start-heading">
+      <h2 id="start-heading" className="mb-4 text-lg font-bold text-navy">
+        時間を選んで始める
+      </h2>
+
       {resumeId && (
-        <div className="mb-4 rounded border border-accent bg-orange-50 p-3">
-          <p className="mb-2">このセットを解答中です。続きから再開できます（閉じていた間も時間は進んでいます）。</p>
-          <button
-            type="button"
-            onClick={() => router.push(`/exam/${resumeId}`)}
-            className="rounded bg-accent px-4 py-2 font-bold text-white hover:opacity-90"
-          >
+        <Notice kind="warning" title="このセットを解答中です" className="mb-5">
+          <p className="mb-3">続きから再開できます（閉じていた間も、時間は進んでいます）。</p>
+          {/* 解答中のときは「再開」がいちばん大事な操作なので primary にし、「最初から始める」は secondary にする */}
+          <Button size="lg" onClick={() => router.push(`/exam/${resumeId}`)} className="w-full sm:w-auto">
             続きから再開する
-          </button>
-        </div>
+          </Button>
+        </Notice>
       )}
 
       {/* label の htmlFor と select の id を同じにすると、文字を押しても選択欄が選ばれ、読み上げでも結びつく */}
@@ -187,7 +200,12 @@ export function StartForm({
         id="time"
         value={choice}
         onChange={(e) => setChoice(e.target.value)}
-        className="mb-4 w-full rounded border border-line bg-white px-3 py-2 sm:w-60"
+        /*
+          ブラウザの準備（ハイドレーション）が終わる前に選んだ値は、あとで画面が作り直されたときに
+          消えてしまうことがあるので、準備が終わるまでは選べないようにする（開始ボタンと同じ扱い。M5）
+        */
+        disabled={!mounted}
+        className="mb-5 min-h-11 w-full rounded-md border border-line bg-white px-3 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel sm:w-60"
       >
         {choices.map((c) => (
           <option key={c.value} value={c.value}>
@@ -196,12 +214,18 @@ export function StartForm({
         ))}
       </select>
 
-      <p className="mb-4 text-sm text-sub" data-testid="last-result">
-        前回の結果：
-        {!last.ready
-          ? "読み込んでいます…"
-          : lastResultLabel(last.bySetId[setId]) +
-            (last.bySetId[setId] ? `　${new Date(last.bySetId[setId].date).toLocaleDateString("ja-JP")}` : "")}
+      <p className="mb-4" data-testid="last-result">
+        <span className="text-sub">前回の結果：</span>
+        {!last.ready ? (
+          "読み込んでいます…"
+        ) : lastResult ? (
+          <>
+            <span className="font-bold">{lastResultLabel(lastResult)}</span>
+            <span className="text-sub">　{new Date(lastResult.date).toLocaleDateString("ja-JP")}</span>
+          </>
+        ) : (
+          "未受験"
+        )}
       </p>
 
       {!signedIn && (
@@ -214,30 +238,29 @@ export function StartForm({
         </p>
       )}
 
-      {/* 有料セットで「有料会員向けです」と断られたときは、料金プランへの案内も出す（判定はサーバー） */}
-      {error && !isFree && error.includes("有料会員") && (
-        <p className="mb-4 text-sm">
-          <Link href="/pricing" className="text-navy underline">
-            料金プランを見る
-          </Link>
-        </p>
-      )}
-
       {error && (
-        <p className="mb-4 text-sm text-ng" role="alert">
-          {error}
-        </p>
+        <Notice kind="error" className="mb-4">
+          <p>{error}</p>
+          {/* 有料セットで「有料会員向けです」と断られたときは、料金プランへの案内も出す（判定はサーバー） */}
+          {!isFree && error.includes("有料会員") && (
+            <p className="mt-2">
+              <Link href="/pricing" className="font-bold text-navy underline">
+                料金プランを見る
+              </Link>
+            </p>
+          )}
+        </Notice>
       )}
 
-      <button
-        type="button"
+      <Button
+        size="lg"
+        variant={resumeId ? "secondary" : "primary"}
         onClick={() => void start()}
-        // ブラウザでの準備（ログイン状態の確認・localStorage の読み込み）が終わるまでは押せないようにする
-        disabled={!mounted || authStatus === "configuring" || busy}
-        className="w-full rounded bg-navy px-6 py-3 font-bold text-white hover:bg-navy2 disabled:opacity-50 sm:w-auto"
+        disabled={disabled}
+        className="w-full sm:w-auto"
       >
         {busy ? "準備しています…" : resumeId ? "最初から始める" : "開始する"}
-      </button>
-    </div>
+      </Button>
+    </Card>
   );
 }

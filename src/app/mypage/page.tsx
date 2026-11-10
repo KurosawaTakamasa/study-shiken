@@ -17,6 +17,7 @@
 */
 
 import { MyPageScreen } from "./MyPageScreen";
+import { PageHeader } from "@/components/ui/Card";
 
 export const metadata = { title: "マイページ" };
 
@@ -24,8 +25,8 @@ export const metadata = { title: "マイページ" };
 export default function MyPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
-      <h1 className="mb-2 text-2xl font-bold text-navy">マイページ</h1>
-      <p className="mb-6 text-sub">受験日までの日数や、これまでの成績を確かめられます。</p>
+      {/* 画面の一番上の見出し（h1）と説明は、どの画面も共通の部品 PageHeader で出す（docs/design/guidelines.md） */}
+      <PageHeader title="マイページ" description="受験日までの日数や、これまでの成績を確かめられます。" />
       <MyPageScreen />
     </main>
   );

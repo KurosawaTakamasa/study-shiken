@@ -1,8 +1,11 @@
 "use client";
 /*
   ================================================================
-  Header：すべての画面の上に出す帯（アプリ名・出題モードへのリンク・ログイン状態・マイページ・ログアウト）
+  Header：すべての画面の上に出す帯（サイト名とアプリ名・出題モードへのリンク・ログイン状態・マイページ・ログアウト）
   ================================================================
+  左上のロゴは、サイト名（SITE_NAME「しけんスタディ」）を小さく、アプリ名（APP_NAME「科目B模試」）を大きく、
+  2段で出します。名前は src/lib/brand.ts から読みます。
+
   ログイン状態は、AmplifyClient の Authenticator.Provider から useAuthenticator で読みます。
   authStatus は "configuring"（確認中）・"authenticated"（ログイン中）・"unauthenticated"（ゲスト）のどれかです。
 
@@ -15,6 +18,8 @@ import { useAuthenticator } from "@aws-amplify/ui-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
+import { buttonClass } from "@/components/ui/Button";
+import { APP_NAME, SITE_NAME } from "@/lib/brand";
 import { useMounted } from "@/lib/use-mounted";
 
 /** 出題モードへのリンク（03-features.md 3章） */
@@ -24,7 +29,24 @@ const MODE_LINKS = [
   { href: "/single", label: "1問ずつ" },
 ];
 
-/** ヘッダー */
+/*
+  ヘッダーの中の文字リンクに付けるクラス。
+  ・min-h-11 … 押せる場所の高さを 44px 以上にする（指で押しやすくするため。docs/design/guidelines.md）
+  ・aria-[current=page]: … aria-current="page" が付いたリンク（今いるページ）を、太字と下線で示す
+  ・focus-visible: … キーボードで選んだときの枠。ヘッダーの背景は紺色なので、見えやすい白にしている
+*/
+const NAV_LINK_CLASS =
+  "inline-flex min-h-11 items-center rounded-sm underline-offset-4 hover:underline aria-[current=page]:font-bold aria-[current=page]:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white";
+
+/*
+  ヘッダーのボタン（ログアウト・ログイン）のクラス。見た目は共通の buttonClass（secondary：白地に紺の文字）を使う。
+  buttonClass のフォーカスの枠は青（sel）で、紺色の背景の上では見えにくいので、白に変えている。
+  末尾の「!」は Tailwind の「このクラスを優先する」（CSS の !important）という印で、
+  buttonClass の中の青い枠の指定より、こちらを確実に優先させるために付けている。
+*/
+const HEADER_BUTTON_CLASS = buttonClass("secondary", "md", "text-sm focus-visible:outline-white!");
+
+/** ヘッダー（受け取る値はない） */
 export function Header() {
   const pathname = usePathname();
   const router = useRouter();
@@ -46,18 +68,26 @@ export function Header() {
   return (
     <header className="bg-navy text-white">
       {/* flex-wrap ＝ 横に入りきらないときは折り返す（スマホ幅で、リンクが画面の外にはみ出さないように） */}
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2">
-        <Link href="/" className="font-bold">
-          科目B演習（仮称）
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-0 px-4 py-2">
+        {/*
+          ロゴ（トップページへのリンク）。サイト名を小さく・アプリ名を大きく、2段で出す。
+          読み上げソフトでは「しけんスタディ 科目B模試」と続けて読まれる。
+        */}
+        <Link
+          href="/"
+          className="flex flex-col py-1 leading-tight focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          <span className="text-xs">{SITE_NAME}</span>
+          <span className="text-lg font-bold">{APP_NAME}</span>
         </Link>
-        <nav aria-label="出題モード" className="order-last flex w-full gap-4 text-sm sm:order-none sm:w-auto">
+        <nav aria-label="出題モード" className="order-last flex w-full gap-5 text-sm sm:order-none sm:w-auto">
           {MODE_LINKS.map((m) => (
             <Link
               key={m.href}
               href={m.href}
               // aria-current ＝ 「今いるページ」を読み上げソフトに伝える属性。下線でも示す
               aria-current={pathname.startsWith(m.href) ? "page" : undefined}
-              className="underline-offset-4 hover:underline aria-[current=page]:font-bold aria-[current=page]:underline"
+              className={NAV_LINK_CLASS}
             >
               {m.label}
             </Link>
@@ -74,7 +104,7 @@ export function Header() {
               <Link
                 href="/mypage"
                 aria-current={pathname.startsWith("/mypage") ? "page" : undefined}
-                className="underline-offset-4 hover:underline aria-[current=page]:font-bold aria-[current=page]:underline"
+                className={NAV_LINK_CLASS}
               >
                 マイページ
               </Link>
@@ -85,14 +115,14 @@ export function Header() {
                   signOut();
                   router.push("/");
                 }}
-                className="rounded border border-white/60 px-3 py-1"
+                className={HEADER_BUTTON_CLASS}
               >
                 ログアウト
               </button>
             </>
           )}
           {authStatus === "unauthenticated" && (
-            <Link href="/login" className="rounded bg-white px-3 py-1 font-bold text-navy">
+            <Link href="/login" className={HEADER_BUTTON_CLASS}>
               ログイン・新規登録
             </Link>
           )}

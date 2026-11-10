@@ -33,6 +33,8 @@ import { useEffect, useId, useState, type FormEvent } from "react";
 
 import { addDays, jstDate } from "../../../shared/date";
 import { EXAM_DATE_MAX_DAYS, examCountdown, parseExamDate, type Countdown } from "../../../shared/my-stats";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import { fetchMySettings, saveExamDate } from "@/lib/api";
 import { loadGuestExamDate, saveGuestExamDate } from "@/lib/exam-date-storage";
 import { useMounted } from "@/lib/use-mounted";
@@ -211,25 +213,18 @@ function ExamDateForm({
           max={range.max}
           onChange={(e) => setDraft(e.target.value)}
           // スマホ幅では1行まるごと使う（ボタンと同じ行に詰めると、日付が途中までしか見えないため）
-          className="w-full rounded border border-line bg-white px-3 py-2 sm:w-auto"
+          // min-h-11 ＝ 高さ 44px 以上（指で押しやすい大きさ。docs/design/guidelines.md）
+          className="min-h-11 w-full rounded-md border border-line bg-white px-3 py-2 sm:w-auto"
           aria-describedby={error ? `${inputId}-error` : undefined}
         />
-        <button
-          type="submit"
-          disabled={busy}
-          className="rounded bg-navy px-4 py-2 font-bold text-white hover:bg-navy2 disabled:opacity-50"
-        >
+        {/* ボタンの見た目は共通の部品 Button にそろえる。消す操作は、ほかと見分けられるよう danger にする */}
+        <Button type="submit" disabled={busy}>
           {busy ? "保存しています…" : "保存する"}
-        </button>
+        </Button>
         {examDate && (
-          <button
-            type="button"
-            onClick={remove}
-            disabled={busy}
-            className="rounded border border-line bg-white px-4 py-2 hover:border-navy disabled:opacity-50"
-          >
+          <Button variant="danger" onClick={remove} disabled={busy}>
             受験日を消す
-          </button>
+          </Button>
         )}
       </div>
       {error && (
@@ -333,20 +328,26 @@ export function ExamCountdown({ variant = "card" }: { variant?: "card" | "compac
   // まだ表示の準備ができていないとき（読み込み中・読み込みの失敗）
   if (!ready) {
     const message = loadError || "受験日を読み込んでいます…";
+    const text = (
+      <p className={loadError ? "text-sm text-ng" : "text-sm text-sub"} role={loadError ? "alert" : undefined}>
+        {message}
+      </p>
+    );
+    if (variant === "card") {
+      return (
+        <Card as="section" aria-label="受験日のカウントダウン" data-testid="exam-countdown">
+          <h2 className="mb-3 text-lg font-bold text-navy">受験日</h2>
+          {text}
+        </Card>
+      );
+    }
     return (
       <section
         aria-label="受験日のカウントダウン"
         data-testid="exam-countdown"
-        className={
-          variant === "card"
-            ? "rounded-md border border-line bg-paper p-4"
-            : "mb-6 rounded-md border border-line bg-paper px-4 py-3"
-        }
+        className="mb-6 rounded-md border border-line bg-paper px-4 py-3"
       >
-        {variant === "card" && <h2 className="mb-2 font-bold text-navy">受験日</h2>}
-        <p className={loadError ? "text-sm text-ng" : "text-sm text-sub"} role={loadError ? "alert" : undefined}>
-          {message}
-        </p>
+        {text}
       </section>
     );
   }
@@ -398,8 +399,9 @@ export function ExamCountdown({ variant = "card" }: { variant?: "card" | "compac
 
   // ---- マイページ用（カード） ----
   return (
-    <section aria-labelledby="exam-countdown-title" data-testid="exam-countdown" className="rounded-md border border-line bg-paper p-4">
-      <h2 id="exam-countdown-title" className="mb-2 font-bold text-navy">
+    // 白いカード（Card）にして、マイページのほかのまとまりと見た目をそろえる
+    <Card as="section" aria-labelledby="exam-countdown-title" data-testid="exam-countdown">
+      <h2 id="exam-countdown-title" className="mb-3 text-lg font-bold text-navy">
         受験日
       </h2>
       <p aria-live="polite" className="text-lg">
@@ -408,6 +410,6 @@ export function ExamCountdown({ variant = "card" }: { variant?: "card" | "compac
       {examDate && <p className="mt-1 text-sm text-sub">受験日：{formatDate(examDate)}</p>}
       {/* key を受験日にしておくと、保存・削除のあと、入力欄が新しい受験日で始め直される */}
       <ExamDateForm key={examDate ?? ""} examDate={examDate} signedIn={signedIn} onSave={save} />
-    </section>
+    </Card>
   );
 }

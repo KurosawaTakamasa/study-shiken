@@ -40,8 +40,9 @@ import { FontScaleSlider } from "@/components/exam/FontScaleSlider";
 import { QuestionNav } from "@/components/exam/QuestionNav";
 import { Timer } from "@/components/exam/Timer";
 import { QuestionView } from "@/components/question/QuestionView";
+import { Button } from "@/components/ui/Button";
 import { loadExam, type ExamBackend } from "@/lib/exam-backend";
-import { loadFontScale, saveFontScale } from "@/lib/guest-storage";
+import { useFontScale } from "@/lib/font-scale";
 import type { ExamSetForClient } from "@/types/exam";
 
 /**
@@ -68,7 +69,12 @@ export function ExamScreen() {
   const [errorMessage, setErrorMessage] = useState("");
   const [saveWarning, setSaveWarning] = useState(""); // 途中保存に失敗したときの注意（ログインユーザー）
   const [now, setNow] = useState(() => Date.now()); // 今の時刻。1秒ごとに更新して、残り時間を計算し直す
-  const [fontScale, setFontScale] = useState(100);
+  /*
+    文字の大きさ。useFontScale は [今の大きさ, 変える関数] を返すフック（src/lib/font-scale.ts）で、
+    読み込み（localStorage・ログイン中ならサーバーの設定）と保存は、その中でまとめて行います。
+    1問ずつモード・結果画面とも同じフックを使うので、どの画面でも同じ大きさで表示されます。
+  */
+  const [fontScale, setFontScale] = useFontScale();
   const [dialog, setDialog] = useState<DialogKind>(null);
   const [navOpen, setNavOpen] = useState(false); // スマホで問題一覧を開いているか
 
@@ -80,6 +86,8 @@ export function ExamScreen() {
   const sessionRef = useRef<ExamSession | null>(null);
   const backendRef = useRef<ExamBackend | null>(null); // 保存先（ゲスト用かログインユーザー用か）
   const submittingRef = useRef(false); // 二重に提出しないための印
+  const navRef = useRef<HTMLElement>(null); // 問題番号の一覧（<aside>）
+  const navToggleRef = useRef<HTMLButtonElement>(null); // スマホで一覧を開閉する「問題一覧」ボタン
 
   /**
    * 解答を提出して採点を受け、結果画面へ移動する。
@@ -128,7 +136,6 @@ export function ExamScreen() {
         backendRef.current = backend;
         setSession(s);
         setExamSet(set);
-        setFontScale(loadFontScale());
         // 閉じていた間に時間切れになっていたら、保存済みの解答でそのまま提出する（03-features.md 2-2）
         if (isTimeUp(s.deadline, Date.now())) {
           void submit(s);
@@ -181,6 +188,15 @@ export function ExamScreen() {
     return () => window.removeEventListener("beforeunload", onBeforeUnload);
   }, [phase]);
 
+  /*
+    ④ スマホで問題一覧を開いたら、今の問題の番号にフォーカスを移す。
+    キーボードや読み上げソフトで操作している人が、開いた一覧の中をすぐに Tab で動けるようにするためです。
+  */
+  useEffect(() => {
+    if (!navOpen) return;
+    navRef.current?.querySelector<HTMLButtonElement>('[aria-current="step"]')?.focus();
+  }, [navOpen]);
+
   /**
    * セッションを変えて、画面の状態を更新し、保存先にも保存する。
    * 解答・見直しチェック・今の問題が変わるたびに保存するので、いつ閉じても続きから再開できます。
@@ -217,13 +233,7 @@ export function ExamScreen() {
           {errorMessage}
         </p>
         {session && examSet ? (
-          <button
-            type="button"
-            onClick={() => void submit(session)}
-            className="rounded bg-navy px-4 py-2 font-bold text-white"
-          >
-            もう一度提出する
-          </button>
+          <Button onClick={() => void submit(session)}>もう一度提出する</Button>
         ) : (
           <Link href="/mock" className="text-navy underline">
             セットの一覧へ
@@ -261,83 +271,118 @@ export function ExamScreen() {
     window.scrollTo({ top: 0 });
   };
 
+  /*
+    画面の配置は、本番の CBT（IPA が公開している受験者向けチュートリアル）の考え方に合わせています。
+      上の帯 … 試験の名前・何問目か（左）、残り時間・中断・解答終了（右）
+      中央   … 問題文（上に文字の大きさのスライダー）。大きい画面では、右に解答ボタンの欄
+      下の帯 … 前へ・次へ（右下）。スマホでは「問題一覧」も（本番の「解答状況」と同じく左下）
+      左     … 問題番号の一覧（大きい画面では常に表示。本番では「解答状況」ボタンで開く一覧）
+    ボタンの名前は本番と少し違います（「解答終了」「見直しチェック」など）。この画面の決まり（テストが見ている名前）を優先しています。
+  */
   return (
     <div className="flex min-h-screen flex-col">
-      {/* 上部の帯：セット名・問題番号・残り時間・文字の大きさ・終了と中断 */}
-      <header className="sticky top-0 z-10 bg-navy text-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2">
-          <p className="font-bold">
-            {examSet.title}
-            <span className="ml-2 font-normal">
+      {/* ===== 上部の帯：セット名・問題番号（左）、残り時間・中断・解答終了（右） ===== */}
+      <header className="sticky top-0 z-10 bg-navy text-white shadow-md">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2">
+          <div className="min-w-0">
+            {/* 画面の一番大きな見出し（h1）はセット名。読み上げソフトで「何の画面か」が最初に分かるように */}
+            <h1 className="truncate text-xs font-normal sm:text-sm">{examSet.title}</h1>
+            <p className="text-lg font-bold tabular-nums">
               問{current + 1} / {total}
-            </span>
-          </p>
-          <Timer remaining={remainingMs(session.deadline, now)} />
-          <FontScaleSlider
-            value={fontScale}
-            onChange={(v) => {
-              setFontScale(v);
-              saveFontScale(v);
-            }}
-          />
-          <div className="ml-auto flex gap-2">
-            <button
-              type="button"
-              onClick={() => setNavOpen((o) => !o)}
-              aria-expanded={navOpen}
-              aria-controls="question-nav"
-              className="rounded border border-white/60 px-3 py-1 text-sm lg:hidden"
-            >
-              問題一覧
-            </button>
-            <button
-              type="button"
-              onClick={() => setDialog("suspend")}
-              className="rounded border border-white/60 px-3 py-1 text-sm"
-            >
+            </p>
+          </div>
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+            <Timer remaining={remainingMs(session.deadline, now)} />
+            <button type="button" onClick={() => setDialog("suspend")} className={headerButton("outline")}>
               中断
             </button>
-            <button
-              type="button"
-              onClick={() => setDialog("finish")}
-              className="rounded bg-white px-3 py-1 text-sm font-bold text-navy"
-            >
+            {/* 試験を終える操作。本番の CBT と同じく、右上に置き、ほかのボタンより目立たせる */}
+            <button type="button" onClick={() => setDialog("finish")} className={headerButton("solid")}>
               解答終了
             </button>
           </div>
         </div>
       </header>
 
-      <div className="mx-auto flex w-full max-w-6xl flex-1 gap-4 px-3 py-4">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 gap-4 px-3 py-4">
         {/*
           問題番号の一覧。大きい画面（lg 以上）では左に常に出し、
-          スマホでは「問題一覧」ボタンで開閉します（hidden ＝ 隠す、lg:block ＝ 大きい画面では出す）。
+          スマホでは下の帯の「問題一覧」ボタンで開閉します（hidden ＝ 隠す、lg:block ＝ 大きい画面では出す）。
+          スマホで開いたときは、画面の下のほうに重ねて出します（fixed ＝ 画面に固定して重ねる）。
+          Esc キーでも閉じられるようにしています（キーボードだけで操作する人のため）。
         */}
         <aside
           id="question-nav"
-          className={`${navOpen ? "fixed inset-x-3 top-28 z-20 block rounded-md border border-line shadow-lg" : "hidden"} bg-paper p-3 lg:static lg:block lg:w-60 lg:shrink-0 lg:self-start lg:shadow-none`}
+          ref={navRef}
+          onKeyDown={(e) => {
+            if (e.key === "Escape" && navOpen) {
+              setNavOpen(false);
+              navToggleRef.current?.focus(); // 閉じたら、開いたボタンにフォーカスを戻す（どこにいるか分からなくならないように）
+            }
+          }}
+          className={`${
+            navOpen
+              ? "fixed inset-x-3 bottom-20 z-20 block max-h-[70vh] overflow-y-auto rounded-md border border-line shadow-xl"
+              : "hidden"
+          } bg-paper p-3 lg:static lg:block lg:max-h-none lg:w-60 lg:shrink-0 lg:self-start lg:overflow-visible lg:rounded-md lg:border lg:shadow-none`}
         >
-          <QuestionNav answers={answers} flags={flags} current={current} onSelect={goTo} />
+          {/* 大きい画面では、問題文を下までスクロールしても一覧が見えるように、上に貼り付ける（sticky） */}
+          <div className="lg:sticky lg:top-24">
+            <QuestionNav answers={answers} flags={flags} current={current} onSelect={goTo} />
+            <button
+              type="button"
+              onClick={() => {
+                setNavOpen(false);
+                navToggleRef.current?.focus();
+              }}
+              className={`${CBT_BUTTON} mt-3 w-full border-line bg-white text-ink lg:hidden`}
+            >
+              閉じる
+            </button>
+          </div>
         </aside>
 
-        <main className="min-w-0 flex-1">
-          {saveWarning && (
-            // 途中保存の失敗は、解答を続けられるように、画面の上に小さく知らせるだけにする
-            <p className="mb-3 rounded border border-ng bg-red-50 px-3 py-2 text-sm text-ng" role="alert">
-              {saveWarning}
-            </p>
-          )}
-          <article className="mb-4 rounded-md border border-line bg-paper p-4 sm:p-6" data-question-id={body.id}>
-            <QuestionView question={body} number={current + 1} fontScale={fontScale} />
-          </article>
+        <main className="min-w-0 flex-1 lg:flex lg:items-start lg:gap-4">
+          {/* ===== 問題文の欄 ===== */}
+          <div className="min-w-0 flex-1">
+            {saveWarning && (
+              // 途中保存の失敗は、解答を続けられるように、画面の上に小さく知らせるだけにする
+              <p className="mb-3 rounded border border-ng bg-red-50 px-3 py-2 text-sm text-ng" role="alert">
+                {saveWarning}
+              </p>
+            )}
+            <article className="rounded-md border border-line bg-paper" data-question-id={body.id}>
+              {/* 本番の CBT と同じく、問題文の欄の上に「文字の大きさ」のスライダーを置く */}
+              <div className="flex justify-end border-b border-line bg-bg/60 px-3 py-1.5">
+                <FontScaleSlider value={fontScale} onChange={setFontScale} tone="light" />
+              </div>
+              {/* 問題用紙らしく、行の間を少し広めに取って読みやすくする */}
+              <div className="p-4 leading-relaxed sm:p-6">
+                <QuestionView question={body} number={current + 1} fontScale={fontScale} />
+              </div>
+            </article>
+          </div>
 
-          {/* 解答ボタン。押した記号が選ばれ、別の記号を押せば選び直せる */}
-          <section aria-label="解答" className="mb-4 rounded-md border border-line bg-paper p-3">
-            <p className="mb-2 text-sm font-bold">
-              解答
-              <span className="ml-2 font-normal text-sub">（選択中：{answers[current] ?? "なし"}）</span>
+          {/*
+            ===== 解答の欄 =====
+            本番の CBT では、問題文の右に、選択肢の記号のボタンが縦に並びます。
+            大きい画面ではそれに合わせて右に縦に並べ、スマホでは問題文の下に横に並べます。
+            sticky で上に貼り付けるので、長い問題文を下まで読んでも、解答ボタンが見えたままになります。
+          */}
+          <section
+            aria-labelledby="answer-title"
+            className="mt-4 rounded-md border border-line bg-paper p-3 lg:sticky lg:top-24 lg:mt-0 lg:w-56 lg:shrink-0"
+          >
+            <h2 id="answer-title" className="font-bold text-navy">
+              問{current + 1} の解答
+            </h2>
+            <p className="mb-2 text-sm text-ink">
+              選択中：<span className="font-bold">{answers[current] ?? "なし"}</span>
+              {flags[current] && <span className="block font-bold sm:ml-2 sm:inline lg:ml-0 lg:block">⚑ 見直しチェックあり</span>}
             </p>
-            <div className="flex flex-wrap gap-2">
+
+            {/* 解答ボタン。押した記号が選ばれ、別の記号を押せば選び直せる */}
+            <div className="mb-3 grid grid-cols-4 gap-2 lg:grid-cols-1">
               {choices.map((c) => {
                 const selected = answers[current] === c;
                 return (
@@ -349,51 +394,73 @@ export function ExamScreen() {
                     onClick={() =>
                       update((s) => ({ ...s, answers: s.answers.map((a, i) => (i === s.current ? c : a)) }))
                     }
-                    className={`h-11 min-w-11 rounded border-2 px-3 text-lg font-bold ${
-                      selected ? "border-sel bg-sel text-white" : "border-line bg-white hover:border-sel"
+                    className={`${CBT_BUTTON} min-h-12 text-xl ${
+                      selected
+                        ? "border-sel bg-sel text-white"
+                        : "border-line bg-white text-ink hover:border-sel hover:bg-blue-50"
                     }`}
                   >
+                    {/* 選んだボタンには「●」も付ける（色だけで伝えないため）。読み上げでは aria-pressed で伝わるので隠す */}
+                    {selected && (
+                      <span aria-hidden className="mr-1 text-sm">
+                        ●
+                      </span>
+                    )}
                     {c}
                   </button>
                 );
               })}
             </div>
-          </section>
 
-          {/* 見直しチェックと、前へ／次へ */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
+            {/* 見直しチェック（付箋）。本番の「後で見直す」にあたる。押すたびに付ける・外すが切り替わる */}
             <button
               type="button"
               aria-pressed={flags[current]}
               onClick={() =>
                 update((s) => ({ ...s, flags: s.flags.map((f, i) => (i === s.current ? !f : f)) }))
               }
-              className={`rounded border-2 px-3 py-2 text-sm ${
-                flags[current] ? "border-accent bg-orange-50 font-bold" : "border-line bg-white"
+              className={`${CBT_BUTTON} w-full text-sm ${
+                flags[current] ? "border-accent bg-orange-50 text-ink" : "border-line bg-white text-ink hover:border-accent"
               }`}
             >
               {flags[current] ? "⚑ 見直しチェックを外す" : "⚑ 見直しチェックを付ける"}
             </button>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => goTo(current - 1)}
-                disabled={current === 0}
-                className="rounded border border-line bg-white px-4 py-2 disabled:opacity-40"
-              >
-                ← 前へ
-              </button>
-              <button
-                type="button"
-                onClick={() => goTo(current + 1)}
-                disabled={current === total - 1}
-                className="rounded border border-line bg-white px-4 py-2 disabled:opacity-40"
-              >
-                次へ →
-              </button>
-            </div>
-          </div>
+          </section>
         </main>
+      </div>
+
+      {/* ===== 下の帯：問題一覧（スマホ）、前へ・次へ ===== */}
+      <div className="sticky bottom-0 z-10 border-t border-line bg-paper shadow-[0_-2px_6px_rgba(0,0,0,0.08)]">
+        <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 py-2">
+          <button
+            type="button"
+            ref={navToggleRef}
+            onClick={() => setNavOpen((o) => !o)}
+            aria-expanded={navOpen}
+            aria-controls="question-nav"
+            className={`${CBT_BUTTON} border-navy bg-white text-navy lg:hidden`}
+          >
+            問題一覧
+          </button>
+          <div className="ml-auto flex gap-2">
+            <button
+              type="button"
+              onClick={() => goTo(current - 1)}
+              disabled={current === 0}
+              className={`${CBT_BUTTON} border-navy bg-white px-4 text-navy`}
+            >
+              ← 前へ
+            </button>
+            <button
+              type="button"
+              onClick={() => goTo(current + 1)}
+              disabled={current === total - 1}
+              className={`${CBT_BUTTON} border-navy bg-navy px-4 text-white hover:bg-navy2`}
+            >
+              次へ →
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* 解答終了の確認：未解答と見直しチェックの問題番号を示す */}
@@ -426,6 +493,33 @@ export function ExamScreen() {
       </ConfirmDialog>
     </div>
   );
+}
+
+/*
+  解答画面のボタンに共通する見た目。
+  解答画面は本番の CBT らしさを優先するため、共通の Button 部品ではなく、ここで決めた形を使います
+  （四角に近い角・太めの枠・押しやすい高さ 44px 以上）。
+  focus-visible ＝ キーボード（Tab）で選んだときだけ出る枠。マウスで押したときは出ないので、見た目のじゃまになりません。
+*/
+const CBT_BUTTON =
+  "inline-flex min-h-11 items-center justify-center rounded-md border-2 px-3 font-bold " +
+  "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel " +
+  "disabled:cursor-not-allowed disabled:opacity-40";
+
+/**
+ * 上の帯（紺色）に置くボタンの見た目。
+ * 背景が紺色なので、キーボードで選んだときの枠は白にする（青い枠だと見えないため）。
+ *
+ * @param kind "outline"＝白い枠だけ（中断）、"solid"＝白く塗る（解答終了。目立たせたい操作）
+ * @returns クラスの文字列
+ */
+function headerButton(kind: "outline" | "solid"): string {
+  const base =
+    "inline-flex min-h-11 items-center rounded-md px-3 text-sm font-bold " +
+    "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white";
+  return kind === "solid"
+    ? `${base} bg-white text-navy hover:bg-bg`
+    : `${base} border-2 border-white/70 text-white hover:bg-white/10`;
 }
 
 /** 読み込み中・エラーなどの短いメッセージを、画面の中央に出す */
