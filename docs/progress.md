@@ -172,3 +172,13 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - 開発者のレビュー：legacy-* の14バッチを単位にする（開発者の了承 2026-11-10）。`scripts/lib/batch.ts` がバッチ名 `legacy-(alg|sec)-NN` と説明の `note` を受け付けるようにし、legacy-* のバッチファイルを `questionIds` にそろえた。チェック表 `docs/review/legacy-review.md`：問題文・解説を実際に変えた23問は全問、ほかは1バッチ2〜3問の抜き取り（合計65問）。見終わったバッチから `npm run content:review -- legacy-alg-01` のように実行する。
   - 作業中に、確かめるつもりで `content:review -- legacy-alg-01 --help` を実行し、知らないオプションが無視されて本当に reviewed になってしまった（すぐ verified に戻した。コミット・投入の前）。そこで `--dry-run`（変わる問題を表示するだけ）を足し、知らないオプションが付いていたら何も書き換えずに止めるようにした（`parseReviewArgs`。単体テストあり）。
   - 開発者のレビューが終了（2026-11-10）。14バッチを `content:review` で reviewed にし、135問すべてが reviewed（本番に投入できる状態）。sandbox と dev に投入し直した。
+- M7（2026-11-10。開発者の決定：URL は試験ごとのサブドメイン〈B 案〉、main を今つなぐ、公開まではアクセス制限）
+  - 予算アラート「kamokub-app-monthly」（月 20 USD。このアプリのサービスだけ。実績 80%・予測 100% で開発者のメールへ）を `scripts/aws-budget.sh` で作成。bash 3.2 で全角の文字の直前の変数が読めない不具合を直した。
+  - main ブランチを Amplify Hosting につないだ（ステージ PRODUCTION、自動ビルド、アクセス制限〈Basic 認証。ユーザー名 kamokub〉）。本番のバックエンドができ、PITR は main の15テーブルすべてで ENABLED（sandbox・dev は DISABLED）。
+  - 独自ドメイン：`fe.study-shiken.com` だけを main につないだ（ルートの study-shiken.com は将来の試験の一覧のために空けている。1つのドメインを複数の Amplify アプリで分けられるかは公式ドキュメントで確かめられなかったため）。Route 53 のレコードは Amplify が自動で作成。証明書は Amplify のマネージド（*.fe.study-shiken.com、Amazon 発行）。http は 301 で https へ。
+  - `shared/brand.ts` に `SITE_ORIGIN`。main の `APP_ORIGINS` の先頭に独自ドメイン（パックのお知らせのメールのリンクにも使う）。
+  - Cognito のコールバック URL は更新不要（Hosted UI を使わず、画面の中の Authenticator でログインしているため登録していない）。Stripe の Webhook の URL も変わらない（Lambda の URL のため）。
+  - `stripe:setup` を main にも使えるように（テストモードの鍵のときだけ）。main の Webhook の署名シークレットは main 専用の置き場所に書く（shared に書くと dev のものを上書きするため）。
+  - `playwright.config.ts`：`E2E_HTTP_USER`・`E2E_HTTP_PASSWORD` でアクセス制限のかかった画面にも当てられるように。本番の画面でスモーク・法務の E2E 4本が通過。
+  - 残り：main 用の Stripe の Webhook の作成と main のビルドし直し、本番の DB への問題の投入（どちらも本番への書き込みのため、開発者の実行または許可を待つ）、本番の画面での登録・購入の確認。
+

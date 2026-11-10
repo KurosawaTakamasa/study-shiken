@@ -16,6 +16,17 @@ import { defineConfig, devices } from "@playwright/test";
 */
 const remoteBaseURL = process.env.E2E_BASE_URL;
 
+/*
+  ■ アクセス制限（パスワード）のかかった画面に当てるとき（E2E_HTTP_USER・E2E_HTTP_PASSWORD）
+    公開前の本番（main）には、Amplify のアクセス制限（ブラウザがユーザー名とパスワードを聞く、Basic 認証）を
+    かけています。この2つの環境変数を入れると、Playwright がそれを自動で入力します。
+    パスワードはコードやコミットに書かないため、環境変数でだけ受け取ります。
+*/
+const httpCredentials =
+  process.env.E2E_HTTP_USER && process.env.E2E_HTTP_PASSWORD
+    ? { username: process.env.E2E_HTTP_USER, password: process.env.E2E_HTTP_PASSWORD }
+    : undefined;
+
 export default defineConfig({
   testDir: "tests/e2e",
   // 1つのテストの制限時間。開発サーバーは最初に開いたページのコンパイルに時間がかかるので、長めにしている
@@ -27,6 +38,7 @@ export default defineConfig({
   expect: { timeout: 20_000 },
   use: {
     baseURL: remoteBaseURL ?? "http://localhost:3000", // page.goto("/") と書いたときの基準の URL
+    httpCredentials,
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
