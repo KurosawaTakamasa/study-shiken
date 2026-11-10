@@ -14,7 +14,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] M3 3つの出題モード … 2026-11-08
 - [x] M4 課金 … 2026-11-09
 - [x] M5 本番画面の仕上げ … 2026-11-10 完了（開発者が画面を確認して OK）
-- [ ] M6 法務・退会・バックアップ … 2026-11-10 実装済み・sandbox で結合テストと E2E が通過。dev ブランチへのデプロイ待ち
+- [ ] M6 法務・退会・バックアップ … 2026-11-10 実装済み・sandbox で結合テストと E2E、dev でゲストの E2E が通過。dev での退会の手動の確認待ち
 - [ ] M7 ドメイン・メール・予算 … 2026-11-10 メールの部分を前倒しで完了：SES の独自ドメイン（DKIM・MAIL FROM `mail.study-shiken.com`・DMARC p=none）、送信元 `noreply@study-shiken.com`（NOTICE_FROM_EMAIL を sandbox と shared に開発者が設定）、SES の本番利用は承認済み、`support@` の受信は ImprovMX で Gmail へ転送。テスト送信を検証済みの Gmail に1通（開発者が SPF・DKIM・DMARC の結果を確認）。残り：Amplify Hosting の独自ドメイン・Cognito/Stripe の URL 更新・basePath・Cognito のメールを SES に切り替え・予算
 - [ ] M8 問題プールを200問にする … 2026-11-10 既存135問を Python で再検証し、開発者のレビューを経て全問 reviewed（下のメモ）。残り：新しい65問・subCategory の分類・セットの作り直し
 - [ ] 公開前チェック
@@ -153,7 +153,10 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - sandbox へのデプロイ（2026-11-10）：最初は `shared/brand` の名前が見つからずに止まった。`amplify/` は `"type": "module"`（ESM）なのに `shared/` には指定がなく、Amplify に同梱の tsx（4.19.4）が `shared/*.ts` を CommonJS に変えていたため（`amplify/backend.ts` が読む `shared/account-deletion` も同じ）。`shared/package.json` に `"type": "module"` を置いて解決。
   - テスト（sandbox）：単体 230本、結合（認可・課金・マイページ・退会）60本、E2E 60本がすべて通過。E2E の `legal.spec.ts` は、法務のリンクが新しいタブで開くことと、同意のチェックがないと「アカウントを作る」が押せないこと（Q8 の決定）に合わせて直した。
   - dev ブランチへの最初のデプロイ（2026-11-10）は Cognito の設定で失敗した。M7 で前倒しした確認コードのメールの送信元を、Amplify が「メールアドレス単位の SES の ID」（identity/noreply@study-shiken.com）として Cognito に渡すが、SES で確認しているのはドメイン単位の ID だけだったため。`backend.ts` で SourceArn をドメインの ID（identity/study-shiken.com）に上書きして解決（sandbox で確認済み）。
-  - 残り：dev へのデプロイの成功の確認と、公開された画面での確認。
+  - dev へのデプロイは成功（2026-11-10。Cognito の送信元の修正のあと）。dev で新規登録し、確認コードのメールが noreply@study-shiken.com（SES）から届くことを開発者が確認。
+  - 公開された dev の画面に、ゲストの E2E 43本（解答画面・一覧・法務ページ・a11y・キーボード操作）を当てて全部通過。`playwright.config.ts` は環境変数 `E2E_BASE_URL` で接続先を変えられるようにした（ログインを使うテストは sandbox の Cognito に利用者を作るので、公開された画面には当てない）。
+  - PITR は本番（main）のテーブルだけで有効にする作りなので、main をつなぐとき（M7）に確かめる。
+  - 残り：dev での退会の手動の確認（開発者）。
   - 開発者の決定（2026-11-10。要確認事項 Q7〜Q9）：退会後も Report の comment は本人と結びつかない形で残す（プライバシーポリシーに明記）、新規登録の同意はチェックボックスで必須、退会では Customer の続いている subscription を全部解約する。3つとも実装と仕様書に反映済み。
 - 既存135問の Python による再検証（2026-11-10。開発者の指示。50人で分担）
   - 方法：解く役36人（1人3〜5問）が正解を見ずに問題文だけを読み、`tools/verify/pseudo.py` の `Array`・`Array2D`（要素番号は1から。範囲の外はエラー）で擬似言語を Python に書き直して、誤りの選択肢も含めて全部を実行した。別の確かめる役14人（1バッチ1人）が、書き直しの誤りと、誤りの選択肢がたまたま正解に見えないか（意地の悪い入力を足して）を確かめた。照合は `compare.py` だけが正解ファイルを読んで行った。

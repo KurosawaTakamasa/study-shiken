@@ -5,6 +5,17 @@
 */
 import { defineConfig, devices } from "@playwright/test";
 
+/*
+  ■ 公開された画面に対して動かすとき（E2E_BASE_URL）
+    E2E_BASE_URL=https://dev.d2qyfr6ai85ouq.amplifyapp.com npx playwright test tests/e2e/exam.spec.ts
+    のように、環境変数 E2E_BASE_URL に URL を入れると、手元の開発サーバーではなく、その URL の画面を確かめます。
+    そのときは開発サーバーを起動しません（webServer を付けない）。
+    注意：ログインを使うテスト（tests/integration/test-users.ts で利用者を作るもの）は、手元の
+    amplify_outputs.json（sandbox）の Cognito に利用者を作ります。公開された画面は別の環境（dev など）の
+    Cognito を使うので、ログインできません。公開された画面には、ゲストのテストだけを当てます。
+*/
+const remoteBaseURL = process.env.E2E_BASE_URL;
+
 export default defineConfig({
   testDir: "tests/e2e",
   // 1つのテストの制限時間。開発サーバーは最初に開いたページのコンパイルに時間がかかるので、長めにしている
@@ -15,7 +26,7 @@ export default defineConfig({
   */
   expect: { timeout: 20_000 },
   use: {
-    baseURL: "http://localhost:3000", // page.goto("/") と書いたときの基準の URL
+    baseURL: remoteBaseURL ?? "http://localhost:3000", // page.goto("/") と書いたときの基準の URL
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
@@ -24,10 +35,12 @@ export default defineConfig({
     テストの前に開発サーバーを起動しておく設定です。
     すでに起動している（npm run dev 中）ときは、それをそのまま使います。
   */
-  webServer: {
-    command: "npm run dev",
-    url: "http://localhost:3000",
-    reuseExistingServer: true,
-    timeout: 120_000,
-  },
+  webServer: remoteBaseURL
+    ? undefined
+    : {
+        command: "npm run dev",
+        url: "http://localhost:3000",
+        reuseExistingServer: true,
+        timeout: 120_000,
+      },
 });
