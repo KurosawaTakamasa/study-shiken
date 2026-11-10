@@ -228,8 +228,13 @@ function PlanStatus({ premium, ent }: { premium: boolean; ent: MyEntitlement | n
         <>
           <p className="mb-1 font-bold">今は無料会員です。</p>
           <p className="mb-3 text-sm text-sub">有料会員になると、全履歴・得点の推移・苦手分野・解き直しが使えます。</p>
-          {/* 無料会員にとって、この画面でいちばん大事な操作なので primary にする */}
-          <LinkButton href="/pricing">料金プランを見る</LinkButton>
+          {/*
+            secondary（控えめ）にする。無料会員のマイページでは、受験日の保存など目立つボタンがほかにもあり、
+            紺色のボタンが並ぶと、どれを押せばよいか分かりにくくなるため（M5 で開発者と決定）
+          */}
+          <LinkButton href="/pricing" variant="secondary">
+            料金プランを見る
+          </LinkButton>
         </>
       )}
 

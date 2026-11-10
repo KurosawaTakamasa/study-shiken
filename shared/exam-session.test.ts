@@ -12,6 +12,7 @@ import {
   formatRemaining,
   isTimeUp,
   remainingMs,
+  toggleAnswer,
   unansweredNumbers,
 } from "./exam-session";
 
@@ -83,5 +84,22 @@ describe("formatDuration（かかった時間の表示）", () => {
   it("分と秒、1時間以上なら時間も付ける", () => {
     expect(formatDuration(754)).toBe("12分34秒");
     expect(formatDuration(3723)).toBe("1時間2分3秒");
+  });
+});
+
+describe("toggleAnswer（解答ボタンを押したとき。M5）", () => {
+  it("未解答の問題で押すと、その記号を選ぶ", () => {
+    expect(toggleAnswer([null, null], 1, "イ")).toEqual([null, "イ"]);
+  });
+  it("別の記号を押すと、選び直す", () => {
+    expect(toggleAnswer(["ア", null], 0, "ウ")).toEqual(["ウ", null]);
+  });
+  it("選んでいる記号をもう一度押すと、未解答に戻す（本番の CBT と同じ）", () => {
+    expect(toggleAnswer(["ア", "イ"], 0, "ア")).toEqual([null, "イ"]);
+  });
+  it("元の配列は変えない", () => {
+    const before: ("ア" | null)[] = ["ア"];
+    toggleAnswer(before, 0, "ア");
+    expect(before).toEqual(["ア"]);
   });
 });

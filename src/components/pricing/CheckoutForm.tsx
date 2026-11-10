@@ -49,7 +49,12 @@ declare global {
   }
 }
 
-/** フォームの見た目（Checkout Studio で決めた設定。docs/stripe/checkout-studio.md。色の調整は M5 で相談） */
+/**
+ * フォームの見た目（Checkout Studio で決めた設定。docs/stripe/checkout-studio.md）。
+ * 色は、アプリの色（src/app/globals.css の --color-…）に合わせる（M5 で開発者と決定）。
+ * フォームは Stripe の iframe の中に表示されるので、アプリの CSS（Tailwind の色）は届かない。
+ * そのため、同じ色の値をここにも書いている。globals.css の色を変えたら、ここも変える。
+ */
 const APPEARANCE = {
   theme: "stripe",
   labels: "auto",
@@ -57,10 +62,10 @@ const APPEARANCE = {
   variables: {
     borderRadius: "4px",
     colorBackground: "#ffffff",
-    colorDanger: "#df1b41",
-    colorPrimary: "#0570de",
-    colorSuccess: "#00c853",
-    colorText: "#30313d",
+    colorDanger: "#c8312b", //  --color-ng（エラー）,
+    colorPrimary: "#1f3a68", // --color-navy（ボタン・選んだ項目）,
+    colorSuccess: "#177a42", // --color-ok（成功）,
+    colorText: "#1a1a1a", //    --color-ink（文字）,
     fontFamily: "default",
     fontSizeBase: "16px",
     spacingUnit: "4px",

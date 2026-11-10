@@ -25,6 +25,7 @@
 
 import { z } from "zod";
 
+import { parseInvert, parsePaneWidth } from "../../shared/exam-display";
 import type { ExamSession } from "../../shared/exam-session";
 import { CHOICES } from "../../shared/types/question";
 import type { AttemptResult, GuestResult } from "@/types/exam";
@@ -175,6 +176,33 @@ export function loadFontScale(): number {
 /** 文字の大きさを保存する */
 export function saveFontScale(scale: number): void {
   write(local, FONT_SCALE_KEY, String(scale));
+}
+
+// ---------------------------------------------------------------
+// 解答画面の見え方：白黒反転・解答の欄の幅（M5。決まりは shared/exam-display.ts）
+// ---------------------------------------------------------------
+
+const INVERT_KEY = "kamokub:invert-colors";
+const ANSWER_PANE_WIDTH_KEY = "kamokub:answer-pane-width";
+
+/** 白黒反転が「入」か。保存されていなければ「切」 */
+export function loadInvertColors(): boolean {
+  return parseInvert(read(local, INVERT_KEY));
+}
+
+/** 白黒反転の入・切を保存する */
+export function saveInvertColors(on: boolean): void {
+  write(local, INVERT_KEY, on ? "1" : "0");
+}
+
+/** 解答の欄の幅（px）。保存されていなければ、変えていないときの幅 */
+export function loadAnswerPaneWidth(): number {
+  return parsePaneWidth(read(local, ANSWER_PANE_WIDTH_KEY));
+}
+
+/** 解答の欄の幅（px）を保存する */
+export function saveAnswerPaneWidth(px: number): void {
+  write(local, ANSWER_PANE_WIDTH_KEY, String(px));
 }
 
 // ---------------------------------------------------------------

@@ -93,6 +93,12 @@ async function submitGuestExam(page: Page) {
  * @param name 報告に出す画面の名前
  */
 async function expectNoSeriousViolations(page: Page, name: string) {
+  /*
+    ページの題名（<title>）が入るまで待つ。Next.js 16 は、題名などの情報（metadata）を、
+    画面の本体のあとから流し込むことがあるので、すぐに調べると「<title> がない」と判定されることがある
+    （2026-11-10 に1回だけ起きた。題名は少し待てば必ず入るので、利用者への影響はない）。
+  */
+  await expect(page).toHaveTitle(/.+/);
   const results = await new AxeBuilder({ page })
     // WCAG（ウェブのアクセシビリティの国際的な基準）2.1 の A・AA の規則で調べる
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"])

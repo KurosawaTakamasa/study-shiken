@@ -7,7 +7,7 @@
 
     - 問題の表示（QuestionView）、解答ボタン（ア・イ…）、見直しチェック、前へ／次へ
     - 問題番号の一覧（スマホでは開閉式）
-    - 文字の大きさのスライダー
+    - 文字の大きさのスライダー、白黒反転、問題文と解答の欄の幅の変更（M5。本番の CBT に合わせた）
     - 残り時間（終了時刻から計算）と、時間切れの自動提出
     - 解答終了の確認、中断の確認
     - 途中保存と再開、ページを離れるときの確認
@@ -31,17 +31,20 @@ import {
   flaggedNumbers,
   isTimeUp,
   remainingMs,
+  toggleAnswer,
   unansweredNumbers,
   type ExamSession,
 } from "../../../../shared/exam-session";
 import { CHOICES, type Choice } from "../../../../shared/types/question";
 import { ConfirmDialog } from "@/components/exam/ConfirmDialog";
 import { FontScaleSlider } from "@/components/exam/FontScaleSlider";
+import { PaneResizer } from "@/components/exam/PaneResizer";
 import { QuestionNav } from "@/components/exam/QuestionNav";
 import { Timer } from "@/components/exam/Timer";
 import { QuestionView } from "@/components/question/QuestionView";
 import { Button } from "@/components/ui/Button";
 import { loadExam, type ExamBackend } from "@/lib/exam-backend";
+import { useAnswerPaneWidth, useInvertColors } from "@/lib/exam-display";
 import { useFontScale } from "@/lib/font-scale";
 import type { ExamSetForClient } from "@/types/exam";
 
@@ -75,6 +78,9 @@ export function ExamScreen() {
     1問ずつモード・結果画面とも同じフックを使うので、どの画面でも同じ大きさで表示されます。
   */
   const [fontScale, setFontScale] = useFontScale();
+  // 白黒反転と、解答の欄の幅（どちらも、このブラウザの localStorage に保存する。src/lib/exam-display.ts）
+  const [inverted, setInverted] = useInvertColors();
+  const [answerWidth, setAnswerWidth] = useAnswerPaneWidth();
   const [dialog, setDialog] = useState<DialogKind>(null);
   const [navOpen, setNavOpen] = useState(false); // スマホで問題一覧を開いているか
 
@@ -342,7 +348,17 @@ export function ExamScreen() {
           </div>
         </aside>
 
-        <main className="min-w-0 flex-1 lg:flex lg:items-start lg:gap-4">
+        {/*
+          白黒反転：問題文と解答の欄を、黒い背景に白い文字で表示する（本番の CBT の「白黒反転」）。
+          invert ＝ 色を反転する CSS のフィルター。hue-rotate-180 ＝ 色合いを半周回す。
+          2つを重ねると、白と黒は入れ替わり、青やオレンジなどの色合いはほぼ元のまま残ります
+          （反転だけだと、選んだ解答の青が黄色に、見直しチェックのオレンジが青になってしまうため）。
+          図や表も同じフィルターで反転されるので、問題ごとに色を用意しなくて済みます。
+        */}
+        <main
+          data-testid="exam-main"
+          className={`min-w-0 flex-1 lg:flex lg:items-start lg:gap-1 ${inverted ? "invert hue-rotate-180" : ""}`}
+        >
           {/* ===== 問題文の欄 ===== */}
           <div className="min-w-0 flex-1">
             {saveWarning && (
@@ -353,7 +369,18 @@ export function ExamScreen() {
             )}
             <article className="rounded-md border border-line bg-paper" data-question-id={body.id}>
               {/* 本番の CBT と同じく、問題文の欄の上に「文字の大きさ」のスライダーを置く */}
-              <div className="flex justify-end border-b border-line bg-bg/60 px-3 py-1.5">
+              <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 border-b border-line bg-bg/60 px-3 py-1.5">
+                {/* 白黒反転の入・切。aria-pressed ＝「押された状態か」を読み上げソフトに伝える属性 */}
+                <button
+                  type="button"
+                  aria-pressed={inverted}
+                  onClick={() => setInverted(!inverted)}
+                  className={`${CBT_BUTTON} min-h-9 border-navy text-sm ${
+                    inverted ? "bg-navy text-white" : "bg-white text-navy"
+                  }`}
+                >
+                  {inverted ? "◐ 白黒反転：入" : "◐ 白黒反転：切"}
+                </button>
                 <FontScaleSlider value={fontScale} onChange={setFontScale} tone="light" />
               </div>
               {/* 問題用紙らしく、行の間を少し広めに取って読みやすくする */}
@@ -363,6 +390,9 @@ export function ExamScreen() {
             </article>
           </div>
 
+          {/* 問題文の欄と解答の欄の境目。ドラッグ（または ← → キー）で解答の欄の幅を変える（大きい画面だけ） */}
+          <PaneResizer width={answerWidth} onChange={setAnswerWidth} />
+
           {/*
             ===== 解答の欄 =====
             本番の CBT では、問題文の右に、選択肢の記号のボタンが縦に並びます。
@@ -371,17 +401,29 @@ export function ExamScreen() {
           */}
           <section
             aria-labelledby="answer-title"
-            className="mt-4 rounded-md border border-line bg-paper p-3 lg:sticky lg:top-24 lg:mt-0 lg:w-56 lg:shrink-0"
+            /*
+              大きい画面での幅は、境目で決めた値（answerWidth）を使う。
+              Tailwind のクラスは前もって決めた値しか書けないので、CSS の変数（--answer-w）に入れて、
+              lg:w-(--answer-w)（＝ 大きい画面では width: var(--answer-w)）で読む。スマホでは使わない。
+            */
+            style={{ "--answer-w": `${answerWidth}px` } as React.CSSProperties}
+            className="mt-4 rounded-md border border-line bg-paper p-3 lg:sticky lg:top-24 lg:mt-0 lg:w-(--answer-w) lg:shrink-0"
           >
             <h2 id="answer-title" className="font-bold text-navy">
               問{current + 1} の解答
             </h2>
-            <p className="mb-2 text-sm text-ink">
+            <p className="mb-1 text-sm text-ink">
               選択中：<span className="font-bold">{answers[current] ?? "なし"}</span>
               {flags[current] && <span className="block font-bold sm:ml-2 sm:inline lg:ml-0 lg:block">⚑ 見直しチェックあり</span>}
             </p>
 
-            {/* 解答ボタン。押した記号が選ばれ、別の記号を押せば選び直せる */}
+            {/* 本番の CBT と同じく、同じボタンをもう一度押すと未解答に戻る。そのことを短く書いておく */}
+            <p className="mb-2 text-xs text-sub">選んだ記号をもう一度押すと、選択を取り消せます。</p>
+
+            {/*
+              解答ボタン。押した記号が選ばれ、別の記号を押せば選び直せる。
+              選んでいる記号をもう一度押すと、未解答に戻る（shared/exam-session.ts の toggleAnswer）
+            */}
             <div className="mb-3 grid grid-cols-4 gap-2 lg:grid-cols-1">
               {choices.map((c) => {
                 const selected = answers[current] === c;
@@ -391,9 +433,7 @@ export function ExamScreen() {
                     type="button"
                     // aria-pressed ＝ 「押された状態か」を読み上げソフトに伝える属性
                     aria-pressed={selected}
-                    onClick={() =>
-                      update((s) => ({ ...s, answers: s.answers.map((a, i) => (i === s.current ? c : a)) }))
-                    }
+                    onClick={() => update((s) => ({ ...s, answers: toggleAnswer(s.answers, s.current, c) }))}
                     className={`${CBT_BUTTON} min-h-12 text-xl ${
                       selected
                         ? "border-sel bg-sel text-white"

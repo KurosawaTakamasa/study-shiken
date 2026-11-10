@@ -8,6 +8,7 @@
     3. 閉じて開き直すと、解答と残り時間（閉じていた間も減る）が戻る
     4. 提出前のページの HTML と通信に、正解・解説が含まれていない
     5. スマホ幅（375px）で操作できる
+    6. 本番の CBT に合わせた操作（M5）：解答の取り消し・白黒反転・解答の欄の幅
 */
 import fs from "node:fs";
 import path from "node:path";
@@ -185,6 +186,66 @@ test("解答中に再読み込みしようとすると、確認が出る", async
   await page.reload();
   expect(dialogType).toBe("beforeunload");
   await page.close();
+});
+
+test.describe("本番の CBT に合わせた操作（M5）", () => {
+  test("選んだ記号をもう一度押すと、未解答に戻る", async ({ page }) => {
+    await startExam(page);
+    await choose(page, "ア");
+    const button = page.getByRole("button", { name: "ア", exact: true });
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "false");
+    await expect(page.getByText("選択中：なし")).toBeVisible();
+    // 解答終了の確認でも、未解答として数えられている
+    await page.getByRole("button", { name: "解答終了" }).click();
+    await expect(page.getByRole("dialog")).toContainText("未解答：問1、問2、問3、問4、問5");
+  });
+
+  test("白黒反転を入にすると、問題文と解答の欄が反転し、開き直しても残る", async ({ page }) => {
+    await startExam(page);
+    const toggle = page.getByRole("button", { name: /白黒反転/ });
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+    // 色の反転は CSS の filter で行うので、計算された filter に invert が入っていることを確かめる
+    const filterOf = () => page.getByTestId("exam-main").evaluate((el) => getComputedStyle(el).filter);
+    expect(await filterOf()).toContain("invert");
+
+    await page.reload();
+    await expect(page.getByRole("button", { name: /白黒反転/ })).toHaveAttribute("aria-pressed", "true");
+    expect(await filterOf()).toContain("invert");
+
+    await page.getByRole("button", { name: /白黒反転/ }).click();
+    expect(await filterOf()).not.toContain("invert");
+  });
+
+  test("境目をドラッグ・キー操作すると、解答の欄の幅が変わり、開き直しても残る", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 }); // 境目は大きい画面でだけ出る
+    await startExam(page);
+    const separator = page.getByRole("separator", { name: /解答の欄の幅/ });
+    const answer = page.getByRole("region", { name: /の解答/ });
+    await expect(separator).toHaveAttribute("aria-valuenow", "224");
+    const widthOf = async () => (await answer.boundingBox())!.width;
+    expect(Math.round(await widthOf())).toBe(224);
+
+    // マウスで境目をつかみ、左へ 100px 動かすと、解答の欄が 100px 広がる
+    const box = (await separator.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2 - 100, box.y + box.height / 2, { steps: 5 });
+    await page.mouse.up();
+    await expect(separator).toHaveAttribute("aria-valuenow", "324");
+    expect(Math.round(await widthOf())).toBe(324);
+
+    // キーボード：→ で 16px 狭まる
+    await separator.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(separator).toHaveAttribute("aria-valuenow", "308");
+
+    // 開き直しても、同じ幅
+    await page.reload();
+    await expect(page.getByRole("separator", { name: /解答の欄の幅/ })).toHaveAttribute("aria-valuenow", "308");
+  });
 });
 
 test.describe("スマホ幅（375px）", () => {

@@ -223,6 +223,8 @@ You will be using Embedded form (build a custom payment form) to accept payments
 
 ## Part 2 — Client-side
 
+> **このアプリでの変更（M5）**：下の appearance の色は Checkout Studio が出した値です。アプリでは、開発者の判断でアプリの色（紺 `#1f3a68` など。`src/app/globals.css`）に合わせて変えています。実際の値は `src/components/pricing/CheckoutForm.tsx` の `APPEARANCE` を見てください。
+
 The embedded form renders in a Stripe-hosted iframe. Use the following client setup for new integrations or integrations upgrading to Dahlia or later. If an existing integration must remain on older Stripe.js, preserve its initialization methods and required beta flags.
 
 1. **Load Stripe.js** in your HTML `<head>` directly from `https://js.stripe.com/dahlia/stripe.js` — never bundle or self-host it (PCI requirement). The `stripe.initCheckoutFormSdk(...)` method requires Dahlia or later.

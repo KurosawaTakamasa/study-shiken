@@ -121,3 +121,17 @@ export function formatDuration(sec: number): string {
   const s = sec % 60;
   return h > 0 ? `${h}時間${m}分${s}秒` : `${m}分${s}秒`;
 }
+
+/**
+ * 解答ボタンを押したときの、新しい解答の一覧を返す（M5）。
+ * 本番の CBT と同じく、選んでいる記号をもう一度押すと、選択を取り消して未解答に戻す。
+ * 別の記号を押したときは、その記号に選び直す。
+ *
+ * @param answers 今の解答の一覧（未解答は null）
+ * @param index 押した問題の位置（0から）
+ * @param choice 押した記号（ア・イ…）
+ * @returns 新しい解答の一覧（元の配列は変えない）
+ */
+export function toggleAnswer(answers: (Choice | null)[], index: number, choice: Choice): (Choice | null)[] {
+  return answers.map((a, i) => (i !== index ? a : a === choice ? null : choice));
+}
