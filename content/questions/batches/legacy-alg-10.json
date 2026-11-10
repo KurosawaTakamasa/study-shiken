@@ -1,7 +1,7 @@
 {
   "name": "legacy-alg-10",
   "note": "既存135問の Python による再検証（2026-11-10）",
-  "ids": [
+  "questionIds": [
     "alg-0091",
     "alg-0092",
     "alg-0093",

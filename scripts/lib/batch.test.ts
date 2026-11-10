@@ -29,4 +29,13 @@ describe("batchSchema（バッチファイルの形）", () => {
     expect(batchSchema.safeParse({ name: "batch-20261108-01", questionIds: ["alg-0109"] }).success).toBe(true);
     expect(batchSchema.safeParse({ name: "batch-1", questionIds: ["alg-0109"] }).success).toBe(false);
   });
+
+  it("既存135問の再検証のバッチ（legacy-分野-連番）と、説明の note も受け付ける", () => {
+    expect(
+      batchSchema.safeParse({ name: "legacy-sec-03", note: "既存135問の再検証", questionIds: ["sec-0019"] }).success,
+    ).toBe(true);
+    expect(batchSchema.safeParse({ name: "legacy-net-01", questionIds: ["alg-0001"] }).success).toBe(false);
+    // 古い書き方（ids）は受け付けない。一覧の名前を1つにそろえるため
+    expect(batchSchema.safeParse({ name: "legacy-alg-01", ids: ["alg-0001"] }).success).toBe(false);
+  });
 });

@@ -16,12 +16,20 @@ import { z } from "zod";
 import { QUESTION_ID_PATTERN } from "../../shared/types/question-schema";
 import type { QuestionStatus } from "../../shared/types/question";
 
-/** バッチ名の形：batch-年月日-2桁の連番 */
-export const BATCH_NAME_PATTERN = /^batch-\d{8}-\d{2}$/;
+/**
+ * バッチ名の形。次の2つを受け付ける。
+ *   - batch-年月日-2桁の連番（新しく作る・直した問題のバッチ。例：batch-20261110-01）
+ *   - legacy-分野-2桁の連番（既存135問の再検証のバッチ。例：legacy-alg-01。2026-11-10 に作った14個）
+ * 既存135問は legacy-* の14個にちょうど1回ずつ入っているので、開発者のレビュー（content:review）も
+ * この単位で行う（docs/review/legacy-review.md）。
+ */
+export const BATCH_NAME_PATTERN = /^(batch-\d{8}|legacy-(alg|sec))-\d{2}$/;
 
 /** バッチファイルのスキーマ */
 export const batchSchema = z.strictObject({
   name: z.string().regex(BATCH_NAME_PATTERN),
+  // バッチの説明（任意。legacy-* のバッチで「何のために作ったか」を残している）
+  note: z.string().optional(),
   questionIds: z.array(z.string().regex(QUESTION_ID_PATTERN)).min(1),
 });
 
