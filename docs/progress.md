@@ -194,6 +194,8 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - そのため、2026-11-11 に開発者が本番の画面で確かめた月額の購入は、本番の Entitlement に反映されていなかった（Entitlement は空）。「購入 OK」と記録したのは誤り。
   - あわせて、sandbox の結合テスト（退会）が、Stripe の「まだ届けていない Webhook の数」が0にならずに失敗した（同じテストモードのアカウントの main の Webhook が断り続けるため）。
   - 直したこと：`scripts/lib/amplify-secrets.ts` の `branchSecretPrefix`（ブランチ専用の置き場所を、配置された Lambda の AMPLIFY_SSM_ENV_CONFIG から読み取る）、`stripe-setup.ts` の書き込み先。
-  - 残り：署名シークレットを正しい置き場所へ移す（本番の秘密の値への書き込み。開発者の実行または許可を待つ）→ main をビルドし直す → 本番で購入と解約を確かめ直し、Entitlement に反映されることを確認 → 結合テストを通す。
+  - 署名シークレットを正しい置き場所へ移した（開発者が実行。2026-11-11）→ main をビルドし直した（ジョブ4）→ main の Webhook が署名の確認を通して通知を受け付けることをログで確認。
+  - 結合テスト（退会）の待ち方を、Stripe の pending_webhooks（全環境の Webhook を数える）から、sandbox の ProcessedStripeEvent の記録（sandbox の Webhook が 200 を返した印）に変えた。ほかの環境の Webhook は sandbox のテストの利用者を知らずに 500 を返し、Stripe が送り直し続けるため。結合テスト60本が通過。
+  - 残り：本番の画面でもう一度購入し、本番の Entitlement に反映されることを確かめる（開発者の操作のあと、まとめ役が Entitlement を確認）。
   - 気づいたこと：sandbox・dev・main の Webhook は同じ Stripe のテストモードのアカウントにあるので、どの環境のテストの通知も3つの Webhook すべてに届く。ほかの環境の Customer の通知は「どの利用者のものか分からない」として処理されない（データは書かれない）が、公開前チェックで本番の鍵に切り替えれば、本番の Webhook には本番の通知だけが届くようになる。
 

@@ -79,6 +79,8 @@ const T = sandboxTables([
   "Report",
   "Rating",
   "PassPurchase",
+  // 処理済みの Stripe の通知（sandbox の Webhook が処理し終えたかを確かめるために読むだけ。waitDelivered）
+  "ProcessedStripeEvent",
 ] as const);
 type TableName = keyof typeof T;
 
@@ -367,21 +369,41 @@ describe("退会：続いている subscription が全部すぐに解約され�
   }
 
   /**
-   * 指定した種類の通知（イベント）が、Webhook に届けられ終わるまで待つ。
-   * Stripe の通知の「まだ届けていない数」（pending_webhooks）が 0 ＝ Webhook が 200 を返した、という意味。
+   * 指定した種類の通知（イベント）を、sandbox の Webhook が処理し終えるまで待つ。
+   *
+   * sandbox の Webhook は、通知を正常に処理し終えたときだけ、その通知の ID を ProcessedStripeEvent に記録します
+   * （失敗したときは記録せずに 500 を返し、Stripe が送り直す。stripe-webhook/handler.ts の手順4）。
+   * そこで「記録がある＝sandbox の Webhook が 200 を返した」と判断します。
+   *
+   * ■ Stripe の pending_webhooks（まだ届けていない数）を使わない理由（2026-11-11 に変更）
+   *   pending_webhooks は、Stripe のアカウントに登録した「すべての」Webhook について数えます。
+   *   sandbox・dev・main（本番）の Webhook は、同じテストモードのアカウントにあるので、
+   *   sandbox のテストの通知はほかの環境の Webhook にも届きます。ほかの環境は、この利用者を知らないので
+   *   500 を返し、Stripe が送り直し続けるため、いつまでも 0 になりませんでした。
+   *   このテストが確かめたいのは sandbox の Webhook の動きなので、sandbox の記録だけを見ます。
    *
    * @param type 通知の種類（例："customer.subscription.created"）
-   * @param objectIds 通知の対象（subscription の ID など）。全部について届き終わるまで待つ
+   * @param objectIds 通知の対象（subscription の ID など）。全部について処理し終えるまで待つ
    * @param since この時刻（秒）以降の通知だけを見る
-   * @returns 期限までに全部届き終わったら true
+   * @returns 期限までに全部処理し終えたら true
    */
   async function waitDelivered(type: string, objectIds: string[], since: number, timeoutMs = 90_000) {
     const until = Date.now() + timeoutMs;
     while (Date.now() < until) {
       const events = await stripe.events.list({ type, created: { gte: since - 5 }, limit: 100 });
-      const done = objectIds.every((id) =>
-        events.data.some((e) => (e.data.object as { id?: string }).id === id && e.pending_webhooks === 0),
-      );
+      let done = true;
+      for (const id of objectIds) {
+        const matching = events.data.filter((e) => (e.data.object as { id?: string }).id === id);
+        // その対象の通知が1つ以上あり、どれかを sandbox の Webhook が処理し終えていれば「届いた」とする
+        let processed = false;
+        for (const e of matching) {
+          const res = await ddb.send(
+            new GetCommand({ TableName: T.ProcessedStripeEvent, Key: { eventId: e.id }, ConsistentRead: true }),
+          );
+          if (res.Item) processed = true;
+        }
+        if (!processed) done = false;
+      }
       if (done) return true;
       await new Promise((r) => setTimeout(r, 3000));
     }
