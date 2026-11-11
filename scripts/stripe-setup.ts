@@ -33,7 +33,8 @@
     公開前チェックまで、main（本番）も Stripe のテストモードの鍵で動かします。テストモードなら dev と同じ扱いで
     よいので、main も選べるようにしました。本番の鍵（ライブモード）の設定は、これまでどおり開発者が手作業で行います
     （鍵がテストモードでなければ、このスクリプトは何もせずに止まる）。
-    Webhook の署名シークレットは、main 専用の置き場所（/amplify/<アプリID>/main）に書きます。
+    Webhook の署名シークレットは、main 専用の置き場所（/amplify/<アプリID>/main-branch-<ランダムな文字>。
+    main の Lambda の設定から読み取る。lib/amplify-secrets.ts の branchSecretPrefix）に書きます。
     Stripe の鍵は全ブランチ共通（shared）に登録してあるので、同じ shared に書くと dev の署名シークレットを
     上書きして、dev の Webhook が動かなくなるためです（Amplify は、ブランチ専用の値があればそちらを使う）。
 */
@@ -53,7 +54,14 @@ import {
 } from "../shared/billing";
 
 import { readAmplifyOutputs } from "./lib/amplify-outputs";
-import { branchScope, findSandboxScope, getSecret, putSecret, type SecretScope } from "./lib/amplify-secrets";
+import {
+  branchScope,
+  branchSecretPrefix,
+  findSandboxScope,
+  getSecret,
+  putSecret,
+  type SecretScope,
+} from "./lib/amplify-secrets";
 
 /** コマンドラインの引数を読む */
 function parseArgs(argv: string[]) {
@@ -193,7 +201,8 @@ async function main() {
       throw new Error(`amplify_outputs.json が ${args.target} ブランチのものではありません`);
     }
     scope = await branchScope(region, args.appId, args.target);
-    webhookScope = args.target === "main" ? { region, prefix: `/amplify/${args.appId}/main` } : scope;
+    webhookScope =
+      args.target === "main" ? { region, prefix: await branchSecretPrefix(region, args.appId, "main") } : scope;
   }
 
   const key = await getSecret(scope, "STRIPE_SECRET_KEY");

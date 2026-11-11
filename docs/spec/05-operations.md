@@ -35,7 +35,8 @@
   - Stripe の戻り先：`amplify/backend.ts` の `APP_ORIGINS`（戻り先として許可するサイト）に、main のときだけ `SITE_ORIGIN` を先頭に足した（先頭はパックの期限のお知らせのメールのリンクにも使う）。
   - Stripe の Webhook の URL は変わらない（Lambda の Function URL で、サイトのドメインとは関係ない）。main 用の Webhook を `npm run stripe:setup -- --target main` でテストモードに作り、署名シークレットは main 専用の置き場所（`/amplify/<アプリID>/main/`）に保存した。
   - OGP 用のサイト URL は、まだ使っていない（M12 で `SITE_ORIGIN` を使う）。
-- 確認（2026-11-11）：https で証明書エラーなし、http は https へ。本番の画面で、新規登録の確認コードのメールが SES から届き、テストカードでの購入で有料になり、Customer Portal から解約できることを開発者が確認。ゲストの E2E（スモーク・法務）が通過。
+- 確認（2026-11-11）：https で証明書エラーなし、http は https へ。本番の画面で、新規登録の確認コードのメールが SES から届くことを開発者が確認。ゲストの E2E（スモーク・法務）が通過。
+- 本番の Webhook の署名シークレットの置き場所を誤っていたため、購入が Entitlement に反映されていなかった（progress.md の「M7 の不具合」）。ブランチ専用の秘密の置き場所は `/amplify/<アプリID>/<ブランチ名>-branch-<ランダムな文字>/` で、配置された Lambda の環境変数 AMPLIFY_SSM_ENV_CONFIG に書いてある。
 
 ## 3. メール（SES）
 

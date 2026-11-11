@@ -15,7 +15,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] M4 課金 … 2026-11-09
 - [x] M5 本番画面の仕上げ … 2026-11-10 完了（開発者が画面を確認して OK）
 - [x] M6 法務・退会・バックアップ … 2026-11-10 完了（sandbox で結合テストと E2E、dev でゲストの E2E が通過。dev での退会を開発者が確認。PITR は main をつなぐ M7 で確認）
-- [x] M7 ドメイン・メール・予算 … 2026-11-11 完了（`https://fe.study-shiken.com` → main〈公開まではアクセス制限〉、SES のメール、予算アラート、PITR。本番の DB への問題の投入は M8 の分類の後）
+- [ ] M7 ドメイン・メール・予算 … 2026-11-11 いったん完了としたが、本番（main）の Webhook がすべての通知を断っていたことが分かり、確かめ直し待ち（下のメモ）。ドメイン・SES・予算・PITR は済み
 - [ ] M8 問題プールを200問にする … 2026-11-10 既存135問を Python で再検証し、開発者のレビューを経て全問 reviewed（下のメモ）。残り：新しい65問・subCategory の分類・セットの作り直し
 - [ ] 公開前チェック
 
@@ -189,4 +189,11 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - 手順1：既存135問に subCategory を付け、アルゴリズムの104問にトレース表（key の traceTable）と確かめの Python（content/questions/work/）を付けた（作成役11人）。トレース表のない4問（alg-0046・0050・0051・0060）は、例の呼び出しがなく変数の値が移り変わらないため。`check_trace.py` で104問とも一致。分類とトレース表以外は変わっていないことを Git と比べて確認。
   - 照合スクリプト compare.py が、トレース表を body の中から探していて一度も確かめていなかった不具合を直した（決まりでは key の traceTable）。トレース表だけを確かめる `tools/verify/check_trace.py` を追加。
   - 難易度を6問変更、新規65問の配分を決定（開発者。06-question-pool.md 1-1）。
+- M7 の不具合（2026-11-11 に M8 の結合テストで発見）
+  - 本番（main）の stripeWebhook が、すべての通知を「署名が合わない」として断っていた。`stripe:setup --target main` が、main 専用の署名シークレットを `/amplify/<アプリID>/main/` に書いたが、Amplify が Lambda に渡す置き場所は `/amplify/<アプリID>/main-branch-<ランダムな文字>/` で、Lambda は shared（dev 用）の値を使っていたため。
+  - そのため、2026-11-11 に開発者が本番の画面で確かめた月額の購入は、本番の Entitlement に反映されていなかった（Entitlement は空）。「購入 OK」と記録したのは誤り。
+  - あわせて、sandbox の結合テスト（退会）が、Stripe の「まだ届けていない Webhook の数」が0にならずに失敗した（同じテストモードのアカウントの main の Webhook が断り続けるため）。
+  - 直したこと：`scripts/lib/amplify-secrets.ts` の `branchSecretPrefix`（ブランチ専用の置き場所を、配置された Lambda の AMPLIFY_SSM_ENV_CONFIG から読み取る）、`stripe-setup.ts` の書き込み先。
+  - 残り：署名シークレットを正しい置き場所へ移す（本番の秘密の値への書き込み。開発者の実行または許可を待つ）→ main をビルドし直す → 本番で購入と解約を確かめ直し、Entitlement に反映されることを確認 → 結合テストを通す。
+  - 気づいたこと：sandbox・dev・main の Webhook は同じ Stripe のテストモードのアカウントにあるので、どの環境のテストの通知も3つの Webhook すべてに届く。ほかの環境の Customer の通知は「どの利用者のものか分からない」として処理されない（データは書かれない）が、公開前チェックで本番の鍵に切り替えれば、本番の Webhook には本番の通知だけが届くようになる。
 
