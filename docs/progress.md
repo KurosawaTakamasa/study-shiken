@@ -15,7 +15,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] M4 課金 … 2026-11-09
 - [x] M5 本番画面の仕上げ … 2026-11-10 完了（開発者が画面を確認して OK）
 - [x] M6 法務・退会・バックアップ … 2026-11-10 完了（sandbox で結合テストと E2E、dev でゲストの E2E が通過。dev での退会を開発者が確認。PITR は main をつなぐ M7 で確認）
-- [ ] M7 ドメイン・メール・予算 … 2026-11-10 メールの部分を前倒しで完了：SES の独自ドメイン（DKIM・MAIL FROM `mail.study-shiken.com`・DMARC p=none）、送信元 `noreply@study-shiken.com`（NOTICE_FROM_EMAIL を sandbox と shared に開発者が設定）、SES の本番利用は承認済み、`support@` の受信は ImprovMX で Gmail へ転送。テスト送信を検証済みの Gmail に1通（開発者が SPF・DKIM・DMARC の結果を確認）。残り：Amplify Hosting の独自ドメイン・Cognito/Stripe の URL 更新・basePath・Cognito のメールを SES に切り替え・予算
+- [x] M7 ドメイン・メール・予算 … 2026-11-11 完了（`https://fe.study-shiken.com` → main〈公開まではアクセス制限〉、SES のメール、予算アラート、PITR。本番の DB への問題の投入は M8 の分類の後）
 - [ ] M8 問題プールを200問にする … 2026-11-10 既存135問を Python で再検証し、開発者のレビューを経て全問 reviewed（下のメモ）。残り：新しい65問・subCategory の分類・セットの作り直し
 - [ ] 公開前チェック
 
@@ -31,13 +31,13 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 ## 開発者の手作業
 
 - [x] 個人 AWS アカウント、MFA、IAM Identity Center、AWS CLI
-- [ ] 予算アラート（月 20 USD）とコスト異常検出
+- [x] 予算アラート（月 20 USD）とコスト異常検出（2026-11-10。予算「kamokub-app-monthly」。コスト異常検出はアカウントに既存）
 - [ ] `2026_ymg_fe` リポジトリを非公開にする
 - [ ] Stripe アカウント作成・本人確認・口座登録・テストキー発行（2026-11-09：アカウント作成とテストキーは済み。本人確認・口座登録は公開前に）
 - [x] ドメイン購入（study-shiken.com、2026-11-09）
-- [ ] SES 本番利用申請
+- [x] SES 本番利用申請（承認済み）
 - [ ] X・インスタグラムの配信用アカウントと API の準備（`docs/sns/account-setup.md`。M1.5 の前に）
-- [ ] AWS のログインのし直し（`aws login`。2026-11-08 に期限切れを確認）
+- [x] AWS のログインのし直し（`aws login`）
 - [ ] 就業規則の確認
 
 ## 残っている課題・メモ
@@ -183,10 +183,5 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - main 用の Stripe の Webhook を作成（開発者の許可。we_1UaFj5…、署名シークレットは /amplify/d2qyfr6ai85ouq/main/STRIPE_WEBHOOK_SECRET。shared には触れていない）。反映のため main をビルドし直し中（ジョブ2）。
   - 本番の DB への問題の投入は、`seed` の決まり（本番には subCategory が未分類の問題を入れない）で135問とも外れ、何も書き込まれていない。分類は M8 で行うので、本番の問題の投入は M8 の後。決まりは弱めていない。
   - アクセス制限のパスワードを開発者が変更（ユーザー名・パスワードとも kamokub）。2026-11-10 の終わりの時点では、新しいパスワードでまだ 401。main のビルドし直しの後に試し直す。
-  - 次にやること（2026-11-11〜）：
-    1. main のジョブ2が成功したか確かめ、新しいアクセス制限（kamokub / kamokub）で入れるか確かめる。だめなら Amplify のコンソールの設定を開発者と確認する
-    2. 本番の画面で新規登録し、確認コードのメールが SES（noreply@study-shiken.com）から届くか（開発者）
-    3. 本番の画面の料金ページで、テストカードで購入し、Webhook で有料になるか。解約も
-    4. 本番の画面にゲストの E2E を当てる（問題がないので、セットを使うテストは M8 の後）
-    5. 05-operations.md 2章・08-roadmap.md の M7 の完了条件を、実際の構成（fe.study-shiken.com、Cognito の URL の更新は不要）に合わせて直し、M7 を完了にする
-
+  - 2026-11-11：アクセス制限は、コンソールで登録した値が意図と違っていたため、kamokub / kamokub で設定し直して入れることを確認。本番の画面でゲストの E2E（スモーク・法務）が通過。開発者が本番の画面で、新規登録（SES からの確認コードのメール）・テストカードでの月額の購入（main 用の Webhook で有料に）・Customer Portal での解約を確認。05-operations.md 2-1 に設定した内容を記録し、08-roadmap.md の完了条件から Cognito の URL の更新を外した（Hosted UI を使わないため不要）。M7 完了。
+  - 公開前チェックに残すこと：本番の DB への問題の投入（M8 の分類の後）、アクセス制限を外す、Stripe の本番の鍵と本番の Webhook・Customer Portal（開発者の手作業）、`amplify/functions/_lib/stripe.ts` のテストの鍵だけを受け付ける確認を外す、本番の公開鍵。

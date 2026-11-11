@@ -17,6 +17,26 @@
 3. 新しいドメインに合わせて更新するもの：Cognito のコールバック URL とサインアウト URL、Stripe の Checkout の戻り先（`return_url`）と Webhook の URL、OGP 用のサイト URL（環境変数）。
 4. 確認：https で証明書エラーなし、http は https へ転送される。
 
+### 2-1. 設定した内容（2026-11-10〜11。開発者の決定のうえで実施）
+
+| 項目 | 値 |
+| --- | --- |
+| URL の形 | 試験ごとにサブドメインを分ける（開発者の決定）。このアプリは **`https://fe.study-shiken.com`**（`shared/brand.ts` の `SITE_ORIGIN`） |
+| つないだ先 | Amplify Hosting の main ブランチ（ステージ PRODUCTION）。dev は `https://dev.d2qyfr6ai85ouq.amplifyapp.com` のまま |
+| ルートと www | このアプリにはつないでいない。将来の試験の一覧のページのために空けている（1つのドメインを複数の Amplify アプリで分けられるかを公式ドキュメントで確かめられなかったため、このアプリはサブドメインだけをつないだ）。ルートの MX（メールの受信）はそのまま |
+| DNS | Amplify が Route 53 の study-shiken.com のゾーンに自動で作成（`fe` の A〈エイリアス〉と、証明書の確認用の CNAME） |
+| 証明書 | Amplify のマネージド証明書（`*.fe.study-shiken.com`、Amazon 発行。自動で更新） |
+| http | 301 で https へ転送 |
+| 公開前のアクセス制限 | main に Basic 認証（ユーザー名・パスワードとも kamokub）。公開前チェックで外す |
+
+- 上の手順の 1 の「www をルートへリダイレクト」は、サブドメインの形にしたので行っていない。
+- 手順の 3 の更新：
+  - Cognito のコールバック URL・サインアウト URL は**更新不要**。ログインは画面の中の部品（Amplify UI の Authenticator）で行い、Cognito のログイン画面（Hosted UI）を使わないため、URL を登録していない。
+  - Stripe の戻り先：`amplify/backend.ts` の `APP_ORIGINS`（戻り先として許可するサイト）に、main のときだけ `SITE_ORIGIN` を先頭に足した（先頭はパックの期限のお知らせのメールのリンクにも使う）。
+  - Stripe の Webhook の URL は変わらない（Lambda の Function URL で、サイトのドメインとは関係ない）。main 用の Webhook を `npm run stripe:setup -- --target main` でテストモードに作り、署名シークレットは main 専用の置き場所（`/amplify/<アプリID>/main/`）に保存した。
+  - OGP 用のサイト URL は、まだ使っていない（M12 で `SITE_ORIGIN` を使う）。
+- 確認（2026-11-11）：https で証明書エラーなし、http は https へ。本番の画面で、新規登録の確認コードのメールが SES から届き、テストカードでの購入で有料になり、Customer Portal から解約できることを開発者が確認。ゲストの E2E（スモーク・法務）が通過。
+
 ## 3. メール（SES）
 
 - 用途：誤り報告の通知（管理者宛て）、3か月パックの期限のお知らせ（利用者宛て）。
