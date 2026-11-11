@@ -143,20 +143,42 @@ def check_question(qid: str, entry: dict | None, batch_dir: Path) -> dict:
                 problems.append("試していない選択肢がある：" + "、".join(missing))
 
     # --- トレース表（作成役の Python）---
-    trace = next((b for b in body.get("blocks", []) if b.get("t") == "traceTable"), None)
-    if trace is not None:
-        work = QUESTIONS / "work" / f"{qid}.py"
-        if not work.exists():
-            problems.append("トレース表があるのに、作成役の work/ の Python がない")
-        else:
-            env = {**os.environ, "PYTHONPATH": str(TOOLS)}
-            p = subprocess.run([sys.executable, str(work)], env=env, capture_output=True, text=True, timeout=TIMEOUT_SEC)
-            rows = [json.loads(l) for l in p.stdout.splitlines() if l.strip().startswith("[")]
-            if p.returncode != 0 or rows != trace.get("rows"):
-                problems.append("作成役の Python の出力とトレース表が一致しない")
+    trace_problem = check_trace(qid, key)
+    if trace_problem:
+        problems.append(trace_problem)
 
     result["problems"] = problems
     return result
+
+
+def check_trace(qid: str, key: dict) -> str | None:
+    """
+    トレース表（key の traceTable）が、作成役の Python（content/questions/work/<問題ID>.py）の出力と一致するかを確かめる。
+
+    トレース表は正解・解説のファイル（key）に置く決まり（shared/types/question.ts の QuestionKey.traceTable）。
+    （2026-11-11 まで、ここは問題本文〈body〉の中を探していて、トレース表を一度も確かめていなかった。）
+    作成役の Python は、トレース表の1行を、1行ずつ JSON の配列（文字列の配列）で print する決まり。
+    [ で始まらない行（途中の説明など）は読み飛ばす。
+
+    @returns 問題があればその説明、なければ None（トレース表のない問題も None）
+    """
+    trace = key.get("traceTable")
+    if trace is None:
+        return None
+    work = QUESTIONS / "work" / f"{qid}.py"
+    if not work.exists():
+        return "トレース表があるのに、作成役の work/ の Python がない"
+    env = {**os.environ, "PYTHONPATH": str(TOOLS)}
+    try:
+        p = subprocess.run([sys.executable, str(work)], env=env, capture_output=True, text=True, timeout=TIMEOUT_SEC)
+    except subprocess.TimeoutExpired:
+        return f"作成役の Python が {TIMEOUT_SEC} 秒で終わらない"
+    if p.returncode != 0:
+        return "作成役の Python の実行に失敗：" + p.stderr.strip()[-300:]
+    rows = [json.loads(l) for l in p.stdout.splitlines() if l.strip().startswith("[")]
+    if rows != trace.get("rows"):
+        return f"作成役の Python の出力とトレース表が一致しない（出力 {len(rows)} 行、表 {len(trace.get('rows', []))} 行）"
+    return None
 
 
 def main() -> int:
