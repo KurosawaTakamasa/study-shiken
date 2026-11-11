@@ -1,0 +1,65 @@
+{
+  "id": "alg-0122",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 3,
+  "theme": "最小値と最大値を同時に選ぶ選択ソート",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} に入れる字句と，記述中の {{b}} に入れる答えの正しい組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "手続 minMaxSort は，大域の整数型の配列 data を昇順に整列する。整列が済んでいない範囲を data[lo]〜data[hi] とし，その範囲の最小値の要素番号 mn と最大値の要素番号 mx を一度に求め，最小値を範囲の先頭 data[lo] と，最大値を範囲の末尾 data[hi] と交換してから，範囲を両端から一つずつ狭める。この処理を，範囲の要素が1個以下になるまで繰り返す。data の要素の値は全て異なるものとする。"
+    },
+    {
+      "t": "p",
+      "text": "手続 swap(x, y) は，data[x] と data[y] の値を交換する。最小値を data[lo] と交換すると，最大値の位置が変わってしまう場合があるので，プログラムでは，二つ目の交換の前に，mx を正しい位置に直している。"
+    },
+    {
+      "t": "p",
+      "text": "data が {9, 4, 7, 1, 6, 3, 8} のとき，minMaxSort() を呼び出すと，lo が 2 の回の処理を終えた直後（lo ← lo + 1 を実行する直前）の data は {{b}} となる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型の配列: data\n\n○swap(整数型: x, 整数型: y)\n  整数型: tmp ← data[x]\n  data[x] ← data[y]\n  data[y] ← tmp\n\n○minMaxSort()\n  整数型: lo ← 1\n  整数型: hi ← dataの要素数\n  整数型: i, mn, mx\n  while (lo < hi)\n    mn ← lo\n    mx ← lo\n    for (i を lo + 1 から hi まで 1 ずつ増やす)\n      if (data[i] < data[mn])\n        mn ← i\n      endif\n      if (data[i] > data[mx])\n        mx ← i\n      endif\n    endfor\n    swap(lo, mn)\n    if ({{a}})\n      mx ← mn\n    endif\n    swap(hi, mx)\n    lo ← lo + 1\n    hi ← hi − 1\n  endwhile"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "mx が lo と等しい",
+          "{1, 3, 7, 4, 6, 8, 9}"
+        ],
+        [
+          "mn が hi と等しい",
+          "{8, 3, 7, 9, 6, 4, 1}"
+        ],
+        [
+          "mx が hi と等しい",
+          "{8, 3, 7, 4, 6, 9, 1}"
+        ],
+        [
+          "mx が lo と等しい",
+          "{1, 3, 4, 6, 7, 8, 9}"
+        ],
+        [
+          "mn が mx と等しい",
+          "{1, 3, 7, 4, 6, 8, 9}"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

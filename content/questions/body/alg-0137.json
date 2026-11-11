@@ -1,0 +1,68 @@
+{
+  "id": "alg-0137",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 2,
+  "theme": "「?」を含むパターンに一致する単語の数え上げ",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 match は，英大文字と「?」から成るパターン p と，英大文字から成る単語 s を受け取り，s が p に一致するときは true を，一致しないときは false を返す。p の「?」はどの英大文字1文字とも一致し，「?」以外の文字はその文字自身とだけ一致する。s が p に一致するのは，s と p の文字数が等しく，全ての位置で文字が一致するときである。"
+    },
+    {
+      "t": "p",
+      "text": "関数 countMatch は，パターン p と，単語を格納した配列 words を受け取り，words の単語のうち p に一致するものの個数を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○論理型: match(文字列型: p, 文字列型: s)\n  整数型: i\n  if (pの文字数 が sの文字数 と等しくない)\n    return false\n  endif\n  for (i を 1 から pの文字数 まで 1 ずつ増やす)\n    if ({{a}})\n      return false\n    endif\n  endfor\n  return true\n\n○整数型: countMatch(文字列型: p, 文字列型の配列: words)\n  整数型: cnt ← 0\n  整数型: k\n  for (k を 1 から wordsの要素数 まで 1 ずつ増やす)\n    if (match(p, words[k]) が true と等しい)\n      cnt ← cnt + 1\n    endif\n  endfor\n  return cnt"
+    },
+    {
+      "t": "p",
+      "text": "関数 countMatch を countMatch(\"?A?E\", {\"CAFE\", \"TAPE\", \"GAMES\", \"DATA\", \"SAFE\", \"AGE\", \"WAVE\", \"BAKED\"}) として呼び出すと，戻り値は {{b}} である。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "(p の i 文字目の文字 が \"?\" と等しくない) or (p の i 文字目の文字 が s の i 文字目の文字 と等しくない)",
+          "0"
+        ],
+        [
+          "(p の i 文字目の文字 が \"?\" と等しくない) or (p の i 文字目の文字 が s の i 文字目の文字 と等しくない)",
+          "4"
+        ],
+        [
+          "(p の i 文字目の文字 が \"?\" と等しくない) and (p の i 文字目の文字 が s の i 文字目の文字 と等しくない)",
+          "5"
+        ],
+        [
+          "(p の i 文字目の文字 が \"?\" と等しくない) and (p の i 文字目の文字 が s の i 文字目の文字 と等しくない)",
+          "4"
+        ],
+        [
+          "(p の i 文字目の文字 が \"?\" と等しくない) and (p の i 文字目の文字 が s の i 文字目の文字 と等しくない)",
+          "6"
+        ]
+      ],
+      "center": [
+        1
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

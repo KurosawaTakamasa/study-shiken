@@ -1,0 +1,47 @@
+[
+  {
+    "id": "sec-0036",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "区間ごとに流れる情報と暗号化の有無をデータにして判定。(一)はTLSで暗号化、(二)はLBで復号した本文・URLがそのまま流れる、(三)はハッシュ値だけ、(四)はクエリ文字列を含むURLがログとして流れ、現在も使える以前のログイン画面ではパスワードがクエリ文字列に入る、(五)はIPと応答時間だけ。よって(二)(四)。以前の画面を無視すると(二)だけになるが、本文に『現在も利用できる』と明記されているので答えは1つに決まる。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0037",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "ACLと機器をデータにし、TCP/445で接続できる未適用の機器へ幅優先で感染を広げた。PC-A→PC-C（同じVLAN）、PC-A→SV-F（規則1）、SV-F→PC-D（規則3）、PC-D→PC-H・PC-J（規則4）。VLAN40→VLAN50は3389だけなのでPC-Kには広がらない。結果はPC-C，SV-F，PC-D，PC-H，PC-J。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0038",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "図1の手順を関数にして6つのURLを判定。(一)は完全一致、(三)dl.fileshare.exampleは末尾一致で正規。(二)はホスト名の末尾がlogin-check.example、(四)は@の後ろの203.0.113.9、(五)myfileshare.exampleは『.fileshare.example』で終わらない、(六)はホスト名が203.0.113.9。よって(一)(三)。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0039",
+    "answer": "オ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "機能1・機能2を模擬して各攻撃を順に実行。(一)は5回目でロックされ8番目の正解も失敗。(二)は7番目のY（失敗6回でIP拒否前）で成功。(三)は各IDの失敗が3回以下・各IPの失敗が9回以下でどちらも発動せずYで成功。(四)は10回の失敗でIP拒否となり15番目のZは失敗。(五)はIPを分けても会員IDのロックが5回目でかかり失敗。試行の順序、ロック中・拒否中の失敗を回数に数えるかを変えても結果は(二)(三)で同じ。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0040",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "図1の条件（11/5 10:00〜11/6 15:00、B社IP以外、顧客情報の参照、成功）でログを絞り込んだ。(一)は掲載前かつB社IP、(三)は予約の登録、(四)はB社IP、(六)は無効化後で拒否。残る(二)C-102と(五)C-105（198.51.100.12はB社IPではない）が対象。",
+    "ambiguities": [],
+    "typos": []
+  }
+]

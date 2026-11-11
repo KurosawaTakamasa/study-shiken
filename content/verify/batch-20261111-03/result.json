@@ -1,0 +1,191 @@
+[
+  {
+    "id": "alg-0129",
+    "key": "イ",
+    "answer": "イ",
+    "run": {
+      "ok": true,
+      "correct_options": [
+        "イ"
+      ],
+      "details": {
+        "ア": "a=x > y: 全56組で正しい=True, meet(2,4)=2, b=4",
+        "イ": "a=x > y: 全56組で正しい=True, meet(2,4)=2, b=2",
+        "ウ": "a=x > y: 全56組で正しい=True, meet(2,4)=2, b=5",
+        "エ": "a=x < y: 実行時エラー 終わらない",
+        "オ": "a=x < y: 実行時エラー 終わらない"
+      }
+    },
+    "problems": []
+  },
+  {
+    "id": "alg-0130",
+    "key": "ウ",
+    "answer": "ウ",
+    "run": {
+      "ok": true,
+      "correct_options": [
+        "ウ"
+      ],
+      "details": {
+        "ア": "a=w[u, j] < dist[j]: shortest(1)=[0, 16, 2, 19, 11, 10], 全出発点で参照解と一致=False, b=[0, 16, 2, 19, 11, 10]",
+        "イ": "a=w[u, j] < dist[j]: shortest(1)=[0, 16, 2, 19, 11, 10], 全出発点で参照解と一致=False, b=[0, 5, 2, 6, 7, 8]",
+        "ウ": "a=dist[u] + w[u, j] < dist[j]: shortest(1)=[0, 5, 2, 6, 7, 8], 全出発点で参照解と一致=True, b=[0, 5, 2, 6, 7, 8]",
+        "エ": "a=dist[u] + w[u, j] < dist[j]: shortest(1)=[0, 5, 2, 6, 7, 8], 全出発点で参照解と一致=True, b=[0, 7, 2, 6, 10, 15]",
+        "オ": "a=dist[u] + w[u, j] < dist[j]: shortest(1)=[0, 5, 2, 6, 7, 8], 全出発点で参照解と一致=True, b=[0, 5, 2, 6, 7, 11]"
+      }
+    },
+    "problems": []
+  },
+  {
+    "id": "alg-0131",
+    "key": "イ",
+    "answer": "イ",
+    "run": {
+      "ok": true,
+      "correct_options": [
+        "イ"
+      ],
+      "details": {
+        "ア": "a=right[p]: countRange(1,28,62)=6(正しい個数 6), cnt=17, 多数の範囲で正しい=True, b=10",
+        "イ": "a=right[p]: countRange(1,28,62)=6(正しい個数 6), cnt=17, 多数の範囲で正しい=True, b=17",
+        "ウ": "a=right[p]: countRange(1,28,62)=6(正しい個数 6), cnt=17, 多数の範囲で正しい=True, b=25",
+        "エ": "a=left[p]: countRange(1,28,62)=4(正しい個数 6), cnt=14, 多数の範囲で正しい=False, b=14",
+        "オ": "a=left[p]: countRange(1,28,62)=4(正しい個数 6), cnt=14, 多数の範囲で正しい=False, b=17"
+      }
+    },
+    "problems": []
+  },
+  {
+    "id": "alg-0132",
+    "key": "ウ",
+    "answer": "ウ",
+    "run": {
+      "ok": true,
+      "correct_options": [
+        "ウ"
+      ],
+      "details": {
+        "ア": "a=gt: 取り出した値 90,80, 2回後 heap=[75, 70, 50, 30, 60, 25, 20, 10], ヒープ性=True, 乱数ヒープで常に正しい=True, b=[75, 70, 60, 50, 30, 25, 20, 10]",
+        "イ": "a=gt: 取り出した値 90,80, 2回後 heap=[75, 70, 50, 30, 60, 25, 20, 10], ヒープ性=True, 乱数ヒープで常に正しい=True, b=[75, 70, 25, 30, 60, 50, 20, 10]",
+        "ウ": "a=gt: 取り出した値 90,80, 2回後 heap=[75, 70, 50, 30, 60, 25, 20, 10], ヒープ性=True, 乱数ヒープで常に正しい=True, b=[75, 70, 50, 30, 60, 25, 20, 10]",
+        "エ": "a=lt: 取り出した値 90,70, 2回後 heap=[50, 30, 80, 25, 60, 75, 20, 10], ヒープ性=False, 乱数ヒープで常に正しい=False, b=[50, 30, 80, 25, 60, 75, 20, 10]",
+        "オ": "a=lt: 取り出した値 90,70, 2回後 heap=[50, 30, 80, 25, 60, 75, 20, 10], ヒープ性=False, 乱数ヒープで常に正しい=False, b=[75, 70, 50, 30, 60, 25, 20, 10]"
+      }
+    },
+    "problems": []
+  },
+  {
+    "id": "alg-0133",
+    "key": "ア",
+    "answer": "ア",
+    "run": {
+      "ok": true,
+      "correct_options": [
+        "ア"
+      ],
+      "details": {
+        "ア": "a=x − y: calc(1)=12, 例 7−4 → 3, b=12",
+        "イ": "a=x − y: calc(1)=12, 例 7−4 → 3, b=6",
+        "ウ": "a=x − y: calc(1)=12, 例 7−4 → 3, b=84",
+        "エ": "a=y − x: calc(1)=36, 例 7−4 → -3, b=36",
+        "オ": "a=y − x: calc(1)=36, 例 7−4 → -3, b=12"
+      }
+    },
+    "problems": []
+  },
+  {
+    "id": "alg-0134",
+    "key": "イ",
+    "answer": "イ",
+    "run": {
+      "ok": true,
+      "correct_options": [
+        "イ"
+      ],
+      "details": {
+        "ア": "a=3 − color[u]: 戻り値 True, color=[1, 1, 2, 2, 2, 1, 2], 条件を満たす振分け=True, b=[1, 2, 2, 1, 2, 1, 2]",
+        "イ": "a=3 − color[u]: 戻り値 True, color=[1, 1, 2, 2, 2, 1, 2], 条件を満たす振分け=True, b=[1, 1, 2, 2, 2, 1, 2]",
+        "ウ": "a=color[u] + 1: 戻り値 True, color=[1, 3, 2, 4, 2, 3, 4], 条件を満たす振分け=False, b=[1, 3, 2, 4, 2, 3, 4]",
+        "エ": "a=color[u] + 1: 戻り値 True, color=[1, 3, 2, 4, 2, 3, 4], 条件を満たす振分け=False, b=[1, 1, 2, 2, 2, 1, 2]"
+      }
+    },
+    "problems": []
+  },
+  {
+    "id": "alg-0135",
+    "key": "イ",
+    "answer": "イ",
+    "run": {
+      "ok": true,
+      "correct_options": [
+        "イ"
+      ],
+      "details": {
+        "ア": "a=and: true の個数 19, 定義と一致=True, b=14",
+        "イ": "a=and: true の個数 19, 定義と一致=True, b=19",
+        "ウ": "a=and: true の個数 19, 定義と一致=True, b=13",
+        "エ": "a=or: true の個数 25, 定義と一致=False, b=25",
+        "オ": "a=or: true の個数 25, 定義と一致=False, b=19"
+      }
+    },
+    "problems": []
+  },
+  {
+    "id": "alg-0136",
+    "key": "ウ",
+    "answer": "ウ",
+    "run": {
+      "ok": true,
+      "correct_options": [
+        "ウ"
+      ],
+      "details": {
+        "ア": "a=root(n÷10の商) + n mod 10: root(987)=24, root(4795)=25(正 7), 呼出し回数=4, 0〜2999等で正しい=False, b=4",
+        "イ": "a=root(n÷10の商 + n mod 10): root(987)=6, root(4795)=7(正 7), 呼出し回数=4, 0〜2999等で正しい=True, b=3",
+        "ウ": "a=root(n÷10の商 + n mod 10): root(987)=6, root(4795)=7(正 7), 呼出し回数=4, 0〜2999等で正しい=True, b=4",
+        "エ": "a=root(n÷10の商 + n mod 10): root(987)=6, root(4795)=7(正 7), 呼出し回数=4, 0〜2999等で正しい=True, b=5",
+        "オ": "a=root((n÷10の商) mod 10 + n mod 10): root(987)=6, root(4795)=5(正 7), 呼出し回数=3, 0〜2999等で正しい=False, b=3"
+      }
+    },
+    "problems": []
+  },
+  {
+    "id": "alg-0137",
+    "key": "エ",
+    "answer": "エ",
+    "run": {
+      "ok": true,
+      "correct_options": [
+        "エ"
+      ],
+      "details": {
+        "ア": "a=or: 戻り値 0, 境界の例で match が正しい=False, b=0",
+        "イ": "a=or: 戻り値 0, 境界の例で match が正しい=False, b=4",
+        "ウ": "a=and: 戻り値 4, 境界の例で match が正しい=True, b=5",
+        "エ": "a=and: 戻り値 4, 境界の例で match が正しい=True, b=4",
+        "オ": "a=and: 戻り値 4, 境界の例で match が正しい=True, b=6"
+      }
+    },
+    "problems": []
+  },
+  {
+    "id": "alg-0138",
+    "key": "イ",
+    "answer": "イ",
+    "run": {
+      "ok": true,
+      "correct_options": [
+        "イ"
+      ],
+      "details": {
+        "ア": "選択肢 'loadCsvFile2x': 実行結果 'LoadCsvFile2x' と不一致",
+        "イ": "選択肢 'LoadCsvFile2x': 実行結果 'LoadCsvFile2x' と一致",
+        "ウ": "選択肢 'LoadCsvFile2X': 実行結果 'LoadCsvFile2x' と不一致",
+        "エ": "選択肢 'LoadCsv_File2x': 実行結果 'LoadCsvFile2x' と不一致",
+        "オ": "選択肢 'LoadCsvFile2x_': 実行結果 'LoadCsvFile2x' と不一致"
+      }
+    },
+    "problems": []
+  }
+]

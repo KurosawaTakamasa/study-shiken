@@ -1,0 +1,92 @@
+[
+  {
+    "id": "alg-0119",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "gapSort(3) を実行すると data={5,3,1,6,4,2,8,9}、戻り値（ずらした回数）6。ウだけが a・b ともに一致。h=1 で全体が昇順になること、各グループ（1,4,7／2,5,8／3,6）が昇順になることも確かめた。エは h=1 のときの結果（19回）。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0120",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄 a に各式を入れて makeOrder を実行。time[x] < time[y] のときだけ order が図1の規則どおりの {2,5,3,1,6,4} になる（同点・同時間の 2と5、1と6 が記録番号の小さい順に残る）。≦ では {5,2,3,6,1,4} となり規則(3)に反する。> では時間の長い順になる。アは a は正しいが b が違う。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0121",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "実行すると k=2 の直後は {2,1,6,3,5,4}、k=5 の直後に初めて {1,2,3,4,5,6} になる。イだけが一致。要素数1・2・逆順でも整列できることを確かめた。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0122",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄 a に各条件を入れ、要素数1〜6の全順列で整列できるかと、例の lo=2 の回の直後の data を実行。mx が lo と等しい、のときだけ全順列で整列でき、lo=2 の直後は {1,3,7,4,6,8,9}。エは a は正しいが b が最終結果。イ・ウ・オは反例で整列できない（イ・ウの b はその誤った条件での途中結果）。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0123",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "実行すると w=2 の回の直後は {2,3,6,7,1,5,8,9,4}（末尾の4は相手がなくそのまま）、merge は 4+2+1+1=8 回。エだけが一致。要素数1・2・5・同じ値でも整列を確かめた。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0124",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "radixPass(1) 直後は {80,31,42,12,85,35,17,47}。順序を入れ替える（10→1）と最終は {80,31,12,42,35,85,17,47}（一の位で並ぶ）。ウだけが一致。通常の順序では昇順になることも確かめた。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0125",
+    "answer": "オ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄 a に各条件を入れて実行。data[mid] ≦ key のときだけ findPos が仕様（key より大きい最初の要素番号、なければ r+1）どおりの値を返し、整列も安定になる。例の cmp は 13。ア（< と 13）は例では cmp も 13 で整列もできるが、findPos が「key 以上の最初の位置」を返し、問題文の findPos の説明（key より大きい最初の要素）と安定性の記述に反するので誤り。ウは b が 14 で一致しない。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0126",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "perm(1) を実行すると13番目の出力は CBAD（12番目までが A・B で始まる12通り、C の組は CBAD から始まる）。呼出し回数は 1+4+12+24=41。ウだけが一致。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0127",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "実行すると 9−2−(1+3)×2 = −1、factor は 9・2・括弧・1・3・2 の6回呼ばれる。アだけが一致。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0128",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "canMake(1,16) を実行すると 2+5+9 が見つかり、再帰から戻る順に 9,5,2 が出力される。呼出し回数は14。イだけが一致。",
+    "ambiguities": [],
+    "typos": []
+  }
+]

@@ -1,0 +1,186 @@
+{
+  "id": "alg-0117",
+  "answer": "エ",
+  "aim": "双方向リストへの挿入と削除で，next だけでなく prev のつながりも付け替える必要があることと，番兵を置くことで先頭や末尾の場合分けが要らなくなることを理解しているかを確認します。",
+  "expl": [
+    {
+      "t": "h",
+      "text": "考え方"
+    },
+    {
+      "t": "p",
+      "text": "双方向リストでは，セルを挿入・削除するたびに，前後のセルの next と prev の両方を付け替えます。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "typeChar：e を cursor と cursor.next の間に入れます。e 自身の prev と next を設定した後，e の次のセル（e.next）の prev を e にし（空欄 a は **e.next.prev ← e**），cursor の next を e にします。",
+        "backspace：cursor のセルを外します。前のセルの next を次のセルにした後，次のセルの prev を前のセルにします（空欄 b は **cursor.next.prev ← cursor.prev**）。"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "番兵があるので，先頭や末尾での挿入・削除でも「前のセル」「次のセル」が必ずあり，未定義かどうかの場合分けが要りません。"
+    },
+    {
+      "t": "h",
+      "text": "トレース（問題文の例。| はカーソルの位置）"
+    },
+    {
+      "t": "table",
+      "head": [
+        "呼出し",
+        "処理後の文字列",
+        "cursor が参照するセル"
+      ],
+      "rows": [
+        [
+          "typeChar(\"A\")",
+          "A|",
+          "A"
+        ],
+        [
+          "typeChar(\"B\")",
+          "AB|",
+          "B"
+        ],
+        [
+          "typeChar(\"C\")",
+          "ABC|",
+          "C"
+        ],
+        [
+          "moveLeft()",
+          "AB|C",
+          "B"
+        ],
+        [
+          "moveLeft()",
+          "A|BC",
+          "A"
+        ],
+        [
+          "typeChar(\"X\")",
+          "AX|BC",
+          "X"
+        ],
+        [
+          "moveRight()",
+          "AXB|C",
+          "B"
+        ],
+        [
+          "backspace()",
+          "AX|C",
+          "X"
+        ],
+        [
+          "moveRight()",
+          "AXC|",
+          "C"
+        ],
+        [
+          "moveLeft()",
+          "AX|C",
+          "X"
+        ],
+        [
+          "typeChar(\"Y\")",
+          "AXY|C",
+          "Y"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "backspace で B を削除したときに C の prev を X に付け替えているので，その後の moveRight，moveLeft で正しく X に戻り，Y は X と C の間に入ります。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "ア",
+      "backspace で次のセルの prev が削除したセルを指したままになります。例では，B を削除した後，moveRight で C に進み，moveLeft で削除済みの B に戻ってしまうので，Y がリストに入らず \"AXC\" になります。"
+    ],
+    [
+      "イ",
+      "e の次のセルの prev が cursor のままで変わりません。例では，X を挿入しても B の prev が A のままなので，X を挿入した時点で B の prev が正しくならず，X が失われて \"AYC\" になります。"
+    ],
+    [
+      "ウ",
+      "e.prev.next ← e は直後の cursor.next ← e と同じで，e の次のセルの prev が e になりません。例では，X を挿入しても B の prev が A のままで，backspace で B を削除するときに A の next が C になり，X も失われます。"
+    ],
+    [
+      "エ",
+      "挿入でも削除でも，next と prev の両方が正しく付け替えられるので，例のとおり \"AXYC\" になります。"
+    ],
+    [
+      "オ",
+      "挿入でも削除でも prev の付替えが正しくないので，例では文字列が \"AC\" になってしまいます。"
+    ]
+  ],
+  "traceTable": {
+    "caption": "問題文の例のトレース（呼出しの1回ごと）",
+    "head": [
+      "呼出し",
+      "処理後の文字列",
+      "cursor が参照するセル"
+    ],
+    "rows": [
+      [
+        "typeChar(\"A\")",
+        "A|",
+        "A"
+      ],
+      [
+        "typeChar(\"B\")",
+        "AB|",
+        "B"
+      ],
+      [
+        "typeChar(\"C\")",
+        "ABC|",
+        "C"
+      ],
+      [
+        "moveLeft()",
+        "AB|C",
+        "B"
+      ],
+      [
+        "moveLeft()",
+        "A|BC",
+        "A"
+      ],
+      [
+        "typeChar(\"X\")",
+        "AX|BC",
+        "X"
+      ],
+      [
+        "moveRight()",
+        "AXB|C",
+        "B"
+      ],
+      [
+        "backspace()",
+        "AX|C",
+        "X"
+      ],
+      [
+        "moveRight()",
+        "AXC|",
+        "C"
+      ],
+      [
+        "moveLeft()",
+        "AX|C",
+        "X"
+      ],
+      [
+        "typeChar(\"Y\")",
+        "AXY|C",
+        "Y"
+      ]
+    ]
+  }
+}

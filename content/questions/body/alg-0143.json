@@ -1,0 +1,97 @@
+{
+  "id": "alg-0143",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "oop",
+  "difficulty": 3,
+  "theme": "値が変わったときだけ登録先に知らせるセンサ",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "クラス Sensor は測定値を受け取るセンサを，クラス Alarm はセンサから値を知らされる警報器を表す。Sensor 型と Alarm 型の変数，配列の要素には，インスタンスの参照が格納される。各クラスの説明を表に示す。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "種類",
+        "説明"
+      ],
+      "rows": [
+        [
+          "Alarm(整数型: lv)",
+          "Alarm のコンストラクタ",
+          "level が lv，hits が 0 のインスタンスを生成する。"
+        ],
+        [
+          "level",
+          "Alarm のメンバ変数（整数型）",
+          "警報を出す値の下限"
+        ],
+        [
+          "hits",
+          "Alarm のメンバ変数（整数型）",
+          "警報を出した回数"
+        ],
+        [
+          "receive(整数型: v)",
+          "Alarm のメソッド",
+          "v が level 以上のとき，警報を出し，hits に 1 を加える。"
+        ],
+        [
+          "Sensor()",
+          "Sensor のコンストラクタ",
+          "listeners が要素数 0 の配列，last が 0 のインスタンスを生成する。"
+        ],
+        [
+          "listeners",
+          "Sensor のメンバ変数（Alarmの配列）",
+          "値を知らせる先の警報器の参照の並び"
+        ],
+        [
+          "last",
+          "Sensor のメンバ変数（整数型）",
+          "最後に知らせた値"
+        ],
+        [
+          "add(Alarm: a)",
+          "Sensor のメソッド",
+          "listeners の末尾に a を追加する。同じ参照が既に含まれていても追加する。"
+        ]
+      ],
+      "caption": "表　クラス Alarm と Sensor の説明"
+    },
+    {
+      "t": "p",
+      "text": "手続 update は，センサ s に新しい値 v を与える。v が s.last と異なるときだけ，s.listeners の先頭から順に各警報器の receive を呼び出して v を知らせ，s.last を v にする。"
+    },
+    {
+      "t": "p",
+      "text": "次のプログラムにおいて，手続 main を呼び出すと，{{}} の順に出力される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○update(Sensor: s, 整数型: v)\n  整数型: k\n  if (v が s.last と等しくない)\n    for (k を 1 から s.listenersの要素数 まで 1 ずつ増やす)\n      s.listeners[k].receive(v)\n    endfor\n    s.last ← v\n  endif\n\n○main()\n  Alarm: a1 ← Alarm(5)\n  Alarm: a2 ← Alarm(8)\n  Sensor: s1 ← Sensor()\n  Sensor: s2 ← Sensor()\n  整数型の配列: v1 ← {3, 6, 6, 9}\n  整数型の配列: v2 ← {8, 8, 2, 9}\n  整数型: i\n  s1.add(a1)\n  s1.add(a2)\n  s2.add(a2)\n  s2.add(a2)\n  for (i を 1 から 4 まで 1 ずつ増やす)\n    update(s1, v1[i])\n    update(s2, v2[i])\n  endfor\n  a1.hits と a2.hits をこの順に出力する"
+    },
+    {
+      "t": "grid",
+      "items": [
+        "2，3",
+        "2，5",
+        "3，4",
+        "3，7"
+      ],
+      "cols": 4
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

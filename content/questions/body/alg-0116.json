@@ -1,0 +1,90 @@
+{
+  "id": "alg-0116",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "list",
+  "difficulty": 3,
+  "theme": "桁のリストで表した大きな整数の加算",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "0 以上の整数を，10進数で表したときの各桁の数字を値とする要素を，上位の桁から順につないだ単方向リストで表す。例えば，987 は 9 → 8 → 7 で表す。0 は値が 0 の要素1個だけのリストで表し，0 以外の整数の最上位の桁は 0 でない。"
+    },
+    {
+      "t": "p",
+      "text": "クラス ListElement は単方向リストの要素を表し，表のメンバ変数をもつ。ListElement(x) は，val が x で next が未定義の要素を生成する。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "メンバ変数",
+        "型",
+        "説明"
+      ],
+      "rows": [
+        [
+          "val",
+          "整数型",
+          "要素の値"
+        ],
+        [
+          "next",
+          "ListElement",
+          "次の要素の参照。次の要素がないときは未定義"
+        ]
+      ],
+      "caption": "表　クラス ListElement のメンバ変数"
+    },
+    {
+      "t": "p",
+      "text": "関数 reverse は，引数で与えられたリストの要素の並びを，next の付替えによって逆順にし，逆順にしたリストの先頭の要素の参照を返す。関数 addNum は，二つの整数を表すリストの先頭の要素の参照 x と y を受け取り，二つの整数の和を表すリストを新たに作って，その先頭の要素の参照を返す。addNum を呼び出した後，x と y のリストは逆順に並び替えられたままになる。"
+    },
+    {
+      "t": "p",
+      "text": "例えば，987 を表すリストと 45 を表すリストの先頭の要素の参照を x と y として addNum(x, y) を呼び出すと，1 → 0 → 3 → 2 のリストの先頭の要素の参照が返される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○ListElement: reverse(ListElement: head)\n  ListElement: r ← 未定義\n  ListElement: p ← head\n  ListElement: nx\n  while (p が 未定義でない)\n    nx ← p.next\n    p.next ← r\n    r ← p\n    p ← nx\n  endwhile\n  return r\n\n○ListElement: addNum(ListElement: x, ListElement: y)\n  ListElement: p ← reverse(x)\n  ListElement: q ← reverse(y)\n  ListElement: r ← 未定義\n  ListElement: e\n  整数型: carry ← 0\n  整数型: s\n  while ({{a}})\n    s ← carry\n    if (p が 未定義でない)\n      s ← s + p.val\n      p ← p.next\n    endif\n    if (q が 未定義でない)\n      s ← s + q.val\n      q ← q.next\n    endif\n    e ← ListElement(s mod 10)\n    e.next ← {{b}}\n    r ← e\n    carry ← s ÷ 10 の商\n  endwhile\n  return r"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "(p が 未定義でない) and (q が 未定義でない)",
+          "r"
+        ],
+        [
+          "(p が 未定義でない) or (q が 未定義でない)",
+          "r"
+        ],
+        [
+          "(p が 未定義でない) or (q が 未定義でない) or (carry > 0)",
+          "r"
+        ],
+        [
+          "(p が 未定義でない) or (q が 未定義でない) or (carry > 0)",
+          "e"
+        ],
+        [
+          "(p が 未定義でない) or (q が 未定義でない) or (carry > 0)",
+          "未定義"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

@@ -1,0 +1,77 @@
+{
+  "id": "alg-0120",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 2,
+  "theme": "記録番号の配列を使った二つのキーによる整列",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} に入れる字句と，記述中の {{b}} に入れる答えの正しい組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "記録番号が 1〜6 の6件の記録がある。記録番号 r の記録の得点を score[r] に，所要時間を time[r] に格納している。手続 makeOrder は，score と time の要素は動かさずに，記録番号を並べた配列 order の要素を挿入ソートで並べ替えて，記録番号を次の規則の順序にする。"
+    },
+    {
+      "t": "box",
+      "lines": [
+        "(1) 得点の高い記録を前にする。",
+        "(2) 得点が同じ記録どうしは，所要時間の短い記録を前にする。",
+        "(3) 得点も所要時間も同じ記録どうしは，記録番号の小さい記録を前にする。"
+      ],
+      "caption": "図1　記録の並べ方の規則"
+    },
+    {
+      "t": "p",
+      "text": "関数 isBefore(x, y) は，図1の規則に従うと，記録番号 x の記録を記録番号 y の記録より前に置かなければならないときに true を返し，それ以外のときに false を返す。"
+    },
+    {
+      "t": "p",
+      "text": "makeOrder を呼び出すと，order は {{b}} となる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型の配列: score ← {80, 95, 80, 70, 95, 80}\n大域: 整数型の配列: time ← {12, 15, 9, 8, 15, 12}\n大域: 整数型の配列: order ← {1, 2, 3, 4, 5, 6}\n\n○論理型: isBefore(整数型: x, 整数型: y)\n  if (score[x] が score[y] と等しくない)\n    return score[x] > score[y]\n  endif\n  return {{a}}\n\n○makeOrder()\n  整数型: i, j, key\n  for (i を 2 から orderの要素数 まで 1 ずつ増やす)\n    key ← order[i]\n    j ← i − 1\n    while (j ≧ 1)\n      if (not isBefore(key, order[j]))\n        繰返し処理を終了する\n      endif\n      order[j + 1] ← order[j]\n      j ← j − 1\n    endwhile\n    order[j + 1] ← key\n  endfor"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "time[x] < time[y]",
+          "{4, 1, 3, 6, 2, 5}"
+        ],
+        [
+          "time[x] ≦ time[y]",
+          "{2, 5, 3, 1, 6, 4}"
+        ],
+        [
+          "time[x] ≦ time[y]",
+          "{5, 2, 3, 6, 1, 4}"
+        ],
+        [
+          "time[x] < time[y]",
+          "{2, 5, 3, 1, 6, 4}"
+        ],
+        [
+          "time[x] > time[y]",
+          "{2, 5, 1, 6, 3, 4}"
+        ]
+      ],
+      "center": [
+        1
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

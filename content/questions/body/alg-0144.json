@@ -1,0 +1,129 @@
+{
+  "id": "alg-0144",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "oop",
+  "difficulty": 3,
+  "theme": "二重扉の状態遷移（一方が開いている間は他方を開けない）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "ある部屋の入口には，扉 X と扉 Y の二重扉がある。外気が入らないように，一方の扉が開いている間は，他方の扉を開けられない。クラス Door は扉を表す。Door 型の変数には，インスタンスの参照が格納される。クラス Door の説明を表に示す。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "種類",
+        "説明"
+      ],
+      "rows": [
+        [
+          "state",
+          "メンバ変数（文字列型）",
+          "扉の状態。\"開\"，\"閉\"，\"施錠\" のいずれか"
+        ],
+        [
+          "fails",
+          "メンバ変数（整数型）",
+          "操作に失敗した回数"
+        ],
+        [
+          "Door()",
+          "コンストラクタ",
+          "state が \"閉\"，fails が 0 のインスタンスを生成する。"
+        ],
+        [
+          "open()",
+          "メソッド（論理型）",
+          "state が \"閉\" のとき，state を \"開\" にして true を返す。それ以外のときは何もせずに false を返す。"
+        ],
+        [
+          "close()",
+          "メソッド（論理型）",
+          "state が \"開\" のとき，state を \"閉\" にして true を返す。それ以外のときは何もせずに false を返す。"
+        ],
+        [
+          "lock()",
+          "メソッド（論理型）",
+          "state が \"閉\" のとき，state を \"施錠\" にして true を返す。それ以外のときは何もせずに false を返す。"
+        ],
+        [
+          "unlock()",
+          "メソッド（論理型）",
+          "state が \"施錠\" のとき，state を \"閉\" にして true を返す。それ以外のときは何もせずに false を返す。"
+        ]
+      ],
+      "caption": "表　クラス Door の説明"
+    },
+    {
+      "t": "p",
+      "text": "手続 operate は，扉 d に操作 cmd を行う。other はもう一方の扉である。操作に失敗したときは，d.fails に 1 を加える。"
+    },
+    {
+      "t": "p",
+      "text": "次のプログラムにおいて，手続 main を呼び出すと，{{}} の順に出力される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○operate(Door: d, Door: other, 文字列型: cmd)\n  論理型: ok\n  if (cmd が \"開ける\" と等しい)\n    if (other.state が \"開\" と等しい)\n      ok ← false\n    else\n      ok ← d.open()\n    endif\n  elseif (cmd が \"閉める\" と等しい)\n    ok ← d.close()\n  elseif (cmd が \"施錠\" と等しい)\n    ok ← d.lock()\n  else\n    ok ← d.unlock()\n  endif\n  if (ok が false と等しい)\n    d.fails ← d.fails + 1\n  endif\n\n○main()\n  Door: x ← Door()\n  Door: y ← Door()\n  文字列型の配列: who ← {\"X\", \"X\", \"Y\", \"X\", \"Y\", \"Y\", \"X\", \"Y\", \"X\", \"Y\", \"X\"}\n  文字列型の配列: cmd ← {\"開ける\", \"施錠\", \"開ける\", \"閉める\", \"開ける\", \"施錠\",\n                         \"開ける\", \"閉める\", \"施錠\", \"開ける\", \"開ける\"}\n  整数型: i\n  for (i を 1 から whoの要素数 まで 1 ずつ増やす)\n    if (who[i] が \"X\" と等しい)\n      operate(x, y, cmd[i])\n    else\n      operate(y, x, cmd[i])\n    endif\n  endfor\n  x.fails，y.fails，x.state，y.state をこの順に出力する"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "x.fails",
+        "y.fails",
+        "x.state",
+        "y.state"
+      ],
+      "rows": [
+        [
+          "1",
+          "1",
+          "施錠",
+          "開"
+        ],
+        [
+          "3",
+          "2",
+          "開",
+          "開"
+        ],
+        [
+          "3",
+          "2",
+          "施錠",
+          "開"
+        ],
+        [
+          "3",
+          "3",
+          "施錠",
+          "閉"
+        ],
+        [
+          "4",
+          "3",
+          "施錠",
+          "施錠"
+        ]
+      ],
+      "center": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "alg-0109",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a・b の4組を実行。例（3→8→5→1→9, k=2 → 1）と k=1〜7、要素1個、空リストで試し、ウ（a=k, b=front が未定義でない）だけが全て期待どおり。アは front が未定義のまま front.next を読み実行時エラー、イは1つ後ろ・エは1つ前の要素を返し、要素数=k のとき未定義になるなどずれる。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0110",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "配列は Array で再現。例の呼出し列で エ だけがリスト 6,4,5・head=3・free=4 になり、満杯→全削除→再追加などの境界の列でも参照実装と一致。アは free に head を入れ空き要素の並びが壊れ、空きがあるはずの add で free=0、イは removeHead で nxt[k]←head（新しい head）として循環、ウは nxt[k]←0 で空き要素の並びが切れ、後の add で空きがなくなる。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0111",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "fill(5) を 10→13→30 で実行。結果は 10→13→17→21→25→30、if〜endif の実行回数は 8 回（挿入3回＋移動5回）。一致するのはイだけ。ウは回数を挿入・移動の一部しか数えていない値、エ・アは挿入を繰り返さない場合、オは差がちょうど d のときも挿入した場合の並び。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0112",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a・b の4組を実行。例（6,2,8,5,1,9,3 / x=5 → 2,1,3,6,8,5,9）と、全て x 未満・全て x 以上・1個・x と等しい値で試し、ウ（g.next←未定義、s.next←largeDummy.next）だけが全て一致。アは g の末尾を切らないため元の next が残って循環、イはダミー（値0）がリストに入る、エは x 以上のグループが失われる。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0113",
+    "answer": "オ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "プログラムをそのまま実行。戻り値は F,F,T,F,F,T,F,T で false は5回、head から next をたどると 9→7→4（tail から prev でたどると逆順で整合）。一致はオだけ。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0114",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a・b の5組を実行。例（P+Q = x³−4x²+4x−4）と、全て打ち消す、片方が空、両方空、負の係数どうし、同じ次数の正の和で試し、エ（p.exp < q.exp、c ≠ 0）だけが全て一致。アは負の係数の項を落とす、イは同じ次数を足さずに並べる、ウは係数0の項だけ残す、オは elseif に入らず次数違いを加算する。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0115",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "10〜80 の8要素、80→30 の循環で実行。slow と fast が初めて一致するのは値70の要素、戻り値は6（30〜80）。一致はイだけ。循環なし（偶数・奇数個）、自己ループ、全体が循環でも正しく動くことを確認。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0116",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a・b の5組を実行。例（987+45 → 1→0→3→2）と 0+0、5+5、999+1、1+999、12+30、0+7 で試し、ウ（a に carry > 0 を含む or、b=r）だけが全て一致。ア・イは最後の繰上りや長い方の桁を落とす、エは e.next←e で自分自身を参照して循環、オは r をつながず最上位の1桁しか残らない。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0117",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a・b の5組を実行。例の操作列で エ だけが \"AXYC\"・カーソルは Y の直後（位置3）になり、prev 方向にたどっても同じ文字列。先頭での backspace・moveLeft、末尾での moveRight、全文字削除などの境界の列でも参照実装と一致。ア・オは backspace で cursor.next.prev を削除するセル自身に戻すため prev がずれ、カーソル位置が求まらない。イ・ウは typeChar で次のセルの prev を正しく e にしないため prev 方向が壊れる。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0118",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a の5案で例（9:00→17:45 で 8時間45分）、日付をまたぐ場合、0:01→0:00 などの境界を実行し、a として正しいのは (e − s + 1440) mod 1440（イ・エ）。(21,50,6,20) の出力は 8時間30分 なので組合せはイ。ウは日付をまたぐときだけたまたま 8時間30分 になるが、例で 32時間45分 となり誤り。アは負の値、オは逆向きの時間になる。",
+    "ambiguities": [],
+    "typos": []
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "id": "alg-0109",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "list",
+  "difficulty": 2,
+  "theme": "単方向リストの末尾から数えてk番目の要素",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "関数 fromTail は，単方向リストの末尾から数えて k 番目（k ≧ 1）の要素の参照を返す。末尾の要素は，末尾から数えて1番目の要素である。リストの要素の個数が k 未満のときは，未定義を返す。fromTail は，二つの参照 front と back を使い，リストを先頭から1回たどるだけで求める要素を見つける。"
+    },
+    {
+      "t": "p",
+      "text": "クラス ListElement は単方向リストの要素を表し，表のメンバ変数をもつ。大域変数 listHead には先頭の要素の参照が格納されており，リストが空のときは未定義である。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "メンバ変数",
+        "型",
+        "説明"
+      ],
+      "rows": [
+        [
+          "val",
+          "整数型",
+          "要素の値"
+        ],
+        [
+          "next",
+          "ListElement",
+          "次の要素の参照。次の要素がないときは未定義"
+        ]
+      ],
+      "caption": "表　クラス ListElement のメンバ変数"
+    },
+    {
+      "t": "p",
+      "text": "例えば，リストの要素の値が先頭から順に 3 → 8 → 5 → 1 → 9 のとき，fromTail(2) は値が 1 の要素の参照を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: ListElement: listHead\n\n○ListElement: fromTail(整数型: k)\n  ListElement: front ← listHead\n  ListElement: back ← listHead\n  整数型: i\n  for (i を 1 から {{a}} まで 1 ずつ増やす)\n    if (front が 未定義)\n      return 未定義\n    endif\n    front ← front.next\n  endfor\n  while ({{b}})\n    front ← front.next\n    back ← back.next\n  endwhile\n  return back"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "k",
+          "front.next が 未定義でない"
+        ],
+        [
+          "k − 1",
+          "front が 未定義でない"
+        ],
+        [
+          "k",
+          "front が 未定義でない"
+        ],
+        [
+          "k + 1",
+          "front が 未定義でない"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

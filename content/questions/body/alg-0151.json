@@ -1,0 +1,68 @@
+{
+  "id": "alg-0151",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "search",
+  "difficulty": 3,
+  "theme": "チェイン法のハッシュ表（配列で表したリストへの先頭挿入と探索）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "整数のキーを格納するハッシュ表を，チェイン法で実現する。チェイン法では，ハッシュ値が同じになったキーを一つのリストにつなぐ。リストは配列で表し，ハッシュ値 h のリストの先頭の要素の位置を head[h] に，位置 p の要素のキーを keys[p] に，位置 p の要素の次の要素の位置を nxt[p] に格納する。位置が 0 のときは，次の要素がないこと（head[h] が 0 のときは，リストが空であること）を表す。"
+    },
+    {
+      "t": "p",
+      "text": "手続 add は，キー k を，ハッシュ値 (k mod M) ＋ 1 のリストの**先頭**に追加する。関数 find は，キー k を探し，見つかったときはその位置を，見つからなかったときは 0 を返す。大域変数 cmp は，find でキーを比較した回数の合計である。"
+    },
+    {
+      "t": "p",
+      "text": "手続 test を呼び出すと，最後に {{b}} が出力される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型: M ← 5\n大域: 整数型の配列: head ← {5個の 0}\n大域: 整数型の配列: keys ← {10個の 0}\n大域: 整数型の配列: nxt ← {10個の 0}\n大域: 整数型: used ← 0   // 使った位置の数\n大域: 整数型: cmp ← 0\n\n○add(整数型: k)\n  整数型: h ← (k mod M) + 1\n  used ← used + 1\n  keys[used] ← k\n  {{a}}\n  head[h] ← used\n\n○整数型: find(整数型: k)\n  整数型: h ← (k mod M) + 1\n  整数型: p ← head[h]\n  while (p ≠ 0)\n    cmp ← cmp + 1\n    if (keys[p] が k と等しい)\n      return p\n    endif\n    p ← nxt[p]\n  endwhile\n  return 0\n\n○test()\n  add(12)\n  add(7)\n  add(22)\n  add(3)\n  add(17)\n  add(8)\n  find(7)\n  find(13)\n  cmp の値を出力する"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "nxt[used] ← head[h]",
+          "4"
+        ],
+        [
+          "nxt[used] ← head[h]",
+          "5"
+        ],
+        [
+          "nxt[used] ← head[h]",
+          "6"
+        ],
+        [
+          "nxt[used] ← 0",
+          "2"
+        ],
+        [
+          "nxt[used] ← 0",
+          "5"
+        ]
+      ],
+      "center": [
+        1
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

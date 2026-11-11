@@ -1,0 +1,98 @@
+{
+  "id": "sec-0038",
+  "answer": "イ",
+  "aim": "フィッシングで使われる「正規のドメイン名を含むが別のホストを指すURL」の手口を理解し，手順に従ってURLから本当の接続先（ホスト名）を取り出して判断できるかを確認します。",
+  "expl": [
+    {
+      "t": "h",
+      "text": "各URLのホスト名と判断"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項番",
+        "ホスト部",
+        "ホスト名",
+        "判断"
+      ],
+      "rows": [
+        [
+          "(一)",
+          "fileshare.example",
+          "fileshare.example",
+          "正規（完全に一致）"
+        ],
+        [
+          "(二)",
+          "fileshare.example.login-check.example",
+          "fileshare.example.login-check.example",
+          "正規でない（末尾が login-check.example）"
+        ],
+        [
+          "(三)",
+          "dl.fileshare.example",
+          "dl.fileshare.example",
+          "正規（末尾が .fileshare.example）"
+        ],
+        [
+          "(四)",
+          "fileshare.example@203.0.113.9",
+          "203.0.113.9",
+          "正規でない（「@」より前は使われない）"
+        ],
+        [
+          "(五)",
+          "myfileshare.example",
+          "myfileshare.example",
+          "正規でない（末尾が「.fileshare.example」ではない）"
+        ],
+        [
+          "(六)",
+          "203.0.113.9",
+          "203.0.113.9",
+          "正規でない（fileshare.example はパスの一部）"
+        ]
+      ],
+      "center": [
+        0
+      ]
+    },
+    {
+      "t": "h",
+      "text": "ポイント"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "URLの中に「fileshare.example」という文字列が含まれていても，それがホスト名の末尾でなければ，接続先は別のサーバです。",
+        "(五) の「myfileshare.example」は「fileshare.example」で終わっていますが，手順3は先頭のピリオドを含む「.fileshare.example」で終わることを求めているので，正規ではありません。"
+      ]
+    }
+  ],
+  "choiceNotes": [
+    [
+      "ア",
+      "(三) のホスト名 dl.fileshare.example は，末尾が .fileshare.example なので正規と判断されます。"
+    ],
+    [
+      "イ",
+      "正解です。ホスト名が fileshare.example と一致する (一) と，末尾が .fileshare.example である (三) だけが正規と判断されます。"
+    ],
+    [
+      "ウ",
+      "(五) のホスト名 myfileshare.example は，末尾が「.fileshare.example」（ピリオドを含む）ではないので，正規ではありません。"
+    ],
+    [
+      "エ",
+      "(二) のホスト名は先頭が fileshare.example ですが，末尾は login-check.example なので正規ではありません。"
+    ],
+    [
+      "オ",
+      "(四) は「@」より前に fileshare.example がありますが，ホスト名は「@」より後ろの 203.0.113.9 なので正規ではありません。"
+    ],
+    [
+      "カ",
+      "URLに fileshare.example という文字列が含まれるかどうかだけで判断しています。(二)，(四)，(五) は正規ではありません。"
+    ]
+  ]
+}

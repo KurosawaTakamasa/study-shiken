@@ -1,0 +1,42 @@
+{
+  "id": "alg-0154",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "search",
+  "difficulty": 3,
+  "theme": "指数探索（範囲を倍々に広げてから二分探索）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 expSearch は，昇順に整列された整数型の配列 data から値 target を探し，見つかったときはその要素番号を，見つからなかったときは −1 を返す。まず，調べる位置 bound を 1，2，4，8，… と2倍にしながら（ただし，data の要素数を超えないようにして），data[bound] が target 以上になる位置を探す。次に，関数 binSearch を使って，data[bound] の直前に調べた位置の次の要素から data[bound] までの範囲を二分探索する。target は data の最後の要素の値以下とする。関数 min は，二つの引数のうち小さい方を返す。"
+    },
+    {
+      "t": "p",
+      "text": "data ＝ {3, 7, 10, 14, 19, 23, 26, 30, 35, 41, 46, 52, 58} のとき，expSearch(data, 41) を呼び出すと，{{}} の順に値が出力される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: expSearch(整数型の配列: data, 整数型: target)\n  整数型: n ← dataの要素数\n  整数型: prev ← 0\n  整数型: bound ← 1\n  while (data[bound] < target)\n    prev ← bound\n    bound ← min(bound × 2, n)\n  endwhile\n  return binSearch(data, target, prev + 1, bound)\n\n○整数型: binSearch(整数型の配列: data, 整数型: target, 整数型: lo, 整数型: hi)\n  整数型: mid\n  while (lo ≦ hi)\n    mid ← (lo + hi) ÷ 2 の商\n    mid の値を出力する\n    if (data[mid] が target と等しい)\n      return mid\n    elseif (data[mid] < target)\n      lo ← mid + 1\n    else\n      hi ← mid − 1\n    endif\n  endwhile\n  return −1"
+    },
+    {
+      "t": "list",
+      "items": [
+        "11，9，10",
+        "7，10",
+        "10",
+        "11，10",
+        "12，10"
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}
