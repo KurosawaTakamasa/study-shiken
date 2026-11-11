@@ -2,7 +2,7 @@
   "id": "alg-0043",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "array",
   "difficulty": 2,
   "theme": "動的計画法（階段の上り方）",
   "blocks": [

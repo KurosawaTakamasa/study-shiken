@@ -2,7 +2,7 @@
   "id": "alg-0006",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "numeric",
   "difficulty": 1,
   "theme": "整数の各桁の反転",
   "blocks": [

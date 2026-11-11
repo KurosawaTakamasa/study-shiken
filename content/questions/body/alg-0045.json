@@ -2,7 +2,7 @@
   "id": "alg-0045",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "array",
   "difficulty": 1,
   "theme": "平均値以上の要素の個数",
   "blocks": [

@@ -2,7 +2,7 @@
   "id": "alg-0067",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "search",
   "difficulty": 2,
   "theme": "二分探索による挿入位置の探索",
   "blocks": [

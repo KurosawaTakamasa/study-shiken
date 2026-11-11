@@ -2,7 +2,7 @@
   "id": "alg-0106",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "numeric",
   "difficulty": 2,
   "theme": "ビット列による集合の表現",
   "blocks": [

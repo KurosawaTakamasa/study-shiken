@@ -2,7 +2,7 @@
   "id": "alg-0048",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "control",
   "difficulty": 1,
   "theme": "繰返しの回数（コラッツの操作）",
   "blocks": [

@@ -2,7 +2,7 @@
   "id": "alg-0088",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "tree-graph",
   "difficulty": 2,
   "theme": "作業の実行順序（トポロジカルソート）",
   "blocks": [

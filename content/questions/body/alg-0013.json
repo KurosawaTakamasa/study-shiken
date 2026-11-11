@@ -2,7 +2,7 @@
   "id": "alg-0013",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "search",
   "difficulty": 1,
   "theme": "最後に現れる位置の探索",
   "blocks": [

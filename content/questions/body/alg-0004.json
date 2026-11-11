@@ -2,7 +2,7 @@
   "id": "alg-0004",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "stack-queue",
   "difficulty": 2,
   "theme": "リングバッファによるキュー",
   "blocks": [

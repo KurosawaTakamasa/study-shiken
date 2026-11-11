@@ -2,7 +2,7 @@
   "id": "sec-0020",
   "source": "legacy",
   "category": "security",
-  "subCategory": "unclassified",
+  "subCategory": "threat",
   "difficulty": 1,
   "theme": "電話によるなりすまし",
   "blocks": [

@@ -2,7 +2,7 @@
   "id": "sec-0009",
   "source": "legacy",
   "category": "security",
-  "subCategory": "unclassified",
+  "subCategory": "incident",
   "difficulty": 2,
   "theme": "バックアップからの復旧",
   "blocks": [

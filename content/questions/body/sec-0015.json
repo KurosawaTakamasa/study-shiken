@@ -2,7 +2,7 @@
   "id": "sec-0015",
   "source": "legacy",
   "category": "security",
-  "subCategory": "unclassified",
+  "subCategory": "threat",
   "difficulty": 2,
   "theme": "電子メールの誤送信対策",
   "blocks": [

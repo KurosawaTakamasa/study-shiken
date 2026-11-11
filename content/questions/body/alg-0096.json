@@ -2,7 +2,7 @@
   "id": "alg-0096",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "string",
   "difficulty": 1,
   "theme": "文字列から特定の文字を除く",
   "blocks": [

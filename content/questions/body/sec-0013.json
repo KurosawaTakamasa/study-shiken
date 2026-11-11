@@ -2,7 +2,7 @@
   "id": "sec-0013",
   "source": "legacy",
   "category": "security",
-  "subCategory": "unclassified",
+  "subCategory": "threat",
   "difficulty": 2,
   "theme": "脆弱性への対応の優先度",
   "blocks": [

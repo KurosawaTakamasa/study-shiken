@@ -2,7 +2,7 @@
   "id": "alg-0017",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "numeric",
   "difficulty": 1,
   "theme": "素数の判定",
   "blocks": [

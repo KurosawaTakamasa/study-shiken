@@ -2,7 +2,7 @@
   "id": "alg-0011",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "sort",
   "difficulty": 2,
   "theme": "バブルソートの交換回数",
   "blocks": [

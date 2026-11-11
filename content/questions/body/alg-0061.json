@@ -2,7 +2,7 @@
   "id": "alg-0061",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "basic",
   "difficulty": 1,
   "theme": "値を範囲内に収める",
   "blocks": [

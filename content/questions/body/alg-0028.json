@@ -2,7 +2,7 @@
   "id": "alg-0028",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "recursion",
   "difficulty": 3,
   "theme": "2分木の高さ（再帰）",
   "blocks": [

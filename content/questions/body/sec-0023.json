@@ -2,7 +2,7 @@
   "id": "sec-0023",
   "source": "legacy",
   "category": "security",
-  "subCategory": "unclassified",
+  "subCategory": "incident",
   "difficulty": 2,
   "theme": "目標復旧時点と目標復旧時間",
   "blocks": [

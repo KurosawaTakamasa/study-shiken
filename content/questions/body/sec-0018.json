@@ -2,7 +2,7 @@
   "id": "sec-0018",
   "source": "legacy",
   "category": "security",
-  "subCategory": "unclassified",
+  "subCategory": "network",
   "difficulty": 1,
   "theme": "公衆無線LANの利用とVPN",
   "blocks": [

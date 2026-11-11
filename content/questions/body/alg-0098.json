@@ -2,7 +2,7 @@
   "id": "alg-0098",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "numeric",
   "difficulty": 1,
   "theme": "硬貨の枚数の計算",
   "blocks": [

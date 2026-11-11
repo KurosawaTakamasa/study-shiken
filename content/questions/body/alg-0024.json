@@ -2,7 +2,7 @@
   "id": "alg-0024",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "sort",
   "difficulty": 2,
   "theme": "計数ソート",
   "blocks": [

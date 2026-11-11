@@ -2,7 +2,7 @@
   "id": "alg-0105",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "recursion",
   "difficulty": 2,
   "theme": "べき乗の高速な計算（再帰）",
   "blocks": [

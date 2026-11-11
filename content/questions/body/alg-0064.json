@@ -2,7 +2,7 @@
   "id": "alg-0064",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "array",
   "difficulty": 1,
   "theme": "正方行列の対角線上の和",
   "blocks": [

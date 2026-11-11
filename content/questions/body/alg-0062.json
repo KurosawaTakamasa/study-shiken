@@ -2,7 +2,7 @@
   "id": "alg-0062",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "control",
   "difficulty": 1,
   "theme": "平方根の整数部分",
   "blocks": [

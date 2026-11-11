@@ -2,7 +2,7 @@
   "id": "alg-0089",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "array",
   "difficulty": 2,
   "theme": "疎行列の圧縮",
   "blocks": [

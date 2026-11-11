@@ -2,7 +2,7 @@
   "id": "alg-0069",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "list",
   "difficulty": 2,
   "theme": "配列で表した単方向リストへの挿入",
   "blocks": [

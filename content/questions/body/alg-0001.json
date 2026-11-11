@@ -2,7 +2,7 @@
   "id": "alg-0001",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "array",
   "difficulty": 1,
   "theme": "配列の逆順",
   "blocks": [

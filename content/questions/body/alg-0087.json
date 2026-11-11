@@ -2,7 +2,7 @@
   "id": "alg-0087",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "numeric",
   "difficulty": 2,
   "theme": "チェックディジットの計算",
   "blocks": [

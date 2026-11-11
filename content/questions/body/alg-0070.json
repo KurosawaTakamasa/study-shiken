@@ -2,7 +2,7 @@
   "id": "alg-0070",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "tree-graph",
   "difficulty": 2,
   "theme": "幅優先探索による最短距離",
   "blocks": [

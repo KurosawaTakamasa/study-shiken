@@ -2,7 +2,7 @@
   "id": "alg-0099",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "stack-queue",
   "difficulty": 2,
   "theme": "窓口の待ち時間の計算",
   "blocks": [

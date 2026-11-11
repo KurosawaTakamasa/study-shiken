@@ -2,7 +2,7 @@
   "id": "alg-0052",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "tree-graph",
   "difficulty": 2,
   "theme": "ヒープへの要素の追加",
   "blocks": [

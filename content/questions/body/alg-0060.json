@@ -2,7 +2,7 @@
   "id": "alg-0060",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "control",
   "difficulty": 2,
   "theme": "分類結果の評価（適合率と再現率）",
   "blocks": [

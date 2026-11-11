@@ -2,7 +2,7 @@
   "id": "alg-0039",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "tree-graph",
   "difficulty": 2,
   "theme": "隣接行列と出次数",
   "blocks": [

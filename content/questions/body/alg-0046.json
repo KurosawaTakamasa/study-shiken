@@ -2,7 +2,7 @@
   "id": "alg-0046",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "control",
   "difficulty": 1,
   "theme": "三つの数の中央値",
   "blocks": [

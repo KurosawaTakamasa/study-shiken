@@ -2,7 +2,7 @@
   "id": "alg-0100",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "tree-graph",
   "difficulty": 2,
   "theme": "グループの統合（Union-Find）",
   "blocks": [

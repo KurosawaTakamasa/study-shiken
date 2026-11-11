@@ -2,7 +2,7 @@
   "id": "alg-0076",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "basic",
   "difficulty": 2,
   "theme": "予約時間帯の重なりの判定",
   "blocks": [

@@ -2,7 +2,7 @@
   "id": "alg-0018",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "string",
   "difficulty": 1,
   "theme": "同じ文字が連続する長さの最大値",
   "blocks": [

@@ -2,7 +2,7 @@
   "id": "alg-0103",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "string",
   "difficulty": 2,
   "theme": "単語の数え上げ",
   "blocks": [

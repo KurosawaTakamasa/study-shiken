@@ -2,7 +2,7 @@
   "id": "alg-0079",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "control",
   "difficulty": 1,
   "theme": "符号を交互に変えた和",
   "blocks": [

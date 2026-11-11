@@ -2,7 +2,7 @@
   "id": "sec-0002",
   "source": "legacy",
   "category": "security",
-  "subCategory": "unclassified",
+  "subCategory": "incident",
   "difficulty": 1,
   "theme": "マルウェア感染時の初動対応",
   "blocks": [

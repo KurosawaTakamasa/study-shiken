@@ -2,7 +2,7 @@
   "id": "alg-0078",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "control",
   "difficulty": 1,
   "theme": "3又は5の倍数の和",
   "blocks": [

@@ -2,7 +2,7 @@
   "id": "alg-0071",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "numeric",
   "difficulty": 2,
   "theme": "ビット演算の繰返し",
   "blocks": [

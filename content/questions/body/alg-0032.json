@@ -2,7 +2,7 @@
   "id": "alg-0032",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "array",
   "difficulty": 1,
   "theme": "得点の度数分布",
   "blocks": [

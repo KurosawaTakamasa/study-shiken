@@ -2,7 +2,7 @@
   "id": "sec-0019",
   "source": "legacy",
   "category": "security",
-  "subCategory": "unclassified",
+  "subCategory": "incident",
   "difficulty": 2,
   "theme": "インシデントの第一報",
   "blocks": [

@@ -2,7 +2,7 @@
   "id": "alg-0036",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "array",
   "difficulty": 2,
   "theme": "重複する値の除去",
   "blocks": [

@@ -2,7 +2,7 @@
   "id": "alg-0049",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "array",
   "difficulty": 1,
   "theme": "指定した値の要素を取り除いて詰める",
   "blocks": [

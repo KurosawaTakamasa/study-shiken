@@ -2,7 +2,7 @@
   "id": "sec-0003",
   "source": "legacy",
   "category": "security",
-  "subCategory": "unclassified",
+  "subCategory": "auth",
   "difficulty": 1,
   "theme": "クラウドストレージの共有設定",
   "blocks": [

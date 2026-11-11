@@ -2,8 +2,8 @@
   "id": "alg-0025",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
-  "difficulty": 1,
+  "subCategory": "sort",
+  "difficulty": 2,
   "theme": "二つの整列済み配列の併合（マージ）",
   "blocks": [
     {

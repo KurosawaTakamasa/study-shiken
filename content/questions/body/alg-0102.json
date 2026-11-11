@@ -2,8 +2,8 @@
   "id": "alg-0102",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
-  "difficulty": 2,
+  "subCategory": "numeric",
+  "difficulty": 1,
   "theme": "線形合同法による乱数列",
   "blocks": [
     {

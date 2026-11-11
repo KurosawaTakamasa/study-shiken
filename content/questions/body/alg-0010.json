@@ -2,7 +2,7 @@
   "id": "alg-0010",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "numeric",
   "difficulty": 1,
   "theme": "10進数から2進数への変換",
   "blocks": [

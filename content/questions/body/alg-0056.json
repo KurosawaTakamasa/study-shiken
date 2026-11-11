@@ -2,7 +2,7 @@
   "id": "alg-0056",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "array",
   "difficulty": 2,
   "theme": "連続する部分の和の最大値",
   "blocks": [

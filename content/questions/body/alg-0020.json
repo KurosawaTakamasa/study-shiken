@@ -2,7 +2,7 @@
   "id": "alg-0020",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "stack-queue",
   "difficulty": 2,
   "theme": "逆ポーランド記法の式の計算",
   "blocks": [

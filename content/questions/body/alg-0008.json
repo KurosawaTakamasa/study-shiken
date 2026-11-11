@@ -2,7 +2,7 @@
   "id": "alg-0008",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "stack-queue",
   "difficulty": 2,
   "theme": "スタックを使った括弧の対応チェック",
   "blocks": [

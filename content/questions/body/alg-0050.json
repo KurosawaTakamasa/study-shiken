@@ -2,7 +2,7 @@
   "id": "alg-0050",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "control",
   "difficulty": 1,
   "theme": "複合条件の判定",
   "blocks": [

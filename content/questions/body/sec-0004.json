@@ -2,7 +2,7 @@
   "id": "sec-0004",
   "source": "legacy",
   "category": "security",
-  "subCategory": "unclassified",
+  "subCategory": "threat",
   "difficulty": 1,
   "theme": "ノートPC紛失時の情報漏えい対策",
   "blocks": [

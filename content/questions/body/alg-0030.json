@@ -2,7 +2,7 @@
   "id": "alg-0030",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "control",
   "difficulty": 1,
   "theme": "得点による評価の判定",
   "blocks": [

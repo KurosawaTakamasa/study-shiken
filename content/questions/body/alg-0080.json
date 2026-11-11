@@ -2,7 +2,7 @@
   "id": "alg-0080",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "array",
   "difficulty": 1,
   "theme": "各行の最大値",
   "blocks": [

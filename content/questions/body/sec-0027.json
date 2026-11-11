@@ -2,7 +2,7 @@
   "id": "sec-0027",
   "source": "legacy",
   "category": "security",
-  "subCategory": "unclassified",
+  "subCategory": "crypto",
   "difficulty": 2,
   "theme": "ソフトウェアの配布経路を悪用する攻撃",
   "blocks": [

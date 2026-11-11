@@ -12,6 +12,29 @@
 - 難易度の目安：difficulty 1 が30%、2 が50%、3 が20%。既存問題は「基礎」が多いので、**新規65問は difficulty 2〜3 を多めに**して全体を近づける。
 - subCategory も偏らないようにする。M8 の最初に、既存135問の subCategory と difficulty の分布表を作り、新規65問の配分（分野×難易度の表）を決めて開発者に確認する。
 
+### 1-1. M8 の配分（2026-11-11 開発者の決定）
+
+- 既存135問の分類（M8 の手順1）：アルゴリズム basic 5・control 14・array 24・string 8・search 7・sort 6・recursion 9・stack-queue 6・list 3・tree-graph 9・numeric 16・oop 1、セキュリティ management 8・threat 5・auth 7・crypto 1・network 1・incident 5。
+- 既存の難易度を6問変更（作成役の指摘を開発者が承認）：alg-0014・0025・0093 を 1→2、alg-0102 を 2→1、alg-0091・0108 を 2→3。既存135問は 59 / 73 / 3（難易度1/2/3）。
+- 新規65問は難易度2と3だけ（難易度1は既存で目標に届いているため）。足りない分類を中心にする。
+
+| 分野 | 分類 | 新規 | 難易度2 | 難易度3 | 200問の合計 |
+| --- | --- | --- | --- | --- | --- |
+| algorithm | list | 9 | 3 | 6 | 12 |
+| algorithm | sort | 7 | 3 | 4 | 13 |
+| algorithm | tree-graph | 7 | 1 | 6 | 16 |
+| algorithm | oop | 7 | 2 | 5 | 8 |
+| algorithm | search | 6 | 2 | 4 | 13 |
+| algorithm | stack-queue | 6 | 3 | 3 | 12 |
+| algorithm | string | 5 | 3 | 2 | 13 |
+| algorithm | recursion | 4 | 1 | 3 | 13 |
+| algorithm | basic | 1 | 1 | 0 | 6 |
+| security | crypto | 5 | 3 | 2 | 6 |
+| security | network | 5 | 3 | 2 | 6 |
+| security | threat | 2 | 1 | 1 | 7 |
+| security | incident | 1 | 1 | 0 | 6 |
+| 合計 | | 65 | 27 | 38 | 200（難易度 59 / 100 / 41） |
+
 ## 2. 既存135問の取り込み（M0・M8）
 
 1. M0：`scripts/import-legacy.ts` で `~/dev/2026_ymg_fe/data/` の問題ファイル（`sets.js` に書かれた順）を読み込み（`npm run content:import-legacy -- ~/dev/2026_ymg_fe/data`）、`content/questions/body/` と `key/` に1問1ファイルで書き出す。

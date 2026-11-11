@@ -2,7 +2,7 @@
   "id": "alg-0092",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "search",
   "difficulty": 2,
   "theme": "最も近い点の探索（最近傍法）",
   "blocks": [

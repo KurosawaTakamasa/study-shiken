@@ -2,7 +2,7 @@
   "id": "alg-0082",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "search",
   "difficulty": 1,
   "theme": "番兵を使った線形探索",
   "blocks": [

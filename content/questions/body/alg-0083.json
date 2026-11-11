@@ -2,7 +2,7 @@
   "id": "alg-0083",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "array",
   "difficulty": 2,
   "theme": "二つの整列済み配列の共通要素",
   "blocks": [

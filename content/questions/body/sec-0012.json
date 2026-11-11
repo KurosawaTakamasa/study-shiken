@@ -2,7 +2,7 @@
   "id": "sec-0012",
   "source": "legacy",
   "category": "security",
-  "subCategory": "unclassified",
+  "subCategory": "incident",
   "difficulty": 1,
   "theme": "ログの時刻同期",
   "blocks": [

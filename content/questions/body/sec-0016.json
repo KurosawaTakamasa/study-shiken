@@ -2,7 +2,7 @@
   "id": "sec-0016",
   "source": "legacy",
   "category": "security",
-  "subCategory": "unclassified",
+  "subCategory": "auth",
   "difficulty": 1,
   "theme": "共連れの防止",
   "blocks": [

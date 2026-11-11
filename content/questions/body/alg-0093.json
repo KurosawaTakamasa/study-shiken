@@ -2,8 +2,8 @@
   "id": "alg-0093",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
-  "difficulty": 1,
+  "subCategory": "control",
+  "difficulty": 2,
   "theme": "和が指定した値になる組の探索",
   "blocks": [
     {

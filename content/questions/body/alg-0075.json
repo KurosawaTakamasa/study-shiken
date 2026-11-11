@@ -2,7 +2,7 @@
   "id": "alg-0075",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "recursion",
   "difficulty": 2,
   "theme": "再帰呼出しと出力の順序",
   "blocks": [

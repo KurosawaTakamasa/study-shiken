@@ -2,7 +2,7 @@
   "id": "alg-0047",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "string",
   "difficulty": 1,
   "theme": "文字列から数字を取り出して整数にする",
   "blocks": [

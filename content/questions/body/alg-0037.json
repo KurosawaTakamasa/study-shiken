@@ -2,7 +2,7 @@
   "id": "alg-0037",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "tree-graph",
   "difficulty": 2,
   "theme": "2分木の後順の走査",
   "blocks": [

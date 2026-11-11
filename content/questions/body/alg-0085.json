@@ -2,7 +2,7 @@
   "id": "alg-0085",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "array",
   "difficulty": 2,
   "theme": "中央値の計算",
   "blocks": [

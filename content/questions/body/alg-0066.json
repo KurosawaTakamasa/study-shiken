@@ -2,7 +2,7 @@
   "id": "alg-0066",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "control",
   "difficulty": 1,
   "theme": "繰返しの途中での終了",
   "blocks": [

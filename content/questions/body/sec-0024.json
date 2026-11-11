@@ -2,7 +2,7 @@
   "id": "sec-0024",
   "source": "legacy",
   "category": "security",
-  "subCategory": "unclassified",
+  "subCategory": "auth",
   "difficulty": 1,
   "theme": "管理者アカウントの棚卸し",
   "blocks": [

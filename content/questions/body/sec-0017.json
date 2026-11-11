@@ -2,7 +2,7 @@
   "id": "sec-0017",
   "source": "legacy",
   "category": "security",
-  "subCategory": "unclassified",
+  "subCategory": "auth",
   "difficulty": 2,
   "theme": "最小権限に基づくアクセス権の設定",
   "blocks": [

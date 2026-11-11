@@ -2,8 +2,8 @@
   "id": "alg-0091",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
-  "difficulty": 2,
+  "subCategory": "recursion",
+  "difficulty": 3,
   "theme": "組合せの数を求める再帰関数",
   "blocks": [
     {

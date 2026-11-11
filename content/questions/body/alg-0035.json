@@ -2,7 +2,7 @@
   "id": "alg-0035",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "sort",
   "difficulty": 2,
   "theme": "クイックソートの分割処理",
   "blocks": [

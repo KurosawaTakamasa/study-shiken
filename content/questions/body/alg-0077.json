@@ -2,7 +2,7 @@
   "id": "alg-0077",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "numeric",
   "difficulty": 1,
   "theme": "剰余を使った曜日の計算",
   "blocks": [

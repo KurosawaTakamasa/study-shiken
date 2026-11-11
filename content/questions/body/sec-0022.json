@@ -2,7 +2,7 @@
   "id": "sec-0022",
   "source": "legacy",
   "category": "security",
-  "subCategory": "unclassified",
+  "subCategory": "management",
   "difficulty": 1,
   "theme": "USBメモリの取扱い",
   "blocks": [

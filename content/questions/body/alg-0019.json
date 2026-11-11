@@ -2,7 +2,7 @@
   "id": "alg-0019",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "sort",
   "difficulty": 2,
   "theme": "選択ソートのトレース",
   "blocks": [

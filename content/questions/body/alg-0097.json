@@ -2,7 +2,7 @@
   "id": "alg-0097",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "array",
   "difficulty": 1,
   "theme": "最大値と2番目に大きい値",
   "blocks": [

@@ -2,7 +2,7 @@
   "id": "alg-0081",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "recursion",
   "difficulty": 1,
   "theme": "再帰関数の終了条件",
   "blocks": [

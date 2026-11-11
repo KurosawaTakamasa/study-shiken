@@ -2,7 +2,7 @@
   "id": "alg-0095",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "stack-queue",
   "difficulty": 1,
   "theme": "スタックの操作",
   "blocks": [

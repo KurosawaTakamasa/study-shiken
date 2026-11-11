@@ -2,7 +2,7 @@
   "id": "alg-0026",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "string",
   "difficulty": 1,
   "theme": "回文の判定",
   "blocks": [

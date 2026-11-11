@@ -2,7 +2,7 @@
   "id": "alg-0101",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "array",
   "difficulty": 2,
   "theme": "値ごとの出現回数の集計",
   "blocks": [

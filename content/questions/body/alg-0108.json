@@ -2,8 +2,8 @@
   "id": "alg-0108",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
-  "difficulty": 2,
+  "subCategory": "array",
+  "difficulty": 3,
   "theme": "最長共通部分列（動的計画法）",
   "blocks": [
     {

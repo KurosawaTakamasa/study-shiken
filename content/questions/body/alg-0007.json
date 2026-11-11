@@ -2,7 +2,7 @@
   "id": "alg-0007",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "sort",
   "difficulty": 2,
   "theme": "挿入ソート",
   "blocks": [

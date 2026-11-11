@@ -2,7 +2,7 @@
   "id": "alg-0022",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "numeric",
   "difficulty": 1,
   "theme": "ユークリッドの互除法",
   "blocks": [

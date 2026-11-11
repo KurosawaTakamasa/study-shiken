@@ -2,7 +2,7 @@
   "id": "alg-0068",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "string",
   "difficulty": 2,
   "theme": "文字列の照合（力まかせ法）",
   "blocks": [

@@ -2,7 +2,7 @@
   "id": "alg-0031",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "control",
   "difficulty": 1,
   "theme": "条件を満たす要素の合計",
   "blocks": [

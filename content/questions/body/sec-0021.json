@@ -2,7 +2,7 @@
   "id": "sec-0021",
   "source": "legacy",
   "category": "security",
-  "subCategory": "unclassified",
+  "subCategory": "management",
   "difficulty": 1,
   "theme": "情報の機密区分と取扱い",
   "blocks": [

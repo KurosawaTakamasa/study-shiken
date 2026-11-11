@@ -2,7 +2,7 @@
   "id": "alg-0033",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "numeric",
   "difficulty": 1,
   "theme": "秒数から時・分・秒への変換",
   "blocks": [

@@ -2,7 +2,7 @@
   "id": "alg-0090",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "recursion",
   "difficulty": 2,
   "theme": "基数の変換（再帰）",
   "blocks": [

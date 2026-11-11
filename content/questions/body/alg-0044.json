@@ -2,7 +2,7 @@
   "id": "alg-0044",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "oop",
   "difficulty": 2,
   "theme": "インスタンスの参照",
   "blocks": [

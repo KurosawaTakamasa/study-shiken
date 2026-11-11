@@ -2,7 +2,7 @@
   "id": "alg-0072",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "array",
   "difficulty": 2,
   "theme": "動的計画法（硬貨の最小枚数）",
   "blocks": [

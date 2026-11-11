@@ -2,7 +2,7 @@
   "id": "sec-0001",
   "source": "legacy",
   "category": "security",
-  "subCategory": "unclassified",
+  "subCategory": "auth",
   "difficulty": 1,
   "theme": "アカウント管理ルールの違反",
   "blocks": [

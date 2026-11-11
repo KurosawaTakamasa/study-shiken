@@ -2,7 +2,7 @@
   "id": "alg-0104",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "array",
   "difficulty": 2,
   "theme": "得点の順位付け",
   "blocks": [

@@ -1,24 +1,51 @@
-import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../tools/verify"))
-from pseudo import Array, report
+"""
+alg-0101（値ごとの出現回数の集計）のトレース表を作るプログラム。
+手続 tally の空欄 a に正解（1）を入れ、
+tally({"red", "blue", "red", "green", "blue", "red"}) として動かします。
+繰返しの1回ごとに、i・words[i]・indexOf の結果 k・処理（登録／加算）・keys・counts を、
+トレース表の1行として JSON の配列で出力します。
+"""
+import json
+import os
+import sys
 
-import random
-def tally(words,init):
-    keys=Array(); counts=Array()
-    for i in range(1,words.length+1):
-        k=keys.to_list().index(words[i])+1 if words[i] in keys.to_list() else 0
-        if k==0: keys.append(words[i]); counts.append(init)
-        else: counts[k]=counts[k]+1
-    return keys,counts
-def meets(words,init):  # 本文で書き足した条件：counts[k] は keys[k] の出現回数と等しい
-    keys,counts=tally(Array(words),init)
-    return all(counts[k]==words.count(keys[k]) for k in range(1,keys.length+1))
-ex=["red","blue","red","green","blue","red"]
-ch={"ア":(0,[2,1,0]),"イ":(0,[3,2,1]),"ウ":(1,[1,1,1]),"エ":(1,[3,2,1])}
-random.seed(2); ok=[];det={}
-for sym,(a,b) in ch.items():
-    _,c=tally(Array(ex),a)
-    cond=all(meets([random.choice("abc") for _ in range(random.randint(0,8))],a) for _ in range(500)) and meets(ex,a)
-    det[sym]=f"counts={c.to_list()}, 条件を満たす={cond}"
-    if c.to_list()==b and cond: ok.append(sym)
-report(ok,det)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../tools/verify"))
+from pseudo import Array
+
+keys = Array()  # 大域：要素数0の配列
+counts = Array()
+
+
+def fmt(arr):
+    """配列を擬似言語の書き方 {1, 2, 3} の文字列にする"""
+    return "{" + ", ".join(str(v) for v in arr) + "}"
+
+
+def emit(row):
+    """トレース表の1行を、文字列の配列の JSON として出力する"""
+    print(json.dumps([str(v) for v in row], ensure_ascii=False))
+
+
+def index_of(arr, w):
+    """配列 arr に w があればその要素番号（1から）、なければ 0 を返す"""
+    for k in range(1, arr.length + 1):
+        if arr[k] == w:
+            return k
+    return 0
+
+
+def tally(words):
+    for i in range(1, words.length + 1):
+        k = index_of(keys, words[i])
+        if k == 0:
+            keys.append(words[i])
+            counts.append(1)  # 空欄 a（正解エ）
+            action = "登録"
+        else:
+            counts[k] = counts[k] + 1
+            action = "加算"
+        emit([i, words[i], k, action, fmt(keys), fmt(counts)])
+
+
+tally(Array(["red", "blue", "red", "green", "blue", "red"]))
+assert counts == [3, 2, 1]  # 空欄 b

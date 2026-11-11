@@ -2,7 +2,7 @@
   "id": "sec-0005",
   "source": "legacy",
   "category": "security",
-  "subCategory": "unclassified",
+  "subCategory": "auth",
   "difficulty": 1,
   "theme": "多要素認証の要素",
   "blocks": [

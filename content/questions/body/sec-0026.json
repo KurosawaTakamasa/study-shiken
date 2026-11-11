@@ -2,7 +2,7 @@
   "id": "sec-0026",
   "source": "legacy",
   "category": "security",
-  "subCategory": "unclassified",
+  "subCategory": "threat",
   "difficulty": 2,
   "theme": "更新プログラムの適用管理",
   "blocks": [

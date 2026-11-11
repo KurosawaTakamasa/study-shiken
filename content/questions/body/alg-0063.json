@@ -2,7 +2,7 @@
   "id": "alg-0063",
   "source": "legacy",
   "category": "algorithm",
-  "subCategory": "unclassified",
+  "subCategory": "array",
   "difficulty": 1,
   "theme": "前日より気温が上がった日数",
   "blocks": [
