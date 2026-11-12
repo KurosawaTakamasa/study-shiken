@@ -15,7 +15,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] M4 課金 … 2026-11-09
 - [x] M5 本番画面の仕上げ … 2026-11-10 完了（開発者が画面を確認して OK）
 - [x] M6 法務・退会・バックアップ … 2026-11-10 完了（sandbox で結合テストと E2E、dev でゲストの E2E が通過。dev での退会を開発者が確認。PITR は main をつなぐ M7 で確認）
-- [ ] M7 ドメイン・メール・予算 … 2026-11-11 いったん完了としたが、本番（main）の Webhook がすべての通知を断っていたことが分かり、確かめ直し待ち（下のメモ）。ドメイン・SES・予算・PITR は済み
+- [x] M7 ドメイン・メール・予算 … 2026-11-12 完了（2026-11-11 にいったん完了としたが、本番の Webhook の不具合を直して確かめ直した。下のメモ）。ドメイン・SES・予算・PITR は済み
 - [ ] M8 問題プールを200問にする … 2026-11-10 既存135問を Python で再検証し、開発者のレビューを経て全問 reviewed（下のメモ）。残り：新しい65問・subCategory の分類・セットの作り直し
 - [ ] 公開前チェック
 
@@ -196,10 +196,10 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - 直したこと：`scripts/lib/amplify-secrets.ts` の `branchSecretPrefix`（ブランチ専用の置き場所を、配置された Lambda の AMPLIFY_SSM_ENV_CONFIG から読み取る）、`stripe-setup.ts` の書き込み先。
   - 署名シークレットを正しい置き場所へ移した（開発者が実行。2026-11-11）→ main をビルドし直した（ジョブ4）→ main の Webhook が署名の確認を通して通知を受け付けることをログで確認。
   - 結合テスト（退会）の待ち方を、Stripe の pending_webhooks（全環境の Webhook を数える）から、sandbox の ProcessedStripeEvent の記録（sandbox の Webhook が 200 を返した印）に変えた。ほかの環境の Webhook は sandbox のテストの利用者を知らずに 500 を返し、Stripe が送り直し続けるため。結合テスト60本が通過。
-  - 残り：本番の画面でもう一度購入し、本番の Entitlement に反映されることを確かめる（開発者の操作のあと、まとめ役が Entitlement を確認）。
+  - 2026-11-12：開発者が本番の画面でもう一度確認。1回目は購入のあとマイページの「退会」を押したため、購入は active で反映された（Webhook のログ）が、その後の退会で Entitlement・アカウントが消えた（退会の動きとしては正しい）。2回目は新規登録 → テストカードで月額を購入 → Customer Portal で解約。本番の Entitlement に subscriptionStatus: active で記録され、解約の後は cancelAtPeriodEnd: true・currentPeriodEnd: 2026-12-12 に更新されたことを確認（checkout.session.completed と customer.subscription.updated を main の Webhook が処理）。M7 完了。
   - 気づいたこと：sandbox・dev・main の Webhook は同じ Stripe のテストモードのアカウントにあるので、どの環境のテストの通知も3つの Webhook すべてに届く。ほかの環境の Customer の通知は「どの利用者のものか分からない」として処理されない（データは書かれない）が、公開前チェックで本番の鍵に切り替えれば、本番の Webhook には本番の通知だけが届くようになる。
 - 次にやること（2026-11-11 の作業の終わり）
-  1. 開発者が本番の画面で月額をテストカードで購入 → まとめ役が本番の Entitlement（Entitlement-2ttpzhpgirdvxc6eczcg5kwpxy-NONE）に active で記録されたことを確認 → 解約も確認 → M7 を完了にする
+  1. ~~開発者が本番の画面で月額をテストカードで購入 → 本番の Entitlement を確認 → 解約も確認 → M7 を完了にする~~（2026-11-12 完了）
   2. 開発者が M8 の新しい65問を目視（docs/review/m8-review.md）→ 7バッチを `content:review`（先に `--dry-run`）
   3. 200問すべて reviewed になったら、セットは作り直し済み（content/sets/sets.json、模擬試験10・練習30）なので、sandbox・dev・本番に投入（本番は `npm run seed -- --target production --outputs <main の amplify_outputs.json> --yes`。本番への書き込みなので開発者の許可を得る）
   4. 本番の画面にゲストの E2E を全部当てる（E2E_BASE_URL・E2E_HTTP_USER・E2E_HTTP_PASSWORD）→ M8 を完了にする
