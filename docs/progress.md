@@ -184,7 +184,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - 本番の DB への問題の投入は、`seed` の決まり（本番には subCategory が未分類の問題を入れない）で135問とも外れ、何も書き込まれていない。分類は M8 で行うので、本番の問題の投入は M8 の後。決まりは弱めていない。
   - アクセス制限のパスワードを開発者が変更（ユーザー名・パスワードとも kamokub）。2026-11-10 の終わりの時点では、新しいパスワードでまだ 401。main のビルドし直しの後に試し直す。
   - 2026-11-11：アクセス制限は、コンソールで登録した値が意図と違っていたため、kamokub / kamokub で設定し直して入れることを確認。本番の画面でゲストの E2E（スモーク・法務）が通過。開発者が本番の画面で、新規登録（SES からの確認コードのメール）・テストカードでの月額の購入（main 用の Webhook で有料に）・Customer Portal での解約を確認。05-operations.md 2-1 に設定した内容を記録し、08-roadmap.md の完了条件から Cognito の URL の更新を外した（Hosted UI を使わないため不要）。M7 完了。
-  - 公開前チェックに残すこと：本番の DB への問題の投入（M8 の分類の後）、アクセス制限を外す、Stripe の本番の鍵と本番の Webhook・Customer Portal（開発者の手作業）、`amplify/functions/_lib/stripe.ts` のテストの鍵だけを受け付ける確認を外す、本番の公開鍵。
+  - 公開前チェックに残すこと：~~本番の DB への問題の投入（M8 の分類の後）~~（2026-11-12 済み）、アクセス制限を外す、Stripe の本番の鍵と本番の Webhook・Customer Portal（開発者の手作業）、~~`amplify/functions/_lib/stripe.ts` のテストの鍵だけを受け付ける確認を外す~~（2026-11-12 済み。下の「Stripe の本番モードへの切り替え」）、本番の公開鍵。
 - M8（2026-11-11〜）
   - 手順1：既存135問に subCategory を付け、アルゴリズムの104問にトレース表（key の traceTable）と確かめの Python（content/questions/work/）を付けた（作成役11人）。トレース表のない4問（alg-0046・0050・0051・0060）は、例の呼び出しがなく変数の値が移り変わらないため。`check_trace.py` で104問とも一致。分類とトレース表以外は変わっていないことを Git と比べて確認。
   - 照合スクリプト compare.py が、トレース表を body の中から探していて一度も確かめていなかった不具合を直した（決まりでは key の traceTable）。トレース表だけを確かめる `tools/verify/check_trace.py` を追加。
@@ -204,6 +204,9 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - 本番の画面（https://fe.study-shiken.com、アクセス制限 kamokub / kamokub）にゲストの E2E を当てて45本通過。使った命令：
     `E2E_BASE_URL=https://fe.study-shiken.com E2E_HTTP_USER=kamokub E2E_HTTP_PASSWORD=kamokub npx playwright test tests/e2e/smoke.spec.ts tests/e2e/legal.spec.ts tests/e2e/exam.spec.ts tests/e2e/a11y.spec.ts tests/e2e/pricing.spec.ts tests/e2e/modes.spec.ts tests/e2e/mypage.spec.ts --grep-invert "有料会員|無料会員|ログインして解き|退会|料金ページへ進める|一覧と1問ずつモードが"`
     （ログインを使うテストは sandbox の Cognito に利用者を作るので外す。pricing の「1問ずつモードの案内から、料金ページへ進める」と modes の375px のテストも、中で sandbox の利用者でログインするため外す）
+- Stripe の本番モードへの切り替え（2026-11-12〜）
+  - 手順（開発者の手作業が中心）：①Stripe の本番利用の申請 ②本番モードで商品・価格（lookup_key は monthly_500・pass_90d_1200）③Customer Portal の設定（docs/stripe/portal-setup.md）④Webhook の登録（URL は main の stripeWebhook：https://al3dnhgoi7ldrfbtygfqlou7na0sgprw.lambda-url.ap-northeast-1.on.aws/、通知は shared/billing.ts の WEBHOOK_EVENTS、API バージョン 2026-03-25.dahlia）⑤Amplify の秘密の値 STRIPE_SECRET_KEY・STRIPE_WEBHOOK_SECRET を **main ブランチ専用** に登録（shared に入れない。dev が本番の鍵を使わないように）⑥環境変数 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY を main だけ pk_live_ に上書き ⑦本番の DB のテストの記録（今日のテスト購入の Entitlement とアカウント）を消す（まとめ役。本番への書き込みなので開発者の許可を得る）⑧main をビルドし直し、本物のカードで購入・解約を確かめて返金。
+  - コード（済み）：Stripe の鍵の確認を、テストの鍵だけから「本番モードの鍵は main の Lambda だけ」に変えた。`shared/billing.ts` の stripeKeyProblem（単体テスト4本）、`amplify/backend.ts` で main のときだけ STRIPE_ALLOW_LIVE_KEY=true（createCheckoutSession・createPortalSession・deleteAccount・stripeWebhook）、`amplify/functions/_lib/stripe.ts` で使う。sandbox に反映して、4つの Lambda が false になること、結合テスト（課金・退会）19本と E2E（料金）3本が通ることを確認。main に入れるのは、⑤⑥より前にする。
 - 次にやること（2026-11-11 の作業の終わり）
   1. ~~開発者が本番の画面で月額をテストカードで購入 → 本番の Entitlement を確認 → 解約も確認 → M7 を完了にする~~（2026-11-12 完了）
   2. ~~開発者が M8 の新しい65問を目視 → 7バッチを `content:review`~~（2026-11-12 完了）

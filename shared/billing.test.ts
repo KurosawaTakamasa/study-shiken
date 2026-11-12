@@ -18,6 +18,8 @@ import {
   parsePlan,
   pickSubscription,
   planPassExtension,
+  stripeKeyMode,
+  stripeKeyProblem,
   subscriptionFields,
   type EventLike,
   type SubscriptionLike,
@@ -241,5 +243,33 @@ describe("planPassExtension（3か月パックの延長）", () => {
       passExpiresAt: "2027-01-01T00:00:00.000Z",
     };
     expect(isPremium(ent, new Date("2026-11-20T00:00:00Z"))).toBe(true);
+  });
+});
+
+describe("stripeKeyProblem（この環境で使ってよい秘密鍵か）", () => {
+  it("鍵の頭の文字で、テストモードか本番モードかを見分ける（sk_ も rk_ も）", () => {
+    expect(stripeKeyMode("sk_test_abc")).toBe("test");
+    expect(stripeKeyMode("rk_test_abc")).toBe("test");
+    expect(stripeKeyMode("sk_live_abc")).toBe("live");
+    expect(stripeKeyMode("rk_live_abc")).toBe("live");
+    expect(stripeKeyMode("pk_live_abc")).toBe("unknown"); // 公開鍵は秘密鍵の代わりにならない
+  });
+
+  it("テストモードの鍵は、どの環境でも使える", () => {
+    expect(stripeKeyProblem("sk_test_abc", false)).toBeNull();
+    expect(stripeKeyProblem("sk_test_abc", true)).toBeNull();
+  });
+
+  it("本番モードの鍵は、本番（main）の環境でだけ使える", () => {
+    expect(stripeKeyProblem("sk_live_abc", true)).toBeNull();
+    expect(stripeKeyProblem("rk_live_abc", true)).toBeNull();
+    // dev・sandbox で本番の鍵が使われると、テストのつもりで本当に請求してしまうので断る
+    expect(stripeKeyProblem("sk_live_abc", false)).not.toBeNull();
+  });
+
+  it("形のおかしい値は、どの環境でも断る。理由に鍵そのものは含めない", () => {
+    const reason = stripeKeyProblem("pk_live_secret123", true);
+    expect(reason).not.toBeNull();
+    expect(reason).not.toContain("secret123");
   });
 });

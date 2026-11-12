@@ -212,6 +212,19 @@ for (const fn of [backend.createCheckoutSession, backend.createPortalSession, ba
 }
 
 /*
+  ■ Stripe の本番モードの鍵を使ってよい環境（環境変数 STRIPE_ALLOW_LIVE_KEY）
+    Stripe の API を呼ぶ Lambda（_lib/stripe.ts を使うもの）は、この値が "true" のときだけ
+    本番モードの鍵（sk_live_・rk_live_）を受け付けます。"true" にするのは main（本番）だけです。
+    dev・sandbox は開発と確認のための環境なので、そこで本番の鍵が使われると、
+    テストのつもりの操作で本当に請求してしまうためです（shared/billing.ts の stripeKeyProblem）。
+    テストモードの鍵は、どの環境でも使えます（本番も、本番の鍵に切り替えるまではテストモードで動く）。
+*/
+const allowLiveStripeKey = backendType === "branch" && backendName === "main";
+for (const fn of [backend.createCheckoutSession, backend.createPortalSession, backend.deleteAccount, backend.stripeWebhook]) {
+  fn.addEnvironment("STRIPE_ALLOW_LIVE_KEY", String(allowLiveStripeKey));
+}
+
+/*
   ■ パックの期限のお知らせ（M4）に必要な権限
     - Cognito：メールアドレスを読むために、利用者の情報を1人分読む操作（AdminGetUser）だけ
     - SES：メールを送る操作（SendEmail）だけ。SES のサンドボックス（本番利用の申請前）では、

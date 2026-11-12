@@ -10,7 +10,7 @@
 
 import Stripe from "stripe";
 
-import { STRIPE_API_VERSION } from "../../../shared/billing";
+import { STRIPE_API_VERSION, stripeKeyProblem } from "../../../shared/billing";
 
 /*
   道具は1回だけ作って使い回します（Lambda は同じ実行環境を何回か使い回すため。db.ts の ddb と同じ考え方）。
@@ -21,19 +21,21 @@ let client: Stripe | null = null;
 /**
  * Stripe の API を呼ぶ道具を返す。
  *
- * @throws 秘密鍵が設定されていない、またはテストモードの鍵でない（M4 の間はテストモードだけを使う）ときはエラー
+ * @throws 秘密鍵が設定されていない、またはこの環境で使えない鍵（本番でないのに本番モードの鍵など）のときはエラー
  */
 export function stripe(): Stripe {
   if (client) return client;
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) throw new Error("STRIPE_SECRET_KEY が設定されていません");
   /*
-    本番の鍵（sk_live_）への切り替えは、公開前に開発者が手作業で行います（CLAUDE.md の「絶対に守るルール」4）。
-    そのときに、ここで本番の鍵を受け付けるように直します（公開前チェックの項目）。
+    本番モードの鍵（sk_live_・rk_live_）は、本番（main ブランチ）の Lambda だけが使えます。
+    環境変数 STRIPE_ALLOW_LIVE_KEY は、amplify/backend.ts が main のときだけ "true" にします。
+    dev・sandbox で本番の鍵が使われると、テストのつもりの操作で本当に請求してしまうためです
+    （判定の中身と理由は shared/billing.ts の stripeKeyProblem。単体テストあり）。
+    本番の鍵への切り替えそのものは、開発者が手作業で行います（CLAUDE.md の「絶対に守るルール」4）。
   */
-  if (!key.startsWith("sk_test_") && !key.startsWith("rk_test_")) {
-    throw new Error("STRIPE_SECRET_KEY がテストモードの鍵ではありません");
-  }
+  const problem = stripeKeyProblem(key, process.env.STRIPE_ALLOW_LIVE_KEY === "true");
+  if (problem) throw new Error(problem);
   client = new Stripe(key, { apiVersion: STRIPE_API_VERSION });
   return client;
 }

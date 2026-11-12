@@ -91,6 +91,52 @@ export const WEBHOOK_EVENTS = [
 ] as const;
 
 // ---------------------------------------------------------------
+// Stripe の鍵の種類（テストモードか本番モードか）
+// ---------------------------------------------------------------
+
+/*
+  Stripe の秘密鍵は、頭の文字でモードが分かります。
+    sk_test_・rk_test_ … テストモード（お金は動かない）
+    sk_live_・rk_live_ … 本番モード（本当にお金が動く）
+  sk_ は全部の操作ができる鍵、rk_ は使える操作を絞った鍵（restricted key）です。どちらも受け付けます。
+
+  本番モードの鍵は、本番（main ブランチ）の Lambda だけが使えるようにします。
+  dev・sandbox は開発と確認のための環境なので、そこで本番の鍵が使われると、
+  テストのつもりの操作で本当に請求してしまうおそれがあるためです。
+  例えば、Amplify の「全ブランチ共通（shared）」の秘密の値に、まちがえて本番の鍵を入れてしまっても、
+  dev の Lambda はここで止まるので、本当の請求は起きません。
+*/
+
+/** 秘密鍵のモード。どちらでもない形の値は "unknown" */
+export type StripeKeyMode = "test" | "live" | "unknown";
+
+/**
+ * 秘密鍵の頭の文字から、テストモードか本番モードかを見分ける。
+ *
+ * @param key 秘密鍵（STRIPE_SECRET_KEY）
+ * @returns "test"・"live"・"unknown"
+ */
+export function stripeKeyMode(key: string): StripeKeyMode {
+  if (key.startsWith("sk_test_") || key.startsWith("rk_test_")) return "test";
+  if (key.startsWith("sk_live_") || key.startsWith("rk_live_")) return "live";
+  return "unknown";
+}
+
+/**
+ * この環境で、この秘密鍵を使ってよいかを確かめる。
+ *
+ * @param key 秘密鍵
+ * @param allowLive 本番モードの鍵を使ってよい環境か（main ブランチの Lambda だけ true。amplify/backend.ts で設定）
+ * @returns 使ってよければ null、だめなら理由（鍵そのものは理由に含めない。ログに秘密が残らないように）
+ */
+export function stripeKeyProblem(key: string, allowLive: boolean): string | null {
+  const mode = stripeKeyMode(key);
+  if (mode === "test") return null; // テストモードの鍵は、どの環境でも使ってよい（本番もテストモードの間はこれ）
+  if (mode === "live") return allowLive ? null : "本番モードの鍵は、本番（main）の環境でだけ使えます";
+  return "STRIPE_SECRET_KEY が Stripe の秘密鍵の形ではありません";
+}
+
+// ---------------------------------------------------------------
 // 退会した人の Customer（Webhook で権利を書かない相手）
 // ---------------------------------------------------------------
 
