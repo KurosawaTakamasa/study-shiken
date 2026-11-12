@@ -207,6 +207,16 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - Stripe の本番モードへの切り替え（2026-11-12〜）
   - 手順（開発者の手作業が中心）：①Stripe の本番利用の申請 ②本番モードで商品・価格（lookup_key は monthly_500・pass_90d_1200）③Customer Portal の設定（docs/stripe/portal-setup.md）④Webhook の登録（URL は main の stripeWebhook：https://al3dnhgoi7ldrfbtygfqlou7na0sgprw.lambda-url.ap-northeast-1.on.aws/、通知は shared/billing.ts の WEBHOOK_EVENTS、API バージョン 2026-03-25.dahlia）⑤Amplify の秘密の値 STRIPE_SECRET_KEY・STRIPE_WEBHOOK_SECRET を **main ブランチ専用** に登録（shared に入れない。dev が本番の鍵を使わないように）⑥環境変数 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY を main だけ pk_live_ に上書き ⑦本番の DB のテストの記録（今日のテスト購入の Entitlement とアカウント）を消す（まとめ役。本番への書き込みなので開発者の許可を得る）⑧main をビルドし直し、本物のカードで購入・解約を確かめて返金。
   - コード（済み）：Stripe の鍵の確認を、テストの鍵だけから「本番モードの鍵は main の Lambda だけ」に変えた。`shared/billing.ts` の stripeKeyProblem（単体テスト4本）、`amplify/backend.ts` で main のときだけ STRIPE_ALLOW_LIVE_KEY=true（createCheckoutSession・createPortalSession・deleteAccount・stripeWebhook）、`amplify/functions/_lib/stripe.ts` で使う。sandbox に反映して、4つの Lambda が false になること、結合テスト（課金・退会）19本と E2E（料金）3本が通ることを確認。main に入れるのは、⑤⑥より前にする。
+- 2026-11-12 の作業の終わり（Stripe の本番モード）
+  - 済み：コード（main だけ本番の鍵を受け付ける）を main に入れた（main ジョブ5・dev ジョブ27 成功。main の4つの Lambda は STRIPE_ALLOW_LIVE_KEY=true、dev は false。本番の画面でゲストの E2E 45本が通過）。開発者が①〜⑥を実施。
+  - 確認の結果（鍵は頭の文字だけを確認）：main 専用の STRIPE_SECRET_KEY は rk_live_、STRIPE_WEBHOOK_SECRET は whsec_（21:15 更新）で OK。
+  - 直すこと（開発者が Amplify のコンソールで）：
+    1. 全ブランチ共通（shared）の STRIPE_SECRET_KEY・STRIPE_WEBHOOK_SECRET が消えている（NOTICE_FROM_EMAIL だけ残っている）。dev が Stripe を呼べない。テストモードの秘密鍵と、テストモードの dev 用 Webhook の署名シークレットを shared に戻す。
+       **戻すまで dev に push しない**（secret() の値がないと、バックエンドのデプロイが失敗するおそれがあるため）。
+    2. 環境変数 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY がアプリ全体で pk_live_ になっている（main 専用の上書きはない）。アプリ全体を pk_test_ に戻し、main だけ pk_live_ に上書きする。
+  - そのあと（まとめ役）：上と同じ確かめ（scratchpad の check_live.py と同じ内容。鍵は表示しない）→ dev・main をビルドし直す（main は開発者に一言確認）→ dev でテストカードの購入を確認。
+  - 開発者の許可待ち：本番の DB のテストの記録（今日のテスト購入の Entitlement 1件と、Cognito の利用者1人）を消す。
+  - そのあと：本物のカードで本番の購入・解約を確かめて返金 → テストモードの main 用の Webhook を Stripe から削除 → アクセス制限を外して公開。
 - 次にやること（2026-11-11 の作業の終わり）
   1. ~~開発者が本番の画面で月額をテストカードで購入 → 本番の Entitlement を確認 → 解約も確認 → M7 を完了にする~~（2026-11-12 完了）
   2. ~~開発者が M8 の新しい65問を目視 → 7バッチを `content:review`~~（2026-11-12 完了）
