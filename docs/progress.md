@@ -202,7 +202,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - 開発者が docs/review/m8-review.md で新しい65問を目視し、7バッチ（batch-20261111-01〜07）を `content:review` で reviewed に（先に `--dry-run`）。200問すべて reviewed。
   - `npm run seed` で sandbox・dev・本番に投入（どれも問題200・セット40。本番は QuestionKey も200）。sandbox・dev の Question に unclassified が残っていないことを確認。
   - 本番の画面（https://fe.study-shiken.com、アクセス制限 kamokub / kamokub）にゲストの E2E を当てて45本通過。使った命令：
-    `E2E_BASE_URL=https://fe.study-shiken.com E2E_HTTP_USER=kamokub E2E_HTTP_PASSWORD=kamokub npx playwright test tests/e2e/smoke.spec.ts tests/e2e/legal.spec.ts tests/e2e/exam.spec.ts tests/e2e/a11y.spec.ts tests/e2e/pricing.spec.ts tests/e2e/modes.spec.ts tests/e2e/mypage.spec.ts --grep-invert "有料会員|無料会員|ログインして解き|退会|料金ページへ進める|はみ出さない"`
+    `E2E_BASE_URL=https://fe.study-shiken.com E2E_HTTP_USER=kamokub E2E_HTTP_PASSWORD=kamokub npx playwright test tests/e2e/smoke.spec.ts tests/e2e/legal.spec.ts tests/e2e/exam.spec.ts tests/e2e/a11y.spec.ts tests/e2e/pricing.spec.ts tests/e2e/modes.spec.ts tests/e2e/mypage.spec.ts --grep-invert "有料会員|無料会員|ログインして解き|退会|料金ページへ進める|一覧と1問ずつモードが"`
     （ログインを使うテストは sandbox の Cognito に利用者を作るので外す。pricing の「1問ずつモードの案内から、料金ページへ進める」と modes の375px のテストも、中で sandbox の利用者でログインするため外す）
 - 次にやること（2026-11-11 の作業の終わり）
   1. ~~開発者が本番の画面で月額をテストカードで購入 → 本番の Entitlement を確認 → 解約も確認 → M7 を完了にする~~（2026-11-12 完了）
