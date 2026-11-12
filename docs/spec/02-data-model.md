@@ -21,9 +21,9 @@
 | algorithm | `basic`（変数・代入・演算）、`control`（条件分岐・繰返し）、`array`（配列）、`string`（文字列処理）、`search`（探索）、`sort`（整列）、`recursion`（再帰）、`stack-queue`（スタック・キュー）、`list`（リスト）、`tree-graph`（木・グラフ）、`numeric`（数値計算・進数）、`oop`（クラス・オブジェクト） |
 | security | `management`（セキュリティ管理・ルール）、`threat`（脅威と対策）、`auth`（認証・アクセス制御）、`crypto`（暗号・電子署名）、`network`（ネットワークのセキュリティ）、`incident`（インシデント対応） |
 
-取り込み時の仮の値として `unclassified`（未分類）も使える。`content:check` は `unclassified` の問題があると警告を出し、本番用の投入スクリプトは `unclassified` の問題を投入しない。M8 で全問に正式な値を付けたら `unclassified` を消す。
+M0 の取り込みのときは仮の値 `unclassified`（未分類）を使っていたが、M8 で全問に上の値を付け終えたので、2026-11-12 に `unclassified` を型・形式チェック・投入スクリプトから消した。今は上の表の値だけを使え、分類のない問題は `content:check` でエラーになる。
 
-既存データ（`field` / `level`）からの変換：`アルゴリズム→algorithm`、`情報セキュリティ→security`、`基礎→1`、`基礎～応用→2`、`応用→3`。`subCategory` は公開時の集計に使うので、M8 で1問ずつ問題文とプログラムを読んで付ける（M0 の変換時点では `unclassified`）。
+既存データ（`field` / `level`）からの変換：`アルゴリズム→algorithm`、`情報セキュリティ→security`、`基礎→1`、`基礎～応用→2`、`応用→3`。`subCategory` は公開時の集計に使うので、M8 で1問ずつ問題文とプログラムを読んで付けた（M0 の変換時点では `unclassified`）。
 
 ### 1-2. 部品（ブロック）
 

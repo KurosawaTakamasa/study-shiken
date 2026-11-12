@@ -4,19 +4,19 @@
 */
 import { describe, expect, it } from "vitest";
 
-import type { QuestionBody, QuestionKey, QuestionStatus, SubCategory } from "../../shared/types/question";
+import type { QuestionBody, QuestionKey, QuestionStatus } from "../../shared/types/question";
 
 import type { BuiltSet } from "../../shared/set-builder";
 
 import { planSeed, rejectReason, targetMismatch } from "./seed-plan";
 
 /** テスト用の問題本文を作る */
-function body(id: string, status: QuestionStatus, subCategory: SubCategory = "array"): QuestionBody {
+function body(id: string, status: QuestionStatus): QuestionBody {
   return {
     id,
     source: "legacy",
     category: "algorithm",
-    subCategory,
+    subCategory: "array",
     difficulty: 1,
     theme: "テスト",
     blocks: [],
@@ -48,20 +48,16 @@ describe("rejectReason", () => {
     expect(rejectReason(body("alg-0001", "draft"), "production")).not.toBeNull();
   });
 
-  it("本番には、未分類の問題を入れない", () => {
-    expect(rejectReason(body("alg-0001", "reviewed", "unclassified"), "production")).not.toBeNull();
-  });
-
   it("sandbox には、廃棄以外はすべて入れる", () => {
-    expect(rejectReason(body("alg-0001", "verified", "unclassified"), "sandbox")).toBeNull();
+    expect(rejectReason(body("alg-0001", "verified"), "sandbox")).toBeNull();
     expect(rejectReason(body("alg-0001", "draft"), "sandbox")).toBeNull();
     expect(rejectReason(body("alg-0001", "discarded"), "sandbox")).not.toBeNull();
   });
 });
 
 describe("rejectReason（dev）", () => {
-  it("dev には、sandbox と同じく、廃棄以外を入れる（verified・未分類も入る）", () => {
-    expect(rejectReason(body("alg-0001", "verified", "unclassified"), "dev")).toBeNull();
+  it("dev には、sandbox と同じく、廃棄以外を入れる（verified も入る）", () => {
+    expect(rejectReason(body("alg-0001", "verified"), "dev")).toBeNull();
     expect(rejectReason(body("alg-0001", "discarded"), "dev")).not.toBeNull();
   });
 });

@@ -9,7 +9,6 @@
     "lint": "eslint",
     "test": "vitest run",
     "e2e": "playwright test",
-    "content:import-legacy": "tsx scripts/import-legacy.ts",
     "content:check": "tsx scripts/content-check.ts",
     "content:review": "tsx scripts/content-review.ts",
     "content:build-sets": "tsx scripts/build-sets.ts",

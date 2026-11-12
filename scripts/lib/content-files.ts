@@ -24,9 +24,6 @@ export const BATCHES_DIR = path.join(QUESTIONS_DIR, "batches");
 /** 模擬試験・練習のセット（scripts/build-sets.ts が作る） */
 export const SETS_FILE = path.join(process.cwd(), "content", "sets", "sets.json");
 
-/** 既存リポジトリの問題と、新しい問題IDの対応表 */
-export const LEGACY_MAP_FILE = path.join(QUESTIONS_DIR, "legacy-map.json");
-
 /**
  * JSON ファイルを読み込んで、中身を返す。
  * 戻り値の型は unknown（何が入っているか分からない）にしている。

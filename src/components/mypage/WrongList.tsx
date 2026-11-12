@@ -22,7 +22,7 @@ import { useState } from "react";
 import { jstDate } from "../../../shared/date";
 import type { WrongQuestion } from "../../../shared/my-stats";
 import { Button, LinkButton } from "@/components/ui/Button";
-import { CATEGORY_LABELS, DIFFICULTY_LABELS, SUB_CATEGORY_LABELS, UNCLASSIFIED } from "@/types/question";
+import { CATEGORY_LABELS, DIFFICULTY_LABELS, SUB_CATEGORY_LABELS } from "@/types/question";
 
 /** 最初に表示する件数。長すぎる一覧でページが重く・読みにくくならないように */
 const INITIAL_COUNT = 20;
@@ -83,8 +83,7 @@ export function WrongList({ wrong }: { wrong: WrongQuestion[] }) {
             </div>
             <p className="mt-1 text-xs text-sub">
               {CATEGORY_LABELS[w.category]}
-              {/* 細かい分野が「未分類」のときは、出しても情報にならないので省く */}
-              {w.subCategory !== UNCLASSIFIED && `／${SUB_CATEGORY_LABELS[w.subCategory]}`}
+              ／{SUB_CATEGORY_LABELS[w.subCategory]}
               ・難易度：{DIFFICULTY_LABELS[w.difficulty]}
             </p>
             <p className="mt-1 flex flex-wrap gap-x-4 text-xs text-sub">

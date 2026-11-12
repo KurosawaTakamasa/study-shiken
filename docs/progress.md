@@ -209,5 +209,5 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   2. ~~開発者が M8 の新しい65問を目視 → 7バッチを `content:review`~~（2026-11-12 完了）
   3. ~~sandbox・dev・本番に投入~~（2026-11-12 完了。本番は開発者の許可を得て実行）
   4. ~~本番の画面にゲストの E2E を全部当てる → M8 を完了にする~~（2026-11-12 完了）
-  5. subCategory の仮の値 unclassified を型から消す（06-question-pool.md・shared/types/question.ts のコメントのとおり。全問の分類が済んだため）
+  5. ~~subCategory の仮の値 unclassified を型から消す~~（2026-11-12 完了。型・スキーマ・1問ずつモードの絞り込み・マイページの表示・形式チェック・投入スクリプトから消した。開発者の決定で、既存問題の取り込みスクリプト import-legacy・legacy-convert とそのテスト、`npm run content:import-legacy` も削除。CLAUDE.md のコメントの基準のファイルを seed-plan.ts・stripe-webhook/handler.ts に変更。lint・test 224本・build・content:check が通過）
 

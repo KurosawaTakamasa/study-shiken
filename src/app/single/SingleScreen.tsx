@@ -54,7 +54,6 @@ import {
   DIFFICULTY_LABELS,
   SUB_CATEGORIES_BY_CATEGORY,
   SUB_CATEGORY_LABELS,
-  UNCLASSIFIED,
   type Category,
   type Choice,
   type Difficulty,
@@ -429,11 +428,10 @@ function FilterForm({
   onChange: (f: SingleFilter) => void;
   onStart: () => void;
 }) {
-  // 細かい分野の選択肢：分野を選んでいればその分野のもの、選んでいなければ全部。未分類は最後に付ける
-  const subs: SubCategory[] = [
-    ...(value.category ? SUB_CATEGORIES_BY_CATEGORY[value.category] : CATEGORIES.flatMap((c) => SUB_CATEGORIES_BY_CATEGORY[c])),
-    UNCLASSIFIED,
-  ];
+  // 細かい分野の選択肢：分野を選んでいればその分野のもの、選んでいなければ全部
+  const subs: readonly SubCategory[] = value.category
+    ? SUB_CATEGORIES_BY_CATEGORY[value.category]
+    : CATEGORIES.flatMap((c) => SUB_CATEGORIES_BY_CATEGORY[c]);
   // min-h-11 ＝ 高さ 44px 以上（指で押しやすい大きさ）。フォーカスの枠は消さずに、はっきりさせる
   const selectClass =
     "min-h-11 w-full rounded-md border-2 border-line bg-white px-3 py-2 hover:border-navy focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-sel";

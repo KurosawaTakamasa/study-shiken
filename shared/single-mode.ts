@@ -23,10 +23,11 @@
 import { z } from "zod";
 
 import {
+  ALGORITHM_SUB_CATEGORIES,
   CATEGORIES,
   DIFFICULTIES,
+  SECURITY_SUB_CATEGORIES,
   SUB_CATEGORIES_BY_CATEGORY,
-  UNCLASSIFIED,
   type Category,
   type Difficulty,
   type SubCategory,
@@ -54,11 +55,8 @@ export type QuestionMeta = {
   difficulty: Difficulty;
 };
 
-/** 細かい分野のすべての値（未分類を含む）。z.enum に渡すため、先頭に1つ以上ある配列の型にする */
-const ALL_SUB_CATEGORIES: [SubCategory, ...SubCategory[]] = [
-  UNCLASSIFIED,
-  ...CATEGORIES.flatMap((c) => SUB_CATEGORIES_BY_CATEGORY[c]),
-];
+/** 細かい分野のすべての値（アルゴリズムとセキュリティの分を並べたもの。問題本文のスキーマと同じ書き方） */
+const ALL_SUB_CATEGORIES = [...ALGORITHM_SUB_CATEGORIES, ...SECURITY_SUB_CATEGORIES] as const;
 
 /*
   画面から届く条件の形のルール（zod）。
@@ -94,7 +92,6 @@ export function parseFilter(value: unknown): QuestionFilter {
   if (
     f.category &&
     f.subCategory &&
-    f.subCategory !== UNCLASSIFIED &&
     !SUB_CATEGORIES_BY_CATEGORY[f.category].includes(f.subCategory)
   ) {
     throw new Error("分野と細かい分野の組合せが正しくありません");

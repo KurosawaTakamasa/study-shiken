@@ -8,7 +8,9 @@
 
   エラー と 警告 の違い：
     エラー … データとして誤り。直さないと使えない（content:check が失敗する）
-    警告   … 今は許すが、公開までに直すもの（例：subCategory が未分類のまま）
+    警告   … 今は許すが、公開までに直すもの
+             （以前は「subCategory が未分類のまま」がこれだった。M8 で全問を分類して、
+               未分類という値ごと消したので、今は警告を出すチェックはない。後で使えるよう仕組みは残している）
 
   調べること（docs/spec/06-question-pool.md 5章）：
     - 本文・正解解説がスキーマ（型）どおりか、ファイル名と id が一致するか
@@ -28,7 +30,6 @@ import {
   CHOICES,
   DIFFICULTIES,
   SUB_CATEGORIES_BY_CATEGORY,
-  UNCLASSIFIED,
   type QuestionBody,
   type QuestionKey,
 } from "../../shared/types/question";
@@ -122,10 +123,8 @@ export function checkQuestion(
     errors.push(`分野が ${body.category} なのに、問題IDが ${expectedPrefix} で始まっていません`);
   }
 
-  // 分野と細かい分野の組合せ。未分類は警告にとどめる（M8 で付けるため）
-  if (body.subCategory === UNCLASSIFIED) {
-    warnings.push("subCategory が未分類（unclassified）です");
-  } else if (!SUB_CATEGORIES_BY_CATEGORY[body.category].includes(body.subCategory)) {
+  // 分野と細かい分野の組合せ（例：セキュリティの問題に「配列」は付けられない）
+  if (!SUB_CATEGORIES_BY_CATEGORY[body.category].includes(body.subCategory)) {
     errors.push(`subCategory「${body.subCategory}」は分野 ${body.category} では使えません`);
   }
 
@@ -231,7 +230,7 @@ export function buildSummary(bodies: QuestionBody[]): string[] {
   lines.push("");
   lines.push("■ 分野 × 細かい分野（subCategory）");
   for (const c of CATEGORIES) {
-    const subs = [...SUB_CATEGORIES_BY_CATEGORY[c], UNCLASSIFIED];
+    const subs = SUB_CATEGORIES_BY_CATEGORY[c];
     const parts = subs
       .map((s) => [s, count((b) => b.category === c && b.subCategory === s)] as const)
       .filter(([, n]) => n > 0)

@@ -15,7 +15,7 @@
 
 import type { CategoryStat } from "../../../shared/grading";
 import type { MyStats } from "../../../shared/types/mypage";
-import { DIFFICULTY_LABELS, SUB_CATEGORY_LABELS, UNCLASSIFIED, type Difficulty } from "@/types/question";
+import { DIFFICULTY_LABELS, SUB_CATEGORY_LABELS, type Difficulty } from "@/types/question";
 
 /*
   「苦手」の印を付ける条件。
@@ -49,17 +49,12 @@ export function WeaknessTable({ bySubCategory, byDifficulty }: Pick<MyStats, "by
     return <p className="text-sm text-sub">まだ解答の記録がありません。</p>;
   }
 
-  // 今は全問の細かい分野が「未分類」なので、表が「未分類」1行だけになることがある。
-  // そのままだと意味の分からない表に見えるため、ひとこと添える
-  const onlyUnclassified = bySubCategory.length === 1 && bySubCategory[0].key === UNCLASSIFIED;
-
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <StatList
         title="細かい分野別"
         stats={bySubCategory}
         label={(k) => SUB_CATEGORY_LABELS[k]}
-        note={onlyUnclassified ? "細かい分野の分類は準備中です。" : undefined}
       />
       <StatList
         title="難易度別"
@@ -79,18 +74,15 @@ export function WeaknessTable({ bySubCategory, byDifficulty }: Pick<MyStats, "by
  * @param props.title 表の見出し
  * @param props.stats 成績の一覧（この順に表示する）
  * @param props.label key を画面に出す名前に変える関数
- * @param props.note 表の下に添える補足（なければ出さない）
  */
 function StatList<K extends string>({
   title,
   stats,
   label,
-  note,
 }: {
   title: string;
   stats: CategoryStat<K>[];
   label: (key: K) => string;
-  note?: string;
 }) {
   return (
     // マイページでは白いカード（Card）の中に置かれるので、ここは影なしの枠だけにする（カードが二重に見えないように）
@@ -135,7 +127,6 @@ function StatList<K extends string>({
           })}
         </ul>
       )}
-      {note && <p className="mt-3 text-xs text-sub">{note}</p>}
     </section>
   );
 }

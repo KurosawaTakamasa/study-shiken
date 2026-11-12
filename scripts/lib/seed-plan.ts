@@ -6,8 +6,7 @@
   seed-plan.test.ts で「本番に入れてはいけない問題が入らないこと」を単体テストしています。
 
   ■ 投入してよい問題（CLAUDE.md の「絶対に守るルール」6）
-    本番（production）… status が reviewed か published、かつ分類が「未分類」でない問題だけ
-                         （未分類の扱いは shared/types/question.ts の UNCLASSIFIED の説明）
+    本番（production）… status が reviewed か published の問題だけ
     sandbox・dev（開発・確認用） … discarded（廃棄）以外はすべて。画面の確認に、まだレビュー前の問題も使うため
                                    （dev に verified の問題を入れるのは、2026-11-08 開発者の決定）
 
@@ -17,7 +16,7 @@
 */
 
 import type { BuiltSet } from "../../shared/set-builder";
-import { UNCLASSIFIED, type QuestionBody, type QuestionKey } from "../../shared/types/question";
+import type { QuestionBody, QuestionKey } from "../../shared/types/question";
 
 /**
  * 投入先
@@ -86,7 +85,6 @@ export function rejectReason(body: QuestionBody, target: SeedTarget): string | n
     if (body.status !== "reviewed" && body.status !== "published") {
       return `本番には reviewed／published だけ（今は ${body.status}）`;
     }
-    if (body.subCategory === UNCLASSIFIED) return "本番には未分類の問題を入れない";
   }
   return null;
 }

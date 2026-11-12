@@ -41,9 +41,10 @@
    - 問題IDは `alg-0001`〜`alg-0108`、`sec-0001`〜`sec-0027`。
    - 元のセットと問題番号との対応表を `content/questions/legacy-map.json` に保存。
    - `source: "legacy"`、`status: "verified"`（学校用アプリの作成時に、別の言語で再現して正解を確認済みのため）。
-   - `subCategory` は `unclassified`（未分類）にする。
+   - `subCategory` は `unclassified`（未分類）にする（M8 で全問を分類したあと、2026-11-12 にこの値は廃止）。
    - 変換済みの `scripts/convert-legacy.mjs` と `src/data/` の JSON は、この取り込みに置き換えたら削除する。
    - すでに `content/questions/body/` に問題があるときは、上書きせずに止まる（M8 で付けた分類などを消さないため）。
+   - 取り込みは一度きりの作業なので、M8 のあと（2026-11-12、開発者の決定）に `scripts/import-legacy.ts`・`scripts/lib/legacy-convert.ts`（とテスト）・`npm run content:import-legacy` を削除した。取り込み直すと、手で付けた分類やトレース表が消えるため。必要なら Git の履歴から戻せる。対応表 `legacy-map.json` は記録として残す。
 2. M8：1問ずつ問題文とプログラムを読み、`subCategory` を付ける（M0 では仮の値）。あわせて、アルゴリズムの問題には `traceTable` を付ける（解説の中にトレース表がある問題は、それを元にする）。
 3. M8：既存問題も新規問題と同じ AI 検証にかける（取り込み時のミスや、昔の確認漏れを見つけるため）。
 

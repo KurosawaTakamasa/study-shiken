@@ -67,19 +67,14 @@ export const SECURITY_SUB_CATEGORIES = [
 ] as const;
 
 /*
-  「未分類」を表す仮の値です。
-  既存の135問を取り込んだ直後は、まだ1問ずつ分類を付けていないため、この値にしておきます。
-  （それらしい値を推測で入れると、間違った分類が正しい値のように見えてしまうためです）
-  形式チェック（npm run content:check）はこの値があると警告を出し、
-  本番用の投入スクリプトはこの値の問題を投入しません。M8 で全問を分類したら消します。
+  細かい分野（どちらかの分野のもの）。
+  以前は、既存の135問を取り込んだ直後の仮の値として「未分類（unclassified）」もありましたが、
+  M8（2026-11-12）で全問に分類を付け終えたので消しました。
+  これで、分類のない問題は型チェックと形式チェック（npm run content:check）で必ずエラーになります。
 */
-export const UNCLASSIFIED = "unclassified";
-
-/** 細かい分野（どちらの分野のものか、または未分類） */
 export type SubCategory =
   | (typeof ALGORITHM_SUB_CATEGORIES)[number]
-  | (typeof SECURITY_SUB_CATEGORIES)[number]
-  | typeof UNCLASSIFIED;
+  | (typeof SECURITY_SUB_CATEGORIES)[number];
 
 /** 分野ごとに、使ってよい細かい分野の一覧（形式チェックで、組合せの誤りを見つけるのに使う） */
 export const SUB_CATEGORIES_BY_CATEGORY: Record<Category, readonly SubCategory[]> = {
@@ -111,7 +106,6 @@ export const SUB_CATEGORY_LABELS: Record<SubCategory, string> = {
   crypto: "暗号・電子署名",
   network: "ネットワークのセキュリティ",
   incident: "インシデント対応",
-  unclassified: "未分類",
 };
 
 /** 難易度：1＝基礎、2＝標準、3＝応用 */

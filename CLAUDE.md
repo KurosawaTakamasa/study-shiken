@@ -97,7 +97,7 @@ docs/progress.md       進捗チェックリスト（作業のたびに更新）
 - **初めて出てくる用語やしくみ**（useState、async/await、認可ルール、Webhook、冪等性など）は、ひとことで意味を説明する。前提知識が必要なら、それも補足する。
 - **セキュリティ上の理由がある箇所**は、その理由を必ず書く。
 - コメントは日本語。専門用語は英語のまま使ってよいが、初出で説明する。
-- 既存の `scripts/convert-legacy.mjs`（M0 で `scripts/import-legacy.ts` に置き換え）のコメントの細かさを基準にする。
+- `scripts/lib/seed-plan.ts` や `amplify/functions/stripe-webhook/handler.ts` のコメントの細かさを基準にする（以前の基準だった `scripts/convert-legacy.mjs`・`scripts/import-legacy.ts` は、取り込みが済んだので削除した）。
 
 例：
 

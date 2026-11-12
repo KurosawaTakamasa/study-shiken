@@ -50,12 +50,6 @@ describe("checkQuestion（1問のチェック）", () => {
     expect(checkQuestion(body(), key())).toEqual({ errors: [], warnings: [] });
   });
 
-  it("未分類は警告にとどめる", () => {
-    const r = checkQuestion(body({ subCategory: "unclassified" }), key());
-    expect(r.errors).toEqual([]);
-    expect(r.warnings).toHaveLength(1);
-  });
-
   it("分野に合わない subCategory はエラー", () => {
     expect(checkQuestion(body({ subCategory: "crypto" }), key()).errors).toHaveLength(1);
   });

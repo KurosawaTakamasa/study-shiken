@@ -55,9 +55,12 @@ describe("parseFilter（画面から届く条件を確かめる）", () => {
     expect(() => parseFilter({ subCategory: "' OR 1=1" })).toThrow();
   });
 
-  it("分野と細かい分野の組合せがおかしければ断る（未分類はどちらの分野とも組める）", () => {
+  it("分野と細かい分野の組合せがおかしければ断る", () => {
     expect(() => parseFilter({ category: "security", subCategory: "array" })).toThrow();
-    expect(parseFilter({ category: "security", subCategory: "unclassified" }).subCategory).toBe("unclassified");
+  });
+
+  it("仮の値だった「未分類（unclassified）」は、もう受け付けない（M8 で全問を分類して消したため）", () => {
+    expect(() => parseFilter({ subCategory: "unclassified" })).toThrow();
   });
 });
 

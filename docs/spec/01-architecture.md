@@ -67,7 +67,7 @@ content/
   questions/{body,key,batches,work}/  問題プール（既存135問を取り込んだもの＋新規）
   questions/legacy-map.json           既存の問題ID（例 mini-06-q1）と新しい問題IDの対応表
   verify/<バッチ名>/                  検証結果
-scripts/                  変換・形式チェック・セット生成・データ投入・Stripe 設定
+scripts/                  形式チェック・レビュー・セット生成・データ投入・Stripe 設定
 tools/verify/             問題検証用の Python（compare.py など）
 tests/e2e/                Playwright
 docs/spec/                仕様書
