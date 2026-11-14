@@ -296,7 +296,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
     本番の CBT の画面の操作は公式資料で確かめられないので、記事には書いていない。
   - 気づいたこと：ページで openGraph を書くと、上の階層の opengraph-image（ファイルで決める画像）が引き継がれない。記事の metadata に画像の URL を書いて対応。
   - 確認：lint・単体テスト249本・build、記事の E2E 5本と smoke、記事3ページとトップの axe（serious・critical 0件）とスマホ幅のはみ出しなし。
-    a11y.spec.ts の全体は、AWS のログインが切れていて流せていない（最初にテスト用の利用者を作るため）。`aws login` のあとに流す。
+    `aws login` のあと、a11y.spec.ts の全体（36本）も通過。開発者が記事2本を読んで OK（2026-11-15）。
     Playwright の Chromium が手元から消えていたので入れ直した（`npx playwright install chromium`）。
   - 次：①開発者が記事2本を読んで直す → dev に push して確認 → main へ ②書き手の表示を出すかどうかを決める
     ③CBT の再開（2027年1月下旬の予定）のあと、記事の制度の記述を見直す ④次の記事（トレース・セキュリティ）
