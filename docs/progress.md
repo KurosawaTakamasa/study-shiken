@@ -271,3 +271,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
     ②dev・main の Cognito で、自分のアカウントを admin グループに入れる ③通知メールが届いたかを確かめる。
   - 2026-11-14 の続き：開発者が sandbox の通知メールの受信と、Amplify の全ブランチ共通の `ADMIN_NOTICE_EMAIL` の登録を確認（①済み）。dev に push（ジョブ31）。
     開発者の許可を得て、dev・本番のユーザープール（それぞれ利用者は開発者の1人だけ）で、そのアカウントを admin グループに入れた（②済み。ログインし直すと反映）。
+  - dev（ジョブ31 成功）で開発者が報告を送ったが、メールが届かなかった。原因は Amplify の `ADMIN_NOTICE_EMAIL` が送信元と同じ noreply@study-shiken.com
+    になっていたこと（noreply@ は受信も転送もしないので BOUNCE。SES のアカウントの「送らないリスト」に noreply@ が載った。送信元として使うだけなので影響なし）。
+    開発者が Gmail のアドレスに直し、dev の createReport の Lambda を起動し直して、通知メールが届くことを確認（③済み）。
+  - 気をつけること：secret を変えたあと、起動中の Lambda は古い値のまま。説明文を書き換える（update-function-configuration）か、デプロイし直して起動し直させる。
