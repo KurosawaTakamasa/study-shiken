@@ -237,7 +237,10 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
     法務ページの内容の確定、就業規則の確認（いずれも開発者）。済んだらアクセス制限（Basic 認証）を外して公開する。
   - 2026-11-14：開発者がリポジトリ `2026_ymg_fe` を非公開にした（ログインなしで 404 を確認）。法務ページの内容の確定と、就業規則の確認も済み。
     ただし、もとのアプリが Amplify のアプリ `2026_ymg_fe`（d4axq4z24skba、https://main.d4axq4z24skba.amplifyapp.com/）でアクセス制限なしで公開されたままで、
-    問題のファイル（data/full-01.js など）が正解付きで取れる。開発者が検討して、**そのまま残すと決めた**（学校用の問題として公開されていてよい、という判断。2026-11-14）。`ymg-fe-cbt`（d133zpnipqccpx）は Amplify の初期画面だけで問題なし。
+    問題のファイル（data/full-01.js など）が正解付きで取れる。開発者が検討して、**そのまま残すと決めた**（学校用の問題として公開されていてよい、という判断。2026-11-14）。
+- **2026-11-14 公開**：開発者の許可を得て、main のアクセス制限（Basic 認証）を外した（`aws amplify update-branch --no-enable-basic-auth`。ビルドし直しは不要）。
+  ログインなしで https://fe.study-shiken.com が開けることと、本番の画面にゲストの E2E 45本（アクセス制限の E2E_HTTP_USER・E2E_HTTP_PASSWORD なし）が通ることを確認。
+  かけ直すときは `aws amplify update-branch --region ap-northeast-1 --app-id d2qyfr6ai85ouq --branch-name main --enable-basic-auth --basic-auth-credentials <base64(ユーザー名:パスワード)>`。`ymg-fe-cbt`（d133zpnipqccpx）は Amplify の初期画面だけで問題なし。
 - 次にやること（2026-11-11 の作業の終わり）
   1. ~~開発者が本番の画面で月額をテストカードで購入 → 本番の Entitlement を確認 → 解約も確認 → M7 を完了にする~~（2026-11-12 完了）
   2. ~~開発者が M8 の新しい65問を目視 → 7バッチを `content:review`~~（2026-11-12 完了）
