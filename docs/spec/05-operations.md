@@ -58,6 +58,8 @@
 | 受信（転送） | ルートドメインの MX を転送サービスに向ける（`mx1.improvmx.com` 10、`mx2.improvmx.com` 20）。SPF はルートに `v=spf1 include:spf.improvmx.com ~all` |
 
 - 送信元のアドレスは secret の `NOTICE_FROM_EMAIL`（環境ごと。sandbox は `npx ampx sandbox secret set`、dev・main は Amplify コンソール）。開発者が設定する。
+- 誤り報告の通知（M10）の宛先は secret の `ADMIN_NOTICE_EMAIL`（環境ごと。設定のしかたは上と同じ）。**登録していない環境にデプロイすると失敗する**ので、M10 を dev・main に入れる前に登録する。
+- 管理画面（`/admin/reports`。M10）を使うには、Cognito のユーザープールで、自分のアカウントを `admin` グループに入れる（環境ごと。開発者の手作業。入れたあと、ログインし直すと使える）。
 - SES のサンドボックスの解除（本番利用の申請）は開発者が行う。解除までは、SES で検証済みのアドレスにしか届かない。
 
 ## 4. バックアップ

@@ -23,6 +23,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import {
+  AdminAddUserToGroupCommand,
   AdminCreateUserCommand,
   AdminDeleteUserCommand,
   AdminGetUserCommand,
@@ -121,6 +122,21 @@ export async function ensureTestUser(name: string): Promise<TestUser> {
   const sub = existing.Attributes?.find((a) => a.Name === "sub")?.Value;
   if (!sub) throw new Error(`${email} の sub が見つかりません`);
   return { email, password, sub };
+}
+
+/**
+ * テスト用の利用者を、管理者のグループ（admin）に入れる（M10 の管理画面のテスト用）。
+ * 入れたあとにログインし直すと、ID トークンの "cognito:groups" に admin が入ります。
+ * すでに入っていても、エラーにはなりません。
+ *
+ * @param email 利用者のメールアドレス（ensureTestUser で作ったもの）
+ */
+export async function addToAdminGroup(email: string): Promise<void> {
+  const { cognito, userPoolId } = adminCognito();
+  const found = await cognito.send(new ListUsersCommand({ UserPoolId: userPoolId, Filter: `email = "${email}"` }));
+  const username = found.Users?.[0]?.Username;
+  if (!username) throw new Error(`${email} が見つかりません`);
+  await cognito.send(new AdminAddUserToGroupCommand({ UserPoolId: userPoolId, Username: username, GroupName: "admin" }));
 }
 
 /** DynamoDB を直接読み書きする道具（テストで、権利や締め切りを書き換えるため） */

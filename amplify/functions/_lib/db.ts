@@ -286,3 +286,17 @@ export async function markOvercome(ids: readonly string[], sub: string): Promise
     );
   }
 }
+
+/**
+ * 問題がプールにあるかを確かめる（誤り報告・評価〈M10〉で、ありもしない問題IDの記録を作らないため）。
+ * 本文は要らないので、ProjectionExpression で id だけを読みます。
+ *
+ * @param questionId 問題ID（画面から届いた値）
+ * @returns あれば true
+ */
+export async function questionExists(questionId: string): Promise<boolean> {
+  const res = await ddb.send(
+    new GetCommand({ TableName: tableName("TABLE_QUESTION"), Key: { id: questionId }, ProjectionExpression: "id" }),
+  );
+  return !!res.Item;
+}

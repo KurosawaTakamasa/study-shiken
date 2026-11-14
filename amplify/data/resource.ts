@@ -31,12 +31,14 @@ import { a, defineData, type ClientSchema } from "@aws-amplify/backend";
 
 import { createCheckoutSession } from "../functions/create-checkout-session/resource";
 import { createPortalSession } from "../functions/create-portal-session/resource";
+import { createReport } from "../functions/create-report/resource";
 import { deleteAccount } from "../functions/delete-account/resource";
 import { getMyStats } from "../functions/get-my-stats/resource";
 import { getQuestions } from "../functions/get-questions/resource";
 import { getRetryQuestions } from "../functions/get-retry-questions/resource";
 import { getReview } from "../functions/get-review/resource";
 import { getSet } from "../functions/get-set/resource";
+import { rateQuestion } from "../functions/rate-question/resource";
 import { saveSession } from "../functions/save-session/resource";
 import { startSession } from "../functions/start-session/resource";
 import { submitAttempt } from "../functions/submit-attempt/resource";
@@ -200,15 +202,26 @@ const schema = a.schema({
       currentStreak: a.integer(),
       longestStreak: a.integer(),
       lastStudyDate: a.date(),
+      /*
+        誤り報告の連続投稿の制限（M10。shared/feedback.ts の decideReportLimit）に使う値。
+        書くのは Lambda createReport だけ。利用者ごとに1件なので、表を新しく作らずにここに置いています
+        （退会のときも、UserStats ごと消える）。
+      */
+      lastReportAt: a.datetime(), // 最後に報告した時刻
+      reportDay: a.date(), //        reportCount を数えている日（日本の日付）
+      reportCount: a.integer(), //   その日に送った報告の数
     })
     .disableOperations(READ_ONLY)
     .authorization((allow) => [allow.ownerDefinedIn("userId").identityClaim("sub").to(["read"])]),
 
   // -------------------------------------------------------------
-  // あとのマイルストーンで使うモデル（M2 では入れ物だけ作る）
+  // 誤り報告と評価（M10。docs/spec/03-features.md 5章）
   // -------------------------------------------------------------
 
-  /** 誤り報告（M10）。作るのは Lambda、状態の変更は admin（M10 で書き込みのルールを足す） */
+  /**
+   * 誤り報告。作るのは Lambda createReport だけ（有料会員かどうかと、回数の制限を確かめるため）。
+   * 状態（status）の変更は、管理画面から admin グループの人だけが行う（update の API を admin にだけ許す）。
+   */
   Report: a
     .model({
       userId: a.string().required(),
@@ -222,13 +235,21 @@ const schema = a.schema({
       退会しても報告は消さず、userId を "deleted" に置き換えて内容だけ残す（05-operations.md 5章）
     */
     .secondaryIndexes((index) => [index("userId")])
-    .disableOperations(READ_ONLY)
+    /*
+      作る（create）・消す（delete）の API と、変更のお知らせ（subscriptions）は作らない。
+      変える（update）の API だけを残し、下の認可ルールで admin グループにだけ許します。
+      本人は読むだけ（自分の報告の状態を変えられないように）。
+    */
+    .disableOperations(["create", "delete", "subscriptions"])
     .authorization((allow) => [
       allow.ownerDefinedIn("userId").identityClaim("sub").to(["read"]),
-      allow.group("admin").to(["read"]),
+      allow.group("admin").to(["read", "update"]),
     ]),
 
-  /** 問題の評価（M10）。id は "<sub>#<問題ID>" */
+  /**
+   * 問題の評価。id は "<sub>#<問題ID>"（1人1問1件。2回目は同じ id に上書き）。
+   * 書くのは Lambda rateQuestion だけ。admin グループは、管理画面で問題ごとの平均を出すために全員分を読める。
+   */
   Rating: a
     .model({
       userId: a.string().required(),
@@ -440,6 +461,27 @@ const schema = a.schema({
     .query()
     .returns(a.json())
     .handler(a.handler.function(getRetryQuestions))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /*
+    誤り報告と評価（M10）。認可ルールは「ログインユーザー」までにして、有料会員かどうかは Lambda の中で確かめる
+    （1問ずつモードと同じ理由）。だれの報告・評価かは、引数ではなくログイン情報（sub）で決める。
+  */
+
+  /** 誤りを報告する。category は shared/feedback.ts の REPORT_CATEGORIES のどれか。comment は500文字まで */
+  createReport: a
+    .mutation()
+    .arguments({ questionId: a.string().required(), category: a.string().required(), comment: a.string() })
+    .returns(a.json())
+    .handler(a.handler.function(createReport))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** 問題を評価する（星1〜5）。同じ問題の2回目は上書き */
+  rateQuestion: a
+    .mutation()
+    .arguments({ questionId: a.string().required(), score: a.integer().required() })
+    .returns(a.json())
+    .handler(a.handler.function(rateQuestion))
     .authorization((allow) => [allow.authenticated()]),
 
   /*

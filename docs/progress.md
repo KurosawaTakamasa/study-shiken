@@ -22,7 +22,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 ## 公開後
 
 - [x] M9 マイページ … 2026-11-09（公開前に前倒し。受験日カウントダウンも M11 から前倒し）
-- [ ] M10 誤り報告・評価
+- [ ] M10 誤り報告・評価 … 2026-11-14 sandbox で完成（結合テスト・E2E 通過）。dev・main は ADMIN_NOTICE_EMAIL の登録待ち（下のメモ）
 - [ ] M11 カウントダウン・連続日数・今日の1問・トレース表
 - [ ] M12 SNS シェア
 - [ ] M13 PWA
@@ -255,4 +255,17 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   3. ~~sandbox・dev・本番に投入~~（2026-11-12 完了。本番は開発者の許可を得て実行）
   4. ~~本番の画面にゲストの E2E を全部当てる → M8 を完了にする~~（2026-11-12 完了）
   5. ~~subCategory の仮の値 unclassified を型から消す~~（2026-11-12 完了。型・スキーマ・1問ずつモードの絞り込み・マイページの表示・形式チェック・投入スクリプトから消した。開発者の決定で、既存問題の取り込みスクリプト import-legacy・legacy-convert とそのテスト、`npm run content:import-legacy` も削除。CLAUDE.md のコメントの基準のファイルを seed-plan.ts・stripe-webhook/handler.ts に変更。lint・test 224本・build・content:check が通過）
-
+- 2026-11-14 M10 誤り報告・評価・管理画面（sandbox まで）
+  - 計画の決定（開発者の了承）：通知の宛先は secret `ADMIN_NOTICE_EMAIL`、回数の制限は報告だけ（1分1件・1日10件）、
+    制限の値は UserStats に条件つきの書き込みで保存、報告の状態の変更は Report のモデルの update を admin にだけ許す、種類は `wrong_answer`（`_`）。
+  - 作ったもの：`shared/feedback.ts`（単体テスト21本）、Lambda `createReport`・`rateQuestion`、`_lib/db.ts` の questionExists、
+    `src/components/feedback/QuestionFeedback.tsx`（結果画面と1問ずつモードの解説の下）、`src/lib/use-feedback.ts`、管理画面 `/admin/reports`、
+    `src/lib/api.ts` の関数、結合テスト `tests/integration/feedback.test.ts`（12本）、E2E `tests/e2e/feedback.spec.ts`（3本）。仕様書 02・03・05 に決定を記録。
+  - 確認：lint・単体テスト249本・build。sandbox で結合テスト72本（6本は従来どおり skip）・E2E 全部が通過
+    （E2E は全体を流したとき8本が読み込みの途中切れ・時間切れで失敗。流し直して8本とも通過＝開発サーバーの負荷による一時的なもの）。
+  - sandbox で見つかって直したこと（M10 とは別）：
+    - sandbox の NOTICE_FROM_EMAIL が2文字の仮の値で、メールが送れなかった → 開発者が noreply@study-shiken.com に登録し直した。
+    - Stripe のテストモードの sandbox の Webhook の送信先がなくなっていた（11/14 に送信先を整理したとき）→ `npm run stripe:setup` で作り直し、課金の結合テストが通過。
+    - 秘密の値を変えたあと、起動中の Lambda は古い値のまま。説明文（description）を書き換えて起動し直させた。
+  - 次（開発者）：①Amplify のコンソールで `ADMIN_NOTICE_EMAIL` を登録（全ブランチ共通でよい）**→ そのあとで dev に push**（登録前に push するとデプロイが失敗する）
+    ②dev・main の Cognito で、自分のアカウントを admin グループに入れる ③通知メールが届いたかを確かめる。

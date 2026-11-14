@@ -33,6 +33,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 import type { QuestionProgress } from "../../../shared/single-mode";
 import { FontScaleSlider } from "@/components/exam/FontScaleSlider";
+import { QuestionFeedback } from "@/components/feedback/QuestionFeedback";
 import { ExplanationView } from "@/components/question/ExplanationView";
 import { QuestionView } from "@/components/question/QuestionView";
 import { Button, LinkButton } from "@/components/ui/Button";
@@ -45,6 +46,7 @@ import {
   type SingleResult,
 } from "@/lib/api";
 import { useFontScale } from "@/lib/font-scale";
+import { useFeedback } from "@/lib/use-feedback";
 import { useMounted } from "@/lib/use-mounted";
 import {
   CATEGORIES,
@@ -580,6 +582,8 @@ function Feedback({
   fontScale: number;
   onNext: () => void;
 }) {
+  // 誤り報告・評価の欄（M10）に使う「有料会員か」と「前につけた星」
+  const feedback = useFeedback();
   return (
     <div className="mb-6">
       {/*
@@ -606,6 +610,12 @@ function Feedback({
 
       <Card as="section" className="mb-4" aria-label="解説">
         <ExplanationView questionKey={result.key} fontScale={fontScale} />
+        <QuestionFeedback
+          questionId={result.questionId}
+          access={feedback.access}
+          myScore={feedback.scores[result.questionId]}
+          onRated={feedback.setScore}
+        />
       </Card>
 
       <Button size="lg" className="w-full sm:w-auto" onClick={onNext}>

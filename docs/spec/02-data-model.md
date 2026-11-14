@@ -83,8 +83,8 @@ type QuestionKey = {
 | `AnswerHistory` | `userId`, `questionId`, `attemptId`, `mode`, `chosen`, `correct`, `timeSec`, `answeredAt`, `overcome` | 本人 | Lambda のみ。GSI：`attemptId`、`userId`＋`answeredAt` |
 | `Entitlement` | `id`＝`sub`, `userId`, `stripeCustomerId`, `subscriptionId`, `subscriptionStatus`, `currentPeriodEnd`, `cancelAtPeriodEnd`, `passExpiresAt` | 本人 | Lambda のみ（`createCheckoutSession`、`stripeWebhook`、`deleteAccount`）。GSI：`stripeCustomerId`（Webhook で利用者を探すため） |
 | `UserSettings` | `id`＝`sub`, `userId`, `examDate`, `fontScale` | 本人 | **Lambda のみ**（`updateMySettings`）。M9 で変更：本人が直接書ける認可ルールにすると、ほかの人の sub を `id` にした設定を先に作られ、その人が設定を作れなくなるおそれがあるため |
-| `UserStats` | `id`＝`sub`, `userId`, `currentStreak`, `longestStreak`, `lastStudyDate` | 本人 | Lambda のみ |
-| `Report` | `id`, `userId`, `questionId`, `category`（`wrong-answer` / `unclear` / `typo` / `other`）, `comment`, `status`（`open` / `in_progress` / `done`）, `createdAt` | 本人、`admin` グループ | 作成は Lambda `createReport`。`status` の変更は `admin` のみ。退会（`deleteAccount`）では消さずに `userId` を `"deleted"` に置き換える（05-operations.md 5章）。GSI：`userId`（M6。`reportsByUserId`） |
+| `UserStats` | `id`＝`sub`, `userId`, `currentStreak`, `longestStreak`, `lastStudyDate`, `lastReportAt`, `reportDay`, `reportCount` | 本人 | Lambda のみ。`lastReportAt`・`reportDay`・`reportCount` は誤り報告の連続投稿の制限（M10。`createReport` が条件つきの書き込みで更新。同時に送られても制限を超えない） |
+| `Report` | `id`, `userId`, `questionId`, `category`（`wrong_answer` / `unclear` / `typo` / `other`。GraphQL の enum に `-` が使えないため `_`。M10）, `comment`, `status`（`open` / `in_progress` / `done`）, `createdAt` | 本人（読む）、`admin` グループ（読む・変える） | 作成は Lambda `createReport`。`status` の変更は `admin` のみ（モデルの update の API を admin にだけ許す。create・delete の API は作らない。M10）。退会（`deleteAccount`）では消さずに `userId` を `"deleted"` に置き換える（05-operations.md 5章）。GSI：`userId`（M6。`reportsByUserId`） |
 | `Rating` | `id`＝`${sub}#${questionId}`, `userId`, `questionId`, `score`（1〜5） | 本人、`admin` | Lambda `rateQuestion`（上書き）。GSI：`userId`（M6。退会で本人の分を探して消す。`ratingsByUserId`） |
 | `ShareCard` | `id`（推測できないランダム値）, `mode`, `score`, `correctCount`, `total`, `streak`, `daysToExam`, `createdAt`, `ttl` | ゲスト含む全員。**`get` のみ**（`list` は許可しない） | Lambda `createShareCard` のみ |
 | `ProcessedStripeEvent` | `eventId`, `processedAt`, `ttl` | なし | Webhook Lambda のみ |
@@ -125,7 +125,7 @@ type QuestionKey = {
 | `updateFontScale(fontScale)` | mutation | ログインユーザー | M5 で追加。本人の文字の大きさ（80〜150 の10刻み、null で削除）。中身は updateMySettings と同じ Lambda。受験日と別の API にしたのは、1つの API で両方を受け取ると、送らなかった引数も null として Lambda に届き、「消す」と区別できないため（2026-11-10 に sandbox で確認） |
 | `createCheckoutSession(plan)` | mutation | ログインユーザー | 04-billing.md |
 | `createPortalSession()` | mutation | ログインユーザー | 04-billing.md |
-| `createReport(input)` / `rateQuestion(input)` | mutation | 有料会員 | 誤り報告・評価（回数制限あり） |
+| `createReport(questionId, category, comment?)` / `rateQuestion(questionId, score)` | mutation | 有料会員 | 誤り報告・評価（M10）。報告は1分に1件・1日（日本の日付）10件まで、評価は制限なし（1問1件の上書きのため）。報告は保存のあと SES で `ADMIN_NOTICE_EMAIL` に通知（送れなくても報告は受け付ける） |
 | `createShareCard(source)` | mutation | ログインユーザー（`attemptId`）・ゲスト（署名つきトークン） | 数値は**サーバーが保存済みの Attempt か、トークンの中身から**取る（クライアントが送った数値は使わない）。1人1時間10件まで |
 | `deleteAccount()` | mutation | ログインユーザー | M6 で追加。退会（05-operations.md 5章）。引数なし（消す相手はログイン情報の sub だけで決める。引数で userId を受け取ると他人を退会させる悪用ができるため）。Stripe の Customer に退会の印を付けて月額を即時解約 → 本人のデータを削除（`Report` は `userId` を `"deleted"` に置き換え）→ 最後に Cognito のユーザーを削除。冪等（途中で失敗しても、もう一度呼べば残りが進む）。戻り値は `{ deleted: true, stripe, deletedCounts, anonymizedReports }`（`shared/account-deletion.ts`） |
 

@@ -19,6 +19,7 @@ import { fetchAuthSession } from "aws-amplify/auth";
 import { generateClient } from "aws-amplify/data";
 
 import type { Schema } from "../../amplify/data/resource";
+import type { ReportCategory, ReportRow, ReportStatus } from "../../shared/feedback";
 import type { QuestionProgress } from "../../shared/single-mode";
 import type { MySettings, MyStats, ReviewResponse } from "../../shared/types/mypage";
 import type {
@@ -407,4 +408,118 @@ export async function deleteMyAccount(): Promise<void> {
   */
   const isJapanese = /[\u3040-\u30ff\u4e00-\u9fff]/.test(message);
   throw new Error(isJapanese ? message : fallback);
+}
+
+// ---------------------------------------------------------------
+// 誤り報告と評価（M10）
+// ---------------------------------------------------------------
+
+/**
+ * 問題の誤りを報告する（有料会員のみ）。
+ * 有料会員か・回数の制限（1分に1件、1日10件）・文字数は、サーバー（Lambda createReport）が確かめます。
+ * 断られたときは、Lambda のメッセージ（画面にそのまま出せる文）で例外になります。
+ *
+ * @param questionId 問題ID
+ * @param category 報告の種類（shared/feedback.ts の REPORT_CATEGORIES）
+ * @param comment コメント（500文字まで。空でもよい。「その他」のときは必要）
+ */
+export async function sendReport(questionId: string, category: ReportCategory, comment: string): Promise<void> {
+  const res = await client.mutations.createReport({ questionId, category, comment }, { authMode: "userPool" });
+  unwrap<{ id: string }>(res);
+}
+
+/**
+ * 問題を評価する（星1〜5。有料会員のみ）。同じ問題の2回目は上書きになります。
+ *
+ * @param questionId 問題ID
+ * @param score 星の数（1〜5）
+ */
+export async function sendRating(questionId: string, score: number): Promise<void> {
+  const res = await client.mutations.rateQuestion({ questionId, score }, { authMode: "userPool" });
+  unwrap<{ score: number }>(res);
+}
+
+/**
+ * 本人がつけた評価を、問題ID → 星の数 の形で読む（前につけた星を表示するため）。
+ * Rating は「本人だけが読める」認可ルールです。userId の索引（GSI）で、本人の分だけを検索します
+ * （listRatingByUserId は、data/resource.ts の secondaryIndexes から Amplify が自動で作った API）。
+ */
+export async function fetchMyRatings(): Promise<Record<string, number>> {
+  const session = await fetchAuthSession();
+  const sub = session.tokens?.idToken?.payload.sub;
+  if (typeof sub !== "string") return {};
+  const scores: Record<string, number> = {};
+  let nextToken: string | null | undefined;
+  do {
+    const res = await client.models.Rating.listRatingByUserId({ userId: sub }, { authMode: "userPool", nextToken });
+    for (const r of res.data) scores[r.questionId] = r.score;
+    nextToken = res.nextToken;
+  } while (nextToken);
+  return scores;
+}
+
+// ---------------------------------------------------------------
+// 管理画面（M10。admin グループの人だけが使える）
+// ---------------------------------------------------------------
+
+/**
+ * 今ログインしている人が admin グループに入っているか（画面の出し分けのためだけ）。
+ * ID トークンの "cognito:groups" に、入っているグループの名前が入っています。
+ * 本当に読める・変えられるかは、AppSync の認可ルール（allow.group("admin")）が決めるので、
+ * ここを書き換えられても、管理者でない人が報告を読んだり変えたりすることはできません。
+ */
+export async function isAdmin(): Promise<boolean> {
+  try {
+    const session = await fetchAuthSession();
+    const groups = session.tokens?.idToken?.payload["cognito:groups"];
+    return Array.isArray(groups) && groups.includes("admin");
+  } catch {
+    return false;
+  }
+}
+
+/** すべての誤り報告を読む（admin のみ。続きがあるあいだ、くり返し読む） */
+export async function fetchAllReports(): Promise<ReportRow[]> {
+  const rows: ReportRow[] = [];
+  let nextToken: string | null | undefined;
+  do {
+    const res = await client.models.Report.list({ authMode: "userPool", nextToken, limit: 1000 });
+    if (res.errors?.length) throw new Error(res.errors[0].message);
+    for (const r of res.data) {
+      rows.push({
+        id: r.id,
+        questionId: r.questionId,
+        category: (r.category ?? "other") as ReportCategory,
+        comment: r.comment ?? "",
+        status: (r.status ?? "open") as ReportStatus,
+        createdAt: r.createdAt,
+      });
+    }
+    nextToken = res.nextToken;
+  } while (nextToken);
+  return rows;
+}
+
+/**
+ * 誤り報告の状態を変える（admin のみ。AppSync の認可ルールで、admin 以外は断られる）。
+ *
+ * @param id 報告ID
+ * @param status 新しい状態
+ */
+export async function updateReportStatus(id: string, status: ReportStatus): Promise<void> {
+  const res = await client.models.Report.update({ id, status }, { authMode: "userPool" });
+  if (res.errors?.length) throw new Error(res.errors[0].message);
+}
+
+/** すべての評価を読む（admin のみ。問題ごとの平均を出すため） */
+export async function fetchAllRatings(): Promise<{ questionId: string; score: number }[]> {
+  const rows: { questionId: string; score: number }[] = [];
+  let nextToken: string | null | undefined;
+  do {
+    const res = await client.models.Rating.list({ authMode: "userPool", nextToken, limit: 1000 });
+    if (res.errors?.length) throw new Error(res.errors[0].message);
+    for (const r of res.data) rows.push({ questionId: r.questionId, score: r.score });
+    nextToken = res.nextToken;
+  } while (nextToken);
+  return rows;
 }

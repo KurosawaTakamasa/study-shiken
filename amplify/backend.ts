@@ -27,6 +27,7 @@ import { auth } from "./auth/resource";
 import { data } from "./data/resource";
 import { createCheckoutSession } from "./functions/create-checkout-session/resource";
 import { createPortalSession } from "./functions/create-portal-session/resource";
+import { createReport } from "./functions/create-report/resource";
 import { deleteAccount } from "./functions/delete-account/resource";
 import { getMyStats } from "./functions/get-my-stats/resource";
 import { getQuestions } from "./functions/get-questions/resource";
@@ -34,6 +35,7 @@ import { getRetryQuestions } from "./functions/get-retry-questions/resource";
 import { getReview } from "./functions/get-review/resource";
 import { getSet } from "./functions/get-set/resource";
 import { passExpiryNotice } from "./functions/pass-expiry-notice/resource";
+import { rateQuestion } from "./functions/rate-question/resource";
 import { saveSession } from "./functions/save-session/resource";
 import { startSession } from "./functions/start-session/resource";
 import { submitAttempt } from "./functions/submit-attempt/resource";
@@ -61,6 +63,8 @@ const backend = defineBackend({
   getMyStats,
   updateMySettings,
   deleteAccount,
+  createReport,
+  rateQuestion,
 });
 
 /** データモデルのテーブル（モデルの名前 → テーブル） */
@@ -130,6 +134,12 @@ const ACCESS: [typeof backend.getSet, Access][] = [
     { read: ["TABLE_ATTEMPT", "TABLE_ANSWER_HISTORY", "TABLE_EXAM_SET", "TABLE_QUESTION", "TABLE_ENTITLEMENT"], write: [] },
   ],
   [backend.updateMySettings, { read: [], write: ["TABLE_USER_SETTINGS"] }],
+  /*
+    誤り報告と評価（M10）。どちらも、問題があるかの確認（Question）と、有料会員かの確認（Entitlement）を読む。
+    正解・解説（QuestionKey）は読めない。報告は、連続投稿の制限の値を UserStats に書く
+  */
+  [backend.createReport, { read: ["TABLE_QUESTION", "TABLE_ENTITLEMENT"], write: ["TABLE_REPORT", "TABLE_USER_STATS"] }],
+  [backend.rateQuestion, { read: ["TABLE_QUESTION", "TABLE_ENTITLEMENT"], write: ["TABLE_RATING"] }],
   /*
     退会（M6）。本人のデータを消すので、利用者のデータのテーブルすべてに読み書き（消す・書き換える）の権限が要る。
     問題・正解・セットのテーブル（Question・QuestionKey・ExamSet）は読めない（退会には不要なため）。
@@ -207,7 +217,8 @@ const appOrigins =
     : backendName === "main"
       ? [SITE_ORIGIN, branchOrigin]
       : [branchOrigin];
-for (const fn of [backend.createCheckoutSession, backend.createPortalSession, backend.passExpiryNotice]) {
+// createReport（M10）は、管理者へのメールの中の「管理画面の URL」に、先頭のものを使う
+for (const fn of [backend.createCheckoutSession, backend.createPortalSession, backend.passExpiryNotice, backend.createReport]) {
   fn.addEnvironment("APP_ORIGINS", appOrigins.join(","));
 }
 
@@ -253,15 +264,21 @@ backend.auth.resources.cfnResources.cfnUserPool.addPropertyOverride(
 
 userPool.grant(backend.passExpiryNotice.resources.lambda, "cognito-idp:AdminGetUser");
 backend.passExpiryNotice.addEnvironment("USER_POOL_ID", userPool.userPoolId);
-backend.passExpiryNotice.resources.lambda.addToRolePolicy(
-  new PolicyStatement({
-    actions: ["ses:SendEmail"],
-    resources: [
-      `arn:aws:ses:${backend.stack.region}:${backend.stack.account}:identity/*`,
-      `arn:aws:ses:${backend.stack.region}:${backend.stack.account}:configuration-set/*`,
-    ],
-  }),
-);
+/*
+  SES でメールを送る権限。パックの期限のお知らせと、誤り報告の管理者への通知（M10）の2つに付ける。
+  付けるのは、上の説明と同じ「送信の操作だけ」（Cognito の権限は、お知らせのほうだけ）。
+*/
+for (const fn of [backend.passExpiryNotice, backend.createReport]) {
+  fn.resources.lambda.addToRolePolicy(
+    new PolicyStatement({
+      actions: ["ses:SendEmail"],
+      resources: [
+        `arn:aws:ses:${backend.stack.region}:${backend.stack.account}:identity/*`,
+        `arn:aws:ses:${backend.stack.region}:${backend.stack.account}:configuration-set/*`,
+      ],
+    }),
+  );
+}
 
 /*
   ■ Webhook の URL（Function URL）

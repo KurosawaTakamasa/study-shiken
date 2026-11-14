@@ -37,6 +37,7 @@ import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { formatDuration } from "../../../shared/exam-session";
 import type { CategoryStat } from "../../../shared/grading";
 import { FontScaleSlider } from "@/components/exam/FontScaleSlider";
+import { QuestionFeedback } from "@/components/feedback/QuestionFeedback";
 import { ExplanationView } from "@/components/question/ExplanationView";
 import { QuestionView } from "@/components/question/QuestionView";
 import { Button, LinkButton } from "@/components/ui/Button";
@@ -44,6 +45,7 @@ import { Card, Notice, PageHeader } from "@/components/ui/Card";
 import { fetchReview } from "@/lib/api";
 import { useFontScale } from "@/lib/font-scale";
 import { loadAttemptResult, loadGuestResult } from "@/lib/guest-storage";
+import { useFeedback } from "@/lib/use-feedback";
 import { useMounted } from "@/lib/use-mounted";
 import type { AttemptResult, GuestResult } from "@/types/exam";
 import { CATEGORY_LABELS, SUB_CATEGORY_LABELS } from "@/types/question";
@@ -233,6 +235,11 @@ function ResultView({ data }: { data: ResultData }) {
   const [fontScale, setFontScale] = useFontScale();
   const [onlyWrong, setOnlyWrong] = useState(false);
   const [openQuestions, setOpenQuestions] = useState<Set<number>>(new Set()); // 「問題文を見る」を開いている問題番号
+  /*
+    誤り報告・評価の欄（M10）に使う「有料会員か」と「前につけた星」。
+    問題ごとに読むと20回問い合わせることになるので、ここで1回だけ読んで、各問題の欄に渡す
+  */
+  const feedback = useFeedback();
 
   const { result, bodies, keys } = data;
   const shown = result.questions.filter((q) => !onlyWrong || !q.correct);
@@ -389,6 +396,12 @@ function ResultView({ data }: { data: ResultData }) {
                   )}
                   <div className="min-w-0">
                     <ExplanationView questionKey={keys[i]} fontScale={fontScale} />
+                    <QuestionFeedback
+                      questionId={bodies[i].id}
+                      access={feedback.access}
+                      myScore={feedback.scores[bodies[i].id]}
+                      onRated={feedback.setScore}
+                    />
                   </div>
                 </div>
               </Card>
