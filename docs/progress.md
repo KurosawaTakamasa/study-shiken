@@ -238,6 +238,14 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - 2026-11-14：開発者がリポジトリ `2026_ymg_fe` を非公開にした（ログインなしで 404 を確認）。法務ページの内容の確定と、就業規則の確認も済み。
     ただし、もとのアプリが Amplify のアプリ `2026_ymg_fe`（d4axq4z24skba、https://main.d4axq4z24skba.amplifyapp.com/）でアクセス制限なしで公開されたままで、
     問題のファイル（data/full-01.js など）が正解付きで取れる。開発者が検討して、**そのまま残すと決めた**（学校用の問題として公開されていてよい、という判断。2026-11-14）。
+- 2026-11-14 OGP と Twitter Card（開発者の依頼。マイルストーンの外）
+  - `src/app/layout.tsx` の metadata に openGraph・twitter（summary_large_image）と metadataBase（SITE_ORIGIN）を追加。
+    og:title は `shared/brand.ts` の OG_TITLE（「スタディしけん｜基本情報技術者試験 科目B模試」。カードでは読みやすさのため空白あり）、
+    og:description はトップの説明文（TAGLINE）。各ページは title だけを決めているので、どのページも同じカードになる。
+  - 画像は `src/app/opengraph-image.tsx`・`twitter-image.tsx`（中身は `src/lib/og-image.tsx`。1200×630、ビルドのときに作る）。
+    日本語フォントは Noto Sans JP（OFL）を `scripts/og-font.sh` でサブセットにして `src/assets/fonts/` に同梱（約330KB×2、OFL.txt も同梱）。
+    画像の文言に新しい漢字を足したら、このスクリプトを実行し直す。
+  - 確認：build・lint・単体テスト228本が通過。手元の本番用サーバーで、/・/pricing・/mock の <head> に og:*・twitter:* が出ることと、画像の見た目を確認。
 - **2026-11-14 公開**：開発者の許可を得て、main のアクセス制限（Basic 認証）を外した（`aws amplify update-branch --no-enable-basic-auth`。ビルドし直しは不要）。
   ログインなしで https://fe.study-shiken.com が開けることと、本番の画面にゲストの E2E 45本（アクセス制限の E2E_HTTP_USER・E2E_HTTP_PASSWORD なし）が通ることを確認。
   かけ直すときは `aws amplify update-branch --region ap-northeast-1 --app-id d2qyfr6ai85ouq --branch-name main --enable-basic-auth --basic-auth-credentials <base64(ユーザー名:パスワード)>`。`ymg-fe-cbt`（d133zpnipqccpx）は Amplify の初期画面だけで問題なし。

@@ -20,7 +20,7 @@ import { Suspense } from "react";
 import { AmplifyClient } from "@/components/AmplifyClient";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { FULL_NAME, TAGLINE } from "@/lib/brand";
+import { FULL_NAME, OG_TITLE, SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
 
 import "./globals.css";
 
@@ -30,13 +30,38 @@ import "./globals.css";
   title.template の %s には、各画面で決めた題名が入ります
   （例：「料金プラン｜スタディしけん｜基本情報技術者試験科目B模試」）。
   名前は src/lib/brand.ts から読みます（名前を変えるときに、1か所を直せば済むように）。
+
+  ■ SNS でシェアされたときのカード（OGP と X の Twitter Card）
+    openGraph … X・LINE・Facebook などが読む「カードの題名・説明」（og:title など）
+    twitter   … X 用の設定。card: "summary_large_image" は「大きな画像のカード」
+    画像（og:image・twitter:image）は、同じフォルダの opengraph-image.tsx・twitter-image.tsx から
+    Next.js が自動で入れるので、ここには書きません。
+    ここに書いた openGraph・twitter は、各ページで openGraph・twitter を書かない限り、すべてのページに引き継がれます
+    （各ページは title だけを決めているので、どのページをシェアしても同じカードになる）。
+
+  ■ metadataBase
+    SNS は画像を「https:// から始まる完全な URL」で読みに来るので、画像の URL の頭に付けるサイトの URL です。
+    本番の URL（SITE_ORIGIN）にしているので、dev のサイトで見ても、画像の URL は本番のものになります。
 */
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
     default: FULL_NAME,
     template: `%s｜${FULL_NAME}`,
   },
   description: TAGLINE,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "ja_JP",
+    title: OG_TITLE,
+    description: TAGLINE,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: OG_TITLE,
+    description: TAGLINE,
+  },
 };
 
 /**

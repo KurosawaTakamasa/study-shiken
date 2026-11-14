@@ -24,6 +24,13 @@ export const APP_NAME = "基本情報技術者試験科目B模試";
 /** 並べて表示するときの名前（ページの題名・ヘッダーなど） */
 export const FULL_NAME = `${SITE_NAME}｜${APP_NAME}`;
 
+/**
+ * SNS でシェアされたときのカード（OGP・X の Twitter Card）の題名（2026-11-14 開発者が決定）。
+ * カードは小さく表示されるので、読みやすいように「基本情報技術者試験」と「科目B模試」の間に空白を入れています
+ * （ページの題名〈FULL_NAME〉は空白なしのまま）。
+ */
+export const OG_TITLE = `${SITE_NAME}｜基本情報技術者試験 科目B模試`;
+
 /** 一言の説明（トップページ・検索結果の説明文に使う） */
 export const TAGLINE = "基本情報技術者試験 科目B を、本番の CBT に近い画面で練習できる模試サイトです。";
 
