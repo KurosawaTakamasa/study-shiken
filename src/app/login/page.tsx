@@ -11,8 +11,10 @@ import { Suspense } from "react";
 
 import { LoginScreen } from "./LoginScreen";
 import { PageHeader } from "@/components/ui/Card";
+import { NOINDEX } from "@/lib/seo";
 
-export const metadata = { title: "ログイン" };
+// ログイン画面は検索から来ても役に立たないので、検索に出さない（src/lib/seo.ts）
+export const metadata = { title: "ログイン", robots: NOINDEX };
 
 /** ログイン画面（見出しと、ブラウザ側の部品 LoginScreen を並べる） */
 export default function LoginPage() {

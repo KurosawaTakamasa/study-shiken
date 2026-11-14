@@ -18,8 +18,10 @@
 
 import { MyPageScreen } from "./MyPageScreen";
 import { PageHeader } from "@/components/ui/Card";
+import { NOINDEX } from "@/lib/seo";
 
-export const metadata = { title: "マイページ" };
+// マイページは人ごとに違うので、検索に出さない（src/lib/seo.ts）
+export const metadata = { title: "マイページ", robots: NOINDEX };
 
 /** マイページ（見出しと、ブラウザ側の部品を並べるだけ） */
 export default function MyPage() {

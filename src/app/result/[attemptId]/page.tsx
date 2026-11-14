@@ -12,8 +12,10 @@
 import { Suspense } from "react";
 
 import { ResultScreen } from "@/components/result/ResultScreen";
+import { NOINDEX } from "@/lib/seo";
 
-export const metadata = { title: "結果" };
+// 結果は人ごとに違うので、検索に出さない（src/lib/seo.ts）
+export const metadata = { title: "結果", robots: NOINDEX };
 
 export default function AttemptResultPage({ params }: PageProps<"/result/[attemptId]">) {
   return (

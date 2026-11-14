@@ -25,10 +25,11 @@
 
 import Link from "next/link";
 
+import { JsonLd } from "@/components/JsonLd";
 import { ExamCountdown } from "@/components/mypage/ExamCountdown";
 import { LinkButton } from "@/components/ui/Button";
 import { Card, PageHeader } from "@/components/ui/Card";
-import { APP_NAME, SITE_NAME, TAGLINE } from "@/lib/brand";
+import { APP_NAME, FULL_NAME, SEO_HOME_DESCRIPTION, SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
 
 import { PLAN_PRICES } from "../../shared/billing";
 
@@ -111,6 +112,27 @@ const FEATURES: { title: string; text: string }[] = [
 // 画面
 // ---------------------------------------------------------------
 
+/*
+  トップページの正規の URL（src/lib/seo.ts）。題名と説明は、ルートのレイアウト（layout.tsx）の
+  title.default・description（検索向けのもの）がそのまま使われます。
+*/
+export const metadata = { alternates: { canonical: "/" } };
+
+/**
+ * 構造化データ（src/components/JsonLd.tsx）。
+ * WebSite ＝ 「このサイトの名前と URL」。Google が検索結果に出すサイトの名前に使います。
+ * alternateName は別の呼び方（アプリの名前を含めた長い名前）。
+ */
+const WEBSITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  alternateName: FULL_NAME,
+  url: `${SITE_ORIGIN}/`,
+  inLanguage: "ja",
+  description: SEO_HOME_DESCRIPTION,
+};
+
 /**
  * トップページ。
  * Next.js では、app/page.tsx が default export する部品が「/」の画面になります。
@@ -123,6 +145,7 @@ export default function Home() {
 
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:py-14">
+      <JsonLd data={WEBSITE_JSON_LD} />
       {/* 1. 名前・一言の説明・主な操作 */}
       {/*
         見出しは「スタディしけん｜基本情報技術者試験科目B模試」。

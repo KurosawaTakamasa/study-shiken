@@ -20,7 +20,7 @@ import { Suspense } from "react";
 import { AmplifyClient } from "@/components/AmplifyClient";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { FULL_NAME, OG_TITLE, SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
+import { OG_TITLE, SEO_HOME_DESCRIPTION, SEO_HOME_TITLE, SEO_TITLE_SUFFIX, SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
 
 import "./globals.css";
 
@@ -28,7 +28,8 @@ import "./globals.css";
   metadata ＝ ページの題名（ブラウザのタブや検索結果に出る）や説明。
   title.default は、画面が自分で題名を決めていないとき（トップページなど）に使う題名です。
   title.template の %s には、各画面で決めた題名が入ります
-  （例：「料金プラン｜スタディしけん｜基本情報技術者試験科目B模試」）。
+  （例：「料金プラン｜基本情報技術者試験｜スタディしけん」）。
+  題名と説明は、検索される言葉（基本情報・科目B・無料・模試）を前に出しています（SEO。src/lib/seo.ts）。
   名前は src/lib/brand.ts から読みます（名前を変えるときに、1か所を直せば済むように）。
 
   ■ SNS でシェアされたときのカード（OGP と X の Twitter Card）
@@ -46,10 +47,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: FULL_NAME,
-    template: `%s｜${FULL_NAME}`,
+    default: SEO_HOME_TITLE,
+    template: `%s｜${SEO_TITLE_SUFFIX}`,
   },
-  description: TAGLINE,
+  description: SEO_HOME_DESCRIPTION,
   openGraph: {
     type: "website",
     siteName: SITE_NAME,

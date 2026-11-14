@@ -17,12 +17,12 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] M6 法務・退会・バックアップ … 2026-11-10 完了（sandbox で結合テストと E2E、dev でゲストの E2E が通過。dev での退会を開発者が確認。PITR は main をつなぐ M7 で確認）
 - [x] M7 ドメイン・メール・予算 … 2026-11-12 完了（2026-11-11 にいったん完了としたが、本番の Webhook の不具合を直して確かめ直した。下のメモ）。ドメイン・SES・予算・PITR は済み
 - [x] M8 問題プールを200問にする … 2026-11-12 完了（200問すべて reviewed、模擬試験10・練習30。sandbox・dev・本番に投入し、本番の画面でゲストの E2E が通過。下のメモ）
-- [ ] 公開前チェック
+- [x] 公開前チェック … 2026-11-14 完了（公開）
 
 ## 公開後
 
 - [x] M9 マイページ … 2026-11-09（公開前に前倒し。受験日カウントダウンも M11 から前倒し）
-- [ ] M10 誤り報告・評価 … 2026-11-14 sandbox で完成（結合テスト・E2E 通過）。dev・main は ADMIN_NOTICE_EMAIL の登録待ち（下のメモ）
+- [x] M10 誤り報告・評価 … 2026-11-14 完了（sandbox で結合テスト・E2E、dev で通知メール、本番に反映してゲストの E2E 45本が通過。下のメモ）
 - [ ] M11 カウントダウン・連続日数・今日の1問・トレース表
 - [ ] M12 SNS シェア
 - [ ] M13 PWA
@@ -275,3 +275,14 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
     になっていたこと（noreply@ は受信も転送もしないので BOUNCE。SES のアカウントの「送らないリスト」に noreply@ が載った。送信元として使うだけなので影響なし）。
     開発者が Gmail のアドレスに直し、dev の createReport の Lambda を起動し直して、通知メールが届くことを確認（③済み）。
   - 気をつけること：secret を変えたあと、起動中の Lambda は古い値のまま。説明文を書き換える（update-function-configuration）か、デプロイし直して起動し直させる。
+  - 本番（main ジョブ8）に反映：createReport・rateQuestion の Lambda と /admin/reports を確認。本番の画面でゲストの E2E 45本が通過。**M10 完了。**
+- 2026-11-14 SEO（開発者の依頼。A：技術的な設定）
+  - `src/app/robots.ts`（全ページ可・sitemap の場所）、`src/app/sitemap.ts`（トップ・一覧・料金・法務と40セットの開始画面。計48件）。
+  - 題名と説明を、検索される言葉（基本情報・科目B・無料・模試）を前に出す形に（開発者の了承）。`shared/brand.ts` の SEO_HOME_TITLE・SEO_TITLE_SUFFIX・SEO_HOME_DESCRIPTION。
+    OGP の題名（OG_TITLE）とヘッダーの名前（FULL_NAME）は変えていない。
+  - `src/lib/seo.ts`：publicPage（題名・説明・正規の URL）と NOINDEX。解答・結果・マイページ・退会・ログイン・支払い後・プレビューは noindex
+    （robots.txt で止めない理由は seo.ts）。トップに構造化データ（WebSite。`src/components/JsonLd.tsx`）。
+  - 確認：lint・単体テスト249本・build、手元の本番用サーバーで robots・sitemap・題名・説明・canonical・noindex・JSON-LD（1つ）、ゲストの E2E 31本。
+  - 次：B（開発者が Google Search Console・Bing に登録して sitemap を送る。ドメインの確認に Route 53 の TXT レコード）、
+    C（記事ページ・問題の公開ページ。調査役の結果は作業用フォルダの seo-research/keywords.md。仕様の案を作って相談する）。
+  - 新機能の希望（2026-11-14）：擬似言語をそのまま書いて、ブラウザの中だけで実行できる環境（配列は1から など IPA の記述形式に合わせる）。仕様の案を作って相談する。

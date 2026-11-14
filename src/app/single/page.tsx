@@ -14,8 +14,14 @@
 
 import { SingleScreen } from "./SingleScreen";
 import { PageHeader } from "@/components/ui/Card";
+import { publicPage } from "@/lib/seo";
 
-export const metadata = { title: "1問ずつ" };
+// 題名・説明・正規の URL（検索結果に出る。src/lib/seo.ts）
+export const metadata = publicPage(
+  "/single",
+  "科目B 1問ずつ演習（分野・難易度を選んで解く）",
+  "基本情報技術者試験 科目Bの問題を、分野と難易度を選んで1問ずつ解けます。解答するとすぐに正誤と解説が出て、間違えた問題だけを解き直せます（有料会員向け）。",
+);
 
 /** 1問ずつモードのページ（見出しはサーバー側で作り、中身はブラウザ側の SingleScreen に任せる） */
 export default function SinglePage() {

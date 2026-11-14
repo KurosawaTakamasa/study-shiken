@@ -16,8 +16,10 @@
 import { Suspense } from "react";
 
 import { ExamScreen } from "./ExamScreen";
+import { NOINDEX } from "@/lib/seo";
 
-export const metadata = { title: "解答中" };
+// 解答の途中の画面は人ごとに違うので、検索に出さない（src/lib/seo.ts）
+export const metadata = { title: "解答中", robots: NOINDEX };
 
 export default function ExamPage() {
   return (

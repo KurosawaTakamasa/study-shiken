@@ -11,8 +11,14 @@
 
 import { PricingScreen } from "./PricingScreen";
 import { Card, PageHeader } from "@/components/ui/Card";
+import { publicPage } from "@/lib/seo";
 
-export const metadata = { title: "料金プラン" };
+// 題名・説明・正規の URL（検索結果に出る。src/lib/seo.ts）
+export const metadata = publicPage(
+  "/pricing",
+  "料金プラン",
+  "基本情報技術者試験 科目B模試の料金プラン。月額プランと3か月パックで、すべての模擬試験・練習と、1問ずつの演習・間違えた問題の解き直しが使えます。無料の範囲だけでも使えます。",
+);
 
 /**
  * 無料と有料でできることの比較（04-billing.md 1章の表から、主なものを抜き出したもの）。

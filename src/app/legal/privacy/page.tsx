@@ -18,8 +18,10 @@
 
 import { LegalPage, LegalSection, NumberedList } from "@/components/legal/LegalPage";
 import { CONTACT_EMAIL, FULL_NAME, LEGAL_ESTABLISHED, OPERATOR_NAME } from "@/lib/brand";
+import { publicPage } from "@/lib/seo";
 
-export const metadata = { title: "プライバシーポリシー" };
+// 題名・説明・正規の URL（src/lib/seo.ts）
+export const metadata = publicPage("/legal/privacy", "プライバシーポリシー", "基本情報技術者試験 科目B模試（スタディしけん）のプライバシーポリシーです。");
 
 /** プライバシーポリシーのページ */
 export default function PrivacyPage() {

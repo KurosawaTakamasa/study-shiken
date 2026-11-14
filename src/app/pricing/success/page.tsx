@@ -11,8 +11,10 @@
 
 import { SuccessScreen } from "./SuccessScreen";
 import { PageHeader } from "@/components/ui/Card";
+import { NOINDEX } from "@/lib/seo";
 
-export const metadata = { title: "お支払いありがとうございます" };
+// 支払いのあとの画面は、検索に出さない（src/lib/seo.ts）
+export const metadata = { title: "お支払いありがとうございます", robots: NOINDEX };
 
 /** 支払いのあとのページ */
 export default function PricingSuccessPage() {

@@ -16,8 +16,10 @@ import { PLAN_PRICES } from "../../../../shared/billing";
 import { formatYen } from "../../../../shared/money";
 import { LegalPage } from "@/components/legal/LegalPage";
 import { CONTACT_EMAIL, LEGAL_ESTABLISHED, OPERATOR_NAME } from "@/lib/brand";
+import { publicPage } from "@/lib/seo";
 
-export const metadata = { title: "特定商取引法に基づく表記" };
+// 題名・説明・正規の URL（src/lib/seo.ts）
+export const metadata = publicPage("/legal/tokushoho", "特定商取引法に基づく表記", "基本情報技術者試験 科目B模試（スタディしけん）の、特定商取引法に基づく表記です。");
 
 /** 表の行（項目名と内容） */
 const ROWS: { label: string; value: React.ReactNode }[] = [

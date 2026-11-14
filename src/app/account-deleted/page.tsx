@@ -16,6 +16,7 @@ import type { Metadata } from "next";
 import { LinkButton } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/Card";
 import { SITE_NAME } from "@/lib/brand";
+import { NOINDEX } from "@/lib/seo";
 
 /*
   ブラウザのタブに「退会しました｜スタディしけん｜…」と出る（layout.tsx の template）。
@@ -23,7 +24,7 @@ import { SITE_NAME } from "@/lib/brand";
 */
 export const metadata: Metadata = {
   title: "退会しました",
-  robots: { index: false },
+  robots: NOINDEX, // 検索に出さない（src/lib/seo.ts）
 };
 
 /** 退会が終わったあとの画面（受け取る値はない） */

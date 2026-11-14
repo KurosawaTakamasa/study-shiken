@@ -14,6 +14,7 @@ import type { Metadata } from "next";
 
 import { DeleteAccountScreen } from "./DeleteAccountScreen";
 import { PageHeader } from "@/components/ui/Card";
+import { NOINDEX } from "@/lib/seo";
 
 /*
   ブラウザのタブに「退会の手続き｜スタディしけん｜…」と出る（layout.tsx の template）。
@@ -22,7 +23,7 @@ import { PageHeader } from "@/components/ui/Card";
 */
 export const metadata: Metadata = {
   title: "退会の手続き",
-  robots: { index: false },
+  robots: NOINDEX, // 検索に出さない（src/lib/seo.ts）
 };
 
 /** 退会の手続きのページ（見出しと、ブラウザ側の部品を並べるだけ） */

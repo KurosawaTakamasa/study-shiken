@@ -14,8 +14,10 @@ import { PLAN_PRICES } from "../../../../shared/billing";
 import { formatYen } from "../../../../shared/money";
 import { LegalPage, LegalSection, NumberedList } from "@/components/legal/LegalPage";
 import { FULL_NAME, LEGAL_ESTABLISHED, OPERATOR_NAME } from "@/lib/brand";
+import { publicPage } from "@/lib/seo";
 
-export const metadata = { title: "利用規約" };
+// 題名・説明・正規の URL（src/lib/seo.ts）
+export const metadata = publicPage("/legal/terms", "利用規約", "基本情報技術者試験 科目B模試（スタディしけん）の利用規約です。");
 
 const LINK = "text-navy underline underline-offset-4 hover:no-underline";
 

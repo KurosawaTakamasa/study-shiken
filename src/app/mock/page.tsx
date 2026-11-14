@@ -10,8 +10,14 @@
 */
 
 import { SetListPage } from "@/components/sets/SetListPage";
+import { publicPage } from "@/lib/seo";
 
-export const metadata = { title: "模擬試験" };
+// 題名・説明・正規の URL（検索結果に出る。src/lib/seo.ts）
+export const metadata = publicPage(
+  "/mock",
+  "科目B 模擬試験（本番と同じ20問・100分、第1回は無料）",
+  "基本情報技術者試験 科目Bの模擬試験。本番と同じ20問（アルゴリズム16問・情報セキュリティ4問）・100分を、CBT に近い画面で解けます。第1回は無料で、会員登録なしでも始められます。全問に解説つき。",
+);
 
 export default function MockListPage() {
   return <SetListPage mode="mock" />;
