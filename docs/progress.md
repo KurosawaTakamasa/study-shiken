@@ -217,6 +217,17 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - そのあと（まとめ役）：上と同じ確かめ（scratchpad の check_live.py と同じ内容。鍵は表示しない）→ dev・main をビルドし直す（main は開発者に一言確認）→ dev でテストカードの購入を確認。
   - 開発者の許可待ち：本番の DB のテストの記録（今日のテスト購入の Entitlement 1件と、Cognito の利用者1人）を消す。
   - そのあと：本物のカードで本番の購入・解約を確かめて返金 → テストモードの main 用の Webhook を Stripe から削除 → アクセス制限を外して公開。
+- 2026-11-14 の作業（Stripe の本番モードの続き）
+  - 開発者が上の「直すこと」1・2 を実施。確認：shared は sk_test_・whsec_、main 専用は rk_live_・whsec_、公開鍵はアプリ全体 pk_test_・main だけ pk_live_ に上書き。
+  - 確認の途中で、まとめ役のコマンドの書き方の誤り（「_ で区切った2つ目まで」を表示）で、本番・テストの STRIPE_WEBHOOK_SECRET の値が会話に出てしまった。
+    開発者が両方の送信先を作り直し、新しい署名シークレットを Amplify に入れ直した（古い送信先は削除済み。テストモードの main 用の送信先もなくなった）。
+    **今後、鍵を確かめるときは頭の6文字・長さ・更新日時だけを表示する**（`${val:0:6}` のように文字数で切る。区切り文字で切らない。whsec_ は _ が1つしかないため）。
+  - Stripe の送信先（今の状態）：テストモードは dev の URL（vce4us7…）で API バージョン 2026-03-25.dahlia。本番モードは main の URL（al3dnhgo…）で **2026-08-26.dahlia**
+    （本番モードの画面では 2026-03-25.dahlia を選べなかった）。Webhook の Lambda が通知から使うのは type・id・created と data.object の id・customer・mode だけで、
+    判断は Stripe から取り直したデータ（コードで 2026-03-25.dahlia に固定）で行うため、同じ dahlia の世代なら動きは変わらない。
+  - dev をビルドし直し（ジョブ28 成功）、dev の画面の公開鍵が pk_test_ だけであることを確認。開発者がテストカードで月額を購入し、
+    dev の stripeWebhook で checkout.session.completed・customer.subscription.created の署名の確認が通り、Entitlement が active になった。
+  - 次：main をビルドし直す（開発者の確認待ち）→ 本番の画面の公開鍵が pk_live_ か確認 → 本番の DB のテストの記録を消す（開発者の許可待ち）→ 本物のカードで購入・解約・返金 → 公開。
 - 次にやること（2026-11-11 の作業の終わり）
   1. ~~開発者が本番の画面で月額をテストカードで購入 → 本番の Entitlement を確認 → 解約も確認 → M7 を完了にする~~（2026-11-12 完了）
   2. ~~開発者が M8 の新しい65問を目視 → 7バッチを `content:review`~~（2026-11-12 完了）
