@@ -1,0 +1,132 @@
+/*
+  ================================================================
+  解説記事の一覧（題名・説明・公開日など）
+  ================================================================
+  解説記事（/articles/<名前>）は、検索から来た人に「科目Bとはどんな試験か」「どう練習するか」を説明し、
+  このサイトの模擬試験や練習へ案内するためのページです（SEO の C。docs/spec/03-features.md 9章）。
+
+  記事の本文は、1記事につき1つのファイル（src/app/articles/<名前>/page.tsx）に書きます。
+  ここには「記事の一覧に必要な情報」だけをまとめておき、次の3か所から読みます。
+    - 記事の一覧（src/app/articles/page.tsx）
+    - sitemap.xml（src/app/sitemap.ts）
+    - 記事のページの題名・説明・構造化データ（下の articleMetadata と、src/components/article/ArticlePage.tsx）
+  題名や説明を1か所に書いておけば、一覧と記事のページで食い違うことがありません。
+
+  ■ 記事を足すときの手順
+    1. 下の ARTICLES に1件足す（slug は URL に使う名前。英小文字とハイフン）
+    2. src/app/articles/<slug>/page.tsx を作る（ほかの記事のファイルを手本にする）
+    3. 数字や制度のことは、docs/research/ の事実集（IPA の公式資料で確かめたもの）にあることだけを書き、
+       記事の末尾に出典を載せる
+*/
+
+import type { Metadata } from "next";
+
+import { OG_TITLE, SITE_NAME } from "@/lib/brand";
+
+/*
+  SNS のカードの画像の大きさと説明（src/lib/og-image.tsx の OG_SIZE と同じ 1200×630）。
+  og-image.tsx から読まずにここへ書いているのは、あちらは画像を作るためのファイル（フォントの読み込みなど）で、
+  記事の一覧を読むだけの場所（sitemap や E2E テスト）にまで、その処理を持ち込まないためです。
+*/
+const OG_IMAGE_SIZE = { width: 1200, height: 630 };
+const OG_IMAGE_ALT = OG_TITLE;
+
+/** 記事1本分の情報 */
+export type ArticleMeta = {
+  /** URL に使う名前（/articles/<slug>） */
+  slug: string;
+  /** 記事の題名（ページの見出し h1 と、検索結果の題名に使う） */
+  title: string;
+  /** 記事の説明（一覧と、検索結果の題名の下に出る。120文字くらいまで） */
+  description: string;
+  /** 公開日（"2026-11-15" の形。ISO 8601 という、日付の国際的な書き方） */
+  published: string;
+  /** 最後に内容を変えた日（同じ形）。制度の情報を直したら、ここも変える */
+  updated: string;
+};
+
+/** 記事の一覧（上から順に、記事の一覧のページに並ぶ） */
+export const ARTICLES: ArticleMeta[] = [
+  {
+    slug: "kamoku-b-overview",
+    title: "基本情報 科目Bとは？ 試験の形式・出題範囲・合格の条件",
+    description:
+      "基本情報技術者試験の科目Bは、100分で20問を解く試験です。出題範囲（アルゴリズムとプログラミング16問・情報セキュリティ4問）、科目Aとの関係、合格の条件、以前の午後試験から変わった点を、IPA の公式資料をもとにまとめました。",
+    published: "2026-11-15",
+    updated: "2026-11-15",
+  },
+  {
+    slug: "kamoku-b-time-management",
+    title: "科目Bの時間配分｜100分で20問を解き切る考え方と、CBT 形式での練習",
+    description:
+      "基本情報技術者試験の科目Bは100分で20問、1問あたり平均5分です。後回しにする判断、見直しの時間の作り方、試験当日の流れと、本番に近い画面で時間を測って練習する方法を説明します。",
+    published: "2026-11-15",
+    updated: "2026-11-15",
+  },
+];
+
+/**
+ * 名前（slug）から記事の情報を探す。
+ * 見つからないときはエラーにする（記事のファイルを作ったのに、上の一覧に足し忘れたときに、ビルドで気づけるように）。
+ *
+ * @param slug 記事の名前
+ * @returns 記事の情報
+ */
+export function getArticle(slug: string): ArticleMeta {
+  const article = ARTICLES.find((a) => a.slug === slug);
+  if (!article) throw new Error(`記事 ${slug} が src/lib/articles.ts の ARTICLES にありません`);
+  return article;
+}
+
+/**
+ * "2026-11-15" を「2026年11月15日」にする。
+ * new Date() で変換しないのは、サーバーの時刻の設定（タイムゾーン）によって、日付が1日ずれることがあるためです。
+ *
+ * @param iso "2026-11-15" の形の日付
+ * @returns 「2026年11月15日」の形の文字
+ */
+export function formatArticleDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${y}年${m}月${d}日`;
+}
+
+/**
+ * 記事のページの metadata（題名・説明・正規の URL・SNS のカード）を作る。
+ *
+ * openGraph と twitter をここで書き直しているのは、Next.js の metadata が「浅い合成」だからです。
+ * ページで openGraph を書くと、レイアウト（layout.tsx）の openGraph は丸ごと置き換わります。
+ * そこで、サイト名や言語など、レイアウトと同じ項目もここに書いています。
+ * カードの画像（src/app/opengraph-image.tsx・twitter-image.tsx がビルドのときに作る画像）も同じで、
+ * ページで openGraph を書くと、上の階層の画像は引き継がれません（ビルドした HTML で確認）。
+ * そこで、画像の URL もここに書いています。記事ごとの画像はまだなく、サイト共通の画像を使います。
+ *
+ * @param slug 記事の名前
+ * @returns Next.js の metadata
+ */
+export function articleMetadata(slug: string): Metadata {
+  const a = getArticle(slug);
+  const path = `/articles/${a.slug}`;
+  return {
+    title: a.title,
+    description: a.description,
+    alternates: { canonical: path },
+    openGraph: {
+      // type: "article" ＝ 「このページは記事です」という印。公開日・更新日も伝えられる
+      type: "article",
+      siteName: SITE_NAME,
+      locale: "ja_JP",
+      url: path,
+      title: a.title,
+      description: a.description,
+      publishedTime: a.published,
+      modifiedTime: a.updated,
+      images: [{ url: "/opengraph-image", width: OG_IMAGE_SIZE.width, height: OG_IMAGE_SIZE.height, alt: OG_IMAGE_ALT }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: a.title,
+      description: a.description,
+      images: [{ url: "/twitter-image", width: OG_IMAGE_SIZE.width, height: OG_IMAGE_SIZE.height, alt: OG_IMAGE_ALT }],
+    },
+  };
+}

@@ -10,7 +10,8 @@
     3. 3つの出題モード（模擬試験・練習・1問ずつ）と、無料で使える範囲
     4. このサイトの特長
     5. 料金の案内
-    6. 開発中だけ：問題のプレビュー画面へのリンク
+    6. 解説記事への案内
+    7. 開発中だけ：問題のプレビュー画面へのリンク
 
   ■ サーバーで作る部分と、ブラウザで動く部分
     このページの文章は、だれが見ても同じなので、サーバーで HTML を作ります（サーバーコンポーネント）。
@@ -29,6 +30,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { ExamCountdown } from "@/components/mypage/ExamCountdown";
 import { LinkButton } from "@/components/ui/Button";
 import { Card, PageHeader } from "@/components/ui/Card";
+import { ARTICLES } from "@/lib/articles";
 import { APP_NAME, FULL_NAME, SEO_HOME_DESCRIPTION, SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
 
 import { PLAN_PRICES } from "../../shared/billing";
@@ -266,7 +268,25 @@ export default function Home() {
         </Card>
       </section>
 
-      {/* 6. 開発中だけ出すリンク */}
+      {/* 6. 解説記事への案内（題名は src/lib/articles.ts から。記事を足すと、ここにも並ぶ） */}
+      <section aria-labelledby="home-articles" className="mb-10">
+        <h2 id="home-articles" className="mb-3 text-lg font-bold text-navy">
+          科目Bの解説記事
+        </h2>
+        <Card>
+          <ul className="list-disc space-y-2 pl-6">
+            {ARTICLES.map((a) => (
+              <li key={a.slug}>
+                <Link href={`/articles/${a.slug}`} className="text-navy underline underline-offset-4 hover:no-underline">
+                  {a.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      </section>
+
+      {/* 7. 開発中だけ出すリンク */}
       {isDev && (
         // Link ＝ Next.js のリンク部品。画面全体を読み込み直さずに移動できる
         <Link href="/preview" className="text-navy underline">

@@ -39,12 +39,13 @@ export function publicPage(path: string, title: string, description: string): Me
  */
 export const NOINDEX: Metadata["robots"] = { index: false, follow: false };
 
-/** sitemap.xml に載せるページ（セットの開始画面は、sitemap.ts でセットの一覧から足す） */
+/** sitemap.xml に載せるページ（セットの開始画面と解説記事は、sitemap.ts でそれぞれの一覧から足す） */
 export const SITEMAP_PAGES: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
   { path: "/mock", priority: 0.9 },
   { path: "/practice", priority: 0.9 },
   { path: "/single", priority: 0.7 },
+  { path: "/articles", priority: 0.7 },
   { path: "/pricing", priority: 0.6 },
   { path: "/legal/tokushoho", priority: 0.2 },
   { path: "/legal/terms", priority: 0.2 },

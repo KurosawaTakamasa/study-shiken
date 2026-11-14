@@ -1,0 +1,322 @@
+/*
+  ================================================================
+  ArticlePage など：解説記事（/articles/<名前>）の共通の部品
+  ================================================================
+  記事ごとに見た目がばらばらにならないよう、枠・見出し・表・出典などを部品にしています。
+  記事のファイル（src/app/articles/<名前>/page.tsx）は、これらを並べて本文を書くだけにします。
+
+    ArticlePage    … 記事の外枠（パンくず・題名・公開日・目次・本文・出典・ほかの記事・構造化データ）
+    ArticleSection … 記事の中の1つの章（h2 の見出しと本文）
+    Bullets        … 箇条書き
+    ArticleTable   … 表（スマホ幅では、表だけを横にスクロールできる）
+    ArticleCta     … このサイトの模擬試験などへの案内の枠
+    Ext            … 外のサイト（IPA など）へのリンク
+
+  どれも、だれが見ても同じ内容なので、サーバーコンポーネント（"use client" なし）です。
+  サーバーで HTML を作るので、検索エンジンは本文をそのまま読めます。
+
+  ■ 記事に書いてよいこと（大事な決まり）
+    - 試験の制度や数字は、IPA の公式資料で確かめたこと（docs/research/ の事実集）だけを書き、出典を載せる。
+    - 問題プールの問題（content/questions/）の正解・解説は、記事に書かない。
+      記事はログインなしでだれでも読めるので、書くと、無料の模擬試験の正解が解く前に見えてしまうためです
+      （CLAUDE.md の「絶対に守るルール」1）。例題が必要なときは、記事専用の問題を新しく作ります。
+*/
+
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+import { JsonLd } from "@/components/JsonLd";
+import { LinkButton } from "@/components/ui/Button";
+import { PageHeader } from "@/components/ui/Card";
+import { ARTICLES, formatArticleDate, getArticle } from "@/lib/articles";
+import { SITE_NAME, SITE_ORIGIN } from "@/lib/brand";
+
+/** 本文の中のリンクのクラス（下線つき。色だけでリンクだと伝えないため） */
+const LINK_CLASS =
+  "text-navy underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel";
+
+/** 目次の1行（章の id と見出し） */
+export type TocItem = { id: string; title: string };
+
+/** 出典の1行（資料の名前と URL） */
+export type Source = { label: string; url: string };
+
+/**
+ * 記事の外枠。
+ *
+ * @param props.slug 記事の名前（src/lib/articles.ts の ARTICLES にあるもの）。題名・公開日などはここから読む
+ * @param props.toc 目次（章の id と見出し。ArticleSection に渡す id と同じものを書く）
+ * @param props.sources 出典（記事の末尾に並べる）
+ * @param props.checked 出典を確かめた日（例：「2026年11月14日」）
+ * @param props.children 本文（導入の文と ArticleSection を並べる）
+ */
+export function ArticlePage({
+  slug,
+  toc,
+  sources,
+  checked,
+  children,
+}: {
+  slug: string;
+  toc: TocItem[];
+  sources: Source[];
+  checked: string;
+  children: ReactNode;
+}) {
+  const article = getArticle(slug);
+  const url = `${SITE_ORIGIN}/articles/${article.slug}`;
+  // この記事以外の記事（「ほかの記事」に並べる）
+  const others = ARTICLES.filter((a) => a.slug !== slug);
+
+  /*
+    構造化データ（src/components/JsonLd.tsx の説明を参照）。
+    Article ＝ 「このページは記事で、題名・公開日・更新日はこれです」と検索エンジンに伝える。
+    BreadcrumbList ＝ パンくず（トップ ＞ 解説記事 ＞ この記事）。検索結果に、URL の代わりに階層が出ることがある。
+    著者（author）と発行者（publisher）は、どちらもこのサイトの名前にしています。
+  */
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.description,
+    datePublished: article.published,
+    dateModified: article.updated,
+    inLanguage: "ja",
+    mainEntityOfPage: url,
+    author: { "@type": "Organization", name: SITE_NAME, url: `${SITE_ORIGIN}/` },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: `${SITE_ORIGIN}/` },
+  };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "トップ", item: `${SITE_ORIGIN}/` },
+      { "@type": "ListItem", position: 2, name: "解説記事", item: `${SITE_ORIGIN}/articles` },
+      { "@type": "ListItem", position: 3, name: article.title, item: url },
+    ],
+  };
+
+  return (
+    <main className="mx-auto w-full max-w-3xl px-4 py-8">
+      <JsonLd data={articleJsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
+
+      {/* パンくず（今いる場所を、トップからの道のりで示す案内）。aria-label で読み上げソフトに役割を伝える */}
+      <nav aria-label="パンくず" className="mb-4 text-sm text-sub">
+        <ol className="flex flex-wrap items-center gap-x-2">
+          <li>
+            <Link href="/" className={LINK_CLASS}>
+              トップ
+            </Link>
+          </li>
+          <li aria-hidden="true">＞</li>
+          <li>
+            <Link href="/articles" className={LINK_CLASS}>
+              解説記事
+            </Link>
+          </li>
+        </ol>
+      </nav>
+
+      {/* <article> ＝ 「ここからここまでが1本の記事」という意味の HTML の要素 */}
+      <article>
+        <PageHeader title={article.title}>
+          {/* <time dateTime="..."> ＝ 日付を、機械にも読める形（2026-11-15）で伝える要素 */}
+          <p className="text-sm text-sub">
+            公開日：<time dateTime={article.published}>{formatArticleDate(article.published)}</time>
+            {article.updated !== article.published && (
+              <>
+                　更新日：<time dateTime={article.updated}>{formatArticleDate(article.updated)}</time>
+              </>
+            )}
+          </p>
+        </PageHeader>
+
+        <div className="space-y-8 rounded-md border border-line bg-paper p-5 leading-relaxed sm:p-8">
+          {/* 目次。章の見出しへ、ページの中で移動できる（href="#id" ＝ 同じページの中の、その id の場所へ飛ぶ） */}
+          <nav aria-labelledby="article-toc" className="rounded-md border border-line p-4">
+            <h2 id="article-toc" className="mb-2 font-bold">
+              目次
+            </h2>
+            <ol className="list-decimal space-y-1 pl-6">
+              {toc.map((t) => (
+                <li key={t.id}>
+                  <a href={`#${t.id}`} className={LINK_CLASS}>
+                    {t.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+
+          {children}
+
+          {/* 出典。制度や数字の根拠を、読んだ人が自分で確かめられるようにする */}
+          <section aria-labelledby="article-sources">
+            <h2 id="article-sources" className="mb-2 text-lg font-bold text-navy">
+              出典
+            </h2>
+            <p className="mb-2 text-sm text-sub">
+              試験の制度や数字は、次の資料で確かめました（確認日：{checked}）。制度は変わることがあるので、受験の前に
+              IPA の最新の案内を確認してください。
+            </p>
+            <ul className="list-disc space-y-1 pl-6 text-sm">
+              {sources.map((s) => (
+                <li key={s.url}>
+                  <Ext href={s.url}>{s.label}</Ext>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      {/* ほかの記事への案内 */}
+      {others.length > 0 && (
+        <section aria-labelledby="article-others" className="mt-8">
+          <h2 id="article-others" className="mb-2 text-lg font-bold text-navy">
+            ほかの記事
+          </h2>
+          <ul className="list-disc space-y-1 pl-6">
+            {others.map((a) => (
+              <li key={a.slug}>
+                <Link href={`/articles/${a.slug}`} className={LINK_CLASS}>
+                  {a.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </main>
+  );
+}
+
+/**
+ * 記事の中の1つの章。
+ *
+ * @param props.id 章の id（目次のリンクの行き先。英小文字とハイフン）
+ * @param props.title 章の見出し
+ * @param props.children 章の本文
+ */
+export function ArticleSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    // scroll-mt-4 ＝ 目次から飛んできたとき、見出しが画面の上の端にくっつかないよう、少し余白を空ける
+    <section aria-labelledby={id} className="scroll-mt-4">
+      <h2 id={id} className="mb-3 border-b border-line pb-1 text-xl font-bold text-navy">
+        {title}
+      </h2>
+      <div className="space-y-4">{children}</div>
+    </section>
+  );
+}
+
+/**
+ * 箇条書き。
+ *
+ * @param props.items 各項目
+ */
+export function Bullets({ items }: { items: ReactNode[] }) {
+  return (
+    <ul className="list-disc space-y-1 pl-6">
+      {items.map((item, i) => (
+        <li key={i}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * 表。
+ * スマホ幅で表がはみ出すと、ページ全体が横に動いてしまうので、表の外側の枠（overflow-x-auto）の中だけで
+ * 横にスクロールできるようにしています。
+ *
+ * @param props.caption 表の題（何の表かを、読み上げソフトにも伝える）
+ * @param props.head 見出しの行
+ * @param props.rows 中身の行（各行の1つ目は、行の見出しとして扱う）
+ */
+export function ArticleTable({ caption, head, rows }: { caption: string; head: string[]; rows: ReactNode[][] }) {
+  return (
+    // tabIndex={0} ＝ キーボードでもこの枠を選べるようにする（選んでから矢印キーで横にスクロールできる）
+    <div className="overflow-x-auto" tabIndex={0} role="group" aria-label={caption}>
+      <table className="w-full min-w-[28rem] border-collapse text-sm">
+        <caption className="mb-1 text-left font-bold">{caption}</caption>
+        <thead>
+          <tr>
+            {head.map((h) => (
+              // scope="col" ＝ 「この見出しは、下の列の見出しです」という印
+              <th key={h} scope="col" className="border border-line bg-[#f3f6fb] px-3 py-2 text-left">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, i) => (
+            <tr key={i}>
+              {row.map((cell, j) =>
+                j === 0 ? (
+                  // scope="row" ＝ 「この見出しは、右の行の見出しです」という印
+                  <th key={j} scope="row" className="border border-line px-3 py-2 text-left font-bold">
+                    {cell}
+                  </th>
+                ) : (
+                  <td key={j} className="border border-line px-3 py-2">
+                    {cell}
+                  </td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/**
+ * このサイトの模擬試験・練習への案内の枠。
+ *
+ * @param props.title 案内の見出し
+ * @param props.children 説明の文
+ * @param props.href ボタンの行き先（例："/sets/mock-01"）
+ * @param props.label ボタンの文字
+ */
+export function ArticleCta({
+  title,
+  children,
+  href,
+  label,
+}: {
+  title: string;
+  children: ReactNode;
+  href: string;
+  label: string;
+}) {
+  return (
+    <aside className="rounded-lg border-2 border-navy/40 bg-[#f3f6fb] p-4">
+      <p className="font-bold text-navy">{title}</p>
+      <div className="mt-1 text-sm">{children}</div>
+      <LinkButton href={href} variant="primary" className="mt-3 w-full sm:w-auto">
+        {label}
+      </LinkButton>
+    </aside>
+  );
+}
+
+/**
+ * 外のサイトへのリンク（新しいタブで開く）。
+ * rel="noopener noreferrer" ＝ 開いた先のページから、このサイトのタブを操作されないようにするための指定です
+ * （新しいタブで開くリンクに付ける、セキュリティ上の決まり）。
+ *
+ * @param props.href リンク先の URL
+ * @param props.children リンクの文字
+ */
+export function Ext({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+      {children}
+      <span className="text-xs">（新しいタブで開きます）</span>
+    </a>
+  );
+}

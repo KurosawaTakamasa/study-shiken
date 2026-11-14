@@ -4,6 +4,7 @@
   Footer：すべての画面の下に出す帯（料金プラン・法務ページ・著作権表示・注記）
   ================================================================
   ・料金プラン（/pricing）へのリンク
+  ・解説記事の一覧（/articles）へのリンク
   ・法務ページ（特定商取引法に基づく表記・利用規約・プライバシーポリシー）
     … 内容は src/app/legal/ の3つのページ（docs/spec/07-legal.md）
   ・© 年 サイト名
@@ -57,6 +58,12 @@ export function Footer() {
                 className="inline-flex min-h-11 items-center font-bold text-navy underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
               >
                 料金プラン
+              </Link>
+            </li>
+            {/* 解説記事（/articles）。ヘッダーはスマホ幅でいっぱいなので、フッターとトップページから案内する */}
+            <li>
+              <Link href="/articles" className={SMALL_LINK_CLASS}>
+                科目Bの解説記事
               </Link>
             </li>
             {LEGAL_PAGES.map((p) => (

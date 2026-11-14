@@ -286,3 +286,18 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - 次：B（開発者が Google Search Console・Bing に登録して sitemap を送る。ドメインの確認に Route 53 の TXT レコード）、
     C（記事ページ・問題の公開ページ。調査役の結果は作業用フォルダの seo-research/keywords.md。仕様の案を作って相談する）。
   - 新機能の希望（2026-11-14）：擬似言語をそのまま書いて、ブラウザの中だけで実行できる環境（配列は1から など IPA の記述形式に合わせる）。仕様の案を作って相談する。
+- 2026-11-15 SEO の C：解説記事（開発者の了承。マイルストーンの外。仕様は 03-features.md 9章）
+  - 決定：記事は TSX で書く（MDX は入れない）。記事の例題は記事専用に作り、問題プールの正解・解説は記事に書かない。
+    問題プールの問題の公開ページは作らない（M1.5 の `/q/[questionId]` に任せる）。下書きはまとめ役、開発者が読んで直す。
+  - 作ったもの：`src/lib/articles.ts`（記事の一覧と metadata）、`src/components/article/ArticlePage.tsx`（枠・章・表・出典・案内）、
+    `/articles`（一覧）、記事2本（`kamoku-b-overview`「科目Bとは」、`kamoku-b-time-management`「時間配分」）。
+    sitemap.xml・フッター・トップページに記事を足した。E2E `tests/e2e/articles.spec.ts`（5本）、a11y.spec.ts のページ一覧に記事3ページ。
+  - 本文の根拠：`docs/research/fe-kamoku-b-facts-2026-11-14.md`。以前の午後試験の時間・問題数は IPA の 2022-04-25 のページで 2026-11-15 に確認。
+    本番の CBT の画面の操作は公式資料で確かめられないので、記事には書いていない。
+  - 気づいたこと：ページで openGraph を書くと、上の階層の opengraph-image（ファイルで決める画像）が引き継がれない。記事の metadata に画像の URL を書いて対応。
+  - 確認：lint・単体テスト249本・build、記事の E2E 5本と smoke、記事3ページとトップの axe（serious・critical 0件）とスマホ幅のはみ出しなし。
+    a11y.spec.ts の全体は、AWS のログインが切れていて流せていない（最初にテスト用の利用者を作るため）。`aws login` のあとに流す。
+    Playwright の Chromium が手元から消えていたので入れ直した（`npx playwright install chromium`）。
+  - 次：①開発者が記事2本を読んで直す → dev に push して確認 → main へ ②書き手の表示を出すかどうかを決める
+    ③CBT の再開（2027年1月下旬の予定）のあと、記事の制度の記述を見直す ④次の記事（トレース・セキュリティ）
+    ⑤B（Search Console・Bing への登録）はまだ ⑥擬似言語の実行環境の仕様の案はまだ

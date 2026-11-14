@@ -45,6 +45,10 @@ const PUBLIC_PAGES: { path: string; ready: (page: Page) => Locator }[] = [
   { path: "/legal/tokushoho", ready: (p) => p.getByRole("heading", { name: "特定商取引法に基づく表記" }) },
   { path: "/legal/terms", ready: (p) => p.getByRole("heading", { name: "利用規約", exact: true }) },
   { path: "/legal/privacy", ready: (p) => p.getByRole("heading", { name: "プライバシーポリシー", exact: true }) },
+  // 解説記事（表と目次がある。スマホ幅で表がはみ出さないことも、下の横スクロールの確認で見る）
+  { path: "/articles", ready: (p) => p.getByRole("heading", { level: 1, name: "科目Bの解説記事" }) },
+  { path: "/articles/kamoku-b-overview", ready: (p) => p.getByRole("heading", { level: 2, name: "目次" }) },
+  { path: "/articles/kamoku-b-time-management", ready: (p) => p.getByRole("heading", { level: 2, name: "目次" }) },
   { path: "/login", ready: (p) => p.getByRole("heading", { level: 1 }) },
   // 退会したあとの画面（M6）。ログインしていなくても開ける
   { path: "/account-deleted", ready: (p) => p.getByRole("heading", { level: 1, name: "退会しました" }) },
