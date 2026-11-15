@@ -1,0 +1,154 @@
+/*
+  ================================================================
+  /playground：擬似言語を書いて、ブラウザの中だけで動かす画面
+  ================================================================
+  基本情報技術者試験 科目B の「擬似言語」で書いたプログラムを、その場で実行して、
+  出力と、1行ごとの変数の値（トレース表）を見られるページです（docs/spec/03-features.md 10章）。
+
+  ■ このファイルの役割
+    題名・説明（検索エンジン向けの metadata）、使い方、対応している書き方の一覧を、サーバー側で作ります。
+    これらはだれが見ても同じ内容なので、サーバーコンポーネント（サーバーで HTML にする部品）です。
+    プログラムを書く欄や「実行する」ボタンは、ブラウザで動かす必要があるので、
+    ブラウザ側の部品（PlaygroundScreen。"use client" の付いたファイル）に任せます。
+
+  ■ セキュリティ
+    利用者が書いたプログラムは、サーバーには送りません。実行エンジン（shared/pseudo/）が
+    ブラウザの中で動きます。このページには、サーバーで利用者のプログラムを受け取る処理がありません。
+
+  ■ 料金
+    だれでも無料で使えます（ログイン不要）。無料は1日5回まで、有料会員は回数の制限なし
+    （数え方と、その理由は shared/playground-limit.ts）。
+*/
+
+import type { ReactNode } from "react";
+
+import { PlaygroundScreen } from "./PlaygroundScreen";
+import { PageHeader } from "@/components/ui/Card";
+import { publicPage } from "@/lib/seo";
+import { FREE_RUNS_PER_DAY } from "../../../shared/playground-limit";
+
+/*
+  題名・説明・正規の URL（src/lib/seo.ts）。
+  検索でよく使われる言葉（「擬似言語 実行」「基本情報 科目B 擬似言語」）を、題名と説明に入れています。
+*/
+export const metadata = publicPage(
+  "/playground",
+  "擬似言語を実行できるページ（基本情報 科目B の擬似言語をブラウザで動かす）",
+  "基本情報技術者試験 科目Bの擬似言語を、ブラウザの中で実行できます。出力と、1行ごとの変数の値（トレース表）が見られるので、プログラムの動きを確かめながら練習できます。無料で1日5回まで使えます。",
+);
+
+/**
+ * 対応している書き方の一覧（「何ができるか」と、その書き方の例）。
+ * 例は、この画面のために書いたものです（問題プールのプログラムは載せません）。
+ */
+const SYNTAX_ROWS: { what: string; example: string }[] = [
+  { what: "変数の宣言と代入", example: "整数型: x ← 3\n実数型: r\n文字列型: s ← \"abc\"\n論理型: f ← true" },
+  { what: "計算", example: "a + b　a − b　a × b　a ÷ b　a mod b\na ÷ b の商（小数点以下を切り捨てた整数）" },
+  { what: "比べる・組み合わせる", example: "＝　≠　＜　≦　＞　≧\nand　or　not" },
+  { what: "選択", example: "if (条件)\n  処理\nelseif (条件)\n  処理\nelse\n  処理\nendif" },
+  { what: "繰返し", example: "while (条件)\n  処理\nendwhile\n\ndo\n  処理\nwhile (条件)\n\nfor (i を 1 から 5 まで 1 ずつ増やす)\n  処理\nendfor" },
+  { what: "配列", example: "整数型の配列: a ← {1, 2, 3}\na[1]　aの要素数\naの末尾 に 4 を追加する\n整数型の二次元配列: m ← {{1, 2}, {3, 4}}\nm[2, 1]　mの行数　mの列数" },
+  { what: "手続・関数", example: "○整数型: twice(整数型: n)\n  return n × 2\n\n○show(整数型: n)\n  n を出力する" },
+  { what: "大域変数", example: "大域: 整数型: total ← 0" },
+  { what: "文字列", example: "sの文字数\ns の 2 文字目の文字" },
+  { what: "未定義", example: "if (x が 未定義)\nif (x が 未定義でない)" },
+  { what: "出力", example: "x を出力する\na と b をこの順にコンマ区切りで出力する" },
+  { what: "注釈", example: "// 行の終わりまで\n/* 囲んだところ */" },
+];
+
+/**
+ * 章（見出しと中身）。見出しと中身を aria-labelledby で結ぶ（読み上げソフトが、まとまりの名前を読めるように）。
+ *
+ * @param props.id 見出しの id
+ * @param props.title 見出し
+ * @param props.children 中身
+ */
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="mb-8">
+      <h2 id={id} className="mb-2 text-lg font-bold text-navy">
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+/** 擬似言語を動かすページ */
+export default function PlaygroundPage() {
+  return (
+    // 表（トレース表）が横に長くなるので、読むだけのページ（max-w-3xl）より少し広くする
+    <main className="mx-auto w-full max-w-4xl px-4 py-8">
+      <PageHeader
+        title="擬似言語を動かす"
+        description="基本情報技術者試験 科目B の擬似言語で書いたプログラムを、ブラウザの中で実行できます。出力と、1行ごとの変数の値（トレース表）が見られます。"
+      />
+
+      <Section id="playground-howto" title="使い方">
+        <ol className="list-decimal space-y-1 pl-6">
+          <li>プログラムを書きます。見本のプログラムを選んで、書き換えてみることもできます。</li>
+          <li>関数だけを書いたときは、どの関数を呼ぶかを選び、引数を入力します。</li>
+          <li>「実行する」を押すと、出力・戻り値・トレース表が出ます。誤りがあれば、行番号つきで知らせます。</li>
+        </ol>
+        <ul className="mt-3 list-disc space-y-1 pl-6 text-sm text-sub">
+          <li>
+            無料で、ログインなしで使えます。無料で実行できるのは1日{FREE_RUNS_PER_DAY}回までで、有料会員は何回でも実行できます。
+          </li>
+          <li>書いたプログラムは、このブラウザの中だけで動きます。サーバーには送りません。</li>
+          <li>
+            IPA（独立行政法人情報処理推進機構）の公式のものではありません。IPA
+            が公開している「擬似言語の記述形式」をもとに、このサイトが作ったものです。
+          </li>
+        </ul>
+      </Section>
+
+      <PlaygroundScreen />
+
+      <div className="mt-8">
+        <Section id="playground-syntax" title="対応している書き方">
+          {/*
+            details と summary ＝ 押すと開く・閉じる「折りたたみ」を作る HTML の要素。
+            JavaScript なしで動き、キーボード（Enter・Space）でも開けます。
+            一覧は長いので、最初は閉じておきます。
+          */}
+          <details className="rounded-lg border border-line bg-paper">
+            <summary className="flex min-h-11 cursor-pointer items-center px-4 font-bold text-navy focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel">
+              書き方の一覧を開く
+            </summary>
+            <div className="border-t border-line p-4">
+              <dl className="space-y-4">
+                {SYNTAX_ROWS.map((row) => (
+                  <div key={row.what}>
+                    <dt className="font-bold">{row.what}</dt>
+                    <dd>
+                      {/*
+                        例が横に入りきらないときは、この枠の中だけ横にスクロールします。
+                        tabIndex={0}・role="group"・aria-label は、キーボードでも選んでスクロールでき、
+                        読み上げソフトに何のまとまりかを伝えるためのものです（BlockView.tsx の code と同じ理由）。
+                      */}
+                      <pre
+                        className="mt-1 overflow-x-auto rounded-md border border-line bg-bg p-3 font-mono text-sm focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
+                        tabIndex={0}
+                        role="group"
+                        aria-label={`${row.what}の書き方の例`}
+                      >
+                        {row.example}
+                      </pre>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <ul className="mt-4 list-disc space-y-1 pl-6 text-sm">
+                <li>配列の要素番号は、1 から始まるか 0 から始まるかを選べます（最初は 1 から）。</li>
+                <li>
+                  クラス（オブジェクト指向の書き方。メンバ変数やメソッドを使うプログラム）の実行は、準備中です。
+                </li>
+                <li>終わらない繰返しや、終わらない再帰は、途中で止めてお知らせします。</li>
+              </ul>
+            </div>
+          </details>
+        </Section>
+      </div>
+    </main>
+  );
+}

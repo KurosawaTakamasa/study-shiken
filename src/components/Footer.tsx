@@ -5,6 +5,7 @@
   ================================================================
   ・料金プラン（/pricing）へのリンク
   ・解説記事の一覧（/articles）へのリンク
+  ・擬似言語を動かすページ（/playground）へのリンク
   ・法務ページ（特定商取引法に基づく表記・利用規約・プライバシーポリシー）
     … 内容は src/app/legal/ の3つのページ（docs/spec/07-legal.md）
   ・© 年 サイト名
@@ -64,6 +65,12 @@ export function Footer() {
             <li>
               <Link href="/articles" className={SMALL_LINK_CLASS}>
                 科目Bの解説記事
+              </Link>
+            </li>
+            {/* 擬似言語をブラウザの中で実行できるページ（/playground）。ヘッダーには置かず、ここから案内する */}
+            <li>
+              <Link href="/playground" className={SMALL_LINK_CLASS}>
+                擬似言語を動かす
               </Link>
             </li>
             {LEGAL_PAGES.map((p) => (
