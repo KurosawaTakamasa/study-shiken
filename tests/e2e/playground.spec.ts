@@ -6,11 +6,14 @@
     1. 見本を選んで実行すると、出力とトレース表が出る
     2. 文法の誤りは、行番号つきのエラーになり、残りの回数が減らない
     3. 終わらない繰返しは、途中で止まって知らせる
-    4. 関数を選んで引数を入れると、戻り値が出る
-    5. 5回実行すると、6回目は押せず、料金プランへの案内が出る
+    4. 関数を選んで引数を入れると、戻り値が出る（インスタンス・小数も、トレース表と同じ形で出る）
+    5. 5回実行すると、6回目は押せず、料金プランへの案内が出て、そこにフォーカスが移る
     6. 保存してある日付が昨日なら、また実行できる（日付が変わったら数え直す）
     7. Tab キーで字下げが入り、Esc のあとの Tab では欄の外へ移れる
     8. アクセシビリティの重大な問題がなく、スマホ幅で横にはみ出さない
+    9. 「Python から訳す」のタブ：見本の Python を訳すと擬似言語が出て、残りの回数は減らない。
+       「実行欄に入れる」で実行の欄に入り、実行すると出力が出る。訳せない書き方は行番号つきのエラーになる。
+       このタブでも、アクセシビリティの重大な問題がなく、スマホ幅で横にはみ出さない
 
   ゲストのままで確かめられるので、テスト用の利用者は使いません。
   有料会員は回数の制限がないこと（ログインが要る）は、単体テスト（shared/playground-limit.test.ts）で確かめます。
@@ -140,6 +143,20 @@ test("関数を選んで引数を入れると、戻り値が出る。引数が�
   await expect(remaining(page)).toHaveText("今日の残り：4回");
 });
 
+test("インスタンスや小数を返す関数の戻り値は、トレース表と同じ形で出る（[object Object] にならない）", async ({ page }) => {
+  await openPlayground(page);
+  await editor(page).fill(
+    ["クラス: P", "  整数型: v", "○P: mk()", "  P: p ← P()", "  p.v ← 3", "  return p", "○実数型: f()", "  return 0.1 + 0.2"].join("\n"),
+  );
+  await page.getByLabel("どれを実行するか").selectOption("mk");
+  await run(page, 1);
+  await expect(page.getByTestId("playground-return")).toHaveText("戻り値：P{v: 3}");
+
+  await page.getByLabel("どれを実行するか").selectOption("f");
+  await run(page, 2);
+  await expect(page.getByTestId("playground-return")).toHaveText("戻り値：0.3");
+});
+
 test("5回実行すると、6回目は押せず、料金プランへの案内が出る。日付が変わると、また実行できる", async ({ page }) => {
   await openPlayground(page);
   for (let n = 1; n <= 5; n++) {
@@ -149,6 +166,8 @@ test("5回実行すると、6回目は押せず、料金プランへの案内が
 
   // 6回目は押せない
   await expect(runButton(page)).toBeDisabled();
+  // 押せなくなったボタンからフォーカスが消えて、ページの先頭に落ちないよう、案内の枠にフォーカスが移る
+  await expect(page.getByTestId("playground-limit-box")).toBeFocused();
   const limit = page.getByTestId("playground-limit");
   await expect(limit).toContainText("今日の無料の実行回数（5回）を使い切りました。明日また使えます。有料プランなら何回でも実行できます。");
   await expect(limit.getByRole("link", { name: "料金プランを見る" })).toHaveAttribute("href", "/pricing");
@@ -247,4 +266,163 @@ test("sitemap.xml とフッターに、このページへの入口がある", as
   await page.goto("/");
   await page.getByRole("contentinfo").getByRole("link", { name: "擬似言語を動かす" }).click();
   await expect(page).toHaveURL("/playground");
+});
+
+/* ================================================================
+   「Python から訳す」のタブ
+   ================================================================ */
+
+/** 「Python から訳す」のタブを開いて、その中身（tabpanel）を返す */
+async function openPythonTab(page: Page) {
+  await openPlayground(page);
+  await page.getByRole("tab", { name: "Python から訳す" }).click();
+  const panel = page.getByRole("tabpanel", { name: "Python から訳す" });
+  await expect(panel).toBeVisible();
+  return panel;
+}
+
+/**
+ * 「擬似言語に訳す」を押して、その回の結果が出るまで待つ（考え方は run と同じ）。
+ *
+ * @param n 何回目に訳すか（画面の「◯回目の翻訳」の表示で、結果が出たことを確かめる）
+ */
+async function translate(page: Page, n: number) {
+  const status = page.getByTestId("py-status");
+  await expect(async () => {
+    if (!(await status.textContent())?.startsWith(`${n}回目の翻訳`)) {
+      await page.getByRole("button", { name: "擬似言語に訳す" }).click();
+    }
+    await expect(status).toContainText(`${n}回目の翻訳`, { timeout: 1000 });
+  }).toPass();
+}
+
+test("Python から訳す：見本の Python を訳すと擬似言語が出て、何回訳しても残りの回数は減らない", async ({ page }) => {
+  const panel = await openPythonTab(page);
+  await panel.getByLabel("見本の Python").selectOption("py-steps");
+  await expect(panel.getByLabel("Python のプログラム")).toHaveValue(/hosu/);
+  await translate(page, 1);
+
+  await expect(page.getByTestId("py-status")).toContainText("訳せました");
+  const pseudo = page.getByTestId("py-pseudo");
+  await expect(pseudo).toHaveValue(/hosu/);
+  await expect(pseudo).toHaveValue(/を出力する/);
+  // 擬似言語の行の左に、もとの Python の行番号が出る
+  await expect(page.getByTestId("py-line-map")).toContainText("←Py");
+
+  // 擬似言語の行にカーソルを置くと、対応する Python の行に印（▶）が付く
+  // 先頭の数行は、訳すときに補った変数の宣言なので、↓ キーで、Python から訳した行まで下りる
+  await pseudo.focus();
+  const pointed = page.getByTestId("py-pointed");
+  for (let i = 0; i < 20 && !/Python の \d+ 行目から訳しました/.test((await pointed.textContent()) ?? ""); i++) {
+    await page.keyboard.press("ArrowDown");
+  }
+  await expect(pointed).toContainText(/Python の \d+ 行目から訳しました/);
+  await expect(panel.locator("[data-highlight-line]")).toHaveCount(1);
+  await expect(panel.locator("[data-highlight-line]")).toContainText("▶");
+
+  // マウスを最後の行（Python の最後の print から訳した行）に乗せても、対応する Python の行に印が付く
+  const lastLine = (await pseudo.inputValue()).split("\n").length;
+  await pseudo.hover({ position: { x: 30, y: 8 + 24 * (lastLine - 1) + 12 } }); // 上の余白 8px ＋ 1行 24px
+  await expect(pointed).toContainText(`擬似言語の ${lastLine} 行目は、Python の 10 行目から訳しました`);
+  await expect(panel.locator("[data-highlight-line='10']")).toContainText("▶10");
+
+  // 訳しても、ほかの見本を訳しても、実行の回数は減らない
+  await panel.getByLabel("見本の Python").selectOption("py-prime");
+  await translate(page, 2);
+  await expect(remaining(page)).toHaveText("今日の残り：5回");
+});
+
+test("Python から訳す：「実行欄に入れる」で実行の欄に入り、実行すると出力が出る（回数は実行したときだけ減る）", async ({ page }) => {
+  const panel = await openPythonTab(page);
+  await panel.getByLabel("見本の Python").selectOption("py-steps");
+  await translate(page, 1);
+  const pseudo = await page.getByTestId("py-pseudo").inputValue();
+
+  await panel.getByRole("button", { name: "この擬似言語を実行欄に入れる" }).click();
+  // 実行のタブに切り替わり、訳した擬似言語が欄に入って、欄にフォーカスが移る
+  await expect(page.getByRole("tab", { name: "擬似言語を書いて実行" })).toHaveAttribute("aria-selected", "true");
+  await expect(editor(page)).toHaveValue(pseudo);
+  await expect(editor(page)).toBeFocused();
+  await expect(remaining(page)).toHaveText("今日の残り：5回");
+
+  await run(page, 1);
+  // 合計 35900 と、いちばん多い日の 9800
+  await expect(page.getByTestId("playground-output").getByRole("listitem")).toHaveText(["35900", "9800"]);
+  await expect(remaining(page)).toHaveText("今日の残り：4回");
+});
+
+test("Python から訳す：訳せない書き方（import）は、行番号つきのエラーになり、その行に印が付く", async ({ page }) => {
+  const panel = await openPythonTab(page);
+  await panel.getByLabel("Python のプログラム").fill(["x = 3", "import math", "print(x)"].join("\n"));
+  await translate(page, 1);
+
+  const errors = page.getByTestId("py-errors");
+  await expect(errors).toContainText("訳せない書き方がありました");
+  await expect(errors).toContainText("2行目：");
+  // Python の欄の 2 行目に、印（×）が付く（色だけでなく記号でも）
+  await expect(panel.locator("[data-error-line]")).toHaveCount(1);
+  await expect(panel.locator("[data-error-line='2']")).toContainText("×");
+  await expect(page.getByTestId("py-pseudo")).toHaveCount(0);
+  await expect(remaining(page)).toHaveText("今日の残り：5回");
+
+  // Python を書き換えると、行の印は消える
+  await panel.getByLabel("Python のプログラム").fill("x = 3\nprint(x)");
+  await expect(panel.locator("[data-error-line]")).toHaveCount(0);
+});
+
+test("Python から訳す：書いた Python は、開き直しても残っている", async ({ page }) => {
+  const panel = await openPythonTab(page);
+  await panel.getByLabel("Python のプログラム").fill("print(1)");
+  await page.reload();
+  await expect(remaining(page)).toHaveText("今日の残り：5回");
+  await page.getByRole("tab", { name: "Python から訳す" }).click();
+  await expect(page.getByLabel("Python のプログラム")).toHaveValue("print(1)");
+});
+
+test("Python から訳す：タブは ← → キーで切り替えられ、Tab キーで字下げ（半角スペース4つ）が入る", async ({ page }) => {
+  await openPlayground(page);
+  await page.getByRole("tab", { name: "擬似言語を書いて実行" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("tab", { name: "Python から訳す" })).toBeFocused();
+  await expect(page.getByRole("tab", { name: "Python から訳す" })).toHaveAttribute("aria-selected", "true");
+
+  const py = page.getByLabel("Python のプログラム");
+  await py.fill("");
+  await py.focus();
+  await page.keyboard.press("Tab");
+  await expect(py).toHaveValue("    ");
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Tab");
+  await expect(py).not.toBeFocused();
+});
+
+test("Python から訳す：アクセシビリティの重大な問題がなく、スマホ幅で横にはみ出さない", async ({ page }) => {
+  const seriousIssues = async () => {
+    const results = await new AxeBuilder({ page }).analyze();
+    return results.violations
+      .filter((v) => v.impact === "serious" || v.impact === "critical")
+      .map((v) => `${v.id}（${v.impact}・${v.nodes.length}件）：${v.help}`);
+  };
+  const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+
+  await page.setViewportSize({ width: 375, height: 800 });
+  const panel = await openPythonTab(page);
+  await page.getByText("訳せる Python・訳せない Python を見る").click();
+  expect(await seriousIssues()).toEqual([]);
+  expect(await overflow()).toBe(0);
+
+  // 訳したあと（擬似言語・補ったこと・行の対応が出た状態）
+  await panel.getByLabel("見本の Python").selectOption("py-prime");
+  await translate(page, 1);
+  await expect(page.getByTestId("py-pseudo")).toBeVisible();
+  await page.getByTestId("py-pseudo").focus();
+  expect(await seriousIssues()).toEqual([]);
+  expect(await overflow()).toBe(0);
+
+  // 訳せなかったとき
+  await panel.getByLabel("Python のプログラム").fill("import math\nprint(math.pi)");
+  await translate(page, 2);
+  await expect(page.getByTestId("py-errors")).toBeVisible();
+  expect(await seriousIssues()).toEqual([]);
+  expect(await overflow()).toBe(0);
 });

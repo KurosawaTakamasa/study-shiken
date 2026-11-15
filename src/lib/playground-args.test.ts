@@ -4,12 +4,14 @@
     1. 数・文字列・true/false・未定義・配列（入れ子を含む）が、正しい値になる
     2. 全角のコンマ・かっこ・マイナス、余分な空白があっても読める
     3. 書きまちがい（閉じ忘れ・区切り忘れ・読めない言葉）は、例外を出さずに、やさしい文で知らせる
-    4. formatPseudoValue が、値を擬似言語の書き方の文字列に直す
+    4. parseArgs で読んだ値を、画面の表示（shared/pseudo の formatPseudoValue）で文字列に戻すと、もとの書き方になる
+       （戻り値の表示に使う関数。インスタンスや小数も、トレース表と同じ形で出ることも確かめる）
 */
 
 import { describe, expect, it } from "vitest";
 
-import { ARGS_MAX_LENGTH, formatPseudoValue, parseArgs } from "./playground-args";
+import { formatPseudoValue, runPseudo, type PseudoValue } from "../../shared/pseudo";
+import { ARGS_MAX_LENGTH, parseArgs } from "./playground-args";
 
 /** 成功するはずの入力を渡して、値の並びを返す（失敗したら、その文を出してテストを失敗させる） */
 function argsOf(text: string) {
@@ -99,7 +101,7 @@ describe("parseArgs（読めないもの：例外を出さずに、文で知ら�
   });
 });
 
-describe("formatPseudoValue（値を、擬似言語の書き方の文字列にする）", () => {
+describe("formatPseudoValue（shared/pseudo。画面で戻り値を出すときに使う）", () => {
   it("数・文字列・論理・未定義・配列", () => {
     expect(formatPseudoValue(3)).toBe("3");
     expect(formatPseudoValue(2.5)).toBe("2.5");
@@ -112,5 +114,27 @@ describe("formatPseudoValue（値を、擬似言語の書き方の文字列に�
   it("parseArgs で読んだ値を文字列に戻すと、もとの書き方になる", () => {
     const text = '{3, 8, 5}, 13, "abc", true, 未定義';
     expect(argsOf(text).map(formatPseudoValue).join(", ")).toBe(text);
+  });
+
+  /**
+   * 関数だけのプログラムを実行して、戻り値を返す（実行できなければテストを失敗させる）。
+   *
+   * @param source プログラム
+   * @param name 呼ぶ関数の名前（引数なし）
+   * @returns 関数の戻り値
+   */
+  function returnOf(source: string, name: string): PseudoValue {
+    const result = runPseudo(source, { entry: { name, args: [] } });
+    if (!result.ok) throw new Error(`実行できなかった：${result.error.message}`);
+    return result.returnValue ?? null;
+  }
+
+  it("インスタンスを返す関数の戻り値は、トレース表と同じ形（P{v: 3}）で出る（[object Object] にならない）", () => {
+    const source = ["クラス: P", "  整数型: v", "○P: mk()", "  P: p ← P()", "  p.v ← 3", "  return p"].join("\n");
+    expect(formatPseudoValue(returnOf(source, "mk"))).toBe("P{v: 3}");
+  });
+
+  it("小数の戻り値は、トレース表と同じく丸めて出る（0.1 + 0.2 → 0.3）", () => {
+    expect(formatPseudoValue(returnOf("○実数型: f()\n  return 0.1 + 0.2", "f"))).toBe("0.3");
   });
 });

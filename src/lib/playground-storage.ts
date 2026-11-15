@@ -2,13 +2,14 @@
   ================================================================
   擬似言語を動かす画面（/playground）：ブラウザへの保存（localStorage）
   ================================================================
-  localStorage ＝ ブラウザを閉じても残る、サイトごとの小さな保存場所。ここに2つのものを保存します。
+  localStorage ＝ ブラウザを閉じても残る、サイトごとの小さな保存場所。ここに3つのものを保存します。
 
     kamokub:playground:source … 書いているプログラム（次に開いたときに、続きから書けるように）
+    kamokub:playground:python … 「Python から訳す」の欄に書いている Python のプログラム（同じ理由）
     kamokub:playground:runs   … 今日、無料で実行した回数（{ date, count }。shared/playground-limit.ts）
 
   ■ サーバーには送りません
-    どちらも、このブラウザの中にだけ置きます。利用者が書いたプログラムを、サーバーに送ることはありません。
+    どれも、このブラウザの中にだけ置きます。利用者が書いたプログラムを、サーバーに送ることはありません。
 
   ■ 注意
     ・プライベートブラウズなどで保存が禁止されていると、localStorage は例外（エラー）を出します。
@@ -58,6 +59,37 @@ export function saveSource(source: string): void {
     window.localStorage.setItem(SOURCE_KEY, source);
   } catch {
     // 保存できない環境（プライベートブラウズなど）。次に開いたときに戻らないだけなので、そのままにする
+  }
+}
+
+/** 「Python から訳す」の欄に書いている Python のプログラムを保存するときの名前（キー） */
+const PYTHON_KEY = "kamokub:playground:python";
+
+/**
+ * 保存してあった Python のプログラムを読む。
+ * 擬似言語のプログラム（loadSource）とは別のキーに保存します。片方を書き換えても、もう片方が消えないようにするためです。
+ *
+ * @returns 保存してあった Python のプログラム。なければ（または読めなければ）null
+ */
+export function loadPythonSource(): string | null {
+  try {
+    const saved = window.localStorage.getItem(PYTHON_KEY);
+    return saved === null ? null : saved.slice(0, SOURCE_MAX_LENGTH);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * 書いている Python のプログラムを保存する。保存できなくても、何もせずに戻る。
+ *
+ * @param source 保存する Python のプログラム
+ */
+export function savePythonSource(source: string): void {
+  try {
+    window.localStorage.setItem(PYTHON_KEY, source);
+  } catch {
+    // 保存できない環境。次に開いたときに戻らないだけなので、そのままにする
   }
 }
 

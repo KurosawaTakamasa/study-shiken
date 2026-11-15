@@ -5,7 +5,11 @@
   画面で関数を選んで実行するとき、利用者は引数を
       {3, 8, 5}, 13
   のように、擬似言語の書き方で1行に入力します。この文字列を、実行エンジン（shared/pseudo/）に渡せる
-  値（PseudoValue）の並びに直すのが parseArgs、逆に、値を画面に出す文字列にするのが formatPseudoValue です。
+  値（PseudoValue）の並びに直すのが parseArgs です。
+  逆に、値（関数の戻り値など）を画面に出す文字列にするときは、shared/pseudo の formatPseudoValue を使います。
+  以前はここにも簡単な版がありましたが、インスタンス（クラスから作った値）を「[object Object]」と出し、
+  小数を丸めないため、トレース表の表示と食い違っていました。表示の作り方を1か所（実行エンジンの側）に
+  まとめて、トレース表と戻り値がいつも同じ形で出るように、簡単な版は消しました（2026-11-15）。
 
   ■ 書けるもの
       数          3   -2   2.5   （マイナスは全角の「−」「－」でもよい）
@@ -161,20 +165,4 @@ export function parseArgs(text: string): ArgsResult {
     // ここには来ないはずですが、思いがけない例外でも画面を止めないようにしておく
     return { ok: false, message: "引数が読めませんでした" };
   }
-}
-
-/**
- * 値を、画面に出す文字列にする（parseArgs の逆。関数の戻り値の表示に使う）。
- *
- * @param value 擬似言語の値
- * @returns 例：3 → "3"、"abc" → "\"abc\""、true → "true"、null → "未定義"、[1, [2, 3]] → "{1, {2, 3}}"
- *
- * 文字列に " を付けるのは、数の 3 と文字列の "3" を見分けられるようにするためです。
- * ここで作った文字列は、画面では React の文字として表示します（HTML としては解釈されません）。
- */
-export function formatPseudoValue(value: PseudoValue): string {
-  if (value === null) return "未定義";
-  if (Array.isArray(value)) return `{${value.map(formatPseudoValue).join(", ")}}`;
-  if (typeof value === "string") return `"${value}"`;
-  return String(value);
 }

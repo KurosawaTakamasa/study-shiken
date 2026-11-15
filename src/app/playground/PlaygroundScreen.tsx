@@ -12,6 +12,13 @@
     3. 「実行する」を押す → 実行エンジン（shared/pseudo/ の runPseudo）が動く
     4. 出力・戻り値・トレース表（1行ごとの変数の値）・エラーを表示する
 
+  ■ 2つのタブ（2026-11-15 に「Python から訳す」を追加）
+    ・「擬似言語を書いて実行」… 上の 1〜4 の流れ（はじめから開いているタブ）
+    ・「Python から訳す」……… Python のプログラムを擬似言語に訳す（PythonTranslator.tsx）。
+      訳した擬似言語は「この擬似言語を実行欄に入れる」で、こちらのタブの欄に送り、そのまま実行できる。
+      訳すだけなら、無料の1日5回の回数には数えない（数えるのは「実行する」を押したときだけ）。
+    ・タブを切り替えても、見えていないほうの中身（書いたプログラムや結果）は消さずに残す（hidden で隠すだけ）。
+
   ■ セキュリティ
     ・利用者が書いたプログラムは、サーバーに送りません。実行エンジンはブラウザに届いた JavaScript で、
       この画面の中だけで動きます。保存も、このブラウザの localStorage だけです。
@@ -46,6 +53,9 @@
 import { useAuthenticator } from "@aws-amplify/ui-react";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 
+import { ProgramEditor } from "./ProgramEditor";
+import { PythonTranslator } from "./PythonTranslator";
+
 import { jstDate } from "../../../shared/date";
 import { isPremium } from "../../../shared/entitlement";
 import {
@@ -56,6 +66,8 @@ import {
   type RunCount,
 } from "../../../shared/playground-limit";
 import {
+  // formatPseudoValue ＝ 値（戻り値）を、トレース表と同じ形の文字列にする（インスタンス・小数の丸めにも対応）
+  formatPseudoValue,
   parsePseudo,
   runPseudo,
   type ProcedureInfo,
@@ -66,9 +78,9 @@ import {
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
 import { fetchMyEntitlement } from "@/lib/api";
-import { ARGS_MAX_LENGTH, formatPseudoValue, parseArgs } from "@/lib/playground-args";
+import { ARGS_MAX_LENGTH, parseArgs } from "@/lib/playground-args";
 import { PLAYGROUND_SAMPLES } from "@/lib/playground-samples";
-import { loadRunCount, loadSource, saveRunCount, saveSource, SOURCE_MAX_LENGTH } from "@/lib/playground-storage";
+import { loadRunCount, loadSource, saveRunCount, saveSource } from "@/lib/playground-storage";
 import { useMounted } from "@/lib/use-mounted";
 
 /** 「上から順に実行」を表す値（手続・関数の名前は空文字にならないので、空文字を使う） */
@@ -80,9 +92,13 @@ const PAGE_SIZE = 200;
 /** 有料会員かどうかの確認を、何ミリ秒まで待つか。これを過ぎたら、無料として扱う（待たせすぎないため） */
 const CHECK_TIMEOUT_MS = 5000;
 
-/** 入力欄・選択欄の共通のクラス（高さ 44px 以上。フォーカスの枠は消さず、はっきり出す） */
+/**
+ * 入力欄・選択欄の共通のクラス（高さ 44px 以上。フォーカスの枠は消さず、はっきり出す）。
+ * text-base ＝ 文字の大きさを 16px にする。欄を囲む text-sm（14px）を受け継がないように、ここで決めます。
+ * iPhone の Safari は、16px より小さい欄を選ぶと画面を勝手に拡大し、横にずれて使いにくくなるためです。
+ */
 const FIELD_CLASS =
-  "min-h-11 w-full rounded-md border border-line bg-paper p-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel";
+  "min-h-11 w-full rounded-md border border-line bg-paper p-2 text-base focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel";
 
 /** エラーの種類を、画面に出す言葉にしたもの（色だけでなく、文字で種類を伝える） */
 const ERROR_KIND_LABELS = {
@@ -90,6 +106,15 @@ const ERROR_KIND_LABELS = {
   runtime: "実行中の誤り",
   limit: "上限を超えたので、止めました",
 } as const;
+
+/** タブの種類：pseudo＝擬似言語を書いて実行、python＝Python から訳す */
+type Tab = "pseudo" | "python";
+
+/** タブの並び（[種類, 画面に出す名前]）。左から、この順に並ぶ */
+const TABS: [Tab, string][] = [
+  ["pseudo", "擬似言語を書いて実行"],
+  ["python", "Python から訳す"],
+];
 
 /** 会員の状態：checking＝確認しています、free＝無料（ゲスト・無料会員）、premium＝有料会員 */
 type Membership = "checking" | "free" | "premium";
@@ -190,6 +215,30 @@ export function PlaygroundScreen() {
   // useId ＝ ほかの部品と重ならない id を作るフック。<label> と入力欄を結ぶのに使う
   const id = useId();
 
+  const [tab, setTab] = useState<Tab>("pseudo"); // いま開いているタブ
+  /*
+    「タブを切り替えたあとで、擬似言語の欄にフォーカスを移す」予定があるかどうか。
+    隠れている（hidden の）欄にはフォーカスを移せないので、タブが切り替わって表示されてから移します（下の useEffect）。
+    画面の表示には関係しないので、useState ではなく useRef で覚えます。
+  */
+  const focusEditorAfterSwitch = useRef(false);
+
+  /*
+    回数を使い切ったときの案内（料金プランへの案内）を囲む枠。
+    5回目の実行で「実行する」ボタンが押せなく（disabled に）なると、そのボタンにあったフォーカスが
+    ページの先頭（body）に落ちてしまい、キーボードや読み上げソフトの人が、いまどこにいるのか分からなくなります。
+    そこで、使い切ったときは、この案内の枠にフォーカスを移します（下の useEffect）。
+    focusLimitAfterRun は「実行したことで使い切った」ときだけ true にする印です
+    （画面を開いたときに、もう使い切っていた場合は、勝手にフォーカスを動かさないため）。
+  */
+  const limitRef = useRef<HTMLDivElement>(null);
+  const focusLimitAfterRun = useRef(false);
+  useEffect(() => {
+    if (tab !== "pseudo" || !focusEditorAfterSwitch.current) return;
+    focusEditorAfterSwitch.current = false;
+    document.getElementById(`${id}-source`)?.focus();
+  }, [tab, id]);
+
   /*
     文法だけを先に確かめて、「どれを実行するか」の選択肢を作る（実行はしないので、回数には数えない）。
     1文字書くたびに確かめ直しますが、プログラムは長くても2万文字なので、すぐ終わります。
@@ -223,6 +272,13 @@ export function PlaygroundScreen() {
   const isBlank = source.trim() === "";
   const nothingToRun = parsed.ok && options.length === 0;
   const canRun = remaining !== null && remaining > 0 && !isBlank && !nothingToRun;
+
+  // 実行して回数を使い切ったら、案内（料金プランへの案内）が出たあとで、そこにフォーカスを移す
+  useEffect(() => {
+    if (remaining !== 0 || !focusLimitAfterRun.current) return;
+    focusLimitAfterRun.current = false;
+    limitRef.current?.focus();
+  }, [remaining]);
 
   // エラーの行の印は、実行したあとにプログラムを書き換えたら消す（行がずれて、ちがう行を指してしまうため）
   const errorLine = run && !run.result.ok && run.source === source ? run.result.error.line : null;
@@ -261,6 +317,40 @@ export function PlaygroundScreen() {
     setRun(null);
   }
 
+  /**
+   * 「Python から訳す」のタブで「この擬似言語を実行欄に入れる」を押したとき：
+   * 訳した擬似言語を、このタブのプログラムの欄に入れて（いまの内容は上書き）、タブを切り替え、欄にフォーカスを移す。
+   * ここでは実行はしないので、回数は減りません（減るのは、このあと「実行する」を押したときだけ）。
+   *
+   * @param pseudo 訳した擬似言語
+   * @param base 訳したときの「配列の要素番号の始まり」（実行のときも同じ設定にしないと、要素番号がずれるため）
+   */
+  function receiveTranslation(pseudo: string, base: 0 | 1) {
+    updateSource(pseudo);
+    setArrayBase(base);
+    setChoice(TOP_LEVEL);
+    setArgsText("");
+    setArgsError(null);
+    setRun(null); // 前のプログラムの結果を残すと、どのプログラムの結果か分からなくなるので消す
+    focusEditorAfterSwitch.current = true;
+    setTab("pseudo");
+  }
+
+  /*
+    タブのキーボード操作：← → キーで隣のタブへ移る（WAI-ARIA のタブの決まり。src/app/single/SingleScreen.tsx と同じ）。
+    選んでいるタブだけを Tab キーで止まる場所にし（tabIndex=0）、ほかは -1 にする。
+    こうすると、Tab キー1回でタブの並びを抜けて、中身へ進める。
+  */
+  function onTabKeyDown(e: KeyboardEvent<HTMLButtonElement>) {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    const i = TABS.findIndex(([t]) => t === tab);
+    const nextIndex = (i + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length;
+    const nextTab = TABS[nextIndex][0];
+    setTab(nextTab);
+    document.getElementById(`${id}-tab-${nextTab}`)?.focus();
+  }
+
   /** 「実行する」を押したとき */
   function execute() {
     if (!canRun) return;
@@ -271,6 +361,8 @@ export function PlaygroundScreen() {
       const result = parseArgs(needsArgs ? argsText : "");
       if (!result.ok) {
         setArgsError(result.message);
+        // 直す場所がすぐ分かるよう、引数の欄にフォーカスを移す（欄から誤りの文も読めるようにしてある）
+        document.getElementById(`${id}-args`)?.focus();
         return;
       }
       entry = { name: targetProcedure.name, args: result.args };
@@ -300,179 +392,243 @@ export function PlaygroundScreen() {
       const after = recordRun(before, now);
       saveRunCount(after);
       setCounted(after);
+      // これで使い切ったら、表示が変わったあとで、案内の枠にフォーカスを移す（上の limitRef の説明）
+      if (remainingRuns(after, now) <= 0) focusLimitAfterRun.current = true;
     }
 
     setRun((prev) => ({ id: (prev?.id ?? 0) + 1, source, result }));
   }
 
   return (
-    <div className="space-y-6">
-      {/* ---- プログラムを書く ---- */}
-      <Card as="section" aria-labelledby={`${id}-editor-heading`}>
-        <h2 id={`${id}-editor-heading`} className="mb-3 text-lg font-bold text-navy">
-          プログラムを書く
-        </h2>
-
-        <div className="mb-4 flex flex-col text-sm">
-          <label htmlFor={`${id}-sample`} className="mb-1 font-bold">
-            見本のプログラム
-          </label>
-          <select
-            id={`${id}-sample`}
-            value={currentSampleId}
-            onChange={(e) => chooseSample(e.target.value)}
-            className={FIELD_CLASS}
+    <div>
+      {/* タブ。role="tablist"・"tab"・"tabpanel" は、読み上げソフトに「タブの切り替え」だと伝えるための属性 */}
+      <div role="tablist" aria-label="使い方の切り替え" className="mb-4 flex gap-1 border-b-2 border-line">
+        {TABS.map(([t, label]) => (
+          <button
+            key={t}
+            id={`${id}-tab-${t}`}
+            type="button"
+            role="tab"
+            aria-selected={tab === t}
+            aria-controls={`${id}-panel-${t}`}
+            tabIndex={tab === t ? 0 : -1}
+            onClick={() => setTab(t)}
+            onKeyDown={onTabKeyDown}
+            className={`-mb-0.5 min-h-11 rounded-t-md border-2 px-3 py-2 text-sm sm:px-4 sm:text-base focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel ${
+              tab === t
+                ? "border-line border-b-paper bg-paper font-bold text-navy"
+                : "border-transparent text-sub hover:text-navy"
+            }`}
           >
-            <option value="">（自分で書いたプログラム）</option>
-            {PLAYGROUND_SAMPLES.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.title}
-              </option>
-            ))}
-          </select>
-        </div>
+            {label}
+          </button>
+        ))}
+      </div>
 
-        <ProgramEditor id={`${id}-source`} value={source} onChange={updateSource} errorLine={errorLine} />
+      {/*
+        「Python から訳す」のタブの中身。hidden ＝ 見えなくする（読み上げソフトにも読ませない）。
+        中身は消さずに隠すだけなので、タブを行き来しても、書いた Python や訳した結果が残ります。
+      */}
+      <div id={`${id}-panel-python`} role="tabpanel" aria-labelledby={`${id}-tab-python`} hidden={tab !== "python"}>
+        <PythonTranslator arrayBase={arrayBase} onArrayBaseChange={setArrayBase} onSend={receiveTranslation} />
+      </div>
 
-        <p className="mt-3 text-sm text-sub">
-          書いたプログラムは、このブラウザの中だけで動きます。サーバーには送りません。
-          次に開いたときに続きから書けるよう、このブラウザに保存します。
-        </p>
-      </Card>
+      <div
+        id={`${id}-panel-pseudo`}
+        role="tabpanel"
+        aria-labelledby={`${id}-tab-pseudo`}
+        hidden={tab !== "pseudo"}
+        className="space-y-6"
+      >
+        {/* ---- プログラムを書く ---- */}
+        <Card as="section" aria-labelledby={`${id}-editor-heading`}>
+          <h2 id={`${id}-editor-heading`} className="mb-3 text-lg font-bold text-navy">
+            プログラムを書く
+          </h2>
 
-      {/* ---- 設定と実行 ---- */}
-      <Card as="section" aria-labelledby={`${id}-run-heading`}>
-        <h2 id={`${id}-run-heading`} className="mb-3 text-lg font-bold text-navy">
-          実行する
-        </h2>
-
-        {/* fieldset と legend ＝ ラジオボタンのまとまりと、その見出し。読み上げソフトが、何の選択かを読む */}
-        <fieldset className="mb-4 text-sm">
-          <legend className="mb-1 font-bold">配列の要素番号の始まり</legend>
-          <div className="flex flex-wrap gap-x-6">
-            {([1, 0] as const).map((base) => (
-              <label key={base} className="inline-flex min-h-11 items-center gap-2">
-                <input
-                  type="radio"
-                  name={`${id}-array-base`}
-                  checked={arrayBase === base}
-                  onChange={() => setArrayBase(base)}
-                  className="size-5"
-                />
-                {base === 1 ? "1 から（試験の問題に多い形）" : "0 から"}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
-        <div className="mb-4 flex flex-col text-sm">
-          <label htmlFor={`${id}-target`} className="mb-1 font-bold">
-            どれを実行するか
-          </label>
-          {options.length > 0 ? (
+          <div className="mb-4 flex flex-col text-sm">
+            <label htmlFor={`${id}-sample`} className="mb-1 font-bold">
+              見本のプログラム
+            </label>
             <select
-              id={`${id}-target`}
-              value={target}
-              onChange={(e) => {
-                setChoice(e.target.value);
-                setArgsError(null);
-              }}
+              id={`${id}-sample`}
+              value={currentSampleId}
+              onChange={(e) => chooseSample(e.target.value)}
               className={FIELD_CLASS}
             >
-              {parsed.ok && parsed.hasTopLevel && <option value={TOP_LEVEL}>上から順に実行（手続・関数の外の文）</option>}
-              {procedures.map((p, i) => (
-                <option key={`${p.name}-${i}`} value={p.name}>
-                  {procedureLabel(p)}
+              <option value="">（自分で書いたプログラム）</option>
+              {PLAYGROUND_SAMPLES.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.title}
                 </option>
               ))}
             </select>
-          ) : (
-            // 選べないときも、同じ id の欄を置いておく（<label> の結び先がなくならないように）
-            <select id={`${id}-target`} disabled className={`${FIELD_CLASS} disabled:opacity-60`}>
-              <option>
-                {parsed.ok ? "実行する文がありません" : "文法の誤りがあるので、いまは選べません"}
-              </option>
-            </select>
-          )}
-          {!parsed.ok && !isBlank && (
-            <p className="mt-1 text-sub">「実行する」を押すと、誤りのある行が分かります（実行回数は減りません）。</p>
-          )}
-        </div>
+          </div>
 
-        {needsArgs && targetProcedure && (
+          <ProgramEditor
+            id={`${id}-source`}
+            label="プログラム"
+            value={source}
+            onChange={updateSource}
+            errorLines={errorLine === null ? [] : [errorLine]}
+            gutterTestId="playground-line-numbers"
+          />
+
+          <p className="mt-3 text-sm text-sub">
+            書いたプログラムは、このブラウザの中だけで動きます。サーバーには送りません。
+            次に開いたときに続きから書けるよう、このブラウザに保存します。
+          </p>
+        </Card>
+
+        {/* ---- 設定と実行 ---- */}
+        <Card as="section" aria-labelledby={`${id}-run-heading`}>
+          <h2 id={`${id}-run-heading`} className="mb-3 text-lg font-bold text-navy">
+            実行する
+          </h2>
+
+          {/* fieldset と legend ＝ ラジオボタンのまとまりと、その見出し。読み上げソフトが、何の選択かを読む */}
+          <fieldset className="mb-4 text-sm">
+            <legend className="mb-1 font-bold">配列の要素番号の始まり</legend>
+            <div className="flex flex-wrap gap-x-6">
+              {([1, 0] as const).map((base) => (
+                <label key={base} className="inline-flex min-h-11 items-center gap-2">
+                  <input
+                    type="radio"
+                    name={`${id}-array-base`}
+                    checked={arrayBase === base}
+                    onChange={() => setArrayBase(base)}
+                    className="size-5"
+                  />
+                  {base === 1 ? "1 から（試験の問題に多い形）" : "0 から"}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
           <div className="mb-4 flex flex-col text-sm">
-            <label htmlFor={`${id}-args`} className="mb-1 font-bold">
-              引数（{targetProcedure.params.map((p) => `${p.type}: ${p.name}`).join(", ")}）
+            <label htmlFor={`${id}-target`} className="mb-1 font-bold">
+              どれを実行するか
             </label>
-            <input
-              id={`${id}-args`}
-              type="text"
-              value={argsText}
-              onChange={(e) => setArgsText(e.target.value)}
-              maxLength={ARGS_MAX_LENGTH}
-              // 入力の自動修正を止める（" が全角に変わったり、先頭が大文字になったりすると、値として読めなくなるため）
-              autoComplete="off"
-              autoCapitalize="off"
-              autoCorrect="off"
-              spellCheck={false}
-              aria-describedby={`${id}-args-hint`}
-              aria-invalid={argsError !== null}
-              className={`${FIELD_CLASS} font-mono`}
-            />
-            <p id={`${id}-args-hint`} className="mt-1 text-sub">
-              擬似言語の書き方で、コンマで区切って入力できます。例：
-              <code className="font-mono">{'{3, 8, 5}, 13'}</code>　文字列は
-              <code className="font-mono">{'"abc"'}</code>、論理は <code className="font-mono">true</code>・
-              <code className="font-mono">false</code>
-            </p>
-            {argsError !== null && (
-              <p role="alert" className="mt-1 font-bold text-ng" data-testid="playground-args-error">
-                <span aria-hidden="true">× </span>
-                引数が読めませんでした：{argsError}
-              </p>
+            {options.length > 0 ? (
+              <select
+                id={`${id}-target`}
+                value={target}
+                onChange={(e) => {
+                  setChoice(e.target.value);
+                  setArgsError(null);
+                }}
+                className={FIELD_CLASS}
+              >
+                {parsed.ok && parsed.hasTopLevel && <option value={TOP_LEVEL}>上から順に実行（手続・関数の外の文）</option>}
+                {procedures.map((p, i) => (
+                  <option key={`${p.name}-${i}`} value={p.name}>
+                    {procedureLabel(p)}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              // 選べないときも、同じ id の欄を置いておく（<label> の結び先がなくならないように）
+              <select id={`${id}-target`} disabled className={`${FIELD_CLASS} disabled:opacity-60`}>
+                <option>
+                  {parsed.ok ? "実行する文がありません" : "文法の誤りがあるので、いまは選べません"}
+                </option>
+              </select>
+            )}
+            {!parsed.ok && !isBlank && (
+              <p className="mt-1 text-sub">「実行する」を押すと、誤りのある行が分かります（実行回数は減りません）。</p>
             )}
           </div>
-        )}
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <Button size="lg" onClick={execute} disabled={!canRun}>
-            実行する
-          </Button>
-          {/* role="status" ＝ 中の文字が変わったら、読み上げソフトが（いま読んでいるものを遮らずに）読む */}
-          <p role="status" className="text-sm font-bold" data-testid="playground-remaining">
-            {remaining === null ? "確認しています…" : remainingLabel(remaining)}
-          </p>
-        </div>
-        {remaining !== null && remaining !== Infinity && remaining > 0 && (
-          <p className="mt-2 text-sm text-sub">
-            無料で実行できるのは、1日{FREE_RUNS_PER_DAY}回までです（文法の誤りで実行できなかったときは、回数は減りません）。
-          </p>
-        )}
+          {needsArgs && targetProcedure && (
+            <div className="mb-4 flex flex-col text-sm">
+              <label htmlFor={`${id}-args`} className="mb-1 font-bold">
+                引数（{targetProcedure.params.map((p) => `${p.type}: ${p.name}`).join(", ")}）
+              </label>
+              <input
+                id={`${id}-args`}
+                type="text"
+                value={argsText}
+                onChange={(e) => setArgsText(e.target.value)}
+                maxLength={ARGS_MAX_LENGTH}
+                // 入力の自動修正を止める（" が全角に変わったり、先頭が大文字になったりすると、値として読めなくなるため）
+                autoComplete="off"
+                autoCapitalize="off"
+                autoCorrect="off"
+                spellCheck={false}
+                // 読めなかったときは、誤りの文も欄の説明に加える（あとで欄に戻ったときにも、なぜ誤りかが読み上げられるように）
+              aria-describedby={argsError !== null ? `${id}-args-hint ${id}-args-error` : `${id}-args-hint`}
+                aria-invalid={argsError !== null}
+                className={`${FIELD_CLASS} font-mono`}
+              />
+              <p id={`${id}-args-hint`} className="mt-1 text-sub">
+                擬似言語の書き方で、コンマで区切って入力できます。例：
+                <code className="font-mono">{'{3, 8, 5}, 13'}</code>　文字列は
+                <code className="font-mono">{'"abc"'}</code>、論理は <code className="font-mono">true</code>・
+                <code className="font-mono">false</code>
+              </p>
+              {argsError !== null && (
+                <p id={`${id}-args-error`} role="alert" className="mt-1 font-bold text-ng" data-testid="playground-args-error">
+                  <span aria-hidden="true">× </span>
+                  引数が読めませんでした：{argsError}
+                </p>
+              )}
+            </div>
+          )}
 
-        {remaining === 0 && (
-          <Notice kind="warning" title="今日の無料の実行回数を使い切りました" className="mt-4" data-testid="playground-limit">
-            <p className="mb-3">
-              今日の無料の実行回数（{FREE_RUNS_PER_DAY}回）を使い切りました。明日また使えます。有料プランなら何回でも実行できます。
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Button size="lg" onClick={execute} disabled={!canRun}>
+              実行する
+            </Button>
+            {/* role="status" ＝ 中の文字が変わったら、読み上げソフトが（いま読んでいるものを遮らずに）読む */}
+            <p role="status" className="text-sm font-bold" data-testid="playground-remaining">
+              {remaining === null ? "確認しています…" : remainingLabel(remaining)}
             </p>
-            <LinkButton href="/pricing">料金プランを見る</LinkButton>
-          </Notice>
-        )}
-      </Card>
+          </div>
+          {remaining !== null && remaining !== Infinity && remaining > 0 && (
+            <p className="mt-2 text-sm text-sub">
+              無料で実行できるのは、1日{FREE_RUNS_PER_DAY}回までです（文法の誤りで実行できなかったときは、回数は減りません）。
+            </p>
+          )}
 
-      {/* ---- 結果 ---- */}
-      <section aria-labelledby={`${id}-result-heading`}>
-        <h2 id={`${id}-result-heading`} className="mb-3 text-lg font-bold text-navy">
-          実行の結果
-        </h2>
-        {/* 実行のたびに中の文が変わるので、読み上げソフトに「終わった」ことが伝わる（枠は、実行の前から置いておく） */}
-        <p role="status" className="mb-3 text-sm" data-testid="playground-status">
-          {run === null
-            ? "まだ実行していません。「実行する」を押すと、ここに結果が出ます。"
-            : `${run.id}回目の実行：${run.result.ok ? "最後まで実行しました。" : "途中で止まりました。"}実行した文の数：${run.result.steps}`}
-        </p>
-        {/* key ＝ 部品を見分ける目印。実行のたびに変えて、「続きを表示」で増やした行数を最初に戻す */}
-        {run !== null && <RunResultView key={run.id} result={run.result} />}
-      </section>
+          {remaining === 0 && (
+            /*
+              tabIndex={-1} ＝ Tab キーでは止まらないが、プログラムからはフォーカスを移せる、という指定。
+              使い切ったときに、ここへフォーカスを移すために付けています（limitRef の説明）。
+              role="group" と aria-label で、フォーカスが来たときに、読み上げソフトが何の案内かを読みます。
+            */
+            <div
+              ref={limitRef}
+              tabIndex={-1}
+              role="group"
+              aria-label="今日の無料の実行回数を使い切りました"
+              className="mt-4 rounded-lg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
+              data-testid="playground-limit-box"
+            >
+              <Notice kind="warning" title="今日の無料の実行回数を使い切りました" data-testid="playground-limit">
+                <p className="mb-3">
+                  今日の無料の実行回数（{FREE_RUNS_PER_DAY}回）を使い切りました。明日また使えます。有料プランなら何回でも実行できます。
+                </p>
+                <LinkButton href="/pricing">料金プランを見る</LinkButton>
+              </Notice>
+            </div>
+          )}
+        </Card>
+
+        {/* ---- 結果 ---- */}
+        <section aria-labelledby={`${id}-result-heading`}>
+          <h2 id={`${id}-result-heading`} className="mb-3 text-lg font-bold text-navy">
+            実行の結果
+          </h2>
+          {/* 実行のたびに中の文が変わるので、読み上げソフトに「終わった」ことが伝わる（枠は、実行の前から置いておく） */}
+          <p role="status" className="mb-3 text-sm" data-testid="playground-status">
+            {run === null
+              ? "まだ実行していません。「実行する」を押すと、ここに結果が出ます。"
+              : `${run.id}回目の実行：${statusText(run.result)}`}
+          </p>
+          {/* key ＝ 部品を見分ける目印。実行のたびに変えて、「続きを表示」で増やした行数を最初に戻す */}
+          {run !== null && <RunResultView key={run.id} result={run.result} />}
+        </section>
+      </div>
     </div>
   );
 }
@@ -486,6 +642,7 @@ export function PlaygroundScreen() {
  * @param inMemory この画面で覚えている回数（まだ1回も実行していなければ null）
  * @param stored localStorage から読んだ回数（今日の分に直してあるもの）
  * @param today 今日の日付（日本の日付）
+ * @returns 使うほうの回数（どちらも今日の分なので、そのまま残りの回数の計算に使える）
  */
 function newerCount(inMemory: RunCount | null, stored: RunCount, today: string): RunCount {
   if (inMemory && inMemory.date === today && inMemory.count > stored.count) return inMemory;
@@ -493,127 +650,17 @@ function newerCount(inMemory: RunCount | null, stored: RunCount, today: string):
 }
 
 /**
- * プログラムを書く欄（行番号つき）。
+ * 実行の結果を、ひとことの文にする（「◯回目の実行：」のあとに続ける文。読み上げソフトも読む）。
  *
- * @param props.id 入力欄の id（<label> と結ぶ）
- * @param props.value いまのプログラム
- * @param props.onChange 書き換えられたときに呼ぶ関数
- * @param props.errorLine エラーのあった行番号（印を付ける）。なければ null
+ * @param result 実行エンジンが返した結果
+ * @returns 例：「最後まで実行しました。実行した文の数：12」
  *
- * ■ 行番号の出し方
- *   行番号の列と入力欄（textarea）を、横に並べているだけの簡単な方式です。
- *   入力欄の高さを「行数＋1 行」にして、欄の中で縦にスクロールしないようにしているので、
- *   行番号と行がずれません（縦のスクロールは、ページ全体で行います）。
- *   長い行は折り返さず（wrap="off"）、入力欄の中だけ横にスクロールします。折り返すと、
- *   1行が画面の2行になって、行番号と合わなくなるためです。
- *
- * ■ Tab キー
- *   プログラムでは字下げをよく使うので、Tab キーで半角スペース2つを入れます。
- *   ただ、Tab キーは本来「次の部品へ移る」キーです。いつも字下げにしてしまうと、キーボードだけで
- *   操作している人が、この欄から出られなくなります。そこで逃げ道を2つ用意しています。
- *     ・Esc を押した直後の Tab は、ふつうに次の部品へ移る
- *     ・Shift + Tab は、いつも前の部品へ戻る
+ * 文法の誤りのときは、そもそも実行を始めていないので「途中で止まりました」とは言わず、
+ * 実行しなかったこと・回数が減っていないことを伝えます（まちがった文を読み上げないため）。
  */
-function ProgramEditor({
-  id,
-  value,
-  onChange,
-  errorLine,
-}: {
-  id: string;
-  value: string;
-  onChange: (next: string) => void;
-  errorLine: number | null;
-}) {
-  /*
-    useRef ＝ 描き直しても消えない「入れ物」。中身を変えても描き直しは起きない。
-    ここでは「直前に Esc が押されたか」を覚えておく（画面の表示には関係しないので、useState ではなく useRef）。
-  */
-  const escapePressed = useRef(false);
-
-  const lineCount = value.split("\n").length;
-
-  /** キーが押されたとき：Tab なら字下げを入れる（Esc の直後を除く） */
-  function onKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
-    if (e.key === "Escape") {
-      escapePressed.current = true;
-      return;
-    }
-    const isPlainTab = e.key === "Tab" && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey;
-    /*
-      isComposing ＝ 日本語の変換中かどうか。変換中の Tab は、変換の候補を選ぶのに使うので、横取りしない。
-    */
-    if (isPlainTab && !escapePressed.current && !e.nativeEvent.isComposing) {
-      e.preventDefault(); // 次の部品へ移る、というブラウザの動きを止める
-      const el = e.currentTarget;
-      // setRangeText ＝ 選んでいる範囲を、指定した文字に置き換える。"end" は、入れた文字の後ろにカーソルを置く指定
-      el.setRangeText("  ", el.selectionStart, el.selectionEnd, "end");
-      onChange(el.value);
-      return;
-    }
-    // Esc の効き目は、次の1回のキーまで
-    escapePressed.current = false;
-  }
-
-  return (
-    <div>
-      <label htmlFor={id} className="mb-1 block text-sm font-bold">
-        プログラム
-      </label>
-      {/* 枠の中に、行番号の列と入力欄を横に並べる。leading-6 ＝ 1行の高さ 24px（行番号と入力欄で同じにする） */}
-      <div className="flex rounded-md border border-line bg-paper font-mono text-base leading-6">
-        {/*
-          行番号。aria-hidden ＝ 読み上げソフトには読ませない（数字が延々と読まれるのを防ぐ）。
-          エラーの行は、エラーの文の中にも「◯行目」と書いてあるので、読み上げでも分かります。
-          select-none ＝ マウスでなぞっても選ばれない（プログラムをコピーするときに、行番号が混ざらないように）
-        */}
-        <div
-          aria-hidden="true"
-          className="shrink-0 select-none rounded-l-md border-r border-line bg-bg py-2 text-right text-sm leading-6 text-sub"
-          data-testid="playground-line-numbers"
-        >
-          {Array.from({ length: lineCount }, (_, i) => {
-            const line = i + 1;
-            const isError = line === errorLine;
-            return (
-              // エラーの行は、色を変えるだけでなく、記号「×」も付ける（色だけで意味を伝えない）
-              <div
-                key={line}
-                data-error-line={isError ? line : undefined}
-                className={`h-6 px-2 ${isError ? "bg-ng font-bold text-white" : ""}`}
-              >
-                {isError ? `×${line}` : line}
-              </div>
-            );
-          })}
-        </div>
-        <textarea
-          id={id}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          onKeyDown={onKeyDown}
-          onBlur={() => {
-            escapePressed.current = false;
-          }}
-          rows={Math.max(lineCount + 1, 10)}
-          maxLength={SOURCE_MAX_LENGTH}
-          wrap="off"
-          // プログラムなので、入力の自動修正・つづりの確認を止める
-          spellCheck={false}
-          autoComplete="off"
-          autoCapitalize="off"
-          autoCorrect="off"
-          aria-describedby={`${id}-hint`}
-          // min-w-0 ＝ 長い行があっても、欄が枠の外へ広がらない（スマホ幅で横にはみ出さないように）
-          className="block min-w-0 flex-1 resize-none overflow-x-auto whitespace-pre rounded-r-md bg-paper px-2 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
-        />
-      </div>
-      <p id={`${id}-hint`} className="mt-2 text-sm text-sub">
-        Tab キーで、字下げ（半角スペース2つ）が入ります。キーボードでこの欄から出たいときは、Esc を押してから Tab
-        を押すと、次の部品へ移れます（Shift + Tab で前へ戻れます）。
-      </p>
-    </div>
-  );
+function statusText(result: RunResult): string {
+  if (!result.ok && result.error.kind === "syntax") return "文法の誤りがあるので、実行しませんでした（回数は減っていません）。";
+  return `${result.ok ? "最後まで実行しました。" : "途中で止まりました。"}実行した文の数：${result.steps}`;
 }
 
 /**
