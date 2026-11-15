@@ -115,6 +115,21 @@ test("sitemap.xml に、配信専用の問題ページが載っていて、問�
   expect(xml).not.toContain("/q/sec-");
 });
 
+test("問題ページの題名と説明文は、ページごとに違う（SEO：同じ内容のページに見られないように）", async ({ request }) => {
+  const reviewed = SNS_BODIES.filter((b) => isPostableStatus(b.status)).slice(0, 3);
+  test.skip(reviewed.length < 2, "比べられる問題が2問以上ありません");
+  const metas = [];
+  for (const b of reviewed) {
+    const html = await (await request.get(`/q/${b.id}`)).text();
+    const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
+    const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+    expect(title).toContain(`No.${Number(b.id.slice(4))}`);
+    metas.push({ title, description });
+  }
+  expect(new Set(metas.map((m) => m.title)).size).toBe(metas.length);
+  expect(new Set(metas.map((m) => m.description)).size).toBe(metas.length);
+});
+
 test("問題プールの問題（alg-0001）は、公開の問題ページでは見られない", async ({ page, request }) => {
   await page.goto("/q/alg-0001");
   await expect(page.getByRole("heading", { level: 1, name: "ページが見つかりません" })).toBeVisible();

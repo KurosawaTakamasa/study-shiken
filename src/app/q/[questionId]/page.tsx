@@ -27,7 +27,7 @@ import { PageHeader } from "@/components/ui/Card";
 import { NOINDEX } from "@/lib/seo";
 import { SNS_IMAGE_SIZE } from "@/lib/sns-image";
 import { allSnsQuestionIds, getPublicSnsBody } from "@/lib/sns-questions";
-import { CATEGORY_LABELS, DIFFICULTY_LABELS } from "@/types/question";
+import { CATEGORY_LABELS, DIFFICULTY_LABELS, SUB_CATEGORY_LABELS, type QuestionBody } from "@/types/question";
 
 import { SITE_NAME } from "../../../../shared/brand";
 import { SnsAnswerPanel } from "./SnsAnswerPanel";
@@ -42,8 +42,38 @@ export function generateStaticParams() {
 }
 
 /**
+ * 問題の番号（"sns-0005" → 5）。題名と見出しに使う。
+ *
+ * @param id 配信専用の問題の ID
+ */
+function questionNumber(id: string): number {
+  return Number(id.slice("sns-".length));
+}
+
+/**
+ * 問題文の先頭を、検索結果の説明文に使う長さ（80文字くらい）に切る。
+ * 問題文の中の書き方（{{a}} ＝ 空欄、**語句** ＝ 太字）は、ふつうの文字に直す。
+ *
+ * @param body 問題の本文
+ * @returns 説明文に使う文
+ */
+function leadExcerpt(body: QuestionBody): string {
+  const lead = body.blocks.find((b) => b.t === "lead");
+  const text = lead && "text" in lead ? lead.text : "";
+  const plain = text.replace(/\{\{([^{}]*)\}\}/g, "［$1］").replace(/\*\*(.+?)\*\*/g, "$1");
+  return plain.length > 80 ? `${plain.slice(0, 80)}…` : plain;
+}
+
+/**
  * ページの題名・説明と、リンクを貼ったときのカード（OGP）の画像。
- * 題名や説明には、答えの手がかりになる言葉（問題のテーマなど）を入れません。
+ *
+ * ■ ページごとに違う題名・説明にする（2026-11-15 の SEO の更新）
+ *   以前は、198 ページがすべて同じ題名・説明で、検索エンジンから「同じ内容のページがたくさんある」と見られやすかった。
+ *   そこで、題名には番号・細かい分野・難易度を、説明には問題文の先頭を入れて、ページごとに違うものにした。
+ * ■ 答えの手がかりは入れない
+ *   問題のテーマ（theme）は、解き方の手がかりになることがあるので入れない。
+ *   細かい分野（「配列」「探索」など）と問題文の先頭は、ページを開けば見える情報なので、入れても答えは漏れない。
+ *
  * カードの画像は、投稿に使うのと同じ「今日の1問」の画像（/q/[問題ID]/x-image）です。
  */
 export async function generateMetadata({ params }: PageProps<"/q/[questionId]">): Promise<Metadata> {
@@ -52,8 +82,9 @@ export async function generateMetadata({ params }: PageProps<"/q/[questionId]">)
   if (!body) return { title: "問題が見つかりません", robots: NOINDEX };
 
   const path = `/q/${body.id}`;
-  const title = `今日の1問（科目B・${CATEGORY_LABELS[body.category]}）`;
-  const description = `基本情報技術者試験 科目B の${CATEGORY_LABELS[body.category]}の問題を1問、ログインなしで解けます。答えを選ぶと、正解と解説をその場で確認できます。`;
+  const category = body.category === "algorithm" ? "アルゴリズム" : "情報セキュリティ";
+  const title = `今日の1問 No.${questionNumber(body.id)}：${SUB_CATEGORY_LABELS[body.subCategory]}（科目B・${category}・${DIFFICULTY_LABELS[body.difficulty]}）`;
+  const description = `${leadExcerpt(body)} 基本情報技術者試験 科目Bの練習問題。ログインなしで解けて、答えを選ぶと正解と解説が見られます。`;
   const image = {
     url: `${path}/x-image`,
     ...SNS_IMAGE_SIZE,
@@ -98,7 +129,7 @@ function SnsQuestion({ questionId }: { questionId: string }) {
   return (
     <>
       <PageHeader
-        title="今日の1問"
+        title={`今日の1問 No.${questionNumber(body.id)}`}
         description={`基本情報技術者試験 科目B・${CATEGORY_LABELS[body.category]}（${DIFFICULTY_LABELS[body.difficulty]}）。答えを選んで「解答する」を押すと、正解と解説が見られます。`}
       />
       <article

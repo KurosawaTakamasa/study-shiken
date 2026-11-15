@@ -15,6 +15,7 @@
     "sns:build": "tsx scripts/sns-build.ts",
     "sns:check": "tsx scripts/sns-check-one.ts",
     "sns:schedule": "tsx scripts/sns-schedule.ts",
+    "seo:indexnow": "tsx scripts/indexnow.ts",
     "seed": "tsx scripts/seed.ts",
     "dev:entitlement": "tsx scripts/dev-set-entitlement.ts",
     "stripe:setup": "tsx scripts/stripe-setup.ts",
