@@ -1,0 +1,13 @@
+<!--
+  スタディしけん のマーク（検索結果・ブラウザのタブ・ホーム画面のアイコンのもと）。2026-11-15 開発者が「案A」に決定。
+  紺の角丸の四角に、白い「し」（サイト名「スタディしけん」の「し」）と、右上のオレンジの丸（見直しの付箋の印）。
+  色はサイトの色（src/app/globals.css の --color-navy・--color-accent）と同じ。
+  「し」は、文字（フォント）ではなく、太さをそろえた線（path）で描いています。
+  フォントの字だと線が細く、検索結果の 16 ピクセルの大きさでかすれて見えたため、また、開く環境で形が変わらないようにするためです。
+  画像（favicon.ico など）は scripts/make-icons.sh で作ります。
+-->
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="112" fill="#1f3a68"/>
+  <path d="M196 116 V300 Q196 384 272 384 Q332 384 368 318" fill="none" stroke="#ffffff" stroke-width="70" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="380" cy="148" r="48" fill="#e8833a"/>
+</svg>
