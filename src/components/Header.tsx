@@ -145,12 +145,19 @@ export function Header() {
         </Link>
         {/* 出題モードは、このサイトのいちばん大事な入口なので、ほかのリンク（text-sm）より大きく太くし、アイコンも付ける */}
         {/*
-          リンクが4つになり、スマホ幅（375px）では1行に入らないことがあるので、flex-wrap で折り返す（横にはみ出さないように）。
-          gap-x は横の間、gap-y は折り返したときの縦の間。
+          ヘッダーの並べ方（リンクが4つになったので、2026-11-15 に見直し）
+            ・幅 1024px 未満：1行目に「ロゴ」と「ボタン」、2行目に4つのリンク（order-last w-full）。
+              1行に全部を詰めると、ログイン中のボタン（マイページ・ログアウト）が中途半端に折り返してしまうため、
+              はじめから「2行目はリンクの行」と決めて、きれいにそろえる。
+            ・幅 1024px 以上（lg:）：全部を1行に並べる。
+            ・640px より狭いとき（スマホ）は、リンクの行を1行に収めるため、アイコンを隠し（hidden sm:inline-flex）、
+              文字を少し小さく（15px）、すき間を詰める（gap-x-4）。意味は文字で伝わるので、アイコンがなくても困らない。
+            ・さらに狭い画面（320px など）では、横にはみ出さないように、最後の手段として折り返す（flex-wrap）。
+          whitespace-nowrap ＝ 1つのリンクの文字の途中では折り返さない指定（「擬似言語を／動かす」と割れないように）。
         */}
         <nav
           aria-label="出題モード"
-          className="order-last flex w-full flex-wrap gap-x-5 gap-y-0 text-base font-bold sm:order-none sm:w-auto"
+          className="order-last flex w-full flex-wrap gap-x-4 gap-y-0 text-[15px] font-bold sm:gap-x-5 sm:text-base lg:order-none lg:w-auto"
         >
           {MODE_LINKS.map((m) => (
             <Link
@@ -158,20 +165,23 @@ export function Header() {
               href={m.href}
               // aria-current ＝ 「今いるページ」を読み上げソフトに伝える属性。下線でも示す
               aria-current={pathname.startsWith(m.match) ? "page" : undefined}
-              className={`${NAV_LINK_CLASS} gap-1.5`}
+              className={`${NAV_LINK_CLASS} gap-1.5 whitespace-nowrap`}
             >
-              <m.Icon />
+              <span className="hidden sm:inline-flex">
+                <m.Icon />
+              </span>
               {m.label}
             </Link>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-3 text-sm">
+        {/* whitespace-nowrap：ボタンの文字（「ログイン・新規登録」など）を途中で折り返さない */}
+        <div className="ml-auto flex items-center gap-3 text-sm whitespace-nowrap">
           {authStatus === "authenticated" && (
             <>
               {/*
                 マイページへのリンクは、ログイン中だけ出す（ゲストには成績がないため）。
-                スマホ幅（375px）では、アプリ名・マイページ・ログアウトを1行に収めるため、
-                「ログイン中」の文字は sm（640px）以上の幅でだけ出す（マイページとログアウトがあれば、ログイン中だと分かる）。
+                「ログイン中」の文字は出さない（2026-11-15 に削除）。リンクが4つになり、PC の幅でも1行に入りきらず、
+                マイページとログアウトが2行目に落ちてしまったため。マイページとログアウトがあれば、ログイン中だと分かる。
               */}
               <Link
                 href="/mypage"
@@ -180,7 +190,6 @@ export function Header() {
               >
                 マイページ
               </Link>
-              <span className="hidden sm:inline">ログイン中</span>
               <button
                 type="button"
                 onClick={() => {

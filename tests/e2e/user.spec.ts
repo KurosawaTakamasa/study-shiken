@@ -28,9 +28,10 @@ test("ログインして解き、途中保存から再開して提出すると�
   await page.getByLabel("パスワード", { exact: true }).fill(user.password);
   await page.getByRole("button", { name: "サインイン" }).first().click();
 
-  // 戻り先（開始画面）に移動し、ヘッダーが「ログイン中」になる
+  // 戻り先（開始画面）に移動し、ヘッダーがログイン中の形（マイページとログアウト）になる
+  // （「ログイン中」の文字は、2026-11-15 にヘッダーから外した。Header.tsx の説明を参照）
   await expect(page).toHaveURL(/\/sets\/mock-01/);
-  await expect(page.getByText("ログイン中")).toBeVisible();
+  await expect(page.getByRole("button", { name: "ログアウト" })).toBeVisible();
 
   // 有料セットは、無料会員には開始できない（サーバーが断る）
   // ここでは無料セットを開始する

@@ -457,12 +457,26 @@ test("URL に ?tab=python を付けると、はじめから「Python から訳�
   await expect(page.getByRole("tab", { name: "Python から訳す" })).toHaveAttribute("aria-selected", "true");
 });
 
-test("ヘッダーのリンクが4つになっても、スマホ幅（375px）で横にはみ出さない", async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 800 });
-  for (const path of ["/", "/playground?tab=python"]) {
-    await page.goto(path);
+test("ヘッダー：リンク4つが1行に並び、横にはみ出さない。PC 幅ではボタンもロゴと同じ行", async ({ page }) => {
+  /** ヘッダーのリンクが何行に並んでいるか、ボタンがロゴと同じ行か、横にはみ出した幅 */
+  const measure = () =>
+    page.evaluate(() => {
+      const links = [...document.querySelectorAll('nav[aria-label="出題モード"] a')];
+      const rows = new Set(links.map((a) => Math.round(a.getBoundingClientRect().top))).size;
+      const logo = document.querySelector("header a[href='/']")!.getBoundingClientRect();
+      const right = document.querySelector("header .ml-auto")!.getBoundingClientRect();
+      const sameRow = Math.abs(right.top + right.height / 2 - (logo.top + logo.height / 2)) < 12;
+      return { rows, sameRow, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+    });
+
+  for (const width of [375, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
     await expect(page.getByRole("navigation", { name: "出題モード" })).toBeVisible();
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    expect(overflow, path).toBe(0);
+    const m = await measure();
+    expect(m.rows, `${width}px のリンクの行数`).toBe(1);
+    expect(m.overflow, `${width}px のはみ出し`).toBe(0);
+    // 1024px 以上では、ボタン（ログイン・マイページなど）もロゴと同じ1行に並ぶ（2026-11-15 の修正）
+    if (width >= 1024) expect(m.sameRow, `${width}px でボタンがロゴと同じ行`).toBe(true);
   }
 });
