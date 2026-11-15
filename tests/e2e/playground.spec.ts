@@ -441,3 +441,28 @@ test("擬似言語を動かすページに、構造化データ（WebApplication
   expect(apps[0].isAccessibleForFree).toBe(true);
   expect(apps[0].offers.price).toBe("0");
 });
+
+test("ヘッダーの「擬似言語を動かす」で、擬似言語を動かすページが開く", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "出題モード" });
+  await nav.getByRole("link", { name: "擬似言語を動かす" }).click();
+  await expect(page).toHaveURL("/playground");
+  await expect(page.getByRole("tab", { name: "擬似言語を書いて実行" })).toHaveAttribute("aria-selected", "true");
+  // 今いるページとして、ヘッダーのリンクに印（aria-current）が付く
+  await expect(nav.getByRole("link", { name: "擬似言語を動かす" })).toHaveAttribute("aria-current", "page");
+});
+
+test("URL に ?tab=python を付けると、はじめから「Python から訳す」のタブが開く", async ({ page }) => {
+  await page.goto("/playground?tab=python");
+  await expect(page.getByRole("tab", { name: "Python から訳す" })).toHaveAttribute("aria-selected", "true");
+});
+
+test("ヘッダーのリンクが4つになっても、スマホ幅（375px）で横にはみ出さない", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  for (const path of ["/", "/playground?tab=python"]) {
+    await page.goto(path);
+    await expect(page.getByRole("navigation", { name: "出題モード" })).toBeVisible();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, path).toBe(0);
+  }
+});

@@ -51,10 +51,11 @@
 */
 
 import { useAuthenticator } from "@aws-amplify/ui-react";
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { Suspense, useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 
 import { ProgramEditor } from "./ProgramEditor";
 import { PythonTranslator } from "./PythonTranslator";
+import { TabFromQuery } from "./TabFromQuery";
 
 import { jstDate } from "../../../shared/date";
 import { isPremium } from "../../../shared/entitlement";
@@ -216,6 +217,12 @@ export function PlaygroundScreen() {
   const id = useId();
 
   const [tab, setTab] = useState<Tab>("pseudo"); // いま開いているタブ
+  /*
+    「Python から訳す」のタブを開く関数（URL の ?tab=python で呼ばれる。TabFromQuery.tsx）。
+    useCallback ＝ 関数を、描き直しのたびに作り直さずに使い回すフック。
+    作り直すと、TabFromQuery の useEffect が「関数が変わった」と見て、そのたびに動いてしまうためです。
+  */
+  const openPythonTab = useCallback(() => setTab("python"), []);
   /*
     「タブを切り替えたあとで、擬似言語の欄にフォーカスを移す」予定があるかどうか。
     隠れている（hidden の）欄にはフォーカスを移せないので、タブが切り替わって表示されてから移します（下の useEffect）。
@@ -401,6 +408,10 @@ export function PlaygroundScreen() {
 
   return (
     <div>
+      {/* URL が ?tab=python なら「Python から訳す」のタブを開く（ヘッダーのリンクから来たとき。TabFromQuery.tsx の説明を参照） */}
+      <Suspense fallback={null}>
+        <TabFromQuery onPython={openPythonTab} />
+      </Suspense>
       {/* タブ。role="tablist"・"tab"・"tabpanel" は、読み上げソフトに「タブの切り替え」だと伝えるための属性 */}
       <div role="tablist" aria-label="使い方の切り替え" className="mb-4 flex gap-1 border-b-2 border-line">
         {TABS.map(([t, label]) => (

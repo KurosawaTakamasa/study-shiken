@@ -70,10 +70,25 @@ function CardIcon() {
   );
 }
 
+/** 擬似言語を動かす：山かっこ（プログラムのコード） */
+function CodeIcon() {
+  return (
+    <svg {...ICON_PROPS}>
+      <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12" />
+    </svg>
+  );
+}
+
+/*
+  ヘッダーのリンク。match は「今いるページ」と判定する条件です（aria-current に使う）。
+  「擬似言語を動かす」は、擬似言語を実行するページ（/playground）。そのページの中のタブで、
+  Python からの翻訳にも切り替えられます（2026-11-15 開発者の希望でヘッダーに追加）。
+*/
 const MODE_LINKS = [
-  { href: "/mock", label: "模擬試験", Icon: StopwatchIcon },
-  { href: "/practice", label: "練習", Icon: PencilIcon },
-  { href: "/single", label: "1問ずつ", Icon: CardIcon },
+  { href: "/mock", label: "模擬試験", Icon: StopwatchIcon, match: "/mock" },
+  { href: "/practice", label: "練習", Icon: PencilIcon, match: "/practice" },
+  { href: "/single", label: "1問ずつ", Icon: CardIcon, match: "/single" },
+  { href: "/playground", label: "擬似言語を動かす", Icon: CodeIcon, match: "/playground" },
 ];
 
 /*
@@ -129,13 +144,20 @@ export function Header() {
           <span className="text-base font-bold sm:text-lg">{APP_NAME}</span>
         </Link>
         {/* 出題モードは、このサイトのいちばん大事な入口なので、ほかのリンク（text-sm）より大きく太くし、アイコンも付ける */}
-        <nav aria-label="出題モード" className="order-last flex w-full gap-5 text-base font-bold sm:order-none sm:w-auto">
+        {/*
+          リンクが4つになり、スマホ幅（375px）では1行に入らないことがあるので、flex-wrap で折り返す（横にはみ出さないように）。
+          gap-x は横の間、gap-y は折り返したときの縦の間。
+        */}
+        <nav
+          aria-label="出題モード"
+          className="order-last flex w-full flex-wrap gap-x-5 gap-y-0 text-base font-bold sm:order-none sm:w-auto"
+        >
           {MODE_LINKS.map((m) => (
             <Link
               key={m.href}
               href={m.href}
               // aria-current ＝ 「今いるページ」を読み上げソフトに伝える属性。下線でも示す
-              aria-current={pathname.startsWith(m.href) ? "page" : undefined}
+              aria-current={pathname.startsWith(m.match) ? "page" : undefined}
               className={`${NAV_LINK_CLASS} gap-1.5`}
             >
               <m.Icon />
