@@ -46,7 +46,13 @@ export function BlockView({ block, questionNo }: { block: Block | ExplBlock; que
       );
     case "code":
       return (
-        <pre className={styles.code}>
+        /*
+          スマホの幅では、長い行が入りきらず、この枠の中だけ横にスクロールします（question.module.css の .code）。
+          tabIndex={0} ＝ キーボードでもこの枠を選べるようにする指定です。選んでから矢印キーで横にスクロールできます
+          （マウスや指を使わない人が、行の右のほうを読めなくならないように）。
+          role="group" と aria-label は、読み上げソフトに「ここはプログラムのまとまり」と伝えるためのものです。
+        */
+        <pre className={styles.code} tabIndex={0} role="group" aria-label="プログラム">
           <InlineText text={block.text} />
         </pre>
       );
@@ -178,7 +184,8 @@ function boxLineClass(line: string): string | undefined {
  */
 function Table({ head, rows, center = [] }: Pick<TableBlock, "head" | "rows" | "center">) {
   return (
-    <div className={styles.scroll}>
+    // 表が入りきらないときに横にスクロールする枠。キーボードでも選べるようにする（理由は、上の code の説明と同じ）
+    <div className={styles.scroll} tabIndex={0} role="group" aria-label="表">
       <table className={styles.table}>
         <thead>
           <tr>
@@ -210,7 +217,8 @@ function GridChoices({ items, cols }: { items: string[]; cols: number }) {
   const rows: string[][] = [];
   for (let i = 0; i < items.length; i += cols) rows.push(items.slice(i, i + cols));
   return (
-    <div className={styles.scroll}>
+    // 横にスクロールする枠。キーボードでも選べるようにする（理由は、上の code の説明と同じ）
+    <div className={styles.scroll} tabIndex={0} role="group" aria-label="解答群">
       <table className={styles.grid}>
         <tbody>
           {rows.map((row, r) => (

@@ -9,7 +9,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] M0 土台づくり（テスト環境、shared/、既存135問の取り込み、形式チェック）… 2026-11-08
 - [x] M0.5 問題の表示（表示部品、プレビュー画面、日本語のレイアウト）… 2026-11-08
 - [x] M1 CBT 演習（ローカルのデータで学校用アプリの機能を再現）… 2026-11-08
-- [ ] M1.5 SNS で1日1問の自動配信（配信専用の問題、問題ページ、画像、自動投稿）
+- [ ] M1.5 SNS で1日1問の自動配信（配信専用の問題、問題ページ、画像、自動投稿）— X の分のコードは完成。sandbox での投稿の確認が残っている（下の 2026-11-15）
 - [x] M2 バックエンドと認証 … 2026-11-08（新規登録の手動確認と、Amplify Hosting の dev ブランチへの試しのデプロイも済み）
 - [x] M3 3つの出題モード … 2026-11-08
 - [x] M4 課金 … 2026-11-09
@@ -320,3 +320,28 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - X の自動投稿（開発者の依頼。M1.5）：X の API の今の仕様と料金を公式ドキュメントで確認（2026-11-15）。
     従量課金で、投稿は1件 $0.015、**URL を含む投稿は1件 $0.200**、代替テキストは1件 $0.005。画像は `POST /2/media/upload`（5MB まで）。
     API での返信は制限があり、自分の投稿への返信ができるかは公式ページで確かめられなかった。計画を示して、開発者の決定を待っている。
+- 2026-11-15 M1.5 X で1日1問の自動配信（開発者の決定：X だけ。インスタグラムは後回し。答えはアプリの問題ページで見せる）
+  - 作ったもの：
+    - `shared/sns.ts`（配信の予定の形と確認、X の文字数、画像に収まるかの確認、投稿の流れ runDailyPost。単体テスト26本）
+    - 配信専用の問題 `content/sns/body|key/sns-0001.json`（11/15 に開発者が X に出した問題。status は draft）、
+      配信の予定 `content/sns/queue.json`（2026-11-20 に sns-0001、approved: false）、`shared/sns-bodies.ts`・`src/lib/sns-keys.ts`
+    - `npm run content:check` に、配信専用の問題・配信の予定・画像に収まるかの確認を追加。型から `xPublish` を削除
+    - 公開の問題ページ `/q/[questionId]`（採点は Server Action。配信専用の問題だけ）、画像 `/q/[questionId]/x-image`（1200×900）
+    - Lambda `snsDailyPost`（毎日 7:30。`amplify/functions/sns-daily-post/`）、OAuth 1.0a の署名 `amplify/functions/_lib/oauth1.ts`
+      （X の公式ドキュメントの例と同じ署名になることを単体テストで確認）。投稿の記録は、前からあるモデル SnsPostLog を使う
+    - フォント（`scripts/og-font.sh`）に、JIS 第1水準の漢字と、擬似言語の記号を入れた（1つ約1.3MB。問題を足すたびの作り直しは不要）
+    - E2E `tests/e2e/sns-question.spec.ts`（5本）
+  - 確認：lint・型チェック・単体テスト354本・build・content:check、E2E（問題ページ5本・smoke・articles・preview）。
+    問題ページで、スマホ幅のとき、プログラムと表の横スクロールの枠がキーボードで選べないという axe の指摘（serious）が出たので、
+    共通の表示部品 `BlockView` を直した（枠に tabIndex・role・aria-label。解答画面などにも効く）。
+  - 気づいたこと：開発サーバーのキャッシュ（`.next/dev`）が壊れると、どのページも読み込み直しを繰り返して、ボタンが押せなくなる。
+    開発サーバーを止めて `.next/dev` を消す（または退避する）と直る（2026-11-15 に起きた。原因は分かっていない）。
+  - **まだ確かめていないこと**：sandbox へのデプロイと、X への実際の投稿（AWS のログインが切れていたため）。
+    4つの鍵（OAuth 1.0a）で画像のアップロードが通るかは、公式ページで確かめられなかったので、実際に1件試す必要がある。
+  - 次（開発者）：
+    1. `aws sso login --profile kamokub` でログインし直す
+    2. X の4つの鍵を sandbox に登録（`npx ampx sandbox secret set X_API_KEY` など。`docs/sns/account-setup.md`）
+    3. sns-0001 を確認して `reviewed` にする（検証役 → 開発者の目視 → `npm run content:review`）
+    4. **Amplify のコンソールに4つの鍵を登録してから**、dev に push（登録前に push すると、デプロイが失敗する）
+    5. 問題ページが公開されたあと、sandbox で1件、試しに投稿する（本物のアカウントに投稿されるので、開発者の了承を得てから）
+    6. `queue.json` の approved を true にして main へ

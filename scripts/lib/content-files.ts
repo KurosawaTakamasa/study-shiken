@@ -24,6 +24,14 @@ export const BATCHES_DIR = path.join(QUESTIONS_DIR, "batches");
 /** 模擬試験・練習のセット（scripts/build-sets.ts が作る） */
 export const SETS_FILE = path.join(process.cwd(), "content", "sets", "sets.json");
 
+/** SNS の配信専用の問題（M1.5）。問題プールと同じく、本文と正解・解説を別のフォルダに置く */
+export const SNS_DIR = path.join(process.cwd(), "content", "sns");
+export const SNS_BODY_DIR = path.join(SNS_DIR, "body");
+export const SNS_KEY_DIR = path.join(SNS_DIR, "key");
+
+/** SNS の配信の予定（どの日に、どの問題を、どんな本文で投稿するか） */
+export const SNS_QUEUE_FILE = path.join(SNS_DIR, "queue.json");
+
 /**
  * JSON ファイルを読み込んで、中身を返す。
  * 戻り値の型は unknown（何が入っているか分からない）にしている。

@@ -1,0 +1,119 @@
+/*
+  ================================================================
+  公開の問題ページ（/q/[問題ID]）の確認（M1.5）
+  ================================================================
+  X の「今日の1問」の投稿から来た人が、ログインなしで解いて、答えと解説を見られることを確かめます。
+    1. 問題を開き、答えを選んで「解答する」を押すと、正誤と解説が出て、無料の模擬試験へ進める
+    2. 採点する前のページ（HTML）に、正解・解説が入っていない
+    3. 問題プールの問題（alg-0001 など）は、このページでも画像の URL でも見られない
+    4. 「今日の1問」の画像（PNG）が取れる
+
+  ゲストのままで確かめられるので、テスト用の利用者は使いません。
+
+  ■ 公開された画面（E2E_BASE_URL）に当てるとき
+    本番では、開発者が確認した問題（status が reviewed）だけを出します。
+    まだ確認前の問題しかないときは、1・2・4 を飛ばします（手元の開発サーバーでは、確認前の問題も出る）。
+*/
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+import { isPostableStatus } from "../../shared/sns";
+import { SNS_BODIES } from "../../shared/sns-bodies";
+
+// 公開された画面に当てるときは、確認済みの問題だけ。手元では、最初の1問
+const isRemote = Boolean(process.env.E2E_BASE_URL);
+const target = isRemote ? SNS_BODIES.find((b) => isPostableStatus(b.status)) : SNS_BODIES[0];
+
+test.describe("配信専用の問題", () => {
+  test.skip(!target, "公開してよい（reviewed の）配信専用の問題が、まだありません");
+  const id = target?.id ?? "";
+
+  test("答えを選んで解答すると、正誤と解説が出て、無料の模擬試験へ進める", async ({ page }) => {
+    await page.goto(`/q/${id}`);
+    await expect(page.getByRole("heading", { level: 1, name: "今日の1問" })).toBeVisible();
+    await expect(page.getByTestId("sns-question")).toBeVisible();
+
+    // 答えを選ぶまでは「解答する」を押せない
+    const submit = page.getByRole("button", { name: "解答する" });
+    await expect(submit).toBeDisabled();
+    /*
+      「ア」を押して、「解答する」が押せるようになるまで待つ。
+      ページが出た直後は、ボタンがまだ動かないことがある（ハイドレーション＝サーバーが作った HTML に、
+      ブラウザ側で「押したら動く」しくみを結び付ける処理が、終わっていないため）。
+      toPass ＝ 中の確認が通るまで、少し待ってはやり直す Playwright の機能。
+    */
+    await expect(async () => {
+      await page.getByRole("button", { name: "ア", exact: true }).click();
+      await expect(submit).toBeEnabled({ timeout: 1000 });
+    }).toPass();
+    await submit.click();
+
+    // 正誤（「正解です」か「不正解です（正解は …）」）と、解説が出る
+    await expect(page.getByTestId("sns-verdict")).toContainText(/正解です|不正解です/);
+    await expect(page.getByRole("heading", { name: "出題のねらい" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "選択肢ごとの解説" })).toBeVisible();
+
+    await page.getByRole("link", { name: "模擬試験を見る" }).click();
+    await expect(page).toHaveURL("/mock");
+  });
+
+  test("解答の前とあとの画面に、アクセシビリティの重大な問題がなく、スマホ幅で横にはみ出さない", async ({ page }) => {
+    /*
+      axe ＝ 画面を自動で調べて、読み上げソフトで使えない・色の差が足りない、などの問題を見つける道具。
+      重大度が serious・critical のものを 0 件にします（tests/e2e/a11y.spec.ts と同じ基準。
+      あちらはログインが必要なので、ゲストだけで確かめられるこのページは、ここで調べています）。
+    */
+    const seriousIssues = async () => {
+      const results = await new AxeBuilder({ page }).analyze();
+      return results.violations
+        .filter((v) => v.impact === "serious" || v.impact === "critical")
+        .map((v) => `${v.id}（${v.impact}・${v.nodes.length}件）：${v.help}`);
+    };
+    // 横にはみ出した幅（px）。0 なら、横スクロールが出ていない
+    const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto(`/q/${id}`);
+    await expect(page.getByTestId("sns-question")).toBeVisible();
+    expect(await seriousIssues()).toEqual([]);
+    expect(await overflow()).toBe(0);
+
+    const submit = page.getByRole("button", { name: "解答する" });
+    await expect(async () => {
+      await page.getByRole("button", { name: "ア", exact: true }).click();
+      await expect(submit).toBeEnabled({ timeout: 1000 });
+    }).toPass();
+    await submit.click();
+    await expect(page.getByTestId("sns-verdict")).toBeVisible();
+    expect(await seriousIssues()).toEqual([]);
+    expect(await overflow()).toBe(0);
+  });
+
+  test("採点する前の HTML に、正解・解説が入っていない", async ({ request }) => {
+    // request.get ＝ ブラウザで開くのではなく、サーバーが返す HTML の文字そのものを受け取る
+    const html = await (await request.get(`/q/${id}`)).text();
+    expect(html).toContain("今日の1問");
+    expect(html).not.toContain("出題のねらい");
+    expect(html).not.toContain("選択肢ごとの解説");
+    expect(html).not.toContain("choiceNotes");
+  });
+
+  test("「今日の1問」の画像（PNG）が取れる", async ({ request }) => {
+    const response = await request.get(`/q/${id}/x-image`);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("image/png");
+    // 中身が空でないこと（PNG は必ず「\x89PNG」で始まる）
+    expect((await response.body()).subarray(1, 4).toString()).toBe("PNG");
+  });
+});
+
+test("問題プールの問題（alg-0001）は、公開の問題ページでは見られない", async ({ page, request }) => {
+  await page.goto("/q/alg-0001");
+  await expect(page.getByRole("heading", { level: 1, name: "ページが見つかりません" })).toBeVisible();
+  await expect(page.getByTestId("sns-question")).toHaveCount(0);
+
+  // 画像の URL も 404（画像には問題文がそのまま入るので、ここも閉じておく）
+  expect((await request.get("/q/alg-0001/x-image")).status()).toBe(404);
+  // 形は合っているが、ない番号も 404
+  expect((await request.get("/q/sns-9999/x-image")).status()).toBe(404);
+});

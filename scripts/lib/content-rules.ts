@@ -23,7 +23,12 @@
 */
 
 import { countOptions, findAnswerGroups, findNamedBlanks } from "../../shared/question-blocks";
-import { questionBodySchema, questionKeySchema } from "../../shared/types/question-schema";
+import {
+  questionBodySchema,
+  questionKeySchema,
+  snsQuestionBodySchema,
+  snsQuestionKeySchema,
+} from "../../shared/types/question-schema";
 import {
   CATEGORIES,
   CATEGORY_LABELS,
@@ -33,6 +38,9 @@ import {
   type QuestionBody,
   type QuestionKey,
 } from "../../shared/types/question";
+
+/** 確かめる対象：問題プール（content/questions）か、SNS の配信専用の問題（content/sns）か */
+export type PoolKind = "pool" | "sns";
 
 /** 読み込んだファイル1つ分（ファイル名と、まだ確かめていない中身） */
 export type LoadedFile = { name: string; data: unknown };
@@ -49,9 +57,12 @@ export type CheckResult = {
  *
  * @param bodyFiles body/ フォルダのファイル（name は拡張子なしのファイル名）
  * @param keyFiles key/ フォルダのファイル
+ * @param kind "pool"＝問題プール（alg-・sec-）、"sns"＝SNS の配信専用の問題（sns-）。違うのは問題ID の形だけ
  * @returns 見つかったエラー・警告と、正しく読めた本文
  */
-export function checkPool(bodyFiles: LoadedFile[], keyFiles: LoadedFile[]): CheckResult {
+export function checkPool(bodyFiles: LoadedFile[], keyFiles: LoadedFile[], kind: PoolKind = "pool"): CheckResult {
+  const bodySchema = kind === "sns" ? snsQuestionBodySchema : questionBodySchema;
+  const keySchema = kind === "sns" ? snsQuestionKeySchema : questionKeySchema;
   const errors: string[] = [];
   const warnings: string[] = [];
 
@@ -59,7 +70,7 @@ export function checkPool(bodyFiles: LoadedFile[], keyFiles: LoadedFile[]): Chec
   //    （Map ＝「キー → 値」の組を入れておく入れ物。ID から本文・正解解説をすぐ探せる）
   const bodies = new Map<string, QuestionBody>();
   for (const f of bodyFiles) {
-    const r = questionBodySchema.safeParse(f.data);
+    const r = bodySchema.safeParse(f.data);
     if (!r.success) {
       errors.push(`body/${f.name}.json：形式が違います\n${r.error.message}`);
     } else if (r.data.id !== f.name) {
@@ -71,7 +82,7 @@ export function checkPool(bodyFiles: LoadedFile[], keyFiles: LoadedFile[]): Chec
 
   const keys = new Map<string, QuestionKey>();
   for (const f of keyFiles) {
-    const r = questionKeySchema.safeParse(f.data);
+    const r = keySchema.safeParse(f.data);
     if (!r.success) {
       errors.push(`key/${f.name}.json：形式が違います\n${r.error.message}`);
     } else if (r.data.id !== f.name) {
@@ -95,7 +106,7 @@ export function checkPool(bodyFiles: LoadedFile[], keyFiles: LoadedFile[]): Chec
   // 3. 1問ずつの中身のチェック
   for (const [id, body] of bodies) {
     const key = keys.get(id);
-    const r = checkQuestion(body, key);
+    const r = checkQuestion(body, key, kind);
     errors.push(...r.errors.map((m) => `${id}：${m}`));
     warnings.push(...r.warnings.map((m) => `${id}：${m}`));
   }
@@ -108,18 +119,21 @@ export function checkPool(bodyFiles: LoadedFile[], keyFiles: LoadedFile[]): Chec
  *
  * @param body 問題本文（スキーマのチェックを通ったもの）
  * @param key 正解・解説（なければ undefined。そのときは正解に関するチェックをしない）
+ * @param kind "pool"＝問題プール、"sns"＝SNS の配信専用の問題
  * @returns エラーと警告のメッセージ（問題IDは付けない）
  */
 export function checkQuestion(
   body: QuestionBody,
   key: QuestionKey | undefined,
+  kind: PoolKind = "pool",
 ): { errors: string[]; warnings: string[] } {
   const errors: string[] = [];
   const warnings: string[] = [];
 
   // 問題IDの頭（alg / sec）と分野が合っているか
+  // （SNS の配信専用の問題は、分野に関係なく sns- で始まるので、この確認はしない）
   const expectedPrefix = body.category === "algorithm" ? "alg-" : "sec-";
-  if (!body.id.startsWith(expectedPrefix)) {
+  if (kind === "pool" && !body.id.startsWith(expectedPrefix)) {
     errors.push(`分野が ${body.category} なのに、問題IDが ${expectedPrefix} で始まっていません`);
   }
 

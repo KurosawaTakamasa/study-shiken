@@ -253,7 +253,6 @@ export type QuestionBody = {
   blocks: Block[]; //           問題文（部品を上から順に並べたもの）
   optionCount: number; //       選択肢の数（解答ボタンの数）。解答群の部品から決まる
   status: QuestionStatus;
-  xPublish?: boolean; //        X での配信に使ってよいか（要確認事項 Q2 が決まるまで使わない）
 };
 
 /** トレース表：プログラムを1行ずつ動かしたときの、変数の値の移り変わり */

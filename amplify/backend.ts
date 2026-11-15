@@ -37,6 +37,7 @@ import { getSet } from "./functions/get-set/resource";
 import { passExpiryNotice } from "./functions/pass-expiry-notice/resource";
 import { rateQuestion } from "./functions/rate-question/resource";
 import { saveSession } from "./functions/save-session/resource";
+import { snsDailyPost } from "./functions/sns-daily-post/resource";
 import { startSession } from "./functions/start-session/resource";
 import { submitAttempt } from "./functions/submit-attempt/resource";
 import { submitGuestAttempt } from "./functions/submit-guest-attempt/resource";
@@ -65,6 +66,7 @@ const backend = defineBackend({
   deleteAccount,
   createReport,
   rateQuestion,
+  snsDailyPost,
 });
 
 /** データモデルのテーブル（モデルの名前 → テーブル） */
@@ -85,6 +87,7 @@ const TABLE_ENV = {
   TABLE_USER_STATS: "UserStats",
   TABLE_REPORT: "Report",
   TABLE_RATING: "Rating",
+  TABLE_SNS_POST_LOG: "SnsPostLog",
 } as const;
 type TableEnv = keyof typeof TABLE_ENV;
 
@@ -140,6 +143,11 @@ const ACCESS: [typeof backend.getSet, Access][] = [
   */
   [backend.createReport, { read: ["TABLE_QUESTION", "TABLE_ENTITLEMENT"], write: ["TABLE_REPORT", "TABLE_USER_STATS"] }],
   [backend.rateQuestion, { read: ["TABLE_QUESTION", "TABLE_ENTITLEMENT"], write: ["TABLE_RATING"] }],
+  /*
+    X への自動投稿（M1.5）。読み書きするのは、投稿の記録（SnsPostLog）だけ。
+    問題プール・正解・利用者のデータのテーブルは、どれも読めない（配信専用の問題は、プログラムに取り込んである）
+  */
+  [backend.snsDailyPost, { read: [], write: ["TABLE_SNS_POST_LOG"] }],
   /*
     退会（M6）。本人のデータを消すので、利用者のデータのテーブルすべてに読み書き（消す・書き換える）の権限が要る。
     問題・正解・セットのテーブル（Question・QuestionKey・ExamSet）は読めない（退会には不要なため）。
@@ -218,9 +226,25 @@ const appOrigins =
       ? [SITE_ORIGIN, branchOrigin]
       : [branchOrigin];
 // createReport（M10）は、管理者へのメールの中の「管理画面の URL」に、先頭のものを使う
-for (const fn of [backend.createCheckoutSession, backend.createPortalSession, backend.passExpiryNotice, backend.createReport]) {
+// snsDailyPost（M1.5）は、投稿に付けるリンクと、問題の画像を取ってくる URL に、先頭のものを使う
+for (const fn of [
+  backend.createCheckoutSession,
+  backend.createPortalSession,
+  backend.passExpiryNotice,
+  backend.createReport,
+  backend.snsDailyPost,
+]) {
   fn.addEnvironment("APP_ORIGINS", appOrigins.join(","));
 }
+
+/*
+  ■ X に自動で投稿してよい環境（環境変数 SNS_POST_ENABLED。M1.5）
+    snsDailyPost は、どの環境でも毎朝 7:30 に動きます。全部が投稿すると、同じ問題が X に何回も投稿されるので、
+    自動で投稿するのは main（本番）だけにします。sandbox・dev では、手で { "force": true } を渡したときだけ
+    投稿します（amplify/functions/sns-daily-post/handler.ts）。
+*/
+const snsPostEnabled = backendType === "branch" && backendName === "main";
+backend.snsDailyPost.addEnvironment("SNS_POST_ENABLED", String(snsPostEnabled));
 
 /*
   ■ Stripe の本番モードの鍵を使ってよい環境（環境変数 STRIPE_ALLOW_LIVE_KEY）
@@ -265,10 +289,11 @@ backend.auth.resources.cfnResources.cfnUserPool.addPropertyOverride(
 userPool.grant(backend.passExpiryNotice.resources.lambda, "cognito-idp:AdminGetUser");
 backend.passExpiryNotice.addEnvironment("USER_POOL_ID", userPool.userPoolId);
 /*
-  SES でメールを送る権限。パックの期限のお知らせと、誤り報告の管理者への通知（M10）の2つに付ける。
+  SES でメールを送る権限。パックの期限のお知らせ、誤り報告の管理者への通知（M10）、
+  X への自動投稿が失敗したときの開発者への通知（M1.5）の3つに付ける。
   付けるのは、上の説明と同じ「送信の操作だけ」（Cognito の権限は、お知らせのほうだけ）。
 */
-for (const fn of [backend.passExpiryNotice, backend.createReport]) {
+for (const fn of [backend.passExpiryNotice, backend.createReport, backend.snsDailyPost]) {
   fn.resources.lambda.addToRolePolicy(
     new PolicyStatement({
       actions: ["ses:SendEmail"],

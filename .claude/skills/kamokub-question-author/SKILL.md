@@ -17,7 +17,11 @@ description: 科目B演習アプリの問題プールの問題や、SNS 配信�
 ## SNS 配信専用の問題
 
 - 置き場所は `content/sns/body/`・`content/sns/key/`、ID は `sns-0001` から。作り方・検証・バッチの単位は、問題プールと同じ。
-- 問題ページで正解・解説を無料で公開し、SNS で画像にして配信する（docs/spec/05-operations.md 6）。画像1〜2枚に収まる長さ（プログラムは20行程度まで）にする。
+- 問題ページで正解・解説を無料で公開し、SNS で画像にして配信する（docs/spec/05-operations.md 6）。画像は 1200×900 の1枚なので、次の範囲で作る（`npm run content:check` が確かめる。`shared/sns.ts` の `snsImageProblems`）。
+  - 使える部品：文章（lead・p・setsumon・note）、プログラム（code）、解答群は list か grid。表・図・枠・choices は使えない
+  - プログラムは合計14行まで、1行は半角50文字分まで。問題文は合計130文字まで。選択肢は6個まで
+- 問題を足したら、`shared/sns-bodies.ts` と `src/lib/sns-keys.ts` の import と一覧に1行ずつ足す（足し忘れは `npm run test` で分かる）。
+- 作った問題は `http://localhost:3000/q/<問題ID>/x-image` で画像を見て、文字が切れていないことを確かめる。
 - 問題プール（`alg-`・`sec-`）や、ほかの配信専用の問題とテーマを重ねない。
 
 ## 1回の作業の単位

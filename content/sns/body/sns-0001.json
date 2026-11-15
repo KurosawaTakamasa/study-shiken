@@ -1,0 +1,33 @@
+{
+  "id": "sns-0001",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 1,
+  "theme": "偶数は足し，奇数は1引く",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f({3, 8, 5, 6, 1}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の配列: a)\n  整数型: i, s ← 0\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] mod 2 = 0)\n      s ← s + a[i]\n    else\n      s ← s − 1\n    endif\n  endfor\n  return s"
+    },
+    {
+      "t": "list",
+      "items": [
+        "7",
+        "11",
+        "14",
+        "17"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "draft"
+}

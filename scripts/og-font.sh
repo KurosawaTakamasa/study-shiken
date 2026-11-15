@@ -7,13 +7,13 @@
 #
 # ■ なぜサブセットにするのか
 #   元のフォント（NotoSansJP[wght].ttf）は約9MB あり、そのままリポジトリに入れると重いためです。
-#   画像に出る文字は決まっているので、その文字と、ひらがな・カタカナ・英数字・記号だけを残します（1つ約330KB になる）。
+#   ひらがな・カタカナ・英数字・記号と、よく使う漢字（JIS 第1水準）だけを残します。
 #
 # ■ 使い方
 #   1. Noto Sans JP の可変フォント（太さを変えられるフォント）をダウンロードする
 #      https://github.com/google/fonts/raw/main/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf
 #   2. bash scripts/og-font.sh <ダウンロードした .ttf のパス>
-#   src/lib/og-image.tsx や shared/brand.ts の文言に新しい漢字を足したときは、実行し直してください。
+#   JIS 第1水準にない漢字や記号を、画像の文言・配信専用の問題（content/sns/body）で使ったときは、実行し直してください。
 #
 # ■ 使う道具
 #   fonttools（Python のフォントの道具）。uvx で、その場だけ取ってきて動かします（インストールは不要）。
@@ -33,10 +33,25 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
 # 残す文字：画像の文言が書いてあるファイルの文字すべて（コメントの字も入るが、少し増えるだけ）
-cat "$ROOT/src/lib/og-image.tsx" "$ROOT/shared/brand.ts" > "$WORK/text.txt"
+cat "$ROOT/src/lib/og-image.tsx" "$ROOT/src/lib/sns-image.tsx" "$ROOT/shared/brand.ts" > "$WORK/text.txt"
+# SNS の「今日の1問」の画像（src/lib/sns-image.tsx）は、問題文をそのまま画像にするので、どの漢字が出るか決まっていない。
+# 問題を足すたびにフォントを作り直すのは忘れやすい（忘れると、その字だけが「□」のまま投稿されてしまう）ので、
+# よく使う漢字（JIS 第1水準の 2,965 字。常用漢字のほとんどを含む）を、まとめて残す。
+# JIS 第1水準は、EUC-JP という文字コードで「1バイト目が 0xB0〜0xCF」の範囲に並んでいるので、
+# その範囲のバイトを文字に直して一覧を作る（最後の行 0xCF は 0xD3 まで）。
+python3 -c "
+import sys
+chars = ''.join(bytes([r, c]).decode('euc_jp') for r in range(0xB0, 0xD0) for c in range(0xA1, 0xFF) if not (r == 0xCF and c > 0xD3))
+sys.stdout.write(chars)
+" >> "$WORK/text.txt"
+# それでも足りない字（第1水準にない漢字や記号）に備えて、配信専用の問題の本文の文字も入れる
+cat "$ROOT"/content/sns/body/*.json >> "$WORK/text.txt" 2>/dev/null || true
 # それに加えて、英数字・記号（U+0020-007E）、句読点（U+3000-303F）、ひらがな・カタカナ（U+3040-30FF）、
-# 全角の英数字・記号（U+FF00-FFEF）は、文言を少し直しても困らないように、まるごと残す
-UNICODES="U+0020-007E,U+3000-303F,U+3040-30FF,U+FF00-FFEF"
+# 全角の英数字・記号（U+FF00-FFEF）は、文言を少し直しても困らないように、まるごと残す。
+# 擬似言語のプログラムで使う記号（× ÷ ← → ≠ ≦ ≧ − … ○ など）も残す：
+#   U+00A0-00FF（× ÷ など）、U+2010-2027（ダッシュ・…）、U+2190-21FF（矢印）、U+2200-22FF（数学の記号）、
+#   U+25A0-25FF（○ □ などの図形）
+UNICODES="U+0020-007E,U+00A0-00FF,U+2010-2027,U+2190-21FF,U+2200-22FF,U+25A0-25FF,U+3000-303F,U+3040-30FF,U+FF00-FFEF"
 
 mkdir -p "$OUT"
 for pair in "400:Regular" "700:Bold"; do
