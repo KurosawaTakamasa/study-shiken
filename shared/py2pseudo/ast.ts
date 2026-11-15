@@ -1,0 +1,68 @@
+/*
+  ================================================================
+  Python → 擬似言語の翻訳：Python のプログラムの構造（AST）
+  ================================================================
+  AST（抽象構文木）とは、プログラムを「文の中に式があり、式の中にさらに式がある」という木の形で表したものです。
+  構文解析（parser.ts）がこの形を作り、型の推測（infer.ts）と書き出し（emitter.ts）がこの形を読みます。
+
+  ここにあるのは、訳せる範囲の Python（代入・if・while・for・def など）の形だけです。
+  訳せない書き方（class・import など）は、構文解析の段階でエラーにするので、木の形を用意していません。
+  どの形にも line（Python の行番号）を持たせて、エラーや lineMap（行の対応表）に使います。
+*/
+
+/** 二項演算子（値2つから値を作る演算子） */
+export type PyBinOp = "+" | "-" | "*" | "/" | "//" | "%" | "**";
+
+/** 比較の演算子 */
+export type PyCmpOp = "==" | "!=" | "<" | "<=" | ">" | ">=";
+
+/** 式（値を表すもの） */
+export type PyExpr =
+  /** 数。isFloat は 2.5 のように小数点が付いているか */
+  | { kind: "num"; value: number; isFloat: boolean; line: number }
+  | { kind: "str"; value: string; line: number }
+  | { kind: "bool"; value: boolean; line: number }
+  | { kind: "none"; line: number }
+  | { kind: "name"; id: string; line: number }
+  /** リスト [1, 2, 3] */
+  | { kind: "list"; elements: PyExpr[]; line: number }
+  /** 二次元のリスト [[value] * cols for _ in range(rows)]（訳せる内包表記は、この形だけ） */
+  | { kind: "grid"; value: PyExpr; cols: PyExpr; rows: PyExpr; line: number }
+  | { kind: "binop"; op: PyBinOp; left: PyExpr; right: PyExpr; line: number }
+  | { kind: "unary"; op: "-" | "+" | "not"; operand: PyExpr; line: number }
+  | { kind: "boolop"; op: "and" | "or"; left: PyExpr; right: PyExpr; line: number }
+  /** 比較。a < b < c のような続けた比較は、ops と rights に並べる（a < b and b < c と同じ意味） */
+  | { kind: "compare"; left: PyExpr; ops: PyCmpOp[]; rights: PyExpr[]; line: number }
+  /** 関数の呼出し f(x)。keywords は print(x, end="") の end のような「名前=値」の引数 */
+  | { kind: "call"; func: string; args: PyExpr[]; keywords: { name: string; value: PyExpr }[]; line: number }
+  /** メソッドの呼出し a.append(x)、a.pop() */
+  | { kind: "method"; target: PyExpr; name: string; args: PyExpr[]; line: number }
+  /** 添字 a[i]（リストの要素、文字列の文字） */
+  | { kind: "index"; target: PyExpr; index: PyExpr; line: number };
+
+/** if 文の枝1つ（if か elif） */
+export type PyIfBranch = { cond: PyExpr; body: PyStmt[]; line: number };
+
+/** 文 */
+export type PyStmt =
+  /** 代入。a = 1 は targets・values が1つずつ。a, b = b, a は2つずつ */
+  | { kind: "assign"; targets: PyExpr[]; values: PyExpr[]; line: number }
+  /** 複合代入 x += 1 など */
+  | { kind: "augassign"; target: PyExpr; op: PyBinOp; value: PyExpr; line: number }
+  /** 式だけの文（print(x)、f(x)、a.append(x)、関数の説明の文字列） */
+  | { kind: "expr"; expr: PyExpr; line: number }
+  | { kind: "if"; branches: PyIfBranch[]; elseBody: PyStmt[] | null; line: number }
+  | { kind: "while"; cond: PyExpr; body: PyStmt[]; line: number }
+  /** for target in iter: */
+  | { kind: "for"; target: string; iter: PyExpr; body: PyStmt[]; line: number }
+  | { kind: "def"; name: string; params: string[]; body: PyStmt[]; line: number }
+  | { kind: "return"; value: PyExpr | null; line: number }
+  | { kind: "break"; line: number }
+  | { kind: "pass"; line: number }
+  | { kind: "global"; names: string[]; line: number };
+
+/** for 文の形だけを取り出した型（関数の引数の型に使う） */
+export type PyFor = Extract<PyStmt, { kind: "for" }>;
+
+/** def 文の形だけを取り出した型 */
+export type PyDef = Extract<PyStmt, { kind: "def" }>;
