@@ -10,8 +10,9 @@
     3. 3つの出題モード（模擬試験・練習・1問ずつ）と、無料で使える範囲
     4. このサイトの特長
     5. 料金の案内
-    6. 解説記事への案内
-    7. 開発中だけ：問題のプレビュー画面へのリンク
+    6. 擬似言語を動かすページ（/playground）への案内
+    7. 解説記事への案内
+    8. 開発中だけ：問題のプレビュー画面へのリンク
 
   ■ サーバーで作る部分と、ブラウザで動く部分
     このページの文章は、だれが見ても同じなので、サーバーで HTML を作ります（サーバーコンポーネント）。
@@ -268,7 +269,27 @@ export default function Home() {
         </Card>
       </section>
 
-      {/* 6. 解説記事への案内（題名は src/lib/articles.ts から。記事を足すと、ここにも並ぶ） */}
+      {/*
+        6. 擬似言語を動かすページへの案内。
+        フッターのリンクだけでは見つけにくく、検索エンジンにも「大事なページ」と伝わりにくいので、トップページからもリンクする。
+      */}
+      <section aria-labelledby="home-playground" className="mb-10">
+        <h2 id="home-playground" className="mb-3 text-lg font-bold text-navy">
+          擬似言語を動かしてみる
+        </h2>
+        <Card>
+          <p>
+            科目B の擬似言語で書いたプログラムを、ブラウザの中で実行できます。出力と、1行ごとの変数の値（トレース表）が見られるので、
+            問題のプログラムの動きを確かめながら練習できます。Python のプログラムを、擬似言語に変換することもできます。
+          </p>
+          <p className="mt-2 text-sm text-sub">無料で1日5回まで実行できます（Python からの変換は何回でも無料）。</p>
+          <LinkButton href="/playground" variant="secondary" className="mt-4 w-full sm:w-auto">
+            擬似言語を動かす
+          </LinkButton>
+        </Card>
+      </section>
+
+      {/* 7. 解説記事への案内（題名は src/lib/articles.ts から。記事を足すと、ここにも並ぶ） */}
       <section aria-labelledby="home-articles" className="mb-10">
         <h2 id="home-articles" className="mb-3 text-lg font-bold text-navy">
           科目Bの解説記事
@@ -286,7 +307,7 @@ export default function Home() {
         </Card>
       </section>
 
-      {/* 7. 開発中だけ出すリンク */}
+      {/* 8. 開発中だけ出すリンク */}
       {isDev && (
         // Link ＝ Next.js のリンク部品。画面全体を読み込み直さずに移動できる
         <Link href="/preview" className="text-navy underline">

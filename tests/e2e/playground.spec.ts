@@ -426,3 +426,18 @@ test("Python から訳す：アクセシビリティの重大な問題がなく�
   expect(await seriousIssues()).toEqual([]);
   expect(await overflow()).toBe(0);
 });
+
+test("トップページと問題ページから、擬似言語を動かすページへ行ける（SEO：サイトの中のリンク）", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "擬似言語を動かす", exact: true }).first().click();
+  await expect(page).toHaveURL("/playground");
+});
+
+test("擬似言語を動かすページに、構造化データ（WebApplication・無料）が1つ入っている", async ({ page }) => {
+  await page.goto("/playground");
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const apps = blocks.map((t) => JSON.parse(t)).filter((d) => d["@type"] === "WebApplication");
+  expect(apps).toHaveLength(1);
+  expect(apps[0].isAccessibleForFree).toBe(true);
+  expect(apps[0].offers.price).toBe("0");
+});

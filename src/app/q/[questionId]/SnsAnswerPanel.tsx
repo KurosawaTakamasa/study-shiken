@@ -12,6 +12,7 @@
 */
 "use client";
 
+import Link from "next/link";
 import { useState, useTransition } from "react";
 
 import { ExplanationView } from "@/components/question/ExplanationView";
@@ -143,6 +144,14 @@ export function SnsAnswerPanel({ questionId, optionCount }: { questionId: string
                 練習を見る
               </LinkButton>
             </div>
+            {/* 解説のトレース表を自分で確かめたい人のために、擬似言語を動かすページへも案内する */}
+            <p className="mt-4 text-sm">
+              プログラムの動きを自分で確かめたいときは、
+              <Link href="/playground" className="text-navy underline underline-offset-4 hover:no-underline">
+                擬似言語を動かすページ
+              </Link>
+              で実行できます。
+            </p>
           </section>
         </div>
       )}

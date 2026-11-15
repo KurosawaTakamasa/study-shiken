@@ -107,6 +107,14 @@ test.describe("配信専用の問題", () => {
   });
 });
 
+test("sitemap.xml に、配信専用の問題ページが載っていて、問題プールの問題は載っていない（SEO）", async ({ request }) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  // 公開してよい問題があれば、その問題ページの URL が載っている
+  if (target) expect(xml).toContain(`/q/${target.id}</loc>`);
+  expect(xml).not.toContain("/q/alg-");
+  expect(xml).not.toContain("/q/sec-");
+});
+
 test("問題プールの問題（alg-0001）は、公開の問題ページでは見られない", async ({ page, request }) => {
   await page.goto("/q/alg-0001");
   await expect(page.getByRole("heading", { level: 1, name: "ページが見つかりません" })).toBeVisible();

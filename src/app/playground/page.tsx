@@ -26,7 +26,9 @@
 import type { ReactNode } from "react";
 
 import { PlaygroundScreen } from "./PlaygroundScreen";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/ui/Card";
+import { SITE_NAME, SITE_ORIGIN } from "@/lib/brand";
 import { publicPage } from "@/lib/seo";
 import { FREE_RUNS_PER_DAY } from "../../../shared/playground-limit";
 
@@ -77,11 +79,34 @@ function Section({ id, title, children }: { id: string; title: string; children:
   );
 }
 
+/**
+ * 構造化データ（src/components/JsonLd.tsx）。
+ * WebApplication ＝「ブラウザで使うアプリ」であることを、検索エンジンに伝える schema.org の型です。
+ * offers の price: "0" と isAccessibleForFree で、無料で使えることを伝えます
+ * （回数の制限〈1日5回〉はあるが、使うのにお金はかからないため）。
+ * 値は、このファイルに書いた決まった文字だけです（利用者の入力は入れない）。
+ */
+const PLAYGROUND_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "擬似言語を動かす（基本情報技術者試験 科目B）",
+  url: `${SITE_ORIGIN}/playground`,
+  applicationCategory: "EducationalApplication",
+  operatingSystem: "Web",
+  inLanguage: "ja",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
+  description:
+    "基本情報技術者試験 科目Bの擬似言語を、ブラウザの中で実行できるページ。出力とトレース表が見られ、Python のプログラムを擬似言語に変換することもできる。",
+  provider: { "@type": "Organization", name: SITE_NAME, url: `${SITE_ORIGIN}/` },
+};
+
 /** 擬似言語を動かすページ */
 export default function PlaygroundPage() {
   return (
     // 表（トレース表）が横に長くなるので、読むだけのページ（max-w-3xl）より少し広くする
     <main className="mx-auto w-full max-w-4xl px-4 py-8">
+      <JsonLd data={PLAYGROUND_JSON_LD} />
       <PageHeader
         title="擬似言語を動かす"
         description="基本情報技術者試験 科目B の擬似言語で書いたプログラムを、ブラウザの中で実行できます。出力と、1行ごとの変数の値（トレース表）が見られます。Python のプログラムを、擬似言語に変換（翻訳）することもできます。"
