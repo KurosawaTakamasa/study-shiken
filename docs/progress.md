@@ -339,9 +339,16 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - **まだ確かめていないこと**：sandbox へのデプロイと、X への実際の投稿（AWS のログインが切れていたため）。
     4つの鍵（OAuth 1.0a）で画像のアップロードが通るかは、公式ページで確かめられなかったので、実際に1件試す必要がある。
   - 次（開発者）：
-    1. `aws sso login --profile kamokub` でログインし直す
+    1. `aws login` でログインし直す（2026-11-15 済み）
     2. X の4つの鍵を sandbox に登録（`npx ampx sandbox secret set X_API_KEY` など。`docs/sns/account-setup.md`）
     3. sns-0001 を確認して `reviewed` にする（検証役 → 開発者の目視 → `npm run content:review`）
     4. **Amplify のコンソールに4つの鍵を登録してから**、dev に push（登録前に push すると、デプロイが失敗する）
     5. 問題ページが公開されたあと、sandbox で1件、試しに投稿する（本物のアカウントに投稿されるので、開発者の了承を得てから）
     6. `queue.json` の approved を true にして main へ
+  - 2026-11-15 の続き（sandbox）：開発者が `aws login` と、X の4つの鍵の sandbox への登録を完了。sandbox にデプロイ成功（`npx ampx sandbox --once`）。
+    Lambda `snsDailyPost` を手で動かして、投稿しない経路を確認：何も渡さない → `disabled`（本番以外は自動で投稿しない）、
+    `{"force": true, "now": "2026-11-16T00:00:00Z"}` → `no-item`（予定がない日。管理者に通知メール）。
+    **X への実際の投稿はまだ**。画像は公開された URL から取るので、sns-0001 を `reviewed` にして dev か本番に出してからでないと試せない
+    （dev・本番では、確認前の問題のページと画像は出ないため）。
+  - 気づいたこと：sandbox の秘密の値の一覧に、X の4つとは別に、英数字25文字の名前のものが1件ある。
+    鍵の値を、名前のところに入れて登録してしまった可能性がある（開発者に確認を依頼）。
