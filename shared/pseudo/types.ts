@@ -22,11 +22,83 @@
  *   論理型 … boolean（true / false）
  *   配列 … JavaScript の配列。二次元配列は「配列の配列」（例：[[1, 2], [3, 4]]）
  *   未定義 … null（擬似言語の「未定義」＝変数に値が入っていない状態）
+ *   クラスのインスタンス … PseudoInstance（すぐ下の型）
  *
  * 配列の中身は、JavaScript の配列なので内部ではいつも 0 番目から始まります。
  * 擬似言語のプログラムから見た要素番号（1 から、または 0 から）との変換は、実行のとき（interpreter.ts）に行います。
  */
-export type PseudoValue = number | string | boolean | null | PseudoValue[];
+export type PseudoValue = number | string | boolean | null | PseudoValue[] | PseudoInstance;
+
+/**
+ * クラスのインスタンス（クラスをもとに作った「実体」。例：ListElement(5) で作った、リストの要素1つ）。
+ *   kind      … いつも "instance"。ふつうの JavaScript のオブジェクトと見分けるための目印です
+ *   className … クラスの名前（例："ListElement"）
+ *   fields    … メンバ変数の名前 → 値（例：{ val: 5, next: null }）
+ *
+ * ■ インスタンスは「参照」で扱います
+ *   「b ← a」と代入しても複製はされず、a と b は同じインスタンスを指します（b のメンバ変数を書き換えると、
+ *   a から見ても変わります）。問題プールに、この性質を問う問題があります（alg-0044、alg-0139、alg-0145）。
+ *
+ * ■ 画面側での注意
+ *   ・entry の引数や globals に、この形の値を渡せます（例：要素が2つのリスト
+ *     { kind: "instance", className: "ListElement",
+ *       fields: { val: 1, next: { kind: "instance", className: "ListElement", fields: { val: 2, next: null } } } }）。
+ *     書かなかったメンバ変数は「未定義」になります。
+ *   ・戻り値（returnValue）のインスタンスは、自分自身をたどって指していること（循環）があります。
+ *     JSON.stringify に渡すとエラーになるので、画面に出すときは formatPseudoValue()（index.ts）で文字列にしてください。
+ */
+export type PseudoInstance = {
+  kind: "instance";
+  className: string;
+  fields: Record<string, PseudoValue>;
+};
+
+/**
+ * クラスの定義を、プログラムの外から渡すときの形（RunOptions の classes）。JSON でそのまま書けます。
+ *
+ * 問題プールでは、クラスの宣言はプログラムの中に書かれず、問題文の表や文章で説明されます
+ * （例：alg-0023「クラス ListElement のメンバ変数 val・next」「ListElement(x) は，val が x で next が未定義の要素を生成する」）。
+ * その説明を、この形に書き写して渡します。
+ *
+ *   {
+ *     name: "ListElement",
+ *     fields: [
+ *       { name: "val", type: "整数型" },
+ *       { name: "next", type: "ListElement" },
+ *     ],
+ *     constructorParams: [{ name: "x", type: "整数型", field: "val" }],
+ *   }
+ *
+ *   name   … クラスの名前（半角の英字で始まる名前）
+ *   fields … メンバ変数。上から順に、トレース表や出力に並びます
+ *     name … メンバ変数の名前
+ *     type … 型を、擬似言語の宣言と同じ書き方で（"整数型"、"文字列型"、"ListElement"、"Alarmの配列" など）
+ *     init … インスタンスを作ったときの最初の値。省略時は「未定義」（null）。
+ *            数・文字列・true/false・配列を書けます（例：0、"閉"、[]）。インスタンスごとに複製して入れます
+ *   constructorParams … コンストラクタ（インスタンスを作るときに呼ぶ、クラスと同じ名前の手続）の引数。
+ *                       ListElement(5) のように呼ぶと、引数の値を field のメンバ変数に入れます。
+ *                       省略時は、引数なし（Counter() のように呼ぶ）
+ *     name  … 引数の名前（エラーの文に出すだけ）
+ *     type  … 引数の型
+ *     field … その引数の値を入れるメンバ変数の名前
+ *   methods … メソッド（インスタンスに対して呼ぶ手続・関数。s.add(a) の add）を、擬似言語で書いた文字列。省略できます。
+ *             「○add(整数型: n)」のように、ふつうの手続・関数と同じ書き方で、いくつでも並べられます。
+ *             中では、自分のメンバ変数を名前だけで読み書きできます（例：「value ← value + n」）。
+ *             クラスと同じ名前の手続（○Pack(整数型: n)）を書くと、それがコンストラクタになります。
+ *             「引数をメンバ変数に入れるだけ」では足りないときに使います（constructorParams とは同時に書けません）。
+ *             プログラムの中の「クラス:」の宣言（parser.ts の parseClass）の、メソッドの部分と同じ文法です。
+ *
+ * ■ methods の中の行番号について
+ *   methods の文字列は、利用者に見えているプログラムとは別の文章です。そこで、
+ *   ・methods の中の文は、トレースには記録しません（呼び出した行の「実行した直後の値」には反映されます）
+ *   ・methods の中で起きたエラーは、「呼び出した行」のエラーとして返します
+ */
+export type PseudoClassDef = {
+  name: string;
+  fields: { name: string; type: string; init?: PseudoValue }[];
+  constructorParams?: { name: string; type: string; field: string }[];
+  methods?: string;
+};
 
 /** 実行の設定 */
 export type RunOptions = {
@@ -65,6 +137,12 @@ export type RunOptions = {
    * 終わらない再帰（自分自身を呼び続ける）を書いてしまったときに、早めに止めて知らせるためです。
    */
   maxCallDepth?: number;
+  /**
+   * クラスの定義（プログラムの外から渡す分）。省略できます。
+   * 問題文の表や文章で説明されているクラスを、ここで渡します（形は上の PseudoClassDef）。
+   * プログラムの中に「クラス: 名前」と書いて宣言することもできます（同じ名前を両方で定義するとエラー）。
+   */
+  classes?: PseudoClassDef[];
 };
 
 /**
@@ -85,7 +163,12 @@ export type PseudoError = {
 /**
  * トレース表の1行分：その行を実行した直後の、見えている変数の値。
  * vars は「変数名 → 表示用の文字列」（例：{ i: "3", data: "{1, 2, 3}", s: "\"abc\"", p: "未定義" }）。
- * 「見えている変数」とは、いま実行中の手続・関数の中の変数と、大域変数のことです。
+ * 「見えている変数」とは、いま実行中の手続・関数の中の変数と、大域変数のことです
+ * （メソッドの中では、そのインスタンスのメンバ変数も含みます）。
+ *
+ * インスタンスは「クラス名{メンバ変数: 値, …}」の形になります（例："ListElement{val: 5, next: 未定義}"）。
+ * メンバ変数がまたインスタンスを指しているときは、入れ子にして3段目まで書き、それより深いところと、
+ * たどると自分に戻ってくるところ（循環）は "ListElement{…}" と省きます（values.ts の formatValue）。
  */
 export type TraceStep = { line: number; vars: Record<string, string> };
 

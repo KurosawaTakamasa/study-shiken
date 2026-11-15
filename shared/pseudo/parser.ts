@@ -34,9 +34,30 @@
     記述形式には手続の終わりを表す語（endfunction など）がありません。
     そこで、○ の行より右に字下げされた行を「中身」とし、字下げが ○ と同じかそれより左に戻ったら
     「中身の終わり」とします（問題プールのプログラムは、すべてこの形で書かれています）。
+
+  ■ クラスの宣言（このアプリで決めた書き方）
+    IPA の記述形式には、クラスを宣言する書き方の決まりがありません。問題プールでも、クラスはプログラムの
+    中には書かれず、問題文の表で「メンバ変数 val（整数型）」「コンストラクタ ListElement(整数型: v)」
+    「メソッド add(整数型: n)」のように説明されます。そこで、その表をそのまま字下げして並べた形に決めました。
+
+        クラス: Counter
+          整数型: value ← 0            ← メンバ変数（ふつうの変数の宣言と同じ書き方。初期値は省略できる）
+          ○Counter(整数型: v)          ← コンストラクタ（クラスと同じ名前の手続。省略できる）
+            value ← v
+          ○add(整数型: n)              ← メソッド（ふつうの手続・関数と同じ書き方）
+            value ← value + n
+
+    決めた理由：
+      ・「クラス:」は「大域:」と同じ「語 + :」の形にして、すでにある書き方とそろえた
+      ・範囲は、手続・関数の中身と同じく字下げで決める（終わりを表す語を新しく増やさない）
+      ・メンバ変数とメソッドは、すでに知っている「変数の宣言」「○ の手続・関数」と同じ書き方にして、
+        新しく覚えることを「クラス: 名前」の1行だけにした
+      ・コンストラクタは、問題プールの表の書き方（Point(整数型: x0, 整数型: y0)）に合わせて、クラスと同じ名前にした
+    メソッドとコンストラクタの中では、自分のメンバ変数を名前だけ（value）で読み書きできます
+    （問題プールの説明「value に n を加える」と同じ言い方になるように）。
 */
 
-import type { BinaryOp, Expr, IfBranch, Procedure, Program, Stmt, TypeRef } from "./ast";
+import type { BinaryOp, ClassDecl, Expr, IfBranch, Procedure, Program, Stmt, TypeRef } from "./ast";
 import { fail, PseudoFailure } from "./errors";
 import type { Token } from "./lexer";
 
@@ -65,6 +86,17 @@ const RELATIONAL_OPS: Record<string, BinaryOp> = {
  */
 export function parseProgram(tokens: Token[]): Program {
   return new Parser(tokens).parseProgram();
+}
+
+/**
+ * 型だけが書かれた文字列（例：「整数型」「ListElement」「Alarmの配列」）を読む。
+ * 設定で外から渡されたクラスの定義（classes.ts）で、メンバ変数や引数の型を読むのに使います。
+ *
+ * @param tokens 型の文字列を tokenize() した結果
+ * @returns 型。型として読めないとき（型のあとに余分な語があるときを含む）は null
+ */
+export function parseTypeText(tokens: Token[]): TypeRef | null {
+  return new Parser(tokens).parseTypeOnly();
 }
 
 /**
@@ -195,13 +227,21 @@ class Parser {
   // プログラム全体・手続と関数
   // ---------------------------------------------------------------
 
-  /** プログラム全体を読む：○ で始まれば手続・関数、それ以外は手続・関数の外の文 */
+  /** プログラム全体を読む：○ で始まれば手続・関数、「クラス」で始まればクラスの宣言、それ以外は手続・関数の外の文 */
   parseProgram(): Program {
-    const program: Program = { topLevel: [], procedures: [] };
+    const program: Program = { topLevel: [], procedures: [], classes: [] };
     for (;;) {
       this.skipNewlines();
       const token = this.peek();
       if (token.kind === "eof") break;
+      if (this.isJp("クラス")) {
+        const declared = this.parseClass();
+        if (program.classes.some((c) => c.name === declared.name)) {
+          fail("syntax", declared.line, `クラス ${declared.name} が2回宣言されています`);
+        }
+        program.classes.push(declared);
+        continue;
+      }
       if (this.isSym("○")) {
         const procedure = this.parseProcedure();
         if (program.procedures.some((p) => p.name === procedure.name)) {
@@ -214,6 +254,84 @@ class Parser {
       program.topLevel.push(this.parseStatement(false));
     }
     return program;
+  }
+
+  /**
+   * クラスの宣言を読む（書き方と、そう決めた理由は、ファイルの先頭の「クラスの宣言」を参照）。
+   *   クラス: 名前
+   *     型: メンバ変数 [← 初期値]        … 何行でも
+   *     ○名前(型: 引数, …)              … コンストラクタ（クラスと同じ名前。1つまで）
+   *     ○[戻り値の型:] メソッド名(…)     … 何個でも
+   * 「クラス」の行より右に字下げされた行が続く間を、クラスの中身とします（手続・関数の中身と同じ決め方）。
+   */
+  private parseClass(): ClassDecl {
+    const mark = this.next(); // クラス
+    this.expectSym(":", "クラスの宣言は「クラス: ListElement」のように書きます。「クラス」のあとに");
+    const name = this.expectIdent("クラスの名前");
+    this.endOfStatement();
+
+    const declared: ClassDecl = {
+      name: name.text,
+      fields: [],
+      ctor: null,
+      autoCtor: null,
+      methods: [],
+      external: false,
+      line: mark.line,
+    };
+    /** メンバ変数とメソッドで、同じ名前が2回出てきたらエラーにする（p.x がどちらを指すか分からなくなるため） */
+    const rejectDuplicate = (memberName: string, line: number) => {
+      const used = declared.fields.some((f) => f.name === memberName) || declared.methods.some((m) => m.name === memberName);
+      if (used) fail("syntax", line, `クラス ${name.text} の中で、${memberName} という名前が2回使われています`);
+    };
+
+    for (;;) {
+      this.skipNewlines();
+      const token = this.peek();
+      if (token.kind === "eof" || token.column <= mark.column) break;
+
+      if (this.isSym("○")) {
+        const procedure = this.parseProcedure();
+        if (procedure.name === name.text) {
+          // クラスと同じ名前の手続＝コンストラクタ
+          if (declared.ctor) fail("syntax", procedure.line, `クラス ${name.text} のコンストラクタが2回書かれています`);
+          if (procedure.returnType) {
+            fail("syntax", procedure.line, `コンストラクタ（クラスと同じ名前の手続）には、戻り値の型を書きません（「○${name.text}(…)」と書きます）`);
+          }
+          declared.ctor = procedure;
+        } else {
+          rejectDuplicate(procedure.name, procedure.line);
+          declared.methods.push(procedure);
+        }
+        continue;
+      }
+
+      if (this.isTypeStart()) {
+        // メンバ変数：ふつうの変数の宣言と同じ書き方なので、同じ関数で読んで、名前・型・初期値を取り出す
+        const stmt = this.parseDeclaration(false, token);
+        if (stmt.kind !== "decl") continue;
+        for (const item of stmt.items) {
+          rejectDuplicate(item.name, stmt.line);
+          declared.fields.push({ name: item.name, type: stmt.type, init: item.init, line: stmt.line });
+        }
+        continue;
+      }
+
+      this.error(
+        token,
+        "クラスの中には、メンバ変数の宣言（例：「整数型: val」）と、メソッド（○ で始まる手続・関数）だけを書けます",
+      );
+    }
+
+    if (declared.fields.length === 0 && declared.methods.length === 0 && !declared.ctor) {
+      fail(
+        "syntax",
+        mark.line,
+        `クラス ${name.text} の中身がありません。メンバ変数やメソッドは、「クラス:」の行より右に字下げ（行の先頭に空白）して書きます`,
+        mark.column,
+      );
+    }
+    return declared;
   }
 
   /** 対応する if・while・for がないのに endif などが出てきたら、エラーにする */
@@ -288,6 +406,20 @@ class Parser {
   // ---------------------------------------------------------------
   // 型
   // ---------------------------------------------------------------
+
+  /**
+   * 型だけを読む（parseTypeText の本体）。
+   * 型で始まっていない、または型のあとに余分な語があるときは null を返します。
+   */
+  parseTypeOnly(): TypeRef | null {
+    this.skipNewlines();
+    const first = this.peek();
+    const startsWithType = (first.kind === "jp" && BASE_TYPES.includes(first.text)) || first.kind === "ident";
+    if (!startsWithType) return null;
+    const type = this.parseType();
+    this.skipNewlines();
+    return this.peek().kind === "eof" ? type : null;
+  }
 
   /**
    * いまの位置から型が始まるか（＝宣言の始まりか）を、進まずに確かめる。
@@ -395,6 +527,11 @@ class Parser {
     }
 
     if (this.isTypeStart()) return this.parseDeclaration(false, token);
+
+    // クラスの宣言は、プログラムのいちばん外側にだけ書ける（外側の「クラス」は parseProgram が先に読むので、ここに来るのは中に書いたとき）
+    if (this.isJp("クラス")) {
+      this.error(token, "「クラス:」の宣言は、手続・関数や if・繰返しの外（字下げなし）に書きます");
+    }
 
     return this.parseSimpleStatement();
   }
@@ -875,7 +1012,7 @@ class Parser {
   /**
    * 後ろに付くもの（後置）を読む：配列の要素 [ ]、メンバ「.」、「の要素数」など。
    *   data[i]、m[i, j]、graph[v][k]        配列の要素（二次元は「行, 列」。IPA の記述形式）
-   *   p.next、s.add(a)                     メンバ変数・メソッド（文法としてだけ読む）
+   *   p.next、s.add(a)                     メンバ変数・メソッド（alg-0023、alg-0044 など）
    *   dataの要素数、mの行数、mの列数、sの文字数   長さ（問題プールの実例）
    *   s の i 文字目の文字                   文字列の i 番目の文字（alg-0042 など）
    *

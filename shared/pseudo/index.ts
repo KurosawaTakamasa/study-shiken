@@ -2,11 +2,12 @@
   ================================================================
   擬似言語の実行エンジン：入口
   ================================================================
-  画面側が使うのは、このファイルの2つの関数だけです。
+  画面側が使うのは、このファイルの関数だけです。
     runPseudo(source, options)  … プログラムを実行して、出力・トレース・エラーを返す
     parsePseudo(source)         … 実行はせず、文法だけを確かめて、手続・関数の一覧を返す
+    formatPseudoValue(value)    … 値（戻り値など）を、トレース表と同じ形の文字列にする
 
-  どちらも「例外を外に投げない」ことを約束しています。
+  runPseudo と parsePseudo は「例外を外に投げない」ことを約束しています。
   例外（エラーの throw）とは、処理を中断して呼び出し元に知らせるしくみです。
   画面側で受け止め忘れると画面全体が止まってしまうので、ここで必ず受け止めて、
   ふつうの戻り値（ok: false と error）に直して返します。
@@ -20,12 +21,15 @@ import { PseudoFailure } from "./errors";
 import { Interpreter } from "./interpreter";
 import { tokenize } from "./lexer";
 import { parseProgram } from "./parser";
-import type { ParseResult, PseudoError, RunOptions, RunResult } from "./types";
+import type { ParseResult, PseudoError, PseudoValue, RunOptions, RunResult } from "./types";
+import { formatValue } from "./values";
 
 export type {
   ParseResult,
   ProcedureInfo,
+  PseudoClassDef,
   PseudoError,
+  PseudoInstance,
   PseudoValue,
   RunOptions,
   RunResult,
@@ -62,7 +66,7 @@ function toPseudoError(e: unknown, line: number): PseudoError {
  * 擬似言語のプログラムを実行する。
  *
  * @param source 擬似言語のプログラム（利用者が書いた文字列）
- * @param options 実行の設定（配列の要素番号の始まり、文の数の上限、最初に呼ぶ手続・関数など）
+ * @param options 実行の設定（配列の要素番号の始まり、文の数の上限、最初に呼ぶ手続・関数、クラスの定義など）
  * @returns 実行の結果。成功なら ok: true、失敗なら ok: false と error。例外は投げません
  *
  * 使い方の例：
@@ -71,7 +75,7 @@ function toPseudoError(e: unknown, line: number): PseudoError {
  *   else console.log(result.error.message);          // 「2行目：…」
  */
 export function runPseudo(source: string, options: RunOptions = {}): RunResult {
-  // 1. 字句解析と構文解析（ここでの失敗は、文法の誤り。まだ何も実行していない）
+  // 1. 字句解析と構文解析（ここでの失敗は、文法の誤りか、設定で渡したクラスの定義の誤り。まだ何も実行していない）
   let interpreter: Interpreter;
   try {
     interpreter = new Interpreter(parseProgram(tokenize(source)), options);
@@ -127,4 +131,16 @@ export function parsePseudo(source: string): ParseResult {
   } catch (e) {
     return { ok: false, error: toPseudoError(e, 1) };
   }
+}
+
+/**
+ * 値を、トレース表（TraceStep の vars）と同じ形の文字列にする。
+ * 画面で戻り値（returnValue）を見せるときに使えます。
+ * インスタンスは循環していることがあり、JSON.stringify ではエラーになるので、この関数を使ってください。
+ *
+ * @param value 値（例：3、"abc"、[1, 2]、インスタンス）
+ * @returns 表示用の文字列（例："3"、"\"abc\""、"{1, 2}"、"ListElement{val: 5, next: 未定義}"）
+ */
+export function formatPseudoValue(value: PseudoValue): string {
+  return formatValue(value);
 }

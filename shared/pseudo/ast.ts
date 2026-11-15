@@ -71,11 +71,11 @@ export type Expr =
   | { kind: "var"; name: string; line: number }
   /** 配列の要素（例：data[i]、m[i, j]）。indices は要素番号の式（二次元なら2つ） */
   | { kind: "index"; target: Expr; indices: Expr[]; line: number }
-  /** メンバ変数（例：p.next）。クラスは第1段階では実行できないが、文法としては読める */
+  /** メンバ変数（例：p.next、p.next.val）。target はインスタンスを表す式、name はメンバ変数の名前 */
   | { kind: "member"; target: Expr; name: string; line: number }
   /** 手続・関数の呼出し（例：gcd(a, b)） */
   | { kind: "call"; name: string; args: Expr[]; line: number }
-  /** メソッドの呼出し（例：s.add(a)）。member と同じく、文法としてだけ読める */
+  /** メソッドの呼出し（例：s.add(a)）。target はインスタンスを表す式、name はメソッドの名前 */
   | { kind: "methodCall"; target: Expr; name: string; args: Expr[]; line: number }
   /** 単項演算（値1つに付ける演算）：not、＋、－ */
   | { kind: "unary"; op: "not" | "+" | "-"; operand: Expr; line: number }
@@ -157,10 +157,44 @@ export type Procedure = {
   line: number;
 };
 
+/**
+ * クラスの宣言。
+ * プログラムの中の「クラス: 名前」（parser.ts の parseClass）からも、設定で外から渡された定義
+ * （classes.ts）からも、この同じ形を作ります。実行する側（interpreter.ts）が、出どころを気にせずに済むようにするためです。
+ */
+export type ClassDecl = {
+  /** クラスの名前（例："ListElement"） */
+  name: string;
+  /** メンバ変数。書かれた順。init は最初の値の式（なければ null＝未定義）。インスタンスを作るたびに計算する */
+  fields: { name: string; type: TypeRef; init: Expr | null; line: number }[];
+  /**
+   * コンストラクタ（インスタンスを作るときに呼ぶ手続）を、擬似言語で書いたもの。
+   * クラスと同じ名前の ○ の手続（例：○ListElement(整数型: v)）。書かれていなければ null
+   */
+  ctor: Procedure | null;
+  /**
+   * 「引数の値を、決まったメンバ変数に入れるだけ」のコンストラクタ（設定で外から渡すときの constructorParams）。
+   * field は、その引数を入れるメンバ変数の名前。使わないときは null
+   */
+  autoCtor: { name: string; type: TypeRef; field: string }[] | null;
+  /** メソッド（コンストラクタ以外の手続・関数）。書かれた順 */
+  methods: Procedure[];
+  /**
+   * 設定で外から渡された定義なら true。
+   * このとき、メソッドの中の行番号は「利用者に見えているプログラム」の行ではないので、
+   * トレースに記録せず、エラーは呼び出した行に付け替えます（interpreter.ts の invoke）
+   */
+  external: boolean;
+  /** 宣言の行（「クラス:」の行。外から渡された定義では 1） */
+  line: number;
+};
+
 /** プログラム全体 */
 export type Program = {
   /** 手続・関数の外に書かれた文（「大域:」の宣言を含む）。書かれた順 */
   topLevel: Stmt[];
   /** 手続・関数の一覧。書かれた順 */
   procedures: Procedure[];
+  /** プログラムの中で宣言されたクラスの一覧。書かれた順 */
+  classes: ClassDecl[];
 };

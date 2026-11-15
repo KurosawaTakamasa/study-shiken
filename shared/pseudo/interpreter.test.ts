@@ -8,14 +8,18 @@
     2. 問題プールの決まりに合うこと（配列は1から、「の商」は切り捨て、配列は参照で渡す、短絡評価）
     3. 誤ったプログラムでも例外を外に投げず、行番号つきのエラーを返すこと
        （無限ループ・終わらない再帰でブラウザが固まらないことを含む）
+    4. クラス（インスタンス・メンバ変数・メソッド）が動くこと。問題プールの、クラスを使う問題の例も実際に動かす
 
   期待する値は、プログラムを紙の上で1行ずつ追って（トレースして）求めたものです。
 */
 
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { describe, expect, it } from "vitest";
 
-import { runPseudo } from "./index";
-import type { PseudoValue, RunOptions } from "./types";
+import { formatPseudoValue, runPseudo } from "./index";
+import type { PseudoClassDef, PseudoValue, RunOptions } from "./types";
 
 /**
  * プログラムを実行して、成功したときの結果を返す（失敗したら、エラーの文を出してテストを失敗させる）。
@@ -436,5 +440,598 @@ describe("止まらないプログラムと、文法の誤り", () => {
   it("存在しない手続・関数を entry に指定するとエラー（例外は外に出ない）", () => {
     const result = runPseudo("整数型: x ← 1", { entry: { name: "nothing", args: [] } });
     expect(result.ok).toBe(false);
+  });
+});
+
+/*
+  ここから下は、クラス（オブジェクト指向）のテストです。
+
+  問題プールでは、クラスの宣言はプログラムの中に書かれず、問題文の表や文章で説明されます。
+  そこで、その説明を「設定の classes」（types.ts の PseudoClassDef）に書き写して渡します。
+  下の LIST_ELEMENT は、alg-0023 などの表「クラス ListElement のメンバ変数」と、
+  文「ListElement(x) は，val が x で next が未定義の要素を生成する」を書き写したものです。
+*/
+const LIST_ELEMENT: PseudoClassDef = {
+  name: "ListElement",
+  fields: [
+    { name: "val", type: "整数型" },
+    { name: "next", type: "ListElement" },
+  ],
+  constructorParams: [{ name: "x", type: "整数型", field: "val" }],
+};
+
+/**
+ * 整数の並びから、画面側が渡す形（JSON で書ける形）の単方向リストを作る。
+ * 例：[1, 2] → 「val が 1 の要素」の next が「val が 2 の要素」。空の並びなら null（未定義）
+ */
+function listOf(values: number[]): PseudoValue {
+  let head: PseudoValue = null;
+  // 後ろの要素から順に作って、前につないでいく
+  for (let i = values.length - 1; i >= 0; i -= 1) {
+    head = { kind: "instance", className: "ListElement", fields: { val: values[i], next: head } };
+  }
+  return head;
+}
+
+/** リストを先頭からたどって、値を配列にして返す関数（擬似言語）。リストの中身を確かめるために、テストのプログラムの後ろに足す */
+const TO_ARRAY = [
+  "○整数型の配列: toArray(ListElement: head)",
+  "  整数型の配列: out ← {}",
+  "  ListElement: p ← head",
+  "  while (p が 未定義でない)",
+  "    outの末尾 に p.val を追加する",
+  "    p ← p.next",
+  "  endwhile",
+  "  return out",
+].join("\n");
+
+describe("クラス（インスタンス・メンバ変数・メソッド）", () => {
+  it("リストの末尾に要素を追加して、先頭から順にたどれる", () => {
+    const source = [
+      "大域: ListElement: listHead",
+      "",
+      "○append(整数型: x)",
+      "  ListElement: e ← ListElement(x)",
+      "  ListElement: p",
+      "  if (listHead が 未定義)",
+      "    listHead ← e",
+      "  else",
+      "    p ← listHead",
+      "    while (p.next が 未定義でない)",
+      "      p ← p.next",
+      "    endwhile",
+      "    p.next ← e",
+      "  endif",
+      "",
+      "○main()",
+      "  ListElement: p",
+      "  append(3)",
+      "  append(8)",
+      "  append(5)",
+      "  p ← listHead",
+      "  while (p が 未定義でない)",
+      "    p.val を出力する",
+      "    p ← p.next",
+      "  endwhile",
+      "  listHead.next.next.val を出力する",
+    ].join("\n");
+    const result = runOk(source, { classes: [LIST_ELEMENT], entry: { name: "main", args: [] } });
+    expect(result.output).toEqual(["3", "8", "5", "5"]);
+  });
+
+  it("インスタンスは参照：代入しても複製されず、同じインスタンスを指す", () => {
+    const source = [
+      "ListElement: a ← ListElement(1)",
+      "ListElement: b ← a",
+      "ListElement: c ← ListElement(1)",
+      "b.val ← 9",
+      "a.val を出力する", // b を通して書き換えたので、a から見ても 9
+      "c.val を出力する", // c は別のインスタンスなので、1 のまま
+      "(a = b) を出力する", // 同じインスタンスを指している
+      "(a = c) を出力する", // 中身が同じでも、別のインスタンスなら等しくない
+      "(a と b が同じ要素を参照している) を出力する",
+    ].join("\n");
+    expect(runOk(source, { classes: [LIST_ELEMENT] }).output).toEqual(["9", "1", "true", "false", "true"]);
+  });
+
+  it("手続にインスタンスを渡して中で書き換えると、呼び出した側からも変わって見える", () => {
+    const source = [
+      "○setVal(ListElement: e, 整数型: v)",
+      "  e.val ← v",
+      "",
+      "ListElement: a ← ListElement(1)",
+      "setVal(a, 7)",
+      "a.val を出力する",
+    ].join("\n");
+    expect(runOk(source, { classes: [LIST_ELEMENT] }).output).toEqual(["7"]);
+  });
+
+  it("「が 未定義」「が 未定義でない」「= 未定義」で、参照があるかを確かめられる", () => {
+    const source = [
+      "ListElement: p ← ListElement(1)",
+      "(p.next が 未定義) を出力する",
+      "(p が 未定義でない) を出力する",
+      "(p.next = 未定義) を出力する",
+      "p ← 未定義",
+      "(p が 未定義) を出力する",
+    ].join("\n");
+    expect(runOk(source, { classes: [LIST_ELEMENT] }).output).toEqual(["true", "true", "true", "true"]);
+  });
+
+  it("未定義の参照のメンバ変数を読むと、行番号つきのエラーになる", () => {
+    const source = ["ListElement: p ← ListElement(1)", "p ← p.next", "p.val を出力する"].join("\n");
+    const error = runError(source, { classes: [LIST_ELEMENT] });
+    expect(error.kind).toBe("runtime");
+    expect(error.line).toBe(3);
+    expect(error.message).toMatch(/^3行目：p は未定義/);
+  });
+
+  it("未定義の参照のメンバ変数に代入しても、メソッドを呼んでも、エラーになる", () => {
+    const assignError = runError("ListElement: p\np.val ← 1", { classes: [LIST_ELEMENT] });
+    expect(assignError.line).toBe(2);
+    expect(assignError.message).toContain("未定義");
+    const chainError = runError("ListElement: p ← ListElement(1)\np.next.val ← 1", { classes: [LIST_ELEMENT] });
+    expect(chainError.message).toContain("p.next は未定義");
+    const callError = runError("ListElement: p\np.show()", { classes: [LIST_ELEMENT] });
+    expect(callError.line).toBe(2);
+  });
+
+  it("クラスにないメンバ変数・型の合わない値・定義のないクラスは、エラーになる", () => {
+    const options = { classes: [LIST_ELEMENT] };
+    expect(runError("ListElement: p ← ListElement(1)\np.value を出力する", options).message).toContain("メンバ変数 value はありません");
+    expect(runError('ListElement: p ← ListElement(1)\np.val ← "a"', options).line).toBe(2);
+    expect(runError("ListElement: p ← 3", options).kind).toBe("runtime");
+    expect(runError("ListElement: p ← ListElement(1, 2)", options).message).toContain("引数");
+    // クラスの定義を渡していないとき
+    expect(runError("ListElement: p ← ListElement(1)").message).toContain("クラス");
+  });
+
+  it("トレースと出力では、インスタンスを「クラス名{メンバ変数: 値}」の形で表す", () => {
+    const source = ["ListElement: p ← ListElement(5)", "p を出力する", "p.next ← ListElement(6)"].join("\n");
+    const result = runOk(source, { classes: [LIST_ELEMENT] });
+    expect(result.output).toEqual(["ListElement{val: 5, next: 未定義}"]);
+    expect(result.trace[0]).toEqual({ line: 1, vars: { p: "ListElement{val: 5, next: 未定義}" } });
+    expect(result.trace[2].vars.p).toBe("ListElement{val: 5, next: ListElement{val: 6, next: 未定義}}");
+  });
+
+  it("循環するリストでも、トレースと出力が止まる（たどって自分に戻るところは「…」と省く）", () => {
+    const source = [
+      "ListElement: a ← ListElement(1)",
+      "ListElement: b ← ListElement(2)",
+      "a.next ← b",
+      "b.next ← a", // a → b → a → … と、限りなく続く
+      "a を出力する",
+    ].join("\n");
+    const result = runOk(source, { classes: [LIST_ELEMENT] });
+    const shown = "ListElement{val: 1, next: ListElement{val: 2, next: ListElement{…}}}";
+    expect(result.output).toEqual([shown]);
+    expect(result.trace[3].vars.a).toBe(shown);
+    // 自分自身を指すインスタンス
+    const self = runOk("ListElement: a ← ListElement(1)\na.next ← a\na を出力する", { classes: [LIST_ELEMENT] });
+    expect(self.output).toEqual(["ListElement{val: 1, next: ListElement{…}}"]);
+  });
+
+  it("長いリストは、3段目まで書いて、その先を「…」と省く", () => {
+    const source = "大域: ListElement: listHead\n\n○ListElement: get()\n  return listHead";
+    const result = runOk(source, {
+      classes: [LIST_ELEMENT],
+      globals: { listHead: listOf([1, 2, 3, 4, 5]) },
+      entry: { name: "get", args: [] },
+    });
+    const shown =
+      "ListElement{val: 1, next: ListElement{val: 2, next: ListElement{val: 3, next: ListElement{…}}}}";
+    expect(result.trace[result.trace.length - 1].vars.listHead).toBe(shown);
+    // 戻り値のインスタンスは、formatPseudoValue で同じ形の文字列にできる
+    expect(formatPseudoValue(result.returnValue ?? null)).toBe(shown);
+  });
+
+  it("配列の要素にインスタンスを入れられる（要素は参照なので、変数から書き換えると配列からも変わって見える）", () => {
+    const source = [
+      "ListElement: a ← ListElement(1)",
+      "ListElementの配列: list ← {a, ListElement(2)}",
+      "listの末尾 に a を追加する",
+      "a.val ← 10",
+      "list[1].val を出力する",
+      "list[2].val を出力する",
+      "list[3].val を出力する",
+      "list[2].val ← list[2].val + 5",
+      "list[2].val を出力する",
+    ].join("\n");
+    expect(runOk(source, { classes: [LIST_ELEMENT] }).output).toEqual(["10", "2", "10", "7"]);
+    // クラスの配列に、数は入れられない
+    expect(runError("ListElementの配列: list ← {}\nlistの末尾 に 3 を追加する", { classes: [LIST_ELEMENT] }).line).toBe(2);
+  });
+
+  it("画面側から、引数にインスタンスを渡せる（渡した元の値は、実行中の書き換えで変わらない）", () => {
+    const source = ["○整数型: sum(ListElement: head)", "  整数型: s ← 0", "  ListElement: p ← head", "  while (p が 未定義でない)", "    s ← s + p.val", "    p.val ← 0", "    p ← p.next", "  endwhile", "  return s"].join("\n");
+    const list = listOf([1, 2, 3]);
+    expect(callOf(source, "sum", [list], { classes: [LIST_ELEMENT] })).toBe(6);
+    expect(list).toEqual(listOf([1, 2, 3]));
+    // クラスにないメンバ変数を書いた値は、エラーになる
+    const bad: PseudoValue = { kind: "instance", className: "ListElement", fields: { value: 1 } };
+    expect(runError(source, { classes: [LIST_ELEMENT], entry: { name: "sum", args: [bad] } }).message).toContain("value");
+  });
+});
+
+describe("クラスの定義を、設定（classes）で外から渡す", () => {
+  /** alg-0044 の説明を書き写したもの：value が 0 のインスタンスを作る。add(n) は value に n を加える */
+  const COUNTER: PseudoClassDef = {
+    name: "Counter",
+    fields: [{ name: "value", type: "整数型", init: 0 }],
+    methods: ["○add(整数型: n)", "  value ← value + n", "", "○整数型: doubled()", "  return value × 2"].join("\n"),
+  };
+
+  it("メンバ変数の最初の値（init）と、メソッド（methods）を渡せる", () => {
+    const source = ["Counter: c ← Counter()", "c.add(3)", "c.add(4)", "c.value を出力する", "c.doubled() + 1 を出力する"].join("\n");
+    expect(runOk(source, { classes: [COUNTER] }).output).toEqual(["7", "15"]);
+  });
+
+  it("外から渡したメソッドの中の文は、トレースに記録しない（呼び出した行の結果には反映される）", () => {
+    const result = runOk("Counter: c ← Counter()\nc.add(3)", { classes: [COUNTER] });
+    expect(result.trace).toEqual([
+      { line: 1, vars: { c: "Counter{value: 0}" } },
+      { line: 2, vars: { c: "Counter{value: 3}" } },
+    ]);
+  });
+
+  it("外から渡したメソッドの中で起きたエラーは、呼び出した行のエラーとして返す", () => {
+    const divider: PseudoClassDef = {
+      name: "Divider",
+      fields: [{ name: "base", type: "整数型", init: 10 }],
+      methods: "○整数型: over(整数型: n)\n  return base ÷ n の商",
+    };
+    const error = runError("Divider: d ← Divider()\n\nd.over(0) を出力する", { classes: [divider] });
+    expect(error.line).toBe(3);
+    expect(error.message).toMatch(/^3行目：Divider\.over の中で/);
+    expect(error.message).toContain("0 で割る");
+  });
+
+  it("配列の初期値は、インスタンスごとに別の配列になる", () => {
+    const bag: PseudoClassDef = {
+      name: "Bag",
+      fields: [{ name: "items", type: "整数型の配列", init: [] }],
+      methods: "○put(整数型: x)\n  itemsの末尾 に x を追加する",
+    };
+    const source = ["Bag: a ← Bag()", "Bag: b ← Bag()", "a.put(1)", "a.put(2)", "b.put(9)", "a.items を出力する", "b.itemsの要素数 を出力する", "a.items[2] を出力する"].join("\n");
+    expect(runOk(source, { classes: [bag] }).output).toEqual(["{1, 2}", "1", "2"]);
+  });
+
+  it("定義の誤り（型が読めない、入れる先のメンバ変数がない、メソッドの文法の誤り）は、実行する前に知らせる", () => {
+    const run = (def: PseudoClassDef) => runError("整数型: x ← 1", { classes: [def] });
+    expect(run({ name: "A", fields: [{ name: "v", type: "せいすう" }] }).message).toContain("クラス A のメンバ変数 v");
+    expect(
+      run({ name: "A", fields: [{ name: "v", type: "整数型" }], constructorParams: [{ name: "x", type: "整数型", field: "w" }] }).message,
+    ).toContain("メンバ変数にありません");
+    expect(run({ name: "A", fields: [], methods: "○f()\n  if (1 = 1)\n    return" }).message).toContain("クラス A のメソッド");
+    // 同じクラスを、プログラムと設定の両方で定義した
+    expect(runError("クラス: Counter\n  整数型: value", { classes: [COUNTER] }).message).toContain("2回定義");
+  });
+});
+
+describe("クラスを、プログラムの中で宣言する（クラス: 名前）", () => {
+  const ACCOUNT = [
+    "クラス: Account",
+    "  文字列型: owner",
+    "  整数型: balance ← 0",
+    "  整数型の配列: history ← {}",
+    "",
+    "  ○Account(文字列型: name)",
+    "    owner ← name",
+    "",
+    "  ○deposit(整数型: amount)",
+    "    balance ← balance + amount",
+    "    historyの末尾 に amount を追加する",
+    "",
+    "  ○論理型: withdraw(整数型: amount)",
+    "    if (amount > balance)",
+    "      return false",
+    "    endif",
+    "    deposit(−amount)", // 同じクラスのメソッドは、名前だけで呼べる
+    "    return true",
+    "",
+  ].join("\n");
+
+  it("メンバ変数・コンストラクタ・メソッドを宣言して、メソッドで状態を変えられる", () => {
+    const source = [
+      ACCOUNT,
+      'Account: a ← Account("黒澤")',
+      "a.deposit(100)",
+      "a.withdraw(30) を出力する",
+      "a.withdraw(500) を出力する", // 残高より多いので、引き出せない（状態は変わらない）
+      "a.owner と a.balance をこの順に出力する",
+      "a.history を出力する",
+      "a.historyの要素数 を出力する",
+    ].join("\n");
+    expect(runOk(source).output).toEqual(["true", "false", "黒澤", "70", "{100, -30}", "2"]);
+  });
+
+  it("インスタンスごとに、別々のメンバ変数をもつ", () => {
+    const source = [ACCOUNT, 'Account: a ← Account("A")', 'Account: b ← Account("B")', "a.deposit(5)", "b.deposit(8)", "b.deposit(1)", "a.balance と b.balance をこの順に出力する"].join("\n");
+    expect(runOk(source).output).toEqual(["5", "9"]);
+  });
+
+  it("メソッドの中のトレースには、引数と、自分のメンバ変数が並ぶ", () => {
+    const source = ["クラス: Counter", "  整数型: value ← 0", "  ○add(整数型: n)", "    value ← value + n", "", "Counter: c ← Counter()", "c.add(3)"].join("\n");
+    const result = runOk(source);
+    expect(result.trace).toEqual([
+      { line: 6, vars: { c: "Counter{value: 0}" } },
+      { line: 4, vars: { n: "3", value: "3" } }, // メソッドの中：引数 n と、メンバ変数 value
+      { line: 7, vars: { c: "Counter{value: 3}" } },
+    ]);
+  });
+
+  it("メンバ変数の型に合わない値は入れられない。値を返さないメソッドは式の中で使えない", () => {
+    const base = ["クラス: Counter", "  整数型: value ← 0", "  ○add(整数型: n)", "    value ← value + n", "", "Counter: c ← Counter()"].join("\n");
+    const typeError = runError(`${base}\nc.value ← 2.5`);
+    expect(typeError.line).toBe(7);
+    expect(runError(`${base}\n整数型: x ← c.add(1)`).message).toContain("値を返さない");
+    expect(runError(`${base}\nc.reset()`).message).toContain("メソッド reset はありません");
+  });
+
+  it("文法の誤り：中身のないクラス、手続の中に書いたクラス、同じ名前のメンバ", () => {
+    const syntaxKind = (source: string) => runError(source).kind;
+    expect(syntaxKind("クラス: Empty\n整数型: x ← 1")).toBe("syntax");
+    expect(syntaxKind("○main()\n  クラス: Inner\n    整数型: x")).toBe("syntax");
+    expect(syntaxKind("クラス: A\n  整数型: x\n  整数型: x")).toBe("syntax");
+    expect(syntaxKind("クラス: A\n  整数型: x\n  x ← 1")).toBe("syntax");
+  });
+});
+
+describe("問題プールの、クラスを使う問題を動かす", () => {
+  /*
+    問題の本文（content/questions/body）からプログラムを読み込み、問題文の説明どおりのクラスの定義を渡して、
+    問題文の例を実際に動かします。期待する値は、プログラムを1行ずつ追って求めたものです
+    （正解のファイル content/questions/key は読んでいません）。
+  */
+
+  /** 問題の本文から、プログラム（最初の t: "code" のブロック）を取り出す */
+  function programOf(id: string): string {
+    // __dirname はこのファイルがあるフォルダー（shared/pseudo）。2つ上がリポジトリの一番上
+    const path = join(__dirname, "..", "..", "content", "questions", "body", `${id}.json`);
+    const question = JSON.parse(readFileSync(path, "utf8")) as { blocks: { t: string; text?: string }[] };
+    const code = question.blocks.find((block) => block.t === "code");
+    if (!code || code.text === undefined) throw new Error(`${id} にプログラムがありません`);
+    return code.text;
+  }
+
+  it("alg-0044（インスタンスの参照）：a と b は同じ Counter を指す", () => {
+    // 説明：「Counter() は value が 0 のインスタンスを生成する。メソッド add(n) は value に n を加える」
+    const counter: PseudoClassDef = {
+      name: "Counter",
+      fields: [{ name: "value", type: "整数型", init: 0 }],
+      methods: "○add(整数型: n)\n  value ← value + n",
+    };
+    const result = runOk(programOf("alg-0044"), { classes: [counter], entry: { name: "main", args: [] } });
+    // a・b が指す Counter：3 → 8。c の Counter：8（a.value を加える）→ b ← c のあと b.add(1) で 9
+    expect(result.output).toEqual(["8", "9"]);
+  });
+
+  it("alg-0139（新しいインスタンスを返すメソッドと、自分を書き換えるメソッド）", () => {
+    const point: PseudoClassDef = {
+      name: "Point",
+      fields: [
+        { name: "x", type: "整数型" },
+        { name: "y", type: "整数型" },
+      ],
+      constructorParams: [
+        { name: "x0", type: "整数型", field: "x" },
+        { name: "y0", type: "整数型", field: "y" },
+      ],
+      methods: [
+        "○shift(整数型: dx, 整数型: dy)",
+        "  x ← x + dx",
+        "  y ← y + dy",
+        "",
+        "○Point: shifted(整数型: dx, 整数型: dy)",
+        "  return Point(x + dx, y + dy)",
+      ].join("\n"),
+    };
+    const result = runOk(programOf("alg-0139"), { classes: [point], entry: { name: "main", args: [] } });
+    // p=(1,2)、q は p と同じ、r=(4,2) → q.shift(0,4) で p=(1,6) → r=(5,3) → q は新しい (5,1) → p.shift(5,0) で p=(6,6)
+    expect(result.output).toEqual(["6", "6", "5", "1"]);
+  });
+
+  it("alg-0111（差が大きい箇所への要素の補充）：10 → 13 → 30 に fill(5)", () => {
+    const source = [programOf("alg-0111"), "", TO_ARRAY, "", "○整数型の配列: test()", "  fill(5)", "  return toArray(listHead)"].join("\n");
+    const result = runOk(source, {
+      classes: [LIST_ELEMENT],
+      globals: { listHead: listOf([10, 13, 30]) },
+      entry: { name: "test", args: [] },
+    });
+    // 13 と 30 の間に 21、13 と 21 の間に 17、21 と 30 の間に 25 が入る
+    expect(result.returnValue).toEqual([10, 13, 17, 21, 25, 30]);
+    // while の中の if（プログラムの7行目）は、8 回実行される
+    expect(result.trace.filter((step) => step.line === 7).length).toBe(8);
+  });
+
+  it("alg-0115（循環の検出）：80 の次が 30 に戻るリストの、循環の長さ", () => {
+    const source = [
+      programOf("alg-0115"),
+      "",
+      "○整数型: test()",
+      "  ListElementの配列: e ← {}",
+      "  整数型: i",
+      "  for (i を 1 から 8 まで 1 ずつ増やす)",
+      "    eの末尾 に ListElement(i × 10) を追加する",
+      "  endfor",
+      "  for (i を 1 から 7 まで 1 ずつ増やす)",
+      "    e[i].next ← e[i + 1]",
+      "  endfor",
+      "  e[8].next ← e[3]", // 値が 80 の要素の next が、値が 30 の要素を参照する
+      "  return loopLength(e[1])",
+    ].join("\n");
+    const result = runOk(source, { classes: [LIST_ELEMENT], entry: { name: "test", args: [] } });
+    // 循環は 30 → 40 → 50 → 60 → 70 → 80 の 6 個
+    expect(result.returnValue).toBe(6);
+    // slow と fast が初めて同じ要素を参照するのは、値が 70 の要素（11行目の if が真になった直後の 12行目）
+    const met = result.trace.find((step) => step.line === 12);
+    expect(met?.vars.slow.startsWith("ListElement{val: 70,")).toBe(true);
+  });
+
+  it("alg-0141（同じ商品を参照する注文）：配列の要素・メンバ変数にインスタンスを入れる", () => {
+    const item: PseudoClassDef = {
+      name: "Item",
+      fields: [
+        { name: "name", type: "文字列型" },
+        { name: "stock", type: "整数型" },
+      ],
+      constructorParams: [
+        { name: "nm", type: "文字列型", field: "name" },
+        { name: "s", type: "整数型", field: "stock" },
+      ],
+    };
+    const order: PseudoClassDef = {
+      name: "Order",
+      fields: [
+        { name: "item", type: "Item" },
+        { name: "qty", type: "整数型" },
+        { name: "filled", type: "整数型", init: 0 },
+      ],
+      constructorParams: [
+        { name: "it", type: "Item", field: "item" },
+        { name: "q", type: "整数型", field: "qty" },
+      ],
+    };
+    const result = runOk(programOf("alg-0141"), { classes: [item, order], entry: { name: "main", args: [] } });
+    // 1回目：注文1（ペン2）、注文3（ペン2）、注文5（ノート1）。2回目：注文2にノートの残り2、注文4にペンの残り1
+    expect(result.output).toEqual(["2", "2", "2", "1", "1"]);
+  });
+
+  it("alg-0145（浅いコピーと深いコピー）：メンバ変数が配列。コンストラクタを擬似言語で書いて渡す", () => {
+    const box: PseudoClassDef = {
+      name: "Box",
+      fields: [{ name: "v", type: "整数型" }],
+      constructorParams: [{ name: "x", type: "整数型", field: "v" }],
+    };
+    const pack: PseudoClassDef = {
+      name: "Pack",
+      fields: [{ name: "items", type: "Boxの配列", init: [] }],
+      methods: [
+        "○Pack(整数型: n)",
+        "  整数型: i",
+        "  for (i を 1 から n まで 1 ずつ増やす)",
+        "    itemsの末尾 に Box(0) を追加する",
+        "  endfor",
+        "",
+        "○Pack: copyShallow()",
+        "  Pack: c ← Pack(0)",
+        "  整数型: i",
+        "  for (i を 1 から itemsの要素数 まで 1 ずつ増やす)",
+        "    c.itemsの末尾 に items[i] を追加する",
+        "  endfor",
+        "  return c",
+        "",
+        "○Pack: copyDeep()",
+        "  Pack: c ← Pack(0)",
+        "  整数型: i",
+        "  for (i を 1 から itemsの要素数 まで 1 ずつ増やす)",
+        "    c.itemsの末尾 に Box(items[i].v) を追加する",
+        "  endfor",
+        "  return c",
+      ].join("\n"),
+    };
+    const result = runOk(programOf("alg-0145"), { classes: [box, pack], entry: { name: "main", args: [] } });
+    // q は p と同じ Box を指すので p.items[1].v は 5。q.items[3] の付け替えは q の配列だけなので p.items[3].v は 30 のまま。
+    // r.items[2].v は 10 + 1 = 11 になり、q.items[3] を通して 11 + 30 = 41 になる
+    expect(result.output).toEqual(["5", "20", "30", "41"]);
+  });
+
+  it("alg-0140（2つの水槽）：値を返すメソッドの戻り値を、別のメソッドの引数にする", () => {
+    // 説明の表：Tank(c) は capacity が c、amount が 0。pour(v) はあふれた量を返す。drain(v) は負にならないように引く
+    const tank: PseudoClassDef = {
+      name: "Tank",
+      fields: [
+        { name: "capacity", type: "整数型" },
+        { name: "amount", type: "整数型", init: 0 },
+      ],
+      constructorParams: [{ name: "c", type: "整数型", field: "capacity" }],
+      methods: [
+        "○整数型: pour(整数型: v)",
+        "  amount ← amount + v",
+        "  if (amount > capacity)",
+        "    整数型: over ← amount − capacity",
+        "    amount ← capacity",
+        "    return over",
+        "  endif",
+        "  return 0",
+        "",
+        "○drain(整数型: v)",
+        "  amount ← amount − v",
+        "  if (amount < 0)",
+        "    amount ← 0",
+        "  endif",
+      ].join("\n"),
+    };
+    const result = runOk(programOf("alg-0140"), {
+      classes: [tank],
+      entry: { name: "simulate", args: [[6, 7, 3, 9, 8]] },
+    });
+    // i=2 で a から 3 あふれ（b は 3）、排水で a=5・b=1。i=4 で a から 7 あふれ、b から 2 あふれる。
+    // 排水で a=5・b=4。i=5 で a から 3 あふれ、b から 1 あふれる。合計 2 + 1 = 3
+    expect(result.returnValue).toBe(3);
+  });
+
+  it("alg-0142（承認者の連鎖）：メンバ変数が同じクラスの参照で、未定義で終わる", () => {
+    const approver: PseudoClassDef = {
+      name: "Approver",
+      fields: [
+        { name: "limit", type: "整数型" },
+        { name: "boss", type: "Approver" },
+        { name: "absent", type: "論理型", init: false },
+        { name: "count", type: "整数型", init: 0 },
+      ],
+      constructorParams: [
+        { name: "m", type: "整数型", field: "limit" },
+        { name: "up", type: "Approver", field: "boss" },
+      ],
+    };
+    const result = runOk(programOf("alg-0142"), { classes: [approver], entry: { name: "main", args: [] } });
+    // 10→b、25→c、40→e、60→d、（c が不在）25→d、120→却下、70→d
+    expect(result.output).toEqual(["1", "1", "3", "1"]);
+  });
+
+  it("alg-0143（センサと警報器）：メンバ変数の配列の要素のメソッドを呼ぶ（s.listeners[k].receive(v)）", () => {
+    const alarm: PseudoClassDef = {
+      name: "Alarm",
+      fields: [
+        { name: "level", type: "整数型" },
+        { name: "hits", type: "整数型", init: 0 },
+      ],
+      constructorParams: [{ name: "lv", type: "整数型", field: "level" }],
+      methods: "○receive(整数型: v)\n  if (v ≧ level)\n    hits ← hits + 1\n  endif",
+    };
+    const sensor: PseudoClassDef = {
+      name: "Sensor",
+      fields: [
+        { name: "listeners", type: "Alarmの配列", init: [] },
+        { name: "last", type: "整数型", init: 0 },
+      ],
+      methods: "○add(Alarm: a)\n  listenersの末尾 に a を追加する",
+    };
+    const result = runOk(programOf("alg-0143"), { classes: [alarm, sensor], entry: { name: "main", args: [] } });
+    // a1 は 6 と 9 で 2 回。a2 は s2 に2回登録されているので、8 で 2 回、9 で s1 から1回と s2 から 2 回の計 5 回
+    expect(result.output).toEqual(["2", "5"]);
+  });
+
+  it("alg-0144（二重扉）：論理型を返すメソッドと、文字列型のメンバ変数", () => {
+    /** 「state が from のとき、state を to にして true を返す。それ以外は false」のメソッドを作る */
+    const toggle = (name: string, from: string, to: string) =>
+      `○論理型: ${name}()\n  if (state が "${from}" と等しい)\n    state ← "${to}"\n    return true\n  endif\n  return false`;
+    const door: PseudoClassDef = {
+      name: "Door",
+      fields: [
+        { name: "state", type: "文字列型", init: "閉" },
+        { name: "fails", type: "整数型", init: 0 },
+      ],
+      methods: [
+        toggle("open", "閉", "開"),
+        toggle("close", "開", "閉"),
+        toggle("lock", "閉", "施錠"),
+        toggle("unlock", "施錠", "閉"),
+      ].join("\n\n"),
+    };
+    const result = runOk(programOf("alg-0144"), { classes: [door], entry: { name: "main", args: [] } });
+    // X の失敗：2回目（開いているのに施錠）、7回目・11回目（Y が開いている）。Y の失敗：3回目、6回目
+    expect(result.output).toEqual(["3", "2", "施錠", "開"]);
   });
 });

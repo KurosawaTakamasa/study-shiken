@@ -24,25 +24,59 @@
     ・変数は、使う前に宣言が必要です。宣言しただけで値を入れていない変数は「未定義」です（IPA の記述形式）。
     ・手続・関数の中から見える変数は、その中で宣言した変数・引数と、「大域:」の変数だけです。
 
+  ■ クラス（オブジェクト指向）の扱いの決まり
+    ・クラスの定義は、プログラムの中の「クラス: 名前」の宣言（parser.ts）か、設定の classes（classes.ts）で
+      与えます。どちらも同じ形（ast.ts の ClassDecl）になって、ここに届きます。
+    ・「ListElement(5)」のように、クラスの名前を関数のように呼ぶと、インスタンスを新しく作ります
+      （問題プールの書き方。alg-0023「ListElement(x) は，val が x で next が未定義の要素を生成する」）。
+    ・インスタンスは「参照」で扱います。「b ← a」と代入しても複製はされず、a と b は同じインスタンスを指します。
+      配列の要素やメンバ変数に入れたとき、手続に渡したときも同じです（alg-0044、alg-0141、alg-0145 がこの性質を問う）。
+      「=」「≠」「と等しい」は、同じインスタンスを指しているかどうかを比べます（alg-0113「p が head と等しくない」）。
+    ・メンバ変数は「p.next」、メソッドは「s.add(a)」のように「.」で使います。
+      未定義の変数に「.」を付けると（p が未定義のときの p.next）、行番号つきのエラーにします。
+      リストの終わりを越えてたどる誤りは、リストの問題でいちばん多い誤りだからです。
+    ・メソッドとコンストラクタの中では、自分のメンバ変数を名前だけで読み書きできます。
+      名前を探す順は「その中で宣言した変数・引数 → 自分のメンバ変数 → 大域変数」です。
+    ・クラスの継承（別のクラスを引き継いで新しいクラスを作ること）は扱いません（問題プールに実例がないため）。
+
   ■ 止まらないプログラムへの備え
     文を1つ実行するたび・繰返しの条件を1回確かめるたびに数を数え、上限（maxSteps）を超えたら止めます。
     ブラウザの JavaScript は、計算が終わるまで画面が動かなくなるので、無限ループを必ず止める必要があります。
 */
 
-import type { BinaryOp, Expr, Procedure, Program, Stmt, TypeRef } from "./ast";
-import { fail } from "./errors";
-import type { PseudoValue, RunOptions, TraceStep } from "./types";
-import { checkType, cloneValue, describeValue, elementType, formatNumber, formatOutput, formatValue } from "./values";
+import type { BinaryOp, ClassDecl, Expr, Procedure, Program, Stmt, TypeRef } from "./ast";
+import { readClassDefs } from "./classes";
+import { fail, PseudoFailure } from "./errors";
+import type { PseudoInstance, PseudoValue, RunOptions, TraceStep } from "./types";
+import {
+  checkType,
+  cloneValue,
+  describeValue,
+  elementType,
+  formatNumber,
+  formatOutput,
+  formatValue,
+  isInstance,
+} from "./values";
 
 /** 変数1つ：いまの値と、宣言された型 */
 type Variable = { value: PseudoValue; type: TypeRef };
 
 /**
- * 変数の入れ物（変数名 → 変数）。手続・関数を1回呼ぶごとに1つ作ります。
- * 再帰で同じ関数を何回も呼んでも、呼出しごとに別の入れ物になるので、変数が混ざりません。
+ * 変数の一覧（変数名 → 変数）。
  * Map は「名前 → 値」の対応表で、入れた順番を覚えています（トレース表の列の順に使えます）。
  */
-type Frame = Map<string, Variable>;
+type Variables = Map<string, Variable>;
+
+/**
+ * 変数の入れ物。手続・関数・メソッドを1回呼ぶごとに1つ作ります。
+ * 再帰で同じ関数を何回も呼んでも、呼出しごとに別の入れ物になるので、変数が混ざりません。
+ *   vars … その中で宣言した変数と引数
+ *   self … メソッド・コンストラクタの中なら、呼び出されたインスタンス（s.add(a) の s）。
+ *          ふつうの手続・関数の中や、手続・関数の外では null。
+ *          メソッドの中で、自分のメンバ変数を名前だけで読み書きするために覚えておきます
+ */
+type Frame = { vars: Variables; self: PseudoInstance | null };
 
 /**
  * 文を実行した結果の「合図」。
@@ -83,14 +117,28 @@ export class Interpreter {
   private readonly entry: RunOptions["entry"];
   private readonly presetGlobals: Record<string, PseudoValue>;
 
-  /** 大域変数の入れ物 */
-  private readonly globals: Frame = new Map();
+  /** 大域変数の一覧 */
+  private readonly globals: Variables = new Map();
   /** 手続・関数の外に書かれた文のための入れ物（「大域:」を付けずに外で宣言した変数が入る） */
-  private readonly topFrame: Frame = new Map();
+  private readonly topFrame: Frame = { vars: new Map(), self: null };
   /** 手続・関数の名前 → 宣言 */
   private readonly procedures = new Map<string, Procedure>();
+  /** クラスの名前 → 宣言（プログラムの中で宣言されたものと、設定で外から渡されたものの両方） */
+  private readonly classes = new Map<string, ClassDecl>();
   /** いまの呼出しの深さ（手続・関数の中から、さらに呼んだ回数） */
   private callDepth = 0;
+  /**
+   * いま実行しているのが、設定で外から渡されたクラスのメソッド・コンストラクタの中か。
+   * その中の行番号は、利用者に見えているプログラムの行ではないので、トレースに記録しません（invoke を参照）
+   */
+  private inExternal = false;
+  /** 行番号を付け替えなくてよいエラーの目印（invoke を参照）。WeakSet は「このオブジェクトは印つき」と覚えておく入れ物 */
+  private readonly keepLine = new WeakSet<PseudoFailure>();
+  /**
+   * 画面側から受け取ったインスタンス → 実行用に作り直したインスタンス（importValue を参照）。
+   * 同じインスタンスを2か所で受け取ったときに、実行中も同じ1つのインスタンスになるようにするための対応表
+   */
+  private readonly imported = new Map<object, PseudoInstance>();
 
   /**
    * @param program 構文解析の結果
@@ -105,6 +153,22 @@ export class Interpreter {
     this.entry = options.entry;
     this.presetGlobals = options.globals ?? {};
     for (const procedure of program.procedures) this.procedures.set(procedure.name, procedure);
+
+    // クラス：プログラムの中の宣言と、設定で渡された定義を、1つの表にまとめる
+    for (const declared of [...program.classes, ...readClassDefs(options.classes)]) {
+      if (this.classes.has(declared.name)) {
+        fail(
+          "runtime",
+          declared.line,
+          `クラス ${declared.name} が2回定義されています（このクラスは、はじめから用意されているので、プログラムの中で宣言しなくても使えます）`,
+        );
+      }
+      if (this.procedures.has(declared.name)) {
+        // 「ListElement(5)」が、インスタンスを作るのか、手続を呼ぶのか、分からなくなるため
+        fail("runtime", declared.line, `${declared.name} という名前が、クラスと手続・関数の両方に使われています`);
+      }
+      this.classes.set(declared.name, declared);
+    }
   }
 
   /**
@@ -128,8 +192,8 @@ export class Interpreter {
     this.checkPresetGlobals();
     const procedure = this.procedures.get(this.entry.name);
     const line = procedure ? procedure.line : 1;
-    // 画面側から受け取った配列を、実行中の書き換えで変えてしまわないように、複製してから渡す
-    const args = this.entry.args.map(cloneValue);
+    // 画面側から受け取った配列・インスタンスを、実行中の書き換えで変えてしまわないように、複製してから渡す
+    const args = this.entry.args.map((arg) => this.importValue(arg));
     return { returnValue: this.callProcedure(this.entry.name, args, line) };
   }
 
@@ -151,13 +215,59 @@ export class Interpreter {
     return Object.prototype.hasOwnProperty.call(this.presetGlobals, name);
   }
 
+  /**
+   * 画面側から受け取った値（entry の引数、globals の値）を、実行用に複製する。
+   * 複製するのは、実行中の書き換えで、画面側の元の配列・インスタンスを変えてしまわないためです。
+   *
+   * インスタンスは、形を確かめながら作り直します。画面側の値は JSON で手書きされることがあり、
+   * クラスの名前やメンバ変数の名前がまちがっていても、TypeScript の型の確認では見つからないためです。
+   * 書かれていないメンバ変数は「未定義」にします。
+   *
+   * @param value 画面側から受け取った値
+   */
+  private importValue(value: PseudoValue): PseudoValue {
+    if (Array.isArray(value)) return value.map((element) => this.importValue(element));
+    if (!isInstance(value)) return value;
+
+    // 前に作り直したことのあるインスタンスなら、それを返す（同じインスタンスは、実行中も同じ1つにする。循環していても止まる）
+    const done = this.imported.get(value);
+    if (done) return done;
+
+    const declared = typeof value.className === "string" ? this.classes.get(value.className) : undefined;
+    if (value.kind !== "instance" || !declared || typeof value.fields !== "object" || value.fields === null) {
+      return fail(
+        "runtime",
+        1,
+        `設定で渡した値に、クラスのインスタンスとして読めないものがあります。インスタンスは { kind: "instance", className: "クラスの名前", fields: { メンバ変数: 値 } } の形で、classes かプログラムで定義したクラスの名前を書きます`,
+      );
+    }
+    const instance: PseudoInstance = { kind: "instance", className: declared.name, fields: {} };
+    this.imported.set(value, instance); // 中身を作る前に登録しておく（メンバ変数が自分を指していても、ここで止まるように）
+    for (const name of Object.keys(value.fields)) {
+      if (!declared.fields.some((f) => f.name === name)) {
+        fail("runtime", 1, `設定で渡したインスタンスの ${name} は、クラス ${declared.name} のメンバ変数にありません`);
+      }
+    }
+    for (const field of declared.fields) {
+      const given = Object.prototype.hasOwnProperty.call(value.fields, field.name) ? value.fields[field.name] : null;
+      const fieldValue = this.importValue(given);
+      const problem = checkType(field.type, fieldValue);
+      if (problem) {
+        fail("runtime", 1, `設定で渡したインスタンスの、クラス ${declared.name} のメンバ変数 ${field.name}（${field.type.text}）に、${problem}`);
+      }
+      instance.fields[field.name] = fieldValue;
+    }
+    return instance;
+  }
+
   // ---------------------------------------------------------------
   // 数える・記録する
   // ---------------------------------------------------------------
 
   /** 実行した文を1つ数える。上限を超えたら、無限ループとみなして止める */
   private tick(line: number): void {
-    this.currentLine = line;
+    // 外から渡されたクラスのメソッドの中の行番号は、利用者のプログラムの行ではないので、「いまの行」にしない
+    if (!this.inExternal) this.currentLine = line;
     this.steps += 1;
     if (this.steps > this.maxSteps) {
       fail(
@@ -171,14 +281,22 @@ export class Interpreter {
   /**
    * トレースを1行分、記録する：この行を実行した直後の、見えている変数の値。
    * 「見えている変数」は、いまの手続・関数の中の変数と、大域変数です（同じ名前なら、中の変数が優先）。
+   * メソッドの中では、その間に、自分のメンバ変数が入ります（名前を探す順と同じ）。
    */
   private record(line: number, frame: Frame): void {
+    // 外から渡されたクラスのメソッドの中は、記録しない（行番号が、利用者に見えているプログラムの行ではないため）
+    if (this.inExternal) return;
     if (this.trace.length >= this.maxTraceSteps) {
       this.traceTruncated = true;
       return;
     }
     const vars: Record<string, string> = {};
-    for (const [name, variable] of frame) vars[name] = formatValue(variable.value);
+    for (const [name, variable] of frame.vars) vars[name] = formatValue(variable.value);
+    if (frame.self) {
+      for (const name of Object.keys(frame.self.fields)) {
+        if (!(name in vars)) vars[name] = formatValue(frame.self.fields[name]);
+      }
+    }
     for (const [name, variable] of this.globals) {
       if (!(name in vars)) vars[name] = formatValue(variable.value);
     }
@@ -189,11 +307,26 @@ export class Interpreter {
   // 変数
   // ---------------------------------------------------------------
 
-  /** 変数を探す：まず、いまの手続・関数の中、なければ大域変数。どちらにもなければエラー */
+  /**
+   * 変数を探す（見つからなければ undefined）。
+   * 探す順は、いまの手続・関数の中 → （メソッドの中なら）自分のメンバ変数 → 大域変数。
+   * 内側にあるものほど先に見つかるようにしています（同じ名前なら、近いほうが優先）。
+   */
+  private findVariable(name: string, frame: Frame): Variable | undefined {
+    const local = frame.vars.get(name);
+    if (local) return local;
+    if (frame.self) {
+      const member = this.fieldVariable(frame.self, name);
+      if (member) return member;
+    }
+    return this.globals.get(name);
+  }
+
+  /** 変数を探す。どこにもなければエラー */
   private lookup(name: string, frame: Frame, line: number): Variable {
-    const found = frame.get(name) ?? this.globals.get(name);
+    const found = this.findVariable(name, frame);
     if (found) return found;
-    if (this.topFrame.has(name)) {
+    if (this.topFrame.vars.has(name)) {
       fail(
         "runtime",
         line,
@@ -238,14 +371,14 @@ export class Interpreter {
     this.tick(stmt.line);
     switch (stmt.kind) {
       case "decl": {
-        const target = stmt.global ? this.globals : frame;
+        const target = stmt.global ? this.globals : frame.vars;
         for (const item of stmt.items) {
           if (target.has(item.name)) {
             fail("runtime", stmt.line, `変数 ${item.name} は、もう宣言されています（同じ名前を2回宣言できません）`);
           }
           // 初期値がなければ「未定義」。大域変数で、設定に値があれば、それを優先する
           let value: PseudoValue = null;
-          if (stmt.global && this.hasPreset(item.name)) value = cloneValue(this.presetGlobals[item.name]);
+          if (stmt.global && this.hasPreset(item.name)) value = this.importValue(this.presetGlobals[item.name]);
           else if (item.init) value = this.evaluate(item.init, frame);
           const variable: Variable = { value: null, type: stmt.type };
           this.store(variable, item.name, value, stmt.line);
@@ -263,10 +396,12 @@ export class Interpreter {
       }
 
       case "call": {
-        // 手続の呼出し：戻り値があっても使わない
+        // 手続・メソッドの呼出し：戻り値があっても使わない
         if (stmt.expr.kind === "call") {
           const args = stmt.expr.args.map((arg) => this.evaluate(arg, frame));
-          this.callProcedure(stmt.expr.name, args, stmt.line);
+          this.callProcedure(stmt.expr.name, args, stmt.line, frame.self);
+        } else if (stmt.expr.kind === "methodCall") {
+          this.callMethod(stmt.expr, frame);
         } else {
           this.evaluate(stmt.expr, frame);
         }
@@ -402,9 +537,9 @@ export class Interpreter {
   }
 
   /**
-   * 代入する：代入先が変数か、配列の要素かで分ける。
+   * 代入する：代入先が変数か、配列の要素か、メンバ変数かで分ける。
    *
-   * @param target 代入先の式（変数・配列の要素）
+   * @param target 代入先の式（変数・配列の要素・メンバ変数）
    * @param value 入れる値
    */
   private assign(target: Expr, value: PseudoValue, frame: Frame): void {
@@ -418,14 +553,21 @@ export class Interpreter {
       array[position] = value;
       return;
     }
-    this.unsupportedClass(target.line);
+    if (target.kind === "member") {
+      // p.next ← q：p が指しているインスタンスのメンバ変数を書き換える（同じインスタンスを指す、ほかの変数から見ても変わる）
+      const instance = this.evaluateInstance(target.target, frame, `メンバ変数 ${target.name} `);
+      this.store(this.requireField(instance, target.name, target.line), this.nameOf(target), value, target.line);
+      return;
+    }
+    fail("runtime", target.line, "「←」の左には、変数・配列の要素・メンバ変数（例：x、data[i]、p.next）を書きます");
   }
 
   /**
    * 配列の要素に入れようとしている値が、配列の型に合うかを確かめる。
-   * 式をさかのぼって、もとの変数（例：m[i, j] なら m）の型から、要素の型を求めます。
+   * 式をさかのぼって、もとの変数（例：m[i, j] なら m）やメンバ変数（例：p.items[i] なら p.items）の型から、
+   * 要素の型を求めます。
    *
-   * @param arrayExpr 配列を表す式（data、graph[v] など）
+   * @param arrayExpr 配列を表す式（data、graph[v]、p.items など）
    * @param extra この式に、さらにいくつ要素番号を付けた場所に入れるか
    */
   private checkElement(arrayExpr: Expr, extra: number, value: PseudoValue, frame: Frame, line: number): void {
@@ -435,23 +577,45 @@ export class Interpreter {
       count += root.indices.length;
       root = root.target;
     }
-    if (root.kind !== "var") return;
-    const variable = frame.get(root.name) ?? this.globals.get(root.name);
-    if (!variable) return;
-    const type = elementType(variable.type, count);
+    const rootType = this.staticType(root, frame);
+    if (!rootType) return;
+    const type = elementType(rootType, count);
     if (!type) return;
     const problem = checkType(type, value);
-    if (problem) fail("runtime", line, `${variable.type.text} ${root.name} の要素に、${problem}`);
+    if (problem) fail("runtime", line, `${rootType.text} ${this.nameOf(root)} の要素に、${problem}`);
+  }
+
+  /**
+   * 式の型を、計算せずに、宣言から求める（分からなければ null）。
+   *   変数 x        … 宣言された型
+   *   メンバ変数 p.x … p の型（クラス）の、メンバ変数 x の型
+   *   配列の要素 a[i] … a の型の、要素の型
+   * 計算せずに求めるのは、式をもう一度計算すると、中に手続の呼出しがあったときに2回呼ばれてしまうためです。
+   */
+  private staticType(expr: Expr, frame: Frame): TypeRef | null {
+    if (expr.kind === "var") return this.findVariable(expr.name, frame)?.type ?? null;
+    if (expr.kind === "index") {
+      const type = this.staticType(expr.target, frame);
+      return type ? elementType(type, expr.indices.length) : null;
+    }
+    if (expr.kind === "member") {
+      const type = this.staticType(expr.target, frame);
+      if (!type || type.shape !== "scalar") return null;
+      const field = this.classes.get(type.base)?.fields.find((f) => f.name === expr.name);
+      return field ? field.type : null;
+    }
+    return null;
   }
 
   // ---------------------------------------------------------------
   // 配列
   // ---------------------------------------------------------------
 
-  /** 式を、メッセージに出す名前にする（例：data、graph[…]） */
+  /** 式を、メッセージに出す名前にする（例：data、graph[…]、p.next） */
   private nameOf(expr: Expr): string {
     if (expr.kind === "var") return expr.name;
     if (expr.kind === "index") return `${this.nameOf(expr.target)}[…]`;
+    if (expr.kind === "member") return `${this.nameOf(expr.target)}.${expr.name}`;
     return "（式）";
   }
 
@@ -589,13 +753,27 @@ export class Interpreter {
         return array[position];
       }
 
-      case "member":
-      case "methodCall":
-        return this.unsupportedClass(expr.line);
+      case "member": {
+        // p.next：p が指しているインスタンスの、メンバ変数 next の値
+        const instance = this.evaluateInstance(expr.target, frame, `メンバ変数 ${expr.name} `);
+        return this.requireField(instance, expr.name, expr.line).value;
+      }
+
+      case "methodCall": {
+        const value = this.callMethod(expr, frame);
+        if (value === undefined) {
+          return fail(
+            "runtime",
+            expr.line,
+            `メソッド ${expr.name} は値を返さないので、式の中では使えません（「${this.nameOf(expr.target)}.${expr.name}(…)」だけを1行に書くと、呼び出せます）`,
+          );
+        }
+        return value;
+      }
 
       case "call": {
         const args = expr.args.map((arg) => this.evaluate(arg, frame));
-        const value = this.callProcedure(expr.name, args, expr.line);
+        const value = this.callProcedure(expr.name, args, expr.line, frame.self);
         if (value === undefined) {
           return fail(
             "runtime",
@@ -733,7 +911,8 @@ export class Interpreter {
     const left = this.evaluate(expr.left, frame);
     const right = this.evaluate(expr.right, frame);
 
-    // 等しい・等しくない：どんな値どうしでも比べられる（未定義どうしは等しい。配列は「同じ配列を指しているか」）
+    // 等しい・等しくない：どんな値どうしでも比べられる
+    // （未定義どうしは等しい。配列とインスタンスは、中身ではなく「同じものを指しているか」を比べる）
     if (op === "=") return left === right;
     if (op === "≠") return left !== right;
 
@@ -823,13 +1002,163 @@ export class Interpreter {
     return a >= b;
   }
 
-  /** クラス（メンバ変数・メソッド）を使う書き方は、第1段階では実行できないことを知らせる */
-  private unsupportedClass(line: number): never {
+  // ---------------------------------------------------------------
+  // クラス（インスタンス・メンバ変数・メソッド）
+  // ---------------------------------------------------------------
+
+  /**
+   * インスタンスのクラスの宣言を返す。
+   * インスタンスは、この実行の中で作ったもの（instantiate・importValue）だけなので、クラスは必ず見つかります。
+   */
+  private classOf(instance: PseudoInstance): ClassDecl {
+    const declared = this.classes.get(instance.className);
+    if (!declared) return fail("runtime", this.currentLine, `クラス ${instance.className} の定義がありません`);
+    return declared;
+  }
+
+  /**
+   * 式を計算して、インスタンスであることを確かめる（「.」の左側に使う）。
+   *
+   * @param expr 「.」の左側の式（p.next の p）
+   * @param what 何に使おうとしたか（エラーの文に出す。例：「メンバ変数 next 」）
+   *
+   * 未定義だったときのエラーは、特にていねいに書いています。
+   * リストを最後までたどったあとに、もう一度 p.next と書いてしまう誤りが、とても多いためです。
+   */
+  private evaluateInstance(expr: Expr, frame: Frame, what: string): PseudoInstance {
+    const value = this.evaluate(expr, frame);
+    if (isInstance(value)) return value;
+    const name = this.nameOf(expr);
+    if (value === null) {
+      return fail(
+        "runtime",
+        expr.line,
+        `${name} は未定義なので、${what}は使えません（インスタンスが入っていません）。${name} に値を入れる前に使っていないか、リストの終わりを越えてたどっていないか、確かめてください`,
+      );
+    }
+    if (Array.isArray(value)) {
+      return fail(
+        "runtime",
+        expr.line,
+        `${name} は配列なので、「.」で${what}は使えません。配列の要素のメンバは「${name}[i].名前」のように、要素番号を付けて書きます`,
+      );
+    }
+    return fail("runtime", expr.line, `${name} はクラスのインスタンスではないので、「.」で${what}は使えません（${describeValue(value)} です）`);
+  }
+
+  /**
+   * インスタンスのメンバ変数を、ふつうの変数と同じ形（Variable）で読み書きできるようにする。
+   * その名前のメンバ変数がクラスになければ undefined。
+   *
+   * 「get value()」「set value(v)」は、JavaScript の getter・setter という書き方です。
+   * variable.value と読むと get が、variable.value = 1 と書くと set が呼ばれます。
+   * これで、値そのものはインスタンスの fields に置いたまま、変数に値を入れる処理（store）や
+   * for の変数の処理を、メンバ変数にもそのまま使えます。
+   */
+  private fieldVariable(instance: PseudoInstance, name: string): Variable | undefined {
+    const field = this.classOf(instance).fields.find((f) => f.name === name);
+    if (!field) return undefined;
+    const fields = instance.fields;
+    return {
+      type: field.type,
+      get value() {
+        return fields[name];
+      },
+      set value(newValue: PseudoValue) {
+        fields[name] = newValue;
+      },
+    };
+  }
+
+  /** インスタンスのメンバ変数を返す。その名前のメンバ変数がなければエラー（名前の打ちまちがいに気づけるように、あるものを並べる） */
+  private requireField(instance: PseudoInstance, name: string, line: number): Variable {
+    const found = this.fieldVariable(instance, name);
+    if (found) return found;
+    const declared = this.classOf(instance);
+    if (declared.methods.some((m) => m.name === name)) {
+      return fail("runtime", line, `クラス ${declared.name} の ${name} はメソッドです。呼び出すときは「${name}(…)」のように、かっこを付けます`);
+    }
+    const names = declared.fields.map((f) => f.name).join("、");
     return fail(
       "runtime",
       line,
-      "「.」を使う書き方（クラスのメンバ変数・メソッド）は、まだ実行できません",
+      `クラス ${declared.name} に、メンバ変数 ${name} はありません（${names ? `あるのは ${names}` : "メンバ変数のないクラスです"}）`,
     );
+  }
+
+  /**
+   * インスタンスを新しく作る：ListElement(5)。
+   *   1. メンバ変数を、宣言に書かれた最初の値（なければ未定義）で用意する
+   *   2. コンストラクタを実行する
+   *        擬似言語で書かれたコンストラクタ（○ListElement(整数型: v)）があれば、それを呼ぶ。
+   *        設定の constructorParams だけなら、引数の値を、決められたメンバ変数に入れる。
+   *        どちらもなければ、引数なし（Counter()）で呼べる
+   *
+   * @param declared クラスの宣言
+   * @param args コンストラクタの引数の値（計算済み）
+   * @param line 呼び出した行
+   */
+  private instantiate(declared: ClassDecl, args: PseudoValue[], line: number): PseudoInstance {
+    if (this.callDepth >= this.maxCallDepth) {
+      // メンバ変数の初期値で、同じクラスのインスタンスを作ると、終わらなくなる（例：クラス A の「A: next ← A()」）
+      fail("limit", line, `インスタンスを作る処理が ${this.maxCallDepth} 段より深くなったので、止めました`);
+    }
+    const instance: PseudoInstance = { kind: "instance", className: declared.name, fields: {} };
+
+    // 1. メンバ変数の最初の値。初期値の式からは、大域変数だけが見える（作っている途中のメンバ変数は見えない）
+    this.callDepth += 1;
+    const emptyFrame: Frame = { vars: new Map(), self: null };
+    for (const field of declared.fields) {
+      const value = field.init ? this.evaluate(field.init, emptyFrame) : null;
+      const problem = checkType(field.type, value);
+      if (problem) {
+        const at = declared.external ? line : field.line;
+        fail("runtime", at, `クラス ${declared.name} のメンバ変数 ${field.name}（${field.type.text}）の初期値に、${problem}`);
+      }
+      instance.fields[field.name] = value;
+    }
+    this.callDepth -= 1;
+
+    // 2. コンストラクタ
+    if (declared.ctor) {
+      this.invoke(declared.ctor, `${declared.name}（コンストラクタ）`, args, line, instance, declared.external);
+      return instance;
+    }
+    const params = declared.autoCtor ?? [];
+    if (args.length !== params.length) {
+      fail("runtime", line, `${declared.name}(…) の引数は ${params.length} 個ですが、${args.length} 個で呼び出しています`);
+    }
+    params.forEach((param, i) => {
+      const problem = checkType(param.type, args[i]);
+      if (problem) fail("runtime", line, `${declared.name}(…) の引数 ${param.name}（${param.type.text}）に、${problem}`);
+      this.store(this.requireField(instance, param.field, line), `${declared.name} のメンバ変数 ${param.field}`, args[i], line);
+    });
+    return instance;
+  }
+
+  /**
+   * メソッドを呼び出す：s.add(a)。
+   * s を計算してインスタンスを求め、そのクラスから add を探して、「自分」を s にして実行します。
+   *
+   * @returns 戻り値。値を返さないメソッドなら undefined
+   */
+  private callMethod(expr: Extract<Expr, { kind: "methodCall" }>, frame: Frame): PseudoValue | undefined {
+    const instance = this.evaluateInstance(expr.target, frame, `メソッド ${expr.name} `);
+    const declared = this.classOf(instance);
+    const method = declared.methods.find((m) => m.name === expr.name);
+    if (!method) {
+      if (declared.fields.some((f) => f.name === expr.name)) {
+        return fail("runtime", expr.line, `クラス ${declared.name} の ${expr.name} はメンバ変数です。値を使うときは、かっこを付けずに書きます`);
+      }
+      const names = declared.methods.map((m) => m.name).join("、");
+      return fail(
+        "runtime",
+        expr.line,
+        `クラス ${declared.name} に、メソッド ${expr.name} はありません（${names ? `あるのは ${names}` : "メソッドのないクラスです"}）`,
+      );
+    }
+    const args = expr.args.map((arg) => this.evaluate(arg, frame));
+    return this.invoke(method, `${declared.name}.${method.name}`, args, expr.line, instance, declared.external);
   }
 
   // ---------------------------------------------------------------
@@ -837,21 +1166,66 @@ export class Interpreter {
   // ---------------------------------------------------------------
 
   /**
-   * 手続・関数を呼び出す。
-   *   1. 名前から宣言を探す（なければ、はじめから用意してある関数 max・min など）
-   *   2. 新しい変数の入れ物を作り、引数の値を入れる
-   *   3. 中身を実行する
-   *   4. return の値を返す
+   * 名前で、手続・関数を呼び出す。名前を探す順は次のとおり。
+   *   1. メソッドの中なら、同じクラスのメソッド（add の中で、名前だけで別のメソッドを呼べる）
+   *   2. プログラムに ○ で書かれた手続・関数
+   *   3. クラスの名前（ListElement(5)）→ インスタンスを新しく作る
+   *   4. はじめから用意してある関数（max・min など）
    *
    * @param name 手続・関数の名前
    * @param args 引数の値（計算済み）
    * @param line 呼び出した行（エラーの場所に使う）
+   * @param self メソッドの中から呼んだときは、そのインスタンス。それ以外は null
    * @returns 戻り値。値を返さない手続なら undefined
    */
-  private callProcedure(name: string, args: PseudoValue[], line: number): PseudoValue | undefined {
+  private callProcedure(
+    name: string,
+    args: PseudoValue[],
+    line: number,
+    self: PseudoInstance | null = null,
+  ): PseudoValue | undefined {
+    if (self) {
+      const declared = this.classOf(self);
+      const method = declared.methods.find((m) => m.name === name);
+      if (method) return this.invoke(method, `${declared.name}.${name}`, args, line, self, declared.external);
+    }
     const procedure = this.procedures.get(name);
-    if (!procedure) return this.callBuiltin(name, args, line);
+    if (procedure) return this.invoke(procedure, name, args, line, null, false);
+    const declared = this.classes.get(name);
+    if (declared) return this.instantiate(declared, args, line);
+    return this.callBuiltin(name, args, line);
+  }
 
+  /**
+   * 手続・関数・メソッド・コンストラクタの中身を実行する。
+   *   1. 新しい変数の入れ物を作り、引数の値を入れる
+   *   2. 中身を実行する
+   *   3. return の値を返す
+   *
+   * ■ 設定で外から渡されたクラスのメソッド（external が true）のとき
+   *   メソッドの中の行番号は、設定の methods の文字列の中の行で、利用者に見えているプログラムの行ではありません。
+   *   そこで、その中ではトレースを記録せず（inExternal）、その中で起きたエラーは、
+   *   「呼び出した行」のエラーに付け替えて知らせます（利用者が直せるのは、呼び出した側だけだからです）。
+   *   反対に、外のメソッドの中から、利用者のプログラムの手続を呼んだときは、ふつうに記録し、
+   *   そこで起きたエラーには「付け替えなくてよい」の目印（keepLine）を付けます。
+   *
+   * @param procedure 実行する手続・関数の宣言
+   * @param label エラーの文に出す名前（例：gcd、Counter.add）
+   * @param args 引数の値（計算済み）
+   * @param line 呼び出した行（エラーの場所に使う）
+   * @param self メソッド・コンストラクタなら、そのインスタンス。ふつうの手続・関数なら null
+   * @param external 設定で外から渡されたクラスのメソッド・コンストラクタなら true
+   * @returns 戻り値。値を返さない手続なら undefined
+   */
+  private invoke(
+    procedure: Procedure,
+    label: string,
+    args: PseudoValue[],
+    line: number,
+    self: PseudoInstance | null,
+    external: boolean,
+  ): PseudoValue | undefined {
+    const name = label;
     if (args.length !== procedure.params.length) {
       fail(
         "runtime",
@@ -867,25 +1241,56 @@ export class Interpreter {
       );
     }
 
-    const frame: Frame = new Map();
+    const frame: Frame = { vars: new Map(), self };
     procedure.params.forEach((param, i) => {
       const problem = checkType(param.type, args[i]);
       if (problem) fail("runtime", line, `${name} の引数 ${param.name}（${param.type.text}）に、${problem}`);
-      frame.set(param.name, { value: args[i], type: param.type });
+      frame.vars.set(param.name, { value: args[i], type: param.type });
     });
 
+    const callerInExternal = this.inExternal;
+    this.inExternal = external;
     this.callDepth += 1;
-    const signal = this.executeBlock(procedure.body, frame);
-    this.callDepth -= 1;
-    this.currentLine = line;
+    try {
+      const value = this.runBody(procedure, name, frame);
+      this.callDepth -= 1;
+      if (!callerInExternal) this.currentLine = line;
+      return value;
+    } catch (e) {
+      if (e instanceof PseudoFailure) {
+        if (!external && callerInExternal) {
+          // 外のメソッドの中から呼ばれた、利用者のプログラムの手続で起きたエラー：行番号は正しいので、付け替えない
+          this.keepLine.add(e);
+        } else if (external && !callerInExternal && !this.keepLine.has(e)) {
+          // 外のメソッドの中で起きたエラー：呼び出した行のエラーに付け替える。
+          // もとの文の先頭の「3行目：」（設定の methods の中の行）は、利用者には意味がないので取り除く
+          const text = e.detail.message.replace(/^\d+行目：/, "");
+          fail(e.detail.kind, line, `${name} の中で、エラーになりました：${text}`);
+        }
+      }
+      throw e;
+    } finally {
+      // finally は、ふつうに終わったときも、エラーで抜けるときも、必ず実行される部分。呼び出した側の状態に戻す
+      this.inExternal = callerInExternal;
+    }
+  }
 
+  /**
+   * 手続・関数の中身を実行して、戻り値を確かめる（invoke の 2 と 3）。
+   *
+   * @param procedure 実行する手続・関数の宣言
+   * @param name エラーの文に出す名前
+   * @param frame 引数を入れた、変数の入れ物
+   */
+  private runBody(procedure: Procedure, name: string, frame: Frame): PseudoValue | undefined {
+    const signal = this.executeBlock(procedure.body, frame);
     const value = signal !== null && signal !== "break" ? signal.value : undefined;
     if (!procedure.returnType) {
       if (value !== undefined) {
         fail(
           "runtime",
           procedure.line,
-          `手続 ${name} には戻り値の型が書かれていないので、return で値を返せません。値を返すには「○整数型: ${name}(…)」のように型を書きます`,
+          `手続 ${name} には戻り値の型が書かれていないので、return で値を返せません。値を返すには「○整数型: ${procedure.name}(…)」のように型を書きます`,
         );
       }
       return undefined;
@@ -950,7 +1355,7 @@ export class Interpreter {
       return fail(
         "runtime",
         line,
-        `${name}(…) が見つかりません。クラスのインスタンスを作る書き方（例：ListElement(x)）は、まだ実行できません`,
+        `${name}(…) が見つかりません。クラス ${name} のインスタンスを作るには、先にクラスの定義が必要です（プログラムに「クラス: ${name}」と宣言を書きます）`,
       );
     }
     return fail(
