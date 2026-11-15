@@ -12,24 +12,18 @@
     import なら、取り込まれた中身を使うので、どこで動いても同じように読めます。
 
   ■ 問題を足すとき
-    下の import と SNS_BODY_FILES に1行ずつ足します（src/lib/sns-keys.ts にも足す）。
-    足し忘れは、sns-bodies.test.ts（フォルダの中身と、この一覧を比べるテスト）で気づけます。
+    content/sns/body/ と key/ にファイルを足して、`npm run sns:build` を実行します。
+    全部の問題を1つにまとめたファイル（content/sns/bodies.generated.json）が作り直され、ここから読み込まれます。
+    実行し忘れは、sns.test.ts（フォルダの中身と、まとめたファイルを比べるテスト）で気づけます。
 */
 
-import sns0001 from "../content/sns/body/sns-0001.json";
-import sns0002 from "../content/sns/body/sns-0002.json";
-import sns0003 from "../content/sns/body/sns-0003.json";
-import sns0004 from "../content/sns/body/sns-0004.json";
-import sns0005 from "../content/sns/body/sns-0005.json";
-import sns0006 from "../content/sns/body/sns-0006.json";
-import sns0007 from "../content/sns/body/sns-0007.json";
-import sns0008 from "../content/sns/body/sns-0008.json";
+import bodiesJson from "../content/sns/bodies.generated.json";
 
 import { snsQuestionBodySchema } from "./types/question-schema";
 import type { QuestionBody, QuestionStatus } from "./types/question";
 
 /** 読み込んだファイルの中身（まだ形を確かめていないので unknown） */
-const SNS_BODY_FILES: unknown[] = [sns0001, sns0002, sns0003, sns0004, sns0005, sns0006, sns0007, sns0008];
+const SNS_BODY_FILES: unknown[] = bodiesJson;
 
 /**
  * 配信専用の問題の本文（ID 順）。

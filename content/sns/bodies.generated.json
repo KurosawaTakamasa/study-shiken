@@ -1,0 +1,266 @@
+[
+  {
+    "id": "sns-0001",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1,
+    "theme": "偶数は足し，奇数は1引く",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({3, 8, 5, 6, 1}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a)\n  整数型: i, s ← 0\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] mod 2 = 0)\n      s ← s + a[i]\n    else\n      s ← s − 1\n    endif\n  endfor\n  return s"
+      },
+      {
+        "t": "list",
+        "items": [
+          "7",
+          "11",
+          "14",
+          "17"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0002",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 1,
+    "theme": "代入の順序と式の計算",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を呼び出したときの戻り値はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f()\n  整数型: x ← 2, y ← 5, z ← 9\n  x ← y\n  y ← z\n  z ← x\n  return x + y × z"
+      },
+      {
+        "t": "list",
+        "items": [
+          "20",
+          "23",
+          "50",
+          "70"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0003",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 1,
+    "theme": "隣り合う同じ文字の組の個数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({\"a\", \"a\", \"b\", \"b\", \"b\", \"c\"}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(文字型の配列: s)\n  整数型: i, cnt ← 0\n  for (i を 2 から sの要素数 まで 1 ずつ増やす)\n    if (s[i] = s[i − 1])\n      cnt ← cnt + 1\n    endif\n  endfor\n  return cnt"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0004",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1,
+    "theme": "配列の要素を右に1つずらす",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 f を，a が {1, 2, 3, 4, 5} の状態で f(a) として呼び出した。実行後の a はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○f(整数型の配列: a)\n  整数型: i, t\n  t ← a[aの要素数]\n  for (i を aの要素数 から 2 まで 1 ずつ減らす)\n    a[i] ← a[i − 1]\n  endfor\n  a[1] ← t"
+      },
+      {
+        "t": "list",
+        "items": [
+          "{1, 1, 2, 3, 4}",
+          "{2, 3, 4, 5, 1}",
+          "{5, 1, 1, 1, 1}",
+          "{5, 1, 2, 3, 4}"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0005",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 2,
+    "theme": "合計が上限を超える位置",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({4, 7, 2, 9, 5}, 13) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a, 整数型: limit)\n  整数型: i, s ← 0\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    s ← s + a[i]\n    if (s > limit)\n      return i\n    endif\n  endfor\n  return 0"
+      },
+      {
+        "t": "list",
+        "items": [
+          "0",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0006",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 2,
+    "theme": "2ずつ減らしながら足す再帰関数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f(7) として呼び出したときの戻り値はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: n)\n  if (n ≦ 1)\n    return 1\n  endif\n  return f(n − 2) + n"
+      },
+      {
+        "t": "list",
+        "items": [
+          "12",
+          "15",
+          "16",
+          "28"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0007",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 1,
+    "theme": "2で割った余りが1になる回数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f(45) として呼び出したときの戻り値はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: n)\n  整数型: cnt ← 0\n  while (n > 0)\n    if (n mod 2 = 1)\n      cnt ← cnt + 1\n    endif\n    n ← n ÷ 2 の商\n  endwhile\n  return cnt"
+      },
+      {
+        "t": "list",
+        "items": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0008",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2,
+    "theme": "3の倍数のときに取り出すスタック",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を呼び出したときの戻り値はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型の配列: f()\n  整数型の配列: st ← {}\n  整数型: i\n  for (i を 1 から 5 まで 1 ずつ増やす)\n    if (i mod 3 = 0)\n      stの末尾の要素を削除する\n    else\n      stの末尾 に i を追加する\n    endif\n  endfor\n  return st"
+      },
+      {
+        "t": "list",
+        "items": [
+          "{1, 2, 4, 5}",
+          "{1, 4, 5}",
+          "{2, 4, 5}",
+          "{4, 5}"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  }
+]

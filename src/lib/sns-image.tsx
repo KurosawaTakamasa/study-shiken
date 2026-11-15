@@ -47,6 +47,9 @@ const COLOR = {
   accent: "#e8833a",
 };
 
+/** 解答群の下に出す案内 */
+const GUIDE = "答えと解説は、投稿のリンクから見られます。";
+
 /** プログラムの文字の大きさ（px）と、字下げの空白1つ分の幅（px） */
 const CODE_FONT_SIZE = 23;
 const CODE_INDENT_PX = 12;
@@ -88,8 +91,13 @@ function CodeLine({ line }: { line: string }) {
   );
 }
 
-/** 左側に置く部品1つ（文章か、プログラム）。解答群は右側に置くので、ここでは何も出さない */
-function LeftBlock({ block }: { block: Block }) {
+/**
+ * 問題文の部品1つ（文章か、プログラム）。解答群は別に置くので、ここでは何も出さない。
+ *
+ * @param props.block 部品
+ * @param props.textSize 文章の文字の大きさ（プログラムのない問題は文章が長いので、少し小さくする）
+ */
+function LeftBlock({ block, textSize = 26 }: { block: Block; textSize?: number }) {
   if (block.t === "code") {
     return (
       <div
@@ -114,15 +122,22 @@ function LeftBlock({ block }: { block: Block }) {
   }
   if (block.t === "lead" || block.t === "p" || block.t === "setsumon" || block.t === "note") {
     return (
-      <div style={{ display: "flex", marginBottom: 12, fontSize: 26, lineHeight: 1.6 }}>{plainText(block.text)}</div>
+      <div style={{ display: "flex", marginBottom: 12, fontSize: textSize, lineHeight: textSize < 26 ? 1.5 : 1.6 }}>
+        {plainText(block.text)}
+      </div>
     );
   }
   // label（〔プログラム〕など）は、画像では場所を取るだけなので出さない。それ以外の部品は content:check で止めている
   return null;
 }
 
-/** 右側に置く解答群（「ア 7」のように、記号と選択肢を1つずつ枠に入れて並べる） */
-function Options({ items }: { items: string[] }) {
+/**
+ * 解答群（「ア 7」のように、記号と選択肢を1つずつ枠に入れて並べる）。
+ *
+ * @param props.items 選択肢
+ * @param props.fontSize 文字の大きさ（プログラムのない問題では、選択肢が長いので少し小さくする）
+ */
+function Options({ items, fontSize = 28 }: { items: string[]; fontSize?: number }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       {items.map((option, i) => (
@@ -135,7 +150,7 @@ function Options({ items }: { items: string[] }) {
             borderRadius: 12,
             border: `2px solid ${COLOR.line}`,
             background: COLOR.paper,
-            fontSize: 28,
+            fontSize,
           }}
         >
           <div style={{ display: "flex", width: 56, fontWeight: 700, color: COLOR.navy }}>{CHOICES[i]}</div>
@@ -156,6 +171,8 @@ export async function renderSnsImage(body: QuestionBody): Promise<ImageResponse>
   const fonts = await loadFonts();
   // 解答群（list か grid）を探す。配信専用の問題は、このどちらかを1つだけ持つ（content:check で確認済み）
   const options = body.blocks.flatMap((block) => (block.t === "list" || block.t === "grid" ? block.items : []));
+  // プログラムがあるかどうかで、並べ方を変える（書ける長さの決まりは shared/sns.ts の SNS_IMAGE_LIMITS）
+  const hasCode = body.blocks.some((block) => block.t === "code");
 
   return new ImageResponse(
     (
@@ -187,23 +204,40 @@ export async function renderSnsImage(body: QuestionBody): Promise<ImageResponse>
           </div>
         </div>
 
-        {/* 本体：左に問題文とプログラム、右に解答群 */}
-        <div style={{ display: "flex", flex: 1, padding: "36px 56px 0" }}>
-          <div style={{ display: "flex", flexDirection: "column", width: 620, paddingRight: 40 }}>
+        {hasCode ? (
+          /* 本体（プログラムのある問題）：左に問題文とプログラム、右に解答群 */
+          <div style={{ display: "flex", flex: 1, padding: "36px 56px 0" }}>
+            <div style={{ display: "flex", flexDirection: "column", width: 620, paddingRight: 40 }}>
+              {body.blocks.map((block, i) => (
+                <LeftBlock key={i} block={block} />
+              ))}
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+              <div style={{ display: "flex", marginBottom: 16, fontSize: 26, fontWeight: 700, color: COLOR.navy }}>
+                どれが正しい？
+              </div>
+              <Options items={options} />
+              <div style={{ display: "flex", marginTop: 20, fontSize: 21, lineHeight: 1.6, color: COLOR.sub }}>
+                {GUIDE}
+              </div>
+            </div>
+          </div>
+        ) : (
+          /*
+            本体（プログラムのない問題。セキュリティの事例の問題）：上に問題文、下に解答群。
+            文章も選択肢も長いので、左右に分けずに、画像の幅いっぱいを使う。
+          */
+          <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "32px 56px 0" }}>
             {body.blocks.map((block, i) => (
-              <LeftBlock key={i} block={block} />
+              <LeftBlock key={i} block={block} textSize={24} />
             ))}
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-            <div style={{ display: "flex", marginBottom: 16, fontSize: 26, fontWeight: 700, color: COLOR.navy }}>
-              どれが正しい？
+            {/* flexDirection: "column" にすると、中の解答群が、画像の幅いっぱいに広がる */}
+            <div style={{ display: "flex", flexDirection: "column", marginTop: 8 }}>
+              <Options items={options} fontSize={23} />
             </div>
-            <Options items={options} />
-            <div style={{ display: "flex", marginTop: 20, fontSize: 21, lineHeight: 1.6, color: COLOR.sub }}>
-              答えと解説は、投稿のリンクから見られます。
-            </div>
+            <div style={{ display: "flex", marginTop: 14, fontSize: 21, color: COLOR.sub }}>{GUIDE}</div>
           </div>
-        </div>
+        )}
 
         {/* 下の帯：サイトの名前と URL */}
         <div

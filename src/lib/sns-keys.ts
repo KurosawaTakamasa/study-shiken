@@ -12,20 +12,13 @@
 */
 import "server-only";
 
-import sns0001 from "../../content/sns/key/sns-0001.json";
-import sns0002 from "../../content/sns/key/sns-0002.json";
-import sns0003 from "../../content/sns/key/sns-0003.json";
-import sns0004 from "../../content/sns/key/sns-0004.json";
-import sns0005 from "../../content/sns/key/sns-0005.json";
-import sns0006 from "../../content/sns/key/sns-0006.json";
-import sns0007 from "../../content/sns/key/sns-0007.json";
-import sns0008 from "../../content/sns/key/sns-0008.json";
+import keysJson from "../../content/sns/keys.generated.json";
 
 import { snsQuestionKeySchema } from "../../shared/types/question-schema";
 import type { QuestionKey } from "@/types/question";
 
-/** 読み込んだファイルの中身（まだ形を確かめていないので unknown） */
-const SNS_KEY_FILES: unknown[] = [sns0001, sns0002, sns0003, sns0004, sns0005, sns0006, sns0007, sns0008];
+/** 読み込んだファイルの中身（まだ形を確かめていないので unknown）。全部の問題の正解・解説をまとめたファイル */
+const SNS_KEY_FILES: unknown[] = keysJson;
 
 /** 正解・解説（スキーマで形を確かめたもの） */
 const SNS_KEYS: QuestionKey[] = SNS_KEY_FILES.map((data) => snsQuestionKeySchema.parse(data));

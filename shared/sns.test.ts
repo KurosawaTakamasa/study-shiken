@@ -285,19 +285,23 @@ describe("配信専用の問題の一覧（足し忘れがないこと）", () =
       .map((name) => name.slice(0, -".json".length))
       .sort();
 
-  it("content/sns/body のファイルが、すべて shared/sns-bodies.ts の一覧に入っている", () => {
-    expect(SNS_BODIES.map((body) => body.id).sort()).toEqual(namesIn("body"));
+  /** フォルダの中の問題を、ID 順に読んで配列にする（npm run sns:build と同じ並び） */
+  const readAll = (dir: string) => namesIn(dir).map((name) => JSON.parse(readFileSync(join(snsDir, dir, `${name}.json`), "utf8")));
+  const generated = (file: string) => JSON.parse(readFileSync(join(snsDir, file), "utf8"));
+
+  it("まとめたファイル（bodies.generated.json）が、content/sns/body の中身と同じ（npm run sns:build の実行し忘れがない）", () => {
+    expect(generated("bodies.generated.json")).toEqual(readAll("body"));
+    expect(SNS_BODIES.map((body) => body.id)).toEqual(namesIn("body"));
   });
 
-  it("content/sns/key のファイルが、すべて src/lib/sns-keys.ts に import されている", () => {
-    /*
-      sns-keys.ts は "server-only"（サーバー側でしか読み込めない印）が付いていて、テストからは読み込めません。
-      そこで、ファイルの文字を読んで、key のファイル名が import の行に書かれているかを確かめます。
-    */
-    const source = readFileSync(join(__dirname, "..", "src", "lib", "sns-keys.ts"), "utf8");
-    for (const name of namesIn("key")) {
-      expect(source).toContain(`content/sns/key/${name}.json"`);
-    }
+  it("まとめたファイル（keys.generated.json）が、content/sns/key の中身と同じ", () => {
+    expect(generated("keys.generated.json")).toEqual(readAll("key"));
+  });
+
+  it("本文をまとめたファイルに、正解・解説が混ざっていない", () => {
+    // 本文のファイルはブラウザに送ってよいもの。正解の項目（answer・choiceNotes・expl）が入っていたら事故
+    const text = readFileSync(join(snsDir, "bodies.generated.json"), "utf8");
+    for (const word of ['"answer"', '"choiceNotes"', '"expl"', '"aim"']) expect(text).not.toContain(word);
   });
 
   it("配信の予定（queue.json）は、決まった形で、問題も実在する", () => {

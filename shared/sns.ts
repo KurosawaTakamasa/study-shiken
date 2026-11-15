@@ -198,7 +198,12 @@ export function checkSnsQueue(queue: SnsQueueItem[], statusOf: (questionId: stri
 /** 画像に入れられる部品（文章・プログラムと、1行ずつ・横並びの解答群） */
 const IMAGE_BLOCK_TYPES = ["lead", "p", "label", "setsumon", "code", "note", "list", "grid"];
 
-/** 画像の大きさの目安 */
+/**
+ * 画像の大きさの目安。
+ * プログラムのある問題（アルゴリズム）は、左に問題文とプログラム、右に選択肢を並べます。
+ * プログラムのない問題（セキュリティの事例の問題）は、上に問題文、下に選択肢を、画像の幅いっぱいに並べるので、
+ * 問題文と選択肢を長く書けます（textOnly のほうの数字）。
+ */
 export const SNS_IMAGE_LIMITS = {
   /** プログラムの行数（全部のプログラムの合計） */
   codeLines: 14,
@@ -210,6 +215,8 @@ export const SNS_IMAGE_LIMITS = {
   options: 6,
   /** 選択肢1つの幅（半角を 1、全角を 2 と数える） */
   optionWidth: 30,
+  /** プログラムのない問題：問題文の文字数の合計・選択肢の数・選択肢1つの幅 */
+  textOnly: { textChars: 300, options: 4, optionWidth: 80 },
 };
 
 /** 文字の幅を、半角を 1・全角を 2 として数える（プログラムの1行が枠に収まるかの目安に使う） */
@@ -230,6 +237,10 @@ export function snsImageProblems(body: QuestionBody): string[] {
   let codeLines = 0;
   let textChars = 0;
 
+  // プログラムがあるかどうかで、並べ方（と、書ける長さ）が変わる
+  const hasCode = body.blocks.some((block) => block.t === "code");
+  const limits = hasCode ? SNS_IMAGE_LIMITS : { ...SNS_IMAGE_LIMITS, ...SNS_IMAGE_LIMITS.textOnly };
+
   for (const block of body.blocks) {
     if (!IMAGE_BLOCK_TYPES.includes(block.t)) {
       problems.push(`部品「${block.t}」は画像にできません（使えるのは、文章・プログラムと、list・grid の解答群）`);
@@ -239,17 +250,17 @@ export function snsImageProblems(body: QuestionBody): string[] {
       const lines = block.text.split("\n");
       codeLines += lines.length;
       for (const line of lines) {
-        if (displayWidth(line) > SNS_IMAGE_LIMITS.codeLineWidth) {
-          problems.push(`プログラムの行が長すぎます（半角 ${SNS_IMAGE_LIMITS.codeLineWidth} 文字分まで）：${line.trim()}`);
+        if (displayWidth(line) > limits.codeLineWidth) {
+          problems.push(`プログラムの行が長すぎます（半角 ${limits.codeLineWidth} 文字分まで）：${line.trim()}`);
         }
       }
     } else if (block.t === "list" || block.t === "grid") {
-      if (block.items.length > SNS_IMAGE_LIMITS.options) {
-        problems.push(`選択肢が多すぎます（${SNS_IMAGE_LIMITS.options} 個まで）`);
+      if (block.items.length > limits.options) {
+        problems.push(`選択肢が多すぎます（${limits.options} 個まで）`);
       }
       for (const option of block.items) {
-        if (displayWidth(option) > SNS_IMAGE_LIMITS.optionWidth) {
-          problems.push(`選択肢が長すぎます（半角 ${SNS_IMAGE_LIMITS.optionWidth} 文字分まで）：${option}`);
+        if (displayWidth(option) > limits.optionWidth) {
+          problems.push(`選択肢が長すぎます（半角 ${limits.optionWidth} 文字分まで）：${option}`);
         }
       }
     } else if ("text" in block && block.t !== "label") {
@@ -257,11 +268,11 @@ export function snsImageProblems(body: QuestionBody): string[] {
     }
   }
 
-  if (codeLines > SNS_IMAGE_LIMITS.codeLines) {
-    problems.push(`プログラムが長すぎます（${codeLines} 行。${SNS_IMAGE_LIMITS.codeLines} 行まで）`);
+  if (codeLines > limits.codeLines) {
+    problems.push(`プログラムが長すぎます（${codeLines} 行。${limits.codeLines} 行まで）`);
   }
-  if (textChars > SNS_IMAGE_LIMITS.textChars) {
-    problems.push(`問題文が長すぎます（${textChars} 文字。${SNS_IMAGE_LIMITS.textChars} 文字まで）`);
+  if (textChars > limits.textChars) {
+    problems.push(`問題文が長すぎます（${textChars} 文字。${limits.textChars} 文字まで）`);
   }
   return problems;
 }
