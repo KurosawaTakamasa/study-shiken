@@ -306,6 +306,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
     調べると、**本番には SEO の A（robots.txt・sitemap.xml・正規の URL）がまだ入っていなかった**（11/14 のコミットは dev だけで、本番の /robots.txt・/sitemap.xml は 404）。
     開発者の許可を得て dev を main に入れた（main ジョブ9 成功）。本番で robots.txt・sitemap.xml（51件）・記事3ページが 200、
     題名と正規の URL が新しいもの、ゲストの E2E 56本が通過。
-  - 次（開発者）：Search Console・Bing に sitemap（https://fe.study-shiken.com/sitemap.xml）を送る。Bing は「インデックス作成を要求」もできる。
+  - SEO の B 完了（2026-11-15 開発者）：Google Search Console・Bing Webmaster Tools に登録し、sitemap（https://fe.study-shiken.com/sitemap.xml）を送った。
+    Bing ではトップページの「インデックス作成を要求」も実施。数日後に、インデックスの状態と検索での表示回数を確かめる。
   - 擬似言語の実行環境（開発者の指示で開発を開始。2026-11-15）：第1段階として、実行エンジン（字句解析・構文解析・実行）を `shared/pseudo/` に作る作業を別の担当が進めている。
     画面はそのあと。公開の範囲（無料か有料か、どこから入るか）は未定。
