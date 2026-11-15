@@ -1,0 +1,33 @@
+{
+  "id": "sns-0002",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "basic",
+  "difficulty": 1,
+  "theme": "代入の順序と式の計算",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を呼び出したときの戻り値はどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f()\n  整数型: x ← 2, y ← 5, z ← 9\n  x ← y\n  y ← z\n  z ← x\n  return x + y × z"
+    },
+    {
+      "t": "list",
+      "items": [
+        "20",
+        "23",
+        "50",
+        "70"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "draft"
+}

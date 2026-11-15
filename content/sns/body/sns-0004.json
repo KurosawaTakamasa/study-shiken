@@ -1,0 +1,33 @@
+{
+  "id": "sns-0004",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 1,
+  "theme": "配列の要素を右に1つずらす",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 f を，a が {1, 2, 3, 4, 5} の状態で f(a) として呼び出した。実行後の a はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○f(整数型の配列: a)\n  整数型: i, t\n  t ← a[aの要素数]\n  for (i を aの要素数 から 2 まで 1 ずつ減らす)\n    a[i] ← a[i − 1]\n  endfor\n  a[1] ← t"
+    },
+    {
+      "t": "list",
+      "items": [
+        "{1, 1, 2, 3, 4}",
+        "{2, 3, 4, 5, 1}",
+        "{5, 1, 1, 1, 1}",
+        "{5, 1, 2, 3, 4}"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "draft"
+}

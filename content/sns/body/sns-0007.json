@@ -1,0 +1,33 @@
+{
+  "id": "sns-0007",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "numeric",
+  "difficulty": 1,
+  "theme": "2で割った余りが1になる回数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f(45) として呼び出したときの戻り値はどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型: n)\n  整数型: cnt ← 0\n  while (n > 0)\n    if (n mod 2 = 1)\n      cnt ← cnt + 1\n    endif\n    n ← n ÷ 2 の商\n  endwhile\n  return cnt"
+    },
+    {
+      "t": "list",
+      "items": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "draft"
+}

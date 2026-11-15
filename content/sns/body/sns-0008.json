@@ -1,0 +1,33 @@
+{
+  "id": "sns-0008",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "stack-queue",
+  "difficulty": 2,
+  "theme": "3の倍数のときに取り出すスタック",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を呼び出したときの戻り値はどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型の配列: f()\n  整数型の配列: st ← {}\n  整数型: i\n  for (i を 1 から 5 まで 1 ずつ増やす)\n    if (i mod 3 = 0)\n      stの末尾の要素を削除する\n    else\n      stの末尾 に i を追加する\n    endif\n  endfor\n  return st"
+    },
+    {
+      "t": "list",
+      "items": [
+        "{1, 2, 4, 5}",
+        "{1, 4, 5}",
+        "{2, 4, 5}",
+        "{4, 5}"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "draft"
+}
