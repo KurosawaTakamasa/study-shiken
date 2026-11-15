@@ -5781,7 +5781,7 @@
       }
     ],
     "optionCount": 4,
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "sns-0184",
@@ -5814,7 +5814,7 @@
       }
     ],
     "optionCount": 4,
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "sns-0185",
@@ -5847,7 +5847,7 @@
       }
     ],
     "optionCount": 4,
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "sns-0186",
@@ -5872,7 +5872,7 @@
       }
     ],
     "optionCount": 4,
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "sns-0187",
@@ -5905,7 +5905,7 @@
       }
     ],
     "optionCount": 4,
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "sns-0188",
@@ -5938,7 +5938,7 @@
       }
     ],
     "optionCount": 4,
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "sns-0189",
@@ -5971,7 +5971,7 @@
       }
     ],
     "optionCount": 4,
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "sns-0190",
@@ -6004,7 +6004,7 @@
       }
     ],
     "optionCount": 4,
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "sns-0191",
@@ -6029,7 +6029,7 @@
       }
     ],
     "optionCount": 4,
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "sns-0192",
@@ -6062,7 +6062,7 @@
       }
     ],
     "optionCount": 4,
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "sns-0193",
@@ -6095,7 +6095,7 @@
       }
     ],
     "optionCount": 4,
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "sns-0194",
@@ -6128,7 +6128,7 @@
       }
     ],
     "optionCount": 4,
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "sns-0195",
@@ -6161,7 +6161,7 @@
       }
     ],
     "optionCount": 4,
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "sns-0196",
@@ -6186,7 +6186,7 @@
       }
     ],
     "optionCount": 4,
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "sns-0197",
@@ -6211,7 +6211,7 @@
       }
     ],
     "optionCount": 4,
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "sns-0198",
@@ -6236,6 +6236,6 @@
       }
     ],
     "optionCount": 4,
-    "status": "draft"
+    "status": "reviewed"
   }
 ]
