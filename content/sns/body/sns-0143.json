@@ -1,0 +1,33 @@
+{
+  "id": "sns-0143",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 1,
+  "theme": "正方行列の右上の三角部分の和",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f({{3, 8, 1}, {5, 2, 9}, {7, 4, 6}}) として呼び出したときの戻り値はどれか。ここで，a[i, j] は i 行目 j 列目の要素を表し，{5, 2, 9} は2行目である。要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の二次元配列: a)\n  整数型: i, j, s ← 0\n  for (i を 1 から 3 まで 1 ずつ増やす)\n    for (j を i から 3 まで 1 ずつ増やす)\n      s ← s + a[i, j]\n    endfor\n  endfor\n  return s"
+    },
+    {
+      "t": "list",
+      "items": [
+        "18",
+        "27",
+        "29",
+        "45"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

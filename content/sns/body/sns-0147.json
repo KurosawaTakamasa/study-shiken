@@ -1,0 +1,33 @@
+{
+  "id": "sns-0147",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "search",
+  "difficulty": 2,
+  "theme": "二重ループの探索と内側だけの終了",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 search を search({{5, 3, 5}, {1, 2, 4}, {7, 5, 9}}, 5) として呼び出したときの出力を順に並べたものはどれか。ここで，m[i, j] は i 行目 j 列目の要素を表し，要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○search(整数型の二次元配列: m, 整数型: x)\n  整数型: i, j\n  for (i を 1 から 3 まで 1 ずつ増やす)\n    j ← 1\n    while (j ≦ 3)\n      if (m[i, j] = x)\n        i × 10 + j を出力する\n        j ← 4\n      else\n        j ← j + 1\n      endif\n    endwhile\n  endfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "11",
+        "11，13，32",
+        "11，23",
+        "11，32"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

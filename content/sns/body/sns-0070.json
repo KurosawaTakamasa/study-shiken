@@ -1,0 +1,33 @@
+{
+  "id": "sns-0070",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 1,
+  "theme": "整列済みの配列の両端を除いた平均",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "関数 f は，昇順に整列済みの採点結果の配列を受け取る。f({48, 60, 62, 66, 72, 96}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の配列: a)\n  整数型: i, n ← aの要素数, s ← 0\n  for (i を 2 から n − 1 まで 1 ずつ増やす)\n    s ← s + a[i]\n  endfor\n  return s ÷ (n − 2) の商"
+    },
+    {
+      "t": "list",
+      "items": [
+        "52",
+        "65",
+        "67",
+        "71"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

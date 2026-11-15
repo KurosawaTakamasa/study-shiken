@@ -1,0 +1,1 @@
+{"questionId": "sns-0048", "language": "python", "computed": "nxt[p] ≠ 0", "answer": "エ", "options": [{"choice": "ア", "text": "p ≠ 0", "matches": false}, {"choice": "イ", "text": "nxt[p] = 0", "matches": false}, {"choice": "ウ", "text": "p ≠ x", "matches": false}, {"choice": "エ", "text": "nxt[p] ≠ 0", "matches": true}], "notes": ""}

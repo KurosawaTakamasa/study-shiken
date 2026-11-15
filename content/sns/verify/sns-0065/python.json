@@ -1,0 +1,1 @@
+{"questionId": "sns-0065", "language": "python", "computed": "10，7，4，1，22", "answer": "エ", "options": [{"choice": "ア", "text": "10，7，4，21", "matches": false}, {"choice": "イ", "text": "10，7，4，1，12", "matches": false}, {"choice": "ウ", "text": "10，7，4，1，−2，20", "matches": false}, {"choice": "エ", "text": "10，7，4，1，22", "matches": true}], "notes": ""}

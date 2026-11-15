@@ -1,0 +1,33 @@
+{
+  "id": "sns-0122",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 2,
+  "theme": "辞書式順序による二つの語の比較",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f について，f(\"cat\", \"catalog\") と f(\"cab\", \"ca\") の戻り値の組はどれか。ここで，s[i] は s の i 文字目を表し，文字の大小はアルファベット順（a < b < … < z）とする。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(文字列型: s, 文字列型: t)\n  整数型: i, m ← sの文字数\n  if (tの文字数 < m)\n    m ← tの文字数\n  endif\n  for (i を 1 から m まで 1 ずつ増やす)\n    if (s[i] < t[i])\n      return −1\n    elseif (s[i] > t[i])\n      return 1\n    endif\n  endfor\n  return sの文字数 − tの文字数"
+    },
+    {
+      "t": "list",
+      "items": [
+        "−1 と 1",
+        "−4 と 1",
+        "4 と −1",
+        "0 と 0"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

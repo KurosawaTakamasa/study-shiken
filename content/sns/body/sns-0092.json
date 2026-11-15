@@ -1,0 +1,33 @@
+{
+  "id": "sns-0092",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "basic",
+  "difficulty": 1,
+  "theme": "三つの変数の値を順に回す",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 rotate を実行したとき，最後の行まで実行した後の変数 a，b，c の値の組はどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○rotate()\n  整数型: a ← 2, b ← 5, c ← 9\n  整数型: t\n  t ← a\n  a ← b\n  b ← c\n  c ← t"
+    },
+    {
+      "t": "list",
+      "items": [
+        "a＝2，b＝5，c＝9",
+        "a＝5，b＝9，c＝5",
+        "a＝9，b＝2，c＝5",
+        "a＝5，b＝9，c＝2"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

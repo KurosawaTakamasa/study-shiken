@@ -1,0 +1,33 @@
+{
+  "id": "sns-0169",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "basic",
+  "difficulty": 1,
+  "theme": "出力と代入の前後関係",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 proc を実行したときの出力はどれか。ここで，値は出力した順に左から並べる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○proc()\n  整数型: a, b\n  a ← 3\n  b ← a + 2\n  a を出力する\n  a ← b × 3\n  b を出力する\n  b ← a − b\n  a + b を出力する"
+    },
+    {
+      "t": "list",
+      "items": [
+        "3，5，25",
+        "3，5，20",
+        "3，10，25",
+        "15，10，25"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

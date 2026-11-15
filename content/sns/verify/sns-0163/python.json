@@ -1,0 +1,1 @@
+{"questionId": "sns-0163", "language": "python", "computed": "cand：4，cnt：1", "answer": "ウ", "options": [{"choice": "ア", "text": "cand：4，cnt：4", "matches": false}, {"choice": "イ", "text": "cand：7，cnt：0", "matches": false}, {"choice": "ウ", "text": "cand：4，cnt：1", "matches": true}, {"choice": "エ", "text": "cand：4，cnt：3", "matches": false}], "notes": ""}

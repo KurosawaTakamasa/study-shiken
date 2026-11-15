@@ -1,0 +1,33 @@
+{
+  "id": "sns-0017",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "search",
+  "difficulty": 1,
+  "theme": "初めて前より小さくなる位置",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f({3, 5, 5, 8, 6, 9, 2}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の配列: a)\n  整数型: i\n  for (i を 2 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] < a[i − 1])\n      return i\n    endif\n  endfor\n  return 0"
+    },
+    {
+      "t": "list",
+      "items": [
+        "3",
+        "4",
+        "5",
+        "7"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

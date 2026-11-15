@@ -1,0 +1,33 @@
+{
+  "id": "sns-0162",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "basic",
+  "difficulty": 1,
+  "theme": "else のない if 文が続くときの更新回数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 proc を実行したとき，if 文の中にある代入（x ← … の行）が実行される回数の合計はどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○proc()\n  整数型: x ← 12\n  if (x > 10)\n    x ← x − 5\n  endif\n  if (x > 5)\n    x ← x − 5\n  endif\n  if (x mod 2 = 0)\n    x ← x + 3\n  endif\n  if (x < 6)\n    x ← x × 2\n  endif"
+    },
+    {
+      "t": "list",
+      "items": [
+        "1",
+        "4",
+        "3",
+        "5"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

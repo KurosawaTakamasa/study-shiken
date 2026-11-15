@@ -1,0 +1,1 @@
+{"questionId": "sns-0138", "language": "python", "computed": "qの末尾 に x を追加する", "answer": "イ", "options": [{"choice": "ア", "text": "qの末尾 に s を追加する", "matches": false}, {"choice": "イ", "text": "qの末尾 に x を追加する", "matches": true}, {"choice": "ウ", "text": "qの先頭 に x を追加する", "matches": false}, {"choice": "エ", "text": "qの末尾の要素を削除する", "matches": false}], "notes": ""}

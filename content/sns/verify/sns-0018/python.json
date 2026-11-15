@@ -1,0 +1,1 @@
+{"questionId": "sns-0018", "language": "python", "computed": "ok(a, n − 1)", "answer": "イ", "options": [{"choice": "ア", "text": "ok(a, n)", "matches": false}, {"choice": "イ", "text": "ok(a, n − 1)", "matches": true}, {"choice": "ウ", "text": "ok(a, n + 1)", "matches": false}, {"choice": "エ", "text": "true", "matches": false}], "notes": ""}

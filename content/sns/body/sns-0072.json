@@ -1,0 +1,33 @@
+{
+  "id": "sns-0072",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "search",
+  "difficulty": 1,
+  "theme": "k回目に現れる位置",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "関数 f は，配列 a を先頭から順に調べ，値 x が k 回目に現れた要素番号を返す。x が k 回現れなければ 0 を返す。{{}} に入れる式はどれか。ここで，配列の要素番号は1から始まり，k は1以上とする。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の配列: a, 整数型: x, 整数型: k)\n  整数型: i, c ← 0\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] = x)\n      c ← c + 1\n      if ({{}})\n        return i\n      endif\n    endif\n  endfor\n  return 0"
+    },
+    {
+      "t": "list",
+      "items": [
+        "c > k",
+        "c + 1 = k",
+        "i = k",
+        "c = k"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

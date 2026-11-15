@@ -1,0 +1,33 @@
+{
+  "id": "sns-0032",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "recursion",
+  "difficulty": 1,
+  "theme": "先頭n個の最大値を求める再帰",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f({6, 9, 3, 8, 11}, 4) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の配列: a, 整数型: n)\n  整数型: m\n  if (n = 1)\n    return a[1]\n  endif\n  m ← f(a, n − 1)\n  if (a[n] > m)\n    return a[n]\n  else\n    return m\n  endif"
+    },
+    {
+      "t": "list",
+      "items": [
+        "6",
+        "8",
+        "9",
+        "11"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

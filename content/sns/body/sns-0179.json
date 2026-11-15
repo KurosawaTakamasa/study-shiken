@@ -1,0 +1,33 @@
+{
+  "id": "sns-0179",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 2,
+  "theme": "番号をたどって出発点に戻るまで",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 f を f({4, 5, 6, 3, 2, 1}) として呼び出したとき，p ← nx[p] が実行される回数はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○f(整数型の配列: nx)\n  整数型: p ← 1\n  do\n    p ← nx[p]\n  while (p ≠ 1)"
+    },
+    {
+      "t": "list",
+      "items": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

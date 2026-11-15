@@ -1,0 +1,25 @@
+{
+  "id": "sns-0081",
+  "source": "original",
+  "category": "security",
+  "subCategory": "auth",
+  "difficulty": 1,
+  "theme": "パスワードの規則への適合",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "O社のパスワードの規則は，「12文字以上にする。英大文字・英小文字・数字・記号の4種類のうち，3種類以上を使う。自分の利用者IDを含めない」である。利用者IDが sato の社員が考えた次のパスワードの案のうち，この規則を全て満たすものはどれか。"
+    },
+    {
+      "t": "list",
+      "items": [
+        "Mikan-Ringo7",
+        "Kaze#Umi482",
+        "yamanobori2468",
+        "Aki-sato-9903"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

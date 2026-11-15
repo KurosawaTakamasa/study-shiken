@@ -1,0 +1,1 @@
+{"questionId": "sns-0150", "language": "python", "computed": "(r − 1) × w + c", "answer": "イ", "options": [{"choice": "ア", "text": "r × w + c", "matches": false}, {"choice": "イ", "text": "(r − 1) × w + c", "matches": true}, {"choice": "ウ", "text": "(r − 1) × w + c − 1", "matches": false}, {"choice": "エ", "text": "(c − 1) × w + r", "matches": false}], "notes": ""}

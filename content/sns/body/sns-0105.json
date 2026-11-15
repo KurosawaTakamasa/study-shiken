@@ -1,0 +1,33 @@
+{
+  "id": "sns-0105",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 1,
+  "theme": "両端から近づく二つのカウンタ",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラムを実行した後の，変数 i，j の値の組合せはどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "整数型: i ← 1, j ← 12\nwhile (i < j)\n  i ← i + 2\n  j ← j − 3\nendwhile"
+    },
+    {
+      "t": "list",
+      "items": [
+        "i＝7，j＝3",
+        "i＝5，j＝6",
+        "i＝9，j＝0",
+        "i＝3，j＝9"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

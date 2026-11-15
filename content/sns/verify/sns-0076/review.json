@@ -1,0 +1,1 @@
+{"questionId":"sns-0076","language":"review","computed":"条件は「平均の10倍以上」かつ「22時〜翌5時の操作を含む」。Aは12.5倍だが時間帯外、Bは8倍、Cは9倍で倍率が不足、Dは10倍ちょうどで2時〜4時の操作を含むので、警告はDさんだけ。","answer":"エ","options":[{"choice":"ア","text":"Aさん","matches":false},{"choice":"イ","text":"Bさん","matches":false},{"choice":"ウ","text":"Cさん","matches":false},{"choice":"エ","text":"Dさん","matches":true}],"notes":""}

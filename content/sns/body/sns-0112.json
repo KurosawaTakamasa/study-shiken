@@ -1,0 +1,33 @@
+{
+  "id": "sns-0112",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "search",
+  "difficulty": 2,
+  "theme": "両端から同時に進める線形探索",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f({7, 2, 9, 4, 6, 1}, 4) として呼び出したとき，a の要素と x を比較する回数（2つの if の条件を評価する回数の合計）はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の配列: a, 整数型: x)\n  整数型: l ← 1, r ← aの要素数\n  while (l ≦ r)\n    if (a[l] = x)\n      return l\n    endif\n    if (a[r] = x)\n      return r\n    endif\n    l ← l + 1\n    r ← r − 1\n  endwhile\n  return 0"
+    },
+    {
+      "t": "list",
+      "items": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

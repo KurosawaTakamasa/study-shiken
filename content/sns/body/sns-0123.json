@@ -1,0 +1,33 @@
+{
+  "id": "sns-0123",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 2,
+  "theme": "正しい位置へ直接送る交換の回数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f({2, 3, 6, 4, 5, 1}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の配列: a)\n  整数型: i, t, c ← 0\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    while (a[i] ≠ i)\n      t ← a[i]\n      a[i] ← a[t]\n      a[t] ← t\n      c ← c + 1\n    endwhile\n  endfor\n  return c"
+    },
+    {
+      "t": "list",
+      "items": [
+        "2",
+        "3",
+        "4",
+        "7"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

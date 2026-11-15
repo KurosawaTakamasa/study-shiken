@@ -1,0 +1,33 @@
+{
+  "id": "sns-0027",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 1,
+  "theme": "2個ずつ組にした要素の交換",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 f を，a が {1, 2, 3, 4, 5} の状態で f(a) として呼び出した。実行後の a はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○f(整数型の配列: a)\n  整数型: i, tmp, n ← aの要素数 − 1\n  for (i を 1 から n まで 2 ずつ増やす)\n    tmp ← a[i]\n    a[i] ← a[i + 1]\n    a[i + 1] ← tmp\n  endfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "{2, 1, 4, 3, 5}",
+        "{2, 1, 4, 5, 3}",
+        "{2, 3, 4, 5, 1}",
+        "{5, 4, 3, 2, 1}"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

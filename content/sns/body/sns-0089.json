@@ -1,0 +1,33 @@
+{
+  "id": "sns-0089",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "list",
+  "difficulty": 2,
+  "theme": "一つおきに要素を外すリスト",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "配列 val ＝ {10, 20, 30, 40, 50} と nxt で表すリストがある。nxt[i] は要素 i の次の要素番号（0 は末尾）である。手続 skip の実行後，要素1からたどった val の並びはどれか。配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○skip()\n  整数型の配列: nxt ← {2, 3, 4, 5, 0}\n  整数型: p ← 1\n  while (p ≠ 0 and nxt[p] ≠ 0)\n    nxt[p] ← nxt[nxt[p]]\n    p ← nxt[p]\n  endwhile"
+    },
+    {
+      "t": "list",
+      "items": [
+        "10，30，50",
+        "20，40",
+        "10，30，40，50",
+        "10，30"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "sns-0104",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "basic",
+  "difficulty": 2,
+  "theme": "hhmm形式の時刻に分を加える",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "関数 f は，時刻を表す整数 t（例：945 は 9時45分）と整数 d を受け取り，d 分後の時刻を同じ形式で返す。f(945, 50) として呼び出したときの戻り値はどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型: t, 整数型: d)\n  整数型: m\n  m ← (t ÷ 100 の商) × 60 + (t mod 100) + d\n  return (m ÷ 60 の商) × 100 + (m mod 60)"
+    },
+    {
+      "t": "list",
+      "items": [
+        "635",
+        "935",
+        "995",
+        "1035"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

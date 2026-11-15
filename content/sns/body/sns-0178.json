@@ -1,0 +1,33 @@
+{
+  "id": "sns-0178",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "numeric",
+  "difficulty": 2,
+  "theme": "割り算の筆算で小数の桁を順に出力する",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 div を div(3, 7) として呼び出したとき，出力される値を，出力された順に並べたものはどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○div(整数型: a, 整数型: b)\n  整数型: i, r ← a\n  for (i を 1 から 4 まで 1 ずつ増やす)\n    r ← r × 10\n    (r ÷ b の商) を出力する\n    r ← r mod b\n  endfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "2 6 4 5",
+        "4 2 8 5",
+        "4 4 4 4",
+        "0 4 2 8"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

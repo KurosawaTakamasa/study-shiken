@@ -1,0 +1,33 @@
+{
+  "id": "sns-0173",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 2,
+  "theme": "正方行列の転置（行と列の入替え）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 transpose は，n 行 n 列の二次元配列 a の行と列を入れ替える。空欄に入る式はどれか。ここで，配列の要素番号は1から始まり，n は3以上とする。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○transpose(整数型の二次元配列: a, 整数型: n)\n  整数型: i, j, t\n  for (i を 1 から n まで 1 ずつ増やす)\n    for (j を {{}} から n まで 1 ずつ増やす)\n      t ← a[i, j]\n      a[i, j] ← a[j, i]\n      a[j, i] ← t\n    endfor\n  endfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "i + 1",
+        "1",
+        "n",
+        "n − i"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

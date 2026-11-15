@@ -1,0 +1,1 @@
+{"questionId": "sns-0023", "language": "python", "computed": "(n + k − 1) ÷ k の商", "answer": "ウ", "options": [{"choice": "ア", "text": "n ÷ k の商", "matches": false}, {"choice": "イ", "text": "(n ÷ k の商) + 1", "matches": false}, {"choice": "ウ", "text": "(n + k − 1) ÷ k の商", "matches": true}, {"choice": "エ", "text": "(n + k) ÷ k の商", "matches": false}], "notes": ""}

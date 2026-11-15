@@ -1,0 +1,1 @@
+{"questionId": "sns-0097", "language": "python", "computed": "pの要素数 > sの要素数", "answer": "ア", "options": [{"choice": "ア", "text": "pの要素数 > sの要素数", "matches": true}, {"choice": "イ", "text": "pの要素数 ≧ sの要素数", "matches": false}, {"choice": "ウ", "text": "pの要素数 < sの要素数", "matches": false}, {"choice": "エ", "text": "pの要素数 = 0", "matches": false}], "notes": ""}

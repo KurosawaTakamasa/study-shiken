@@ -1,0 +1,1 @@
+{"questionId": "sns-0047", "language": "python", "computed": "x ≦ mn[mnの要素数]", "answer": "ウ", "options": [{"choice": "ア", "text": "x < mn[mnの要素数]", "matches": false}, {"choice": "イ", "text": "x ≧ mn[mnの要素数]", "matches": false}, {"choice": "ウ", "text": "x ≦ mn[mnの要素数]", "matches": true}, {"choice": "エ", "text": "x ≦ st[stの要素数]", "matches": false}], "notes": ""}

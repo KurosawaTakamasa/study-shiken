@@ -1,0 +1,33 @@
+{
+  "id": "sns-0030",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "search",
+  "difficulty": 2,
+  "theme": "二分探索で中央を調べる回数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 search を search({3, 8, 12, 17, 21, 26, 30}, 20) として呼び出したとき，★の行を実行する回数はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: search(整数型の配列: a, 整数型: x)\n  整数型: lo ← 1, hi ← aの要素数, m\n  while (lo ≦ hi)\n    m ← (lo + hi) ÷ 2 の商  // ★\n    if (a[m] = x)\n      return m\n    elseif (a[m] < x)\n      lo ← m + 1\n    else\n      hi ← m − 1\n    endif\n  endwhile\n  return 0"
+    },
+    {
+      "t": "list",
+      "items": [
+        "2",
+        "3",
+        "4",
+        "7"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

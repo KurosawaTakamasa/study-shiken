@@ -1,0 +1,1 @@
+{"questionId": "sns-0187", "language": "python", "computed": "a[i − 1] > a[i]", "answer": "ウ", "options": [{"choice": "ア", "text": "a[i − 1] ≧ a[i]", "matches": false}, {"choice": "イ", "text": "a[i − 1] < a[i]", "matches": false}, {"choice": "ウ", "text": "a[i − 1] > a[i]", "matches": true}, {"choice": "エ", "text": "a[i] > a[1]", "matches": false}], "notes": ""}

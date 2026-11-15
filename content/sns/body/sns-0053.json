@@ -1,0 +1,33 @@
+{
+  "id": "sns-0053",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "numeric",
+  "difficulty": 2,
+  "theme": "約数を二つ一組で数える",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f は，n の約数の個数を返す。f(36) として呼び出したとき，「c ← c + 2」の行が実行される回数はどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型: n)\n  整数型: i ← 1, c ← 0\n  while (i × i ≦ n)\n    if (n mod i = 0)\n      if (i × i = n)\n        c ← c + 1\n      else\n        c ← c + 2\n      endif\n    endif\n    i ← i + 1\n  endwhile\n  return c"
+    },
+    {
+      "t": "list",
+      "items": [
+        "4",
+        "5",
+        "6",
+        "9"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

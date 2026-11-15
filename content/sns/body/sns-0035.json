@@ -1,0 +1,33 @@
+{
+  "id": "sns-0035",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "tree-graph",
+  "difficulty": 2,
+  "theme": "2分木の葉の個数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 leaf を leaf(1) として呼び出したときの戻り値はどれか。l[i]，r[i] は，2分木の節 i の左の子，右の子の番号で，0 は子がないことを表す。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型の配列: l ← {2, 4, 0, 5, 7, 0, 0, 0}\n大域: 整数型の配列: r ← {3, 0, 0, 6, 8, 0, 0, 0}\n\n○整数型: leaf(整数型: i)\n  if (i = 0)\n    return 0\n  elseif (l[i] = 0 and r[i] = 0)\n    return 1\n  endif\n  return leaf(l[i]) + leaf(r[i])"
+    },
+    {
+      "t": "list",
+      "items": [
+        "2",
+        "3",
+        "4",
+        "8"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

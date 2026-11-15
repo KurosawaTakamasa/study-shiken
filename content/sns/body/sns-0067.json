@@ -1,0 +1,33 @@
+{
+  "id": "sns-0067",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "numeric",
+  "difficulty": 2,
+  "theme": "8ビットの値を符号付きの整数として読む",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "関数 f は，0〜255 の整数 v を，8ビットの2の補数で表した符号付きの整数として読んだ値を返す。例えば，f(255) は −1 を，f(128) は −128 を返す。空欄に入る式はどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型: v)\n  if (v ≧ 128)\n    return {{}}\n  endif\n  return v"
+    },
+    {
+      "t": "list",
+      "items": [
+        "v − 255",
+        "128 − v",
+        "v − 256",
+        "127 − v"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

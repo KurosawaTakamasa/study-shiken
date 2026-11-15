@@ -1,0 +1,1 @@
+{"questionId": "sns-0042", "language": "python", "computed": "w − sの要素数", "answer": "ウ", "options": [{"choice": "ア", "text": "w", "matches": false}, {"choice": "イ", "text": "sの要素数", "matches": false}, {"choice": "ウ", "text": "w − sの要素数", "matches": true}, {"choice": "エ", "text": "w − sの要素数 + 1", "matches": false}], "notes": ""}

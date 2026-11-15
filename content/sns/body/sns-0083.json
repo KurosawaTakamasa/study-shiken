@@ -1,0 +1,33 @@
+{
+  "id": "sns-0083",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 1,
+  "theme": "末尾の4文字以外を伏せ字にする",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "文字型の配列 s に，会員番号 \"302815769\" の各文字を先頭から順に1文字ずつ格納し，次の手続 mask を mask(s) として呼び出した。実行後の s の要素を先頭から順に並べた文字列はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○mask(文字型の配列: s)\n  整数型: i, n ← sの要素数 − 4\n  for (i を 1 から n まで 1 ずつ増やす)\n    s[i] ← \"X\"\n  endfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "3028XXXXX",
+        "XXXXXX769",
+        "XXXXX5769",
+        "XXXX15769"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

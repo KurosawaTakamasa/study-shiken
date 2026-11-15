@@ -1,0 +1,33 @@
+{
+  "id": "sns-0195",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 3,
+  "theme": "区間への一括加算（差の配列を使う）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 main を実行した後の，大域変数 d の内容はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型の配列: d ← {0, 0, 0, 0, 0, 0}\n○add(整数型: l, 整数型: r, 整数型: v)\n  d[l] ← d[l] + v\n  if (r < 6)\n    d[r + 1] ← d[r + 1] − v\n  endif\n○main()\n  整数型: i\n  add(2, 4, 3)\n  add(3, 6, 2)\n  add(1, 2, 5)\n  for (i を 2 から 6 まで 1 ずつ増やす)\n    d[i] ← d[i] + d[i − 1]\n  endfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "{5, 3, −3, 0, −3, 0}",
+        "{5, 3, 5, 2, 2, 2}",
+        "{5, 8, 5, 5, 2, 2}",
+        "{5, 8, 10, 10, 10, 10}"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "draft"
+}

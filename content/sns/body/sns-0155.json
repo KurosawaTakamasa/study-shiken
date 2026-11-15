@@ -1,0 +1,33 @@
+{
+  "id": "sns-0155",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 2,
+  "theme": "右から3桁ごとの区切り記号",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "数字が1文字ずつ入った文字型の配列 s を，右から3桁ごとに「,」で区切って出力したい。例えば 1234567 なら 1,234,567 と出力する。空欄に入る式はどれか。ここで，出力は間を空けずに続けて書かれ，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○putComma(文字型の配列: s)\n  整数型: i, n ← sの要素数\n  for (i を 1 から n まで 1 ずつ増やす)\n    s[i] を出力する\n    if ({{}})\n      \",\" を出力する\n    endif\n  endfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "i mod 3 = 0",
+        "(n − i) mod 3 = 0",
+        "i < n and (n − i) mod 3 = 0",
+        "i < n and (n − i) mod 3 = 1"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

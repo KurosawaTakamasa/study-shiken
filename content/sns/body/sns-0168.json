@@ -1,0 +1,33 @@
+{
+  "id": "sns-0168",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "recursion",
+  "difficulty": 2,
+  "theme": "区間を二つに分ける再帰の呼出し回数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 split を split(1, 5) として呼び出したとき，split が呼び出される回数は，最初の呼出しを含めて何回か。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○split(整数型: l, 整数型: r)\n  整数型: m\n  if (l ≧ r)\n    return\n  endif\n  m ← (l + r) ÷ 2 の商\n  split(l, m)\n  split(m + 1, r)"
+    },
+    {
+      "t": "list",
+      "items": [
+        "4",
+        "5",
+        "7",
+        "9"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

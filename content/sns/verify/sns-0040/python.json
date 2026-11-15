@@ -1,0 +1,1 @@
+{"questionId": "sns-0040", "language": "python", "computed": "v[i − 1] > v[i]", "answer": "エ", "options": [{"choice": "ア", "text": "v[i − 1] < v[i]", "matches": false}, {"choice": "イ", "text": "v[i − 1] ≧ v[i]", "matches": false}, {"choice": "ウ", "text": "v[1] > v[i]", "matches": false}, {"choice": "エ", "text": "v[i − 1] > v[i]", "matches": true}], "notes": ""}

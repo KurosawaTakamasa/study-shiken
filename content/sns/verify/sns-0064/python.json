@@ -1,0 +1,1 @@
+{"questionId": "sns-0064", "language": "python", "computed": "true，false，true", "answer": "エ", "options": [{"choice": "ア", "text": "false，true，true", "matches": false}, {"choice": "イ", "text": "true，false，false", "matches": false}, {"choice": "ウ", "text": "true，true，true", "matches": false}, {"choice": "エ", "text": "true，false，true", "matches": true}], "notes": ""}

@@ -1,0 +1,1 @@
+{"questionId": "sns-0105", "language": "python", "computed": "i＝7，j＝3", "answer": "ア", "options": [{"choice": "ア", "text": "i＝7，j＝3", "matches": true}, {"choice": "イ", "text": "i＝5，j＝6", "matches": false}, {"choice": "ウ", "text": "i＝9，j＝0", "matches": false}, {"choice": "エ", "text": "i＝3，j＝9", "matches": false}], "notes": ""}

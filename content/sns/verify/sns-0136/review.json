@@ -1,0 +1,1 @@
+{"questionId":"sns-0136","language":"review","computed":"鍵が5ビット長くなると候補の数は2^5＝32倍になり，1秒間に試す数は同じなので，掛かる時間は2時間×32＝64時間になる","answer":"エ","options":[{"choice":"ア","text":"2.25時間","matches":false},{"choice":"イ","text":"10時間","matches":false},{"choice":"ウ","text":"20時間","matches":false},{"choice":"エ","text":"64時間","matches":true}],"notes":""}

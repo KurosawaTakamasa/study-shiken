@@ -1,0 +1,33 @@
+{
+  "id": "sns-0194",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 3,
+  "theme": "過半数を占める値の候補を残す走査",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f({7, 4, 4, 4, 1, 7, 1, 6}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の配列: a)\n  整数型: i, cand ← 0, cnt ← 0\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if (cnt = 0)\n      cand ← a[i]\n      cnt ← 1\n    elseif (a[i] = cand)\n      cnt ← cnt + 1\n    else\n      cnt ← cnt − 1\n    endif\n  endfor\n  return cand"
+    },
+    {
+      "t": "list",
+      "items": [
+        "7",
+        "1",
+        "4",
+        "6"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "draft"
+}

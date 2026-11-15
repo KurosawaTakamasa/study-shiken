@@ -1,0 +1,33 @@
+{
+  "id": "sns-0174",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 2,
+  "theme": "初めて現れる文字かどうかの判定",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 count を count(\"tomato_potato\") として呼び出したとき，/* α */ の行が実行される回数はどれか。ここで，s[i] は s の i 文字目を表す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○count(文字列型: s)\n  整数型: i, j, c ← 0\n  論理型: found\n  for (i を 1 から sの文字数 まで 1 ずつ増やす)\n    found ← false\n    for (j を 1 から i − 1 まで 1 ずつ増やす)\n      if (s[j] = s[i])\n        found ← true\n      endif\n    endfor\n    if (not found)\n      c ← c + 1  /* α */\n    endif\n  endfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "3",
+        "6",
+        "7",
+        "13"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

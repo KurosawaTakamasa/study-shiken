@@ -1,0 +1,33 @@
+{
+  "id": "sns-0048",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "list",
+  "difficulty": 1,
+  "theme": "末尾の要素を見つける条件",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "空でないリストの末尾に，要素 x をつなぐ手続 append である。head は先頭の要素の番号，nxt[i] は要素 i の次の要素の番号で，次がなければ 0 である。{{}} に入れる式はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型: head\n大域: 整数型の配列: nxt\n\n○append(整数型: x)\n  整数型: p ← head\n  while ({{}})\n    p ← nxt[p]\n  endwhile\n  nxt[p] ← x\n  nxt[x] ← 0"
+    },
+    {
+      "t": "list",
+      "items": [
+        "p ≠ 0",
+        "nxt[p] = 0",
+        "p ≠ x",
+        "nxt[p] ≠ 0"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

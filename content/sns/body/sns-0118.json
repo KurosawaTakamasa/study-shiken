@@ -1,0 +1,37 @@
+{
+  "id": "sns-0118",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 2,
+  "theme": "じゃんけんの勝敗を剰余で判定",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "手を 0（グー），1（チョキ），2（パー）で表す。関数 judge は，x が y に勝てば 1，負ければ 2，あいこなら 0 を返す。プログラム中の {{}} に入れる式はどれか。"
+    },
+    {
+      "t": "note",
+      "text": "注 負の数の剰余は 0 以下とする（例：−1 mod 3 は −1）。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: judge(整数型: x, 整数型: y)\n  return {{}}"
+    },
+    {
+      "t": "list",
+      "items": [
+        "(x − y + 3) mod 3",
+        "(y − x + 3) mod 3",
+        "(x + y) mod 3",
+        "(y − x) mod 3"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "sns-0014",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 1,
+  "theme": "母音の文字の個数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f({\"m\", \"e\", \"s\", \"s\", \"a\", \"g\", \"e\"}) として呼び出したとき，プログラム中の if の条件が成り立つ回数はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(文字型の配列: s)\n  整数型: i, cnt ← 0\n  for (i を 1 から sの要素数 まで 1 ずつ増やす)\n    if (s[i] = \"a\" or s[i] = \"i\" or s[i] = \"u\"\n        or s[i] = \"e\" or s[i] = \"o\")\n      cnt ← cnt + 1\n    endif\n  endfor\n  return cnt"
+    },
+    {
+      "t": "list",
+      "items": [
+        "2",
+        "3",
+        "4",
+        "7"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "sns-0159",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "recursion",
+  "difficulty": 2,
+  "theme": "0と1の並びを全て出力する再帰",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 gen を gen(3, \"\") として呼び出したとき，4番目に出力される文字列はどれか。ここで，s + \"0\" は，文字列 s の末尾に \"0\" を連結した文字列を表す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○gen(整数型: n, 文字列型: s)\n  if (n = 0)\n    s を出力する\n  else\n    gen(n − 1, s + \"0\")\n    gen(n − 1, s + \"1\")\n  endif"
+    },
+    {
+      "t": "list",
+      "items": [
+        "\"010\"",
+        "\"100\"",
+        "\"011\"",
+        "\"110\""
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

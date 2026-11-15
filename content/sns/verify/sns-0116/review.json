@@ -1,0 +1,1 @@
+{"questionId":"sns-0116","language":"review","computed":"6人から2人の組を選ぶ組合せの数だけ共通鍵が必要なので，6×5÷2＝15個になる。","answer":"ウ","options":[{"choice":"ア","text":"6個","matches":false},{"choice":"イ","text":"12個","matches":false},{"choice":"ウ","text":"15個","matches":true},{"choice":"エ","text":"30個","matches":false}],"notes":""}

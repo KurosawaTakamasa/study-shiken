@@ -1,0 +1,33 @@
+{
+  "id": "sns-0153",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "numeric",
+  "difficulty": 1,
+  "theme": "4ビットずつで表した2桁の数の変換",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "整数 v は，上位4ビットに十の位，下位4ビットに一の位の数字を入れて，2桁の10進数を表した8ビットの値である。次の関数 f を f(89) として呼び出したときの戻り値はどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型: v)\n  整数型: hi ← v ÷ 16 の商\n  整数型: lo ← v mod 16\n  return hi × 10 + lo"
+    },
+    {
+      "t": "list",
+      "items": [
+        "59",
+        "89",
+        "95",
+        "137"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

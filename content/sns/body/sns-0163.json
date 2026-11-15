@@ -1,0 +1,33 @@
+{
+  "id": "sns-0163",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 3,
+  "theme": "候補と個数で多数派を探す",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 proc を proc({4, 2, 4, 7, 7, 4, 4}) として呼び出したとき，繰返しが終わった時点の cand と cnt の値の組合せはどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○proc(整数型の配列: a)\n  整数型: i, cand ← 0, cnt ← 0\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if (cnt = 0)\n      cand ← a[i]\n      cnt ← 1\n    elseif (a[i] = cand)\n      cnt ← cnt + 1\n    else\n      cnt ← cnt − 1\n    endif\n  endfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "cand：4，cnt：4",
+        "cand：7，cnt：0",
+        "cand：4，cnt：1",
+        "cand：4，cnt：3"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

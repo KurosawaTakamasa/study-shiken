@@ -1,0 +1,33 @@
+{
+  "id": "sns-0113",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "recursion",
+  "difficulty": 2,
+  "theme": "隣へ広がりながら数える再帰",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f({1, 1, 0, 1, 1, 1, 0}, 5) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まり，配列は参照で渡される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の配列: a, 整数型: i)\n  if (i < 1 or i > aの要素数)\n    return 0\n  endif\n  if (a[i] = 0)\n    return 0\n  endif\n  a[i] ← 0\n  return 1 + f(a, i − 1) + f(a, i + 1)"
+    },
+    {
+      "t": "list",
+      "items": [
+        "3",
+        "2",
+        "5",
+        "7"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

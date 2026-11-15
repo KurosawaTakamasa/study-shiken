@@ -1,0 +1,33 @@
+{
+  "id": "sns-0065",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 1,
+  "theme": "3ずつ減らす繰返しの出力",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 proc を実行したとき，出力される値を，出力される順に並べたものはどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○proc()\n  整数型: i, s ← 0\n  for (i を 10 から 1 まで 3 ずつ減らす)\n    i を出力する\n    s ← s + i\n  endfor\n  s を出力する"
+    },
+    {
+      "t": "list",
+      "items": [
+        "10，7，4，21",
+        "10，7，4，1，12",
+        "10，7，4，1，−2，20",
+        "10，7，4，1，22"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

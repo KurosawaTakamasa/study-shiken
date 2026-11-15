@@ -1,0 +1,33 @@
+{
+  "id": "sns-0185",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 3,
+  "theme": "左に回すと一致するずらし幅",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "関数 f は，同じ要素数の文字型の配列 s，t について，s を左に k 文字回す（先頭 k 文字を末尾へ移す）と t に一致する最小の k を返す（例：s が abcde，t が cdeab なら 2）。空欄に入る式はどれか。配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(文字型の配列: s, 文字型の配列: t)\n  整数型: n ← sの要素数, k, i, c\n  for (k を 0 から n − 1 まで 1 ずつ増やす)\n    c ← 0\n    for (i を 1 から n まで 1 ずつ増やす)\n      if (s[{{}}] = t[i])\n        c ← c + 1\n      endif\n    endfor\n    if (c = n)\n      return k\n    endif\n  endfor\n  return −1"
+    },
+    {
+      "t": "list",
+      "items": [
+        "(i + k − 1) mod n + 1",
+        "(i + k) mod n",
+        "(i + k) mod n + 1",
+        "(i − k + n − 1) mod n + 1"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "draft"
+}

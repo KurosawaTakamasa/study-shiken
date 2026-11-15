@@ -1,0 +1,1 @@
+{"questionId": "sns-0189", "language": "python", "computed": "n ÷ 2 + 1", "answer": "ア", "options": [{"choice": "ア", "text": "n ÷ 2 + 1", "matches": true}, {"choice": "イ", "text": "n ÷ 2", "matches": false}, {"choice": "ウ", "text": "n ÷ 2 − 1", "matches": false}, {"choice": "エ", "text": "(n + 1) ÷ 2 の商", "matches": false}], "notes": ""}

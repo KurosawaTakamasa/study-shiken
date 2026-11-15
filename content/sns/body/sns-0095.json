@@ -1,0 +1,33 @@
+{
+  "id": "sns-0095",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 1,
+  "theme": "二つの配列を交互に並べる",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "要素数が同じ配列 a，b から，a[1], b[1], a[2], b[2], … の順に並んだ配列 c を作りたい。c の要素数は a の2倍である。空欄に入る式はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "整数型: i, n ← aの要素数\nfor (i を 1 から n まで 1 ずつ増やす)\n  c[2 × i − 1] ← a[i]\n  c[{{}}] ← b[i]\nendfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "2 × i + 1",
+        "i + n",
+        "2 × i",
+        "2 × i − 2"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

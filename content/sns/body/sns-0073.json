@@ -1,0 +1,33 @@
+{
+  "id": "sns-0073",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "recursion",
+  "difficulty": 1,
+  "theme": "半分にしていく再帰の呼出し回数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 f を f(20) として呼び出したとき，手続 f が呼び出される回数は，最初の呼出しを含めて何回か。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○f(整数型: n)\n  if (n > 1)\n    f(n ÷ 2 の商)\n  endif"
+    },
+    {
+      "t": "list",
+      "items": [
+        "5",
+        "4",
+        "3",
+        "2"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

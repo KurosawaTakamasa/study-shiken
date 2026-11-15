@@ -1,0 +1,33 @@
+{
+  "id": "sns-0128",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "basic",
+  "difficulty": 2,
+  "theme": "10円未満の四捨五入を整数だけで行う",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "関数 r は，正の整数 x の一の位を四捨五入した値を返す。例えば，r(144) は 140 を，r(145) は 150 を返す。{{}} に入れる字句はどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: r(整数型: x)\n  return {{}}"
+    },
+    {
+      "t": "list",
+      "items": [
+        "(x ÷ 10 の商) × 10",
+        "((x + 9) ÷ 10 の商) × 10",
+        "(x + 5) ÷ 10 の商",
+        "((x + 5) ÷ 10 の商) × 10"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

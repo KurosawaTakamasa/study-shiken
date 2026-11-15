@@ -1,0 +1,33 @@
+{
+  "id": "sns-0184",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 2,
+  "theme": "安く買って後で高く売る差額の最大",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "関数 f は，日ごとの価格を並べた配列 a を受け取る。f({6, 9, 4, 10, 2, 8, 9}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の配列: a)\n  整数型: i, lo ← a[1], best ← 0\n  for (i を 2 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] − lo > best)\n      best ← a[i] − lo\n    endif\n    if (a[i] < lo)\n      lo ← a[i]\n    endif\n  endfor\n  return best"
+    },
+    {
+      "t": "list",
+      "items": [
+        "3",
+        "6",
+        "7",
+        "8"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "draft"
+}

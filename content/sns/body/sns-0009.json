@@ -1,0 +1,33 @@
+{
+  "id": "sns-0009",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "basic",
+  "difficulty": 2,
+  "theme": "加算と減算だけでの値の交換",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラムを実行した後の，変数 a，b の値の組合せはどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "整数型: a ← 7, b ← 12\na ← a + b\nb ← a − b\na ← a − b"
+    },
+    {
+      "t": "list",
+      "items": [
+        "a＝12，b＝7",
+        "a＝24，b＝−5",
+        "a＝7，b＝12",
+        "a＝7，b＝7"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

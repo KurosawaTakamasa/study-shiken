@@ -1,0 +1,33 @@
+{
+  "id": "sns-0039",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "numeric",
+  "difficulty": 1,
+  "theme": "倍数を順に調べて最小公倍数を求める",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f(12, 9) として呼び出したときの戻り値はどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型: a, 整数型: b)\n  整数型: m ← a\n  while (m mod b ≠ 0)\n    m ← m + a\n  endwhile\n  return m"
+    },
+    {
+      "t": "list",
+      "items": [
+        "3",
+        "24",
+        "36",
+        "108"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

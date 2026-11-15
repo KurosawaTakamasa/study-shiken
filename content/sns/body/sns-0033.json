@@ -1,0 +1,33 @@
+{
+  "id": "sns-0033",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "stack-queue",
+  "difficulty": 1,
+  "theme": "スタックとキューの間の移し替え",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 proc を proc({5, 8, 2, 6}) として呼び出したとき，出力される値はどれか。ここで，配列の要素番号は1から始まり，st はスタック，q はキューとして使う。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○proc(整数型の配列: st)\n  整数型の配列: q ← {}\n  整数型: i\n  while (stの要素数 > 0)\n    qの末尾 に st[stの要素数] を追加する\n    stの末尾の要素を削除する\n  endwhile\n  for (i を 1 から 2 まで 1 ずつ増やす)\n    stの末尾 に q[1] を追加する\n    qの先頭の要素を削除する\n  endfor\n  st[stの要素数] を出力する"
+    },
+    {
+      "t": "list",
+      "items": [
+        "2",
+        "5",
+        "6",
+        "8"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

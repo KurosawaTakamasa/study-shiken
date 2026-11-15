@@ -1,0 +1,33 @@
+{
+  "id": "sns-0140",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 3,
+  "theme": "輪になって数えて一人ずつ抜ける",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "1番から5番の5人が輪になって並ぶ。次の関数 f は，残っている人を1番から順に数え，k 人目の人を抜けさせることを繰り返す。f(3) の戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型: k)\n  整数型の配列: a ← {1, 1, 1, 1, 1}\n  整数型: i ← 0, c ← 0, rest ← 5\n  while (rest > 0)\n    i ← (i mod 5) + 1\n    c ← c + a[i]\n    if (c = k)\n      a[i] ← 0\n      c ← 0\n      rest ← rest − 1\n    endif\n  endwhile\n  return i"
+    },
+    {
+      "t": "list",
+      "items": [
+        "2",
+        "5",
+        "3",
+        "4"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

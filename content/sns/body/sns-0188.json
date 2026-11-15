@@ -1,0 +1,33 @@
+{
+  "id": "sns-0188",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 2,
+  "theme": "最大値が現れる回数（1回の走査）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f({6, 4, 6, 9, 6, 2, 9, 6}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の配列: a)\n  整数型: i, mx ← a[1], c ← 1\n  for (i を 2 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] > mx)\n      mx ← a[i]\n      c ← 1\n    elseif (a[i] = mx)\n      c ← c + 1\n    endif\n  endfor\n  return c"
+    },
+    {
+      "t": "list",
+      "items": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "draft"
+}

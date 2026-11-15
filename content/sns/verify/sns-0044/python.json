@@ -1,0 +1,1 @@
+{"questionId": "sns-0044", "language": "python", "computed": "a[m] > x", "answer": "エ", "options": [{"choice": "ア", "text": "a[m] < x", "matches": false}, {"choice": "イ", "text": "a[m] ≦ x", "matches": false}, {"choice": "ウ", "text": "a[m] ≧ x", "matches": false}, {"choice": "エ", "text": "a[m] > x", "matches": true}], "notes": ""}

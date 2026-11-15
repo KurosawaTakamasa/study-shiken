@@ -1,0 +1,1 @@
+{"questionId": "sns-0093", "language": "python", "computed": "m = 9 or m = 11", "answer": "ア", "options": [{"choice": "ア", "text": "m = 9 or m = 11", "matches": true}, {"choice": "イ", "text": "m = 9 and m = 11", "matches": false}, {"choice": "ウ", "text": "m = 9 or m = 10", "matches": false}, {"choice": "エ", "text": "m mod 2 = 0", "matches": false}], "notes": ""}

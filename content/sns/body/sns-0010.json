@@ -1,0 +1,33 @@
+{
+  "id": "sns-0010",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 1,
+  "theme": "貯金が目標額に届くまでの月数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f は，貯金額 m が目標額に届くまでの月数を数える。f を呼び出したとき，行 n ← n + 1 が実行される回数はどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f()\n  整数型: m ← 1000, n ← 0\n  while (m < 2000)\n    m ← m + (m ÷ 10 の商) + 200\n    n ← n + 1\n  endwhile\n  return n"
+    },
+    {
+      "t": "list",
+      "items": [
+        "3",
+        "4",
+        "5",
+        "8"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

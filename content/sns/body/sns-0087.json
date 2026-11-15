@@ -1,0 +1,33 @@
+{
+  "id": "sns-0087",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "recursion",
+  "difficulty": 2,
+  "theme": "再帰で書いた二分探索",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "関数 bs は，昇順に整列された配列 a の要素番号 lo〜hi の範囲から x を探し，あればその要素番号を，なければ 0 を返す。空欄に入る式はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: bs(整数型の配列: a, 整数型: x,\n            整数型: lo, 整数型: hi)\n  整数型: m\n  if (lo > hi)\n    return 0\n  endif\n  m ← (lo + hi) ÷ 2 の商\n  if (a[m] = x)\n    return m\n  elseif (a[m] < x)\n    return {{}}\n  else\n    return bs(a, x, lo, m − 1)\n  endif"
+    },
+    {
+      "t": "list",
+      "items": [
+        "bs(a, x, lo, m − 1)",
+        "bs(a, x, m, hi)",
+        "bs(a, x, m + 1, hi)",
+        "bs(a, x, m + 1, hi − 1)"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

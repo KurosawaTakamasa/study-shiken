@@ -1,0 +1,1 @@
+{"questionId": "sns-0012", "language": "python", "computed": "w ← w × 2", "answer": "エ", "options": [{"choice": "ア", "text": "w ← w + 2", "matches": false}, {"choice": "イ", "text": "w ← w × w", "matches": false}, {"choice": "ウ", "text": "v ← v × 2", "matches": false}, {"choice": "エ", "text": "w ← w × 2", "matches": true}], "notes": ""}

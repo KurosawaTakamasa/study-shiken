@@ -1,0 +1,33 @@
+{
+  "id": "sns-0183",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "numeric",
+  "difficulty": 2,
+  "theme": "上限で0に戻るカウンタへの加算",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "0〜255 の値だけを保持できるカウンタ v を想定した次の手続 f を f({100, 60, 250}) として呼び出したときの出力はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○f(整数型の配列: a)\n  整数型: i, v ← 200\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    v ← (v + a[i]) mod 256\n  endfor\n  v を出力する"
+    },
+    {
+      "t": "list",
+      "items": [
+        "44",
+        "98",
+        "100",
+        "255"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "draft"
+}

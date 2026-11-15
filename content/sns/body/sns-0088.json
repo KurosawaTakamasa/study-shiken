@@ -1,0 +1,33 @@
+{
+  "id": "sns-0088",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "stack-queue",
+  "difficulty": 2,
+  "theme": "輪になって一人ずつ抜ける（キュー）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f(7, 2) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型: n, 整数型: k)\n  整数型の配列: q ← {}\n  整数型: i\n  for (i を 1 から n まで 1 ずつ増やす)\n    qの末尾 に i を追加する\n  endfor\n  while (qの要素数 > 1)\n    for (i を 1 から k − 1 まで 1 ずつ増やす)\n      qの末尾 に q[1] を追加する\n      qの先頭の要素を削除する\n    endfor\n    qの先頭の要素を削除する\n  endwhile\n  return q[1]"
+    },
+    {
+      "t": "list",
+      "items": [
+        "3",
+        "4",
+        "6",
+        "7"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

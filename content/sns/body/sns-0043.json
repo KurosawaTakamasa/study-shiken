@@ -1,0 +1,33 @@
+{
+  "id": "sns-0043",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 1,
+  "theme": "昇順に並んだひと続きの区間の個数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f は，配列 a の中に，昇順に並んだひと続きの区間の個数を数える。f({3, 3, 6, 2, 5, 5, 4, 1, 8, 7}) として呼び出したとき，行 c ← c + 1 が実行される回数はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の配列: a)\n  整数型: i, c ← 1\n  for (i を 2 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] < a[i − 1])\n      c ← c + 1\n    endif\n  endfor\n  return c"
+    },
+    {
+      "t": "list",
+      "items": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "sns-0170",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 2,
+  "theme": "偶数か奇数かで増分が変わる繰返し",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を呼び出したときの戻り値はどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f()\n  整数型: i ← 1, c ← 0\n  while (i < 20)\n    if (i mod 2 = 0)\n      i ← i + 3\n    else\n      i ← i × 2\n    endif\n    c ← c + 1\n  endwhile\n  return c"
+    },
+    {
+      "t": "list",
+      "items": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

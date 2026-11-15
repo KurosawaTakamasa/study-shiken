@@ -1,0 +1,33 @@
+{
+  "id": "sns-0132",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 1,
+  "theme": "偶数と奇数の別の配列への振分け",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 h を h({7, 4, 9, 2, 6, 3}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型の配列: h(整数型の配列: a)\n  整数型の配列: ev ← {}, od ← {}\n  整数型: i\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] mod 2 = 0)\n      evの末尾 に a[i] を追加する\n    else\n      odの末尾 に a[i] を追加する\n    endif\n  endfor\n  for (i を 1 から odの要素数 まで 1 ずつ増やす)\n    evの末尾 に od[i] を追加する\n  endfor\n  return ev"
+    },
+    {
+      "t": "list",
+      "items": [
+        "{2, 3, 4, 6, 7, 9}",
+        "{7, 9, 3, 4, 2, 6}",
+        "{4, 2, 3, 7, 9, 6}",
+        "{4, 2, 6, 7, 9, 3}"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

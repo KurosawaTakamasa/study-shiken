@@ -1,0 +1,4 @@
+{
+  "hook": "比較の結果を変数に入れる3行、p・q・r はどうなる？🤔\nnot がどこに掛かるかに注意です。",
+  "altText": "基本情報技術者試験 科目B アルゴリズムの問題。手続 proc のプログラム。整数型の変数 a を 5，b を 8，c を 5 で初期化し，論理型の変数 p，q，r を宣言する。続いて「p に (a < b) を代入する」「q に (a = c) and not p を代入する」「r に p or q を代入する」の3行を順に実行する。実行した直後の p，q，r の値の組合せを，ア false，true，true，イ true，false，false，ウ true，true，true，エ true，false，true から選ぶ。"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "sns-0138",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "stack-queue",
+  "difficulty": 1,
+  "theme": "キューの中身を保ったままの合計",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 total は，キューとして使う配列 q の要素の合計を返し，終了時の q の内容と順序を呼出し前と同じにしたい。空欄に入れる字句はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: total(整数型の配列: q)\n  整数型: i, x, n, s ← 0\n  n ← qの要素数\n  for (i を 1 から n まで 1 ずつ増やす)\n    x ← q[1]\n    qの先頭の要素を削除する\n    s ← s + x\n    {{}}\n  endfor\n  return s"
+    },
+    {
+      "t": "list",
+      "items": [
+        "qの末尾 に s を追加する",
+        "qの末尾 に x を追加する",
+        "qの先頭 に x を追加する",
+        "qの末尾の要素を削除する"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

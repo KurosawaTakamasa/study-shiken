@@ -1,0 +1,33 @@
+{
+  "id": "sns-0064",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "basic",
+  "difficulty": 1,
+  "theme": "論理型の変数への比較結果の代入",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 proc を実行した直後の，変数 p，q，r の値の組合せはどれか。選択肢は，p，q，r の順に示す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○proc()\n  整数型: a ← 5, b ← 8, c ← 5\n  論理型: p, q, r\n  p ← (a < b)\n  q ← (a = c) and not p\n  r ← p or q"
+    },
+    {
+      "t": "list",
+      "items": [
+        "false，true，true",
+        "true，false，false",
+        "true，true，true",
+        "true，false，true"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

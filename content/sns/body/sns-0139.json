@@ -1,0 +1,33 @@
+{
+  "id": "sns-0139",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "basic",
+  "difficulty": 1,
+  "theme": "座席の横と縦の距離の和",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "座席の位置を {行, 列} の配列で表す。次の関数 f を f({2, 7}, {5, 3}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の配列: p, 整数型の配列: q)\n  整数型: dr ← p[1] − q[1]\n  整数型: dc ← p[2] − q[2]\n  if (dr < 0)\n    dr ← −dr\n  endif\n  if (dc < 0)\n    dc ← −dc\n  endif\n  return dr + dc"
+    },
+    {
+      "t": "list",
+      "items": [
+        "1",
+        "12",
+        "7",
+        "−1"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

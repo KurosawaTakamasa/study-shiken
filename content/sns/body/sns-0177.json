@@ -1,0 +1,33 @@
+{
+  "id": "sns-0177",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 2,
+  "theme": "昼に上り夜に下がるときの到達日数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "高さ h の壁を，昼に 4 上り，夜に 2 下がりながら登る。次の関数 climb を climb(11) として呼び出したときの戻り値はどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: climb(整数型: h)\n  整数型: d ← 0, pos ← 0\n  while (pos < h)\n    d ← d + 1\n    pos ← pos + 4\n    if (pos < h)\n      pos ← pos − 2\n    endif\n  endwhile\n  return d"
+    },
+    {
+      "t": "list",
+      "items": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "sns-0120",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 1,
+  "theme": "二次元配列の列ごとの合計",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 g を実行したときに出力される値を，出力される順に並べたものはどれか。ここで，配列の要素番号は1から始まり，a[i, j] は i 行目 j 列目の要素を表す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○g()\n  整数型の二次元配列: a ← {{3, 1, 4}, {2, 6, 5}}\n  整数型: i, j, s\n  for (j を 1 から 3 まで 1 ずつ増やす)\n    s ← 0\n    for (i を 1 から 2 まで 1 ずつ増やす)\n      s ← s + a[i, j]\n    endfor\n    s を出力する\n  endfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "8, 13",
+        "5, 12, 21",
+        "3, 5, 1, 7, 4, 9",
+        "5, 7, 9"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

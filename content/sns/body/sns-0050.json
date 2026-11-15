@@ -1,0 +1,33 @@
+{
+  "id": "sns-0050",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "basic",
+  "difficulty": 2,
+  "theme": "大域変数を書き換える関数の呼出し",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 main を実行したとき，出力される値を順に並べたものはどれか。ここで，total は大域変数であり，どの関数や手続からも読み書きできる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型: total ← 10\n\n○整数型: add(整数型: n)\n  total ← total + n\n  return total\n\n○main()\n  整数型: x, y\n  x ← add(5)\n  y ← add(x)\n  x，y，total の値をこの順に出力する"
+    },
+    {
+      "t": "list",
+      "items": [
+        "15，25，10",
+        "15，30，30",
+        "15，25，25",
+        "15，20，20"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

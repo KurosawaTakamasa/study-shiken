@@ -1,0 +1,33 @@
+{
+  "id": "sns-0024",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 1,
+  "theme": "前判定と後判定の繰返しの違い",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 f を呼び出したとき，出力される値を，出力される順に全て並べたものはどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○f()\n  整数型: n ← 5\n  while (n < 5)\n    n を出力する\n    n ← n + 1\n  endwhile\n  do\n    n を出力する\n    n ← n + 1\n  while (n < 5)"
+    },
+    {
+      "t": "list",
+      "items": [
+        "何も出力されない",
+        "5，5",
+        "5，6",
+        "5"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

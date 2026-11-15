@@ -1,0 +1,33 @@
+{
+  "id": "sns-0023",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "basic",
+  "difficulty": 1,
+  "theme": "必要な箱の数（切上げの割り算）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "関数 boxes は，n 個の品物を1箱に k 個まで詰めるときに必要な箱の数を返す。例えば，boxes(23, 5) は 5，boxes(20, 5) は 4 を返す。{{}} に入れる式はどれか。ここで，n，k は1以上の整数とする。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: boxes(整数型: n, 整数型: k)\n  return {{}}"
+    },
+    {
+      "t": "list",
+      "items": [
+        "n ÷ k の商",
+        "(n ÷ k の商) + 1",
+        "(n + k − 1) ÷ k の商",
+        "(n + k) ÷ k の商"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

@@ -1,0 +1,1 @@
+{"questionId": "sns-0118", "language": "python", "computed": "(y − x + 3) mod 3", "answer": "イ", "options": [{"choice": "ア", "text": "(x − y + 3) mod 3", "matches": false}, {"choice": "イ", "text": "(y − x + 3) mod 3", "matches": true}, {"choice": "ウ", "text": "(x + y) mod 3", "matches": false}, {"choice": "エ", "text": "(y − x) mod 3", "matches": false}], "notes": ""}

@@ -1,0 +1,33 @@
+{
+  "id": "sns-0075",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "list",
+  "difficulty": 1,
+  "theme": "環状のリストを決まった回数進む",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "配列 nxt は，要素番号 p の次の要素の番号を nxt[p] に格納した環状のリストである。次の関数 f を f(4, 7) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型: s, 整数型: k)\n  整数型の配列: nxt ← {4, 1, 2, 5, 3}\n  整数型: i, p ← s\n  for (i を 1 から k まで 1 ずつ増やす)\n    p ← nxt[p]\n  endfor\n  return p"
+    },
+    {
+      "t": "list",
+      "items": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

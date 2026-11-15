@@ -1,0 +1,33 @@
+{
+  "id": "sns-0077",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "tree-graph",
+  "difficulty": 2,
+  "theme": "片方向だけの辺の本数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f({{0, 1, 1, 0}, {1, 0, 0, 0}, {0, 0, 0, 1}, {0, 1, 0, 0}}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の二次元配列: g)\n  整数型: i, j, c ← 0\n  for (i を 1 から 4 まで 1 ずつ増やす)\n    for (j を 1 から 4 まで 1 ずつ増やす)\n      if (g[i][j] = 1 and g[j][i] = 0)\n        c ← c + 1\n      endif\n    endfor\n  endfor\n  return c"
+    },
+    {
+      "t": "list",
+      "items": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

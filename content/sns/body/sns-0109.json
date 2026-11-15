@@ -1,0 +1,33 @@
+{
+  "id": "sns-0109",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 1,
+  "theme": "1文字おきの取出し",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 show を show(\"algorithm\") として呼び出したときに出力される文字を，出力された順に並べたものはどれか。ここで，s[i] は s の i 文字目を表す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○show(文字列型: s)\n  整数型: i\n  for (i を 1 から sの文字数 まで 2 ずつ増やす)\n    s[i] を出力する\n  endfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "agrtm",
+        "loih",
+        "agrt",
+        "algor"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

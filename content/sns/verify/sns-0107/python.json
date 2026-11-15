@@ -1,0 +1,1 @@
+{"questionId": "sns-0107", "language": "python", "computed": "b mod 2 = 1", "answer": "ウ", "options": [{"choice": "ア", "text": "a mod 2 = 1", "matches": false}, {"choice": "イ", "text": "b mod 2 = 0", "matches": false}, {"choice": "ウ", "text": "b mod 2 = 1", "matches": true}, {"choice": "エ", "text": "b > 1", "matches": false}], "notes": ""}

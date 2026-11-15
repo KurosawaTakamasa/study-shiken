@@ -1,0 +1,1 @@
+{"questionId": "sns-0167", "language": "python", "computed": "j > sの文字数", "answer": "ウ", "options": [{"choice": "ア", "text": "j = sの文字数", "matches": false}, {"choice": "イ", "text": "j ≧ sの文字数", "matches": false}, {"choice": "ウ", "text": "j > sの文字数", "matches": true}, {"choice": "エ", "text": "j > tの文字数", "matches": false}], "notes": ""}

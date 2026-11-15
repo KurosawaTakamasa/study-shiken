@@ -1,0 +1,33 @@
+{
+  "id": "sns-0098",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 2,
+  "theme": "往復して両端を確定する整列の1往復",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "手続 shake を，a ＝ {5, 2, 7, 1, 6, 3} として実行した後の a はどれか。swap(a, i, j) は，a[i] と a[j] の値を入れ替える手続である。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○shake(整数型の配列: a)\n  整数型: i, n ← aの要素数\n  for (i を 1 から n − 1 まで 1 ずつ増やす)\n    if (a[i] > a[i + 1])\n      swap(a, i, i + 1)\n    endif\n  endfor\n  for (i を n − 2 から 1 まで 1 ずつ減らす)\n    if (a[i] > a[i + 1])\n      swap(a, i, i + 1)\n    endif\n  endfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "{2, 5, 1, 6, 3, 7}",
+        "{1, 2, 5, 3, 6, 7}",
+        "{1, 2, 3, 5, 6, 7}",
+        "{2, 1, 5, 3, 6, 7}"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

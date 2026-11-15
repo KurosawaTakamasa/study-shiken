@@ -1,0 +1,33 @@
+{
+  "id": "sns-0069",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 1,
+  "theme": "開始位置と長さによる部分の取出し",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 sub を sub({\"k\", \"e\", \"y\", \"b\", \"o\", \"a\", \"r\", \"d\"}, 4, 3) として呼び出したとき，出力される文字を順に並べたものはどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○sub(文字型の配列: s, 整数型: p, 整数型: n)\n  整数型: i\n  for (i を p から p + n − 1 まで 1 ずつ増やす)\n    s[i] を出力する\n  endfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "boa",
+        "boar",
+        "oar",
+        "board"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

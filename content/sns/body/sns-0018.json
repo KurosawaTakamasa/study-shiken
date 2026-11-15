@@ -1,0 +1,33 @@
+{
+  "id": "sns-0018",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "recursion",
+  "difficulty": 1,
+  "theme": "昇順かどうかを確かめる再帰",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "関数 ok は，配列 a の先頭 n 個の要素が昇順（等しい値が続いてもよい）に並んでいれば true を，そうでなければ false を返す。プログラム中の {{}} に入れる正しい答えはどれか。ここで，配列の要素番号は1から始まり，n は1以上とする。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○論理型: ok(整数型の配列: a, 整数型: n)\n  if (n ≦ 1)\n    return true\n  endif\n  if (a[n − 1] > a[n])\n    return false\n  endif\n  return {{}}"
+    },
+    {
+      "t": "list",
+      "items": [
+        "ok(a, n)",
+        "ok(a, n − 1)",
+        "ok(a, n + 1)",
+        "true"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

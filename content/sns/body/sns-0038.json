@@ -1,0 +1,33 @@
+{
+  "id": "sns-0038",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 2,
+  "theme": "増加から減少に変わる山の個数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f({2, 5, 5, 3, 6, 1, 1, 4, 2}) として呼び出したとき，if 文の条件が成り立つ回数はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の配列: a)\n  整数型: i, c ← 0, n ← aの要素数\n  for (i を 2 から n − 1 まで 1 ずつ増やす)\n    if (a[i − 1] < a[i] and a[i] > a[i + 1])\n      c ← c + 1\n    endif\n  endfor\n  return c"
+    },
+    {
+      "t": "list",
+      "items": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

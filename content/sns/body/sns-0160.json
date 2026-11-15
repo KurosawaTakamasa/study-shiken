@@ -1,0 +1,33 @@
+{
+  "id": "sns-0160",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "stack-queue",
+  "difficulty": 3,
+  "theme": "スタックを通した並べ替えで残る個数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f({3, 1, 2, 4}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の配列: b)\n  整数型の配列: s ← {}\n  整数型: i, j ← 1\n  for (i を 1 から bの要素数 まで 1 ずつ増やす)\n    sの末尾 に i を追加する\n    while (sの要素数 > 0 and s[sの要素数] = b[j])\n      sの末尾の要素を削除する\n      j ← j + 1\n    endwhile\n  endfor\n  return sの要素数"
+    },
+    {
+      "t": "list",
+      "items": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

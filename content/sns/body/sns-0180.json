@@ -1,0 +1,33 @@
+{
+  "id": "sns-0180",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 3,
+  "theme": "並べ替えると一致するかの判定",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "文字型の配列 s に \"letter\"，t に \"settle\" の各文字を先頭から順に格納し，次の関数 f を f(s, t) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(文字型の配列: s, 文字型の配列: t)\n  論理型の配列: used ← {(tの要素数)個の false}\n  整数型: i, j, k, c ← 0\n  for (i を 1 から sの要素数 まで 1 ずつ増やす)\n    k ← c\n    for (j を 1 から tの要素数 まで 1 ずつ増やす)\n      if (c = k and not used[j] and s[i] = t[j])\n        used[j] ← true\n        c ← c + 1\n      endif\n    endfor\n  endfor\n  return c"
+    },
+    {
+      "t": "list",
+      "items": [
+        "3",
+        "5",
+        "6",
+        "9"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

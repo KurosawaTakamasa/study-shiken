@@ -1,0 +1,33 @@
+{
+  "id": "sns-0074",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "stack-queue",
+  "difficulty": 1,
+  "theme": "上の二つを取り出して差を積み直す",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "配列 st をスタックとして使い，末尾を上とする。次の関数 f を f({5, 1, 2}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の配列: st)\n  整数型: x, y\n  while (stの要素数 ≧ 2)\n    x ← st[stの要素数]\n    stの末尾の要素を削除する\n    y ← st[stの要素数]\n    stの末尾の要素を削除する\n    stの末尾 に x − y を追加する\n  endwhile\n  return st[1]"
+    },
+    {
+      "t": "list",
+      "items": [
+        "−6",
+        "−4",
+        "−2",
+        "6"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

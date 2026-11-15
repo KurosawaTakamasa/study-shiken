@@ -1,0 +1,33 @@
+{
+  "id": "sns-0034",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "list",
+  "difficulty": 2,
+  "theme": "単方向リストの向きを逆にする",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 rev を，nxt が {3, 0, 4, 2} の状態で rev(nxt, 1) として呼び出した。実行後の nxt はどれか。nxt[i] は要素 i の次の要素の番号で，0 は次がないことを表す。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○rev(整数型の配列: nxt, 整数型: head)\n  整数型: prev ← 0, cur ← head, n\n  while (cur ≠ 0)\n    n ← nxt[cur]\n    nxt[cur] ← prev\n    prev ← cur\n    cur ← n\n  endwhile"
+    },
+    {
+      "t": "list",
+      "items": [
+        "{0, 0, 4, 2}",
+        "{0, 4, 1, 3}",
+        "{1, 2, 3, 4}",
+        "{2, 4, 0, 3}"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

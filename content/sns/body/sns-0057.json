@@ -1,0 +1,33 @@
+{
+  "id": "sns-0057",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 1,
+  "theme": "置き場所の配列を使った並べ替え",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 f を，a が {40, 10, 30, 20}，r が {2, 4, 1, 3} の状態で f(a, r) として呼び出した。実行後の a はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○f(整数型の配列: a, 整数型の配列: r)\n  整数型の配列: b ← {aの要素数個の未定義の値}\n  整数型: i\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    b[r[i]] ← a[i]\n  endfor\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    a[i] ← b[i]\n  endfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "{30, 40, 20, 10}",
+        "{10, 20, 40, 30}",
+        "{10, 20, 30, 40}",
+        "{40, 30, 20, 10}"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

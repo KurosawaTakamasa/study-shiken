@@ -1,0 +1,33 @@
+{
+  "id": "sns-0019",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "stack-queue",
+  "difficulty": 1,
+  "theme": "取り出した値を加工して戻すキュー",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 proc を実行した後の，キュー q の内容（先頭から順）はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○proc()\n  整数型の配列: q ← {3, 4, 5}\n  整数型: i, x\n  for (i を 1 から 4 まで 1 ずつ増やす)\n    x ← q[1]\n    qの先頭の要素を削除する\n    if (x mod 2 = 1)\n      qの末尾 に x + 1 を追加する\n    endif\n  endfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "{4}",
+        "{4, 6}",
+        "{6}",
+        "{4, 6, 4}"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

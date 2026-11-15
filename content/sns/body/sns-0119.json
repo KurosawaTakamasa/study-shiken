@@ -1,0 +1,33 @@
+{
+  "id": "sns-0119",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "numeric",
+  "difficulty": 2,
+  "theme": "4桁の整数の桁を右に回す",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f(3072, 4) として呼び出したときの戻り値はどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型: n, 整数型: k)\n  整数型: i\n  for (i を 1 から k まで 1 ずつ増やす)\n    n ← (n mod 10) × 1000 + n ÷ 10 の商\n  endfor\n  return n"
+    },
+    {
+      "t": "list",
+      "items": [
+        "372",
+        "723",
+        "3072",
+        "7230"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

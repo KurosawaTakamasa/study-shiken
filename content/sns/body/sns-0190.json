@@ -1,0 +1,33 @@
+{
+  "id": "sns-0190",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 2,
+  "theme": "使われていない最小の番号",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f({3, 1, 8, 2, 5, 1}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の配列: a)\n  論理型の配列: used ← {6個の false}\n  整数型: i\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] ≧ 1 and a[i] ≦ 6)\n      used[a[i]] ← true\n    endif\n  endfor\n  for (i を 1 から 6 まで 1 ずつ増やす)\n    if (not used[i])\n      return i\n    endif\n  endfor\n  return 7"
+    },
+    {
+      "t": "list",
+      "items": [
+        "6",
+        "4",
+        "9",
+        "5"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "draft"
+}

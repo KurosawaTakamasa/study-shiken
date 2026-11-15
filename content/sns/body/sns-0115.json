@@ -1,0 +1,33 @@
+{
+  "id": "sns-0115",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "tree-graph",
+  "difficulty": 1,
+  "theme": "道順が辺でつながっているかの確認",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "関数 check は，隣接行列 g（辺があれば 1，なければ 0）と，通る頂点を順に入れた配列 p を受け取り，隣り合う頂点の間に辺がない最初の位置を返す（なければ 0）。プログラム中の {{}} に入れる式はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: check(整数型の二次元配列: g,\n               整数型の配列: p)\n  整数型: i, n ← pの要素数\n  for (i を 1 から n − 1 まで 1 ずつ増やす)\n    if ({{}})\n      return i\n    endif\n  endfor\n  return 0"
+    },
+    {
+      "t": "list",
+      "items": [
+        "g[i][i + 1] = 0",
+        "g[p[i]][p[i]] = 0",
+        "g[p[i]][p[i + 1]] = 0",
+        "g[p[i]][p[i + 1]] = 1"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

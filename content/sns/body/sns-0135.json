@@ -1,0 +1,33 @@
+{
+  "id": "sns-0135",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "search",
+  "difficulty": 1,
+  "theme": "初めて2回目に現れる値",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f({9, 6, 2, 6, 9, 1}) として呼び出したときの戻り値はどれか。ここで，配列 a の要素は1以上9以下の整数であり，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の配列: a)\n  論理型の配列: seen ← {9個の false}\n  整数型: i\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if (seen[a[i]])\n      return a[i]\n    endif\n    seen[a[i]] ← true\n  endfor\n  return 0"
+    },
+    {
+      "t": "list",
+      "items": [
+        "0",
+        "4",
+        "6",
+        "9"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

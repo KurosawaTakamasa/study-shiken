@@ -1,0 +1,67 @@
+{
+  "id": "sns-0064",
+  "answer": "エ",
+  "aim": "比較の結果（true か false）を論理型の変数に代入する処理で，not が掛かる範囲と，代入済みの変数を次の式で使うことを確認します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "比較の式は，成り立てば true，成り立たなければ false になります。a ＝ 5，b ＝ 8，c ＝ 5 として，上の行から順に計算します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "行",
+        "式の計算",
+        "代入される値"
+      ],
+      "rows": [
+        [
+          "p ← (a < b)",
+          "5 < 8 は成り立つ",
+          "p ＝ true"
+        ],
+        [
+          "q ← (a = c) and not p",
+          "(5 = 5) は true，not p は false。true and false",
+          "q ＝ false"
+        ],
+        [
+          "r ← p or q",
+          "true or false",
+          "r ＝ true"
+        ]
+      ],
+      "center": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "t": "p",
+      "text": "not は，すぐ後ろの p だけに掛かります。p は true なので not p は false になり，and は両方が true のときだけ true なので，q は false です。"
+    },
+    {
+      "t": "p",
+      "text": "r の計算には，代入が済んだ p（true）と q（false）を使います。or はどちらかが true なら true なので，r は true です。答えは **true，false，true** です。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "ア",
+      "p を a > b の結果と読み違えた誤りです。5 < 8 は成り立つので，p は true です。p が false だとすると，q は true，r は true になります。"
+    ],
+    [
+      "イ",
+      "p と q は合っていますが，r の or を and と読んだ誤りです。or は，一方が true なら true になります。"
+    ],
+    [
+      "ウ",
+      "not を見落として q ← (a = c) and p と読んだ誤りです。not p は false なので，q は false になります。"
+    ],
+    [
+      "エ",
+      "p は 5 < 8 で true，q は true and false で false，r は true or false で true です。"
+    ]
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "sns-0125",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "recursion",
+  "difficulty": 1,
+  "theme": "途中の結果を引数で渡す再帰",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f(3, 0) として呼び出したときの戻り値はどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型: n, 整数型: acc)\n  if (n = 0)\n    return acc\n  endif\n  return f(n − 1, acc × 2 + n)"
+    },
+    {
+      "t": "list",
+      "items": [
+        "8",
+        "11",
+        "17",
+        "34"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

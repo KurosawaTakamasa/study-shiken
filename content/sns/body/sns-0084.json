@@ -1,0 +1,33 @@
+{
+  "id": "sns-0084",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 1,
+  "theme": "整列済みの配列の両端から交互の取出し",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 f を f({1, 3, 4, 6, 8, 9, 12}) として呼び出したとき，出力される値を出力される順に並べたものはどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○f(整数型の配列: a)\n  整数型: l ← 1, r ← aの要素数\n  while (l < r)\n    a[l] を出力する\n    a[r] を出力する\n    l ← l + 1\n    r ← r − 1\n  endwhile\n  if (l = r)\n    a[l] を出力する\n  endif"
+    },
+    {
+      "t": "list",
+      "items": [
+        "1, 12, 3, 9, 4, 8",
+        "1, 12, 3, 9, 4, 8, 6, 6",
+        "12, 1, 9, 3, 8, 4, 6",
+        "1, 12, 3, 9, 4, 8, 6"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

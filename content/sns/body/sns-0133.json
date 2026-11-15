@@ -1,0 +1,33 @@
+{
+  "id": "sns-0133",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 2,
+  "theme": "前後の空白を除いた部分の文字数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f(\"__ab__cd___\") として呼び出したときの戻り値はどれか。ここで，\"_\" は空白を表し，s[i] は文字列 s の i 文字目を表す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(文字列型: s)\n  整数型: l ← 1, r ← sの文字数\n  while (s[l] = \"_\")\n    l ← l + 1\n  endwhile\n  while (s[r] = \"_\")\n    r ← r − 1\n  endwhile\n  return r − l + 1"
+    },
+    {
+      "t": "list",
+      "items": [
+        "6",
+        "5",
+        "4",
+        "9"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

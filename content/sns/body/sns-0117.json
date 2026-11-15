@@ -1,0 +1,33 @@
+{
+  "id": "sns-0117",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "basic",
+  "difficulty": 1,
+  "theme": "当番を順に回す次の番号",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "1 番から n 番までの n 人が番号順に当番をし，n 番の次は 1 番に戻る。関数 next が，今の当番の番号 k（1 ≦ k ≦ n）から，次の当番の番号を返すようにしたい。プログラム中の {{}} に入れる式はどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: next(整数型: k, 整数型: n)\n  return {{}}"
+    },
+    {
+      "t": "list",
+      "items": [
+        "k mod n + 1",
+        "(k + 1) mod n",
+        "(k + 1) mod n + 1",
+        "(k − 1) mod n + 1"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "sns-0167",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 2,
+  "theme": "文字を順に拾って作れるかの判定",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "関数 f は，文字列 t から文字をいくつか取り除くと文字列 s になるとき true を，ならないとき false を返す（例：f(\"ace\", \"abcde\") は true）。{{}} に入れる字句はどれか。s[i] は s の i 文字目である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○論理型: f(文字列型: s, 文字列型: t)\n  整数型: i, j ← 1\n  for (i を 1 から tの文字数 まで 1 ずつ増やす)\n    if (j ≦ sの文字数 and t[i] = s[j])\n      j ← j + 1\n    endif\n  endfor\n  return {{}}"
+    },
+    {
+      "t": "list",
+      "items": [
+        "j = sの文字数",
+        "j ≧ sの文字数",
+        "j > sの文字数",
+        "j > tの文字数"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

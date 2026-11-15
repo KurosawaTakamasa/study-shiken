@@ -1,0 +1,33 @@
+{
+  "id": "sns-0049",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "tree-graph",
+  "difficulty": 1,
+  "theme": "2分探索木の探索で通る節",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "節 p の値を v[p]，左の子を l[p]，右の子を r[p]（子がなければ 0）で表した2分探索木を，節 p からたどる。search(45, 1) を実行したとき，出力される値を順に並べたものはどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○search(整数型: x, 整数型: p)\n  整数型の配列: v ← {50, 30, 70, 20, 40, 80}\n  整数型の配列: l ← {2, 4, 0, 0, 0, 0}\n  整数型の配列: r ← {3, 5, 6, 0, 0, 0}\n  while (p ≠ 0)\n    v[p] を出力する\n    if (x = v[p])\n      return\n    elseif (x < v[p])\n      p ← l[p]\n    else\n      p ← r[p]\n    endif\n  endwhile"
+    },
+    {
+      "t": "list",
+      "items": [
+        "50，30，40",
+        "50，30",
+        "50，30，20",
+        "50，70，80"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

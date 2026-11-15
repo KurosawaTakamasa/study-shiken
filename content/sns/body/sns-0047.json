@@ -1,0 +1,33 @@
+{
+  "id": "sns-0047",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "stack-queue",
+  "difficulty": 2,
+  "theme": "最小値を覚えておく補助スタック",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "手続 push と pop で，スタック st に値を積み降ろしする。st が空でない間，mn の末尾の値が常に st の中の最小値になるようにしたい。{{}} に入れる式はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型の配列: st ← {}, mn ← {}\n\n○push(整数型: x)\n  stの末尾 に x を追加する\n  if (mnの要素数 = 0 or {{}})\n    mnの末尾 に x を追加する\n  endif\n\n○pop()\n  if (st[stの要素数] = mn[mnの要素数])\n    mnの末尾の要素を削除する\n  endif\n  stの末尾の要素を削除する"
+    },
+    {
+      "t": "list",
+      "items": [
+        "x < mn[mnの要素数]",
+        "x ≧ mn[mnの要素数]",
+        "x ≦ mn[mnの要素数]",
+        "x ≦ st[stの要素数]"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

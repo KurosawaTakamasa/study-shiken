@@ -1,0 +1,33 @@
+{
+  "id": "sns-0150",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "basic",
+  "difficulty": 2,
+  "theme": "行と列から通し番号を求める",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "横に w 席ずつ並ぶ会場で，r 行目 c 列目の席に，1行目の左端から順に 1，2，… と通し番号を付ける（行も列も1から数える）。例えば，w が 6 のとき2行目3列目は 9 である。関数 seatNo がこの番号を返すとき，空欄に入れる式はどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: seatNo(整数型: r, 整数型: c, 整数型: w)\n  return {{}}"
+    },
+    {
+      "t": "list",
+      "items": [
+        "r × w + c",
+        "(r − 1) × w + c",
+        "(r − 1) × w + c − 1",
+        "(c − 1) × w + r"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

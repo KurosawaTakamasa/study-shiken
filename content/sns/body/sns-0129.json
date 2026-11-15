@@ -1,0 +1,33 @@
+{
+  "id": "sns-0129",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 1,
+  "theme": "残高が足りない引出しを飛ばす",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f(500, {300, 400, 150, 100, 50}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型: b, 整数型の配列: a)\n  整数型: i\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if (b ≧ a[i])\n      b ← b − a[i]\n    endif\n  endfor\n  return b"
+    },
+    {
+      "t": "list",
+      "items": [
+        "0",
+        "50",
+        "200",
+        "−500"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

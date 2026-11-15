@@ -1,0 +1,1 @@
+{"questionId": "sns-0095", "language": "python", "computed": "2 × i", "answer": "ウ", "options": [{"choice": "ア", "text": "2 × i + 1", "matches": false}, {"choice": "イ", "text": "i + n", "matches": false}, {"choice": "ウ", "text": "2 × i", "matches": true}, {"choice": "エ", "text": "2 × i − 2", "matches": false}], "notes": ""}

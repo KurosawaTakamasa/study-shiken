@@ -1,0 +1,33 @@
+{
+  "id": "sns-0110",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 2,
+  "theme": "上位3件だけを保つ配列の更新",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "大域変数 top は，大きい順に3つの値を保つ。手続 put を put(40)，put(70)，put(55)，put(70)，put(30)，put(62) の順に呼んだ後の top[1]〜top[3] の値はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型の配列: top ← {0, 0, 0}\n○put(整数型: x)\n  整数型: j, w\n  if (x > top[3])\n    top[3] ← x\n    for (j を 3 から 2 まで 1 ずつ減らす)\n      if (top[j] > top[j − 1])\n        w ← top[j]\n        top[j] ← top[j − 1]\n        top[j − 1] ← w\n      endif\n    endfor\n  endif"
+    },
+    {
+      "t": "list",
+      "items": [
+        "70, 62, 55",
+        "70, 70, 62",
+        "70, 30, 62",
+        "62, 70, 70"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "sns-0158",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "search",
+  "difficulty": 2,
+  "theme": "補間探索で最初に調べる位置",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "値の大きさから位置を見積もる探索で，最初に調べる位置 p を次のプログラムで求める。a が {2, 5, 9, 14, 20, 30, 61, 80, 98}，x が 30 のとき，実行後の p の値はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "整数型: lo ← 1, hi ← aの要素数, d, p\nd ← (x − a[lo]) × (hi − lo)\np ← lo + (d ÷ (a[hi] − a[lo]) の商)"
+    },
+    {
+      "t": "list",
+      "items": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

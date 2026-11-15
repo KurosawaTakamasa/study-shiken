@@ -1,0 +1,33 @@
+{
+  "id": "sns-0134",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 2,
+  "theme": "一つ戻りながら進む整列（ノームソート）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 sort が，配列 a の要素を昇順に整列するようにしたい。空欄に入れる字句はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○sort(整数型の配列: a)\n  整数型: p ← 2\n  while (p ≦ aの要素数)\n    if (p = 1)\n      p ← 2\n    elseif (a[p − 1] ≦ a[p])\n      p ← p + 1\n    else\n      a[p − 1] と a[p] の値を入れ替える\n      p ← {{}}\n    endif\n  endwhile"
+    },
+    {
+      "t": "list",
+      "items": [
+        "p + 1",
+        "p − 1",
+        "p",
+        "aの要素数"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

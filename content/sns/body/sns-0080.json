@@ -1,0 +1,33 @@
+{
+  "id": "sns-0080",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "numeric",
+  "difficulty": 2,
+  "theme": "階乗の末尾に並ぶ0の個数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f(60) として呼び出したときの戻り値はどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型: n)\n  整数型: c ← 0\n  while (n ≧ 5)\n    n ← n ÷ 5 の商\n    c ← c + n\n  endwhile\n  return c"
+    },
+    {
+      "t": "list",
+      "items": [
+        "2",
+        "6",
+        "12",
+        "14"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

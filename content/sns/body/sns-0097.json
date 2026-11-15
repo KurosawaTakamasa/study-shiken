@@ -1,0 +1,33 @@
+{
+  "id": "sns-0097",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 1,
+  "theme": "前方一致の判定",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "関数 f は，s の先頭が p と一致するとき（s と p が同じ場合を含む）true を，そうでないとき false を返す。配列の範囲外は参照しない。空欄に入る条件はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○論理型: f(文字型の配列: s, 文字型の配列: p)\n  整数型: i\n  if ({{}})\n    return false\n  endif\n  for (i を 1 から pの要素数 まで 1 ずつ増やす)\n    if (s[i] ≠ p[i])\n      return false\n    endif\n  endfor\n  return true"
+    },
+    {
+      "t": "list",
+      "items": [
+        "pの要素数 > sの要素数",
+        "pの要素数 ≧ sの要素数",
+        "pの要素数 < sの要素数",
+        "pの要素数 = 0"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

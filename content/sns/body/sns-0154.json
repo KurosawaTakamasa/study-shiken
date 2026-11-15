@@ -1,0 +1,33 @@
+{
+  "id": "sns-0154",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 2,
+  "theme": "配列の前半と後半の入替え",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 swapHalf を swapHalf({1, 2, 3, 4, 5, 6, 7}) として呼び出したとき，実行後の配列の内容はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○swapHalf(整数型の配列: a)\n  整数型: i, t, n ← aの要素数\n  整数型: h ← n ÷ 2 の商\n  for (i を 1 から h まで 1 ずつ増やす)\n    t ← a[i]\n    a[i] ← a[i + n − h]\n    a[i + n − h] ← t\n  endfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "{4, 5, 6, 1, 2, 3, 7}",
+        "{5, 6, 7, 4, 1, 2, 3}",
+        "{4, 5, 6, 7, 1, 2, 3}",
+        "{7, 6, 5, 4, 3, 2, 1}"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

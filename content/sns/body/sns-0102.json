@@ -1,0 +1,33 @@
+{
+  "id": "sns-0102",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "stack-queue",
+  "difficulty": 2,
+  "theme": "大きい値が来たら取り除く回数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 proc を proc({5, 5, 2, 1, 4, 3}) として呼び出したとき，「top ← top − 1」の行を実行する回数はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○proc(整数型の配列: a)\n  整数型の配列: st ← {aの要素数個の未定義の値}\n  整数型: i, top ← 0\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    while (top > 0 and st[top] < a[i])\n      top ← top − 1\n    endwhile\n    top ← top + 1\n    st[top] ← a[i]\n  endfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

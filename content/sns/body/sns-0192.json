@@ -1,0 +1,33 @@
+{
+  "id": "sns-0192",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 2,
+  "theme": "左側の和と右側の和が等しい位置",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "関数 f は，a[i] より左の要素の和と右の要素の和が等しい最初の i を返す（なければ 0）。例えば，f({2, 5, 1, 4, 3}) は 3 を返す。プログラム中の空欄に入れる式はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の配列: a)\n  整数型: i, total ← 0, left ← 0\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    total ← total + a[i]\n  endfor\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if ({{}})\n      return i\n    endif\n    left ← left + a[i]\n  endfor\n  return 0"
+    },
+    {
+      "t": "list",
+      "items": [
+        "left = total − left",
+        "left × 2 = total + a[i]",
+        "left = total − a[i]",
+        "left = total − left − a[i]"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "draft"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "sns-0052",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 2,
+  "theme": "上限と下限で切り替わる運転状態",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f({24, 27, 29, 26, 25, 23, 28, 30, 22}) として呼び出したとき，「c ← c + 1」の行が実行される回数はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の配列: t)\n  整数型: i, c ← 0\n  論理型: on ← false\n  for (i を 1 から tの要素数 まで 1 ずつ増やす)\n    if ((not on) and (t[i] ≧ 28))\n      on ← true\n      c ← c + 1\n    elseif (on and (t[i] ≦ 24))\n      on ← false\n    endif\n  endfor\n  return c"
+    },
+    {
+      "t": "list",
+      "items": [
+        "6",
+        "4",
+        "3",
+        "2"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

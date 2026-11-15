@@ -1,0 +1,1 @@
+{"questionId": "sns-0079", "language": "python", "computed": "a = b or b = c", "answer": "ウ", "options": [{"choice": "ア", "text": "a = b and b = c", "matches": false}, {"choice": "イ", "text": "a = b", "matches": false}, {"choice": "ウ", "text": "a = b or b = c", "matches": true}, {"choice": "エ", "text": "a ≠ c", "matches": false}], "notes": ""}

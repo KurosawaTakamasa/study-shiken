@@ -1,0 +1,25 @@
+{
+  "id": "sns-0051",
+  "source": "original",
+  "category": "security",
+  "subCategory": "threat",
+  "difficulty": 1,
+  "theme": "二重の拡張子をもつ添付ファイル",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "I社には，電子メールの添付ファイルについて，次の規程がある。「拡張子が exe，js，scr のいずれかである添付ファイルは，開かずに情報システム課へ転送する。拡張子は，ファイル名の最後のピリオドより後ろの部分で判断する。」I社の社員に，次の名前の添付ファイルが届いた。規程に照らして，開かずに情報システム課へ転送するものはどれか。"
+    },
+    {
+      "t": "list",
+      "items": [
+        "exe説明書.pdf",
+        "請求書.scr.txt",
+        "見積書.pdf.exe",
+        "js入門.docx"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "sns-0015",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 1,
+  "theme": "三つの変数の比較と交換による整列",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 proc を呼び出して，最後の行まで実行し終えたときの，変数 a，b，c の値の組合せはどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○proc()\n  整数型: a ← 8, b ← 5, c ← 2, t\n  if (a > b)\n    t ← a\n    a ← b\n    b ← t\n  endif\n  if (b > c)\n    t ← b\n    b ← c\n    c ← t\n  endif"
+    },
+    {
+      "t": "list",
+      "items": [
+        "a = 5, b = 2, c = 8",
+        "a = 2, b = 5, c = 8",
+        "a = 5, b = 8, c = 2",
+        "a = 8, b = 5, c = 2"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

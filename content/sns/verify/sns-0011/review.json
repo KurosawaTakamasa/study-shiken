@@ -1,0 +1,1 @@
+{"questionId":"sns-0011","language":"review","computed":"リスク値は顧客名簿 3×2×1＝6，製品の設計図 3×3×1＝9，受注管理システム 2×3×2＝12，社内報 1×3×3＝9。12以上は受注管理システムだけである。","answer":"ウ","options":[{"choice":"ア","text":"顧客名簿","matches":false},{"choice":"イ","text":"製品の設計図","matches":false},{"choice":"ウ","text":"受注管理システム","matches":true},{"choice":"エ","text":"社内報","matches":false}],"notes":""}

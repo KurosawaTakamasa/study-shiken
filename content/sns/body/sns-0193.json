@@ -1,0 +1,33 @@
+{
+  "id": "sns-0193",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 2,
+  "theme": "右側に自分以上の値がない要素",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 proc を proc({8, 3, 6, 6, 2, 5, 1}) として呼び出したとき，出力される値を，出力される順に全て並べたものはどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○proc(整数型の配列: a)\n  整数型: i, mx ← 0\n  for (i を aの要素数 から 1 まで 1 ずつ減らす)\n    if (a[i] > mx)\n      a[i] を出力する\n      mx ← a[i]\n    endif\n  endfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "1，5，6，8",
+        "8，6，5，1",
+        "1，5，6，6，8",
+        "8"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "draft"
+}

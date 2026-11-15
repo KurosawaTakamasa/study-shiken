@@ -1,0 +1,1 @@
+{"questionId": "sns-0072", "language": "python", "computed": "c = k", "answer": "エ", "options": [{"choice": "ア", "text": "c > k", "matches": false}, {"choice": "イ", "text": "c + 1 = k", "matches": false}, {"choice": "ウ", "text": "i = k", "matches": false}, {"choice": "エ", "text": "c = k", "matches": true}], "notes": ""}

@@ -1,0 +1,33 @@
+{
+  "id": "sns-0157",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 3,
+  "theme": "3種類の値を1回の走査で三つに分ける",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "sort3({2, 0, 1, 2, 0, 1, 0}) を実行したとき，手続 swap が呼び出される回数はどれか。ここで，swap(a, i, j) は a[i] と a[j] を入れ替える手続であり，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○sort3(整数型の配列: a)\n  整数型: lo ← 1, mid ← 1, hi ← aの要素数\n  while (mid ≦ hi)\n    if (a[mid] = 0)\n      swap(a, lo, mid)\n      lo ← lo + 1\n      mid ← mid + 1\n    elseif (a[mid] = 2)\n      swap(a, mid, hi)\n      hi ← hi − 1\n    else\n      mid ← mid + 1\n    endif\n  endwhile"
+    },
+    {
+      "t": "list",
+      "items": [
+        "3",
+        "4",
+        "5",
+        "7"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

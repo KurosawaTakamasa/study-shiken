@@ -1,0 +1,33 @@
+{
+  "id": "sns-0029",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 1,
+  "theme": "全ての組を比べる交換法で降順にする",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 sortDesc は，配列 a を降順（値の大きい順）に整列する。プログラム中の {{}} に入れる式はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○sortDesc(整数型の配列: a)\n  整数型: i, j, t, n ← aの要素数\n  for (i を 1 から n − 1 まで 1 ずつ増やす)\n    for (j を i + 1 から n まで 1 ずつ増やす)\n      if ({{}})\n        t ← a[i]\n        a[i] ← a[j]\n        a[j] ← t\n      endif\n    endfor\n  endfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "a[i] < a[j]",
+        "a[i] > a[j]",
+        "a[j] < a[j − 1]",
+        "a[i] ≠ a[j]"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

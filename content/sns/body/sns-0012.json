@@ -1,0 +1,33 @@
+{
+  "id": "sns-0012",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "numeric",
+  "difficulty": 1,
+  "theme": "桁の重みを2倍にしながら10進数に直す",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "関数 f は，2進数の各桁を下位の桁から順に格納した配列 b を受け取り，その値を10進数で返す。例えば，f({1, 0, 0, 1}) は 9 を返す。{{}} に入れる字句はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型の配列: b)\n  整数型: i, v ← 0, w ← 1\n  for (i を 1 から bの要素数 まで 1 ずつ増やす)\n    v ← v + b[i] × w\n    {{}}\n  endfor\n  return v"
+    },
+    {
+      "t": "list",
+      "items": [
+        "w ← w + 2",
+        "w ← w × w",
+        "v ← v × 2",
+        "w ← w × 2"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

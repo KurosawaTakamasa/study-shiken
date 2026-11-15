@@ -1,0 +1,1 @@
+{"questionId": "sns-0057", "language": "python", "computed": "{30, 40, 20, 10}", "answer": "ア", "options": [{"choice": "ア", "text": "{30, 40, 20, 10}", "matches": true}, {"choice": "イ", "text": "{10, 20, 40, 30}", "matches": false}, {"choice": "ウ", "text": "{10, 20, 30, 40}", "matches": false}, {"choice": "エ", "text": "{40, 30, 20, 10}", "matches": false}], "notes": ""}

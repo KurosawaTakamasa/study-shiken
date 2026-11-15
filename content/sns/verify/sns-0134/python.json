@@ -1,0 +1,1 @@
+{"questionId": "sns-0134", "language": "python", "computed": "p − 1", "answer": "イ", "options": [{"choice": "ア", "text": "p + 1", "matches": false}, {"choice": "イ", "text": "p − 1", "matches": true}, {"choice": "ウ", "text": "p", "matches": false}, {"choice": "エ", "text": "aの要素数", "matches": false}], "notes": ""}

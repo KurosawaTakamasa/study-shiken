@@ -1,0 +1,33 @@
+{
+  "id": "sns-0037",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "basic",
+  "difficulty": 1,
+  "theme": "割引後の端数の切捨てと計算の順",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "単価 p 円の商品を n 個買ったときの，15%引き後の金額を求める関数 f がある。f(130, 3) として呼び出したときの戻り値はどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型: p, 整数型: n)\n  整数型: t, d\n  t ← p × n\n  d ← (t × 15) ÷ 100 の商\n  return t − d"
+    },
+    {
+      "t": "list",
+      "items": [
+        "332",
+        "333",
+        "345",
+        "390"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

@@ -1,0 +1,1 @@
+{"questionId": "sns-0103", "language": "python", "computed": "i ÷ 2 の商", "answer": "ウ", "options": [{"choice": "ア", "text": "i − 1", "matches": false}, {"choice": "イ", "text": "i × 2", "matches": false}, {"choice": "ウ", "text": "i ÷ 2 の商", "matches": true}, {"choice": "エ", "text": "(i + 1) ÷ 2 の商", "matches": false}], "notes": ""}

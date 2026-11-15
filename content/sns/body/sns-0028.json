@@ -1,0 +1,33 @@
+{
+  "id": "sns-0028",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 1,
+  "theme": "二つの文字列に共通する先頭部分",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f(\"monitor\", \"monster\") として呼び出したときの戻り値はどれか。ここで，s[i] は文字列 s の先頭から i 番目（先頭は1番目）の文字を表す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(文字列型: s, 文字列型: t)\n  整数型: i ← 1, n ← sの文字数\n  if (tの文字数 < n)\n    n ← tの文字数\n  endif\n  while (i ≦ n and s[i] = t[i])\n    i ← i + 1\n  endwhile\n  return i − 1"
+    },
+    {
+      "t": "list",
+      "items": [
+        "0",
+        "3",
+        "4",
+        "5"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

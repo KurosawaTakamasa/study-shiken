@@ -1,0 +1,33 @@
+{
+  "id": "sns-0145",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 2,
+  "theme": "小・大・小と交互になる並べ替え",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 zigzag を zigzag({4, 9, 6, 2, 7, 5}) として呼び出したとき，繰返しが終わった直後の配列 a の内容はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○zigzag(整数型の配列: a)\n  整数型: i, t, n ← aの要素数\n  for (i を 1 から n − 1 まで 1 ずつ増やす)\n    if ((i mod 2 = 1 and a[i] > a[i + 1]) or\n        (i mod 2 = 0 and a[i] < a[i + 1]))\n      t ← a[i]\n      a[i] ← a[i + 1]\n      a[i + 1] ← t\n    endif\n  endfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "{4, 9, 2, 7, 5, 6}",
+        "{9, 4, 6, 2, 7, 5}",
+        "{2, 4, 5, 6, 7, 9}",
+        "{4, 9, 2, 7, 6, 5}"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

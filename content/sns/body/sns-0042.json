@@ -1,0 +1,33 @@
+{
+  "id": "sns-0042",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 1,
+  "theme": "決まった桁数になるまで左を埋める",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "関数 f は，文字型の配列 s の左に \"0\" を付けて，全体を w 文字にした配列を返す。例えば，s が \"47\"，w が 5 のとき，\"00047\" を返す。{{}} に入れる字句はどれか。ここで，sの要素数 ≦ w とする。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○文字型の配列: f(文字型の配列: s, 整数型: w)\n  文字型の配列: r ← {}\n  整数型: i\n  for (i を 1 から {{}} まで 1 ずつ増やす)\n    rの末尾 に \"0\" を追加する\n  endfor\n  for (i を 1 から sの要素数 まで 1 ずつ増やす)\n    rの末尾 に s[i] を追加する\n  endfor\n  return r"
+    },
+    {
+      "t": "list",
+      "items": [
+        "w",
+        "sの要素数",
+        "w − sの要素数",
+        "w − sの要素数 + 1"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

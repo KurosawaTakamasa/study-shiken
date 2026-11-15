@@ -262,5 +262,5980 @@
     ],
     "optionCount": 4,
     "status": "reviewed"
+  },
+  {
+    "id": "sns-0009",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 2,
+    "theme": "加算と減算だけでの値の交換",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次のプログラムを実行した後の，変数 a，b の値の組合せはどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "整数型: a ← 7, b ← 12\na ← a + b\nb ← a − b\na ← a − b"
+      },
+      {
+        "t": "list",
+        "items": [
+          "a＝12，b＝7",
+          "a＝24，b＝−5",
+          "a＝7，b＝12",
+          "a＝7，b＝7"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0010",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1,
+    "theme": "貯金が目標額に届くまでの月数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f は，貯金額 m が目標額に届くまでの月数を数える。f を呼び出したとき，行 n ← n + 1 が実行される回数はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f()\n  整数型: m ← 1000, n ← 0\n  while (m < 2000)\n    m ← m + (m ÷ 10 の商) + 200\n    n ← n + 1\n  endwhile\n  return n"
+      },
+      {
+        "t": "list",
+        "items": [
+          "3",
+          "4",
+          "5",
+          "8"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0011",
+    "source": "original",
+    "category": "security",
+    "subCategory": "management",
+    "difficulty": 1,
+    "theme": "リスク値の計算と対応の要否",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "A社は，情報資産ごとに資産価値，脅威，脆弱性をそれぞれ1〜3の値で評価し，三つの値を掛けた結果をリスク値としている。リスク値が12以上の情報資産には，追加の対策を行う。評価の結果（資産価値，脅威，脆弱性の順）は，顧客名簿が 3，2，1，製品の設計図が 3，3，1，受注管理システムが 2，3，2，社内報が 1，3，3 であった。追加の対策を行う情報資産はどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "顧客名簿",
+          "製品の設計図",
+          "受注管理システム",
+          "社内報"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0012",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 1,
+    "theme": "桁の重みを2倍にしながら10進数に直す",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 f は，2進数の各桁を下位の桁から順に格納した配列 b を受け取り，その値を10進数で返す。例えば，f({1, 0, 0, 1}) は 9 を返す。{{}} に入れる字句はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: b)\n  整数型: i, v ← 0, w ← 1\n  for (i を 1 から bの要素数 まで 1 ずつ増やす)\n    v ← v + b[i] × w\n    {{}}\n  endfor\n  return v"
+      },
+      {
+        "t": "list",
+        "items": [
+          "w ← w + 2",
+          "w ← w × w",
+          "v ← v × 2",
+          "w ← w × 2"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0013",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1,
+    "theme": "最小値と最大値の差",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({6, 3, 9, 4, 12, 5}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a)\n  整数型: i, mn ← a[1], mx ← a[1]\n  for (i を 2 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] < mn)\n      mn ← a[i]\n    elseif (a[i] > mx)\n      mx ← a[i]\n    endif\n  endfor\n  return mx − mn"
+      },
+      {
+        "t": "list",
+        "items": [
+          "1",
+          "8",
+          "9",
+          "12"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0014",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 1,
+    "theme": "母音の文字の個数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({\"m\", \"e\", \"s\", \"s\", \"a\", \"g\", \"e\"}) として呼び出したとき，プログラム中の if の条件が成り立つ回数はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(文字型の配列: s)\n  整数型: i, cnt ← 0\n  for (i を 1 から sの要素数 まで 1 ずつ増やす)\n    if (s[i] = \"a\" or s[i] = \"i\" or s[i] = \"u\"\n        or s[i] = \"e\" or s[i] = \"o\")\n      cnt ← cnt + 1\n    endif\n  endfor\n  return cnt"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2",
+          "3",
+          "4",
+          "7"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0015",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 1,
+    "theme": "三つの変数の比較と交換による整列",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 proc を呼び出して，最後の行まで実行し終えたときの，変数 a，b，c の値の組合せはどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○proc()\n  整数型: a ← 8, b ← 5, c ← 2, t\n  if (a > b)\n    t ← a\n    a ← b\n    b ← t\n  endif\n  if (b > c)\n    t ← b\n    b ← c\n    c ← t\n  endif"
+      },
+      {
+        "t": "list",
+        "items": [
+          "a = 5, b = 2, c = 8",
+          "a = 2, b = 5, c = 8",
+          "a = 5, b = 8, c = 2",
+          "a = 8, b = 5, c = 2"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0016",
+    "source": "original",
+    "category": "security",
+    "subCategory": "management",
+    "difficulty": 1,
+    "theme": "クリアデスク・クリアスクリーンの違反",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "B社には，次の二つの規程がある。\n(1) 席を離れるときは，離れる時間の長さにかかわらず，PCの画面をロックする。\n(2) 退社するときは，書類とノートPCを，施錠できる引出しにしまって施錠する。\nB社の従業員の行動のうち，この規程に違反しているものはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "昼食に出るとき，画面をロックし，書類は机の上に置いたままにした。",
+          "退社するとき，書類とノートPCを引出しにしまって施錠した。",
+          "自席で電話に応対している間，画面をロックしなかった。",
+          "隣の会議室での5分間の打合せに，画面をロックせずに出席した。"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0017",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 1,
+    "theme": "初めて前より小さくなる位置",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({3, 5, 5, 8, 6, 9, 2}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a)\n  整数型: i\n  for (i を 2 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] < a[i − 1])\n      return i\n    endif\n  endfor\n  return 0"
+      },
+      {
+        "t": "list",
+        "items": [
+          "3",
+          "4",
+          "5",
+          "7"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0018",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 1,
+    "theme": "昇順かどうかを確かめる再帰",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 ok は，配列 a の先頭 n 個の要素が昇順（等しい値が続いてもよい）に並んでいれば true を，そうでなければ false を返す。プログラム中の {{}} に入れる正しい答えはどれか。ここで，配列の要素番号は1から始まり，n は1以上とする。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○論理型: ok(整数型の配列: a, 整数型: n)\n  if (n ≦ 1)\n    return true\n  endif\n  if (a[n − 1] > a[n])\n    return false\n  endif\n  return {{}}"
+      },
+      {
+        "t": "list",
+        "items": [
+          "ok(a, n)",
+          "ok(a, n − 1)",
+          "ok(a, n + 1)",
+          "true"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0019",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 1,
+    "theme": "取り出した値を加工して戻すキュー",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 proc を実行した後の，キュー q の内容（先頭から順）はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○proc()\n  整数型の配列: q ← {3, 4, 5}\n  整数型: i, x\n  for (i を 1 から 4 まで 1 ずつ増やす)\n    x ← q[1]\n    qの先頭の要素を削除する\n    if (x mod 2 = 1)\n      qの末尾 に x + 1 を追加する\n    endif\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "{4}",
+          "{4, 6}",
+          "{6}",
+          "{4, 6, 4}"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0020",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 1,
+    "theme": "配列で表したリストをたどる順",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "配列 val に値，nxt に次の要素番号（0 は末尾）を入れてリストを表す。次の手続 proc を実行したとき，出力される順はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○proc()\n  整数型の配列: val ← {20, 40, 10, 30}\n  整数型の配列: nxt ← {3, 0, 4, 2}\n  整数型: p ← 1\n  while (p ≠ 0)\n    val[p] を出力する\n    p ← nxt[p]\n  endwhile"
+      },
+      {
+        "t": "list",
+        "items": [
+          "20 40 10 30",
+          "1 3 4 2",
+          "3 4 2 0",
+          "20 10 30 40"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0021",
+    "source": "original",
+    "category": "security",
+    "subCategory": "management",
+    "difficulty": 1,
+    "theme": "セキュリティ教育の受講対象と期限",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "C社の規程には，「派遣社員・アルバイトを含む全ての従業者は，入社日から1か月以内に情報セキュリティ教育を受講し，その後は年度（4月〜翌年3月）ごとに1回受講する」とある。2026年7月1日の時点で，この規程を満たしていない人はどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "アルバイト。2026年4月1日に入社し，まだ受講していない。",
+          "派遣社員。2026年6月15日に入社し，まだ受講していない。",
+          "正社員。2018年に入社し，毎年度受講して今年度は4月に受講した。",
+          "契約社員。2026年5月20日に入社し，6月18日に受講した。"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0022",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 1,
+    "theme": "配列で表した2分木を根までたどる",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "根を節 1 とし，節 i の親を節（i ÷ 2 の商）とする2分木がある。次の関数 f を f(11) として呼び出したとき，c ← c + 1 の行を実行する回数はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: i)\n  整数型: c ← 0\n  while (i > 1)\n    i ← i ÷ 2 の商\n    c ← c + 1\n  endwhile\n  return c"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0023",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 1,
+    "theme": "必要な箱の数（切上げの割り算）",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 boxes は，n 個の品物を1箱に k 個まで詰めるときに必要な箱の数を返す。例えば，boxes(23, 5) は 5，boxes(20, 5) は 4 を返す。{{}} に入れる式はどれか。ここで，n，k は1以上の整数とする。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: boxes(整数型: n, 整数型: k)\n  return {{}}"
+      },
+      {
+        "t": "list",
+        "items": [
+          "n ÷ k の商",
+          "(n ÷ k の商) + 1",
+          "(n + k − 1) ÷ k の商",
+          "(n + k) ÷ k の商"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0024",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1,
+    "theme": "前判定と後判定の繰返しの違い",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 f を呼び出したとき，出力される値を，出力される順に全て並べたものはどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○f()\n  整数型: n ← 5\n  while (n < 5)\n    n を出力する\n    n ← n + 1\n  endwhile\n  do\n    n を出力する\n    n ← n + 1\n  while (n < 5)"
+      },
+      {
+        "t": "list",
+        "items": [
+          "何も出力されない",
+          "5，5",
+          "5，6",
+          "5"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0025",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 1,
+    "theme": "整数の桁数を数える",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f(1000) として呼び出したときの戻り値はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: n)\n  整数型: c ← 0\n  do\n    n ← n ÷ 10 の商\n    c ← c + 1\n  while (n > 0)\n  return c"
+      },
+      {
+        "t": "list",
+        "items": [
+          "1",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0026",
+    "source": "original",
+    "category": "security",
+    "subCategory": "management",
+    "difficulty": 2,
+    "theme": "内部監査人の独立性",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "D社の内部監査規程には，「監査人は，自分が現在所属している部署と，過去1年以内に所属していた部署の監査を担当できない。兼務している部署も，所属している部署として扱う」と定められている。D社は今月，営業部の監査を行う。監査人の候補は次の4人であり，4人とも，示した以外の異動や兼務はない。規程に照らして，営業部の監査を担当できる人はどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "総務部の部長で，半年前から営業部の部長を兼務しているAさん",
+          "1年6か月前に営業部から経理部へ異動したBさん",
+          "8か月前に営業部から人事部へ異動したCさん",
+          "3年前に経理部から営業部へ異動したDさん"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0027",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1,
+    "theme": "2個ずつ組にした要素の交換",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 f を，a が {1, 2, 3, 4, 5} の状態で f(a) として呼び出した。実行後の a はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○f(整数型の配列: a)\n  整数型: i, tmp, n ← aの要素数 − 1\n  for (i を 1 から n まで 2 ずつ増やす)\n    tmp ← a[i]\n    a[i] ← a[i + 1]\n    a[i + 1] ← tmp\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "{2, 1, 4, 3, 5}",
+          "{2, 1, 4, 5, 3}",
+          "{2, 3, 4, 5, 1}",
+          "{5, 4, 3, 2, 1}"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0028",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 1,
+    "theme": "二つの文字列に共通する先頭部分",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f(\"monitor\", \"monster\") として呼び出したときの戻り値はどれか。ここで，s[i] は文字列 s の先頭から i 番目（先頭は1番目）の文字を表す。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(文字列型: s, 文字列型: t)\n  整数型: i ← 1, n ← sの文字数\n  if (tの文字数 < n)\n    n ← tの文字数\n  endif\n  while (i ≦ n and s[i] = t[i])\n    i ← i + 1\n  endwhile\n  return i − 1"
+      },
+      {
+        "t": "list",
+        "items": [
+          "0",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0029",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 1,
+    "theme": "全ての組を比べる交換法で降順にする",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 sortDesc は，配列 a を降順（値の大きい順）に整列する。プログラム中の {{}} に入れる式はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○sortDesc(整数型の配列: a)\n  整数型: i, j, t, n ← aの要素数\n  for (i を 1 から n − 1 まで 1 ずつ増やす)\n    for (j を i + 1 から n まで 1 ずつ増やす)\n      if ({{}})\n        t ← a[i]\n        a[i] ← a[j]\n        a[j] ← t\n      endif\n    endfor\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "a[i] < a[j]",
+          "a[i] > a[j]",
+          "a[j] < a[j − 1]",
+          "a[i] ≠ a[j]"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0030",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 2,
+    "theme": "二分探索で中央を調べる回数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 search を search({3, 8, 12, 17, 21, 26, 30}, 20) として呼び出したとき，★の行を実行する回数はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: search(整数型の配列: a, 整数型: x)\n  整数型: lo ← 1, hi ← aの要素数, m\n  while (lo ≦ hi)\n    m ← (lo + hi) ÷ 2 の商  // ★\n    if (a[m] = x)\n      return m\n    elseif (a[m] < x)\n      lo ← m + 1\n    else\n      hi ← m − 1\n    endif\n  endwhile\n  return 0"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2",
+          "3",
+          "4",
+          "7"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0031",
+    "source": "original",
+    "category": "security",
+    "subCategory": "management",
+    "difficulty": 2,
+    "theme": "方針・対策基準・実施手順の改訂",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "E社の情報セキュリティの文書は，次の3階層である。E社は，情報セキュリティに取り組む考え方は変えずに，パスワードの最小文字数を8文字から12文字に変更することにした。改訂が必要な文書だけを全て挙げたものはどれか。"
+      },
+      {
+        "t": "p",
+        "text": "基本方針：経営者が，情報セキュリティに取り組む考え方を示す。具体的な数値は記載していない。"
+      },
+      {
+        "t": "p",
+        "text": "対策基準：全社で守るべきルールを定める。パスワードの最小文字数を記載している。"
+      },
+      {
+        "t": "p",
+        "text": "実施手順：対策基準を守るための操作を定める。社内システムの設定画面で最小文字数を設定する操作を，設定する値とともに記載している。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "基本方針だけ",
+          "実施手順だけ",
+          "基本方針，対策基準，実施手順の全て",
+          "対策基準と実施手順"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0032",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 1,
+    "theme": "先頭n個の最大値を求める再帰",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({6, 9, 3, 8, 11}, 4) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a, 整数型: n)\n  整数型: m\n  if (n = 1)\n    return a[1]\n  endif\n  m ← f(a, n − 1)\n  if (a[n] > m)\n    return a[n]\n  else\n    return m\n  endif"
+      },
+      {
+        "t": "list",
+        "items": [
+          "6",
+          "8",
+          "9",
+          "11"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0033",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 1,
+    "theme": "スタックとキューの間の移し替え",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 proc を proc({5, 8, 2, 6}) として呼び出したとき，出力される値はどれか。ここで，配列の要素番号は1から始まり，st はスタック，q はキューとして使う。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○proc(整数型の配列: st)\n  整数型の配列: q ← {}\n  整数型: i\n  while (stの要素数 > 0)\n    qの末尾 に st[stの要素数] を追加する\n    stの末尾の要素を削除する\n  endwhile\n  for (i を 1 から 2 まで 1 ずつ増やす)\n    stの末尾 に q[1] を追加する\n    qの先頭の要素を削除する\n  endfor\n  st[stの要素数] を出力する"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2",
+          "5",
+          "6",
+          "8"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0034",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 2,
+    "theme": "単方向リストの向きを逆にする",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 rev を，nxt が {3, 0, 4, 2} の状態で rev(nxt, 1) として呼び出した。実行後の nxt はどれか。nxt[i] は要素 i の次の要素の番号で，0 は次がないことを表す。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○rev(整数型の配列: nxt, 整数型: head)\n  整数型: prev ← 0, cur ← head, n\n  while (cur ≠ 0)\n    n ← nxt[cur]\n    nxt[cur] ← prev\n    prev ← cur\n    cur ← n\n  endwhile"
+      },
+      {
+        "t": "list",
+        "items": [
+          "{0, 0, 4, 2}",
+          "{0, 4, 1, 3}",
+          "{1, 2, 3, 4}",
+          "{2, 4, 0, 3}"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0035",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 2,
+    "theme": "2分木の葉の個数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 leaf を leaf(1) として呼び出したときの戻り値はどれか。l[i]，r[i] は，2分木の節 i の左の子，右の子の番号で，0 は子がないことを表す。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "大域: 整数型の配列: l ← {2, 4, 0, 5, 7, 0, 0, 0}\n大域: 整数型の配列: r ← {3, 0, 0, 6, 8, 0, 0, 0}\n\n○整数型: leaf(整数型: i)\n  if (i = 0)\n    return 0\n  elseif (l[i] = 0 and r[i] = 0)\n    return 1\n  endif\n  return leaf(l[i]) + leaf(r[i])"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2",
+          "3",
+          "4",
+          "8"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0036",
+    "source": "original",
+    "category": "security",
+    "subCategory": "management",
+    "difficulty": 2,
+    "theme": "個人データの保存期間と削除",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "通信販売を営むF社は，会員のデータについて次の規程を定めている。2026年12月1日の時点で，規程に従って削除しなければならないデータはどれか。"
+      },
+      {
+        "t": "p",
+        "text": "(1) 会員の登録情報は，会員である間は保存し，退会日から1年を経過したら削除する。"
+      },
+      {
+        "t": "p",
+        "text": "(2) 取引記録は，会員が退会したかどうかにかかわらず，取引日から7年間保存し，7年を経過したら削除する。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2026年3月10日に退会した会員の登録情報",
+          "2025年6月30日に退会した会員の，2024年4月5日の取引記録",
+          "入会から8年がたち，現在も会員である人の登録情報",
+          "2025年6月30日に退会した会員の登録情報"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0037",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 1,
+    "theme": "割引後の端数の切捨てと計算の順",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "単価 p 円の商品を n 個買ったときの，15%引き後の金額を求める関数 f がある。f(130, 3) として呼び出したときの戻り値はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: p, 整数型: n)\n  整数型: t, d\n  t ← p × n\n  d ← (t × 15) ÷ 100 の商\n  return t − d"
+      },
+      {
+        "t": "list",
+        "items": [
+          "332",
+          "333",
+          "345",
+          "390"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0038",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 2,
+    "theme": "増加から減少に変わる山の個数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({2, 5, 5, 3, 6, 1, 1, 4, 2}) として呼び出したとき，if 文の条件が成り立つ回数はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a)\n  整数型: i, c ← 0, n ← aの要素数\n  for (i を 2 から n − 1 まで 1 ずつ増やす)\n    if (a[i − 1] < a[i] and a[i] > a[i + 1])\n      c ← c + 1\n    endif\n  endfor\n  return c"
+      },
+      {
+        "t": "list",
+        "items": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0039",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 1,
+    "theme": "倍数を順に調べて最小公倍数を求める",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f(12, 9) として呼び出したときの戻り値はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: a, 整数型: b)\n  整数型: m ← a\n  while (m mod b ≠ 0)\n    m ← m + a\n  endwhile\n  return m"
+      },
+      {
+        "t": "list",
+        "items": [
+          "3",
+          "24",
+          "36",
+          "108"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0040",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1,
+    "theme": "昇順に並んでいるかの判定",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 f は，配列 v の要素が昇順に並んでいれば true を，そうでなければ false を返す。同じ値が続いていても昇順とする。{{}} に入れる字句はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○論理型: f(整数型の配列: v)\n  整数型: i\n  for (i を 2 から vの要素数 まで 1 ずつ増やす)\n    if ({{}})\n      return false\n    endif\n  endfor\n  return true"
+      },
+      {
+        "t": "list",
+        "items": [
+          "v[i − 1] < v[i]",
+          "v[i − 1] ≧ v[i]",
+          "v[1] > v[i]",
+          "v[i − 1] > v[i]"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0041",
+    "source": "original",
+    "category": "security",
+    "subCategory": "management",
+    "difficulty": 3,
+    "theme": "対策の費用と年間予想損失額の比較",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "G社は，ある事故について，1回の損失額と年間の発生回数の積を年間予想損失額とし，「対策による年間予想損失額の減少額 − 対策の年間費用」が最も大きい対策を一つ採用する。この値がどの対策でも0以下なら，どの対策も採用しない。現在，1回の損失額は200万円，発生回数は年6回である。対策1は年間費用が500万円で，発生回数が年2回になる。対策2は年間費用が150万円で，年4回になる。対策3は年間費用が900万円で，年1回になる。どの対策でも，1回の損失額は変わらない。G社が採用する対策はどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "対策1",
+          "対策2",
+          "対策3",
+          "どの対策も採用しない"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0042",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 1,
+    "theme": "決まった桁数になるまで左を埋める",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 f は，文字型の配列 s の左に \"0\" を付けて，全体を w 文字にした配列を返す。例えば，s が \"47\"，w が 5 のとき，\"00047\" を返す。{{}} に入れる字句はどれか。ここで，sの要素数 ≦ w とする。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○文字型の配列: f(文字型の配列: s, 整数型: w)\n  文字型の配列: r ← {}\n  整数型: i\n  for (i を 1 から {{}} まで 1 ずつ増やす)\n    rの末尾 に \"0\" を追加する\n  endfor\n  for (i を 1 から sの要素数 まで 1 ずつ増やす)\n    rの末尾 に s[i] を追加する\n  endfor\n  return r"
+      },
+      {
+        "t": "list",
+        "items": [
+          "w",
+          "sの要素数",
+          "w − sの要素数",
+          "w − sの要素数 + 1"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0043",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 1,
+    "theme": "昇順に並んだひと続きの区間の個数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f は，配列 a の中に，昇順に並んだひと続きの区間の個数を数える。f({3, 3, 6, 2, 5, 5, 4, 1, 8, 7}) として呼び出したとき，行 c ← c + 1 が実行される回数はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a)\n  整数型: i, c ← 1\n  for (i を 2 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] < a[i − 1])\n      c ← c + 1\n    endif\n  endfor\n  return c"
+      },
+      {
+        "t": "list",
+        "items": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0044",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 2,
+    "theme": "降順に並んだ配列の二分探索",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 f は，大きい順に並んだ配列 a から x を探し，見つかればその要素番号を，なければ 0 を返す。{{}} に入れる式はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a, 整数型: x)\n  整数型: lo ← 1, hi ← aの要素数, m\n  while (lo ≦ hi)\n    m ← (lo + hi) ÷ 2 の商\n    if ({{}})\n      lo ← m + 1\n    elseif (a[m] = x)\n      return m\n    else\n      hi ← m − 1\n    endif\n  endwhile\n  return 0"
+      },
+      {
+        "t": "list",
+        "items": [
+          "a[m] < x",
+          "a[m] ≦ x",
+          "a[m] ≧ x",
+          "a[m] > x"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0045",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 2,
+    "theme": "2回の再帰呼出しの間で出力する",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 f を f(3) として呼び出したとき，出力される値を，出力される順に並べたものはどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○f(整数型: n)\n  if (n > 0)\n    f(n − 1)\n    n を出力する\n    f(n − 1)\n  endif"
+      },
+      {
+        "t": "list",
+        "items": [
+          "1 2 1 3 1 2 1",
+          "3 2 1 1 2 1 1",
+          "1 2 3",
+          "1 1 2 1 1 2 3"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0046",
+    "source": "original",
+    "category": "security",
+    "subCategory": "threat",
+    "difficulty": 1,
+    "theme": "振込先の変更を依頼するメールへの対応",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "H社の経理担当のAさんに，取引先B社の担当者を名乗る人から「来月から振込先の口座が変わります」というメールが届いた。メールの署名欄には，B社の社名と電話番号が書かれている。H社の規程は「振込先の変更の依頼を受けたときは，取引先台帳に登録済みの電話番号に電話して，依頼が事実かどうかを確認する」と定めている。規程に合うAさんの対応はどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "メールの署名欄に書かれた電話番号に電話して，確認する。",
+          "取引先台帳に登録済みのB社の電話番号に電話して，確認する。",
+          "届いたメールに返信して，変更が事実かどうかを確認する。",
+          "署名欄の社名が台帳と同じなので，振込先を変更する。"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0047",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2,
+    "theme": "最小値を覚えておく補助スタック",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "手続 push と pop で，スタック st に値を積み降ろしする。st が空でない間，mn の末尾の値が常に st の中の最小値になるようにしたい。{{}} に入れる式はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "大域: 整数型の配列: st ← {}, mn ← {}\n\n○push(整数型: x)\n  stの末尾 に x を追加する\n  if (mnの要素数 = 0 or {{}})\n    mnの末尾 に x を追加する\n  endif\n\n○pop()\n  if (st[stの要素数] = mn[mnの要素数])\n    mnの末尾の要素を削除する\n  endif\n  stの末尾の要素を削除する"
+      },
+      {
+        "t": "list",
+        "items": [
+          "x < mn[mnの要素数]",
+          "x ≧ mn[mnの要素数]",
+          "x ≦ mn[mnの要素数]",
+          "x ≦ st[stの要素数]"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0048",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 1,
+    "theme": "末尾の要素を見つける条件",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "空でないリストの末尾に，要素 x をつなぐ手続 append である。head は先頭の要素の番号，nxt[i] は要素 i の次の要素の番号で，次がなければ 0 である。{{}} に入れる式はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "大域: 整数型: head\n大域: 整数型の配列: nxt\n\n○append(整数型: x)\n  整数型: p ← head\n  while ({{}})\n    p ← nxt[p]\n  endwhile\n  nxt[p] ← x\n  nxt[x] ← 0"
+      },
+      {
+        "t": "list",
+        "items": [
+          "p ≠ 0",
+          "nxt[p] = 0",
+          "p ≠ x",
+          "nxt[p] ≠ 0"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0049",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 1,
+    "theme": "2分探索木の探索で通る節",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "節 p の値を v[p]，左の子を l[p]，右の子を r[p]（子がなければ 0）で表した2分探索木を，節 p からたどる。search(45, 1) を実行したとき，出力される値を順に並べたものはどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○search(整数型: x, 整数型: p)\n  整数型の配列: v ← {50, 30, 70, 20, 40, 80}\n  整数型の配列: l ← {2, 4, 0, 0, 0, 0}\n  整数型の配列: r ← {3, 5, 6, 0, 0, 0}\n  while (p ≠ 0)\n    v[p] を出力する\n    if (x = v[p])\n      return\n    elseif (x < v[p])\n      p ← l[p]\n    else\n      p ← r[p]\n    endif\n  endwhile"
+      },
+      {
+        "t": "list",
+        "items": [
+          "50，30，40",
+          "50，30",
+          "50，30，20",
+          "50，70，80"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0050",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 2,
+    "theme": "大域変数を書き換える関数の呼出し",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 main を実行したとき，出力される値を順に並べたものはどれか。ここで，total は大域変数であり，どの関数や手続からも読み書きできる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "大域: 整数型: total ← 10\n\n○整数型: add(整数型: n)\n  total ← total + n\n  return total\n\n○main()\n  整数型: x, y\n  x ← add(5)\n  y ← add(x)\n  x，y，total の値をこの順に出力する"
+      },
+      {
+        "t": "list",
+        "items": [
+          "15，25，10",
+          "15，30，30",
+          "15，25，25",
+          "15，20，20"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0051",
+    "source": "original",
+    "category": "security",
+    "subCategory": "threat",
+    "difficulty": 1,
+    "theme": "二重の拡張子をもつ添付ファイル",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "I社には，電子メールの添付ファイルについて，次の規程がある。「拡張子が exe，js，scr のいずれかである添付ファイルは，開かずに情報システム課へ転送する。拡張子は，ファイル名の最後のピリオドより後ろの部分で判断する。」I社の社員に，次の名前の添付ファイルが届いた。規程に照らして，開かずに情報システム課へ転送するものはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "exe説明書.pdf",
+          "請求書.scr.txt",
+          "見積書.pdf.exe",
+          "js入門.docx"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0052",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 2,
+    "theme": "上限と下限で切り替わる運転状態",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({24, 27, 29, 26, 25, 23, 28, 30, 22}) として呼び出したとき，「c ← c + 1」の行が実行される回数はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: t)\n  整数型: i, c ← 0\n  論理型: on ← false\n  for (i を 1 から tの要素数 まで 1 ずつ増やす)\n    if ((not on) and (t[i] ≧ 28))\n      on ← true\n      c ← c + 1\n    elseif (on and (t[i] ≦ 24))\n      on ← false\n    endif\n  endfor\n  return c"
+      },
+      {
+        "t": "list",
+        "items": [
+          "6",
+          "4",
+          "3",
+          "2"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0053",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2,
+    "theme": "約数を二つ一組で数える",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f は，n の約数の個数を返す。f(36) として呼び出したとき，「c ← c + 2」の行が実行される回数はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: n)\n  整数型: i ← 1, c ← 0\n  while (i × i ≦ n)\n    if (n mod i = 0)\n      if (i × i = n)\n        c ← c + 1\n      else\n        c ← c + 2\n      endif\n    endif\n    i ← i + 1\n  endwhile\n  return c"
+      },
+      {
+        "t": "list",
+        "items": [
+          "4",
+          "5",
+          "6",
+          "9"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0054",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1,
+    "theme": "二つの配列の同じ位置の積の和",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({2, 0, 3, 1}, {150, 400, 80, 250}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: q, 整数型の配列: p)\n  整数型: i, s ← 0\n  for (i を 1 から qの要素数 まで 1 ずつ増やす)\n    s ← s + q[i] × p[i]\n  endfor\n  return s"
+      },
+      {
+        "t": "list",
+        "items": [
+          "540",
+          "790",
+          "1190",
+          "5280"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0055",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 1,
+    "theme": "二種類の文字の入替え",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 g を，s が {\"x\", \"y\", \"y\", \"z\", \"x\", \"y\"} の状態で g(s) として呼び出した。実行後の s はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○g(文字型の配列: s)\n  整数型: i\n  for (i を 1 から sの要素数 まで 1 ずつ増やす)\n    if (s[i] = \"x\")\n      s[i] ← \"y\"\n    elseif (s[i] = \"y\")\n      s[i] ← \"x\"\n    endif\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "{\"x\", \"x\", \"x\", \"z\", \"x\", \"x\"}",
+          "{\"x\", \"y\", \"y\", \"z\", \"x\", \"y\"}",
+          "{\"y\", \"x\", \"x\", \"z\", \"y\", \"x\"}",
+          "{\"y\", \"y\", \"y\", \"z\", \"y\", \"y\"}"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0056",
+    "source": "original",
+    "category": "security",
+    "subCategory": "threat",
+    "difficulty": 1,
+    "theme": "偽の警告画面（サポート詐欺）",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "J社の社員Kさんが業務用PCでWebサイトを見ていると，「ウイルスに感染しました。次の番号に電話するか，修復ソフトを導入してください」という画面が全面に表示され，警告音が鳴った。J社の規程には，「警告の画面が出ても，画面の指示には従わない。ブラウザを終了して情報システム課に連絡する。終了できないときは，LANケーブルを抜いてから連絡する」とある。Kさんはブラウザを終了しようとしたが，終了できなかった。規程に合うKさんの行動はどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "画面に表示された番号に電話し，相手の案内に従って操作する。",
+          "画面の案内に従って修復ソフトを導入し，ウイルスを取り除く。",
+          "PCを再起動し，画面が消えたら，連絡はせずに業務を続ける。",
+          "LANケーブルを抜いてから，情報システム課に連絡する。"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0057",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 1,
+    "theme": "置き場所の配列を使った並べ替え",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 f を，a が {40, 10, 30, 20}，r が {2, 4, 1, 3} の状態で f(a, r) として呼び出した。実行後の a はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○f(整数型の配列: a, 整数型の配列: r)\n  整数型の配列: b ← {aの要素数個の未定義の値}\n  整数型: i\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    b[r[i]] ← a[i]\n  endfor\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    a[i] ← b[i]\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "{30, 40, 20, 10}",
+          "{10, 20, 40, 30}",
+          "{10, 20, 30, 40}",
+          "{40, 30, 20, 10}"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0058",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 3,
+    "theme": "山型の配列の頂上の位置",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({2, 5, 8, 12, 9, 4, 1}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a)\n  整数型: lo ← 1, hi ← aの要素数, m\n  while (lo < hi)\n    m ← (lo + hi) ÷ 2 の商\n    if (a[m] < a[m + 1])\n      lo ← m + 1\n    else\n      hi ← m\n    endif\n  endwhile\n  return lo"
+      },
+      {
+        "t": "list",
+        "items": [
+          "3",
+          "4",
+          "7",
+          "12"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0059",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 3,
+    "theme": "引数に再帰呼出しを含む関数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 g を g(1, 2) として呼び出したときの戻り値はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: g(整数型: m, 整数型: n)\n  if (m = 0)\n    return n + 1\n  elseif (n = 0)\n    return g(m − 1, 1)\n  else\n    return g(m − 1, g(m, n − 1))\n  endif"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0060",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2,
+    "theme": "隣り合う同じ値を打ち消すスタック",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({1, 2, 2, 1, 3, 3, 4}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まり，st はスタックとして使う。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型の配列: f(整数型の配列: a)\n  整数型の配列: st ← {}\n  整数型: i, n ← 0\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if (n > 0 and st[n] = a[i])\n      stの末尾の要素を削除する\n      n ← n − 1\n    else\n      stの末尾 に a[i] を追加する\n      n ← n + 1\n    endif\n  endfor\n  return st"
+      },
+      {
+        "t": "list",
+        "items": [
+          "{1, 1, 4}",
+          "{1, 2, 1, 3, 4}",
+          "{1, 2, 3, 4}",
+          "{4}"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0061",
+    "source": "original",
+    "category": "security",
+    "subCategory": "threat",
+    "difficulty": 2,
+    "theme": "ランサムウェアとバックアップの保管方法",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "K社は，ファイルサーバのデータのバックアップを，毎晩1回，ファイルサーバから常に書き込める状態の共有フォルダに保存していた。ある日，ファイルサーバに侵入したランサムウェアが，ファイルサーバのデータに加えて，ファイルサーバから書き込める共有フォルダ内のバックアップも全て暗号化したので，K社はデータを復旧できなかった。同じ被害を防ぐための，バックアップの保管方法として最も適切なものはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "バックアップを取得した後，記録した媒体をネットワークから切り離して保管する。",
+          "バックアップを取得する回数を，毎晩1回から，昼と夜の1日2回に増やす。",
+          "同じ共有フォルダの中に日付ごとのフォルダを作り，その中にバックアップを保存する。",
+          "バックアップのデータを圧縮してから，これまでと同じ共有フォルダに保存する。"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0062",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 1,
+    "theme": "リストの探索で参照を進める回数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 find を find(70) として呼び出したとき，「p ← nxt[p]」を実行する回数はどれか。nxt[i] は要素 i の次の要素の番号で，0 は次がないことを表す。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "大域: 整数型の配列: val ← {50, 70, 30, 20, 60}\n大域: 整数型の配列: nxt ← {3, 4, 5, 0, 2}\n大域: 整数型: head ← 1\n\n○整数型: find(整数型: x)\n  整数型: p ← head\n  while (p ≠ 0 and val[p] ≠ x)\n    p ← nxt[p]\n  endwhile\n  return p"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0063",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 3,
+    "theme": "親の配列で表した木の共通の祖先",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f(7, 4) として呼び出したときの戻り値はどれか。par[i] は木の節 i の親の番号で，根の親は 0 とする。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "大域: 整数型の配列: par ← {0, 1, 1, 2, 2, 3, 5}\n\n○整数型: f(整数型: x, 整数型: y)\n  論理型の配列: mk ← {7個の false}\n  while (x ≠ 0)\n    mk[x] ← true\n    x ← par[x]\n  endwhile\n  while (not mk[y])\n    y ← par[y]\n  endwhile\n  return y"
+      },
+      {
+        "t": "list",
+        "items": [
+          "0",
+          "1",
+          "2",
+          "5"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0064",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 1,
+    "theme": "論理型の変数への比較結果の代入",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 proc を実行した直後の，変数 p，q，r の値の組合せはどれか。選択肢は，p，q，r の順に示す。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○proc()\n  整数型: a ← 5, b ← 8, c ← 5\n  論理型: p, q, r\n  p ← (a < b)\n  q ← (a = c) and not p\n  r ← p or q"
+      },
+      {
+        "t": "list",
+        "items": [
+          "false，true，true",
+          "true，false，false",
+          "true，true，true",
+          "true，false，true"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0065",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1,
+    "theme": "3ずつ減らす繰返しの出力",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 proc を実行したとき，出力される値を，出力される順に並べたものはどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○proc()\n  整数型: i, s ← 0\n  for (i を 10 から 1 まで 3 ずつ減らす)\n    i を出力する\n    s ← s + i\n  endfor\n  s を出力する"
+      },
+      {
+        "t": "list",
+        "items": [
+          "10，7，4，21",
+          "10，7，4，1，12",
+          "10，7，4，1，−2，20",
+          "10，7，4，1，22"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0066",
+    "source": "original",
+    "category": "security",
+    "subCategory": "threat",
+    "difficulty": 2,
+    "theme": "入力値をSQL文に連結する検索画面",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "L社の会員検索画面は，利用者が検索欄に入力した文字列を，そのままSQL文の一部として連結し，データベースに問い合わせている。調査の結果，検索欄に特殊な記号を含む文字列を入力すると，SQL文の検索条件が書き換えられ，全会員の情報が表示されることが分かった。なお，検索画面との通信はTLSで暗号化されている。この問題の原因を取り除く対策として，最も適切なものはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "検索画面との通信で使うTLSを，新しいバージョンだけに限定する。",
+          "プレースホルダを使い，入力値をSQL文の構文として解釈させない。",
+          "会員がログインに使うパスワードの最小の文字数を，今よりも長くする。",
+          "データベースのバックアップを取得する回数を，1日1回から2回に増やす。"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0067",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2,
+    "theme": "8ビットの値を符号付きの整数として読む",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 f は，0〜255 の整数 v を，8ビットの2の補数で表した符号付きの整数として読んだ値を返す。例えば，f(255) は −1 を，f(128) は −128 を返す。空欄に入る式はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: v)\n  if (v ≧ 128)\n    return {{}}\n  endif\n  return v"
+      },
+      {
+        "t": "list",
+        "items": [
+          "v − 255",
+          "128 − v",
+          "v − 256",
+          "127 − v"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0068",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1,
+    "theme": "両隣より大きい要素の個数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({3, 7, 7, 2, 5, 4, 9, 1, 8}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a)\n  整数型: i, cnt ← 0\n  整数型: n ← aの要素数\n  for (i を 2 から n − 1 まで 1 ずつ増やす)\n    if (a[i] > a[i − 1] and a[i] > a[i + 1])\n      cnt ← cnt + 1\n    endif\n  endfor\n  return cnt"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0069",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 1,
+    "theme": "開始位置と長さによる部分の取出し",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 sub を sub({\"k\", \"e\", \"y\", \"b\", \"o\", \"a\", \"r\", \"d\"}, 4, 3) として呼び出したとき，出力される文字を順に並べたものはどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○sub(文字型の配列: s, 整数型: p, 整数型: n)\n  整数型: i\n  for (i を p から p + n − 1 まで 1 ずつ増やす)\n    s[i] を出力する\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "boa",
+          "boar",
+          "oar",
+          "board"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0070",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 1,
+    "theme": "整列済みの配列の両端を除いた平均",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 f は，昇順に整列済みの採点結果の配列を受け取る。f({48, 60, 62, 66, 72, 96}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a)\n  整数型: i, n ← aの要素数, s ← 0\n  for (i を 2 から n − 1 まで 1 ずつ増やす)\n    s ← s + a[i]\n  endfor\n  return s ÷ (n − 2) の商"
+      },
+      {
+        "t": "list",
+        "items": [
+          "52",
+          "65",
+          "67",
+          "71"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0071",
+    "source": "original",
+    "category": "security",
+    "subCategory": "threat",
+    "difficulty": 2,
+    "theme": "掲示板に埋め込まれたスクリプト",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "M社は，会員が自由に書き込める掲示板を運営している。掲示板は，投稿された文字列を加工せずに，そのままページに埋め込んで表示していた。ある日，特定の投稿を開いた会員のブラウザで，投稿に含まれていたスクリプトが実行され，その会員のログイン状態を示す情報が外部のサーバに送られていたことが分かった。調査では，M社のサーバへの不正なログインや，プログラム及びデータベースの改ざんは見つからなかった。この事例の原因を取り除く対策として，最も適切なものはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "サーバのOSが乗っ取られたので，OSを再インストールして初期状態に戻す。",
+          "データベースに保存する投稿を暗号化し，漏えいしても読めないようにする。",
+          "投稿をページに出力するとき，「<」などの記号を無害な文字列に置き換える。",
+          "会員に，長くて推測されにくいパスワードを設定させる。"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0072",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 1,
+    "theme": "k回目に現れる位置",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 f は，配列 a を先頭から順に調べ，値 x が k 回目に現れた要素番号を返す。x が k 回現れなければ 0 を返す。{{}} に入れる式はどれか。ここで，配列の要素番号は1から始まり，k は1以上とする。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a, 整数型: x, 整数型: k)\n  整数型: i, c ← 0\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] = x)\n      c ← c + 1\n      if ({{}})\n        return i\n      endif\n    endif\n  endfor\n  return 0"
+      },
+      {
+        "t": "list",
+        "items": [
+          "c > k",
+          "c + 1 = k",
+          "i = k",
+          "c = k"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0073",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 1,
+    "theme": "半分にしていく再帰の呼出し回数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 f を f(20) として呼び出したとき，手続 f が呼び出される回数は，最初の呼出しを含めて何回か。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○f(整数型: n)\n  if (n > 1)\n    f(n ÷ 2 の商)\n  endif"
+      },
+      {
+        "t": "list",
+        "items": [
+          "5",
+          "4",
+          "3",
+          "2"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0074",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 1,
+    "theme": "上の二つを取り出して差を積み直す",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "配列 st をスタックとして使い，末尾を上とする。次の関数 f を f({5, 1, 2}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: st)\n  整数型: x, y\n  while (stの要素数 ≧ 2)\n    x ← st[stの要素数]\n    stの末尾の要素を削除する\n    y ← st[stの要素数]\n    stの末尾の要素を削除する\n    stの末尾 に x − y を追加する\n  endwhile\n  return st[1]"
+      },
+      {
+        "t": "list",
+        "items": [
+          "−6",
+          "−4",
+          "−2",
+          "6"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0075",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 1,
+    "theme": "環状のリストを決まった回数進む",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "配列 nxt は，要素番号 p の次の要素の番号を nxt[p] に格納した環状のリストである。次の関数 f を f(4, 7) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: s, 整数型: k)\n  整数型の配列: nxt ← {4, 1, 2, 5, 3}\n  整数型: i, p ← s\n  for (i を 1 から k まで 1 ずつ増やす)\n    p ← nxt[p]\n  endfor\n  return p"
+      },
+      {
+        "t": "list",
+        "items": [
+          "1",
+          "2",
+          "3",
+          "5"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0076",
+    "source": "original",
+    "category": "security",
+    "subCategory": "threat",
+    "difficulty": 2,
+    "theme": "大量ダウンロードの検知条件",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "N社は，内部不正の対策として，社員の1日のダウンロード件数が本人の過去30日の平均の10倍以上で，かつ，22時から翌日5時までの時間帯の操作を含むとき，警告を出す。ある日の記録は次のとおりであった。Aさん：平均20件，当日250件，操作は10時〜16時。Bさん：平均40件，当日320件，操作は23時〜24時。Cさん：平均90件，当日810件，操作は21時〜23時。Dさん：平均15件，当日150件，操作は2時〜4時。警告が出る社員は誰か。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "Aさん",
+          "Bさん",
+          "Cさん",
+          "Dさん"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0077",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 2,
+    "theme": "片方向だけの辺の本数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({{0, 1, 1, 0}, {1, 0, 0, 0}, {0, 0, 0, 1}, {0, 1, 0, 0}}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の二次元配列: g)\n  整数型: i, j, c ← 0\n  for (i を 1 から 4 まで 1 ずつ増やす)\n    for (j を 1 から 4 まで 1 ずつ増やす)\n      if (g[i][j] = 1 and g[j][i] = 0)\n        c ← c + 1\n      endif\n    endfor\n  endfor\n  return c"
+      },
+      {
+        "t": "list",
+        "items": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0078",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 1,
+    "theme": "3回分の平均と整数の商の位置",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f(7, 8, 9) として呼び出したときの戻り値はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: a, 整数型: b, 整数型: c)\n  整数型: s\n  s ← (a ÷ 3 の商) + (b ÷ 3 の商)\n  s ← s + (c ÷ 3 の商)\n  return s"
+      },
+      {
+        "t": "list",
+        "items": [
+          "3",
+          "7",
+          "8",
+          "9"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0079",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 2,
+    "theme": "三角形の種類の判定",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 f は，a ≦ b ≦ c である正の整数 a，b，c を3辺の長さとして受け取り，三角形にならなければ 0，正三角形なら 3，正三角形ではない二等辺三角形なら 2，それ以外なら 1 を返す。プログラム中の {{}} に入れる式はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: a, 整数型: b, 整数型: c)\n  if (a + b ≦ c)\n    return 0\n  elseif (a = c)\n    return 3\n  elseif ({{}})\n    return 2\n  else\n    return 1\n  endif"
+      },
+      {
+        "t": "list",
+        "items": [
+          "a = b and b = c",
+          "a = b",
+          "a = b or b = c",
+          "a ≠ c"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0080",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2,
+    "theme": "階乗の末尾に並ぶ0の個数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f(60) として呼び出したときの戻り値はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: n)\n  整数型: c ← 0\n  while (n ≧ 5)\n    n ← n ÷ 5 の商\n    c ← c + n\n  endwhile\n  return c"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2",
+          "6",
+          "12",
+          "14"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0081",
+    "source": "original",
+    "category": "security",
+    "subCategory": "auth",
+    "difficulty": 1,
+    "theme": "パスワードの規則への適合",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "O社のパスワードの規則は，「12文字以上にする。英大文字・英小文字・数字・記号の4種類のうち，3種類以上を使う。自分の利用者IDを含めない」である。利用者IDが sato の社員が考えた次のパスワードの案のうち，この規則を全て満たすものはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "Mikan-Ringo7",
+          "Kaze#Umi482",
+          "yamanobori2468",
+          "Aki-sato-9903"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0082",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1,
+    "theme": "それまでの最大値を更新した回数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({5, 8, 8, 3, 6, 11, 2, 9, 12}) として呼び出したとき，★の行を実行する回数はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a)\n  整数型: i, mx ← a[1]\n  for (i を 2 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] > mx)\n      mx ← a[i]  // ★\n    endif\n  endfor\n  return mx"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0083",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 1,
+    "theme": "末尾の4文字以外を伏せ字にする",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "文字型の配列 s に，会員番号 \"302815769\" の各文字を先頭から順に1文字ずつ格納し，次の手続 mask を mask(s) として呼び出した。実行後の s の要素を先頭から順に並べた文字列はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○mask(文字型の配列: s)\n  整数型: i, n ← sの要素数 − 4\n  for (i を 1 から n まで 1 ずつ増やす)\n    s[i] ← \"X\"\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "3028XXXXX",
+          "XXXXXX769",
+          "XXXXX5769",
+          "XXXX15769"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0084",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 1,
+    "theme": "整列済みの配列の両端から交互の取出し",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 f を f({1, 3, 4, 6, 8, 9, 12}) として呼び出したとき，出力される値を出力される順に並べたものはどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○f(整数型の配列: a)\n  整数型: l ← 1, r ← aの要素数\n  while (l < r)\n    a[l] を出力する\n    a[r] を出力する\n    l ← l + 1\n    r ← r − 1\n  endwhile\n  if (l = r)\n    a[l] を出力する\n  endif"
+      },
+      {
+        "t": "list",
+        "items": [
+          "1, 12, 3, 9, 4, 8",
+          "1, 12, 3, 9, 4, 8, 6, 6",
+          "12, 1, 9, 3, 8, 4, 6",
+          "1, 12, 3, 9, 4, 8, 6"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0085",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 1,
+    "theme": "二つの配列が初めて食い違う位置",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({4, 4, 7, 2, 9, 1}, {4, 7, 7, 6, 5, 1}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まり，a と b の要素数は等しい。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a, 整数型の配列: b)\n  整数型: i\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] ≠ b[i])\n      return i\n    endif\n  endfor\n  return 0"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0086",
+    "source": "original",
+    "category": "security",
+    "subCategory": "auth",
+    "difficulty": 1,
+    "theme": "共用端末の自動ログアウト",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "P社の受付には共用端末が4台あり，どの端末も，最後の操作から15分間操作がないと，自動でログアウトする。ある日，A〜Dの4人が別々の端末にログインして操作し，だれも自分ではログアウトしなかった。10時30分の時点で，まだログインしたままの人はだれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "Aさん（10時10分にログインし，最後の操作は10時12分）",
+          "Bさん（9時30分にログインし，最後の操作は10時21分）",
+          "Cさん（9時55分にログインし，最後の操作は10時14分）",
+          "Dさん（10時05分にログインし，最後の操作は10時08分）"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0087",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 2,
+    "theme": "再帰で書いた二分探索",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 bs は，昇順に整列された配列 a の要素番号 lo〜hi の範囲から x を探し，あればその要素番号を，なければ 0 を返す。空欄に入る式はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: bs(整数型の配列: a, 整数型: x,\n            整数型: lo, 整数型: hi)\n  整数型: m\n  if (lo > hi)\n    return 0\n  endif\n  m ← (lo + hi) ÷ 2 の商\n  if (a[m] = x)\n    return m\n  elseif (a[m] < x)\n    return {{}}\n  else\n    return bs(a, x, lo, m − 1)\n  endif"
+      },
+      {
+        "t": "list",
+        "items": [
+          "bs(a, x, lo, m − 1)",
+          "bs(a, x, m, hi)",
+          "bs(a, x, m + 1, hi)",
+          "bs(a, x, m + 1, hi − 1)"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0088",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2,
+    "theme": "輪になって一人ずつ抜ける（キュー）",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f(7, 2) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: n, 整数型: k)\n  整数型の配列: q ← {}\n  整数型: i\n  for (i を 1 から n まで 1 ずつ増やす)\n    qの末尾 に i を追加する\n  endfor\n  while (qの要素数 > 1)\n    for (i を 1 から k − 1 まで 1 ずつ増やす)\n      qの末尾 に q[1] を追加する\n      qの先頭の要素を削除する\n    endfor\n    qの先頭の要素を削除する\n  endwhile\n  return q[1]"
+      },
+      {
+        "t": "list",
+        "items": [
+          "3",
+          "4",
+          "6",
+          "7"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0089",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 2,
+    "theme": "一つおきに要素を外すリスト",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "配列 val ＝ {10, 20, 30, 40, 50} と nxt で表すリストがある。nxt[i] は要素 i の次の要素番号（0 は末尾）である。手続 skip の実行後，要素1からたどった val の並びはどれか。配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○skip()\n  整数型の配列: nxt ← {2, 3, 4, 5, 0}\n  整数型: p ← 1\n  while (p ≠ 0 and nxt[p] ≠ 0)\n    nxt[p] ← nxt[nxt[p]]\n    p ← nxt[p]\n  endwhile"
+      },
+      {
+        "t": "list",
+        "items": [
+          "10，30，50",
+          "20，40",
+          "10，30，40，50",
+          "10，30"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0090",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 1,
+    "theme": "辺の一覧から求める各頂点の次数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "頂点が5個の無向グラフの辺 i の両端の頂点番号を u[i]，v[i] で表す。手続 deg を実行した後の配列 d の値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○deg()\n  整数型の配列: u ← {1, 1, 2, 3, 3}\n  整数型の配列: v ← {2, 3, 3, 4, 5}\n  整数型の配列: d ← {0, 0, 0, 0, 0}\n  整数型: i\n  for (i を 1 から uの要素数 まで 1 ずつ増やす)\n    d[u[i]] ← d[u[i]] + 1\n    d[v[i]] ← d[v[i]] + 1\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "{2, 1, 2, 0, 0}",
+          "{2, 2, 4, 1, 1}",
+          "{0, 1, 2, 1, 1}",
+          "{3, 3, 5, 2, 2}"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0091",
+    "source": "original",
+    "category": "security",
+    "subCategory": "auth",
+    "difficulty": 1,
+    "theme": "入館用ICカードを紛失したときの手続",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "Q社の入館用ICカードの規程には，次の定めがある。「(1) カードの紛失に気付いたら，探す前に直ちに総務課の緊急連絡先（24時間受付）へ届け出て，カードを無効にする。(2) 見つかったときは，総務課で再び有効にする。(3) カードを他人に貸さない，他人から借りない。」社員のRさんは，金曜日の夜，帰宅途中にカードがないことに気付いた。規程に合うRさんの行動はどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "心当たりの場所を翌朝まで探し，見つからなければ総務課へ届け出る。",
+          "暗証番号は知られていないので，届け出ずに月曜日まで様子を見る。",
+          "気付いた時点で緊急連絡先へ届け出て，カードを無効にしてもらう。",
+          "月曜日は同僚のカードを借りて入館し，その後で総務課へ届け出る。"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0092",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 1,
+    "theme": "三つの変数の値を順に回す",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 rotate を実行したとき，最後の行まで実行した後の変数 a，b，c の値の組はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○rotate()\n  整数型: a ← 2, b ← 5, c ← 9\n  整数型: t\n  t ← a\n  a ← b\n  b ← c\n  c ← t"
+      },
+      {
+        "t": "list",
+        "items": [
+          "a＝2，b＝5，c＝9",
+          "a＝5，b＝9，c＝5",
+          "a＝9，b＝2，c＝5",
+          "a＝5，b＝9，c＝2"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0093",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1,
+    "theme": "月の日数が30日かどうかの判定",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 days は，2月を除く月 m（1〜12）を受け取り，その月の日数を返す。日数が30日の月は4月，6月，9月，11月で，ほかの月は31日である。{{}} に入れる式はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: days(整数型: m)\n  if (m = 4 or m = 6 or {{}})\n    return 30\n  else\n    return 31\n  endif"
+      },
+      {
+        "t": "list",
+        "items": [
+          "m = 9 or m = 11",
+          "m = 9 and m = 11",
+          "m = 9 or m = 10",
+          "m mod 2 = 0"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0094",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 1,
+    "theme": "引き算の繰返しで商と余りを求める",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次のプログラムを実行した後の，変数 q，x の値の組合せはどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "整数型: x ← 47, y ← 9, q ← 0\nwhile (x ≧ y)\n  x ← x − y\n  q ← q + 1\nendwhile"
+      },
+      {
+        "t": "list",
+        "items": [
+          "q＝4，x＝11",
+          "q＝5，x＝2",
+          "q＝6，x＝−7",
+          "q＝2，x＝5"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0095",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1,
+    "theme": "二つの配列を交互に並べる",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "要素数が同じ配列 a，b から，a[1], b[1], a[2], b[2], … の順に並んだ配列 c を作りたい。c の要素数は a の2倍である。空欄に入る式はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "整数型: i, n ← aの要素数\nfor (i を 1 から n まで 1 ずつ増やす)\n  c[2 × i − 1] ← a[i]\n  c[{{}}] ← b[i]\nendfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2 × i + 1",
+          "i + n",
+          "2 × i",
+          "2 × i − 2"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0096",
+    "source": "original",
+    "category": "security",
+    "subCategory": "auth",
+    "difficulty": 2,
+    "theme": "追加の認証を求める条件",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "R社のWebサービスは，パスワードによる認証に成功した利用者のログインが，次の条件のどちらかに当てはまるとき，追加の認証を求める。\n(1) 過去にログインに使ったことのない端末からのログインである。\n(2) 前回のログインから1時間以内であり，かつ，前回のログインと異なる国からのログインである。\n次のログインのうち，追加の認証が求められないものはどれか。ここで，いずれもパスワードによる認証には成功している。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "新しく購入した端末で，前回の2日後に，前回と同じ国からログインした。",
+          "使ったことのある端末で，前回の30分後に，前回と異なる国からログインした。",
+          "初めて使う友人の端末で，前回の10分後に，前回と同じ国からログインした。",
+          "使ったことのある端末で，前回の1日後に，前回と異なる国からログインした。"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0097",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 1,
+    "theme": "前方一致の判定",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 f は，s の先頭が p と一致するとき（s と p が同じ場合を含む）true を，そうでないとき false を返す。配列の範囲外は参照しない。空欄に入る条件はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○論理型: f(文字型の配列: s, 文字型の配列: p)\n  整数型: i\n  if ({{}})\n    return false\n  endif\n  for (i を 1 から pの要素数 まで 1 ずつ増やす)\n    if (s[i] ≠ p[i])\n      return false\n    endif\n  endfor\n  return true"
+      },
+      {
+        "t": "list",
+        "items": [
+          "pの要素数 > sの要素数",
+          "pの要素数 ≧ sの要素数",
+          "pの要素数 < sの要素数",
+          "pの要素数 = 0"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0098",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2,
+    "theme": "往復して両端を確定する整列の1往復",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "手続 shake を，a ＝ {5, 2, 7, 1, 6, 3} として実行した後の a はどれか。swap(a, i, j) は，a[i] と a[j] の値を入れ替える手続である。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○shake(整数型の配列: a)\n  整数型: i, n ← aの要素数\n  for (i を 1 から n − 1 まで 1 ずつ増やす)\n    if (a[i] > a[i + 1])\n      swap(a, i, i + 1)\n    endif\n  endfor\n  for (i を n − 2 から 1 まで 1 ずつ減らす)\n    if (a[i] > a[i + 1])\n      swap(a, i, i + 1)\n    endif\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "{2, 5, 1, 6, 3, 7}",
+          "{1, 2, 5, 3, 6, 7}",
+          "{1, 2, 3, 5, 6, 7}",
+          "{2, 1, 5, 3, 6, 7}"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0099",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 1,
+    "theme": "上限以下で最も大きい値",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 f は，正の整数を格納した配列 a の要素のうち，t 以下で最も大きい値を返す。t 以下の要素がなければ −1 を返す。{{}} に入れる式はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a, 整数型: t)\n  整数型: i, best ← −1\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if ({{}})\n      best ← a[i]\n    endif\n  endfor\n  return best"
+      },
+      {
+        "t": "list",
+        "items": [
+          "a[i] ≦ t",
+          "a[i] ≦ t or a[i] > best",
+          "a[i] ≦ t and a[i] > best",
+          "a[i] ≦ t and a[i] < best"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0100",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 3,
+    "theme": "和で表す方法の数（再帰）",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f(5, 2) として呼び出したときの戻り値はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: n, 整数型: k)\n  if (n = 0)\n    return 1\n  elseif (n < 0 or k = 0)\n    return 0\n  endif\n  return f(n − k, k) + f(n, k − 1)"
+      },
+      {
+        "t": "list",
+        "items": [
+          "1",
+          "2",
+          "3",
+          "8"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0101",
+    "source": "original",
+    "category": "security",
+    "subCategory": "auth",
+    "difficulty": 2,
+    "theme": "生体認証の本人拒否率と他人受入率",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "S社は，入室用の指紋認証装置を導入する前に試験を行った。指紋を登録した本人が1,000回試したところ，30回は拒否された。登録していない他人が2,000回試したところ，2回は誤って受け入れられた。この装置の本人拒否率と他人受入率の組合せはどれか。ここで，本人拒否率は本人の試行のうち拒否された割合，他人受入率は他人の試行のうち受け入れられた割合である。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "本人拒否率 3%，他人受入率 0.1%",
+          "本人拒否率 1.5%，他人受入率 0.2%",
+          "本人拒否率 0.1%，他人受入率 3%",
+          "本人拒否率 30%，他人受入率 2%"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0102",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2,
+    "theme": "大きい値が来たら取り除く回数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 proc を proc({5, 5, 2, 1, 4, 3}) として呼び出したとき，「top ← top − 1」の行を実行する回数はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○proc(整数型の配列: a)\n  整数型の配列: st ← {aの要素数個の未定義の値}\n  整数型: i, top ← 0\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    while (top > 0 and st[top] < a[i])\n      top ← top − 1\n    endwhile\n    top ← top + 1\n    st[top] ← a[i]\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0103",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 2,
+    "theme": "配列がヒープの条件を満たすかの判定",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "配列 a で2分木を表し，a[i] の子を a[2 × i] と a[2 × i + 1] とする。関数 f は，根以外のどの要素も親の値以下であれば true を返す。{{}} に入れる式はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○論理型: f(整数型の配列: a)\n  整数型: i\n  for (i を 2 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] > a[{{}}])\n      return false\n    endif\n  endfor\n  return true"
+      },
+      {
+        "t": "list",
+        "items": [
+          "i − 1",
+          "i × 2",
+          "i ÷ 2 の商",
+          "(i + 1) ÷ 2 の商"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0104",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 2,
+    "theme": "hhmm形式の時刻に分を加える",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 f は，時刻を表す整数 t（例：945 は 9時45分）と整数 d を受け取り，d 分後の時刻を同じ形式で返す。f(945, 50) として呼び出したときの戻り値はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: t, 整数型: d)\n  整数型: m\n  m ← (t ÷ 100 の商) × 60 + (t mod 100) + d\n  return (m ÷ 60 の商) × 100 + (m mod 60)"
+      },
+      {
+        "t": "list",
+        "items": [
+          "635",
+          "935",
+          "995",
+          "1035"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0105",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1,
+    "theme": "両端から近づく二つのカウンタ",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次のプログラムを実行した後の，変数 i，j の値の組合せはどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "整数型: i ← 1, j ← 12\nwhile (i < j)\n  i ← i + 2\n  j ← j − 3\nendwhile"
+      },
+      {
+        "t": "list",
+        "items": [
+          "i＝7，j＝3",
+          "i＝5，j＝6",
+          "i＝9，j＝0",
+          "i＝3，j＝9"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0106",
+    "source": "original",
+    "category": "security",
+    "subCategory": "auth",
+    "difficulty": 2,
+    "theme": "身に覚えのない認証アプリの承認通知",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "T社のシステムでは，利用者IDと正しいパスワードが入力されたときだけ，本人のスマートフォンの認証アプリに承認を求める通知が届き，本人が承認するとログインが完了する。社員のUさんは，休日に自宅で，ログインの操作をしていないのに，手元にある自分のスマートフォンに通知が何度も届いた。Uさんの対応として，最も適切なものはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "通知が届かなくなるように1回だけ承認し，休み明けに情報システム部へ報告する。",
+          "承認はせずに，パスワードを変更し，情報システム部へ報告する。",
+          "認証アプリの不具合と考え，承認も報告もせずに，通知が止まるのを待つ。",
+          "スマートフォンが盗まれたと考え，承認はせずに，警察へ盗難の届けを出す。"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0107",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2,
+    "theme": "2倍と半分を繰り返す掛け算",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 f は，0以上の整数 a，b を受け取り，足し算と，2倍，2で割る計算だけを使って a × b を返す。例えば，f(6, 5) は 30 を返す。プログラム中の {{}} に入れる式はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: a, 整数型: b)\n  整数型: r ← 0\n  while (b > 0)\n    if ({{}})\n      r ← r + a\n    endif\n    a ← a × 2\n    b ← b ÷ 2 の商\n  endwhile\n  return r"
+      },
+      {
+        "t": "list",
+        "items": [
+          "a mod 2 = 1",
+          "b mod 2 = 0",
+          "b mod 2 = 1",
+          "b > 1"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0108",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1,
+    "theme": "1からnで欠けている番号",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "配列 a には，1〜n の整数のうち1つを除いた n − 1 個が，1個ずつ入っている。関数 f を f({3, 1, 7, 2, 5, 4}, 7) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a, 整数型: n)\n  整数型: i, s\n  s ← n × (n + 1) ÷ 2\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    s ← s − a[i]\n  endfor\n  return s"
+      },
+      {
+        "t": "list",
+        "items": [
+          "−1",
+          "3",
+          "4",
+          "6"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0109",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 1,
+    "theme": "1文字おきの取出し",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 show を show(\"algorithm\") として呼び出したときに出力される文字を，出力された順に並べたものはどれか。ここで，s[i] は s の i 文字目を表す。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○show(文字列型: s)\n  整数型: i\n  for (i を 1 から sの文字数 まで 2 ずつ増やす)\n    s[i] を出力する\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "agrtm",
+          "loih",
+          "agrt",
+          "algor"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0110",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2,
+    "theme": "上位3件だけを保つ配列の更新",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "大域変数 top は，大きい順に3つの値を保つ。手続 put を put(40)，put(70)，put(55)，put(70)，put(30)，put(62) の順に呼んだ後の top[1]〜top[3] の値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "大域: 整数型の配列: top ← {0, 0, 0}\n○put(整数型: x)\n  整数型: j, w\n  if (x > top[3])\n    top[3] ← x\n    for (j を 3 から 2 まで 1 ずつ減らす)\n      if (top[j] > top[j − 1])\n        w ← top[j]\n        top[j] ← top[j − 1]\n        top[j − 1] ← w\n      endif\n    endfor\n  endif"
+      },
+      {
+        "t": "list",
+        "items": [
+          "70, 62, 55",
+          "70, 70, 62",
+          "70, 30, 62",
+          "62, 70, 70"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0111",
+    "source": "original",
+    "category": "security",
+    "subCategory": "auth",
+    "difficulty": 3,
+    "theme": "シングルサインオンと不正利用の範囲",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "V社はシングルサインオンを導入しており，勤怠システム，経費システム，人事システムの3つは，認証サーバで利用者IDとパスワードによる認証を受ければ，追加のログインなしで利用できる。ただし，人事システムだけは，利用のたびに社員が持つICカードによる認証も必要である。会計システムは連携しておらず，認証サーバとは別の利用者IDとパスワードで利用する。ある社員の認証サーバの利用者IDとパスワードだけが第三者に漏えいした。ICカードと会計システムのパスワードは漏えいしていない。この第三者がその社員になりすまして利用できるシステムを全て挙げたものはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "勤怠システム",
+          "勤怠システム，経費システム，人事システム",
+          "勤怠システム，経費システム",
+          "勤怠システム，経費システム，人事システム，会計システム"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0112",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 2,
+    "theme": "両端から同時に進める線形探索",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({7, 2, 9, 4, 6, 1}, 4) として呼び出したとき，a の要素と x を比較する回数（2つの if の条件を評価する回数の合計）はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a, 整数型: x)\n  整数型: l ← 1, r ← aの要素数\n  while (l ≦ r)\n    if (a[l] = x)\n      return l\n    endif\n    if (a[r] = x)\n      return r\n    endif\n    l ← l + 1\n    r ← r − 1\n  endwhile\n  return 0"
+      },
+      {
+        "t": "list",
+        "items": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0113",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 2,
+    "theme": "隣へ広がりながら数える再帰",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({1, 1, 0, 1, 1, 1, 0}, 5) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まり，配列は参照で渡される。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a, 整数型: i)\n  if (i < 1 or i > aの要素数)\n    return 0\n  endif\n  if (a[i] = 0)\n    return 0\n  endif\n  a[i] ← 0\n  return 1 + f(a, i − 1) + f(a, i + 1)"
+      },
+      {
+        "t": "list",
+        "items": [
+          "3",
+          "2",
+          "5",
+          "7"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0114",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 1,
+    "theme": "先頭と末尾に振り分けて追加する",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 make を実行した後の配列 dq の内容はどれか。ここで，dq の要素は先頭から順に示す。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○make()\n  整数型の配列: dq ← {}\n  整数型: i\n  for (i を 1 から 5 まで 1 ずつ増やす)\n    if (i mod 2 = 1)\n      dqの先頭 に i を追加する\n    else\n      dqの末尾 に i を追加する\n    endif\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "{1, 3, 5, 2, 4}",
+          "{5, 3, 1, 2, 4}",
+          "{5, 3, 1, 4, 2}",
+          "{4, 2, 1, 3, 5}"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0115",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 1,
+    "theme": "道順が辺でつながっているかの確認",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 check は，隣接行列 g（辺があれば 1，なければ 0）と，通る頂点を順に入れた配列 p を受け取り，隣り合う頂点の間に辺がない最初の位置を返す（なければ 0）。プログラム中の {{}} に入れる式はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: check(整数型の二次元配列: g,\n               整数型の配列: p)\n  整数型: i, n ← pの要素数\n  for (i を 1 から n − 1 まで 1 ずつ増やす)\n    if ({{}})\n      return i\n    endif\n  endfor\n  return 0"
+      },
+      {
+        "t": "list",
+        "items": [
+          "g[i][i + 1] = 0",
+          "g[p[i]][p[i]] = 0",
+          "g[p[i]][p[i + 1]] = 0",
+          "g[p[i]][p[i + 1]] = 1"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0116",
+    "source": "original",
+    "category": "security",
+    "subCategory": "crypto",
+    "difficulty": 1,
+    "theme": "共通鍵暗号で必要になる鍵の数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "W社の開発チームのメンバ6人は，社内のチャットで1対1のメッセージを送り合う。2人の間のメッセージを残りの4人に読まれないように，2人の組ごとに異なる共通鍵を1つずつ用意し，その組の2人だけで共有することにした。どの2人の組でも1対1の通信をするとき，チーム全体で用意する共通鍵の数はどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "6個",
+          "12個",
+          "15個",
+          "30個"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0117",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 1,
+    "theme": "当番を順に回す次の番号",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "1 番から n 番までの n 人が番号順に当番をし，n 番の次は 1 番に戻る。関数 next が，今の当番の番号 k（1 ≦ k ≦ n）から，次の当番の番号を返すようにしたい。プログラム中の {{}} に入れる式はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: next(整数型: k, 整数型: n)\n  return {{}}"
+      },
+      {
+        "t": "list",
+        "items": [
+          "k mod n + 1",
+          "(k + 1) mod n",
+          "(k + 1) mod n + 1",
+          "(k − 1) mod n + 1"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0118",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 2,
+    "theme": "じゃんけんの勝敗を剰余で判定",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "手を 0（グー），1（チョキ），2（パー）で表す。関数 judge は，x が y に勝てば 1，負ければ 2，あいこなら 0 を返す。プログラム中の {{}} に入れる式はどれか。"
+      },
+      {
+        "t": "note",
+        "text": "注 負の数の剰余は 0 以下とする（例：−1 mod 3 は −1）。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: judge(整数型: x, 整数型: y)\n  return {{}}"
+      },
+      {
+        "t": "list",
+        "items": [
+          "(x − y + 3) mod 3",
+          "(y − x + 3) mod 3",
+          "(x + y) mod 3",
+          "(y − x) mod 3"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0119",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2,
+    "theme": "4桁の整数の桁を右に回す",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f(3072, 4) として呼び出したときの戻り値はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: n, 整数型: k)\n  整数型: i\n  for (i を 1 から k まで 1 ずつ増やす)\n    n ← (n mod 10) × 1000 + n ÷ 10 の商\n  endfor\n  return n"
+      },
+      {
+        "t": "list",
+        "items": [
+          "372",
+          "723",
+          "3072",
+          "7230"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0120",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1,
+    "theme": "二次元配列の列ごとの合計",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 g を実行したときに出力される値を，出力される順に並べたものはどれか。ここで，配列の要素番号は1から始まり，a[i, j] は i 行目 j 列目の要素を表す。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○g()\n  整数型の二次元配列: a ← {{3, 1, 4}, {2, 6, 5}}\n  整数型: i, j, s\n  for (j を 1 から 3 まで 1 ずつ増やす)\n    s ← 0\n    for (i を 1 から 2 まで 1 ずつ増やす)\n      s ← s + a[i, j]\n    endfor\n    s を出力する\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "8, 13",
+          "5, 12, 21",
+          "3, 5, 1, 7, 4, 9",
+          "5, 7, 9"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0121",
+    "source": "original",
+    "category": "security",
+    "subCategory": "crypto",
+    "difficulty": 1,
+    "theme": "暗号化ファイルとパスワードの送り方",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "W社の社員Aさんは，取引先に機密のファイルを送るとき，ファイルをパスワード付きで暗号化してメールに添付して送り，その直後に，同じ宛先へ別のメールでパスワードを送っている。2通のメールは同じ通信経路を通って届く。この通信経路を盗聴している第三者がいる場合の記述として，適切なものはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2通とも盗聴されるので，パスワードは電話など別の経路で伝える。",
+          "メールを2通に分けているので，第三者は復号できない。",
+          "パスワードのメールを先に送れば，第三者は復号できない。",
+          "2通の件名を無関係な内容にすれば，第三者は復号できない。"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0122",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2,
+    "theme": "辞書式順序による二つの語の比較",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f について，f(\"cat\", \"catalog\") と f(\"cab\", \"ca\") の戻り値の組はどれか。ここで，s[i] は s の i 文字目を表し，文字の大小はアルファベット順（a < b < … < z）とする。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(文字列型: s, 文字列型: t)\n  整数型: i, m ← sの文字数\n  if (tの文字数 < m)\n    m ← tの文字数\n  endif\n  for (i を 1 から m まで 1 ずつ増やす)\n    if (s[i] < t[i])\n      return −1\n    elseif (s[i] > t[i])\n      return 1\n    endif\n  endfor\n  return sの文字数 − tの文字数"
+      },
+      {
+        "t": "list",
+        "items": [
+          "−1 と 1",
+          "−4 と 1",
+          "4 と −1",
+          "0 と 0"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0123",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2,
+    "theme": "正しい位置へ直接送る交換の回数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({2, 3, 6, 4, 5, 1}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a)\n  整数型: i, t, c ← 0\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    while (a[i] ≠ i)\n      t ← a[i]\n      a[i] ← a[t]\n      a[t] ← t\n      c ← c + 1\n    endwhile\n  endfor\n  return c"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2",
+          "3",
+          "4",
+          "7"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0124",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 1,
+    "theme": "整列済み配列での探索の打切り",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({2, 5, 9, 14, 20, 27}, 10) として呼び出したとき，for の繰返しの処理が実行される回数はどれか。ここで，配列 a の要素は昇順に並んでおり，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a, 整数型: x)\n  整数型: i\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] = x)\n      return i\n    elseif (a[i] > x)\n      return 0\n    endif\n  endfor\n  return 0"
+      },
+      {
+        "t": "list",
+        "items": [
+          "1",
+          "3",
+          "4",
+          "6"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0125",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 1,
+    "theme": "途中の結果を引数で渡す再帰",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f(3, 0) として呼び出したときの戻り値はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: n, 整数型: acc)\n  if (n = 0)\n    return acc\n  endif\n  return f(n − 1, acc × 2 + n)"
+      },
+      {
+        "t": "list",
+        "items": [
+          "8",
+          "11",
+          "17",
+          "34"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0126",
+    "source": "original",
+    "category": "security",
+    "subCategory": "crypto",
+    "difficulty": 1,
+    "theme": "公開する価格表に必要な対策",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "Y社は，自社のWebサイトで製品の価格表のファイルを公開している。価格表の内容は秘密ではないが，ダウンロードした利用者が，そのファイルがY社の作成したものであり，途中で書き換えられていないことを確かめられるようにしたい。この目的に合う対策として，適切なものはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "価格表を暗号化し，復号に使う鍵と一緒にWebサイトに掲載する。",
+          "Y社の秘密鍵で価格表に電子署名を付け，利用者がY社の公開鍵で検証できるようにする。",
+          "価格表を圧縮して，ダウンロードにかかる時間を短くする。",
+          "価格表を閲覧するときに，利用者ごとのパスワードの入力を求める。"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0127",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 1,
+    "theme": "取り出した数から二つの数を作るキュー",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 g を実行したとき，6番目に出力される値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○g()\n  整数型の配列: q ← {1}\n  整数型: k, x\n  for (k を 1 から 6 まで 1 ずつ増やす)\n    x ← q[1]\n    qの先頭の要素を削除する\n    x を出力する\n    qの末尾 に x × 2 を追加する\n    qの末尾 に x × 3 を追加する\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "6",
+          "8",
+          "9",
+          "243"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0128",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 2,
+    "theme": "10円未満の四捨五入を整数だけで行う",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 r は，正の整数 x の一の位を四捨五入した値を返す。例えば，r(144) は 140 を，r(145) は 150 を返す。{{}} に入れる字句はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: r(整数型: x)\n  return {{}}"
+      },
+      {
+        "t": "list",
+        "items": [
+          "(x ÷ 10 の商) × 10",
+          "((x + 9) ÷ 10 の商) × 10",
+          "(x + 5) ÷ 10 の商",
+          "((x + 5) ÷ 10 の商) × 10"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0129",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1,
+    "theme": "残高が足りない引出しを飛ばす",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f(500, {300, 400, 150, 100, 50}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: b, 整数型の配列: a)\n  整数型: i\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if (b ≧ a[i])\n      b ← b − a[i]\n    endif\n  endfor\n  return b"
+      },
+      {
+        "t": "list",
+        "items": [
+          "0",
+          "50",
+          "200",
+          "−500"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0130",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 3,
+    "theme": "筆算の足し算で繰上がりが起こる回数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 g を g(758, 267) として呼び出したとき，プログラム中の cnt ← cnt + 1 が実行される回数はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: g(整数型: a, 整数型: b)\n  整数型: c ← 0, cnt ← 0\n  while (a > 0 or b > 0)\n    if ((a mod 10) + (b mod 10) + c ≧ 10)\n      c ← 1\n      cnt ← cnt + 1\n    else\n      c ← 0\n    endif\n    a ← a ÷ 10 の商\n    b ← b ÷ 10 の商\n  endwhile\n  return cnt"
+      },
+      {
+        "t": "list",
+        "items": [
+          "1",
+          "3",
+          "2",
+          "4"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0131",
+    "source": "original",
+    "category": "security",
+    "subCategory": "crypto",
+    "difficulty": 2,
+    "theme": "共通鍵と公開鍵を組み合わせた送信",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "Aさんは，大きなファイルをBさんに安全に送るため，その場で作った共通鍵でファイルを暗号化した。さらに，その共通鍵をBさんの公開鍵で暗号化し，暗号化したファイルと暗号化した共通鍵の両方をBさんに送った。Bさんの秘密鍵はBさんだけが持っている。Bさんがファイルを読むための手順として，適切なものはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "Aさんの公開鍵で共通鍵を取り出し，その共通鍵でファイルを復号する。",
+          "Bさんの公開鍵で共通鍵を取り出し，その共通鍵でファイルを復号する。",
+          "Bさんの秘密鍵で共通鍵を取り出し，その共通鍵でファイルを復号する。",
+          "Aさんから秘密鍵を受け取り，それで共通鍵を取り出してファイルを復号する。"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0132",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1,
+    "theme": "偶数と奇数の別の配列への振分け",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 h を h({7, 4, 9, 2, 6, 3}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型の配列: h(整数型の配列: a)\n  整数型の配列: ev ← {}, od ← {}\n  整数型: i\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] mod 2 = 0)\n      evの末尾 に a[i] を追加する\n    else\n      odの末尾 に a[i] を追加する\n    endif\n  endfor\n  for (i を 1 から odの要素数 まで 1 ずつ増やす)\n    evの末尾 に od[i] を追加する\n  endfor\n  return ev"
+      },
+      {
+        "t": "list",
+        "items": [
+          "{2, 3, 4, 6, 7, 9}",
+          "{7, 9, 3, 4, 2, 6}",
+          "{4, 2, 3, 7, 9, 6}",
+          "{4, 2, 6, 7, 9, 3}"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0133",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2,
+    "theme": "前後の空白を除いた部分の文字数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f(\"__ab__cd___\") として呼び出したときの戻り値はどれか。ここで，\"_\" は空白を表し，s[i] は文字列 s の i 文字目を表す。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(文字列型: s)\n  整数型: l ← 1, r ← sの文字数\n  while (s[l] = \"_\")\n    l ← l + 1\n  endwhile\n  while (s[r] = \"_\")\n    r ← r − 1\n  endwhile\n  return r − l + 1"
+      },
+      {
+        "t": "list",
+        "items": [
+          "6",
+          "5",
+          "4",
+          "9"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0134",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2,
+    "theme": "一つ戻りながら進む整列（ノームソート）",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 sort が，配列 a の要素を昇順に整列するようにしたい。空欄に入れる字句はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○sort(整数型の配列: a)\n  整数型: p ← 2\n  while (p ≦ aの要素数)\n    if (p = 1)\n      p ← 2\n    elseif (a[p − 1] ≦ a[p])\n      p ← p + 1\n    else\n      a[p − 1] と a[p] の値を入れ替える\n      p ← {{}}\n    endif\n  endwhile"
+      },
+      {
+        "t": "list",
+        "items": [
+          "p + 1",
+          "p − 1",
+          "p",
+          "aの要素数"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0135",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 1,
+    "theme": "初めて2回目に現れる値",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({9, 6, 2, 6, 9, 1}) として呼び出したときの戻り値はどれか。ここで，配列 a の要素は1以上9以下の整数であり，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a)\n  論理型の配列: seen ← {9個の false}\n  整数型: i\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if (seen[a[i]])\n      return a[i]\n    endif\n    seen[a[i]] ← true\n  endfor\n  return 0"
+      },
+      {
+        "t": "list",
+        "items": [
+          "0",
+          "4",
+          "6",
+          "9"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0136",
+    "source": "original",
+    "category": "security",
+    "subCategory": "crypto",
+    "difficulty": 2,
+    "theme": "鍵の長さと総当たりに掛かる時間",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "Z社では，暗号の鍵の長さを決めるために，鍵の候補をすべて試す総当たりの実験を行った。ある装置で，鍵の長さが40ビットの暗号を対象にすると，すべての候補を試し終えるのに2時間掛かった。同じ装置で，1秒間に試す候補の数は変わらないものとして，鍵の長さを45ビットにしたとき，すべての候補を試し終えるのに掛かる時間はどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2.25時間",
+          "10時間",
+          "20時間",
+          "64時間"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0137",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 2,
+    "theme": "区間の中央に深さを書き込む再帰",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 mark を mark(1, 6, 1) として呼び出した後の，大域変数の配列 a の内容はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "大域: 整数型の配列: a ← {6個の 0}\n○mark(整数型: l, 整数型: r, 整数型: d)\n  整数型: m\n  if (l > r)\n    return\n  endif\n  m ← (l + r) ÷ 2 の商\n  a[m] ← d\n  mark(l, m − 1, d + 1)\n  mark(m + 1, r, d + 1)"
+      },
+      {
+        "t": "list",
+        "items": [
+          "{2, 3, 1, 3, 2, 3}",
+          "{3, 2, 3, 1, 3, 2}",
+          "{2, 3, 1, 5, 4, 6}",
+          "{2, 0, 1, 0, 2, 0}"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0138",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 1,
+    "theme": "キューの中身を保ったままの合計",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 total は，キューとして使う配列 q の要素の合計を返し，終了時の q の内容と順序を呼出し前と同じにしたい。空欄に入れる字句はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: total(整数型の配列: q)\n  整数型: i, x, n, s ← 0\n  n ← qの要素数\n  for (i を 1 から n まで 1 ずつ増やす)\n    x ← q[1]\n    qの先頭の要素を削除する\n    s ← s + x\n    {{}}\n  endfor\n  return s"
+      },
+      {
+        "t": "list",
+        "items": [
+          "qの末尾 に s を追加する",
+          "qの末尾 に x を追加する",
+          "qの先頭 に x を追加する",
+          "qの末尾の要素を削除する"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0139",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 1,
+    "theme": "座席の横と縦の距離の和",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "座席の位置を {行, 列} の配列で表す。次の関数 f を f({2, 7}, {5, 3}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: p, 整数型の配列: q)\n  整数型: dr ← p[1] − q[1]\n  整数型: dc ← p[2] − q[2]\n  if (dr < 0)\n    dr ← −dr\n  endif\n  if (dc < 0)\n    dc ← −dc\n  endif\n  return dr + dc"
+      },
+      {
+        "t": "list",
+        "items": [
+          "1",
+          "12",
+          "7",
+          "−1"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0140",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 3,
+    "theme": "輪になって数えて一人ずつ抜ける",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "1番から5番の5人が輪になって並ぶ。次の関数 f は，残っている人を1番から順に数え，k 人目の人を抜けさせることを繰り返す。f(3) の戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: k)\n  整数型の配列: a ← {1, 1, 1, 1, 1}\n  整数型: i ← 0, c ← 0, rest ← 5\n  while (rest > 0)\n    i ← (i mod 5) + 1\n    c ← c + a[i]\n    if (c = k)\n      a[i] ← 0\n      c ← 0\n      rest ← rest − 1\n    endif\n  endwhile\n  return i"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2",
+          "5",
+          "3",
+          "4"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0141",
+    "source": "original",
+    "category": "security",
+    "subCategory": "crypto",
+    "difficulty": 3,
+    "theme": "共通鍵による認証符号と注文の否認",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "A社とB社は，2社だけが知る同じ共通鍵を使い，B社からA社への注文データに認証符号（MAC）を付けている。A社は，受け取った注文データと共通鍵から認証符号を計算し，付いていた符号と一致すれば，改ざんされていないと判断している。ある日，B社が「その注文は送っていない」と主張したが，A社は，一致した認証符号を，B社が送った証拠として第三者に示すことができなかった。その理由と，証拠にできるようにするための対策の組合せとして，適切なものはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "A社も同じ鍵で同じ符号を作れるので，B社だけがもつ秘密鍵で電子署名を付ける。",
+          "鍵が短く推測されるおそれがあるので，共通鍵をより長いものに替える。",
+          "注文データが盗み見られるおそれがあるので，注文データも共通鍵で暗号化する。",
+          "符号が偶然一致するおそれがあるので，認証符号を2回計算して付ける。"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0142",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 1,
+    "theme": "掛け算の結果の一の位だけを追う",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 proc を実行したとき，出力される値を出力される順に並べたものはどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○proc()\n  整数型: i, d ← 1\n  for (i を 1 から 5 まで 1 ずつ増やす)\n    d ← (d × 7) mod 10\n    d を出力する\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "1, 7, 9, 3, 1",
+          "7, 9, 3, 1, 7",
+          "7, 49, 343, 2401, 16807",
+          "8, 5, 2, 9, 6"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0143",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1,
+    "theme": "正方行列の右上の三角部分の和",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({{3, 8, 1}, {5, 2, 9}, {7, 4, 6}}) として呼び出したときの戻り値はどれか。ここで，a[i, j] は i 行目 j 列目の要素を表し，{5, 2, 9} は2行目である。要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の二次元配列: a)\n  整数型: i, j, s ← 0\n  for (i を 1 から 3 まで 1 ずつ増やす)\n    for (j を i から 3 まで 1 ずつ増やす)\n      s ← s + a[i, j]\n    endfor\n  endfor\n  return s"
+      },
+      {
+        "t": "list",
+        "items": [
+          "18",
+          "27",
+          "29",
+          "45"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0144",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2,
+    "theme": "括弧の入れ子の最も深い段数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 depth を depth({\"(\", \"(\", \")\", \")\", \"(\", \"(\", \"(\", \")\", \")\", \")\"}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: depth(文字型の配列: s)\n  整数型: i, d ← 0, mx ← 0\n  for (i を 1 から sの要素数 まで 1 ずつ増やす)\n    if (s[i] = \"(\")\n      d ← d + 1\n      if (d > mx)\n        mx ← d\n      endif\n    elseif (s[i] = \")\")\n      d ← d − 1\n    endif\n  endfor\n  return mx"
+      },
+      {
+        "t": "list",
+        "items": [
+          "0",
+          "2",
+          "3",
+          "5"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0145",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2,
+    "theme": "小・大・小と交互になる並べ替え",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 zigzag を zigzag({4, 9, 6, 2, 7, 5}) として呼び出したとき，繰返しが終わった直後の配列 a の内容はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○zigzag(整数型の配列: a)\n  整数型: i, t, n ← aの要素数\n  for (i を 1 から n − 1 まで 1 ずつ増やす)\n    if ((i mod 2 = 1 and a[i] > a[i + 1]) or\n        (i mod 2 = 0 and a[i] < a[i + 1]))\n      t ← a[i]\n      a[i] ← a[i + 1]\n      a[i + 1] ← t\n    endif\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "{4, 9, 2, 7, 5, 6}",
+          "{9, 4, 6, 2, 7, 5}",
+          "{2, 4, 5, 6, 7, 9}",
+          "{4, 9, 2, 7, 6, 5}"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0146",
+    "source": "original",
+    "category": "security",
+    "subCategory": "network",
+    "difficulty": 1,
+    "theme": "公開サーバと社内サーバの置き場所",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "C社のネットワークは，ファイアウォールによって，インターネット，DMZ，社内LANの三つの区画に分かれている。DMZ には，インターネットから決められた通信だけが届く。社内LAN には，インターネットからの通信は一切届かない。C社は，サーバを，必要な通信が届く区画のうち，インターネットからの通信が届きにくい区画に置く方針である。C社が新しく設置する，顧客がインターネットから閲覧する Web サーバと，社員だけが社内LAN から使う人事データベースサーバの置き場所の組合せとして，最も適切なものはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "Web サーバ：社内LAN，人事データベースサーバ：DMZ",
+          "Web サーバ：DMZ，人事データベースサーバ：DMZ",
+          "Web サーバ：社内LAN，人事データベースサーバ：社内LAN",
+          "Web サーバ：DMZ，人事データベースサーバ：社内LAN"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0147",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 2,
+    "theme": "二重ループの探索と内側だけの終了",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 search を search({{5, 3, 5}, {1, 2, 4}, {7, 5, 9}}, 5) として呼び出したときの出力を順に並べたものはどれか。ここで，m[i, j] は i 行目 j 列目の要素を表し，要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○search(整数型の二次元配列: m, 整数型: x)\n  整数型: i, j\n  for (i を 1 から 3 まで 1 ずつ増やす)\n    j ← 1\n    while (j ≦ 3)\n      if (m[i, j] = x)\n        i × 10 + j を出力する\n        j ← 4\n      else\n        j ← j + 1\n      endif\n    endwhile\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "11",
+          "11，13，32",
+          "11，23",
+          "11，32"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0148",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 2,
+    "theme": "互いに呼び合う二つの関数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f，g がある。f(4) として呼び出したときの戻り値はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: n)\n  if (n = 0)\n    return 0\n  endif\n  return g(n − 1) + 1\n\n○整数型: g(整数型: n)\n  if (n = 0)\n    return 0\n  endif\n  return f(n − 1) × 2"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2",
+          "3",
+          "6",
+          "7"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0149",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 1,
+    "theme": "空のスタックから取り出そうとした回数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 f は，配列 ops の値を先頭から順に調べ，正の数ならスタック st に積み，0 なら取り出す。f({0, 4, 0, 0, 7, 2, 5, 0, 0, 0, 0}) の戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: ops)\n  整数型の配列: st ← {}\n  整数型: i, c ← 0\n  for (i を 1 から opsの要素数 まで 1 ずつ増やす)\n    if (ops[i] > 0)\n      stの末尾 に ops[i] を追加する\n    elseif (stの要素数 = 0)\n      c ← c + 1\n    else\n      stの末尾の要素を削除する\n    endif\n  endfor\n  return c"
+      },
+      {
+        "t": "list",
+        "items": [
+          "3",
+          "1",
+          "4",
+          "7"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0150",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 2,
+    "theme": "行と列から通し番号を求める",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "横に w 席ずつ並ぶ会場で，r 行目 c 列目の席に，1行目の左端から順に 1，2，… と通し番号を付ける（行も列も1から数える）。例えば，w が 6 のとき2行目3列目は 9 である。関数 seatNo がこの番号を返すとき，空欄に入れる式はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: seatNo(整数型: r, 整数型: c, 整数型: w)\n  return {{}}"
+      },
+      {
+        "t": "list",
+        "items": [
+          "r × w + c",
+          "(r − 1) × w + c",
+          "(r − 1) × w + c − 1",
+          "(c − 1) × w + r"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0151",
+    "source": "original",
+    "category": "security",
+    "subCategory": "network",
+    "difficulty": 1,
+    "theme": "許可リスト方式のURLフィルタ",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "D社のプロキシサーバは，許可リスト方式でWebサイトへの通信を制御している。許可リストに登録されたサイトへの通信だけを通し，それ以外の通信はすべて遮断する。現在，許可リストには取引先3社のサイトだけが登録されている。社員のEさんは，今日公開されたばかりで許可リストに登録されていないサイトPと，登録済みの取引先のサイトQを閲覧しようとした。それぞれの結果の組合せとして，適切なものはどれか。ここで，ほかの理由で通信が妨げられることはないものとする。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "P は閲覧でき，Q は閲覧できない。",
+          "P は，危険と分かっていないので閲覧でき，Q も閲覧できる。",
+          "P は閲覧できず，Q は閲覧できる。",
+          "P も Q も閲覧できない。"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0152",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1,
+    "theme": "直前の二つの値から次の値を作る",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 g を実行したときの出力はどれか。ここで，出力される値は，出力した順にコンマで区切って示す。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○g()\n  整数型: a ← 2, b ← 3, c, i\n  for (i を 1 から 4 まで 1 ずつ増やす)\n    c ← a + b\n    c を出力する\n    a ← b\n    b ← c\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "3, 5, 8, 13",
+          "5, 7, 9, 11",
+          "5, 10, 20, 40",
+          "5, 8, 13, 21"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0153",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 1,
+    "theme": "4ビットずつで表した2桁の数の変換",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "整数 v は，上位4ビットに十の位，下位4ビットに一の位の数字を入れて，2桁の10進数を表した8ビットの値である。次の関数 f を f(89) として呼び出したときの戻り値はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: v)\n  整数型: hi ← v ÷ 16 の商\n  整数型: lo ← v mod 16\n  return hi × 10 + lo"
+      },
+      {
+        "t": "list",
+        "items": [
+          "59",
+          "89",
+          "95",
+          "137"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0154",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2,
+    "theme": "配列の前半と後半の入替え",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 swapHalf を swapHalf({1, 2, 3, 4, 5, 6, 7}) として呼び出したとき，実行後の配列の内容はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○swapHalf(整数型の配列: a)\n  整数型: i, t, n ← aの要素数\n  整数型: h ← n ÷ 2 の商\n  for (i を 1 から h まで 1 ずつ増やす)\n    t ← a[i]\n    a[i] ← a[i + n − h]\n    a[i + n − h] ← t\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "{4, 5, 6, 1, 2, 3, 7}",
+          "{5, 6, 7, 4, 1, 2, 3}",
+          "{4, 5, 6, 7, 1, 2, 3}",
+          "{7, 6, 5, 4, 3, 2, 1}"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0155",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2,
+    "theme": "右から3桁ごとの区切り記号",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "数字が1文字ずつ入った文字型の配列 s を，右から3桁ごとに「,」で区切って出力したい。例えば 1234567 なら 1,234,567 と出力する。空欄に入る式はどれか。ここで，出力は間を空けずに続けて書かれ，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○putComma(文字型の配列: s)\n  整数型: i, n ← sの要素数\n  for (i を 1 から n まで 1 ずつ増やす)\n    s[i] を出力する\n    if ({{}})\n      \",\" を出力する\n    endif\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "i mod 3 = 0",
+          "(n − i) mod 3 = 0",
+          "i < n and (n − i) mod 3 = 0",
+          "i < n and (n − i) mod 3 = 1"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0156",
+    "source": "original",
+    "category": "security",
+    "subCategory": "network",
+    "difficulty": 1,
+    "theme": "使っていないサービスの停止",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "E社のサーバは，社外に製品情報のWebページを公開するためだけに使っている。このサーバでは，Webサーバ，ファイル転送，遠隔操作（通信は暗号化されない），メール中継の四つのサービスが動いていた。Webサーバ以外の三つは導入時から一度も使われておらず，サーバの管理はサーバ室で直接操作して行っている。E社の「サーバでは，その役割に必要なサービスだけを動かす」という方針に従って停止するサービスとして，適切なものはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "Webサーバと遠隔操作",
+          "遠隔操作だけ",
+          "どれも停止しない。使われていないサービスには影響がないため",
+          "ファイル転送，遠隔操作，メール中継の三つ"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0157",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 3,
+    "theme": "3種類の値を1回の走査で三つに分ける",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "sort3({2, 0, 1, 2, 0, 1, 0}) を実行したとき，手続 swap が呼び出される回数はどれか。ここで，swap(a, i, j) は a[i] と a[j] を入れ替える手続であり，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○sort3(整数型の配列: a)\n  整数型: lo ← 1, mid ← 1, hi ← aの要素数\n  while (mid ≦ hi)\n    if (a[mid] = 0)\n      swap(a, lo, mid)\n      lo ← lo + 1\n      mid ← mid + 1\n    elseif (a[mid] = 2)\n      swap(a, mid, hi)\n      hi ← hi − 1\n    else\n      mid ← mid + 1\n    endif\n  endwhile"
+      },
+      {
+        "t": "list",
+        "items": [
+          "3",
+          "4",
+          "5",
+          "7"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0158",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 2,
+    "theme": "補間探索で最初に調べる位置",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "値の大きさから位置を見積もる探索で，最初に調べる位置 p を次のプログラムで求める。a が {2, 5, 9, 14, 20, 30, 61, 80, 98}，x が 30 のとき，実行後の p の値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "整数型: lo ← 1, hi ← aの要素数, d, p\nd ← (x − a[lo]) × (hi − lo)\np ← lo + (d ÷ (a[hi] − a[lo]) の商)"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      }
+    ],
+    "optionCount": 5,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0159",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 2,
+    "theme": "0と1の並びを全て出力する再帰",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 gen を gen(3, \"\") として呼び出したとき，4番目に出力される文字列はどれか。ここで，s + \"0\" は，文字列 s の末尾に \"0\" を連結した文字列を表す。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○gen(整数型: n, 文字列型: s)\n  if (n = 0)\n    s を出力する\n  else\n    gen(n − 1, s + \"0\")\n    gen(n − 1, s + \"1\")\n  endif"
+      },
+      {
+        "t": "list",
+        "items": [
+          "\"010\"",
+          "\"100\"",
+          "\"011\"",
+          "\"110\""
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0160",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 3,
+    "theme": "スタックを通した並べ替えで残る個数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({3, 1, 2, 4}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: b)\n  整数型の配列: s ← {}\n  整数型: i, j ← 1\n  for (i を 1 から bの要素数 まで 1 ずつ増やす)\n    sの末尾 に i を追加する\n    while (sの要素数 > 0 and s[sの要素数] = b[j])\n      sの末尾の要素を削除する\n      j ← j + 1\n    endwhile\n  endfor\n  return sの要素数"
+      },
+      {
+        "t": "list",
+        "items": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0161",
+    "source": "original",
+    "category": "security",
+    "subCategory": "network",
+    "difficulty": 2,
+    "theme": "フィルタリングルールの適用順序",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "F社のファイアウォールは，通信を次のルール1〜3と上から順に照らし合わせ，最初に一致したルールだけを適用する。どのルールにも一致しない通信は拒否する。ルール1：経理部のPCからサーバSへの通信を許可する。ルール2：社内のPCからサーバSへの通信を拒否する。ルール3：社内のPCからの通信を全て許可する。経理部と営業部のPCは，どちらも社内のPCである。営業部のPCからサーバSへの通信と，経理部のPCからサーバSへの通信の扱いの組合せとして，適切なものはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "営業部：ルール2で拒否，経理部：ルール1で許可",
+          "営業部：ルール3で許可，経理部：ルール3で許可",
+          "営業部：ルール2で拒否，経理部：ルール2で拒否",
+          "営業部：ルール3で許可，経理部：ルール1で許可"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0162",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 1,
+    "theme": "else のない if 文が続くときの更新回数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 proc を実行したとき，if 文の中にある代入（x ← … の行）が実行される回数の合計はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○proc()\n  整数型: x ← 12\n  if (x > 10)\n    x ← x − 5\n  endif\n  if (x > 5)\n    x ← x − 5\n  endif\n  if (x mod 2 = 0)\n    x ← x + 3\n  endif\n  if (x < 6)\n    x ← x × 2\n  endif"
+      },
+      {
+        "t": "list",
+        "items": [
+          "1",
+          "4",
+          "3",
+          "5"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0163",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 3,
+    "theme": "候補と個数で多数派を探す",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 proc を proc({4, 2, 4, 7, 7, 4, 4}) として呼び出したとき，繰返しが終わった時点の cand と cnt の値の組合せはどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○proc(整数型の配列: a)\n  整数型: i, cand ← 0, cnt ← 0\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if (cnt = 0)\n      cand ← a[i]\n      cnt ← 1\n    elseif (a[i] = cand)\n      cnt ← cnt + 1\n    else\n      cnt ← cnt − 1\n    endif\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "cand：4，cnt：4",
+          "cand：7，cnt：0",
+          "cand：4，cnt：1",
+          "cand：4，cnt：3"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0164",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 3,
+    "theme": "二つの整数でビットが異なる桁の数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f(22, 9) として呼び出したときの戻り値はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: a, 整数型: b)\n  整数型: c ← 0\n  while (a > 0 or b > 0)\n    if (a mod 2 ≠ b mod 2)\n      c ← c + 1\n    endif\n    a ← a ÷ 2 の商\n    b ← b ÷ 2 の商\n  endwhile\n  return c"
+      },
+      {
+        "t": "list",
+        "items": [
+          "0",
+          "1",
+          "4",
+          "5"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0165",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2,
+    "theme": "隣との差への書換えと走査の向き",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "整数型の配列 a が {3, 8, 10, 15, 21} のとき，次の手続 g を g(a) として呼び出した後の a の内容はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○g(整数型の配列: a)\n  整数型: i\n  for (i を aの要素数 から 2 まで 1 ずつ減らす)\n    a[i] ← a[i] − a[i − 1]\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "{3, 5, 2, 5, 6}",
+          "{3, 5, 5, 10, 11}",
+          "{0, 5, 2, 5, 6}",
+          "{3, −5, −2, −5, −6}"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0166",
+    "source": "original",
+    "category": "security",
+    "subCategory": "network",
+    "difficulty": 2,
+    "theme": "正しいURLで偽サイトが表示される原因",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "G社では，社内のどのPCから取引先のWebサイトの正しいURLを入力しても，見た目のよく似た偽のサイトが表示されるようになった。社外のネットワークにつないだPCでは，同じURLで正しいサイトが表示された。調べたところ，社内のDNSサーバが，そのホスト名に対して正規のものとは異なるIPアドレスを応答していた。また，社内のPCから正規のIPアドレスを直接指定すると，正しいサイトが表示された。この事例の原因として，最も適切なものはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "取引先のWebサーバに不正に侵入され，Webページが改ざんされた。",
+          "社内のDNSサーバに，そのホスト名の偽の対応情報が記録された。",
+          "社内の利用者が，URLを打ち間違えて，よく似た名前のサイトに接続した。",
+          "取引先のWebサイトのサーバ証明書の有効期限が切れていた。"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0167",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2,
+    "theme": "文字を順に拾って作れるかの判定",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 f は，文字列 t から文字をいくつか取り除くと文字列 s になるとき true を，ならないとき false を返す（例：f(\"ace\", \"abcde\") は true）。{{}} に入れる字句はどれか。s[i] は s の i 文字目である。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○論理型: f(文字列型: s, 文字列型: t)\n  整数型: i, j ← 1\n  for (i を 1 から tの文字数 まで 1 ずつ増やす)\n    if (j ≦ sの文字数 and t[i] = s[j])\n      j ← j + 1\n    endif\n  endfor\n  return {{}}"
+      },
+      {
+        "t": "list",
+        "items": [
+          "j = sの文字数",
+          "j ≧ sの文字数",
+          "j > sの文字数",
+          "j > tの文字数"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0168",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 2,
+    "theme": "区間を二つに分ける再帰の呼出し回数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 split を split(1, 5) として呼び出したとき，split が呼び出される回数は，最初の呼出しを含めて何回か。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○split(整数型: l, 整数型: r)\n  整数型: m\n  if (l ≧ r)\n    return\n  endif\n  m ← (l + r) ÷ 2 の商\n  split(l, m)\n  split(m + 1, r)"
+      },
+      {
+        "t": "list",
+        "items": [
+          "4",
+          "5",
+          "7",
+          "9"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0169",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 1,
+    "theme": "出力と代入の前後関係",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 proc を実行したときの出力はどれか。ここで，値は出力した順に左から並べる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○proc()\n  整数型: a, b\n  a ← 3\n  b ← a + 2\n  a を出力する\n  a ← b × 3\n  b を出力する\n  b ← a − b\n  a + b を出力する"
+      },
+      {
+        "t": "list",
+        "items": [
+          "3，5，25",
+          "3，5，20",
+          "3，10，25",
+          "15，10，25"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0170",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 2,
+    "theme": "偶数か奇数かで増分が変わる繰返し",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を呼び出したときの戻り値はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f()\n  整数型: i ← 1, c ← 0\n  while (i < 20)\n    if (i mod 2 = 0)\n      i ← i + 3\n    else\n      i ← i × 2\n    endif\n    c ← c + 1\n  endwhile\n  return c"
+      },
+      {
+        "t": "list",
+        "items": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0171",
+    "source": "original",
+    "category": "security",
+    "subCategory": "network",
+    "difficulty": 2,
+    "theme": "通信の複製を検査する装置の限界",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "H社は，公開サーバへの通信を監視するために，スイッチから通信の複製を受け取って検査する装置を設置した。装置は，攻撃と判定した通信を見つけると，管理者に電子メールで通知する。ある夜，装置は攻撃の通信を正しく検知して通知したが，管理者が通知を読む前に，その通信は公開サーバに届いていた。攻撃の通信が公開サーバに届く前に止めるための変更として，最も適切なものはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "攻撃と判定する規則を追加して，検知できる攻撃の種類を増やす。",
+          "通知の送り先に，夜間の当番者の電子メールアドレスを加える。",
+          "装置を通信の経路上に置き，攻撃と判定した通信をその場で遮断する。",
+          "通知を受けた管理者が行う対応の手順書を作り，対応を早くする。"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0172",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2,
+    "theme": "係数の配列から多項式の値を求める",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({2, −3, 0, 5}, 3) として呼び出したとき，i が 3 の繰返しの処理を終えた直後の v の値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: c, 整数型: x)\n  整数型: i, v\n  v ← c[1]\n  for (i を 2 から cの要素数 まで 1 ずつ増やす)\n    v ← v × x + c[i]\n  endfor\n  return v"
+      },
+      {
+        "t": "list",
+        "items": [
+          "3",
+          "14",
+          "32",
+          "9"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0173",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2,
+    "theme": "正方行列の転置（行と列の入替え）",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 transpose は，n 行 n 列の二次元配列 a の行と列を入れ替える。空欄に入る式はどれか。ここで，配列の要素番号は1から始まり，n は3以上とする。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○transpose(整数型の二次元配列: a, 整数型: n)\n  整数型: i, j, t\n  for (i を 1 から n まで 1 ずつ増やす)\n    for (j を {{}} から n まで 1 ずつ増やす)\n      t ← a[i, j]\n      a[i, j] ← a[j, i]\n      a[j, i] ← t\n    endfor\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "i + 1",
+          "1",
+          "n",
+          "n − i"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0174",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2,
+    "theme": "初めて現れる文字かどうかの判定",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 count を count(\"tomato_potato\") として呼び出したとき，/* α */ の行が実行される回数はどれか。ここで，s[i] は s の i 文字目を表す。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○count(文字列型: s)\n  整数型: i, j, c ← 0\n  論理型: found\n  for (i を 1 から sの文字数 まで 1 ずつ増やす)\n    found ← false\n    for (j を 1 から i − 1 まで 1 ずつ増やす)\n      if (s[j] = s[i])\n        found ← true\n      endif\n    endfor\n    if (not found)\n      c ← c + 1  /* α */\n    endif\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "3",
+          "6",
+          "7",
+          "13"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0175",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 1,
+    "theme": "3で割り切れる回数を数える再帰",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 f は，正の整数 n が 3 で何回割り切れるかを返す。例えば，54 ＝ 3 × 3 × 3 × 2 なので f(54) は 3 を返す。空欄に入れる字句として，適切なものはどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型: n)\n  if (n mod 3 ≠ 0)\n    return 0\n  endif\n  return {{}}"
+      },
+      {
+        "t": "list",
+        "items": [
+          "1 + f(n ÷ 3 の商)",
+          "f(n ÷ 3 の商)",
+          "1 + f(n − 1)",
+          "3 + f(n ÷ 3 の商)"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0176",
+    "source": "original",
+    "category": "security",
+    "subCategory": "network",
+    "difficulty": 3,
+    "theme": "VPN接続中の通信の通り道",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "I社では，在宅勤務の社員がPCから社内のネットワークへVPNで接続する。在宅勤務用のPCは，VPN接続中，社内のサーバやPCあての通信だけがVPNを通り，それ以外の通信は自宅の回線から直接インターネットへ出る設定である。危険なWebサイトへのアクセスを遮断するフィルタは，社内のネットワークからインターネットへ出る出口にだけ置かれており，社内のサーバやPCからインターネットへの通信は，すべてこの出口を通る。次の通信のうち，このフィルタの検査を受けないものはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "出社した社員が，社内LANのPCから外部のWebサイトを閲覧する通信",
+          "社内のサーバが，インターネット上の配布元から更新プログラムを取得する通信",
+          "在宅の社員がVPN接続中に社内のPCを遠隔操作し，そのPCで外部のWebサイトを見る通信",
+          "在宅の社員がVPN接続中に，自分のPCで外部のWebサイトを閲覧する通信"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0177",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 2,
+    "theme": "昼に上り夜に下がるときの到達日数",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "高さ h の壁を，昼に 4 上り，夜に 2 下がりながら登る。次の関数 climb を climb(11) として呼び出したときの戻り値はどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: climb(整数型: h)\n  整数型: d ← 0, pos ← 0\n  while (pos < h)\n    d ← d + 1\n    pos ← pos + 4\n    if (pos < h)\n      pos ← pos − 2\n    endif\n  endwhile\n  return d"
+      },
+      {
+        "t": "list",
+        "items": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0178",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2,
+    "theme": "割り算の筆算で小数の桁を順に出力する",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 div を div(3, 7) として呼び出したとき，出力される値を，出力された順に並べたものはどれか。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○div(整数型: a, 整数型: b)\n  整数型: i, r ← a\n  for (i を 1 から 4 まで 1 ずつ増やす)\n    r ← r × 10\n    (r ÷ b の商) を出力する\n    r ← r mod b\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2 6 4 5",
+          "4 2 8 5",
+          "4 4 4 4",
+          "0 4 2 8"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0179",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2,
+    "theme": "番号をたどって出発点に戻るまで",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 f を f({4, 5, 6, 3, 2, 1}) として呼び出したとき，p ← nx[p] が実行される回数はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○f(整数型の配列: nx)\n  整数型: p ← 1\n  do\n    p ← nx[p]\n  while (p ≠ 1)"
+      },
+      {
+        "t": "list",
+        "items": [
+          "2",
+          "3",
+          "4",
+          "6"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0180",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 3,
+    "theme": "並べ替えると一致するかの判定",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "文字型の配列 s に \"letter\"，t に \"settle\" の各文字を先頭から順に格納し，次の関数 f を f(s, t) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(文字型の配列: s, 文字型の配列: t)\n  論理型の配列: used ← {(tの要素数)個の false}\n  整数型: i, j, k, c ← 0\n  for (i を 1 から sの要素数 まで 1 ずつ増やす)\n    k ← c\n    for (j を 1 から tの要素数 まで 1 ずつ増やす)\n      if (c = k and not used[j] and s[i] = t[j])\n        used[j] ← true\n        c ← c + 1\n      endif\n    endfor\n  endfor\n  return c"
+      },
+      {
+        "t": "list",
+        "items": [
+          "3",
+          "5",
+          "6",
+          "9"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0181",
+    "source": "original",
+    "category": "security",
+    "subCategory": "incident",
+    "difficulty": 1,
+    "theme": "重大度の判定と連絡の期限",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "J社では，情報セキュリティの事故の重大度を次のように決めている。個人情報が社外に出たおそれがあれば「高」とし，1時間以内に対応チームと役員へ連絡する。業務が止まっただけなら「中」とし，当日中に対応チームへ連絡する。それ以外は「低」とし，翌営業日までに対応チームへ報告する。ある日，営業部のKさんが，顧客30名の氏名と電話番号を記載した名簿を添付したメールを，取引先ではない別の会社へ誤って送ってしまった。業務は止まっていない。J社の基準に照らした対応として，適切なものはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "重大度を「高」とし，1時間以内に対応チームと役員へ連絡する。",
+          "業務が止まっていないので「低」とし，翌営業日までに対応チームへ報告する。",
+          "名簿が30名分と少ないので「中」とし，当日中に対応チームへ連絡する。",
+          "重大度を「高」とし，当日中に対応チームへ連絡する。"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0182",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1,
+    "theme": "値と値の間にだけ区切りを出力する",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 f を f({5, 0, 8, 0, 3}) として呼び出したときの出力はどれか。ここで，配列の要素番号は1から始まる。また，出力は改行せずに続けて表示される。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○f(整数型の配列: a)\n  整数型: i\n  論理型: first ← true\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] ≠ 0)\n      if (not first)\n        \"-\" を出力する\n      endif\n      a[i] を出力する\n      first ← false\n    endif\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "-5-8-3",
+          "5--8--3",
+          "5-0-8-0-3",
+          "5-8-3"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "reviewed"
+  },
+  {
+    "id": "sns-0183",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2,
+    "theme": "上限で0に戻るカウンタへの加算",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "0〜255 の値だけを保持できるカウンタ v を想定した次の手続 f を f({100, 60, 250}) として呼び出したときの出力はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○f(整数型の配列: a)\n  整数型: i, v ← 200\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    v ← (v + a[i]) mod 256\n  endfor\n  v を出力する"
+      },
+      {
+        "t": "list",
+        "items": [
+          "44",
+          "98",
+          "100",
+          "255"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "draft"
+  },
+  {
+    "id": "sns-0184",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2,
+    "theme": "安く買って後で高く売る差額の最大",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 f は，日ごとの価格を並べた配列 a を受け取る。f({6, 9, 4, 10, 2, 8, 9}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a)\n  整数型: i, lo ← a[1], best ← 0\n  for (i を 2 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] − lo > best)\n      best ← a[i] − lo\n    endif\n    if (a[i] < lo)\n      lo ← a[i]\n    endif\n  endfor\n  return best"
+      },
+      {
+        "t": "list",
+        "items": [
+          "3",
+          "6",
+          "7",
+          "8"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "draft"
+  },
+  {
+    "id": "sns-0185",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 3,
+    "theme": "左に回すと一致するずらし幅",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 f は，同じ要素数の文字型の配列 s，t について，s を左に k 文字回す（先頭 k 文字を末尾へ移す）と t に一致する最小の k を返す（例：s が abcde，t が cdeab なら 2）。空欄に入る式はどれか。配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(文字型の配列: s, 文字型の配列: t)\n  整数型: n ← sの要素数, k, i, c\n  for (k を 0 から n − 1 まで 1 ずつ増やす)\n    c ← 0\n    for (i を 1 から n まで 1 ずつ増やす)\n      if (s[{{}}] = t[i])\n        c ← c + 1\n      endif\n    endfor\n    if (c = n)\n      return k\n    endif\n  endfor\n  return −1"
+      },
+      {
+        "t": "list",
+        "items": [
+          "(i + k − 1) mod n + 1",
+          "(i + k) mod n",
+          "(i + k) mod n + 1",
+          "(i − k + n − 1) mod n + 1"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "draft"
+  },
+  {
+    "id": "sns-0186",
+    "source": "original",
+    "category": "security",
+    "subCategory": "incident",
+    "difficulty": 2,
+    "theme": "消えやすい順に行う証拠の保全",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "K社のインシデント対応手順には，「証拠は，消えやすいものから順に保全する」とある。不正アクセスを受けた稼働中のサーバ Sには，次の3つの証拠がある。①Sのメモリの内容（電源を切ると消える），②Sのハードディスクの内容（電源を切っても残る），③別の保管サーバに毎日送られ，1年間残る Sの通信の記録。手順に従った保全の順序はどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "Sの電源をすぐに切ってから，②→③の順に保全する",
+          "①→②→③の順に保全する",
+          "②→①→③の順に保全する（容量の大きいものから）",
+          "③→①→②の順に保全する"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "draft"
+  },
+  {
+    "id": "sns-0187",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1,
+    "theme": "配列が昇順に並んでいるかの判定",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 f は，配列 a の要素が昇順（等しい値が続いてもよい）に並んでいれば true を，そうでなければ false を返す。空欄に入れる式はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○論理型: f(整数型の配列: a)\n  整数型: i\n  for (i を 2 から aの要素数 まで 1 ずつ増やす)\n    if ({{}})\n      return false\n    endif\n  endfor\n  return true"
+      },
+      {
+        "t": "list",
+        "items": [
+          "a[i − 1] ≧ a[i]",
+          "a[i − 1] < a[i]",
+          "a[i − 1] > a[i]",
+          "a[i] > a[1]"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "draft"
+  },
+  {
+    "id": "sns-0188",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2,
+    "theme": "最大値が現れる回数（1回の走査）",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({6, 4, 6, 9, 6, 2, 9, 6}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a)\n  整数型: i, mx ← a[1], c ← 1\n  for (i を 2 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] > mx)\n      mx ← a[i]\n      c ← 1\n    elseif (a[i] = mx)\n      c ← c + 1\n    endif\n  endfor\n  return c"
+      },
+      {
+        "t": "list",
+        "items": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "draft"
+  },
+  {
+    "id": "sns-0189",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1,
+    "theme": "配列の後半だけを合計する開始位置",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 f は，要素数が偶数の配列 a の後半の半分の要素の合計を返す。例えば，要素数が6のときは4，5，6番目の要素を足す。プログラム中の空欄に入れる式はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a)\n  整数型: n ← aの要素数\n  整数型: i, s ← 0\n  for (i を {{}} から n まで 1 ずつ増やす)\n    s ← s + a[i]\n  endfor\n  return s"
+      },
+      {
+        "t": "list",
+        "items": [
+          "n ÷ 2 + 1",
+          "n ÷ 2",
+          "n ÷ 2 − 1",
+          "(n + 1) ÷ 2 の商"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "draft"
+  },
+  {
+    "id": "sns-0190",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2,
+    "theme": "使われていない最小の番号",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({3, 1, 8, 2, 5, 1}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a)\n  論理型の配列: used ← {6個の false}\n  整数型: i\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] ≧ 1 and a[i] ≦ 6)\n      used[a[i]] ← true\n    endif\n  endfor\n  for (i を 1 から 6 まで 1 ずつ増やす)\n    if (not used[i])\n      return i\n    endif\n  endfor\n  return 7"
+      },
+      {
+        "t": "list",
+        "items": [
+          "6",
+          "4",
+          "9",
+          "5"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "draft"
+  },
+  {
+    "id": "sns-0191",
+    "source": "original",
+    "category": "security",
+    "subCategory": "incident",
+    "difficulty": 2,
+    "theme": "事故の原因に対応する再発防止策",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "L社では，ネットワーク担当のMさんが，ファイアウォールの設定を一人で変更し，ほかの人の確認を受けずに反映した。変更の内容に誤りがあり，社内のファイルサーバが3日間，インターネットから接続できる状態になっていた。調査の結果，Mさんの操作は手順書どおりで，手順書にも誤りはなかったが，変更の内容が正しいかを反映の前に確かめるしくみがなかったことが分かった。また，不正なログインやマルウェアの痕跡は見つからなかった。この事故の原因に対応する再発防止策として，最も適切なものはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "手順書を見直し，設定を変更する操作の手順をより詳しく書き直す。",
+          "管理者アカウントのパスワードを，定期的に変更する。",
+          "設定の変更内容を別の担当者が確認し，承認を得てから反映する。",
+          "全ての PC のウイルス対策ソフトの定義ファイルを，毎日更新する。"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "draft"
+  },
+  {
+    "id": "sns-0192",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2,
+    "theme": "左側の和と右側の和が等しい位置",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "関数 f は，a[i] より左の要素の和と右の要素の和が等しい最初の i を返す（なければ 0）。例えば，f({2, 5, 1, 4, 3}) は 3 を返す。プログラム中の空欄に入れる式はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a)\n  整数型: i, total ← 0, left ← 0\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    total ← total + a[i]\n  endfor\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if ({{}})\n      return i\n    endif\n    left ← left + a[i]\n  endfor\n  return 0"
+      },
+      {
+        "t": "list",
+        "items": [
+          "left = total − left",
+          "left × 2 = total + a[i]",
+          "left = total − a[i]",
+          "left = total − left − a[i]"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "draft"
+  },
+  {
+    "id": "sns-0193",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2,
+    "theme": "右側に自分以上の値がない要素",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 proc を proc({8, 3, 6, 6, 2, 5, 1}) として呼び出したとき，出力される値を，出力される順に全て並べたものはどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○proc(整数型の配列: a)\n  整数型: i, mx ← 0\n  for (i を aの要素数 から 1 まで 1 ずつ減らす)\n    if (a[i] > mx)\n      a[i] を出力する\n      mx ← a[i]\n    endif\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "1，5，6，8",
+          "8，6，5，1",
+          "1，5，6，6，8",
+          "8"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "draft"
+  },
+  {
+    "id": "sns-0194",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 3,
+    "theme": "過半数を占める値の候補を残す走査",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の関数 f を f({7, 4, 4, 4, 1, 7, 1, 6}) として呼び出したときの戻り値はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "○整数型: f(整数型の配列: a)\n  整数型: i, cand ← 0, cnt ← 0\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if (cnt = 0)\n      cand ← a[i]\n      cnt ← 1\n    elseif (a[i] = cand)\n      cnt ← cnt + 1\n    else\n      cnt ← cnt − 1\n    endif\n  endfor\n  return cand"
+      },
+      {
+        "t": "list",
+        "items": [
+          "7",
+          "1",
+          "4",
+          "6"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "draft"
+  },
+  {
+    "id": "sns-0195",
+    "source": "original",
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 3,
+    "theme": "区間への一括加算（差の配列を使う）",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "次の手続 main を実行した後の，大域変数 d の内容はどれか。ここで，配列の要素番号は1から始まる。"
+      },
+      {
+        "t": "label",
+        "text": "〔プログラム〕"
+      },
+      {
+        "t": "code",
+        "text": "大域: 整数型の配列: d ← {0, 0, 0, 0, 0, 0}\n○add(整数型: l, 整数型: r, 整数型: v)\n  d[l] ← d[l] + v\n  if (r < 6)\n    d[r + 1] ← d[r + 1] − v\n  endif\n○main()\n  整数型: i\n  add(2, 4, 3)\n  add(3, 6, 2)\n  add(1, 2, 5)\n  for (i を 2 から 6 まで 1 ずつ増やす)\n    d[i] ← d[i] + d[i − 1]\n  endfor"
+      },
+      {
+        "t": "list",
+        "items": [
+          "{5, 3, −3, 0, −3, 0}",
+          "{5, 3, 5, 2, 2, 2}",
+          "{5, 8, 5, 5, 2, 2}",
+          "{5, 8, 10, 10, 10, 10}"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "draft"
+  },
+  {
+    "id": "sns-0196",
+    "source": "original",
+    "category": "security",
+    "subCategory": "incident",
+    "difficulty": 2,
+    "theme": "ログの保存期間と調査できる範囲",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "M社では，ログの保存期間を，ファイアウォールが30日，プロキシサーバが90日，認証サーバが180日と定めている。各ログは，記録されてから保存期間を過ぎると自動的に削除され，ほかの場所には残らない。今日，100日前に社員のアカウントで不審なログインがあった疑いが見つかった。今日の時点で，100日前の記録を調べることができるログはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "ファイアウォール，プロキシサーバ及び認証サーバの3つのログ",
+          "プロキシサーバ及び認証サーバのログ",
+          "いずれのログも調べることができない",
+          "認証サーバのログだけ"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "draft"
+  },
+  {
+    "id": "sns-0197",
+    "source": "original",
+    "category": "security",
+    "subCategory": "incident",
+    "difficulty": 2,
+    "theme": "通知の対象になる会員の範囲",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "N社の会員サービスには，退会者を含めて5,000人分の会員情報が登録されている。このうち，外部に不正に持ち出されたファイルには，今年4月以降に登録した1,200人分の会員情報が含まれていた。この1,200人のうち200人は既に退会していたが，情報は削除されずに残っていた。N社の規程には「情報が漏えいした本人には，退会しているかどうかにかかわらず通知する」とある。この規程に従って通知する人数はどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "1,200人",
+          "5,000人",
+          "1,000人",
+          "200人"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "draft"
+  },
+  {
+    "id": "sns-0198",
+    "source": "original",
+    "category": "security",
+    "subCategory": "incident",
+    "difficulty": 2,
+    "theme": "記録をたどって侵入の起点を特定",
+    "blocks": [
+      {
+        "t": "lead",
+        "text": "O社では，10時30分にファイルサーバから外部へ大量のデータが送信されたことが最初に見つかった。各機器の記録を調べると，次のことが分かった。9時10分にPC1で不審な添付ファイルが開かれた。9時40分にPC1からPC2へ管理者の権限でログインがあった。10時5分にPC2からファイルサーバへログインがあった。各機器の時計は正しいものとする。最初に侵害された機器と，そこから侵害が広がった順序として，適切なものはどれか。"
+      },
+      {
+        "t": "list",
+        "items": [
+          "ファイルサーバ → PC2 → PC1",
+          "PC1 → PC2 → ファイルサーバ",
+          "PC2 → PC1 → ファイルサーバ",
+          "ファイルサーバ → PC1 → PC2"
+        ]
+      }
+    ],
+    "optionCount": 4,
+    "status": "draft"
   }
 ]

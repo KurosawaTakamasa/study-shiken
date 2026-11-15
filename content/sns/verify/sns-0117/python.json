@@ -1,0 +1,1 @@
+{"questionId": "sns-0117", "language": "python", "computed": "k mod n + 1", "answer": "ア", "options": [{"choice": "ア", "text": "k mod n + 1", "matches": true}, {"choice": "イ", "text": "(k + 1) mod n", "matches": false}, {"choice": "ウ", "text": "(k + 1) mod n + 1", "matches": false}, {"choice": "エ", "text": "(k − 1) mod n + 1", "matches": false}], "notes": ""}

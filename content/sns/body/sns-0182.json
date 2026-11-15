@@ -1,0 +1,33 @@
+{
+  "id": "sns-0182",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 1,
+  "theme": "値と値の間にだけ区切りを出力する",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の手続 f を f({5, 0, 8, 0, 3}) として呼び出したときの出力はどれか。ここで，配列の要素番号は1から始まる。また，出力は改行せずに続けて表示される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○f(整数型の配列: a)\n  整数型: i\n  論理型: first ← true\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    if (a[i] ≠ 0)\n      if (not first)\n        \"-\" を出力する\n      endif\n      a[i] を出力する\n      first ← false\n    endif\n  endfor"
+    },
+    {
+      "t": "list",
+      "items": [
+        "-5-8-3",
+        "5--8--3",
+        "5-0-8-0-3",
+        "5-8-3"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

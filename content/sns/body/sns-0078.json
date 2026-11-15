@@ -1,0 +1,33 @@
+{
+  "id": "sns-0078",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "basic",
+  "difficulty": 1,
+  "theme": "3回分の平均と整数の商の位置",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 f を f(7, 8, 9) として呼び出したときの戻り値はどれか。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: f(整数型: a, 整数型: b, 整数型: c)\n  整数型: s\n  s ← (a ÷ 3 の商) + (b ÷ 3 の商)\n  s ← s + (c ÷ 3 の商)\n  return s"
+    },
+    {
+      "t": "list",
+      "items": [
+        "3",
+        "7",
+        "8",
+        "9"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

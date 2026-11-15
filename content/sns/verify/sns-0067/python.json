@@ -1,0 +1,1 @@
+{"questionId": "sns-0067", "language": "python", "computed": "v − 256", "answer": "ウ", "options": [{"choice": "ア", "text": "v − 255", "matches": false}, {"choice": "イ", "text": "128 − v", "matches": false}, {"choice": "ウ", "text": "v − 256", "matches": true}, {"choice": "エ", "text": "127 − v", "matches": false}], "notes": ""}

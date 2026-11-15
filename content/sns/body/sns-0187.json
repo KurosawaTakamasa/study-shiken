@@ -1,0 +1,33 @@
+{
+  "id": "sns-0187",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 1,
+  "theme": "配列が昇順に並んでいるかの判定",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "関数 f は，配列 a の要素が昇順（等しい値が続いてもよい）に並んでいれば true を，そうでなければ false を返す。空欄に入れる式はどれか。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○論理型: f(整数型の配列: a)\n  整数型: i\n  for (i を 2 から aの要素数 まで 1 ずつ増やす)\n    if ({{}})\n      return false\n    endif\n  endfor\n  return true"
+    },
+    {
+      "t": "list",
+      "items": [
+        "a[i − 1] ≧ a[i]",
+        "a[i − 1] < a[i]",
+        "a[i − 1] > a[i]",
+        "a[i] > a[1]"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "draft"
+}

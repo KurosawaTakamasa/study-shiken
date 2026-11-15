@@ -1,0 +1,33 @@
+{
+  "id": "sns-0062",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "list",
+  "difficulty": 1,
+  "theme": "リストの探索で参照を進める回数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の関数 find を find(70) として呼び出したとき，「p ← nxt[p]」を実行する回数はどれか。nxt[i] は要素 i の次の要素の番号で，0 は次がないことを表す。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型の配列: val ← {50, 70, 30, 20, 60}\n大域: 整数型の配列: nxt ← {3, 4, 5, 0, 2}\n大域: 整数型: head ← 1\n\n○整数型: find(整数型: x)\n  整数型: p ← head\n  while (p ≠ 0 and val[p] ≠ x)\n    p ← nxt[p]\n  endwhile\n  return p"
+    },
+    {
+      "t": "list",
+      "items": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}
