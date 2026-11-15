@@ -16,6 +16,7 @@ import {
   runDailyPost,
   snsPostLogId,
   snsQueueSchema,
+  snsVerifyProblems,
   xPostLength,
   xTextLength,
   X_TEXT_MAX,
@@ -227,6 +228,51 @@ describe("runDailyPost（今日の1問を投稿する）", () => {
     await expect(runDailyPost(deps)).rejects.toThrow("DB が失敗した");
     expect(calls).not.toContain("release");
     expect(logs.has(snsPostLogId("sns-0001"))).toBe(true);
+  });
+});
+
+describe("snsVerifyProblems（検証役の結果）", () => {
+  // 4択のアルゴリズムの問題（正解はイ）
+  const body = { ...SNS_BODIES[0], id: "sns-0001", optionCount: 4 };
+  /** 検証役の結果を作る（matched が、当てはまると判定した選択肢） */
+  const result = (matched: string[], notes = "") => ({
+    questionId: "sns-0001",
+    language: "python",
+    computed: "11",
+    answer: matched.length === 1 ? matched[0] : null,
+    options: ["ア", "イ", "ウ", "エ"].map((choice) => ({ choice, text: "", matches: matched.includes(choice) })),
+    notes,
+  });
+
+  it("正解の選択肢だけが当てはまると判定していれば合格", () => {
+    expect(snsVerifyProblems(body, "イ", { python: result(["イ"]) })).toEqual([]);
+  });
+
+  it("結果がなければ不合格", () => {
+    expect(snsVerifyProblems(body, "イ", {}).join("\n")).toContain("python の結果");
+  });
+
+  it("違う選択肢を答えていれば不合格", () => {
+    expect(snsVerifyProblems(body, "イ", { python: result(["ウ"]) }).join("\n")).toContain("正解（イ）と合いません");
+  });
+
+  it("当てはまる選択肢が2つあれば不合格（答えが1つに決まらない問題）", () => {
+    expect(snsVerifyProblems(body, "イ", { python: result(["イ", "エ"]) })).not.toEqual([]);
+  });
+
+  it("一部の選択肢しか判定していなければ不合格", () => {
+    const partial = { ...result(["イ"]), options: result(["イ"]).options.slice(0, 2) };
+    expect(snsVerifyProblems(body, "イ", { python: partial }).join("\n")).toContain("選択肢の数");
+  });
+
+  it("検証役が不備を指摘していれば不合格", () => {
+    expect(snsVerifyProblems(body, "イ", { python: result(["イ"], "問題文があいまい") }).join("\n")).toContain("不備を指摘");
+  });
+
+  it("セキュリティの問題は、検証役 review の結果を見る", () => {
+    const security = { ...body, category: "security" as const };
+    expect(snsVerifyProblems(security, "イ", { python: result(["イ"]) }).join("\n")).toContain("review の結果");
+    expect(snsVerifyProblems(security, "イ", { review: { ...result(["イ"]), language: "review" } })).toEqual([]);
   });
 });
 

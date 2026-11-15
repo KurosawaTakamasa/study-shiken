@@ -267,6 +267,91 @@ export function snsImageProblems(body: QuestionBody): string[] {
 }
 
 // ---------------------------------------------------------------
+// 検証役の結果（content/sns/verify/<問題ID>/）
+// ---------------------------------------------------------------
+
+/*
+  配信する問題は、1問ごとに、問題を作った担当とは別の「検証役」が確かめます（2026-11-15、開発者の決定）。
+    アルゴリズム … 擬似言語のプログラムを Python に書き直して実際に動かし、
+                    すべての選択肢について「実行結果と一致するか」を判定する（content/sns/verify/<問題ID>/python.py）
+    セキュリティ … プログラムがないので、本文だけを読んで、すべての選択肢の正誤を判定する
+  検証役は正解を見ません。正解と同じ選択肢「だけ」が当てはまると判定したときに、合格とします。
+  （最初は Python・Java・Rust の3人で確かめる案でしたが、開発者の決定で Python の1回にしました。
+    最初の8問は3つの言語で確かめ、すべて一致しています。）
+*/
+
+/** 検証役の名前。アルゴリズムは "python"、セキュリティは "review" */
+export const SNS_VERIFIERS = {
+  algorithm: ["python"],
+  security: ["review"],
+} as const;
+
+/** 検証役1人分の結果（content/sns/verify/<問題ID>/<検証役>.json） */
+export type SnsVerifyResult = {
+  questionId: string;
+  /** 検証役の名前（"python" か "review"） */
+  language: string;
+  /** 実行結果（セキュリティでは、判断の要点） */
+  computed: string;
+  /** 当てはまった選択肢の記号。ちょうど1つに決まらなかったら null */
+  answer: string | null;
+  /** すべての選択肢について、当てはまるかどうか */
+  options: { choice: string; text: string; matches: boolean }[];
+  /** 問題文の不備の指摘（なければ空文字） */
+  notes: string;
+};
+
+/** 検証役1人分の結果のスキーマ */
+export const snsVerifyResultSchema: z.ZodType<SnsVerifyResult> = z.strictObject({
+  questionId: z.string().regex(SNS_QUESTION_ID_PATTERN),
+  language: z.string().min(1),
+  computed: z.string(),
+  answer: z.string().nullable(),
+  options: z.array(z.strictObject({ choice: z.string(), text: z.string(), matches: z.boolean() })).min(2),
+  notes: z.string(),
+});
+
+/**
+ * 1問について、検証役の結果があって、正解と合っているかを確かめる。
+ *
+ * @param body 問題の本文（分野と選択肢の数を見る）
+ * @param correctAnswer 正解の記号（key ファイルの answer）
+ * @param results 検証役の結果（検証役の名前 → 結果。ファイルがなければ、その名前は入っていない）
+ * @returns 合格でない理由の配列（合格なら空）
+ */
+export function snsVerifyProblems(
+  body: QuestionBody,
+  correctAnswer: string,
+  results: Record<string, SnsVerifyResult | undefined>,
+): string[] {
+  const problems: string[] = [];
+  for (const verifier of SNS_VERIFIERS[body.category]) {
+    const result = results[verifier];
+    if (!result) {
+      problems.push(`検証役 ${verifier} の結果（content/sns/verify/${body.id}/${verifier}.json）がありません`);
+      continue;
+    }
+    if (result.questionId !== body.id || result.language !== verifier) {
+      problems.push(`検証役 ${verifier} の結果の questionId・language が、ファイルの場所と合っていません`);
+    }
+    // すべての選択肢を判定していること（一部だけを見て「合っている」としていないこと）
+    if (result.options.length !== body.optionCount) {
+      problems.push(`検証役 ${verifier} が判定した選択肢の数（${result.options.length}）が、問題の選択肢の数（${body.optionCount}）と違います`);
+    }
+    // 当てはまる選択肢が、正解の1つだけであること（2つ以上なら、答えが1つに決まらない問題）
+    const matched = result.options.filter((o) => o.matches).map((o) => o.choice);
+    if (matched.length !== 1 || matched[0] !== correctAnswer || result.answer !== correctAnswer) {
+      problems.push(
+        `検証役 ${verifier} の結果が正解（${correctAnswer}）と合いません（当てはまった選択肢：${matched.join("・") || "なし"}）`,
+      );
+    }
+    // 検証役が不備を指摘していたら、直すか、指摘を解消してからでないと配信しない
+    if (result.notes.trim() !== "") problems.push(`検証役 ${verifier} が不備を指摘しています：${result.notes}`);
+  }
+  return problems;
+}
+
+// ---------------------------------------------------------------
 // 投稿の流れ
 // ---------------------------------------------------------------
 

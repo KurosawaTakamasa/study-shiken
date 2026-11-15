@@ -29,6 +29,9 @@ export const SNS_DIR = path.join(process.cwd(), "content", "sns");
 export const SNS_BODY_DIR = path.join(SNS_DIR, "body");
 export const SNS_KEY_DIR = path.join(SNS_DIR, "key");
 
+/** 検証役の結果とプログラム（content/sns/verify/<問題ID>/python.py・python.json） */
+export const SNS_VERIFY_DIR = path.join(SNS_DIR, "verify");
+
 /** SNS の配信の予定（どの日に、どの問題を、どんな本文で投稿するか） */
 export const SNS_QUEUE_FILE = path.join(SNS_DIR, "queue.json");
 

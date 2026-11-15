@@ -22,7 +22,17 @@ import fs from "node:fs";
 import { checkSets, toPool } from "../shared/set-builder";
 import { setsFileSchema } from "../shared/types/set-schema";
 
-import { checkSnsQueue, snsImageProblems, snsQueueSchema } from "../shared/sns";
+import {
+  checkSnsQueue,
+  snsImageProblems,
+  snsQueueSchema,
+  snsVerifyProblems,
+  snsVerifyResultSchema,
+  SNS_VERIFIERS,
+  type SnsVerifyResult,
+} from "../shared/sns";
+import type { Category } from "../shared/types/question";
+import { snsQuestionKeySchema } from "../shared/types/question-schema";
 
 import {
   BODY_DIR,
@@ -31,6 +41,7 @@ import {
   SNS_BODY_DIR,
   SNS_KEY_DIR,
   SNS_QUEUE_FILE,
+  SNS_VERIFY_DIR,
   listJsonNames,
   readJson,
 } from "./lib/content-files";
@@ -48,6 +59,25 @@ function loadDir(dir: string, label: string, errors: string[]): LoadedFile[] {
     }
   }
   return files;
+}
+
+/**
+ * 1問分の、検証役の結果のファイルを読む（content/sns/verify/<問題ID>/<検証役>.json）。
+ * ファイルがない・形が違うものは入れない（「結果がない」として、あとでエラーになる）。
+ */
+function loadVerifyResults(questionId: string, category: Category): Record<string, SnsVerifyResult | undefined> {
+  const results: Record<string, SnsVerifyResult | undefined> = {};
+  for (const verifier of SNS_VERIFIERS[category]) {
+    const file = path.join(SNS_VERIFY_DIR, questionId, `${verifier}.json`);
+    if (!fs.existsSync(file)) continue;
+    try {
+      const parsed = snsVerifyResultSchema.safeParse(readJson(file));
+      if (parsed.success) results[verifier] = parsed.data;
+    } catch {
+      // JSON として読めないファイルは、結果がないものとして扱う
+    }
+  }
+  return results;
 }
 
 function main(): void {
@@ -94,6 +124,20 @@ function main(): void {
     } else {
       const statusOf = (id: string) => sns.bodies.find((b) => b.id === id)?.status;
       for (const e of checkSnsQueue(parsed.data, statusOf)) errors.push(`sns/queue.json：${e}`);
+
+      /*
+        承認済み（approved: true）の予定の問題は、検証役の結果があって、正解と合っていること。
+        確認と承認を自動にした（2026-11-15）ので、ここが「検証を通っていない問題を配信しない」ための関門になる。
+      */
+      for (const item of parsed.data.filter((i) => i.approved)) {
+        const body = sns.bodies.find((b) => b.id === item.questionId);
+        const keyFile = snsKeyFiles.find((f) => f.name === item.questionId);
+        const key = snsQuestionKeySchema.safeParse(keyFile?.data);
+        if (!body || !key.success) continue; // 本文・正解がない、形が違う、は上のチェックでエラーになっている
+        for (const e of snsVerifyProblems(body, key.data.answer, loadVerifyResults(body.id, body.category))) {
+          errors.push(`sns：${body.id}：${e}`);
+        }
+      }
     }
   }
 
