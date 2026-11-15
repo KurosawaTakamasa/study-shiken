@@ -1035,3 +1035,263 @@ describe("問題プールの、クラスを使う問題を動かす", () => {
     expect(result.output).toEqual(["3", "2", "施錠", "開"]);
   });
 });
+
+/*
+  ここから下は、コードレビューで見つかった問題を直したことを確かめるテストです。
+
+  「ブラウザを固まらせる入力」のテストでは、直す前なら何秒〜何分も止まらなかった（またはメモリが足りなくなった）
+  プログラムが、短い時間で kind: "limit" のエラーで止まることを確かめます。
+  時間は、テストを動かす機械の速さで変わるので、余裕をもって「3 秒以内」で確かめます。
+*/
+
+/** プログラムを実行して、かかった時間（ミリ秒）と結果を返す */
+function timedRun(source: string, options?: RunOptions) {
+  const start = Date.now();
+  const result = runPseudo(source, options);
+  return { result, ms: Date.now() - start };
+}
+
+describe("ブラウザを固まらせる入力は、上限で止める", () => {
+  it("{n個の 値} の値が大きな配列でも、入れ子の中まで合わせた要素の合計で止める", () => {
+    // 直す前：100 万 × 100 万 = 1 兆回のコピーを始めてしまい、止まらなかった
+    const { result, ms } = timedRun(["整数型の配列: a ← {1000000個の 0}", "整数型の二次元配列: b ← {1000000個の a}"].join("\n"));
+    expect(ms).toBeLessThan(3000);
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.error).toMatchObject({ kind: "limit", line: 2 });
+    expect(result.error.message).toContain("入れ子の中まで");
+    // 「〜行〜列の」の値が配列のときも同じ
+    const fill2 = runError("整数型の配列: a ← {1000個の 0}\n整数型の二次元配列: b ← {1000行1000列の a}");
+    expect(fill2).toMatchObject({ kind: "limit", line: 2 });
+  });
+
+  it("上限の中なら、配列を値にした {n個の 値} も、1000 行 × 1000 列の二次元配列も、これまでどおり作れる", () => {
+    const result = runOk(
+      ["整数型の配列: row ← {3個の 0}", "整数型の二次元配列: m ← {2個の row}", "m[1][2] ← 5", "m を出力する", "整数型の二次元配列: big ← {1000行1000列の 0}", "big の行数 を出力する"].join("\n"),
+    );
+    expect(result.output).toEqual(["{{0, 5, 0}, {0, 0, 0}}", "1000"]);
+  });
+
+  it("文字列を「s ← s + s」で倍々にしても、長さの上限（10万文字）で止める", () => {
+    // 直す前：40 回で RangeError になり、「入れ子が深くなりすぎた」という、内容と違う文が出ていた
+    const source = ['文字列型: s ← "a"', "整数型: i", "for (i を 1 から 40 まで 1 ずつ増やす)", "  s ← s + s", "endfor"].join("\n");
+    const { result, ms } = timedRun(source);
+    expect(ms).toBeLessThan(3000);
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.error).toMatchObject({ kind: "limit", line: 4 });
+    expect(result.error.message).toContain("文字列");
+    expect(result.error.message).not.toContain("入れ子");
+  });
+
+  it("トレースでは、長い配列・文字列を途中で省く（大きな配列を何百回記録しても速い）", () => {
+    // 直す前：要素 10 万の配列を 300 回記録するだけで 2.5 秒かかり、1 行に 30 万文字が入っていた
+    const source = ["整数型の配列: a ← {100000個の 0}", "整数型: i", "for (i を 1 から 300 まで 1 ずつ増やす)", "  a[1] ← i", "endfor"].join("\n");
+    const { result, ms } = timedRun(source);
+    expect(ms).toBeLessThan(3000);
+    expect(result.ok).toBe(true);
+    const last = result.trace[result.trace.length - 1].vars.a;
+    expect(last).toMatch(/^\{300, 0, 0, .*…（全部で100000個）\}$/);
+    expect(last.length).toBeLessThan(200);
+
+    // 文字列は 200 文字まで
+    const text = runOk('文字列型: s ← "a"\n整数型: i\nfor (i を 1 から 10 まで 1 ずつ増やす)\n  s ← s + s\nendfor');
+    const shown = text.trace[text.trace.length - 1].vars.s;
+    expect(shown).toContain("…（全部で1024文字）");
+    expect(shown.length).toBeLessThan(250);
+  });
+
+  it("エラーの文や出力でも、長い配列は途中を省く（1 つの値の文字列は数百文字まで）", () => {
+    const error = runError("整数型の配列: a ← {100000個の 7}\n整数型: x ← a + 1");
+    expect(error.message.length).toBeLessThan(400);
+    expect(error.message).toContain("…（全部で100000個）");
+    const output = runOk("整数型の配列: a ← {25個の 1}\na を出力する").output[0];
+    expect(output).toBe(`{${Array(20).fill("1").join(", ")}, …（全部で25個）}`);
+    // 二次元配列のように、入れ子で数が増えても、全体の長さを抑える
+    expect(runOk("整数型の二次元配列: m ← {20行20列の 123456}\nm を出力する").output[0].length).toBeLessThan(700);
+  });
+
+  it("出力の合計が上限（100万文字）を超えたら止める", () => {
+    const source = [
+      '文字列型: s ← "a"',
+      "整数型: i",
+      "for (i を 1 から 16 まで 1 ずつ増やす)",
+      "  s ← s + s",
+      "endfor",
+      "while (true)",
+      "  s を出力する",
+      "endwhile",
+    ].join("\n");
+    const { result, ms } = timedRun(source);
+    expect(ms).toBeLessThan(3000);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toMatchObject({ kind: "limit", line: 7 });
+  });
+
+  it("大きな配列を何度も作る・先頭を削除し続ける処理は、手間の合計の上限で止める", () => {
+    // 1 文の手間が大きいので、文の数の上限（maxSteps）には届かないまま、ブラウザが固まっていた
+    const fills = timedRun(["整数型の配列: b", "while (true)", "  b ← {1000000個の 0}", "endwhile"].join("\n"));
+    expect(fills.ms).toBeLessThan(3000);
+    expect(fills.result.ok).toBe(false);
+    if (!fills.result.ok) expect(fills.result.error).toMatchObject({ kind: "limit", line: 3 });
+
+    const shifts = timedRun(
+      ["整数型の配列: a ← {1000000個の 0}", "while (a の要素数 > 0)", "  a の先頭の要素を削除する", "endwhile"].join("\n"),
+      { maxTraceSteps: 10 },
+    );
+    expect(shifts.ms).toBeLessThan(3000);
+    expect(shifts.result.ok).toBe(false);
+    if (!shifts.result.ok) {
+      expect(shifts.result.error).toMatchObject({ kind: "limit", line: 3 });
+      expect(shifts.result.error.message).toContain("大きな配列");
+    }
+  });
+
+  it("同じ型の変数への配列の代入は、要素を確かめ直さないので、大きな配列でも速い", () => {
+    // 直す前：「b ← a」のたびに 100 万個の要素の型を確かめていて、200 回で数秒かかっていた
+    const source = [
+      "整数型の配列: a ← {1000000個の 0}",
+      "整数型の配列: b",
+      "整数型: i",
+      "for (i を 1 から 2000 まで 1 ずつ増やす)",
+      "  b ← a",
+      "  f(a)",
+      "endfor",
+      "b の要素数 を出力する",
+      "○f(整数型の配列: x)",
+      "  return",
+    ].join("\n");
+    const { result, ms } = timedRun(source, { maxTraceSteps: 10 });
+    expect(ms).toBeLessThan(3000);
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.output).toEqual(["1000000"]);
+  });
+
+  it("長い文字列を何度も比べたり、1 文字ずつに分けたりする処理も、手間に数える", () => {
+    const source = [
+      '文字列型: s ← "a"',
+      '文字列型: t ← "a"',
+      "整数型: i",
+      "for (i を 1 から 16 まで 1 ずつ増やす)",
+      "  s ← s + s",
+      "  t ← t + t",
+      "endfor",
+      "while (s = t)",
+      "  i ← i + 1",
+      "endwhile",
+    ].join("\n");
+    const { result, ms } = timedRun(source, { maxTraceSteps: 10 });
+    expect(ms).toBeLessThan(3000);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toMatchObject({ kind: "limit", line: 8 });
+
+    // 同じ文字列を 1 文字目から順に読むのは、前に分けた結果を使い回すので、手間がふえない
+    const chars = runOk(
+      ['文字列型: s ← "ab"', "整数型: i, n ← 0", "for (i を 1 から 14 まで 1 ずつ増やす)", "  s ← s + s", "endfor",
+        "for (i を 1 から s の文字数 まで 1 ずつ増やす)", '  if (s の i 文字目の文字 = "b")', "    n ← n + 1", "  endif", "endfor", "n を出力する"].join("\n"),
+      { maxTraceSteps: 10, maxSteps: 1000000 },
+    );
+    expect(chars.output).toEqual(["16384"]);
+  });
+});
+
+describe("名前の安全（プロトタイプ汚染を起こさない）", () => {
+  it("プログラムの中のクラスで、メンバ変数・メソッドの名前に __proto__ は使えない（文法の誤り）", () => {
+    // 直す前：fields["__proto__"] への代入でプロトタイプが書き換わり、「思いがけない問題」になっていた
+    const error = runError(["クラス: A", "  整数型: __proto__", "A: p ← A()", "p.__proto__ を出力する"].join("\n"));
+    expect(error).toMatchObject({ kind: "syntax", line: 2 });
+    const method = runError(["クラス: A", "  整数型: v", "  ○__proto__()", "    return"].join("\n"));
+    expect(method.kind).toBe("syntax");
+  });
+
+  it("constructor・toString のような名前のメンバ変数も、ふつうのメンバ変数として読み書きでき、トレースにも出る", () => {
+    const source = [
+      "クラス: A",
+      "  整数型: constructor ← 1",
+      "  整数型: toString ← 2",
+      "  ○set()",
+      "    constructor ← 10",
+      "A: p ← A()",
+      "p.set()",
+      "p.toString ← 3",
+      "p.constructor を出力する",
+      "p を出力する",
+    ].join("\n");
+    const result = runOk(source);
+    expect(result.output).toEqual(["10", "A{constructor: 10, toString: 3}"]);
+    // メソッドの中の行（5 行目）のトレースに、メンバ変数が出ている
+    expect(result.trace.find((step) => step.line === 5)?.vars).toMatchObject({ constructor: "10", toString: "2" });
+  });
+
+  it("インスタンスのメンバ変数の入れ物は、プロトタイプを持たない", () => {
+    const result = runOk("クラス: A\n  整数型: v ← 1\n○A: make()\n  return A()", { entry: { name: "make", args: [] } });
+    const value = result.returnValue as { fields: object };
+    expect(Object.getPrototypeOf(value.fields)).toBeNull();
+  });
+
+  it("constructor・__proto__ という名前の変数も、トレース表に出る", () => {
+    // 直す前：「name in vars」が引き継いだ名前に true を返し、constructor の列が出なかった
+    const globals = runOk("大域: 整数型: constructor ← 3\n整数型: x ← 1");
+    expect(globals.trace[1].vars).toEqual({ x: "1", constructor: "3" });
+    const local = runOk("整数型: __proto__ ← 3\n__proto__ ← 4");
+    expect(local.trace[1].vars.__proto__).toBe("4");
+    expect(Object.keys(local.trace[1].vars)).toEqual(["__proto__"]);
+    // 自分で入れていない名前を読んでも、引き継いだ関数が返ってこない（画面が関数を表示しようとしない）
+    expect(globals.trace[1].vars.toString).toBeUndefined();
+  });
+});
+
+describe("実数の計算の誤差", () => {
+  it("for を 0.1 ずつ増やしても、終わりの値（0.3）まで実行する", () => {
+    // 直す前：0.1 + 0.1 + 0.1 = 0.30000000000000004 > 0.3 となり、3 回で終わっていた
+    const result = runOk("実数型: x\nfor (x を 0 から 0.3 まで 0.1 ずつ増やす)\n  x を出力する\nendfor");
+    expect(result.output).toEqual(["0", "0.1", "0.2", "0.3"]);
+  });
+
+  it("0.1 + 0.2 = 0.3 は true。0.3 ÷ 0.1 の商は 3", () => {
+    const result = runOk("(0.1 + 0.2 = 0.3) を出力する\n0.3 ÷ 0.1 の商 を出力する\n7 ÷ 2 の商 を出力する\n1 ÷ 3 を出力する");
+    expect(result.output).toEqual(["true", "3", "3", "0.3333333333"]);
+  });
+});
+
+describe("配列の型の決まりを、すり抜けられない", () => {
+  it("同じ配列を指す別の型の変数から、型に合わない値を追加できない", () => {
+    // 直す前：整数型の配列 a に "x" が入り、a[1] + 1 が "x1"（文字列の連結）になっていた
+    const source = ["整数型の配列: a ← {}", "文字列型の配列: b ← a", 'b の末尾に "x" を追加する', "a[1] + 1 を出力する"].join("\n");
+    const error = runError(source);
+    expect(error).toMatchObject({ kind: "runtime", line: 3 });
+    expect(error.message).toContain("整数型の配列の変数とも同じ配列");
+  });
+
+  it("二次元配列の行を取り出した変数からも、型に合わない値を入れられない", () => {
+    const source = ["整数型の二次元配列: m ← {{1, 2}}", "実数型の配列: r ← m[1]", "r[1] ← 2.5"].join("\n");
+    expect(runError(source)).toMatchObject({ kind: "runtime", line: 3 });
+    // 型に合う値なら、これまでどおり入れられる（同じ配列なので m からも見える）
+    expect(runOk(["整数型の二次元配列: m ← {{1, 2}}", "実数型の配列: r ← m[1]", "r[1] ← 5", "m[1, 1] を出力する"].join("\n")).output).toEqual(["5"]);
+  });
+
+  it("関数の戻り値に要素番号を付けたもの（g()[1]）には、代入できない（文法の誤り）", () => {
+    const source = ["○整数型の配列: g()", "  return {1, 2}", 'g()[1] ← "z"'].join("\n");
+    expect(runError(source)).toMatchObject({ kind: "syntax", line: 3 });
+  });
+});
+
+describe("実行する前に見つかる誤りは、kind が syntax", () => {
+  it("式の入れ子が深すぎて読めないとき", () => {
+    const error = runError(`整数型: x ← ${"(".repeat(5000)}1${")".repeat(5000)}`);
+    expect(error.kind).toBe("syntax");
+    expect(error.message).toContain("入れ子");
+  });
+
+  it("プログラムの中のクラスと手続に、同じ名前を付けたとき", () => {
+    // 直す前：実行の準備のときに kind: "runtime" で見つかり、画面が「実行した」と数えていた
+    const error = runError(["クラス: A", "  整数型: v", "○A()", "  return"].join("\n"));
+    expect(error).toMatchObject({ kind: "syntax", line: 1 });
+  });
+
+  it("設定で渡したクラスの定義に誤りがあるとき", () => {
+    const error = runError("整数型: x ← 1", { classes: [{ name: "1bad", fields: [] }] });
+    expect(error.kind).toBe("syntax");
+    expect(error.message).toContain("設定で渡したクラスの定義");
+  });
+});

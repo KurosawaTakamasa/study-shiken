@@ -23,6 +23,13 @@
       alg-0023 の注記「listHead が未定義のときは，x < listHead.val は評価しないものとする」に合わせています。
     ・変数は、使う前に宣言が必要です。宣言しただけで値を入れていない変数は「未定義」です（IPA の記述形式）。
     ・手続・関数の中から見える変数は、その中で宣言した変数・引数と、「大域:」の変数だけです。
+    ・実数の「+ − × ÷」の結果と、for の変数に増分を足した結果は、有効数字 15 桁に丸めてから使います（roundReal）。
+      コンピュータの小数には小さな誤差があり、0.1 + 0.2 が 0.30000000000000004 になります。
+      そのままだと「for (x を 0 から 0.3 まで 0.1 ずつ増やす)」が 3 回で終わったり、「0.1 + 0.2 = 0.3」が
+      false になったりして、表示（10 桁に丸めて 0.3）と食い違い、初学者には理由が分からないためです。
+      15 桁は、double（JavaScript の数）が正確に表せる桁数（約 15〜17 桁）の範囲で、誤差だけを消せる桁数です。
+    ・1つの配列には、配列の型の決まりがあります。「b ← a」で同じ配列を2つの変数が指すときは、
+      その配列に入れる値は、両方の変数の型に合う必要があります（arrayTypes を参照）。
 
   ■ クラス（オブジェクト指向）の扱いの決まり
     ・クラスの定義は、プログラムの中の「クラス: 名前」の宣言（parser.ts）か、設定の classes（classes.ts）で
@@ -42,6 +49,16 @@
   ■ 止まらないプログラムへの備え
     文を1つ実行するたび・繰返しの条件を1回確かめるたびに数を数え、上限（maxSteps）を超えたら止めます。
     ブラウザの JavaScript は、計算が終わるまで画面が動かなくなるので、無限ループを必ず止める必要があります。
+
+  ■ 1文が重いプログラムへの備え（セキュリティ：ブラウザを固まらせない）
+    文の数を数えるだけでは足りません。「{1000000個の a}」（a が大きな配列）のように、1文で何億回もの
+    コピーをする書き方や、文字列を「s ← s + s」で倍々にする書き方があるからです。
+    利用者が書いたプログラムで、ブラウザのタブが固まったり落ちたりしないように、次の上限を設けています。
+      ・作る配列の大きさ（入れ子の中まで合計した値の数）… MAX_ARRAY_SIZE
+      ・文字列の長さ … MAX_STRING_LENGTH
+      ・出力の合計の長さ … MAX_OUTPUT_LENGTH
+      ・重い操作の「手間」の合計 … MAX_WORK（spend を参照）
+    どれも、超えたら kind: "limit" の、行番号つきのエラーで止めます。
 */
 
 import type { BinaryOp, ClassDecl, Expr, Procedure, Program, Stmt, TypeRef } from "./ast";
@@ -51,6 +68,7 @@ import type { PseudoInstance, PseudoValue, RunOptions, TraceStep } from "./types
 import {
   checkType,
   cloneValue,
+  countLeaves,
   describeValue,
   elementType,
   formatNumber,
@@ -90,8 +108,70 @@ type Signal = null | "break" | { value: PseudoValue | undefined };
 /** 実行が最後まで進んだときの結果（エラーのときは PseudoFailure が投げられる） */
 export type Outcome = { returnValue: PseudoValue | undefined };
 
-/** 配列を作るときの要素数の上限（{n個の 0} で大きすぎる数を書いて、メモリを使い切らないようにする） */
+/**
+ * 配列を作るときの要素数の上限（{n個の 0} で大きすぎる数を書いて、メモリを使い切らないようにする）。
+ * {n個の 値} の値が配列のときは、できあがる配列の「入れ子の中まで合計した値の数」（n × 値の中の値の数）にも使います。
+ * 100 万は、1000 行 × 1000 列の二次元配列が作れる大きさです。試験の問題の配列はずっと小さいので、
+ * ふつうのプログラムが引っかかることはなく、1つの配列で使うメモリは数MB に収まります。
+ */
 const MAX_ARRAY_SIZE = 1000000;
+
+/**
+ * 文字列の長さ（文字数）の上限。「+」で文字列をつなげた結果が、これを超えたら止めます。
+ * 「s ← s + s」を 30 回くり返すだけで約 5 億文字になり、トレース表や出力に出すときにメモリが足りなくなるためです。
+ * 10 万文字は、試験の問題で扱う文字列（長くても数十文字）よりずっと長く、画面にも出せる長さです。
+ */
+const MAX_STRING_LENGTH = 100000;
+
+/**
+ * 出力（「〜を出力する」）の合計の文字数の上限。
+ * 長い文字列を何万回も出力すると、画面に並べるだけでブラウザが固まるためです。
+ * 100 万文字は、画面で読める量よりずっと多く、ふつうのプログラムが引っかかることはありません。
+ */
+const MAX_OUTPUT_LENGTH = 1000000;
+
+/**
+ * 重い操作の「手間」の合計の上限（spend を参照）。
+ * 手間は、配列全体を作る・コピーする・型を確かめるときの要素の数、先頭の要素を削除するときに詰める要素の数、
+ * 文字列を1文字ずつに分けたり比べたりするときの文字数を足したものです。
+ * 2000 万は、100 万個の配列を丸ごと扱う操作を 20 回できる量です。JavaScript では 1 秒もかからずに終わり、
+ * 作られる値もメモリ（およそ 160MB）に収まります。試験の問題のプログラムは、この 1000 分の 1 にも届きません。
+ * 文の数の上限（maxSteps）とは別に数えるのは、1文で何百万もの手間がかかる書き方を止めるためです。
+ */
+const MAX_WORK = 20000000;
+
+/**
+ * 実数の計算結果を、有効数字 15 桁に丸める（ファイルの先頭の「値の扱いの決まり」を参照）。
+ * 整数と、無限大などの特別な値は、そのまま返します（整数を丸めると、大きな整数の下の桁が変わってしまうため）。
+ */
+function roundReal(value: number): number {
+  if (Number.isInteger(value) || !Number.isFinite(value)) return value;
+  return Number(value.toPrecision(15));
+}
+
+/**
+ * 名前 → 値 を入れる、空のオブジェクトを作る（インスタンスのメンバ変数と、トレースの1行分に使う）。
+ *
+ * ■ なぜ {} ではなく Object.create(null) なのか（セキュリティ：プロトタイプ汚染の防止）
+ *   JavaScript のふつうのオブジェクト {} は、__proto__・constructor・toString などの名前を、はじめから
+ *   持っています（「プロトタイプ」という、もとになるオブジェクトから引き継いだもの）。
+ *   そのため、利用者が付けた名前をキーにすると、次のようなことが起きます。
+ *     ・fields["__proto__"] = 値 と書くと、メンバ変数ではなく、オブジェクトのしくみ（プロトタイプ）が書き換わる
+ *     ・"constructor" in vars が、何も入れていないのに true になる
+ *   Object.create(null) は、プロトタイプを持たない、まっさらなオブジェクトを作ります。
+ *   これなら、どんな名前も、ただの項目として入ります。
+ */
+function emptyFields<T>(): Record<string, T> {
+  return Object.create(null) as Record<string, T>;
+}
+
+/**
+ * オブジェクトに、その名前の項目を自分で入れたか（引き継いだ名前は数えない）。
+ * Object.hasOwn と同じ意味です（このプロジェクトの TypeScript の設定 ES2017 では、まだ使えないため）。
+ */
+function hasOwn(object: object, name: string): boolean {
+  return Object.prototype.hasOwnProperty.call(object, name);
+}
 
 /**
  * 実行の本体。
@@ -139,6 +219,31 @@ export class Interpreter {
    * 同じインスタンスを2か所で受け取ったときに、実行中も同じ1つのインスタンスになるようにするための対応表
    */
   private readonly imported = new Map<object, PseudoInstance>();
+  /** 重い操作の手間の合計（spend を参照） */
+  private work = 0;
+  /** 出力した文字数の合計（MAX_OUTPUT_LENGTH と比べる） */
+  private outputLength = 0;
+  /**
+   * 最後に1文字ずつに分けた文字列と、その結果（「〜 文字目の文字」「〜の文字数」で使う）。
+   * for で s の 1 文字目、2 文字目…と順に読むとき、毎回 s 全体を分け直すと、文字数 × 回数の手間になるので、
+   * 同じ文字列なら前の結果を使い回します
+   */
+  private charsCache: { text: string; chars: string[] } | null = null;
+  /**
+   * 配列 → その配列が入っている変数の型（いくつでも）。
+   * WeakMap は、オブジェクトをキーにした対応表で、配列が使われなくなれば、対応も自動で消えます。
+   *
+   * ■ 何のためにあるか
+   *   配列は参照で扱うので、「整数型の配列: a ← {}」「文字列型の配列: b ← a」とすると、a と b は同じ配列を指します。
+   *   b の型だけを見て "x" を追加させると、整数型の配列 a に文字列が入ってしまいます。
+   *   そこで、配列ごとに「どの型の変数に入ったか」を覚えておき、要素を書き換える・追加するときに、
+   *   覚えている全部の型に合うかを確かめます（checkTagged）。
+   *
+   * ■ 速さのため
+   *   覚えている型と同じ型の変数に入れるとき（「b ← a」をくり返すときなど）は、要素を1つずつ確かめ直しません。
+   *   この配列への書き換えは、すべて型を確かめてから行っているので、中身はいつもその型に合っているからです。
+   */
+  private readonly arrayTypes = new WeakMap<PseudoValue[], TypeRef[]>();
 
   /**
    * @param program 構文解析の結果
@@ -241,7 +346,7 @@ export class Interpreter {
         `設定で渡した値に、クラスのインスタンスとして読めないものがあります。インスタンスは { kind: "instance", className: "クラスの名前", fields: { メンバ変数: 値 } } の形で、classes かプログラムで定義したクラスの名前を書きます`,
       );
     }
-    const instance: PseudoInstance = { kind: "instance", className: declared.name, fields: {} };
+    const instance: PseudoInstance = { kind: "instance", className: declared.name, fields: emptyFields() };
     this.imported.set(value, instance); // 中身を作る前に登録しておく（メンバ変数が自分を指していても、ここで止まるように）
     for (const name of Object.keys(value.fields)) {
       if (!declared.fields.some((f) => f.name === name)) {
@@ -251,7 +356,7 @@ export class Interpreter {
     for (const field of declared.fields) {
       const given = Object.prototype.hasOwnProperty.call(value.fields, field.name) ? value.fields[field.name] : null;
       const fieldValue = this.importValue(given);
-      const problem = checkType(field.type, fieldValue);
+      const problem = this.admit(field.type, fieldValue, 1);
       if (problem) {
         fail("runtime", 1, `設定で渡したインスタンスの、クラス ${declared.name} のメンバ変数 ${field.name}（${field.type.text}）に、${problem}`);
       }
@@ -279,6 +384,26 @@ export class Interpreter {
   }
 
   /**
+   * 重い操作の手間を数える。合計が上限（MAX_WORK）を超えたら止める。
+   * 配列全体のコピー・型の確かめ・先頭の要素の削除などは、1文でも要素の数だけ時間がかかります。
+   * 文の数（tick）だけを数えていると、100 万個の配列を何万回もコピーするプログラムが止まらず、
+   * ブラウザが何分も固まってしまうので、要素の数を「手間」として別に数えます。
+   *
+   * @param amount 手間（扱う要素の数・文字の数）
+   * @param line いまの行（エラーの場所）
+   */
+  private spend(amount: number, line: number): void {
+    this.work += amount;
+    if (this.work > MAX_WORK) {
+      fail(
+        "limit",
+        line,
+        `大きな配列や長い文字列を扱う処理が多すぎるので、止めました（配列の作成・コピー・型の確かめ、先頭の要素の削除、文字列の処理の合計が上限の ${MAX_WORK} を超えました）。繰返しの中で、大きな配列を何度も作ったり渡したりしていないか、確かめてください`,
+      );
+    }
+  }
+
+  /**
    * トレースを1行分、記録する：この行を実行した直後の、見えている変数の値。
    * 「見えている変数」は、いまの手続・関数の中の変数と、大域変数です（同じ名前なら、中の変数が優先）。
    * メソッドの中では、その間に、自分のメンバ変数が入ります（名前を探す順と同じ）。
@@ -290,15 +415,17 @@ export class Interpreter {
       this.traceTruncated = true;
       return;
     }
-    const vars: Record<string, string> = {};
+    // 利用者が付けた変数の名前をキーにするので、プロトタイプを持たないオブジェクトにする（emptyFields を参照）。
+    // 「name in vars」は引き継いだ名前（constructor など）にも true を返すので、自分で入れたかを hasOwn で調べる
+    const vars = emptyFields<string>();
     for (const [name, variable] of frame.vars) vars[name] = formatValue(variable.value);
     if (frame.self) {
       for (const name of Object.keys(frame.self.fields)) {
-        if (!(name in vars)) vars[name] = formatValue(frame.self.fields[name]);
+        if (!hasOwn(vars, name)) vars[name] = formatValue(frame.self.fields[name]);
       }
     }
     for (const [name, variable] of this.globals) {
-      if (!(name in vars)) vars[name] = formatValue(variable.value);
+      if (!hasOwn(vars, name)) vars[name] = formatValue(variable.value);
     }
     this.trace.push({ line, vars });
   }
@@ -342,9 +469,67 @@ export class Interpreter {
 
   /** 変数に値を入れる（型に合うかを確かめてから） */
   private store(variable: Variable, name: string, value: PseudoValue, line: number): void {
-    const problem = checkType(variable.type, value);
+    const problem = this.admit(variable.type, value, line);
     if (problem) fail("runtime", line, `${variable.type.text}の変数 ${name} に、${problem}`);
     variable.value = value;
+  }
+
+  /**
+   * 値が型に合うかを確かめる（values.ts の checkType と同じ確かめ方に、配列の型の記録 arrayTypes を加えたもの）。
+   * 変数・引数・メンバ変数・戻り値・配列の要素に値を入れるときは、すべてこの関数で確かめます。
+   *
+   * 配列のときは、次のようにします。
+   *   ・その配列が、前に同じ型の変数に入ったことがあれば、確かめ直さない（すぐに「合う」と返す）
+   *   ・そうでなければ、要素を1つずつ確かめ（その数を手間として数える）、合っていれば、この型を記録する
+   *     二次元配列なら、各行（中の配列）にも「〜の配列」の型を記録します。
+   *     行を取り出して別の変数に入れても、型の決まりがついていくようにするためです
+   *
+   * @param type 入れる先の型
+   * @param value 入れようとしている値
+   * @param line いまの行（手間が上限を超えたときのエラーの場所）
+   * @returns 合っていれば null、合っていなければ理由
+   */
+  private admit(type: TypeRef, value: PseudoValue, line: number): string | null {
+    if (type.shape === "scalar" || !Array.isArray(value)) return checkType(type, value); // 配列でなければ、すぐに確かめられる
+    const known = this.arrayTypes.get(value);
+    // 「整数型の二次元配列」と「整数型配列の配列」は、書き方が違うだけで同じ型なので、text ではなく形と名前で比べる
+    if (known && known.some((t) => t.shape === type.shape && t.base === type.base)) return null;
+    this.spend(value.length, line);
+    const inner = elementType(type, 1);
+    if (inner) {
+      for (const element of value) {
+        const problem = this.admit(inner, element, line);
+        if (problem) return problem;
+      }
+    }
+    if (known) known.push(type);
+    else this.arrayTypes.set(value, [type]);
+    return null;
+  }
+
+  /**
+   * 配列に要素を入れる前に、その配列が入っている変数の型（arrayTypes に記録したもの）すべてに合うかを確かめる。
+   * 「b ← a」で同じ配列を指している、別の型の変数 a の決まりを、b からの書き換えで破らないようにするためです。
+   *
+   * @param array 要素を入れる配列
+   * @param value 入れようとしている値
+   * @param name エラーの文に出す名前（例：b）
+   * @param line いまの行
+   */
+  private checkTagged(array: PseudoValue[], value: PseudoValue, name: string, line: number): void {
+    const known = this.arrayTypes.get(array);
+    if (!known) return;
+    for (const type of [...known]) {
+      const inner = elementType(type, 1);
+      const problem = inner ? this.admit(inner, value, line) : null;
+      if (problem) {
+        fail(
+          "runtime",
+          line,
+          `${name} は、${type.text}の変数とも同じ配列を指しているので（配列は「←」で代入しても複製されません）、その要素に、${problem}`,
+        );
+      }
+    }
   }
 
   // ---------------------------------------------------------------
@@ -460,6 +645,11 @@ export class Interpreter {
       case "output": {
         const values = stmt.items.map((item) => this.evaluate(item, frame));
         const texts = values.map(formatOutput);
+        // 出力の合計の長さを確かめる（MAX_OUTPUT_LENGTH を参照。画面に並べきれない量の出力で、ブラウザが固まらないように）
+        for (const text of texts) this.outputLength += text.length;
+        if (this.outputLength > MAX_OUTPUT_LENGTH) {
+          fail("limit", stmt.line, `出力した文字の合計が上限（${MAX_OUTPUT_LENGTH} 文字）を超えたので、止めました`);
+        }
         if (stmt.mode === "each") this.output.push(...texts);
         else this.output.push(texts.join(stmt.mode === "comma" ? "," : ""));
         this.record(stmt.line, frame);
@@ -470,6 +660,7 @@ export class Interpreter {
         const array = this.evaluateArray(stmt.target, frame, "末尾に追加する先");
         const value = this.evaluate(stmt.value, frame);
         this.checkElement(stmt.target, 1, value, frame, stmt.line);
+        this.checkTagged(array, value, this.nameOf(stmt.target), stmt.line);
         if (array.length >= MAX_ARRAY_SIZE) {
           fail("limit", stmt.line, `配列の要素数が上限（${MAX_ARRAY_SIZE}）を超えるので、追加できません`);
         }
@@ -485,7 +676,11 @@ export class Interpreter {
           fail("runtime", stmt.line, `配列 ${this.nameOf(stmt.target)} は空（要素数 0）なので、要素を削除できません`);
         }
         if (stmt.kind === "removeLast") array.pop();
-        else array.shift(); // 先頭を取り除く。後ろの要素は1つずつ前に詰まる
+        else {
+          // 先頭を取り除く。後ろの要素は1つずつ前に詰まるので、要素の数だけ手間がかかる（spend を参照）
+          this.spend(array.length, stmt.line);
+          array.shift();
+        }
         this.record(stmt.line, frame);
         return null;
       }
@@ -531,7 +726,8 @@ export class Interpreter {
       if (typeof now !== "number") {
         return fail("runtime", stmt.line, `for の変数 ${stmt.varName} の値が数ではなくなりました（${describeValue(now)}）`);
       }
-      this.store(variable, stmt.varName, stmt.direction === "up" ? now + step : now - step, stmt.line);
+      // 実数の増分の誤差で、終わりの判定がずれないように丸める（ファイルの先頭の「値の扱いの決まり」）
+      this.store(variable, stmt.varName, roundReal(stmt.direction === "up" ? now + step : now - step), stmt.line);
       this.tick(stmt.line);
     }
   }
@@ -550,6 +746,7 @@ export class Interpreter {
     if (target.kind === "index") {
       const { array, position } = this.locate(target, frame);
       this.checkElement(target.target, target.indices.length, value, frame, target.line);
+      this.checkTagged(array, value, this.nameOf(target.target), target.line);
       array[position] = value;
       return;
     }
@@ -581,7 +778,7 @@ export class Interpreter {
     if (!rootType) return;
     const type = elementType(rootType, count);
     if (!type) return;
-    const problem = checkType(type, value);
+    const problem = this.admit(type, value, line);
     if (problem) fail("runtime", line, `${rootType.text} ${this.nameOf(root)} の要素に、${problem}`);
   }
 
@@ -818,8 +1015,7 @@ export class Interpreter {
           );
         }
         const position = this.requireInteger(this.evaluate(expr.position, frame), expr.position, "「〜 文字目」の数");
-        // Array.from は文字列を1文字ずつに分ける（絵文字などの特別な文字も、正しく1文字として数えるため）
-        const chars = Array.from(text);
+        const chars = this.charsOf(text, expr.line);
         if (position < 1 || position > chars.length) {
           const range = chars.length === 0 ? "文字列は空です" : `1〜${chars.length} 文字目まであります`;
           fail("runtime", expr.line, `文字列 ${name} の ${position} 文字目はありません（${range}）`);
@@ -833,6 +1029,7 @@ export class Interpreter {
       case "arrayFill": {
         const count = this.requireCount(this.evaluate(expr.count, frame), expr.count, "「〜個の」の数");
         const value = this.evaluate(expr.value, frame);
+        this.checkFillSize(count, value, expr.line);
         return this.fill(count, value);
       }
 
@@ -843,6 +1040,7 @@ export class Interpreter {
           fail("limit", expr.line, `配列の要素数が上限（${MAX_ARRAY_SIZE}）を超えるので、作れません`);
         }
         const value = this.evaluate(expr.value, frame);
+        this.checkFillSize(rows * cols, value, expr.line);
         return this.fill(rows, this.fill(cols, value));
       }
 
@@ -859,6 +1057,45 @@ export class Interpreter {
       fail("limit", expr.line, `配列の要素数が上限（${MAX_ARRAY_SIZE}）を超えるので、作れません`);
     }
     return count;
+  }
+
+  /**
+   * {n個の 値} で作る配列が、大きすぎないかを確かめる（作る前に）。
+   * 値が配列のときは、できあがる配列の中の値の数は「n × 値の中の値の数」になります。
+   * 例：a が 100 万個の配列なら、{100万個の a} は 1 兆個。個数 n だけを見ていると、これを作り始めてしまい、
+   * ブラウザが固まります。そこで、合計を MAX_ARRAY_SIZE と比べ、作る手間（合計の数）も数えます。
+   *
+   * @param count 並べる個数（二次元配列なら 行 × 列）
+   * @param value 並べる値
+   * @param line いまの行
+   */
+  private checkFillSize(count: number, value: PseudoValue, line: number): void {
+    const each = Math.max(1, countLeaves(value, MAX_ARRAY_SIZE));
+    const total = count * each;
+    if (total > MAX_ARRAY_SIZE) {
+      fail(
+        "limit",
+        line,
+        `配列の要素数（入れ子の中まで合わせた数）が上限（${MAX_ARRAY_SIZE}）を超えるので、作れません（並べる値が配列のときは、その中の要素もすべてコピーするため）`,
+      );
+    }
+    this.spend(total, line);
+  }
+
+  /**
+   * 文字列を1文字ずつに分ける（「〜 文字目の文字」「〜の文字数」で使う）。
+   * Array.from は文字列を1文字ずつに分けます（絵文字などの特別な文字も、正しく1文字として数えるため）。
+   * 分けるには文字数だけ手間がかかるので、手間として数え、同じ文字列なら前の結果を使い回します（charsCache）。
+   *
+   * @param text 分ける文字列
+   * @param line いまの行
+   */
+  private charsOf(text: string, line: number): string[] {
+    if (this.charsCache && this.charsCache.text === text) return this.charsCache.chars;
+    this.spend(text.length, line);
+    const chars = Array.from(text);
+    this.charsCache = { text, chars };
+    return chars;
   }
 
   /**
@@ -883,7 +1120,7 @@ export class Interpreter {
           `「の文字数」は文字列に使います（${this.nameOf(expr.target)} は ${describeValue(text)} です）`,
         );
       }
-      return Array.from(text).length;
+      return this.charsOf(text, expr.line).length;
     }
     const array = this.evaluateArray(expr.target, frame, `「の${expr.what}」を調べる`);
     if (expr.what !== "列数") return array.length; // 要素数、行数（二次元配列の行数＝外側の配列の要素数）
@@ -913,6 +1150,8 @@ export class Interpreter {
 
     // 等しい・等しくない：どんな値どうしでも比べられる
     // （未定義どうしは等しい。配列とインスタンスは、中身ではなく「同じものを指しているか」を比べる）
+    // 文字列どうしの比べ合いは、文字数だけ時間がかかるので、手間として数える（spend を参照）
+    if (typeof left === "string" && typeof right === "string") this.spend(Math.min(left.length, right.length), expr.line);
     if (op === "=") return left === right;
     if (op === "≠") return left !== right;
 
@@ -927,25 +1166,40 @@ export class Interpreter {
         const side = left === null ? expr.left : expr.right;
         this.requireNumber(null, side, "「+」で文字列につなげる値"); // 未定義のエラーを出す
       }
-      return formatOutput(left) + formatOutput(right);
+      const leftText = formatOutput(left);
+      const rightText = formatOutput(right);
+      // つなげる前に長さを確かめる（MAX_STRING_LENGTH を参照。倍々に長くする書き方で、メモリを使い切らないように）
+      if (leftText.length + rightText.length > MAX_STRING_LENGTH) {
+        fail(
+          "limit",
+          expr.line,
+          `つなげた文字列が長くなりすぎる（${MAX_STRING_LENGTH} 文字を超える）ので、止めました。繰返しの中で、文字列をつなげ続けていないか、確かめてください`,
+        );
+      }
+      return leftText + rightText;
     }
 
     const label = `「${this.symbolOf(op)}」の計算`;
     const a = this.requireNumber(left, expr.left, label);
     const b = this.requireNumber(right, expr.right, label);
+    // 実数の計算の誤差は、roundReal で丸める（ファイルの先頭の「値の扱いの決まり」）
     switch (op) {
       case "+":
-        return a + b;
+        return roundReal(a + b);
       case "-":
-        return a - b;
+        return roundReal(a - b);
       case "×":
-        return a * b;
+        return roundReal(a * b);
       case "÷":
         if (b === 0) fail("runtime", expr.line, "0 で割ることはできません（÷ の右が 0 になっています）");
-        return a / b; // 割り切れなければ小数になる
-      case "quot":
+        return roundReal(a / b); // 割り切れなければ小数になる
+      case "quot": {
         if (b === 0) fail("runtime", expr.line, "0 で割ることはできません（÷ の右が 0 になっています）");
-        return Math.trunc(a / b); // 商：小数点以下を切り捨てる
+        // 商：小数点以下を切り捨てる。実数どうしのときは、誤差（0.3 ÷ 0.1 が 2.9999… になる）を丸めてから切り捨てる。
+        // 整数どうしのときは丸めない（丸めると、とても大きな整数の商がずれることがあるため）
+        const exact = a / b;
+        return Math.trunc(Number.isInteger(a) && Number.isInteger(b) ? exact : roundReal(exact));
+      }
       case "mod":
         if (b === 0) fail("runtime", expr.line, "0 で割った余りは求められません（mod の右が 0 になっています）");
         // 余り。a = b × 商 + 余り（商は切り捨て）が成り立つ値。JavaScript の % と同じで、符号は a に合わせる
@@ -1103,14 +1357,15 @@ export class Interpreter {
       // メンバ変数の初期値で、同じクラスのインスタンスを作ると、終わらなくなる（例：クラス A の「A: next ← A()」）
       fail("limit", line, `インスタンスを作る処理が ${this.maxCallDepth} 段より深くなったので、止めました`);
     }
-    const instance: PseudoInstance = { kind: "instance", className: declared.name, fields: {} };
+    // メンバ変数の名前をキーにするので、プロトタイプを持たないオブジェクトにする（emptyFields を参照）
+    const instance: PseudoInstance = { kind: "instance", className: declared.name, fields: emptyFields() };
 
     // 1. メンバ変数の最初の値。初期値の式からは、大域変数だけが見える（作っている途中のメンバ変数は見えない）
     this.callDepth += 1;
     const emptyFrame: Frame = { vars: new Map(), self: null };
     for (const field of declared.fields) {
       const value = field.init ? this.evaluate(field.init, emptyFrame) : null;
-      const problem = checkType(field.type, value);
+      const problem = this.admit(field.type, value, line);
       if (problem) {
         const at = declared.external ? line : field.line;
         fail("runtime", at, `クラス ${declared.name} のメンバ変数 ${field.name}（${field.type.text}）の初期値に、${problem}`);
@@ -1129,7 +1384,7 @@ export class Interpreter {
       fail("runtime", line, `${declared.name}(…) の引数は ${params.length} 個ですが、${args.length} 個で呼び出しています`);
     }
     params.forEach((param, i) => {
-      const problem = checkType(param.type, args[i]);
+      const problem = this.admit(param.type, args[i], line);
       if (problem) fail("runtime", line, `${declared.name}(…) の引数 ${param.name}（${param.type.text}）に、${problem}`);
       this.store(this.requireField(instance, param.field, line), `${declared.name} のメンバ変数 ${param.field}`, args[i], line);
     });
@@ -1243,7 +1498,7 @@ export class Interpreter {
 
     const frame: Frame = { vars: new Map(), self };
     procedure.params.forEach((param, i) => {
-      const problem = checkType(param.type, args[i]);
+      const problem = this.admit(param.type, args[i], line);
       if (problem) fail("runtime", line, `${name} の引数 ${param.name}（${param.type.text}）に、${problem}`);
       frame.vars.set(param.name, { value: args[i], type: param.type });
     });
@@ -1302,7 +1557,7 @@ export class Interpreter {
         `関数 ${name} は ${procedure.returnType.text} の値を返すはずですが、return で値を返さずに終わりました`,
       );
     }
-    const problem = checkType(procedure.returnType, value);
+    const problem = this.admit(procedure.returnType, value, procedure.line);
     if (problem) fail("runtime", procedure.line, `関数 ${name} の戻り値（${procedure.returnType.text}）に、${problem}`);
     return value;
   }

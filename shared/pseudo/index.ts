@@ -45,7 +45,17 @@ export type {
 function toPseudoError(e: unknown, line: number): PseudoError {
   // エンジンが自分で投げたエラー：そのまま返す
   if (e instanceof PseudoFailure) return e.detail;
-  // RangeError：JavaScript 自体の「呼出しが深すぎる」エラー。
+  // RangeError のうち「Invalid string length」「Invalid array length」は、文字列・配列が JavaScript の限界より
+  // 大きくなったときのエラー。上限（interpreter.ts の MAX_STRING_LENGTH など）で先に止めるので、ふつうは起きないが、
+  // 起きたときに「入れ子が深すぎる」という、内容と違う文にしないように見分ける
+  if (e instanceof RangeError && /Invalid (string|array) length/.test(e.message)) {
+    return {
+      kind: "limit",
+      line,
+      message: `${line}行目：文字列か配列が大きくなりすぎたので、止めました。繰返しの中で、文字列をつなげ続けたり、配列に追加し続けたりしていないか、確かめてください`,
+    };
+  }
+  // それ以外の RangeError：JavaScript 自体の「呼出しが深すぎる」エラー。
   // 再帰や式の入れ子がとても深いと、呼出しの深さの上限（maxCallDepth）より先にこちらが起きることがある
   if (e instanceof RangeError) {
     return {
@@ -63,6 +73,24 @@ function toPseudoError(e: unknown, line: number): PseudoError {
 }
 
 /**
+ * 実行する前（字句解析・構文解析・実行の準備）に受け止めた例外を、エラーの形に直す。
+ * kind は、どれも "syntax"（実行する前に見つかる誤り）にそろえます。
+ * 画面は「syntax なら、何も実行していないので、実行の回数を減らさない」としているので、
+ * 式の入れ子が深すぎて読めなかったとき（もとは limit）や、設定の誤り（もとは runtime）でも、
+ * 回数が減らないようにするためです。
+ *
+ * @param e catch で受け止めたもの
+ */
+function toBeforeRunError(e: unknown): PseudoError {
+  const error = toPseudoError(e, 1);
+  if (e instanceof RangeError && error.kind === "limit" && !/Invalid (string|array) length/.test(e.message)) {
+    // 読む途中の「深すぎる」エラーは、再帰ではなく、かっこなどの入れ子が深すぎる式のせい
+    error.message = "1行目：式の入れ子（かっこなど）が深すぎるので、プログラムを読めませんでした。式を分けて書いてください";
+  }
+  return { ...error, kind: "syntax" };
+}
+
+/**
  * 擬似言語のプログラムを実行する。
  *
  * @param source 擬似言語のプログラム（利用者が書いた文字列）
@@ -75,12 +103,13 @@ function toPseudoError(e: unknown, line: number): PseudoError {
  *   else console.log(result.error.message);          // 「2行目：…」
  */
 export function runPseudo(source: string, options: RunOptions = {}): RunResult {
-  // 1. 字句解析と構文解析（ここでの失敗は、文法の誤りか、設定で渡したクラスの定義の誤り。まだ何も実行していない）
+  // 1. 字句解析と構文解析（ここでの失敗は、文法の誤りか、設定で渡したクラスの定義の誤り。まだ何も実行していない。
+  //    kind は "syntax" にそろえる。toBeforeRunError を参照）
   let interpreter: Interpreter;
   try {
     interpreter = new Interpreter(parseProgram(tokenize(source)), options);
   } catch (e) {
-    return { ok: false, error: toPseudoError(e, 1), output: [], trace: [], steps: 0, traceTruncated: false };
+    return { ok: false, error: toBeforeRunError(e), output: [], trace: [], steps: 0, traceTruncated: false };
   }
 
   // 2. 実行（失敗しても、そこまでの出力とトレースは返す）
@@ -129,7 +158,7 @@ export function parsePseudo(source: string): ParseResult {
       hasTopLevel: program.topLevel.some((stmt) => !(stmt.kind === "decl" && stmt.global)),
     };
   } catch (e) {
-    return { ok: false, error: toPseudoError(e, 1) };
+    return { ok: false, error: toBeforeRunError(e) };
   }
 }
 
@@ -142,5 +171,6 @@ export function parsePseudo(source: string): ParseResult {
  * @returns 表示用の文字列（例："3"、"\"abc\""、"{1, 2}"、"ListElement{val: 5, next: 未定義}"）
  */
 export function formatPseudoValue(value: PseudoValue): string {
+  // 長い配列・文字列は、トレース表と同じく途中を省きます（values.ts の formatValue）
   return formatValue(value);
 }

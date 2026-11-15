@@ -38,12 +38,45 @@ export function formatNumber(value: number): string {
 }
 
 /**
+ * 表示を省くときの決まり（トレース表・出力・エラーの文で使う）。
+ *
+ * ■ なぜ省くのか（ブラウザを固まらせないため）
+ *   トレースは、実行した行ごと（最大 2000 行）に、見えている変数をすべて文字列にします。
+ *   要素が 100 万個の配列をそのまま文字列にすると、1回で数MB、2000 行で数GB になり、
+ *   ブラウザのタブが固まったり落ちたりします。そこで、長い配列・文字列は途中で「…」と省きます。
+ *   省いても、全体の個数・文字数は書き添えるので、「どれだけ大きいか」は分かります。
+ *
+ *   MAX_SHOWN_ELEMENTS … 配列の要素を、先頭から何個まで書くか。
+ *                        試験の問題の配列は多くても十数個なので、20 個あれば、ふつうは全部見えます
+ *   MAX_SHOWN_CHARS    … 文字列を、何文字まで書くか。トレース表の1つのマスに収まる長さの目安です
+ *   MAX_VALUE_TEXT     … 1つの値を書くときの、文字数のおよその上限。
+ *                        二次元配列（20 行 × 20 個）や、配列を持つインスタンスでも、表が読める長さに収めるためです
+ */
+const MAX_SHOWN_ELEMENTS = 20;
+const MAX_SHOWN_CHARS = 200;
+const MAX_VALUE_TEXT = 500;
+
+/**
+ * 長い文字列を、MAX_SHOWN_CHARS 文字までに短くする（短ければ、そのまま返す）。
+ * 例："aaaa…（全部で100000文字）"
+ */
+function shorten(text: string): string {
+  if (text.length <= MAX_SHOWN_CHARS) return text;
+  let head = text.slice(0, MAX_SHOWN_CHARS);
+  // 絵文字などは2つの部品（サロゲートペア）でできているので、その途中で切ったときは、半端な部品を落とす
+  const last = head.charCodeAt(head.length - 1);
+  if (last >= 0xd800 && last <= 0xdbff) head = head.slice(0, -1);
+  return `${head}…（全部で${text.length}文字）`;
+}
+
+/**
  * 値を、トレース表（変数の値の一覧）に出す文字列にする。
  * 文字列は "abc" のように " で囲み、配列は擬似言語と同じ {1, 2, 3} の形、未定義は「未定義」と書きます。
  * 文字列を " で囲むのは、数の 1 と文字の "1" を見分けられるようにするためです。
+ * 長い配列・文字列は、途中を省きます（例：{0, 0, …（全部で1000000個）}。上の MAX_SHOWN_ELEMENTS を参照）。
  */
 export function formatValue(value: PseudoValue): string {
-  return formatNested(value, []);
+  return formatNested(value, [], { left: MAX_VALUE_TEXT });
 }
 
 /**
@@ -60,32 +93,59 @@ export function formatValue(value: PseudoValue): string {
  *     ・いま書いている途中のインスタンス・配列に、もう一度出会ったとき（＝循環）
  *     ・インスタンスの入れ子が MAX_INSTANCE_DEPTH 段を超えたとき
  *
+ * ■ 長くなりすぎるのを防ぐ（budget）
+ *   budget.left は「あと何文字くらい書いてよいか」の残りです。数や文字列を書くたびに減らし、
+ *   0 以下になったら、残りの要素・メンバ変数は書かずに「…」とします。
+ *   budget はオブジェクトにして、入れ子の中で減らした分が、外側にも伝わるようにしています。
+ *
  * @param value 文字列にする値
  * @param path いま書いている途中の配列・インスタンス（外側から順）。循環と深さの判定に使う
+ * @param budget あと何文字くらい書いてよいか
  */
-function formatNested(value: PseudoValue, path: object[]): string {
-  if (value === null) return "未定義";
-  if (typeof value === "number") return formatNumber(value);
-  if (typeof value === "boolean") return value ? "true" : "false";
-  if (typeof value === "string") return `"${value}"`;
-  if (Array.isArray(value)) {
+function formatNested(value: PseudoValue, path: object[], budget: { left: number }): string {
+  let text: string;
+  if (value === null) text = "未定義";
+  else if (typeof value === "number") text = formatNumber(value);
+  else if (typeof value === "boolean") text = value ? "true" : "false";
+  else if (typeof value === "string") text = `"${shorten(value)}"`;
+  else if (Array.isArray(value)) {
     if (path.includes(value)) return "{…}";
-    return `{${value.map((element) => formatNested(element, [...path, value])).join(", ")}}`;
+    const parts: string[] = [];
+    for (let i = 0; i < value.length; i += 1) {
+      if (i >= MAX_SHOWN_ELEMENTS || budget.left <= 0) {
+        parts.push(`…（全部で${value.length}個）`);
+        break;
+      }
+      parts.push(formatNested(value[i], [...path, value], budget));
+    }
+    return `{${parts.join(", ")}}`;
+  } else {
+    // インスタンス。path のうち配列でないものが、外側にあるインスタンス（＝いまの入れ子の深さ）
+    const depth = path.filter((outer) => !Array.isArray(outer)).length;
+    if (path.includes(value) || depth >= MAX_INSTANCE_DEPTH) return `${value.className}{…}`;
+    const members: string[] = [];
+    for (const name of Object.keys(value.fields)) {
+      if (budget.left <= 0) {
+        members.push("…");
+        break;
+      }
+      budget.left -= name.length + 2;
+      members.push(`${name}: ${formatNested(value.fields[name], [...path, value], budget)}`);
+    }
+    return `${value.className}{${members.join(", ")}}`;
   }
-  // インスタンス。path のうち配列でないものが、外側にあるインスタンス（＝いまの入れ子の深さ）
-  const depth = path.filter((outer) => !Array.isArray(outer)).length;
-  if (path.includes(value) || depth >= MAX_INSTANCE_DEPTH) return `${value.className}{…}`;
-  const members = Object.keys(value.fields).map(
-    (name) => `${name}: ${formatNested(value.fields[name], [...path, value])}`,
-  );
-  return `${value.className}{${members.join(", ")}}`;
+  // 数・文字列などの「1つの値」を書いたぶん、残りを減らす（区切りの「, 」の 2 文字も数える）
+  budget.left -= text.length + 2;
+  return text;
 }
 
 /**
  * 値を、出力（「〜を出力する」）の文字列にする。
  * トレース表との違いは、いちばん外側の文字列を " で囲まないことです（"abc" を出力すると abc と出る）。
+ * いちばん外側の文字列は省きません（出力の内容そのものなので）。長さの上限は、文字列を作るとき
+ * （interpreter.ts の MAX_STRING_LENGTH）と、出力の合計（MAX_OUTPUT_LENGTH）で決めています。
  * 配列の中の文字列は、区切りが分かるように " で囲んだままにします。
- * インスタンスは、トレース表と同じ「クラス名{メンバ変数: 値, …}」の形で出します。
+ * 配列とインスタンスは、トレース表と同じ形で出します（長い配列は、途中を省きます）。
  */
 export function formatOutput(value: PseudoValue): string {
   if (typeof value === "string") return value;
@@ -102,12 +162,34 @@ export function cloneValue(value: PseudoValue): PseudoValue {
   return Array.isArray(value) ? value.map(cloneValue) : value;
 }
 
+/**
+ * 配列の中の「値の数」を、入れ子の中まで合計して数える（配列でない値は 1 個）。
+ * 例：{1, 2} → 2、{{1, 2}, {3}} → 3、5 → 1。
+ * {n個の 値} で配列を作る前に、できあがる要素の合計（n × この数）を見積もるのに使います（interpreter.ts の fill）。
+ *
+ * 合計が limit を超えたら、そこで数えるのをやめて limit + 1 を返します。
+ * 巨大な配列を最後まで数えること自体に時間がかかって、ブラウザが固まるのを防ぐためです。
+ *
+ * @param value 数える値
+ * @param limit これを超えたら数えるのをやめる数
+ */
+export function countLeaves(value: PseudoValue, limit: number): number {
+  if (!Array.isArray(value)) return 1;
+  let total = 0;
+  for (const element of value) {
+    total += Array.isArray(element) ? countLeaves(element, limit - total) : 1;
+    if (total > limit) return limit + 1;
+  }
+  return total;
+}
+
 /** 値の種類を、メッセージ用の日本語にする（例：2.5 →「実数 2.5」） */
 export function describeValue(value: PseudoValue): string {
   if (value === null) return "未定義";
   if (typeof value === "number") return `${Number.isInteger(value) ? "整数" : "実数"} ${formatNumber(value)}`;
   if (typeof value === "boolean") return `論理型の値 ${value}`;
-  if (typeof value === "string") return `文字列 "${value}"`;
+  // 長い文字列・配列は、エラーの文が長くなりすぎないように、トレース表と同じく途中を省く
+  if (typeof value === "string") return `文字列 "${shorten(value)}"`;
   if (isInstance(value)) return `クラス ${value.className} のインスタンス`;
   return `配列 ${formatValue(value)}`;
 }

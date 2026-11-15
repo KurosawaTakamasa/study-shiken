@@ -253,6 +253,13 @@ class Parser {
       this.rejectStrayBlockEnd(token);
       program.topLevel.push(this.parseStatement(false));
     }
+    // クラスと手続・関数に同じ名前があると、「ListElement(5)」がインスタンスを作るのか、手続を呼ぶのか、分からなくなる。
+    // 実行する前に分かる誤りなので、文法の誤りとして知らせる（設定で渡したクラスとの重なりは、実行の準備のときに調べる）
+    for (const declared of program.classes) {
+      if (program.procedures.some((p) => p.name === declared.name)) {
+        fail("syntax", declared.line, `${declared.name} という名前が、クラスと手続・関数の両方に使われています`);
+      }
+    }
     return program;
   }
 
@@ -279,8 +286,14 @@ class Parser {
       external: false,
       line: mark.line,
     };
-    /** メンバ変数とメソッドで、同じ名前が2回出てきたらエラーにする（p.x がどちらを指すか分からなくなるため） */
+    /**
+     * メンバ変数とメソッドで、同じ名前が2回出てきたらエラーにする（p.x がどちらを指すか分からなくなるため）。
+     * __proto__ という名前も使えないようにする（セキュリティ）。JavaScript のオブジェクトで特別な意味をもつ名前で、
+     * メンバ変数の値は名前をキーにしたオブジェクトに入れるためです。設定で外から渡すクラスの決まり
+     * （classes.ts の isName）とそろえています。実行する側でも、この名前で困らない作りにしてあります（interpreter.ts の emptyFields）
+     */
     const rejectDuplicate = (memberName: string, line: number) => {
+      if (memberName === "__proto__") fail("syntax", line, "__proto__ は、メンバ変数・メソッドの名前には使えません");
       const used = declared.fields.some((f) => f.name === memberName) || declared.methods.some((m) => m.name === memberName);
       if (used) fail("syntax", line, `クラス ${name.text} の中で、${memberName} という名前が2回使われています`);
     };
@@ -840,10 +853,17 @@ class Parser {
     }
   }
 
-  /** 代入の左側に書けるもの（変数・配列の要素・メンバ変数）かを確かめる */
+  /**
+   * 代入の左側に書けるもの（変数・配列の要素・メンバ変数）かを確かめる。
+   * 配列の要素・メンバ変数は、さかのぼったもとが変数でなければいけません（data[i]、p.next.val は書けるが、
+   * g()[1] は書けない）。関数の戻り値の配列に代入しても、どの変数にも残らず意味がないうえ、
+   * もとの変数が分からないと、入れる値が配列の型に合うかを確かめられないためです。
+   */
   private requireAssignable(expr: Expr, token: Token): void {
-    if (expr.kind !== "var" && expr.kind !== "index" && expr.kind !== "member") {
-      this.error(token, "「←」の左には、変数か配列の要素（例：x、data[i]）を書きます");
+    let root = expr;
+    while (root.kind === "index" || root.kind === "member") root = root.target;
+    if (root.kind !== "var") {
+      this.error(token, "「←」の左には、変数・配列の要素・メンバ変数（例：x、data[i]、p.next）を書きます");
     }
   }
 
