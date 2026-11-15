@@ -14,6 +14,7 @@
     "content:build-sets": "tsx scripts/build-sets.ts",
     "sns:build": "tsx scripts/sns-build.ts",
     "sns:check": "tsx scripts/sns-check-one.ts",
+    "sns:schedule": "tsx scripts/sns-schedule.ts",
     "seed": "tsx scripts/seed.ts",
     "dev:entitlement": "tsx scripts/dev-set-entitlement.ts",
     "stripe:setup": "tsx scripts/stripe-setup.ts",
