@@ -16,7 +16,7 @@
     },
     {
       "t": "code",
-      "text": "○整数型: f(整数型の配列: a, 整数型: n)\n  整数型: i, s\n  s ← n × (n + 1) ÷ 2\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    s ← s − a[i]\n  endfor\n  return s"
+      "text": "○整数型: f(整数型の配列: a, 整数型: n)\n  整数型: i, s\n  s ← n × (n + 1) ÷ 2 の商\n  for (i を 1 から aの要素数 まで 1 ずつ増やす)\n    s ← s − a[i]\n  endfor\n  return s"
     },
     {
       "t": "list",

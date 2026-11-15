@@ -2,7 +2,7 @@
   "id": "sns-0043",
   "source": "original",
   "category": "algorithm",
-  "subCategory": "sort",
+  "subCategory": "array",
   "difficulty": 1,
   "theme": "昇順に並んだひと続きの区間の個数",
   "blocks": [

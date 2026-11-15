@@ -1,69 +1,88 @@
-# sns-0115 の検証：関数 check の空欄に選択肢の式を1つずつ入れて動かし、
-# 「隣り合う頂点の間に辺がない最初の位置（なければ 0）」を返すかを、複数の入力で確かめる。
-import json, random
+# sns-0115（道順が辺でつながっているかの確認）の検証。
+# 関数 check の空欄に選択肢の式を1つずつ入れて動かし、
+# 「隣り合う頂点の間に辺がない最初の位置を返す（なければ 0）」という動きになるかを、
+# 複数の入力（境界の値を含む）で確かめる。要素番号は1から始まるので、Python では 1 を引いて使う。
+import json
 
-def make_check(cond):
-    def check(g, p):
-        # g, p は要素番号 1 から（先頭に番兵を入れて 1 始まりにする）
-        n = len(p) - 1
-        for i in range(1, n - 1 + 1):
-            if cond(g, p, i):
-                return i
-        return 0
-    return check
 
-conds = [
-    lambda g, p, i: g[i][i + 1] == 0,
-    lambda g, p, i: g[p[i]][p[i]] == 0,
-    lambda g, p, i: g[p[i]][p[i + 1]] == 0,
-    lambda g, p, i: g[p[i]][p[i + 1]] == 1,
-]
+def G(g, r, c):
+    # g[r, c]（1 始まり）。範囲の外なら IndexError を起こして「誤り」とする
+    if r < 1 or c < 1:
+        raise IndexError
+    return g[r - 1][c - 1]
 
-def expected(g, p):
-    n = len(p) - 1
-    for i in range(1, n):
-        if g[p[i]][p[i + 1]] == 0:
+
+def P(p, i):
+    if i < 1:
+        raise IndexError
+    return p[i - 1]
+
+
+conds = {
+    "ア": lambda g, p, i: G(g, i, i + 1) == 0,
+    "イ": lambda g, p, i: G(g, P(p, i), P(p, i)) == 0,
+    "ウ": lambda g, p, i: G(g, P(p, i), P(p, i + 1)) == 0,
+    "エ": lambda g, p, i: G(g, P(p, i), P(p, i + 1)) == 1,
+}
+texts = {
+    "ア": "g[i, i + 1] = 0",
+    "イ": "g[p[i], p[i]] = 0",
+    "ウ": "g[p[i], p[i + 1]] = 0",
+    "エ": "g[p[i], p[i + 1]] = 1",
+}
+
+
+def check(g, p, cond):
+    n = len(p)                     # 整数型: i, n ← pの要素数
+    for i in range(1, n - 1 + 1):  # i を 1 から n − 1 まで
+        if cond(g, p, i):
             return i
     return 0
 
-def one(lst):  # 1 始まりにする
-    return [None] + lst
 
-def mat(rows):
-    return one([one(r) for r in rows])
+def expected(g, p):
+    # 問題文が求める動き：隣り合う頂点の間に辺がない最初の位置（なければ 0）
+    for i in range(len(p) - 1):
+        if g[p[i] - 1][p[i + 1] - 1] == 0:
+            return i + 1
+    return 0
 
-# 4 頂点：1-2, 2-3, 3-4 に辺（無向）
-G1 = mat([[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]])
-cases = [
-    (G1, one([1,2,3,4])),   # すべてつながる → 0
-    (G1, one([1,3,4])),     # 1-3 なし → 1
-    (G1, one([4,3,2,1])),   # 逆順でもつながる → 0
-    (G1, one([1,2,4])),     # 2-4 なし → 2
-    (G1, one([2])),         # 1 頂点 → 0（境界）
-    (G1, one([2,1,2,3,1])), # 3-1 なし → 4
-    (G1, one([3,3])),       # 自己ループなし → 1
+
+# 無向グラフ 1-2, 2-3, 3-4, 1-4, 2-5
+g1 = [[0] * 5 for _ in range(5)]
+for u, v in [(1, 2), (2, 3), (3, 4), (1, 4), (2, 5)]:
+    g1[u - 1][v - 1] = g1[v - 1][u - 1] = 1
+# 自己ループ付きのグラフ（イとの区別用）
+g2 = [[1, 1, 0], [1, 1, 0], [0, 0, 1]]
+
+tests = [
+    (g1, [1, 2, 3, 4]),        # すべて辺あり → 0
+    (g1, [1, 3, 4]),           # 1-3 に辺なし → 1
+    (g1, [4, 3, 2, 5, 1]),     # 5-1 に辺なし → 4
+    (g1, [2]),                 # 頂点1つ → 0
+    (g1, [5, 2, 1, 4, 3, 1]),  # 3-1 に辺なし → 5
+    (g1, [3, 2, 1, 2, 5]),     # すべて辺あり → 0
+    (g2, [1, 2, 3]),           # 2-3 に辺なし → 2
+    (g2, [3, 1]),              # 3-1 に辺なし → 1
 ]
-random.seed(1)
-for _ in range(200):
-    v = random.randint(1, 5)
-    rows = [[random.randint(0, 1) for _ in range(v)] for _ in range(v)]
-    p = [random.randint(1, v) for _ in range(random.randint(1, 6))]
-    cases.append((mat(rows), one(p)))
 
-texts = ["g[i][i + 1] = 0", "g[p[i]][p[i]] = 0", "g[p[i]][p[i + 1]] = 0", "g[p[i]][p[i + 1]] = 1"]
-choices = ["ア", "イ", "ウ", "エ"]
 options = []
-for c, t, cond in zip(choices, texts, conds):
-    f = make_check(cond)
+for c in ["ア", "イ", "ウ", "エ"]:
     ok = True
-    for g, p in cases:
+    for g, p in tests:
         try:
-            if f(g, p) != expected(g, p):
-                ok = False; break
-        except Exception:
-            ok = False; break
-    options.append({"choice": c, "text": t, "matches": ok})
-hits = [o for o in options if o["matches"]]
-print(json.dumps({"questionId": "sns-0115", "language": "python",
-                  "computed": hits[0]["text"] if len(hits) == 1 else "",
-                  "answer": hits[0]["choice"] if len(hits) == 1 else None, "options": options, "notes": ""}, ensure_ascii=False))
+            if check(g, p, conds[c]) != expected(g, p):
+                ok = False
+        except IndexError:
+            ok = False
+    options.append({"choice": c, "text": texts[c], "matches": ok})
+
+hits = [o["choice"] for o in options if o["matches"]]
+print(json.dumps({
+    "questionId": "sns-0115",
+    "language": "python",
+    "computed": texts[hits[0]] if len(hits) == 1 else "",
+    "answer": hits[0] if len(hits) == 1 else None,
+    "options": options,
+    "notes": "" if len(hits) == 1 else "当てはまる選択肢が1つに決まらない",
+}, ensure_ascii=False))

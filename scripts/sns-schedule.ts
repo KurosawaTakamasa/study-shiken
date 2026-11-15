@@ -19,7 +19,13 @@
     本番の科目B（20問のうちアルゴリズム16問・情報セキュリティ4問）に合わせて、5日に1回をセキュリティにします。
     日付は、いまの予定の最後の日の翌日から、--until で指定した日（その日を含む）まで。問題が余れば、予備として残します。
 
+  ■ 予定に入っている問題の確かめ直し（--recheck）
+    問題を直したあとは、予定に入っている問題も同じ関門に通し直し、投稿の文（post）から xText・altText を作り直します。
+    1問でも通らなければ、何も書き換えずにエラーで終わります（直した問題が、確かめられないまま配信されないように）。
+    投稿の文のファイルがない問題（最初の sns-0001〜0008。予定の文を手で書いた）は、投稿の文の確認だけを飛ばし、予定の文はそのままにします。
+
   使い方：
+    npm run sns:schedule -- --recheck                     … 予定に入っている問題を確かめ直して、予定の文を作り直す
     npm run sns:schedule -- --until 2027-05-15            … 実際に書き換える
     npm run sns:schedule -- --until 2027-05-15 --dry-run  … 何が起きるかを表示するだけ（ファイルは書き換えない）
   実行したあとは、npm run sns:build（問題を1つにまとめる）と npm run content:check を実行します。
@@ -70,8 +76,13 @@ function runPython(file: string): unknown {
   return JSON.parse(output);
 }
 
-/** 1問を、関門の順に調べる */
-function checkOne(id: string): Checked {
+/**
+ * 1問を、関門の順に調べる。
+ *
+ * @param id 問題ID
+ * @param requirePost 投稿の文（content/sns/post）を必須にするか。最初の8問のように、予定の文を手で書いた問題では false
+ */
+function checkOne(id: string, requirePost = true): Checked {
   const reasons: string[] = [];
   let bodyData: unknown;
   let keyData: unknown;
@@ -125,7 +136,7 @@ function checkOne(id: string): Checked {
   let altText = "";
   const postFile = path.join(SNS_DIR, "post", `${id}.json`);
   if (!fs.existsSync(postFile)) {
-    reasons.push("投稿の文（content/sns/post）がありません");
+    if (requirePost) reasons.push("投稿の文（content/sns/post）がありません");
   } else {
     const post = readJson(postFile) as { hook?: unknown; altText?: unknown };
     if (typeof post.hook !== "string" || post.hook.trim() === "" || typeof post.altText !== "string" || post.altText.trim() === "") {
@@ -143,9 +154,47 @@ function checkOne(id: string): Checked {
   return reasons.length > 0 ? { id, reasons } : { body, xText, altText };
 }
 
+/**
+ * 予定に入っている問題を、すべて関門に通し直し、投稿の文から xText・altText を作り直す（--recheck）。
+ * 1問でも通らなければ、何も書き換えずに終了コード 1 で終わります。
+ */
+function recheck(dryRun: boolean): void {
+  const queue: SnsQueueItem[] = snsQueueSchema.parse(readJson(SNS_QUEUE_FILE));
+  const failures: string[] = [];
+  let updated = 0;
+  const next = queue.map((item) => {
+    const hasPost = fs.existsSync(path.join(SNS_DIR, "post", `${item.questionId}.json`));
+    const checked = checkOne(item.questionId, hasPost);
+    if (!("body" in checked)) {
+      failures.push(`${item.date} ${item.questionId}：${checked.reasons.map((x) => x.split("\n")[0]).join(" ／ ")}`);
+      return item;
+    }
+    if (!hasPost) return item; // 予定の文を手で書いた問題は、そのまま
+    if (item.xText !== checked.xText || item.altText !== checked.altText) updated += 1;
+    return { ...item, xText: checked.xText, altText: checked.altText };
+  });
+
+  console.log(`予定に入っている問題：${queue.length} 問を確かめ直しました。投稿の文が変わった問題：${updated} 問`);
+  if (failures.length > 0) {
+    console.error(`関門を通らなかった問題：${failures.length} 問（何も書き換えていません）`);
+    for (const f of failures) console.error(`  - ${f}`);
+    process.exit(1);
+  }
+  if (dryRun) {
+    console.log("--dry-run なので、ファイルは書き換えていません");
+    return;
+  }
+  writeJson(SNS_QUEUE_FILE, next);
+  console.log("予定の文を書き換えました。続けて npm run sns:build と npm run content:check を実行してください");
+}
+
 function main(): void {
   const args = process.argv.slice(2);
   const dryRun = args.includes("--dry-run");
+  if (args.includes("--recheck")) {
+    recheck(dryRun);
+    return;
+  }
   const until = args[args.indexOf("--until") + 1];
   if (!args.includes("--until") || !/^\d{4}-\d{2}-\d{2}$/.test(until ?? "")) {
     console.error("使い方: npm run sns:schedule -- --until YYYY-MM-DD [--dry-run]");
