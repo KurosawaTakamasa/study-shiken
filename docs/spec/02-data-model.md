@@ -107,17 +107,17 @@ type QuestionKey = {
 
 **原則：クライアントから問題IDの一覧を受け取って、その正解を返すことはしない。** 出題する問題はサーバーが `ExamSet` やセッションから決める。
 
-> **2026-11-16 の変更**：有料プランをやめ、すべて無料にした。権利の確認（`shared/entitlement.ts`）は削除し、どのセットもだれでも（ゲストも）解ける。
+> **2026-11-16 の変更**：有料プランをやめ、すべて無料にした。権利の確認（`shared/entitlement.ts`）は削除した。ゲストが解けるのは模擬試験の第1〜3回・練習の第1〜5回だけで（`shared/guest-access.ts` の `isGuestSet`）、`getSet`・`submitGuestAttempt` がそれ以外の回をゲストには断る。ログインユーザーはどの回も解ける。
 > 1問ずつモード・解き直し・誤り報告と評価はログインユーザーなら使える。`getReview` は本人の受験ならすべて解説つき、`getMyStats` は全部の項目を返す（`premium` の項目はなくした）。
 > `createCheckoutSession`・`createPortalSession` は削除した。下の表は、この変更に合わせて書き直している（有料プランがあったころの版はブランチ `paid-version`）。
 
 | 名前 | 種類 | 誰が呼べるか | 内容 |
 | --- | --- | --- | --- |
-| `getSet(setId)` | query | ゲスト・ログインユーザー | セットの本文を返す（どのセットも。`isFree` は使わない） |
+| `getSet(setId)` | query | ゲスト・ログインユーザー | セットの本文を返す。ゲストは模擬試験の第1〜3回・練習の第1〜5回だけ（`isGuestSet`。`isFree` は使わない） |
 | `startSession(setId, minutes)` | mutation | ログインユーザー | セッションを作り、`deadline` をサーバーの時刻で決める |
 | `saveSession(sessionId, answers, flags)` | mutation | 本人 | 途中保存。`status` が `in_progress` かつ締め切り（`deadline`＋猶予。2-7）までのみ |
 | `submitAttempt(sessionId, answers?, flags?)` | mutation | 本人 | セッションの `setId` から問題を決めて採点し、結果・解説を返す。締め切り（2-7）を過ぎて届いた場合は、**拒否せず**、送られた解答は使わずに保存済みの解答で採点する。Attempt・AnswerHistory・UserStats を保存し、セッションを `submitted` にする（2回目は拒否） |
-| `submitGuestAttempt(setId, answers)` | mutation | ゲスト（どのセットも） | 採点して結果・解説を返す。保存はしない。シェア用の署名つきトークン（2-5）も返す |
+| `submitGuestAttempt(setId, answers)` | mutation | ゲスト（模擬試験の第1〜3回・練習の第1〜5回） | 採点して結果・解説を返す。保存はしない。シェア用の署名つきトークン（2-5）も返す |
 | `getQuestions(filter)` | query | ログインユーザー | 1問ずつモード用。分野・細かい分野・難易度で絞り、未解答 → 前回まちがえた → 前回正解の順に、先頭の10問の本文を返す（問題の数と内訳も返す）。条件は決まった値だけ受け付ける |
 | `submitSingle(questionId, chosen)` | mutation | ログインユーザー | 1問ずつモードの採点と解説。AnswerHistory・UserStats を保存 |
 | `getRetryQuestions()` | query | ログインユーザー | 間違えた（`overcome` でない）問題の本文を、まちがえたのが古い順に10問返す。採点は `submitSingle`。正解すると、その問題のまちがいの記録をすべて `overcome = true` にする |

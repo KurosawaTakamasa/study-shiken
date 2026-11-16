@@ -6,8 +6,9 @@
 
     1. 他人の Attempt・ExamSession を読めない
     2. クライアントから Question・QuestionKey を直接読めない
-    3. どのセットも、ゲスト（ログインしていない人）を含めてだれでも解ける
-       （2026-11-16 に有料プランをやめ、すべて無料にしました。以前の有料セット mock-02 で確かめます）
+    3. ゲスト（ログインしていない人）は、模擬試験の第1〜3回・練習の第1〜5回だけ解ける。それより後の回は、
+       本文も採点も断られる（shared/guest-access.ts）。ログインした人は、どの回も解ける
+       （2026-11-16 に有料プランをやめ、すべて無料にしました。以前の有料セット mock-02 でも確かめます）
     4. 締め切り（deadline＋猶予）を過ぎて送られた解答は採点に使われず、保存済みの解答で採点される
     5. 2回目の提出は拒否される
     6. 1問ずつモード・解き直し（M3）は、ログインした人ならだれでも使える。ゲストは使えない
@@ -29,6 +30,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import type { Schema } from "../../amplify/data/resource";
 import { readAmplifyOutputs } from "../../scripts/lib/amplify-outputs";
 import outputs from "../../amplify_outputs.json";
+import { GUEST_LOGIN_REQUIRED_MESSAGE } from "../../shared/guest-access";
 
 import { adminDdb, ensureTestUser, type TestUser } from "./test-users";
 
@@ -41,6 +43,12 @@ const FIRST_SET = "mock-01"; // 模擬試験 第1回（20問）
   すべて無料にしたあとも、サーバー側に「有料なら断る」処理が残っていないかを、このセットで確かめます。
 */
 const FORMERLY_PAID_SET = "mock-02";
+
+/*
+  ゲストが解けない回（ログインが必要な回）。模擬試験は第4回から、練習は第6回から（shared/guest-access.ts）。
+  境目のすぐ後の回で、サーバーが断ることを確かめます。
+*/
+const LOGIN_ONLY_SETS = ["mock-04", "practice-06"];
 
 /** API の結果からデータを取り出す。エラーなら例外にする（Lambda のメッセージ付き） */
 function unwrap(res: { data?: unknown; errors?: { message: string }[] }): Record<string, unknown> {
@@ -94,6 +102,24 @@ describe("ゲスト", () => {
     expect((res.keys as unknown[]).length).toBe(20);
   });
 
+  /*
+    ログインが必要な回は、画面で案内を出すだけでなく、サーバーでも断ることを確かめます。
+    画面を通さずに API を直接呼ばれても、本文も正解・解説も返さないためです（CLAUDE.md の「絶対に守るルール」2）。
+  */
+  for (const setId of LOGIN_ONLY_SETS) {
+    it(`${setId}（ログインが必要な回）は、本文も採点も断られる`, async () => {
+      await signOut();
+      await expect(client.queries.getSet({ setId }, { authMode: "identityPool" }).then(unwrap)).rejects.toThrow(
+        GUEST_LOGIN_REQUIRED_MESSAGE,
+      );
+      const count = setId.startsWith("mock") ? 20 : 5;
+      const answers = JSON.stringify(Array(count).fill(null));
+      await expect(
+        client.mutations.submitGuestAttempt({ setId, answers }, { authMode: "identityPool" }).then(unwrap),
+      ).rejects.toThrow(GUEST_LOGIN_REQUIRED_MESSAGE);
+    });
+  }
+
   it("ログインが必要な startSession は呼べない", async () => {
     await signOut();
     await expect(
@@ -122,9 +148,9 @@ describe("クライアントから問題・正解のテーブルを直接読め�
 describe("ログインした利用者", () => {
   /*
     ログインした人は、どのセットでも startSession → submitAttempt で解けて、結果が記録されることを確かめます。
-    以前の有料セット（mock-02）でも同じように動くこと＝サーバー側に有料の判定が残っていないことも見ます。
+    以前の有料セット（mock-02）と、ゲストには断る回（mock-04）でも同じように動くことも見ます。
   */
-  for (const setId of [FIRST_SET, FORMERLY_PAID_SET]) {
+  for (const setId of [FIRST_SET, FORMERLY_PAID_SET, "mock-04"]) {
     it(`${setId} を解けて、結果が記録される`, async () => {
       await loginAs(member);
       const set = unwrap(await client.queries.getSet({ setId }));

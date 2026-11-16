@@ -103,6 +103,7 @@ test("セットを選んで開始し、解答・チェック・終了確認の�
   2026-11-16 に有料プランをやめ、すべてのセットを無料にしました。
   以前は有料だった模擬試験 第2回（mock-02）も、ゲストのまま開始できることを確かめます
   （以前はゲストには「ログインが必要です」の案内が出て、開始できなかった）。
+  ゲストが解けるのは、模擬試験の第1〜3回と練習の第1〜5回です（shared/guest-access.ts）。
 */
 test("以前は有料だった模擬試験 第2回も、ゲストのまま開始できる", async ({ page }) => {
   await page.goto("/sets/mock-02");
@@ -112,6 +113,27 @@ test("以前は有料だった模擬試験 第2回も、ゲストのまま開始
   await expect(page.getByTestId("timer")).toBeVisible();
   await expect(page.getByText("問1 / 20")).toBeVisible();
 });
+
+/*
+  模擬試験の第4回・練習の第6回からは、ゲストには「ログインすると解けます」の案内が出て、開始のボタンは出ない。
+  （サーバーでも断ることは、結合テスト tests/integration/authz.test.ts で確かめている）
+*/
+for (const [setId, title] of [
+  ["mock-04", "模擬試験 第4回"],
+  ["practice-06", "練習 第6回"],
+] as const) {
+  test(`${title}は、ゲストにはログインの案内が出て、開始できない`, async ({ page }) => {
+    await page.goto(`/sets/${setId}`);
+    await expect(page.getByRole("heading", { name: title })).toBeVisible();
+    const notice = page.getByTestId("login-required");
+    await expect(notice).toContainText("このセットは、ログインすると解けます");
+    await expect(notice.getByRole("link", { name: "ログイン・新規登録" })).toHaveAttribute(
+      "href",
+      `/login?next=/sets/${setId}`,
+    );
+    await expect(page.getByRole("button", { name: "開始する" })).toHaveCount(0);
+  });
+}
 
 test("提出前のページの HTML と通信に、正解・解説が含まれていない", async ({ page }) => {
   const aims = questionIdsOf(SET_ID).map(aimOf);

@@ -10,8 +10,9 @@
   ■ 開始のしかた（M2 から）
     ログインしている人 … サーバーの startSession を呼んでセッションを作る。終了時刻もサーバーが決める。
                          途中の解答はサーバーに保存され、結果も記録される
-    ゲスト             … どのセットも解ける（2026-11-16 からすべて無料）。セッションはブラウザ（localStorage）に保存し、
-                         結果は記録しない
+    ゲスト             … 模擬試験の第1〜3回・練習の第1〜5回だけ解ける（shared/guest-access.ts）。
+                         セッションはブラウザ（localStorage）に保存し、結果は記録しない
+    ゲストがそれより後の回を開いたとき … ログインを案内する（サーバーでも断るので、ボタンを隠すだけではない）
 */
 
 import { useAuthenticator } from "@aws-amplify/ui-react";
@@ -19,7 +20,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { Button } from "@/components/ui/Button";
+import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
 import { createSession, TIME_OPTIONS } from "../../../../shared/exam-session";
 import { findInProgressSession, startUserSession } from "@/lib/api";
@@ -71,15 +72,18 @@ function newGuestSession(setId: string, questionCount: number, minutes: number |
  * @param props.setId セットのID
  * @param props.defaultMinutes 標準の試験時間（分）。制限なしなら null
  * @param props.questionCount 問題数
+ * @param props.guestOk ログインしなくても解ける回か（shared/guest-access.ts の isGuestSet。ページ側で決めて渡す）
  */
 export function StartForm({
   setId,
   defaultMinutes,
   questionCount,
+  guestOk,
 }: {
   setId: string;
   defaultMinutes: number | null;
   questionCount: number;
+  guestOk: boolean;
 }) {
   /*
     useRouter ＝ プログラムから画面を移動するためのフック。router.push("/…") で移動できる。
@@ -146,6 +150,20 @@ export function StartForm({
     const s = newGuestSession(setId, questionCount, minutes);
     saveSession(s);
     router.push(`/exam/${s.sessionId}`);
+  }
+
+  // ゲストが、ログインしないと解けない回を開いたとき：ログインを案内する
+  if (authStatus === "unauthenticated" && !guestOk) {
+    return (
+      <Notice kind="info" title="このセットは、ログインすると解けます" data-testid="login-required">
+        <p className="mb-3">
+          アカウントの登録は無料です。ログインすると、結果が記録に残り、マイページで苦手分野や間違えた問題を振り返れます。
+        </p>
+        <LinkButton href={`/login?next=/sets/${setId}`} size="lg">
+          ログイン・新規登録
+        </LinkButton>
+      </Notice>
+    );
   }
 
   // 準備中（ログイン状態の確認・localStorage の読み込み）・処理中は、ボタンを押せないようにする

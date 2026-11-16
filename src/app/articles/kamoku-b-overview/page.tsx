@@ -255,9 +255,9 @@ export default function KamokuBOverviewArticle() {
           </Link>
           で説明しています。
         </p>
-        <ArticleCta title="まず1回、本番と同じ形式で解いてみる" href="/sets/mock-01" label="無料の模擬試験 第1回を解く">
+        <ArticleCta title="まず1回、本番と同じ形式で解いてみる" href="/sets/mock-01" label="模擬試験 第1回を解く（無料）">
           <p>
-            このサイトの模擬試験は、本番と同じ20問（アルゴリズムとプログラミング16問・情報セキュリティ4問）・100分です。第1回は無料で、会員登録をしなくても解けます。全問に解説があります。
+            このサイトの模擬試験は、本番と同じ20問（アルゴリズムとプログラミング16問・情報セキュリティ4問）・100分です。全10回すべて無料で、第1〜3回は会員登録をしなくても解けます。全問に解説があります。
           </p>
         </ArticleCta>
         <p className="text-sm text-sub">
@@ -265,7 +265,7 @@ export default function KamokuBOverviewArticle() {
           <Link href="/practice" className={LINK}>
             練習セット
           </Link>
-          もあります（第1〜3回は無料）。
+          もあります（こちらもすべて無料。第1〜5回は会員登録なしで解けます）。
         </p>
       </ArticleSection>
     </ArticlePage>

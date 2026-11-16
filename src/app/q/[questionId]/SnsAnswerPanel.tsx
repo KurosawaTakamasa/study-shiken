@@ -128,13 +128,13 @@ export function SnsAnswerPanel({ questionId, optionCount }: { questionId: string
             <ExplanationView questionKey={result.questionKey} />
           </Card>
 
-          {/* ほかの問題への案内（無料で解けるものを先に） */}
+          {/* ほかの問題への案内（どれも無料。2026-11-16 から） */}
           <section aria-labelledby="sns-next-heading">
             <h2 id="sns-next-heading" className="mb-2 text-lg font-bold text-navy">
               ほかの問題も解いてみませんか
             </h2>
             <p className="mb-4">
-              本番の CBT に近い画面で、科目B の模擬試験と練習ができます。第1回は無料で、会員登録なしでも解けます。
+              本番の CBT に近い画面で、科目B の模擬試験と練習ができます。すべて無料で、模擬試験の第1〜3回と練習の第1〜5回は、会員登録なしで解けます。
             </p>
             <div className="flex flex-wrap gap-3">
               <LinkButton href="/mock" size="lg">

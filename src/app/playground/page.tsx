@@ -38,7 +38,7 @@ import { publicPage } from "@/lib/seo";
 export const metadata = publicPage(
   "/playground",
   "擬似言語を実行できるページ（基本情報 科目B の擬似言語をブラウザで動かす）",
-  "基本情報技術者試験 科目Bの擬似言語を、ブラウザの中で実行できます。出力と、1行ごとの変数の値（トレース表）が見られるので、プログラムの動きを確かめながら練習できます。Python のプログラムを擬似言語に変換（翻訳）することもできます。無料で1日5回まで実行できます（Python からの変換は何回でも無料）。",
+  "基本情報技術者試験 科目Bの擬似言語を、ブラウザの中で実行できます。出力と、1行ごとの変数の値（トレース表）が見られるので、プログラムの動きを確かめながら練習できます。Python のプログラムを擬似言語に変換（翻訳）することもできます。無料・登録不要で、何回でも使えます。",
 );
 
 /**
@@ -82,7 +82,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
  * 構造化データ（src/components/JsonLd.tsx）。
  * WebApplication ＝「ブラウザで使うアプリ」であることを、検索エンジンに伝える schema.org の型です。
  * offers の price: "0" と isAccessibleForFree で、無料で使えることを伝えます
- * （回数の制限〈1日5回〉はあるが、使うのにお金はかからないため）。
+ * （2026-11-16 からは、回数の制限もない）。
  * 値は、このファイルに書いた決まった文字だけです（利用者の入力は入れない）。
  */
 const PLAYGROUND_JSON_LD = {

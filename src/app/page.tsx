@@ -59,13 +59,13 @@ const MODES: Mode[] = [
     href: "/mock",
     title: "模擬試験",
     text: "本番と同じ20問・100分で、1000点満点の目安の得点を出します。",
-    note: "すべての回を、ログインしなくても解けます。",
+    note: "全回無料。第1〜3回はログインしなくても解けます（第4回からは無料の会員登録で）。",
   },
   {
     href: "/practice",
     title: "練習",
     text: "5問だけの短いセットで、すきま時間に練習できます。",
-    note: "すべての回を、ログインしなくても解けます。",
+    note: "全回無料。第1〜5回はログインしなくても解けます（第6回からは無料の会員登録で）。",
   },
   {
     href: "/single",
@@ -95,7 +95,7 @@ const FEATURES: { title: string; text: string }[] = [
   },
   {
     title: "すべて無料",
-    text: "模擬試験と練習は、会員登録をしなくても解けます。無料の会員登録をすると、結果をマイページに残せて、1問ずつのモードも使えます。",
+    text: "模擬試験の第1〜3回と練習の第1〜5回は、会員登録をしなくても解けます。無料の会員登録をすると、すべての回と1問ずつのモードが使えて、結果をマイページに残せます。",
   },
   {
     title: "擬似言語をブラウザで動かせる",
@@ -137,6 +137,26 @@ const WEBSITE_JSON_LD = {
 };
 
 /**
+ * 構造化データ（2つ目）。WebApplication ＝「ブラウザで使うアプリ」であることを伝える schema.org の型です。
+ * 2026-11-16 にすべて無料にしたので、offers の price: "0" と isAccessibleForFree で「無料で使える」ことを伝えます。
+ * 検索エンジンが、検索結果の説明に「無料」を出すときの手がかりになります（必ず出るわけではない）。
+ * 擬似言語のページ（src/app/playground/page.tsx）と同じ書き方です。値は、このファイルに書いた決まった文字だけです。
+ */
+const WEBAPP_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: FULL_NAME,
+  url: `${SITE_ORIGIN}/`,
+  applicationCategory: "EducationalApplication",
+  operatingSystem: "Web",
+  inLanguage: "ja",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
+  description: SEO_HOME_DESCRIPTION,
+  provider: { "@type": "Organization", name: SITE_NAME, url: `${SITE_ORIGIN}/` },
+};
+
+/**
  * トップページ。
  * Next.js では、app/page.tsx が default export する部品が「/」の画面になります。
  *
@@ -149,6 +169,7 @@ export default function Home() {
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:py-14">
       <JsonLd data={WEBSITE_JSON_LD} />
+      <JsonLd data={WEBAPP_JSON_LD} />
       {/* 1. 名前・一言の説明・主な操作 */}
       {/*
         見出しは「スタディしけん｜基本情報技術者試験科目B模試」。
@@ -241,7 +262,7 @@ export default function Home() {
             科目B の擬似言語で書いたプログラムを、ブラウザの中で実行できます。出力と、1行ごとの変数の値（トレース表）が見られるので、
             問題のプログラムの動きを確かめながら練習できます。Python のプログラムを、擬似言語に変換することもできます。
           </p>
-          <p className="mt-2 text-sm text-sub">無料で1日5回まで実行できます（Python からの変換は何回でも無料）。</p>
+          <p className="mt-2 text-sm text-sub">無料・ログインなしで、何回でも使えます。</p>
           <LinkButton href="/playground" variant="secondary" className="mt-4 w-full sm:w-auto">
             擬似言語を動かす
           </LinkButton>

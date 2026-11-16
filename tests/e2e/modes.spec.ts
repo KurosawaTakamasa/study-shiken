@@ -40,7 +40,9 @@ async function expectNoOverflow(page: Page) {
   expect(overflow).toBe(false);
 }
 
-test("模擬試験と練習の一覧：すべて無料の案内が出て、有料の印はなく、開始画面に進める", async ({ page }) => {
+test("模擬試験と練習の一覧：すべて無料の案内が出て、有料の印はなく、ゲストには第4回（練習は第6回）からログインの印が出る", async ({
+  page,
+}) => {
   await page.goto("/mock");
   await expect(page.getByRole("heading", { name: "模擬試験" })).toBeVisible();
   await expect(page.getByText("すべて無料で解けます")).toBeVisible();
@@ -48,8 +50,14 @@ test("模擬試験と練習の一覧：すべて無料の案内が出て、有�
   // 以前は有料だった第2回も、ほかと同じ形のカードで、「🔒」「有料」の印は付かない
   await expect(page.locator('[data-set-id="mock-02"]')).toContainText("20問・100分");
   await expect(page.locator("[data-set-id]").filter({ hasText: /🔒|有料/ })).toHaveCount(0);
+  // ゲストが解けるのは第1〜3回（shared/guest-access.ts）。第4回からは「ログインが必要（無料）」の印
+  await expect(page.getByText("第1〜3回は、ログインしなくても解けます。")).toBeVisible();
+  await expect(page.locator('[data-set-id="mock-03"] [data-testid="login-badge"]')).toHaveCount(0);
+  await expect(page.locator('[data-set-id="mock-04"] [data-testid="login-badge"]')).toHaveText("🔑 ログインが必要（無料）");
 
   await page.goto("/practice");
+  await expect(page.locator('[data-set-id="practice-05"] [data-testid="login-badge"]')).toHaveCount(0);
+  await expect(page.locator('[data-set-id="practice-06"] [data-testid="login-badge"]')).toBeVisible();
   await expect(page.locator("[data-set-id]").filter({ hasText: /🔒|有料/ })).toHaveCount(0);
   await expect(page.locator('[data-set-id="practice-01"]')).toContainText("5問・時間制限なし");
   await expect(page.locator('[data-set-id="practice-01"]')).toContainText("前回：");

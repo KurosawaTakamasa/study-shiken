@@ -59,5 +59,9 @@ test("ログインして解き、途中保存から再開して提出すると�
 
   // ログアウト
   await page.getByRole("button", { name: "ログアウト" }).click();
-  await expect(page.getByRole("link", { name: "ログイン・新規登録" })).toBeVisible();
+  /*
+    ヘッダー（banner）の中だけを見る。結果画面では、解説ごとの評価・報告の欄にも、ゲスト向けの
+    「ログイン・新規登録」のリンクが出る（2026-11-16 から）ので、ページ全体で探すと20個以上見つかってしまうため
+  */
+  await expect(page.getByRole("banner").getByRole("link", { name: "ログイン・新規登録" })).toBeVisible();
 });

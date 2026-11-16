@@ -24,6 +24,7 @@ import { countByCategory, getAllSets, getSet, minutesLabel, MODE_PAGES } from "@
 import { CATEGORY_LABELS } from "@/types/question";
 
 import { SCORING_RULES } from "../../../../shared/grading";
+import { isGuestSet } from "../../../../shared/guest-access";
 
 import { StartForm } from "./StartForm";
 import { NOINDEX, publicPage } from "@/lib/seo";
@@ -50,7 +51,8 @@ export async function generateMetadata({ params }: PageProps<"/sets/[setId]">) {
     `/sets/${set.id}`,
     `科目B ${set.title}（${set.questionIds.length}問・${minutesLabel(set.minutes)}、無料）`,
     `基本情報技術者試験 科目Bの${set.title}。${MODE_PAGES[set.mode].description}` +
-      "無料で、会員登録なしでも解けます。全問に解説つき。",
+      (isGuestSet(set) ? "無料で、会員登録なしでも解けます。" : "無料（ログインして解きます。登録は無料）。") +
+      "全問に解説つき。",
   );
 }
 
@@ -126,7 +128,7 @@ async function SetDetail({ setId }: { setId: string }) {
           <dd className="mb-2 sm:mb-0">{minutesLabel(set.minutes)}</dd>
           <dt className="text-sm text-sub sm:text-base">利用</dt>
           <dd className="mb-2 sm:mb-0">
-            無料（ログインしなくても解けます）
+            {isGuestSet(set) ? "無料（ログインしなくても解けます）" : "無料（ログインすると解けます。登録も無料）"}
           </dd>
           <dt className="text-sm text-sub sm:text-base">採点</dt>
           <dd>
@@ -162,6 +164,7 @@ async function SetDetail({ setId }: { setId: string }) {
         setId={set.id}
         defaultMinutes={set.minutes}
         questionCount={set.questionIds.length}
+        guestOk={isGuestSet(set)}
       />
     </>
   );

@@ -331,7 +331,7 @@ const schema = a.schema({
   // 結果の形が複雑なので、返り値は JSON（a.json）にしている
   // -------------------------------------------------------------
 
-  /** セットの本文を返す（だれでも。ゲストも） */
+  /** セットの本文を返す。ゲストは模擬試験の第1〜3回・練習の第1〜5回だけ（shared/guest-access.ts） */
   getSet: a
     .query()
     .arguments({ setId: a.string().required() })
@@ -368,7 +368,7 @@ const schema = a.schema({
     .handler(a.handler.function(submitAttempt))
     .authorization((allow) => [allow.authenticated()]),
 
-  /** ゲストの採点（保存しない） */
+  /** ゲストの採点（保存しない）。ゲストは模擬試験の第1〜3回・練習の第1〜5回だけ */
   submitGuestAttempt: a
     .mutation()
     .arguments({ setId: a.string().required(), answers: a.json().required(), durationSec: a.integer() })

@@ -16,7 +16,7 @@ import { expect, test } from "@playwright/test";
 
 import { ARTICLES } from "../../src/lib/articles";
 
-test("記事の一覧から記事を開き、案内のボタンで無料の模擬試験の開始画面へ進める", async ({ page }) => {
+test("記事の一覧から記事を開き、案内のボタンで模擬試験の開始画面へ進める", async ({ page }) => {
   await page.goto("/articles");
   await expect(page.getByRole("heading", { level: 1, name: "科目Bの解説記事" })).toBeVisible();
 
@@ -30,7 +30,7 @@ test("記事の一覧から記事を開き、案内のボタンで無料の模�
   await expect(page).toHaveURL(`/articles/${first.slug}`);
   await expect(page.getByRole("heading", { level: 1, name: first.title })).toBeVisible();
 
-  await page.getByRole("link", { name: "無料の模擬試験 第1回を解く" }).click();
+  await page.getByRole("link", { name: "模擬試験 第1回を解く（無料）" }).click();
   await expect(page).toHaveURL("/sets/mock-01");
 });
 

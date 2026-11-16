@@ -17,6 +17,7 @@ import { SetList } from "@/components/sets/SetList";
 import { getSetsByMode, MODE_PAGES } from "@/lib/sets";
 
 import { SCORING_RULES, type ExamMode } from "../../../shared/grading";
+import { GUEST_SET_LIMIT, isGuestSet } from "../../../shared/guest-access";
 
 /**
  * セット一覧のページ。
@@ -30,7 +31,10 @@ export function SetListPage({ mode }: { mode: ExamMode }) {
     title: s.title,
     questionCount: s.questionIds.length,
     minutes: s.minutes,
+    guestOk: isGuestSet(s),
   }));
+  // ログインしなくても解ける回の数（模擬試験 3・練習 5）。案内の文に使う
+  const guestLimit = GUEST_SET_LIMIT[mode];
   const other = MODE_PAGES[mode === "mock" ? "practice" : "mock"];
 
   const rule = SCORING_RULES[mode];
@@ -50,9 +54,15 @@ export function SetListPage({ mode }: { mode: ExamMode }) {
         </p>
       </PageHeader>
 
-      {/* すべてのセットが無料で解けることの案内（2026-11-16 に有料プランをやめた） */}
+      {/*
+        すべてのセットが無料で解けることと、ログインしなくても解ける範囲の案内
+        （2026-11-16 に有料プランをやめた。ゲストの範囲は shared/guest-access.ts）
+      */}
       <Notice kind="info" title="すべて無料で解けます" className="mb-8">
-        <p>どのセットも無料です。ログインしなくても解けます。ログインすると、結果が記録に残ります。</p>
+        <p>
+          第1〜{guestLimit}回は、ログインしなくても解けます。第{guestLimit + 1}回からは、無料のアカウントを作ってログインすると解けます。
+          ログインすると、結果が記録に残ります。
+        </p>
         {rule.kind === "points" && (
           <p className="mt-1 text-sm text-sub">
             {rule.maxScore}点満点で、{rule.passLine}点以上の回には「◯ 合格ライン到達」の印が付きます。

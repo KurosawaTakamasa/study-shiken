@@ -10,13 +10,18 @@
   ブラウザで読む必要があるためです（useLastResults）。セットの情報そのものは、
   ページ（サーバー側）が sets.json から読んで、props で渡します。
 
-  2026-11-16 に有料プランをやめ、すべてのセットを無料にしたので、「無料／有料」の印は出しません。
+  2026-11-16 に有料プランをやめ、すべてのセットを無料にしました。ただし、ログインしなくても解けるのは
+  模擬試験の第1〜3回と練習の第1〜5回だけです（shared/guest-access.ts）。
+  ログインしていない人には、それより後の回のカードに「ログインが必要（無料）」の印を出します。
+  ログインしている人は、どの回も解けるので、印は出しません。
 */
 
+import { useAuthenticator } from "@aws-amplify/ui-react";
 import Link from "next/link";
 
 import type { LastResult } from "@/lib/guest-storage";
 import { useLastResults } from "@/lib/use-last-results";
+import { useMounted } from "@/lib/use-mounted";
 
 import { SCORING_RULES } from "../../../shared/grading";
 
@@ -26,6 +31,7 @@ export type SetListItem = {
   title: string;
   questionCount: number;
   minutes: number | null;
+  guestOk: boolean; // ログインしなくても解ける回か（shared/guest-access.ts の isGuestSet。ページ側で決めて渡す）
 };
 
 /*
@@ -62,6 +68,14 @@ function reachedPassLine(r: LastResult | undefined): boolean {
  */
 export function SetList({ sets }: { sets: SetListItem[] }) {
   const last = useLastResults(sets.map((s) => s.id));
+  /*
+    ログインしていないと分かったときだけ、印を出す。
+    ログイン状態はブラウザで表示が始まってから読む（サーバーの HTML と食い違わないように。use-mounted.ts の説明）。
+    確かめている途中は印を出さない（あとから出たり消えたりして、ちらつかないように）。
+  */
+  const mounted = useMounted();
+  const { authStatus } = useAuthenticator((ctx) => [ctx.authStatus]);
+  const isGuest = mounted && authStatus === "unauthenticated";
 
   return (
     <ul className="grid gap-3 sm:grid-cols-2" data-testid="set-list">
@@ -80,7 +94,18 @@ export function SetList({ sets }: { sets: SetListItem[] }) {
               className="flex h-full min-h-11 flex-col gap-2 rounded-lg border border-line bg-paper p-4 shadow-sm transition-colors hover:border-navy focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel sm:p-5"
               data-set-id={s.id}
             >
-              <span className="text-lg font-bold text-navy">{s.title}</span>
+              <span className="flex items-start justify-between gap-2">
+                <span className="text-lg font-bold text-navy">{s.title}</span>
+                {/* 色だけでなく、記号と文字で伝える（色の見分けにくい人にも分かるように） */}
+                {isGuest && !s.guestOk && (
+                  <span
+                    className="shrink-0 rounded-full border border-line px-2 py-0.5 text-xs font-bold text-sub"
+                    data-testid="login-badge"
+                  >
+                    🔑 ログインが必要（無料）
+                  </span>
+                )}
+              </span>
 
               <span className="text-sm text-sub">
                 {s.questionCount}問・{s.minutes === null ? "時間制限なし" : `${s.minutes}分`}

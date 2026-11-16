@@ -36,12 +36,12 @@ import { OG_TITLE, SITE_NAME } from "../../shared/brand";
 export const OG_SIZE = { width: 1200, height: 630 };
 
 /** 画像の代わりの文（画像が見えない人や、読み上げソフトのため。og:image:alt になる） */
-export const OG_ALT = `${OG_TITLE}。本番CBTに近い画面で科目Bを練習。第1回は無料。`;
+export const OG_ALT = `${OG_TITLE}。本番CBTに近い画面で科目Bを練習。全問無料。`;
 
 /** 画像の中の文言 */
 const TEXT = {
   lead: "本番CBTに近い画面で科目Bを練習",
-  free: "第1回は無料",
+  free: "全問無料", // 2026-11-16 にすべて無料にした（それまでは「第1回は無料」）
 };
 
 /** 色（src/app/globals.css の @theme と同じ値） */
@@ -200,7 +200,7 @@ export function renderOgImage(): ImageResponse {
             <div style={{ display: "flex", marginTop: 28, fontSize: 34, fontWeight: 400, color: COLOR.ink }}>
               {TEXT.lead}
             </div>
-            {/* 「第1回は無料」は、目立つようにオレンジの札にする */}
+            {/* 「全問無料」は、目立つようにオレンジの札にする */}
             <div style={{ display: "flex", marginTop: 32 }}>
               <div
                 style={{

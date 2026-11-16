@@ -475,3 +475,13 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
     Amplify の秘密の値 STRIPE_SECRET_KEY・STRIPE_WEBHOOK_SECRET、環境変数 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY は使われなくなった（残しても害はない）。
     Search Console で、消えたページ（/pricing・/legal/tokushoho）は 404 になる。
   - 残り：sandbox に、前のテストの利用者（有料会員の役など）と、その Entitlement が残っている（害はない）。
+
+- 2026-11-16 ゲストが解ける範囲を決めた（開発者の決定）と、SEO の更新（開発者の依頼）
+  - アカウントなしで解けるのは、模擬試験の第1〜3回と練習の第1〜5回だけ。それより後の回はログインが必要（登録は無料）。
+    決まりは `shared/guest-access.ts`（`isGuestSet`・単体テスト5本）。Lambda の getSet・submitGuestAttempt がゲストには断り、
+    セット一覧のカードに「🔑 ログインが必要（無料）」、開始画面にログインの案内を出す。
+  - SEO：模擬試験・練習の一覧の題名と説明を「全10回無料・第1〜3回は登録不要」の形に（回の数は sets.json から数える）。
+    トップに構造化データ WebApplication（無料。isAccessibleForFree）を追加。トップ・セット・記事・配信の問題ページ・擬似言語のページの
+    「第1回は無料」「1日5回」の文言を直した。OG 画像の札を「全問無料」に。記事2本の更新日を 2026-11-16 に（sitemap・構造化データに出る）。
+  - 確認：lint・単体テスト511本・build、sandbox で結合テスト55本・E2E 全部が通過。
+  - 本番に反映したあと：`npm run seo:indexnow` で検索エンジンに知らせる。Search Console で sitemap の再送信（開発者）。
