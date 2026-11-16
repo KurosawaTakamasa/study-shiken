@@ -13,6 +13,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildXPostText,
   checkSnsQueue,
+  isSnsExplanationPublic,
   runDailyPost,
   snsPostLogId,
   snsQueueSchema,
@@ -82,6 +83,22 @@ describe("snsQueueSchema（配信の予定の形）", () => {
     delete withoutApproved.approved;
     expect(snsQueueSchema.safeParse([withoutApproved]).success).toBe(false);
     expect(snsQueueSchema.safeParse([{ ...item(), memo: "x" }]).success).toBe(false);
+  });
+});
+
+describe("isSnsExplanationPublic（問題ページに解説を最初から載せてよいか）", () => {
+  const queue = [item({ date: "2026-11-20", questionId: "sns-0001" }), item({ date: "2026-11-21", questionId: "sns-0002", approved: false })];
+
+  it("配信の当日は載せない（まず自分で解いてもらう）。翌日からは載せる", () => {
+    expect(isSnsExplanationPublic(queue, "sns-0001", "2026-11-19")).toBe(false);
+    expect(isSnsExplanationPublic(queue, "sns-0001", "2026-11-20")).toBe(false);
+    expect(isSnsExplanationPublic(queue, "sns-0001", "2026-11-21")).toBe(true);
+    expect(isSnsExplanationPublic(queue, "sns-0001", "2027-01-01")).toBe(true);
+  });
+
+  it("承認されていない（投稿しない）予定や、予定にない問題は載せない", () => {
+    expect(isSnsExplanationPublic(queue, "sns-0002", "2026-12-31")).toBe(false);
+    expect(isSnsExplanationPublic(queue, "sns-0999", "2026-12-31")).toBe(false);
   });
 });
 

@@ -8,6 +8,7 @@
   このファイルは、X の API にも DB にも触れない「純粋な関数」だけを置いています。
     - 配信の予定（content/sns/queue.json）の形と、その確認（npm run content:check から使う）
     - 「今日はどれを投稿するか」の判断
+    - 問題ページに、解説を最初から載せてよいか（配信の翌日から。isSnsExplanationPublic）
     - 投稿の流れ（runDailyPost）。X の API・DB・画像の取得は、引数で受け取った関数を呼ぶだけ
 
   ■ なぜ、API や DB を引数で受け取るのか（依存性の注入）
@@ -19,7 +20,7 @@
   ■ 配信してよい問題（CLAUDE.md「絶対に守るルール」6 と同じ考え方）
     開発者が確認した問題（status が reviewed か published）で、かつ、配信の予定で approved: true に
     なっているものだけを投稿します。問題プール（alg-・sec-）の問題は、ID の形が違うので予定に書けません
-    （有料の問題を無料で公開しないため）。
+    （模擬試験・練習の問題を、セットの外で前もって見せないため）。
 */
 
 import { z } from "zod";
@@ -129,6 +130,31 @@ export function buildXPostText(item: SnsQueueItem, origin: string): string {
 /** 投稿する本文の、X の数え方での長さ（リンクを付けるときは、改行の 1 と URL の 23 を足す） */
 export function xPostLength(item: SnsQueueItem): number {
   return xTextLength(item.xText) + (X_POST_INCLUDES_LINK ? 1 + X_URL_LENGTH : 0);
+}
+
+// ---------------------------------------------------------------
+// 問題ページに、解説を最初から載せてよいか（2026-11-16 の SEO の更新。開発者の了承）
+// ---------------------------------------------------------------
+
+/**
+ * 配信の問題ページ（/q/[問題ID]）に、正解・解説を最初から（解答する前から）載せてよいかを決める。
+ *
+ * ■ なぜ載せるのか
+ *   問題ページは、解答してから正解・解説が届く作りなので、検索エンジンからは問題文しか見えず、
+ *   「中身の薄いページ」と見られやすい。解説まで HTML に入っていれば、1ページの内容が厚くなり、検索で見つけてもらいやすくなる。
+ * ■ なぜ「配信の翌日から」なのか
+ *   配信の当日は、X の投稿を見た人に、まず自分で解いてもらいたいため。翌日からは「過去の問題」として解説も読めるようにする。
+ *   配信の問題（sns-）は、もともと無料で公開する問題なので、配信が終わったあとに解説を載せても、ほかの問題の答えが漏れることはない。
+ *   画面では、解説は「解説を見る」を押すまで閉じておく（解く前にうっかり答えが目に入らないように）。
+ *
+ * @param queue 配信の予定（content/sns/queue.json。スキーマの確認を通ったもの）
+ * @param questionId 問題ID（"sns-0001"）
+ * @param today 今日の日付（日本の日付。"2026-11-20"。shared/date.ts の jstDate で作る）
+ * @returns 予定に入っていて（approved: true）、配信の日が今日より前なら true。予定にない問題は false（まだ配信していないため）
+ */
+export function isSnsExplanationPublic(queue: SnsQueueItem[], questionId: string, today: string): boolean {
+  // "YYYY-MM-DD" の形の文字列は、そのまま大小を比べると日付の前後と同じになる
+  return queue.some((item) => item.questionId === questionId && item.approved && item.date < today);
 }
 
 // ---------------------------------------------------------------

@@ -10,9 +10,18 @@
     問題プールの問題は、模擬試験・練習のセットの中で解くためのものです。ID を順に試すだけで1問ずつ見られてしまうと、
     セットの問題を前もって見られてしまうためです（もとは、有料の問題を守るための決まりでした）。
 
-  ■ 正解・解説は、採点のあとに届く
-    このページ（サーバー側で作る HTML）に入れるのは、本文だけです。
+  ■ 正解・解説は、採点のあとに届く（配信の翌日からは、最初から載せる）
+    配信の当日までは、このページ（サーバー側で作る HTML）に入れるのは、本文だけです。
     正解・解説は、「解答する」を押したあとに、サーバーの関数（actions.ts）が返します。
+    配信の翌日からは、検索エンジンにも内容が伝わるよう、解説を最初から HTML に入れます。
+    画面では「正解と解説を見る」を押すまで閉じておきます（2026-11-16 の SEO の更新。PastExplanation）。
+
+  ■ 「今日」は、見に来たときに決める
+    問題文の部分は、ビルドのときに作っておきます（静的）。ところが「配信が終わったか」は日によって変わるので、
+    ビルドのときの日付で決めると、次にビルドするまで解説が出ません。
+    そこで、解説の部分だけを <Suspense> で分け、connection()（「ここから先は、見に来た人がいるときに動かす」という印）
+    のあとで今日の日付を読みます。Next.js（Cache Components）は、問題文の部分を前もって作り、解説の部分だけを
+    見に来たときに作って、同じ HTML の続きとして送ります（部分的な事前レンダリング）。検索エンジンも、その続きまで読みます。
 
   ■ サーバー側とブラウザ側の分け方
     問題文は、だれが見ても同じなので、サーバー側で作ります（このファイル）。
@@ -21,16 +30,20 @@
 
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 
+import { ExplanationView } from "@/components/question/ExplanationView";
 import { QuestionView } from "@/components/question/QuestionView";
-import { PageHeader } from "@/components/ui/Card";
+import { Card, PageHeader } from "@/components/ui/Card";
 import { NOINDEX } from "@/lib/seo";
+import { getPastSnsExplanation } from "@/lib/sns-explanations";
 import { SNS_IMAGE_SIZE } from "@/lib/sns-image";
 import { allSnsQuestionIds, getPublicSnsBody } from "@/lib/sns-questions";
 import { CATEGORY_LABELS, DIFFICULTY_LABELS, SUB_CATEGORY_LABELS, type QuestionBody } from "@/types/question";
 
 import { SITE_NAME } from "../../../../shared/brand";
+import { jstDate } from "../../../../shared/date";
 import { SnsAnswerPanel } from "./SnsAnswerPanel";
 
 /*
@@ -142,6 +155,46 @@ function SnsQuestion({ questionId }: { questionId: string }) {
       </article>
       {/* ブラウザ側の部品に渡すのは、問題ID と選択肢の数だけ（正解・解説は渡さない） */}
       <SnsAnswerPanel questionId={body.id} optionCount={body.optionCount} />
+      {/* 配信が終わった問題だけ、正解と解説を最初から載せる（見に来たときに決めるので、Suspense で分ける） */}
+      <Suspense fallback={null}>
+        <PastExplanation questionId={body.id} />
+      </Suspense>
     </>
+  );
+}
+
+/**
+ * 配信が終わった問題の、正解と解説（「正解と解説を見る」を押すと開く）。
+ * 配信の当日まで（まだ解いてほしい日）は、何も出しません。
+ *
+ * <details> と <summary> は、HTML にはじめからある「押すと開く・閉じる」の部品です。
+ * JavaScript を使わずに動き、キーボードでも操作でき、読み上げソフトにも「開閉できる」と伝わります。
+ * 閉じていても、中身は HTML に入っているので、検索エンジンは解説まで読めます。
+ *
+ * @param props.questionId 問題ID（公開してよいと確かめ済みのもの）
+ */
+async function PastExplanation({ questionId }: { questionId: string }) {
+  // ここから先は、見に来た人がいるときに動かす（ビルドのときの日付で決めないため。ファイル先頭の説明）
+  await connection();
+  const past = getPastSnsExplanation(questionId, jstDate(new Date()));
+  if (!past) return null;
+
+  return (
+    <Card as="section" aria-labelledby="sns-past-heading" className="mt-6" data-testid="sns-past-explanation">
+      <h2 id="sns-past-heading" className="mb-2 text-lg font-bold text-navy">
+        正解と解説
+      </h2>
+      <p className="mb-3 text-sm text-sub">
+        {past.date.replaceAll("-", "/")} に配信した問題です。まず自分で解いてから開くと、力試しになります。
+      </p>
+      <details>
+        <summary className="min-h-11 cursor-pointer py-2 font-bold text-navy underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel">
+          正解と解説を見る
+        </summary>
+        <div className="mt-3">
+          <ExplanationView questionKey={past.key} />
+        </div>
+      </details>
+    </Card>
   );
 }

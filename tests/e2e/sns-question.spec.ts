@@ -4,7 +4,9 @@
   ================================================================
   X の「今日の1問」の投稿から来た人が、ログインなしで解いて、答えと解説を見られることを確かめます。
     1. 問題を開き、答えを選んで「解答する」を押すと、正誤と解説が出て、無料の模擬試験へ進める
-    2. 採点する前のページ（HTML）に、正解・解説が入っていない
+    2. まだ配信していない（配信の当日までの）問題は、採点する前のページ（HTML）に、正解・解説が入っていない
+    5. 配信が終わった（配信の翌日からの）問題は、正解・解説が最初から HTML に入っていて、「正解と解説を見る」で開く
+       （2026-11-16 の SEO の更新。shared/sns.ts の isSnsExplanationPublic）
     3. 問題プールの問題（alg-0001 など）は、このページでも画像の URL でも見られない
     4. 「今日の1問」の画像（PNG）が取れる
 
@@ -17,12 +19,27 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-import { isPostableStatus } from "../../shared/sns";
+import queueJson from "../../content/sns/queue.json";
+import { jstDate } from "../../shared/date";
+import { isPostableStatus, isSnsExplanationPublic, snsQueueSchema } from "../../shared/sns";
 import { SNS_BODIES } from "../../shared/sns-bodies";
 
 // 公開された画面に当てるときは、確認済みの問題だけ。手元では、最初の1問
 const isRemote = Boolean(process.env.E2E_BASE_URL);
 const target = isRemote ? SNS_BODIES.find((b) => isPostableStatus(b.status)) : SNS_BODIES[0];
+
+/*
+  配信の予定（queue.json）と今日の日付から、「配信が終わった問題」と「まだ配信していない問題」を1問ずつ選ぶ。
+  まだ配信していない問題は、念のため2日以上先のもの（テストの途中で日付が変わっても、解説が出始めないように）。
+  公開された画面に当てるときは、確認済み（reviewed）の問題だけから選ぶ。
+*/
+const queue = snsQueueSchema.parse(queueJson);
+const today = jstDate(new Date());
+const visible = (questionId: string) =>
+  !isRemote || isPostableStatus(SNS_BODIES.find((b) => b.id === questionId)?.status);
+const pastId = queue.find((q) => isSnsExplanationPublic(queue, q.questionId, today) && visible(q.questionId))?.questionId;
+const dayAfterTomorrow = jstDate(new Date(Date.now() + 2 * 24 * 60 * 60 * 1000));
+const futureId = queue.find((q) => q.date > dayAfterTomorrow && visible(q.questionId))?.questionId;
 
 test.describe("配信専用の問題", () => {
   test.skip(!target, "公開してよい（reviewed の）配信専用の問題が、まだありません");
@@ -89,13 +106,31 @@ test.describe("配信専用の問題", () => {
     expect(await overflow()).toBe(0);
   });
 
-  test("採点する前の HTML に、正解・解説が入っていない", async ({ request }) => {
+  test("まだ配信していない問題は、採点する前の HTML に、正解・解説が入っていない", async ({ request }) => {
+    test.skip(!futureId, "これから配信する予定の問題がありません");
     // request.get ＝ ブラウザで開くのではなく、サーバーが返す HTML の文字そのものを受け取る
-    const html = await (await request.get(`/q/${id}`)).text();
+    const html = await (await request.get(`/q/${futureId}`)).text();
     expect(html).toContain("今日の1問");
     expect(html).not.toContain("出題のねらい");
     expect(html).not.toContain("選択肢ごとの解説");
     expect(html).not.toContain("choiceNotes");
+    expect(html).not.toContain("正解と解説を見る");
+  });
+
+  test("配信が終わった問題は、正解・解説が HTML に入っていて、「正解と解説を見る」を押すと開く", async ({ page, request }) => {
+    test.skip(!pastId, "配信が終わった問題がまだありません");
+    // 検索エンジンが読む HTML（サーバーが返す文字そのもの）に、解説まで入っている
+    const html = await (await request.get(`/q/${pastId}`)).text();
+    expect(html).toContain("正解と解説を見る");
+    expect(html).toContain("出題のねらい");
+
+    // 画面では、はじめは閉じていて、押すと開く（解く前にうっかり答えが目に入らないように）
+    await page.goto(`/q/${pastId}`);
+    const past = page.getByTestId("sns-past-explanation");
+    await expect(past).toContainText("に配信した問題です");
+    await expect(past.getByRole("heading", { name: "出題のねらい" })).toBeHidden();
+    await past.getByText("正解と解説を見る").click();
+    await expect(past.getByRole("heading", { name: "出題のねらい" })).toBeVisible();
   });
 
   test("「今日の1問」の画像（PNG）が取れる", async ({ request }) => {
