@@ -86,16 +86,15 @@
 
 消す相手は、AppSync が渡すログイン情報の `sub` だけで決める（引数はない）。
 
-1. Entitlement を読み、Stripe の Customer ID・subscription ID を得る。
-2. Stripe の Customer に退会の印（metadata の `kamokub_deleted_at`＝退会の日時）を付ける。すでに付いていれば書き換えない。Customer そのものは売上の記録のため消さない。
-3. その Customer の subscription を**すべて Stripe から取り直して**、終わっていないもの（`canceled`・`incomplete_expired` 以外。状態が分からないときも）は全部、即時に解約する（返金・日割りなし）。Entitlement に記録していない subscription（Webhook の遅れや二重の申し込みで残ったもの）も含める（要確認事項 Q9。2026-11-10 開発者の決定）。退会のあとに引き落としが続かないようにするため。開いている Checkout Session も閉じる（expire）。
-   - 2 を 3 より先にするのは、解約で届く Webhook が印を見て権利を書かずに処理済みにするため（04-billing.md 4-2 の 3）。印より先に解約すると、消すはずの Entitlement を Webhook が作り直すおそれがある。
-4. `ExamSession`・`Attempt`・`AnswerHistory`・`Rating`・`PassPurchase` を、`userId` の GSI で探して削除する（BatchWrite で25件ずつ。購入の記録は Stripe 側に残る）。
-5. `Report` は消さず、`userId` を `"deleted"` に置き換える（下の 5-3）。
-6. 1人1件の `UserSettings`・`UserStats`・`Entitlement` を削除する。`Entitlement` を最後にするのは、それより前で失敗して呼び直したときに、Stripe の ID をもう一度読めるようにするため。
-7. **最後に** Cognito のユーザーを削除する（`AdminDeleteUser`）。先に消すとログインできなくなり、失敗したときに呼び直せないため。
+> 2026-11-16 に有料プランをやめたので、Stripe の手順（Customer に退会の印を付ける・開いている支払いフォームを閉じる・月額プランを即時解約する）を外した。その版の手順とコードはブランチ `paid-version` にある。
 
-権限（2026-11-10 開発者の了承）：本人のデータのテーブルの読み書き、各 `userId` 索引への `dynamodb:Query`、Cognito の `AdminDeleteUser`、Stripe の秘密の値（`STRIPE_SECRET_KEY`）。問題・正解・セットのテーブルは読めない。
+1. `ExamSession`・`Attempt`・`AnswerHistory`・`Rating`・`PassPurchase` を、`userId` の GSI で探して削除する（BatchWrite で25件ずつ。`PassPurchase` は有料プランがあったころの古い記録）。
+2. `Report` は消さず、`userId` を `"deleted"` に置き換える（下の 5-3）。
+3. 1人1件の `UserSettings`・`UserStats`・`Entitlement` を削除する（`Entitlement` は有料プランがあったころの古い記録）。
+4. 1〜3 をもう一度くり返し、索引の読み取りの遅れや、別のタブでの書き込みで残ったものを消す。
+5. **最後に** Cognito のユーザーを削除する（`AdminDeleteUser`）。先に消すとログインできなくなり、失敗したときに呼び直せないため。
+
+権限（2026-11-10 開発者の了承。2026-11-16 に Stripe の秘密の値を外した）：本人のデータのテーブルの読み書き、各 `userId` 索引への `dynamodb:Query`、Cognito の `AdminDeleteUser`。問題・正解・セットのテーブルは読めない。
 
 ### 5-3. 誤り報告（Report）の扱い
 
@@ -105,14 +104,14 @@
 
 ### 5-4. 途中で失敗したとき（冪等性）
 
-- どの手順も「もう終わっていたら何もしない（成功として次へ進む）」作りにする：Stripe の「見つからない」（`resource_missing`）、すでに終わった subscription、すでに付いている印、ない項目の削除、Cognito の `UserNotFoundException` は、どれも成功として扱う。
+- どの手順も「もう終わっていたら何もしない（成功として次へ進む）」作りにする：ない項目の削除、Cognito の `UserNotFoundException` は、どれも成功として扱う。
 - 失敗したら、どの手順で止まったか・終わった手順・件数を `console.error`（CloudWatch Logs）に残し、画面には「途中（手順の名前）で止まりました。もう一度お試しください」とだけ返す。秘密の値と、エラーの細かい内部の情報は画面に返さない。
 - **古いトークン**：Cognito のユーザーを消しても、すでに発行されたトークン（1時間ほど有効）は AppSync ではしばらく通る（AppSync は署名と期限だけを見て、Cognito に問い合わせないため）。そのトークンで `deleteAccount` をもう一度呼んでも、成功して何も作り直されないことを統合テストで確かめている。画面は退会のあとすぐにログアウトしてトークンを消す。
 
 ### 5-5. テスト
 
-- 単体：`shared/account-deletion.test.ts`（解約が必要かの判定、`resource_missing` の判定、25件ずつの小分け、`"deleted"` が UUID と重ならないこと）、`shared/billing.test.ts`（退会の印の判定）。
-- 統合（sandbox ＋ Stripe テストモード）：`tests/integration/delete-account.test.ts`（ゲストは呼べない、本人のデータと Cognito のユーザーが消える、Report は残って `userId` が置き換わる、ほかの人のデータは消えない、途中まで消えた状態からの再実行、古いトークンでの再実行、月額の即時解約と Customer の印）。
+- 単体：`shared/account-deletion.test.ts`（25件ずつの小分け、`"deleted"` が UUID と重ならないこと、手順名・画面のメッセージ・索引の名前の決まり）。
+- 統合（sandbox）：`tests/integration/delete-account.test.ts`（ゲストは呼べない、本人のデータと Cognito のユーザーが消える、Report は残って `userId` が置き換わる、ほかの人のデータは消えない、途中まで消えた状態からの再実行、古いトークンでの再実行）。
 - E2E：`tests/e2e/account-delete.spec.ts`（退会するとログアウトし、ブラウザの保存データと Cognito のユーザーが消える）、`tests/e2e/a11y.spec.ts` に `/mypage/delete` を追加。
 
 ## 6. SNS（X・インスタグラム）での1日1問の自動配信（M1.5）

@@ -1,13 +1,14 @@
 /*
   ================================================================
-  Lambda submitGuestAttempt：ゲストの解答を採点する（無料セットのみ。保存しない）
+  Lambda submitGuestAttempt：ゲストの解答を採点する（保存しない）
   ================================================================
   だれが呼べるか：ゲスト・ログインユーザー
   受け取るもの：セットID、解答、かかった時間（秒。表示用）
   返すもの：採点結果、問題本文、正解・解説
 
   M1 の Server Action（src/app/exam/actions.ts の gradeGuestAttempt）を置き換えるものです。
-  無料セット以外は断ります。有料セットの正解・解説を、ログインせずに取れないようにするためです。
+  2026-11-16 に有料プランをやめ、すべてのセットを無料にしたので、どのセットも採点します
+  （それまでは無料セット以外を断っていた。その版はブランチ paid-version に残しています）。
 
   ゲストの時間の管理はブラウザで行い、結果も保存しないので、ここでは締め切りを確かめません
   （02-data-model.md 2-7 の最後）。シェア用の署名つきトークン（2-5）は M12 で足します。
@@ -24,7 +25,6 @@ const MAX_DURATION_SEC = 24 * 60 * 60;
 export const handler: Schema["submitGuestAttempt"]["functionHandler"] = async (event) => {
   const set = await getExamSet(event.arguments.setId);
   if (!set) throw new Error("セットが見つかりません");
-  if (!set.isFree) throw new Error("このセットは、ログインして有料会員になると解けます");
 
   const bodies = await getBodies(set.questionIds);
   const answers = parseAnswers(event.arguments.answers, bodies.map((b) => b.optionCount));

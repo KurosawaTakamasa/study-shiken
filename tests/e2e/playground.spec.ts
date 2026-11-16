@@ -4,31 +4,27 @@
   ================================================================
   ログインしていない人（ゲスト）が、擬似言語のプログラムを実行できることを確かめます。
     1. 見本を選んで実行すると、出力とトレース表が出る
-    2. 文法の誤りは、行番号つきのエラーになり、残りの回数が減らない
+    2. 文法の誤りは、行番号つきのエラーになり、「実行しませんでした」と知らせる
     3. 終わらない繰返しは、途中で止まって知らせる
     4. 関数を選んで引数を入れると、戻り値が出る（インスタンス・小数も、トレース表と同じ形で出る）
-    5. 5回実行すると、6回目は押せず、料金プランへの案内が出て、そこにフォーカスが移る
-    6. 保存してある日付が昨日なら、また実行できる（日付が変わったら数え直す）
-    7. Tab キーで字下げが入り、Esc のあとの Tab では欄の外へ移れる
-    8. アクセシビリティの重大な問題がなく、スマホ幅で横にはみ出さない
-    9. 「Python から訳す」のタブ：見本の Python を訳すと擬似言語が出て、残りの回数は減らない。
+    5. 何回でも続けて実行できる（回数の制限や、料金プランへの案内は出ない）
+    6. Tab キーで字下げが入り、Esc のあとの Tab では欄の外へ移れる
+    7. アクセシビリティの重大な問題がなく、スマホ幅で横にはみ出さない
+    8. 「Python から訳す」のタブ：見本の Python を訳すと擬似言語が出る。
        「実行欄に入れる」で実行の欄に入り、実行すると出力が出る。訳せない書き方は行番号つきのエラーになる。
        このタブでも、アクセシビリティの重大な問題がなく、スマホ幅で横にはみ出さない
 
+  2026-11-16 に有料プランをやめたので、以前あった「ゲストは1日5回まで」の制限はなくしました
+  （残りの回数の表示・使い切ったときの案内も、画面から外しています。以前の版はブランチ paid-version にあります）。
+
   ゲストのままで確かめられるので、テスト用の利用者は使いません。
-  有料会員は回数の制限がないこと（ログインが要る）は、単体テスト（shared/playground-limit.test.ts）で確かめます。
-  テストは1つずつ新しいブラウザ（空の localStorage）で始まるので、回数はどのテストも「残り5回」から始まります。
 */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-import { addDays, jstDate } from "../../shared/date";
-import { RUNS_KEY } from "../../src/lib/playground-storage";
 
 /** 「実行する」ボタン */
 const runButton = (page: Page) => page.getByRole("button", { name: "実行する" });
-/** 残りの回数の表示 */
-const remaining = (page: Page) => page.getByTestId("playground-remaining");
 /** プログラムを書く欄 */
 const editor = (page: Page) => page.getByLabel("プログラム", { exact: true });
 
@@ -37,12 +33,13 @@ const editor = (page: Page) => page.getByLabel("プログラム", { exact: true 
  *
  * ページが出た直後は、ボタンや選択欄がまだ動かないことがあります（ハイドレーション＝サーバーが作った HTML に、
  * ブラウザ側で「押したら動く」しくみを結び付ける処理が、終わっていないため）。
- * 残りの回数は、ハイドレーションが終わり、ログインの状態が分かってから出るので、それを目印に待ちます。
+ 「実行する」ボタンは、ハイドレーションが終わり、保存してあったプログラムを読み終えてから押せるようになる
+ * （PlaygroundScreen.tsx の canRun）ので、ボタンが押せるようになるのを目印に待ちます。
  */
 async function openPlayground(page: Page) {
   await page.goto("/playground");
   await expect(page.getByRole("heading", { level: 1, name: "擬似言語を動かす" })).toBeVisible();
-  await expect(remaining(page)).toHaveText("今日の残り：5回");
+  await expect(runButton(page)).toBeEnabled();
 }
 
 /**
@@ -63,7 +60,7 @@ async function run(page: Page, n: number) {
   }).toPass();
 }
 
-test("見本を選んで実行すると、出力とトレース表が出て、残りの回数が1回減る", async ({ page }) => {
+test("見本を選んで実行すると、出力とトレース表が出る", async ({ page }) => {
   await openPlayground(page);
   await page.getByLabel("見本のプログラム").selectOption("bubble");
   await expect(editor(page)).toHaveValue(/narabi/);
@@ -77,11 +74,9 @@ test("見本を選んで実行すると、出力とトレース表が出て、�
   await expect(trace.getByRole("columnheader", { name: "kawatta" })).toBeVisible();
   expect(await trace.getByRole("row").count()).toBeGreaterThan(10);
   await expect(page.getByTestId("playground-status")).toContainText("最後まで実行しました");
-
-  await expect(remaining(page)).toHaveText("今日の残り：4回");
 });
 
-test("文法の誤りは、行番号つきのエラーになり、残りの回数が減らない", async ({ page }) => {
+test("文法の誤りは、行番号つきのエラーになり、「実行しませんでした」と知らせる", async ({ page }) => {
   await openPlayground(page);
   // endif を書き忘れたプログラム
   await editor(page).fill(["整数型: x ← 1", "if (x = 1)", "  x を出力する"].join("\n"));
@@ -95,8 +90,12 @@ test("文法の誤りは、行番号つきのエラーになり、残りの回�
   await expect(page.locator("[data-error-line]")).toContainText("×");
   // 実行していないので、出力とトレース表は出ない
   await expect(page.getByTestId("playground-trace")).toHaveCount(0);
-
-  await expect(remaining(page)).toHaveText("今日の残り：5回");
+  /*
+    文法の誤りのときは、実行を始めていないので「途中で止まりました」ではなく「実行しませんでした」と伝える
+    （PlaygroundScreen.tsx の statusText）。エラーの枠にも、直せば実行できることを書く
+  */
+  await expect(page.getByTestId("playground-status")).toHaveText("1回目の実行：文法の誤りがあるので、実行しませんでした。");
+  await expect(error).toContainText("文法の誤りがあるので、実行していません。誤りを直すと、実行できます。");
 
   // プログラムを書き換えると、行の印は消える（行がずれて、ちがう行を指さないように）
   await editor(page).fill("整数型: x ← 1\nx を出力する");
@@ -117,9 +116,6 @@ test("終わらない繰返しは、途中で止まって知らせる（そこ�
   await expect(trace.getByRole("row")).toHaveCount(201); // 見出しの1行 ＋ 200行
   await page.getByRole("button", { name: "続きを表示" }).click();
   await expect(trace.getByRole("row")).toHaveCount(401);
-
-  // 実行はしたので、回数は1回減る
-  await expect(remaining(page)).toHaveText("今日の残り：4回");
 });
 
 test("関数を選んで引数を入れると、戻り値が出る。引数が読めないときは、実行せずに知らせる", async ({ page }) => {
@@ -130,17 +126,16 @@ test("関数を選んで引数を入れると、戻り値が出る。引数が�
   const args = page.getByLabel(/^引数/);
   await expect(args).toHaveValue("84, 36");
 
-  // 引数を書きまちがえると、実行せずに知らせる（回数は減らない）
+  // 引数を書きまちがえると、実行せずに知らせる（実行していないので、結果の欄は「まだ実行していません」のまま）
   await args.fill("84 36");
   await runButton(page).click();
   await expect(page.getByTestId("playground-args-error")).toContainText("引数が読めませんでした");
-  await expect(remaining(page)).toHaveText("今日の残り：5回");
+  await expect(page.getByTestId("playground-status")).toContainText("まだ実行していません");
 
   // 正しく書き直すと、戻り値が出る：gcd(48, 18) = 6
   await args.fill("48, 18");
   await run(page, 1);
   await expect(page.getByTestId("playground-return")).toHaveText("戻り値：6");
-  await expect(remaining(page)).toHaveText("今日の残り：4回");
 });
 
 test("インスタンスや小数を返す関数の戻り値は、トレース表と同じ形で出る（[object Object] にならない）", async ({ page }) => {
@@ -157,40 +152,19 @@ test("インスタンスや小数を返す関数の戻り値は、トレース�
   await expect(page.getByTestId("playground-return")).toHaveText("戻り値：0.3");
 });
 
-test("5回実行すると、6回目は押せず、料金プランへの案内が出る。日付が変わると、また実行できる", async ({ page }) => {
-  await openPlayground(page);
-  for (let n = 1; n <= 5; n++) {
-    await run(page, n);
-    await expect(remaining(page)).toHaveText(`今日の残り：${5 - n}回`);
-  }
-
-  // 6回目は押せない
-  await expect(runButton(page)).toBeDisabled();
-  // 押せなくなったボタンからフォーカスが消えて、ページの先頭に落ちないよう、案内の枠にフォーカスが移る
-  await expect(page.getByTestId("playground-limit-box")).toBeFocused();
-  const limit = page.getByTestId("playground-limit");
-  await expect(limit).toContainText("今日の無料の実行回数（5回）を使い切りました。明日また使えます。有料プランなら何回でも実行できます。");
-  await expect(limit.getByRole("link", { name: "料金プランを見る" })).toHaveAttribute("href", "/pricing");
-
-  // 開き直しても、今日のうちは使い切ったまま（回数はブラウザに保存されている）
-  await page.reload();
-  await expect(remaining(page)).toHaveText("今日の残り：0回");
-  await expect(runButton(page)).toBeDisabled();
-
+test("何回でも続けて実行できる（回数の制限や、料金プランへの案内は出ない）", async ({ page }) => {
   /*
-    保存してある日付を「昨日」に書き換えて開き直す ＝ 日付が変わったのと同じ状態。
-    日付は日本の日付で数えるので、テストでも同じ関数（jstDate）で昨日を求める。
+    以前は、ゲストは1日5回までで、6回目は押せませんでした。制限をなくしたので、
+    以前の上限を超える7回まで続けて実行し、毎回結果が出て、ボタンが押せるままであることを確かめます。
   */
-  const yesterday = addDays(jstDate(new Date()), -1);
-  await page.evaluate(
-    ([key, value]) => window.localStorage.setItem(key, value),
-    [RUNS_KEY, JSON.stringify({ date: yesterday, count: 5 })],
-  );
-  await page.reload();
-  await expect(remaining(page)).toHaveText("今日の残り：5回");
-  await expect(page.getByTestId("playground-limit")).toHaveCount(0);
-  await run(page, 1);
-  await expect(remaining(page)).toHaveText("今日の残り：4回");
+  await openPlayground(page);
+  for (let n = 1; n <= 7; n++) {
+    await run(page, n);
+    await expect(runButton(page)).toBeEnabled();
+  }
+  await expect(page.getByTestId("playground-status")).toContainText("7回目の実行：");
+  // 料金プランへの案内（以前の /pricing へのリンク）は、どこにも出ない
+  await expect(page.locator('a[href="/pricing"]')).toHaveCount(0);
 });
 
 test("書いたプログラムは、開き直しても残っている", async ({ page }) => {
@@ -251,12 +225,6 @@ test("実行の前とあとの画面に、アクセシビリティの重大な�
   await expect(page.getByTestId("playground-error")).toBeVisible();
   expect(await seriousIssues()).toEqual([]);
   expect(await overflow()).toBe(0);
-
-  // 使い切った状態（料金プランへの案内）
-  for (let n = 2; n <= 4; n++) await run(page, n);
-  await expect(page.getByTestId("playground-limit")).toBeVisible();
-  expect(await seriousIssues()).toEqual([]);
-  expect(await overflow()).toBe(0);
 });
 
 test("sitemap.xml とフッターに、このページへの入口がある", async ({ page, request }) => {
@@ -296,7 +264,7 @@ async function translate(page: Page, n: number) {
   }).toPass();
 }
 
-test("Python から訳す：見本の Python を訳すと擬似言語が出て、何回訳しても残りの回数は減らない", async ({ page }) => {
+test("Python から訳す：見本の Python を訳すと擬似言語が出て、ほかの見本も続けて訳せる", async ({ page }) => {
   const panel = await openPythonTab(page);
   await panel.getByLabel("見本の Python").selectOption("py-steps");
   await expect(panel.getByLabel("Python のプログラム")).toHaveValue(/hosu/);
@@ -326,13 +294,13 @@ test("Python から訳す：見本の Python を訳すと擬似言語が出て�
   await expect(pointed).toContainText(`擬似言語の ${lastLine} 行目は、Python の 10 行目から訳しました`);
   await expect(panel.locator("[data-highlight-line='10']")).toContainText("▶10");
 
-  // 訳しても、ほかの見本を訳しても、実行の回数は減らない
+  // ほかの見本に替えて、もう一度訳せる
   await panel.getByLabel("見本の Python").selectOption("py-prime");
   await translate(page, 2);
-  await expect(remaining(page)).toHaveText("今日の残り：5回");
+  await expect(page.getByTestId("py-status")).toContainText("訳せました");
 });
 
-test("Python から訳す：「実行欄に入れる」で実行の欄に入り、実行すると出力が出る（回数は実行したときだけ減る）", async ({ page }) => {
+test("Python から訳す：「実行欄に入れる」で実行の欄に入り、実行すると出力が出る", async ({ page }) => {
   const panel = await openPythonTab(page);
   await panel.getByLabel("見本の Python").selectOption("py-steps");
   await translate(page, 1);
@@ -343,12 +311,10 @@ test("Python から訳す：「実行欄に入れる」で実行の欄に入り�
   await expect(page.getByRole("tab", { name: "擬似言語を書いて実行" })).toHaveAttribute("aria-selected", "true");
   await expect(editor(page)).toHaveValue(pseudo);
   await expect(editor(page)).toBeFocused();
-  await expect(remaining(page)).toHaveText("今日の残り：5回");
 
   await run(page, 1);
   // 合計 35900 と、いちばん多い日の 9800
   await expect(page.getByTestId("playground-output").getByRole("listitem")).toHaveText(["35900", "9800"]);
-  await expect(remaining(page)).toHaveText("今日の残り：4回");
 });
 
 test("Python から訳す：訳せない書き方（import）は、行番号つきのエラーになり、その行に印が付く", async ({ page }) => {
@@ -363,7 +329,6 @@ test("Python から訳す：訳せない書き方（import）は、行番号つ�
   await expect(panel.locator("[data-error-line]")).toHaveCount(1);
   await expect(panel.locator("[data-error-line='2']")).toContainText("×");
   await expect(page.getByTestId("py-pseudo")).toHaveCount(0);
-  await expect(remaining(page)).toHaveText("今日の残り：5回");
 
   // Python を書き換えると、行の印は消える
   await panel.getByLabel("Python のプログラム").fill("x = 3\nprint(x)");
@@ -374,7 +339,8 @@ test("Python から訳す：書いた Python は、開き直しても残って�
   const panel = await openPythonTab(page);
   await panel.getByLabel("Python のプログラム").fill("print(1)");
   await page.reload();
-  await expect(remaining(page)).toHaveText("今日の残り：5回");
+  // 開き直したあと、操作できるようになる（ハイドレーションが終わる）まで待ってから、タブを押す
+  await expect(runButton(page)).toBeEnabled();
   await page.getByRole("tab", { name: "Python から訳す" }).click();
   await expect(page.getByLabel("Python のプログラム")).toHaveValue("print(1)");
 });

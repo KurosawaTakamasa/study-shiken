@@ -47,8 +47,6 @@ export const SITEMAP_PAGES: { path: string; priority: number }[] = [
   { path: "/single", priority: 0.7 },
   { path: "/articles", priority: 0.7 },
   { path: "/playground", priority: 0.7 },
-  { path: "/pricing", priority: 0.6 },
-  { path: "/legal/tokushoho", priority: 0.2 },
   { path: "/legal/terms", priority: 0.2 },
   { path: "/legal/privacy", priority: 0.2 },
 ];

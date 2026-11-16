@@ -12,10 +12,9 @@
 
 import { randomUUID } from "node:crypto";
 
-import { canAccessSet } from "../../../shared/entitlement";
 import { TIME_OPTIONS } from "../../../shared/exam-session";
 import type { Schema } from "../../data/resource";
-import { getBodies, getEntitlement, getExamSet, putModelItem, tableName } from "../_lib/db";
+import { getBodies, getExamSet, putModelItem, tableName } from "../_lib/db";
 import { requireSub } from "../_lib/identity";
 
 export const handler: Schema["startSession"]["functionHandler"] = async (event) => {
@@ -25,9 +24,6 @@ export const handler: Schema["startSession"]["functionHandler"] = async (event) 
 
   const set = await getExamSet(setId);
   if (!set) throw new Error("セットが見つかりません");
-  if (!canAccessSet(set, await getEntitlement(sub), new Date())) {
-    throw new Error("このセットは有料会員向けです");
-  }
 
   // 試験時間は、開始画面の選択肢（標準の時間か TIME_OPTIONS）にあるものだけ受け付ける
   const allowed = new Set<number | null>([set.minutes, ...TIME_OPTIONS]);

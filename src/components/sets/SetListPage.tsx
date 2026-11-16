@@ -2,7 +2,7 @@
   ================================================================
   SetListPage：モードごとのセット一覧のページの中身（/mock と /practice で共通）
   ================================================================
-  見出し・説明・ほかのモードへのリンク、無料／有料の案内、セット一覧（SetList）を並べます。
+  見出し・説明・ほかのモードへのリンク、無料で解けることの案内、セット一覧（SetList）を並べます。
   サーバー側の部品なので、sets.json をここで読み、表示に使う項目だけを SetList に渡します
   （questionIds などの使わない項目をブラウザに送らないため）。
 
@@ -30,13 +30,9 @@ export function SetListPage({ mode }: { mode: ExamMode }) {
     title: s.title,
     questionCount: s.questionIds.length,
     minutes: s.minutes,
-    isFree: s.isFree,
   }));
   const other = MODE_PAGES[mode === "mock" ? "practice" : "mock"];
 
-  // 無料のセットの名前を「第1回・第2回」のように並べる（sets.json の内容から作るので、数が変わっても直さなくてよい）
-  const freeTitles = sets.filter((s) => s.isFree).map((s) => s.title.replace(`${page.title} `, ""));
-  const hasPaid = sets.some((s) => !s.isFree);
   const rule = SCORING_RULES[mode];
 
   return (
@@ -54,21 +50,9 @@ export function SetListPage({ mode }: { mode: ExamMode }) {
         </p>
       </PageHeader>
 
-      {/* 無料で解けるセットと、有料のセットがあることの案内 */}
-      <Notice kind="info" title="無料で解けるセット" className="mb-8">
-        <p>
-          {freeTitles.length > 0
-            ? `${freeTitles.join("・")}は無料です。ログインしなくても解けます。`
-            : "今は無料で解けるセットがありません。"}
-        </p>
-        {hasPaid && (
-          <p className="mt-1">
-            🔒 有料のセットは、有料プランに登録すると解けます。
-            <Link href="/pricing" className="text-navy underline">
-              料金プランを見る
-            </Link>
-          </p>
-        )}
+      {/* すべてのセットが無料で解けることの案内（2026-11-16 に有料プランをやめた） */}
+      <Notice kind="info" title="すべて無料で解けます" className="mb-8">
+        <p>どのセットも無料です。ログインしなくても解けます。ログインすると、結果が記録に残ります。</p>
         {rule.kind === "points" && (
           <p className="mt-1 text-sm text-sub">
             {rule.maxScore}点満点で、{rule.passLine}点以上の回には「◯ 合格ライン到達」の印が付きます。

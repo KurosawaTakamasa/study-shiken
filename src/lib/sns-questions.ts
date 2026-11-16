@@ -6,7 +6,7 @@
 
   出してよいのは、SNS の配信専用の問題（sns-0001〜）だけです。問題プールの問題（alg-・sec-）は、
   一覧（shared/sns-bodies.ts）に入っていないので、ID を指定されても見つかりません
-  （ID を順に試して、有料の問題を見られないようにするため。docs/spec/05-operations.md 6-3）。
+  （ID を順に試して、模擬試験・練習の問題を前もって見られないようにするため。docs/spec/05-operations.md 6-3）。
 
   さらに本番では、開発者が確認した問題（status が reviewed か published）だけを出します。
   手元の開発サーバー（npm run dev）では、確認前の問題（draft・verified）も出して、見た目を確かめられるようにしています。

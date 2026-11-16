@@ -12,14 +12,16 @@
        Esc（閉じる）だけで操作します。そのため、クリックではなくキーを押してテストします。
     3. スマホ幅（375px）で、主な画面が横にはみ出さないこと
 
-  ログインが必要な画面は、テスト用の利用者（e2e-a11y。有料会員にする）で開きます（tests/integration/test-users.ts）。
+  ログインが必要な画面は、テスト用の利用者（e2e-a11y）で開きます（tests/integration/test-users.ts）。
+  2026-11-16 に有料プランをやめたので、料金ページ（/pricing）と特定商取引法に基づく表記（/legal/tokushoho）は
+  なくなり、調べる画面からも外しました。
 */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-import { ensureTestUser, setPremium, type TestUser } from "../integration/test-users";
+import { ensureTestUser, type TestUser } from "../integration/test-users";
 
-/** ゲストで解くセット（練習 第1回。無料・5問なので、短い時間で結果画面まで進める） */
+/** ゲストで解くセット（練習 第1回。5問なので、短い時間で結果画面まで進める） */
 const GUEST_SET_ID = "practice-01";
 
 /**
@@ -40,9 +42,7 @@ const PUBLIC_PAGES: { path: string; ready: (page: Page) => Locator }[] = [
   { path: "/practice", ready: (p) => p.locator('[data-set-id="practice-01"]') },
   { path: "/sets/mock-01", ready: (p) => p.getByRole("button", { name: "開始する" }) },
   { path: "/single", ready: (p) => p.getByTestId("single-login") },
-  { path: "/pricing", ready: (p) => p.getByRole("heading", { name: "料金プラン" }) },
   // 法務ページ（M5 で開発者の依頼により前倒しで作成。docs/spec/07-legal.md）
-  { path: "/legal/tokushoho", ready: (p) => p.getByRole("heading", { name: "特定商取引法に基づく表記" }) },
   { path: "/legal/terms", ready: (p) => p.getByRole("heading", { name: "利用規約", exact: true }) },
   { path: "/legal/privacy", ready: (p) => p.getByRole("heading", { name: "プライバシーポリシー", exact: true }) },
   // 解説記事（表と目次がある。スマホ幅で表がはみ出さないことも、下の横スクロールの確認で見る）
@@ -58,7 +58,6 @@ let user: TestUser;
 
 test.beforeAll(async () => {
   user = await ensureTestUser("e2e-a11y");
-  await setPremium(user.sub, true);
 });
 
 test.beforeEach(async ({ page }) => {
@@ -182,7 +181,7 @@ test.describe("axe：serious・critical の問題が0件", () => {
     await expectNoSeriousViolations(page, "/result/guest");
   });
 
-  test("/mypage と /single（ログインした有料会員）", async ({ page }) => {
+  test("/mypage と /single（ログインした利用者）", async ({ page }) => {
     // ログイン（Cognito）と、2つの画面の検査があるので、制限時間を長めにする
     test.setTimeout(150_000);
     await login(page, "/mypage");
@@ -192,10 +191,10 @@ test.describe("axe：serious・critical の問題が0件", () => {
 
     await page.goto("/single");
     await expect(page.getByTestId("single-overview")).toBeVisible();
-    await expectNoSeriousViolations(page, "/single（有料会員）");
+    await expectNoSeriousViolations(page, "/single（ログインした利用者）");
   });
 
-  test("/mypage/delete（退会の確認画面。ログインした有料会員）", async ({ page }) => {
+  test("/mypage/delete（退会の確認画面。ログインした利用者）", async ({ page }) => {
     test.setTimeout(150_000);
     await login(page, "/mypage/delete");
     await expect(page.getByRole("heading", { level: 1, name: "退会の手続き" })).toBeVisible();
@@ -312,7 +311,7 @@ test.describe("スマホ幅（375px）で横にはみ出さない", () => {
     await expectNoOverflow(page, "/result/guest");
   });
 
-  test("/mypage（ログインした有料会員）", async ({ page }) => {
+  test("/mypage（ログインした利用者）", async ({ page }) => {
     test.setTimeout(120_000);
     await login(page, "/mypage");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

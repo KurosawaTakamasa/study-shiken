@@ -24,11 +24,16 @@ const outputsSchema = z.object({
         Question: z.string(),
         QuestionKey: z.string(),
         ExamSet: z.string(),
+        /*
+          Entitlement（権利）・PassPurchase（3か月パックの購入記録）は、有料プランのころのテーブル。
+          2026-11-16 にすべて無料にしたあとも、本番の古いデータを壊さないためにテーブルは残し、
+          amplify/backend.ts の addOutput でも出力し続けている（退会のテストで、古い記録が消えることを確かめるため）。
+          以前あった ProcessedStripeEvent（処理済みの Stripe の通知）は、もう出力しないので、ここからも外した。
+        */
         Entitlement: z.string(),
         ExamSession: z.string().optional(),
         AnswerHistory: z.string().optional(),
         PassPurchase: z.string().optional(),
-        ProcessedStripeEvent: z.string().optional(),
       }),
     })
     .loose(),

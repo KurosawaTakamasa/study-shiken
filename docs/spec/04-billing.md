@@ -1,5 +1,12 @@
 # 04 料金プランと決済
 
+> **2026-11-16 から停止中（開発者の決定）**：有料プランをやめ、すべての機能を無料にした。
+> いずれまた有料にする予定なので、この文書は「有料プランがあったころの仕様」として残している。
+> - 有料プランがあったころのコード（Stripe の Lambda・料金ページ・特定商取引法の表記・権利の判定 `shared/entitlement.ts` など）は、ブランチ **`paid-version`**（2026-11-16 の dev の `4679f51`）にそのまま残っている。
+> - dev・main からは、決済の Lambda（`createCheckoutSession`・`createPortalSession`・`stripeWebhook`・`passExpiryNotice`）、`/pricing`、`/legal/tokushoho`、`stripe` のパッケージを削除した。
+> - DB の `Entitlement`・`PassPurchase`・`ProcessedStripeEvent` のテーブルは、定義を消すと本番のテーブルが中身ごと消えるので、使わないまま残している（退会のときは、残っている古い記録も消す）。
+> - また有料にするときは、`paid-version` を今の dev に取り込み直し（その間に増えた機能との食い違いを直す）、利用規約・プライバシーポリシーの文面と改定日（`shared/brand.ts` の `LEGAL_REVISED`）も戻す。Stripe の本番の Webhook・商品・価格は Stripe のダッシュボードに残っている（開発者が無効にしていなければ）。
+
 ## 1. 料金プラン
 
 | プラン | 料金 | 支払い方 | 有効期間 | 解約 |

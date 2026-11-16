@@ -5,20 +5,15 @@
   だれが呼べるか：ログインユーザー（本人の受験だけ）
   受け取るもの：受験ID（attemptId）
   返すもの：shared/types/mypage.ts の ReviewResponse
-    full    … 提出したときと同じ結果（採点結果・問題本文・正解・解説）。結果画面でそのまま表示できる
-    summary … 得点と、問題ごとの正誤だけ（正解の記号・解説は入れない）
+    提出したときと同じ結果（採点結果・問題本文・正解・解説）。結果画面でそのまま表示できる
 
-  ■ どこまで見せるか（shared/my-stats.ts の reviewPolicy。03-features.md 4-2）
-    有料会員                     → すべての受験を full
-    無料会員の、直近1回の受験     → 無料セットなら full、有料セットなら summary
-    無料会員の、それより前の受験   → 見せない（エラーで「有料会員になると…」と案内する）
-    この判定は、必ずこの Lambda（サーバー側）で行います。画面でボタンを隠すだけだと、
-    開発者ツールで直接この API を呼ばれたときに、見せてはいけない解説が返ってしまうためです
-    （CLAUDE.md の「絶対に守るルール」2）。
+  ■ どの受験を見せるか
+    本人の受験なら、どれでも見せます。他人の受験は、存在しないときと同じエラーにします。
+    2026-11-16 に有料プランをやめたので、それまでの「無料会員は直近1回だけ」の制限はなくしました
+    （その版はブランチ paid-version に残しています）。
 
-  ■ 正解・解説（QuestionKey）は full のときだけ読む
-    summary・見せないときには、QuestionKey のテーブルを読みもしません（CLAUDE.md の「絶対に守るルール」1）。
-    「読んでから返す前に消す」にしないのは、消し忘れ1つで解説が漏れてしまうためです。
+  ■ 正解・解説（QuestionKey）を読むのは、本人の受験だと確かめたあと
+    本人のものと確かめる前に読まないのは、確かめ忘れ1つで他人の解答や解説が漏れてしまうのを防ぐためです。
 
   ■ 採点のやり直し
     full のときは、保存した解答（AnswerHistory の chosen）を、今の正解でもう一度採点します（_lib/grading.ts）。
@@ -27,13 +22,11 @@
 
 import { GetCommand, QueryCommand, type QueryCommandOutput } from "@aws-sdk/lib-dynamodb";
 
-import { isPremium } from "../../../shared/entitlement";
 import type { ExamMode } from "../../../shared/grading";
-import { reviewPolicy } from "../../../shared/my-stats";
 import type { ReviewResponse } from "../../../shared/types/mypage";
 import { CHOICES, type Choice } from "../../../shared/types/question";
 import type { Schema } from "../../data/resource";
-import { ddb, getBodies, getEntitlement, getExamSet, getKeys, tableName, type ExamSetItem } from "../_lib/db";
+import { ddb, getBodies, getExamSet, getKeys, tableName, type ExamSetItem } from "../_lib/db";
 import { gradeSet } from "../_lib/grading";
 import { requireSub } from "../_lib/identity";
 
@@ -42,8 +35,7 @@ import { requireSub } from "../_lib/identity";
  * 名前は Amplify が data/resource.ts の secondaryIndexes から自動で付けたものです。
  * この索引への Query の権限は、amplify/backend.ts でこの関数にだけ付けています。
  */
-const ATTEMPT_BY_USER_INDEX = "attemptsByUserIdAndSubmittedAt"; //  Attempt の userId ＋ submittedAt
-const HISTORY_BY_ATTEMPT_INDEX = "answerHistoriesByAttemptId"; //   AnswerHistory の attemptId
+const HISTORY_BY_ATTEMPT_INDEX = "answerHistoriesByAttemptId"; // AnswerHistory の attemptId
 
 /** 他人の受験か、存在しない受験かを区別しないための、共通のエラー文 */
 const NOT_FOUND_MESSAGE = "受験の記録が見つかりません";
@@ -72,50 +64,12 @@ export const handler: Schema["getReview"]["functionHandler"] = async (event): Pr
   const attempt = await getOwnAttempt(event.arguments.attemptId, sub);
   if (!attempt) throw new Error(NOT_FOUND_MESSAGE);
 
-  // 2. 見せ方を決めるための材料を、同時に読む（Promise.all ＝ いくつかの読み込みを並行して待つ）
-  const [latestId, set, entitlement] = await Promise.all([
-    getLatestAttemptId(sub),
-    getExamSet(attempt.setId),
-    getEntitlement(sub),
-  ]);
-  const level = reviewPolicy({
-    premium: isPremium(entitlement, new Date()),
-    isLatest: latestId === attempt.id,
-    // セットがなくなっていたら、有料セットとして扱う（分からないときは、見せすぎない側に倒す）
-    setIsFree: set?.isFree ?? false,
-  });
-  if (level === "denied") throw new Error("有料会員になると、すべての受験を見直せます");
-
-  // 3. その受験の1問ごとの記録と、問題の並び順
-  const records = await listAnswerRecords(attempt.id, sub);
+  // 2. セットと、その受験の1問ごとの記録を読み、問題の並び順を決める
+  const [set, records] = await Promise.all([getExamSet(attempt.setId), listAnswerRecords(attempt.id, sub)]);
   const questionIds = orderOfQuestions(set, records);
   const title = set?.title ?? attempt.setId;
 
-  if (level === "summary") {
-    // 正誤だけを返す。正解の記号・解説は読まない・入れない
-    return {
-      level: "summary",
-      attempt: {
-        attemptId: attempt.id,
-        setId: attempt.setId,
-        title,
-        mode: attempt.mode,
-        correctCount: attempt.correctCount,
-        total: attempt.total,
-        score: attempt.score ?? null,
-        durationSec: attempt.durationSec,
-        submittedAt: attempt.submittedAt,
-      },
-      questions: questionIds.map((questionId, i) => ({
-        no: i + 1,
-        questionId,
-        chosen: records.get(questionId)?.chosen ?? null,
-        correct: records.get(questionId)?.correct ?? false,
-      })),
-    };
-  }
-
-  // 4. full：見てよいと分かったので、ここで初めて正解・解説を読む
+  // 3. 本人の受験だと分かったので、ここで初めて正解・解説を読む
   //    プールから外した問題（廃棄など）は飛ばす（allowMissing）。正解は、本文が見つかった問題の分だけ読む
   const bodies = await getBodies(questionIds, true);
   const keys = await getKeys(bodies.map((b) => b.id));
@@ -149,27 +103,6 @@ async function getOwnAttempt(attemptId: string, sub: string): Promise<AttemptIte
   const res = await ddb.send(new GetCommand({ TableName: tableName("TABLE_ATTEMPT"), Key: { id: attemptId } }));
   const item = res.Item as AttemptItem | undefined;
   return item && item.userId === sub ? item : undefined;
-}
-
-/**
- * 本人の、一番新しい受験の ID を読む（無料会員が見直せるのは、この1回だけ）。
- * 索引を submittedAt の新しい順（ScanIndexForward: false ＝ 並べ替えのキーの大きい順）に、1件だけ読みます。
- *
- * @param sub 本人の sub
- * @returns 一番新しい受験の ID。受験が1回もなければ undefined
- */
-async function getLatestAttemptId(sub: string): Promise<string | undefined> {
-  const res = await ddb.send(
-    new QueryCommand({
-      TableName: tableName("TABLE_ATTEMPT"),
-      IndexName: ATTEMPT_BY_USER_INDEX,
-      KeyConditionExpression: "userId = :sub",
-      ExpressionAttributeValues: { ":sub": sub },
-      ScanIndexForward: false,
-      Limit: 1,
-    }),
-  );
-  return res.Items?.[0]?.id as string | undefined;
 }
 
 /**

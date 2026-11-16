@@ -5,9 +5,9 @@
   ================================================================
   docs/spec/05-operations.md 5章。次の流れで退会します。
 
-    1) 注意の3点を表示する（今のプランが分かれば、更新日・期限も添えて具体的に）
+    1) 注意（学習の記録がすべて消え、元に戻せないこと）を表示する
     2) 「上の内容を理解しました」にチェックを入れると、「退会する」ボタンが押せるようになる
-    3) 「退会する」で、サーバー（Lambda deleteAccount）が Stripe の解約・データの削除・アカウントの削除を行う
+    3) 「退会する」で、サーバー（Lambda deleteAccount）がデータの削除・アカウントの削除を行う
     4) 成功したら、このブラウザに保存したこのアプリのデータを消し、ログアウトして /account-deleted へ移動する
     5) 失敗したら、エラーを表示する。サーバーは「もう一度実行すれば残りが消える」作りなので、もう一度押せる
        （エラーの文は deleteMyAccount が1つにまとめて返す。この画面では文を足さない）
@@ -21,19 +21,20 @@
     チェックを入れないとボタンが押せないのは「うっかり」を防ぐためで、安全のしくみではありません
     （開発者ツールで外せても、消えるのは本人のデータだけなので問題ない）。
 
-  "use client" にしているのは、ログイン状態と本人のプランを、ブラウザ側で読むためです。
+  2026-11-16 に有料プランをやめたので、「月額プランは解約されます」「3か月パックの残り期間は失われます」の注意は外しました
+  （その版はブランチ paid-version にあります）。
+
+  "use client" にしているのは、ログイン状態をブラウザ側で読み、ボタンの操作に合わせて表示を変えるためです。
 */
 
 import { useAuthenticator } from "@aws-amplify/ui-react";
 import { signOut } from "aws-amplify/auth";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
-import { planStatus } from "../../../../shared/entitlement";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
-import { deleteMyAccount, fetchMyEntitlement, type MyEntitlement } from "@/lib/api";
-import { dateLabel } from "@/lib/format";
+import { deleteMyAccount } from "@/lib/api";
 import { clearAllAppStorage } from "@/lib/guest-storage";
 import { useMounted } from "@/lib/use-mounted";
 
@@ -46,10 +47,10 @@ import { useMounted } from "@/lib/use-mounted";
 type Phase = "idle" | "deleting" | "done";
 
 /**
- * 注意の1項目（見出しの文と、今のプランに合わせた補足）。
+ * 注意の1項目（見出しの文と、補足）。
  *
  * @param title 仕様で決まった注意の文
- * @param detail 本人のプランに合わせた補足（なければ出さない）
+ * @param detail 補足（なければ出さない）
  */
 function Caution({ title, detail }: { title: string; detail?: string }) {
   return (
@@ -76,13 +77,10 @@ export function DeleteAccountScreen() {
   */
   const { authStatus: rawStatus } = useAuthenticator((ctx) => [ctx.authStatus]);
   const authStatus = mounted ? rawStatus : "configuring";
-  const signedIn = authStatus === "authenticated";
 
   /*
     useState ＝ 部品の中で「変わる値」を覚えておくしくみ。値を変えると、画面が描き直されます。
-    ent は undefined が「読み込み中」、null が「申し込んだことがない（または読めなかった）」。
   */
-  const [ent, setEnt] = useState<MyEntitlement | null | undefined>(undefined);
   const [agreed, setAgreed] = useState(false);
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState("");
@@ -92,27 +90,6 @@ export function DeleteAccountScreen() {
     「今、処理中か」をここにも覚えて、2回目は何もしないようにします（二重送信の防止）。
   */
   const runningRef = useRef(false);
-
-  /*
-    本人のプランを読む（注意の文を具体的にするため。表示にだけ使う）。
-    useEffect ＝ 画面を表示したあとに動かす処理。cancelled は、読み込みの途中で画面を離れたときに、
-    古い結果で画面を書き換えないための目印です。
-  */
-  useEffect(() => {
-    if (!signedIn) return;
-    let cancelled = false;
-    fetchMyEntitlement()
-      .then((e) => {
-        if (!cancelled) setEnt(e);
-      })
-      .catch(() => {
-        // 読めなくても退会はできる。補足の文を出さないだけにする
-        if (!cancelled) setEnt(null);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [signedIn]);
 
   /*
     「退会する」を押したときの処理。
@@ -176,19 +153,6 @@ export function DeleteAccountScreen() {
     );
   }
 
-  /*
-    今のプランに合わせた補足（表示のためだけ）。
-    月額プラン・3か月パックが有効か、いつまでかは、マイページの「プランの状態」と同じ関数
-    （shared/entitlement.ts の planStatus）で調べます。期限は、有効なときだけ入っています。
-  */
-  const plan = planStatus(ent, new Date());
-  const subscriptionDetail = plan.subscriptionEnd
-    ? `今の月額プラン（${dateLabel(plan.subscriptionEnd)}まで）は、退会と同時に解約され、その日を待たずに使えなくなります。`
-    : undefined;
-  const passDetail = plan.passExpiresAt
-    ? `今の3か月パックは${dateLabel(plan.passExpiresAt)}まで使えますが、退会するとその時点で使えなくなります。`
-    : undefined;
-
   const deleting = phase === "deleting";
 
   return (
@@ -198,8 +162,6 @@ export function DeleteAccountScreen() {
           退会の前に、確かめておきたいこと
         </h2>
         <ul className="space-y-2">
-          <Caution title="月額プランは解約されます" detail={subscriptionDetail} />
-          <Caution title="3か月パックの残り期間は失われ、返金はありません" detail={passDetail} />
           {/*
             仕様（docs/spec/05-operations.md 5章）の文は「学習履歴」ですが、画面ではマイページ・退会の完了画面などと
             同じ「学習の記録」にそろえています。画面ごとに言葉が違うと、別のものが消えるのかと迷わせてしまうためです。
@@ -209,15 +171,6 @@ export function DeleteAccountScreen() {
             detail="受験の履歴・得点の推移・間違えた問題・受験日などの設定が消えます。同じメールアドレスで登録し直しても、元の記録は戻りません。"
           />
         </ul>
-        {/*
-          退会すると「プランの管理」（Stripe の画面）が開けなくなるので、購入したことがある人には、先に案内しておく。
-          （購入の記録そのものは Stripe 側に残る。docs/spec/05-operations.md 5章）
-        */}
-        {ent?.stripeCustomerId && (
-          <p className="mt-4 text-sm text-sub">
-            領収書が必要なときは、退会の前に、マイページの「プランの管理」から確かめておくと安心です。
-          </p>
-        )}
       </Card>
 
       <Card as="section" aria-labelledby="delete-confirm">

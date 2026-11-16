@@ -2,22 +2,19 @@
   ================================================================
   Lambda getMyStats：マイページの成績を返す（ログインしている人）
   ================================================================
-  だれが呼べるか：ログインしている人（無料会員・有料会員とも）
+  だれが呼べるか：ログインしている人
   受け取るもの：なし（「だれの成績か」は event.identity の sub で決める）
   返すもの（shared/types/mypage.ts の MyStats）：
-    premium       … 今、有料会員か（サーバーで確かめたもの）
-    attempts      … 受験の履歴（新しい順）。無料会員は直近1回だけ
+    attempts      … 受験の履歴（新しい順）
     mockTrend     … 模擬試験の得点の推移（古い順）
     bySubCategory … 細かい分野別の正答率（苦手な順）
     byDifficulty  … 難易度別の正答率（苦手な順）
     wrong         … 間違えた問題の一覧
     answeredCount … これまでに解いた問題の数（のべ）
 
-  ■ 無料会員と有料会員の違い（docs/spec/03-features.md 4-2）
-    無料会員には、直近1回の受験だけを返し、ほかは空にします。
-    画面で「隠す」だけにすると、開発者ツールで通信の中身を見れば全部見えてしまうので、
-    有料会員かどうかの判定はこの Lambda（サーバー側）で行い、そもそも返さないようにしています
-    （CLAUDE.md の「絶対に守るルール」2）。
+  ■ だれにでも全部を返す
+    2026-11-16 に有料プランをやめたので、ログインしている人には全部の項目を返します。
+    （それまでは、無料会員には直近1回の受験だけを返していた。その版はブランチ paid-version に残しています）
 
   ■ 読まないもの
     正解・解説（QuestionKey）は読みません。成績の集計には、解答の記録（AnswerHistory）にある
@@ -28,13 +25,12 @@
 import type { QueryCommandOutput, ScanCommandOutput } from "@aws-sdk/lib-dynamodb";
 import { QueryCommand, ScanCommand } from "@aws-sdk/lib-dynamodb";
 
-import { isPremium } from "../../../shared/entitlement";
 import type { ExamMode } from "../../../shared/grading";
 import { tallyAnswers, wrongQuestions } from "../../../shared/my-stats";
 import type { QuestionMeta } from "../../../shared/single-mode";
 import type { AttemptRow, MyStats } from "../../../shared/types/mypage";
 import type { Schema } from "../../data/resource";
-import { ddb, getEntitlement, getExamSet, listHistory, tableName } from "../_lib/db";
+import { ddb, getExamSet, listHistory, tableName } from "../_lib/db";
 import { requireSub } from "../_lib/identity";
 
 /**
@@ -60,35 +56,15 @@ type AttemptItem = {
 export const handler: Schema["getMyStats"]["functionHandler"] = async (event) => {
   // 本人の sub を取り出す（ゲストならここでエラー）。画面から届く値ではなく、AppSync が入れた値を使う
   const sub = requireSub(event.identity);
-  const premium = isPremium(await getEntitlement(sub), new Date());
-
-  // 無料会員は直近1回しか見せないので、1件だけ読む（読む量と、セット名を調べる回数を減らすため）
-  const attempts = await listAttemptRows(sub, premium ? undefined : 1);
-
-  if (!premium) {
-    /*
-      無料会員：直近1回の受験だけを返す（03-features.md 4-2）。
-      解答の記録の集計（苦手分野・間違えた問題）は有料会員の機能なので、読むこともしません
-      （読まなければ、返してしまう心配もなく、DynamoDB の読み込みの費用もかからないため）。
-    */
-    const stats: MyStats = {
-      premium: false,
-      attempts: attempts.slice(0, 1),
-      mockTrend: [],
-      bySubCategory: [],
-      byDifficulty: [],
-      wrong: [],
-      answeredCount: 0,
-    };
-    return stats;
-  }
-
-  // 有料会員：解答の記録と問題の分類を、同時に読む（Promise.all ＝ 両方が終わるのを待つ。順に待つより速い）
-  const [history, metas] = await Promise.all([listHistory(sub), listQuestionMetasWithTheme()]);
+  // 受験の履歴・解答の記録・問題の分類を、同時に読む（Promise.all ＝ 全部が終わるのを待つ。順に待つより速い）
+  const [attempts, history, metas] = await Promise.all([
+    listAttemptRows(sub),
+    listHistory(sub),
+    listQuestionMetasWithTheme(),
+  ]);
   const { bySubCategory, byDifficulty } = tallyAnswers(history, metas);
 
   const stats: MyStats = {
-    premium: true,
     attempts,
     mockTrend: mockTrendOf(attempts),
     bySubCategory,
@@ -107,10 +83,9 @@ export const handler: Schema["getMyStats"]["functionHandler"] = async (event) =>
  * 続き（LastEvaluatedKey）がなくなるまでくり返します（ページ送り）。
  *
  * @param sub 本人の sub（event.identity から取り出したもの）
- * @param limit 読む件数の上限（省略したらすべて）。無料会員は 1
  * @returns 受験の一覧（新しい順）
  */
-async function listAttemptRows(sub: string, limit?: number): Promise<AttemptRow[]> {
+async function listAttemptRows(sub: string): Promise<AttemptRow[]> {
   const items: AttemptItem[] = [];
   let startKey: QueryCommandOutput["LastEvaluatedKey"];
   do {
@@ -138,12 +113,11 @@ async function listAttemptRows(sub: string, limit?: number): Promise<AttemptRow[
           "#submittedAt": "submittedAt",
         },
         ExclusiveStartKey: startKey,
-        ...(limit ? { Limit: limit } : {}),
       }),
     );
     for (const item of res.Items ?? []) items.push(item as AttemptItem);
     startKey = res.LastEvaluatedKey;
-  } while (startKey && !(limit && items.length >= limit));
+  } while (startKey);
 
   const titles = await setTitles(items.map((a) => a.setId));
 

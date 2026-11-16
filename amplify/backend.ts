@@ -19,14 +19,11 @@
 import { defineBackend } from "@aws-amplify/backend";
 import type { ITable } from "aws-cdk-lib/aws-dynamodb";
 import { PolicyStatement } from "aws-cdk-lib/aws-iam";
-import { FunctionUrlAuthType } from "aws-cdk-lib/aws-lambda";
 
 import { USER_ID_INDEX, type UserIdIndexModel } from "../shared/account-deletion";
 import { NOREPLY_EMAIL, SITE_ORIGIN } from "../shared/brand";
 import { auth } from "./auth/resource";
 import { data } from "./data/resource";
-import { createCheckoutSession } from "./functions/create-checkout-session/resource";
-import { createPortalSession } from "./functions/create-portal-session/resource";
 import { createReport } from "./functions/create-report/resource";
 import { deleteAccount } from "./functions/delete-account/resource";
 import { getMyStats } from "./functions/get-my-stats/resource";
@@ -34,14 +31,12 @@ import { getQuestions } from "./functions/get-questions/resource";
 import { getRetryQuestions } from "./functions/get-retry-questions/resource";
 import { getReview } from "./functions/get-review/resource";
 import { getSet } from "./functions/get-set/resource";
-import { passExpiryNotice } from "./functions/pass-expiry-notice/resource";
 import { rateQuestion } from "./functions/rate-question/resource";
 import { saveSession } from "./functions/save-session/resource";
 import { snsDailyPost } from "./functions/sns-daily-post/resource";
 import { startSession } from "./functions/start-session/resource";
 import { submitAttempt } from "./functions/submit-attempt/resource";
 import { submitGuestAttempt } from "./functions/submit-guest-attempt/resource";
-import { stripeWebhook } from "./functions/stripe-webhook/resource";
 import { submitSingle } from "./functions/submit-single/resource";
 import { updateMySettings } from "./functions/update-my-settings/resource";
 
@@ -56,10 +51,6 @@ const backend = defineBackend({
   getQuestions,
   submitSingle,
   getRetryQuestions,
-  createCheckoutSession,
-  createPortalSession,
-  stripeWebhook,
-  passExpiryNotice,
   getReview,
   getMyStats,
   updateMySettings,
@@ -80,9 +71,9 @@ const TABLE_ENV = {
   TABLE_EXAM_SESSION: "ExamSession",
   TABLE_ATTEMPT: "Attempt",
   TABLE_ANSWER_HISTORY: "AnswerHistory",
+  // 有料プランの記録（2026-11-16 に有料プランをやめた）。退会のときに、残っている古い記録を消すためだけに使う
   TABLE_ENTITLEMENT: "Entitlement",
   TABLE_PASS_PURCHASE: "PassPurchase",
-  TABLE_PROCESSED_STRIPE_EVENT: "ProcessedStripeEvent",
   TABLE_USER_SETTINGS: "UserSettings",
   TABLE_USER_STATS: "UserStats",
   TABLE_REPORT: "Report",
@@ -96,53 +87,41 @@ type Access = { read: TableEnv[]; write: TableEnv[] };
 
 const ACCESS: [typeof backend.getSet, Access][] = [
   // セットの本文を返す：正解・解説（QuestionKey）は読めない
-  [backend.getSet, { read: ["TABLE_EXAM_SET", "TABLE_QUESTION", "TABLE_ENTITLEMENT"], write: [] }],
-  [backend.startSession, { read: ["TABLE_EXAM_SET", "TABLE_QUESTION", "TABLE_ENTITLEMENT"], write: ["TABLE_EXAM_SESSION"] }],
+  [backend.getSet, { read: ["TABLE_EXAM_SET", "TABLE_QUESTION"], write: [] }],
+  [backend.startSession, { read: ["TABLE_EXAM_SET", "TABLE_QUESTION"], write: ["TABLE_EXAM_SESSION"] }],
   [backend.saveSession, { read: ["TABLE_EXAM_SET", "TABLE_QUESTION"], write: ["TABLE_EXAM_SESSION"] }],
   [
     backend.submitAttempt,
     {
-      read: ["TABLE_EXAM_SET", "TABLE_QUESTION", "TABLE_QUESTION_KEY", "TABLE_ENTITLEMENT"],
+      read: ["TABLE_EXAM_SET", "TABLE_QUESTION", "TABLE_QUESTION_KEY"],
       write: ["TABLE_EXAM_SESSION", "TABLE_ATTEMPT", "TABLE_ANSWER_HISTORY"],
     },
   ],
   // ゲストの採点：何も保存しないので、書き込みの権限はなし
   [backend.submitGuestAttempt, { read: ["TABLE_EXAM_SET", "TABLE_QUESTION", "TABLE_QUESTION_KEY"], write: [] }],
   // 1問ずつモード・解き直し（M3）。正解・解説（QuestionKey）を読めるのは、採点する submitSingle だけ
-  [backend.getQuestions, { read: ["TABLE_QUESTION", "TABLE_ANSWER_HISTORY", "TABLE_ENTITLEMENT"], write: [] }],
-  [
-    backend.submitSingle,
-    { read: ["TABLE_QUESTION", "TABLE_QUESTION_KEY", "TABLE_ENTITLEMENT"], write: ["TABLE_ANSWER_HISTORY"] },
-  ],
-  [backend.getRetryQuestions, { read: ["TABLE_QUESTION", "TABLE_ANSWER_HISTORY", "TABLE_ENTITLEMENT"], write: [] }],
-  // 課金（M4）。Entitlement を書けるのは、この2つ（と、M6 の退会）だけ。問題・正解のテーブルは読めない
-  [backend.createCheckoutSession, { read: [], write: ["TABLE_ENTITLEMENT"] }],
-  [backend.createPortalSession, { read: ["TABLE_ENTITLEMENT"], write: [] }],
-  [
-    backend.stripeWebhook,
-    { read: [], write: ["TABLE_ENTITLEMENT", "TABLE_PASS_PURCHASE", "TABLE_PROCESSED_STRIPE_EVENT"] },
-  ],
-  // パックの期限のお知らせ：Entitlement を読むだけ
-  [backend.passExpiryNotice, { read: ["TABLE_ENTITLEMENT"], write: [] }],
+  [backend.getQuestions, { read: ["TABLE_QUESTION", "TABLE_ANSWER_HISTORY"], write: [] }],
+  [backend.submitSingle, { read: ["TABLE_QUESTION", "TABLE_QUESTION_KEY"], write: ["TABLE_ANSWER_HISTORY"] }],
+  [backend.getRetryQuestions, { read: ["TABLE_QUESTION", "TABLE_ANSWER_HISTORY"], write: [] }],
   // マイページ（M9）。正解・解説（QuestionKey）を読めるのは、見直しの getReview だけ
   [
     backend.getReview,
     {
-      read: ["TABLE_ATTEMPT", "TABLE_ANSWER_HISTORY", "TABLE_EXAM_SET", "TABLE_QUESTION", "TABLE_QUESTION_KEY", "TABLE_ENTITLEMENT"],
+      read: ["TABLE_ATTEMPT", "TABLE_ANSWER_HISTORY", "TABLE_EXAM_SET", "TABLE_QUESTION", "TABLE_QUESTION_KEY"],
       write: [],
     },
   ],
   [
     backend.getMyStats,
-    { read: ["TABLE_ATTEMPT", "TABLE_ANSWER_HISTORY", "TABLE_EXAM_SET", "TABLE_QUESTION", "TABLE_ENTITLEMENT"], write: [] },
+    { read: ["TABLE_ATTEMPT", "TABLE_ANSWER_HISTORY", "TABLE_EXAM_SET", "TABLE_QUESTION"], write: [] },
   ],
   [backend.updateMySettings, { read: [], write: ["TABLE_USER_SETTINGS"] }],
   /*
-    誤り報告と評価（M10）。どちらも、問題があるかの確認（Question）と、有料会員かの確認（Entitlement）を読む。
+    誤り報告と評価（M10）。どちらも、問題があるかの確認（Question）を読む。
     正解・解説（QuestionKey）は読めない。報告は、連続投稿の制限の値を UserStats に書く
   */
-  [backend.createReport, { read: ["TABLE_QUESTION", "TABLE_ENTITLEMENT"], write: ["TABLE_REPORT", "TABLE_USER_STATS"] }],
-  [backend.rateQuestion, { read: ["TABLE_QUESTION", "TABLE_ENTITLEMENT"], write: ["TABLE_RATING"] }],
+  [backend.createReport, { read: ["TABLE_QUESTION"], write: ["TABLE_REPORT", "TABLE_USER_STATS"] }],
+  [backend.rateQuestion, { read: ["TABLE_QUESTION"], write: ["TABLE_RATING"] }],
   /*
     X への自動投稿（M1.5）。読み書きするのは、投稿の記録（SnsPostLog）だけ。
     問題プール・正解・利用者のデータのテーブルは、どれも読めない（配信専用の問題は、プログラムに取り込んである）
@@ -185,34 +164,11 @@ for (const [fn, access] of ACCESS) {
 }
 
 /*
-  ■ AnswerHistory の索引（GSI）を使った検索の権限（M3）
-    1問ずつモード・解き直しでは、「その人の解答の記録」を、userId の索引（GSI）で検索します。
-    ところが、Amplify のテーブルに grantReadData を付けても、索引への検索（Query）の権限は付きません
-    （索引は「テーブル名/index/索引名」という別の場所として扱われるため）。
-    そこで、AnswerHistory を読む関数にだけ、この1つの索引への Query だけを許可します（最小権限の原則）。
-    索引の名前は amplify/functions/_lib/db.ts の HISTORY_BY_USER_INDEX と同じです。
-*/
-/*
-  ■ Entitlement の索引（stripeCustomerId）を使った検索の権限（M4）
-    Webhook は「Stripe の Customer ID → どの利用者か」を、この索引で調べます。
-    AnswerHistory と同じ理由（grantReadData では索引への Query が付かない）で、この1つの索引への Query だけを許可します。
-*/
-backend.stripeWebhook.resources.lambda.addToRolePolicy(
-  new PolicyStatement({
-    actions: ["dynamodb:Query"],
-    resources: [`${tables.Entitlement.tableArn}/index/entitlementsByStripeCustomerId`],
-  }),
-);
-
-/*
-  ■ 支払いのあとの戻り先として許可するサイト（環境変数 APP_ORIGINS）
-    createCheckoutSession・createPortalSession は、画面から届いた origin がこの一覧にあるときだけ使います
-    （他人のサイトへ移動させる罠〈オープンリダイレクト〉に使われないように。_lib/stripe.ts の allowedOrigin）。
+  ■ 管理者へのメールなどに書く、このサイトの URL（環境変数 APP_ORIGINS）
       sandbox  … 手元の開発サーバー（http://localhost:3000）
       ブランチ … Amplify Hosting の URL（https://<ブランチ名>.<アプリID>.amplifyapp.com）
       main     … 上に加えて、独自ドメイン（M7。shared/brand.ts の SITE_ORIGIN）を先頭に置く
-    先頭のものは、パックの期限のお知らせのメールの中のリンクにも使います（pass-expiry-notice/handler.ts）。
-    本番の利用者には独自ドメインのリンクを送りたいので、main では独自ドメインを先頭にします。
+    使うのは先頭のものです。本番では、独自ドメインのリンクを使いたいので、main では独自ドメインを先頭にします。
     "amplify-backend-namespace" は、ブランチのときは Amplify のアプリID が入る設定値です。
 */
 const backendType = String(backend.stack.node.tryGetContext("amplify-backend-type") ?? "unknown");
@@ -227,13 +183,7 @@ const appOrigins =
       : [branchOrigin];
 // createReport（M10）は、管理者へのメールの中の「管理画面の URL」に、先頭のものを使う
 // snsDailyPost（M1.5）は、投稿に付けるリンクと、問題の画像を取ってくる URL に、先頭のものを使う
-for (const fn of [
-  backend.createCheckoutSession,
-  backend.createPortalSession,
-  backend.passExpiryNotice,
-  backend.createReport,
-  backend.snsDailyPost,
-]) {
+for (const fn of [backend.createReport, backend.snsDailyPost]) {
   fn.addEnvironment("APP_ORIGINS", appOrigins.join(","));
 }
 
@@ -245,31 +195,6 @@ for (const fn of [
 */
 const snsPostEnabled = backendType === "branch" && backendName === "main";
 backend.snsDailyPost.addEnvironment("SNS_POST_ENABLED", String(snsPostEnabled));
-
-/*
-  ■ Stripe の本番モードの鍵を使ってよい環境（環境変数 STRIPE_ALLOW_LIVE_KEY）
-    Stripe の API を呼ぶ Lambda（_lib/stripe.ts を使うもの）は、この値が "true" のときだけ
-    本番モードの鍵（sk_live_・rk_live_）を受け付けます。"true" にするのは main（本番）だけです。
-    dev・sandbox は開発と確認のための環境なので、そこで本番の鍵が使われると、
-    テストのつもりの操作で本当に請求してしまうためです（shared/billing.ts の stripeKeyProblem）。
-    テストモードの鍵は、どの環境でも使えます（本番も、本番の鍵に切り替えるまではテストモードで動く）。
-*/
-const allowLiveStripeKey = backendType === "branch" && backendName === "main";
-for (const fn of [backend.createCheckoutSession, backend.createPortalSession, backend.deleteAccount, backend.stripeWebhook]) {
-  fn.addEnvironment("STRIPE_ALLOW_LIVE_KEY", String(allowLiveStripeKey));
-}
-
-/*
-  ■ パックの期限のお知らせ（M4）に必要な権限
-    - Cognito：メールアドレスを読むために、利用者の情報を1人分読む操作（AdminGetUser）だけ
-    - SES：メールを送る操作（SendEmail）だけ。SES のサンドボックス（本番利用の申請前）では、
-      送信元と送り先の両方が「検証済みの ID」である必要があり、その両方に権限が要るので、
-      このアカウント・リージョンの ID（identity/*）を対象にしています。
-      また、SES に「既定の設定セット」（configuration set ＝ 送信の記録などの設定のまとまり。
-      コンソールで SES を始めたときに自動で作られることがある）があると、それに対する権限も必要なので、
-      設定セット（configuration-set/*）も対象にしています（操作は送信だけ。2026-11-09 開発者の了承済み）
-*/
-const userPool = backend.auth.resources.userPool;
 
 /*
   ■ 確認コードのメールの送信元の SES の ID（M7。auth/resource.ts の senders.email）
@@ -286,14 +211,17 @@ backend.auth.resources.cfnResources.cfnUserPool.addPropertyOverride(
   `arn:aws:ses:${backend.stack.region}:${backend.stack.account}:identity/${senderDomain}`,
 );
 
-userPool.grant(backend.passExpiryNotice.resources.lambda, "cognito-idp:AdminGetUser");
-backend.passExpiryNotice.addEnvironment("USER_POOL_ID", userPool.userPoolId);
 /*
-  SES でメールを送る権限。パックの期限のお知らせ、誤り報告の管理者への通知（M10）、
-  X への自動投稿が失敗したときの開発者への通知（M1.5）の3つに付ける。
-  付けるのは、上の説明と同じ「送信の操作だけ」（Cognito の権限は、お知らせのほうだけ）。
+  ■ SES でメールを送る権限
+    誤り報告の管理者への通知（M10）と、X への自動投稿が失敗したときの開発者への通知（M1.5）の2つに付けます。
+    付けるのは、メールを送る操作（SendEmail）だけです。SES のサンドボックス（本番利用の申請前）では、
+    送信元と送り先の両方が「検証済みの ID」である必要があり、その両方に権限が要るので、
+    このアカウント・リージョンの ID（identity/*）を対象にしています。
+    また、SES に「既定の設定セット」（configuration set ＝ 送信の記録などの設定のまとまり。
+    コンソールで SES を始めたときに自動で作られることがある）があると、それに対する権限も必要なので、
+    設定セット（configuration-set/*）も対象にしています（操作は送信だけ。2026-11-09 開発者の了承済み）
 */
-for (const fn of [backend.passExpiryNotice, backend.createReport, backend.snsDailyPost]) {
+for (const fn of [backend.createReport, backend.snsDailyPost]) {
   fn.resources.lambda.addToRolePolicy(
     new PolicyStatement({
       actions: ["ses:SendEmail"],
@@ -306,30 +234,28 @@ for (const fn of [backend.passExpiryNotice, backend.createReport, backend.snsDai
 }
 
 /*
-  ■ Webhook の URL（Function URL）
-    Function URL ＝ Lambda に、インターネットから直接呼べる URL を付ける機能。
-    authType: NONE（だれでも呼べる）にしているのは、呼ぶのが Stripe で、AWS のログイン情報を持っていないためです。
-    だれでも呼べる代わりに、Lambda の中で Stripe の署名を必ず確かめ、正しくなければ何もしません（handler.ts）。
-*/
-const webhookUrl = backend.stripeWebhook.resources.lambda.addFunctionUrl({ authType: FunctionUrlAuthType.NONE });
-
-/*
   ■ マイページ（M9）の索引（GSI）を使った検索の権限
-    getReview・getMyStats は「本人の受験を新しい順に」（Attempt の userId＋submittedAt の索引）、
+    getMyStats は「本人の受験を新しい順に」（Attempt の userId＋submittedAt の索引）、
     getReview は「その受験の1問ごとの記録」（AnswerHistory の attemptId の索引）を検索します。
     AnswerHistory の userId の索引（下の HISTORY_INDEX_ARN）は、getMyStats も使います（ACCESS から自動で付く）。
 */
 const ATTEMPT_BY_USER_INDEX_ARN = `${tables.Attempt.tableArn}/index/attemptsByUserIdAndSubmittedAt`;
 const HISTORY_BY_ATTEMPT_INDEX_ARN = `${tables.AnswerHistory.tableArn}/index/answerHistoriesByAttemptId`;
-for (const fn of [backend.getReview, backend.getMyStats]) {
-  fn.resources.lambda.addToRolePolicy(
-    new PolicyStatement({ actions: ["dynamodb:Query"], resources: [ATTEMPT_BY_USER_INDEX_ARN] }),
-  );
-}
+backend.getMyStats.resources.lambda.addToRolePolicy(
+  new PolicyStatement({ actions: ["dynamodb:Query"], resources: [ATTEMPT_BY_USER_INDEX_ARN] }),
+);
 backend.getReview.resources.lambda.addToRolePolicy(
   new PolicyStatement({ actions: ["dynamodb:Query"], resources: [HISTORY_BY_ATTEMPT_INDEX_ARN] }),
 );
 
+/*
+  ■ AnswerHistory の索引（GSI）を使った検索の権限（M3）
+    1問ずつモード・解き直しでは、「その人の解答の記録」を、userId の索引（GSI）で検索します。
+    ところが、Amplify のテーブルに grantReadData を付けても、索引への検索（Query）の権限は付きません
+    （索引は「テーブル名/index/索引名」という別の場所として扱われるため）。
+    そこで、AnswerHistory を読む関数にだけ、この1つの索引への Query だけを許可します（最小権限の原則）。
+    索引の名前は amplify/functions/_lib/db.ts の HISTORY_BY_USER_INDEX と同じです。
+*/
 const HISTORY_INDEX_ARN = `${tables.AnswerHistory.tableArn}/index/answerHistoriesByUserIdAndAnsweredAt`;
 for (const [fn, access] of ACCESS) {
   const usesHistory = [...access.read, ...access.write].includes("TABLE_ANSWER_HISTORY");
@@ -357,6 +283,7 @@ const DELETE_ACCOUNT_INDEX_ARNS = (Object.keys(USER_ID_INDEX) as UserIdIndexMode
 backend.deleteAccount.resources.lambda.addToRolePolicy(
   new PolicyStatement({ actions: ["dynamodb:Query"], resources: DELETE_ACCOUNT_INDEX_ARNS }),
 );
+const userPool = backend.auth.resources.userPool;
 userPool.grant(backend.deleteAccount.resources.lambda, "cognito-idp:AdminDeleteUser");
 backend.deleteAccount.addEnvironment("USER_POOL_ID", userPool.userPoolId);
 
@@ -379,16 +306,16 @@ if (backendType === "branch" && backendName === "main") {
 }
 
 /*
-  投入スクリプト（scripts/seed.ts）と、sandbox 専用の権利の書き換えスクリプト
-  （scripts/dev-set-entitlement.ts）がテーブル名を知れるように、amplify_outputs.json に出力します。
+  投入スクリプト（scripts/seed.ts）と、sandbox の結合テスト（tests/integration）がテーブル名を知れるように、
+  amplify_outputs.json に出力します。
 */
 backend.addOutput({
   custom: {
     /*
       このバックエンドが sandbox（開発者ごとの開発環境）か、branch（Amplify Hosting のブランチ環境＝本番など）か。
       "amplify-backend-type" は、Amplify がデプロイのときに入れる設定値です。
-      権利を書き換えるスクリプトは、これが "sandbox" のときだけ動くようにしています（本番の利用者の権利を
-      誤って書き換えないため）。
+      テスト用にデータを書き換えるスクリプトは、これが "sandbox" のときだけ動くようにしています（本番の利用者の
+      データを誤って書き換えないため）。
     */
     backendType,
     /*
@@ -397,8 +324,6 @@ backend.addOutput({
       投入スクリプトが「dev に入れるつもりで本番（main）に入れてしまう」取り違えを防ぐのに使います。
     */
     branchName: backendName,
-    // Stripe に登録する Webhook の URL（scripts/stripe-setup.ts が読む）
-    stripeWebhookUrl: webhookUrl.url,
     tables: {
       Question: tables.Question.tableName,
       QuestionKey: tables.QuestionKey.tableName,
@@ -406,10 +331,9 @@ backend.addOutput({
       Entitlement: tables.Entitlement.tableName,
       // 認可のテスト（tests/integration）で、締め切りを過ぎた状態を作るために使う（sandbox のみ）
       ExamSession: tables.ExamSession.tableName,
-      // 課金のテスト（tests/integration/billing.test.ts）で、パックの延長の記録を確かめる・戻すために使う
       AnswerHistory: tables.AnswerHistory.tableName,
+      // 退会のテストで、古い有料プランの記録も消えることを確かめるために使う
       PassPurchase: tables.PassPurchase.tableName,
-      ProcessedStripeEvent: tables.ProcessedStripeEvent.tableName,
       // 退会のテスト（M6）で、本人のデータが消えた・誤り報告が本人と結びつかなくなったことを確かめるために使う
       Attempt: tables.Attempt.tableName,
       UserSettings: tables.UserSettings.tableName,

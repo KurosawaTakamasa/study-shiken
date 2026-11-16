@@ -40,18 +40,17 @@ export function generateStaticParams() {
 
 /**
  * ページの題名・説明・正規の URL（検索結果に出る。src/lib/seo.ts）。
- * 題名は「科目B 模擬試験 第1回（無料）」のように、検索される言葉とセットの名前を入れる。
+ * 題名は「科目B 模擬試験 第1回（20問・100分、無料）」のように、検索される言葉とセットの名前を入れる。
  */
 export async function generateMetadata({ params }: PageProps<"/sets/[setId]">) {
   const { setId } = await params;
   const set = getSet(setId);
   if (!set) return { title: "セットが見つかりません", robots: NOINDEX };
-  const price = set.isFree ? "無料" : "有料会員向け";
   return publicPage(
     `/sets/${set.id}`,
-    `科目B ${set.title}（${set.questionIds.length}問・${minutesLabel(set.minutes)}、${price}）`,
+    `科目B ${set.title}（${set.questionIds.length}問・${minutesLabel(set.minutes)}、無料）`,
     `基本情報技術者試験 科目Bの${set.title}。${MODE_PAGES[set.mode].description}` +
-      `${set.isFree ? "無料で、会員登録なしでも解けます。" : "有料会員向けのセットです。"}全問に解説つき。`,
+      "無料で、会員登録なしでも解けます。全問に解説つき。",
   );
 }
 
@@ -127,8 +126,7 @@ async function SetDetail({ setId }: { setId: string }) {
           <dd className="mb-2 sm:mb-0">{minutesLabel(set.minutes)}</dd>
           <dt className="text-sm text-sub sm:text-base">利用</dt>
           <dd className="mb-2 sm:mb-0">
-            {/* 無料・有料は、色だけでなく記号と文字で示す */}
-            {set.isFree ? "無料（ログインしなくても解けます）" : "🔒 有料会員向け"}
+            無料（ログインしなくても解けます）
           </dd>
           <dt className="text-sm text-sub sm:text-base">採点</dt>
           <dd>
@@ -164,7 +162,6 @@ async function SetDetail({ setId }: { setId: string }) {
         setId={set.id}
         defaultMinutes={set.minutes}
         questionCount={set.questionIds.length}
-        isFree={set.isFree}
       />
     </>
   );

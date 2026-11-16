@@ -4,11 +4,14 @@
   ================================================================
   docs/spec/03-features.md 4-2（マイページ）・4-3（受験日カウントダウン）を、本物のブラウザで確かめます。
     1. ゲスト：ログインの案内が出る。受験日はこのブラウザに保存でき、「受験日まであと○日」が出る
-    2. 有料会員：受験日・プラン・履歴・得点の推移・正答率・間違えた問題が出る。
+    2. ログインした利用者：受験の回数・模擬試験の最高点・解いた問題の数の概要と、受験日・履歴・得点の推移・
+                 正答率・間違えた問題が出る。🔒の案内や「プランの状態」の欄、料金ページへのリンクは出ない。
                  受験日を保存すると「あと○日」が出て、再読み込みしても残る（サーバーに保存されている）。
                  履歴の行から、その受験の解説（出題のねらい）を開ける
-    3. 無料会員：得点の推移などの場所に🔒と、料金ページへの案内が出る
-    4. スマホ幅（375px）で、横にはみ出さない
+    3. スマホ幅（375px）で、横にはみ出さない
+
+  2026-11-16 に有料プランをやめたので、ログインした人ならだれでも、すべての項目を見られます
+  （以前あった「無料会員には🔒と料金ページへの案内が出る」の確認はなくしました）。
 
   画面の文言は変わることがあるので、見出しは「受験日」「受験の履歴」などの言葉を含むか、くらいの
   ゆるさで確かめます（getByRole("heading", { name: /…/ })）。
@@ -17,14 +20,13 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { addDays, jstDate } from "../../shared/date";
-import { ensureTestUser, setPremium, type TestUser } from "../integration/test-users";
+import { ensureTestUser, type TestUser } from "../integration/test-users";
 
-let freeUser: TestUser;
-let premiumUser: TestUser;
+/** ログインした利用者（マイページを見る人） */
+let member: TestUser;
 
 test.beforeAll(async () => {
-  [freeUser, premiumUser] = await Promise.all([ensureTestUser("e2e-mypage-free"), ensureTestUser("e2e-mypage-premium")]);
-  await Promise.all([setPremium(freeUser.sub, false), setPremium(premiumUser.sub, true)]);
+  member = await ensureTestUser("e2e-mypage-member");
 });
 
 test.beforeEach(async ({ page }) => {
@@ -73,7 +75,7 @@ function countdownText(days: number): RegExp {
 }
 
 /**
- * ログイン中の利用者で、練習 第1回（無料・5問・時間制限なし）を、何も答えずに提出する。
+ * ログイン中の利用者で、練習 第1回（5問・時間制限なし）を、何も答えずに提出する。
  * マイページの履歴に、少なくとも1回分の受験があるようにするため。
  */
 async function solvePracticeOnce(page: Page) {
@@ -103,17 +105,27 @@ test("ゲスト：ログインの案内が出て、受験日はこのブラウ�
   await expect(page.locator("main")).toContainText(countdownText(30));
 });
 
-test("有料会員：受験日・プラン・履歴・推移・正答率・間違えた問題が出て、履歴から解説を開ける", async ({ page }) => {
+test("ログインした利用者：概要・受験日・履歴・推移・正答率・間違えた問題が出て、履歴から解説を開ける", async ({ page }) => {
   // 履歴が少なくとも1回分あるように、先に練習を1回解いておく
-  await login(page, premiumUser, "/mypage");
+  await login(page, member, "/mypage");
   await solvePracticeOnce(page);
 
   await page.goto("/mypage");
-  for (const name of [/受験日/, /プラン/, /受験の履歴/, /得点の推移/, /正答率/, /間違えた問題/]) {
+  for (const name of [/受験日/, /受験の履歴/, /得点の推移/, /正答率/, /間違えた問題/]) {
     await expect(page.getByRole("heading", { name }).first()).toBeVisible();
   }
-  // 有料会員には🔒の案内（有料会員になると…）は出ない
-  await expect(page.locator("main")).not.toContainText("有料会員になると");
+  // 概要の数字（受験の回数・模擬試験の最高点・解いた問題の数）が出る
+  for (const label of ["受験の回数", "模擬試験の最高点", "解いた問題の数"]) {
+    await expect(page.locator("main")).toContainText(label);
+  }
+  // 得点の推移・正答率・間違えた問題のまとまりに、🔒の案内は出ない（以前は無料会員に出していた）
+  for (const name of [/得点の推移/, /正答率/, /間違えた問題/]) {
+    await expect(page.getByRole("region", { name })).not.toContainText("🔒");
+  }
+  // 有料プランのころの「プランの状態」の欄・有料会員への案内・料金ページへのリンクは、もうない
+  await expect(page.getByTestId("mypage-plan")).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText("有料会員");
+  await expect(page.locator('main a[href="/pricing"]')).toHaveCount(0);
 
   // 受験日を保存すると「あと○日」が出る。再読み込みしても残る（サーバーの UserSettings に保存されている）
   await saveExamDate(page, fromToday(45));
@@ -129,29 +141,15 @@ test("有料会員：受験日・プラン・履歴・推移・正答率・間�
   await expect(page.getByText("出題のねらい").first()).toBeVisible();
 });
 
-test("無料会員：得点の推移・正答率・間違えた問題の場所に、🔒と料金ページへの案内が出る", async ({ page }) => {
-  await login(page, freeUser, "/mypage");
-  await expect(page.getByRole("heading", { name: /受験の履歴/ }).first()).toBeVisible();
-
-  for (const name of [/得点の推移/, /正答率/, /間違えた問題/]) {
-    // 見出しで名前を付けたまとまり（section の aria-labelledby）ごとに確かめる
-    const region = page.getByRole("region", { name });
-    await expect(region).toContainText("🔒");
-    await expect(region.locator('a[href="/pricing"]')).toBeVisible();
-  }
-  // 得点の推移のグラフ（role="img"）は、無料会員には出ない
-  await expect(page.getByRole("region", { name: /得点の推移/ }).getByRole("img")).toHaveCount(0);
-});
-
 test.describe("スマホ幅（375px）", () => {
   test.use({ viewport: { width: 375, height: 740 } });
 
-  test("ゲストと有料会員のマイページが、横にはみ出さない", async ({ page }) => {
+  test("ゲストとログインした利用者のマイページが、横にはみ出さない", async ({ page }) => {
     await page.goto("/mypage");
     await expect(page.getByRole("heading", { name: /受験日/ }).first()).toBeVisible();
     await expectNoOverflow(page);
 
-    await login(page, premiumUser, "/mypage");
+    await login(page, member, "/mypage");
     await expect(page.getByRole("heading", { name: /間違えた問題/ }).first()).toBeVisible();
     await expectNoOverflow(page);
   });

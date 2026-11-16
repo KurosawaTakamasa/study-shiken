@@ -1,9 +1,9 @@
 /*
   ================================================================
-  Lambda rateQuestion：問題の評価（星1〜5）を保存する（M10。有料会員のみ）
+  Lambda rateQuestion：問題の評価（星1〜5）を保存する（M10。ログインした人）
   ================================================================
   docs/spec/03-features.md 5章。
-  だれが呼べるか：有料会員
+  だれが呼べるか：ログインしている人
   受け取るもの：問題ID、星の数（1〜5）
   返すもの：{ questionId, score }
 
@@ -22,11 +22,11 @@ import { UpdateCommand } from "@aws-sdk/lib-dynamodb";
 import { ratingId, validateScore } from "../../../shared/feedback";
 import type { Schema } from "../../data/resource";
 import { ddb, questionExists, tableName } from "../_lib/db";
-import { requirePremium } from "../_lib/premium";
+import { requireSub } from "../_lib/identity";
 
 export const handler: Schema["rateQuestion"]["functionHandler"] = async (event) => {
   // だれの評価かは、引数ではなくログイン情報の sub で決める（他人の評価を書き換えられないように）
-  const sub = await requirePremium(event.identity);
+  const sub = requireSub(event.identity);
   const { questionId } = event.arguments;
   const score = validateScore(event.arguments.score);
   if (!(await questionExists(questionId))) throw new Error("問題が見つかりません");

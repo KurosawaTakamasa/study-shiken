@@ -10,7 +10,7 @@
 
   ■ 配信専用の問題だけ
     問題プールの問題（alg-0001 など）や、ない ID は 404 にします（src/lib/sns-questions.ts）。
-    画像には問題文がそのまま入るので、ここを確かめないと、有料の問題を画像として見られてしまうためです。
+    画像には問題文がそのまま入るので、ここを確かめないと、模擬試験・練習の問題を画像として見られてしまうためです。
 */
 
 import { allSnsQuestionIds, getPublicSnsBody } from "@/lib/sns-questions";

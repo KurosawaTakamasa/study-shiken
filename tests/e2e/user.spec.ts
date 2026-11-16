@@ -2,7 +2,7 @@
   ================================================================
   ログインユーザーの通し確認（M2。sandbox のバックエンドが必要）
   ================================================================
-  ログイン → 無料セットを開始 → 解答 → 再読み込みしても解答がサーバーから戻る → 提出 → /result/<受験ID>
+  ログイン → セット（模擬試験 第1回）を開始 → 解答 → 再読み込みしても解答がサーバーから戻る → 提出 → /result/<受験ID>
   → ログアウト、の流れを確かめます。
 
   テスト用の利用者は、sandbox の Cognito に管理者の操作で作ります（tests/integration/test-users.ts）。
@@ -10,13 +10,12 @@
 */
 import { expect, test } from "@playwright/test";
 
-import { ensureTestUser, setPremium, type TestUser } from "../integration/test-users";
+import { ensureTestUser, type TestUser } from "../integration/test-users";
 
 let user: TestUser;
 
 test.beforeAll(async () => {
   user = await ensureTestUser("e2e");
-  await setPremium(user.sub, false); // 無料会員
 });
 
 test("ログインして解き、途中保存から再開して提出すると、結果が記録される", async ({ page }) => {
@@ -33,8 +32,6 @@ test("ログインして解き、途中保存から再開して提出すると�
   await expect(page).toHaveURL(/\/sets\/mock-01/);
   await expect(page.getByRole("button", { name: "ログアウト" })).toBeVisible();
 
-  // 有料セットは、無料会員には開始できない（サーバーが断る）
-  // ここでは無料セットを開始する
   await page.getByRole("button", { name: /開始する|最初から始める/ }).click();
   await expect(page).toHaveURL(/\/exam\//);
   await expect(page.getByTestId("timer")).toBeVisible();
@@ -54,7 +51,7 @@ test("ログインして解き、途中保存から再開して提出すると�
   await expect(page).toHaveURL(/\/result\/[0-9a-f-]{36}$/);
   await expect(page.getByTestId("expl-1")).toContainText("あなたの解答：ウ");
 
-  // 別のタブで開いても、サーバーの記録から見直せる（M9：getReview。無料セットなので解説まで出る）
+  // 別のタブで開いても、サーバーの記録から見直せる（M9：getReview。自分の受験なので、解説まで出る）
   const page2 = await page.context().newPage();
   await page2.goto(page.url());
   await expect(page2.getByTestId("expl-1")).toContainText("あなたの解答：ウ");

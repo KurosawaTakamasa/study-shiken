@@ -1,8 +1,8 @@
 /*
   ================================================================
-  Lambda getQuestions：1問ずつモードの問題を返す（有料会員のみ）
+  Lambda getQuestions：1問ずつモードの問題を返す（ログインした人）
   ================================================================
-  だれが呼べるか：有料会員（ログインしていて、権利がある人）
+  だれが呼べるか：ログインしている人（解答の記録を本人に結びつけるため、ゲストは使えない）
   受け取るもの：絞り込みの条件（分野・細かい分野・難易度。どれも省略できる）
   返すもの：
     total     … 条件に合う問題の数
@@ -15,18 +15,18 @@
     解いた結果を反映した順番で次の10問を受け取ります。
 
   ■ 対象
-    プール全体（2026-11-08 開発者の決定）。有料会員は、すべての問題の本文と解説を見てよい人なので、
-    権利の確認は「有料会員かどうか」だけです。
+    プール全体（2026-11-08 開発者の決定）。2026-11-16 に有料プランをやめ、すべての問題を無料にしたので、
+    確認するのは「ログインしているかどうか」だけです。
 */
 
 import { orderForSingle, parseFilter, matchesFilter, SINGLE_BATCH_SIZE } from "../../../shared/single-mode";
 import type { Schema } from "../../data/resource";
 import { getBodies, listHistory, listQuestionMetas } from "../_lib/db";
-import { requirePremium } from "../_lib/premium";
+import { requireSub } from "../_lib/identity";
 
 export const handler: Schema["getQuestions"]["functionHandler"] = async (event) => {
-  // 最初に権利を確かめる（有料会員でなければ、ここでエラーになり、何も読まない）
-  const sub = await requirePremium(event.identity);
+  // 最初にログインしているかを確かめる（ゲストなら、ここでエラーになり、何も読まない）
+  const sub = requireSub(event.identity);
 
   // 条件は画面から届いた値なので、決まった値かどうかを確かめてから使う
   const filter = parseFilter({

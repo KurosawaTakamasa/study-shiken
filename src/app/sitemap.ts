@@ -3,7 +3,7 @@
   Next.js の決まった名前のファイルで、/sitemap.xml として出ます（中身はビルドのときに作られる）。
 
   載せるもの：
-    - トップ・模擬試験と練習の一覧・1問ずつ・料金・法務ページ（src/lib/seo.ts の SITEMAP_PAGES）
+    - トップ・模擬試験と練習の一覧・1問ずつ・法務ページ（src/lib/seo.ts の SITEMAP_PAGES）
     - すべてのセットの開始画面（/sets/<セットID>。content/sets/sets.json から）
     - 解説記事（/articles/<名前>。src/lib/articles.ts の ARTICLES から）
     - X で配信する「今日の1問」の問題ページ（/q/<問題ID>。src/lib/sns-questions.ts の公開してよい問題）
@@ -28,8 +28,8 @@ import { allSnsQuestionIds, getPublicSnsBody } from "@/lib/sns-questions";
 /** sitemap.xml の中身 */
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = SITEMAP_PAGES.map((p) => ({ url: `${SITE_ORIGIN}${p.path === "/" ? "" : p.path}`, priority: p.priority }));
-  // 無料のセットは、だれでも解けるので少し高く。有料のセットは開始画面（説明と案内）だけが見える
-  const sets = getAllSets().map((s) => ({ url: `${SITE_ORIGIN}/sets/${s.id}`, priority: s.isFree ? 0.8 : 0.5 }));
+  // セットは、どれもだれでも解ける（2026-11-16 からすべて無料）ので、同じ大事さにする
+  const sets = getAllSets().map((s) => ({ url: `${SITE_ORIGIN}/sets/${s.id}`, priority: 0.8 }));
   const articles = ARTICLES.map((a) => ({
     url: `${SITE_ORIGIN}/articles/${a.slug}`,
     priority: 0.7,

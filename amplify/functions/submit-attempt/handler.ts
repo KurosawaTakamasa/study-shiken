@@ -28,10 +28,9 @@ import { randomUUID } from "node:crypto";
 import { TransactWriteCommand } from "@aws-sdk/lib-dynamodb";
 
 import { parseAnswers, parseFlags } from "../../../shared/answers";
-import { canAccessSet } from "../../../shared/entitlement";
 import { decideSubmission, serverDurationSec } from "../../../shared/session-time";
 import type { Schema } from "../../data/resource";
-import { ddb, getBodies, getEntitlement, getExamSet, getKeys, getOwnSession, tableName } from "../_lib/db";
+import { ddb, getBodies, getExamSet, getKeys, getOwnSession, tableName } from "../_lib/db";
 import { gradeSet } from "../_lib/grading";
 import { requireSub } from "../_lib/identity";
 
@@ -44,10 +43,6 @@ export const handler: Schema["submitAttempt"]["functionHandler"] = async (event)
 
   const set = await getExamSet(session.setId);
   if (!set) throw new Error("セットが見つかりません");
-  // 権利をもう一度確かめる（セッションを始めたあとに権利が切れていたら、解説は返さない）
-  if (!canAccessSet(set, await getEntitlement(sub), now)) {
-    throw new Error("このセットは有料会員向けです");
-  }
 
   const bodies = await getBodies(set.questionIds);
   const optionCounts = bodies.map((b) => b.optionCount);

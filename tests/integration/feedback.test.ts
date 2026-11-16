@@ -5,7 +5,9 @@
   docs/spec/03-features.md 5章と、amplify/data/resource.ts の createReport・rateQuestion・Report・Rating を確かめます。
 
     1. だれが送れるか
-       - ゲスト・無料会員は、報告も評価も断られる（画面で隠すだけでなく、サーバーが断る）
+       - ゲスト（ログインしていない人）は、報告も評価も断られる（画面で隠すだけでなく、サーバーが断る）
+       - ログインした人なら、だれでも送れる（2026-11-16 に有料プランをやめたので、有料会員かどうかは見ない。
+         2・3 のテストは、ふつうのログインした利用者で行う）
     2. 報告（createReport）
        - 種類・文字数・ない問題は断られる
        - 正しい報告は保存され、本人は読める。ほかの人は読めない
@@ -34,7 +36,7 @@ import outputs from "../../amplify_outputs.json";
 import { jstDate } from "../../shared/date";
 import { ratingId, REPORT_COMMENT_MAX } from "../../shared/feedback";
 
-import { addToAdminGroup, adminDdb, ensureTestUser, sandboxTables, setPremium, type TestUser } from "./test-users";
+import { addToAdminGroup, adminDdb, ensureTestUser, sandboxTables, type TestUser } from "./test-users";
 
 Amplify.configure(outputs);
 const client = generateClient<Schema>();
@@ -70,30 +72,21 @@ async function resetLimit(sub: string) {
   await ddb.send(new DeleteCommand({ TableName: userStatsTable(), Key: { id: sub } }));
 }
 
-let free: TestUser; //    無料会員
-let premium: TestUser; // 有料会員（報告・評価をする人）
-let other: TestUser; //   別の有料会員（他人の報告・評価を読めないことの確認）
-let admin: TestUser; //   管理者
-let reportId = ""; //     このテストで作った報告の ID
+let member: TestUser; // ログインした利用者（報告・評価をする人）
+let other: TestUser; //  別の利用者（他人の報告・評価を読めないことの確認）
+let admin: TestUser; //  管理者
+let reportId = ""; //    このテストで作った報告の ID
 
 beforeAll(async () => {
-  [free, premium, other, admin] = await Promise.all([
-    ensureTestUser("fb-free"),
-    ensureTestUser("fb-premium"),
+  [member, other, admin] = await Promise.all([
+    ensureTestUser("fb-member"),
     ensureTestUser("fb-other"),
     ensureTestUser("fb-admin"),
   ]);
-  await Promise.all([
-    setPremium(free.sub, false),
-    setPremium(premium.sub, true),
-    setPremium(other.sub, true),
-    setPremium(admin.sub, false), // 管理者は有料会員でなくても、管理の API を使える
-    resetLimit(premium.sub),
-    addToAdminGroup(admin.email),
-  ]);
+  await Promise.all([resetLimit(member.sub), addToAdminGroup(admin.email)]);
 }, 60_000);
 
-describe("1. ゲストと無料会員は送れない", () => {
+describe("1. ゲストは送れない", () => {
   it("ゲスト（ログインしていない）は、報告も評価も呼べない", async () => {
     await signOut();
     const r = await client.mutations.createReport(
@@ -105,18 +98,11 @@ describe("1. ゲストと無料会員は送れない", () => {
     expect(s.errors?.length).toBeGreaterThan(0);
   });
 
-  it("無料会員は「有料会員向け」と断られる", async () => {
-    await loginAs(free);
-    await expect(report("typo", "誤字です").then(unwrap)).rejects.toThrow("有料会員向け");
-    await expect(
-      client.mutations.rateQuestion({ questionId: QUESTION, score: 3 }, { authMode: "userPool" }).then(unwrap),
-    ).rejects.toThrow("有料会員向け");
-  });
 });
 
 describe("2. 報告（createReport）", () => {
   it("種類・文字数・ない問題は断られる（どれも回数には数えない）", async () => {
-    await loginAs(premium);
+    await loginAs(member);
     await expect(report("wrong-answer").then(unwrap)).rejects.toThrow("報告の種類を選んでください");
     await expect(report("other", "あ".repeat(REPORT_COMMENT_MAX + 1)).then(unwrap)).rejects.toThrow("500文字まで");
     await expect(report("other", "  ").then(unwrap)).rejects.toThrow("コメントを書いてください");
@@ -124,7 +110,7 @@ describe("2. 報告（createReport）", () => {
   });
 
   it("正しい報告は保存され、本人は読める", async () => {
-    await loginAs(premium);
+    await loginAs(member);
     const res = unwrap(await report("typo", "  3行目の「，」が抜けています  "));
     reportId = res.id as string;
     expect(reportId).toBeTruthy();
@@ -135,12 +121,12 @@ describe("2. 報告（createReport）", () => {
       category: "typo",
       comment: "3行目の「，」が抜けています", // 前後の空白は除かれる
       status: "open",
-      userId: premium.sub,
+      userId: member.sub,
     });
   });
 
   it("続けて送ると「1分」で断られる", async () => {
-    await loginAs(premium);
+    await loginAs(member);
     await expect(report("typo", "もう1件").then(unwrap)).rejects.toThrow("1分ほど時間をおいて");
   });
 
@@ -152,8 +138,8 @@ describe("2. 報告（createReport）", () => {
       new PutCommand({
         TableName: userStatsTable(),
         Item: {
-          id: premium.sub,
-          userId: premium.sub,
+          id: member.sub,
+          userId: member.sub,
           lastReportAt: new Date(now.getTime() - 3600_000).toISOString(),
           reportDay: jstDate(now),
           reportCount: 10,
@@ -163,10 +149,10 @@ describe("2. 報告（createReport）", () => {
         },
       }),
     );
-    await loginAs(premium);
+    await loginAs(member);
     await expect(report("typo", "11件目").then(unwrap)).rejects.toThrow("1日10件まで");
     // 断られたときは、件数が増えない
-    const after = await ddb.send(new GetCommand({ TableName: userStatsTable(), Key: { id: premium.sub } }));
+    const after = await ddb.send(new GetCommand({ TableName: userStatsTable(), Key: { id: member.sub } }));
     expect(after.Item?.reportCount).toBe(10);
   });
 
@@ -179,7 +165,7 @@ describe("2. 報告（createReport）", () => {
   });
 
   it("本人も、ほかの人も、状態を変えられない", async () => {
-    for (const user of [premium, other]) {
+    for (const user of [member, other]) {
       await loginAs(user);
       const res = await client.models.Report.update({ id: reportId, status: "done" }, { authMode: "userPool" });
       expect(res.errors?.length).toBeGreaterThan(0);
@@ -187,13 +173,13 @@ describe("2. 報告（createReport）", () => {
   });
 
   it("画面から報告を作る・消す API はない（作るのは Lambda だけ）", async () => {
-    await loginAs(premium);
+    await loginAs(member);
     // 型の上でも create・delete はないので、any にして呼んでみる（AppSync が断るか、関数がない）
     const model = client.models.Report as unknown as Record<string, unknown>;
     for (const op of ["create", "delete"]) {
       const fn = model[op] as ((...args: unknown[]) => Promise<{ errors?: unknown[] }>) | undefined;
       if (!fn) continue;
-      const res = await fn(op === "create" ? { userId: premium.sub, questionId: QUESTION } : { id: reportId }, {
+      const res = await fn(op === "create" ? { userId: member.sub, questionId: QUESTION } : { id: reportId }, {
         authMode: "userPool",
       }).catch((e: unknown) => ({ errors: [e] }));
       expect(res.errors?.length).toBeGreaterThan(0);
@@ -203,7 +189,7 @@ describe("2. 報告（createReport）", () => {
 
 describe("3. 評価（rateQuestion）", () => {
   it("星1〜5 だけを受け付け、2回目は上書きになる（1人1問1件）", async () => {
-    await loginAs(premium);
+    await loginAs(member);
     for (const bad of [0, 6]) {
       await expect(
         client.mutations.rateQuestion({ questionId: QUESTION, score: bad }, { authMode: "userPool" }).then(unwrap),
@@ -212,15 +198,15 @@ describe("3. 評価（rateQuestion）", () => {
     unwrap(await client.mutations.rateQuestion({ questionId: QUESTION, score: 3 }, { authMode: "userPool" }));
     unwrap(await client.mutations.rateQuestion({ questionId: QUESTION, score: 5 }, { authMode: "userPool" }));
 
-    const mine = await client.models.Rating.listRatingByUserId({ userId: premium.sub }, { authMode: "userPool" });
+    const mine = await client.models.Rating.listRatingByUserId({ userId: member.sub }, { authMode: "userPool" });
     const forQuestion = mine.data.filter((r) => r.questionId === QUESTION);
     expect(forQuestion).toHaveLength(1);
-    expect(forQuestion[0]).toMatchObject({ id: ratingId(premium.sub, QUESTION), score: 5 });
+    expect(forQuestion[0]).toMatchObject({ id: ratingId(member.sub, QUESTION), score: 5 });
   });
 
   it("ほかの人は、その評価を読めない", async () => {
     await loginAs(other);
-    const res = await client.models.Rating.get({ id: ratingId(premium.sub, QUESTION) }, { authMode: "userPool" });
+    const res = await client.models.Rating.get({ id: ratingId(member.sub, QUESTION) }, { authMode: "userPool" });
     expect(res.data ?? null).toBeNull();
   });
 });
@@ -233,7 +219,7 @@ describe("4. 管理者（admin グループ）", () => {
     expect(reports.data.map((r) => r.id)).toContain(reportId);
 
     const ratings = await client.models.Rating.list({ authMode: "userPool", limit: 1000 });
-    expect(ratings.data.map((r) => r.id)).toContain(ratingId(premium.sub, QUESTION));
+    expect(ratings.data.map((r) => r.id)).toContain(ratingId(member.sub, QUESTION));
 
     const updated = await client.models.Report.update({ id: reportId, status: "done" }, { authMode: "userPool" });
     expect(updated.errors ?? []).toEqual([]);

@@ -205,7 +205,7 @@ export async function listMyAttempts(): Promise<MyAttempt[]> {
 }
 
 // ---------------------------------------------------------------
-// 1問ずつモード・間違えた問題の解き直し（M3。有料会員のみ）
+// 1問ずつモード・間違えた問題の解き直し（M3。ログインユーザーのみ）
 // ---------------------------------------------------------------
 
 /** 1問ずつモードの絞り込みの条件（null は「すべて」） */
@@ -254,66 +254,11 @@ export async function submitSingleAnswer(questionId: string, chosen: Choice): Pr
 }
 
 // ---------------------------------------------------------------
-// 課金（M4）
-// ---------------------------------------------------------------
-
-/** 画面に出す、本人の権利の状態（Entitlement のうち表示に使う項目） */
-export type MyEntitlement = {
-  stripeCustomerId: string | null; // Stripe の Customer（あれば「プランの管理」を出す）
-  subscriptionStatus: string | null;
-  currentPeriodEnd: string | null;
-  cancelAtPeriodEnd: boolean;
-  passExpiresAt: string | null;
-};
-
-/**
- * 本人の権利の状態を読む（ログインユーザーのみ）。まだ一度も申し込んでいなければ null。
- * Entitlement は「本人だけが読める」認可ルールで、id は本人の sub です。
- * ここで読んだ値は表示にだけ使います。有料かどうかの判断は、必ずサーバー（Lambda）が行います。
- */
-export async function fetchMyEntitlement(): Promise<MyEntitlement | null> {
-  const session = await fetchAuthSession();
-  const sub = session.tokens?.idToken?.payload.sub;
-  if (!sub) return null;
-  const res = await client.models.Entitlement.get({ id: sub }, { authMode: "userPool" });
-  const e = res.data;
-  if (!e) return null;
-  return {
-    stripeCustomerId: e.stripeCustomerId ?? null,
-    subscriptionStatus: e.subscriptionStatus ?? null,
-    currentPeriodEnd: e.currentPeriodEnd ?? null,
-    cancelAtPeriodEnd: e.cancelAtPeriodEnd ?? false,
-    passExpiresAt: e.passExpiresAt ?? null,
-  };
-}
-
-/**
- * 支払いフォームの準備をして、clientSecret（フォームを表示するための合言葉）を受け取る。
- * origin（このサイトの URL の先頭部分）は、支払いのあとの戻り先を作るのに使い、サーバーが許可した一覧と照らし合わせます。
- *
- * @param plan "monthly"（月額プラン）か "pass"（3か月パック）
- */
-export async function createCheckout(plan: "monthly" | "pass"): Promise<string> {
-  const res = await client.mutations.createCheckoutSession(
-    { plan, origin: window.location.origin },
-    { authMode: "userPool" },
-  );
-  return unwrap<{ clientSecret: string }>(res).clientSecret;
-}
-
-/** プランの管理画面（Stripe Customer Portal）の URL を受け取る */
-export async function createPortal(): Promise<string> {
-  const res = await client.mutations.createPortalSession({ origin: window.location.origin }, { authMode: "userPool" });
-  return unwrap<{ url: string }>(res).url;
-}
-
-// ---------------------------------------------------------------
 // マイページ（M9）
 // ---------------------------------------------------------------
 
 /**
- * 過去の受験の見直し（解答・正解・解説）。本人の受験だけ。
- * 有料会員は全部、無料会員は直近1回だけ（有料セットなら得点と正誤だけ）。見せられないときは、Lambda のメッセージで例外になる。
+ * 過去の受験の見直し（解答・正解・解説）。本人の受験だけ。見せられないとき（見つからないなど）は、Lambda のメッセージで例外になる。
  *
  * @param attemptId 受験ID
  */
@@ -371,9 +316,8 @@ export async function saveFontScaleSetting(scale: number | null): Promise<MySett
  * 退会する（本人のアカウントと、本人のデータをすべて消す）。ログインユーザーのみ。
  *
  * 実際に消すのはサーバー（Lambda deleteAccount）です。次の順に進みます（docs/spec/05-operations.md 5章）。
- *   1) 月額プランがあれば、Stripe で即時に解約する
- *   2) 本人の受験の記録・権利・設定などを、データベースから消す
- *   3) 最後に、Cognito（ログインのしくみ）のユーザーを消す
+ *   1) 本人の受験の記録・設定などを、データベースから消す
+ *   2) 最後に、Cognito（ログインのしくみ）のユーザーを消す
  * 「だれのデータを消すか」は、引数で受け取らず、サーバーがログイン情報（userPool のトークン）から決めます。
  * 引数で ID を受け取ると、他人の ID を送って、その人のデータを消す悪用ができてしまうためです。
  *
@@ -415,8 +359,8 @@ export async function deleteMyAccount(): Promise<void> {
 // ---------------------------------------------------------------
 
 /**
- * 問題の誤りを報告する（有料会員のみ）。
- * 有料会員か・回数の制限（1分に1件、1日10件）・文字数は、サーバー（Lambda createReport）が確かめます。
+ * 問題の誤りを報告する（ログインユーザーのみ）。
+ * ログインしているか・回数の制限（1分に1件、1日10件）・文字数は、サーバー（Lambda createReport）が確かめます。
  * 断られたときは、Lambda のメッセージ（画面にそのまま出せる文）で例外になります。
  *
  * @param questionId 問題ID
@@ -429,7 +373,7 @@ export async function sendReport(questionId: string, category: ReportCategory, c
 }
 
 /**
- * 問題を評価する（星1〜5。有料会員のみ）。同じ問題の2回目は上書きになります。
+ * 問題を評価する（星1〜5。ログインユーザーのみ）。同じ問題の2回目は上書きになります。
  *
  * @param questionId 問題ID
  * @param score 星の数（1〜5）

@@ -5,8 +5,9 @@
   ================================================================
   docs/spec/03-features.md 5章。結果画面（全問の解説）と、1問ずつモードの解説の下に置きます。
 
-    - 有料会員 … 星をえらんで評価できる。「誤りを報告する」を押すと、報告のフォームが開く
-    - それ以外 … 「有料会員になると、評価と報告ができます」の案内と、料金プランへのリンクだけ
+    - ログインしている人 … 星をえらんで評価できる。「誤りを報告する」を押すと、報告のフォームが開く
+    - ゲスト             … 「ログインすると、評価と報告ができます」の案内と、ログインの画面へのリンクだけ
+      （いたずらの大量投稿を減らすため、評価と報告はログインした人だけにしている）
 
   だれが送れるか・回数の制限・文字数の上限は、サーバー（Lambda）が必ず確かめます。
   この欄での確認（文字数の表示など）は、使う人に早く知らせるためのものです。
@@ -56,16 +57,16 @@ export function QuestionFeedback({
       data-testid={`feedback-${questionId}`}
       className="mt-4 border-t border-line pt-4"
     >
-      {access === "premium" ? (
+      {access === "member" ? (
         <>
           <StarRating questionId={questionId} myScore={myScore} onRated={onRated} />
           <ReportForm questionId={questionId} />
         </>
       ) : (
         <p className="text-sm text-sub">
-          有料会員になると、この問題の評価と誤りの報告ができます。
-          <Link href="/pricing" className="ml-1 font-bold text-navy underline">
-            料金プランを見る
+          ログインすると、この問題の評価と誤りの報告ができます。
+          <Link href="/login" className="ml-1 font-bold text-navy underline">
+            ログイン・新規登録
           </Link>
         </p>
       )}

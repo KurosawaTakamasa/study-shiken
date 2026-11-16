@@ -86,6 +86,16 @@ test("退会すると、ログアウトして、このブラウザの保存デ�
   await page.getByRole("link", { name: "退会の手続きへ" }).click();
   await expect(page).toHaveURL(/\/mypage\/delete$/);
   await expect(page.getByRole("heading", { level: 1, name: "退会の手続き" })).toBeVisible();
+  /*
+    注意は「学習の記録がすべて消え、元に戻せない」の1つだけ。
+    2026-11-16 に有料プランをやめたので、以前あった月額プラン・3か月パックについての注意は出ない
+  */
+  await expect(page.getByText("学習の記録はすべて削除され、元に戻せません")).toBeVisible();
+  /*
+    locator("main") にしないのは、Next.js が先読みした別のページの <main> も（隠れた形で）ページに入っていることがあり、
+    「main が3つある」というエラーになるため。body 全体に、その言葉がないことを確かめる
+  */
+  await expect(page.locator("body")).not.toContainText(/月額プラン|3か月パック/);
 
   // 3. 「上の内容を理解しました」にチェックを入れるまで、「退会する」は押せない（うっかり押してしまわないため）
   const deleteButton = page.getByRole("button", { name: "退会する", exact: true });

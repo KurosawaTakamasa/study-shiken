@@ -9,15 +9,16 @@
   書いている内容は、このアプリの実際のしくみに合わせています。
     - メールアドレス・パスワード … Amazon Cognito（AWS）が管理
     - 学習の記録・受験日・文字の大きさ … Amazon DynamoDB（AWS）に保存
-    - カード番号 … Stripe のフォームに直接入力され、このアプリには届かない
     - Cookie … ログインの状態を保つため（@aws-amplify/adapter-nextjs が使う）
     - localStorage … ゲストの途中の解答・文字の大きさ・白黒反転などの、このブラウザでの設定
     - アクセス解析のツールは、今は使っていない（使い始めるときは、この文書も直す）
+  2026-11-16 に有料プランをやめたので、契約の状態・決済サービス（Stripe）・お支払いのお知らせについての記述を外しました
+  （有料プランがあったころの文面は、ブランチ paid-version に残しています）。
   運営者の氏名・問い合わせ先・制定日は src/lib/brand.ts（2026-11-10 開発者が決定）。文面は必要に応じて専門家に確認してもらいます。
 */
 
 import { LegalPage, LegalSection, NumberedList } from "@/components/legal/LegalPage";
-import { CONTACT_EMAIL, FULL_NAME, LEGAL_ESTABLISHED, OPERATOR_NAME } from "@/lib/brand";
+import { CONTACT_EMAIL, FULL_NAME, LEGAL_ESTABLISHED, LEGAL_REVISED, OPERATOR_NAME } from "@/lib/brand";
 import { publicPage } from "@/lib/seo";
 
 // 題名・説明・正規の URL（src/lib/seo.ts）
@@ -26,7 +27,7 @@ export const metadata = publicPage("/legal/privacy", "プライバシーポリ�
 /** プライバシーポリシーのページ */
 export default function PrivacyPage() {
   return (
-    <LegalPage title="プライバシーポリシー" updated={`制定日：${LEGAL_ESTABLISHED}`}>
+    <LegalPage title="プライバシーポリシー" updated={`制定日：${LEGAL_ESTABLISHED}　改定日：${LEGAL_REVISED}`}>
       <p>
         {OPERATOR_NAME}（以下「運営者」といいます）は、「{FULL_NAME}
         」（以下「本サービス」といいます）における、利用者の個人情報の取扱いについて、次のとおりプライバシーポリシーを定めます。
@@ -38,7 +39,6 @@ export default function PrivacyPage() {
           items={[
             "登録の際にいただくメールアドレス（パスワードは暗号化した形で保存され、運営者も見ることはできません）",
             "学習の記録（解答の内容、得点、受験した日時など）と、受験日・文字の大きさなどの設定",
-            "有料プランの契約の状態（プランの種類、期限など）。クレジットカードの番号は、決済サービス（Stripe）の画面に直接入力され、運営者は取得・保存しません",
             "アクセスの記録（IP アドレス、ブラウザの種類、アクセスした日時など）。サーバーの運用やセキュリティの確保のために、自動で記録されます",
           ]}
         />
@@ -48,9 +48,9 @@ export default function PrivacyPage() {
         <p>取得した情報は、次の目的のために利用します。</p>
         <NumberedList
           items={[
-            "本サービスの提供（ログイン、学習の記録の保存と表示、有料プランの提供など）",
+            "本サービスの提供（ログイン、学習の記録の保存と表示など）",
             "本人確認と、不正な利用の防止",
-            "お支払いや有料プランの期限などに関するお知らせ、本サービスに関する重要なお知らせのメールの送信",
+            "本サービスに関する重要なお知らせのメールの送信",
             "お問い合わせへの対応",
             "本サービスの改善と、新しい機能の検討（個人を特定できない形に集計して利用します）",
           ]}
@@ -65,7 +65,6 @@ export default function PrivacyPage() {
         <NumberedList
           items={[
             "Amazon Web Services（アカウントの管理、データの保存、メールの送信、サイトの配信）",
-            "Stripe（クレジットカードによる決済）",
           ]}
         />
         <p>
@@ -96,7 +95,6 @@ export default function PrivacyPage() {
       <LegalSection title="6. 保存期間と削除">
         <p>
           個人情報は、本サービスの提供に必要な期間だけ保存します。利用者が退会したときは、アカウントと学習の記録を削除します。
-          ただし、決済の記録は、法令に基づく保存のため、決済サービス（Stripe）に残ります。
           また、障害に備えたバックアップのデータは、一定の期間（最大35日）が過ぎたあとに自動で消去されます。
           なお、退会したときも、問題の誤りのご報告は、本人と結びつかない形にしたうえで、問題の修正のために残すことがあります。
         </p>

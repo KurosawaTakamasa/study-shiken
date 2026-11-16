@@ -3,7 +3,7 @@
   退会（アカウントの削除）の、純粋な判定と小さな道具 ── docs/spec/05-operations.md 5章
   ================================================================
   退会の Lambda（amplify/functions/delete-account/handler.ts）が使う、
-  「AWS や Stripe に問い合わせずに決められること」をここにまとめています。
+  「AWS に問い合わせずに決められること」をここにまとめています。
   純粋な関数（同じ入力なら必ず同じ結果を返し、外の世界を変えない関数）にしておくと、
   Vitest の単体テストで、決まった入力に対する答えを確かめられるからです（account-deletion.test.ts）。
 
@@ -12,65 +12,6 @@
   1か所にまとめておけば、片方だけ書き換えて「権限のない索引を検索して失敗する」ことを防げるためです。
   ただの値（定数）で、AWS の道具を読み込まないので、どちらからでも安全に import できます。
 */
-
-/**
- * 「もう終わっている」subscription（Stripe の定期支払いの契約）の状態。
- *   canceled           … 解約済み
- *   incomplete_expired … 最初の支払いが終わらないまま期限が切れた（契約として始まらなかった）
- * この2つは、Stripe で解約（subscriptions.cancel）しようとするとエラーになるうえ、
- * そもそも今後お金が引き落とされることもないので、何もしなくてよい状態です。
- */
-export const ENDED_SUBSCRIPTION_STATUSES: readonly string[] = ["canceled", "incomplete_expired"];
-
-/**
- * 退会のときに、この subscription を Stripe で解約する必要があるかを判定する。
- *
- * 状態が分からない（null・undefined・知らない文字列）ときは「解約する」と答えます。
- * 解約し忘れると、退会した人から毎月お金を取り続けてしまうので、迷ったら解約する側に倒します。
- * 実はもう終わっていて、Stripe が「見つからない」（resource_missing）を返したときは、成功として先へ進みます。
- * それ以外のエラーが返ったときは、退会の処理はそこで止まります（本人がもう一度押せば、やり直せます）。
- * 止まるのは不便ですが、解約しないまま先へ進んで引き落としが続くよりは安全です。
- *
- * @param status Stripe から取り直した subscription の status（例："active"、"past_due"、"canceled"）
- * @returns 解約する必要があれば true
- */
-export function shouldCancelSubscription(status: string | null | undefined): boolean {
-  if (typeof status !== "string" || status === "") return true;
-  return !ENDED_SUBSCRIPTION_STATUSES.includes(status);
-}
-
-/**
- * Checkout Session（Stripe の支払いフォーム1回分）が、もう閉じているかを判定する。
- *   open     … まだ支払える（退会のときに閉じる＝expire する相手）
- *   complete … 支払いが終わった
- *   expired  … 期限切れ、または閉じられた
- *
- * 退会では、開いている支払いフォームを閉じます（checkout.sessions.expire）。
- * 一覧を読んでから閉じるまでの間に、本人が別のタブで支払いを終えたり、期限が切れたりすると、
- * 閉じる命令はエラーになります。そのときは Session を読み直して、もう閉じていれば
- * 「閉じる目的は果たせている」ので成功として扱うために使います。
- * 状態が分からないときは false（閉じていない）と答え、エラーのまま止めます（迷ったら安全な側に倒す）。
- *
- * @param status Stripe から読み直した Checkout Session の status
- * @returns もう閉じていれば（complete か expired なら）true
- */
-export function isCheckoutSessionClosed(status: string | null | undefined): boolean {
-  return status === "complete" || status === "expired";
-}
-
-/**
- * Stripe のエラーが「その ID のものが見つからない」（resource_missing）かを調べる。
- *
- * 退会は「途中で失敗したら、もう一度呼べば残りが進む」作り（冪等＝何回やっても結果が同じ）にしています。
- * 1回目で Customer や subscription がすでに片付いていれば、2回目は「見つからない」になりますが、
- * それは「もう終わっている」という意味なので、失敗ではなく成功として扱うために使います。
- *
- * @param e catch で受け取ったもの（Stripe の SDK のエラーには code が入っている）
- * @returns 「見つからない」のエラーなら true
- */
-export function isStripeResourceMissing(e: unknown): boolean {
-  return typeof e === "object" && e !== null && (e as { code?: unknown }).code === "resource_missing";
-}
 
 /**
  * 配列を、決まった件数ずつの小分けにする。
@@ -119,7 +60,7 @@ export type UserIdIndexModel = keyof typeof USER_ID_INDEX;
  * ログの手順名に使う小文字のケバブケース（kebab-case：小文字の単語を - でつないだ形）にする。
  * 例："ExamSession" → "exam-session"、"UserStats" → "user-stats"
  *
- * 手順名（step）を "read-entitlement" "delete-cognito-user" のような同じ書き方にそろえると、
+ * 手順名（step）を "delete-exam-session" "delete-cognito-user" のような同じ書き方にそろえると、
  * CloudWatch Logs で検索したり、見比べたりしやすくなるためです。
  *
  * @param name モデルの名前（英字だけの PascalCase）
@@ -154,15 +95,6 @@ export const DELETED_USER_ID = "deleted";
 /** 退会の Lambda が返す結果（画面は戻り値を使わない。件数はログ・テストでの確認用） */
 export type DeleteAccountResult = {
   deleted: true;
-  /** Stripe でしたこと */
-  stripe: {
-    /** Customer に退会の印を付けたか（Customer がなければ false） */
-    customerMarked: boolean;
-    /** 今回閉じた、開いていた支払いフォーム（Checkout Session）の件数 */
-    checkoutSessionsExpired: number;
-    /** 今回解約した subscription の件数（なかった・すでに終わっていたものは数えない） */
-    subscriptionsCanceled: number;
-  };
   /** テーブル（モデルの名前）ごとの削除件数（最後の見直しで消した分も足した合計） */
   deletedCounts: Record<string, number>;
   /** 本人と結びつかないようにした誤り報告の件数 */

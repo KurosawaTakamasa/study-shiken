@@ -17,12 +17,11 @@
     1. そのタブの sessionStorage（提出したときに受け取った結果。正解・解説を含む）
     2. （ログインユーザーで 1 にないとき）サーバーの getReview に問い合わせる。
        マイページの履歴から開いたときや、別のタブで開いたときがこれにあたります。
-         - level "full"    … 提出直後と同じ画面（ResultView）で表示する
-         - level "summary" … 得点と正誤だけ（ReviewSummary）。無料会員の、有料セットの直近1回
-         - エラー           … 「有料会員になると…」「見つかりません」などのメッセージを表示する
+         - 読めたとき … 提出直後と同じ画面（ResultView）で表示する
+         - エラー     … 「見つかりません」などのメッセージを表示する
 
-  正解・解説は、サーバーが返したものだけを表示します。見せてよいかどうかの判定は getReview（サーバー）が行い、
-  この画面では判定しません（画面の判定は、開発者ツールで書き換えられてしまうため。CLAUDE.md の「絶対に守るルール」2）。
+  正解・解説は、サーバーが返したものだけを表示します。本人の受験かどうかの判定は getReview（サーバー）が行い、
+  この画面では判定しません（画面の判定は、開発者ツールで書き換えられてしまうため）。
 
   見た目は docs/design/guidelines.md（M5 のデザインの決まり）に合わせています。
   正誤や合否は、色だけでなく「◯／×」などの記号と文字でも示します（色の見分けがつきにくい人にも伝わるように）。
@@ -50,12 +49,10 @@ import { useMounted } from "@/lib/use-mounted";
 import type { AttemptResult, GuestResult } from "@/types/exam";
 import { CATEGORY_LABELS, SUB_CATEGORY_LABELS } from "@/types/question";
 
-import { ReviewSummary, type ReviewSummaryData } from "./ReviewSummary";
-
 /**
  * 結果画面に表示するデータ。
  * ゲストの結果（GuestResult）か、ログインユーザーの結果（AttemptResult：受験IDと late つき）のどちらか。
- * getReview の level "full" も、AttemptResult と同じ形に直してから渡します。
+ * getReview の結果も、AttemptResult と同じ形に直してから渡します。
  */
 type ResultData = GuestResult | AttemptResult;
 
@@ -115,12 +112,8 @@ export function ResultScreen({ attemptId }: { attemptId?: string }) {
   );
 }
 
-/** SavedResult の状態（読み込み中 → 3つの結果のどれか） */
-type SavedState =
-  | { kind: "loading" }
-  | { kind: "full"; data: AttemptResult }
-  | { kind: "summary"; review: ReviewSummaryData }
-  | { kind: "error"; message: string };
+/** SavedResult の状態（読み込み中 → 読めた・エラーのどちらか） */
+type SavedState = { kind: "loading" } | { kind: "full"; data: AttemptResult } | { kind: "error"; message: string };
 
 /**
  * サーバー（getReview）に保存された受験を読み、内容に合わせた画面を表示する。
@@ -149,29 +142,25 @@ function SavedResult({ attemptId }: { attemptId: string }) {
     fetchReview(attemptId)
       .then((review) => {
         if (cancelled) return;
-        if (review.level === "full") {
-          // ResultView で表示できるよう、AttemptResult と同じ形に詰め直す
-          setState({
-            kind: "full",
-            data: {
-              attemptId: review.attemptId,
-              setId: review.setId,
-              title: review.title,
-              late: review.late,
-              result: review.result,
-              bodies: review.bodies,
-              keys: review.keys,
-              durationSec: review.durationSec,
-              submittedAt: review.submittedAt,
-            },
-          });
-        } else {
-          setState({ kind: "summary", review });
-        }
+        // ResultView で表示できるよう、AttemptResult と同じ形に詰め直す
+        setState({
+          kind: "full",
+          data: {
+            attemptId: review.attemptId,
+            setId: review.setId,
+            title: review.title,
+            late: review.late,
+            result: review.result,
+            bodies: review.bodies,
+            keys: review.keys,
+            durationSec: review.durationSec,
+            submittedAt: review.submittedAt,
+          },
+        });
       })
       .catch((e: unknown) => {
         if (cancelled) return;
-        // Lambda が throw したメッセージ（例：「有料会員になると、すべての受験を見直せます」）が届く
+        // Lambda が throw したメッセージ（例：「受験の記録が見つかりません」）が届く
         setState({ kind: "error", message: e instanceof Error ? e.message : "結果を読み込めませんでした。" });
       });
     return () => {
@@ -197,31 +186,22 @@ function SavedResult({ attemptId }: { attemptId: string }) {
       return <Loading />;
     case "full":
       return <ResultView data={state.data} />;
-    case "summary":
-      return <ReviewSummary review={state.review} />;
-    case "error": {
-      // 有料会員の話なら料金プランへ、それ以外（見つからない等）はマイページへ案内する
-      const aboutPremium = state.message.includes("有料会員");
+    case "error":
       return (
         <MessageScreen>
           {/* kind="error" の Notice は role="alert" になり、読み上げソフトがすぐに読み上げる */}
-          <Notice kind={aboutPremium ? "info" : "error"} title="この結果は表示できません">
-            <p className="mb-4" role={aboutPremium ? "status" : undefined}>
-              {state.message}
-            </p>
-            <LinkButton href={aboutPremium ? "/pricing" : "/mypage"}>
-              {aboutPremium ? "料金プランを見る" : "マイページへ"}
-            </LinkButton>
+          <Notice kind="error" title="この結果は表示できません">
+            <p className="mb-4">{state.message}</p>
+            <LinkButton href="/mypage">マイページへ</LinkButton>
           </Notice>
         </MessageScreen>
       );
-    }
   }
 }
 
 /**
  * 結果の表示（得点・分野別・正誤一覧・解説）。
- * 提出直後の結果（sessionStorage）でも、getReview の level "full" でも、同じこの部品で表示します。
+ * 提出直後の結果（sessionStorage）でも、getReview の結果でも、同じこの部品で表示します。
  *
  * @param props.data 表示する結果（正解・解説を含む。サーバーが返したもの）
  */
@@ -236,7 +216,7 @@ function ResultView({ data }: { data: ResultData }) {
   const [onlyWrong, setOnlyWrong] = useState(false);
   const [openQuestions, setOpenQuestions] = useState<Set<number>>(new Set()); // 「問題文を見る」を開いている問題番号
   /*
-    誤り報告・評価の欄（M10）に使う「有料会員か」と「前につけた星」。
+    誤り報告・評価の欄（M10）に使う「ログインしているか」と「前につけた星」。
     問題ごとに読むと20回問い合わせることになるので、ここで1回だけ読んで、各問題の欄に渡す
   */
   const feedback = useFeedback();

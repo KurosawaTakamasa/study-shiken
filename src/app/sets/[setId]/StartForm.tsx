@@ -10,8 +10,8 @@
   ■ 開始のしかた（M2 から）
     ログインしている人 … サーバーの startSession を呼んでセッションを作る。終了時刻もサーバーが決める。
                          途中の解答はサーバーに保存され、結果も記録される
-    ゲスト             … 無料セットだけ解ける。セッションはブラウザ（localStorage）に保存し、結果は記録しない
-    ゲストが有料セットを開いたとき … ログインを案内する（サーバーでも断るので、ボタンを隠すだけではない）
+    ゲスト             … どのセットも解ける（2026-11-16 からすべて無料）。セッションはブラウザ（localStorage）に保存し、
+                         結果は記録しない
 */
 
 import { useAuthenticator } from "@aws-amplify/ui-react";
@@ -19,7 +19,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { Button, LinkButton } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
 import { createSession, TIME_OPTIONS } from "../../../../shared/exam-session";
 import { findInProgressSession, startUserSession } from "@/lib/api";
@@ -71,18 +71,15 @@ function newGuestSession(setId: string, questionCount: number, minutes: number |
  * @param props.setId セットのID
  * @param props.defaultMinutes 標準の試験時間（分）。制限なしなら null
  * @param props.questionCount 問題数
- * @param props.isFree 無料のセットか
  */
 export function StartForm({
   setId,
   defaultMinutes,
   questionCount,
-  isFree,
 }: {
   setId: string;
   defaultMinutes: number | null;
   questionCount: number;
-  isFree: boolean;
 }) {
   /*
     useRouter ＝ プログラムから画面を移動するためのフック。router.push("/…") で移動できる。
@@ -149,23 +146,6 @@ export function StartForm({
     const s = newGuestSession(setId, questionCount, minutes);
     saveSession(s);
     router.push(`/exam/${s.sessionId}`);
-  }
-
-  // ゲストが有料セットを開いたとき：ログインを案内する
-  if (authStatus === "unauthenticated" && !isFree) {
-    return (
-      <Notice kind="warning" title="🔒 このセットは有料会員向けです" data-testid="login-required">
-        <p className="mb-3">ログインして、有料プランに登録すると解けます。</p>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <LinkButton href={`/login?next=/sets/${setId}`} size="lg">
-            ログイン・新規登録
-          </LinkButton>
-          <LinkButton href="/pricing" variant="secondary" size="lg">
-            料金プランを見る
-          </LinkButton>
-        </div>
-      </Notice>
-    );
   }
 
   // 準備中（ログイン状態の確認・localStorage の読み込み）・処理中は、ボタンを押せないようにする
@@ -241,14 +221,6 @@ export function StartForm({
       {error && (
         <Notice kind="error" className="mb-4">
           <p>{error}</p>
-          {/* 有料セットで「有料会員向けです」と断られたときは、料金プランへの案内も出す（判定はサーバー） */}
-          {!isFree && error.includes("有料会員") && (
-            <p className="mt-2">
-              <Link href="/pricing" className="font-bold text-navy underline">
-                料金プランを見る
-              </Link>
-            </p>
-          )}
         </Notice>
       )}
 

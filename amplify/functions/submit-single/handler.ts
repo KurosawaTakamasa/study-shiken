@@ -1,16 +1,17 @@
 /*
   ================================================================
-  Lambda submitSingle：1問ずつモード・解き直しの採点（有料会員のみ）
+  Lambda submitSingle：1問ずつモード・解き直しの採点（ログインした人）
   ================================================================
-  だれが呼べるか：有料会員
+  だれが呼べるか：ログインしている人
   受け取るもの：問題ID、選んだ答え（「ア」〜「コ」）
   返すもの：正解したか、選んだ答え、正解・解説、「克服済み」にしたか
 
   ■ 問題IDを画面から受け取ってよい理由
     セットの採点（submitAttempt）では、問題IDの一覧を画面から受け取りません。受け取ると、
     権利のない問題の正解を聞き出せてしまうためです（02-data-model.md 2-4）。
-    1問ずつモードは有料会員だけが使え、有料会員はプールのすべての問題の解説を見てよい人なので、
-    「有料会員か」を確かめたうえでなら、問題IDを受け取っても問題ありません。
+    1問ずつモードでは、プールのすべての問題が対象です（2026-11-16 に有料プランをやめ、すべて無料にした）。
+    どの問題の解説を見てもよいので、問題IDを受け取っても問題ありません。
+    ただし、正解・解説を返すのは「その問題に答えたあと」だけです（先に正解を送らない。CLAUDE.md の「絶対に守るルール」1）。
 
   ■ 保存するもの
     - 解答の記録（AnswerHistory）を1行。mode は "single"、受験（attemptId）はなし
@@ -25,10 +26,10 @@ import { parseAnswers } from "../../../shared/answers";
 import { rowsToOvercome } from "../../../shared/single-mode";
 import type { Schema } from "../../data/resource";
 import { getBodies, getKeys, listHistory, markOvercome, putModelItem, tableName } from "../_lib/db";
-import { requirePremium } from "../_lib/premium";
+import { requireSub } from "../_lib/identity";
 
 export const handler: Schema["submitSingle"]["functionHandler"] = async (event) => {
-  const sub = await requirePremium(event.identity);
+  const sub = requireSub(event.identity);
   const { questionId, chosen: rawChosen } = event.arguments;
 
   // 問題がなければ getBodies がエラーにする。選んだ答えは、その問題の選択肢の範囲かを確かめる

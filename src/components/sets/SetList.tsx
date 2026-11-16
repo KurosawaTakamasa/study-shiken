@@ -3,15 +3,14 @@
   ================================================================
   SetList：セット一覧（模擬試験・練習で共通）
   ================================================================
-  セット名・問題数・標準の試験時間・無料／有料・前回の得点を、カードの形で並べます
+  セット名・問題数・標準の試験時間・前回の得点を、カードの形で並べます
   （docs/spec/03-features.md 3章、見た目は docs/design/guidelines.md）。
 
   "use client" にしているのは、「前回の得点」がログイン状態やブラウザの保存場所によって変わり、
   ブラウザで読む必要があるためです（useLastResults）。セットの情報そのものは、
   ページ（サーバー側）が sets.json から読んで、props で渡します。
 
-  有料セットにも、だれでも開始画面までは進めます。開始画面で、ゲストにはログインを、
-  有料会員でない人には案内を出し、サーバー（Lambda）でも権利を確かめます。
+  2026-11-16 に有料プランをやめ、すべてのセットを無料にしたので、「無料／有料」の印は出しません。
 */
 
 import Link from "next/link";
@@ -27,7 +26,6 @@ export type SetListItem = {
   title: string;
   questionCount: number;
   minutes: number | null;
-  isFree: boolean;
 };
 
 /*
@@ -82,17 +80,7 @@ export function SetList({ sets }: { sets: SetListItem[] }) {
               className="flex h-full min-h-11 flex-col gap-2 rounded-lg border border-line bg-paper p-4 shadow-sm transition-colors hover:border-navy focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel sm:p-5"
               data-set-id={s.id}
             >
-              <span className="flex items-start justify-between gap-2">
-                <span className="text-lg font-bold text-navy">{s.title}</span>
-                {/* 無料・有料は、色だけでなく文字と記号で示す（色の見分けにくい人にも伝わるように） */}
-                <span
-                  className={`shrink-0 rounded-full border px-2 py-0.5 text-xs font-bold ${
-                    s.isFree ? "border-ok text-ok" : "border-line text-sub"
-                  }`}
-                >
-                  {s.isFree ? "無料" : "🔒 有料"}
-                </span>
-              </span>
+              <span className="text-lg font-bold text-navy">{s.title}</span>
 
               <span className="text-sm text-sub">
                 {s.questionCount}問・{s.minutes === null ? "時間制限なし" : `${s.minutes}分`}

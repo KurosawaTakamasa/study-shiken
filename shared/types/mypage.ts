@@ -23,13 +23,9 @@ export type AttemptRow = {
   submittedAt: string; //    ISO 形式
 };
 
-/**
- * Lambda getMyStats の返り値。
- * 有料会員でない人には、直近1回の受験だけを入れ、ほかは空にします（premium: false）。
- */
+/** Lambda getMyStats の返り値 */
 export type MyStats = {
-  premium: boolean; //                                  今、有料会員か（サーバーで確かめたもの）
-  attempts: AttemptRow[]; //                            受験の履歴（新しい順）。無料会員は直近1回だけ
+  attempts: AttemptRow[]; //                            受験の履歴（新しい順）
   mockTrend: { attemptId: string; submittedAt: string; score: number; title: string }[]; // 模擬試験の得点（古い順）
   bySubCategory: CategoryStat<SubCategory>[]; //        細かい分野別の正答率（苦手な順）
   byDifficulty: CategoryStat<`${Difficulty}`>[]; //    難易度別の正答率（苦手な順）
@@ -39,28 +35,20 @@ export type MyStats = {
 
 /**
  * Lambda getReview の返り値（過去の受験の見直し）。
- *   full    … 提出したときと同じ結果（正解・解説つき）。結果画面（ResultScreen）でそのまま表示できる
- *   summary … 得点と正誤だけ（解説なし。無料会員の、有料セットの直近1回）
- * 見せられない受験（無料会員の、直近1回より前）は、Lambda がエラー（「有料会員になると…」）を返します。
+ * 提出したときと同じ結果（正解・解説つき）で、結果画面（ResultScreen）でそのまま表示できる形です。
  */
-export type ReviewResponse =
-  | {
-      level: "full";
-      attemptId: string;
-      setId: string;
-      title: string;
-      late: boolean;
-      result: GradeResult;
-      bodies: QuestionBody[];
-      keys: QuestionKey[];
-      durationSec: number;
-      submittedAt: string;
-    }
-  | {
-      level: "summary";
-      attempt: AttemptRow;
-      questions: { no: number; questionId: string; chosen: string | null; correct: boolean }[];
-    };
+export type ReviewResponse = {
+  level: "full"; // 以前は、得点と正誤だけの "summary" もあった（有料プランをやめたのでなくした）
+  attemptId: string;
+  setId: string;
+  title: string;
+  late: boolean;
+  result: GradeResult;
+  bodies: QuestionBody[];
+  keys: QuestionKey[];
+  durationSec: number;
+  submittedAt: string;
+};
 
 /** 本人の設定（UserSettings のうち、画面に出す項目） */
 export type MySettings = {

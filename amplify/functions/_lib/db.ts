@@ -27,7 +27,6 @@ import {
   type ScanCommandOutput,
 } from "@aws-sdk/lib-dynamodb";
 
-import type { EntitlementLike } from "../../../shared/entitlement";
 import type { HistoryRow, QuestionMeta } from "../../../shared/single-mode";
 import type { Choice, QuestionBody, QuestionKey } from "../../../shared/types/question";
 
@@ -60,7 +59,7 @@ export type ExamSetItem = {
   title: string;
   minutes: number | null; // 標準の試験時間。練習は制限なしなので null
   questionIds: string[];
-  isFree: boolean;
+  isFree: boolean; // 有料プランがあったころの「無料セットか」。今はすべて無料なので使っていない
 };
 
 /** セットを1件読む。なければ undefined */
@@ -139,15 +138,6 @@ export async function getKeys(ids: string[]): Promise<QuestionKey[]> {
     choiceNotes: k.choiceNotes,
     ...(k.traceTable ? { traceTable: k.traceTable } : {}),
   })) as QuestionKey[];
-}
-
-/**
- * 利用者の権利（Entitlement）を読む。まだ一度も購入していなければ null。
- * Entitlement の id は、利用者の sub そのもの（02-data-model.md 2-1）。
- */
-export async function getEntitlement(sub: string): Promise<EntitlementLike> {
-  const res = await ddb.send(new GetCommand({ TableName: tableName("TABLE_ENTITLEMENT"), Key: { id: sub } }));
-  return (res.Item as EntitlementLike) ?? null;
 }
 
 /** DynamoDB に保存されている解答セッション（ExamSession）の項目 */

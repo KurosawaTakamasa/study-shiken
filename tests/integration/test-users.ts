@@ -2,12 +2,13 @@
   ================================================================
   認可のテスト用の利用者を、sandbox の Cognito に用意する
   ================================================================
-  テストでは「無料会員 A」「有料会員 P」「別の利用者 B」の3人を使います。
+  テストでは「ログインした利用者 A」と「別の利用者 B」などを使います（他人のデータを読めないかを確かめるため）。
+  2026-11-16 に有料プランをやめたので、以前あった「有料会員にする」関数（setPremium）はなくしました。
   毎回、管理者の操作（AdminCreateUser など）で作り、パスワードもその場で決めた値に設定し直します。
   確認メールは送りません（MessageAction: "SUPPRESS"）。
 
   ■ 使い捨ての利用者（M6）
-    退会のテストは利用者そのものを消すので、上の3人とは別に、毎回新しい「使い捨て」の利用者を作ります
+    退会のテストは利用者そのものを消すので、上の利用者とは別に、毎回新しい「使い捨て」の利用者を作ります
     （createDisposableUser）。メールアドレスは "kamokub-test-disposable-" で始まり、後片付け
     （deleteDisposableUser）はこの印のある利用者だけを消します。統合テストと E2E の両方で使います。
 
@@ -32,7 +33,7 @@ import {
   ListUsersCommand,
 } from "@aws-sdk/client-cognito-identity-provider";
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
-import { DeleteCommand, DynamoDBDocumentClient, PutCommand } from "@aws-sdk/lib-dynamodb";
+import { DynamoDBDocumentClient } from "@aws-sdk/lib-dynamodb";
 
 import { readAmplifyOutputs } from "../../scripts/lib/amplify-outputs";
 
@@ -139,7 +140,7 @@ export async function addToAdminGroup(email: string): Promise<void> {
   await cognito.send(new AdminAddUserToGroupCommand({ UserPoolId: userPoolId, Username: username, GroupName: "admin" }));
 }
 
-/** DynamoDB を直接読み書きする道具（テストで、権利や締め切りを書き換えるため） */
+/** DynamoDB を直接読み書きする道具（テストで、締め切りや投稿の回数を書き換えるため） */
 export function adminDdb() {
   const outputs = sandboxOutputs();
   return {
@@ -148,40 +149,12 @@ export function adminDdb() {
   };
 }
 
-/**
- * 利用者の権利を設定する。
- *
- * @param sub 利用者の sub
- * @param premium true なら3か月パックを持っている状態、false なら権利なし
- */
-export async function setPremium(sub: string, premium: boolean): Promise<void> {
-  const { ddb, tables } = adminDdb();
-  if (!premium) {
-    await ddb.send(new DeleteCommand({ TableName: tables.Entitlement, Key: { id: sub } }));
-    return;
-  }
-  const now = new Date();
-  await ddb.send(
-    new PutCommand({
-      TableName: tables.Entitlement,
-      Item: {
-        id: sub,
-        userId: sub,
-        passExpiresAt: new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString(),
-        createdAt: now.toISOString(),
-        updatedAt: now.toISOString(),
-        __typename: "Entitlement",
-      },
-    }),
-  );
-}
-
 // ---------------------------------------------------------------
 // 退会のテストで使う「使い捨て」の利用者（M6。統合テストと E2E の両方で使う）
 // ---------------------------------------------------------------
 /*
   退会のテストは、利用者そのものを消してしまいます。ensureTestUser で作る共有の利用者
-  （"a"・"p"・e2e・e2e-a11y など）を退会させると、ほかのテストが動かなくなるので、
+  （"a"・"b"・e2e・e2e-a11y など）を退会させると、ほかのテストが動かなくなるので、
   退会のテストでは、毎回ちがうメールアドレスの「使い捨て」の利用者を作ります。
   統合テスト（tests/integration/delete-account.test.ts）と E2E（tests/e2e/account-delete.spec.ts）の
   どちらも、ここの関数を使います。
@@ -195,7 +168,6 @@ export type DisposableUser = TestUser & { username: string };
 
 /**
  * 使い捨ての利用者を新しく作る（メールアドレスは毎回ちがう）。
- * 権利（有料会員かどうか）は設定しないので、無料会員になる。
  *
  * 名前が DISPOSABLE_PREFIX（kamokub-test-disposable-）で始まるので、
  * 片付けに失敗して残っても、Cognito のコンソールで見分けられます。

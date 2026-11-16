@@ -5,7 +5,6 @@
   ここでは、DB や画面に触れない「計算」の部分だけを、細かい場合分けで確かめます。
     - tallyAnswers   … 細かい分野別・難易度別の正答率と、苦手な順の並び
     - wrongQuestions … 間違えた問題の一覧（克服していない → 克服済み、新しい順）
-    - reviewPolicy   … 過去の受験の見直しで、どこまで見せるか（無料会員の抜け道がないこと）
     - examCountdown  … 受験日まであと何日か（日本の日付で数える）
     - parseExamDate  … 画面から届いた受験日の確認
     - parseFontScale … 画面から届いた文字の大きさ（%）の確認（M5）
@@ -19,7 +18,6 @@ import {
   FONT_SCALE_LIMITS,
   parseExamDate,
   parseFontScale,
-  reviewPolicy,
   tallyAnswers,
   wrongQuestions,
 } from "./my-stats";
@@ -165,33 +163,6 @@ describe("wrongQuestions（間違えた問題の一覧）", () => {
 
   it("まちがえた記録がなければ空", () => {
     expect(wrongQuestions([row("alg-0001", true, 1)], metas)).toEqual([]);
-  });
-});
-
-// ---------------------------------------------------------------
-// reviewPolicy
-// ---------------------------------------------------------------
-
-describe("reviewPolicy（過去の受験の見直しで、どこまで見せるか）", () => {
-  it("有料会員は、どの受験も full（無料・有料のセット、直近かどうかに関係なく）", () => {
-    for (const isLatest of [true, false]) {
-      for (const setIsFree of [true, false]) {
-        expect(reviewPolicy({ premium: true, isLatest, setIsFree })).toBe("full");
-      }
-    }
-  });
-
-  it("無料会員の直近1回：無料セットなら full", () => {
-    expect(reviewPolicy({ premium: false, isLatest: true, setIsFree: true })).toBe("full");
-  });
-
-  it("無料会員の直近1回：有料セットなら summary（解約したあとに、有料セットの解説を見られる抜け道を作らない）", () => {
-    expect(reviewPolicy({ premium: false, isLatest: true, setIsFree: false })).toBe("summary");
-  });
-
-  it("無料会員の、直近1回より前の受験は denied（無料セットでも）", () => {
-    expect(reviewPolicy({ premium: false, isLatest: false, setIsFree: true })).toBe("denied");
-    expect(reviewPolicy({ premium: false, isLatest: false, setIsFree: false })).toBe("denied");
   });
 });
 

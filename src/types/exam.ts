@@ -11,7 +11,6 @@ export type ExamSetForClient = {
   title: string;
   mode: ExamMode;
   minutes: number;
-  isFree?: boolean;
   bodies: QuestionBody[]; // 出題順の問題本文
 };
 

@@ -458,3 +458,19 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - IndexNow（Bing・Yandex などに、ページが増えた・変わったことを知らせるしくみ）：鍵のファイル `public/<鍵>.txt` と
     `npm run seo:indexnow`（本番の sitemap.xml の URL をまとめて送る）。本番に新しいページを入れたあとに手で実行する。
   - 開発者の手作業（Google）：Search Console で sitemap を送り直す、トップページの「URL 検査」で再クロールを頼む（新しいマークを早く反映させるため）。
+
+- 2026-11-16 有料プランをやめ、すべて無料にした（開発者の決定。いずれまた有料にする予定）
+  - 有料プランがあったころのコードは、ブランチ `paid-version`（`4679f51`）に残して GitHub に push した。自動でデプロイされないことを確認済み（Amplify の自動ブランチ作成は off）。
+  - 削除：Stripe の Lambda（createCheckoutSession・createPortalSession・stripeWebhook・passExpiryNotice）、`/pricing`・`/pricing/success`・`/legal/tokushoho`、
+    権利の判定（`shared/entitlement.ts`・`_lib/premium.ts` ほか）、`shared/billing.ts`・`money.ts`・`pass-notice.ts`・`playground-limit.ts`、
+    `scripts/stripe-setup.ts`・`dev-set-entitlement.ts`・`scripts/lib/amplify-secrets.ts`、パッケージ `stripe`・`@aws-sdk/client-lambda`・`@aws-sdk/client-ssm`。
+  - 動き：どのセットもだれでも（ゲストも）解ける。1問ずつ・解き直し・誤り報告と評価はログインした人なら使える。マイページは全部の項目を出す（プランの欄はなし）。
+    getReview は本人の受験ならどれでも解説つき。退会は Stripe の手順を外した。/playground の1日5回の制限を外した。
+  - DB の Entitlement・PassPurchase・ProcessedStripeEvent のテーブルは、定義を消すと本番のテーブルが中身ごと消えるので残した（開発者の決定）。退会のときは古い記録も消す。
+  - 利用規約（第3条を「料金：無料」に、条の番号を詰めた）とプライバシーポリシー（Stripe・有料プランの記述を外した）を改定。改定日 2026年11月16日（`LEGAL_REVISED`）。
+  - 仕様書：04-billing.md の冒頭に「停止中」と戻し方、ほかの仕様書と CLAUDE.md・スキル kamokub-dev も今の動きに合わせた。
+  - 確認：lint・単体テスト506本・build、sandbox に反映して結合テスト52本・E2E 94本が通過。
+  - 開発者の手作業（main に反映したあと）：Stripe の本番モードの Webhook（main の stripeWebhook の URL）を無効にするか削除する（Lambda がなくなり、届くと失敗し続けるため）。
+    Amplify の秘密の値 STRIPE_SECRET_KEY・STRIPE_WEBHOOK_SECRET、環境変数 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY は使われなくなった（残しても害はない）。
+    Search Console で、消えたページ（/pricing・/legal/tokushoho）は 404 になる。
+  - 残り：sandbox に、前のテストの利用者（有料会員の役など）と、その Entitlement が残っている（害はない）。

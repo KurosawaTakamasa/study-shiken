@@ -1,8 +1,8 @@
 /*
   ================================================================
-  Lambda getRetryQuestions：間違えた問題の解き直し（有料会員のみ）
+  Lambda getRetryQuestions：間違えた問題の解き直し（ログインした人）
   ================================================================
-  だれが呼べるか：有料会員
+  だれが呼べるか：ログインしている人（本人の解答の記録から問題を選ぶため）
   受け取るもの：なし（だれの記録かは、ログイン情報の sub で決める）
   返すもの：
     total     … 解き直しの対象（まちがえたまま、まだ克服していない問題）の数
@@ -15,10 +15,10 @@
 import { retryQuestionIds, SINGLE_BATCH_SIZE } from "../../../shared/single-mode";
 import type { Schema } from "../../data/resource";
 import { getBodies, listHistory } from "../_lib/db";
-import { requirePremium } from "../_lib/premium";
+import { requireSub } from "../_lib/identity";
 
 export const handler: Schema["getRetryQuestions"]["functionHandler"] = async (event) => {
-  const sub = await requirePremium(event.identity);
+  const sub = requireSub(event.identity);
 
   const ids = retryQuestionIds(await listHistory(sub));
   /*

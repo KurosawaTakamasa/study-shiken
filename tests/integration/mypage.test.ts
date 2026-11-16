@@ -4,16 +4,17 @@
   ================================================================
   docs/spec/03-features.md 4-2・4-3 と、amplify/data/resource.ts の getReview・getMyStats・updateMySettings を確かめます。
 
+    2026-11-16 に有料プランをやめ、すべて無料にしました。それまでの「無料会員は直近1回だけ」
+    「解約したあとは summary（解説なし）」といった区別はなくなり、ログインした人ならだれでも
+    自分の記録をすべて見られます（以前の版はブランチ paid-version に残しています）。
+
     1. getReview（過去の受験の見直し）
        - 他人の受験は「見つかりません」（中身は返らない）
-       - 無料会員：直近1回が無料セットなら full（正解・解説あり）
-                   直近1回が有料セット（有料会員のときに解いて、あとで権利が切れた）なら summary（解説なし）
-                   それより前の受験は「有料会員になると…」で断られる
-       - 有料会員：前の受験も full
+       - 自分の受験は、直近でないものも、以前の有料セットのものも full（正解・解説あり）
     2. getMyStats（マイページの成績）
-       - 無料会員：premium false・直近1回だけ・ほかは空
-       - 有料会員：履歴が新しい順、模擬試験の得点の推移、分野別・難易度別の正答率、間違えた問題が入る
-       - どちらも、正解・解説（QuestionKey）の中身は含まれない
+       - 履歴が新しい順、模擬試験の得点の推移、分野別・難易度別の正答率、間違えた問題が入る
+       - 有料会員かどうかを表す premium の項目は、もう返さない
+       - 正解・解説（QuestionKey）の中身は含まれない
     3. updateMySettings（受験日の保存）
        - 正しい日付は保存され、本人の UserSettings で読める（他人からは読めない）
        - 形の誤り・過去の日付は断られる。null で削除できる。ゲストは呼べない
@@ -41,14 +42,14 @@ import outputs from "../../amplify_outputs.json";
 import { addDays, jstDate } from "../../shared/date";
 import type { MyStats, ReviewResponse } from "../../shared/types/mypage";
 
-import { ensureTestUser, setPremium, type TestUser } from "./test-users";
+import { ensureTestUser, type TestUser } from "./test-users";
 
 Amplify.configure(outputs);
 const client = generateClient<Schema>();
 
-const FREE_SET = "mock-01"; //       無料セット（模擬試験 第1回。20問）
-const PAID_SET = "mock-02"; //       有料セット（模擬試験 第2回）
-const PRACTICE_SET = "practice-01"; // 無料の練習（5問。得点なし）
+const FIRST_SET = "mock-01"; //       模擬試験 第1回（20問）
+const SECOND_SET = "mock-02"; //      模擬試験 第2回（以前は有料セットだった）
+const PRACTICE_SET = "practice-01"; // 練習（5問。得点なし）
 
 /** API の結果からデータを取り出す。エラーなら例外にする（Lambda のメッセージ付き） */
 function unwrap(res: { data?: unknown; errors?: { message: string }[] }): Record<string, unknown> {
@@ -109,17 +110,15 @@ async function myStats(): Promise<MyStats> {
 /** 正解・解説（QuestionKey）にだけある項目の名前。これが JSON に含まれていたら、解説が漏れている */
 const KEY_FIELDS = /"aim"|"choiceNotes"|"expl"|"traceTable"/;
 
-let free: TestUser; //    無料会員
-let premium: TestUser; // 有料会員
-let other: TestUser; //   別の利用者（有料会員）
+/*
+  有料プランがなくなったので、「無料会員」「有料会員」の区別はありません。
+  ログインした利用者と、「他人のデータを読めないか」を確かめるための別の利用者の2人を使います。
+*/
+let member: TestUser; // ログインした利用者
+let other: TestUser; //  別の利用者
 
 beforeAll(async () => {
-  [free, premium, other] = await Promise.all([
-    ensureTestUser("mypage-free"),
-    ensureTestUser("mypage-premium"),
-    ensureTestUser("mypage-other"),
-  ]);
-  await Promise.all([setPremium(free.sub, false), setPremium(premium.sub, true), setPremium(other.sub, true)]);
+  [member, other] = await Promise.all([ensureTestUser("mypage-member"), ensureTestUser("mypage-other")]);
 }, 60_000);
 
 // ---------------------------------------------------------------
@@ -128,8 +127,8 @@ beforeAll(async () => {
 
 describe("getReview：他人の受験", () => {
   it("他人の受験IDを指定しても「見つかりません」で、中身は返らない", async () => {
-    await loginAs(premium);
-    const { attemptId } = await solve(FREE_SET, Array(20).fill("ア"));
+    await loginAs(member);
+    const { attemptId } = await solve(FIRST_SET, Array(20).fill("ア"));
 
     await loginAs(other);
     const res = await client.queries.getReview({ attemptId });
@@ -151,19 +150,30 @@ describe("getReview：他人の受験", () => {
   });
 });
 
-describe("getReview と getMyStats：無料会員", () => {
-  let older: string; //  無料セットの受験（あとで「それより前」になる）
-  let latest: string; // 有料セットの受験（有料会員のときに解き、そのあと権利が切れた）
+describe("getReview と getMyStats：ログインした利用者", () => {
+  let first: { attemptId: string; score: number | null; submittedAt: string }; //  全部「ア」
+  let second: { attemptId: string; score: number | null; submittedAt: string }; // 全部まちがえる
+  let practice: { attemptId: string; score: number | null; submittedAt: string }; // 練習（得点なし）
 
-  it("直近1回が無料セットなら full（正解・解説あり）", async () => {
-    await loginAs(free);
-    older = (await solve(FREE_SET, Array(20).fill("ア"))).attemptId;
+  beforeAll(async () => {
+    await loginAs(member);
+    first = await solve(FIRST_SET, Array(20).fill("ア"));
+    // 2回目は、全部わざとまちがえる（間違えた問題の一覧に、必ず出るように）
+    second = await solve(SECOND_SET, questionIdsOf(SECOND_SET).map(wrongAnswerOf));
+    practice = await solve(PRACTICE_SET, Array(5).fill("ア"), null);
+  }, 120_000);
 
-    const r = await review(older);
+  /*
+    以前は、無料会員は「直近1回」しか見直せませんでした。今はだれでも、自分の受験ならすべて
+    正解・解説つき（full）で見直せます。直近でない1回目の受験で、それを確かめます。
+  */
+  it("直近でない前の受験も full（正解・解説あり）", async () => {
+    await loginAs(member);
+    const r = await review(first.attemptId);
     expect(r.level).toBe("full");
     if (r.level !== "full") return;
-    expect(r.attemptId).toBe(older);
-    expect(r.setId).toBe(FREE_SET);
+    expect(r.attemptId).toBe(first.attemptId);
+    expect(r.setId).toBe(FIRST_SET);
     expect(r.bodies).toHaveLength(20);
     expect(r.keys).toHaveLength(20);
     // 正解・解説が本当に入っている（結果画面でそのまま表示できる）
@@ -171,70 +181,8 @@ describe("getReview と getMyStats：無料会員", () => {
     expect(r.result.questions).toHaveLength(20);
   });
 
-  it("直近1回が有料セット（解いたあとで権利が切れた）なら summary で、解説は含まれない", async () => {
-    // 有料会員のときに有料セットを解く
-    await setPremium(free.sub, true);
-    await loginAs(free);
-    latest = (await solve(PAID_SET, Array(20).fill("ア"))).attemptId;
-    // 権利が切れて、無料会員に戻る
-    await setPremium(free.sub, false);
-
-    const r = await review(latest);
-    expect(r.level).toBe("summary");
-    if (r.level !== "summary") return;
-    expect(r.attempt.attemptId).toBe(latest);
-    expect(r.attempt.setId).toBe(PAID_SET);
-    expect(r.questions).toHaveLength(20);
-    // 解約したあとに、有料セットの解説を見られる抜け道を作らない
-    expect(JSON.stringify(r)).not.toMatch(KEY_FIELDS);
-    expect(r).not.toHaveProperty("keys");
-    expect(r).not.toHaveProperty("bodies");
-  });
-
-  it("直近1回より前の受験は「有料会員になると」で断られる（無料セットでも）", async () => {
-    await loginAs(free);
-    await expect(review(older)).rejects.toThrow(/有料会員になると/);
-  });
-
-  it("getMyStats：premium false・直近1回の受験だけ・ほかは空。解説は含まれない", async () => {
-    await loginAs(free);
-    const s = await myStats();
-    expect(s.premium).toBe(false);
-    expect(s.attempts).toHaveLength(1);
-    expect(s.attempts[0].attemptId).toBe(latest);
-    expect(s.mockTrend).toEqual([]);
-    expect(s.bySubCategory).toEqual([]);
-    expect(s.byDifficulty).toEqual([]);
-    expect(s.wrong).toEqual([]);
-    expect(s.answeredCount).toBe(0);
-    expect(JSON.stringify(s)).not.toMatch(KEY_FIELDS);
-  });
-});
-
-describe("getReview と getMyStats：有料会員", () => {
-  let first: { attemptId: string; score: number | null; submittedAt: string }; //  全部「ア」
-  let second: { attemptId: string; score: number | null; submittedAt: string }; // 全部まちがえる
-  let practice: { attemptId: string; score: number | null; submittedAt: string }; // 練習（得点なし）
-
-  beforeAll(async () => {
-    await loginAs(premium);
-    first = await solve(FREE_SET, Array(20).fill("ア"));
-    // 2回目は、全部わざとまちがえる（間違えた問題の一覧に、必ず出るように）
-    second = await solve(PAID_SET, questionIdsOf(PAID_SET).map(wrongAnswerOf));
-    practice = await solve(PRACTICE_SET, Array(5).fill("ア"), null);
-  }, 120_000);
-
-  it("前の受験（直近でない・有料セットでない）も full", async () => {
-    await loginAs(premium);
-    const r = await review(first.attemptId);
-    expect(r.level).toBe("full");
-    if (r.level !== "full") return;
-    expect(r.keys).toHaveLength(20);
-    expect(r.keys[0].aim).toBeTruthy();
-  });
-
-  it("有料セットの受験も full", async () => {
-    await loginAs(premium);
+  it("以前の有料セット（模擬試験 第2回）の受験も full", async () => {
+    await loginAs(member);
     const r = await review(second.attemptId);
     expect(r.level).toBe("full");
     if (r.level !== "full") return;
@@ -242,9 +190,10 @@ describe("getReview と getMyStats：有料会員", () => {
   });
 
   it("getMyStats：履歴は新しい順、得点の推移・分野別・難易度別・間違えた問題が入る。解説は含まれない", async () => {
-    await loginAs(premium);
+    await loginAs(member);
     const s = await myStats();
-    expect(s.premium).toBe(true);
+    // 有料プランをやめたので、有料会員かどうか（premium）はもう返さない
+    expect(s).not.toHaveProperty("premium");
 
     // 履歴：今回の3回が入っていて、新しい順（提出日時の降順）
     const ids = s.attempts.map((a) => a.attemptId);
@@ -279,8 +228,8 @@ describe("getReview と getMyStats：有料会員", () => {
 
     // 間違えた問題：2回目で全部まちがえたので、その20問が入る（克服していないもの）
     const wrongIds = new Set(s.wrong.map((w) => w.questionId));
-    for (const id of questionIdsOf(PAID_SET)) expect(wrongIds.has(id)).toBe(true);
-    expect(s.wrong.find((w) => w.questionId === questionIdsOf(PAID_SET)[0])?.overcome).toBe(false);
+    for (const id of questionIdsOf(SECOND_SET)) expect(wrongIds.has(id)).toBe(true);
+    expect(s.wrong.find((w) => w.questionId === questionIdsOf(SECOND_SET)[0])?.overcome).toBe(false);
 
     // 解いた問題の数（のべ）：今回だけで 20＋20＋5 問
     expect(s.answeredCount).toBeGreaterThanOrEqual(45);
@@ -299,24 +248,24 @@ describe("updateMySettings（受験日の保存）", () => {
   const fromToday = (days: number) => addDays(jstDate(new Date()), days);
 
   it("正しい日付は保存され、本人の UserSettings（id は sub）で読める", async () => {
-    await loginAs(free);
+    await loginAs(member);
     const date = fromToday(30);
     const res = unwrap(await client.mutations.updateMySettings({ examDate: date }));
     expect(res.examDate).toBe(date);
 
-    const settings = await client.models.UserSettings.get({ id: free.sub });
+    const settings = await client.models.UserSettings.get({ id: member.sub });
     expect(settings.data?.examDate).toBe(date);
   });
 
   it("他人の UserSettings は読めない", async () => {
     await loginAs(other);
-    const settings = await client.models.UserSettings.get({ id: free.sub });
+    const settings = await client.models.UserSettings.get({ id: member.sub });
     expect(settings.data ?? null).toBeNull();
   });
 
   it("形の誤り・存在しない日付・過去の日付・2年より先は断られ、保存済みの値は変わらない", async () => {
-    await loginAs(free);
-    const before = (await client.models.UserSettings.get({ id: free.sub })).data?.examDate;
+    await loginAs(member);
+    const before = (await client.models.UserSettings.get({ id: member.sub })).data?.examDate;
     expect(before).toBeTruthy();
 
     const call = (examDate: string) => client.mutations.updateMySettings({ examDate }).then(unwrap);
@@ -325,15 +274,15 @@ describe("updateMySettings（受験日の保存）", () => {
     await expect(call(fromToday(-1))).rejects.toThrow(/今日より前/);
     await expect(call(fromToday(731))).rejects.toThrow(/2年以内/);
 
-    const after = (await client.models.UserSettings.get({ id: free.sub })).data?.examDate;
+    const after = (await client.models.UserSettings.get({ id: member.sub })).data?.examDate;
     expect(after).toBe(before);
   });
 
   it("null を送ると、受験日を削除できる", async () => {
-    await loginAs(free);
+    await loginAs(member);
     const res = unwrap(await client.mutations.updateMySettings({ examDate: null }));
     expect(res.examDate).toBeNull();
-    const settings = await client.models.UserSettings.get({ id: free.sub });
+    const settings = await client.models.UserSettings.get({ id: member.sub });
     expect(settings.data?.examDate ?? null).toBeNull();
   });
 
@@ -351,7 +300,7 @@ describe("updateMySettings（受験日の保存）", () => {
     ["deleteUserSettings", `mutation { deleteUserSettings(input: {id: "x"}) { id } }`],
   ]) {
     it(`クライアントから直接書き込む API はない：${name}`, async () => {
-      await loginAs(free);
+      await loginAs(member);
       await expect(client.graphql({ query })).rejects.toBeTruthy();
     });
   }
@@ -366,19 +315,19 @@ describe("updateFontScale（文字の大きさの保存）", () => {
 
   /** 本人の UserSettings を直接読む（Lambda の返り値だけでなく、本当に保存されたかを確かめるため） */
   async function stored() {
-    const res = await client.models.UserSettings.get({ id: free.sub });
+    const res = await client.models.UserSettings.get({ id: member.sub });
     return { examDate: res.data?.examDate ?? null, fontScale: res.data?.fontScale ?? null };
   }
 
   it("fontScale を保存して読める（返り値は保存後の設定）", async () => {
-    await loginAs(free);
+    await loginAs(member);
     const res = unwrap(await client.mutations.updateFontScale({ fontScale: 120 }));
     expect(res.fontScale).toBe(120);
     expect((await stored()).fontScale).toBe(120);
   });
 
   it("範囲の外・10刻みでない値（75・155・85）は断られ、保存済みの値は変わらない", async () => {
-    await loginAs(free);
+    await loginAs(member);
     for (const bad of [75, 155, 85]) {
       await expect(client.mutations.updateFontScale({ fontScale: bad }).then(unwrap)).rejects.toThrow(
         /80〜150 の 10 刻み/,
@@ -388,7 +337,7 @@ describe("updateFontScale（文字の大きさの保存）", () => {
   });
 
   it("fontScale だけを保存しても、examDate は消えない", async () => {
-    await loginAs(free);
+    await loginAs(member);
     const date = fromToday(45);
     unwrap(await client.mutations.updateMySettings({ examDate: date }));
 
@@ -399,7 +348,7 @@ describe("updateFontScale（文字の大きさの保存）", () => {
   });
 
   it("examDate だけを保存しても、fontScale は消えない", async () => {
-    await loginAs(free);
+    await loginAs(member);
     const date = fromToday(60);
     const res = unwrap(await client.mutations.updateMySettings({ examDate: date }));
     expect(res).toEqual({ examDate: date, fontScale: 140 });
@@ -407,14 +356,14 @@ describe("updateFontScale（文字の大きさの保存）", () => {
   });
 
   it("examDate に null を送ると受験日だけが消え、fontScale は残る", async () => {
-    await loginAs(free);
+    await loginAs(member);
     const res = unwrap(await client.mutations.updateMySettings({ examDate: null }));
     expect(res).toEqual({ examDate: null, fontScale: 140 });
     expect(await stored()).toEqual({ examDate: null, fontScale: 140 });
   });
 
   it("fontScale に null を送ると文字の大きさだけが消え、examDate は残る", async () => {
-    await loginAs(free);
+    await loginAs(member);
     const date = fromToday(30);
     unwrap(await client.mutations.updateMySettings({ examDate: date }));
     const res = unwrap(await client.mutations.updateFontScale({ fontScale: null }));

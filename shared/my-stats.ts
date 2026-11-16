@@ -6,7 +6,6 @@
 
     tallyAnswers     … 解答の記録から、細かい分野別・難易度別の正答率を出す（苦手が一目で分かるように）
     wrongQuestions   … 間違えた問題の一覧（克服済みかどうかつき）
-    reviewPolicy     … 過去の受験の「見直し」で、どこまで見せてよいか
     examCountdown    … 受験日まであと何日か（日本の日付で数える）
     parseExamDate    … 画面から届いた受験日の形を確かめる
     parseFontScale   … 画面から届いた文字の大きさ（%）を確かめる（M5）
@@ -118,36 +117,6 @@ export function wrongQuestions(
   return list.sort(
     (a, b) => Number(a.overcome) - Number(b.overcome) || b.lastWrongAt.localeCompare(a.lastWrongAt),
   );
-}
-
-// ---------------------------------------------------------------
-// 過去の受験の見直し（getReview）で、どこまで見せるか
-// ---------------------------------------------------------------
-
-/**
- * 見せ方
- *   full    … 解答・正解・解説まで見せる
- *   summary … 得点と正誤だけ見せる（解説は見せない）
- *   denied  … 見せない（「有料会員になると全履歴を振り返れます」と案内する）
- */
-export type ReviewLevel = "full" | "summary" | "denied";
-
-/**
- * 過去の受験の見直しで、どこまで見せるかを決める（03-features.md 4-2、2026-11-09 開発者の決定）。
- *
- *   有料会員                       → すべての受験を full
- *   無料会員の、直近1回の受験       → 無料セットなら full、有料セットなら summary
- *                                    （解約したあとに、有料セットの解説を無料で見られる抜け道を作らないため）
- *   無料会員の、それより前の受験     → denied
- *
- * @param input.premium 今、有料会員か（サーバーで確かめたもの）
- * @param input.isLatest その受験が、本人の一番新しい受験か
- * @param input.setIsFree その受験のセットが無料セットか
- */
-export function reviewPolicy(input: { premium: boolean; isLatest: boolean; setIsFree: boolean }): ReviewLevel {
-  if (input.premium) return "full";
-  if (!input.isLatest) return "denied";
-  return input.setIsFree ? "full" : "summary";
 }
 
 // ---------------------------------------------------------------

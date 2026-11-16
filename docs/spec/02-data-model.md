@@ -105,31 +105,33 @@ type QuestionKey = {
 
 ### 2-4. カスタム操作（Lambda で実装する API）
 
-**原則：クライアントから問題IDの一覧を受け取って、その正解を返すことはしない。** 出題する問題はサーバーが `ExamSet` やセッションから決め、権利（`shared/entitlement.ts`）を毎回確認する。
+**原則：クライアントから問題IDの一覧を受け取って、その正解を返すことはしない。** 出題する問題はサーバーが `ExamSet` やセッションから決める。
+
+> **2026-11-16 の変更**：有料プランをやめ、すべて無料にした。権利の確認（`shared/entitlement.ts`）は削除し、どのセットもだれでも（ゲストも）解ける。
+> 1問ずつモード・解き直し・誤り報告と評価はログインユーザーなら使える。`getReview` は本人の受験ならすべて解説つき、`getMyStats` は全部の項目を返す（`premium` の項目はなくした）。
+> `createCheckoutSession`・`createPortalSession` は削除した。下の表は、この変更に合わせて書き直している（有料プランがあったころの版はブランチ `paid-version`）。
 
 | 名前 | 種類 | 誰が呼べるか | 内容 |
 | --- | --- | --- | --- |
-| `getSet(setId)` | query | ゲスト・ログインユーザー | セットの本文を返す。`isFree` でなければ有料会員のみ |
-| `startSession(setId, minutes)` | mutation | ログインユーザー | 権利を確認してセッションを作り、`deadline` をサーバーの時刻で決める |
+| `getSet(setId)` | query | ゲスト・ログインユーザー | セットの本文を返す（どのセットも。`isFree` は使わない） |
+| `startSession(setId, minutes)` | mutation | ログインユーザー | セッションを作り、`deadline` をサーバーの時刻で決める |
 | `saveSession(sessionId, answers, flags)` | mutation | 本人 | 途中保存。`status` が `in_progress` かつ締め切り（`deadline`＋猶予。2-7）までのみ |
-| `submitAttempt(sessionId, answers?, flags?)` | mutation | 本人 | セッションの `setId` から問題を決めて採点し、権利を再確認してから結果・解説を返す。締め切り（2-7）を過ぎて届いた場合は、**拒否せず**、送られた解答は使わずに保存済みの解答で採点する。Attempt・AnswerHistory・UserStats を保存し、セッションを `submitted` にする（2回目は拒否） |
-| `submitGuestAttempt(setId, answers)` | mutation | ゲスト（**無料セットのみ**） | 採点して結果・解説を返す。保存はしない。シェア用の署名つきトークン（2-5）も返す |
-| `getQuestions(filter)` | query | 有料会員 | 1問ずつモード用。分野・細かい分野・難易度で絞り、未解答 → 前回まちがえた → 前回正解の順に、先頭の10問の本文を返す（問題の数と内訳も返す）。条件は決まった値だけ受け付ける |
-| `submitSingle(questionId, chosen)` | mutation | 有料会員 | 1問ずつモードの採点と解説。AnswerHistory・UserStats を保存 |
-| `getRetryQuestions()` | query | 有料会員 | 間違えた（`overcome` でない）問題の本文を、まちがえたのが古い順に10問返す。採点は `submitSingle`。正解すると、その問題のまちがいの記録をすべて `overcome = true` にする |
+| `submitAttempt(sessionId, answers?, flags?)` | mutation | 本人 | セッションの `setId` から問題を決めて採点し、結果・解説を返す。締め切り（2-7）を過ぎて届いた場合は、**拒否せず**、送られた解答は使わずに保存済みの解答で採点する。Attempt・AnswerHistory・UserStats を保存し、セッションを `submitted` にする（2回目は拒否） |
+| `submitGuestAttempt(setId, answers)` | mutation | ゲスト（どのセットも） | 採点して結果・解説を返す。保存はしない。シェア用の署名つきトークン（2-5）も返す |
+| `getQuestions(filter)` | query | ログインユーザー | 1問ずつモード用。分野・細かい分野・難易度で絞り、未解答 → 前回まちがえた → 前回正解の順に、先頭の10問の本文を返す（問題の数と内訳も返す）。条件は決まった値だけ受け付ける |
+| `submitSingle(questionId, chosen)` | mutation | ログインユーザー | 1問ずつモードの採点と解説。AnswerHistory・UserStats を保存 |
+| `getRetryQuestions()` | query | ログインユーザー | 間違えた（`overcome` でない）問題の本文を、まちがえたのが古い順に10問返す。採点は `submitSingle`。正解すると、その問題のまちがいの記録をすべて `overcome = true` にする |
 | `getDailyQuestion()` | query | ゲスト・ログインユーザー | 今日の1問の本文。有料会員は苦手分野から、それ以外は無料問題（2-6）から。採点は、無料問題ならゲストも `submitDailyQuestion`、それ以外は `submitSingle` |
 | `submitDailyQuestion(questionId, chosen)` | mutation | ゲスト・ログインユーザー | 今日の1問が無料問題のときの採点と解説。無料問題以外のIDは拒否 |
-| `getReview(attemptId)` | query | 本人 | 過去の受験の解答・正解・解説（AnswerHistory の `attemptId` GSI で取得）。有料会員は全部。無料会員は直近1回のみで、そのセットが有料なら得点と正誤だけ（解説なし。2026-11-09 開発者の決定。解約後に有料セットの解説を見られる抜け道を作らないため）。解説つきのときは、**今の正解で採点し直して**表示する（問題の正解を直したあとは、提出時の得点と違って見えることがある） |
-| `getMyStats()` | query | ログインユーザー | M9 で追加。受験の履歴（新しい順）・模擬試験の得点の推移・細かい分野別と難易度別の正答率・間違えた問題（克服済みつき）。解答の記録だけでは問題の分類が分からないので、サーバーで問題の情報と合わせて集計する。無料会員には直近1回の受験だけを返す |
+| `getReview(attemptId)` | query | 本人 | 過去の受験の解答・正解・解説（AnswerHistory の `attemptId` GSI で取得）。本人の受験なら、どれでも解説つき（2026-11-16 から。それまでは、無料会員は直近1回のみで、有料セットなら得点と正誤だけだった）。解説つきのときは、**今の正解で採点し直して**表示する（問題の正解を直したあとは、提出時の得点と違って見えることがある） |
+| `getMyStats()` | query | ログインユーザー | M9 で追加。受験の履歴（新しい順）・模擬試験の得点の推移・細かい分野別と難易度別の正答率・間違えた問題（克服済みつき）。解答の記録だけでは問題の分類が分からないので、サーバーで問題の情報と合わせて集計する（2026-11-16 からは、だれにでも全部を返す） |
 | `updateMySettings(examDate)` | mutation | ログインユーザー | M9 で追加。本人の受験日を保存（空なら削除）。`id` は必ずログイン情報の sub。日付は `shared/my-stats.ts` の `parseExamDate`（今日より前・2年より先・存在しない日付は断る） |
 | `updateFontScale(fontScale)` | mutation | ログインユーザー | M5 で追加。本人の文字の大きさ（80〜150 の10刻み、null で削除）。中身は updateMySettings と同じ Lambda。受験日と別の API にしたのは、1つの API で両方を受け取ると、送らなかった引数も null として Lambda に届き、「消す」と区別できないため（2026-11-10 に sandbox で確認） |
-| `createCheckoutSession(plan)` | mutation | ログインユーザー | 04-billing.md |
-| `createPortalSession()` | mutation | ログインユーザー | 04-billing.md |
-| `createReport(questionId, category, comment?)` / `rateQuestion(questionId, score)` | mutation | 有料会員 | 誤り報告・評価（M10）。報告は1分に1件・1日（日本の日付）10件まで、評価は制限なし（1問1件の上書きのため）。報告は保存のあと SES で `ADMIN_NOTICE_EMAIL` に通知（送れなくても報告は受け付ける） |
+| `createReport(questionId, category, comment?)` / `rateQuestion(questionId, score)` | mutation | ログインユーザー | 誤り報告・評価（M10）。報告は1分に1件・1日（日本の日付）10件まで、評価は制限なし（1問1件の上書きのため）。報告は保存のあと SES で `ADMIN_NOTICE_EMAIL` に通知（送れなくても報告は受け付ける） |
 | `createShareCard(source)` | mutation | ログインユーザー（`attemptId`）・ゲスト（署名つきトークン） | 数値は**サーバーが保存済みの Attempt か、トークンの中身から**取る（クライアントが送った数値は使わない）。1人1時間10件まで |
-| `deleteAccount()` | mutation | ログインユーザー | M6 で追加。退会（05-operations.md 5章）。引数なし（消す相手はログイン情報の sub だけで決める。引数で userId を受け取ると他人を退会させる悪用ができるため）。Stripe の Customer に退会の印を付けて月額を即時解約 → 本人のデータを削除（`Report` は `userId` を `"deleted"` に置き換え）→ 最後に Cognito のユーザーを削除。冪等（途中で失敗しても、もう一度呼べば残りが進む）。戻り値は `{ deleted: true, stripe, deletedCounts, anonymizedReports }`（`shared/account-deletion.ts`） |
+| `deleteAccount()` | mutation | ログインユーザー | M6 で追加。退会（05-operations.md 5章）。引数なし（消す相手はログイン情報の sub だけで決める。引数で userId を受け取ると他人を退会させる悪用ができるため）。本人のデータを削除（2026-11-16 までは、その前に Stripe の Customer に退会の印を付けて月額を即時解約していた）（`Report` は `userId` を `"deleted"` に置き換え）→ 最後に Cognito のユーザーを削除。冪等（途中で失敗しても、もう一度呼べば残りが進む）。戻り値は `{ deleted: true, deletedCounts, anonymizedReports }`（`shared/account-deletion.ts`） |
 
-テスト必須：無料会員が有料セットで `getSet` / `startSession` / `submitAttempt` を呼んでも本文・解説が返らない。他人の `sessionId` / `attemptId` を指定しても何も返らない。締め切りを過ぎて送られた解答が採点に使われない。
+テスト必須：他人の `sessionId` / `attemptId` を指定しても何も返らない。締め切りを過ぎて送られた解答が採点に使われない。
 
 ### 2-5. ゲストの結果の扱い
 

@@ -1,7 +1,6 @@
 /*
   shared/account-deletion.ts の単体テスト。
-  退会の Lambda が「Stripe で解約するか」「支払いフォームがもう閉じているか」「見つからないエラーを成功とみなすか」
-  「25件ずつに分けるか」を正しく判断できることと、手順名・画面のメッセージ・索引の名前の決まりを確かめます。
+  退会の Lambda が「25件ずつに分けるか」を正しく判断できることと、手順名・画面のメッセージ・索引の名前の決まりを確かめます。
 */
 import { describe, expect, it } from "vitest";
 
@@ -9,47 +8,9 @@ import {
   chunk,
   DELETE_ACCOUNT_FAILED_MESSAGE,
   DELETED_USER_ID,
-  isCheckoutSessionClosed,
-  isStripeResourceMissing,
-  shouldCancelSubscription,
   toKebabCase,
   USER_ID_INDEX,
 } from "./account-deletion";
-
-describe("shouldCancelSubscription", () => {
-  it("続いている契約（active・trialing・past_due・unpaid・incomplete・paused）は解約する", () => {
-    for (const s of ["active", "trialing", "past_due", "unpaid", "incomplete", "paused"]) {
-      expect(shouldCancelSubscription(s)).toBe(true);
-    }
-  });
-
-  it("もう終わっている契約（canceled・incomplete_expired）は解約しない", () => {
-    expect(shouldCancelSubscription("canceled")).toBe(false);
-    expect(shouldCancelSubscription("incomplete_expired")).toBe(false);
-  });
-
-  it("状態が分からないときは、引き落としが続かないように解約する側に倒す", () => {
-    expect(shouldCancelSubscription(null)).toBe(true);
-    expect(shouldCancelSubscription(undefined)).toBe(true);
-    expect(shouldCancelSubscription("")).toBe(true);
-    expect(shouldCancelSubscription("something_new")).toBe(true);
-  });
-});
-
-describe("isStripeResourceMissing", () => {
-  it("code が resource_missing のエラーだけ true", () => {
-    expect(isStripeResourceMissing({ code: "resource_missing", message: "No such subscription" })).toBe(true);
-    const err = Object.assign(new Error("No such customer"), { code: "resource_missing" });
-    expect(isStripeResourceMissing(err)).toBe(true);
-  });
-
-  it("ほかのエラーや、エラーでないものは false", () => {
-    expect(isStripeResourceMissing({ code: "rate_limit" })).toBe(false);
-    expect(isStripeResourceMissing(new Error("network"))).toBe(false);
-    expect(isStripeResourceMissing(null)).toBe(false);
-    expect(isStripeResourceMissing("resource_missing")).toBe(false);
-  });
-});
 
 describe("chunk", () => {
   it("決まった件数ずつに分け、最後は余りになる", () => {
@@ -80,20 +41,6 @@ describe("DELETED_USER_ID", () => {
   it("Cognito の sub（UUID の形）と重ならない値である", () => {
     const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     expect(uuid.test(DELETED_USER_ID)).toBe(false);
-  });
-});
-
-describe("isCheckoutSessionClosed", () => {
-  it("支払いが終わった（complete）・期限切れ（expired）は、もう閉じている", () => {
-    expect(isCheckoutSessionClosed("complete")).toBe(true);
-    expect(isCheckoutSessionClosed("expired")).toBe(true);
-  });
-
-  it("まだ開いている（open）・状態が分からないときは、閉じていないとみなす（エラーのまま止める側に倒す）", () => {
-    expect(isCheckoutSessionClosed("open")).toBe(false);
-    expect(isCheckoutSessionClosed(null)).toBe(false);
-    expect(isCheckoutSessionClosed(undefined)).toBe(false);
-    expect(isCheckoutSessionClosed("")).toBe(false);
   });
 });
 

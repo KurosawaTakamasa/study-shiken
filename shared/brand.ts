@@ -44,7 +44,7 @@ export const SEO_TITLE_SUFFIX = `基本情報技術者試験｜${SITE_NAME}`;
 /** トップページの説明（検索結果の題名の下に出る。120文字くらいまでが表示されやすい） */
 export const SEO_HOME_DESCRIPTION =
   "基本情報技術者試験（FE）科目Bの無料模試サイト。本番の CBT に近い画面で、アルゴリズム（擬似言語）と情報セキュリティの問題を、" +
-  "模擬試験・練習・1問ずつの3つのモードで解けます。模擬試験の第1回は無料、全問に解説つき。擬似言語をブラウザで動かせるページもあります。";
+  "模擬試験・練習・1問ずつの3つのモードで解けます。すべて無料、全問に解説つき。擬似言語をブラウザで動かせるページもあります。";
 
 /** 一言の説明（トップページの見出しの下・SNS のカードの説明に使う） */
 export const TAGLINE = "基本情報技術者試験 科目B を、本番の CBT に近い画面で練習できる模試サイトです。";
@@ -58,7 +58,7 @@ export const CONTACT_EMAIL = "support@study-shiken.com";
 /**
  * 利用者に送るメールの送信元（返信を受けないアドレス。SES で独自ドメインを検証済み。docs/spec/05-operations.md 3-1）。
  * Cognito の確認コードのメール（amplify/auth/resource.ts）で使う。
- * 3か月パックのお知らせは、環境ごとに secret（NOTICE_FROM_EMAIL）で受け取る。
+ * 誤り報告・自動投稿の通知メールの送信元は、環境ごとに secret（NOTICE_FROM_EMAIL）で受け取る。
  */
 export const NOREPLY_EMAIL = "noreply@study-shiken.com";
 
@@ -66,12 +66,18 @@ export const NOREPLY_EMAIL = "noreply@study-shiken.com";
  * 本番のサイトの URL（M7。2026-11-10 開発者が決定）。
  * ほかの試験のアプリも同じドメインに載せる予定なので、試験ごとにサブドメインを分ける（基本情報技術者試験＝fe）。
  * ルートの study-shiken.com は、将来の試験の一覧のページのために空けている。
- * 使う場所：支払いのあとの戻り先の許可（amplify/backend.ts の APP_ORIGINS）など。
+ * 使う場所：管理者へのメールや X の投稿に書くリンク（amplify/backend.ts の APP_ORIGINS）、sitemap.xml など。
  */
 export const SITE_ORIGIN = "https://fe.study-shiken.com";
 
-/** 法務ページ（特定商取引法の表記・利用規約・プライバシーポリシー）の制定日 */
+/** 法務ページ（利用規約・プライバシーポリシー）の制定日 */
 export const LEGAL_ESTABLISHED = "2026年11月10日";
 
-/** 運営者（販売事業者・運営責任者）の氏名。特定商取引法の表記では、個人は本名を書く必要がある */
+/**
+ * 法務ページの改定日。有料プランをやめ、料金と支払いの決まり・決済サービスの記述を外した日（2026-11-16）。
+ * また有料にするときは、文面を戻して（ブランチ paid-version）、この日付も新しくする。
+ */
+export const LEGAL_REVISED = "2026年11月16日";
+
+/** 運営者（運営責任者）の氏名 */
 export const OPERATOR_NAME = "黒澤崇将";

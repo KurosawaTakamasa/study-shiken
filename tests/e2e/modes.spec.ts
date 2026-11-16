@@ -2,24 +2,25 @@
   ================================================================
   3つの出題モード（M3）の通し確認（sandbox のバックエンドが必要）
   ================================================================
-    1. 模擬試験・練習の一覧：無料／有料の表示、前回の得点、開始画面へのリンク
+    1. 模擬試験・練習の一覧：「すべて無料で解けます」の案内、問題数・時間、前回の得点、開始画面へのリンク。
+       以前の「無料」「🔒 有料」の印は出ない
     2. 1問ずつモード（ゲスト）：ログインの案内だけが出る
-    3. 1問ずつモード（無料会員）：有料会員向けの案内が出る（判定はサーバー）
-    4. 1問ずつモード（有料会員）：分野・難易度で絞り込み、解答すると正誤と解説が出て、次の問題へ進める
-    5. スマホ幅（375px）で、一覧と1問ずつモードが横にはみ出さない
+    3. 1問ずつモード（ログインした利用者）：分野・難易度で絞り込み、解答すると正誤と解説が出て、次の問題へ進める
+    4. スマホ幅（375px）で、一覧と1問ずつモードが横にはみ出さない
+
+  2026-11-16 に有料プランをやめたので、ログインした人ならだれでも1問ずつモードを使えます。
 
   テスト用の利用者は、sandbox の Cognito に管理者の操作で作ります（tests/integration/test-users.ts）。
 */
 import { expect, test, type Page } from "@playwright/test";
 
-import { ensureTestUser, setPremium, type TestUser } from "../integration/test-users";
+import { ensureTestUser, type TestUser } from "../integration/test-users";
 
-let freeUser: TestUser;
-let premiumUser: TestUser;
+/** ログインした利用者（1問ずつモードを使う人） */
+let member: TestUser;
 
 test.beforeAll(async () => {
-  [freeUser, premiumUser] = await Promise.all([ensureTestUser("e2e-free"), ensureTestUser("e2e-premium")]);
-  await Promise.all([setPremium(freeUser.sub, false), setPremium(premiumUser.sub, true)]);
+  member = await ensureTestUser("e2e-modes");
 });
 
 /** ログイン画面から、指定した利用者でログインし、戻り先に移動するまで待つ */
@@ -39,16 +40,17 @@ async function expectNoOverflow(page: Page) {
   expect(overflow).toBe(false);
 }
 
-test("模擬試験と練習の一覧：無料は第1回（練習は第1〜3回）だけで、開始画面に進める", async ({ page }) => {
+test("模擬試験と練習の一覧：すべて無料の案内が出て、有料の印はなく、開始画面に進める", async ({ page }) => {
   await page.goto("/mock");
   await expect(page.getByRole("heading", { name: "模擬試験" })).toBeVisible();
-  await expect(page.locator('[data-set-id="mock-01"]')).toContainText("無料");
-  await expect(page.locator('[data-set-id="mock-02"]')).toContainText("🔒 有料");
+  await expect(page.getByText("すべて無料で解けます")).toBeVisible();
   await expect(page.locator('[data-set-id="mock-01"]')).toContainText("20問・100分");
+  // 以前は有料だった第2回も、ほかと同じ形のカードで、「🔒」「有料」の印は付かない
+  await expect(page.locator('[data-set-id="mock-02"]')).toContainText("20問・100分");
+  await expect(page.locator("[data-set-id]").filter({ hasText: /🔒|有料/ })).toHaveCount(0);
 
   await page.goto("/practice");
-  await expect(page.locator('[data-set-id="practice-03"]')).toContainText("無料");
-  await expect(page.locator('[data-set-id="practice-04"]')).toContainText("🔒 有料");
+  await expect(page.locator("[data-set-id]").filter({ hasText: /🔒|有料/ })).toHaveCount(0);
   await expect(page.locator('[data-set-id="practice-01"]')).toContainText("5問・時間制限なし");
   await expect(page.locator('[data-set-id="practice-01"]')).toContainText("前回：");
 
@@ -63,13 +65,8 @@ test("1問ずつ（ゲスト）：ログインの案内が出る", async ({ page
   await expect(page.getByTestId("single-login")).toBeVisible();
 });
 
-test("1問ずつ（無料会員）：有料会員向けの案内が出る", async ({ page }) => {
-  await login(page, freeUser, "/single");
-  await expect(page.getByTestId("single-locked")).toBeVisible();
-});
-
-test("1問ずつ（有料会員）：絞り込んで解答すると、正誤と解説が出て、次の問題へ進める", async ({ page }) => {
-  await login(page, premiumUser, "/single");
+test("1問ずつ（ログインした利用者）：絞り込んで解答すると、正誤と解説が出て、次の問題へ進める", async ({ page }) => {
+  await login(page, member, "/single");
   await expect(page.getByTestId("single-overview")).toContainText("全部で");
 
   // 分野「情報セキュリティ」・難易度「基礎」で絞り込む
@@ -109,7 +106,7 @@ test.describe("スマホ幅（375px）", () => {
     await expect(page.locator('[data-set-id="practice-01"]')).toBeVisible();
     await expectNoOverflow(page);
 
-    await login(page, premiumUser, "/single");
+    await login(page, member, "/single");
     await page.getByRole("button", { name: "開始する" }).click();
     await expect(page.getByRole("button", { name: "解答する" })).toBeVisible();
     await expectNoOverflow(page);

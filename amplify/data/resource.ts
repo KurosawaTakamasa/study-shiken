@@ -29,8 +29,6 @@
 
 import { a, defineData, type ClientSchema } from "@aws-amplify/backend";
 
-import { createCheckoutSession } from "../functions/create-checkout-session/resource";
-import { createPortalSession } from "../functions/create-portal-session/resource";
 import { createReport } from "../functions/create-report/resource";
 import { deleteAccount } from "../functions/delete-account/resource";
 import { getMyStats } from "../functions/get-my-stats/resource";
@@ -85,7 +83,7 @@ const schema = a.schema({
 
   /**
    * セット（1回分の問題の組）。一覧の表示に使うので、ゲストも読める。
-   * 問題IDが見えても、本文・正解は権利のある人にしか返らないので問題ない（02-data-model.md 2-2）
+   * 問題IDが見えても、正解・解説は採点のあとにしか返らないので問題ない（02-data-model.md 2-2）
    */
   ExamSet: a
     .model({
@@ -166,7 +164,12 @@ const schema = a.schema({
   // 権利・設定・記録（1人1件。id は sub そのもの）
   // -------------------------------------------------------------
 
-  /** 有料の権利。書くのは決済の Lambda だけ（M4） */
+  /**
+   * 有料の権利（M4）。2026-11-16 に有料プランをやめたので、今はどこからも書かない・使わない。
+   * 定義を消すと、デプロイしたときに本番のテーブルが中身ごと消えるので、残しています
+   * （また有料にするときにそのまま使える。退会のときは、残っている古い記録を消す）。
+   * 有料プランがあったころのコードは、ブランチ paid-version にあります。
+   */
   Entitlement: a
     .model({
       userId: a.string().required(),
@@ -219,7 +222,7 @@ const schema = a.schema({
   // -------------------------------------------------------------
 
   /**
-   * 誤り報告。作るのは Lambda createReport だけ（有料会員かどうかと、回数の制限を確かめるため）。
+   * 誤り報告。作るのは Lambda createReport だけ（ログインしているかと、回数の制限を確かめるため）。
    * 状態（status）の変更は、管理画面から admin グループの人だけが行う（update の API を admin にだけ許す）。
    */
   Report: a
@@ -281,7 +284,7 @@ const schema = a.schema({
     .disableOperations(["mutations", "subscriptions", "list"])
     .authorization((allow) => [allow.guest().to(["read"]), allow.authenticated().to(["read"])]),
 
-  /** 処理済みの Stripe のイベント（M4。同じ通知を2回処理しないため） */
+  /** 処理済みの Stripe のイベント（M4。同じ通知を2回処理しないため）。今は使っていない（Entitlement と同じ理由で残す） */
   ProcessedStripeEvent: a
     .model({
       eventId: a.string().required(),
@@ -292,7 +295,7 @@ const schema = a.schema({
     .disableOperations(NO_CLIENT_ACCESS)
     .authorization((allow) => [allow.group("admin").to(["read"])]),
 
-  /** 3か月パックの購入記録（M4。二重延長を防ぐ） */
+  /** 3か月パックの購入記録（M4。二重延長を防ぐ）。今は使っていない（Entitlement と同じ理由で残す） */
   PassPurchase: a
     .model({
       userId: a.string().required(),
@@ -328,7 +331,7 @@ const schema = a.schema({
   // 結果の形が複雑なので、返り値は JSON（a.json）にしている
   // -------------------------------------------------------------
 
-  /** セットの本文を返す。無料セットはゲストも、有料セットは有料会員だけ */
+  /** セットの本文を返す（だれでも。ゲストも） */
   getSet: a
     .query()
     .arguments({ setId: a.string().required() })
@@ -365,7 +368,7 @@ const schema = a.schema({
     .handler(a.handler.function(submitAttempt))
     .authorization((allow) => [allow.authenticated()]),
 
-  /** ゲストの採点（無料セットのみ。保存しない） */
+  /** ゲストの採点（保存しない） */
   submitGuestAttempt: a
     .mutation()
     .arguments({ setId: a.string().required(), answers: a.json().required(), durationSec: a.integer() })
@@ -374,8 +377,7 @@ const schema = a.schema({
     .authorization((allow) => [allow.guest(), allow.authenticated()]),
 
   /*
-    1問ずつモード・解き直し（M3）。認可ルールは「ログインユーザー」までにして、
-    有料会員かどうかは Lambda の中で確かめる（AppSync の認可ルールでは、権利の期限までは分からないため）
+    1問ずつモード・解き直し（M3）。解答の記録を本人に結びつけるので、ログインユーザーだけが使える
   */
 
   /** 1問ずつモードの問題（分野・細かい分野・難易度で絞る。どれも省略できる） */
@@ -395,33 +397,12 @@ const schema = a.schema({
     .authorization((allow) => [allow.authenticated()]),
 
   /*
-    課金（M4）。画面から届いた origin（戻り先のサイト）は、Lambda が許可した一覧と照らし合わせる。
-    支払いが終わっても、ここでは有料にしない（有料にするのは Stripe の Webhook だけ。04-billing.md 4-1）
-  */
-
-  /** 支払いフォームの準備。plan は "monthly"（月額）か "pass"（3か月パック）。返り値は clientSecret */
-  createCheckoutSession: a
-    .mutation()
-    .arguments({ plan: a.string().required(), origin: a.string().required() })
-    .returns(a.json())
-    .handler(a.handler.function(createCheckoutSession))
-    .authorization((allow) => [allow.authenticated()]),
-
-  /** プランの管理画面（Stripe Customer Portal）の URL */
-  createPortalSession: a
-    .mutation()
-    .arguments({ origin: a.string().required() })
-    .returns(a.json())
-    .handler(a.handler.function(createPortalSession))
-    .authorization((allow) => [allow.authenticated()]),
-
-  /*
     マイページ（M9）。どれもログインユーザーが、本人の分だけを扱う（だれの分かは Lambda が sub で決める）。
     受験日の保存も Lambda だけが書く（UserSettings を本人が直接書ける認可ルールにすると、
     ほかの人の sub を id にした設定を先に作られて、その人が設定を作れなくなるおそれがあるため）
   */
 
-  /** 過去の受験の見直し。有料会員は全部、無料会員は直近1回だけ（有料セットなら得点と正誤だけ） */
+  /** 過去の受験の見直し（本人の受験ならどれでも） */
   getReview: a
     .query()
     .arguments({ attemptId: a.id().required() })
@@ -464,8 +445,7 @@ const schema = a.schema({
     .authorization((allow) => [allow.authenticated()]),
 
   /*
-    誤り報告と評価（M10）。認可ルールは「ログインユーザー」までにして、有料会員かどうかは Lambda の中で確かめる
-    （1問ずつモードと同じ理由）。だれの報告・評価かは、引数ではなくログイン情報（sub）で決める。
+    誤り報告と評価（M10）。ログインユーザーだけが使える。だれの報告・評価かは、引数ではなくログイン情報（sub）で決める。
   */
 
   /** 誤りを報告する。category は shared/feedback.ts の REPORT_CATEGORIES のどれか。comment は500文字まで */
@@ -487,7 +467,7 @@ const schema = a.schema({
   /*
     退会（M6。05-operations.md 5章）。引数はなし。消す相手は Lambda がログイン情報（sub）だけで決める
     （引数で userId を受け取ると、他人の ID を送って、その人のアカウントを消す悪用ができてしまうため）。
-    月額プランの即時解約 → 本人のデータの削除 → 最後に Cognito のユーザーの削除、の順に進む。
+    本人のデータの削除 → 最後に Cognito のユーザーの削除、の順に進む。
     途中で失敗しても、もう一度呼べば残りが消える（冪等）。
   */
   deleteAccount: a

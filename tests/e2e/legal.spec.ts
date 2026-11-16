@@ -1,10 +1,11 @@
 /*
   ================================================================
-  料金ページとログイン画面の、法務に関わる表示の確認（M6）
+  利用規約とログイン画面の、法務に関わる表示の確認（M6）
   ================================================================
-  docs/spec/07-legal.md の「申し込みの前に、解約・返金の決まりと規約を読めること」を確かめます。
-    1. 料金ページ（/pricing）に「解約・返金について」の見出しがあり、
-       「利用規約」「特定商取引法に基づく表記」のリンクで、それぞれのページが新しいタブで開く
+  docs/spec/07-legal.md の規約まわりの表示を確かめます。
+    1. 利用規約（/legal/terms）の第3条（料金）に「無料で利用できる」と書かれ、改定日が出ている。
+       有料プランのころの「解約と返金」の条はない
+       （2026-11-16 に有料プランをやめ、料金ページ /pricing と特定商取引法に基づく表記のページはなくしました）
     2. ログイン画面の新規登録のタブに、「利用規約とプライバシーポリシーに同意します」のチェックボックスがあり、
        チェックしないと「利用規約とプライバシーポリシーへの同意が必要です」と出て、「アカウントを作る」を押せない。
        チェックすると押せるようになる（同意は必須。07-legal.md 4章）
@@ -13,30 +14,15 @@
 */
 import { expect, test } from "@playwright/test";
 
-test("料金ページ：解約・返金の説明があり、利用規約と特定商取引法の表記を新しいタブで開ける", async ({ page, context }) => {
-  await page.goto("/pricing");
-  await expect(page.getByRole("heading", { name: "解約・返金について" })).toBeVisible();
-  for (const [label, url] of [
-    ["利用規約", "/legal/terms"],
-    ["特定商取引法に基づく表記", "/legal/tokushoho"],
-  ]) {
-    /*
-      同じ名前のリンクはフッター（contentinfo）にもあるので、料金ページの本文（main）の中のリンクを押す。
-      フッターのリンクは smoke.spec.ts で確かめている。
-      本文のリンクは新しいタブで開く（支払いフォームを出したまま読めるように。07-legal.md 4章、NewTabLink.tsx）。
-      そこで、押す前から「新しいタブ（page）が開くのを待つ」約束（Promise）を作っておき、押したあとで受け取る。
-      先に待ち始めないと、タブが開くのが速すぎて見逃すことがあるため。
-    */
-    const opened = context.waitForEvent("page");
-    await page.getByRole("main").getByRole("link", { name: label, exact: true }).first().click();
-    const tab = await opened;
-    await expect(tab).toHaveURL(url);
-    await expect(tab.getByRole("heading", { level: 1, name: label })).toBeVisible();
-    await tab.close();
-
-    // 元のタブは料金ページのまま（入れ替わっていない）
-    await expect(page).toHaveURL(/\/pricing$/);
-  }
+test("利用規約：第3条（料金）に無料で使えることが書かれ、解約・返金の条はない", async ({ page }) => {
+  await page.goto("/legal/terms");
+  await expect(page.getByRole("heading", { level: 1, name: "利用規約" })).toBeVisible();
+  // 改定日が出ている（有料プランをやめたときに規約を改めたため。いつ変わったかを利用者が確かめられるように）
+  await expect(page.getByText(/改定日：/)).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "第3条（料金）" })).toBeVisible();
+  await expect(page.getByText("本サービスは、無料で利用できます。", { exact: false })).toBeVisible();
+  // 有料プランのころの「解約と返金」の条は、もうない
+  await expect(page.getByRole("heading", { name: /解約と返金/ })).toHaveCount(0);
 });
 
 test("ログイン画面：新規登録には、利用規約とプライバシーポリシーへの同意のチェックが必要", async ({ page }) => {

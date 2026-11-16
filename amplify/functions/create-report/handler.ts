@@ -1,14 +1,14 @@
 /*
   ================================================================
-  Lambda createReport：問題の誤り報告を受け付ける（M10。有料会員のみ）
+  Lambda createReport：問題の誤り報告を受け付ける（M10。ログインした人）
   ================================================================
   docs/spec/03-features.md 5章。
-  だれが呼べるか：有料会員
+  だれが呼べるか：ログインしている人（いたずらの大量投稿を減らすため、ゲストは使えない）
   受け取るもの：問題ID、報告の種類（shared/feedback.ts の REPORT_CATEGORIES）、コメント（500文字まで。省略できる）
   返すもの：{ id（報告ID）, createdAt }
 
   手順：
-    1. 有料会員かを確かめる（画面でフォームを隠すだけにしない。CLAUDE.md の「絶対に守るルール」2）
+    1. ログインしているかを確かめる（画面でフォームを隠すだけにしない）
     2. 中身を確かめる（種類・文字数）。問題がプールにあるかも確かめる
     3. 連続投稿の制限（1分に1件、1日10件まで）を確かめ、UserStats に「最後に報告した時刻・今日の件数」を書く
     4. Report に保存する（状態は open ＝ 未対応）
@@ -35,7 +35,7 @@ import { GetCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb";
 import { decideReportLimit, reportMail, validateReport, type ReportLimitState } from "../../../shared/feedback";
 import type { Schema } from "../../data/resource";
 import { ddb, putModelItem, questionExists, tableName } from "../_lib/db";
-import { requirePremium } from "../_lib/premium";
+import { requireSub } from "../_lib/identity";
 
 const ses = new SESv2Client({});
 
@@ -130,8 +130,8 @@ async function notifyAdmin(report: Parameters<typeof reportMail>[0]): Promise<vo
 }
 
 export const handler: Schema["createReport"]["functionHandler"] = async (event) => {
-  // 1. 有料会員か（だれの報告かは、引数ではなくログイン情報の sub で決める）
-  const sub = await requirePremium(event.identity);
+  // 1. ログインしているか（だれの報告かは、引数ではなくログイン情報の sub で決める）
+  const sub = requireSub(event.identity);
 
   // 2. 中身の確認
   const { questionId } = event.arguments;

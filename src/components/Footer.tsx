@@ -1,13 +1,13 @@
 "use client";
 /*
   ================================================================
-  Footer：すべての画面の下に出す帯（料金プラン・法務ページ・著作権表示・注記）
+  Footer：すべての画面の下に出す帯（法務ページ・著作権表示・注記）
   ================================================================
-  ・料金プラン（/pricing）へのリンク
   ・解説記事の一覧（/articles）へのリンク
   ・擬似言語を動かすページ（/playground）へのリンク
-  ・法務ページ（特定商取引法に基づく表記・利用規約・プライバシーポリシー）
-    … 内容は src/app/legal/ の3つのページ（docs/spec/07-legal.md）
+  ・法務ページ（利用規約・プライバシーポリシー）
+    … 内容は src/app/legal/ の2つのページ（docs/spec/07-legal.md）
+      2026-11-16 に有料プランをやめ、何も売らなくなったので、特定商取引法に基づく表記と料金プランのリンクは外した
   ・© 年 サイト名
   ・「IPA とは関係ありません」という注記
     … 基本情報技術者試験は IPA（独立行政法人情報処理推進機構）が行う試験です。
@@ -32,7 +32,6 @@ const COPYRIGHT_YEAR = 2026;
 
 /** 法務ページ */
 const LEGAL_PAGES = [
-  { href: "/legal/tokushoho", label: "特定商取引法に基づく表記" },
   { href: "/legal/terms", label: "利用規約" },
   { href: "/legal/privacy", label: "プライバシーポリシー" },
 ];
@@ -53,14 +52,6 @@ export function Footer() {
         <nav aria-label="サイトの案内">
           {/* flex-wrap ＝ 横に入りきらないときは折り返す（スマホ幅で、はみ出さないように） */}
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <li>
-              <Link
-                href="/pricing"
-                className="inline-flex min-h-11 items-center font-bold text-navy underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
-              >
-                料金プラン
-              </Link>
-            </li>
             {/* 解説記事（/articles）。ヘッダーはスマホ幅でいっぱいなので、フッターとトップページから案内する */}
             <li>
               <Link href="/articles" className={SMALL_LINK_CLASS}>

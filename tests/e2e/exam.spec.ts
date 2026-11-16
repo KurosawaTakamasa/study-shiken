@@ -9,13 +9,14 @@
     4. 提出前のページの HTML と通信に、正解・解説が含まれていない
     5. スマホ幅（375px）で操作できる
     6. 本番の CBT に合わせた操作（M5）：解答の取り消し・白黒反転・解答の欄の幅
+    7. 以前は有料だったセット（模擬試験 第2回）も、ゲストのまま開始できる（2026-11-16 にすべて無料にしたため）
 */
 import fs from "node:fs";
 import path from "node:path";
 
 import { expect, test, type Page } from "@playwright/test";
 
-/** テストに使うセット（練習 第1回。無料なのでゲストで解ける） */
+/** テストに使うセット（練習 第1回。5問と短いので、通し確認が早く終わる） */
 const SET_ID = "practice-01";
 const SESSION_KEY = "kamokub:exam-session";
 
@@ -96,6 +97,20 @@ test("セットを選んで開始し、解答・チェック・終了確認の�
   // 開始画面に、前回の結果が出る
   await page.getByRole("link", { name: "もう一度解く" }).click();
   await expect(page.getByTestId("last-result")).toContainText("/5問 正解");
+});
+
+/*
+  2026-11-16 に有料プランをやめ、すべてのセットを無料にしました。
+  以前は有料だった模擬試験 第2回（mock-02）も、ゲストのまま開始できることを確かめます
+  （以前はゲストには「ログインが必要です」の案内が出て、開始できなかった）。
+*/
+test("以前は有料だった模擬試験 第2回も、ゲストのまま開始できる", async ({ page }) => {
+  await page.goto("/sets/mock-02");
+  await expect(page.getByRole("heading", { name: "模擬試験 第2回" })).toBeVisible();
+  await page.getByRole("button", { name: "開始する" }).click();
+  await expect(page).toHaveURL(/\/exam\//);
+  await expect(page.getByTestId("timer")).toBeVisible();
+  await expect(page.getByText("問1 / 20")).toBeVisible();
 });
 
 test("提出前のページの HTML と通信に、正解・解説が含まれていない", async ({ page }) => {

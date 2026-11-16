@@ -8,8 +8,8 @@
   ■ 画面の流れ
     ゲスト                 … ログインの案内だけを出す（API は呼ばない）
     ログイン中             … まず条件なしで getQuestions を呼び、問題の数を受け取る
-                             「有料会員向けです」と断られたら、案内を出す（判定はサーバーがする）
-    有料会員               … 条件を選んで開始 → 1問解く → 正誤と解説 → 次の問題 …
+                             → 条件を選んで開始 → 1問解く → 正誤と解説 → 次の問題 …
+    （解答の記録を本人に結びつけるので、ログインが必要。2026-11-16 からは、ログインすればだれでも無料で使える）
     10問解き終えたら       … もう一度サーバーに聞き、解いた結果を反映した順番で次の10問を受け取る
 
   ■ 2つのタブ
@@ -28,7 +28,6 @@
 */
 
 import { useAuthenticator } from "@aws-amplify/ui-react";
-import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 import type { QuestionProgress } from "../../../shared/single-mode";
@@ -74,8 +73,7 @@ const TABS: readonly (readonly [Tab, string])[] = [
 
 /** 画面の状態 */
 type Phase =
-  | "checking" //  最初の確認中（有料会員か、問題がいくつあるか）
-  | "locked" //    有料会員でない
+  | "checking" //  最初の確認中（問題がいくつあるか）
   | "setup" //     条件を選ぶ・解き直しを始める前
   | "loading" //   問題を受け取っている
   | "solving" //   1問を解いている（または解説を見ている）
@@ -92,11 +90,6 @@ const PROGRESS_LABELS: Record<QueueItem["progress"], string> = {
   correct: "前回正解した問題",
   retry: "間違えた問題の解き直し",
 };
-
-/** 断られた理由が「有料会員でない」かどうか（Lambda の requirePremium のメッセージ） */
-function isPremiumError(e: unknown): boolean {
-  return e instanceof Error && e.message.includes("有料会員");
-}
 
 /** 1問ずつモード・解き直しの画面 */
 export function SingleScreen() {
@@ -127,7 +120,7 @@ export function SingleScreen() {
   const questionRef = useRef<HTMLElement>(null);
 
   /*
-    最初の確認：条件なしで問題を受け取り、有料会員かどうかと、問題の数を知る。
+    最初の確認：条件なしで問題を受け取り、問題の数を知る。
     ログインしているときだけ呼ぶ（ゲストには API を呼ばずに案内を出す）。
   */
   useEffect(() => {
@@ -144,7 +137,7 @@ export function SingleScreen() {
       .catch((e: unknown) => {
         if (cancelled) return;
         setMessage((e as Error).message);
-        setPhase(isPremiumError(e) ? "locked" : "error");
+        setPhase("error");
       });
     return () => {
       cancelled = true;
@@ -182,7 +175,7 @@ export function SingleScreen() {
       setPhase(items.length === 0 ? "empty" : "solving");
     } catch (e) {
       setMessage((e as Error).message);
-      setPhase(isPremiumError(e) ? "locked" : "error");
+      setPhase("error");
     }
   }
 
@@ -197,7 +190,7 @@ export function SingleScreen() {
       setScore((s) => ({ answered: s.answered + 1, correct: s.correct + (res.correct ? 1 : 0) }));
     } catch (e) {
       setMessage((e as Error).message);
-      setPhase(isPremiumError(e) ? "locked" : "error");
+      setPhase("error");
     } finally {
       setBusy(false);
     }
@@ -222,7 +215,7 @@ export function SingleScreen() {
     setTab(t);
     setQueue([]);
     setResult(null);
-    if (phase !== "checking" && phase !== "locked") setPhase("setup");
+    if (phase !== "checking") setPhase("setup");
   }
 
   /*
@@ -248,36 +241,16 @@ export function SingleScreen() {
 
   if (authStatus === "unauthenticated") {
     return (
-      <Notice kind="info" title="🔒 有料会員向けの機能です" data-testid="single-login">
-        <p className="mb-4">1問ずつモードは、ログインしてから使えます。まだの人は、無料で登録できます。</p>
+      <Notice kind="info" title="ログインすると使えます" data-testid="single-login">
+        <p className="mb-4">
+          1問ずつモードと、間違えた問題の解き直しは、解いた記録を残すので、ログインしてから使えます。まだの人は、無料で登録できます。
+        </p>
         <LinkButton href="/login?next=/single">ログイン・新規登録</LinkButton>
       </Notice>
     );
   }
 
   if (phase === "checking") return <p className="text-sub">読み込んでいます…</p>;
-
-  if (phase === "locked") {
-    return (
-      <Notice kind="info" title="🔒 有料会員向けの機能です" data-testid="single-locked">
-        <p className="mb-4">1問ずつモードと、間違えた問題の解き直しは、有料プランで使えます。</p>
-        <p className="mb-4">
-          <LinkButton href="/pricing">料金プランを見る</LinkButton>
-        </p>
-        <p className="text-sm text-sub">
-          無料で解ける
-          <Link href="/mock" className="text-navy underline">
-            模擬試験 第1回
-          </Link>
-          と
-          <Link href="/practice" className="text-navy underline">
-            練習 第1〜3回
-          </Link>
-          も、ぜひお試しください。
-        </p>
-      </Notice>
-    );
-  }
 
   const item = phase === "solving" ? queue[index] : undefined;
 
@@ -582,7 +555,7 @@ function Feedback({
   fontScale: number;
   onNext: () => void;
 }) {
-  // 誤り報告・評価の欄（M10）に使う「有料会員か」と「前につけた星」
+  // 誤り報告・評価の欄（M10）に使う「ログインしているか」と「前につけた星」
   const feedback = useFeedback();
   return (
     <div className="mb-6">

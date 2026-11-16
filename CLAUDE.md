@@ -6,7 +6,7 @@
 ## プロジェクトの概要
 
 - 基本情報技術者試験 **科目B** の演習Webアプリ。本番のCBTに近い画面で問題を解ける。
-- 個人（黒澤）の副業プロジェクトとして一般公開し、フリーミアムで収益化する。
+- 個人（黒澤）の副業プロジェクトとして一般公開している。**2026-11-16 から、有料プランをやめてすべて無料**（いずれまた有料にする予定。有料プランがあったころのコードはブランチ `paid-version`。`docs/spec/04-billing.md` の冒頭）。
 - もとになった学校用アプリ（`2026_ymg_fe`、HTML1ファイル構成。`~/dev/2026_ymg_fe` に置いてある）の機能を、下記の技術スタックで作り直し、機能を追加する。問題135問もここから取り込む。
 - 開発者（黒澤）は専門学校の教員で、このコードを読んで学習し、学生にも見せる。**コードは「読んで分かる」ことを最優先**にする。
 
@@ -17,7 +17,7 @@
 | 言語 | TypeScript（フロント・バックエンド・Lambda）。問題検証スクリプトのみ Python（uv で管理） |
 | フロント | Next.js 16（App Router、`src/` ディレクトリ、Cache Components 有効）、React 19、Tailwind CSS v4 |
 | バックエンド | AWS Amplify Gen 2（Cognito 認証、Amplify Data＝AppSync＋DynamoDB、Lambda 関数） |
-| 決済 | Stripe（Checkout の埋め込みフォーム、Customer Portal、Webhook）。API バージョンは `2026-03-25.dahlia` に固定 |
+| 決済 | なし（2026-11-16 から）。有料にしていたころは Stripe（Checkout の埋め込みフォーム、Customer Portal、Webhook。API バージョン `2026-03-25.dahlia`）。そのコードはブランチ `paid-version` |
 | メール | Amazon SES |
 | 定期実行 | Amazon EventBridge Scheduler |
 | 秘密情報 | Amplify の `secret()`（裏側は SSM Parameter Store）。Secrets Manager は使わない（費用のため） |
@@ -80,9 +80,9 @@ docs/progress.md       進捗チェックリスト（作業のたびに更新）
 ## 絶対に守るルール（セキュリティ）
 
 1. **正解と解説はブラウザに先に送らない。** 問題本文（QuestionBody）と正解・解説（QuestionKey）は常に分けて扱い、採点はサーバー側（Lambda）で行う。解説は採点後に、見てよい人にだけ返す。
-2. **有料かどうかの判定は必ずサーバー側でも行う。** 画面でボタンを隠すだけにしない。
-3. **秘密情報（Stripe キー、X API キーなど）をコード・ログ・コミットに書かない。** `.env*` と `amplify_outputs.json` は Git に入れない。
-4. **Stripe はテストモードのキーだけを使う。** 本番キーへの切り替えは開発者が手作業で行う。
+2. **ログインしているか・使ってよいかの判定は必ずサーバー側でも行う。** 画面でボタンを隠すだけにしない（また有料にしたときは、有料かどうかの判定も同じ）。
+3. **秘密情報（X API キー、Stripe キーなど）をコード・ログ・コミットに書かない。** `.env*` と `amplify_outputs.json` は Git に入れない。
+4. **Stripe はテストモードのキーだけを使う**（また有料にするとき）。本番キーへの切り替えは開発者が手作業で行う。
 5. AWS の操作は **sandbox（開発環境）内** で行う。本番環境の削除・上書き、IAM の権限変更、課金に関わる操作は実行前に必ず確認を取る。
 6. 本番に投入するのは `status` が `reviewed` か `published` の問題だけ。投入スクリプトでこの条件を必ず確認する。
 7. ユーザーが入力した文字列（誤り報告のコメントなど）を `dangerouslySetInnerHTML` で表示しない。
@@ -97,7 +97,7 @@ docs/progress.md       進捗チェックリスト（作業のたびに更新）
 - **初めて出てくる用語やしくみ**（useState、async/await、認可ルール、Webhook、冪等性など）は、ひとことで意味を説明する。前提知識が必要なら、それも補足する。
 - **セキュリティ上の理由がある箇所**は、その理由を必ず書く。
 - コメントは日本語。専門用語は英語のまま使ってよいが、初出で説明する。
-- `scripts/lib/seed-plan.ts` や `amplify/functions/stripe-webhook/handler.ts` のコメントの細かさを基準にする（以前の基準だった `scripts/convert-legacy.mjs`・`scripts/import-legacy.ts` は、取り込みが済んだので削除した）。
+- `scripts/lib/seed-plan.ts` や `amplify/functions/delete-account/handler.ts` のコメントの細かさを基準にする（以前の基準だった `scripts/convert-legacy.mjs`・`scripts/import-legacy.ts` は、取り込みが済んだので削除した）。
 
 例：
 

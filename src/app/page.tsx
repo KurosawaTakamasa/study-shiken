@@ -2,27 +2,26 @@
   ================================================================
   トップページ（/）
   ================================================================
-  はじめて来た人に「何ができるサイトか」「無料でどこまで使えるか」を伝え、
+  はじめて来た人に「何ができるサイトか」「すべて無料で使えること」を伝え、
   すぐに問題を解き始められるようにするページです。上から順に、次のまとまりを並べます。
 
     1. 名前と一言の説明、主な操作（無料の模擬試験 第1回・練習）
     2. 受験日のカウントダウン
-    3. 3つの出題モード（模擬試験・練習・1問ずつ）と、無料で使える範囲
+    3. 3つの出題モード（模擬試験・練習・1問ずつ）と、使い方（ログインが要るか）
     4. このサイトの特長
-    5. 料金の案内
-    6. 擬似言語を動かすページ（/playground）への案内
-    7. 解説記事への案内
-    8. 開発中だけ：問題のプレビュー画面へのリンク
+    5. 擬似言語を動かすページ（/playground）への案内
+    6. 解説記事への案内
+    7. 開発中だけ：問題のプレビュー画面へのリンク
+    （2026-11-16 に有料プランをやめたので、「料金の案内」のまとまりは外した）
 
   ■ サーバーで作る部分と、ブラウザで動く部分
     このページの文章は、だれが見ても同じなので、サーバーで HTML を作ります（サーバーコンポーネント）。
     カウントダウン（ExamCountdown）だけは、ログイン状態・今日の日付・localStorage を読むため、
     ブラウザで動く部品（"use client"）です。サーバーコンポーネントの中に、そのまま置くことができます。
 
-  ■ 無料で使える範囲について
-    ここに書く「無料で使える範囲」は案内のための文章です。
-    実際に解けるかどうかは、サーバー側（Lambda）が権利を確かめて決めます（CLAUDE.md のセキュリティのルール2）。
-    画面の文章だけで有料の問題を守っているわけではありません。
+  ■ ログインが要るかどうかについて
+    ここに書く「ログインしなくても解ける」などは案内のための文章です。
+    実際に使えるかどうかは、サーバー側（Lambda）がログイン情報を確かめて決めます。
 */
 
 import Link from "next/link";
@@ -33,8 +32,6 @@ import { LinkButton } from "@/components/ui/Button";
 import { Card, PageHeader } from "@/components/ui/Card";
 import { ARTICLES } from "@/lib/articles";
 import { APP_NAME, FULL_NAME, SEO_HOME_DESCRIPTION, SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
-
-import { PLAN_PRICES } from "../../shared/billing";
 
 // ---------------------------------------------------------------
 // ページに出す内容（データ）
@@ -52,34 +49,29 @@ type Mode = {
   title: string;
   /** どんなモードか */
   text: string;
-  /** 無料かどうか（色だけで伝えないよう、記号と文字で表示する） */
-  free: "一部無料" | "有料";
-  /** 無料で使える範囲の説明 */
-  freeText: string;
+  /** 使い方の説明（ログインが要るかどうか） */
+  note: string;
 };
 
-/** 3つの出題モード（docs/spec/03-features.md 3章、無料の範囲は 04-billing.md） */
+/** 3つの出題モード（docs/spec/03-features.md 3章） */
 const MODES: Mode[] = [
   {
     href: "/mock",
     title: "模擬試験",
     text: "本番と同じ20問・100分で、1000点満点の目安の得点を出します。",
-    free: "一部無料",
-    freeText: "第1回は無料。第2回からは有料会員向けです。",
+    note: "すべての回を、ログインしなくても解けます。",
   },
   {
     href: "/practice",
     title: "練習",
     text: "5問だけの短いセットで、すきま時間に練習できます。",
-    free: "一部無料",
-    freeText: "第1〜3回は無料。第4回からは有料会員向けです。",
+    note: "すべての回を、ログインしなくても解けます。",
   },
   {
     href: "/single",
     title: "1問ずつ",
     text: "分野と難易度を選んで、1問ずつ解いてすぐに解説を読めます。",
-    free: "有料",
-    freeText: "有料会員向けです。",
+    note: "解いた記録を残すので、無料の会員登録をして使います。",
   },
 ];
 
@@ -95,19 +87,19 @@ const FEATURES: { title: string; text: string }[] = [
   },
   {
     title: "苦手分野が分かるマイページ",
-    text: "分野別・難易度別の正答率で苦手が一目で分かり、間違えた問題だけを解き直せます（有料会員。無料会員は直近1回の結果を見られます）。",
+    text: "分野別・難易度別の正答率で苦手が一目で分かり、間違えた問題だけを解き直せます（無料の会員登録をして使います）。",
   },
   {
     title: "途中で閉じても続きから",
     text: "解答の途中で画面を閉じても、続きから再開できます。",
   },
   {
-    title: "ログインしなくても始められる",
-    text: "無料の問題は、会員登録をしなくても解けます。無料の会員登録をすると、直近の結果をマイページに残せます。",
+    title: "すべて無料",
+    text: "模擬試験と練習は、会員登録をしなくても解けます。無料の会員登録をすると、結果をマイページに残せて、1問ずつのモードも使えます。",
   },
   {
     title: "擬似言語をブラウザで動かせる",
-    text: "擬似言語のプログラムを実行して、出力と、1行ごとの変数の値（トレース表）を確かめられます。無料で1日5回まで、有料会員は何回でも使えます。",
+    text: "擬似言語のプログラムを実行して、出力と、1行ごとの変数の値（トレース表）を確かめられます。何回でも無料で使えます。",
   },
   {
     title: "Python から擬似言語に変換",
@@ -178,7 +170,7 @@ export default function Home() {
         {/* スマホ幅では2つのボタンを縦に並べ（flex-col）、640px 以上で横に並べる（sm:flex-row）。横にはみ出さないようにするため */}
         <div className="mt-2 flex flex-col gap-3 sm:flex-row">
           <LinkButton href="/sets/mock-01" variant="primary" size="lg">
-            無料の模擬試験 第1回を解く
+            模擬試験 第1回を解く
           </LinkButton>
           <LinkButton href="/practice" variant="secondary" size="lg">
             練習から始める
@@ -203,19 +195,7 @@ export default function Home() {
               <Card className="flex h-full flex-col">
                 <h3 className="font-bold text-navy">{m.title}</h3>
                 <p className="mt-1 flex-1 text-sm">{m.text}</p>
-                {/* 無料／有料は、色だけでなく記号と文字でも示す（デザインの決まり） */}
-                <p className="mt-3 text-sm">
-                  <span
-                    className={
-                      m.free === "有料"
-                        ? "mr-1 rounded border border-accent px-1.5 py-0.5 font-bold text-ink"
-                        : "mr-1 rounded border border-ok px-1.5 py-0.5 font-bold text-ok"
-                    }
-                  >
-                    {m.free === "有料" ? "🔒 有料" : "無料あり"}
-                  </span>
-                  <span className="text-sub">{m.freeText}</span>
-                </p>
+                <p className="mt-3 text-sm text-sub">{m.note}</p>
                 <LinkButton href={m.href} variant="secondary" className="mt-4 w-full">
                   {m.title}を見る
                 </LinkButton>
@@ -248,37 +228,8 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* 5. 料金の案内（金額は 04-billing.md 1章。くわしくは料金ページで） */}
-      <section aria-labelledby="home-pricing" className="mb-10">
-        <h2 id="home-pricing" className="mb-3 text-lg font-bold text-navy">
-          料金
-        </h2>
-        <Card>
-          <p>無料の問題だけなら、ずっと無料で使えます。すべての問題を解きたいときは、有料会員になれます。</p>
-          <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-md border border-line p-3">
-              <dt className="font-bold">月額プラン</dt>
-              <dd className="mt-1">
-                <span className="text-xl font-bold text-navy">{PLAN_PRICES.monthly.toLocaleString("ja-JP")}円</span>
-                <span className="text-sm text-sub">／月（税込）・いつでも解約できます</span>
-              </dd>
-            </div>
-            <div className="rounded-md border border-line p-3">
-              <dt className="font-bold">3か月パック</dt>
-              <dd className="mt-1">
-                <span className="text-xl font-bold text-navy">{PLAN_PRICES.pass.toLocaleString("ja-JP")}円</span>
-                <span className="text-sm text-sub">（税込）・90日間、自動更新なし</span>
-              </dd>
-            </div>
-          </dl>
-          <LinkButton href="/pricing" variant="secondary" className="mt-4 w-full sm:w-auto">
-            料金とプランをくわしく見る
-          </LinkButton>
-        </Card>
-      </section>
-
       {/*
-        6. 擬似言語を動かすページへの案内。
+        5. 擬似言語を動かすページへの案内。
         フッターのリンクだけでは見つけにくく、検索エンジンにも「大事なページ」と伝わりにくいので、トップページからもリンクする。
       */}
       <section aria-labelledby="home-playground" className="mb-10">
@@ -297,7 +248,7 @@ export default function Home() {
         </Card>
       </section>
 
-      {/* 7. 解説記事への案内（題名は src/lib/articles.ts から。記事を足すと、ここにも並ぶ） */}
+      {/* 6. 解説記事への案内（題名は src/lib/articles.ts から。記事を足すと、ここにも並ぶ） */}
       <section aria-labelledby="home-articles" className="mb-10">
         <h2 id="home-articles" className="mb-3 text-lg font-bold text-navy">
           科目Bの解説記事
@@ -315,7 +266,7 @@ export default function Home() {
         </Card>
       </section>
 
-      {/* 8. 開発中だけ出すリンク */}
+      {/* 7. 開発中だけ出すリンク */}
       {isDev && (
         // Link ＝ Next.js のリンク部品。画面全体を読み込み直さずに移動できる
         <Link href="/preview" className="text-navy underline">

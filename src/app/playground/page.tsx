@@ -19,8 +19,8 @@
     Python は訳すだけで、実行はしません（Python を動かすしくみは、このページに入っていません）。
 
   ■ 料金
-    だれでも無料で使えます（ログイン不要）。無料は1日5回まで、有料会員は回数の制限なし
-    （数え方と、その理由は shared/playground-limit.ts）。Python から擬似言語に訳すのは、回数に数えません。
+    だれでも無料で、回数の制限なく使えます（ログイン不要）。
+    （2026-11-15 に作ったときは「無料は1日5回まで、有料会員は制限なし」でしたが、2026-11-16 に有料プランをやめたので、制限も外しました）
 */
 
 import type { ReactNode } from "react";
@@ -30,7 +30,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/ui/Card";
 import { SITE_NAME, SITE_ORIGIN } from "@/lib/brand";
 import { publicPage } from "@/lib/seo";
-import { FREE_RUNS_PER_DAY } from "../../../shared/playground-limit";
 
 /*
   題名・説明・正規の URL（src/lib/seo.ts）。
@@ -123,10 +122,7 @@ export default function PlaygroundPage() {
           左に Python、右に訳した擬似言語が並ぶので、同じ処理の書き方を見比べられます。訳した擬似言語は、そのまま実行の欄に入れて動かせます。
         </p>
         <ul className="mt-3 list-disc space-y-1 pl-6 text-sm text-sub">
-          <li>
-            無料で、ログインなしで使えます。無料で実行できるのは1日{FREE_RUNS_PER_DAY}回までで、有料会員は何回でも実行できます。
-          </li>
-          <li>Python から擬似言語に訳すのは、回数に数えません（何回でも無料）。</li>
+          <li>無料で、ログインなしで、何回でも使えます。</li>
           <li>書いたプログラムは、このブラウザの中だけで動きます。サーバーには送りません。</li>
           <li>
             IPA（独立行政法人情報処理推進機構）の公式のものではありません。IPA

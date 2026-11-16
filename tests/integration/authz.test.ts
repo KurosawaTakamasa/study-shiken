@@ -6,10 +6,12 @@
 
     1. 他人の Attempt・ExamSession を読めない
     2. クライアントから Question・QuestionKey を直接読めない
-    3. 権利のない利用者（ゲスト・無料会員）が、有料セットの本文・解説を取れない
+    3. どのセットも、ゲスト（ログインしていない人）を含めてだれでも解ける
+       （2026-11-16 に有料プランをやめ、すべて無料にしました。以前の有料セット mock-02 で確かめます）
     4. 締め切り（deadline＋猶予）を過ぎて送られた解答は採点に使われず、保存済みの解答で採点される
     5. 2回目の提出は拒否される
-    6. 1問ずつモード・解き直し（M3）は、ゲスト・無料会員には使えない。有料会員は絞り込みと克服済みが動く
+    6. 1問ずつモード・解き直し（M3）は、ログインした人ならだれでも使える。ゲストは使えない
+       （解いた記録を本人と結びつけて残す機能なので、ログインが必要です）
 
   画面と同じ Amplify のライブラリで API を呼び、AppSync・Lambda の認可が本当に効いているかを見ます。
   （単体テスト〈npm run test〉とは別に実行します。AWS への通信があり、時間がかかるため）
@@ -28,13 +30,17 @@ import type { Schema } from "../../amplify/data/resource";
 import { readAmplifyOutputs } from "../../scripts/lib/amplify-outputs";
 import outputs from "../../amplify_outputs.json";
 
-import { adminDdb, ensureTestUser, setPremium, type TestUser } from "./test-users";
+import { adminDdb, ensureTestUser, type TestUser } from "./test-users";
 
 Amplify.configure(outputs);
 const client = generateClient<Schema>();
 
-const FREE_SET = "mock-01"; // 無料セット（模擬試験 第1回。20問）
-const PAID_SET = "mock-02"; // 有料セット
+const FIRST_SET = "mock-01"; // 模擬試験 第1回（20問）
+/*
+  模擬試験 第2回。以前は有料会員だけが解けたセットです。
+  すべて無料にしたあとも、サーバー側に「有料なら断る」処理が残っていないかを、このセットで確かめます。
+*/
+const FORMERLY_PAID_SET = "mock-02";
 
 /** API の結果からデータを取り出す。エラーなら例外にする（Lambda のメッセージ付き） */
 function unwrap(res: { data?: unknown; errors?: { message: string }[] }): Record<string, unknown> {
@@ -49,41 +55,49 @@ async function loginAs(user: TestUser) {
   expect(res.isSignedIn).toBe(true);
 }
 
-let free: TestUser; //    無料会員 A
-let premium: TestUser; // 有料会員 P
-let other: TestUser; //   別の利用者 B（有料会員）
+/*
+  有料プランがなくなったので、「無料会員」「有料会員」の区別はありません。
+  ログインした利用者 A と、「他人のデータを読めないか」を確かめるための別の利用者 B の2人を使います。
+*/
+let member: TestUser; // ログインした利用者 A
+let other: TestUser; //  別の利用者 B
 
 beforeAll(async () => {
-  [free, premium, other] = await Promise.all([ensureTestUser("a"), ensureTestUser("p"), ensureTestUser("b")]);
-  await Promise.all([setPremium(free.sub, false), setPremium(premium.sub, true), setPremium(other.sub, true)]);
+  [member, other] = await Promise.all([ensureTestUser("a"), ensureTestUser("b")]);
 }, 60_000);
 
 describe("ゲスト", () => {
-  it("無料セットは読める", async () => {
+  it("どのセットの本文も読める（以前の有料セットも）。本文に正解・解説は含まれない", async () => {
     await signOut();
-    const set = unwrap(await client.queries.getSet({ setId: FREE_SET }, { authMode: "identityPool" }));
-    expect((set.bodies as unknown[]).length).toBe(20);
+    for (const setId of [FIRST_SET, FORMERLY_PAID_SET]) {
+      const set = unwrap(await client.queries.getSet({ setId }, { authMode: "identityPool" }));
+      expect((set.bodies as unknown[]).length).toBe(20);
+      /*
+        すべて無料になっても「正解と解説はブラウザに先に送らない」ルール（CLAUDE.md）は変わりません。
+        採点の前に正解がわかってしまうと、演習にならないからです。
+      */
+      expect(JSON.stringify(set)).not.toMatch(/"answer"|"aim"|"choiceNotes"/);
+    }
   });
 
-  it("有料セットの本文は取れない", async () => {
-    await signOut();
-    await expect(
-      client.queries.getSet({ setId: PAID_SET }, { authMode: "identityPool" }).then(unwrap),
-    ).rejects.toThrow(/有料会員/);
-  });
-
-  it("有料セットの解説（submitGuestAttempt）は取れない", async () => {
+  it("以前の有料セットも、submitGuestAttempt で採点と解説が返る", async () => {
     await signOut();
     const answers = JSON.stringify(Array(20).fill(null));
-    await expect(
-      client.mutations.submitGuestAttempt({ setId: PAID_SET, answers }, { authMode: "identityPool" }).then(unwrap),
-    ).rejects.toThrow(/有料会員/);
+    const res = unwrap(
+      await client.mutations.submitGuestAttempt({ setId: FORMERLY_PAID_SET, answers }, { authMode: "identityPool" }),
+    );
+    /*
+      結果の形は amplify/functions/submit-guest-attempt/handler.ts を参照。
+      採点したあとなので、20問ぶんの採点結果（result）と、正解・解説（keys）の両方が返ればよい。
+    */
+    expect((res.result as { questions: unknown[] }).questions.length).toBe(20);
+    expect((res.keys as unknown[]).length).toBe(20);
   });
 
   it("ログインが必要な startSession は呼べない", async () => {
     await signOut();
     await expect(
-      client.mutations.startSession({ setId: FREE_SET, minutes: 100 }, { authMode: "identityPool" }).then(unwrap),
+      client.mutations.startSession({ setId: FIRST_SET, minutes: 100 }, { authMode: "identityPool" }).then(unwrap),
     ).rejects.toThrow();
   });
 });
@@ -92,58 +106,50 @@ describe("クライアントから問題・正解のテーブルを直接読め�
   // Question・QuestionKey は API の操作そのものを作っていないので、GraphQL のクエリ自体がない
   for (const query of ["query { getQuestion(id: \"alg-0001\") { id } }", "query { getQuestionKey(id: \"alg-0001\") { id answer } }"]) {
     it(query, async () => {
-      await loginAs(premium);
+      await loginAs(member);
       await expect(client.graphql({ query })).rejects.toBeTruthy();
     });
   }
 
   it("ExamSet などの書き込みの API もない", async () => {
-    await loginAs(premium);
+    await loginAs(member);
     await expect(
       client.graphql({ query: 'mutation { createExamSet(input: {id: "x", number: 1, title: "x", minutes: 1, questionIds: [], isFree: true}) { id } }' }),
     ).rejects.toBeTruthy();
   });
 });
 
-describe("無料会員", () => {
-  it("有料セットは getSet・startSession とも断られる", async () => {
-    await loginAs(free);
-    await expect(client.queries.getSet({ setId: PAID_SET }).then(unwrap)).rejects.toThrow(/有料会員/);
-    await expect(client.mutations.startSession({ setId: PAID_SET, minutes: 100 }).then(unwrap)).rejects.toThrow(/有料会員/);
-  });
-
-  it("有料会員のときに始めたセッションでも、権利が切れたら submitAttempt で解説は返らない", async () => {
-    await setPremium(free.sub, true);
-    await loginAs(free);
-    const started = unwrap(await client.mutations.startSession({ setId: PAID_SET, minutes: 100 }));
-    await setPremium(free.sub, false);
-    await expect(
-      client.mutations.submitAttempt({ sessionId: started.sessionId as string }).then(unwrap),
-    ).rejects.toThrow(/有料会員/);
-  });
-
-  it("無料セットは解けて、結果が記録される", async () => {
-    await loginAs(free);
-    const started = unwrap(await client.mutations.startSession({ setId: FREE_SET, minutes: 100 }));
-    const answers = JSON.stringify(Array(20).fill("ア"));
-    const res = unwrap(await client.mutations.submitAttempt({ sessionId: started.sessionId as string, answers }));
-    const attempt = await client.models.Attempt.get({ id: res.attemptId as string });
-    expect(attempt.data?.total).toBe(20);
-  });
+describe("ログインした利用者", () => {
+  /*
+    ログインした人は、どのセットでも startSession → submitAttempt で解けて、結果が記録されることを確かめます。
+    以前の有料セット（mock-02）でも同じように動くこと＝サーバー側に有料の判定が残っていないことも見ます。
+  */
+  for (const setId of [FIRST_SET, FORMERLY_PAID_SET]) {
+    it(`${setId} を解けて、結果が記録される`, async () => {
+      await loginAs(member);
+      const set = unwrap(await client.queries.getSet({ setId }));
+      expect((set.bodies as unknown[]).length).toBe(20);
+      const started = unwrap(await client.mutations.startSession({ setId, minutes: 100 }));
+      const answers = JSON.stringify(Array(20).fill("ア"));
+      const res = unwrap(await client.mutations.submitAttempt({ sessionId: started.sessionId as string, answers }));
+      const attempt = await client.models.Attempt.get({ id: res.attemptId as string });
+      expect(attempt.data?.total).toBe(20);
+    });
+  }
 });
 
 describe("他人のデータ", () => {
   it("他人の ExamSession・Attempt は読めず、途中保存・提出もできない", async () => {
     // B がセッションを始めて提出する
     await loginAs(other);
-    const started = unwrap(await client.mutations.startSession({ setId: FREE_SET, minutes: 100 }));
+    const started = unwrap(await client.mutations.startSession({ setId: FIRST_SET, minutes: 100 }));
     const sessionId = started.sessionId as string;
-    const second = unwrap(await client.mutations.startSession({ setId: FREE_SET, minutes: 100 }));
+    const second = unwrap(await client.mutations.startSession({ setId: FIRST_SET, minutes: 100 }));
     const res = unwrap(await client.mutations.submitAttempt({ sessionId }));
     const attemptId = res.attemptId as string;
 
     // A（他人）から読もうとしても、何も返らない
-    await loginAs(free);
+    await loginAs(member);
     expect((await client.models.ExamSession.get({ id: sessionId })).data).toBeNull();
     expect((await client.models.Attempt.get({ id: attemptId })).data).toBeNull();
     const list = await client.models.Attempt.list();
@@ -162,8 +168,8 @@ describe("他人のデータ", () => {
 
 describe("締め切りと2回目の提出", () => {
   it("締め切りを過ぎて届いた解答は使わず、保存済みの解答で採点する。2回目の提出は拒否する", async () => {
-    await loginAs(premium);
-    const started = unwrap(await client.mutations.startSession({ setId: FREE_SET, minutes: 15 }));
+    await loginAs(member);
+    const started = unwrap(await client.mutations.startSession({ setId: FIRST_SET, minutes: 15 }));
     const sessionId = started.sessionId as string;
     const flags = JSON.stringify(Array(20).fill(false));
 
@@ -228,15 +234,8 @@ describe("1問ずつモード・解き直し（M3）", () => {
     await expect(client.mutations.submitSingle({ questionId: "sec-0001", chosen: "ア" }, guest).then(unwrap)).rejects.toBeTruthy();
   });
 
-  it("無料会員は、3つとも断られる（本文・解説は返らない）", async () => {
-    await loginAs(free);
-    await expect(client.queries.getQuestions({}).then(unwrap)).rejects.toThrow(/有料会員/);
-    await expect(client.queries.getRetryQuestions().then(unwrap)).rejects.toThrow(/有料会員/);
-    await expect(client.mutations.submitSingle({ questionId: "sec-0001", chosen: "ア" }).then(unwrap)).rejects.toThrow(/有料会員/);
-  });
-
-  it("有料会員：分野・難易度で絞り込める。正解・解説は含まれない", async () => {
-    await loginAs(premium);
+  it("ログインした利用者：分野・難易度で絞り込める。正解・解説は含まれない", async () => {
+    await loginAs(member);
     const res = unwrap(await client.queries.getQuestions({ category: "security", difficulty: 1 }));
     const expected = countLocal((b) => b.category === "security" && b.difficulty === 1);
     expect(res.total).toBe(expected);
@@ -251,16 +250,16 @@ describe("1問ずつモード・解き直し（M3）", () => {
     expect(text).not.toMatch(/"answer"|"aim"|"choiceNotes"/);
   });
 
-  it("有料会員：決まっていない条件・選択肢の範囲の外の答えは断られる", async () => {
-    await loginAs(premium);
+  it("ログインした利用者：決まっていない条件・選択肢の範囲の外の答えは断られる", async () => {
+    await loginAs(member);
     await expect(client.queries.getQuestions({ category: "network" }).then(unwrap)).rejects.toThrow(/条件/);
     const body = readContent("body", "sec-0002");
     const outside = ["ア", "イ", "ウ", "エ", "オ", "カ", "キ", "ク", "ケ", "コ"][body.optionCount];
     await expect(client.mutations.submitSingle({ questionId: "sec-0002", chosen: outside }).then(unwrap)).rejects.toThrow(/範囲/);
   });
 
-  it("有料会員：まちがえると解き直しの対象になり、正解すると「克服済み」になって外れる", async () => {
-    await loginAs(premium);
+  it("ログインした利用者：まちがえると解き直しの対象になり、正解すると「克服済み」になって外れる", async () => {
+    await loginAs(member);
     const id = "sec-0001";
     const answer = readContent("key", id).answer as string;
     const wrong = answer === "ア" ? "イ" : "ア";
