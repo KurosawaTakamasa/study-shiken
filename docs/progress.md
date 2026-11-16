@@ -470,6 +470,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - 利用規約（第3条を「料金：無料」に、条の番号を詰めた）とプライバシーポリシー（Stripe・有料プランの記述を外した）を改定。改定日 2026年11月16日（`LEGAL_REVISED`）。
   - 仕様書：04-billing.md の冒頭に「停止中」と戻し方、ほかの仕様書と CLAUDE.md・スキル kamokub-dev も今の動きに合わせた。
   - 確認：lint・単体テスト506本・build、sandbox に反映して結合テスト52本・E2E 94本が通過。
+  - 本番（main ジョブ16）に反映（開発者の指示）。本番の画面でゲストの E2E 48本が通過。/pricing・/legal/tokushoho は 404、sitemap.xml からも消えた。
   - 開発者の手作業（main に反映したあと）：Stripe の本番モードの Webhook（main の stripeWebhook の URL）を無効にするか削除する（Lambda がなくなり、届くと失敗し続けるため）。
     Amplify の秘密の値 STRIPE_SECRET_KEY・STRIPE_WEBHOOK_SECRET、環境変数 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY は使われなくなった（残しても害はない）。
     Search Console で、消えたページ（/pricing・/legal/tokushoho）は 404 になる。
