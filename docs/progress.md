@@ -485,3 +485,5 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
     「第1回は無料」「1日5回」の文言を直した。OG 画像の札を「全問無料」に。記事2本の更新日を 2026-11-16 に（sitemap・構造化データに出る）。
   - 確認：lint・単体テスト511本・build、sandbox で結合テスト55本・E2E 全部が通過。
   - 本番に反映したあと：`npm run seo:indexnow` で検索エンジンに知らせる。Search Console で sitemap の再送信（開発者）。
+  - 本番（main ジョブ17）に反映（開発者の指示）。本番の画面でゲストの E2E 52本（第4回・第6回のログインの案内、一覧の印を含む）が通過。
+    /mock の題名・トップの WebApplication を確認。`npm run seo:indexnow` で 248件を送信（200）。残り：Search Console で sitemap の再送信（開発者）。
