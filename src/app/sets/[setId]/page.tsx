@@ -15,10 +15,10 @@
   ブラウザ側の部品（StartForm）に分けています。
 */
 
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Card, PageHeader } from "@/components/ui/Card";
 import { countByCategory, getAllSets, getSet, minutesLabel, MODE_PAGES } from "@/lib/sets";
 import { CATEGORY_LABELS } from "@/types/question";
@@ -103,11 +103,17 @@ async function SetDetail({ setId }: { setId: string }) {
 
   return (
     <>
-      <p className="mb-3 text-sm">
-        <Link href={list.href} className="text-navy underline">
-          {list.title}の一覧へ戻る
-        </Link>
-      </p>
+      {/*
+        パンくず：トップ ＞ 模擬試験（一覧）＞ このセット。一覧へ戻るリンクも兼ねる。
+        検索結果に道のりが出ることがある（src/components/Breadcrumbs.tsx。2026-11-16 の SEO の更新）
+      */}
+      <Breadcrumbs
+        items={[
+          { name: "トップ", href: "/" },
+          { name: list.title, href: list.href },
+          { name: set.title, href: `/sets/${set.id}` },
+        ]}
+      />
       <PageHeader title={set.title} description={list.description} />
 
       {/* section には見出しを付け、aria-labelledby で結ぶ（読み上げソフトで「どのまとまりか」が伝わるように） */}

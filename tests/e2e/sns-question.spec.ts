@@ -175,3 +175,40 @@ test("問題プールの問題（alg-0001）は、公開の問題ページでは
   // 形は合っているが、ない番号も 404
   expect((await request.get("/q/sns-9999/x-image")).status()).toBe(404);
 });
+
+/*
+  今日の1問の一覧（/q。2026-11-16 の SEO の更新）。
+  配信した問題（今日の分まで）だけを、分野ごとに並べる。まだ配信していない問題は並べない（前もって見せないため）。
+*/
+test("今日の1問の一覧：配信した問題へのリンクが分野ごとに並び、まだ配信していない問題は並ばない", async ({ page }) => {
+  test.skip(!pastId, "配信が終わった問題がまだありません");
+  await page.goto("/q");
+  await expect(page.getByRole("heading", { level: 1, name: "今日の1問 一覧" })).toBeVisible();
+  await expect(page.getByText(/これまでに配信した問題：\d+問/)).toBeVisible();
+  await expect(page.locator(`main a[href="/q/${pastId}"]`)).toBeVisible();
+  if (futureId) await expect(page.locator(`main a[href="/q/${futureId}"]`)).toHaveCount(0);
+
+  // 一覧から問題ページへ進め、問題ページのパンくずから一覧へ戻れる
+  await page.locator(`main a[href="/q/${pastId}"]`).click();
+  await expect(page).toHaveURL(`/q/${pastId}`);
+  const crumbs = page.getByRole("navigation", { name: "パンくず" });
+  await expect(crumbs.getByText(/^No\.\d+$/)).toHaveAttribute("aria-current", "page");
+  await crumbs.getByRole("link", { name: "今日の1問" }).click();
+  await expect(page).toHaveURL("/q");
+});
+
+test("問題ページとセットの開始画面に、パンくずの構造化データ（BreadcrumbList）がある", async ({ request }) => {
+  test.skip(!target, "公開してよい配信専用の問題が、まだありません");
+  for (const [path, names] of [
+    [`/q/${target?.id}`, ["トップ", "今日の1問"]],
+    ["/sets/mock-01", ["トップ", "模擬試験", "模擬試験 第1回"]],
+  ] as const) {
+    const html = await (await request.get(path)).text();
+    // <script type="application/ld+json"> の中身を全部取り出し、BreadcrumbList を探す
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    const crumb = blocks.find((b) => b["@type"] === "BreadcrumbList");
+    expect(crumb, path).toBeTruthy();
+    const listed = crumb.itemListElement.map((i: { name: string }) => i.name);
+    for (const name of names) expect(listed).toContain(name);
+  }
+});

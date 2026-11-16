@@ -13,6 +13,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildXPostText,
   checkSnsQueue,
+  deliveredSnsItems,
   isSnsExplanationPublic,
   runDailyPost,
   snsPostLogId,
@@ -99,6 +100,30 @@ describe("isSnsExplanationPublic（問題ページに解説を最初から載せ
   it("承認されていない（投稿しない）予定や、予定にない問題は載せない", () => {
     expect(isSnsExplanationPublic(queue, "sns-0002", "2026-12-31")).toBe(false);
     expect(isSnsExplanationPublic(queue, "sns-0999", "2026-12-31")).toBe(false);
+  });
+});
+
+describe("deliveredSnsItems（一覧ページに並べる、配信した問題）", () => {
+  const queue = [
+    item({ date: "2026-11-20", questionId: "sns-0001" }),
+    item({ date: "2026-11-21", questionId: "sns-0002" }),
+    item({ date: "2026-11-22", questionId: "sns-0003" }),
+    item({ date: "2026-11-19", questionId: "sns-0004", approved: false }),
+    item({ date: "2026-11-23", questionId: "sns-0001" }), // 同じ問題の2回目
+  ];
+
+  it("今日までに配信した、承認済みの問題だけを、新しい順に返す（今日の分も入る）", () => {
+    expect(deliveredSnsItems(queue, "2026-11-21").map((q) => q.questionId)).toEqual(["sns-0002", "sns-0001"]);
+  });
+
+  it("同じ問題が2回あっても1回だけ、早いほうの日で返す", () => {
+    const result = deliveredSnsItems(queue, "2026-11-30");
+    expect(result.map((q) => q.questionId)).toEqual(["sns-0003", "sns-0002", "sns-0001"]);
+    expect(result.find((q) => q.questionId === "sns-0001")?.date).toBe("2026-11-20");
+  });
+
+  it("まだ1問も配信していない日は空", () => {
+    expect(deliveredSnsItems(queue, "2026-11-01")).toEqual([]);
   });
 });
 

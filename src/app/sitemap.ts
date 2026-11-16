@@ -3,7 +3,7 @@
   Next.js の決まった名前のファイルで、/sitemap.xml として出ます（中身はビルドのときに作られる）。
 
   載せるもの：
-    - トップ・模擬試験と練習の一覧・1問ずつ・法務ページ（src/lib/seo.ts の SITEMAP_PAGES）
+    - トップ・模擬試験と練習の一覧・1問ずつ・今日の1問の一覧・法務ページ（src/lib/seo.ts の SITEMAP_PAGES）
     - すべてのセットの開始画面（/sets/<セットID>。content/sets/sets.json から）
     - 解説記事（/articles/<名前>。src/lib/articles.ts の ARTICLES から）
     - X で配信する「今日の1問」の問題ページ（/q/<問題ID>。src/lib/sns-questions.ts の公開してよい問題）

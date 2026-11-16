@@ -47,6 +47,7 @@ export const SITEMAP_PAGES: { path: string; priority: number }[] = [
   { path: "/single", priority: 0.7 },
   { path: "/articles", priority: 0.7 },
   { path: "/playground", priority: 0.7 },
+  { path: "/q", priority: 0.7 }, // 今日の1問の一覧（2026-11-16）。配信した問題のページへの入口
   { path: "/legal/terms", priority: 0.2 },
   { path: "/legal/privacy", priority: 0.2 },
 ];

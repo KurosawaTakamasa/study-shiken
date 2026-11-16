@@ -33,13 +33,14 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ExplanationView } from "@/components/question/ExplanationView";
 import { QuestionView } from "@/components/question/QuestionView";
 import { Card, PageHeader } from "@/components/ui/Card";
 import { NOINDEX } from "@/lib/seo";
 import { getPastSnsExplanation } from "@/lib/sns-explanations";
 import { SNS_IMAGE_SIZE } from "@/lib/sns-image";
-import { allSnsQuestionIds, getPublicSnsBody } from "@/lib/sns-questions";
+import { allSnsQuestionIds, getPublicSnsBody, snsQuestionNumber } from "@/lib/sns-questions";
 import { CATEGORY_LABELS, DIFFICULTY_LABELS, SUB_CATEGORY_LABELS, type QuestionBody } from "@/types/question";
 
 import { SITE_NAME } from "../../../../shared/brand";
@@ -53,15 +54,6 @@ import { SnsAnswerPanel } from "./SnsAnswerPanel";
 */
 export function generateStaticParams() {
   return allSnsQuestionIds().map((questionId) => ({ questionId }));
-}
-
-/**
- * 問題の番号（"sns-0005" → 5）。題名と見出しに使う。
- *
- * @param id 配信専用の問題の ID
- */
-function questionNumber(id: string): number {
-  return Number(id.slice("sns-".length));
 }
 
 /**
@@ -97,7 +89,7 @@ export async function generateMetadata({ params }: PageProps<"/q/[questionId]">)
 
   const path = `/q/${body.id}`;
   const category = body.category === "algorithm" ? "アルゴリズム" : "情報セキュリティ";
-  const title = `今日の1問 No.${questionNumber(body.id)}：${SUB_CATEGORY_LABELS[body.subCategory]}（科目B・${category}・${DIFFICULTY_LABELS[body.difficulty]}）`;
+  const title = `今日の1問 No.${snsQuestionNumber(body.id)}：${SUB_CATEGORY_LABELS[body.subCategory]}（科目B・${category}・${DIFFICULTY_LABELS[body.difficulty]}）`;
   const description = `${leadExcerpt(body)} 基本情報技術者試験 科目Bの練習問題。ログインなしで解けて、答えを選ぶと正解と解説が見られます。`;
   const image = {
     url: `${path}/x-image`,
@@ -140,10 +132,19 @@ function SnsQuestion({ questionId }: { questionId: string }) {
   const body = getPublicSnsBody(questionId);
   if (!body) notFound();
 
+  const no = snsQuestionNumber(body.id);
   return (
     <>
+      {/* パンくず：トップ ＞ 今日の1問（一覧 /q）＞ この問題。検索結果に道のりが出ることがある（Breadcrumbs.tsx） */}
+      <Breadcrumbs
+        items={[
+          { name: "トップ", href: "/" },
+          { name: "今日の1問", href: "/q" },
+          { name: `No.${no}`, href: `/q/${body.id}` },
+        ]}
+      />
       <PageHeader
-        title={`今日の1問 No.${questionNumber(body.id)}`}
+        title={`今日の1問 No.${no}`}
         description={`基本情報技術者試験 科目B・${CATEGORY_LABELS[body.category]}（${DIFFICULTY_LABELS[body.difficulty]}）。答えを選んで「解答する」を押すと、正解と解説が見られます。`}
       />
       <article

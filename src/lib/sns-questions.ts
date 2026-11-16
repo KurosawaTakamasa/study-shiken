@@ -34,3 +34,12 @@ export function getPublicSnsBody(id: string): QuestionBody | undefined {
 export function allSnsQuestionIds(): string[] {
   return SNS_BODIES.map((body) => body.id);
 }
+
+/**
+ * 問題の番号（"sns-0005" → 5）。題名・見出し・一覧に使う。
+ *
+ * @param id 配信専用の問題の ID
+ */
+export function snsQuestionNumber(id: string): number {
+  return Number(id.slice("sns-".length));
+}

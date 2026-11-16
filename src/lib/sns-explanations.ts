@@ -1,7 +1,9 @@
 /*
   ================================================================
-  配信が終わった問題の正解・解説（問題ページに最初から載せる分）
+  配信した問題の一覧と、配信が終わった問題の正解・解説（問題ページに最初から載せる分）
   ================================================================
+  一覧ページ（/q）に並べる「配信した問題」も、ここで配信の予定から選びます（listDeliveredSnsQuestions）。
+
   公開の問題ページ（/q/[問題ID]）は、ふだんは「解答する」を押したあとに正解・解説が届きます。
   ただし、配信の翌日からは、検索エンジンにも内容が伝わるよう、解説を最初から HTML に入れます
   （2026-11-16 の SEO の更新。開発者の了承。決まりは shared/sns.ts の isSnsExplanationPublic）。
@@ -19,9 +21,10 @@ import "server-only";
 
 import queueJson from "../../content/sns/queue.json";
 
-import { isSnsExplanationPublic, snsQueueSchema } from "../../shared/sns";
+import { deliveredSnsItems, isSnsExplanationPublic, snsQueueSchema } from "../../shared/sns";
 import { getSnsKey } from "./sns-keys";
-import type { QuestionKey } from "@/types/question";
+import { getPublicSnsBody } from "./sns-questions";
+import type { QuestionBody, QuestionKey } from "@/types/question";
 
 /** 配信の予定（形を確かめたもの） */
 const SNS_QUEUE = snsQueueSchema.parse(queueJson);
@@ -38,4 +41,21 @@ export function getPastSnsExplanation(questionId: string, today: string): { date
   const key = getSnsKey(questionId);
   const date = SNS_QUEUE.find((item) => item.questionId === questionId && item.approved)?.date;
   return key && date ? { date, key } : undefined;
+}
+
+/**
+ * 一覧ページ（/q）に並べる、配信した問題（今日の分まで）を、新しい順に返す。
+ * 本番では確認済みの問題だけ（getPublicSnsBody）。正解・解説は入れない（一覧には題名に使う本文の情報だけ）。
+ *
+ * @param today 今日の日付（日本の日付）
+ * @returns 配信の日・本文・解説を載せているか（hasExplanation ＝ 配信の翌日から true）
+ */
+export function listDeliveredSnsQuestions(
+  today: string,
+): { date: string; body: QuestionBody; hasExplanation: boolean }[] {
+  return deliveredSnsItems(SNS_QUEUE, today).flatMap((item) => {
+    const body = getPublicSnsBody(item.questionId);
+    // flatMap で空の配列を返すと、その項目は結果に入らない（公開してよい本文がない問題を飛ばす）
+    return body ? [{ date: item.date, body, hasExplanation: item.date < today }] : [];
+  });
 }

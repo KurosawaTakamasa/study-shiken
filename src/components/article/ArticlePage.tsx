@@ -25,6 +25,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { LinkButton } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/Card";
@@ -71,7 +72,7 @@ export function ArticlePage({
   /*
     構造化データ（src/components/JsonLd.tsx の説明を参照）。
     Article ＝ 「このページは記事で、題名・公開日・更新日はこれです」と検索エンジンに伝える。
-    BreadcrumbList ＝ パンくず（トップ ＞ 解説記事 ＞ この記事）。検索結果に、URL の代わりに階層が出ることがある。
+    パンくず（トップ ＞ 解説記事 ＞ この記事）の構造化データは、共通の部品 Breadcrumbs が出す。
     著者（author）と発行者（publisher）は、どちらもこのサイトの名前にしています。
   */
   const articleJsonLd = {
@@ -86,37 +87,18 @@ export function ArticlePage({
     author: { "@type": "Organization", name: SITE_NAME, url: `${SITE_ORIGIN}/` },
     publisher: { "@type": "Organization", name: SITE_NAME, url: `${SITE_ORIGIN}/` },
   };
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "トップ", item: `${SITE_ORIGIN}/` },
-      { "@type": "ListItem", position: 2, name: "解説記事", item: `${SITE_ORIGIN}/articles` },
-      { "@type": "ListItem", position: 3, name: article.title, item: url },
-    ],
-  };
-
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
       <JsonLd data={articleJsonLd} />
-      <JsonLd data={breadcrumbJsonLd} />
 
-      {/* パンくず（今いる場所を、トップからの道のりで示す案内）。aria-label で読み上げソフトに役割を伝える */}
-      <nav aria-label="パンくず" className="mb-4 text-sm text-sub">
-        <ol className="flex flex-wrap items-center gap-x-2">
-          <li>
-            <Link href="/" className={LINK_CLASS}>
-              トップ
-            </Link>
-          </li>
-          <li aria-hidden="true">＞</li>
-          <li>
-            <Link href="/articles" className={LINK_CLASS}>
-              解説記事
-            </Link>
-          </li>
-        </ol>
-      </nav>
+      {/* パンくず（今いる場所を、トップからの道のりで示す案内）と、その構造化データ（src/components/Breadcrumbs.tsx） */}
+      <Breadcrumbs
+        items={[
+          { name: "トップ", href: "/" },
+          { name: "解説記事", href: "/articles" },
+          { name: article.title, href: `/articles/${article.slug}` },
+        ]}
+      />
 
       {/* <article> ＝ 「ここからここまでが1本の記事」という意味の HTML の要素 */}
       <article>

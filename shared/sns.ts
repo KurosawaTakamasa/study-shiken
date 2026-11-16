@@ -9,6 +9,7 @@
     - 配信の予定（content/sns/queue.json）の形と、その確認（npm run content:check から使う）
     - 「今日はどれを投稿するか」の判断
     - 問題ページに、解説を最初から載せてよいか（配信の翌日から。isSnsExplanationPublic）
+    - 一覧ページ（/q）に並べる、配信した問題（deliveredSnsItems）
     - 投稿の流れ（runDailyPost）。X の API・DB・画像の取得は、引数で受け取った関数を呼ぶだけ
 
   ■ なぜ、API や DB を引数で受け取るのか（依存性の注入）
@@ -155,6 +156,27 @@ export function xPostLength(item: SnsQueueItem): number {
 export function isSnsExplanationPublic(queue: SnsQueueItem[], questionId: string, today: string): boolean {
   // "YYYY-MM-DD" の形の文字列は、そのまま大小を比べると日付の前後と同じになる
   return queue.some((item) => item.questionId === questionId && item.approved && item.date < today);
+}
+
+/**
+ * 配信した（配信の日が今日まで）問題を、新しい順に返す。一覧ページ（/q）に並べるために使う。
+ *
+ * 今日の分も入れます（朝 7:30 に投稿する問題で、X から来た人も一覧から探せるように）。
+ * まだ配信していない問題は入れません。一覧に出すと、これから投稿する問題を前もって見せてしまうためです。
+ * 同じ問題が予定に2回あっても、1回だけ（早いほうの日）にします。
+ *
+ * @param queue 配信の予定（スキーマの確認を通ったもの）
+ * @param today 今日の日付（日本の日付。"2026-11-20"）
+ * @returns 予定の項目（承認済み・今日まで）を、配信の日の新しい順に
+ */
+export function deliveredSnsItems(queue: SnsQueueItem[], today: string): SnsQueueItem[] {
+  const firstByQuestion = new Map<string, SnsQueueItem>();
+  for (const item of queue) {
+    if (!item.approved || item.date > today) continue;
+    const seen = firstByQuestion.get(item.questionId);
+    if (!seen || item.date < seen.date) firstByQuestion.set(item.questionId, item);
+  }
+  return [...firstByQuestion.values()].sort((a, b) => b.date.localeCompare(a.date));
 }
 
 // ---------------------------------------------------------------
