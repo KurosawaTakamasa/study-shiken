@@ -83,7 +83,7 @@ function StreakText({ view, large }: { view: StreakView; large: boolean }) {
       </p>
       <p className="mt-1 text-sm text-sub">
         {view.studiedToday
-          ? "今日の学習は記録済みです。また明日も1問どうぞ。"
+          ? `今日の学習は記録済みです。明日も解くと${view.current + 1}日連続になります。`
           : `今日1問解くと、${view.ifStudyToday}日連続になります。`}
       </p>
     </>
