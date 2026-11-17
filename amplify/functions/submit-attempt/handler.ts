@@ -21,6 +21,11 @@
     途中で失敗して「提出済みなのに結果がない」状態にならないようにするためです。
     また、セッションの書き換えに「まだ解答中なら」という条件を付けているので、
     同時に2回提出されても、成功するのは1回だけです。
+
+  ■ 連続学習日数（M11）
+    保存が成功したあとに、UserStats の連続学習日数を更新します（_lib/streak.ts）。
+    トランザクションに入れないのは、連続日数の更新に失敗しても、提出そのものは成功にしたいからです
+    （連続日数はおまけの表示で、本体は受験結果のため）。
 */
 
 import { randomUUID } from "node:crypto";
@@ -33,6 +38,7 @@ import type { Schema } from "../../data/resource";
 import { ddb, getBodies, getExamSet, getKeys, getOwnSession, tableName } from "../_lib/db";
 import { gradeSet } from "../_lib/grading";
 import { requireSub } from "../_lib/identity";
+import { recordStudyDaySafely } from "../_lib/streak";
 
 export const handler: Schema["submitAttempt"]["functionHandler"] = async (event) => {
   const sub = requireSub(event.identity);
@@ -129,6 +135,9 @@ export const handler: Schema["submitAttempt"]["functionHandler"] = async (event)
       ],
     }),
   );
+
+  // 今日学習したことを記録する（連続学習日数。上の保存が成功したときだけここまで来る）
+  await recordStudyDaySafely(sub, now);
 
   return {
     attemptId,

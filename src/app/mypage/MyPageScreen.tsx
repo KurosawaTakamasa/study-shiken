@@ -5,6 +5,7 @@
   ================================================================
   上から次の順に並べます（docs/spec/03-features.md 4-2）。
     0) あいさつと、主な数字の概要（Overview）… M5 で追加。ひと目で今の様子が分かるように
+    0.5) 連続学習日数（StudyStreak）         … M11 で追加。ログインした人だけ（記録はサーバーの UserStats）
     1) 受験日（ExamCountdown）              … ゲストも使える（ゲストはブラウザの localStorage に保存）
     2) 受験の履歴（AttemptHistory）
     3) 模擬試験の得点の推移（ScoreTrendChart）
@@ -28,6 +29,7 @@ import { SCORING_RULES } from "../../../shared/grading";
 import type { MyStats } from "../../../shared/types/mypage";
 import { AttemptHistory } from "@/components/mypage/AttemptHistory";
 import { ExamCountdown } from "@/components/mypage/ExamCountdown";
+import { StudyStreak } from "@/components/mypage/StudyStreak";
 import { ScoreTrendChart } from "@/components/mypage/ScoreTrendChart";
 import { WeaknessTable } from "@/components/mypage/WeaknessTable";
 import { WrongList } from "@/components/mypage/WrongList";
@@ -209,6 +211,9 @@ export function MyPageScreen() {
           </p>
         </Notice>
       )}
+
+      {/* 連続学習日数（M11）。成績とは別に読むので、成績が読めなかったときも出す */}
+      <StudyStreak variant="card" />
 
       {countdown}
 

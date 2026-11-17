@@ -21,6 +21,7 @@ import { generateClient } from "aws-amplify/data";
 import type { Schema } from "../../amplify/data/resource";
 import type { ReportCategory, ReportRow, ReportStatus } from "../../shared/feedback";
 import type { QuestionProgress } from "../../shared/single-mode";
+import type { StreakState } from "../../shared/streak";
 import type { MySettings, MyStats, ReviewResponse } from "../../shared/types/mypage";
 import type {
   Category,
@@ -283,6 +284,28 @@ export async function fetchMySettings(): Promise<MySettings> {
   if (!sub) return { examDate: null, fontScale: null };
   const res = await client.models.UserSettings.get({ id: sub }, { authMode: "userPool" });
   return { examDate: res.data?.examDate ?? null, fontScale: res.data?.fontScale ?? null };
+}
+
+/**
+ * 本人の連続学習日数を読む（M11）。
+ * UserStats の認可ルールは「本人だけ読める」（amplify/data/resource.ts）なので、
+ * 画面から直接読んでも、ほかの人の記録は読めません。書くのは解答を保存する Lambda だけです。
+ *
+ * @returns 保存されている値。まだ1問も解いていなければ null
+ */
+export async function fetchMyStreak(): Promise<StreakState | null> {
+  const session = await fetchAuthSession();
+  const sub = session.tokens?.idToken?.payload.sub;
+  if (!sub) return null;
+  const res = await client.models.UserStats.get({ id: sub }, { authMode: "userPool" });
+  const d = res.data;
+  // UserStats はあっても（誤り報告だけした人など）、まだ解いたことがなければ lastStudyDate がない
+  if (!d?.lastStudyDate) return null;
+  return {
+    currentStreak: d.currentStreak ?? 0,
+    longestStreak: d.longestStreak ?? 0,
+    lastStudyDate: d.lastStudyDate,
+  };
 }
 
 /**

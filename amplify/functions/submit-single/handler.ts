@@ -17,7 +17,7 @@
     - 解答の記録（AnswerHistory）を1行。mode は "single"、受験（attemptId）はなし
     - 正解したら、その問題の「まちがえたまま克服していない」記録を、すべて overcome = true にする
       （「間違えた問題の解き直し」の対象から外れる。03-features.md 3章）
-    連続学習日数（UserStats）の更新は M11 で足します。
+    - 連続学習日数（UserStats）を更新する（M11。_lib/streak.ts。失敗しても採点の結果は返す）
 */
 
 import { randomUUID } from "node:crypto";
@@ -27,6 +27,7 @@ import { rowsToOvercome } from "../../../shared/single-mode";
 import type { Schema } from "../../data/resource";
 import { getBodies, getKeys, listHistory, markOvercome, putModelItem, tableName } from "../_lib/db";
 import { requireSub } from "../_lib/identity";
+import { recordStudyDaySafely } from "../_lib/streak";
 
 export const handler: Schema["submitSingle"]["functionHandler"] = async (event) => {
   const sub = requireSub(event.identity);
@@ -40,7 +41,8 @@ export const handler: Schema["submitSingle"]["functionHandler"] = async (event) 
   // ここまで確かめてから、正解・解説を読む
   const [key] = await getKeys([questionId]);
   const correct = chosen === key.answer;
-  const now = new Date().toISOString();
+  const nowDate = new Date();
+  const now = nowDate.toISOString();
 
   await putModelItem(tableName("TABLE_ANSWER_HISTORY"), "AnswerHistory", {
     id: randomUUID(),
@@ -60,6 +62,9 @@ export const handler: Schema["submitSingle"]["functionHandler"] = async (event) 
     await markOvercome(ids, sub);
     overcame = ids.length > 0;
   }
+
+  // 今日学習したことを記録する（連続学習日数。解答の記録を保存したあとに行う）
+  await recordStudyDaySafely(sub, nowDate);
 
   return { questionId, correct, chosen, answer: key.answer, key, overcame };
 };

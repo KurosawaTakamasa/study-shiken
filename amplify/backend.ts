@@ -94,14 +94,19 @@ const ACCESS: [typeof backend.getSet, Access][] = [
     backend.submitAttempt,
     {
       read: ["TABLE_EXAM_SET", "TABLE_QUESTION", "TABLE_QUESTION_KEY"],
-      write: ["TABLE_EXAM_SESSION", "TABLE_ATTEMPT", "TABLE_ANSWER_HISTORY"],
+      // UserStats は連続学習日数（M11）の更新のため
+      write: ["TABLE_EXAM_SESSION", "TABLE_ATTEMPT", "TABLE_ANSWER_HISTORY", "TABLE_USER_STATS"],
     },
   ],
   // ゲストの採点：何も保存しないので、書き込みの権限はなし
   [backend.submitGuestAttempt, { read: ["TABLE_EXAM_SET", "TABLE_QUESTION", "TABLE_QUESTION_KEY"], write: [] }],
   // 1問ずつモード・解き直し（M3）。正解・解説（QuestionKey）を読めるのは、採点する submitSingle だけ
   [backend.getQuestions, { read: ["TABLE_QUESTION", "TABLE_ANSWER_HISTORY"], write: [] }],
-  [backend.submitSingle, { read: ["TABLE_QUESTION", "TABLE_QUESTION_KEY"], write: ["TABLE_ANSWER_HISTORY"] }],
+  // submitSingle の UserStats は連続学習日数（M11）の更新のため
+  [
+    backend.submitSingle,
+    { read: ["TABLE_QUESTION", "TABLE_QUESTION_KEY"], write: ["TABLE_ANSWER_HISTORY", "TABLE_USER_STATS"] },
+  ],
   [backend.getRetryQuestions, { read: ["TABLE_QUESTION", "TABLE_ANSWER_HISTORY"], write: [] }],
   // マイページ（M9）。正解・解説（QuestionKey）を読めるのは、見直しの getReview だけ
   [
