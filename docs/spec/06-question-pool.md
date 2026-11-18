@@ -35,6 +35,27 @@
 | security | incident | 1 | 1 | 0 | 6 |
 | 合計 | | 65 | 27 | 38 | 200（難易度 59 / 100 / 41） |
 
+### 1-2. 模擬試験 第11回の追加（2026-11-18 開発者の決定）
+
+- 問題プールを20問増やして220問にし、模擬試験の第11回を作る。**第1〜10回と練習30セットの中身は変えない**（すでに解いた人の記録と比べられなくなるため）。新しい20問だけで第11回を組む。
+- 難易度3を多めにする。そのかわり、模擬試験の「難易度の平均のずれ」の許容幅を ±0.2 から **±0.4** に広げる（`shared/set-builder.ts` の `difficultyTolerance`）。
+- 配分（20問。難易度1 / 2 / 3 ＝ 2 / 10 / 8、平均 2.3）：
+
+| 分野 | 分類 | 問題数 | 難易度 | バッチ |
+| --- | --- | --- | --- | --- |
+| algorithm | oop | 3 | 2・3・3 | 01：alg-0161（2）・alg-0162（3）、02：1問（3） |
+| algorithm | basic | 2 | 1・2 | 01：alg-0163（1）、02：1問（2） |
+| algorithm | stack-queue | 2 | 2・3 | 01：alg-0164（3）、02：1問（2） |
+| algorithm | array・list | 各1 | 3 | 01：alg-0165（array）・alg-0167（list） |
+| algorithm | string・numeric | 各1 | 2 | 01：alg-0166（string）・alg-0168（numeric） |
+| algorithm | control・sort | 各1 | 2 | 02 |
+| algorithm | search・recursion・tree-graph | 各1 | 3 | 02 |
+| security | crypto | 1 | 2 | 01：sec-0041 |
+| security | auth | 1 | 1 | 01：sec-0042 |
+| security | network・threat | 各1 | 2 | 02 |
+
+- 進め方：バッチ `batch-20261118-01`（10問）→ バッチ2（10問）→ 検証・目視で reviewed → セットの組み方を変更（模擬試験の上限 10 → 11、既存のセットを残して第11回を足す）→ 本番への反映（開発者の指示を待つ）。
+
 ## 2. 既存135問の取り込み（M0・M8）
 
 1. M0：`scripts/import-legacy.ts` で `~/dev/2026_ymg_fe/data/` の問題ファイル（`sets.js` に書かれた順）を読み込み（`npm run content:import-legacy -- ~/dev/2026_ymg_fe/data`）、`content/questions/body/` と `key/` に1問1ファイルで書き出す。
