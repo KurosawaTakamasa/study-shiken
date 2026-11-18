@@ -65,12 +65,12 @@ def brute(hs):
 
 
 CHOICES = {
-    "ア": ("i − 1", "i − st[stの要素数] − 1"),
-    "イ": ("i", "i − st[stの要素数]"),
-    "ウ": ("i − 1", "i − top"),
-    "エ": ("n", "i − st[stの要素数] − 1"),
-    "オ": ("i − 1", "i − st[stの要素数]"),
-    "カ": ("i", "i − top"),
+    "ア": ("i", "i − st[stの要素数]"),
+    "イ": ("i", "i − top"),
+    "ウ": ("i − 1", "i − st[stの要素数]"),
+    "エ": ("i − 1", "i − st[stの要素数] − 1"),
+    "オ": ("i − 1", "i − top"),
+    "カ": ("n", "i − st[stの要素数] − 1"),
 }
 
 rng = random.Random(164)
@@ -83,4 +83,4 @@ def ok(a, b):
     return all(max_area(c, a, b) == brute(c) for c in CASES)
 
 
-assert [k for k, v in CHOICES.items() if ok(*v)] == ["ア"]
+assert [k for k, v in CHOICES.items() if ok(*v)] == ["エ"]

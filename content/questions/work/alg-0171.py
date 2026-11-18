@@ -75,12 +75,12 @@ CORRECT_B = [name for name, v in QUESTION.items() if can_arrange(v, "out[k]")]
 assert CORRECT_B == ["(1)", "(4)"]
 
 CHOICES = {
-    "ア": ("out[k]", "(1)，(4)"),
-    "イ": ("out[k]", "(1)，(3)，(4)"),
+    "ア": ("k", "(1)，(4)"),
+    "イ": ("k", "(1)，(2)，(3)，(4)"),
     "ウ": ("out[j]", "(1)，(4)"),
     "エ": ("out[j]", "なし"),
-    "オ": ("k", "(1)，(4)"),
-    "カ": ("k", "(1)，(2)，(3)，(4)"),
+    "オ": ("out[k]", "(1)，(3)，(4)"),
+    "カ": ("out[k]", "(1)，(4)"),
 }
 
 
@@ -93,12 +93,12 @@ def ok(a, b):
     return b == "，".join(CORRECT_B)
 
 
-assert [c for c, v in CHOICES.items() if ok(*v)] == ["ア"]
-# 誤りの選択肢の b が，その a で動かしたときの結果であることを確かめる（エ・カ）
+assert [c for c, v in CHOICES.items() if ok(*v)] == ["カ"]
+# 誤りの選択肢の b が，その a で動かしたときの結果であることを確かめる（エ・イ）
 def chosen(a):
     names = [nm for nm, v in QUESTION.items() if safe(v, a) is True]
     return "，".join(names) if names else "なし"
 
 
 assert chosen("out[j]") == CHOICES["エ"][1]
-assert chosen("k") == CHOICES["カ"][1]
+assert chosen("k") == CHOICES["イ"][1]

@@ -70,7 +70,11 @@
       ],
       "rows": [
         [
-          "n ≧ val[i]",
+          "n > val[i]",
+          "MMDCXLVIII"
+        ],
+        [
+          "n > val[i]",
           "MMDCXLIX"
         ],
         [
@@ -78,11 +82,7 @@
           "MMDCXXXXVIIII"
         ],
         [
-          "n > val[i]",
-          "MMDCXLVIII"
-        ],
-        [
-          "n > val[i]",
+          "n ≧ val[i]",
           "MMDCXLIX"
         ]
       ]

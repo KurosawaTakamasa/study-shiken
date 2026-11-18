@@ -51,10 +51,10 @@ def spec(s):
 
 
 CHOICES = {
-    "ア": ("i が 4 と等しい", "digits が 7 と等しい"),
-    "イ": ("digits が 3 と等しい", "digits が 7 と等しい"),
-    "ウ": ("i が 3 と等しい", "digits が 7 と等しい"),
-    "エ": ("i が 4 と等しい", "sの文字数 が 8 と等しい"),
+    "ア": ("i が 3 と等しい", "digits が 7 と等しい"),
+    "イ": ("i が 4 と等しい", "digits が 7 と等しい"),
+    "ウ": ("i が 4 と等しい", "sの文字数 が 8 と等しい"),
+    "エ": ("digits が 3 と等しい", "digits が 7 と等しい"),
     "オ": ("digits が 3 と等しい", "sの文字数 が 8 と等しい"),
 }
 ALL = ["".join(p) for n in range(0, 10) for p in itertools.product("1-", repeat=n)]
@@ -64,4 +64,4 @@ def ok(a, b):
     return all(is_postal(s, a, b)[0] == spec(s) for s in ALL)
 
 
-assert [k for k, v in CHOICES.items() if ok(*v)] == ["ア"]
+assert [k for k, v in CHOICES.items() if ok(*v)] == ["イ"]

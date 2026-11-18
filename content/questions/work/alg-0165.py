@@ -55,12 +55,12 @@ def brute(rows, r1, c1, r2, c2):
 
 
 CHOICES = {
-    "ア": ("s[i, j + 1] + s[i + 1, j] − s[i, j]", "s[r1, c1]"),
-    "イ": ("s[i, j + 1] + s[i + 1, j] − s[i, j]", "s[r1 + 1, c1 + 1]"),
+    "ア": ("s[i, j + 1] + s[i + 1, j]", "s[r1, c1]"),
+    "イ": ("s[i, j + 1] + s[i + 1, j]", "s[r1 + 1, c1 + 1]"),
     "ウ": ("s[i, j + 1] + s[i + 1, j] + s[i, j]", "s[r1, c1]"),
-    "エ": ("s[i, j + 1] + s[i + 1, j]", "s[r1, c1]"),
-    "オ": ("s[i, j + 1] + s[i + 1, j] + s[i, j]", "s[r1 + 1, c1 + 1]"),
-    "カ": ("s[i, j + 1] + s[i + 1, j]", "s[r1 + 1, c1 + 1]"),
+    "エ": ("s[i, j + 1] + s[i + 1, j] + s[i, j]", "s[r1 + 1, c1 + 1]"),
+    "オ": ("s[i, j + 1] + s[i + 1, j] − s[i, j]", "s[r1, c1]"),
+    "カ": ("s[i, j + 1] + s[i + 1, j] − s[i, j]", "s[r1 + 1, c1 + 1]"),
 }
 
 rng = random.Random(165)
@@ -85,4 +85,4 @@ def ok(a, b):
     return True
 
 
-assert [k for k, v in CHOICES.items() if ok(*v)] == ["ア"]
+assert [k for k, v in CHOICES.items() if ok(*v)] == ["オ"]

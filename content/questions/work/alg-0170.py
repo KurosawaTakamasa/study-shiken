@@ -49,11 +49,11 @@ for n, k in [(14, 4), (12, 4), (3, 4), (1, 1)]:
     emit([n, k, boxes, last])
 
 CHOICES = {
-    "ア": ("(n + k − 1) ÷ k の商", "n − (boxes − 1) × k"),
-    "イ": ("(n + k − 1) ÷ k の商", "n mod k"),
-    "ウ": ("n ÷ k の商 + 1", "n − (boxes − 1) × k"),
-    "エ": ("n ÷ k の商 + 1", "n mod k"),
-    "オ": ("(n + k) ÷ k の商", "n − (boxes − 1) × k"),
+    "ア": ("n ÷ k の商 + 1", "n − (boxes − 1) × k"),
+    "イ": ("n ÷ k の商 + 1", "n mod k"),
+    "ウ": ("(n + k) ÷ k の商", "n − (boxes − 1) × k"),
+    "エ": ("(n + k − 1) ÷ k の商", "n mod k"),
+    "オ": ("(n + k − 1) ÷ k の商", "n − (boxes − 1) × k"),
 }
 CASES = [(n, k) for n in range(1, 40) for k in range(1, 12)]
 
@@ -62,4 +62,4 @@ def ok(a, b):
     return all(pack(n, k, a, b) == simulate(n, k) for n, k in CASES)
 
 
-assert [c for c, v in CHOICES.items() if ok(*v)] == ["ア"]
+assert [c for c, v in CHOICES.items() if ok(*v)] == ["オ"]

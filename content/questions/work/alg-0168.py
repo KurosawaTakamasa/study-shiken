@@ -55,10 +55,10 @@ def roman_value(s):
 
 
 CHOICES = {
-    "ア": ("n ≧ val[i]", "MMDCXLIX"),
-    "イ": ("n ≧ val[i]", "MMDCXXXXVIIII"),
-    "ウ": ("n > val[i]", "MMDCXLVIII"),
-    "エ": ("n > val[i]", "MMDCXLIX"),
+    "ア": ("n > val[i]", "MMDCXLVIII"),
+    "イ": ("n > val[i]", "MMDCXLIX"),
+    "ウ": ("n ≧ val[i]", "MMDCXXXXVIIII"),
+    "エ": ("n ≧ val[i]", "MMDCXLIX"),
 }
 
 
@@ -68,4 +68,4 @@ def ok(a, b):
     return to_roman(2649, a) == b
 
 
-assert [k for k, v in CHOICES.items() if ok(*v)] == ["ア"]
+assert [k for k, v in CHOICES.items() if ok(*v)] == ["エ"]

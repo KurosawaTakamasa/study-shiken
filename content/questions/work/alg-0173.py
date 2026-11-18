@@ -52,15 +52,15 @@ CORRECT = shaker(DATA, rounds=1)
 assert CORRECT == "{1, 2, 6, 4, 7, 9}"
 
 CHOICES = {
-    "ア": "{1, 2, 6, 4, 7, 9}",
-    "イ": "{2, 6, 4, 1, 7, 9}",
+    "ア": "{2, 6, 4, 1, 7, 9}",
+    "イ": "{1, 2, 6, 4, 7, 9}",
     "ウ": "{1, 2, 4, 6, 7, 9}",
     "エ": "{2, 1, 6, 4, 7, 9}",
     "オ": "{1, 6, 2, 9, 4, 7}",
 }
-assert shaker(DATA, rounds=1, backward=False) == CHOICES["イ"]  # 前向きの走査だけで止めた
+assert shaker(DATA, rounds=1, backward=False) == CHOICES["ア"]  # 前向きの走査だけで止めた
 assert shaker(DATA, rounds=2) == CHOICES["ウ"]  # 2回目の繰返しまで進めた
-assert [k for k, v in CHOICES.items() if v == CORRECT] == ["ア"]
+assert [k for k, v in CHOICES.items() if v == CORRECT] == ["イ"]
 
 
 def one_pass_backward(values, stop):

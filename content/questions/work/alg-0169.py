@@ -86,15 +86,15 @@ CORRECT = main("d < bestDist", trace=True)
 assert CORRECT == "2，3，0，3，1"
 
 CHOICES = {
-    "ア": ("d < bestDist", "2，3，0，3，1"),
+    "ア": ("d ≦ bestDist", "2，2，3，0，1"),
     "イ": ("d ≦ bestDist", "2，3，0，2，1"),
-    "ウ": ("d < bestDist", "2，3，2，0，1"),
-    "エ": ("d ≦ bestDist", "2，2，3，0，1"),
+    "ウ": ("d < bestDist", "2，3，0，3，1"),
+    "エ": ("d < bestDist", "2，3，2，0，1"),
     "オ": ("d < bestDist", "2，3，2，3，1"),
 }
 # 誤りの選択肢の出力が，どの誤解から来るかを確かめる
 assert main("d ≦ bestDist") == CHOICES["イ"][1]
-assert main("d < bestDist", share=False) == CHOICES["ウ"][1]
-assert main("d ≦ bestDist", share=False) == CHOICES["エ"][1]
+assert main("d < bestDist", share=False) == CHOICES["エ"][1]
+assert main("d ≦ bestDist", share=False) == CHOICES["ア"][1]
 # 空欄 a は，同じ距離のときに要素番号の小さい方を選ぶ条件でなければならない
-assert [k for k, (a, b) in CHOICES.items() if a == "d < bestDist" and b == CORRECT] == ["ア"]
+assert [k for k, (a, b) in CHOICES.items() if a == "d < bestDist" and b == CORRECT] == ["ウ"]

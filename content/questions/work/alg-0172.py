@@ -52,12 +52,12 @@ CORRECT = run(OPS, VALS, trace=True)
 assert CORRECT == "32，12"
 
 CHOICES = {
-    "ア": "32，12",
+    "ア": "16，11",
     "イ": "32，11",
-    "ウ": "40，15",
-    "エ": "16，11",
+    "ウ": "32，12",
+    "エ": "40，15",
     "オ": "終わらない",
 }
-assert run(OPS, VALS, ge=False) == CHOICES["ウ"]  # 「x ≧ v」を「x > v」と読み違えた
+assert run(OPS, VALS, ge=False) == CHOICES["エ"]  # 「x ≧ v」を「x > v」と読み違えた
 assert run(OPS, VALS, skip=1) == CHOICES["オ"]  # 次の命令を飛ばさないと読み違えた
-assert [k for k, v in CHOICES.items() if v == CORRECT] == ["ア"]
+assert [k for k, v in CHOICES.items() if v == CORRECT] == ["ウ"]

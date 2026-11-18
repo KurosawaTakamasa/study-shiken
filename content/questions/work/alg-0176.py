@@ -106,10 +106,10 @@ def random_graph(rng, n):
 
 
 CHOICES = {
-    "ア": ("w[u, v] < d[v]", "w[u, v]"),
-    "イ": ("d[u] + w[u, v] < d[v]", "d[u] + w[u, v]"),
-    "ウ": ("w[u, v] < d[v]", "d[u] + w[u, v]"),
-    "エ": ("d[u] + w[u, v] < d[v]", "w[u, v]"),
+    "ア": ("w[u, v] < d[v]", "d[u] + w[u, v]"),
+    "イ": ("w[u, v] < d[v]", "w[u, v]"),
+    "ウ": ("d[u] + w[u, v] < d[v]", "w[u, v]"),
+    "エ": ("d[u] + w[u, v] < d[v]", "d[u] + w[u, v]"),
 }
 rng = random.Random(176)
 CASES = [EXAMPLE] + [random_graph(rng, rng.randint(2, 6)) for _ in range(200)]
@@ -119,8 +119,8 @@ def ok(a, b):
     return all(min_total(c, a, b) == brute(c) for c in CASES)
 
 
-assert [k for k, v in CHOICES.items() if ok(*v)] == ["ア"]
+assert [k for k, v in CHOICES.items() if ok(*v)] == ["イ"]
 # 誤りの選択肢で，例の地点の場合に返る値（解説の choiceNotes の根拠）
-assert min_total(EXAMPLE, *CHOICES["イ"]) == 19  # 地点1からの最短距離の合計（0 + 3 + 1 + 8 + 7）
-assert min_total(EXAMPLE, *CHOICES["ウ"]) == 21
-assert min_total(EXAMPLE, *CHOICES["エ"]) == 14
+assert min_total(EXAMPLE, *CHOICES["エ"]) == 19  # 地点1からの最短距離の合計（0 + 3 + 1 + 8 + 7）
+assert min_total(EXAMPLE, *CHOICES["ア"]) == 21
+assert min_total(EXAMPLE, *CHOICES["ウ"]) == 14

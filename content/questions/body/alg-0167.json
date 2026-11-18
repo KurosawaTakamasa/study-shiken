@@ -59,11 +59,15 @@
       ],
       "rows": [
         [
-          "p.val ≦ q.val",
+          "p.val < q.val",
           "6"
         ],
         [
           "p.val < q.val",
+          "8"
+        ],
+        [
+          "p.val ≦ q.val",
           "6"
         ],
         [
@@ -73,10 +77,6 @@
         [
           "p.val ≧ q.val",
           "6"
-        ],
-        [
-          "p.val < q.val",
-          "8"
         ]
       ]
     }

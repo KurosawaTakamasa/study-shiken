@@ -71,12 +71,12 @@ def safe(values, a, b, cond="<"):
 
 
 CHOICES = {
-    "ア": ("<", "mid + 1", "mid"),
-    "イ": ("<", "mid", "mid"),
-    "ウ": ("<", "mid + 1", "mid − 1"),
-    "エ": ("<", "mid", "mid − 1"),
-    "オ": ("<", "mid − 1", "mid"),
-    "カ": ("<", "mid + 1", "mid + 1"),
+    "ア": ("<", "mid", "mid"),
+    "イ": ("<", "mid", "mid − 1"),
+    "ウ": ("<", "mid − 1", "mid"),
+    "エ": ("<", "mid + 1", "mid − 1"),
+    "オ": ("<", "mid + 1", "mid + 1"),
+    "カ": ("<", "mid + 1", "mid"),
 }
 CASES = mountains()
 
@@ -85,7 +85,7 @@ def ok(cond, a, b):
     return all(safe(v, a, b, cond) == v.index(max(v)) + 1 for v in CASES)
 
 
-assert [k for k, v in CHOICES.items() if ok(*v)] == ["ア"]
+assert [k for k, v in CHOICES.items() if ok(*v)] == ["カ"]
 
 # 誤りの選択肢が，例の配列でどうなるか（解説の choiceNotes の根拠）
 assert safe(EXAMPLE, "mid", "mid") == "終わらない"

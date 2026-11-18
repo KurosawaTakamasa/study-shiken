@@ -78,11 +78,11 @@ def expected(pv, qv):
 
 
 CHOICES = {
-    "ア": ("p.val ≦ q.val", 6),
-    "イ": ("p.val < q.val", 6),
-    "ウ": ("p.val ≦ q.val", 8),
-    "エ": ("p.val ≧ q.val", 6),
-    "オ": ("p.val < q.val", 8),
+    "ア": ("p.val < q.val", 6),
+    "イ": ("p.val < q.val", 8),
+    "ウ": ("p.val ≦ q.val", 6),
+    "エ": ("p.val ≦ q.val", 8),
+    "オ": ("p.val ≧ q.val", 6),
 }
 rng = random.Random(167)
 CASES = [([1, 4, 6, 8, 20], [3, 5, 7]), ([2, 5], [2, 3]), ([1], [1]), ([], [4])] + [
@@ -100,4 +100,4 @@ def ok(a, b):
     return c == b
 
 
-assert [k for k, v in CHOICES.items() if ok(*v)] == ["ア"]
+assert [k for k, v in CHOICES.items() if ok(*v)] == ["ウ"]
