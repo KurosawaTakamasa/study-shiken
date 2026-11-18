@@ -21,7 +21,6 @@
   "use client" にしているのは、ログイン状態をブラウザ側で読み、本人のログイン情報で成績を読むためです。
 */
 
-import { useAuthenticator } from "@aws-amplify/ui-react";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 
@@ -36,6 +35,7 @@ import { WrongList } from "@/components/mypage/WrongList";
 import { LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
 import { fetchMyStats } from "@/lib/api";
+import { useAuthStatus } from "@/lib/use-auth-status";
 import { useMounted } from "@/lib/use-mounted";
 
 /**
@@ -137,11 +137,11 @@ function Overview({ stats }: { stats: MyStats }) {
 export function MyPageScreen() {
   const mounted = useMounted();
   /*
-    useAuthenticator の引数（関数）には「どの値が変わったら描き直すか」を書きます。
+    ログイン状態は useAuthStatus（src/lib/use-auth-status.ts）で読みます。
     サーバーで HTML を作るときはログイン状態が分からないので、ブラウザで表示が始まるまでは
     "configuring"（確認中）として扱います（Header と同じ書き方）。
   */
-  const { authStatus: rawStatus } = useAuthenticator((ctx) => [ctx.authStatus]);
+  const rawStatus = useAuthStatus();
   const authStatus = mounted ? rawStatus : "configuring";
   const signedIn = authStatus === "authenticated";
 

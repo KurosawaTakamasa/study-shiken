@@ -27,7 +27,6 @@
   "use client" にしているのは、ログイン状態をブラウザ側で読み、ボタンの操作に合わせて表示を変えるためです。
 */
 
-import { useAuthenticator } from "@aws-amplify/ui-react";
 import { signOut } from "aws-amplify/auth";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
@@ -36,6 +35,7 @@ import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
 import { deleteMyAccount } from "@/lib/api";
 import { clearAllAppStorage } from "@/lib/guest-storage";
+import { useAuthStatus } from "@/lib/use-auth-status";
 import { useMounted } from "@/lib/use-mounted";
 
 /**
@@ -75,7 +75,7 @@ export function DeleteAccountScreen() {
     ログイン状態（Header・MyPageScreen と同じ書き方）。
     ブラウザで表示が始まるまでは "configuring"（確認中）として扱い、サーバーの HTML と食い違わないようにする。
   */
-  const { authStatus: rawStatus } = useAuthenticator((ctx) => [ctx.authStatus]);
+  const rawStatus = useAuthStatus();
   const authStatus = mounted ? rawStatus : "configuring";
 
   /*

@@ -21,7 +21,6 @@
     ExamCountdown と同じく useMounted が true になるまでは、日付もログイン状態も読みません。
 */
 
-import { useAuthenticator } from "@aws-amplify/ui-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -29,6 +28,7 @@ import { jstDate } from "../../../shared/date";
 import { displayStreak, type StreakState, type StreakView } from "../../../shared/streak";
 import { Card } from "@/components/ui/Card";
 import { fetchMyStreak } from "@/lib/api";
+import { useAuthStatus } from "@/lib/use-auth-status";
 import { useMounted } from "@/lib/use-mounted";
 
 /**
@@ -98,7 +98,7 @@ function StreakText({ view, large }: { view: StreakView; large: boolean }) {
 export function StudyStreak({ variant = "card" }: { variant?: "card" | "compact" }) {
   // ログイン状態は、ブラウザで表示が始まってから読む（ExamCountdown.tsx と同じ書き方）
   const mounted = useMounted();
-  const { authStatus: rawStatus } = useAuthenticator((ctx) => [ctx.authStatus]);
+  const rawStatus = useAuthStatus();
   const authStatus = mounted ? rawStatus : "configuring";
   const signedIn = authStatus === "authenticated";
 

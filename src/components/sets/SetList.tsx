@@ -16,10 +16,10 @@
   ログインしている人は、どの回も解けるので、印は出しません。
 */
 
-import { useAuthenticator } from "@aws-amplify/ui-react";
 import Link from "next/link";
 
 import type { LastResult } from "@/lib/guest-storage";
+import { useAuthStatus } from "@/lib/use-auth-status";
 import { useLastResults } from "@/lib/use-last-results";
 import { useMounted } from "@/lib/use-mounted";
 
@@ -74,7 +74,7 @@ export function SetList({ sets }: { sets: SetListItem[] }) {
     確かめている途中は印を出さない（あとから出たり消えたりして、ちらつかないように）。
   */
   const mounted = useMounted();
-  const { authStatus } = useAuthenticator((ctx) => [ctx.authStatus]);
+  const authStatus = useAuthStatus();
   const isGuest = mounted && authStatus === "unauthenticated";
 
   return (

@@ -5,7 +5,14 @@
   ================================================================
   Authenticator は、ログイン・新規登録（確認コードの入力を含む）・パスワード再設定の画面を
   まとめて用意してくれる部品です。パスワードは Cognito に直接送られ、このアプリでは扱いません。
-  文言は AmplifyClient.tsx で日本語にしています。
+  文言は、このファイルの上のほう（I18n）で日本語にしています。
+
+  ■ Amplify UI を読み込むのはこの画面だけ（2026-11-18 の性能の見直し）
+    Amplify UI（@aws-amplify/ui-react）は大きなライブラリ（gzip 後で約100KB）なので、ほかの画面では読み込みません。
+    以前は AmplifyClient.tsx（すべての画面の外側）で、Authenticator.Provider と日本語の文言の読み込みをしていましたが、
+    この画面へ移しました。ほかの画面のログイン状態は、src/lib/use-auth-status.ts の useAuthStatus で読みます。
+    この画面の「ログインが終わったら戻り先へ移動する」判定も useAuthStatus で行います
+    （Authenticator でログインすると、Amplify の Hub に "signedIn" の知らせが流れ、useAuthStatus が "authenticated" に変わる）。
 
   ログインが終わったら、?next= に書かれた画面（なければセット一覧）へ移動します。
   next には、このサイトの中の画面（"/" で始まり "//" で始まらないもの）だけを受け付けます。
@@ -26,11 +33,22 @@
 
 import "@aws-amplify/ui-react/styles.css";
 
-import { Authenticator, ThemeProvider, useAuthenticator, type Theme } from "@aws-amplify/ui-react";
+import { Authenticator, ThemeProvider, translations, useAuthenticator, type Theme } from "@aws-amplify/ui-react";
+import { I18n } from "aws-amplify/utils";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 
 import { CONSENT_FIELD, SignUpConsent, validateSignUpConsent } from "@/components/legal/SignUpConsent";
+import { useAuthStatus } from "@/lib/use-auth-status";
+
+/*
+  Authenticator の文言を日本語にする。
+  translations ＝ Amplify UI が用意している、各国語の文言の一覧。I18n（Internationalization ＝ 多言語対応の略）に
+  それを登録し、使う言語を日本語（"ja"）に決めます。
+  ファイルが読み込まれたときに1回だけ動けばよいので、部品の外に書いています。
+*/
+I18n.putVocabularies(translations);
+I18n.setLanguage("ja");
 
 /*
   ログイン画面のテーマ。
@@ -157,7 +175,8 @@ function safeNext(next: string | null): string {
 export function LoginScreen() {
   const router = useRouter();
   const next = safeNext(useSearchParams().get("next"));
-  const { authStatus } = useAuthenticator((ctx) => [ctx.authStatus]);
+  // ログイン状態（use-auth-status.ts）。この画面を開いた時点でログイン中なら、すぐに戻り先へ移動する
+  const authStatus = useAuthStatus();
 
   // ログインが終わったら（authStatus が authenticated になったら）、戻り先へ移動する
   useEffect(() => {

@@ -12,11 +12,11 @@
   ログイン状態とブラウザの保存場所を読むので、ブラウザ側の部品（"use client"）からだけ使います。
 */
 
-import { useAuthenticator } from "@aws-amplify/ui-react";
 import { useEffect, useState } from "react";
 
 import { listMyAttempts } from "@/lib/api";
 import { loadLastResult, type LastResult } from "@/lib/guest-storage";
+import { useAuthStatus } from "@/lib/use-auth-status";
 import { useMounted } from "@/lib/use-mounted";
 
 /** 読み込みの状態と、セットID → 前回の結果 */
@@ -33,7 +33,7 @@ export type LastResults = {
  */
 export function useLastResults(setIds: readonly string[]): LastResults {
   const mounted = useMounted();
-  const { authStatus: rawStatus } = useAuthenticator((ctx) => [ctx.authStatus]);
+  const rawStatus = useAuthStatus();
   const authStatus = mounted ? rawStatus : "configuring";
   const signedIn = authStatus === "authenticated";
 

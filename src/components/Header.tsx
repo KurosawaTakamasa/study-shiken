@@ -6,7 +6,9 @@
   左上のロゴは、サイト名（SITE_NAME「スタディしけん」）を小さく、アプリ名（APP_NAME「基本情報技術者試験科目B模試」）を大きく、
   2段で出します。名前は src/lib/brand.ts から読みます。
 
-  ログイン状態は、AmplifyClient の Authenticator.Provider から useAuthenticator で読みます。
+  ログイン状態は、useAuthStatus（src/lib/use-auth-status.ts）で読みます。
+  （2026-11-18 までは Amplify UI の useAuthenticator で読んでいましたが、Amplify UI が大きく、
+  すべてのページの読み込みを重くしていたので、小さな自作のフックに置き換えました）
   authStatus は "configuring"（確認中）・"authenticated"（ログイン中）・"unauthenticated"（ゲスト）のどれかです。
 
   解答中の画面（/exam/...）では、問題に集中できるよう、この帯は出しません
@@ -14,12 +16,12 @@
   "use client" にしているのは、ログイン状態と今の URL を、ブラウザ側で読むためです。
 */
 
-import { useAuthenticator } from "@aws-amplify/ui-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
 import { buttonClass } from "@/components/ui/Button";
 import { APP_NAME, SITE_NAME } from "@/lib/brand";
+import { signOutUser, useAuthStatus } from "@/lib/use-auth-status";
 import { useMounted } from "@/lib/use-mounted";
 
 /** 出題モードへのリンク（03-features.md 3章） */
@@ -112,11 +114,8 @@ const HEADER_BUTTON_CLASS = buttonClass("secondary", "md", "text-sm focus-visibl
 export function Header() {
   const pathname = usePathname();
   const router = useRouter();
-  /*
-    useAuthenticator の引数（関数）には「どの値が変わったら描き直すか」を書きます。
-    ここでは authStatus（ログイン状態）が変わったときだけ描き直します。
-  */
-  const { authStatus: rawStatus, signOut } = useAuthenticator((ctx) => [ctx.authStatus]);
+  // ログイン状態（ログインやログアウトをすると、値が変わって描き直される）
+  const rawStatus = useAuthStatus();
   /*
     サーバーで HTML を作るときは、ログイン状態が分からない（"configuring"）。
     ブラウザの最初の表示でもそれに合わせないと、サーバーとブラウザで表示が食い違ってエラーになるので、
@@ -193,7 +192,12 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => {
-                  signOut();
+                  /*
+                    ログアウトの処理を始めて、終わるのを待たずにトップへ移動する（以前と同じ動き）。
+                    終わると useAuthStatus が "unauthenticated" に変わり、ボタンが「ログイン・新規登録」に切り替わる。
+                    void ＝ 「返ってくる Promise（あとで終わる処理の結果）を、ここでは待たない」と明示する書き方。
+                  */
+                  void signOutUser();
                   router.push("/");
                 }}
                 className={HEADER_BUTTON_CLASS}

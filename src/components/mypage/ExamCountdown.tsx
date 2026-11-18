@@ -27,7 +27,6 @@
     「読み込んでいます…」を出し、日付も localStorage も読みません（src/lib/use-mounted.ts の説明を参照）。
 */
 
-import { useAuthenticator } from "@aws-amplify/ui-react";
 import Link from "next/link";
 import { useEffect, useId, useState, type FormEvent } from "react";
 
@@ -37,6 +36,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { fetchMySettings, saveExamDate } from "@/lib/api";
 import { loadGuestExamDate, saveGuestExamDate } from "@/lib/exam-date-storage";
+import { useAuthStatus } from "@/lib/use-auth-status";
 import { useMounted } from "@/lib/use-mounted";
 
 // ---------------------------------------------------------------
@@ -254,7 +254,7 @@ function ExamDateForm({
 export function ExamCountdown({ variant = "card" }: { variant?: "card" | "compact" }) {
   // ログイン状態は、ブラウザで表示が始まってから読む（StartForm.tsx と同じ書き方）
   const mounted = useMounted();
-  const { authStatus: rawStatus } = useAuthenticator((ctx) => [ctx.authStatus]);
+  const rawStatus = useAuthStatus();
   const authStatus = mounted ? rawStatus : "configuring";
   const signedIn = authStatus === "authenticated";
   const guest = authStatus === "unauthenticated";

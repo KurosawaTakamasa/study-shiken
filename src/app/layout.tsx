@@ -79,7 +79,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       */}
       <body className="flex min-h-full flex-col">
         {/*
-          AmplifyClient で全体を包むと、どの画面からもログイン状態を読めるようになります。
+          AmplifyClient で全体を包むと、どの画面でも Amplify の設定（接続先）が読み込まれ、
+          ログイン状態（src/lib/use-auth-status.ts）やデータの読み書きが使えるようになります。
           Header と Footer は今の URL（usePathname）を読む（解答画面では出さないため）ので、
           Cache Components の決まりに従って <Suspense> で囲んでいます（URL は、アクセスされるまで分からない値のため）。
         */}

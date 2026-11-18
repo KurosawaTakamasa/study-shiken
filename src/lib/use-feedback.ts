@@ -18,10 +18,10 @@
     （2026-11-16 に有料プランをやめるまでは、ここで「有料会員か」も読んでいました）
 */
 
-import { useAuthenticator } from "@aws-amplify/ui-react";
 import { useCallback, useEffect, useState } from "react";
 
 import { fetchMyRatings } from "@/lib/api";
+import { useAuthStatus } from "@/lib/use-auth-status";
 
 /** 今の人の状態 */
 export type FeedbackAccess = "loading" | "guest" | "member";
@@ -36,8 +36,8 @@ export function useFeedback(): {
   scores: Record<string, number>;
   setScore: (questionId: string, score: number) => void;
 } {
-  // useAuthenticator ＝ Amplify UI のフック。ログイン状態（authStatus）を読める
-  const { authStatus } = useAuthenticator((ctx) => [ctx.authStatus]);
+  // useAuthStatus ＝ ログイン状態を読むフック（src/lib/use-auth-status.ts）
+  const authStatus = useAuthStatus();
   const signedIn = authStatus === "authenticated";
   // 前につけた星（まだ読んでいなければ null）
   const [scores, setScores] = useState<Record<string, number> | null>(null);

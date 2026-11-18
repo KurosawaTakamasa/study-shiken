@@ -16,7 +16,6 @@
   "use client" にしているのは、管理者のログイン情報で API を呼ぶことと、絞り込み・状態の変更の操作があるためです。
 */
 
-import { useAuthenticator } from "@aws-amplify/ui-react";
 import { useEffect, useMemo, useState } from "react";
 
 import {
@@ -33,6 +32,7 @@ import {
 import { LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
 import { fetchAllRatings, fetchAllReports, isAdmin, updateReportStatus } from "@/lib/api";
+import { useAuthStatus } from "@/lib/use-auth-status";
 
 /** 読み込んだもの */
 type Loaded = { reports: ReportRow[]; ratings: { questionId: string; score: number }[] };
@@ -46,7 +46,7 @@ type State =
 
 /** 管理画面の本体 */
 export function AdminReportsScreen() {
-  const { authStatus } = useAuthenticator((ctx) => [ctx.authStatus]);
+  const authStatus = useAuthStatus();
   const [state, setState] = useState<State>({ kind: "loading" });
 
   // 管理者なら、報告と評価をすべて読む

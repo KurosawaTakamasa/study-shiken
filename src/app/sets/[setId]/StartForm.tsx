@@ -15,7 +15,6 @@
     ゲストがそれより後の回を開いたとき … ログインを案内する（サーバーでも断るので、ボタンを隠すだけではない）
 */
 
-import { useAuthenticator } from "@aws-amplify/ui-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -25,6 +24,7 @@ import { Card, Notice } from "@/components/ui/Card";
 import { createSession, TIME_OPTIONS } from "../../../../shared/exam-session";
 import { findInProgressSession, startUserSession } from "@/lib/api";
 import { loadSession, saveSession } from "@/lib/guest-storage";
+import { useAuthStatus } from "@/lib/use-auth-status";
 import { lastResultLabel, useLastResults } from "@/lib/use-last-results";
 import { useMounted } from "@/lib/use-mounted";
 
@@ -98,7 +98,7 @@ export function StartForm({
 
   // localStorage とログイン状態は、ブラウザで表示が始まってから読む（use-mounted.ts の説明を参照）
   const mounted = useMounted();
-  const { authStatus: rawStatus } = useAuthenticator((ctx) => [ctx.authStatus]);
+  const rawStatus = useAuthStatus();
   const authStatus = mounted ? rawStatus : "configuring";
   const signedIn = authStatus === "authenticated";
   const last = useLastResults([setId]); // 前回の結果（ゲストはこのブラウザ、ログイン中は DB から）

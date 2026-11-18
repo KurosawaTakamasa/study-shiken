@@ -27,7 +27,6 @@
     解答して submitSingle が採点したあとにだけ、その1問分が届きます（CLAUDE.md の「絶対に守るルール」1）。
 */
 
-import { useAuthenticator } from "@aws-amplify/ui-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 import type { QuestionProgress } from "../../../shared/single-mode";
@@ -45,6 +44,7 @@ import {
   type SingleResult,
 } from "@/lib/api";
 import { useFontScale } from "@/lib/font-scale";
+import { useAuthStatus } from "@/lib/use-auth-status";
 import { useFeedback } from "@/lib/use-feedback";
 import { useMounted } from "@/lib/use-mounted";
 import {
@@ -94,7 +94,7 @@ const PROGRESS_LABELS: Record<QueueItem["progress"], string> = {
 /** 1問ずつモード・解き直しの画面 */
 export function SingleScreen() {
   const mounted = useMounted();
-  const { authStatus: rawStatus } = useAuthenticator((ctx) => [ctx.authStatus]);
+  const rawStatus = useAuthStatus();
   const authStatus = mounted ? rawStatus : "configuring";
   const signedIn = authStatus === "authenticated";
 

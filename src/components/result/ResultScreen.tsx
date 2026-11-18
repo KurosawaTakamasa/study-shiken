@@ -30,7 +30,6 @@
   絞り込み・開閉のボタンや文字の大きさのスライダーがあるためです。
 */
 
-import { useAuthenticator } from "@aws-amplify/ui-react";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 
 import { formatDuration } from "../../../shared/exam-session";
@@ -44,6 +43,7 @@ import { Card, Notice, PageHeader } from "@/components/ui/Card";
 import { fetchReview } from "@/lib/api";
 import { useFontScale } from "@/lib/font-scale";
 import { loadAttemptResult, loadGuestResult } from "@/lib/guest-storage";
+import { useAuthStatus } from "@/lib/use-auth-status";
 import { useFeedback } from "@/lib/use-feedback";
 import { useMounted } from "@/lib/use-mounted";
 import type { AttemptResult, GuestResult } from "@/types/exam";
@@ -123,12 +123,12 @@ type SavedState = { kind: "loading" } | { kind: "full"; data: AttemptResult } | 
  */
 function SavedResult({ attemptId }: { attemptId: string }) {
   /*
-    useAuthenticator ＝ Amplify UI のフック。ログイン状態（authStatus）を読めます。
+    useAuthStatus ＝ ログイン状態を読むフック（src/lib/use-auth-status.ts）。次の3つのどれかを返します。
       "configuring"     … まだ確かめている途中
       "authenticated"   … ログインしている
       "unauthenticated" … ログインしていない
   */
-  const { authStatus } = useAuthenticator((ctx) => [ctx.authStatus]);
+  const authStatus = useAuthStatus();
   const signedIn = authStatus === "authenticated";
   const [state, setState] = useState<SavedState>({ kind: "loading" });
 

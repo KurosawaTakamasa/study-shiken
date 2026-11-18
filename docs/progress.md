@@ -530,3 +530,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - 説明文（description）のセット名のすぐあとに、その回の特徴（模擬試験は多い分野4つまで、練習は全分野と、難易度ごとの問題数）を入れた。
   - 確認：lint・単体テスト546本（新しく9本。本物の40セットで説明文も、回の番号を除いた特徴の文も重ならないこと）・build、E2E（a11y・modes 36本。/sets/mock-01 のアクセシビリティと 375px ではみ出さないことを含む）。
   - レビューの指摘を修正：説明文が全ページで134〜170文字あり、検索結果で後ろ（「会員登録なしでも解けます」「全問に解説つき」）が切れていた。モードの説明（問題数・時間。題名と同じ内容のくり返し）をやめ、120文字（`DESCRIPTION_MAX_LENGTH`）を超えるときは特徴の文に書く分野の数を1つずつ減らして収めるようにした。ビルド後の40ページは112〜118文字。確認：lint・単体テスト549本（新しく、本物の全セットで120文字以内・最後まで書かれていること、長さの調整の2本、セット名を除いた部分の重なり）・build。
+- 2026-11-18 性能：全ページで読む JS を減らす（開発者の依頼）
+  - ヘッダーなどのログイン状態を、Amplify UI の useAuthenticator から自作の `src/lib/use-auth-status.ts`（getCurrentUser と Hub の signedIn・signedOut。Authenticator.Provider と同じ判定）に置き換えた（ヘッダーを含め12ファイル）。Amplify UI と日本語の文言の読み込みは /login の LoginScreen だけに移し、AmplifyClient は Amplify.configure だけにした。
+  - prerender 済みの HTML の `<script src>` を gzip（level 9）して合計：トップ 378.0→249.4KB、記事 338.9→210.2KB、/q/sns-0001 343.2→214.5KB、/legal/terms 338.9→210.2KB、/mock 406.9→278.4KB（/login は 342.0→338.3KB）。
+  - 確認：lint・単体テスト549本・build、ゲストの E2E 64本（smoke・articles・legal・playground・preview・sns-question・exam）。exam のスマホ幅の1本は、開発サーバーの Next.js の印（Dev Tools）がボタンに重なって押せず失敗（変更前のコードでも同じ）。ログインしての通しの確認（sandbox）はまだ。
