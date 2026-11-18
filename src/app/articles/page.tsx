@@ -13,12 +13,17 @@ import { Card, PageHeader } from "@/components/ui/Card";
 import { ARTICLES, formatArticleDate } from "@/lib/articles";
 import { publicPage } from "@/lib/seo";
 
+/*
+  一覧の説明の文。検索結果に出る説明（meta description）と、ページの見出しの下の説明の両方に使う。
+  1つの定数にしておくのは、記事を足したときに片方だけ直し忘れて、2つの文が食い違わないようにするため。
+  記事の話題（形式・合格点・勉強法・擬似言語・トレース・アルゴリズム・情報セキュリティ・時間配分）を並べ、
+  検索結果で切れにくい長さ（80〜120字）にしている。記事を足したら、ここに話題を足すか見直す。
+*/
+const ARTICLES_DESCRIPTION =
+  "基本情報技術者試験 科目Bの解説記事の一覧です。試験の形式と合格点、勉強法、擬似言語の読み方、トレースのやり方、アルゴリズムと情報セキュリティの問題の解き方、時間配分を、IPA の公式資料をもとに説明します。";
+
 // 題名・説明・正規の URL（src/lib/seo.ts）
-export const metadata = publicPage(
-  "/articles",
-  "科目Bの解説記事",
-  "基本情報技術者試験 科目Bの形式・出題範囲・時間配分などを、IPA の公式資料をもとに説明する記事の一覧です。",
-);
+export const metadata = publicPage("/articles", "科目Bの解説記事", ARTICLES_DESCRIPTION);
 
 /** 解説記事の一覧のページ */
 export default function ArticlesPage() {
@@ -26,7 +31,7 @@ export default function ArticlesPage() {
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
       <PageHeader
         title="科目Bの解説記事"
-        description="基本情報技術者試験 科目Bの形式や、練習の進め方を説明する記事です。試験の制度や数字は、IPA の公式資料で確かめて書いています。"
+        description={ARTICLES_DESCRIPTION}
       />
       <ul className="space-y-4">
         {ARTICLES.map((a) => (

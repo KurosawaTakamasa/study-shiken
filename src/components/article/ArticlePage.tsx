@@ -338,7 +338,16 @@ async function ArticleDailyQuestions({ subCategories }: { subCategories?: readon
   if (questions.length === 0) return null;
 
   // 分野で選べたときは「この分野の」、そうでないときは「最近の」（新しく配信した）問題だと、見出しで分かるようにする
-  const fields = byField ? subCategories?.map((s) => SUB_CATEGORY_LABELS[s]).join("・") : undefined;
+  // 説明の文に出す分野は、記事に設定した分野ぜんぶではなく、「実際に並べた問題」の分野だけにする。
+  // （たとえば「再帰」を設定していても、再帰の問題がまだ配信されていなければ、リストに再帰の問題はない。
+  //   そのまま「…・再帰の問題です。」と書くと、説明とリストが食い違ってしまうため）
+  // 並べる順は、記事に設定した subCategories の順（filter は元の配列の順を保つので、重複も出ない）。
+  const fields = byField
+    ? subCategories
+        ?.filter((s) => matched.some((q) => q.body.subCategory === s))
+        .map((s) => SUB_CATEGORY_LABELS[s])
+        .join("・")
+    : undefined;
   return (
     <section aria-labelledby="article-daily-questions" data-testid="article-daily-questions">
       <h2 id="article-daily-questions" className="mb-2 text-lg font-bold text-navy">

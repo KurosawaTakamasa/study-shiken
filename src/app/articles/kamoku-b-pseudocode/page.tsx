@@ -121,13 +121,14 @@ const EXAMPLE_LINES = [
  * @param props.label 何のプログラムか（読み上げソフト向けの名前）
  * @param props.lines プログラムの行
  * @param props.numbered true なら、行の左に行番号を付ける（トレース表と見比べるため）
+ *
+ * ■ 行番号は、プログラムの文字に入れない
+ *   行番号は、文字の中に「 1  ○整数型: …」のように書き込まず、別の span にして、
+ *   select-none（文字を選べなくする指定）と aria-hidden（読み上げソフトに読ませない指定）を付けています。
+ *   こうすると、プログラムをなぞってコピーしたときに行番号が入らず、/playground にそのまま貼り付けて実行できます
+ *   （記事の冒頭で「そのまま実行できます」と案内しているため。kamoku-b-trace の Program 部品と同じしくみ）。
  */
 function Code({ label, lines, numbered = false }: { label: string; lines: string[]; numbered?: boolean }) {
-  // 行番号を付けるときは、番号の幅をそろえる（padStart ＝ 左を空白でうめて、決まった文字数にする）
-  const width = String(lines.length).length;
-  const text = numbered
-    ? lines.map((line, i) => `${String(i + 1).padStart(width, " ")}  ${line}`).join("\n")
-    : lines.join("\n");
   return (
     <pre
       className="overflow-x-auto rounded-md border border-line bg-bg p-3 font-mono text-sm focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
@@ -135,7 +136,19 @@ function Code({ label, lines, numbered = false }: { label: string; lines: string
       role="group"
       aria-label={label}
     >
-      {text}
+      {numbered
+        ? lines.map((line, i) => (
+            // key ＝ React が行を見分けるための印。行は並べ替えないので、番号を使ってよい。
+            // block ＝ 1行ずつ別の行として表示する（span はふつう横に並ぶため）
+            <span key={i} className="block">
+              {/* w-6・text-right ＝ 番号の幅をそろえて右に寄せ、2桁の番号でもプログラムの字下げがずれないようにする */}
+              <span aria-hidden="true" className="mr-3 inline-block w-6 select-none text-right text-sub">
+                {i + 1}
+              </span>
+              {line}
+            </span>
+          ))
+        : lines.join("\n")}
     </pre>
   );
 }

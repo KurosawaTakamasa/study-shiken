@@ -10,7 +10,7 @@
     4. sitemap.xml に記事の URL が載っている
     5. トップページとフッターから、記事へ行ける
     6. 記事の最後に、配信した「今日の1問」へのリンクが並び、押すと問題ページが開く（2026-11-18 の SEO の更新：内部リンク）。
-       記事に分野を書いてあれば、その分野の問題が並ぶ（まだ配信していなければ、分野を問わず新しいもの）
+       記事に分野を書いてあれば、その分野の問題が並ぶ（まだ配信していなければ、分野を問わず新しいもの）。説明の文に出る分野も、並んだ問題の分野と合う
 
   ゲストのままで確かめられるので、テスト用の利用者は使いません。
 */
@@ -20,6 +20,7 @@ import queueJson from "../../content/sns/queue.json";
 import { jstDate } from "../../shared/date";
 import { deliveredSnsItems, isPostableStatus, snsQueueSchema } from "../../shared/sns";
 import { SNS_BODIES } from "../../shared/sns-bodies";
+import { SUB_CATEGORY_LABELS } from "../../shared/types/question";
 import { ARTICLES } from "../../src/lib/articles";
 
 // 配信した問題（今日の分まで）の ID。公開された画面に当てるときは、確認済み（reviewed）の問題だけ
@@ -123,6 +124,15 @@ for (const a of ARTICLES) {
     if (related && deliveredIds.some((id) => related.some((s) => s === subCategoryOf(id)))) {
       await expect(section.getByRole("heading", { level: 2, name: "この分野の今日の1問" })).toBeVisible();
       for (const href of hrefs) expect(related).toContain(subCategoryOf(href.slice("/q/".length)));
+
+      /*
+        説明の文（「◯◯・△△の問題です。」）に出る分野は、リストに並んだ問題の分野と同じであること。
+        記事に設定した分野のうち、まだ配信していない分野（リストにない分野）を書いてしまわないかを確かめる。
+        順は、記事に設定した分野（relatedSubCategories）の順。
+      */
+      const listed = related.filter((s) => hrefs.some((href) => subCategoryOf(href.slice("/q/".length)) === s));
+      const fieldsText = listed.map((s) => SUB_CATEGORY_LABELS[s]).join("・");
+      await expect(section.getByText(`${fieldsText}の問題です。`)).toBeVisible();
     } else {
       await expect(section.getByRole("heading", { level: 2, name: "最近の今日の1問" })).toBeVisible();
     }
