@@ -553,3 +553,8 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
     - 記事の一覧の説明（meta description とページの説明）を、8本の話題が入る1つの文（104字）にした。
     - 擬似言語の記事の行番号つきのプログラムを、行番号を別の span（select-none・aria-hidden）にして、コピーしたときに行番号が入らないようにした（「貼り付けるとそのまま実行できます」の案内と合わせるため）。
     - 確認：lint・単体テスト566本・build（474ページ）・E2E の articles.spec.ts 19本が通過。E2E 全体は 128本通過・1本失敗（exam.spec.ts の「スマホ幅（375px） 問題一覧を開いて移動し、解答できる」。開発サーバーの Next.js Dev Tools の「Insight」の表示が「問題一覧」のボタンに重なってクリックできないため。開発サーバーだけで出るもので、今回の変更とは関係ない）。
+- 2026-11-18 SEO の作業の最後の確認
+  - lint・単体テスト566本・build（474ページ）・content:check（220問・エラーなし）・E2E 全体 129本が通過（ログインを使う user.spec・mypage.spec・streak.spec も、手元の sandbox で通過）。
+  - exam.spec.ts のスマホ幅の1本は、開発サーバーの左下の札（Next.js の dev overlay の Security Insight）がボタンに重なっていたので、このテストの中だけ CSS で隠すようにした。
+  - `next start` で確かめた：/mock・/practice の題名（サイト名を含めて36・37字）、問題ページの h1（題名と同じ形）、記事8本の Article の image と運営者（@id つきの Organization 1つ）、sitemap の配信済みの問題ページの lastmod、記事8本から問題ページへのリンク、問題ページの前・次・同じ分野のリンク、/sets/mock-05 の内訳と説明文、/sets/mock-11 の 200。gzip 後の JS はトップ 248KB・記事 209KB・/q/sns-0001 214KB・/mock 277KB・/login 337KB。
+  - **まだ：** main への反映、反映後の `npm run seo:indexnow` と Search Console の sitemap の再送信。Next.js 16.4.4 の脆弱性の警告への対応（上げるかどうか）は開発者が決める。
