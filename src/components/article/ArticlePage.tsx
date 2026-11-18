@@ -10,6 +10,7 @@
     Bullets        … 箇条書き
     ArticleTable   … 表（スマホ幅では、表だけを横にスクロールできる）
     ArticleCta     … このサイトの模擬試験などへの案内の枠
+    ArticleDailyQuestions … 本文の最後の「この分野の今日の1問」（配信した問題へのリンク。ArticlePage が出す）
     Ext            … 外のサイト（IPA など）へのリンク
 
   どれも、だれが見ても同じ内容なので、サーバーコンポーネント（"use client" なし）です。
@@ -23,7 +24,8 @@
 */
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { connection } from "next/server";
+import { Suspense, type ReactNode } from "react";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
@@ -32,6 +34,11 @@ import { PageHeader } from "@/components/ui/Card";
 import { ARTICLE_OG_IMAGE_PATH, ARTICLES, formatArticleDate, getArticle } from "@/lib/articles";
 import { SITE_ORIGIN } from "@/lib/brand";
 import { ORGANIZATION } from "@/lib/seo";
+import { listLatestDeliveredSnsQuestions } from "@/lib/sns-explanations";
+import { snsQuestionLabel } from "@/lib/sns-questions";
+import { SUB_CATEGORY_LABELS, type SubCategory } from "@/types/question";
+
+import { jstDate } from "../../../shared/date";
 
 /** 本文の中のリンクのクラス（下線つき。色だけでリンクだと伝えないため） */
 const LINK_CLASS =
@@ -50,6 +57,8 @@ export type Source = { label: string; url: string };
  * @param props.toc 目次（章の id と見出し。ArticleSection に渡す id と同じものを書く）
  * @param props.sources 出典（記事の末尾に並べる）
  * @param props.checked 出典を確かめた日（例：「2026年11月14日」）
+ * @param props.questionSubCategories 本文の最後の「今日の1問」に出す細かい分野（"array" など）。
+ *        省略したときは、分野を問わず、新しく配信したものから並べる（ArticleDailyQuestions）
  * @param props.children 本文（導入の文と ArticleSection を並べる）
  */
 export function ArticlePage({
@@ -57,12 +66,14 @@ export function ArticlePage({
   toc,
   sources,
   checked,
+  questionSubCategories,
   children,
 }: {
   slug: string;
   toc: TocItem[];
   sources: Source[];
   checked: string;
+  questionSubCategories?: readonly SubCategory[];
   children: ReactNode;
 }) {
   const article = getArticle(slug);
@@ -136,6 +147,15 @@ export function ArticlePage({
           </nav>
 
           {children}
+
+          {/*
+            本文の最後に、配信した「今日の1問」へのリンクを並べる（2026-11-18 の SEO の更新：内部リンク）。
+            記事の本文はビルドのときに作るが、配信した問題は日によって増えるので、この部分だけ <Suspense> で分け、
+            見に来たときに作る（src/app/q/page.tsx と同じ考え方）。読み込み中は何も出さない。
+          */}
+          <Suspense fallback={null}>
+            <ArticleDailyQuestions subCategories={questionSubCategories} />
+          </Suspense>
 
           {/* 出典。制度や数字の根拠を、読んだ人が自分で確かめられるようにする */}
           <section aria-labelledby="article-sources">
@@ -287,6 +307,56 @@ export function ArticleCta({
         {label}
       </LinkButton>
     </aside>
+  );
+}
+
+/** 記事の最後に並べる「今日の1問」の数 */
+const DAILY_QUESTION_COUNT = 3;
+
+/**
+ * 本文の最後の「この分野の今日の1問」：配信した問題（今日の分まで）へのリンクを、新しい順に数件並べる。
+ *
+ * ■ なぜ付けるのか
+ *   記事を読んだ人が、そのまま1問解いてみられるようにするため。検索エンジンにとっても、
+ *   記事から問題ページへのリンクがあると、問題ページを見つけやすく、記事と問題のつながりも伝わる。
+ * ■ リンクだけ（正解・解説は出さない）
+ *   出すのは、番号・分野・難易度（snsQuestionLabel）だけ。解くのは問題ページで行う。
+ *   まだ配信していない問題は並べない（これから投稿する問題を前もって見せないため。shared/sns.ts の deliveredSnsItems）。
+ *
+ * @param props.subCategories 出す細かい分野。省略したときは、分野を問わず新しいものから
+ */
+async function ArticleDailyQuestions({ subCategories }: { subCategories?: readonly SubCategory[] }) {
+  // ここから先は、見に来た人がいるときに動かす（ビルドのときの日付で決めると、次のビルドまで新しい問題が出ないため）
+  await connection();
+  const questions = listLatestDeliveredSnsQuestions(jstDate(new Date()), DAILY_QUESTION_COUNT, subCategories);
+  if (questions.length === 0) return null;
+
+  // 分野を指定した記事は「この分野の」、指定していない記事は「新しい」問題だと、見出しで分かるようにする
+  const fields = subCategories?.map((s) => SUB_CATEGORY_LABELS[s]).join("・");
+  return (
+    <section aria-labelledby="article-daily-questions" data-testid="article-daily-questions">
+      <h2 id="article-daily-questions" className="mb-2 text-lg font-bold text-navy">
+        {fields ? "この分野の今日の1問" : "新しい今日の1問"}
+      </h2>
+      <p className="mb-2 text-sm text-sub">
+        {fields ? `${fields}の問題です。` : "X で毎朝配信している問題です。"}
+        ログインなしで解けて、答えを選ぶと正解と解説が見られます。
+      </p>
+      <ul className="list-disc space-y-1 pl-6">
+        {questions.map((q) => (
+          <li key={q.id}>
+            <Link href={`/q/${q.id}`} className={LINK_CLASS}>
+              今日の1問 {snsQuestionLabel(q.body)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-sm">
+        <Link href="/q" className={LINK_CLASS}>
+          今日の1問の一覧を見る
+        </Link>
+      </p>
+    </section>
   );
 }
 

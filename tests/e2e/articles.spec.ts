@@ -9,12 +9,23 @@
     3. 記事の中の案内のボタンから、無料の模擬試験 第1回の開始画面へ進める
     4. sitemap.xml に記事の URL が載っている
     5. トップページとフッターから、記事へ行ける
+    6. 記事の最後に、配信した「今日の1問」へのリンクが並び、押すと問題ページが開く（2026-11-18 の SEO の更新：内部リンク）
 
   ゲストのままで確かめられるので、テスト用の利用者は使いません。
 */
 import { expect, test } from "@playwright/test";
 
+import queueJson from "../../content/sns/queue.json";
+import { jstDate } from "../../shared/date";
+import { deliveredSnsItems, isPostableStatus, snsQueueSchema } from "../../shared/sns";
+import { SNS_BODIES } from "../../shared/sns-bodies";
 import { ARTICLES } from "../../src/lib/articles";
+
+// 配信した問題（今日の分まで）の ID。公開された画面に当てるときは、確認済み（reviewed）の問題だけ
+const isRemote = Boolean(process.env.E2E_BASE_URL);
+const deliveredIds = deliveredSnsItems(snsQueueSchema.parse(queueJson), jstDate(new Date()))
+  .map((q) => q.questionId)
+  .filter((id) => !isRemote || isPostableStatus(SNS_BODIES.find((b) => b.id === id)?.status));
 
 test("記事の一覧から記事を開き、案内のボタンで模擬試験の開始画面へ進める", async ({ page }) => {
   await page.goto("/articles");
@@ -83,3 +94,26 @@ test("トップページとフッターから、記事へ行ける", async ({ pa
   await page.getByRole("contentinfo").getByRole("link", { name: "科目Bの解説記事" }).click();
   await expect(page).toHaveURL("/articles");
 });
+
+for (const a of ARTICLES) {
+  test(`記事 ${a.slug}：最後に「今日の1問」へのリンクが並び、押すと問題ページが開く`, async ({ page }) => {
+    test.skip(deliveredIds.length === 0, "配信した問題がまだありません");
+    await page.goto(`/articles/${a.slug}`);
+    const section = page.getByTestId("article-daily-questions");
+    await expect(section.getByRole("heading", { level: 2, name: /今日の1問/ })).toBeVisible();
+
+    // 問題ページへのリンク（「今日の1問 No.◯：分野（…）」）。行き先は、どれも配信した問題
+    const links = section.getByRole("link", { name: /^今日の1問 No\.\d+：/ });
+    const hrefs = await links.evaluateAll((els) => els.map((l) => l.getAttribute("href") ?? ""));
+    expect(hrefs.length).toBeGreaterThan(0);
+    for (const href of hrefs) expect(deliveredIds).toContain(href.slice("/q/".length));
+
+    // 正解・解説は出さない（リンクだけ）
+    await expect(section.getByText("出題のねらい")).toHaveCount(0);
+
+    // getByRole は見えている要素だけを数える（前のページが見えない形で残っていても、取り違えない）
+    await links.first().click();
+    await expect(page).toHaveURL(hrefs[0]);
+    await expect(page.getByRole("article", { name: "問題" })).toBeVisible();
+  });
+}

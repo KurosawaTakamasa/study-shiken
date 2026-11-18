@@ -23,12 +23,19 @@
     のあとで今日の日付を読みます。Next.js（Cache Components）は、問題文の部分を前もって作り、解説の部分だけを
     見に来たときに作って、同じ HTML の続きとして送ります（部分的な事前レンダリング）。検索エンジンも、その続きまで読みます。
 
+  ■ ほかの問題へのリンク（2026-11-18 の SEO の更新：内部リンク）
+    ページの最後に「前の問題・次の問題・同じ分野の問題」へのリンクを並べます（RelatedQuestions）。
+    以前は問題ページどうしのリンクがなく、1問解いたら一覧（/q）へ戻るしかありませんでした。
+    リンクするのは配信した問題（今日の分まで）だけです。これも日によって変わるので、解説と同じく
+    connection() のあと・<Suspense> の中で決めます。リンクの文字には番号・分野・難易度を入れます（snsQuestionLabel）。
+
   ■ サーバー側とブラウザ側の分け方
     問題文は、だれが見ても同じなので、サーバー側で作ります（このファイル）。
     解答の選択と採点の結果は、ブラウザ側の部品（SnsAnswerPanel）に分けています。
 */
 
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -38,10 +45,10 @@ import { ExplanationView } from "@/components/question/ExplanationView";
 import { QuestionView } from "@/components/question/QuestionView";
 import { Card, PageHeader } from "@/components/ui/Card";
 import { NOINDEX } from "@/lib/seo";
-import { getPastSnsExplanation } from "@/lib/sns-explanations";
+import { getPastSnsExplanation, getRelatedSnsQuestions, type SnsQuestionLink } from "@/lib/sns-explanations";
 import { SNS_IMAGE_SIZE } from "@/lib/sns-image";
-import { allSnsQuestionIds, getPublicSnsBody, snsQuestionNumber } from "@/lib/sns-questions";
-import { CATEGORY_LABELS, DIFFICULTY_LABELS, SUB_CATEGORY_LABELS, type QuestionBody } from "@/types/question";
+import { allSnsQuestionIds, getPublicSnsBody, snsQuestionLabel, snsQuestionNumber } from "@/lib/sns-questions";
+import { CATEGORY_LABELS, SUB_CATEGORY_LABELS, type QuestionBody } from "@/types/question";
 
 import { SITE_NAME } from "../../../../shared/brand";
 import { jstDate } from "../../../../shared/date";
@@ -85,8 +92,8 @@ function leadExcerpt(body: QuestionBody): string {
  * @returns 題名
  */
 function snsQuestionTitle(body: QuestionBody): string {
-  const category = body.category === "algorithm" ? "アルゴリズム" : "情報セキュリティ";
-  return `今日の1問 No.${snsQuestionNumber(body.id)}：${SUB_CATEGORY_LABELS[body.subCategory]}（${category}・${DIFFICULTY_LABELS[body.difficulty]}）`;
+  // 「No.1：配列（アルゴリズム・基礎）」の部分は、ほかのページからのリンクの文字と同じもの（src/lib/sns-questions.ts）
+  return `今日の1問 ${snsQuestionLabel(body)}`;
 }
 
 /**
@@ -183,6 +190,10 @@ function SnsQuestion({ questionId }: { questionId: string }) {
       <Suspense fallback={null}>
         <PastExplanation questionId={body.id} />
       </Suspense>
+      {/* 前の問題・次の問題・同じ分野の問題へのリンク（配信した問題だけ。今日の日付で変わるので、これも Suspense で分ける） */}
+      <Suspense fallback={null}>
+        <RelatedQuestions body={body} />
+      </Suspense>
     </>
   );
 }
@@ -219,6 +230,63 @@ async function PastExplanation({ questionId }: { questionId: string }) {
           <ExplanationView questionKey={past.key} />
         </div>
       </details>
+    </Card>
+  );
+}
+
+/** リンクの見た目（下線つき。色だけでリンクだと伝えないため。押しやすいよう高さ 44px 以上） */
+const LINK_CLASS =
+  "inline-flex min-h-11 items-center text-navy underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel";
+
+/**
+ * 問題ページの最後に並べる、ほかの問題へのリンク（前の問題・次の問題・同じ分野の問題）。
+ * 選び方は shared/sns.ts の pickRelatedSnsQuestions。リンクするのは配信した問題（今日の分まで）だけです。
+ * リンクが1つもないとき（まだ1問しか配信していないなど）は、何も出しません。
+ *
+ * <nav> ＝ 「ほかのページへのリンクの集まり」という意味の HTML の要素。読み上げソフトで、ここへ飛べるようになる。
+ *
+ * @param props.body 今のページの問題の本文（公開してよいと確かめ済みのもの）
+ */
+async function RelatedQuestions({ body }: { body: QuestionBody }) {
+  // ここから先は、見に来た人がいるときに動かす（配信した問題は日によって増えるため。ファイル先頭の説明）
+  await connection();
+  const { prev, next, sameField } = getRelatedSnsQuestions(body, jstDate(new Date()), 3);
+  if (!prev && !next && sameField.length === 0) return null;
+
+  /** 1つのリンク（「前の問題：No.1：配列（アルゴリズム・基礎）」のように、何の問題かが分かる文字にする） */
+  const item = (q: SnsQuestionLink, prefix: string) => (
+    <li key={`${prefix}-${q.id}`}>
+      <Link href={`/q/${q.id}`} className={LINK_CLASS}>
+        {prefix}
+        {snsQuestionLabel(q.body)}
+      </Link>
+    </li>
+  );
+
+  return (
+    <Card className="mt-6" data-testid="sns-related">
+      <nav aria-labelledby="sns-related-heading">
+        <h2 id="sns-related-heading" className="mb-2 text-lg font-bold text-navy">
+          ほかの問題も解く
+        </h2>
+        {(prev || next) && (
+          <ul className="mb-3 space-y-1">
+            {prev && item(prev, "前の問題：")}
+            {next && item(next, "次の問題：")}
+          </ul>
+        )}
+        {sameField.length > 0 && (
+          <>
+            <h3 className="mb-1 font-bold">同じ分野（{SUB_CATEGORY_LABELS[body.subCategory]}）の問題</h3>
+            <ul className="space-y-1">{sameField.map((q) => item(q, ""))}</ul>
+          </>
+        )}
+        <p className="mt-3 text-sm">
+          <Link href="/q" className={LINK_CLASS}>
+            今日の1問の一覧を見る
+          </Link>
+        </p>
+      </nav>
     </Card>
   );
 }

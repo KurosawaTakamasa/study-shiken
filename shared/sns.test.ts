@@ -15,6 +15,7 @@ import {
   checkSnsQueue,
   deliveredSnsItems,
   isSnsExplanationPublic,
+  pickRelatedSnsQuestions,
   snsPageLastModified,
   runDailyPost,
   snsPostLogId,
@@ -149,6 +150,43 @@ describe("deliveredSnsItems（一覧ページに並べる、配信した問題�
 
   it("まだ1問も配信していない日は空", () => {
     expect(deliveredSnsItems(queue, "2026-11-01")).toEqual([]);
+  });
+});
+
+describe("pickRelatedSnsQuestions（問題ページの「前・次・同じ分野の問題」）", () => {
+  // 配信の新しい順（deliveredSnsItems と同じ並び）
+  const delivered = [
+    { id: "sns-0005", subCategory: "array" },
+    { id: "sns-0004", subCategory: "search" },
+    { id: "sns-0003", subCategory: "array" },
+    { id: "sns-0002", subCategory: "array" },
+    { id: "sns-0001", subCategory: "array" },
+  ];
+
+  it("前は1つ前に配信した問題、次は1つあとに配信した問題。同じ分野からは、今の問題と前・次を除く", () => {
+    const result = pickRelatedSnsQuestions(delivered, "sns-0003", "array", 3);
+    expect(result.prev?.id).toBe("sns-0002");
+    expect(result.next?.id).toBe("sns-0004");
+    expect(result.sameField.map((q) => q.id)).toEqual(["sns-0005", "sns-0001"]);
+  });
+
+  it("いちばん新しい問題には次がなく、いちばん古い問題には前がない", () => {
+    expect(pickRelatedSnsQuestions(delivered, "sns-0005", "array", 3).next).toBeUndefined();
+    expect(pickRelatedSnsQuestions(delivered, "sns-0001", "array", 3).prev).toBeUndefined();
+  });
+
+  it("同じ分野の問題は、指定した数まで", () => {
+    expect(pickRelatedSnsQuestions(delivered, "sns-0004", "array", 2).sameField.map((q) => q.id)).toEqual([
+      "sns-0002",
+      "sns-0001",
+    ]);
+  });
+
+  it("今の問題がまだ配信していないときは、前・次を出さず、同じ分野の問題だけを返す", () => {
+    const result = pickRelatedSnsQuestions(delivered, "sns-0009", "array", 3);
+    expect(result.prev).toBeUndefined();
+    expect(result.next).toBeUndefined();
+    expect(result.sameField.map((q) => q.id)).toEqual(["sns-0005", "sns-0003", "sns-0002"]);
   });
 });
 

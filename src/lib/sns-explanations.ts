@@ -3,6 +3,8 @@
   配信した問題の一覧と、配信が終わった問題の正解・解説（問題ページに最初から載せる分）
   ================================================================
   一覧ページ（/q）に並べる「配信した問題」も、ここで配信の予定から選びます（listDeliveredSnsQuestions）。
+  問題ページの「前の問題・次の問題・同じ分野の問題」（getRelatedSnsQuestions）と、記事の「この分野の今日の1問」
+  （listLatestDeliveredSnsQuestions）も、同じ「配信した問題」から選びます（2026-11-18 の SEO の更新：内部リンク）。
   sitemap.xml に書く「問題ページを最後に変えた日」も、ここで配信の予定から決めます（getSnsPageLastModified）。
 
   公開の問題ページ（/q/[問題ID]）は、ふだんは「解答する」を押したあとに正解・解説が届きます。
@@ -22,10 +24,16 @@ import "server-only";
 
 import queueJson from "../../content/sns/queue.json";
 
-import { deliveredSnsItems, isSnsExplanationPublic, snsPageLastModified, snsQueueSchema } from "../../shared/sns";
+import {
+  deliveredSnsItems,
+  isSnsExplanationPublic,
+  pickRelatedSnsQuestions,
+  snsPageLastModified,
+  snsQueueSchema,
+} from "../../shared/sns";
 import { getSnsKey } from "./sns-keys";
 import { getPublicSnsBody } from "./sns-questions";
-import type { QuestionBody, QuestionKey } from "@/types/question";
+import type { QuestionBody, QuestionKey, SubCategory } from "@/types/question";
 
 /** 配信の予定（形を確かめたもの） */
 const SNS_QUEUE = snsQueueSchema.parse(queueJson);
@@ -71,4 +79,45 @@ export function listDeliveredSnsQuestions(
  */
 export function getSnsPageLastModified(questionId: string, today: string): string | undefined {
   return snsPageLastModified(SNS_QUEUE, questionId, today);
+}
+
+/** 問題ページ・記事からリンクする問題1問分（題名を作るための本文だけ。正解・解説は入れない） */
+export type SnsQuestionLink = { id: string; subCategory: SubCategory; body: QuestionBody };
+
+/**
+ * 配信した問題を、リンク用の形（SnsQuestionLink）にして、新しい順に返す。
+ *
+ * @param today 今日の日付（日本の日付）
+ */
+function deliveredLinks(today: string): SnsQuestionLink[] {
+  return listDeliveredSnsQuestions(today).map(({ body }) => ({ id: body.id, subCategory: body.subCategory, body }));
+}
+
+/**
+ * 問題ページの下に出す「前の問題・次の問題・同じ分野の問題」（決まりは shared/sns.ts の pickRelatedSnsQuestions）。
+ * 配信した問題（今日の分まで）だけから選ぶので、これから投稿する問題へのリンクは出ない。
+ *
+ * @param body 今のページの問題の本文
+ * @param today 今日の日付（日本の日付）
+ * @param sameFieldCount 同じ分野の問題を、いくつまで出すか
+ */
+export function getRelatedSnsQuestions(body: QuestionBody, today: string, sameFieldCount: number) {
+  return pickRelatedSnsQuestions(deliveredLinks(today), body.id, body.subCategory, sameFieldCount);
+}
+
+/**
+ * 記事の最後に並べる「この分野の今日の1問」。配信した問題を、新しい順に count 問まで返す。
+ *
+ * @param today 今日の日付（日本の日付）
+ * @param count いくつまで返すか
+ * @param subCategories 出す細かい分野（"array" など）。省略したときは、分野を問わず新しいものから
+ */
+export function listLatestDeliveredSnsQuestions(
+  today: string,
+  count: number,
+  subCategories?: readonly SubCategory[],
+): SnsQuestionLink[] {
+  return deliveredLinks(today)
+    .filter((q) => !subCategories || subCategories.includes(q.subCategory))
+    .slice(0, count);
 }

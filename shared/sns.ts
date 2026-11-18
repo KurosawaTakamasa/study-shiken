@@ -209,6 +209,43 @@ export function deliveredSnsItems(queue: SnsQueueItem[], today: string): SnsQueu
   return [...firstByQuestion.values()].sort((a, b) => b.date.localeCompare(a.date));
 }
 
+/**
+ * 問題ページの下に出す「前の問題・次の問題・同じ分野の問題」を、配信した問題の中から選ぶ（2026-11-18 の SEO の更新：内部リンク）。
+ *
+ * ■ なぜ作るのか
+ *   以前は、問題ページどうしのリンクがなく、問題ページへは一覧（/q）か X の投稿からしか来られなかった。
+ *   問題ページから次の問題へ進めると、利用者は続けて解け、検索エンジンもページのつながりをたどりやすくなる。
+ * ■ 配信した問題だけから選ぶ
+ *   引数の delivered は、deliveredSnsItems で選んだもの（今日までに配信した問題）を渡す。
+ *   まだ配信していない問題へのリンクを出すと、これから投稿する問題を前もって見せてしまうため。
+ *   今のページの問題がまだ配信していない（開発サーバーなどで直接開いた）ときは、前・次は出さず、同じ分野の問題だけを返す。
+ *
+ * ジェネリクス（<T extends …>）＝「id と subCategory を持っていれば、どんな形の値でも受け取れる」という書き方。
+ * 受け取った値の形のまま（本文や配信の日を付けたまま）返せるので、呼び出す側で探し直さなくてよい。
+ *
+ * @param delivered 配信した問題（配信の新しい順。deliveredSnsItems と同じ並び）
+ * @param questionId 今のページの問題ID
+ * @param subCategory 今のページの問題の細かい分野（"array" など）
+ * @param sameFieldCount 同じ分野の問題を、いくつまで返すか
+ * @returns prev ＝ 1つ前に配信した問題、next ＝ 1つあとに配信した問題（なければ undefined）、
+ *          sameField ＝ 同じ分野の問題（新しい順。今の問題・前・次は除く）
+ */
+export function pickRelatedSnsQuestions<T extends { id: string; subCategory: string }>(
+  delivered: T[],
+  questionId: string,
+  subCategory: string,
+  sameFieldCount: number,
+): { prev: T | undefined; next: T | undefined; sameField: T[] } {
+  const index = delivered.findIndex((q) => q.id === questionId);
+  // 並びは新しい順なので、1つ後ろ（index + 1）が「前に配信した問題」、1つ前（index - 1）が「あとに配信した問題」
+  const prev = index >= 0 ? delivered[index + 1] : undefined;
+  const next = index > 0 ? delivered[index - 1] : undefined;
+  // 同じリンクが2回並ばないよう、前・次に出した問題は「同じ分野」から外す
+  const shown = new Set([questionId, prev?.id, next?.id]);
+  const sameField = delivered.filter((q) => q.subCategory === subCategory && !shown.has(q.id)).slice(0, sameFieldCount);
+  return { prev, next, sameField };
+}
+
 // ---------------------------------------------------------------
 // 配信の予定の確認（npm run content:check）
 // ---------------------------------------------------------------
