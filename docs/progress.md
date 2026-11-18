@@ -515,8 +515,8 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - [x] バッチ2の検証。解答群の並べ替えのあと、`batch-20261118-03`・`04` で再検証して19問合格。sec-0041 は前提を足して `batch-20261118-05` で合格
   - [x] reviewed（開発者の指示。照合スクリプトの `--set-status` で verified にしてから `content:review`）。本番・dev の DB に問題220問を投入（セットはこの時点では40のまま）
   - [x] セットの組み方の変更：上限 11、模擬試験の許容幅 ±0.4。`appendMockSets`（今のセットを残して、どの模擬試験にも入っていない問題で回を足す）を作り、`content:build-sets` のふだんの動きにした（全部の組み直しは `--rebuild`）。単体テスト6本。sets.json に mock-11（新しい20問、難易度の平均 2.3、無料ではない）を足し、第1〜10回・練習30セットが変わっていないことを確認。仕様 02 を更新。記事3本の「全10回」を「全11回」に
-  - [ ] dev の DB に新しいセットを投入し、dev の画面で第11回を確認
-  - [ ] main に反映して公開し直し、本番の DB にセットを投入（開発者の指示を待つ）
+  - [x] dev の DB に新しいセット（41個）を投入。dev（ジョブ58〜60）の画面で一覧の「全11回」・/sets/mock-11 の内訳・sitemap の mock-11・記事3本の「全11回」を確認
+  - [x] main に反映（開発者の指示。`git push origin dev:main` で 7bc07da まで早送り、main ジョブ21。SEO の作業と一緒に、その最後の確認が通ってから）。本番の DB にセット41個を投入（mock-11 があることを確認）
 - 2026-11-18 SEO の小さな修正（開発者の依頼）
   - /mock・/practice の題名を短く（後ろのサイト名と合わせて34〜35字）し、「全◯回無料・第1〜◯回は登録不要」は説明文の最初へ。問題ページの題名から「科目B・」を外して60字以内に。問題ページの h1 を題名と同じ形（「今日の1問 No.1：配列（アルゴリズム・基礎）」）に。
   - 構造化データ：運営者（Organization。名前・URL・ロゴ /icon.png・@id）を `src/lib/seo.ts` の ORGANIZATION に1つにまとめ、トップで単独でも出す。記事（Article）に image（OGP と同じ画像の絶対 URL）。
@@ -557,4 +557,5 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - lint・単体テスト566本・build（474ページ）・content:check（220問・エラーなし）・E2E 全体 129本が通過（ログインを使う user.spec・mypage.spec・streak.spec も、手元の sandbox で通過）。
   - exam.spec.ts のスマホ幅の1本は、開発サーバーの左下の札（Next.js の dev overlay の Security Insight）がボタンに重なっていたので、このテストの中だけ CSS で隠すようにした。
   - `next start` で確かめた：/mock・/practice の題名（サイト名を含めて36・37字）、問題ページの h1（題名と同じ形）、記事8本の Article の image と運営者（@id つきの Organization 1つ）、sitemap の配信済みの問題ページの lastmod、記事8本から問題ページへのリンク、問題ページの前・次・同じ分野のリンク、/sets/mock-05 の内訳と説明文、/sets/mock-11 の 200。gzip 後の JS はトップ 248KB・記事 209KB・/q/sns-0001 214KB・/mock 277KB・/login 337KB。
-  - **まだ：** main への反映、反映後の `npm run seo:indexnow` と Search Console の sitemap の再送信。Next.js 16.4.4 の脆弱性の警告への対応（上げるかどうか）は開発者が決める。
+  - main に反映（main ジョブ21、7bc07da。模擬試験 第11回と一緒に）。本番の画面で：/sets/mock-11 が 200、sitemap.xml が 200（セット41件・記事8本・配信済みの問題ページに lastmod）、記事3本の「全11回」、ゲストの E2E 68本（smoke・exam・articles・legal・sns-question・playground）が通過。`npm run seo:indexnow` で256件を送信（200）。
+  - **まだ：** Search Console の sitemap の再送信（開発者）。本番でログイン・ログアウトの表示の切り替わり（40d075b・6c75b8f）を一度確かめる（本番には自動テストの利用者がいないので開発者の手で）。Next.js 16.4.4 の脆弱性の警告への対応（上げるかどうか）は開発者が決める。
