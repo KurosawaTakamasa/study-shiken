@@ -290,6 +290,15 @@ test.describe("スマホ幅（375px）", () => {
 
   test("問題一覧を開いて移動し、解答できる", async ({ page }) => {
     await startExam(page);
+    /*
+      開発サーバー（npm run dev）では、画面の左下に Next.js の開発用の印（dev overlay。
+      エラーやお知らせを出す小さな札）が出ます。2026-11-18 から、この札に「Security Insight」
+      （Next.js を新しくするようにというお知らせ）が付いて横に広がり、スマホ幅では
+      左下の「問題一覧」ボタンの上に重なって、クリックをさえぎるようになりました。
+      開発用の札は本番の画面には出ないので、このテストでは CSS で隠してから操作します。
+      （nextjs-portal は、その札を入れている要素の名前です）
+    */
+    await page.addStyleTag({ content: "nextjs-portal { display: none !important; }" });
     // スマホでは問題一覧は最初は閉じている
     await expect(page.getByTestId("nav-3")).toBeHidden();
     await page.getByRole("button", { name: "問題一覧" }).click();
