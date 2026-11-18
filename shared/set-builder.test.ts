@@ -8,7 +8,7 @@
 */
 import { describe, expect, it } from "vitest";
 
-import { buildSets, checkSets, pickEvenly, snakeDeal, type BuiltSet, type PoolQuestion } from "./set-builder";
+import { appendMockSets, buildSets, checkSets, pickEvenly, snakeDeal, type BuiltSet, type PoolQuestion } from "./set-builder";
 import type { Category, Difficulty } from "./types/question";
 
 /**
@@ -87,6 +87,53 @@ describe("buildSets（200問のプール：M8 のあとの形）", () => {
 
   it("同じプールからは、何度作っても同じセットになる（固定）", () => {
     expect(buildSets(pool)).toEqual(sets);
+  });
+});
+
+describe("appendMockSets（今のセットを残して、模擬試験を足す：2026-11-18 の第11回）", () => {
+  /*
+    200問のプールで組んだセットを「今のセット」とし、問題を20問足した220問のプールで第11回を足す。
+    makePool は ID の順に難易度を付けるので、220問のプールの最初の200問は、200問のプールと同じ問題になる。
+  */
+  const before = buildSets(makePool(160, 40));
+  const pool = makePool(176, 44);
+  const sets = appendMockSets(before, pool);
+  const mocks = sets.filter((s) => s.mode === "mock");
+
+  it("構成ルールをすべて守っている", () => {
+    expect(checkSets(sets, pool)).toEqual([]);
+  });
+
+  it("第1〜10回と練習30セットは、1つも変わらない", () => {
+    expect(sets.filter((s) => s.id !== "mock-11")).toEqual(before);
+  });
+
+  it("第11回は、足した20問（どの模擬試験にも入っていなかった問題）だけでできていて、無料ではない", () => {
+    const added = mocks.find((s) => s.id === "mock-11");
+    expect(added).toBeDefined();
+    expect(added!.number).toBe(11);
+    expect(added!.title).toBe("模擬試験 第11回");
+    expect(added!.isFree).toBe(false);
+    const oldIds = new Set(before.flatMap((s) => s.questionIds));
+    expect(added!.questionIds.every((id) => !oldIds.has(id))).toBe(true);
+  });
+
+  it("並びは 模擬試験（第1〜11回）→ 練習 の順", () => {
+    expect(sets.map((s) => s.id).slice(0, 12)).toEqual([
+      ...Array.from({ length: 11 }, (_, i) => `mock-${String(i + 1).padStart(2, "0")}`),
+      "practice-01",
+    ]);
+  });
+
+  it("足せる問題がなければ（もう一度実行しても）、何も変わらない", () => {
+    expect(appendMockSets(sets, pool)).toEqual(sets);
+    expect(appendMockSets(before, makePool(160, 40))).toEqual(before);
+  });
+
+  it("上限（11回）より多くは足さない", () => {
+    const bigger = makePool(176 + 32, 44 + 8); // あと2回分の問題がある
+    const result = appendMockSets(sets, bigger);
+    expect(result.filter((s) => s.mode === "mock")).toHaveLength(11);
   });
 });
 

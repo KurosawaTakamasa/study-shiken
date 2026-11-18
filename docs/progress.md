@@ -512,9 +512,11 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - [x] バッチ `batch-20261118-01`（alg-0161〜0168・sec-0041〜0042、draft）を作成。アルゴリズムは content/questions/work の Python で正解とトレース表を確認。content:check・単体テスト527本が通過
   - [x] バッチ1の検証（10問すべて合格）
   - [x] バッチ `batch-20261118-02`（alg-0169〜0176・sec-0043〜0044、draft）を作成。分類は oop・basic・stack-queue・control・sort・search・recursion・tree-graph・network・threat（06 の 1-2 の配分どおり。20問で難易度 2 / 10 / 8）。アルゴリズムは content/questions/work の Python で正解とトレース表を確認。content:check が通過
-  - [ ] バッチ2の検証（別のセッションで kamokub-question-verify）
-  - [ ] 開発者の目視 → reviewed
-  - [ ] セットの組み方の変更（上限 11、既存のセットを残して第11回を足す、許容幅 ±0.4）と仕様 02 の更新
+  - [x] バッチ2の検証。解答群の並べ替えのあと、`batch-20261118-03`・`04` で再検証して19問合格。sec-0041 は前提を足して `batch-20261118-05` で合格
+  - [x] reviewed（開発者の指示。照合スクリプトの `--set-status` で verified にしてから `content:review`）。本番・dev の DB に問題220問を投入（セットはこの時点では40のまま）
+  - [x] セットの組み方の変更：上限 11、模擬試験の許容幅 ±0.4。`appendMockSets`（今のセットを残して、どの模擬試験にも入っていない問題で回を足す）を作り、`content:build-sets` のふだんの動きにした（全部の組み直しは `--rebuild`）。単体テスト6本。sets.json に mock-11（新しい20問、難易度の平均 2.3、無料ではない）を足し、第1〜10回・練習30セットが変わっていないことを確認。仕様 02 を更新。記事3本の「全10回」を「全11回」に
+  - [ ] dev の DB に新しいセットを投入し、dev の画面で第11回を確認
+  - [ ] main に反映して公開し直し、本番の DB にセットを投入（開発者の指示を待つ）
 - 2026-11-18 SEO の小さな修正（開発者の依頼）
   - /mock・/practice の題名を短く（後ろのサイト名と合わせて34〜35字）し、「全◯回無料・第1〜◯回は登録不要」は説明文の最初へ。問題ページの題名から「科目B・」を外して60字以内に。問題ページの h1 を題名と同じ形（「今日の1問 No.1：配列（アルゴリズム・基礎）」）に。
   - 構造化データ：運営者（Organization。名前・URL・ロゴ /icon.png・@id）を `src/lib/seo.ts` の ORGANIZATION に1つにまとめ、トップで単独でも出す。記事（Article）に image（OGP と同じ画像の絶対 URL）。
