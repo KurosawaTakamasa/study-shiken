@@ -115,6 +115,11 @@ export default function KamokuBTimeManagementArticle() {
         <p>
           つまり、「配点の高い問題に時間をかける」「評価されない問題を捨てる」といった作戦は立てられません。
           <strong>20問すべてに目を通して、解ける問題を確実に解く</strong>ことが、時間配分の基本になります。
+          採点のしくみは、
+          <Link href="/articles/kamoku-b-passing-score" className={LINK}>
+            科目Bの合格点の記事
+          </Link>
+          でくわしく説明しています。
         </p>
       </ArticleSection>
 
@@ -225,6 +230,10 @@ export default function KamokuBTimeManagementArticle() {
           科目Bの形式や出題範囲については、
           <Link href="/articles/kamoku-b-overview" className={LINK}>
             基本情報 科目Bとは？
+          </Link>
+          の記事、1問を短い時間で解く手順は
+          <Link href="/articles/kamoku-b-algorithm" className={LINK}>
+            科目Bアルゴリズムの解き方
           </Link>
           の記事で説明しています。
         </p>

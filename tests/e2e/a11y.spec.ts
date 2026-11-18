@@ -20,6 +20,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { ensureTestUser, type TestUser } from "../integration/test-users";
+import { ARTICLES } from "../../src/lib/articles";
 
 /** ゲストで解くセット（練習 第1回。5問なので、短い時間で結果画面まで進める） */
 const GUEST_SET_ID = "practice-01";
@@ -47,8 +48,14 @@ const PUBLIC_PAGES: { path: string; ready: (page: Page) => Locator }[] = [
   { path: "/legal/privacy", ready: (p) => p.getByRole("heading", { name: "プライバシーポリシー", exact: true }) },
   // 解説記事（表と目次がある。スマホ幅で表がはみ出さないことも、下の横スクロールの確認で見る）
   { path: "/articles", ready: (p) => p.getByRole("heading", { level: 1, name: "科目Bの解説記事" }) },
-  { path: "/articles/kamoku-b-overview", ready: (p) => p.getByRole("heading", { level: 2, name: "目次" }) },
-  { path: "/articles/kamoku-b-time-management", ready: (p) => p.getByRole("heading", { level: 2, name: "目次" }) },
+  /*
+    各記事（2026-11-18 に6本増やして8本）。src/lib/articles.ts の ARTICLES から作るので、記事を足すと、ここでも自動で調べる。
+    ...（スプレッド構文）＝ map で作った配列の中身を、この配列の中に1つずつ並べる書き方
+  */
+  ...ARTICLES.map((a) => ({
+    path: `/articles/${a.slug}`,
+    ready: (p: Page) => p.getByRole("heading", { level: 2, name: "目次" }),
+  })),
   { path: "/login", ready: (p) => p.getByRole("heading", { level: 1 }) },
   // 退会したあとの画面（M6）。ログインしていなくても開ける
   { path: "/account-deleted", ready: (p) => p.getByRole("heading", { level: 1, name: "退会しました" }) },

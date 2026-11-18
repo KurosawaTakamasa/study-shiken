@@ -115,6 +115,15 @@ export default function KamokuBOverviewArticle() {
       <ArticleSection id="scope" title="出題範囲：アルゴリズムとプログラミング、情報セキュリティ">
         <p>
           20問の内訳は、試験要綱で<strong>「アルゴリズムとプログラミング」が16問、「情報セキュリティ」が4問</strong>と決められています。
+          アルゴリズムの問題の解き方は
+          <Link href="/articles/kamoku-b-algorithm" className={LINK}>
+            科目Bアルゴリズムの解き方
+          </Link>
+          、情報セキュリティの問題の読み方は
+          <Link href="/articles/kamoku-b-security" className={LINK}>
+            科目Bの情報セキュリティ
+          </Link>
+          の記事で説明しています。
         </p>
         <p>出題範囲は、次の5つです（試験要綱「科目B 試験の出題範囲」から、主な内容を抜き出しました）。</p>
         <ArticleTable
@@ -136,6 +145,11 @@ export default function KamokuBOverviewArticle() {
             擬似言語を動かすページ
           </Link>
           では、擬似言語のプログラムをブラウザの中で実行して、変数の値の移り変わりを確かめられます。
+          記号の一覧と読み違えやすい点は、
+          <Link href="/articles/kamoku-b-pseudocode" className={LINK}>
+            擬似言語の読み方の記事
+          </Link>
+          にまとめています。
         </p>
         <p>
           配列の要素番号がいくつから始まるかは、記述形式では決められていません。多くの問題では、問題文の中に「配列の要素番号は1から始まる」のような注記があります。
@@ -153,7 +167,11 @@ export default function KamokuBOverviewArticle() {
         </p>
         <p>
           IRT で評価点を出すため、試験要綱では「配点割合はない」とされています。つまり「1問○点」という決まりはなく、
-          「何問正解すれば600点になるか」も公式には示されていません。
+          「何問正解すれば600点になるか」も公式には示されていません。その理由と、練習での目標の考え方は
+          <Link href="/articles/kamoku-b-passing-score" className={LINK}>
+            科目Bの合格点の記事
+          </Link>
+          で説明しています。
         </p>
         <p>
           IPA が認定した講座を受けて修了試験に合格すると、科目Aが1年間免除される制度（科目A試験免除制度）もあります。その場合も、科目Bは受ける必要があります。
@@ -249,11 +267,19 @@ export default function KamokuBOverviewArticle() {
           ]}
         />
         <p>
-          時間の使い方については、
-          <Link href="/articles/kamoku-b-time-management" className={LINK}>
-            科目Bの時間配分の記事
+          つまずき方ごとの勉強の進め方は
+          <Link href="/articles/kamoku-b-study-method" className={LINK}>
+            科目B対策の勉強法
           </Link>
-          で説明しています。
+          、トレースのやり方は
+          <Link href="/articles/kamoku-b-trace" className={LINK}>
+            科目Bのトレースのやり方
+          </Link>
+          、時間の使い方は
+          <Link href="/articles/kamoku-b-time-management" className={LINK}>
+            科目Bの時間配分
+          </Link>
+          の記事で説明しています。
         </p>
         <ArticleCta title="まず1回、本番と同じ形式で解いてみる" href="/sets/mock-01" label="模擬試験 第1回を解く（無料）">
           <p>

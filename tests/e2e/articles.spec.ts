@@ -9,7 +9,8 @@
     3. 記事の中の案内のボタンから、無料の模擬試験 第1回の開始画面へ進める
     4. sitemap.xml に記事の URL が載っている
     5. トップページとフッターから、記事へ行ける
-    6. 記事の最後に、配信した「今日の1問」へのリンクが並び、押すと問題ページが開く（2026-11-18 の SEO の更新：内部リンク）
+    6. 記事の最後に、配信した「今日の1問」へのリンクが並び、押すと問題ページが開く（2026-11-18 の SEO の更新：内部リンク）。
+       記事に分野を書いてあれば、その分野の問題が並ぶ（まだ配信していなければ、分野を問わず新しいもの）
 
   ゲストのままで確かめられるので、テスト用の利用者は使いません。
 */
@@ -112,6 +113,19 @@ for (const a of ARTICLES) {
     const hrefs = await links.evaluateAll((els) => els.map((l) => l.getAttribute("href") ?? ""));
     expect(hrefs.length).toBeGreaterThan(0);
     for (const href of hrefs) expect(deliveredIds).toContain(href.slice("/q/".length));
+
+    /*
+      記事に分野（relatedSubCategories）を書いてあり、その分野の問題を配信済みなら、並ぶのはその分野の問題だけ。
+      まだ配信していないときは、分野を問わず新しい問題が並ぶ（見出しは「最近の今日の1問」）。
+    */
+    const related = a.relatedSubCategories;
+    const subCategoryOf = (id: string) => SNS_BODIES.find((b) => b.id === id)?.subCategory;
+    if (related && deliveredIds.some((id) => related.some((s) => s === subCategoryOf(id)))) {
+      await expect(section.getByRole("heading", { level: 2, name: "この分野の今日の1問" })).toBeVisible();
+      for (const href of hrefs) expect(related).toContain(subCategoryOf(href.slice("/q/".length)));
+    } else {
+      await expect(section.getByRole("heading", { level: 2, name: "最近の今日の1問" })).toBeVisible();
+    }
 
     /*
       正解・解説は出さない（リンクだけ）。画面に見えるかではなく、サーバーが返す HTML の文字そのものを確かめる

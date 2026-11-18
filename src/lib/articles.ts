@@ -22,6 +22,7 @@
 import type { Metadata } from "next";
 
 import { OG_TITLE, SITE_NAME } from "@/lib/brand";
+import type { SubCategory } from "@/types/question";
 
 /*
   SNS のカードの画像の大きさと説明（src/lib/og-image.tsx の OG_SIZE と同じ 1200×630）。
@@ -50,17 +51,80 @@ export type ArticleMeta = {
   published: string;
   /** 最後に内容を変えた日（同じ形）。制度の情報を直したら、ここも変える */
   updated: string;
+  /**
+   * 記事の最後の「今日の1問」に並べる問題の細かい分野（"array" など。shared/types/question.ts の SubCategory）。
+   * 記事の内容に近い分野の問題を並べると、読んだあとにそのまま同じ分野の問題を解いてもらえます。
+   * 省略した記事（試験の全体の話など）は、分野を問わず、新しく配信したものから並べます。
+   * ここ（記事の一覧）に書いておくのは、記事のページ（ArticlePage）と E2E テストの両方から同じ値を読むためです。
+   * readonly ＝ 「この配列は書き換えない」という印
+   */
+  relatedSubCategories?: readonly SubCategory[];
 };
 
 /** 記事の一覧（上から順に、記事の一覧のページに並ぶ） */
 export const ARTICLES: ArticleMeta[] = [
+  // 並びは「読む順」：試験の全体 → 合格点 → 勉強法 → 擬似言語の読み方 → トレース → アルゴリズム → セキュリティ → 時間配分
   {
     slug: "kamoku-b-overview",
     title: "基本情報 科目Bとは？ 試験の形式・出題範囲・合格の条件",
     description:
       "基本情報技術者試験の科目Bは、100分で20問を解く試験です。出題範囲（アルゴリズムとプログラミング16問・情報セキュリティ4問）、科目Aとの関係、合格の条件、以前の午後試験から変わった点を、IPA の公式資料をもとにまとめました。",
     published: "2026-11-15",
-    updated: "2026-11-16", // 2026-11-16：すべて無料にしたので、案内の文を直した
+    // 2026-11-16：すべて無料にしたので、案内の文を直した。2026-11-18：新しい記事へのリンクを本文に足した
+    updated: "2026-11-18",
+  },
+  {
+    slug: "kamoku-b-passing-score",
+    title: "基本情報 科目Bの合格点は何問正解？ 600点の意味とIRTのしくみ",
+    description:
+      "基本情報技術者試験の科目Bは1,000点満点で600点以上が合格の基準です。採点は IRT（項目応答理論）で「配点割合はない」ため、何問正解で合格とは言い切れません。その理由と練習での目標の考え方を、IPA の公式資料をもとに説明します。",
+    published: "2026-11-18",
+    updated: "2026-11-18",
+  },
+  {
+    slug: "kamoku-b-study-method",
+    title: "基本情報 科目B対策の勉強法｜読めない・追えない・間に合わない別",
+    description:
+      "基本情報技術者試験の科目B対策を、つまずき方（擬似言語が読めない・動きを追えない・時間が間に合わない）ごとに説明します。記事専用の例題でトレース表の書き方を示し、情報セキュリティの対策、教材の選び方、本番に近い形式での仕上げ方もまとめました。",
+    published: "2026-11-18",
+    updated: "2026-11-18",
+    relatedSubCategories: ["basic", "control", "array"],
+  },
+  {
+    slug: "kamoku-b-pseudocode",
+    title: "基本情報 科目Bの擬似言語の読み方｜記号の早見表と間違えやすい点",
+    description:
+      "基本情報技術者試験の科目Bで使われる擬似言語の記号と書き方を、IPA の記述形式をもとに早見表にまとめました。代入の「←」、演算子の優先順位、elseif や do … while など読み違えやすい点を、短い例と例題のトレース表で説明します。",
+    published: "2026-11-18",
+    updated: "2026-11-18",
+    relatedSubCategories: ["basic", "control", "array"],
+  },
+  {
+    slug: "kamoku-b-trace",
+    title: "基本情報 科目Bのトレースのやり方｜トレース表の書き方を1問で解説",
+    description:
+      "科目Bのプログラムは、変数の値を表に書いて追う「トレース」で読みます。トレース表の作り方を、例題1問を最初から最後まで追って説明し、繰返し・配列・再帰での書き方、よくある間違い、擬似言語を動かして自分の表を確かめる方法を紹介します。",
+    published: "2026-11-18",
+    updated: "2026-11-18",
+    relatedSubCategories: ["control", "array", "recursion"],
+  },
+  {
+    slug: "kamoku-b-algorithm",
+    title: "科目Bアルゴリズムの解き方｜1問を解く手順と処理の型",
+    description:
+      "基本情報技術者試験の科目Bで20問中16問を占めるアルゴリズムの問題を、本番でどう解くかを説明します。問題の形、選択肢の違いからトレースする範囲をしぼる手順、探索・整列・再帰などの処理の型ごとに見るところを、例題で紹介します。",
+    published: "2026-11-18",
+    updated: "2026-11-18",
+    relatedSubCategories: ["search", "sort", "recursion"], // 記事の「処理の型」の章で取り上げる探索・整列・再帰
+  },
+  {
+    slug: "kamoku-b-security",
+    title: "基本情報 科目Bの情報セキュリティ｜どんな場面が出て、どう読むか",
+    description:
+      "基本情報技術者試験の科目Bでは、20問のうち4問が情報セキュリティの問題です。公開されている問題に出た場面の整理、問題文の読み方（何を守るか・どこがルールと食い違うか）、科目Aとの重なりを、例題つきで説明します。",
+    published: "2026-11-18",
+    updated: "2026-11-18",
+    relatedSubCategories: ["management", "auth", "incident", "threat"],
   },
   {
     slug: "kamoku-b-time-management",
@@ -68,7 +132,8 @@ export const ARTICLES: ArticleMeta[] = [
     description:
       "基本情報技術者試験の科目Bは100分で20問、1問あたり平均5分です。後回しにする判断、見直しの時間の作り方、試験当日の流れと、本番に近い画面で時間を測って練習する方法を説明します。",
     published: "2026-11-15",
-    updated: "2026-11-16", // 2026-11-16：すべて無料にしたので、案内の文を直した
+    // 2026-11-16：すべて無料にしたので、案内の文を直した。2026-11-18：新しい記事へのリンクを本文に足した
+    updated: "2026-11-18",
   },
 ];
 

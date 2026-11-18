@@ -57,8 +57,6 @@ export type Source = { label: string; url: string };
  * @param props.toc 目次（章の id と見出し。ArticleSection に渡す id と同じものを書く）
  * @param props.sources 出典（記事の末尾に並べる）
  * @param props.checked 出典を確かめた日（例：「2026年11月14日」）
- * @param props.questionSubCategories 本文の最後の「今日の1問」に出す細かい分野（"array" など）。
- *        省略したときは、分野を問わず、新しく配信したものから並べる（ArticleDailyQuestions）
  * @param props.children 本文（導入の文と ArticleSection を並べる）
  */
 export function ArticlePage({
@@ -66,14 +64,12 @@ export function ArticlePage({
   toc,
   sources,
   checked,
-  questionSubCategories,
   children,
 }: {
   slug: string;
   toc: TocItem[];
   sources: Source[];
   checked: string;
-  questionSubCategories?: readonly SubCategory[];
   children: ReactNode;
 }) {
   const article = getArticle(slug);
@@ -152,9 +148,10 @@ export function ArticlePage({
             本文の最後に、配信した「今日の1問」へのリンクを並べる（2026-11-18 の SEO の更新：内部リンク）。
             記事の本文はビルドのときに作るが、配信した問題は日によって増えるので、この部分だけ <Suspense> で分け、
             見に来たときに作る（src/app/q/page.tsx と同じ考え方）。読み込み中は何も出さない。
+            並べる問題の分野は、記事の一覧（src/lib/articles.ts の relatedSubCategories）に書いておく。
           */}
           <Suspense fallback={null}>
-            <ArticleDailyQuestions subCategories={questionSubCategories} />
+            <ArticleDailyQuestions subCategories={article.relatedSubCategories} />
           </Suspense>
 
           {/* 出典。制度や数字の根拠を、読んだ人が自分で確かめられるようにする */}
@@ -323,16 +320,25 @@ const DAILY_QUESTION_COUNT = 3;
  *   出すのは、番号・分野・難易度（snsQuestionLabel）だけ。解くのは問題ページで行う。
  *   まだ配信していない問題は並べない（これから投稿する問題を前もって見せないため。shared/sns.ts の deliveredSnsItems）。
  *
+ * ■ 指定した分野の問題がまだ配信されていないとき
+ *   分野を問わず、新しく配信したものを並べる（見出しも「最近の今日の1問」にする）。
+ *   たとえば情報セキュリティの記事は、セキュリティの問題が配信されるまで、この部分が空になってしまう。
+ *   記事から問題ページへのリンクを切らさないため（読んだ人が1問解けるように）、ほかの分野で埋める。
+ *
  * @param props.subCategories 出す細かい分野。省略したときは、分野を問わず新しいものから
  */
 async function ArticleDailyQuestions({ subCategories }: { subCategories?: readonly SubCategory[] }) {
   // ここから先は、見に来た人がいるときに動かす（ビルドのときの日付で決めると、次のビルドまで新しい問題が出ないため）
   await connection();
-  const questions = listLatestDeliveredSnsQuestions(jstDate(new Date()), DAILY_QUESTION_COUNT, subCategories);
+  const today = jstDate(new Date());
+  const matched = subCategories ? listLatestDeliveredSnsQuestions(today, DAILY_QUESTION_COUNT, subCategories) : [];
+  // 分野で選べた問題があればそれを、なければ（分野を指定していない記事も）分野を問わず新しいものを使う
+  const byField = matched.length > 0;
+  const questions = byField ? matched : listLatestDeliveredSnsQuestions(today, DAILY_QUESTION_COUNT);
   if (questions.length === 0) return null;
 
-  // 分野を指定した記事は「この分野の」、指定していない記事は「最近の」（新しく配信した）問題だと、見出しで分かるようにする
-  const fields = subCategories?.map((s) => SUB_CATEGORY_LABELS[s]).join("・");
+  // 分野で選べたときは「この分野の」、そうでないときは「最近の」（新しく配信した）問題だと、見出しで分かるようにする
+  const fields = byField ? subCategories?.map((s) => SUB_CATEGORY_LABELS[s]).join("・") : undefined;
   return (
     <section aria-labelledby="article-daily-questions" data-testid="article-daily-questions">
       <h2 id="article-daily-questions" className="mb-2 text-lg font-bold text-navy">
