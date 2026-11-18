@@ -161,9 +161,14 @@ function SnsQuestion({ questionId }: { questionId: string }) {
           { name: `No.${no}`, href: `/q/${body.id}` },
         ]}
       />
+      {/*
+        見出し（h1）には分野と難易度が入っている（snsQuestionTitle）。
+        説明文にも同じことを書くと、スマホでは同じ情報が2回続き、問題文までが遠くなるので、
+        説明文は操作の案内だけにしている。
+      */}
       <PageHeader
         title={snsQuestionTitle(body)}
-        description={`基本情報技術者試験 科目B・${CATEGORY_LABELS[body.category]}（${DIFFICULTY_LABELS[body.difficulty]}）。答えを選んで「解答する」を押すと、正解と解説が見られます。`}
+        description="基本情報技術者試験 科目Bの練習問題です。答えを選んで「解答する」を押すと、正解と解説が見られます。"
       />
       <article
         aria-label="問題"
