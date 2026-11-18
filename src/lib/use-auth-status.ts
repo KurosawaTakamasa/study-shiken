@@ -109,16 +109,27 @@ function start(): void {
 
 /**
  * 部品が「値が変わったら知らせて」と登録する関数（useSyncExternalStore の1つめの引数）。
+ * export しているのは単体テスト（use-auth-status.test.ts）から呼ぶためです。画面の部品からは useAuthStatus を使います。
  *
  * @param listener 値が変わったときに呼ぶ関数
  * @returns 登録を取り消す関数（部品が画面から消えるときに React が呼ぶ）
  */
-function subscribe(listener: () => void): () => void {
+export function subscribeAuthStatus(listener: () => void): () => void {
   start();
   listeners.add(listener);
   return () => {
     listeners.delete(listener);
   };
+}
+
+/**
+ * 今のログイン状態の値をそのまま返す（useSyncExternalStore の2つめの引数）。
+ * これも単体テストから値を確かめるために export しています。
+ *
+ * @returns 今のログイン状態
+ */
+export function getAuthStatusSnapshot(): AuthStatus {
+  return status;
 }
 
 /**
@@ -128,8 +139,8 @@ function subscribe(listener: () => void): () => void {
  */
 export function useAuthStatus(): AuthStatus {
   return useSyncExternalStore(
-    subscribe,
-    () => status, // ブラウザで使う値
+    subscribeAuthStatus,
+    getAuthStatusSnapshot, // ブラウザで使う値
     /*
       サーバーで HTML を作るとき・ブラウザの最初の表示（ハイドレーション）で使う値。
       サーバーにはログイン情報がないので、いつも「確かめている途中」にします。

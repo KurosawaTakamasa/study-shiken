@@ -13,6 +13,11 @@
     この画面へ移しました。ほかの画面のログイン状態は、src/lib/use-auth-status.ts の useAuthStatus で読みます。
     この画面の「ログインが終わったら戻り先へ移動する」判定も useAuthStatus で行います
     （Authenticator でログインすると、Amplify の Hub に "signedIn" の知らせが流れ、useAuthStatus が "authenticated" に変わる）。
+    なお、このファイルには Authenticator.Provider を書いていません。Authenticator は、外側に Provider がないときは
+    自分の中に Provider を1つ作って包むしくみになっているためです。下の FormFields の useAuthenticator
+    （validationErrors を読む）は、その Authenticator の中の Provider を読みます。
+    つまり「入力のエラー」は Authenticator の Provider から、「ログインが終わったか（移動するか）」は useAuthStatus から、
+    と分けて読んでいます。
 
   ログインが終わったら、?next= に書かれた画面（なければセット一覧）へ移動します。
   next には、このサイトの中の画面（"/" で始まり "//" で始まらないもの）だけを受け付けます。
@@ -141,6 +146,8 @@ const authComponents = {
       /*
         validationErrors ＝ 入力を確かめる関数（下の authServices）が返したエラーの一覧。
         useAuthenticator は Authenticator の状態を読むフック（use で始まる、部品の中で使う関数）です。
+        この部品は Authenticator の中に差し込まれるので、Authenticator が自分の中に作った Provider を読みます
+        （このファイルの先頭の説明を参照）。
       */
       const { validationErrors } = useAuthenticator((ctx) => [ctx.validationErrors]);
       const consentError = validationErrors[CONSENT_FIELD];
