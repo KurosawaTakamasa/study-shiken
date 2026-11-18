@@ -9,7 +9,7 @@
        （2026-11-16 の SEO の更新。shared/sns.ts の isSnsExplanationPublic）
     3. 問題プールの問題（alg-0001 など）は、このページでも画像の URL でも見られない
     4. 「今日の1問」の画像（PNG）が取れる
-    6. 問題ページの最後に「前の問題・次の問題・同じ分野の問題」へのリンクがあり、押すとその問題が開く
+    6. 問題ページの最後に「前に配信した問題・次に配信した問題・同じ分野の問題」へのリンクがあり、押すとその問題が開く
        （2026-11-18 の SEO の更新：内部リンク。リンクするのは配信した問題だけ）
 
   ゲストのままで確かめられるので、テスト用の利用者は使いません。
@@ -216,11 +216,11 @@ test("問題ページとセットの開始画面に、パンくずの構造化�
 });
 
 /*
-  問題ページの「前の問題・次の問題・同じ分野の問題」（2026-11-18 の SEO の更新：内部リンク）。
+  問題ページの「前に配信した問題・次に配信した問題・同じ分野の問題」（2026-11-18 の SEO の更新：内部リンク）。
   配信した問題（新しい順）の2番目のページを開くと、前（3番目）と次（1番目）の両方があるはず。
   リンクの行き先は、どれも配信した問題で、まだ配信していない問題へのリンクはない。
 */
-test("問題ページに、前の問題・次の問題・同じ分野の問題へのリンクがあり、押すとその問題が開く", async ({ page }) => {
+test("問題ページに、前に配信した問題・次に配信した問題・同じ分野の問題へのリンクがあり、押すとその問題が開く", async ({ page }) => {
   const delivered = deliveredSnsItems(queue, today)
     .map((q) => q.questionId)
     .filter(visible);
@@ -231,9 +231,9 @@ test("問題ページに、前の問題・次の問題・同じ分野の問題�
   const related = page.getByTestId("sns-related");
   await expect(related.getByRole("heading", { level: 2, name: "ほかの問題も解く" })).toBeVisible();
 
-  // リンクの文字は「前の問題：No.◯：分野（…）」の形で、何の問題かが分かる
-  const prevLink = related.getByRole("link", { name: /^前の問題：No\.\d+：/ });
-  const nextLink = related.getByRole("link", { name: /^次の問題：No\.\d+：/ });
+  // リンクの文字は「前に配信した問題：No.◯：分野（…）」の形で、何の問題かが分かる（前・次は配信の順。番号の順ではない）
+  const prevLink = related.getByRole("link", { name: /^前に配信した問題：No\.\d+：/ });
+  const nextLink = related.getByRole("link", { name: /^次に配信した問題：No\.\d+：/ });
   await expect(prevLink).toHaveAttribute("href", `/q/${older}`);
   await expect(nextLink).toHaveAttribute("href", `/q/${newer}`);
 
@@ -244,7 +244,7 @@ test("問題ページに、前の問題・次の問題・同じ分野の問題�
   }
   if (futureId) expect(hrefs).not.toContain(`/q/${futureId}`);
 
-  // 「次の問題」を押すと、その問題のページが開く
+  // 「次に配信した問題」を押すと、その問題のページが開く
   /*
     getByRole は、画面に見えていない要素を数えない。Next.js 16 は、戻るボタンに備えて前のページを
     見えない形で残しておくことがある（getByTestId だと、前のページの問題も数えてしまう）ので、見出しで確かめる。

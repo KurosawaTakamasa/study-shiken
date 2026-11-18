@@ -23,9 +23,14 @@ import { ARTICLES } from "../../src/lib/articles";
 
 // 配信した問題（今日の分まで）の ID。公開された画面に当てるときは、確認済み（reviewed）の問題だけ
 const isRemote = Boolean(process.env.E2E_BASE_URL);
-const deliveredIds = deliveredSnsItems(snsQueueSchema.parse(queueJson), jstDate(new Date()))
+const visible = (id: string) => !isRemote || isPostableStatus(SNS_BODIES.find((b) => b.id === id)?.status);
+const queue = snsQueueSchema.parse(queueJson);
+const deliveredIds = deliveredSnsItems(queue, jstDate(new Date()))
   .map((q) => q.questionId)
-  .filter((id) => !isRemote || isPostableStatus(SNS_BODIES.find((b) => b.id === id)?.status));
+  .filter(visible);
+// まだ配信していない問題（念のため2日以上先のもの。テストの途中で日付が変わっても、配信済みにならないように）
+const dayAfterTomorrow = jstDate(new Date(Date.now() + 2 * 24 * 60 * 60 * 1000));
+const futureId = queue.find((q) => q.date > dayAfterTomorrow && visible(q.questionId))?.questionId;
 
 test("記事の一覧から記事を開き、案内のボタンで模擬試験の開始画面へ進める", async ({ page }) => {
   await page.goto("/articles");
@@ -96,7 +101,7 @@ test("トップページとフッターから、記事へ行ける", async ({ pa
 });
 
 for (const a of ARTICLES) {
-  test(`記事 ${a.slug}：最後に「今日の1問」へのリンクが並び、押すと問題ページが開く`, async ({ page }) => {
+  test(`記事 ${a.slug}：最後に「今日の1問」へのリンクが並び、押すと問題ページが開く`, async ({ page, request }) => {
     test.skip(deliveredIds.length === 0, "配信した問題がまだありません");
     await page.goto(`/articles/${a.slug}`);
     const section = page.getByTestId("article-daily-questions");
@@ -108,8 +113,17 @@ for (const a of ARTICLES) {
     expect(hrefs.length).toBeGreaterThan(0);
     for (const href of hrefs) expect(deliveredIds).toContain(href.slice("/q/".length));
 
-    // 正解・解説は出さない（リンクだけ）
-    await expect(section.getByText("出題のねらい")).toHaveCount(0);
+    /*
+      正解・解説は出さない（リンクだけ）。画面に見えるかではなく、サーバーが返す HTML の文字そのものを確かめる
+      （request.get ＝ ブラウザで開かずに HTML を受け取る。見えない形で HTML に入っていても見落とさないため）。
+      解説の見出し（「出題のねらい」「選択肢ごとの解説」）も、正解・解説のデータの名前（choiceNotes）も入っていないこと。
+      まだ配信していない問題へのリンクもないこと（これから投稿する問題を前もって見せないため）。
+    */
+    const html = await (await request.get(`/articles/${a.slug}`)).text();
+    expect(html).not.toContain("出題のねらい");
+    expect(html).not.toContain("選択肢ごとの解説");
+    expect(html).not.toContain("choiceNotes");
+    if (futureId) expect(html).not.toContain(`/q/${futureId}"`);
 
     // getByRole は見えている要素だけを数える（前のページが見えない形で残っていても、取り違えない）
     await links.first().click();

@@ -15,6 +15,7 @@ import {
   checkSnsQueue,
   deliveredSnsItems,
   isSnsExplanationPublic,
+  pickLatestDelivered,
   pickRelatedSnsQuestions,
   snsPageLastModified,
   runDailyPost,
@@ -187,6 +188,31 @@ describe("pickRelatedSnsQuestions（問題ページの「前・次・同じ分�
     expect(result.prev).toBeUndefined();
     expect(result.next).toBeUndefined();
     expect(result.sameField.map((q) => q.id)).toEqual(["sns-0005", "sns-0003", "sns-0002"]);
+  });
+});
+
+describe("pickLatestDelivered（記事の最後に並べる「今日の1問」）", () => {
+  // 配信の新しい順（deliveredSnsItems と同じ並び）
+  const delivered = [
+    { id: "sns-0005", subCategory: "array" },
+    { id: "sns-0004", subCategory: "search" },
+    { id: "sns-0003", subCategory: "array" },
+    { id: "sns-0002", subCategory: "sort" },
+    { id: "sns-0001", subCategory: "array" },
+  ];
+
+  it("分野を指定したときは、その分野の問題だけを、新しい順に count 問まで返す", () => {
+    expect(pickLatestDelivered(delivered, 2, ["array"]).map((q) => q.id)).toEqual(["sns-0005", "sns-0003"]);
+    expect(pickLatestDelivered(delivered, 3, ["search", "sort"]).map((q) => q.id)).toEqual(["sns-0004", "sns-0002"]);
+  });
+
+  it("分野を指定しないときは、分野を問わず、新しい順に count 問まで返す", () => {
+    expect(pickLatestDelivered(delivered, 3).map((q) => q.id)).toEqual(["sns-0005", "sns-0004", "sns-0003"]);
+  });
+
+  it("合う問題がないときは、空の配列を返す（記事の部品は何も出さない）", () => {
+    expect(pickLatestDelivered(delivered, 3, ["hash"])).toEqual([]);
+    expect(pickLatestDelivered([], 3)).toEqual([]);
   });
 });
 

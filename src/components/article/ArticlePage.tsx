@@ -10,7 +10,7 @@
     Bullets        … 箇条書き
     ArticleTable   … 表（スマホ幅では、表だけを横にスクロールできる）
     ArticleCta     … このサイトの模擬試験などへの案内の枠
-    ArticleDailyQuestions … 本文の最後の「この分野の今日の1問」（配信した問題へのリンク。ArticlePage が出す）
+    ArticleDailyQuestions … 本文の最後の「今日の1問」（配信した問題へのリンク。ArticlePage が出す）
     Ext            … 外のサイト（IPA など）へのリンク
 
   どれも、だれが見ても同じ内容なので、サーバーコンポーネント（"use client" なし）です。
@@ -314,7 +314,7 @@ export function ArticleCta({
 const DAILY_QUESTION_COUNT = 3;
 
 /**
- * 本文の最後の「この分野の今日の1問」：配信した問題（今日の分まで）へのリンクを、新しい順に数件並べる。
+ * 本文の最後の「今日の1問」：配信した問題（今日の分まで）へのリンクを、新しい順に数件並べる。
  *
  * ■ なぜ付けるのか
  *   記事を読んだ人が、そのまま1問解いてみられるようにするため。検索エンジンにとっても、
@@ -331,12 +331,12 @@ async function ArticleDailyQuestions({ subCategories }: { subCategories?: readon
   const questions = listLatestDeliveredSnsQuestions(jstDate(new Date()), DAILY_QUESTION_COUNT, subCategories);
   if (questions.length === 0) return null;
 
-  // 分野を指定した記事は「この分野の」、指定していない記事は「新しい」問題だと、見出しで分かるようにする
+  // 分野を指定した記事は「この分野の」、指定していない記事は「最近の」（新しく配信した）問題だと、見出しで分かるようにする
   const fields = subCategories?.map((s) => SUB_CATEGORY_LABELS[s]).join("・");
   return (
     <section aria-labelledby="article-daily-questions" data-testid="article-daily-questions">
       <h2 id="article-daily-questions" className="mb-2 text-lg font-bold text-navy">
-        {fields ? "この分野の今日の1問" : "新しい今日の1問"}
+        {fields ? "この分野の今日の1問" : "最近の今日の1問"}
       </h2>
       <p className="mb-2 text-sm text-sub">
         {fields ? `${fields}の問題です。` : "X で毎朝配信している問題です。"}

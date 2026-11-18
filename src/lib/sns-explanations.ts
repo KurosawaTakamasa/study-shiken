@@ -3,7 +3,7 @@
   配信した問題の一覧と、配信が終わった問題の正解・解説（問題ページに最初から載せる分）
   ================================================================
   一覧ページ（/q）に並べる「配信した問題」も、ここで配信の予定から選びます（listDeliveredSnsQuestions）。
-  問題ページの「前の問題・次の問題・同じ分野の問題」（getRelatedSnsQuestions）と、記事の「この分野の今日の1問」
+  問題ページの「前に配信した問題・次に配信した問題・同じ分野の問題」（getRelatedSnsQuestions）と、記事の「今日の1問」
   （listLatestDeliveredSnsQuestions）も、同じ「配信した問題」から選びます（2026-11-18 の SEO の更新：内部リンク）。
   sitemap.xml に書く「問題ページを最後に変えた日」も、ここで配信の予定から決めます（getSnsPageLastModified）。
 
@@ -27,6 +27,7 @@ import queueJson from "../../content/sns/queue.json";
 import {
   deliveredSnsItems,
   isSnsExplanationPublic,
+  pickLatestDelivered,
   pickRelatedSnsQuestions,
   snsPageLastModified,
   snsQueueSchema,
@@ -94,7 +95,7 @@ function deliveredLinks(today: string): SnsQuestionLink[] {
 }
 
 /**
- * 問題ページの下に出す「前の問題・次の問題・同じ分野の問題」（決まりは shared/sns.ts の pickRelatedSnsQuestions）。
+ * 問題ページの下に出す「前に配信した問題・次に配信した問題・同じ分野の問題」（決まりは shared/sns.ts の pickRelatedSnsQuestions）。
  * 配信した問題（今日の分まで）だけから選ぶので、これから投稿する問題へのリンクは出ない。
  *
  * @param body 今のページの問題の本文
@@ -106,7 +107,7 @@ export function getRelatedSnsQuestions(body: QuestionBody, today: string, sameFi
 }
 
 /**
- * 記事の最後に並べる「この分野の今日の1問」。配信した問題を、新しい順に count 問まで返す。
+ * 記事の最後に並べる「今日の1問」。配信した問題を、新しい順に count 問まで返す（決まりは shared/sns.ts の pickLatestDelivered）。
  *
  * @param today 今日の日付（日本の日付）
  * @param count いくつまで返すか
@@ -117,7 +118,5 @@ export function listLatestDeliveredSnsQuestions(
   count: number,
   subCategories?: readonly SubCategory[],
 ): SnsQuestionLink[] {
-  return deliveredLinks(today)
-    .filter((q) => !subCategories || subCategories.includes(q.subCategory))
-    .slice(0, count);
+  return pickLatestDelivered(deliveredLinks(today), count, subCategories);
 }

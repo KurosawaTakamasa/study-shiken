@@ -210,7 +210,7 @@ export function deliveredSnsItems(queue: SnsQueueItem[], today: string): SnsQueu
 }
 
 /**
- * 問題ページの下に出す「前の問題・次の問題・同じ分野の問題」を、配信した問題の中から選ぶ（2026-11-18 の SEO の更新：内部リンク）。
+ * 問題ページの下に出す「前に配信した問題・次に配信した問題・同じ分野の問題」を、配信した問題の中から選ぶ（2026-11-18 の SEO の更新：内部リンク）。
  *
  * ■ なぜ作るのか
  *   以前は、問題ページどうしのリンクがなく、問題ページへは一覧（/q）か X の投稿からしか来られなかった。
@@ -219,6 +219,9 @@ export function deliveredSnsItems(queue: SnsQueueItem[], today: string): SnsQueu
  *   引数の delivered は、deliveredSnsItems で選んだもの（今日までに配信した問題）を渡す。
  *   まだ配信していない問題へのリンクを出すと、これから投稿する問題を前もって見せてしまうため。
  *   今のページの問題がまだ配信していない（開発サーバーなどで直接開いた）ときは、前・次は出さず、同じ分野の問題だけを返す。
+ * ■ 「前・次」は配信の順（番号の順ではない）
+ *   配信の予定は番号の順とは限らない（例：11-17 に No.5、11-18 に No.3）。そのため画面では「前の問題」ではなく
+ *   「前に配信した問題」「次に配信した問題」と書き、番号の前後だと思われないようにする。
  *
  * ジェネリクス（<T extends …>）＝「id と subCategory を持っていれば、どんな形の値でも受け取れる」という書き方。
  * 受け取った値の形のまま（本文や配信の日を付けたまま）返せるので、呼び出す側で探し直さなくてよい。
@@ -244,6 +247,27 @@ export function pickRelatedSnsQuestions<T extends { id: string; subCategory: str
   const shown = new Set([questionId, prev?.id, next?.id]);
   const sameField = delivered.filter((q) => q.subCategory === subCategory && !shown.has(q.id)).slice(0, sameFieldCount);
   return { prev, next, sameField };
+}
+
+/**
+ * 記事の最後に並べる「今日の1問」を、配信した問題の中から、新しい順に count 問まで選ぶ（2026-11-18 の SEO の更新：内部リンク）。
+ *
+ * ■ 分野の指定
+ *   記事ごとに「この記事に合う分野」（subCategories）を指定できる。指定したときは、その分野の問題だけを選ぶ。
+ *   指定しないときは、分野を問わず、新しく配信したものから選ぶ。
+ *   合う問題が1つもないときは空の配列を返す（記事の部品は、そのとき何も出さない）。
+ *
+ * @param delivered 配信した問題（配信の新しい順。deliveredSnsItems と同じ並び）
+ * @param count いくつまで返すか
+ * @param subCategories 出す細かい分野（"array" など）。省略したときは、分野を問わない
+ * @returns 選んだ問題（新しい順のまま）
+ */
+export function pickLatestDelivered<T extends { subCategory: string }>(
+  delivered: T[],
+  count: number,
+  subCategories?: readonly string[],
+): T[] {
+  return delivered.filter((q) => !subCategories || subCategories.includes(q.subCategory)).slice(0, count);
 }
 
 // ---------------------------------------------------------------

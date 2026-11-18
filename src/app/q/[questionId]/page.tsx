@@ -24,7 +24,8 @@
     見に来たときに作って、同じ HTML の続きとして送ります（部分的な事前レンダリング）。検索エンジンも、その続きまで読みます。
 
   ■ ほかの問題へのリンク（2026-11-18 の SEO の更新：内部リンク）
-    ページの最後に「前の問題・次の問題・同じ分野の問題」へのリンクを並べます（RelatedQuestions）。
+    ページの最後に「前に配信した問題・次に配信した問題・同じ分野の問題」へのリンクを並べます（RelatedQuestions）。
+    前・次は配信の順です（番号の順とは限らないので、「前の問題」ではなく「前に配信した問題」と書きます）。
     以前は問題ページどうしのリンクがなく、1問解いたら一覧（/q）へ戻るしかありませんでした。
     リンクするのは配信した問題（今日の分まで）だけです。これも日によって変わるので、解説と同じく
     connection() のあと・<Suspense> の中で決めます。リンクの文字には番号・分野・難易度を入れます（snsQuestionLabel）。
@@ -190,7 +191,7 @@ function SnsQuestion({ questionId }: { questionId: string }) {
       <Suspense fallback={null}>
         <PastExplanation questionId={body.id} />
       </Suspense>
-      {/* 前の問題・次の問題・同じ分野の問題へのリンク（配信した問題だけ。今日の日付で変わるので、これも Suspense で分ける） */}
+      {/* 前に配信した問題・次に配信した問題・同じ分野の問題へのリンク（配信した問題だけ。今日の日付で変わるので、これも Suspense で分ける） */}
       <Suspense fallback={null}>
         <RelatedQuestions body={body} />
       </Suspense>
@@ -239,7 +240,8 @@ const LINK_CLASS =
   "inline-flex min-h-11 items-center text-navy underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel";
 
 /**
- * 問題ページの最後に並べる、ほかの問題へのリンク（前の問題・次の問題・同じ分野の問題）。
+ * 問題ページの最後に並べる、ほかの問題へのリンク（前に配信した問題・次に配信した問題・同じ分野の問題）。
+ * 前・次は配信の順なので、番号の前後だと思われないよう「前に配信した問題：」と書きます（配信は番号の順とは限らないため）。
  * 選び方は shared/sns.ts の pickRelatedSnsQuestions。リンクするのは配信した問題（今日の分まで）だけです。
  * リンクが1つもないとき（まだ1問しか配信していないなど）は、何も出しません。
  *
@@ -253,7 +255,7 @@ async function RelatedQuestions({ body }: { body: QuestionBody }) {
   const { prev, next, sameField } = getRelatedSnsQuestions(body, jstDate(new Date()), 3);
   if (!prev && !next && sameField.length === 0) return null;
 
-  /** 1つのリンク（「前の問題：No.1：配列（アルゴリズム・基礎）」のように、何の問題かが分かる文字にする） */
+  /** 1つのリンク（「前に配信した問題：No.1：配列（アルゴリズム・基礎）」のように、何の問題かが分かる文字にする） */
   const item = (q: SnsQuestionLink, prefix: string) => (
     <li key={`${prefix}-${q.id}`}>
       <Link href={`/q/${q.id}`} className={LINK_CLASS}>
@@ -271,8 +273,8 @@ async function RelatedQuestions({ body }: { body: QuestionBody }) {
         </h2>
         {(prev || next) && (
           <ul className="mb-3 space-y-1">
-            {prev && item(prev, "前の問題：")}
-            {next && item(next, "次の問題：")}
+            {prev && item(prev, "前に配信した問題：")}
+            {next && item(next, "次に配信した問題：")}
           </ul>
         )}
         {sameField.length > 0 && (
