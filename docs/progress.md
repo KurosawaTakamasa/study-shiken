@@ -515,3 +515,8 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - [ ] バッチ2の検証（別のセッションで kamokub-question-verify）
   - [ ] 開発者の目視 → reviewed
   - [ ] セットの組み方の変更（上限 11、既存のセットを残して第11回を足す、許容幅 ±0.4）と仕様 02 の更新
+- 2026-11-18 SEO の小さな修正（開発者の依頼）
+  - /mock・/practice の題名を短く（後ろのサイト名と合わせて34〜35字）し、「全◯回無料・第1〜◯回は登録不要」は説明文の最初へ。問題ページの題名から「科目B・」を外して60字以内に。問題ページの h1 を題名と同じ形（「今日の1問 No.1：配列（アルゴリズム・基礎）」）に。
+  - 構造化データ：運営者（Organization。名前・URL・ロゴ /icon.png・@id）を `src/lib/seo.ts` の ORGANIZATION に1つにまとめ、トップで単独でも出す。記事（Article）に image（OGP と同じ画像の絶対 URL）。
+  - sitemap.xml：配信の問題ページに lastModified（配信の当日は配信の日、翌日からは解説が入った日＝翌日。未配信は付けない。`shared/sns.ts` の snsPageLastModified、単体テスト3本）。日付を毎日正しくするため、sitemap は見に来たときに作る（`connection()`）。
+  - 確認：lint・単体テスト530本・build、E2E（問題ページ・トップ 12本）。`next start` で sitemap の lastmod（sns-0001→11-16、sns-0003→11-18、未配信はなし）と /icon.png の 200 を確認。

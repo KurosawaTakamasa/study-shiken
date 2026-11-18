@@ -31,6 +31,13 @@ import { OG_TITLE, SITE_NAME } from "@/lib/brand";
 const OG_IMAGE_SIZE = { width: 1200, height: 630 };
 const OG_IMAGE_ALT = OG_TITLE;
 
+/*
+  記事のカードの画像の URL のパス（src/app/opengraph-image.tsx がビルドのときに作る画像）。
+  OGP（下の articleMetadata）と、記事の構造化データの image（src/components/article/ArticlePage.tsx）の両方で使うので、
+  1か所にまとめています。片方だけ変えて、別の画像を指してしまわないようにするためです。
+*/
+export const ARTICLE_OG_IMAGE_PATH = "/opengraph-image";
+
 /** 記事1本分の情報 */
 export type ArticleMeta = {
   /** URL に使う名前（/articles/<slug>） */
@@ -120,7 +127,7 @@ export function articleMetadata(slug: string): Metadata {
       description: a.description,
       publishedTime: a.published,
       modifiedTime: a.updated,
-      images: [{ url: "/opengraph-image", width: OG_IMAGE_SIZE.width, height: OG_IMAGE_SIZE.height, alt: OG_IMAGE_ALT }],
+      images: [{ url: ARTICLE_OG_IMAGE_PATH, width: OG_IMAGE_SIZE.width, height: OG_IMAGE_SIZE.height, alt: OG_IMAGE_ALT }],
     },
     twitter: {
       card: "summary_large_image",

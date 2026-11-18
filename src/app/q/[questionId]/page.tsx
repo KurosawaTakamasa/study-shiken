@@ -71,6 +71,25 @@ function leadExcerpt(body: QuestionBody): string {
 }
 
 /**
+ * 問題ページの題名（例：「今日の1問 No.1：配列（アルゴリズム・基礎）」）。
+ * ページの題名（<title>）と、画面のいちばん大きな見出し（h1）の両方に使います。
+ *
+ * ■ なぜ h1 にも同じものを使うのか（2026-11-18 の SEO の更新）
+ *   以前の h1 は「今日の1問 No.◯」だけで、どの問題ページも見出しから中身（分野）がわかりませんでした。
+ *   検索エンジンは、題名と h1 が同じ内容を表していると「このページは何についてか」を読み取りやすいので、そろえます。
+ * ■ 「科目B・」は入れない（2026-11-18）
+ *   以前は「（科目B・情報セキュリティ・応用）」のように書いていましたが、後ろに付くサイトの名前と合わせて
+ *   60字を超えるページがあり、検索結果で後ろが切れていました。「科目B」は説明文にあるので、題名からは外します。
+ *
+ * @param body 問題の本文
+ * @returns 題名
+ */
+function snsQuestionTitle(body: QuestionBody): string {
+  const category = body.category === "algorithm" ? "アルゴリズム" : "情報セキュリティ";
+  return `今日の1問 No.${snsQuestionNumber(body.id)}：${SUB_CATEGORY_LABELS[body.subCategory]}（${category}・${DIFFICULTY_LABELS[body.difficulty]}）`;
+}
+
+/**
  * ページの題名・説明と、リンクを貼ったときのカード（OGP）の画像。
  *
  * ■ ページごとに違う題名・説明にする（2026-11-15 の SEO の更新）
@@ -88,8 +107,7 @@ export async function generateMetadata({ params }: PageProps<"/q/[questionId]">)
   if (!body) return { title: "問題が見つかりません", robots: NOINDEX };
 
   const path = `/q/${body.id}`;
-  const category = body.category === "algorithm" ? "アルゴリズム" : "情報セキュリティ";
-  const title = `今日の1問 No.${snsQuestionNumber(body.id)}：${SUB_CATEGORY_LABELS[body.subCategory]}（科目B・${category}・${DIFFICULTY_LABELS[body.difficulty]}）`;
+  const title = snsQuestionTitle(body);
   const description = `${leadExcerpt(body)} 基本情報技術者試験 科目Bの練習問題。ログインなしで解けて、答えを選ぶと正解と解説が見られます。`;
   const image = {
     url: `${path}/x-image`,
@@ -144,7 +162,7 @@ function SnsQuestion({ questionId }: { questionId: string }) {
         ]}
       />
       <PageHeader
-        title={`今日の1問 No.${no}`}
+        title={snsQuestionTitle(body)}
         description={`基本情報技術者試験 科目B・${CATEGORY_LABELS[body.category]}（${DIFFICULTY_LABELS[body.difficulty]}）。答えを選んで「解答する」を押すと、正解と解説が見られます。`}
       />
       <article

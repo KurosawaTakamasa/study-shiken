@@ -12,14 +12,18 @@ import { getSetsByMode } from "@/lib/sets";
 
 import { GUEST_SET_LIMIT } from "../../../shared/guest-access";
 
-/* 練習の回の数（例：30）。題名に書くために sets.json から数える（理由は src/app/mock/page.tsx と同じ） */
+/* 練習の回の数（例：30）。説明文に書くために sets.json から数える（理由は src/app/mock/page.tsx と同じ） */
 const PRACTICE_COUNT = getSetsByMode("practice").length;
 
-// 題名・説明・正規の URL（検索結果に出る。src/lib/seo.ts）。2026-11-16 から「全◯回無料・第1〜◯回は登録不要」（理由は mock/page.tsx）
+/*
+  題名・説明・正規の URL（検索結果に出る。src/lib/seo.ts）。
+  2026-11-18 から、題名は短くし（検索結果で後ろが切れないように）、「全◯回無料・第1〜◯回は登録不要」は説明文の最初に書く
+  （理由は src/app/mock/page.tsx）。
+*/
 export const metadata = publicPage(
   "/practice",
-  `科目B 練習問題（5問・時間制限なし、全${PRACTICE_COUNT}回無料・第1〜${GUEST_SET_LIMIT.practice}回は登録不要）`,
-  `基本情報技術者試験 科目Bの練習問題。5問（アルゴリズム4問・情報セキュリティ1問）の短いセットを、時間の制限なしで解けます。全${PRACTICE_COUNT}回すべて無料で、第1〜${GUEST_SET_LIMIT.practice}回は会員登録なしで解けます（第${GUEST_SET_LIMIT.practice + 1}回からは無料の会員登録で）。全問に解説つきで、すきま時間の対策に使えます。`,
+  "科目B 練習問題（5問・時間制限なし）",
+  `全${PRACTICE_COUNT}回無料・第1〜${GUEST_SET_LIMIT.practice}回は登録不要。基本情報技術者試験 科目Bの練習問題です。5問（アルゴリズム4問・情報セキュリティ1問）の短いセットを、時間の制限なしで解けます（第${GUEST_SET_LIMIT.practice + 1}回からは無料の会員登録で）。全問に解説つきで、すきま時間の対策に使えます。`,
 );
 
 export default function PracticeListPage() {

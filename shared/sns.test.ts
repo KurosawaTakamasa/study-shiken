@@ -15,6 +15,7 @@ import {
   checkSnsQueue,
   deliveredSnsItems,
   isSnsExplanationPublic,
+  snsPageLastModified,
   runDailyPost,
   snsPostLogId,
   snsQueueSchema,
@@ -100,6 +101,30 @@ describe("isSnsExplanationPublic（問題ページに解説を最初から載せ
   it("承認されていない（投稿しない）予定や、予定にない問題は載せない", () => {
     expect(isSnsExplanationPublic(queue, "sns-0002", "2026-12-31")).toBe(false);
     expect(isSnsExplanationPublic(queue, "sns-0999", "2026-12-31")).toBe(false);
+  });
+});
+
+describe("snsPageLastModified（sitemap に書く、問題ページを最後に変えた日）", () => {
+  const queue = [
+    item({ date: "2026-11-25", questionId: "sns-0001" }),
+    item({ date: "2026-11-20", questionId: "sns-0001" }), // 同じ問題の2回目の予定（早いほうで決める）
+    item({ date: "2026-11-21", questionId: "sns-0002", approved: false }),
+  ];
+
+  it("配信の当日は配信の日、翌日からは解説が入った日（配信の翌日）", () => {
+    expect(snsPageLastModified(queue, "sns-0001", "2026-11-20")).toBe("2026-11-20");
+    expect(snsPageLastModified(queue, "sns-0001", "2026-11-21")).toBe("2026-11-21");
+    expect(snsPageLastModified(queue, "sns-0001", "2027-01-01")).toBe("2026-11-21");
+  });
+
+  it("まだ配信していない・承認されていない・予定にない問題は、日付を決めない", () => {
+    expect(snsPageLastModified(queue, "sns-0001", "2026-11-19")).toBeUndefined();
+    expect(snsPageLastModified(queue, "sns-0002", "2026-12-31")).toBeUndefined();
+    expect(snsPageLastModified(queue, "sns-0999", "2026-12-31")).toBeUndefined();
+  });
+
+  it("月をまたぐときも、翌日を正しく数える", () => {
+    expect(snsPageLastModified([item({ date: "2026-11-30" })], "sns-0001", "2026-12-05")).toBe("2026-12-01");
   });
 });
 

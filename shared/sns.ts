@@ -9,6 +9,7 @@
     - 配信の予定（content/sns/queue.json）の形と、その確認（npm run content:check から使う）
     - 「今日はどれを投稿するか」の判断
     - 問題ページに、解説を最初から載せてよいか（配信の翌日から。isSnsExplanationPublic）
+    - sitemap.xml に書く、問題ページを最後に変えた日（snsPageLastModified）
     - 一覧ページ（/q）に並べる、配信した問題（deliveredSnsItems）
     - 投稿の流れ（runDailyPost）。X の API・DB・画像の取得は、引数で受け取った関数を呼ぶだけ
 
@@ -26,6 +27,7 @@
 
 import { z } from "zod";
 
+import { addDays } from "./date";
 import { SNS_QUESTION_ID_PATTERN } from "./types/question-schema";
 import type { QuestionBody, QuestionStatus } from "./types/question";
 
@@ -156,6 +158,34 @@ export function xPostLength(item: SnsQueueItem): number {
 export function isSnsExplanationPublic(queue: SnsQueueItem[], questionId: string, today: string): boolean {
   // "YYYY-MM-DD" の形の文字列は、そのまま大小を比べると日付の前後と同じになる
   return queue.some((item) => item.questionId === questionId && item.approved && item.date < today);
+}
+
+/**
+ * 配信の問題ページ（/q/[問題ID]）の中身を、最後に変えた日を返す。sitemap.xml の lastModified に使う（2026-11-18 の SEO の更新）。
+ *
+ * ■ 考え方（isSnsExplanationPublic と同じ決まりから決める）
+ *   - 配信の当日：問題文だけのページが出た日 ＝ 配信の日
+ *   - 配信の翌日から：解説が HTML に入った日 ＝ 配信の日の翌日（そのあとは、ページの中身は変わらない）
+ *   - まだ配信していない・予定にない問題：正しい日付が決められないので、undefined（sitemap に日付を書かない）
+ *   同じ問題が予定に2回あるときは、早いほうの日で決める（isSnsExplanationPublic も、どれか1つが過ぎていれば載せるため）。
+ * ■ なぜ「今日」で決めずに、正しい日付にこだわるのか
+ *   検索エンジンは lastModified を「中身が変わったかどうか」の手がかりにする。変わっていないのに新しい日付を書くと、
+ *   このサイトの lastModified 全体が信用されなくなるため（src/app/sitemap.ts の説明）。
+ *
+ * @param queue 配信の予定（スキーマの確認を通ったもの）
+ * @param questionId 問題ID（"sns-0001"）
+ * @param today 今日の日付（日本の日付。"2026-11-20"）
+ * @returns "YYYY-MM-DD"。決められないときは undefined
+ */
+export function snsPageLastModified(queue: SnsQueueItem[], questionId: string, today: string): string | undefined {
+  // 承認済みの予定のうち、いちばん早い配信の日（"YYYY-MM-DD" は文字列のまま比べてよい）
+  const first = queue
+    .filter((item) => item.questionId === questionId && item.approved)
+    .map((item) => item.date)
+    .sort()[0];
+  if (first === undefined || first > today) return undefined; // まだ配信していない（予定にない）
+  if (first === today) return first; // 配信の当日（問題文だけ）
+  return addDays(first, 1); // 配信の翌日に解説が入った
 }
 
 /**

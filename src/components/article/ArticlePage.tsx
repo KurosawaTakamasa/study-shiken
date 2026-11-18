@@ -29,8 +29,9 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { LinkButton } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/Card";
-import { ARTICLES, formatArticleDate, getArticle } from "@/lib/articles";
-import { SITE_NAME, SITE_ORIGIN } from "@/lib/brand";
+import { ARTICLE_OG_IMAGE_PATH, ARTICLES, formatArticleDate, getArticle } from "@/lib/articles";
+import { SITE_ORIGIN } from "@/lib/brand";
+import { ORGANIZATION } from "@/lib/seo";
 
 /** 本文の中のリンクのクラス（下線つき。色だけでリンクだと伝えないため） */
 const LINK_CLASS =
@@ -73,7 +74,9 @@ export function ArticlePage({
     構造化データ（src/components/JsonLd.tsx の説明を参照）。
     Article ＝ 「このページは記事で、題名・公開日・更新日はこれです」と検索エンジンに伝える。
     パンくず（トップ ＞ 解説記事 ＞ この記事）の構造化データは、共通の部品 Breadcrumbs が出す。
-    著者（author）と発行者（publisher）は、どちらもこのサイトの名前にしています。
+    著者（author）と発行者（publisher）は、どちらもこのサイトの運営者（src/lib/seo.ts の ORGANIZATION。名前・URL・ロゴ）です。
+    image は、SNS のカード（OGP）と同じ画像の「https:// から始まる完全な URL」です（2026-11-18 の SEO の更新）。
+    Google は、記事の画像があると、検索結果やおすすめ（Discover）に記事を出しやすくなると案内しています。
   */
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -84,8 +87,9 @@ export function ArticlePage({
     dateModified: article.updated,
     inLanguage: "ja",
     mainEntityOfPage: url,
-    author: { "@type": "Organization", name: SITE_NAME, url: `${SITE_ORIGIN}/` },
-    publisher: { "@type": "Organization", name: SITE_NAME, url: `${SITE_ORIGIN}/` },
+    image: `${SITE_ORIGIN}${ARTICLE_OG_IMAGE_PATH}`,
+    author: ORGANIZATION,
+    publisher: ORGANIZATION,
   };
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">

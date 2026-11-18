@@ -33,6 +33,7 @@ import { LinkButton } from "@/components/ui/Button";
 import { Card, PageHeader } from "@/components/ui/Card";
 import { ARTICLES } from "@/lib/articles";
 import { APP_NAME, FULL_NAME, SEO_HOME_DESCRIPTION, SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
+import { ORGANIZATION } from "@/lib/seo";
 
 // ---------------------------------------------------------------
 // ページに出す内容（データ）
@@ -154,8 +155,16 @@ const WEBAPP_JSON_LD = {
   isAccessibleForFree: true,
   offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
   description: SEO_HOME_DESCRIPTION,
-  provider: { "@type": "Organization", name: SITE_NAME, url: `${SITE_ORIGIN}/` },
+  // 運営者は、どのページでも同じものを使う（src/lib/seo.ts の ORGANIZATION）
+  provider: ORGANIZATION,
 };
+
+/**
+ * 構造化データ（3つ目）。Organization ＝「このサイトの運営者」。名前・URL・ロゴを、トップページで1回だけ伝えます。
+ * 中身は src/lib/seo.ts の ORGANIZATION（ほかのページの provider・author・publisher と同じもの）です。
+ * "@context" は「schema.org の言葉で書いています」という印で、ページに出す JSON-LD ごとに1つ要ります。
+ */
+const ORGANIZATION_JSON_LD = { "@context": "https://schema.org", ...ORGANIZATION };
 
 /**
  * トップページ。
@@ -171,6 +180,7 @@ export default function Home() {
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:py-14">
       <JsonLd data={WEBSITE_JSON_LD} />
       <JsonLd data={WEBAPP_JSON_LD} />
+      <JsonLd data={ORGANIZATION_JSON_LD} />
       {/* 1. 名前・一言の説明・主な操作 */}
       {/*
         見出しは「スタディしけん｜基本情報技術者試験科目B模試」。

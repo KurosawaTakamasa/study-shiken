@@ -3,6 +3,7 @@
   配信した問題の一覧と、配信が終わった問題の正解・解説（問題ページに最初から載せる分）
   ================================================================
   一覧ページ（/q）に並べる「配信した問題」も、ここで配信の予定から選びます（listDeliveredSnsQuestions）。
+  sitemap.xml に書く「問題ページを最後に変えた日」も、ここで配信の予定から決めます（getSnsPageLastModified）。
 
   公開の問題ページ（/q/[問題ID]）は、ふだんは「解答する」を押したあとに正解・解説が届きます。
   ただし、配信の翌日からは、検索エンジンにも内容が伝わるよう、解説を最初から HTML に入れます
@@ -21,7 +22,7 @@ import "server-only";
 
 import queueJson from "../../content/sns/queue.json";
 
-import { deliveredSnsItems, isSnsExplanationPublic, snsQueueSchema } from "../../shared/sns";
+import { deliveredSnsItems, isSnsExplanationPublic, snsPageLastModified, snsQueueSchema } from "../../shared/sns";
 import { getSnsKey } from "./sns-keys";
 import { getPublicSnsBody } from "./sns-questions";
 import type { QuestionBody, QuestionKey } from "@/types/question";
@@ -58,4 +59,16 @@ export function listDeliveredSnsQuestions(
     // flatMap で空の配列を返すと、その項目は結果に入らない（公開してよい本文がない問題を飛ばす）
     return body ? [{ date: item.date, body, hasExplanation: item.date < today }] : [];
   });
+}
+
+/**
+ * 問題ページを最後に変えた日（sitemap.xml の lastModified。src/app/sitemap.ts）。
+ * 決まりは shared/sns.ts の snsPageLastModified（配信の当日は配信の日、翌日からは解説が入った日）。
+ *
+ * @param questionId 問題ID（"sns-0001"）
+ * @param today 今日の日付（日本の日付）
+ * @returns "YYYY-MM-DD"。まだ配信していない問題は undefined
+ */
+export function getSnsPageLastModified(questionId: string, today: string): string | undefined {
+  return snsPageLastModified(SNS_QUEUE, questionId, today);
 }

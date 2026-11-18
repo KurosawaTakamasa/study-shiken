@@ -28,8 +28,8 @@ import type { ReactNode } from "react";
 import { PlaygroundScreen } from "./PlaygroundScreen";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/ui/Card";
-import { SITE_NAME, SITE_ORIGIN } from "@/lib/brand";
-import { publicPage } from "@/lib/seo";
+import { SITE_ORIGIN } from "@/lib/brand";
+import { ORGANIZATION, publicPage } from "@/lib/seo";
 
 /*
   題名・説明・正規の URL（src/lib/seo.ts）。
@@ -97,7 +97,7 @@ const PLAYGROUND_JSON_LD = {
   offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
   description:
     "基本情報技術者試験 科目Bの擬似言語を、ブラウザの中で実行できるページ。出力とトレース表が見られ、Python のプログラムを擬似言語に変換することもできる。",
-  provider: { "@type": "Organization", name: SITE_NAME, url: `${SITE_ORIGIN}/` },
+  provider: ORGANIZATION, // 運営者は、どのページでも同じもの（src/lib/seo.ts）
 };
 
 /** 擬似言語を動かすページ */
