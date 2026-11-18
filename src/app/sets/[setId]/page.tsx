@@ -6,6 +6,10 @@
   試験時間を選んで開始します（docs/spec/03-features.md 2-1、見た目は docs/design/guidelines.md）。
   解く前に知っておきたいこと（時間は閉じても進む、途中の解答は保存される、など）も、ここで説明します。
 
+  2026-11-18 の SEO の更新で、回ごとの「分野と難易度の内訳」（細かい分野ごと・難易度ごとの問題数）を足しました。
+  40ページの文章がほぼ同じだと、検索エンジンに重複したページと見られやすいためです（src/lib/set-summary.ts）。
+  出すのは問題数だけで、問題の本文・テーマ名・正解・解説は出しません（解く前に中身が分かってしまうため）。
+
   [setId] のように角かっこで囲んだフォルダ名は「動的ルート」です。
   /sets/mock-01 も /sets/practice-02 も、この1つのファイルで表示し、
   URL の該当部分（"mock-01" など）が params.setId に入ります。
@@ -20,7 +24,8 @@ import { Suspense } from "react";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Card, PageHeader } from "@/components/ui/Card";
-import { countByCategory, getAllSets, getSet, minutesLabel, MODE_PAGES } from "@/lib/sets";
+import { featureSubCategoryLimit, setPageDescription, type SetSummary } from "@/lib/set-summary";
+import { countByCategory, getAllSets, getSet, getSetSummary, minutesLabel, MODE_PAGES } from "@/lib/sets";
 import { CATEGORY_LABELS } from "@/types/question";
 
 import { SCORING_RULES } from "../../../../shared/grading";
@@ -42,6 +47,8 @@ export function generateStaticParams() {
 /**
  * ページの題名・説明・正規の URL（検索結果に出る。src/lib/seo.ts）。
  * 題名は「科目B 模擬試験 第1回（20問・100分、無料）」のように、検索される言葉とセットの名前を入れる。
+ * 説明文には、回ごとの特徴（多い分野と難易度ごとの問題数）を入れ、40ページで同じ文にならないようにする
+ * （src/lib/set-summary.ts の setPageDescription。重ならないことは set-summary.test.ts で確かめている）。
  */
 export async function generateMetadata({ params }: PageProps<"/sets/[setId]">) {
   const { setId } = await params;
@@ -50,9 +57,13 @@ export async function generateMetadata({ params }: PageProps<"/sets/[setId]">) {
   return publicPage(
     `/sets/${set.id}`,
     `科目B ${set.title}（${set.questionIds.length}問・${minutesLabel(set.minutes)}、無料）`,
-    `基本情報技術者試験 科目Bの${set.title}。${MODE_PAGES[set.mode].description}` +
-      (isGuestSet(set) ? "無料で、会員登録なしでも解けます。" : "無料（ログインして解きます。登録は無料）。") +
-      "全問に解説つき。",
+    setPageDescription({
+      title: set.title,
+      summary: getSetSummary(set),
+      maxSubCategories: featureSubCategoryLimit(set.mode),
+      modeDescription: MODE_PAGES[set.mode].description,
+      guestOk: isGuestSet(set),
+    }),
   );
 }
 
@@ -98,6 +109,7 @@ async function SetDetail({ setId }: { setId: string }) {
     .map((c) => `${CATEGORY_LABELS[c]} ${counts[c]}問`)
     .join("・");
 
+  const summary = getSetSummary(set);
   const list = MODE_PAGES[set.mode];
   const rule = SCORING_RULES[set.mode];
 
@@ -145,6 +157,8 @@ async function SetDetail({ setId }: { setId: string }) {
         </dl>
       </Card>
 
+      <SetBreakdown summary={summary} />
+
       <section aria-labelledby="notes-heading" className="mb-8">
         <h2 id="notes-heading" className="mb-3 text-lg font-bold text-navy">
           解く前に知っておきたいこと
@@ -173,5 +187,61 @@ async function SetDetail({ setId }: { setId: string }) {
         guestOk={isGuestSet(set)}
       />
     </>
+  );
+}
+
+/**
+ * 「分野と難易度の内訳」の表示。回ごとに違う内容なので、ページごとの違いにもなります。
+ *
+ * 細かい分野は、分野（アルゴリズム・セキュリティ）ごとに、問題数の多い順に並べます。
+ * 1行は「分野の名前 …… ○問」の形です。ul（箇条書き）にしているのは、読み上げソフトで
+ * 「○項目のリスト」と伝わり、項目の数が分かりやすいためです。
+ * スマホ幅（375px）では分野のまとまりを縦に、広い画面（sm: ＝ 幅 640px 以上）では横に並べます。
+ * 分野の名前が長くても、名前の側（min-w-0）が折り返し、問題数の側（shrink-0）は崩れないようにしています。
+ *
+ * @param props.summary セットの内訳（src/lib/sets.ts の getSetSummary）
+ */
+function SetBreakdown({ summary }: { summary: SetSummary }) {
+  return (
+    <Card as="section" aria-labelledby="breakdown-heading" className="mb-8">
+      <h2 id="breakdown-heading" className="mb-1 text-lg font-bold text-navy">
+        分野と難易度の内訳
+      </h2>
+      <p className="mb-4 text-sm text-sub">この回に出る問題の数を、分野ごと・難易度ごとにまとめました。問題の中身は、始めると表示されます。</p>
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        {summary.groups.map((g) => (
+          <div key={g.category}>
+            <h3 className="mb-2 font-bold">
+              {g.label}（{g.count}問）
+            </h3>
+            <BreakdownList rows={g.subCategories.map((s) => ({ key: s.subCategory, label: s.label, count: s.count }))} />
+          </div>
+        ))}
+        <div>
+          <h3 className="mb-2 font-bold">難易度</h3>
+          <BreakdownList
+            rows={summary.difficulties.map((d) => ({ key: String(d.difficulty), label: d.label, count: d.count }))}
+          />
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+/**
+ * 「名前 …… ○問」の行を並べた箇条書き（SetBreakdown の中で使う）。
+ *
+ * @param props.rows 行の一覧。key は React が行を見分けるための値（同じリストの中で重ならないもの）
+ */
+function BreakdownList({ rows }: { rows: { key: string; label: string; count: number }[] }) {
+  return (
+    <ul className="divide-y divide-line border-y border-line">
+      {rows.map((r) => (
+        <li key={r.key} className="flex items-baseline justify-between gap-3 py-1.5">
+          <span className="min-w-0">{r.label}</span>
+          <span className="shrink-0 font-bold tabular-nums">{r.count}問</span>
+        </li>
+      ))}
+    </ul>
   );
 }

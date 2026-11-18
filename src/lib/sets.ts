@@ -22,6 +22,7 @@ import type { BuiltSet } from "../../shared/set-builder";
 import { setsFileSchema } from "../../shared/types/set-schema";
 import type { Category } from "../../shared/types/question";
 import { getQuestionBody } from "./questions";
+import { summarizeSet, type SetSummary } from "./set-summary";
 
 /** 画面で使うセットの情報（sets.json の1件と同じ形） */
 export type ExamSetInfo = BuiltSet;
@@ -87,6 +88,26 @@ export function countByCategory(set: ExamSetInfo): Record<Category, number> {
     if (body) counts[body.category] += 1;
   }
   return counts;
+}
+
+/**
+ * セットの内訳（細かい分野ごと・難易度ごとの問題数）を数える。開始画面の「分野と難易度」の表と説明文に使う。
+ * countByCategory と同じく問題本文だけを読み、正解・解説は読みません。
+ * 数える処理そのものは src/lib/set-summary.ts の summarizeSet（ファイルを読まない純粋な関数）に任せます。
+ *
+ * @param set セット
+ * @returns セットの内訳
+ */
+export function getSetSummary(set: ExamSetInfo): SetSummary {
+  /*
+    flatMap ＝ 1件ごとに配列を返し、それをつなげて1つの配列にする関数です。
+    本文が見つからない問題（ふつうは起きない）は空の配列 [] を返して、数に入れないようにしています。
+  */
+  const bodies = set.questionIds.flatMap((id) => {
+    const body = getQuestionBody(id);
+    return body ? [body] : [];
+  });
+  return summarizeSet(bodies);
 }
 
 /**
