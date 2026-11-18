@@ -1,0 +1,92 @@
+[
+  {
+    "id": "alg-0169",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "call と main を書き直して a に < と ≦ を入れて実行。< では 2，3，0，3，1、≦ では 2，3，0，2，1 が出力され、ア・イがそれぞれ b と食い違わない。しかし q.call(6) で e3 と e2 の差がどちらも2になり、問題文の『差が最も小さいものが複数あるときは要素番号が最も小さいもの』を満たすのは < だけ（≦ だと後ろの e2 を選ぶ）。同点の場面を別に作って確かめても < だけが条件を満たすので、アに決まる。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0170",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "(n+k−1)÷k の商 と n−(boxes−1)×k の組だけが、例（14,4→4,2／12,4→3,4）と境界（n=1、n=k、k=1 など）のすべてで正しい。n mod k は割り切れるときに 0 になり、n÷k の商+1 と (n+k)÷k の商は割り切れるときに1箱多くなる。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0171",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a=out[k] のときだけ、n=1〜5 のすべての順列で、スタックを模擬した正しい判定と一致する。このとき true になるのは (1)，(4)。out[j] ではどれも true にならず、k では4つとも true になる（どちらも判定として誤り）。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0172",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "run({1,3,4,2},{4,16,1,2}) を実行。命令1→3→4→1 を繰り返して x が 4，8，12，16 と増える（3命令で1周）。x=16 になった直後の命令3で x≧16 となり命令4を飛ばして命令5（×2）へ進み x=32。進む先がないので終了。steps は 1+3×3+1+1=12。出力は 32，12。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0173",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "プログラムどおりに1回目の繰返しを実行すると、前向きの走査で {2,6,4,1,7,9}、後ろ向きの走査で {1,2,6,4,7,9} になる。イは前向きの走査だけ、ウは整列が終わった状態。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0174",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "問題文の3例と、要素数1〜9で頂上の位置をすべて変えた山形の配列の計51件で、lo←mid+1／hi←mid だけが常に正しい要素番号を返す。lo←mid などは無限ループになり、hi←mid−1 は頂上を範囲から外してしまう。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0175",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "n,m=0〜8 のすべての組で、count(n−m,m)+count(n,m−1) だけが総当たりで数えた分割の数と一致する（count(4,4)=5，count(4,2)=3）。m を使うときは残り n−m にまた m を使えるので、1つ目の m は減らさない。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0176",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "条件 w[u,v]<d[v]、代入 w[u,v] の組だけが、表の例で 11 を返し、ランダムに作った連結な200件でもクラスカル法で求めた最小の合計と一致する。d[u]+w[u,v] を使う組はダイクストラ法の考え方で、最小の合計にならない（表の例で 19 など）。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0043",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "表1の範囲を ipaddress で判定。(二) は 203.0.113.0/24 に含まれるので VPN を通り、社内LANからインターネットへの Web の通信として P を経由する。(三)・(四) は表1にないので直接インターネットへ出る。(一) は社内LAN内の通信でインターネットへの Web ではない。(五) は社内PC の Web なので P 経由。対象は (二)，(五)。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0044",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "図1のルールを関数にして表1の各項番を判定。(一) はメールの署名の電話番号、(二) は依頼のメールへの返信で確認しているのでルール違反。(五) は確認できないまま振り込んだので違反。(三) は台帳の番号で確認してから振込み、(四) は台帳の番号で本物でないと分かり振り込まなかったので、従っているのは (三)，(四)。",
+    "ambiguities": [],
+    "typos": []
+  }
+]
