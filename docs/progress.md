@@ -510,7 +510,8 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - 模擬試験 第11回の追加（2026-11-18 開発者の依頼。決定は docs/spec/06-question-pool.md 1-2）
   - プールを20問増やし、第1〜10回・練習は変えずに第11回を足す。難易度3を多めにし、模擬試験の難易度の許容幅を ±0.4 に広げる。
   - [x] バッチ `batch-20261118-01`（alg-0161〜0168・sec-0041〜0042、draft）を作成。アルゴリズムは content/questions/work の Python で正解とトレース表を確認。content:check・単体テスト527本が通過
-  - [ ] バッチ1の検証（別のセッションで kamokub-question-verify）
-  - [ ] バッチ2（alg-0169〜0176・sec-0043〜0044）の作成と検証
+  - [x] バッチ1の検証（10問すべて合格）
+  - [x] バッチ `batch-20261118-02`（alg-0169〜0176・sec-0043〜0044、draft）を作成。分類は oop・basic・stack-queue・control・sort・search・recursion・tree-graph・network・threat（06 の 1-2 の配分どおり。20問で難易度 2 / 10 / 8）。アルゴリズムは content/questions/work の Python で正解とトレース表を確認。content:check が通過
+  - [ ] バッチ2の検証（別のセッションで kamokub-question-verify）
   - [ ] 開発者の目視 → reviewed
   - [ ] セットの組み方の変更（上限 11、既存のセットを残して第11回を足す、許容幅 ±0.4）と仕様 02 の更新

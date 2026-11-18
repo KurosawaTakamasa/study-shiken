@@ -1,0 +1,42 @@
+{
+  "id": "alg-0173",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 2,
+  "theme": "前向きと後ろ向きの走査を交互に行う整列（シェーカーソート）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "手続 shakerSort は，整数型の配列 a の要素を昇順に整列する。while の1回の繰返しでは，まず，配列の前から後ろへ向かって隣り合う要素を比べ，前の要素の方が大きければ交換する（前向きの走査）。続けて，後ろから前へ向かって同じように比べて交換する（後ろ向きの走査）。前向きの走査で範囲内の最大の値が右端に，後ろ向きの走査で範囲内の最小の値が左端に決まるので，調べる範囲 left〜right を両端から一つずつ狭めていく。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○shakerSort(整数型の配列: a)\n  整数型: left ← 1\n  整数型: right ← aの要素数\n  整数型: i, tmp\n  while (left < right)\n    for (i を left から right − 1 まで 1 ずつ増やす)\n      if (a[i] > a[i + 1])\n        tmp ← a[i]\n        a[i] ← a[i + 1]\n        a[i + 1] ← tmp\n      endif\n    endfor\n    right ← right − 1\n    for (i を right から left + 1 まで 1 ずつ減らす)\n      if (a[i − 1] > a[i])\n        tmp ← a[i − 1]\n        a[i − 1] ← a[i]\n        a[i] ← tmp\n      endif\n    endfor\n    left ← left + 1\n  endwhile"
+    },
+    {
+      "t": "p",
+      "text": "手続 shakerSort を，a が {6, 2, 9, 4, 1, 7} のときに呼び出すと，while の1回目の繰返しが終わった時点（left ← left + 1 を実行した直後）の a の内容は {{}} である。"
+    },
+    {
+      "t": "list",
+      "items": [
+        "{1, 2, 6, 4, 7, 9}",
+        "{2, 6, 4, 1, 7, 9}",
+        "{1, 2, 4, 6, 7, 9}",
+        "{2, 1, 6, 4, 7, 9}",
+        "{1, 6, 2, 9, 4, 7}"
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "draft"
+}
