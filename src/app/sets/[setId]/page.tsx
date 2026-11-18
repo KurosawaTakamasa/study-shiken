@@ -48,7 +48,7 @@ export function generateStaticParams() {
  * ページの題名・説明・正規の URL（検索結果に出る。src/lib/seo.ts）。
  * 題名は「科目B 模擬試験 第1回（20問・100分、無料）」のように、検索される言葉とセットの名前を入れる。
  * 説明文には、回ごとの特徴（多い分野と難易度ごとの問題数）を入れ、40ページで同じ文にならないようにする
- * （src/lib/set-summary.ts の setPageDescription。重ならないことは set-summary.test.ts で確かめている）。
+ * （src/lib/set-summary.ts の setPageDescription。重ならないことと、120文字以内に収まることは set-summary.test.ts で確かめている）。
  */
 export async function generateMetadata({ params }: PageProps<"/sets/[setId]">) {
   const { setId } = await params;
@@ -61,7 +61,6 @@ export async function generateMetadata({ params }: PageProps<"/sets/[setId]">) {
       title: set.title,
       summary: getSetSummary(set),
       maxSubCategories: featureSubCategoryLimit(set.mode),
-      modeDescription: MODE_PAGES[set.mode].description,
       guestOk: isGuestSet(set),
     }),
   );

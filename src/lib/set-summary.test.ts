@@ -3,7 +3,8 @@
 
   前半は、小さな見本のデータで、数え方と並び方を確かめます。
   後半は、本物のセット（content/sets/sets.json）と問題本文（content/questions/body/）を読んで、
-  40ページの説明文が重ならないことを確かめます（2026-11-18 の SEO の更新のねらい）。
+  40ページの説明文が重ならないことと、検索結果で切れない長さ（120文字以内）に収まることを確かめます
+  （2026-11-18 の SEO の更新のねらい）。
   src/lib/sets.ts は "server-only"（サーバー側でだけ読み込める印）が付いていてテストから読み込めないので、
   ここではファイルを直接読みます。読むのは本文（body）だけで、正解（key）は読みません。
 */
@@ -12,8 +13,10 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { isGuestSet } from "../../shared/guest-access";
 import { setsFileSchema } from "../../shared/types/set-schema";
 import {
+  DESCRIPTION_MAX_LENGTH,
   featureSubCategoryLimit,
   setFeatureText,
   setPageDescription,
@@ -89,18 +92,17 @@ function readInput(id: string): SummaryInput {
 describe("本物のセットの説明文", () => {
   const rows = SETS.map((set) => {
     const summary = summarizeSet(set.questionIds.map(readInput));
-    const limit = featureSubCategoryLimit(set.mode);
     return {
       id: set.id,
+      title: set.title,
       questionCount: set.questionIds.length,
       summary,
-      feature: setFeatureText(summary, limit),
+      // 画面（src/app/sets/[setId]/page.tsx の generateMetadata）と同じ引数で作る
       description: setPageDescription({
         title: set.title,
         summary,
-        maxSubCategories: limit,
-        modeDescription: "（モードの説明）",
-        guestOk: false,
+        maxSubCategories: featureSubCategoryLimit(set.mode),
+        guestOk: isGuestSet(set),
       }),
     };
   });
@@ -123,15 +125,55 @@ describe("本物のセットの説明文", () => {
 
   /*
     説明文には「第◯回」が入るので、それだけでも文は違います。
-    ここでは、それ以外の部分（特徴の文）だけでもページごとに違うことを確かめます。
+    ここでは、セットの名前を除いた部分（特徴の文など）だけでもページごとに違うことを確かめます。
     回の番号だけが違うページは、検索エンジンから見ると中身が同じページだからです。
   */
-  it("回の番号を除いた特徴の文も、ページごとに違う", () => {
+  it("セットの名前を除いた部分も、ページごとに違う", () => {
     const seen = new Map<string, string>();
     for (const r of rows) {
-      const other = seen.get(r.feature);
-      expect(other, `${r.id} と ${other} の特徴の文が同じです：${r.feature}`).toBeUndefined();
-      seen.set(r.feature, r.id);
+      const rest = r.description.replace(r.title, "");
+      const other = seen.get(rest);
+      expect(other, `${r.id} と ${other} の説明文が、セットの名前のほかは同じです：${rest}`).toBeUndefined();
+      seen.set(rest, r.id);
     }
+  });
+
+  /*
+    説明文が長すぎると、検索結果で後ろ（「会員登録なしでも解けます」「全問に解説つき」）が切れます。
+    分野の名前の長さは回ごとに違うので、本物の全セットで確かめます。
+  */
+  it(`どの説明文も ${DESCRIPTION_MAX_LENGTH} 文字以内で、最後まで書かれている`, () => {
+    for (const r of rows) {
+      expect([r.id, r.description.length <= DESCRIPTION_MAX_LENGTH], r.description).toEqual([r.id, true]);
+      expect(r.description.endsWith("全問に解説つき。"), r.description).toBe(true);
+    }
+  });
+});
+
+describe("setPageDescription（説明文の長さの調整）", () => {
+  // 名前の長い分野ばかりの、架空の内訳（5分野）
+  const LONG: SummaryInput[] = [
+    { category: "algorithm", subCategory: "oop", difficulty: 1 },
+    { category: "algorithm", subCategory: "control", difficulty: 2 },
+    { category: "algorithm", subCategory: "numeric", difficulty: 2 },
+    { category: "algorithm", subCategory: "stack-queue", difficulty: 3 },
+    { category: "security", subCategory: "network", difficulty: 2 },
+  ];
+
+  it("上限を超えるときは、分野の数を減らして上限に収める", () => {
+    const summary = summarizeSet(LONG);
+    const text = setPageDescription({ title: "練習 第99回", summary, maxSubCategories: 5, guestOk: true });
+    expect(text.length).toBeLessThanOrEqual(DESCRIPTION_MAX_LENGTH);
+    expect(text).toContain("など。");
+    expect(text.endsWith("無料で、会員登録なしでも解けます。全問に解説つき。")).toBe(true);
+  });
+
+  it("上限に収まるときは、分野をすべて書く", () => {
+    const summary = summarizeSet(SAMPLE);
+    const text = setPageDescription({ title: "練習 第1回", summary, maxSubCategories: 5, guestOk: false });
+    expect(text).toBe(
+      "基本情報技術者試験 科目Bの練習 第1回。分野は整列2問、配列1問、木・グラフ1問、認証・アクセス制御1問。" +
+        "難易度は基礎1問・標準3問・応用1問。ログインして無料で解けます。全問に解説つき。",
+    );
   });
 });

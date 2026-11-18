@@ -139,15 +139,30 @@ export function setFeatureText(summary: SetSummary, maxSubCategories: number): s
 }
 
 /**
+ * 説明文の長さの上限（文字数）。
+ * 検索結果では、説明文はおよそ120文字までが表示されやすく、それより後ろは「…」で切れることがあります
+ * （src/lib/seo.ts の publicPage）。「会員登録なしでも解けます」「全問に解説つき」はクリックを決める言葉なので、
+ * 切れないように、説明文全体をこの長さに収めます。
+ */
+export const DESCRIPTION_MAX_LENGTH = 120;
+
+/**
  * 開始画面の説明文（description）を作る。
  *
- * 回ごとの特徴（setFeatureText）は、セットの名前のすぐあとに置きます。
- * 検索結果では説明文の後ろが切れることがあるので、ページごとに違う部分を前のほうに置くためです。
+ * 形は「基本情報技術者試験 科目Bの（セットの名前）。（回ごとの特徴）（無料かどうか）全問に解説つき。」です。
+ * 回ごとの特徴（setFeatureText）は、セットの名前のすぐあとに置きます。ページごとに違う部分を前のほうに置くためです。
+ *
+ * 問題数・試験時間（例：20問・100分）は書きません。ページの題名（「科目B 模擬試験 第1回（20問・100分、無料）」）と
+ * 同じことのくり返しになり、説明文の字数をむだに使うためです。
+ *
+ * 説明文が DESCRIPTION_MAX_LENGTH を超えるときは、特徴の文に書く分野の数を1つずつ減らして、上限に収まる形を探します。
+ * 分野の名前の長さは回ごとに違う（「配列」は2文字、「クラス・オブジェクト」は10文字）ので、
+ * 分野の数を決め打ちにするより、実際の長さで決めるほうが、どの回でも上限に収まりやすいからです。
+ * 分野を1つにしても収まらないとき（ふつうは起きない）は、その形のまま返します。単体テストで、本物の全セットが上限に収まることを確かめています。
  *
  * @param p.title セットの名前（例：模擬試験 第1回）
  * @param p.summary セットの内訳
- * @param p.maxSubCategories 特徴の文に書く分野の数の上限
- * @param p.modeDescription モードの説明（src/lib/sets.ts の MODE_PAGES）
+ * @param p.maxSubCategories 特徴の文に書く分野の数の上限（featureSubCategoryLimit）
  * @param p.guestOk ログインしなくても解けるセットか
  * @returns 説明文
  */
@@ -155,14 +170,17 @@ export function setPageDescription(p: {
   title: string;
   summary: SetSummary;
   maxSubCategories: number;
-  modeDescription: string;
   guestOk: boolean;
 }): string {
-  return (
+  const build = (subCategories: number) =>
     `基本情報技術者試験 科目Bの${p.title}。` +
-    setFeatureText(p.summary, p.maxSubCategories) +
-    p.modeDescription +
-    (p.guestOk ? "無料で、会員登録なしでも解けます。" : "無料（ログインして解きます。登録は無料）。") +
-    "全問に解説つき。"
-  );
+    setFeatureText(p.summary, subCategories) +
+    (p.guestOk ? "無料で、会員登録なしでも解けます。" : "ログインして無料で解けます。") +
+    "全問に解説つき。";
+
+  for (let n = p.maxSubCategories; n > 1; n--) {
+    const text = build(n);
+    if (text.length <= DESCRIPTION_MAX_LENGTH) return text;
+  }
+  return build(1);
 }
