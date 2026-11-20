@@ -559,3 +559,8 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - `next start` で確かめた：/mock・/practice の題名（サイト名を含めて36・37字）、問題ページの h1（題名と同じ形）、記事8本の Article の image と運営者（@id つきの Organization 1つ）、sitemap の配信済みの問題ページの lastmod、記事8本から問題ページへのリンク、問題ページの前・次・同じ分野のリンク、/sets/mock-05 の内訳と説明文、/sets/mock-11 の 200。gzip 後の JS はトップ 248KB・記事 209KB・/q/sns-0001 214KB・/mock 277KB・/login 337KB。
   - main に反映（main ジョブ21、7bc07da。模擬試験 第11回と一緒に）。本番の画面で：/sets/mock-11 が 200、sitemap.xml が 200（セット41件・記事8本・配信済みの問題ページに lastmod）、記事3本の「全11回」、ゲストの E2E 68本（smoke・exam・articles・legal・sns-question・playground）が通過。`npm run seo:indexnow` で256件を送信（200）。
   - **まだ：** Search Console の sitemap の再送信（開発者）。本番でログイン・ログアウトの表示の切り替わり（40d075b・6c75b8f）を一度確かめる（本番には自動テストの利用者がいないので開発者の手で）。Next.js 16.4.4 の脆弱性の警告への対応（上げるかどうか）は開発者が決める。
+
+- 2026-11-21 Next.js を 16.4.4 → 16.4.6 に上げた（開発者の指示）
+  - 理由：16.4.4 に既知の脆弱性が7件あり（`npm audit`。`"use cache"` のキャッシュがほかの値のページに漏れるものなど）、build と開発サーバーが1回目に `SecurityFatalError` で止まっていたため。16.4.6 ですべて直っている。`eslint-config-next` も同じ版にそろえた。
+  - 確認：`npm audit` で next の指摘が0件。lint・単体テスト566本・build（474ページ。1回目から終了コード0で、脆弱性の警告は出ない）が通過。E2E はログインを使わない70本（articles・exam・legal・playground・preview・smoke・sns-question）が通過。
+  - **まだ：** ログインを使う E2E（a11y・account-delete・feedback・modes・mypage・streak・user）は、手元の AWS のログインが切れていて動かせなかった（`aws login` のあとでやり直す）。main への反映は開発者の指示を待つ。
