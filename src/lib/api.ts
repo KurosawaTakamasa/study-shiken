@@ -22,6 +22,7 @@ import type { Schema } from "../../amplify/data/resource";
 import type { ReportCategory, ReportRow, ReportStatus } from "../../shared/feedback";
 import type { QuestionProgress } from "../../shared/single-mode";
 import type { StreakState } from "../../shared/streak";
+import type { DiaryEntry, StudyDiaryMonth } from "../../shared/study-diary";
 import type { MySettings, MyStats, ReviewResponse } from "../../shared/types/mypage";
 import type {
   Category,
@@ -329,6 +330,57 @@ export async function saveExamDate(examDate: string | null): Promise<MySettings>
 export async function saveFontScaleSetting(scale: number | null): Promise<MySettings> {
   const res = await client.mutations.updateFontScale({ fontScale: scale }, { authMode: "userPool" });
   return unwrap<MySettings>(res);
+}
+
+// ---------------------------------------------------------------
+// 学習日記（M15。docs/spec/03-features.md 11章）
+// ---------------------------------------------------------------
+/*
+  日記はログインした人の本人の分だけを扱います。だれの日記かは Lambda がログイン情報（sub）だけで決めるので、
+  ここから userId は送りません（送れる形にすると、他人の ID を送る悪用ができてしまうため）。
+  入力の検査（時間・気分・メモの範囲）は、呼ぶ前に画面で shared/study-diary.ts の parseDiaryInput を通しますが、
+  サーバー（saveStudyDiary）でも同じ関数で必ず確かめます。
+*/
+
+/**
+ * 本人の学習日記の1か月分と、その月の日ごとの「解いた問題の数・正解の数」を読む。
+ *
+ * @param month "YYYY-MM"（今月から、365日前を含む月まで。範囲の外ならサーバーがエラーにする）
+ * @returns { month, entries（書いた日の日記）, daily（問題を解いた日ごとの数） }
+ */
+export async function fetchStudyDiary(month: string): Promise<StudyDiaryMonth> {
+  const res = await client.queries.getStudyDiary({ month }, { authMode: "userPool" });
+  return unwrap<StudyDiaryMonth>(res);
+}
+
+/** saveStudyDiary に渡す値。時間・気分・メモは、空でもいつも全部送る（その日の日記を丸ごと置き換えるため） */
+export type StudyDiaryInput = {
+  /** 日本の日付 "YYYY-MM-DD" */
+  date: string;
+  /** 勉強した時間（分。0〜1440 の整数）。空なら null */
+  minutes: number | null;
+  /** 気分 "good" | "normal" | "hard"。空なら null */
+  mood: string | null;
+  /** メモ（1000文字まで）。空なら null */
+  memo: string | null;
+};
+
+/**
+ * 本人のその日の日記を保存する。時間・気分・メモが全部空なら、その日の日記を消す。
+ * unwrap を使わないのは、消したときにサーバーが null を返す（エラーではない）ためです。
+ *
+ * @param input 保存する値（parseDiaryInput で確かめたもの）
+ * @returns 保存したあとの日記。消したときは null
+ * @throws 範囲の外の値・ログインしていないときなど（サーバーの日本語のメッセージ付き）
+ */
+export async function saveStudyDiary(input: StudyDiaryInput): Promise<DiaryEntry | null> {
+  const res = await client.mutations.saveStudyDiary(
+    { date: input.date, minutes: input.minutes, mood: input.mood, memo: input.memo },
+    { authMode: "userPool" },
+  );
+  if (res.errors && res.errors.length > 0) throw new Error(res.errors[0].message);
+  if (res.data === null || res.data === undefined) return null;
+  return parseJson<DiaryEntry>(res.data);
 }
 
 // ---------------------------------------------------------------

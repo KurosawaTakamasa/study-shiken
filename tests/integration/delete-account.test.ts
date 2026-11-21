@@ -7,7 +7,7 @@
 
     1. ゲスト（ログインしていない人）は deleteAccount を呼べない
     2. 退会すると、本人のデータ（ExamSession・Attempt・AnswerHistory・Entitlement・UserSettings・UserStats・
-       Rating・PassPurchase）が消え、Report は本人と結びつかない userId に置き換わり、Cognito の利用者が無くなる
+       Rating・PassPurchase・StudyDiary〈学習日記。M15〉）が消え、Report は本人と結びつかない userId に置き換わり、Cognito の利用者が無くなる
     3. 別の利用者のデータは消えない
     4. 冪等性（べきとうせい＝同じ操作を何回くり返しても、結果が1回目と同じになる性質）：
        途中まで消えた状態から呼んでも成功し、残りが消える。Cognito の利用者が消えたあとに、
@@ -73,6 +73,7 @@ const T = sandboxTables([
   "Report",
   "Rating",
   "PassPurchase",
+  "StudyDiary",
 ] as const);
 type TableName = keyof typeof T;
 
@@ -201,6 +202,13 @@ async function seedUserData(sub: string, only?: readonly TableName[]): Promise<S
     id: `cs_${tag}`, userId: sub, paidAt: now, expiresAfter: new Date(Date.now() + 90 * 86_400_000).toISOString(),
   });
   /*
+    学習日記（M15）。id は "<sub>#<日付>"（shared/study-diary.ts の diaryId）。
+    1人1日1件なので、本物と同じ形で入れれば、退会の Lambda は userId＋date の索引で見つけて消すはず
+  */
+  await add("StudyDiary", {
+    id: `${sub}#2026-11-01`, userId: sub, date: "2026-11-01", minutes: 30, mood: "good", memo: "テストの日記",
+  });
+  /*
     1人1件のデータ（id ＝ sub）。Entitlement は有料プランのころの記録（今は何も書き込まない）だが、
     古い記録が残っている利用者が退会したときにも消えることを確かめるため、入れておく
   */
@@ -268,8 +276,8 @@ describe("退会：本人のデータと Cognito の利用者が消え、ほか�
     await callDeleteAccount();
   }, 120_000);
 
-  it("本人の ExamSession・Attempt・AnswerHistory・Rating・PassPurchase・Entitlement・UserSettings・UserStats が消える", async () => {
-    expect(targetData.owned.length).toBe(8);
+  it("本人の ExamSession・Attempt・AnswerHistory・Rating・PassPurchase・StudyDiary・Entitlement・UserSettings・UserStats が消える", async () => {
+    expect(targetData.owned.length).toBe(9);
     expect(await remaining(targetData)).toEqual([]);
   });
 

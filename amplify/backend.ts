@@ -31,8 +31,10 @@ import { getQuestions } from "./functions/get-questions/resource";
 import { getRetryQuestions } from "./functions/get-retry-questions/resource";
 import { getReview } from "./functions/get-review/resource";
 import { getSet } from "./functions/get-set/resource";
+import { getStudyDiary } from "./functions/get-study-diary/resource";
 import { rateQuestion } from "./functions/rate-question/resource";
 import { saveSession } from "./functions/save-session/resource";
+import { saveStudyDiary } from "./functions/save-study-diary/resource";
 import { snsDailyPost } from "./functions/sns-daily-post/resource";
 import { startSession } from "./functions/start-session/resource";
 import { submitAttempt } from "./functions/submit-attempt/resource";
@@ -58,6 +60,8 @@ const backend = defineBackend({
   createReport,
   rateQuestion,
   snsDailyPost,
+  getStudyDiary,
+  saveStudyDiary,
 });
 
 /** データモデルのテーブル（モデルの名前 → テーブル） */
@@ -79,6 +83,7 @@ const TABLE_ENV = {
   TABLE_REPORT: "Report",
   TABLE_RATING: "Rating",
   TABLE_SNS_POST_LOG: "SnsPostLog",
+  TABLE_STUDY_DIARY: "StudyDiary",
 } as const;
 type TableEnv = keyof typeof TABLE_ENV;
 
@@ -133,6 +138,15 @@ const ACCESS: [typeof backend.getSet, Access][] = [
   */
   [backend.snsDailyPost, { read: [], write: ["TABLE_SNS_POST_LOG"] }],
   /*
+    学習日記（M15。03-features.md 11章）。
+    getStudyDiary は、日記（StudyDiary）と、その日に解いた問題を数えるための解答の記録（AnswerHistory）を読むだけ。
+    AnswerHistory の userId の索引への Query は、下の「AnswerHistory の索引」のくり返しで自動で付く。
+    saveStudyDiary が書けるのは日記（StudyDiary）だけ。正解・解説（QuestionKey）や連続学習日数（UserStats）には触らない
+    （日記を書いても連続学習日数には数えない。03-features.md 11-6 の D6）
+  */
+  [backend.getStudyDiary, { read: ["TABLE_STUDY_DIARY", "TABLE_ANSWER_HISTORY"], write: [] }],
+  [backend.saveStudyDiary, { read: [], write: ["TABLE_STUDY_DIARY"] }],
+  /*
     退会（M6）。本人のデータを消すので、利用者のデータのテーブルすべてに読み書き（消す・書き換える）の権限が要る。
     問題・正解・セットのテーブル（Question・QuestionKey・ExamSet）は読めない（退会には不要なため）。
     2026-11-10 開発者の了承済み（下の索引への Query・Cognito の AdminDeleteUser も同じ）
@@ -151,6 +165,7 @@ const ACCESS: [typeof backend.getSet, Access][] = [
         "TABLE_REPORT",
         "TABLE_RATING",
         "TABLE_PASS_PURCHASE",
+        "TABLE_STUDY_DIARY", // 学習日記（M15）
       ],
     },
   ],
@@ -254,6 +269,18 @@ backend.getReview.resources.lambda.addToRolePolicy(
 );
 
 /*
+  ■ 学習日記（M15）の索引（GSI）を使った検索の権限
+    getStudyDiary は「本人の日記の1か月分」を、StudyDiary の userId＋date の索引で検索します。
+    grantReadData では索引への Query が付かない（下の AnswerHistory の説明と同じ理由）ので、この索引への Query だけを許可します。
+    索引の名前は、Lambda が検索に使うのと同じ一覧（shared/account-deletion.ts の USER_ID_INDEX）から取ります。
+    deleteAccount の分は、下の「退会」のところで、同じ一覧から自動で付きます。
+*/
+const DIARY_BY_USER_INDEX_ARN = `${tables.StudyDiary.tableArn}/index/${USER_ID_INDEX.StudyDiary}`;
+backend.getStudyDiary.resources.lambda.addToRolePolicy(
+  new PolicyStatement({ actions: ["dynamodb:Query"], resources: [DIARY_BY_USER_INDEX_ARN] }),
+);
+
+/*
   ■ AnswerHistory の索引（GSI）を使った検索の権限（M3）
     1問ずつモード・解き直しでは、「その人の解答の記録」を、userId の索引（GSI）で検索します。
     ところが、Amplify のテーブルに grantReadData を付けても、索引への検索（Query）の権限は付きません
@@ -345,6 +372,8 @@ backend.addOutput({
       UserStats: tables.UserStats.tableName,
       Report: tables.Report.tableName,
       Rating: tables.Rating.tableName,
+      // 学習日記（M15）の結合テストで、テストの前後に日記を消す・本人以外の分が読めないことを確かめるために使う
+      StudyDiary: tables.StudyDiary.tableName,
     },
   },
 });

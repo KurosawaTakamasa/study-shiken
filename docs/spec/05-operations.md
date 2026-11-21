@@ -88,7 +88,7 @@
 
 > 2026-11-16 に有料プランをやめたので、Stripe の手順（Customer に退会の印を付ける・開いている支払いフォームを閉じる・月額プランを即時解約する）を外した。その版の手順とコードはブランチ `paid-version` にある。
 
-1. `ExamSession`・`Attempt`・`AnswerHistory`・`Rating`・`PassPurchase` を、`userId` の GSI で探して削除する（BatchWrite で25件ずつ。`PassPurchase` は有料プランがあったころの古い記録）。
+1. `ExamSession`・`Attempt`・`AnswerHistory`・`Rating`・`PassPurchase`・`StudyDiary` を、`userId` の GSI で探して削除する（BatchWrite で25件ずつ。`PassPurchase` は有料プランがあったころの古い記録。`StudyDiary` は学習日記〈M15〉で、メモも含めてすべて消す）。
 2. `Report` は消さず、`userId` を `"deleted"` に置き換える（下の 5-3）。
 3. 1人1件の `UserSettings`・`UserStats`・`Entitlement` を削除する（`Entitlement` は有料プランがあったころの古い記録）。
 4. 1〜3 をもう一度くり返し、索引の読み取りの遅れや、別のタブでの書き込みで残ったものを消す。

@@ -21,6 +21,10 @@
       また、1 の間に別のタブで受験の記録などが書かれることもあります。
     - 3 を最後にするのは、Cognito のユーザーを消すと、もうログインできず、この API を呼び直せなくなるためです。
 
+  ■ 学習日記（StudyDiary。M15）
+    日記は本人だけが見るもので、メモには個人的なことも書かれうるので、退会のときにすべて消します。
+    日記の「その日に解いた問題の数」は日記に写さず AnswerHistory から求めているので、AnswerHistory を消せば一緒に消えます。
+
   ■ 有料プランのデータ（Entitlement・PassPurchase）
     有料プランは 2026-11-16 にやめましたが、それより前の記録が残っている人もいるので、退会のときには一緒に消します。
     以前は、ここで Stripe の月額プランの解約もしていました（その版はブランチ paid-version に残しています）。
@@ -108,6 +112,8 @@ const BY_INDEX: [model: UserIdIndexModel, env: string][] = [
   ["AnswerHistory", "TABLE_ANSWER_HISTORY"],
   ["Rating", "TABLE_RATING"],
   ["PassPurchase", "TABLE_PASS_PURCHASE"],
+  // 学習日記（M15）。1人1日1件なので、何件もありうる（id は "<sub>#<日付>"）
+  ["StudyDiary", "TABLE_STUDY_DIARY"],
 ];
 
 /** 1人1件のもの（id ＝ sub） */

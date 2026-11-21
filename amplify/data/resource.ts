@@ -32,12 +32,14 @@ import { a, defineData, type ClientSchema } from "@aws-amplify/backend";
 import { createReport } from "../functions/create-report/resource";
 import { deleteAccount } from "../functions/delete-account/resource";
 import { getMyStats } from "../functions/get-my-stats/resource";
+import { getStudyDiary } from "../functions/get-study-diary/resource";
 import { getQuestions } from "../functions/get-questions/resource";
 import { getRetryQuestions } from "../functions/get-retry-questions/resource";
 import { getReview } from "../functions/get-review/resource";
 import { getSet } from "../functions/get-set/resource";
 import { rateQuestion } from "../functions/rate-question/resource";
 import { saveSession } from "../functions/save-session/resource";
+import { saveStudyDiary } from "../functions/save-study-diary/resource";
 import { startSession } from "../functions/start-session/resource";
 import { submitAttempt } from "../functions/submit-attempt/resource";
 import { submitGuestAttempt } from "../functions/submit-guest-attempt/resource";
@@ -214,6 +216,36 @@ const schema = a.schema({
       reportDay: a.date(), //        reportCount を数えている日（日本の日付）
       reportCount: a.integer(), //   その日に送った報告の数
     })
+    .disableOperations(READ_ONLY)
+    .authorization((allow) => [allow.ownerDefinedIn("userId").identityClaim("sub").to(["read"])]),
+
+  // -------------------------------------------------------------
+  // 学習日記（M15。docs/spec/03-features.md 11章。1人1日1件）
+  // -------------------------------------------------------------
+
+  /**
+   * 学習日記。id は "<sub>#<日付>"（shared/study-diary.ts の diaryId）。1人1日1件で、同じ日はこの id に上書きする。
+   * 本人は読むだけ。書く（作る・書き換える・消す）のは Lambda saveStudyDiary だけです。理由は2つあります。
+   *   - 本人が直接作れる認可ルールにすると、悪意のある人が「ほかの人の sub」を入れた id
+   *     （例："<他人のsub>#2026-11-21"）の日記を先に作れてしまい、その人がその日の日記を書けなくなるため
+   *     （id はテーブルの中で1つしか作れない。UserSettings と同じ理由）
+   *   - 時間（0〜1440分）・メモ（1000文字まで）などの範囲の検査を、必ずサーバーで通したいため
+   * 「その日に解いた問題の数・正答率」はここに写さず、getStudyDiary が AnswerHistory から表示のたびに求めます
+   * （日記を書いたあとに解いた分も反映され、数字が二重にならないため）。
+   */
+  StudyDiary: a
+    .model({
+      userId: a.string().required(),
+      date: a.date().required(), // 日本の日付 "YYYY-MM-DD"
+      minutes: a.integer(), //       勉強した時間（分。0〜1440）。空でもよい
+      mood: a.enum(["good", "normal", "hard"]), // 気分・手ごたえ。空でもよい（shared/study-diary.ts の DIARY_MOODS）
+      memo: a.string(), //           メモ（1000文字まで）。空でもよい
+    })
+    /*
+      本人の1か月分を日付の範囲で読む（getStudyDiary）・退会で本人の分を探して消す（deleteAccount）ための索引（GSI）。
+      名前は studyDiariesByUserIdAndDate（shared/account-deletion.ts の USER_ID_INDEX）
+    */
+    .secondaryIndexes((index) => [index("userId").sortKeys(["date"])])
     .disableOperations(READ_ONLY)
     .authorization((allow) => [allow.ownerDefinedIn("userId").identityClaim("sub").to(["read"])]),
 
@@ -462,6 +494,38 @@ const schema = a.schema({
     .arguments({ questionId: a.string().required(), score: a.integer().required() })
     .returns(a.json())
     .handler(a.handler.function(rateQuestion))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /*
+    学習日記（M15。03-features.md 11章）。ログインユーザーが、本人の分だけを扱う（だれの分かは Lambda が sub で決める）。
+    画面から userId を受け取らないのは、他人の ID を送って、その人の日記を読んだり書いたりできてしまうためです。
+  */
+
+  /**
+   * 本人の学習日記の1か月分（month は "YYYY-MM"。今月から、365日前を含む月まで）と、
+   * その月の日ごとの「解いた問題の数・正解の数」を返す（shared/study-diary.ts の StudyDiaryMonth）
+   */
+  getStudyDiary: a
+    .query()
+    .arguments({ month: a.string().required() })
+    .returns(a.json())
+    .handler(a.handler.function(getStudyDiary))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /**
+   * 本人のその日の日記を保存する。返り値は保存したあとの DiaryEntry（消したときは null）。
+   * 時間・気分・メモは「いつも全部送る」決まりで、その日の日記を丸ごと置き換えます。
+   * AppSync は、送らなかった引数も null として Lambda に届けるため（updateMySettings の M5 の確認と同じ）、
+   * 「送らなかった項目は今のまま残す」という作りにはできないからです。
+   * 時間・気分・メモが全部空なら、その日の日記を消します（03-features.md 11-6 の D2）。
+   * mood は a.string() で受け取り、Lambda で3つの値のどれかを確かめます
+   * （a.enum にすると、ちがう値のときに AppSync の型のエラーになり、画面に出せる日本語のメッセージを返せないため）。
+   */
+  saveStudyDiary: a
+    .mutation()
+    .arguments({ date: a.string().required(), minutes: a.integer(), mood: a.string(), memo: a.string() })
+    .returns(a.json())
+    .handler(a.handler.function(saveStudyDiary))
     .authorization((allow) => [allow.authenticated()]),
 
   /*

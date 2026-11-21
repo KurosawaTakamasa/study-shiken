@@ -589,10 +589,11 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - 確認：lint 通過。単体テストは 589/591 本が通過（落ちた2本は、別の作業中の content/questions の書きかけ〈alg-0182・0194・0197〉による parser.test.ts と、負荷による interpreter.test.ts の時間の上限で、単独で実行すると通る）。build 通過。ビルドした HTML で、/q/sns-0001・/playground・/mock・/practice・/sets/mock-01・/q に記事へのリンクがあることと、/playground の題名を確かめた。E2E は smoke.spec.ts・sns-question.spec.ts の15本が通過（a11y.spec.ts は未実行。まとめて実行するとき、/mock・/practice・/sets/mock-01 は既存の一覧でそのまま調べられる）。
 - M15 学習日記（2026-11-21 設計。開発者の決定：ログインした人だけ、本人だけが読み書き、1日1件、日本の日付）
   - 設計で決めたこと：モデル `StudyDiary`（`id`＝`${sub}#${date}`、GSI `userId`＋`date`）。書くのは Lambda `saveStudyDiary` だけ（UserSettings と同じ理由）、読むのは `getStudyDiary`（1か月分＋その月の日ごとの解いた数・正解の数を AnswerHistory から求める。日記には写さない）。要確認 D1〜D6 は 03-features.md 11-6
-  - [ ] `shared/study-diary.ts` と単体テスト
-  - [ ] モデル `StudyDiary` とカスタム操作（`amplify/data/resource.ts`）、Lambda `get-study-diary`・`save-study-diary`、`backend.ts` の権限と `custom.tables`
-  - [ ] 退会で日記も消す（`USER_ID_INDEX`・`delete-account/handler.ts`・05-operations.md 5章）と、退会の結合テストへの追加
-  - [ ] 結合テスト `tests/integration/study-diary.test.ts`（sandbox）
+  - [x] `shared/study-diary.ts` と単体テスト（36本。日付の境目 UTC 14:59:59.999／15:00、2026-11 の日曜はじまり、2027-02、月またぎ）
+  - [x] モデル `StudyDiary` とカスタム操作（`amplify/data/resource.ts`）、Lambda `get-study-diary`・`save-study-diary`（DB の読み書きは `_lib/study-diary-db.ts`）、`backend.ts` の権限と `custom.tables`
+  - [x] 退会で日記も消す（`USER_ID_INDEX`・`delete-account/handler.ts`・05-operations.md 5章）と、退会の結合テストへの追加
+  - [x] 画面から呼ぶ関数 `fetchStudyDiary`・`saveStudyDiary`（`src/lib/api.ts`）
+  - [ ] 結合テスト `tests/integration/study-diary.test.ts`（書いた。sandbox への反映のあとに流す。索引の名前 `studyDiariesByUserIdAndDate` も、反映のあとに生成されたスキーマで確かめる）
   - [ ] 画面：マイページの「学習日記」の欄（日記を書く・カレンダー）、ゲストへの案内、結果画面の「日記に書く」
   - [ ] E2E `tests/e2e/study-diary.spec.ts`（sandbox。375px を含む）
   - [ ] `lint`・`test`・`build`、開発者の画面の確認、要確認 D1〜D6 の返事

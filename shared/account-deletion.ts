@@ -50,6 +50,11 @@ export const USER_ID_INDEX = {
   Rating: "ratingsByUserId",
   Report: "reportsByUserId",
   PassPurchase: "passPurchasesByUserId",
+  /*
+    学習日記（M15）。userId ＋ date の索引で、1か月分を読む（getStudyDiary）のにも使う。
+    "Diary" の複数形は "Diaries"（Amplify は英語の複数形の決まりで名前を付ける）
+  */
+  StudyDiary: "studyDiariesByUserIdAndDate",
 } as const;
 
 /** userId の索引を持つモデルの名前（"ExamSession" | "Attempt" | …） */
