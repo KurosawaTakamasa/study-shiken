@@ -563,4 +563,5 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - 2026-11-21 Next.js を 16.4.4 → 16.4.6 に上げた（開発者の指示）
   - 理由：16.4.4 に既知の脆弱性が7件あり（`npm audit`。`"use cache"` のキャッシュがほかの値のページに漏れるものなど）、build と開発サーバーが1回目に `SecurityFatalError` で止まっていたため。16.4.6 ですべて直っている。`eslint-config-next` も同じ版にそろえた。
   - 確認：`npm audit` で next の指摘が0件。lint・単体テスト566本・build（474ページ。1回目から終了コード0で、脆弱性の警告は出ない）が通過。E2E はログインを使わない70本（articles・exam・legal・playground・preview・smoke・sns-question）が通過。
-  - **まだ：** ログインを使う E2E（a11y・account-delete・feedback・modes・mypage・streak・user）は、手元の AWS のログインが切れていて動かせなかった（`aws login` のあとでやり直す）。main への反映は開発者の指示を待つ。
+  - `aws login` のあとで E2E 全体をやり直し、129本すべてが通過（ログインを使う7ファイルも手元の sandbox で通過）。Amplify Hosting の dev のビルド（ジョブ62、56ec108）も成功。
+  - **まだ：** main への反映は開発者の指示を待つ。
