@@ -64,7 +64,7 @@ import {
 import { Button } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
 import { ARGS_MAX_LENGTH, parseArgs } from "@/lib/playground-args";
-import { PLAYGROUND_SAMPLES } from "@/lib/playground-samples";
+import { groupSamplesByCategory, PLAYGROUND_SAMPLES } from "@/lib/playground-samples";
 import { loadSource, saveSource } from "@/lib/playground-storage";
 import { useMounted } from "@/lib/use-mounted";
 
@@ -78,6 +78,12 @@ const TOP_LEVEL = "";
  */
 const FIELD_CLASS =
   "min-h-11 w-full rounded-md border border-line bg-paper p-2 text-base focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel";
+
+/**
+ * 見本を分野ごとにまとめたもの（選択欄の <optgroup> に使う）。
+ * 見本の一覧は変わらないので、描き直すたびにまとめ直さず、ファイルを読み込んだときに1回だけ作ります。
+ */
+const SAMPLE_GROUPS = groupSamplesByCategory();
 
 /** エラーの種類を、画面に出す言葉にしたもの（色だけでなく、文字で種類を伝える） */
 const ERROR_KIND_LABELS = {
@@ -186,7 +192,8 @@ export function PlaygroundScreen() {
   const needsArgs = targetProcedure !== undefined && targetProcedure.params.length > 0;
 
   // いまのプログラムが、見本のどれかと同じなら、その見本を選択欄に表示する（書き換えたら「選ぶ」に戻る）
-  const currentSampleId = PLAYGROUND_SAMPLES.find((s) => s.source === source)?.id ?? "";
+  const currentSample = PLAYGROUND_SAMPLES.find((s) => s.source === source);
+  const currentSampleId = currentSample?.id ?? "";
 
   const isBlank = source.trim() === "";
   const nothingToRun = parsed.ok && options.length === 0;
@@ -388,19 +395,36 @@ export function PlaygroundScreen() {
             <label htmlFor={`${id}-sample`} className="mb-1 font-bold">
               見本のプログラム
             </label>
+            {/*
+              見本は分野ごとに <optgroup>（選択肢のまとまり。label が見出しになり、それ自体は選べない）でまとめる。
+              見本が12個に増えたので、まとまりがないと、目当ての分野の見本を探しにくいためです。
+              aria-describedby ＝ 下の「見どころ」の文を、この選択欄の説明として読み上げソフトに読ませる属性。
+              見本を選んでいないとき（自分で書いたプログラム）は、見どころの文がないので付けない。
+            */}
             <select
               id={`${id}-sample`}
               value={currentSampleId}
               onChange={(e) => chooseSample(e.target.value)}
+              aria-describedby={currentSample ? `${id}-sample-point` : undefined}
               className={FIELD_CLASS}
             >
               <option value="">（自分で書いたプログラム）</option>
-              {PLAYGROUND_SAMPLES.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.title}
-                </option>
+              {SAMPLE_GROUPS.map((group) => (
+                <optgroup key={group.category} label={group.category}>
+                  {group.samples.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.title}
+                    </option>
+                  ))}
+                </optgroup>
               ))}
             </select>
+            {/* 選んだ見本の見どころ（実行したあと、トレース表のどこを見るとよいか） */}
+            {currentSample && (
+              <p id={`${id}-sample-point`} data-testid="playground-sample-point" className="mt-1 text-sub">
+                見どころ：{currentSample.point}
+              </p>
+            )}
           </div>
 
           <ProgramEditor

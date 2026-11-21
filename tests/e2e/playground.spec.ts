@@ -13,6 +13,8 @@
     8. 「Python から訳す」のタブ：見本の Python を訳すと擬似言語が出る。
        「実行欄に入れる」で実行の欄に入り、実行すると出力が出る。訳せない書き方は行番号つきのエラーになる。
        このタブでも、アクセシビリティの重大な問題がなく、スマホ幅で横にはみ出さない
+    9. 見本は分野ごとにまとまって（<optgroup>）並び、「クラスとリスト」の見本（クラス: 名前）を選んで実行すると出力が出る。
+       選んだ見本の「見どころ」が選択欄の下に出る。スマホ幅で横にはみ出さない（2026-11-21 に追加）
 
   2026-11-16 に有料プランをやめたので、以前あった「ゲストは1日5回まで」の制限はなくしました
   （残りの回数の表示・使い切ったときの案内も、画面から外しています。以前の版はブランチ paid-version にあります）。
@@ -74,6 +76,39 @@ test("見本を選んで実行すると、出力とトレース表が出る", as
   await expect(trace.getByRole("columnheader", { name: "kawatta" })).toBeVisible();
   expect(await trace.getByRole("row").count()).toBeGreaterThan(10);
   await expect(page.getByTestId("playground-status")).toContainText("最後まで実行しました");
+});
+
+test("見本は分野ごとに並び、「クラスとリスト」のクラスの見本を選んで実行すると出力が出る（スマホ幅）", async ({ page }) => {
+  // 横にはみ出した幅（px）。0 なら、横スクロールが出ていない
+  const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  await page.setViewportSize({ width: 375, height: 800 });
+  await openPlayground(page);
+
+  const select = page.getByLabel("見本のプログラム");
+  // 分野ごとのまとまり（optgroup）があり、「クラスとリスト」の中にクラスの見本がある
+  const classGroup = select.locator('optgroup[label="クラスとリスト"]');
+  await expect(classGroup).toHaveCount(1);
+  await expect(classGroup.locator('option[value="class-list"]')).toHaveCount(1);
+  await expect(select.locator('optgroup[label="探索と整列"] option')).toHaveCount(4);
+
+  await select.selectOption("class-list");
+  await expect(editor(page)).toHaveValue(/クラス: Node/);
+  // 選んだ見本の見どころが、選択欄の下に出て、選択欄の説明として結ばれている（aria-describedby）
+  const point = page.getByTestId("playground-sample-point");
+  await expect(point).toContainText("見どころ：");
+  const pointId = await point.getAttribute("id");
+  await expect(select).toHaveAttribute("aria-describedby", pointId!);
+
+  await run(page, 1);
+  // 先頭から tsugi をたどって、つないだ順に出力される
+  await expect(page.getByTestId("playground-output").getByRole("listitem")).toHaveText(["にんじん", "たまねぎ", "じゃがいも"]);
+  expect(await overflow()).toBe(0);
+
+  // 自分で書き換えると「（自分で書いたプログラム）」に戻り、見どころは消える
+  await editor(page).fill("整数型: x ← 1\nx を出力する");
+  await expect(select).toHaveValue("");
+  await expect(point).toHaveCount(0);
+  await expect(select).not.toHaveAttribute("aria-describedby", /.+/);
 });
 
 test("文法の誤りは、行番号つきのエラーになり、「実行しませんでした」と知らせる", async ({ page }) => {
