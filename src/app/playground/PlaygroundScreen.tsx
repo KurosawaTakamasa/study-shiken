@@ -11,6 +11,8 @@
     2. 「どれを実行するか」を選ぶ（上から順に実行するか、手続・関数を1つ呼ぶか。関数なら引数も入力する）
     3. 「実行する」を押す → 実行エンジン（shared/pseudo/ の runPseudo）が動く
     4. 出力・戻り値・トレース表（1行ごとの変数の値）・エラーを表示する
+    5. プログラムの欄のすぐ下の「1行ずつ進める」（TraceStepper.tsx。2026-11-21 に追加）で、実行した順に1手順ずつ進め・戻し、
+       プログラムの欄のその行に ▶ を付けて、その時点の変数の値を見る
 
   ■ 2つのタブ（2026-11-15 に「Python から訳す」を追加）
     ・「擬似言語を書いて実行」… 上の 1〜4 の流れ（はじめから開いているタブ）
@@ -47,6 +49,7 @@ import { ProgramEditor } from "./ProgramEditor";
 import { PythonTranslator } from "./PythonTranslator";
 import { PAGE_SIZE, ShowMore } from "./ShowMore";
 import { TabFromQuery } from "./TabFromQuery";
+import { TraceStepper } from "./TraceStepper";
 import { TraceTable } from "./TraceTable";
 
 import {
@@ -133,6 +136,16 @@ export function PlaygroundScreen() {
   const [argsText, setArgsText] = useState(""); //              引数の入力欄の文字
   const [argsError, setArgsError] = useState<string | null>(null); // 引数が読めなかったときの文
   const [run, setRun] = useState<Run | null>(null); //          最後の実行の結果
+  /*
+    ステップ実行で、いま見ている手順の番号（0 から数える）。null は「ステップ実行を閉じている」。
+    実行するたびに 0（最初の手順）に戻し、プログラムを書き換えたら null にして閉じます（updateSource）。
+  */
+  const [stepPos, setStepPos] = useState<number | null>(null);
+  /*
+    トレース表の「順番」を押してステップ実行に移ったとき、描き直しが終わってから、ステップ実行の枠まで
+    スクロールする予定があるかどうか（下の useEffect）。表示には関係しないので useRef で覚えます。
+  */
+  const scrollToStepperAfterSelect = useRef(false);
 
   // useId ＝ ほかの部品と重ならない id を作るフック。<label> と入力欄を結ぶのに使う
   const id = useId();
@@ -180,6 +193,30 @@ export function PlaygroundScreen() {
   // エラーの行の印は、実行したあとにプログラムを書き換えたら消す（行がずれて、ちがう行を指してしまうため）
   const errorLine = run && !run.result.ok && run.source === source ? run.result.error.line : null;
 
+  /*
+    ステップ実行で使うトレース。開いていない・記録がない（文法の誤りで実行していない）・実行したあとに
+    プログラムを書き換えた、のどれかなら null（ステップ実行の枠も、▶ の印も出さない）。
+    書き換えたかどうか（run.source === source）も見るのは、エラーの行の印と同じ理由です
+    （行がずれて、▶ がちがう行を指してしまうため）。
+  */
+  const stepTrace =
+    run !== null && stepPos !== null && run.source === source && run.result.trace.length > 0 ? run.result.trace : null;
+  // ▶ を付ける行。エラーの行（×）と重なったときは、ProgramEditor がエラーの印を優先する
+  const stepLine = stepTrace !== null && stepPos !== null ? (stepTrace[Math.min(stepPos, stepTrace.length - 1)]?.line ?? null) : null;
+
+  /*
+    トレース表の「順番」を押したあと、ステップ実行の枠が見えるところまでスクロールする。
+    トレース表は「実行の結果」の中、ステップ実行の枠はプログラムの欄のすぐ下で、スマホ幅では上下に離れているためです。
+    block: "nearest" ＝ 枠が画面に入る最小のスクロールにする（下から来たときは、枠が画面の下端に来るので、
+    その上のプログラムの欄の ▶ も一緒に見えやすい）。
+    フォーカスは移しません。キーボードの人が、表の中で続けて別の行を選べるようにするためです。
+  */
+  useEffect(() => {
+    if (!scrollToStepperAfterSelect.current) return;
+    scrollToStepperAfterSelect.current = false;
+    document.getElementById(`${id}-stepper`)?.scrollIntoView({ block: "nearest" });
+  }, [stepPos, id]);
+
   /**
    * プログラムを書き換える（入力欄の変更・見本の選択の両方から呼ぶ）。
    * 画面に反映し、次に開いたときに戻せるよう、このブラウザに保存する。
@@ -189,6 +226,21 @@ export function PlaygroundScreen() {
   function updateSource(next: string) {
     setEdited(next);
     saveSource(next);
+    /*
+      ステップ実行を閉じて、▶ の印も消す。記録（trace）の行番号は、実行したときのプログラムの行番号なので、
+      行を足したり消したりしたあとに印を残すと、ちがう行を指してしまうためです。もう一度「実行する」を押すと開きます。
+    */
+    setStepPos(null);
+  }
+
+  /**
+   * トレース表の「順番」を押したとき：ステップ実行をその手順に移す（閉じていたら開く）。
+   *
+   * @param index 手順の番号（0 から数える）
+   */
+  function selectStep(index: number) {
+    scrollToStepperAfterSelect.current = true;
+    setStepPos(index);
   }
 
   /**
@@ -275,6 +327,8 @@ export function PlaygroundScreen() {
     const result = runPseudo(source, { arrayBase, entry, traceDetail: true });
 
     setRun((prev) => ({ id: (prev?.id ?? 0) + 1, source, result }));
+    // ステップ実行は、実行するたびに最初の手順から見せる（前の実行の位置は、ちがうプログラムの位置かもしれないため）
+    setStepPos(0);
   }
 
   return (
@@ -353,8 +407,21 @@ export function PlaygroundScreen() {
             value={source}
             onChange={updateSource}
             errorLines={errorLine === null ? [] : [errorLine]}
+            highlightLine={stepLine}
             gutterTestId="playground-line-numbers"
           />
+
+          {/* ステップ実行は、▶ を付けるプログラムの欄のすぐ下に置く（行の印と変数の値を、スクロールせずに見比べられるように） */}
+          {run !== null && stepTrace !== null && stepPos !== null && (
+            <TraceStepper
+              id={`${id}-stepper`}
+              trace={stepTrace}
+              output={run.result.output}
+              truncated={run.result.traceTruncated}
+              position={stepPos}
+              onMove={setStepPos}
+            />
+          )}
 
           <p className="mt-3 text-sm text-sub">
             書いたプログラムは、このブラウザの中だけで動きます。サーバーには送りません。
@@ -474,7 +541,15 @@ export function PlaygroundScreen() {
               : `${run.id}回目の実行：${statusText(run.result)}`}
           </p>
           {/* key ＝ 部品を見分ける目印。実行のたびに変えて、「続きを表示」で増やした行数を最初に戻す */}
-          {run !== null && <RunResultView key={run.id} result={run.result} />}
+          {run !== null && (
+            <RunResultView
+              key={run.id}
+              result={run.result}
+              // 実行したあとにプログラムを書き換えていたら、表から移れないようにする（行がずれて、ちがう行に ▶ が付くため）
+              onSelectStep={run.source === source ? selectStep : undefined}
+              currentStep={stepTrace !== null && stepPos !== null ? stepPos : undefined}
+            />
+          )}
         </section>
       </div>
     </div>
@@ -499,11 +574,21 @@ function statusText(result: RunResult): string {
  * 実行の結果（エラー・出力・戻り値・トレース表）を表示する。
  *
  * @param props.result 実行エンジンが返した結果
+ * @param props.onSelectStep トレース表の「順番」を押したときに呼ぶ関数（省略すると、表の行は押せない）
+ * @param props.currentStep ステップ実行で、いま見ている手順の番号（トレース表のその行に ▶ を付ける）
  *
  * 出力・エラー・変数の値には、利用者が書いた文字がそのまま入るので、すべて React の文字として表示します
  * （dangerouslySetInnerHTML は使いません。理由は、ファイルの先頭の「セキュリティ」）。
  */
-function RunResultView({ result }: { result: RunResult }) {
+function RunResultView({
+  result,
+  onSelectStep,
+  currentStep,
+}: {
+  result: RunResult;
+  onSelectStep?: (index: number) => void;
+  currentStep?: number;
+}) {
   return (
     <div className="space-y-4">
       {!result.ok && (
@@ -545,8 +630,14 @@ function RunResultView({ result }: { result: RunResult }) {
               同じ呼出しの中で、前の行から値が変わったところは、太字にして色を付けています
               （手続から戻ったあとの行は、呼ぶ前の行と比べます。手続に入った最初の行は比べません）。
               for の行の変数は、次の回の値に変わったあとの値です。
+              {onSelectStep && "「順番」の数字を押すと、プログラムの欄の下の「1行ずつ進める」が、その手順に移ります。"}
             </p>
-            <TraceTable trace={result.trace} truncated={result.traceTruncated} />
+            <TraceTable
+              trace={result.trace}
+              truncated={result.traceTruncated}
+              onSelectStep={onSelectStep}
+              currentStep={currentStep}
+            />
           </Card>
         </>
       )}

@@ -321,6 +321,141 @@ test("トレース表：スマホ幅で横にスクロールしても、「行�
   expect(box && lineHeader && lineHeader.x >= box.x && lineHeader.x < box.x + 120).toBe(true);
 });
 
+/*
+  ステップ実行（2026-11-21 に追加。TraceStepper.tsx）。
+  1行ずつ進む・戻ると、プログラムの欄のその行に ▶ が付き、その時点の変数が見えることを確かめます。
+  見本の「合計と平均を求める」は、実行した手順が 14 あり、1手順目は 2行目（tensu の宣言）、2手順目は 3行目（i, gokei の宣言）です。
+*/
+
+/** ステップ実行の枠 */
+const stepper = (page: Page) => page.getByTestId("playground-stepper");
+/** プログラムの欄の ▶ の付いた行番号 */
+const stepMark = (page: Page) => page.locator("[data-highlight-line]");
+
+test("ステップ実行：「1つ進む」で ▶ の行と「◯ / 全 N 手順」が変わり、「1つ戻る」で戻る", async ({ page }) => {
+  await openPlayground(page);
+  await page.getByLabel("見本のプログラム").selectOption("sum");
+  // 実行する前は、ステップ実行の枠も ▶ も出ていない
+  await expect(stepper(page)).toHaveCount(0);
+  await expect(stepMark(page)).toHaveCount(0);
+  await run(page, 1);
+
+  const position = page.getByTestId("stepper-position");
+  // 実行すると、最初の手順（2行目）から始まる。端なので「最初へ」「1つ戻る」は押せない
+  await expect(position).toContainText("1 / 全 14 手順");
+  await expect(stepMark(page)).toHaveText("▶2");
+  await expect(stepper(page).getByRole("button", { name: "最初へ" })).toBeDisabled();
+  await expect(stepper(page).getByRole("button", { name: "1つ戻る" })).toBeDisabled();
+
+  await stepper(page).getByRole("button", { name: "1つ進む" }).click();
+  await expect(position).toContainText("2 / 全 14 手順");
+  await expect(stepMark(page)).toHaveText("▶3");
+
+  await stepper(page).getByRole("button", { name: "1つ戻る" }).click();
+  await expect(position).toContainText("1 / 全 14 手順");
+  await expect(stepMark(page)).toHaveText("▶2");
+
+  // 枠の中にフォーカスがあるときは、→ キーでも進める
+  await stepper(page).getByRole("button", { name: "1つ進む" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(position).toContainText("2 / 全 14 手順");
+
+  // 「最後へ」で最後の手順（9行目の heikin を出力する）。端なので「1つ進む」は押せず、フォーカスは「1つ戻る」に移る
+  await stepper(page).getByRole("button", { name: "最後へ" }).click();
+  await expect(position).toContainText("14 / 全 14 手順");
+  await expect(stepMark(page)).toHaveText("▶9");
+  await expect(stepper(page).getByRole("button", { name: "1つ進む" })).toBeDisabled();
+  // その手順までの出力（合計と平均の2つ）も出る
+  await expect(page.getByTestId("stepper-output").locator("li")).toHaveText(["311", "77.75"]);
+});
+
+test("ステップ実行：前の手順から値が変わった変数に「（変）」が付く", async ({ page }) => {
+  await openPlayground(page);
+  await page.getByLabel("見本のプログラム").selectOption("sum");
+  await run(page, 1);
+  const vars = page.getByTestId("stepper-vars");
+
+  // 最初の手順は、比べる相手がないので、印は付かない
+  await expect(vars).toContainText("tensu");
+  await expect(vars.locator('[data-changed="true"]')).toHaveCount(0);
+
+  // 2手順目（3行目 整数型: i, gokei ← 0）：新しく現れた i と gokei に印が付き、tensu には付かない
+  await stepper(page).getByRole("button", { name: "1つ進む" }).click();
+  const changed = vars.locator('[data-changed="true"]');
+  await expect(changed).toHaveCount(2);
+  await expect(changed.nth(0)).toContainText("i");
+  await expect(changed.nth(1)).toContainText("gokei");
+  await expect(vars.locator("dd").first()).not.toContainText("（変）");
+  await expect(vars.locator("dd").nth(1)).toContainText("（変）");
+
+  // 4手順目（5行目 gokei ← gokei + tensu[i]）：gokei だけが 72 に変わる
+  await stepper(page).getByRole("button", { name: "1つ進む" }).click();
+  await stepper(page).getByRole("button", { name: "1つ進む" }).click();
+  await expect(changed).toHaveCount(1);
+  await expect(changed).toContainText("72（変）");
+  // 「どこ」も出る（主プログラムだけなので「主」）
+  await expect(page.getByTestId("stepper-where")).toHaveText("どこ：主");
+});
+
+test("ステップ実行：トレース表の「順番」を押すと、その手順に移り、▶ がその行に付く", async ({ page }) => {
+  await openPlayground(page);
+  await page.getByLabel("見本のプログラム").selectOption("sum");
+  await run(page, 1);
+
+  // 5番目の手順は、for の行（4行目）の2回目
+  const trace = page.getByTestId("playground-trace");
+  await trace.getByRole("button", { name: "5番目の手順へ移る" }).click();
+  await expect(page.getByTestId("stepper-position")).toContainText("5 / 全 14 手順");
+  await expect(stepMark(page)).toHaveText("▶4");
+  // 表の側でも、いま見ている行に印（aria-current と ▶）が付く
+  const current = trace.locator('tr[aria-current="step"]');
+  await expect(current).toHaveCount(1);
+  await expect(current.locator("td").first()).toHaveText("▶5");
+});
+
+test("ステップ実行：プログラムを書き換えると、▶ とステップ実行の枠が消える", async ({ page }) => {
+  await openPlayground(page);
+  await page.getByLabel("見本のプログラム").selectOption("sum");
+  await run(page, 1);
+  await expect(stepMark(page)).toHaveCount(1);
+
+  // 1行足すと行がずれるので、印を残さない
+  await editor(page).fill(`// 1行足しました\n${await editor(page).inputValue()}`);
+  await expect(stepMark(page)).toHaveCount(0);
+  await expect(stepper(page)).toHaveCount(0);
+  // 表の「順番」も押せなくなる（ちがう行に ▶ を付けないように）
+  await expect(page.getByTestId("playground-trace").getByRole("button")).toHaveCount(0);
+
+  // もう一度実行すると、また最初の手順から開く
+  await run(page, 2);
+  await expect(page.getByTestId("stepper-position")).toContainText("1 / 全 14 手順");
+  await expect(stepMark(page)).toHaveText("▶3");
+});
+
+test("ステップ実行：スマホ幅で、操作のボタンが 44px 以上あり、ページが横にはみ出さない", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openPlayground(page);
+  const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+
+  for (const sample of ["sum", "bubble"]) {
+    await page.getByLabel("見本のプログラム").selectOption(sample);
+    // 見本を選ぶと前の結果は消え、回数も1回目から数え直す（PlaygroundScreen.tsx の chooseSample）
+    await run(page, 1);
+    await expect(stepper(page)).toBeVisible();
+    for (const name of ["最初へ", "1つ戻る", "1つ進む", "最後へ"]) {
+      const box = await stepper(page).getByRole("button", { name }).boundingBox();
+      expect(box, name).not.toBeNull();
+      expect(box!.height, `${name} の高さ`).toBeGreaterThanOrEqual(44);
+      expect(box!.width, `${name} の幅`).toBeGreaterThanOrEqual(44);
+    }
+    // 途中の手順・最後の手順（出力も出る）のどちらでも、横にはみ出さない
+    await stepper(page).getByRole("button", { name: "1つ進む" }).click();
+    expect(await overflow()).toBe(0);
+    await stepper(page).getByRole("button", { name: "最後へ" }).click();
+    expect(await overflow()).toBe(0);
+  }
+});
+
 test("sitemap.xml とフッターに、このページへの入口がある", async ({ page, request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
   expect(xml).toContain("/playground</loc>");

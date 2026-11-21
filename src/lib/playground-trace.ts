@@ -17,6 +17,11 @@
     そこで、「同じ呼出しの中で、1つ前に記録した行」を探して、その行と比べます。
     （「同じ手続の同じ段」で探すのでも足りません。fib(n − 1) + fib(n − 2) の2つの fib は、
     手続も段も同じですが、別の呼出しです。そのため、実行エンジンが付ける呼出しの通し番号 call を使います。）
+
+  ■ ステップ実行でも同じ決まりを使う（2026-11-21 に追加）
+    1行ずつ進めて見る「ステップ実行」（src/app/playground/TraceStepper.tsx）も、変数の一覧で
+    「（変）」の印を付けます。表と一覧で印の付き方が違うと混乱するので、どちらもこのファイルの
+    comparisonRows・varChanged・stepVariables で決めます（「どこ」の文字 whereLabel も共通）。
 */
 
 import type { TraceStep } from "../../shared/pseudo";
@@ -51,4 +56,59 @@ export function comparisonRows(trace: TraceStep[]): (number | undefined)[] {
     lastRow.set(call, i);
     return base;
   });
+}
+
+/**
+ * 「どこ」の表示の文字を作る（トレース表の「どこ」の列と、ステップ実行の「どこ」の両方で使う）。
+ *
+ * @param step トレースの1行
+ * @returns 主プログラムなら「主」、手続・関数の中なら「gcd（2段目）」のような文字
+ *
+ * traceDetail なしで実行したトレース（proc・depth がない）では「主」になります。
+ * 呼び出す側は、depth があるかどうかを見て、そもそも「どこ」を出すかどうかを決めます。
+ */
+export function whereLabel(step: TraceStep): string {
+  if (step.proc === null || step.proc === undefined || step.depth === undefined || step.depth === 0) return "主";
+  return `${step.proc}（${step.depth}段目）`;
+}
+
+/**
+ * ある変数の値が、比べる相手の行から変わったか（または、相手の行にはなく新しく現れたか）。
+ *
+ * @param prev 比べる相手の行（comparisonRows で求めた行）
+ * @param step この行
+ * @param name 変数の名前
+ * @returns 変わった・新しく現れたなら true。この行で見えていない変数なら false
+ *
+ * 値は表示用の文字列（"{1, 2, 3}" など）どうしで比べます。配列の中の1つの要素が変わったときも、
+ * 文字列が変わるので「変わった」と分かります。
+ */
+export function varChanged(prev: TraceStep, step: TraceStep, name: string): boolean {
+  const now = step.vars[name];
+  if (now === undefined) return false; // この行で見えていない変数は、印を付けない
+  return prev.vars[name] !== now; // 相手の行になければ undefined なので、「新しく現れた」も true になる
+}
+
+/** ステップ実行で見せる、変数1つ分（名前・値・前の手順から変わったか） */
+export type StepVariable = {
+  name: string;
+  value: string;
+  changed: boolean;
+};
+
+/**
+ * ステップ実行で見せる「その手順の時点の変数の一覧」を作る。
+ *
+ * @param step いま見ている手順（トレースの1行）
+ * @param prev 比べる相手の手順（comparisonRows で求めた行。トレース表と同じ相手と比べるので、
+ *             表と一覧で「変わった」がずれません）。相手がない（最初の手順・手続に入った最初の手順）ときは undefined
+ * @returns その手順で見えている変数を、記録された順に並べたもの。changed は、相手から値が変わった・
+ *          新しく現れたときに true。相手がないときは、どれも false（比べるものがないので、印を付けない）
+ */
+export function stepVariables(step: TraceStep, prev: TraceStep | undefined): StepVariable[] {
+  return Object.keys(step.vars).map((name) => ({
+    name,
+    value: step.vars[name],
+    changed: prev !== undefined && varChanged(prev, step, name),
+  }));
 }

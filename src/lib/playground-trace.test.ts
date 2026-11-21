@@ -7,12 +7,15 @@
     3. 手続に入った最初の行は、比べる相手がない
     4. fib(n − 1) + fib(n − 2) の2つの fib のように、同じ手続を同じ深さで続けて呼んでも、別の呼出しどうしは比べない
     5. traceDetail なしのトレースでは、すぐ上の行と比べる
+  2026-11-21 に、ステップ実行（TraceStepper.tsx）で使う関数のテストを足しました：
+    6. stepVariables：前の手順がないとき（印なし）、値が変わったとき、新しく現れたとき
+    7. whereLabel：「主」「gcd（2段目）」
 */
 
 import { describe, expect, it } from "vitest";
 
-import { runPseudo, type RunOptions } from "../../shared/pseudo";
-import { comparisonRows } from "./playground-trace";
+import { runPseudo, type RunOptions, type TraceStep } from "../../shared/pseudo";
+import { comparisonRows, stepVariables, varChanged, whereLabel } from "./playground-trace";
 
 /** プログラムを実行して、トレースを返す（失敗したら、その文を出してテストを失敗させる） */
 function traceOf(source: string, options: RunOptions = { traceDetail: true }) {
@@ -75,5 +78,67 @@ describe("comparisonRows：値を比べる相手の行", () => {
 
   it("空のトレースには、空の配列を返す", () => {
     expect(comparisonRows([])).toEqual([]);
+  });
+});
+
+/** テスト用のトレースの1行を作る（vars だけを決めればよいように） */
+function step(vars: Record<string, string>, line = 1): TraceStep {
+  return { line, vars };
+}
+
+describe("stepVariables：ステップ実行で見せる、その手順の変数の一覧", () => {
+  it("前の手順がない（最初の手順・手続に入った最初の手順）ときは、どの変数にも印を付けない", () => {
+    expect(stepVariables(step({ a: "1", b: "2" }), undefined)).toEqual([
+      { name: "a", value: "1", changed: false },
+      { name: "b", value: "2", changed: false },
+    ]);
+  });
+
+  it("前の手順から値が変わった変数だけに印を付ける（変わらない変数には付けない）", () => {
+    const prev = step({ i: "1", gokei: "0" });
+    const now = step({ i: "1", gokei: "72" });
+    expect(stepVariables(now, prev)).toEqual([
+      { name: "i", value: "1", changed: false },
+      { name: "gokei", value: "72", changed: true },
+    ]);
+  });
+
+  it("前の手順にはなく、新しく現れた変数にも印を付ける", () => {
+    const prev = step({ tensu: "{72, 85}" });
+    const now = step({ tensu: "{72, 85}", i: "未定義", gokei: "0" });
+    expect(stepVariables(now, prev).map((v) => [v.name, v.changed])).toEqual([
+      ["tensu", false],
+      ["i", true],
+      ["gokei", true],
+    ]);
+  });
+
+  it("実際の実行のトレースで、comparisonRows と組み合わせて使える（見本の「合計と平均」の最初の3手順）", () => {
+    const trace = traceOf(
+      ["整数型の配列: tensu ← {72, 85}", "整数型: i, gokei ← 0", "for (i を 1 から tensuの要素数 まで 1 ずつ増やす)", "  gokei ← gokei + tensu[i]", "endfor"].join("\n"),
+    );
+    const rows = comparisonRows(trace);
+    const changedAt = (n: number) =>
+      stepVariables(trace[n], rows[n] === undefined ? undefined : trace[rows[n]])
+        .filter((v) => v.changed)
+        .map((v) => v.name);
+    expect(changedAt(0)).toEqual([]); //            1行目：比べる相手がない
+    expect(changedAt(1)).toEqual(["i", "gokei"]); // 2行目：i と gokei が新しく現れた
+    expect(changedAt(2)).toEqual(["i"]); //          3行目（for）：i が 1 になった
+    expect(changedAt(3)).toEqual(["gokei"]); //      4行目：gokei が 72 になった
+  });
+});
+
+describe("varChanged：ある変数の値が変わったか", () => {
+  it("この手順で見えていない変数は、変わったことにしない", () => {
+    expect(varChanged(step({ x: "1" }), step({}), "x")).toBe(false);
+  });
+});
+
+describe("whereLabel：「どこ」に出す文字", () => {
+  it("主プログラムは「主」、手続の中は「名前（◯段目）」、くわしい情報がなければ「主」", () => {
+    expect(whereLabel({ line: 1, vars: {}, proc: null, depth: 0 })).toBe("主");
+    expect(whereLabel({ line: 1, vars: {}, proc: "gcd", depth: 2 })).toBe("gcd（2段目）");
+    expect(whereLabel(step({}))).toBe("主");
   });
 });

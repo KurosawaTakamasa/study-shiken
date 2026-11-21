@@ -16,6 +16,10 @@
        色が見分けにくい人や、読み上げソフトを使う人にも伝わるように、色だけに頼らず太字にし、
        画面には見えない「（変わった）」の文字（sr-only）も付けます。
 
+  ■ ステップ実行とつなぐ（2026-11-21 に追加）
+    onSelectStep を渡すと、各行の「順番」がボタンになり、押すとステップ実行（TraceStepper.tsx）が
+    その手順に移ります。表で気になった行から、プログラムの欄の ▶ と変数の一覧で、その時点を見直せるようにするためです。
+
   「どこ」の列の情報は、実行エンジンに traceDetail: true を渡したときだけ届きます（shared/pseudo/types.ts の TraceStep）。
   届いていないとき（depth がない）は、「どこ」の列を出さず、値の変化だけを、どの行も前の行と比べて印を付けます。
 
@@ -30,7 +34,8 @@
 import { useMemo, useState } from "react";
 
 import type { TraceStep } from "../../../shared/pseudo";
-import { comparisonRows } from "@/lib/playground-trace";
+// whereLabel・varChanged は、ステップ実行（TraceStepper.tsx）と同じ決まりで印を付けるために、共通の関数にしてある
+import { comparisonRows, varChanged, whereLabel } from "@/lib/playground-trace";
 import { PAGE_SIZE, ShowMore } from "./ShowMore";
 
 /**
@@ -49,36 +54,27 @@ const MAX_INDENT_DEPTH = 6;
 const STICKY = "sticky z-10";
 
 /**
- * 「どこ」の列に出す文字を作る。
- *
- * @param step トレースの1行
- * @returns 主プログラムなら「主」、手続・関数の中なら「gcd（2段目）」のような文字
- */
-function whereLabel(step: TraceStep): string {
-  if (step.proc === null || step.proc === undefined || step.depth === undefined || step.depth === 0) return "主";
-  return `${step.proc}（${step.depth}段目）`;
-}
-
-/**
- * セルの値が、比べる相手の行から変わったか（または、相手の行にはなく新しく現れたか）。
- *
- * @param prev 比べる相手の行（同じ呼出しの中で、1つ前に記録した行。src/lib/playground-trace.ts の comparisonRows）
- * @param step この行
- * @param name 変数の名前（列）
- */
-function changedFrom(prev: TraceStep, step: TraceStep, name: string): boolean {
-  const now = step.vars[name];
-  if (now === undefined) return false; // この行で見えていない変数（空欄のセル）は、印を付けない
-  return prev.vars[name] !== now;
-}
-
-/**
  * トレース表：実行した行ごとに、変数の値を表にする（変数が列）。
  *
  * @param props.trace 実行した行ごとの変数の値（実行エンジンの trace。traceDetail: true で実行したものなら「どこ」の列も出す）
  * @param props.truncated 実行エンジンが記録を打ち切ったら true
+ * @param props.onSelectStep 行の「順番」を押したときに呼ぶ関数（その手順の番号〈0 から数える〉を渡す）。
+ *        渡されたときだけ「順番」をボタンにして、ステップ実行（TraceStepper.tsx）をその手順に移せるようにする。
+ *        省略できる（渡さなければ、今までどおりのただの表）
+ * @param props.currentStep ステップ実行で、いま見ている手順の番号（0 から数える）。その行の「順番」に ▶ を付ける。
+ *        省略できる（ステップ実行を開いていないとき）
  */
-export function TraceTable({ trace, truncated }: { trace: TraceStep[]; truncated: boolean }) {
+export function TraceTable({
+  trace,
+  truncated,
+  onSelectStep,
+  currentStep,
+}: {
+  trace: TraceStep[];
+  truncated: boolean;
+  onSelectStep?: (index: number) => void;
+  currentStep?: number;
+}) {
   // useState ＝ 画面に覚えさせておく値。いま何行まで表示しているかを覚え、「続きを表示」で増やす
   const [shown, setShown] = useState(PAGE_SIZE);
 
@@ -157,9 +153,40 @@ export function TraceTable({ trace, truncated }: { trace: TraceStep[]; truncated
               const baseIndex = baseRows[i];
               const prev = baseIndex === undefined ? undefined : trace[baseIndex];
               const depth = step.depth ?? 0;
+              const isCurrent = i === currentStep;
               return (
-                <tr key={i} className="border-b border-line last:border-b-0">
-                  <td className={`${STICKY} left-0 w-14 min-w-14 bg-paper px-2 py-1 text-sub`}>{i + 1}</td>
+                <tr
+                  key={i}
+                  className="border-b border-line last:border-b-0"
+                  // aria-current ＝ 「いま見ている手順はこの行」と、読み上げソフトに伝える属性
+                  aria-current={isCurrent ? "step" : undefined}
+                  data-testid="trace-row"
+                >
+                  <td className={`${STICKY} left-0 w-14 min-w-14 bg-paper text-sub ${onSelectStep ? "p-0" : "px-2 py-1"}`}>
+                    {onSelectStep ? (
+                      /*
+                        「順番」を押すと、ステップ実行がその手順に移る（プログラムの欄のその行に ▶ が付く）。
+                        表の行（<tr>）そのものを押せるようにするのではなく、中にふつうの <button> を置きます。
+                        <tr> に onClick を付けても、キーボード（Tab・Enter）では選べず、読み上げソフトにも
+                        「押せるもの」と伝わらないためです。
+                        aria-label は「12番目の手順へ移る」のように、画面に見える数字（12）を含めます
+                        （見えている文字と読み上げの名前がずれると、音声で操作する人が押せなくなるため）。
+                      */
+                      <button
+                        type="button"
+                        onClick={() => onSelectStep(i)}
+                        aria-label={`${i + 1}番目の手順へ移る`}
+                        className={`min-h-8 w-full px-2 py-1 text-left underline underline-offset-2 hover:text-navy focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-sel ${
+                          isCurrent ? "bg-sel font-bold text-white no-underline hover:text-white" : ""
+                        }`}
+                      >
+                        {/* いま見ている手順には ▶ を付ける（色だけでなく、記号でも分かるように） */}
+                        {isCurrent ? `▶${i + 1}` : i + 1}
+                      </button>
+                    ) : (
+                      i + 1
+                    )}
+                  </td>
                   <td className={`${STICKY} left-14 w-12 min-w-12 bg-paper px-2 py-1 font-bold`}>{step.line}</td>
                   {hasWhere && (
                     <td
@@ -172,7 +199,7 @@ export function TraceTable({ trace, truncated }: { trace: TraceStep[]; truncated
                     </td>
                   )}
                   {columns.map((name) => {
-                    const changed = prev !== undefined && changedFrom(prev, step, name);
+                    const changed = prev !== undefined && varChanged(prev, step, name);
                     return (
                       // その行の時点で見えていない変数（別の手続の中の変数など）は、空欄にする。
                       // 値が変わったセルは、太字＋背景色（付箋と同じ accent の色を薄くしたもの）で目立たせる。
