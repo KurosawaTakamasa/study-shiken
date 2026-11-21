@@ -10,7 +10,8 @@
     2. 範囲の外の値（時間 1441・-1・1.5、1001文字のメモ、気分 "great"、明日、366日前、月 "2026-13"）は断られ、
        DB に何も残らない
     3. 時間・気分・メモを全部空にして保存すると、その日の日記が消える
-    4. ほかの人の日記は読めない（getMyStudyDiary にも、StudyDiary の get・list にも出ない）
+    4. ほかの人の日記は読めない（getMyStudyDiary にも、StudyDiary の get・list・索引の API にも出ない）。
+       同じ日付で保存しても、ほかの人の日記は書き換わらない
     5. ゲストは2つの API を呼べない。StudyDiary を画面から直接作る・書き換える・消す API はない
     6. 問題を1問解く（submitSingle）と、その日の「解いた問題」が1増える。
        練習のセットを提出する（submitAttempt）と、セットの問題の数だけ増える
@@ -241,6 +242,38 @@ describe("4. ほかの人の日記は読めない", () => {
     expect(got.data ?? null).toBeNull();
     const listed = await client.models.StudyDiary.list({ authMode: "userPool" });
     expect((listed.data ?? []).filter((d) => d.userId === a.sub)).toEqual([]);
+  });
+
+  /*
+    索引（GSI）を使う読み方は、get・list とは別の API（listStudyDiaryByUserIdAndDate）として作られます。
+    この API は「userId を引数で受け取る」ので、B が A の sub を入れて呼べてしまいます。
+    認可ルール（ownerDefinedIn("userId")）は、DynamoDB から読んだあとの結果を「ログインした本人の分だけ」に
+    しぼるので、A の日記は返らないはずです。それを本物の AppSync で確かめます
+    （get・list だけ確かめて、この入口を見落とすと、ここから他人の日記がもれるおそれがあるため）。
+  */
+  it("B が索引の API（listStudyDiaryByUserIdAndDate）に A の userId を入れても、A の日記は出ない", async () => {
+    await loginAs(b);
+    const res = await client.models.StudyDiary.listStudyDiaryByUserIdAndDate(
+      { userId: a.sub },
+      { authMode: "userPool" },
+    );
+    // 断られる（errors が返る）か、空の一覧が返るか、のどちらでもよい。A の日記が1件でも出たら失敗
+    expect((res.data ?? []).filter((d) => d?.userId === a.sub)).toEqual([]);
+  });
+
+  /*
+    saveStudyDiary は、書く相手をログイン情報（sub）だけで決めます（引数に userId はない）。
+    そのため B が A と同じ日付で保存しても、B の日記ができるだけで、A の日記は変わらないはずです。
+    管理者の権限で DB を直接読んで、A の日記が元のままであることを確かめます。
+  */
+  it("B が同じ日付で保存しても、A の日記は書き換わらない（B 自身の日記ができる）", async () => {
+    const today = jstDate(new Date());
+    await loginAs(b);
+    await save({ date: today, minutes: 99, memo: "B の日記" });
+    expect((await readDiary(a.sub, today))?.memo).toBe("A の日記");
+    expect((await readDiary(b.sub, today))?.memo).toBe("B の日記");
+    // あとのテストに B の日記が残らないように消す（3つとも空で保存すると消える）
+    expect(await save({ date: today })).toBeNull();
   });
 
   it("A 本人は client.models.StudyDiary.get で自分の日記を読める", async () => {

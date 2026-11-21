@@ -625,6 +625,12 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
     - 03-features.md：11-3 を実装に合わせた（aria-pressed にした理由、保存した内容を出してから「書き直す」、0問のときの2つの文、上のフォーカス・失敗の文など）。4-2 にマイページの並び（連続学習日数の直後に学習日記）を書き足した
     - テストを足した：結合テストに「練習を提出すると、解いた問題がセットの問題の数だけ増える」。E2E に「結果画面から来たとき、解いた問題がセットの問題の数だけ増える」「前の日の受験の『日記に書く』で前の日が開く」「全部空にして消す」「空のまま保存」「保存の失敗（通信・サーバーの理由。page.route）」「時間に 1e」「キーボードだけで保存・書き直す・やめる」「カレンダーで選ぶと見出しにフォーカス」「ログインしての axe（入力欄・保存した内容・375px）」
     - 確認：lint・build 通過。単体テストは parser.test.ts の1本（別の作業中の content/questions の書きかけ）を除いて通過。sandbox に反映して、結合テスト `study-diary.test.ts`・`delete-account.test.ts` が通過、E2E `diary.spec.ts`（16本）・`mypage.spec.ts`・`a11y.spec.ts` が通過（mypage.spec.ts の1本は、まとめて流したときに1度だけ時間の都合で落ち、単独とファイルごとのやり直しでは通過）
+  - 通しの確認（2026-11-21、sandbox）
+    - `npx ampx sandbox --once` で今のバックエンドを sandbox に反映（getStudyDiary・saveStudyDiary の Lambda が更新。amplify_outputs.json は .gitignore で Git に入らないことを確認）
+    - 結合テスト：`npx vitest run --config vitest.integration.config.mts tests/integration/study-diary.test.ts tests/integration/delete-account.test.ts tests/integration/streak.test.ts tests/integration/mypage.test.ts` → 4ファイル 53本が通過
+    - 2人の利用者（study-diary-a・b）で「本人以外は読めない」を確かめるテストを2本足した：B が索引の API `listStudyDiaryByUserIdAndDate` に A の userId を入れても A の日記は出ない（userId を引数で受け取る入口なので、get・list とは別に確かめる）／B が同じ日付で保存しても A の日記は書き換わらず、B の日記ができる。study-diary.test.ts は 21本すべて通過
+    - E2E：`npx playwright test tests/e2e/diary.spec.ts tests/e2e/mypage.spec.ts tests/e2e/streak.spec.ts tests/e2e/account-delete.spec.ts` → 23本すべて通過
+    - 本番への反映は、dev → main に入れたときに Amplify Hosting が行う（sandbox には反映済み、dev・本番はまだ）
 
 ## 2026-11-21 擬似言語の実行環境の拡充
 
