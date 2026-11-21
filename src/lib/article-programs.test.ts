@@ -13,7 +13,14 @@ import { describe, expect, it } from "vitest";
 
 import { runPseudo, type RunResult } from "../../shared/pseudo";
 
-import { BUS_STOP_PROGRAM, OPEN_BOX_PROGRAM, TICKET_QUEUE_PROGRAM } from "./article-programs";
+import {
+  BUS_STOP_PROGRAM,
+  OPEN_BOX_PROGRAM,
+  PLANT_CLASS_PROGRAM,
+  ROAD_NEIGHBORS_PROGRAM,
+  TICKET_QUEUE_PROGRAM,
+  TREE_VISIT_PROGRAM,
+} from "./article-programs";
 
 /** 行の配列を、1つのプログラムの文字にする */
 const source = (lines: readonly string[]) => lines.join("\n");
@@ -198,5 +205,208 @@ describe("スタック・キュー・連結リストの記事の例題2（停留
 
   it("リストが空のときに show を呼ぶと、何も出力しない（while の条件が最初から偽）", () => {
     expect(runOk(program, "show").output).toEqual([]);
+  });
+});
+
+describe("クラスの記事の例題（鉢植えのクラス Plant）", () => {
+  const program = source(PLANT_CLASS_PROGRAM);
+  /** main の最後の出力の行。読みまちがいを再現するときに、この行を書きかえる */
+  const OUTPUT_LINE = "  p.height と p.times と q.height と q.times をこの順に出力する";
+
+  it("main の出力は 8, 2, 9, 1（p.height・p.times・q.height・q.times。答えのア）", () => {
+    expect(runOk(program, "main").output).toEqual(["8", "2", "9", "1"]);
+  });
+
+  it("インスタンスの表：main の各行のあとの p と q の中身", () => {
+    const result = runPseudo(program, { entry: { name: "main", args: [] } });
+    if (!result.ok) throw new Error(result.error.message);
+    // main の15〜19行目を実行したあとの p・q（トレースの1行は「その行を実行したあと」の値）
+    const rows = result.trace.filter((s) => s.line >= 15 && s.line <= 19).map((s) => [s.line, s.vars.p, s.vars.q]);
+    expect(rows).toEqual([
+      [15, 'Plant{name: "トマト", height: 5, times: 0}', undefined],
+      [16, 'Plant{name: "トマト", height: 5, times: 0}', 'Plant{name: "バジル", height: 3, times: 0}'],
+      [17, 'Plant{name: "トマト", height: 7, times: 1}', 'Plant{name: "バジル", height: 3, times: 0}'],
+      [18, 'Plant{name: "トマト", height: 7, times: 1}', 'Plant{name: "バジル", height: 9, times: 1}'],
+      [19, 'Plant{name: "トマト", height: 8, times: 2}', 'Plant{name: "バジル", height: 9, times: 1}'],
+    ]);
+  });
+
+  it("コンストラクタの7行目（name ← s）を実行した時点では、times は 0（宣言の ← 0）、height は未定義（8行目で決まる）", () => {
+    const result = runPseudo(program, { entry: { name: "main", args: [] } });
+    if (!result.ok) throw new Error(result.error.message);
+    const first = result.trace.find((s) => s.line === 7);
+    expect(first?.vars.times).toBe("0");
+    expect(first?.vars.height).toBe("未定義");
+  });
+
+  it("メンバ変数を、インスタンスで共有する1つの変数（大域変数）だと読むと、12, 3, 12, 3（選択肢イ）", () => {
+    // クラスをやめて、メンバ変数を大域変数に、コンストラクタとメソッドをふつうの手続にした形
+    const shared = [
+      "大域: 文字列型: name",
+      "大域: 整数型: height",
+      "大域: 整数型: times ← 0",
+      "○init(文字列型: s, 整数型: h)",
+      "  name ← s",
+      "  height ← h",
+      "○grow(整数型: g)",
+      "  height ← height ＋ g",
+      "  times ← times ＋ 1",
+      "○main()",
+      '  init("トマト", 5)',
+      '  init("バジル", 3)',
+      "  grow(2)",
+      "  grow(6)",
+      "  grow(1)",
+      "  height と times と height と times をこの順に出力する",
+    ].join("\n");
+    expect(runOk(shared, "main").output).toEqual(["12", "3", "12", "3"]);
+  });
+
+  it("times だけを共有だと読むと 8, 3, 9, 3（選択肢ウ）", () => {
+    const sharedTimes = replaceOnce(
+      replaceOnce(replaceOnce(program, "  整数型: times ← 0     // grow を呼んだ回数\n", ""), "クラス: Plant", "大域: 整数型: times ← 0\n\nクラス: Plant"),
+      OUTPUT_LINE,
+      "  p.height と times と q.height と times をこの順に出力する",
+    );
+    expect(runOk(sharedTimes, "main").output).toEqual(["8", "3", "9", "3"]);
+  });
+
+  it("コンストラクタで決まる height を見落として 0 から始めると、3, 2, 6, 1（選択肢エ）", () => {
+    const noCtorHeight = replaceOnce(
+      replaceOnce(program, "    height ← h\n", ""),
+      "  整数型: height        // 高さ（cm）",
+      "  整数型: height ← 0",
+    );
+    expect(runOk(noCtorHeight, "main").output).toEqual(["3", "2", "6", "1"]);
+  });
+
+  it("同じインスタンスを指す2つの変数：r ← p のあとの r.grow(5) で、p.height も 13、p.times も 3 になる（q は 9 のまま）", () => {
+    const alias = replaceOnce(
+      program,
+      OUTPUT_LINE,
+      "  Plant: r ← p\n  r.grow(5)\n  p.height と r.height と p.times と q.height をこの順に出力する",
+    );
+    expect(runOk(alias, "main").output).toEqual(["13", "13", "3", "9"]);
+  });
+
+  it("未定義の参照：インスタンスを入れていない変数のメソッドを呼ぶと、その行でエラーになる", () => {
+    const undef = replaceOnce(program, OUTPUT_LINE, "  Plant: s\n  s.grow(1)");
+    const result = runPseudo(undef, { entry: { name: "main", args: [] } });
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.error.line).toBe(21); // s.grow(1) の行
+      expect(result.error.message).toContain("未定義");
+    }
+  });
+
+  it("初めの値がないと：times の「← 0」を消すと、最初の grow で未定義に 1 を足そうとしてエラーになる", () => {
+    const noInit = replaceOnce(program, "times ← 0 ", "times ");
+    const result = runPseudo(noInit, { entry: { name: "main", args: [] } });
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error.line).toBe(12); // times ← times ＋ 1 の行
+  });
+});
+
+describe("二分木・グラフの記事の例題1（配列で表した二分木）", () => {
+  const program = source(TREE_VISIT_PROGRAM);
+
+  it("visit(1) の出力は S, Q, T, P, R, U（通りがけ順。答えのイ）", () => {
+    expect(runOk(program, "visit", [1]).output).toEqual(["S", "Q", "T", "P", "R", "U"]);
+  });
+
+  it("呼出しの表：visit を呼ぶ k の順と、出力する k の順", () => {
+    const result = runPseudo(program, { entry: { name: "visit", args: [1] }, traceDetail: true });
+    if (!result.ok) throw new Error(result.error.message);
+    // 4行目（配列の外かどうか）を調べた順 ＝ visit を呼んだ順
+    expect(result.trace.filter((s) => s.line === 4).map((s) => s.vars.k)).toEqual([
+      "1", "2", "4", "8", "9", "5", "10", "11", "3", "6", "7", "14", "15",
+    ]);
+    // 5行目（配列の外で戻る）と 8行目（空の文字列で戻る）
+    expect(result.trace.filter((s) => s.line === 5).map((s) => s.vars.k)).toEqual(["8", "9", "10", "11", "14", "15"]);
+    expect(result.trace.filter((s) => s.line === 8).map((s) => s.vars.k)).toEqual(["6"]);
+    // 11行目（出力）の k の順
+    expect(result.trace.filter((s) => s.line === 11).map((s) => s.vars.k)).toEqual(["4", "2", "5", "1", "3", "7"]);
+  });
+
+  it("配列の順にそのまま読むと P, Q, R, S, T, U（選択肢ア）", () => {
+    const inOrder = TREE_VISIT_PROGRAM[0].match(/"[^"]*"/g)!.map((t) => t.slice(1, -1)).filter((t) => t !== "");
+    expect(inOrder).toEqual(["P", "Q", "R", "S", "T", "U"]);
+  });
+
+  it("出力の行を呼出しの前に置くと P, Q, S, T, R, U（行きがけ順。選択肢ウ）、後ろに置くと S, T, Q, U, R, P（帰りがけ順。選択肢エ）", () => {
+    const pre = replaceOnce(program, "  visit(2 × k)\n  tree[k] を出力する\n", "  tree[k] を出力する\n  visit(2 × k)\n");
+    expect(runOk(pre, "visit", [1]).output).toEqual(["P", "Q", "S", "T", "R", "U"]);
+    const post = replaceOnce(program, "  tree[k] を出力する\n  visit(2 × k ＋ 1)", "  visit(2 × k ＋ 1)\n  tree[k] を出力する");
+    expect(runOk(post, "visit", [1]).output).toEqual(["S", "T", "Q", "U", "R", "P"]);
+  });
+
+  it("子がないときの値：空の文字列の確かめ（7〜9行目）がないと、R の前に空の文字列が出力される", () => {
+    const noEmpty = replaceOnce(program, '  if (tree[k] ＝ "")       // 空の文字列：節がない\n    return\n  endif\n', "");
+    expect(runOk(noEmpty, "visit", [1]).output).toEqual(["S", "Q", "T", "P", "", "R", "U"]);
+  });
+
+  it("配列の外の確かめ（4〜6行目）がないと、葉の子（要素番号8）を読もうとしてエラーになる", () => {
+    const noRange = replaceOnce(program, "  if (k ＞ treeの要素数)   // 配列の外：節がない\n    return\n  endif\n", "");
+    const result = runPseudo(noRange, { entry: { name: "visit", args: [1] } });
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error.message).toContain("範囲の外");
+  });
+
+  it("要素番号が0から始まるときは、根が0、子は 2k ＋ 1 と 2k ＋ 2 になり、出力は同じ", () => {
+    const zeroBased = replaceOnce(
+      replaceOnce(program, "k ＞ treeの要素数", "k ＞ treeの要素数 － 1"),
+      "  visit(2 × k)\n  tree[k] を出力する\n  visit(2 × k ＋ 1)",
+      "  visit(2 × k ＋ 1)\n  tree[k] を出力する\n  visit(2 × k ＋ 2)",
+    );
+    const result = runPseudo(zeroBased, { entry: { name: "visit", args: [0] }, arrayBase: 0 });
+    if (!result.ok) throw new Error(result.error.message);
+    expect(result.output).toEqual(["S", "Q", "T", "P", "R", "U"]);
+  });
+});
+
+describe("二分木・グラフの記事の例題2（隣接行列）", () => {
+  const program = source(ROAD_NEIGHBORS_PROGRAM);
+
+  it("neighbors(3) の出力は 2, 4, 5、戻り値は 3（答えのア）", () => {
+    const result = runOk(program, "neighbors", [3]);
+    expect(result.output).toEqual(["2", "4", "5"]);
+    expect(result.returnValue).toBe(3);
+  });
+
+  it("ほかの地点：neighbors(1) は 2, 4 で 2、neighbors(4) は 1, 3 で 2", () => {
+    const one = runOk(program, "neighbors", [1]);
+    expect([one.output, one.returnValue]).toEqual([["2", "4"], 2]);
+    const four = runOk(program, "neighbors", [4]);
+    expect([four.output, four.returnValue]).toEqual([["1", "3"], 2]);
+  });
+
+  it("向きのない辺なので、road[i, j] と road[j, i] はどれも同じ値（行列が対称）", () => {
+    const check = `${program}\n\n○整数型: asymmetric()\n  整数型: i, k\n  整数型: d ← 0\n  for (i を 1 から roadの行数 まで 1 ずつ増やす)\n    for (k を 1 から roadの列数 まで 1 ずつ増やす)\n      if (road[i, k] ≠ road[k, i])\n        d ← d ＋ 1\n      endif\n    endfor\n  endfor\n  return d`;
+    expect(runOk(check, "asymmetric").returnValue).toBe(0);
+  });
+
+  it("トレース表：j が 1〜5 のときの road[3, j] と c", () => {
+    const result = runPseudo(program, { entry: { name: "neighbors", args: [3] } });
+    if (!result.ok) throw new Error(result.error.message);
+    // 11行目（if の条件を調べる）に来たときの j と c
+    expect(result.trace.filter((s) => s.line === 11).map((s) => [s.vars.j, s.vars.c])).toEqual([
+      ["1", "0"], ["2", "0"], ["3", "1"], ["4", "1"], ["5", "2"],
+    ]);
+  });
+
+  it("番号ではなく行列の値を出力すると 0, 1, 0, 1, 1（選択肢イ）", () => {
+    const values = replaceOnce(program, "    if (road[v, j] ＝ 1)\n      j を出力する\n", "    road[v, j] を出力する\n    if (road[v, j] ＝ 1)\n");
+    expect(runOk(values, "neighbors", [3]).output).toEqual(["0", "1", "0", "1", "1"]);
+  });
+
+  it("c ← c ＋ 1 を if の外で数えると、戻り値は 5（選択肢ウ）", () => {
+    const outside = replaceOnce(program, "      c ← c ＋ 1\n    endif\n", "    endif\n    c ← c ＋ 1\n");
+    const result = runOk(outside, "neighbors", [3]);
+    expect([result.output, result.returnValue]).toEqual([["2", "4", "5"], 5]);
+  });
+
+  it("地点の番号を0から数えると思いこむと 1, 3, 4（選択肢エ）", () => {
+    const shifted = replaceOnce(program, "      j を出力する", "      j － 1 を出力する");
+    expect(runOk(shifted, "neighbors", [3]).output).toEqual(["1", "3", "4"]);
   });
 });

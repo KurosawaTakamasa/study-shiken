@@ -1,9 +1,11 @@
 /*
   ================================================================
-  解説記事の例題のプログラム（再帰の記事・スタックとキューと連結リストの記事）
+  解説記事の例題のプログラム（再帰・スタックとキューと連結リスト・クラス・二分木とグラフの記事）
   ================================================================
-  記事「科目Bの再帰の読み方」（src/app/articles/kamoku-b-recursion/page.tsx）と
-  「科目Bのスタック・キュー・連結リスト」（src/app/articles/kamoku-b-data-structures/page.tsx）で使う、
+  記事「科目Bの再帰の読み方」（src/app/articles/kamoku-b-recursion/page.tsx）、
+  「科目Bのスタック・キュー・連結リスト」（src/app/articles/kamoku-b-data-structures/page.tsx）、
+  「科目Bのクラス（オブジェクト指向）の読み方」（src/app/articles/kamoku-b-class/page.tsx）、
+  「科目Bの二分木・グラフの読み方」（src/app/articles/kamoku-b-tree-graph/page.tsx）で使う、
   記事専用の例題のプログラムを置いておくファイルです。
 
   ■ 記事のファイルではなく、ここに書く理由
@@ -125,4 +127,92 @@ export const BUS_STOP_PROGRAM: readonly string[] = [
   "  first ← first.next   // 先頭の要素を外す",
   '  addLast("公園")',
   "  show()",
+];
+
+/*
+  ---------------- クラスの記事の例題 ----------------
+  鉢植えの植物を表すクラス Plant です。name は名前、height は高さ（cm）、times は grow を呼んだ回数です。
+  height はコンストラクタで決まり、times は宣言のところの「← 0」で決まります（初めの値の決まり方が2通りあることを見せるため）。
+  main では、インスタンスを2つ（p と q）作り、それぞれの grow を呼びます。
+  main の出力は 8, 2, 9, 1（p.height、p.times、q.height、q.times の順）。
+  メンバ変数はインスタンスごとに別の箱なので、q.grow(6) は p の値を変えません（記事の大事な点）。
+
+  クラスの宣言「クラス: Plant」は、このサイトの擬似言語を動かすページで使える書き方（shared/pseudo/parser.ts の parseClass）で、
+  IPA の記述形式にはありません。記事の本文でもそう書き、試験と同じく、クラスの説明を表でも示しています。
+*/
+export const PLANT_CLASS_PROGRAM: readonly string[] = [
+  "クラス: Plant",
+  "  文字列型: name",
+  "  整数型: height        // 高さ（cm）",
+  "  整数型: times ← 0     // grow を呼んだ回数",
+  "",
+  "  ○Plant(文字列型: s, 整数型: h)",
+  "    name ← s",
+  "    height ← h",
+  "",
+  "  ○grow(整数型: g)",
+  "    height ← height ＋ g",
+  "    times ← times ＋ 1",
+  "",
+  "○main()",
+  '  Plant: p ← Plant("トマト", 5)',
+  '  Plant: q ← Plant("バジル", 3)',
+  "  p.grow(2)",
+  "  q.grow(6)",
+  "  p.grow(1)",
+  "  p.height と p.times と q.height と q.times をこの順に出力する",
+];
+
+/*
+  ---------------- 二分木・グラフの記事の例題1 ----------------
+  二分木を、文字列型の配列 tree に「根を要素番号1、要素番号 k の節の左の子を 2k、右の子を 2k ＋ 1」の決まりで入れたものです。
+  節がない位置には空の文字列 "" を入れています（要素番号6：R には左の子がない）。
+  手続 visit は「左の部分木 → 自分 → 右の部分木」の順に出力します（通りがけ順）。visit(1) の出力は S, Q, T, P, R, U。
+
+  ■ 子から親を求める式を、記事に書かない理由
+    「親の要素番号を求める式」は、配信専用の問題（sns-0103）の空欄の答えになっています。
+    記事で説明すると、その問題の答えが解く前に分かってしまうので、記事では「親から子」の対応だけを書きます。
+*/
+export const TREE_VISIT_PROGRAM: readonly string[] = [
+  '大域: 文字列型の配列: tree ← {"P", "Q", "R", "S", "T", "", "U"}',
+  "",
+  "○visit(整数型: k)",
+  "  if (k ＞ treeの要素数)   // 配列の外：節がない",
+  "    return",
+  "  endif",
+  '  if (tree[k] ＝ "")       // 空の文字列：節がない',
+  "    return",
+  "  endif",
+  "  visit(2 × k)",
+  "  tree[k] を出力する",
+  "  visit(2 × k ＋ 1)",
+];
+
+/*
+  ---------------- 二分木・グラフの記事の例題2 ----------------
+  5つの地点を結ぶ道（向きのない辺）を、隣接行列 road（整数型の二次元配列）で表したものです。
+  road[i, j] は、地点 i と地点 j を結ぶ道があれば 1、なければ 0。向きがないので road[i, j] と road[j, i] は同じ値です。
+  関数 neighbors は、地点 v と道でつながっている地点の番号を小さい順に出力し、その数を返します。
+  neighbors(3) の出力は 2, 4, 5、戻り値は 3。
+
+  ■ 数え方を「if で 1 のときだけ c を1増やす」形にしている理由
+    「行列の値をそのまま足していく」形は、問題プールの問題（alg-0039）の空欄の答えに近いので、使わないことにしました。
+*/
+export const ROAD_NEIGHBORS_PROGRAM: readonly string[] = [
+  "大域: 整数型の二次元配列: road ← {{0, 1, 0, 1, 0},",
+  "                                  {1, 0, 1, 0, 1},",
+  "                                  {0, 1, 0, 1, 1},",
+  "                                  {1, 0, 1, 0, 0},",
+  "                                  {0, 1, 1, 0, 0}}",
+  "",
+  "○整数型: neighbors(整数型: v)",
+  "  整数型: j",
+  "  整数型: c ← 0",
+  "  for (j を 1 から roadの列数 まで 1 ずつ増やす)",
+  "    if (road[v, j] ＝ 1)",
+  "      j を出力する",
+  "      c ← c ＋ 1",
+  "    endif",
+  "  endfor",
+  "  return c",
 ];
