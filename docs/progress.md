@@ -682,7 +682,9 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - 100問の status を draft に戻し、再検証のバッチ `batch-20261121-14`〜`-23`（01〜10 と同じ問題を順に）を作った
   - 確認：100問のうち work/*.py がある92本をすべて `uv run --project tools/verify python` で実行して通過。100問を一時的に verified にした状態で `npm run content:check` エラーなし・`npm run test` 803本すべて通過。draft に戻した今は、draft がセットのプールに入らないため、content:check が mock-12〜16 についてエラー（22件）を出し、set-builder.test.ts の本物の sets.json のテスト3本が落ちる（再検証で verified に戻れば消える）。content:check には記号ごとの正解の数の表がないので、分布は上のとおりスクリプトで数えた
 - 2026-11-21：バッチ14〜23 の再検証が全部合格。開発者の指示で `content:review` により100問を reviewed にした（問題プールは320問すべて reviewed）。
-- 次にすること：dev・本番の DB に問題とセット（46個）を投入し、main に反映する（開発者の指示あり）
+- 2026-11-21 本番に反映（開発者の指示）：`npm run seed` で dev・本番の DB に問題320問・セット46個を投入（本番は Question・QuestionKey が320件、ExamSet が46件）。dev のビルド（ジョブ69）と dev のサイトでゲストの E2E を確かめてから、main に d10b470 まで早送り（main ジョブ26）。本番の画面で /mock に第12〜16回、/sets/mock-12・mock-16 が 200、記事の「全16回」、ゲストの E2E 64本が通過。IndexNow 送信（29件、200）。
+- 2026-11-21 SEO（インデックス登録）：Search Console の「検出 - 未登録 107・クロール済み - 未登録 88」を受け、開発者の決定で、解説が載る前の問題ページ（proxy で X-Robots-Tag: noindex, follow）とセットの開始画面（robots: noindex, follow）を noindex にして sitemap から外した（262件 → 29件）。/mock・/practice に各回の内訳と「選び方」を足した。dev に積んであった第12〜16回より先に出すため、93a8933 を main に cherry-pick（8ec3b9c、main ジョブ25）し、あとで dev に合流（d10b470）。
+  - 残り（開発者）：Search Console で sitemap の再送信、2つの一覧で「修正を検証」、主なページの URL 検査でインデックス登録のリクエスト。本番で学習日記を書いて読み直せることを手で確かめる。
 
 ## 2026-11-21 擬似言語の実行環境の拡充
 
