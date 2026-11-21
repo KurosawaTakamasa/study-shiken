@@ -25,7 +25,7 @@ import Link from "next/link";
 
 import { GUEST_SET_LIMIT } from "../../../shared/guest-access";
 import { Card } from "@/components/ui/Card";
-import { getArticle } from "@/lib/articles";
+import { pickArticlesForSubCategory } from "@/lib/articles";
 import { DIFFICULTY_GUIDE, SUB_CATEGORY_GUIDE } from "@/lib/single-guide";
 import {
   CATEGORIES,
@@ -77,14 +77,18 @@ function SubCategorySection() {
             <h3 className="mb-3 font-bold text-navy">{CATEGORY_LABELS[category]}</h3>
             <dl className="space-y-4">
               {SUB_CATEGORIES_BY_CATEGORY[category].map((sub) => {
-                const guide = SUB_CATEGORY_GUIDE[sub];
-                // getArticle は、一覧にない記事の名前だとエラーにする（記事の名前の打ちまちがいに、ビルドで気づける）
-                const article = guide.articleSlug ? getArticle(guide.articleSlug) : undefined;
+                /*
+                  解説記事は、問題のページの「この分野の解説記事」と同じ関数で1本だけ選ぶ。
+                  分野と記事のつながりを src/lib/articles.ts の1か所にまとめておき、ページによって違う記事を
+                  案内してしまわないようにするためです。合う記事がない分野（文字列処理など）にも、
+                  分野ごとの代わりの記事（アルゴリズムの解き方・セキュリティの記事）が必ず1本返ります。
+                */
+                const [article] = pickArticlesForSubCategory(sub, category, 1);
                 return (
                   <div key={sub}>
                     <dt className="font-bold">{SUB_CATEGORY_LABELS[sub]}</dt>
                     <dd className="mt-1 text-sm">
-                      <p>{guide.text}</p>
+                      <p>{SUB_CATEGORY_GUIDE[sub]}</p>
                       {article && (
                         <p className="mt-1">
                           解説記事：
