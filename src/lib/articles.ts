@@ -198,11 +198,21 @@ const FALLBACK_ARTICLE_BY_CATEGORY: Record<Category, string> = {
 };
 
 /**
+ * 「勉強の進め方」の記事（勉強法・勉強時間）。
+ * この2本も relatedSubCategories に「基礎・条件分岐・配列」を持っています（記事の中に、その分野の「今日の1問」を
+ * 並べるためです）。ただ、中身は特定の分野の解説ではないので、問題のページの「この分野の解説記事」では、
+ * 分野そのものを解説する記事（擬似言語の読み方・トレースなど）より後ろに回します。
+ * 前は ARTICLES の順のままだったので、「条件分岐・繰返し」の問題に「勉強法」と「勉強時間の目安」だけが並び、
+ * 見出しと中身が合っていませんでした（2026-11-21 のレビューで直した）。
+ */
+const STUDY_PLAN_ARTICLES: ReadonlySet<string> = new Set(["kamoku-b-study-method", "kamoku-b-study-time"]);
+
+/**
  * 問題の細かい分野（subCategory）に合う解説記事を選ぶ（問題のページの「この分野の解説記事」に使う）。
  *
- * ARTICLES のうち、relatedSubCategories にその分野を含む記事を、ARTICLES の順（読む順）で max 本まで返します。
- * ARTICLES の順にするのは、易しい記事（勉強法・擬似言語の読み方）が先に並び、問題を解いてつまずいた人が
- * 最初に読む記事として合っているからです。
+ * ARTICLES のうち、relatedSubCategories にその分野を含む記事を、max 本まで返します。
+ * 並べ方は「分野そのものを解説する記事」が先、「勉強の進め方」の記事（上の STUDY_PLAN_ARTICLES）が後で、
+ * それぞれの中では ARTICLES の順（読む順。易しい記事が先）です。
  * 合う記事が1本もないときは、分野（category）ごとの代わりの記事を1本返します（上の FALLBACK_ARTICLE_BY_CATEGORY）。
  *
  * 画面や日付に関係しない「純粋な関数」（同じ引数なら必ず同じ結果を返す関数）なので、単体テストで確かめられます。
@@ -213,7 +223,12 @@ const FALLBACK_ARTICLE_BY_CATEGORY: Record<Category, string> = {
  * @returns 記事の情報の配列（1本以上、max 本以下）
  */
 export function pickArticlesForSubCategory(subCategory: SubCategory, category: Category, max = 2): ArticleMeta[] {
-  const matched = ARTICLES.filter((a) => a.relatedSubCategories?.includes(subCategory)).slice(0, max);
+  const related = ARTICLES.filter((a) => a.relatedSubCategories?.includes(subCategory));
+  // 分野の解説の記事 → 勉強の進め方の記事、の順につなぐ（filter は元の並びを変えないので、それぞれは ARTICLES の順のまま）
+  const matched = [
+    ...related.filter((a) => !STUDY_PLAN_ARTICLES.has(a.slug)),
+    ...related.filter((a) => STUDY_PLAN_ARTICLES.has(a.slug)),
+  ].slice(0, max);
   if (matched.length > 0) return matched;
   // getArticle を通すので、代わりの記事の名前を打ちまちがえていたら、ここでエラーになって気づける
   return [getArticle(FALLBACK_ARTICLE_BY_CATEGORY[category])];

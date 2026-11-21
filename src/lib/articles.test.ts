@@ -243,9 +243,12 @@ describe("pickArticlesForSubCategory（問題の分野に合う記事を選ぶ�
   const slugsOf = (subCategory: Parameters<typeof pickArticlesForSubCategory>[0], category: "algorithm" | "security", max?: number) =>
     pickArticlesForSubCategory(subCategory, category, max).map((a) => a.slug);
 
-  it("分野が合う記事を、ARTICLES の順（読む順）で選ぶ", () => {
-    // 配列（array）は、勉強法・勉強時間・擬似言語・トレースの記事に入っている。先頭の2本が選ばれる
-    expect(slugsOf("array", "algorithm")).toEqual(["kamoku-b-study-method", "kamoku-b-study-time"]);
+  it("分野が合う記事を、分野の解説の記事 → 勉強の進め方の記事の順で選ぶ", () => {
+    // 配列（array）は、勉強法・勉強時間・擬似言語・トレースの記事に入っている。
+    // 分野の解説（擬似言語・トレース）が先なので、勉強法・勉強時間は選ばれない
+    expect(slugsOf("array", "algorithm")).toEqual(["kamoku-b-pseudocode", "kamoku-b-trace"]);
+    // 基礎（basic）は、分野の解説が擬似言語の記事だけなので、2本目は勉強の進め方の記事（勉強法）になる
+    expect(slugsOf("basic", "algorithm")).toEqual(["kamoku-b-pseudocode", "kamoku-b-study-method"]);
     // 再帰（recursion）は、トレースとアルゴリズムの記事
     expect(slugsOf("recursion", "algorithm")).toEqual(["kamoku-b-trace", "kamoku-b-algorithm"]);
     // 認証（auth）は、セキュリティの記事だけ
@@ -259,7 +262,7 @@ describe("pickArticlesForSubCategory（問題の分野に合う記事を選ぶ�
   });
 
   it("max を超えない（max を変えると、その数まで返す）", () => {
-    expect(slugsOf("array", "algorithm", 1)).toEqual(["kamoku-b-study-method"]);
+    expect(slugsOf("array", "algorithm", 1)).toEqual(["kamoku-b-pseudocode"]);
     expect(slugsOf("array", "algorithm", 3)).toHaveLength(3);
     for (const sub of ALGORITHM_SUB_CATEGORIES) {
       expect(slugsOf(sub, "algorithm").length, sub).toBeLessThanOrEqual(2);
