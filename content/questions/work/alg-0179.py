@@ -58,13 +58,13 @@ assert CORRECT == "62，100，67"
 CHOICES = {
     "ア": "62，98，67",
     "イ": "62，103，67",
-    "ウ": "62，100，67",
-    "エ": "67，100，72",
-    "オ": "72，100，72",
+    "ウ": "67，100，72",
+    "エ": "72，100，72",
+    "オ": "62，100，67",
 }
 assert main(assign_works=False) == CHOICES["ア"]  # 戻り値を代入しても b は変わらない，と考えた
 assert main(cap=False) == CHOICES["イ"]  # 上限の処理を見落とした
-assert main(by_ref="first") == CHOICES["エ"]  # 戻り値を使わない呼出しで a が書き換わる，と考えた
-assert main(by_ref="all") == CHOICES["オ"]  # 呼び出すたびに a が書き換わる，と考えた
+assert main(by_ref="first") == CHOICES["ウ"]  # 戻り値を使わない呼出しで a が書き換わる，と考えた
+assert main(by_ref="all") == CHOICES["エ"]  # 呼び出すたびに a が書き換わる，と考えた
 assert len(set(CHOICES.values())) == len(CHOICES)
-assert [k for k, val in CHOICES.items() if val == CORRECT] == ["ウ"]
+assert [k for k, val in CHOICES.items() if val == CORRECT] == ["オ"]

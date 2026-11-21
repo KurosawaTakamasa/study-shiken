@@ -59,13 +59,13 @@ V_ONE = brute(TOTAL, at_least_one=True)
 V_BOTH = count_ways(TOTAL, "total ÷ p の商 − 1", "rest ≧ 0")
 CHOICES = {
     "ア": ("total ÷ p の商 − 1", OK_B, V_MINUS),
-    "イ": (OK_A, "rest ≧ 0", V_ALL),
-    "ウ": (OK_A, OK_B, V_ONE),
-    "エ": (OK_A, OK_B, CORRECT),
-    "オ": ("total ÷ p の商 − 1", "rest ≧ 0", V_BOTH),
+    "イ": ("total ÷ p の商 − 1", "rest ≧ 0", V_BOTH),
+    "ウ": (OK_A, "rest ≧ 0", V_ALL),
+    "エ": (OK_A, OK_B, V_ONE),
+    "オ": (OK_A, OK_B, CORRECT),
 }
 VALUES = {c: v[2] for c, v in CHOICES.items()}
-assert VALUES == {"ア": 6, "イ": 27, "ウ": 2, "エ": 7, "オ": 26}
+assert VALUES == {"ア": 6, "イ": 26, "ウ": 27, "エ": 2, "オ": 7}
 assert len(set(VALUES.values())) == 5
 
 # 乱数で作った単価と金額で，別の方法と常に一致する a，b の組合せが正解だけであることを確かめる
@@ -75,4 +75,4 @@ TESTS = [(TOTAL, P, Q, R)] + [(random.randint(0, 60), random.randint(1, 9), rand
 good = {(a, b) for a in A for b in B
         if all(count_ways(t, a, b, p, q, r) == brute(t, p, q, r) for t, p, q, r in TESTS)}
 assert good == {(OK_A, OK_B)}
-assert [c for c, (a, b, v) in CHOICES.items() if (a, b) in good and v == CORRECT] == ["エ"]
+assert [c for c, (a, b, v) in CHOICES.items() if (a, b) in good and v == CORRECT] == ["オ"]

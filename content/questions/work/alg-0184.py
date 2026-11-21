@@ -68,12 +68,12 @@ CORRECT = add_fraction(*ARGS, trace=True)
 assert CORRECT == "7，15" == expected(*ARGS)
 
 CHOICES = {
-    "ア": (A_OK, B_BD, "14，30"),
-    "イ": (A_SUM, B_OK, "1，15"),
+    "ア": (A_SUM, B_OK, "1，15"),
+    "イ": (A_OK, B_BD, "14，30"),
     "ウ": (A_OK, B_OK, "7，60"),
-    "エ": (A_OK, B_OK, "7，15"),
-    "オ": (A_SWAP, B_OK, "3，5"),
-    "カ": (A_OK, B_OK, "1，4"),
+    "エ": (A_OK, B_OK, "1，4"),
+    "オ": (A_OK, B_OK, "7，15"),
+    "カ": (A_SWAP, B_OK, "3，5"),
 }
 # 誤りの選択肢の値が，どの誤りから来るかを確かめる
 assert add_fraction(*ARGS, eb=B_BD) == "14，30"  # 足す前の分母どうしの最大公約数で約分した
@@ -81,7 +81,7 @@ assert add_fraction(*ARGS, ea=A_SUM) == "1，15"  # 分子どうしをそのま�
 assert add_fraction(*ARGS, ea=A_SWAP) == "3，5"  # 掛ける相手を取り違えた
 assert (28 // gcd(28, 60), 60) == (7, 60)  # 約分を分子だけに行った（ウの c）
 g = gcd(1 + 3, 6 + 10)
-assert ((1 + 3) // g, (6 + 10) // g) == (1, 4)  # 分子どうし・分母どうしを足して約分した（カの c）
+assert ((1 + 3) // g, (6 + 10) // g) == (1, 4)  # 分子どうし・分母どうしを足して約分した（エの c）
 
 
 def always_right(ea, eb):
@@ -94,7 +94,7 @@ def always_right(ea, eb):
 
 
 ok = [k for k, (ea, eb, out) in CHOICES.items() if always_right(ea, eb) and out == CORRECT]
-assert ok == ["エ"], ok
+assert ok == ["オ"], ok
 for k, (ea, eb, out) in CHOICES.items():
     if (ea, eb) != (A_OK, B_OK):
         assert add_fraction(*ARGS, ea, eb) != CORRECT, k

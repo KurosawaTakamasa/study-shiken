@@ -46,9 +46,9 @@ assert (SP, ST) == (15, 36)
 CHOICES = {
     "ア": ("i − 1", "2 × i − 1", "15，36"),
     "イ": ("n − i", "i", "15，21"),
-    "ウ": ("n − i", "2 × i − 1", "21，36"),
-    "エ": ("n − i", "2 × i − 1", "15，36"),
-    "オ": ("n − i", "2 × i + 1", "15，48"),
+    "ウ": ("n − i", "2 × i + 1", "15，48"),
+    "エ": ("n − i", "2 × i − 1", "21，36"),
+    "オ": ("n − i", "2 × i − 1", "15，36"),
 }
 
 
@@ -58,9 +58,9 @@ def ok(a, b, c):
     return text4 == EXAMPLE4 and f"{sp}，{st}" == c
 
 
-assert [k for k, v in CHOICES.items() if ok(*v)] == ["エ"]
+assert [k for k, v in CHOICES.items() if ok(*v)] == ["オ"]
 # 誤りの選択肢の総数がどこから来るか
 assert pyramid(6, "i − 1", "2 × i − 1")[1:] == (15, 36)  # 逆向き（右が揃わない）形だが総数は同じ
 assert pyramid(6, "n − i", "i")[1:] == (15, 21)
 assert pyramid(6, "n − i", "2 × i + 1")[1:] == (15, 48)
-assert sum(6 - i + 1 for i in range(1, 7)) == 21  # ウ：空白を1個多く数えた場合（n − i + 1 の和）
+assert sum(6 - i + 1 for i in range(1, 7)) == 21  # エ：空白を1個多く数えた場合（n − i + 1 の和）

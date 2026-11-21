@@ -71,19 +71,19 @@ assert CORRECT == 26
 
 CHOICES = {
     "ア": ("d < r[k] × r[k]", OK_B, 17),
-    "イ": (OK_A, OK_B, 26),
-    "ウ": ("d ≦ r[k]", OK_B, 1),
-    "エ": ("abs(dx) + abs(dy) ≦ r[k]", OK_B, 16),
-    "オ": (OK_A, "k を 3 から 1 まで 1 ずつ減らす", 4),
-    "カ": (OK_A, OK_B, 17),
+    "イ": ("d ≦ r[k]", OK_B, 1),
+    "ウ": ("abs(dx) + abs(dy) ≦ r[k]", OK_B, 16),
+    "エ": (OK_A, "k を 3 から 1 まで 1 ずつ減らす", 4),
+    "オ": (OK_A, OK_B, 17),
+    "カ": (OK_A, OK_B, 26),
 }
-# 各選択肢の合計は，その選択肢の a，b を入れたプログラムの合計（カだけは円周上の点を外側に数えた計算の誤り）
+# 各選択肢の合計は，その選択肢の a，b を入れたプログラムの合計（オだけは円周上の点を外側に数えた計算の誤り）
 for c, (a, b, t) in CHOICES.items():
-    if c != "カ":
+    if c != "オ":
         assert total(a, b) == t, (c, total(a, b))
 
 # 正しく区画を決められる a，b の組合せは一つだけ（格子点を広く調べる）
 GRID = [(x, y) for x in range(-6, 17) for y in range(-6, 17)]
 good = {(a, b) for a in A for b in B if all(score(x, y, a, b) == expected(x, y) for x, y in GRID)}
 assert good == {(OK_A, OK_B)}
-assert [c for c, (a, b, t) in CHOICES.items() if (a, b) in good and t == CORRECT] == ["イ"]
+assert [c for c, (a, b, t) in CHOICES.items() if (a, b) in good and t == CORRECT] == ["カ"]

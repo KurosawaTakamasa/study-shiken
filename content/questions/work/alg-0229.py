@@ -77,17 +77,17 @@ CORRECT = trap_water(H, A_DOWN, B_MIN, trace=True)
 assert CORRECT == 8 == brute(H)
 
 CHOICES = {
-    "ア": (A_DOWN, B_MIN, 8),
+    "ア": (A_DOWN, B_MAX, 19),
     "イ": (A_DOWN, B_MIN, 4),
-    "ウ": (A_DOWN, B_MAX, 19),
-    "エ": (A_UP, B_MIN, 8),
-    "オ": (A_DOWN, B_MIN, 12),
+    "ウ": (A_DOWN, B_MIN, 8),
+    "エ": (A_DOWN, B_MIN, 12),
+    "オ": (A_UP, B_MIN, 8),
 }
 # 誤りの選択肢の値が，それぞれの間違いから出てくることを確かめる
 assert neighbor_only(H) == CHOICES["イ"][2]
-assert trap_water(H, A_DOWN, B_MAX) == CHOICES["ウ"][2]
-assert trap_water(H, A_UP, B_MIN) == 1  # エ の a では右側の最大が正しく求まらず，戻り値は 8 にならない
-assert with_ends(H) == CHOICES["オ"][2]
+assert trap_water(H, A_DOWN, B_MAX) == CHOICES["ア"][2]
+assert trap_water(H, A_UP, B_MIN) == 1  # オ の a では右側の最大が正しく求まらず，戻り値は 8 にならない
+assert with_ends(H) == CHOICES["エ"][2]
 
 
 def program_ok(a, b):
@@ -102,4 +102,4 @@ def program_ok(a, b):
 
 
 ok = [k for k, (a, b, c) in CHOICES.items() if program_ok(a, b) and trap_water(H, a, b) == c]
-assert ok == ["ア"], ok
+assert ok == ["ウ"], ok

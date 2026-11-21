@@ -102,8 +102,8 @@ FRONT = front_merge(*EXAMPLE)
 assert FRONT == [1, 1, 1, 1, 0, 0]
 
 CHOICES = {
-    "ア": ("dst[i] > src[j]", "j ≧ 1", "{4, 4, 5, 6, 7, 9}"),
-    "イ": ("dst[i] > src[j]", "i ≧ 1", "{4, 4, 5, 6, 7, 9}"),
+    "ア": ("dst[i] > src[j]", "i ≧ 1", "{4, 4, 5, 6, 7, 9}"),
+    "イ": ("dst[i] > src[j]", "j ≧ 1", "{4, 4, 5, 6, 7, 9}"),
     "ウ": ("dst[i] > src[j]", "j ≧ 1", "{1, 4, 5, 6, 7, 9}"),
     "エ": ("dst[i] > src[j]", "j ≧ 1", "{1, 1, 1, 1, 0, 0}"),
     "オ": ("dst[i] < src[j]", "j ≧ 1", "{4, 6, 9, 1, 5, 7}"),
@@ -117,9 +117,9 @@ def ok(cond, rest, c):
     return c == fmt(safe(*EXAMPLE, cond, rest)[0])
 
 
-assert [s for s, v in CHOICES.items() if ok(*v)] == ["ア"]
+assert [s for s, v in CHOICES.items() if ok(*v)] == ["イ"]
 # 誤りの選択肢の c が，それぞれの誤解から出る値であることを確かめる
 assert fmt(final) == CHOICES["ウ"][2]
 assert fmt(FRONT) == CHOICES["エ"][2]
 assert fmt(safe(*EXAMPLE, "dst[i] < src[j]", "j ≧ 1")[0]) == CHOICES["オ"][2]
-assert safe(*EXAMPLE, "dst[i] > src[j]", "i ≧ 1")[1] == [4, 4, 5, 6, 7, 9]  # イ：dst[1] が 4 のまま残る
+assert safe(*EXAMPLE, "dst[i] > src[j]", "i ≧ 1")[1] == [4, 4, 5, 6, 7, 9]  # ア：dst[1] が 4 のまま残る

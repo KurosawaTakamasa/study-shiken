@@ -110,16 +110,16 @@ CHOICES = {
     "ア": (A_GT, "q[j − 1]", main(gt=True)),
     "イ": (A_GE, "q[1]", main("top")),
     "ウ": (A_GE, "q[j − 1]", main("nopromo")),
-    "エ": (A_GE, "q[j − 1]", "A1，A2，A3，B1，A4，A5，C1"),
-    "オ": (A_GE, "q[j − 1]", main("front")),
-    "カ": (A_GE, "q[j − 1]", main("noreset")),
+    "エ": (A_GE, "q[j − 1]", main("front")),
+    "オ": (A_GE, "q[j − 1]", main("noreset")),
+    "カ": (A_GE, "q[j − 1]", "A1，A2，A3，B1，A4，A5，C1"),
 }
 assert CHOICES["ア"][2] == "A1，A2，A3，A4，B1，A5，C1"
 assert CHOICES["イ"][2] == "A1，A2，A3，B1，C1，A4，A5"
 assert CHOICES["ウ"][2] == "A1，A2，A3，A4，A5，B1，C1"
-assert CHOICES["オ"][2] == "A1，A2，B1，A3，C1，A4，A5"
-assert CHOICES["カ"][2] == "A1，A2，A3，B1，A4，C1，A5"
+assert CHOICES["エ"][2] == "A1，A2，B1，A3，C1，A4，A5"
+assert CHOICES["オ"][2] == "A1，A2，A3，B1，A4，C1，A5"
 # 出力の順序はどれも異なる
 assert len({v[2] for v in CHOICES.values()}) == len(CHOICES)
-# 「limit に達したら一つ上のキューの末尾へ移し，待ち回数を0に戻す」に合うのは エ だけ
-assert [k for k, (a, b, o) in CHOICES.items() if a == A_GE and b == "q[j − 1]" and o == CORRECT] == ["エ"]
+# 「limit に達したら一つ上のキューの末尾へ移し，待ち回数を0に戻す」に合うのは カ だけ
+assert [k for k, (a, b, o) in CHOICES.items() if a == A_GE and b == "q[j − 1]" and o == CORRECT] == ["カ"]

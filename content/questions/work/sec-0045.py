@@ -66,14 +66,14 @@ CORRECT = result()
 assert CORRECT == "(一)，(五)"
 
 CHOICES = {
-    "ア": "(一)，(五)",
-    "イ": "(一)",
+    "ア": "(一)",
+    "イ": "(一)，(五)",
     "ウ": "(一)，(二)，(五)",
     "エ": "(一)，(三)，(五)",
     "オ": "(一)，(四)，(五)",
     "カ": "(一)，(二)，(三)，(四)，(五)",
 }
-assert [k for k, v in CHOICES.items() if v == CORRECT] == ["ア"]
+assert [k for k, v in CHOICES.items() if v == CORRECT] == ["イ"]
 assert result(server_only=True) == CHOICES["カ"]  # サーバ証明書だけを見た
 assert result(check_mid_period=False) == CHOICES["ウ"]  # 中間の証明書の期限切れを見落とした
 assert result(check_trust=False) == CHOICES["オ"]  # 一覧にない最上位の証明書を認めた

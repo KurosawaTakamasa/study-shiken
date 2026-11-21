@@ -65,11 +65,11 @@ assert CORRECT == 5 == expected(LINE)
 
 CHOICES = {
     "ア": (A_ALL, 5),
-    "イ": (A_OK, 5),
-    "ウ": (A_OK, 4),
+    "イ": (A_ALL, 7),
+    "ウ": (A_IN, 3),
     "エ": (A_OK, 2),
-    "オ": (A_ALL, 7),
-    "カ": (A_IN, 3),
+    "オ": (A_OK, 4),
+    "カ": (A_OK, 5),
 }
 # 誤りの選択肢の値が，どの誤りから来るかを確かめる
 assert count_fields(LINE, a=A_ALL) == 7  # 引用符の中でも区切った
@@ -83,4 +83,4 @@ ok = [
     for k, (a, b) in CHOICES.items()
     if all(count_fields(t, a) == expected(t) for t in TESTS) and b == CORRECT
 ]
-assert ok == ["イ"], ok
+assert ok == ["カ"], ok

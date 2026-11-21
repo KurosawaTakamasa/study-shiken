@@ -64,10 +64,10 @@ def data():
 
 
 CORRECT = monitor(data(), 80, trace=True)
-CHOICES = ["1，5", "3，12", "3，17", "2，12"]  # ア〜エ
-assert CORRECT == CHOICES[3]
+CHOICES = ["1，5", "2，12", "3，12", "3，17"]  # ア〜エ
+assert CORRECT == CHOICES[1]
 assert monitor(data(), 80, "noreset") == CHOICES[0]
-assert monitor(data(), 80, "count_stopped") == CHOICES[1]
-assert monitor(data(), 80, "total") == CHOICES[2]
+assert monitor(data(), 80, "count_stopped") == CHOICES[2]
+assert monitor(data(), 80, "total") == CHOICES[3]
 assert len(set(CHOICES)) == 4
-assert [i for i, v in enumerate(CHOICES) if v == CORRECT] == [3]
+assert [i for i, v in enumerate(CHOICES) if v == CORRECT] == [1]

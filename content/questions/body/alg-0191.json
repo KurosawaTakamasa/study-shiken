@@ -48,28 +48,28 @@
           "2"
         ],
         [
-          "(row − r) が abs(c − pos[r]) と等しい",
-          "pos[row] ← 0",
-          "2"
-        ],
-        [
-          "(row − r) が abs(c − pos[r]) と等しい",
-          "used[c] ← false",
-          "2"
-        ],
-        [
-          "(row − r) が abs(c − pos[r]) と等しい",
-          "used[c] ← false",
-          "7"
-        ],
-        [
-          "(row − r) が abs(c − pos[r]) と等しい",
-          "pos[row] ← 0",
-          "7"
-        ],
-        [
           "(row − r) が (c − pos[r]) と等しい",
           "pos[row] ← 0",
+          "7"
+        ],
+        [
+          "(row − r) が abs(c − pos[r]) と等しい",
+          "pos[row] ← 0",
+          "2"
+        ],
+        [
+          "(row − r) が abs(c − pos[r]) と等しい",
+          "pos[row] ← 0",
+          "7"
+        ],
+        [
+          "(row − r) が abs(c − pos[r]) と等しい",
+          "used[c] ← false",
+          "2"
+        ],
+        [
+          "(row − r) が abs(c − pos[r]) と等しい",
+          "used[c] ← false",
           "7"
         ]
       ],
@@ -79,5 +79,5 @@
     }
   ],
   "optionCount": 6,
-  "status": "verified"
+  "status": "draft"
 }

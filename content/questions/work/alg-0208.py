@@ -103,10 +103,10 @@ CASES = [EX1, EX2] + [random_pre(rng) for _ in range(2000)]
 CHOICES = {
     "ア": ("state[v] が 0 と等しくない", "state[u] ← 1"),
     "イ": ("state[v] が 0 と等しくない", "state[u] ← 2"),
-    "ウ": ("state[v] が 1 と等しい", "state[u] ← 1"),
-    "エ": ("state[v] が 1 と等しい", "state[u] ← 2"),
-    "オ": ("state[v] が 2 と等しい", "state[u] ← 1"),
-    "カ": ("state[v] が 2 と等しい", "state[u] ← 2"),
+    "ウ": ("state[v] が 2 と等しい", "state[u] ← 1"),
+    "エ": ("state[v] が 2 と等しい", "state[u] ← 2"),
+    "オ": ("state[v] が 1 と等しい", "state[u] ← 1"),
+    "カ": ("state[v] が 1 と等しい", "state[u] ← 2"),
 }
 
 
@@ -114,14 +114,14 @@ def ok(a, b):
     return all(Checker(c, a, b).has_loop() == brute(c) for c in CASES)
 
 
-assert [k for k, v in CHOICES.items() if ok(*v)] == ["エ"]
+assert [k for k, v in CHOICES.items() if ok(*v)] == ["カ"]
 # 誤りの選択肢が，問題文の二つの例で返す値（解説の choiceNotes の根拠）。正しくは EX1 が false，EX2 が true
 results = {k: (Checker(EX1, *v).has_loop(), Checker(EX2, *v).has_loop()) for k, v in CHOICES.items()}
 assert results == {
     "ア": (True, True),
     "イ": (True, True),
-    "ウ": (True, True),
-    "エ": (False, True),
-    "オ": (False, False),
-    "カ": (True, True),
+    "ウ": (False, False),
+    "エ": (True, True),
+    "オ": (True, True),
+    "カ": (False, True),
 }

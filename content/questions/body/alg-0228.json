@@ -127,21 +127,21 @@
         [
           "q[j].peek().wait ≧ limit",
           "q[j − 1]",
-          "A1，A2，A3，B1，A4，A5，C1"
-        ],
-        [
-          "q[j].peek().wait ≧ limit",
-          "q[j − 1]",
           "A1，A2，B1，A3，C1，A4，A5"
         ],
         [
           "q[j].peek().wait ≧ limit",
           "q[j − 1]",
           "A1，A2，A3，B1，A4，C1，A5"
+        ],
+        [
+          "q[j].peek().wait ≧ limit",
+          "q[j − 1]",
+          "A1，A2，A3，B1，A4，A5，C1"
         ]
       ]
     }
   ],
   "optionCount": 6,
-  "status": "verified"
+  "status": "draft"
 }

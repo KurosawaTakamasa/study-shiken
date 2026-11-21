@@ -134,21 +134,21 @@ NO_PAUSE_ADD = net_time(N, IDS, STARTS, TIMES, CA, CB, pause_add=False)  # 中�
 
 CHOICES = {
     "ア": ("total[top] + time[k] − prev", "time[k]", "{5, 2, 2}"),
-    "イ": ("total[top] + time[k] − prev + 1", "time[k]", "{6, 3, 4}"),
-    "ウ": ("total[top] + time[k] − prev + 1", "time[k] + 1", fmt(INCLUSIVE)),
-    "エ": ("total[top] + time[k] − prev + 1", "time[k] + 1", "{4, 2, 4}"),
+    "イ": ("total[top] + time[k] − prev", "time[k] + 1", "{3, 1, 2}"),
+    "ウ": ("total[top] + time[k] − prev + 1", "time[k]", "{6, 3, 4}"),
+    "エ": ("total[top] + time[k] − prev + 1", "time[k] + 1", fmt(INCLUSIVE)),
     "オ": ("total[top] + time[k] − prev + 1", "time[k] + 1", fmt(NO_PAUSE_ADD)),
-    "カ": ("total[top] + time[k] − prev", "time[k] + 1", "{3, 1, 2}"),
+    "カ": ("total[top] + time[k] − prev + 1", "time[k] + 1", "{4, 2, 4}"),
 }
 CORRECT_C = fmt(net_time(N, IDS, STARTS, TIMES, CA, CB))
-assert [k for k, (a, b, c) in CHOICES.items() if program_ok(a, b) and c == CORRECT_C] == ["エ"]
+assert [k for k, (a, b, c) in CHOICES.items() if program_ok(a, b) and c == CORRECT_C] == ["カ"]
 assert len(set(CHOICES.values())) == len(CHOICES)
 
-# 誤りの選択肢の根拠（choiceNotes）：ア・イ・カは，その空欄の組合せで動かしたときの戻り値（プログラムが誤り）
-for key in ["ア", "イ", "カ"]:
+# 誤りの選択肢の根拠（choiceNotes）：ア・ウ・イは，その空欄の組合せで動かしたときの戻り値（プログラムが誤り）
+for key in ["ア", "イ", "ウ"]:
     a, b, c = CHOICES[key]
     assert fmt(net_time(N, IDS, STARTS, TIMES, a, b)) == c
     assert not program_ok(a, b)
-# ウ・オは，プログラムは正しいが，戻り値を取り違えたもの
+# エ・オは，プログラムは正しいが，戻り値を取り違えたもの
 assert fmt(INCLUSIVE) == "{10, 4, 4}"
 assert fmt(NO_PAUSE_ADD) == "{1, 1, 4}"

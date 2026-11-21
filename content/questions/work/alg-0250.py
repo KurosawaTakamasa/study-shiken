@@ -49,9 +49,9 @@ for t in [30, 50, 80, 150]:
 
 CHOICES = {
     "ア": ("(t − 90) × 5", "<"),
-    "イ": ("max(t − 90, 0) × 5", "≦"),
+    "イ": ("(t − 90) × 5", "≦"),
     "ウ": ("max(t − 90, 0) × 5", "<"),
-    "エ": ("(t − 90) × 5", "≦"),
+    "エ": ("max(t − 90, 0) × 5", "≦"),
     "オ": ("t × 5", "≦"),
 }
 
@@ -60,11 +60,11 @@ def ok(a, b):
     return all(cheaper(t, a, b).to_list() == reference(t) for t in range(1, 301))
 
 
-assert [c for c, v in CHOICES.items() if ok(*v)] == ["イ"]
+assert [c for c, v in CHOICES.items() if ok(*v)] == ["エ"]
 # 問題文の例（t が 150 のとき {1300, 2}）
 assert cheaper(150, "max(t − 90, 0) × 5", "≦").to_list() == [1300, 2]
 # 同じ金額になるのは t が 50 のときだけ（ウはそこだけで誤る）
 assert [t for t in range(1, 301) if reference(t)[0] == 20 * t and 20 * t == (1000 if t <= 90 else 1000 + 5 * (t - 90))] == [50]
 assert cheaper(50, "max(t − 90, 0) × 5", "<").to_list() == [1000, 2]
-# ア・エは t が 50 のとき，負の超過分を引いた 800 円を定額の料金としてしまう
+# ア・イは t が 50 のとき，負の超過分を引いた 800 円を定額の料金としてしまう
 assert cheaper(50, "(t − 90) × 5", "≦").to_list() == [800, 2]

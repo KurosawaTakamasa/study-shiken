@@ -129,12 +129,12 @@ assert WRONG_A == [60, 30, 20, 40, 80, 55, 58, 90] and not is_bst_preorder(WRONG
 # 解答群（a，b，c）。正解の組合せだけが「実行した結果が c と等しく，c が正しい削除の結果である」
 P = CORRECT
 CHOICES = {
-    "ア": ("left[m]", "val[m]", LOST),
-    "イ": ("left[m]", "x", P),
-    "ウ": ("right[m]", "val[m]", P),
-    "エ": ("left[m]", "val[m]", P),
-    "オ": ("left[m]", "val[m]", LEFTMIN),
+    "ア": ("left[m]", "x", P),
+    "イ": ("left[m]", "val[m]", LOST),
+    "ウ": ("left[m]", "val[m]", P),
+    "エ": ("left[m]", "val[m]", LEFTMIN),
+    "オ": ("right[m]", "val[m]", P),
     "カ": ("right[m]", "x", DUP),
 }
 ok = [label for label, (a, b, c) in CHOICES.items() if outcome(a, b) == c]
-assert ok == ["エ"], ok
+assert ok == ["ウ"], ok

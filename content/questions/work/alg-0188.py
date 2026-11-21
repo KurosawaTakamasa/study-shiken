@@ -88,8 +88,8 @@ for a in ACCEPT:
 CHOICES = {
     "ア": ("(state ≧ 3) and (state ≠ 6)", "(1)，(2)，(3)"),
     "イ": ("state ≠ 6", "(1)，(2)，(3)，(5)"),
-    "ウ": (CORRECT_A, "(1)，(2)，(3)"),
-    "エ": (CORRECT_A, "(1)，(2)"),
+    "ウ": (CORRECT_A, "(1)，(2)"),
+    "エ": (CORRECT_A, "(1)，(2)，(3)"),
     "オ": (CORRECT_A, "(1)，(2)，(4)"),
     "カ": (CORRECT_A, "(1)，(2)，(3)，(4)"),
 }
@@ -97,5 +97,5 @@ CHOICES = {
 assert accepted(CHOICES["ア"][0]) == CHOICES["ア"][1]
 assert accepted(CHOICES["イ"][0]) == CHOICES["イ"][1]
 ok = [k for k, (a, b) in CHOICES.items() if a == CORRECT_A and b == CORRECT_B]
-assert ok == ["エ"]
+assert ok == ["ウ"]
 assert len(set(CHOICES.values())) == len(CHOICES)

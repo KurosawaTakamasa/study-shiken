@@ -54,13 +54,13 @@ assert CORRECT == "17，18，18"
 
 CHOICES = {
     "ア": ("(m < bm) and (d < bd)", "18，18，18"),
-    "イ": (RIGHT, "17，18，18"),
-    "ウ": (RIGHT, "17，17，18"),
-    "エ": ("(m < bm) or ((m が bm と等しい) and (d ≦ bd))", "17，17，18"),
-    "オ": ("d < bd", "17，18，17"),
+    "イ": ("(m < bm) or ((m が bm と等しい) and (d ≦ bd))", "17，17，18"),
+    "ウ": ("d < bd", "17，18，17"),
+    "エ": (RIGHT, "17，17，18"),
+    "オ": (RIGHT, "17，18，18"),
 }
 # 誤りの条件を入れたときの出力が，選択肢の b と同じ（その誤解から出てくる値）であること
-for k in ("ア", "エ", "オ"):
+for k in ("ア", "イ", "ウ"):
     assert outputs(CHOICES[k][0]) == CHOICES[k][1]
 
 # いろいろな日付で，条件が正しいかを確かめる（生年月日は2月29日を除く）
@@ -77,4 +77,4 @@ def ok(cond, b):
     return all(age(*c, cond)[0] == reference(*c) for c in CASES) and b == CORRECT
 
 
-assert [k for k, v in CHOICES.items() if ok(*v)] == ["イ"]
+assert [k for k, v in CHOICES.items() if ok(*v)] == ["オ"]

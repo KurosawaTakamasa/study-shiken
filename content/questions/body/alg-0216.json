@@ -67,8 +67,8 @@
       ],
       "rows": [
         [
-          "countOnes(data) mod 2",
-          "(一)，(二)，(三)，(四)"
+          "1 − (countOnes(data) mod 2)",
+          "(一)，(三)"
         ],
         [
           "1 − (countOnes(data) mod 2)",
@@ -80,15 +80,15 @@
         ],
         [
           "countOnes(data) mod 2",
-          "(一)，(三)"
+          "(一)，(二)，(三)，(四)"
         ],
         [
-          "1 − (countOnes(data) mod 2)",
+          "countOnes(data) mod 2",
           "(一)，(三)"
         ]
       ]
     }
   ],
   "optionCount": 5,
-  "status": "verified"
+  "status": "draft"
 }

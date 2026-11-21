@@ -76,16 +76,16 @@ CORRECT = count_rejected(TIMES, "q[1] ≦ now − T", trace=True)
 assert CORRECT == reference(TIMES) == 3, CORRECT
 
 CHOICES = {
-    "ア": ("q[1] < now − T", 4),
-    "イ": ("q[1] < now − T", 3),
-    "ウ": ("q[1] ≦ now − T", 3),
-    "エ": ("q[1] ≦ now − T", 5),
-    "オ": ("q[1] ≦ now − T", 2),
+    "ア": ("q[1] < now − T", 3),
+    "イ": ("q[1] < now − T", 4),
+    "ウ": ("q[1] ≦ now − T", 2),
+    "エ": ("q[1] ≦ now − T", 3),
+    "オ": ("q[1] ≦ now − T", 5),
 }
 # 誤りの選択肢が，どの誤解から来るかを確かめる
-assert count_rejected(TIMES, "q[1] < now − T") == CHOICES["ア"][1]
-assert count_rejected(TIMES, "q[1] ≦ now − T", push_rejected=True) == CHOICES["エ"][1]
-assert fixed_window(TIMES) == CHOICES["オ"][1]
+assert count_rejected(TIMES, "q[1] < now − T") == CHOICES["イ"][1]
+assert count_rejected(TIMES, "q[1] ≦ now − T", push_rejected=True) == CHOICES["オ"][1]
+assert fixed_window(TIMES) == CHOICES["ウ"][1]
 # 空欄 a は，いろいろな時刻の並びで素直な方法と一致するものでなければならない
 import itertools
 
@@ -93,4 +93,4 @@ cases = [list(c) for c in itertools.combinations(range(0, 26, 1), 7)][:3000] + [
 ok_a = [a for a in A if all(count_rejected(c, a) == reference(c) for c in cases)]
 assert ok_a == ["q[1] ≦ now − T"], ok_a
 hit = [k for k, (a, n) in CHOICES.items() if a in ok_a and n == reference(TIMES)]
-assert hit == ["ウ"], hit
+assert hit == ["エ"], hit

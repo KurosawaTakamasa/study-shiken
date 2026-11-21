@@ -72,17 +72,17 @@ for k, (x, y) in PAIRS.items():
 assert judge(A_OK, B_OK) == "(1)"
 
 CHOICES = {
-    "ア": (A_OK, B_MOD, "(3)"),
-    "イ": (A_ADD, B_OK, "(1)，(2)，(3)"),
-    "ウ": (A_OK, B_OK, "(1)，(2)"),
-    "エ": (A_OK, B_OK, "(1)"),
+    "ア": (A_ADD, B_OK, "(1)，(2)，(3)"),
+    "イ": (A_OK, B_MOD, "(3)"),
+    "ウ": (A_OK, B_OK, "(1)"),
+    "エ": (A_OK, B_OK, "(1)，(2)"),
     "オ": (A_OK, B_OK, "(1)，(3)"),
 }
 # 誤りの選択肢の判定が，それぞれの間違いから出てくることを確かめる
-assert judge(A_OK, B_MOD) == CHOICES["ア"][2]  # 剰余を使って下位のビットを残した
-assert judge(A_ADD, B_OK) == CHOICES["イ"][2]  # 256 を掛けずに足しただけ
-# ウ：8ビットの区切り（先頭24ビット）でしか比べないと考えた
-assert "，".join(k for k, (x, y) in PAIRS.items() if expected(x, y, 24)) == CHOICES["ウ"][2]
+assert judge(A_OK, B_MOD) == CHOICES["イ"][2]  # 剰余を使って下位のビットを残した
+assert judge(A_ADD, B_OK) == CHOICES["ア"][2]  # 256 を掛けずに足しただけ
+# エ：8ビットの区切り（先頭24ビット）でしか比べないと考えた
+assert "，".join(k for k, (x, y) in PAIRS.items() if expected(x, y, 24)) == CHOICES["エ"][2]
 # オ：先頭の3個の数が同じなら同じネットワークで，(3) は 4 番目の数が同じなので同じと考えた（最後の数だけを比べる誤り）
 assert "，".join(k for k, (x, y) in PAIRS.items() if div(x[3], 64) == div(y[3], 64)) == CHOICES["オ"][2]
 
@@ -106,4 +106,4 @@ def program_ok(a, b):
 
 
 ok = [k for k, (a, b, c) in CHOICES.items() if program_ok(a, b) and judge(a, b) == c]
-assert ok == ["エ"], ok
+assert ok == ["ウ"], ok

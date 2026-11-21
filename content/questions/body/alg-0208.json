@@ -71,24 +71,24 @@
           "state[u] ← 2"
         ],
         [
-          "state[v] が 1 と等しい",
+          "state[v] が 2 と等しい",
           "state[u] ← 1"
         ],
         [
-          "state[v] が 1 と等しい",
+          "state[v] が 2 と等しい",
           "state[u] ← 2"
         ],
         [
-          "state[v] が 2 と等しい",
+          "state[v] が 1 と等しい",
           "state[u] ← 1"
         ],
         [
-          "state[v] が 2 と等しい",
+          "state[v] が 1 と等しい",
           "state[u] ← 2"
         ]
       ]
     }
   ],
   "optionCount": 6,
-  "status": "verified"
+  "status": "draft"
 }

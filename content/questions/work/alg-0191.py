@@ -88,14 +88,14 @@ assert run(4, a="one", b="pos[row]") == 0
 # 解答群（a，b，c）。正解の組合せだけが「n が 4〜6 で総当たりと同じ数になり，n が 4 のときの cnt が c と等しい」
 CHOICES = {
     "ア": ("one", "used[c]", 2),
-    "イ": ("abs", "pos[row]", 2),
-    "ウ": ("abs", "used[c]", 2),
-    "エ": ("abs", "used[c]", 7),
-    "オ": ("abs", "pos[row]", 7),
-    "カ": ("one", "pos[row]", 7),
+    "イ": ("one", "pos[row]", 7),
+    "ウ": ("abs", "pos[row]", 2),
+    "エ": ("abs", "pos[row]", 7),
+    "オ": ("abs", "used[c]", 2),
+    "カ": ("abs", "used[c]", 7),
 }
 ok = []
 for label, (a, b, c) in CHOICES.items():
     if all(run(n, a, b) == brute(n) for n in (4, 5, 6)) and run(4, a, b) == c:
         ok.append(label)
-assert ok == ["ウ"], ok
+assert ok == ["オ"], ok

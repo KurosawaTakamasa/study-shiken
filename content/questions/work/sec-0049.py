@@ -66,16 +66,16 @@ CORRECT = run()
 assert CORRECT == "(二)，(三)，(五)", CORRECT
 
 CHOICES = {
-    "ア": "(二)，(三)，(五)",
-    "イ": "(二)，(三)",
-    "ウ": "(二)，(三)，(四)，(五)",
+    "ア": "(二)，(三)",
+    "イ": "(二)，(三)，(四)，(五)",
+    "ウ": "(二)，(三)，(五)",
     "エ": "(二)，(五)",
     "オ": "(三)，(五)",
     "カ": "(五)",
 }
-assert [k for k, v in CHOICES.items() if v == CORRECT] == ["ア"]
-# イ：パスワードを変更すれば十分（変更前のセッションも使えなくなる）と考えると，(五)が落ちる
-assert "(五)" not in CHOICES["イ"] and "(五)" in CORRECT
+assert [k for k, v in CHOICES.items() if v == CORRECT] == ["ウ"]
+# ア：パスワードを変更すれば十分（変更前のセッションも使えなくなる）と考えると，(五)が落ちる
+assert "(五)" not in CHOICES["ア"] and "(五)" in CORRECT
 # エ：自動転送の設定を見落とすと，(三)が落ちる
 assert run(forward_ignored=True) == CHOICES["エ"]
 # カ：パスワードの変更と切断の両方を行ったものは全て安全と考えると，(二)と(三)が落ちる

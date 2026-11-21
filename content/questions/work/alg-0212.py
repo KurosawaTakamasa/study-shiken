@@ -79,18 +79,18 @@ CORRECT = remain(C, trace=True)
 
 RESULTS = {
     "ア": remain(C, cond="same"),
-    "イ": remain(C, b="replace"),
-    "ウ": remain(C, cond="diverge"),
-    "エ": CORRECT,
-    "オ": remain(C, once=True),
+    "イ": remain(C, cond="diverge"),
+    "ウ": remain(C, b="replace"),
+    "エ": remain(C, once=True),
+    "オ": CORRECT,
 }
 EXPECT = {
     "ア": "{−7, 5, 2}",  # 同じ向き（左向きどうし）もぶつかると考えた
-    "イ": "{3, 6, −4, −7, −5, 5, 2}",  # 同じ重さのとき，一番上を x で置き換えて片方を残した
-    "ウ": "{−7}",  # 離れていく向きの組（左向きの後に右向き）もぶつけた
-    "エ": "{−7, −5, 5, 2}",  # 正解
-    "オ": "{3, −7, −5, 5, 2}",  # 1回ぶつかったら，次の搬送車とは比べずに積んだ
+    "イ": "{−7}",  # 離れていく向きの組（左向きの後に右向き）もぶつけた
+    "ウ": "{3, 6, −4, −7, −5, 5, 2}",  # 同じ重さのとき，一番上を x で置き換えて片方を残した
+    "エ": "{3, −7, −5, 5, 2}",  # 1回ぶつかったら，次の搬送車とは比べずに積んだ
+    "オ": "{−7, −5, 5, 2}",  # 正解
 }
 assert RESULTS == EXPECT, RESULTS
-assert [k for k, v in EXPECT.items() if v == CORRECT] == ["エ"]
+assert [k for k, v in EXPECT.items() if v == CORRECT] == ["オ"]
 assert len(set(EXPECT.values())) == len(EXPECT)

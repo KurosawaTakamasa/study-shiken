@@ -74,11 +74,11 @@ if __name__ == "__main__":
         emit(r)
 
     CHOICES = {
-        "ア": ("maxPos", "size", 3),
-        "イ": ("maxPos", "size", 8),
-        "ウ": ("maxPos", "platesの要素数", 3),
-        "エ": ("size", "maxPos", 3),
-        "オ": ("maxPos", "size", 6),
+        "ア": ("maxPos", "platesの要素数", 3),
+        "イ": ("maxPos", "size", 3),
+        "ウ": ("maxPos", "size", 6),
+        "エ": ("maxPos", "size", 8),
+        "オ": ("size", "maxPos", 3),
     }
 
     def ok(a, b, c):
@@ -91,11 +91,11 @@ if __name__ == "__main__":
         q = Array(EXAMPLE)
         return sort_plates(q, a, b) == c
 
-    assert [k for k, v in CHOICES.items() if ok(*v)] == ["ア"]
+    assert [k for k, v in CHOICES.items() if ok(*v)] == ["イ"]
 
     # 誤答の c の値の根拠
-    # イ：省かずに毎回2回ずつ逆順にすると (5 − 1) × 2 ＝ 8 回
-    # オ：最小の値を探して範囲の末尾へ送る場合（降順になる）の回数は 6 回
+    # エ：省かずに毎回2回ずつ逆順にすると (5 − 1) × 2 ＝ 8 回
+    # ウ：最小の値を探して範囲の末尾へ送る場合（降順になる）の回数は 6 回
     def count_variant(vals, skip=True, use_min=False):
         pl = list(vals)
         cnt = 0
@@ -114,6 +114,6 @@ if __name__ == "__main__":
 
     assert count_variant(EXAMPLE, skip=False) == (8, [1, 2, 3, 4, 5])
     assert count_variant(EXAMPLE, use_min=True) == (6, [5, 4, 3, 2, 1])
-    # ウ・エ は例で整列できない
+    # ア・オ は例で整列できない
     q = Array(EXAMPLE); sort_plates(q, "maxPos", "platesの要素数"); assert q.to_list() != [1, 2, 3, 4, 5]
     q = Array(EXAMPLE); sort_plates(q, "size", "maxPos"); assert q.to_list() != [1, 2, 3, 4, 5]

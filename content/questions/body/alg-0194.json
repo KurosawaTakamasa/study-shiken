@@ -97,11 +97,6 @@
       ],
       "rows": [
         [
-          "detach(d, s)",
-          "enter(s, d)",
-          "d1：3，4　d2：1，5　d3：2"
-        ],
-        [
           "detach(s.dept, s)",
           "enter(s, d)",
           "d1：3，4　d2：1，5　d3：2"
@@ -117,6 +112,11 @@
           "d1：1，2，3，4　d2：4，1，5　d3：4，2"
         ],
         [
+          "detach(d, s)",
+          "enter(s, d)",
+          "d1：3，4　d2：1，5　d3：2"
+        ],
+        [
           "enter(s, d)",
           "detach(s.dept, s)",
           "d1：3，4　d2：1，5　d3：2"
@@ -130,5 +130,5 @@
     }
   ],
   "optionCount": 6,
-  "status": "verified"
+  "status": "draft"
 }

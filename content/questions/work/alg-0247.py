@@ -112,8 +112,8 @@ for _ in range(300):
 CHOICES = {
     "ア": ("lenQ − lenP", "p と q が同じ要素を参照している", "6"),
     "イ": ("lenP − lenQ", "p.name と q.name が等しい", "2"),
-    "ウ": ("lenP − lenQ", "p と q が同じ要素を参照している", "6"),
-    "エ": ("lenP − lenQ", "p と q が同じ要素を参照している", "4"),
+    "ウ": ("lenP − lenQ", "p と q が同じ要素を参照している", "4"),
+    "エ": ("lenP − lenQ", "p と q が同じ要素を参照している", "6"),
     "オ": ("0", "p と q が同じ要素を参照している", "8"),
 }
 
@@ -130,11 +130,11 @@ assert not ok and r is None and str(m) == CHOICES["ア"][2]
 # イ：名前が等しいことで判定すると，合流の手前の別の「本町」で止まる
 ok, r, m = run("lenP − lenQ", "p.name と q.name が等しい")
 assert not ok and r.name == "本町" and str(m) == CHOICES["イ"][2]
-# エ：両方を進めるのを1回と数えた値（2 + 2 × 1）
-assert CHOICES["エ"][2] == str(2 + 2 * 1)
+# ウ：両方を進めるのを1回と数えた値（2 + 2 × 1）
+assert CHOICES["ウ"][2] == str(2 + 2 * 1)
 # オ：差の分を進めずに始めると，合流を見逃して未定義を返す
 ok, r, m = run("0", "p と q が同じ要素を参照している")
 assert not ok and r is None and str(m) == CHOICES["オ"][2]
-# 正しく合流の要素を返し，c も一致するのはウだけ
+# 正しく合流の要素を返し，c も一致するのはエだけ
 good = [k for k, (a, b, c) in CHOICES.items() if run(a, b)[0] and str(run(a, b)[2]) == c]
-assert good == ["ウ"], good
+assert good == ["エ"], good

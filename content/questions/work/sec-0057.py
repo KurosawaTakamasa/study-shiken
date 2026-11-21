@@ -52,16 +52,16 @@ def result(mode="ok"):
 
 
 CHOICES = {
-    "ア": ("PC1，PC2", "PC3，PC5", "PC4，PC6"),
-    "イ": ("PC1", "PC2，PC3，PC5", "PC4，PC6"),
+    "ア": ("PC1", "PC2，PC3，PC5", "PC4，PC6"),
+    "イ": ("PC1，PC2", "PC3，PC5", "PC4，PC6"),
     "ウ": ("PC1，PC2", "PC3，PC5，PC6", "PC4"),
     "エ": ("PC1，PC2，PC3，PC5", "なし", "PC4，PC6"),
     "オ": ("PC1，PC2，PC5", "PC3", "PC4，PC6"),
 }
 
 CORRECT = result()
-assert [k for k, v in CHOICES.items() if v == CORRECT] == ["ア"]
-assert result("ge30") == CHOICES["イ"]
+assert [k for k, v in CHOICES.items() if v == CORRECT] == ["イ"]
+assert result("ge30") == CHOICES["ア"]
 assert result("reg_last") == CHOICES["ウ"]
 assert result("reg_only") == CHOICES["エ"]
 assert result("os_only") == CHOICES["オ"]

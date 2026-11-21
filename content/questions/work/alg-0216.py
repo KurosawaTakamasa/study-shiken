@@ -68,19 +68,19 @@ CORRECT = detected(CORRECT_A)
 assert CORRECT == "(一)，(三)"
 
 CHOICES = {
-    "ア": ("countOnes(data) mod 2", "(一)，(二)，(三)，(四)"),
+    "ア": ("1 − (countOnes(data) mod 2)", "(一)，(三)"),
     "イ": ("1 − (countOnes(data) mod 2)", "(二)，(四)"),
     "ウ": ("countOnes(data) mod 2", "(一)"),
-    "エ": ("countOnes(data) mod 2", "(一)，(三)"),
-    "オ": ("1 − (countOnes(data) mod 2)", "(一)，(三)"),
+    "エ": ("countOnes(data) mod 2", "(一)，(二)，(三)，(四)"),
+    "オ": ("countOnes(data) mod 2", "(一)，(三)"),
 }
 assert detected(CHOICES["イ"][0]) == CHOICES["イ"][1]  # 奇数にそろえる方式と取り違えた
 
 
 # 正解の一意性：a が仕様（符号全体の 1 の個数が偶数になる）どおりで，
-# かつ b がこのプログラムでの結果と一致するのは「エ」だけ
+# かつ b がこのプログラムでの結果と一致するのは「オ」だけ
 def a_is_correct(a):
     return all(count_ones(make_code(d, a)) % 2 == 0 for d in range(128))
 
 
-assert [k for k, (a, b) in CHOICES.items() if a_is_correct(a) and b == CORRECT] == ["エ"]
+assert [k for k, (a, b) in CHOICES.items() if a_is_correct(a) and b == CORRECT] == ["オ"]

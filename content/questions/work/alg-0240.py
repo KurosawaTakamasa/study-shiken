@@ -7,7 +7,7 @@ r・選んだ二つの節の位置 p，q・その回数・親の回数 s・total
   - 空欄 a から「q が 0 と等しい」を除くと，この入力では w[0]（範囲の外）を参照して実行時エラーになる
   - 誤りの選択肢の値が，よくある間違い（全ての文字を同じ長さの符号にする，回数の多い二つからまとめる，
     まとめた節を候補に戻さない）から来ること
-  - 正解は「エ」だけ
+  - 正解は「ウ」だけ
 """
 import json
 import os
@@ -94,11 +94,11 @@ assert total_bits(FREQ, keep_parent=False) == 40
 A_OK = "(q が 0 と等しい) or (w[k] < w[q])"
 A_NG = "w[k] < w[q]"
 CHOICES = {
-    "ア": (A_OK, 120),
-    "イ": (A_OK, 165),
-    "ウ": (A_NG, 95),
-    "エ": (A_OK, 95),
-    "オ": (A_OK, 40),
+    "ア": (A_NG, 95),
+    "イ": (A_OK, 40),
+    "ウ": (A_OK, 95),
+    "エ": (A_OK, 120),
+    "オ": (A_OK, 165),
 }
 ok = [k for k, (a_text, b) in CHOICES.items() if a_text == A_OK and b == CORRECT]
-assert ok == ["エ"]
+assert ok == ["ウ"]

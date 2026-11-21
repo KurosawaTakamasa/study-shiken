@@ -75,8 +75,8 @@
         ],
         [
           "second",
-          "first",
-          "2，1，4，3，5"
+          "first.next",
+          "swapPairs の繰返しが終わらない"
         ],
         [
           "second",
@@ -85,12 +85,12 @@
         ],
         [
           "second",
-          "first.next",
-          "swapPairs の繰返しが終わらない"
+          "first",
+          "2，1，4，3，5"
         ]
       ]
     }
   ],
   "optionCount": 5,
-  "status": "verified"
+  "status": "draft"
 }

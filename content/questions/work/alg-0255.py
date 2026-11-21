@@ -78,11 +78,11 @@ def always_correct(a):
 
 CHOICES = {
     "ア": ("n − 2, k − len[n − 2]", "A", 4),
-    "イ": ("n − 1, k − len[n − 2]", "B", 6),
-    "ウ": ("n − 2, k − len[n − 1]", "B", 4),
-    "エ": ("n − 2, k − len[n − 1]", "A", 4),
-    "オ": ("n − 2, k − len[n − 1]", "B", 3),
-    "カ": ("n − 2, k − len[n − 2]", "B", 4),
+    "イ": ("n − 2, k − len[n − 2]", "B", 4),
+    "ウ": ("n − 1, k − len[n − 2]", "B", 6),
+    "エ": ("n − 2, k − len[n − 1]", "B", 3),
+    "オ": ("n − 2, k − len[n − 1]", "B", 4),
+    "カ": ("n − 2, k − len[n − 1]", "A", 4),
 }
 
 
@@ -90,11 +90,11 @@ def ok(a, b, c):
     return always_correct(a) and safe(6, 18, a) == (b, c)
 
 
-assert [s for s, v in CHOICES.items() if ok(*v)] == ["ウ"]
+assert [s for s, v in CHOICES.items() if ok(*v)] == ["オ"]
 # 誤りの選択肢の b・c が，それぞれの誤解から出る値であることを確かめる
 assert safe(6, 18, "n − 2, k − len[n − 2]") == ("A", 4)  # ア：引く長さの取り違え
-assert safe(6, 18, "n − 1, k − len[n − 2]") == ("B", 6)  # イ：世代を1ずつしか下げない（この例では文字が合うが，呼出しが増える）
-assert safe(6, 3, "n − 1, k − len[n − 2]")[0] != generate(6)[2]  # イ：ほかの位置では文字が合わない
-assert safe(6, 18, "n − 2, k − len[n − 1]", swap=True) == ("A", 4)  # エ：1世代目の文字の取り違え
+assert safe(6, 18, "n − 1, k − len[n − 2]") == ("B", 6)  # ウ：世代を1ずつしか下げない（この例では文字が合うが，呼出しが増える）
+assert safe(6, 3, "n − 1, k − len[n − 2]")[0] != generate(6)[2]  # ウ：ほかの位置では文字が合わない
+assert safe(6, 18, "n − 2, k − len[n − 1]", swap=True) == ("A", 4)  # カ：1世代目の文字の取り違え
 assert not always_correct("n − 1, k − len[n − 2]")
 assert not always_correct("n − 2, k − len[n − 2]")

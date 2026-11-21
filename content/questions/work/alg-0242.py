@@ -1,7 +1,7 @@
 """
 alg-0242（共同で編集する文書：版の番号を比べて，他の人の更新を上書きしないようにする保存）のトレース表を作るプログラム。
 手続 main の操作を1つ行うたびに，文書 d の text・ver と，編集者 p，q の draft・base・fails の値を，トレース表の1行として出力します。
-あわせて，解答群のうち正解（イ）だけが問題文どおりの動きの出力と一致し，
+あわせて，解答群のうち正解（ウ）だけが問題文どおりの動きの出力と一致し，
 誤りの選択肢がそれぞれの取り違えから出てくることを assert で確かめます（print はしません）。
 """
 import json
@@ -95,15 +95,15 @@ assert CORRECT == ("S123", 3, 3)
 
 CHOICES = {
     "ア": ("S133", 4, 2),
-    "イ": ("S123", 3, 3),
-    "ウ": ("S123", 3, 2),
+    "イ": ("S123", 3, 2),
+    "ウ": ("S123", 3, 3),
     "エ": ("S123", 6, 3),
     "オ": ("S233", 6, 0),
 }
-assert [k for k, v in CHOICES.items() if v == CORRECT] == ["イ"]
+assert [k for k, v in CHOICES.items() if v == CORRECT] == ["ウ"]
 assert len(set(CHOICES.values())) == len(CHOICES)
 # 誤りの選択肢の出どころ（choiceNotes の根拠）
 assert main(resync=True) == CHOICES["ア"]      # 読み直さずに再び保存しても成功すると考えた
 assert main(mode="bump") == CHOICES["エ"]      # 失敗しても ver が進むと考えた
 assert main(mode="always") == CHOICES["オ"]    # 後から保存した方が常に勝つと考えた
-# ウ は，p の2回目の commit（読み直さずに保存）を失敗に数え忘れた場合（3 − 1 ＝ 2）
+# イ は，p の2回目の commit（読み直さずに保存）を失敗に数え忘れた場合（3 − 1 ＝ 2）

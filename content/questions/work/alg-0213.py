@@ -61,27 +61,27 @@ assert (L_ok, best_ok) == ([1, 2, 1, 3, 3, 4, 1], 4)
 
 # 解答群（a，len の内容，戻り値）
 CHOICES = {
-    "ア": (CORRECT_A, "{1, 2, 1, 3, 3, 4, 1}", "4"),
-    "イ": ("(seq[j] ≦ seq[i]) and (len[j] + 1 > len[i])", "{1, 2, 2, 3, 4, 5, 1}", "5"),
-    "ウ": ("seq[j] < seq[i]", "{1, 2, 1, 2, 2, 3, 1}", "3"),
-    "エ": (CORRECT_A, "{1, 2, 1, 2, 1, 2, 1}", "2"),
-    "オ": (CORRECT_A, "{1, 2, 1, 3, 3, 4, 1}", "1"),
+    "ア": ("(seq[j] ≦ seq[i]) and (len[j] + 1 > len[i])", "{1, 2, 2, 3, 4, 5, 1}", "5"),
+    "イ": ("seq[j] < seq[i]", "{1, 2, 1, 2, 2, 3, 1}", "3"),
+    "ウ": (CORRECT_A, "{1, 2, 1, 2, 1, 2, 1}", "2"),
+    "エ": (CORRECT_A, "{1, 2, 1, 3, 3, 4, 1}", "1"),
+    "オ": (CORRECT_A, "{1, 2, 1, 3, 3, 4, 1}", "4"),
 }
 
 # 誤りの選択肢が，それぞれの誤解の結果であること
-for k in ["イ", "ウ"]:
+for k in ["ア", "イ"]:
     L, b = lis(SEQ, CHOICES[k][0])
     assert (fmt(L), str(b)) == CHOICES[k][1:], k
 rl, rb = run_lengths(SEQ)
-assert (fmt(rl), str(rb)) == CHOICES["エ"][1:]  # 連続して増加する区間と取り違えた
-assert CHOICES["オ"][1] == fmt(L_ok) and CHOICES["オ"][2] == str(L_ok[-1])  # 最後の len をそのまま答えた
+assert (fmt(rl), str(rb)) == CHOICES["ウ"][1:]  # 連続して増加する区間と取り違えた
+assert CHOICES["エ"][1] == fmt(L_ok) and CHOICES["エ"][2] == str(L_ok[-1])  # 最後の len をそのまま答えた
 
 
 # 正解の一意性：
 #   (1) 空欄 a が仕様どおり（len[i] が「i 番目で終わる，増加する並びの最大の長さ」になる）であること
 #       を，全ての並びを調べる方法（総当たり）と，多くの配列で比べて確かめる
 #   (2) len の内容と戻り値が，正しいプログラムを SEQ で動かした結果と一致すること
-#   の両方を満たすのは「ア」だけ
+#   の両方を満たすのは「オ」だけ
 import itertools
 import random
 
@@ -117,4 +117,4 @@ def ok(choice):
     return a_is_correct(a) and lens == fmt(L_ok) and ret == str(best_ok)
 
 
-assert [k for k, c in CHOICES.items() if ok(c)] == ["ア"]
+assert [k for k, c in CHOICES.items() if ok(c)] == ["オ"]

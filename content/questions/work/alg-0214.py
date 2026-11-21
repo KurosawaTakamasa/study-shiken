@@ -60,19 +60,19 @@ def rescan(text, frm, to):
 
 
 CHOICES = {
-    "ア": ("i ← i + 1", "x===y====z"),
-    "イ": ("i ← i + m", "x==y==z"),
-    "ウ": ("i ← i + m", "x=y=z"),
-    "エ": ("i ← i + m", "x==y=="),
+    "ア": ("i ← i + m", "x==y==z"),
+    "イ": ("i ← i + m", "x=y=z"),
+    "ウ": ("i ← i + m", "x==y=="),
+    "エ": ("i ← i + 1", "x===y====z"),
     "オ": ("i ← i + 1", "x=y=z"),
 }
-assert replace_word(TEXT, FROM, TO, step="i + 1") == CHOICES["ア"][1]  # 重ねて置き換えた
-assert rescan(TEXT, FROM, TO) == CHOICES["ウ"][1]  # 結果をもう一度調べた
-assert replace_word(TEXT, FROM, TO, loop="i + m − 1 ≦ n") == CHOICES["エ"][1]  # 末尾を落とした
+assert replace_word(TEXT, FROM, TO, step="i + 1") == CHOICES["エ"][1]  # 重ねて置き換えた
+assert rescan(TEXT, FROM, TO) == CHOICES["イ"][1]  # 結果をもう一度調べた
+assert replace_word(TEXT, FROM, TO, loop="i + m − 1 ≦ n") == CHOICES["ウ"][1]  # 末尾を落とした
 
 
 # 正解の一意性：a が仕様（重ならないように左から置き換える）どおりで，
-# かつ b がこのプログラムの結果と一致するのは「イ」だけ。
+# かつ b がこのプログラムの結果と一致するのは「ア」だけ。
 # 仕様どおりかは，Python の str.replace（重ならずに左から置き換える）と多くの例で比べる。
 def a_is_correct(a):
     import itertools
@@ -87,4 +87,4 @@ def a_is_correct(a):
     return True
 
 
-assert [k for k, (a, b) in CHOICES.items() if a_is_correct(a) and b == CORRECT] == ["イ"]
+assert [k for k, (a, b) in CHOICES.items() if a_is_correct(a) and b == CORRECT] == ["ア"]

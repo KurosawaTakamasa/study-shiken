@@ -76,14 +76,14 @@
         ],
         [
           "len − (k mod len) − 1",
-          "p.next ← 未定義",
           "newHead ← p.next",
+          "p.next ← 未定義",
           "4，5，1，2，3"
         ],
         [
           "len − (k mod len) − 1",
-          "newHead ← p.next",
           "p.next ← 未定義",
+          "newHead ← p.next",
           "4，5，1，2，3"
         ],
         [
@@ -102,5 +102,5 @@
     }
   ],
   "optionCount": 5,
-  "status": "verified"
+  "status": "draft"
 }

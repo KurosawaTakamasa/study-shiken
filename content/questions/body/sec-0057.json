@@ -90,13 +90,13 @@
       ],
       "rows": [
         [
-          "PC1，PC2",
-          "PC3，PC5",
+          "PC1",
+          "PC2，PC3，PC5",
           "PC4，PC6"
         ],
         [
-          "PC1",
-          "PC2，PC3，PC5",
+          "PC1，PC2",
+          "PC3，PC5",
           "PC4，PC6"
         ],
         [
@@ -118,5 +118,5 @@
     }
   ],
   "optionCount": 5,
-  "status": "verified"
+  "status": "draft"
 }

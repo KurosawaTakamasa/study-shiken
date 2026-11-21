@@ -39,11 +39,15 @@
       "rows": [
         [
           "q[1] < now − T",
-          "4"
+          "3"
         ],
         [
           "q[1] < now − T",
-          "3"
+          "4"
+        ],
+        [
+          "q[1] ≦ now − T",
+          "2"
         ],
         [
           "q[1] ≦ now − T",
@@ -52,10 +56,6 @@
         [
           "q[1] ≦ now − T",
           "5"
-        ],
-        [
-          "q[1] ≦ now − T",
-          "2"
         ]
       ],
       "center": [
@@ -64,5 +64,5 @@
     }
   ],
   "optionCount": 5,
-  "status": "verified"
+  "status": "draft"
 }

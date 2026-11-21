@@ -58,15 +58,15 @@ CORRECT = failures()
 CHOICES = {
     "ア": "事案2の封じ込め，事案4の封じ込め",
     "イ": "事案2の封じ込め，事案3の復旧",
-    "ウ": "事案2の封じ込め，事案3の復旧，事案4の封じ込め",
-    "エ": "事案3の復旧，事案4の封じ込め",
-    "オ": "事案1の封じ込め，事案2の封じ込め，事案3の封じ込め，事案3の復旧，事案4の封じ込め",
-    "カ": "事案1の検知，事案2の封じ込め，事案3の復旧，事案4の封じ込め",
+    "ウ": "事案3の復旧，事案4の封じ込め",
+    "エ": "事案1の封じ込め，事案2の封じ込め，事案3の封じ込め，事案3の復旧，事案4の封じ込め",
+    "オ": "事案1の検知，事案2の封じ込め，事案3の復旧，事案4の封じ込め",
+    "カ": "事案2の封じ込め，事案3の復旧，事案4の封じ込め",
 }
-assert CORRECT == CHOICES["ウ"]
+assert CORRECT == CHOICES["カ"]
 assert failures(recover_from="検知") == CHOICES["ア"]
 assert failures(ignore_date=True) == CHOICES["イ"]
-assert failures(sev_map={"中": "低"}) == CHOICES["エ"]
-assert failures(contain_from="発生") == CHOICES["オ"]
-assert failures(strict=True) == CHOICES["カ"]
-assert [c for c, v in CHOICES.items() if v == CORRECT] == ["ウ"]
+assert failures(sev_map={"中": "低"}) == CHOICES["ウ"]
+assert failures(contain_from="発生") == CHOICES["エ"]
+assert failures(strict=True) == CHOICES["オ"]
+assert [c for c, v in CHOICES.items() if v == CORRECT] == ["カ"]

@@ -63,19 +63,19 @@ def stable(names, scores):
 
 
 CHOICES = {
-    "ア": "D，C，A，E，B",
-    "イ": "D，A，C，E，B",
-    "ウ": "D，E，A，C，B",
-    "エ": "D，E，C，A，B",
+    "ア": "D，A，C，E，B",
+    "イ": "D，E，A，C，B",
+    "ウ": "D，E，C，A，B",
+    "エ": "D，C，A，E，B",
 }
 
 actual = sort_by_score(NAMES, SCORES, trace=True)
-# 正解の一意性：プログラムの出力と一致する選択肢は「ア」だけ
-assert [k for k, v in CHOICES.items() if v == actual] == ["ア"]
+# 正解の一意性：プログラムの出力と一致する選択肢は「エ」だけ
+assert [k for k, v in CHOICES.items() if v == actual] == ["エ"]
 # 誤りの選択肢の根拠
-assert CHOICES["イ"] == stable(NAMES, SCORES)
-assert CHOICES["ウ"] == sort_by_score(NAMES, SCORES, less_or_equal=True)
-assert CHOICES["エ"] == sort_by_score(NAMES, SCORES, less_or_equal=True, insert=True)
+assert CHOICES["ア"] == stable(NAMES, SCORES)
+assert CHOICES["イ"] == sort_by_score(NAMES, SCORES, less_or_equal=True)
+assert CHOICES["ウ"] == sort_by_score(NAMES, SCORES, less_or_equal=True, insert=True)
 # < のまま挿入にすると，元の順序が保たれる（解説の「ポイント」の根拠）
 assert sort_by_score(NAMES, SCORES, insert=True) == stable(NAMES, SCORES)
 assert len(set(CHOICES.values())) == 4

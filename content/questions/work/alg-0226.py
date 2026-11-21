@@ -81,20 +81,20 @@ assert CORRECT == (3, "103，102，101")
 
 A_REF, A_SAME = "roster[k] = v", "roster[k].same(v)"
 CHOICES = {
-    "ア": (A_REF, 4, "103，102，101，103"),
-    "イ": (A_SAME, 3, "103，102，101"),
-    "ウ": (A_SAME, 3, "101，102，103"),
-    "エ": (A_REF, 3, "103，102，101"),
+    "ア": (A_SAME, 3, "103，102，101"),
+    "イ": (A_SAME, 3, "101，102，103"),
+    "ウ": (A_REF, 3, "103，102，101"),
+    "エ": (A_REF, 4, "103，102，101，103"),
     "オ": (A_REF, 6, "103，102，103，101，103，101"),
 }
-# ア：参照の比較にしたときの正しい結果（会員番号の重複を防げない）
-assert main("ref") == CHOICES["ア"][1:]
-# ウ：名簿に写しが入ると誤解したときの結果
-assert main("same", store_copy=True) == CHOICES["ウ"][1:]
+# エ：参照の比較にしたときの正しい結果（会員番号の重複を防げない）
+assert main("ref") == CHOICES["エ"][1:]
+# イ：名簿に写しが入ると誤解したときの結果
+assert main("same", store_copy=True) == CHOICES["イ"][1:]
 # オ：どれも別のものと数えたときの結果
 assert main("none") == CHOICES["オ"][1:]
-# エ：参照の比較なのに，内容が同じなら等しいと考えた（結果は same のときと同じになってしまう）
-assert CHOICES["エ"][1:] == main("same")
+# ウ：参照の比較なのに，内容が同じなら等しいと考えた（結果は same のときと同じになってしまう）
+assert CHOICES["ウ"][1:] == main("same")
 # 空欄 a は「会員番号が等しい来場者が既にいれば登録しない」ので same。正解は一つだけ
-assert [k for k, (a, n, s) in CHOICES.items() if a == A_SAME and (n, s) == CORRECT] == ["イ"]
+assert [k for k, (a, n, s) in CHOICES.items() if a == A_SAME and (n, s) == CORRECT] == ["ア"]
 assert len(set(CHOICES.values())) == len(CHOICES)

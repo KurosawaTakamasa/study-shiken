@@ -47,11 +47,11 @@
         ],
         [
           "not win(n − moves[k])",
-          "2，7，9"
+          "2，4，5，6，7，9"
         ],
         [
           "not win(n − moves[k])",
-          "2，4，5，6，7，9"
+          "2，7，9"
         ],
         [
           "not win(n − moves[k])",
@@ -64,5 +64,5 @@
     }
   ],
   "optionCount": 5,
-  "status": "verified"
+  "status": "draft"
 }

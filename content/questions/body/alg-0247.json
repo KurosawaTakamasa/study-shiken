@@ -80,12 +80,12 @@
         [
           "lenP − lenQ",
           "p と q が同じ要素を参照している",
-          "6"
+          "4"
         ],
         [
           "lenP − lenQ",
           "p と q が同じ要素を参照している",
-          "4"
+          "6"
         ],
         [
           "0",
@@ -96,5 +96,5 @@
     }
   ],
   "optionCount": 5,
-  "status": "verified"
+  "status": "draft"
 }

@@ -48,8 +48,16 @@
           "5"
         ],
         [
+          "c が \",\" と等しい",
+          "7"
+        ],
+        [
+          "(c が \",\" と等しい) and inQuote",
+          "3"
+        ],
+        [
           "(c が \",\" と等しい) and (not inQuote)",
-          "5"
+          "2"
         ],
         [
           "(c が \",\" と等しい) and (not inQuote)",
@@ -57,15 +65,7 @@
         ],
         [
           "(c が \",\" と等しい) and (not inQuote)",
-          "2"
-        ],
-        [
-          "c が \",\" と等しい",
-          "7"
-        ],
-        [
-          "(c が \",\" と等しい) and inQuote",
-          "3"
+          "5"
         ]
       ],
       "center": [
@@ -74,5 +74,5 @@
     }
   ],
   "optionCount": 6,
-  "status": "verified"
+  "status": "draft"
 }

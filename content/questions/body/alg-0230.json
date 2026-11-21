@@ -50,12 +50,12 @@
         [
           "inName ← false",
           "\"{\" + key + \"}\"",
-          "\"B様，10日は{room}です。\""
+          "\"{B}様，{10日}は{room}です。\""
         ],
         [
           "inName ← false",
           "\"{\" + key + \"}\"",
-          "\"{B}様，{10日}は{room}です。\""
+          "\"B様，10日は{room}です。\""
         ],
         [
           "inName ← true",
@@ -71,5 +71,5 @@
     }
   ],
   "optionCount": 5,
-  "status": "verified"
+  "status": "draft"
 }

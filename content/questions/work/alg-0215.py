@@ -95,8 +95,8 @@ assert CORRECT == "5 → 8 → 12 → 15 → 1 → 2"
 CHOICES = {
     "ア": ("(p.val > p.next.val) and (x ≧ p.val)", "5 → 8 → 1 → 12 → 15 → 2"),
     "イ": ("(x ≧ p.val) or (x ≦ p.next.val)", "5 → 8 → 1 → 12 → 15 → 2"),
-    "ウ": (CORRECT_A, "5 → 8 → 12 → 15 → 1 → 2"),
-    "エ": (CORRECT_A, "5 → 8 → 12 → 15 → 2 → 1"),
+    "ウ": (CORRECT_A, "5 → 8 → 12 → 15 → 2 → 1"),
+    "エ": (CORRECT_A, "5 → 8 → 12 → 15 → 1 → 2"),
     "オ": (CORRECT_A, "5 → 8 → 12 → 15 → 1 → 1"),
 }
 assert result(CHOICES["ア"][0]) == CHOICES["ア"][1]  # 最小以下の側を忘れて一巡し，start の後に入れた
@@ -105,7 +105,7 @@ assert result(CORRECT_A, swap=True) == CHOICES["オ"][1]  # 参照の付替え�
 
 
 # 正解の一意性：a が仕様どおり（挿入後も，最小の要素からたどると昇順に並ぶ）であることを
-# 多くのリスト・x・start で確かめ，かつ b がこのプログラムの結果と一致するのは「ウ」だけ
+# 多くのリスト・x・start で確かめ，かつ b がこのプログラムの結果と一致するのは「エ」だけ
 def a_is_correct(a):
     for n in range(1, 6):
         for vals in itertools.combinations_with_replacement(range(1, 6), n):
@@ -125,4 +125,4 @@ def a_is_correct(a):
     return True
 
 
-assert [k for k, (a, b) in CHOICES.items() if a_is_correct(a) and b == CORRECT] == ["ウ"]
+assert [k for k, (a, b) in CHOICES.items() if a_is_correct(a) and b == CORRECT] == ["エ"]

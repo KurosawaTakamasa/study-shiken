@@ -106,15 +106,15 @@ assert CORRECT == "2，1，4，3，5" == expected(VALUES)
 CHOICES = {
     "ア": ("first", "first", "2，1，3，5"),
     "イ": ("second", "second", "2，4，3，5"),
-    "ウ": ("second", "first", "2，1，4，3，5"),
+    "ウ": ("second", "first.next", "swapPairs の繰返しが終わらない"),
     "エ": ("second", "first", "1，4，3，5"),
-    "オ": ("second", "first.next", "swapPairs の繰返しが終わらない"),
+    "オ": ("second", "first", "2，1，4，3，5"),
 }
 # 誤りの選択肢の並びが，それぞれの間違いから出てくることを確かめる
 assert swap_pairs(VALUES, "first", "first") == CHOICES["ア"][2]  # 付け替える参照を誤って要素 4 が抜ける
 assert swap_pairs(VALUES, "second", "second") == CHOICES["イ"][2]  # prev が組の後ろの要素を指さない
 assert swap_pairs(VALUES, "second", "first", update_head=False) == CHOICES["エ"][2]  # 先頭の更新を忘れた
-assert swap_pairs(VALUES, "second", "first.next") == CHOICES["オ"][2]  # prev を進め過ぎた
+assert swap_pairs(VALUES, "second", "first.next") == CHOICES["ウ"][2]  # prev を進め過ぎた
 
 
 def program_ok(a, b):
@@ -131,4 +131,4 @@ def program_ok(a, b):
 
 
 ok = [k for k, (a, b, c) in CHOICES.items() if program_ok(a, b) and swap_pairs(VALUES, a, b) == c]
-assert ok == ["ウ"], ok
+assert ok == ["オ"], ok

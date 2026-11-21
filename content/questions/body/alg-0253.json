@@ -40,12 +40,12 @@
       "rows": [
         [
           "dst[i] > src[j]",
-          "j ≧ 1",
+          "i ≧ 1",
           "{4, 4, 5, 6, 7, 9}"
         ],
         [
           "dst[i] > src[j]",
-          "i ≧ 1",
+          "j ≧ 1",
           "{4, 4, 5, 6, 7, 9}"
         ],
         [
@@ -72,5 +72,5 @@
     }
   ],
   "optionCount": 6,
-  "status": "verified"
+  "status": "draft"
 }

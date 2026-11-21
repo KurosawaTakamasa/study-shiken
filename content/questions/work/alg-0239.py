@@ -72,16 +72,16 @@ A_NG = "win(n − moves[k])"
 CHOICES = {
     "ア": (A_NG, "1〜10 の全て"),
     "イ": (A_NG, "なし"),
-    "ウ": (A_OK, "2，7，9"),
-    "エ": (A_OK, "2，4，5，6，7，9"),
+    "ウ": (A_OK, "2，4，5，6，7，9"),
+    "エ": (A_OK, "2，7，9"),
     "オ": (A_OK, "1，3，8，10"),
 }
 # 誤りの選択肢の b の由来
 assert losing(make_win(negate=False)) == CHOICES["ア"][1]  # 否定を忘れると，win は常に false
 assert losing(make_win(negate=False, zero_true=True)) == CHOICES["イ"][1]  # 否定を忘れ，n が 0 で true にすると，常に true
-assert losing(make_win(all_moves=True)) == CHOICES["エ"][1]  # 全ての手で相手が負けるときだけ true
+assert losing(make_win(all_moves=True)) == CHOICES["ウ"][1]  # 全ての手で相手が負けるときだけ true
 assert losing(make_win(zero_true=True)) == CHOICES["オ"][1]  # n が 0 のとき true と取り違えた
-# 値の組が全て異なり，a が問題文の決まりに合って b が実際の結果と一致するのは「ウ」だけ
+# 値の組が全て異なり，a が問題文の決まりに合って b が実際の結果と一致するのは「エ」だけ
 assert len({v for v in CHOICES.values()}) == len(CHOICES)
 ok = [k for k, (a_text, b) in CHOICES.items() if a_text == A_OK and b == CORRECT]
-assert ok == ["ウ"]
+assert ok == ["エ"]

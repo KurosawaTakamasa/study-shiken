@@ -46,24 +46,24 @@
           "18，18，18"
         ],
         [
-          "(m < bm) or ((m が bm と等しい) and (d < bd))",
-          "17，18，18"
-        ],
-        [
-          "(m < bm) or ((m が bm と等しい) and (d < bd))",
-          "17，17，18"
-        ],
-        [
           "(m < bm) or ((m が bm と等しい) and (d ≦ bd))",
           "17，17，18"
         ],
         [
           "d < bd",
           "17，18，17"
+        ],
+        [
+          "(m < bm) or ((m が bm と等しい) and (d < bd))",
+          "17，17，18"
+        ],
+        [
+          "(m < bm) or ((m が bm と等しい) and (d < bd))",
+          "17，18，18"
         ]
       ]
     }
   ],
   "optionCount": 5,
-  "status": "verified"
+  "status": "draft"
 }

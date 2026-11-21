@@ -41,18 +41,18 @@ assert (a, b) == ("NAS，ネットワークカメラ", "NAS")
 
 CHOICES = {
     "ア": ("NAS", "NAS"),
-    "イ": ("NAS，ネットワークカメラ", "なし"),
-    "ウ": ("NAS，ネットワークカメラ", "NAS"),
-    "エ": ("NAS，ネットワークカメラ，複合機", "NAS，複合機"),
+    "イ": ("NAS，ネットワークカメラ，複合機", "NAS，複合機"),
+    "ウ": ("NAS，ネットワークカメラ", "なし"),
+    "エ": ("NAS，ネットワークカメラ", "NAS"),
     "オ": ("NAS，ネットワークカメラ，予約用のサーバ", "NAS，予約用のサーバ"),
     "カ": ("NAS，ネットワークカメラ，複合機，無線LANアクセスポイント", "NAS，複合機，無線LANアクセスポイント"),
 }
 # 誤りの選択肢がどの取り違えから来るか
 assert (usable(MANUAL), usable(MANUAL)) == CHOICES["ア"]  # 自動で追加された項目を見落とす
-assert (usable(FORWARD, check_listen=False), usable(MANUAL, check_listen=False)) == CHOICES["エ"]  # 待ち受けていないポートへの転送を届くとみなす
+assert (usable(FORWARD, check_listen=False), usable(MANUAL, check_listen=False)) == CHOICES["イ"]  # 待ち受けていないポートへの転送を届くとみなす
 assert (usable(FORWARD, check_auth=False), usable(MANUAL, check_auth=False)) == ("NAS，ネットワークカメラ，予約用のサーバ", "NAS，予約用のサーバ")  # 認証の設定を確かめずに，通信が届く機器を全て挙げる
 # 転送の有無を確かめずに，認証の弱い機器を全て挙げる（カの a）
 assert usable(FORWARD, check_forward=False) == CHOICES["カ"][0]
 hit = [k for k, v in CHOICES.items() if v == (a, b)]
 print(a, "/", b, hit)
-assert hit == ["ウ"]
+assert hit == ["エ"]

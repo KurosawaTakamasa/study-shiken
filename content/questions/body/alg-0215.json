@@ -72,11 +72,11 @@
         ],
         [
           "(p.val > p.next.val) and ((x ≧ p.val) or (x ≦ p.next.val))",
-          "5 → 8 → 12 → 15 → 1 → 2"
+          "5 → 8 → 12 → 15 → 2 → 1"
         ],
         [
           "(p.val > p.next.val) and ((x ≧ p.val) or (x ≦ p.next.val))",
-          "5 → 8 → 12 → 15 → 2 → 1"
+          "5 → 8 → 12 → 15 → 1 → 2"
         ],
         [
           "(p.val > p.next.val) and ((x ≧ p.val) or (x ≦ p.next.val))",
@@ -86,5 +86,5 @@
     }
   ],
   "optionCount": 5,
-  "status": "verified"
+  "status": "draft"
 }

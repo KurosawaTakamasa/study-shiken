@@ -115,15 +115,15 @@ if __name__ == "__main__":
 
     CHOICES = {
         "ア": ("len − (k mod len)", SAVE, CUT, [5, 1, 2, 3, 4]),
-        "イ": ("len − (k mod len) − 1", CUT, SAVE, [4, 5, 1, 2, 3]),
-        "ウ": ("len − (k mod len) − 1", SAVE, CUT, [4, 5, 1, 2, 3]),
+        "イ": ("len − (k mod len) − 1", SAVE, CUT, [4, 5, 1, 2, 3]),
+        "ウ": ("len − (k mod len) − 1", CUT, SAVE, [4, 5, 1, 2, 3]),
         "エ": ("len − k − 1", SAVE, CUT, [2, 3, 4, 5, 1]),
         "オ": ("(k mod len) − 1", SAVE, CUT, [3, 4, 5, 1, 2]),
     }
-    assert [k for k, (a, b, c, d) in CHOICES.items() if works(a, b, c) and d == D] == ["ウ"]
+    assert [k for k, (a, b, c, d) in CHOICES.items() if works(a, b, c) and d == D] == ["イ"]
     # 誤りの選択肢の並びが，その空欄で動かしたときの結果であること
     assert walk(rotate(make(VALS), K, *CHOICES["ア"][:3])) == [5, 1, 2, 3, 4]  # 切る位置が一つ後ろにずれる
-    assert rotate(make(VALS), K, *CHOICES["イ"][:3]) is None  # 先に環を切ると，新しい先頭を失う
+    assert rotate(make(VALS), K, *CHOICES["ウ"][:3]) is None  # 先に環を切ると，新しい先頭を失う
     assert walk(rotate(make(VALS), K, *CHOICES["エ"][:3])) == [2, 3, 4, 5, 1]  # 余りを取らないと for が1回も回らない
     assert walk(rotate(make(VALS), K, *CHOICES["オ"][:3])) == [3, 4, 5, 1, 2]  # 先頭の k 個を末尾に移す（逆向き）
     # エは，k が len より小さいときは正しく動く（違いが出るのは k ≧ len のとき）

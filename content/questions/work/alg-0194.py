@@ -134,17 +134,17 @@ CORRECT = text([ids(d) for d in DEPTS])
 assert CORRECT == text(model(MOVES)[0]) == "d1：3，4　d2：1，5　d3：2", CORRECT
 
 CHOICES = {
-    "ア": ("detach(d, s)", "enter(s, d)", "d1：3，4　d2：1，5　d3：2"),
-    "イ": ("detach(s.dept, s)", "enter(s, d)", "d1：3，4　d2：1，5　d3：2"),
-    "ウ": ("detach(s.dept, s)", "enter(s, d)", "d1：3，4　d2：5，1　d3：2"),
-    "エ": ("detach(s.dept, s)", "enter(s, d)", "d1：1，2，3，4　d2：4，1，5　d3：4，2"),
+    "ア": ("detach(s.dept, s)", "enter(s, d)", "d1：3，4　d2：1，5　d3：2"),
+    "イ": ("detach(s.dept, s)", "enter(s, d)", "d1：3，4　d2：5，1　d3：2"),
+    "ウ": ("detach(s.dept, s)", "enter(s, d)", "d1：1，2，3，4　d2：4，1，5　d3：4，2"),
+    "エ": ("detach(d, s)", "enter(s, d)", "d1：3，4　d2：1，5　d3：2"),
     "オ": ("enter(s, d)", "detach(s.dept, s)", "d1：3，4　d2：1，5　d3：2"),
     "カ": ("enter(s, d)", "detach(s.dept, s)", "d1：1，2，3　d2：4，5　d3：なし"),
 }
-# 「ウ」の c は，同じ部署への異動では並びが変わらないと考えたときの値
-assert text(model(MOVES, same_dept_keeps=True)[0]) == CHOICES["ウ"][2]
-# 「エ」の c は，異動元から外さない（a を detach(d, s) にした）ときの実際の出力
-assert output("detach(d, s)", "enter(s, d)") == CHOICES["エ"][2], output("detach(d, s)", "enter(s, d)")
+# 「イ」の c は，同じ部署への異動では並びが変わらないと考えたときの値
+assert text(model(MOVES, same_dept_keeps=True)[0]) == CHOICES["イ"][2]
+# 「ウ」の c は，異動元から外さない（a を detach(d, s) にした）ときの実際の出力
+assert output("detach(d, s)", "enter(s, d)") == CHOICES["ウ"][2], output("detach(d, s)", "enter(s, d)")
 # 「カ」の c は，enter を先に実行した（異動先から外してしまう）ときの実際の出力
 assert output("enter(s, d)", "detach(s.dept, s)") == CHOICES["カ"][2], output("enter(s, d)", "detach(s.dept, s)")
 
@@ -159,4 +159,4 @@ def ok(a, b, c):
     return all(correct_for(a, b, m) for m in CASES) and c == CORRECT
 
 
-assert [k for k, v in CHOICES.items() if ok(*v)] == ["イ"]
+assert [k for k, v in CHOICES.items() if ok(*v)] == ["ア"]

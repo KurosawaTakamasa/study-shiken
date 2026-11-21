@@ -95,12 +95,12 @@ def works(a):
 
 
 CHOICES = {
-    "ア": (0, 20, 11),
-    "イ": (0, 10, 27),
-    "ウ": (0, 10, 11),
-    "エ": (1, 10, 11),
-    "オ": (1, 28, 27),
-    "カ": (0, 10, 13),
+    "ア": (0, 10, 11),
+    "イ": (0, 10, 13),
+    "ウ": (0, 10, 27),
+    "エ": (0, 20, 11),
+    "オ": (1, 10, 11),
+    "カ": (1, 28, 27),
 }
 
 
@@ -109,14 +109,14 @@ def ok(a, b, c):
     return works(a) and town.paths(1, 1) == b and town.star == c
 
 
-assert [k for k, v in CHOICES.items() if ok(*v)] == ["ウ"]
+assert [k for k, v in CHOICES.items() if ok(*v)] == ["ア"]
 assert works(0) and not works(1)
 # 誤りの選択肢の根拠（解説の choiceNotes）
-assert math.comb(6, 3) == 20 == brute(["○○○○"] * 4)  # ア：通れない交差点がない場合の道順の数
+assert math.comb(6, 3) == 20 == brute(["○○○○"] * 4)  # エ：通れない交差点がない場合の道順の数
 no_memo = Town(EXAMPLE, 0, use_memo=False)
-assert no_memo.paths(1, 1) == 10 and no_memo.star == 27  # イ：覚えておかない場合の★の行の実行回数
+assert no_memo.paths(1, 1) == 10 and no_memo.star == 27  # ウ：覚えておかない場合の★の行の実行回数
 one = Town(EXAMPLE, 1)
-assert one.paths(1, 1) == 28 and one.star == 11  # エ・オ：a が 1 の場合の戻り値
-# カ：通れる交差点は 14 か所。目的地を除くと 13 か所だが，(1, 4) と (2, 4) には出発地からたどり着けない
+assert one.paths(1, 1) == 28 and one.star == 11  # オ・カ：a が 1 の場合の戻り値
+# イ：通れる交差点は 14 か所。目的地を除くと 13 か所だが，(1, 4) と (2, 4) には出発地からたどり着けない
 assert sum(row.count("○") for row in EXAMPLE) - 1 == 13
 assert t.memo[1, 4] == -1 and t.memo[2, 4] == -1

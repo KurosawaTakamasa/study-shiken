@@ -53,26 +53,26 @@ def abused(rule1):
 
 
 CHOICES = {
-    "ア": ["(一)", "(二)", "(五)"],
-    "イ": ["(五)"],
-    "ウ": ["(二)", "(四)", "(五)"],
-    "エ": ["(二)", "(五)"],
-    "オ": ["(二)", "(三)", "(五)"],
+    "ア": ["(五)"],
+    "イ": ["(二)", "(五)"],
+    "ウ": ["(一)", "(二)", "(五)"],
+    "エ": ["(二)", "(三)", "(五)"],
+    "オ": ["(二)", "(四)", "(五)"],
     "カ": ["(一)", "(二)", "(三)", "(五)"],
 }
 
 answer = abused(AFTER)
-assert [k for k, v in CHOICES.items() if v == answer] == ["エ"]
+assert [k for k, v in CHOICES.items() if v == answer] == ["イ"]
 # 変更前のルールでは，第三者による中継は起きない（ただし支店からの送信も拒否される）
 assert abused(BEFORE) == []
 assert not accepted("203.0.113.200", "b-sha.example.com", BEFORE)
 # 誤りの選択肢の根拠
-# ア：社外への送信を全て悪用とみなす（(一)は支店からの正当な送信）
+# ウ：社外への送信を全て悪用とみなす（(一)は支店からの正当な送信）
 assert [k for k, (s, _, d) in MAILS.items() if accepted(s, d, AFTER) and d != OWN_DOMAIN] == ["(一)", "(二)", "(五)"]
-# イ：送信者のメールアドレスが自社のものなら正当とみなす
+# ア：送信者のメールアドレスが自社のものなら正当とみなす
 assert [k for k in answer if not MAILS[k][1].endswith("@" + OWN_DOMAIN)] == ["(五)"]
-# ウ：受け付けられるかを確かめず，接続元が社外で宛先が社外のものを全て挙げる
+# オ：受け付けられるかを確かめず，接続元が社外で宛先が社外のものを全て挙げる
 assert [k for k, (s, _, d) in MAILS.items() if d != OWN_DOMAIN and not is_a(s)] == ["(二)", "(四)", "(五)"]
-# オ・カ：受け付けられるものを全て悪用とみなす（(三)は自社あて）
+# エ・カ：受け付けられるものを全て悪用とみなす（(三)は自社あて）
 assert [k for k, (s, _, d) in MAILS.items() if accepted(s, d, AFTER)] == ["(一)", "(二)", "(三)", "(五)"]
 assert not accepted("198.51.100.20", "d-sha.example.org", AFTER)  # (四)は拒否される

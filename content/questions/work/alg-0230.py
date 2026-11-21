@@ -76,14 +76,14 @@ assert CORRECT == "B様，10日は{room}です。" == expected(TPL, NAMES, VALUE
 
 CHOICES = {
     "ア": (A_FALSE, B_EMPTY, "B様，10日はです。"),
-    "イ": (A_FALSE, B_KEEP, "B様，10日は{room}です。"),
-    "ウ": (A_FALSE, B_KEEP, "{B}様，{10日}は{room}です。"),
+    "イ": (A_FALSE, B_KEEP, "{B}様，{10日}は{room}です。"),
+    "ウ": (A_FALSE, B_KEEP, "B様，10日は{room}です。"),
     "エ": (A_TRUE, B_KEEP, "B10日{room}"),
     "オ": (A_TRUE, B_EMPTY, "B10日"),
 }
 # 誤りの選択肢の文字列が，それぞれの間違いから出てくることを確かめる
 assert fill(TPL, NAMES, VALUES, A_FALSE, B_EMPTY) == CHOICES["ア"][2]  # 見つからない名前を空の文字列にした
-assert expected(TPL, NAMES, ["{B}", "{10日}"]) == CHOICES["ウ"][2]  # 置き換えた値の前後に波括弧を残した
+assert expected(TPL, NAMES, ["{B}", "{10日}"]) == CHOICES["イ"][2]  # 置き換えた値の前後に波括弧を残した
 assert fill(TPL, NAMES, VALUES, A_TRUE, B_KEEP) == CHOICES["エ"][2]  # 名前の後ろの文字を落とした
 assert fill(TPL, NAMES, VALUES, A_TRUE, B_EMPTY) == CHOICES["オ"][2]
 
@@ -99,4 +99,4 @@ def program_ok(a, b):
 
 
 ok = [k for k, (a, b, c) in CHOICES.items() if program_ok(a, b) and fill(TPL, NAMES, VALUES, a, b) == c]
-assert ok == ["イ"], ok
+assert ok == ["ウ"], ok

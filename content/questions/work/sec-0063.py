@@ -52,13 +52,13 @@ assert uninspected(**MEASURES["RENAME"]) == ["(三)"]
 assert path("www.kagu-a.example", DNS, fw_only_r=True) == "inspected"
 
 CHOICES = {
-    "ア": (["(二)", "(三)"], "R_RULE"),
+    "ア": (["(二)"], "RENAME"),
     "イ": (["(三)"], "FW"),
-    "ウ": (["(二)", "(三)"], "FW"),
+    "ウ": (["(二)", "(三)"], "R_RULE"),
     "エ": (["(二)", "(三)"], "RENAME"),
-    "オ": (["(一)", "(二)", "(三)"], "FW"),
-    "カ": (["(二)"], "RENAME"),
+    "オ": (["(二)", "(三)"], "FW"),
+    "カ": (["(一)", "(二)", "(三)"], "FW"),
 }
 hit = [k for k, (a, b) in CHOICES.items() if a == A and prevents[b]]
 print(A, prevents, hit)
-assert hit == ["ウ"]
+assert hit == ["オ"]

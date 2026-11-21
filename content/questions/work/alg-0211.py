@@ -57,12 +57,12 @@ assert CORRECT == "true，17", CORRECT
 CHOICES = {
     "ア": "false，13",
     "イ": "false，17",
-    "ウ": "true，17",
-    "エ": "true，12",
+    "ウ": "true，12",
+    "エ": "true，17",
     "オ": "true，13",
 }
 assert light_time(PRESS, END, start_on=True) == CHOICES["ア"], light_time(PRESS, END, start_on=True)
-assert light_time(PRESS, END, add_last=False) == CHOICES["エ"]  # 最後の点灯中の時間を加えない
+assert light_time(PRESS, END, add_last=False) == CHOICES["ウ"]  # 最後の点灯中の時間を加えない
 assert light_time(PRESS, END, count_off=True) == CHOICES["オ"], light_time(PRESS, END, count_off=True)
-assert [k for k, v in CHOICES.items() if v == CORRECT] == ["ウ"]
+assert [k for k, v in CHOICES.items() if v == CORRECT] == ["エ"]
 assert len(set(CHOICES.values())) == len(CHOICES)

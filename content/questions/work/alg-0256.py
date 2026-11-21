@@ -123,10 +123,10 @@ def always_correct(a, b):
 CHOICES = {
     "ア": (A_NOCHECK, "n − 1", 10, 3),
     "イ": (A_CHECK, "1", 10, 10),
-    "ウ": (A_CHECK, "n − 1", 3, 3),
-    "エ": (A_CHECK, "n − 1", 10, 3),
-    "オ": (A_CHECK, "n − 1", 10, 7),
-    "カ": (A_CHECK, "n − 2", 10, 7),
+    "ウ": (A_CHECK, "n − 2", 10, 7),
+    "エ": (A_CHECK, "n − 1", 3, 3),
+    "オ": (A_CHECK, "n − 1", 10, 3),
+    "カ": (A_CHECK, "n − 1", 10, 7),
 }
 
 
@@ -134,10 +134,10 @@ def ok(a, b, c, d):
     return always_correct(a, b) and safe(5, EDGES, a, b) == (c, d)
 
 
-assert [k for k, v in CHOICES.items() if ok(*v)] == ["エ"]
+assert [k for k, v in CHOICES.items() if ok(*v)] == ["オ"]
 # 誤りの選択肢の値が，それぞれの誤解から出る値であることを確かめる
 assert safe(5, EDGES, A_NOCHECK, "n − 1") == (10, 3)  # ア：この例では同じ値になるが，a が誤り
 assert safe(3, [(2, 3, -1)], A_NOCHECK, "n − 1")[1] == INF - 1  # ア：到達していない地点から更新してしまう例
 assert safe(5, EDGES, A_CHECK, "1") == (10, 10)  # イ：1回で終える
-assert brute(5, [e for e in EDGES if e[2] >= 0]) == 7  # オ：負の区間を使わない最小コスト
-assert safe(5, EDGES, A_CHECK, "n − 2") == (10, 7)  # カ：1回足りない
+assert brute(5, [e for e in EDGES if e[2] >= 0]) == 7  # カ：負の区間を使わない最小コスト
+assert safe(5, EDGES, A_CHECK, "n − 2") == (10, 7)  # ウ：1回足りない

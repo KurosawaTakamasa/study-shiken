@@ -35,19 +35,24 @@
       ],
       "rows": [
         [
-          "a × d + b × c",
-          "g ← gcd(b, d)",
-          "14，30"
-        ],
-        [
           "a + c",
           "g ← gcd(num, den)",
           "1，15"
         ],
         [
           "a × d + b × c",
+          "g ← gcd(b, d)",
+          "14，30"
+        ],
+        [
+          "a × d + b × c",
           "g ← gcd(num, den)",
           "7，60"
+        ],
+        [
+          "a × d + b × c",
+          "g ← gcd(num, den)",
+          "1，4"
         ],
         [
           "a × d + b × c",
@@ -58,15 +63,10 @@
           "a × b + c × d",
           "g ← gcd(num, den)",
           "3，5"
-        ],
-        [
-          "a × d + b × c",
-          "g ← gcd(num, den)",
-          "1，4"
         ]
       ]
     }
   ],
   "optionCount": 6,
-  "status": "verified"
+  "status": "draft"
 }

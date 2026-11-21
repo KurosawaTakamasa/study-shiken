@@ -105,11 +105,11 @@ def main(mode="ok", trace=False):
 
 
 CORRECT = main(trace=True)
-CHOICES = ["6，26", "4，26", "7，26", "9，26", "4，27"]  # ア〜オ
-assert CORRECT == CHOICES[0]
-assert main("eager") == CHOICES[2]
-assert main("always") == CHOICES[3]
-assert main("direct") == CHOICES[4]
-assert main("nolink") == CHOICES[1]
+CHOICES = ["4，26", "4，27", "6，26", "7，26", "9，26"]  # ア〜オ
+assert CORRECT == CHOICES[2]
+assert main("eager") == CHOICES[3]
+assert main("always") == CHOICES[4]
+assert main("direct") == CHOICES[1]
+assert main("nolink") == CHOICES[0]
 assert len(set(CHOICES)) == 5
-assert [i for i, v in enumerate(CHOICES) if v == CORRECT] == [0]
+assert [i for i, v in enumerate(CHOICES) if v == CORRECT] == [2]

@@ -39,11 +39,6 @@
       ],
       "rows": [
         [
-          "(seq[j] < seq[i]) and (len[j] + 1 > len[i])",
-          "{1, 2, 1, 3, 3, 4, 1}",
-          "4"
-        ],
-        [
           "(seq[j] ≦ seq[i]) and (len[j] + 1 > len[i])",
           "{1, 2, 2, 3, 4, 5, 1}",
           "5"
@@ -62,6 +57,11 @@
           "(seq[j] < seq[i]) and (len[j] + 1 > len[i])",
           "{1, 2, 1, 3, 3, 4, 1}",
           "1"
+        ],
+        [
+          "(seq[j] < seq[i]) and (len[j] + 1 > len[i])",
+          "{1, 2, 1, 3, 3, 4, 1}",
+          "4"
         ]
       ],
       "center": [
@@ -70,5 +70,5 @@
     }
   ],
   "optionCount": 5,
-  "status": "verified"
+  "status": "draft"
 }

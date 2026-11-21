@@ -111,6 +111,12 @@
         ],
         [
           "(dist[from[e]] ≠ INF) and (dist[from[e]] + cost[e] < dist[to[e]])",
+          "n − 2",
+          "10",
+          "7"
+        ],
+        [
+          "(dist[from[e]] ≠ INF) and (dist[from[e]] + cost[e] < dist[to[e]])",
           "n − 1",
           "3",
           "3"
@@ -126,12 +132,6 @@
           "n − 1",
           "10",
           "7"
-        ],
-        [
-          "(dist[from[e]] ≠ INF) and (dist[from[e]] + cost[e] < dist[to[e]])",
-          "n − 2",
-          "10",
-          "7"
         ]
       ],
       "center": [
@@ -142,5 +142,5 @@
     }
   ],
   "optionCount": 6,
-  "status": "verified"
+  "status": "draft"
 }

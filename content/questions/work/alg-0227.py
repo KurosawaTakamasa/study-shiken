@@ -57,13 +57,13 @@ assert CORRECT == "1200，700"
 CHOICES = {
     "ア": ("w < 5", "1600，700"),
     "イ": ("w < 5", "1200，700"),
-    "ウ": ("w ≦ 5", "1200，700"),
-    "エ": ("w ≦ 5", "1300，800"),
-    "オ": ("w ≦ 5", "1600，950"),
+    "ウ": ("w ≦ 5", "1300，800"),
+    "エ": ("w ≦ 5", "1600，950"),
+    "オ": ("w ≦ 5", "1200，700"),
 }
 assert answer(le=False) == CHOICES["ア"][1]  # 5 kg ちょうどを上の区分に入れた
-assert answer(swap=True) == CHOICES["エ"][1]  # 行と列を逆に引いた
-assert answer(shift=1) == CHOICES["オ"][1]  # 区分の番号が1ずれた
+assert answer(swap=True) == CHOICES["ウ"][1]  # 行と列を逆に引いた
+assert answer(shift=1) == CHOICES["エ"][1]  # 区分の番号が1ずれた
 # 空欄 a は「2 kg を超え 5 kg 以下」を区分2にする条件なので w ≦ 5。正解は一つだけ
-assert [k for k, (a, v) in CHOICES.items() if a == "w ≦ 5" and v == CORRECT] == ["ウ"]
+assert [k for k, (a, v) in CHOICES.items() if a == "w ≦ 5" and v == CORRECT] == ["オ"]
 assert len(set(CHOICES.values())) == len(CHOICES)

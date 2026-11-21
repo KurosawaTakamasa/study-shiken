@@ -61,9 +61,9 @@ CORRECT = (79, 58)
 CHOICES = {
     "ア": ("j < n", 77, 48),
     "イ": ("j ≦ i + 2", 79, 58),
-    "ウ": ("j ≦ n", 62, 55),
-    "エ": ("j ≦ n", 79, 58),
-    "オ": ("j ≦ n", 37, 40),
+    "ウ": ("j ≦ n", 37, 40),
+    "エ": ("j ≦ n", 62, 55),
+    "オ": ("j ≦ n", 79, 58),
 }
 
 
@@ -80,10 +80,10 @@ assert run("j < n") == CHOICES["ア"][1:]
 # イ：j ≦ i + 2 は常に真なので，1回目は正しく 79 になるが，2回目は最後の回（満点）で s[7] を参照して範囲の外になる
 assert score(C_DATA, "j ≦ i + 2") == 79
 assert run("j ≦ i + 2") is None
-# ウ：続く1回分しか加えないと考えた場合の値
-assert run("j ≦ n", "one") == CHOICES["ウ"][1:]
-# オ：加えた回の得点を後で数えない（その回を飛ばす）と考えた場合の値
-assert run("j ≦ n", "skip") == CHOICES["オ"][1:]
-# 空欄が正しく，範囲の外にならずに，c，d も正しい選択肢は「エ」だけ
+# エ：続く1回分しか加えないと考えた場合の値
+assert run("j ≦ n", "one") == CHOICES["エ"][1:]
+# ウ：加えた回の得点を後で数えない（その回を飛ばす）と考えた場合の値
+assert run("j ≦ n", "skip") == CHOICES["ウ"][1:]
+# 空欄が正しく，範囲の外にならずに，c，d も正しい選択肢は「オ」だけ
 ok = [k for k, (a, c, d) in CHOICES.items() if run(a) == CORRECT and (c, d) == CORRECT]
-assert ok == ["エ"], ok
+assert ok == ["オ"], ok
