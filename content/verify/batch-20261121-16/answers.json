@@ -1,0 +1,92 @@
+[
+  {
+    "id": "alg-0193",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "参照の写しが仮引数に入る動作を Python のオブジェクトで再現して実行。x.weight=12，y に新しいインスタンス(5,36)，x.dest=5，y←x の後 y.weight×2 で p.weight=24。q は変わらず (4,30)。出力 5，24，4，30 はアだけ。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0194",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a・b の各組を move に入れ，main と，同じ部署への異動を含む別の操作列で，仕様のモデルと毎回比べた。detach(s.dept, s)→enter(s, d) だけが仕様どおりで，出力は d1：3，4　d2：1，5　d3：2（アの c）。イ・ウは a・b が同じで c が違う。エ（detach(d, s)）・オ・カ（enter が先）は仕様どおりにならない（カは c が実際の出力と一致するが，a・b が誤り）。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0195",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "表から作った料金の計算と，使用量0〜60で比べた。a=500+(v−10)×120 のときだけ全て一致し，fee(30)=3700。ア・イ・エは b が自分の a の結果とは合うが，11〜30 の料金が表と違う。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0196",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "1冊ずつ単価を並べたキューのモデルと，ship のたびに原価と残りの在庫を比べた。a=rest×price[head]，b=qty[head]←qty[head]−rest のときだけ仕様どおりで，出力は 1600，3（エ）。オ・カは a・b が同じで c が違う。ア・イ・ウは仕様どおりにならない（c はそれぞれの誤った a・b の出力と一致する）。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0197",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "h,w=1〜6 の全ての大きさで，別の方法の渦巻きと比べた。a=top，b=top≦bottom のときだけ全て一致し，spiral(3,4) の seat[2,2]=11（ア）。イは c が違う。ウ・エ（left≦right）は1行の配列で番号を重ねて振り誤る。オ・カ（top+1）は右の列の1マスを飛ばす。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0198",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "図の規則どおりの行数を求める関数と，w=1,3,5,12 の多くの単語の並びで比べた。a=used+1+len[i]≦w のときだけ一致し，例の戻り値は 3（1行目「3 2」，2行目「6 5」でちょうど12文字，3行目「3 3」）。ウは b が違う。ア（空白を数えない）・エ・オ（ちょうど w を置けない）は規則と違う。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0199",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "末尾を外して先頭に置く操作を k 回行う参照と，要素数1〜6，k=0〜14 で比べた。a=len−(k mod len)−1，b=newHead←p.next，c=p.next←未定義 のときだけ全て一致し，rotate(1〜5, 7) は 4，5，1，2，3（イ）。ウは先に切るので newHead が未定義になる。ア・エ・オは位置がずれる（d はそれぞれの誤った式の結果と一致する）。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0200",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "1000〜9999 の全ての対象の整数で参照実装と比べた。昇順に並べた d から big=d[5−i]，small=d[i] のときだけ一致し，countSteps(3524) は 3524→3087→8352→6174 の 3（エ）。アは big と small が逆で負の数になり 6174 にならない。イは d[0] で範囲の外。ウ・オは c が違う。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0049",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "図1の仕様を状態遷移として書き，表1の操作を実行。(二) は切断後に旧パスワードでログインしたセッションがパスワード変更後も残る。(三) はパスワード変更後も既存のセッションで自動転送を設定でき，切断しても転送は残る。(五) は既存のセッションを切断していない。(一)(四) は3条件のどれも残らない。よって (二)(三)(五)＝ウ。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0050",
+    "answer": "オ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "図のルールと表1をデータにして判定。(二) は顧客のデータを記録したことがあるので機密，SSD は物理的に破壊が必要（削除・初期化・上書きでは代わりにならない）。(五) は委託した破壊の証明書を受け取っていない（メールは代わりにならない）。(一) 社内の磁気ディスクの上書き，(三) 証明書付きの溶解，(四) 光ディスクの細断はルールに合う。よって (二)(五)＝オ。",
+    "ambiguities": [],
+    "typos": []
+  }
+]
