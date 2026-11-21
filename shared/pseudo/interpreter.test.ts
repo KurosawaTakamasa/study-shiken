@@ -1407,6 +1407,27 @@ describe("問題で使われる日本語の文（入れ替える・先頭に追�
     expect(runOk(source).output).toEqual(["2", "1"]);
   });
 
+  it("片方が他方の要素番号に使われていても、入れ替える前の場所どうしを入れ替える（i と a[i]）", () => {
+    // i（1）と a[1]（3）を入れ替える。i を先に書き換えてから a[i] の場所を求めると、a[3] に書いてしまう
+    const swapFirst = ["整数型の配列: a ← {3, 1, 2}", "整数型: i ← 1", "i と a[i] の値を入れ替える", "a と i をこの順に出力する"];
+    expect(runOk(swapFirst.join("\n")).output).toEqual(["{1, 1, 2}", "3"]);
+    const swapSecond = ["整数型の配列: a ← {3, 1, 2}", "整数型: i ← 1", "a[i] と i の値を入れ替える", "a と i をこの順に出力する"];
+    expect(runOk(swapSecond.join("\n")).output).toEqual(["{1, 1, 2}", "3"]);
+  });
+
+  it("要素番号の中の関数は、1回だけ呼ばれる", () => {
+    const source = [
+      "○整数型: pick()",
+      '  "呼んだ" を出力する',
+      "  return 1",
+      "",
+      "整数型の配列: a ← {1, 2}",
+      "a[pick()] と a[2] の値を入れ替える",
+      "a を出力する",
+    ].join("\n");
+    expect(runOk(source).output).toEqual(["呼んだ", "{2, 1}"]);
+  });
+
   it("型が違う変数どうしは入れ替えられない（← と同じ型の確かめ）", () => {
     const error = runError(["整数型: x ← 1", '文字列型: s ← "a"', "x と s を入れ替える"].join("\n"));
     expect(error.kind).toBe("runtime");

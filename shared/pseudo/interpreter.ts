@@ -410,7 +410,7 @@ export class Interpreter {
       fail(
         "limit",
         line,
-        `大きな配列や長い文字列を扱う処理が多すぎるので、止めました（配列の作成・コピー・型の確かめ、先頭の要素の削除、文字列の処理の合計が上限の ${MAX_WORK} を超えました）。繰返しの中で、大きな配列を何度も作ったり渡したりしていないか、確かめてください`,
+        `大きな配列や長い文字列を扱う処理が多すぎるので、止めました（配列の作成・コピー・型の確かめ、先頭の要素の削除・先頭への追加、文字列の処理の合計が上限の ${MAX_WORK} を超えました）。繰返しの中で、大きな配列を何度も作ったり渡したりしていないか、確かめてください`,
       );
     }
   }
@@ -730,13 +730,22 @@ export class Interpreter {
 
       case "swap": {
         // 「a[1] と a[2] の値を入れ替える」（配信専用の問題 sns-0134 の、隣どうしを入れ替える整列の形）。
-        // 先に両方の値を読んでおくのが大事です。片方を先に代入してしまうと、もう片方の値が消えてしまう
-        // （作業用の変数 tmp を使って「tmp ← a、a ← b、b ← tmp」と書くのと同じ結果にするため）。
-        const leftValue = this.evaluate(stmt.left, frame);
-        const rightValue = this.evaluate(stmt.right, frame);
-        // 代入は「←」と同じ処理を使う。型の確かめも同じなので、整数型と文字列型の変数どうしなどはエラーになる
-        this.assign(stmt.left, rightValue, frame);
-        this.assign(stmt.right, leftValue, frame);
+        // 手順は「① 2つの場所を決める → ② 両方の値を読む → ③ 両方の型を確かめる → ④ 両方に書く」です。
+        //   ① 場所を先に決めるのは、「i と a[i] の値を入れ替える」のように、片方が他方の要素番号に
+        //      使われているときのためです。i を先に書き換えてから a[i] の場所を求めると、
+        //      入れ替える前とは別の要素（新しい i 番目）に書いてしまいます。
+        //   ② 値を先に読んでおかないと、片方を書いた時点で、もう片方の値が消えてしまいます
+        //      （作業用の変数 tmp を使って「tmp ← a、a ← b、b ← tmp」と書くのと同じ結果にするため）。
+        //   ③ 型の確かめを書く前に両方とも済ませるのは、片方だけ書き換わった中途半端な状態で
+        //      エラーにしないためです（実数型 r と整数型 n の入れ替えなど）。
+        const left = this.resolvePlace(stmt.left, frame);
+        const right = this.resolvePlace(stmt.right, frame);
+        const leftValue = left.read();
+        const rightValue = right.read();
+        left.check(rightValue);
+        right.check(leftValue);
+        left.write(rightValue);
+        right.write(leftValue);
         this.record(stmt.line, frame);
         return null;
       }
@@ -813,6 +822,56 @@ export class Interpreter {
       return;
     }
     fail("runtime", target.line, "「←」の左には、変数・配列の要素・メンバ変数（例：x、data[i]、p.next）を書きます");
+  }
+
+  /**
+   * 代入できる式（変数・配列の要素・メンバ変数）が指す「場所」を、いまの値で決めておく。
+   * 入れ替えの文（swap）で使います。assign との違いは、場所を決めるのと、値を書くのを分けていることです。
+   * 要素番号（data[i] の i）やたどる先（p.next の p）は、この関数を呼んだときに1回だけ計算されるので、
+   * あとで i や p が書き換わっても、決めた場所はずれません。
+   *
+   * @param target 代入できる式
+   * @returns read：いまの値を読む、check：値を入れてよいかを確かめる（だめならエラー）、
+   *          write：値を書く（check で確かめたあとに呼ぶ）
+   */
+  private resolvePlace(
+    target: Expr,
+    frame: Frame,
+  ): { read: () => PseudoValue; check: (value: PseudoValue) => void; write: (value: PseudoValue) => void } {
+    if (target.kind === "index") {
+      const { array, position } = this.locate(target, frame);
+      return {
+        read: () => array[position],
+        check: (value) => {
+          this.checkElement(target.target, target.indices.length, value, frame, target.line);
+          this.checkTagged(array, value, this.nameOf(target.target), target.line);
+        },
+        write: (value) => {
+          array[position] = value;
+        },
+      };
+    }
+    // 変数とメンバ変数は、どちらも Variable（型と値の組）として扱える（fieldVariable を参照）
+    let variable: Variable;
+    if (target.kind === "var") {
+      variable = this.lookup(target.name, frame, target.line);
+    } else if (target.kind === "member") {
+      const instance = this.evaluateInstance(target.target, frame, `メンバ変数 ${target.name} `);
+      variable = this.requireField(instance, target.name, target.line);
+    } else {
+      return fail("runtime", target.line, "入れ替えられるのは、変数・配列の要素・メンバ変数（例：x、data[i]、p.next）だけです");
+    }
+    const name = this.nameOf(target);
+    return {
+      read: () => variable.value,
+      check: (value) => {
+        const problem = this.admit(variable.type, value, target.line);
+        if (problem) fail("runtime", target.line, `${variable.type.text}の変数 ${name} に、${problem}`);
+      },
+      write: (value) => {
+        variable.value = value;
+      },
+    };
   }
 
   /**
