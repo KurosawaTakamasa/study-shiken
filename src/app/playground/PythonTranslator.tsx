@@ -451,6 +451,11 @@ function PythonSyntaxHelp() {
             <li>if・elif・else、while、for（range を使う形・リストの要素を順に取り出す形）、break</li>
             <li>def で作った関数と return、global</li>
             <li>リスト（[1, 2, 3]、a[i]、二次元の a[i][j]、len・append・pop）、print、abs・max・min・int・str など</li>
+            {/* f 文字列は「文字列を + でつなぐ形」に訳す（shared/py2pseudo/emitter.ts の exFString）。書式の指定は訳せない */}
+            <li>
+              f 文字列（<code className="font-mono">{'f"x={x}"'}</code>。<code className="font-mono">{"{x:.2f}"}</code>{" "}
+              のような書式の指定は除く）
+            </li>
           </ul>
         </div>
         <div>
