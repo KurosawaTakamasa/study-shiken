@@ -162,6 +162,12 @@ export function parseDiaryDate(value: unknown, now: Date): string {
 // 入力の検査
 // ---------------------------------------------------------------
 
+/*
+  時間が数字として読めないときの文。画面の入力欄（DiaryEditor）でも同じ文を出すので、名前を付けて書き出しています。
+  エラーの文は、docs/design/guidelines.md の「命令口調にしない（〜してください より 〜できます）」に合わせています。
+*/
+export const MINUTES_NOT_NUMBER = `勉強した時間は、数字（0〜${DIARY_MINUTES_MAX}の整数）で書けます`;
+
 /**
  * 勉強した時間（分）を確かめる。
  * 画面の入力欄の値は文字で届くことがあるので、数字だけの文字も受け付けます（AppSync からは数で届く）。
@@ -178,14 +184,14 @@ function parseMinutes(value: unknown): number | null {
     const s = value.trim();
     if (s === "") return null;
     // "30" "1.5" "-1" のような数の形だけを数に直す（"1e3" や "0x10" などは断る）
-    if (!/^[+-]?\d+(\.\d+)?$/.test(s)) throw new Error("勉強した時間は、数字で入れてください");
+    if (!/^[+-]?\d+(\.\d+)?$/.test(s)) throw new Error(MINUTES_NOT_NUMBER);
     n = Number(s);
   } else {
-    throw new Error("勉強した時間は、数字で入れてください");
+    throw new Error(MINUTES_NOT_NUMBER);
   }
   // Number.isInteger は、NaN・Infinity・小数のときに false になる
-  if (!Number.isInteger(n)) throw new Error("勉強した時間は、分を整数で入れてください");
-  if (n < 0 || n > DIARY_MINUTES_MAX) throw new Error(`勉強した時間は、0〜${DIARY_MINUTES_MAX}分で入れてください`);
+  if (!Number.isInteger(n)) throw new Error(`勉強した時間は、分の整数（0〜${DIARY_MINUTES_MAX}）で書けます。小数は使えません`);
+  if (n < 0 || n > DIARY_MINUTES_MAX) throw new Error(`勉強した時間は、0〜${DIARY_MINUTES_MAX}分の整数で書けます`);
   return n;
 }
 
@@ -199,7 +205,7 @@ function parseMood(value: unknown): DiaryMood | null {
   if (value === null || value === undefined || value === "") return null;
   // includes に渡すため、いったん readonly string[] として見る（DIARY_MOODS の型は3つの文字列だけなので）
   if (typeof value === "string" && (DIARY_MOODS as readonly string[]).includes(value)) return value as DiaryMood;
-  throw new Error("気分は「よくできた」「ふつう」「むずかしかった」から選んでください");
+  throw new Error("気分（手ごたえ）は、「よくできた」「ふつう」「むずかしかった」の3つから選べます");
 }
 
 /**

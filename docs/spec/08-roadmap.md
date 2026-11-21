@@ -171,7 +171,7 @@
 
 **範囲**（03-features.md 11章、02-data-model.md 2-2・2-4）
 - `shared/study-diary.ts`（入力の検査 `parseDiaryInput`・月の検査 `parseMonth`・日本の日付の範囲・日ごとの集計・カレンダーの並び）と単体テスト
-- `amplify/data/resource.ts`：モデル `StudyDiary`（本人は読むだけ。書くのは Lambda だけ）と、カスタム操作 `getStudyDiary`・`saveStudyDiary`
+- `amplify/data/resource.ts`：モデル `StudyDiary`（本人は読むだけ。書くのは Lambda だけ）と、カスタム操作 `getMyStudyDiary`（中の Lambda は `getStudyDiary`。モデルが自動で作る `getStudyDiary` と名前がぶつかるため）・`saveStudyDiary`
 - Lambda `get-study-diary`（StudyDiary と AnswerHistory を読むだけ）・`save-study-diary`（StudyDiary だけを読み書き）。`backend.ts` の権限（必要なテーブルと索引だけ）
 - 退会（`deleteAccount`）で日記も消す（`shared/account-deletion.ts` の `USER_ID_INDEX`、`delete-account/handler.ts` の `BY_INDEX`、`backend.ts`）。05-operations.md 5章に追記
 - 画面：マイページの「学習日記」の欄（日記を書く・カレンダー）、ゲストへのログインの案内、結果画面の「日記に書く」のリンク

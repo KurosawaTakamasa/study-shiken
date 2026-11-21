@@ -4,7 +4,7 @@
   DiaryEditor：1日分の日記を書く・書き直す入力欄（学習日記 M15。03-features.md 11章）
   ================================================================
   書ける項目は3つです（どれも書かなくてもかまいません）。
-    - 勉強した時間（分）  … 数字の入力欄（0〜1440）
+    - 勉強した時間（分）  … 数字を書く入力欄（0〜1440）
     - 手ごたえ            … 「◎ よくできた」「○ ふつう」「△ むずかしかった」のボタン。もう一度押すと選んでいない状態に戻る
     - メモ                … 自由に書ける欄（1000文字まで。「あと○文字」を出す）
   「その日に解いた問題の数・正答率」は自動の記録なので、ここでは入力しません（DiaryAutoRecord で出す）。
@@ -16,10 +16,22 @@
     画面の確認は「親切のため」で、守りの本体はサーバー側です（API は画面を通さずにも呼べるため）。
     その日の日記は丸ごと置き換わります。3つとも空にして保存すると、その日の日記が消えます（11-6 の D2）。
 
+  ■ 時間の入力欄を type="number" にしていない理由
+    type="number" の欄に「1e」や「abc」のような、数として読めない文字を入れると、ブラウザは
+    input.value を空の文字（""）にしてしまいます。すると画面からは「書いていない」のと見分けがつかず、
+    書き直しのときに、もとの 45分 が知らないうちに消えてしまいます（その日の日記は丸ごと置き換わるため）。
+    そこで type="text" にして、書いた文字をそのまま parseDiaryInput（サーバーと同じ関数）で確かめ、
+    数字でなければ「数字で書けます」とお知らせします。inputMode="numeric" で、スマホでは数字のキーボードを出します。
+
+  ■ フォーカス（キーボードで今操作している場所）
+    「書き直す」を押して入力欄に切り替わったときは、押したボタンが消えてしまうので、
+    最初の入力欄（勉強した時間）にフォーカスを移します（focusOnMount）。
+    移さないと、フォーカスがページの先頭に戻り、キーボードの人が Tab でたどり直すことになるためです。
+
   "use client" にしているのは、入力中の値を useState で持ち、ボタンを押したときの処理があるためです。
 */
 
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 
 import { countChars } from "../../../shared/feedback";
 import {
@@ -49,17 +61,24 @@ function currentTime(): Date {
  * @param props.entry 保存してある日記（まだ書いていなければ null）。入力欄の最初の値になる
  * @param props.onSaved 保存できたときに呼ぶ。引数は保存したあとの日記（全部空にして消したときは null）
  * @param props.onCancel 「やめる」を押したときに呼ぶ（書き直しのときだけ渡す。なければボタンを出さない）
+ * @param props.onDirtyChange 「保存していない書きかけがあるか」が変わったときに呼ぶ
+ *   （ほかの日に切り替える前に、書きかけが消えることを確かめるため。StudyDiarySection が使う）
+ * @param props.focusOnMount true なら、表示したときに最初の入力欄（勉強した時間）にフォーカスを移す
  */
 export function DiaryEditor({
   date,
   entry,
   onSaved,
   onCancel,
+  onDirtyChange,
+  focusOnMount = false,
 }: {
   date: string;
   entry: DiaryEntry | null;
   onSaved: (saved: DiaryEntry | null) => void;
   onCancel?: () => void;
+  onDirtyChange?: (dirty: boolean) => void;
+  focusOnMount?: boolean;
 }) {
   /*
     useId ＝ ページの中で重ならない id を React に作ってもらうフック。
@@ -76,6 +95,26 @@ export function DiaryEditor({
   const [memo, setMemo] = useState(entry?.memo ?? "");
   const [busy, setBusy] = useState(false); // 通信中か（二度押しを防ぎ、「保存しています…」を出す）
   const [error, setError] = useState("");
+
+  // 時間の入力欄そのもの（フォーカスを移すのに使う）。useRef で、描き直しても同じ入れ物を指し続ける
+  const minutesRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    // 表示したあとに1回だけ動く（focusOnMount は、この入力欄を出しているあいだ変わらないため）
+    if (focusOnMount) minutesRef.current?.focus();
+  }, [focusOnMount]);
+
+  /*
+    保存していない書きかけがあるか（保存してある値と、入力中の値がちがうか）。
+    まだ書いていない日は、何か書いてあれば「書きかけ」です。
+  */
+  const savedMinutes = entry?.minutes === null || !entry ? "" : String(entry.minutes);
+  const dirty =
+    minutes.trim() !== savedMinutes || mood !== (entry?.mood ?? null) || memo.trim() !== (entry?.memo ?? "").trim();
+  useEffect(() => {
+    onDirtyChange?.(dirty);
+  }, [dirty, onDirtyChange]);
+  // この入力欄が消えるとき（保存したあと・ほかの日に切り替えたとき）は、書きかけはもうない
+  useEffect(() => () => onDirtyChange?.(false), [onDirtyChange]);
 
   /*
     メモの文字数。サーバーと同じ数え方（改行を \n にそろえ、前後の空白を除いてから countChars で数える）にします。
@@ -119,9 +158,13 @@ export function DiaryEditor({
       });
       onSaved(saved);
     } catch (err) {
-      // サーバーのメッセージ（日本語）があれば添える。通信が切れたときなどは、決まった文だけにする
-      const message = (err as Error)?.message;
-      setError(`保存できませんでした。通信の状態を確かめて、もう一度お試しください。${message ? `（${message}）` : ""}`);
+      /*
+        saveStudyDiary は、失敗の理由に合わせた文（サーバーの日本語の理由、または「通信の状態を確かめて…」）を
+        メッセージにして例外を投げる作りです（src/lib/api.ts）。ここでは、その前に「保存できませんでした。」を付けるだけにします。
+        理由を分けるのは、日付が変わって書けない日になったときなどに、「通信」のせいだと勘ちがいさせないためです。
+      */
+      const message = (err as Error)?.message || "時間をおいて、もう一度お試しください。";
+      setError(`保存できませんでした。${message}`);
     } finally {
       // finally ＝ うまくいっても失敗しても、最後に必ず動かす部分
       setBusy(false);
@@ -137,13 +180,13 @@ export function DiaryEditor({
         </label>
         <div className="flex items-center gap-2">
           <input
+            ref={minutesRef}
             id={`${baseId}-minutes`}
-            type="number"
+            // type="number" にしない理由は、ファイルの先頭のコメント
+            type="text"
             // inputMode="numeric" ＝ スマホで数字のキーボードを出す指定
             inputMode="numeric"
-            min={0}
-            max={DIARY_MINUTES_MAX}
-            step={1}
+            autoComplete="off"
             value={minutes}
             onChange={(e) => setMinutes(e.target.value)}
             aria-describedby={`${baseId}-minutes-hint`}
@@ -153,7 +196,7 @@ export function DiaryEditor({
           <span>分</span>
         </div>
         <p id={`${baseId}-minutes-hint`} className="mt-1 text-xs text-sub">
-          0〜{DIARY_MINUTES_MAX}分で入れてください（書かなくてもかまいません）。
+          0〜{DIARY_MINUTES_MAX}分で書けます（書かなくてもかまいません）。
         </p>
       </div>
 

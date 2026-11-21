@@ -93,20 +93,20 @@ describe("parseDiaryInput（日記の入力）", () => {
   it("時間：0 と 1440 は受け付け、1441・-1・小数は断る", () => {
     expect(parseDiaryInput(input({ minutes: 0 }), NOW).minutes).toBe(0);
     expect(parseDiaryInput(input({ minutes: 1440 }), NOW).minutes).toBe(1440);
-    expect(() => parseDiaryInput(input({ minutes: 1441 }), NOW)).toThrow(/0〜1440分/);
-    expect(() => parseDiaryInput(input({ minutes: -1 }), NOW)).toThrow(/0〜1440分/);
-    expect(() => parseDiaryInput(input({ minutes: 1.5 }), NOW)).toThrow(/整数/);
-    expect(() => parseDiaryInput(input({ minutes: Number.NaN }), NOW)).toThrow(/整数/);
+    expect(() => parseDiaryInput(input({ minutes: 1441 }), NOW)).toThrow(/0〜1440分の整数で書けます/);
+    expect(() => parseDiaryInput(input({ minutes: -1 }), NOW)).toThrow(/0〜1440分の整数で書けます/);
+    expect(() => parseDiaryInput(input({ minutes: 1.5 }), NOW)).toThrow(/小数は使えません/);
+    expect(() => parseDiaryInput(input({ minutes: Number.NaN }), NOW)).toThrow(/小数は使えません/);
   });
 
   it("時間：入力欄の文字（\"45\"）も受け付け、空の文字は null、数でない文字は断る", () => {
     expect(parseDiaryInput(input({ minutes: " 45 " }), NOW).minutes).toBe(45);
     expect(parseDiaryInput(input({ minutes: "" }), NOW).minutes).toBeNull();
     expect(parseDiaryInput(input({ minutes: null }), NOW).minutes).toBeNull();
-    expect(() => parseDiaryInput(input({ minutes: "abc" }), NOW)).toThrow(/数字で/);
-    expect(() => parseDiaryInput(input({ minutes: "1e3" }), NOW)).toThrow(/数字で/);
-    expect(() => parseDiaryInput(input({ minutes: "1.5" }), NOW)).toThrow(/整数/);
-    expect(() => parseDiaryInput(input({ minutes: true }), NOW)).toThrow(/数字で/);
+    expect(() => parseDiaryInput(input({ minutes: "abc" }), NOW)).toThrow(/数字（0〜1440の整数）で書けます/);
+    expect(() => parseDiaryInput(input({ minutes: "1e3" }), NOW)).toThrow(/数字（0〜1440の整数）で書けます/);
+    expect(() => parseDiaryInput(input({ minutes: "1.5" }), NOW)).toThrow(/小数は使えません/);
+    expect(() => parseDiaryInput(input({ minutes: true }), NOW)).toThrow(/数字（0〜1440の整数）で書けます/);
   });
 
   it("気分：3つの値と空は受け付け、それ以外は断る", () => {

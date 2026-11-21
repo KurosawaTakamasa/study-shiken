@@ -10,17 +10,29 @@
     - 選んでいる日     … 紺色の背景（aria-pressed="true"）
     - 書けない日       … 明日より先と、365日より前の日は押せない（disabled）
   印は色だけに頼らず、記号や文字でも示します。読み上げソフトには、ボタンごとに
-  「11月21日（土）、今日、日記あり、12問」のような文（aria-label）で伝えます。
+  「11月21日（土）、今日、日記あり、12問」のような文で伝えます。
+  この文は aria-label ではなく、ボタンの中の「見えない文字」（sr-only）として置き、見た目の数字や印は aria-hidden にします。
+  aria-label にすると、見た目の文字「21 12問」が、読み上げの名前「11月21日（土）、今日、12問」の中にそのまま
+  含まれないため、音声で操作する人（「21 12問を押す」と話す）が押せなくなるおそれがあるからです
+  （axe の label-content-name-mismatch。WCAG 2.5.3「名前に見た目のラベルを含める」）。
 
   ■ 表（table）にした理由
     カレンダーは「曜日の列 × 週の行」の表なので、<table> と <th scope="col">（列の見出し）で書くと、
     読み上げソフトが「土曜日の列」のように、表として伝えてくれます。
+
+  ■ 「カレンダーを飛ばす」ボタン
+    日はすべてボタンなので、キーボードの人がカレンダーより下（受験日・履歴など）へ進むには、
+    Tab を30回ほど押すことになります。そこで、表の前に「カレンダーを飛ばす」ボタンを置きます。
+    ふだんは見えず（sr-only）、Tab でフォーカスが来たときだけ見えます（focus:not-sr-only）。
+    押すと、表のあとの説明の文（tabIndex={-1}）にフォーカスを移すので、次の Tab はカレンダーの下へ進みます。
 
   ■ スマホ幅（375px）
     7列を table-fixed（列の幅をそろえる）で並べ、文字を小さくして、横にはみ出さないようにしています。
 
   "use client" にしているのは、ボタンを押したときの処理（onClick）があるためです。
 */
+
+import { useRef } from "react";
 
 import { calendarWeeks, isDiaryDateSelectable, type StudyDiaryMonth } from "../../../shared/study-diary";
 import { addMonths, jaDateLabel, jaMonthLabel } from "@/lib/diary-format";
@@ -72,6 +84,8 @@ export function DiaryCalendar({
   const canPrev = prevMonth >= limits.min;
   const canNext = nextMonth <= limits.max;
   const captionId = `diary-calendar-${month}`;
+  // 表のあとの説明の文（「カレンダーを飛ばす」で、ここにフォーカスを移す）
+  const afterTableRef = useRef<HTMLParagraphElement>(null);
 
   /** 月を動かすボタンの見た目（押せないときは薄くする。押せないことは disabled で読み上げソフトにも伝わる） */
   const navClass =
@@ -91,6 +105,14 @@ export function DiaryCalendar({
           次の月<span aria-hidden="true"> →</span>
         </button>
       </div>
+
+      <button
+        type="button"
+        onClick={() => afterTableRef.current?.focus()}
+        className="sr-only focus:not-sr-only focus:mb-2 focus:inline-block focus:min-h-11 focus:rounded-md focus:border focus:border-line focus:bg-white focus:px-3 focus:text-sm focus:text-navy focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
+      >
+        カレンダーを飛ばす
+      </button>
 
       <table className="w-full table-fixed border-collapse text-center" aria-labelledby={captionId}>
         <thead>
@@ -131,7 +153,8 @@ export function DiaryCalendar({
       </table>
 
       {/* 印の意味（凡例）。カレンダーの小さな印だけでは意味が分かりにくいので、文で添える */}
-      <p className="mt-2 text-xs text-sub">
+      {/* tabIndex={-1} ＝ Tab では止まらないが、「カレンダーを飛ばす」から focus() でフォーカスを移せるようにする指定 */}
+      <p ref={afterTableRef} tabIndex={-1} className="mt-2 text-xs text-sub">
         <span aria-hidden="true">✎</span> は日記を書いた日、「◯問」はその日に解いた問題の数です。日を押すと、その日の日記を開きます。
       </p>
     </div>
@@ -190,18 +213,21 @@ function DayButton({
       onClick={() => onSelect(date)}
       disabled={!selectable}
       aria-pressed={selected}
-      aria-label={label}
       data-date={date}
-      className={`flex min-h-12 w-full flex-col items-center justify-start rounded-md px-0 py-1 leading-tight focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-sel disabled:cursor-not-allowed ${stateClass} ${todayClass}`}
+      className={`relative flex min-h-12 w-full flex-col items-center justify-start rounded-md px-0 py-1 leading-tight focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-sel disabled:cursor-not-allowed ${stateClass} ${todayClass}`}
     >
-      <span className={`text-sm tabular-nums ${isToday ? "font-bold" : ""}`}>{Number(date.slice(8, 10))}</span>
-      {/* 印は aria-label で伝えているので、ここは見た目だけ（aria-hidden） */}
+      {/* 読み上げソフトに伝える文（見えない。sr-only）。見た目の数字や印は、下で aria-hidden にしている */}
+      <span className="sr-only">{label}</span>
+      <span aria-hidden="true" className={`text-sm tabular-nums ${isToday ? "font-bold" : ""}`}>
+        {Number(date.slice(8, 10))}
+      </span>
+      {/* 印は上の見えない文で伝えているので、ここは見た目だけ（aria-hidden） */}
       <span aria-hidden="true" className="text-[10px]">
         {written ? "✎" : " "}
       </span>
       {answered > 0 && (
         <span aria-hidden="true" className="text-[10px] tabular-nums">
-          {/* 4けた以上だとボタンの幅に収まらないので、100問以上は「99+問」にする（正しい数は aria-label にある） */}
+          {/* 4けた以上だとボタンの幅に収まらないので、100問以上は「99+問」にする（正しい数は見えない文にある） */}
           {answered > 99 ? "99+" : answered}問
         </span>
       )}

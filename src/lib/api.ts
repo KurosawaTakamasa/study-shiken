@@ -349,7 +349,7 @@ export async function saveFontScaleSetting(scale: number | null): Promise<MySett
  * @returns { month, entries（書いた日の日記）, daily（問題を解いた日ごとの数） }
  */
 export async function fetchStudyDiary(month: string): Promise<StudyDiaryMonth> {
-  const res = await client.queries.getStudyDiary({ month }, { authMode: "userPool" });
+  const res = await client.queries.getMyStudyDiary({ month }, { authMode: "userPool" });
   return unwrap<StudyDiaryMonth>(res);
 }
 
@@ -369,16 +369,37 @@ export type StudyDiaryInput = {
  * 本人のその日の日記を保存する。時間・気分・メモが全部空なら、その日の日記を消す。
  * unwrap を使わないのは、消したときにサーバーが null を返す（エラーではない）ためです。
  *
+ * 失敗したときの例外のメッセージは、画面の「保存できませんでした。」のあとにそのまま続けられる文にします。
+ * 失敗の理由で、伝える文を2つに分けます。
+ *   - サーバー（Lambda）が日本語の理由を返したとき（例：「日記を書けるのは、365日前までです」）… その文をそのまま。
+ *     日付が変わって書けない日になったときなどに、「通信」のせいだと勘ちがいさせないため
+ *   - それ以外（通信が切れた・返事が来ない・AppSync の英語のエラー "Network error" "Unauthorized" など）
+ *     … 「通信の状態を確かめて、もう一度お試しください。」。
+ *     Amplify の client は、通信のエラーを例外にせず、英語の文の errors にして返すことがあるので、
+ *     「日本語かどうか」で分けます（deleteMyAccount と同じ考え方。英語の文は画面に出しても伝わらないため）
+ *
  * @param input 保存する値（parseDiaryInput で確かめたもの）
  * @returns 保存したあとの日記。消したときは null
- * @throws 範囲の外の値・ログインしていないときなど（サーバーの日本語のメッセージ付き）
+ * @throws 上の2つのどちらかの文をメッセージに持つ Error
  */
 export async function saveStudyDiary(input: StudyDiaryInput): Promise<DiaryEntry | null> {
-  const res = await client.mutations.saveStudyDiary(
-    { date: input.date, minutes: input.minutes, mood: input.mood, memo: input.memo },
-    { authMode: "userPool" },
-  );
-  if (res.errors && res.errors.length > 0) throw new Error(res.errors[0].message);
+  const networkMessage = "通信の状態を確かめて、もう一度お試しください。";
+  let res: Awaited<ReturnType<typeof client.mutations.saveStudyDiary>>;
+  try {
+    res = await client.mutations.saveStudyDiary(
+      { date: input.date, minutes: input.minutes, mood: input.mood, memo: input.memo },
+      { authMode: "userPool" },
+    );
+  } catch {
+    // 返事が来ないまま例外になったとき（通信のエラーなど）
+    throw new Error(networkMessage);
+  }
+  if (res.errors && res.errors.length > 0) {
+    const message = res.errors[0].message;
+    // 日本語の文字（ひらがな・カタカナ・漢字）を含むなら、Lambda が付けた日本語の理由
+    const isJapanese = /[\u3040-\u30ff\u4e00-\u9fff]/.test(message);
+    throw new Error(isJapanese ? `${message.replace(/。$/, "")}。` : networkMessage);
+  }
   if (res.data === null || res.data === undefined) return null;
   return parseJson<DiaryEntry>(res.data);
 }

@@ -27,7 +27,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [ ] M12 SNS シェア
 - [ ] M13 PWA
 - [ ] ~~M14 X 自動配信~~（M1.5 に移動）
-- [ ] M15 学習日記 — 2026-11-21 に設計（仕様：03-features.md 11章）。バックエンドと画面を実装済み。sandbox への反映・結合テスト・ログインの E2E はこれから
+- [ ] M15 学習日記 — 2026-11-21 に設計（仕様：03-features.md 11章）。バックエンドと画面を実装済み。sandbox に反映し、結合テスト・ログインの E2E も通過（2026-11-21）。開発者の画面の確認と要確認 D1〜D6 の返事はこれから
 
 ## 開発者の手作業
 
@@ -602,14 +602,29 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - [x] モデル `StudyDiary` とカスタム操作（`amplify/data/resource.ts`）、Lambda `get-study-diary`・`save-study-diary`（DB の読み書きは `_lib/study-diary-db.ts`）、`backend.ts` の権限と `custom.tables`
   - [x] 退会で日記も消す（`USER_ID_INDEX`・`delete-account/handler.ts`・05-operations.md 5章）と、退会の結合テストへの追加
   - [x] 画面から呼ぶ関数 `fetchStudyDiary`・`saveStudyDiary`（`src/lib/api.ts`）
-  - [ ] 結合テスト `tests/integration/study-diary.test.ts`（書いた。sandbox への反映のあとに流す。索引の名前 `studyDiariesByUserIdAndDate` も、反映のあとに生成されたスキーマで確かめる）
+  - [x] 結合テスト `tests/integration/study-diary.test.ts`（19本。2026-11-21 に sandbox へ反映して通過。索引の名前 `studyDiariesByUserIdAndDate` は、sandbox のテーブルを DescribeTable して確かめた〈userId＋date〉）
   - [x] 画面：マイページの「学習日記」の欄（日記を書く・カレンダー）、ゲストへの案内、結果画面の「日記に書く」
     - 部品は `src/components/diary/`：`StudyDiarySection`（欄全体。ゲストには案内、ログイン中は選んだ日とカレンダー。読んだ月は覚えておき、読み直さない）、`DiaryDay`（選んだ日。書いてあれば保存した内容と「書き直す」、なければ入力欄。「保存しました」を aria-live で知らせる）、`DiaryEditor`（時間・手ごたえ・メモ。保存の前に parseDiaryInput、メモは「あと○文字」、通信中は「保存しています…」）、`DiaryAutoRecord`（解いた問題・正答率）、`DiaryCalendar`（日曜はじまりの table。✎・「12問」・今日の枠・aria-pressed・書けない日は disabled、前の月／次の月）。日付の書き方と月の移動は `src/lib/diary-format.ts`（単体テスト5本）
     - 計画とちがう点：手ごたえのボタンは radiogroup ではなく、`fieldset`＋`aria-pressed` のボタンにした（もう一度押すと選ばない状態に戻る動きが、ラジオボタンの決まりと合わないため）。書いてある日は、はじめは保存した内容（メモは whitespace-pre-wrap の文字）を出し、「書き直す」で入力欄にした
     - 結果画面（`ResultScreen.tsx`）：受験ID がある結果だけ「✎ 日記に書く」（`/mypage?diaryDate=<提出した日>#study-diary`）。マイページは URL の diaryDate を isDiaryDateSelectable で確かめ、その月を読み終えたら #study-diary までスクロールする（useSearchParams は Suspense が要るので使わない）
     - マイページ（`MyPageScreen.tsx`）：連続学習日数の直後に置いた。ゲストの表示にも日記の案内を出す
-  - [ ] E2E `tests/e2e/diary.spec.ts`（書いた。ゲストの3本〈案内・axe・375px〉は通過。ログインの5本〈保存と再読み込み・メモが文字のまま・前の日の書き直し・1問解くと自動の記録が1増える・結果画面のリンク・375px〉は sandbox への反映のあとに流す。テストの前に今日と昨日の日記を管理者の権限で消す）
-  - [ ] `lint`・`test`・`build`、開発者の画面の確認、要確認 D1〜D6 の返事
+  - [x] E2E `tests/e2e/diary.spec.ts`（16本。ゲスト3本・ログイン13本。2026-11-21 に sandbox で全部通過。テストの前に今日と昨日の日記を管理者の権限で消す）
+  - [x] `lint`・`test`・`build`
+  - [ ] 開発者の画面の確認、要確認 D1〜D6 の返事。あわせて「ログインしているときの日記の欄の場所」も確かめてほしい（今は仕様 11-3 どおり連続学習日数の直後。入力欄とカレンダーで、スマホでは画面の何枚分にもなるので、受験日・受験の履歴がこれまでより大きく下にずれる。受験日の下に置くか、はじめはたたんでおくか）
+  - レビューの指摘で直したこと（2026-11-21）
+    - **sandbox に反映できなかった**：カスタム操作の名前 `getStudyDiary` が、モデル `StudyDiary` を作ると Amplify が自動で作る「1件を読む」操作の名前と同じで、`Object type extension 'Query' cannot redeclare field getStudyDiary` で反映が止まっていた。GraphQL の操作の名前を `getMyStudyDiary` にした（`getMyStats` とそろえる。中の Lambda の名前は `getStudyDiary` のまま）。`src/lib/api.ts`・結合テスト・02-data-model.md・08-roadmap.md・03-features.md も合わせた。反映のあと、結合テスト（study-diary 19本・delete-account）と E2E を流した
+    - 結果画面の「日記に書く」（Next.js の `<Link>` での移動）で、`diaryDate` を見落として今日が開くおそれ：Next.js 16 では URL の書き換えが新しいページを描いたあとになるため。`useSyncExternalStore` で URL を読むようにした（描いたあとに読み直し、変わっていれば描き直す）。選んだ日は「利用者が選んだ日 → URL の日 → 今日」の順に決める
+    - 時間の欄：`type="number"` だと「1e」「abc」がブラウザで空の値になり、書き直しで前の時間が知らないうちに消えた。`type="text"`＋`inputMode="numeric"` にして、parseDiaryInput（サーバーと同じ関数）で「数字で書けます」と知らせる
+    - 保存の失敗の文：サーバーの日本語の理由（例「日記を書けるのは、365日前までです。」）はそのまま出し、「通信の状態を確かめて…」は通信のエラー・英語のエラーのときだけにした（`saveStudyDiary` が文を決めて投げる）
+    - 文言を命令口調でなくした：「0〜1440分で書けます」、エラーの文（「数字（0〜1440の整数）で書けます」「0〜1440分の整数で書けます」「小数は使えません」「3つから選べます」。`shared/study-diary.test.ts` の確かめも合わせた）
+    - まだ書いていない日に空のまま保存したとき、「消しました」ではなく「書いた項目がないので、保存しませんでした。」
+    - フォーカス：保存した・やめた → 「書き直す」、「書き直す」→ 勉強した時間の欄、カレンダーで日を選ぶ → 日記の欄の見出し（tabIndex=-1。見えていなければそこまで画面を動かす）
+    - カレンダー：表の前に「カレンダーを飛ばす」ボタン（Tab で来たときだけ見える）。日のボタンの読み上げの名前を aria-label から sr-only の文字にした（ログインしての axe で、今日のボタンが label-content-name-mismatch〈serious〉になっていた。見た目の「21 12問」が名前にそのまま含まれていなかったため）
+    - 書きかけがあるのにほかの日を押したら `confirm` で確かめる。開いたまま日付が変わったら、画面に戻ってきたとき（visibilitychange・focus）に今日と月のデータを新しくする（書きかけがあるときは次の機会に）
+    - ゲストのマイページで「ログイン・新規登録」のボタンが2つ続いていたので、日記の案内のほうは文の中のリンク「ログインして学習日記を書く」にした
+    - 03-features.md：11-3 を実装に合わせた（aria-pressed にした理由、保存した内容を出してから「書き直す」、0問のときの2つの文、上のフォーカス・失敗の文など）。4-2 にマイページの並び（連続学習日数の直後に学習日記）を書き足した
+    - テストを足した：結合テストに「練習を提出すると、解いた問題がセットの問題の数だけ増える」。E2E に「結果画面から来たとき、解いた問題がセットの問題の数だけ増える」「前の日の受験の『日記に書く』で前の日が開く」「全部空にして消す」「空のまま保存」「保存の失敗（通信・サーバーの理由。page.route）」「時間に 1e」「キーボードだけで保存・書き直す・やめる」「カレンダーで選ぶと見出しにフォーカス」「ログインしての axe（入力欄・保存した内容・375px）」
+    - 確認：lint・build 通過。単体テストは parser.test.ts の1本（別の作業中の content/questions の書きかけ）を除いて通過。sandbox に反映して、結合テスト `study-diary.test.ts`・`delete-account.test.ts` が通過、E2E `diary.spec.ts`（16本）・`mypage.spec.ts`・`a11y.spec.ts` が通過（mypage.spec.ts の1本は、まとめて流したときに1度だけ時間の都合で落ち、単独とファイルごとのやり直しでは通過）
 
 ## 2026-11-21 擬似言語の実行環境の拡充
 

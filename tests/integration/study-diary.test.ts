@@ -10,14 +10,18 @@
     2. 範囲の外の値（時間 1441・-1・1.5、1001文字のメモ、気分 "great"、明日、366日前、月 "2026-13"）は断られ、
        DB に何も残らない
     3. 時間・気分・メモを全部空にして保存すると、その日の日記が消える
-    4. ほかの人の日記は読めない（getStudyDiary にも、StudyDiary の get・list にも出ない）
+    4. ほかの人の日記は読めない（getMyStudyDiary にも、StudyDiary の get・list にも出ない）
     5. ゲストは2つの API を呼べない。StudyDiary を画面から直接作る・書き換える・消す API はない
-    6. 問題を1問解く（submitSingle）と、その日の「解いた問題」が1増える
+    6. 問題を1問解く（submitSingle）と、その日の「解いた問題」が1増える。
+       練習のセットを提出する（submitAttempt）と、セットの問題の数だけ増える
 
   ■ 利用者
     ほかのテストと混ざらないように、このテスト専用の名前（study-diary-a・study-diary-b）で作ります。
     テストの前後に、管理者の権限（adminDdb）でこの2人の日記を消します（前回の実行の残りで結果が変わらないように）。
 */
+
+import fs from "node:fs";
+import path from "node:path";
 
 import { DeleteCommand, GetCommand, QueryCommand } from "@aws-sdk/lib-dynamodb";
 import { Amplify } from "aws-amplify";
@@ -39,6 +43,7 @@ const { ddb } = adminDdb();
 const T = sandboxTables(["StudyDiary"] as const);
 
 const QUESTION = "alg-0001"; // 解く問題（プールにある問題。正解かどうかは関係ない）
+const PRACTICE_SET = "practice-01"; // 提出する練習のセット（6. で、模擬試験・練習の分も数えるかを確かめる）
 
 let a: TestUser; // 日記を書く人
 let b: TestUser; // 別の利用者（A の日記を読めないことの確認）
@@ -78,7 +83,7 @@ async function save(args: SaveArgs, authMode: "userPool" | "identityPool" = "use
 
 /** ログイン中の利用者で、1か月分を読む */
 async function fetchMonth(month: string, authMode: "userPool" | "identityPool" = "userPool"): Promise<StudyDiaryMonth> {
-  const res = await client.queries.getStudyDiary({ month }, { authMode });
+  const res = await client.queries.getMyStudyDiary({ month }, { authMode });
   return unwrap<StudyDiaryMonth>(res);
 }
 
@@ -121,7 +126,7 @@ afterAll(async () => {
 // ---------------------------------------------------------------
 
 describe("1. 本人が保存して読み直せる", () => {
-  it("今日の日記を保存すると、getStudyDiary で読み直せる", async () => {
+  it("今日の日記を保存すると、getMyStudyDiary で読み直せる", async () => {
     const today = jstDate(new Date());
     await loginAs(a);
     const saved = await save({ date: today, minutes: 30, mood: "good", memo: "  トレースの練習  " });
@@ -220,7 +225,7 @@ describe("3. 全部空にして保存すると、その日の日記が消える"
 // ---------------------------------------------------------------
 
 describe("4. ほかの人の日記は読めない", () => {
-  it("B の getStudyDiary に、A の日記は出ない", async () => {
+  it("B の getMyStudyDiary に、A の日記は出ない", async () => {
     const today = jstDate(new Date());
     await loginAs(a);
     await save({ date: today, minutes: 15, memo: "A の日記" });
@@ -251,7 +256,7 @@ describe("4. ほかの人の日記は読めない", () => {
 // ---------------------------------------------------------------
 
 describe("5. ゲストは呼べない。直接書く API はない", () => {
-  it("ゲスト（identityPool）は getStudyDiary・saveStudyDiary を呼べない", async () => {
+  it("ゲスト（identityPool）は getMyStudyDiary・saveStudyDiary を呼べない", async () => {
     await signOut().catch(() => undefined);
     const today = jstDate(new Date());
     await expect(fetchMonth(today.slice(0, 7), "identityPool")).rejects.toBeTruthy();
@@ -306,4 +311,40 @@ describe("6. その日に解いた問題の数", () => {
     }
     expect(after).toBe(before + 1);
   });
+
+  it("練習のセットを提出する（startSession → submitAttempt）と、今日の daily.answered がセットの問題の数だけ増える", async () => {
+    /*
+      submitAttempt は、セットの1問ごとに AnswerHistory を1件ずつ書きます（答えなかった問題も「解いた」に数える）。
+      submitSingle とは別の Lambda なので、模擬試験・練習の分も数えられているかを、ここで別に確かめます。
+    */
+    const today = jstDate(new Date());
+    const questionIds = practiceQuestionIds();
+    await loginAs(a);
+    const before = (await fetchMonth(today.slice(0, 7))).daily.find((d) => d.date === today)?.answered ?? 0;
+
+    const started = unwrap<{ sessionId: string }>(
+      await client.mutations.startSession({ setId: PRACTICE_SET, minutes: null }, { authMode: "userPool" }),
+    );
+    // 何も答えずに提出する（答えなかった問題も、AnswerHistory に1件ずつ残る）
+    unwrap(
+      await client.mutations.submitAttempt(
+        { sessionId: started.sessionId, answers: JSON.stringify(questionIds.map(() => null)) },
+        { authMode: "userPool" },
+      ),
+    );
+
+    // 索引の反映を待つ（上の submitSingle のテストと同じ理由）
+    let after = before;
+    for (let i = 0; i < 10 && after !== before + questionIds.length; i++) {
+      await new Promise((r) => setTimeout(r, 500));
+      after = (await fetchMonth(today.slice(0, 7))).daily.find((d) => d.date === today)?.answered ?? 0;
+    }
+    expect(after).toBe(before + questionIds.length);
+  });
 });
+
+/** 練習 第1回の問題IDの一覧を、手元のセットのファイル（content/sets/sets.json）から読む（mypage.test.ts と同じ） */
+function practiceQuestionIds(): string[] {
+  const file = JSON.parse(fs.readFileSync(path.join("content", "sets", "sets.json"), "utf8"));
+  return file.sets.find((s: { id: string }) => s.id === PRACTICE_SET).questionIds;
+}

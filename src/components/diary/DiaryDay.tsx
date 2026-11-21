@@ -14,10 +14,21 @@
   利用者が書いた文字を HTML として読み込むと、<script> などを書かれたときに、それが動いてしまうおそれがあるためです
   （CLAUDE.md の「絶対に守るルール」の7）。改行は CSS の white-space: pre-wrap（whitespace-pre-wrap）で見せます。
 
+  ■ フォーカス（キーボードで今操作している場所）の移し方
+    入力欄と保存した内容を入れ替えると、押したボタン（「保存する」「書き直す」「やめる」）が画面から消えます。
+    そのままだとフォーカスがページの先頭（body）に戻り、キーボードの人は Tab でたどり直すことになるので、
+    入れ替えたあとに、次に使いそうな場所へフォーカスを移します。
+      - 保存した・やめた     → 「書き直す」ボタン
+      - 「書き直す」を押した → 最初の入力欄（勉強した時間。DiaryEditor の focusOnMount）
+      - カレンダーで日を選んだ → この欄の見出し（focusHeadingOnMount。見出しは tabIndex={-1} で、
+                                 Tab では止まらないが、プログラムからはフォーカスできるようにしている）
+    カレンダーの日を押したときに見出しへ移すのは、スマホ幅ではこの欄がカレンダーより上にあって画面の外になり、
+    押しても何が変わったか分からないためです（見出しまで画面を動かし、読み上げソフトには見出しの文を読ませる）。
+
   "use client" にしているのは、「書き直す」の開け閉めと、保存のお知らせを useState で持つためです。
 */
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { DIARY_MOOD_LABELS, type DailyAnswers, type DiaryEntry } from "../../../shared/study-diary";
 import { DiaryAutoRecord } from "@/components/diary/DiaryAutoRecord";
@@ -59,6 +70,9 @@ function DiaryView({ entry }: { entry: DiaryEntry }) {
  * @param props.entry その日の日記（まだ書いていなければ null）
  * @param props.daily その日に解いた問題の記録（1問も解いていなければ null）
  * @param props.onSaved 保存できたときに呼ぶ（親が持っている1か月分の日記を書きかえるため）
+ * @param props.onDirtyChange 入力欄に保存していない書きかけがあるかが変わったときに呼ぶ（DiaryEditor へそのまま渡す）
+ * @param props.focusHeadingOnMount true なら、表示したときに見出しまで画面を動かしてフォーカスを移す
+ *   （カレンダーで日を選んだとき。ページを開いたときは false にして、勝手に動かさない）
  */
 export function DiaryDay({
   date,
@@ -66,31 +80,74 @@ export function DiaryDay({
   entry,
   daily,
   onSaved,
+  onDirtyChange,
+  focusHeadingOnMount = false,
 }: {
   date: string;
   isToday: boolean;
   entry: DiaryEntry | null;
   daily: DailyAnswers | null;
   onSaved: (date: string, saved: DiaryEntry | null) => void;
+  onDirtyChange?: (dirty: boolean) => void;
+  focusHeadingOnMount?: boolean;
 }) {
   // 書き直し中か。まだ書いていない日は、はじめから入力欄を出すので、ここは「書いてある日」でだけ使う
   const [editing, setEditing] = useState(false);
   // 保存のあとのお知らせ（「保存しました」など）
   const [status, setStatus] = useState("");
 
-  /** 保存できたとき：お知らせを出し、表示を「保存した内容」に戻し、親に知らせる */
-  function handleSaved(saved: DiaryEntry | null) {
-    setStatus(saved ? "保存しました。" : "この日の日記を消しました。");
-    setEditing(false);
-    onSaved(date, saved);
-  }
+  // 見出しと「書き直す」ボタンそのもの（フォーカスを移すのに使う）
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const editButtonRef = useRef<HTMLButtonElement>(null);
+  // 「次に描いたあとで『書き直す』ボタンにフォーカスを移す」印（保存した・やめたときに立てる）
+  const focusEditButtonNext = useRef(false);
 
   const headingId = `diary-day-${date}`;
   const showEditor = !entry || editing;
 
+  /*
+    カレンダーで日を選んだときだけ、見出しまで画面を動かしてフォーカスを移す。
+    block: "nearest" ＝ 見出しがもう見えていれば動かさず、見えていなければ、見える位置まで最小限だけ動かす。
+    focus の preventScroll は、上で動かしたので、focus でもう一度動かさないための指定です。
+  */
+  useEffect(() => {
+    if (!focusHeadingOnMount) return;
+    headingRef.current?.scrollIntoView({ block: "nearest" });
+    headingRef.current?.focus({ preventScroll: true });
+  }, [focusHeadingOnMount]);
+
+  // 保存した・やめたあと、保存した内容と「書き直す」ボタンが出たら、そのボタンにフォーカスを移す
+  useEffect(() => {
+    if (!focusEditButtonNext.current || showEditor) return;
+    focusEditButtonNext.current = false;
+    editButtonRef.current?.focus();
+  }, [showEditor]);
+
+  /** 保存できたとき：お知らせを出し、表示を「保存した内容」に戻し、親に知らせる */
+  function handleSaved(saved: DiaryEntry | null) {
+    if (saved) {
+      setStatus("保存しました。");
+      focusEditButtonNext.current = true;
+    } else if (entry) {
+      setStatus("この日の日記を消しました。");
+    } else {
+      // まだ書いていない日に、3つとも空のまま押したとき（サーバーは何も保存しない）。消す日記はもともとない
+      setStatus("書いた項目がないので、保存しませんでした。");
+    }
+    setEditing(false);
+    onSaved(date, saved);
+  }
+
+  /** 「やめる」を押したとき：入力欄を閉じて、保存した内容に戻す */
+  function cancelEditing() {
+    focusEditButtonNext.current = true;
+    setEditing(false);
+  }
+
   return (
     <section aria-labelledby={headingId} className="rounded-md bg-bg p-4" data-testid="diary-day">
-      <h3 id={headingId} className="mb-2 font-bold text-navy">
+      {/* tabIndex={-1} ＝ Tab では止まらないが、focus() でフォーカスを移せるようにする指定 */}
+      <h3 id={headingId} ref={headingRef} tabIndex={-1} className="mb-2 font-bold text-navy">
         {isToday ? "今日の日記を書く" : `${jaDateLabel(date)}の日記`}
       </h3>
       {isToday && <p className="mb-2 text-xs text-sub">{jaDateLabel(date)}</p>}
@@ -105,13 +162,17 @@ export function DiaryDay({
           entry={entry}
           onSaved={handleSaved}
           // 書いてある日の書き直しのときだけ「やめる」を出す（まだ書いていない日は、やめる先の表示がないため）
-          onCancel={entry ? () => setEditing(false) : undefined}
+          onCancel={entry ? cancelEditing : undefined}
+          onDirtyChange={onDirtyChange}
+          // 「書き直す」を押して出したときだけ、最初の入力欄にフォーカスを移す（ページを開いたときは移さない）
+          focusOnMount={editing}
         />
       ) : (
         <>
           <DiaryView entry={entry} />
           <div className="mt-4">
             <Button
+              ref={editButtonRef}
               variant="secondary"
               onClick={() => {
                 setStatus("");

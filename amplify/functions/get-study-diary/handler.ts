@@ -1,6 +1,7 @@
 /*
   ================================================================
   Lambda getStudyDiary：本人の学習日記の1か月分を返す（M15。docs/spec/03-features.md 11-3・11-4）
+  画面からは、GraphQL の操作 getMyStudyDiary として呼ばれます（名前がちがう理由は amplify/data/resource.ts）。
   ================================================================
   だれが呼べるか：ログインしている人（本人の分だけ）
   受け取るもの：month … "YYYY-MM"（今月から、365日前を含む月まで）
@@ -29,7 +30,7 @@ import { listAnswerTimes, listDiaryEntries } from "../_lib/study-diary-db";
  * @param event AppSync から届く情報。event.arguments.month に読む月が入っている
  * @returns StudyDiaryMonth
  */
-export const handler: Schema["getStudyDiary"]["functionHandler"] = async (event) => {
+export const handler: Schema["getMyStudyDiary"]["functionHandler"] = async (event) => {
   // 1. だれの分かは、ログイン情報（sub）だけで決める（ゲストならここでエラー）
   const sub = requireSub(event.identity);
 

@@ -504,8 +504,14 @@ const schema = a.schema({
   /**
    * 本人の学習日記の1か月分（month は "YYYY-MM"。今月から、365日前を含む月まで）と、
    * その月の日ごとの「解いた問題の数・正解の数」を返す（shared/study-diary.ts の StudyDiaryMonth）
+   *
+   * 名前を getStudyDiary にせず getMyStudyDiary にしているのは、モデル StudyDiary を作ると、Amplify が
+   * 「1件を id で読む」操作を getStudyDiary という名前で自動で作るためです（モデルの名前の前に get を付けた名前）。
+   * 同じ名前にすると、sandbox への反映のときに「Query の getStudyDiary を二重に宣言している」というエラーになります
+   * （2026-11-21 に反映して見つけた）。「本人の分」を表す My を付けて、getMyStats とそろえました。
+   * 中で動く Lambda の名前は getStudyDiary のままです（Lambda の名前は GraphQL の操作の名前とは別のもので、ぶつからないため）。
    */
-  getStudyDiary: a
+  getMyStudyDiary: a
     .query()
     .arguments({ month: a.string().required() })
     .returns(a.json())
