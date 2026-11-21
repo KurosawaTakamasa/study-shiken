@@ -542,7 +542,8 @@ function RunResultView({ result }: { result: RunResult }) {
             <p className="mb-2 text-sm text-sub">
               実行した行ごとの、変数の値です。上から順に、実行した順に並んでいます。
               「どこ」の列は、その行を実行した手続・関数と、何段目の呼出しか（主プログラムは「主」）です。
-              前の行から値が変わったところは、太字にして色を付けています（手続が切り替わった直後の行は比べません）。
+              同じ呼出しの中で、前の行から値が変わったところは、太字にして色を付けています
+              （手続から戻ったあとの行は、呼ぶ前の行と比べます。手続に入った最初の行は比べません）。
               for の行の変数は、次の回の値に変わったあとの値です。
             </p>
             <TraceTable trace={result.trace} truncated={result.traceTruncated} />

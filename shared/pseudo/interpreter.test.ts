@@ -1359,6 +1359,17 @@ describe("トレースのくわしい情報（traceDetail）", () => {
     expect(result.trace.map((step) => step.outputCount)).toEqual([0, 1, 1, 2]);
   });
 
+  it("call は呼出しの通し番号：主プログラムは 0、同じ手続を同じ深さで続けて呼んでも、呼出しごとに別の番号", () => {
+    const source = ["○p(整数型: n)", "  n を出力する", "p(1)", "p(2)"].join("\n");
+    const result = runOk(source, { traceDetail: true });
+    expect(result.trace.map((step) => [step.line, step.proc, step.depth, step.call])).toEqual([
+      [2, "p", 1, 1],
+      [3, null, 0, 0],
+      [2, "p", 1, 2],
+      [4, null, 0, 0],
+    ]);
+  });
+
   it("クラスのメソッドの中は、proc が「クラス名.メソッド名」", () => {
     const source = ["クラス: Counter", "  整数型: value ← 0", "  ○add(整数型: n)", "    value ← value + n", "", "Counter: c ← Counter()", "c.add(3)"].join("\n");
     const result = runOk(source, { traceDetail: true });

@@ -30,6 +30,7 @@
 import { useMemo, useState } from "react";
 
 import type { TraceStep } from "../../../shared/pseudo";
+import { comparisonRows } from "@/lib/playground-trace";
 import { PAGE_SIZE, ShowMore } from "./ShowMore";
 
 /**
@@ -59,30 +60,9 @@ function whereLabel(step: TraceStep): string {
 }
 
 /**
- * この行の値を、前の行と比べてよいか。
+ * セルの値が、比べる相手の行から変わったか（または、相手の行にはなく新しく現れたか）。
  *
- * ■ なぜ「前の行と同じ手続の、同じ段」のときだけ比べるのか
- *   トレース表の各行に出る変数は、「その行で見えている変数」です。手続を呼んだ直後の行は、呼んだ手続の中の変数
- *   （引数など）に入れ替わり、手続から戻った直後の行は、呼び出し元の変数に戻ります。
- *   そこで前の行と比べると、ほとんど全部のセルが「変わった」ことになり、本当に代入で変わったセルが埋もれてしまいます。
- *   また、再帰では同じ名前の n でも、段が違えば別の変数なので、比べる意味がありません。
- *   そのため、手続・段が切り替わった直後の行は比べず、同じ手続の同じ段の中で続いている行どうしだけを比べます。
- *   （同じ手続を同じ段で続けて2回呼んだ「f(1) + f(2)」のようなときは、別の呼出しどうしを比べることになりますが、
- *   その間の値の違いを「変わった」と見せても、追い方としては困らないので、そのままにしています。）
- *
- * @param prev 1つ前の行（最初の行なら undefined）
- * @param step この行
- * @returns 比べてよければ true
- */
-function comparable(prev: TraceStep | undefined, step: TraceStep): boolean {
-  if (!prev) return false; // 最初の行は、比べる相手がない
-  return prev.proc === step.proc && prev.depth === step.depth;
-}
-
-/**
- * セルの値が、前の行から変わったか（または、前の行にはなく新しく現れたか）。
- *
- * @param prev 1つ前の行
+ * @param prev 比べる相手の行（同じ呼出しの中で、1つ前に記録した行。src/lib/playground-trace.ts の comparisonRows）
  * @param step この行
  * @param name 変数の名前（列）
  */
@@ -112,6 +92,14 @@ export function TraceTable({ trace, truncated }: { trace: TraceStep[]; truncated
     for (const step of trace) for (const name of Object.keys(step.vars)) names.add(name);
     return [...names];
   }, [trace]);
+
+  /*
+    各行を、どの行と比べて「変わった」を決めるか（src/lib/playground-trace.ts の comparisonRows）。
+    すぐ上の行ではなく「同じ呼出しの中で、1つ前に記録した行」と比べます。すぐ上の行と比べると、
+    手続を呼んだ直後・戻った直後の行で印が多すぎたり、「y ← gcd(84, 36)」の y のように
+    戻ってきた値を代入したセルに印が付かなかったりするためです。
+  */
+  const baseRows = useMemo(() => comparisonRows(trace), [trace]);
 
   // 実行エンジンが「どこ」の情報（depth）を付けてくれたか。付いていなければ、「どこ」の列は出さない
   const hasWhere = trace.some((step) => step.depth !== undefined);
@@ -165,9 +153,9 @@ export function TraceTable({ trace, truncated }: { trace: TraceStep[]; truncated
           </thead>
           <tbody>
             {trace.slice(0, shown).map((step, i) => {
-              const prev = i > 0 ? trace[i - 1] : undefined;
-              // 前の行と比べてよいか（理由は comparable の説明）。比べないときは、どのセルにも印を付けない
-              const compare = prev !== undefined && comparable(prev, step);
+              // 比べる相手の行。手続に入った最初の行などは相手がない（undefined）ので、どのセルにも印を付けない
+              const baseIndex = baseRows[i];
+              const prev = baseIndex === undefined ? undefined : trace[baseIndex];
               const depth = step.depth ?? 0;
               return (
                 <tr key={i} className="border-b border-line last:border-b-0">
@@ -184,7 +172,7 @@ export function TraceTable({ trace, truncated }: { trace: TraceStep[]; truncated
                     </td>
                   )}
                   {columns.map((name) => {
-                    const changed = compare && changedFrom(prev, step, name);
+                    const changed = prev !== undefined && changedFrom(prev, step, name);
                     return (
                       // その行の時点で見えていない変数（別の手続の中の変数など）は、空欄にする。
                       // 値が変わったセルは、太字＋背景色（付箋と同じ accent の色を薄くしたもの）で目立たせる。

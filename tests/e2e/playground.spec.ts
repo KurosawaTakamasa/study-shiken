@@ -261,6 +261,34 @@ test("トレース表：バブルソートを実行すると、値が変わっ�
   expect(await trace.locator("td:not([data-changed])").count()).toBeGreaterThan(await changed.count());
 });
 
+test("トレース表：関数から戻って代入した行は、呼ぶ前の行と比べて印が付く（別の呼出しの行とは比べない）", async ({ page }) => {
+  await openPlayground(page);
+  // fib(2) は fib(1) と fib(0) を同じ段で続けて呼ぶ。r に結果を代入する行は、すぐ上の行が fib の中になる
+  await editor(page).fill(
+    [
+      "○整数型: fib(整数型: n)",
+      "  if (n ≦ 1)",
+      "    return n",
+      "  endif",
+      "  return fib(n − 1) + fib(n − 2)",
+      "整数型: r ← 0",
+      "r ← fib(2)",
+    ].join("\n"),
+  );
+  await run(page, 1);
+  const trace = page.getByTestId("playground-trace");
+  const rows = trace.locator("tbody tr");
+  // 最後の行（7行目の r ← fib(2)）の r は、6行目の r ← 0 と比べて変わったので印が付く
+  const last = rows.last();
+  await expect(last.locator("td").nth(1)).toHaveText("7");
+  await expect(last.locator('td[data-changed="true"]')).toHaveCount(1);
+  await expect(last.locator('td[data-changed="true"]')).toContainText("1");
+  // fib の中の行では n は変わらない（別の呼出しの n どうしを比べて、印を付けていない）
+  const fibRows = rows.filter({ has: page.getByTestId("trace-where").filter({ hasText: "fib" }) });
+  expect(await fibRows.count()).toBeGreaterThan(0);
+  await expect(fibRows.locator('td[data-changed="true"]')).toHaveCount(0);
+});
+
 test("トレース表：スマホ幅で横にスクロールしても、「行」の列が見えたまま", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await openPlayground(page);

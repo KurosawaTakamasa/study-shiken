@@ -97,8 +97,11 @@ type Variables = Map<string, Variable>;
  *          ふつうの手続・関数なら名前（例："gcd"）、メソッド・コンストラクタなら "クラス名.メソッド名"
  *          （コンストラクタはクラスと同じ名前の手続なので "Pack.Pack"）、手続・関数の外（主プログラム）なら null。
  *          再帰では同じ名前の入れ物がいくつもできますが、呼出しの深さ（callDepth）と組にすれば見分けられます
+ *   call … この入れ物が「何回目の呼出し」のものか（呼出しの通し番号。主プログラムは 0、最初の呼出しが 1 …）。
+ *          同じ手続を同じ深さで続けて呼んだとき（fib(n − 1) + fib(n − 2) の2つの fib など）は、
+ *          proc と深さが同じなので、この番号でしか見分けられません（トレース表の「値が変わった」印に使う）
  */
-type Frame = { vars: Variables; self: PseudoInstance | null; proc: string | null };
+type Frame = { vars: Variables; self: PseudoInstance | null; proc: string | null; call: number };
 
 /**
  * 文を実行した結果の「合図」。
@@ -206,13 +209,15 @@ export class Interpreter {
   /** 大域変数の一覧 */
   private readonly globals: Variables = new Map();
   /** 手続・関数の外に書かれた文のための入れ物（「大域:」を付けずに外で宣言した変数が入る） */
-  private readonly topFrame: Frame = { vars: new Map(), self: null, proc: null };
+  private readonly topFrame: Frame = { vars: new Map(), self: null, proc: null, call: 0 };
   /** 手続・関数の名前 → 宣言 */
   private readonly procedures = new Map<string, Procedure>();
   /** クラスの名前 → 宣言（プログラムの中で宣言されたものと、設定で外から渡されたものの両方） */
   private readonly classes = new Map<string, ClassDecl>();
   /** いまの呼出しの深さ（手続・関数の中から、さらに呼んだ回数） */
   private callDepth = 0;
+  /** これまでに作った呼出しの入れ物の数（Frame の call に付ける通し番号のもと。主プログラムの 0 の次から数える） */
+  private callCount = 0;
   /**
    * いま実行しているのが、設定で外から渡されたクラスのメソッド・コンストラクタの中か。
    * その中の行番号は、利用者に見えているプログラムの行ではないので、トレースに記録しません（invoke を参照）
@@ -434,11 +439,18 @@ export class Interpreter {
     for (const [name, variable] of this.globals) {
       if (!hasOwn(vars, name)) vars[name] = formatValue(variable.value);
     }
-    // traceDetail のときだけ、「どの手続の何段目か」と「ここまでの出力の数」を足す。
+    // traceDetail のときだけ、「どの手続の何段目か」「何回目の呼出しか」と「ここまでの出力の数」を足す。
     // 選ばないときは、項目そのものを置かない（undefined も入れない）。トレースを丸ごと比べている既存のテストや、
     // traceDetail を知らない呼び出し側（記事・SNS の確認）から見て、今までとまったく同じ形のままにするためです
     if (this.traceDetail) {
-      this.trace.push({ line, vars, proc: frame.proc, depth: this.callDepth, outputCount: this.output.length });
+      this.trace.push({
+        line,
+        vars,
+        proc: frame.proc,
+        depth: this.callDepth,
+        call: frame.call,
+        outputCount: this.output.length,
+      });
     } else {
       this.trace.push({ line, vars });
     }
@@ -1376,7 +1388,8 @@ export class Interpreter {
 
     // 1. メンバ変数の最初の値。初期値の式からは、大域変数だけが見える（作っている途中のメンバ変数は見えない）
     this.callDepth += 1;
-    const emptyFrame: Frame = { vars: new Map(), self: null, proc: null };
+    // この入れ物の中では行を記録しない（式を求めるだけ）ので、call は通し番号を使わず 0 にしておく
+    const emptyFrame: Frame = { vars: new Map(), self: null, proc: null, call: 0 };
     for (const field of declared.fields) {
       const value = field.init ? this.evaluate(field.init, emptyFrame) : null;
       const problem = this.admit(field.type, value, line);
@@ -1513,7 +1526,9 @@ export class Interpreter {
     // proc：トレース表で「どの手続の中か」を見せるための名前。メソッドなら、どのクラスのものかも分かるように
     // 「クラス名.メソッド名」にする（label はエラーの文用で、コンストラクタは「Pack（コンストラクタ）」と書くので別に作る）
     const proc = self ? `${self.className}.${procedure.name}` : procedure.name;
-    const frame: Frame = { vars: new Map(), self, proc };
+    // call：呼出しごとに新しい通し番号を付ける（同じ手続を同じ深さで続けて呼んでも、別の呼出しだと分かるように）
+    this.callCount += 1;
+    const frame: Frame = { vars: new Map(), self, proc, call: this.callCount };
     procedure.params.forEach((param, i) => {
       const problem = this.admit(param.type, args[i], line);
       if (problem) fail("runtime", line, `${name} の引数 ${param.name}（${param.type.text}）に、${problem}`);

@@ -144,7 +144,7 @@ export type RunOptions = {
    */
   classes?: PseudoClassDef[];
   /**
-   * トレースの各行（TraceStep）に、くわしい情報（proc・depth・outputCount）を足すか。省略時は false。
+   * トレースの各行（TraceStep）に、くわしい情報（proc・depth・call・outputCount）を足すか。省略時は false。
    * 画面のトレース表で「どの手続の何段目か」を見せるために使います（/playground だけが true にします）。
    * 省略したときは、TraceStep は今までどおり line と vars だけです（呼び出し側の作りを変えなくてよいように）。
    */
@@ -187,7 +187,7 @@ export type TraceStep = {
   /**
    * その行を実行していた手続・関数の名前。主プログラム（手続・関数の外）は null、
    * メソッド・コンストラクタは "クラス名.メソッド名"（例："Counter.add"）。
-   * RunOptions の traceDetail が true のときだけ入ります（false のときは、この項目そのものがありません。下の2つも同じ）。
+   * RunOptions の traceDetail が true のときだけ入ります（false のときは、この項目そのものがありません。下の3つも同じ）。
    */
   proc?: string | null;
   /**
@@ -196,6 +196,14 @@ export type TraceStep = {
    * traceDetail が true のときだけ入ります。
    */
   depth?: number;
+  /**
+   * 呼出しの通し番号。主プログラムは 0、プログラムの中で手続・関数・メソッドを呼ぶたびに 1, 2, 3 … と増えます。
+   * 同じ番号の行は、同じ1回の呼出しの中の行です。fib(n − 1) + fib(n − 2) のように、同じ手続を同じ深さで
+   * 続けて呼んだときは、proc と depth が同じになるので、この番号で「別の呼出し」だと見分けます
+   * （トレース表で、別の呼出しの n どうしを比べて「変わった」と印を付けてしまわないように）。
+   * traceDetail が true のときだけ入ります。
+   */
+  call?: number;
   /**
    * その行を実行した時点までに出力された数（output の長さ）。
    * 「どの行で出力したか」を、トレース表と出力の欄で対応させるために使います。
