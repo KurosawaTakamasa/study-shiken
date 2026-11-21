@@ -5,7 +5,7 @@
   docs/spec/02-data-model.md の3章「セットの構成ルール」を、プログラムにしたものです。
 
     模擬試験（mock）  … 20問＝アルゴリズム16問（問1〜16）＋セキュリティ4問（問17〜20）、100分。
-                        最大11セット。どの問題も、模擬試験のどれか1つにしか入らない。第1回だけ無料
+                        最大16セット。どの問題も、模擬試験のどれか1つにしか入らない。第1回だけ無料
     練習（practice）  … 5問＝アルゴリズム4問（問1〜4）＋セキュリティ1問（問5）、制限時間なし。30セット。
                         第1〜3回は無料で、無料問題（＝模擬試験 第1回の20問）の中からだけ組む
 
@@ -57,7 +57,11 @@ export const SET_RULES = {
     algorithm: 16, // 1セットのアルゴリズムの問題数（問1〜16）
     security: 4, //   1セットのセキュリティの問題数（問17〜20）
     minutes: 100,
-    maxSets: 11, //   220問そろえば11セット。足りない間は作れる数だけ（2026-11-18 に10から11へ）
+    /*
+      320問そろえば16セット。足りない間は作れる数だけ。
+      2026-11-18 に10から11へ（第11回の追加）、2026-11-21 に11から16へ（第12〜16回の追加。06-question-pool.md 1-3）
+    */
+    maxSets: 16,
     freeCount: 1, //  無料にするセットの数（第1回だけ）
     /*
       難易度の平均が、全セットの平均から、どれだけずれてよいか。
@@ -263,6 +267,20 @@ function dealPaidPractice(
   return groups;
 }
 
+/**
+ * 問題を ID の順に並べ、先頭から perSet 問ずつ k 個のグループに区切る（appendMockSets で使う）。
+ * k × perSet 問より多いときは、後ろの余りを使わない（次に問題を足したときの回に回る）。
+ *
+ * @param candidates 使ってよい問題（その分野のもの。k × perSet 問以上あること）
+ * @param perSet 1グループの問題数
+ * @param k グループの数
+ * @returns k 個のグループ（それぞれ ID の順）
+ */
+function chunkById(candidates: readonly PoolQuestion[], perSet: number, k: number): PoolQuestion[][] {
+  const sorted = [...candidates].sort((a, b) => a.id.localeCompare(b.id));
+  return Array.from({ length: k }, (_, i) => sorted.slice(i * perSet, (i + 1) * perSet));
+}
+
 /** 分野ごとに問題を分ける */
 function splitByCategory(qs: readonly PoolQuestion[]): Record<Category, PoolQuestion[]> {
   return {
@@ -279,7 +297,7 @@ function splitByCategory(qs: readonly PoolQuestion[]): Record<Category, PoolQues
  * プールから、模擬試験と練習のセットを組み立てる。
  *
  * 手順：
- *   1. 模擬試験：作れる数 k を決め（最大11）、アルゴリズム・セキュリティをそれぞれ k セットにスネーク配りする
+ *   1. 模擬試験：作れる数 k を決め（最大16）、アルゴリズム・セキュリティをそれぞれ k セットにスネーク配りする
  *   2. 無料の練習（第1〜3回）：模擬試験 第1回の問題（＝無料問題）だけを使って配る
  *   3. 有料の練習（第4〜30回）：プール全体から、無料の練習で使っていない問題を優先して配る
  *
@@ -351,12 +369,19 @@ export function buildSets(pool: readonly PoolQuestion[]): BuiltSet[] {
  *   セットは「固定」です（ファイル先頭の説明）。問題が増えたからといって全部を作り直すと、
  *   同じ「第2回」でも中身が変わり、すでに解いた人が前回の得点と比べられなくなります。
  *   そこで、問題を足したときは、今の模擬試験・練習には手を付けず、新しい問題だけで次の回を作ります
- *   （2026-11-18 開発者の決定。06-question-pool.md 1-2「模擬試験 第11回の追加」）。
+ *   （2026-11-18 開発者の決定。06-question-pool.md 1-2「模擬試験 第11回の追加」、1-3「第12〜16回の追加」）。
  *
  * ■ 足す回の数
  *   まだ模擬試験に入っていない問題で作れる数だけ足します。ただし、全部で SET_RULES.mock.maxSets 回までです。
- *   足す回が2つ以上あるときは、buildSets と同じスネーク配りで難易度をそろえます。
  *   足した回は無料にしません（無料は第1回だけ）。練習は足しません（30セットのまま）。
+ *
+ * ■ どの問題をどの回に入れるか（ID の順に区切る）
+ *   新しい問題は「1回分（アルゴリズム16問・セキュリティ4問）ずつ企画して、回の順に ID を振って」作っています
+ *   （例：第12回は alg-0177〜0192・sec-0045〜0048、第13回は alg-0193〜0208・sec-0049〜0052）。
+ *   企画のときに、1回ごとに難易度の配分（難易度1／2／3 ＝ 2／10／8）と分類の散らばりをそろえてあるので、
+ *   そのまま ID の順に16問・4問ずつ区切れば、企画どおりの回になります（2026-11-21 開発者の決定）。
+ *   buildSets のようにスネーク配りで混ぜ直すと、同じ分類の問題が1つの回に集まるなど、企画の工夫がくずれます。
+ *   ID の順に区切った結果、難易度の平均が許容幅を外れたときは、build-sets の checkSets が止めて知らせます。
  *
  * @param existing 今のセット（content/sets/sets.json の中身）
  * @param pool セットに使ってよい問題
@@ -382,8 +407,8 @@ export function appendMockSets(existing: readonly BuiltSet[], pool: readonly Poo
   );
   if (addCount === 0) return [...mocks, ...practices];
 
-  const addAlg = deal(unused.algorithm, rule.algorithm, addCount);
-  const addSec = deal(unused.security, rule.security, addCount);
+  const addAlg = chunkById(unused.algorithm, rule.algorithm, addCount);
+  const addSec = chunkById(unused.security, rule.security, addCount);
   const added: BuiltSet[] = addAlg.map((alg, i) => {
     const number = mocks.length + i + 1; // 今の最後の回の次から
     return {

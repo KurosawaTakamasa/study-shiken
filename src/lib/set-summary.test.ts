@@ -3,8 +3,8 @@
 
   前半は、小さな見本のデータで、数え方と並び方を確かめます。
   後半は、本物のセット（content/sets/sets.json）と問題本文（content/questions/body/）を読んで、
-  40ページの説明文が重ならないことと、検索結果で切れない長さ（120文字以内）に収まることを確かめます
-  （2026-11-18 の SEO の更新のねらい）。
+  すべてのページ（40ページ以上）の説明文が重ならないこと（内訳が同じ回どうしは回の番号だけが違う形を認める。2026-11-21）と、
+  検索結果で切れない長さ（120文字以内）に収まることを確かめます（2026-11-18 の SEO の更新のねらい）。
   src/lib/sets.ts は "server-only"（サーバー側でだけ読み込める印）が付いていてテストから読み込めないので、
   ここではファイルを直接読みます。読むのは本文（body）だけで、正解（key）は読みません。
 */
@@ -21,6 +21,7 @@ import {
   setFeatureText,
   setPageDescription,
   summarizeSet,
+  type SetSummary,
   type SummaryInput,
 } from "./set-summary";
 
@@ -89,6 +90,24 @@ function readInput(id: string): SummaryInput {
   return { category: body.category, subCategory: body.subCategory, difficulty: body.difficulty };
 }
 
+/**
+ * 説明文どうしを比べるときの「内訳」を、比べやすい1つの文字列にする（下のテストの説明を参照）。
+ * JSON.stringify ＝ 値を文字列にする関数。文字列にすると、中身が同じかを === で比べられます。
+ *
+ * @param summary セットの内訳（summarizeSet の結果）
+ * @returns 分野ごとの問題数・細かい分野の問題数の並び・難易度ごとの問題数をまとめた文字列
+ */
+function summaryShape(summary: SetSummary): string {
+  return JSON.stringify({
+    groups: summary.groups.map((g) => ({
+      category: g.category,
+      count: g.count,
+      subCounts: g.subCategories.map((s) => s.count), // 多い順に並んでいる（summarizeSet）
+    })),
+    difficulties: summary.difficulties.map((d) => d.count),
+  });
+}
+
 describe("本物のセットの説明文", () => {
   const rows = SETS.map((set) => {
     const summary = summarizeSet(set.questionIds.map(readInput));
@@ -125,17 +144,53 @@ describe("本物のセットの説明文", () => {
 
   /*
     説明文には「第◯回」が入るので、それだけでも文は違います。
-    ここでは、セットの名前を除いた部分（特徴の文など）だけでもページごとに違うことを確かめます。
-    回の番号だけが違うページは、検索エンジンから見ると中身が同じページだからです。
+    ここでは、セットの名前を除いた部分（特徴の文など）が、内訳の違うセットどうしで違うことを確かめます。
+
+    ■ 内訳が同じセットどうしは、同じでもよい（2026-11-21 の開発者の決定。docs/spec/00-overview.md の Q6）
+      模擬試験 第11〜16回は、アルゴリズムの細かい分野ごとの問題数と、難易度ごとの問題数がまったく同じになるように組んでいます
+      （違うのは、1問ずつのセキュリティの分野の顔ぶれだけ）。
+      説明文に出してよいのは内訳（分野・難易度の数）だけで、テーマ名は出さない決まりです
+      （src/lib/set-summary.ts の先頭。解く前に中身が分かってしまうため）。
+      そのため、内訳が同じ回は、どう書いても「第◯回」のほかは同じ文になります。
+      それでも、ページの題名（title）・見出し（h1）・本文の回の番号は回ごとに違い、出てくる問題も違うので、
+      検索エンジンは別のページとして扱えます。そこで「回の番号だけが違う形」を認めることにしました。
+
+    ■ 内訳が違うセットどうしは、違わなければいけない
+      内訳が違うのに説明文が同じなら、分野の書き方（多い順・上限の数など）が足りず、
+      回ごとの違いを説明文に出せていないということです。これは直すべきなので、ここで見つけます。
+
+    ■ ここで比べる「内訳」（summaryShape）
+      分野（アルゴリズム・セキュリティ）ごとの問題数、細かい分野の問題数の並び（例：3・2・2・1・1…）、
+      難易度ごとの問題数、の3つです。1問ずつの細かい分野の「名前」までは比べません。
+      模擬試験の説明文は、多い順に4個まで書いて残りを「など」にする決まり（featureSubCategoryLimit）なので、
+      1問ずつで同じ数の分野（第11〜16回ではセキュリティの4問）は、名前が違っても説明文には出てこないからです。
+      数の並びまで同じなら、今の書き方では区別のしようがなく、Q6 の決定で認めた「回の番号だけが違う形」になります。
+      逆に、たとえば一方にだけ2問の分野があるのに説明文が同じなら、書き方を直せば区別できるので、このテストで落とします。
   */
-  it("セットの名前を除いた部分も、ページごとに違う", () => {
-    const seen = new Map<string, string>();
+  it("セットの名前を除いた部分は、内訳が同じセットどうしのほかは、ページごとに違う", () => {
+    // 名前を除いた説明文 → 最初に見つけたセット（id と内訳）
+    const seen = new Map<string, { id: string; summaryKey: string }>();
     for (const r of rows) {
       const rest = r.description.replace(r.title, "");
+      const summaryKey = summaryShape(r.summary);
       const other = seen.get(rest);
-      expect(other, `${r.id} と ${other} の説明文が、セットの名前のほかは同じです：${rest}`).toBeUndefined();
-      seen.set(rest, r.id);
+      if (other) {
+        expect(
+          summaryKey,
+          `${r.id} と ${other.id} は内訳が違うのに、説明文がセットの名前のほかは同じです：${rest}`,
+        ).toBe(other.summaryKey);
+      } else {
+        seen.set(rest, { id: r.id, summaryKey });
+      }
     }
+  });
+
+  /*
+    上の決まりで説明文が同じになってよいのは「名前を除いた部分」だけです。
+    名前（第◯回）まで含めた説明文と、セットの名前そのものは、すべてのページで違うことも確かめます。
+  */
+  it("内訳が同じセットどうしも、セットの名前は違う", () => {
+    expect(new Set(rows.map((r) => r.title)).size).toBe(rows.length);
   });
 
   /*

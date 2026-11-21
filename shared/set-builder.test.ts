@@ -6,10 +6,25 @@
   見本のプール（200問・135問）で組み立てて checkSets が合格すること、
   わざとルールを破ったセットを checkSets が見つけること、の両方を確かめます。
 */
+import fs from "node:fs";
+import path from "node:path";
+
 import { describe, expect, it } from "vitest";
 
-import { appendMockSets, buildSets, checkSets, pickEvenly, snakeDeal, type BuiltSet, type PoolQuestion } from "./set-builder";
+import {
+  appendMockSets,
+  buildSets,
+  checkSets,
+  pickEvenly,
+  SET_RULES,
+  snakeDeal,
+  toPool,
+  type BuiltSet,
+  type PoolQuestion,
+} from "./set-builder";
 import type { Category, Difficulty } from "./types/question";
+import { questionBodySchema } from "./types/question-schema";
+import { setsFileSchema } from "./types/set-schema";
 
 /**
  * 見本のプールを作る。難易度は 1・2・3 を、指定した割合でくり返して付ける。
@@ -130,10 +145,102 @@ describe("appendMockSets（今のセットを残して、模擬試験を足す�
     expect(appendMockSets(before, makePool(160, 40))).toEqual(before);
   });
 
-  it("上限（11回）より多くは足さない", () => {
+  it("問題がもっとあれば、上限（16回）まで続けて足す", () => {
     const bigger = makePool(176 + 32, 44 + 8); // あと2回分の問題がある
     const result = appendMockSets(sets, bigger);
-    expect(result.filter((s) => s.mode === "mock")).toHaveLength(11);
+    expect(result.filter((s) => s.mode === "mock")).toHaveLength(13);
+  });
+});
+
+describe("appendMockSets（第12〜16回を、企画どおり ID の順に足す：2026-11-21）", () => {
+  /*
+    第1〜11回までできている状態（上の describe と同じ作り方）を「今のセット」とし、
+    100問（アルゴリズム80・セキュリティ20）を足した320問のプールで、第12〜16回を足す。
+  */
+  const pool220 = makePool(176, 44);
+  const before = appendMockSets(buildSets(makePool(160, 40)), pool220);
+  const pool = makePool(256, 64);
+  const sets = appendMockSets(before, pool);
+  const mocks = sets.filter((s) => s.mode === "mock");
+
+  /** "alg-0177" のような ID を、from から n 個ならべる */
+  const ids = (prefix: string, from: number, n: number) =>
+    Array.from({ length: n }, (_, i) => `${prefix}-${String(from + i).padStart(4, "0")}`);
+
+  it("構成ルールをすべて守っている", () => {
+    expect(checkSets(sets, pool)).toEqual([]);
+  });
+
+  it("模擬試験の上限は16回", () => {
+    expect(SET_RULES.mock.maxSets).toBe(16);
+    expect(mocks).toHaveLength(16);
+    expect(mocks.map((s) => s.number)).toEqual(Array.from({ length: 16 }, (_, i) => i + 1));
+  });
+
+  it("第1〜11回と練習30セットは、1つも変わらない", () => {
+    expect(sets.filter((s) => s.mode === "practice" || s.number <= 11)).toEqual(before);
+  });
+
+  it("第12〜16回は、ID の順に アルゴリズム16問 → セキュリティ4問 ずつ区切った、企画どおりの組合せ", () => {
+    for (let k = 0; k < 5; k++) {
+      const set = find(sets, `mock-${12 + k}`);
+      expect(set.title).toBe(`模擬試験 第${12 + k}回`);
+      expect(set.minutes).toBe(100);
+      expect(set.isFree).toBe(false);
+      expect(set.questionIds).toEqual([...ids("alg", 177 + 16 * k, 16), ...ids("sec", 45 + 4 * k, 4)]);
+    }
+  });
+
+  it("上限の16回に達したら、問題が残っていても、それより多くは足さない", () => {
+    const bigger = makePool(256 + 16, 64 + 4); // あと1回分の問題がある
+    const result = appendMockSets(sets, bigger);
+    expect(result.filter((s) => s.mode === "mock")).toHaveLength(16);
+    expect(result).toEqual(sets);
+  });
+
+  it("もう一度実行しても、何も変わらない", () => {
+    expect(appendMockSets(sets, pool)).toEqual(sets);
+  });
+});
+
+describe("本物のセット（content/sets/sets.json）の第12〜16回", () => {
+  /*
+    小さな見本のプールでなく、本物の sets.json と問題本文（content/questions/body/）を読んで、
+    第12〜16回が開発者の決定（06-question-pool.md 1-3）どおりかを確かめます。
+    読むのは本文の分野・難易度・状態だけで、正解（key）は読みません。
+  */
+  const root = process.cwd(); // テストはリポジトリのいちばん上で動かす（src/lib/set-summary.test.ts と同じ）
+  const file = setsFileSchema.parse(JSON.parse(fs.readFileSync(path.join(root, "content/sets/sets.json"), "utf8")));
+  const bodyDir = path.join(root, "content/questions/body");
+  const bodies = fs
+    .readdirSync(bodyDir)
+    .filter((n) => n.endsWith(".json"))
+    .map((n) => questionBodySchema.parse(JSON.parse(fs.readFileSync(path.join(bodyDir, n), "utf8"))));
+  const pool = toPool(bodies);
+  const byId = new Map(pool.map((q) => [q.id, q]));
+  const ids = (prefix: string, from: number, n: number) =>
+    Array.from({ length: n }, (_, i) => `${prefix}-${String(from + i).padStart(4, "0")}`);
+
+  it("構成ルールをすべて守っている", () => {
+    expect(checkSets(file.sets, pool)).toEqual([]);
+  });
+
+  it("模擬試験は16回。足すときの手順（appendMockSets）でもう一度組んでも、同じ中身", () => {
+    expect(file.sets.filter((s) => s.mode === "mock")).toHaveLength(16);
+    expect(appendMockSets(file.sets, pool)).toEqual(file.sets);
+    // 第12〜16回を外した状態から足し直すと、今の sets.json と同じになる（企画どおりに組めることの確かめ）
+    const upTo11 = file.sets.filter((s) => s.mode === "practice" || s.number <= 11);
+    expect(appendMockSets(upTo11, pool)).toEqual(file.sets);
+  });
+
+  it("第12〜16回は企画どおりの問題で、どの回も 難易度1／2／3 ＝ 2／10／8（平均 2.3）、無料ではない", () => {
+    for (let k = 0; k < 5; k++) {
+      const set = file.sets.find((s) => s.id === `mock-${12 + k}`)!;
+      expect(set.questionIds).toEqual([...ids("alg", 177 + 16 * k, 16), ...ids("sec", 45 + 4 * k, 4)]);
+      expect(set.isFree).toBe(false);
+      const counts = [1, 2, 3].map((d) => set.questionIds.filter((id) => byId.get(id)!.difficulty === d).length);
+      expect(counts).toEqual([2, 10, 8]);
+    }
   });
 });
 
