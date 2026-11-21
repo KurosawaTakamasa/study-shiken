@@ -99,6 +99,47 @@ describe("文法の誤り", () => {
   });
 });
 
+describe("問題で使われる日本語の文（2026-11-21 に追加）", () => {
+  it("「a と b の値を入れ替える」「の値」を省いた形、「の値」を両方に付けた形が読める", () => {
+    expect(parsePseudo("整数型の配列: a ← {1, 2}\na[1] と a[2] の値を入れ替える").ok).toBe(true);
+    expect(parsePseudo("整数型: x ← 1, y ← 2\nx と y を入れ替える").ok).toBe(true);
+    expect(parsePseudo("整数型: x ← 1, y ← 2\nx の値と y の値を入れ替える").ok).toBe(true);
+  });
+
+  it("「qの先頭に 1 を追加する」「の値を追加する」の形が読める", () => {
+    expect(parsePseudo("整数型の配列: q ← {2, 3}\nqの先頭に 1 を追加する").ok).toBe(true);
+    expect(parsePseudo("整数型の配列: q ← {2, 3}\n整数型: v ← 1\nq の先頭に v の値を追加する").ok).toBe(true);
+  });
+
+  it("「a ÷ b の余り」が読める", () => {
+    expect(parsePseudo("整数型: r ← 7 ÷ 2 の余り\nr を出力する").ok).toBe(true);
+  });
+
+  it("「と」を使う出力の文は、今までどおり出力として読める（入れ替えと取り違えない）", () => {
+    expect(parsePseudo("整数型: x ← 1, y ← 2\nx と y をこの順に出力する").ok).toBe(true);
+    expect(parsePseudo("整数型: x ← 1, y ← 2\nx の値と y の値をこの順に出力する").ok).toBe(true);
+  });
+
+  it("「1 と 2 の値を入れ替える」は、入れ替えられるものを示すエラーになる", () => {
+    const error = syntaxErrorOf("1 と 2 の値を入れ替える");
+    expect(error.kind).toBe("syntax");
+    expect(error.line).toBe(1);
+    expect(error.message).toContain("入れ替えられるのは、変数・配列の要素・メンバ変数");
+  });
+
+  it("片方だけが代入できない式（x と 2）でも、同じエラーになる", () => {
+    const error = syntaxErrorOf("整数型: x ← 1\nx と 2 を入れ替える");
+    expect(error.line).toBe(2);
+    expect(error.message).toContain("入れ替えられるのは");
+  });
+
+  it("「先頭」のあとが「に」でも「の」でもなければ、両方の書き方を示すエラーになる", () => {
+    const error = syntaxErrorOf("整数型の配列: q ← {1}\nq の先頭 を削除する");
+    expect(error.line).toBe(2);
+    expect(error.message).toContain("「先頭」のあとに「に 値 を追加する」か");
+  });
+});
+
 describe("問題プールのプログラム（回帰テスト）", () => {
   /*
     読めなくてよいもの（プログラムではない、または実行できない書き方）。

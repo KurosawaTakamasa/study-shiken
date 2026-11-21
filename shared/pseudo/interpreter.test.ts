@@ -1380,3 +1380,77 @@ describe("トレースのくわしい情報（traceDetail）", () => {
     ]);
   });
 });
+
+describe("問題で使われる日本語の文（入れ替える・先頭に追加する・÷ の余り。2026-11-21 に追加）", () => {
+  it("配列の2つの要素を入れ替える", () => {
+    const source = ["整数型の配列: a ← {1, 2}", "a[1] と a[2] の値を入れ替える", "a を出力する"].join("\n");
+    expect(runOk(source).output).toEqual(["{2, 1}"]);
+  });
+
+  it("変数どうしを入れ替える（「の値」は省いてもよい）。トレースには入れ替えたあとの値が残る", () => {
+    const source = ["整数型: x ← 1, y ← 2", "x と y を入れ替える", "x と y をこの順に出力する"].join("\n");
+    const result = runOk(source);
+    expect(result.output).toEqual(["2", "1"]);
+    expect(result.trace.find((step) => step.line === 2)?.vars).toMatchObject({ x: "2", y: "1" });
+  });
+
+  it("メンバ変数どうしを入れ替える", () => {
+    const source = [
+      "クラス: Pair",
+      "  整数型: first ← 1",
+      "  整数型: second ← 2",
+      "",
+      "Pair: p ← Pair()",
+      "p.first と p.second の値を入れ替える",
+      "p.first と p.second をこの順に出力する",
+    ].join("\n");
+    expect(runOk(source).output).toEqual(["2", "1"]);
+  });
+
+  it("型が違う変数どうしは入れ替えられない（← と同じ型の確かめ）", () => {
+    const error = runError(["整数型: x ← 1", '文字列型: s ← "a"', "x と s を入れ替える"].join("\n"));
+    expect(error.kind).toBe("runtime");
+    expect(error.line).toBe(3);
+  });
+
+  it("配列の先頭に追加する（もとの要素は後ろにずれる）", () => {
+    const source = ["整数型の配列: q ← {2, 3}", "qの先頭に 1 を追加する", "q を出力する"].join("\n");
+    expect(runOk(source).output).toEqual(["{1, 2, 3}"]);
+  });
+
+  it("「の値を追加する」の形も同じ", () => {
+    const source = ["整数型の配列: q ← {2, 3}", "整数型: v ← 1", "q の先頭に v の値を追加する", "q を出力する"].join(
+      "\n",
+    );
+    expect(runOk(source).output).toEqual(["{1, 2, 3}"]);
+  });
+
+  it("配列でないものの先頭には追加できない", () => {
+    const error = runError(["整数型: n ← 5", "n の先頭に 1 を追加する"].join("\n"));
+    expect(error.kind).toBe("runtime");
+    expect(error.line).toBe(2);
+    expect(error.message).toContain("先頭に追加する先");
+  });
+
+  it("型の合わない値は先頭に追加できない", () => {
+    const error = runError(['整数型の配列: q ← {2}', 'q の先頭に "a" を追加する'].join("\n"));
+    expect(error.kind).toBe("runtime");
+    expect(error.line).toBe(2);
+  });
+
+  it("「a ÷ b の余り」は mod と同じ（負の数では符号が a と同じになる）", () => {
+    const source = ["7 ÷ 2 の余り を出力する", "−7 ÷ 2 の余り を出力する", "−7 mod 2 を出力する"].join("\n");
+    expect(runOk(source).output).toEqual(["1", "-1", "-1"]);
+  });
+
+  it("「a ÷ b の余り + 1」は、余りを先に計算する", () => {
+    const source = ["整数型: a ← 10, b ← 4", "a ÷ b の余り + 1 を出力する"].join("\n");
+    expect(runOk(source).output).toEqual(["3"]);
+  });
+
+  it("0 で割った余りはエラー", () => {
+    const error = runError("整数型: b ← 0\n7 ÷ b の余り を出力する");
+    expect(error.kind).toBe("runtime");
+    expect(error.message).toContain("0 で割った余り");
+  });
+});

@@ -749,6 +749,8 @@ class Parser {
    *                                         alg-0160「queue の末尾に t の値を追加する」）
    *   式 の末尾の要素を削除する              配列の末尾を削除（alg-0020）
    *   式 の先頭の要素を削除する              配列の先頭を削除（alg-0160）
+   *   式 の先頭 に 式 [の値] を追加する      配列の先頭に追加（配信専用の問題 sns-0114 の形）
+   *   式 [の値] と 式 [の値] を入れ替える     2つの値を入れ替える（sns-0134 の形）
    *   式 [の値] を出力する                  出力（alg-0014「cnt の値を出力する」、alg-0073「p を出力する」）
    *   式 の戻り値を出力する                  出力（alg-0095「pop() の戻り値を出力する」）
    *   式 と 式 をこの順に出力する            出力（alg-0143）。区切りは「と」「，」「,」
@@ -792,13 +794,28 @@ class Parser {
     if (this.isJp("の") && this.isJp("先頭", 1)) {
       this.next();
       this.next();
-      this.expectJp("の", "「先頭」のあとに");
+      // 「dqの先頭に 1 を追加する」：末尾に追加（上）と同じ並びで、「末尾」が「先頭」になった形。
+      // 配信専用の問題（sns-0114）で、両端から出し入れするキュー（両端キュー）を表すのに使われている
+      if (this.isJp("に")) {
+        this.next();
+        const value = this.parseExpr();
+        this.skipValueSuffix();
+        this.expectJp("を", "追加する値のあとに");
+        this.expectJp("追加する", "「を」のあとに");
+        this.endOfStatement();
+        return { kind: "prepend", target: expr, value, line: first.line };
+      }
+      this.expectJp("の", "「先頭」のあとに「に 値 を追加する」か");
       this.expectJp("要素", "「先頭の」のあとに");
       this.expectJp("を", "「先頭の要素」のあとに");
       this.expectJp("削除する", "「先頭の要素を」のあとに");
       this.endOfStatement();
       return { kind: "removeFirst", target: expr, line: first.line };
     }
+
+    // 2つの値の入れ替え（「と」で始まるので、同じく「と」を使う出力の文より先に試す）
+    const swap = this.tryParseSwap(expr, first);
+    if (swap) return swap;
 
     // 出力
     if (this.isJp("を") || this.isJp("と") || this.isSym(",") || this.isValueSuffix()) {
@@ -838,6 +855,63 @@ class Parser {
       );
     }
     return this.error(token, `ここに${this.describe(token)}は書けません`);
+  }
+
+  /**
+   * 「a[1] と a[2] の値を入れ替える」を試しに読む（1つ目の式 left は読んだあと）。
+   * 配信専用の問題 sns-0134 で、隣どうしの要素を入れ替える整列（バブルソートなど）に使われている形です。
+   * 「の値」はどちらの式のあとにも付けてよく、省いてもかまいません（「a と b を入れ替える」）。
+   *
+   * 出力の文「a と b をこの順に出力する」も「式 と 式 を …」で始まるので、「を」の次が「入れ替える」で
+   * なかったときは、読んだ位置を元に戻して null を返します（parseRelational と同じバックトラック）。
+   *
+   * @param left 1つ目の式（読み終わっているもの）
+   * @param first 文の最初のトークン（エラーの場所と、文の行番号に使う）
+   * @returns 入れ替えの文。入れ替えの形でなければ null
+   */
+  private tryParseSwap(left: Expr, first: Token): Stmt | null {
+    const saved = this.pos;
+    this.skipValueSuffix();
+    if (!this.isJp("と")) {
+      this.pos = saved;
+      return null;
+    }
+    this.next();
+    const rightToken = this.peek();
+    let right: Expr;
+    try {
+      right = this.parseExpr();
+      this.skipValueSuffix();
+    } catch (e) {
+      // 文法の誤り以外（プログラムの不具合など）は、そのまま上に伝える。
+      // 文法の誤りなら、出力の文として読み直したときに、あらためて分かりやすい文で知らせる
+      if (!(e instanceof PseudoFailure)) throw e;
+      this.pos = saved;
+      return null;
+    }
+    if (!(this.isJp("を") && this.isJp("入れ替える", 1))) {
+      this.pos = saved;
+      return null;
+    }
+    this.next();
+    this.next();
+    // 入れ替えは「2つの場所に、相手の値を代入する」ことなので、両方とも代入できる式でなければいけない
+    this.requireSwappable(left, first);
+    this.requireSwappable(right, rightToken);
+    this.endOfStatement();
+    return { kind: "swap", left, right, line: first.line };
+  }
+
+  /**
+   * 入れ替える式が、代入できるもの（変数・配列の要素・メンバ変数）かを確かめる。
+   * requireAssignable と同じく、さかのぼったもとが変数でなければいけません（1 と 2 は入れ替えられない）。
+   */
+  private requireSwappable(expr: Expr, token: Token): void {
+    let root = expr;
+    while (root.kind === "index" || root.kind === "member") root = root.target;
+    if (root.kind !== "var") {
+      this.error(token, "入れ替えられるのは、変数・配列の要素・メンバ変数（例：x、data[i]、p.next）だけです");
+    }
   }
 
   /** いまの位置が「の値」か「の戻り値」か（出力の文で、式のあとに付く言い回し） */
@@ -999,6 +1073,15 @@ class Parser {
    * 割り算は2通りあります（問題プールの実例から）。
    *   a ÷ b の商 … 整数の商（alg-0002「(low + high) ÷ 2 の商」。「の商」は直前の ÷ にかかる）
    *   a ÷ b      … そのままの割り算（alg-0059「s ÷ k」＝実数の平均。割り切れなければ小数になる）
+   * 「の商」と対になる「a ÷ b の余り」も読み、mod と同じ計算にします（2026-11-21 に追加。
+   * 「の商」が使えるのに「の余り」が使えないと、学習者には理由が分からないため）。
+   *
+   * ■ 負の数のときの商と余り
+   *   商は「0 に近いほうへ切り捨て」、余りは「a ＝ b × 商 ＋ 余り」が成り立つ値（符号は a と同じ）です。
+   *     7 ÷ 2 の商 → 3、  7 ÷ 2 の余り → 1
+   *    −7 ÷ 2 の商 → −3、−7 ÷ 2 の余り → −1（−7 mod 2 も −1）
+   *   IPA の記述形式は負の数のときの値を決めていないので、問題を作るときは、負の数で商や余りを
+   *   求めない（求めるなら問題文で値を決める）ようにしてください。
    */
   private parseMultiplicative(): Expr {
     let left = this.parseUnary();
@@ -1014,6 +1097,11 @@ class Parser {
         this.next();
         this.next();
         op = "quot";
+      } else if (op === "÷" && this.isJp("の") && this.isJp("余り", 1)) {
+        // 「a ÷ b の余り」：mod と同じ（「の余り」は「の商」と同じく、直前の ÷ にかかる）
+        this.next();
+        this.next();
+        op = "mod";
       }
       left = { kind: "binary", op, left, right, line: token.line };
     }

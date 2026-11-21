@@ -144,7 +144,14 @@ export type Stmt =
   /** 「stの末尾の要素を削除する」 */
   | { kind: "removeLast"; target: Expr; line: number }
   /** 「queueの先頭の要素を削除する」（後ろの要素は1つずつ前に詰まる） */
-  | { kind: "removeFirst"; target: Expr; line: number };
+  | { kind: "removeFirst"; target: Expr; line: number }
+  /** 「dqの先頭に x を追加する」（もとの要素は1つずつ後ろにずれる。2026-11-21 に追加） */
+  | { kind: "prepend"; target: Expr; value: Expr; line: number }
+  /**
+   * 「a[1] と a[2] の値を入れ替える」（2026-11-21 に追加）。
+   * left・right は、どちらも代入できる式（変数・配列の要素・メンバ変数）
+   */
+  | { kind: "swap"; left: Expr; right: Expr; line: number };
 
 /** 手続・関数の宣言（○ で始まる行と、その中身） */
 export type Procedure = {

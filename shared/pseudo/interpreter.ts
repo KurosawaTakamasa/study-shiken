@@ -711,6 +711,36 @@ export class Interpreter {
         return null;
       }
 
+      case "prepend": {
+        // 「dqの先頭に x を追加する」（配信専用の問題 sns-0114 の、両端キューの形）。
+        // 確かめることは末尾に追加（append）と同じ。違うのは、もとの要素を1つずつ後ろにずらす点
+        const array = this.evaluateArray(stmt.target, frame, "先頭に追加する先");
+        const value = this.evaluate(stmt.value, frame);
+        this.checkElement(stmt.target, 1, value, frame, stmt.line);
+        this.checkTagged(array, value, this.nameOf(stmt.target), stmt.line);
+        if (array.length >= MAX_ARRAY_SIZE) {
+          fail("limit", stmt.line, `配列の要素数が上限（${MAX_ARRAY_SIZE}）を超えるので、追加できません`);
+        }
+        // 後ろの要素が1つずつずれるので、先頭の要素の削除と同じく、要素の数だけ手間がかかる（spend を参照）
+        this.spend(array.length, stmt.line);
+        array.unshift(value);
+        this.record(stmt.line, frame);
+        return null;
+      }
+
+      case "swap": {
+        // 「a[1] と a[2] の値を入れ替える」（配信専用の問題 sns-0134 の、隣どうしを入れ替える整列の形）。
+        // 先に両方の値を読んでおくのが大事です。片方を先に代入してしまうと、もう片方の値が消えてしまう
+        // （作業用の変数 tmp を使って「tmp ← a、a ← b、b ← tmp」と書くのと同じ結果にするため）。
+        const leftValue = this.evaluate(stmt.left, frame);
+        const rightValue = this.evaluate(stmt.right, frame);
+        // 代入は「←」と同じ処理を使う。型の確かめも同じなので、整数型と文字列型の変数どうしなどはエラーになる
+        this.assign(stmt.left, rightValue, frame);
+        this.assign(stmt.right, leftValue, frame);
+        this.record(stmt.line, frame);
+        return null;
+      }
+
       default:
         return null;
     }
@@ -1227,8 +1257,10 @@ export class Interpreter {
         return Math.trunc(Number.isInteger(a) && Number.isInteger(b) ? exact : roundReal(exact));
       }
       case "mod":
-        if (b === 0) fail("runtime", expr.line, "0 で割った余りは求められません（mod の右が 0 になっています）");
-        // 余り。a = b × 商 + 余り（商は切り捨て）が成り立つ値。JavaScript の % と同じで、符号は a に合わせる
+        if (b === 0) fail("runtime", expr.line, "0 で割った余りは求められません（mod や「÷ … の余り」の右が 0 になっています）");
+        // 余り（「a mod b」と「a ÷ b の余り」の両方。parser.ts の parseMultiplicative を参照）。
+        // a = b × 商 + 余り（商は 0 に近いほうへ切り捨て）が成り立つ値。JavaScript の % と同じで、符号は a に合わせる
+        // （−7 ÷ 2 の余り は −1）
         return a % b;
       default: {
         // ビットごとの演算は、整数どうしで行う
