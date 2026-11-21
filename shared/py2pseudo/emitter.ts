@@ -551,7 +551,9 @@ class Emitter {
       }
     }
     if (end !== "\n") {
-      this.note("print-end", "print の end= は擬似言語にないので，値を1つずつ出力する形にしました（改行の位置は Python と違います）");
+      // print 1回分は、値がいくつあっても1行にまとめて出力する（下の「この順に続けて出力する」）ので、
+      // 「値を1つずつ」ではなく「print 1回ごとに1行」と知らせます。
+      this.note("print-end", "print の end= は擬似言語にないので，print 1回ごとに1行ずつ出力する形にしました（改行の位置は Python と違います）");
     }
     if (call.args.length === 0) {
       if (end !== "") this.push(ctx, '"" を出力する', line);
@@ -578,7 +580,9 @@ class Emitter {
       return;
     }
     // 値が2つ以上：あいだに sep をはさんで、1行にまとめて出力する（理由はこの関数の上の説明）
-    this.note("print-concat", "print(a, b) は，値のあいだに空白をはさんで1行に出力する形にしました");
+    // sep= を書いたときは空白ではなくその文字列をはさむので、notes の文にもそれを書いておきます
+    // （sep=", " なのに「空白をはさんで」と書くと、訳と notes が食い違って見えるため）。
+    this.note("print-concat", "print(a, b) は，値のあいだに空白（sep= を書いたときはその文字列）をはさんで1行に出力する形にしました");
     // flatMap：各要素を配列に変えてから、1段に平らにつなぐ（[a, b] → [a, " ", b]）。
     // 関数の中では let の sep の型の絞り込み（null でない）が効かないので、const に移してから使います。
     const between = sep;

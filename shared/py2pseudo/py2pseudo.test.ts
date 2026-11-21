@@ -317,13 +317,13 @@ describe("1つ1つの書き方の訳し方", () => {
   it("print(a, b) は、値のあいだに \" \" をはさんで、1行に続けて出力する形にし、notes で知らせる", () => {
     const result = translateOk(["a = 3", "b = 5", "print(a, b)"]);
     expect(result.pseudo.split("\n").at(-1)).toBe('a と " " と b をこの順に続けて出力する');
-    expect(result.notes).toContain("print(a, b) は，値のあいだに空白をはさんで1行に出力する形にしました");
+    expect(result.notes).toContain("print(a, b) は，値のあいだに空白（sep= を書いたときはその文字列）をはさんで1行に出力する形にしました");
   });
 
   it("print の値が1つなら、今までどおり「x を出力する」で、print(a, b) の notes は出ない", () => {
     const result = translateOk(["x = 1", "print(x)"]);
     expect(result.pseudo.split("\n").at(-1)).toBe("x を出力する");
-    expect(result.notes).not.toContain("print(a, b) は，値のあいだに空白をはさんで1行に出力する形にしました");
+    expect(result.notes).not.toContain("print(a, b) は，値のあいだに空白（sep= を書いたときはその文字列）をはさんで1行に出力する形にしました");
   });
 
   it('sep="-" ならあいだに "-" を、sep="" なら何もはさまない', () => {
@@ -331,6 +331,18 @@ describe("1つ1つの書き方の訳し方", () => {
     expect(dash.pseudo.split("\n").at(-1)).toBe('1 と "-" と 2 をこの順に続けて出力する');
     const none = translateOk(['print(1, 2, 3, sep="")']);
     expect(none.pseudo.split("\n").at(-1)).toBe("1 と 2 と 3 をこの順に続けて出力する");
+    // notes の文が「空白をはさんで」だけだと sep= の訳と食い違って見えるので、sep= のことも書いてあるかを確かめる
+    expect(dash.notes).toContain(
+      "print(a, b) は，値のあいだに空白（sep= を書いたときはその文字列）をはさんで1行に出力する形にしました",
+    );
+  });
+
+  it("end= を付けた print(a, b) も1行にまとめて出力し、end= の notes は「print 1回ごとに1行」と知らせる", () => {
+    const result = translateOk(['print(1, 2, end="")']);
+    expect(result.pseudo.split("\n").at(-1)).toBe('1 と " " と 2 をこの順に続けて出力する');
+    expect(result.notes).toContain(
+      "print の end= は擬似言語にないので，print 1回ごとに1行ずつ出力する形にしました（改行の位置は Python と違います）",
+    );
   });
 
   it("論理型・実数を含む print(a, b) でも、true・false や実数の表記の notes は今までどおり出る", () => {
@@ -340,7 +352,7 @@ describe("1つ1つの書き方の訳し方", () => {
     expect(result.notes).toContain(
       "実数は，Python では 2.0 のように出力されることがありますが，擬似言語では 2 のように出力されます",
     );
-    expect(result.notes).toContain("print(a, b) は，値のあいだに空白をはさんで1行に出力する形にしました");
+    expect(result.notes).toContain("print(a, b) は，値のあいだに空白（sep= を書いたときはその文字列）をはさんで1行に出力する形にしました");
   });
 
   it("lineMap の長さは、擬似言語の行数と同じ", () => {
@@ -373,8 +385,11 @@ const ROUND_TRIPS: { title: string; python: string[]; expected: string; lines?: 
       "    print(i, q[i])",
       'print(1, 2, sep="-")',
       'print(1, 2, 3, sep="")',
+      // 「と」を含む文字列・空の文字列・2文字の sep でも、値の区切りと出力が崩れないこと
+      'print("AとB", "", 3)',
+      'print(1, 2, sep=", ")',
     ],
-    expected: "3 5\n名前: 太郎 年齢: 20\n2 3\n0 4\n1 7\n2 1\n1-2\n123\n",
+    expected: "3 5\n名前: 太郎 年齢: 20\n2 3\n0 4\n1 7\n2 1\n1-2\n123\nAとB  3\n1, 2\n",
   },
   {
     title: "合計の for（range(1, 11)）",
