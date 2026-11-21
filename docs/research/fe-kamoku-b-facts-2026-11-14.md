@@ -111,6 +111,7 @@
 | 内容 | 出典 URL | 資料名と該当箇所 | 確認日 |
 | --- | --- | --- | --- |
 | 科目B のサンプル問題（2022年4月25日公開）。 | https://www.ipa.go.jp/shiken/syllabus/ps6vr7000000oett-att/fe_kamoku_b_sample.pdf | 「基本情報技術者試験 科目B のサンプル問題」（掲載ページ：2022変更） | 2026-11-14 |
+| 【2026-11-21 に追加で確認】上のサンプル問題（2022年4月25日公開、5月25日更新）は**全6問**（問1〜5 がプログラム、問6 が情報セキュリティ）。PDF の末尾に「解答例・出題趣旨」（問ごとの正解と出題趣旨）がある。解説はない。問6 は、サンプル問題（20問）セットの問17 と同じ題材（A 社の EC サイト「A サイト」。本文がほぼ一致）。問1〜5 は、20問セットには入っていない（本文を比べて確認）。 | https://www.ipa.go.jp/shiken/syllabus/ps6vr7000000oett-att/fe_kamoku_b_sample.pdf | 同 PDF（全12ページ）と、20問セットの問題 PDF | 2026-11-21 |
 | 科目B サンプル問題（20問）セット：問題・解答（2022年12月26日公開）。試験時間100分、問1〜問20、全問必須。解説の PDF はない。 | 問題 https://www.ipa.go.jp/shiken/syllabus/henkou/2022/gmcbt80000007cfs-att/fe_kamoku_b_set_sample_qs.pdf ／ 解答 https://www.ipa.go.jp/shiken/syllabus/henkou/2022/gmcbt80000007cfs-att/fe_kamoku_b_set_sample_ans.pdf | 2022変更 のページ | 2026-11-14 |
 | 公開問題の一覧ページ（SG・FE）。2023〜2026年度の問題冊子と解答例がある。IPA が公表している試験問題の使用は「法令に特別の定めがある場合を除き許諾や使用料は必要ありません」。 | https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/index.html | 「公開問題」ページ | 2026-11-14 |
 | 令和8年度（2026年7月1日公開）：科目B 問題冊子・解答例。「実際の試験は20問で構成されますが，そのうちの6問を公開しています。」（問1〜5 がプログラム、問6 が情報セキュリティ） | https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/2026r08.html （問題 …/rcu1hd0000012qj6-att/2026r08_fe_kamoku_b_qs.pdf、解答例 …/2026r08_fe_kamoku_b_ans.pdf） | 令和8年度公開問題のページと問題冊子1ページ目 | 2026-11-14 |

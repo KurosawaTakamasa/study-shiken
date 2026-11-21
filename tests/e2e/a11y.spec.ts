@@ -49,7 +49,7 @@ const PUBLIC_PAGES: { path: string; ready: (page: Page) => Locator }[] = [
   // 解説記事（表と目次がある。スマホ幅で表がはみ出さないことも、下の横スクロールの確認で見る）
   { path: "/articles", ready: (p) => p.getByRole("heading", { level: 1, name: "科目Bの解説記事" }) },
   /*
-    各記事（2026-11-18 に6本増やして8本）。src/lib/articles.ts の ARTICLES から作るので、記事を足すと、ここでも自動で調べる。
+    各記事（2026-11-18 に6本増やして8本、2026-11-21 に2本増やして10本）。src/lib/articles.ts の ARTICLES から作るので、記事を足すと、ここでも自動で調べる。
     ...（スプレッド構文）＝ map で作った配列の中身を、この配列の中に1つずつ並べる書き方
   */
   ...ARTICLES.map((a) => ({
