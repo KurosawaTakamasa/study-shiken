@@ -1,0 +1,92 @@
+[
+  {
+    "id": "alg-0185",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "表1の『内側の金額』は inner.amount() の戻り値なので a は inner.amount()。実行すると f1=687（850→下限で850→値引き550→25%増し687），f2=800（850→1062→762→下限800），f3=1000（850→550→下限800→1000）。a=inner.value にすると 375，800，1000 となり表1の定義と合わない（オは a と b が自己矛盾なく対応するが，定義に反する）。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0186",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a=d > days[m]，b=m ← m mod 12 + 1 で例 addDays(4,24,14)→5,8，境界（12/31+1→1/1，1/31+28→2/28，2/28+1→3/1，12/1+400 など）も実際の日付と一致。addDays(11,20,72) は 1,31。(m+1) mod 12 は 12月で要素番号0，m+1 は13 になり範囲外エラー。≧ にすると月末日が翌月0日になる。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0187",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "下から軽い順（末尾が最も重い）にするには tmp の一番上が x より重い間だけ戻すので a は tmp[tmpの要素数] > x。sortBoxes({30,10,40,10,20}) は tmp={10,10,20,30,40}，moves=4。< では降順になり，≧ では同じ重さの箱を往復させて終わらない。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0188",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "正しい表記で終わる状態は 3 と 5 だけなので a は (state が 3 と等しい) or (state が 5 と等しい)。(1)\"+7\"→3，(2)\"-12.5\"→5 で true，(3)\"12.\"→4，(4)\".5\"→6，(5)\"-\"→2 で false。b は (1)，(2)。正規表現 [+-]?[0-9]+(\\.[0-9]+)? と境界の入力（空文字列，\"+\"，\"1.2.3\" など）でも一致を確認。state≧3 and ≠6 や state≠6 は \"12.\"・\"-\" を true にしてしまう。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0189",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "次の走査は data[1]〜data[pos] の範囲を比べるので last ← pos。{3,5,2,1,4,7,6,8} で比較回数は 7+3+2+1=13。pos+1 だと16，last−1 だと28，pos−1 だと整列が完了しない。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0190",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "test を実行すると 21→6番，13→7番，37→8番，30→1番，14→2番。13・30 を削除すると7番・1番が−1。add(45) は6番から調べ，最初の削除済み7番に入る。α 直前の table は {−1, 14, 0, 0, 0, 21, 45, 37}。find(14) は 7,8,1,2 番を調べて 2 を返すので 4個。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0191",
+    "answer": "オ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "斜めの判定は両方向を含むので abs が必要，戻ってきたら used[c] を false に戻さないと次の列で誤って使用中になる。a=(row−r) が abs(c−pos[r]) と等しい，b=used[c] ← false で n=4 は 2通り（n=5 で10，n=6 で4 と総当たりとも一致）。abs なしは 7，pos[row]←0 は 0。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0192",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "右の部分木の最小の節は左の子をたどるので a は left[m] が 0 と等しくない，写した値を右の部分木から消すので b は val[m]。50 を削除すると 55 が根に写り，節8（55）は右の子 58 に置き換わる。前順は 55, 30, 20, 40, 80, 60, 58, 90。b=x では 55 が残り重複，a=right[m] では 60 が写る。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0047",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "現在：項番2で NAS（5000 待受け，初期パスワード），項番4でカメラ（554 待受け，認証なし）が利用可能。複合機は 8080 に転送されるが 80 しか待ち受けていないので届かない。予約用のサーバは変更済み，無線LAN AP は転送の項目がない。自動追加機能を無効にすると項番4が消え NAS だけ。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0048",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "図1の方法でパスを解釈すると，外のファイルが返るのは (二)/srv/map/private/members.csv，(四)/srv/map/config/db.conf，(五)/srv/map/private/members.csv。(三) は public/legend.png（中），(六) は public/private/members.csv でファイルがなくエラー。X は (四)(五) を拒否できず，Y は (三) も拒否する。Z だけが条件を満たす。",
+    "ambiguities": [],
+    "typos": []
+  }
+]
