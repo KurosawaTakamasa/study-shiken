@@ -10,8 +10,15 @@
   ログインしているかは、問題を受け取る Lambda（getQuestions など）が毎回確かめます。
 
   見出し（h1）と説明は、どの画面も共通の部品 PageHeader で作ります（docs/design/guidelines.md）。
+
+  ■ ページの下の説明（SingleGuide。2026-11-21 SEO）
+    SingleScreen はブラウザ側で作るので、検索エンジンが読む HTML には中身がほとんどありませんでした。
+    そこで、道具（SingleScreen）の下に、18 の細かい分野・難易度の目安・使い方・ログインしないで試せるページを、
+    サーバー側の HTML で出します。分野の言葉（「再帰」「認証」など）で問題を探す人に見つけてもらうためです。
+    h1 の「1問ずつ」は、ヘッダーのリンクの名前と同じにしておきたいので変えていません。
 */
 
+import { SingleGuide } from "./SingleGuide";
 import { SingleScreen } from "./SingleScreen";
 import { PageHeader } from "@/components/ui/Card";
 import { publicPage } from "@/lib/seo";
@@ -19,11 +26,15 @@ import { publicPage } from "@/lib/seo";
 // 題名・説明・正規の URL（検索結果に出る。src/lib/seo.ts）
 export const metadata = publicPage(
   "/single",
-  "科目B 1問ずつ演習（分野・難易度を選んで解く）",
-  "基本情報技術者試験 科目Bの問題を、分野と難易度を選んで1問ずつ解けます。解答するとすぐに正誤と解説が出て、間違えた問題だけを解き直せます（無料。ログインして使います）。",
+  "科目B 分野別の練習問題（1問ずつ・解説つき）",
+  "基本情報技術者試験 科目Bの問題を、配列・探索・再帰・クラスなどのアルゴリズムと情報セキュリティの分野別・難易度別に、1問ずつ解けます。解答するとすぐに正誤と解説が出ます。無料の会員登録で使えます。",
 );
 
-/** 1問ずつモードのページ（見出しはサーバー側で作り、中身はブラウザ側の SingleScreen に任せる） */
+/**
+ * 1問ずつモードのページ。
+ * 見出しと下の説明（SingleGuide）はサーバー側で作り、問題を解く部分はブラウザ側の SingleScreen に任せる。
+ * 道具を上、説明を下にして、ログインして使う人がすぐに問題を選べるようにしている。
+ */
 export default function SinglePage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
@@ -32,6 +43,7 @@ export default function SinglePage() {
         description="分野と難易度を選んで、1問ずつ解けます。解答するとすぐに正誤と解説が出ます。まだ解いていない問題、前にまちがえた問題から順に出ます。"
       />
       <SingleScreen />
+      <SingleGuide />
     </main>
   );
 }

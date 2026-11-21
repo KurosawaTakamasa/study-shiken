@@ -4,7 +4,8 @@
   ================================================================
     1. 模擬試験・練習の一覧：「すべて無料で解けます」の案内、問題数・時間、前回の得点、開始画面へのリンク。
        以前の「無料」「🔒 有料」の印は出ない
-    2. 1問ずつモード（ゲスト）：ログインの案内だけが出る
+    2. 1問ずつモード（ゲスト）：ログインの案内が出る。ページの下の説明（18 の細かい分野の名前、
+       ログインしないで解けるページへのリンク）が、サーバーの HTML にそのまま入っている（2026-11-21 SEO）
     3. 1問ずつモード（ログインした利用者）：分野・難易度で絞り込み、解答すると正誤と解説が出て、次の問題へ進める
     4. スマホ幅（375px）で、一覧と1問ずつモードが横にはみ出さない
 
@@ -14,6 +15,7 @@
 */
 import { expect, test, type Page } from "@playwright/test";
 
+import { SUB_CATEGORY_LABELS } from "../../shared/types/question";
 import { ensureTestUser, type TestUser } from "../integration/test-users";
 
 /** ログインした利用者（1問ずつモードを使う人） */
@@ -71,6 +73,34 @@ test("模擬試験と練習の一覧：すべて無料の案内が出て、有�
 test("1問ずつ（ゲスト）：ログインの案内が出る", async ({ page }) => {
   await page.goto("/single");
   await expect(page.getByTestId("single-login")).toBeVisible();
+});
+
+test("1問ずつ（ゲスト）：サーバーの HTML に、18 の細かい分野の名前と、ログインしないで解けるページへのリンクがある", async ({
+  page,
+  request,
+}) => {
+  /*
+    検索エンジンがまず読むのは、JavaScript を動かす前の HTML です。
+    page.goto ではなく request.get で HTML の文字をそのまま受け取り、説明がサーバー側で出ていることを確かめます。
+  */
+  const res = await request.get("/single");
+  expect(res.ok()).toBe(true);
+  const html = await res.text();
+  const labels = Object.values(SUB_CATEGORY_LABELS);
+  expect(labels).toHaveLength(18);
+  for (const label of labels) {
+    expect(html, `分野「${label}」の名前`).toContain(`>${label}</dt>`);
+  }
+  expect(html).toContain('href="/q"');
+  expect(html).toContain('href="/sets/mock-01"');
+  expect(html).toContain('href="/sets/practice-01"');
+
+  // 画面でも、ログインの案内（上）と説明の見出し（下）の両方が見える
+  await page.goto("/single");
+  await expect(page.getByTestId("single-login")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "選べる分野" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "難易度の目安" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "模擬試験 第1回（20問・100分）" })).toHaveAttribute("href", "/sets/mock-01");
 });
 
 test("1問ずつ（ログインした利用者）：絞り込んで解答すると、正誤と解説が出て、次の問題へ進める", async ({ page }) => {
