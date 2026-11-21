@@ -1,0 +1,92 @@
+[
+  {
+    "id": "alg-0201",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "Cell クラスと main を書き直して実行。calcCount は d.get()で2（c,d）、e.set後のd.get()で3（dのみ）、a.set後のc.get()で4（dは印のまま）、b.set後のd.get()で6（c,d）、最後のd.get()は再計算なし。x=1+5+20=26。calcCount=6, x=26 はウだけ。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0202",
+    "answer": "オ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a の各条件で(1)〜(3)を実行し、さらに多数の日付の組で満年齢の定義と比べた。定義どおりなのは (m < bm) or ((m が bm と等しい) and (d < bd)) だけで、戻り値は 17，18，18（誕生日当日は増えている）。エは a は同じだが b が 17，17，18 で誤り。イは当日も1引くので誤り。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0203",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a の各式で printOrder を実行。pri[queue[i]] > pri[doc] のとき例の戻り値は 3 で、要素数4までの全パターンで手順どおりのシミュレーションと一致。pri[i] > pri[doc] と ≧ の式は例の入力で繰返しが終わらない。エ・オは a は同じだが b が違う。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0204",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "monitor を実行。82,83,84 で要素番号5に1回目の停止、86〜88 は無視、−1 で再開。81,82,83 で要素番号12に2回目の停止、−1 で再開。84 の後 75 で0に戻り、85,86 は2回だけなので停止しない。stops=2, lastPos=12 でイだけが一致。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0205",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "選択ソートを実行。i=1 で D と A を入れ替え（D,B,C,A,E）、i=2 で最小70の最初の C と B を入れ替え（D,C,B,A,E）、i=3 で A と B（D,C,A,B,E）、i=4 で E と B（D,C,A,E,B）。選択ソートは安定でないので A と C の順が入れ替わる。エだけが一致。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0206",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a=m − i のとき sakana のずらし幅は k=3,n=1,z=6 で問題文の例と一致し、長さ5までの全パターンで最初の出現位置と一致。pos は 1，3，5，11。a=i は n のずらし幅が5になり反例あり、a=m − i − 1 は幅0ができて終わらない。ア・ウは a は同じだが b の列が違う。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0207",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a=0 のとき 3×3 の全通行パターンで道順の数と一致し、表の街で paths(1,1)=10、★は memo が −1 の通れる交差点（目的地以外）ごとに1回で11回。a=1 は範囲外・通れない交差点を1と数えるので 28 になり誤り。アだけが a=0, b=10, c=11。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0208",
+    "answer": "カ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a・b の6通りで hasLoop を実行し、例と、頂点3つまでの全グラフで一巡の有無を比べた。訪問中（1）の科目に戻ったら一巡、終わったら訪問済み（2）にする組合せ（state[v] が 1 と等しい，state[u] ← 2）だけが全て正しい。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0051",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "図1を判定関数に書き写して表1を判定。(二) RSA 1024ビットは2048未満、(四) SHA-1 は基準にも経過措置にもない、(五) 3DES は期限2026年3月31日を過ぎている。(六) SHA-224 は2027年3月31日まで使ってよい。(一)(三) AES 128以上は合う。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0052",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "変更後のルール1が 203.0.113.0〜255 で他組織の .64〜.191 を含む。(二) .100 と (五) .150 は他組織から社外ドメイン宛てで、ルール1で受け付けられ中継される。(一) は支店、(三) は宛先がA社、(四) はルール3で拒否。送信者アドレスは判定に使わない。",
+    "ambiguities": [],
+    "typos": []
+  }
+]
