@@ -163,5 +163,21 @@
 | M12 | SNS シェア（結果カード、`createShareCard`〈署名つきトークン〉、`/share/[shareId]` の OGP、X、Instagram 用の保存） | 03-features.md 7, 02-data-model.md 2-5 |
 | M13 | PWA | 03-features.md 8 |
 | M14 | （M1.5 に移動） | — |
+| M15 | 学習日記（2026-11-21 開発者の決定。ログインした人だけ、本人だけが読み書き。勉強した時間・その日に解いた問題の自動の記録・気分・メモ。マイページのカレンダーと、結果画面からのリンク） | 03-features.md 11, 02-data-model.md 2-2・2-4 |
 
 それぞれ、仕様の各項目を完了条件とし、ロジック（連続日数、カウントダウンの日数計算など）は単体テストを書く。
+
+## M15 学習日記（2026-11-21 開発者の決定）
+
+**範囲**（03-features.md 11章、02-data-model.md 2-2・2-4）
+- `shared/study-diary.ts`（入力の検査 `parseDiaryInput`・月の検査 `parseMonth`・日本の日付の範囲・日ごとの集計・カレンダーの並び）と単体テスト
+- `amplify/data/resource.ts`：モデル `StudyDiary`（本人は読むだけ。書くのは Lambda だけ）と、カスタム操作 `getStudyDiary`・`saveStudyDiary`
+- Lambda `get-study-diary`（StudyDiary と AnswerHistory を読むだけ）・`save-study-diary`（StudyDiary だけを読み書き）。`backend.ts` の権限（必要なテーブルと索引だけ）
+- 退会（`deleteAccount`）で日記も消す（`shared/account-deletion.ts` の `USER_ID_INDEX`、`delete-account/handler.ts` の `BY_INDEX`、`backend.ts`）。05-operations.md 5章に追記
+- 画面：マイページの「学習日記」の欄（日記を書く・カレンダー）、ゲストへのログインの案内、結果画面の「日記に書く」のリンク
+
+**完了条件**
+- 単体テスト：日付の境目（日本の 0:00 ＝ UTC の 15:00）、時間 0・1440・1441・-1・小数、メモ 1000・1001文字（絵文字を含む）、気分の値、明日・今日・365日前・366日前、全部空なら消す、月の集計、カレンダーの並び
+- 結合テスト（sandbox）：本人は保存・読み直し・書き直しができ（同じ日は1件のまま）、ほかの人・ゲストは読めず呼べない。範囲の外はサーバーで断られ、何も保存されない。画面から StudyDiary を直接作る・変える・消す API がない。1問解くと、その日の自動の記録が増える。退会で日記も消える
+- E2E（sandbox）：ゲストにはログインの案内。ログインして今日の日記を書く → 再読み込みしても残る・カレンダーに印。過去の日を書き直せる。メモの `<b>` などは文字のまま表示される。結果画面の「日記に書く」からマイページのその日の日記へ。スマホ幅（375px）で横にはみ出さない
+- `lint`・`test`・`build` が通る

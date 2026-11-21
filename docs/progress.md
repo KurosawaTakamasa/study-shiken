@@ -27,6 +27,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [ ] M12 SNS シェア
 - [ ] M13 PWA
 - [ ] ~~M14 X 自動配信~~（M1.5 に移動）
+- [ ] M15 学習日記 — 2026-11-21 に設計（仕様：03-features.md 11章）。実装はこれから
 
 ## 開発者の手作業
 
@@ -586,3 +587,12 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - /playground：題名を「擬似言語をオンラインで実行（科目B・トレース表つき）」に（サイト名と合わせて56字 → 44字）。説明文を97字に（実行・トレース表・Python から変換・無料・登録不要を残す）。h1・構造化データの name は変えていない。題名を確かめている E2E はなかった（grep）。
   - テスト：`src/lib/articles.test.ts` に4本（分野が合う記事・合わないときの代わり・max を超えない・返した記事が必ず ARTICLES にある）。E2E：`tests/e2e/sns-question.spec.ts` に「この分野の解説記事」のリンクを押すと記事が開くテスト、`tests/e2e/smoke.spec.ts` に /mock・/practice・/sets/mock-01・/playground・/q の main の中に /articles/ へのリンクがあり、開けるテスト（modes.spec.ts は sandbox の利用者が要るので、ゲストで確かめられる smoke.spec.ts に置いた）。
   - 確認：lint 通過。単体テストは 589/591 本が通過（落ちた2本は、別の作業中の content/questions の書きかけ〈alg-0182・0194・0197〉による parser.test.ts と、負荷による interpreter.test.ts の時間の上限で、単独で実行すると通る）。build 通過。ビルドした HTML で、/q/sns-0001・/playground・/mock・/practice・/sets/mock-01・/q に記事へのリンクがあることと、/playground の題名を確かめた。E2E は smoke.spec.ts・sns-question.spec.ts の15本が通過（a11y.spec.ts は未実行。まとめて実行するとき、/mock・/practice・/sets/mock-01 は既存の一覧でそのまま調べられる）。
+- M15 学習日記（2026-11-21 設計。開発者の決定：ログインした人だけ、本人だけが読み書き、1日1件、日本の日付）
+  - 設計で決めたこと：モデル `StudyDiary`（`id`＝`${sub}#${date}`、GSI `userId`＋`date`）。書くのは Lambda `saveStudyDiary` だけ（UserSettings と同じ理由）、読むのは `getStudyDiary`（1か月分＋その月の日ごとの解いた数・正解の数を AnswerHistory から求める。日記には写さない）。要確認 D1〜D6 は 03-features.md 11-6
+  - [ ] `shared/study-diary.ts` と単体テスト
+  - [ ] モデル `StudyDiary` とカスタム操作（`amplify/data/resource.ts`）、Lambda `get-study-diary`・`save-study-diary`、`backend.ts` の権限と `custom.tables`
+  - [ ] 退会で日記も消す（`USER_ID_INDEX`・`delete-account/handler.ts`・05-operations.md 5章）と、退会の結合テストへの追加
+  - [ ] 結合テスト `tests/integration/study-diary.test.ts`（sandbox）
+  - [ ] 画面：マイページの「学習日記」の欄（日記を書く・カレンダー）、ゲストへの案内、結果画面の「日記に書く」
+  - [ ] E2E `tests/e2e/study-diary.spec.ts`（sandbox。375px を含む）
+  - [ ] `lint`・`test`・`build`、開発者の画面の確認、要確認 D1〜D6 の返事
