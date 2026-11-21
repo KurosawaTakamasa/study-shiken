@@ -6,6 +6,8 @@
   上から次の順に並べます（docs/spec/03-features.md 4-2）。
     0) あいさつと、主な数字の概要（Overview）… M5 で追加。ひと目で今の様子が分かるように
     0.5) 連続学習日数（StudyStreak）         … M11 で追加。ログインした人だけ（記録はサーバーの UserStats）
+    0.7) 学習日記（StudyDiarySection）       … M15 で追加。今日（または選んだ日）の日記とカレンダー。
+                                               ログインした人だけが書ける（記録はサーバーの StudyDiary）
     1) 受験日（ExamCountdown）              … ゲストも使える（ゲストはブラウザの localStorage に保存）
     2) 受験の履歴（AttemptHistory）
     3) 模擬試験の得点の推移（ScoreTrendChart）
@@ -13,7 +15,7 @@
     5) 間違えた問題（WrongList）
     6) 退会                                 … M6 で追加。一番下に小さな文字のリンクで置く（/mypage/delete へ）
 
-  ゲスト（ログインしていない人）には、受験日と「ログインすると…」の案内だけを出します。
+  ゲスト（ログインしていない人）には、受験日と「ログインすると…」の案内（成績と、学習日記の2つ）だけを出します。
 
   2026-11-16 に有料プランをやめたので、ログインしている人には全部の項目を出します。
   それまであった「プランの状態」の欄と、有料会員向けの🔒の案内は外しました（その版はブランチ paid-version にあります）。
@@ -29,6 +31,7 @@ import type { MyStats } from "../../../shared/types/mypage";
 import { AttemptHistory } from "@/components/mypage/AttemptHistory";
 import { ExamCountdown } from "@/components/mypage/ExamCountdown";
 import { StudyStreak } from "@/components/mypage/StudyStreak";
+import { StudyDiarySection } from "@/components/diary/StudyDiarySection";
 import { ScoreTrendChart } from "@/components/mypage/ScoreTrendChart";
 import { WeaknessTable } from "@/components/mypage/WeaknessTable";
 import { WrongList } from "@/components/mypage/WrongList";
@@ -195,6 +198,8 @@ export function MyPageScreen() {
           </p>
           <LinkButton href="/login?next=/mypage">ログイン・新規登録</LinkButton>
         </Notice>
+        {/* 学習日記（M15）。ゲストには「ログインすると書けます」の案内だけが出る */}
+        <StudyDiarySection />
       </div>
     );
   }
@@ -214,6 +219,9 @@ export function MyPageScreen() {
 
       {/* 連続学習日数（M11）。成績とは別に読むので、成績が読めなかったときも出す */}
       <StudyStreak variant="card" />
+
+      {/* 学習日記（M15）。連続学習日数と同じく、成績とは別に読むので、成績が読めなかったときも出す */}
+      <StudyDiarySection />
 
       {countdown}
 

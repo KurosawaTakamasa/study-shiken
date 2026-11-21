@@ -10,6 +10,7 @@
     - 分野別の正答数・正答率（棒グラフと数字）
     - 問題番号ごとの正誤一覧（押すと、その問題の解説へ移動）
     - 全問の解説。「不正解の問題だけ」に絞り込める。「問題文を見る」で問題と解説を並べて表示
+    - （ログインした人の結果だけ）「日記に書く」のリンク。マイページの学習日記（M15）で、提出した日を開く
 
   ゲストの結果（/result/guest）と、ログインユーザーの結果（/result/<受験ID>）の両方で使います。
   結果を手に入れる場所は、次の順です。
@@ -32,6 +33,7 @@
 
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 
+import { jstDate } from "../../../shared/date";
 import { formatDuration } from "../../../shared/exam-session";
 import type { CategoryStat } from "../../../shared/grading";
 import { FontScaleSlider } from "@/components/exam/FontScaleSlider";
@@ -399,6 +401,20 @@ function ResultView({ data }: { data: ResultData }) {
         {attemptId && (
           <LinkButton href="/mypage" variant="secondary">
             マイページへ
+          </LinkButton>
+        )}
+        {/*
+          学習日記（M15）へのリンク。ログインして保存された結果（受験ID がある）にだけ出す
+          （日記はログインした人だけが書けるため。ゲストの結果には出さない）。
+          提出した日（日本の日付）を diaryDate で渡し、マイページの日記の欄（#study-diary）でその日を開く。
+        */}
+        {attemptId && (
+          <LinkButton
+            href={`/mypage?diaryDate=${jstDate(new Date(data.submittedAt))}#study-diary`}
+            variant="secondary"
+            data-testid="result-diary-link"
+          >
+            <span aria-hidden="true">✎ </span>日記に書く
           </LinkButton>
         )}
       </div>

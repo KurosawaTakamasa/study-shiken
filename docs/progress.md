@@ -27,7 +27,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [ ] M12 SNS シェア
 - [ ] M13 PWA
 - [ ] ~~M14 X 自動配信~~（M1.5 に移動）
-- [ ] M15 学習日記 — 2026-11-21 に設計（仕様：03-features.md 11章）。実装はこれから
+- [ ] M15 学習日記 — 2026-11-21 に設計（仕様：03-features.md 11章）。バックエンドと画面を実装済み。sandbox への反映・結合テスト・ログインの E2E はこれから
 
 ## 開発者の手作業
 
@@ -594,8 +594,12 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - [x] 退会で日記も消す（`USER_ID_INDEX`・`delete-account/handler.ts`・05-operations.md 5章）と、退会の結合テストへの追加
   - [x] 画面から呼ぶ関数 `fetchStudyDiary`・`saveStudyDiary`（`src/lib/api.ts`）
   - [ ] 結合テスト `tests/integration/study-diary.test.ts`（書いた。sandbox への反映のあとに流す。索引の名前 `studyDiariesByUserIdAndDate` も、反映のあとに生成されたスキーマで確かめる）
-  - [ ] 画面：マイページの「学習日記」の欄（日記を書く・カレンダー）、ゲストへの案内、結果画面の「日記に書く」
-  - [ ] E2E `tests/e2e/study-diary.spec.ts`（sandbox。375px を含む）
+  - [x] 画面：マイページの「学習日記」の欄（日記を書く・カレンダー）、ゲストへの案内、結果画面の「日記に書く」
+    - 部品は `src/components/diary/`：`StudyDiarySection`（欄全体。ゲストには案内、ログイン中は選んだ日とカレンダー。読んだ月は覚えておき、読み直さない）、`DiaryDay`（選んだ日。書いてあれば保存した内容と「書き直す」、なければ入力欄。「保存しました」を aria-live で知らせる）、`DiaryEditor`（時間・手ごたえ・メモ。保存の前に parseDiaryInput、メモは「あと○文字」、通信中は「保存しています…」）、`DiaryAutoRecord`（解いた問題・正答率）、`DiaryCalendar`（日曜はじまりの table。✎・「12問」・今日の枠・aria-pressed・書けない日は disabled、前の月／次の月）。日付の書き方と月の移動は `src/lib/diary-format.ts`（単体テスト5本）
+    - 計画とちがう点：手ごたえのボタンは radiogroup ではなく、`fieldset`＋`aria-pressed` のボタンにした（もう一度押すと選ばない状態に戻る動きが、ラジオボタンの決まりと合わないため）。書いてある日は、はじめは保存した内容（メモは whitespace-pre-wrap の文字）を出し、「書き直す」で入力欄にした
+    - 結果画面（`ResultScreen.tsx`）：受験ID がある結果だけ「✎ 日記に書く」（`/mypage?diaryDate=<提出した日>#study-diary`）。マイページは URL の diaryDate を isDiaryDateSelectable で確かめ、その月を読み終えたら #study-diary までスクロールする（useSearchParams は Suspense が要るので使わない）
+    - マイページ（`MyPageScreen.tsx`）：連続学習日数の直後に置いた。ゲストの表示にも日記の案内を出す
+  - [ ] E2E `tests/e2e/diary.spec.ts`（書いた。ゲストの3本〈案内・axe・375px〉は通過。ログインの5本〈保存と再読み込み・メモが文字のまま・前の日の書き直し・1問解くと自動の記録が1増える・結果画面のリンク・375px〉は sandbox への反映のあとに流す。テストの前に今日と昨日の日記を管理者の権限で消す）
   - [ ] `lint`・`test`・`build`、開発者の画面の確認、要確認 D1〜D6 の返事
 
 ## 2026-11-21 擬似言語の実行環境の拡充
