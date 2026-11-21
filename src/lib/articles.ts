@@ -75,9 +75,11 @@ export const ARTICLE_DESCRIPTION_MAX_LENGTH = 120;
 /** 記事の一覧（上から順に、記事の一覧のページに並ぶ） */
 export const ARTICLES: ArticleMeta[] = [
   // 並びは「読む順」：試験の全体 → 合格点 → 過去問（公開問題）→ 勉強法 → 勉強時間と計画 → 擬似言語の読み方 → トレース
-  //   → アルゴリズム → セキュリティ → 時間配分
+  //   → アルゴリズム → 再帰 → スタック・キュー・連結リスト → セキュリティ → 時間配分
   // 過去問を合格点のすぐあとに置くのは、「どんな試験か」を知った人が次に探すのが「本物の問題」だからです。
   // 勉強時間を勉強法のすぐあとに置くのは、勉強法の記事の「段階」を、そのまま計画に使うからです。
+  // 再帰とスタック・キュー・連結リストをアルゴリズムのすぐあとに置くのは、アルゴリズムの記事の「処理の型」で
+  // 数行だけ触れた型を、1つずつ深く説明する記事だからです（アルゴリズムの記事から、その2本へリンクしている）。
   {
     slug: "kamoku-b-overview",
     title: "基本情報 科目Bとは？ 試験の形式・出題範囲・合格の条件",
@@ -140,7 +142,8 @@ export const ARTICLES: ArticleMeta[] = [
     description:
       "科目Bのプログラムは、変数の値を表に書いて追う「トレース」で読みます。トレース表の作り方を、例題1問を最初から最後まで追って説明し、繰返し・配列・再帰での書き方、よくある間違い、擬似言語を動かして自分の表を確かめる方法を紹介します。",
     published: "2026-11-18",
-    updated: "2026-11-18",
+    // 2026-11-21：「繰返し・配列・関数の呼出しでの書き方」の再帰のところに、再帰の記事へのリンクを足した
+    updated: "2026-11-21",
     relatedSubCategories: ["control", "array", "recursion"],
   },
   {
@@ -149,8 +152,27 @@ export const ARTICLES: ArticleMeta[] = [
     description:
       "基本情報技術者試験の科目Bで20問中16問を占めるアルゴリズムの問題を、本番でどう解くかを説明します。問題の形、選択肢の違いからトレースする範囲をしぼる手順、探索・整列・再帰などの処理の型ごとに見るところを、例題で紹介します。",
     published: "2026-11-18",
-    updated: "2026-11-18",
+    // 2026-11-21：「処理の型」の再帰・スタックとキュー・リストのところに、新しい2本の記事へのリンクを足した
+    updated: "2026-11-21",
     relatedSubCategories: ["search", "sort", "recursion"], // 記事の「処理の型」の章で取り上げる探索・整列・再帰
+  },
+  {
+    slug: "kamoku-b-recursion",
+    title: "基本情報 科目Bの再帰の読み方｜呼出しを表に書いて追う",
+    description:
+      "科目Bの再帰のプログラムを、呼出しを1行ずつ表に書き、字下げで深さを表して追う方法を説明します。出力の順を問う例題を最後まで追い、終わる条件の見落としなどのよくある間違いと、全部を追わずに済ませる工夫も紹介します。",
+    published: "2026-11-21",
+    updated: "2026-11-21",
+    relatedSubCategories: ["recursion"],
+  },
+  {
+    slug: "kamoku-b-data-structures",
+    title: "科目Bのスタック・キュー・連結リスト｜擬似言語での読み方",
+    description:
+      "スタックとキューの違い、配列で作るときに見る先頭・末尾の位置と空の条件、連結リストの参照のたどり方を、記事専用の例題2問で説明します。参照の付け替えの順や、空のときの扱いなど、よくある間違いもまとめました。",
+    published: "2026-11-21",
+    updated: "2026-11-21",
+    relatedSubCategories: ["stack-queue", "list"],
   },
   {
     slug: "kamoku-b-security",
@@ -211,8 +233,13 @@ const STUDY_PLAN_ARTICLES: ReadonlySet<string> = new Set(["kamoku-b-study-method
  * 問題の細かい分野（subCategory）に合う解説記事を選ぶ（問題のページの「この分野の解説記事」に使う）。
  *
  * ARTICLES のうち、relatedSubCategories にその分野を含む記事を、max 本まで返します。
- * 並べ方は「分野そのものを解説する記事」が先、「勉強の進め方」の記事（上の STUDY_PLAN_ARTICLES）が後で、
- * それぞれの中では ARTICLES の順（読む順。易しい記事が先）です。
+ * 並べ方は「分野そのものを解説する記事」が先、「勉強の進め方」の記事（上の STUDY_PLAN_ARTICLES）が後です。
+ * 分野を解説する記事の中では、relatedSubCategories の数が少ない記事（その分野だけを深く説明する記事）を先にし、
+ * 数が同じなら ARTICLES の順（読む順。易しい記事が先）にします。
+ * たとえば再帰（recursion）は、トレース・アルゴリズム・再帰の3本の記事に入っていますが、
+ * 再帰だけを扱う「再帰の読み方」の記事（分野は1つ）を先に出します。ARTICLES の順のままだと、
+ * 再帰の記事は3本目になり、2本までしか出さない問題のページや /single に出なかったためです（2026-11-21 に変えた）。
+ * 勉強の進め方の記事の中は、ARTICLES の順のままです。
  * 合う記事が1本もないときは、分野（category）ごとの代わりの記事を1本返します（上の FALLBACK_ARTICLE_BY_CATEGORY）。
  *
  * 画面や日付に関係しない「純粋な関数」（同じ引数なら必ず同じ結果を返す関数）なので、単体テストで確かめられます。
@@ -224,11 +251,17 @@ const STUDY_PLAN_ARTICLES: ReadonlySet<string> = new Set(["kamoku-b-study-method
  */
 export function pickArticlesForSubCategory(subCategory: SubCategory, category: Category, max = 2): ArticleMeta[] {
   const related = ARTICLES.filter((a) => a.relatedSubCategories?.includes(subCategory));
-  // 分野の解説の記事 → 勉強の進め方の記事、の順につなぐ（filter は元の並びを変えないので、それぞれは ARTICLES の順のまま）
-  const matched = [
-    ...related.filter((a) => !STUDY_PLAN_ARTICLES.has(a.slug)),
-    ...related.filter((a) => STUDY_PLAN_ARTICLES.has(a.slug)),
-  ].slice(0, max);
+  /*
+    分野の解説の記事は、分野の数が少ない順に並べかえる。
+    sort は「比べる関数」が負の数を返すと a を前に、正の数なら b を前にします。数が同じとき（0 を返したとき）は、
+    元の並び（ARTICLES の順）のまま残ります（JavaScript の sort は、同じ順位のものの並びを変えない「安定な」並べかえです）。
+    filter は新しい配列を作るので、sort しても ARTICLES そのものの並びは変わりません。
+  */
+  const topical = related
+    .filter((a) => !STUDY_PLAN_ARTICLES.has(a.slug))
+    .sort((a, b) => (a.relatedSubCategories?.length ?? 0) - (b.relatedSubCategories?.length ?? 0));
+  // 分野の解説の記事 → 勉強の進め方の記事、の順につなぐ（勉強の進め方の記事は ARTICLES の順のまま）
+  const matched = [...topical, ...related.filter((a) => STUDY_PLAN_ARTICLES.has(a.slug))].slice(0, max);
   if (matched.length > 0) return matched;
   // getArticle を通すので、代わりの記事の名前を打ちまちがえていたら、ここでエラーになって気づける
   return [getArticle(FALLBACK_ARTICLE_BY_CATEGORY[category])];

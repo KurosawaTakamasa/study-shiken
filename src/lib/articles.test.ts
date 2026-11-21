@@ -5,7 +5,7 @@
   ここがまちがっていると、たくさんのページが一度におかしくなるので、次のことを確かめます。
     1. 一覧の形（名前が重ならない、日付の書き方、一覧にある記事のファイルが本当にあること）
     2. 並び（読む順）と、説明文の長さ（検索結果で切れない長さ）
-    3. 2026-11-21 に足した2本（過去問・勉強時間）の「書かない決まり」と、記事どうしのリンク
+    3. 2026-11-21 に足した4本（過去問・勉強時間・再帰・スタックとキューと連結リスト）の「書かない決まり」と、記事どうしのリンク
     4. 問題のページの「この分野の解説記事」を選ぶ関数（pickArticlesForSubCategory）
 
   3 は、記事のファイル（page.tsx）を文字として読んで確かめます。画面を開いて確かめる方法（E2E テスト）より
@@ -113,7 +113,7 @@ describe("ARTICLES（記事の一覧）の形", () => {
 });
 
 describe("並びと説明文", () => {
-  it("読む順に並んでいる（過去問は合格点のすぐあと、勉強時間は勉強法のすぐあと）", () => {
+  it("読む順に並んでいる（過去問は合格点のすぐあと、勉強時間は勉強法のすぐあと、再帰・スタックとキューはアルゴリズムのすぐあと）", () => {
     expect(ARTICLES.map((a) => a.slug)).toEqual([
       "kamoku-b-overview",
       "kamoku-b-passing-score",
@@ -123,6 +123,8 @@ describe("並びと説明文", () => {
       "kamoku-b-pseudocode",
       "kamoku-b-trace",
       "kamoku-b-algorithm",
+      "kamoku-b-recursion",
+      "kamoku-b-data-structures",
       "kamoku-b-security",
       "kamoku-b-time-management",
     ]);
@@ -131,7 +133,9 @@ describe("並びと説明文", () => {
   it(`2026-11-21 より後に公開した記事の説明文は、${ARTICLE_DESCRIPTION_MAX_LENGTH} 文字以内`, () => {
     // それより前の8本には、これより長い説明文がある。今回の作業では直していないので、対象から外している
     const targets = ARTICLES.filter((a) => a.published >= "2026-11-21");
-    expect(targets.map((a) => a.slug)).toEqual(expect.arrayContaining(["kamoku-b-past-questions", "kamoku-b-study-time"]));
+    expect(targets.map((a) => a.slug)).toEqual(
+      expect.arrayContaining(["kamoku-b-past-questions", "kamoku-b-study-time", "kamoku-b-recursion", "kamoku-b-data-structures"]),
+    );
     for (const a of targets) {
       expect([a.slug, a.description.length <= ARTICLE_DESCRIPTION_MAX_LENGTH], a.description).toEqual([a.slug, true]);
     }
@@ -150,7 +154,20 @@ describe("並びと説明文", () => {
     }
   });
 
-  it("記事の一覧のページの説明文は 120 文字以内で、新しい2つの話題が入っている", () => {
+  it("再帰・スタックとキューの記事の説明文にも、題名にない言葉が入っている", () => {
+    const recursion = getArticle("kamoku-b-recursion");
+    for (const word of ["字下げ", "出力の順", "終わる条件"]) {
+      expect(recursion.description).toContain(word);
+      expect(recursion.title).not.toContain(word);
+    }
+    const ds = getArticle("kamoku-b-data-structures");
+    for (const word of ["空の条件", "参照の付け替え", "例題2問"]) {
+      expect(ds.description).toContain(word);
+      expect(ds.title).not.toContain(word);
+    }
+  });
+
+  it("記事の一覧のページの説明文は 120 文字以内で、新しい話題が入っている", () => {
     const source = fs.readFileSync(path.join(ARTICLES_DIR, "page.tsx"), "utf8");
     // 定数 ARTICLES_DESCRIPTION の中身（"..." の中）を取り出す。[\s\S] ＝ 改行も含めた、どんな文字でも
     const description = /const ARTICLES_DESCRIPTION =\s*"([\s\S]*?)";/.exec(source)?.[1] ?? "";
@@ -158,6 +175,8 @@ describe("並びと説明文", () => {
     expect(description.length).toBeLessThanOrEqual(ARTICLE_DESCRIPTION_MAX_LENGTH);
     expect(description).toContain("過去問");
     expect(description).toContain("勉強時間");
+    expect(description).toContain("再帰");
+    expect(description).toContain("スタック・キュー・連結リスト");
   });
 });
 
@@ -218,6 +237,46 @@ describe("記事「科目Bの勉強時間の目安」の決まり", () => {
   });
 });
 
+/*
+  再帰・スタックとキューと連結リストの2本（2026-11-21）に共通の決まり。
+  どちらも記事専用の例題をのせ、/playground で動かして確かめる流れの記事です。
+  例題の答えそのものは、src/lib/article-programs.test.ts で実行して確かめています。
+*/
+for (const slug of ["kamoku-b-recursion", "kamoku-b-data-structures"]) {
+  describe(`記事 ${slug} の決まり`, () => {
+    const source = readArticleSource(slug);
+    const body = bodyOf(source);
+
+    it("例題のプログラムは src/lib/article-programs.ts から読んでいる（テストで実行して確かめたものと同じにするため）", () => {
+      expect(body).toContain('from "@/lib/article-programs"');
+    });
+
+    it("配列の要素番号は「多くの問題で、問題文に『1から始まる』と書かれている」と書き、記述形式の決まりだとは書いていない", () => {
+      expect(body).toContain("要素番号がいくつから始まるかの決まりがなく");
+      expect(body).toContain("「配列の要素番号は1から始まる」のように書かれています");
+    });
+
+    it("模擬試験の回の数（全○回）を書いていない（回が増えるたびに古くなるため）", () => {
+      expect(body).not.toMatch(/全\s*[0-9０-９]+\s*回/);
+    });
+
+    it("出典に、試験要綱と擬似言語の記述形式がある", () => {
+      expect(body).toContain("youkou_ver5_6.pdf");
+      expect(body).toContain("shiken_yougo_ver5_1.pdf");
+    });
+
+    it("先頭のコメントに、問題プールと形で比べたことと、runPseudo で確かめたことを書いている", () => {
+      const header = source.slice(0, source.indexOf("\nimport "));
+      expect(header).toContain("プログラムの形でも調べました");
+      expect(header).toContain("runPseudo");
+    });
+
+    it("擬似言語を動かすページ・今日の1問・1問ずつ・模擬試験 第1回へのリンクがある", () => {
+      expect(internalLinks(body)).toEqual(expect.arrayContaining(["/playground", "/q", "/single", "/sets/mock-01"]));
+    });
+  });
+}
+
 describe("記事どうしのリンク", () => {
   it("本文の中の記事へのリンクは、どれも一覧にある記事を指している（リンク切れがない）", () => {
     const slugs = new Set(ARTICLES.map((a) => a.slug));
@@ -227,6 +286,16 @@ describe("記事どうしのリンク", () => {
         expect([a.slug, href, slugs.has(href.replace("/articles/", ""))]).toEqual([a.slug, href, true]);
       }
     }
+  });
+
+  it("アルゴリズムの記事から再帰・スタックとキューの記事へ、トレースの記事から再帰の記事へリンクしている", () => {
+    expect(internalLinks(readArticleSource("kamoku-b-algorithm"))).toEqual(
+      expect.arrayContaining(["/articles/kamoku-b-recursion", "/articles/kamoku-b-data-structures"]),
+    );
+    expect(internalLinks(readArticleSource("kamoku-b-trace"))).toContain("/articles/kamoku-b-recursion");
+    // 新しい2本どうしも、たがいにリンクしている
+    expect(internalLinks(readArticleSource("kamoku-b-recursion"))).toContain("/articles/kamoku-b-data-structures");
+    expect(internalLinks(readArticleSource("kamoku-b-data-structures"))).toContain("/articles/kamoku-b-recursion");
   });
 
   it("「科目Bとは」と「勉強法」の記事から、新しい2本へリンクしている", () => {
@@ -249,8 +318,12 @@ describe("pickArticlesForSubCategory（問題の分野に合う記事を選ぶ�
     expect(slugsOf("array", "algorithm")).toEqual(["kamoku-b-pseudocode", "kamoku-b-trace"]);
     // 基礎（basic）は、分野の解説が擬似言語の記事だけなので、2本目は勉強の進め方の記事（勉強法）になる
     expect(slugsOf("basic", "algorithm")).toEqual(["kamoku-b-pseudocode", "kamoku-b-study-method"]);
-    // 再帰（recursion）は、トレースとアルゴリズムの記事
-    expect(slugsOf("recursion", "algorithm")).toEqual(["kamoku-b-trace", "kamoku-b-algorithm"]);
+    // 再帰（recursion）は、再帰だけを扱う記事が先で、次がトレースの記事（分野の数が同じなら ARTICLES の順）
+    expect(slugsOf("recursion", "algorithm")).toEqual(["kamoku-b-recursion", "kamoku-b-trace"]);
+    expect(slugsOf("recursion", "algorithm", 3)).toEqual(["kamoku-b-recursion", "kamoku-b-trace", "kamoku-b-algorithm"]);
+    // スタック・キュー（stack-queue）とリスト（list）は、スタック・キュー・連結リストの記事だけ
+    expect(slugsOf("stack-queue", "algorithm")).toEqual(["kamoku-b-data-structures"]);
+    expect(slugsOf("list", "algorithm")).toEqual(["kamoku-b-data-structures"]);
     // 認証（auth）は、セキュリティの記事だけ
     expect(slugsOf("auth", "security")).toEqual(["kamoku-b-security"]);
   });

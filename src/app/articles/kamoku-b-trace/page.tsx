@@ -317,6 +317,13 @@ export default function KamokuBTraceArticle() {
           呼び出すときは上から下へ表を書き進め、いちばん下（n ＝ 1）で値が決まったら、下から上へ「返す値」を埋めていきます。
           呼出しごとに n が別々にあることが、表にすると分かりやすくなります。
         </p>
+        <p>
+          呼出しの深さを字下げで書く方法や、呼出しの前と後に出力がある再帰の読み方は、
+          <Link href="/articles/kamoku-b-recursion" className={LINK}>
+            再帰の読み方の記事
+          </Link>
+          で、例題を使ってくわしく説明しています。
+        </p>
       </ArticleSection>
 
       <ArticleSection id="shortcut" title="全部を追わずに済ませる工夫">
