@@ -227,6 +227,72 @@ test("実行の前とあとの画面に、アクセシビリティの重大な�
   expect(await overflow()).toBe(0);
 });
 
+/*
+  トレース表の「どこ」の列と、値が変わったセルの印（2026-11-21 に追加。TraceTable.tsx）。
+  再帰で同じ名前の変数が呼出しごとに別の値になるのを見分けられること、どこで値が変わったかが分かることを確かめます。
+*/
+test("トレース表：再帰の gcd を実行すると、「どこ」の列に何段目の呼出しかが出る", async ({ page }) => {
+  await openPlayground(page);
+  await page.getByLabel("見本のプログラム").selectOption("gcd");
+  await run(page, 1);
+  const trace = page.getByTestId("playground-trace");
+  await expect(trace.getByRole("columnheader", { name: "どこ" })).toBeVisible();
+  // gcd(84, 36) → gcd(36, 12) → gcd(12, 0) と、自分自身を呼び直すので、1段目から3段目まで出る
+  const where = trace.getByTestId("trace-where");
+  await expect(where.filter({ hasText: "gcd（1段目）" }).first()).toBeVisible();
+  await expect(where.filter({ hasText: "gcd（2段目）" }).first()).toBeVisible();
+  await expect(where.filter({ hasText: "gcd（3段目）" }).first()).toBeVisible();
+  // 表の上の説明に、for の行の値の読み方が書いてある
+  await expect(page.getByText("for の行の変数は、次の回の値に変わったあとの値です。", { exact: false })).toBeVisible();
+});
+
+test("トレース表：バブルソートを実行すると、値が変わったセルに「（変わった）」の印が付く", async ({ page }) => {
+  await openPlayground(page);
+  await page.getByLabel("見本のプログラム").selectOption("bubble");
+  await run(page, 1);
+  const trace = page.getByTestId("playground-trace");
+  // 主プログラムだけのプログラムなので、「どこ」はすべて「主」
+  await expect(trace.getByTestId("trace-where").first()).toHaveText("主");
+  // 値が変わったセルには、読み上げ用の「（変わった）」の文字と、目印の属性が付く
+  const changed = trace.locator('td[data-changed="true"]');
+  expect(await changed.count()).toBeGreaterThan(0);
+  await expect(changed.first()).toContainText("（変わった）");
+  // 印の付いていないセルもある（全部のセルに付いていたら、目立たせる意味がない）
+  expect(await trace.locator("td:not([data-changed])").count()).toBeGreaterThan(await changed.count());
+});
+
+test("トレース表：スマホ幅で横にスクロールしても、「行」の列が見えたまま", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await openPlayground(page);
+  // 変数が多く、値も長いプログラム（表が必ず横に長くなるように、このテストのために書いたもの）
+  await editor(page).fill(
+    [
+      '文字列型: nagaimoji ← "あいうえおかきくけこさしすせそ"',
+      "整数型の配列: hairetsu ← {10, 20, 30, 40, 50, 60}",
+      "整数型: kazu1 ← 1",
+      "整数型: kazu2 ← 2",
+      "整数型: kazu3 ← 3",
+      "kazu1 ← kazu2 + kazu3",
+    ].join("\n"),
+  );
+  await run(page, 1);
+  const trace = page.getByTestId("playground-trace");
+  // 表が枠より横に長いことを先に確かめる（長くなければ、このテストは意味がないため）
+  expect(await trace.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeGreaterThan(0);
+  // 表を画面の中に入れてから、表の枠の中で、いちばん右までスクロールする
+  await trace.scrollIntoViewIfNeeded();
+  await trace.evaluate((el) => {
+    el.scrollLeft = el.scrollWidth;
+  });
+  // 右端の変数の列が見えている（スクロールできた）うえで、左に固定した「行」の列も見えている
+  await expect(trace.getByRole("columnheader", { name: "kazu3" })).toBeInViewport();
+  await expect(trace.getByRole("columnheader", { name: "行", exact: true })).toBeInViewport();
+  // 「行」の見出しが、枠の左のほうに残っている（スクロールで左に流れて消えていない）
+  const box = await trace.boundingBox();
+  const lineHeader = await trace.getByRole("columnheader", { name: "行", exact: true }).boundingBox();
+  expect(box && lineHeader && lineHeader.x >= box.x && lineHeader.x < box.x + 120).toBe(true);
+});
+
 test("sitemap.xml とフッターに、このページへの入口がある", async ({ page, request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
   expect(xml).toContain("/playground</loc>");

@@ -93,8 +93,12 @@ type Variables = Map<string, Variable>;
  *   self … メソッド・コンストラクタの中なら、呼び出されたインスタンス（s.add(a) の s）。
  *          ふつうの手続・関数の中や、手続・関数の外では null。
  *          メソッドの中で、自分のメンバ変数を名前だけで読み書きするために覚えておきます
+ *   proc … この入れ物が「どの手続・関数の呼出し」のものか（トレース表の「どこ」の列に使う）。
+ *          ふつうの手続・関数なら名前（例："gcd"）、メソッド・コンストラクタなら "クラス名.メソッド名"
+ *          （コンストラクタはクラスと同じ名前の手続なので "Pack.Pack"）、手続・関数の外（主プログラム）なら null。
+ *          再帰では同じ名前の入れ物がいくつもできますが、呼出しの深さ（callDepth）と組にすれば見分けられます
  */
-type Frame = { vars: Variables; self: PseudoInstance | null };
+type Frame = { vars: Variables; self: PseudoInstance | null; proc: string | null };
 
 /**
  * 文を実行した結果の「合図」。
@@ -196,11 +200,13 @@ export class Interpreter {
   private readonly maxCallDepth: number;
   private readonly entry: RunOptions["entry"];
   private readonly presetGlobals: Record<string, PseudoValue>;
+  /** トレースの各行に、手続の名前・呼出しの深さ・出力の数を足すか（RunOptions の traceDetail） */
+  private readonly traceDetail: boolean;
 
   /** 大域変数の一覧 */
   private readonly globals: Variables = new Map();
   /** 手続・関数の外に書かれた文のための入れ物（「大域:」を付けずに外で宣言した変数が入る） */
-  private readonly topFrame: Frame = { vars: new Map(), self: null };
+  private readonly topFrame: Frame = { vars: new Map(), self: null, proc: null };
   /** 手続・関数の名前 → 宣言 */
   private readonly procedures = new Map<string, Procedure>();
   /** クラスの名前 → 宣言（プログラムの中で宣言されたものと、設定で外から渡されたものの両方） */
@@ -257,6 +263,7 @@ export class Interpreter {
     this.maxCallDepth = options.maxCallDepth ?? 300;
     this.entry = options.entry;
     this.presetGlobals = options.globals ?? {};
+    this.traceDetail = options.traceDetail ?? false;
     for (const procedure of program.procedures) this.procedures.set(procedure.name, procedure);
 
     // クラス：プログラムの中の宣言と、設定で渡された定義を、1つの表にまとめる
@@ -427,7 +434,14 @@ export class Interpreter {
     for (const [name, variable] of this.globals) {
       if (!hasOwn(vars, name)) vars[name] = formatValue(variable.value);
     }
-    this.trace.push({ line, vars });
+    // traceDetail のときだけ、「どの手続の何段目か」と「ここまでの出力の数」を足す。
+    // 選ばないときは、項目そのものを置かない（undefined も入れない）。トレースを丸ごと比べている既存のテストや、
+    // traceDetail を知らない呼び出し側（記事・SNS の確認）から見て、今までとまったく同じ形のままにするためです
+    if (this.traceDetail) {
+      this.trace.push({ line, vars, proc: frame.proc, depth: this.callDepth, outputCount: this.output.length });
+    } else {
+      this.trace.push({ line, vars });
+    }
   }
 
   // ---------------------------------------------------------------
@@ -1362,7 +1376,7 @@ export class Interpreter {
 
     // 1. メンバ変数の最初の値。初期値の式からは、大域変数だけが見える（作っている途中のメンバ変数は見えない）
     this.callDepth += 1;
-    const emptyFrame: Frame = { vars: new Map(), self: null };
+    const emptyFrame: Frame = { vars: new Map(), self: null, proc: null };
     for (const field of declared.fields) {
       const value = field.init ? this.evaluate(field.init, emptyFrame) : null;
       const problem = this.admit(field.type, value, line);
@@ -1496,7 +1510,10 @@ export class Interpreter {
       );
     }
 
-    const frame: Frame = { vars: new Map(), self };
+    // proc：トレース表で「どの手続の中か」を見せるための名前。メソッドなら、どのクラスのものかも分かるように
+    // 「クラス名.メソッド名」にする（label はエラーの文用で、コンストラクタは「Pack（コンストラクタ）」と書くので別に作る）
+    const proc = self ? `${self.className}.${procedure.name}` : procedure.name;
+    const frame: Frame = { vars: new Map(), self, proc };
     procedure.params.forEach((param, i) => {
       const problem = this.admit(param.type, args[i], line);
       if (problem) fail("runtime", line, `${name} の引数 ${param.name}（${param.type.text}）に、${problem}`);

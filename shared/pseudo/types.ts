@@ -143,6 +143,12 @@ export type RunOptions = {
    * プログラムの中に「クラス: 名前」と書いて宣言することもできます（同じ名前を両方で定義するとエラー）。
    */
   classes?: PseudoClassDef[];
+  /**
+   * トレースの各行（TraceStep）に、くわしい情報（proc・depth・outputCount）を足すか。省略時は false。
+   * 画面のトレース表で「どの手続の何段目か」を見せるために使います（/playground だけが true にします）。
+   * 省略したときは、TraceStep は今までどおり line と vars だけです（呼び出し側の作りを変えなくてよいように）。
+   */
+  traceDetail?: boolean;
 };
 
 /**
@@ -175,7 +181,28 @@ export type PseudoError = {
  * vars はプロトタイプを持たないオブジェクト（Object.create(null)）です。constructor などの名前の変数も、
  * ふつうの項目として入ります。読むときは vars[name] で読めます（ない名前は undefined）。
  */
-export type TraceStep = { line: number; vars: Record<string, string> };
+export type TraceStep = {
+  line: number;
+  vars: Record<string, string>;
+  /**
+   * その行を実行していた手続・関数の名前。主プログラム（手続・関数の外）は null、
+   * メソッド・コンストラクタは "クラス名.メソッド名"（例："Counter.add"）。
+   * RunOptions の traceDetail が true のときだけ入ります（false のときは、この項目そのものがありません。下の2つも同じ）。
+   */
+  proc?: string | null;
+  /**
+   * 呼出しの深さ。主プログラムは 0、主プログラムから呼んだ手続の中は 1、そこからさらに呼ぶと 2 …。
+   * 再帰で、同じ名前の変数（n など）が呼出しごとに別の値になるのを、見分けるために使います。
+   * traceDetail が true のときだけ入ります。
+   */
+  depth?: number;
+  /**
+   * その行を実行した時点までに出力された数（output の長さ）。
+   * 「どの行で出力したか」を、トレース表と出力の欄で対応させるために使います。
+   * traceDetail が true のときだけ入ります。
+   */
+  outputCount?: number;
+};
 
 /**
  * 実行の結果。ok が true なら成功、false なら失敗（error に理由）。

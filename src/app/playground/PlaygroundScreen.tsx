@@ -45,7 +45,9 @@ import { Suspense, useCallback, useEffect, useId, useMemo, useRef, useState, typ
 
 import { ProgramEditor } from "./ProgramEditor";
 import { PythonTranslator } from "./PythonTranslator";
+import { PAGE_SIZE, ShowMore } from "./ShowMore";
 import { TabFromQuery } from "./TabFromQuery";
+import { TraceTable } from "./TraceTable";
 
 import {
   // formatPseudoValue ＝ 値（戻り値）を、トレース表と同じ形の文字列にする（インスタンス・小数の丸めにも対応）
@@ -55,7 +57,6 @@ import {
   type ProcedureInfo,
   type PseudoValue,
   type RunResult,
-  type TraceStep,
 } from "../../../shared/pseudo";
 import { Button } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
@@ -66,9 +67,6 @@ import { useMounted } from "@/lib/use-mounted";
 
 /** 「上から順に実行」を表す値（手続・関数の名前は空文字にならないので、空文字を使う） */
 const TOP_LEVEL = "";
-
-/** 長い出力・長いトレース表を、最初に何行まで表示するか（「続きを表示」で、この数ずつ増やす） */
-const PAGE_SIZE = 200;
 
 /**
  * 入力欄・選択欄の共通のクラス（高さ 44px 以上。フォーカスの枠は消さず、はっきり出す）。
@@ -271,8 +269,10 @@ export function PlaygroundScreen() {
     /*
       2. 実行する。プログラムはサーバーに送らず、ブラウザの中の実行エンジンに渡すだけ。
          runPseudo は例外を投げず、文の数の上限（maxSteps。省略時は10万）で必ず止まる。
+         traceDetail: true ＝ トレースの各行に「どの手続の何段目か」を足してもらう（トレース表の「どこ」の列と、
+         値が変わったセルの印に使う。TraceTable.tsx）。ほかの画面（記事など）は渡さないので、今までの形のまま。
     */
-    const result = runPseudo(source, { arrayBase, entry });
+    const result = runPseudo(source, { arrayBase, entry, traceDetail: true });
 
     setRun((prev) => ({ id: (prev?.id ?? 0) + 1, source, result }));
   }
@@ -541,6 +541,9 @@ function RunResultView({ result }: { result: RunResult }) {
             <h3 className="mb-2 font-bold">トレース表</h3>
             <p className="mb-2 text-sm text-sub">
               実行した行ごとの、変数の値です。上から順に、実行した順に並んでいます。
+              「どこ」の列は、その行を実行した手続・関数と、何段目の呼出しか（主プログラムは「主」）です。
+              前の行から値が変わったところは、太字にして色を付けています（手続が切り替わった直後の行は比べません）。
+              for の行の変数は、次の回の値に変わったあとの値です。
             </p>
             <TraceTable trace={result.trace} truncated={result.traceTruncated} />
           </Card>
@@ -574,108 +577,6 @@ function OutputList({ output }: { output: string[] }) {
         ))}
       </ol>
       <ShowMore total={output.length} shown={shown} onMore={() => setShown(shown + PAGE_SIZE)} />
-    </div>
-  );
-}
-
-/**
- * トレース表：実行した行ごとに、変数の値を表にする（変数が列）。
- *
- * @param props.trace 実行した行ごとの変数の値（実行エンジンの trace）
- * @param props.truncated 実行エンジンが記録を打ち切ったら true
- */
-function TraceTable({ trace, truncated }: { trace: TraceStep[]; truncated: boolean }) {
-  const [shown, setShown] = useState(PAGE_SIZE);
-
-  /*
-    列にする変数の名前を、出てきた順に集める。
-    Set ＝ 同じ値を1つしか持たない集まり。入れた順番を覚えているので、「出てきた順」に並ぶ。
-  */
-  const columns = useMemo(() => {
-    const names = new Set<string>();
-    for (const step of trace) for (const name of Object.keys(step.vars)) names.add(name);
-    return [...names];
-  }, [trace]);
-
-  if (trace.length === 0) return <p className="text-sm text-sub">（記録はありません）</p>;
-
-  return (
-    <div>
-      {/*
-        変数が多いと、表が横に長くなるので、この枠の中だけ横にスクロールします。
-        tabIndex={0} ＝ キーボードでもこの枠を選べるようにする指定です。選んでから矢印キーで横にスクロールできます
-        （マウスや指を使わない人が、表の右のほうを読めなくならないように）。
-        role="group" と aria-label は、読み上げソフトに「ここはトレース表のまとまり」と伝えるためのものです
-        （src/components/question/BlockView.tsx の code の説明と同じ理由）。
-      */}
-      <div
-        className="overflow-x-auto rounded-md border border-line focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
-        tabIndex={0}
-        role="group"
-        aria-label="トレース表"
-        data-testid="playground-trace"
-      >
-        <table className="w-full border-collapse text-sm">
-          <thead>
-            <tr className="bg-bg text-left">
-              {/* scope="col" ＝ この見出しが「列」の見出しであることを、読み上げソフトに伝える */}
-              <th scope="col" className="border-b border-line px-2 py-1 whitespace-nowrap">
-                順番
-              </th>
-              <th scope="col" className="border-b border-line px-2 py-1 whitespace-nowrap">
-                行
-              </th>
-              {columns.map((name) => (
-                <th key={name} scope="col" className="border-b border-line px-2 py-1 font-mono whitespace-nowrap">
-                  {name}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {trace.slice(0, shown).map((step, i) => (
-              <tr key={i} className="border-b border-line last:border-b-0">
-                <td className="px-2 py-1 text-sub">{i + 1}</td>
-                <td className="px-2 py-1 font-bold">{step.line}</td>
-                {columns.map((name) => (
-                  // その行の時点で見えていない変数（別の手続の中の変数など）は、空欄にする
-                  <td key={name} className="px-2 py-1 font-mono whitespace-nowrap">
-                    {step.vars[name] ?? ""}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <ShowMore total={trace.length} shown={shown} onMore={() => setShown(shown + PAGE_SIZE)} />
-      {truncated && (
-        <p className="mt-2 text-sm text-sub">
-          実行した行が多いので、記録は最初の {trace.length} 行までにしています（実行そのものは、最後まで行っています）。
-        </p>
-      )}
-    </div>
-  );
-}
-
-/**
- * 「続きを表示」のボタン（全部を表示しているときは、何も出さない）。
- * 何万行もの表を一度に描くと、ブラウザが重くなるので、少しずつ表示します。
- *
- * @param props.total 全部の行数
- * @param props.shown いま表示している行数
- * @param props.onMore ボタンを押したときに呼ぶ関数
- */
-function ShowMore({ total, shown, onMore }: { total: number; shown: number; onMore: () => void }) {
-  if (total <= shown) return null;
-  return (
-    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-      <Button variant="secondary" onClick={onMore}>
-        続きを表示
-      </Button>
-      <span className="text-sm text-sub">
-        {total} 行のうち、最初の {shown} 行を表示しています。
-      </span>
     </div>
   );
 }

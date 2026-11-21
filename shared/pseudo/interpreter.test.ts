@@ -1295,3 +1295,77 @@ describe("実行する前に見つかる誤りは、kind が syntax", () => {
     expect(error.message).toContain("設定で渡したクラスの定義");
   });
 });
+
+/*
+  トレースのくわしい情報（traceDetail）。
+  /playground のトレース表で「どの手続の何段目か」を見せるために、選んだときだけ proc・depth・outputCount を足します。
+  選ばないときに形が変わらないこと（既存の呼び出し側をこわさないこと）も、ここで確かめます。
+*/
+describe("トレースのくわしい情報（traceDetail）", () => {
+  // 階乗を再帰で求める関数（このテストのために書いたもの）
+  const FACTORIAL = [
+    "○整数型: f(整数型: n)",
+    "  if (n ≦ 1)",
+    "    return 1",
+    "  endif",
+    "  return n × f(n − 1)",
+    "整数型: r ← f(3)",
+    "r を出力する",
+  ].join("\n");
+
+  it("traceDetail を渡さないときは、各行のキーが line と vars だけ（今までと同じ形）", () => {
+    const result = runOk(FACTORIAL);
+    expect(result.trace.length).toBeGreaterThan(0);
+    for (const step of result.trace) expect(Object.keys(step)).toEqual(["line", "vars"]);
+    // false を明示したときも同じ
+    for (const step of runOk(FACTORIAL, { traceDetail: false }).trace) expect(Object.keys(step)).toEqual(["line", "vars"]);
+  });
+
+  it("再帰の f(3)：f の中は proc が f で、depth が 1・2・3 と深くなる。主プログラムは proc が null・depth が 0", () => {
+    const result = runOk(FACTORIAL, { traceDetail: true });
+    const inF = result.trace.filter((step) => step.proc === "f");
+    // 呼出しの順に、深さが 1 → 2 → 3 と増えていく（n が 3 → 2 → 1）
+    const firstSeen = [...new Set(inF.map((step) => step.depth))];
+    expect(firstSeen).toEqual([1, 2, 3]);
+    expect(inF.find((step) => step.depth === 1)?.vars.n).toBe("3");
+    expect(inF.find((step) => step.depth === 3)?.vars.n).toBe("1");
+    const main = result.trace.filter((step) => step.line >= 6);
+    expect(main.map((step) => step.line)).toEqual([6, 7]);
+    for (const step of main) expect(step).toMatchObject({ proc: null, depth: 0 });
+  });
+
+  it("同じ名前の変数 i を持つ手続 f と主プログラムで、proc が分かれる", () => {
+    const source = [
+      "○g()",
+      "  整数型: i ← 10",
+      "  i を出力する",
+      "整数型: i ← 1",
+      "g()",
+      "i を出力する",
+    ].join("\n");
+    const result = runOk(source, { traceDetail: true });
+    expect(result.trace.map((step) => [step.line, step.proc, step.vars.i])).toEqual([
+      [4, null, "1"],
+      [2, "g", "10"],
+      [3, "g", "10"],
+      [5, null, "1"],
+      [6, null, "1"],
+    ]);
+  });
+
+  it("outputCount は、「〜を出力する」の行のあとで 1 増える", () => {
+    const source = ["整数型: x ← 1", "x を出力する", "x ← 2", "x を出力する"].join("\n");
+    const result = runOk(source, { traceDetail: true });
+    expect(result.trace.map((step) => step.outputCount)).toEqual([0, 1, 1, 2]);
+  });
+
+  it("クラスのメソッドの中は、proc が「クラス名.メソッド名」", () => {
+    const source = ["クラス: Counter", "  整数型: value ← 0", "  ○add(整数型: n)", "    value ← value + n", "", "Counter: c ← Counter()", "c.add(3)"].join("\n");
+    const result = runOk(source, { traceDetail: true });
+    expect(result.trace.map((step) => [step.line, step.proc, step.depth])).toEqual([
+      [6, null, 0],
+      [4, "Counter.add", 1],
+      [7, null, 0],
+    ]);
+  });
+});

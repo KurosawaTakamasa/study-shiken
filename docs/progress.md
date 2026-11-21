@@ -596,3 +596,13 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - [ ] 画面：マイページの「学習日記」の欄（日記を書く・カレンダー）、ゲストへの案内、結果画面の「日記に書く」
   - [ ] E2E `tests/e2e/study-diary.spec.ts`（sandbox。375px を含む）
   - [ ] `lint`・`test`・`build`、開発者の画面の確認、要確認 D1〜D6 の返事
+
+## 2026-11-21 擬似言語の実行環境の拡充
+
+- トレース表に「どの手続の何段目か」を出し、値が変わったセルを目立たせる（拡充の1つ目。調査の擬似言語1・画面2・画面6の最初の一歩）
+  - なぜ：科目Bのトレースは「どの手続の、どの変数が、いつ変わったか」を追う作業。今までの表は手続の区別がなく、再帰（recursion・tree-graph）では呼出しごとに別の n を見分けられず、呼び出し元に戻ると変数が消えたように見えた。全行で全部の変数を出すので、値が変わった所も目で探すしかなかった。
+  - エンジン（足すだけ）：`RunOptions.traceDetail`（既定 false）。true のときだけ TraceStep に `proc`（主プログラムは null、メソッドは「クラス名.メソッド名」）・`depth`（callDepth）・`outputCount` を入れる。false のときは項目そのものを置かない（既存の toEqual のテスト・記事・SNS の確認は今までの形のまま）。内部の Frame に `proc` を足した。
+  - 画面：TraceTable を `src/app/playground/TraceTable.tsx` に切り出し（「続きを表示」は `ShowMore.tsx` に）。/playground の実行だけ traceDetail: true。「どこ」の列（「主」「gcd（2段目）」、段数で字下げ）。同じ手続・同じ段の前の行と比べて、変わったセルを太字＋薄い accent の背景にし、sr-only の「（変わった）」を付ける。「順番」「行」「どこ」は sticky left。表の上の説明に「for の行の変数は、次の回の値に変わったあとの値です」などを足した。
+  - テスト：interpreter.test.ts に5本（traceDetail なしならキーは line・vars だけ／再帰 f(3) の proc・depth／同じ名前の i で proc が分かれる／outputCount／メソッドの proc）。既存のテストは変えていない。E2E に3本（gcd で「gcd（2段目）」など／バブルソートで「（変わった）」／375px で横にスクロールしても「行」の列が見える）。
+  - 確認：lint・build 通過。単体テストは 595/596 本が通過（落ちた1本は、別の作業中の content/questions の書きかけ〈alg-0182 など〉による parser.test.ts。interpreter.test.ts の重い2本は負荷で一度時間切れになったが、単独で 104 本すべて通過）。`npx playwright test tests/e2e/playground.spec.ts` は24本すべて通過。375px のスクリーンショットで、字下げ・固定列・印の見た目を確かめた。
+  - 気づいたこと：sr-only の文字（position: absolute）は、基準になる要素がないと横スクロールの枠の外に置かれ、スマホ幅でページが横にはみ出す。変わったセルに relative を付けて直した（既存のはみ出しの E2E で見つかった）。
