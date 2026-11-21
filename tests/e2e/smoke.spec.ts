@@ -4,6 +4,8 @@
 */
 import { expect, test } from "@playwright/test";
 
+import setsJson from "../../content/sets/sets.json";
+
 test("トップページが開ける", async ({ page }) => {
   // async / await ＝ 時間のかかる処理（ページの読み込みなど）が終わるのを待ってから次へ進む書き方
   const response = await page.goto("/");
@@ -46,5 +48,46 @@ test("模擬試験・練習・セットの開始画面・擬似言語・今日�
     const href = await links.first().getAttribute("href");
     const response = await page.request.get(href ?? "");
     expect([path, href, response.ok()]).toEqual([path, href, true]);
+  }
+});
+
+/*
+  セットの開始画面は検索に出さず、模擬試験・練習の一覧を検索に出す（2026-11-21 の SEO の更新。開発者の決定）。
+    - /sets/<セットID> には noindex, follow（中のリンクはたどってよい）が付き、sitemap.xml に載らない
+    - /mock・/practice には noindex がなく、sitemap.xml に載る
+    - /mock・/practice には、各回のカードにその回の内訳（分野と難易度ごとの問題数）と、「選び方」の説明がある
+  セットの数は sets.json から数えるので、回が増えてもこのテストは直さずに済みます。
+  modes.spec.ts ではなくここに書くのは、ゲストのままで確かめられるためです（あちらはテスト用の利用者が要る）。
+*/
+test("セットの開始画面は noindex で sitemap.xml になく、模擬試験・練習の一覧は検索に出す（SEO）", async ({ request }) => {
+  const robotsMeta = async (path: string) => {
+    const html = await (await request.get(path)).text();
+    return html.match(/<meta name="robots" content="([^"]*)"/)?.[1] ?? null;
+  };
+  expect(await robotsMeta("/sets/mock-01")).toBe("noindex, follow");
+  expect(await robotsMeta("/sets/practice-01")).toBe("noindex, follow");
+  expect(await robotsMeta("/mock")).toBeNull();
+  expect(await robotsMeta("/practice")).toBeNull();
+
+  const xml = await (await request.get("/sitemap.xml")).text();
+  expect(xml).not.toContain("/sets/");
+  expect(xml).toMatch(/\/mock<\/loc>/);
+  expect(xml).toMatch(/\/practice<\/loc>/);
+});
+
+test("模擬試験・練習の一覧に、各回の内訳と選び方の説明がある", async ({ page }) => {
+  for (const mode of ["mock", "practice"] as const) {
+    const count = setsJson.sets.filter((s) => s.mode === mode).length;
+    await page.goto(`/${mode}`);
+    // どの回のカードにも、内訳の文（「難易度は基礎◯問・…」）がある
+    const features = page.getByTestId("set-feature");
+    await expect(features).toHaveCount(count);
+    await expect(features.first()).toContainText(/分野は.+問/);
+    await expect(features.first()).toContainText(/難易度は.*\d+問/);
+    // 一覧の下に「選び方」（どの回から・違い・時間）がある
+    const guide = page.getByRole("region", { name: "選び方" });
+    await expect(guide).toContainText("どの回から始めるとよいか");
+    await expect(guide).toContainText("模擬試験と練習の違い");
+    await expect(guide).toContainText(`全${count}回`);
   }
 });

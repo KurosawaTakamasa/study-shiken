@@ -188,6 +188,40 @@ export function snsPageLastModified(queue: SnsQueueItem[], questionId: string, t
   return addDays(first, 1); // 配信の翌日に解説が入った
 }
 
+// ---------------------------------------------------------------
+// 問題ページを検索に出してよいか（2026-11-21 の SEO の更新。開発者の決定）
+// ---------------------------------------------------------------
+
+/**
+ * まだ検索に出さない問題ページに付ける、X-Robots-Tag（応答ヘッダー）の値。
+ *
+ * X-Robots-Tag ＝ HTML の <meta name="robots"> と同じ意味を、HTTP の応答ヘッダーで伝える書き方。
+ *   noindex … このページを検索結果に載せない
+ *   follow  … ただし、ページの中のリンク（記事・一覧へのリンク）はたどってよい
+ */
+export const SNS_UNPUBLISHED_X_ROBOTS_TAG = "noindex, follow";
+
+/**
+ * 配信の問題ページ（/q/[問題ID]）を、検索に出してよい（sitemap.xml に入れ、noindex を付けない）かを決める。
+ *
+ * ■ なぜ配信前のページを検索に出さないのか
+ *   まだ解説が載っていないページは、問題文だけの「中身の薄いページ」です。Search Console で
+ *   「検出 - インデックス未登録」「クロール済み - インデックス未登録」がたくさん出ていて、その多くが配信前の問題ページでした。
+ *   中身の薄いページが多いと、サイト全体の読みに来る回数（クロール）が後回しにされやすいため、
+ *   解説が載る日までは sitemap.xml に入れず、noindex にします。
+ * ■ なぜ isSnsExplanationPublic と同じ決まりにするのか
+ *   「解説がページに載った日」から検索に出せば、検索エンジンが読みに来たときには、いつも解説まで入った厚いページになるからです。
+ *   決まりを2つに分けると、片方だけ直して食い違うおそれがあるので、同じ関数を呼びます。
+ *
+ * @param queue 配信の予定（スキーマの確認を通ったもの）
+ * @param questionId 問題ID（"sns-0001"）
+ * @param today 今日の日付（日本の日付。"2026-11-20"）
+ * @returns 配信の翌日から true。配信の当日まで・予定にない問題は false
+ */
+export function isSnsPageIndexable(queue: SnsQueueItem[], questionId: string, today: string): boolean {
+  return isSnsExplanationPublic(queue, questionId, today);
+}
+
 /**
  * 配信した（配信の日が今日まで）問題を、新しい順に返す。一覧ページ（/q）に並べるために使う。
  *

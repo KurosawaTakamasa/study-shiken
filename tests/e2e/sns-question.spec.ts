@@ -13,6 +13,9 @@
        （2026-11-18 の SEO の更新：内部リンク。リンクするのは配信した問題だけ）
     7. 問題ページの最後に「この分野の解説記事」があり、押すと記事が開く
        （2026-11-21 の SEO の更新：問題ページ → 記事の内部リンク。記事は src/lib/articles.ts の pickArticlesForSubCategory で選ぶ）
+    8. 解説が載っている（配信の翌日からの）問題ページには noindex がなく、sitemap.xml に載る。
+       まだ解説が載っていない（配信の当日まで・まだ配信していない）問題ページには「X-Robots-Tag: noindex, follow」が付き、
+       sitemap.xml に載らない（2026-11-21 の SEO の更新。src/proxy.ts・src/app/sitemap.ts）
 
   ゲストのままで確かめられるので、テスト用の利用者は使いません。
 
@@ -168,12 +171,43 @@ test.describe("配信専用の問題", () => {
   });
 });
 
-test("sitemap.xml に、配信専用の問題ページが載っていて、問題プールの問題は載っていない（SEO）", async ({ request }) => {
+test("sitemap.xml に、解説が載った問題ページが載っていて、まだ配信していない問題・問題プールの問題は載っていない（SEO）", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
-  // 公開してよい問題があれば、その問題ページの URL が載っている
-  if (target) expect(xml).toContain(`/q/${target.id}</loc>`);
+  // 配信が終わった（解説が載っている）問題があれば、その問題ページの URL が載っている
+  if (pastId) expect(xml).toContain(`/q/${pastId}</loc>`);
+  // まだ配信していない問題は載っていない（2026-11-21 から。中身の薄いページを検索に出さないため）
+  if (futureId) expect(xml).not.toContain(`/q/${futureId}</loc>`);
   expect(xml).not.toContain("/q/alg-");
   expect(xml).not.toContain("/q/sec-");
+});
+
+/*
+  検索に出すか（noindex）を、見に来た日で決めていること（2026-11-21 の SEO の更新。開発者の決定）。
+  noindex は、ページの <meta name="robots"> ではなく、応答ヘッダー X-Robots-Tag で付けている（src/proxy.ts の説明）。
+  どちらで付いても検索エンジンには同じ意味なので、両方を調べる。
+*/
+test("解説が載った問題ページには noindex がなく、まだ配信していない問題ページには noindex, follow が付く（SEO）", async ({ request }) => {
+  /**
+   * ページを取りに行き、noindex の印（応答ヘッダーと meta）を返す。
+   * @param questionId 問題ID
+   */
+  const robotsOf = async (questionId: string) => {
+    const response = await request.get(`/q/${questionId}`);
+    expect(response.status(), questionId).toBe(200);
+    const html = await response.text();
+    return {
+      header: response.headers()["x-robots-tag"] ?? null,
+      metaNoindex: /<meta name="robots" content="[^"]*noindex/.test(html),
+    };
+  };
+
+  test.skip(!pastId && !futureId, "配信が終わった問題も、これから配信する問題もありません");
+  if (pastId) expect(await robotsOf(pastId)).toEqual({ header: null, metaNoindex: false });
+  if (futureId) expect(await robotsOf(futureId)).toEqual({ header: "noindex, follow", metaNoindex: false });
+
+  // 今日配信した問題（まだ解説が載っていない）にも付く。解説が載るのは翌日から
+  const todayId = queue.find((q) => q.date === today && q.approved && visible(q.questionId))?.questionId;
+  if (todayId) expect((await robotsOf(todayId)).header).toBe("noindex, follow");
 });
 
 test("問題ページの題名と説明文は、ページごとに違う（SEO：同じ内容のページに見られないように）", async ({ request }) => {

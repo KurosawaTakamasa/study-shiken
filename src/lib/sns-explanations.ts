@@ -27,6 +27,7 @@ import queueJson from "../../content/sns/queue.json";
 import {
   deliveredSnsItems,
   isSnsExplanationPublic,
+  isSnsPageIndexable,
   pickLatestDelivered,
   pickRelatedSnsQuestions,
   snsPageLastModified,
@@ -80,6 +81,19 @@ export function listDeliveredSnsQuestions(
  */
 export function getSnsPageLastModified(questionId: string, today: string): string | undefined {
   return snsPageLastModified(SNS_QUEUE, questionId, today);
+}
+
+/**
+ * 問題ページを検索に出してよいか（sitemap.xml に入れるか。2026-11-21 の SEO の更新）。
+ * 決まりは shared/sns.ts の isSnsPageIndexable（解説が載る日 ＝ 配信の翌日から）。
+ * 同じ決まりで、配信前のページには src/proxy.ts が「noindex, follow」の応答ヘッダーを付けます。
+ *
+ * @param questionId 問題ID（"sns-0001"）
+ * @param today 今日の日付（日本の日付）
+ * @returns 検索に出してよければ true
+ */
+export function isSnsQuestionIndexable(questionId: string, today: string): boolean {
+  return isSnsPageIndexable(SNS_QUEUE, questionId, today);
 }
 
 /** 問題ページ・記事からリンクする問題1問分（題名を作るための本文だけ。正解・解説は入れない） */

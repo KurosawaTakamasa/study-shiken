@@ -9,6 +9,8 @@
   2026-11-18 の SEO の更新で、回ごとの「分野と難易度の内訳」（細かい分野ごと・難易度ごとの問題数）を足しました。
   40ページの文章がほぼ同じだと、検索エンジンに重複したページと見られやすいためです（src/lib/set-summary.ts）。
   出すのは問題数だけで、問題の本文・テーマ名・正解・解説は出しません（解く前に中身が分かってしまうため）。
+  ただし、それでも回どうしのページがよく似ていたので、2026-11-21 からこのページは検索に出さず（noindex, follow）、
+  各回の内訳を模擬試験・練習の一覧（/mock・/practice）にまとめて、そちらを検索に出しています（generateMetadata の説明）。
 
   [setId] のように角かっこで囲んだフォルダ名は「動的ルート」です。
   /sets/mock-01 も /sets/practice-02 も、この1つのファイルで表示し、
@@ -37,7 +39,7 @@ import { SCORING_RULES, type ExamMode } from "../../../../shared/grading";
 import { isGuestSet } from "../../../../shared/guest-access";
 
 import { StartForm } from "./StartForm";
-import { NOINDEX, publicPage } from "@/lib/seo";
+import { NOINDEX, NOINDEX_FOLLOW, publicPage } from "@/lib/seo";
 
 /*
   モードごとに、開始ボタンの下に並べる解説記事（記事の名前は src/lib/articles.ts の ARTICLES の slug）。
@@ -68,16 +70,34 @@ export async function generateMetadata({ params }: PageProps<"/sets/[setId]">) {
   const { setId } = await params;
   const set = getSet(setId);
   if (!set) return { title: "セットが見つかりません", robots: NOINDEX };
-  return publicPage(
-    `/sets/${set.id}`,
-    `科目B ${set.title}（${set.questionIds.length}問・${minutesLabel(set.minutes)}、無料）`,
-    setPageDescription({
-      title: set.title,
-      summary: getSetSummary(set),
-      maxSubCategories: featureSubCategoryLimit(set.mode),
-      guestOk: isGuestSet(set),
-    }),
-  );
+  return {
+    ...publicPage(
+      `/sets/${set.id}`,
+      `科目B ${set.title}（${set.questionIds.length}問・${minutesLabel(set.minutes)}、無料）`,
+      setPageDescription({
+        title: set.title,
+        summary: getSetSummary(set),
+        maxSubCategories: featureSubCategoryLimit(set.mode),
+        guestOk: isGuestSet(set),
+      }),
+    ),
+    /*
+      検索には出さない（noindex）が、ページの中のリンクはたどってよい（follow）。2026-11-21 の SEO の更新（開発者の決定）。
+      ■ なぜ検索に出さないのか
+        どの回のページも、回ごとに違うのは「分野と難易度の内訳」だけで、互いによく似ています。
+        Search Console でも「クロール済み - インデックス未登録」にたくさん出ていました。
+        似たページを46個出すより、各回の内訳をまとめた一覧（/mock・/practice）を1ページずつ出すほうが、検索で評価されやすいためです。
+        sitemap.xml からも外しています（src/app/sitemap.ts）。
+      ■ 日付で変わらないので、ふつうの（ビルドのときに決まる）metadata でよい
+        問題ページ（/q/…）と違って、セットのページを検索に出すかどうかは日によって変わりません。
+      ■ canonical（正規の URL）は、このページ自身のまま
+        noindex のページの canonical を別のページ（たとえば /mock）に向けると、「このページは /mock と同じもの」と
+        「このページを検索に出さないで」という食い違った合図になり、Google はこの組み合わせをすすめていません。
+        自分自身を指す canonical は「?utm_… の付いた URL もこのページと同じ」と伝えるだけで、noindex と食い違わないので、そのままにします。
+      robots は publicPage の結果に足すだけなので、題名・説明文は今までと同じです。
+    */
+    robots: NOINDEX_FOLLOW,
+  };
 }
 
 /**
