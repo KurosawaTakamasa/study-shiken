@@ -142,10 +142,13 @@ export function PlaygroundScreen() {
   */
   const [stepPos, setStepPos] = useState<number | null>(null);
   /*
-    トレース表の「順番」を押してステップ実行に移ったとき、描き直しが終わってから、ステップ実行の枠まで
-    スクロールする予定があるかどうか（下の useEffect）。表示には関係しないので useRef で覚えます。
+    トレース表の「順番」を押した回数。押すたびに 1 増やし、下の useEffect が、描き直しが終わってから
+    ステップ実行の枠までスクロールする合図にします。
+    「スクロールする予定か」を true/false で覚える方法だと、いま見ている手順と同じ「順番」を押したとき、
+    stepPos が変わらず描き直しが起きないので、予定が残ったままになり、次に「実行する」や「1つ進む」を
+    押したときに、思いがけずページが動いてしまいます。回数なら、同じ手順を押しても必ず変わります。
   */
-  const scrollToStepperAfterSelect = useRef(false);
+  const [stepperScrollRequest, setStepperScrollRequest] = useState(0);
 
   // useId ＝ ほかの部品と重ならない id を作るフック。<label> と入力欄を結ぶのに使う
   const id = useId();
@@ -212,10 +215,9 @@ export function PlaygroundScreen() {
     フォーカスは移しません。キーボードの人が、表の中で続けて別の行を選べるようにするためです。
   */
   useEffect(() => {
-    if (!scrollToStepperAfterSelect.current) return;
-    scrollToStepperAfterSelect.current = false;
+    if (stepperScrollRequest === 0) return; // まだ一度も「順番」を押していない（はじめて描いたとき）
     document.getElementById(`${id}-stepper`)?.scrollIntoView({ block: "nearest" });
-  }, [stepPos, id]);
+  }, [stepperScrollRequest, id]);
 
   /**
    * プログラムを書き換える（入力欄の変更・見本の選択の両方から呼ぶ）。
@@ -239,8 +241,8 @@ export function PlaygroundScreen() {
    * @param index 手順の番号（0 から数える）
    */
   function selectStep(index: number) {
-    scrollToStepperAfterSelect.current = true;
     setStepPos(index);
+    setStepperScrollRequest((n) => n + 1);
   }
 
   /**
