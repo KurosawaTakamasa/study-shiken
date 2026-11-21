@@ -15,6 +15,7 @@ import {
   checkSnsQueue,
   deliveredSnsItems,
   isSnsExplanationPublic,
+  isSnsPageIndexable,
   pickLatestDelivered,
   pickRelatedSnsQuestions,
   snsPageLastModified,
@@ -103,6 +104,21 @@ describe("isSnsExplanationPublic（問題ページに解説を最初から載せ
   it("承認されていない（投稿しない）予定や、予定にない問題は載せない", () => {
     expect(isSnsExplanationPublic(queue, "sns-0002", "2026-12-31")).toBe(false);
     expect(isSnsExplanationPublic(queue, "sns-0999", "2026-12-31")).toBe(false);
+  });
+});
+
+describe("isSnsPageIndexable（問題ページを検索に出してよいか。2026-11-21）", () => {
+  const queue = [item({ date: "2026-11-20", questionId: "sns-0001" }), item({ date: "2026-11-21", questionId: "sns-0002", approved: false })];
+
+  it("解説が載る日（配信の翌日）から検索に出す。配信の当日まではまだ出さない", () => {
+    expect(isSnsPageIndexable(queue, "sns-0001", "2026-11-19")).toBe(false);
+    expect(isSnsPageIndexable(queue, "sns-0001", "2026-11-20")).toBe(false);
+    expect(isSnsPageIndexable(queue, "sns-0001", "2026-11-21")).toBe(true);
+  });
+
+  it("承認されていない予定や、予定にない問題は検索に出さない", () => {
+    expect(isSnsPageIndexable(queue, "sns-0002", "2026-12-31")).toBe(false);
+    expect(isSnsPageIndexable(queue, "sns-0999", "2026-12-31")).toBe(false);
   });
 });
 

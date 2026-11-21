@@ -32,6 +32,12 @@ export type SetListItem = {
   questionCount: number;
   minutes: number | null;
   guestOk: boolean; // ログインしなくても解ける回か（shared/guest-access.ts の isGuestSet。ページ側で決めて渡す）
+  /*
+    この回の分野と難易度の内訳を短い文にしたもの（例：「おもな分野は配列3問、…など。難易度は基礎6問・標準10問・応用4問。」）。
+    ページ側（サーバー）で src/lib/set-summary.ts の setFeatureText を使って作って渡す（2026-11-21 の SEO の更新）。
+    問題数だけで、テーマ名・本文は入れない（解く前に中身が分かってしまうため）。
+  */
+  feature: string;
 };
 
 /*
@@ -109,6 +115,11 @@ export function SetList({ sets }: { sets: SetListItem[] }) {
 
               <span className="text-sm text-sub">
                 {s.questionCount}問・{s.minutes === null ? "時間制限なし" : `${s.minutes}分`}
+              </span>
+
+              {/* この回の内訳（どの回を解くかを選ぶ手がかり。回ごとに違う内容なので、一覧のページの中身にもなる） */}
+              <span className="text-sm" data-testid="set-feature">
+                {s.feature}
               </span>
 
               <span className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line pt-2 text-sm">

@@ -7,6 +7,7 @@
 
     - publicPage … 検索に出したいページの metadata（題名・説明・正規の URL）を作る
     - NOINDEX    … 検索に出さないページ（解答画面・結果・マイページなど）に付ける設定
+    - NOINDEX_FOLLOW … 検索には出さないが、ページの中のリンクはたどってほしいページ（セットの開始画面）に付ける設定
     - SITEMAP_PAGES … sitemap.xml（src/app/sitemap.ts）に載せるページの一覧
     - ORGANIZATION … 構造化データ（JSON-LD）に書く「このサイトの運営者」（名前・URL・ロゴ）
 
@@ -42,7 +43,17 @@ export function publicPage(path: string, title: string, description: string): Me
  */
 export const NOINDEX: Metadata["robots"] = { index: false, follow: false };
 
-/** sitemap.xml に載せるページ（セットの開始画面と解説記事は、sitemap.ts でそれぞれの一覧から足す） */
+/**
+ * 検索には出さないが、ページの中のリンクはたどってほしいページに付ける設定（<meta name="robots" content="noindex, follow">）。
+ *
+ * 2026-11-21 から、セットの開始画面（/sets/<セットID>）に付けます（開発者の決定）。
+ * どの回も中身が「分野と難易度の内訳」だけで互いによく似ていて、Search Console で「クロール済み - インデックス未登録」に
+ * たくさん出ていたためです。かわりに、模擬試験・練習の一覧（/mock・/practice）に各回の内訳をまとめ、そちらを検索に出します。
+ * follow にしておくのは、開始画面から記事や一覧へのリンクを、検索エンジンにたどってもらうためです。
+ */
+export const NOINDEX_FOLLOW: Metadata["robots"] = { index: false, follow: true };
+
+/** sitemap.xml に載せるページ（解説記事と今日の1問の問題ページは、sitemap.ts でそれぞれの一覧から足す。セットの開始画面は載せない〈2026-11-21〉） */
 export const SITEMAP_PAGES: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
   { path: "/mock", priority: 0.9 },
