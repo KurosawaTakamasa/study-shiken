@@ -1,0 +1,92 @@
+[
+  {
+    "id": "alg-0241",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "Stats を書き直して main を実行。reset は count・sum だけを 0 に戻し max は残るので，後半3件の平均 208÷3 の商 = 69，max = 75。イは reset で max も戻すと読んだ誤り，ウ・エは出力と一致しない。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0242",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "Doc・Editor を書き直して main を実行。p の1回目の commit で \"S1\"(ver1)，q は失敗(1)。q が読み直して \"S12\"(ver2)，p の commit は base=1 で2回失敗(3)。p が読み直して \"S123\"(ver3)。結果は \"S123\"，3，3 でウだけが一致。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0243",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a・b の各選択肢で 0〜23時・偶数分の全時刻を実行し，定義どおりの小さい方の角と比べた。ウだけが全時刻で一致（handAngle(13,20)=80）。アは分による短針の移動がない，イは 180 を超えた角を直さない，エは 12 時以降で 360 度を超える，オは条件が逆。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0244",
+    "answer": "カ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "netTime に a・b を入れて表の記録で実行し，単位ごとに実行中の関数を数える総当たりの結果 {4, 2, 4} と比べた。a=total[top]+time[k]−prev+1，b=time[k]+1 のときだけ表と境界の例（同じ単位で開始・終了，再帰）で一致。同じ a・b をもつエ・オ・カのうち c が {4, 2, 4} なのはカ。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0245",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a・b の各選択肢で例と乱数300件を実行し，総当たりの最短区間と比べた。sum ≧ s，right − left + 1 のときだけ常に一致。例では最短区間は {2, 6} で戻り値2，moves は5。同じ a・b のア・イ・ウのうち c が「2，5」なのはア。エは長さが1少ない，オは和がちょうど s の区間を逃す。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0246",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a・b の各選択肢で例と乱数300件を実行し，同じ種類の文字が続く部分で区切った結果と比べた。a=k ≠ prev，b=0 のときだけ常に一致。\"12AB-3-C45\" は 12/AB/-/3/-/C/45 で 7，3。同じ a・b のイ・ウのうち c が「7，3」なのはイ。アは最初の部分を数えない，エ・オは記号の部分を数えない。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0247",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "ListElement で路線 P・Q（中央・港を共有）を作って findJoin を実行。d=lenP−lenQ=2 で p を2回進め，本町(P)・本町(Q) は別要素なので進め，栄・宮前，中央で一致。moves=2+2+2=6。イは名前で比べるので別の駅の「本町」を返す。アは短い方を進めて合流点を見逃す，オは長さをそろえずに見逃す。Q が長い例・共有なしの例でもエが正しく動く。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0248",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a・b の各選択肢で例と乱数300件を実行し，最大剰余方式（余りが等しいときは番号の小さい順）の結果と比べた。a=(total×ratio[i]) mod rsum，b=total−given のときだけ常に一致。allot(100,{1,3,6,6}) は商 {6,18,37,37}，余り {4,12,8,8}，差2 を行2・行3に足して {6,19,38,37}。同じ a・b のア・イ・エのうち c が一致するのはエ。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0061",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "SHA-256 で図1の検査値の連鎖を再現。1行だけ内容を書き換えて表1（行1・2一致，行3〜6不一致）になるのは行3だけ（行3の書換えが後の行の計算し直した値に連鎖する）。表2は(一)(二)とも最後の行の値が W と合わず検知でき，(三)は W に書換え後の値が入るため検知できない。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0062",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "図1 ログイン（3）の条件を関数にして各事象を判定。(一)公開鍵では署名を作れない，(二)署名に偽サイトのドメイン名が入るので拒否，(三)端末と暗証番号でロック解除して署名できる，(四)本人確認を通れない，(五)パスワードはパスキー方式では使えない。ログインできるのは(三)だけ。",
+    "ambiguities": [],
+    "typos": []
+  }
+]
