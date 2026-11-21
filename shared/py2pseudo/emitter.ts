@@ -517,18 +517,35 @@ class Emitter {
 
   /**
    * print(…) を書き出す。
-   *   print(x)        → x を出力する
-   *   print(a, b)     → a と b をこの順に出力する
-   *   print(x, end="") → x を出力する（擬似言語には「改行しない」の書き分けがないので、notes に書く）
+   *   print(x)             → x を出力する
+   *   print(a, b)          → a と " " と b をこの順に続けて出力する
+   *   print(a, b, sep="-") → a と "-" と b をこの順に続けて出力する（sep="" なら a と b をこの順に続けて出力する）
+   *   print(x, end="")     → x を出力する（擬似言語には「改行しない」の書き分けがないので、notes に書く）
+   *
+   * ■ 値が2つ以上のとき、「この順に出力する」ではなく「この順に続けて出力する」にする理由
+   *   Python の print(a, b) は、値のあいだに空白を1つはさんで、1行に「a b」と出力します。
+   *   実行エンジンの「a と b をこの順に出力する」は値を1つずつ出力する（値ごとに改行される）ので、
+   *   そのまま訳すと、Python と出力の行の分かれ方が食い違い、「訳が間違っている」と受け取られやすくなります。
+   *   「この順に続けて出力する」は、並べた値を文字にしてすき間なくつなぎ、1行にまとめて出力します
+   *   （shared/pseudo/ast.ts の output の mode "concat"）。値が整数でも論理型でも文字にしてからつなぐので、
+   *   str() で文字列に直さなくても、型を気にせずつなげられます。あいだに " " をはさめば、Python と同じ1行になります。
    */
   private emitPrint(call: Extract<PyExpr, { kind: "call" }>, ctx: Ctx, line: number): void {
     let end = "\n";
+    // sep：値と値のあいだにはさむ文字列（Python の決まりでは、書かなければ空白1つ）。
+    // 擬似言語の文字列として書き出した形（"…"）で持っておき、そのまま「と」でつなぐ並びに入れます。
+    let sep: string | null = '" "';
     for (const keyword of call.keywords) {
       if (keyword.name === "end") {
         if (keyword.value.kind !== "str") fail(line, "print の end= には、文字列（例：\"\"）を書きます");
         end = keyword.value.value;
       } else if (keyword.name === "sep") {
-        fail(line, "print の sep= は訳せません（+ で文字列をつないでから print してください）");
+        // sep= に変数や式を渡されると、何をはさむかが実行するまで分からず、Python と同じ形に訳せないので、
+        // 文字列リテラル（"-" のように直接書いた文字列）だけを受け付けます。
+        if (keyword.value.kind !== "str") fail(line, "print の sep= には、文字列（例：\"-\"）を直接書きます");
+        // sep="" なら何もはさまない（null）。それ以外は、文字列の書き出し（ex）を通して、
+        // 「"」や改行を含む文字列は、ほかの文字列と同じエラーにします。
+        sep = keyword.value.value === "" ? null : this.ex(keyword.value, ctx).text;
       } else {
         fail(line, `print の ${keyword.name}= は訳せません`);
       }
@@ -556,8 +573,17 @@ class Emitter {
       }
       return this.ex(arg, ctx).text;
     });
-    if (items.length === 1) this.push(ctx, `${items[0]} を出力する`, line);
-    else this.push(ctx, `${items.join(" と ")} をこの順に出力する`, line);
+    if (items.length === 1) {
+      this.push(ctx, `${items[0]} を出力する`, line);
+      return;
+    }
+    // 値が2つ以上：あいだに sep をはさんで、1行にまとめて出力する（理由はこの関数の上の説明）
+    this.note("print-concat", "print(a, b) は，値のあいだに空白をはさんで1行に出力する形にしました");
+    // flatMap：各要素を配列に変えてから、1段に平らにつなぐ（[a, b] → [a, " ", b]）。
+    // 関数の中では let の sep の型の絞り込み（null でない）が効かないので、const に移してから使います。
+    const between = sep;
+    const joined = between === null ? items : items.flatMap((item, i) => (i === 0 ? [item] : [between, item]));
+    this.push(ctx, `${joined.join(" と ")} をこの順に続けて出力する`, line);
   }
 
   // ---------------------------------------------------------------

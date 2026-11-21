@@ -11,10 +11,14 @@
     4. どんな文字列を渡しても、例外を投げないこと
 
   ■ 往復のテストで、出力を「空白で区切った並び」にして比べる理由
-    Python の print(a, b) は「a b」を1行に出力し、print(x, end=" ") は改行せずに続けて出力します。
-    擬似言語の「a と b をこの順に出力する」は、値を1つずつ出力するので、行の区切り方だけが違います。
-    そこで、両方の出力を空白と改行で区切って並べたもの（["1", "2", "5"] のような配列）にしてから比べます。
+    Python の print(a, b) は「a b」を1行に出力します。これは擬似言語でも
+    「a と " " と b をこの順に続けて出力する」と訳すので、同じ1行になります。
+    ただし print(x, end=" ") は改行せずに続けて出力し、擬似言語には「改行しない」の書き分けがないので、
+    end= を使ったプログラムだけは、行の区切り方が Python と違います。
+    そこで、ふだんは両方の出力を空白と改行で区切って並べたもの（["1", "2", "5"] のような配列）にしてから比べます。
     値そのものと、出てくる順番は、きちんと比べられます。
+    print(a, b) の訳し方を確かめるプログラム（lines: true を付けたもの）は、空白も行の区切りも大事なので、
+    出力を改行で区切った「行の配列」どうしで比べます。
 */
 
 import { describe, expect, it } from "vitest";
@@ -70,9 +74,13 @@ describe("1つ1つの書き方の訳し方", () => {
     expect(result.pseudo).toBe(["整数型: a", "実数型: c", "", "a ← 7", "c ← a ÷ 2", "c を出力する"].join("\n"));
   });
 
-  it("比較の記号：== は =、!= は ≠、<= は ≦、>= は ≧。複数の値の print は「この順に出力する」", () => {
+  // 2026-11-21：複数の値の print は、Python と同じ1行になるように「" " をはさんで続けて出力する」形に変えたので、
+  // 期待する訳もその形に直した（このテストが確かめたいのは比較の記号の訳し方で、print の形は付随するもの）。
+  it("比較の記号：== は =、!= は ≠、<= は ≦、>= は ≧。複数の値の print は「\" \" をはさんで続けて出力する」", () => {
     const result = translateOk(["a = 3", "b = 5", "print(a == b, a != b, a <= b, a >= b)"]);
-    expect(result.pseudo.split("\n").at(-1)).toBe("a = b と a ≠ b と a ≦ b と a ≧ b をこの順に出力する");
+    expect(result.pseudo.split("\n").at(-1)).toBe(
+      'a = b と " " と a ≠ b と " " と a ≦ b と " " と a ≧ b をこの順に続けて出力する',
+    );
     expect(result.notes).toContain("True・False は，擬似言語では true・false と出力されます");
   });
 
@@ -140,7 +148,10 @@ describe("1つ1つの書き方の訳し方", () => {
 
   it("i を出力しているなら範囲は変えず、添字に 1 を足す（a[i] → a[i + 1]）", () => {
     const result = translateOk(["a = [4, 5]", "for i in range(len(a)):", "    print(i, a[i])"]);
-    expect(result.pseudo).toContain("for (i を 0 から aの要素数 − 1 まで 1 ずつ増やす)\n  i と a[i + 1] をこの順に出力する");
+    // 2026-11-21：print(i, a[i]) の訳を「" " をはさんで続けて出力する」形に変えたので、期待する訳を直した
+    expect(result.pseudo).toContain(
+      'for (i を 0 から aの要素数 − 1 まで 1 ずつ増やす)\n  i と " " と a[i + 1] をこの順に続けて出力する',
+    );
     expect(result.notes).toContain("配列の要素番号は 1 から始まるので，Python の添字に 1 を足しました（例：a[i] → a[i + 1]）");
   });
 
@@ -184,7 +195,10 @@ describe("1つ1つの書き方の訳し方", () => {
 
   it("len() は、文字列なら文字数、二次元なら行数・列数、リストなら要素数", () => {
     const result = translateOk(['s = "abc"', "m = [[1, 2], [3, 4]]", "print(len(s), len(m), len(m[0]), len(m[1]))"]);
-    expect(result.pseudo.split("\n").at(-1)).toBe("sの文字数 と mの行数 と mの列数 と m[2]の要素数 をこの順に出力する");
+    // 2026-11-21：複数の値の print の訳を「" " をはさんで続けて出力する」形に変えたので、期待する訳を直した
+    expect(result.pseudo.split("\n").at(-1)).toBe(
+      'sの文字数 と " " と mの行数 と " " と mの列数 と " " と m[2]の要素数 をこの順に続けて出力する',
+    );
   });
 
   it("二次元のリスト [[0] * m for _ in range(n)] は {n行m列の 0}、m[i][j] は m[i, j]", () => {
@@ -260,8 +274,9 @@ describe("1つ1つの書き方の訳し方", () => {
 
   it("組み込み関数 str・int・abs・max・min", () => {
     const result = translateOk(["x = 3", 'print(str(x) + "!", int("12"), abs(-x), max(x, 4), min(x, 4))']);
+    // 2026-11-21：複数の値の print の訳を「" " をはさんで続けて出力する」形に変えたので、期待する訳を直した
     expect(result.pseudo.split("\n").at(-1)).toBe(
-      'str(x) + "!" と int("12") と abs(−x) と max(x, 4) と min(x, 4) をこの順に出力する',
+      'str(x) + "!" と " " と int("12") と " " と abs(−x) と " " と max(x, 4) と " " と min(x, 4) をこの順に続けて出力する',
     );
   });
 
@@ -299,6 +314,35 @@ describe("1つ1つの書き方の訳し方", () => {
     expect(result.notes).toContain("関数 total の引数 a の型が分からなかったので，整数型の配列にしました");
   });
 
+  it("print(a, b) は、値のあいだに \" \" をはさんで、1行に続けて出力する形にし、notes で知らせる", () => {
+    const result = translateOk(["a = 3", "b = 5", "print(a, b)"]);
+    expect(result.pseudo.split("\n").at(-1)).toBe('a と " " と b をこの順に続けて出力する');
+    expect(result.notes).toContain("print(a, b) は，値のあいだに空白をはさんで1行に出力する形にしました");
+  });
+
+  it("print の値が1つなら、今までどおり「x を出力する」で、print(a, b) の notes は出ない", () => {
+    const result = translateOk(["x = 1", "print(x)"]);
+    expect(result.pseudo.split("\n").at(-1)).toBe("x を出力する");
+    expect(result.notes).not.toContain("print(a, b) は，値のあいだに空白をはさんで1行に出力する形にしました");
+  });
+
+  it('sep="-" ならあいだに "-" を、sep="" なら何もはさまない', () => {
+    const dash = translateOk(['print(1, 2, sep="-")']);
+    expect(dash.pseudo.split("\n").at(-1)).toBe('1 と "-" と 2 をこの順に続けて出力する');
+    const none = translateOk(['print(1, 2, 3, sep="")']);
+    expect(none.pseudo.split("\n").at(-1)).toBe("1 と 2 と 3 をこの順に続けて出力する");
+  });
+
+  it("論理型・実数を含む print(a, b) でも、true・false や実数の表記の notes は今までどおり出る", () => {
+    const result = translateOk(["ok = True", "r = 7 / 2", "print(ok, r)"]);
+    expect(result.pseudo.split("\n").at(-1)).toBe('ok と " " と r をこの順に続けて出力する');
+    expect(result.notes).toContain("True・False は，擬似言語では true・false と出力されます");
+    expect(result.notes).toContain(
+      "実数は，Python では 2.0 のように出力されることがありますが，擬似言語では 2 のように出力されます",
+    );
+    expect(result.notes).toContain("print(a, b) は，値のあいだに空白をはさんで1行に出力する形にしました");
+  });
+
   it("lineMap の長さは、擬似言語の行数と同じ", () => {
     const result = translateOk(["a = [5, 3]", "for x in a:", "    if x > 4:", "        print(x)"]);
     expect(result.lineMap).toHaveLength(result.pseudo.split("\n").length);
@@ -309,7 +353,29 @@ describe("1つ1つの書き方の訳し方", () => {
  * 往復のテストに使うプログラム。
  * expected は、python の行をファイルに保存して python3 で実際に実行したときの出力（標準出力）そのもの。
  */
-const ROUND_TRIPS: { title: string; python: string[]; expected: string }[] = [
+const ROUND_TRIPS: { title: string; python: string[]; expected: string; lines?: boolean }[] = [
+  {
+    // print(a, b) の訳し方（" " をはさんで続けて出力する）を確かめるプログラム。
+    // 空白と行の区切りまで Python と同じになることを確かめたいので、lines: true で「行の配列」どうしを比べる。
+    title: "print(a, b)：値のあいだに空白をはさんで1行に出力する（行ごとに比べる）",
+    lines: true,
+    python: [
+      "a = 3",
+      "b = 5",
+      "print(a, b)",
+      'name = "太郎"',
+      "age = 20",
+      'print("名前:", name, "年齢:", age)',
+      "q = [4, 7, 1]",
+      "x = 2",
+      "print(x, len(q))",
+      "for i in range(len(q)):",
+      "    print(i, q[i])",
+      'print(1, 2, sep="-")',
+      'print(1, 2, 3, sep="")',
+    ],
+    expected: "3 5\n名前: 太郎 年齢: 20\n2 3\n0 4\n1 7\n2 1\n1-2\n123\n",
+  },
   {
     title: "合計の for（range(1, 11)）",
     python: [
@@ -865,7 +931,12 @@ describe("往復のテスト：訳した擬似言語を runPseudo で動かす�
           const result = translateOk(program.python, base);
           const run = runPseudo(result.pseudo, { arrayBase: base });
           if (!run.ok) throw new Error(`実行でエラー：${run.error.message}\n${result.pseudo}`);
-          expect(words(run.output.join("\n"))).toEqual(words(program.expected));
+          if (program.lines) {
+            // 行ごとに比べる：Python の出力の最後の改行のあとの空文字は、行ではないので取り除く
+            expect(run.output.join("\n").split("\n")).toEqual(program.expected.replace(/\n$/, "").split("\n"));
+          } else {
+            expect(words(run.output.join("\n"))).toEqual(words(program.expected));
+          }
         });
       }
     });
@@ -891,6 +962,7 @@ describe("訳せない書き方は、行番号つきのエラーにする", () =
     [["for i in range(3):", "    for i in range(2):", "        print(i)"], 2, "外側の for と同じ変数 i"],
     [["print(undefined_name)"], 1, "変数 undefined_name が見つかりません"],
     [['s = \'say "hi"\''], 1, "「\"」を含む文字列"],
+    [["x = 1", 'mark = "-"', "print(x, x, sep=mark)"], 3, "sep= には、文字列"],
   ];
   for (const [lines, line, text] of cases) {
     it(`${lines.join(" / ")} → ${line}行目「${text}」`, () => {
