@@ -355,6 +355,35 @@ describe("1つ1つの書き方の訳し方", () => {
     expect(result.notes).toContain("print(a, b) は，値のあいだに空白（sep= を書いたときはその文字列）をはさんで1行に出力する形にしました");
   });
 
+  it('f 文字列 f"x={x}" は、"x=" + str(x) の形にして、notes で知らせる', () => {
+    const result = translateOk(["x = 3", 'print(f"x={x}")']);
+    expect(result.pseudo.split("\n").at(-1)).toBe('"x=" + str(x) を出力する');
+    expect(result.notes).toContain("f 文字列は，文字列を + でつなぐ形にしました");
+  });
+
+  it("f 文字列の { } の中が文字列なら str() を付けず、全体が式1つなら str(x) だけにする", () => {
+    const name = translateOk(['name = "太郎"', 'print(f"{name}さん")']);
+    expect(name.pseudo.split("\n").at(-1)).toBe('name + "さん" を出力する');
+    const only = translateOk(["n = 5", 'm = f"{n}"', "print(m)"]);
+    expect(only.pseudo.split("\n")).toContain("m ← str(n)");
+    // 文字列型の変数 m に入るので、宣言も文字列型になる
+    expect(only.pseudo.split("\n")).toContain("文字列型: m");
+  });
+
+  it("f 文字列の {{ と }} は文字の { と }、式は + の優先順位に合わせてかっこを付ける", () => {
+    expect(translateOk(['print(f"{{}}")']).pseudo).toBe('"{}" を出力する');
+    const sum = translateOk(["a = 2", "b = 3", 'print(f"{a + b}={a}+{b}")']);
+    expect(sum.pseudo.split("\n").at(-1)).toBe('str(a + b) + "=" + str(a) + "+" + str(b) を出力する');
+    // { } の中が文字列どうしの + なら、2つ目以降はかっこで囲む（左から順に計算する + の意味を変えないため）
+    const words = translateOk(['s = "a"', 't = "b"', 'print(f"[{s + t}]")']);
+    expect(words.pseudo.split("\n").at(-1)).toBe('"[" + (s + t) + "]" を出力する');
+  });
+
+  it("並べて書いた文字列と f 文字列（\"a\" f\"{x}\"）は、1つの文字列としてつなぐ", () => {
+    const result = translateOk(["x = 1", 'print("a" f"{x}" "b")']);
+    expect(result.pseudo.split("\n").at(-1)).toBe('"a" + str(x) + "b" を出力する');
+  });
+
   it("lineMap の長さは、擬似言語の行数と同じ", () => {
     const result = translateOk(["a = [5, 3]", "for x in a:", "    if x > 4:", "        print(x)"]);
     expect(result.lineMap).toHaveLength(result.pseudo.split("\n").length);
@@ -390,6 +419,28 @@ const ROUND_TRIPS: { title: string; python: string[]; expected: string; lines?: 
       'print(1, 2, sep=", ")',
     ],
     expected: "3 5\n名前: 太郎 年齢: 20\n2 3\n0 4\n1 7\n2 1\n1-2\n123\nAとB  3\n1, 2\n",
+  },
+  {
+    // f 文字列の訳し方（+ でつなぐ形）を確かめるプログラム。空白の位置まで同じになるか、行ごとに比べる。
+    title: "f 文字列：文字の部分と str(式) を + でつなぐ（行ごとに比べる）",
+    lines: true,
+    python: ["x = 3", "y = 4", 'print(f"x={x}, y={y}, sum={x + y}")', 'name = "花子"', 'print(f"{name}さん、{{ok}}")'],
+    expected: "x=3, y=4, sum=7\n花子さん、{ok}\n",
+  },
+  {
+    // for の中で f 文字列を使う。i を出力するので、arrayBase 1 では添字のほうに 1 を足す形になる
+    title: "f 文字列：for の中で、番号と要素を1行ずつ出力する（行ごとに比べる）",
+    lines: true,
+    python: [
+      "scores = [70, 85, 92]",
+      "total = 0",
+      "for i in range(len(scores)):",
+      "    total += scores[i]",
+      '    print(f"{i + 1}番目: {scores[i]}点")',
+      // 平均は // で整数にする（/ の実数は、Python と擬似言語で表示の桁数が違うため。notes の「実数は…」を参照）
+      'print(f"合計 {total} 点、平均 {total // len(scores)} 点")',
+    ],
+    expected: "1番目: 70点\n2番目: 85点\n3番目: 92点\n合計 247 点、平均 82 点\n",
   },
   {
     title: "合計の for（range(1, 11)）",
@@ -969,7 +1020,17 @@ describe("訳せない書き方は、行番号つきのエラーにする", () =
     [["try:", "    x = 1", "except:", "    x = 2"], 1, "例外の処理"],
     [["d = {}"], 1, "辞書・集合"],
     [["a = [1, 2, 3]", "b = a[1:2]"], 2, "スライス"],
-    [["n = 1", 'print(f"n={n}")'], 2, "f 文字列"],
+    [["x = 2.5", 'print(f"{x:.2f}")'], 2, "f 文字列の書式の指定（:.2f など）は訳せません"],
+    [["x = 1", 'print(f"{x!r}")'], 2, "変換の指定（!r・!s など）"],
+    [["ok = True", "n = 1", 'print(f"ok={ok}")'], 3, "論理型（True・False）"],
+    [["n = 1", 'print(f"{n > 0}")'], 2, "論理型（True・False）"],
+    [["a = [1, 2]", 'print(f"{a}")'], 2, "リスト"],
+    [["n = 1", 'print(f"{n=}")'], 2, '{n=} の形は訳せません'],
+    [["n = 1", 'print(f"{}")'], 2, "式がありません"],
+    [["n = 1", 'print(f"a}b")'], 2, "「}」が1つだけ"],
+    [["n = 1", "print(f\"{d['k']}\")"], 2, "引用符"],
+    [["n = 1", 'print(f"{n, n}")'], 2, "式を1つだけ"],
+    [["n = 1", "", 'print(f"{m}")'], 3, "変数 m が見つかりません"],
     [["x = 1", "y = 2", "x = input()"], 3, "input()"],
     [["x = 1", 'x = "a"'], 2, "種類のちがう値"],
     [["a = [1]", "if 1 in a:", "    print(1)"], 2, "in（含まれているかを調べる演算子）"],
@@ -1012,6 +1073,29 @@ describe("どんな文字列を渡しても、例外を投げない", () => {
     }
   });
 
+  it("書きかけ・でたらめな f 文字列", () => {
+    const sources = [
+      'x = 1\nprint(f"{x")',
+      'print(f"{")',
+      'print(f"}")',
+      'f"',
+      'f"{',
+      'f"{{"',
+      'x = 1\ns = f"{x:{x}}"',
+      'x = 1\ns = f"{(x}"',
+      'x = 1\ns = f"{x)}"',
+      'x = 1\ns = f"{x[}"',
+      'x = 1\ns = f"{\\}"',
+      'x = 1\ns = f"{ # }"',
+      'x = 1\ns = f"{x\n}"',
+      'x = 1\ns = f"""{x\n}"""',
+      'x = 1\ns = f"{if}"',
+      'x = 1\ns = f"{x if x else x}"',
+      `x = 1\ns = f"{${"(".repeat(3000)}x${")".repeat(3000)}}"`,
+    ];
+    for (const source of sources) expect(expectNoThrow(source).ok).toBe(false);
+  });
+
   it("とても深い入れ子（かっこ・字下げ・not・長い足し算）", () => {
     const parens = `x = ${"(".repeat(5000)}1${")".repeat(5000)}`;
     let indent = "";
@@ -1028,7 +1112,7 @@ describe("どんな文字列を渡しても、例外を投げない", () => {
   });
 
   it("Python らしい語をでたらめに並べた文字列 500 個で、例外を投げず、訳せたものは擬似言語として実行できる", () => {
-    const parts = ["x", "a", "i", "=", "+", "-", "*", "//", "%", "(", ")", "[", "]", ":", ",", "1", "0", '"s"', "if", "for", "in", "range", "while", "print", "def", "return", "\n", "\n    ", "len", "True", "not", "and", ".append", ".pop"];
+    const parts = ["x", "a", "i", "=", "+", "-", "*", "//", "%", "(", ")", "[", "]", ":", ",", "1", "0", '"s"', 'f"{x}"', 'f"i={i + 1}"', "if", "for", "in", "range", "while", "print", "def", "return", "\n", "\n    ", "len", "True", "not", "and", ".append", ".pop"];
     // 毎回同じ並びになるように、決まった式で乱数を作る（線形合同法という、簡単な乱数の作り方）
     let seed = 12345;
     const random = () => {

@@ -930,6 +930,8 @@ class Emitter {
         return fail(expr.line, "append は、a.append(x) だけを1行に書く形で訳せます");
       case "index":
         return this.exIndex(expr, ctx);
+      case "fstring":
+        return this.exFString(expr, ctx);
       default:
         return fail(1, "訳せない式があります");
     }
@@ -1064,6 +1066,58 @@ class Emitter {
       default:
         return fail(expr.line, `関数 ${expr.func}() は訳せません`);
     }
+  }
+
+  /**
+   * f 文字列を、文字列を + でつなぐ式にして書き出す。
+   *   f"x={x}, y={y}"  → "x=" + str(x) + ", y=" + str(y)
+   *   f"{name}さん"     → name + "さん"（name が文字列なら、str() は付けない）
+   *   f"{x}"           → str(x)（全体が式1つなら、それだけ）
+   *
+   * ■ なぜ + でつなぐのか
+   *   擬似言語には f 文字列にあたる書き方がありません。けれども、文字列どうしの + （連結）と、
+   *   数を文字列にする str() はあるので、f 文字列は「文字の部分」と「str(式)」を + でつないだ式と同じ意味になります。
+   *
+   * ■ { } の中に書ける値
+   *   実行エンジンの str() は、数（整数・実数）だけを受け付けます（shared/pseudo/interpreter.ts の str）。
+   *   そこで、文字列はそのまま、数は str(…) で囲み、論理型（True・False）やリストはエラーにします。
+   *   （Python の f"{flag}" は "True" になりますが、擬似言語にはそれを文字列にする書き方がないためです）
+   */
+  private exFString(expr: Extract<PyExpr, { kind: "fstring" }>, ctx: Ctx): Out {
+    this.note("fstring", "f 文字列は，文字列を + でつなぐ形にしました");
+    // parts の1つ1つを書き出す（文字の部分は、ふつうの文字列と同じ書き出し方で "…" にする）
+    const pieces = expr.parts.map((part) =>
+      typeof part === "string" ? this.ex({ kind: "str", value: part, line: expr.line }, ctx) : this.fstringValue(part, ctx),
+    );
+    if (pieces.length === 0) return { text: '""', prec: PREC.atom }; // f"" は空の文字列
+    if (pieces.length === 1) return pieces[0];
+    // + は左から順に計算するので、2つ目からは同じ強さの式（a + b）もかっこで囲む（"x" + (a + b) の形）
+    const text = pieces.map((piece, i) => this.wrap(piece, i === 0 ? PREC.add : PREC.add + 1)).join(" + ");
+    return { text, prec: PREC.add };
+  }
+
+  /**
+   * f 文字列の { } の中の式を、文字列の式にして書き出す（exFString の中で使う）。
+   *   文字列         → そのまま
+   *   整数・実数     → str(式)
+   *   それ以外       → エラー（擬似言語の str() が受け付けないため）
+   */
+  private fstringValue(part: PyExpr, ctx: Ctx): Out {
+    const type = this.t(part, ctx);
+    if (type.dims === 0 && type.base === "str") return this.ex(part, ctx);
+    if (type.dims === 0 && (type.base === "int" || type.base === "float")) {
+      if (type.base === "float") {
+        this.note("print-float", "実数は，Python では 2.0 のように出力されることがありますが，擬似言語では 2 のように出力されます");
+      }
+      return { text: `str(${this.ex(part, ctx).text})`, prec: PREC.atom };
+    }
+    if (type.dims > 0) {
+      return fail(part.line, "f 文字列の { } の中に、リストを書く形は訳せません（要素を1つずつ書いてください）");
+    }
+    if (type.base === "bool") {
+      return fail(part.line, "f 文字列の { } の中に、論理型（True・False）の値を書く形は訳せません（擬似言語の str() は、数だけを文字列にするため）");
+    }
+    return fail(part.line, "f 文字列の { } の中には、数か文字列を書きます");
   }
 
   /**

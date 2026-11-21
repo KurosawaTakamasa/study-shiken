@@ -33,6 +33,10 @@ export function childExprs(expr: PyExpr): PyExpr[] {
       return [expr.target, ...expr.args];
     case "index":
       return [expr.target, expr.index];
+    case "fstring":
+      // 文字の部分（string）は式ではないので除き、{ } の中の式だけを子にする。
+      // filter の (p): p is PyExpr は「型の述語」。この条件を満たしたものは PyExpr だと TypeScript に教える書き方
+      return expr.parts.filter((p): p is PyExpr => typeof p !== "string");
     default:
       return [];
   }

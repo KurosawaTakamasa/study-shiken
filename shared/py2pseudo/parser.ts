@@ -29,8 +29,8 @@
 */
 
 import type { PyBinOp, PyCmpOp, PyExpr, PyIfBranch, PyStmt } from "./ast";
-import { fail } from "./errors";
-import type { PyToken } from "./lexer";
+import { fail, TranslateFailure } from "./errors";
+import { type PyToken, tokenizePython } from "./lexer";
 import { mentions } from "./util";
 
 /** 入れ子（かっこ・ブロック）の深さの上限 */
@@ -179,6 +179,7 @@ class Parser {
     if (token.kind === "indent") return "字下げ";
     if (token.kind === "dedent") return "字下げの終わり";
     if (token.kind === "str") return "文字列";
+    if (token.kind === "fstring") return "f 文字列";
     return `「${token.text}」`;
   }
 
@@ -694,12 +695,9 @@ class Parser {
     switch (t.kind) {
       case "num":
         return { kind: "num", value: Number(t.text), isFloat: t.text.includes("."), line: t.line };
-      case "str": {
-        // 並べて書いた文字列（"ab" "cd"）は、Python では1つの文字列になる
-        let value = t.text;
-        while (this.peek().kind === "str") value += this.next().text;
-        return { kind: "str", value, line: t.line };
-      }
+      case "str":
+      case "fstring":
+        return this.parseStrings(t);
       case "name":
         if (t.text === "True" || t.text === "False") return { kind: "bool", value: t.text === "True", line: t.line };
         if (t.text === "None") return { kind: "none", line: t.line };
@@ -722,6 +720,67 @@ class Parser {
         break;
     }
     return fail(t.line, `ここには値（数・変数・式など）が必要ですが、${this.describe(t)}があります`);
+  }
+
+  /**
+   * 文字列と f 文字列を読む（最初のトークンは読んだあと）。
+   * 並べて書いた文字列（"ab" "cd"、"x=" f"{x}"）は、Python では1つの文字列になるので、続くものもまとめて読みます。
+   * f 文字列が1つもなければ、ふつうの文字列（kind "str"）を返します。
+   *
+   * @param first 最初の文字列のトークン
+   */
+  private parseStrings(first: PyToken): PyExpr {
+    const tokens = [first];
+    while (this.peek().kind === "str" || this.peek().kind === "fstring") tokens.push(this.next());
+    if (tokens.every((t) => t.kind === "str")) {
+      return { kind: "str", value: tokens.map((t) => t.text).join(""), line: first.line };
+    }
+    const parts: (string | PyExpr)[] = [];
+    // 文字の部分を足す。直前も文字の部分なら、1つにつなぐ（"a" と "b" を別々に持たず "ab" にする）
+    const addText = (text: string) => {
+      if (text === "") return;
+      const last = parts[parts.length - 1];
+      if (typeof last === "string") parts[parts.length - 1] = last + text;
+      else parts.push(text);
+    };
+    for (const token of tokens) {
+      if (token.kind === "str") {
+        addText(token.text);
+        continue;
+      }
+      for (const part of token.parts ?? []) {
+        if (part.kind === "text") addText(part.text);
+        else parts.push(this.parseEmbedded(part.source, token.line));
+      }
+    }
+    return { kind: "fstring", parts, line: first.line };
+  }
+
+  /**
+   * f 文字列の { } の中の式（文字列のまま）を、ふつうの式と同じ読み方で読む。
+   * 字句解析からやり直す小さな Parser を作って、式を1つだけ読みます。
+   * 同じ読み方を使い回すので、{ } の中でも、ふつうの式と同じ書き方が訳せて、同じ書き方が訳せません。
+   *
+   * @param source { } の中の式の文字列（例："x + y"）
+   * @param line f 文字列がある行。{ } の中の文字列は1行目から数え直しになるので、エラーと AST の行番号をこの行にそろえる
+   */
+  private parseEmbedded(source: string, line: number): PyExpr {
+    try {
+      // map で、すべてのトークンの行番号を f 文字列の行に置きかえる（{ ...t } は「t の中身を写した新しいオブジェクト」）
+      const tokens = tokenizePython(source).map((t) => ({ ...t, line }));
+      const inner = new Parser(tokens);
+      inner.depth = this.depth; // 入れ子の深さの上限（MAX_DEPTH）を、外側の式から続けて数える
+      const expr = inner.parseExpr();
+      // 式のあとは、文の終わり（newline）とプログラムの終わり（eof）だけのはず
+      if (inner.peek().kind !== "newline" || inner.peek(1).kind !== "eof") {
+        fail(line, "f 文字列の { } の中には、式を1つだけ書きます");
+      }
+      return expr;
+    } catch (e) {
+      // 字句解析で見つかった誤りは、{ } の中の1行目として行番号が付いているので、f 文字列の行に付け直す
+      if (e instanceof TranslateFailure) fail(line, e.detail);
+      throw e;
+    }
   }
 
   /**

@@ -358,6 +358,7 @@ export class Analyzer {
       case "num":
         return { base: expr.isFloat ? "float" : "int", dims: 0 };
       case "str":
+      case "fstring": // f 文字列は、中に何を入れても、できあがるのは文字列
         return { base: "str", dims: 0 };
       case "bool":
         return { base: "bool", dims: 0 };

@@ -21,6 +21,11 @@ export type PyExpr =
   /** 数。isFloat は 2.5 のように小数点が付いているか */
   | { kind: "num"; value: number; isFloat: boolean; line: number }
   | { kind: "str"; value: string; line: number }
+  /**
+   * f 文字列 f"x={x}, y={y}"。parts は、文字の部分（string）と { } の中の式（PyExpr）を、書いた順に並べたもの。
+   * 例：f"x={x}さん" → ["x=", 名前 x, "さん"]。となり合う文字の部分は1つにまとめ、空の文字の部分は入れない。
+   */
+  | { kind: "fstring"; parts: (string | PyExpr)[]; line: number }
   | { kind: "bool"; value: boolean; line: number }
   | { kind: "none"; line: number }
   | { kind: "name"; id: string; line: number }
