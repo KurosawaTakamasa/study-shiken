@@ -279,7 +279,15 @@ export default function KamokuBOverviewArticle() {
           <Link href="/articles/kamoku-b-time-management" className={LINK}>
             科目Bの時間配分
           </Link>
-          の記事で説明しています。
+          の記事で説明しています。IPA が公開している問題（公開問題・サンプル問題）の一覧は
+          <Link href="/articles/kamoku-b-past-questions" className={LINK}>
+            科目Bの過去問はどこにある？
+          </Link>
+          、受験日から逆算した計画の立て方は
+          <Link href="/articles/kamoku-b-study-time" className={LINK}>
+            科目Bの勉強時間の目安
+          </Link>
+          の記事にまとめています。
         </p>
         <ArticleCta title="まず1回、本番と同じ形式で解いてみる" href="/sets/mock-01" label="模擬試験 第1回を解く（無料）">
           <p>

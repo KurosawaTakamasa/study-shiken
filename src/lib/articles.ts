@@ -17,11 +17,15 @@
     2. src/app/articles/<slug>/page.tsx を作る（ほかの記事のファイルを手本にする）
     3. 数字や制度のことは、docs/research/ の事実集（IPA の公式資料で確かめたもの）にあることだけを書き、
        記事の末尾に出典を載せる
+    4. 説明（description）は 120 文字以内にする（下の ARTICLE_DESCRIPTION_MAX_LENGTH。articles.test.ts で確かめる）
 */
 
 import type { Metadata } from "next";
 
-import { OG_TITLE, SITE_NAME } from "@/lib/brand";
+// "./brand" と相対パス（このファイルから見た場所）で書いているのは、単体テスト（articles.test.ts）からも読めるようにするためです。
+// Vitest には "@/"（src/ を指す別名）の設定がないので、"@/lib/brand" と書くと、テストのときに見つけられません。
+// （下の SubCategory は型だけの import で、実行のときには消えるので、"@/" のままで困りません）
+import { OG_TITLE, SITE_NAME } from "./brand";
 import type { SubCategory } from "@/types/question";
 
 /*
@@ -61,9 +65,19 @@ export type ArticleMeta = {
   relatedSubCategories?: readonly SubCategory[];
 };
 
+/**
+ * 説明（description）の長さの上限。検索結果では、説明が長いと後ろが「…」で切れるためです。
+ * 2026-11-21 より後に足す記事は、この長さに収めます（それより前の記事には、これより長いものがあります。
+ * どの記事が対象かは、articles.test.ts に書いてあります）。
+ */
+export const ARTICLE_DESCRIPTION_MAX_LENGTH = 120;
+
 /** 記事の一覧（上から順に、記事の一覧のページに並ぶ） */
 export const ARTICLES: ArticleMeta[] = [
-  // 並びは「読む順」：試験の全体 → 合格点 → 勉強法 → 擬似言語の読み方 → トレース → アルゴリズム → セキュリティ → 時間配分
+  // 並びは「読む順」：試験の全体 → 合格点 → 過去問（公開問題）→ 勉強法 → 勉強時間と計画 → 擬似言語の読み方 → トレース
+  //   → アルゴリズム → セキュリティ → 時間配分
+  // 過去問を合格点のすぐあとに置くのは、「どんな試験か」を知った人が次に探すのが「本物の問題」だからです。
+  // 勉強時間を勉強法のすぐあとに置くのは、勉強法の記事の「段階」を、そのまま計画に使うからです。
   {
     slug: "kamoku-b-overview",
     title: "基本情報 科目Bとは？ 試験の形式・出題範囲・合格の条件",
@@ -71,7 +85,8 @@ export const ARTICLES: ArticleMeta[] = [
       "基本情報技術者試験の科目Bは、100分で20問を解く試験です。出題範囲（アルゴリズムとプログラミング16問・情報セキュリティ4問）、科目Aとの関係、合格の条件、以前の午後試験から変わった点を、IPA の公式資料をもとにまとめました。",
     published: "2026-11-15",
     // 2026-11-16：すべて無料にしたので、案内の文を直した。2026-11-18：新しい記事へのリンクを本文に足した
-    updated: "2026-11-18",
+    // 2026-11-21：「何から始めればよいか」に、過去問の記事と勉強時間の記事へのリンクを足した
+    updated: "2026-11-21",
   },
   {
     slug: "kamoku-b-passing-score",
@@ -82,12 +97,32 @@ export const ARTICLES: ArticleMeta[] = [
     updated: "2026-11-18",
   },
   {
+    slug: "kamoku-b-past-questions",
+    title: "基本情報 科目Bの過去問はどこにある？ 公開問題・サンプル問題の一覧と使い方",
+    description:
+      "科目Bの過去問として IPA が公開しているのは、サンプル問題、その20問セット、令和5〜8年度の公開問題（各6問）です。公開日・問題数・解説の有無の一覧と、解く順番、足りない分の練習の選び方をまとめました。",
+    published: "2026-11-21",
+    updated: "2026-11-21",
+    // relatedSubCategories は書かない（試験の全体の話なので、「今日の1問」は分野を問わず新しいものを並べる）
+  },
+  {
     slug: "kamoku-b-study-method",
     title: "基本情報 科目B対策の勉強法｜読めない・追えない・間に合わない別",
     description:
       "基本情報技術者試験の科目B対策を、つまずき方（擬似言語が読めない・動きを追えない・時間が間に合わない）ごとに説明します。記事専用の例題でトレース表の書き方を示し、情報セキュリティの対策、教材の選び方、本番に近い形式での仕上げ方もまとめました。",
     published: "2026-11-18",
-    updated: "2026-11-18",
+    // 2026-11-21：「全体の流れ」に勉強時間の記事、「教材の選び方」に過去問の記事へのリンクを足した
+    updated: "2026-11-21",
+    relatedSubCategories: ["basic", "control", "array"],
+  },
+  {
+    slug: "kamoku-b-study-time",
+    title: "基本情報 科目Bの勉強時間の目安｜何時間より「何問をどの順で」解くか",
+    description:
+      "科目Bの勉強時間に、公式の目安はありません。時間数のかわりに「読める・追える・時間内に解ける」の段階ごとに、何を何問解くかで計画を立てる方法と、受験日から逆算した1か月・3か月の計画の例を紹介します。",
+    published: "2026-11-21",
+    updated: "2026-11-21",
+    // 計画の最初の段階（読める・追える）で解く、基本・制御・配列の問題を並べる（勉強法の記事と同じ）
     relatedSubCategories: ["basic", "control", "array"],
   },
   {

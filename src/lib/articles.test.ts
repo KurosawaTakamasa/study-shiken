@@ -1,0 +1,230 @@
+/*
+  src/lib/articles.ts（解説記事の一覧）の単体テスト。
+
+  記事の一覧（ARTICLES）は、記事の一覧のページ・トップページ・sitemap.xml・各記事の「ほかの記事」のもとになります。
+  ここがまちがっていると、たくさんのページが一度におかしくなるので、次のことを確かめます。
+    1. 一覧の形（名前が重ならない、日付の書き方、一覧にある記事のファイルが本当にあること）
+    2. 並び（読む順）と、説明文の長さ（検索結果で切れない長さ）
+    3. 2026-11-21 に足した2本（過去問・勉強時間）の「書かない決まり」と、記事どうしのリンク
+
+  3 は、記事のファイル（page.tsx）を文字として読んで確かめます。画面を開いて確かめる方法（E2E テスト）より
+  ずっと速く、「あとで文を直したら、決まりを破っていた」ことに、すぐ気づけるからです
+  （画面での確認は tests/e2e/articles.spec.ts が、ARTICLES のすべての記事について行います）。
+*/
+import fs from "node:fs";
+import path from "node:path";
+
+import { describe, expect, it } from "vitest";
+
+import { ARTICLE_DESCRIPTION_MAX_LENGTH, ARTICLES, formatArticleDate, getArticle } from "./articles";
+
+/** 記事のフォルダ（src/app/articles）。process.cwd() ＝ テストを実行した場所（リポジトリのいちばん上） */
+const ARTICLES_DIR = path.join(process.cwd(), "src", "app", "articles");
+
+/**
+ * 記事のファイル（page.tsx）を文字として読む。
+ *
+ * @param slug 記事の名前
+ * @returns ファイルの中身
+ */
+function readArticleSource(slug: string): string {
+  return fs.readFileSync(path.join(ARTICLES_DIR, slug, "page.tsx"), "utf8");
+}
+
+/**
+ * ファイルの先頭のコメント（「書いていないこと」の説明）を取りのぞいて、本文のほうだけにする。
+ * コメントには「全○回は書いていません」のように、書かない言葉そのものが出てくるので、
+ * そのまま調べると、決まりを守っているのに「書いてある」と判定してしまうためです。
+ *
+ * @param source ファイルの中身
+ * @returns 最初の import の行から後ろ
+ */
+function bodyOf(source: string): string {
+  const start = source.indexOf("\nimport ");
+  return start === -1 ? source : source.slice(start);
+}
+
+/**
+ * ファイルの中にある、サイトの中へのリンクの行き先（href="/..." の中身）を集める。
+ *
+ * @param source ファイルの中身
+ * @returns 行き先の一覧（例：["/mock", "/articles/kamoku-b-trace"]）
+ */
+function internalLinks(source: string): string[] {
+  // matchAll ＝ 正規表現（文字の並びの型）に合うところを、すべて取り出す
+  return [...source.matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1]);
+}
+
+describe("ARTICLES（記事の一覧）の形", () => {
+  it("名前（slug）は英小文字とハイフンだけで、重なりがない", () => {
+    const slugs = ARTICLES.map((a) => a.slug);
+    for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+    // Set ＝ 同じ値を1つにまとめる入れ物。数が減らなければ、重なりがない
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it("題名にも重なりがない（検索結果で、別の記事が同じ題名にならないように）", () => {
+    const titles = ARTICLES.map((a) => a.title);
+    expect(new Set(titles).size).toBe(titles.length);
+  });
+
+  it("日付は 2026-11-15 の形で、更新日は公開日より前にならない", () => {
+    for (const a of ARTICLES) {
+      expect(a.published, a.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(a.updated, a.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      // この形の日付は、文字として比べると、そのまま日付の前後になる
+      expect(a.updated >= a.published, a.slug).toBe(true);
+    }
+  });
+
+  it("一覧にある記事には、同じ名前のファイルがある（足し忘れ・名前の打ちまちがいに気づくため）", () => {
+    for (const a of ARTICLES) {
+      expect(readArticleSource(a.slug), a.slug).toContain(`const SLUG = "${a.slug}";`);
+    }
+  });
+
+  it("記事のフォルダにあるファイルは、すべて一覧に載っている", () => {
+    // withFileTypes: true ＝ 名前だけでなく、フォルダかどうかも一緒に受け取る
+    const folders = fs
+      .readdirSync(ARTICLES_DIR, { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => d.name);
+    expect(folders.sort()).toEqual(ARTICLES.map((a) => a.slug).sort());
+  });
+
+  it("getArticle は、一覧にない名前でエラーにする", () => {
+    expect(getArticle("kamoku-b-overview").slug).toBe("kamoku-b-overview");
+    expect(() => getArticle("no-such-article")).toThrow();
+  });
+
+  it("formatArticleDate は、日付を日本語の形にする", () => {
+    expect(formatArticleDate("2026-11-21")).toBe("2026年11月21日");
+    expect(formatArticleDate("2027-01-05")).toBe("2027年1月5日");
+  });
+});
+
+describe("並びと説明文", () => {
+  it("読む順に並んでいる（過去問は合格点のすぐあと、勉強時間は勉強法のすぐあと）", () => {
+    expect(ARTICLES.map((a) => a.slug)).toEqual([
+      "kamoku-b-overview",
+      "kamoku-b-passing-score",
+      "kamoku-b-past-questions",
+      "kamoku-b-study-method",
+      "kamoku-b-study-time",
+      "kamoku-b-pseudocode",
+      "kamoku-b-trace",
+      "kamoku-b-algorithm",
+      "kamoku-b-security",
+      "kamoku-b-time-management",
+    ]);
+  });
+
+  it(`2026-11-21 より後に公開した記事の説明文は、${ARTICLE_DESCRIPTION_MAX_LENGTH} 文字以内`, () => {
+    // それより前の8本には、これより長い説明文がある。今回の作業では直していないので、対象から外している
+    const targets = ARTICLES.filter((a) => a.published >= "2026-11-21");
+    expect(targets.map((a) => a.slug)).toEqual(expect.arrayContaining(["kamoku-b-past-questions", "kamoku-b-study-time"]));
+    for (const a of targets) {
+      expect([a.slug, a.description.length <= ARTICLE_DESCRIPTION_MAX_LENGTH], a.description).toEqual([a.slug, true]);
+    }
+  });
+
+  it("新しい2本の説明文には、題名にない言葉が入っている（題名のくり返しにしないため）", () => {
+    const past = getArticle("kamoku-b-past-questions");
+    for (const word of ["令和5〜8年度", "20問セット", "解説の有無"]) {
+      expect(past.description).toContain(word);
+      expect(past.title).not.toContain(word);
+    }
+    const time = getArticle("kamoku-b-study-time");
+    for (const word of ["1か月・3か月", "受験日から逆算"]) {
+      expect(time.description).toContain(word);
+      expect(time.title).not.toContain(word);
+    }
+  });
+
+  it("記事の一覧のページの説明文は 120 文字以内で、新しい2つの話題が入っている", () => {
+    const source = fs.readFileSync(path.join(ARTICLES_DIR, "page.tsx"), "utf8");
+    // 定数 ARTICLES_DESCRIPTION の中身（"..." の中）を取り出す。[\s\S] ＝ 改行も含めた、どんな文字でも
+    const description = /const ARTICLES_DESCRIPTION =\s*"([\s\S]*?)";/.exec(source)?.[1] ?? "";
+    expect(description.length).toBeGreaterThan(0);
+    expect(description.length).toBeLessThanOrEqual(ARTICLE_DESCRIPTION_MAX_LENGTH);
+    expect(description).toContain("過去問");
+    expect(description).toContain("勉強時間");
+  });
+});
+
+describe("記事「科目Bの過去問はどこにある？」の決まり", () => {
+  const body = bodyOf(readArticleSource("kamoku-b-past-questions"));
+
+  it("模擬試験の回の数（全○回）を書いていない（回が増えるたびに古くなるため）", () => {
+    expect(body).not.toMatch(/全\s*[0-9０-９]+\s*回/);
+  });
+
+  it("このサイトの問題が IPA の過去問ではないことを書いている", () => {
+    expect(body).toContain("IPA の過去問（公開問題・サンプル問題）ではありません");
+  });
+
+  it("IPA のページへのリンクは ipa.go.jp だけで、PDF（問題・解答そのもの）には直接リンクしていない", () => {
+    const urls = [...body.matchAll(/"(https:\/\/[^"]+)"/g)].map((m) => m[1]);
+    expect(urls.length).toBeGreaterThan(0);
+    for (const url of urls) expect(url).toMatch(/^https:\/\/www\.ipa\.go\.jp\//);
+    // 本文のリンク（定数 IPA の中の URL）は、PDF ではなく、PDF が載っているページを指す。
+    // PDF の URL は IPA が差し替えると変わることがあり、ページのほうが長く使えるため
+    const ipaBlock = /const IPA = \{([\s\S]*?)\} as const;/.exec(body)?.[1] ?? "";
+    expect(ipaBlock).toContain("https://");
+    expect(ipaBlock).not.toContain(".pdf");
+  });
+
+  it("模擬試験 第1回・練習セット・今日の1問・擬似言語を動かすページへのリンクがある", () => {
+    expect(internalLinks(body)).toEqual(expect.arrayContaining(["/sets/mock-01", "/practice", "/q", "/playground"]));
+  });
+});
+
+describe("記事「科目Bの勉強時間の目安」の決まり", () => {
+  const body = bodyOf(readArticleSource("kamoku-b-study-time"));
+
+  it("根拠のない時間数（「200時間」のような、2けた以上の時間）を書いていない", () => {
+    // 「1時間」（たとえ話）は書いてよいので、2けた以上だけを調べる
+    expect(body).not.toMatch(/[0-9０-９]{2,}\s*時間/);
+  });
+
+  it("模擬試験の回の数（全○回）を書いていない", () => {
+    expect(body).not.toMatch(/全\s*[0-9０-９]+\s*回/);
+  });
+
+  it("模擬試験の点数が IPA の評価点に換算したものではないことを書いている", () => {
+    expect(body).toContain("IPA の評価点に換算したものではありません");
+  });
+
+  it("勉強法・時間配分・合格点の記事と、1問ずつの演習・擬似言語を動かすページへのリンクがある", () => {
+    expect(internalLinks(body)).toEqual(
+      expect.arrayContaining([
+        "/articles/kamoku-b-study-method",
+        "/articles/kamoku-b-time-management",
+        "/articles/kamoku-b-passing-score",
+        "/single",
+        "/playground",
+        "/sets/mock-01",
+      ]),
+    );
+  });
+});
+
+describe("記事どうしのリンク", () => {
+  it("本文の中の記事へのリンクは、どれも一覧にある記事を指している（リンク切れがない）", () => {
+    const slugs = new Set(ARTICLES.map((a) => a.slug));
+    for (const a of ARTICLES) {
+      const links = internalLinks(readArticleSource(a.slug)).filter((href) => href.startsWith("/articles/"));
+      for (const href of links) {
+        expect([a.slug, href, slugs.has(href.replace("/articles/", ""))]).toEqual([a.slug, href, true]);
+      }
+    }
+  });
+
+  it("「科目Bとは」と「勉強法」の記事から、新しい2本へリンクしている", () => {
+    for (const from of ["kamoku-b-overview", "kamoku-b-study-method"]) {
+      expect(internalLinks(readArticleSource(from)), from).toEqual(
+        expect.arrayContaining(["/articles/kamoku-b-past-questions", "/articles/kamoku-b-study-time"]),
+      );
+    }
+  });
+});
