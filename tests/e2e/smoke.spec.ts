@@ -28,3 +28,23 @@ test("フッターから法務ページ（利用規約・プライバシーポ�
     await expect(page.getByText("要記入")).toHaveCount(0);
   }
 });
+
+/*
+  模擬試験・練習の一覧、セットの開始画面、擬似言語を動かすページ、今日の1問の一覧から、
+  個々の解説記事（/articles/<名前>）へ直接リンクしていること（2026-11-21 の SEO の更新：内部リンク）。
+  フッターにも「科目Bの解説記事」（一覧 /articles）へのリンクがあるので、フッターではなく
+  ページの本文（main）の中を調べます。
+  modes.spec.ts ではなくここに書くのは、あちらはテスト用の利用者（sandbox）が要り、これはゲストのままで確かめられるためです。
+*/
+test("模擬試験・練習・セットの開始画面・擬似言語・今日の1問の一覧の本文に、解説記事へのリンクがある", async ({ page }) => {
+  for (const path of ["/mock", "/practice", "/sets/mock-01", "/playground", "/q"]) {
+    await page.goto(path);
+    // href^="/articles/" ＝ 行き先が「/articles/」で始まるリンク（一覧 /articles ではなく、個々の記事）
+    const links = page.getByRole("main").locator('a[href^="/articles/"]');
+    await expect(links.first(), path).toBeVisible();
+    // 開くと記事が出る（リンク切れでない）ことも、1本目で確かめる
+    const href = await links.first().getAttribute("href");
+    const response = await page.request.get(href ?? "");
+    expect([path, href, response.ok()]).toEqual([path, href, true]);
+  }
+});

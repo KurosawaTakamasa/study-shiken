@@ -8,16 +8,31 @@
 
   このページはだれが見ても同じ（静的なページ）なので、案内の文は、ログインしているかどうかで変えません。
   利用者ごとに違う「前回の得点」だけを、ブラウザ側の SetList が読みます。
+
+  ページの最後（フッターの手前）には、解く前に読むと役に立つ解説記事へのリンクを置きます
+  （RelatedArticles。2026-11-21 の SEO の更新。個々の記事へ直接リンクする理由は、その部品の先頭のコメント）。
 */
 
 import Link from "next/link";
 
+import { RelatedArticles } from "@/components/article/RelatedArticles";
 import { Notice, PageHeader } from "@/components/ui/Card";
 import { SetList } from "@/components/sets/SetList";
 import { getSetsByMode, MODE_PAGES } from "@/lib/sets";
 
 import { SCORING_RULES, type ExamMode } from "../../../shared/grading";
 import { GUEST_SET_LIMIT, isGuestSet } from "../../../shared/guest-access";
+
+/*
+  モードごとに、ページの最後に並べる解説記事（記事の名前は src/lib/articles.ts の ARTICLES の slug）。
+  模擬試験は「本番と同じ形で解く」ので、時間配分・合格点・試験の全体の話を。
+  練習は「分野ごとに力をつける」ので、勉強法・トレース・擬似言語の読み方を並べます。
+  Record<ExamMode, ...> と型を付けているので、モードを増やしたのにここを書き忘れると、型チェックで気づけます。
+*/
+const ARTICLES_BY_MODE: Record<ExamMode, readonly string[]> = {
+  mock: ["kamoku-b-time-management", "kamoku-b-passing-score", "kamoku-b-overview"],
+  practice: ["kamoku-b-study-method", "kamoku-b-trace", "kamoku-b-pseudocode"],
+};
 
 /**
  * セット一覧のページ。
@@ -77,6 +92,13 @@ export function SetListPage({ mode }: { mode: ExamMode }) {
         </h2>
         <SetList sets={sets} />
       </section>
+
+      {/* 解く前に読む記事（ページの最後。セットを選ぶ流れのじゃまにならないように、一覧より下に置く） */}
+      <RelatedArticles
+        heading="解く前に読む記事"
+        lead="はじめて解くときは、先に読んでおくと進めやすくなります。"
+        slugs={ARTICLES_BY_MODE[mode]}
+      />
     </main>
   );
 }

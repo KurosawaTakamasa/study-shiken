@@ -17,22 +17,36 @@
   この画面の上半分（セットの情報）は、だれが見ても同じなので、サーバー側で作ります。
   試験時間の選択・前回の結果・開始ボタンは、ブラウザの localStorage を使うので、
   ブラウザ側の部品（StartForm）に分けています。
+
+  開始ボタン（StartForm）の下には、解く前・解いたあとに読むと役に立つ解説記事へのリンクを置きます
+  （RelatedArticles。2026-11-21 の SEO の更新）。開始ボタンより上に置かないのは、
+  このページに来た人のいちばんの目的（解き始めること）のじゃまをしないためです。
 */
 
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { RelatedArticles } from "@/components/article/RelatedArticles";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Card, PageHeader } from "@/components/ui/Card";
 import { featureSubCategoryLimit, setPageDescription, type SetSummary } from "@/lib/set-summary";
 import { countByCategory, getAllSets, getSet, getSetSummary, minutesLabel, MODE_PAGES } from "@/lib/sets";
 import { CATEGORY_LABELS } from "@/types/question";
 
-import { SCORING_RULES } from "../../../../shared/grading";
+import { SCORING_RULES, type ExamMode } from "../../../../shared/grading";
 import { isGuestSet } from "../../../../shared/guest-access";
 
 import { StartForm } from "./StartForm";
 import { NOINDEX, publicPage } from "@/lib/seo";
+
+/*
+  モードごとに、開始ボタンの下に並べる解説記事（記事の名前は src/lib/articles.ts の ARTICLES の slug）。
+  模擬試験は時間配分と合格点、練習は勉強法とトレースのやり方。どちらも「この回を解く人」がすぐ使える話です。
+*/
+const ARTICLES_BY_MODE: Record<ExamMode, readonly string[]> = {
+  mock: ["kamoku-b-time-management", "kamoku-b-passing-score"],
+  practice: ["kamoku-b-study-method", "kamoku-b-trace"],
+};
 
 /*
   generateStaticParams ＝ ビルドのときに作っておくページの一覧を Next.js に教える関数です。
@@ -185,6 +199,8 @@ async function SetDetail({ setId }: { setId: string }) {
         questionCount={set.questionIds.length}
         guestOk={isGuestSet(set)}
       />
+
+      <RelatedArticles heading="あわせて読みたい解説記事" slugs={ARTICLES_BY_MODE[set.mode]} />
     </>
   );
 }

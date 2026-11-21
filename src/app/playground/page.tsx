@@ -18,6 +18,10 @@
     このページには、サーバーで利用者のプログラムを受け取る処理がありません。
     Python は訳すだけで、実行はしません（Python を動かすしくみは、このページに入っていません）。
 
+  ■ 解説記事へのリンク
+    ページの最後に、擬似言語の読み方とトレースのやり方の記事へのリンクを置きます（RelatedArticles。2026-11-21 の SEO の更新）。
+    ここで動かしてみた人が、「記号の意味」や「トレース表の書き方」を続けて学べるようにするためです。
+
   ■ 料金
     だれでも無料で、回数の制限なく使えます（ログイン不要）。
     （2026-11-15 に作ったときは「無料は1日5回まで、有料会員は制限なし」でしたが、2026-11-16 に有料プランをやめたので、制限も外しました）
@@ -26,6 +30,7 @@
 import type { ReactNode } from "react";
 
 import { PlaygroundScreen } from "./PlaygroundScreen";
+import { RelatedArticles } from "@/components/article/RelatedArticles";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/ui/Card";
 import { SITE_ORIGIN } from "@/lib/brand";
@@ -33,12 +38,17 @@ import { ORGANIZATION, publicPage } from "@/lib/seo";
 
 /*
   題名・説明・正規の URL（src/lib/seo.ts）。
-  検索でよく使われる言葉（「擬似言語 実行」「基本情報 科目B 擬似言語」「Python 擬似言語 変換」）を、題名と説明に入れています。
+  検索でよく使われる言葉（「擬似言語 実行」「擬似言語 オンライン」「Python 擬似言語 変換」）を、題名と説明に入れています。
+
+  2026-11-21：題名を短くしました。以前の題名は、後ろに付くサイト名（layout.tsx の title.template）と合わせて56字あり、
+  検索結果では後ろが「…」で切れていたためです。今の題名は、サイト名と合わせて44字です（ビルドした HTML で確かめた）。
+  説明文も、検索結果で切れにくい120字以内にしました（「実行できる・トレース表・Python から変換・無料・登録不要」は残す）。
+  ページの見出し（h1）と、下の構造化データの name は、題名とは別のものなので変えていません。
 */
 export const metadata = publicPage(
   "/playground",
-  "擬似言語を実行できるページ（基本情報 科目B の擬似言語をブラウザで動かす）",
-  "基本情報技術者試験 科目Bの擬似言語を、ブラウザの中で実行できます。出力と、1行ごとの変数の値（トレース表）が見られるので、プログラムの動きを確かめながら練習できます。Python のプログラムを擬似言語に変換（翻訳）することもできます。無料・登録不要で、何回でも使えます。",
+  "擬似言語をオンラインで実行（科目B・トレース表つき）",
+  "基本情報技術者試験 科目Bの擬似言語を、ブラウザの中で実行できます。1行ごとの変数の値をトレース表で確かめられ、Python のプログラムを擬似言語に変換することもできます。無料・登録不要です。",
 );
 
 /**
@@ -180,6 +190,12 @@ export default function PlaygroundPage() {
           </details>
         </Section>
       </div>
+
+      <RelatedArticles
+        heading="擬似言語の読み方を学ぶ"
+        lead="記号の意味やトレース表の書き方は、解説記事で説明しています。"
+        slugs={["kamoku-b-pseudocode", "kamoku-b-trace"]}
+      />
     </main>
   );
 }

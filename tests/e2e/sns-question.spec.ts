@@ -11,6 +11,8 @@
     4. 「今日の1問」の画像（PNG）が取れる
     6. 問題ページの最後に「前に配信した問題・次に配信した問題・同じ分野の問題」へのリンクがあり、押すとその問題が開く
        （2026-11-18 の SEO の更新：内部リンク。リンクするのは配信した問題だけ）
+    7. 問題ページの最後に「この分野の解説記事」があり、押すと記事が開く
+       （2026-11-21 の SEO の更新：問題ページ → 記事の内部リンク。記事は src/lib/articles.ts の pickArticlesForSubCategory で選ぶ）
 
   ゲストのままで確かめられるので、テスト用の利用者は使いません。
 
@@ -23,6 +25,7 @@ import { expect, test } from "@playwright/test";
 
 import queueJson from "../../content/sns/queue.json";
 import { jstDate } from "../../shared/date";
+import { pickArticlesForSubCategory } from "../../src/lib/articles";
 import { deliveredSnsItems, isPostableStatus, isSnsExplanationPublic, snsQueueSchema } from "../../shared/sns";
 import { SNS_BODIES } from "../../shared/sns-bodies";
 
@@ -133,6 +136,27 @@ test.describe("配信専用の問題", () => {
     await expect(past.getByRole("heading", { name: "出題のねらい" })).toBeHidden();
     await past.getByText("正解と解説を見る").click();
     await expect(past.getByRole("heading", { name: "出題のねらい" })).toBeVisible();
+  });
+
+  test("問題ページに、この分野の解説記事へのリンクがあり、押すと記事が開く", async ({ page }) => {
+    // 画面に出るはずの記事（問題の細かい分野で選ぶ。選び方の細かい確かめは src/lib/articles.test.ts）
+    const expected = pickArticlesForSubCategory(target!.subCategory, target!.category);
+
+    await page.goto(`/q/${id}`);
+    const section = page.getByRole("region", { name: "この分野の解説記事" });
+    await expect(section).toBeVisible();
+    // リンクの文字は記事の題名で、行き先は /articles/<名前>
+    const links = section.getByRole("link");
+    await expect(links).toHaveCount(expected.length);
+    for (const [i, a] of expected.entries()) {
+      await expect(links.nth(i)).toHaveText(a.title);
+      await expect(links.nth(i)).toHaveAttribute("href", `/articles/${a.slug}`);
+    }
+
+    // 1本目を押すと、その記事が開く（見出し h1 が記事の題名）
+    await links.first().click();
+    await expect(page).toHaveURL(`/articles/${expected[0].slug}`);
+    await expect(page.getByRole("heading", { level: 1, name: expected[0].title })).toBeVisible();
   });
 
   test("「今日の1問」の画像（PNG）が取れる", async ({ request }) => {

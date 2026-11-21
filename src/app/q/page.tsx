@@ -20,6 +20,10 @@
     日がたつと並ぶ問題が増えるので、一覧の部分は <Suspense> で分け、connection() のあとで今日の日付を読みます
     （src/app/q/[questionId]/page.tsx の PastExplanation と同じ考え方）。見出しと説明は、ビルドのときに作っておきます。
 
+  ■ 解説記事へのリンク
+    一覧の下に、勉強法・アルゴリズム・情報セキュリティの解説記事へのリンクを置きます（RelatedArticles。2026-11-21 の SEO の更新）。
+    日付で変わらないので、<Suspense> の外（ビルドのときに作る部分）に置きます。
+
   正解・解説は、このページには入れません（並べるのは、番号・分野・難易度・配信の日だけ）。
 */
 
@@ -27,6 +31,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
+import { RelatedArticles } from "@/components/article/RelatedArticles";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Card, PageHeader } from "@/components/ui/Card";
 import { publicPage } from "@/lib/seo";
@@ -73,6 +78,12 @@ export default function SnsQuestionListPage() {
       <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
         <DeliveredList />
       </Suspense>
+
+      <RelatedArticles
+        heading="科目Bの解説記事"
+        lead="1問ずつ解きながら、解き方や勉強の進め方も読んでみてください。"
+        slugs={["kamoku-b-study-method", "kamoku-b-algorithm", "kamoku-b-security"]}
+      />
     </main>
   );
 }

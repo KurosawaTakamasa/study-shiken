@@ -30,6 +30,15 @@
     リンクするのは配信した問題（今日の分まで）だけです。これも日によって変わるので、解説と同じく
     connection() のあと・<Suspense> の中で決めます。リンクの文字には番号・分野・難易度を入れます（snsQuestionLabel）。
 
+  ■ この分野の解説記事へのリンク（2026-11-21 の SEO の更新：内部リンク）
+    「ほかの問題も解く」の下に、問題の細かい分野に合う解説記事を1〜2本並べます（RelatedArticles）。
+    選び方は src/lib/articles.ts の pickArticlesForSubCategory です（分野が合う記事がなければ、アルゴリズムかセキュリティの記事）。
+    記事から問題ページへのリンクは 2026-11-18 に作ったので、その逆向きです。
+    - 日付で変わらないので、<Suspense>・connection() の中ではなく、ビルドのときに作る部分に置きます。
+    - 使うのは細かい分野（subCategory）だけです。細かい分野は題名（h1）にもう出ているので、答えの手がかりは増えません
+      （問題のテーマ〈theme〉は手がかりになることがあるので使いません）。
+    - 配信前の問題のページにも出します。記事へのリンクだけで、問題の中身は何も増えないためです。
+
   ■ サーバー側とブラウザ側の分け方
     問題文は、だれが見ても同じなので、サーバー側で作ります（このファイル）。
     解答の選択と採点の結果は、ブラウザ側の部品（SnsAnswerPanel）に分けています。
@@ -41,10 +50,12 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
+import { RelatedArticles } from "@/components/article/RelatedArticles";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ExplanationView } from "@/components/question/ExplanationView";
 import { QuestionView } from "@/components/question/QuestionView";
 import { Card, PageHeader } from "@/components/ui/Card";
+import { pickArticlesForSubCategory } from "@/lib/articles";
 import { NOINDEX } from "@/lib/seo";
 import { getPastSnsExplanation, getRelatedSnsQuestions, type SnsQuestionLink } from "@/lib/sns-explanations";
 import { SNS_IMAGE_SIZE } from "@/lib/sns-image";
@@ -195,6 +206,11 @@ function SnsQuestion({ questionId }: { questionId: string }) {
       <Suspense fallback={null}>
         <RelatedQuestions body={body} />
       </Suspense>
+      {/* この分野の解説記事（日付で変わらないので、Suspense の外。ファイル先頭の説明） */}
+      <RelatedArticles
+        heading="この分野の解説記事"
+        slugs={pickArticlesForSubCategory(body.subCategory, body.category).map((a) => a.slug)}
+      />
     </>
   );
 }

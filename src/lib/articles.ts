@@ -26,7 +26,7 @@ import type { Metadata } from "next";
 // Vitest には "@/"（src/ を指す別名）の設定がないので、"@/lib/brand" と書くと、テストのときに見つけられません。
 // （下の SubCategory は型だけの import で、実行のときには消えるので、"@/" のままで困りません）
 import { OG_TITLE, SITE_NAME } from "./brand";
-import type { SubCategory } from "@/types/question";
+import type { Category, SubCategory } from "@/types/question";
 
 /*
   SNS のカードの画像の大きさと説明（src/lib/og-image.tsx の OG_SIZE と同じ 1200×630）。
@@ -183,6 +183,40 @@ export function getArticle(slug: string): ArticleMeta {
   const article = ARTICLES.find((a) => a.slug === slug);
   if (!article) throw new Error(`記事 ${slug} が src/lib/articles.ts の ARTICLES にありません`);
   return article;
+}
+
+/**
+ * 分野が合う記事が1本もないときに、代わりに出す記事（分野ごとに1本）。
+ * たとえば「文字列処理（string）」は、どの記事の relatedSubCategories にも入っていません。
+ * そのときでも、アルゴリズムの問題ならアルゴリズムの記事、セキュリティの問題ならセキュリティの記事を出せば、
+ * 「この分野の解説記事」のまとまりが空っぽにならず、読む人にも的外れになりません。
+ * Record<Category, string> と型を付けているので、分野（Category）を増やしたのにここを書き忘れると、型チェックで気づけます。
+ */
+const FALLBACK_ARTICLE_BY_CATEGORY: Record<Category, string> = {
+  algorithm: "kamoku-b-algorithm",
+  security: "kamoku-b-security",
+};
+
+/**
+ * 問題の細かい分野（subCategory）に合う解説記事を選ぶ（問題のページの「この分野の解説記事」に使う）。
+ *
+ * ARTICLES のうち、relatedSubCategories にその分野を含む記事を、ARTICLES の順（読む順）で max 本まで返します。
+ * ARTICLES の順にするのは、易しい記事（勉強法・擬似言語の読み方）が先に並び、問題を解いてつまずいた人が
+ * 最初に読む記事として合っているからです。
+ * 合う記事が1本もないときは、分野（category）ごとの代わりの記事を1本返します（上の FALLBACK_ARTICLE_BY_CATEGORY）。
+ *
+ * 画面や日付に関係しない「純粋な関数」（同じ引数なら必ず同じ結果を返す関数）なので、単体テストで確かめられます。
+ *
+ * @param subCategory 問題の細かい分野（"array" など）
+ * @param category 問題の分野（"algorithm" か "security"）。合う記事がないときの代わりを決めるのに使う
+ * @param max 返す記事の数の上限（省略すると2本）
+ * @returns 記事の情報の配列（1本以上、max 本以下）
+ */
+export function pickArticlesForSubCategory(subCategory: SubCategory, category: Category, max = 2): ArticleMeta[] {
+  const matched = ARTICLES.filter((a) => a.relatedSubCategories?.includes(subCategory)).slice(0, max);
+  if (matched.length > 0) return matched;
+  // getArticle を通すので、代わりの記事の名前を打ちまちがえていたら、ここでエラーになって気づける
+  return [getArticle(FALLBACK_ARTICLE_BY_CATEGORY[category])];
 }
 
 /**

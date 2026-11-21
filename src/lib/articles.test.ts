@@ -6,6 +6,7 @@
     1. 一覧の形（名前が重ならない、日付の書き方、一覧にある記事のファイルが本当にあること）
     2. 並び（読む順）と、説明文の長さ（検索結果で切れない長さ）
     3. 2026-11-21 に足した2本（過去問・勉強時間）の「書かない決まり」と、記事どうしのリンク
+    4. 問題のページの「この分野の解説記事」を選ぶ関数（pickArticlesForSubCategory）
 
   3 は、記事のファイル（page.tsx）を文字として読んで確かめます。画面を開いて確かめる方法（E2E テスト）より
   ずっと速く、「あとで文を直したら、決まりを破っていた」ことに、すぐ気づけるからです
@@ -16,7 +17,15 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { ARTICLE_DESCRIPTION_MAX_LENGTH, ARTICLES, formatArticleDate, getArticle } from "./articles";
+import { ALGORITHM_SUB_CATEGORIES, SECURITY_SUB_CATEGORIES } from "../../shared/types/question";
+
+import {
+  ARTICLE_DESCRIPTION_MAX_LENGTH,
+  ARTICLES,
+  formatArticleDate,
+  getArticle,
+  pickArticlesForSubCategory,
+} from "./articles";
 
 /** 記事のフォルダ（src/app/articles）。process.cwd() ＝ テストを実行した場所（リポジトリのいちばん上） */
 const ARTICLES_DIR = path.join(process.cwd(), "src", "app", "articles");
@@ -225,6 +234,48 @@ describe("記事どうしのリンク", () => {
       expect(internalLinks(readArticleSource(from)), from).toEqual(
         expect.arrayContaining(["/articles/kamoku-b-past-questions", "/articles/kamoku-b-study-time"]),
       );
+    }
+  });
+});
+
+describe("pickArticlesForSubCategory（問題の分野に合う記事を選ぶ）", () => {
+  /** 返った記事の名前だけを並べる（比べやすくするため） */
+  const slugsOf = (subCategory: Parameters<typeof pickArticlesForSubCategory>[0], category: "algorithm" | "security", max?: number) =>
+    pickArticlesForSubCategory(subCategory, category, max).map((a) => a.slug);
+
+  it("分野が合う記事を、ARTICLES の順（読む順）で選ぶ", () => {
+    // 配列（array）は、勉強法・勉強時間・擬似言語・トレースの記事に入っている。先頭の2本が選ばれる
+    expect(slugsOf("array", "algorithm")).toEqual(["kamoku-b-study-method", "kamoku-b-study-time"]);
+    // 再帰（recursion）は、トレースとアルゴリズムの記事
+    expect(slugsOf("recursion", "algorithm")).toEqual(["kamoku-b-trace", "kamoku-b-algorithm"]);
+    // 認証（auth）は、セキュリティの記事だけ
+    expect(slugsOf("auth", "security")).toEqual(["kamoku-b-security"]);
+  });
+
+  it("合う記事がないときは、分野ごとの代わりの記事を返す", () => {
+    // 文字列処理（string）・暗号（crypto）は、どの記事の relatedSubCategories にも入っていない
+    expect(slugsOf("string", "algorithm")).toEqual(["kamoku-b-algorithm"]);
+    expect(slugsOf("crypto", "security")).toEqual(["kamoku-b-security"]);
+  });
+
+  it("max を超えない（max を変えると、その数まで返す）", () => {
+    expect(slugsOf("array", "algorithm", 1)).toEqual(["kamoku-b-study-method"]);
+    expect(slugsOf("array", "algorithm", 3)).toHaveLength(3);
+    for (const sub of ALGORITHM_SUB_CATEGORIES) {
+      expect(slugsOf(sub, "algorithm").length, sub).toBeLessThanOrEqual(2);
+    }
+  });
+
+  it("どの分野でも1本以上を返し、返した記事は必ず ARTICLES にある（リンク切れにならない）", () => {
+    const slugs = new Set(ARTICLES.map((a) => a.slug));
+    const cases = [
+      ...ALGORITHM_SUB_CATEGORIES.map((sub) => [sub, "algorithm"] as const),
+      ...SECURITY_SUB_CATEGORIES.map((sub) => [sub, "security"] as const),
+    ];
+    for (const [sub, category] of cases) {
+      const picked = slugsOf(sub, category);
+      expect(picked.length, sub).toBeGreaterThan(0);
+      for (const slug of picked) expect([sub, slug, slugs.has(slug)]).toEqual([sub, slug, true]);
     }
   });
 });
