@@ -1,0 +1,92 @@
+[
+  {
+    "id": "alg-0185",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "Fee を Python で組み立てて実行。a=inner.amount() のとき表1どおりの金額になり（境界の例も含め），main の出力は 687，800，1000。a=inner.value では f1 が 375 になり表1の仕様（内側の金額に対する計算）に合わない（オの b はこの誤ったプログラムの出力と同じだが，a が仕様に反するので誤り）。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0186",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "8通りの入力で実際の日付（うるう年でない年）と比べて実行。a=d > days[m]，b=m mod 12 + 1 だけが全て一致し，addDays(11,20,72) は 1，31。(m+1) mod 12 は 11月の次で要素番号0，m+1 は要素番号13 でエラー。≧ は 2，0 のような存在しない日付になる。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0187",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "Array で src・tmp を作り実行。a=tmp[tmpの要素数] > x のとき全ケースで下から軽い順になり，戻す回数も「必要な個数だけ」と一致。例の moves は 4。< は重い順になり，≧ は同じ重さの箱を戻し合って終わらない。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0188",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "表2を Array2D にして実行。a=(state=3) or (state=5) のときだけ，長さ0〜4の全ての文字列で図の表記（正規表現で書いたもの）と一致。(1)〜(5)で true は (1)，(2) だけ（\"12.\" は状態4，\".5\" と \"-\" は状態6・2）。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0189",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "Array で実行。last ← pos のとき全ての順列で整列でき，比較回数が問題文の説明（data[1]〜data[pos] を比べる）と一致。例の戻り値は 13（走査ごとに 7，3，2，1）。pos+1 は 16，last−1 は 28，pos−1 は整列できない。既存の「バブルソートの交換回数」とは，範囲を縮める工夫を問う点で異なり，重なりは小さい。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0190",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "add・remove・find を Array の table で実行。α 直前の table は {−1,14,0,0,0,21,45,37}（45 は最初に見つけた削除済みの7番に入る）。find(14) は 7→8→1→2 番の4個を調べて 2 を返す。既存の「ハッシュ表（線形探査法）」とは削除済みの印の扱いを問う点で異なる。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0191",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "n=1,4,5,6 で実行し全探索と比べた。a=(row−r) が abs(c−pos[r]) と等しい，b=used[c] ← false のときだけ一致（n=4 で 2）。abs がないと右上がりの斜めを見落として 7，used を戻さないと 0 になる。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0192",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "Array の val・left・right で実行し，全ての値について削除後に中順が昇順になるかも確かめた。a=left[m] が 0 と等しくない，b=val[m] のとき，remove(root,50) 後の前順は 55,30,20,40,80,60,58,90。b=x では 55 が二重に残り，a=right[m] では 60 を根に写して2分探索木の性質が崩れる。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0047",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "表1・表2を Python のデータにし，転送先のポートで待ち受けていて認証が「初期パスワードのまま／認証なし」の機器を判定。現在は NAS（5000）とネットワークカメラ（50554→554，認証なし）。複合機は 8080 を待ち受けていない（80 だけ），予約用のサーバは変更済み，無線LANアクセスポイントは転送の項目がない。自動追加を無効にすると項番4が消え NAS だけ。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0048",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "図1のパスの解釈を Python で書いて表1と照合。外のファイルが返るのは (二)・(四)・(五)。(三) は public/legend.png，(六) は public/private/members.csv でファイルがなくエラー。検査 X は (四)(五) を通し，Y は内側の (三) も拒否する。条件を満たすのは Z だけ。",
+    "ambiguities": [],
+    "typos": []
+  }
+]

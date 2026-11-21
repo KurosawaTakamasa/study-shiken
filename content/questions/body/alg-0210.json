@@ -1,0 +1,106 @@
+{
+  "id": "alg-0210",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "oop",
+  "difficulty": 3,
+  "theme": "返却されたインスタンスを使い回す貸出し（前の利用者の状態が残る）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "ある学校では，貸出用のタブレットを管理するプログラムを作成した。クラス Tablet はタブレットを，クラス Pool はタブレットの貸出しと返却を表す。Pool は，返却されたタブレットのインスタンスを配列 free に保管しておき，次の貸出しで使い回す。free が空のときだけ，新しいインスタンスを生成する。Tablet 型の変数と配列の要素には，インスタンスの参照が格納される。各クラスの説明を表に示す。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "種類",
+        "説明"
+      ],
+      "rows": [
+        [
+          "Tablet(整数型: n)",
+          "Tablet のコンストラクタ",
+          "id が n，size が 1 のインスタンスを生成する。"
+        ],
+        [
+          "id",
+          "Tablet のメンバ変数（整数型）",
+          "タブレットの番号"
+        ],
+        [
+          "size",
+          "Tablet のメンバ変数（整数型）",
+          "利用者が設定した文字の大きさ。初期値は 1"
+        ],
+        [
+          "reset()",
+          "Tablet のメソッド",
+          "size を 1 に戻す。戻り値はない。"
+        ],
+        [
+          "Pool()",
+          "Pool のコンストラクタ",
+          "free が要素数0の配列，created が 0 のインスタンスを生成する。"
+        ],
+        [
+          "free",
+          "Pool のメンバ変数（Tablet の配列）",
+          "返却されて空いているタブレットの参照の並び"
+        ],
+        [
+          "created",
+          "Pool のメンバ変数（整数型）",
+          "これまでに生成したタブレットの数"
+        ],
+        [
+          "borrow()",
+          "Pool のメソッド（Tablet）",
+          "プログラム1に示す。貸し出すタブレットを返す。"
+        ],
+        [
+          "giveBack(Tablet: x)",
+          "Pool のメソッド",
+          "プログラム1に示す。返却されたタブレット x を空きに戻す。"
+        ]
+      ],
+      "caption": "表　クラス Tablet と Pool の説明"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム1〕"
+    },
+    {
+      "t": "code",
+      "text": "○Tablet: borrow()   // クラス Pool のメソッド\n  Tablet: x\n  if (freeの要素数 > 0)\n    x ← free[freeの要素数]\n    freeの末尾の要素を削除する\n    return x\n  endif\n  created ← created + 1\n  return Tablet(created)\n\n○giveBack(Tablet: x)   // クラス Pool のメソッド\n  x.reset()\n  freeの末尾に x を追加する"
+    },
+    {
+      "t": "p",
+      "text": "プログラム2の手続 main を呼び出すと，{{}} の順に出力される。ここで，main の変数 a，b は，それぞれのタブレットを返却した後も，そのまま参照を保持している。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム2〕"
+    },
+    {
+      "t": "code",
+      "text": "○main()\n  Pool: p ← Pool()\n  Tablet: a ← p.borrow()\n  a.size ← 4\n  Tablet: b ← p.borrow()\n  b.size ← 2\n  p.giveBack(a)\n  p.giveBack(b)\n  Tablet: c ← p.borrow()\n  c.size ← c.size + 1\n  Tablet: d ← p.borrow()\n  d.size ← d.size + 2\n  Tablet: e ← p.borrow()\n  p.created，c.id，c.size，a.size の値をこの順に出力する"
+    },
+    {
+      "t": "list",
+      "items": [
+        "5，3，2，1",
+        "3，2，2，3",
+        "3，1，2，2",
+        "3，2，3，6",
+        "3，2，2，4"
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

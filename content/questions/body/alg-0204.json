@@ -1,0 +1,69 @@
+{
+  "id": "alg-0204",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 2,
+  "theme": "異常な値が続けて3回出たら止める監視（正常な値で数え直す）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "ある工場では，製造ラインの温度を一定の間隔で測定し，次の規則で製造ラインを停止させる。"
+    },
+    {
+      "t": "p",
+      "text": "(1) 測定値が基準の値を超えたら，続けて超えた回数を1増やす。基準の値以下なら，続けて超えた回数を 0 に戻す。\n(2) 続けて超えた回数が 3 になったら，製造ラインを停止させる。\n(3) 停止している間は，測定値を無視する。担当者が点検を終えて再開を指示すると，再開の印として −1 が記録され，製造ラインを再び動かす。再開したときは，続けて超えた回数を 0 に戻す。"
+    },
+    {
+      "t": "p",
+      "text": "手続 monitor は，記録を順に格納した配列 temp と基準の値 limit を受け取り，停止させた回数 stops と，最後に停止させたときの要素番号 lastPos を，この順に出力する。停止させたことがなければ，lastPos は 0 とする。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○monitor(整数型の配列: temp, 整数型: limit)\n  整数型: run ← 0       // 続けて超えた回数\n  整数型: stops ← 0\n  整数型: lastPos ← 0\n  論理型: stopped ← false   // 停止しているとき true\n  整数型: i\n  for (i を 1 から tempの要素数 まで 1 ずつ増やす)\n    if (stopped が true と等しい)\n      if (temp[i] が −1 と等しい)\n        stopped ← false\n        run ← 0\n      endif\n    elseif (temp[i] > limit)\n      run ← run + 1\n      if (run が 3 と等しい)\n        stopped ← true\n        stops ← stops + 1\n        lastPos ← i\n      endif\n    else\n      run ← 0\n    endif\n  endfor\n  stops と lastPos をこの順に出力する"
+    },
+    {
+      "t": "setsumon",
+      "text": "monitor({85, 79, 82, 83, 84, 86, 87, 88, −1, 81, 82, 83, −1, 84, 75, 85, 86}, 80) を呼び出したとき，出力される stops と lastPos の組合せは {{}} である。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "stops",
+        "lastPos"
+      ],
+      "rows": [
+        [
+          "1",
+          "5"
+        ],
+        [
+          "3",
+          "12"
+        ],
+        [
+          "3",
+          "17"
+        ],
+        [
+          "2",
+          "12"
+        ]
+      ],
+      "center": [
+        0,
+        1
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

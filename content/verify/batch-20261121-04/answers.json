@@ -1,0 +1,92 @@
+[
+  {
+    "id": "alg-0201",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "クラス Cell と main をそのまま実行。d.get() で c と d を計算（2回），e.set(20) 後の d.get() で d だけ（3回），a.set(5) 後の c.get() で c（4回），b.set(1) 後の d.get() で d と c（6回），最後の d.get() は印がないので計算しない。calcCount=6，x=6+20=26。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0202",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄aの各条件を，多数の生年月日と基準の日の組で日付の比較による満年齢と比べた。正しいのは (m < bm) or ((m が bm と等しい) and (d < bd)) だけ（イ・ウ）。そのときの戻り値は 17，18，18 でイ。エは誕生日の当日に1を引いてしまう条件，ア・オは月をまたぐ場合に誤る。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0203",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄aに各条件を入れて実行。pri[i] > pri[doc]（キューの位置と文書の番号を取り違え）と ≧（同じ優先度でも回す）は，この例では終わらなくなる。pri[queue[i]] > pri[doc] のとき戻り値は 3 で，問題文の手順を素直に書いたものと追加の入力5件でも一致した。（「queueの末尾 に」の空白は reviewed の既存問題でも使われている書き方なので指摘しない）",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0204",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "monitor を実行。要素3〜5（82,83,84）で3回続けて超え1回目の停止（lastPos=5），要素9の −1 で再開，要素10〜12（81,82,83）で2回目の停止（lastPos=12），要素13で再開後は 84，75（数え直し），85，86 で2回までなので停止しない。stops=2，lastPos=12。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0205",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "選択ソートを実行。i=1 で A と D を入れ替え（D,B,C,A,E），i=2 で B と C（D,C,B,A,E），i=3 で B と A（D,C,A,B,E），i=4 で B と E（D,C,A,E,B）。イは安定な整列の結果で，誤りの選択肢。 参考：既存の alg-0019（選択ソートのトレース）と題材が近いが，本問は安定でないことに焦点があり重複ではない。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0206",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄aに各式を入れて実行。m − i のときだけ問題文の例（k=3，n=1，z=6）と一致し，追加の入力でも素朴な探索と同じ位置を返す。外側の while の始めの pos は 1，3，5，11（11で一致）。i ではずらし幅が例と合わず（n が 5），記録も 1，5，11 になる。m − i − 1 では a のずらし幅が 0 になり終わらない。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0207",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a=0 のとき paths(1,1)=10（数え上げと一致），★の行の実行回数は 11（通れて目的地でない交差点のうち (1,1) からたどり着くもの 11 個で各1回）。a=1 にすると範囲外や通れない交差点も1通りと数えて 28 になる。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0208",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄a・bの各組を，問題文の2つの例とランダムな405件の指定で，到達可能性による一巡の判定と比べた。a=state[v] が 1 と等しい，b=state[u] ← 2 のときだけ全て一致。≠0 では訪問済みの科目に合流しただけで true になり（例1で true），b を 1 のままにすると同じ誤り，=2 では一巡を見逃す。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0051",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "図1の基準と経過措置を関数にし，表1の各行を点検時点（2026年11月）で判定。(二) RSA 1024ビットは2048ビット未満，(四) SHA-1 は認められていない，(五) 3DES は期限の2026年3月31日を過ぎている。(六) SHA-224 は2027年3月31日まで使える。(一)(三) は AES 128ビット以上で適合。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0052",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "表1（変更後）のルールを上から順に適用する関数と，A社のネットワーク（203.0.113.0〜63，192〜255）の判定を書いて表2の各行を判定。ルール1を 0〜255 に広げたため，他組織の 203.0.113.100 (二) と 203.0.113.150 (五) から社外宛てのメールが受け付けられ，第三者による中継になる。(一) は支店から，(三) は A社宛て，(四) は社外からの社外宛てでルール3で拒否される。送信者のメールアドレスは注記のとおり判定に使わない。",
+    "ambiguities": [],
+    "typos": []
+  }
+]

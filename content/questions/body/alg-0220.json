@@ -1,0 +1,71 @@
+{
+  "id": "alg-0220",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 2,
+  "theme": "三種類の品物をちょうどの金額で買う組合せの数え上げ（残りの金額で繰返しの範囲を絞る）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えと，記述中の {{c}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "ある文房具店では，ノートを1冊 p 円，ペンを1本 q 円，消しゴムを1個 r 円で売っている。関数 countWays は，三種類の品物をそれぞれ0個以上買って，代金の合計がちょうど total 円（0以上の整数）になる買い方が何通りあるかを返す。買う品物の個数の組（ノートの冊数，ペンの本数，消しゴムの個数）が異なれば，異なる買い方とする。例えば，countWays(200) は，(0, 0, 4) と (1, 1, 0) の2通りなので，2 を返す。"
+    },
+    {
+      "t": "p",
+      "text": "countWays では，ノートの冊数 i とペンの本数 j を二重の繰返しで決め，残りの金額 rest をちょうど消しゴムだけで払えるときに数える。ペンの本数の上限は，ノートの代金を払った残りの金額から決めている。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型: p ← 120   // ノートの単価\n大域: 整数型: q ← 80    // ペンの単価\n大域: 整数型: r ← 50    // 消しゴムの単価\n\n○整数型: countWays(整数型: total)\n  整数型: i, j, rest\n  整数型: cnt ← 0\n  for (i を 0 から {{a}} まで 1 ずつ増やす)\n    for (j を 0 から (total − p × i) ÷ q の商 まで 1 ずつ増やす)\n      rest ← total − p × i − q × j\n      if ({{b}})\n        cnt ← cnt + 1\n      endif\n    endfor\n  endfor\n  return cnt"
+    },
+    {
+      "t": "p",
+      "text": "countWays(600) の戻り値は {{c}} である。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": [
+        [
+          "total ÷ p の商 − 1",
+          "rest mod r が 0 と等しい",
+          "6"
+        ],
+        [
+          "total ÷ p の商",
+          "rest ≧ 0",
+          "27"
+        ],
+        [
+          "total ÷ p の商",
+          "rest mod r が 0 と等しい",
+          "2"
+        ],
+        [
+          "total ÷ p の商",
+          "rest mod r が 0 と等しい",
+          "7"
+        ],
+        [
+          "total ÷ p の商 − 1",
+          "rest ≧ 0",
+          "26"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

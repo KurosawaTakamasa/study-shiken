@@ -1,0 +1,75 @@
+{
+  "id": "alg-0246",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 2,
+  "theme": "文字の種類（英字・数字・記号）が変わる位置で区切った部分の数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えと，記述中の {{c}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "ある工場では，製品の型番を，英大文字・数字・記号（「-」など）から成る文字列で表している。型番を，同じ種類の文字が続く部分ごとに区切って調べる。例えば，型番 \"AB12-C3\" は \"AB\"，\"12\"，\"-\"，\"C\"，\"3\" の五つの部分に区切られ，そのうち数字だけから成る部分は \"12\" と \"3\" の二つである。記号だけから成る部分も，一つの部分として数える。"
+    },
+    {
+      "t": "p",
+      "text": "関数 kind は，1文字を受け取り，その文字が英大文字のときは 1 を，数字のときは 2 を，記号のときは 3 を返す。"
+    },
+    {
+      "t": "p",
+      "text": "手続 countParts は，1文字以上の型番 str を受け取り，str を区切った部分の個数 parts と，そのうち数字だけから成る部分の個数 digitParts を，この順に出力する。countParts は，str の文字を先頭から順に調べ，文字の種類が直前の文字の種類と変わるたびに，新しい部分が始まったとして数える。変数 prev には，直前に調べた文字の種類を入れておく。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○countParts(文字列型: str)\n  整数型: parts ← 0\n  整数型: digitParts ← 0\n  整数型: prev ← {{b}}\n  整数型: i, k\n  for (i を 1 から strの文字数 まで 1 ずつ増やす)\n    k ← kind(str の i 文字目の文字)\n    if ({{a}})\n      parts ← parts + 1\n      if (k が 2 と等しい)\n        digitParts ← digitParts + 1\n      endif\n    endif\n    prev ← k\n  endfor\n  parts と digitParts をこの順に出力する"
+    },
+    {
+      "t": "p",
+      "text": "手続 countParts を countParts(\"12AB-3-C45\") として呼び出したとき，出力される parts と digitParts の値は，この順に {{c}} である。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": [
+        [
+          "k ≠ prev",
+          "kind(str の 1 文字目の文字)",
+          "6，2"
+        ],
+        [
+          "k ≠ prev",
+          "0",
+          "7，3"
+        ],
+        [
+          "k ≠ prev",
+          "0",
+          "3，1"
+        ],
+        [
+          "(k ≠ prev) and (k ≠ 3)",
+          "0",
+          "5，3"
+        ],
+        [
+          "(k ≠ prev) and (k ≠ 3)",
+          "kind(str の 1 文字目の文字)",
+          "4，2"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

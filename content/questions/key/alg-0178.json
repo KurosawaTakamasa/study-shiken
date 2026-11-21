@@ -1,0 +1,194 @@
+{
+  "id": "alg-0178",
+  "answer": "イ",
+  "aim": "利用数が増えるのは新しい Handle を生成したときだけで，変数の代入では増えないこと，同じ Handle を指す二つの変数から release を呼んでも利用数は1回しか減らないことを，参照をたどって判断できるかを確認します。",
+  "expl": [
+    {
+      "t": "h",
+      "text": "考え方"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "count が増えるのは，Handle のコンストラクタが実行されたとき（Handle(x) と書いた所と，copy() の中）だけです。",
+        "h3 ← h2 や h4 ← h6 は，同じ Handle のインスタンスの参照を写すだけです。Handle は増えないので，count も変わりません。",
+        "released は Handle のインスタンスごとにもつ値です。同じインスタンスを指す二つの変数のどちらから release を呼んでも，2回目は何もしません。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "トレース"
+    },
+    {
+      "t": "table",
+      "head": [
+        "実行した行",
+        "x の (count, freed)",
+        "y の (count, freed)"
+      ],
+      "rows": [
+        [
+          "Handle: h1 ← Handle(x)",
+          "(1, false)",
+          "(0, false)"
+        ],
+        [
+          "Handle: h2 ← h1.copy()",
+          "(2, false)",
+          "(0, false)"
+        ],
+        [
+          "Handle: h3 ← h2",
+          "(2, false)",
+          "(0, false)"
+        ],
+        [
+          "Handle: h4 ← Handle(y)",
+          "(2, false)",
+          "(1, false)"
+        ],
+        [
+          "Handle: h5 ← h4.copy()",
+          "(2, false)",
+          "(2, false)"
+        ],
+        [
+          "Handle: h6 ← h5.copy()",
+          "(2, false)",
+          "(3, false)"
+        ],
+        [
+          "h2.release()",
+          "(1, false)",
+          "(3, false)"
+        ],
+        [
+          "h3.release()",
+          "(1, false)",
+          "(3, false)"
+        ],
+        [
+          "h4.release()",
+          "(1, false)",
+          "(2, false)"
+        ],
+        [
+          "h5.release()",
+          "(1, false)",
+          "(1, false)"
+        ],
+        [
+          "h4 ← h6",
+          "(1, false)",
+          "(1, false)"
+        ],
+        [
+          "h4.release()",
+          "(1, false)",
+          "(0, true)"
+        ]
+      ],
+      "caption": "手続 main の各行を実行した直後の，x と y の (count, freed)"
+    },
+    {
+      "t": "p",
+      "text": "h3 は h2 と同じ Handle を指すので，h3.release() の時点では released が既に true で，何も起こりません。x には，h1 が指す Handle の利用が残るので，x.count は 1 のままで，解放されません。"
+    },
+    {
+      "t": "p",
+      "text": "h4 ← h6 の後の h4 は，h6 と同じ Handle（まだ利用を終えていない）を指します。h4.release() で y.count が 1 から 0 になり，y が解放されます。したがって，a は **y だけ**，b は **1**，c は **0** です。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "ア",
+      "x と y を取り違えています。利用が1件残るのは x（h1 が指す Handle），利用が全てなくなって解放されるのは y です。"
+    ],
+    [
+      "イ",
+      "正解です。x は h1 が指す Handle の利用が残って count が 1，y は三つの Handle が全て利用を終えて count が 0 になり，解放されます。"
+    ],
+    [
+      "ウ",
+      "h3.release() でも x.count が減る，と考えた場合の結果です。h3 は h2 と同じ Handle を指していて，その released は h2.release() で true になっているので，2回目の release は何もしません。"
+    ],
+    [
+      "エ",
+      "h3 ← h2 や h4 ← h6 の代入でも新しい Handle が作られて count が増える，と考えた場合の結果です（h4 ← h6 の後の h4.release() は，h4 が既に利用を終えているので何もしない，と考えた場合も同じ結果になります）。代入で写されるのは参照だけで，h4 は h6 と同じ，まだ利用を終えていない Handle を指します。"
+    ],
+    [
+      "オ",
+      "代入のたびに count だけが 1 増える，と考えた場合の結果です。count を増やすのは Handle のコンストラクタだけで，代入ではコンストラクタは実行されません。"
+    ]
+  ],
+  "traceTable": {
+    "caption": "手続 main の各行を実行した直後の，x と y の (count, freed)",
+    "head": [
+      "実行した行",
+      "x の (count, freed)",
+      "y の (count, freed)"
+    ],
+    "rows": [
+      [
+        "Handle: h1 ← Handle(x)",
+        "(1, false)",
+        "(0, false)"
+      ],
+      [
+        "Handle: h2 ← h1.copy()",
+        "(2, false)",
+        "(0, false)"
+      ],
+      [
+        "Handle: h3 ← h2",
+        "(2, false)",
+        "(0, false)"
+      ],
+      [
+        "Handle: h4 ← Handle(y)",
+        "(2, false)",
+        "(1, false)"
+      ],
+      [
+        "Handle: h5 ← h4.copy()",
+        "(2, false)",
+        "(2, false)"
+      ],
+      [
+        "Handle: h6 ← h5.copy()",
+        "(2, false)",
+        "(3, false)"
+      ],
+      [
+        "h2.release()",
+        "(1, false)",
+        "(3, false)"
+      ],
+      [
+        "h3.release()",
+        "(1, false)",
+        "(3, false)"
+      ],
+      [
+        "h4.release()",
+        "(1, false)",
+        "(2, false)"
+      ],
+      [
+        "h5.release()",
+        "(1, false)",
+        "(1, false)"
+      ],
+      [
+        "h4 ← h6",
+        "(1, false)",
+        "(1, false)"
+      ],
+      [
+        "h4.release()",
+        "(1, false)",
+        "(0, true)"
+      ]
+    ]
+  }
+}

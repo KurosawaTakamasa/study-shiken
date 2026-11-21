@@ -649,6 +649,26 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
     - E2E：`npx playwright test tests/e2e/diary.spec.ts tests/e2e/mypage.spec.ts tests/e2e/streak.spec.ts tests/e2e/account-delete.spec.ts` → 23本すべて通過
     - 本番への反映は、dev → main に入れたときに Amplify Hosting が行う（sandbox には反映済み、dev・本番はまだ）
 
+## 模擬試験 第12〜16回（新しい問題100問）
+
+- 問題の作成と検証（2026-11-21）：alg-0177〜0256（80問）・sec-0045〜0064（20問）。status は 100問すべて verified（reviewed にするのは開発者の目視のあと。本番への反映もまだ）
+  - バッチ01〜10（各10問。01：alg-0177〜0184・sec-0045〜0046、02：alg-0185〜0192・sec-0047〜0048、03：alg-0193〜0200・sec-0049〜0050、04：alg-0201〜0208・sec-0051〜0052、05：alg-0209〜0216・sec-0053〜0054、06：alg-0217〜0224・sec-0055〜0056、07：alg-0225〜0232・sec-0057〜0058、08：alg-0233〜0240・sec-0059〜0060、09：alg-0241〜0248・sec-0061〜0062、10：alg-0249〜0256・sec-0063〜0064）を、作成とは別のセッションで検証した。バッチ01〜07 は全問合格、08〜10 は各1問が要確認（答えはどれも一致）
+  - 要確認だった3問と直し（どれも答えは変わらない。直したあとに1問ずつのバッチで再検証して合格）
+    - alg-0235（バッチ08 → 11）：空欄 a・b と、関数 play の局所変数 a・b が同じ文字で読みにくい、という指摘。局所変数を cp・cq に変えた
+    - sec-0061（バッチ09 → 12）：表2(二)の「最後の行」が、W に追記した行か、その後に追加された行か読み分けられる、という指摘。(一)(二) に「Wへの追記が済んだ直後（次の行が追加される前）」、(二) に「最後の行（Wに行番号が保管された行）」と書いた
+    - alg-0253（バッチ10 → 13）：空欄 a・b と、配列 a・b が同じ文字で紛らわしい、という指摘。配列を dst・src に変えた
+  - バッチ04 は照合の結果が全問合格（10/10、要確認 0。result.json の problems はすべて空）だったのに、status が draft のままだった（status を付ける指定 `--set-status` が付いていなかったと考えられる）。`uv run --project tools/verify tools/verify/compare.py content/verify/batch-20261121-04 --set-status` で10問を verified にした
+- 擬似言語の構文解析の回帰テスト（`shared/pseudo/parser.test.ts`「空欄のないプログラムは、すべて文法の誤りなしで読める」）で落ちていた6問を直した（2026-11-21）。答えに関わらない書き方の直しなので、再検証はしていない。work/ の Python を実行して、トレース表と正解が変わらないことを確かめた
+  - プログラムではないものを code に入れていた3問
+    - alg-0182：住所録の1行（CSV の形のデータ）を code から box（枠で囲んだ図）に変えた。字の位置をそろえる必要がないため
+    - alg-0197（座席番号を3行3列に並べた図）・alg-0252（「*」と「.」で描いた山の形）：字の位置をそろえて見せるため、既存の alg-0089（数のマス目）・alg-0074（回転の図）と同じく code のままにし、テストの NOT_PROGRAMS に理由を書いて足した
+  - プログラムの最後の出力の行が、擬似言語の文法で読めない日本語の文だった3問
+    - alg-0194：「d1，d2，d3 の順に，部署ごとの社員の id の並びを出力する」を、プログラム2に手続 show(Dept: d)（members[1]〜members[count] の id を for で順に出力する）を足して、main から show(d1)・show(d2)・show(d3) を呼ぶ形にした
+    - alg-0217：「ev.joined（ev.waiting）の各要素の no を，要素番号の順に出力する」を、for で ev.joined[i].no（ev.waiting[i].no）を出力する形にした（main に「整数型: i」を足した）
+    - alg-0225：「p.balance，q.balance，r.balance，s.balance の値を，この順に出力する」を「p.balance と q.balance と r.balance と s.balance をこの順に出力する」にした
+  - 確認：`npx vitest run shared/pseudo/parser.test.ts` 18本通過、`npm run content:check` エラーなし（status：reviewed 220・verified 100）、`npm run lint` 通過、`npm run test` 784本すべて通過
+- 次にすること：開発者の目視（バッチごと）のあと reviewed にする → 模擬試験 第12〜16回のセットを組む → 本番への反映（開発者の指示を待つ）
+
 ## 2026-11-21 擬似言語の実行環境の拡充
 
 - トレース表に「どの手続の何段目か」を出し、値が変わったセルを目立たせる（拡充の1つ目。調査の擬似言語1・画面2・画面6の最初の一歩）

@@ -1,0 +1,71 @@
+{
+  "id": "alg-0248",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "numeric",
+  "difficulty": 2,
+  "theme": "合計を比率で分け，切り捨てた端数を余りの大きい順に1ずつ配る",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えと，記述中の {{c}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "あるサークルでは，共同で購入した備品の費用を，メンバーごとに決めた比率で分担する。金額は百円単位の整数で扱い，各メンバーの負担額も百円単位の整数にする。負担額の合計は，費用の合計に必ず等しくする。"
+    },
+    {
+      "t": "p",
+      "text": "関数 allot は，費用の合計 total（正の整数）と，各メンバーの比率を格納した配列 ratio（要素は正の整数，要素数は2以上）を受け取り，各メンバーの負担額を格納した配列を返す。allot は，まず各メンバーに「total × ratio[i] を比率の合計 rsum で割った商」を割り当てる。次に，割り当てた額の合計 given と total との差の分だけ，total × ratio[i] を rsum で割ったときの余りが大きいメンバーから順に，負担額に1ずつ足す。余りが等しいメンバーの間では，要素番号の小さいメンバーを先にする。1を足すのは，一人につき1回までである。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型の配列: allot(整数型: total, 整数型の配列: ratio)\n  整数型: n ← ratioの要素数\n  整数型: rsum ← 0\n  整数型の配列: share ← {n個の 0}\n  整数型の配列: rem ← {n個の 0}\n  整数型: given ← 0\n  整数型: i, k, m\n  for (i を 1 から n まで 1 ずつ増やす)\n    rsum ← rsum + ratio[i]\n  endfor\n  for (i を 1 から n まで 1 ずつ増やす)\n    share[i] ← (total × ratio[i]) ÷ rsum の商\n    rem[i] ← {{a}}\n    given ← given + share[i]\n  endfor\n  for (k を 1 から {{b}} まで 1 ずつ増やす)\n    m ← 1\n    for (i を 2 から n まで 1 ずつ増やす)\n      if (rem[i] > rem[m])\n        m ← i\n      endif\n    endfor\n    share[m] ← share[m] + 1\n    rem[m] ← −1   // 1を足した人を，次からは選ばないようにする\n  endfor\n  return share"
+    },
+    {
+      "t": "p",
+      "text": "関数 allot を allot(100, {1, 3, 6, 6}) として呼び出したとき，戻り値は {{c}} である。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": [
+        [
+          "(total × ratio[i]) mod rsum",
+          "total − given",
+          "{8, 18, 37, 37}"
+        ],
+        [
+          "(total × ratio[i]) mod rsum",
+          "total − given",
+          "{6, 19, 38, 38}"
+        ],
+        [
+          "ratio[i] mod rsum",
+          "total − given",
+          "{6, 18, 38, 38}"
+        ],
+        [
+          "(total × ratio[i]) mod rsum",
+          "total − given",
+          "{6, 19, 38, 37}"
+        ],
+        [
+          "(total × ratio[i]) mod rsum",
+          "total mod rsum",
+          "{6, 19, 38, 37}"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

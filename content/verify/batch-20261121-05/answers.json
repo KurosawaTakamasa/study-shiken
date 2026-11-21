@@ -1,0 +1,92 @@
+[
+  {
+    "id": "alg-0209",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "クラス Thermostat を書き直して main を実行。setTemp(12)・change(−5)（0）・change(2)（12）の3回が拒否され、最後の change(−9) で 10→1 になるので，出力は 1，3。下限・上限ちょうどは受け付けることも確かめた。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0210",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "Pool と Tablet を書き直して main を実行。giveBack で a・b の size は 1 に戻り，free の末尾から取り出すので c は b（id 2），d は a。c.size は 2，d.size（＝a.size）は 3，e で新しく生成して created は 3。出力は 3，2，2，3。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0211",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "lightTime を実行。点灯は 3〜7（4分），10〜18（8分），25〜30（5分）で合計 17，押した回数が5回（奇数）なので on は true。押されない・1回・2回の境界の入力も確かめた。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0212",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄 a・b に各選択肢を入れ，重さ1〜3・長さ0〜5の全ての並びで，隣り合う右向き・左向きの組をぶつけ続ける素朴なシミュレーションと比べた。a＝(st[stの要素数] > 0) and (x < 0)，b＝stの末尾の要素を削除する のときだけ全て一致し，例の戻り値は {−7, −5, 5, 2}。ア（x < 0）は {−3, −3} で左向きどうしがぶつかり，イ（st[stの要素数] ← x）は {1, −1} で両方が残らず，ウ（積が負）は {−3, 1} で離れていく組をぶつけてしまう。オは a・b はエと同じだが c が戻り値と違う。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0213",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄 a に各選択肢を入れ，値1〜4・長さ0〜5の全ての並びで，全ての選び方を調べる素朴な方法と比べた。(seq[j] < seq[i]) and (len[j] + 1 > len[i]) のときだけ正しく，例の len は {1, 2, 1, 3, 3, 4, 1}，戻り値は 4。イ（≦）は等しい値も数えて {1, 1} で 2 を返す。ウ（len の比較なし）は最後に見た j で上書きするので {1, 2, 1, 3} で 2 を返す。問題文の例 {5, 1, 4, 2, 3} → 3 も確かめた。 参考（不備ではない）：選択肢アとオは a・b が同じで c だけが違い，オの c＝1 は b の len の内容と合わないので，誤りの選択肢としての働きは弱い。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0214",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄 a に各選択肢を入れ，問題文の例 replaceWord(\"abcab\", \"ab\", \"Z\") ＝ \"ZcZ\" と，a・b からなる長さ0〜5の文字列（from は a，ab，aa，aba）で，左から重ならないように置き換える素朴な方法と比べた。i ← i + m のときだけ一致する。i ← i + 1 では例が \"ZbcZb\" になる。replaceWord(\"x===y====z\", \"==\", \"=\") の戻り値は \"x==y==z\"。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0215",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄 a に各選択肢を入れ，値1〜4・要素数1〜4の昇順の並びを回転させた環状リストについて，全ての start と x＝0〜5 で挿入し，性質（値が下がるつなぎ目が1か所以下）が保たれるかを確かめた。(p.val > p.next.val) and ((x ≧ p.val) or (x ≦ p.next.val)) のときだけ全て保たれる。例では，値が 15 の要素（次が 2）で条件が成り立ち，15 の次に 1 が入るので 5 → 8 → 12 → 15 → 1 → 2。ア・イの a では，例の結果は 5 → 8 → 1 → 12 → 15 → 2（それぞれの b と一致）になるが，{1, 2} に x＝0 を入れる場合などで性質が崩れる。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0216",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄 a に各選択肢を入れ，data＝0〜127 の全てで符号の1の個数が偶数になるかを確かめた。countOnes(data) mod 2 のときだけ偶数になる（1 − … では奇数になる）。data＝1011001 の符号は 10110010。表の反転を当てて hasError を実行すると，1ビットだけ反転した(一)・(三)が true，2ビット反転した(二)・(四)は false。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0053",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "表1の導入状況と表2の要求を書き写し，図1の規則（導入済みの機能は確認値がセッションに対応付けた値と一致するときだけ実行，未導入の機能は Cookie だけで実行）で判定した。(二)は確認値なし，(三)は攻撃者自身のセッションの確認値で B氏のセッションの値と一致しないので実行されない。(四)は未導入の機能で罠ページから送られて実行される。(一)・(五)は B氏が意図した要求。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0054",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "図1の区画のつながり（入口→区画1→区画2→区画3，区画1→区画4）を書き写し，作業の区画までの経路に含まれる区画を求めた。X は区画1，2，3，Y は区画1，4。ア・オは通る区画の権限が足りず，ウ・エは作業に必要のない区画（Y の区画2 など）の権限を含む。",
+    "ambiguities": [],
+    "typos": []
+  }
+]

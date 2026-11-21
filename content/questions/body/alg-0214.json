@@ -1,0 +1,65 @@
+{
+  "id": "alg-0214",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 2,
+  "theme": "文字列の中の語を，重ならないように左から順に置き換える",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，文字列の文字の位置は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 replaceWord は，文字列 text の中に現れる文字列 from を，text の先頭から順に調べて文字列 to に置き換えた文字列を返す。ただし，一度置き換えた部分の文字は，その後の一致を調べるときに使わない（置き換える部分どうしは重ならない）。また，置き換えた後の文字列を，もう一度調べ直すことはしない。例えば，replaceWord(\"abcab\", \"ab\", \"Z\") の戻り値は \"ZcZ\" である。from は空の文字列ではない。"
+    },
+    {
+      "t": "p",
+      "text": "関数 substr(s, i, k) は，文字列 s の i 文字目から k 文字を取り出した文字列を返す。i 文字目以降の文字が k 文字に満たないときは，i 文字目以降の全ての文字を返す。演算子 + は，左側の文字列の後ろに右側の文字列をつないだ文字列を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○文字列型: replaceWord(文字列型: text, 文字列型: from, 文字列型: to)\n  文字列型: result ← \"\"\n  整数型: n ← textの文字数\n  整数型: m ← fromの文字数\n  整数型: i ← 1\n  while (i ≦ n)\n    if ((i + m − 1 ≦ n) and (substr(text, i, m) が from と等しい))\n      result ← result + to\n      {{a}}\n    else\n      result ← result + substr(text, i, 1)\n      i ← i + 1\n    endif\n  endwhile\n  return result"
+    },
+    {
+      "t": "p",
+      "text": "関数 replaceWord を replaceWord(\"x===y====z\", \"==\", \"=\") として呼び出すと，戻り値は {{b}} となる。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "i ← i + 1",
+          "\"x===y====z\""
+        ],
+        [
+          "i ← i + m",
+          "\"x==y==z\""
+        ],
+        [
+          "i ← i + m",
+          "\"x=y=z\""
+        ],
+        [
+          "i ← i + m",
+          "\"x==y==\""
+        ],
+        [
+          "i ← i + 1",
+          "\"x=y=z\""
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

@@ -1,0 +1,106 @@
+{
+  "id": "alg-0199",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "list",
+  "difficulty": 3,
+  "theme": "単方向リストの末尾の k 個を先頭に移す（いったん環にしてから切り離す）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} 〜 {{c}} と，記述中の {{d}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "クラス ListElement は単方向リストの要素を表し，表のメンバ変数をもつ。ListElement 型の変数には，要素の参照が格納される。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "メンバ変数",
+        "型",
+        "説明"
+      ],
+      "rows": [
+        [
+          "val",
+          "整数型",
+          "要素の値"
+        ],
+        [
+          "next",
+          "ListElement",
+          "次の要素の参照。次の要素がないときは未定義"
+        ]
+      ],
+      "caption": "表　クラス ListElement のメンバ変数"
+    },
+    {
+      "t": "p",
+      "text": "当番の順番を表す単方向リストがある。関数 rotate は，順番を繰り下げるために，「リストの末尾の要素を外して先頭に置く」操作を k 回行ったのと同じ結果になるように，リストをつなぎ替え，つなぎ替えた後のリストの先頭の要素の参照を返す。引数 head はリストの先頭の要素の参照で，未定義ではない。k は0以上の整数で，リストの要素数以上のこともある。"
+    },
+    {
+      "t": "p",
+      "text": "関数 rotate は，まず，リストを末尾までたどって要素数 len を数え，末尾の要素の次に先頭の要素をつないで，リストを環にする。次に，つなぎ替えた後に末尾になる要素まで p を進め，その次の要素を新しい先頭として，環を切り離す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○ListElement: rotate(ListElement: head, 整数型: k)\n  ListElement: tail ← head\n  ListElement: p ← head\n  ListElement: newHead ← 未定義\n  整数型: len ← 1\n  整数型: i\n  while (tail.next が 未定義でない)\n    tail ← tail.next\n    len ← len + 1\n  endwhile\n  tail.next ← head\n  for (i を 1 から {{a}} まで 1 ずつ増やす)\n    p ← p.next\n  endfor\n  {{b}}\n  {{c}}\n  return newHead"
+    },
+    {
+      "t": "note",
+      "text": "for 文は，終わりの値が始めの値（1）より小さい場合，繰返しの処理を1回も実行しない。"
+    },
+    {
+      "t": "p",
+      "text": "要素の値が先頭から順に 1，2，3，4，5 である要素数5のリストについて，先頭の要素の参照を head として rotate(head, 7) を呼び出す。戻り値が参照する要素から next を順にたどると，要素の値は {{d}} の順に並ぶ。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "rows": [
+        [
+          "len − (k mod len)",
+          "newHead ← p.next",
+          "p.next ← 未定義",
+          "5，1，2，3，4"
+        ],
+        [
+          "len − (k mod len) − 1",
+          "p.next ← 未定義",
+          "newHead ← p.next",
+          "4，5，1，2，3"
+        ],
+        [
+          "len − (k mod len) − 1",
+          "newHead ← p.next",
+          "p.next ← 未定義",
+          "4，5，1，2，3"
+        ],
+        [
+          "len − k − 1",
+          "newHead ← p.next",
+          "p.next ← 未定義",
+          "2，3，4，5，1"
+        ],
+        [
+          "(k mod len) − 1",
+          "newHead ← p.next",
+          "p.next ← 未定義",
+          "3，4，5，1，2"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

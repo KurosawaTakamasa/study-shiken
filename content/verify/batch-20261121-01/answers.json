@@ -1,0 +1,92 @@
+[
+  {
+    "id": "alg-0177",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "main を書き直して実行。参照を捨てた Ticket() でも nextNo が進み，c は最初の a（番号1），d は最初の b（番号2）を指したままなので 4，5，1，2，6。イは捨てた生成を数え忘れ，ウは c ← a を別名と取り違えた誤り。既存の alg-0044（インスタンスの参照）と題材は近いが，大域の連番と組み合わせた点が新しい。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0178",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "プログラム1・2を書き直して実行。h3 は h2 と同じインスタンスなので h3.release() は released が true で何もしない（x.count は 1 のまま）。y は h4，h5，h6（h4 ← h6 後の release）で 3→0 となり freed。したがって y だけ，1，0。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0179",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "値で渡す引数を Python の int で再現して実行。a は 62 のまま，b は 98+5=103 が 100 に抑えられ，c は 67。境界（95→100，96→100）も確認。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0180",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄 a に各式を入れ，問題文の例 \"A2[B]\"→\"ABB\"，\"2[AB]C\"→\"ABABC\" と自作の \"3[A2[B]]\" で確認。prev + repeat(cur, cnt) だけが全例で正しく，expand(\"2[A3[B]C]\") は \"ABBBCABBBC\"。アは a は正しいが b の値が違う。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0181",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄 a・b に各選択肢を入れて実行し，全探索（各品物を選ぶ・選ばないの全組合せ）の最大値と5つの入力で比べた。後ろから更新し dp[w − wt[i]] + val[i] のときだけ全て一致し，例の戻り値は 11（重さ3と4の品物）。前から更新すると同じ品物を何度も入れてしまい 13 になる（エ・オ）。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0182",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄 a に各条件を入れ，自作の入力（引用符あり・なし，コンマだけ）と問題の行で実行。(c が \",\" と等しい) and (not inQuote) のときだけ全て正しく，問題の行は 5 項目。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0183",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄 a・b に各選択肢を入れて実行。freeHead ← cur.next と cur.start ← cur.start + n のときだけ，問題文の説明どおりの割当て位置 10，30，100，50 になり，開始位置が0以外の自作の入力でも正しい。最後のリストは (65, 5) → (160, 10)。イ（cur.start ← n）は c の値が自分の実行結果とは一致するが，2回目の割当て位置が 20 になり1回目の領域と重なるので，問題文の「前から n の分を割り当て，残りを空き領域として残す」に反する（よくある誤りから作った選択肢で，不備ではない）。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0184",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄 a・b に各選択肢を入れて実行し，fractions.Fraction の既約分数と5つの入力で比べた。a × d + b × c と gcd(num, den) のときだけ全て一致し，1/6 + 3/10 = 28/60 = 7/15。アは gcd(b, d) で約分が足りず 14/30。既存の alg-0022（ユークリッドの互除法）と gcd の部分は重なるが，通分と約分が主題なので別の問題として成り立つ。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0045",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "表1・表2と図1の手順を Python に書き写して判定。(一) M1→R1 で成功，(二) M2 が 2026-09-30 で期限切れ，(三) M3 が失効，(四) 最上位 R3 が一覧にない，(五) M5→M1→R1 でいずれも有効期間内（サーバ証明書・M5 とも 2027-01-14 まで）で成功，(六) サーバ証明書が 2026-11-30 で期限切れ。成功は (一)，(五)。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0046",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "図1のルールを関数にして表1の各記録を判定。(二) は C氏が自分の申請を承認，(三) は承認 10:30 より前の 10:10 に利用開始，(四) は終了 17:45 が予定の 17:00 を超える。(一) と (五) は違反なし（(五) は課長代理の申請を課長が承認しており問題ない）。",
+    "ambiguities": [],
+    "typos": []
+  }
+]

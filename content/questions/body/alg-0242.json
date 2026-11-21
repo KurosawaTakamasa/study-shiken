@@ -1,0 +1,167 @@
+{
+  "id": "alg-0242",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "oop",
+  "difficulty": 3,
+  "theme": "版の番号を比べて，他の人の更新を上書きしないようにする保存",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "複数の編集者が同じ文書を編集するシステムがある。ある編集者が文書の内容を読み込んでから保存するまでの間に，別の編集者が先に保存していると，後から保存した編集者が先の更新を消してしまうおそれがある。そこで，文書に版の番号を付け，保存するときに，読み込んだときの版の番号と今の版の番号を比べる。"
+    },
+    {
+      "t": "p",
+      "text": "クラス Doc は文書を，クラス Editor は編集者を表す。Doc 型・Editor 型の変数には，インスタンスの参照が格納される。二つのクラスの説明を表に示す。ここで，演算子 + は文字列の連結を表す。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "クラス",
+        "名前",
+        "種類",
+        "説明"
+      ],
+      "rows": [
+        [
+          "Doc",
+          "Doc(文字列型: t)",
+          "コンストラクタ",
+          "text が t，ver が 0 のインスタンスを生成する。"
+        ],
+        [
+          "Doc",
+          "text",
+          "メンバ変数（文字列型）",
+          "文書の内容"
+        ],
+        [
+          "Doc",
+          "ver",
+          "メンバ変数（整数型）",
+          "文書の版の番号"
+        ],
+        [
+          "Doc",
+          "save(文字列型: t, 整数型: v)",
+          "メソッド（論理型）",
+          "内容 t を保存する。v は，保存しようとする内容を読み込んだときの版の番号である。プログラム1に示す。"
+        ],
+        [
+          "Editor",
+          "Editor(Doc: d)",
+          "コンストラクタ",
+          "doc が d，draft が空の文字列，base と fails が 0 のインスタンスを生成する。"
+        ],
+        [
+          "Editor",
+          "doc",
+          "メンバ変数（Doc）",
+          "編集する文書"
+        ],
+        [
+          "Editor",
+          "draft",
+          "メンバ変数（文字列型）",
+          "編集中の内容"
+        ],
+        [
+          "Editor",
+          "base",
+          "メンバ変数（整数型）",
+          "draft を読み込んだときの文書の版の番号"
+        ],
+        [
+          "Editor",
+          "fails",
+          "メンバ変数（整数型）",
+          "保存に失敗した回数"
+        ],
+        [
+          "Editor",
+          "load()",
+          "メソッド",
+          "文書の内容と版の番号を読み込む。プログラム1に示す。"
+        ],
+        [
+          "Editor",
+          "append(文字列型: s)",
+          "メソッド",
+          "編集中の内容の末尾に s を書き足す。プログラム1に示す。"
+        ],
+        [
+          "Editor",
+          "commit()",
+          "メソッド（論理型）",
+          "編集中の内容を文書に保存する。保存できたときは true を，できなかったときは false を返す。プログラム1に示す。"
+        ]
+      ],
+      "caption": "表　クラス Doc とクラス Editor の説明"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム1〕"
+    },
+    {
+      "t": "code",
+      "text": "○論理型: save(文字列型: t, 整数型: v)   // クラス Doc のメソッド\n  if (v ≠ ver)\n    return false\n  endif\n  text ← t\n  ver ← ver + 1\n  return true\n\n○load()   // クラス Editor のメソッド\n  draft ← doc.text\n  base ← doc.ver\n\n○append(文字列型: s)   // クラス Editor のメソッド\n  draft ← draft + s\n\n○論理型: commit()   // クラス Editor のメソッド\n  if (doc.save(draft, base))\n    return true\n  endif\n  fails ← fails + 1\n  return false"
+    },
+    {
+      "t": "p",
+      "text": "プログラム2の手続 main は，二人の編集者 p，q が同じ文書 d を編集する様子を表したものである。手続 main では，commit の戻り値は使っていない。手続 main を呼び出すと，d.text，d.ver，p.fails + q.fails の値は，それぞれ {{}} の順に出力される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム2〕"
+    },
+    {
+      "t": "code",
+      "text": "○main()\n  Doc: d ← Doc(\"S\")\n  Editor: p ← Editor(d)\n  Editor: q ← Editor(d)\n  p.load()\n  q.load()\n  p.append(\"1\")\n  q.append(\"2\")\n  p.commit()\n  q.commit()\n  q.load()\n  q.append(\"2\")\n  p.load()\n  p.append(\"3\")\n  q.commit()\n  p.commit()\n  p.commit()\n  p.load()\n  p.append(\"3\")\n  p.commit()\n  d.text，d.ver，p.fails + q.fails をこの順に出力する"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "d.text",
+        "d.ver",
+        "p.fails + q.fails"
+      ],
+      "rows": [
+        [
+          "\"S133\"",
+          "4",
+          "2"
+        ],
+        [
+          "\"S123\"",
+          "3",
+          "3"
+        ],
+        [
+          "\"S123\"",
+          "3",
+          "2"
+        ],
+        [
+          "\"S123\"",
+          "6",
+          "3"
+        ],
+        [
+          "\"S233\"",
+          "6",
+          "0"
+        ]
+      ],
+      "center": [
+        1,
+        2
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

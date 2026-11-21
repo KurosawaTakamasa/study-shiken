@@ -1,0 +1,113 @@
+{
+  "id": "alg-0226",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "oop",
+  "difficulty": 3,
+  "theme": "内容が同じかどうかの比較と，同じインスタンスかどうかの比較（名簿の重複の登録）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}}，{{c}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "ある催しの受付では，来場者の名簿をプログラムで管理している。クラス Visitor は来場者を表す。Visitor 型の変数と配列の要素には，インスタンスの参照が格納される。二つの変数 x，y について，x = y は，x と y が同じインスタンスを指すときに true，別のインスタンスを指すときに false となる。クラス Visitor の説明を表に示す。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "種類",
+        "説明"
+      ],
+      "rows": [
+        [
+          "Visitor(整数型: n, 文字列型: s)",
+          "コンストラクタ",
+          "no が n，name が s のインスタンスを生成する。"
+        ],
+        [
+          "no",
+          "メンバ変数（整数型）",
+          "会員番号"
+        ],
+        [
+          "name",
+          "メンバ変数（文字列型）",
+          "名前"
+        ],
+        [
+          "same(Visitor: other)",
+          "メソッド（論理型）",
+          "自分の no と other.no が等しいときに true を，等しくないときに false を返す。"
+        ]
+      ],
+      "caption": "表　クラス Visitor の説明"
+    },
+    {
+      "t": "p",
+      "text": "大域変数 roster は名簿であり，来場者のインスタンスの参照を登録した順に格納する。関数 register は，引数 v と会員番号が等しい来場者が roster に既にあるときは，何もせずに false を返す。そうでないときは，roster の末尾に v を追加して true を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム1〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: Visitor型の配列: roster ← {}   // 要素数0の配列\n\n○論理型: register(Visitor: v)\n  整数型: k\n  for (k を 1 から rosterの要素数 まで 1 ずつ増やす)\n    if ({{a}})\n      return false\n    endif\n  endfor\n  roster の末尾に v を追加する\n  return true"
+    },
+    {
+      "t": "p",
+      "text": "プログラム2の手続 main を実行した後，roster の要素数は {{b}} であり，roster の各要素が指すインスタンスの会員番号を要素番号の順に並べると {{c}} となる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム2〕"
+    },
+    {
+      "t": "code",
+      "text": "○main()\n  Visitor: v1 ← Visitor(101, \"A\")\n  Visitor: v2 ← Visitor(102, \"B\")\n  Visitor: v3 ← v1\n  Visitor: v4 ← Visitor(101, \"A\")\n  Visitor: v5\n  register(v1)\n  register(v2)\n  register(v3)\n  register(v4)\n  v3.no ← 103\n  v5 ← Visitor(103, \"C\")\n  register(v5)\n  register(v4)"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": [
+        [
+          "roster[k] = v",
+          "4",
+          "103，102，101，103"
+        ],
+        [
+          "roster[k].same(v)",
+          "3",
+          "103，102，101"
+        ],
+        [
+          "roster[k].same(v)",
+          "3",
+          "101，102，103"
+        ],
+        [
+          "roster[k] = v",
+          "3",
+          "103，102，101"
+        ],
+        [
+          "roster[k] = v",
+          "6",
+          "103，102，103，101，103，101"
+        ]
+      ],
+      "center": [
+        1
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "alg-0177",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "oop",
+  "difficulty": 2,
+  "theme": "生成のたびに大域の連番を進める整理券クラス",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "ある診療所の受付では，来院した患者に整理券を発行している。クラス Ticket は整理券を表す。Ticket 型の変数には，インスタンスの参照が格納される。大域変数 nextNo には，次に発行する整理券の番号が格納されている。クラス Ticket の説明を表に示す。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "種類",
+        "説明"
+      ],
+      "rows": [
+        [
+          "no",
+          "メンバ変数（整数型）",
+          "整理券の番号"
+        ],
+        [
+          "Ticket()",
+          "コンストラクタ",
+          "インスタンスを生成し，そのメンバ変数 no に，その時点の大域変数 nextNo の値を格納する。その後，nextNo の値を 1 増やす。"
+        ]
+      ],
+      "caption": "表　クラス Ticket の説明"
+    },
+    {
+      "t": "p",
+      "text": "手続 main を呼び出すと，{{}} の順に出力される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型: nextNo ← 1\n\n○main()\n  Ticket: a ← Ticket()\n  Ticket: b ← Ticket()\n  Ticket: c ← a\n  Ticket()   /* 生成したインスタンスの参照は，どの変数にも格納しない */\n  a ← Ticket()\n  Ticket: d ← b\n  b ← Ticket()\n  a.no，b.no，c.no，d.no，nextNo の値をこの順に出力する"
+    },
+    {
+      "t": "list",
+      "items": [
+        "4，5，1，2，6",
+        "3，4，1，2，5",
+        "4，5，4，5，6",
+        "5，7，3，6，8"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "verified"
+}

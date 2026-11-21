@@ -1,0 +1,80 @@
+{
+  "id": "alg-0238",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "search",
+  "difficulty": 3,
+  "theme": "複数のハッシュ関数とビットの配列による「登録されているか」の判定（登録していないのに「ある」と答える場合）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "メールサーバで，迷惑メールの送信元を登録した一覧を使い，届いたメールの送信元が一覧にあるかを素早く判定したい。送信元は正の整数の番号で表す。一覧の番号そのものを保存すると記憶領域を多く使うので，要素数16の論理型の配列 bits と，二つの関数 h1，h2 を使って，次の方法で登録と判定を行う。h1 と h2 は，番号から 1 〜 16 のいずれかの値（bits の要素番号）を求める関数である。"
+    },
+    {
+      "t": "box",
+      "lines": [
+        "・登録：番号 x について，bits[h1(x)] と bits[h2(x)] を両方とも true にする。",
+        "・判定：番号 x について，bits[h1(x)] と bits[h2(x)] が全て true のときは「あるかもしれない」として true を返し，一つでも false のときは「ない」として false を返す。"
+      ],
+      "caption": "図　登録と判定の方法"
+    },
+    {
+      "t": "p",
+      "text": "関数 add は番号を一つ登録し，関数 mightContain は番号を判定する。bits の要素は，最初は全て false である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 論理型の配列: bits ← {false, false, false, false, false, false, false, false,\n                            false, false, false, false, false, false, false, false}\n\n○整数型: h1(整数型: x)\n  return (x mod 16) + 1\n\n○整数型: h2(整数型: x)\n  return ((x ÷ 16 の商) mod 16) + 1\n\n○add(整数型: x)\n  bits[h1(x)] ← true\n  bits[h2(x)] ← true\n\n○論理型: mightContain(整数型: x)\n  return {{a}}"
+    },
+    {
+      "t": "p",
+      "text": "この方法では，登録した番号について mightContain は必ず true を返すが，登録していない番号でも，h1 と h2 で求めた位置が，ほかの番号の登録によって両方とも true になっていると，true を返すことがある。"
+    },
+    {
+      "t": "p",
+      "text": "add(35)，add(70)，add(100)，add(201) をこの順に呼び出した後，登録していない番号 17，52，69，98，116，140 について mightContain を呼び出すと，true を返す番号は {{b}} である。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "bits[h1(x)] and bits[h2(x)]",
+          "なし"
+        ],
+        [
+          "bits[h1(x)] and bits[h2(x)]",
+          "52，98"
+        ],
+        [
+          "bits[h1(x)] or bits[h2(x)]",
+          "52，69，98，116，140"
+        ],
+        [
+          "bits[h1(x)]",
+          "52，98，116，140"
+        ],
+        [
+          "bits[h2(x)]",
+          "52，69，98"
+        ]
+      ],
+      "center": [
+        1
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

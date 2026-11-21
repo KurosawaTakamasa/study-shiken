@@ -1,0 +1,124 @@
+{
+  "id": "alg-0249",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "oop",
+  "difficulty": 3,
+  "theme": "条件に合う値だけを返す取出し口が，元の取出し口を共有するときに消費される要素",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "クラス Source は，整数の並びから値を先頭から順に1個ずつ取り出す取出し口を表す。クラス Filter は，Source から取り出した値のうち，ある整数 m の倍数だけを返す取出し口を表す。Source 型と Filter 型の変数，及びメンバ変数 src には，インスタンスの参照が格納される。各クラスの説明を表に示す。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "種類",
+        "説明"
+      ],
+      "rows": [
+        [
+          "Source(整数型の配列: d)",
+          "Source のコンストラクタ",
+          "data が d，pos が 1 のインスタンスを生成する。"
+        ],
+        [
+          "data",
+          "Source のメンバ変数（整数型の配列）",
+          "取り出す値の並び。要素は全て1以上の整数である。"
+        ],
+        [
+          "pos",
+          "Source のメンバ変数（整数型）",
+          "次に取り出す data の要素番号"
+        ],
+        [
+          "next()",
+          "Source のメソッド（整数型）",
+          "プログラム1に示す。"
+        ],
+        [
+          "Filter(Source: s, 整数型: k)",
+          "Filter のコンストラクタ",
+          "src が s，m が k のインスタンスを生成する。"
+        ],
+        [
+          "src",
+          "Filter のメンバ変数（Source）",
+          "値を取り出す元の Source"
+        ],
+        [
+          "m",
+          "Filter のメンバ変数（整数型）",
+          "返す値の条件（m の倍数）。2以上の整数である。"
+        ],
+        [
+          "next()",
+          "Filter のメソッド（整数型）",
+          "プログラム1に示す。"
+        ]
+      ],
+      "caption": "表　クラス Source と Filter の説明"
+    },
+    {
+      "t": "p",
+      "text": "Source のメソッド next は，data の値を先頭から順に1個ずつ返し，全ての値を返し終えた後に呼び出されたときは −1 を返す。Filter のメソッド next は，src の next を呼び出して値を取り出し，m の倍数が得られたら，その値を返す。m の倍数でない値は，返さずに捨てて，次の値を取り出す。src の next が −1 を返したときは，−1 を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム1〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: next()   // クラス Source のメソッド\n  整数型: v\n  if (pos > dataの要素数)\n    return −1\n  endif\n  v ← data[pos]\n  pos ← pos + 1\n  return v\n\n○整数型: next()   // クラス Filter のメソッド\n  整数型: v ← src.next()\n  while ((v ≠ −1) and ({{a}}))\n    v ← src.next()\n  endwhile\n  return v"
+    },
+    {
+      "t": "p",
+      "text": "プログラム2の手続 main を呼び出すと，{{b}} の順に出力される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム2〕"
+    },
+    {
+      "t": "code",
+      "text": "○main()\n  Source: s ← Source({3, 4, 9, 6, 5, 12, 8, 15, 7})\n  Filter: f2 ← Filter(s, 2)\n  Filter: f3 ← Filter(s, 3)\n  f2.next() の戻り値を出力する\n  f3.next() の戻り値を出力する\n  f2.next() の戻り値を出力する\n  f3.next() の戻り値を出力する\n  f2.next() の戻り値を出力する\n  f3.next() の戻り値を出力する\n  f2.next() の戻り値を出力する"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "v mod m ≠ 0",
+          "4，9，6，12，8，15，−1"
+        ],
+        [
+          "v mod m ≠ 0",
+          "4，3，6，9，12，6，8"
+        ],
+        [
+          "v mod m ≠ 0",
+          "4，3，6，9，12，15，8"
+        ],
+        [
+          "v mod m = 0",
+          "3，4，9，5，15，7，−1"
+        ],
+        [
+          "v mod m = 0",
+          "3，4，9，5，5，8，15"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

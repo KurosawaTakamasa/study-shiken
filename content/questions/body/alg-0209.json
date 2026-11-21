@@ -1,0 +1,101 @@
+{
+  "id": "alg-0209",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "oop",
+  "difficulty": 2,
+  "theme": "範囲の外の値を受け付けない設定用のメソッドと，拒否した回数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "クラス Thermostat は，業務用の冷蔵庫の設定温度を表す。設定温度は，下限 low 以上，上限 high 以下の整数でなければならない。そこで，クラス Thermostat の外からはメンバ変数を直接は参照も変更もせず，必ずメソッドを呼び出して扱う。メソッド setTemp は，指定された温度が範囲の中のときだけ設定温度を変更し，範囲の外のときは設定温度を変更せずに，拒否した回数を1増やす。クラス Thermostat の説明を表に示す。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "種類",
+        "説明"
+      ],
+      "rows": [
+        [
+          "Thermostat(整数型: lo, 整数型: hi, 整数型: t)",
+          "コンストラクタ",
+          "low が lo，high が hi，temp が t，rejected が 0 のインスタンスを生成する。ここで，lo ≦ t ≦ hi とする。"
+        ],
+        [
+          "low，high",
+          "メンバ変数（整数型）",
+          "設定温度の下限と上限"
+        ],
+        [
+          "temp",
+          "メンバ変数（整数型）",
+          "現在の設定温度"
+        ],
+        [
+          "rejected",
+          "メンバ変数（整数型）",
+          "範囲の外の温度が指定されて，変更を拒否した回数"
+        ],
+        [
+          "setTemp(整数型: t)",
+          "メソッド（論理型）",
+          "プログラム1に示す。"
+        ],
+        [
+          "change(整数型: d)",
+          "メソッド（論理型）",
+          "プログラム1に示す。設定温度を，現在の値から d だけ変えようとする。"
+        ],
+        [
+          "getTemp()",
+          "メソッド（整数型）",
+          "temp の値を返す。"
+        ],
+        [
+          "getRejected()",
+          "メソッド（整数型）",
+          "rejected の値を返す。"
+        ]
+      ],
+      "caption": "表　クラス Thermostat の説明"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム1〕"
+    },
+    {
+      "t": "code",
+      "text": "○論理型: setTemp(整数型: t)   // クラス Thermostat のメソッド\n  if ((t ≧ low) and (t ≦ high))\n    temp ← t\n    return true\n  endif\n  rejected ← rejected + 1\n  return false\n\n○論理型: change(整数型: d)   // クラス Thermostat のメソッド\n  return setTemp(temp + d)"
+    },
+    {
+      "t": "p",
+      "text": "プログラム2の手続 main を呼び出すと，{{}} の順に出力される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム2〕"
+    },
+    {
+      "t": "code",
+      "text": "○main()\n  Thermostat: th ← Thermostat(1, 10, 5)\n  th.setTemp(12)\n  th.change(−5)\n  th.change(−4)\n  th.setTemp(10)\n  th.change(2)\n  th.change(−9)\n  th.getTemp() の戻り値と th.getRejected() の戻り値をこの順に出力する"
+    },
+    {
+      "t": "list",
+      "items": [
+        "1，3",
+        "1，2",
+        "3，2",
+        "7，5",
+        "1，1"
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

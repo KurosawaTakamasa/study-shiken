@@ -1,0 +1,80 @@
+{
+  "id": "alg-0225",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "oop",
+  "difficulty": 2,
+  "theme": "別のインスタンスの残高を自分に移すメソッド（ポイントカードの統合）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "クラス Card は，ポイントカードを表す。Card 型の変数には，インスタンスの参照が格納される。クラス Card の説明を表に示す。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "種類",
+        "説明"
+      ],
+      "rows": [
+        [
+          "Card(整数型: b)",
+          "コンストラクタ",
+          "balance が b のインスタンスを生成する。"
+        ],
+        [
+          "balance",
+          "メンバ変数（整数型）",
+          "ポイントの残高"
+        ],
+        [
+          "absorb(Card: other)",
+          "メソッド",
+          "other の残高を自分の残高に加え，other の残高を 0 にする。プログラム1に示す。戻り値はない。"
+        ]
+      ],
+      "caption": "表　クラス Card の説明"
+    },
+    {
+      "t": "p",
+      "text": "メソッド absorb は，2枚のカードを1枚にまとめるときに使う。プログラム1の中の balance は，absorb を呼び出したインスタンスのメンバ変数 balance を表す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム1〕"
+    },
+    {
+      "t": "code",
+      "text": "○absorb(Card: other)   // クラス Card のメソッド\n  balance ← balance + other.balance\n  other.balance ← 0"
+    },
+    {
+      "t": "p",
+      "text": "プログラム2の手続 main を呼び出すと，{{}} の順に出力される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム2〕"
+    },
+    {
+      "t": "code",
+      "text": "○main()\n  Card: p ← Card(300)\n  Card: q ← Card(500)\n  Card: r ← Card(200)\n  Card: s ← r\n  p.absorb(q)\n  r.absorb(s)\n  s.absorb(p)\n  p.balance と q.balance と r.balance と s.balance をこの順に出力する"
+    },
+    {
+      "t": "list",
+      "items": [
+        "0，0，800，800",
+        "0，0，1000，1000",
+        "0，0，1200，1200",
+        "0，0，400，800",
+        "800，500，1200，1200"
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

@@ -1,0 +1,76 @@
+{
+  "id": "alg-0198",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 2,
+  "theme": "1行の幅に収まるように単語の単位で折り返したときの行数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 countLines は，レシートに印字する文章が何行になるかを求める。文章は幾つかの単語を並べたもので，単語の途中では改行しない。レシートの1行には，w 文字まで印字できる。単語は，先頭のものから順に，図の規則で置く。"
+    },
+    {
+      "t": "box",
+      "lines": [
+        "・行の先頭には，単語をそのまま置く。",
+        "・行に既に単語があるときは，空白1文字を挟んで，続けて次の単語を置く。ただし，空白1文字とその単語を置くと1行の文字数が w を超えるときは，空白を置かずに改行し，次の行の先頭にその単語を置く。"
+      ],
+      "caption": "図　単語を置く規則"
+    },
+    {
+      "t": "p",
+      "text": "引数 len は，各単語の文字数を文章の先頭から順に格納した配列で，要素数は1以上である。どの単語の文字数も，1以上 w 以下である。変数 used は，今の行に既に置いた文字数（単語の間の空白を含む）を表す。関数 countLines は，全ての単語を置いたときの行数を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: countLines(整数型の配列: len, 整数型: w)\n  整数型: lines ← 1\n  整数型: used ← 0\n  整数型: i\n  for (i を 1 から lenの要素数 まで 1 ずつ増やす)\n    if (used が 0 と等しい)\n      used ← len[i]\n    elseif ({{a}})\n      used ← used + 1 + len[i]\n    else\n      lines ← lines + 1\n      used ← len[i]\n    endif\n  endfor\n  return lines"
+    },
+    {
+      "t": "p",
+      "text": "countLines({3, 2, 6, 5, 3, 3}, 12) の戻り値は {{b}} である。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "used + len[i] ≦ w",
+          "2"
+        ],
+        [
+          "used + 1 + len[i] ≦ w",
+          "3"
+        ],
+        [
+          "used + 1 + len[i] ≦ w",
+          "4"
+        ],
+        [
+          "used + 1 + len[i] < w",
+          "3"
+        ],
+        [
+          "used + 1 + len[i] < w",
+          "4"
+        ]
+      ],
+      "center": [
+        1
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

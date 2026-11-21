@@ -1,0 +1,78 @@
+{
+  "id": "alg-0229",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 3,
+  "theme": "高さの異なる壁の間にたまる水の量（左側の最大と右側の最大を先に求める）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}}，及び記述中の {{c}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "幅の等しい n 個の区画が横一列に並んでいて，左から i 番目の区画には，高さ h[i] の壁が立っている（h[i] は0以上の整数）。上から雨が降ると，水は左右にある高い壁にせき止められた分だけ区画の上にたまり，両端の区画より外側へは流れ出る。区画 i の上の水面の高さは，区画1から区画 i までの壁の高さの最大値と，区画 i から区画 n までの壁の高さの最大値のうち，どちらか一方で決まる。"
+    },
+    {
+      "t": "p",
+      "text": "例えば，h が {3, 0, 1, 2} のとき，区画2には高さ2，区画3には高さ1の水がたまり，区画1と区画4には水はたまらないので，たまる水の量の合計は 3 である。"
+    },
+    {
+      "t": "p",
+      "text": "関数 trapWater は，壁の高さを格納した整数型の配列 h（要素数は1以上）を受け取り，全ての区画にたまる水の量の合計を返す。trapWater は，区画1から区画 i までの壁の高さの最大値を leftMax[i] に，区画 i から区画 n までの壁の高さの最大値を rightMax[i] に先に求めておき，それらを使って各区画の水の量を求める。関数 max は二つの引数のうち大きい方の値を，関数 min は小さい方の値を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: trapWater(整数型の配列: h)\n  整数型: n ← hの要素数\n  整数型の配列: leftMax ← {n個の 0}\n  整数型の配列: rightMax ← {n個の 0}\n  整数型: i\n  整数型: total ← 0\n  leftMax[1] ← h[1]\n  for (i を 2 から n まで 1 ずつ増やす)\n    leftMax[i] ← max(leftMax[i − 1], h[i])\n  endfor\n  rightMax[n] ← h[n]\n  for ({{a}})\n    rightMax[i] ← max(rightMax[i + 1], h[i])\n  endfor\n  for (i を 1 から n まで 1 ずつ増やす)\n    total ← total + {{b}}\n  endfor\n  return total"
+    },
+    {
+      "t": "p",
+      "text": "正しく作成した関数 trapWater を trapWater({2, 0, 4, 1, 0, 3, 1, 2}) として呼び出すと，戻り値は {{c}} である。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": [
+        [
+          "i を n − 1 から 1 まで 1 ずつ減らす",
+          "min(leftMax[i], rightMax[i]) − h[i]",
+          "8"
+        ],
+        [
+          "i を n − 1 から 1 まで 1 ずつ減らす",
+          "min(leftMax[i], rightMax[i]) − h[i]",
+          "4"
+        ],
+        [
+          "i を n − 1 から 1 まで 1 ずつ減らす",
+          "max(leftMax[i], rightMax[i]) − h[i]",
+          "19"
+        ],
+        [
+          "i を 1 から n − 1 まで 1 ずつ増やす",
+          "min(leftMax[i], rightMax[i]) − h[i]",
+          "8"
+        ],
+        [
+          "i を n − 1 から 1 まで 1 ずつ減らす",
+          "min(leftMax[i], rightMax[i]) − h[i]",
+          "12"
+        ]
+      ],
+      "center": [
+        2
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

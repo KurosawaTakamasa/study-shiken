@@ -1,0 +1,83 @@
+{
+  "id": "alg-0191",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "recursion",
+  "difficulty": 3,
+  "theme": "互いに取り合わない位置に駒を置く方法を数える再帰（行ごとに置いて戻る）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}}，及び記述中の {{c}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "縦 n 行，横 n 列のます目の盤に，n 個の駒を置く。駒は各行に1個ずつ置き，どの二つの駒も，同じ列にも，同じ斜めの線の上にも並ばないようにする。ここで，二つの駒が同じ斜めの線の上に並ぶとは，二つの駒の行番号の差と列番号の差の絶対値が等しいことをいう（右下がりと右上がりの両方の向きを含む）。"
+    },
+    {
+      "t": "p",
+      "text": "手続 place は，このような駒の置き方が全部で何通りあるかを，大域変数 cnt に数える。place(row) は，1〜row − 1 行目に駒を置いた状態で呼び出され，row 行目の各列について，駒を置けるかどうかを関数 safe で調べる。置けるときは，駒を置いて place(row + 1) を呼び出し，戻ってきたら，その駒を取り除いてから次の列を調べる。n 行目まで駒を置けたとき（row が n より大きいとき）は，cnt を 1 増やす。"
+    },
+    {
+      "t": "p",
+      "text": "配列 pos の要素 pos[r] は，r 行目に置いた駒の列番号を表す。配列 used の要素 used[c] は，c 列目に駒が置いてあるかどうかを表す。関数 safe(row, c) は，1〜row − 1 行目に置いてある駒のどれとも，同じ列にも同じ斜めの線の上にも並ばずに，row 行 c 列に駒を置けるとき true を返す。関数 abs は，引数の絶対値を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型: n ← 4\n大域: 整数型の配列: pos ← {n個の 0}\n大域: 論理型の配列: used ← {n個の false}\n大域: 整数型: cnt ← 0\n\n○論理型: safe(整数型: row, 整数型: c)\n  整数型: r\n  if (used[c] が true と等しい)\n    return false\n  endif\n  for (r を 1 から row − 1 まで 1 ずつ増やす)\n    if ({{a}})\n      return false\n    endif\n  endfor\n  return true\n\n○place(整数型: row)\n  整数型: c\n  if (row > n)\n    cnt ← cnt + 1\n    return\n  endif\n  for (c を 1 から n まで 1 ずつ増やす)\n    if (safe(row, c) が true と等しい)\n      pos[row] ← c\n      used[c] ← true\n      place(row + 1)\n      {{b}}\n    endif\n  endfor"
+    },
+    {
+      "t": "p",
+      "text": "place(1) を呼び出すと，呼出しが終わった時点の cnt の値は {{c}} である。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": [
+        [
+          "(row − r) が (c − pos[r]) と等しい",
+          "used[c] ← false",
+          "2"
+        ],
+        [
+          "(row − r) が abs(c − pos[r]) と等しい",
+          "pos[row] ← 0",
+          "2"
+        ],
+        [
+          "(row − r) が abs(c − pos[r]) と等しい",
+          "used[c] ← false",
+          "2"
+        ],
+        [
+          "(row − r) が abs(c − pos[r]) と等しい",
+          "used[c] ← false",
+          "7"
+        ],
+        [
+          "(row − r) が abs(c − pos[r]) と等しい",
+          "pos[row] ← 0",
+          "7"
+        ],
+        [
+          "(row − r) が (c − pos[r]) と等しい",
+          "pos[row] ← 0",
+          "7"
+        ]
+      ],
+      "center": [
+        2
+      ]
+    }
+  ],
+  "optionCount": 6,
+  "status": "verified"
+}

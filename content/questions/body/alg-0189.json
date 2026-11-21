@@ -1,0 +1,72 @@
+{
+  "id": "alg-0189",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 2,
+  "theme": "最後に交換した位置まで調べる範囲を縮めるバブルソート",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 bubbleSort は，整数型の配列 data の要素を昇順に整列し，要素どうしを比べた回数を返す。while の1回の繰返し（以下，走査という）では，data[1] と data[2]，data[2] と data[3]，… の順に，data[last − 1] と data[last] まで隣り合う要素を比べ，前の要素の方が大きければ交換する。"
+    },
+    {
+      "t": "p",
+      "text": "1回の走査で最後に交換したのが data[pos] と data[pos + 1] であるとき，data[pos + 1] 以降の要素は，既に整列後の位置にある。そこで，次の走査では，data[1]〜data[pos] の範囲だけを比べる。1回も交換しなかったとき（pos が 0 のとき）は，整列が終わっているので，繰返しを終える。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: bubbleSort(整数型の配列: data)\n  整数型: last ← dataの要素数\n  整数型: j, pos, tmp\n  整数型: cnt ← 0\n  while (last > 1)\n    pos ← 0\n    for (j を 1 から last − 1 まで 1 ずつ増やす)\n      cnt ← cnt + 1\n      if (data[j] > data[j + 1])\n        tmp ← data[j]\n        data[j] ← data[j + 1]\n        data[j + 1] ← tmp\n        pos ← j\n      endif\n    endfor\n    last ← {{a}}\n  endwhile\n  return cnt"
+    },
+    {
+      "t": "p",
+      "text": "関数 bubbleSort を bubbleSort({3, 5, 2, 1, 4, 7, 6, 8}) として呼び出すと，戻り値は {{b}} である。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "pos",
+          "13"
+        ],
+        [
+          "pos",
+          "16"
+        ],
+        [
+          "pos",
+          "28"
+        ],
+        [
+          "pos + 1",
+          "13"
+        ],
+        [
+          "pos − 1",
+          "13"
+        ],
+        [
+          "last − 1",
+          "13"
+        ]
+      ],
+      "center": [
+        1
+      ]
+    }
+  ],
+  "optionCount": 6,
+  "status": "verified"
+}

@@ -1,0 +1,131 @@
+{
+  "id": "alg-0178",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "oop",
+  "difficulty": 3,
+  "theme": "利用数を数えて共有データを解放するしくみ（参照カウント）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{a}}〜{{c}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "ある画像編集ソフトでは，大きな画像のデータを複数の画面で共有し，どの画面からも使われなくなった時点でデータを解放する。クラス Buffer は共有するデータを，クラス Handle は，データを使う側が一つずつもつ利用の窓口を表す。Buffer 型と Handle 型の変数，及びメンバ変数 buf には，インスタンスの参照が格納される。各クラスの説明を表に示す。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "種類",
+        "説明"
+      ],
+      "rows": [
+        [
+          "count",
+          "Buffer のメンバ変数（整数型）",
+          "このデータを利用している窓口の数"
+        ],
+        [
+          "freed",
+          "Buffer のメンバ変数（論理型）",
+          "データを解放済みのときは true，そうでないときは false"
+        ],
+        [
+          "Buffer()",
+          "Buffer のコンストラクタ",
+          "count が 0，freed が false のインスタンスを生成する。"
+        ],
+        [
+          "buf",
+          "Handle のメンバ変数（Buffer）",
+          "この窓口が利用するデータの参照"
+        ],
+        [
+          "released",
+          "Handle のメンバ変数（論理型）",
+          "この窓口が利用を終えているときは true，そうでないときは false"
+        ],
+        [
+          "Handle(Buffer: b)",
+          "Handle のコンストラクタ",
+          "buf が b，released が false のインスタンスを生成し，b.count の値を 1 増やす。"
+        ],
+        [
+          "copy()",
+          "Handle のメソッド（Handle）",
+          "プログラム1に示す。"
+        ],
+        [
+          "release()",
+          "Handle のメソッド",
+          "プログラム1に示す。戻り値はない。"
+        ]
+      ],
+      "caption": "表　クラス Buffer と Handle の説明"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム1〕"
+    },
+    {
+      "t": "code",
+      "text": "○Handle: copy()\n  Handle: h ← Handle(buf)\n  return h\n\n○release()\n  if (released が true と等しい)\n    return\n  endif\n  released ← true\n  buf.count ← buf.count − 1\n  if (buf.count が 0 と等しい)\n    buf.freed ← true\n  endif"
+    },
+    {
+      "t": "p",
+      "text": "プログラム2の手続 main を実行し終えた時点で，x と y のうち，freed が true であるものは {{a}} である。また，x.count の値は {{b}}，y.count の値は {{c}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム2〕"
+    },
+    {
+      "t": "code",
+      "text": "○main()\n  Buffer: x ← Buffer()\n  Buffer: y ← Buffer()\n  Handle: h1 ← Handle(x)\n  Handle: h2 ← h1.copy()\n  Handle: h3 ← h2\n  Handle: h4 ← Handle(y)\n  Handle: h5 ← h4.copy()\n  Handle: h6 ← h5.copy()\n  h2.release()\n  h3.release()\n  h4.release()\n  h5.release()\n  h4 ← h6\n  h4.release()"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": [
+        [
+          "x だけ",
+          "0",
+          "1"
+        ],
+        [
+          "y だけ",
+          "1",
+          "0"
+        ],
+        [
+          "x と y",
+          "0",
+          "0"
+        ],
+        [
+          "なし",
+          "1",
+          "1"
+        ],
+        [
+          "なし",
+          "2",
+          "1"
+        ]
+      ],
+      "center": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}

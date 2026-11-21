@@ -1,0 +1,94 @@
+{
+  "id": "alg-0208",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "tree-graph",
+  "difficulty": 3,
+  "theme": "先に履修する科目の指定が一巡していないかの検査（訪問中の印を使う深さ優先探索）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "ある学校では，科目に 1 から始まる番号を付け，科目ごとに，その科目より先に履修しておく必要がある科目（先修科目）を指定している。大域変数 pre は整数型配列の配列で，pre[u] には，科目 u の先修科目の番号が格納されている。ある科目から先修科目の指定を次々にたどっていくと元の科目に戻ってしまう場合（例えば，科目1の先修科目が科目2で，科目2の先修科目が科目1である場合），それらの科目はどれも履修できない。このような指定を「一巡している」という。"
+    },
+    {
+      "t": "p",
+      "text": "関数 hasLoop は，指定が一巡している箇所があれば true を，なければ false を返す。hasLoop は，関数 visit を使って深さ優先探索で先修科目の指定をたどり，大域変数の整数型の配列 state に，科目ごとに表の印を付ける。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "state[u] の値",
+        "意味"
+      ],
+      "rows": [
+        [
+          "0",
+          "未訪問：科目 u をまだたどっていない。"
+        ],
+        [
+          "1",
+          "訪問中：visit(u) を実行している途中である（科目 u から先修科目をたどっている途中である）。"
+        ],
+        [
+          "2",
+          "訪問済み：visit(u) の実行が終わり，科目 u からたどれる範囲に一巡している箇所がないと分かっている。"
+        ]
+      ],
+      "center": [
+        0
+      ],
+      "caption": "表　state の値と意味"
+    },
+    {
+      "t": "p",
+      "text": "例えば，pre が {{2, 3}, {4}, {4}, {}} のとき hasLoop は false を返し，{{2}, {3, 4}, {}, {5}, {2}, {1}} のとき true を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型配列の配列: pre\n大域: 整数型の配列: state\n\n○論理型: hasLoop()\n  整数型: u\n  state ← {(preの要素数)個の 0}\n  for (u を 1 から preの要素数 まで 1 ずつ増やす)\n    if (state[u] が 0 と等しい)\n      if (visit(u) が true と等しい)\n        return true\n      endif\n    endif\n  endfor\n  return false\n\n○論理型: visit(整数型: u)\n  整数型: i, v\n  state[u] ← 1\n  for (i を 1 から pre[u]の要素数 まで 1 ずつ増やす)\n    v ← pre[u][i]\n    if ({{a}})\n      return true\n    endif\n    if (state[v] が 0 と等しい)\n      if (visit(v) が true と等しい)\n        return true\n      endif\n    endif\n  endfor\n  {{b}}\n  return false"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "state[v] が 0 と等しくない",
+          "state[u] ← 1"
+        ],
+        [
+          "state[v] が 0 と等しくない",
+          "state[u] ← 2"
+        ],
+        [
+          "state[v] が 1 と等しい",
+          "state[u] ← 1"
+        ],
+        [
+          "state[v] が 1 と等しい",
+          "state[u] ← 2"
+        ],
+        [
+          "state[v] が 2 と等しい",
+          "state[u] ← 1"
+        ],
+        [
+          "state[v] が 2 と等しい",
+          "state[u] ← 2"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 6,
+  "status": "verified"
+}

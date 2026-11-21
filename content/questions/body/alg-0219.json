@@ -1,0 +1,85 @@
+{
+  "id": "alg-0219",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "stack-queue",
+  "difficulty": 2,
+  "theme": "一つの配列の両端から伸びる二つのスタック（満杯の判定）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えと，記述中の {{c}} と {{d}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "要素数 n の整数型の配列 buf を，二つのスタックA，Bで共有する。スタックAは buf[1] から要素番号の大きい方へ，スタックBは buf[n] から要素番号の小さい方へ値を積む。大域変数 topA はスタックAの一番上の値の要素番号を，topB はスタックBの一番上の値の要素番号を表し，スタックAが空のときの topA は 0，スタックBが空のときの topB は n + 1 である。二つのスタックに積まれた値の個数の合計が n に達して buf に空きがないときを満杯とし，満杯のときに値を積もうとすると，値は積まずに大域変数 fail に1を加える。"
+    },
+    {
+      "t": "p",
+      "text": "関数 isFull は満杯のときに true を，それ以外のときに false を返す。手続 pushA，pushB はそれぞれスタックA，Bに x を積み，関数 popA，popB はそれぞれスタックA，Bの一番上の値を取り出して返す。popA，popB は，そのスタックが空のときには呼び出さない。取り出した値は buf から消さず，次にその位置に値を積んだときに上書きされる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム1〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型: n ← 6\n大域: 整数型の配列: buf ← {0, 0, 0, 0, 0, 0}\n大域: 整数型: topA ← 0\n大域: 整数型: topB ← n + 1\n大域: 整数型: fail ← 0\n\n○論理型: isFull()\n  return {{a}}\n\n○pushA(整数型: x)\n  if (isFull())\n    fail ← fail + 1\n  else\n    topA ← topA + 1\n    buf[topA] ← x\n  endif\n\n○pushB(整数型: x)\n  if (isFull())\n    fail ← fail + 1\n  else\n    topB ← {{b}}\n    buf[topB] ← x\n  endif\n\n○整数型: popA()\n  整数型: x ← buf[topA]\n  topA ← topA − 1\n  return x\n\n○整数型: popB()\n  整数型: x ← buf[topB]\n  topB ← topB + 1\n  return x"
+    },
+    {
+      "t": "p",
+      "text": "プログラム2の手続 main を実行した後，buf の内容は {{c}} になり，fail の値は {{d}} になる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム2〕"
+    },
+    {
+      "t": "code",
+      "text": "○main()\n  pushA(1)\n  pushA(2)\n  pushB(9)\n  pushA(3)\n  pushA(4)\n  pushB(8)\n  pushB(7)\n  popA()\n  pushB(7)\n  pushA(5)\n  popB()\n  pushA(5)\n  pushA(6)"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "rows": [
+        [
+          "topA + 1 が topB と等しい",
+          "topB + 1",
+          "{1, 2, 3, 5, 8, 9}",
+          "3"
+        ],
+        [
+          "topA + 1 が topB と等しい",
+          "topB − 1",
+          "{1, 2, 5, 7, 8, 9}",
+          "4"
+        ],
+        [
+          "topA + 1 が topB と等しい",
+          "topB − 1",
+          "{1, 2, 3, 5, 8, 9}",
+          "3"
+        ],
+        [
+          "topA + 2 が topB と等しい",
+          "topB − 1",
+          "{1, 2, 3, 5, 7, 9}",
+          "4"
+        ],
+        [
+          "topA が topB と等しい",
+          "topB − 1",
+          "{1, 2, 7, 5, 8, 9}",
+          "2"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "verified"
+}
