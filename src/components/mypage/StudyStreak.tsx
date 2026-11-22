@@ -42,11 +42,15 @@ function streakNow(state: StreakState | null): StreakView {
   return displayStreak(state, jstDate(new Date()));
 }
 
-/** 1問ずつモードへのリンク（今日まだ解いていない人への案内に使う） */
+/**
+ * 今日のおすすめ問題へのリンク（今日まだ解いていない人への案内に使う）。
+ * 2026-11-22 に、1問ずつモード（/single）から今日のおすすめ問題（/daily）に変えた（開発者の指示）。
+ * 分野を選ばずに、すぐ1問解いて連続日数をつなげられるようにするため。
+ */
 function SolveLink() {
   return (
-    <Link href="/single" className="text-sm text-navy underline">
-      1問ずつ解く
+    <Link href="/daily" className="text-sm text-navy underline">
+      今日のおすすめ問題を解く
     </Link>
   );
 }

@@ -5,7 +5,7 @@
   docs/spec/03-features.md 6章を、本物のブラウザで確かめます。
     1. ゲスト：トップページに「ログインすると記録できます」の案内が出る
     2. ログインした利用者：まだ解いていなければ「今日から…」が出る →
-       1問ずつモードで1問解く → トップページに「1日連続」「記録済み」、マイページに「最長記録：1日」が出る
+       案内のリンクから今日のおすすめ問題（/daily）で1問解く → トップページに「1日連続」「記録済み」、マイページに「最長記録：1日」が出る
     3. スマホ幅（375px）で、トップページが横にはみ出さない
 
   毎回「まだ一度も解いていない」状態から始めるため、テストの前に、この利用者の UserStats を消します。
@@ -52,9 +52,12 @@ test("ログインした利用者：1問解くと、トップページとマイ�
   await page.goto("/");
   await expect(page.getByTestId("study-streak")).toContainText("今日から連続学習を始めましょう");
 
-  // 1問ずつモードで1問解く
-  await page.goto("/single");
-  await page.getByRole("button", { name: "開始する" }).click();
+  /*
+    案内のリンクから、今日のおすすめ問題（/daily）で1問解く（2026-11-22 にリンク先を /single から /daily に変えた）。
+    /daily のログインした人の採点は submitSingle なので、1問ずつモードと同じく連続日数が記録される
+  */
+  await page.getByTestId("study-streak").getByRole("link", { name: "今日のおすすめ問題を解く" }).click();
+  await expect(page).toHaveURL(/\/daily$/);
   await page.getByRole("button", { name: "ア", exact: true }).click();
   await page.getByRole("button", { name: "解答する" }).click();
   await expect(page.getByTestId("single-verdict")).toContainText(/正解です|不正解です/);
