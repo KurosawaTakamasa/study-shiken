@@ -39,3 +39,68 @@ test("解説を開くと、正解と選択肢ごとの解説が表示される",
   await expect(first.getByText("出題のねらい")).toBeVisible();
   await expect(first.getByText("（正解）")).toBeVisible();
 });
+
+/*
+  トレース表つき解説（M11）。
+  トレース表は、解説と同じく採点のあとにだけ見せるものなので、
+  正解・解説をそのまま並べる開発用のプレビュー画面で、表示の形を確かめます
+  （結果画面・1問ずつモードも同じ ExplanationView を使う）。
+*/
+test("トレース表がある問題は、解説の中に表で表示される", async ({ page }) => {
+  await page.goto("/preview");
+  // alg-0001 のトレース表：題「reverse({1, 2, 3, 4, 5}) の交換のようす」、見出し「i」「交換する要素番号」「交換後の data」
+  const article = page.locator('article[data-question-id="alg-0001"]');
+  await article.getByText("正解と解説").click();
+  const trace = article.locator("[data-trace-table]");
+  await expect(trace.getByRole("heading", { name: "トレース表" })).toBeVisible();
+  await expect(trace.getByText("reverse({1, 2, 3, 4, 5}) の交換のようす")).toBeVisible();
+  await expect(trace.getByRole("columnheader", { name: "交換後の data" })).toBeVisible();
+  await expect(trace.getByRole("cell", { name: "{5, 4, 3, 2, 1}" })).toBeVisible();
+});
+
+test("トレース表がない問題には、トレース表の見出しを出さない", async ({ page }) => {
+  await page.goto("/preview");
+  const article = page.locator('article[data-question-id="sec-0001"]');
+  await article.getByText("正解と解説").click();
+  await expect(article.getByText("出題のねらい")).toBeVisible();
+  await expect(article.locator("[data-trace-table]")).toHaveCount(0);
+});
+
+test("スマホ幅（375px）で、長いトレース表があってもページが横にはみ出さない", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/preview");
+  // alg-0124 は列が多く、長いセル（51文字）もある表。表だけが横にスクロールすればよい
+  const article = page.locator('article[data-question-id="alg-0124"]');
+  await article.getByText("正解と解説").click();
+  const trace = article.locator("[data-trace-table]");
+  await expect(trace.locator("table")).toBeVisible();
+  /*
+    ページ全体の scrollWidth ではなく、トレース表の枠だけを確かめます。
+    /preview は320問を1ページに並べるので、ほかの問題の部品のはみ出しでも落ちてしまい、
+    トレース表のせいかどうかが分からなくなるためです。
+    確かめること：(1) 表を入れた枠の右端が画面の中にある (2) 表は枠の中で横にスクロールできる
+  */
+  const box = await trace.evaluate((el) => {
+    const scroller = el.querySelector('[role="group"]') as HTMLElement;
+    return {
+      right: el.getBoundingClientRect().right,
+      viewport: window.innerWidth,
+      scrolls: scroller.scrollWidth > scroller.clientWidth,
+    };
+  });
+  expect(box.right).toBeLessThanOrEqual(box.viewport);
+  expect(box.scrolls).toBe(true);
+});
+
+test("スマホ幅（375px）で、問題文と選択肢ごとの解説の長いパスが折り返され、ページが横にはみ出さない", async ({ page }) => {
+  // sec-0048 は、問題文の枠と選択肢カの解説に、空白のない長いパス（"/srv/map/public/" など）がある。
+  // 結果画面・1問ずつモードも同じ部品なので、ここで直っていれば、どの画面でもはみ出さない
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/preview");
+  const article = page.locator('article[data-question-id="sec-0048"]');
+  await article.getByText("正解と解説").click();
+  // 同じパスは問題文の表にもあるので、解説が開いたことは見出しで確かめる
+  await expect(article.getByRole("heading", { name: "選択肢ごとの解説" })).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  expect(overflow).toBe(false);
+});
