@@ -31,6 +31,7 @@ import { a, defineData, type ClientSchema } from "@aws-amplify/backend";
 
 import { createReport } from "../functions/create-report/resource";
 import { deleteAccount } from "../functions/delete-account/resource";
+import { getDailyQuestion } from "../functions/get-daily-question/resource";
 import { getMyStats } from "../functions/get-my-stats/resource";
 import { getStudyDiary } from "../functions/get-study-diary/resource";
 import { getQuestions } from "../functions/get-questions/resource";
@@ -42,6 +43,7 @@ import { saveSession } from "../functions/save-session/resource";
 import { saveStudyDiary } from "../functions/save-study-diary/resource";
 import { startSession } from "../functions/start-session/resource";
 import { submitAttempt } from "../functions/submit-attempt/resource";
+import { submitDailyQuestion } from "../functions/submit-daily-question/resource";
 import { submitGuestAttempt } from "../functions/submit-guest-attempt/resource";
 import { submitSingle } from "../functions/submit-single/resource";
 import { updateMySettings } from "../functions/update-my-settings/resource";
@@ -475,6 +477,30 @@ const schema = a.schema({
     .returns(a.json())
     .handler(a.handler.function(getRetryQuestions))
     .authorization((allow) => [allow.authenticated()]),
+
+  /*
+    今日のおすすめ問題（M11。2026-11-22）。ゲストも呼べる。
+    選び方は shared/daily-question.ts。ログインした人は苦手分野から、ゲストは範囲（模擬試験 第1〜3回）から日付ごとに。
+    SNS の「今日の1問」（/q）とは別のもの。
+  */
+
+  /** 今日のおすすめ問題の本文（正解・解説は含まない）。だれの分かは Lambda が sub で決める（ゲストは sub なし） */
+  getDailyQuestion: a
+    .query()
+    .returns(a.json())
+    .handler(a.handler.function(getDailyQuestion))
+    .authorization((allow) => [allow.guest(), allow.authenticated()]),
+
+  /**
+   * 今日のおすすめ問題の、ゲストの採点（記録は残さない）。今日（と昨日）のおすすめ問題でない ID は断る。
+   * ログインした人は、記録を残すため submitSingle で採点する
+   */
+  submitDailyQuestion: a
+    .mutation()
+    .arguments({ questionId: a.string().required(), chosen: a.string().required() })
+    .returns(a.json())
+    .handler(a.handler.function(submitDailyQuestion))
+    .authorization((allow) => [allow.guest(), allow.authenticated()]),
 
   /*
     誤り報告と評価（M10）。ログインユーザーだけが使える。だれの報告・評価かは、引数ではなくログイン情報（sub）で決める。

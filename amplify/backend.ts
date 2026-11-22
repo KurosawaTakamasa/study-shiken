@@ -28,6 +28,7 @@ import { createReport } from "./functions/create-report/resource";
 import { deleteAccount } from "./functions/delete-account/resource";
 import { getMyStats } from "./functions/get-my-stats/resource";
 import { getQuestions } from "./functions/get-questions/resource";
+import { getDailyQuestion } from "./functions/get-daily-question/resource";
 import { getRetryQuestions } from "./functions/get-retry-questions/resource";
 import { getReview } from "./functions/get-review/resource";
 import { getSet } from "./functions/get-set/resource";
@@ -38,6 +39,7 @@ import { saveStudyDiary } from "./functions/save-study-diary/resource";
 import { snsDailyPost } from "./functions/sns-daily-post/resource";
 import { startSession } from "./functions/start-session/resource";
 import { submitAttempt } from "./functions/submit-attempt/resource";
+import { submitDailyQuestion } from "./functions/submit-daily-question/resource";
 import { submitGuestAttempt } from "./functions/submit-guest-attempt/resource";
 import { submitSingle } from "./functions/submit-single/resource";
 import { updateMySettings } from "./functions/update-my-settings/resource";
@@ -53,6 +55,8 @@ const backend = defineBackend({
   getQuestions,
   submitSingle,
   getRetryQuestions,
+  getDailyQuestion,
+  submitDailyQuestion,
   getReview,
   getMyStats,
   updateMySettings,
@@ -113,6 +117,13 @@ const ACCESS: [typeof backend.getSet, Access][] = [
     { read: ["TABLE_QUESTION", "TABLE_QUESTION_KEY"], write: ["TABLE_ANSWER_HISTORY", "TABLE_USER_STATS"] },
   ],
   [backend.getRetryQuestions, { read: ["TABLE_QUESTION", "TABLE_ANSWER_HISTORY"], write: [] }],
+  /*
+    今日のおすすめ問題（M11）。問題を選ぶ getDailyQuestion は、正解・解説（QuestionKey）を読めない。
+    ゲストの採点の submitDailyQuestion は、正解・解説を読むが、何も保存しないので書き込みの権限はなし。
+    範囲の問題を決めるため、どちらもセット（ExamSet）を読む
+  */
+  [backend.getDailyQuestion, { read: ["TABLE_EXAM_SET", "TABLE_QUESTION", "TABLE_ANSWER_HISTORY"], write: [] }],
+  [backend.submitDailyQuestion, { read: ["TABLE_EXAM_SET", "TABLE_QUESTION", "TABLE_QUESTION_KEY"], write: [] }],
   // マイページ（M9）。正解・解説（QuestionKey）を読めるのは、見直しの getReview だけ
   [
     backend.getReview,

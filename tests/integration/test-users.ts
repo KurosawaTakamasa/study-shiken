@@ -33,7 +33,7 @@ import {
   ListUsersCommand,
 } from "@aws-sdk/client-cognito-identity-provider";
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
-import { DynamoDBDocumentClient } from "@aws-sdk/lib-dynamodb";
+import { BatchWriteCommand, DynamoDBDocumentClient, QueryCommand } from "@aws-sdk/lib-dynamodb";
 
 import { readAmplifyOutputs } from "../../scripts/lib/amplify-outputs";
 
@@ -240,4 +240,39 @@ export function sandboxTables<N extends string>(names: readonly N[]): Record<N, 
     throw new Error(`amplify_outputs.json の custom.tables に ${missing.join("・")} がありません（amplify/backend.ts の addOutput に足して、sandbox を起動し直してください）`);
   }
   return Object.fromEntries(names.map((n) => [n, tables[n]])) as Record<N, string>;
+}
+
+/**
+ * テスト用の利用者の、解答の記録（AnswerHistory）をすべて消す（今日のおすすめ問題〈M11〉のテストで、
+ * 「記録のない人」「昨日まで○問解いた人」の状態を作り直すため）。
+ * 消すのは引数の sub の記録だけ（索引で userId を指定して探す）。sandbox でなければ sandboxTables がエラーにする。
+ *
+ * @param sub テスト用の利用者の sub
+ */
+export async function clearAnswerHistory(sub: string): Promise<void> {
+  const { ddb } = adminDdb();
+  const table = sandboxTables(["AnswerHistory"]).AnswerHistory;
+  let startKey: Record<string, unknown> | undefined;
+  do {
+    const res = await ddb.send(
+      new QueryCommand({
+        TableName: table,
+        IndexName: "answerHistoriesByUserIdAndAnsweredAt",
+        KeyConditionExpression: "userId = :s",
+        ExpressionAttributeValues: { ":s": sub },
+        ProjectionExpression: "id",
+        ExclusiveStartKey: startKey,
+      }),
+    );
+    const ids = (res.Items ?? []).map((i) => i.id as string);
+    // BatchWrite（まとめて書く・消す命令）は1回に25件まで
+    for (let i = 0; i < ids.length; i += 25) {
+      await ddb.send(
+        new BatchWriteCommand({
+          RequestItems: { [table]: ids.slice(i, i + 25).map((id) => ({ DeleteRequest: { Key: { id } } })) },
+        }),
+      );
+    }
+    startKey = res.LastEvaluatedKey;
+  } while (startKey);
 }
