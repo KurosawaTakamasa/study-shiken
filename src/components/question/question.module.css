@@ -21,6 +21,14 @@
 .content {
   max-width: 880px;
   line-height: 1.95;
+  /*
+    空白のない長い英数字（例：sec-0048 の問題文のパス "/srv/map/public/"）が画面の幅より長いとき、
+    途中で折り返す。これがないと、スマホ幅でページ全体が横にはみ出す（2026-11-22 に見つけた）。
+    break-word は「その行に入りきらないときだけ」折り返すので、普通の文の見た目は変わらない。
+    表の列の幅の決め方にも影響しない（表は今までどおり .scroll の中で横にスクロールする）。
+    プログラム（.code）は white-space: pre で折り返さないので、桁はそろったまま。
+  */
+  overflow-wrap: break-word;
 }
 
 .content p {
@@ -205,6 +213,7 @@
 .expl {
   max-width: 880px;
   line-height: 1.85;
+  overflow-wrap: break-word; /* 長い英数字を折り返す理由は、上の .content と同じ */
 }
 
 .expl p {
@@ -242,6 +251,14 @@
   border: 1px solid var(--color-line);
   padding: 0.3em 0.8em;
   vertical-align: top;
+  /*
+    空白のない長い英数字（例：sec-0048 のファイルのパス「/srv/map/public/private/members.csv」）を、
+    途中で折り返せるようにする。これがないと、その文字列の長さより表を狭くできず、
+    スマホ幅でページ全体が横にはみ出す（2026-11-22 に見つけた）。
+    break-word ではなく anywhere にするのは、表の列の幅を決めるときにも「途中で折り返せる」と
+    みなされるのが anywhere だけだから（break-word では表が縮まない）。
+  */
+  overflow-wrap: anywhere;
 }
 
 .notes td:first-child {
