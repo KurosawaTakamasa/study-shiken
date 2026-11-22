@@ -122,7 +122,7 @@ type QuestionKey = {
 | `getQuestions(filter)` | query | ログインユーザー | 1問ずつモード用。分野・細かい分野・難易度で絞り、未解答 → 前回まちがえた → 前回正解の順に、先頭の10問の本文を返す（問題の数と内訳も返す）。条件は決まった値だけ受け付ける |
 | `submitSingle(questionId, chosen)` | mutation | ログインユーザー | 1問ずつモードの採点と解説。AnswerHistory・UserStats を保存 |
 | `getRetryQuestions()` | query | ログインユーザー | 間違えた（`overcome` でない）問題の本文を、まちがえたのが古い順に10問返す。採点は `submitSingle`。正解すると、その問題のまちがいの記録をすべて `overcome = true` にする |
-| `getDailyQuestion()` | query | ゲスト・ログインユーザー | 今日の1問の本文。有料会員は苦手分野から、それ以外は無料問題（2-6）から。採点は、無料問題ならゲストも `submitDailyQuestion`、それ以外は `submitSingle` |
+| `getDailyQuestion()` | query | ゲスト・ログインユーザー | 今日のおすすめ問題（画面での名前。2026-11-22）の本文。ログインした人は苦手分野から（2026-11-22 から全員。履歴が10問未満なら無料問題から）、ゲストは無料問題（2-6）から。採点は、無料問題ならゲストも `submitDailyQuestion`、それ以外は `submitSingle` |
 | `submitDailyQuestion(questionId, chosen)` | mutation | ゲスト・ログインユーザー | 今日の1問が無料問題のときの採点と解説。無料問題以外のIDは拒否 |
 | `getReview(attemptId)` | query | 本人 | 過去の受験の解答・正解・解説（AnswerHistory の `attemptId` GSI で取得）。本人の受験なら、どれでも解説つき（2026-11-16 から。それまでは、無料会員は直近1回のみで、有料セットなら得点と正誤だけだった）。解説つきのときは、**今の正解で採点し直して**表示する（問題の正解を直したあとは、提出時の得点と違って見えることがある） |
 | `getMyStats()` | query | ログインユーザー | M9 で追加。受験の履歴（新しい順）・模擬試験の得点の推移・細かい分野別と難易度別の正答率・間違えた問題（克服済みつき）。解答の記録だけでは問題の分類が分からないので、サーバーで問題の情報と合わせて集計する（2026-11-16 からは、だれにでも全部を返す） |
