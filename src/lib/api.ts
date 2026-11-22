@@ -19,6 +19,7 @@ import { fetchAuthSession } from "aws-amplify/auth";
 import { generateClient } from "aws-amplify/data";
 
 import type { Schema } from "../../amplify/data/resource";
+import type { DailyQuestionResponse } from "../../shared/daily-question";
 import type { ReportCategory, ReportRow, ReportStatus } from "../../shared/feedback";
 import type { QuestionProgress } from "../../shared/single-mode";
 import type { StreakState } from "../../shared/streak";
@@ -252,6 +253,27 @@ export type SingleResult = {
 /** 1問ずつモード・解き直しの採点 */
 export async function submitSingleAnswer(questionId: string, chosen: Choice): Promise<SingleResult> {
   const res = await client.mutations.submitSingle({ questionId, chosen }, { authMode: "userPool" });
+  return unwrap<SingleResult>(res);
+}
+
+// ---------------------------------------------------------------
+// 今日のおすすめ問題（M11）
+// ---------------------------------------------------------------
+
+/** 今日のおすすめ問題の本文を受け取る（ゲストも呼べる。正解・解説は含まない） */
+export async function fetchDailyQuestion(): Promise<DailyQuestionResponse> {
+  const res = await client.queries.getDailyQuestion({ authMode: await currentAuthMode() });
+  return unwrap<DailyQuestionResponse>(res);
+}
+
+/**
+ * 今日のおすすめ問題を採点する。
+ * ログインしている人は submitSingle（1問ずつモードと同じ。記録・連続学習日数・克服済みが残る）、
+ * ゲストは submitDailyQuestion（記録は残らない。サーバーが「今日の問題か」を確かめる）で採点する。
+ */
+export async function submitDailyAnswer(questionId: string, chosen: Choice): Promise<SingleResult> {
+  if (await isSignedIn()) return submitSingleAnswer(questionId, chosen);
+  const res = await client.mutations.submitDailyQuestion({ questionId, chosen }, { authMode: "identityPool" });
   return unwrap<SingleResult>(res);
 }
 

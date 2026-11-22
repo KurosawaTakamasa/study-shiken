@@ -43,6 +43,8 @@ const PUBLIC_PAGES: { path: string; ready: (page: Page) => Locator }[] = [
   { path: "/practice", ready: (p) => p.locator('[data-set-id="practice-01"]') },
   { path: "/sets/mock-01", ready: (p) => p.getByRole("button", { name: "開始する" }) },
   { path: "/single", ready: (p) => p.getByTestId("single-login") },
+  // 今日のおすすめ問題（M11）。ゲストにも問題が出る。問題の枠が出たら読み込み済み
+  { path: "/daily", ready: (p) => p.locator("article[data-question-id]") },
   // 法務ページ（M5 で開発者の依頼により前倒しで作成。docs/spec/07-legal.md）
   { path: "/legal/terms", ready: (p) => p.getByRole("heading", { name: "利用規約", exact: true }) },
   { path: "/legal/privacy", ready: (p) => p.getByRole("heading", { name: "プライバシーポリシー", exact: true }) },

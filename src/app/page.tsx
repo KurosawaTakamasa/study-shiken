@@ -6,7 +6,7 @@
   すぐに問題を解き始められるようにするページです。上から順に、次のまとまりを並べます。
 
     1. 名前と一言の説明、主な操作（無料の模擬試験 第1回・練習）
-    2. 連続学習日数と、受験日のカウントダウン
+    2. 連続学習日数、今日のおすすめ問題（M11）、受験日のカウントダウン
     3. 3つの出題モード（模擬試験・練習・1問ずつ）と、使い方（ログインが要るか）
     4. このサイトの特長
     5. 擬似言語を動かすページ（/playground）への案内
@@ -16,7 +16,8 @@
 
   ■ サーバーで作る部分と、ブラウザで動く部分
     このページの文章は、だれが見ても同じなので、サーバーで HTML を作ります（サーバーコンポーネント）。
-    連続学習日数（StudyStreak）とカウントダウン（ExamCountdown）だけは、ログイン状態・今日の日付などを読むため、
+    連続学習日数（StudyStreak）・今日のおすすめ問題（DailyQuestionCard）・カウントダウン（ExamCountdown）だけは、
+    ログイン状態・今日の日付などを読むため、
     ブラウザで動く部品（"use client"）です。サーバーコンポーネントの中に、そのまま置くことができます。
 
   ■ ログインが要るかどうかについて
@@ -26,6 +27,7 @@
 
 import Link from "next/link";
 
+import { DailyQuestionCard } from "@/components/daily/DailyQuestionCard";
 import { JsonLd } from "@/components/JsonLd";
 import { ExamCountdown } from "@/components/mypage/ExamCountdown";
 import { StudyStreak } from "@/components/mypage/StudyStreak";
@@ -212,11 +214,14 @@ export default function Home() {
       </PageHeader>
 
       {/*
-        2. 連続学習日数（03-features.md 6章）と受験日のカウントダウン（4-3）。トップページでは1行の形（compact）で出す。
-        連続日数を先に置くのは、「今日1問解くと○日連続」の案内で、毎日の学習のきっかけにするため
+        2. 連続学習日数（03-features.md 6章）・今日のおすすめ問題（6章。M11）・受験日のカウントダウン（4-3）。
+        連続日数とカウントダウンは、トップページでは1行の形（compact）で出す。
+        連続日数を先に置き、すぐ下に今日のおすすめ問題を置くのは、「今日1問解くと○日連続」の案内から、
+        そのまま今日の1問を解きに行けるようにして、毎日の学習のきっかけにするため
       */}
       <div className="mb-10 space-y-3">
         <StudyStreak variant="compact" />
+        <DailyQuestionCard />
         <ExamCountdown variant="compact" />
       </div>
 
