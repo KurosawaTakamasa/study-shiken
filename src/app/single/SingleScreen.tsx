@@ -31,8 +31,8 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 import type { QuestionProgress } from "../../../shared/single-mode";
 import { FontScaleSlider } from "@/components/exam/FontScaleSlider";
-import { QuestionFeedback } from "@/components/feedback/QuestionFeedback";
-import { ExplanationView } from "@/components/question/ExplanationView";
+import { AnswerButtons } from "@/components/question/AnswerButtons";
+import { AnswerFeedback } from "@/components/question/AnswerFeedback";
 import { QuestionView } from "@/components/question/QuestionView";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
@@ -45,12 +45,10 @@ import {
 } from "@/lib/api";
 import { useFontScale } from "@/lib/font-scale";
 import { useAuthStatus } from "@/lib/use-auth-status";
-import { useFeedback } from "@/lib/use-feedback";
 import { useMounted } from "@/lib/use-mounted";
 import {
   CATEGORIES,
   CATEGORY_LABELS,
-  CHOICES,
   DIFFICULTIES,
   DIFFICULTY_LABELS,
   SUB_CATEGORIES_BY_CATEGORY,
@@ -373,7 +371,15 @@ export function SingleScreen() {
                 {!chosen && <p className="mt-2 text-sm text-sub">選択肢から答えを1つ選ぶと、解答できます。</p>}
               </div>
             ) : (
-              <Feedback result={result} fontScale={fontScale} onNext={next} />
+              <AnswerFeedback
+                result={result}
+                fontScale={fontScale}
+                actions={
+                  <Button size="lg" className="w-full sm:w-auto" onClick={next}>
+                    次の問題へ
+                  </Button>
+                }
+              />
             )}
           </section>
         )}
@@ -487,113 +493,5 @@ function FilterForm({
         </div>
       </form>
     </Card>
-  );
-}
-
-/**
- * 解答ボタン（「ア」「イ」…を選択肢の数だけ並べる）。
- * 指でも押しやすいよう、1つを 56px 四方にしている（ガイドラインの最低 44px より大きめ）。
- *
- * @param props.optionCount 選択肢の数
- * @param props.chosen 選んでいる答え
- * @param props.disabled 押せないようにするか（採点のあと）
- * @param props.onChoose 押したときに呼ぶ関数
- */
-function AnswerButtons({
-  optionCount,
-  chosen,
-  disabled,
-  onChoose,
-}: {
-  optionCount: number;
-  chosen: Choice | null;
-  disabled: boolean;
-  onChoose: (c: Choice) => void;
-}) {
-  return (
-    <section aria-labelledby="single-answer-heading" className="mb-4 rounded-lg border border-line bg-paper p-3 shadow-sm sm:p-4">
-      <h2 id="single-answer-heading" className="mb-3 text-sm font-bold">
-        解答
-        <span className="ml-2 font-normal text-sub">（選択中：{chosen ?? "なし"}）</span>
-      </h2>
-      <div className="flex flex-wrap gap-2 sm:gap-3">
-        {CHOICES.slice(0, optionCount).map((c) => (
-          <button
-            key={c}
-            type="button"
-            // aria-pressed ＝ 「押された状態か」を読み上げソフトに伝える属性
-            aria-pressed={chosen === c}
-            disabled={disabled}
-            onClick={() => onChoose(c)}
-            className={`h-14 min-w-14 rounded-md border-2 px-3 text-xl font-bold transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel disabled:cursor-default ${
-              chosen === c
-                ? "border-sel bg-sel text-white"
-                : "border-line bg-white text-ink enabled:hover:border-sel enabled:hover:bg-[#f3f6fb]"
-            }`}
-          >
-            {c}
-          </button>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/**
- * 採点のあとの表示：正誤・克服済み・解説・「次の問題へ」。
- *
- * @param props.result submitSingle の結果
- * @param props.fontScale 文字の大きさ（%）
- * @param props.onNext 「次の問題へ」を押したときに呼ぶ関数
- */
-function Feedback({
-  result,
-  fontScale,
-  onNext,
-}: {
-  result: SingleResult;
-  fontScale: number;
-  onNext: () => void;
-}) {
-  // 誤り報告・評価の欄（M10）に使う「ログインしているか」と「前につけた星」
-  const feedback = useFeedback();
-  return (
-    <div className="mb-6">
-      {/*
-        正誤は、色だけでなく ◯・× の大きな記号と文字でも示す（色の見分けがつきにくい人にも伝わるように）。
-        role="status" ＝ 中身が出たときに、読み上げソフトが読んでくれる場所
-      */}
-      <div
-        role="status"
-        data-testid="single-verdict"
-        className={`mb-4 flex items-center gap-3 rounded-lg border-2 px-4 py-3 ${
-          result.correct ? "border-ok bg-green-50 text-ok" : "border-ng bg-red-50 text-ng"
-        }`}
-      >
-        <span aria-hidden="true" className="text-4xl leading-none font-bold">
-          {result.correct ? "◯" : "×"}
-        </span>
-        <div>
-          <p className="text-lg font-bold">
-            {result.correct ? "正解です" : `不正解です（正解は ${result.answer}）`}
-          </p>
-          {result.overcame && <p className="text-sm font-bold">この問題は「克服済み」になりました</p>}
-        </div>
-      </div>
-
-      <Card as="section" className="mb-4" aria-label="解説">
-        <ExplanationView questionKey={result.key} fontScale={fontScale} />
-        <QuestionFeedback
-          questionId={result.questionId}
-          access={feedback.access}
-          myScore={feedback.scores[result.questionId]}
-          onRated={feedback.setScore}
-        />
-      </Card>
-
-      <Button size="lg" className="w-full sm:w-auto" onClick={onNext}>
-        次の問題へ
-      </Button>
-    </div>
   );
 }
