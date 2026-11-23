@@ -87,7 +87,7 @@ type QuestionKey = {
 | `Report` | `id`, `userId`, `questionId`, `category`（`wrong_answer` / `unclear` / `typo` / `other`。GraphQL の enum に `-` が使えないため `_`。M10）, `comment`, `status`（`open` / `in_progress` / `done`）, `createdAt` | 本人（読む）、`admin` グループ（読む・変える） | 作成は Lambda `createReport`。`status` の変更は `admin` のみ（モデルの update の API を admin にだけ許す。create・delete の API は作らない。M10）。退会（`deleteAccount`）では消さずに `userId` を `"deleted"` に置き換える（05-operations.md 5章）。GSI：`userId`（M6。`reportsByUserId`） |
 | `Rating` | `id`＝`${sub}#${questionId}`, `userId`, `questionId`, `score`（1〜5） | 本人、`admin` | Lambda `rateQuestion`（上書き）。GSI：`userId`（M6。退会で本人の分を探して消す。`ratingsByUserId`） |
 | `StudyDiary` | `id`＝`${sub}#${date}`, `userId`, `date`（日本の日付 `YYYY-MM-DD`）, `minutes`（0〜1440。空可）, `mood`（`good` / `normal` / `hard`。空可）, `memo`（1000文字まで。空可） | 本人 | **Lambda のみ**（`saveStudyDiary`）。M15。1人1日1件（`id` に本人と日付を入れる）。本人が直接書ける認可ルールにすると、ほかの人の sub を入れた `id` を先に作られて、その人がその日の日記を書けなくなるおそれがあり、範囲の検査もサーバーで必ず通したいため（`UserSettings` と同じ理由）。GSI：`userId`＋`date`（`studyDiariesByUserIdAndDate`。1か月分を読む・退会で本人の分を探して消す） |
-| `ShareCard` | `id`（推測できないランダム値）, `mode`, `score`, `correctCount`, `total`, `streak`, `daysToExam`, `createdAt`, `ttl` | ゲスト含む全員。**`get` のみ**（`list` は許可しない） | Lambda `createShareCard` のみ |
+| `ShareCard` | `id`（推測できない値。受験ID〈ゲストはトークンの署名〉と秘密の鍵 `SHARE_TOKEN_SECRET` の HMAC。base64url の22文字。M12）, `mode`, `score`, `correctCount`, `total`, `streak`, `daysToExam`, `createdAt`, `ttl` | ゲスト含む全員。**`get` のみ**（`list` は許可しない） | Lambda `createShareCard` のみ（同じ結果は同じ `id` に上書き。2026-11-23 開発者の決定） |
 | `ProcessedStripeEvent` | `eventId`, `processedAt`, `ttl` | なし | Webhook Lambda のみ |
 | `PassPurchase` | `id`＝Checkout Session の ID, `userId`, `stripeCustomerId`, `paidAt`, `expiresBefore`, `expiresAfter` | なし | Webhook Lambda のみ（条件つき書き込み。3か月パックの二重延長を防ぐ。04-billing.md 4-2-1）。退会（`deleteAccount`）で本人の分を削除（購入の記録は Stripe 側に残る）。GSI：`userId`（M6。`passPurchasesByUserId`。`queryField(null)` で画面向けの検索 API は作らず、Lambda だけが使う） |
 | `SnsPostLog` | `id`＝`${platform}#${questionId}`, `platform`（`x` / `instagram`）, `questionId`, `postedAt`, `postId`, `type`（`question` / `answer`） | なし | SNS 投稿 Lambda `snsDailyPost` のみ（M1.5） |
@@ -131,7 +131,7 @@ type QuestionKey = {
 | `createReport(questionId, category, comment?)` / `rateQuestion(questionId, score)` | mutation | ログインユーザー | 誤り報告・評価（M10）。報告は1分に1件・1日（日本の日付）10件まで、評価は制限なし（1問1件の上書きのため）。報告は保存のあと SES で `ADMIN_NOTICE_EMAIL` に通知（送れなくても報告は受け付ける） |
 | `getMyStudyDiary(month)` | query | ログインユーザー | M15。本人の学習日記の1か月分（`month` は `YYYY-MM`。今月から、365日前を含む月まで）と、その月の日ごとの「解いた問題の数・正解の数」（`AnswerHistory` の `userId`＋`answeredAt` の索引を日本の日付の範囲で読んで求める。日記には写さない）。返り値は `{ month, entries: DiaryEntry[], daily: { date, answered, correct }[] }`（`shared/study-diary.ts`）。だれの分かは sub だけで決める |
 | `saveStudyDiary(date, minutes, mood, memo)` | mutation | ログインユーザー | M15。本人のその日の日記を丸ごと置き換える（`id`＝`${sub}#${date}`）。検査は `shared/study-diary.ts` の `parseDiaryInput`（日付は今日〜365日前、時間は0〜1440の整数、気分は3つのどれか、メモは前後の空白を除いて1000文字まで）。範囲の外は何も保存せずにエラー。時間・気分・メモが全部空なら、その日の日記を消す。返り値は保存したあとの `DiaryEntry`（消したときは `null`） |
-| `createShareCard(source)` | mutation | ログインユーザー（`attemptId`）・ゲスト（署名つきトークン） | 数値は**サーバーが保存済みの Attempt か、トークンの中身から**取る（クライアントが送った数値は使わない）。1人1時間10件まで |
+| `createShareCard(attemptId, token)` | mutation | ログインユーザー（`attemptId`。本人の受験だけ）・ゲスト（`token`＝署名つきトークン） | M12。どちらか1つを渡す。数値は**サーバーが保存済みの Attempt か、トークンの中身から**取る（クライアントが送った数値は使わない）。連続学習日数・受験日までの日数は、ログインした人だけ `UserStats`・`UserSettings` から入れる（途切れた連続日数・受験日の未設定・過ぎた受験日は空）。カードの `id` は受験ID（ゲストはトークンの署名）と秘密の鍵の HMAC で決め、**同じ結果なら同じカードを上書き**する（何回押してもカードは増えない）。そのため、はじめの案の「1人1時間10件まで」の回数の制限は置かない（2026-11-23 開発者の決定。回数を数える表が要らず、鍵を知らない人は受験ID からカードの ID を計算できない）。`ttl` は作った（上書きした）時から90日。返り値は `{ shareId, card }` |
 | `deleteAccount()` | mutation | ログインユーザー | M6 で追加。退会（05-operations.md 5章）。引数なし（消す相手はログイン情報の sub だけで決める。引数で userId を受け取ると他人を退会させる悪用ができるため）。本人のデータを削除（2026-11-16 までは、その前に Stripe の Customer に退会の印を付けて月額を即時解約していた）（`Report` は `userId` を `"deleted"` に置き換え）→ 最後に Cognito のユーザーを削除。冪等（途中で失敗しても、もう一度呼べば残りが進む）。戻り値は `{ deleted: true, deletedCounts, anonymizedReports }`（`shared/account-deletion.ts`） |
 
 テスト必須：他人の `sessionId` / `attemptId` を指定しても何も返らない。締め切りを過ぎて送られた解答が採点に使われない。
@@ -140,6 +140,7 @@ type QuestionKey = {
 
 - ゲストの結果（得点・正誤・解説）は `submitGuestAttempt` の戻り値をブラウザの `sessionStorage` に入れ、`/result/guest` で表示する（タブを閉じると消える。「ログインすると結果を保存できます」と案内）。
 - シェア用に、得点などをサーバーの秘密鍵で署名したトークン（HMAC、有効期限1時間）を返す。`createShareCard` は署名と期限を確かめてからカードを作る。これで、作った数値の偽のカードを作れないようにする。
+  - 実装（M12）：`amplify/functions/_lib/share-token.ts`。トークンは「中身（JSON を base64url にしたもの）.署名」。中身はセットID・モード・得点・正解数・問題数・期限・毎回違うランダムな値（同じ点数のゲストどうしが同じカードにならないように）。鍵は Amplify の `secret("SHARE_TOKEN_SECRET")`（`submitGuestAttempt` と `createShareCard` が同じ値を使う）。`submitGuestAttempt` の返り値に `shareToken` を足した。
 
 ### 2-6. 無料問題
 

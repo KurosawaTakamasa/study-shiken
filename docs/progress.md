@@ -24,7 +24,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] M9 マイページ … 2026-11-09（公開前に前倒し。受験日カウントダウンも M11 から前倒し）
 - [x] M10 誤り報告・評価 … 2026-11-14 完了（sandbox で結合テスト・E2E、dev で通知メール、本番に反映してゲストの E2E 45本が通過。下のメモ）
 - [x] M11 カウントダウン・連続日数・今日の1問・トレース表 … 2026-11-22 完了（連続学習日数は 2026-11-17、トレース表つき解説は 11-22 の main ジョブ27、今日のおすすめ問題は 11-22 の main ジョブ28 で本番へ。本番でログインしての表示は開発者が手で確かめる）
-- [ ] M12 SNS シェア
+- [ ] M12 SNS シェア — 2026-11-23 に実装し、sandbox で結合テスト・E2E まで通過。残りは dev・本番への反映と、X に URL を貼ったときのカードの表示の確認
 - [ ] M13 PWA
 - [ ] ~~M14 X 自動配信~~（M1.5 に移動）
 - [ ] M15 学習日記 — 2026-11-21 に設計（仕様：03-features.md 11章）。バックエンドと画面を実装済み。sandbox に反映し、結合テスト・ログインの E2E も通過（2026-11-21）。要確認 D1〜D6 は案のとおりに決定、日記の欄はマイページのいちばん下に移した（2026-11-21 開発者の返事）。本番に反映済み（2026-11-21 main ジョブ26）。本番の PITR・Lambda の環境変数も確認済み（2026-11-22）。残りは本番でログインしての手の確認
@@ -769,6 +769,19 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - 本番に反映（2026-11-22 開発者の指示）：dev のビルド（ジョブ75）が成功し、dev のサイトでゲストの E2E 97本が通過（スキップ1本はログインを使うテスト）。main に c425d61 まで早送り（main ジョブ29、成功）。本番でもゲストの E2E 97本が通過し、新しい文言と sitemap の更新日（kamoku-b-trace が 2026-11-22）を確かめた。`npm run seo:indexnow` で30件を送信（200）。
 - 残り（開発者）：Search Console で sitemap の再送信。
 
+## 2026-11-23 M12 SNS シェア
+
+- 決定（2026-11-23 開発者）：（1）同じ結果は同じカード（カードの ID を受験ID〈ゲストはトークンの署名〉と秘密の鍵の HMAC で決める。「1人1時間10件」はやめる）（2）画像は横長 1200×630 の1種類だけ（3）シェアのボタンは模擬試験・練習の結果画面だけ。03-features.md 7-1・7-2、02-data-model.md（ShareCard・createShareCard・2-5）に記録。
+- バックエンド：`amplify/functions/_lib/share-token.ts`（署名つきトークン・カードの ID）、Lambda `createShareCard`、`submitGuestAttempt` が `shareToken` を返す、ShareCard の TTL（`ttl`、90日。全環境）、`backend.ts` の権限（Attempt・UserStats・UserSettings を読み、ShareCard を書くだけ）。
+- 画面：結果画面の「結果をシェアする」（`src/components/result/ShareResult.tsx`。カードを作る → 画像・書き直せる文面・X に投稿する〈intent URL のリンク〉・画像を保存〈Web Share API か、ダウンロード〉）、`/share/[shareId]`（カードのページ。OGP・noindex）、`/share/[shareId]/image`（PNG。`src/lib/share-image.tsx`）。サーバー側でカードを読むのは `src/lib/share-cards.ts`（adapter-nextjs の `createServerRunner`、`nextServerContext: null` でゲストの権限。このアプリで初めてのサーバー側の Amplify Data）。
+- テスト：単体テスト 859本通過（`shared/share-card.test.ts`・`share-token.test.ts` を追加）。lint・build 通過。`npx ampx sandbox --once` で反映（約3分）。結合テスト 103本すべて通過（`tests/integration/share-card.test.ts` 12本を追加：トークンでカードを作る・同じ結果は同じカード・書き換えたトークン〈得点・期限〉は断られる・ほかの人の受験ID は断られる・userId がなく ttl は90日・list と書き込みの API がない）。E2E（share・exam・smoke・a11y・diary）すべて通過。カードの画像は目で確かめた。
+- ない ID のシェアのページは、HTML を少しずつ送る作りなので状態コードは 200 のまま（「ページが見つかりません」と noindex を出す。/q と同じ）。画像は 404。
+- サーバー側で Amplify を呼ぶと、内部で毎回違う値（randomUUID）を作るため、Next.js が前もって作ろうとしてエラーを出した。`getShareCard` の最初に `connection()` を置いて直した。
+- 開発者が dev・main のブランチにも `SHARE_TOKEN_SECRET` を登録した（2026-11-23。値は環境ごとに別）。
+- 手元の Playwright のブラウザがまた消えていたので、`npx playwright install chromium` で入れ直した。
+- sandbox の `SHARE_TOKEN_SECRET` は開発者が登録した（2026-11-23）。
+- sandbox の secret の一覧にあった、名前がランダムな文字列の secret（`FRmnNOSpJuFo0Vua6GmQ7TLew`）を、開発者の指示で消した（2026-11-23）。
+
 ## 次にやること（2026-11-22 の作業の終わり）
 
-- M12 SNS シェア：計画を示したところで止めた。決めてもらうこと（1）カードの件数制限を「同じ結果は同じカード（ID を受験ID・トークンと秘密の鍵から決める）」で代えるか、仕様どおり1人1時間10件にするか（2）Instagram 用の画像を X と同じ横長にするか、縦長も作るか（3）シェアできるのを模擬試験・練習の結果画面だけにするか。開発者の手作業として、秘密の鍵 `SHARE_TOKEN_SECRET` の登録が要る。
+- M12 SNS シェア：sandbox で確認済み（上の 2026-11-23 の節）。次は dev に push してビルド・ゲストの E2E → main に反映 → 本番で X に URL を貼り、カードの画像が出るかを確かめる。
