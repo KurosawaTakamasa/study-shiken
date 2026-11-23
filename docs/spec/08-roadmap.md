@@ -161,7 +161,7 @@
 | M10 | 誤り報告・評価、管理画面、管理者へのメール通知 | 03-features.md 5 |
 | M11 | ~~受験日カウントダウン~~（M9 で作成済み）、連続学習日数、今日の1問（`getDailyQuestion`、`submitDailyQuestion`）、トレース表つき解説 | 03-features.md 4-3, 6 |
 | M12 | SNS シェア（結果カード、`createShareCard`〈署名つきトークン〉、`/share/[shareId]` の OGP、X、Instagram 用の保存） | 03-features.md 7, 02-data-model.md 2-5 |
-| M13 | PWA | 03-features.md 8 |
+| M13 | ~~PWA~~（2026-11-23 開発者の決定で取りやめ。PC で操作する前提のため） | 03-features.md 8 |
 | M14 | （M1.5 に移動） | — |
 | M15 | 学習日記（2026-11-21 開発者の決定。ログインした人だけ、本人だけが読み書き。勉強した時間・その日に解いた問題の自動の記録・気分・メモ。マイページのカレンダーと、結果画面からのリンク） | 03-features.md 11, 02-data-model.md 2-2・2-4 |
 
