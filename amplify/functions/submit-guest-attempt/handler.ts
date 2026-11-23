@@ -4,7 +4,7 @@
   ================================================================
   だれが呼べるか：ゲスト・ログインユーザー
   受け取るもの：セットID、解答、かかった時間（秒。表示用）
-  返すもの：採点結果、問題本文、正解・解説
+  返すもの：採点結果、問題本文、正解・解説、シェア用の署名つきトークン（shareToken。M12）
 
   M1 の Server Action（src/app/exam/actions.ts の gradeGuestAttempt）を置き換えるものです。
   2026-11-16 に有料プランをやめ、すべてのセットを無料にしました。ただし、ゲストが解けるのは
@@ -13,7 +13,12 @@
   ログインしている人は、ふだんは submitAttempt を使いますが、この API を呼んでもかまわないので、どの回も採点します。
 
   ゲストの時間の管理はブラウザで行い、結果も保存しないので、ここでは締め切りを確かめません
-  （02-data-model.md 2-7 の最後）。シェア用の署名つきトークン（2-5）は M12 で足します。
+  （02-data-model.md 2-7 の最後）。
+
+  ■ シェア用の署名つきトークン（M12。02-data-model.md 2-5）
+    ゲストの結果はサーバーに保存しないので、あとで結果カード（createShareCard）を作るときに
+    「本当にその点数だったか」を確かめられません。そこで、採点した結果の数値に秘密の鍵で署名したトークンを一緒に返し、
+    createShareCard はその署名を確かめてからカードを作ります（_lib/share-token.ts）。
 */
 
 import { parseAnswers } from "../../../shared/answers";
@@ -22,6 +27,7 @@ import type { Schema } from "../../data/resource";
 import { getBodies, getExamSet, getKeys } from "../_lib/db";
 import { gradeSet } from "../_lib/grading";
 import { subOf } from "../_lib/identity";
+import { shareSecret, signShareToken } from "../_lib/share-token";
 
 /** かかった時間（表示用）の上限。1日を超える値は1日にする */
 const MAX_DURATION_SEC = 24 * 60 * 60;
@@ -41,6 +47,14 @@ export const handler: Schema["submitGuestAttempt"]["functionHandler"] = async (e
   const sec = event.arguments.durationSec;
   const durationSec = typeof sec === "number" && Number.isFinite(sec) ? Math.min(Math.max(0, sec), MAX_DURATION_SEC) : 0;
 
+  const now = new Date();
+  // 結果の数値（採点したこの Lambda が求めた値）に署名する。期限は1時間
+  const shareToken = signShareToken(
+    { setId: set.id, mode: result.mode, score: result.score, correctCount: result.correctCount, total: result.total },
+    shareSecret(),
+    now,
+  );
+
   return {
     setId: set.id,
     title: set.title,
@@ -48,6 +62,7 @@ export const handler: Schema["submitGuestAttempt"]["functionHandler"] = async (e
     bodies,
     keys,
     durationSec,
-    submittedAt: new Date().toISOString(),
+    submittedAt: now.toISOString(),
+    shareToken,
   };
 };

@@ -25,6 +25,7 @@ import { NOREPLY_EMAIL, SITE_ORIGIN } from "../shared/brand";
 import { auth } from "./auth/resource";
 import { data } from "./data/resource";
 import { createReport } from "./functions/create-report/resource";
+import { createShareCard } from "./functions/create-share-card/resource";
 import { deleteAccount } from "./functions/delete-account/resource";
 import { getMyStats } from "./functions/get-my-stats/resource";
 import { getQuestions } from "./functions/get-questions/resource";
@@ -66,6 +67,7 @@ const backend = defineBackend({
   snsDailyPost,
   getStudyDiary,
   saveStudyDiary,
+  createShareCard,
 });
 
 /** データモデルのテーブル（モデルの名前 → テーブル） */
@@ -88,6 +90,7 @@ const TABLE_ENV = {
   TABLE_RATING: "Rating",
   TABLE_SNS_POST_LOG: "SnsPostLog",
   TABLE_STUDY_DIARY: "StudyDiary",
+  TABLE_SHARE_CARD: "ShareCard",
 } as const;
 type TableEnv = keyof typeof TABLE_ENV;
 
@@ -157,6 +160,15 @@ const ACCESS: [typeof backend.getSet, Access][] = [
   */
   [backend.getStudyDiary, { read: ["TABLE_STUDY_DIARY", "TABLE_ANSWER_HISTORY"], write: [] }],
   [backend.saveStudyDiary, { read: [], write: ["TABLE_STUDY_DIARY"] }],
+  /*
+    SNS シェア（M12。03-features.md 7章）。結果カードの数値を、本人の受験の記録（Attempt）から取り、
+    連続学習日数（UserStats）と受験日（UserSettings）を読む。書けるのはカード（ShareCard）だけ。
+    問題・正解・解答の記録は読めない（カードには要らないため）
+  */
+  [
+    backend.createShareCard,
+    { read: ["TABLE_ATTEMPT", "TABLE_USER_STATS", "TABLE_USER_SETTINGS"], write: ["TABLE_SHARE_CARD"] },
+  ],
   /*
     退会（M6）。本人のデータを消すので、利用者のデータのテーブルすべてに読み書き（消す・書き換える）の権限が要る。
     問題・正解・セットのテーブル（Question・QuestionKey・ExamSet）は読めない（退会には不要なため）。
@@ -349,6 +361,19 @@ if (backendType === "branch" && backendName === "main") {
 }
 
 /*
+  ■ シェアのカード（ShareCard）の自動削除：DynamoDB の TTL（M12。02-data-model.md 2-1）
+    TTL（Time To Live）＝ 項目の決まった値（ここでは ttl。1970年からの秒数）の時刻を過ぎたら、
+    DynamoDB が自動で消してくれるしくみ。消すための処理を自分で動かさなくてよく、消すのに料金もかからない。
+    カードは作って（上書きして）から90日で消えるように、createShareCard が ttl を入れる。
+    消えるのは時刻を過ぎてから数日以内で、すぐではない（画面で期限を確かめる必要は今はない）。
+    書き方は Amplify Gen 2 の公式ドキュメント（上の PITR と同じページ）のとおり。どの環境でも有効にする。
+*/
+backend.data.resources.cfnResources.amplifyDynamoDbTables.ShareCard.timeToLiveAttribute = {
+  attributeName: "ttl",
+  enabled: true,
+};
+
+/*
   投入スクリプト（scripts/seed.ts）と、sandbox の結合テスト（tests/integration）がテーブル名を知れるように、
   amplify_outputs.json に出力します。
 */
@@ -385,6 +410,8 @@ backend.addOutput({
       Rating: tables.Rating.tableName,
       // 学習日記（M15）の結合テストで、テストの前後に日記を消す・本人以外の分が読めないことを確かめるために使う
       StudyDiary: tables.StudyDiary.tableName,
+      // SNS シェア（M12）の結合テストで、カードの中身（userId がない・ttl がある）を確かめ、後片付けするために使う
+      ShareCard: tables.ShareCard.tableName,
     },
   },
 });

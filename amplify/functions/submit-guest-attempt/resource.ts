@@ -8,8 +8,9 @@
     別のまとまりにすると「お互いがお互いを必要とする」循環参照になり、デプロイできなくなるため
     （docs/spec/02-data-model.md 2-3）
   - 読み書きできるテーブルと、その名前（環境変数）は amplify/backend.ts で、必要なものだけ渡す
+  - SHARE_TOKEN_SECRET … シェア用のトークンに署名する秘密の鍵（M12。amplify/functions/create-share-card/resource.ts の説明）
 */
-import { defineFunction } from "@aws-amplify/backend";
+import { defineFunction, secret } from "@aws-amplify/backend";
 
 export const submitGuestAttempt = defineFunction({
   name: "submitGuestAttempt",
@@ -17,4 +18,7 @@ export const submitGuestAttempt = defineFunction({
   runtime: 24,
   timeoutSeconds: 15,
   resourceGroupName: "data",
+  environment: {
+    SHARE_TOKEN_SECRET: secret("SHARE_TOKEN_SECRET"),
+  },
 });

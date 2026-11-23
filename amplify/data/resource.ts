@@ -30,6 +30,7 @@
 import { a, defineData, type ClientSchema } from "@aws-amplify/backend";
 
 import { createReport } from "../functions/create-report/resource";
+import { createShareCard } from "../functions/create-share-card/resource";
 import { deleteAccount } from "../functions/delete-account/resource";
 import { getDailyQuestion } from "../functions/get-daily-question/resource";
 import { getMyStats } from "../functions/get-my-stats/resource";
@@ -303,7 +304,9 @@ const schema = a.schema({
 
   /**
    * シェア用のカード（M12）。だれでも id を指定して1件読める（get）が、一覧（list）は作らない。
-   * 一覧を許すと、ほかの人のカードを順番に見られてしまうため。userId は公開されるので持たない
+   * 一覧を許すと、ほかの人のカードを順番に見られてしまうため。userId は公開されるので持たない。
+   * 書くのは Lambda createShareCard だけ。id は受験ID（ゲストはトークンの署名）と秘密の鍵から決める
+   * （同じ結果は同じカード。amplify/functions/_lib/share-token.ts）
    */
   ShareCard: a
     .model({
@@ -313,7 +316,7 @@ const schema = a.schema({
       total: a.integer().required(),
       streak: a.integer(),
       daysToExam: a.integer(),
-      ttl: a.integer(), // この時刻（秒）を過ぎたら DynamoDB が自動で消す（TTL の設定は M12）
+      ttl: a.integer(), // この時刻（秒）を過ぎたら DynamoDB が自動で消す（TTL の設定は amplify/backend.ts）
     })
     .disableOperations(["mutations", "subscriptions", "list"])
     .authorization((allow) => [allow.guest().to(["read"]), allow.authenticated().to(["read"])]),
@@ -559,6 +562,19 @@ const schema = a.schema({
     .returns(a.json())
     .handler(a.handler.function(saveStudyDiary))
     .authorization((allow) => [allow.authenticated()]),
+
+  /*
+    SNS シェアの結果カードを作る（M12。03-features.md 7章）。attemptId（ログインした本人の受験）か
+    token（ゲストの採点で受け取った署名つきトークン）の、どちらか1つを渡す。
+    カードの数値は Lambda がサーバーの記録・トークンの中身から取り、画面からは受け取らない。
+    返り値は { shareId, card }
+  */
+  createShareCard: a
+    .mutation()
+    .arguments({ attemptId: a.string(), token: a.string() })
+    .returns(a.json())
+    .handler(a.handler.function(createShareCard))
+    .authorization((allow) => [allow.guest(), allow.authenticated()]),
 
   /*
     退会（M6。05-operations.md 5章）。引数はなし。消す相手は Lambda がログイン情報（sub）だけで決める

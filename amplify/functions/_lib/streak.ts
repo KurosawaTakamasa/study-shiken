@@ -31,7 +31,7 @@ import { ddb, tableName } from "./db";
  * @param sub 本人の sub（Cognito の利用者ID）
  * @returns 保存されている値。まだ解いたことがなければ null
  */
-async function readStreak(sub: string): Promise<StreakState | null> {
+export async function readStreak(sub: string): Promise<StreakState | null> {
   const res = await ddb.send(
     new GetCommand({
       TableName: tableName("TABLE_USER_STATS"),
