@@ -21,6 +21,7 @@ import { generateClient } from "aws-amplify/data";
 import type { Schema } from "../../amplify/data/resource";
 import type { DailyQuestionResponse } from "../../shared/daily-question";
 import type { ReportCategory, ReportRow, ReportStatus } from "../../shared/feedback";
+import type { ShareCardContent } from "../../shared/share-card";
 import type { QuestionProgress } from "../../shared/single-mode";
 import type { StreakState } from "../../shared/streak";
 import type { DiaryEntry, StudyDiaryMonth } from "../../shared/study-diary";
@@ -86,6 +87,26 @@ export async function submitGuest(setId: string, answers: (Choice | null)[], dur
     { authMode: await currentAuthMode() },
   );
   return unwrap<GuestResult>(res);
+}
+
+/** createShareCard の返り値（M12） */
+export type CreatedShareCard = {
+  /** カードの ID。/share/<ID> がシェアのページになる */
+  shareId: string;
+  /** カードの中身（サーバーが、保存済みの結果かトークンから作ったもの） */
+  card: ShareCardContent;
+};
+
+/**
+ * SNS シェアの結果カードを作る（M12。同じ結果なら、何回呼んでも同じカード）。
+ * ログインした人は受験ID、ゲストは採点のときに受け取ったトークンを渡す。
+ * 点数などの数値は渡さない（サーバーが記録やトークンから取る。画面の値は書き換えられるため）。
+ *
+ * @param source { attemptId } か { token } のどちらか
+ */
+export async function createShareCard(source: { attemptId: string } | { token: string }): Promise<CreatedShareCard> {
+  const res = await client.mutations.createShareCard(source, { authMode: await currentAuthMode() });
+  return unwrap<CreatedShareCard>(res);
 }
 
 /** startSession の返り値 */

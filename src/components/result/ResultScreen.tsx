@@ -11,6 +11,7 @@
     - 問題番号ごとの正誤一覧（押すと、その問題の解説へ移動）
     - 全問の解説。「不正解の問題だけ」に絞り込める。「問題文を見る」で問題と解説を並べて表示
     - （ログインした人の結果だけ）「日記に書く」のリンク。マイページの学習日記（M15）で、提出した日を開く
+    - 「結果をシェアする」の欄（M12。ShareResult.tsx）。X への投稿と、Instagram 用の画像の保存
 
   ゲストの結果（/result/guest）と、ログインユーザーの結果（/result/<受験ID>）の両方で使います。
   結果を手に入れる場所は、次の順です。
@@ -40,6 +41,7 @@ import { FontScaleSlider } from "@/components/exam/FontScaleSlider";
 import { QuestionFeedback } from "@/components/feedback/QuestionFeedback";
 import { ExplanationView } from "@/components/question/ExplanationView";
 import { QuestionView } from "@/components/question/QuestionView";
+import { ShareResult } from "@/components/result/ShareResult";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice, PageHeader } from "@/components/ui/Card";
 import { fetchReview } from "@/lib/api";
@@ -258,6 +260,12 @@ function ResultView({ data }: { data: ResultData }) {
       )}
 
       <ScoreCard result={result} durationSec={data.durationSec} />
+
+      {/*
+        SNS シェア（M12）。ログインした人は受験ID、ゲストは採点のときに受け取ったトークンでカードを作る。
+        ゲストの結果に shareToken があるのは、提出したタブ（sessionStorage）の結果だけ
+      */}
+      <ShareResult attemptId={attemptId} shareToken={"shareToken" in data ? data.shareToken : undefined} />
 
       {/* 分野別 */}
       <section className="mb-8" aria-labelledby="stat-title">

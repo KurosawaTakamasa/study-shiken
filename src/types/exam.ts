@@ -26,6 +26,12 @@ export type GuestResult = {
   keys: QuestionKey[]; //   出題順の正解・解説
   durationSec: number; //   かかった時間（秒）
   submittedAt: string; //   提出した日時（ISO 形式の文字列。例："2026-11-08T09:00:00.000Z"）
+  /**
+   * SNS シェア用の署名つきトークン（M12。ゲストの採点だけが返す）。
+   * 結果カードを作る createShareCard に渡すと、サーバーがこの署名を確かめてから、中の数値でカードを作る。
+   * ログインユーザーの結果（submitAttempt・getReview）には付かない（受験ID でカードを作るため）。
+   */
+  shareToken?: string;
 };
 
 /** ログインユーザーの採点結果。Lambda submitAttempt の返り値（結果は DB にも保存されている） */
