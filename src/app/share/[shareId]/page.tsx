@@ -10,9 +10,9 @@
     カードには userId・名前・メールアドレスを保存していません（amplify/data/resource.ts の ShareCard）。
     このページに出るのは、モード・点数・正解数・連続学習日数・受験日までの日数だけです。
 
-  ■ 検索には出さない（noindex）
+  ■ 検索には出さない（noindex, follow）
     人ごとの結果のページは中身が薄く、数も増えていくので、検索には出しません（src/lib/seo.ts）。
-    noindex でも、X などが OGP を読むのには影響しません。
+    noindex でも、X などが OGP を読むのには影響しません。ページの中のリンクは、検索エンジンにたどってもらいます（follow）。
 
   ■ 見に来たときに読む
     カードの ID はシェアのたびに作られる値で、ビルドのときには分かりません。また、同じカードが上書きされて
@@ -28,7 +28,7 @@ import { SITE_NAME } from "../../../../shared/brand";
 import { correctRate, SHARE_IMAGE_SIZE, SHARE_MODE_LABEL, shareHeadline } from "../../../../shared/share-card";
 import { LinkButton } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/Card";
-import { NOINDEX } from "@/lib/seo";
+import { NOINDEX, NOINDEX_FOLLOW } from "@/lib/seo";
 import { getShareCard } from "@/lib/share-cards";
 
 /**
@@ -47,7 +47,11 @@ export async function generateMetadata({ params }: PageProps<"/share/[shareId]">
   return {
     title,
     description,
-    robots: NOINDEX,
+    /*
+      検索には出さないが、ページの中のリンク（模擬試験・練習・トップ）はたどってもらう（2026-11-23 の SEO の更新）。
+      X などから来た検索エンジンが、このページからサイトの中へ進めるようにするため。
+    */
+    robots: NOINDEX_FOLLOW,
     // ページで openGraph を書くと、レイアウトの openGraph は丸ごと置き換わるので、サイト名なども書く（/q/[questionId] と同じ）
     openGraph: { type: "website", siteName: SITE_NAME, locale: "ja_JP", url: path, title, description, images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [image] },
