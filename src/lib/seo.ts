@@ -24,7 +24,7 @@
 
 import type { Metadata } from "next";
 
-import { SITE_NAME, SITE_ORIGIN } from "@/lib/brand";
+import { AUTHOR_TITLE, SITE_NAME, SITE_ORIGIN } from "@/lib/brand";
 
 /**
  * 検索に出したいページの metadata を作る。
@@ -62,6 +62,7 @@ export const SITEMAP_PAGES: { path: string; priority: number }[] = [
   { path: "/articles", priority: 0.7 },
   { path: "/playground", priority: 0.7 },
   { path: "/q", priority: 0.7 }, // 今日の1問の一覧（2026-11-16）。配信した問題のページへの入口
+  { path: "/about", priority: 0.3 }, // 運営者について（2026-11-23）
   { path: "/legal/terms", priority: 0.2 },
   { path: "/legal/privacy", priority: 0.2 },
 ];
@@ -87,4 +88,23 @@ export const ORGANIZATION = {
   name: SITE_NAME,
   url: `${SITE_ORIGIN}/`,
   logo: `${SITE_ORIGIN}/icon.png`,
+};
+
+/**
+ * 構造化データに書く「記事の書き手（Person）」（2026-11-23 の SEO の更新）。
+ *
+ * ■ なぜ書き手を書くのか
+ *   Google は、だれがどんな経験をもとに書いたかを、ページの信頼性を判断する材料の1つにしています。
+ *   以前は、記事の著者（author）にサイトの運営者（ORGANIZATION）を書いていましたが、
+ *   「専門学校で試験の授業を担当している教員が書いた」ことが伝わるよう、人（Person）にしました。
+ * ■ 名前は出さない（開発者の決定）
+ *   name には肩書きの代わりの呼び名（「スタディしけん 運営者」）を書き、jobTitle に肩書きを書きます。
+ *   url は運営者のページ（/about）で、そこに同じ肩書きと、このサイトの作り方を書いています。
+ */
+export const AUTHOR = {
+  "@type": "Person",
+  "@id": `${SITE_ORIGIN}/about#author`,
+  name: `${SITE_NAME} 運営者`,
+  jobTitle: AUTHOR_TITLE,
+  url: `${SITE_ORIGIN}/about`,
 };

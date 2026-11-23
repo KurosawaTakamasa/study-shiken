@@ -79,5 +79,12 @@ export const LEGAL_ESTABLISHED = "2026年11月10日";
  */
 export const LEGAL_REVISED = "2026年11月16日";
 
+/**
+ * 記事の書き手・運営者の肩書き（2026-11-23 開発者の決定）。
+ * 記事と運営者のページ（/about）には、名前は出さずに、この肩書きだけを出す。
+ * 検索エンジン（Google）は、書いた人の経験や専門性を、ページの信頼性を判断する材料の1つにしているため。
+ */
+export const AUTHOR_TITLE = "専門学校で情報処理技術者試験の授業を担当する教員";
+
 /** 運営者（運営責任者）の氏名 */
 export const OPERATOR_NAME = "黒澤崇将";

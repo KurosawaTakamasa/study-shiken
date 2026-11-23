@@ -9,6 +9,7 @@
     3. 記事の中の案内のボタンから、無料の模擬試験 第1回の開始画面へ進める
     4. sitemap.xml に記事の URL が載っている
     5. トップページとフッターから、記事へ行ける
+    7. 運営者のページ（/about）に肩書きがあり、名前は出ない。記事の末尾の「この記事を書いた人」と構造化データの著者（2026-11-23）
     6. 記事の最後に、配信した「今日の1問」へのリンクが並び、押すと問題ページが開く（2026-11-18 の SEO の更新：内部リンク）。
        記事に分野を書いてあれば、その分野の問題が並ぶ（まだ配信していなければ、分野を問わず新しいもの）。説明の文に出る分野も、並んだ問題の分野と合う
 
@@ -17,6 +18,7 @@
 import { expect, test } from "@playwright/test";
 
 import queueJson from "../../content/sns/queue.json";
+import { AUTHOR_TITLE, OPERATOR_NAME } from "../../shared/brand";
 import { jstDate } from "../../shared/date";
 import { deliveredSnsItems, isPostableStatus, snsQueueSchema } from "../../shared/sns";
 import { SNS_BODIES } from "../../shared/sns-bodies";
@@ -77,10 +79,39 @@ for (const a of ARTICLES) {
     expect(types.filter((t) => t === "Article")).toHaveLength(1);
     expect(types.filter((t) => t === "BreadcrumbList")).toHaveLength(1);
 
+    // 書き手（2026-11-23）：本文の末尾に肩書きと運営者のページへのリンク、構造化データの著者は Person（名前は出さず肩書き）
+    const author = page.locator("section", { has: page.getByRole("heading", { name: "この記事を書いた人" }) });
+    await expect(author).toContainText(AUTHOR_TITLE);
+    await expect(author.getByRole("link", { name: "運営者について" })).toHaveAttribute("href", "/about");
+    const articleLd = await page
+      .locator('script[type="application/ld+json"]')
+      .evaluateAll((scripts) => scripts.map((s) => JSON.parse(s.textContent ?? "{}")).find((d) => d["@type"] === "Article"));
+    expect(articleLd.author).toMatchObject({ "@type": "Person", jobTitle: AUTHOR_TITLE });
+    expect(articleLd.author.name).not.toContain(OPERATOR_NAME);
+
     // 検索に出すページなので、noindex は付いていない
     await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
   });
 }
+
+/*
+  運営者のページ（2026-11-23 の SEO の更新）。肩書きだけを出し、名前は出さない（開発者の決定）。
+  フッターから行け、sitemap.xml にも載る。
+*/
+test("運営者のページ：肩書きがあり、名前は出ず、フッターと sitemap.xml から行ける", async ({ page, request }) => {
+  await page.goto("/");
+  await page.getByRole("contentinfo").getByRole("link", { name: "運営者について" }).click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(page.getByRole("heading", { level: 1, name: "運営者について" })).toBeVisible();
+  // getByRole は見えている要素だけを探す（Next.js 16 は、移る前のページを見えない形で残すため。daily.spec.ts と同じ）
+  await expect(page.getByRole("main")).toContainText(AUTHOR_TITLE);
+  await expect(page.getByRole("main")).not.toContainText(OPERATOR_NAME);
+  const types = await page
+    .locator('script[type="application/ld+json"]')
+    .evaluateAll((scripts) => scripts.map((s) => JSON.parse(s.textContent ?? "{}")["@type"]));
+  expect(types).toContain("AboutPage");
+  expect(await (await request.get("/sitemap.xml")).text()).toContain("/about</loc>");
+});
 
 test("sitemap.xml に、記事の一覧と各記事の URL が載っている", async ({ request }) => {
   const res = await request.get("/sitemap.xml");

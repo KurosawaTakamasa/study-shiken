@@ -31,8 +31,9 @@ import { SITE_NAME } from "@/lib/brand";
 */
 const COPYRIGHT_YEAR = 2026;
 
-/** 法務ページ */
+/** 運営者のページと法務ページ */
 const LEGAL_PAGES = [
+  { href: "/about", label: "運営者について" }, // 2026-11-23 の SEO の更新
   { href: "/legal/terms", label: "利用規約" },
   { href: "/legal/privacy", label: "プライバシーポリシー" },
 ];

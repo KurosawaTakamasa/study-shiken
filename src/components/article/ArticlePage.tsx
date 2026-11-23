@@ -32,8 +32,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { LinkButton } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/Card";
 import { ARTICLE_OG_IMAGE_PATH, ARTICLES, formatArticleDate, getArticle } from "@/lib/articles";
-import { SITE_ORIGIN } from "@/lib/brand";
-import { ORGANIZATION } from "@/lib/seo";
+import { AUTHOR_TITLE, SITE_NAME, SITE_ORIGIN } from "@/lib/brand";
+import { AUTHOR, ORGANIZATION } from "@/lib/seo";
 import { listLatestDeliveredSnsQuestions } from "@/lib/sns-explanations";
 import { snsQuestionLabel } from "@/lib/sns-questions";
 import { SUB_CATEGORY_LABELS, type SubCategory } from "@/types/question";
@@ -81,7 +81,8 @@ export function ArticlePage({
     構造化データ（src/components/JsonLd.tsx の説明を参照）。
     Article ＝ 「このページは記事で、題名・公開日・更新日はこれです」と検索エンジンに伝える。
     パンくず（トップ ＞ 解説記事 ＞ この記事）の構造化データは、共通の部品 Breadcrumbs が出す。
-    著者（author）と発行者（publisher）は、どちらもこのサイトの運営者（src/lib/seo.ts の ORGANIZATION。名前・URL・ロゴ）です。
+    著者（author）は記事の書き手（src/lib/seo.ts の AUTHOR。名前は出さず肩書きだけ。2026-11-23）、
+    発行者（publisher）はこのサイトの運営者（ORGANIZATION。名前・URL・ロゴ）です。
     image は、SNS のカード（OGP）と同じ画像の「https:// から始まる完全な URL」です（2026-11-18 の SEO の更新）。
     Google は、記事の画像があると、検索結果やおすすめ（Discover）に記事を出しやすくなると案内しています。
   */
@@ -95,7 +96,7 @@ export function ArticlePage({
     inLanguage: "ja",
     mainEntityOfPage: url,
     image: `${SITE_ORIGIN}${ARTICLE_OG_IMAGE_PATH}`,
-    author: ORGANIZATION,
+    author: AUTHOR,
     publisher: ORGANIZATION,
   };
   return (
@@ -153,6 +154,22 @@ export function ArticlePage({
           <Suspense fallback={null}>
             <ArticleDailyQuestions subCategories={article.relatedSubCategories} />
           </Suspense>
+
+          {/*
+            この記事を書いた人（2026-11-23 の SEO の更新）。名前は出さず、肩書きだけ（開発者の決定）。
+            くわしくは運営者のページ（/about）へ。構造化データの著者（AUTHOR）と同じ内容にする。
+          */}
+          <section aria-labelledby="article-author" className="rounded-md border border-line p-4">
+            <h2 id="article-author" className="mb-1 font-bold">
+              この記事を書いた人
+            </h2>
+            <p className="text-sm">
+              {SITE_NAME} 運営者（{AUTHOR_TITLE}）。
+              <Link href="/about" className={LINK_CLASS}>
+                運営者について
+              </Link>
+            </p>
+          </section>
 
           {/* 出典。制度や数字の根拠を、読んだ人が自分で確かめられるようにする */}
           <section aria-labelledby="article-sources">
