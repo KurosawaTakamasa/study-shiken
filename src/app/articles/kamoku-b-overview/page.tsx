@@ -105,6 +105,13 @@ export default function KamokuBOverviewArticle() {
         />
         <p>
           試験は、試験会場のパソコンに表示された問題に答える CBT（Computer Based Testing）方式で行われます。日時と会場は、申し込むときに自分で選びます。
+          {/* CBT の当日の流れや時間の使い方は、時間配分の記事に寄せる。同じ話を2つの記事にくわしく書くと、
+              検索で「CBT」の語を2つの記事が取り合い、どちらも上がりにくくなるため（docs/research/seo-gsc-2026-11-23.md） */}
+          CBT 方式での当日の流れと100分の使い方は、
+          <Link href="/articles/kamoku-b-time-management" className={LINK}>
+            科目Bの時間配分
+          </Link>
+          の記事で説明しています。
         </p>
         <p>
           なお、試験要綱には、20問のうち評価に使われるのは19問で、残りの1問は「今後出題する問題を評価するため」に使われる、と書かれています。

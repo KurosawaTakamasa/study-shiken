@@ -799,9 +799,13 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - 決定（開発者）：①計測は Search Console の CSV（クエリ・ページ、過去3か月）を開発者が書き出して渡す ②書き手は名前を出さず肩書きだけ（文言「専門学校で情報処理技術者試験の授業を担当する教員」）③note・Qiita・Zenn などの外部の記事は、Claude が下書きまで。03-features.md 9-1 に記録。
 - 書き手の表示：`shared/brand.ts` に `AUTHOR_TITLE`。運営者のページ `/about`（肩書き・このサイトでできること・問題と記事について・お問い合わせ。構造化データ AboutPage。sitemap とフッターに追加）。記事の末尾に「この記事を書いた人」、記事の構造化データの著者を Organization から Person（name は「スタディしけん 運営者」、jobTitle に肩書き、url は /about）に。
 - 確認：lint・build・単体テスト 859本通過。E2E（articles・smoke・a11y）95本通過（記事ごとに書き手と著者の構造化データ、/about の肩書き・名前が出ないこと・フッターと sitemap を確かめるテストを追加）。
-- 残り：開発者から Search Console の CSV を受け取ったら、11〜20位の検索語と受け持つページの表を作って提案する。外部の記事の下書き。
+- 本番に反映（2026-11-23 開発者の指示）：dev のビルド（ジョブ81）が成功し、dev のサイトでゲストの E2E が通過（a11y のログインを使う3本は、sandbox のテスト用の利用者が dev の Cognito にいないため失敗。今回の変更とは関係なし）。main を 1eda471 に進め、本番でもゲストの E2E 101本が通過（スキップ1本はログインを使うテスト）。
+- 方針の変更（2026-11-23 開発者）：外部の記事は Claude が投稿までする。Zenn に「基本情報 科目Bの擬似言語をブラウザで動かす実行エンジンを TypeScript で作った」を公開（https://zenn.dev/akisawa_takashi/articles/6112cf17e7828b 。/playground・kamoku-b-trace・kamoku-b-pseudocode へのリンク）。
+- Search Console の CSV（2026-11-14〜21。表示59・クリック4）を分析：docs/research/seo-gsc-2026-11-23.md。決定（開発者）：「基本情報 科目b」などの大きな語は kamoku-b-overview が受け持つ（03-features.md 9-1）。
+- 提案1・2を実装：kamoku-b-time-management（10.8位）の説明文と最初の段落に「時間配分」「CBT」を入れ、/mock へのリンクを追加。kamoku-b-overview の CBT の段落から時間配分の記事へリンク。2本とも更新日を 2026-11-23 に。単体テストを2本追加（articles.test.ts）。
+- 残り：次の CSV（2026-12-07〜14 ごろ）で順位を見直す。note のトレース表の記事（docs/note/note_trace-table.md）の投稿。
 
 ## 次にやること（2026-11-22 の作業の終わり）
 
 - M12 SNS シェア：完了（2026-11-23）。M13 PWA は取りやめ（2026-11-23 開発者の決定。PC で操作する前提のため）。
-- SEO（検索の1ページめ）：書き手の表示まで実装（上の節）。次は Search Console の CSV を受け取って分析。
+- SEO（検索の1ページめ）：書き手の表示・CSV の分析・時間配分と概要の記事の直し・Zenn の記事まで済み（上の節）。次は 2026-12-07〜14 ごろの CSV。

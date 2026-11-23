@@ -478,3 +478,21 @@ describe("pickArticlesForSubCategory（問題の分野に合う記事を選ぶ�
     }
   });
 });
+
+/*
+  検索語の受け持ち（2026-11-23。docs/spec/03-features.md 9-1、docs/research/seo-gsc-2026-11-23.md）。
+  「CBT」の当日の流れ・時間の使い方は時間配分の記事に寄せ、概要の記事からそこへリンクします。
+  同じ話を2つの記事にくわしく書くと、検索で同じ語を取り合って、どちらも上がりにくくなるためです。
+*/
+describe("検索語の受け持ち（科目Bの概要と時間配分）", () => {
+  it("概要の記事から、時間配分の記事へのリンクがある", () => {
+    expect(internalLinks(bodyOf(readArticleSource("kamoku-b-overview")))).toContain("/articles/kamoku-b-time-management");
+  });
+
+  it("時間配分の記事は、説明文に「時間配分」と「CBT」の両方を書き、模擬試験の一覧（/mock）へのリンクがある", () => {
+    const article = getArticle("kamoku-b-time-management");
+    expect(article.description).toContain("時間配分");
+    expect(article.description).toContain("CBT");
+    expect(internalLinks(bodyOf(readArticleSource("kamoku-b-time-management")))).toContain("/mock");
+  });
+});

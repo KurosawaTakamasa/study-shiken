@@ -77,8 +77,8 @@ export default function KamokuBTimeManagementArticle() {
   return (
     <ArticlePage slug={SLUG} toc={TOC} sources={SOURCES} checked="2026年11月14日">
       <p>
-        基本情報技術者試験の科目Bは、1問あたりに使える時間が平均5分の試験です。この記事では、100分の使い方の考え方と、
-        本番に近い形式で時間を測って練習する方法を説明します。
+        基本情報技術者試験の科目Bは、試験会場のパソコンで解く CBT 方式の試験で、100分で20問、1問あたりに使える時間は平均5分です。
+        この記事では、<strong>科目Bの時間配分</strong>（100分の使い方）の考え方と、本番に近い CBT 形式の画面で時間を測って練習する方法を説明します。
       </p>
 
       <Notice kind="info" title="この記事は、2026年11月時点の情報です">
@@ -218,7 +218,13 @@ export default function KamokuBTimeManagementArticle() {
               を、試験時間25分（1問あたり5分）で解いてみる。
             </>,
             "5分で解けなかった問題は、解説を読んで、どこで時間がかかったかを確かめる。",
-            "慣れてきたら、模擬試験（20問・100分）を通して解き、上の表の配分を自分に合わせて直す。",
+            <>
+              慣れてきたら、
+              <Link href="/mock" className={LINK}>
+                模擬試験（20問・100分）
+              </Link>
+              を通して解き、上の表の配分を自分に合わせて直す。
+            </>,
           ]}
         />
         <ArticleCta title="100分を測って、20問を通して解いてみる" href="/sets/mock-01" label="模擬試験 第1回を解く（無料）">
