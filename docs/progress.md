@@ -805,6 +805,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - 提案1・2を実装：kamoku-b-time-management（10.8位）の説明文と最初の段落に「時間配分」「CBT」を入れ、/mock へのリンクを追加。kamoku-b-overview の CBT の段落から時間配分の記事へリンク。2本とも更新日を 2026-11-23 に。単体テストを2本追加（articles.test.ts）。
 - 本番に反映（2026-11-23 開発者の指示）：dev のビルド（ジョブ82）が成功し、dev のサイトでゲストの E2E 101本が通過。main を ec96a17 に進め（main ジョブ33、成功）、本番でもゲストの E2E 101本が通過（スキップ1本はログインを使うテスト）。sitemap で記事2本の更新日が 2026-11-23 になったことを確かめ、`npm run seo:indexnow` で32件を送信（200）。
 - note のトレース表の記事（docs/note/note_trace-table.md）は、投稿しないことにした（2026-11-23 開発者の指示）。
+- Qiita に2本目の外部の記事「Python のコードを基本情報 科目Bの擬似言語に変換する：規則の決め方と TypeScript での実装」を公開（2026-11-23。https://qiita.com/akisawa_takashi_0002/items/ee680a6e972b6d178845 。/playground?tab=python・kamoku-b-pseudocode・Zenn の記事へのリンク）。Claude が下書きと入力をし、利用規約への同意と投稿は開発者が行った。
 - 残り：次の CSV（2026-12-07〜14 ごろ）で順位を見直す。
 
 ## 次にやること（2026-11-22 の作業の終わり）
