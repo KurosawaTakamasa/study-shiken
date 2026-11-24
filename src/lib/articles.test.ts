@@ -114,7 +114,7 @@ describe("ARTICLES（記事の一覧）の形", () => {
 });
 
 describe("並びと説明文", () => {
-  it("読む順に並んでいる（過去問は合格点のすぐあと、勉強時間は勉強法のすぐあと、再帰・スタックとキュー・クラス・二分木とグラフはアルゴリズムのすぐあと）", () => {
+  it("読む順に並んでいる（過去問は合格点のすぐあと、勉強時間は勉強法のすぐあと、探索・整列・再帰・スタックとキュー・クラス・二分木とグラフはアルゴリズムのすぐあと）", () => {
     expect(ARTICLES.map((a) => a.slug)).toEqual([
       "kamoku-b-overview",
       "kamoku-b-passing-score",
@@ -124,6 +124,8 @@ describe("並びと説明文", () => {
       "kamoku-b-pseudocode",
       "kamoku-b-trace",
       "kamoku-b-algorithm",
+      "kamoku-b-search",
+      "kamoku-b-sort",
       "kamoku-b-recursion",
       "kamoku-b-data-structures",
       "kamoku-b-class",
@@ -144,6 +146,8 @@ describe("並びと説明文", () => {
         "kamoku-b-data-structures",
         "kamoku-b-class",
         "kamoku-b-tree-graph",
+        "kamoku-b-search",
+        "kamoku-b-sort",
       ]),
     );
     for (const a of targets) {
@@ -190,10 +194,23 @@ describe("並びと説明文", () => {
     }
   });
 
+  it("探索・整列の記事の説明文にも、題名にない言葉が入っている", () => {
+    const search = getArticle("kamoku-b-search");
+    for (const word of ["例題2問", "low・high・mid", "÷ 2 の商", "比べる回数"]) {
+      expect(search.description).toContain(word);
+      expect(search.title).not.toContain(word);
+    }
+    const sort = getArticle("kamoku-b-sort");
+    for (const word of ["1周ごと", "2つの配列", "よくある間違い"]) {
+      expect(sort.description).toContain(word);
+      expect(sort.title).not.toContain(word);
+    }
+  });
+
   it("2026-11-21 より後に足した記事の題名は、後ろに付くサイト名と合わせて60文字以内", () => {
     // 後ろに付く文字（src/app/layout.tsx の title.template「%s｜基本情報技術者試験｜スタディしけん」）
     const suffix = "｜基本情報技術者試験｜スタディしけん";
-    for (const slug of ["kamoku-b-class", "kamoku-b-tree-graph"]) {
+    for (const slug of ["kamoku-b-class", "kamoku-b-tree-graph", "kamoku-b-search", "kamoku-b-sort"]) {
       // [...文字列] ＝ 1文字ずつに分ける（length より、見た目の文字数に近い数え方）
       expect([slug, [...(getArticle(slug).title + suffix)].length <= 60]).toEqual([slug, true]);
     }
@@ -211,6 +228,7 @@ describe("並びと説明文", () => {
     expect(description).toContain("スタック・キュー・連結リスト");
     expect(description).toContain("クラス");
     expect(description).toContain("木・グラフ");
+    expect(description).toContain("探索・整列");
   });
 });
 
@@ -347,6 +365,81 @@ for (const slug of ["kamoku-b-class", "kamoku-b-tree-graph"]) {
   });
 }
 
+/*
+  探索・整列の2本（2026-11-24）の決まり。
+  上の4本と同じく、記事専用の例題をのせ、/playground で動かして確かめる流れの記事です。
+  例題の答え・表の値・記事に書いた /playground の引数は、src/lib/article-programs.test.ts で実行して確かめています。
+  この2本は、問題プールに同じ分野の問題が多く、基本の型（挿入ソート・番兵・挿入位置の二分探索など）が空欄の答えになっているので、
+  「書かないこと」もここで確かめます。
+*/
+for (const slug of ["kamoku-b-search", "kamoku-b-sort"]) {
+  describe(`記事 ${slug} の決まり`, () => {
+    const source = readArticleSource(slug);
+    const body = bodyOf(source);
+
+    it("例題のプログラムは src/lib/article-programs.ts から読んでいる", () => {
+      expect(body).toContain('from "@/lib/article-programs"');
+    });
+
+    it("配列の要素番号は「多くの問題で、問題文に『1から始まる』と書かれている」と書き、記述形式の決まりだとは書いていない", () => {
+      expect(body).toContain("要素番号がいくつから始まるかの決まりがなく");
+      expect(body).toContain("「配列の要素番号は1から始まる」のように書かれています");
+    });
+
+    it("模擬試験の回の数（全○回）を書いていない", () => {
+      expect(body).not.toMatch(/全\s*[0-9０-９]+\s*回/);
+    });
+
+    it("出典に、試験要綱と擬似言語の記述形式がある", () => {
+      expect(body).toContain("youkou_ver5_6.pdf");
+      expect(body).toContain("shiken_yougo_ver5_1.pdf");
+    });
+
+    it("先頭のコメントに、問題プールと比べたこと（空欄の答えになっている形）と、runPseudo で確かめたことを書いている", () => {
+      const header = source.slice(0, source.indexOf("\nimport "));
+      expect(header).toContain("問題プールと重ならないことの確かめ方");
+      expect(header).toContain("空欄");
+      expect(header).toContain("runPseudo");
+    });
+
+    it("擬似言語を動かすページ・今日の1問・1問ずつ・模擬試験 第1回・アルゴリズムの記事へのリンクがあり、2本どうしもリンクしている", () => {
+      const other = slug === "kamoku-b-search" ? "/articles/kamoku-b-sort" : "/articles/kamoku-b-search";
+      expect(internalLinks(body)).toEqual(
+        expect.arrayContaining(["/playground", "/q", "/single", "/sets/mock-01", "/articles/kamoku-b-algorithm", other]),
+      );
+    });
+  });
+}
+
+describe("記事「科目Bの探索」の決まり", () => {
+  const body = bodyOf(readArticleSource("kamoku-b-search"));
+
+  it("番兵・後ろから探す形・範囲の片方を mid のままにする二分探索を説明していない（問題の空欄の答えのため）", () => {
+    expect(body).not.toContain("番兵");
+    expect(body).not.toContain("後ろから");
+    expect(body).not.toMatch(/high ← mid[^ ＋－]/);
+    expect(body).not.toMatch(/low ← mid[^ ＋－]/);
+  });
+
+  it("試験要綱の出題範囲に「探索」が挙がっているとは書かず、ないことを書いている", () => {
+    expect(body).toContain("「探索」という言葉はこの中にはありません");
+  });
+});
+
+describe("記事「科目Bの整列（ソート）」の決まり", () => {
+  const source = readArticleSource("kamoku-b-sort");
+  const body = bodyOf(source);
+
+  it("のせるプログラムは例題（DEADLINE_SORT_PROGRAM）だけで、挿入ソート・選択ソートのプログラムはのせない", () => {
+    expect(body).toContain("DEADLINE_SORT_PROGRAM");
+    expect([...body.matchAll(/<Program /g)].length).toBe(1);
+  });
+
+  it("安定な整列かどうかを扱っていない（同じ値の記録の順を問う問題があるため）", () => {
+    expect(body).not.toContain("安定");
+  });
+});
+
 describe("記事「科目Bのクラスの読み方」の決まり", () => {
   const body = bodyOf(readArticleSource("kamoku-b-class"));
 
@@ -418,6 +511,14 @@ describe("記事どうしのリンク", () => {
     expect(internalLinks(readArticleSource("kamoku-b-tree-graph"))).toContain("/articles/kamoku-b-class");
   });
 
+  it("アルゴリズムの記事と勉強法の記事から、探索・整列の記事へリンクしている", () => {
+    for (const from of ["kamoku-b-algorithm", "kamoku-b-study-method"]) {
+      expect(internalLinks(readArticleSource(from)), from).toEqual(
+        expect.arrayContaining(["/articles/kamoku-b-search", "/articles/kamoku-b-sort"]),
+      );
+    }
+  });
+
   it("「科目Bとは」と「勉強法」の記事から、新しい2本へリンクしている", () => {
     for (const from of ["kamoku-b-overview", "kamoku-b-study-method"]) {
       expect(internalLinks(readArticleSource(from)), from).toEqual(
@@ -447,6 +548,9 @@ describe("pickArticlesForSubCategory（問題の分野に合う記事を選ぶ�
     // クラス・オブジェクト（oop）と木・グラフ（tree-graph）は、それぞれの記事だけ（2026-11-21 までは、代わりのアルゴリズムの記事だった）
     expect(slugsOf("oop", "algorithm")).toEqual(["kamoku-b-class"]);
     expect(slugsOf("tree-graph", "algorithm")).toEqual(["kamoku-b-tree-graph"]);
+    // 探索（search）と整列（sort）は、それぞれの記事が先で、次が3つの分野を扱うアルゴリズムの記事（2026-11-24 から）
+    expect(slugsOf("search", "algorithm")).toEqual(["kamoku-b-search", "kamoku-b-algorithm"]);
+    expect(slugsOf("sort", "algorithm")).toEqual(["kamoku-b-sort", "kamoku-b-algorithm"]);
     // 認証（auth）は、セキュリティの記事だけ
     expect(slugsOf("auth", "security")).toEqual(["kamoku-b-security"]);
   });

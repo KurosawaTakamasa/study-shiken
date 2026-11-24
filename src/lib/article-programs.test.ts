@@ -11,10 +11,15 @@
 */
 import { describe, expect, it } from "vitest";
 
-import { runPseudo, type RunResult } from "../../shared/pseudo";
+import { runPseudo, type PseudoValue, type RunResult } from "../../shared/pseudo";
+
+import { parseArgs } from "./playground-args";
 
 import {
+  BINARY_SEARCH_PROGRAM,
   BUS_STOP_PROGRAM,
+  DEADLINE_SORT_PROGRAM,
+  LINEAR_SEARCH_PROGRAM,
   OPEN_BOX_PROGRAM,
   PLANT_CLASS_PROGRAM,
   ROAD_NEIGHBORS_PROGRAM,
@@ -31,10 +36,10 @@ const source = (lines: readonly string[]) => lines.join("\n");
  *
  * @param text プログラム
  * @param name 最初に呼ぶ手続・関数の名前
- * @param args 引数
+ * @param args 引数（数・文字列のほか、配列も渡せる。PseudoValue ＝ 擬似言語の値の型）
  * @returns 実行の結果（成功したもの）
  */
-function runOk(text: string, name: string, args: (number | string)[] = []): Extract<RunResult, { ok: true }> {
+function runOk(text: string, name: string, args: PseudoValue[] = []): Extract<RunResult, { ok: true }> {
   const result = runPseudo(text, { entry: { name, args } });
   if (!result.ok) throw new Error(`実行に失敗しました：${result.error.message}`);
   return result;
@@ -408,5 +413,237 @@ describe("二分木・グラフの記事の例題2（隣接行列）", () => {
   it("地点の番号を0から数えると思いこむと 1, 3, 4（選択肢エ）", () => {
     const shifted = replaceOnce(program, "      j を出力する", "      j － 1 を出力する");
     expect(runOk(shifted, "neighbors", [3]).output).toEqual(["1", "3", "4"]);
+  });
+});
+
+describe("探索の記事の例題1（線形探索 find）", () => {
+  const program = source(LINEAR_SEARCH_PROGRAM);
+  // 比べた回数を数えるために、4行目（比べる行）を実行した回数をトレースから数える
+  const compares = (args: PseudoValue[]) => {
+    const result = runPseudo(program, { entry: { name: "find", args } });
+    if (!result.ok) throw new Error(result.error.message);
+    return { value: result.returnValue, count: result.trace.filter((s) => s.line === 4).length };
+  };
+
+  it("find({27, 8, 15, 8, 33}, 8) は 2 を返す。比べたのは2回（要素番号4の 8 は調べない）", () => {
+    expect(compares([[27, 8, 15, 8, 33], 8])).toEqual({ value: 2, count: 2 });
+  });
+
+  it("見つからないとき（x ＝ 10）は 0 を返し、要素数と同じ5回比べる", () => {
+    expect(compares([[27, 8, 15, 8, 33], 10])).toEqual({ value: 0, count: 5 });
+  });
+});
+
+describe("探索の記事の例題2（二分探索 findNo）", () => {
+  const program = source(BINARY_SEARCH_PROGRAM);
+  const DATA = [11, 19, 24, 32, 40, 47, 53, 66];
+
+  it("findNo({11, 19, 24, 32, 40, 47, 53, 66}, 45) の出力は 32, 47, 40、戻り値は 0（答えのイ）", () => {
+    const r = runOk(program, "findNo", [DATA, 45]);
+    expect(r.output).toEqual(["32", "47", "40"]);
+    expect(r.returnValue).toBe(0);
+  });
+
+  it("トレース表：繰返しの1回ごとの low・high・mid（繰返しのあと low ＝ 6、high ＝ 5 で終わる）", () => {
+    // 7行目（出力の行）に来たときの low・high・mid と、最後の return 0（16行目）のときの low・high
+    const result = runPseudo(program, { entry: { name: "findNo", args: [DATA, 45] } });
+    if (!result.ok) throw new Error(result.error.message);
+    const rows = result.trace.filter((s) => s.line === 7).map((s) => [s.vars.low, s.vars.high, s.vars.mid]);
+    expect(rows).toEqual([
+      ["1", "8", "4"],
+      ["5", "8", "6"],
+      ["5", "5", "5"],
+    ]);
+    const last = result.trace.filter((s) => s.line === 16).map((s) => [s.vars.low, s.vars.high]);
+    expect(last).toEqual([["6", "5"]]);
+  });
+
+  it("見つかるとき：40 を探すと 32, 47, 40 と調べて 5 を返す", () => {
+    const r = runOk(program, "findNo", [DATA, 40]);
+    expect(r.output).toEqual(["32", "47", "40"]);
+    expect(r.returnValue).toBe(5);
+  });
+
+  it("8個の配列では、どの値を探しても調べるのは4回まで", () => {
+    const counts = [...DATA, 45, 5, 70].map((x) => runOk(program, "findNo", [DATA, x]).output.length);
+    expect(Math.max(...counts)).toBe(4);
+  });
+
+  it("1000個の配列では、二分探索は多くても10回、線形探索は最大で1000回比べる", () => {
+    const big = Array.from({ length: 1000 }, (_, k) => (k + 1) * 2); // 2, 4, …, 2000
+    let max = 0;
+    for (const x of [1, 2, 500, 1000, 1001, 1998, 2000, 2001]) {
+      max = Math.max(max, runOk(program, "findNo", [big, x]).output.length);
+    }
+    for (let x = 1; x <= 2001; x += 37) max = Math.max(max, runOk(program, "findNo", [big, x]).output.length);
+    expect(max).toBe(10);
+    // 線形探索は、比べる行の前で i を出力するようにして数える（トレースの記録には件数の上限があり、1000回分は残らないため）
+    const counted = replaceOnce(source(LINEAR_SEARCH_PROGRAM), "    if (member[i] ＝ x)", "    i を出力する\n    if (member[i] ＝ x)");
+    expect(runOk(counted, "find", [big, 1]).output.length).toBe(1000);
+  });
+
+  it("mid を「÷ 2 の商」ではなく切り上げで求めると、40, 53, 47（選択肢ウ）", () => {
+    const up = replaceOnce(program, "mid ← (low ＋ high) ÷ 2 の商", "mid ← (low ＋ high ＋ 1) ÷ 2 の商");
+    expect(runOk(up, "findNo", [DATA, 45]).output).toEqual(["40", "53", "47"]);
+  });
+
+  it("範囲をしぼる向きを逆にすると（no[mid] ＜ x のときに右の半分を外すと）、32, 19, 11（選択肢ア）", () => {
+    const reversed = replaceOnce(
+      replaceOnce(program, "      low ← mid ＋ 1", "      high ← mid － 1 // 仮"),
+      "    else\n      high ← mid － 1\n",
+      "    else\n      low ← mid ＋ 1\n",
+    );
+    expect(runOk(reversed, "findNo", [DATA, 45]).output).toEqual(["32", "19", "11"]);
+  });
+
+  it("繰返しの条件を low ＜ high と読むと（low と high が同じになったときに調べないと）、32, 47（選択肢エ）", () => {
+    const lt = replaceOnce(program, "while (low ≦ high)", "while (low ＜ high)");
+    expect(runOk(lt, "findNo", [DATA, 45]).output).toEqual(["32", "47"]);
+  });
+
+  it("整列していない配列に使うと、ある値でも見つからない：{24, 11, 66, 40, 19, 53, 32, 47} から 19 を探すと 40, 11, 66 と調べて 0", () => {
+    const r = runOk(program, "findNo", [[24, 11, 66, 40, 19, 53, 32, 47], 19]);
+    expect(r.output).toEqual(["40", "11", "66"]);
+    expect(r.returnValue).toBe(0);
+  });
+});
+
+describe("整列の記事の例題（締切の早い順に並べるバブルソート sortByDay）", () => {
+  const program = source(DEADLINE_SORT_PROGRAM);
+  const MAIN = [
+    "○main()",
+    "  整数型の配列: d ← {14, 9, 21, 3, 17}",
+    '  文字列型の配列: m ← {"レポート", "小テスト", "発表", "課題", "面談"}',
+    "  sortByDay(d, m)",
+    "  d を出力する",
+    "  m を出力する",
+  ].join("\n");
+
+  /** プログラムに main を足して実行し、並べかえた後の day と name の出力を返す */
+  const sorted = (text: string) => runOk(`${text}\n\n${MAIN}`, "main").output;
+
+  /** 外側の繰返しの1回が終わるたびに day を出力するようにして、その出力を返す（記事の「1周ごとの表」） */
+  const passes = (text: string) =>
+    runOk(`${replaceOnce(text, "    endfor\n  endfor", "    endfor\n    day を出力する\n  endfor")}\n\n${MAIN}`, "main").output.slice(0, -2);
+
+  it("並べかえた後の day は {3, 9, 14, 17, 21}、name は 課題, 小テスト, レポート, 面談, 発表", () => {
+    expect(sorted(program)).toEqual(["{3, 9, 14, 17, 21}", '{"課題", "小テスト", "レポート", "面談", "発表"}']);
+  });
+
+  it("1周ごとの day（答えのウの a：1回目の直後は {9, 14, 3, 17, 21}）", () => {
+    expect(passes(program)).toEqual(["{9, 14, 3, 17, 21}", "{9, 3, 14, 17, 21}", "{3, 9, 14, 17, 21}", "{3, 9, 14, 17, 21}"]);
+  });
+
+  it("1周ごとの name（day と同じ位置で入れかわる）", () => {
+    const withName = replaceOnce(program, "    endfor\n  endfor", "    endfor\n    name を出力する\n  endfor");
+    expect(runOk(`${withName}\n\n${MAIN}`, "main").output.slice(0, 4)).toEqual([
+      '{"小テスト", "レポート", "課題", "面談", "発表"}',
+      '{"小テスト", "課題", "レポート", "面談", "発表"}',
+      '{"課題", "小テスト", "レポート", "面談", "発表"}',
+      '{"課題", "小テスト", "レポート", "面談", "発表"}',
+    ]);
+  });
+
+  it("1回目の内側の繰返し（j ＝ 1〜4）で、1つ比べるごとの day", () => {
+    const each = replaceOnce(program, "      endif\n    endfor\n  endfor", "      endif\n      if (i ＝ 5)\n        day を出力する\n      endif\n    endfor\n  endfor");
+    expect(runOk(`${each}\n\n${MAIN}`, "main").output.slice(0, 4)).toEqual([
+      "{9, 14, 21, 3, 17}",
+      "{9, 14, 21, 3, 17}",
+      "{9, 14, 3, 21, 17}",
+      "{9, 14, 3, 17, 21}",
+    ]);
+  });
+
+  it("比べた回数は10回（5 × 4 ÷ 2）、入れかえた回数は5回", () => {
+    const result = runPseudo(`${program}\n\n${MAIN}`, { entry: { name: "main", args: [] } });
+    if (!result.ok) throw new Error(result.error.message);
+    expect(result.trace.filter((s) => s.line === 6).length).toBe(10);
+    expect(result.trace.filter((s) => s.line === 7).length).toBe(5);
+  });
+
+  it("name を入れかえる3行（10〜12行目）を忘れると、name は元の順のまま（選択肢イ・エの b）", () => {
+    const forget = replaceOnce(program, "        s ← name[j]\n        name[j] ← name[j ＋ 1]\n        name[j ＋ 1] ← s\n", "");
+    expect(sorted(forget)[1]).toBe('{"レポート", "小テスト", "発表", "課題", "面談"}');
+  });
+
+  it("比べる向きを逆（＜）にすると、締切の遅い順（降順）になる", () => {
+    expect(sorted(replaceOnce(program, "day[j] ＞ day[j ＋ 1]", "day[j] ＜ day[j ＋ 1]"))[0]).toBe("{21, 17, 14, 9, 3}");
+  });
+
+  /*
+    記事の「3つの整列の1周ごとの表」の、選択ソートと挿入ソートの値を確かめる。
+    この2つのプログラムは、記事には載せません（挿入ソートの空欄を問う問題〈alg-0007〉などがあるため）。
+    テストの中だけで書き、記事の表の値（1周ごとの配列）だけを確かめます。
+  */
+  const runPasses = (lines: string[]) => runOk(lines.join("\n"), "main").output;
+
+  it("選択ソートの1周ごと：{3, 9, 21, 14, 17} → 変わらず → {3, 9, 14, 21, 17} → {3, 9, 14, 17, 21}（1回目の直後は選択肢ア・エの a）", () => {
+    expect(
+      runPasses([
+        "○main()",
+        "  整数型の配列: a ← {14, 9, 21, 3, 17}",
+        "  整数型: i, j, m, t",
+        "  for (i を 1 から 4 まで 1 ずつ増やす)",
+        "    m ← i",
+        "    for (j を i ＋ 1 から 5 まで 1 ずつ増やす)",
+        "      if (a[j] ＜ a[m])",
+        "        m ← j",
+        "      endif",
+        "    endfor",
+        "    t ← a[i]",
+        "    a[i] ← a[m]",
+        "    a[m] ← t",
+        "    a を出力する",
+        "  endfor",
+      ]),
+    ).toEqual(["{3, 9, 21, 14, 17}", "{3, 9, 21, 14, 17}", "{3, 9, 14, 21, 17}", "{3, 9, 14, 17, 21}"]);
+  });
+
+  it("挿入ソートの1周ごと：{9, 14, 21, 3, 17} → 変わらず → {3, 9, 14, 21, 17} → {3, 9, 14, 17, 21}", () => {
+    expect(
+      runPasses([
+        "○main()",
+        "  整数型の配列: a ← {14, 9, 21, 3, 17}",
+        "  整数型: i, j, t",
+        "  for (i を 2 から 5 まで 1 ずつ増やす)",
+        "    t ← a[i]",
+        "    j ← i － 1",
+        "    while ((j ≧ 1) and (a[j] ＞ t))",
+        "      a[j ＋ 1] ← a[j]",
+        "      j ← j － 1",
+        "    endwhile",
+        "    a[j ＋ 1] ← t",
+        "    a を出力する",
+        "  endfor",
+      ]),
+    ).toEqual(["{9, 14, 21, 3, 17}", "{9, 14, 21, 3, 17}", "{3, 9, 14, 21, 17}", "{3, 9, 14, 17, 21}"]);
+  });
+});
+
+/*
+  探索・整列の記事の「動かして、自分の表と見比べる」には、/playground の引数の欄に入れる文字をそのまま書いています。
+  その文字を、画面と同じ読み取りの関数（parseArgs）で読み、記事に書いた結果になるかを確かめます。
+*/
+describe("探索・整列の記事に書いた、/playground の引数の欄の文字", () => {
+  /** 引数の欄の文字を読んで、関数・手続を実行する */
+  const runWithArgs = (lines: readonly string[], name: string, argsText: string) => {
+    const parsed = parseArgs(argsText);
+    if (!parsed.ok) throw new Error(parsed.message);
+    const result = runPseudo(source(lines), { entry: { name, args: parsed.args } });
+    if (!result.ok) throw new Error(result.error.message);
+    return result;
+  };
+
+  it("探索の記事：findNo に「{11, 19, 24, 32, 40, 47, 53, 66}, 45」で、出力 32, 47, 40、戻り値 0", () => {
+    const r = runWithArgs(BINARY_SEARCH_PROGRAM, "findNo", "{11, 19, 24, 32, 40, 47, 53, 66}, 45");
+    expect(r.output).toEqual(["32", "47", "40"]);
+    expect(r.returnValue).toBe(0);
+  });
+
+  it("整列の記事：sortByDay に day と name の2つの配列を渡して実行でき、最後の day・name が並べかわっている", () => {
+    const r = runWithArgs(DEADLINE_SORT_PROGRAM, "sortByDay", '{14, 9, 21, 3, 17}, {"レポート", "小テスト", "発表", "課題", "面談"}');
+    const last = r.trace[r.trace.length - 1];
+    expect(last.vars.day).toBe("{3, 9, 14, 17, 21}");
+    expect(last.vars.name).toBe('{"課題", "小テスト", "レポート", "面談", "発表"}');
   });
 });

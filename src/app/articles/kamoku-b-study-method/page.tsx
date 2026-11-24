@@ -403,7 +403,15 @@ export default function KamokuBStudyMethodArticle() {
           <Link href="/articles/kamoku-b-algorithm" className={LINK}>
             科目Bアルゴリズムの解き方
           </Link>
-          の記事にまとめています。
+          の記事にまとめています。探索と整列は、
+          <Link href="/articles/kamoku-b-search" className={LINK}>
+            探索（線形探索・二分探索）の記事
+          </Link>
+          と
+          <Link href="/articles/kamoku-b-sort" className={LINK}>
+            整列（ソート）の記事
+          </Link>
+          で、例題を使ってくわしく説明しています。
         </p>
       </ArticleSection>
 
