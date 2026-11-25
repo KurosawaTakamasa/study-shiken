@@ -398,7 +398,7 @@ export default function KamokuBSortArticle() {
           </Link>
           、整列済みの配列から値を探す二分探索は
           <Link href="/articles/kamoku-b-search" className={LINK}>
-            探索の記事
+            線形探索・二分探索の記事
           </Link>
           、1問を解く手順は
           <Link href="/articles/kamoku-b-algorithm" className={LINK}>

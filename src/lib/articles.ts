@@ -93,7 +93,7 @@ export const ARTICLES: ArticleMeta[] = [
     // 2026-11-16：すべて無料にしたので、案内の文を直した。2026-11-18：新しい記事へのリンクを本文に足した
     // 2026-11-21：「何から始めればよいか」に、過去問の記事と勉強時間の記事へのリンクを足した
     // 2026-11-23：CBT の段落から時間配分の記事へのリンクを足した（「基本情報 科目b」はこの記事が受け持つ。docs/spec/03-features.md 9-1）
-    updated: "2026-11-23",
+    updated: "2026-11-25",
   },
   {
     slug: "kamoku-b-passing-score",
@@ -141,7 +141,7 @@ export const ARTICLES: ArticleMeta[] = [
       "基本情報技術者試験の科目Bで使われる擬似言語の記号と書き方を、IPA の記述形式をもとに早見表にまとめました。代入の「←」、演算子の優先順位、elseif や do … while など読み違えやすい点を、短い例と例題のトレース表で説明します。",
     published: "2026-11-18",
     // 2026-11-21：「普段のプログラム言語と違うところ」に、クラスの記事と二分木・グラフの記事へのリンク（7.「.」の説明を含む）を足した
-    updated: "2026-11-21",
+    updated: "2026-11-25",
     relatedSubCategories: ["basic", "control", "array"],
   },
   {
@@ -152,7 +152,7 @@ export const ARTICLES: ArticleMeta[] = [
     published: "2026-11-18",
     // 2026-11-21：「繰返し・配列・関数の呼出しでの書き方」の再帰のところに、再帰の記事へのリンクを足した
     // 2026-11-22：「自分の表を、実行結果と見比べる」に、問題の解説に付いたトレース表で答え合わせする方法を足した
-    updated: "2026-11-22",
+    updated: "2026-11-25",
     relatedSubCategories: ["control", "array", "recursion"],
   },
   {
@@ -315,6 +315,44 @@ export function pickArticlesForSubCategory(subCategory: SubCategory, category: C
   if (matched.length > 0) return matched;
   // getArticle を通すので、代わりの記事の名前を打ちまちがえていたら、ここでエラーになって気づける
   return [getArticle(FALLBACK_ARTICLE_BY_CATEGORY[category])];
+}
+
+/**
+ * 記事の最後の一覧を「関連する記事」と「ほかの記事」に分ける（2026-11-25 の SEO の更新）。
+ *
+ * なぜ分けるか：以前は、どの記事の最後にも、残りの記事が全部同じ順で並んでいました。
+ * それでは、読む人にも検索エンジンにも「この記事と特に関係が深いのはどれか」が伝わりません。
+ * そこで、関係の深い記事を先に「関連する記事」としてまとめ、残りを「ほかの記事」に並べます。
+ *
+ * 「関係が深い」の決め方：
+ *   - 分野（relatedSubCategories）が1つでも重なる記事。重なる数が多いものを先にし、同じ数なら ARTICLES の順。
+ *     例：「探索」（search）と「アルゴリズムの解き方」（search・sort・recursion）は search が重なる。
+ *   - 分野を持たない記事（試験の全体の話：概要・合格点・過去問・時間配分）どうしは、たがいに関連する記事にする。
+ *     分野がないので重なりでは決められませんが、同じ「試験のしくみ」の話をしているためです。
+ *   - 情報セキュリティの記事のように、どの記事とも重ならないときは、関連する記事は空で、全部が「ほかの記事」になります。
+ *
+ * 画面や日付に関係しない「純粋な関数」なので、単体テストで確かめられます。
+ *
+ * @param slug 今読んでいる記事の名前
+ * @returns related ＝ 関連する記事（関係の深い順）、others ＝ それ以外の記事（ARTICLES の順）。どちらにも今の記事は入らない
+ */
+export function splitRelatedArticles(slug: string): { related: ArticleMeta[]; others: ArticleMeta[] } {
+  const current = getArticle(slug);
+  const mine = current.relatedSubCategories ?? [];
+  const candidates = ARTICLES.filter((a) => a.slug !== slug);
+
+  /** 記事 a と今の記事の「関係の強さ」。0 なら関連しない */
+  const score = (a: ArticleMeta): number => {
+    const theirs = a.relatedSubCategories ?? [];
+    // どちらも分野を持たない（試験の全体の話）なら関連する、とみなす
+    if (mine.length === 0 && theirs.length === 0) return 1;
+    return theirs.filter((s) => mine.includes(s)).length;
+  };
+
+  // sort は安定（同じ値なら元の順＝ARTICLES の順のまま）なので、同じ強さの記事は読む順に並びます
+  const related = candidates.filter((a) => score(a) > 0).sort((a, b) => score(b) - score(a));
+  const others = candidates.filter((a) => score(a) === 0);
+  return { related, others };
 }
 
 /**

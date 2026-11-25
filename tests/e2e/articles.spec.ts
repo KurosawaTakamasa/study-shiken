@@ -12,6 +12,7 @@
     7. 運営者のページ（/about）に肩書きがあり、名前は出ない。記事の末尾の「この記事を書いた人」と構造化データの著者（2026-11-23）
     6. 記事の最後に、配信した「今日の1問」へのリンクが並び、押すと問題ページが開く（2026-11-18 の SEO の更新：内部リンク）。
        記事に分野を書いてあれば、その分野の問題が並ぶ（まだ配信していなければ、分野を問わず新しいもの）。説明の文に出る分野も、並んだ問題の分野と合う
+    8. 記事の最後の「関連する記事」と「ほかの記事」（2026-11-25 の SEO の更新）。関連する記事を押すと、その記事が開く
 
   ゲストのままで確かめられるので、テスト用の利用者は使いません。
 */
@@ -122,6 +123,28 @@ test("sitemap.xml に、記事の一覧と各記事の URL が載っている", 
     expect(xml).toContain(`/articles/${a.slug}</loc>`);
   }
 });
+
+test("記事の最後に「関連する記事」が並び、押すとその記事が開く（探索の記事 → アルゴリズムの記事）", async ({ page }) => {
+  await page.goto("/articles/kamoku-b-search");
+  const related = page.locator("section", { has: page.getByRole("heading", { name: "関連する記事", level: 2 }) });
+  await expect(related).toBeVisible();
+  const algorithm = getArticleTitle("kamoku-b-algorithm");
+  await related.getByRole("link", { name: algorithm }).click();
+  await expect(page).toHaveURL(/\/articles\/kamoku-b-algorithm$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(algorithm);
+
+  // 分野が重ならない記事（情報セキュリティ）は「ほかの記事」の側に並ぶ
+  await page.goto("/articles/kamoku-b-search");
+  const others = page.locator("section", { has: page.getByRole("heading", { name: "ほかの記事", level: 2 }) });
+  await expect(others.getByRole("link", { name: getArticleTitle("kamoku-b-security") })).toBeVisible();
+});
+
+/** 記事の題名（ARTICLES から） */
+function getArticleTitle(slug: string): string {
+  const a = ARTICLES.find((x) => x.slug === slug);
+  if (!a) throw new Error(`記事がありません: ${slug}`);
+  return a.title;
+}
 
 test("トップページとフッターから、記事へ行ける", async ({ page }) => {
   await page.goto("/");

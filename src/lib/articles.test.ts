@@ -26,6 +26,7 @@ import {
   formatArticleDate,
   getArticle,
   pickArticlesForSubCategory,
+  splitRelatedArticles,
 } from "./articles";
 
 /** 記事のフォルダ（src/app/articles）。process.cwd() ＝ テストを実行した場所（リポジトリのいちばん上） */
@@ -525,6 +526,78 @@ describe("記事どうしのリンク", () => {
         expect.arrayContaining(["/articles/kamoku-b-past-questions", "/articles/kamoku-b-study-time"]),
       );
     }
+  });
+});
+
+describe("記事どうしのリンク（2026-11-25 の見直し：入口の記事から分野ごとの記事へ）", () => {
+  it("「科目Bとは」の記事から、分野ごとの6本の記事へリンクしている（大きな語の入口から、分野の記事へつなぐ）", () => {
+    expect(internalLinks(readArticleSource("kamoku-b-overview"))).toEqual(
+      expect.arrayContaining([
+        "/articles/kamoku-b-search",
+        "/articles/kamoku-b-sort",
+        "/articles/kamoku-b-recursion",
+        "/articles/kamoku-b-data-structures",
+        "/articles/kamoku-b-tree-graph",
+        "/articles/kamoku-b-class",
+      ]),
+    );
+  });
+
+  it("擬似言語の読み方の記事から、探索・整列・再帰・スタックとキューの記事へリンクしている", () => {
+    expect(internalLinks(readArticleSource("kamoku-b-pseudocode"))).toEqual(
+      expect.arrayContaining([
+        "/articles/kamoku-b-search",
+        "/articles/kamoku-b-sort",
+        "/articles/kamoku-b-recursion",
+        "/articles/kamoku-b-data-structures",
+      ]),
+    );
+  });
+
+  it("トレースのやり方の記事から、探索・整列の記事へリンクしている", () => {
+    expect(internalLinks(readArticleSource("kamoku-b-trace"))).toEqual(
+      expect.arrayContaining(["/articles/kamoku-b-search", "/articles/kamoku-b-sort"]),
+    );
+  });
+
+  it("リンクの文字に、ただ「探索の記事」「クラスの読み方の記事」とだけ書いた所がない（検索語を入れる）", () => {
+    for (const a of ARTICLES) {
+      const src = readArticleSource(a.slug);
+      expect([a.slug, />\s*探索の記事\s*</.test(src)]).toEqual([a.slug, false]);
+      expect([a.slug, />\s*クラスの読み方の記事\s*</.test(src)]).toEqual([a.slug, false]);
+    }
+  });
+});
+
+describe("splitRelatedArticles（記事の最後の「関連する記事」と「ほかの記事」）", () => {
+  it("どの記事でも、関連する記事とほかの記事を合わせると、今の記事以外の全部の記事が1回ずつ入る", () => {
+    for (const a of ARTICLES) {
+      const { related, others } = splitRelatedArticles(a.slug);
+      const slugs = [...related, ...others].map((x) => x.slug).sort();
+      expect(slugs, a.slug).toEqual(ARTICLES.filter((x) => x.slug !== a.slug).map((x) => x.slug).sort());
+    }
+  });
+
+  it("探索の記事では、分野（search）が重なるアルゴリズムの記事が関連する記事に入り、セキュリティの記事は入らない", () => {
+    const { related, others } = splitRelatedArticles("kamoku-b-search");
+    expect(related.map((a) => a.slug)).toContain("kamoku-b-algorithm");
+    expect(others.map((a) => a.slug)).toContain("kamoku-b-security");
+  });
+
+  it("重なる分野の数が多い記事が先に来る（トレースの記事では、勉強法〈2つ重なる〉が再帰〈1つ〉より先）", () => {
+    const slugs = splitRelatedArticles("kamoku-b-trace").related.map((a) => a.slug);
+    expect(slugs.indexOf("kamoku-b-study-method")).toBeLessThan(slugs.indexOf("kamoku-b-recursion"));
+  });
+
+  it("分野を持たない記事（試験の全体の話）どうしは、たがいに関連する記事になる", () => {
+    const slugs = splitRelatedArticles("kamoku-b-overview").related.map((a) => a.slug);
+    expect(slugs).toEqual(
+      expect.arrayContaining(["kamoku-b-passing-score", "kamoku-b-past-questions", "kamoku-b-time-management"]),
+    );
+  });
+
+  it("どの記事とも分野が重ならない情報セキュリティの記事は、関連する記事が空になる", () => {
+    expect(splitRelatedArticles("kamoku-b-security").related).toEqual([]);
   });
 });
 

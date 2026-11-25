@@ -144,6 +144,39 @@ export default function KamokuBOverviewArticle() {
             ["5. 情報セキュリティの確保", "マルウェアからの保護、バックアップ、ログ取得及び監視、脆弱性管理、利用者アクセスの管理、運用状況の点検 など"],
           ]}
         />
+        {/*
+          表の「3. データ構造及びアルゴリズム」に出てくる分野ごとに、詳しく説明した記事へリンクします（2026-11-25 の SEO の更新）。
+          なぜ：この記事は「基本情報 科目b」のような大きな語を受け持つ入口のページです。入口から分野ごとの記事へ
+          リンクすると、読む人が次に読む記事を見つけやすくなり、検索エンジンにも記事どうしの関係が伝わります。
+          リンクの文字には「二分探索」「ソート」など、その分野で検索するときの語を入れています。
+        */}
+        <p>
+          よく出る分野は、それぞれ記事で読み方を説明しています。
+          <Link href="/articles/kamoku-b-search" className={LINK}>
+            線形探索・二分探索の読み方
+          </Link>
+          、
+          <Link href="/articles/kamoku-b-sort" className={LINK}>
+            整列（バブルソート・選択ソート・挿入ソート）
+          </Link>
+          、
+          <Link href="/articles/kamoku-b-recursion" className={LINK}>
+            再帰の読み方
+          </Link>
+          、
+          <Link href="/articles/kamoku-b-data-structures" className={LINK}>
+            スタック・キュー・連結リストの読み方
+          </Link>
+          、
+          <Link href="/articles/kamoku-b-tree-graph" className={LINK}>
+            二分木・グラフの読み方
+          </Link>
+          、
+          <Link href="/articles/kamoku-b-class" className={LINK}>
+            クラス（オブジェクト指向）の読み方
+          </Link>
+          の記事があります。
+        </p>
         <p>
           プログラムは、C や Java のような実際のプログラム言語ではなく、<strong>擬似言語</strong>（試験のために決められた書き方）で書かれています。
           書き方の決まり（代入は「←」、選択処理は if 〜 endif、繰返しは while 〜 endwhile や for 〜 endfor など）は、IPA が「擬似言語の記述形式」として公開していて、問題冊子にも載っています。

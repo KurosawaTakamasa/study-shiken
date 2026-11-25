@@ -31,7 +31,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { LinkButton } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/Card";
-import { ARTICLE_OG_IMAGE_PATH, ARTICLES, formatArticleDate, getArticle } from "@/lib/articles";
+import { ARTICLE_OG_IMAGE_PATH, formatArticleDate, getArticle, splitRelatedArticles } from "@/lib/articles";
 import { AUTHOR_TITLE, SITE_NAME, SITE_ORIGIN } from "@/lib/brand";
 import { AUTHOR, ORGANIZATION } from "@/lib/seo";
 import { listLatestDeliveredSnsQuestions } from "@/lib/sns-explanations";
@@ -74,8 +74,8 @@ export function ArticlePage({
 }) {
   const article = getArticle(slug);
   const url = `${SITE_ORIGIN}/articles/${article.slug}`;
-  // この記事以外の記事（「ほかの記事」に並べる）
-  const others = ARTICLES.filter((a) => a.slug !== slug);
+  // この記事以外の記事を、関係の深い「関連する記事」と、それ以外の「ほかの記事」に分ける（決め方は splitRelatedArticles の説明）
+  const { related, others } = splitRelatedArticles(slug);
 
   /*
     構造化データ（src/components/JsonLd.tsx の説明を参照）。
@@ -191,7 +191,28 @@ export function ArticlePage({
         </div>
       </article>
 
-      {/* ほかの記事への案内 */}
+      {/*
+        関連する記事への案内（2026-11-25 の SEO の更新）。関係の深い記事を先に出し、次に読む記事を見つけやすくする。
+        どの記事とも分野が重ならない記事（情報セキュリティ）では、この欄は出さない。
+      */}
+      {related.length > 0 && (
+        <section aria-labelledby="article-related" className="mt-8">
+          <h2 id="article-related" className="mb-2 text-lg font-bold text-navy">
+            関連する記事
+          </h2>
+          <ul className="list-disc space-y-1 pl-6">
+            {related.map((a) => (
+              <li key={a.slug}>
+                <Link href={`/articles/${a.slug}`} className={LINK_CLASS}>
+                  {a.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* ほかの記事への案内（関連する記事に入らなかった残り。ARTICLES の順） */}
       {others.length > 0 && (
         <section aria-labelledby="article-others" className="mt-8">
           <h2 id="article-others" className="mb-2 text-lg font-bold text-navy">

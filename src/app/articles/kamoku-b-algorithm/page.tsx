@@ -319,7 +319,7 @@ export default function KamokuBAlgorithmArticle() {
               <>
                 見つかったときに繰返しを終えるか。範囲の両端をどう動かすか（＋1・－1 があるか）。見つからないときに何を返すか（
                 <Link href="/articles/kamoku-b-search" className={LINK}>
-                  探索の記事
+                  線形探索・二分探索の記事
                 </Link>
                 ）
               </>,
@@ -392,7 +392,7 @@ export default function KamokuBAlgorithmArticle() {
               <>
                 問題文の表で、メンバ変数とメソッドが何をするか。「.」の左の変数が、どのインスタンスを指しているか（
                 <Link href="/articles/kamoku-b-class" className={LINK}>
-                  クラスの読み方の記事
+                  クラス（オブジェクト指向）の読み方の記事
                 </Link>
                 ）
               </>,
