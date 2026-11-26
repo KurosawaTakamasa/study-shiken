@@ -20,7 +20,13 @@
   試験時間の選択・前回の結果・開始ボタンは、ブラウザの localStorage を使うので、
   ブラウザ側の部品（StartForm）に分けています。
 
-  開始ボタン（StartForm）の下には、解く前・解いたあとに読むと役に立つ解説記事へのリンクを置きます
+  並び順（2026-11-26 の使いやすさの改善で変えた）：
+    題名 → 時間を選んで始める（StartForm）→ 解く前に知っておきたいこと → セットの内容 → 分野と難易度の内訳 → 解説記事
+  以前は「開始する」がいちばん下にあり、PC でも2画面ほどスクロールしないと見えませんでした。
+  この画面に来た人のいちばんの目的は解き始めることなので、操作を題名のすぐ下に置き、説明はそのあとに回しています。
+  「画面を閉じても時間は進む」という大事な注意は、StartForm の開始ボタンのすぐ上にも短く出しています。
+
+  いちばん下には、解く前・解いたあとに読むと役に立つ解説記事へのリンクを置きます
   （RelatedArticles。2026-11-21 の SEO の更新）。開始ボタンより上に置かないのは、
   このページに来た人のいちばんの目的（解き始めること）のじゃまをしないためです。
 */
@@ -161,6 +167,35 @@ async function SetDetail({ setId }: { setId: string }) {
       />
       <PageHeader title={set.title} description={list.description} />
 
+      {/* 開始の操作をいちばん上に置く（このファイルの先頭の「並び順」の説明） */}
+      <StartForm
+        setId={set.id}
+        defaultMinutes={set.minutes}
+        questionCount={set.questionIds.length}
+        guestOk={isGuestSet(set)}
+      />
+
+      <section aria-labelledby="notes-heading" className="my-8">
+        <h2 id="notes-heading" className="mb-3 text-lg font-bold text-navy">
+          解く前に知っておきたいこと
+        </h2>
+        {/* 今の解答画面の動き（src/app/exam/[sessionId]/ExamScreen.tsx）を、そのまま説明しています */}
+        <ul className="list-disc space-y-2 pl-6">
+          <li>
+            試験時間を決めて始めると、画面を閉じている間も時間は進みます。時間になると、それまでの解答で自動的に提出されます。
+          </li>
+          <li>
+            解答は途中でも保存されます。閉じてしまっても、この画面の「続きから再開する」から続けられます（ログインしているときはアカウントに、ログインしていないときはこのブラウザに保存されます）。
+          </li>
+          <li>ログインしていないときに保存できる「解答中のセット」は、1つだけです。</li>
+          {rule.kind === "points" && (
+            <li>
+              本番の試験は、問題ごとの難しさなども考えて点数を決める方式（IRT）で採点されます。ここでの点数は目安です。
+            </li>
+          )}
+        </ul>
+      </section>
+
       {/* section には見出しを付け、aria-labelledby で結ぶ（読み上げソフトで「どのまとまりか」が伝わるように） */}
       <Card as="section" aria-labelledby="set-info-heading" className="mb-8">
         <h2 id="set-info-heading" className="mb-3 text-lg font-bold text-navy">
@@ -191,34 +226,6 @@ async function SetDetail({ setId }: { setId: string }) {
       </Card>
 
       <SetBreakdown summary={summary} />
-
-      <section aria-labelledby="notes-heading" className="mb-8">
-        <h2 id="notes-heading" className="mb-3 text-lg font-bold text-navy">
-          解く前に知っておきたいこと
-        </h2>
-        {/* 今の解答画面の動き（src/app/exam/[sessionId]/ExamScreen.tsx）を、そのまま説明しています */}
-        <ul className="list-disc space-y-2 pl-6">
-          <li>
-            試験時間を決めて始めると、画面を閉じている間も時間は進みます。時間になると、それまでの解答で自動的に提出されます。
-          </li>
-          <li>
-            解答は途中でも保存されます。閉じてしまっても、この画面の「続きから再開する」から続けられます（ログインしているときはアカウントに、ログインしていないときはこのブラウザに保存されます）。
-          </li>
-          <li>ログインしていないときに保存できる「解答中のセット」は、1つだけです。</li>
-          {rule.kind === "points" && (
-            <li>
-              本番の試験は、問題ごとの難しさなども考えて点数を決める方式（IRT）で採点されます。ここでの点数は目安です。
-            </li>
-          )}
-        </ul>
-      </section>
-
-      <StartForm
-        setId={set.id}
-        defaultMinutes={set.minutes}
-        questionCount={set.questionIds.length}
-        guestOk={isGuestSet(set)}
-      />
 
       <RelatedArticles heading="あわせて読みたい解説記事" slugs={ARTICLES_BY_MODE[set.mode]} />
     </>

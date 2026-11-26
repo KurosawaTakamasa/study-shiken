@@ -9,9 +9,13 @@
     - かかった時間
     - 分野別の正答数・正答率（棒グラフと数字）
     - 問題番号ごとの正誤一覧（押すと、その問題の解説へ移動）
-    - 全問の解説。「不正解の問題だけ」に絞り込める。「問題文を見る」で問題と解説を並べて表示
+    - 「次にやること」（2026-11-26）：間違えた問題の解説へ・次の回を解く・もう一度解く・一覧へ。得点のすぐ下に置く
+    - 全問の解説。「不正解の問題だけ」に絞り込める。「問題文を見る」で問題と解説を並べて表示。
+      解説は1問ずつ開け閉めでき、最初は不正解の問題だけを開いておく（2026-11-26。全部開いていると、
+      5問の練習でも PC で約8,000px の長さになり、見直したい問題を探しにくかったため）
     - （ログインした人の結果だけ）「日記に書く」のリンク。マイページの学習日記（M15）で、提出した日を開く
-    - 「結果をシェアする」の欄（M12。ShareResult.tsx）。X への投稿と、Instagram 用の画像の保存
+    - 「結果をシェアする」の欄（M12。ShareResult.tsx）。X への投稿と、Instagram 用の画像の保存。
+      2026-11-26 から「次にやること」の下に置く（復習の流れをさえぎらないように）
 
   ゲストの結果（/result/guest）と、ログインユーザーの結果（/result/<受験ID>）の両方で使います。
   結果を手に入れる場所は、次の順です。
@@ -35,6 +39,7 @@
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 
 import { jstDate } from "../../../shared/date";
+import { nextSet, type SetRef } from "../../../shared/next-set";
 import { formatDuration } from "../../../shared/exam-session";
 import type { CategoryStat } from "../../../shared/grading";
 import { FontScaleSlider } from "@/components/exam/FontScaleSlider";
@@ -83,8 +88,10 @@ function MessageScreen({ children }: { children: ReactNode }) {
  * 結果画面。
  *
  * @param props.attemptId ログインユーザーの受験ID。省略したらゲストの結果を表示する
+ * @param props.sets すべてのセット（ID・モード・番号・名前だけ）。「次の回を解く」のリンクを作るのに使う。
+ *                   sets.json はサーバー側でしか読めないので、結果のページ（サーバー部品）が渡す
  */
-export function ResultScreen({ attemptId }: { attemptId?: string }) {
+export function ResultScreen({ attemptId, sets }: { attemptId?: string; sets: readonly SetRef[] }) {
   const mounted = useMounted();
   /*
     useMemo ＝ 計算した値を覚えておき、[] の中の値が変わったときだけ計算し直すフック。
@@ -96,13 +103,13 @@ export function ResultScreen({ attemptId }: { attemptId?: string }) {
   );
 
   if (!mounted) return <Loading />;
-  if (data) return <ResultView data={data} />;
+  if (data) return <ResultView data={data} sets={sets} />;
   if (attemptId) {
     /*
       key に受験IDを渡すと、受験IDが変わったときに部品が作り直され、
       前の受験の表示や読み込みの状態が残らないようにできます。
     */
-    return <SavedResult key={attemptId} attemptId={attemptId} />;
+    return <SavedResult key={attemptId} attemptId={attemptId} sets={sets} />;
   }
   return (
     <MessageScreen>
@@ -124,8 +131,9 @@ type SavedState = { kind: "loading" } | { kind: "full"; data: AttemptResult } | 
  * ログインしていなければ、ログインの案内を出す（getReview は本人しか呼べないため）。
  *
  * @param props.attemptId 受験ID
+ * @param props.sets すべてのセット（ResultView に渡す）
  */
-function SavedResult({ attemptId }: { attemptId: string }) {
+function SavedResult({ attemptId, sets }: { attemptId: string; sets: readonly SetRef[] }) {
   /*
     useAuthStatus ＝ ログイン状態を読むフック（src/lib/use-auth-status.ts）。次の3つのどれかを返します。
       "configuring"     … まだ確かめている途中
@@ -189,7 +197,7 @@ function SavedResult({ attemptId }: { attemptId: string }) {
     case "loading":
       return <Loading />;
     case "full":
-      return <ResultView data={state.data} />;
+      return <ResultView data={state.data} sets={sets} />;
     case "error":
       return (
         <MessageScreen>
@@ -208,8 +216,9 @@ function SavedResult({ attemptId }: { attemptId: string }) {
  * 提出直後の結果（sessionStorage）でも、getReview の結果でも、同じこの部品で表示します。
  *
  * @param props.data 表示する結果（正解・解説を含む。サーバーが返したもの）
+ * @param props.sets すべてのセット（「次の回を解く」に使う）
  */
-function ResultView({ data }: { data: ResultData }) {
+function ResultView({ data, sets }: { data: ResultData; sets: readonly SetRef[] }) {
   // 受験IDがあれば、サーバーに保存されたログインユーザーの結果
   const attemptId = "attemptId" in data ? data.attemptId : undefined;
   /*
@@ -227,6 +236,39 @@ function ResultView({ data }: { data: ResultData }) {
 
   const { result, bodies, keys } = data;
   const shown = result.questions.filter((q) => !onlyWrong || !q.correct);
+  const wrongCount = result.questions.filter((q) => !q.correct).length;
+  const next = nextSet(data.setId, sets);
+
+  /*
+    解説を開いている問題の番号。最初は「不正解の問題」だけを開いておきます。
+    useState に関数を渡すと、最初の1回だけその関数で初めの値を作ります（描き直すたびに作り直さない）。
+  */
+  const [openExpl, setOpenExpl] = useState<Set<number>>(
+    () => new Set(result.questions.filter((q) => !q.correct).map((q) => q.no)),
+  );
+  const allOpen = openExpl.size === result.questions.length;
+
+  /** 1問の解説の開け閉め */
+  const toggleExpl = (no: number) =>
+    setOpenExpl((prev) => {
+      const nextSetOfNo = new Set(prev);
+      if (nextSetOfNo.has(no)) nextSetOfNo.delete(no);
+      else nextSetOfNo.add(no);
+      return nextSetOfNo;
+    });
+
+  /** 正誤一覧の番号を押したとき：絞り込みを外し、その問題の解説を開く（閉じたままだと、移動しても中身が見えないため） */
+  const openFromList = (no: number) => {
+    setOnlyWrong(false);
+    setOpenExpl((prev) => new Set(prev).add(no));
+  };
+
+  /** 「次にやること」の「間違えた問題の解説を見る」：不正解だけに絞って開き、解説の見出しまで画面を動かす */
+  const showWrong = () => {
+    setOnlyWrong(true);
+    setOpenExpl(new Set(result.questions.filter((q) => !q.correct).map((q) => q.no)));
+    document.getElementById("expl-title")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   /** 「問題文を見る」の開け閉め */
   const toggleQuestion = (no: number) =>
@@ -262,6 +304,18 @@ function ResultView({ data }: { data: ResultData }) {
       <ScoreCard result={result} durationSec={data.durationSec} />
 
       {/*
+        次にやること（2026-11-26）。以前は「もう一度解く」「一覧へ」がページのいちばん下にしかなく、
+        解説を全部読み飛ばさないとたどり着けなかったため、得点のすぐ下に置きます。
+      */}
+      <NextSteps
+        wrongCount={wrongCount}
+        onShowWrong={showWrong}
+        setId={data.setId}
+        mode={result.mode}
+        next={next}
+      />
+
+      {/*
         SNS シェア（M12）。ログインした人は受験ID、ゲストは採点のときに受け取ったトークンでカードを作る。
         ゲストの結果に shareToken があるのは、提出したタブ（sessionStorage）の結果だけ
       */}
@@ -294,7 +348,7 @@ function ResultView({ data }: { data: ResultData }) {
               {/* # で始まるリンク：同じページの中の、その問題の解説へ移動する */}
               <a
                 href={`#q-${q.no}`}
-                onClick={() => setOnlyWrong(false)} // 絞り込み中に正解の問題を押しても、移動先があるようにする
+                onClick={() => openFromList(q.no)} // 絞り込みを外し、閉じていた解説も開く（移動先に中身があるように）
                 className={`flex min-h-14 flex-col items-center justify-center rounded-md border-2 bg-paper py-1 text-xs focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel ${
                   q.correct ? "border-ok text-ok hover:bg-green-50" : "border-ng text-ng hover:bg-red-50"
                 }`}
@@ -318,6 +372,16 @@ function ResultView({ data }: { data: ResultData }) {
           </h2>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {/* 押せる範囲を広げるため、文字（label）全体を押せるようにし、高さも 44px にしている */}
+            {/* 全部の解説をまとめて開く・閉じる */}
+            <Button
+              variant="secondary"
+              className="text-sm"
+              onClick={() =>
+                setOpenExpl(allOpen ? new Set() : new Set(result.questions.map((q) => q.no)))
+              }
+            >
+              {allOpen ? "解説をすべて閉じる" : "解説をすべて開く"}
+            </Button>
             <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm">
               <input
                 type="checkbox"
@@ -346,6 +410,7 @@ function ResultView({ data }: { data: ResultData }) {
         {shown.map((q) => {
           const i = q.no - 1;
           const open = openQuestions.has(q.no);
+          const explOpen = openExpl.has(q.no);
           return (
             /*
               外側の div に id を付け、正誤一覧のリンク（#q-番号）の移動先にしています。
@@ -353,7 +418,9 @@ function ResultView({ data }: { data: ResultData }) {
             */
             <div key={q.no} id={`q-${q.no}`} className="mb-6 scroll-mt-4">
               <Card as="article" aria-labelledby={`q-${q.no}-title`} data-testid={`expl-${q.no}`}>
-                <header className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line pb-3">
+                <header
+                  className={`flex flex-wrap items-center gap-x-4 gap-y-2 ${explOpen ? "mb-3 border-b border-line pb-3" : ""}`}
+                >
                   <h3 id={`q-${q.no}-title`} className="text-lg font-bold">
                     問{q.no}
                   </h3>
@@ -368,17 +435,35 @@ function ResultView({ data }: { data: ResultData }) {
                     あなたの解答：<span className="font-bold">{q.chosen ?? "未解答"}</span>　正解：
                     <span className="font-bold">{q.answer}</span>
                   </span>
-                  <Button
-                    variant="secondary"
-                    onClick={() => toggleQuestion(q.no)}
-                    aria-expanded={open}
-                    className="ml-auto text-sm"
-                  >
-                    {open ? "問題文を閉じる" : "問題文を見る"}
-                  </Button>
+                  <div className="ml-auto flex flex-wrap gap-2">
+                    {/* 問題文は、解説を開いているときだけ並べて見られる */}
+                    {explOpen && (
+                      <Button
+                        variant="secondary"
+                        onClick={() => toggleQuestion(q.no)}
+                        aria-expanded={open}
+                        className="text-sm"
+                      >
+                        {open ? "問題文を閉じる" : "問題文を見る"}
+                      </Button>
+                    )}
+                    {/*
+                      aria-expanded ＝ 「この部品が開いているか」を読み上げソフトに伝える属性。
+                      aria-controls で、開け閉めする中身（解説の本体）の id と結ぶ
+                    */}
+                    <Button
+                      variant="secondary"
+                      onClick={() => toggleExpl(q.no)}
+                      aria-expanded={explOpen}
+                      aria-controls={`q-${q.no}-body`}
+                      className="text-sm"
+                    >
+                      {explOpen ? "解説を閉じる" : "解説を見る"}
+                    </Button>
+                  </div>
                 </header>
-                {/* 問題文を開いたときは、大きい画面では左に問題・右に解説を並べる */}
-                <div className={open ? "grid gap-4 lg:grid-cols-2" : ""}>
+                {/* 問題文を開いたときは、大きい画面では左に問題・右に解説を並べる。解説を閉じているときは中身を出さない */}
+                <div id={`q-${q.no}-body`} hidden={!explOpen} className={open ? "grid gap-4 lg:grid-cols-2" : ""}>
                   {open && (
                     <div className="min-w-0 border-line lg:border-r lg:pr-4">
                       <QuestionView question={bodies[i]} number={q.no} fontScale={fontScale} />
@@ -427,6 +512,71 @@ function ResultView({ data }: { data: ResultData }) {
         )}
       </div>
     </main>
+  );
+}
+
+/**
+ * 「次にやること」の欄（2026-11-26）。得点のすぐ下に置き、結果を見た人が次に何をすればよいかを示す。
+ *
+ *   - 間違えた問題があれば、いちばん目立つボタンで「間違えた○問の解説を見る」（復習がいちばん大事なため）
+ *   - 次の回があれば「次の回を解く」。全問正解のときは、これをいちばん目立つボタンにする
+ *   - 「もう一度解く」「一覧へ」（以前はページの最後にしかなかったもの。最後にも残している）
+ *
+ * @param props.wrongCount 不正解（未解答を含む）の問題の数
+ * @param props.onShowWrong 「間違えた問題の解説を見る」を押したときの処理（絞り込みと画面の移動は ResultView が行う）
+ * @param props.setId 今解いた回の ID（「もう一度解く」のリンク先）
+ * @param props.mode 今解いた回のモード（一覧のリンク先と、ボタンの文字に使う）
+ * @param props.next 次の回。最後の回なら null（「次の回を解く」を出さない）
+ */
+function NextSteps({
+  wrongCount,
+  onShowWrong,
+  setId,
+  mode,
+  next,
+}: {
+  wrongCount: number;
+  onShowWrong: () => void;
+  setId: string;
+  mode: ResultData["result"]["mode"];
+  next: SetRef | null;
+}) {
+  const listLabel = mode === "practice" ? "練習" : "模擬試験";
+  return (
+    <Card as="section" className="mb-8" aria-labelledby="next-steps-title" data-testid="next-steps">
+      <h2 id="next-steps-title" className="mb-3 text-lg font-bold text-navy">
+        次にやること
+      </h2>
+      <p className="mb-4 text-sm text-sub">
+        {wrongCount > 0
+          ? "まず、間違えた問題の解説を読んで、どこで考えがずれたかを確かめるのがおすすめです。"
+          : "全問正解です。次の回で、ほかの分野の問題も解いてみましょう。"}
+      </p>
+      {/* スマホ幅ではボタンを縦に並べて横幅いっぱいに、広い画面では横に並べる */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        {wrongCount > 0 && (
+          <Button onClick={onShowWrong} className="w-full sm:w-auto">
+            間違えた{wrongCount}問の解説を見る
+          </Button>
+        )}
+        {next && (
+          <LinkButton
+            href={`/sets/${next.id}`}
+            variant={wrongCount > 0 ? "secondary" : "primary"}
+            className="w-full sm:w-auto"
+            data-testid="next-set-link"
+          >
+            次の回を解く（{next.title}）
+          </LinkButton>
+        )}
+        <LinkButton href={`/sets/${setId}`} variant="secondary" className="w-full sm:w-auto">
+          もう一度解く
+        </LinkButton>
+        <LinkButton href={mode === "practice" ? "/practice" : "/mock"} variant="secondary" className="w-full sm:w-auto">
+          {listLabel}の一覧へ
+        </LinkButton>
+      </div>
+    </Card>
   );
 }
 

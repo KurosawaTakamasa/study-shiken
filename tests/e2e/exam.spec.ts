@@ -10,6 +10,8 @@
     5. スマホ幅（375px）で操作できる
     6. 本番の CBT に合わせた操作（M5）：解答の取り消し・白黒反転・解答の欄の幅
     7. 以前は有料だったセット（模擬試験 第2回）も、ゲストのまま開始できる（2026-11-16 にすべて無料にしたため）
+    8. 結果画面の「次にやること」と、解説の開け閉め（2026-11-26 の使いやすさの改善）
+       正解した問題の解説は閉じていて、不正解の問題は開いている。次の回へのリンクがある
 */
 import fs from "node:fs";
 import path from "node:path";
@@ -24,6 +26,12 @@ const SESSION_KEY = "kamokub:exam-session";
 function questionIdsOf(setId: string): string[] {
   const file = JSON.parse(fs.readFileSync(path.join("content", "sets", "sets.json"), "utf8"));
   return file.sets.find((s: { id: string }) => s.id === setId).questionIds;
+}
+
+/** 問題の正解の記号（ア・イ…）を、正解・解説のファイルから読む（テストのために正解を選ぶときに使う） */
+function answerOf(questionId: string): string {
+  const key = JSON.parse(fs.readFileSync(path.join("content", "questions", "key", `${questionId}.json`), "utf8"));
+  return key.answer;
 }
 
 /** 問題の「出題のねらい」（正解・解説のファイルにだけある文）を読む */
@@ -94,9 +102,44 @@ test("セットを選んで開始し、解答・チェック・終了確認の�
   await page.getByLabel("不正解の問題だけ表示する").check();
   await expect(page.getByTestId("expl-2")).toBeVisible();
 
-  // 開始画面に、前回の結果が出る
-  await page.getByRole("link", { name: "もう一度解く" }).click();
+  // 開始画面に、前回の結果が出る（「次にやること」の欄の「もう一度解く」から戻る）
+  await page.getByTestId("next-steps").getByRole("link", { name: "もう一度解く" }).click();
   await expect(page.getByTestId("last-result")).toContainText("/5問 正解");
+});
+
+test("結果画面：次にやることが得点の下にあり、正解した問題の解説は閉じ、不正解の問題の解説は開いている", async ({ page }) => {
+  const ids = questionIdsOf(SET_ID);
+  await page.goto(`/sets/${SET_ID}`);
+  await page.getByRole("button", { name: "開始する" }).click();
+  await expect(page).toHaveURL(/\/exam\//);
+
+  // 問1だけ正解を選び、残りは解答しないで提出する
+  await choose(page, answerOf(ids[0]));
+  await page.getByRole("button", { name: "解答終了" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "提出する" }).click();
+  await expect(page).toHaveURL(/\/result\/guest/);
+
+  // 次にやること：間違えた4問の解説へのボタンと、次の回（練習 第2回）へのリンク
+  const steps = page.getByTestId("next-steps");
+  await expect(steps.getByRole("button", { name: `間違えた${ids.length - 1}問の解説を見る` })).toBeVisible();
+  await expect(steps.getByTestId("next-set-link")).toHaveAttribute("href", "/sets/practice-02");
+  await expect(steps.getByTestId("next-set-link")).toContainText("練習 第2回");
+
+  // 正解した問1の解説は閉じていて、押すと開く。不正解の問2は最初から開いている
+  const q1 = page.getByTestId("expl-1");
+  await expect(q1.getByText(aimOf(ids[0]))).toBeHidden();
+  await q1.getByRole("button", { name: "解説を見る" }).click();
+  await expect(q1.getByText(aimOf(ids[0]))).toBeVisible();
+  await expect(page.getByTestId("expl-2").getByText(aimOf(ids[1]))).toBeVisible();
+
+  // 「間違えた問題の解説を見る」を押すと、不正解の問題だけになる
+  await steps.getByRole("button", { name: /間違えた.*問の解説を見る/ }).click();
+  await expect(page.getByLabel("不正解の問題だけ表示する")).toBeChecked();
+  await expect(q1).toHaveCount(0);
+
+  // 正誤一覧で正解の問1を押すと、絞り込みが外れて、問1の解説が開いた状態で出る
+  await page.getByRole("link", { name: "問1、正解" }).click();
+  await expect(q1.getByText(aimOf(ids[0]))).toBeVisible();
 });
 
 /*

@@ -236,6 +236,16 @@ export function StartForm({
         </p>
       )}
 
+      {/*
+        時間を決めたときだけ出す注意（2026-11-26）。開始ボタンをページの上に移したので、
+        下の「解く前に知っておきたいこと」を読む前に始める人にも、いちばん大事な点が伝わるようにする。
+      */}
+      {minutes !== null && (
+        <p className="mb-4 text-sm" data-testid="timer-note">
+          ⏱ 始めると、画面を閉じている間も時間は進みます。時間になると、それまでの解答で自動的に提出されます。
+        </p>
+      )}
+
       {error && (
         <Notice kind="error" className="mb-4">
           <p>{error}</p>

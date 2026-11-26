@@ -18,6 +18,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import type { ExamMode } from "../../shared/grading";
+import type { SetRef } from "../../shared/next-set";
 import type { BuiltSet } from "../../shared/set-builder";
 import { setsFileSchema } from "../../shared/types/set-schema";
 import type { Category } from "../../shared/types/question";
@@ -62,6 +63,15 @@ export function getAllSets(): ExamSetInfo[] {
  */
 export function getSetsByMode(mode: ExamMode): ExamSetInfo[] {
   return ALL_SETS.filter((s) => s.mode === mode);
+}
+
+/**
+ * すべてのセットの ID・モード・番号・名前だけを返す（結果画面の「次の回を解く」に使う。2026-11-26）。
+ * sets.json はサーバー側でしか読めないので、結果のページ（サーバー部品）がこれを呼んで、ブラウザ側の部品に渡します。
+ * 問題の ID などは含めません（ブラウザに要らないものは送らないため）。
+ */
+export function setRefs(): SetRef[] {
+  return ALL_SETS.map((s) => ({ id: s.id, mode: s.mode, number: s.number, title: s.title }));
 }
 
 /**
