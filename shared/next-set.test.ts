@@ -4,7 +4,7 @@
 */
 import { describe, expect, it } from "vitest";
 
-import { nextSet, type SetRef } from "./next-set";
+import { firstUntakenSet, nextSet, type SetRef } from "./next-set";
 
 const SETS: SetRef[] = [
   { id: "mock-01", mode: "mock", number: 1, title: "模擬試験 第1回" },
@@ -35,5 +35,27 @@ describe("nextSet", () => {
 
   it("一覧の並びがばらばらでも、いちばん近い次の回を返す", () => {
     expect(nextSet("mock-01", [...SETS].reverse())?.id).toBe("mock-02");
+  });
+});
+
+describe("firstUntakenSet", () => {
+  const IDS = ["mock-01", "mock-02", "mock-03", "mock-04"];
+
+  it("まだ1回も解いていなければ、第1回", () => {
+    expect(firstUntakenSet(IDS, [])).toBe("mock-01");
+  });
+
+  it("抜けている回があれば、最後に解いた回の次ではなく、抜けている最初の回", () => {
+    expect(firstUntakenSet(IDS, ["mock-01", "mock-02", "mock-04"])).toBe(
+      "mock-03",
+    );
+  });
+
+  it("ほかのモードの結果が混じっていても、一覧の中だけで選ぶ", () => {
+    expect(firstUntakenSet(IDS, ["practice-01", "mock-01"])).toBe("mock-02");
+  });
+
+  it("すべて解いていれば null", () => {
+    expect(firstUntakenSet(IDS, IDS)).toBeNull();
   });
 });

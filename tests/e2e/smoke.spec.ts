@@ -91,3 +91,50 @@ test("模擬試験・練習の一覧に、各回の内訳と選び方の説明�
     await expect(guide).toContainText(`全${count}回`);
   }
 });
+
+/*
+  2026-11-27 の使いやすさの改善 B：模擬試験の一覧で、まだ解いていない最初の回を「次に解く回」として目立たせる。
+  ゲストの前回の結果は localStorage（guest-storage.ts の "kamokub:last-result:<セットID>"）に残るので、
+  第1・2・4回を解いたことにして開き、抜けている第3回（最後に解いた回の次の第5回ではない）が選ばれることを確かめる。
+*/
+test("模擬試験の一覧：まだ解いていない最初の回を「次に解く回」として目立たせ、上にその回へのボタンを出す", async ({
+  page,
+}) => {
+  await page.goto("/mock");
+  // まだ1回も解いていないときは第1回に印が付き、ボタンは出さない（第1回はいちばん上にあるため）
+  await expect(page.locator('[data-next="true"]')).toHaveAttribute("data-set-id", "mock-01");
+  await expect(page.getByTestId("next-set-jump")).toHaveCount(0);
+
+  await page.evaluate(() => {
+    const r = JSON.stringify({ correctCount: 12, total: 20, score: 640, date: new Date().toISOString() });
+    for (const id of ["mock-01", "mock-02", "mock-04"]) localStorage.setItem(`kamokub:last-result:${id}`, r);
+  });
+  await page.reload();
+
+  const next = page.locator('[data-next="true"]');
+  await expect(next).toHaveAttribute("data-set-id", "mock-03");
+  await expect(next.getByTestId("next-badge")).toHaveText("▶ 次に解く回");
+  // 印が付くのは1つだけ
+  await expect(page.getByTestId("next-badge")).toHaveCount(1);
+
+  const jump = page.getByTestId("next-set-jump").getByRole("link");
+  await expect(jump).toHaveText("▶ 次は模擬試験 第3回");
+  await jump.click();
+  await expect(page).toHaveURL(/\/sets\/mock-03$/);
+});
+
+/*
+  2026-11-27 の使いやすさの改善 B：スマホ幅（375px）のヘッダーを2段（1段め：ロゴとボタン、2段め：出題モードのリンク）にする。
+  以前はボタンがロゴの下に落ちて3段になっていた。ボタンの上の端がロゴの下の端より上にあれば、同じ段に並んでいる。
+*/
+test("スマホ幅（375px）のヘッダーで、ログインのボタンがロゴと同じ段に並ぶ", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/mock");
+  const header = page.getByRole("banner");
+  const logo = await header.getByRole("link", { name: /スタディしけん/ }).boundingBox();
+  const login = await header.getByRole("link", { name: "ログイン・新規登録" }).boundingBox();
+  expect(logo && login).toBeTruthy();
+  expect(login!.y).toBeLessThan(logo!.y + logo!.height);
+  // 横にはみ出さない
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

@@ -107,8 +107,19 @@ const NAV_LINK_CLASS =
   buttonClass のフォーカスの枠は青（sel）で、紺色の背景の上では見えにくいので、白に変えている。
   末尾の「!」は Tailwind の「このクラスを優先する」（CSS の !important）という印で、
   buttonClass の中の青い枠の指定より、こちらを確実に優先させるために付けている。
+  スマホ幅（640px 未満）では、左右の余白を少し詰める（max-sm:px-3 ＝ 640px 未満のときだけ px-3）。
+  ログイン中の「マイページ」「ログアウト」を、ロゴと同じ1行目に収めるため（2026-11-27。APP_NAME_BREAK の説明）。
 */
-const HEADER_BUTTON_CLASS = buttonClass("secondary", "md", "text-sm focus-visible:outline-white!");
+const HEADER_BUTTON_CLASS = buttonClass("secondary", "md", "text-sm max-sm:px-3 focus-visible:outline-white!");
+
+/*
+  アプリ名を「基本情報技術者試験」と「科目B模試」に分ける位置（2026-11-27 の使いやすさの改善 B）。
+  スマホ幅では、アプリ名を1行で出すと幅が足りず、ログインのボタンがロゴの下に落ちて、
+  ヘッダーが「ロゴ／ボタン／リンク」の3段（375px で高さ 152px）になっていました。
+  そこで、スマホ幅だけアプリ名を言葉の切れ目で2行に分けてロゴの幅を狭くし、ボタンをロゴの横に戻して2段にします。
+  名前は brand.ts から読むので、「科目B」が見つからないとき（名前を変えたとき）は分けずに1行で出します。
+*/
+const APP_NAME_BREAK = APP_NAME.indexOf("科目B");
 
 /** ヘッダー（受け取る値はない） */
 export function Header() {
@@ -139,13 +150,27 @@ export function Header() {
           className="flex flex-col py-1 leading-tight focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <span className="text-xs">{SITE_NAME}</span>
-          {/* アプリ名は長い（「基本情報技術者試験科目B模試」）ので、スマホ幅では少し小さくして、ボタンと同じ行に収める */}
-          <span className="text-base font-bold sm:text-lg">{APP_NAME}</span>
+          {/*
+            アプリ名は長い（「基本情報技術者試験科目B模試」）ので、スマホ幅では2行に分ける（上の APP_NAME_BREAK の説明）。
+            <br className="sm:hidden" /> ＝ 640px 未満のときだけ効く改行。読み上げでは改行に関係なく続けて読まれる。
+          */}
+          <span className="text-base font-bold sm:text-lg">
+            {APP_NAME_BREAK > 0 ? (
+              <>
+                {APP_NAME.slice(0, APP_NAME_BREAK)}
+                <br className="sm:hidden" />
+                {APP_NAME.slice(APP_NAME_BREAK)}
+              </>
+            ) : (
+              APP_NAME
+            )}
+          </span>
         </Link>
         {/* 出題モードは、このサイトのいちばん大事な入口なので、ほかのリンク（text-sm）より大きく太くし、アイコンも付ける */}
         {/*
           ヘッダーの並べ方（リンクが4つになったので、2026-11-15 に見直し）
             ・幅 1024px 未満：1行目に「ロゴ」と「ボタン」、2行目に4つのリンク（order-last w-full）。
+              スマホ幅でも1行目に収まるよう、アプリ名を2行に分けている（2026-11-27。APP_NAME_BREAK の説明）。
               1行に全部を詰めると、ログイン中のボタン（マイページ・ログアウト）が中途半端に折り返してしまうため、
               はじめから「2行目はリンクの行」と決めて、きれいにそろえる。
             ・幅 1024px 以上（lg:）：全部を1行に並べる。
@@ -174,7 +199,7 @@ export function Header() {
           ))}
         </nav>
         {/* whitespace-nowrap：ボタンの文字（「ログイン・新規登録」など）を途中で折り返さない */}
-        <div className="ml-auto flex items-center gap-3 text-sm whitespace-nowrap">
+        <div className="ml-auto flex items-center gap-2 text-sm whitespace-nowrap sm:gap-3">
           {authStatus === "authenticated" && (
             <>
               {/*

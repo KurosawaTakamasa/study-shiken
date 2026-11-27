@@ -1,6 +1,6 @@
 /*
   ================================================================
-  次の回を決める（結果画面の「次にやること」の「次の回を解く」に使う）
+  次の回を決める（結果画面の「次の回を解く」と、セット一覧の「次に解く回」に使う）
   ================================================================
   2026-11-26 の使いやすさの改善で作りました。
   以前の結果画面には「もう一度解く」と「一覧へ」しかなく、続けて次の回を解きたい人は、
@@ -39,4 +39,26 @@ export function nextSet(setId: string, sets: readonly SetRef[]): SetRef | null {
     .filter((s) => s.mode === current.mode && s.number > current.number)
     .sort((a, b) => a.number - b.number);
   return later[0] ?? null;
+}
+
+/**
+ * セット一覧で目立たせる「次に解く回」を返す（2026-11-27 の使いやすさの改善 B）。
+ *
+ * 一覧の並び（第1回から）の中で、まだ解いていない最初の回を選びます。
+ * 「最後に解いた回の次」にしないのは、第1・2・5回を解いた人に第6回を勧めて、
+ * 抜けている第3・4回が埋もれてしまわないようにするためです。
+ * どの回が解けるか（ゲストは模擬試験の第4回からログインが必要、など）はここでは見ません。
+ * ログインが必要な回なら、一覧のカードの「ログインが必要（無料）」の印で分かるからです。
+ *
+ * @param orderedIds 一覧に並べる順（第1回から）のセットの ID
+ * @param takenIds 前回の結果がある（一度は解いた）セットの ID
+ * @returns まだ解いていない最初の回の ID。すべて解いていれば null
+ */
+export function firstUntakenSet(
+  orderedIds: readonly string[],
+  takenIds: readonly string[],
+): string | null {
+  // Set ＝ 重なりのない値の集まり。has で「入っているか」をすばやく確かめられる
+  const taken = new Set(takenIds);
+  return orderedIds.find((id) => !taken.has(id)) ?? null;
 }

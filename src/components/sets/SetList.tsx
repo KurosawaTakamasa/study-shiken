@@ -14,9 +14,18 @@
   模擬試験の第1〜3回と練習の第1〜5回だけです（shared/guest-access.ts）。
   ログインしていない人には、それより後の回のカードに「ログインが必要（無料）」の印を出します。
   ログインしている人は、どの回も解けるので、印は出しません。
+
+  ■ 次に解く回を目立たせる（2026-11-27 の使いやすさの改善 B）
+    まだ解いていない最初の回（shared/next-set.ts の firstUntakenSet）のカードを太い枠にし、「▶ 次に解く回」の印を付けます。
+    1回でも解いたことがある人には、一覧の上に、その回へ直接行くボタンも出します。
+    スマホ幅では1枚のカードが高く、第5回のカードは画面を何回もスクロールした先にあるためです。
+    （まだ1回も解いていない人の「次に解く回」は第1回で、一覧のいちばん上にあるので、ボタンは出さない）
+    前回の結果を読み終わるまでは、どの回も目立たせません（あとから印が移って、ちらつかないように）。
 */
 
 import Link from "next/link";
+
+import { LinkButton } from "@/components/ui/Button";
 
 import type { LastResult } from "@/lib/guest-storage";
 import { useAuthStatus } from "@/lib/use-auth-status";
@@ -24,6 +33,7 @@ import { useLastResults } from "@/lib/use-last-results";
 import { useMounted } from "@/lib/use-mounted";
 
 import { SCORING_RULES } from "../../../shared/grading";
+import { firstUntakenSet } from "../../../shared/next-set";
 
 /** 一覧に出すセットの情報（画面に渡すのは表示に使う項目だけ） */
 export type SetListItem = {
@@ -55,7 +65,9 @@ const PASS_LINE = MOCK_RULE.kind === "points" ? MOCK_RULE.passLine : null;
  */
 function shortResult(r: LastResult | undefined): string {
   if (!r) return "未受験";
-  return r.score !== null ? `${r.score}点` : `${r.correctCount}/${r.total}問 正解`;
+  return r.score !== null
+    ? `${r.score}点`
+    : `${r.correctCount}/${r.total}問 正解`;
 }
 
 /**
@@ -83,61 +95,106 @@ export function SetList({ sets }: { sets: SetListItem[] }) {
   const authStatus = useAuthStatus();
   const isGuest = mounted && authStatus === "unauthenticated";
 
+  // 次に解く回（前回の結果を読み終わってから決める）。takenIds は、一度でも解いた（前回の結果がある）回の ID
+  const takenIds = sets.map((s) => s.id).filter((id) => last.bySetId[id]);
+  const nextId = last.ready
+    ? firstUntakenSet(
+        sets.map((s) => s.id),
+        takenIds,
+      )
+    : null;
+  const next = sets.find((s) => s.id === nextId);
+
   return (
-    <ul className="grid gap-3 sm:grid-cols-2" data-testid="set-list">
-      {sets.map((s) => {
-        const r = last.bySetId[s.id];
-        const passed = last.ready && reachedPassLine(r);
-        return (
-          <li key={s.id}>
-            {/*
+    <>
+      {next && takenIds.length > 0 && (
+        <p className="mb-4" data-testid="next-set-jump">
+          <LinkButton
+            href={`/sets/${next.id}`}
+            size="lg"
+            className="w-full sm:w-auto"
+          >
+            ▶ 次は{next.title}
+          </LinkButton>
+        </p>
+      )}
+      <ul className="grid gap-3 sm:grid-cols-2" data-testid="set-list">
+        {sets.map((s) => {
+          const r = last.bySetId[s.id];
+          const passed = last.ready && reachedPassLine(r);
+          const isNext = s.id === nextId;
+          return (
+            <li key={s.id}>
+              {/*
               カード全体を1つのリンク（<a>）にします。<div onClick> にしないのは、
               キーボード（Tab で移動・Enter で開く）や読み上げソフトで、ふつうのリンクとして使えるようにするためです。
               見た目は Card 部品と同じ枠にし、キーボードで選んだときは focus-visible の枠を出します。
             */}
-            <Link
-              href={`/sets/${s.id}`}
-              className="flex h-full min-h-11 flex-col gap-2 rounded-lg border border-line bg-paper p-4 shadow-sm transition-colors hover:border-navy focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel sm:p-5"
-              data-set-id={s.id}
-            >
-              <span className="flex items-start justify-between gap-2">
-                <span className="text-lg font-bold text-navy">{s.title}</span>
-                {/* 色だけでなく、記号と文字で伝える（色の見分けにくい人にも分かるように） */}
-                {isGuest && !s.guestOk && (
+              <Link
+                href={`/sets/${s.id}`}
+                /*
+                次に解く回は、枠を太く紺色にする（border-2 border-navy）。ほかの回と同じ大きさに見えるよう、
+                内側の余白を枠が太くなった分（1px）だけ減らす（p-4 → p-[15px]）。
+              */
+                className={`flex h-full min-h-11 flex-col gap-2 rounded-lg bg-paper shadow-sm transition-colors hover:border-navy focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel ${
+                  isNext
+                    ? "border-2 border-navy p-[15px] sm:p-[19px]"
+                    : "border border-line p-4 sm:p-5"
+                }`}
+                data-set-id={s.id}
+                data-next={isNext ? "true" : undefined}
+              >
+                {/* 色（枠）だけでなく、記号と文字でも「次に解く回」と伝える。リンクの中の文字なので、読み上げでも聞こえる */}
+                {isNext && (
                   <span
-                    className="shrink-0 rounded-full border border-line px-2 py-0.5 text-xs font-bold text-sub"
-                    data-testid="login-badge"
+                    className="self-start rounded-full bg-navy px-2 py-0.5 text-xs font-bold text-white"
+                    data-testid="next-badge"
                   >
-                    🔑 ログインが必要（無料）
+                    ▶ 次に解く回
                   </span>
                 )}
-              </span>
-
-              <span className="text-sm text-sub">
-                {s.questionCount}問・{s.minutes === null ? "時間制限なし" : `${s.minutes}分`}
-              </span>
-
-              {/* この回の内訳（どの回を解くかを選ぶ手がかり。回ごとに違う内容なので、一覧のページの中身にもなる） */}
-              <span className="text-sm" data-testid="set-feature">
-                {s.feature}
-              </span>
-
-              <span className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line pt-2 text-sm">
-                <span data-testid="last-score">
-                  <span className="text-sub">前回：</span>
-                  <span className="font-bold">{last.ready ? shortResult(r) : "…"}</span>
+                <span className="flex items-start justify-between gap-2">
+                  <span className="text-lg font-bold text-navy">{s.title}</span>
+                  {/* 色だけでなく、記号と文字で伝える（色の見分けにくい人にも分かるように） */}
+                  {isGuest && !s.guestOk && (
+                    <span
+                      className="shrink-0 rounded-full border border-line px-2 py-0.5 text-xs font-bold text-sub"
+                      data-testid="login-badge"
+                    >
+                      🔑 ログインが必要（無料）
+                    </span>
+                  )}
                 </span>
-                {passed && (
-                  // 合格ラインに届いた印も、色だけでなく「◯」と文字で示す
-                  <span className="rounded-full bg-green-50 px-2 py-0.5 text-xs font-bold text-ok">
-                    ◯ 合格ライン到達
+
+                <span className="text-sm text-sub">
+                  {s.questionCount}問・
+                  {s.minutes === null ? "時間制限なし" : `${s.minutes}分`}
+                </span>
+
+                {/* この回の内訳（どの回を解くかを選ぶ手がかり。回ごとに違う内容なので、一覧のページの中身にもなる） */}
+                <span className="text-sm" data-testid="set-feature">
+                  {s.feature}
+                </span>
+
+                <span className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line pt-2 text-sm">
+                  <span data-testid="last-score">
+                    <span className="text-sub">前回：</span>
+                    <span className="font-bold">
+                      {last.ready ? shortResult(r) : "…"}
+                    </span>
                   </span>
-                )}
-              </span>
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
+                  {passed && (
+                    // 合格ラインに届いた印も、色だけでなく「◯」と文字で示す
+                    <span className="rounded-full bg-green-50 px-2 py-0.5 text-xs font-bold text-ok">
+                      ◯ 合格ライン到達
+                    </span>
+                  )}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }
