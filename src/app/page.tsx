@@ -5,7 +5,7 @@
   はじめて来た人に「何ができるサイトか」「すべて無料で使えること」を伝え、
   すぐに問題を解き始められるようにするページです。上から順に、次のまとまりを並べます。
 
-    1. 名前と一言の説明、主な操作（無料の模擬試験 第1回・練習）
+    1. 名前と一言の説明、主な操作（まだ解いていない最初の模擬試験の回・練習）
     2. 連続学習日数、今日のおすすめ問題（M11）、受験日のカウントダウン
     3. 3つの出題モード（模擬試験・練習・1問ずつ）と、使い方（ログインが要るか）
     4. このサイトの特長
@@ -28,14 +28,17 @@
 import Link from "next/link";
 
 import { DailyQuestionCard } from "@/components/daily/DailyQuestionCard";
+import { GuestOnly } from "@/components/GuestOnly";
 import { JsonLd } from "@/components/JsonLd";
 import { ExamCountdown } from "@/components/mypage/ExamCountdown";
 import { StudyStreak } from "@/components/mypage/StudyStreak";
+import { NextMockButton } from "@/components/sets/NextMockButton";
 import { LinkButton } from "@/components/ui/Button";
 import { Card, PageHeader } from "@/components/ui/Card";
 import { ARTICLES } from "@/lib/articles";
 import { APP_NAME, FULL_NAME, SEO_HOME_DESCRIPTION, SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
 import { ORGANIZATION } from "@/lib/seo";
+import { getSetsByMode } from "@/lib/sets";
 
 // ---------------------------------------------------------------
 // ページに出す内容（データ）
@@ -200,14 +203,19 @@ export default function Home() {
       >
         {/* スマホ幅では2つのボタンを縦に並べ（flex-col）、640px 以上で横に並べる（sm:flex-row）。横にはみ出さないようにするため */}
         <div className="mt-2 flex flex-col gap-3 sm:flex-row">
-          <LinkButton href="/sets/mock-01" variant="primary" size="lg">
-            模擬試験 第1回を解く
-          </LinkButton>
+          {/*
+            いちばん上のボタンは「まだ解いていない最初の模擬試験の回」（2026-11-27 の改善 C。NextMockButton の説明）。
+            模擬試験の回の ID と名前だけを渡す（questionIds などの使わない項目をブラウザに送らないため）
+          */}
+          <NextMockButton sets={getSetsByMode("mock").map((s) => ({ id: s.id, title: s.title }))} />
           <LinkButton href="/practice" variant="secondary" size="lg">
             練習から始める
           </LinkButton>
         </div>
-        <p className="mt-3 text-sm text-sub">会員登録をしなくても、すぐに解き始められます。</p>
+        {/* ゲスト向けの文なので、ログインしている人には出さない（2026-11-27。GuestOnly の説明） */}
+        <GuestOnly>
+          <p className="mt-3 text-sm text-sub">会員登録をしなくても、すぐに解き始められます。</p>
+        </GuestOnly>
       </PageHeader>
 
       {/*

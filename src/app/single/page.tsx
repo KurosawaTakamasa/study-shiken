@@ -18,6 +18,8 @@
     h1 の「1問ずつ」は、ヘッダーのリンクの名前と同じにしておきたいので変えていません。
 */
 
+import { Suspense } from "react";
+
 import { SingleGuide } from "./SingleGuide";
 import { SingleScreen } from "./SingleScreen";
 import { PageHeader } from "@/components/ui/Card";
@@ -42,7 +44,14 @@ export default function SinglePage() {
         title="1問ずつ"
         description="分野と難易度を選んで、1問ずつ解けます。解答するとすぐに正誤と解説が出ます。まだ解いていない問題、前にまちがえた問題から順に出ます。"
       />
-      <SingleScreen />
+      {/*
+        SingleScreen は URL のクエリ（?tab=retry など）を読む（useSearchParams）。クエリはビルドで HTML を作るときには
+        分からないので、<Suspense> で囲み、ブラウザで読めるまでは fallback（読み込み中の文）を出す。
+        こうすると、見出しや下の説明（SingleGuide）は、今までどおりビルドのときに HTML になる（検索エンジンが読める）。
+      */}
+      <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
+        <SingleScreen />
+      </Suspense>
       <SingleGuide />
     </main>
   );

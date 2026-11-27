@@ -5,12 +5,18 @@
   ================================================================
   上から次の順に並べます（docs/spec/03-features.md 4-2）。
     0) あいさつと、主な数字の概要（Overview）… M5 で追加。ひと目で今の様子が分かるように
+    0.3) 次にやること（NextActions）         … 2026-11-27 で追加。成績から決めた、次に解くもののボタン
     0.5) 連続学習日数（StudyStreak）         … M11 で追加。ログインした人だけ（記録はサーバーの UserStats）
     1) 受験日（ExamCountdown）              … ゲストも使える（ゲストはブラウザの localStorage に保存）
-    2) 受験の履歴（AttemptHistory）
-    3) 模擬試験の得点の推移（ScoreTrendChart）
-    4) 分野別・難易度別の正答率（WeaknessTable）
-    5) 間違えた問題（WrongList）
+    2) 分野別・難易度別の正答率（WeaknessTable）
+    3) 間違えた問題（WrongList）
+    4) 受験の履歴（AttemptHistory）          … 最初は新しい5回だけ
+    5) 模擬試験の得点の推移（ScoreTrendChart）
+
+  ■ 並び順の見直し（2026-11-27 の使いやすさの改善 C。開発者の了承）
+    以前は「受験の履歴 → 得点の推移 → 正答率 → 間違えた問題」の順でした。履歴は回を重ねるほど長くなり、
+    次の勉強に直接役立つ正答率と間違えた問題が、ページのずっと下に押し出されていました。
+    そこで、苦手と間違いを先に、記録（履歴・推移）をあとに並べ、いちばん上に「次にやること」を置きます。
     5.5) 学習日記（StudyDiarySection）       … M15 で追加。今日（または選んだ日）の日記とカレンダー。
                                                ログインした人だけが書ける（記録はサーバーの StudyDiary）。
                                                2026-11-21 の開発者の決定で、成績の項目のいちばん下に置く
@@ -30,6 +36,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { SCORING_RULES } from "../../../shared/grading";
 import type { MyStats } from "../../../shared/types/mypage";
 import { AttemptHistory } from "@/components/mypage/AttemptHistory";
+import { NextActions } from "@/components/mypage/NextActions";
 import { ExamCountdown } from "@/components/mypage/ExamCountdown";
 import { StudyStreak } from "@/components/mypage/StudyStreak";
 import { StudyDiarySection } from "@/components/diary/StudyDiarySection";
@@ -137,8 +144,13 @@ function Overview({ stats }: { stats: MyStats }) {
   );
 }
 
-/** マイページの中身 */
-export function MyPageScreen() {
+/**
+ * マイページの中身。
+ *
+ * @param props.mockSets 模擬試験の回（第1回から。ID と名前だけ）。「次にやること」で、まだ受けていない回を選ぶのに使う。
+ *                       ページ（サーバー側）が sets.json から作って渡す（sets.json はサーバーでしか読めないため）
+ */
+export function MyPageScreen({ mockSets }: { mockSets: { id: string; title: string }[] }) {
   const mounted = useMounted();
   /*
     ログイン状態は useAuthStatus（src/lib/use-auth-status.ts）で読みます。
@@ -210,6 +222,9 @@ export function MyPageScreen() {
       {/* 0) あいさつと概要。成績が届くまでは、読み込み中の文を出す */}
       {stats ? <Overview stats={stats} /> : stats === undefined && <p className="text-sub">成績を読み込んでいます…</p>}
 
+      {/* 0.3) 次にやること（2026-11-27）。成績から決めるので、成績が読めたときだけ */}
+      {stats && <NextActions stats={stats} mockSets={mockSets} />}
+
       {stats === null && (
         <Notice kind="error" title="成績を読み込めませんでした">
           <p className="text-sm">
@@ -225,20 +240,21 @@ export function MyPageScreen() {
 
       {stats && (
         <>
-          <Section id="mypage-history" title="受験の履歴">
-            <AttemptHistory attempts={stats.attempts} />
-          </Section>
-
-          <Section id="mypage-trend" title="模擬試験の得点の推移">
-            <ScoreTrendChart points={stats.mockTrend} />
-          </Section>
-
+          {/* 苦手と間違い（次の勉強に役立つもの）を先に、記録（履歴・推移）をあとに（ファイルの先頭の説明） */}
           <Section id="mypage-weakness" title="分野別・難易度別の正答率">
             <WeaknessTable bySubCategory={stats.bySubCategory} byDifficulty={stats.byDifficulty} />
           </Section>
 
           <Section id="mypage-wrong" title="間違えた問題">
             <WrongList wrong={stats.wrong} />
+          </Section>
+
+          <Section id="mypage-history" title="受験の履歴">
+            <AttemptHistory attempts={stats.attempts} />
+          </Section>
+
+          <Section id="mypage-trend" title="模擬試験の得点の推移">
+            <ScoreTrendChart points={stats.mockTrend} />
           </Section>
         </>
       )}

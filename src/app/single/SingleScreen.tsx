@@ -27,9 +27,11 @@
     解答して submitSingle が採点したあとにだけ、その1問分が届きます（CLAUDE.md の「絶対に守るルール」1）。
 */
 
+import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 import type { QuestionProgress } from "../../../shared/single-mode";
+import { parseSingleQuery } from "../../../shared/single-query";
 import { FontScaleSlider } from "@/components/exam/FontScaleSlider";
 import { AnswerButtons } from "@/components/question/AnswerButtons";
 import { AnswerFeedback } from "@/components/question/AnswerFeedback";
@@ -96,11 +98,29 @@ export function SingleScreen() {
   const authStatus = mounted ? rawStatus : "configuring";
   const signedIn = authStatus === "authenticated";
 
-  const [tab, setTab] = useState<Tab>("filter");
+  /*
+    最初に開くタブと、選んでおく条件を、URL のクエリ（?tab=retry・?sub=array）から決める（2026-11-27）。
+    マイページの「次にやること」から、苦手な分野や解き直しをすぐに始められるようにするためです（shared/single-query.ts）。
+
+    useSearchParams ＝ 今の URL のクエリを読む Next.js のフック。ページの移動（Link）で来たときも、移動先の URL を読めます
+    （window.location は、移動の途中ではまだ前の URL のことがあるので使わない）。
+    ビルドのときに HTML を作る段階ではクエリが分からないので、ページ（page.tsx）でこの部品を <Suspense> で囲み、
+    その間は「読み込んでいます…」を出します。
+
+    useState(() => …) と関数を渡すと、その関数は最初の1回だけ呼ばれる（描き直しのたびにクエリを読み直さない）。
+    同じ start を tab と filter の両方に使うため、まとめて1つの状態にしてから取り出す。
+  */
+  const searchParams = useSearchParams();
+  const [start] = useState(() => parseSingleQuery(searchParams.toString()));
+  const [tab, setTab] = useState<Tab>(start.tab);
   const [phase, setPhase] = useState<Phase>("checking");
   const [message, setMessage] = useState(""); //        empty・error のときに出す文
   const [overview, setOverview] = useState(""); //      問題の数の説明（例：「全部で135問（未解答 120 …）」）
-  const [filter, setFilter] = useState<SingleFilter>({ category: null, subCategory: null, difficulty: null });
+  const [filter, setFilter] = useState<SingleFilter>({
+    category: start.category,
+    subCategory: start.subCategory,
+    difficulty: null,
+  });
   const [queue, setQueue] = useState<QueueItem[]>([]); // 受け取った問題（出す順）
   const [index, setIndex] = useState(0); //               今解いている問題の位置
   const [chosen, setChosen] = useState<Choice | null>(null);

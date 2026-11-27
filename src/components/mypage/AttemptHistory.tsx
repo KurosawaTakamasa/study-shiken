@@ -1,3 +1,4 @@
+"use client";
 /*
   ================================================================
   AttemptHistory：受験の履歴の一覧（マイページ）
@@ -9,8 +10,12 @@
   表（<table>）ではなくカードの縦並びにしているのは、スマホ（幅 375px）では
   5つの列が横に収まらず、表だと横にスクロールさせることになって読みにくいためです。
 
-  状態（useState）もイベント（onClick など）も使わない、受け取った値を表示するだけの部品です。
-  そのため "use client" を付けておらず、サーバーコンポーネントからもクライアントコンポーネントからも使えます。
+  ■ 最初は新しい5回だけ（2026-11-27 の使いやすさの改善 C）
+    以前は全部の回を並べていたので、何回も解いた人のマイページは、この欄だけでとても長くなり
+    （15回でスマホの画面およそ5つ分）、下にある正答率や間違えた問題までたどり着きにくくなっていました。
+    そこで最初は新しい5回だけを出し、「すべて表示」ボタンで残りを出します。
+    "use client" を付けたのは、「今、全部を表示しているか」という状態（useState）を持つためです
+    （間違えた問題の一覧 WrongList と同じしくみ）。
 
   ここでは、見直しを見てよいかどうか（無料会員は直近1回だけ等）は判定しません。
   その判定は、見直しのデータを返す Lambda（getReview）が行います。
@@ -18,9 +23,15 @@
 */
 
 import Link from "next/link";
+import { useState } from "react";
+
+import { Button } from "@/components/ui/Button";
 
 import { formatDuration } from "../../../shared/exam-session";
 import type { AttemptRow } from "../../../shared/types/mypage";
+
+/** 最初に表示する回数（新しいほうから） */
+const INITIAL_COUNT = 5;
 
 /**
  * 日時を「2026/11/09 14:05」の形にする。
@@ -65,6 +76,9 @@ export function formatScore(a: AttemptRow): string {
  * @returns 履歴の一覧（0件のときは、模擬試験・練習への案内）
  */
 export function AttemptHistory({ attempts }: { attempts: AttemptRow[] }) {
+  // useState … 部品が覚えておく値（状態）。ここでは「すべて表示」を押したか
+  const [showAll, setShowAll] = useState(false);
+
   if (attempts.length === 0) {
     return (
       <div className="text-sm text-sub">
@@ -83,53 +97,76 @@ export function AttemptHistory({ attempts }: { attempts: AttemptRow[] }) {
     );
   }
 
+  const shown = showAll ? attempts : attempts.slice(0, INITIAL_COUNT);
+
   return (
-    <ul className="space-y-2">
-      {attempts.map((a) => {
-        const isMock = a.mode === "mock";
-        return (
-          <li key={a.attemptId}>
-            {/*
+    <>
+      <ul className="space-y-2" data-testid="attempt-history">
+        {shown.map((a) => {
+          const isMock = a.mode === "mock";
+          return (
+            <li key={a.attemptId}>
+              {/*
               カード全体を1つのリンクにして、どこを押しても見直しへ移動できるようにします。
               next/link の Link は、ページ全体を読み直さずに画面を切り替える（速い）リンクです。
             */}
-            <Link
-              href={`/result/${a.attemptId}`}
-              // フォーカスの枠は、ボタン（buttonClass）と同じ sel の色にそろえる（docs/design/guidelines.md）
-              className="block min-h-11 rounded-md border border-line bg-paper p-3 transition-colors hover:border-navy hover:bg-bg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
-            >
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-sub">
-                {/*
+              <Link
+                href={`/result/${a.attemptId}`}
+                // フォーカスの枠は、ボタン（buttonClass）と同じ sel の色にそろえる（docs/design/guidelines.md）
+                className="block min-h-11 rounded-md border border-line bg-paper p-3 transition-colors hover:border-navy hover:bg-bg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
+              >
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-sub">
+                  {/*
                   モードは、色に加えて「模擬試験」「練習」という文字で示します（色だけで意味を伝えないため）。
                 */}
-                <span
-                  className={
-                    "rounded border px-1.5 py-0.5 font-bold " +
-                    (isMock ? "border-navy text-navy" : "border-sub text-sub")
-                  }
-                >
-                  {isMock ? "模擬試験" : "練習"}
-                </span>
-                <time dateTime={a.submittedAt}>{formatDateTime(a.submittedAt)}</time>
-              </div>
+                  <span
+                    className={
+                      "rounded border px-1.5 py-0.5 font-bold " +
+                      (isMock ? "border-navy text-navy" : "border-sub text-sub")
+                    }
+                  >
+                    {isMock ? "模擬試験" : "練習"}
+                  </span>
+                  <time dateTime={a.submittedAt}>
+                    {formatDateTime(a.submittedAt)}
+                  </time>
+                </div>
 
-              {/* セット名。長くても折り返して、横にはみ出さないようにする（break-words） */}
-              <p className="mt-1 font-bold break-words text-ink">{a.title}</p>
+                {/* セット名。長くても折り返して、横にはみ出さないようにする（break-words） */}
+                <p className="mt-1 font-bold break-words text-ink">{a.title}</p>
 
-              <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-4 text-sm">
-                <span className={isMock ? "text-lg font-bold text-navy" : "font-bold text-ink"}>
-                  {formatScore(a)}
-                </span>
-                <span className="text-sub">かかった時間：{formatDuration(a.durationSec)}</span>
-              </div>
-              {/* 「押すと見直せる」ことを文字でも示す（カード全体がリンクだと気づきにくいため）。矢印は読み上げない */}
-              <p className="mt-1 text-right text-xs font-bold text-navy">
-                結果を見直す<span aria-hidden="true"> ›</span>
-              </p>
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
+                <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-4 text-sm">
+                  <span
+                    className={
+                      isMock
+                        ? "text-lg font-bold text-navy"
+                        : "font-bold text-ink"
+                    }
+                  >
+                    {formatScore(a)}
+                  </span>
+                  <span className="text-sub">
+                    かかった時間：{formatDuration(a.durationSec)}
+                  </span>
+                </div>
+                {/* 「押すと見直せる」ことを文字でも示す（カード全体がリンクだと気づきにくいため）。矢印は読み上げない */}
+                <p className="mt-1 text-right text-xs font-bold text-navy">
+                  結果を見直す<span aria-hidden="true"> ›</span>
+                </p>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+      {!showAll && attempts.length > INITIAL_COUNT && (
+        <Button
+          variant="secondary"
+          onClick={() => setShowAll(true)}
+          className="mt-3"
+        >
+          すべて表示（あと{attempts.length - INITIAL_COUNT}回）
+        </Button>
+      )}
+    </>
   );
 }

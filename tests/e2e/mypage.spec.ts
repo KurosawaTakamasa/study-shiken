@@ -141,6 +141,54 @@ test("ログインした利用者：概要・受験日・履歴・推移・正�
   await expect(page.getByText("出題のねらい").first()).toBeVisible();
 });
 
+/*
+  2026-11-27 の使いやすさの改善 C：
+    ・概要のすぐ下に「次にやること」。解き直しのボタンで、1問ずつモードの「解き直し」のタブが開く
+    ・並び順は「次にやること → 正答率 → 間違えた問題 → 受験の履歴」（苦手と間違いを、記録より先に）
+    ・受験の履歴は、最初は新しい5回だけ。6回以上あれば「すべて表示」で残りが出る
+    ・1問ずつモードの「ログインしないで試すなら」は、ログインしている人には出ない
+*/
+test("ログインした利用者：「次にやること」が概要の下にあり、正答率・間違えた問題が履歴より上、履歴は最初5回だけ", async ({
+  page,
+}) => {
+  // 何も答えずに提出するので、間違えた問題（まだ克服していないもの）が必ずある
+  await login(page, member, "/mypage");
+  await solvePracticeOnce(page);
+  await page.goto("/mypage");
+
+  const next = page.getByTestId("mypage-next");
+  await expect(next).toBeVisible();
+  const retry = next.getByTestId("next-action-retry");
+  await expect(retry).toHaveText(/^間違えた\d+問を解き直す$/);
+
+  // 上からの位置（y）で並び順を確かめる
+  const y = async (name: RegExp) => (await page.getByRole("heading", { name }).first().boundingBox())!.y;
+  const order = [await y(/次にやること/), await y(/正答率/), await y(/間違えた問題/), await y(/受験の履歴/)];
+  expect([...order].sort((a, b) => a - b)).toEqual(order);
+
+  // 受験の履歴は、最初は5回まで
+  const history = page.getByTestId("attempt-history").getByRole("listitem");
+  const shown = await history.count();
+  expect(shown).toBeLessThanOrEqual(5);
+  const more = page.getByRole("button", { name: /すべて表示（あと\d+回）/ });
+  if (shown === 5 && (await more.count()) > 0) {
+    await more.click();
+    expect(await history.count()).toBeGreaterThan(5);
+  }
+
+  // 解き直しのボタンで、1問ずつモードの「間違えた問題を解き直す」のタブが選ばれた状態で開く
+  await retry.click();
+  await expect(page).toHaveURL(/\/single\?tab=retry$/);
+  await expect(page.getByRole("tab", { name: "間違えた問題を解き直す" })).toHaveAttribute("aria-selected", "true");
+  // ログインしている人には、ゲスト向けの「ログインしないで試すなら」は出ない
+  await expect(page.getByRole("heading", { name: "ログインしないで試すなら" })).toHaveCount(0);
+
+  // ?sub= で開くと、その細かい分野（と分野）を選んだ状態になる
+  await page.goto("/single?sub=array");
+  await expect(page.getByLabel("細かい分野")).toHaveValue("array");
+  await expect(page.getByLabel("分野", { exact: true })).toHaveValue("algorithm");
+});
+
 test.describe("スマホ幅（375px）", () => {
   test.use({ viewport: { width: 375, height: 740 } });
 

@@ -16,6 +16,10 @@
     "use client" を付けていません。文章は src/lib/single-guide.ts などに書いた決まった内容で、
     ログイン状態によって変わらないので、ブラウザへ JavaScript を送る必要がないためです。
 
+  ■ ログインしている人には出さない文（2026-11-27 の使いやすさの改善 C）
+    「ログインしないで試すなら」の章と、「ログインして使います」の文は、ゲスト向けの案内なので、
+    ログインしている人には出しません（GuestOnly で囲む）。サーバーの HTML には入るので、検索エンジンは今までどおり読めます。
+
   ■ 出さないもの
     問題プールの問題の本文・正解・解説は1文字も出しません（CLAUDE.md の「絶対に守るルール」1）。
     ここにあるのは、分野そのものの説明だけです。
@@ -24,6 +28,7 @@
 import Link from "next/link";
 
 import { GUEST_SET_LIMIT } from "../../../shared/guest-access";
+import { GuestOnly } from "@/components/GuestOnly";
 import { Card } from "@/components/ui/Card";
 import { pickArticlesForSubCategory } from "@/lib/articles";
 import { DIFFICULTY_GUIDE, SUB_CATEGORY_GUIDE } from "@/lib/single-guide";
@@ -52,7 +57,9 @@ export function SingleGuide() {
       <SubCategorySection />
       <DifficultySection />
       <UsageSection />
-      <GuestSection />
+      <GuestOnly>
+        <GuestSection />
+      </GuestOnly>
     </div>
   );
 }
@@ -157,7 +164,9 @@ function UsageSection() {
             の分野別・難易度別の正答率に出ます。苦手な分野を見つけて、このページで続けて練習できます。
           </li>
         </ol>
-        <p className="mt-3 text-sm text-sub">解いた記録を残すので、ログインして使います（登録は無料です）。</p>
+        <GuestOnly>
+          <p className="mt-3 text-sm text-sub">解いた記録を残すので、ログインして使います（登録は無料です）。</p>
+        </GuestOnly>
       </Card>
     </section>
   );

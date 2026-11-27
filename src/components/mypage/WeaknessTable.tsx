@@ -32,8 +32,9 @@ const WEAK_MIN_TOTAL = 5;
  *
  * @param s 1つの分野（または難易度）の成績
  * @returns 正答率が60%未満で、かつ5問以上解いていれば true
+ * （マイページの「次にやること」で、勧める苦手な分野を選ぶのにも使うので export している。印と勧める分野がずれないように）
  */
-function isWeak(s: CategoryStat<string>): boolean {
+export function isWeak(s: CategoryStat<string>): boolean {
   return s.total >= WEAK_MIN_TOTAL && s.rate < WEAK_RATE;
 }
 

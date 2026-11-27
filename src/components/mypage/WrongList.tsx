@@ -24,6 +24,8 @@ import type { WrongQuestion } from "../../../shared/my-stats";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { CATEGORY_LABELS, DIFFICULTY_LABELS, SUB_CATEGORY_LABELS } from "@/types/question";
 
+import { singleHref } from "../../../shared/single-query";
+
 /** 最初に表示する件数。長すぎる一覧でページが重く・読みにくくならないように */
 const INITIAL_COUNT = 20;
 
@@ -64,7 +66,8 @@ export function WrongList({ wrong }: { wrong: WrongQuestion[] }) {
         <span className="text-sub">（全部で{wrong.length}問）</span>
       </p>
       <p className="mb-2 text-sm text-sub">1問ずつモードの「間違えた問題を解き直す」で、まとめて解き直せます。</p>
-      <LinkButton href="/single" variant="secondary" className="mb-4">
+      {/* 「間違えた問題を解き直す」のタブを開いた状態で移る（2026-11-27。shared/single-query.ts） */}
+      <LinkButton href={singleHref({ tab: "retry" })} variant="secondary" className="mb-4">
         1問ずつモードで解き直す
       </LinkButton>
 

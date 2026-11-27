@@ -19,6 +19,7 @@
 import { MyPageScreen } from "./MyPageScreen";
 import { PageHeader } from "@/components/ui/Card";
 import { NOINDEX } from "@/lib/seo";
+import { getSetsByMode } from "@/lib/sets";
 
 // マイページは人ごとに違うので、検索に出さない（src/lib/seo.ts）
 export const metadata = { title: "マイページ", robots: NOINDEX };
@@ -29,7 +30,11 @@ export default function MyPage() {
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
       {/* 画面の一番上の見出し（h1）と説明は、どの画面も共通の部品 PageHeader で出す（docs/design/guidelines.md） */}
       <PageHeader title="マイページ" description="受験日までの日数や、これまでの成績を確かめられます。" />
-      <MyPageScreen />
+      {/*
+        模擬試験の回の ID と名前（だれが見ても同じ）だけを渡す。「次にやること」で、まだ受けていない回を選ぶのに使う。
+        成績（人ごとに違うもの）は、MyPageScreen がブラウザで本人の分だけを読む
+      */}
+      <MyPageScreen mockSets={getSetsByMode("mock").map((s) => ({ id: s.id, title: s.title }))} />
     </main>
   );
 }

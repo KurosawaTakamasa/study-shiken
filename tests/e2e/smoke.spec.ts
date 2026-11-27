@@ -138,3 +138,23 @@ test("スマホ幅（375px）のヘッダーで、ログインのボタンがロ
   // 横にはみ出さない
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+/*
+  2026-11-27 の使いやすさの改善 C：トップのいちばん上のボタンは「まだ解いていない最初の模擬試験の回」。
+  ゲストの前回の結果（localStorage）に第1回を入れて開き直すと、「模擬試験 第2回を解く」に変わる。
+  「会員登録をしなくても…」の文は、ゲストには出る（ログイン中に隠すのは GuestOnly の部品）。
+*/
+test("トップのいちばん上のボタンが、まだ解いていない最初の模擬試験の回になる", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("next-mock-button")).toHaveText("模擬試験 第1回を解く");
+  await expect(page.getByText("会員登録をしなくても、すぐに解き始められます。")).toBeVisible();
+
+  await page.evaluate(() => {
+    const r = JSON.stringify({ correctCount: 12, total: 20, score: 640, date: new Date().toISOString() });
+    localStorage.setItem("kamokub:last-result:mock-01", r);
+  });
+  await page.reload();
+  const button = page.getByTestId("next-mock-button");
+  await expect(button).toHaveText("模擬試験 第2回を解く");
+  await expect(button).toHaveAttribute("href", "/sets/mock-02");
+});
