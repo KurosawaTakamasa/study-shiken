@@ -1,0 +1,16 @@
+{
+  "id": "aif-0434",
+  "exam": "aif",
+  "domain": 2,
+  "topic": "Amazon QuickSight から AWS Quick の Quick Sight へ",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業は、数年前から Amazon QuickSight で売上のダッシュボードを運用している。QuickSight の名前が変わったと聞いた担当者が、今後の扱いを確かめている。Amazon QuickSight と AWS Quick の関係の説明として、最も適切なものはどれか。",
+  "choices": [
+    "QuickSight は提供を終了したため、既存のダッシュボードは Amazon Bedrock を使ってすべて作り直す必要がある。",
+    "QuickSight は Kiro に統合され、ダッシュボードは開発者がコードとして IDE で作成する形に変わった。",
+    "QuickSight は Quick Index に改称され、グラフや表ではなく社内文書の検索だけを行う機能になった。",
+    "QuickSight は AWS Quick の中のBI機能 Quick Sight として続き、既存の API や連携もそのまま使える。"
+  ],
+  "answerCount": 1
+}

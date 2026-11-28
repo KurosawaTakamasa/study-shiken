@@ -1,21 +1,21 @@
 {
   "id": "aif-0398",
   "answer": [
-    "A"
+    "C"
   ],
-  "explanation": "Amazon Q Business は、多数のデータソースのコネクタ（外部のサービスとつなぐ部品）で社内のデータを取り込み、利用者ごとのアクセス権限を守りながら質問に回答する、フルマネージドの生成AIアシスタントです。プログラムを書かずに業務用のAIアプリを作って共有できる Amazon Q Apps も、Amazon Q Business の機能として使えます。Amazon SageMaker Canvas はノーコードで機械学習の予測モデルを作るツールで、社内文書を横断して回答するアシスタントではありません。AWS Transform は古いシステムやコードの移行・近代化を支援するサービスです。Amazon Rekognition は画像や動画を分析するサービスです。なお、Amazon Q Business は 2026年7月31日から新しい利用者の受け付けを終えており、AWS は似た機能を持つサービスとして AWS Quick を案内しています。ポイント：社内データに答えるアシスタントとノーコードのAIアプリ作成なら、Amazon Q Business。",
+  "explanation": "AWS Quick（旧 Amazon Quick）は、Google Drive や Microsoft SharePoint などの社内データをナレッジベース（検索して回答に使うための文書の集まり）として取り込み、チャットのエージェントがその内容に基づいて回答する、フルマネージドのAIアシスタントです。管理者の設定によっては、元の文書のアクセス権限に沿って、利用者が見てよい文書からだけ答えることもできます。また、Quick の Flows を使うと、やりたい作業を文章で説明するだけでコードを書かずに複数の手順のワークフローを作り、チームで共有できます。Amazon SageMaker Canvas はノーコードで機械学習の予測モデルを作るツールで、社内文書に答えるアシスタントではありません。AWS Transform は古いシステムやコードの移行・近代化を支援するサービスです。Amazon Rekognition は画像や動画を分析するサービスです。ポイント：社内データに答えるアシスタントとノーコードの業務の自動化なら、AWS Quick。",
   "choiceNotes": [
     [
       "A",
-      "正解。社内のさまざまなデータソースにつなぎ、利用者の権限に沿って回答します。ノーコードでAIアプリを作れる Amazon Q Apps も備えています。"
-    ],
-    [
-      "B",
       "Amazon SageMaker Canvas は、表形式のデータなどからノーコードで機械学習モデルを作って予測するためのツールです。"
     ],
     [
-      "C",
+      "B",
       "AWS Transform は、古いシステムやコードの移行・近代化を支援するサービスです。"
+    ],
+    [
+      "C",
+      "正解。社内のデータソースをナレッジベースとしてつなぎ、エージェントが回答します。Flows でノーコードのワークフローも作って共有できます。"
     ],
     [
       "D",
@@ -33,16 +33,24 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Amazon Q Business FAQs",
-        "url": "https://aws.amazon.com/q/business/faqs/"
+        "label": "AWS Certified AI Practitioner：In-Scope AWS Services",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
       },
       {
-        "label": "Creating purpose-built Amazon Q Apps（新規受け付け終了の注記あり）",
-        "url": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/purpose-built-qapps.html"
+        "label": "Google Drive knowledge base integration（AWS Quick）",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/google-drive-knowledge-base.html"
       },
       {
-        "label": "Connecting Google Drive to Amazon Q Business",
-        "url": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/google-connector.html"
+        "label": "Microsoft SharePoint knowledge base integration（AWS Quick）",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/sharepoint-knowledge-base.html"
+      },
+      {
+        "label": "Flows（AWS Quick）",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/working-with-flows.html"
+      },
+      {
+        "label": "Amazon Quick is now AWS Quick（2026年11月）",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/"
       },
       {
         "label": "AWS Service Availability Updates（2026年6月）",
@@ -53,6 +61,6 @@
         "url": "https://docs.aws.amazon.com/transform/latest/launchguide/aws-transform.html"
       }
     ],
-    "changes": "解説に、Amazon Q Business が2026年7月31日から新規の受け付けを終えたこと（後継の案内は AWS Quick）を書き足した。"
+    "changes": "保守モードの Amazon Q Business（と Amazon Q Apps）を正解にしていたので、今の出題範囲の AWS Quick（ナレッジベースとチャットのエージェント、Flows）に書き直した。問題文の「AIアプリを作る」を「ワークフローを作る」に、Slack をデータソースの例から外し、正解の位置を A から C に変えた。"
   }
 }

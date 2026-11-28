@@ -1,29 +1,26 @@
 {
   "id": "aif-0388",
   "answer": [
-    "B"
+    "A"
   ],
-  "explanation": "Amazon SageMaker Ground Truth は、学習データにラベルを付ける作業（アノテーション）を管理する機能です。社内の従業員などで作るプライベートな作業チームや、AWS Marketplace で選べる外部の委託先（ベンダー）に作業を割り当てられ、人が付けたラベルから学んだモデルで一部を自動でラベル付けすることもできます。バウンディングボックスのような画像の物体の位置のラベル付けにも対応しています。Amazon Rekognition は学習済みのモデルで画像や動画を分析するサービスで、自社用の学習データを作る作業を管理するものではありません。Amazon SageMaker Model Cards はモデルの用途や評価結果を文書にまとめる機能です。Amazon Textract は文書からテキストや表を取り出すサービスです。なお、SageMaker Ground Truth は2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。ポイント：人手と自動を組み合わせて学習データにラベルを付けるなら SageMaker Ground Truth。",
+  "explanation": "画像の中のどこに何があるかを見つけるタスクは物体検出（オブジェクト検出）と呼ばれ、学習データには、対象ごとにその位置を囲む枠（バウンディングボックス）と、それが何かを表すラベルを付けます。1枚に複数の対象が写っていても、枠を対象の数だけ付ければ、それぞれの位置と種類をモデルに学ばせられます。画像全体に1つだけ名前を付けるのは画像分類のためのラベルで、対象の位置は学べません。写っている数だけでは、どこに何があるかが分かりません。撮影日時や撮影場所は画像の付帯情報で、画像の中の対象の位置を示すものではありません。なお、対象の輪郭をピクセル単位でなぞる必要があるときは、セグメンテーション（画素ごとの分類）用のラベルを使います。ポイント：位置まで知りたい物体検出には、バウンディングボックスと種類の名前のラベルが要る。",
   "choiceNotes": [
     [
       "A",
-      "学習済みのモデルで画像や動画を分析するサービスで、学習データのラベル付けの作業を管理するものではありません。"
+      "物体検出の学習データには、対象ごとの位置を示す枠と、それが何かを表す名前を付けます。"
     ],
     [
       "B",
-      "人の作業者への割り当てと、機械学習による自動ラベル付けを組み合わせて、学習データを作成できる機能です。"
+      "画像全体に1つの名前を付けるのは画像分類のためのラベルで、対象がどこにあるかは学べません。"
     ],
     [
       "C",
-      "モデルの用途や評価結果などを文書にまとめる機能で、ラベル付けは行いません。"
+      "写っている数だけでは、それぞれの対象が画像のどこにあり、何であるかが分かりません。"
     ],
     [
       "D",
-      "文書からテキスト・表・フォームを取り出すサービスで、画像へのラベル付けは行いません。"
+      "撮影日時や撮影場所は画像の付帯情報で、画像の中の対象の位置を示すものではありません。"
     ]
-  ],
-  "overlapWith": [
-    "aif-0037"
   ],
   "origin": {
     "stock": "practice-35",
@@ -33,34 +30,22 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Training data labeling using humans with Amazon SageMaker Ground Truth",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+        "label": "What is Computer Vision?",
+        "url": "https://aws.amazon.com/what-is/computer-vision/"
       },
       {
-        "label": "Workforces",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-workforce-management.html"
+        "label": "What is Image Segmentation?",
+        "url": "https://aws.amazon.com/what-is/image-segmentation/"
       },
       {
-        "label": "Built-in Task Types",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-task-types.html"
+        "label": "Labeling objects with bounding boxes（Amazon Rekognition Custom Labels）",
+        "url": "https://docs.aws.amazon.com/rekognition/latest/customlabels-dg/md-localize-objects.html"
       },
       {
-        "label": "Automate data labeling",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-automated-labeling.html"
-      },
-      {
-        "label": "Amazon SageMaker Model Cards",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
-      },
-      {
-        "label": "What is Amazon Textract?",
-        "url": "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
-      },
-      {
-        "label": "Amazon SageMaker AI Features（End of Support Notice）",
-        "url": "https://aws.amazon.com/sagemaker/ai/features/"
+        "label": "AWS service availability updates（2026-06）",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
       }
     ],
-    "changes": "作業者の選択肢から、公式ドキュメントに載らなくなった Amazon Mechanical Turk を外し、社内のプライベートな作業チームと外部のベンダーに直した。Ground Truth が2026年7月30日から新規の利用者を受け付けていないことの注記を足した。"
+    "changes": "保守モード（2026年7月30日から新規受付なし）の Amazon SageMaker Ground Truth を正解にしたサービス選択の問題から、物体検出の学習データに付けるラベルの種類（バウンディングボックス）を問う、サービスに頼らない考え方の問題に書き直した。正解の記号を B から A に変えた。ラベル付けの効率化（アクティブラーニング）を問う aif-0037 とは別の内容になったため、overlapWith を外した。"
   }
 }

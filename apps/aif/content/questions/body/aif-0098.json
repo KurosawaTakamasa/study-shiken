@@ -2,14 +2,14 @@
   "id": "aif-0098",
   "exam": "aif",
   "domain": 2,
-  "topic": "Amazon Q Business",
+  "topic": "AWS Quick（社内データに基づくAIアシスタント）",
   "level": "basic",
   "status": "draft",
-  "question": "ある企業が、Amazon S3 や SharePoint、Confluence などに分散した社内文書をもとに、従業員の質問に回答したり文書を要約したりする生成AIアシスタントを、フルマネージドで導入したいと考えている。最も適切なサービスはどれか。",
+  "question": "ある企業は、Amazon S3 や SharePoint、Confluence などに分散した社内文書をつなぎ、従業員が自然文で質問すると、文書に基づく回答や要約が返ってくるAIのワークスペースを導入したい。インフラやモデルを自社で用意せず、フルマネージドで使えることが条件である。最も適切なサービスはどれか。",
   "choices": [
-    "Amazon Q Developer",
-    "Amazon Q Business",
+    "Kiro",
     "Amazon Lex",
+    "AWS Quick",
     "Amazon Polly"
   ],
   "answerCount": 1

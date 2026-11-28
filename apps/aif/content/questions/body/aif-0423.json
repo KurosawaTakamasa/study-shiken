@@ -1,0 +1,16 @@
+{
+  "id": "aif-0423",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "エージェントが要らない処理（Lambda から Bedrock のモデルを呼ぶ）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある通信販売の会社は、問い合わせメールを1通ずつ「配送」「請求」「商品」「その他」のどれかに分類し、3行の要約を付けて管理システムに登録したい。メールが届くたびに AWS Lambda の関数が起動するしくみはすでにある。処理はメール1通につき生成AIのモデルを1回呼び出せば数秒で終わり、外部のツールの呼び出しや、過去の会話の記憶は必要ない。運用する部品をできるだけ増やしたくない。最も適切な方法はどれか。",
+  "choices": [
+    "Lambda の関数から Amazon Bedrock の Converse API でモデルを呼び出し、分類と要約を出力させる",
+    "Amazon Bedrock AgentCore Runtime にエージェントをデプロイし、Gateway と Memory も組み合わせて処理させる",
+    "Amazon SageMaker AI で、分類と要約を行う独自のモデルを一から学習させてエンドポイントにデプロイする",
+    "Amazon Bedrock AgentCore Browser で、メールの画面を開いて本文を読み取らせ、分類させる"
+  ],
+  "answerCount": 1
+}

@@ -2,15 +2,15 @@
   "id": "aif-0099",
   "exam": "aif",
   "domain": 2,
-  "topic": "Amazon Q Developer",
+  "topic": "Kiro（開発者向けのAIエージェント）",
   "level": "basic",
   "status": "draft",
-  "question": "ある開発チームが、IDE（統合開発環境）上でのコードの生成や補完、コードのセキュリティスキャン、AWS のリソースに関する質問への回答など、開発作業全般を生成AIで支援してほしいと考えている。最も適切なサービスはどれか。",
+  "question": "ある開発チームは、自然文で伝えた要望から、要件・設計・作業タスクをまとめた仕様をAIに作らせ、その仕様に沿ってコードやテストの作成をAIエージェントに進めさせたいと考えている。IDE（統合開発環境）とコマンドライン（CLI）の両方で使えることが望ましい。最も適切なサービスはどれか。",
   "choices": [
-    "Amazon Q Developer",
-    "Amazon Q Business",
-    "Amazon Q in QuickSight",
-    "Amazon Rekognition"
+    "Amazon Rekognition",
+    "Kiro",
+    "AWS Quick",
+    "Amazon Transcribe"
   ],
   "answerCount": 1
 }

@@ -1,0 +1,43 @@
+{
+  "id": "aif-0436",
+  "answer": [
+    "C"
+  ],
+  "explanation": "ナレッジベースの既定のパーサーは文書のテキストだけを取り出すため、表や図にしか書かれていない情報はそもそもベクトルストアに入らず、検索で見つかりません。図・表・画像を含む文書では、基盤モデルや Amazon Bedrock Data Automation をパーサーとして使うと、それらの内容も取り出して取り込めます（その分の料金がかかります）。チャンクサイズや重なりを変えても、取り出されていない情報は増えません。temperature を下げても、検索結果に必要な情報がない状態は変わりません。ファインチューニングは費用がかかるうえ、マニュアルの改訂のたびに学習し直す必要があり、出典を示すRAGの利点も失われます。ポイント：図や表の多い文書は、取り込み時の解析（パース）方法を見直す。",
+  "choiceNotes": [
+    [
+      "A",
+      "チャンクの分け方を変えても、既定のパーサーが取り出さない表や図の内容は取り込まれない。"
+    ],
+    [
+      "B",
+      "temperature は生成の多様さの調整であり、検索結果に情報がないという原因は解消しない。"
+    ],
+    [
+      "C",
+      "正解。基盤モデルをパーサーにすると、図や表の内容も取り出して取り込める。"
+    ],
+    [
+      "D",
+      "ファインチューニングは費用と再学習の負担が大きく、根拠を示して最新の文書で答えるRAGの代わりにならない。"
+    ]
+  ],
+  "origin": {
+    "stock": "new-2026-11-28",
+    "originalId": ""
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Parsing options for your data source - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-advanced-parsing.html"
+      },
+      {
+        "label": "Supported models and Regions for Amazon Bedrock knowledge bases",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-supported.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,25 +1,25 @@
 {
   "id": "aif-0391",
   "answer": [
-    "A"
+    "C"
   ],
-  "explanation": "Amazon Kendra は、SharePoint や Amazon S3 などのデータソースにつなぐコネクタ（外部の保存場所からデータを取り込む部品）を備えた、機械学習による社内検索サービスで、自然な文章の質問から関連する文書や該当箇所を探せます（なお、Kendra は2026年7月30日から新規のお客様の受け付けを終了しており、AWS は似た機能として Amazon Bedrock Knowledge Bases を案内しています。既存のお客様は引き続き利用でき、試験では社内検索の代表的なサービスとして理解しておきましょう）。Amazon Lex は、インテント（利用者がしたいこと）とスロット（日付や行き先など、聞き出す必要がある項目）を定義して、音声やチャットの会話ボットを作るサービスです。Lex は会話の受け答えを作るもので文書の横断検索はできず、Amazon Personalize はおすすめ（レコメンド）のサービスです。Amazon Rekognition は画像・動画の分析、Amazon Textract は文書からの文字や項目の抽出で、どちらも要件に合いません。Amazon Forecast は時系列データの予測、Amazon Polly はテキストの読み上げで、検索も会話の受け答えもできません。ポイント：社内文書の横断検索は Kendra、会話ボットは Lex。",
+  "explanation": "Amazon Bedrock のナレッジベースは、RAG（検索拡張生成：質問に関係する文書を探して、その内容を基盤モデルに渡して答えを作るしくみ）を作る機能です。Bedrock が管理するナレッジベース（Managed Knowledge Base）は、Amazon S3、SharePoint、Confluence などにつなぐコネクタ（外部の保存場所からデータを取り込む部品）を備え、取り込んだ文書をもとに出典つきで答えを返せます。Amazon Lex は、インテント（利用者がしたいこと）とスロット（日付や行き先など、聞き出す必要がある項目）を定義して、音声やチャットの会話ボットを作るサービスです。Lex は会話の受け答えを作るもので社内文書を横断して答えを作る機能はなく、Amazon Personalize はおすすめ（レコメンド）のサービスです。Amazon Rekognition は画像・動画の分析、Amazon Textract は文書からの文字や項目の抽出で、どちらも要件に合いません。Amazon Translate は翻訳、Amazon Polly はテキストの読み上げで、文書の質問応答も会話の受け答えもできません。なお、以前は社内検索に Amazon Kendra がよく使われましたが、2026年7月30日から新規のお客様の受け付けを終了しています。ポイント：社内文書をもとに答えるなら Bedrock のナレッジベース（RAG）、会話ボットは Lex。",
   "choiceNotes": [
     [
       "A",
-      "Kendra は複数のデータソースを横断する社内検索、Lex はインテントとスロットで会話ボットを作るサービスで、どちらの要件にも合います（Kendra は2026年7月30日から新規の受け付けを終了）。"
+      "Lex は会話ボットを作るサービスで社内文書をもとに答えを作る機能はなく、Personalize はおすすめを出すサービスです。"
     ],
     [
       "B",
-      "Lex は会話ボットを作るサービスで文書の横断検索はできず、Personalize はおすすめを出すサービスです。"
-    ],
-    [
-      "C",
       "Rekognition は画像・動画の分析、Textract は文書からの文字の抽出で、どちらも要件に合いません。"
     ],
     [
+      "C",
+      "Bedrock のナレッジベースは S3・SharePoint・Confluence などの文書を取り込んで RAG で答えを返し、Lex はインテントとスロットで会話ボットを作るため、どちらの要件にも合います。"
+    ],
+    [
       "D",
-      "Forecast は時系列データの予測（新規の受け付けは終了）、Polly はテキストの読み上げで、どちらも要件に合いません。"
+      "Translate は翻訳、Polly はテキストの読み上げで、どちらも要件に合いません。"
     ]
   ],
   "overlapWith": [
@@ -34,18 +34,26 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Confluence - Amazon Kendra",
-        "url": "https://docs.aws.amazon.com/kendra/latest/dg/data-source-confluence.html"
+        "label": "Build a managed knowledge base - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html"
+      },
+      {
+        "label": "Connect to Confluence for your knowledge base - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/confluence-data-source-connector.html"
       },
       {
         "label": "Amazon Lex V2 core concepts",
         "url": "https://docs.aws.amazon.com/lexv2/latest/dg/how-it-works.html"
       },
       {
-        "label": "Amazon Forecast Tutorials（新規受け付け終了の注記）",
-        "url": "https://docs.aws.amazon.com/forecast/latest/dg/tutorials.html"
+        "label": "AIF-C01 In-Scope AWS Services",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
+      },
+      {
+        "label": "AWS service availability changes（2026-06）",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
       }
     ],
-    "changes": "Amazon Kendra が2026年7月30日から新規のお客様の受け付けを終了したこと（代わりに Amazon Bedrock Knowledge Bases が案内されていること）を解説と選択肢Aの解説に追記した。"
+    "changes": "保守モードの Amazon Kendra を正解にしていた問題を、Amazon Bedrock のナレッジベース（Managed Knowledge Base のコネクタで S3・SharePoint・Confluence を取り込む RAG）を正解にする問題に書き直した。出題範囲外の Amazon Forecast の選択肢を Amazon Translate に替え、正解の位置を A から C に移した。Kendra の新規受け付け終了は解説に残した。"
   }
 }

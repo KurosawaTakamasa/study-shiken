@@ -1,9 +1,9 @@
 {
   "id": "aif-0037",
   "answer": [
-    "C"
+    "D"
   ],
-  "explanation": "Amazon SageMaker Ground Truth は、高品質な学習用データセットを作るためのデータラベル付け機能です。社内の作業者や外部の作業者によるラベル付けのワークフローを管理でき、機械学習による自動ラベル付けを組み合わせてコストを減らすこともできます。Data Wrangler はデータの前処理、Model Registry は学習済みモデルのバージョン管理、Feature Store は特徴量の保存・共有の機能で、いずれもラベル付けは行いません。なお、Ground Truth は新しい顧客の受け付けを終了しています（すでに使っている顧客は引き続き利用できますが、新機能の追加は予定されていません）。ポイント：「Ground Truth＝正解データ」を作る機能。",
+  "explanation": "教師あり学習（正解ラベル付きのデータから学ぶ方法）では、正しいラベルが欠かせません。人の作業を減らすには、まず一部の画像に人がラベルを付けてモデルを学習させ、モデルが確信度（予測の自信の度合い）の高い画像には自動でラベルを付け、確信度の低い画像だけを人に確認してもらう方法が有効です。このように「人がラベルを付けるべきデータを選ぶ」手法をアクティブラーニングといいます。1人で10万枚を付けるのは時間がかかるうえ、その人の思い込みがそのまま偏りになるおそれがあります。クラスタリング（教師なし学習）でできたグループが良品・不良品に分かれる保証はありません。学習済みモデルも、自社の良品・不良品の基準をそのままでは知らないため、ラベル付きのデータで学習や評価をする必要があります。なお、AWS でこのしくみを提供していた Amazon SageMaker Ground Truth は、2026年7月30日から新しい利用者の受け付けを終了しています。ポイント：「一部を人が付け、自信のないものだけ人に回す」がアクティブラーニング。",
   "origin": {
     "stock": "artifact-380",
     "originalId": "D1-037"
@@ -12,14 +12,36 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Training data labeling using humans with Amazon SageMaker Ground Truth",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+        "label": "Automate data labeling（アクティブラーニングの説明と Ground Truth の受け付け終了の注記）",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-automated-labeling.html"
+      },
+      {
+        "label": "What Is AI Bias?（ラベル付けで人の偏りが入ること）",
+        "url": "https://aws.amazon.com/what-is/ai-bias/"
       },
       {
         "label": "AWS Service Availability Updates (Jun 30, 2026)",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
       }
     ],
-    "changes": "解説に、Ground Truth が新規の顧客の受け付けを終了したことを追記した。"
-  }
+    "changes": "保守モードの Amazon SageMaker Ground Truth を正解にした問題を、サービスに頼らない「アクティブラーニングでラベル付けの作業を減らす」考え方を問う問題に書き直した。選択肢をすべて作り直し、正解の記号を C から D に変えた。"
+  },
+  "choiceNotes": [
+    [
+      "A",
+      "時間がかかりすぎるうえ、1人の判断の癖がそのまま偏りになるおそれがある。"
+    ],
+    [
+      "B",
+      "教師なし学習のグループが良品・不良品に分かれる保証はなく、品質を保てない。"
+    ],
+    [
+      "C",
+      "自社の判定基準を学ばせて評価するには、ラベル付きのデータが必要。"
+    ],
+    [
+      "D",
+      "アクティブラーニングの考え方で、品質を保ちつつ人の作業を減らせる。"
+    ]
+  ]
 }

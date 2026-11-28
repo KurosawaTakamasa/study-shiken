@@ -2,15 +2,15 @@
   "id": "aif-0134",
   "exam": "aif",
   "domain": 3,
-  "topic": "Agentsのアクショングループ",
+  "topic": "AgentCore Gateway によるツール接続",
   "level": "basic",
   "status": "draft",
-  "question": "Amazon Bedrock Agents で、エージェントが社内の在庫管理システムのAPIを呼び出せるようにしたい。一般的な構成として最も適切なものはどれか。",
+  "question": "ある企業は、AIエージェントが社内の在庫管理システムのAPIを呼び出して、在庫数を確かめられるようにしたい。在庫管理システムのAPIには OpenAPI 形式の仕様書がある。エージェントからこのAPIを使えるようにする方法として、最も適切なものはどれか。",
   "choices": [
-    "在庫データをモデルのファインチューニングに使う",
-    "在庫管理システムの画面をスクリーンショットでプロンプトに貼り付ける",
-    "アクショングループを定義し、APIスキーマと AWS Lambda 関数を関連付ける",
-    "Amazon Bedrock Guardrails の拒否トピックに在庫管理を登録する"
+    "在庫データを使って、基盤モデルをファインチューニングする",
+    "在庫管理システムの画面のスクリーンショットを、毎回プロンプトに貼り付ける",
+    "Amazon Bedrock のガードレールで、拒否トピックに在庫管理を登録する",
+    "Amazon Bedrock AgentCore Gateway に仕様書を登録し、APIをツールとして公開する"
   ],
   "answerCount": 1
 }

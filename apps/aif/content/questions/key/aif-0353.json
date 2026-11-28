@@ -1,9 +1,9 @@
 {
   "id": "aif-0353",
   "answer": [
-    "B"
+    "C"
   ],
-  "explanation": "SageMaker Model Monitor は Clarify と連携して、本番の推論データにおける特徴量の寄与（各特徴量が予測にどれだけ影響しているか）の変化をスケジュールで自動監視し、しきい値を超えたときに CloudWatch のアラームで通知できます。Clarify の処理ジョブを毎月手動で実行する方法は、分析自体はできても「手作業を避け、自動で通知」という条件を満たしません。CloudWatch のレイテンシや呼び出し回数はエンドポイントの稼働状況の指標で、特徴量の影響度の変化は分かりません。CloudTrail は API 呼び出しの記録（誰がいつ何をしたか）で、予測の中身は監視しません。ポイント：本番での継続・自動の監視は Model Monitor（データ品質、モデル品質、バイアスドリフト、特徴量寄与ドリフトの4種類）。",
+  "explanation": "特徴量の寄与のドリフト（本番のデータの変化によって、各特徴量が予測に与える影響の大きさが学習時から変わること）を見つけるには、デプロイ前の分析結果をベースライン（比べるときの基準）として残し、本番の推論データで同じ SHAP 値を定期的に計算して比べます。Amazon EventBridge のスケジュールで AWS Lambda を動かして比較し、差がしきい値を超えたら Amazon SNS や CloudWatch のアラームで通知すれば、手作業に頼らずに済みます。毎月の手作業の計算は分析はできても、自動の通知という条件を満たしません。レイテンシや呼び出し回数はエンドポイントの稼働状況の指標で、予測の中身の変化は分かりません。CloudTrail は API の操作の記録（だれがいつ何をしたか）で、予測の傾向は監視しません。ポイント：ドリフトの監視は「ベースラインを残す → 本番で同じ指標を定期的に計算 → しきい値で自動通知」。",
   "origin": {
     "stock": "artifact-380",
     "originalId": "H4-009"
@@ -12,14 +12,36 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Data and model quality monitoring with Amazon SageMaker Model Monitor",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+        "label": "Amazon SageMaker Model Monitor availability change（代わりの監視の方法）",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
       },
       {
-        "label": "Schedule Feature Attribute Drift Monitoring Jobs",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-monitor-feature-attribute-drift-schedule.html"
+        "label": "Clarify availability change（特徴量の寄与のドリフト監視の代わり）",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
+      },
+      {
+        "label": "AWS Service Availability Updates（2026-06）",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
       }
     ],
-    "changes": ""
-  }
+    "changes": "保守モードの SageMaker Model Monitor（と Clarify）を正解にしていたため、サービスに頼らないドリフト監視の考え方（ベースラインと本番の SHAP 値を定期的に自動で比べて通知する。AWS の案内にある EventBridge・Lambda・SNS・CloudWatch を使う形）を問う問題に書き直した"
+  },
+  "choiceNotes": [
+    [
+      "A",
+      "分析はできるが手作業で、自動で通知を受けるという条件を満たさない。"
+    ],
+    [
+      "B",
+      "稼働状況の指標で、特徴量の影響度の変化は分からない。"
+    ],
+    [
+      "C",
+      "正解。ベースラインと本番の SHAP 値を定期的に自動で比べ、しきい値を超えたら通知できる。"
+    ],
+    [
+      "D",
+      "API の操作の記録で、予測の中身や特徴量の影響度は監視しない。"
+    ]
+  ]
 }

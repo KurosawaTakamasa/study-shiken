@@ -1,21 +1,21 @@
 {
   "id": "aif-0399",
   "answer": [
-    "A"
+    "B"
   ],
-  "explanation": "Amazon Q in QuickSight は、BI（ビジネスインテリジェンス、データを集計・可視化して意思決定に役立てること）サービスの Quick Sight（旧 Amazon QuickSight。今は AWS Quick の一部）で使える生成AIの機能で、自然な文章での質問からグラフを作ったり、データの内容を説明する要約レポート（データストーリー）を作ったりできます。Amazon Bedrock Guardrails は生成AIの入力と出力から有害な内容などを取り除く安全対策の機能で、グラフは作りません。Amazon SageMaker Model Monitor は本番のモデルの品質やデータの変化を監視する機能です。Amazon Transcribe は音声を文字に変換するサービスです。ポイント：自然な文章でBIのグラフや要約を作るなら、Amazon Q in QuickSight。",
+  "explanation": "Quick Sight（旧 Amazon QuickSight）は AWS Quick（旧 Amazon Quick）に含まれる BI（ビジネスインテリジェンス、データを集計・可視化して意思決定に役立てること）の機能で、生成BIの機能を使うと、自然な文章での質問からグラフを作ったり、ダッシュボードの要約（エグゼクティブサマリー）やデータの内容を説明するデータストーリーを作ったりできます。Amazon Bedrock Guardrails は生成AIの入力と出力から有害な内容などを防ぐ安全対策の機能で、グラフは作りません。AWS Glue DataBrew は、コードを書かずにデータの整形や欠けた値の処理などの前処理を行うツールで、自然な文章からグラフや要約を作るものではありません。Amazon Transcribe は音声を文字に変換するサービスです。ポイント：自然な文章でBIのグラフや要約を作るなら、AWS Quick の Quick Sight。",
   "choiceNotes": [
     [
       "A",
-      "正解。自然な文章の質問から、グラフや要約レポート（データストーリー）などを作れます。"
-    ],
-    [
-      "B",
       "Amazon Bedrock Guardrails は、生成AIの入力と出力を確認して有害な内容などを防ぐ安全対策の機能です。"
     ],
     [
+      "B",
+      "正解。自然な文章の質問から、グラフや要約、データストーリーなどを作れます。"
+    ],
+    [
       "C",
-      "Amazon SageMaker Model Monitor は、本番で動くモデルの品質やデータの変化（ドリフト）を監視する機能です。"
+      "AWS Glue DataBrew は、コードを書かずにデータを整形・前処理するためのツールです。"
     ],
     [
       "D",
@@ -33,6 +33,10 @@
     "checked": "2026-11-28",
     "sources": [
       {
+        "label": "AWS Certified AI Practitioner：In-Scope AWS Services",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
+      },
+      {
         "label": "Generative BI with Quick Sight",
         "url": "https://docs.aws.amazon.com/quick/latest/userguide/quicksight-gen-bi.html"
       },
@@ -41,10 +45,10 @@
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/"
       },
       {
-        "label": "Reimagine business intelligence: AWS Quick Sight evolves to AWS Quick",
-        "url": "https://aws.amazon.com/blogs/business-intelligence/reimagine-business-intelligence-amazon-quicksight-evolves-to-amazon-quick-suite/"
+        "label": "What is AWS Glue DataBrew?",
+        "url": "https://docs.aws.amazon.com/databrew/latest/dg/what-is.html"
       }
     ],
-    "changes": "解説の Amazon QuickSight を、今の名前の Quick Sight（旧 Amazon QuickSight、AWS Quick の一部）に直した。選択肢の名前は変えていない。"
+    "changes": "正解の選択肢を、範囲外の名前の Amazon Q in QuickSight から今の出題範囲の AWS Quick の Quick Sight（生成BIの機能）に書き直した。誤りの選択肢の保守モードの Amazon SageMaker AI Model Monitor を、範囲内の AWS Glue DataBrew に替えた。正解の位置を A から B に変えた。"
   }
 }

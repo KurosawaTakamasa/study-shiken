@@ -2,15 +2,15 @@
   "id": "aif-0245",
   "exam": "aif",
   "domain": 5,
-  "topic": "モニタリング（Model Monitor）",
+  "topic": "本番モデルのドリフトの監視",
   "level": "basic",
   "status": "draft",
-  "question": "ある企業は、Amazon SageMaker AI で本番運用している不正検知モデルについて、本番データの傾向が学習時から変化して精度が下がっていないかを継続的に監視し、問題があれば通知を受けたい。最も適切なものはどれか。",
+  "question": "ある企業は、Amazon SageMaker AI のエンドポイントで不正検知モデルを本番運用している。本番の入力データの傾向が学習時から変化して精度が下がっていないかを継続的に監視し、問題があれば通知を受けたい。最も適切なものはどれか。",
   "choices": [
-    "Amazon SageMaker Ground Truth",
-    "Amazon SageMaker Model Cards",
-    "Amazon SageMaker Model Monitor",
-    "Amazon SageMaker JumpStart"
+    "本番の入力データを記録し、学習データの統計と定期的に比べたずれの指標を Amazon CloudWatch に送り、アラームで通知する",
+    "AWS CloudTrail でエンドポイントへの API 呼び出しを記録し、呼び出し回数が増えたときに通知する",
+    "Amazon SageMaker JumpStart から新しい事前学習済みモデルを定期的に取り込み、本番モデルと入れ替える",
+    "AWS Trusted Advisor のチェック結果を毎週確認し、モデルの精度が下がったという推奨が出たら再学習する"
   ],
   "answerCount": 1
 }

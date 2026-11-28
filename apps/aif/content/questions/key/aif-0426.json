@@ -1,0 +1,52 @@
+{
+  "id": "aif-0426",
+  "answer": [
+    "B",
+    "E"
+  ],
+  "explanation": "Strands Agents は AWS が公開したオープンソースの SDK で、エージェントをコードで定義します。モデルは Amazon Bedrock のモデルを基本としつつ、ほかの提供元のモデルにも切り替えられます。ツールには Python の関数のほか、MCP（Model Context Protocol：エージェントが外部のツールやデータにつながるための共通の取り決め）のサーバーも使えます。コードを書いて使う SDK なので、画面だけで作るノーコードのマネージドサービスではありません。既存の基盤モデルを使ってエージェントを作るもので、モデルを事前学習するためのものでもありません。セッションの分離や自動の拡張を備えたサーバーレスの実行環境は Amazon Bedrock AgentCore Runtime の役割で、Strands Agents で作ったエージェントをそこにデプロイして動かします。ポイント：Strands Agents はオープンソースの SDK で、モデルを選べて MCP のツールも使える。実行環境は AgentCore Runtime。",
+  "choiceNotes": [
+    [
+      "A",
+      "Strands Agents はコードで使う SDK であり、ノーコードのマネージドサービスではない。"
+    ],
+    [
+      "B",
+      "正解。Bedrock のモデルのほか、ほかの提供元のモデルも使える。"
+    ],
+    [
+      "C",
+      "既存の基盤モデルを使ってエージェントを作るもので、事前学習用ではない。"
+    ],
+    [
+      "D",
+      "これは Amazon Bedrock AgentCore Runtime の説明である。"
+    ],
+    [
+      "E",
+      "正解。オープンソースの SDK で、MCP サーバーをツールとして使える。"
+    ]
+  ],
+  "origin": {
+    "stock": "new-2026-11-28",
+    "originalId": ""
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Introducing Strands Agents, an Open Source AI Agents SDK - AWS Open Source Blog",
+        "url": "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-an-open-source-ai-agents-sdk/"
+      },
+      {
+        "label": "Strands Agents SDK: A technical deep dive into agent architectures and observability - AWS Machine Learning Blog",
+        "url": "https://aws.amazon.com/blogs/machine-learning/strands-agents-sdk-a-technical-deep-dive-into-agent-architectures-and-observability/"
+      },
+      {
+        "label": "What is Amazon Bedrock AgentCore? - Amazon Bedrock AgentCore",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "aif-0424",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Strands Agents では、エージェントを「モデル」「ツール」「プロンプト」の3つの組み合わせとして定義します。モデルが推論の中心となり、プロンプトで与えられた仕事をこなすために、どのツール（呼び出せる関数や API）をいつ使うかを自分で判断しながら、完了するまでループ（エージェントループ）を回します。学習データやハイパーパラメータはモデルを学習させるときの要素で、既存のモデルを使うエージェントの定義には当たりません。埋め込みモデルやベクトルストアは RAG（検索拡張生成）の検索のしくみを作る要素です。拒否トピックや単語フィルターは Amazon Bedrock のガードレールの設定項目です。ポイント：Strands Agents のエージェント＝モデル＋ツール＋プロンプト。手順はモデルが考える（モデル駆動）。",
+  "choiceNotes": [
+    [
+      "A",
+      "モデルを学習させるときの要素であり、エージェントの定義ではない。"
+    ],
+    [
+      "B",
+      "RAG の検索基盤を作るときの要素である。"
+    ],
+    [
+      "C",
+      "正解。Strands Agents はモデル・ツール・プロンプトでエージェントを定義する。"
+    ],
+    [
+      "D",
+      "Amazon Bedrock のガードレールの設定項目である。"
+    ]
+  ],
+  "origin": {
+    "stock": "new-2026-11-28",
+    "originalId": ""
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Introducing Strands Agents, an Open Source AI Agents SDK - AWS Open Source Blog",
+        "url": "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-an-open-source-ai-agents-sdk/"
+      },
+      {
+        "label": "Strands Agents - AWS Prescriptive Guidance",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/strands-agents.html"
+      }
+    ],
+    "changes": ""
+  }
+}

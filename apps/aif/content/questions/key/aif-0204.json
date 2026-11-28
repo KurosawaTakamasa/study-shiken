@@ -1,9 +1,9 @@
 {
   "id": "aif-0204",
   "answer": [
-    "A"
+    "B"
   ],
-  "explanation": "Amazon SageMaker Clarify は、学習前のデータに含まれるバイアス（クラスの不均衡やラベルの比率の差など）と、学習後のモデルの予測に含まれるバイアスを、さまざまな指標で検出できます。この問題は学習前のデータの偏りの確認なので Clarify が適切です。なお、2026年11月時点で Clarify は新規のお客様の受け付けを終了しています（既存のお客様は引き続き利用できます）が、AWS でバイアスを検出・説明する代表的なサービスとして理解しておきましょう。Model Monitor は本番運用中のモデルを継続的に監視するサービス、A2I は人によるレビューの仕組み、Ground Truth はデータにラベルを付けるサービスです。ポイント：バイアスの「検出」と「説明」は Clarify。",
+  "explanation": "学習前のデータの偏りは、グループ（ここでは性別）ごとにサンプル数がどれだけ違うか（クラスの不均衡）と、望ましい結果のラベル（合格）が付いた割合がどれだけ違うか（ラベルの割合の差）を集計して比べると確かめられます。偏ったデータで学習すると、モデルも同じ偏りを学ぶおそれがあるため、学習の前に確かめることに意味があります。全体の正解率だけでは、グループごとの差は見えません。性別の列を消しても、経歴や趣味など性別と関係の深いほかの特徴量（代理変数）を通じて偏りが残ることがあります。全体の件数が多くても、グループごとの割合が偏っていれば問題は解決しません。ポイント：学習前のバイアスは、グループごとのサンプル数とラベルの割合を比べて確かめる。",
   "origin": {
     "stock": "artifact-380",
     "originalId": "D4-024"
@@ -12,26 +12,36 @@
     "checked": "2026-11-28",
     "sources": [
       {
+        "label": "Pre-training Bias Metrics（Amazon SageMaker AI）",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-measure-data-bias.html"
+      },
+      {
         "label": "Amazon SageMaker AI FAQs",
         "url": "https://aws.amazon.com/sagemaker/ai/faqs/"
       },
       {
-        "label": "Clarify availability change",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
-      },
-      {
-        "label": "Amazon SageMaker Model Monitor availability change",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
-      },
-      {
-        "label": "Using Amazon Augmented AI for Human Review",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html"
-      },
-      {
-        "label": "Ground Truth streaming labeling jobs",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-streaming-labeling-job.html"
+        "label": "AWS Service Availability Updates (Jun 30, 2026)",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
       }
     ],
-    "changes": "解説に、2026年11月時点でAmazon SageMaker Clarifyが新規のお客様の受け付けを終了していること（既存のお客様は利用を継続できる）を1文追記した。"
-  }
+    "changes": "保守モード（2026-07-30 から新規受付終了）の Amazon SageMaker Clarify を正解にしていた問題を、サービスに頼らない「学習前にグループごとのサンプル数とラベルの割合を比べる」考え方を問う問題に書き直し、選択肢を確認の方法に変えた。"
+  },
+  "choiceNotes": [
+    [
+      "A",
+      "全体の正解率だけではグループごとの差が見えず、学習前のデータの偏りも確かめられない。"
+    ],
+    [
+      "B",
+      "正解。グループごとのサンプル数と合格ラベルの割合を比べることで、データの偏りを確かめられる。"
+    ],
+    [
+      "C",
+      "性別と関係の深いほかの特徴量（代理変数）を通じて偏りが残ることがあり、確認を省くのは誤り。"
+    ],
+    [
+      "D",
+      "全体の件数が多くても、グループごとの割合の偏りは分からない。"
+    ]
+  ]
 }

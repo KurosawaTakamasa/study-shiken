@@ -1,9 +1,9 @@
 {
   "id": "aif-0205",
   "answer": [
-    "B"
+    "A"
   ],
-  "explanation": "Amazon SageMaker Model Monitor は、本番環境のモデルのデータ品質、モデル品質、バイアスドリフト（運用中にバイアスが変化すること）、特徴量の寄与度のドリフトを継続的に監視し、Amazon CloudWatch と連携してアラートを出せます。バイアスや寄与度の監視には SageMaker Clarify の仕組みが使われています。なお、2026年11月時点で Model Monitor は新規のお客様の受け付けを終了しています（既存のお客様は引き続き利用できます）が、本番モデルを継続的に監視する代表的なサービスとして理解しておきましょう。Ground Truth はラベル付け、Model Cards はモデル情報の文書化、Guardrails は生成AIの入出力を制御する機能です。ポイント：「本番で継続的に監視」は Model Monitor。",
+  "explanation": "運用中に入力データの分布が学習時と変わると、モデルのバイアス（特定の集団への偏り）が後から大きくなることがあります（バイアスドリフト）。そのため、本番の入力と予測結果を継続的に集め、集団ごとの公平性の指標を学習時の基準（ベースライン）と比べ、許容範囲を超えたら Amazon CloudWatch のアラームなどで通知する仕組みが有効です。学習前の一度だけの確認では、運用後の変化を見つけられません。文書化はモデルの説明責任には役立ちますが、変化を検知する仕組みではありません。全体の正解率が保たれていても、特定の集団だけ不利になっていることがあるため、集団ごとの差を見ないと偏りに気づけません。ポイント：バイアスは学習時だけでなく、本番でも集団ごとの指標を継続して監視する。",
   "origin": {
     "stock": "artifact-380",
     "originalId": "D4-025"
@@ -12,22 +12,40 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Bias drift for models in production",
+        "label": "Bias drift for models in production（SageMaker AI 開発者ガイド）",
         "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-monitor-bias-drift.html"
-      },
-      {
-        "label": "Feature attribution drift for models in production",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-monitor-feature-attribution-drift.html"
       },
       {
         "label": "Amazon SageMaker Model Monitor availability change",
         "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
       },
       {
-        "label": "Amazon SageMaker Model Cards",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+        "label": "Using Amazon CloudWatch alarms",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html"
+      },
+      {
+        "label": "AWS Certified AI Practitioner (AIF-C01) In-Scope AWS Services",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
       }
     ],
-    "changes": "解説に、2026年11月時点でAmazon SageMaker Model Monitorが新規のお客様の受け付けを終了していること（既存のお客様は利用を継続できる）を1文追記した。"
-  }
+    "changes": "保守モード（新規受付終了）の Amazon SageMaker Model Monitor を正解にした問題から、サービスに頼らない「本番での公平性の指標の継続監視」の考え方を問う問題に書き直した。選択肢・解説・choiceNotes を作り直し、正解を B から A に変更した。"
+  },
+  "choiceNotes": [
+    [
+      "A",
+      "正解。本番のデータで公平性の指標を継続的に計算し、基準と比べて通知することで、バイアスの変化に早く気づける。"
+    ],
+    [
+      "B",
+      "学習前の確認だけでは、運用開始後のデータの変化によるバイアスの増加を見つけられない。"
+    ],
+    [
+      "C",
+      "文書化は説明責任や透明性のための取り組みで、運用中の変化を検知する仕組みではない。"
+    ],
+    [
+      "D",
+      "全体の正解率が変わらなくても、特定の集団だけ不利になることがあるため、集団ごとの差を確認する必要がある。"
+    ]
+  ]
 }

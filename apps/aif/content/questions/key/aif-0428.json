@@ -1,0 +1,51 @@
+{
+  "id": "aif-0428",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Kiro のステアリング（steering）は、.kiro/steering/ に置いた Markdown ファイルで、プロジェクトの決まりや背景をエージェントに継続して伝えるしくみです。セッションの開始時などに自動で読み込まれ、リポジトリに入れればバージョン管理されてチーム全員が同じ決まりを共有できます。ファインチューニング（追加データでモデルを再学習すること）は手間と費用が大きく、規約が変わるたびに学習し直す必要があるため、この目的には過大です。温度を上げると出力のばらつきが増えるだけで、決まりを守らせることにはつながりません。履歴を消して指示を出し直すのは、まさに避けたい「毎回同じ説明を繰り返す」やり方です。ポイント：毎回伝えたいプロジェクトの決まりは、Kiro のステアリングファイルに書いて共有する。",
+  "choiceNotes": [
+    [
+      "A",
+      "ファインチューニングは費用と手間が大きく、規約の共有には過大。"
+    ],
+    [
+      "B",
+      "温度を上げると出力のばらつきが増えるだけ。"
+    ],
+    [
+      "C",
+      "正解。ステアリングファイルは自動で読み込まれ、リポジトリで共有できる。"
+    ],
+    [
+      "D",
+      "毎回説明し直すことになり、要望と逆。"
+    ]
+  ],
+  "origin": {
+    "stock": "new-2026-11-28",
+    "originalId": ""
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Publishing LMS courses with a Kiro SCORM pipeline（AWS Architecture Blog）",
+        "url": "https://aws.amazon.com/blogs/architecture/publishing-lms-courses-with-a-kiro-scorm-pipeline/"
+      },
+      {
+        "label": "Balancing speed and safety: A control framework for AI coding agents（AWS Security Blog）",
+        "url": "https://aws.amazon.com/blogs/security/balancing-speed-and-safety-a-control-framework-for-ai-coding-agents/"
+      },
+      {
+        "label": "Kiro in AWS GovCloud (US)",
+        "url": "https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-kiro.html"
+      },
+      {
+        "label": "AIF-C01 の出題範囲のサービス",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
+      }
+    ],
+    "changes": ""
+  }
+}

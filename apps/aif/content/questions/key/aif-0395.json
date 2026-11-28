@@ -1,25 +1,25 @@
 {
   "id": "aif-0395",
   "answer": [
-    "A"
+    "B"
   ],
-  "explanation": "Amazon Nova Micro はテキストだけを扱う、Nova のなかで最も低コスト・低遅延のモデルで、大量のテキスト分類に向きます。Amazon Nova Canvas はテキストや画像の入力から画像を生成・編集するモデル、Amazon Nova Reel はテキストや画像の入力から短い動画を生成するモデルです。2つめの選択肢はモデルの用途（テキスト・画像・動画）が入れ替わっています。Amazon Titan Embeddings は文章を埋め込み（意味を表す数値の並び）に変えるモデル、Amazon Transcribe は音声の文字起こし、Amazon Polly はテキストの読み上げで、画像や動画は生成できません。Amazon Comprehend はテキストの分析、Amazon Rekognition は画像・動画の分析のサービスで、生成は行いません。ポイント：テキストを安く速く処理するなら Nova Micro、画像生成は Nova Canvas、動画生成は Nova Reel。",
+  "explanation": "Amazon Nova Micro はテキストだけを扱う、Nova のなかで最も速く低コストのモデルで、大量のテキスト分類に向きます。Amazon Nova 2 Sonic は音声を聞いて音声で答える speech-to-speech（音声から音声へ）のモデルで、リアルタイムの音声会話のアプリケーションを作れます。Amazon Nova Multimodal Embeddings は、テキスト・画像・動画などを同じ空間の埋め込み（意味を表す数値の並び）に変えるモデルで、種類の違うデータをまとめて意味で検索できます。1つめの選択肢はモデルの用途が入れ替わっています。Amazon Titan Text Embeddings V2 はテキストの埋め込みを作るモデルで分類の答えは出さず、Amazon Translate は翻訳、Amazon Polly はテキストの読み上げで、音声の会話や画像・動画の埋め込みはできません。Amazon Comprehend はテキストの分析、Amazon Rekognition は画像・動画の分析のサービスで、音声の会話や横断的な埋め込みには使えません。なお、画像生成の Nova Canvas と動画生成の Nova Reel は2026年9月30日で提供を終了しています。ポイント：テキストを安く速く処理するなら Nova Micro、音声の会話は Nova Sonic、画像・動画も含めた意味検索は Nova Multimodal Embeddings。",
   "choiceNotes": [
     [
       "A",
-      "Nova Micro はテキスト専用で低コスト・低遅延、Nova Canvas は画像の生成、Nova Reel は動画の生成のモデルで、3つの要件に合います。"
+      "各モデルの用途（音声の会話・埋め込み・テキスト処理）が入れ替わっています。"
     ],
     [
       "B",
-      "各モデルの用途（テキスト・画像・動画）が入れ替わっています。"
+      "Nova Micro はテキスト専用で低コスト・低遅延、Nova 2 Sonic はリアルタイムの音声会話、Nova Multimodal Embeddings は画像・動画・テキストの埋め込みのモデルで、3つの要件に合います。"
     ],
     [
       "C",
-      "埋め込み・音声の文字起こし・テキストの読み上げのためのもので、画像や動画は生成できません。"
+      "テキストの埋め込み・翻訳・テキストの読み上げのためのもので、音声の会話や画像・動画の埋め込みはできません。"
     ],
     [
       "D",
-      "Nova Canvas は画像生成のモデルで、Comprehend と Rekognition は分析のサービスです。画像や動画の生成には使えません。"
+      "Nova Multimodal Embeddings は埋め込みのモデルで分類の答えは出さず、Comprehend と Rekognition は分析のサービスで要件(2)(3)に合いません。"
     ]
   ],
   "origin": {
@@ -30,18 +30,18 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Nova Canvas - Amazon Bedrock（model card）",
-        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-canvas.html"
-      },
-      {
-        "label": "Nova Reel - Amazon Bedrock（model card）",
-        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-reel.html"
+        "label": "Amazon models - Amazon Bedrock（model cards）",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-amazon.html"
       },
       {
         "label": "Nova Micro - Amazon Bedrock（model card）",
         "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-micro.html"
+      },
+      {
+        "label": "What is Amazon Nova 2? - Amazon Nova",
+        "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html"
       }
     ],
-    "changes": ""
+    "changes": "提供を終了した Nova Canvas（画像生成）と Nova Reel（動画生成）を正解にしていた要件(2)(3)を、今のモデルの Nova 2 Sonic（リアルタイムの音声会話）と Nova Multimodal Embeddings（画像・動画・テキストの埋め込み）の要件に書き直した。選択肢をそれに合わせて替え、正解の位置を A から B に移した。Canvas と Reel の提供終了は解説に残した。"
   }
 }

@@ -1,0 +1,60 @@
+{
+  "id": "aif-0422",
+  "answer": [
+    "B",
+    "E"
+  ],
+  "explanation": "AgentCore Runtime は、AIエージェントを動かすためのサーバーレスの実行環境です。1つのセッション（利用者とエージェントの一続きのやりとり）は最長8時間続けられ、その間は前の手順の結果を保ったまま作業を進められます。Lambda の関数の1回の実行の上限は30分なので、1時間以上かかる処理には向きません。また、Runtime のセッションはそれぞれ専用の microVM（小さく軽い仮想マシン）で動き、CPU・メモリ・ファイルシステムがほかのセッションと分けられ、終わると中身が消されるため、顧客どうしのデータが混ざりません。Runtime は Bedrock 以外のモデルやさまざまなフレームワークでも使えるので「Bedrock のモデルしか使えない」は誤りです。Runtime はエージェントを動かす場所で、モデルを自動で学習し直す機能ではありません。Lambda の関数からも Bedrock のモデルは呼び出せます。ポイント：長い処理とセッションの分離が必要なエージェントは AgentCore Runtime、短い処理なら Lambda でも作れる。",
+  "origin": {
+    "stock": "new-2026-11-28",
+    "originalId": ""
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "How AgentCore Runtime works (microVMs and sessions)",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html"
+      },
+      {
+        "label": "Use isolated sessions for agents",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html"
+      },
+      {
+        "label": "Quotas for Amazon Bedrock AgentCore",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html"
+      },
+      {
+        "label": "Configure Lambda function timeout",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html"
+      },
+      {
+        "label": "What is Amazon Bedrock AgentCore?",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+      }
+    ],
+    "changes": ""
+  },
+  "choiceNotes": [
+    [
+      "A",
+      "Runtime は Bedrock 以外のモデルや、さまざまなフレームワークでも使える。"
+    ],
+    [
+      "B",
+      "正解。セッションは最長8時間。Lambda の1回の実行は最長30分。"
+    ],
+    [
+      "C",
+      "Runtime はエージェントを動かす環境で、モデルを自動で学習し直す機能はない。"
+    ],
+    [
+      "D",
+      "Lambda の関数からも Bedrock のモデルは呼び出せる。上限は実行時間のほう。"
+    ],
+    [
+      "E",
+      "正解。セッションごとに専用の microVM で動き、終わると中身が消されて混ざらない。"
+    ]
+  ]
+}

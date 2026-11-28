@@ -2,15 +2,15 @@
   "id": "aif-0392",
   "exam": "aif",
   "domain": 1,
-  "topic": "Amazon A2I（信頼度による人のレビュー）",
+  "topic": "信頼度スコアによる人のレビュー（Human-in-the-loop）",
   "level": "basic",
   "status": "draft",
-  "question": "ある医療関連企業は、Amazon Textract で診断書から情報を抽出している。抽出結果の信頼度スコアが80%未満の場合だけ、自動的に担当者の確認作業に回して誤った抽出を防ぎたいと考えている。この要件に最も適した AWS サービスはどれか。",
+  "question": "ある医療関連企業は、Amazon Textract で診断書から情報を抽出している。抽出結果のうち信頼度スコアが80%未満の項目だけを、自動的に担当者の確認作業に回して、誤った抽出がそのまま使われるのを防ぎたいと考えている。この要件を満たす設計として、最も適切なものはどれか。",
   "choices": [
-    "Amazon Personalize",
-    "Amazon Augmented AI（Amazon A2I）",
-    "Amazon SageMaker JumpStart",
-    "Amazon Polly"
+    "Amazon Comprehend で診断書の感情分析を行い、否定的と判定された文書だけを担当者の確認に回す。",
+    "すべての抽出結果を Amazon Polly で読み上げ、担当者が聞いて内容を確認する。",
+    "信頼度スコアが80%未満の項目は、Textract の温度（temperature）を上げて抽出をやり直し、その結果を自動で確定する。",
+    "Textract が項目ごとに返す信頼度スコアをアプリケーション側で判定し、80%未満の項目だけを担当者の確認キューに回す。"
   ],
   "answerCount": 1
 }

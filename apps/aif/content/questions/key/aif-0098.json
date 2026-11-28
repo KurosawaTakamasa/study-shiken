@@ -1,9 +1,9 @@
 {
   "id": "aif-0098",
   "answer": [
-    "B"
+    "C"
   ],
-  "explanation": "Amazon Q Business は、企業のさまざまなデータソースにコネクタで接続し、そのデータをもとに質問への回答、要約、コンテンツ作成を行うフルマネージドの生成AIアシスタントです。利用者のアクセス権限を考慮して回答できます。Amazon Q Developer はソフトウェア開発者向けのアシスタント、Amazon Lex はチャットボットの会話インターフェースを作るサービス、Amazon Polly はテキストを音声に変換するサービスです。ポイント：社内データで答える従業員向けアシスタントは Q Business。",
+  "explanation": "AWS Quick（2026年11月に Amazon Quick から改称）は、業務向けのフルマネージドなAIワークスペースです。Amazon S3、SharePoint、Confluence などをつないでナレッジベース（検索用に取り込んだ文書の集まり）を作ると、Quick のAIエージェントがその内容を検索し、文書に基づいて回答できます。SharePoint などでは文書ごとのアクセス権限を反映し、見てよい文書からだけ答えることもできます。Kiro は仕様から設計・コード作成を進める開発者向けのAIツール、Amazon Lex は自分で設計したチャットボットの会話インターフェースを作るサービス、Amazon Polly はテキストを音声に変換するサービスで、社内文書に基づく回答をすぐに使える形では提供しません。ポイント：社内のデータをつないで従業員が質問・分析できるAIワークスペースは AWS Quick。",
   "origin": {
     "stock": "artifact-380",
     "originalId": "D2-048"
@@ -12,22 +12,48 @@
     "checked": "2026-11-28",
     "sources": [
       {
+        "label": "What is AWS Quick?",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
+      },
+      {
+        "label": "Microsoft SharePoint knowledge base integration（AWS Quick）",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/sharepoint-knowledge-base.html"
+      },
+      {
+        "label": "Atlassian Confluence Cloud knowledge base integration（AWS Quick）",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/confluence-knowledge-base.html"
+      },
+      {
+        "label": "Amazon S3 integration（AWS Quick）",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/s3-integration.html"
+      },
+      {
+        "label": "Amazon Quick is now AWS Quick",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/"
+      },
+      {
         "label": "Amazon Q Business availability change",
         "url": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/qbusiness-availability-change.html"
-      },
-      {
-        "label": "Connect Amazon Q Business to Microsoft SharePoint Online using least privilege access controls",
-        "url": "https://aws.amazon.com/blogs/machine-learning/connect-amazon-q-business-to-microsoft-sharepoint-online-using-least-privilege-access-controls/"
-      },
-      {
-        "label": "Index your Atlassian Confluence Cloud contents using the Amazon Q Confluence Cloud connector for Amazon Q Business",
-        "url": "https://aws.amazon.com/blogs/machine-learning/index-your-atlassian-confluence-cloud-contents-using-the-amazon-q-confluence-cloud-connector-for-amazon-q-business/"
-      },
-      {
-        "label": "Content Domain 2: Fundamentals of GenAI（AIF-C01 試験ガイド）",
-        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
       }
     ],
-    "changes": ""
-  }
+    "changes": "保守モード（新規受け付け終了）の Amazon Q Business を正解にしていたのを、出題範囲の AWS Quick（旧 Amazon Quick）に書き直した。範囲外の Amazon Q Developer の選択肢は Kiro に差し替えた。"
+  },
+  "choiceNotes": [
+    [
+      "A",
+      "Kiro は開発者がコードや仕様を作るためのAIツール。"
+    ],
+    [
+      "B",
+      "Lex は会話の流れを自分で作るチャットボット用のサービス。"
+    ],
+    [
+      "C",
+      "正解。社内文書をつないで、文書に基づいて回答・要約する。"
+    ],
+    [
+      "D",
+      "Polly はテキストを音声に変換するサービス。"
+    ]
+  ]
 }

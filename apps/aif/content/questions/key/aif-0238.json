@@ -2,9 +2,31 @@
   "id": "aif-0238",
   "answer": [
     "B",
-    "E"
+    "D"
   ],
-  "explanation": "AWS 自身の SOC レポートなどの第三者監査レポートは AWS Artifact から入手できます。自社環境の監査証拠を継続的に自動収集するのは AWS Audit Manager です。Inspector は脆弱性スキャン、Trusted Advisor はベストプラクティスの推奨、Macie は S3 内の機密データ検出で、いずれも監査レポートや証拠収集の中心的な役割ではありません。なお、AWS Audit Manager は2026年4月30日からメンテナンスモードに移り、新しいアカウントでは使い始められなくなりました（すでに使っている利用者は引き続き使えます）。AWS は代わりの手段として AWS Config のコンフォーマンスパックを案内しています。ポイント：Artifact＝AWSの「成績表」を受け取る、Audit Manager＝自社の「証拠」を集める。",
+  "explanation": "AWS 自身の SOC レポートや ISO 認証などの第三者監査レポートは、AWS Artifact からダウンロードできます。自社リソースの設定がルールに沿っているかの継続的な評価と記録には AWS Config を使います。Config は設定の変更履歴（設定項目）を記録し、Config ルールで準拠・非準拠を評価します。コンフォーマンスパック（複数の Config ルールをまとめて展開できるテンプレート）を使えば、AI・ML 向けのベストプラクティスなど、まとまったルールで評価できます。Inspector はソフトウェアの脆弱性の検出、Trusted Advisor はコストやセキュリティのベストプラクティスの推奨、Macie は S3 内の機密データの検出が役割で、AWS の監査レポートの入手や、設定の準拠状況を記録した証拠にはなりません。なお、以前この用途に使われた AWS Audit Manager は2026年4月30日から新しいアカウントで使い始められなくなり、AWS は代わりに Config のコンフォーマンスパックを案内しています。ポイント：Artifact＝AWS の「成績表」を受け取る、Config＝自社の設定の「証拠」を記録する。",
+  "choiceNotes": [
+    [
+      "A",
+      "Amazon Inspector は EC2 やコンテナイメージなどの脆弱性を検出するサービスで、監査レポートの入手や設定の準拠の記録には使わない。"
+    ],
+    [
+      "B",
+      "正解。AWS Artifact から AWS の SOC レポートや ISO 認証などのコンプライアンス文書をダウンロードできる。"
+    ],
+    [
+      "C",
+      "AWS Trusted Advisor はベストプラクティスにもとづく推奨を示すサービスで、社内ルールへの準拠を継続的に記録する証拠の仕組みではない。"
+    ],
+    [
+      "D",
+      "正解。AWS Config は設定の変更を記録し、Config ルールやコンフォーマンスパックで準拠状況を継続的に評価できる。"
+    ],
+    [
+      "E",
+      "Amazon Macie は S3 に保存された個人情報などの機密データを検出するサービスで、監査レポートや設定の準拠の証拠には使わない。"
+    ]
+  ],
   "origin": {
     "stock": "artifact-380",
     "originalId": "D5-023"
@@ -13,18 +35,22 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "AWS Artifact in AWS GovCloud (US)",
-        "url": "https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-artifact.html"
+        "label": "What is AWS Artifact?",
+        "url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      },
+      {
+        "label": "Conformance Packs for AWS Config",
+        "url": "https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html"
       },
       {
         "label": "AWS Audit Manager availability change",
         "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html"
       },
       {
-        "label": "AWS Service Availability Updates（What's New、2026年3月）",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/03/aws-service-availability/"
+        "label": "AWS Certified AI Practitioner：In-Scope AWS Services",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
       }
     ],
-    "changes": "解説の末尾に、AWS Audit Manager が2026年4月30日からメンテナンスモード（新規の利用開始不可）になったことの補足を追加。"
+    "changes": "保守モードで出題範囲外の AWS Audit Manager（正解）を、範囲内の AWS Config（Config ルールとコンフォーマンスパック）に書き直し。問題文を「設定がルールに沿っているかを継続的に評価・記録した証拠」に合わせ、選択肢から Audit Manager を外した。解説の Audit Manager の補足は、移行先として Config を案内していることに変えた。choiceNotes を追加。"
   }
 }

@@ -1,0 +1,56 @@
+{
+  "id": "aif-0435",
+  "answer": [
+    "B",
+    "E"
+  ],
+  "explanation": "（1）の定型作業の自動化には、Quick Flows が合います。Quick Flows は、手順を自然な文章で説明するだけで、コードを書かずに複数の手順のワークフロー（決まった流れの作業）を作り、実行・共有できる機能で、週次レポートの作成のような繰り返しの業務に向いています。（2）の調べものには、Quick Research が合います。Quick Research は、社内のデータとWeb検索などを組み合わせて調査の計画を立て、出典（引用元）付きのレポートを作る、深い調査のためのエージェントです。Kiro は開発者がAIと一緒にコードを書くための開発環境、AgentCore Runtime は開発者がコードで作ったエージェントを動かす基盤で、どちらもプログラムを書けない社員が自分で使う条件に合いません。AWS Glue はデータの抽出・変換・ロード（ETL）のサービスで、レポートの作成や調査をAIに任せるものではありません。ポイント：Quick の中では「繰り返しの作業を自動化」＝Quick Flows、「出典付きで深く調べる」＝Quick Research と使い分ける。",
+  "choiceNotes": [
+    [
+      "A",
+      "Kiro は開発者向けのAIの開発環境で、コードを書かない社員の業務の自動化や調査には向かない。"
+    ],
+    [
+      "B",
+      "正解。手順を自然な文章で伝えて、コードなしで定型のワークフローを作り、共有できる。"
+    ],
+    [
+      "C",
+      "AgentCore Runtime は開発者がコードで作ったエージェントを動かす基盤で、プログラムを書けない条件に合わない。"
+    ],
+    [
+      "D",
+      "AWS Glue はデータのETLのサービスで、レポートの作成や調査をAIで行うものではない。"
+    ],
+    [
+      "E",
+      "正解。社内データとWebの情報を組み合わせて調べ、出典付きのレポートを作る。"
+    ]
+  ],
+  "origin": {
+    "stock": "new-2026-11-28",
+    "originalId": ""
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Flows - AWS Quick",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/working-with-flows.html"
+      },
+      {
+        "label": "Using AWS Quick Research - AWS Quick",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/using-amazon-quick-research.html"
+      },
+      {
+        "label": "What is AWS Quick? - AWS Quick",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
+      },
+      {
+        "label": "Amazon Bedrock AgentCore Runtime",
+        "url": "https://docs.aws.amazon.com/help-panel/bedrock-agentcore/latest/console/hp-runtime-agent.html"
+      }
+    ],
+    "changes": ""
+  }
+}

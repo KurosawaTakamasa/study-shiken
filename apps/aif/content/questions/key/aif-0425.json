@@ -1,0 +1,43 @@
+{
+  "id": "aif-0425",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Strands Agents はエージェントを「作る」ためのオープンソースの SDK（開発用のライブラリ）で、Amazon Bedrock AgentCore はエージェントを本番で「動かし、運用する」ための AWS のサービスです。AgentCore Runtime はサーバーレス（サーバーの管理が不要）の実行環境で、セッションの分離や自動の拡張を提供し、Strands Agents や LangGraph などのフレームワークを問わずに使えるため、既存のコードに入口の処理を少し加えるだけでデプロイできます。Strands Agents は AWS 上で動かせますし、Bedrock Agents（Classic）は保守モードで新しい利用者を受け付けておらず、作り直す必要もありません。SageMaker AI のトレーニングジョブはモデルを学習させるためのもので、エージェントを常時提供する仕組みではありません。AgentCore は特定のフレームワークに限定されないため、LangGraph への書き直しも不要です。ポイント：Strands Agents＝エージェントを作る SDK、AgentCore Runtime＝フレームワークを問わず本番で動かす場所。",
+  "choiceNotes": [
+    [
+      "A",
+      "Strands Agents は AWS 上で動かせる。Bedrock Agents（Classic）は保守モードであり、作り直す理由もない。"
+    ],
+    [
+      "B",
+      "トレーニングジョブはモデルの学習用で、エージェントを提供し続ける実行環境ではない。"
+    ],
+    [
+      "C",
+      "AgentCore はフレームワークを問わないため、LangGraph への書き直しは不要である。"
+    ],
+    [
+      "D",
+      "正解。AgentCore Runtime はフレームワークを問わず、サーバーレスでセッションを分離して実行できる。"
+    ]
+  ],
+  "origin": {
+    "stock": "new-2026-11-28",
+    "originalId": ""
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is Amazon Bedrock AgentCore? - Amazon Bedrock AgentCore",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+      },
+      {
+        "label": "Use any agent framework - Amazon Bedrock AgentCore",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/using-any-agent-framework.html"
+      }
+    ],
+    "changes": ""
+  }
+}

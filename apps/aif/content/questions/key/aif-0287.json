@@ -1,9 +1,9 @@
 {
   "id": "aif-0287",
   "answer": [
-    "D"
+    "B"
   ],
-  "explanation": "LLM には学習時点までの知識しか持たない知識のカットオフ（学習データの締め切り）があるため、分単位で変わる情報は外部から取得して渡す必要があります。Amazon Bedrock Agents はアクショングループ（エージェントが呼び出す API の定義）を通じて質問のたびに予約システムの API を呼び出せるので、再学習なしで問い合わせ時点の情報を回答に使えます。毎晩同期する Knowledge Bases は再学習なしで使えますが、情報が最大で約1日遅れるため「問い合わせ時点」の条件を満たしません。継続事前学習は再学習そのもので、月1回の更新では分単位の変化に追いつきません。コンテキストウィンドウを大きくしても、モデルが最新の空席情報を知るわけではありません。ポイント：「最新値が API にある」なら、エージェントで都度取りに行く。",
+  "explanation": "LLM には学習時点までの知識しか持たない知識のカットオフ（学習データの締め切り）があるため、分単位で変わる情報は外部から取得して渡す必要があります。Amazon Bedrock AgentCore Gateway は、既存の REST API を OpenAPI の定義などからエージェントが使えるツール（MCP：エージェントとツールをつなぐ標準の約束ごと）に変換できるので、エージェントが質問のたびに予約システムの API を呼び出し、再学習なしで問い合わせ時点の情報を回答に使えます。毎晩同期するナレッジベースは再学習なしで使えますが、情報が最大で約1日遅れるため「問い合わせ時点」の条件を満たしません。継続事前学習は再学習そのもので、月1回の更新では分単位の変化に追いつきません。コンテキストウィンドウを大きくしても、モデルが最新の空席情報を知るわけではありません。ポイント：「最新値が API にある」なら、エージェントにツールとして都度取りに行かせる。",
   "origin": {
     "stock": "artifact-380",
     "originalId": "H2-011"
@@ -12,14 +12,36 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Define OpenAPI schemas for your agent's action groups in Amazon Bedrock",
-        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-api-schema.html"
+        "label": "Core concepts for Amazon Bedrock AgentCore Gateway",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-core-concepts.html"
       },
       {
         "label": "Sync your data with your Amazon Bedrock knowledge base",
         "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html"
+      },
+      {
+        "label": "AWS Certified AI Practitioner (AIF-C01) In-Scope AWS Services",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
       }
     ],
-    "changes": ""
-  }
+    "changes": "保守モードの Amazon Bedrock Agents（Agents Classic）から Amazon Bedrock AgentCore Gateway に書き直し。正解の記号を D から B に。Knowledge Bases の表記を「Amazon Bedrock のナレッジベース」に。"
+  },
+  "choiceNotes": [
+    [
+      "A",
+      "ナレッジベースは同期した時点の内容しか持たず、毎晩の同期では最大約1日遅れる。"
+    ],
+    [
+      "B",
+      "AgentCore Gateway が API をツールに変換し、エージェントが問い合わせごとに最新値を取得できる。"
+    ],
+    [
+      "C",
+      "継続事前学習は再学習にあたり、月1回では分単位の変化に追いつかない。"
+    ],
+    [
+      "D",
+      "入力できる量が増えるだけで、最新の空席情報は得られない。"
+    ]
+  ]
 }

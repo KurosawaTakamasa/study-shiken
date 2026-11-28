@@ -1,9 +1,9 @@
 {
   "id": "aif-0206",
   "answer": [
-    "C"
+    "D"
   ],
-  "explanation": "Amazon Augmented AI（Amazon A2I）は、機械学習の予測結果を人がレビューするワークフローを構築するサービスです。信頼度が低い場合など条件を指定して人の確認に回すことができ、Amazon Textract や Amazon Rekognition とも連携できます。なお、2026年11月時点で A2I は新規のお客様の受け付けを終了しています（既存のお客様は引き続き利用できます）が、AIの結果を人が確認する代表的なサービスとして理解しておきましょう。Clarify はバイアス検出と説明、Model Monitor は本番モデルの監視、JumpStart は学習済みモデルやソリューションを使い始めるための機能です。ポイント：「AIの結果を人が確認する仕組み」は A2I（Human-in-the-loop）。",
+  "explanation": "Amazon Textract は抽出した要素ごとに信頼度スコア（予測が正しい可能性の目安）を返します。しきい値を決めて、信頼度の高い結果は自動で受け入れ、低い結果だけを人のレビューに回す設計にすると、限られた人数でも誤りの影響が大きい部分に確認を集中できます。このように AI の処理の途中に人の判断を組み込む考え方を Human-in-the-loop（人間参加型）といいます。すべてを人が確認すると自動化の効果がなく、人数の制約にも合いません。すべてを自動で確定すると、誤りが支払いにそのまま影響します。信頼度が低い書類を処理せずに終えると、正当な請求を取りこぼします。ポイント：信頼度スコアのしきい値で「自動で確定」と「人が確認」を分けるのが Human-in-the-loop の基本。",
   "origin": {
     "stock": "artifact-380",
     "originalId": "D4-026"
@@ -12,22 +12,40 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Using Amazon Augmented AI for Human Review",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html"
+        "label": "Amazon Textract FAQs（信頼度スコアの使い方）",
+        "url": "https://aws.amazon.com/textract/faqs/"
       },
       {
         "label": "Amazon A2I FAQs",
         "url": "https://aws.amazon.com/augmented-ai/faqs/"
       },
       {
-        "label": "Clarify availability change",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
+        "label": "AWS Service Availability Updates（What's New、2026年6月）",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
       },
       {
-        "label": "Amazon SageMaker Model Monitor availability change",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+        "label": "AWS Certified AI Practitioner (AIF-C01) In-Scope AWS Services",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
       }
     ],
-    "changes": "解説に、2026年11月時点でAmazon Augmented AI（Amazon A2I）が新規のお客様の受け付けを終了していること（既存のお客様は利用を継続できる）を1文追記した。"
-  }
+    "changes": "保守モード（新規受付終了）の Amazon Augmented AI（Amazon A2I）を正解にした問題から、今の出題範囲の Amazon Textract の信頼度スコアを使った Human-in-the-loop の設計を問う問題に書き直した。選択肢・解説・choiceNotes を作り直し、正解を C から D に変更した。"
+  },
+  "choiceNotes": [
+    [
+      "A",
+      "すべてを人が確認すると自動化の効果がほとんどなく、担当者が少ないという条件にも合わない。"
+    ],
+    [
+      "B",
+      "信頼度の低い結果まで自動で確定すると、抽出の誤りがそのまま支払いに影響する。"
+    ],
+    [
+      "C",
+      "信頼度が低いだけで処理をやめると、正当な請求を取りこぼす。人が確認して直すべきである。"
+    ],
+    [
+      "D",
+      "正解。信頼度スコアのしきい値で振り分け、低いものだけ人が確認するため、少ない人数でも誤りを防げる。"
+    ]
+  ]
 }

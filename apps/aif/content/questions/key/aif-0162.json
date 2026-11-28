@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "Amazon SageMaker Ground Truth は、データへのラベル付け（アノテーション）を人間の作業者と組み合わせて効率的に行うためのサービスで、社内の作業者や外部の作業者を活用できます。ラベル付きデータはファインチューニングの品質を左右する重要な要素です。Bedrock Knowledge Bases は RAG（検索拡張生成：外部の資料を検索して回答に使う仕組み）の機能、SageMaker Model Monitor は本番環境のモデルの品質の変化を監視する機能、SageMaker Clarify はデータやモデルのバイアス（偏り）を検出・説明する機能で、いずれも人手のラベル付け作業を管理するものではありません。なお、2026年7月30日から Ground Truth・Model Monitor・Clarify は新しい利用者の受け付けを終了しています（すでに使っている利用者は引き続き使えます）。試験では各サービスの役割の違いとして押さえておきましょう。ポイント：ラベル付け＝Ground Truth。",
+  "explanation": "教師ありファインチューニング（入力と望ましい出力の組を使ってモデルを調整する方法）では、ラベルの品質がそのままモデルの品質に表れます。人がラベルを付けるときは、判断基準と具体例をまとめた手順書（ガイドライン）で基準をそろえ、同じデータを複数の作業者に付けてもらって一致の度合いを確かめると、ばらつきや誤りを見つけて直せます。作業者ごとの自由な基準では、同じ問い合わせに違うラベルが付き、件数で合わせても基準のずれは残ります。ラベルの誤りやばらつきは学習で打ち消されるとは限らず、誤った対応をモデルが覚えてしまうおそれがあります。ラベルのない文だけでは、教師ありファインチューニングに必要な「入力と正解の組」が作れません。ポイント：人手のラベル付けは、基準をそろえる手順書と、複数の作業者による一致の確認で品質を保つ。",
   "origin": {
     "stock": "artifact-380",
     "originalId": "D3-052"
@@ -12,18 +12,36 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Training data labeling using humans with Amazon SageMaker Ground Truth",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+        "label": "Customize your model to improve its performance for your use case（Amazon Bedrock）",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+      },
+      {
+        "label": "Optimizing document AI and structured outputs by fine-tuning Amazon Nova Models（AWS Machine Learning Blog）",
+        "url": "https://aws.amazon.com/blogs/machine-learning/optimizing-document-ai-and-structured-outputs-by-fine-tuning-amazon-nova-models-and-on-demand-inference/"
       },
       {
         "label": "AWS Service Availability Updates (Jun 30, 2026)",
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
-      },
-      {
-        "label": "Clarify availability change",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
       }
     ],
-    "changes": "Ground Truth・Model Monitor・Clarify が2026年7月30日から新規受付を終了したことを解説に追記"
-  }
+    "changes": "保守モード（2026-07-30 から新規受付終了）の Amazon SageMaker Ground Truth を正解にしていた問題を、サービスに頼らない「人手のラベル付けの品質を保つ進め方」を問う問題に書き直し、選択肢・解説・各選択肢の説明を作り直した。"
+  },
+  "choiceNotes": [
+    [
+      "A",
+      "作業者ごとに基準が違うと同じ入力に違うラベルが付き、件数で合わせても基準のずれは解消しない。"
+    ],
+    [
+      "B",
+      "ラベルの誤りやばらつきは学習で打ち消されるとは限らず、誤った対応をモデルが学んでしまう。"
+    ],
+    [
+      "C",
+      "正解。手順書で基準をそろえ、重ねて付けたラベルの一致を確かめることで、ばらつきを見つけて直せる。"
+    ],
+    [
+      "D",
+      "教師ありファインチューニングには入力と正解（ラベル）の組が必要で、ラベルのない文だけでは行えない。"
+    ]
+  ]
 }

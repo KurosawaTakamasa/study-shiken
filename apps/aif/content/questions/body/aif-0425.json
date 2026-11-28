@@ -1,0 +1,16 @@
+{
+  "id": "aif-0425",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "Strands Agents と AgentCore Runtime の関係",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある保険会社は、Strands Agents で作った保険金請求の受付エージェントを開発者のパソコンで試し、期待どおりに動くことを確かめた。次は、このエージェントを本番環境で多数の利用者に提供したい。要件は、サーバーの構築や管理をせずに利用者ごとのセッションを分離し、利用量に応じて自動で拡張することと、作ったエージェントのコードを大きく書き換えないことである。最も適切な方法はどれか。",
+  "choices": [
+    "Strands Agents は AWS 上では動かせないため、Amazon Bedrock Agents（Agents Classic）で同じエージェントを作り直す",
+    "Amazon SageMaker AI のトレーニングジョブでエージェントのコードを実行し、その結果のモデルを本番で使う",
+    "Amazon Bedrock AgentCore で動かすには LangGraph が必要なため、エージェントを LangGraph で書き直してから載せる",
+    "Strands Agents のコードに AgentCore の入口の処理を少し加え、Amazon Bedrock AgentCore Runtime にデプロイする"
+  ],
+  "answerCount": 1
+}

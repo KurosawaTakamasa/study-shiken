@@ -1,0 +1,47 @@
+{
+  "id": "aif-0432",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS Quick の管理者が管理する Google Drive のナレッジベースには、文書ごとのアクセス制御が組み込まれています。取り込みのたびに Google Drive のACL（だれがその文書を見てよいかの一覧）を同期し、質問の時点でも利用者の権限を確かめて、見てよい文書の内容だけをモデルに渡して回答を作ります。そのため、人事部以外の社員の回答に評価資料の内容が使われることはありません。取り込んだ文書が全社員に共有されるわけではなく、表示後に人が取り除くのでは情報がすでに漏れています。閲覧の制限は検索の段階で行うもので、モデルのファインチューニングで実現するものではありません。温度は出力のばらつきを調整する設定で、アクセス制御の役割はありません。ポイント：社内文書に基づくAIアシスタントでは「元のシステムの権限どおりに、見てよい文書だけを根拠にする」ことが大切で、Quick はこれを文書ごとに確かめる。",
+  "choiceNotes": [
+    [
+      "A",
+      "取り込んだ文書が全員に共有されるわけではない。表示後に取り除くのでは、すでに内容が見えてしまう。"
+    ],
+    [
+      "B",
+      "閲覧の制限は検索の段階で権限を確かめて行う。ファインチューニングで実現するものではない。"
+    ],
+    [
+      "C",
+      "正解。ACLを同期し、質問の時点で利用者ごとに権限を確かめて、見てよい文書だけを使う。"
+    ],
+    [
+      "D",
+      "温度は出力のばらつきの設定で、どの文書を見てよいかを制御するものではない。"
+    ]
+  ],
+  "origin": {
+    "stock": "new-2026-11-28",
+    "originalId": ""
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Document-level access controls - AWS Quick",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/google-drive-kb-acl.html"
+      },
+      {
+        "label": "Data access integrations - AWS Quick",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/data-access-integrations.html"
+      },
+      {
+        "label": "What is AWS Quick? - AWS Quick",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,9 +1,9 @@
 {
   "id": "aif-0099",
   "answer": [
-    "A"
+    "B"
   ],
-  "explanation": "Amazon Q Developer は、ソフトウェア開発者や IT 担当者向けの生成AIアシスタントで、IDE でのコード生成・補完、セキュリティスキャン、コードの説明、AWS の利用に関する質問への回答などを支援します。Amazon Q Business は社内データに基づく従業員向けアシスタント、Amazon Q in QuickSight は BI（ビジネスインテリジェンス：データ分析・可視化）向けの機能、Amazon Rekognition は画像・動画の分析サービスです。ポイント：Developer＝開発者向け、Business＝業務の従業員向け。",
+  "explanation": "Kiro は AWS の開発者向けのエージェント型（AIが自分で手順を考えて作業を進める）開発ツールです。プロンプトから要件・設計・タスクをまとめた仕様（spec）を作り、それに沿ってコード、テスト、ドキュメントを作る「仕様駆動開発」ができ、IDE と CLI のどちらでも使えます。AWS Quick は従業員が社内データをもとに質問・分析・自動化を行う業務向けのAIワークスペース、Amazon Rekognition は画像・動画を分析するサービス、Amazon Transcribe は音声をテキストに変換するサービスで、いずれもコードを作る作業を進めるものではありません。ポイント：開発者が仕様からコードまでをAIエージェントと進めるなら Kiro、業務の従業員向けなら AWS Quick。",
   "origin": {
     "stock": "artifact-380",
     "originalId": "D2-049"
@@ -12,22 +12,44 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Using Amazon Q Developer in the IDE",
-        "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-in-IDE.html"
+        "label": "Machine Learning (ML) and Artificial Intelligence (AI)（Overview of Amazon Web Services の Kiro の項）",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html"
       },
       {
-        "label": "Amazon Q Developer end-of-support announcement",
-        "url": "https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/"
+        "label": "Amazon Q Developer FAQs（What is Kiro?）",
+        "url": "https://aws.amazon.com/q/developer/faqs/"
       },
       {
-        "label": "Amazon Quick is now AWS Quick",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/"
+        "label": "Kiro documentation",
+        "url": "https://kiro.dev/docs/"
       },
       {
-        "label": "Content Domain 2: Fundamentals of GenAI（AIF-C01 試験ガイド）",
-        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+        "label": "What is AWS Quick?",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
+      },
+      {
+        "label": "AIF-C01 の出題範囲のサービス",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
       }
     ],
-    "changes": ""
-  }
+    "changes": "出題範囲から外れた Amazon Q Developer を正解にしていたのを、範囲に入った Kiro（仕様駆動開発、IDE と CLI）に書き直した。Amazon Q Business・Amazon Q in QuickSight の選択肢は AWS Quick と Amazon Transcribe に差し替えた。"
+  },
+  "choiceNotes": [
+    [
+      "A",
+      "Rekognition は画像・動画の分析サービス。"
+    ],
+    [
+      "B",
+      "正解。仕様を作り、それに沿ってコードやテストを作る開発者向けツール。"
+    ],
+    [
+      "C",
+      "Quick は業務の従業員向けのAIワークスペースで、開発ツールではない。"
+    ],
+    [
+      "D",
+      "Transcribe は音声をテキストに変換するサービス。"
+    ]
+  ]
 }

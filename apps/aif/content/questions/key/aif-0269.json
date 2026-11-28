@@ -1,9 +1,9 @@
 {
   "id": "aif-0269",
   "answer": [
-    "A"
+    "C"
   ],
-  "explanation": "Model Monitor で劣化を自動検知し（①）、Pipelines で再学習と評価の手順を定義して毎回同じように実行し（②）、評価基準を満たしたモデルだけを Model Registry で承認してからデプロイする（③）構成が、3つの条件をすべて満たします。毎日自動で再学習する案は再現性はありますが、評価をしないため精度の下がったモデルが本番に出るおそれがあり③を満たしません。手作業の再学習は手順が人によってぶれやすく②を満たしません。Clarify のバイアス分析は精度劣化の検知手段ではなく①を満たさず、評価なしにすぐ反映するため③も満たしません。ポイント：検知＝Model Monitor、再現できる手順＝Pipelines、本番に出す前の関門＝Model Registry の承認。",
+  "explanation": "本番の入力をデータキャプチャで保存し、学習時の統計と定期的に比べて、ずれを CloudWatch のアラームなどで知らせれば劣化の兆候を自動で検知でき（①）、Pipelines で再学習と評価の手順を定義すれば毎回同じように実行でき（②）、評価の結果が基準を満たしたモデルだけを Model Registry で承認してからデプロイすれば、精度の下がったモデルが本番に出るのを防げます（③）。毎日自動で再学習する案は再現性はありますが、評価をしないため③を満たしません。手作業の再学習は手順が人によってぶれやすく②を満たしません。CloudTrail の API 呼び出しの回数は利用状況の記録で精度劣化の兆候ではないため①を満たさず、確認なしにすぐ反映するため③も満たしません。ポイント：検知＝本番データと基準の定期比較、再現できる手順＝Pipelines、本番に出す前の関門＝評価の条件と Model Registry の承認。",
   "origin": {
     "stock": "artifact-380",
     "originalId": "H1-019"
@@ -20,18 +20,36 @@
         "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html"
       },
       {
+        "label": "Create a pipeline with @step-decorated functions (ConditionStep)",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-step-decorator-create-pipeline.html"
+      },
+      {
         "label": "Model Registration Deployment with Model Registry",
         "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html"
       },
       {
-        "label": "Fairness, model explainability and bias detection with SageMaker Clarify",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
-      },
-      {
-        "label": "Training data labeling using humans with Amazon SageMaker Ground Truth",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+        "label": "AWS service availability updates (2026-06)",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
       }
     ],
-    "changes": ""
-  }
+    "changes": "保守モードの SageMaker Model Monitor で検知する構成を正解にしていたので、本番の入力と学習時の統計を定期的に比べる構成（AWS が Model Monitor の代わりとして示すもの）に書き直し。保守モードの Clarify・Ground Truth を使った誤りの選択肢は CloudTrail を使う案に変更。手作業の案の「Model Monitor で検知したら」を「アラームを受けたら」に。正解の記号を A から C に。"
+  },
+  "choiceNotes": [
+    [
+      "A",
+      "評価をせずに反映するため、精度の下がったモデルが本番に出るおそれがある（③を満たさない）。"
+    ],
+    [
+      "B",
+      "手作業の再学習は手順がぶれやすく、毎回同じようには再現できない（②を満たさない）。"
+    ],
+    [
+      "C",
+      "正解。定期比較で検知（①）、Pipelines で再現できる手順（②）、評価の条件と Model Registry の承認で関門（③）。"
+    ],
+    [
+      "D",
+      "API 呼び出しの回数は精度劣化の兆候ではなく（①）、確認なしに反映する（③）。"
+    ]
+  ]
 }

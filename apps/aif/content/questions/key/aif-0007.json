@@ -1,10 +1,10 @@
 {
   "id": "aif-0007",
   "answer": [
-    "B",
-    "E"
+    "A",
+    "D"
   ],
-  "explanation": "モデルのバイアス（偏り）は、学習データに特定の集団が少ない・偏っているなどの原因で生じることが多いため、母集団を適切に代表するデータを集め直すことが根本的な対策です。Amazon SageMaker Clarify は、学習データやモデルの予測にバイアスがないかを指標で検出し、予測の根拠（説明可能性）も示せる、Amazon SageMaker AI の機能です。学習回数を増やしてもデータの偏りは解消されず、むしろ偏りを強く学習するおそれがあります。インスタンスサイズは処理性能の話で公平性とは無関係です。Amazon Polly はテキスト読み上げのサービスです。ポイント：バイアス検出といえば SageMaker Clarify。",
+  "explanation": "モデルのバイアス（偏り）は、学習データに特定の集団が少ない・偏っているなどの原因で生じることが多いため、母集団を適切に代表するデータを集め直すことが根本的な対策です。また、偏りがあるかどうかは「なんとなく」ではなく、年齢層などの集団ごとに承認率や誤判定の率といった指標を比べて測ることで確かめ、対策の前後で改善したかを確認します。学習回数を増やしてもデータの偏りは解消されず、むしろ偏りを強く学習するおそれがあります。インスタンスサイズは処理性能の話で公平性とは無関係です。Amazon Polly はテキスト読み上げのサービスです。なお、偏りの指標を計算する機能だった Amazon SageMaker Clarify は、2026年7月30日から新しい利用者の受け付けを終了しています。ポイント：バイアスは「集団ごとの指標で測る」と「代表性のあるデータに直す」で対処する。",
   "origin": {
     "stock": "artifact-380",
     "originalId": "D1-007"
@@ -13,18 +13,48 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Fairness, model explainability and bias detection with SageMaker Clarify",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
+        "label": "What Is AI Bias?",
+        "url": "https://aws.amazon.com/what-is/ai-bias/"
       },
       {
-        "label": "Amazon SageMaker Documentation",
-        "url": "https://aws.amazon.com/documentation-overview/sagemaker/"
+        "label": "MLREL03-BP04 Establish data bias detection and mitigation",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp04.html"
+      },
+      {
+        "label": "Pre-training Data Bias（Clarify の受け付け終了の注記）",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html"
+      },
+      {
+        "label": "AWS Service Availability Updates (Jun 30, 2026)",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
       },
       {
         "label": "Amazon Polly FAQs",
         "url": "https://aws.amazon.com/polly/faqs"
       }
     ],
-    "changes": "解説で SageMaker Clarify を「サービス」から「Amazon SageMaker AI の機能」に直した。"
-  }
+    "changes": "保守モードの Amazon SageMaker Clarify を正解にした選択肢を、サービスに頼らない「年齢層ごとの指標で偏りを測る」に書き直した。正解の記号を B・E から A・D に変え、解説に Clarify の受け付け終了を書き足した。"
+  },
+  "choiceNotes": [
+    [
+      "A",
+      "集団ごとに指標を比べることで、偏りの有無と大きさを確かめられる。"
+    ],
+    [
+      "B",
+      "学習を増やしてもデータの偏りは消えず、偏りを強く覚えるおそれがある。"
+    ],
+    [
+      "C",
+      "インスタンスサイズは処理性能の話で、公平性とは関係ない。"
+    ],
+    [
+      "D",
+      "偏りの主な原因である学習データの代表性の不足を直す、根本的な対策。"
+    ],
+    [
+      "E",
+      "Amazon Polly はテキスト読み上げのサービスで、偏りは減らない。"
+    ]
+  ]
 }

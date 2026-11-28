@@ -1,0 +1,47 @@
+{
+  "id": "aif-0431",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Kiro の仕様駆動開発では、プロンプトから受け入れ条件を含む要件、設計、作業タスクの3つを順に作り、各段階で人が内容を確認・修正してから実装に進みます。タスクはそれぞれ満たすべき要件と結び付けて作られるため、後から「どの作業がどの要件のためか」を追えます。先にコードを一度に作って要件を後から書くと、コードを書く前に受け入れ条件を確認するという要望に合いません。要件を作らずにタスクだけを作ると、作業と要件の対応が追えません。温度を0にしても出力が安定しやすくなるだけで、要件が正しいことは保証されず、人による確認の代わりにはなりません。ポイント：大きな機能は Kiro の仕様（要件→設計→タスク）で進め、各段階で人が確認する。",
+  "choiceNotes": [
+    [
+      "A",
+      "コードを書く前に受け入れ条件を確認するという要望に合わない。"
+    ],
+    [
+      "B",
+      "要件がないため、作業と要件の対応を追えない。"
+    ],
+    [
+      "C",
+      "温度を0にしても要件の正しさは保証されない。"
+    ],
+    [
+      "D",
+      "正解。各段階で人が確認し、タスクと要件の対応も追える。"
+    ]
+  ],
+  "origin": {
+    "stock": "new-2026-11-28",
+    "originalId": ""
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Reimagining Windows Forms Applications with Kiro and Blazor（.NET on AWS Blog）",
+        "url": "https://aws.amazon.com/blogs/dotnet/reimagining-windows-forms-applications-with-kiro-and-blazor/"
+      },
+      {
+        "label": "Balancing speed and safety: A control framework for AI coding agents（AWS Security Blog）",
+        "url": "https://aws.amazon.com/blogs/security/balancing-speed-and-safety-a-control-framework-for-ai-coding-agents/"
+      },
+      {
+        "label": "Kiro in AWS GovCloud (US)",
+        "url": "https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-kiro.html"
+      }
+    ],
+    "changes": ""
+  }
+}

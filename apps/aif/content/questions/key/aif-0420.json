@@ -1,0 +1,51 @@
+{
+  "id": "aif-0420",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Policy in AgentCore は、エージェントがツールを呼び出すたびに、Gateway でその要求を横取りして、あらかじめ決めたポリシーと照らし合わせ、許可か拒否かを決めるしくみです。ポリシーは Cedar（AWS が公開している、権限のルールを書くための言語）で書くか、ふつうの文章で書いて Cedar に変換させることができ、ツールの入力の値（ここでは金額）を条件にできます。判定はエージェントのコードの外で決まったとおりに行われ、結果は CloudWatch に記録されます。システムプロンプトの指示はモデルが従うことを期待するだけで、誤解や攻撃で破られるおそれがあります。ガードレールはエージェントが「何を言うか」を管理する機能で、ツールで「何をするか」を止めるものではありません。長期メモリは会話の記憶を残す機能で、規則を強制する力はありません。ポイント：ツールの呼び出しを規則どおり確実に許可・拒否するのは Policy in AgentCore、発言の内容を管理するのはガードレール。",
+  "choiceNotes": [
+    [
+      "A",
+      "プロンプトの指示はモデル任せで、誤解や攻撃で破られるおそれがあり、確実ではない。"
+    ],
+    [
+      "B",
+      "正解。Gateway で毎回のツール呼び出しをポリシーと照らし合わせ、コードの外で確実に拒否し記録する。"
+    ],
+    [
+      "C",
+      "ガードレールは発言の内容を管理する機能で、ツールの呼び出しそのものは止めない。"
+    ],
+    [
+      "D",
+      "長期メモリは会話の記憶を残す機能で、規則を強制する力はない。"
+    ]
+  ],
+  "origin": {
+    "stock": "new-2026-11-28",
+    "originalId": ""
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Policy in Amazon Bedrock AgentCore: Control Agent Interactions",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html"
+      },
+      {
+        "label": "Getting started with Policy in AgentCore",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-getting-started.html"
+      },
+      {
+        "label": "Amazon Bedrock AgentCore FAQs",
+        "url": "https://aws.amazon.com/bedrock/agentcore/faqs/"
+      },
+      {
+        "label": "Detect and filter harmful content by using Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      }
+    ],
+    "changes": ""
+  }
+}

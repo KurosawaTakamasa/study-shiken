@@ -1,0 +1,55 @@
+{
+  "id": "aif-0421",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AgentCore Evaluations は、AIエージェントの働きぶりを自動で評価する機能です。オンライン評価では、本番の会話から決めた割合のセッションを抜き出し、正確さ・有用さ・ツールの選び方などを、組み込みの評価器（LLM-as-a-Judge：別のモデルに採点させる方法）や独自の評価器で継続的に採点します。点数は CloudWatch のメトリクスになるため、アラームを設定して品質の低下に気付けます。AgentCore Identity は、エージェントが外部のサービスにアクセスするための認証と認証情報を管理する機能です。CloudTrail はだれがどのAWSのAPIを呼び出したかを記録するもので、回答の品質は採点しません。短期メモリは1つのセッションの中の会話の内容を保つ機能で、評価は行いません。ポイント：本番のエージェントの回答の質を継続的に採点するのは AgentCore Evaluations。",
+  "choiceNotes": [
+    [
+      "A",
+      "Identity は外部サービスへのアクセスの認証と認証情報を管理する機能で、品質は評価しない。"
+    ],
+    [
+      "B",
+      "CloudTrail はAWSのAPIの呼び出しの記録で、回答の正しさは採点しない。"
+    ],
+    [
+      "C",
+      "正解。本番の会話を抜き出して継続的に採点し、結果を CloudWatch で見張れる。"
+    ],
+    [
+      "D",
+      "短期メモリはセッション内の会話の内容を保つ機能で、評価は行わない。"
+    ]
+  ],
+  "origin": {
+    "stock": "new-2026-11-28",
+    "originalId": ""
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Evaluate agent performance with Amazon Bedrock AgentCore Evaluations",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html"
+      },
+      {
+        "label": "How it works (AgentCore Evaluations)",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/how-it-works-evaluations.html"
+      },
+      {
+        "label": "Build custom code-based evaluators in Amazon Bedrock AgentCore - AWS Machine Learning Blog",
+        "url": "https://aws.amazon.com/blogs/machine-learning/build-custom-code-based-evaluators-in-amazon-bedrock-agentcore/"
+      },
+      {
+        "label": "Provide identity and credential management for agent applications with Amazon Bedrock AgentCore Identity",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html"
+      },
+      {
+        "label": "What is AWS CloudTrail?",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+      }
+    ],
+    "changes": ""
+  }
+}

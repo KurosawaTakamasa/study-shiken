@@ -1,0 +1,47 @@
+{
+  "id": "aif-0433",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS Quick のカスタムチャットエージェントは、プログラムを書かずに、指示文（エージェントの役割・口調・してはいけないこと）と、知識の参照先にするスペース（チームで文書やデータを共有する場所）や参考文書を設定して作れます。回答はスペースの文書を検索して根拠にするため、マニュアルを差し替えれば改訂内容をすぐに使えます。作ったエージェントは社内の利用者に共有できます。ファインチューニングは学習に時間がかかり、文書が頻繁に変わる用途には向かず、専門知識も必要です。AgentCore Runtime はエージェントを動かす基盤で、開発者がコードで実装する前提のため、プログラムを書けないという条件に合いません。一般公開のチャットに社内マニュアルを貼り付けるのは、情報の取り扱いの面で問題があり、回答の口調もそろいません。ポイント：「社内文書に基づいて答える」「文書がよく変わる」「コードを書かない」なら、ファインチューニングではなく、文書を検索して答える Quick のチャットエージェントを選ぶ。",
+  "choiceNotes": [
+    [
+      "A",
+      "正解。指示文とスペースを設定するだけで作れ、マニュアルの改訂もすぐに反映できる。"
+    ],
+    [
+      "B",
+      "ファインチューニングは学習に時間と専門知識が必要で、毎月変わる文書には向かない。"
+    ],
+    [
+      "C",
+      "AgentCore Runtime は開発者がコードで作ったエージェントを動かす基盤で、プログラムを書けない条件に合わない。"
+    ],
+    [
+      "D",
+      "社内文書を一般公開のサービスに貼り付けるのは情報の取り扱いの面で問題があり、口調もそろわない。"
+    ]
+  ],
+  "origin": {
+    "stock": "new-2026-11-28",
+    "originalId": ""
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Create and configure agents - AWS Quick",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/custom-agents.html"
+      },
+      {
+        "label": "Comparing Retrieval Augmented Generation and fine-tuning - AWS Prescriptive Guidance",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/retrieval-augmented-generation-options/rag-vs-fine-tuning.html"
+      },
+      {
+        "label": "Amazon Bedrock AgentCore Runtime",
+        "url": "https://docs.aws.amazon.com/help-panel/bedrock-agentcore/latest/console/hp-runtime-agent.html"
+      }
+    ],
+    "changes": ""
+  }
+}

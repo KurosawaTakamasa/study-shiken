@@ -1,25 +1,25 @@
 {
   "id": "aif-0392",
   "answer": [
-    "B"
+    "D"
   ],
-  "explanation": "Amazon Augmented AI（Amazon A2I）は、機械学習の予測結果を人が確認するワークフロー（Human-in-the-loop：AIの処理の途中に人の判断を組み込むこと）を作るサービスです。信頼度スコアがしきい値を下回った場合などの条件を指定して人のレビューに回すことができ、Amazon Textract や Amazon Rekognition とも連携できます。なお、2026年11月時点で A2I は新規のお客様の受け付けを終了しています（既存のお客様は引き続き利用できます）が、AIの結果を人が確認する代表的なサービスとして理解しておきましょう。Amazon Personalize は利用者ごとのおすすめを出すサービス、Amazon SageMaker JumpStart は学習済みモデルを選んですぐに使い始めるための機能、Amazon Polly はテキストを音声に変換するサービスで、どれも人のレビューの仕組みではありません。ポイント：信頼度の低い結果だけを人が確認する仕組みは A2I。",
+  "explanation": "Amazon Textract は、抽出した文字や項目ごとに0〜100の信頼度スコア（その結果がどれくらい確からしいかを表す値）を返します。AWS は、このスコアにしきい値を設けて、高いものは自動で受け入れ、低いものは人のレビューに回す使い方を案内しています。このように、AIの処理の途中に人の判断を組み込むことを Human-in-the-loop といい、AWS Lambda などでスコアを判定して確認キューに入れれば、80%未満の項目だけを担当者が確認できます。Comprehend の感情分析は文章の感情を判定するもので、抽出の確からしさとは関係ありません。Polly の読み上げはすべての結果を対象にしており、「80%未満だけ」という条件を満たさず、手間も大きくなります。Textract には生成AIのような温度の設定はなく、やり直した結果を人が見ずに確定すると、誤りを防ぐという目的も果たせません。ポイント：信頼度スコアのしきい値で、低い結果だけを人が確認する（Human-in-the-loop）。",
   "choiceNotes": [
     [
       "A",
-      "Personalize は利用者ごとのおすすめを出すサービスで、人のレビューの仕組みではありません。"
+      "感情分析は文章の感情を判定するもので、抽出結果の確からしさとは関係ありません。"
     ],
     [
       "B",
-      "A2I は、信頼度がしきい値を下回った結果などを人のレビューに回すワークフローを作れ、Textract とも連携できます。"
+      "すべての結果を対象にしており、信頼度が低いものだけを確認するという条件を満たしません。"
     ],
     [
       "C",
-      "JumpStart は学習済みモデルを選んで使い始めるための機能で、推論結果を人が確認する仕組みではありません。"
+      "Textract に温度の設定はなく、人が確認せずに自動で確定するため、誤りを防げません。"
     ],
     [
       "D",
-      "Polly はテキストを音声に変換するサービスで、要件に合いません。"
+      "Textract は項目ごとに信頼度スコアを返すため、しきい値で判定して低いものだけを人の確認に回せます。"
     ]
   ],
   "overlapWith": [
@@ -34,18 +34,22 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Use Amazon Augmented AI with Amazon Textract",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-textract-task-type.html"
+        "label": "Amazon Textract FAQs（信頼度スコアの使い方）",
+        "url": "https://aws.amazon.com/textract/faqs/"
       },
       {
-        "label": "Use Human Loop Activation Conditions JSON Schema with Amazon Textract",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-json-humantaskactivationconditions-textract-example.html"
+        "label": "Text detection and document analysis response objects - Amazon Textract（Confidence）",
+        "url": "https://docs.aws.amazon.com/textract/latest/dg/how-it-works-document-layout.html"
       },
       {
-        "label": "HumanLoopConfig - Amazon Textract",
-        "url": "https://docs.aws.amazon.com/textract/latest/APIReference/API_HumanLoopConfig.html"
+        "label": "AIF-C01 In-Scope AWS Services",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
+      },
+      {
+        "label": "AWS service availability changes（2026-06）",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
       }
     ],
-    "changes": ""
+    "changes": "保守モードの Amazon Augmented AI（A2I）を正解にしていた問題を、Textract の信頼度スコアをしきい値で判定して低いものだけを人の確認に回す設計（Human-in-the-loop の考え方）を問う問題に書き直した。選択肢を設計の文に替え、正解の位置を B から D に移した。"
   }
 }

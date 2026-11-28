@@ -1,0 +1,17 @@
+{
+  "id": "aif-0422",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "Lambda だけで作る場合と AgentCore Runtime の使い分け",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある調査会社は、依頼に応じてWebの情報を集めて分析し、レポートを作るAIエージェントを作っている。1件の依頼の処理に1時間以上かかることがあり、その間、エージェントは前の手順の結果を使いながら作業を続ける。また、複数の顧客企業が同時に使うため、ある顧客の処理中のデータが、別の顧客の処理から見えてはならない。このエージェントを AWS Lambda の関数だけで動かすのではなく、Amazon Bedrock AgentCore Runtime で動かす理由として、適切なものはどれか。（2つ選択）",
+  "choices": [
+    "AgentCore Runtime では Amazon Bedrock のモデルしか使えないため、モデル選びで迷わずに済む",
+    "1つのセッションを最長8時間続けられ、Lambda の1回の実行の上限（30分）を超える処理に向く",
+    "AgentCore Runtime にデプロイすると、エージェントの回答の誤りからモデルが自動で学習し直す",
+    "Lambda の関数からは Amazon Bedrock のモデルを呼び出せないため、エージェントを作れない",
+    "セッションごとに専用の microVM で動き、CPU・メモリ・ファイルがほかのセッションと分かれる"
+  ],
+  "answerCount": 2
+}

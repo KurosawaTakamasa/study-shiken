@@ -1,9 +1,9 @@
 {
   "id": "aif-0133",
   "answer": [
-    "B"
+    "C"
   ],
-  "explanation": "Amazon Bedrock Agents は、ユーザーの依頼を基盤モデルが複数のステップに分解し、必要に応じて外部APIやナレッジベースを呼び出しながらタスクを完了させる機能です。Knowledge Bases は文書を検索して回答に使う RAG の機能で、予約APIの実行は行いません。Model Evaluation はモデルの性能評価、Guardrails は有害な入出力の制御のための機能です。ポイント：『複数ステップ＋API呼び出しでタスク実行』は Agents。",
+  "explanation": "Amazon Bedrock AgentCore は、AIエージェント（依頼を自分で手順に分け、ツールを呼び出しながらタスクを進めるしくみ）を、インフラを管理せずに安全に構築・デプロイ・運用するための基盤です。エージェントを動かす実行環境（AgentCore Runtime）や、APIをツールとして接続する機能（AgentCore Gateway）などを組み合わせて使え、Strands Agents などのフレームワークで作ったエージェントも動かせます。ナレッジベースは文書を検索して回答に使うRAG（検索拡張生成）の機能で、予約APIの実行は行いません。ガードレールは有害な入出力や話題を制御する安全対策の機能です。評価（Evaluations）はモデルやRAGの出力の品質を測る機能で、エージェントを動かす場所ではありません。なお、以前のAmazon Bedrock Agents（今のAgents Classic）は保守モードで、新しい利用者は受け付けていません。ポイント：「複数ステップ＋API呼び出しのエージェントを本番で動かす」はAgentCore。",
   "origin": {
     "stock": "artifact-380",
     "originalId": "D3-023"
@@ -12,18 +12,48 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Automate tasks in your application using AI agents",
-        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html"
+        "label": "What is Amazon Bedrock AgentCore?",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+      },
+      {
+        "label": "Host agent or tools with Amazon Bedrock AgentCore Runtime",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html"
       },
       {
         "label": "Amazon Bedrock Agents Classic maintenance mode",
         "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
       },
       {
+        "label": "Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+      },
+      {
+        "label": "Detect and filter harmful content by using Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      },
+      {
         "label": "Evaluate the performance of Amazon Bedrock resources",
         "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
       }
     ],
-    "changes": ""
-  }
+    "changes": "保守モードのAmazon Bedrock Agents（Agents Classic）を正解にした問題を、Amazon Bedrock AgentCoreを正解にする問題に書き直し。問題文を「作ったエージェントをインフラを管理せずに本番で動かす」に変更し、選択肢から旧Agentsを外した。"
+  },
+  "choiceNotes": [
+    [
+      "A",
+      "文書を検索して回答に使うRAGの機能。予約APIの呼び出しなどのタスク実行は行わない。"
+    ],
+    [
+      "B",
+      "有害な入出力や特定の話題を制御する安全対策の機能。エージェントの実行基盤ではない。"
+    ],
+    [
+      "C",
+      "正解。AIエージェントをインフラを管理せずに安全に構築・デプロイ・運用する基盤。"
+    ],
+    [
+      "D",
+      "モデルやRAGの出力の品質を測る機能。エージェントを動かす場所ではない。"
+    ]
+  ]
 }

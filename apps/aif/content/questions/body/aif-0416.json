@@ -1,0 +1,16 @@
+{
+  "id": "aif-0416",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "AgentCore Memory の長期メモリ",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある通信販売の会社は、Amazon Bedrock AgentCore Runtime で動かしている買い物支援のAIエージェントを改善したい。今は会話が終わると内容が引き継がれないため、利用者が以前に伝えた「肌が弱いので香料なしの商品がよい」といった好みを、別の日の新しい会話でもエージェントが覚えていて、提案に生かせるようにしたい。最も適切なAWSのサービスや機能はどれか。",
+  "choices": [
+    "Amazon Bedrock AgentCore Code Interpreter",
+    "Amazon Bedrock AgentCore Memory の長期メモリ",
+    "Amazon Bedrock のガードレール",
+    "Amazon Bedrock AgentCore Observability"
+  ],
+  "answerCount": 1
+}

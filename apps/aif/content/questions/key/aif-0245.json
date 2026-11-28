@@ -1,9 +1,27 @@
 {
   "id": "aif-0245",
   "answer": [
-    "C"
+    "A"
   ],
-  "explanation": "Amazon SageMaker Model Monitor は、本番環境のモデルについてデータ品質やモデル品質、ドリフト（学習時と本番でデータの傾向がずれること）を継続的に監視し、問題があれば Amazon CloudWatch と連携してアラートを出せます。Ground Truth はラベル付け、Model Cards はモデルの文書化、JumpStart は事前学習済みモデルの利用開始を支援する機能です。継続的なモニタリングはガバナンス戦略の柱の1つです。なお、Model Monitor は現在、新規の利用者の受け付けを終えており（既存の利用者は引き続き使えます）、新しい機能の追加も予定されていません。ポイント：「本番モデルの見張り番」→Model Monitor。",
+  "explanation": "ドリフト（学習時と本番でデータの傾向がずれること）を見つけるには、本番の入力データを記録し、学習データから作ったベースライン（比べる基準となる統計）と平均や分布を定期的に比べます。そのずれの大きさを Amazon CloudWatch のカスタムメトリクス（利用者が独自に送る指標）として送れば、しきい値や異常検出のアラームで通知を受けられます。CloudTrail はだれがどの API を呼んだかの記録で、データの中身の傾向は分かりません。JumpStart のモデルに定期的に入れ替えても、ドリフトが起きているかどうかは分からず、自社の不正の傾向にも合いません。Trusted Advisor はコストやセキュリティなどのベストプラクティスを確認するもので、モデルの精度は見ていません。なお、以前この用途に使われた Amazon SageMaker Model Monitor は新しい利用者の受け付けを終えており、AWS は CloudWatch や公開のモニタリングのしくみへの移行を案内しています。ポイント：ドリフトの監視＝本番データを学習時の基準と比べ続け、ずれたら知らせる。",
+  "choiceNotes": [
+    [
+      "A",
+      "正解。本番データを学習時のベースラインと比べ、ずれの指標を CloudWatch のアラームで監視すれば、ドリフトを継続的に見つけて通知できる。"
+    ],
+    [
+      "B",
+      "CloudTrail は API の呼び出し履歴を記録するサービスで、入力データの分布の変化は分からない。呼び出し回数はドリフトの指標ではない。"
+    ],
+    [
+      "C",
+      "モデルを入れ替えるだけでは、ドリフトが起きているかを監視・通知できない。汎用の事前学習済みモデルが自社の不正検知に合うとも限らない。"
+    ],
+    [
+      "D",
+      "Trusted Advisor はコスト・セキュリティ・性能などのベストプラクティスを確認するサービスで、モデルの精度の低下は検出しない。"
+    ]
+  ],
   "origin": {
     "stock": "artifact-380",
     "originalId": "D5-030"
@@ -12,14 +30,22 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Data and model quality monitoring with Amazon SageMaker Model Monitor",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
-      },
-      {
         "label": "Amazon SageMaker Model Monitor availability change",
         "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+      },
+      {
+        "label": "Using CloudWatch anomaly detection",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Anomaly_Detection.html"
+      },
+      {
+        "label": "What Is AWS CloudTrail?",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+      },
+      {
+        "label": "AWS Certified AI Practitioner：In-Scope AWS Services",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
       }
     ],
-    "changes": "Model Monitor が新規の利用者の受け付けを終えたことを解説に書き足した。"
+    "changes": "保守モードの Amazon SageMaker Model Monitor（正解）から、本番データを学習時のベースラインと比べてずれの指標を Amazon CloudWatch のアラームで通知する考え方に書き直し（AWS が Model Monitor の代わりに案内している方法にもとづく）。選択肢を文の形にし、Ground Truth・Model Cards を CloudTrail・Trusted Advisor に入れ替えた。choiceNotes を追加。"
   }
 }

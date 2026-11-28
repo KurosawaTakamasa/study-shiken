@@ -1,9 +1,9 @@
 {
   "id": "aif-0352",
   "answer": [
-    "A"
+    "B"
   ],
-  "explanation": "SageMaker Clarify は、学習済みモデルの予測に対する学習後のバイアス指標（集団ごとの予測の陽性率の差など）と、SHAP 値（各特徴量が予測にどれだけ寄与したかを示す値）を、1つの処理ジョブでまとめて算出できます。Model Monitor のバイアスドリフト監視は本番エンドポイントを継続的に監視するもので、デプロイ前に1回分析するという条件に合いません。学習前バイアス指標はデータ自体の偏りを見るもので、モデルの予測の偏り(1)も特徴量の寄与(2)も分かりません。Ground Truth は学習用データにラベルを付けるサービスで、バイアス指標や特徴量の寄与は算出しません。ポイント：デプロイ前に予測の偏りと寄与を見るなら Clarify の学習後分析、本番の継続監視なら Model Monitor。",
+  "explanation": "(1) はモデルの予測の偏りなので、学習済みモデルの予測結果を年齢層ごとに分け、「推薦」と予測された割合の差（DPPL など、学習後のバイアス指標）を求めます。(2) は SHAP 値（各特徴量が個々の予測をどれだけ押し上げたか・押し下げたかを示す値）で調べられます。学習データのラベルの割合は学習前のバイアス（データ自体の偏り）を見るもので、モデルの予測の偏りも特徴量の寄与も分かりません。正解率や AUC はデータ全体の精度で、年齢層ごとの差や特徴量の影響は見えません。年齢の特徴量を削除しても、年齢と相関する別の特徴量（勤続年数など）を通じて偏りが残ることがあり、損失の値だけでは偏りがなくなったかを確認できません。ポイント：予測の偏りは「集団ごとの予測結果の差」、予測の理由は「SHAP 値」で確かめる。",
   "origin": {
     "stock": "artifact-380",
     "originalId": "H4-008"
@@ -12,18 +12,36 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Fairness, model explainability and bias detection with SageMaker Clarify",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
+        "label": "Clarify availability change（バイアス指標と SHAP の代わりの方法）",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
       },
       {
         "label": "Difference in Positive Proportions in Predicted Labels (DPPL)",
         "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-post-training-bias-metric-dppl.html"
       },
       {
-        "label": "Data and model quality monitoring with Amazon SageMaker Model Monitor",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+        "label": "AWS Service Availability Updates（2026-06）",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
       }
     ],
-    "changes": ""
-  }
+    "changes": "保守モードの SageMaker Clarify を正解にしていたため、サービスに頼らない ML の考え方（学習後のバイアス指標で集団ごとの予測を比べ、SHAP 値で特徴量の寄与を調べる）を問う問題に書き直した。誤りの選択肢から保守モードの Model Monitor・Ground Truth を外した"
+  },
+  "choiceNotes": [
+    [
+      "A",
+      "学習前のバイアス（データの偏り）を見る方法で、モデルの予測の偏りと特徴量の寄与は分からない。"
+    ],
+    [
+      "B",
+      "正解。予測を年齢層ごとに比べる学習後のバイアス指標と、SHAP 値による寄与の算出で2点とも確認できる。"
+    ],
+    [
+      "C",
+      "全体の精度の指標で、年齢層ごとの予測の差や特徴量の影響は分からない。"
+    ],
+    [
+      "D",
+      "年齢と相関する別の特徴量を通じて偏りが残ることがあり、損失の値では偏りを確認できない。"
+    ]
+  ]
 }

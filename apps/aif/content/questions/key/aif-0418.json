@@ -1,0 +1,43 @@
+{
+  "id": "aif-0418",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AgentCore Observability は、エージェントの処理の各ステップをトレース（1件の依頼の処理の流れを順に記録したもの）として見える化し、実行の経路や途中の出力を確かめて、遅い箇所や失敗の原因を調べられる機能です。データは Amazon CloudWatch に保存され、レイテンシー（応答までの時間）やトークン使用量、エラー率などのダッシュボードも見られます。Gateway は既存のAPIや Lambda 関数をエージェントのツールとして公開する機能、Memory は会話の内容や好みを覚える機能、Browser はエージェントにWebサイトを操作させる機能で、どれも処理時間の調査には使いません。ポイント：本番のエージェントのどのステップが遅いか・失敗したかをたどる＝AgentCore Observability。",
+  "choiceNotes": [
+    [
+      "A",
+      "APIなどをツールとして公開する機能で、処理時間の調査には使わない。"
+    ],
+    [
+      "B",
+      "会話の内容や好みを覚える機能で、監視の機能ではない。"
+    ],
+    [
+      "C",
+      "正解。各ステップをトレースで見える化し、遅い箇所を調べられる。"
+    ],
+    [
+      "D",
+      "エージェントにWebサイトを操作させる機能で、監視の機能ではない。"
+    ]
+  ],
+  "origin": {
+    "stock": "new-2026-11-28",
+    "originalId": ""
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Observability, audit logging, and tracing for your agents",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html"
+      },
+      {
+        "label": "What is Amazon Bedrock AgentCore?",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+      }
+    ],
+    "changes": ""
+  }
+}

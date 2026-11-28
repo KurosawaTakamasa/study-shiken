@@ -2,15 +2,15 @@
   "id": "aif-0266",
   "exam": "aif",
   "domain": 1,
-  "topic": "MLライフサイクルとSageMakerの機能",
+  "topic": "MLライフサイクルとSageMaker AIの機能",
   "level": "advanced",
   "status": "draft",
-  "question": "あるMLチームが、MLライフサイクルの次の段階ごとに使う SageMaker AI の機能を割り当てている。①データの前処理と変換、②承認済みモデルのバージョン管理、③本番環境での品質の継続監視、④学習から評価・登録までの手順の自動化。対応の組み合わせとして最も適切なものはどれか。",
+  "question": "あるMLチームが、MLライフサイクルの次の作業ごとに使う SageMaker AI の機能を割り当てている。①データの前処理と変換、②作った特徴量を保存して学習と推論で共有すること、③承認済みモデルのバージョン管理、④処理から学習・評価・登録までの手順の自動化。対応の組み合わせとして最も適切なものはどれか。",
   "choices": [
-    "①Feature Store　②Pipelines　③Clarify　④Model Registry",
-    "①Data Wrangler　②Feature Store　③Model Monitor　④Ground Truth",
-    "①Data Wrangler　②Model Registry　③Model Monitor　④Pipelines",
-    "①Ground Truth　②Model Registry　③Clarify　④Pipelines"
+    "①Feature Store　②Data Wrangler　③Pipelines　④Model Registry",
+    "①Data Wrangler　②Feature Store　③Model Registry　④Pipelines",
+    "①Data Wrangler　②Model Registry　③Feature Store　④JumpStart",
+    "①JumpStart　②Feature Store　③Model Registry　④Pipelines"
   ],
   "answerCount": 1
 }

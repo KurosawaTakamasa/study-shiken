@@ -1,21 +1,21 @@
 {
   "id": "aif-0386",
   "answer": [
-    "A"
+    "C"
   ],
-  "explanation": "本番で受け取る入力データの分布が学習時から変わってしまう現象をデータドリフト（入力データの傾向の変化）といい、モデルの精度が下がる代表的な原因です。Amazon SageMaker Model Monitor は、学習時のデータから作った基準値（ベースライン）と本番の入力データを定期的に比べ、ずれが大きくなるとアラートを出せます。なお、入力の分布は同じでも、入力と正解の関係そのものが変わる場合はコンセプトドリフト（概念ドリフト）と呼んで区別します。過学習は学習データに合わせすぎて新しいデータに弱くなる状態で、運用中の分布の変化とは別の話であり、Amazon SageMaker Ground Truth はラベル付けのための機能です。学習不足は学習段階でパターンを捉えきれていない状態で、AWS CloudTrail は API の呼び出しを記録するサービスです。ハルシネーション（もっともらしい誤りの生成）は生成AIの問題で、Amazon Bedrock Guardrails はその入出力を制御する機能です。なお、Amazon SageMaker Model Monitor と Amazon SageMaker Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。ポイント：入力データの分布の変化はデータドリフトで、監視には SageMaker Model Monitor を使う。",
+  "explanation": "本番で受け取る入力データの分布が学習時から変わってしまう現象をデータドリフト（入力データの傾向の変化）といい、運用中のモデルの精度が下がる代表的な原因です。学習データから作った基準値（ベースライン）と本番の入力データの統計を定期的に比べ、ずれがしきい値を超えたら通知して、新しいデータで再学習するのが基本の対処です。AWS では、ずれの指標を Amazon CloudWatch に送り、アラームで通知するしくみが作れます。なお、入力の分布は同じでも、入力と正解の関係そのものが変わる場合はコンセプトドリフト（概念ドリフト）と呼んで区別します。過学習は学習データに合わせすぎて新しいデータに弱くなる状態で、学習の段階の問題です。学習不足は学習段階でパターンを捉えきれていない状態で、半年間の運用で起きた分布の変化とは別の話です。ハルシネーション（もっともらしい誤りの生成）は生成AIの問題で、RAG（検索拡張生成）はその対策ですが、表形式のデータを使う予測モデルの分布の変化には当てはまりません。ポイント：入力データの分布の変化はデータドリフトで、基準との比較で見つけて再学習する。",
   "choiceNotes": [
     [
       "A",
-      "入力データの分布が学習時の基準から変わる現象がデータドリフトです。Amazon SageMaker Model Monitor で、本番の入力データと基準値を定期的に比べて検知できます。"
+      "過学習は学習データに合わせすぎた状態で、学習の段階の問題です。運用中に入力の分布が変わったことの説明にはなりません。"
     ],
     [
       "B",
-      "過学習は学習データに合わせすぎた状態で、運用中の分布の変化ではありません。Amazon SageMaker Ground Truth はラベル付けのための機能です。"
+      "学習不足は学習段階でパターンを捉えきれていない状態で、デプロイ後の分布の変化とは別の問題です。"
     ],
     [
       "C",
-      "学習不足は学習段階の問題です。AWS CloudTrail は API の呼び出しを記録するサービスで、データの分布の変化は監視しません。"
+      "入力データの分布が学習時の基準から変わる現象がデータドリフトです。基準と定期的に比べて見つけ、新しいデータで再学習します。"
     ],
     [
       "D",
@@ -34,18 +34,30 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Data and model quality monitoring with Amazon SageMaker Model Monitor",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
-      },
-      {
         "label": "MLPERF06-BP03 Evaluate data drift",
         "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp03.html"
       },
       {
-        "label": "Amazon SageMaker AI Features（End of Support Notice）",
-        "url": "https://aws.amazon.com/sagemaker/ai/features/"
+        "label": "Personal Data OU – PD Application account（data drift）",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/privacy-reference-architecture/personal-data-account.html"
+      },
+      {
+        "label": "Detecting data drift using Amazon SageMaker（AWS Architecture Blog）",
+        "url": "https://aws.amazon.com/blogs/architecture/detecting-data-drift-using-amazon-sagemaker/"
+      },
+      {
+        "label": "What is Overfitting?",
+        "url": "https://aws.amazon.com/what-is/overfitting/"
+      },
+      {
+        "label": "What is RAG (Retrieval-Augmented Generation)?",
+        "url": "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+      },
+      {
+        "label": "AWS service availability updates（2026-06）",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
       }
     ],
-    "changes": "解説に、SageMaker Model Monitor と SageMaker Ground Truth が2026年7月30日から新規の利用者を受け付けていないことの注記を足した。"
+    "changes": "保守モード（2026年7月30日から新規受付なし）の Amazon SageMaker Model Monitor を正解にした「現象の名称／サービス」の組み合わせから、「現象の名称／対処の進め方」の組み合わせに書き直した。Ground Truth・CloudTrail・Guardrails の選択肢を、それぞれの現象に対する対処に入れ替えた。正解の記号を A から C に変えた。"
   }
 }

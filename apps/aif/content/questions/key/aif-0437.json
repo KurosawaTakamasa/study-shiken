@@ -1,0 +1,47 @@
+{
+  "id": "aif-0437",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon Bedrock の評価（Evaluations）には、RAG（検索拡張生成）を評価する機能があり、検索だけを評価する「Retrieve only」と、検索と回答の生成をまとめて評価する「Retrieve and generate」の2種類があります。Retrieve only では、取得した文章が質問に関係しているか（コンテキストの関連性）や、正解として用意した文章の内容をどれだけ含むか（コンテキストの網羅性）を、LLM（大規模言語モデル）が採点して数値で示すため、複数のナレッジベースを比べるのに向いています。グラウンディングチェックは本番で根拠のない回答をその場で止める機能で、検索の質を比較するものではありません。CloudWatch のメトリクスは回数や時間であり、内容の質は分かりません。ROUGE などのモデル評価は生成モデルの出力を評価するもので、ナレッジベースの検索結果は評価しません。ポイント：ナレッジベースの検索の質を比べるなら、評価の「Retrieve only」のRAG評価。",
+  "choiceNotes": [
+    [
+      "A",
+      "正解。検索結果の関連性や網羅性を採点し、ナレッジベース同士を比べられる。"
+    ],
+    [
+      "B",
+      "グラウンディングチェックは本番の回答を検査して止める安全機能で、検索の質の比較には使わない。"
+    ],
+    [
+      "C",
+      "CloudWatch のメトリクスは呼び出し回数や応答時間で、取得した文書の内容の質は測れない。"
+    ],
+    [
+      "D",
+      "生成モデル単体の出力の評価であり、ナレッジベースの検索結果を評価しない。"
+    ]
+  ],
+  "origin": {
+    "stock": "new-2026-11-28",
+    "originalId": ""
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Evaluate the performance of RAG sources using Amazon Bedrock evaluations",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html"
+      },
+      {
+        "label": "Review metrics for RAG evaluations that use LLMs (console)",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-eval-llm-results.html"
+      },
+      {
+        "label": "Use contextual grounding check to filter hallucinations in responses - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,9 +1,9 @@
 {
   "id": "aif-0307",
   "answer": [
-    "C"
+    "D"
   ],
-  "explanation": "AWS マネジメントコンソール上の Amazon Q Developer は、2026年11月に AWS assistant という名前に変わりました。コンソール上のチャットから、自分のアカウントのリソースやコストに関する質問、エラーのトラブルシューティングなどを自然な文章で行えます。構築作業は不要なので、「独自のアプリやモデルを作らない」条件も満たします。Q Business は社内文書などをもとに業務の質問に答えるサービスで、手順書を取り込んでもアカウントの実際のコストやエラーの状況は答えられません。Bedrock Agents は API を呼び出すエージェントを作れますが、自分で構築する必要があり条件に反します。PartyRock は AWS アカウントと連携しない体験用の環境で、アカウントの情報は参照できません。ポイント：「AWS アカウントそのもの」についてコンソールで聞くなら AWS assistant（旧称：コンソールの Q Developer）。",
+  "explanation": "AWS Quick（2026年11月に Amazon Quick から改称）は、接続したデータソースに対してチャットで自然文の質問ができる AI サービスで、BI（ビジネスインテリジェンス：データを集計・可視化して意思決定に使うこと）の機能である Quick Sight は Redshift などに接続し、質問に応じてグラフ付きの回答を返します。SQL もアプリの構築も不要なので条件を満たします。Bedrock AgentCore はエージェント（自分で手順を考えてツールを呼び出す AI）を構築・運用する基盤で、開発が必要なため条件に反します。SageMaker AI での回帰モデルは将来の売上を予測するもので、過去のデータへの質問に答えるものではなく、学習とデプロイの作業も必要です。PartyRock は生成 AI を試す体験用の環境で、社内の Redshift のデータには接続しません。ポイント：社内データに自然文で質問してグラフで答えを得るなら、構築不要の AWS Quick（Quick Sight）。",
   "origin": {
     "stock": "artifact-380",
     "originalId": "H2-031"
@@ -12,18 +12,44 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "What is the AWS assistant?",
-        "url": "https://docs.aws.amazon.com/assistant/latest/userguide/what-is.html"
+        "label": "What is AWS Quick?",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
       },
       {
-        "label": "Amazon Q Developer in console is now the AWS assistant",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/q-developer-renamed-aws-assistant/"
+        "label": "Ask questions, explore data, and get insights with chat in AWS Quick",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/using-quick-chat.html"
       },
       {
-        "label": "Amazon Q Business availability change",
-        "url": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/qbusiness-availability-change.html"
+        "label": "AWS Quick Sight FAQs（対応するデータソース）",
+        "url": "https://aws.amazon.com/quick/quicksight/faqs/"
+      },
+      {
+        "label": "What is Amazon Bedrock AgentCore?",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+      },
+      {
+        "label": "AWS Service Availability Updates（2026-06）",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
       }
     ],
-    "changes": "コンソールの Amazon Q Developer が2026年11月に AWS assistant に改名されたため、選択肢Cと解説を新しい名前（旧称を併記）に直した"
-  }
+    "changes": "正解の AWS assistant（旧 コンソールの Amazon Q Developer）が試験ガイドの出題範囲に載っておらず、誤りの選択肢の Amazon Q Business と Amazon Bedrock Agents も保守モードのため、「構築せずに自然文でデータに質問する」能力を問う問題として、AWS Quick（Quick Sight）を正解に書き直した。誤りの選択肢は Bedrock AgentCore・SageMaker AI・PartyRock にした"
+  },
+  "choiceNotes": [
+    [
+      "A",
+      "エージェントを作れば実現できるが、開発と運用が必要で「独自のアプリを構築しない」条件に反する。"
+    ],
+    [
+      "B",
+      "回帰モデルは将来の値を予測するもので、過去の売上データへの質問には答えない。学習とデプロイも必要。"
+    ],
+    [
+      "C",
+      "PartyRock は生成 AI を試す体験用の環境で、社内の Redshift のデータには接続できない。"
+    ],
+    [
+      "D",
+      "正解。AWS Quick はデータソースに接続してチャットで自然文の質問ができ、Quick Sight がグラフ付きで答える。"
+    ]
+  ]
 }

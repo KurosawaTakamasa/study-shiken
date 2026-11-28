@@ -1,9 +1,9 @@
 {
   "id": "aif-0354",
   "answer": [
-    "C"
+    "D"
   ],
-  "explanation": "Amazon Augmented AI（A2I）は、推論結果を人がレビューするワークフロー（作業画面やレビュー担当者への割り当てを含む）を提供するサービスで、独自モデルの場合も、信頼度がしきい値未満の案件や無作為抽出した案件をアプリケーションから A2I のヒューマンループに送るだけで人のレビューに回せます。Ground Truth は学習用データにラベルを付けるサービスで、本番運用中の推論結果を確認する用途ではありません。Clarify はバイアスや特徴量の寄与を分析するサービスで、人のレビューの流れは作りません。Model Monitor は本番のデータやモデルの品質を自動で監視しますが、個々の案件を人が確認して結果を確定させる仕組みではありません。ポイント：「推論時に人が確認」は A2I、「学習前に人がラベル付け」は Ground Truth。",
+  "explanation": "しきい値で絞るだけでは、モデルが高い信頼度のまま誤っている案件は人の目に触れません。信頼度にかかわらず無作為に抜き出した案件を人が確認し、人の判断とモデルの予測を比べると、確認に回らない案件も含めた全体の精度を見積もれます（モデルの監査）。両者の食い違いが増えてきたら、本番のデータの変化で性能が落ちている兆しとして、再学習などの対応につなげられます。無作為抽出は確認の件数を増やす方向の取り組みで、時間の短縮が目的ではありません。人が確認した結果は、外すのではなく再学習のデータとして生かすのが一般的で、無作為抽出の目的とも関係しません。抜き出しは推論が終わった後に行うため、推論の処理や費用は軽くなりません。ポイント：信頼度の低い案件のレビューは個々の誤りを防ぎ、無作為抽出のレビューはモデル全体の精度を監査する。",
   "origin": {
     "stock": "artifact-380",
     "originalId": "H4-010"
@@ -12,14 +12,36 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Use Amazon Augmented AI with Custom Task Types",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-task-types-custom.html"
+        "label": "MLPERF06-BP01 Include human-in-the-loop monitoring",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf06-bp01.html"
       },
       {
-        "label": "Data and model quality monitoring with Amazon SageMaker Model Monitor",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+        "label": "Amazon A2I features",
+        "url": "https://aws.amazon.com/augmented-ai/features/"
+      },
+      {
+        "label": "AWS service availability updates（2026-06）",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
       }
     ],
-    "changes": ""
-  }
+    "changes": "保守モード（2026年7月30日から新規受付なし）の Amazon Augmented AI（A2I）を正解にしたサービス選択の問題から、人のレビューで信頼度の高い案件も無作為に抜き出す目的（モデルの監査）を問う、サービスに頼らない考え方の問題に書き直した。topic を変え、A2I・Ground Truth・Clarify・Model Monitor の選択肢をなくした。"
+  },
+  "choiceNotes": [
+    [
+      "A",
+      "無作為抽出は確認の件数を増やす取り組みで、件数や時間を減らすためのものではありません。"
+    ],
+    [
+      "B",
+      "人が確認した結果は再学習のデータとして生かすのが一般的で、無作為抽出の目的とも関係しません。"
+    ],
+    [
+      "C",
+      "抜き出して人が確認するのは推論の後なので、推論の処理や費用は変わりません。"
+    ],
+    [
+      "D",
+      "信頼度が高いのに誤っている案件を見つけ、人の判断と比べてモデル全体の精度を確かめられます。"
+    ]
+  ]
 }

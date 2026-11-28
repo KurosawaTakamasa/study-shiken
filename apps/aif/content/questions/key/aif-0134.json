@@ -1,9 +1,9 @@
 {
   "id": "aif-0134",
   "answer": [
-    "C"
+    "D"
   ],
-  "explanation": "Bedrock Agents では、アクショングループ（エージェントが実行できる操作のまとまり）に OpenAPI スキーマなどでAPIの仕様を定義し、実際の処理を AWS Lambda 関数で実行するのが一般的な構成です。エージェントは会話の内容から必要な操作を判断して呼び出します。ファインチューニングは知識やスタイルを学習させる手法で、リアルタイムのAPI呼び出しはできません。スクリーンショットの貼り付けではシステムを操作できません。Guardrails の拒否トピックは話題を制限する機能です。ポイント：Agents の『手足』はアクショングループ（API定義＋Lambda）。",
+  "explanation": "Amazon Bedrock AgentCore Gateway は、既存のAPIやAWS Lambda関数を、エージェントが使えるMCP（Model Context Protocol：エージェントとツールをつなぐ共通の決まり）のツールに変換して公開する機能です。OpenAPIの仕様書を登録すれば、エージェントは会話の内容から必要な操作を判断して在庫APIを呼び出せます。ファインチューニングは知識や文体をモデルに学ばせる手法で、その時点の在庫数をAPIで取りに行くことはできません。スクリーンショットの貼り付けでは、最新の在庫を自動で確かめられず、システムの操作もできません。ガードレールの拒否トピックは、指定した話題の応答を止める機能で、逆に在庫の話ができなくなります。ポイント：エージェントの「手足」となるツールは、AgentCore GatewayでAPIから作れる。",
   "origin": {
     "stock": "artifact-380",
     "originalId": "D3-024"
@@ -12,18 +12,40 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Define OpenAPI schemas for your agent's action groups in Amazon Bedrock",
-        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-api-schema.html"
+        "label": "Amazon Bedrock AgentCore Gateway",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html"
       },
       {
-        "label": "Automate tasks in your application using AI agents",
-        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html"
+        "label": "What is Amazon Bedrock AgentCore?",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
       },
       {
         "label": "Amazon Bedrock Agents Classic maintenance mode",
         "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+      },
+      {
+        "label": "Detect and filter harmful content by using Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
       }
     ],
-    "changes": ""
-  }
+    "changes": "保守モードのAmazon Bedrock Agents（Agents Classic）のアクショングループを正解にした問題を、Amazon Bedrock AgentCore GatewayでAPIをツールとして公開する問題に書き直し。問題文からAgentsの前提を外し、OpenAPIの仕様書がある条件を足した。"
+  },
+  "choiceNotes": [
+    [
+      "A",
+      "ファインチューニングは知識や文体を学ばせる手法。今の在庫数をAPIで取得することはできない。"
+    ],
+    [
+      "B",
+      "画面を貼り付けても最新の在庫は自動で取れず、APIの呼び出しにもならない。"
+    ],
+    [
+      "C",
+      "拒否トピックは指定した話題の応答を止める機能。在庫の話ができなくなる。"
+    ],
+    [
+      "D",
+      "正解。OpenAPIやLambdaをMCPのツールに変換し、エージェントから呼び出せるようにする。"
+    ]
+  ]
 }

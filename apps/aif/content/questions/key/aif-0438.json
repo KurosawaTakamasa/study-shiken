@@ -1,0 +1,52 @@
+{
+  "id": "aif-0438",
+  "answer": [
+    "B",
+    "E"
+  ],
+  "explanation": "(1) は、Amazon Bedrock の評価の LLM-as-a-judge（別のLLMに採点させる方法）を使います。用意した質問を候補のモデルに答えさせ、有害性（Harmfulness）やステレオタイプ（Stereotyping）などの組み込みの指標で採点できるため、リリース前の比較に向いています。(2) は、Amazon Bedrock Guardrails のコンテンツフィルターで、ヘイトや暴力などの有害な内容を、入力と出力のそれぞれでその場で検出してブロックできます。メタデータでの絞り込みは検索する文書を選ぶ機能で、有害性の評価やブロックはしません。CloudTrail はだれがいつAPIを呼んだかの記録で、回答の中身を評価・ブロックしません。プロビジョンドスループットは処理能力の確保であり、安全性とは関係しません。ポイント：リリース前は評価（Evaluations）で測り、本番は Guardrails で防ぐ。",
+  "choiceNotes": [
+    [
+      "A",
+      "メタデータでの絞り込みは検索対象の文書を選ぶ機能で、有害な内容の評価やブロックには使わない。"
+    ],
+    [
+      "B",
+      "正解。有害性やステレオタイプの指標で、候補のモデルの回答を採点して比べられる。"
+    ],
+    [
+      "C",
+      "CloudTrail はAPIの呼び出しの記録で、回答の内容が有害かどうかは評価もブロックもしない。"
+    ],
+    [
+      "D",
+      "プロビジョンドスループットは処理能力を確保するしくみで、安全性の対策ではない。"
+    ],
+    [
+      "E",
+      "正解。コンテンツフィルターで、有害な入力と出力をその場でブロックできる。"
+    ]
+  ],
+  "origin": {
+    "stock": "new-2026-11-28",
+    "originalId": ""
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Evaluate model performance using another LLM as a judge - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html"
+      },
+      {
+        "label": "Use metrics to understand model performance - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html"
+      },
+      {
+        "label": "Block harmful words and conversations with content filters - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-content-filters.html"
+      }
+    ],
+    "changes": ""
+  }
+}

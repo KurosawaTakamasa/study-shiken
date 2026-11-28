@@ -5,12 +5,12 @@
   "topic": "Amazon Nova のモデルの選択",
   "level": "basic",
   "status": "draft",
-  "question": "ある企業は、Amazon Bedrock で AWS が提供する基盤モデル Amazon Nova の採用を検討している。次の3つの要件それぞれに選ぶモデルの組み合わせとして、最も適切なものはどれか。(1) 大量のテキストの分類を、低コストかつ低遅延で処理したい。(2) テキストや画像の入力から、マーケティング用の高品質な画像を生成したい。(3) テキストや画像の入力から、短いプロモーション動画を生成したい。",
+  "question": "ある企業は、Amazon Bedrock で AWS が提供する基盤モデル Amazon Nova の採用を検討している。次の3つの要件それぞれに選ぶモデルの組み合わせとして、最も適切なものはどれか。(1) 大量のテキストの分類を、低コストかつ低遅延で処理したい。(2) コールセンターで、利用者と音声でリアルタイムに会話する音声エージェントを作りたい。(3) 製品の画像・動画・説明文をまとめて意味で検索できるように、ベクトル（埋め込み）に変換したい。",
   "choices": [
-    "(1) Amazon Nova Micro　(2) Amazon Nova Canvas　(3) Amazon Nova Reel",
-    "(1) Amazon Nova Reel　(2) Amazon Nova Micro　(3) Amazon Nova Canvas",
-    "(1) Amazon Titan Embeddings　(2) Amazon Transcribe　(3) Amazon Polly",
-    "(1) Amazon Nova Canvas　(2) Amazon Comprehend　(3) Amazon Rekognition"
+    "(1) Amazon Nova 2 Sonic　(2) Amazon Nova Multimodal Embeddings　(3) Amazon Nova Micro",
+    "(1) Amazon Nova Micro　(2) Amazon Nova 2 Sonic　(3) Amazon Nova Multimodal Embeddings",
+    "(1) Amazon Titan Text Embeddings V2　(2) Amazon Translate　(3) Amazon Polly",
+    "(1) Amazon Nova Multimodal Embeddings　(2) Amazon Comprehend　(3) Amazon Rekognition"
   ],
   "answerCount": 1
 }

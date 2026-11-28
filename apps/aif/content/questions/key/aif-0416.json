@@ -1,0 +1,47 @@
+{
+  "id": "aif-0416",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AgentCore Memory には、1つの会話の流れを保つ短期メモリと、会話から利用者の好みや事実、要約などを取り出して、セッション（ひと続きの会話）をまたいで保持する長期メモリがあります。別の日の会話でも好みを生かしたいので、長期メモリが合います。Code Interpreter はエージェントが書いたコードを隔離された環境で実行する機能で、好みを覚える機能ではありません。ガードレールは有害な内容や機密情報の入出力を防ぐしくみで、記憶とは関係がありません。Observability はエージェントの動きをトレース（処理の流れの記録）や指標で監視する機能です。ポイント：会話をまたいで利用者の好みを覚えさせる＝AgentCore Memory の長期メモリ。",
+  "choiceNotes": [
+    [
+      "A",
+      "コードを隔離された環境で実行する機能で、利用者の好みは保持しない。"
+    ],
+    [
+      "B",
+      "正解。会話から好みなどを取り出し、セッションをまたいで保持する。"
+    ],
+    [
+      "C",
+      "有害な内容や機密情報を防ぐしくみで、記憶の機能ではない。"
+    ],
+    [
+      "D",
+      "トレースや指標で動きを監視する機能で、好みは覚えない。"
+    ]
+  ],
+  "origin": {
+    "stock": "new-2026-11-28",
+    "originalId": ""
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "AgentCore Memory (console help panel)",
+        "url": "https://docs.aws.amazon.com/help-panel/bedrock-agentcore/latest/console/hp-memory-overview.html"
+      },
+      {
+        "label": "Use short-term memory",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/using-memory-short-term.html"
+      },
+      {
+        "label": "What is Amazon Bedrock AgentCore?",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+      }
+    ],
+    "changes": ""
+  }
+}

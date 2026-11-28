@@ -1,9 +1,9 @@
 {
   "id": "aif-0135",
   "answer": [
-    "A"
+    "B"
   ],
-  "explanation": "Bedrock Agents には、文書を検索するナレッジベースと、APIを実行するアクショングループの両方を関連付けられます。これにより、規程の参照（RAG）とチケット作成（API呼び出し）を1つのエージェントで組み合わせて実行できます。Knowledge Bases 単体は検索と回答生成が中心で、外部システムの操作はできません。継続事前学習は高コストで、自動化の要件も満たしません。Guardrails は安全対策の機能であり、手続き案内には使いません。ポイント：『調べて（KB）、動く（アクショングループ）』が Agents の基本形。",
+  "explanation": "Strands Agents は、AWSが公開しているオープンソースのAIエージェント用SDK（開発キット）です。エージェントにツールを持たせると、モデルが相談の内容から必要なツールを選んで実行します。ナレッジベースを検索するツールで規程を調べ（RAG）、チケットAPIを呼ぶツールで手続きを進めることで、1つのエージェントで両方をこなせます。作ったエージェントは Amazon Bedrock AgentCore で本番運用することもできます。ナレッジベース単体は検索と回答の生成が中心で、外部システムでチケットを作る操作はできません。継続事前学習は費用が大きく、チケット作成の自動化という要件も満たしません。ガードレールの単語フィルターは指定した語を含む入出力を止める安全対策で、手続きを案内する機能ではありません。ポイント：「調べる（ナレッジベース）」と「動く（API）」をツールとしてエージェントに持たせる。",
   "origin": {
     "stock": "artifact-380",
     "originalId": "D3-025"
@@ -12,14 +12,48 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Automate tasks in your application using AI agents",
-        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html"
+        "label": "Introducing Strands Agents, an Open Source AI Agents SDK",
+        "url": "https://aws.amazon.com/blogs/opensource/introducing-strands-agents-an-open-source-ai-agents-sdk/"
+      },
+      {
+        "label": "Strands Agents - Get started",
+        "url": "https://strandsagents.com/docs/user-guide/sdk/quickstart/overview/"
+      },
+      {
+        "label": "Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+      },
+      {
+        "label": "What is Amazon Bedrock AgentCore?",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
       },
       {
         "label": "Amazon Bedrock Agents Classic maintenance mode",
         "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+      },
+      {
+        "label": "Detect and filter harmful content by using Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
       }
     ],
-    "changes": ""
-  }
+    "changes": "保守モードのAmazon Bedrock Agents（Agents Classic）にナレッジベースとアクショングループを関連付ける問題を、Strands Agentsのエージェントにナレッジベースの検索とチケットAPIをツールとして持たせる問題に書き直し。規程がナレッジベースに取り込み済みという条件を足した。"
+  },
+  "choiceNotes": [
+    [
+      "A",
+      "ナレッジベースは検索と回答の生成が中心で、APIを呼んでチケットを作ることはできない。"
+    ],
+    [
+      "B",
+      "正解。検索とAPI呼び出しをツールとして持たせれば、モデルが必要に応じて使い分ける。"
+    ],
+    [
+      "C",
+      "継続事前学習は費用が大きく、チケット作成の自動化の要件も満たさない。"
+    ],
+    [
+      "D",
+      "単語フィルターは指定した語を含む入出力を止める安全対策で、案内文を作る機能ではない。"
+    ]
+  ]
 }

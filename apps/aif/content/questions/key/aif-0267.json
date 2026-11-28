@@ -1,9 +1,9 @@
 {
   "id": "aif-0267",
   "answer": [
-    "B"
+    "D"
   ],
-  "explanation": "SageMaker Model Monitor は、学習データから作ったベースライン（基準となる統計値）と本番の入力データを定期的に比較し、ずれ（データドリフト）を検知すると CloudWatch のアラームなどで知らせることができます。Clarify の学習前バイアス分析は一度きりの分析で、本番データの継続監視という条件を満たしません。CloudWatch の CPU 使用率や遅延はインフラの状態を表すもので、データの中身の変化は分かりません。CloudTrail は誰がどのAPIを呼んだかの記録で、データの統計的な性質は監視しません。ポイント：本番データの中身の変化を継続監視＝Model Monitor、インフラの数値＝CloudWatch、操作履歴＝CloudTrail。",
+  "explanation": "エンドポイントのデータキャプチャ（推論の入力と出力を S3 に保存する機能）で本番の入力をためておき、学習データから作ったベースライン（基準となる統計値）と比べる処理を EventBridge などで定期実行すれば、ずれ（データドリフト）が閾値を超えたときに Amazon SNS や CloudWatch のアラームで知らせることができます。学習前に一度だけ確認する方法は、本番で後から起きる変化を継続して見るという条件を満たしません。CloudWatch の CPU 使用率や遅延はインフラの状態を表す数値で、入力データの中身の変化は分かりません。CloudTrail はだれがどの API を呼んだかの記録で、データの統計的な性質は監視しません。なお、以前この用途に使われた SageMaker Model Monitor は 2026-07-30 から新しい利用者を受け付けていません。ポイント：本番データの中身の変化＝本番の入力をためて基準の統計と定期的に比べる、インフラの数値＝CloudWatch、操作履歴＝CloudTrail。",
   "origin": {
     "stock": "artifact-380",
     "originalId": "H1-017"
@@ -12,18 +12,40 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Data quality (SageMaker Model Monitor)",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-data-quality.html"
-      },
-      {
         "label": "Amazon SageMaker Model Monitor availability change",
         "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
       },
       {
-        "label": "Fairness, model explainability and bias detection with SageMaker Clarify",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
+        "label": "Data capture for inference on HyperPod (SageMaker AI endpoint capture)",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-model-deployment-data-capture.html"
+      },
+      {
+        "label": "AWS service availability updates (2026-06)",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+      },
+      {
+        "label": "AIF-C01 In-Scope AWS Services",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
       }
     ],
-    "changes": ""
-  }
+    "changes": "保守モードの SageMaker Model Monitor を正解にしていたので、データキャプチャで本番の入力をため、学習時の統計と定期的に比べる仕組み（AWS が Model Monitor の代わりとして示す構成）に書き直し。保守モードの Clarify を使った誤りの選択肢は、学習前に一度だけ確認する案に変更。正解の記号を B から D に。"
+  },
+  "choiceNotes": [
+    [
+      "A",
+      "一度きりの確認で、本番で後から起きる分布の変化は検知できない。"
+    ],
+    [
+      "B",
+      "CPU 使用率や遅延はインフラの状態で、入力データの統計の変化は分からない。"
+    ],
+    [
+      "C",
+      "CloudTrail は API 操作の記録で、データの中身は監視しない。"
+    ],
+    [
+      "D",
+      "正解。本番の入力をデータキャプチャで S3 にため、ベースラインと定期的に比べて、ずれを通知する。"
+    ]
+  ]
 }

@@ -1,9 +1,9 @@
 {
   "id": "aif-0288",
   "answer": [
-    "A"
+    "C"
   ],
-  "explanation": "LLM は膨大なパラメータを持つため内部の判断過程を説明しにくく、解釈可能性（モデルがなぜその結果を出したかを人が理解できる度合い）が低いという限界があります。決定木や線形モデルなど解釈しやすいモデルで判定し、Amazon SageMaker Clarify の特徴量の寄与度（SHAP 値など）で申込者ごとの影響を示せば、要件を満たせます。LLM に理由を文章で書かせても、それはもっともらしい説明文であり、実際に内部でどの要素が効いたかを示す保証はありません。temperature を0にすると結果の再現性は上がりますが、なぜその判定になったかは説明できません。規程の出典を示すのは根拠の追跡には役立ちますが、各要素の影響度は示せません。ポイント：「影響度の説明が必須」なら、LLM ではなく解釈しやすいモデル＋Clarify。",
+  "explanation": "LLM は膨大なパラメータを持つため内部の判断過程を説明しにくく、解釈可能性（モデルがなぜその結果を出したかを人が理解できる度合い）が低いという限界があります。決定木や線形モデルなど解釈しやすいモデルで判定し、SHAP 値（各特徴量が個々の予測をどれだけ押し上げ・押し下げたかを示す値）などで申込者ごとの影響を示せば、要件を満たせます。LLM に理由を文章で書かせても、それはもっともらしい説明文であり、実際に内部でどの要素が効いたかを示す保証はありません。temperature を0にすると結果の再現性は上がりますが、なぜその判定になったかは説明できません。規程の出典を示すのは根拠の追跡には役立ちますが、各要素の影響度は示せません。ポイント：「影響度の説明が必須」なら、LLM ではなく解釈しやすいモデル＋特徴量の寄与の提示。",
   "origin": {
     "stock": "artifact-380",
     "originalId": "H2-012"
@@ -12,14 +12,36 @@
     "checked": "2026-11-28",
     "sources": [
       {
-        "label": "Feature Attributions that Use Shapley Values",
-        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-shapley-values.html"
+        "label": "Local interpretability - AWS Prescriptive Guidance",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/ml-model-interpretability/local.html"
+      },
+      {
+        "label": "Clarify availability change",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
       },
       {
         "label": "Inference request parameters and response fields for foundation models",
         "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
       }
     ],
-    "changes": "サービス名を公式表記の「Amazon SageMaker Clarify」にそろえた。"
-  }
+    "changes": "保守モードの Amazon SageMaker Clarify を正解から外し、サービスに頼らない「解釈しやすいモデル＋SHAP 値などの特徴量の寄与」の考え方に書き直し。正解の記号を A から C に。Knowledge Bases の表記を「Amazon Bedrock のナレッジベース」に。"
+  },
+  "choiceNotes": [
+    [
+      "A",
+      "生成された理由はもっともらしい文章で、実際の判断過程を表す保証がない。"
+    ],
+    [
+      "B",
+      "再現性は上がるが、なぜその判定になったかは説明できない。"
+    ],
+    [
+      "C",
+      "解釈しやすいモデルと特徴量の寄与で、申込者ごとに影響度を説明できる。"
+    ],
+    [
+      "D",
+      "参照した規程は示せるが、各要素がどの程度効いたかは示せない。"
+    ]
+  ]
 }

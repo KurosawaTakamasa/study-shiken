@@ -1,0 +1,17 @@
+{
+  "id": "aif-0419",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "Code Interpreter と Browser の使い分け",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある商社は、仕入れ担当者を手伝うAIエージェントを作っている。エージェントには次の2つの作業をさせたい。（1）担当者がアップロードした売上のCSVファイルを、エージェント自身が書いたPythonのコードで集計し、グラフを作る。このコードは、ほかのシステムから切り離された安全な環境で実行したい。（2）APIが用意されていない取引先のWebサイトの画面を操作し、フォームに注文番号を入力して納期の情報を取り出す。2つの作業に使う機能として、適切なものはどれか。（2つ選択）",
+  "choices": [
+    "Amazon Bedrock AgentCore Code Interpreter",
+    "Amazon Bedrock AgentCore Memory",
+    "Amazon Bedrock AgentCore Identity",
+    "Amazon Bedrock AgentCore Browser",
+    "Amazon Bedrock AgentCore Gateway"
+  ],
+  "answerCount": 2
+}

@@ -1,0 +1,52 @@
+{
+  "id": "aif-0429",
+  "answer": [
+    "A",
+    "D"
+  ],
+  "explanation": "生成AIは、もっともらしいが誤った内容を出力するハルシネーションを起こすことがあり、コードでも不具合や脆弱性（攻撃に悪用される弱点）が入るおそれがあります。そのため、生成されたコードは人がレビューしてから取り込み、結果の責任は使う側が持つ前提で運用します。また、AIが存在しないパッケージや確認されていないパッケージのインストールを提案することがあり、確かめずに実行するとマルウェアを取り込む危険があるため、実在と信頼性の確認が必要です。AIが作ったテストに合格しても、テスト自体が要件を正しく確かめているとは限らないので、人の確認を省く理由にはなりません。学習データにも誤りや古いコードが含まれるため、脆弱性が入らないとは言えません。認証情報をソースコードに直接書くと漏えいの原因になります。ポイント：AIが書いたコードも「人がレビューし、パッケージを確かめ、責任は使う側」が基本。",
+  "choiceNotes": [
+    [
+      "A",
+      "正解。生成コードは人がレビューし、責任は利用者側が負う。"
+    ],
+    [
+      "B",
+      "AIが作ったテストの合格だけでは、人の確認を省けない。"
+    ],
+    [
+      "C",
+      "学習データにも誤りがあり、ハルシネーションで脆弱性が入ることもある。"
+    ],
+    [
+      "D",
+      "正解。存在しない・悪意あるパッケージを取り込む危険を避ける。"
+    ],
+    [
+      "E",
+      "認証情報をコードに書くと漏えいの原因になる。"
+    ]
+  ],
+  "origin": {
+    "stock": "new-2026-11-28",
+    "originalId": ""
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What Are AI Hallucinations?",
+        "url": "https://aws.amazon.com/what-is/ai-hallucinations/"
+      },
+      {
+        "label": "Balancing speed and safety: A control framework for AI coding agents（AWS Security Blog）",
+        "url": "https://aws.amazon.com/blogs/security/balancing-speed-and-safety-a-control-framework-for-ai-coding-agents/"
+      },
+      {
+        "label": "Kiro in AWS GovCloud (US)",
+        "url": "https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-kiro.html"
+      }
+    ],
+    "changes": ""
+  }
+}

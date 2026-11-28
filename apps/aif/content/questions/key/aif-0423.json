@@ -1,0 +1,51 @@
+{
+  "id": "aif-0423",
+  "answer": [
+    "A"
+  ],
+  "explanation": "この処理は、メール1通ごとにモデルへ1回指示を出して答えを受け取れば終わり、ツールを使い分けたり手順を自分で考えたりする必要がありません。このような場合は、すでにある Lambda の関数から Converse API（Bedrock のさまざまなモデルを同じ書き方で呼び出せるAPI）でモデルを呼び出すのが、いちばん部品が少なく済みます。AgentCore Runtime・Gateway・Memory は、長い処理やツールの呼び出し、会話の記憶が必要なエージェントを動かすためのもので、この処理には不要な部品が増えるだけです。SageMaker AI でモデルを一から学習させるには大量の学習データと手間がかかり、基盤モデルで十分にできる分類と要約には過剰です。AgentCore Browser はWebの画面を操作する機能で、本文がすでに手元にあるメールの処理には必要ありません。ポイント：モデルを1回呼べば終わる処理は、エージェントにせず Lambda などから直接モデルを呼び出せばよい。",
+  "choiceNotes": [
+    [
+      "A",
+      "正解。既存の Lambda から1回モデルを呼ぶだけで済み、部品が増えない。"
+    ],
+    [
+      "B",
+      "ツールの呼び出しも記憶も要らない処理に、エージェント用の部品を増やすだけになる。"
+    ],
+    [
+      "C",
+      "一から学習させるには大量のデータと手間が必要で、基盤モデルでできる処理には過剰。"
+    ],
+    [
+      "D",
+      "Browser はWebの画面を操作する機能。本文が手元にあるメールには必要ない。"
+    ]
+  ],
+  "origin": {
+    "stock": "new-2026-11-28",
+    "originalId": ""
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Inference using Converse API",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html"
+      },
+      {
+        "label": "What is Amazon Bedrock AgentCore?",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+      },
+      {
+        "label": "Serverless solution to summarize text using Amazon Bedrock Converse API in .NET - AWS Blog",
+        "url": "https://aws.amazon.com/blogs/dotnet/serverless-solution-to-summarize-text-using-amazon-bedrock-converse-api-in-net/"
+      },
+      {
+        "label": "Interact with web applications using Amazon Bedrock AgentCore Browser",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html"
+      }
+    ],
+    "changes": ""
+  }
+}

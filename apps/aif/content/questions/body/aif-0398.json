@@ -2,14 +2,14 @@
   "id": "aif-0398",
   "exam": "aif",
   "domain": 2,
-  "topic": "Amazon Q Business と Amazon Q Apps",
+  "topic": "AWS Quick（社内データの対話とノーコードの自動化）",
   "level": "basic",
   "status": "draft",
-  "question": "ある企業は、社内規程や Google Drive、Slack、Microsoft SharePoint に分散した社内データをもとに社員が質問でき、さらに社員自身がプログラムを書かずに業務用の小さなAIアプリを作って共有できる、フルマネージドの社内向け生成AIアシスタントをすぐに導入したいと考えている。最も適切なサービスはどれか。",
+  "question": "ある企業は、Google Drive や Microsoft SharePoint に分散した社内文書をもとに社員が自然な文章で質問でき、さらに社員自身がプログラムを書かずに定型業務を自動化するワークフローを作ってチームで共有できる、フルマネージドの社内向けAIアシスタントをすぐに導入したいと考えている。最も適切なサービスはどれか。",
   "choices": [
-    "Amazon Q Business",
     "Amazon SageMaker Canvas",
     "AWS Transform",
+    "AWS Quick",
     "Amazon Rekognition"
   ],
   "answerCount": 1

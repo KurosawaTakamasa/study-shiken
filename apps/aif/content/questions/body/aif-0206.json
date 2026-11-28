@@ -2,15 +2,15 @@
   "id": "aif-0206",
   "exam": "aif",
   "domain": 4,
-  "topic": "Amazon A2I",
+  "topic": "Human-in-the-loop（信頼度による人のレビュー）",
   "level": "basic",
   "status": "draft",
-  "question": "ある保険会社が Amazon Textract で請求書類から情報を抽出している。抽出結果の信頼度スコアが低い場合だけ、担当者がその内容を確認・修正するワークフローを組み込みたい。最も適切なサービスはどれか。",
+  "question": "ある保険会社は、Amazon Textract で請求書類から項目を抽出している。抽出の誤りは支払いに影響するため人の確認を取り入れたいが、担当者の人数が少なく、すべての書類を確認する余裕はない。最も適切な設計はどれか。",
   "choices": [
-    "Amazon SageMaker Clarify",
-    "Amazon SageMaker Model Monitor",
-    "Amazon Augmented AI（Amazon A2I）",
-    "Amazon SageMaker JumpStart"
+    "抽出結果はすべて担当者が確認して入力し直し、Textract の結果は参考としてだけ使う",
+    "信頼度スコアにかかわらず抽出結果をすべて自動で確定し、誤りは顧客からの問い合わせで直す",
+    "信頼度スコアが低い書類は自動で受付対象から外し、その請求は処理しないで終える",
+    "項目ごとの信頼度スコアにしきい値を決め、それ以上は自動で確定し、未満のものだけ担当者が確認・修正する"
   ],
   "answerCount": 1
 }

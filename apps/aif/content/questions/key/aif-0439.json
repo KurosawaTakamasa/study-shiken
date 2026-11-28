@@ -1,0 +1,43 @@
+{
+  "id": "aif-0439",
+  "answer": [
+    "D"
+  ],
+  "explanation": "IAMポリシーでは、bedrock:GuardrailIdentifier という条件キー（ポリシーを適用する条件を表す項目）を使うと、InvokeModel や Converse などの推論の呼び出しで、指定したガードレールが付いていないリクエストを拒否できます。AWS が呼び出しの時点で判定するため、アプリケーション側のコードに漏れがあっても実行前に止められます。規約とコードレビューは人の確認に頼るため、見落としがあれば呼び出しが通ってしまいます。CloudTrail での記録は後から見つける発見的な対策で、実行前には止められません。拒否トピックはガードレールが付いた呼び出しの中で特定の話題を断る機能で、ガードレールを付けない呼び出しにはそもそも働きません。ポイント：ガードレールの使用を組織として強制するなら、IAMの条件キー bedrock:GuardrailIdentifier。",
+  "choiceNotes": [
+    [
+      "A",
+      "規約とレビューは人の確認に頼るため、漏れがあれば呼び出しが通り、確実な強制にならない。"
+    ],
+    [
+      "B",
+      "CloudTrail は後から調べるための記録で、ガードレールのない呼び出しを実行前に拒否できない。"
+    ],
+    [
+      "C",
+      "拒否トピックはガードレールを付けた呼び出しにだけ働き、ガードレールのない呼び出しは止められない。"
+    ],
+    [
+      "D",
+      "正解。条件キーで、承認済みのガードレールを指定しない推論の呼び出しを拒否できる。"
+    ]
+  ],
+  "origin": {
+    "stock": "new-2026-11-28",
+    "originalId": ""
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Enforce the use of specific guardrails in model inference requests - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-permissions-id.html"
+      },
+      {
+        "label": "Amazon Bedrock Guardrails announces IAM Policy-based enforcement to deliver safe AI interactions",
+        "url": "https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-guardrails-announces-iam-policy-based-enforcement-to-deliver-safe-ai-interactions/"
+      }
+    ],
+    "changes": ""
+  }
+}

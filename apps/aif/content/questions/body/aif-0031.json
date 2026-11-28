@@ -2,14 +2,14 @@
   "id": "aif-0031",
   "exam": "aif",
   "domain": 1,
-  "topic": "Amazon Kendra",
+  "topic": "Amazon Bedrock のナレッジベース（RAG）",
   "level": "basic",
   "status": "draft",
-  "question": "ある大企業では、社内規程や手順書がファイルサーバーやSharePointなど複数の場所に散らばっている。社員が「出張旅費の上限はいくら？」のような自然な文章で質問すると、関連する文書の該当箇所を探して示してくれる仕組みを作りたい。最も適切なAWSサービスはどれか。",
+  "question": "ある大企業では、社内規程や手順書が Amazon S3 や SharePoint など複数の場所に散らばっている。社員が「出張旅費の上限はいくら？」のような自然な文章で質問すると、関連する文書の内容をもとに回答し、根拠となった文書も示してくれる仕組みを作りたい。最も適切なものはどれか。",
   "choices": [
     "Amazon Comprehend",
-    "Amazon Kendra",
     "Amazon Textract",
+    "Amazon Bedrock Knowledge Bases",
     "Amazon Translate"
   ],
   "answerCount": 1

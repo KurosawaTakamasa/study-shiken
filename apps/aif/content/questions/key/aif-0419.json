@@ -1,0 +1,52 @@
+{
+  "id": "aif-0419",
+  "answer": [
+    "A",
+    "D"
+  ],
+  "explanation": "（1）には Code Interpreter が合います。エージェントが書いたコードを、ほかの処理から隔離されたサンドボックス（安全に切り離された実行環境）で実行でき、pandas などのデータ分析のライブラリでCSVの集計やグラフの作成ができます。（2）には Browser が合います。クラウド上の隔離されたブラウザで、エージェントがWebサイトの移動やフォームへの入力、情報の取り出しを行えるので、APIのないサイトでも操作できます。Gateway は既存のAPIや Lambda 関数をツールとして公開する機能なので、APIのない取引先のサイトには使えません。Memory は会話の内容や好みを覚える機能、Identity は外部サービスへのアクセスに使う認証情報を管理する機能で、コードの実行や画面の操作そのものは行いません。ポイント：コードを安全に実行する＝Code Interpreter、APIのないWebサイトを操作する＝Browser。",
+  "choiceNotes": [
+    [
+      "A",
+      "正解。エージェントが書いたコードを隔離されたサンドボックスで実行できる。"
+    ],
+    [
+      "B",
+      "会話の内容や好みを覚える機能で、コードの実行や画面の操作はしない。"
+    ],
+    [
+      "C",
+      "認証情報を管理する機能で、コードの実行や画面の操作そのものはしない。"
+    ],
+    [
+      "D",
+      "正解。隔離されたブラウザで、Webサイトの操作やフォームへの入力ができる。"
+    ],
+    [
+      "E",
+      "既存のAPIなどをツールにする機能で、APIのないサイトには使えない。"
+    ]
+  ],
+  "origin": {
+    "stock": "new-2026-11-28",
+    "originalId": ""
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Execute code and analyze data using Amazon Bedrock AgentCore Code Interpreter",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html"
+      },
+      {
+        "label": "Interact with web applications using Amazon Bedrock AgentCore Browser",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html"
+      },
+      {
+        "label": "What is Amazon Bedrock AgentCore?",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+      }
+    ],
+    "changes": ""
+  }
+}

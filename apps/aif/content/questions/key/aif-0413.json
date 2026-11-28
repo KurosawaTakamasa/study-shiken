@@ -1,13 +1,13 @@
 {
   "id": "aif-0413",
   "answer": [
-    "C"
+    "D"
   ],
-  "explanation": "AWS Artifact は、AWS 自身が受けた第三者監査のレポート（SOC レポートや ISO 認証など）をダウンロードできるサービスなので①に合います。AWS Config は、自社のリソースの設定を記録し、ルールに沿っているかを継続的に評価するサービスなので②に合います。AWS Audit Manager は、監査に必要な証拠を自動で集めてレポートにまとめるサービスなので③に合います。Audit Manager と Artifact を入れ替えた組み合わせや、Config と Artifact を入れ替えた組み合わせは、役割が逆になっています。AWS CloudTrail は API の呼び出し履歴の記録、AWS Trusted Advisor はベストプラクティスに沿っているかの推奨事項を示すサービスで、設定ルールの継続的な評価や監査の証拠の取りまとめには向きません。なお、AWS Audit Manager は 2026年4月30日から新しいアカウントでは使い始められなくなり（既存の利用者は引き続き使えます）、AWS では AWS Config のコンフォーマンスパックの利用も案内されていますが、試験では「監査の証拠を自動で集めるサービス」として押さえておきます。ポイント：AWS 自身のレポートは Artifact、自社の設定の評価は Config、監査の証拠集めは Audit Manager。",
+  "explanation": "AWS Artifact は、AWS 自身が受けた第三者監査のレポート（SOC レポートや ISO 認証など）をダウンロードできるサービスなので①に合います。AWS Config は、自社のリソースの設定を記録し、ルールに沿っているかを継続的に評価するサービスなので②に合います。AWS CloudTrail は、AWS の API の呼び出しをイベントとして記録するサービスで、Amazon Bedrock の呼び出しについても、だれが、いつ、どの IP アドレスから行ったかを確認できるので③に合います。CloudTrail と Config を入れ替えた組み合わせや、Config と Artifact を入れ替えた組み合わせは、役割が逆になっています。AWS Trusted Advisor はベストプラクティスに沿っているかの推奨事項を示すサービス、Amazon CloudWatch はメトリクス（性能などの数値）やログを監視するサービスで、社内ルールに沿った設定の継続的な評価や、API の呼び出し履歴の記録そのものには向きません。ポイント：AWS 自身のレポートは Artifact、自社の設定の評価は Config、API の呼び出し履歴は CloudTrail。",
   "choiceNotes": [
     [
       "A",
-      "Audit Manager と Artifact の役割が逆になっています。"
+      "CloudTrail と Config の役割が逆になっています。"
     ],
     [
       "B",
@@ -15,11 +15,11 @@
     ],
     [
       "C",
-      "正解です。Artifact で AWS のレポートを入手し、Config で設定を評価し、Audit Manager で証拠を集めます。"
+      "Trusted Advisor は推奨事項の提示、CloudWatch はメトリクスやログの監視で、②③の目的とは異なります。"
     ],
     [
       "D",
-      "CloudTrail は API の呼び出し履歴、Trusted Advisor は推奨事項の提示で、②③の目的とは異なります。"
+      "正解です。Artifact で AWS のレポートを入手し、Config で設定を評価し、CloudTrail で API の呼び出しを記録します。"
     ]
   ],
   "overlapWith": [
@@ -33,6 +33,10 @@
     "checked": "2026-11-28",
     "sources": [
       {
+        "label": "AWS Certified AI Practitioner：In-Scope AWS Services",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
+      },
+      {
         "label": "AWS Artifact - AWS Financial Services Guidance",
         "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-financial-services-guidance-australia/aws-artifact.html"
       },
@@ -41,14 +45,14 @@
         "url": "https://aws.amazon.com/config/faqs/"
       },
       {
-        "label": "What is AWS Audit Manager?",
-        "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html"
+        "label": "Monitor Amazon Bedrock API calls using CloudTrail",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html"
       },
       {
         "label": "AWS Audit Manager availability change",
         "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html"
       }
     ],
-    "changes": "AWS Audit Manager が 2026年4月30日から新規の利用者に開かれていない（メンテナンスモード）ことを解説に補足した。"
+    "changes": "保守モードで出題範囲にない AWS Audit Manager を正解の一部にしていたので、③を「Amazon Bedrock の API の呼び出しの記録」に変え、範囲内の AWS CloudTrail に書き直した。誤りの選択肢を組み直し（Trusted Advisor・CloudWatch を使用）、正解の位置を C から D に変えた。"
   }
 }

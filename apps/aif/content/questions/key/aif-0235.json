@@ -1,9 +1,9 @@
 {
   "id": "aif-0235",
   "answer": [
-    "A"
+    "C"
   ],
-  "explanation": "AWS Audit Manager は、自社の AWS 利用状況から監査用の証拠を継続的に自動収集し、フレームワーク（業界標準や規制に対応した管理策の集まり）に沿って監査対応レポートを作成しやすくするサービスです。AWS Artifact は AWS 自身のコンプライアンスレポートを入手する場所で、自社環境の証拠は集めません。Inspector は脆弱性スキャン、Trusted Advisor はベストプラクティスの推奨です。なお、AWS Audit Manager は2026年4月30日からメンテナンスモードに移り、新しいアカウントでは使い始められなくなりました（すでに使っている利用者は引き続き使えます）。AWS は代わりの手段として AWS Config のコンフォーマンスパックを案内しています。ポイント：「自社の監査証拠を集める」→Audit Manager。",
+  "explanation": "AWS Config は、AWS リソースの設定を継続的に記録し、Config ルールで望ましい設定に沿っているかを自動で評価するサービスです。コンフォーマンスパック（Config ルールと修復の処理をまとめて配置できるもの）には HIPAA、NIST、PCI DSS などの枠組みに合わせたテンプレートがあり、リソースごとの準拠状況や準拠の履歴を確認できます。AWS Artifact は AWS 自身のコンプライアンスレポートを入手する場所で、自社のリソースは評価しません。Inspector はワークロードのソフトウェアの脆弱性などを調べるサービスです。Trusted Advisor はコストやセキュリティなどのベストプラクティスに沿った推奨を示しますが、業界標準の管理策ごとに準拠の記録を残すしくみではありません。なお、以前この用途で使われた AWS Audit Manager は2026年4月30日から新しいアカウントで使い始められなくなり、AWS は代わりに Config のコンフォーマンスパックを案内しています。ポイント：「自社のリソース設定が基準に沿っているかを継続的に評価・記録」→AWS Config。",
   "origin": {
     "stock": "artifact-380",
     "originalId": "D5-020"
@@ -12,14 +12,44 @@
     "checked": "2026-11-28",
     "sources": [
       {
+        "label": "Conformance Packs for AWS Config",
+        "url": "https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html"
+      },
+      {
         "label": "AWS Audit Manager availability change",
         "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html"
       },
       {
-        "label": "AWS Service Availability Updates（What's New、2026年3月）",
-        "url": "https://aws.amazon.com/about-aws/whats-new/2026/03/aws-service-availability/"
+        "label": "What is AWS Artifact?",
+        "url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      },
+      {
+        "label": "What is Amazon Inspector?",
+        "url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      },
+      {
+        "label": "AWS Certified AI Practitioner (AIF-C01) In-Scope AWS Services",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
       }
     ],
-    "changes": "解説の末尾に、AWS Audit Manager が2026年4月30日からメンテナンスモード（新規の利用開始不可）になったことの補足を追加。"
-  }
+    "changes": "保守モードの AWS Audit Manager（出題範囲外）を正解にした問題から、今の出題範囲の AWS Config（コンフォーマンスパック）を正解にする問題に書き直した。問題文を「設定の準拠状況の評価と記録」に合わせ、選択肢から Audit Manager を外し、解説・choiceNotes を作り直した。正解を A から C に変更した。"
+  },
+  "choiceNotes": [
+    [
+      "A",
+      "AWS Artifact は AWS 自身の監査レポートや契約書を入手する場所で、自社のリソースの設定は評価しない。"
+    ],
+    [
+      "B",
+      "Amazon Inspector はソフトウェアの脆弱性や意図しないネットワークへの公開を調べるサービスで、管理策ごとの準拠を記録するものではない。"
+    ],
+    [
+      "C",
+      "正解。Config ルールとコンフォーマンスパックで、リソース設定の準拠状況を継続的に評価し、履歴を残せる。"
+    ],
+    [
+      "D",
+      "Trusted Advisor はベストプラクティスに沿った推奨を示すが、業界標準の管理策ごとに準拠の記録を残すしくみではない。"
+    ]
+  ]
 }
