@@ -1,0 +1,47 @@
+/*
+  ================================================================
+  アプリ全体の基本の見た目
+  ================================================================
+  Tailwind CSS v4 を読み込み、アプリで使う色を「テーマ」として登録します。
+
+  @theme に --color-navy のように書くと、Tailwind のクラス（text-navy、bg-navy、border-navy など）が
+  使えるようになり、CSS の中でも var(--color-navy) として使えます。
+  色は基本情報のアプリ（apps/fe）と同じにしています（同じ「スタディしけん」のサイトとして見た目をそろえるため。MX-4 で packages/ui にまとめる）。
+
+  画面の暗い表示（ダークモード）には、今は対応しません。
+  本番の CBT と同じく、白い紙に黒い文字の見た目で練習できるようにするためです。
+*/
+
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #1f3a68; /*   見出し・ボタンなどの基本の色 */
+  --color-navy2: #2c4f8a; /*  基本の色の、少し明るい色（ボタンにマウスを乗せたときなど） */
+  --color-line: #c9d1dc; /*   枠線 */
+  --color-bg: #eef1f5; /*     画面の背景 */
+  --color-paper: #ffffff; /*  問題用紙の背景 */
+  --color-ink: #1a1a1a; /*    文字 */
+  --color-sub: #5b6470; /*    補足の文字 */
+  --color-accent: #e8833a; /* 見直しチェック（付箋）など、目立たせたいもの */
+  /*
+    正解・成功の緑。はじめは #1e8a4c だったが、白の背景で 4.38:1 しかなく、
+    文字の読みやすさの基準（WCAG AA：4.5:1 以上）に届かなかったので、少し濃くした（M5。白で 5.39:1）
+  */
+  --color-ok: #177a42;
+  --color-ng: #c8312b; /*     不正解・エラー */
+  --color-sel: #2c6bd6; /*    選んだ解答 */
+
+  /*
+    日本語のフォント。左から順に、利用者の端末に入っているものが使われます
+    （Windows の游ゴシック・メイリオ、Mac・iPhone のヒラギノ、Android の Noto Sans JP）。
+  */
+  --font-sans:
+    "Yu Gothic UI", "Yu Gothic", "Meiryo", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    sans-serif;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
