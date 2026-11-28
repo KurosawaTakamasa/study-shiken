@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "AWS Quick（社内データの対話とノーコードの自動化）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業は、Google Drive や Microsoft SharePoint に分散した社内文書をもとに社員が自然な文章で質問でき、さらに社員自身がプログラムを書かずに定型業務を自動化するワークフローを作ってチームで共有できる、フルマネージドの社内向けAIアシスタントをすぐに導入したいと考えている。最も適切なサービスはどれか。",
   "choices": [
     "Amazon SageMaker Canvas",

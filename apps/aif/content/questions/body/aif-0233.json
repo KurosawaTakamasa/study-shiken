@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "AWS CloudTrail",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "セキュリティ監査で「先月、誰がいつ Amazon Bedrock のガードレール（Guardrails）の設定を変更・削除したか」を確認するよう求められた。この調査に最も適したサービスはどれか。",
   "choices": [
     "AWS Trusted Advisor",

@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Strands Agents の特徴",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある IT 企業の社内勉強会で、AI エージェントの開発に Strands Agents を採用するかどうかを検討している。Strands Agents の説明として、適切なものはどれか。（2つ選択）",
   "choices": [
     "コンソールの画面だけでエージェントを作る、ノーコードの AWS マネージドサービスである",

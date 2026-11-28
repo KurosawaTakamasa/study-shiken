@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Bedrockでのファインチューニング準備",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が Amazon Bedrock のモデルカスタマイズ機能でファインチューニングを行う。学習データの準備方法として最も適切なものはどれか。",
   "choices": [
     "学習データを Amazon Bedrock Guardrails の拒否トピックとして登録する",

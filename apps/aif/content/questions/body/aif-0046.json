@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "AUC（ROC曲線）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "二値分類モデルの評価指標である AUC（ROC曲線の下の面積）の説明として、最も適切なものはどれか。",
   "choices": [
     "回帰モデルの予測値と実測値の差を二乗して平均した指標で、0に近いほど予測が正確であることを示す。",

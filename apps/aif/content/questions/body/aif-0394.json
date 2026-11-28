@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "自己注意機構と拡散モデル",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "生成AIを支えるモデルの技術について、次の2つの組み合わせとして最も適切なものはどれか。(1) 文中の単語同士の関連の強さを文脈に応じて計算し、離れた位置にある単語同士の関係も捉えられる、Transformer の中心となるしくみ。(2) ノイズだらけの状態から少しずつノイズを取り除いて、高精細な画像を生成するモデル。",
   "choices": [
     "(1) 自己注意機構（Self-Attention）　(2) 拡散モデル（Diffusion Model）",

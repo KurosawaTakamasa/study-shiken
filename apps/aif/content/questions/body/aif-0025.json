@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "Amazon Transcribe",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある保険会社のコールセンターでは、顧客との通話を録音して保存している。応対品質のチェックを効率化するため、まずはこれらの通話音声を自動でテキストに書き起こしたい。最も適切なAWSサービスはどれか。",
   "choices": [
     "Amazon Polly",

@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "生成AIへの多層防御",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が Amazon Bedrock を使った顧客向けチャットボットを公開する。プロンプトインジェクションや不適切な出力への対策として、多層防御（複数の対策を重ねる考え方）に沿った取り組みを2つ選べ。（2つ選択）",
   "choices": [
     "Amazon Bedrock Guardrails で入力と出力に対して有害コンテンツや拒否トピックのフィルタを設定する",

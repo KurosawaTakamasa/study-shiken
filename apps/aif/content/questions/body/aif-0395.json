@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Amazon Nova のモデルの選択",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業は、Amazon Bedrock で AWS が提供する基盤モデル Amazon Nova の採用を検討している。次の3つの要件それぞれに選ぶモデルの組み合わせとして、最も適切なものはどれか。(1) 大量のテキストの分類を、低コストかつ低遅延で処理したい。(2) コールセンターで、利用者と音声でリアルタイムに会話する音声エージェントを作りたい。(3) 製品の画像・動画・説明文をまとめて意味で検索できるように、ベクトル（埋め込み）に変換したい。",
   "choices": [
     "(1) Amazon Nova 2 Sonic　(2) Amazon Nova Multimodal Embeddings　(3) Amazon Nova Micro",

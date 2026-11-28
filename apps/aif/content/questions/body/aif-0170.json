@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "評価指標の用途",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "生成AIの評価指標に関する説明として正しいものはどれか。（2つ選択）",
   "choices": [
     "BLEU は機械翻訳の品質評価によく使われる",

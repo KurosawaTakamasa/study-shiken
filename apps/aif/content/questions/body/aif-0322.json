@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "ベクトルストアの選択（要件との対応）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業で、3つのチームがそれぞれベクトル検索の導入を検討している。（a）サーバーやクラスターを管理せずに、キーワードによる全文検索とベクトル検索を同じ検索エンジンで行いたい。（b）既存のリレーショナルデータベースの業務テーブルと SQL で結合しながら類似検索したい。（c）製品・部品・サプライヤー間のつながりをたどりながら回答の根拠を集めたい。それぞれに最も適したサービスの組み合わせはどれか。",
   "choices": [
     "（a）OpenSearch Serverless （b）Aurora PostgreSQL（pgvector） （c）Neptune",

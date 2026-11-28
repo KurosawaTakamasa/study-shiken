@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "Bedrockのデータ保護と暗号化（AWS KMS・TLS）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある規制業界の企業は、機密性の高い顧客データを含むプロンプトを Amazon Bedrock に送り、そのデータをファインチューニングや Amazon Bedrock Knowledge Bases でも使う予定である。Amazon Bedrock のデータ保護と暗号化の説明として、適切なものはどれか。（2つ選択）",
   "choices": [
     "プロンプトと応答は、初期設定ではモデル改善のための学習に使われるため、利用者がオプトアウトを申請する必要がある。",

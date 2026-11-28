@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "基盤モデル",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "基盤モデル（FM：Foundation Model）の説明として、最も適切なものはどれか。",
   "choices": [
     "特定企業の業務データだけで学習され、その業務以外には使えないモデル",

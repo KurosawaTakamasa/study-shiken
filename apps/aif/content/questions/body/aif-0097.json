@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "PartyRock",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある専門学校の教員が、授業で学生に生成AIアプリ作りを体験させたい。学生は AWS アカウントを持っておらず、プログラミングをせずに、プロンプトを組み合わせた簡単なアプリを作って共有させたい。最も適切なものはどれか。",
   "choices": [
     "Amazon SageMaker Studio（統合ML開発環境）",

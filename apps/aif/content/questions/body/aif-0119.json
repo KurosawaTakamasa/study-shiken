@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "推論パラメータ（最大トークン長）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業の要約アプリで、モデルの回答が文の途中で途切れてしまうという報告が多数寄せられた。最初に確認・調整すべき推論パラメータとして最も適切なものはどれか。",
   "choices": [
     "temperature（出力のランダムさ）",

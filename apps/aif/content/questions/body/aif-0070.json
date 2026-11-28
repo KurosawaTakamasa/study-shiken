@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "ベクトルストア",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が RAG（検索拡張生成）を構築するため、社内文書から作成した埋め込みベクトルを保存し、類似検索を行いたい。ベクトルストアとして利用できる AWS のサービスはどれか。（2つ選択）",
   "choices": [
     "Amazon SQS",

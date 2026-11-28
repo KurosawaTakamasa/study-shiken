@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "AWS Config",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業は、機械学習の学習データを保存する S3 バケットについて、「暗号化が有効になっているか」を継続的に評価し、設定がどのように変わってきたかの履歴も残したい。最も適切なサービスはどれか。",
   "choices": [
     "AWS CloudTrail",

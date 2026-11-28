@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "生成AIの適用判断",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある金融機関が、生成AIの導入候補となる業務を検討している。生成AIの特性を考えると、そのまま適用することに最も慎重になるべき業務はどれか。",
   "choices": [
     "社内会議の議事録の下書きを作成する業務",

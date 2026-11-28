@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Agents と Knowledge Bases の使い分け",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社が社員向けに、就業規則や経費精算ルールに関する質問に答えるアシスタントを作る。回答は社内規程の文書だけに基づけばよく、外部システムへの照会や申請の登録などの操作は一切不要である。構築と運用の負担を最も少なくしたい。最も適切な構成はどれか。",
   "choices": [
     "Amazon Bedrock Agents にアクショングループを定義し、Lambda 経由で規程を返す",

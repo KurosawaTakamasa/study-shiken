@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Amazon Bedrock Knowledge Bases",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が、Amazon S3 に保存した社内文書を使った RAG アプリを、文書の分割・埋め込み・ベクトル保存・検索の仕組みを自前で構築せずに実現したい。最も適切なAWSのサービス・機能はどれか。",
   "choices": [
     "Amazon SageMaker Ground Truth",

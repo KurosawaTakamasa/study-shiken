@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "継続的な事前トレーニング・ファインチューニング・PEFT / LoRA",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "Amazon Bedrock などで基盤モデルを自社向けにカスタマイズする方法の説明として、適切なものはどれか。（2つ選択）",
   "choices": [
     "指示に基づくファインチューニングでは、プロンプトと回答のペアは不要で、ラベルのないデータだけを使う。",

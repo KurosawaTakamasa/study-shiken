@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "RAG（不正確な回答の原因切り分け：検索側）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業の RAG アプリで、回答が不正確だという報告が増えた。Knowledge Bases の Retrieve API で同じ質問を試したところ、正しい内容を含む文書は上位に取得されず、関係の薄いチャンクばかりが返ってきた。最初に見直すべきものとして最も適切なものはどれか。",
   "choices": [
     "チャンキング戦略や埋め込みモデルなど、検索側の設定",

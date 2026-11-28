@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "Human-in-the-loop（信頼度による人のレビュー）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある保険会社は、Amazon Textract で請求書類から項目を抽出している。抽出の誤りは支払いに影響するため人の確認を取り入れたいが、担当者の人数が少なく、すべての書類を確認する余裕はない。最も適切な設計はどれか。",
   "choices": [
     "抽出結果はすべて担当者が確認して入力し直し、Textract の結果は参考としてだけ使う",

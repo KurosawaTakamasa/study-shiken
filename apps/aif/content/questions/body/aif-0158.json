@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "転移学習",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "「ある大規模データで学習したモデルの知識を、別の関連タスクに活かして、少ないデータと計算量で高い性能を得る」という考え方を何と呼ぶか。",
   "choices": [
     "強化学習",

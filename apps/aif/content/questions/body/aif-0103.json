@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "コストとリージョン",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるグローバル企業が、Amazon Bedrock を使ったアプリのコストと構成を見積もっている。リージョンに関する考慮点として、最も適切なものはどれか。",
   "choices": [
     "すべてのモデルが、すべてのリージョンで同じ価格・同じ機能で提供されている",

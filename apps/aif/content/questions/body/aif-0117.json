@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "推論パラメータ（top_p）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "推論パラメータ top_p（核サンプリング）の説明として最も適切なものはどれか。",
   "choices": [
     "1回の応答で生成できるトークン数の上限を指定し、出力の長さを制御する",

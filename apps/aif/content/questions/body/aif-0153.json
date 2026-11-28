@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "事前学習",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "基盤モデルの「事前学習（pre-training）」の説明として最も適切なものはどれか。",
   "choices": [
     "少量のラベル付きデータを使い、特定のタスク向けにモデルの重みを微調整する",

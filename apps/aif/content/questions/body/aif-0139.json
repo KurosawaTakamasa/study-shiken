@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "潜在空間",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "生成AIの文脈で使われる「潜在空間（latent space）」の説明として最も適切なものはどれか。",
   "choices": [
     "モデルが学習を通じて獲得した、データの特徴や意味を数値で表した内部の表現空間",

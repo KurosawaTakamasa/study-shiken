@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "Artifact（契約）と Trusted Advisor",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "米国の医療機関が、患者の保護対象保健情報（PHI）を含む文書を Amazon Bedrock で要約する計画を立てている。導入前に、(1) HIPAA に基づく事業提携契約（BAA）を AWS と結ぶ手続きをセルフサービスで行い、(2) 自社アカウントでルートユーザーにMFAが設定されているかなどの基本的なセキュリティ推奨事項をすぐに確認したい。それぞれに使うサービスの組み合わせとして最も適切なものはどれか。",
   "choices": [
     "(1) は AWS Audit Manager、(2) は AWS Trusted Advisor",

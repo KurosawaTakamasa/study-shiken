@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Knowledge Bases（情報が更新されない）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が、S3 バケットをデータソースとする Knowledge Bases で社内 FAQ ボットを運用している。担当者が S3 上の料金表ファイルを新しい内容に差し替えたが、翌日になってもボットは旧料金で回答し続けている。最も可能性の高い原因と対処の組み合わせはどれか。",
   "choices": [
     "モデルが旧料金を記憶しているため、新料金でファインチューニングする",

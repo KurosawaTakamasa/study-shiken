@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "アルゴリズム責任法",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "「アルゴリズム責任法（Algorithmic Accountability Act）」に代表される、AI・自動意思決定システムに関する規制の考え方として、最も適切なものはどれか。",
   "choices": [
     "自動意思決定システムが人々に与える影響を評価し、偏りなどのリスクに説明責任を持つよう求める",

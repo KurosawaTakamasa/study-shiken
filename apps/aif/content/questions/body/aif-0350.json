@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "Guardrails 単語フィルター",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるゲーム会社が Amazon Bedrock でユーザー向けのチャット機能を提供している。次の2点を満たしたい。(1) 社外秘である開発中タイトルのコード名（決まった数語）を入出力のどちらにも出さない。(2) 一般的な卑語・罵り言葉を、自社で一覧を作らずにブロックする。1つの機能で両方に対応でき、設定の手間が最も少ない Amazon Bedrock ガードレールの機能はどれか。",
   "choices": [
     "拒否トピック",

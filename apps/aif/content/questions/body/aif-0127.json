@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "ベクトルDB（Aurora pgvector）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業は、既存の業務システムで Amazon Aurora PostgreSQL を使っており、チームも SQL に慣れている。新たに RAG 用のベクトル検索を導入する際、使い慣れたリレーショナルデータベースで埋め込みを管理したい。最も適切な選択肢はどれか。",
   "choices": [
     "Amazon Neptune のグラフで文書間の関係ごと管理する",

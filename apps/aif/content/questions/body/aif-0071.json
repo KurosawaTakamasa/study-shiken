@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "生成AIの長所（適応性）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "生成AIの長所の1つである「適応性」の説明として、最も適切なものはどれか。",
   "choices": [
     "同じ入力に対しては、パラメータの設定に関係なく、いつでもまったく同じ出力を返せる",

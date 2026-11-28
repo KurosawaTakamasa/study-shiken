@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Bedrock Model Evaluation（評価方式の選択）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が、社内ヘルプデスク向けに2つのモデルの回答品質を比較したい。自社で用意した約3,000件の質問について、「回答の有用性」「指示への忠実さ」など主観的な観点を評価する必要がある。評価を担当できる社員は確保できず、数日のうちに結果を得たい。Amazon Bedrock の評価機能の使い方として最も適切なものはどれか。",
   "choices": [
     "LLM-as-a-judge で、自社の質問データセットを別のモデルに採点させる",

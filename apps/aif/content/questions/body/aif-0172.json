@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "BERTScore",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業のFAQ自動回答で、生成された回答が参照回答と同じ意味でも、異なる単語や言い回しを使うと ROUGE のスコアが低くなってしまう。意味的な類似性をより適切に評価したい場合、最も適切な指標はどれか。",
   "choices": [
     "BERTScore",

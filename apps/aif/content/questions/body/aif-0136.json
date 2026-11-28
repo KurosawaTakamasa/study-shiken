@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "プロンプトのベストプラクティス",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "プロンプトエンジニアリングのベストプラクティスとして適切なものはどれか。（2つ選択）",
   "choices": [
     "指示はあいまいにして、モデルに自由に解釈させる",

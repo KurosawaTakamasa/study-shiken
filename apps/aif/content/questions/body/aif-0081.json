@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "ビジネス指標（コンバージョン率）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるECサイトが、生成AIで各商品の魅力的な説明文を自動生成する機能を導入した。この取り組みが売上につながったかを評価する指標として、最も適切なものはどれか。",
   "choices": [
     "Amazon SageMaker AI でモデルを学習した際の損失（ロス）の値",

@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "埋め込みとベクトル検索",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "RAG の仕組みにおいて、埋め込みモデル（Embeddings モデル）が担う役割として最も適切なものはどれか。",
   "choices": [
     "検索で見つかった文書をもとに、ユーザーへの最終的な回答文を生成する",

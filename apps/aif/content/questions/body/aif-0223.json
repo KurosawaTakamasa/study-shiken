@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "責任共有モデル（概念）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "AWS の責任共有モデルにおいて、Amazon EC2 上で利用者が自分で機械学習の推論サーバーを動かす場合、利用者の責任範囲に含まれるものとして最も適切なものはどれか。",
   "choices": [
     "EC2 を動かしているハイパーバイザー（仮想化ソフト）の脆弱性修正",

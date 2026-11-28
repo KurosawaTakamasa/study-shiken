@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Amazon Bedrock Model Evaluation（人による評価）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が、Amazon Bedrock 上の2つのモデルの回答について、自社の業務担当者が「業務での使いやすさ」「専門的な正確さ」を評価し、比較したい。最も適切な方法はどれか。",
   "choices": [
     "Amazon Bedrock Guardrails の単語フィルターで、回答ごとにスコアを付ける",

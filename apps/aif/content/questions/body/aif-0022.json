@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "Amazon Rekognition",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある写真共有サービスの運営会社が、ユーザーが投稿した画像に不適切なコンテンツ（暴力的・成人向けなど）が含まれていないかを自動で判定したい。機械学習の専門知識はなく、自分でモデルを学習させずに済ませたい。最も適切なAWSサービスはどれか。",
   "choices": [
     "Amazon Textract",

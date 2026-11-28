@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "生成AIの限界",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が、社員向けの研修で生成AIを業務に使う際の注意点を説明しようとしている。生成AIの限界として適切なものはどれか。（2つ選択）",
   "choices": [
     "1つのモデルで、要約や翻訳など多様なタスクに対応できる",

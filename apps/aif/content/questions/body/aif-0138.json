@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "ネガティブプロンプト",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるデザイナーが画像生成モデルで商品写真風の画像を作っているが、不要な文字やロゴが入り込んでしまう。プロンプトの工夫として最も適切なものはどれか。",
   "choices": [
     "temperature を最大にして、毎回異なる構図の画像を多く生成させる",

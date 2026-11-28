@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "AWS KMS カスタマーマネージドキー",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "金融機関が Amazon SageMaker AI でモデルを学習させる。社内規程により、学習データとモデル成果物の暗号化に使う鍵について、キーポリシーの管理や無効化を自社で制御できる必要がある。最も適切なものはどれか。",
   "choices": [
     "AWS KMS のカスタマーマネージドキーを作成し、SageMaker AI のジョブで指定する",

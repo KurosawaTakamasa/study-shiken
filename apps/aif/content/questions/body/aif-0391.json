@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "Amazon Bedrock のナレッジベースと Amazon Lex の使い分け",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業は、SharePoint、Amazon S3、Confluence など複数の場所に分散した社内文書について、社員が自然な文章で質問すると、関連する文書の内容をもとに出典つきで答えが返る社内向けの仕組みを新しく作りたいと考えている。また、別のプロジェクトとして、予約の変更などを会話で受け付ける音声・チャットのボットも作りたいと考えている。それぞれに使う AWS のサービスや機能の組み合わせとして、最も適切なものはどれか。",
   "choices": [
     "社内文書の質問応答に Amazon Lex、対話ボットに Amazon Personalize を使う。",

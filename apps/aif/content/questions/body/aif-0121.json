@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "推論パラメータ（創造性）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある広告代理店が、新商品のキャッチコピー案を毎回さまざまなバリエーションで大量に出したい。推論パラメータの設定として最も適切なものはどれか。",
   "choices": [
     "temperature を0に設定する",

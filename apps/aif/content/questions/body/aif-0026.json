@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "Amazon Translate",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある越境ECサイトの運営会社が、日本語で作成した数万件の商品説明文を、英語・中国語・韓国語などの複数言語に自動で変換して掲載したいと考えている。最も適切なAWSサービスはどれか。",
   "choices": [
     "Amazon Comprehend",

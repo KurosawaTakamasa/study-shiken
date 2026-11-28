@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Transformer",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "現在の多くの大規模言語モデルの基盤となっている Transformer アーキテクチャの特徴として、最も適切なものはどれか。",
   "choices": [
     "画像の局所的な特徴を畳み込み層で抽出することに特化している",

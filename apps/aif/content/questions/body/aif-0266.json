@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "MLライフサイクルとSageMaker AIの機能",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるMLチームが、MLライフサイクルの次の作業ごとに使う SageMaker AI の機能を割り当てている。①データの前処理と変換、②作った特徴量を保存して学習と推論で共有すること、③承認済みモデルのバージョン管理、④処理から学習・評価・登録までの手順の自動化。対応の組み合わせとして最も適切なものはどれか。",
   "choices": [
     "①Feature Store　②Data Wrangler　③Pipelines　④Model Registry",

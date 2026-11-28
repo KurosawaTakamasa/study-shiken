@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "ベクトルDB（OpenSearch Serverless）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が Amazon Bedrock Knowledge Bases を初めて使う。ベクトルストアのクラスターやサーバーを自分で管理せず、コンソールから素早くベクトルストアを作成したい。最も適切なベクトルストアはどれか。",
   "choices": [
     "Amazon OpenSearch Serverless",

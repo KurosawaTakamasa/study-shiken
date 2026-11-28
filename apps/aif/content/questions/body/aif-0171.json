@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "BLEU",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が、日本語の製品マニュアルを英語に自動翻訳する生成AIを導入する。プロの翻訳者が作成した参照訳と比較して、翻訳品質を自動評価したい。最も適切な指標はどれか。",
   "choices": [
     "ROUGE",

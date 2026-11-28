@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "AWS Config のコンフォーマンスパック",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業は、年次の外部監査に向けて、自社の AWS 環境のリソース設定が業界標準のコントロール（管理策）に沿っているかを、手作業ではなく継続的・自動的に評価し、リソースごとの準拠状況とその履歴を記録として残したい。最も適切なサービスはどれか。",
   "choices": [
     "AWS Artifact",

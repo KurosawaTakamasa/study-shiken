@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "推論パラメータ（temperature）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある保険会社が、社内規程に関する質問に答えるアシスタントを作っている。同じ質問には毎回できるだけ同じ、ぶれの少ない回答を返したい。調整すべき推論パラメータとして最も適切なものはどれか。",
   "choices": [
     "temperature を低い値に設定する",

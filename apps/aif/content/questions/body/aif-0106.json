@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "可用性とクロスリージョン推論",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が Amazon Bedrock のオンデマンドモードでチャットボットを運用している。セール期間中のトラフィックの急増時にもリクエストの制限（スロットリング）を受けにくくし、可用性を高めたい。最も適切な方法はどれか。",
   "choices": [
     "Amazon Bedrock のプレイグラウンドでの手動テストの回数を増やす",

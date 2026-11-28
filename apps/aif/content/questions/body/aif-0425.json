@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Strands Agents と AgentCore Runtime の関係",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある保険会社は、Strands Agents で作った保険金請求の受付エージェントを開発者のパソコンで試し、期待どおりに動くことを確かめた。次は、このエージェントを本番環境で多数の利用者に提供したい。要件は、サーバーの構築や管理をせずに利用者ごとのセッションを分離し、利用量に応じて自動で拡張することと、作ったエージェントのコードを大きく書き換えないことである。最も適切な方法はどれか。",
   "choices": [
     "Strands Agents は AWS 上では動かせないため、Amazon Bedrock Agents（Agents Classic）で同じエージェントを作り直す",

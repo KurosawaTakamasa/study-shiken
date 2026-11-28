@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "AI・ML・深層学習・生成AIの関係",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "人工知能（AI）、機械学習（ML）、深層学習（ディープラーニング）、生成AIの関係を説明したものとして、最も適切なものはどれか。",
   "choices": [
     "機械学習がAIを含む最も広い概念であり、深層学習は機械学習とは独立した別の研究分野として扱われる。",

@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Amazon QuickSight から AWS Quick の Quick Sight へ",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業は、数年前から Amazon QuickSight で売上のダッシュボードを運用している。QuickSight の名前が変わったと聞いた担当者が、今後の扱いを確かめている。Amazon QuickSight と AWS Quick の関係の説明として、最も適切なものはどれか。",
   "choices": [
     "QuickSight は提供を終了したため、既存のダッシュボードは Amazon Bedrock を使ってすべて作り直す必要がある。",

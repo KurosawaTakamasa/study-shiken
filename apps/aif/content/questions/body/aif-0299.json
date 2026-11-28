@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "インフラを選びたい場合",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業のデータサイエンティストが、Amazon Bedrock では提供されていない特定バージョンの公開モデルを使いたい。自社の AWS アカウント内で、推論に使うインスタンスの種類や台数を自分たちで選び、コストと性能を調整したい。最も適切なサービスはどれか。",
   "choices": [
     "Amazon Bedrock のオンデマンドで、提供中の近いバージョンのモデルを呼び出す",

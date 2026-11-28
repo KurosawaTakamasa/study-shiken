@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Amazon Bedrock Model Evaluation（自動評価）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が、Amazon Bedrock で利用できる複数のモデルについて、正確性や毒性（有害な表現の出やすさ）、堅牢性などを、組み込みのデータセットや自社のプロンプトデータセットを使って効率的に比較したい。最も適切な機能はどれか。",
   "choices": [
     "Amazon Bedrock Agents のアクショングループ",

@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "インコンテキスト学習",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "インコンテキスト学習（In-context learning）の説明として最も適切なものはどれか。",
   "choices": [
     "大量のラベルなしデータでモデルの重みを更新し、ドメインの知識を身につけさせる",

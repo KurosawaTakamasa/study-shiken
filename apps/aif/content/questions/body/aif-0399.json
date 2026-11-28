@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "AWS Quick の Quick Sight（生成BI）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある営業部門のマネージャーは、SQL や BI ツールの操作を覚えなくても、「先月の地域別売上の上位5つの推移を棒グラフで見せて」「売上が落ちた理由を要約して」のように自然な文章で入力するだけで、ダッシュボードのグラフや要約レポートを作成したいと考えている。最も適切なものはどれか。",
   "choices": [
     "Amazon Bedrock Guardrails",

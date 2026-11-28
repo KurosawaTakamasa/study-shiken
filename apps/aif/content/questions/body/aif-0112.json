@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "モデル選定（モダリティ）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるEC企業が、商品説明のテキストから販促用の画像を自動生成したい。Amazon Bedrock で利用するモデルの種類として最も適切なものはどれか。",
   "choices": [
     "Stability AI の Stable Image Ultra などのテキストから画像を生成するモデル",

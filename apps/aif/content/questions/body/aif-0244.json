@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "ログ記録（Bedrock）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業は、Amazon Bedrock を使った社内アシスタントについて、どのようなプロンプトが送られ、モデルがどう応答したかを後から確認できるように記録したい。最も適切な方法はどれか。",
   "choices": [
     "Bedrock のモデル呼び出しログ記録を有効にし、CloudWatch Logs や S3 に保存する",

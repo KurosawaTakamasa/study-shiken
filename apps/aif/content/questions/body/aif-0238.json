@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "監査対応のサービス選択（Artifact と Config）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が生成AIサービスの監査準備をしている。監査人から、クラウド事業者である AWS 自身の第三者監査レポート（SOC レポートなど）と、自社の AWS リソースの設定が社内ルールに沿っているかを継続的に評価し、その結果を記録した証拠の提出を求められた。それぞれに対応するサービスとして適切なものはどれか。（2つ選択）",
   "choices": [
     "Amazon Inspector",

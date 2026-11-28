@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "Amazon Comprehend",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるホテルチェーンが、宿泊客から寄せられたテキストのアンケート回答を分析し、回答に含まれる人名・地名などのエンティティや、回答全体の感情（肯定・否定など）を自動で抽出したい。最も適切なAWSサービスはどれか。",
   "choices": [
     "Amazon Comprehend",

@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "データリネージ",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "AIシステムのガバナンスにおける「データリネージ」の説明として、最も適切なものはどれか。",
   "choices": [
     "学習データに含まれる個人情報を、別の値に置き換えて分からなくする技術",

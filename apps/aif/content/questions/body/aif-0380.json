@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "CloudWatch と CloudTrail の組み合わせ",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業は、本番運用中の Amazon Bedrock アプリケーションについて、(1) 呼び出し回数、レイテンシー、スロットリングの発生をほぼリアルタイムで監視し、しきい値を超えたら担当者に通知し、(2) モデル呼び出しログの設定やガードレールを変更したIAMプリンシパルを特定できるようにしたい。最も適切な組み合わせはどれか。",
   "choices": [
     "(1) は AWS CloudTrail のイベント、(2) は AWS Config の設定履歴",

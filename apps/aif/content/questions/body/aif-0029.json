@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "Amazon Personalize",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある動画配信サービスの運営会社が、ユーザーの視聴履歴や評価のデータをもとに、一人ひとりに合わせたおすすめ作品を表示したいと考えている。機械学習の専門チームはいない。最も適切なAWSサービスはどれか。",
   "choices": [
     "Amazon Comprehend",

@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "ベクトルDBの選択肢",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "生成AIアプリで、埋め込みベクトルを保存して類似検索を行うためのデータベースとして利用できるAWSサービスはどれか。（2つ選択）",
   "choices": [
     "Amazon SQS",

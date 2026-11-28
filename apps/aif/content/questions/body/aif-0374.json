@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "データリネージとデータカタログ",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業で、本番モデルの予測に問題が見つかった。原因調査のため、(1) そのモデルバージョンがどのデータセット、どの前処理ジョブ、どの学習ジョブから作られたかを自動で記録された関係からたどり、(2) 分析者が社内のデータセットをメタデータで検索して見つけられるようにしたい。それぞれに適した組み合わせはどれか。",
   "choices": [
     "(1) は Amazon SageMaker ML Lineage Tracking、(2) は AWS Glue Data Catalog",

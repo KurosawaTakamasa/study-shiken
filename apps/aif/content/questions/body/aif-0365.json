@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "GuardDuty と Security Hub の組み合わせ",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業は、複数の AWS アカウントで Amazon Bedrock と Amazon SageMaker AI を使っている。セキュリティチームの要求は、(1) 漏えいした認証情報が普段と異なる場所から使われるなどの不審なAPI呼び出しを自動で検出すること、(2) 各種セキュリティサービスの検出結果を全アカウント分まとめて表示し、ベストプラクティス基準に照らした評価も行うこと、である。それぞれの要求に合うサービスを選べ。（2つ選択）",
   "choices": [
     "Amazon Macie",

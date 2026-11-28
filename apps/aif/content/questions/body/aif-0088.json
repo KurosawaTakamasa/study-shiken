@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Amazon Bedrock",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が、サーバーやGPUなどのインフラを管理することなく、複数の企業が提供する基盤モデルを API 経由で利用して生成AIアプリを構築したいと考えている。最も適切な AWS サービスはどれか。",
   "choices": [
     "Amazon EC2（GPU インスタンスで自前ホスト）",

@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "AgentCore Observability で遅い処理を調べる",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある保険会社は、Amazon Bedrock AgentCore Runtime で動かしている保険金請求の受付エージェントについて、「ときどき回答まで1分近くかかる」という声を受けた。開発チームは、1件の依頼ごとに、モデルの推論やツールの呼び出しなどの各ステップにどれだけ時間がかかったかをたどり、どこが遅いのかを調べたい。最も適切なAWSのサービスや機能はどれか。",
   "choices": [
     "Amazon Bedrock AgentCore Gateway",

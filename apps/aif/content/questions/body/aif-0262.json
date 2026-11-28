@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "Amazon Translate（カスタム用語）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるソフトウェア会社が、日本語のマニュアルを Amazon Translate で英語に翻訳している。製品名「ハヤブサ」が「Falcon」と訳されてしまうなど、自社の製品名や社内用語が意図しない訳語になる問題がある。モデルの追加学習は行わずに、特定の用語だけを指定どおりに訳させたい。最も適切な方法はどれか。",
   "choices": [
     "Amazon Polly のレキシコンに、製品名の読み方を登録する",

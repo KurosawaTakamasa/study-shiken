@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Chain-of-Thought",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある教育企業が、生成AIに算数の文章題を解かせているが、途中の計算を飛ばして誤答することが多い。プロンプトの工夫として最も適切なものはどれか。",
   "choices": [
     "ストップシーケンスに「=」を指定し、計算式が出た時点で出力を止める",

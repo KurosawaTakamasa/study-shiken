@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "限界と対策の対応",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が社員研修で、生成AIの限界とその対策の対応をまとめている。限界と対策の組み合わせとして適切なものはどれか。（2つ選択）",
   "choices": [
     "知識のカットオフ → 最新の社内文書を検索して回答に使う RAG を導入する",

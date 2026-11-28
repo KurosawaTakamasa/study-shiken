@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "Generative AI Security Scoping Matrix",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業は、Amazon Bedrock 上の基盤モデルを自社の業務データでファインチューニングし、独自のモデルとして社内アプリケーションで使う予定である。Generative AI Security Scoping Matrix において、この利用形態に該当するスコープはどれか。",
   "choices": [
     "スコープ1：コンシューマーアプリケーション",

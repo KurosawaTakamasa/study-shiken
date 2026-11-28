@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "自然言語処理（NLP）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるECサイト運営会社が、毎日寄せられる大量の商品レビュー（文章）を読み取り、内容が肯定的か否定的かを自動で判定したいと考えている。この処理を主に担うAIの分野はどれか。",
   "choices": [
     "コンピュータビジョン",

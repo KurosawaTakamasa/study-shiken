@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Kiro（開発者向けのAIエージェント）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある開発チームは、自然文で伝えた要望から、要件・設計・作業タスクをまとめた仕様をAIに作らせ、その仕様に沿ってコードやテストの作成をAIエージェントに進めさせたいと考えている。IDE（統合開発環境）とコマンドライン（CLI）の両方で使えることが望ましい。最も適切なサービスはどれか。",
   "choices": [
     "Amazon Rekognition",

@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "Model Cards の活用",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるソフトウェア会社は、SageMaker で開発した文書分類モデルを自治体向けに提供しており、各モデルの用途や評価の情報を SageMaker 上で記録している。導入先の自治体から、このモデルの意図した用途、適さない用途、評価結果、リスク評価をまとめた資料の提出を求められた。追加の資料作成の手間を最小限にして提出したい。最も適切な方法はどれか。",
   "choices": [
     "SageMaker Model Cards の内容を PDF に出力して提出する",

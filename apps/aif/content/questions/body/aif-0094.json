@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Bedrockのモデル評価",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が、文書要約の用途に最も適したモデルを、Amazon Bedrock 上の複数の候補から選びたい。自動評価の指標と、人による評価の両方で比較したいと考えている。最も適切な機能・サービスはどれか。",
   "choices": [
     "Amazon CloudWatch のメトリクスとダッシュボード機能",

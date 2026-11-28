@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "Config と CloudTrail の組み合わせ",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業は、学習データ用の S3 バケットについて次の2点を求めている。(1) バケットがパブリックに読み取れる設定になったら自動で検知し、手作業なしで元の設定に戻す。(2) その設定変更をどのIAMプリンシパルがいつ行ったかを後から特定する。運用負荷が最も少ない組み合わせはどれか。",
   "choices": [
     "(1) は AWS Audit Manager の評価で検知して修正し、(2) は AWS CloudTrail のイベント履歴で特定する",

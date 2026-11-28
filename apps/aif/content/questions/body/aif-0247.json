@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "Generative AI Security Scoping Matrix",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "Generative AI Security Scoping Matrix について、スコープ1（コンシューマーアプリケーションの利用）からスコープ5（自己トレーニングモデルの構築）へと進むにつれて起こる変化として、最も適切なものはどれか。",
   "choices": [
     "利用者が管理すべき範囲は狭くなり、ほとんどの責任を提供者が負うようになる",

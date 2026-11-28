@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "SageMaker Data Wrangler",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業のデータ分析担当者が、複数のデータソースからデータを取り込み、欠損値の処理やカテゴリ変数の変換などの前処理を、大量のコードを書かずに視覚的な画面で行い、データの品質も確認したいと考えている。最も適切な機能はどれか。",
   "choices": [
     "Amazon SageMaker Model Monitor",

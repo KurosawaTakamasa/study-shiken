@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "透明性を支えるドキュメント",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある金融機関は、社内で開発した機械学習モデルの用途・性能・リスク評価を文書化して監査に備えるとともに、利用予定の AWS のAIサービスについて、AWS が公開している想定ユースケースや制限事項も確認したい。それぞれに適したものはどれか。（2つ選択）",
   "choices": [
     "Amazon SageMaker Model Cards",

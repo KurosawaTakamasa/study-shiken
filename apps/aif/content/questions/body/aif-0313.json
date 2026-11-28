@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "評価指標の限界（ROUGE・BLEU・BERTScore）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある保険会社が、約款の要約を生成AIで作り、人手で作った参照要約と比べる自動評価を行っている。ROUGE と BERTScore はどちらも高い値なのに、「免責期間30日」を「免責期間60日」とするなど、数値だけが原文と食い違う要約が見つかった。評価は今後も人手をかけずに自動で回したい。この種の誤りを評価で捉えるための対応として最も適切なものはどれか。",
   "choices": [
     "ROUGE を BLEU に置き換え、参照要約との n-gram の一致をより厳密に測る",

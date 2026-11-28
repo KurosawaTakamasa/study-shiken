@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "責任共有モデル（EC2自前ホストからBedrockへの移行）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業は、Amazon EC2 の GPU インスタンス上で自前のオープンソースLLMを動かしていたが、Amazon Bedrock のオンデマンド呼び出しに移行する。AWS の責任共有モデルに基づき、移行によって利用者の責任から外れるものはどれか。（2つ選択）",
   "choices": [
     "推論サーバーのOSやモデル配信ソフトウェアへのパッチ適用",

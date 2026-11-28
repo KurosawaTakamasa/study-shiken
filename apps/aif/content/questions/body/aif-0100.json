@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "AWSで生成AIを使う利点",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が、生成AIアプリを AWS のマネージドサービスで構築することを検討している。AWS で生成AIを利用する利点として適切なものはどれか。（2つ選択）",
   "choices": [
     "生成AIの出力内容が正確であることを AWS が保証してくれる",

@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "AWS Secrets Manager",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業の生成AIアプリケーションは、外部の検索APIを呼び出すためのAPIキーを使っている。現在はソースコードにAPIキーを直接書いているが、安全に保管し、定期的にローテーション（更新）できるようにしたい。最も適切なサービスはどれか。",
   "choices": [
     "AWS Artifact",

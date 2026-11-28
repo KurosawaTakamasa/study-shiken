@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Guardrailsによるリスク対策",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が、顧客向け生成AIチャットボットの入出力の安全性を高めるために Amazon Bedrock Guardrails を導入する。Guardrails で対策できるものはどれか。（2つ選択）",
   "choices": [
     "ジェイルブレイクやプロンプトインジェクションなどのプロンプト攻撃の検出",

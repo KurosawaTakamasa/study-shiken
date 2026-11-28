@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "ベクトルストアの選択（既存DBの活用）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業は、商品カタログを JSON ドキュメントとして Amazon DocumentDB（MongoDB 互換）に保存して運用している。このカタログに商品説明の埋め込みベクトルを追加し、似た商品を探すセマンティック検索を実装したい。新しいデータベースサービスを増やさず、データの同期処理も作りたくない。最も適切な方法はどれか。",
   "choices": [
     "Amazon Neptune にカタログを移し、グラフとして類似商品をたどる",

@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "コード移行の支援",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業の開発チームが、古い Java バージョン（Java 8）で書かれた数十のアプリケーションのリポジトリを、Java 21 へ移行したい。移行に必要なコードや依存関係の変更を AI に一括で行わせたいが、モデルの学習やホスティング、変換の仕組みの開発は行いたくない。最も運用負荷が少ない方法はどれか。",
   "choices": [
     "AWS Transform custom の AWS が用意した Java バージョンアップグレードの変換を、各リポジトリに実行する",

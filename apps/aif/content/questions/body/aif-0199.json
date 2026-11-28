@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "バイアス検出の手法",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある人材企業が、応募書類を評価する機械学習モデルにバイアス（偏り）がないかを確認したい。バイアスの検出・監視に役立つ方法はどれか。（2つ選択）",
   "choices": [
     "Amazon CloudFront のキャッシュ設定を見直す",

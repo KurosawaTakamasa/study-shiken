@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "トークン課金",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が Amazon Bedrock のオンデマンドモードで社内文書の要約を行っている。回答の品質を保ちつつ、利用料金を下げるために最も効果的な方法はどれか。",
   "choices": [
     "利用するリージョンを変更してネットワークのレイテンシーを下げる",

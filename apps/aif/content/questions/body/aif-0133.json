@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Amazon Bedrock AgentCore",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある旅行会社は、ユーザーの「来週の大阪出張を手配して」という依頼に対し、空き便の検索、ホテルの予約APIの呼び出し、予約確認メールの送信といった複数のステップを自動で実行するAIエージェントを作った。このエージェントを、サーバーなどのインフラを自分で管理せずに、安全に本番環境で動かしたい。最も適切なAWSのサービスや機能はどれか。",
   "choices": [
     "Amazon Bedrock のナレッジベース",

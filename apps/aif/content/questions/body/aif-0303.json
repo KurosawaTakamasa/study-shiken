@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Bedrockの責任共有モデル",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が Amazon Bedrock を使って顧客向けの生成AIアプリを運用している。責任共有モデルにおいて、利用者（企業）側の責任となるものはどれか。（2つ選択）",
   "choices": [
     "基盤モデルを動かす GPU サーバーが置かれたデータセンターの物理的な保護",

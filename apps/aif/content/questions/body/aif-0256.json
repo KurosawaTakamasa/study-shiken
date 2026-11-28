@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "サーバーレス推論の制約",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が、利用が断続的なモデルのホスティング先として SageMaker サーバーレス推論を第一候補にしている。次の要件のうち、サーバーレス推論ではなく別の推論方式を検討すべき理由になるものはどれか。（2つ選択）",
   "choices": [
     "モデルの推論にGPUが必須である",

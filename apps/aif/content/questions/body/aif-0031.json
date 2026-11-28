@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "Amazon Bedrock のナレッジベース（RAG）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある大企業では、社内規程や手順書が Amazon S3 や SharePoint など複数の場所に散らばっている。社員が「出張旅費の上限はいくら？」のような自然な文章で質問すると、関連する文書の内容をもとに回答し、根拠となった文書も示してくれる仕組みを作りたい。最も適切なものはどれか。",
   "choices": [
     "Amazon Comprehend",

@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "ビジネス目標（タスク達成）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が、Amazon Bedrock AgentCore で作った AI エージェントを使って、顧客の住所変更手続きを会話だけで完了させるアシスタントを導入した。このアシスタントが設計したタスクをこなせているかを判断する指標として最も適切なものはどれか。",
   "choices": [
     "会話1回あたりにエージェントが消費した平均トークン数",

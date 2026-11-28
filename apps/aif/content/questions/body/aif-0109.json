@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "コンテキストウィンドウ",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "大規模言語モデルの「コンテキストウィンドウ」の説明として、最も適切なものはどれか。",
   "choices": [
     "モデルの事前学習に使用したデータの総量",

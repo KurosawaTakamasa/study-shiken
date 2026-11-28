@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "信頼度スコアによる人のレビュー（Human-in-the-loop）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある医療関連企業は、Amazon Textract で診断書から情報を抽出している。抽出結果のうち信頼度スコアが80%未満の項目だけを、自動的に担当者の確認作業に回して、誤った抽出がそのまま使われるのを防ぎたいと考えている。この要件を満たす設計として、最も適切なものはどれか。",
   "choices": [
     "Amazon Comprehend で診断書の感情分析を行い、否定的と判定された文書だけを担当者の確認に回す。",

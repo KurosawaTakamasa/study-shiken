@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "閉域構成（VPCエンドポイント・KMS・Secrets Manager）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある銀行は、インターネットに出られないプライベートサブネットの AWS Lambda から Amazon Bedrock を呼び出す RAG アプリケーションを構築する。要件は次の3つである。(1) 通信をインターネット経由にしない。(2) ナレッジベースのデータを暗号化する鍵は、自社がキーポリシーとローテーションを管理する。(3) 外部の与信情報APIのキーは定期的に自動で入れ替える。すべての要件を満たす構成はどれか。",
   "choices": [
     "NATゲートウェイ経由でインターネットを通って Bedrock を呼び出し、データはKMSのカスタマーマネージドキーで暗号化し、APIキーは Secrets Manager で自動ローテーションする",

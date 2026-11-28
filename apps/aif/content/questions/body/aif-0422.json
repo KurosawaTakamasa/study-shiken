@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Lambda だけで作る場合と AgentCore Runtime の使い分け",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある調査会社は、依頼に応じてWebの情報を集めて分析し、レポートを作るAIエージェントを作っている。1件の依頼の処理に1時間以上かかることがあり、その間、エージェントは前の手順の結果を使いながら作業を続ける。また、複数の顧客企業が同時に使うため、ある顧客の処理中のデータが、別の顧客の処理から見えてはならない。このエージェントを AWS Lambda の関数だけで動かすのではなく、Amazon Bedrock AgentCore Runtime で動かす理由として、適切なものはどれか。（2つ選択）",
   "choices": [
     "AgentCore Runtime では Amazon Bedrock のモデルしか使えないため、モデル選びで迷わずに済む",

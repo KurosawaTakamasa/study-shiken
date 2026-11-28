@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "責任あるAIの観点の判別",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業の研修で、生成AIや機械学習の事例を責任あるAIの観点に分類する演習を行った。次の組み合わせのうち、誤っているものはどれか。",
   "choices": [
     "対話の相手がAIだと利用者に知らせていない：制御性",

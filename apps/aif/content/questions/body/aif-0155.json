@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "継続事前学習",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "Amazon Bedrock でのモデルカスタマイズのうち、「継続事前学習（continued pre-training）」の特徴として正しいものはどれか。（2つ選択）",
   "choices": [
     "入力と出力のペアからなるラベル付きデータが必須である",

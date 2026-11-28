@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "ビジネス指標（クロスドメイン性能）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "生成AIの評価で用いられる「クロスドメイン性能」が示すものとして、最も適切なものはどれか。",
   "choices": [
     "同じモデルを複数の AWS リージョンに配置した場合の可用性の高さ",

@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "人間中心設計",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある銀行が、融資審査AIの結果を一般の申込者に説明する画面を設計している。説明可能なAIにおける人間中心設計の考え方に最も合うものはどれか。",
   "choices": [
     "すべての特徴量の SHAP 値を数値の一覧のまま表示する",

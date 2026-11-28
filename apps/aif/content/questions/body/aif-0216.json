@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "IAMと最小権限",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が、Amazon Bedrock の特定の基盤モデルだけを呼び出す社内チャットボットを AWS Lambda で構築している。セキュリティ担当者は、Lambda 関数に必要以上の権限を与えたくない。最も適切な方法はどれか。",
   "choices": [
     "AdministratorAccess マネージドポリシーを付与したIAMロールを作成し、Lambda 関数に割り当てる",

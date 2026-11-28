@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "AgentCore Gateway によるツール接続",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業は、AIエージェントが社内の在庫管理システムのAPIを呼び出して、在庫数を確かめられるようにしたい。在庫管理システムのAPIには OpenAPI 形式の仕様書がある。エージェントからこのAPIを使えるようにする方法として、最も適切なものはどれか。",
   "choices": [
     "在庫データを使って、基盤モデルをファインチューニングする",

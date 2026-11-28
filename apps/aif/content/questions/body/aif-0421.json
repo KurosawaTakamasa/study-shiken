@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "AgentCore Evaluations（本番のエージェントの品質の継続的な評価）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある家電メーカーは、Amazon Bedrock AgentCore Runtime で動かしている修理受付のAIエージェントを本番で使っている。品質管理の担当者は、実際の利用者との会話の一部を自動で抜き出し、回答が正しく役に立っているか、依頼に合ったツールを選べているかを継続的に採点させ、点数が下がったときにすぐ気付けるようにしたい。最も適切なAWSのサービスや機能はどれか。",
   "choices": [
     "Amazon Bedrock AgentCore Identity",

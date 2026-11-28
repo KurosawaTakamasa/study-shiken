@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "モデル呼び出しのログ記録（Bedrock）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業は、Amazon Bedrock を使ったアプリケーションについて、API がいつだれに呼ばれたかの記録だけでなく、モデルに送ったプロンプトとモデルが返した応答の中身まで、監査のために保存したいと考えている。最も適切な方法はどれか。",
   "choices": [
     "AWS CloudTrail の証跡を作成し、モデルを呼び出した API の記録だけを保存する",

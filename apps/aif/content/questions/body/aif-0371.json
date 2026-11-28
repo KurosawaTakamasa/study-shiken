@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "スコープが上がると広がる利用者の責任",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある研究機関は、現在 Amazon Bedrock の事前学習済みモデルをそのまま使っている（スコープ3）が、自前のデータでゼロからモデルを学習させる方針（スコープ5）に切り替えることを検討している。Generative AI Security Scoping Matrix の考え方に基づく説明として、最も適切なものはどれか。",
   "choices": [
     "自社学習モデルでは基盤モデル提供者が学習を担うため、学習データの権利確認やポイズニング対策の責任は AWS に移る",

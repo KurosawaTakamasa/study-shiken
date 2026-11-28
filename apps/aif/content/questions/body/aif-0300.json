@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "自社アプリへのRAG組み込み",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるソフトウェア会社が、自社の顧客向け Web アプリに、製品マニュアルをもとに回答するチャット機能を組み込みたい。使用する基盤モデルを選び、プロンプトも細かく制御したいが、検索やベクトル化の仕組みを自前で構築・運用するのは避けたい。最も適切な方法はどれか。",
   "choices": [
     "Amazon Bedrock Knowledge Bases で、マニュアルを使う RAG を構成する",

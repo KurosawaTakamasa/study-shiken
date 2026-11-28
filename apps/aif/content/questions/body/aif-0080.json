@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "モデル選択の観点",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業が、業務で利用する基盤モデルを選定している。ビジネス要件に照らして考慮すべき観点として適切なものはどれか。（2つ選択）",
   "choices": [
     "モデルの学習に使われた GPU の型番",

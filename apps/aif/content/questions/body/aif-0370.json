@@ -4,7 +4,7 @@
   "domain": 5,
   "topic": "Generative AI Security Scoping Matrix の分類",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある企業には次の3つの生成AI利用がある。(a) 社員が一般向けに公開されているチャットサービスを個人として使う。(b) 契約している業務SaaSに組み込まれた生成AI機能を使う。(c) Amazon Bedrock の基盤モデルを変更せずにAPIで呼び出し、RAGで社内文書を参照させる自社アプリを作る。Generative AI Security Scoping Matrix のスコープとして正しい組み合わせはどれか。",
   "choices": [
     "(a) スコープ1、(b) スコープ2、(c) スコープ3",
