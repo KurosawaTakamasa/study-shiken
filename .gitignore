@@ -1,7 +1,10 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+#
+# 2026-11-28：1つのリポジトリに複数のアプリを置く形（モノレポ。apps/・packages/）にしたので、
+# node_modules や .next などは、頭の「/」（リポジトリのいちばん上だけ）を外し、どのフォルダにあっても無視するようにした。
 
 # dependencies
-/node_modules
+node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -11,11 +14,11 @@
 !.yarn/versions
 
 # testing
-/coverage
+coverage/
 
 # next.js
-/.next/
-/out/
+.next/
+out/
 
 # production
 /build
@@ -46,20 +49,20 @@ amplify_outputs.json
 .amplify/
 
 # playwright（テスト結果の出力）
-/test-results/
-/playwright-report/
-/blob-report/
-/playwright/.cache/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
 
 # 問題検証で作られる Python のキャッシュ
-content/verify/**/py/__pycache__
+apps/*/content/verify/**/py/__pycache__
 
 # 個人情報・お金の記録（会計・サポート・SNS アカウントの情報）。Git に入れない
 /private/
 
 # Claude Code の個人用設定（自分の端末だけで使う）
 .claude/settings.local.json
-tools/verify/.venv/
+apps/*/tools/verify/.venv/
 
 # Python が自動で作るキャッシュ（作り直せるので Git に入れない）
 __pycache__/

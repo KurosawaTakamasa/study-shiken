@@ -1,57 +1,16 @@
 {
-  "name": "kamokub-app",
-  "version": "0.1.0",
+  "name": "study-shiken",
   "private": true,
+  "description": "スタディしけん：試験対策のアプリをまとめたリポジトリ（入口・基本情報 科目B・AWS AI プラクティショナー）。docs/spec/10-multi-exam.md",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "test": "vitest run",
-    "e2e": "playwright test",
-    "content:check": "tsx scripts/content-check.ts",
-    "content:review": "tsx scripts/content-review.ts",
-    "content:build-sets": "tsx scripts/build-sets.ts",
-    "sns:build": "tsx scripts/sns-build.ts",
-    "sns:check": "tsx scripts/sns-check-one.ts",
-    "sns:schedule": "tsx scripts/sns-schedule.ts",
-    "seo:indexnow": "tsx scripts/indexnow.ts",
-    "seed": "tsx scripts/seed.ts",
-    "sandbox": "ampx sandbox",
-    "test:authz": "vitest run --config vitest.integration.config.mts"
-  },
-  "dependencies": {
-    "@aws-amplify/adapter-nextjs": "^1.8.1",
-    "@aws-amplify/ui-react": "^6.15.7",
-    "@aws-sdk/client-sesv2": "^3.1164.0",
-    "aws-amplify": "^6.22.2",
-    "next": "16.4.6",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "zod": "^4.6.7"
-  },
-  "devDependencies": {
-    "@aws-amplify/backend": "^1.25.1",
-    "@aws-amplify/backend-cli": "^1.10.0",
-    "@aws-sdk/client-cognito-identity-provider": "^3.1164.0",
-    "@aws-sdk/client-dynamodb": "^3.1164.0",
-    "@aws-sdk/credential-providers": "^3.1164.0",
-    "@aws-sdk/lib-dynamodb": "^3.1164.0",
-    "@axe-core/playwright": "^4.14.0",
-    "@playwright/test": "^1.65.0",
-    "@tailwindcss/turbopack": "^4",
-    "@types/aws-lambda": "^8.10.164",
-    "@types/node": "^24.19.2",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "aws-cdk-lib": "^2.275.0",
-    "constructs": "^10.8.1",
-    "esbuild": "^0.28.2",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "tailwindcss": "^4",
-    "tsx": "^4.23.15",
-    "typescript": "^5",
-    "vitest": "^5.1.0"
+    "dev": "npm run dev -w fe",
+    "build": "npm run build -w fe",
+    "lint": "npm run lint -w fe",
+    "test": "npm run test -w fe",
+    "e2e": "npm run e2e -w fe"
   }
 }
