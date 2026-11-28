@@ -55,6 +55,13 @@ export const USER_ID_INDEX = {
     "Diary" の複数形は "Diaries"（Amplify は英語の複数形の決まりで名前を付ける）
   */
   StudyDiary: "studyDiariesByUserIdAndDate",
+  /*
+    AWS AI プラクティショナーの記録（MX-7 後半。2026-11-29）。退会のときに、AWS AI の記録も消す。
+    AifAttempt の索引は、AWS AI のマイページ（getAifMyStats）が本人の受験を新しい順に読むのにも使う
+  */
+  AifSession: "aifSessionsByUserId",
+  AifAttempt: "aifAttemptsByUserIdAndSubmittedAt",
+  AifAnswerHistory: "aifAnswerHistoriesByUserIdAndAnsweredAt",
 } as const;
 
 /** userId の索引を持つモデルの名前（"ExamSession" | "Attempt" | …） */

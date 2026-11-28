@@ -29,7 +29,8 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "zod": "^4.6.7",
-    "@study-shiken/ui": "*"
+    "@study-shiken/ui": "*",
+    "@study-shiken/aif-core": "*"
   },
   "devDependencies": {
     "@aws-amplify/backend": "^1.25.1",

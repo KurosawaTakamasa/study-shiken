@@ -44,6 +44,11 @@ import { submitDailyQuestion } from "./functions/submit-daily-question/resource"
 import { submitGuestAttempt } from "./functions/submit-guest-attempt/resource";
 import { submitSingle } from "./functions/submit-single/resource";
 import { updateMySettings } from "./functions/update-my-settings/resource";
+// AWS AI プラクティショナー（apps/aif。MX-7 後半）
+import { getAifMyStats } from "./functions/aif-get-my-stats/resource";
+import { saveAifSession } from "./functions/aif-save-session/resource";
+import { startAifSession } from "./functions/aif-start-session/resource";
+import { submitAifAttempt } from "./functions/aif-submit-attempt/resource";
 
 const backend = defineBackend({
   auth,
@@ -68,6 +73,10 @@ const backend = defineBackend({
   getStudyDiary,
   saveStudyDiary,
   createShareCard,
+  startAifSession,
+  saveAifSession,
+  submitAifAttempt,
+  getAifMyStats,
 });
 
 /** データモデルのテーブル（モデルの名前 → テーブル） */
@@ -91,6 +100,10 @@ const TABLE_ENV = {
   TABLE_SNS_POST_LOG: "SnsPostLog",
   TABLE_STUDY_DIARY: "StudyDiary",
   TABLE_SHARE_CARD: "ShareCard",
+  // AWS AI プラクティショナーの記録（MX-7 後半。基本情報の表とは別。docs/spec/10-multi-exam.md 9-7）
+  TABLE_AIF_SESSION: "AifSession",
+  TABLE_AIF_ATTEMPT: "AifAttempt",
+  TABLE_AIF_ANSWER_HISTORY: "AifAnswerHistory",
 } as const;
 type TableEnv = keyof typeof TABLE_ENV;
 
@@ -170,6 +183,19 @@ const ACCESS: [typeof backend.getSet, Access][] = [
     { read: ["TABLE_ATTEMPT", "TABLE_USER_STATS", "TABLE_USER_SETTINGS"], write: ["TABLE_SHARE_CARD"] },
   ],
   /*
+    AWS AI プラクティショナー（MX-7 後半）。問題・正解・回の組は Lambda に同梱しているので、問題のテーブルは読まない。
+    基本情報の表（ExamSession・Attempt・AnswerHistory など）には触れない。
+    書けるのは AWS AI の表だけで、submitAifAttempt の UserStats は連続学習日数の更新のため（試験をまたいで1つ）。
+    getAifMyStats は、受験の記録と連続学習日数を読むだけ（索引への Query は下で付ける）
+  */
+  [backend.startAifSession, { read: [], write: ["TABLE_AIF_SESSION"] }],
+  [backend.saveAifSession, { read: [], write: ["TABLE_AIF_SESSION"] }],
+  [
+    backend.submitAifAttempt,
+    { read: [], write: ["TABLE_AIF_SESSION", "TABLE_AIF_ATTEMPT", "TABLE_AIF_ANSWER_HISTORY", "TABLE_USER_STATS"] },
+  ],
+  [backend.getAifMyStats, { read: ["TABLE_AIF_ATTEMPT", "TABLE_USER_STATS"], write: [] }],
+  /*
     退会（M6）。本人のデータを消すので、利用者のデータのテーブルすべてに読み書き（消す・書き換える）の権限が要る。
     問題・正解・セットのテーブル（Question・QuestionKey・ExamSet）は読めない（退会には不要なため）。
     2026-11-10 開発者の了承済み（下の索引への Query・Cognito の AdminDeleteUser も同じ）
@@ -189,6 +215,10 @@ const ACCESS: [typeof backend.getSet, Access][] = [
         "TABLE_RATING",
         "TABLE_PASS_PURCHASE",
         "TABLE_STUDY_DIARY", // 学習日記（M15）
+        // AWS AI プラクティショナーの記録（MX-7 後半）
+        "TABLE_AIF_SESSION",
+        "TABLE_AIF_ATTEMPT",
+        "TABLE_AIF_ANSWER_HISTORY",
       ],
     },
   ],
@@ -289,6 +319,16 @@ backend.getMyStats.resources.lambda.addToRolePolicy(
 );
 backend.getReview.resources.lambda.addToRolePolicy(
   new PolicyStatement({ actions: ["dynamodb:Query"], resources: [HISTORY_BY_ATTEMPT_INDEX_ARN] }),
+);
+/*
+  AWS AI のマイページ（MX-7 後半）は「本人の受験を新しい順に」を、AifAttempt の userId＋submittedAt の索引で検索する。
+  索引の名前は、退会の一覧（shared/account-deletion.ts の USER_ID_INDEX）と同じものを使う
+*/
+backend.getAifMyStats.resources.lambda.addToRolePolicy(
+  new PolicyStatement({
+    actions: ["dynamodb:Query"],
+    resources: [`${tables.AifAttempt.tableArn}/index/${USER_ID_INDEX.AifAttempt}`],
+  }),
 );
 
 /*
@@ -412,6 +452,10 @@ backend.addOutput({
       StudyDiary: tables.StudyDiary.tableName,
       // SNS シェア（M12）の結合テストで、カードの中身（userId がない・ttl がある）を確かめ、後片付けするために使う
       ShareCard: tables.ShareCard.tableName,
+      // AWS AI（MX-7 後半）の結合テストで、締め切りを過ぎた状態を作る・記録を確かめる・退会で消えたことを確かめるために使う
+      AifSession: tables.AifSession.tableName,
+      AifAttempt: tables.AifAttempt.tableName,
+      AifAnswerHistory: tables.AifAnswerHistory.tableName,
     },
   },
 });

@@ -7,7 +7,7 @@
 
     1. ゲスト（ログインしていない人）は deleteAccount を呼べない
     2. 退会すると、本人のデータ（ExamSession・Attempt・AnswerHistory・Entitlement・UserSettings・UserStats・
-       Rating・PassPurchase・StudyDiary〈学習日記。M15〉）が消え、Report は本人と結びつかない userId に置き換わり、Cognito の利用者が無くなる
+       Rating・PassPurchase・StudyDiary〈学習日記。M15〉・AWS AI の AifSession・AifAttempt・AifAnswerHistory〈MX-7 後半〉）が消え、Report は本人と結びつかない userId に置き換わり、Cognito の利用者が無くなる
     3. 別の利用者のデータは消えない
     4. 冪等性（べきとうせい＝同じ操作を何回くり返しても、結果が1回目と同じになる性質）：
        途中まで消えた状態から呼んでも成功し、残りが消える。Cognito の利用者が消えたあとに、
@@ -74,6 +74,9 @@ const T = sandboxTables([
   "Rating",
   "PassPurchase",
   "StudyDiary",
+  "AifSession",
+  "AifAttempt",
+  "AifAnswerHistory",
 ] as const);
 type TableName = keyof typeof T;
 
@@ -208,6 +211,19 @@ async function seedUserData(sub: string, only?: readonly TableName[]): Promise<S
   await add("StudyDiary", {
     id: `${sub}#2026-11-01`, userId: sub, date: "2026-11-01", minutes: 30, mood: "good", memo: "テストの日記",
   });
+  // AWS AI プラクティショナーの記録（MX-7 後半。基本情報とは別の表）。退会のときに一緒に消えるはず
+  await add("AifSession", {
+    id: `${tag}-aif-session`, userId: sub, setId: "aif-mock-01", startedAt: now, minutes: 90, deadline: now,
+    answers: "{}", status: "submitted",
+  });
+  await add("AifAttempt", {
+    id: `${tag}-aif-attempt`, userId: sub, setId: "aif-mock-01", mode: "mock", correctCount: 0, total: 65, rate: 0,
+    durationSec: 60, byDomain: "[]", submittedAt: now,
+  });
+  await add("AifAnswerHistory", {
+    id: `${tag}-aif-history`, userId: sub, questionId: "aif-0001", attemptId: `${tag}-aif-attempt`,
+    mode: "mock", chosen: "A", correct: false, answeredAt: now,
+  });
   /*
     1人1件のデータ（id ＝ sub）。Entitlement は有料プランのころの記録（今は何も書き込まない）だが、
     古い記録が残っている利用者が退会したときにも消えることを確かめるため、入れておく
@@ -276,8 +292,8 @@ describe("退会：本人のデータと Cognito の利用者が消え、ほか�
     await callDeleteAccount();
   }, 120_000);
 
-  it("本人の ExamSession・Attempt・AnswerHistory・Rating・PassPurchase・StudyDiary・Entitlement・UserSettings・UserStats が消える", async () => {
-    expect(targetData.owned.length).toBe(9);
+  it("本人の ExamSession・Attempt・AnswerHistory・Rating・PassPurchase・StudyDiary・AWS AI の記録3つ・Entitlement・UserSettings・UserStats が消える", async () => {
+    expect(targetData.owned.length).toBe(12);
     expect(await remaining(targetData)).toEqual([]);
   });
 

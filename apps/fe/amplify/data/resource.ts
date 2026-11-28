@@ -48,6 +48,11 @@ import { submitDailyQuestion } from "../functions/submit-daily-question/resource
 import { submitGuestAttempt } from "../functions/submit-guest-attempt/resource";
 import { submitSingle } from "../functions/submit-single/resource";
 import { updateMySettings } from "../functions/update-my-settings/resource";
+// AWS AI プラクティショナー（apps/aif）の Lambda（MX-7 後半。docs/spec/10-multi-exam.md 9-7）
+import { getAifMyStats } from "../functions/aif-get-my-stats/resource";
+import { saveAifSession } from "../functions/aif-save-session/resource";
+import { startAifSession } from "../functions/aif-start-session/resource";
+import { submitAifAttempt } from "../functions/aif-submit-attempt/resource";
 
 /** API の操作をすべて止める（画面からは読むことも書くこともできない） */
 const NO_CLIENT_ACCESS = ["queries", "mutations", "subscriptions"] as const;
@@ -364,6 +369,72 @@ const schema = a.schema({
     .authorization((allow) => [allow.group("admin").to(["read"])]),
 
   // -------------------------------------------------------------
+  // AWS AI プラクティショナー（apps/aif）の記録（MX-7 後半。2026-11-29。docs/spec/10-multi-exam.md 9-7）
+  // -------------------------------------------------------------
+  /*
+    基本情報の表（ExamSession・Attempt・AnswerHistory）とは別の表にしています（開発者の決定）。
+    同じ表に入れると、基本情報のマイページ・解き直し・学習日記などの Lambda が、AWS AI の記録まで読んでしまい、
+    すべてに「基本情報だけ」の絞り込みを足す必要があるためです。別の表なら、基本情報の動きは何も変わりません。
+    考え方は基本情報の表と同じです：本人は読むだけ、書くのは Lambda だけ（時間や結果を書き換えられないように）。
+    AWS AI の問題そのもの（問題文・正解・解説）は DB に入れず、Lambda に同梱しています（apps/aif/scripts/build-sets.ts）。
+  */
+
+  /** AWS AI の解答中のセッション。answers は { 問題ID: ["A", "C"] } の形 */
+  AifSession: a
+    .model({
+      userId: a.string().required(),
+      setId: a.string().required(),
+      startedAt: a.datetime().required(),
+      minutes: a.integer(), //   制限時間（分）。練習は時間なしなので空
+      deadline: a.datetime(), // 終了時刻。時間なしなら空
+      answers: a.json().required(),
+      status: a.enum(["in_progress", "submitted"]),
+    })
+    // 退会のときに本人のセッションを探して消すための索引（名前は aifSessionsByUserId）
+    .secondaryIndexes((index) => [index("userId")])
+    .disableOperations(READ_ONLY)
+    .authorization((allow) => [allow.ownerDefinedIn("userId").identityClaim("sub").to(["read"])]),
+
+  /** AWS AI の受験1回分の結果。rate は正答率（0〜100）、byDomain は分野別の成績 */
+  AifAttempt: a
+    .model({
+      userId: a.string().required(),
+      setId: a.string().required(),
+      mode: a.enum(["mock", "practice"]),
+      correctCount: a.integer().required(),
+      total: a.integer().required(),
+      rate: a.integer().required(),
+      durationSec: a.integer().required(),
+      byDomain: a.json().required(),
+      late: a.boolean(), // 締め切りを過ぎて届き、保存済みの解答で採点したか
+      submittedAt: a.datetime().required(),
+    })
+    // マイページで本人の受験を新しい順に読む・退会で消すための索引（名前は aifAttemptsByUserIdAndSubmittedAt）
+    .secondaryIndexes((index) => [index("userId").sortKeys(["submittedAt"])])
+    .disableOperations(READ_ONLY)
+    .authorization((allow) => [allow.ownerDefinedIn("userId").identityClaim("sub").to(["read"])]),
+
+  /** AWS AI の問題ごとの解答の記録。chosen は "A" や "A,C"（選んでいなければ空） */
+  AifAnswerHistory: a
+    .model({
+      userId: a.string().required(),
+      questionId: a.string().required(),
+      attemptId: a.string().required(),
+      mode: a.string().required(),
+      chosen: a.string(),
+      correct: a.boolean().required(),
+      answeredAt: a.datetime().required(),
+    })
+    /*
+      本人の記録を新しい順に読む（間違えた問題の振り返り）・退会で消すための索引と、
+      1回の受験の記録をまとめて読む（受験の見直し）ための索引。どちらも、あとから足すと本番のテーブルの
+      作り直しの手間がかかるので、最初から作っておきます
+    */
+    .secondaryIndexes((index) => [index("userId").sortKeys(["answeredAt"]), index("attemptId")])
+    .disableOperations(READ_ONLY)
+    .authorization((allow) => [allow.ownerDefinedIn("userId").identityClaim("sub").to(["read"])]),
+
+  // -------------------------------------------------------------
   // カスタム操作（Lambda で作る API。docs/spec/02-data-model.md 2-4）
   // 結果の形が複雑なので、返り値は JSON（a.json）にしている
   // -------------------------------------------------------------
@@ -586,6 +657,42 @@ const schema = a.schema({
     .mutation()
     .returns(a.json())
     .handler(a.handler.function(deleteAccount))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /*
+    AWS AI プラクティショナー（apps/aif。MX-7 後半）。どれもログインユーザーだけが、本人の分だけを扱う。
+    ゲストは apps/aif のサーバーアクションで解く（結果は保存しない。packages/aif-core/src/guest-access.ts）
+  */
+
+  /** AWS AI の解答セッションを作り、その回の問題文だけを返す（正解・解説は返さない） */
+  startAifSession: a
+    .mutation()
+    .arguments({ setId: a.string().required() })
+    .returns(a.json())
+    .handler(a.handler.function(startAifSession))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** AWS AI の途中保存（本人のセッションのみ。締め切りまで） */
+  saveAifSession: a
+    .mutation()
+    .arguments({ sessionId: a.id().required(), answers: a.json().required() })
+    .returns(a.json())
+    .handler(a.handler.function(saveAifSession))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** AWS AI の提出・採点・保存（本人のセッションのみ。2回目は拒否）。採点のあとで正解・解説を返す */
+  submitAifAttempt: a
+    .mutation()
+    .arguments({ sessionId: a.id().required(), answers: a.json() })
+    .returns(a.json())
+    .handler(a.handler.function(submitAifAttempt))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** AWS AI のマイページ（受験の履歴・分野別の正答率・連続学習日数） */
+  getAifMyStats: a
+    .query()
+    .returns(a.json())
+    .handler(a.handler.function(getAifMyStats))
     .authorization((allow) => [allow.authenticated()]),
 });
 

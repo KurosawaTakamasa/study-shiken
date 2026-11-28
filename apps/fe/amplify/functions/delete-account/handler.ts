@@ -114,6 +114,10 @@ const BY_INDEX: [model: UserIdIndexModel, env: string][] = [
   ["PassPurchase", "TABLE_PASS_PURCHASE"],
   // 学習日記（M15）。1人1日1件なので、何件もありうる（id は "<sub>#<日付>"）
   ["StudyDiary", "TABLE_STUDY_DIARY"],
+  // AWS AI プラクティショナーの記録（MX-7 後半。基本情報とは別の表）
+  ["AifSession", "TABLE_AIF_SESSION"],
+  ["AifAttempt", "TABLE_AIF_ATTEMPT"],
+  ["AifAnswerHistory", "TABLE_AIF_ANSWER_HISTORY"],
 ];
 
 /** 1人1件のもの（id ＝ sub） */
