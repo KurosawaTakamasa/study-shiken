@@ -157,6 +157,22 @@ study-shiken.com            ← 入口（apps/portal）。試験を選ぶ・お�
 
 - `docs/spec/00-overview.md`（全体の構成図・用語）、`01-architecture.md`（モノレポ・3つのアプリ）、`02-data-model.md`（`exam` の項目・複数の正解）、`08-roadmap.md`（MX の追加）。基本情報だけの仕様は、MX-1 のときに `docs/fe/` へ移す。
 
+## 9-0. 決まったこと（2026-11-28 開発者の決定。計画を了承）
+
+- この計画で進める（MX-1 から）。本番の Amplify の設定を変える MX-2 の前に、もう一度確認を取る。
+- AWS AI のゲストの範囲：基本情報と同じ考え方（模擬試験の最初の数回と、分野別の練習の一部だけログインなし。結果は記録しない。数は MX-7 で決める）。
+- 連続学習日数：試験をまたいで1つ（どちらの試験を解いても「学習した日」）。
+- GitHub のリポジトリ名：今は変えない（手元のフォルダ名だけ study-shiken にする）。
+
+## 9-1. MX-1 の記録（2026-11-28）
+
+- ブランチ `monorepo` で、今のアプリ一式（src・shared・amplify・content・scripts・tests・tools・設定ファイル）を、**中身を変えずに** `apps/fe` へ移した。
+  `amplify/` と `shared/` の間に相対パスの読み込みがあるので、MX-1 では `amplify/` も `apps/fe` の中に置いたまま（`packages/backend` への切り出しは MX-4 で決める）。
+- いちばん上の `package.json` を npm workspaces にし、`package-lock.json` を作り直した。`.gitignore` は、どのフォルダの node_modules・.next なども無視する形に。
+- `amplify.yml` を `applications:`（appRoot: apps/fe、buildPath: /）の形に書き換えた。**本当に動くかは MX-2 の dev のビルドで確かめる。**
+- CLAUDE.md の最初に「リポジトリの形」の節を足し、README を書き直した。
+- 確認：`apps/fe` で lint・単体テスト 932本・build・E2E 221本がすべて通過。
+
 ## 9. 要確認事項（開発者に決めてほしいこと）
 
 1. **AWS AI のアプリの名前**（例：「AWS AI プラクティショナー模試」）と、入口の名前（「スタディしけん」のまま）。

@@ -3,6 +3,16 @@
 このファイルは Claude Code がこのリポジトリで作業するときに、毎回最初に読む「共通ルール」です。
 詳しい仕様は `docs/spec/` にあります。作業の進め方はスキル `kamokub-dev` に従ってください。
 
+## リポジトリの形（2026-11-28 からモノレポ。最初に読む）
+
+- このリポジトリは、複数の試験のアプリをまとめた1つのリポジトリ（モノレポ。npm workspaces）。計画は `docs/spec/10-multi-exam.md`。
+  - `apps/fe/` … 基本情報 科目B のアプリ（fe.study-shiken.com）。**この下の説明に出てくる `src/`・`shared/`・`amplify/`・`content/`・`scripts/`・`tests/`・`tools/` は、すべて `apps/fe/` の中のこと。**
+  - `apps/portal/`（入口）・`apps/aif/`（AWS AI プラクティショナー）・`packages/`（共通部品）は、計画の MX-4 以降で作る。
+  - `docs/` と `.claude/`（スキル）は、リポジトリのいちばん上に置く。
+- **コマンドは `apps/fe` で実行する**（`cd apps/fe && npm run test` など）。コードのパスは「コマンドを実行したフォルダ」から数えているため。
+  リポジトリのいちばん上の `npm run dev`・`build`・`lint`・`test`・`e2e` は、`apps/fe` のものを呼ぶ近道。
+- パッケージはリポジトリのいちばん上の `node_modules` にまとめて入る（`npm install` もいちばん上で）。Next.js の説明は `node_modules/next/dist/docs/`（いちばん上）にある。
+
 ## プロジェクトの概要
 
 - 基本情報技術者試験 **科目B** の演習Webアプリ。本番のCBTに近い画面で問題を解ける。

@@ -3,10 +3,20 @@
 # ================================================================
 # GitHub にブランチを push すると、Amplify Hosting がこの手順でバックエンドと画面をビルドして公開します。
 #
-#   backend  … amplify/ の定義どおりに、そのブランチ専用のバックエンド（Cognito・DynamoDB・Lambda）を作る・更新する。
+# ■ モノレポの形（2026-11-28。docs/spec/10-multi-exam.md）
+#   このリポジトリには複数のアプリ（apps/fe・あとで apps/portal・apps/aif）を置きます。
+#   applications: の1項目が、Amplify Hosting のアプリ1つ分の手順です。
+#   appRoot ＝ そのアプリのフォルダ。Amplify のアプリ側の環境変数 AMPLIFY_MONOREPO_APP_ROOT と
+#   同じ値にする必要があります（公式：monorepo-configuration。今あるアプリは手で設定する）。
+#   buildPath: / ＝ コマンドをリポジトリのいちばん上で動かす指定。npm workspaces（1つのリポジトリで
+#   複数のパッケージを扱うしくみ）では、パッケージをいちばん上の node_modules にまとめて入れるため。
+#
+#   backend  … apps/fe/amplify/ の定義どおりに、そのブランチ専用のバックエンド（Cognito・DynamoDB・Lambda）を作る・更新する。
 #              ampx pipeline-deploy は、Amplify Hosting の中で使うためのデプロイの命令。
-#              終わると amplify_outputs.json が作られ、画面のビルドがそれを読み込む。
-#   frontend … Next.js をビルドする（npm run build）。.next フォルダが公開される。
+#              終わると apps/fe/amplify_outputs.json が作られ、画面のビルドがそれを読み込む。
+#              バックエンドは、基本情報のアプリ（このアプリ）が持ち続ける。ほかのアプリは同じものを使う（10-multi-exam.md 2-2）。
+#   frontend … Next.js をビルドする（npm run build -w fe ＝ workspace「fe」〈apps/fe〉の build を動かす）。
+#              apps/fe/.next フォルダが公開される。
 #
 # npm install ＝ package-lock.json を読んで、パッケージを入れる命令。
 #   本当は npm ci（ロックファイルとずれていたら止まる、より厳密な命令）を使いたいところですが、
@@ -17,24 +27,29 @@
 # 注意：Amplify Hosting の公式の対応表は Next.js 15 までで、Next.js 16 は試しのデプロイで動作を確かめる
 #       （docs/spec/00-overview.md の要確認事項 Q6）。
 version: 1
-backend:
-  phases:
-    build:
-      commands:
-        - node --version
-        - npm install --cache .npm --prefer-offline --no-audit --no-fund
-        - npx ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID
-frontend:
-  phases:
-    build:
-      commands:
-        - npm run build
-  artifacts:
-    baseDirectory: .next
-    files:
-      - "**/*"
-  cache:
-    paths:
-      - .next/cache/**/*
-      - .npm/**/*
-      - node_modules/**/*
+applications:
+  - appRoot: apps/fe
+    backend:
+      buildPath: /
+      phases:
+        build:
+          commands:
+            - node --version
+            - npm install --cache .npm --prefer-offline --no-audit --no-fund
+            # cd は同じ行の中だけで効くように && でつなぐ（amplify_outputs.json を apps/fe に作るため）
+            - cd apps/fe && npx ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID
+    frontend:
+      buildPath: /
+      phases:
+        build:
+          commands:
+            - npm run build -w fe
+      artifacts:
+        baseDirectory: apps/fe/.next
+        files:
+          - "**/*"
+      cache:
+        paths:
+          - apps/fe/.next/cache/**/*
+          - .npm/**/*
+          - node_modules/**/*
