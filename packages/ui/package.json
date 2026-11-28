@@ -1,0 +1,14 @@
+{
+  "name": "@study-shiken/ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "スタディしけんの3つのアプリ（portal・fe・aif）で共通の画面の部品（ボタン・カードなど）。MX-4（docs/spec/10-multi-exam.md）",
+  "exports": {
+    "./Button": "./src/Button.tsx",
+    "./Card": "./src/Card.tsx"
+  },
+  "peerDependencies": {
+    "next": "*",
+    "react": "*"
+  }
+}

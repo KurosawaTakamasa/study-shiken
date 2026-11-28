@@ -13,6 +13,11 @@
 */
 
 @import "tailwindcss";
+/*
+  共通の部品（packages/ui）の中のクラス名も、Tailwind に探させる（MX-4）。
+  Tailwind はこのアプリのフォルダの中を自動で探すが、アプリの外（リポジトリの packages/）は探さないため。
+*/
+@source "../../../../packages/ui/src";
 
 @theme {
   --color-navy: #1f3a68; /*   見出し・ボタンなどの基本の色 */

@@ -203,6 +203,15 @@ study-shiken.com            ← 入口（apps/portal）。試験を選ぶ・お�
 - **MX-5 入口**：`apps/portal`（ポート 3002）に study-shiken.com の入口を作った。トップ（試験のカード：基本情報＝公開中で fe.study-shiken.com へ、AWS AI＝準備中。`src/lib/exams.ts` の status を "open" にすると公開に切り替わる）、お知らせ、運営者（肩書きだけ）、規約とプライバシーは fe のページへのリンク、非公式の表記、SEO（canonical・OGP・構造化データ・robots・sitemap）。lint・単体テスト7本・build・E2E 4本が通過。
 - 残り：portal と aif の Amplify アプリを作り、study-shiken.com・aif.study-shiken.com につなぐこと（**本番に関わるので開発者の確認のあと**）。AWS AI のログイン・記録（MX-7 後半）。MX-3（手元のフォルダの改名）。MX-4（共通部品のまとめ）。入口専用の SNS カードの画像。
 
+## 9-5. MX-4 の記録（2026-11-28）
+
+- 開発者の指示「MX-3 と 4 を実行して本日の作業を終了する」。
+- 3つのアプリにコピーで重なっていた画面の部品（Button・Card〈Card・Notice・PageHeader〉）を `packages/ui`（パッケージ名 `@study-shiken/ui`）にまとめた。3つのコピーは、先頭の説明を除いて中身が同じだった。
+- 各アプリの `src/components/ui/Button.tsx`・`Card.tsx` は、`@study-shiken/ui` を読み込み直す（再エクスポートする）だけの短いファイルにした（今ある `@/components/ui/…` の読み込みを書き換えずに済むように）。
+- 各アプリに、`next.config.ts` の `transpilePackages: ["@study-shiken/ui"]`（パッケージの TypeScript を Next.js に変換させる）と、`globals.css` の `@source "../../../../packages/ui/src"`（Tailwind にパッケージの中のクラス名も探させる）を足した。
+- 確認：3つのアプリで lint・単体テスト（932・17・7本）・build が通過し、作られた CSS にパッケージの中のクラスが入っていることを確かめた。E2E は基本情報220本・AWS AI 4本・入口4本が通過（時間切れのテスト1本は、パソコンの負荷が高い時間帯に落ち、1本だけで流すと通過）。
+- **今回まとめなかったもの**：採点・時間・セッションなどのロジック（`packages/exam-core`）。基本情報（正解1つ・記号はア〜コ）と AWS AI（複数選択・記号は A〜E）で形が違い、まとめると基本情報の採点にも手が入るため。AWS AI のログイン・記録（MX-7 後半）を作るときに、あわせて決める。
+
 ## 9. 要確認事項（開発者に決めてほしいこと）
 
 1. **AWS AI のアプリの名前**（例：「AWS AI プラクティショナー模試」）と、入口の名前（「スタディしけん」のまま）。
