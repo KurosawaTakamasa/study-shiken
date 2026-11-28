@@ -17,7 +17,7 @@ import Link from "next/link";
 
 import { AmplifyClient } from "@/components/AmplifyClient";
 import { HeaderAuth } from "@/components/HeaderAuth";
-import { APP_NAME, DISCLAIMER, SITE_NAME } from "@/lib/brand";
+import { APP_NAME, DISCLAIMER, PRIVACY_URL, SITE_NAME, TERMS_URL } from "@/lib/brand";
 
 import "./globals.css";
 
@@ -70,6 +70,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="mt-auto border-t border-line bg-white">
           <div className="mx-auto w-full max-w-5xl px-4 py-6 text-xs text-sub">
             <p>{DISCLAIMER}</p>
+            {/* 規約とポリシーは、すべてのサイトで共通の文書（基本情報のサイトに置いている。src/lib/brand.ts） */}
+            <p className="mt-2 flex flex-wrap gap-x-4">
+              <a href={TERMS_URL} className="underline underline-offset-4 hover:no-underline">
+                利用規約
+              </a>
+              <a href={PRIVACY_URL} className="underline underline-offset-4 hover:no-underline">
+                プライバシーポリシー
+              </a>
+            </p>
             <p className="mt-2">© 2026 {SITE_NAME}</p>
           </div>
         </footer>

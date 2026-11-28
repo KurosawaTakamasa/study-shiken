@@ -25,6 +25,17 @@ test("利用規約：第3条（料金）に無料で使えることが書かれ�
   await expect(page.getByRole("heading", { name: /解約と返金/ })).toHaveCount(0);
 });
 
+test("利用規約とプライバシーポリシーは、スタディしけんのすべてのサイト（基本情報・AWS AI など）が対象", async ({ page }) => {
+  // 2026-11-29 に、すべてのアプリで共通の文書にした（shared/brand.ts の LEGAL_SCOPE）
+  for (const path of ["/legal/terms", "/legal/privacy"]) {
+    await page.goto(path);
+    await expect(page.getByText(/aif\.study-shiken\.com/).first()).toBeVisible();
+    await expect(page.getByText(/fe\.study-shiken\.com/).first()).toBeVisible();
+  }
+  await page.goto("/legal/privacy");
+  await expect(page.getByRole("heading", { level: 2, name: "3. 本サービスのサイトの間での取扱い" })).toBeVisible();
+});
+
 test("ログイン画面：新規登録には、利用規約とプライバシーポリシーへの同意のチェックが必要", async ({ page }) => {
   await page.goto("/login");
   /*

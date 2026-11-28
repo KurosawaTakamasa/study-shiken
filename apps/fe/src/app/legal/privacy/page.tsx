@@ -14,23 +14,25 @@
     - アクセス解析のツールは、今は使っていない（使い始めるときは、この文書も直す）
   2026-11-16 に有料プランをやめたので、契約の状態・決済サービス（Stripe）・お支払いのお知らせについての記述を外しました
   （有料プランがあったころの文面は、ブランチ paid-version に残しています）。
+  2026-11-29 に、入口・基本情報・AWS AI など、スタディしけんのすべてのサイトで共通のポリシーにしました（開発者の指示）。
+  アカウントと学習の記録は、同じバックエンド（apps/fe/amplify）で、サイトをまたいで扱っています（連続学習日数は試験をまたいで1つ）。
   運営者の氏名・問い合わせ先・制定日は src/lib/brand.ts（2026-11-10 開発者が決定）。文面は必要に応じて専門家に確認してもらいます。
 */
 
 import { LegalPage, LegalSection, NumberedList } from "@/components/legal/LegalPage";
-import { CONTACT_EMAIL, FULL_NAME, LEGAL_ESTABLISHED, LEGAL_REVISED, OPERATOR_NAME } from "@/lib/brand";
+import { CONTACT_EMAIL, LEGAL_ESTABLISHED, LEGAL_REVISED, LEGAL_SCOPE, OPERATOR_NAME, SITE_NAME } from "@/lib/brand";
 import { publicPage } from "@/lib/seo";
 
 // 題名・説明・正規の URL（src/lib/seo.ts）
-export const metadata = publicPage("/legal/privacy", "プライバシーポリシー", "基本情報技術者試験 科目B模試（スタディしけん）のプライバシーポリシーです。");
+export const metadata = publicPage("/legal/privacy", "プライバシーポリシー", "スタディしけん（基本情報技術者試験 科目B模試・AWS 認定 AI プラクティショナー模試など）のプライバシーポリシーです。");
 
 /** プライバシーポリシーのページ */
 export default function PrivacyPage() {
   return (
     <LegalPage title="プライバシーポリシー" updated={`制定日：${LEGAL_ESTABLISHED}　改定日：${LEGAL_REVISED}`}>
       <p>
-        {OPERATOR_NAME}（以下「運営者」といいます）は、「{FULL_NAME}
-        」（以下「本サービス」といいます）における、利用者の個人情報の取扱いについて、次のとおりプライバシーポリシーを定めます。
+        {OPERATOR_NAME}（以下「運営者」といいます）は、「{SITE_NAME}」（{LEGAL_SCOPE}。以下「本サービス」といいます）における、
+        利用者の個人情報の取扱いについて、次のとおりプライバシーポリシーを定めます。
       </p>
 
       <LegalSection title="1. 取得する情報">
@@ -38,7 +40,7 @@ export default function PrivacyPage() {
         <NumberedList
           items={[
             "登録の際にいただくメールアドレス（パスワードは暗号化した形で保存され、運営者も見ることはできません）",
-            "学習の記録（解答の内容、得点、受験した日時など）と、受験日・文字の大きさなどの設定",
+            "学習の記録（試験ごとの解答の内容、得点・正答率、受験した日時など）と、受験日・文字の大きさなどの設定",
             "アクセスの記録（IP アドレス、ブラウザの種類、アクセスした日時など）。サーバーの運用やセキュリティの確保のために、自動で記録されます",
           ]}
         />
@@ -57,7 +59,14 @@ export default function PrivacyPage() {
         />
       </LegalSection>
 
-      <LegalSection title="3. 第三者への提供">
+      <LegalSection title="3. 本サービスのサイトの間での取扱い">
+        <p>
+          アカウントは本サービスのすべてのサイトで共通です。メールアドレスと学習の記録は、本サービスのサイトの間で共通に管理し、
+          上の目的の範囲で利用します（たとえば、連続学習日数は、どの試験のサイトで学習した日も数えます）。
+        </p>
+      </LegalSection>
+
+      <LegalSection title="4. 第三者への提供">
         <p>
           運営者は、法令に基づく場合を除き、利用者の同意なく個人情報を第三者に提供しません。
           ただし、本サービスの提供に必要な範囲で、次の事業者のサービスを利用し、情報の取扱いを委託しています。
@@ -73,7 +82,7 @@ export default function PrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection title="4. Cookie などの利用">
+      <LegalSection title="5. Cookie などの利用">
         <p>
           本サービスは、ログインの状態を保つために Cookie（ブラウザに小さな情報を保存するしくみ）を使います。
           また、登録せずに解いている途中の解答や、文字の大きさなどの表示の設定を、ブラウザの保存領域（localStorage）に保存します。
@@ -82,7 +91,7 @@ export default function PrivacyPage() {
         <p>現在、広告の配信や、外部のアクセス解析のツールは利用していません。</p>
       </LegalSection>
 
-      <LegalSection title="5. 安全管理">
+      <LegalSection title="6. 安全管理">
         <p>
           運営者は、個人情報の漏えい・滅失・毀損を防ぐため、通信の暗号化、アクセスできる人の制限など、適切な安全管理の措置を講じます。
         </p>
@@ -92,28 +101,28 @@ export default function PrivacyPage() {
         誤りのご報告を退会のときに消さないのは、報告をもとに問題を直す作業が、退会のあとも続くことがあるためです。
         だれが送ったかは分からない形（本人と結びつかない形）にして残します（開発者の決定 2026-11-10）。
       */}
-      <LegalSection title="6. 保存期間と削除">
+      <LegalSection title="7. 保存期間と削除">
         <p>
-          個人情報は、本サービスの提供に必要な期間だけ保存します。利用者が退会したときは、アカウントと学習の記録を削除します。
+          個人情報は、本サービスの提供に必要な期間だけ保存します。利用者が退会したときは、アカウントと、本サービスのすべてのサイトの学習の記録を削除します。
           また、障害に備えたバックアップのデータは、一定の期間（最大35日）が過ぎたあとに自動で消去されます。
           なお、退会したときも、問題の誤りのご報告は、本人と結びつかない形にしたうえで、問題の修正のために残すことがあります。
         </p>
       </LegalSection>
 
-      <LegalSection title="7. 開示・訂正・削除などの請求">
+      <LegalSection title="8. 開示・訂正・削除などの請求">
         <p>
           利用者は、運営者が保有する自己の個人情報について、開示・訂正・利用の停止・削除を求めることができます。
           下記のお問い合わせ先までご連絡ください。ご本人であることを確認したうえで、法令に従い、遅滞なく対応します。
         </p>
       </LegalSection>
 
-      <LegalSection title="8. プライバシーポリシーの変更">
+      <LegalSection title="9. プライバシーポリシーの変更">
         <p>
           運営者は、必要に応じて本ポリシーを変更することがあります。重要な変更をする場合は、本サービスの中でお知らせします。
         </p>
       </LegalSection>
 
-      <LegalSection title="9. お問い合わせ先">
+      <LegalSection title="10. お問い合わせ先">
         <p>
           運営者：{OPERATOR_NAME}
           <br />

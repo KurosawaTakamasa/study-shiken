@@ -7,17 +7,19 @@
   トラブルのときの扱いを、前もって決めておくための文書です。
   2026-11-16 に有料プランをやめたので、料金と支払い・解約と返金の条を外し、「無料で利用できる」という条に置き換えました
   （有料プランがあったころの文面は、ブランチ paid-version に残しています）。
+  2026-11-29 に、入口・基本情報・AWS AI など、スタディしけんのすべてのサイトで共通の規約にしました（開発者の指示）。
+  「本サービス」は、サイト全体（shared/brand.ts の LEGAL_SCOPE）を指します。ほかのアプリ（apps/portal・apps/aif）は、このページへリンクします。
   運営者の氏名・問い合わせ先・制定日は src/lib/brand.ts（2026-11-10 開発者が決定）。文面は必要に応じて専門家に確認してもらいます。
 */
 
 import Link from "next/link";
 
 import { LegalPage, LegalSection, NumberedList } from "@/components/legal/LegalPage";
-import { FULL_NAME, LEGAL_ESTABLISHED, LEGAL_REVISED, OPERATOR_NAME } from "@/lib/brand";
+import { LEGAL_ESTABLISHED, LEGAL_REVISED, LEGAL_SCOPE, OPERATOR_NAME, SITE_NAME } from "@/lib/brand";
 import { publicPage } from "@/lib/seo";
 
 // 題名・説明・正規の URL（src/lib/seo.ts）
-export const metadata = publicPage("/legal/terms", "利用規約", "基本情報技術者試験 科目B模試（スタディしけん）の利用規約です。");
+export const metadata = publicPage("/legal/terms", "利用規約", "スタディしけん（基本情報技術者試験 科目B模試・AWS 認定 AI プラクティショナー模試など）の利用規約です。");
 
 const LINK = "text-navy underline underline-offset-4 hover:no-underline";
 
@@ -27,7 +29,7 @@ export default function TermsPage() {
     <LegalPage title="利用規約" updated={`制定日：${LEGAL_ESTABLISHED}　改定日：${LEGAL_REVISED}`}>
       <p>
         この利用規約（以下「本規約」といいます）は、{OPERATOR_NAME}
-        （以下「運営者」といいます）が提供する「{FULL_NAME}」（以下「本サービス」といいます）の利用条件を定めるものです。
+        （以下「運営者」といいます）が提供する「{SITE_NAME}」（{LEGAL_SCOPE}。以下「本サービス」といいます）の利用条件を定めるものです。
         本サービスを利用するすべての方（以下「利用者」といいます）は、本規約に同意したうえで本サービスを利用するものとします。
       </p>
 
@@ -43,7 +45,7 @@ export default function TermsPage() {
       <LegalSection title="第2条（アカウント）">
         <NumberedList
           items={[
-            "利用者は、運営者の定める方法で登録することにより、アカウントを作成できます。",
+            "利用者は、運営者の定める方法で登録することにより、アカウントを作成できます。アカウントは、本サービスのすべてのサイトで共通に使えます。",
             "アカウントは、1人につき1つとします。アカウントを他人に使わせたり、譲渡・貸与・共有したりすることはできません。",
             "利用者は、自己の責任においてメールアドレスとパスワードを管理するものとします。アカウントが第三者に使用されたことによる損害について、運営者は責任を負いません（運営者に故意または重大な過失がある場合を除きます）。",
           ]}
@@ -86,16 +88,16 @@ export default function TermsPage() {
 
       <LegalSection title="第7条（退会）">
         <p>
-          利用者は、運営者の定める方法により、いつでも退会できます。退会すると、学習の記録などのデータは削除され、元に戻すことはできません。
+          利用者は、運営者の定める方法により、いつでも退会できます。退会すると、本サービスのすべてのサイトの学習の記録などのデータが削除され、元に戻すことはできません。
         </p>
       </LegalSection>
 
       <LegalSection title="第8条（免責）">
         <NumberedList
           items={[
-            "本サービスは、基本情報技術者試験の合格を保証するものではありません。本サービスで表示する得点は、学習の目安です。",
+            "本サービスは、各試験の合格を保証するものではありません。本サービスで表示する得点・正答率は、学習の目安です。",
             "運営者は、問題・解説の内容が正確であるよう努めますが、その完全性・正確性を保証するものではありません。誤りを見つけた場合は、できるだけ早く修正します。",
-            "本サービスは、独立行政法人情報処理推進機構（IPA）とは関係がありません。",
+            "本サービスは、独立行政法人情報処理推進機構（IPA）、Amazon Web Services（AWS）など、各試験を実施・認定する団体とは関係がありません。本サービスの問題は運営者のオリジナルで、実際の試験問題ではありません。",
             "運営者は、本サービスの利用によって利用者に生じた損害について、運営者に故意または重大な過失がある場合を除き、責任を負いません。",
           ]}
         />

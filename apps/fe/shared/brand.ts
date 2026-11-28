@@ -74,10 +74,20 @@ export const SITE_ORIGIN = "https://fe.study-shiken.com";
 export const LEGAL_ESTABLISHED = "2026年11月10日";
 
 /**
- * 法務ページの改定日。有料プランをやめ、料金と支払いの決まり・決済サービスの記述を外した日（2026-11-16）。
+ * 法務ページの改定日。
+ *   2026-11-16 … 有料プランをやめ、料金と支払いの決まり・決済サービスの記述を外した
+ *   2026-11-29 … 入口・基本情報・AWS AI など、スタディしけんのすべてのサイトで共通の規約・ポリシーにした（開発者の指示）
  * また有料にするときは、文面を戻して（ブランチ paid-version）、この日付も新しくする。
  */
-export const LEGAL_REVISED = "2026年11月16日";
+export const LEGAL_REVISED = "2026年11月29日";
+
+/**
+ * 規約・プライバシーポリシーが対象にするサイトの範囲（2026-11-29。すべてのアプリで共通の文書にした）。
+ * 規約とポリシーは fe.study-shiken.com/legal/ の1か所に置き、入口（apps/portal）・AWS AI（apps/aif）からもここへリンクする。
+ * 試験のサイトを増やしても、study-shiken.com のサブドメインなら、この文書がそのまま当てはまる。
+ */
+export const LEGAL_SCOPE =
+  `study-shiken.com と、そのサブドメインで提供する学習サイト（基本情報技術者試験 科目B模試〈fe.study-shiken.com〉、AWS 認定 AI プラクティショナー模試〈aif.study-shiken.com〉など）`;
 
 /**
  * 記事の書き手・運営者の肩書き（2026-11-23 開発者の決定）。
