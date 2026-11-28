@@ -1,0 +1,25 @@
+{
+  "id": "aif-0168",
+  "answer": [
+    "D"
+  ],
+  "explanation": "ベンチマークデータセットは、モデルの性能を比較するために用意された標準的な問題と正解の集合です。すべてのモデルに同じデータセットと評価指標を使うことで、客観的で再現性のある比較ができます。モデルごとに異なる質問や印象だけで比べると公平な比較になりません。公開日の新しさや宣伝文は性能の根拠になりません。ただし汎用ベンチマークは自社の業務を完全には反映しないため、自社データでの評価も併用するのが望ましいです。ポイント：比較は『同じ問題・同じ物差し』で。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-058"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Evaluate the performance of Amazon Bedrock resources",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      },
+      {
+        "label": "Text summarization for model evaluation in Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-tasks-text-summary.html"
+      }
+    ],
+    "changes": ""
+  }
+}

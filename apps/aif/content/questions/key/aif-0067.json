@@ -1,0 +1,21 @@
+{
+  "id": "aif-0067",
+  "answer": [
+    "B"
+  ],
+  "explanation": "長い契約書の要点を短くまとめるのは、生成AIの代表的なユースケースであるテキスト要約です。LLM は文書全体の内容を理解し、重要な部分を自然な文章で簡潔に表現できます。感情分析や言語検出は文章を分類するタスクで、要点をまとめることはできません。OCR は画像から文字を取り出す技術で、要約は行いません。ポイント：「長い→短く」は要約。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-017"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Content Domain 2: Fundamentals of GenAI（AWS Certified AI Practitioner 試験ガイド）",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      }
+    ],
+    "changes": ""
+  }
+}

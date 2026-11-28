@@ -1,0 +1,25 @@
+{
+  "id": "aif-0144",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Chain-of-Thought（思考の連鎖）プロンプトは、答えだけでなく途中の推論過程を段階的に書かせる手法で、計算や論理的な推論を要する問題の正答率を高めやすくなります。「=」をストップシーケンスにすると、計算の途中で生成が止まってしまいます。数値のみに限定すると、推論過程を省略させることになり逆効果です。temperature を最大にすると出力が不安定になります。ポイント：多段階の推論は『ステップごとに考えさせる』。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-034"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What Is Chain-of-Thought Prompting?",
+        "url": "https://aws.amazon.com/what-is/chain-of-thought-prompting/"
+      },
+      {
+        "label": "Influence response generation with inference parameters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      }
+    ],
+    "changes": ""
+  }
+}

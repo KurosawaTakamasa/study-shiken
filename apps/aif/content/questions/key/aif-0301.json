@@ -1,0 +1,33 @@
+{
+  "id": "aif-0301",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Amazon Q Developer には、Java のバージョンアップなどを支援するコード変換（トランスフォーメーション）機能があり、IDE から移行に必要なコード変更を提案・適用できます。フルマネージドなので、モデルの学習やホスティングは不要です。Bedrock でのファインチューニングはモデルの学習を伴い、「学習を行わない」条件に反します。Q Business は社内の文書やデータに基づいて業務の質問に答えるアシスタントで、IDE 上でのコード移行には向きません。JumpStart でのデプロイはエンドポイントのホスティングと変換処理の開発が必要で、運用負荷が大きくなります。なお、2026年5月15日以降は Amazon Q Developer の新規申し込みが停止され、コード変換を含む IDE プラグインは2027年4月30日にサポートが終了する予定です（Java のアップグレードの後継として AWS Transform custom が案内されています）。ポイント：「開発者・IDE・コード」は Q Developer、「社員・社内文書」は Q Business。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H2-025"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Transforming code in the IDE with Amazon Q Developer",
+        "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/transform-in-IDE.html"
+      },
+      {
+        "label": "How Amazon Q Developer transforms code for Java language upgrades",
+        "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/how-CT-works.html"
+      },
+      {
+        "label": "Amazon Q Developer end-of-support announcement",
+        "url": "https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/"
+      },
+      {
+        "label": "Amazon Q Business availability change",
+        "url": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/qbusiness-availability-change.html"
+      }
+    ],
+    "changes": "選択肢Cを Amazon SageMaker JumpStart の正式名に。解説に Q Developer の新規申し込み停止（2026-05-15）、コード変換を含む IDE プラグインのサポート終了予定（2027-04-30）、後継の AWS Transform custom を追記。場面を AWS Transform に作り直すかは要判断"
+  }
+}

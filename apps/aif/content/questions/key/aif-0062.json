@@ -1,0 +1,25 @@
+{
+  "id": "aif-0062",
+  "answer": [
+    "D"
+  ],
+  "explanation": "拡散モデルは、画像に少しずつノイズを加えていく過程を学習し、その逆に、ノイズだらけの状態から少しずつノイズを取り除くことで新しい画像を生成します。テキストで指示して画像を作る多くの画像生成モデルで使われています。生成器と識別器を競わせるのは GAN（敵対的生成ネットワーク）、圧縮と復元はオートエンコーダー、次の単語予測は LLM の仕組みです。ポイント：拡散モデル＝ノイズから画像を「浮かび上がらせる」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-012"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Content Domain 2: Fundamentals of GenAI（AWS Certified AI Practitioner 試験ガイド）",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      },
+      {
+        "label": "What is a Diffusion Model?",
+        "url": "https://aws.amazon.com/what-is/diffusion-model/"
+      }
+    ],
+    "changes": ""
+  }
+}

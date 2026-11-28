@@ -1,0 +1,33 @@
+{
+  "id": "aif-0226",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS Glue Data Catalog は、データの場所やスキーマなどのメタデータ（データについての情報）を一元的に保管するデータカタログです。データの起源や構造を文書化することはガバナンスの基本になります。Trusted Advisor はベストプラクティスのチェック、Inspector は脆弱性スキャン、Artifact は AWS のコンプライアンス文書の入手先であり、データカタログの役割は持ちません。ポイント：「どこに何のデータがあるか」→データカタログ。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-011"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Data discovery and cataloging in AWS Glue",
+        "url": "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html"
+      },
+      {
+        "label": "AWS Trusted Advisor",
+        "url": "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+      },
+      {
+        "label": "What is Amazon Inspector?",
+        "url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      },
+      {
+        "label": "What is AWS Artifact?",
+        "url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      }
+    ],
+    "changes": ""
+  }
+}

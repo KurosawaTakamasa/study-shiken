@@ -1,0 +1,29 @@
+{
+  "id": "aif-0338",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon Bedrock Guardrails のコンテンツフィルターには、ジェイルブレイクやプロンプトインジェクションといったプロンプト攻撃を入力段階で検出するカテゴリがあり、独自開発なしで設定だけで有効にできます。拒否トピックは特定の話題を拒否する仕組みで、話題が多岐にわたる今回は登録が追いつかず、運用負荷も大きくなります。機密情報フィルターは個人情報（PII）の検出・マスクが目的で、制約の回避は防げません。コンテキストグラウンディングチェックは回答が参照元に基づくかを確かめる機能で、入力の攻撃検知には使いません。ポイント：『ロールプレイで制約を外す＝ジェイルブレイク』→ Guardrails のプロンプト攻撃フィルター。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-031"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Detect prompt attacks with Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+      },
+      {
+        "label": "Amazon Bedrock FAQs",
+        "url": "https://aws.amazon.com/bedrock/faqs/"
+      },
+      {
+        "label": "Use contextual grounding check to filter hallucinations in responses",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+      }
+    ],
+    "changes": ""
+  }
+}

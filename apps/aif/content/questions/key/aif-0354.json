@@ -1,0 +1,25 @@
+{
+  "id": "aif-0354",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon Augmented AI（A2I）は、推論結果を人がレビューするワークフロー（作業画面やレビュー担当者への割り当てを含む）を提供するサービスで、独自モデルの場合も、信頼度がしきい値未満の案件や無作為抽出した案件をアプリケーションから A2I のヒューマンループに送るだけで人のレビューに回せます。Ground Truth は学習用データにラベルを付けるサービスで、本番運用中の推論結果を確認する用途ではありません。Clarify はバイアスや特徴量の寄与を分析するサービスで、人のレビューの流れは作りません。Model Monitor は本番のデータやモデルの品質を自動で監視しますが、個々の案件を人が確認して結果を確定させる仕組みではありません。ポイント：「推論時に人が確認」は A2I、「学習前に人がラベル付け」は Ground Truth。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H4-010"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Use Amazon Augmented AI with Custom Task Types",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-task-types-custom.html"
+      },
+      {
+        "label": "Data and model quality monitoring with Amazon SageMaker Model Monitor",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+      }
+    ],
+    "changes": ""
+  }
+}

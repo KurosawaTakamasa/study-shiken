@@ -1,0 +1,16 @@
+{
+  "id": "aif-0189",
+  "exam": "aif",
+  "domain": 4,
+  "topic": "Guardrails コンテンツフィルター",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある教育企業が、生成AIを使った子ども向け学習アプリを提供している。ヘイトや暴力などの有害な表現を入力・出力の両方でブロックし、さらにジェイルブレイク（AIの制限を回避させる指示）などのプロンプト攻撃も検出したい。最も適切なものはどれか。",
+  "choices": [
+    "Amazon SageMaker Model Monitor のデータ品質監視",
+    "AWS WAF のマネージドルールによるリクエスト制御",
+    "Amazon Rekognition の画像ラベル検出",
+    "Amazon Bedrock Guardrails のコンテンツフィルター"
+  ],
+  "answerCount": 1
+}

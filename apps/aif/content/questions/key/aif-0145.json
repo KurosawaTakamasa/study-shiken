@@ -1,0 +1,25 @@
+{
+  "id": "aif-0145",
+  "answer": [
+    "D"
+  ],
+  "explanation": "プロンプトテンプレートは、指示や出力形式などの共通部分を固定し、問い合わせ内容などの可変部分だけを差し込めるようにした定型のプロンプトです。誰が使っても同じ品質の指示がモデルに渡るため、出力のばらつきを減らせます。部署ごとにモデルを変えると、むしろ品質のばらつきが大きくなります。自由記述のまま temperature を上げると不安定さが増します。人手に戻すのは生成AI活用の目的に反します。ポイント：品質の標準化はテンプレートで。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-035"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Prompt engineering concepts",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html"
+      },
+      {
+        "label": "Prompt template (Amazon Bedrock Knowledge Bases)",
+        "url": "https://docs.aws.amazon.com/help-panel/bedrock/latest/console/hp-kb-prompt-template.html"
+      }
+    ],
+    "changes": ""
+  }
+}

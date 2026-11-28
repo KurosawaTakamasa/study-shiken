@@ -1,0 +1,25 @@
+{
+  "id": "aif-0335",
+  "answer": [
+    "B"
+  ],
+  "explanation": "推論過程を含む例を示すフューショットの Chain-of-Thought（段階的に考えさせる手法）は、複数の条件を順に確認させることで途中の飛ばしを減らし、出力に推論過程が残るため担当者が根拠を確認できます。結論だけを出させると、途中の推論を飛ばしやすくなり、根拠も確認できません。temperature を上げて多数決をとる方法は、根拠を確認できる形で出力するという条件を満たさず、個々の回答で途中を飛ばす問題も残ります。ファインチューニングは「追加学習なし」の条件に反します。ポイント：『途中を飛ばす・根拠が欲しい』は Chain-of-Thought、形式をそろえるなら例を示すフューショットと組み合わせる。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-028"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Prompt engineering concepts - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html"
+      },
+      {
+        "label": "Content Domain 3: Applications of Foundation Models (AIF-C01 exam guide)",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      }
+    ],
+    "changes": ""
+  }
+}

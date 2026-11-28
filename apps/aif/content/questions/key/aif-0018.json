@@ -1,0 +1,29 @@
+{
+  "id": "aif-0018",
+  "answer": [
+    "C"
+  ],
+  "explanation": "SageMaker AI のサーバーレス推論は、インスタンスの管理が不要で、リクエストに応じて自動的に処理能力が確保され、使われていない間はコンピューティング費用がかからない方式です。断続的・不定期なトラフィックで、コールドスタート（しばらく使われていなかった後の最初の呼び出しで起動待ちが発生すること）を許容できる場合に適しています。常時稼働のリアルタイム推論エンドポイントは、使っていない時間も費用がかかります。バッチ変換は即時のリクエストに応答できません。ポイント：「ときどき使う・アイドル時のコストを抑えたい」はサーバーレス推論。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-018"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Inference options in Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html"
+      },
+      {
+        "label": "Model Hosting FAQs",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/hosting-faqs.html"
+      },
+      {
+        "label": "Deploying ML models using SageMaker Serverless Inference",
+        "url": "https://aws.amazon.com/blogs/machine-learning/deploying-ml-models-using-sagemaker-serverless-inference-preview/"
+      }
+    ],
+    "changes": ""
+  }
+}

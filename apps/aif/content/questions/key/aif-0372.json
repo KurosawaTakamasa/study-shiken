@@ -1,0 +1,29 @@
+{
+  "id": "aif-0372",
+  "answer": [
+    "B"
+  ],
+  "explanation": "東京リージョンで呼び出し、Bedrock のモデル呼び出しログ（プロンプトと応答の内容を記録する機能）を東京リージョンの S3 に出力すれば、処理と保存の場所を国内に保ったまま全文を記録できます。全世界に振り分けるクロスリージョン推論は、推論が他の国のリージョンで処理されうるため(1)を満たしません。CloudTrail の管理イベントは誰がどのAPIを呼んだかの記録で、プロンプトと応答の本文は残らないため(2)を満たしません。米国リージョンのバケットに集約すると、ログという形でデータが国外に保存されるため(1)を満たしません。ポイント：データレジデンシー（データを置く国・地域の制約）は推論の処理先とログの保存先の両方で確認する。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H5-010"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Route model inference requests across AWS Regions with cross-Region inference",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+      },
+      {
+        "label": "Settings（Model invocation logging）",
+        "url": "https://docs.aws.amazon.com/help-panel/bedrock/latest/console/hp-settings.html"
+      },
+      {
+        "label": "Monitor Amazon Bedrock API calls using CloudTrail",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html"
+      }
+    ],
+    "changes": ""
+  }
+}

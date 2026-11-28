@@ -1,0 +1,21 @@
+{
+  "id": "aif-0081",
+  "answer": [
+    "D"
+  ],
+  "explanation": "コンバージョン率は、サイトの訪問者や閲覧者のうち、購入などの目的の行動をとった人の割合で、商品説明の改善が売上に結びついたかを測るのに適したビジネス指標です。損失の値は学習中のモデルの技術的な指標、CloudWatch で計測する GPU 使用率や処理時間（レイテンシー）はシステムの性能指標であり、ビジネスへの効果を直接示すものではありません。ポイント：「買ってくれたか」を測るならコンバージョン率。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-031"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Content Domain 2: Fundamentals of GenAI（AWS Certified AI Practitioner 試験ガイド）",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      }
+    ],
+    "changes": ""
+  }
+}

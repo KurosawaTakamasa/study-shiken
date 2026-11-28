@@ -1,0 +1,21 @@
+{
+  "id": "aif-0323",
+  "answer": [
+    "D"
+  ],
+  "explanation": "埋め込みベクトルはモデルごとに表す空間（次元数や意味の配置）が異なるため、異なるモデルで作ったベクトル同士を比べても意味のある類似度になりません。そのため、全文書を新しいモデルで埋め込み直し（再インデックス）、質問も同じモデルで埋め込む必要があります。新規文書だけを新モデルにすると、既存文書と新規文書でベクトル空間が混在し、正しく比較できません。質問側だけを変えても同じ理由で検索が崩れます。生成モデルの提供元を合わせる必要はなく、問題の本質は埋め込みの一貫性です。ポイント：『文書と質問は必ず同じ埋め込みモデル』。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-016"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "How Amazon Bedrock knowledge bases work",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html"
+      }
+    ],
+    "changes": ""
+  }
+}

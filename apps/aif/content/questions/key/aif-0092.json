@@ -1,0 +1,25 @@
+{
+  "id": "aif-0092",
+  "answer": [
+    "A"
+  ],
+  "explanation": "オンデマンドモードは、事前のコミットメントなしに、使った入力・出力トークンの量だけを支払う方式で、不定期で少量の利用や PoC に最適です。プロビジョンドスループットは一定の処理能力を確保する方式で、利用が少ないと割高になります。EC2 のリザーブドインスタンスや AWS Outposts（AWS の設備を自社拠点に置くサービス）は、長期の利用や特別な要件向けで、この場面には過剰です。ポイント：「少量・不定期・お試し」はオンデマンド。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-042"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Effective cost optimization strategies for Amazon Bedrock",
+        "url": "https://aws.amazon.com/blogs/machine-learning/effective-cost-optimization-strategies-for-amazon-bedrock/"
+      },
+      {
+        "label": "ADVCOST05-BP06 Use provisioned throughput for steady-state agents and on-demand pricing for variable workloads",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/advcost05-bp06.html"
+      }
+    ],
+    "changes": ""
+  }
+}

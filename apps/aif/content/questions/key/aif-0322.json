@@ -1,0 +1,33 @@
+{
+  "id": "aif-0322",
+  "answer": [
+    "A"
+  ],
+  "explanation": "（a）の OpenSearch Serverless は、容量管理が不要なサーバーレスの検索エンジンで、キーワードによる全文検索とベクトル検索の両方を扱えます。（b）の Aurora PostgreSQL は pgvector 拡張でベクトルを列として保存でき、既存テーブルと SQL で結合しながら類似検索できます。（c）の Neptune はグラフデータベースで、エンティティ（製品や部品などの実体）間の関係をたどる GraphRAG のような用途に向きます。（a）を Aurora、（b）を OpenSearch とする組み合わせは、検索エンジンでない DB を（a）に、SQL で業務テーブルと結合できない検索エンジンを（b）に割り当てています。（a）を Neptune、（c）を OpenSearch とする組み合わせは、全文検索をグラフDBに、関係の探索を検索エンジンに割り当てています。（b）を Neptune、（c）を Aurora とする組み合わせは、SQL での結合をグラフDBに、関係の探索をリレーショナルDBに割り当てています。ポイント：『検索エンジン＝OpenSearch』『SQL＝Aurora pgvector』『関係＝Neptune』。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-015"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Working with vector search collections",
+        "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html"
+      },
+      {
+        "label": "What is Amazon OpenSearch Serverless?",
+        "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-overview.html"
+      },
+      {
+        "label": "Using Aurora PostgreSQL as a Knowledge Base for Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html"
+      },
+      {
+        "label": "Build a knowledge base with Amazon Neptune Analytics graphs",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs.html"
+      }
+    ],
+    "changes": ""
+  }
+}

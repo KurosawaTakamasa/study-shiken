@@ -1,0 +1,29 @@
+{
+  "id": "aif-0017",
+  "answer": [
+    "B"
+  ],
+  "explanation": "リアルタイム推論エンドポイントは、常時稼働するインスタンス上でモデルを動かし、リクエストに対して低遅延で応答を返す方式で、ユーザー操作に即座に反応する推薦などに向いています。トラフィックが一日中安定して続くなら、常時稼働のコストにも見合います。バッチ変換はまとめて処理する方式で、その場での応答には使えません。非同期推論はリクエストをキューに入れて後から結果を返す方式で、ミリ秒単位の応答には向きません。Processing ジョブはデータの前処理や評価などのバッチ処理用です。ポイント：「即時・低遅延・継続的なトラフィック」はリアルタイム推論。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-017"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Inference options in Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html"
+      },
+      {
+        "label": "Model Hosting FAQs",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/hosting-faqs.html"
+      },
+      {
+        "label": "Data transformation workloads with SageMaker Processing",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/processing-job.html"
+      }
+    ],
+    "changes": ""
+  }
+}

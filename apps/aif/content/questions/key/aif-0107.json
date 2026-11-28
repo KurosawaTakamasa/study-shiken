@@ -1,0 +1,25 @@
+{
+  "id": "aif-0107",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon Bedrock のバッチ推論は、大量のリクエストをファイルにまとめて送り、非同期で一括処理する仕組みで、一般にオンデマンドのリアルタイム呼び出しより低コストで利用できます。リアルタイム性が不要な夜間の一括処理に向いています。プロビジョンドスループットは常時一定の処理能力が必要な場合向けで、この用途では割高になりがちです。速さが不要なのに低レイテンシーの高価なモデルを選ぶのも無駄が大きくなります。ポイント：「急がない大量処理」はバッチ推論。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-057"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Process multiple prompts with batch inference",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html"
+      },
+      {
+        "label": "Amazon Bedrock Pricing",
+        "url": "https://aws.amazon.com/bedrock/pricing/"
+      }
+    ],
+    "changes": ""
+  }
+}

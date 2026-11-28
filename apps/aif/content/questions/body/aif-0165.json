@@ -1,0 +1,16 @@
+{
+  "id": "aif-0165",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "Bedrockでのファインチューニング準備",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業が Amazon Bedrock のモデルカスタマイズ機能でファインチューニングを行う。学習データの準備方法として最も適切なものはどれか。",
+  "choices": [
+    "学習データを Amazon Bedrock Guardrails の拒否トピックとして登録する",
+    "プロンプトと期待する出力のペアを JSON Lines 形式でまとめ、Amazon S3 に保存する",
+    "学習データをベクトル化して Amazon OpenSearch Serverless に保存する",
+    "学習データをプロンプトテンプレートに埋め込んで毎回送信する"
+  ],
+  "answerCount": 1
+}

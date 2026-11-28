@@ -1,0 +1,29 @@
+{
+  "id": "aif-0019",
+  "answer": [
+    "A"
+  ],
+  "explanation": "SageMaker AI の非同期推論は、届いたリクエストをキュー（順番待ちの列）に入れて順に処理し、結果を Amazon S3 に保存する方式です（完了や失敗を Amazon SNS で通知させることもできます）。大きなデータや処理時間の長い推論に向いており、リクエストがないときはインスタンス数をゼロまで縮小できます。リアルタイム推論は短時間で応答を返す用途向けで、長時間の処理には向きません。サーバーレス推論も短時間の処理と比較的小さなデータ向けです。Ground Truth はデータのラベル付けのサービスで、推論方式ではありません。ポイント：「大きいデータ・長い処理・後で結果を受け取る」は非同期推論。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-019"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Inference options in Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html"
+      },
+      {
+        "label": "Asynchronous inference",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html"
+      },
+      {
+        "label": "Amazon SageMaker Ground Truth Keeps Simplifying Labeling Workflows",
+        "url": "https://aws.amazon.com/blogs/aws/amazon-sagemaker-ground-truth-keeps-simplifying-labeling-workflows/"
+      }
+    ],
+    "changes": "解説の「完了を通知する」を、Amazon SNS による通知は任意の設定であることが分かる書き方に直した。"
+  }
+}

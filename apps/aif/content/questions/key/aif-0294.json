@@ -1,0 +1,30 @@
+{
+  "id": "aif-0294",
+  "answer": [
+    "A",
+    "D"
+  ],
+  "explanation": "プロビジョンドスループット（モデルユニットを時間単位で購入し、一定の処理量を確保する方式）は、24時間ほぼ一定の大量リクエストで処理量を保証したい（1）に適しています。バッチ推論は入力をまとめて S3 に置いて非同期に処理する方式で、対応モデルではオンデマンドより割安になるため、即時性の不要な（2）に適しています。（1）は顧客との対話でリアルタイムの応答が必要なため、非同期のバッチ推論は使えません。（2）は月1回しか処理しないため、プロビジョンドスループットを1か月確保すると大半の時間が使われずに費用が無駄になります。オンデマンドは柔軟ですが、（1）の処理量の確保も（2）の割安さも満たしません。ポイント：「一定・大量・保証」はプロビジョンド、「まとめて・急がない」はバッチ。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H2-018"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Increase model invocation capacity with Provisioned Throughput in Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
+      },
+      {
+        "label": "Process multiple prompts with batch inference",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html"
+      },
+      {
+        "label": "ADVCOST05-BP06 Use provisioned throughput for steady-state agents and on-demand pricing for variable workloads",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/advcost05-bp06.html"
+      }
+    ],
+    "changes": ""
+  }
+}

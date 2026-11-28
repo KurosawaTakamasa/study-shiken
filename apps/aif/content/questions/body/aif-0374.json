@@ -1,0 +1,16 @@
+{
+  "id": "aif-0374",
+  "exam": "aif",
+  "domain": 5,
+  "topic": "データリネージとデータカタログ",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある企業で、本番モデルの予測に問題が見つかった。原因調査のため、(1) そのモデルバージョンがどのデータセット、どの前処理ジョブ、どの学習ジョブから作られたかを自動で記録された関係からたどり、(2) 分析者が社内のデータセットをメタデータで検索して見つけられるようにしたい。それぞれに適した組み合わせはどれか。",
+  "choices": [
+    "(1) は Amazon SageMaker ML Lineage Tracking、(2) は AWS Glue Data Catalog",
+    "(1) は Amazon SageMaker Model Cards に記載した開発履歴、(2) は AWS Glue Data Catalog",
+    "(1) は Amazon SageMaker ML Lineage Tracking、(2) は AWS CloudTrail",
+    "(1) は Amazon SageMaker Model Monitor、(2) は Amazon Macie"
+  ],
+  "answerCount": 1
+}

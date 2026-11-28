@@ -1,0 +1,56 @@
+{
+  "id": "aif-0397",
+  "answer": [
+    "A",
+    "B"
+  ],
+  "explanation": "インテリジェントプロンプトルーティング（プロンプトの内容から、同じモデルファミリーの中で応答の品質とコストのつり合いがよいモデルを自動で選ぶ機能）を使うと、簡単な質問は安いモデルで処理できるためコストを抑えられます。クロスリージョン推論（推論プロファイルを通じて、複数のリージョンにリクエストを自動で振り分けるしくみ）を使うと、1つのリージョンに負荷が集中しにくくなり、スロットリングを受けにくくなります。すべてを高性能なモデルで処理するとコストが増え、1つのリージョンだけでは上限にも達しやすくなります。temperature は出力のばらつきの調整で、コストや可用性とは関係がありません。クォータはアカウントとリージョンの単位で決まるため、IAM ユーザーを増やしても回避できず、不要なユーザーを増やすことはセキュリティの面でも望ましくありません。ポイント：コストはプロンプトルーティング、スロットリング対策はクロスリージョン推論。",
+  "choiceNotes": [
+    [
+      "A",
+      "正解。プロンプトごとに適したモデルへ振り分けるため、品質を保ちながら、簡単な質問を安いモデルで処理してコストを下げられます。"
+    ],
+    [
+      "B",
+      "正解。米国内や EU 内などの範囲、または世界全体の複数のリージョンへリクエストを振り分け、アクセスが集中したときのスロットリングを抑えます。データを処理してよい地域の規則がある場合は、範囲を限定したプロファイルを選びます。"
+    ],
+    [
+      "C",
+      "簡単な質問にも高価なモデルを使うためコストが増え、1つのリージョンのクォータの上限にも達しやすくなります。"
+    ],
+    [
+      "D",
+      "temperature は出力のばらつきを調整する値で、コストやスロットリングの対策にはなりません。"
+    ],
+    [
+      "E",
+      "クォータはアカウントとリージョンの単位で決まるため、IAM ユーザーを増やしても回避できず、セキュリティの面でも望ましくありません。"
+    ]
+  ],
+  "origin": {
+    "stock": "practice-35",
+    "originalId": "17"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Understanding intelligent prompt routing in Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html"
+      },
+      {
+        "label": "Increase throughput with cross-Region inference",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+      },
+      {
+        "label": "How do I troubleshoot the ThrottlingException error when I use Amazon Bedrock on-demand resources?",
+        "url": "https://repost.aws/knowledge-center/bedrock-throttling-error"
+      },
+      {
+        "label": "Quotas for Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html"
+      }
+    ],
+    "changes": ""
+  }
+}

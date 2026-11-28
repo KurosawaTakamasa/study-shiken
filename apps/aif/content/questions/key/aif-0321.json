@@ -1,0 +1,33 @@
+{
+  "id": "aif-0321",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon DocumentDB はベクトル検索に対応しており、既存の JSON ドキュメントに埋め込みベクトルのフィールドを追加して類似検索できるため、「サービスを増やさない」「同期処理を作らない」の両条件を満たします。Neptune はグラフデータベースで、別サービスへの移行が必要になります。OpenSearch Serverless は強力なベクトル検索エンジンですが、新サービスの追加とカタログの同期処理が必要です。Aurora PostgreSQL の pgvector も有力な選択肢ですが、既存データベースからの移行が前提になり条件に合いません。ポイント：ベクトルストアは『今使っているデータベースで足りるか』から考える。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-014"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Vector search for Amazon DocumentDB",
+        "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/vector-search.html"
+      },
+      {
+        "label": "Working with vector search collections",
+        "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html"
+      },
+      {
+        "label": "Using Aurora PostgreSQL as a Knowledge Base for Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html"
+      },
+      {
+        "label": "Build a knowledge base with Amazon Neptune Analytics graphs",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs.html"
+      }
+    ],
+    "changes": ""
+  }
+}

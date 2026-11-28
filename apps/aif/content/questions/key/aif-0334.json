@@ -1,0 +1,26 @@
+{
+  "id": "aif-0334",
+  "answer": [
+    "B",
+    "C"
+  ],
+  "explanation": "Agents は、基盤モデルの推論能力を使ってユーザーの依頼を複数のステップに分解し、必要な処理を順に計画・実行（オーケストレーション）します。また、アクショングループに定義した API を Lambda 関数などを通じて呼び出し、内見予約の登録のような外部システムの操作を行えます。Agents は実行のたびにモデルの重みを再学習することはなく、モデルのカスタマイズは別の機能です。個人情報（PII）のマスクは Amazon Bedrock Guardrails の機密情報フィルターの役割で、Agents に Guardrails を関連付けて初めて適用されます。文書を継続事前学習用データに自動変換する機能は Agents にはありません。ポイント：Agents＝『計画（タスク分解）＋行動（API呼び出し）』。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-027"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Guidance for Automating Tasks Using Agents for Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/solutions/automating-tasks-using-agents-for-amazon-bedrock/"
+      },
+      {
+        "label": "Amazon Bedrock FAQs",
+        "url": "https://aws.amazon.com/bedrock/faqs/"
+      }
+    ],
+    "changes": ""
+  }
+}

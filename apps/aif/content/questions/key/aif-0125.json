@@ -1,0 +1,25 @@
+{
+  "id": "aif-0125",
+  "answer": [
+    "C"
+  ],
+  "explanation": "埋め込みモデルは、文章を意味を反映した数値ベクトルに変換します。文書と質問を同じ方法でベクトル化することで、意味が近い文書をベクトルデータベースから検索できます。最終的な回答文の生成はテキスト生成モデルの役割です。有害表現のブロックは Guardrails などの安全対策機能が担います。RAG ではモデルの重みは更新しません。ポイント：埋め込み＝『意味を数値にして近さを測れるようにする』。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-015"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "機械学習における埋め込みとは",
+        "url": "https://aws.amazon.com/what-is/embeddings-in-machine-learning/"
+      },
+      {
+        "label": "検索拡張生成（RAG）とは",
+        "url": "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+      }
+    ],
+    "changes": ""
+  }
+}

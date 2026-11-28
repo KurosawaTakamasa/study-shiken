@@ -1,0 +1,16 @@
+{
+  "id": "aif-0112",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "モデル選定（モダリティ）",
+  "level": "basic",
+  "status": "draft",
+  "question": "あるEC企業が、商品説明のテキストから販促用の画像を自動生成したい。Amazon Bedrock で利用するモデルの種類として最も適切なものはどれか。",
+  "choices": [
+    "Stability AI の Stable Image Ultra などのテキストから画像を生成するモデル",
+    "Amazon Titan Text Embeddings などのテキスト埋め込みモデル",
+    "Amazon Transcribe などの音声をテキストに変換するサービス",
+    "Amazon Comprehend などのテキスト分析サービス"
+  ],
+  "answerCount": 1
+}

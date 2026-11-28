@@ -1,0 +1,25 @@
+{
+  "id": "aif-0003",
+  "answer": [
+    "D"
+  ],
+  "explanation": "人間の言葉（テキスト）をコンピュータで理解・処理する分野を自然言語処理（NLP）といい、文章の感情（ポジティブ／ネガティブ）を判定する感情分析はその代表例です。コンピュータビジョンは画像を扱う分野です。時系列予測は売上や気温など時間順に並んだ数値の将来値を予測するもので、文章の意味判定ではありません。音声合成はテキストを音声に変換する技術です。ポイント：「文章の意味・感情・要約・翻訳」はNLP。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-003"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Detect sentiment from customer reviews using Amazon Comprehend",
+        "url": "https://aws.amazon.com/blogs/machine-learning/detect-sentiment-from-customer-reviews-using-amazon-comprehend/"
+      },
+      {
+        "label": "What is Machine Learning?",
+        "url": "https://aws.amazon.com/what-is/machine-learning/"
+      }
+    ],
+    "changes": ""
+  }
+}

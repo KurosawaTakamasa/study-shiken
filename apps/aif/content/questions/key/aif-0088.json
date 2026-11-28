@@ -1,0 +1,25 @@
+{
+  "id": "aif-0088",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon Bedrock は、さまざまな提供者の基盤モデルを、単一の API からサーバーレスで利用できるフルマネージドサービスです。インフラの構築や管理が不要で、利用した分だけ支払えます。Amazon EC2 で自前ホストするとインフラ管理が必要になります。SageMaker Ground Truth はデータのラベル付けのサービス、Amazon Comprehend は感情分析などの自然言語処理を行う学習済みAIサービスで、さまざまな基盤モデルを利用する用途には合いません。ポイント：「インフラ管理なしで複数の FM を API で」なら Bedrock。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-038"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon Bedrock Documentation",
+        "url": "https://aws.amazon.com/documentation-overview/bedrock/"
+      },
+      {
+        "label": "Overview of Amazon Web Services: Machine Learning (ML) and Artificial Intelligence (AI)",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html"
+      }
+    ],
+    "changes": ""
+  }
+}

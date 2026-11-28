@@ -1,0 +1,21 @@
+{
+  "id": "aif-0233",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS CloudTrail は、AWS アカウント内の API 操作（誰が、いつ、どこから、何をしたか）を記録するサービスで、操作履歴の追跡や監査に使います。Trusted Advisor はベストプラクティスに沿っているかの推奨事項を示すサービス、Macie は S3 内の機密データ検出、Artifact は AWS のコンプライアンスレポートの入手先で、操作履歴は記録しません。ポイント：「誰が・いつ・何をした」→CloudTrail。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-018"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Monitor Amazon Bedrock API calls using CloudTrail",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html"
+      }
+    ],
+    "changes": ""
+  }
+}

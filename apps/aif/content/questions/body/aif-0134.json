@@ -1,0 +1,16 @@
+{
+  "id": "aif-0134",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "Agentsのアクショングループ",
+  "level": "basic",
+  "status": "draft",
+  "question": "Amazon Bedrock Agents で、エージェントが社内の在庫管理システムのAPIを呼び出せるようにしたい。一般的な構成として最も適切なものはどれか。",
+  "choices": [
+    "在庫データをモデルのファインチューニングに使う",
+    "在庫管理システムの画面をスクリーンショットでプロンプトに貼り付ける",
+    "アクショングループを定義し、APIスキーマと AWS Lambda 関数を関連付ける",
+    "Amazon Bedrock Guardrails の拒否トピックに在庫管理を登録する"
+  ],
+  "answerCount": 1
+}

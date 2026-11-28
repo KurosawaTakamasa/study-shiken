@@ -1,0 +1,47 @@
+{
+  "id": "aif-0395",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon Nova Micro はテキストだけを扱う、Nova のなかで最も低コスト・低遅延のモデルで、大量のテキスト分類に向きます。Amazon Nova Canvas はテキストや画像の入力から画像を生成・編集するモデル、Amazon Nova Reel はテキストや画像の入力から短い動画を生成するモデルです。2つめの選択肢はモデルの用途（テキスト・画像・動画）が入れ替わっています。Amazon Titan Embeddings は文章を埋め込み（意味を表す数値の並び）に変えるモデル、Amazon Transcribe は音声の文字起こし、Amazon Polly はテキストの読み上げで、画像や動画は生成できません。Amazon Comprehend はテキストの分析、Amazon Rekognition は画像・動画の分析のサービスで、生成は行いません。ポイント：テキストを安く速く処理するなら Nova Micro、画像生成は Nova Canvas、動画生成は Nova Reel。",
+  "choiceNotes": [
+    [
+      "A",
+      "Nova Micro はテキスト専用で低コスト・低遅延、Nova Canvas は画像の生成、Nova Reel は動画の生成のモデルで、3つの要件に合います。"
+    ],
+    [
+      "B",
+      "各モデルの用途（テキスト・画像・動画）が入れ替わっています。"
+    ],
+    [
+      "C",
+      "埋め込み・音声の文字起こし・テキストの読み上げのためのもので、画像や動画は生成できません。"
+    ],
+    [
+      "D",
+      "Nova Canvas は画像生成のモデルで、Comprehend と Rekognition は分析のサービスです。画像や動画の生成には使えません。"
+    ]
+  ],
+  "origin": {
+    "stock": "practice-35",
+    "originalId": "15"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Nova Canvas - Amazon Bedrock（model card）",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-canvas.html"
+      },
+      {
+        "label": "Nova Reel - Amazon Bedrock（model card）",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-reel.html"
+      },
+      {
+        "label": "Nova Micro - Amazon Bedrock（model card）",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-micro.html"
+      }
+    ],
+    "changes": ""
+  }
+}

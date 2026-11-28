@@ -1,0 +1,16 @@
+{
+  "id": "aif-0188",
+  "exam": "aif",
+  "domain": 4,
+  "topic": "Guardrails 拒否トピック",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある銀行が Amazon Bedrock で顧客向けチャットボットを構築している。法規制上の理由から、特定の株式の購入を勧めるような投資助言の話題には一切応答しないようにしたい。最も適切な方法はどれか。",
+  "choices": [
+    "Amazon Bedrock Knowledge Bases",
+    "Amazon Bedrock のモデル評価",
+    "Amazon Bedrock Guardrails の拒否トピック",
+    "Amazon Comprehend のキーフレーズ抽出"
+  ],
+  "answerCount": 1
+}

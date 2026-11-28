@@ -1,0 +1,16 @@
+{
+  "id": "aif-0220",
+  "exam": "aif",
+  "domain": 5,
+  "topic": "Amazon Macie",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業は、Amazon S3 に集めた顧客対応ログを使って基盤モデルをファインチューニングする予定である。学習前に、ログの中にクレジットカード番号や氏名などの個人情報が含まれていないかを自動で検出したい。最も適切なサービスはどれか。",
+  "choices": [
+    "AWS CloudTrail",
+    "Amazon Macie",
+    "AWS Trusted Advisor",
+    "AWS Audit Manager"
+  ],
+  "answerCount": 1
+}

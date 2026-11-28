@@ -1,0 +1,21 @@
+{
+  "id": "aif-0239",
+  "answer": [
+    "D"
+  ],
+  "explanation": "ISO/IEC 42001 は、組織がAIシステムを責任をもって開発・提供・利用するためのマネジメントシステムを定めた国際規格です。ISO/IEC 27001 は情報セキュリティ全般、ISO 9001 は品質管理、ISO 14001 は環境管理のマネジメントシステム規格で、AIの管理に特化したものではありません。ただし、実際には 27001 と組み合わせて運用されることもあります。ポイント：AIのマネジメントシステム規格＝ISO/IEC 42001。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-024"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "ISO 42001 Artificial Intelligence Management System（AWS コンプライアンス）",
+        "url": "https://aws.amazon.com/compliance/iso-42001-faqs/"
+      }
+    ],
+    "changes": ""
+  }
+}

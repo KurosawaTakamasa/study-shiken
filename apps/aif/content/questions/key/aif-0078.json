@@ -1,0 +1,25 @@
+{
+  "id": "aif-0078",
+  "answer": [
+    "A"
+  ],
+  "explanation": "生成AIの出力には不正確な内容やハルシネーションが含まれる可能性があるため、誤りの影響が大きい用途では、人が出力を確認するヒューマンインザループ（人が工程に入って確認・判断する仕組み）を組み込むことが重要です。temperature を上げると出力のばらつきが増え、正確さの面では逆効果になりえます。小型モデルへの切り替えやプロンプトの短縮は、速度やコストの改善策であり、正確さの担保にはなりません。ポイント：ミスが許されない用途は「AIが下書き、人が確認」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-028"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Security considerations for data in generative AI",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html"
+      },
+      {
+        "label": "Design a prompt",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html"
+      }
+    ],
+    "changes": ""
+  }
+}

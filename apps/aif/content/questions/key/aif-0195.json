@@ -1,0 +1,21 @@
+{
+  "id": "aif-0195",
+  "answer": [
+    "A"
+  ],
+  "explanation": "実在しない判例の引用はハルシネーション（事実でない内容をもっともらしく生成する現象）の典型例で、そのまま使うと信用失墜や法的責任につながります。RAG（検索拡張生成）で実在するデータベースから根拠を取得し、さらに専門家が人の目で確認することでリスクを大きく下げられます。temperature（出力のランダムさを調整するパラメータ）を上げると、むしろ事実から外れやすくなります。大きなモデルでもハルシネーションはなくならないため、確認の省略は不適切です。ポイント：ハルシネーション対策は「根拠（RAG）＋人の確認」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D4-015"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Use contextual grounding check to filter hallucinations in responses",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+      }
+    ],
+    "changes": ""
+  }
+}

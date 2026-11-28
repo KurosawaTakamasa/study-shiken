@@ -1,0 +1,25 @@
+{
+  "id": "aif-0117",
+  "answer": [
+    "C"
+  ],
+  "explanation": "top_p は、確率の高い順に候補トークンを並べ、その累積確率が指定値（例：0.9）に達するまでの候補だけからサンプリングする仕組みです。値を小さくすると候補が絞られて出力が保守的になり、大きくすると多様になります。出力の長さ上限は最大トークン長、生成停止の文字列はストップシーケンスです。上位の候補を『個数』で絞るのは top_k で、top_p は『確率の合計』で絞る点が異なります。ポイント：top_p は『確率の合計』で候補を絞る。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-007"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Influence response generation with inference parameters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      },
+      {
+        "label": "InferenceConfiguration",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InferenceConfiguration.html"
+      }
+    ],
+    "changes": ""
+  }
+}

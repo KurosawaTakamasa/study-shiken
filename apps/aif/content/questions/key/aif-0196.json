@@ -1,0 +1,21 @@
+{
+  "id": "aif-0196",
+  "answer": [
+    "B"
+  ],
+  "explanation": "生成AIの誤った助言は、利用者の健康被害（エンドユーザーへのリスク）や企業の評判・顧客の信頼低下につながります。診断や治療など高リスクな話題は Amazon Bedrock Guardrails などで制限し、医師など専門家への相談を案内することで危害を防げます。推論インスタンスを増やして応答速度を上げることや、システムプロンプトで回答を長くさせることは、内容の正確さや安全性を高めません。ファインチューニング用の学習データを減らすと、むしろ品質が下がるおそれがあります。ポイント：高リスク領域は「AIに答えさせない設計」と「専門家への誘導」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D4-016"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Safeguard your Amazon Bedrock app with a guardrail（Denied topics）",
+        "url": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/guardrails.html"
+      }
+    ],
+    "changes": ""
+  }
+}

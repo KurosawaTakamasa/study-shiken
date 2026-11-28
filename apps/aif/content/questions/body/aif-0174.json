@@ -1,0 +1,16 @@
+{
+  "id": "aif-0174",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "Amazon Bedrock Model Evaluation（人による評価）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業が、Amazon Bedrock 上の2つのモデルの回答について、自社の業務担当者が「業務での使いやすさ」「専門的な正確さ」を評価し、比較したい。最も適切な方法はどれか。",
+  "choices": [
+    "Amazon Bedrock Guardrails の単語フィルターで、回答ごとにスコアを付ける",
+    "Amazon Bedrock Model Evaluation で、自社の担当者による人間の評価を行う",
+    "Amazon CloudWatch のメトリクスで、回答の内容と正確さを評価する",
+    "Amazon Bedrock Knowledge Bases の同期ジョブで、回答の品質を評価する"
+  ],
+  "answerCount": 1
+}

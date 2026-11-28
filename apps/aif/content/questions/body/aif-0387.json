@@ -1,0 +1,16 @@
+{
+  "id": "aif-0387",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "Amazon SageMaker Canvas",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある小売企業のマーケティング担当者は、プログラミングや機械学習の専門知識を持っていない。過去の購買履歴の CSV データを使い、来月解約しそうな顧客を予測するモデルを、コードを書かずに画面の操作だけで作成し、予測結果を確認したいと考えている。最も適切な AWS のサービス・機能はどれか。",
+  "choices": [
+    "Amazon SageMaker Canvas",
+    "Amazon SageMaker Feature Store",
+    "Amazon EC2 Trn1 インスタンス",
+    "AWS Glue Data Catalog"
+  ],
+  "answerCount": 1
+}

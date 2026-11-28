@@ -1,0 +1,25 @@
+{
+  "id": "aif-0161",
+  "answer": [
+    "B"
+  ],
+  "explanation": "ファインチューニングの効果は、学習データの量と質に大きく左右されます。データが少なすぎる場合は、タスクを代表する質の高いデータを十分な件数用意することが基本的な対策です。データが少ないまま反復回数だけを増やすと過学習（学習データに適合しすぎて新しいデータで性能が落ちる状態）を起こしやすくなります。temperature は推論時の設定で、学習不足は補えません。モデルの小型化だけでは根本的な解決になりません。ポイント：データが足りなければ、まずデータを集める。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-051"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is Overfitting?",
+        "url": "https://aws.amazon.com/what-is/overfitting/"
+      },
+      {
+        "label": "Prepare data for fine-tuning your models",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "aif-0049",
+  "answer": [
+    "B"
+  ],
+  "explanation": "時系列データとは、一定の時間間隔で記録された値の並びで、時間の順序そのものに意味があるデータです。センサーの値、売上、株価、アクセス数などが代表例で、過去の推移から将来の値を予測する時系列予測に使われます。今回のデータは1時間ごとに記録された数値なので時系列データです。画像・テキスト・音声のデータは、いずれもこのセンサーの数値データには当てはまりません。ポイント：「時刻つきで並んだ数値＋将来を予測」は時系列データ。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-049"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Time Series Forecasts in Amazon SageMaker Canvas",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-time-series.html"
+      }
+    ],
+    "changes": ""
+  }
+}

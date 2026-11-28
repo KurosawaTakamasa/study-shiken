@@ -1,0 +1,25 @@
+{
+  "id": "aif-0367",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS Config はリソースの設定がルールに準拠しているかを継続的に評価し、自動修復（Systems Manager の Automation を使って設定を戻す機能）まで設定できます。誰がいつ操作したかというAPI呼び出しの記録は CloudTrail で確認します。Audit Manager は監査用の証拠を集めて報告書にまとめるサービスで、設定を自動で元に戻す機能ではありません。Trusted Advisor はチェック結果から推奨事項を示すだけで、操作したプリンシパルの特定はできません。Trusted Advisor で検知して自動修正することもできず、Config の設定履歴は「何がどう変わったか」は分かっても誰が操作したかの主たる記録ではありません。ポイント：設定の状態と準拠＝Config、誰が何をしたか＝CloudTrail。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H5-005"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Remediate noncompliant AWS Config rules with AWS Systems Manager Automation runbooks",
+        "url": "https://aws.amazon.com/blogs/mt/remediate-noncompliant-aws-config-rules-with-aws-systems-manager-automation-runbooks/"
+      },
+      {
+        "label": "Who turned on public access to my Amazon S3 bucket?",
+        "url": "https://repost.aws/knowledge-center/s3-bucket-public-access"
+      }
+    ],
+    "changes": ""
+  }
+}

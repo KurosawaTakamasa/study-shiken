@@ -1,0 +1,25 @@
+{
+  "id": "aif-0089",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon Bedrock では、Amazon 自身のモデル（Amazon Nova や Amazon Titan など）に加え、Anthropic、Meta、Mistral AI、Cohere など複数の提供者の基盤モデルを、共通の API で切り替えながら利用できます。サーバーレスのため、GPU インスタンスの起動や管理は不要です。画像認識専用ではなく、テキスト生成、画像生成、埋め込みなど多様な用途のモデルがそろっています。ポイント：Bedrock は「いろいろな会社の FM が並ぶ売り場」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-039"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon Bedrock Documentation",
+        "url": "https://aws.amazon.com/documentation-overview/bedrock/"
+      },
+      {
+        "label": "Overview of Amazon Web Services: Machine Learning (ML) and Artificial Intelligence (AI)",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html"
+      }
+    ],
+    "changes": ""
+  }
+}

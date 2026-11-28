@@ -1,0 +1,16 @@
+{
+  "id": "aif-0095",
+  "exam": "aif",
+  "domain": 2,
+  "topic": "SageMaker JumpStart",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業のデータサイエンティストが、公開されている事前学習済みモデルを自社の AWS アカウント内のエンドポイントにデプロイし、インスタンスの種類やファインチューニングの設定を細かく制御したいと考えている。最も適切なサービスはどれか。",
+  "choices": [
+    "PartyRock",
+    "Amazon Q Business",
+    "Amazon Bedrock のプレイグラウンド",
+    "Amazon SageMaker JumpStart"
+  ],
+  "answerCount": 1
+}

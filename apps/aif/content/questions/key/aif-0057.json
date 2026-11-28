@@ -1,0 +1,25 @@
+{
+  "id": "aif-0057",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Transformer は、自己注意（セルフアテンション：文中のどの語がどの語と関係が深いかを計算する仕組み）を中心としたアーキテクチャです。全トークンをまとめて並列に処理できるため、大量データでの学習に向いており、LLM の基盤になっています。畳み込みは CNN、1語ずつの再帰処理は RNN、報酬による学習は強化学習の特徴です。ポイント：Transformer＝アテンションで並列処理。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-007"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What are Transformers?",
+        "url": "https://aws.amazon.com/what-is/transformers-in-artificial-intelligence/"
+      },
+      {
+        "label": "What is LLM (Large Language Model)?",
+        "url": "https://aws.amazon.com/what-is/large-language-model/"
+      }
+    ],
+    "changes": ""
+  }
+}

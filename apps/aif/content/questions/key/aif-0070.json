@@ -1,0 +1,34 @@
+{
+  "id": "aif-0070",
+  "answer": [
+    "B",
+    "E"
+  ],
+  "explanation": "Amazon OpenSearch Service はベクトル検索（k-NN：近いベクトルを探す検索）に対応しており、埋め込みの保存と類似検索に使えます。Amazon Aurora PostgreSQL 互換エディションも pgvector 拡張を使うことでベクトルの保存と類似検索ができます。Amazon SQS はメッセージキュー、AWS Step Functions はワークフローの制御、Amazon CloudFront はコンテンツ配信のサービスで、ベクトルストアではありません。ポイント：ベクトル検索の定番は OpenSearch と pgvector。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-020"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Content Domain 2: Fundamentals of GenAI（AWS Certified AI Practitioner 試験ガイド）",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      },
+      {
+        "label": "k-Nearest Neighbor (k-NN) search in Amazon OpenSearch Service",
+        "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html"
+      },
+      {
+        "label": "Knowledge bases for Amazon Bedrock（Retrieval Augmented Generation options and architectures on AWS）",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/retrieval-augmented-generation-options/rag-fully-managed-bedrock.html"
+      },
+      {
+        "label": "Selecting a vector store for Amazon Bedrock Knowledge Bases",
+        "url": "https://aws.amazon.com/blogs/machine-learning/selecting-a-vector-store-for-amazon-bedrock-knowledge-bases/"
+      }
+    ],
+    "changes": ""
+  }
+}

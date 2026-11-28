@@ -1,0 +1,25 @@
+{
+  "id": "aif-0353",
+  "answer": [
+    "B"
+  ],
+  "explanation": "SageMaker Model Monitor は Clarify と連携して、本番の推論データにおける特徴量の寄与（各特徴量が予測にどれだけ影響しているか）の変化をスケジュールで自動監視し、しきい値を超えたときに CloudWatch のアラームで通知できます。Clarify の処理ジョブを毎月手動で実行する方法は、分析自体はできても「手作業を避け、自動で通知」という条件を満たしません。CloudWatch のレイテンシや呼び出し回数はエンドポイントの稼働状況の指標で、特徴量の影響度の変化は分かりません。CloudTrail は API 呼び出しの記録（誰がいつ何をしたか）で、予測の中身は監視しません。ポイント：本番での継続・自動の監視は Model Monitor（データ品質、モデル品質、バイアスドリフト、特徴量寄与ドリフトの4種類）。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H4-009"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Data and model quality monitoring with Amazon SageMaker Model Monitor",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+      },
+      {
+        "label": "Schedule Feature Attribute Drift Monitoring Jobs",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-monitor-feature-attribute-drift-schedule.html"
+      }
+    ],
+    "changes": ""
+  }
+}

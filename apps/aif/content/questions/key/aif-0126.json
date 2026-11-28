@@ -1,0 +1,29 @@
+{
+  "id": "aif-0126",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon OpenSearch Serverless はベクトル検索に対応したサーバーレスの検索サービスで、Bedrock Knowledge Bases のコンソールの「クイック作成」でベクトルストアを自動で作成できます。サーバーレス（利用者がサーバーやクラスターを管理しない形態）のため運用負担が小さいのが特徴です。なお、クイック作成では Amazon S3 Vectors や Amazon Aurora PostgreSQL Serverless なども選べますが、この選択肢の中では OpenSearch Serverless だけが当てはまります。DynamoDB はキーバリュー型のNoSQLデータベース、S3 Glacier はアーカイブ用のストレージクラス（ベクトル用の S3 Vectors とは別物）、ElastiCache for Memcached はキャッシュサービスで、いずれも Knowledge Bases のベクトルストアとしては使えません。ポイント：Knowledge Bases のクイック作成で選べる代表的なベクトルストア＝OpenSearch Serverless。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-016"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Vector store（Amazon Bedrock コンソールのヘルプ）",
+        "url": "https://docs.aws.amazon.com/help-panel/bedrock/latest/console/hp-kb-vector-store.html"
+      },
+      {
+        "label": "StorageConfiguration - Amazon Bedrock API Reference",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_StorageConfiguration.html"
+      },
+      {
+        "label": "Build a RAG application using Amazon Bedrock Knowledge Bases（FSx for ONTAP ガイド）",
+        "url": "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/tutorial-build-rag-with-bedrock.html"
+      }
+    ],
+    "changes": "コンソールのクイック作成では OpenSearch Serverless のほかに Amazon S3 Vectors・Aurora PostgreSQL Serverless・Neptune Analytics も選べるため、解説とポイントの「手軽なベクトルストア＝OpenSearch Serverless」という言い切りを弱め、S3 Glacier と S3 Vectors の違いを補った。正解は変えていない。"
+  }
+}

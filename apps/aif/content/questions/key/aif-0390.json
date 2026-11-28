@@ -1,0 +1,47 @@
+{
+  "id": "aif-0390",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon Textract は、スキャンした文書や PDF から文字だけでなく、表やフォームの項目と値の組み合わせも構造を保ったまま取り出せるので、請求書の処理に向いています。Amazon Comprehend は、文章の感情分析や、人名・地名などのエンティティ（固有表現）の抽出を行う自然言語処理（人の言葉をコンピューターで扱う技術）のサービスなので、アンケートの分析に向いています。Amazon Comprehend は文章を分析するもので、画像や PDF から表を読み取るものではなく、Amazon Rekognition は画像や動画を分析するサービスです。Amazon Polly は文章を音声に変える音声合成、Amazon Transcribe は音声を文章に変える音声認識のサービスです。Amazon Translate は言語を翻訳するサービスで、表の抽出や感情分析は行いません。ポイント：書類から表やフォームを読むなら Textract、文章の感情や固有表現を読むなら Comprehend。",
+  "choiceNotes": [
+    [
+      "A",
+      "Textract で請求書から表やフォームを構造化して取り出し、Comprehend でアンケートの感情や固有表現を分析できます。"
+    ],
+    [
+      "B",
+      "Comprehend は文章の分析のサービスで、PDF から表を読み取るものではありません。Rekognition は画像や動画の分析のサービスです。"
+    ],
+    [
+      "C",
+      "Polly は音声合成、Transcribe は音声認識のサービスで、書類や文章の分析には使いません。"
+    ],
+    [
+      "D",
+      "Translate は翻訳のサービスで、表の抽出や感情分析は行いません。"
+    ]
+  ],
+  "overlapWith": [
+    "aif-0023",
+    "aif-0024"
+  ],
+  "origin": {
+    "stock": "practice-35",
+    "originalId": "10"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is Amazon Textract?",
+        "url": "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+      },
+      {
+        "label": "What is Amazon Comprehend?",
+        "url": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+      }
+    ],
+    "changes": ""
+  }
+}

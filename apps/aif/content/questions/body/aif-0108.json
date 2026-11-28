@@ -1,0 +1,16 @@
+{
+  "id": "aif-0108",
+  "exam": "aif",
+  "domain": 2,
+  "topic": "Bedrock Guardrails",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業が、Amazon Bedrock で構築した顧客向けチャットボットで、自社の業務に関係のない話題や有害な内容への応答を防ぎ、応答に含まれる個人情報をマスクしたいと考えている。最も適切な機能はどれか。",
+  "choices": [
+    "Amazon Bedrock Guardrails",
+    "Amazon Bedrock Knowledge Bases",
+    "Amazon SageMaker JumpStart",
+    "Amazon Bedrock のプロビジョンドスループット"
+  ],
+  "answerCount": 1
+}

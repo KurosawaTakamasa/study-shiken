@@ -1,0 +1,25 @@
+{
+  "id": "aif-0094",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon Bedrock のモデル評価機能では、精度や頑健性などの自動評価と、人の評価者による評価（ヒューマン評価）を使って、複数のモデルを比較できます。ユースケースに合ったモデルを選ぶ際に役立ちます。CloudWatch はメトリクス（数値データ）の収集と監視、Trusted Advisor は AWS 環境のベストプラクティス確認、SageMaker Model Monitor は SageMaker AI にデプロイしたモデルのデータ品質やドリフトを監視する機能で、Bedrock 上の複数モデルを自動評価と人の評価で比較する用途には使えません。ポイント：「どのモデルが良いか比べる」なら Bedrock の Model Evaluation。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-044"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Effective cross-lingual LLM evaluation with Amazon Bedrock",
+        "url": "https://aws.amazon.com/blogs/machine-learning/effective-cross-lingual-llm-evaluation-with-amazon-bedrock/"
+      },
+      {
+        "label": "LLM-as-a-judge on Amazon Bedrock Model Evaluation",
+        "url": "https://aws.amazon.com/blogs/machine-learning/llm-as-a-judge-on-amazon-bedrock-model-evaluation/"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "aif-0265",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "Amazon A2I（推論結果の人によるレビュー）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある保険会社が、Amazon Textract で保険金請求書の項目を自動抽出している。本番運用中、抽出結果の確信度が一定値を下回った書類だけを担当者に回して確認・修正させ、それ以外は自動で処理したい。レビューの仕組みを独自開発せずに実現したい。最も適切なものはどれか。",
+  "choices": [
+    "Amazon Augmented AI（A2I）で、確信度を条件に人のレビューを組み込む",
+    "SageMaker Ground Truth で請求書画像にラベルを付け、モデルを再学習させる",
+    "SageMaker Model Monitor で確信度の低下を検知し、アラームで通知する",
+    "SageMaker Clarify で抽出結果を説明し、担当者が根拠を確認できるようにする"
+  ],
+  "answerCount": 1
+}

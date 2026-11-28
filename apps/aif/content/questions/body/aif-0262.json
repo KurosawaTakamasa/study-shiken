@@ -1,0 +1,16 @@
+{
+  "id": "aif-0262",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "Amazon Translate（カスタム用語）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "あるソフトウェア会社が、日本語のマニュアルを Amazon Translate で英語に翻訳している。製品名「ハヤブサ」が「Falcon」と訳されてしまうなど、自社の製品名や社内用語が意図しない訳語になる問題がある。モデルの追加学習は行わずに、特定の用語だけを指定どおりに訳させたい。最も適切な方法はどれか。",
+  "choices": [
+    "Amazon Polly のレキシコンに、製品名の読み方を登録する",
+    "Amazon Comprehend のカスタムエンティティ認識で製品名を学習させる",
+    "Amazon Translate のカスタム用語に、原語と訳語の対応を登録する",
+    "Amazon Bedrock の基盤モデルをマニュアルでファインチューニングする"
+  ],
+  "answerCount": 1
+}

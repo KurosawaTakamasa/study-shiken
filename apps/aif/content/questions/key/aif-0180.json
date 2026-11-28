@@ -1,0 +1,21 @@
+{
+  "id": "aif-0180",
+  "answer": [
+    "D"
+  ],
+  "explanation": "ビジネスでは、必要な品質を満たしたうえで、コスト（トークン単価など）やレイテンシ（応答速度）を含めた総合的な費用対効果で判断するのが適切です。品質基準を満たしていれば、わずかな精度差のために高いコストを払う必要はありません。公開日の新しさや規模の大きさだけでは採用の根拠になりません。基準を満たしているのに探し続けると、導入が遅れ機会損失になります。ポイント：『基準を満たす中で最も費用対効果が高いもの』を選ぶ。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-070"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Evaluate the performance of Amazon Bedrock resources",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      }
+    ],
+    "changes": ""
+  }
+}

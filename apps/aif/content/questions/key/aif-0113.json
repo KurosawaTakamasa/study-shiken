@@ -1,0 +1,25 @@
+{
+  "id": "aif-0113",
+  "answer": [
+    "D"
+  ],
+  "explanation": "リアルタイム性が求められるチャットでは、レイテンシ（応答までの待ち時間）の短いモデルを選ぶことが重要です。さらにストリーミング（生成されたトークンを順次返す方式）を使うと、ユーザーは最初の文字が出るまでの時間が短く感じられます。最大規模のモデルは一般に応答が遅くなりがちです。一括表示や出力トークン数の増加は待ち時間を長くします。ポイント：対話型アプリは『速いモデル＋ストリーミング』。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-003"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "How do I improve Amazon Bedrock performance and response times when I process and retrieve large scale data?",
+        "url": "https://repost.aws/knowledge-center/bedrock-improve-performance-latency"
+      },
+      {
+        "label": "Influence response generation with inference parameters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      }
+    ],
+    "changes": ""
+  }
+}

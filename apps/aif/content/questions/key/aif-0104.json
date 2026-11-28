@@ -1,0 +1,25 @@
+{
+  "id": "aif-0104",
+  "answer": [
+    "A"
+  ],
+  "explanation": "ファインチューニングでカスタムモデルを作ると、学習データの準備や学習ジョブの費用に加え、カスタムモデルを推論で使うためにプロビジョンドスループットなどのホスティング費用がかかる場合があります（モデルによっては、使った分だけ払うオンデマンドのデプロイも選べます）。また、カスタムモデルの保管にも月ごとの料金がかかります。そのため、汎用モデルでほぼ要件を満たせるなら、まずプロンプトエンジニアリングや RAG で改善できないかを検討するのがコスト面で合理的です。作成後も推論やホスティングの費用は続き、学習データの準備にも費用がかかります。プロンプトエンジニアリングは一般に最も低コストな手法です。ポイント：カスタムモデルは「作る費用」と「動かす費用」の両方がかかる。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-054"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Set up inference for a custom model",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html"
+      },
+      {
+        "label": "Amazon Bedrock Pricing",
+        "url": "https://aws.amazon.com/bedrock/pricing/"
+      }
+    ],
+    "changes": "カスタムモデルはオンデマンドのデプロイも選べることと、保管料がかかることを解説に補足した。"
+  }
+}

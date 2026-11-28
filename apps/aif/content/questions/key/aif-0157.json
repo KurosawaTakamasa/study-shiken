@@ -1,0 +1,25 @@
+{
+  "id": "aif-0157",
+  "answer": [
+    "B"
+  ],
+  "explanation": "ドメイン適応は、汎用的に学習されたモデルを、医療・法律・金融など特定の専門分野（ドメイン）のデータで追加学習させ、その分野で性能を発揮できるようにすることです。手段としては、ドメインデータによる継続事前学習やファインチューニングがあります。データ拡張は学習データを人工的に増やす手法、次元削減はデータの特徴量の数を減らす手法です。ハイパーパラメータの初期化はドメイン適応の説明になりません。ポイント：『汎用→専門分野』への調整がドメイン適応。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-047"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Advanced fine-tuning methods on Amazon SageMaker AI",
+        "url": "https://aws.amazon.com/blogs/machine-learning/advanced-fine-tuning-methods-on-amazon-sagemaker-ai/"
+      },
+      {
+        "label": "Building generative AI applications for your startup, part 1",
+        "url": "https://aws.amazon.com/blogs/startups/building-generative-ai-applications-for-your-startup-part-1/"
+      }
+    ],
+    "changes": ""
+  }
+}

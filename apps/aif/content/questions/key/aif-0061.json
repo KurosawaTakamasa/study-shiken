@@ -1,0 +1,29 @@
+{
+  "id": "aif-0061",
+  "answer": [
+    "A"
+  ],
+  "explanation": "マルチモーダルモデルは、テキスト・画像・音声など複数の種類（モダリティ）のデータを入力や出力として扱えるモデルです。写真と文章を同時に理解して報告書を書くには、画像とテキストの両方を入力できるマルチモーダルモデルが必要です。テキスト専用モデルは画像を理解できず、時系列予測や音声認識はこの用途と異なります。ポイント：マルチ（複数）＋モーダル（データの種類）。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-011"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Content Domain 2: Fundamentals of GenAI（AWS Certified AI Practitioner 試験ガイド）",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      },
+      {
+        "label": "Choosing an AWS generative AI service",
+        "url": "https://docs.aws.amazon.com/generative-ai-on-aws-how-to-choose/"
+      },
+      {
+        "label": "What is Amazon Transcribe?",
+        "url": "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html"
+      }
+    ],
+    "changes": ""
+  }
+}

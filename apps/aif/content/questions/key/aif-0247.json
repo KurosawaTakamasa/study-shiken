@@ -1,0 +1,25 @@
+{
+  "id": "aif-0247",
+  "answer": [
+    "D"
+  ],
+  "explanation": "スコープ1や2では、利用者は提供されたアプリを使うだけなので、主な責任は利用規約の確認や入力データの扱いにとどまります。スコープ3〜5に進むと、利用者がモデルの選択、学習データ、ファインチューニングや学習そのものまで管理するため、ガバナンス、データ保護、セキュリティ対策の責任範囲が広くなります。逆の説明や「変わらない」「不要になる」は誤りです。ポイント：「自分で作り込むほど自分の責任が増える」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-032"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Securing Generative AI: The Generative AI Security Scoping Matrix",
+        "url": "https://aws.amazon.com/ai/security/generative-ai-scoping-matrix/"
+      },
+      {
+        "label": "Scoping generative AI use cases（Navigating the security landscape of generative AI）",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/navigating-security-landscape-genai/scoping-generative-ai-use-cases.html"
+      }
+    ],
+    "changes": ""
+  }
+}

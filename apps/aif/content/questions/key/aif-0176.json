@@ -1,0 +1,21 @@
+{
+  "id": "aif-0176",
+  "answer": [
+    "A"
+  ],
+  "explanation": "生産性向上が目的であれば、作業時間の短縮や処理件数の増加など、業務の成果に直結する指標で効果を測るのが適切です。導入前後で報告書作成の平均時間を比べれば、生産性への影響を具体的に判断できます。パラメータ数や学習データ量はモデルの仕様であり、業務成果を示しません。プロンプトの文字数も生産性の指標にはなりません。ポイント：ビジネス評価は『技術指標』ではなく『業務の成果指標』で。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-066"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Evaluate the performance of Amazon Bedrock resources",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "aif-0377",
+  "answer": [
+    "B"
+  ],
+  "explanation": "データポイズニング（学習データに悪意あるデータを混ぜる攻撃）には、取り込み前の検証と書き込み権限の限定で入口を守り、バージョニングでどの版のデータを使ったかを残して戻せるようにすることが有効です。Guardrails は出力時の対策で、汚染データがモデルに学習されること自体は防げないため(1)を満たしません。暗号化は第三者に読まれないようにする機密性の対策で、正規の投稿経路から入る汚染は防げません。元データを削除すると、問題発生時にどのデータで学習したかを確認・復元できないため(2)を満たしません。ポイント：ポイズニング対策は「入口での検証」と「データの版管理（追跡と復元）」をセットで考える。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H5-015"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon S3 FAQs（Versioning）",
+        "url": "https://aws.amazon.com/s3/faqs/"
+      },
+      {
+        "label": "Prompt injection security",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-injection.html"
+      }
+    ],
+    "changes": ""
+  }
+}

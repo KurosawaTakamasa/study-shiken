@@ -1,0 +1,50 @@
+{
+  "id": "aif-0399",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon Q in QuickSight は、BI（ビジネスインテリジェンス、データを集計・可視化して意思決定に役立てること）サービスの Quick Sight（旧 Amazon QuickSight。今は AWS Quick の一部）で使える生成AIの機能で、自然な文章での質問からグラフを作ったり、データの内容を説明する要約レポート（データストーリー）を作ったりできます。Amazon Bedrock Guardrails は生成AIの入力と出力から有害な内容などを取り除く安全対策の機能で、グラフは作りません。Amazon SageMaker Model Monitor は本番のモデルの品質やデータの変化を監視する機能です。Amazon Transcribe は音声を文字に変換するサービスです。ポイント：自然な文章でBIのグラフや要約を作るなら、Amazon Q in QuickSight。",
+  "choiceNotes": [
+    [
+      "A",
+      "正解。自然な文章の質問から、グラフや要約レポート（データストーリー）などを作れます。"
+    ],
+    [
+      "B",
+      "Amazon Bedrock Guardrails は、生成AIの入力と出力を確認して有害な内容などを防ぐ安全対策の機能です。"
+    ],
+    [
+      "C",
+      "Amazon SageMaker Model Monitor は、本番で動くモデルの品質やデータの変化（ドリフト）を監視する機能です。"
+    ],
+    [
+      "D",
+      "Amazon Transcribe は、音声をテキストに変換するサービスです。"
+    ]
+  ],
+  "origin": {
+    "stock": "practice-35",
+    "originalId": "19"
+  },
+  "overlapWith": [
+    "aif-0101"
+  ],
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Generative BI with Quick Sight",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/quicksight-gen-bi.html"
+      },
+      {
+        "label": "Amazon Quick is now AWS Quick（2026年11月）",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/"
+      },
+      {
+        "label": "Reimagine business intelligence: AWS Quick Sight evolves to AWS Quick",
+        "url": "https://aws.amazon.com/blogs/business-intelligence/reimagine-business-intelligence-amazon-quicksight-evolves-to-amazon-quick-suite/"
+      }
+    ],
+    "changes": "解説の Amazon QuickSight を、今の名前の Quick Sight（旧 Amazon QuickSight、AWS Quick の一部）に直した。選択肢の名前は変えていない。"
+  }
+}

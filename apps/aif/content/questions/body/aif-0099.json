@@ -1,0 +1,16 @@
+{
+  "id": "aif-0099",
+  "exam": "aif",
+  "domain": 2,
+  "topic": "Amazon Q Developer",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある開発チームが、IDE（統合開発環境）上でのコードの生成や補完、コードのセキュリティスキャン、AWS のリソースに関する質問への回答など、開発作業全般を生成AIで支援してほしいと考えている。最も適切なサービスはどれか。",
+  "choices": [
+    "Amazon Q Developer",
+    "Amazon Q Business",
+    "Amazon Q in QuickSight",
+    "Amazon Rekognition"
+  ],
+  "answerCount": 1
+}

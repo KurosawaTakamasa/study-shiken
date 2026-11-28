@@ -1,0 +1,29 @@
+{
+  "id": "aif-0134",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Bedrock Agents では、アクショングループ（エージェントが実行できる操作のまとまり）に OpenAPI スキーマなどでAPIの仕様を定義し、実際の処理を AWS Lambda 関数で実行するのが一般的な構成です。エージェントは会話の内容から必要な操作を判断して呼び出します。ファインチューニングは知識やスタイルを学習させる手法で、リアルタイムのAPI呼び出しはできません。スクリーンショットの貼り付けではシステムを操作できません。Guardrails の拒否トピックは話題を制限する機能です。ポイント：Agents の『手足』はアクショングループ（API定義＋Lambda）。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-024"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Define OpenAPI schemas for your agent's action groups in Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-api-schema.html"
+      },
+      {
+        "label": "Automate tasks in your application using AI agents",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html"
+      },
+      {
+        "label": "Amazon Bedrock Agents Classic maintenance mode",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+      }
+    ],
+    "changes": ""
+  }
+}

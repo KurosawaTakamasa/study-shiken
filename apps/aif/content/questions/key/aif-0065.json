@@ -1,0 +1,21 @@
+{
+  "id": "aif-0065",
+  "answer": [
+    "A"
+  ],
+  "explanation": "デプロイ後に利用者の評価や問題報告を集め、モデルやプロンプト、データの改善につなげるのはフィードバックの段階です。ライフサイクルは一度で終わりではなく、フィードバックをもとに再びデータ選定やファインチューニングに戻る反復的なサイクルになっています。事前学習やデータ選定、モデル選定はデプロイ前の段階です。ポイント：公開して終わりではなく「声を集めて回す」のがフィードバック。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-015"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Content Domain 2: Fundamentals of GenAI（AWS Certified AI Practitioner 試験ガイド）",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      }
+    ],
+    "changes": ""
+  }
+}

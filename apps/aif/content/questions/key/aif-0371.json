@@ -1,0 +1,25 @@
+{
+  "id": "aif-0371",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Scoping Matrix ではスコープが上がるほど利用者が管理する範囲が広がり、スコープ5では学習データの出所と権利、データポイズニング（学習データに悪意あるデータを混ぜて挙動を歪める攻撃）への対策、モデルの評価と保護まで利用者が担います。学習を担うのは利用者自身であり、責任が AWS に移るという説明は逆です。責任範囲が変わらず費用だけ増えるという説明は、スコープごとに責任が変わるという考え方に反します。自社で学習してもモデルの出力は確率的で予測しきれないため、入力検証や出力フィルタは引き続き必要です。ポイント：スコープ1→5へ進むほど「自分で守るもの」が増える。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H5-009"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Securing Generative AI: The Generative AI Security Scoping Matrix",
+        "url": "https://aws.amazon.com/ai/security/generative-ai-scoping-matrix/"
+      },
+      {
+        "label": "Scoping generative AI use cases",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/navigating-security-landscape-genai/scoping-generative-ai-use-cases.html"
+      }
+    ],
+    "changes": ""
+  }
+}

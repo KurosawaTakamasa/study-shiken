@@ -1,0 +1,29 @@
+{
+  "id": "aif-0191",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon Bedrock Guardrails の機密情報フィルターは、PII（個人を特定できる情報：氏名、電話番号、メールアドレスなど）を検出し、ブロックまたはマスク（伏せ字化）できます。Amazon Macie は S3 に保存されたデータから機密情報を発見するサービスで、生成AIの出力をその場でマスクする機能ではありません。AWS KMS は暗号鍵の管理で、要約文の中身を伏せることはできません。拒否トピックは話題単位でブロックする機能です。ポイント：生成AIの出力のPIIを伏せるなら Guardrails の機密情報フィルター。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D4-011"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Remove PII from conversations by using sensitive information filters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html"
+      },
+      {
+        "label": "Discovering sensitive data with Macie",
+        "url": "https://docs.aws.amazon.com/macie/latest/user/data-classification.html"
+      },
+      {
+        "label": "Safeguard your Amazon Bedrock app with a guardrail（Denied topics）",
+        "url": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/guardrails.html"
+      }
+    ],
+    "changes": ""
+  }
+}

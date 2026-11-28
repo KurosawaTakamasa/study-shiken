@@ -1,0 +1,25 @@
+{
+  "id": "aif-0031",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon Kendra は、機械学習を使ったインテリジェント検索サービスで、複数のデータソースの文書をまとめて検索対象にでき、自然な文章の質問に対して関連する文書や回答の箇所を返します。キーワードの一致だけでなく質問の意味をくみ取った検索ができるのが特徴です。Amazon Comprehend はテキストの感情やエンティティを分析するサービスで、検索システムそのものではありません。Amazon Textract は文書画像から文字を抽出するサービス、Amazon Translate は翻訳サービスです。なお、Amazon Kendra は2026年7月30日から新しい顧客の受け付けを終了しています（すでに使っている顧客は引き続き利用できます）。AWS は、これから新しく作る検索の仕組みには Amazon Bedrock のナレッジベースを勧めています。ポイント：「社内文書を自然文で検索」は Kendra。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-031"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon Kendra Documentation",
+        "url": "https://aws.amazon.com/documentation-overview/kendra/"
+      },
+      {
+        "label": "Amazon Kendra availability change",
+        "url": "https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html"
+      }
+    ],
+    "changes": "解説に、Kendra が2026年7月30日から新規の顧客の受け付けを終了し、後継として Amazon Bedrock のナレッジベースが勧められていることを追記した。"
+  }
+}

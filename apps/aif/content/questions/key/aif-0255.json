@@ -1,0 +1,33 @@
+{
+  "id": "aif-0255",
+  "answer": [
+    "A"
+  ],
+  "explanation": "（1）はS3上の大量データを月1回まとめて処理するため、エンドポイントを常設せず処理中だけ計算資源を使うバッチ変換が最も効率的で、リアルタイム推論や非同期推論のようにエンドポイントを用意する必要はありません。（2）は数百ミリ秒の応答が終日大量に必要なため、常時稼働のリアルタイム推論が適します。サーバーレス推論はコールドスタート（しばらく使われていない後の初回応答の遅れ）や同時実行数の上限があり、非同期推論は要求をキューに入れて後から結果を返す方式のため、どちらも即時判定の条件に合いません。（3）は利用がまれで数秒の待ちを許容できるため、使った分だけ課金されるサーバーレス推論が最も安価です。（3）をリアルタイム推論にすると使わない時間も課金され、非同期推論を0台まで縮小するとインスタンスの起動に数分かかり「数秒」の条件を満たしません。ポイント：定期の一括＝バッチ、常時・即時＝リアルタイム、まれ・小さい・数秒待てる＝サーバーレス、大きい・長い・後で受け取る＝非同期。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H1-005"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Inference options in Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html"
+      },
+      {
+        "label": "Batch transform for inference with Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html"
+      },
+      {
+        "label": "Asynchronous inference - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html"
+      },
+      {
+        "label": "Deploy models with Amazon SageMaker Serverless Inference",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
+      }
+    ],
+    "changes": ""
+  }
+}

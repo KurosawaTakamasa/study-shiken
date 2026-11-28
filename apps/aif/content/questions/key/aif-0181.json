@@ -1,0 +1,21 @@
+{
+  "id": "aif-0181",
+  "answer": [
+    "A"
+  ],
+  "explanation": "公平性（Fairness）は、AIの判断が年齢・性別・人種などの属性によって特定の集団に不当な不利益を与えないことを指します。同程度の信用力なのに特定の年齢層だけ承認率が低いのは、公平性の問題の典型例です。制御性はAIの動作を監視し人が介入・修正できること、持続可能性は環境負荷への配慮、透明性はAIの利用や仕組みを関係者に伝えることで、この場面の中心的な問題ではありません。ポイント：「特定の集団だけ不利」と出たら公平性。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D4-001"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Responsible AI – Building AI Responsibly – AWS",
+        "url": "https://aws.amazon.com/ai/responsible-ai/"
+      }
+    ],
+    "changes": ""
+  }
+}

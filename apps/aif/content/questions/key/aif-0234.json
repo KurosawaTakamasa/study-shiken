@@ -1,0 +1,21 @@
+{
+  "id": "aif-0234",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS Config は、AWS リソースの設定を記録し、その変更履歴を保持するとともに、Config ルールで「暗号化が有効か」などの望ましい状態に準拠しているかを継続的に評価できるサービスです。CloudTrail は API 操作の記録で、リソースが「今どういう設定か」を評価する仕組みではありません。Inspector は脆弱性スキャン、Secrets Manager は秘密情報の保管です。ポイント：Config＝リソースの「設定」の記録と評価、CloudTrail＝「操作」の記録。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-019"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "s3-bucket-server-side-encryption-enabled（AWS Config Developer Guide）",
+        "url": "https://docs.aws.amazon.com/config/latest/developerguide/s3-bucket-server-side-encryption-enabled.html"
+      }
+    ],
+    "changes": ""
+  }
+}

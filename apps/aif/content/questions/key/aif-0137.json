@@ -1,0 +1,25 @@
+{
+  "id": "aif-0137",
+  "answer": [
+    "D"
+  ],
+  "explanation": "コンテキストとは、タスクの背景や目的、対象者など、モデルが適切に応答するための前提情報です。今回は「新入社員向け」「やさしい表現にしたい」という背景を加えたことで、モデルが意図を理解しやすくなりました。ストップシーケンスは生成を止める文字列、ネガティブプロンプトは出力に含めたくないものの指定、出力トークンの上限は長さの制限です。ポイント：プロンプトは『指示＋コンテキスト＋入力データ＋出力形式』で組み立てる。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-027"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Prompt engineering concepts",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html"
+      },
+      {
+        "label": "What is prompt engineering?",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-prompt-engineering.html"
+      }
+    ],
+    "changes": ""
+  }
+}

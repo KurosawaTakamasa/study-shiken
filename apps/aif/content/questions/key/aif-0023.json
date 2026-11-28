@@ -1,0 +1,41 @@
+{
+  "id": "aif-0023",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon Textract は、スキャンした文書や画像から印刷・手書きの文字を読み取るだけでなく、表の構造やフォームの「項目名と値」の組み合わせまで抽出できるサービスです。単純なOCR（光学文字認識：画像中の文字をテキストに変換する技術）より一歩進んだ文書処理ができます。Amazon Rekognition も画像内の文字を検出できますが、看板や写真の中の短い文字向けで、帳票の表やフォーム構造の抽出には Textract が適しています。Amazon Comprehend は抽出済みのテキストを分析するサービスで、Amazon Transcribe は音声を文字に変換するサービスです。ポイント：「書類・帳票から文字や表を取り出す」は Textract。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-023"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is Amazon Textract?",
+        "url": "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+      },
+      {
+        "label": "Supported languages - Amazon Textract",
+        "url": "https://docs.aws.amazon.com/textract/latest/dg/supported-languages.html"
+      },
+      {
+        "label": "Detecting text in an image - Amazon Rekognition",
+        "url": "https://docs.aws.amazon.com/rekognition/latest/dg/text-detecting-text-procedure.html"
+      },
+      {
+        "label": "Amazon Rekognition – frequently asked questions",
+        "url": "https://aws.amazon.com/rekognition/faqs/"
+      },
+      {
+        "label": "What is Amazon Comprehend?",
+        "url": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+      },
+      {
+        "label": "What is Amazon Transcribe?",
+        "url": "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "aif-0261",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon Rekognition の Face Liveness は、カメラの前にいるのが写真や動画のなりすましではなく実在の人物かを判定する機能で、顔比較（CompareFaces）は2枚の画像の顔が同一人物かを類似度で示す機能です。この2つで、専門チームなしに両方の条件を満たせます。Textract は文字の読み取りなので、顔の照合やなりすまし検知はできません。SageMaker AI で独自に学習させる方法は可能ですが、専門知識と運用の負担が大きく、条件に合いません。Comprehend はテキスト分析のサービスで、顔は扱えません。ポイント：顔・画像・動画の分析はRekognition、書類の文字はTextract。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H1-011"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Detecting face liveness",
+        "url": "https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html"
+      },
+      {
+        "label": "Comparing faces in images",
+        "url": "https://docs.aws.amazon.com/rekognition/latest/dg/faces-comparefaces.html"
+      },
+      {
+        "label": "Amazon Rekognition Identity Verification",
+        "url": "https://aws.amazon.com/rekognition/identity-verification/"
+      }
+    ],
+    "changes": ""
+  }
+}

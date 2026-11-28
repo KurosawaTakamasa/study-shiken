@@ -1,0 +1,25 @@
+{
+  "id": "aif-0042",
+  "answer": [
+    "C"
+  ],
+  "explanation": "本番の入力データの傾向が学習時から変わることをデータドリフト、その結果モデルの精度が下がることをモデルドリフト（モデルの劣化）と呼びます。Amazon SageMaker Model Monitor は、本番環境のデータ品質やモデル品質を継続的に監視し、学習時との差（ドリフト）を検出してアラートを出せます。なお、2026年11月時点で Model Monitor は新しい利用者の受け付けを終えており（すでに使っている利用者は引き続き使えます）、AWS はオープンソースの監視ソリューションや Amazon CloudWatch などへの移行を案内しています。試験では、本番モデルのドリフトを監視する機能として問われます。検出後は最新のデータで再学習するのが基本的な対処で、これをパイプラインで自動化するのがMLOpsの考え方です。自動スケーリングでインスタンスを増やしても処理能力が上がるだけで精度は改善せず、過去の学習データのラベル付け直しや同じデータでの作り直し（SageMaker Canvas はノーコードでモデルを作るツール）では、変化した購買行動を反映できません。ポイント：「時間とともに精度が落ちる」はドリフト → Model Monitor で検知 → 再学習。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-042"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Data and model quality monitoring with Amazon SageMaker Model Monitor",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+      },
+      {
+        "label": "Amazon SageMaker Model Monitor availability change",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+      }
+    ],
+    "changes": "Model Monitor が新規の利用受け付けを終えたこと（既存の利用者は継続利用可）を解説に追記した。"
+  }
+}

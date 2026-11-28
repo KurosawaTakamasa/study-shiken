@@ -1,0 +1,21 @@
+{
+  "id": "aif-0227",
+  "answer": [
+    "C"
+  ],
+  "explanation": "目的に不要な個人情報は、学習前に削除やマスキング（伏せ字などで分からなくする処理）、仮名化を行い、必要最小限のデータだけを使う（データ最小化）のが基本的なプライバシー保護技術です。パラメータ数を増やしてもプライバシーは守れず、データの公開は情報漏えいそのものです。temperature（出力のランダムさを調整する値）は個人情報の保護策になりません。ポイント：「使わない個人情報は最初から入れない」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-012"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Data protection (Amazon Bedrock)",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html"
+      }
+    ],
+    "changes": ""
+  }
+}

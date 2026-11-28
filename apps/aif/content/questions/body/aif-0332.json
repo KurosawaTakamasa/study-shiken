@@ -1,0 +1,16 @@
+{
+  "id": "aif-0332",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "Agents と Knowledge Bases の使い分け",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社が社員向けに、就業規則や経費精算ルールに関する質問に答えるアシスタントを作る。回答は社内規程の文書だけに基づけばよく、外部システムへの照会や申請の登録などの操作は一切不要である。構築と運用の負担を最も少なくしたい。最も適切な構成はどれか。",
+  "choices": [
+    "Amazon Bedrock Agents にアクショングループを定義し、Lambda 経由で規程を返す",
+    "規程文書で基盤モデルをファインチューニングし、そのモデルに質問させる",
+    "Agents と Knowledge Bases を組み合わせ、複数ステップで回答を組み立てる",
+    "Amazon Bedrock Knowledge Bases の RetrieveAndGenerate API で規程を検索して回答する"
+  ],
+  "answerCount": 1
+}

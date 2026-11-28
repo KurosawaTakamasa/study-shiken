@@ -1,0 +1,25 @@
+{
+  "id": "aif-0001",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AIが最も広い概念で、その中に「データから規則性を学ぶ」機械学習があり、さらにその中に多層のニューラルネットワーク（人間の神経回路を模した計算モデル）を使う深層学習があります。生成AIは、主に深層学習で作られた大規模なモデル（基盤モデル）を使って、文章や画像などを新しく生成する技術です。機械学習がAIを含むわけではなく、深層学習も機械学習の一種なので独立した分野ではありません。深層学習はデータから学習する手法であり、ルールベースではありません。ポイント：AI ⊃ 機械学習 ⊃ 深層学習 ⊃（多くの）生成AI の入れ子構造で覚える。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-001"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is Machine Learning?",
+        "url": "https://aws.amazon.com/what-is/machine-learning/"
+      },
+      {
+        "label": "What is Deep Learning?",
+        "url": "https://aws.amazon.com/what-is/deep-learning/"
+      }
+    ],
+    "changes": "解説の「生成AIは基盤モデルで生成する技術」を「主に深層学習で作られた基盤モデルを使って」に弱めた（すべての生成AIが基盤モデルとは限らないため）。"
+  }
+}

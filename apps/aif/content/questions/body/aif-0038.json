@@ -1,0 +1,16 @@
+{
+  "id": "aif-0038",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "ハイパーパラメータ調整",
+  "level": "basic",
+  "status": "draft",
+  "question": "あるデータサイエンティストが、モデルの学習率や決定木の深さといった設定値の最適な組み合わせを、多数の学習ジョブを自動で実行して探したいと考えている。この作業と、それを支援する Amazon SageMaker AI の機能の組み合わせとして、最も適切なものはどれか。",
+  "choices": [
+    "特徴量エンジニアリング ― Amazon SageMaker Feature Store",
+    "ハイパーパラメータ調整 ― SageMaker AI の自動モデルチューニング（AMT）",
+    "モデルの評価 ― Amazon SageMaker Model Monitor",
+    "データのラベル付け ― Amazon SageMaker Ground Truth"
+  ],
+  "answerCount": 1
+}

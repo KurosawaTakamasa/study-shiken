@@ -1,0 +1,16 @@
+{
+  "id": "aif-0023",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "Amazon Textract",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会計事務所が、取引先から届くスキャンされた請求書や申込書（PDF・画像）から、文字だけでなく表やフォームの項目と値の組み合わせも自動で取り出して、システムに登録したいと考えている。最も適切なAWSサービスはどれか。",
+  "choices": [
+    "Amazon Rekognition",
+    "Amazon Comprehend",
+    "Amazon Textract",
+    "Amazon Transcribe"
+  ],
+  "answerCount": 1
+}

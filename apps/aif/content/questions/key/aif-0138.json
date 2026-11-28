@@ -1,0 +1,25 @@
+{
+  "id": "aif-0138",
+  "answer": [
+    "B"
+  ],
+  "explanation": "ネガティブプロンプトは、出力に含めたくない要素をモデルに伝えるための指定で、画像生成モデルでよく使われます。「文字」「ロゴ」を指定することで、それらが現れにくくなります。temperature を最大にすると出力がよりランダムになり、制御が難しくなります。最大トークン長は主にテキスト出力の長さに関わる設定です。プロンプトを空にすると意図した画像が得られません。ポイント：『入れてほしくないもの』はネガティブプロンプト。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-028"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Negative prompts (Amazon Nova)",
+        "url": "https://docs.aws.amazon.com/nova/latest/userguide/prompting-image-negative.html"
+      },
+      {
+        "label": "Amazon Nova Canvas prompting best practices",
+        "url": "https://docs.aws.amazon.com/nova/latest/userguide/prompting-image-generation.html"
+      }
+    ],
+    "changes": ""
+  }
+}

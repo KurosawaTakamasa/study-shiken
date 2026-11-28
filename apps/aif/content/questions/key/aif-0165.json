@@ -1,0 +1,21 @@
+{
+  "id": "aif-0165",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon Bedrock のファインチューニングでは、プロンプトと期待する出力（completion）のペア（モデルによっては会話形式のメッセージ）を JSON Lines 形式（1行に1つのJSONを書く形式）で用意し、Amazon S3 に保存して学習ジョブに指定します。Guardrails の拒否トピックは話題を制限する安全機能です。ベクトル化して OpenSearch Serverless に保存するのは RAG の構成です。プロンプトに埋め込んで送るのはインコンテキスト学習で、モデルの重みは更新されません。ポイント：Bedrock のカスタマイズ用データは S3 に置く。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-055"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Prepare data for fine-tuning your models",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html"
+      }
+    ],
+    "changes": "データ形式がモデルによって会話形式になることを補足"
+  }
+}

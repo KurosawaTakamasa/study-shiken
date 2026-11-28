@@ -1,0 +1,16 @@
+{
+  "id": "aif-0261",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "Amazon Rekognition（オンライン本人確認）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "あるフィンテック企業が、口座開設アプリでのオンライン本人確認を自動化したい。利用者がその場で撮影した顔の映像が、写真や画面の再撮影ではなく実在する本人のものであることを確かめ、さらにその顔が提出された身分証の顔写真と同一人物かを照合したい。社内に機械学習の専門チームはいない。最も適切なものはどれか。",
+  "choices": [
+    "Amazon Rekognition の Face Liveness と顔比較を使う",
+    "Amazon Textract で身分証の文字を読み取り、氏名と入力内容を照合する",
+    "SageMaker AI で顔認識モデルを独自に学習させ、推論で照合する",
+    "Amazon Comprehend で身分証の文字から本人の属性を判定する"
+  ],
+  "answerCount": 1
+}

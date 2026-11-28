@@ -1,0 +1,25 @@
+{
+  "id": "aif-0187",
+  "answer": [
+    "B"
+  ],
+  "explanation": "真実性（Veracity）は、AIの出力が事実に即して正しいことを指します。AWS の責任あるAIの観点では「正確性と堅牢性（Veracity and robustness）」としてまとめられています。生成AIはハルシネーション（事実ではない内容をもっともらしく生成する現象）を起こすことがあるため、真実性の確保が重要な課題になります。包摂性は多様な人々を取り残さないこと、持続可能性は環境負荷への配慮、制御性は人がAIを監視・修正できることです。ポイント：「事実として正しいか」は真実性、対策はRAGや人の確認。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D4-007"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Responsible AI – Building AI Responsibly – AWS",
+        "url": "https://aws.amazon.com/ai/responsible-ai/"
+      },
+      {
+        "label": "Content Domain 4: Guidelines for Responsible AI（AWS Certified AI Practitioner 試験ガイド）",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      }
+    ],
+    "changes": ""
+  }
+}

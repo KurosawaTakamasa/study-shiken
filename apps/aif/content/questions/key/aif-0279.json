@@ -1,0 +1,25 @@
+{
+  "id": "aif-0279",
+  "answer": [
+    "A"
+  ],
+  "explanation": "検索で取得したチャンクは文章のままプロンプトに埋め込まれるため、その分だけ入力トークンが増え、コンテキストウィンドウ（モデルが一度に扱えるトークン数の上限）を超えるとエラーになります。取得件数を減らして類似度の高いものに絞れば、モデルを変えずに上限内に収められ、関連性の高い情報も残せます。埋め込みベクトルの次元数は検索用の数値表現の大きさで、プロンプトに入るのはチャンクの文章そのものなので、入力トークンは減りません。最大トークン数を大きくすると出力側の枠が広がるだけで、入力の超過は解消しません。ベクトルストアを高速化しても、プロンプトに入る量は変わりません。ポイント：プロンプトに入るのは「ベクトル」ではなく「チャンクの文章」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H2-003"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "How knowledge bases work",
+        "url": "https://docs.aws.amazon.com/help-panel/bedrock/latest/console/hp-kb-how-it-works.html"
+      },
+      {
+        "label": "Influence response generation with inference parameters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      }
+    ],
+    "changes": ""
+  }
+}

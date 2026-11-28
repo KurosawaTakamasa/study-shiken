@@ -1,0 +1,16 @@
+{
+  "id": "aif-0162",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "データラベリング",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業が、ファインチューニング用に大量の問い合わせ文へ正しい回答や分類ラベルを付ける作業を、人間の作業者を管理しながら効率よく進めたい。最も適切なAWSのサービスはどれか。",
+  "choices": [
+    "Amazon Bedrock Knowledge Bases",
+    "Amazon SageMaker Model Monitor",
+    "Amazon SageMaker Ground Truth",
+    "Amazon SageMaker Clarify"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,29 @@
+{
+  "id": "aif-0295",
+  "answer": [
+    "A"
+  ],
+  "explanation": "オンデマンドは使った分のトークン数だけ課金され、事前の契約なしにリクエストごとに即時に応答するため、量が少なく時刻もばらつくワークロードを低コストでリアルタイムに処理できます。バッチ推論は割安ですが非同期の処理で、「公開と同時に数秒以内」という条件を満たしません。プロビジョンドスループットは使っていない深夜も時間単位で課金されるため、利用量が少なく不規則な本件ではコストの条件に反します。JumpStart のエンドポイントもインスタンスが稼働している間は課金され、さらにインフラの運用も必要になります。ポイント：「即時」かつ「少量・不規則」はオンデマンド。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H2-019"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon Bedrock Pricing",
+        "url": "https://aws.amazon.com/bedrock/pricing/"
+      },
+      {
+        "label": "ADVCOST05-BP06 Use provisioned throughput for steady-state agents and on-demand pricing for variable workloads",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/advcost05-bp06.html"
+      },
+      {
+        "label": "Deploy a Model (SageMaker JumpStart)",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-deploy.html"
+      }
+    ],
+    "changes": "選択肢Dのサービス名を公式の表記（Amazon SageMaker JumpStart）にした。"
+  }
+}

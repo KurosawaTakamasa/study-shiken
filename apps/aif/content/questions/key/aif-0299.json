@@ -1,0 +1,29 @@
+{
+  "id": "aif-0299",
+  "answer": [
+    "C"
+  ],
+  "explanation": "SageMaker JumpStart は、公開されている多数の事前学習済みモデルを選び、自社アカウントの SageMaker エンドポイントにデプロイできる機能で、インスタンスの種類や台数を利用者が選べます。Bedrock のオンデマンドはサーバーレスでインフラ管理が不要な反面、インスタンスの種類や台数を利用者が選んで調整する方式ではなく、さらに提供中の近いバージョンで代用するのは「特定バージョン」の条件を満たしません。PartyRock は AWS アカウントと切り離された体験・学習用の環境で、インスタンスを選んで運用する用途ではありません。Q Developer はコード作成を支援するアシスタントで、モデルをホストする仕組みそのものではありません。ポイント：「インフラを自分で選びたい・管理したい」は JumpStart、「管理したくない」は Bedrock のオンデマンド。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H2-023"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Deploy a Model (SageMaker JumpStart)",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-deploy.html"
+      },
+      {
+        "label": "PartyRock, an Amazon Bedrock Playground",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2023/11/app-discovery-page-partyrock-bedrock-playground/"
+      },
+      {
+        "label": "What is Amazon Q Developer?",
+        "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html"
+      }
+    ],
+    "changes": ""
+  }
+}

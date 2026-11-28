@@ -1,0 +1,17 @@
+{
+  "id": "aif-0041",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "MLOps（Pipelines と Model Registry）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業のMLチームは、データ処理・学習・評価の手順を毎回手作業で行っており、結果を再現できないことがある。また、どのバージョンのモデルが本番で使われているか、承認済みかどうかの管理もできていない。これらの課題を解決するために使う機能はどれか。（2つ選択）",
+  "choices": [
+    "Amazon SageMaker Ground Truth",
+    "Amazon SageMaker Pipelines",
+    "Amazon SageMaker Canvas",
+    "Amazon SageMaker Model Registry",
+    "Amazon SageMaker Data Wrangler"
+  ],
+  "answerCount": 2
+}

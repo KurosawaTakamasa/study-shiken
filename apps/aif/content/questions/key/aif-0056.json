@@ -1,0 +1,25 @@
+{
+  "id": "aif-0056",
+  "answer": [
+    "A"
+  ],
+  "explanation": "プロンプトエンジニアリングは、モデルへの指示文（プロンプト）を工夫して望む出力を得る手法で、モデルの重みを変えずに低コスト・短時間で試せます。出力形式の調整のような要件であれば、まずプロンプトの改善を検討するのが定石です。ファインチューニングや継続事前学習はデータ準備と学習の費用がかかり、ゼロからの事前学習は最も高コストです。ポイント：カスタマイズは「プロンプト→RAG→ファインチューニング→継続事前学習→ゼロからの事前学習」の順にコストが上がる。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-006"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Model customization - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models.html"
+      },
+      {
+        "label": "What is an AI Model?",
+        "url": "https://aws.amazon.com/what-is/ai-model/"
+      }
+    ],
+    "changes": "解説の「ポイント」に、選択肢にある継続事前学習を順序の中に加えた。"
+  }
+}

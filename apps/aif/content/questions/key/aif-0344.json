@@ -1,0 +1,25 @@
+{
+  "id": "aif-0344",
+  "answer": [
+    "C"
+  ],
+  "explanation": "まず自社の文書を使った自動評価（ROUGE、BERTScore、LLM-as-a-judge など）で安価・高速に候補を絞り込み、残った少数のモデルだけを業務担当者が人による評価で確認すると、限られた人手で実務上の品質まで確かめられます。6モデルすべてを人手で評価すると、担当者の作業時間という制約を満たしません。公開ベンチマークは自社文書での品質を反映せず、実務で使えるかの確認も行われません。自動評価だけで決めると「担当者の目で確認したい」という条件を満たさず、数値に表れない使いにくさを見落とすおそれがあります。ポイント：『自動評価で絞る→人による評価で決める』の2段階が費用対効果に優れる。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-037"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Evaluate the performance of Amazon Bedrock resources",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      },
+      {
+        "label": "Evaluate model performance using another LLM as a judge",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html"
+      }
+    ],
+    "changes": ""
+  }
+}

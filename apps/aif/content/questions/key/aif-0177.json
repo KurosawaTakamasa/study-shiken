@@ -1,0 +1,21 @@
+{
+  "id": "aif-0177",
+  "answer": [
+    "D"
+  ],
+  "explanation": "ユーザーエンゲージメント（利用者がサービスにどれだけ関心を持ち、積極的に利用しているか）の向上が目的なら、クリック率、視聴時間、再訪率などの利用者行動の指標で効果を判断します。A/B テスト（利用者を2群に分けて比較する方法）で、従来の紹介文と比較するのも有効です。BLEU は翻訳の一致度の指標で、利用者の行動を示しません。GPUの種類やモデルの公開日は効果の指標ではありません。ポイント：エンゲージメントは『利用者の行動』で測る。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-067"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Evaluate the performance of Amazon Bedrock resources",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      }
+    ],
+    "changes": ""
+  }
+}

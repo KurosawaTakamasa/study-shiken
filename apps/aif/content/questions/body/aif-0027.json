@@ -1,0 +1,16 @@
+{
+  "id": "aif-0027",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "Amazon Polly",
+  "level": "basic",
+  "status": "draft",
+  "question": "あるオンライン学習サービスの運営会社が、テキストで作成した教材を、自然な音声のナレーションに自動で変換して動画教材に付けたいと考えている。最も適切なAWSサービスはどれか。",
+  "choices": [
+    "Amazon Transcribe",
+    "Amazon Lex",
+    "Amazon Polly",
+    "Amazon Rekognition"
+  ],
+  "answerCount": 1
+}

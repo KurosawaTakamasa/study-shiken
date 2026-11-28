@@ -1,0 +1,22 @@
+{
+  "id": "aif-0315",
+  "answer": [
+    "A",
+    "D"
+  ],
+  "explanation": "temperature を大きくすると確率分布が平らになり、確率の低いトークンも選ばれやすくなるため、多様で意外性のある出力になります。top_p を1に近づけると、累積確率で切り捨てられていた候補も選択対象に入るため、多様性が上がります。top_k を1にすると最も確率の高いトークンだけが選ばれ、逆に出力が固定されます。最大トークン長やストップシーケンスは出力の長さや終わり方を制御するもので、多様性は上がらず、「長さは今のまま」という条件にも反します。ポイント：多様性を上げる＝temperature↑・top_p↑・top_k↑。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-008"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Influence response generation with inference parameters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      }
+    ],
+    "changes": ""
+  }
+}

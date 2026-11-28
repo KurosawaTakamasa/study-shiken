@@ -1,0 +1,21 @@
+{
+  "id": "aif-0085",
+  "answer": [
+    "D"
+  ],
+  "explanation": "この取り組みの目的は、オペレーターの後処理作業を減らすことなので、1件あたりの平均処理時間や1人が対応できる件数といった業務効率の指標で効果を測るのが適切です。ARPU は売上の指標で、記録作業の削減効果を直接表しません。クロスドメイン性能はモデルの汎用性、パラメータ数はモデルの規模を示す技術的な値で、業務改善の成果ではありません。ポイント：「時間や手間が減ったか」は効率の指標で測る。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-035"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Content Domain 2: Fundamentals of GenAI（AWS Certified AI Practitioner 試験ガイド）",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "aif-0002",
+  "answer": [
+    "A"
+  ],
+  "explanation": "画像や動画から物体や特徴を認識・検出する分野をコンピュータビジョンといいます。部品画像から不良を見つけるのは典型的なコンピュータビジョンの課題です。自然言語処理は文章などのテキストを扱う分野、音声認識は音声をテキストに変換する分野で、画像は扱いません。強化学習は試行錯誤と報酬で行動を学ぶ学習方式で、画像の不良検出の分野名としては適切ではありません。ポイント：「画像・動画」と出たらコンピュータビジョン。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-002"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is Computer Vision?",
+        "url": "https://aws.amazon.com/what-is/computer-vision/"
+      },
+      {
+        "label": "What is Machine Learning?",
+        "url": "https://aws.amazon.com/what-is/machine-learning/"
+      }
+    ],
+    "changes": ""
+  }
+}

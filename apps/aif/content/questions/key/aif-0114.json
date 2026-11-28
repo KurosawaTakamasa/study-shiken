@@ -1,0 +1,21 @@
+{
+  "id": "aif-0114",
+  "answer": [
+    "B"
+  ],
+  "explanation": "複数言語で利用するアプリでは、モデルが対象言語に対応し、各言語で十分な品質を出せるかを確認する必要があります。モデルによって得意な言語や対応言語の範囲は異なるため、モデルのドキュメント（モデルカード等）の確認や実データでの評価が有効です。画像生成機能はこの要件とは無関係です。学習に使ったGPU台数は品質の目安にならず、最大出力トークン数は長い回答を出せるかの指標で、各言語での品質とは別の観点です。ポイント：選定基準のひとつ『多言語対応』は実際の言語で必ず試す。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-004"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Models at a glance",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html"
+      }
+    ],
+    "changes": ""
+  }
+}

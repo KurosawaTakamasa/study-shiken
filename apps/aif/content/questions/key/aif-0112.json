@@ -1,0 +1,41 @@
+{
+  "id": "aif-0112",
+  "answer": [
+    "A"
+  ],
+  "explanation": "テキストを入力して画像を出力するには、画像生成に対応したモデル（Stability AI の Stable Image Ultra など）を選ぶ必要があります。モデル選定ではまず入出力のモダリティ（テキスト・画像・音声などデータの種類）が要件に合うかを確認します。埋め込みモデルは文章を数値ベクトルに変換するもので、画像は生成しません。Transcribe は音声認識、Comprehend は感情分析などのテキスト分析サービスです。ポイント：まず『何を入れて何を出すか』でモデルを絞り込む。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-002"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Nova Canvas（Amazon Bedrock のモデルカード）",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-canvas.html"
+      },
+      {
+        "label": "Stable Image Ultra 1.0（Amazon Bedrock のモデルカード）",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-stability-ai-stable-image-ultra-1-0.html"
+      },
+      {
+        "label": "Models at a glance",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html"
+      },
+      {
+        "label": "Titan Text Embeddings V2",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-titan-text-embeddings-v2.html"
+      },
+      {
+        "label": "What is Amazon Transcribe?",
+        "url": "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html"
+      },
+      {
+        "label": "What is Amazon Comprehend?",
+        "url": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+      }
+    ],
+    "changes": "Amazon Nova Canvas は2026-09-30にサポート終了（EOL）したため、選択肢Aと解説の例を Stability AI の Stable Image Ultra に置き換えた。"
+  }
+}

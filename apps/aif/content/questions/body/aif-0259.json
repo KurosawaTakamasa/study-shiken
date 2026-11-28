@@ -1,0 +1,16 @@
+{
+  "id": "aif-0259",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "Amazon Transcribe（個人情報の秘匿）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "あるカード会社の米国拠点のコールセンターでは、英語の通話録音をテキスト化して応対品質の分析に使いたい。ただし、通話中に顧客が読み上げるカード番号などの個人情報は、テキストになった時点で読めない状態になっている必要がある。構成するサービスの数はできるだけ少なくしたい。最も適切なものはどれか。",
+  "choices": [
+    "Amazon Transcribe で文字起こしし、出力を Amazon Macie で検査して伏せる",
+    "Amazon Comprehend の個人情報検出に、録音ファイルを直接入力して伏せる",
+    "Amazon Polly で通話を音声合成し直してから、個人情報の部分を除外する",
+    "Amazon Transcribe で、個人情報の自動秘匿を有効にして文字起こしする"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "aif-0288",
+  "exam": "aif",
+  "domain": 2,
+  "topic": "解釈可能性の限界",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある銀行が、融資の可否を LLM に判定させる仕組みを検討している。規制当局から「どの要素がどの程度判定に影響したかを、申込者ごとに説明できること」を求められている。この要件を満たす方針として最も適切なものはどれか。",
+  "choices": [
+    "判定には解釈しやすいモデルを使い、Amazon SageMaker Clarify で各特徴量の寄与を示す",
+    "LLM に判定理由も文章で出力させ、それを判定の根拠として申込者に示す",
+    "temperature を0にして、同じ申込内容には常に同じ判定を返すようにする",
+    "審査規程を Amazon Bedrock Knowledge Bases に入れ、LLM が参照した規程の出典を示す"
+  ],
+  "answerCount": 1
+}

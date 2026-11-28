@@ -1,0 +1,25 @@
+{
+  "id": "aif-0077",
+  "answer": [
+    "D"
+  ],
+  "explanation": "LLM は特定の時点までに集めたデータで学習されているため、その時点（知識のカットオフ）より後の出来事についての知識を持っていません。新しい情報に対応するには、RAG で最新の文書を検索して渡すなどの工夫が必要です。プロンプトの長さや top_p（出力候補の絞り込みに関する推論パラメータ）は、モデルが持つ知識の新しさとは関係ありません。マルチモーダル対応も、テキストの質問への知識とは無関係です。ポイント：「最近のことを知らない」は知識のカットオフ。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-027"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Grounding and Retrieval Augmented Generation",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/grounding-and-rag.html"
+      },
+      {
+        "label": "Design a prompt",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html"
+      }
+    ],
+    "changes": ""
+  }
+}

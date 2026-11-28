@@ -1,0 +1,16 @@
+{
+  "id": "aif-0307",
+  "exam": "aif",
+  "domain": 2,
+  "topic": "AWSアカウントについての質問",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある企業のインフラ運用担当者が、AWS マネジメントコンソール上で「このアカウントで先月コストが最も増えたサービスは？」「この Lambda 関数のエラーの原因は？」のように自然な文章で質問し、回答を得たい。独自のアプリやモデルは構築したくない。最も適切なものはどれか。",
+  "choices": [
+    "Amazon Q Business に社内の運用手順書を取り込み、質問できるようにする",
+    "Amazon Bedrock Agents で、コスト情報を取得するエージェントを構築する",
+    "AWS assistant（コンソールの Amazon Q Developer の新しい名前）に、コンソール上のチャットから質問する",
+    "PartyRock で、AWS の運用について答えるアプリを作成する"
+  ],
+  "answerCount": 1
+}

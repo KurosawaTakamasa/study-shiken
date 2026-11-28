@@ -1,0 +1,16 @@
+{
+  "id": "aif-0097",
+  "exam": "aif",
+  "domain": 2,
+  "topic": "PartyRock",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある専門学校の教員が、授業で学生に生成AIアプリ作りを体験させたい。学生は AWS アカウントを持っておらず、プログラミングをせずに、プロンプトを組み合わせた簡単なアプリを作って共有させたい。最も適切なものはどれか。",
+  "choices": [
+    "Amazon SageMaker Studio（統合ML開発環境）",
+    "Amazon Q Developer（コーディング支援）",
+    "PartyRock（Amazon Bedrock Playground）",
+    "Amazon SageMaker JumpStart（モデルハブ）"
+  ],
+  "answerCount": 1
+}

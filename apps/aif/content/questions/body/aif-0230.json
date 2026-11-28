@@ -1,0 +1,16 @@
+{
+  "id": "aif-0230",
+  "exam": "aif",
+  "domain": 5,
+  "topic": "Amazon Inspector",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業は、独自の推論サーバーをコンテナ化し、Amazon ECR に保存したイメージを使って運用している。コンテナイメージに含まれるソフトウェアパッケージの既知の脆弱性を自動で継続的に検出したい。最も適切なサービスはどれか。",
+  "choices": [
+    "Amazon Inspector",
+    "Amazon Macie",
+    "AWS Audit Manager",
+    "AWS Artifact"
+  ],
+  "answerCount": 1
+}

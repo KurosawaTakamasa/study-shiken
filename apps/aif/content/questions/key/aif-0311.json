@@ -1,0 +1,29 @@
+{
+  "id": "aif-0311",
+  "answer": [
+    "A"
+  ],
+  "explanation": "ストリーミング応答（InvokeModelWithResponseStream や ConverseStream）を使うと、生成が終わるのを待たずにトークン単位で順次表示できるため、モデルも費用も変えずに体感の待ち時間を大きく減らせます。プロビジョンドスループットは追加の固定費がかかり、「追加費用なし」の条件を満たしません。最大トークン長を小さくすると回答が途中で切れ、品質を維持する条件に反します。バッチ推論は非同期の大量処理向けで、対話の即時性はむしろ悪化します。ポイント：『体感レイテンシ（最初の文字が出るまでの時間）』の改善はストリーミング。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-004"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "How do I improve Amazon Bedrock performance and response times when I process and retrieve large scale data?",
+        "url": "https://repost.aws/knowledge-center/bedrock-improve-performance-latency"
+      },
+      {
+        "label": "ConverseStream - Amazon Bedrock API Reference",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ConverseStream.html"
+      },
+      {
+        "label": "Purchase a Provisioned Throughput for an Amazon Bedrock model",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-purchase.html"
+      }
+    ],
+    "changes": ""
+  }
+}

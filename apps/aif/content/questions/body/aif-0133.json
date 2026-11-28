@@ -1,0 +1,16 @@
+{
+  "id": "aif-0133",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "Amazon Bedrock Agents",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある旅行会社が、ユーザーの「来週の大阪出張を手配して」という依頼に対し、空き便の検索、ホテルの予約API呼び出し、予約確認メールの送信といった複数のステップを自動で実行するアプリを作りたい。最も適切なAmazon Bedrockの機能はどれか。",
+  "choices": [
+    "Amazon Bedrock Knowledge Bases",
+    "Amazon Bedrock Agents",
+    "Amazon Bedrock Model Evaluation",
+    "Amazon Bedrock Guardrails"
+  ],
+  "answerCount": 1
+}

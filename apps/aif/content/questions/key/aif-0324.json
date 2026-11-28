@@ -1,0 +1,26 @@
+{
+  "id": "aif-0324",
+  "answer": [
+    "C",
+    "E"
+  ],
+  "explanation": "正しいチャンクが取得できているなら、問題は生成の段階にあります。プロンプトで「検索結果のみに基づき、記載がなければ不明と答える」と制約すると、根拠のない推測を減らせます。temperature を下げると確率の低いトークンが選ばれにくくなり、取得した内容から逸れた出力を抑えられます。チャンクサイズ、埋め込みモデル、ベクトルストアの変更はいずれも検索側の対策で、すでに正しく取得できている今回の症状には効かず、「検索側を変えない」条件にも反します。ポイント：『取れているのに間違える＝生成側（プロンプト・推論パラメータ・モデル）』を直す。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-017"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Influence response generation with inference parameters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      },
+      {
+        "label": "Configure and customize queries and response generation",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "aif-0356",
+  "answer": [
+    "C",
+    "D"
+  ],
+  "explanation": "原因は学習データの代表性の不足（特定の集団のデータが少なく、その集団の傾向をモデルが学べていないこと）なので、不足している地域のデータを収集して再学習するのが根本的な対処です。また、全体の指標では少数集団の性能低下が隠れるため、地域などのサブグループ別に評価して改善を確かめる必要があります。全体の精度が基準を満たすからと運用を始めると、山間部の申込者が不利な判定を受け続けます。エポック数を増やしても、データにない集団の傾向は学べず、過学習（訓練データに合わせすぎること）のおそれもあります。しきい値を一律に変えても、地域による性能差そのものは解消しません。ポイント：特定の集団だけ性能が低いときは、その集団のデータを補い、集団別に評価する。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H4-012"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Enterprise-grade security and governance for generative AI applications",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "aif-0147",
+  "answer": [
+    "A"
+  ],
+  "explanation": "ジェイルブレイク（脱獄）は、ロールプレイや巧妙な言い回しなどを使って、モデルに組み込まれた安全上の制約を回避させようとする攻撃です。対策として、Guardrails のプロンプト攻撃フィルターやコンテンツフィルターの活用、出力の監視などがあります。転移学習、ドメイン適応、インストラクションチューニングはいずれもモデルの学習手法であり、攻撃ではありません。ポイント：『安全装置を外させる』のがジェイルブレイク。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-037"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Detect prompt attacks with Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+      }
+    ],
+    "changes": ""
+  }
+}

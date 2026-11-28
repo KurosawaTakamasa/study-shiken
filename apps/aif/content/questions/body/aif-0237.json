@@ -1,0 +1,16 @@
+{
+  "id": "aif-0237",
+  "exam": "aif",
+  "domain": 5,
+  "topic": "AWS Trusted Advisor",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業は、機械学習基盤を含む AWS アカウント全体について、コスト最適化、セキュリティ、耐障害性、パフォーマンス、サービスクォータの観点からベストプラクティスに沿っていない点を洗い出し、改善の推奨事項を得たい。最も適切なサービスはどれか。",
+  "choices": [
+    "Amazon Macie",
+    "AWS Trusted Advisor",
+    "AWS Artifact",
+    "AWS Secrets Manager"
+  ],
+  "answerCount": 1
+}

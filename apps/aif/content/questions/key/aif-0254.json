@@ -1,0 +1,29 @@
+{
+  "id": "aif-0254",
+  "answer": [
+    "D"
+  ],
+  "explanation": "非同期推論は、リクエストをキューに入れて順に処理し、結果をS3に出力してAmazon SNSで通知できる方式で、最大1GBのペイロードと最大1時間の処理に対応し、要求がないときはインスタンス数を0まで縮小できます。サーバーレス推論はペイロードが最大4MB、処理時間も最大60秒のため、大きなファイルと長い処理の条件を満たしません。リアルタイム推論は常時稼働で待機中も費用がかかり、「アイドル時の費用をかけない」条件に反します。バッチ変換を夜間に実行すると結果が翌日になり、「1時間以内」の条件を満たしません。ポイント：大きいペイロード・長い処理・すぐ待たなくてよい＝非同期推論。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H1-004"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Asynchronous inference - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html"
+      },
+      {
+        "label": "Inference options in Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html"
+      },
+      {
+        "label": "Invoke a serverless endpoint",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints-invoke.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "aif-0171",
+  "answer": [
+    "C"
+  ],
+  "explanation": "BLEU（Bilingual Evaluation Understudy）は、機械翻訳の出力と参照訳の n-gram の一致度をもとにスコアを算出する指標で、翻訳評価の代表的な指標です。ROUGE は主に要約の評価に使われます。再現率のみでは翻訳の品質を総合的に評価できません。決定係数（R²）は回帰モデルの当てはまりの良さを示す指標で、文章の評価には使いません。ポイント：BLEU の B は Bilingual（2言語）＝翻訳と覚える。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-061"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Layer 2: Approved set of foundation models and tools (AWS Prescriptive Guidance)",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-enterprise-ready-gen-ai-platform/model.html"
+      },
+      {
+        "label": "Evaluate the text summarization capabilities of LLMs for enhanced decision-making on AWS",
+        "url": "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/"
+      }
+    ],
+    "changes": ""
+  }
+}

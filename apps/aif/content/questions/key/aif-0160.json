@@ -1,0 +1,25 @@
+{
+  "id": "aif-0160",
+  "answer": [
+    "D"
+  ],
+  "explanation": "データガバナンスは、データの品質・アクセス権限・出所（来歴）・利用目的・保存期間などを組織として管理するための方針と仕組みです。生成AIの学習データでは、個人情報保護や規制対応、ポイズニング防止の観点からも重要です。プロンプトエンジニアリングは入力の工夫、ハイパーパラメータチューニングは学習設定の最適化です。モデルの蒸留は大きなモデルの知識を小さなモデルに移す手法です。ポイント：『データを誰がどう使うか』の管理がガバナンス。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-050"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is Data Management?",
+        "url": "https://aws.amazon.com/what-is/data-management/"
+      },
+      {
+        "label": "Security best practices to consider while fine-tuning models in Amazon Bedrock",
+        "url": "https://aws.amazon.com/blogs/machine-learning/security-best-practices-to-consider-while-fine-tuning-models-in-amazon-bedrock/"
+      }
+    ],
+    "changes": ""
+  }
+}

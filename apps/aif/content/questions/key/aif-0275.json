@@ -1,0 +1,21 @@
+{
+  "id": "aif-0275",
+  "answer": [
+    "B"
+  ],
+  "explanation": "MAEは各日の誤差の絶対値を平均したもので、単位が元のデータと同じ（人）になり、「平均で何人ずれるか」をそのまま表せます。また、誤差を二乗しないため、少数の大きな誤差の影響を受けにくいです。RMSE も単位は元のデータと同じですが、誤差を二乗してから平均するため、大きな誤差ほど重く評価され、イベント日の誤差に引きずられるという条件に反します。AUC と F1スコアは分類モデルの指標で、数値を予測する回帰には使いません。ポイント：大きな外れを重く罰したいならRMSE、外れに引きずられたくないならMAE。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H1-025"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Metrics and validation（Amazon SageMaker Autopilot）",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      }
+    ],
+    "changes": ""
+  }
+}

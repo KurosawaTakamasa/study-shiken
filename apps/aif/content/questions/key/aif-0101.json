@@ -1,0 +1,25 @@
+{
+  "id": "aif-0101",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Amazon Q in QuickSight は、BI サービスである Amazon QuickSight に組み込まれた生成AI機能で、自然な文章で質問するとデータに基づく回答やグラフ、ダッシュボード、データの要約（ストーリー）を作成できます。SQL などの専門知識がない業務担当者でもデータ分析ができるようになります。なお、Amazon QuickSight は現在、AWS Quick の機能の1つである AWS Quick Sight として提供されています。Amazon Athena は SQL で S3 のデータを分析するサービス、Amazon Q Developer は開発者向け、Bedrock Agents はタスクを自動実行するエージェントを作る機能です。ポイント：「自然な文章でグラフ・ダッシュボード」は Q in QuickSight。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-051"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Generative BI with Quick Sight",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/quicksight-gen-bi.html"
+      },
+      {
+        "label": "What is AWS Quick?",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
+      }
+    ],
+    "changes": "QuickSight が AWS Quick の機能（AWS Quick Sight）になったことを解説に補足した。"
+  }
+}

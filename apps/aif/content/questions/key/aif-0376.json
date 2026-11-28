@@ -1,0 +1,30 @@
+{
+  "id": "aif-0376",
+  "answer": [
+    "C",
+    "E"
+  ],
+  "explanation": "外部文書に仕込まれた命令でモデルを操る攻撃（間接プロンプトインジェクション）には、被害の範囲を最小権限と人の承認で抑える対策と、取得元の限定や文書をデータとして扱う指示で入口を狭める対策を重ねるのが有効です。temperature を 0 にしても出力のばらつきが減るだけで、仕込まれた指示に従ってしまう点は変わりません。大きなモデルに替えても、攻撃に従わない保証にはなりません。暗号化は保存データの機密性を守るもので、エージェントが正規の権限で送信してしまう操作は防げません。ポイント：プロンプトインジェクションは「入口を狭める」と「できることを絞る」の多層で守る。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H5-014"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Prompt injection security",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-injection.html"
+      },
+      {
+        "label": "Get user confirmation before invoking action group function",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-userconfirmation.html"
+      },
+      {
+        "label": "Securing Amazon Bedrock Agents: A guide to safeguarding against indirect prompt injections",
+        "url": "https://aws.amazon.com/blogs/machine-learning/securing-amazon-bedrock-agents-a-guide-to-safeguarding-against-indirect-prompt-injections/"
+      }
+    ],
+    "changes": ""
+  }
+}

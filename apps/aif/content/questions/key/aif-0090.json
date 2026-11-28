@@ -1,0 +1,30 @@
+{
+  "id": "aif-0090",
+  "answer": [
+    "A",
+    "D"
+  ],
+  "explanation": "Amazon Bedrock では、顧客のプロンプトや応答は基盤モデルの学習に使われず、モデル提供者とも共有されません。また、AWS PrivateLink（VPC から AWS のサービスへ非公開で接続する仕組み）を使えば、インターネットを経由せずに Bedrock へアクセスできます。責任共有モデルでは、IAM の権限設定やデータの管理は顧客側の責任なので、すべてを AWS が担うわけではありません。保存データの暗号化には AWS KMS（暗号化キーの管理サービス）などを利用できます。ポイント：Bedrock は「自分のデータがモデルの学習に使われない」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-040"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Does Amazon Bedrock share input and output data with model providers or use the data to train models?",
+        "url": "https://repost.aws/knowledge-center/amazon-bedrock-model-data-use"
+      },
+      {
+        "label": "Use interface VPC endpoints (AWS PrivateLink) to create a private connection between your VPC and Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html"
+      },
+      {
+        "label": "Encryption of knowledge base resources",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/encryption-kb.html"
+      }
+    ],
+    "changes": ""
+  }
+}

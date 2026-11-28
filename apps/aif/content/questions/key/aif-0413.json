@@ -1,0 +1,54 @@
+{
+  "id": "aif-0413",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS Artifact は、AWS 自身が受けた第三者監査のレポート（SOC レポートや ISO 認証など）をダウンロードできるサービスなので①に合います。AWS Config は、自社のリソースの設定を記録し、ルールに沿っているかを継続的に評価するサービスなので②に合います。AWS Audit Manager は、監査に必要な証拠を自動で集めてレポートにまとめるサービスなので③に合います。Audit Manager と Artifact を入れ替えた組み合わせや、Config と Artifact を入れ替えた組み合わせは、役割が逆になっています。AWS CloudTrail は API の呼び出し履歴の記録、AWS Trusted Advisor はベストプラクティスに沿っているかの推奨事項を示すサービスで、設定ルールの継続的な評価や監査の証拠の取りまとめには向きません。なお、AWS Audit Manager は 2026年4月30日から新しいアカウントでは使い始められなくなり（既存の利用者は引き続き使えます）、AWS では AWS Config のコンフォーマンスパックの利用も案内されていますが、試験では「監査の証拠を自動で集めるサービス」として押さえておきます。ポイント：AWS 自身のレポートは Artifact、自社の設定の評価は Config、監査の証拠集めは Audit Manager。",
+  "choiceNotes": [
+    [
+      "A",
+      "Audit Manager と Artifact の役割が逆になっています。"
+    ],
+    [
+      "B",
+      "Config と Artifact の役割が逆になっています。"
+    ],
+    [
+      "C",
+      "正解です。Artifact で AWS のレポートを入手し、Config で設定を評価し、Audit Manager で証拠を集めます。"
+    ],
+    [
+      "D",
+      "CloudTrail は API の呼び出し履歴、Trusted Advisor は推奨事項の提示で、②③の目的とは異なります。"
+    ]
+  ],
+  "overlapWith": [
+    "aif-0238"
+  ],
+  "origin": {
+    "stock": "practice-35",
+    "originalId": "33"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "AWS Artifact - AWS Financial Services Guidance",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-financial-services-guidance-australia/aws-artifact.html"
+      },
+      {
+        "label": "AWS Config FAQs",
+        "url": "https://aws.amazon.com/config/faqs/"
+      },
+      {
+        "label": "What is AWS Audit Manager?",
+        "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html"
+      },
+      {
+        "label": "AWS Audit Manager availability change",
+        "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html"
+      }
+    ],
+    "changes": "AWS Audit Manager が 2026年4月30日から新規の利用者に開かれていない（メンテナンスモード）ことを解説に補足した。"
+  }
+}

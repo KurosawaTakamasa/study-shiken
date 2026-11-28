@@ -1,0 +1,21 @@
+{
+  "id": "aif-0271",
+  "answer": [
+    "B"
+  ],
+  "explanation": "総コストは、モデルAが 20件×100万円＋200件×5万円＝2,000万円＋1,000万円＝3,000万円、モデルBが 50件×100万円＋50件×5万円＝5,000万円＋250万円＝5,250万円で、モデルAのほうが小さくなります。誤りの件数だけで比べると、1件あたりの損失の違い（見逃しは点検の20倍）を無視することになります。適合率の高さは誤検知の少なさを表しますが、この事例では見逃しのコストが圧倒的に大きいため、再現率の高いモデルAが有利です。点検による寿命の延長は与えられた条件にない仮定です。ポイント：見逃しのコストが大きいなら再現率、誤検知のコストが大きいなら適合率を重視し、迷ったら件数×単価で比べる。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H1-021"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Metrics and validation（Amazon SageMaker Autopilot）",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "aif-0028",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "Amazon Lex",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある航空会社が、Webサイトや電話で顧客が「来週の大阪行きの便を予約したい」と話しかけると、日付や行き先を聞き返しながら予約を受け付ける会話型ボットを構築したい。最も適切なAWSサービスはどれか。",
+  "choices": [
+    "Amazon Lex",
+    "Amazon Polly",
+    "Amazon Kendra",
+    "Amazon Personalize"
+  ],
+  "answerCount": 1
+}

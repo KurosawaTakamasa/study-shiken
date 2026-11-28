@@ -1,0 +1,16 @@
+{
+  "id": "aif-0206",
+  "exam": "aif",
+  "domain": 4,
+  "topic": "Amazon A2I",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある保険会社が Amazon Textract で請求書類から情報を抽出している。抽出結果の信頼度スコアが低い場合だけ、担当者がその内容を確認・修正するワークフローを組み込みたい。最も適切なサービスはどれか。",
+  "choices": [
+    "Amazon SageMaker Clarify",
+    "Amazon SageMaker Model Monitor",
+    "Amazon Augmented AI（Amazon A2I）",
+    "Amazon SageMaker JumpStart"
+  ],
+  "answerCount": 1
+}

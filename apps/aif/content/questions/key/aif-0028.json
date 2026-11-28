@@ -1,0 +1,33 @@
+{
+  "id": "aif-0028",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon Lex は、音声やテキストによる会話型インターフェース（チャットボットや音声ボット）を構築するサービスです。ユーザーの意図（インテント：例「予約したい」）を理解し、必要な情報（スロット：例「日付」「行き先」）を聞き返しながら会話を進められます。Amazon Polly は音声の読み上げだけを行うサービスで、会話の流れは管理しません。Amazon Kendra は文書検索のサービス、Amazon Personalize はおすすめ（レコメンド）を作るサービスです。ポイント：「チャットボット・会話で受付」は Lex。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-028"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is Amazon Lex V2?",
+        "url": "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+      },
+      {
+        "label": "Amazon Polly FAQs",
+        "url": "https://aws.amazon.com/polly/faqs"
+      },
+      {
+        "label": "Amazon Kendra FAQs",
+        "url": "https://aws.amazon.com/kendra/faqs/"
+      },
+      {
+        "label": "What is Amazon Personalize?",
+        "url": "https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html"
+      }
+    ],
+    "changes": ""
+  }
+}

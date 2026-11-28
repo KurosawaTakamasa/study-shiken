@@ -1,0 +1,33 @@
+{
+  "id": "aif-0124",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon Bedrock Knowledge Bases は、データソースの取り込み、チャンク分割（文書を小さな塊に分けること）、埋め込み（文章を数値ベクトルに変換すること）、ベクトルストアへの保存、検索までの RAG の流れをフルマネージドで提供します。SageMaker Ground Truth はデータのラベル付けサービスです。Bedrock Guardrails は有害な入出力を制御する安全対策の機能です。AWS Glue DataBrew はデータの前処理を視覚的に行うサービスです。ポイント：Bedrock で RAG といえば Knowledge Bases。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-014"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+      },
+      {
+        "label": "Detect and filter harmful content by using Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      },
+      {
+        "label": "Training data labeling using humans with Amazon SageMaker Ground Truth",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+      },
+      {
+        "label": "What is AWS Glue DataBrew?",
+        "url": "https://docs.aws.amazon.com/databrew/latest/dg/what-is.html"
+      }
+    ],
+    "changes": ""
+  }
+}

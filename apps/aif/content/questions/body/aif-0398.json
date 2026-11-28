@@ -1,0 +1,16 @@
+{
+  "id": "aif-0398",
+  "exam": "aif",
+  "domain": 2,
+  "topic": "Amazon Q Business と Amazon Q Apps",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業は、社内規程や Google Drive、Slack、Microsoft SharePoint に分散した社内データをもとに社員が質問でき、さらに社員自身がプログラムを書かずに業務用の小さなAIアプリを作って共有できる、フルマネージドの社内向け生成AIアシスタントをすぐに導入したいと考えている。最も適切なサービスはどれか。",
+  "choices": [
+    "Amazon Q Business",
+    "Amazon SageMaker Canvas",
+    "AWS Transform",
+    "Amazon Rekognition"
+  ],
+  "answerCount": 1
+}

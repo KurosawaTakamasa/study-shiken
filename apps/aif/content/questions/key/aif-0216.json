@@ -1,0 +1,29 @@
+{
+  "id": "aif-0216",
+  "answer": [
+    "B"
+  ],
+  "explanation": "最小権限の原則（業務に必要な最低限の権限だけを与える考え方）に従い、必要なアクションと対象リソースだけを許可したIAMロールを Lambda に割り当てるのが正解です。AdministratorAccess はあらゆる操作を許してしまうため過剰です。アクセスキーを環境変数に置くと漏えい時の被害が大きく、ルートユーザーは日常業務に使うべきではありません。ポイント：AWSサービスに権限を渡すときは「IAMロール＋必要最小限のポリシー」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-001"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Identity-based policy examples for Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html"
+      },
+      {
+        "label": "Defining Lambda Event Function permissions with an execution role",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html"
+      },
+      {
+        "label": "Security best practices in IAM",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      }
+    ],
+    "changes": ""
+  }
+}

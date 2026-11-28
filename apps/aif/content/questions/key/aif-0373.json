@@ -1,0 +1,29 @@
+{
+  "id": "aif-0373",
+  "answer": [
+    "C"
+  ],
+  "explanation": "コンプライアンスモードの Object Lock は、保持期間中はルートユーザーでも削除や上書きができず、ライフサイクルルールでアーカイブへの移行と期限後の失効（自動削除）を組み合わせられるため3条件を満たします（ロック中のバージョンはライフサイクルでも削除されず、保持期間が過ぎてから削除されます。Object Lock ではバージョニングが有効なので、古いバージョンを失効させるルールも合わせて設定します）。ガバナンスモードは特別な権限を持つユーザーが保護を解除できるため(1)を満たしません。バージョニングとMFA Deleteは削除を難しくするだけで、MFA を使うルートユーザーは削除できるため(1)を満たしません。S3 標準-IA は低頻度アクセス向けで最も安価なアーカイブではなく、手作業の削除は(3)の自動削除を満たしません。ポイント：誰にも消させない＝コンプライアンスモード、移行と自動削除＝ライフサイクル。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H5-011"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Locking objects with Object Lock",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+      },
+      {
+        "label": "Object Lock considerations",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html"
+      },
+      {
+        "label": "How do I turn on MFA delete for my Amazon S3 bucket?",
+        "url": "https://repost.aws/knowledge-center/s3-bucket-mfa-delete"
+      }
+    ],
+    "changes": "解説に、ロック中のバージョンはライフサイクルでも削除されないことと古いバージョンの失効ルールの補足を追加。MFA Delete で削除できるのは MFA を使うルートユーザーだと正確にした。"
+  }
+}

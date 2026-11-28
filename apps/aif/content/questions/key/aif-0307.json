@@ -1,0 +1,29 @@
+{
+  "id": "aif-0307",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS マネジメントコンソール上の Amazon Q Developer は、2026年11月に AWS assistant という名前に変わりました。コンソール上のチャットから、自分のアカウントのリソースやコストに関する質問、エラーのトラブルシューティングなどを自然な文章で行えます。構築作業は不要なので、「独自のアプリやモデルを作らない」条件も満たします。Q Business は社内文書などをもとに業務の質問に答えるサービスで、手順書を取り込んでもアカウントの実際のコストやエラーの状況は答えられません。Bedrock Agents は API を呼び出すエージェントを作れますが、自分で構築する必要があり条件に反します。PartyRock は AWS アカウントと連携しない体験用の環境で、アカウントの情報は参照できません。ポイント：「AWS アカウントそのもの」についてコンソールで聞くなら AWS assistant（旧称：コンソールの Q Developer）。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H2-031"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is the AWS assistant?",
+        "url": "https://docs.aws.amazon.com/assistant/latest/userguide/what-is.html"
+      },
+      {
+        "label": "Amazon Q Developer in console is now the AWS assistant",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/q-developer-renamed-aws-assistant/"
+      },
+      {
+        "label": "Amazon Q Business availability change",
+        "url": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/qbusiness-availability-change.html"
+      }
+    ],
+    "changes": "コンソールの Amazon Q Developer が2026年11月に AWS assistant に改名されたため、選択肢Cと解説を新しい名前（旧称を併記）に直した"
+  }
+}

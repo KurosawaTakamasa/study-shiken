@@ -1,0 +1,25 @@
+{
+  "id": "aif-0287",
+  "answer": [
+    "D"
+  ],
+  "explanation": "LLM には学習時点までの知識しか持たない知識のカットオフ（学習データの締め切り）があるため、分単位で変わる情報は外部から取得して渡す必要があります。Amazon Bedrock Agents はアクショングループ（エージェントが呼び出す API の定義）を通じて質問のたびに予約システムの API を呼び出せるので、再学習なしで問い合わせ時点の情報を回答に使えます。毎晩同期する Knowledge Bases は再学習なしで使えますが、情報が最大で約1日遅れるため「問い合わせ時点」の条件を満たしません。継続事前学習は再学習そのもので、月1回の更新では分単位の変化に追いつきません。コンテキストウィンドウを大きくしても、モデルが最新の空席情報を知るわけではありません。ポイント：「最新値が API にある」なら、エージェントで都度取りに行く。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H2-011"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Define OpenAPI schemas for your agent's action groups in Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-api-schema.html"
+      },
+      {
+        "label": "Sync your data with your Amazon Bedrock knowledge base",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html"
+      }
+    ],
+    "changes": ""
+  }
+}

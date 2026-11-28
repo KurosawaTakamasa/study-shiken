@@ -1,0 +1,47 @@
+{
+  "id": "aif-0407",
+  "answer": [
+    "A"
+  ],
+  "explanation": "自動推論チェックは、約款や規定などの文書から形式論理（記号と規則で表した厳密な論理）のポリシーを作り、モデルの回答がそのルールに照らして正しいかを数学的に検証する機能です。条件分岐の多いルールとの矛盾を見つけたいという要件に合います。コンテキストグラウンディングチェックは、回答が参照文書に根拠を持つか、質問に関係しているかを点数で判定する機能で、ルールの論理的な正しさまでは検証しません。拒否トピックは特定の話題に応じないようにする機能です。ROUGE は要約などの出力と参照文との語句の重なりを測る評価指標で、論理の矛盾は分かりません。ポイント：規定やルールに対する論理的な正しさを数学的に確かめるなら自動推論チェック。",
+  "choiceNotes": [
+    [
+      "A",
+      "規定から形式論理のポリシーを作り、回答がルールと矛盾しないかを数学的に検証する機能です。"
+    ],
+    [
+      "B",
+      "回答が参照文書に根拠を持つかを判定する機能で、ルールの論理的な正しさは検証しません。"
+    ],
+    [
+      "C",
+      "特定の話題に応じないようにする機能で、回答の論理の正しさは確かめません。"
+    ],
+    [
+      "D",
+      "出力と参照文の語句の重なりを測る指標で、論理の矛盾は見つけられません。"
+    ]
+  ],
+  "origin": {
+    "stock": "practice-35",
+    "originalId": "27"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What are Automated Reasoning checks in Amazon Bedrock Guardrails?",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html"
+      },
+      {
+        "label": "GuardrailContextualGroundingFilter（Amazon Bedrock API Reference）",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_GuardrailContextualGroundingFilter.html"
+      },
+      {
+        "label": "Build Generative AI Applications with Foundation Models（Amazon Bedrock FAQs）",
+        "url": "https://aws.amazon.com/bedrock/faqs/"
+      }
+    ],
+    "changes": ""
+  }
+}

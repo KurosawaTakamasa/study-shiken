@@ -1,0 +1,16 @@
+{
+  "id": "aif-0352",
+  "exam": "aif",
+  "domain": 4,
+  "topic": "Clarify 学習後バイアスと特徴量の寄与",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある人材紹介会社が、求職者と求人のマッチングを予測する二値分類モデルを Amazon SageMaker で学習し終えた。本番にデプロイする前に、(1) モデルが「推薦する」と予測する割合が年齢層によって大きく異なっていないか、(2) どの特徴量が予測に強く影響しているか、を1回の分析ジョブで確認したい。最も適切な方法はどれか。",
+  "choices": [
+    "SageMaker Clarify で学習後のバイアス指標と SHAP 値を算出する",
+    "SageMaker Model Monitor でバイアスドリフトの監視スケジュールを設定する",
+    "SageMaker Clarify で学習データの学習前バイアス指標だけを算出する",
+    "SageMaker Ground Truth で予測結果に人がラベルを付けて比較する"
+  ],
+  "answerCount": 1
+}

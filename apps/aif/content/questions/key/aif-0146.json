@@ -1,0 +1,21 @@
+{
+  "id": "aif-0146",
+  "answer": [
+    "B"
+  ],
+  "explanation": "プロンプトインジェクションは、入力に悪意のある指示を紛れ込ませ、開発者が設定した本来の指示を上書きしてモデルに意図しない動作をさせる攻撃です。対策として、Amazon Bedrock Guardrails のプロンプト攻撃フィルターや、入力の検証、モデルに渡す権限の最小化などがあります。データポイズニングは学習データを汚染する攻撃です。過学習は学習データに適合しすぎて汎化性能が落ちる現象、ハルシネーションはもっともらしい誤情報の生成で、いずれも攻撃ではありません。ポイント：『指示を無視して〜』はインジェクションの典型。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-036"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Detect prompt attacks with Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+      }
+    ],
+    "changes": ""
+  }
+}

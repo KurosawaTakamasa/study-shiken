@@ -1,0 +1,33 @@
+{
+  "id": "aif-0205",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon SageMaker Model Monitor は、本番環境のモデルのデータ品質、モデル品質、バイアスドリフト（運用中にバイアスが変化すること）、特徴量の寄与度のドリフトを継続的に監視し、Amazon CloudWatch と連携してアラートを出せます。バイアスや寄与度の監視には SageMaker Clarify の仕組みが使われています。なお、2026年11月時点で Model Monitor は新規のお客様の受け付けを終了しています（既存のお客様は引き続き利用できます）が、本番モデルを継続的に監視する代表的なサービスとして理解しておきましょう。Ground Truth はラベル付け、Model Cards はモデル情報の文書化、Guardrails は生成AIの入出力を制御する機能です。ポイント：「本番で継続的に監視」は Model Monitor。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D4-025"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Bias drift for models in production",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-monitor-bias-drift.html"
+      },
+      {
+        "label": "Feature attribution drift for models in production",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-monitor-feature-attribution-drift.html"
+      },
+      {
+        "label": "Amazon SageMaker Model Monitor availability change",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+      },
+      {
+        "label": "Amazon SageMaker Model Cards",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+      }
+    ],
+    "changes": "解説に、2026年11月時点でAmazon SageMaker Model Monitorが新規のお客様の受け付けを終了していること（既存のお客様は利用を継続できる）を1文追記した。"
+  }
+}

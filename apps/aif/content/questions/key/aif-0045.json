@@ -1,0 +1,21 @@
+{
+  "id": "aif-0045",
+  "answer": [
+    "A"
+  ],
+  "explanation": "クラスの割合が大きく偏った不均衡データでは、すべてを多数派と予測するだけで正解率が高く出てしまうため、正解率だけでは性能を正しく判断できません。F1スコアは適合率と再現率の調和平均（両方のバランスをとった平均）で、少数派（不正取引）をどれだけ正確に、漏れなく見つけられたかを反映するため、このような場面に適しています。MSEとRMSEは数値を予測する回帰モデルの誤差の指標で、分類モデルの評価には使いません。ポイント：「不均衡データで正解率は当てにならない → F1スコアなどを見る」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-045"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Metrics and validation - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      }
+    ],
+    "changes": ""
+  }
+}

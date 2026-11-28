@@ -1,0 +1,29 @@
+{
+  "id": "aif-0310",
+  "answer": [
+    "D"
+  ],
+  "explanation": "バッチ推論は、S3 に置いた大量の入力をまとめて非同期に処理し、結果を S3 に出力する方式で、対応モデルではオンデマンドより低い料金で利用でき、即時応答が不要な夜間処理に適しています。プロビジョンドスループットは一定の処理能力を予約する固定費型で、毎晩数時間だけ使う用途ではコストを最小にできません。オンデマンドの同期呼び出しは即時応答向けで、大量処理ではバッチより割高になり、スロットリング（呼び出し回数の制限）への配慮も必要です。ファインチューニングは「既存モデルをそのまま使う」条件に反し、学習費用もかかります。ポイント：『即時性不要・大量・低コスト』はバッチ推論。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-003"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Process multiple prompts with batch inference",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html"
+      },
+      {
+        "label": "Optimizing cost for using foundational models with Amazon Bedrock",
+        "url": "https://aws.amazon.com/blogs/aws-cloud-financial-management/optimizing-cost-for-using-foundational-models-with-amazon-bedrock/"
+      },
+      {
+        "label": "ADVCOST05-BP06 Use provisioned throughput for steady-state agents and on-demand pricing for variable workloads",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/advcost05-bp06.html"
+      }
+    ],
+    "changes": ""
+  }
+}

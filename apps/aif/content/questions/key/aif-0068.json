@@ -1,0 +1,21 @@
+{
+  "id": "aif-0068",
+  "answer": [
+    "C"
+  ],
+  "explanation": "生成AIは判断の根拠を詳しく説明しにくい（解釈可能性が低い）うえ、誤った内容を生成する可能性もあります。そのため、融資可否のように説明責任が法的に求められ、結果の影響が大きい判断をそのまま任せることには慎重であるべきです。議事録の下書きやメール文案、社内FAQは、人が確認しやすく誤りの影響も比較的小さいため、生成AIに向いた業務です。ポイント：説明責任が重い最終判断は、人が担う。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-018"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Content Domain 2: Fundamentals of GenAI（AWS Certified AI Practitioner 試験ガイド）",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      }
+    ],
+    "changes": ""
+  }
+}

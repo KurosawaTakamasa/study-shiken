@@ -1,0 +1,21 @@
+{
+  "id": "aif-0188",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon Bedrock Guardrails の拒否トピック（Denied topics）は、自然言語で定義した話題（例：投資助言）に関する入力や出力を検出してブロックできます。Knowledge Bases は社内文書などを検索して回答に使う RAG（検索拡張生成：外部資料を検索して回答に使う仕組み）の機能で、話題の制限はできません。モデル評価はモデルの品質を比較・評価する機能、Comprehend のキーフレーズ抽出は文章から重要語句を取り出す機能です。ポイント：「この話題には答えない」は拒否トピック。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D4-008"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Block denied topics to help remove harmful content",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html"
+      }
+    ],
+    "changes": ""
+  }
+}

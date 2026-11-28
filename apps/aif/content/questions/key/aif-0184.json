@@ -1,0 +1,21 @@
+{
+  "id": "aif-0184",
+  "answer": [
+    "C"
+  ],
+  "explanation": "正確性と堅牢性（Veracity and robustness）は、想定外の入力や悪意ある入力があっても、システムが正しい出力を維持できることを指します。照明やノイズといった小さな変化で結果が揺らぐのは、堅牢性（頑健さ）が不足している状態です。公平性は集団間の不当な差、説明可能性は判断理由の理解、ガバナンスは組織としてのルールや管理体制に関する観点です。ポイント：「入力が少し変わると結果がブレる」は堅牢性の問題。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D4-004"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Responsible AI – Building AI Responsibly – AWS",
+        "url": "https://aws.amazon.com/ai/responsible-ai/"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "aif-0411",
+  "answer": [
+    "B",
+    "D"
+  ],
+  "explanation": "Amazon Bedrock では、送ったプロンプトや生成された応答、ファインチューニング用のデータが基盤モデルの学習に使われることはなく、Anthropic や Meta などのモデルプロバイダー（モデルを提供する会社）と共有されることもありません。また、カスタムモデルやナレッジベースなどの保存データは AWS KMS（暗号化キーを作成・管理するサービス）のカスタマーマネージドキー（利用者が作成し、キーポリシーやローテーションを自分で管理するキー）で暗号化でき、通信は TLS（通信を暗号化するしくみ）で保護されます。学習に使わないのが初期状態なので、オプトアウトの申請は不要です。モデルプロバイダーは利用者のプロンプトやログにアクセスできません。暗号化キーは AWS 所有のキーに限られず、カスタマーマネージドキーを指定できます。ポイント：Bedrock の入出力は学習に使われず共有もされない、保存時は KMS・転送中は TLS で暗号化。",
+  "choiceNotes": [
+    [
+      "A",
+      "学習に使わないのが初期状態なので、オプトアウトの申請は必要ありません。"
+    ],
+    [
+      "B",
+      "正解です。入出力やカスタマイズ用のデータは基盤モデルの学習に使われず、モデルプロバイダーとも共有されません。"
+    ],
+    [
+      "C",
+      "モデルプロバイダーは、利用者のプロンプトや入力ログにアクセスできません。"
+    ],
+    [
+      "D",
+      "正解です。保存データはカスタマーマネージドキーで暗号化でき、通信は TLS で保護されます。"
+    ],
+    [
+      "E",
+      "AWS 所有のキーだけでなく、利用者が管理するカスタマーマネージドキーも指定できます。"
+    ]
+  ],
+  "overlapWith": [
+    "aif-0090"
+  ],
+  "origin": {
+    "stock": "practice-35",
+    "originalId": "31"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Data protection - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html"
+      },
+      {
+        "label": "Data encryption - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-encryption.html"
+      },
+      {
+        "label": "Does Amazon Bedrock share input and output data with model providers or use the data to train models?",
+        "url": "https://repost.aws/knowledge-center/amazon-bedrock-model-data-use"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "aif-0148",
+  "answer": [
+    "D"
+  ],
+  "explanation": "ハイジャック（プロンプトハイジャック）は、悪意のある入力によってモデルの本来の目的を乗っ取り、攻撃者の意図した別のタスクを実行させるリスクです。対策として、用途外の話題を Guardrails の拒否トピックで制限する、入力を検証するなどがあります。プロンプトリークはプロンプトの内容が漏えいすること、モデルのドリフトはデータの変化で性能が徐々に劣化すること、データポイズニングは学習データの汚染です。ポイント：『目的を乗っ取られる』のがハイジャック。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-038"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Detect prompt attacks with Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+      },
+      {
+        "label": "Amazon Bedrock FAQs",
+        "url": "https://aws.amazon.com/bedrock/faqs/"
+      }
+    ],
+    "changes": "選択肢B「モデルドリフト（データドリフト）」は別の概念を同じものとして並べていたため「モデルドリフト（モデルの性能劣化）」に直した。"
+  }
+}

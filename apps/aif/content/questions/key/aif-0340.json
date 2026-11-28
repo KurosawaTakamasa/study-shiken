@@ -1,0 +1,26 @@
+{
+  "id": "aif-0340",
+  "answer": [
+    "A",
+    "E"
+  ],
+  "explanation": "Guardrails のプロンプト攻撃フィルターは、システムの指示を上書きしようとする入力を検出して遮断でき、入口での防御になります。さらに、Lambda 関数（エージェントが呼び出す処理）の IAM 権限やロジックを、対象の1件だけを扱える最小権限にしておけば、万一モデルがだまされても全注文の返金のような大きな被害を防げます。temperature を上げると応答のぶれが増えるだけで、攻撃への耐性は上がりません。モデルを大きくしても攻撃を確実に見抜ける保証はなく、根本的な対策になりません。最大トークン長は出力の長さの上限で、防御とは無関係です。ポイント：『入口で検知（Guardrails）』と『突破されても被害を限定（最小権限）』の多層防御。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-033"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Detect prompt attacks with Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+      },
+      {
+        "label": "Prompt injection security - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-injection.html"
+      }
+    ],
+    "changes": ""
+  }
+}

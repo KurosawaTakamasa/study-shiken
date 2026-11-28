@@ -1,0 +1,30 @@
+{
+  "id": "aif-0284",
+  "answer": [
+    "B",
+    "E"
+  ],
+  "explanation": "会議の文字起こしの要約は文章から文章を作るタスクなので、Transformer ベースの LLM が適しています。手書きの申込書の画像を読み取って要約するには、画像を入力として理解し文章を出力できるマルチモーダルモデルが適しています。点検写真を見て報告するには画像の入力が必要で、テキストのみの LLM では写真を扱えません。ロゴ案の作成は画像の出力が必要なため拡散モデルなどの画像生成モデルが適しており、テキストのみの LLM では画像を作れません。似た商品の検索はマルチモーダル埋め込みによる類似度検索の役割で、拡散モデルは画像を生成するためのものです。ポイント：入力と出力がそれぞれ「文章か画像か」でモデルを選ぶ。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H2-008"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What are Transformers?",
+        "url": "https://aws.amazon.com/what-is/transformers-in-artificial-intelligence/"
+      },
+      {
+        "label": "Amazon Titan Multimodal Embeddings G1 model",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/titan-multiemb-models.html"
+      },
+      {
+        "label": "Request and response structure for image generation (Amazon Nova)",
+        "url": "https://docs.aws.amazon.com/nova/latest/userguide/image-gen-req-resp-structure.html"
+      }
+    ],
+    "changes": ""
+  }
+}

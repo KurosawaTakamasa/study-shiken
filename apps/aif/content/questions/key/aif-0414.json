@@ -1,0 +1,50 @@
+{
+  "id": "aif-0414",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS Glue Data Catalog は、Amazon S3 などにあるデータの場所、スキーマ、分類といったメタデータ（データについての情報）を一元管理するデータカタログで、データを検索して見つけやすくし、データガバナンスの土台になります。Amazon Macie は Amazon S3 の中の個人情報などの機密データを見つけるサービスで、メタデータの一元管理は行いません。AWS CloudTrail は API の呼び出し履歴を記録するサービスです。Amazon Bedrock Prompt Management は、プロンプトのテンプレートを作成し、バージョンを管理する機能です。ポイント：データのメタデータを一元管理して検索できるようにするのは AWS Glue Data Catalog。",
+  "choiceNotes": [
+    [
+      "A",
+      "Macie は S3 の中の機密データを見つけるサービスで、メタデータのカタログ管理は行いません。"
+    ],
+    [
+      "B",
+      "CloudTrail は API の呼び出し履歴を記録するサービスで、データのカタログではありません。"
+    ],
+    [
+      "C",
+      "正解です。データの場所、スキーマ、分類などのメタデータを一元管理し、検索できるようにします。"
+    ],
+    [
+      "D",
+      "Prompt Management はプロンプトのテンプレートとバージョンを管理する機能です。"
+    ]
+  ],
+  "overlapWith": [
+    "aif-0226"
+  ],
+  "origin": {
+    "stock": "practice-35",
+    "originalId": "34"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Creating objects in the AWS Glue Data Catalog",
+        "url": "https://docs.aws.amazon.com/lake-formation/latest/dg/populating-catalog.html"
+      },
+      {
+        "label": "What is Amazon Macie?",
+        "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      },
+      {
+        "label": "Create a version of a prompt in Prompt management",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-version-create.html"
+      }
+    ],
+    "changes": ""
+  }
+}

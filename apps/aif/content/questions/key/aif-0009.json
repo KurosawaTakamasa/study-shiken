@@ -1,0 +1,25 @@
+{
+  "id": "aif-0009",
+  "answer": [
+    "D"
+  ],
+  "explanation": "価格のような連続した数値を予測するのは、教師あり学習の「回帰」です。過去の成約価格が正解ラベルとして使えるため、教師あり学習が適しています。二値分類は「はい／いいえ」のように2つのカテゴリを当てる手法で、具体的な金額は出せません。クラスタリングや異常検知は主にラベルなしデータに使う教師なし学習の手法で、価格の予測には向きません。ポイント：「いくらになるか」「何個売れるか」は回帰。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-009"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Types of Algorithms",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      },
+      {
+        "label": "Supervised vs Unsupervised Learning",
+        "url": "https://aws.amazon.com/compare/the-difference-between-machine-learning-supervised-and-unsupervised/"
+      }
+    ],
+    "changes": ""
+  }
+}

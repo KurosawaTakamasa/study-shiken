@@ -1,0 +1,25 @@
+{
+  "id": "aif-0245",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon SageMaker Model Monitor は、本番環境のモデルについてデータ品質やモデル品質、ドリフト（学習時と本番でデータの傾向がずれること）を継続的に監視し、問題があれば Amazon CloudWatch と連携してアラートを出せます。Ground Truth はラベル付け、Model Cards はモデルの文書化、JumpStart は事前学習済みモデルの利用開始を支援する機能です。継続的なモニタリングはガバナンス戦略の柱の1つです。なお、Model Monitor は現在、新規の利用者の受け付けを終えており（既存の利用者は引き続き使えます）、新しい機能の追加も予定されていません。ポイント：「本番モデルの見張り番」→Model Monitor。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-030"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Data and model quality monitoring with Amazon SageMaker Model Monitor",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+      },
+      {
+        "label": "Amazon SageMaker Model Monitor availability change",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+      }
+    ],
+    "changes": "Model Monitor が新規の利用者の受け付けを終えたことを解説に書き足した。"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "aif-0073",
+  "answer": [
+    "A"
+  ],
+  "explanation": "ハルシネーション（幻覚）は、生成AIが事実ではない内容を、自信があるかのようにもっともらしく生成してしまう現象です。LLM は次に来やすいトークンを予測して文章を作るため、知らないことでも文章としては自然な回答を作ってしまうことがあります。データドリフトは運用中の入力データの変化、過少適合は学習不足、レイテンシーは応答速度の問題で、この現象とは異なります。ポイント：「堂々とした作り話」はハルシネーション。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-023"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What Are AI Hallucinations?",
+        "url": "https://aws.amazon.com/what-is/ai-hallucinations/"
+      },
+      {
+        "label": "Security considerations for data in generative AI",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html"
+      }
+    ],
+    "changes": ""
+  }
+}

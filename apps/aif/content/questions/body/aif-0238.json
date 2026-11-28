@@ -1,0 +1,17 @@
+{
+  "id": "aif-0238",
+  "exam": "aif",
+  "domain": 5,
+  "topic": "監査対応のサービス選択",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業が生成AIサービスの監査準備をしている。監査人から「クラウド事業者である AWS 自身の第三者監査レポート」と「自社の AWS 環境が管理策を満たしていることを示す継続的な証拠」の提出を求められた。それぞれに対応するサービスを2つ選べ。（2つ選択）",
+  "choices": [
+    "Amazon Inspector",
+    "AWS Artifact",
+    "AWS Trusted Advisor",
+    "Amazon Macie",
+    "AWS Audit Manager"
+  ],
+  "answerCount": 2
+}

@@ -1,0 +1,16 @@
+{
+  "id": "aif-0128",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "ベクトルDB（Neptune）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある製薬会社が、化合物・遺伝子・疾患などの間の複雑な関係性をたどりながら回答を生成する RAG を構築したい。エンティティ同士のつながりを表現できるデータベースを活用したい。最も適切なAWSサービスはどれか。",
+  "choices": [
+    "Amazon DocumentDB",
+    "Amazon Neptune",
+    "Amazon Redshift",
+    "Amazon RDS for MySQL"
+  ],
+  "answerCount": 1
+}

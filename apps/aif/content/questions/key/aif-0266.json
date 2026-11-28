@@ -1,0 +1,45 @@
+{
+  "id": "aif-0266",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Data Wrangler はデータの取り込み・前処理・変換をGUIで行う機能、Model Registry はモデルのバージョンや承認状態を管理する機能、Model Monitor は本番のデータ品質やモデル品質の変化を継続監視する機能、Pipelines は処理・学習・評価・登録の手順をワークフローとして自動化する機能です。Feature Store は特徴量の保存・共有の場所で、前処理そのものやモデル管理の役割ではありません。Clarify はバイアスや説明可能性の分析が主目的で、本番品質の継続監視の中心は Model Monitor です。Ground Truth はラベル付けのサービスで、手順の自動化やデータ変換の役割ではありません。ポイント：準備＝Data Wrangler、保管＝Feature Store、自動化＝Pipelines、版管理＝Model Registry、監視＝Model Monitor。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H1-016"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Data preparation (SageMaker Canvas / Data Wrangler)",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-data-prep.html"
+      },
+      {
+        "label": "Model Registration Deployment with Model Registry",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html"
+      },
+      {
+        "label": "Data quality (SageMaker Model Monitor)",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-data-quality.html"
+      },
+      {
+        "label": "Pipelines",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html"
+      },
+      {
+        "label": "Create, store, and share features with Feature Store",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html"
+      },
+      {
+        "label": "Fairness, model explainability and bias detection with SageMaker Clarify",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
+      },
+      {
+        "label": "Training data labeling using humans with Amazon SageMaker Ground Truth",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+      }
+    ],
+    "changes": ""
+  }
+}

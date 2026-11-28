@@ -1,0 +1,21 @@
+{
+  "id": "aif-0360",
+  "answer": [
+    "D"
+  ],
+  "explanation": "偏った表現は文脈によって現れ、自動の仕組みだけでは見逃しやすいため、掲載前に人がレビューする工程（ヒューマンインザループ：人が判断の流れに加わること）を設けることが、サービスを続けながら法的リスクを減らす最も確実な対策です。temperature（出力のランダム性の度合い）を上げても偏った表現が出る傾向は変わらず、むしろ出力が不安定になります。大きなモデルに切り替えても、学習データに由来する偏りがなくなる保証はありません。AIが作成したと明記するのは透明性の点で有益ですが、差別的な表現そのものを防ぐ対策にはなりません。ポイント：偏った出力の法的リスクには、公開前の人のレビューが基本。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H4-016"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Enterprise-grade security and governance for generative AI applications",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html"
+      }
+    ],
+    "changes": ""
+  }
+}

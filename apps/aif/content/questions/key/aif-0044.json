@@ -1,0 +1,25 @@
+{
+  "id": "aif-0044",
+  "answer": [
+    "C"
+  ],
+  "explanation": "再現率（Recall）は「実際に陽性の人のうち、モデルが陽性と見つけられた割合」で、見逃し（偽陰性）を減らしたい場面で重視します。病気の見逃しが重大で、誤検知は再検査で補えるこのケースでは再現率が最も重要です。適合率は「陽性と判定した中の正しさ」で、誤検知（偽陽性）を減らしたい場面、たとえば正常なメールを迷惑メール扱いしたくない場合に重視します。MSEは回帰の指標で分類には使いません。正解率は患者が少ない場合に見逃しが多くても高く出てしまうことがあります。ポイント：「見逃し厳禁」は再現率、「誤検知厳禁」は適合率。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-044"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Metrics and validation - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      },
+      {
+        "label": "MLPERF02-BP01 Define relevant evaluation metrics - Machine Learning Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf02-bp01.html"
+      }
+    ],
+    "changes": ""
+  }
+}

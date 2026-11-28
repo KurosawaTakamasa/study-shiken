@@ -1,0 +1,21 @@
+{
+  "id": "aif-0358",
+  "answer": [
+    "B"
+  ],
+  "explanation": "一般に、線形モデルや浅い決定木のように仕組みが単純なモデルほど解釈しやすく、勾配ブースティングやニューラルネットワークのような複雑なモデルほど精度が高くなりやすいというトレードオフがあります。本件は規制上の説明義務がなく精度が最優先なので、複雑なモデルを採用し、SageMaker Clarify などで SHAP 値（各特徴量が予測にどれだけ寄与したかを示す値）を算出すれば、特徴量の影響も事後に把握できます。ロジスティック回帰や浅い決定木への切り替えは解釈しやすい反面、最優先の精度を犠牲にする可能性があります。分析を行わない方針は、マーケティング部門の要望を満たしません。ポイント：説明義務が厳しければ解釈しやすいモデル、精度優先なら複雑なモデル＋事後の説明手法。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H4-014"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Fairness, model explainability and bias detection with SageMaker Clarify",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
+      }
+    ],
+    "changes": ""
+  }
+}

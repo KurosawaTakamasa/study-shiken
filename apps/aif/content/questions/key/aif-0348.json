@@ -1,0 +1,33 @@
+{
+  "id": "aif-0348",
+  "answer": [
+    "B"
+  ],
+  "explanation": "拒否トピックは自然文で定義した話題を言い回しにかかわらず検出して応答を拒否する機能で、要件(1)に合います。機密情報フィルターはPII（個人を特定できる情報）を検出し、動作に「マスク」を選ぶとその部分だけを伏せて回答を返せるため、要件(2)を満たします。単語フィルターは登録語との一致で判定するため言い回しの変化に弱く、さらに「ブロック」では回答全体が返らないので(1)(2)とも満たしません。コンテンツフィルターはヘイト・侮辱・性的・暴力などの決まったカテゴリを対象とし、独自の話題は定義できません。コンテキストグラウンディングチェックは回答が参照情報に基づいているかを判定する機能で、電話番号を伏せる機能ではありません。ポイント：独自の話題は拒否トピック、PIIを伏せて返すなら機密情報フィルターの「マスク」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H4-004"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Block denied topics to help remove harmful content",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html"
+      },
+      {
+        "label": "Remove PII from conversations by using sensitive information filters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html"
+      },
+      {
+        "label": "Remove a specific list of words and phrases from conversations with word filters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-word-filters.html"
+      },
+      {
+        "label": "Amazon Bedrock FAQs",
+        "url": "https://aws.amazon.com/bedrock/faqs/"
+      }
+    ],
+    "changes": ""
+  }
+}

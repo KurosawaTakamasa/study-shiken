@@ -1,0 +1,25 @@
+{
+  "id": "aif-0151",
+  "answer": [
+    "A"
+  ],
+  "explanation": "機密情報や個人情報を含むデータでモデルを学習させると、モデルがそれを記憶し、応答の中で第三者に露出（データ露出）させてしまう可能性があります。対策として、学習前に個人情報を匿名化・削除する、Amazon Bedrock Guardrails の機密情報フィルターで出力をマスキングする、アクセス制御を行うなどがあります。画像生成能力、temperature の値、応答文の長さは、学習データに含まれる個人情報のリスクとは関係ありません。ポイント：『学習させたものは漏れうる』と考える。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-041"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Remove PII from conversations by using sensitive information filters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html"
+      },
+      {
+        "label": "Security best practices to consider while fine-tuning models in Amazon Bedrock",
+        "url": "https://aws.amazon.com/blogs/machine-learning/security-best-practices-to-consider-while-fine-tuning-models-in-amazon-bedrock/"
+      }
+    ],
+    "changes": "解説の「Guardrails」を正式名「Amazon Bedrock Guardrails」にした。"
+  }
+}

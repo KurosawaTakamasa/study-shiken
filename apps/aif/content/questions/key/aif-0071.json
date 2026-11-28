@@ -1,0 +1,21 @@
+{
+  "id": "aif-0071",
+  "answer": [
+    "B"
+  ],
+  "explanation": "生成AIの適応性とは、1つの基盤モデルが、指示の与え方を変えるだけで要約・翻訳・質問応答・分類など幅広いタスクに対応できる性質のことです。タスクごとに別々のモデルを作る従来の機械学習との大きな違いです。一方、出力が毎回同じになるとは限らない（非決定性）、知識のカットオフがある、判断過程の説明が難しい（解釈可能性が低い）点は、生成AIの限界にあたります。ポイント：適応性＝1つのモデルで何役もこなせる。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-021"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is Generative AI?",
+        "url": "https://aws.amazon.com/what-is/generative-ai/"
+      }
+    ],
+    "changes": ""
+  }
+}

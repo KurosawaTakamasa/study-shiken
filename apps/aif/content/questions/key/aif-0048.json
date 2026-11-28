@@ -1,0 +1,25 @@
+{
+  "id": "aif-0048",
+  "answer": [
+    "A"
+  ],
+  "explanation": "投資利益率（ROI：Return on Investment）は、投資した費用に対してどれだけの利益や効果が得られたかを示すビジネス指標で、AI導入の費用対効果を経営判断するのに適しています。AIの評価では、ROIのほか、開発・運用コスト、ユーザー満足度、処理時間の短縮などのビジネス指標も重要です。F1スコア、AUC、RMSEは、モデルの予測精度を測る技術的な評価指標で、それだけでは投資に見合うかは判断できません。ポイント：技術指標（精度）とビジネス指標（ROI・コスト・満足度）は分けて考える。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-048"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Calculating the Return on Investment (ROI) of AI | AWS Cloud Financial Management",
+        "url": "https://aws.amazon.com/blogs/aws-cloud-financial-management/calculating-the-roi-of-ai/"
+      },
+      {
+        "label": "MLPERF02-BP01 Define relevant evaluation metrics - Machine Learning Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf02-bp01.html"
+      }
+    ],
+    "changes": ""
+  }
+}

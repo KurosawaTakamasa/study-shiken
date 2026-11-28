@@ -1,0 +1,25 @@
+{
+  "id": "aif-0072",
+  "answer": [
+    "C"
+  ],
+  "explanation": "基盤モデルはすでに大規模な事前学習を終えているため、API を呼び出して自然言語で指示を与えるだけで、専門知識がなくても短期間でアプリを作れます。これが生成AIのシンプルさという長所です。一からモデルを学習させるには大量のデータと専門知識が必要です。また、出力の正確さは保証されず、内部パラメータを人が読み解くことも現実的ではありません。ポイント：シンプルさ＝「学習済みモデルに話しかけるだけ」で始められる。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-022"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is Generative AI?",
+        "url": "https://aws.amazon.com/what-is/generative-ai/"
+      },
+      {
+        "label": "What is Amazon Bedrock?（Overview）",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html"
+      }
+    ],
+    "changes": ""
+  }
+}

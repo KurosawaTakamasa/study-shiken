@@ -1,0 +1,29 @@
+{
+  "id": "aif-0277",
+  "answer": [
+    "B"
+  ],
+  "explanation": "オーバーラップが100トークンあるため、各チャンクの開始位置は400トークンずつ進みます（0、400、800…）。最後のチャンクは開始位置7,600から8,100トークンちょうどで終わるので、チャンク数は(8,100－500)÷400＋1＝20個で、埋め込みはチャンクごとに1つ作られるためベクトルも20個です。17個は重なりを考えずに8,100÷500を切り上げた数で、オーバーラップの条件を反映していません。次元数はチャンクの長さではなく埋め込みモデルによって決まるため、500次元にはなりません。また、ベクトルはトークン1つごとではなくチャンク単位で作るので8,100個にもなりません。ポイント：ベクトルの数＝チャンクの数、次元数＝埋め込みモデルで固定。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H2-001"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "How knowledge bases work",
+        "url": "https://docs.aws.amazon.com/help-panel/bedrock/latest/console/hp-kb-how-it-works.html"
+      },
+      {
+        "label": "ChunkingConfiguration（Amazon Bedrock API Reference）",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ChunkingConfiguration.html"
+      },
+      {
+        "label": "Amazon Titan Text Embeddings V2 now available in Amazon Bedrock, optimized for improving RAG",
+        "url": "https://aws.amazon.com/blogs/aws/amazon-titan-text-v2-now-available-in-amazon-bedrock-optimized-for-improving-rag/"
+      }
+    ],
+    "changes": ""
+  }
+}

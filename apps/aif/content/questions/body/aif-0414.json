@@ -1,0 +1,16 @@
+{
+  "id": "aif-0414",
+  "exam": "aif",
+  "domain": 5,
+  "topic": "データカタログ（AWS Glue Data Catalog）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業は、社内のさまざまなデータソースから集めて加工したデータを ML モデルの学習に使っている。データガバナンスを強めるため、各データの保存場所、スキーマ（列の構成）、分類などのメタデータを一元管理し、分析者が検索して見つけられるようにしたいと考えている。中心となるサービスとして、最も適切なものはどれか。",
+  "choices": [
+    "Amazon Macie",
+    "AWS CloudTrail",
+    "AWS Glue Data Catalog",
+    "Amazon Bedrock Prompt Management"
+  ],
+  "answerCount": 1
+}

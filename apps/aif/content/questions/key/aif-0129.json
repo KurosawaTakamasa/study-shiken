@@ -1,0 +1,30 @@
+{
+  "id": "aif-0129",
+  "answer": [
+    "B",
+    "D"
+  ],
+  "explanation": "Amazon DocumentDB（MongoDB 互換のドキュメントデータベース）はベクトル検索機能を備えています。Amazon RDS for PostgreSQL は pgvector 拡張機能でベクトルの保存と類似検索ができます。Amazon SQS はメッセージキュー、AWS Step Functions はワークフローを組み立てるサービス、Amazon CloudFront はコンテンツ配信ネットワーク（CDN）で、いずれもベクトルを保存・検索するデータベースではありません。ポイント：ベクトルDB候補は OpenSearch、Aurora/RDS PostgreSQL、Neptune、DocumentDB、S3 Vectors などを押さえる。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-019"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Vector search for Amazon DocumentDB",
+        "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/vector-search.html"
+      },
+      {
+        "label": "Amazon Aurora FAQs（Agentic AI / pgvector）",
+        "url": "https://docs.aws.amazon.com/rds/latest/auroraextendedcontent/aurora-faq-agentic-ai.html"
+      },
+      {
+        "label": "StorageConfiguration - Amazon Bedrock API Reference",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_StorageConfiguration.html"
+      }
+    ],
+    "changes": "ポイントのベクトルDB候補に Amazon S3 Vectors を加えた。"
+  }
+}

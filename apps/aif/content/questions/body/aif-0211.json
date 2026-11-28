@@ -1,0 +1,16 @@
+{
+  "id": "aif-0211",
+  "exam": "aif",
+  "domain": 4,
+  "topic": "AWS AI Service Cards",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある専門学校の教員が、授業で Amazon Rekognition の顔照合機能を使う前に、AWS がこの機能について想定しているユースケース、制限事項、責任あるAIの観点での設計上の考慮事項を確認したい。最も適切な情報源はどれか。",
+  "choices": [
+    "Amazon SageMaker Model Cards",
+    "AWS Artifact",
+    "AWS AI Service Cards",
+    "Amazon SageMaker Clarify"
+  ],
+  "answerCount": 1
+}

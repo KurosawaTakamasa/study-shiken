@@ -1,0 +1,37 @@
+{
+  "id": "aif-0174",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon Bedrock Model Evaluation では、自動評価に加えて、人間による評価ジョブを作成できます。自社の作業チームを評価者に指定し、独自の評価基準でモデルの回答を比較・採点できます。Guardrails の単語フィルターは特定の語句をブロックする機能で、評価用ではありません。CloudWatch は呼び出し回数やレイテンシなどの監視には使えますが、回答内容の良し悪しは評価しません。Knowledge Bases の同期はデータソースの取り込み処理です。ポイント：主観的・専門的な評価は Model Evaluation の『人による評価』。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-064"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Evaluate the performance of Amazon Bedrock resources",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      },
+      {
+        "label": "Create a human-based model evaluation job",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-jobs-management-create-human.html"
+      },
+      {
+        "label": "Amazon Bedrock FAQs",
+        "url": "https://aws.amazon.com/bedrock/faqs/"
+      },
+      {
+        "label": "Build responsible AI applications with Amazon Bedrock Guardrails",
+        "url": "https://aws.amazon.com/blogs/machine-learning/build-responsible-ai-applications-with-amazon-bedrock-guardrails/"
+      },
+      {
+        "label": "Ingest changes directly into a knowledge base",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html"
+      }
+    ],
+    "changes": ""
+  }
+}

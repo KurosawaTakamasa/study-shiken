@@ -1,0 +1,25 @@
+{
+  "id": "aif-0058",
+  "answer": [
+    "B"
+  ],
+  "explanation": "LLM は、膨大なテキストデータで事前学習された巨大なニューラルネットワークで、それまでの文脈から次に来るトークンを確率的に予測することを繰り返して文章を生成します。そのため、要約・翻訳・質問応答など幅広いタスクに使えます。少量データで特定タスク専用に学習したモデルや回帰モデルは従来型の機械学習で、ルールに基づく応答はルールベースのシステムです。ポイント：LLM は「次のトークン予測」を大規模にやったもの。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-008"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is LLM (Large Language Model)?",
+        "url": "https://aws.amazon.com/what-is/large-language-model/"
+      },
+      {
+        "label": "What is Generative AI?",
+        "url": "https://aws.amazon.com/what-is/generative-ai/"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "aif-0289",
+  "answer": [
+    "A",
+    "C"
+  ],
+  "explanation": "知識のカットオフは学習データの締め切り以降の情報をモデルが知らない限界で、RAG で最新の文書を検索して渡すことで補えます。非決定性は同じ入力でも出力が変わる性質で、temperature を下げることと出力形式の指定でばらつきを抑えられます。top_k（次の語の候補を確率上位いくつに絞るか）を大きくすると候補が広がって確率の低い語も選ばれやすくなり、出力は多様になりますが、ハルシネーションを抑える対策にはなりません。モデルを大きくすると内部はより複雑になり、解釈可能性は改善しません。temperature を上げても新しい知識は得られず、カットオフ後の情報は補えません。ポイント：その限界に効くのが「知識を足す（RAG）」か「ばらつきを抑える（temperature）」かで対策を選ぶ。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H2-013"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is RAG (Retrieval-Augmented Generation)?",
+        "url": "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+      },
+      {
+        "label": "Inference request parameters and response fields for foundation models",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      }
+    ],
+    "changes": "top_k を大きくした場合の説明を「ハルシネーションがむしろ起きやすくなる」から「確率の低い語も選ばれやすくなり、対策にならない」に弱めた。"
+  }
+}

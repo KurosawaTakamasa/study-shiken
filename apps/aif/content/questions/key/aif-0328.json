@@ -1,0 +1,21 @@
+{
+  "id": "aif-0328",
+  "answer": [
+    "D"
+  ],
+  "explanation": "期間が短くデータもない PoC では、最も安価で即座に試せるプロンプトエンジニアリングから始めるのが原則です。判定基準を明文化し、入出力の例（フューショット）と出力形式を示すことで、分類のずれと形式のばらつきを学習なしで改善できます。ファインチューニングはラベル付けの工数と学習費用がかかり、1週間の PoC の最初の一手としては重すぎます。継続事前学習はさらに大規模なデータと費用が必要です。Knowledge Bases は文書の知識を補う仕組みで、分類基準の解釈のずれを直す第一歩としては遠回りです。ポイント：『まずプロンプト、足りなければ RAG やファインチューニング』の順で検討する。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-021"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Customize your model to improve its performance for your use case",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+      }
+    ],
+    "changes": ""
+  }
+}

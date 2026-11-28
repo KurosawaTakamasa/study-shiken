@@ -1,0 +1,54 @@
+{
+  "id": "aif-0387",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon SageMaker Canvas は、コードを書かずに画面の操作だけで、データの取り込みからモデルの作成、予測の実行、結果の確認までを行えるノーコード（プログラミング不要）の機能です。モデルの作成には AutoML（アルゴリズムの選択や調整を自動で行うしくみ）が使われるため、機械学習の専門知識がないビジネス部門の担当者に向いています。Amazon SageMaker Feature Store は特徴量（モデルに入力する項目の値）を保存・共有する機能で、モデルを作る道具ではありません。Amazon EC2 Trn1 インスタンスは AWS Trainium（AWS が開発した学習用のチップ）を載せた計算資源で、専門家がコードを書いて大規模なモデルを学習させるときに使います。AWS Glue Data Catalog はデータの所在や構造などのメタデータを管理するカタログです。ポイント：専門知識なし・ノーコードで予測モデルを作るなら SageMaker Canvas。",
+  "choiceNotes": [
+    [
+      "A",
+      "コードを書かずに、データの準備からモデルの作成、予測、結果の確認までを画面の操作で行える機能です。"
+    ],
+    [
+      "B",
+      "特徴量を保存・共有する機能で、ノーコードでモデルを作る道具ではありません。"
+    ],
+    [
+      "C",
+      "大規模なモデルの学習に使う計算資源で、専門家がコードを書いて使う前提です。"
+    ],
+    [
+      "D",
+      "データのメタデータを管理するカタログで、予測モデルを作る機能はありません。"
+    ]
+  ],
+  "overlapWith": [
+    "aif-0039"
+  ],
+  "origin": {
+    "stock": "practice-35",
+    "originalId": "7"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon SageMaker Canvas",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas.html"
+      },
+      {
+        "label": "Create, store, and share features with Feature Store",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html"
+      },
+      {
+        "label": "Amazon EC2 Trn1 Instances",
+        "url": "https://aws.amazon.com/ec2/instance-types/trn1/"
+      },
+      {
+        "label": "Data discovery and cataloging in AWS Glue",
+        "url": "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html"
+      }
+    ],
+    "changes": ""
+  }
+}

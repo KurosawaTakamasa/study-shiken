@@ -1,0 +1,37 @@
+{
+  "id": "aif-0211",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS AI Service Cards は、AWS が提供するAIサービスごとに、想定ユースケースと制限事項、責任あるAIの設計上の考慮事項、デプロイや性能最適化のベストプラクティスをまとめて公開している資料です。Amazon Rekognition の顔照合などについても提供されています。SageMaker Model Cards は利用者が自分のモデルを記録するもの、AWS Artifact はコンプライアンス関連のレポートを入手するサービス、Clarify はバイアス検出と説明の機能です。ポイント：AWSのAIサービスの「取扱説明書」は AI Service Cards。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D4-031"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "AWS AI Service Cards（Amazon Rekognition Face Matching）",
+        "url": "https://docs.aws.amazon.com/ai/responsible-ai/rekognition-face-matching/overview.html"
+      },
+      {
+        "label": "Introducing AWS AI Service Cards: A new resource to enhance transparency and advance responsible AI",
+        "url": "https://aws.amazon.com/blogs/machine-learning/introducing-aws-ai-service-cards-a-new-resource-to-enhance-transparency-and-advance-responsible-ai/"
+      },
+      {
+        "label": "Amazon SageMaker Model Cards",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+      },
+      {
+        "label": "What is AWS Artifact?",
+        "url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      },
+      {
+        "label": "Fairness, model explainability and bias detection with SageMaker Clarify",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
+      }
+    ],
+    "changes": ""
+  }
+}

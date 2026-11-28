@@ -1,0 +1,29 @@
+{
+  "id": "aif-0054",
+  "answer": [
+    "D"
+  ],
+  "explanation": "埋め込みは、文章や画像などのデータを、その意味や特徴をとらえた数値のベクトル（数値の並び）に変換したものです。意味が近いデータほどベクトル同士の距離が近くなるため、意味検索やレコメンド、RAG に使われます。追加学習はファインチューニング、例をプロンプトに含めるのは few-shot プロンプティング、個人情報の除去はガードレールなどの機能の説明です。ポイント：埋め込み＝意味を座標に置き換えたもの。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-004"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Key terminology - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html"
+      },
+      {
+        "label": "What are Embeddings in Machine Learning?",
+        "url": "https://aws.amazon.com/what-is/embeddings-in-machine-learning/"
+      },
+      {
+        "label": "Remove PII from conversations by using sensitive information filters - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html"
+      }
+    ],
+    "changes": ""
+  }
+}

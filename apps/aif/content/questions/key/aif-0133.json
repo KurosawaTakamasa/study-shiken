@@ -1,0 +1,29 @@
+{
+  "id": "aif-0133",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon Bedrock Agents は、ユーザーの依頼を基盤モデルが複数のステップに分解し、必要に応じて外部APIやナレッジベースを呼び出しながらタスクを完了させる機能です。Knowledge Bases は文書を検索して回答に使う RAG の機能で、予約APIの実行は行いません。Model Evaluation はモデルの性能評価、Guardrails は有害な入出力の制御のための機能です。ポイント：『複数ステップ＋API呼び出しでタスク実行』は Agents。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-023"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Automate tasks in your application using AI agents",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html"
+      },
+      {
+        "label": "Amazon Bedrock Agents Classic maintenance mode",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+      },
+      {
+        "label": "Evaluate the performance of Amazon Bedrock resources",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      }
+    ],
+    "changes": ""
+  }
+}

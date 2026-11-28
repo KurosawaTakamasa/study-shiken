@@ -1,0 +1,21 @@
+{
+  "id": "aif-0139",
+  "answer": [
+    "A"
+  ],
+  "explanation": "潜在空間とは、モデルが学習の過程で獲得した、データの特徴や意味を数値（ベクトル）で表す内部の空間です。意味の近い概念はこの空間内で近い位置に配置されるため、プロンプトはこの空間のどこから出力を引き出すかを方向づける役割を持つと考えられます。学習データの保存場所、プロンプトの文字数上限、GPUのメモリ容量はいずれも潜在空間とは別の概念です。ポイント：潜在空間＝『モデルの頭の中の意味の地図』。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-029"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon Nova Canvas (AWS AI Service Card)",
+        "url": "https://docs.aws.amazon.com/ai/responsible-ai/nova-canvas/overview.html"
+      }
+    ],
+    "changes": ""
+  }
+}

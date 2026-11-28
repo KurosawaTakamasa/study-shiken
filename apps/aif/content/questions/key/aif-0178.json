@@ -1,0 +1,21 @@
+{
+  "id": "aif-0178",
+  "answer": [
+    "B"
+  ],
+  "explanation": "エージェントのように特定のタスクを実行させるアプリでは、そのタスクが最後まで正しく完了したかどうか（タスク完了率）が最も重要な評価指標です。人手への引き継ぎ率や手続きの誤り率も併せて見ると、より実態がわかります。平均トークン数はコストの目安にはなりますが、タスクの達成度は示しません。ツール（API）の数は設定内容であり、成果ではありません。単語の種類の数も業務成果と無関係です。ポイント：タスク型AIは『やり遂げられたか』で評価する。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-068"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon Bedrock Agents Classic maintenance mode",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+      }
+    ],
+    "changes": "Amazon Bedrock Agents は2026年7月30日から新規の受付を終えた（Agents Classic）ため、問題文を Amazon Bedrock AgentCore で作ったエージェントに、選択肢 C と解説の「アクショングループ」を「ツール（API）」に変えた。"
+  }
+}

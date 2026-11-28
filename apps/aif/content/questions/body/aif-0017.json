@@ -1,0 +1,16 @@
+{
+  "id": "aif-0017",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "リアルタイム推論",
+  "level": "basic",
+  "status": "draft",
+  "question": "あるECアプリでは、ユーザーが商品ページを開いた瞬間に、その場で関連商品の推薦結果を表示したい。リクエストは一日中途切れなく届き、ミリ秒単位の低遅延が求められる。最も適切な推論方式はどれか。",
+  "choices": [
+    "Amazon SageMaker AI のバッチ変換",
+    "Amazon SageMaker AI のリアルタイム推論エンドポイント",
+    "Amazon SageMaker AI の非同期推論",
+    "Amazon SageMaker AI Processing ジョブ"
+  ],
+  "answerCount": 1
+}

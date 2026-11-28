@@ -1,0 +1,26 @@
+{
+  "id": "aif-0369",
+  "answer": [
+    "A",
+    "C"
+  ],
+  "explanation": "Bedrock はマネージドサービスなので、推論基盤のOSやソフトウェアのパッチ適用、GPUなどのハードウェアと容量の管理は AWS の責任になります。一方、誰にモデルを呼び出させるかというIAMの権限設計は、どのサービスを使っても利用者の責任として残ります。プロンプトに入れるデータの分類と取り扱いも、データの持ち主である利用者が決めることです。出力をそのまま見せてよいかの確認（ガードレールや人による確認など）も、アプリケーションを作る利用者の責任です。ポイント：マネージドに移ると「インフラの運用」は AWS へ移るが、「データ・アクセス権・使い方」は利用者に残る。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H5-007"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Data protection - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html"
+      },
+      {
+        "label": "Shared Responsibility Model",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "aif-0303",
+  "answer": [
+    "C",
+    "E"
+  ],
+  "explanation": "責任共有モデルでは、AWS は「クラウドのセキュリティ」（データセンター、ハードウェア、マネージドサービスのソフトウェアなど）を、利用者は「クラウド内のセキュリティ」（データ、アクセス権限、アプリケーションの設定など）を担います。誰がモデルを呼び出せるかという IAM の権限設計は、利用者が自社の要件に合わせて行う必要があります。生成された回答に有害な内容が含まれないよう Amazon Bedrock Guardrails などを設定して出力を管理するのも、アプリを提供する利用者の責任です。データセンターの物理的な保護、サービスのソフトウェアへのパッチ適用、ハードウェア障害時の切り替えは、マネージドサービスの基盤として AWS が担います。ポイント：「設定する・使い方を決める」ものは利用者、「基盤を動かす」ものは AWS。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H2-027"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Data protection（Amazon Bedrock ユーザーガイド）",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html"
+      },
+      {
+        "label": "Incident response in Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/security-incident-response.html"
+      }
+    ],
+    "changes": ""
+  }
+}

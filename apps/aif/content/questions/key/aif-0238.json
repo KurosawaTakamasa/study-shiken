@@ -1,0 +1,30 @@
+{
+  "id": "aif-0238",
+  "answer": [
+    "B",
+    "E"
+  ],
+  "explanation": "AWS 自身の SOC レポートなどの第三者監査レポートは AWS Artifact から入手できます。自社環境の監査証拠を継続的に自動収集するのは AWS Audit Manager です。Inspector は脆弱性スキャン、Trusted Advisor はベストプラクティスの推奨、Macie は S3 内の機密データ検出で、いずれも監査レポートや証拠収集の中心的な役割ではありません。なお、AWS Audit Manager は2026年4月30日からメンテナンスモードに移り、新しいアカウントでは使い始められなくなりました（すでに使っている利用者は引き続き使えます）。AWS は代わりの手段として AWS Config のコンフォーマンスパックを案内しています。ポイント：Artifact＝AWSの「成績表」を受け取る、Audit Manager＝自社の「証拠」を集める。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-023"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "AWS Artifact in AWS GovCloud (US)",
+        "url": "https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-artifact.html"
+      },
+      {
+        "label": "AWS Audit Manager availability change",
+        "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html"
+      },
+      {
+        "label": "AWS Service Availability Updates（What's New、2026年3月）",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/03/aws-service-availability/"
+      }
+    ],
+    "changes": "解説の末尾に、AWS Audit Manager が2026年4月30日からメンテナンスモード（新規の利用開始不可）になったことの補足を追加。"
+  }
+}

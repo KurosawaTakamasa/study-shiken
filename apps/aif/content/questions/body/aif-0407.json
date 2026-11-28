@@ -1,0 +1,16 @@
+{
+  "id": "aif-0407",
+  "exam": "aif",
+  "domain": 4,
+  "topic": "自動推論チェック（Automated Reasoning checks）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある保険会社は、保険約款や社内規定に書かれた条件分岐の多いルールをもとに、生成AIの回答がそのルールと矛盾していないかを数学的な論理で検証し、誤った案内を防ぎたいと考えている。Amazon Bedrock Guardrails の機能として、最も適切なものはどれか。",
+  "choices": [
+    "自動推論チェック（Automated Reasoning checks）",
+    "コンテキストグラウンディングチェック",
+    "拒否トピック（Denied topics）",
+    "ROUGE スコアによる出力の評価"
+  ],
+  "answerCount": 1
+}

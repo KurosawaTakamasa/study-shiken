@@ -1,0 +1,1217 @@
+[
+ {
+  "id": 1,
+  "domain": "d1",
+  "topics": [
+   "半教師あり学習",
+   "自己教師あり学習"
+  ],
+  "multi": false,
+  "question": "ある企業は、100万枚の医療画像データを保有していますが、医師による診断ラベルが付与されているのはそのうち5,000枚だけです。残りの大量のラベルなし画像も活用しながら分類モデルの精度を高めたいと考えています。この状況に最も適した学習アプローチはどれでしょうか。",
+  "options": [
+   {
+    "text": "教師なし学習（クラスタリング）だけで分類モデルを作成する",
+    "correct": false,
+    "reason": "クラスタリングはデータのグループ分けはできますが、既存の診断ラベルを使った正確な分類境界の学習には向きません。"
+   },
+   {
+    "text": "少量のラベル付きデータと大量のラベルなしデータを組み合わせる半教師あり学習を用いる",
+    "correct": true,
+    "reason": "半教師あり学習（Semi-supervised Learning）は、ラベル付けコストを抑えつつ大量のラベルなしデータからデータ分布を学び、分類精度を高めるのに最適です。"
+   },
+   {
+    "text": "強化学習を用いて、ラベルなし画像にランダムな報酬を与える",
+    "correct": false,
+    "reason": "強化学習は環境との試行錯誤で報酬を最大化する手法であり、静的画像の分類タスクには適していません。"
+   },
+   {
+    "text": "ラベルなし画像をすべて破棄し、5,000枚だけで教師あり学習を行う",
+    "correct": false,
+    "reason": "99.5%のデータを捨てることになり、利用可能なデータ構造を活かせません。"
+   }
+  ],
+  "summary": "大量のラベルなしデータ＋少量のラベル付きデータなら「半教師あり学習」、大量のラベルなしデータ自身から予測タスク（穴埋めや次トークン予測など）を作って事前表現を学ぶのが「自己教師あり学習（Self-supervised Learning）」です。"
+ },
+ {
+  "id": 2,
+  "domain": "d1",
+  "topics": [
+   "データ分割",
+   "交差検証（k-fold）"
+  ],
+  "multi": false,
+  "question": "あるMLチームは、限られた1,000件の顧客データを使って解約予測モデルを開発しています。ハイパーパラメータの調整時に特定のデータ分割に過度に適合してしまうのを防ぎ、データを無駄なく使って安定した性能評価を行いたいと考えています。最も適切な手法はどれでしょうか。",
+  "options": [
+   {
+    "text": "全データをトレーニング用のみに使い、テストデータでも同じデータで評価する",
+    "correct": false,
+    "reason": "学習したデータで評価すると過学習を見抜けず、未知データへの汎化性能を測れません。"
+   },
+   {
+    "text": "データをk個のグループに分割し、検証用を順番に入れ替えて平均性能を評価するk分割交差検証（k-fold Cross-Validation）を使う",
+    "correct": true,
+    "reason": "データ件数が限られている場合でも、すべてのデータを訓練と検証の両方に活用でき、分割の偏りによる評価のばらつきを抑えられます。"
+   },
+   {
+    "text": "テストデータを使ってハイパーパラメータを何度も調整し、最も精度が高い設定を選ぶ",
+    "correct": false,
+    "reason": "ハイパーパラメータ調整には検証（Validation）データを使い、テスト（Test）データは最終評価まで隔離するのが鉄則です。"
+   },
+   {
+    "text": "データを無作為に10%だけ残し、残りの90%は破棄する",
+    "correct": false,
+    "reason": "データを大幅に減らすと学習不足や性能低下を招きます。"
+   }
+  ],
+  "summary": "「訓練（Train）：重みの学習」「検証（Validation）：ハイパーパラメータ調整やモデル比較」「テスト（Test）：最終的な汎化性能の測定」と役割を分けます。データが少ない場合は k-fold 交差検証が有効です。"
+ },
+ {
+  "id": 3,
+  "domain": "d1",
+  "topics": [
+   "特徴量エンジニアリング",
+   "One-Hotエンコーディング",
+   "正規化/標準化"
+  ],
+  "multi": true,
+  "question": "あるデータサイエンティストは、「都道府県（東京・大阪・福岡など）」「年収（300万〜2000万）」「年齢（20〜65）」「一部欠損している勤続年数」を含む表形式データを使って線形回帰モデルを学習させようとしています。適切な特徴量エンジニアリング／前処理はどれでしょうか。（2つ選択）",
+  "options": [
+   {
+    "text": "都道府県のような順序のないカテゴリ変数に One-Hot エンコーディングを適用する",
+    "correct": true,
+    "reason": "東京=1, 大阪=2 のように単純な整数を振ると大小関係があると誤解されるため、各カテゴリを0/1の別列に展開する One-Hot エンコーディングが適切です。"
+   },
+   {
+    "text": "年収と年齢の数値スケールの違いを揃えるため、標準化または正規化（スケーリング）を行う",
+    "correct": true,
+    "reason": "線形回帰や距離ベースのモデル・ニューラルネットワークでは、桁数の大きい変数（年収）に学習が引きずられるのを防ぐためスケーリングが有効です。"
+   },
+   {
+    "text": "欠損値がある行にはすべて「999999」などの極端なダミー数値をそのまま代入する",
+    "correct": false,
+    "reason": "極端な値をそのまま入れると外れ値として回帰直線が大きく歪みます。平均値・中央値補完や欠損フラグの追加などが必要です。"
+   },
+   {
+    "text": "テストデータの平均と標準偏差を使って、トレーニングデータをスケーリングする",
+    "correct": false,
+    "reason": "テストデータの統計量を訓練に使うとデータリーク（情報漏えい）になります。必ず訓練データの統計量のみを使って変換します。"
+   },
+   {
+    "text": "線形回帰は文字列をそのまま計算できるため、都道府県は日本語文字列のまま入力する",
+    "correct": false,
+    "reason": "線形回帰は数値演算を行うため、カテゴリ変数の数値変換が必須です。"
+   }
+  ],
+  "summary": "試験では「カテゴリ変数 → One-Hot エンコーディング」「スケールの違い → 正規化/標準化」「欠損値 → 平均/中央値/最頻値による補完（Imputation）」の対応がよく問われます。"
+ },
+ {
+  "id": 4,
+  "domain": "d1",
+  "topics": [
+   "ハイパーパラメータ",
+   "学習率",
+   "エポック数",
+   "ドロップアウト"
+  ],
+  "multi": false,
+  "question": "深層学習モデルのトレーニング中、学習の進み方が不安定で損失（Loss）が振動して収束しない現象が起きています。また、トレーニングデータへの過学習も抑えたいと考えています。調整すべきハイパーパラメータの組み合わせとして最も適切なものはどれでしょうか。",
+  "options": [
+   {
+    "text": "学習率（Learning Rate）を下げ、ドロップアウト（Dropout）率を適切に設定する",
+    "correct": true,
+    "reason": "学習率が大きすぎると最適解を飛び越えて損失が振動するため、学習率を下げると安定します。また、ドロップアウトは学習時にランダムにニューロンを無効化し過学習を防ぐ正則化手法です。"
+   },
+   {
+    "text": "学習率を大幅に上げ、エポック数（Epochs）を10倍に増やす",
+    "correct": false,
+    "reason": "学習率をさらに上げると発散しやすくなり、エポック数を増やしすぎると過学習が悪化します。"
+   },
+   {
+    "text": "バッチサイズ（Batch Size）を1に固定し、ドロップアウトを0にする",
+    "correct": false,
+    "reason": "ドロップアウトを0にすると過学習抑制効果がなくなります。"
+   },
+   {
+    "text": "テストデータの件数を増やして、学習時の重み更新を速める",
+    "correct": false,
+    "reason": "テストデータは評価用であり、トレーニング時の重み更新には使われません。"
+   }
+  ],
+  "summary": "主要ハイパーパラメータの役割：学習率（1回の更新幅）、エポック数（全データの学習周回数）、バッチサイズ（1回の更新に使うデータ数）、ドロップアウト（過学習防止のためのランダム無効化）。"
+ },
+ {
+  "id": 5,
+  "domain": "d1",
+  "topics": [
+   "AUC-ROC",
+   "RMSE",
+   "MAE",
+   "決定係数（R²）"
+  ],
+  "multi": true,
+  "question": "あるMLチームは、2つの異なるモデルを評価しています。モデルAは「住宅の消費電力（kWh）」を予測する回帰モデルで、大きな外れ値による誤差を特に重く罰したいと考えています。モデルBは「メールがスパムかどうか」を判定する分類モデルで、しきい値に依存しない全体的な識別能力を評価したいと考えています。それぞれに適した評価指標はどれでしょうか。（2つ選択）",
+  "options": [
+   {
+    "text": "モデルAに RMSE（二乗平均平方根誤差）を使う",
+    "correct": true,
+    "reason": "RMSE は誤差を二乗してから平均・平方根を取るため、MAE と比べて大きな誤差（外れ値）をより強くペナルティとして反映できます。"
+   },
+   {
+    "text": "モデルBに AUC-ROC（ROC曲線下面積）を使う",
+    "correct": true,
+    "reason": "AUC-ROC は分類しきい値を変化させたときの真陽性率と偽陽性率のトレードオフを1つの値で評価でき、しきい値に依存しない識別性能を測れます。"
+   },
+   {
+    "text": "モデルAに F1 スコアを使う",
+    "correct": false,
+    "reason": "F1 スコアは分類モデルの指標であり、数値予測の回帰モデルには使いません。"
+   },
+   {
+    "text": "モデルBに 決定係数（R²）を使う",
+    "correct": false,
+    "reason": "決定係数（R²）は回帰モデルがデータの分散をどれだけ説明できているかを測る指標です。"
+   },
+   {
+    "text": "モデルAに MAE（平均絶対誤差）を使い、外れ値へのペナルティを最大化する",
+    "correct": false,
+    "reason": "MAE は誤差の絶対値の平均であり、外れ値に対して RMSE ほど強いペナルティを与えません（外れ値に頑健）。"
+   }
+  ],
+  "summary": "回帰の主要指標は MSE / RMSE（大きな誤差を重視）、MAE（外れ値の影響を抑える）、R²（当てはまりの良さ）。分類のしきい値非依存指標は AUC-ROC（不均衡データでは PR-AUC も重要）です。"
+ },
+ {
+  "id": 6,
+  "domain": "d1",
+  "topics": [
+   "データドリフト",
+   "コンセプトドリフト",
+   "SageMaker Model Monitor"
+  ],
+  "multi": false,
+  "question": "あるECサイトで運用中の「購買予測モデル」の予測精度が、デプロイから半年後に低下していることが判明しました。調査したところ、季節や経済状況の変化により「顧客の年齢層やアクセス元の傾向（入力データ分布）」そのものが学習時と大きく変わっていました。この現象の名称と、継続的に検知するための AWS サービスの組み合わせとして最も適切なものはどれでしょうか。",
+  "options": [
+   {
+    "text": "データドリフト ／ Amazon SageMaker Model Monitor",
+    "correct": true,
+    "reason": "入力特徴量の分布が学習時のベースラインから変化する現象を「データドリフト」と呼び、Amazon SageMaker Model Monitor を使って本番推論データの品質・ドリフトを自動監視できます。"
+   },
+   {
+    "text": "過学習 ／ Amazon SageMaker Ground Truth",
+    "correct": false,
+    "reason": "過学習は訓練データへの過剰適合であり運用後の分布変化ではありません。Ground Truth はラベリングサービスです。"
+   },
+   {
+    "text": "学習不足 ／ AWS CloudTrail",
+    "correct": false,
+    "reason": "CloudTrail は API 監査ログサービスであり、MLモデルの分布変化を監視するものではありません。"
+   },
+   {
+    "text": "ハルシネーション ／ Amazon Bedrock Guardrails",
+    "correct": false,
+    "reason": "ハルシネーションは生成AI特有の誤情報生成であり、表形式MLの入力分布変化とは異なります。"
+   }
+  ],
+  "summary": "「入力データの分布が変わる」＝データドリフト、「入力と正解の関係性自体が変わる（例：同じ年齢層でも購買行動が変わる）」＝コンセプトドリフト。どちらも精度劣化の原因になり、SageMaker Model Monitor で監視します。"
+ },
+ {
+  "id": 7,
+  "domain": "d1",
+  "topics": [
+   "Amazon SageMaker Canvas"
+  ],
+  "multi": false,
+  "question": "ある小売企業のマーケティング担当者は、プログラミングやMLの専門知識を持っていませんが、過去の購買履歴のCSVデータを使って「来月解約しそうな顧客」を予測するモデルを画面上の操作（ノーコード）だけで作成し、予測結果を確認したいと考えています。最も適した AWS サービスはどれでしょうか。",
+  "options": [
+   {
+    "text": "Amazon SageMaker Canvas",
+    "correct": true,
+    "reason": "SageMaker Canvas は、コードを書かずに GUI 上でデータの準備、自動ML（AutoML）によるモデル学習、予測実行、結果の可視化まで行えるビジネスアナリスト向けツールです。"
+   },
+   {
+    "text": "Amazon SageMaker Feature Store",
+    "correct": false,
+    "reason": "Feature Store は特徴量を保存・共有するためのリポジトリであり、ノーコードでモデルを作るツールではありません。"
+   },
+   {
+    "text": "Amazon EC2 Trn インスタンス",
+    "correct": false,
+    "reason": "Trn インスタンスは専門家がコードを書いて大規模モデルの学習を行うための計算リソースです。"
+   },
+   {
+    "text": "AWS Glue Data Catalog",
+    "correct": false,
+    "reason": "Data Catalog はメタデータのカタログであり、MLモデルを自動生成する機能はありません。"
+   }
+  ],
+  "summary": "「非エンジニア・ノーコード・ビジネスアナリスト・CSVから予測モデル作成」がキーワードなら Amazon SageMaker Canvas を選びます。"
+ },
+ {
+  "id": 8,
+  "domain": "d1",
+  "topics": [
+   "Amazon SageMaker Ground Truth"
+  ],
+  "multi": false,
+  "question": "ある自動運転関連の企業は、数万枚の道路画像に対して「歩行者」「信号機」「標識」の位置を囲む枠（バウンディングボックス）の正解ラベルを付けたいと考えています。社内の担当者や外部の作業者に作業を割り当てつつ、自動ラベリング機能も併用して効率的に教師データを作成できる AWS サービスはどれでしょうか。",
+  "options": [
+   {
+    "text": "Amazon Rekognition",
+    "correct": false,
+    "reason": "Rekognition は事前学習済みモデルで画像を推論・分析する API であり、自社のカスタム教師データセットを人手でラベリングするワークフローサービスではありません。"
+   },
+   {
+    "text": "Amazon SageMaker Ground Truth",
+    "correct": true,
+    "reason": "SageMaker Ground Truth は、人手（社内チーム・ベンダー・Mechanical Turk）とアクティブラーニングによる自動ラベリングを組み合わせて高品質な教師データを作成するサービスです。"
+   },
+   {
+    "text": "Amazon SageMaker Model Cards",
+    "correct": false,
+    "reason": "Model Cards はモデルの仕様や評価結果を文書化する機能であり、データラベリングは行いません。"
+   },
+   {
+    "text": "Amazon Textract",
+    "correct": false,
+    "reason": "Textract は文書からのテキスト・表・フォーム抽出に特化したサービスです。"
+   }
+  ],
+  "summary": "「トレーニングデータの作成・アノテーション・人手＋自動でのラベル付け」＝ Amazon SageMaker Ground Truth です。"
+ },
+ {
+  "id": 9,
+  "domain": "d1",
+  "topics": [
+   "SageMaker JumpStart",
+   "SageMaker Feature Store",
+   "SageMaker Model Registry",
+   "SageMaker Pipelines"
+  ],
+  "multi": true,
+  "question": "あるMLOpsチームは、SageMaker AI 上で開発効率と運用の統制を高めたいと考えています。要件①「チーム間で共通の計算済み特徴量（顧客の直近30日購入額など）を再利用できるように管理する」要件②「学習済みモデルのバージョンと本番デプロイの承認ステータスを管理する」要件③「データ準備〜学習〜評価〜登録のワークフローを自動化する」場合、使用する機能の組み合わせとして正しいものはどれでしょうか。（2つ選択）",
+  "options": [
+   {
+    "text": "要件①に Amazon SageMaker Feature Store、要件②に Amazon SageMaker Model Registry を使う",
+    "correct": true,
+    "reason": "Feature Store は特徴量の一元保存・共有（オンライン/オフライン）を担い、Model Registry はモデルバージョンの管理や承認ワークフロー（Approved/Rejected）を担います。"
+   },
+   {
+    "text": "要件③に Amazon SageMaker Pipelines を使い、公開済み基盤モデルを素早く試したい場合は SageMaker JumpStart を使う",
+    "correct": true,
+    "reason": "SageMaker Pipelines は ML ワークフローをコードで定義・自動化する CI/CD 基盤であり、JumpStart は事前学習済みモデルやソリューションをワンクリックで展開できるハブです。"
+   },
+   {
+    "text": "要件①に Amazon SageMaker Clarify を使う",
+    "correct": false,
+    "reason": "Clarify はバイアス検出と説明可能性のツールであり、特徴量の共有リポジトリではありません。"
+   },
+   {
+    "text": "要件②に Amazon SageMaker Ground Truth を使う",
+    "correct": false,
+    "reason": "Ground Truth はデータラベリングツールであり、モデルのバージョン承認管理は行いません。"
+   },
+   {
+    "text": "要件③に Amazon Macie を使う",
+    "correct": false,
+    "reason": "Macie は S3 内の機密データ検出サービスであり、ML パイプラインの自動化機能はありません。"
+   }
+  ],
+  "summary": "SageMaker MLOps の整理：JumpStart（モデルハブ）、Feature Store（特徴量共有）、Pipelines（ワークフロー自動化）、Model Registry（バージョン・承認管理）、Model Monitor（ドリフト監視）。"
+ },
+ {
+  "id": 10,
+  "domain": "d1",
+  "topics": [
+   "Amazon Textract",
+   "Amazon Comprehend"
+  ],
+  "multi": false,
+  "question": "ある保険会社は、顧客から郵送されたスキャン済みPDFの請求書から「請求日・金額・表形式の明細」を自動でデータ抽出し、さらに顧客から寄せられた自由記述のアンケート文章から「感情（ポジティブ/ネガティブ）」や「固有名詞」を分析したいと考えています。最も適切な AWS サービスの組み合わせはどれでしょうか。",
+  "options": [
+   {
+    "text": "請求書の抽出に Amazon Textract、アンケートの分析に Amazon Comprehend を使う",
+    "correct": true,
+    "reason": "Amazon Textract はスキャン文書やPDFからテキスト・表（テーブル）・フォーム（キーと値）を構造化して抽出でき、Amazon Comprehend はテキストの感情分析・固有表現抽出（NER）・トピック分析などに適しています。"
+   },
+   {
+    "text": "請求書の抽出に Amazon Comprehend、アンケートの分析に Amazon Rekognition を使う",
+    "correct": false,
+    "reason": "Comprehend はテキスト分析であり画像/PDFのOCR表抽出には使いません。Rekognition は画像・動画の視覚分析サービスです。"
+   },
+   {
+    "text": "請求書の抽出に Amazon Polly、アンケートの分析に Amazon Transcribe を使う",
+    "correct": false,
+    "reason": "Polly は音声合成、Transcribe は音声認識のサービスであり、文書やテキスト分析の用途ではありません。"
+   },
+   {
+    "text": "両方に Amazon Translate を使う",
+    "correct": false,
+    "reason": "Translate は多言語翻訳サービスであり、表抽出や感情分析は行いません。"
+   }
+  ],
+  "summary": "「紙・PDFの書類から表やフォームを読む」＝ Textract、「テキストの感情・固有表現・PII・トピックを読む」＝ Comprehend と覚えましょう。"
+ },
+ {
+  "id": 11,
+  "domain": "d1",
+  "topics": [
+   "Amazon Lex",
+   "Amazon Kendra"
+  ],
+  "multi": false,
+  "question": "ある企業は、社内イントラネットにある複数のストレージ（SharePoint、S3、Confluenceなど）を横断して社員が自然言語で質問・検索できる「エンタープライズ検索エンジン」を構築したいと考えています。また、別プロジェクトとして予約変更などの会話フローを持つ「音声・テキスト対話ボット」も構築したいと考えています。それぞれに適した AWS サービスはどれでしょうか。",
+  "options": [
+   {
+    "text": "社内横断検索に Amazon Kendra、対話ボットに Amazon Lex を使う",
+    "correct": true,
+    "reason": "Amazon Kendra は多様なデータソース用コネクタを備えたインテリジェントなエンタープライズ検索サービス、Amazon Lex はインテント（意図）とスロットを使って対話ボットを構築するサービスです。"
+   },
+   {
+    "text": "社内横断検索に Amazon Lex、対話ボットに Amazon Personalize を使う",
+    "correct": false,
+    "reason": "Lex は対話インターフェース構築用であり、複数リポジトリ横断の文書検索エンジンではありません。Personalize はレコメンド用です。"
+   },
+   {
+    "text": "社内横断検索に Amazon Rekognition、対話ボットに Amazon Textract を使う",
+    "correct": false,
+    "reason": "Rekognition は画像・動画、Textract は文書OCRであり、どちらも要件に合致しません。"
+   },
+   {
+    "text": "両方に Amazon Forecast を使う",
+    "correct": false,
+    "reason": "Forecast は時系列予測サービスです（なお新規受付終了に伴い現在は Canvas 等が案内されます）。"
+   }
+  ],
+  "summary": "「多彩なコネクタで社内文書を横断検索」＝ Amazon Kendra、「インテント（意図）ベースの音声/チャット対話」＝ Amazon Lex です。"
+ },
+ {
+  "id": 12,
+  "domain": "d1",
+  "topics": [
+   "Amazon Personalize",
+   "Amazon Augmented AI (A2I)"
+  ],
+  "multi": false,
+  "question": "ある医療関連企業は、Amazon Textract を使って診断書から情報を抽出していますが、AIの「信頼度スコア（Confidence Score）」が 80% 未満の難しいケースだけは自動的に人間の担当者へ確認タスクとして回し、誤抽出を防ぎたいと考えています。この要件に最も適した AWS サービスはどれでしょうか。",
+  "options": [
+   {
+    "text": "Amazon Personalize",
+    "correct": false,
+    "reason": "Personalize は EC サイトやメディア向けのリアルタイム・レコメンデーションエンジンであり、人間レビューワークフローではありません。"
+   },
+   {
+    "text": "Amazon Augmented AI（Amazon A2I）",
+    "correct": true,
+    "reason": "Amazon A2I は、Textract や Rekognition、あるいはカスタムモデルの推論結果において信頼度がしきい値を下回った場合などに、自動で人間のレビューワークフローを起動できるサービスです。"
+   },
+   {
+    "text": "Amazon SageMaker JumpStart",
+    "correct": false,
+    "reason": "JumpStart は事前学習済みモデルのカタログ・展開機能であり、推論結果の人間レビュー機能ではありません。"
+   },
+   {
+    "text": "Amazon Polly",
+    "correct": false,
+    "reason": "Polly はテキストを音声に変換するサービスです。"
+   }
+  ],
+  "summary": "「信頼度が低い予測結果だけを人手レビューに回す（HITL ワークフロー）」＝ Amazon Augmented AI (A2I)。「ユーザーごとの商品・コンテンツ推薦」＝ Amazon Personalize です。"
+ },
+ {
+  "id": 13,
+  "domain": "d1",
+  "topics": [
+   "分類・回帰アルゴリズム",
+   "決定木",
+   "K-means",
+   "PCA"
+  ],
+  "multi": false,
+  "question": "ある小売企業は、購買額・来店頻度・年齢などの顧客データをもとに、事前に正解ラベルがない状態で顧客をいくつかの似た特徴を持つセグメント（グループ）に分けたいと考えています。さらに、可視化のために100個ある特徴量を2〜3個に圧縮したいと考えています。適した手法の組み合わせはどれでしょうか。",
+  "options": [
+   {
+    "text": "セグメント分けに K-means（クラスタリング）、特徴量圧縮に PCA（主成分分析）を使う",
+    "correct": true,
+    "reason": "K-means はラベルなしデータを類似度でグループ化する代表的な教師なし学習（クラスタリング）手法、PCA は情報損失を抑えつつ次元を減らす代表的な次元削減手法です。"
+   },
+   {
+    "text": "セグメント分けに線形回帰、特徴量圧縮にロジスティック回帰を使う",
+    "correct": false,
+    "reason": "線形回帰は数値予測、ロジスティック回帰は2値/多クラス分類であり、どちらも正解ラベルが必要な教師あり学習です。"
+   },
+   {
+    "text": "セグメント分けにランダムフォレスト、特徴量圧縮に XGBoost を使う",
+    "correct": false,
+    "reason": "ランダムフォレストや XGBoost は主に教師あり学習（分類・回帰）で使う決定木ベースのアルゴリズムです。"
+   },
+   {
+    "text": "セグメント分けに強化学習、特徴量圧縮に BERTScore を使う",
+    "correct": false,
+    "reason": "BERTScore は自然言語の類似度評価指標であり、次元削減手法ではありません。"
+   }
+  ],
+  "summary": "教師なし学習の代表＝ K-means（クラスタリング）と PCA（次元削減）。表形式の教師あり分類・回帰の代表＝線形/ロジスティック回帰、決定木、ランダムフォレスト、XGBoost です。"
+ },
+ {
+  "id": 14,
+  "domain": "d2",
+  "topics": [
+   "拡散モデル",
+   "GAN",
+   "VAE",
+   "Self-Attention"
+  ],
+  "multi": false,
+  "question": "生成AIの基盤となるモデル技術について、テキストの文脈に応じて単語間の関連性の重みを動的に計算し、長文でも離れた位置の単語同士の関係を捉えられる Transformer の中核メカニズムと、ノイズから段階的にノイズを除去して高精細な画像を生成するモデルの組み合わせとして正しいものはどれでしょうか。",
+  "options": [
+   {
+    "text": "自己注意機構（Self-Attention） ／ 拡散モデル（Diffusion Model）",
+    "correct": true,
+    "reason": "Transformer は Self-Attention によって文脈全体の単語間の関係性を捉えます。また、拡散モデルはランダムノイズから段階的にデノイジングして画像を生成する現在の主流手法です。"
+   },
+   {
+    "text": "決定木 ／ 敵対的生成ネットワーク（GAN）のみ",
+    "correct": false,
+    "reason": "決定木は表形式データ向けの従来型MLであり、Transformer の中核メカニズムではありません。"
+   },
+   {
+    "text": "ランダムフォレスト ／ K-means",
+    "correct": false,
+    "reason": "いずれも生成AIのアーキテクチャではありません。"
+   },
+   {
+    "text": "主成分分析（PCA） ／ サポートベクターマシン（SVM）",
+    "correct": false,
+    "reason": "PCA は次元削減、SVM は分類向けであり、文脈理解や画像生成のモデルではありません。"
+   }
+  ],
+  "summary": "生成AIの代表的な構造：Transformer（Self-Attention）、拡散モデル（画像・動画生成の主流）、GAN（生成器と識別器の競合学習）、VAE（潜在空間への圧縮と再構成）。"
+ },
+ {
+  "id": 15,
+  "domain": "d2",
+  "topics": [
+   "Amazon Nova",
+   "基盤モデル選定"
+  ],
+  "multi": false,
+  "question": "ある企業は、Amazon Bedrock で AWS 独自の最新基盤モデル「Amazon Nova」ファミリーの採用を検討しています。要件①「大量のテキスト分類を極めて低コスト・超高速に処理したい」要件②「テキストや画像からマーケティング用の高品質な画像を生成したい」要件③「テキストや画像から短いプロモーション動画を生成したい」場合に選ぶべきモデルの組み合わせはどれでしょうか。",
+  "options": [
+   {
+    "text": "① Amazon Nova Micro、② Amazon Nova Canvas、③ Amazon Nova Reel",
+    "correct": true,
+    "reason": "Amazon Nova Micro はテキスト専用の超高速・低コストモデル、Nova Canvas は画像生成モデル、Nova Reel は動画生成モデルです（マルチモーダル理解には Nova Lite / Pro 等を使います）。"
+   },
+   {
+    "text": "① Amazon Nova Reel、② Amazon Nova Micro、③ Amazon Nova Canvas",
+    "correct": false,
+    "reason": "各モデルの用途（テキスト／画像／動画）が入れ替わっています。"
+   },
+   {
+    "text": "① Amazon Titan Embeddings、② Amazon Transcribe、③ Amazon Polly",
+    "correct": false,
+    "reason": "埋め込み・音声認識・音声合成のサービスであり、画像や動画の生成は行えません。"
+   },
+   {
+    "text": "① Amazon Nova Canvas、② Amazon Comprehend、③ Amazon Rekognition",
+    "correct": false,
+    "reason": "Comprehend と Rekognition は分析用であり、画像や動画の生成モデルではありません。"
+   }
+  ],
+  "summary": "Amazon Nova ファミリーの整理：Micro（テキスト特化・最速最安）、Lite（マルチモーダル高速）、Pro（高精度バランス）、Premier（最高性能・蒸留の教師にも使用）、Canvas（画像生成）、Reel（動画生成）。"
+ },
+ {
+  "id": 16,
+  "domain": "d2",
+  "topics": [
+   "Prompt Caching",
+   "コスト最適化"
+  ],
+  "multi": false,
+  "question": "ある法律事務所は、Amazon Bedrock を使って 50ページの長い法律文書の全文を毎回システムコンテキストに含めつつ、ユーザーから寄せられる数百通りの質問に連続して回答するアプリを運用しています。毎回同じ長い文書部分に対する入力トークン課金と応答までのレイテンシ（TTFT）を大幅に削減したい場合、どの機能を使うべきでしょうか。",
+  "options": [
+   {
+    "text": "Amazon Bedrock のプロンプトキャッシュ（Prompt Caching）を有効にする",
+    "correct": true,
+    "reason": "Prompt Caching は、リクエスト間で共通する長いプレフィックス（システム指示・参照文書・多数のFew-shot例など）をキャッシュし、2回目以降の入力トークンコストと初回トークン生成時間を大幅に削減できます。"
+   },
+   {
+    "text": "Temperature を 0 に設定する",
+    "correct": false,
+    "reason": "Temperature は出力のランダム性を下げるだけで、入力トークン課金やキャッシュ効率は変わりません。"
+   },
+   {
+    "text": "バッチ推論に切り替えてリアルタイム応答を諦める",
+    "correct": false,
+    "reason": "ユーザーが連続して質問する対話アプリには非同期のバッチ推論は適しません。"
+   },
+   {
+    "text": "出力トークンの maxTokens を最大限に増やす",
+    "correct": false,
+    "reason": "maxTokens を増やすとクォータ予約が増えるだけで、共通入力部分のコスト削減にはなりません。"
+   }
+  ],
+  "summary": "「同じ長い前提知識・文書・システム指示を何度も繰り返し送信する」ワークロードでは、Amazon Bedrock Prompt Caching がコストとレイテンシ削減の決定打になります。"
+ },
+ {
+  "id": 17,
+  "domain": "d2",
+  "topics": [
+   "Prompt Routing",
+   "クロスリージョン推論"
+  ],
+  "multi": true,
+  "question": "Amazon Bedrock を使った本番アプリで、コスト最適化と高トラフィック時の可用性向上を同時に達成したいと考えています。有効な機能の組み合わせはどれでしょうか。（2つ選択）",
+  "options": [
+   {
+    "text": "インテリジェントプロンプトルーティング（Intelligent Prompt Routing）を使い、簡単な質問は小型モデル、複雑な質問は大型モデルへ自動で振り分ける",
+    "correct": true,
+    "reason": "Prompt Routing は単一のエンドポイント経由でプロンプトの複雑さを判定し、同じモデルファミリー内の安価なモデルと高性能モデルを動的に切り替えて品質を保ちつつコストを削減します。"
+   },
+   {
+    "text": "クロスリージョン推論（Cross-Region Inference）プロファイルを使い、複数リージョンにトラフィックを分散させてスループットとスロットリング耐性を高める",
+    "correct": true,
+    "reason": "Cross-Region Inference は、指定した地理的境界内（例：US / EU / APAC）またはグローバルの複数リージョンへ推論リクエストを自動ルーティングし、ピーク時の ThrottlingException を抑えます。"
+   },
+   {
+    "text": "常に最大サイズのモデルのみを単一リージョンのオンデマンドで呼び出す",
+    "correct": false,
+    "reason": "簡単な質問にも高価なモデルを使うためコストが膨らみ、単一リージョンのクォータ上限に達しやすくなります。"
+   },
+   {
+    "text": "モデルの出力をすべて画像に変換して送信する",
+    "correct": false,
+    "reason": "コストと可用性の最適化とは無関係です。"
+   },
+   {
+    "text": "IAM ユーザーをアプリごとに100個作成して制限を回避する",
+    "correct": false,
+    "reason": "クォータはアカウント／リージョン単位であり、IAM ユーザーを増やしても解決せずセキュリティ上も非推奨です。"
+   }
+  ],
+  "summary": "Prompt Routing＝「質問の難しさに応じて大小モデルを自動振り分け（コスト最適化）」、Cross-Region Inference＝「複数リージョンに負荷分散（スループット・可用性向上、ただしデータレジデンシに注意）」。"
+ },
+ {
+  "id": 18,
+  "domain": "d2",
+  "topics": [
+   "Amazon Q Business",
+   "Q Apps"
+  ],
+  "multi": false,
+  "question": "ある企業は、社内規定・Google Drive・Slack・SharePoint に散在する社内データをもとに社員が質問でき、さらに社員自身がコーディングなしで業務用のミニAIアプリ（Q Apps）を作成・共有できる、フルマネージドの社内向け生成AIアシスタントをすぐに導入したいと考えています。最も適したサービスはどれでしょうか。",
+  "options": [
+   {
+    "text": "Amazon Q Business",
+    "correct": true,
+    "reason": "Amazon Q Business は、40以上のデータソースコネクタとユーザーのアクセス権限（ACL）を尊重しながら社内知識を回答し、ノーコードで業務アプリを作れる Q Apps も備えたエンタープライズ向けアシスタントです。"
+   },
+   {
+    "text": "Amazon SageMaker Canvas",
+    "correct": false,
+    "reason": "SageMaker Canvas は主に表形式・画像等のML予測モデル作成ツールであり、社内ドキュメント横断の生成AIアシスタントではありません。"
+   },
+   {
+    "text": "AWS Transform",
+    "correct": false,
+    "reason": "AWS Transform はレガシーシステムやコードの移行・モダナイゼーション用サービスです。"
+   },
+   {
+    "text": "Amazon Rekognition",
+    "correct": false,
+    "reason": "Rekognition は画像・動画分析サービスです。"
+   }
+  ],
+  "summary": "「すぐ使える社内業務向け生成AIアシスタント＋権限連携＋Q Apps」＝ Amazon Q Business、「開発支援・コード生成」＝ Amazon Q Developer / Kiro、「BI分析・自然言語でダッシュボード作成」＝ Amazon Q in QuickSight。"
+ },
+ {
+  "id": 19,
+  "domain": "d2",
+  "topics": [
+   "Amazon Q in QuickSight"
+  ],
+  "multi": false,
+  "question": "ある営業部門のマネージャーは、SQL や BI ツールの操作を覚えなくても、「先月の地域別売上トップ5の推移を棒グラフで見せて」「なぜ売上が落ちたのか要約して」と自然な日本語で入力するだけで、ダッシュボードのビジュアルやエグゼクティブサマリーを自動生成したいと考えています。最も適したサービスはどれでしょうか。",
+  "options": [
+   {
+    "text": "Amazon Q in QuickSight",
+    "correct": true,
+    "reason": "Amazon Q in QuickSight は、自然言語での質問から BI ビジュアルやデータストーリー（要約レポート）、計算フィールドを自動生成できる機能です。"
+   },
+   {
+    "text": "Amazon Bedrock Guardrails",
+    "correct": false,
+    "reason": "Guardrails は安全対策のフィルターであり、BI ダッシュボード生成機能はありません。"
+   },
+   {
+    "text": "Amazon SageMaker Model Monitor",
+    "correct": false,
+    "reason": "Model Monitor は本番 ML エンドポイントのドリフト監視用です。"
+   },
+   {
+    "text": "Amazon Transcribe",
+    "correct": false,
+    "reason": "Transcribe は音声をテキストに変換するサービスです。"
+   }
+  ],
+  "summary": "BIデータの自然言語分析・グラフ自動生成・データストーリー生成＝ Amazon Q in QuickSight です。"
+ },
+ {
+  "id": 20,
+  "domain": "d3",
+  "topics": [
+   "Zero-shot",
+   "Few-shot",
+   "System Prompt"
+  ],
+  "multi": false,
+  "question": "ある企業は、社内の問い合わせ文章を特定の独自フォーマット（JSON 構造と独自の分類コード）に変換して出力させたいと考えています。ファインチューニングを行わずに、プロンプトの中に「入力例と望ましい出力例のペア」を3〜5件ほど記載してモデルにルールを学習させるプロンプト手法はどれでしょうか。",
+  "options": [
+   {
+    "text": "ゼロショットプロンプティング（Zero-shot Prompting）",
+    "correct": false,
+    "reason": "ゼロショットは例を一切与えず指示文だけで回答させる手法であり、独自フォーマットの厳密な再現には限界がある場合があります。"
+   },
+   {
+    "text": "フューショットプロンプティング（Few-shot Prompting）",
+    "correct": true,
+    "reason": "フューショットプロンプティングは、プロンプト内に複数の入出力例（デモンストレーション）を含めることで、追加学習なしにモデルへ出力形式やパターンを誘導する手法です。"
+   },
+   {
+    "text": "ネガティブプロンプティング（Negative Prompting）",
+    "correct": false,
+    "reason": "ネガティブプロンプティングは除外したい要素を指定する手法で、入出力例を示す手法ではありません。"
+   },
+   {
+    "text": "継続的な事前トレーニング（Continued Pre-training）",
+    "correct": false,
+    "reason": "継続的な事前トレーニングはモデルの重みを更新する学習プロセスであり、プロンプトの工夫ではありません。"
+   }
+  ],
+  "summary": "例が0個＝Zero-shot、例が1個＝One-shot、例が数個＝Few-shot。さらに System Prompt で「全体の役割・口調・ルール」を固定し、User Prompt に個別の入力を渡すのが基本構成です。"
+ },
+ {
+  "id": 21,
+  "domain": "d3",
+  "topics": [
+   "ネガティブプロンプティング"
+  ],
+  "multi": false,
+  "question": "マーケティング担当者が、Amazon Nova Canvas などの画像生成モデルを使って商品の背景画像を生成しています。「明るいカフェのテーブル」という指示に対して、不要な人物の顔や文字、ぼやけた表現が出力に含まれないように明示的に除外したい場合、活用すべき機能・手法はどれでしょうか。",
+  "options": [
+   {
+    "text": "ネガティブプロンプト（Negative Prompt）に「人物、テキスト、ぼやけ」などを指定する",
+    "correct": true,
+    "reason": "ネガティブプロンプティングは、生成結果に「含めたくない要素やスタイル」をモデルに明示的に伝える手法で、画像生成などで不要要素を抑制するのに有効です。"
+   },
+   {
+    "text": "チェーンオブソート（CoT）プロンプティングを使う",
+    "correct": false,
+    "reason": "CoT は論理的推論のステップを文章で出力させる手法であり、画像の不要要素を除外する指定ではありません。"
+   },
+   {
+    "text": "埋め込みモデル（Embeddings）で画像をテキストに変換する",
+    "correct": false,
+    "reason": "埋め込みモデルは検索用のベクトル変換を行うものであり、画像生成の除外制御には使いません。"
+   },
+   {
+    "text": "バッチ推論のジョブ数を増やす",
+    "correct": false,
+    "reason": "バッチ推論は一括非同期処理の方式であり、生成画像の中身は制御できません。"
+   }
+  ],
+  "summary": "「出してほしいもの」＝通常のプロンプト、「出してほしくないもの」＝ネガティブプロンプト（特に画像生成モデルで頻出）。"
+ },
+ {
+  "id": 22,
+  "domain": "d3",
+  "topics": [
+   "継続的な事前トレーニング",
+   "ファインチューニング",
+   "PEFT / LoRA"
+  ],
+  "multi": true,
+  "question": "Amazon Bedrock でのモデルカスタマイズについて、正しい説明はどれでしょうか。（2つ選択）",
+  "options": [
+   {
+    "text": "ラベルのない大量の業界専門文書（医療論文や社内仕様書など）を学ばせて特定ドメインの知識を広げたい場合は、継続的な事前トレーニング（Continued Pre-training）が適している",
+    "correct": true,
+    "reason": "継続的な事前トレーニングは、プロンプトと回答のラベル付きペアではなく、大量の非構造化・ラベルなしドメインテキストを使ってモデルにドメイン知識を習得させる手法です。"
+   },
+   {
+    "text": "LoRA などの PEFT（パラメータ効率的ファインチューニング）を使うと、モデルの全パラメータではなくごく一部の追加パラメータだけを更新するため、計算コストとメモリ消費を大幅に抑えられる",
+    "correct": true,
+    "reason": "PEFT / LoRA は元の重みを固定したまま少数のアダプター重みだけを学習するため、フルファインチューニングに比べて低コスト・高速にカスタマイズできます。"
+   },
+   {
+    "text": "インストラクションベースのファインチューニングにはラベルなしデータだけを使用し、プロンプトと回答のペアは不要である",
+    "correct": false,
+    "reason": "ファインチューニング（Instruction Tuning）には「プロンプトと期待する回答」のラベル付きペアが必要です。"
+   },
+   {
+    "text": "最新のリアルタイム在庫情報（1分ごとに変わる情報）を反映するには、継続的な事前トレーニングが最も費用対効果が高い",
+    "correct": false,
+    "reason": "頻繁に変わる最新データの参照には RAG（Knowledge Bases）が適しており、モデルの再学習は不向きです。"
+   },
+   {
+    "text": "RAG を導入する場合は、事前に必ずフルファインチューニングを実施しなければならない",
+    "correct": false,
+    "reason": "RAG は事前学習済みモデルをそのまま使って外部知識を検索・参照できるため、ファインチューニングは必須ではありません。"
+   }
+  ],
+  "summary": "「知識の追加・最新データ参照」→ まず RAG。「ラベルなし大量ドメイン文書」→ 継続的な事前トレーニング。「出力形式・口調・特定タスクの振る舞い調整（ラベル付きペアあり）」→ ファインチューニング（PEFT/LoRA で効率化）。"
+ },
+ {
+  "id": 23,
+  "domain": "d3",
+  "topics": [
+   "ハイブリッド検索",
+   "メタデータフィルタリング",
+   "リランキング"
+  ],
+  "multi": false,
+  "question": "Amazon Bedrock Knowledge Bases を使った社内検索 RAG で、次のような課題が見つかりました。①「製品型番（例：AX-904B）のような固有名詞が意味検索だけではうまくヒットしない」②「2026年の最新規定だけを対象にしたいのに古い年度の文書が混ざる」③「上位20件の中に正解はあるが、LLM に渡す上位5件に絞り込む精度を上げたい」。これらを解決する機能の組み合わせとして最も適切なものはどれでしょうか。",
+  "options": [
+   {
+    "text": "① ハイブリッド検索（意味検索＋キーワード検索）、② メタデータフィルタリング、③ リランキング（Reranking）",
+    "correct": true,
+    "reason": "型番等の厳密一致にはキーワード検索を組み合わせる「ハイブリッド検索」、年度などの属性絞り込みには「メタデータフィルタリング」、候補群を精度高く並べ替えて厳選するには「リランキング」が有効です。"
+   },
+   {
+    "text": "① Temperature の引き上げ、② チャンクサイズの最大化、③ バッチ推論",
+    "correct": false,
+    "reason": "いずれも検索時の固有名詞一致・属性フィルタ・上位候補の再順位付けを解決するものではありません。"
+   },
+   {
+    "text": "① 拡散モデルへの切り替え、② One-Hot エンコーディング、③ K-means",
+    "correct": false,
+    "reason": "RAG の検索改善手法とは無関係です。"
+   },
+   {
+    "text": "① 電子透かしの導入、② モデル蒸留、③ AWS Artifact",
+    "correct": false,
+    "reason": "検索品質の改善手法ではありません。"
+   }
+  ],
+  "summary": "RAG の検索精度アップ3点セット：①ハイブリッド検索（意味＋キーワード）、②メタデータフィルタリング（日付/部署/権限などで事前絞込）、③リランキング（クロスエンコーダ等で上位再評価）。"
+ },
+ {
+  "id": 24,
+  "domain": "d3",
+  "topics": [
+   "Amazon Bedrock Flows"
+  ],
+  "multi": false,
+  "question": "ある開発チームは、ユーザーからの入力内容に応じて「技術的な質問なら Knowledge Bases を検索して Claude で回答し、一般的な挨拶なら軽量な Nova Micro でそのまま返す」といった、プロンプト、条件分岐、ナレッジベース、AWS Lambda 関数を組み合わせた生成AIワークフローを、視覚的なフローチャート画面で構築・管理したいと考えています。最も適した機能はどれでしょうか。",
+  "options": [
+   {
+    "text": "Amazon Bedrock Flows",
+    "correct": true,
+    "reason": "Amazon Bedrock Flows は、基盤モデル、Prompt Management のプロンプト、Knowledge Bases、Guardrails、条件分岐、Lambda などをノードとして繋ぎ、決定論的なワークフローを視覚的に構築・実行できる機能です。"
+   },
+   {
+    "text": "Amazon SageMaker Clarify",
+    "correct": false,
+    "reason": "Clarify はバイアス検出と説明可能性の機能であり、生成AIワークフローの構築ツールではありません。"
+   },
+   {
+    "text": "Amazon Macie",
+    "correct": false,
+    "reason": "Macie は S3 の機密データ検出サービスです。"
+   },
+   {
+    "text": "AWS CloudTrail",
+    "correct": false,
+    "reason": "CloudTrail は API 監査ログサービスです。"
+   }
+  ],
+  "summary": "「あらかじめ決めた条件分岐・順番通りにプロンプトやKBやLambdaを繋ぐ視覚的ワークフロー」＝ Amazon Bedrock Flows。「AIが自律的に手順を決めてツールを呼ぶ」＝ エージェント（AgentCore）と使い分けます。"
+ },
+ {
+  "id": 25,
+  "domain": "d3",
+  "topics": [
+   "ReActパターン",
+   "マルチエージェント協調"
+  ],
+  "multi": false,
+  "question": "複雑な調査業務を自動化する AI エージェント設計において、「① 現状を推論（Reasoning）し、② 検索や計算などのツールを実行（Acting）し、③ その観察結果（Observation）をもとに次の思考へ進むループ」を回す設計パターンと、複数の専門エージェント（調査担当・要約担当・検証担当など）を統括役が調整するアーキテクチャの組み合わせとして正しいものはどれでしょうか。",
+  "options": [
+   {
+    "text": "ReAct パターン ／ マルチエージェント協調（スーパーバイザー型など）",
+    "correct": true,
+    "reason": "ReAct（Reasoning + Acting）は思考とツール実行を交互に繰り返して課題を解決する代表的なエージェントパターンです。また、専門エージェントを統括する構成はマルチエージェント協調（Multi-agent collaboration）と呼ばれます。"
+   },
+   {
+    "text": "Zero-shot パターン ／ 自己教師あり学習",
+    "correct": false,
+    "reason": "ツール実行と観察を繰り返すエージェントループの説明ではありません。"
+   },
+   {
+    "text": "バッチ変換 ／ 次元削減",
+    "correct": false,
+    "reason": "従来型 ML の一括推論や前処理の用語です。"
+   },
+   {
+    "text": "ネガティブプロンプティング ／ ドロップアウト",
+    "correct": false,
+    "reason": "エージェント設計パターンとは関係ありません。"
+   }
+  ],
+  "summary": "ReAct ＝「思考（Reason）→ 行動（Act）→ 観察（Observe）」の反復。マルチエージェント＝専門役割を持つ複数エージェントの連携（例：スーパーバイザーがタスクを割り振る構成）。"
+ },
+ {
+  "id": 26,
+  "domain": "d4",
+  "topics": [
+   "Amazon Bedrock Guardrails",
+   "コンテンツフィルター",
+   "拒否トピック",
+   "ワードフィルター",
+   "機密情報フィルター"
+  ],
+  "multi": true,
+  "question": "ある銀行は、顧客向けチャットボットに Amazon Bedrock Guardrails を導入します。要件①「競合他社のサービス名を回答に出さない」要件②「『どの株を買うべきか』といった投資助言に関する質問を拒否する」要件③「顧客の電話番号やマイナンバーを自動マスキングする」要件④「暴力的・差別的な表現をブロックする」を実現するために設定すべき Guardrails の機能はどれでしょうか。（2つ選択）",
+  "options": [
+   {
+    "text": "①にワードフィルター（Word Filters）、②に拒否トピック（Denied Topics）を設定する",
+    "correct": true,
+    "reason": "特定の禁止語句や競合他社名の除外には「ワードフィルター」、投資助言や政治的話題などの特定テーマの禁止には「拒否トピック」を使います。"
+   },
+   {
+    "text": "③に機密情報フィルター（Sensitive Information Filters）、④にコンテンツフィルター（Content Filters）を設定する",
+    "correct": true,
+    "reason": "PII（電話番号等）の検出・ブロック・マスキングには「機密情報フィルター」、ヘイト・暴力・性的・侮辱などの有害カテゴリ制御には「コンテンツフィルター」を使います。"
+   },
+   {
+    "text": "①〜④すべてにコンテキストグラウンディングチェックのみを設定する",
+    "correct": false,
+    "reason": "コンテキストグラウンディングチェックはハルシネーション（根拠のない回答）を検査する機能であり、NGワードや投資助言・PIIマスキングは専用フィルターが必要です。"
+   },
+   {
+    "text": "②の投資助言の禁止には Amazon Rekognition のラベル検出を使う",
+    "correct": false,
+    "reason": "Rekognition は画像・動画分析であり、テキストチャットボットの話題制限には使いません。"
+   },
+   {
+    "text": "③の電話番号マスキングには AWS Transform を使う",
+    "correct": false,
+    "reason": "AWS Transform はレガシーシステム移行サービスです。"
+   }
+  ],
+  "summary": "Amazon Bedrock Guardrails の5大フィルター＋検証：①コンテンツフィルター（有害表現）、②拒否トピック（禁止テーマ）、③ワードフィルター（NG単語）、④機密情報フィルター（PIIのブロック/マスク）、⑤グラウンディング＆自動推論チェック（正確性・論理検証）。"
+ },
+ {
+  "id": 27,
+  "domain": "d4",
+  "topics": [
+   "自動推論チェック（Automated Reasoning Checks）"
+  ],
+  "multi": false,
+  "question": "ある保険会社は、社内規定や保険約款のような「厳密な論理ルール・条件分岐」に基づいて、生成AIの回答が規定の論理に反していないかを数理的・論理的に検証し、誤った案内を防ぐ仕組みを Amazon Bedrock Guardrails に組み込みたいと考えています。この要件に最も適した機能はどれでしょうか。",
+  "options": [
+   {
+    "text": "自動推論チェック（Automated Reasoning Checks）",
+    "correct": true,
+    "reason": "Automated Reasoning Checks は、ポリシー文書や規定から形式論理のルール（知識ベース）を構築し、LLM の出力がその論理規則と矛盾していないかを数学的・論理的に検証して誤りやハルシネーションを防ぐ機能です。"
+   },
+   {
+    "text": "ROUGE スコアによる単語一致チェック",
+    "correct": false,
+    "reason": "ROUGE は要約と参照文の単語の重なりを測る指標であり、厳密な論理矛盾を検証するものではありません。"
+   },
+   {
+    "text": "Temperature の引き上げ",
+    "correct": false,
+    "reason": "Temperature を上げると出力がランダムになり、規定の正確な遵守から遠ざかります。"
+   },
+   {
+    "text": "電子透かし（Watermarking）の埋め込み",
+    "correct": false,
+    "reason": "電子透かしは AI 生成物であることの識別用であり、論理的整合性の検証機能ではありません。"
+   }
+  ],
+  "summary": "「規定・ルール・ポリシーに対する矛盾がないかを論理的・数学的に検証する」＝ Guardrails の自動推論チェック（Automated Reasoning Checks）。"
+ },
+ {
+  "id": 28,
+  "domain": "d4",
+  "topics": [
+   "バイアスの種類",
+   "サンプリングバイアス",
+   "確証バイアス"
+  ],
+  "multi": false,
+  "question": "ある企業が、自社アプリの利用満足度を分析するモデルを作る際、平日の昼間にオンラインでアンケートに回答してくれた人だけのデータで学習を行いました。その結果、夜間や休日に利用する会社員層の傾向が全く反映されないモデルになってしまいました。このデータ偏りの名称として最も適切なものはどれでしょうか。",
+  "options": [
+   {
+    "text": "サンプリングバイアス（選択バイアス）",
+    "correct": true,
+    "reason": "母集団全体を代表しない偏った標本（平日の昼間に回答できた人のみ）からデータを収集したことで生じる偏りを「サンプリングバイアス（選択バイアス）」と呼びます。"
+   },
+   {
+    "text": "ハルシネーション",
+    "correct": false,
+    "reason": "ハルシネーションは生成AIが事実と異なる内容を生成する現象です。"
+   },
+   {
+    "text": "モデル反転攻撃",
+    "correct": false,
+    "reason": "モデル反転攻撃はセキュリティ攻撃の名称であり、データ収集時の偏りではありません。"
+   },
+   {
+    "text": "コンセプトドリフト",
+    "correct": false,
+    "reason": "コンセプトドリフトは運用開始後に時間経過で入力と正解の関係性が変わる現象です。"
+   }
+  ],
+  "summary": "試験に出やすいバイアス：サンプリング/選択バイアス（データ抽出の偏り）、履歴バイアス（過去の差別や偏見がデータに残っている）、確証バイアス（自分の仮説に合うデータばかり集める・解釈する）。"
+ },
+ {
+  "id": 29,
+  "domain": "d4",
+  "topics": [
+   "電子透かし（Watermarking）",
+   "来歴管理"
+  ],
+  "multi": false,
+  "question": "あるメディア企業は、生成AIで作成した画像が偽情報やなりすましに悪用されるのを防ぐため、「その画像が自社の生成AIモデル（Amazon Titan Image Generator や Amazon Nova Canvas）によって生成されたものであるか」を人間の目には見えない形で記録し、後から検証できるようにしたいと考えています。この要件を満たす技術はどれでしょうか。",
+  "options": [
+   {
+    "text": "画像への電子透かし（Watermark）の埋め込みと検出",
+    "correct": true,
+    "reason": "Amazon Titan Image Generator や Amazon Nova Canvas は生成画像に不可視の電子透かしを自動埋め込みでき、Bedrock の透かし検出機能を使って AI 生成画像かどうかを判定・来歴確認できます。"
+   },
+   {
+    "text": "Amazon Comprehend による感情分析",
+    "correct": false,
+    "reason": "Comprehend はテキスト分析サービスであり、画像の生成元の検証には使えません。"
+   },
+   {
+    "text": "K-means クラスタリング",
+    "correct": false,
+    "reason": "K-means は教師なし学習のグループ分け手法であり、生成物の来歴確認機能ではありません。"
+   },
+   {
+    "text": "One-Hot エンコーディング",
+    "correct": false,
+    "reason": "カテゴリ変数の前処理手法であり、画像の電子透かしとは関係ありません。"
+   }
+  ],
+  "summary": "AI生成画像・コンテンツの透明性・偽情報対策（Provenance）＝「不可視の電子透かし（Watermarking）」。"
+ },
+ {
+  "id": 30,
+  "domain": "d4",
+  "topics": [
+   "著作権・知的財産権",
+   "シャドーAI"
+  ],
+  "multi": true,
+  "question": "生成AIの企業利用におけるガバナンス上のリスクと対策について、正しい記述はどれでしょうか。（2つ選択）",
+  "options": [
+   {
+    "text": "従業員が会社の許可なく外部の個人向け無料生成AIツールに社外秘や顧客情報を入力してしまう「シャドーAI」を防ぐため、利用規定の策定と安全な社内承認済みAI環境の提供を行う",
+    "correct": true,
+    "reason": "シャドーAI は情報漏えいやコンプライアンス違反の大きな原因になるため、ガバナンスルールと安全に使える代替環境（Bedrock や Q Business など）の整備が有効です。"
+   },
+   {
+    "text": "学習データや出力結果に第三者の著作物・商標が含まれるリスクがあるため、利用する基盤モデルのデータ方針や補償（IP Indemnity）、出力の権利確認を行う",
+    "correct": true,
+    "reason": "生成AIでは著作権・知的財産権の侵害リスクへの配慮が不可欠であり、利用規約やAWSの知的財産権補償方針・ガードレール等で管理します。"
+   },
+   {
+    "text": "従業員が個人の無料チャットAIに機密データを入力しても、プロンプトが短ければ外部のモデル学習には絶対に使われない",
+    "correct": false,
+    "reason": "一般的な消費者向け無料サービスでは入力データが学習や品質改善に使われる規約になっているケースが多く、重大な情報漏えいリスクがあります。"
+   },
+   {
+    "text": "生成AIが出力したコードや画像は、いかなる場合も著作権やライセンス問題を一切考慮する必要がない",
+    "correct": false,
+    "reason": "オープンソースライセンス違反や既存著作物との類似などのリスクを確認する必要があります。"
+   },
+   {
+    "text": "シャドーAI を防ぐ最も効果的な方法は、社内のすべての端末で AWS PrivateLink を無効にすることである",
+    "correct": false,
+    "reason": "AWS PrivateLink を無効にしても外部の個人向けAIへのアクセスを止めることにはならず、むしろ AWS との閉域通信ができなくなります。"
+   }
+  ],
+  "summary": "「会社非公認の外部AIを勝手に使う」＝ シャドーAI。データ保護や著作権リスクを抑えるため、ルール整備＋安全な社内環境（Bedrock 等）の提供がセットで問われます。"
+ },
+ {
+  "id": 31,
+  "domain": "d5",
+  "topics": [
+   "Bedrockデータプライバシー",
+   "AWS KMS（CMK）暗号化"
+  ],
+  "multi": true,
+  "question": "ある規制産業の企業は、機密性の高い顧客データを含むプロンプトを Amazon Bedrock に送信し、さらにファインチューニングや Knowledge Bases でも利用します。Amazon Bedrock のデータ保護仕様および暗号化に関する正しい説明はどれでしょうか。（2つ選択）",
+  "options": [
+   {
+    "text": "Amazon Bedrock に送信されたプロンプトや出力、カスタマイズ用データは、基盤モデルのベースモデルの再学習には使用されず、サードパーティのモデルプロバイダーとも共有されない",
+    "correct": true,
+    "reason": "Amazon Bedrock は顧客データのプライバシーを保護しており、入出力やカスタムデータが AWS やサードパーティの基盤モデルの学習に使われたり共有されたりすることはありません。"
+   },
+   {
+    "text": "保存時のデータ（カスタムモデルやS3・ベクトルストア上のデータなど）は AWS KMS のカスタマーマネージドキー（CMK）で暗号化でき、転送時のデータは TLS で暗号化される",
+    "correct": true,
+    "reason": "顧客自身が鍵のアクセス権限やローテーションを管理したい場合は AWS KMS の CMK を指定でき、通信経路も TLS で保護されます。"
+   },
+   {
+    "text": "Amazon Bedrock はデフォルトで顧客のプロンプトを自動的に公開データセットへ追加する",
+    "correct": false,
+    "reason": "顧客データが公開データセットに追加されることはありません。"
+   },
+   {
+    "text": "モデルプロバイダー（Anthropic や Meta など）が、Bedrock 経由の全顧客の入力ログを常時閲覧できる",
+    "correct": false,
+    "reason": "モデルプロバイダーは AWS アカウント内の顧客データやプロンプトにアクセスできません。"
+   },
+   {
+    "text": "Bedrock のデータはすべて平文で保存され、KMS による暗号化には対応していない",
+    "correct": false,
+    "reason": "保存時の暗号化（KMS 対応）および転送時の暗号化（TLS）に対応しています。"
+   }
+  ],
+  "summary": "「Bedrock の入出力はモデル再学習に使われない・モデル提供元と共有されない」「保存時は AWS KMS（CMK可）、転送時は TLS」は第5分野の超頻出鉄板事項です。"
+ },
+ {
+  "id": 32,
+  "domain": "d5",
+  "topics": [
+   "モデル呼び出しログ（Model Invocation Logging）"
+  ],
+  "multi": false,
+  "question": "ある企業は、Amazon Bedrock を使ったアプリについて、API がいつ呼ばれたかの記録（CloudTrail）だけでなく、「実際にモデルにどんなプロンプト（入力）を送り、モデルがどんなテキスト（出力）を返したか」の中身まで監査用に保存したいと考えています。最も適切な設定はどれでしょうか。",
+  "options": [
+   {
+    "text": "Amazon Bedrock のモデル呼び出しのログ記録（Model Invocation Logging）を有効にし、Amazon S3 や Amazon CloudWatch Logs に保存する",
+    "correct": true,
+    "reason": "Model Invocation Logging を有効にすると、入力プロンプト、生成された応答、メタデータなどを指定した S3 バケットや CloudWatch Logs に記録できます。"
+   },
+   {
+    "text": "AWS CloudTrail だけを有効にする",
+    "correct": false,
+    "reason": "CloudTrail は「誰が・いつ・どの API を呼んだか」という管理・監査操作の記録であり、プロンプトやモデルの出力本文そのものは記録しません。"
+   },
+   {
+    "text": "AWS Artifact からログをダウンロードする",
+    "correct": false,
+    "reason": "AWS Artifact は AWS のコンプライアンス証明書やレポートを取得するサービスであり、自社アプリの呼び出しログは保存されません。"
+   },
+   {
+    "text": "Amazon SageMaker Ground Truth を有効にする",
+    "correct": false,
+    "reason": "Ground Truth はデータラベリングツールであり、Bedrock の推論ログ記録機能ではありません。"
+   }
+  ],
+  "summary": "「API を誰が呼んだか」＝ CloudTrail、「プロンプトと出力の中身そのもの」＝ Bedrock の Model Invocation Logging（保存先は S3 / CloudWatch Logs、PII が含まれる場合は暗号化とアクセス制限に注意）。"
+ },
+ {
+  "id": 33,
+  "domain": "d5",
+  "topics": [
+   "AWS Artifact",
+   "AWS Audit Manager",
+   "AWS Config"
+  ],
+  "multi": false,
+  "question": "ある金融機関のコンプライアンス担当者は、①「Amazon Bedrock などの AWS サービスが SOC 2 や ISO 27001 などの第三者認証を取得しているかを示す公式レポートを入手したい」、②「自社アカウント内の AI 関連リソース設定がセキュリティルールから逸脱していないか継続的に評価・追跡したい」、③「監査人向けに準拠状況の証跡を自動収集してまとめたい」と考えています。それぞれに対応する AWS サービスの組み合わせはどれでしょうか。",
+  "options": [
+   {
+    "text": "① AWS Artifact、② AWS Config、③ AWS Audit Manager",
+    "correct": true,
+    "reason": "AWS Artifact は AWS 自身のコンプライアンスレポート（SOC/ISO等）の取得、AWS Config は自社リソースの設定変更履歴とルール準拠チェック、AWS Audit Manager は監査証跡の自動収集・レポート化を担います。"
+   },
+   {
+    "text": "① AWS CloudTrail、② Amazon Macie、③ Amazon Inspector",
+    "correct": false,
+    "reason": "CloudTrail は API 履歴、Macie は S3 の PII 検出、Inspector は脆弱性診断であり、公式認証レポート取得や監査証跡の自動取りまとめとは役割が異なります。"
+   },
+   {
+    "text": "① Amazon Comprehend、② Amazon Kendra、③ Amazon Lex",
+    "correct": false,
+    "reason": "すべてアプリケーション向けの AI サービスであり、コンプライアンス・監査基盤ではありません。"
+   },
+   {
+    "text": "① AWS Config、② AWS Artifact、③ Amazon Polly",
+    "correct": false,
+    "reason": "Artifact と Config の役割が逆であり、Polly は音声合成サービスです。"
+   }
+  ],
+  "summary": "コンプライアンス3兄弟：①AWS Artifact（AWS側の認証レポート取得）、②AWS Config（自社リソースの設定履歴・準拠監視）、③AWS Audit Manager（監査用証跡の自動収集）。"
+ },
+ {
+  "id": 34,
+  "domain": "d5",
+  "topics": [
+   "データリネージ",
+   "AWS Glue Data Catalog"
+  ],
+  "multi": false,
+  "question": "ある企業は、社内の様々なデータソースから収集・加工して ML モデルのトレーニングに使うデータについて、「データがどこから来て、どのように加工され、どのテーブルとして管理されているか」のメタデータと来歴を一元管理し、データガバナンスを強化したいと考えています。データのメタデータ検索とカタログ化に中核として使われる AWS サービスはどれでしょうか。",
+  "options": [
+   {
+    "text": "AWS Glue Data Catalog",
+    "correct": true,
+    "reason": "AWS Glue Data Catalog は、S3 等にあるデータのスキーマ・場所・分類などのメタデータを一元管理するデータカタログであり、データガバナンスやデータリネージ管理の基盤として活用されます。"
+   },
+   {
+    "text": "Amazon Transcribe",
+    "correct": false,
+    "reason": "Transcribe は音声の文字起こしサービスであり、メタデータのカタログ管理は行いません。"
+   },
+   {
+    "text": "Amazon Bedrock Prompt Management",
+    "correct": false,
+    "reason": "Prompt Management はプロンプトのテンプレートやバージョン管理を行う機能です。"
+   },
+   {
+    "text": "Amazon Polly",
+    "correct": false,
+    "reason": "Polly はテキストの音声合成サービスです。"
+   }
+  ],
+  "summary": "「データセットのメタデータ・スキーマの一元管理」＝ AWS Glue Data Catalog、「モデル用途・学習データ・評価の文書化」＝ SageMaker Model Cards、「データの来歴追跡」＝ データリネージ。"
+ },
+ {
+  "id": 35,
+  "domain": "d5",
+  "topics": [
+   "データポイズニング",
+   "モデル反転攻撃",
+   "メンバーシップ推論攻撃",
+   "敵対的サンプル"
+  ],
+  "multi": true,
+  "question": "AI システム特有のセキュリティ脅威に関する説明として、正しいものはどれでしょうか。（2つ選択）",
+  "options": [
+   {
+    "text": "トレーニングデータに悪意のあるデータや誤ったラベルを紛れ込ませてモデルの精度を落とさせたり意図的な誤動作を仕込んだりする攻撃を、データポイズニング（Data Poisoning）という",
+    "correct": true,
+    "reason": "データポイズニングは学習段階のデータを汚染することで、モデルの性能低下や特定入力に対するバックドア的な誤判定を引き起こす攻撃です。"
+   },
+   {
+    "text": "学習済みモデルへの問い合わせ結果や信頼度スコアを分析して、特定のデータが学習に使われていたか推測する「メンバーシップ推論攻撃」や、元の特徴量・個人情報を復元しようとする「モデル反転攻撃」、画像等に微細なノイズを加えて誤分類させる「敵対的サンプル」がある",
+    "correct": true,
+    "reason": "推論時の出力悪用にはメンバーシップ推論攻撃・モデル反転攻撃があり、入力への微細ノイズによる誤認識誘発には敵対的サンプル（Adversarial Examples）があります。"
+   },
+   {
+    "text": "敵対的サンプルとは、モデルの重みを軽量化するために行う量子化処理のことである",
+    "correct": false,
+    "reason": "敵対的サンプルは AI を騙すための意図的な入力データ（ノイズ付加など）であり、量子化ではありません。"
+   },
+   {
+    "text": "データポイズニングは推論時のプロンプト入力のみで発生する現象であり、トレーニングデータとは無関係である",
+    "correct": false,
+    "reason": "推論時の悪意あるプロンプト操作はプロンプトインジェクションであり、データポイズニングは主にトレーニングデータの汚染を指します。"
+   },
+   {
+    "text": "モデル反転攻撃は、GPU の消費電力を上げてサーバーを停止させる DoS 攻撃の別名である",
+    "correct": false,
+    "reason": "モデル反転攻撃はモデルの出力から学習データの情報（個人情報等）を逆算・復元しようとするプライバシー侵害攻撃です。"
+   }
+  ],
+  "summary": "AI脅威の整理：①学習時＝データポイズニング、②推論時の入力操作＝プロンプトインジェクション / 敵対的サンプル（微細ノイズ）、③推論時の出力からの情報抜き取り＝プロンプト抽出 / メンバーシップ推論 / モデル反転攻撃。"
+ }
+]

@@ -1,0 +1,25 @@
+{
+  "id": "aif-0167",
+  "answer": [
+    "A"
+  ],
+  "explanation": "ブランドイメージへの適合や親しみやすさのような主観的・文脈依存の品質は、自動指標だけでは測りにくいため、評価基準を定めて人間が評価する方法が適しています。Amazon Bedrock の評価機能（Amazon Bedrock Evaluations）でも、自社の作業者などによる人間の評価を実施できます。BLEU は参照訳との単語の一致度を測る指標で、主観的な印象は評価できません。レイテンシやパラメータ数は文章の質を示しません。ポイント：『好ましさ・らしさ』は人が評価する。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-057"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Evaluate the performance of Amazon Bedrock resources",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      },
+      {
+        "label": "Manage a work team for human evaluations of models in Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/human-worker-evaluations.html"
+      }
+    ],
+    "changes": "サービス名を Amazon Bedrock Evaluations に更新"
+  }
+}

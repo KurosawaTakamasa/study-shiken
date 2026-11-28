@@ -1,0 +1,25 @@
+{
+  "id": "aif-0359",
+  "answer": [
+    "C"
+  ],
+  "explanation": "生成AIは学習データに含まれる著作物に酷似した文章や画像を出力することがあるため、利用するモデルの学習データや利用規約の権利関係を確認し、公開前に既存作品との類似を確認する（人のレビューを含む）ことが知的財産権侵害への有効な対策です。免責文を付けても、差別的な出力による法的責任や評判の毀損を回避できるわけではありません。AI生成であることを伏せるのは透明性に反し、発覚したときにかえって信頼を大きく損ないます。単語フィルターは特定の語句を止めるだけで、文脈に表れる偏りやステレオタイプ（固定観念）は防げません。ポイント：法的リスクへの対策は「権利の確認・人のレビュー・透明性」で、免責文や語句の登録だけでは不十分。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H4-015"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "AWS Reaffirms its Commitment to Responsible Generative AI",
+        "url": "https://aws.amazon.com/blogs/machine-learning/aws-reaffirms-its-commitment-to-responsible-generative-ai/"
+      },
+      {
+        "label": "Enterprise-grade security and governance for generative AI applications",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/prod-monitoring-security.html"
+      }
+    ],
+    "changes": ""
+  }
+}

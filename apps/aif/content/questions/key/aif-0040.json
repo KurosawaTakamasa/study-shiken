@@ -1,0 +1,21 @@
+{
+  "id": "aif-0040",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon SageMaker JumpStart は、基盤モデルを含む多数の事前学習済みモデルや、よくあるユースケース向けのソリューションテンプレートを提供する機能です。モデルを選んで数回の操作でデプロイしたり、自社データでファインチューニング（微調整：既存モデルを追加学習させて用途に合わせること）したりできます。Ground Truth はラベル付け、Data Wrangler はデータの前処理、Model Monitor は本番モデルの監視の機能です。ポイント：「Jump Start＝一気に始める」ための学習済みモデル集。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-040"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "SageMaker JumpStart pretrained models",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html"
+      }
+    ],
+    "changes": ""
+  }
+}

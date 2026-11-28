@@ -1,0 +1,47 @@
+{
+  "id": "aif-0405",
+  "answer": [
+    "B"
+  ],
+  "explanation": "ReAct（Reasoning and Acting）は、推論とツールの実行を交互に繰り返し、実行結果を観察して次の推論に生かす、エージェントの代表的な設計パターンです。また、役割の異なる複数のエージェントを統括役（スーパーバイザー）が調整する構成はマルチエージェント協調と呼ばれます。Amazon Bedrock Agents（現在は Amazon Bedrock Agents Classic で、新規の受付は終了）にもこの機能があり、Amazon Bedrock Agents の代表的な動き方も ReAct です。Chain-of-Thought（CoT）プロンプティング（考えの手順を書かせる手法）は推論を順に書かせるだけで、ツールを実行して結果を観察するループは含みません。専門家混合（MoE：Mixture of Experts）は、1つのモデルの内部で入力ごとに使う部分を切り替える構造で、複数のエージェントの連携ではありません。RAG は外部の情報を検索して回答に使うしくみ、モデルの蒸留（大きなモデルの知識を小さなモデルに移す手法）は軽量化の手法で、どちらも要件に合いません。ポイント：推論→行動→観察のループは ReAct、統括役が専門のエージェントをまとめるのはマルチエージェント協調。",
+  "choiceNotes": [
+    [
+      "A",
+      "CoT は推論の手順を書かせるだけで、ツールを実行して結果を観察するループは含みません。"
+    ],
+    [
+      "B",
+      "ReAct は推論とツールの実行を交互に繰り返すエージェントの設計パターンで、統括役が専門のエージェントを調整する構成はマルチエージェント協調と呼ばれます。"
+    ],
+    [
+      "C",
+      "MoE は1つのモデルの内部で入力ごとに使う部分を切り替える構造で、複数のエージェントの連携ではありません。"
+    ],
+    [
+      "D",
+      "RAG は外部の情報を検索して回答に使うしくみ、蒸留はモデルを軽くする手法で、どちらも要件に合いません。"
+    ]
+  ],
+  "origin": {
+    "stock": "practice-35",
+    "originalId": "25"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Use multi-agent collaboration with Amazon Bedrock Agents",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html"
+      },
+      {
+        "label": "Getting started with Amazon Bedrock Agents custom orchestrator",
+        "url": "https://aws.amazon.com/blogs/machine-learning/getting-started-with-amazon-bedrock-agents-custom-orchestrator/"
+      },
+      {
+        "label": "Amazon Bedrock Agents Classic maintenance mode",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+      }
+    ],
+    "changes": "「Amazon Bedrock Agents でも使えます」を、今は Agents Classic で新規の受付が終わっていることがわかる書き方に改め、既定の動き方が ReAct であることを補足した。"
+  }
+}

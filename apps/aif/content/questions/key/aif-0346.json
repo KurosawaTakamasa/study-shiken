@@ -1,0 +1,25 @@
+{
+  "id": "aif-0346",
+  "answer": [
+    "D"
+  ],
+  "explanation": "制御性（AIシステムの動作を監視し、人が止める・方向を修正するなど介入できること）が欠けていたことが問題の中心です。ガバナンスは社内規程や承認プロセス、記録の管理などの組織的な仕組みで、本件では整備済みと書かれています。安全性は人や社会に危害を及ぼす出力を防ぐことで、問われているのは誤りに気付いても「止められない・直せない」点です。透明性はAIの利用や仕組みを関係者に伝えることで、介入手段の有無とは別の観点です。ポイント：「人が途中で止める・修正できるか」は制御性、「ルールや承認の仕組み」はガバナンス。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H4-002"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Responsible AI – Building AI Responsibly – AWS",
+        "url": "https://aws.amazon.com/ai/responsible-ai/"
+      },
+      {
+        "label": "Responsible AI - Generative AI Lens (AWS Well-Architected)",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      }
+    ],
+    "changes": ""
+  }
+}

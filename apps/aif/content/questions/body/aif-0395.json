@@ -1,0 +1,16 @@
+{
+  "id": "aif-0395",
+  "exam": "aif",
+  "domain": 2,
+  "topic": "Amazon Nova のモデルの選択",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業は、Amazon Bedrock で AWS が提供する基盤モデル Amazon Nova の採用を検討している。次の3つの要件それぞれに選ぶモデルの組み合わせとして、最も適切なものはどれか。(1) 大量のテキストの分類を、低コストかつ低遅延で処理したい。(2) テキストや画像の入力から、マーケティング用の高品質な画像を生成したい。(3) テキストや画像の入力から、短いプロモーション動画を生成したい。",
+  "choices": [
+    "(1) Amazon Nova Micro　(2) Amazon Nova Canvas　(3) Amazon Nova Reel",
+    "(1) Amazon Nova Reel　(2) Amazon Nova Micro　(3) Amazon Nova Canvas",
+    "(1) Amazon Titan Embeddings　(2) Amazon Transcribe　(3) Amazon Polly",
+    "(1) Amazon Nova Canvas　(2) Amazon Comprehend　(3) Amazon Rekognition"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,21 @@
+{
+  "id": "aif-0004",
+  "answer": [
+    "C"
+  ],
+  "explanation": "推論とは、学習が終わったモデルに新しいデータを与えて予測や分類の結果を出すことです。データを使ってモデルの重み（パラメータ：モデル内部の調整される数値）を調整するのは「学習（トレーニング）」です。欠損値の補完や特徴量の作成は「前処理・特徴量エンジニアリング」にあたります。モデルの比較・選定は「評価」の工程です。ポイント：学習＝モデルを作る、推論＝モデルを使う。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-004"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "AWS inference stack",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/aws-inference-stack.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "aif-0171",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "BLEU",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業が、日本語の製品マニュアルを英語に自動翻訳する生成AIを導入する。プロの翻訳者が作成した参照訳と比較して、翻訳品質を自動評価したい。最も適切な指標はどれか。",
+  "choices": [
+    "ROUGE",
+    "再現率（Recall）のみ",
+    "BLEU",
+    "決定係数（R²）"
+  ],
+  "answerCount": 1
+}

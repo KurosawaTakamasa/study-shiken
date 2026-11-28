@@ -1,0 +1,37 @@
+{
+  "id": "aif-0269",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Model Monitor で劣化を自動検知し（①）、Pipelines で再学習と評価の手順を定義して毎回同じように実行し（②）、評価基準を満たしたモデルだけを Model Registry で承認してからデプロイする（③）構成が、3つの条件をすべて満たします。毎日自動で再学習する案は再現性はありますが、評価をしないため精度の下がったモデルが本番に出るおそれがあり③を満たしません。手作業の再学習は手順が人によってぶれやすく②を満たしません。Clarify のバイアス分析は精度劣化の検知手段ではなく①を満たさず、評価なしにすぐ反映するため③も満たしません。ポイント：検知＝Model Monitor、再現できる手順＝Pipelines、本番に出す前の関門＝Model Registry の承認。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H1-019"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon SageMaker Model Monitor availability change",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+      },
+      {
+        "label": "Pipelines",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html"
+      },
+      {
+        "label": "Model Registration Deployment with Model Registry",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html"
+      },
+      {
+        "label": "Fairness, model explainability and bias detection with SageMaker Clarify",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
+      },
+      {
+        "label": "Training data labeling using humans with Amazon SageMaker Ground Truth",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "aif-0069",
+  "answer": [
+    "D"
+  ],
+  "explanation": "自然な文章で表された曖昧な希望をくみ取るには、書籍紹介文を埋め込みベクトルにして意味の近い本を探し、LLM で推薦理由の文章を生成する方法が適しています。これは生成AIを検索やレコメンドに活用する代表例です。Amazon RDS（リレーショナルデータベース）上のキーワード完全一致検索では意図を理解できず、SageMaker AI での売上予測や Amazon Rekognition（画像分析サービス）による表紙の分類は、利用者の希望に合わせた推薦にはなりません。ポイント：意味の理解は埋め込み、説明文の作成は LLM。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-019"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Content Domain 2: Fundamentals of GenAI（AWS Certified AI Practitioner 試験ガイド）",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      },
+      {
+        "label": "k-Nearest Neighbor (k-NN) search in Amazon OpenSearch Service",
+        "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html"
+      },
+      {
+        "label": "Detecting objects and concepts（Amazon Rekognition）",
+        "url": "https://docs.aws.amazon.com/rekognition/latest/dg/labels.html"
+      }
+    ],
+    "changes": ""
+  }
+}

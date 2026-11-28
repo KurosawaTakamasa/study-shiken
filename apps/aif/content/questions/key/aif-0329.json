@@ -1,0 +1,29 @@
+{
+  "id": "aif-0329",
+  "answer": [
+    "C"
+  ],
+  "explanation": "（a）は回答スタイルを特定タスクに合わせるファインチューニングで、入力（プロンプト）と望ましい出力（模範回答）のペアというラベル付きデータを、JSONL 形式などで S3 に用意します。（b）は分野の言葉づかいに適応させる継続事前学習で、正解ラベルのない大量のテキストを使います。（a）にラベルなしデータを使うと、どのような回答が望ましいかをモデルに示せません。（b）に大量のペアを用意するのは、目的に対して不要な作成コストがかかります。ポイント：『ファインチューニング＝ラベル付き（ペア）』『継続事前学習＝ラベルなし』。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-022"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Customize your model to improve its performance for your use case",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+      },
+      {
+        "label": "Amazon Bedrock FAQs",
+        "url": "https://aws.amazon.com/bedrock/faqs/"
+      },
+      {
+        "label": "Pre-training for Amazon Nova models",
+        "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/nova-hp-training.html"
+      }
+    ],
+    "changes": "問題文の「Amazon Bedrock で」を削除した（2026-11-28 時点の Bedrock ユーザーガイドのカスタマイズ手法の一覧に継続事前学習が載っていないため）"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "aif-0123",
+  "answer": [
+    "D"
+  ],
+  "explanation": "頻繁に更新される社内文書を回答に反映させたい場合、RAG（検索拡張生成）が最もコスト効率の高い方法です。文書をナレッジベースに再取り込みするだけで最新化でき、モデルの再学習は不要です。毎週のファインチューニングは学習コストと手間がかかり、ゼロからの事前学習はさらに高額です。汎用モデルの知識だけでは自社製品の最新情報に答えられません。ポイント：『頻繁に変わる知識』は RAG。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-013"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "検索拡張生成（RAG）とは",
+        "url": "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+      },
+      {
+        "label": "GENOPS05-BP01 Learn when to customize models",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops05-bp01.html"
+      }
+    ],
+    "changes": ""
+  }
+}

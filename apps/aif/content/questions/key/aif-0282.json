@@ -1,0 +1,25 @@
+{
+  "id": "aif-0282",
+  "answer": [
+    "D"
+  ],
+  "explanation": "拡散モデル（ノイズから少しずつ画像を復元する過程を学習した生成モデル）は、文章の指示から画像を生成するだけでなく、元画像の一部を残して背景などを描き替える編集にも使われます。画像を入力できるマルチモーダル LLM でも、出力がテキストのモデルでは画像を作れないため、「画像を出力する」条件を満たしません。マルチモーダル埋め込みモデルは検索や類似度計算のためのベクトルを出力するもので、画像は生成しません。物体検出の画像認識モデルは写っているものを見つけるだけで、新しい画像は作りません。ポイント：「画像を入力できる」と「画像を出力できる」は別物。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H2-006"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Request and response structure for image generation (Amazon Nova)",
+        "url": "https://docs.aws.amazon.com/nova/latest/userguide/image-gen-req-resp-structure.html"
+      },
+      {
+        "label": "Real-world applications of Amazon Nova Canvas for interior design and product photography",
+        "url": "https://aws.amazon.com/blogs/machine-learning/real-world-applications-of-amazon-nova-canvas-for-interior-design-and-product-photography/"
+      }
+    ],
+    "changes": ""
+  }
+}

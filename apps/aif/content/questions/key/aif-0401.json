@@ -1,0 +1,46 @@
+{
+  "id": "aif-0401",
+  "answer": [
+    "B"
+  ],
+  "explanation": "ネガティブプロンプトは、生成結果に含めたくない要素やスタイルをモデルに伝えるための指定で、Amazon Nova Canvas などの画像生成モデルでは、通常のプロンプトとは別に入力できます。不要な人物や文字、ぼやけを除外したいこの場面に合っています。Chain-of-Thought（CoT）プロンプティング（答えに至る考えの手順を書かせる手法）は、文章での推論の正確さを高めるためのもので、画像の要素を除く指定ではありません。埋め込みモデル（文章や画像を、意味を表す数値のベクトルに変換するモデル）は検索や類似度の計算に使うもので、生成される画像の中身は制御できません。バッチ推論（多くのリクエストをまとめて非同期に処理する方式）は処理の仕方の違いで、枚数を増やしても不要な要素が入る問題は解決しません。ポイント：「出してほしくないもの」を伝えるのがネガティブプロンプト。",
+  "choiceNotes": [
+    [
+      "A",
+      "CoT は答えに至る推論の手順を文章で書かせて正確さを高める手法で、画像から不要な要素を除く指定ではありません。"
+    ],
+    [
+      "B",
+      "ネガティブプロンプトは、生成結果に含めたくない要素やスタイルをモデルに伝える指定で、画像生成で不要な要素を抑えるのに向いています。"
+    ],
+    [
+      "C",
+      "埋め込みモデルは検索や類似度の計算のためにベクトルを作るもので、生成される画像の中身を制御するものではありません。"
+    ],
+    [
+      "D",
+      "バッチ推論は多くのリクエストをまとめて非同期に処理する方式で、枚数を増やしても不要な要素が入る問題は解決しません。"
+    ]
+  ],
+  "overlapWith": [
+    "aif-0138"
+  ],
+  "origin": {
+    "stock": "practice-35",
+    "originalId": "21"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Negative prompts - Amazon Nova",
+        "url": "https://docs.aws.amazon.com/nova/latest/userguide/prompting-image-negative.html"
+      },
+      {
+        "label": "Text-to-image basics with Amazon Nova Canvas",
+        "url": "https://aws.amazon.com/blogs/machine-learning/text-to-image-basics-with-amazon-nova-canvas/"
+      }
+    ],
+    "changes": ""
+  }
+}

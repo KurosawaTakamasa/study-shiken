@@ -1,0 +1,37 @@
+{
+  "id": "aif-0030",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon Comprehend Medical は、自然言語処理（NLP：人の言葉をコンピュータで処理する技術）を使って、診療記録などの医療テキストから病名・薬剤名・用量・検査結果といった医療情報（エンティティ：意味のある語句）を抽出するマネージドサービスです。機械学習の知識がなくても API を呼び出すだけで使え、保護対象医療情報（PHI：患者を特定できる医療情報）の検出にも対応しています。Amazon Transcribe Medical は医療分野の音声を文字に起こすサービスで、すでにテキストになっている記録の分析には使いません。Amazon Textract はスキャン文書や画像から文字や表を読み取るサービスで、医療用語の意味までは判別しません。Amazon Personalize はおすすめ（レコメンド）を作るサービスです。なお、Comprehend Medical が医療エンティティを検出できるのは英語のテキストだけです（2026年11月時点）。ポイント：「医療テキストから情報を抽出」は Comprehend Medical、「医療の音声を文字に」は Transcribe Medical。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-030"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is Amazon Comprehend Medical?",
+        "url": "https://docs.aws.amazon.com/comprehend-medical/latest/dev/comprehendmedical-welcome.html"
+      },
+      {
+        "label": "Detect PHI - Amazon Comprehend Medical",
+        "url": "https://docs.aws.amazon.com/comprehend-medical/latest/dev/textanalysis-phi.html"
+      },
+      {
+        "label": "Amazon Transcribe Medical",
+        "url": "https://docs.aws.amazon.com/transcribe/latest/dg/transcribe-medical.html"
+      },
+      {
+        "label": "What is Amazon Textract?",
+        "url": "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+      },
+      {
+        "label": "What is Amazon Personalize?",
+        "url": "https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html"
+      }
+    ],
+    "changes": "Comprehend Medical は英語（US-EN）のテキストにしか対応していないため、問題文に「英語の」を足し、解説にその注意を書き足した。"
+  }
+}

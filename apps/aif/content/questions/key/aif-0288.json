@@ -1,0 +1,25 @@
+{
+  "id": "aif-0288",
+  "answer": [
+    "A"
+  ],
+  "explanation": "LLM は膨大なパラメータを持つため内部の判断過程を説明しにくく、解釈可能性（モデルがなぜその結果を出したかを人が理解できる度合い）が低いという限界があります。決定木や線形モデルなど解釈しやすいモデルで判定し、Amazon SageMaker Clarify の特徴量の寄与度（SHAP 値など）で申込者ごとの影響を示せば、要件を満たせます。LLM に理由を文章で書かせても、それはもっともらしい説明文であり、実際に内部でどの要素が効いたかを示す保証はありません。temperature を0にすると結果の再現性は上がりますが、なぜその判定になったかは説明できません。規程の出典を示すのは根拠の追跡には役立ちますが、各要素の影響度は示せません。ポイント：「影響度の説明が必須」なら、LLM ではなく解釈しやすいモデル＋Clarify。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H2-012"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Feature Attributions that Use Shapley Values",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-shapley-values.html"
+      },
+      {
+        "label": "Inference request parameters and response fields for foundation models",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      }
+    ],
+    "changes": "サービス名を公式表記の「Amazon SageMaker Clarify」にそろえた。"
+  }
+}

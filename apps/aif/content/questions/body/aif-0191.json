@@ -1,0 +1,16 @@
+{
+  "id": "aif-0191",
+  "exam": "aif",
+  "domain": 4,
+  "topic": "Guardrails PIIマスキング",
+  "level": "basic",
+  "status": "draft",
+  "question": "あるコールセンターが Amazon Bedrock を使って通話記録の要約を作成している。要約に顧客の電話番号やメールアドレスが含まれた場合、その部分を自動的に伏せた形で出力したい。最も適切なものはどれか。",
+  "choices": [
+    "Amazon Bedrock Guardrails の機密情報フィルター",
+    "Amazon Macie による S3 バケットのスキャン",
+    "AWS KMS によるデータの暗号化",
+    "Amazon Bedrock Guardrails の拒否トピック"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,34 @@
+{
+  "id": "aif-0143",
+  "answer": [
+    "A",
+    "D"
+  ],
+  "explanation": "Amazon Bedrock Guardrails は、コンテンツフィルター（プロンプト攻撃の検出を含む）、拒否トピック、単語フィルター、機密情報フィルター（PII：個人を特定できる情報のブロックやマスキング）などで、生成AIの入出力を制御します。DDoS 攻撃（大量のアクセスでサービスを妨害する攻撃）の緩和は AWS Shield の役割です。アクセスキーのローテーションは IAM や AWS Secrets Manager などの領域です。学習済みモデルの重みからポイズニングされたデータを除去する機能はありません。ポイント：Guardrails は『入出力のフィルター』。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-033"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon Bedrock FAQs",
+        "url": "https://aws.amazon.com/bedrock/faqs/"
+      },
+      {
+        "label": "Detect prompt attacks with Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+      },
+      {
+        "label": "Remove PII from conversations by using sensitive information filters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html"
+      },
+      {
+        "label": "AWS Shield",
+        "url": "https://aws.amazon.com/shield/"
+      }
+    ],
+    "changes": ""
+  }
+}

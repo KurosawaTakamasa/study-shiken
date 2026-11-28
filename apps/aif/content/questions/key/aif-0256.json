@@ -1,0 +1,30 @@
+{
+  "id": "aif-0256",
+  "answer": [
+    "A",
+    "C"
+  ],
+  "explanation": "SageMaker サーバーレス推論はCPUで動作し、GPUを使えないため、GPUが必須のモデルには使えません。また、1回の処理時間は最大60秒までなので、5分かかる処理は非同期推論などを検討する必要があります。夜間や休日にリクエストがないことは、使った分だけ課金されるサーバーレス推論にとってむしろ有利な条件です。数KBの小さなペイロードは上限（4MB）に十分収まります。インスタンス管理を減らしたいことも、サーバーレスを選ぶ理由になります。ポイント：サーバーレス推論の弱点は「GPUなし・短時間・小さいペイロード限定・コールドスタート」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H1-006"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Deploy models with Amazon SageMaker Serverless Inference",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
+      },
+      {
+        "label": "Invoke a serverless endpoint",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints-invoke.html"
+      },
+      {
+        "label": "Inference options in Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html"
+      }
+    ],
+    "changes": ""
+  }
+}

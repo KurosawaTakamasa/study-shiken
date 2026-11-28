@@ -1,0 +1,21 @@
+{
+  "id": "aif-0053",
+  "answer": [
+    "C"
+  ],
+  "explanation": "チャンキングは、長い文書を段落や一定のトークン数などの小さなかたまり（チャンク）に分割する処理です。チャンクごとに埋め込みを作ることで、質問に関係する部分だけを検索して取り出せるようになり、モデルの入力上限（コンテキストウィンドウ）にも収まりやすくなります。データ拡張や正規化は主に従来の機械学習の前処理で、量子化はモデル自体を軽くする手法なので、この場面には合いません。ポイント：長い文書は「刻んでから」ベクトル化する。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-003"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "How content chunking works for knowledge bases - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html"
+      }
+    ],
+    "changes": ""
+  }
+}

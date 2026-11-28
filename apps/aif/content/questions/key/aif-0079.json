@@ -1,0 +1,21 @@
+{
+  "id": "aif-0079",
+  "answer": [
+    "C"
+  ],
+  "explanation": "モデル選択では、精度だけでなく、レイテンシー（応答速度）、コスト、対応するモダリティ、コンテキストの長さなど、ビジネス要件に合うかどうかを総合的に判断します。定型的な問い合わせで速度とコストを重視するなら、必要な精度を満たす小型・高速なモデルが適しています。最大規模のモデルは高品質ですが、遅く高価になりやすく、この要件では過剰です。画像生成モデルは用途に合いません。ポイント：「大きいほど良い」ではなく「要件にちょうど良い」を選ぶ。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-029"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Optimizing AI responsiveness: A practical guide to Amazon Bedrock latency-optimized inference",
+        "url": "https://aws.amazon.com/blogs/machine-learning/optimizing-ai-responsiveness-a-practical-guide-to-amazon-bedrock-latency-optimized-inference/"
+      }
+    ],
+    "changes": ""
+  }
+}

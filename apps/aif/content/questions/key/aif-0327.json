@@ -1,0 +1,25 @@
+{
+  "id": "aif-0327",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Knowledge Bases の RAG は、文書を更新して同期すれば再学習なしで最新の規程を反映でき、回答に参照元（引用）を付けられます。さらに、文書に「対象者」などのメタデータを付けて検索時にフィルタリングすれば、学生の質問では教職員向け規程を検索対象から外せます。ファインチューニングは毎週の再学習が必要でコストの条件に反し、根拠の提示もできません。全規程をシステムプロンプトに入れると、コンテキスト長とトークン費用を圧迫するうえ、指示だけでは教職員向けの内容が漏れる可能性を排除できません。継続事前学習は学習コストが大きく、知識の鮮度も保てません。ポイント：『頻繁な更新・出典提示・アクセス制御』は RAG＋メタデータフィルタリング。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-020"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "How Amazon Bedrock knowledge bases work",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html"
+      },
+      {
+        "label": "Configure and customize queries and response generation",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+      }
+    ],
+    "changes": ""
+  }
+}

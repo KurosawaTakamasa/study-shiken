@@ -1,0 +1,21 @@
+{
+  "id": "aif-0086",
+  "answer": [
+    "B"
+  ],
+  "explanation": "生成AIは、質問を受けてその場で回答内容を生成し、すぐに返すことができます。これを応答性といい、24時間の即時対応などに活かされます。一方、判断根拠の説明が難しいこと（解釈可能性の低さ）、出力が毎回同じとは限らないこと（非決定性）、学習時点より後の情報を知らないこと（知識のカットオフ）は生成AIの限界であり、長所ではありません。ポイント：試験ガイドの長所の例は「適応性・応答性・会話の能力・コンテンツを生成する能力」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-036"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Content Domain 2: Fundamentals of GenAI（AWS Certified AI Practitioner 試験ガイド）",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      }
+    ],
+    "changes": "ポイントの長所の例を、今の試験ガイドの表記（適応性・応答性・会話の能力・コンテンツを生成する能力）に合わせた（「シンプルさ」は今の試験ガイドにない）。"
+  }
+}

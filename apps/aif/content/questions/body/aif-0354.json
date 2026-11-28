@@ -1,0 +1,16 @@
+{
+  "id": "aif-0354",
+  "exam": "aif",
+  "domain": 4,
+  "topic": "A2I と Ground Truth の区別",
+  "level": "advanced",
+  "status": "draft",
+  "question": "あるリース会社は、自社で学習した審査モデルを SageMaker エンドポイントで運用している。規制対応のため、(1) 予測の信頼度が一定値未満の案件、(2) それ以外から無作為に抽出した一部の案件、の両方を本番運用中に担当者が確認し、担当者の判断を最終結果としたい。レビュー用の作業画面や担当者への割り当ての仕組みを独自に開発せずに実現したい。最も適切なサービスはどれか。",
+  "choices": [
+    "Amazon SageMaker Ground Truth",
+    "Amazon SageMaker Clarify",
+    "Amazon Augmented AI",
+    "Amazon SageMaker Model Monitor"
+  ],
+  "answerCount": 1
+}

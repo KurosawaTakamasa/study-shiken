@@ -1,0 +1,51 @@
+{
+  "id": "aif-0404",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Amazon Bedrock Flows は、プロンプト、基盤モデル、Knowledge Bases、条件分岐、Lambda 関数などをノード（処理の部品）として線でつなぎ、決まった順番で動くワークフローを画面上で組み立てて実行できる機能です。入力の種類によって使うモデルを分ける処理も、条件分岐のノードで表せます。Amazon Bedrock Agents は、基盤モデルが自分で手順を考えてツールを呼び出すしくみで（現在の名前は Amazon Bedrock Agents Classic で、2026年7月30日から新規の受付を終えています）、あらかじめ決めた手順どおりに動かしたい今回の要件とは考え方が異なります。Amazon Bedrock Prompt Management はプロンプトを作成・保存し、バージョンを管理する機能で、Flows の中で部品として使えますが、処理の流れ全体は組み立てられません。Amazon Bedrock Guardrails は、有害な内容や個人情報などを入出力から防ぐ機能です。ポイント：決めた手順を画面でつなぐなら Bedrock Flows、手順をモデルに考えさせるなら Bedrock Agents。",
+  "choiceNotes": [
+    [
+      "A",
+      "Bedrock Agents は、基盤モデルが自分で手順を考えてツールを呼び出すしくみで、決めた手順どおりに動かす処理を画面で組み立てる機能ではありません。"
+    ],
+    [
+      "B",
+      "Prompt Management はプロンプトを作成・保存し、バージョンを管理する機能です。Flows の部品として使えますが、処理の流れ全体は組み立てられません。"
+    ],
+    [
+      "C",
+      "Guardrails は、有害な内容や個人情報などを入出力から防ぐ機能で、ワークフローを組み立てる機能ではありません。"
+    ],
+    [
+      "D",
+      "Bedrock Flows は、プロンプト、基盤モデル、Knowledge Bases、条件分岐、Lambda 関数などをノードとしてつなぎ、決まった手順のワークフローを画面上で組み立てて実行できる機能です。"
+    ]
+  ],
+  "origin": {
+    "stock": "practice-35",
+    "originalId": "24"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Build an end-to-end generative AI workflow with Amazon Bedrock Flows",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/flows.html"
+      },
+      {
+        "label": "Node types for your flow",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/flows-nodes.html"
+      },
+      {
+        "label": "Create a version of a prompt in Prompt management",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-version-create.html"
+      },
+      {
+        "label": "Amazon Bedrock Agents Classic maintenance mode",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+      }
+    ],
+    "changes": "解説に、Amazon Bedrock Agents が今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新規の受付を終えていることを補足した（選択肢の名前は試験で使われる名前のまま）。"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "aif-0026",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon Translate は、ニューラル機械翻訳（深層学習を使った翻訳）により、テキストを多数の言語間で翻訳できるサービスです。大量の商品説明文を一括で翻訳する用途に適しています。Amazon Comprehend はテキストの言語を判別したり感情を分析したりできますが、翻訳は行いません。Amazon Transcribe は音声を文字に変換するサービス、Amazon Textract は文書画像から文字を抽出するサービスです。ポイント：「別の言語に変える」は Translate。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-026"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon Translate Features",
+        "url": "https://aws.amazon.com/translate/details/"
+      },
+      {
+        "label": "Insights - Amazon Comprehend",
+        "url": "https://docs.aws.amazon.com/comprehend/latest/dg/concepts-insights.html"
+      },
+      {
+        "label": "What is Amazon Transcribe?",
+        "url": "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html"
+      },
+      {
+        "label": "What is Amazon Textract?",
+        "url": "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+      }
+    ],
+    "changes": ""
+  }
+}

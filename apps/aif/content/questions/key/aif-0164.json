@@ -1,0 +1,21 @@
+{
+  "id": "aif-0164",
+  "answer": [
+    "D"
+  ],
+  "explanation": "RLHF（Reinforcement Learning from Human Feedback）は、人間の評価をもとに『どの回答が好ましいか』を学んだ報酬モデルを作り、強化学習でモデルの出力を人間の好みや価値観に近づける手法です。有用で無害な応答をさせるために広く使われています。継続事前学習はラベルなしのドメインデータでの追加学習、RAG は検索結果を回答に使う仕組み、フューショットはプロンプトに例を示す手法です。ポイント：『人の好みで報酬を作る』のが RLHF。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-054"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is RLHF?",
+        "url": "https://aws.amazon.com/what-is/reinforcement-learning-from-human-feedback/"
+      }
+    ],
+    "changes": ""
+  }
+}

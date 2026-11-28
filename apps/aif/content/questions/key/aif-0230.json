@@ -1,0 +1,37 @@
+{
+  "id": "aif-0230",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon Inspector は、Amazon EC2 インスタンス、Amazon ECR のコンテナイメージ、AWS Lambda 関数などを自動でスキャンし、ソフトウェアの既知の脆弱性（CVE：公開済みの脆弱性情報）や意図しないネットワーク公開を検出するサービスです。Macie は S3 内の機密データ検出、Audit Manager は監査証拠の収集、Artifact はコンプライアンス文書の入手に使います。ポイント：「脆弱性スキャン」→Inspector。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-015"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is Amazon Inspector?",
+        "url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      },
+      {
+        "label": "Scanning Amazon Elastic Container Registry container images with Amazon Inspector",
+        "url": "https://docs.aws.amazon.com/inspector/latest/user/scanning-ecr.html"
+      },
+      {
+        "label": "What is Amazon Macie?",
+        "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      },
+      {
+        "label": "What is AWS Audit Manager?",
+        "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html"
+      },
+      {
+        "label": "What is AWS Artifact?",
+        "url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "aif-0185",
+  "answer": [
+    "D"
+  ],
+  "explanation": "ガバナンスは、モデル提供者や利用者を含むAIのサプライチェーン全体にベストプラクティスを組み込み、方針・手順・記録によって組織的に管理することを指します。承認プロセスやリスク評価、監査記録はガバナンスの典型的な要素です。透明性は利用者などに情報を伝えること、制御性は個々のAIシステムを監視・修正できること、安全性は有害な出力や誤用を防ぐことが中心です。ポイント：「ルール・承認・監査・体制」はガバナンス。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D4-005"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Responsible AI – Building AI Responsibly – AWS",
+        "url": "https://aws.amazon.com/ai/responsible-ai/"
+      }
+    ],
+    "changes": ""
+  }
+}

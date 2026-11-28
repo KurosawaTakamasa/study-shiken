@@ -1,0 +1,16 @@
+{
+  "id": "aif-0126",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "ベクトルDB（OpenSearch Serverless）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業が Amazon Bedrock Knowledge Bases を初めて使う。ベクトルストアのクラスターやサーバーを自分で管理せず、コンソールから素早くベクトルストアを作成したい。最も適切なベクトルストアはどれか。",
+  "choices": [
+    "Amazon OpenSearch Serverless",
+    "Amazon DynamoDB",
+    "Amazon S3 Glacier",
+    "Amazon ElastiCache for Memcached"
+  ],
+  "answerCount": 1
+}

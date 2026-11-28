@@ -1,0 +1,16 @@
+{
+  "id": "aif-0366",
+  "exam": "aif",
+  "domain": 5,
+  "topic": "検出結果から発生元サービスを判別",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある企業のセキュリティ担当者が、生成AI基盤に関する2件の検出結果を確認している。検出結果Xは「ナレッジベースの元文書を置いた S3 バケットに、クレジットカード番号を含むオブジェクトがある」、検出結果Yは「独自の推論サーバーを動かす EC2 インスタンスのソフトウェアパッケージに既知の脆弱性（CVE）がある」という内容である。X と Y を出したサービスの組み合わせとして正しいものはどれか。",
+  "choices": [
+    "X は Amazon GuardDuty、Y は Amazon Inspector",
+    "X は Amazon Macie、Y は Amazon GuardDuty",
+    "X は Amazon Inspector、Y は Amazon Macie",
+    "X は Amazon Macie、Y は Amazon Inspector"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,17 @@
+{
+  "id": "aif-0032",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "AIサービスの組み合わせ",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある通信会社が、コールセンターの通話録音を分析し、顧客が不満を感じている通話を自動で見つけ出したい。録音を文字に変換し、その文章の感情を判定する仕組みを、マネージドAIサービスの組み合わせで構築する場合に使うサービスはどれか。（2つ選択）",
+  "choices": [
+    "Amazon Transcribe",
+    "Amazon Polly",
+    "Amazon Comprehend",
+    "Amazon Rekognition",
+    "Amazon Lex"
+  ],
+  "answerCount": 2
+}

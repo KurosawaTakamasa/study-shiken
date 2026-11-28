@@ -1,0 +1,16 @@
+{
+  "id": "aif-0030",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "Amazon Comprehend Medical",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある病院が、医師が電子カルテに英語の自由記述で入力した診療記録から、病名・薬剤名・用量・検査結果などの医療情報を自動で抽出し、構造化データとして分析に使いたいと考えている。機械学習の専門知識がなくても使えるマネージドサービスを利用したい。最も適切なAWSサービスはどれか。",
+  "choices": [
+    "Amazon Transcribe Medical",
+    "Amazon Textract",
+    "Amazon Comprehend Medical",
+    "Amazon Personalize"
+  ],
+  "answerCount": 1
+}

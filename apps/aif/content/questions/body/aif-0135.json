@@ -1,0 +1,16 @@
+{
+  "id": "aif-0135",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "AgentsとKnowledge Basesの組み合わせ",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業が、社員からの「パソコンが壊れた」という相談に対し、社内規程文書を参照して手続きを案内し、さらに必要に応じてITサポートのチケットをAPI経由で自動作成するアシスタントを作りたい。最も適切な構成はどれか。",
+  "choices": [
+    "Amazon Bedrock Agents にナレッジベースとアクショングループの両方を関連付ける",
+    "Amazon Bedrock Knowledge Bases だけを使い、チケット作成も検索で行う",
+    "社内規程でモデルを継続事前学習し、チケットは手作業で作る",
+    "Amazon Bedrock Guardrails の単語フィルターで手続きを案内する"
+  ],
+  "answerCount": 1
+}

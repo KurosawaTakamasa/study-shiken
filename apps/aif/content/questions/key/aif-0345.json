@@ -1,0 +1,25 @@
+{
+  "id": "aif-0345",
+  "answer": [
+    "A"
+  ],
+  "explanation": "医師が求めているのは、個々の判定について入力（画像のどの部分）がどう結果につながったかを理解できることで、これは説明可能性（モデルの出力の理由を人が理解できること）の課題です。透明性はAIを使っていることや、その用途・限界などの情報を関係者に伝えることで、院内掲示で周知済みのため本件の中心ではありません。公平性は年齢・性別による精度の差がないと確認されているため当てはまりません。正確性と堅牢性は、全体の精度が高く、入力の変化に弱いという事象も示されていないため該当しません。ポイント：「AIを使っていると伝える」は透明性、「この判定の理由が分かる」は説明可能性。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H4-001"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Responsible AI – Building AI Responsibly – AWS",
+        "url": "https://aws.amazon.com/ai/responsible-ai/"
+      },
+      {
+        "label": "Responsible AI - Generative AI Lens (AWS Well-Architected)",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html"
+      }
+    ],
+    "changes": ""
+  }
+}

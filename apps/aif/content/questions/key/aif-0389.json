@@ -1,0 +1,60 @@
+{
+  "id": "aif-0389",
+  "answer": [
+    "A",
+    "B"
+  ],
+  "explanation": "Amazon SageMaker Feature Store は、計算済みの特徴量（モデルに入力する項目の値）を一元的に保存し、チーム間や学習と推論の間で共有できる機能なので要件①に合います。Amazon SageMaker Model Registry は、モデルのバージョンを登録し、承認済み・却下などの承認状態を管理できるので要件②に合います。Amazon SageMaker Pipelines は、データの準備から学習・評価・登録までの手順をワークフロー（決まった順に処理を進める流れ）として定義し、自動で繰り返し実行できるので要件③に合います。したがって、2つの対応がどちらも正しい A と B が正解です。Amazon SageMaker Clarify はバイアスの検出や予測の根拠の説明を行う機能で、特徴量の共有はできません。Amazon SageMaker Ground Truth はラベル付けの機能で、モデルの承認管理は行いません。Amazon Macie は Amazon S3 の機密データを見つけるサービスで、ML の流れの自動化はできません。ポイント：特徴量の共有は Feature Store、バージョンと承認は Model Registry、流れの自動化は Pipelines。",
+  "choiceNotes": [
+    [
+      "A",
+      "Feature Store で特徴量を一元的に保存・共有し、Model Registry でモデルのバージョンと承認状態を管理できます。"
+    ],
+    [
+      "B",
+      "Model Registry で承認状態を管理し、Pipelines で準備から登録までの流れを自動化できます。"
+    ],
+    [
+      "C",
+      "要件③の Pipelines は正しいですが、Clarify はバイアスの検出と説明の機能で、特徴量の共有はできません。"
+    ],
+    [
+      "D",
+      "要件①の Feature Store は正しいですが、Ground Truth はラベル付けの機能で、承認管理は行いません。"
+    ],
+    [
+      "E",
+      "要件②の Model Registry は正しいですが、Amazon Macie は機密データを見つけるサービスで、流れの自動化はできません。"
+    ]
+  ],
+  "overlapWith": [
+    "aif-0041",
+    "aif-0266"
+  ],
+  "origin": {
+    "stock": "practice-35",
+    "originalId": "9"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Create, store, and share features with Feature Store",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html"
+      },
+      {
+        "label": "Model Registration Deployment with Model Registry",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html"
+      },
+      {
+        "label": "Pipelines",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html"
+      },
+      {
+        "label": "Amazon SageMaker AI Features（End of Support Notice）",
+        "url": "https://aws.amazon.com/sagemaker/ai/features/"
+      }
+    ],
+    "changes": ""
+  }
+}

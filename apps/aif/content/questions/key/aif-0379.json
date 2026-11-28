@@ -1,0 +1,21 @@
+{
+  "id": "aif-0379",
+  "answer": [
+    "A"
+  ],
+  "explanation": "リソースベースポリシーであるバケットポリシーに aws:SourceVpce 条件（どのVPCエンドポイント経由の要求かを判定する条件キー）を使った明示的な拒否を書けば、IAM権限を持つ利用者でも指定のエンドポイント以外からはアクセスできなくなります。S3 バケットにはセキュリティグループを関連付けられないため、この方法は使えません。ネットワークACLは社内VPCの中の通信を制御するだけで、VPC外のインターネット経由などからのアクセスを拒否できません。IAMポリシーの許可追加と周知では、他の経路からのアクセスを技術的に防げません。ポイント：経路で絞るなら「バケットポリシー＋aws:SourceVpce＋明示的な拒否」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H5-017"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Gateway endpoints for Amazon S3",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+      }
+    ],
+    "changes": ""
+  }
+}

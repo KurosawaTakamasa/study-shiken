@@ -1,0 +1,21 @@
+{
+  "id": "aif-0087",
+  "answer": [
+    "A"
+  ],
+  "explanation": "税額計算のように、正確で毎回同じ結果（決定的な出力）が求められる処理は、ルールに基づく従来のプログラムが適しています。生成AIは非決定性や不正確さという限界があり、厳密な計算を任せるのには向きません。temperature を上げるとさらにばらつきが増え、出力を確認せずに登録するのはリスクが高い運用です。拡散モデルは画像を作るもので、計算には使いません。ポイント：生成AIは「何にでも使う」のではなく、向き不向きを見極める。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-037"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Content Domain 2: Fundamentals of GenAI（AWS Certified AI Practitioner 試験ガイド）",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      }
+    ],
+    "changes": ""
+  }
+}

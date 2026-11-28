@@ -1,0 +1,25 @@
+{
+  "id": "aif-0093",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon Bedrock のプレイグラウンドは、コンソール上でモデルを選んでプロンプトを入力し、応答を確認できる機能です。コードを書かずに、モデルや推論パラメータを変えながら試せるため、モデル選定の初期検討に便利です。Guardrails は不適切な入出力を制御する機能、Agents は複数の手順のタスクを自動実行する機能、Knowledge Bases は RAG を構築する機能で、手軽な試行とは目的が異なります。ポイント：コードなしで「とりあえず試す」はプレイグラウンド。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-043"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon Bedrock FAQs（What is Amazon Bedrock Playground?）",
+        "url": "https://aws.amazon.com/bedrock/faqs/"
+      },
+      {
+        "label": "Get started in the Amazon Bedrock console",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started-console.html"
+      }
+    ],
+    "changes": ""
+  }
+}

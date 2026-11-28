@@ -1,0 +1,16 @@
+{
+  "id": "aif-0247",
+  "exam": "aif",
+  "domain": 5,
+  "topic": "Generative AI Security Scoping Matrix",
+  "level": "basic",
+  "status": "draft",
+  "question": "Generative AI Security Scoping Matrix について、スコープ1（コンシューマーアプリケーションの利用）からスコープ5（自己トレーニングモデルの構築）へと進むにつれて起こる変化として、最も適切なものはどれか。",
+  "choices": [
+    "利用者が管理すべき範囲は狭くなり、ほとんどの責任を提供者が負うようになる",
+    "どのスコープでも利用者と提供者の責任範囲は変わらない",
+    "スコープが上がるほど、データ保護やアクセス制御は不要になる",
+    "学習データやモデルなど、利用者が管理し責任を負う範囲が広くなる"
+  ],
+  "answerCount": 1
+}

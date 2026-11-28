@@ -1,0 +1,29 @@
+{
+  "id": "aif-0286",
+  "answer": [
+    "B"
+  ],
+  "explanation": "出力が毎回揺れるのは、LLM が確率に基づいて次のトークンを選ぶ非決定性（同じ入力でも出力が変わりうる性質）によるものです。temperature を低くすると確率の高いトークンが選ばれやすくなり、さらに出力形式と例（フューショット）をプロンプトで示すと書式もそろうため、学習やインフラ変更なしに揺れを抑えられます。プロビジョンドスループットは処理量を確保する購入オプションで、出力内容のばらつきには効果がなく、インフラ・契約の変更にもあたります。RAG は知識不足やハルシネーションへの対策で、分類結果や書式の揺れを抑える目的には合いません。コンテキストグラウンディングチェックは根拠のない回答を止める機能で、書式の揺れは防げません。ポイント：「毎回違う」は temperature とプロンプト、「事実と違う」は RAG やグラウンディングで抑える。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H2-010"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Inference request parameters and response fields for foundation models",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      },
+      {
+        "label": "Increase model invocation capacity with Provisioned Throughput in Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
+      },
+      {
+        "label": "Use contextual grounding check to filter hallucinations in responses",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+      }
+    ],
+    "changes": ""
+  }
+}

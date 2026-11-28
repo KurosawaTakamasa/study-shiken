@@ -1,0 +1,21 @@
+{
+  "id": "aif-0082",
+  "answer": [
+    "B"
+  ],
+  "explanation": "ユーザーあたり平均収益（ARPU：Average Revenue Per User）は、一定期間の総売上をユーザー数で割った値で、1人あたりの売上の変化を見るのに適しています。顧客生涯価値（CLV）は、顧客が取引期間全体を通じてもたらす価値の見込みで、期間ごとの1人あたり売上とは観点が異なります。コンバージョン率は購入などに至った割合、クロスドメイン性能はモデルがさまざまな分野で機能するかの指標です。ポイント：ARPU＝「一定期間の1人あたり売上」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-032"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Content Domain 2: Fundamentals of GenAI（AWS Certified AI Practitioner 試験ガイド）",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      }
+    ],
+    "changes": ""
+  }
+}

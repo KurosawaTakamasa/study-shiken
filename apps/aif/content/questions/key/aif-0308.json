@@ -1,0 +1,29 @@
+{
+  "id": "aif-0308",
+  "answer": [
+    "B"
+  ],
+  "explanation": "画像を直接入力でき、プロンプトの指示だけで項目を抽出できるマルチモーダルモデル（テキストや画像など複数の種類のデータを扱えるモデル）を、使った分だけ課金されるオンデマンドで呼び出す構成が、「画像入力」「追加学習なし」「固定費なし」をすべて満たします。テキスト専用モデルはそもそも画像を入力できず、ファインチューニング用のデータもないため条件を満たしません。プロビジョンドスループット（一定の処理能力を時間単位で予約購入する方式）は固定費が発生し、月数百件で変動が大きい負荷には割高です。画像生成モデルは画像を出力するモデルであり、画像から情報を読み取る用途ではありません。ポイント：『入力のモダリティ』→『学習の要否』→『課金方式』の順に条件を当てはめる。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-001"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Multimodal understanding（Amazon Nova ユーザーガイド）",
+        "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-multimodal-models.html"
+      },
+      {
+        "label": "Optimizing cost for using foundational models with Amazon Bedrock",
+        "url": "https://aws.amazon.com/blogs/aws-cloud-financial-management/optimizing-cost-for-using-foundational-models-with-amazon-bedrock/"
+      },
+      {
+        "label": "ADVCOST05-BP06 Use provisioned throughput for steady-state agents and on-demand pricing for variable workloads",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/advcost05-bp06.html"
+      }
+    ],
+    "changes": ""
+  }
+}

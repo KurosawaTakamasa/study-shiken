@@ -1,0 +1,29 @@
+{
+  "id": "aif-0210",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon SageMaker Model Cards は、モデルの意図した用途、リスク評価、学習の詳細、評価結果などを一つの文書として記録・共有できる機能で、モデルの透明性とガバナンス（組織的な管理）を支えます。AWS AI Service Cards は AWS が自社のAIサービスについて公開している資料で、自社開発モデルの記録には使いません。Model Monitor は本番モデルの監視、CloudTrail は AWS の API 操作の記録です。ポイント：「自分たちのモデルの説明書」は Model Cards。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D4-030"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon SageMaker Model Cards",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+      },
+      {
+        "label": "Introducing AWS AI Service Cards: A new resource to enhance transparency and advance responsible AI",
+        "url": "https://aws.amazon.com/blogs/machine-learning/introducing-aws-ai-service-cards-a-new-resource-to-enhance-transparency-and-advance-responsible-ai/"
+      },
+      {
+        "label": "Amazon SageMaker Model Monitor availability change",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "aif-0250",
+  "exam": "aif",
+  "domain": 5,
+  "topic": "データガバナンス戦略",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある保険会社は、AIを使った査定システムについて、規制当局から「操作の記録を残すこと」と「判断の根拠となったデータを改ざんできない形で一定期間保持すること」を求められている。これらの要件を満たすために組み合わせるべきものを2つ選べ。（2つ選択）",
+  "choices": [
+    "AWS CloudTrail でAPI操作の証跡を記録する",
+    "Amazon Inspector でデータの改ざんを防止する",
+    "Amazon S3 Object Lock で保持期間中のデータの削除・上書きを防ぐ",
+    "AWS Trusted Advisor で操作履歴を長期保存する",
+    "Amazon SageMaker JumpStart でデータの保持期間を設定する"
+  ],
+  "answerCount": 2
+}

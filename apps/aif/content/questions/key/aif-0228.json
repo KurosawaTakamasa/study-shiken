@@ -1,0 +1,21 @@
+{
+  "id": "aif-0228",
+  "answer": [
+    "B"
+  ],
+  "explanation": "データ品質評価とは、完全性（欠損がないか）、一意性（重複がないか）、正確性や形式の妥当性などをルールに沿って確認することです。品質の悪いデータからは良いモデルは作れない（Garbage in, garbage out）ため、学習前に継続的に評価する仕組みが重要です。インスタンスサイズの拡大は処理性能、別リージョンへのコピーは可用性の対策で、品質は改善しません。エポック数（学習の繰り返し回数）を増やしても誤ったデータは直りません。ポイント：「ゴミを入れればゴミが出る」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-013"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "AWS Glue Data Quality",
+        "url": "https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html"
+      }
+    ],
+    "changes": ""
+  }
+}

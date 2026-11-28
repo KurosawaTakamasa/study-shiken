@@ -1,0 +1,30 @@
+{
+  "id": "aif-0155",
+  "answer": [
+    "B",
+    "D"
+  ],
+  "explanation": "継続事前学習は、事前学習済みの基盤モデルに対し、業界文書や社内資料などラベルなしのドメイン固有データで追加の学習を行う手法です。これにより、特定分野の用語や知識に対するモデルの理解を深められます。ラベル付きデータを必須とするのはファインチューニングです。重みを更新しないのはプロンプトエンジニアリングや RAG です。ランダムな初期状態から学習するのはゼロからの事前学習です。ポイント：継続事前学習＝『ラベルなし×ドメイン知識』、ファインチューニング＝『ラベル付き×タスク適応』。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-045"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Customize models in Amazon Bedrock with your own data using fine-tuning and continued pre-training",
+        "url": "https://aws.amazon.com/blogs/aws/customize-models-in-amazon-bedrock-with-your-own-data-using-fine-tuning-and-continued-pre-training/"
+      },
+      {
+        "label": "Amazon Bedrock FAQs",
+        "url": "https://aws.amazon.com/bedrock/faqs/"
+      },
+      {
+        "label": "Advanced fine-tuning methods on Amazon SageMaker AI",
+        "url": "https://aws.amazon.com/blogs/machine-learning/advanced-fine-tuning-methods-on-amazon-sagemaker-ai/"
+      }
+    ],
+    "changes": ""
+  }
+}

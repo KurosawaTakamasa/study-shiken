@@ -1,0 +1,21 @@
+{
+  "id": "aif-0186",
+  "answer": [
+    "A"
+  ],
+  "explanation": "透明性（Transparency）は、関係者がAIシステムとの関わり方について十分な情報に基づいて判断できるようにすることです。AIが応答していることや、できること・できないことを明示するのはその代表例です。堅牢性は想定外の入力への強さ、制御性は人がAIの動作を監視・修正できること、持続可能性は環境負荷への配慮で、この取り組みの主目的とは異なります。ポイント：「AIを使っていることを伝える」は透明性。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D4-006"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Responsible AI – Building AI Responsibly – AWS",
+        "url": "https://aws.amazon.com/ai/responsible-ai/"
+      }
+    ],
+    "changes": ""
+  }
+}

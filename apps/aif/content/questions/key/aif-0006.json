@@ -1,0 +1,25 @@
+{
+  "id": "aif-0006",
+  "answer": [
+    "D"
+  ],
+  "explanation": "学習データでもテストデータでも精度が低いのは、モデルがデータの傾向を十分に捉えられていない過少学習（アンダーフィッティング）です。対策は、有用な特徴量（モデルに入力する手がかりとなる項目）を増やす、より複雑なモデルを使う、学習を十分に行うことです。正則化の強化や早期終了は過学習への対策で、過少学習をさらに悪化させるおそれがあります。データを減らすことも、学べる情報が減るため逆効果です。ポイント：過少学習はモデルが「単純すぎ」、過学習は「覚えすぎ」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-006"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is Overfitting?",
+        "url": "https://aws.amazon.com/what-is/overfitting/"
+      },
+      {
+        "label": "Model Fit: Underfitting vs. Overfitting",
+        "url": "https://docs.aws.amazon.com/machine-learning/latest/dg/model-fit-underfitting-vs-overfitting.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "aif-0008",
+  "answer": [
+    "A"
+  ],
+  "explanation": "正解ラベル付きのデータから、入力がどのカテゴリに属するかを予測するのは教師あり学習の「分類」です。迷惑メールか否かの2種類に分けるので二値分類になります。クラスタリングはラベルなしデータを似たもの同士でグループ分けする手法で、既知のラベルを予測するものではありません。回帰は価格や数量のような連続した数値を予測する手法です。強化学習は報酬をもとに行動を学ぶ方式で、このようなラベル付きデータの振り分けには使いません。ポイント：「カテゴリを当てる」は分類、「数値を当てる」は回帰。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-008"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Types of Algorithms",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-choose.html"
+      },
+      {
+        "label": "Supervised vs Unsupervised Learning",
+        "url": "https://aws.amazon.com/compare/the-difference-between-machine-learning-supervised-and-unsupervised/"
+      }
+    ],
+    "changes": ""
+  }
+}

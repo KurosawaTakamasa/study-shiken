@@ -1,0 +1,29 @@
+{
+  "id": "aif-0141",
+  "answer": [
+    "D"
+  ],
+  "explanation": "シングルショット（ワンショット）プロンプトは、入出力の例を1つだけ示して、同じパターンで処理させる手法です。定型フォーマットのように形式をそろえたい場合、1つの例でもモデルが形式を把握しやすくなります。ゼロショットは例を示さない手法、ネガティブプロンプトは出力に含めたくないものを指定する手法です。思考の連鎖（Chain-of-Thought）は途中の推論過程を段階的に書かせる手法で、例の数で決まる呼び名ではありません。ポイント：例1つ＝シングルショット。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-031"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Prompt engineering concepts",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html"
+      },
+      {
+        "label": "What Is Chain-of-Thought Prompting?",
+        "url": "https://aws.amazon.com/what-is/chain-of-thought-prompting/"
+      },
+      {
+        "label": "Amazon Nova Canvas prompting best practices",
+        "url": "https://docs.aws.amazon.com/nova/latest/userguide/prompting-image-generation.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "aif-0218",
+  "exam": "aif",
+  "domain": 5,
+  "topic": "AWS KMS カスタマーマネージドキー",
+  "level": "basic",
+  "status": "draft",
+  "question": "金融機関が Amazon SageMaker AI でモデルを学習させる。社内規程により、学習データとモデル成果物の暗号化に使う鍵について、キーポリシーの管理や無効化を自社で制御できる必要がある。最も適切なものはどれか。",
+  "choices": [
+    "AWS KMS のカスタマーマネージドキーを作成し、SageMaker AI のジョブで指定する",
+    "AWS マネージドキーをそのまま使い、鍵の管理はすべて AWS に任せる",
+    "AWS Secrets Manager に暗号化キーを保存して学習ジョブから読み込ませる",
+    "Amazon Macie を有効にして学習データとモデル成果物を暗号化させる"
+  ],
+  "answerCount": 1
+}

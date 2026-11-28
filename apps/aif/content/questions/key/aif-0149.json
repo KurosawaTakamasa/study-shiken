@@ -1,0 +1,21 @@
+{
+  "id": "aif-0149",
+  "answer": [
+    "C"
+  ],
+  "explanation": "ポイズニング（データポイズニング）は、学習データに悪意のあるデータや誤ったデータを紛れ込ませ、モデルの振る舞いを歪める攻撃です。対策として、データの出所の確認、キュレーション（データの選別・精査）、データガバナンスの徹底が重要です。プロンプトリークはプロンプト内容の漏えい、ジェイルブレイクは推論時に安全制約を回避させる攻撃です。ハイジャックは推論時の入力でモデル本来の目的を乗っ取る攻撃で、いずれも学習データの汚染ではありません。ポイント：ポイズニングは『学習データ』への攻撃。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-039"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Security considerations for data in generative AI",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-data-considerations-gen-ai/security.html"
+      }
+    ],
+    "changes": ""
+  }
+}

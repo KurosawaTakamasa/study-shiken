@@ -1,0 +1,16 @@
+{
+  "id": "aif-0391",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "Amazon Kendra と Amazon Lex の使い分け",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業は、SharePoint、Amazon S3、Confluence など複数の場所に分散した社内文書を、社員が自然な文章で質問して横断的に探せる社内検索の仕組みを作りたいと考えている。また、別のプロジェクトとして、予約の変更などを会話で受け付ける音声・チャットのボットも作りたいと考えている。それぞれに使う AWS サービスの組み合わせとして、最も適切なものはどれか。",
+  "choices": [
+    "社内横断検索に Amazon Kendra、対話ボットに Amazon Lex を使う。",
+    "社内横断検索に Amazon Lex、対話ボットに Amazon Personalize を使う。",
+    "社内横断検索に Amazon Rekognition、対話ボットに Amazon Textract を使う。",
+    "社内横断検索に Amazon Forecast、対話ボットに Amazon Polly を使う。"
+  ],
+  "answerCount": 1
+}

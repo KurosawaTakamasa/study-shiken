@@ -1,0 +1,25 @@
+{
+  "id": "aif-0172",
+  "answer": [
+    "A"
+  ],
+  "explanation": "BERTScore は、文中の単語を BERT などの言語モデルで埋め込みベクトルに変換し、その類似度で生成文と参照文を比較するため、言い換えや同義語も同じ意味として評価しやすい指標です。BLEU や ROUGE は単語の表面的な一致を中心に測るため、言い換えに弱い面があります。正解率や分類用の F1 スコアは、ラベルを当てる分類タスクの指標です。ポイント：『言い換えに強い』のは埋め込みベースの BERTScore。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-062"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Evaluate the text summarization capabilities of LLMs for enhanced decision-making on AWS",
+        "url": "https://aws.amazon.com/blogs/machine-learning/evaluate-the-text-summarization-capabilities-of-llms-for-enhanced-decision-making-on-aws/"
+      },
+      {
+        "label": "Layer 2: Approved set of foundation models and tools (AWS Prescriptive Guidance)",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-enterprise-ready-gen-ai-platform/model.html"
+      }
+    ],
+    "changes": ""
+  }
+}

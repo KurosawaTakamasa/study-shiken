@@ -1,0 +1,29 @@
+{
+  "id": "aif-0378",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Secrets Manager は Aurora などのパスワードを自動ローテーションでき、カスタマーマネージドキーで暗号化すればキーポリシーで復号できるロールを限定でき、KMSの使用は CloudTrail に記録されるため3条件を満たします。KMS は鍵を管理するサービスで、パスワードなどのシークレットを保存して取り出す仕組みではなく、自動ローテーションもできません。AWSマネージドキーはキーポリシーを利用者が変更できないため(2)を満たしません。Parameter Store の String パラメータは暗号化されず、自動ローテーションの機能もありません。ポイント：シークレットの保管と自動入れ替え＝Secrets Manager、鍵の使い手を絞る＝カスタマーマネージドキーのキーポリシー。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H5-016"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Secret encryption and decryption in AWS Secrets Manager",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/security-encryption.html"
+      },
+      {
+        "label": "AWS Secrets Manager best practices",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html"
+      },
+      {
+        "label": "AWS KMS encryption for AWS Systems Manager Parameter Store SecureString parameters",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/secure-string-parameter-kms-encryption.html"
+      }
+    ],
+    "changes": ""
+  }
+}

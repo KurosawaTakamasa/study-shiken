@@ -1,0 +1,37 @@
+{
+  "id": "aif-0204",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon SageMaker Clarify は、学習前のデータに含まれるバイアス（クラスの不均衡やラベルの比率の差など）と、学習後のモデルの予測に含まれるバイアスを、さまざまな指標で検出できます。この問題は学習前のデータの偏りの確認なので Clarify が適切です。なお、2026年11月時点で Clarify は新規のお客様の受け付けを終了しています（既存のお客様は引き続き利用できます）が、AWS でバイアスを検出・説明する代表的なサービスとして理解しておきましょう。Model Monitor は本番運用中のモデルを継続的に監視するサービス、A2I は人によるレビューの仕組み、Ground Truth はデータにラベルを付けるサービスです。ポイント：バイアスの「検出」と「説明」は Clarify。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D4-024"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon SageMaker AI FAQs",
+        "url": "https://aws.amazon.com/sagemaker/ai/faqs/"
+      },
+      {
+        "label": "Clarify availability change",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
+      },
+      {
+        "label": "Amazon SageMaker Model Monitor availability change",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+      },
+      {
+        "label": "Using Amazon Augmented AI for Human Review",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html"
+      },
+      {
+        "label": "Ground Truth streaming labeling jobs",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-streaming-labeling-job.html"
+      }
+    ],
+    "changes": "解説に、2026年11月時点でAmazon SageMaker Clarifyが新規のお客様の受け付けを終了していること（既存のお客様は利用を継続できる）を1文追記した。"
+  }
+}

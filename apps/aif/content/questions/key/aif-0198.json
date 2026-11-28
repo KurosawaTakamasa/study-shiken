@@ -1,0 +1,21 @@
+{
+  "id": "aif-0198",
+  "answer": [
+    "D"
+  ],
+  "explanation": "キュレーションされたデータソースとは、信頼できる出所から集められ、品質や正確さが確認・整理されたデータのことです。医療のように誤りが重大な結果につながる分野では、量よりもデータの信頼性が重要です。Web や SNS から無作為に集めた文章には、誤情報や偏見、著作権の問題が含まれるおそれがあります。出所の確認を省略すると、品質も権利関係も保証できません。ポイント：責任あるデータは「量より出所と品質」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D4-018"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Pre-training Data Bias（Amazon SageMaker Clarify）",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html"
+      }
+    ],
+    "changes": ""
+  }
+}

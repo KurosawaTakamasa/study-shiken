@@ -1,0 +1,66 @@
+{
+  "id": "aif-0388",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon SageMaker Ground Truth は、学習データにラベルを付ける作業（アノテーション）を管理する機能です。社内の従業員などで作るプライベートな作業チームや、AWS Marketplace で選べる外部の委託先（ベンダー）に作業を割り当てられ、人が付けたラベルから学んだモデルで一部を自動でラベル付けすることもできます。バウンディングボックスのような画像の物体の位置のラベル付けにも対応しています。Amazon Rekognition は学習済みのモデルで画像や動画を分析するサービスで、自社用の学習データを作る作業を管理するものではありません。Amazon SageMaker Model Cards はモデルの用途や評価結果を文書にまとめる機能です。Amazon Textract は文書からテキストや表を取り出すサービスです。なお、SageMaker Ground Truth は2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。ポイント：人手と自動を組み合わせて学習データにラベルを付けるなら SageMaker Ground Truth。",
+  "choiceNotes": [
+    [
+      "A",
+      "学習済みのモデルで画像や動画を分析するサービスで、学習データのラベル付けの作業を管理するものではありません。"
+    ],
+    [
+      "B",
+      "人の作業者への割り当てと、機械学習による自動ラベル付けを組み合わせて、学習データを作成できる機能です。"
+    ],
+    [
+      "C",
+      "モデルの用途や評価結果などを文書にまとめる機能で、ラベル付けは行いません。"
+    ],
+    [
+      "D",
+      "文書からテキスト・表・フォームを取り出すサービスで、画像へのラベル付けは行いません。"
+    ]
+  ],
+  "overlapWith": [
+    "aif-0037"
+  ],
+  "origin": {
+    "stock": "practice-35",
+    "originalId": "8"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Training data labeling using humans with Amazon SageMaker Ground Truth",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+      },
+      {
+        "label": "Workforces",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-workforce-management.html"
+      },
+      {
+        "label": "Built-in Task Types",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-task-types.html"
+      },
+      {
+        "label": "Automate data labeling",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms-automated-labeling.html"
+      },
+      {
+        "label": "Amazon SageMaker Model Cards",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+      },
+      {
+        "label": "What is Amazon Textract?",
+        "url": "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+      },
+      {
+        "label": "Amazon SageMaker AI Features（End of Support Notice）",
+        "url": "https://aws.amazon.com/sagemaker/ai/features/"
+      }
+    ],
+    "changes": "作業者の選択肢から、公式ドキュメントに載らなくなった Amazon Mechanical Turk を外し、社内のプライベートな作業チームと外部のベンダーに直した。Ground Truth が2026年7月30日から新規の利用者を受け付けていないことの注記を足した。"
+  }
+}

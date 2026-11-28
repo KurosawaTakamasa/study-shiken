@@ -1,0 +1,25 @@
+{
+  "id": "aif-0156",
+  "answer": [
+    "D"
+  ],
+  "explanation": "インストラクションチューニングは、指示（instruction）と望ましい応答のペアでモデルをファインチューニングし、人間の指示に適切に従う能力を高める手法です。チャット型の生成AIが自然に指示に応じられるのは、この学習によるところが大きいです。継続事前学習はラベルなしのドメインデータで知識を補う手法です。RAG は検索した資料をプロンプトに加える仕組みで、モデルに指示への従い方を学習させるものではありません。データポイズニングは学習データを汚染する攻撃です。ポイント：『指示に従う力』を育てるのがインストラクションチューニング。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-046"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon Nova customization on SageMaker Training Jobs",
+        "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/nova-model-training-job.html"
+      },
+      {
+        "label": "Building generative AI applications for your startup, part 1",
+        "url": "https://aws.amazon.com/blogs/startups/building-generative-ai-applications-for-your-startup-part-1/"
+      }
+    ],
+    "changes": ""
+  }
+}

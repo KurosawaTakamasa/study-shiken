@@ -1,0 +1,41 @@
+{
+  "id": "aif-0218",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS KMS（Key Management Service：暗号化キーを作成・管理するサービス）のカスタマーマネージドキーは、キーポリシーの編集や無効化・削除予定の設定などを利用者自身が制御できます。AWS マネージドキーは手軽ですが、キーポリシーを利用者が変更することはできません。Secrets Manager はパスワードやAPIキーなどの秘密情報を保管するサービスで、データの暗号化キー管理の主役ではありません。Macie は機密データの検出サービスで、暗号化は行いません。ポイント：「鍵を自分で制御したい」→カスタマーマネージドキー。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-003"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Change a key policy",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying.html"
+      },
+      {
+        "label": "AWS Key Management Service FAQs",
+        "url": "https://aws.amazon.com/kms/faqs/"
+      },
+      {
+        "label": "Protect Data at Rest Using Encryption（Amazon SageMaker AI）",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/encryption-at-rest.html"
+      },
+      {
+        "label": "Amazon SageMaker AI FAQs",
+        "url": "https://aws.amazon.com/sagemaker/ai/faqs/"
+      },
+      {
+        "label": "What is AWS Secrets Manager?",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+      },
+      {
+        "label": "What is Amazon Macie?",
+        "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      }
+    ],
+    "changes": ""
+  }
+}

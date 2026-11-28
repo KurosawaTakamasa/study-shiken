@@ -1,0 +1,33 @@
+{
+  "id": "aif-0025",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Amazon Transcribe は、音声をテキストに変換する自動音声認識（ASR）のサービスで、録音ファイルの書き起こしやリアルタイムの文字起こしに使えます。Amazon Polly はその逆で、テキストを音声に変換するサービスです。Amazon Comprehend はテキストの分析を行うサービスで、音声を直接扱うことはできません。Amazon Lex は会話型のチャットボットを作るサービスで、録音済み音声の一括書き起こしには向きません。ポイント：Transcribe＝音声→文字、Polly＝文字→音声。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-025"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is Amazon Transcribe?",
+        "url": "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html"
+      },
+      {
+        "label": "Amazon Polly FAQs",
+        "url": "https://aws.amazon.com/polly/faqs"
+      },
+      {
+        "label": "What is Amazon Comprehend?",
+        "url": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+      },
+      {
+        "label": "What is Amazon Lex V2?",
+        "url": "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+      }
+    ],
+    "changes": ""
+  }
+}

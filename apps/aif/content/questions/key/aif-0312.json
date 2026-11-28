@@ -1,0 +1,25 @@
+{
+  "id": "aif-0312",
+  "answer": [
+    "C"
+  ],
+  "explanation": "①の途中で終わる症状は、出力が最大トークン長（生成できるトークン数の上限）に達して打ち切られている典型的なサインなので、上限を大きくします。②の余計な続きは、終わりの目印である </result> をストップシーケンス（この文字列が出たら生成を止める設定）に指定すれば、そこで生成が止まります（多くのモデルでは、ストップシーケンス自体は出力に含まれないため、必要ならアプリ側で補います）。temperature や top_k はトークンの選び方のランダム性を変えるだけで、打ち切りや余計な続きは解決しません。最大トークン長を小さくすると①がさらに悪化します。temperature を 0 にしても出力が固定されるだけで、どちらの症状も残ります。ポイント：『途中で切れる＝最大トークン長』『余計に続く＝ストップシーケンス』。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-005"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Influence response generation with inference parameters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      },
+      {
+        "label": "How do I improve Amazon Bedrock performance and response times when I process and retrieve large scale data?",
+        "url": "https://repost.aws/knowledge-center/bedrock-improve-performance-latency"
+      }
+    ],
+    "changes": "解説に、多くのモデルではストップシーケンス自体は出力に含まれない旨を補足"
+  }
+}

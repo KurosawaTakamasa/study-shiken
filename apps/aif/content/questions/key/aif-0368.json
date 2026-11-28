@@ -1,0 +1,25 @@
+{
+  "id": "aif-0368",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS Artifact では AWS のコンプライアンスレポートの入手だけでなく、BAA などの契約（Artifact Agreements）の確認と締結をセルフサービスで行えます。Trusted Advisor のセキュリティチェックには、ルートユーザーのMFAやS3バケットの公開設定など基本的な推奨事項が含まれており、追加の準備なしにすぐ確認できます。Audit Manager は自社環境の監査証拠を集めるサービスで、AWS との契約手続きはできないため(1)を満たしません。Inspector は脆弱性スキャンのサービスで、MFA 設定などの推奨事項を確認するものではありません。Config でもルールを作れば評価できますが、ルールの準備が必要で(1)も満たしません。ポイント：AWSとの契約・AWS自身の監査報告書＝Artifact、自社の証拠収集＝Audit Manager。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H5-006"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "AWS Artifact FAQ",
+        "url": "https://aws.amazon.com/artifact/faq/"
+      },
+      {
+        "label": "AWS Premium Support FAQs",
+        "url": "https://aws.amazon.com/premiumsupport/faqs/"
+      }
+    ],
+    "changes": "解説の Trusted Advisor の例から、基本の（無料の）チェックに含まれない「公開されたアクセスキー」を外し、S3バケットの公開設定に替えた。"
+  }
+}

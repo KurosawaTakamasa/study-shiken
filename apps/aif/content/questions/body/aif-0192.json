@@ -1,0 +1,16 @@
+{
+  "id": "aif-0192",
+  "exam": "aif",
+  "domain": 4,
+  "topic": "コンテキストグラウンディングチェック",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業が、社内規程の文書を参照して回答する RAG 型のQ&Aシステムを Amazon Bedrock で構築した。参照文書に根拠のない回答や、質問と関係のない回答を検出して利用者に表示しないようにしたい。最も適切な機能はどれか。",
+  "choices": [
+    "Amazon Bedrock のプロビジョンドスループット（処理能力の予約）",
+    "Amazon Bedrock Guardrails のコンテキストグラウンディングチェック",
+    "Amazon Bedrock Guardrails のカスタムワードフィルター（禁止語句）",
+    "Amazon SageMaker Clarify のバイアス指標による公平性評価"
+  ],
+  "answerCount": 1
+}

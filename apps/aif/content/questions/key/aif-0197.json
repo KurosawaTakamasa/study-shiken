@@ -1,0 +1,21 @@
+{
+  "id": "aif-0197",
+  "answer": [
+    "C"
+  ],
+  "explanation": "特定の話者で精度が低いのは、学習データの包摂性・多様性（さまざまな属性の人々を十分に含んでいること）が不足しているためと考えられます。多様な地域や年齢の話者のデータを加えることで、幅広い利用者に対して公平に機能するモデルに近づきます。同じデータで学習を続けても偏りは解消されず、インスタンスの変更は処理性能の話です。評価データから除外すると問題が見えなくなるだけで、解決になりません。ポイント：「特定の人たちで精度が低い」→ データの多様性を確保する。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D4-017"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Pre-training Data Bias（Amazon SageMaker Clarify）",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html"
+      }
+    ],
+    "changes": ""
+  }
+}

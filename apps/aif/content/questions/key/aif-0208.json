@@ -1,0 +1,30 @@
+{
+  "id": "aif-0208",
+  "answer": [
+    "A",
+    "D"
+  ],
+  "explanation": "Amazon SageMaker Model Cards は、自社で作ったモデルの意図した用途、リスク評価、学習の詳細、評価結果などを記録・共有するための機能です。AWS AI Service Cards は、AWS が自社のAIサービスについて、想定ユースケース、制限事項、責任あるAIの設計上の考慮事項などを公開している資料です。Trusted Advisor はAWS環境のベストプラクティス点検、Inspector は脆弱性スキャン、Cost Explorer はコスト分析のサービスです。ポイント：自社モデルは Model Cards、AWSのサービスは AI Service Cards。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D4-028"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon SageMaker Model Cards",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+      },
+      {
+        "label": "Introducing AWS AI Service Cards: A new resource to enhance transparency and advance responsible AI",
+        "url": "https://aws.amazon.com/blogs/machine-learning/introducing-aws-ai-service-cards-a-new-resource-to-enhance-transparency-and-advance-responsible-ai/"
+      },
+      {
+        "label": "RAIGT01-BP02 Create a system card that communicates intended usage and limitations",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01-bp02.html"
+      }
+    ],
+    "changes": ""
+  }
+}

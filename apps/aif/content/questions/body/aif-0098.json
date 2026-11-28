@@ -1,0 +1,16 @@
+{
+  "id": "aif-0098",
+  "exam": "aif",
+  "domain": 2,
+  "topic": "Amazon Q Business",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業が、Amazon S3 や SharePoint、Confluence などに分散した社内文書をもとに、従業員の質問に回答したり文書を要約したりする生成AIアシスタントを、フルマネージドで導入したいと考えている。最も適切なサービスはどれか。",
+  "choices": [
+    "Amazon Q Developer",
+    "Amazon Q Business",
+    "Amazon Lex",
+    "Amazon Polly"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,29 @@
+{
+  "id": "aif-0162",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon SageMaker Ground Truth は、データへのラベル付け（アノテーション）を人間の作業者と組み合わせて効率的に行うためのサービスで、社内の作業者や外部の作業者を活用できます。ラベル付きデータはファインチューニングの品質を左右する重要な要素です。Bedrock Knowledge Bases は RAG（検索拡張生成：外部の資料を検索して回答に使う仕組み）の機能、SageMaker Model Monitor は本番環境のモデルの品質の変化を監視する機能、SageMaker Clarify はデータやモデルのバイアス（偏り）を検出・説明する機能で、いずれも人手のラベル付け作業を管理するものではありません。なお、2026年7月30日から Ground Truth・Model Monitor・Clarify は新しい利用者の受け付けを終了しています（すでに使っている利用者は引き続き使えます）。試験では各サービスの役割の違いとして押さえておきましょう。ポイント：ラベル付け＝Ground Truth。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-052"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Training data labeling using humans with Amazon SageMaker Ground Truth",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+      },
+      {
+        "label": "AWS Service Availability Updates (Jun 30, 2026)",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+      },
+      {
+        "label": "Clarify availability change",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
+      }
+    ],
+    "changes": "Ground Truth・Model Monitor・Clarify が2026年7月30日から新規受付を終了したことを解説に追記"
+  }
+}

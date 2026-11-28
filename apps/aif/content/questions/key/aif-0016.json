@@ -1,0 +1,29 @@
+{
+  "id": "aif-0016",
+  "answer": [
+    "D"
+  ],
+  "explanation": "大量のデータにまとめて予測を行い、即時の応答が不要な場合はバッチ推論が適しています。SageMaker AI のバッチ変換は、Amazon S3 に置いたデータセット全体に対して推論を実行し、処理が終わればインスタンスを停止するため、常時稼働のコストがかかりません。リアルタイム推論エンドポイントは低遅延の応答が必要な場面向けで、常時稼働させると夜間以外も費用が発生します。サーバーレス推論や非同期推論は、500万件を1件ずつ送る使い方では非効率です。ポイント：「まとめて・定期的に・即時応答不要」はバッチ推論。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-016"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Inference options in Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html"
+      },
+      {
+        "label": "Model Hosting FAQs",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/hosting-faqs.html"
+      },
+      {
+        "label": "Associating prediction results with input data using Amazon SageMaker Batch Transform",
+        "url": "https://aws.amazon.com/blogs/machine-learning/associating-prediction-results-with-input-data-using-amazon-sagemaker-batch-transform/"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "aif-0258",
+  "answer": [
+    "B"
+  ],
+  "explanation": "機械学習はデータから規則性を学ぶため、十分な量と質のデータがない段階では高精度な予測は期待できず、まず人の判断やルールで運用しながら学習に使えるデータをためるのが現実的です。Canvas のようなノーコードの自動ML（AutoML）でも、データ不足そのものは解決できません。少ないデータで層を増やして長く学習させると、学習データを丸暗記する過学習が起きやすくなります。数週間分のデータに誤差が最小になるよう調整するのも、そのデータに過剰に合わせるだけで、未知の期間への精度は保証されません。ポイント：「データがない」はツールやチューニングでは埋められない。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H1-008"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon SageMaker Canvas",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas.html"
+      },
+      {
+        "label": "What is machine learning? - AWS",
+        "url": "https://aws.amazon.com/what-is/machine-learning/"
+      }
+    ],
+    "changes": ""
+  }
+}

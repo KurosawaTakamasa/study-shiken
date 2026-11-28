@@ -1,0 +1,16 @@
+{
+  "id": "aif-0101",
+  "exam": "aif",
+  "domain": 2,
+  "topic": "Amazon Q in QuickSight",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業の営業マネージャーが、「先月の地域別売上を前年と比べて」のように自然な文章で質問するだけで、グラフやダッシュボード、データの要約を作成したいと考えている。最も適切なものはどれか。",
+  "choices": [
+    "Amazon Athena",
+    "Amazon Q Developer",
+    "Amazon Bedrock Agents",
+    "Amazon Q in QuickSight"
+  ],
+  "answerCount": 1
+}

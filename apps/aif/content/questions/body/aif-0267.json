@@ -1,0 +1,16 @@
+{
+  "id": "aif-0267",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "SageMaker Model Monitor（データ品質の監視）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある不動産会社は、物件価格の予測モデルを SageMaker AI のリアルタイムエンドポイントで運用している。本番で受け取る入力データの統計的な性質（各項目の平均や分布、欠損の割合など）が学習時のデータから大きく変わったときに、人手で確認しなくても定期的に検知してアラートを出したい。最も適切なものはどれか。",
+  "choices": [
+    "SageMaker Clarify で、学習前のデータのバイアスを一度だけ分析する",
+    "SageMaker Model Monitor で、学習時の基準値と定期的に比較させる",
+    "Amazon CloudWatch で、エンドポイントの CPU 使用率と遅延を監視する",
+    "AWS CloudTrail で、エンドポイントへの API 呼び出しを記録して確認する"
+  ],
+  "answerCount": 1
+}

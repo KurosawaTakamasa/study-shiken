@@ -1,0 +1,46 @@
+{
+  "id": "aif-0393",
+  "answer": [
+    "A"
+  ],
+  "explanation": "K-means は、ラベルのないデータを似たもの同士で指定した数のグループに分ける、教師なし学習（正解ラベルを使わない学習）のクラスタリングの代表的な手法です。主成分分析（PCA）は、データの情報をなるべく保ちながら特徴量の数を減らす次元削減の代表的な手法で、多くの特徴量を2〜3個にまとめて図にするときに使われます。線形回帰は数値の予測、ロジスティック回帰は分類に使う教師あり学習で、どちらも正解ラベルが必要です。ランダムフォレストや XGBoost は決定木（条件の分岐を重ねて判断するモデル）を組み合わせた教師あり学習の手法で、グループ分けや次元削減のための手法ではありません。強化学習は報酬をもとに行動を学ぶ枠組み、BERTScore は生成した文章と参照の文章の意味の近さを測る評価指標です。ポイント：ラベルなしのグループ分けは K-means、特徴量の削減は PCA。",
+  "choiceNotes": [
+    [
+      "A",
+      "K-means はラベルのないデータをグループに分けるクラスタリング、PCA は情報をなるべく保ちながら特徴量を減らす次元削減の手法です。"
+    ],
+    [
+      "B",
+      "線形回帰は数値の予測、ロジスティック回帰は分類に使う教師あり学習で、どちらも正解ラベルが必要です。"
+    ],
+    [
+      "C",
+      "ランダムフォレストや XGBoost は決定木をもとにした教師あり学習（分類・回帰）の手法です。"
+    ],
+    [
+      "D",
+      "強化学習は報酬をもとに行動を学ぶ枠組み、BERTScore は文章の意味の近さを測る評価指標で、どちらも要件に合いません。"
+    ]
+  ],
+  "overlapWith": [
+    "aif-0010"
+  ],
+  "origin": {
+    "stock": "practice-35",
+    "originalId": "13"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Unsupervised Built-in SageMaker AI Algorithms",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/algorithms-unsupervised.html"
+      },
+      {
+        "label": "How K-Means Clustering Works",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/algo-kmeans-tech-notes.html"
+      }
+    ],
+    "changes": ""
+  }
+}

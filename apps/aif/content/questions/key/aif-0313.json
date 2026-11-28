@@ -1,0 +1,21 @@
+{
+  "id": "aif-0313",
+  "answer": [
+    "B"
+  ],
+  "explanation": "ROUGE と BLEU は参照文との単語・n-gram（連続する語のまとまり）の重なりを、BERTScore は埋め込みによる意味の近さを測る指標で、どれも「参照にどれだけ似ているか」を見るため、文の大半が同じで数値が1か所違うだけの要約にも高いスコアを付けてしまいます。原文と要約を評価用の別モデルに渡して事実の一致を観点に採点させる LLM-as-a-judge（基盤モデルを評価者として使う方式）なら、人手をかけずに数値の食い違いを捉えられます。BLEU も n-gram の一致に基づく指標（主に翻訳の評価に使う）で、1語の違いはスコアをわずかに下げるだけです。BERTScore は言い換えを正しく評価できる反面、文全体の意味の近さを測るため、数値が1か所違うだけではスコアがほとんど下がりません。担当者が全件を確認する方法は確実ですが、「人手をかけずに自動で」という条件を満たしません。ポイント：ROUGE・BLEU・BERTScore は『参照との類似度』であり、事実の正しさは測れない。事実性は LLM-as-a-judge や人による評価で確かめる。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-006"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Evaluate model performance using another LLM as a judge",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html"
+      }
+    ],
+    "changes": ""
+  }
+}

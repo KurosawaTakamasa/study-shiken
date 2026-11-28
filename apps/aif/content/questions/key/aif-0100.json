@@ -1,0 +1,26 @@
+{
+  "id": "aif-0100",
+  "answer": [
+    "B",
+    "D"
+  ],
+  "explanation": "AWS のマネージドサービスを使うと、インフラの構築や管理を AWS に任せられるため、参入障壁が低く、市場投入までの時間を短縮できます。また、使った分だけ支払う従量課金により、初期投資を抑えてコスト効率よく始められます。一方、生成AIの出力の正確さは保証されず、責任共有モデルでもデータやアクセス管理は利用者の責任として残ります。応答速度も構成次第で、必ず速くなるわけではありません。ポイント：AWS の利点は「早く・安く・安全に始められる」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-050"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Content Domain 2: Fundamentals of GenAI（AIF-C01 試験ガイド）",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      },
+      {
+        "label": "What's the Difference Between Amazon Bedrock and Amazon SageMaker AI?",
+        "url": "https://aws.amazon.com/compare/bedrock-and-sagemaker/"
+      }
+    ],
+    "changes": ""
+  }
+}

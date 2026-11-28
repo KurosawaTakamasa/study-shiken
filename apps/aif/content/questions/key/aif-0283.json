@@ -1,0 +1,21 @@
+{
+  "id": "aif-0283",
+  "answer": [
+    "A"
+  ],
+  "explanation": "マルチモーダル埋め込みモデル（例：Amazon Titan Multimodal Embeddings）は、画像と文章を同じベクトル空間に変換するため、文章の検索語と意味が近い画像を、タグなしで類似度により探せます。テキスト専用の埋め込みモデルは画像の中身を読めず、ファイル名に色や種類が書かれていなければ検索できません。拡散モデルで新しく作った画像は既存の商品画像とデータとして一致しないため、検索の方法として成り立ちません。LLM を文章でファインチューニングしても画像の中身は見えず、学習の手間もかかります。ポイント：「文章で画像を探す」＝画像と文章を同じ空間に置くマルチモーダル埋め込み。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H2-007"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon Titan Multimodal Embeddings G1 model",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/titan-multiemb-models.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "aif-0251",
+  "answer": [
+    "B"
+  ],
+  "explanation": "隠した部分の元の画素はデータ自体から得られるため、人手のラベルなしで「正解」を自動的に作って学習できます。これが自己教師あり学習で、LLMの事前学習で次のトークンを予測するのと同じ考え方です。半教師あり学習はラベル付きとラベルなしのデータを組み合わせますが、この段階ではラベルを一切使っていないため条件に合いません。クラスタリングは何かを予測するタスクを持たず、データをグループ分けするだけです。強化学習は環境の中で行動して報酬を得る枠組みで、固定されたデータの復元とは異なります。ポイント：「データの一部から残りを当てる」＝ラベルを自作する自己教師あり学習。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H1-001"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is self-supervised learning? - AWS",
+        "url": "https://aws.amazon.com/what-is/self-supervised-learning/"
+      },
+      {
+        "label": "What is machine learning? - AWS",
+        "url": "https://aws.amazon.com/what-is/machine-learning/"
+      }
+    ],
+    "changes": ""
+  }
+}

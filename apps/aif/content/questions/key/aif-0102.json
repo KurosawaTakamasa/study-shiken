@@ -1,0 +1,25 @@
+{
+  "id": "aif-0102",
+  "answer": [
+    "C"
+  ],
+  "explanation": "責任共有モデルでは、AWS がクラウド「の」セキュリティ（物理設備、ハードウェア、マネージドサービス自体の運用など）を担い、顧客はクラウド「における」セキュリティ（IAM による権限設定、データの管理や暗号化の設定、アプリの使い方など）を担います。Bedrock のようなマネージドサービスでは AWS の担う範囲が広くなりますが、誰にどの操作を許可するか、どのデータを入力するかは顧客の責任です。物理サーバー、サービスのパッチ、データセンターの物理セキュリティは AWS の責任です。ポイント：「設定とデータ」は利用者の責任。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-052"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Shared Responsibility Model",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      },
+      {
+        "label": "Incident response in Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/security-incident-response.html"
+      }
+    ],
+    "changes": ""
+  }
+}

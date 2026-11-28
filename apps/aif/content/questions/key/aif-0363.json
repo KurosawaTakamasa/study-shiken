@@ -1,0 +1,33 @@
+{
+  "id": "aif-0363",
+  "answer": [
+    "C"
+  ],
+  "explanation": "VPCインターフェイスエンドポイント（AWS PrivateLink：VPC内からAWSサービスへ私設の経路でつなぐ仕組み）を使えば通信はインターネットに出ず、カスタマーマネージドキーなら自社でキーポリシーやローテーションを管理でき、Secrets Manager はシークレットの自動ローテーションに対応するため3条件をすべて満たします。NATゲートウェイ経由はインターネット側の経路を使うため(1)を満たしません。AWSマネージドキーはキーポリシーを利用者が編集できず、ローテーションの設定も変えられないため(2)を満たしません。KMSで暗号化して環境変数に置く方法は保管はできても自動ローテーションの仕組みがないため(3)を満たしません。ポイント：閉域＝PrivateLink、鍵を自社管理＝カスタマーマネージドキー、秘密情報の自動入れ替え＝Secrets Manager。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H5-001"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Use interface VPC endpoints (AWS PrivateLink) to create a private connection between your VPC and Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html"
+      },
+      {
+        "label": "Encryption of knowledge base resources - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/encryption-kb.html"
+      },
+      {
+        "label": "AWS KMS keys - AWS Key Management Service",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+      },
+      {
+        "label": "Rotation by Lambda function - AWS Secrets Manager",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_lambda.html"
+      }
+    ],
+    "changes": "解説で、AWSマネージドキーはローテーションの設定も利用者が変えられないことを補った。"
+  }
+}

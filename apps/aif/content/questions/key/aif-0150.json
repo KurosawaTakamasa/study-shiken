@@ -1,0 +1,25 @@
+{
+  "id": "aif-0150",
+  "answer": [
+    "B"
+  ],
+  "explanation": "プロンプトリークは、システムプロンプト（開発者があらかじめ設定した指示）などの非公開情報が、ユーザーへの出力として漏えいするリスクです。対策として、システムプロンプトに機密情報を書かない、出力をフィルタリングする、Guardrails のプロンプト攻撃フィルター（プロンプトリークの検出は Standard 階層のみ）を使うなどがあります。ハルシネーションは誤情報の生成、バイアスは出力の偏り、過学習は学習データへの過剰適合で、いずれも今回の現象とは異なります。ポイント：『プロンプトそのものが漏れる』のがプロンプトリーク。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-040"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Detect prompt attacks with Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+      },
+      {
+        "label": "Designing for the inevitable: System prompt leakage and mitigations in generative AI applications",
+        "url": "https://aws.amazon.com/blogs/security/designing-for-the-inevitable-system-prompt-leakage-and-mitigations-in-generative-ai-applications/"
+      }
+    ],
+    "changes": "解説に、Guardrails のプロンプト攻撃フィルターのプロンプトリーク検出は Standard 階層のみであることを補った。"
+  }
+}

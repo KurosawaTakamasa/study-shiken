@@ -1,0 +1,50 @@
+{
+  "id": "aif-0400",
+  "answer": [
+    "B"
+  ],
+  "explanation": "プロンプトの中に複数の入出力の例を示して、モデルに出力の形式やパターンをまねさせる手法がフューショットプロンプティングです。モデルの重み（学習で決まる内部の値）は変わらないため、ファインチューニングなしで独自の形式に近づけられます。ゼロショットプロンプティングは例を1つも示さずに指示だけで回答させる手法で、独自の形式を正確に再現させるのは難しくなりがちです。ネガティブプロンプティングは出力に含めたくない要素を指定する手法です。継続的な事前トレーニングはラベルのないデータでモデルの重みを更新する学習で、プロンプトの工夫ではありません。ポイント：例が0個ならゼロショット、1個ならワンショット、数個ならフューショット。",
+  "choiceNotes": [
+    [
+      "A",
+      "ゼロショットプロンプティングは例を示さずに指示だけで回答させる手法で、独自の形式を正確に守らせるのは難しくなりがちです。"
+    ],
+    [
+      "B",
+      "正解。プロンプトに複数の入出力の例を含めることで、追加の学習なしに出力の形式やパターンをモデルに示せます。"
+    ],
+    [
+      "C",
+      "ネガティブプロンプティングは出力に含めたくない要素を指定する手法で、入出力の例を示す手法ではありません。"
+    ],
+    [
+      "D",
+      "継続的な事前トレーニングはモデルの重みを更新する学習で、プロンプトの工夫ではありません。"
+    ]
+  ],
+  "origin": {
+    "stock": "practice-35",
+    "originalId": "20"
+  },
+  "overlapWith": [
+    "aif-0142"
+  ],
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Best practices to build generative AI applications on AWS（zero-shot / few-shot prompting）",
+        "url": "https://aws.amazon.com/blogs/machine-learning/best-practices-to-build-generative-ai-applications-on-aws/"
+      },
+      {
+        "label": "Using large language models for healthcare and life science use cases（Few-shot prompting）",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/generative-ai-nlp-healthcare/llms.html"
+      },
+      {
+        "label": "Customize models in Amazon Bedrock with your own data using fine-tuning and continued pre-training",
+        "url": "https://aws.amazon.com/blogs/aws/customize-models-in-amazon-bedrock-with-your-own-data-using-fine-tuning-and-continued-pre-training/"
+      }
+    ],
+    "changes": ""
+  }
+}

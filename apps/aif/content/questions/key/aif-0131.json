@@ -1,0 +1,25 @@
+{
+  "id": "aif-0131",
+  "answer": [
+    "A"
+  ],
+  "explanation": "頻繁に変わる事実情報を正確に答えさせるには、RAG（検索拡張生成）が低コストで適しています。料金表を更新するだけで回答に反映され、専門的な学習作業が不要です。継続事前学習やファインチューニングはモデルの重みを更新するため、改定のたびに再学習が必要になり、コストと専門知識を要します。事前学習は最も高コストな手法です。ポイント：『低予算・頻繁な更新・事実情報』は RAG。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-021"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Grounding and Retrieval Augmented Generation",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-serverless/grounding-and-rag.html"
+      },
+      {
+        "label": "Customize models in Amazon Bedrock with your own data using fine-tuning and continued pre-training",
+        "url": "https://aws.amazon.com/blogs/aws/customize-models-in-amazon-bedrock-with-your-own-data-using-fine-tuning-and-continued-pre-training/"
+      }
+    ],
+    "changes": ""
+  }
+}

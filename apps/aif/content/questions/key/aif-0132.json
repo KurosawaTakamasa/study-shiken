@@ -1,0 +1,25 @@
+{
+  "id": "aif-0132",
+  "answer": [
+    "D"
+  ],
+  "explanation": "インコンテキスト学習は、プロンプト（モデルへの入力文）の中にタスクの説明や入出力の例を含めることで、モデルの重みを変えずに目的のタスクをこなさせる手法です。追加の学習が不要なため、最も手軽で低コストです。ラベルなしデータで重みを更新するのは継続事前学習です。人間の評価から報酬モデルを作るのは RLHF（人間のフィードバックによる強化学習）です。RAG は検索結果をプロンプトに加えるだけで、再学習はしません。ポイント：インコンテキスト学習＝『プロンプトだけで学ばせる』。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-022"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Prompt engineering concepts",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html"
+      },
+      {
+        "label": "Customize models in Amazon Bedrock with your own data using fine-tuning and continued pre-training",
+        "url": "https://aws.amazon.com/blogs/aws/customize-models-in-amazon-bedrock-with-your-own-data-using-fine-tuning-and-continued-pre-training/"
+      }
+    ],
+    "changes": ""
+  }
+}

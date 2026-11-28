@@ -1,0 +1,16 @@
+{
+  "id": "aif-0221",
+  "exam": "aif",
+  "domain": 5,
+  "topic": "AWS PrivateLink / VPCエンドポイント",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある病院は、VPC 内のアプリケーションから Amazon Bedrock を呼び出したい。セキュリティ方針により、通信をパブリックなインターネットに出さずに AWS のネットワーク内で完結させる必要がある。最も適切な方法はどれか。",
+  "choices": [
+    "プライベートサブネットに NAT ゲートウェイを配置し、Bedrock のパブリックエンドポイントへ接続する",
+    "アプリケーションを配置するサブネットにインターネットゲートウェイを追加し、Bedrock へ直接接続する",
+    "Amazon CloudFront ディストリビューションを前段に置き、Bedrock へのリクエストを中継させる",
+    "AWS PrivateLink を使った Bedrock 用のインターフェイス VPC エンドポイントを作成する"
+  ],
+  "answerCount": 1
+}

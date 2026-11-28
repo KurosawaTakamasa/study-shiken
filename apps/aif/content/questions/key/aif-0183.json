@@ -1,0 +1,22 @@
+{
+  "id": "aif-0183",
+  "answer": [
+    "B",
+    "D"
+  ],
+  "explanation": "AWS は責任あるAIの観点として、公平性、説明可能性、プライバシーとセキュリティ、安全性、制御性、正確性と堅牢性、ガバナンス、透明性を挙げています。制御性はAIシステムの動作を監視し人が方向付け・修正できること、透明性はAIの利用や仕組みを関係者が理解して判断できるよう情報を伝えることです。スケーラビリティ、コスト最適化、低レイテンシはシステム設計上の重要な性質ですが、責任あるAIの観点ではありません。ポイント：「公・説・プ・安・制・正・ガ・透」の8つをセットで覚える。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D4-003"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Responsible AI – Building AI Responsibly – AWS",
+        "url": "https://aws.amazon.com/ai/responsible-ai/"
+      }
+    ],
+    "changes": ""
+  }
+}

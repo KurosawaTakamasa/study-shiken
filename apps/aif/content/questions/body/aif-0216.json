@@ -1,0 +1,16 @@
+{
+  "id": "aif-0216",
+  "exam": "aif",
+  "domain": 5,
+  "topic": "IAMと最小権限",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業が、Amazon Bedrock の特定の基盤モデルだけを呼び出す社内チャットボットを AWS Lambda で構築している。セキュリティ担当者は、Lambda 関数に必要以上の権限を与えたくない。最も適切な方法はどれか。",
+  "choices": [
+    "AdministratorAccess マネージドポリシーを付与したIAMロールを作成し、Lambda 関数に割り当てる",
+    "対象モデルの bedrock:InvokeModel のみを許可するポリシーを付けたIAMロールを Lambda に割り当てる",
+    "IAMユーザーのアクセスキーを Lambda 関数の環境変数に保存し、それを使って Bedrock を呼び出す",
+    "AWS アカウントのルートユーザーの認証情報を使って、Lambda 関数から Bedrock を呼び出す"
+  ],
+  "answerCount": 1
+}

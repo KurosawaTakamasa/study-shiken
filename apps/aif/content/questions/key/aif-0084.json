@@ -1,0 +1,21 @@
+{
+  "id": "aif-0084",
+  "answer": [
+    "C"
+  ],
+  "explanation": "クロスドメイン性能は、1つのモデルが特定の分野だけでなく、法務・医療・営業など異なる分野（ドメイン）やタスクに対してもうまく機能するかを表します。複数の部門で同じモデルを使い回したい場合などに重要な観点です。リージョンをまたいだ可用性はインフラの話で、処理時間は効率、購入に至った割合はコンバージョン率の説明です。ポイント：クロス（またがる）＋ドメイン（分野）。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-034"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Content Domain 2: Fundamentals of GenAI（AWS Certified AI Practitioner 試験ガイド）",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      }
+    ],
+    "changes": ""
+  }
+}

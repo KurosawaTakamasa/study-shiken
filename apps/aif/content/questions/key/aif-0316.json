@@ -1,0 +1,25 @@
+{
+  "id": "aif-0316",
+  "answer": [
+    "D"
+  ],
+  "explanation": "回答の長さそのものはプロンプトでの指示（「3文以内で」など）で制御し、最大トークン長は暴走時のコスト上限として余裕を持たせて設定すると、途中で切れずにコストも抑えられます。最大トークン長だけを3文分に絞ると、モデルは長さを意識せずに生成するため、文の途中で打ち切られる回答が出て条件に反します。temperature はランダム性の設定で、0 にしても回答が短くなる保証はありません。「。」をストップシーケンスにすると、最初の1文で生成が止まってしまいます。ポイント：最大トークン長は『上限の安全弁』であり、長さの指定はプロンプトで行う。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-009"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Influence response generation with inference parameters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      },
+      {
+        "label": "How do I improve Amazon Bedrock performance and response times when I process and retrieve large scale data?",
+        "url": "https://repost.aws/knowledge-center/bedrock-improve-performance-latency"
+      }
+    ],
+    "changes": ""
+  }
+}

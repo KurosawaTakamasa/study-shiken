@@ -1,0 +1,25 @@
+{
+  "id": "aif-0103",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon Bedrock では、利用できるモデルや機能、料金がリージョンによって異なる場合があります。そのため、使いたいモデルが利用者に近いリージョンで提供されているか、データの保管場所に関する規制を満たすかなども含めて、事前に確認する必要があります。リージョンの選択は、利用者からの距離によってレイテンシーにも影響します。リージョンを選ぶだけで全リージョンに自動で冗長化されるわけではありません。ポイント：リージョンで「使えるモデル・価格・速さ」が変わる。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-053"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Regional availability by models",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html"
+      },
+      {
+        "label": "Amazon Bedrock Pricing",
+        "url": "https://aws.amazon.com/bedrock/pricing/"
+      }
+    ],
+    "changes": ""
+  }
+}

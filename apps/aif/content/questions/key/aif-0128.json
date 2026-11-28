@@ -1,0 +1,25 @@
+{
+  "id": "aif-0128",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon Neptune はグラフデータベースで、ノード（もの）とエッジ（関係）の形でデータ間のつながりを表現・探索するのが得意です。Neptune Analytics はベクトル検索にも対応しており、関係性を活用した GraphRAG（グラフを使った検索拡張生成）に利用できます。DocumentDB は JSON 形式のドキュメントデータベース、Redshift はデータウェアハウス、RDS for MySQL は一般的なリレーショナルデータベースで、関係性の探索には向きません。ポイント：『関係性・つながり』ならグラフDBの Neptune。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-018"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Build a knowledge base with Amazon Neptune Analytics graphs",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs.html"
+      },
+      {
+        "label": "What is Amazon Neptune?",
+        "url": "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "aif-0236",
+  "exam": "aif",
+  "domain": 5,
+  "topic": "AWS Artifact",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業の調達部門は、AI基盤として AWS を採用するにあたり、AWS が取得している SOC レポートや ISO 認証の証明書を確認したいと考えている。これらの文書を入手できるサービスはどれか。",
+  "choices": [
+    "AWS Audit Manager",
+    "AWS Config",
+    "AWS Artifact",
+    "AWS CloudTrail"
+  ],
+  "answerCount": 1
+}

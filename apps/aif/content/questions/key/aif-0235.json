@@ -1,0 +1,25 @@
+{
+  "id": "aif-0235",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS Audit Manager は、自社の AWS 利用状況から監査用の証拠を継続的に自動収集し、フレームワーク（業界標準や規制に対応した管理策の集まり）に沿って監査対応レポートを作成しやすくするサービスです。AWS Artifact は AWS 自身のコンプライアンスレポートを入手する場所で、自社環境の証拠は集めません。Inspector は脆弱性スキャン、Trusted Advisor はベストプラクティスの推奨です。なお、AWS Audit Manager は2026年4月30日からメンテナンスモードに移り、新しいアカウントでは使い始められなくなりました（すでに使っている利用者は引き続き使えます）。AWS は代わりの手段として AWS Config のコンフォーマンスパックを案内しています。ポイント：「自社の監査証拠を集める」→Audit Manager。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-020"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "AWS Audit Manager availability change",
+        "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html"
+      },
+      {
+        "label": "AWS Service Availability Updates（What's New、2026年3月）",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/03/aws-service-availability/"
+      }
+    ],
+    "changes": "解説の末尾に、AWS Audit Manager が2026年4月30日からメンテナンスモード（新規の利用開始不可）になったことの補足を追加。"
+  }
+}

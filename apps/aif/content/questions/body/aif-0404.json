@@ -1,0 +1,16 @@
+{
+  "id": "aif-0404",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "Amazon Bedrock Flows",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある開発チームが、利用者の入力に応じて「技術的な質問なら Knowledge Bases を検索して Anthropic Claude で回答し、あいさつなら軽量な Amazon Nova Micro でそのまま返す」という生成AIの処理を作りたい。プロンプト、条件分岐、ナレッジベース、AWS Lambda 関数をつなぎ、決めた手順のとおりに動く処理を、画面上のフローチャートで組み立てて管理したいと考えている。最も適切なものはどれか。",
+  "choices": [
+    "Amazon Bedrock Agents",
+    "Amazon Bedrock Prompt Management",
+    "Amazon Bedrock Guardrails",
+    "Amazon Bedrock Flows"
+  ],
+  "answerCount": 1
+}

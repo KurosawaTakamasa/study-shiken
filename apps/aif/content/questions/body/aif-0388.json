@@ -1,0 +1,16 @@
+{
+  "id": "aif-0388",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "Amazon SageMaker Ground Truth",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある自動運転関連の企業は、数万枚の道路画像に対して、歩行者・信号機・標識の位置を囲む枠（バウンディングボックス）の正解ラベルを付けたいと考えている。社内の担当者や外部の作業者に作業を割り当てつつ、機械学習による自動ラベル付けも併用して、効率よく学習データを作成したい。最も適切な AWS のサービス・機能はどれか。",
+  "choices": [
+    "Amazon Rekognition",
+    "Amazon SageMaker Ground Truth",
+    "Amazon SageMaker Model Cards",
+    "Amazon Textract"
+  ],
+  "answerCount": 1
+}

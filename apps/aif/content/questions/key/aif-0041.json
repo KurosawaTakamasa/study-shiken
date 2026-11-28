@@ -1,0 +1,26 @@
+{
+  "id": "aif-0041",
+  "answer": [
+    "B",
+    "D"
+  ],
+  "explanation": "Amazon SageMaker Pipelines は、データ処理・学習・評価・登録などの手順をワークフローとして定義し自動実行する機能で、毎回同じ手順で実行できるため再現性が高まります。Amazon SageMaker Model Registry は、学習済みモデルをバージョンごとに登録し、メタデータや承認状態（承認済み・却下など）を管理する機能です。これらはMLOps（機械学習モデルの開発から運用までを継続的・自動的に回すための考え方と仕組み）の中心になります。Ground Truth はラベル付け、Canvas はノーコードのモデル作成、Data Wrangler はデータ準備の機能で、ワークフロー自動化やモデルのバージョン管理は主目的ではありません。ポイント：手順の自動化は Pipelines、モデルの版管理は Model Registry。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-041"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Pipelines - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html"
+      },
+      {
+        "label": "Model Registration Deployment with Model Registry - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "aif-0111",
+  "answer": [
+    "C"
+  ],
+  "explanation": "単純な分類を大量に処理する場合、要件を満たす精度が出るなら小さいモデルのほうが1トークンあたりの料金が安く、応答も速いため最適です。最大規模のモデルは高精度でも、この用途ではコストに見合いません。マルチモーダル（画像・音声など複数の種類のデータを扱える）機能は今回の要件に不要です。ゼロからの事前学習は最も費用と時間がかかる手法です。ポイント：『要件を満たす最小・最安のモデル』が選定の基本。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-001"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Models at a glance",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.html"
+      },
+      {
+        "label": "How do I improve Amazon Bedrock performance and response times when I process and retrieve large scale data?",
+        "url": "https://repost.aws/knowledge-center/bedrock-improve-performance-latency"
+      }
+    ],
+    "changes": ""
+  }
+}

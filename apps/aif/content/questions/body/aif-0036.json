@@ -1,0 +1,16 @@
+{
+  "id": "aif-0036",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "SageMaker Feature Store",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業では、複数の機械学習チームがそれぞれ同じような顧客の特徴量（例：直近30日の購入回数）を別々に作成しており、作業が重複し、学習時と推論時で値の計算方法がずれる問題も起きている。特徴量を一元的に保存・共有し、学習と推論の両方で再利用したい。最も適切な機能はどれか。",
+  "choices": [
+    "Amazon SageMaker Feature Store",
+    "Amazon SageMaker Canvas",
+    "Amazon SageMaker Clarify",
+    "Amazon SageMaker Ground Truth"
+  ],
+  "answerCount": 1
+}

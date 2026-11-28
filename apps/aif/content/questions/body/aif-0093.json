@@ -1,0 +1,16 @@
+{
+  "id": "aif-0093",
+  "exam": "aif",
+  "domain": 2,
+  "topic": "Bedrockのプレイグラウンド",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業の企画担当者が、プログラムを書かずに Amazon Bedrock のコンソール上でさまざまなモデルにプロンプトを入力し、応答を比べてみたいと考えている。最も適切な機能はどれか。",
+  "choices": [
+    "Amazon Bedrock Guardrails",
+    "Amazon Bedrock Agents",
+    "Amazon Bedrock のプレイグラウンド",
+    "Amazon Bedrock Knowledge Bases"
+  ],
+  "answerCount": 1
+}

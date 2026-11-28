@@ -1,0 +1,33 @@
+{
+  "id": "aif-0099",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon Q Developer は、ソフトウェア開発者や IT 担当者向けの生成AIアシスタントで、IDE でのコード生成・補完、セキュリティスキャン、コードの説明、AWS の利用に関する質問への回答などを支援します。Amazon Q Business は社内データに基づく従業員向けアシスタント、Amazon Q in QuickSight は BI（ビジネスインテリジェンス：データ分析・可視化）向けの機能、Amazon Rekognition は画像・動画の分析サービスです。ポイント：Developer＝開発者向け、Business＝業務の従業員向け。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-049"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Using Amazon Q Developer in the IDE",
+        "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-in-IDE.html"
+      },
+      {
+        "label": "Amazon Q Developer end-of-support announcement",
+        "url": "https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/"
+      },
+      {
+        "label": "Amazon Quick is now AWS Quick",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/"
+      },
+      {
+        "label": "Content Domain 2: Fundamentals of GenAI（AIF-C01 試験ガイド）",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      }
+    ],
+    "changes": ""
+  }
+}

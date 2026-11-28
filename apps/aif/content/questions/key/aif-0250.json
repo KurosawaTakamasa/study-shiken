@@ -1,0 +1,26 @@
+{
+  "id": "aif-0250",
+  "answer": [
+    "A",
+    "C"
+  ],
+  "explanation": "操作の記録には、AWS 上の API 操作（誰が、いつ、何をしたか）を記録する AWS CloudTrail を使います。データを改ざんできない形で保持するには、WORM 方式で保持期間中の削除や上書きを防ぐ Amazon S3 Object Lock が適しています。Inspector は脆弱性スキャン、Trusted Advisor はベストプラクティスの推奨、JumpStart は事前学習済みモデルの利用支援であり、いずれも操作履歴の保存やデータ保持の機能ではありません。ポイント：「記録」はCloudTrail、「消せない保管」はObject Lock。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-035"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What Is AWS CloudTrail?",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+      },
+      {
+        "label": "Locking objects with Object Lock",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+      }
+    ],
+    "changes": ""
+  }
+}

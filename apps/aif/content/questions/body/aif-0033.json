@@ -1,0 +1,16 @@
+{
+  "id": "aif-0033",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "Amazon SageMaker AI",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある製薬会社のデータサイエンスチームが、自社独自の実験データを使い、既存のマネージドAIサービスでは対応できない独自の予測モデルを開発したい。データの準備からモデルの構築・学習・デプロイまでを一貫して行える環境が必要である。最も適切なAWSサービスはどれか。",
+  "choices": [
+    "Amazon Rekognition",
+    "Amazon Personalize",
+    "Amazon Comprehend",
+    "Amazon SageMaker AI"
+  ],
+  "answerCount": 1
+}

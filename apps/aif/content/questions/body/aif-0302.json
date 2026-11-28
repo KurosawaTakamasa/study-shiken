@@ -1,0 +1,16 @@
+{
+  "id": "aif-0302",
+  "exam": "aif",
+  "domain": 2,
+  "topic": "ノーコードでのモデル比較",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある企業の企画部門が、機密扱いの社内資料を使って、複数の基盤モデルの回答を比べたい。アクセスは自社の AWS アカウントの IAM で管理された範囲に限定する必要があり、担当者はプログラムを書けない。最も適切な方法はどれか。",
+  "choices": [
+    "PartyRock でアプリを作り、社内資料をそのまま貼り付けてモデルの回答を比べる",
+    "Amazon Bedrock コンソールのプレイグラウンドで、モデルを切り替えて比べる",
+    "Amazon SageMaker JumpStart で各モデルをデプロイし、呼び出すコードを書いて比べる",
+    "Amazon Q Developer に社内資料を読ませ、モデルごとの違いを説明させる"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "aif-0386",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "データドリフト・コンセプトドリフト・SageMaker Model Monitor",
+  "level": "basic",
+  "status": "draft",
+  "question": "あるECサイトで運用中の購買予測モデルの予測精度が、デプロイから半年後に低下していることが分かった。調査したところ、季節や経済状況の変化によって、顧客の年齢層やアクセス元の傾向といった入力データの分布そのものが、学習時から大きく変わっていた。この現象の名称と、それを継続的に検知するための AWS のサービス・機能の組み合わせとして、最も適切なものはどれか。",
+  "choices": [
+    "データドリフト ／ Amazon SageMaker Model Monitor",
+    "過学習 ／ Amazon SageMaker Ground Truth",
+    "学習不足 ／ AWS CloudTrail",
+    "ハルシネーション ／ Amazon Bedrock Guardrails"
+  ],
+  "answerCount": 1
+}

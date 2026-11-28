@@ -1,0 +1,16 @@
+{
+  "id": "aif-0319",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "RAG（根拠のない回答の検出）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある銀行が、Knowledge Bases を使った顧客向け RAG チャットボットを本番運用している。検索結果に書かれていない金利や手数料を、モデルがもっともらしく付け加えて回答する事例が見つかった。こうした回答を本番環境で自動的に検出してブロックしたい。最も適切な機能はどれか。",
+  "choices": [
+    "Amazon Bedrock Guardrails の拒否トピック（金利・手数料の話題を指定）",
+    "Amazon Bedrock Guardrails の単語フィルター",
+    "Knowledge Bases のチャンクサイズの調整",
+    "Amazon Bedrock Guardrails のコンテキストグラウンディングチェック"
+  ],
+  "answerCount": 1
+}

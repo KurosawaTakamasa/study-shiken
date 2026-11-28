@@ -1,0 +1,25 @@
+{
+  "id": "aif-0319",
+  "answer": [
+    "D"
+  ],
+  "explanation": "コンテキストグラウンディングチェックは、モデルの回答が参照元（検索結果）に根拠を持つか、質問に関連しているかを採点し、しきい値を下回る回答をブロックする機能で、本番での自動検出という条件を満たします。拒否トピックに金利・手数料を指定すると、根拠のある正しい金利の回答まで一律に拒否してしまいます。単語フィルターは特定の語句を含むかどうかで判定するため、根拠の有無は判断できません。チャンクサイズの調整は検索精度の改善策で、生成時の付け足しを検出・ブロックする仕組みではありません。ポイント：『根拠にない回答の検出』＝グラウンディングチェック、『話題ごと禁止』＝拒否トピック。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-012"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Use contextual grounding check to filter hallucinations in responses",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+      },
+      {
+        "label": "Block denied topics to help remove harmful content",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html"
+      }
+    ],
+    "changes": ""
+  }
+}

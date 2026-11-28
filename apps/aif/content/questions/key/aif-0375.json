@@ -1,0 +1,25 @@
+{
+  "id": "aif-0375",
+  "answer": [
+    "B"
+  ],
+  "explanation": "SCP（サービスコントロールポリシー：組織内のアカウントで使える権限の上限を決めるポリシー）で拒否すると、メンバーアカウント内では管理者やルートユーザーでもその操作はできず、アカウント側のIAMで許可しても上書きできないため2条件を満たします（ストリーミング用の bedrock:InvokeModelWithResponseStream なども拒否の対象に含めます）。各アカウントのIAMポリシーで許可を絞る方法は(1)には対応できますが、アカウントの管理者がポリシーを書き換えれば解除できるため(2)を満たしません。ガードレールの単語フィルターは入出力の語句を判定する機能で、どのモデルを呼び出すかは制御できません。CloudTrail は呼び出しを記録するだけで、事後に是正を求めても呼び出し自体を禁止できないため(1)を満たしません。ポイント：SCPは権限を与えはしないが、アカウントの管理者でも越えられない「拒否の上限」を組織全体にかけられる。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H5-013"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Service control policies (SCPs)",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+      },
+      {
+        "label": "Remove a specific list of words and phrases from conversations with word filters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-word-filters.html"
+      }
+    ],
+    "changes": "選択肢Bを「bedrock:InvokeModel などのモデル呼び出し操作」に広げ、解説にストリーミング用の操作も拒否の対象に含める補足を追加。"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "aif-0293",
+  "answer": [
+    "D"
+  ],
+  "explanation": "費用対効果を最大にするには、まず自社の実際の問い合わせメールで各候補を評価し、品質基準（95%以上）を満たすモデルに絞ったうえで、その中から最も安く速いものを選ぶのが合理的です。一般公開のベンチマークは自社の振り分けタスクでの性能を直接示さず、コストと速度の条件も考慮していません。パラメータ数の多いモデルは一般にトークン単価が高く応答も遅くなりやすいため、コストと速度の条件に反します。最も安いモデルを評価せずに選ぶと、95%以上という必須の品質条件を満たすか分からないまま本番に出すことになります。ポイント：「品質基準を満たすか」で足切りしてから、「安さ・速さ」で選ぶ。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H2-017"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Evaluate the performance of Amazon Bedrock resources",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      },
+      {
+        "label": "Amazon Bedrock Pricing",
+        "url": "https://aws.amazon.com/bedrock/pricing/"
+      }
+    ],
+    "changes": ""
+  }
+}

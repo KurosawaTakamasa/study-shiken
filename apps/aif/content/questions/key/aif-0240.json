@@ -1,0 +1,25 @@
+{
+  "id": "aif-0240",
+  "answer": [
+    "A"
+  ],
+  "explanation": "アルゴリズム責任法は米国議会に提出された法案で、その考え方は、採用・融資・住宅など人々の生活に重大な影響を与える自動意思決定システムについて、企業に影響評価（インパクトアセスメント）を行わせ、バイアス（偏り）や差別などのリスクに対して説明責任を持たせることです。消費電力の制限、モデル重みの公開義務、オンプレミス運用の義務付けは、この種の規制の中心的な考え方ではありません。ポイント：キーワードは「影響評価」と「説明責任」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-025"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "S.2164 Algorithmic Accountability Act of 2025（法案本文、congress.gov）",
+        "url": "https://www.congress.gov/119/bills/s2164/BILLS-119s2164is.htm"
+      },
+      {
+        "label": "S.2892 Algorithmic Accountability Act of 2023（法案本文、congress.gov）",
+        "url": "https://www.congress.gov/118/bills/s2892/BILLS-118s2892is.htm"
+      }
+    ],
+    "changes": ""
+  }
+}

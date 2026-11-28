@@ -1,0 +1,25 @@
+{
+  "id": "aif-0225",
+  "answer": [
+    "D"
+  ],
+  "explanation": "データリネージ（データの系譜）とは、データの出どころ、変換・加工の過程、利用先といった流れを追跡・記録したものです。モデルの判断根拠を説明したり、問題のあるデータが混入したときに影響範囲を特定したりするのに役立ちます。個人情報の置き換えはマスキングや仮名化、有害出力の判定はガードレール、正解ラベル付けはアノテーションの説明です。ポイント：リネージ＝データの「家系図」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-010"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon SageMaker ML Lineage Tracking",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking.html"
+      },
+      {
+        "label": "Detect and filter harmful content by using Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+      }
+    ],
+    "changes": ""
+  }
+}

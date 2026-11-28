@@ -1,0 +1,25 @@
+{
+  "id": "aif-0179",
+  "answer": [
+    "C"
+  ],
+  "explanation": "ROUGE などの自動指標は参照要約との単語の重なりを測るものであり、利用者にとっての有用性を完全には反映しません。そのため、人による評価や利用者満足度、業務の成果指標を組み合わせて総合的に判断することが重要です。利用者の声を無視すると、ビジネス目標を達成できません。レイテンシだけでは要約の質を測れません。パラメータ数を増やしても必ず改善するとは限らず、コストも増えます。ポイント：『スコアが高い＝役に立つ』とは限らない。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-069"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Evaluate the performance of Amazon Bedrock resources",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      },
+      {
+        "label": "Layer 2: Approved set of foundation models and tools (AWS Prescriptive Guidance)",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-enterprise-ready-gen-ai-platform/model.html"
+      }
+    ],
+    "changes": ""
+  }
+}

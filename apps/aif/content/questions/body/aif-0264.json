@@ -1,0 +1,16 @@
+{
+  "id": "aif-0264",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "SageMaker Feature Store（学習と推論の一貫性）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある決済会社では、不正検知モデルの学習時にはデータサイエンティストがノートブックで「直近1時間の取引回数」などの特徴量を計算し、本番の推論時にはアプリ開発者が別のコードで同じ特徴量を計算している。その結果、両者の値が微妙に食い違い、本番の精度が検証時より低くなっている。また、推論時には最新の特徴量を低レイテンシで取得する必要がある。最も適切な対策はどれか。",
+  "choices": [
+    "SageMaker Data Wrangler で前処理フローを作り、学習データを作り直す",
+    "SageMaker Model Registry に特徴量の計算コードをモデルと一緒に登録する",
+    "SageMaker Clarify で特徴量の重要度を分析し、食い違う特徴量を削除する",
+    "SageMaker Feature Store で特徴量を一元管理し、学習と推論で共有する"
+  ],
+  "answerCount": 1
+}

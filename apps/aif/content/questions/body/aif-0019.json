@@ -1,0 +1,16 @@
+{
+  "id": "aif-0019",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "非同期推論",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業が、ユーザーがアップロードする大きな動画ファイルを機械学習モデルで解析したい。1件の処理に数分〜数十分かかることがあり、結果は処理が終わってから受け取れればよい。また、リクエストがない時間帯はインスタンス数をゼロまで減らしてコストを抑えたい。最も適切な推論方式はどれか。",
+  "choices": [
+    "Amazon SageMaker AI の非同期推論",
+    "Amazon SageMaker AI のリアルタイム推論エンドポイント",
+    "Amazon SageMaker AI のサーバーレス推論",
+    "Amazon SageMaker AI Ground Truth"
+  ],
+  "answerCount": 1
+}

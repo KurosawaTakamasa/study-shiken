@@ -1,0 +1,26 @@
+{
+  "id": "aif-0170",
+  "answer": [
+    "A",
+    "C"
+  ],
+  "explanation": "BLEU は、生成文と参照訳の n-gram（連続する単語の組）の一致度をもとに算出され、主に機械翻訳の評価に使われます。BERTScore は、BERT などのモデルによる埋め込み（意味を表す数値ベクトル）を使って文同士の意味的な近さを測るため、言い換え表現も評価しやすい指標です。ROUGE は主に要約の評価に使うテキストの指標で、画質やレイテンシは測りません。BLEU は参照文との自動比較で計算され、人間の主観点数ではありません。ポイント：『翻訳＝BLEU、要約＝ROUGE、意味の近さ＝BERTScore』。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-060"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Text summarization for model evaluation in Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-tasks-text-summary.html"
+      },
+      {
+        "label": "Evaluate an Amazon Bedrock model for text summarization accuracy",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-foundation-model-evaluate-auto-tutorial-two.html"
+      }
+    ],
+    "changes": ""
+  }
+}

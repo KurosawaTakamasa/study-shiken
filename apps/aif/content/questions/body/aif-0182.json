@@ -1,0 +1,16 @@
+{
+  "id": "aif-0182",
+  "exam": "aif",
+  "domain": 4,
+  "topic": "説明可能性とSageMaker Clarify",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある保険会社が、機械学習モデルで保険加入の可否を判定している。加入を断られた顧客から理由を求められた際に、その判定に各特徴量（年齢、既往歴など）がどの程度影響したかを示したい。最も適切なAWSの機能はどれか。",
+  "choices": [
+    "Amazon SageMaker Model Monitor",
+    "Amazon SageMaker Clarify",
+    "Amazon Bedrock Guardrails",
+    "Amazon SageMaker Ground Truth"
+  ],
+  "answerCount": 1
+}

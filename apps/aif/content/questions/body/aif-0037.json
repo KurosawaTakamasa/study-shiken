@@ -1,0 +1,16 @@
+{
+  "id": "aif-0037",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "SageMaker Ground Truth",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある自動車部品メーカーが、画像分類モデルの学習用に、10万枚の部品画像へ「良品」「不良品」のラベルを付ける必要がある。人間の作業者によるラベル付けを効率よく管理し、必要に応じて機械学習による自動ラベル付けも併用したい。最も適切な機能はどれか。",
+  "choices": [
+    "Amazon SageMaker Data Wrangler",
+    "Amazon SageMaker Model Registry",
+    "Amazon SageMaker Ground Truth",
+    "Amazon SageMaker Feature Store"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,25 @@
+{
+  "id": "aif-0380",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Bedrock は呼び出し回数やレイテンシー、スロットリングなどのメトリクスを CloudWatch に送るため、アラームでしきい値超過を通知でき、設定変更を行ったプリンシパルはAPI操作を記録する CloudTrail で特定できます。CloudTrail は操作の記録であり、レイテンシーなどの性能を監視してアラームを出す仕組みではないため(1)を満たしません。Trusted Advisor はアカウント全体の推奨事項の確認で、アプリケーションのリアルタイム監視には使えません。Audit Manager は監査証拠をまとめるサービスで、変更したプリンシパルを調べる主たる記録ではありません。ポイント：性能と稼働の監視＝CloudWatch、操作の記録＝CloudTrail、設定の状態＝Config。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H5-018"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Monitor Amazon Bedrock runtime inference using CloudWatch metrics",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-metrics.html"
+      },
+      {
+        "label": "Monitor Amazon Bedrock API calls using CloudTrail",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html"
+      }
+    ],
+    "changes": "問題文の「基盤モデルへのアクセス設定」（モデルアクセスのページは廃止され、既定で使えるようになった）を「モデル呼び出しログの設定」に変更。"
+  }
+}

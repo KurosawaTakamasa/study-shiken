@@ -1,0 +1,38 @@
+{
+  "id": "aif-0260",
+  "answer": [
+    "A",
+    "D"
+  ],
+  "explanation": "Amazon Transcribe Medical は医療用語に対応した音声の文字起こしサービスで、会話の録音を正確なテキストにする段階を担います。Amazon Comprehend Medical は、医療テキストから病名・薬剤名・用量・検査などのエンティティ（意味を持つ語句）と、その関係を抽出する医療専用の自然言語処理サービスです。通常の Amazon Comprehend は一般的な人名・地名などは抽出できますが、医療情報の構造化には特化していません。Textract は文書画像から文字や表を読み取るサービスで、音声は扱えません。Transcribe Call Analytics はコールセンターの通話分析（感情や通話の特徴の把握）向けで、医療用語の文字起こしには特化していません。ポイント：音声→Transcribe（Medical）、医療テキスト→Comprehend Medical の順につなぐ。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H1-010"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon Transcribe Medical",
+        "url": "https://docs.aws.amazon.com/transcribe/latest/dg/transcribe-medical.html"
+      },
+      {
+        "label": "Amazon Transcribe FAQs",
+        "url": "https://aws.amazon.com/transcribe/faqs/"
+      },
+      {
+        "label": "How Amazon Comprehend Medical works",
+        "url": "https://docs.aws.amazon.com/comprehend-medical/latest/dev/comprehendmedical-howitworks.html"
+      },
+      {
+        "label": "What is Amazon Textract?",
+        "url": "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+      },
+      {
+        "label": "Analyzing call center audio with Call Analytics - Amazon Transcribe",
+        "url": "https://docs.aws.amazon.com/transcribe/latest/dg/call-analytics.html"
+      }
+    ],
+    "changes": ""
+  }
+}

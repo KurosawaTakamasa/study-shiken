@@ -1,0 +1,26 @@
+{
+  "id": "aif-0347",
+  "answer": [
+    "A",
+    "D"
+  ],
+  "explanation": "学習データに含まれる個人情報をそのまま出力するのは個人情報の漏えいで、プライバシーの問題です。入力に紛れ込ませた指示でシステムプロンプトや接続情報を引き出されるのは、プロンプトインジェクション（入力に指示を埋め込んでモデルの振る舞いを乗っ取る攻撃）によるセキュリティの問題です。表記ゆれや誤字で回答が大きく変わるのは正確性と堅牢性、AIであることを知らせないのは透明性、性別による提案内容の差は公平性の問題です。ポイント：「個人情報や秘密が漏れる・攻撃で乗っ取られる」はプライバシーとセキュリティ。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H4-003"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Responsible AI – Building AI Responsibly – AWS",
+        "url": "https://aws.amazon.com/ai/responsible-ai/"
+      },
+      {
+        "label": "Detect prompt attacks with Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+      }
+    ],
+    "changes": ""
+  }
+}

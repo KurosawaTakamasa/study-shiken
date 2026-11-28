@@ -1,0 +1,16 @@
+{
+  "id": "aif-0301",
+  "exam": "aif",
+  "domain": 2,
+  "topic": "コード移行の支援",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある企業の開発チームが、古い Java バージョンで書かれた多数のアプリケーションを新しい Java バージョンへ移行したい。IDE 上で移行に必要なコードの変更を AI に提案・適用させたいが、モデルの学習やホスティングは行いたくない。最も運用負荷が少ない方法はどれか。",
+  "choices": [
+    "Amazon Bedrock で、コード生成向けのモデルを社内コードでファインチューニングする",
+    "Amazon Q Business に社内のソースコードを取り込み、従業員に質問させる",
+    "Amazon SageMaker JumpStart でコード生成モデルをデプロイし、変換処理を自作する",
+    "Amazon Q Developer のコード変換機能を使い、IDE から移行を実行する"
+  ],
+  "answerCount": 1
+}

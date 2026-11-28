@@ -1,0 +1,25 @@
+{
+  "id": "aif-0253",
+  "answer": [
+    "C"
+  ],
+  "explanation": "エージェント（学習する主体）が環境の中で行動し、その結果として得られる報酬（ここでは点数）の合計を最大にする方策（行動の方針）を試行錯誤で学ぶのが強化学習で、正解データがなくても良し悪しを測れれば学習できます。過去の運転ログの操作を正解として回帰で学ぶと、最適とは限らない過去の運転をまねるだけになり、「より良い操作を身につける」という目的を満たしません。似た日をグループ分けする教師なし学習では、どう操作すべきかは学べません。ログの一部を隠して復元する自己教師あり学習はデータの特徴を学ぶ方法で、行動の良し悪しを評価する仕組みを持ちません。ポイント：「記録はあっても正解とは言えない、結果の良し悪し（報酬）は測れる」場面は強化学習。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H1-003"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is reinforcement learning? - AWS",
+        "url": "https://aws.amazon.com/what-is/reinforcement-learning/"
+      },
+      {
+        "label": "What is machine learning? - AWS",
+        "url": "https://aws.amazon.com/what-is/machine-learning/"
+      }
+    ],
+    "changes": ""
+  }
+}

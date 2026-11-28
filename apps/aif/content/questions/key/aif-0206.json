@@ -1,0 +1,33 @@
+{
+  "id": "aif-0206",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon Augmented AI（Amazon A2I）は、機械学習の予測結果を人がレビューするワークフローを構築するサービスです。信頼度が低い場合など条件を指定して人の確認に回すことができ、Amazon Textract や Amazon Rekognition とも連携できます。なお、2026年11月時点で A2I は新規のお客様の受け付けを終了しています（既存のお客様は引き続き利用できます）が、AIの結果を人が確認する代表的なサービスとして理解しておきましょう。Clarify はバイアス検出と説明、Model Monitor は本番モデルの監視、JumpStart は学習済みモデルやソリューションを使い始めるための機能です。ポイント：「AIの結果を人が確認する仕組み」は A2I（Human-in-the-loop）。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D4-026"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Using Amazon Augmented AI for Human Review",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html"
+      },
+      {
+        "label": "Amazon A2I FAQs",
+        "url": "https://aws.amazon.com/augmented-ai/faqs/"
+      },
+      {
+        "label": "Clarify availability change",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
+      },
+      {
+        "label": "Amazon SageMaker Model Monitor availability change",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+      }
+    ],
+    "changes": "解説に、2026年11月時点でAmazon Augmented AI（Amazon A2I）が新規のお客様の受け付けを終了していること（既存のお客様は利用を継続できる）を1文追記した。"
+  }
+}

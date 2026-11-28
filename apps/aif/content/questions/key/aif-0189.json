@@ -1,0 +1,29 @@
+{
+  "id": "aif-0189",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Amazon Bedrock Guardrails のコンテンツフィルターは、ヘイト、侮辱、性的表現、暴力、不正行為といったカテゴリの有害コンテンツを入力と出力の両方で検出し、強度を設定してブロックできます。プロンプト攻撃（ジェイルブレイクやプロンプトインジェクション）の検出もコンテンツフィルターのカテゴリに含まれます（こちらは利用者の入力が対象）。Model Monitor は本番モデルのデータ品質やドリフトの監視、AWS WAF はIPアドレスやリクエストのパターンでWebアクセスを制御するファイアウォール、Rekognition のラベル検出は画像内の物体認識で、いずれも生成AIの入出力の有害表現やプロンプト攻撃には対応しません。ポイント：有害表現＋プロンプト攻撃はコンテンツフィルター。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D4-009"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "GuardrailContentFilterConfig（Amazon Bedrock API）",
+        "url": "https://docs.aws.amazon.com/aws-sdk-php/v3/api/api-bedrock-2023-04-20.html"
+      },
+      {
+        "label": "Detect prompt attacks with Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+      },
+      {
+        "label": "Amazon Bedrock FAQs",
+        "url": "https://aws.amazon.com/bedrock/faqs/"
+      }
+    ],
+    "changes": "解説に、プロンプト攻撃の検出は利用者の入力が対象であることを補足した。"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "aif-0224",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon SageMaker Model Cards は、モデルの用途、学習の詳細、評価結果、リスク評価などを記録・共有するための文書化機能で、ガバナンスや監査に役立ちます。Model Monitor は本番モデルのデータ品質やドリフト（データの傾向変化）を監視する機能、JumpStart は事前学習済みモデルやソリューションを使い始めるための機能、Ground Truth はデータのラベル付けを行う機能です。ポイント：「モデルの説明書・カルテ」→Model Cards。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-009"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon SageMaker Model Cards",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+      },
+      {
+        "label": "Data and model quality monitoring with Amazon SageMaker Model Monitor",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+      },
+      {
+        "label": "SageMaker JumpStart pretrained models",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html"
+      },
+      {
+        "label": "Training data labeling using humans with Amazon SageMaker Ground Truth",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "aif-0135",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Bedrock Agents には、文書を検索するナレッジベースと、APIを実行するアクショングループの両方を関連付けられます。これにより、規程の参照（RAG）とチケット作成（API呼び出し）を1つのエージェントで組み合わせて実行できます。Knowledge Bases 単体は検索と回答生成が中心で、外部システムの操作はできません。継続事前学習は高コストで、自動化の要件も満たしません。Guardrails は安全対策の機能であり、手続き案内には使いません。ポイント：『調べて（KB）、動く（アクショングループ）』が Agents の基本形。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-025"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Automate tasks in your application using AI agents",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html"
+      },
+      {
+        "label": "Amazon Bedrock Agents Classic maintenance mode",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+      }
+    ],
+    "changes": ""
+  }
+}

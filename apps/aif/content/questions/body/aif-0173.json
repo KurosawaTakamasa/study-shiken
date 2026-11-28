@@ -1,0 +1,16 @@
+{
+  "id": "aif-0173",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "Amazon Bedrock Model Evaluation（自動評価）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業が、Amazon Bedrock で利用できる複数のモデルについて、正確性や毒性（有害な表現の出やすさ）、堅牢性などを、組み込みのデータセットや自社のプロンプトデータセットを使って効率的に比較したい。最も適切な機能はどれか。",
+  "choices": [
+    "Amazon Bedrock Agents のアクショングループ",
+    "Amazon SageMaker Ground Truth のラベリングジョブ",
+    "Amazon Bedrock Knowledge Bases のデータ同期",
+    "Amazon Bedrock Model Evaluation の自動評価"
+  ],
+  "answerCount": 1
+}

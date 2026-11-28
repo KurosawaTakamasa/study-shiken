@@ -1,0 +1,29 @@
+{
+  "id": "aif-0280",
+  "answer": [
+    "C"
+  ],
+  "explanation": "固定長で機械的に分割すると、意味のまとまり（1組の質問と回答）の途中で切れてしまい、質問だけ・回答だけのチャンクができます。文書の構造に合わせて Q&A ごとに分割すれば、検索で質問に一致したチャンクに回答も含まれ、学習なしで改善できます。継続事前学習（大量のデータで事前学習を追加すること）は学習が必要で、「追加の学習を行わない」条件を満たしません。マルチモーダル埋め込みは画像を含む検索のためのもので、テキストの区切り方の問題は解決しません。top_p（候補とする語の確率の累計の上限）は生成のばらつきの設定で、検索されるチャンクの中身は変わりません。ポイント：検索結果が「半端」なときはチャンクの切り方を見直す。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H2-004"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "ChunkingConfiguration（Amazon Bedrock API Reference）",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ChunkingConfiguration.html"
+      },
+      {
+        "label": "Influence response generation with inference parameters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      },
+      {
+        "label": "Customize models in Amazon Bedrock with your own data using fine-tuning and continued pre-training",
+        "url": "https://aws.amazon.com/blogs/aws/customize-models-in-amazon-bedrock-with-your-own-data-using-fine-tuning-and-continued-pre-training/"
+      }
+    ],
+    "changes": ""
+  }
+}

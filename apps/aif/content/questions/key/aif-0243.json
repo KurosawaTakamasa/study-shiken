@@ -1,0 +1,21 @@
+{
+  "id": "aif-0243",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Amazon S3 ライフサイクル設定を使うと、作成からの日数に応じてオブジェクトを別のストレージクラス（例：S3 Glacier Flexible Retrieval）へ自動的に移したり、期限が来たら削除したりできます。データの作成から廃棄までを計画的に管理することは、データガバナンスの重要な要素です。CloudTrail は API 操作の記録、Macie は機密データ検出、Config は設定の記録・評価が役割で、データの移行・削除を自動化するための機能ではありません。ポイント：「古くなったら移す・消す」→S3 ライフサイクル。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-028"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Managing the lifecycle of objects",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+      }
+    ],
+    "changes": "ストレージクラスの例を今の正式名にし、Config などの説明の言い過ぎ（「できません」）を弱めた。"
+  }
+}

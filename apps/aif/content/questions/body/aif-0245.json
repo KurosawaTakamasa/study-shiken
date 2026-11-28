@@ -1,0 +1,16 @@
+{
+  "id": "aif-0245",
+  "exam": "aif",
+  "domain": 5,
+  "topic": "モニタリング（Model Monitor）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業は、Amazon SageMaker AI で本番運用している不正検知モデルについて、本番データの傾向が学習時から変化して精度が下がっていないかを継続的に監視し、問題があれば通知を受けたい。最も適切なものはどれか。",
+  "choices": [
+    "Amazon SageMaker Ground Truth",
+    "Amazon SageMaker Model Cards",
+    "Amazon SageMaker Model Monitor",
+    "Amazon SageMaker JumpStart"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,29 @@
+{
+  "id": "aif-0366",
+  "answer": [
+    "D"
+  ],
+  "explanation": "S3 内のデータを調べて個人情報やカード番号などの機密データを見つけるのは Macie、EC2 やコンテナイメージのソフトウェアに既知の脆弱性（CVE：公開済みの脆弱性識別番号）があるかを調べるのは Inspector です。X を GuardDuty とする組み合わせは誤りで、GuardDuty は不審な通信や操作などの脅威を検出し、データの中身は分類しません。Y を GuardDuty とする組み合わせも、GuardDuty がパッケージの脆弱性スキャンを行わないため誤りです。X を Inspector、Y を Macie とする組み合わせは役割が逆です。ポイント：データの中身＝Macie、ソフトウェアの穴＝Inspector、怪しい振る舞い＝GuardDuty。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H5-004"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Using managed data identifiers - Amazon Macie",
+        "url": "https://docs.aws.amazon.com/macie/latest/user/managed-data-identifiers.html"
+      },
+      {
+        "label": "Amazon Inspector Documentation",
+        "url": "https://aws.amazon.com/documentation-overview/inspector/"
+      },
+      {
+        "label": "What is Amazon GuardDuty?",
+        "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+      }
+    ],
+    "changes": ""
+  }
+}

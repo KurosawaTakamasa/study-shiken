@@ -1,0 +1,29 @@
+{
+  "id": "aif-0352",
+  "answer": [
+    "A"
+  ],
+  "explanation": "SageMaker Clarify は、学習済みモデルの予測に対する学習後のバイアス指標（集団ごとの予測の陽性率の差など）と、SHAP 値（各特徴量が予測にどれだけ寄与したかを示す値）を、1つの処理ジョブでまとめて算出できます。Model Monitor のバイアスドリフト監視は本番エンドポイントを継続的に監視するもので、デプロイ前に1回分析するという条件に合いません。学習前バイアス指標はデータ自体の偏りを見るもので、モデルの予測の偏り(1)も特徴量の寄与(2)も分かりません。Ground Truth は学習用データにラベルを付けるサービスで、バイアス指標や特徴量の寄与は算出しません。ポイント：デプロイ前に予測の偏りと寄与を見るなら Clarify の学習後分析、本番の継続監視なら Model Monitor。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H4-008"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Fairness, model explainability and bias detection with SageMaker Clarify",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
+      },
+      {
+        "label": "Difference in Positive Proportions in Predicted Labels (DPPL)",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-post-training-bias-metric-dppl.html"
+      },
+      {
+        "label": "Data and model quality monitoring with Amazon SageMaker Model Monitor",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+      }
+    ],
+    "changes": ""
+  }
+}

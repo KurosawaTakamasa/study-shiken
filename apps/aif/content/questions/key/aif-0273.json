@@ -1,0 +1,21 @@
+{
+  "id": "aif-0273",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AUCは、しきい値をすべて動かしたときの真陽性率と偽陽性率の関係を描いたROC曲線の下の面積で、特定のしきい値に依存せずにモデルの識別能力を比較できます。1に近いほど陽性と陰性をよく見分けられ、0.5はランダムな予測と同程度です。F1スコアや正解率は、0.5のような特定のしきい値を決めて初めて計算できるため、「しきい値に左右されない比較」という条件を満たしません。RMSE は主に回帰で誤差の大きさを測る指標で、二値分類の識別能力の比較には一般的に使いません。ポイント：しきい値を決める前のモデル比較はAUC、決めた後の評価はF1・適合率・再現率。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H1-023"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Metrics and validation（Amazon SageMaker Autopilot）",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "aif-0116",
+  "answer": [
+    "A"
+  ],
+  "explanation": "temperature（温度）は出力のランダムさを調整するパラメータで、低くすると確率の高い単語が選ばれやすくなり、回答が安定し、決定的に近くなります。高くすると多様で創造的な出力になりますが、回答のぶれが大きくなります。最大トークン長は出力の長さの上限であり、ぶれの大きさとは直接関係しません。ストップシーケンスは生成を止める文字列の指定です。ポイント：『正確・一貫性→temperature低』『創造性→temperature高』。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-006"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Influence response generation with inference parameters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      },
+      {
+        "label": "InferenceConfiguration",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InferenceConfiguration.html"
+      },
+      {
+        "label": "How do I optimize prompts to achieve deterministic responses on Amazon Bedrock?",
+        "url": "https://repost.aws/knowledge-center/bedrock-prompts-deterministic-responses"
+      }
+    ],
+    "changes": "「決定的になります」を「決定的に近くなります」に弱めた（低くしても完全に同じ出力になるとは限らないため）。"
+  }
+}

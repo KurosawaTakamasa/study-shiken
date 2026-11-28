@@ -1,0 +1,25 @@
+{
+  "id": "aif-0175",
+  "answer": [
+    "C"
+  ],
+  "explanation": "自社業務での性能を知るには、実際の業務を代表する質問と正解からなる独自の評価用データセットを作り、同じ条件で各モデルを比較するのが最も確実です。Amazon Bedrock Model Evaluation では、独自のプロンプトデータセットを使った評価ジョブを実行できます。汎用ベンチマークの順位やパラメータ数、料金の高さは、自社業務での性能を保証しません。ポイント：最終判断は『自社データで試す』。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-065"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Evaluate the performance of Amazon Bedrock resources",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+      },
+      {
+        "label": "Use prompt datasets for model evaluation in Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-prompt-datasets.html"
+      }
+    ],
+    "changes": ""
+  }
+}

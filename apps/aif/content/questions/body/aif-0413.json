@@ -1,0 +1,16 @@
+{
+  "id": "aif-0413",
+  "exam": "aif",
+  "domain": 5,
+  "topic": "AWS Artifact・AWS Config・AWS Audit Manager の使い分け",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある金融機関のコンプライアンス担当者は、次の3つを実現したいと考えている。①Amazon Bedrock などの AWS のサービスが SOC 2 や ISO 27001 などの第三者認証を受けていることを示す公式のレポートを入手する。②自社アカウントの AI 関連のリソースの設定が、社内のセキュリティルールから外れていないかを継続的に評価し、変更の履歴を追跡する。③監査人に提出する準拠状況の証拠を自動で集めてまとめる。それぞれに対応するサービスの組み合わせとして、最も適切なものはどれか。",
+  "choices": [
+    "① AWS Audit Manager、② AWS Config、③ AWS Artifact",
+    "① AWS Config、② AWS Artifact、③ AWS Audit Manager",
+    "① AWS Artifact、② AWS Config、③ AWS Audit Manager",
+    "① AWS Artifact、② AWS CloudTrail、③ AWS Trusted Advisor"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,33 @@
+{
+  "id": "aif-0098",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon Q Business は、企業のさまざまなデータソースにコネクタで接続し、そのデータをもとに質問への回答、要約、コンテンツ作成を行うフルマネージドの生成AIアシスタントです。利用者のアクセス権限を考慮して回答できます。Amazon Q Developer はソフトウェア開発者向けのアシスタント、Amazon Lex はチャットボットの会話インターフェースを作るサービス、Amazon Polly はテキストを音声に変換するサービスです。ポイント：社内データで答える従業員向けアシスタントは Q Business。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-048"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon Q Business availability change",
+        "url": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/qbusiness-availability-change.html"
+      },
+      {
+        "label": "Connect Amazon Q Business to Microsoft SharePoint Online using least privilege access controls",
+        "url": "https://aws.amazon.com/blogs/machine-learning/connect-amazon-q-business-to-microsoft-sharepoint-online-using-least-privilege-access-controls/"
+      },
+      {
+        "label": "Index your Atlassian Confluence Cloud contents using the Amazon Q Confluence Cloud connector for Amazon Q Business",
+        "url": "https://aws.amazon.com/blogs/machine-learning/index-your-atlassian-confluence-cloud-contents-using-the-amazon-q-confluence-cloud-connector-for-amazon-q-business/"
+      },
+      {
+        "label": "Content Domain 2: Fundamentals of GenAI（AIF-C01 試験ガイド）",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      }
+    ],
+    "changes": ""
+  }
+}

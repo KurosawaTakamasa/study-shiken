@@ -1,0 +1,29 @@
+{
+  "id": "aif-0095",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Amazon SageMaker JumpStart は、事前学習済みの基盤モデルなどを集めた ML ハブで、モデルを選んで自分のアカウント内のエンドポイントにデプロイしたり、ファインチューニングしたりできます。インスタンスの種類などのインフラ設定を細かく制御できるのが特徴です。PartyRock はノーコードで生成AIアプリを試す場、Amazon Q Business は社内向けの生成AIアシスタント、Bedrock のプレイグラウンドはモデルを試す画面で、細かいインフラ制御には向きません。ポイント：「自分のアカウントにデプロイして細かく制御」は JumpStart。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-045"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Deploy publicly available foundation models with the ModelBuilder class",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-use-python-sdk-model-class.html"
+      },
+      {
+        "label": "Fine-tune publicly available foundation models with the ModelTrainer class",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-foundation-models-use-python-sdk-estimator-class.html"
+      },
+      {
+        "label": "Introducing new PartyRock capabilities and free daily usage",
+        "url": "https://aws.amazon.com/blogs/aws/introducing-new-partyrock-capabilities-and-free-daily-usage"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "aif-0022",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon Rekognition は、画像や動画から物体・顔・テキストの検出や、不適切なコンテンツの検出（コンテンツモデレーション）を行えるマネージドサービスで、自分でモデルを学習させなくてもAPIを呼び出すだけで使えます。Amazon Textract は文書画像から文字や表を抽出するサービスで、画像の内容の適切さは判定しません。Amazon Comprehend はテキストを分析するサービス、Amazon Kendra は社内文書を検索するサービスです。ポイント：「画像・動画の中身を見る」は Rekognition。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-022"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Moderating content - Amazon Rekognition",
+        "url": "https://docs.aws.amazon.com/rekognition/latest/dg/moderation.html"
+      },
+      {
+        "label": "Amazon Rekognition – frequently asked questions",
+        "url": "https://aws.amazon.com/rekognition/faqs/"
+      },
+      {
+        "label": "What is Amazon Textract?",
+        "url": "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+      },
+      {
+        "label": "What is Amazon Comprehend?",
+        "url": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+      },
+      {
+        "label": "Amazon Kendra FAQs",
+        "url": "https://aws.amazon.com/kendra/faqs/"
+      }
+    ],
+    "changes": ""
+  }
+}

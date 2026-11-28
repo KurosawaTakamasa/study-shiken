@@ -1,0 +1,29 @@
+{
+  "id": "aif-0257",
+  "answer": [
+    "C"
+  ],
+  "explanation": "正解が明文化されたルールで一意に決まり、結果の再現性（決定性）と根拠の説明が求められる場面では、機械学習ではなく通常のプログラムで規則を実装するのが最も確実で安価です。基盤モデルは確率的に文章を生成するため、同じ入力でも出力が揺らぐことがあり、決定的な結果という条件を満たしにくいです。Comprehend のカスタム分類や Canvas のモデルも統計的な予測で、確信度が高くても誤りがゼロにはならず、根拠を規程どおりに示すこともできません。ポイント：「ルールで決まる・毎回同じ結果・根拠の説明が必須」ならAIを使わない。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H1-007"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Influence response generation with inference parameters - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      },
+      {
+        "label": "Custom classification - Amazon Comprehend",
+        "url": "https://docs.aws.amazon.com/comprehend/latest/dg/how-document-classification.html"
+      },
+      {
+        "label": "Amazon SageMaker Canvas",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "aif-0076",
+  "answer": [
+    "B"
+  ],
+  "explanation": "生成AIは確率的に次のトークンを選ぶため、同じ入力でも出力が変わることがあります。これを非決定性といいます。temperature（出力のランダムさを調整する推論パラメータ）を低くすると、確率の高いトークンが選ばれやすくなり、出力のばらつきを抑えられます。より新しいモデルへの変更、出力トークン数の変更、プロビジョンドスループットの購入は、出力のばらつきには直接効きません。ポイント：ばらつきを抑えたいなら temperature を下げる。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-026"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Design a prompt",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/design-a-prompt.html"
+      },
+      {
+        "label": "Increase model invocation capacity with Provisioned Throughput in Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
+      }
+    ],
+    "changes": ""
+  }
+}

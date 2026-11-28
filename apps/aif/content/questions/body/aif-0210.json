@@ -1,0 +1,16 @@
+{
+  "id": "aif-0210",
+  "exam": "aif",
+  "domain": 4,
+  "topic": "SageMaker Model Cards",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業のMLチームは、開発したモデルごとに、意図した用途、リスク評価、学習データや学習方法の詳細、評価結果を一元的に記録し、監査担当者やビジネス部門と共有したい。最も適切なものはどれか。",
+  "choices": [
+    "AWS AI Service Cards",
+    "Amazon SageMaker Model Cards",
+    "Amazon SageMaker Model Monitor",
+    "AWS CloudTrail"
+  ],
+  "answerCount": 1
+}

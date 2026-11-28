@@ -1,0 +1,29 @@
+{
+  "id": "aif-0267",
+  "answer": [
+    "B"
+  ],
+  "explanation": "SageMaker Model Monitor は、学習データから作ったベースライン（基準となる統計値）と本番の入力データを定期的に比較し、ずれ（データドリフト）を検知すると CloudWatch のアラームなどで知らせることができます。Clarify の学習前バイアス分析は一度きりの分析で、本番データの継続監視という条件を満たしません。CloudWatch の CPU 使用率や遅延はインフラの状態を表すもので、データの中身の変化は分かりません。CloudTrail は誰がどのAPIを呼んだかの記録で、データの統計的な性質は監視しません。ポイント：本番データの中身の変化を継続監視＝Model Monitor、インフラの数値＝CloudWatch、操作履歴＝CloudTrail。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H1-017"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Data quality (SageMaker Model Monitor)",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-data-quality.html"
+      },
+      {
+        "label": "Amazon SageMaker Model Monitor availability change",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+      },
+      {
+        "label": "Fairness, model explainability and bias detection with SageMaker Clarify",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
+      }
+    ],
+    "changes": ""
+  }
+}

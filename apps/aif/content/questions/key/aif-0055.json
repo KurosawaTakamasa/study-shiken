@@ -1,0 +1,25 @@
+{
+  "id": "aif-0055",
+  "answer": [
+    "C"
+  ],
+  "explanation": "埋め込みベクトルを使ったセマンティック検索（意味検索）では、検索語と商品説明をそれぞれベクトルに変換し、類似度（コサイン類似度など）が高いものを探します。そのため、単語が一致しなくても意味が近い商品を見つけられます。正規表現や SQL による検索はキーワードや条件の一致が基本で、意味の近さは扱えません。決定木による分類は検索の仕組みではありません。ポイント：「言葉は違うが意味が近い」を探すならベクトル検索。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-005"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What are Embeddings in Machine Learning?",
+        "url": "https://aws.amazon.com/what-is/embeddings-in-machine-learning/"
+      },
+      {
+        "label": "Key terminology - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html"
+      }
+    ],
+    "changes": ""
+  }
+}

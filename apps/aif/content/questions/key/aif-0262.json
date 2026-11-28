@@ -1,0 +1,29 @@
+{
+  "id": "aif-0262",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon Translate のカスタム用語（Custom Terminology）は、原語と訳語の対応表を登録しておくと、翻訳時にその用語を登録した訳語で訳出させる機能で、モデルの追加学習は不要です（文脈によっては登録した訳語が使われない場合もあります）。Polly のレキシコンは音声合成での読み方（発音）を指定するもので、翻訳結果には影響しません。Comprehend のカスタムエンティティ認識は文章から製品名を見つける（抽出する）ための学習で、翻訳はしません。Bedrock のファインチューニングは追加学習そのものであり、条件に反し、コストと手間も大きくなります。ポイント：「特定の語だけ訳を固定」＝Translate のカスタム用語。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H1-012"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Customizing your translations with custom terminology",
+        "url": "https://docs.aws.amazon.com/translate/latest/dg/how-custom-terminology.html"
+      },
+      {
+        "label": "Managing lexicons",
+        "url": "https://docs.aws.amazon.com/polly/latest/dg/managing-lexicons.html"
+      },
+      {
+        "label": "Custom entity recognition",
+        "url": "https://docs.aws.amazon.com/comprehend/latest/dg/custom-entity-recognition.html"
+      }
+    ],
+    "changes": "解説の「指定どおりに訳出させる」を、文脈によっては使われない場合もあるという公式の注意に合わせて和らげた。"
+  }
+}

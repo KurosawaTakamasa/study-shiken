@@ -1,0 +1,25 @@
+{
+  "id": "aif-0091",
+  "answer": [
+    "D"
+  ],
+  "explanation": "プロビジョンドスループットは、一定期間、決まった量の処理能力（モデルユニット）を確保する料金オプションで、大量かつ安定したリクエストを処理する本番環境に向いています。オンデマンドは使った分だけ払う柔軟な方式ですが、処理能力の確保は保証されません。バッチ推論はリアルタイム性が不要な一括処理向け、プレイグラウンドは試行用の画面で、本番運用には使いません。ポイント：「大量・安定・確保したい」はプロビジョンドスループット。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-041"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Effective cost optimization strategies for Amazon Bedrock",
+        "url": "https://aws.amazon.com/blogs/machine-learning/effective-cost-optimization-strategies-for-amazon-bedrock/"
+      },
+      {
+        "label": "ADVCOST05-BP06 Use provisioned throughput for steady-state agents and on-demand pricing for variable workloads",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/video-streaming-advertising-lens/advcost05-bp06.html"
+      }
+    ],
+    "changes": ""
+  }
+}

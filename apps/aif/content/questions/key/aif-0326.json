@@ -1,0 +1,29 @@
+{
+  "id": "aif-0326",
+  "answer": [
+    "C"
+  ],
+  "explanation": "継続事前学習（continued pre-training）は、大量のラベルなしテキストで基盤モデルの学習を続け、特定分野の語彙や表現に適応させる手法で、ペアが用意できず内容の変化も少ない今回の条件に合います。ファインチューニングは入力と望ましい出力のペア（ラベル付きデータ）が必要で、条件を満たしません。RAG は回答時に文書を検索する仕組みで、検索基盤を運用する体制がないという条件に反します（知識の鮮度が重要な場合に向く手法です）。フューショットは数件の例を示すだけで、数十万件分の専門用語をモデルに身につけさせることはできません。ポイント：『ラベルなし大量データ×分野適応』は継続事前学習、『ペアデータ×タスク適応』はファインチューニング。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-019"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Customize your model to improve its performance for your use case",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+      },
+      {
+        "label": "Amazon Bedrock FAQs",
+        "url": "https://aws.amazon.com/bedrock/faqs/"
+      },
+      {
+        "label": "Pre-training for Amazon Nova models",
+        "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/nova-hp-training.html"
+      }
+    ],
+    "changes": "問題文の「Amazon Bedrock で」を削除した（2026-11-28 時点の Bedrock ユーザーガイドのカスタマイズ手法の一覧に継続事前学習が載っておらず、継続事前学習は SageMaker HyperPod の Amazon Nova などでも行うため）"
+  }
+}

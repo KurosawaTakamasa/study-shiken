@@ -1,0 +1,29 @@
+{
+  "id": "aif-0052",
+  "answer": [
+    "B"
+  ],
+  "explanation": "オンデマンドモードは、入力トークン数と出力トークン数に応じて課金されます。そのため、不要な文章をプロンプトから削り、出力の最大トークン数を適切に制限することが直接のコスト削減につながります。temperature（出力のランダムさを調整するパラメータ）は料金に直接関係しません。プロビジョンドスループットは一定量の処理能力を確保する方式で、不定期な少量利用ではかえって割高になりがちです。ポイント：オンデマンドは「使ったトークンの量」で払う。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-002"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon Bedrock Pricing",
+        "url": "https://aws.amazon.com/bedrock/pricing/"
+      },
+      {
+        "label": "Effective cost optimization strategies for Amazon Bedrock",
+        "url": "https://aws.amazon.com/blogs/machine-learning/effective-cost-optimization-strategies-for-amazon-bedrock/"
+      },
+      {
+        "label": "InferenceConfiguration - Amazon Bedrock API Reference",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_InferenceConfiguration.html"
+      }
+    ],
+    "changes": ""
+  }
+}

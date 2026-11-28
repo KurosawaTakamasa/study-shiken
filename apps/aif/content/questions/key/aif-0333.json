@@ -1,0 +1,25 @@
+{
+  "id": "aif-0333",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Agents は、アクショングループに定義された OpenAPI スキーマ（または関数の定義）の説明文をもとに、どの API をどの引数で呼ぶかを基盤モデルが判断します。そのため、「注文番号から配送予定日を返す」のように、各 API の用途と引数を具体的に書き分けることが最も直接的な改善になります。temperature を上げると判断のぶれが増え、誤った API 呼び出しがかえって増える可能性があります。API の仕様書を Knowledge Bases で検索させても、呼び出し先の判断に使われるのはアクショングループの定義です。最大トークン長は出力の長さの上限で、API の選択精度とは関係しません。ポイント：エージェントの API 選択は『スキーマの説明文の質』で決まる。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-026"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Define OpenAPI schemas for your agent's action groups in Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-api-schema.html"
+      },
+      {
+        "label": "Guidance for Automating Tasks Using Agents for Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/solutions/automating-tasks-using-agents-for-amazon-bedrock/"
+      }
+    ],
+    "changes": ""
+  }
+}

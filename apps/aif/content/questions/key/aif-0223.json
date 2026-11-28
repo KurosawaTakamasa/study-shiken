@@ -1,0 +1,21 @@
+{
+  "id": "aif-0223",
+  "answer": [
+    "C"
+  ],
+  "explanation": "EC2 のような IaaS（インフラをサービスとして借りる形態）では、ゲストOS 以上（OS のパッチ適用、ミドルウェア、アプリケーション、データ）が利用者の責任になります。ハイパーバイザー、データセンターの物理的セキュリティ、AWS のネットワーク回線は AWS の責任です。マネージドサービスほど AWS の担当範囲が広く、EC2 のように自由度が高いサービスほど利用者の担当範囲が広くなります。ポイント：「自由度が高いほど自分の責任も増える」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-008"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Shared Responsibility Model",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      }
+    ],
+    "changes": ""
+  }
+}

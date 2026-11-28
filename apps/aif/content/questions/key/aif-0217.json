@@ -1,0 +1,29 @@
+{
+  "id": "aif-0217",
+  "answer": [
+    "D"
+  ],
+  "explanation": "SageMaker AI のノートブックインスタンスにはIAM実行ロールを関連付けられ、そのロールの一時的な認証情報で S3 にアクセスできます。アクセスキーをコードに書くと、コードの共有や Git への登録で漏えいする危険があります。パブリックアクセスブロック（S3 の公開を防ぐ設定）を解除して公開すると機密データの流出につながり、手作業のコピーはアクセス制御の問題を解決しません。ポイント：「認証情報をコードに書かない」→IAMロール。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-002"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "How to use SageMaker AI execution roles",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html"
+      },
+      {
+        "label": "Security best practices in IAM",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      },
+      {
+        "label": "Blocking public access to your Amazon S3 storage",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "aif-0362",
+  "answer": [
+    "B"
+  ],
+  "explanation": "承認率は集団Aが60÷100＝0.6、集団Bが60÷200＝0.3なので、DI＝0.3÷0.6＝0.5です。DIは1に近いほど集団間の承認率が同程度であることを示し、0.5は集団Bの承認率が集団Aの半分しかないことを意味するため、不利な偏りの可能性があるとして原因を調査すべき値です。どこからを問題とするかに一律の基準はなく、米国の雇用選考で使われる「5分の4ルール」に倣って0.8を目安にする例がある程度で、DIだけで差別の有無を断定はできません。0.3は集団Bの承認率そのもので、DIではありません。2.0は割り算の向きを逆にした値です。承認人数が同じでも母数が異なるため、人数ではなく割合で比べる必要があります。なお、Amazon SageMaker Clarify は現在、新規の利用者の受付を終了しています（既存の利用者は引き続き使えます）。ポイント：DIは「不利な可能性のある集団の陽性率÷有利な集団の陽性率」で、1から離れるほど集団間の差が大きい（ただし偏りの有無は他の指標や背景も合わせて判断）。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H4-018"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Disparate Impact (DI) - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-post-training-bias-metric-di.html"
+      },
+      {
+        "label": "Clarify availability change - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
+      }
+    ],
+    "changes": "問題文のサービス名を Amazon SageMaker Clarify に。解説に Clarify が新規の受付を終了したことの注記を足した。"
+  }
+}

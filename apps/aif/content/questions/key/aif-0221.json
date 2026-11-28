@@ -1,0 +1,29 @@
+{
+  "id": "aif-0221",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS PrivateLink（VPCとAWSサービスをプライベートに接続する仕組み）によるインターフェイス VPC エンドポイントを作ると、VPC 内からインターネットを経由せずに Amazon Bedrock を呼び出せます。NAT ゲートウェイやインターネットゲートウェイはインターネットへ出るための仕組みなので要件に反します。CloudFront はコンテンツ配信ネットワーク（CDN）で、インターネット側からのアクセスを中継する仕組みのため、プライベート接続の手段ではありません。ポイント：「インターネットを通らない」→PrivateLink / VPCエンドポイント。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-006"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Use interface VPC endpoints (AWS PrivateLink) to create a private connection between your VPC and Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html"
+      },
+      {
+        "label": "NAT gateways",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+      },
+      {
+        "label": "What is Amazon CloudFront?",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      }
+    ],
+    "changes": ""
+  }
+}

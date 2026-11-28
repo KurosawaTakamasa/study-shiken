@@ -1,0 +1,21 @@
+{
+  "id": "aif-0272",
+  "answer": [
+    "D"
+  ],
+  "explanation": "この事例では、正当な取引を不正と判定する誤検知（偽陽性）が即座に口座凍結につながり、損害が大きいため、「不正と判定したもののうち本当に不正だった割合」である適合率を重視すべきです。再現率は見逃し（偽陰性）を減らしたいときの指標ですが、見逃しは後段のシステムでも補えるという条件から、優先度は下がります。RMSE は数値を予測する回帰の指標で、二値分類には使いません。正解率は不正がごく少ない不均衡データでは、すべて正常と判定しても高くなるため不適切です。ポイント：「誤って陽性と判定すると困る」＝適合率、「見逃すと困る」＝再現率。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H1-022"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Metrics and validation（Amazon SageMaker Autopilot）",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      }
+    ],
+    "changes": ""
+  }
+}

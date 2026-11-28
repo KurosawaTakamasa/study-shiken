@@ -1,0 +1,29 @@
+{
+  "id": "aif-0320",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Knowledge Bases は、S3 の文書を分割・埋め込みしてベクトルストアに保存したものを検索するため、S3 のファイルを差し替えただけでは反映されず、データソースの同期（取り込みジョブ）を実行して初めてベクトルストアが更新されます。旧料金で答えるのはモデルの記憶ではなく古いベクトルが検索されているためで、ファインチューニングは不要かつ高コストです。temperature は出力のランダム性の設定で、参照する情報の新旧には関係しません。Amazon Neptune Analytics は GraphRAG（文書中の関係をグラフでたどる検索）用の保存先で、保存先を変えても同期をしなければ新しい内容は反映されません。ポイント：RAG で情報が古いときは、まずデータソースの同期状況を疑う。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-013"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Connect to Amazon S3 for your knowledge base",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/s3-data-source-connector.html"
+      },
+      {
+        "label": "Ingest changes directly into a knowledge base",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html"
+      },
+      {
+        "label": "Create an Amazon Bedrock knowledge base with Amazon Neptune Analytics graphs",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-graphs-build.html"
+      }
+    ],
+    "changes": "選択肢Dと解説の Neptune を、Knowledge Bases が実際に使える「Amazon Neptune Analytics」に直し、GraphRAG 用の保存先であることを解説に反映"
+  }
+}

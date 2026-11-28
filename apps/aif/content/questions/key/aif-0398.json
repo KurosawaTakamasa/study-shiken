@@ -1,0 +1,58 @@
+{
+  "id": "aif-0398",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon Q Business は、多数のデータソースのコネクタ（外部のサービスとつなぐ部品）で社内のデータを取り込み、利用者ごとのアクセス権限を守りながら質問に回答する、フルマネージドの生成AIアシスタントです。プログラムを書かずに業務用のAIアプリを作って共有できる Amazon Q Apps も、Amazon Q Business の機能として使えます。Amazon SageMaker Canvas はノーコードで機械学習の予測モデルを作るツールで、社内文書を横断して回答するアシスタントではありません。AWS Transform は古いシステムやコードの移行・近代化を支援するサービスです。Amazon Rekognition は画像や動画を分析するサービスです。なお、Amazon Q Business は 2026年7月31日から新しい利用者の受け付けを終えており、AWS は似た機能を持つサービスとして AWS Quick を案内しています。ポイント：社内データに答えるアシスタントとノーコードのAIアプリ作成なら、Amazon Q Business。",
+  "choiceNotes": [
+    [
+      "A",
+      "正解。社内のさまざまなデータソースにつなぎ、利用者の権限に沿って回答します。ノーコードでAIアプリを作れる Amazon Q Apps も備えています。"
+    ],
+    [
+      "B",
+      "Amazon SageMaker Canvas は、表形式のデータなどからノーコードで機械学習モデルを作って予測するためのツールです。"
+    ],
+    [
+      "C",
+      "AWS Transform は、古いシステムやコードの移行・近代化を支援するサービスです。"
+    ],
+    [
+      "D",
+      "Amazon Rekognition は、画像や動画から物体や顔などを検出・分析するサービスです。"
+    ]
+  ],
+  "origin": {
+    "stock": "practice-35",
+    "originalId": "18"
+  },
+  "overlapWith": [
+    "aif-0098"
+  ],
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon Q Business FAQs",
+        "url": "https://aws.amazon.com/q/business/faqs/"
+      },
+      {
+        "label": "Creating purpose-built Amazon Q Apps（新規受け付け終了の注記あり）",
+        "url": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/purpose-built-qapps.html"
+      },
+      {
+        "label": "Connecting Google Drive to Amazon Q Business",
+        "url": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/google-connector.html"
+      },
+      {
+        "label": "AWS Service Availability Updates（2026年6月）",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+      },
+      {
+        "label": "AWS Transform（Launch Guide）",
+        "url": "https://docs.aws.amazon.com/transform/latest/launchguide/aws-transform.html"
+      }
+    ],
+    "changes": "解説に、Amazon Q Business が2026年7月31日から新規の受け付けを終えたこと（後継の案内は AWS Quick）を書き足した。"
+  }
+}

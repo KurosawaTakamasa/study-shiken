@@ -1,0 +1,21 @@
+{
+  "id": "aif-0182",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon SageMaker Clarify は、SHAP（各特徴量が予測にどれだけ寄与したかを数値化する手法）による特徴量アトリビューションで、個々の予測の根拠を説明できます。Model Monitor は本番データの品質やドリフト（傾向の変化）を継続的に監視する機能で、個別判定の理由説明には向きません。Bedrock Guardrails は生成AIの有害な入出力を防ぐ機能、Ground Truth は学習データにラベルを付ける機能です。ポイント：「なぜその予測になったか」を説明するなら Clarify。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D4-002"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Analysis Results（Amazon SageMaker Clarify）",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-processing-job-analysis-results.html"
+      }
+    ],
+    "changes": ""
+  }
+}

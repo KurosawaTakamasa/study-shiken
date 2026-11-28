@@ -1,0 +1,26 @@
+{
+  "id": "aif-0136",
+  "answer": [
+    "C",
+    "E"
+  ],
+  "explanation": "良いプロンプトは、何をしてほしいかを具体的に示し、目的・対象読者などのコンテキスト（背景情報）と、出力形式を明示します。これにより、期待どおりの出力が得られやすくなります。あいまいな指示は解釈のぶれを生みます。無関係なタスクを詰め込むと、モデルが一部を見落としたり品質が落ちたりしやすくなります。正確さが必要な場面で temperature を最大にすると、出力が不安定になります。ポイント：『具体的に・背景つきで・形式を指定』。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-026"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is prompt engineering?",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-prompt-engineering.html"
+      },
+      {
+        "label": "Inference request parameters and response fields for foundation models",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      }
+    ],
+    "changes": ""
+  }
+}

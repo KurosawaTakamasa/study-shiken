@@ -1,0 +1,16 @@
+{
+  "id": "aif-0224",
+  "exam": "aif",
+  "domain": 5,
+  "topic": "Amazon SageMaker Model Cards",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業は、社内で開発した与信判定モデルについて、想定される用途、学習データの概要、評価結果、リスク評価などを1か所にまとめて文書化し、監査やレビューで参照できるようにしたい。最も適切なものはどれか。",
+  "choices": [
+    "Amazon SageMaker Model Monitor",
+    "Amazon SageMaker Model Cards",
+    "Amazon SageMaker JumpStart",
+    "Amazon SageMaker Ground Truth"
+  ],
+  "answerCount": 1
+}

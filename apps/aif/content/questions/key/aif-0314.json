@@ -1,0 +1,21 @@
+{
+  "id": "aif-0314",
+  "answer": [
+    "A"
+  ],
+  "explanation": "top_k=1 は、次のトークンの候補を確率が最も高い1つだけに絞る設定で、貪欲法（毎回最も確率の高いトークンを選ぶ方法）と同じ動きになります。候補が1つしかないため、temperature で確率分布を平らにしても選ばれるトークンは変わらず、出力が毎回同じになります。temperature は大きいほど多様になる設定で、1.0 で決定的になるわけではありません。ストップシーケンスや最大トークン長は出力の終わり方や長さに関わる設定で、毎回同じ文になる原因ではありません。ポイント：パラメータは組み合わせで効く。top_k や top_p が極端だと temperature の効果は消える。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-007"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Influence response generation with inference parameters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      }
+    ],
+    "changes": ""
+  }
+}

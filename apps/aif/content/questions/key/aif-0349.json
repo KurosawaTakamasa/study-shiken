@@ -1,0 +1,29 @@
+{
+  "id": "aif-0349",
+  "answer": [
+    "C"
+  ],
+  "explanation": "コンテンツフィルターにはプロンプト攻撃（ジェイルブレイク（制約の回避）やプロンプトインジェクションを狙う入力）のカテゴリがあり、有効にすると言い回しが変わっても入力を判定してブロックでき、語句の一覧管理も不要です。単語フィルターは登録した語句との一致で判定するため、毎回異なる言い回しには追いつかず、一覧管理の手間も残ります。コンテキストグラウンディングチェックは回答が参照情報に基づき質問に関連しているかを判定する機能で、入力の攻撃は対象外です。機密情報フィルターの正規表現は決まった形式の情報を見つけるためのもので、自由な文章による攻撃は捉えられません。ポイント：制約を外させようとする入力への対策は、コンテンツフィルターのプロンプト攻撃。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H4-005"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Detect prompt attacks with Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+      },
+      {
+        "label": "Remove a specific list of words and phrases from conversations with word filters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-word-filters.html"
+      },
+      {
+        "label": "Amazon Bedrock FAQs",
+        "url": "https://aws.amazon.com/bedrock/faqs/"
+      }
+    ],
+    "changes": ""
+  }
+}

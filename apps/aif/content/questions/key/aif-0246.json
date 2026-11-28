@@ -1,0 +1,25 @@
+{
+  "id": "aif-0246",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Generative AI Security Scoping Matrix は、生成AIの利用形態を5つに分類します（1：コンシューマーアプリ、2：エンタープライズアプリ、3：事前学習済みモデル、4：ファインチューニング済みモデル、5：自己トレーニングモデル）。既存の基盤モデルを自社データで追加学習（ファインチューニング）して使うのはスコープ4です。スコープ5はモデルをゼロから自社で学習させる場合で、本問とは異なります。ポイント：スコープの数字が大きいほど、利用者が管理する範囲と責任が広がる。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-031"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Securing Generative AI: The Generative AI Security Scoping Matrix",
+        "url": "https://aws.amazon.com/ai/security/generative-ai-scoping-matrix/"
+      },
+      {
+        "label": "Scoping generative AI use cases（Navigating the security landscape of generative AI）",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/navigating-security-landscape-genai/scoping-generative-ai-use-cases.html"
+      }
+    ],
+    "changes": ""
+  }
+}

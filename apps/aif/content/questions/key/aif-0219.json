@@ -1,0 +1,37 @@
+{
+  "id": "aif-0219",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS Secrets Manager は、データベースのパスワードやAPIキーなどの秘密情報（シークレット）を暗号化して保管し、アプリケーションから取得したり、ローテーションを設定したりできるサービスです。AWS Artifact はAWSのコンプライアンスレポートの入手先、AWS Config はリソース設定の記録・評価、Amazon Inspector は脆弱性のスキャンを行うサービスで、秘密情報の保管には使いません。ポイント：「パスワード・APIキーをコードから追い出す」→Secrets Manager。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D5-004"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is AWS Secrets Manager?",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+      },
+      {
+        "label": "Rotate AWS Secrets Manager secrets",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+      },
+      {
+        "label": "What is AWS Artifact?",
+        "url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      },
+      {
+        "label": "What Is AWS Config?",
+        "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+      },
+      {
+        "label": "What is Amazon Inspector?",
+        "url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      }
+    ],
+    "changes": ""
+  }
+}

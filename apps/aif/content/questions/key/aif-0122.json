@@ -1,0 +1,26 @@
+{
+  "id": "aif-0122",
+  "answer": [
+    "A",
+    "C"
+  ],
+  "explanation": "RAG（検索拡張生成：外部の資料を検索して、その内容をプロンプトに加えて回答させる仕組み）は、文書を更新するだけで最新情報を回答に使えるため、再学習が不要です。また根拠となる資料に基づいて回答させるため、ハルシネーション（もっともらしい誤情報の生成）を減らしやすくなります。RAG はモデル自体のパラメータ数を変えません。プロンプトインジェクションを完全に防ぐ機能でもなく、ラベル付けの自動化とも無関係です。ポイント：RAG＝『再学習なしで最新・根拠つき』。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-012"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "検索拡張生成（RAG）とは",
+        "url": "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+      },
+      {
+        "label": "Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+      }
+    ],
+    "changes": ""
+  }
+}

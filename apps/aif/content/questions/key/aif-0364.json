@@ -1,0 +1,25 @@
+{
+  "id": "aif-0364",
+  "answer": [
+    "A"
+  ],
+  "explanation": "クロスアカウントのアクセスでは、リソース側（バケットポリシー：S3バケットに付けるリソースベースポリシー）と呼び出す側（実行ロールのIAMポリシー）の両方で許可が必要で、プリンシパルを実行ロールに絞れば対象も限定できます。IAMユーザーのアクセスキーは長期的な認証情報であり、方針に反します。SCP は付与できる権限の上限を決めるだけで、それ自体は権限を与えないため読み取りは許可されません。パブリックアクセスを有効にすると誰でも読めるため、相手を実行ロールだけに限る条件を満たしません。ポイント：他アカウントに渡すときは「リソースベースポリシー＋相手ロールのIAMポリシー」、SCPは許可を与えない。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H5-002"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "How do I grant cross-account access to objects that are in Amazon S3 buckets?",
+        "url": "https://repost.aws/knowledge-center/cross-account-access-s3"
+      },
+      {
+        "label": "Service control policies (SCPs) - AWS Organizations",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+      }
+    ],
+    "changes": ""
+  }
+}

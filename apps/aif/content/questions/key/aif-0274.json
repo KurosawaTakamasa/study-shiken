@@ -1,0 +1,26 @@
+{
+  "id": "aif-0274",
+  "answer": [
+    "C",
+    "E"
+  ],
+  "explanation": "モデルXは学習データの誤差がとても小さい一方で検証データの誤差が大きく、学習データを丸暗記して新しいデータに対応できない過学習の兆候があります。モデルZは学習データでも誤差が大きく、データの傾向をつかみ切れていない過少学習の兆候があります。過学習しているXをさらに複雑にすると、差はむしろ広がりやすくなります。過少学習のZで正則化（モデルの複雑さを抑える仕組み）を強めると、さらに当てはまりが悪くなります。Yは学習と検証の差が小さく誤差も比較的低いため、3つの中では最もバランスが良いモデルです。ポイント：「学習は良いが検証が悪い」＝過学習、「どちらも悪い」＝過少学習。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H1-024"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Model Fit: Underfitting vs. Overfitting",
+        "url": "https://docs.aws.amazon.com/machine-learning/latest/dg/model-fit-underfitting-vs-overfitting.html"
+      },
+      {
+        "label": "What is Overfitting?",
+        "url": "https://aws.amazon.com/what-is/overfitting/"
+      }
+    ],
+    "changes": ""
+  }
+}

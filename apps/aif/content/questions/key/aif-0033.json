@@ -1,0 +1,21 @@
+{
+  "id": "aif-0033",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Amazon SageMaker AI は、機械学習モデルの構築・学習・デプロイ（本番環境に配置して使えるようにすること）までを一貫して行えるフルマネージドの機械学習プラットフォームで、独自のモデルを開発したい場合に適しています。Amazon Rekognition、Amazon Personalize、Amazon Comprehend は、画像分析・おすすめ・テキスト分析といった特定の用途向けに作られたAIサービスで、用途に合えば手軽ですが、まったく独自の予測モデルを自由に開発する用途には向きません。ポイント：決まった用途ならAIサービス、独自モデルを作るなら SageMaker AI。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-033"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Machine Learning (ML) and Artificial Intelligence (AI) - Overview of Amazon Web Services",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "aif-0389",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "SageMaker Feature Store・SageMaker Model Registry・SageMaker Pipelines",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある企業の MLOps チームは、Amazon SageMaker AI 上での開発の効率と運用の統制を高めたいと考えている。要件は、①チーム間で共通の計算済みの特徴量（顧客の直近30日の購入額など）を再利用できるように管理する、②学習済みモデルのバージョンと、本番へのデプロイの承認状態を管理する、③データの準備から学習・評価・モデルの登録までの流れを自動化する、の3つである。要件と SageMaker AI の機能の対応として、適切なものはどれか。（2つ選択）",
+  "choices": [
+    "要件①に Feature Store、要件②に Model Registry を使う。",
+    "要件②に Model Registry、要件③に Pipelines を使う。",
+    "要件①に Clarify、要件③に Pipelines を使う。",
+    "要件①に Feature Store、要件②に Ground Truth を使う。",
+    "要件②に Model Registry、要件③に Amazon Macie を使う。"
+  ],
+  "answerCount": 2
+}

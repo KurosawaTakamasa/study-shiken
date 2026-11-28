@@ -1,0 +1,25 @@
+{
+  "id": "aif-0120",
+  "answer": [
+    "A"
+  ],
+  "explanation": "ストップシーケンスは、指定した文字列が生成された時点で出力を止める設定です。「質問：」を指定すれば、モデルが次の質問を書き始めたところで生成が終了します。temperature を上げると出力が多様になるだけで、問題は解決しません。top_p を1.0にすると候補が制限されなくなるだけで、問題は解決しません。最大トークン長を大きくすると、余計な続きがさらに長くなる可能性があります。ポイント：『ここで止めたい』はストップシーケンス。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-010"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Influence response generation with inference parameters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      },
+      {
+        "label": "InferenceConfiguration",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_InferenceConfiguration.html"
+      }
+    ],
+    "changes": "top_p を1.0にしたときの説明「ほぼ制限されなくなります」を「制限されなくなり、問題は解決しません」に直した。"
+  }
+}

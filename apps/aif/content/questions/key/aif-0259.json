@@ -1,0 +1,33 @@
+{
+  "id": "aif-0259",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Amazon Transcribe には、文字起こしと同時にPII（個人を特定できる情報）を検出して伏せ字にする機能があり、1つのサービスで条件を満たせます（この機能は英語など一部の言語が対象で、日本語は対象外です）。Amazon Macie はS3内の機密データを見つけて報告するサービスで、テキストの中身を伏せ字にする処理は行わないため条件に合いません。Amazon Comprehend の個人情報検出はテキストが入力で、音声ファイルは直接扱えません。Amazon Polly はテキストを音声にする読み上げサービスで、目的が逆です。ポイント：音声の段階でPIIを伏せるならTranscribe、テキストのPII検出ならComprehend、S3の機密データ発見ならMacie。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H1-009"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Redacting PII in your batch job - Amazon Transcribe",
+        "url": "https://docs.aws.amazon.com/transcribe/latest/dg/pii-redaction-batch.html"
+      },
+      {
+        "label": "Types of Macie findings",
+        "url": "https://docs.aws.amazon.com/macie/latest/user/findings-types.html"
+      },
+      {
+        "label": "Detecting PII entities - Amazon Comprehend",
+        "url": "https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html"
+      },
+      {
+        "label": "What is Amazon Polly?",
+        "url": "https://docs.aws.amazon.com/polly/latest/dg/what-is.html"
+      }
+    ],
+    "changes": ""
+  }
+}

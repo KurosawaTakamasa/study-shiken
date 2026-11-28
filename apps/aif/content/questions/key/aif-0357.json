@@ -1,0 +1,29 @@
+{
+  "id": "aif-0357",
+  "answer": [
+    "A"
+  ],
+  "explanation": "SageMaker Model Cards は、モデルの意図した用途、リスク評価、学習の詳細、評価結果などを1か所に記録する機能で、作成したモデルカードは PDF にエクスポートして社外と共有できます。AWS AI Service Cards は Amazon Rekognition など AWS が提供する AI サービスについて AWS が公開する資料で、顧客が独自に開発したモデルの説明にはなりません。AWS Artifact で入手できるのは AWS 自体のセキュリティやコンプライアンスの監査レポートで、個別のモデルの用途や評価結果は含まれません。Model Monitor のレポートは本番での品質やドリフトの監視結果で、用途やリスク評価をまとめた資料ではありません。ポイント：自社モデルの説明書は Model Cards、AWS の AI サービスの説明書は AI Service Cards。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H4-013"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon SageMaker Model Cards",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+      },
+      {
+        "label": "Introducing AWS AI Service Cards: A new resource to enhance transparency and advance responsible AI",
+        "url": "https://aws.amazon.com/blogs/machine-learning/introducing-aws-ai-service-cards-a-new-resource-to-enhance-transparency-and-advance-responsible-ai/"
+      },
+      {
+        "label": "How do I download and share AWS Artifact documents with regulators and auditors, or with other people in my company?",
+        "url": "https://repost.aws/knowledge-center/download-share-artifact-documents"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "aif-0063",
+  "answer": [
+    "B"
+  ],
+  "explanation": "テキストから画像を生成する（Text-to-Image）用途には、拡散モデルを用いた画像生成モデルが適しています。Amazon Bedrock でも画像生成に対応したモデルを利用できます。テキスト分類、協調フィルタリング（レコメンドの手法）、異常検知は、いずれも既存データを分類・推定する従来型の機械学習の用途で、新しい画像を作り出すことはできません。ポイント：「新しく作る」なら生成モデル、「見分ける」なら識別モデル。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-013"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Content Domain 2: Fundamentals of GenAI（AWS Certified AI Practitioner 試験ガイド）",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      },
+      {
+        "label": "What is a Diffusion Model?",
+        "url": "https://aws.amazon.com/what-is/diffusion-model/"
+      },
+      {
+        "label": "Generating images with Amazon Nova Canvas",
+        "url": "https://docs.aws.amazon.com/nova/latest/userguide/image-generation.html"
+      }
+    ],
+    "changes": ""
+  }
+}

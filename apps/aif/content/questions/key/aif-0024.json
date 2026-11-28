@@ -1,0 +1,37 @@
+{
+  "id": "aif-0024",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon Comprehend は自然言語処理（NLP）のマネージドサービスで、テキストからエンティティ（人名・地名・組織名などの固有の要素）、キーフレーズ、感情（肯定・否定・中立・混在）、言語などを抽出できます。アンケートやレビューの分析に向いています。Amazon Translate はテキストを別の言語に翻訳するサービスで、内容の分析は行いません。Amazon Lex はチャットボットを作るサービス、Amazon Polly はテキストを音声に変換するサービスです。ポイント：「テキストの中身（感情・エンティティ）を分析」は Comprehend。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-024"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is Amazon Comprehend?",
+        "url": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+      },
+      {
+        "label": "Insights - Amazon Comprehend",
+        "url": "https://docs.aws.amazon.com/comprehend/latest/dg/concepts-insights.html"
+      },
+      {
+        "label": "Amazon Translate Features",
+        "url": "https://aws.amazon.com/translate/details/"
+      },
+      {
+        "label": "What is Amazon Lex V2?",
+        "url": "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+      },
+      {
+        "label": "Amazon Polly FAQs",
+        "url": "https://aws.amazon.com/polly/faqs"
+      }
+    ],
+    "changes": "Comprehend の感情は肯定・否定のほかに中立・混在もあるため、問題文を「肯定・否定など」にし、解説に4種類を書き足した。"
+  }
+}

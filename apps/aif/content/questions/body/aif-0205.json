@@ -1,0 +1,16 @@
+{
+  "id": "aif-0205",
+  "exam": "aif",
+  "domain": 4,
+  "topic": "SageMaker Model Monitor",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業は、本番環境にデプロイした与信モデルについて、運用開始後に入力データの傾向が変わり、特定の集団に対するバイアスが徐々に大きくなっていないかを継続的に監視し、しきい値を超えたらアラートを出したい。最も適切なサービスはどれか。",
+  "choices": [
+    "Amazon SageMaker Ground Truth",
+    "Amazon SageMaker Model Monitor",
+    "Amazon SageMaker Model Cards",
+    "Amazon Bedrock Guardrails"
+  ],
+  "answerCount": 1
+}

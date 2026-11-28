@@ -1,0 +1,25 @@
+{
+  "id": "aif-0047",
+  "answer": [
+    "C"
+  ],
+  "explanation": "RMSE（二乗平均平方根誤差）は、予測値と実測値の差を二乗して平均し、その平方根をとった値で、回帰モデルの誤差の大きさを表します。平方根をとるため、予測対象と同じ単位（この場合kWh）で解釈でき、値が小さいほど良いモデルです。MSE（平均二乗誤差）は平方根をとる前の値で、単位が二乗になります。適合率、AUC、F1スコアはいずれも分類モデルの評価指標で、数値を予測する回帰モデルには使いません。ポイント：分類は「適合率・再現率・F1・AUC」、回帰は「MSE・RMSE」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-047"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Metrics and validation - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      },
+      {
+        "label": "MLPERF02-BP01 Define relevant evaluation metrics - Machine Learning Lens",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlperf02-bp01.html"
+      }
+    ],
+    "changes": ""
+  }
+}

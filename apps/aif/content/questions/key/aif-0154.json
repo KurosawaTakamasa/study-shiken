@@ -1,0 +1,25 @@
+{
+  "id": "aif-0154",
+  "answer": [
+    "A"
+  ],
+  "explanation": "ファインチューニングは、入力と期待する出力のペア（ラベル付きデータ）を使って事前学習済みモデルの重みを追加学習させ、特定のタスクや回答スタイルに適応させる手法です。「問い合わせ文と模範回答のペア」はまさにラベル付きデータです。継続事前学習はラベルなしのドメインデータで知識を広げる手法です。ゼロショットプロンプトはモデルを学習させません。ゼロからの事前学習は過剰に高コストです。ポイント：『入力と正解のペア』があればファインチューニング。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-044"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Customize models in Amazon Bedrock with your own data using fine-tuning and continued pre-training",
+        "url": "https://aws.amazon.com/blogs/aws/customize-models-in-amazon-bedrock-with-your-own-data-using-fine-tuning-and-continued-pre-training/"
+      },
+      {
+        "label": "Amazon Nova customization on SageMaker Training Jobs",
+        "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/nova-model-training-job.html"
+      }
+    ],
+    "changes": ""
+  }
+}

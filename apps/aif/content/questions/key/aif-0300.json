@@ -1,0 +1,33 @@
+{
+  "id": "aif-0300",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon Bedrock Knowledge Bases は、文書の取り込み・チャンキング・埋め込み・ベクトルストアへの保存と検索までをマネージドで行う RAG の機能で、使用する基盤モデルやプロンプトを選び、自社アプリに API で組み込めます。Amazon Q Business は主に従業員向けの業務アシスタントとして完成した形で提供されるサービスで、使用する基盤モデルを利用者が選んだりプロンプトを細かく制御したりするという条件に合いません。Q Developer は開発者向けのコーディング支援で、顧客向けのチャット機能を提供するものではありません。JumpStart で自前構築すると、避けたい検索の仕組みの構築・運用が必要になります。ポイント：「モデルやプロンプトを自分で制御したい」は Bedrock、「社員がすぐ使う完成品」は Q Business。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H2-024"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+      },
+      {
+        "label": "What is Amazon Q Business?",
+        "url": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/what-is.html"
+      },
+      {
+        "label": "What is Amazon Q Developer?",
+        "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html"
+      },
+      {
+        "label": "Deploy a Model (SageMaker JumpStart)",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-deploy.html"
+      }
+    ],
+    "changes": "選択肢Dのサービス名を公式の表記（Amazon SageMaker JumpStart）にした。"
+  }
+}

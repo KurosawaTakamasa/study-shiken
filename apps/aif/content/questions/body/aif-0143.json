@@ -1,0 +1,17 @@
+{
+  "id": "aif-0143",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "Guardrailsによるリスク対策",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある企業が、顧客向け生成AIチャットボットの入出力の安全性を高めるために Amazon Bedrock Guardrails を導入する。Guardrails で対策できるものはどれか。（2つ選択）",
+  "choices": [
+    "ジェイルブレイクやプロンプトインジェクションなどのプロンプト攻撃の検出",
+    "Webアプリケーションに対する DDoS 攻撃の緩和",
+    "IAM アクセスキーの自動ローテーション",
+    "応答に含まれる個人情報（PII）の検出とマスキング",
+    "学習済みモデルの重みに含まれる汚染データの除去"
+  ],
+  "answerCount": 2
+}

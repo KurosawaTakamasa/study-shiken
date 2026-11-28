@@ -1,0 +1,26 @@
+{
+  "id": "aif-0032",
+  "answer": [
+    "A",
+    "C"
+  ],
+  "explanation": "まず Amazon Transcribe で通話音声をテキストに書き起こし、次に Amazon Comprehend でそのテキストの感情（肯定・否定など）を分析する、という組み合わせが適しています。Amazon Polly はテキストを音声に変換する逆方向のサービスで、録音の分析には使いません。Amazon Rekognition は画像・動画の分析サービスです。Amazon Lex はチャットボットを作るサービスで、録音済み通話の分析には向きません。ポイント：「音声 →（Transcribe）→ テキスト →（Comprehend）→ 感情」の流れで覚える。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-032"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Analyzing contact center calls—Part 1: Use Amazon Transcribe and Amazon Comprehend to analyze customer sentiment",
+        "url": "https://aws.amazon.com/blogs/machine-learning/analyzing-contact-center-calls-part-1-use-amazon-transcribe-and-amazon-comprehend-to-analyze-customer-sentiment/"
+      },
+      {
+        "label": "Sentiment - Amazon Comprehend",
+        "url": "https://docs.aws.amazon.com/comprehend/latest/dg/how-sentiment.html"
+      }
+    ],
+    "changes": ""
+  }
+}

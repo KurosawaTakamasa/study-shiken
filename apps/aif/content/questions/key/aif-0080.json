@@ -1,0 +1,26 @@
+{
+  "id": "aif-0080",
+  "answer": [
+    "C",
+    "D"
+  ],
+  "explanation": "モデルを選ぶ際は、業務で扱う言語やデータの種類（テキスト・画像など）に対応しているか、応答速度やトークン単価が要件と予算に合うかが重要な観点です。ほかにも、精度、コンテキストウィンドウの長さ、カスタマイズのしやすさなどを考慮します。学習に使った GPU の型番、提供企業の創業年、IDE の種類は、モデルが業務要件を満たすかどうかとは関係がありません。ポイント：選定の軸は「できること（機能）」と「速さ・費用」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-030"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Optimizing AI responsiveness: A practical guide to Amazon Bedrock latency-optimized inference",
+        "url": "https://aws.amazon.com/blogs/machine-learning/optimizing-ai-responsiveness-a-practical-guide-to-amazon-bedrock-latency-optimized-inference/"
+      },
+      {
+        "label": "What is Generative AI?",
+        "url": "https://aws.amazon.com/what-is/generative-ai/"
+      }
+    ],
+    "changes": ""
+  }
+}

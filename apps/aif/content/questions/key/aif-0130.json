@@ -1,0 +1,25 @@
+{
+  "id": "aif-0130",
+  "answer": [
+    "C"
+  ],
+  "explanation": "ゼロからの事前学習は、膨大なデータと大量のGPU、長い学習期間が必要で、最もコストが高い手法です。一般的なコストの目安は、インコンテキスト学習（プロンプトだけで対応）＜RAG＜ファインチューニング＜継続事前学習＜事前学習の順に大きくなります。インコンテキスト学習と RAG はモデルの重みを更新しないため比較的低コストです。ファインチューニングは学習を伴いますが、事前学習ほど大量のデータは不要です。ポイント：コストは『プロンプト＜RAG＜ファインチューニング＜継続事前学習＜事前学習』。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-020"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "What is an AI Model?",
+        "url": "https://aws.amazon.com/what-is/ai-model/"
+      },
+      {
+        "label": "Model customization - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/customizing-models.html"
+      }
+    ],
+    "changes": ""
+  }
+}

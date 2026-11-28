@@ -1,0 +1,33 @@
+{
+  "id": "aif-0265",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon Augmented AI（A2I）は、推論結果のうち確信度が低いものなど条件に合うものだけを人のレビューに回すワークフローを作るサービスで、Textract との連携が組み込まれているため独自開発が不要です。Ground Truth は学習データを作るためのラベル付けサービスで、本番の推論結果を1件ずつ人が確認・修正する用途ではありません。Model Monitor は品質の変化を検知して知らせるだけで、個々の書類をレビューに回す仕組みはありません。Clarify は予測の根拠を説明するツールで、レビューの振り分けは行いません。ポイント：学習前のラベル付け＝Ground Truth、本番推論後の人の確認＝A2I。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H1-015"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Using Amazon Augmented AI for Human Review",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html"
+      },
+      {
+        "label": "Use Amazon Augmented AI with Amazon Textract",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-textract-task-type.html"
+      },
+      {
+        "label": "HumanLoopConfig (Amazon Textract API Reference)",
+        "url": "https://docs.aws.amazon.com/textract/latest/APIReference/API_HumanLoopConfig.html"
+      },
+      {
+        "label": "Training data labeling using humans with Amazon SageMaker Ground Truth",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+      }
+    ],
+    "changes": ""
+  }
+}

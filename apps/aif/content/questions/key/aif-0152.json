@@ -1,0 +1,29 @@
+{
+  "id": "aif-0152",
+  "answer": [
+    "D"
+  ],
+  "explanation": "検索した文書に埋め込まれた悪意のある指示がモデルに実行されるリスクは、間接的なプロンプトインジェクションと呼ばれます。対策としては、信頼できる文書だけを取り込むデータ管理、プロンプトテンプレートで指示と参照データを明確に区切ること、Amazon Bedrock Guardrails などによる入出力の検査を組み合わせることが有効です。temperature や最大トークン長の調整は攻撃の防止になりません。信頼性を問わず文書を取り込むと、リスクはむしろ高まります。ポイント：RAG の参照データも『攻撃の入口』になりうる。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-042"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Securing Amazon Bedrock Agents: A guide to safeguarding against indirect prompt injections",
+        "url": "https://aws.amazon.com/blogs/machine-learning/securing-amazon-bedrock-agents-a-guide-to-safeguarding-against-indirect-prompt-injections/"
+      },
+      {
+        "label": "Best practices to avoid prompt injection attacks",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/llm-prompt-engineering-best-practices/best-practices.html"
+      },
+      {
+        "label": "Prompt injection security",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-injection.html"
+      }
+    ],
+    "changes": "選択肢Dと解説の「Guardrails」を正式名「Amazon Bedrock Guardrails」にした。"
+  }
+}

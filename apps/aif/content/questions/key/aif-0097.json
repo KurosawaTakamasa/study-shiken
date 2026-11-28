@@ -1,0 +1,29 @@
+{
+  "id": "aif-0097",
+  "answer": [
+    "C"
+  ],
+  "explanation": "PartyRock は、Amazon Bedrock の基盤モデルを使った生成AIアプリを、ノーコードで作って共有できる体験用のプレイグラウンドです。AWS アカウントがなくても利用を始められるため、生成AIやプロンプトエンジニアリングを学ぶ入門に向いています。SageMaker Studio や SageMaker JumpStart は ML モデルの開発・学習・デプロイのための本格的な環境で、ノーコードでプロンプトを組み合わせたアプリを手軽に作って共有する用途には向きません。Amazon Q Developer は開発者向けのコーディング支援ツールです。ポイント：「アカウント不要・ノーコードで生成AIアプリ体験」は PartyRock。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D2-047"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Introducing new PartyRock capabilities and free daily usage",
+        "url": "https://aws.amazon.com/blogs/aws/introducing-new-partyrock-capabilities-and-free-daily-usage"
+      },
+      {
+        "label": "New Discover Apps page for PartyRock, an Amazon Bedrock Playground",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2023/11/app-discovery-page-partyrock-bedrock-playground/"
+      },
+      {
+        "label": "Amazon SageMaker Studio simplifies getting started for new AI/ML builders with social sign-in",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/10/sagemaker-studio-new-sign-in-options/"
+      }
+    ],
+    "changes": "SageMaker Studio に AWS アカウントの手続きなしで始められるソーシャルサインインが加わったため、解説の「AWS アカウント上で使う」を、用途の違い（ML 開発環境でノーコードのアプリ作りには向かない）の説明に直した。"
+  }
+}

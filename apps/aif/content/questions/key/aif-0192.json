@@ -1,0 +1,33 @@
+{
+  "id": "aif-0192",
+  "answer": [
+    "B"
+  ],
+  "explanation": "コンテキストグラウンディングチェックは、モデルの回答が参照情報（ソース）に基づいているか（グラウンディング）と、質問に関連しているか（関連性）を評価し、しきい値を下回る回答をブロックできます。RAG におけるハルシネーション対策として有効です。プロビジョンドスループットは推論の処理能力を確保する購入オプション、カスタムワードフィルターは指定した単語や語句の出現をブロックする機能、Clarify のバイアス指標は集団間の偏りを評価する機能で、回答が根拠に基づくかは判定できません。ポイント：「根拠に基づくか」をチェックするのはグラウンディングチェック。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D4-012"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Use contextual grounding check to filter hallucinations in responses",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+      },
+      {
+        "label": "Purchase a Provisioned Throughput for an Amazon Bedrock model",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-thru-purchase.html"
+      },
+      {
+        "label": "Build responsible AI applications with Amazon Bedrock Guardrails",
+        "url": "https://aws.amazon.com/blogs/machine-learning/build-responsible-ai-applications-with-amazon-bedrock-guardrails/"
+      },
+      {
+        "label": "Pre-training Data Bias（Amazon SageMaker Clarify）",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html"
+      }
+    ],
+    "changes": ""
+  }
+}

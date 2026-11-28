@@ -1,0 +1,29 @@
+{
+  "id": "aif-0142",
+  "answer": [
+    "B"
+  ],
+  "explanation": "フューショットプロンプトは、複数の入出力例をプロンプトに含めることで、モデルに独自の判定基準や出力形式を理解させる手法です。重みの更新が不要なため、ファインチューニングより手軽に精度を改善できます。例なしのゼロショットでは、自社独自の基準が伝わりにくくなります。temperature を最大にすると結果が不安定になります。分類したいレビュー文をネガティブプロンプトにするのは誤った使い方です。ポイント：独自基準は『例を見せて』伝える。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-032"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Prompt engineering concepts",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html"
+      },
+      {
+        "label": "Influence response generation with inference parameters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html"
+      },
+      {
+        "label": "Amazon Nova Canvas prompting best practices",
+        "url": "https://docs.aws.amazon.com/nova/latest/userguide/prompting-image-generation.html"
+      }
+    ],
+    "changes": ""
+  }
+}

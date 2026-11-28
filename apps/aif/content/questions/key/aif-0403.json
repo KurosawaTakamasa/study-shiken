@@ -1,0 +1,47 @@
+{
+  "id": "aif-0403",
+  "answer": [
+    "C"
+  ],
+  "explanation": "①の型番のような固有の文字列は、意味の近さで探すベクトル検索だけでは見つけにくいため、キーワードの一致でも探すハイブリッド検索を使います。②は、文書に年度などの属性（メタデータ）を付けておき、検索の対象をその条件で絞り込むメタデータフィルタリングで解決できます。③は、いったん多めに取得した候補を、リランキング（質問との関連の強さで候補を並べ替え直す処理）で評価し直し、上位を選ぶ精度を高めます。埋め込みモデルの次元数を増やしても完全一致の検索が得意になるわけではなく、temperature（出力のばらつきの度合い）は生成側の設定なので検索の順位は変わりません。チャンクサイズを大きくしても古い文書は除かれず、取得件数を5件に減らすだけでは正しい文書が外れてしまいます。セマンティックチャンキング（意味のまとまりで文書を分割する方法）や最大トークン数は、型番の一致や年度の絞り込みには効きません。ポイント：型番はハイブリッド検索、属性での絞り込みはメタデータフィルタリング、候補の並べ替えはリランキング。",
+  "choiceNotes": [
+    [
+      "A",
+      "次元数を増やしても型番の完全一致が得意になるわけではなく、temperature は生成側の設定なので検索結果の順位は変わりません。"
+    ],
+    [
+      "B",
+      "チャンクを大きくしても古い年度の文書は除かれず、取得件数を5件に減らすだけでは正しい文書が候補から外れてしまいます。"
+    ],
+    [
+      "C",
+      "型番の一致はキーワード検索を組み合わせたハイブリッド検索、年度の絞り込みはメタデータフィルタリング、候補の並べ替えはリランキングで解決できます。"
+    ],
+    [
+      "D",
+      "③は正しいものの、分割の方法を変えても型番の一致は改善せず、最大トークン数を増やしても古い文書は除かれません。"
+    ]
+  ],
+  "origin": {
+    "stock": "practice-35",
+    "originalId": "23"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Configure and customize queries and response generation",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+      },
+      {
+        "label": "Amazon Bedrock Knowledge Bases now supports metadata filtering to improve retrieval accuracy",
+        "url": "https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-knowledge-bases-now-supports-metadata-filtering-to-improve-retrieval-accuracy/"
+      },
+      {
+        "label": "Improve the relevance of query responses with a reranker model in Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html"
+      }
+    ],
+    "changes": ""
+  }
+}

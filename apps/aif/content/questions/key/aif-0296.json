@@ -1,0 +1,29 @@
+{
+  "id": "aif-0296",
+  "answer": [
+    "C"
+  ],
+  "explanation": "ファインチューニングの学習料金は「学習データのトークン数×エポック数」で計算されるため、200万×3＝600万トークン、600万÷1,000×0.008＝48ドルになります。さらにカスタムモデルには、月ごとのモデル保存料金と、推論の料金が別途かかります（推論の方式はモデルによって異なり、プロビジョンドスループットの購入が必要な場合も、オンデマンドで使える場合もありますが、いずれにしても無料にはなりません）。約16ドルはエポック数を掛け忘れた値で、約144ドルはエポック数を二重に掛けた値です。学習後に保存や推論が無料になるという説明は誤りで、使わない期間も保存料金がかかる点に注意が必要です。ポイント：カスタムモデルのコストは「学習（トークン×エポック）＋保存＋推論」の3つ。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H2-020"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon Bedrock Pricing",
+        "url": "https://aws.amazon.com/bedrock/pricing/"
+      },
+      {
+        "label": "Custom model hyperparameters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models-hp.html"
+      },
+      {
+        "label": "Deploy a custom model for on-demand inference",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/deploy-custom-model-on-demand.html"
+      }
+    ],
+    "changes": ""
+  }
+}

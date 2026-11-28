@@ -1,0 +1,16 @@
+{
+  "id": "aif-0096",
+  "exam": "aif",
+  "domain": 2,
+  "topic": "BedrockとJumpStartの違い",
+  "level": "basic",
+  "status": "draft",
+  "question": "Amazon Bedrock と Amazon SageMaker JumpStart の違いとして、最も適切なものはどれか。",
+  "choices": [
+    "Bedrock はサーバーレスでモデルを利用でき、JumpStart はモデルを自分のアカウントのインスタンスにデプロイして管理する",
+    "Bedrock は自社データセンターに導入するオンプレミス専用のサービスで、JumpStart はクラウド上でのみ使えるサービスである",
+    "Bedrock は Stable Diffusion などの画像生成モデル専用のサービスで、JumpStart はテキスト生成モデル専用のサービスである",
+    "Bedrock ではファインチューニングができず、JumpStart ではデプロイしたモデルにプロンプトを送って推論することができない"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "aif-0390",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "Amazon Textract・Amazon Comprehend",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある保険会社は、顧客から郵送されてスキャンした PDF の請求書から、請求日・金額・表形式の明細を自動で取り出したいと考えている。さらに、顧客から寄せられた自由記述のアンケートの文章から、感情（肯定・否定など）や固有名詞を分析したい。AWS のサービスの組み合わせとして、最も適切なものはどれか。",
+  "choices": [
+    "請求書の抽出に Amazon Textract、アンケートの分析に Amazon Comprehend を使う。",
+    "請求書の抽出に Amazon Comprehend、アンケートの分析に Amazon Rekognition を使う。",
+    "請求書の抽出に Amazon Polly、アンケートの分析に Amazon Transcribe を使う。",
+    "請求書の抽出とアンケートの分析の両方に、Amazon Translate を使う。"
+  ],
+  "answerCount": 1
+}

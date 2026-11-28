@@ -1,0 +1,47 @@
+{
+  "id": "aif-0396",
+  "answer": [
+    "A"
+  ],
+  "explanation": "プロンプトキャッシュ（リクエストの間で共通するプロンプトの先頭部分を一時的に保存して再利用するしくみ）を使うと、2回目以降は同じ文書部分を最初から処理し直さずに済むため、その部分の入力トークンの料金と、最初のトークンが返るまでの時間（TTFT）を大きく減らせます。temperature（出力のばらつきを調整する値）を下げても、出力が安定するだけで入力の処理量は変わりません。バッチ推論は大量のデータを非同期でまとめて処理する方式で、利用者が続けて質問する対話型のアプリには向きません。maxTokens は出力の上限を決める値で、大きくしても共通の入力部分のコストは減りません。ポイント：同じ長い前提を毎回送るなら、プロンプトキャッシュ。",
+  "choiceNotes": [
+    [
+      "A",
+      "正解。共通の長い先頭部分（システムの指示や参照文書、多数の例など）をキャッシュすると、2回目以降はその部分の料金と待ち時間を抑えられます。"
+    ],
+    [
+      "B",
+      "temperature は出力のランダムさを調整する値で、入力トークンの料金や処理時間は変わりません。"
+    ],
+    [
+      "C",
+      "バッチ推論は結果をすぐに返さない非同期の処理で、利用者と続けてやり取りするアプリには向きません。"
+    ],
+    [
+      "D",
+      "maxTokens は出力の長さの上限で、大きくしても共通の入力部分のコストは減りません。"
+    ]
+  ],
+  "origin": {
+    "stock": "practice-35",
+    "originalId": "16"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Prompt caching for faster model inference (Amazon Bedrock User Guide)",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html"
+      },
+      {
+        "label": "GENCOST03-BP03 Implement prompt caching to reduce token costs",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gencost03-bp03.html"
+      },
+      {
+        "label": "Process multiple prompts with batch inference",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html"
+      }
+    ],
+    "changes": ""
+  }
+}

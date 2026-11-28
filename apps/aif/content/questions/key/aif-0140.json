@@ -1,0 +1,25 @@
+{
+  "id": "aif-0140",
+  "answer": [
+    "C"
+  ],
+  "explanation": "ゼロショットプロンプトは、入出力の例を示さず、指示だけでタスクを実行させる手法です。モデルが事前学習で得た一般的な能力に頼るため、翻訳のような一般的なタスクでは十分に機能することが多いです。フューショットは複数の例、シングルショット（ワンショット）は1つの例を示す手法です。Chain-of-Thought は段階的な推論過程を書かせる手法です。ポイント：『ショット＝例の数』。0個ならゼロショット。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D3-030"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Best practices to build generative AI applications on AWS",
+        "url": "https://aws.amazon.com/blogs/machine-learning/best-practices-to-build-generative-ai-applications-on-aws/"
+      },
+      {
+        "label": "What is prompt engineering?",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-prompt-engineering.html"
+      }
+    ],
+    "changes": ""
+  }
+}

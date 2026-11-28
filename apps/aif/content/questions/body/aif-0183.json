@@ -1,0 +1,17 @@
+{
+  "id": "aif-0183",
+  "exam": "aif",
+  "domain": 4,
+  "topic": "責任あるAIの観点",
+  "level": "basic",
+  "status": "draft",
+  "question": "AWS が責任あるAIの観点（ディメンション）として挙げているものはどれか。（2つ選択）",
+  "choices": [
+    "スケーラビリティ",
+    "制御性",
+    "コスト最適化",
+    "透明性",
+    "低レイテンシ"
+  ],
+  "answerCount": 2
+}

@@ -1,0 +1,29 @@
+{
+  "id": "aif-0374",
+  "answer": [
+    "A"
+  ],
+  "explanation": "ML Lineage Tracking はデータセット、処理ジョブ、学習ジョブ、モデルなどのつながりを記録し、データリネージ（データがどこから来てどう加工されたかの系譜）をたどれるようにします。Glue Data Catalog はデータの場所やスキーマなどのメタデータを登録して検索できるデータカタログです。Model Cards はモデルの用途や評価結果を人が書いてまとめる文書で、ジョブ間の関係を自動で記録するものではないため(1)を満たしません。CloudTrail はAPI操作の記録で、データセットをメタデータで探す仕組みではないため(2)を満たしません。Model Monitor は本番の品質監視、Macie は機密データの発見で、どちらの要求にも合いません。ポイント：系譜をたどる＝リネージ、データを探す＝カタログ、文書化＝Model Cards。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H5-012"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Amazon SageMaker ML Lineage Tracking",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking.html"
+      },
+      {
+        "label": "Data discovery and cataloging in AWS Glue",
+        "url": "https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html"
+      },
+      {
+        "label": "Amazon SageMaker Model Cards",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+      }
+    ],
+    "changes": ""
+  }
+}

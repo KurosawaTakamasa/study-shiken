@@ -1,0 +1,37 @@
+{
+  "id": "aif-0264",
+  "answer": [
+    "D"
+  ],
+  "explanation": "SageMaker Feature Store は特徴量を一元的に保存・共有するサービスで、学習用の履歴を持つオフラインストアと、推論時に最新値を低レイテンシで返すオンラインストアを備えています。同じ特徴量を学習と推論の両方で使えるため、食い違い（学習・推論スキュー）を防げます。Data Wrangler は前処理を効率化しますが、推論時に最新値を低レイテンシで提供する仕組みではありません。Model Registry はモデルのバージョンと承認状態を管理するもので、特徴量の提供は行いません。Clarify は説明可能性やバイアスの分析ツールで、特徴量を削除しても根本原因は解決しません。ポイント：「学習と推論で同じ特徴量を」「オンラインで低レイテンシ」＝Feature Store。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H1-014"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Create, store, and share features with Feature Store",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html"
+      },
+      {
+        "label": "Amazon SageMaker AI FAQs",
+        "url": "https://aws.amazon.com/sagemaker/ai/faqs/"
+      },
+      {
+        "label": "Data preparation (SageMaker Canvas / Data Wrangler)",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-data-prep.html"
+      },
+      {
+        "label": "Model Registration Deployment with Model Registry",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html"
+      },
+      {
+        "label": "Fairness, model explainability and bias detection with SageMaker Clarify",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
+      }
+    ],
+    "changes": ""
+  }
+}

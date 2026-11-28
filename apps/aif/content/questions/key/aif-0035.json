@@ -1,0 +1,29 @@
+{
+  "id": "aif-0035",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Amazon SageMaker Data Wrangler は、機械学習用データの取り込み、可視化、品質の確認、変換（前処理・特徴量エンジニアリング）を、視覚的な画面と組み込みの変換機能で行える機能です。Model Monitor はデプロイ後のモデルやデータの品質を監視する機能、Ground Truth はデータにラベルを付ける機能、JumpStart は事前学習済みモデルやソリューションのテンプレートを提供する機能で、いずれもデータの前処理が主目的ではありません。なお、Data Wrangler は現在 Amazon SageMaker Canvas に統合されており、Canvas の中で視覚的な画面に加えて自然言語の指示でもデータを探索・変換できます。ポイント：「Wrangle＝（データを）手なずける」で前処理担当と覚える。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-035"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Prepare ML Data with Amazon SageMaker Data Wrangler",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler.html"
+      },
+      {
+        "label": "Get Insights On Data and Data Quality",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler-data-insights.html"
+      },
+      {
+        "label": "AWS Service Availability Updates (Jun 30, 2026)",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+      }
+    ],
+    "changes": "解説に、Data Wrangler が現在は SageMaker Canvas に統合されていることを追記した。"
+  }
+}

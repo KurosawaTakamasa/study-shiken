@@ -1,0 +1,30 @@
+{
+  "id": "aif-0007",
+  "answer": [
+    "B",
+    "E"
+  ],
+  "explanation": "モデルのバイアス（偏り）は、学習データに特定の集団が少ない・偏っているなどの原因で生じることが多いため、母集団を適切に代表するデータを集め直すことが根本的な対策です。Amazon SageMaker Clarify は、学習データやモデルの予測にバイアスがないかを指標で検出し、予測の根拠（説明可能性）も示せる、Amazon SageMaker AI の機能です。学習回数を増やしてもデータの偏りは解消されず、むしろ偏りを強く学習するおそれがあります。インスタンスサイズは処理性能の話で公平性とは無関係です。Amazon Polly はテキスト読み上げのサービスです。ポイント：バイアス検出といえば SageMaker Clarify。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-007"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Fairness, model explainability and bias detection with SageMaker Clarify",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
+      },
+      {
+        "label": "Amazon SageMaker Documentation",
+        "url": "https://aws.amazon.com/documentation-overview/sagemaker/"
+      },
+      {
+        "label": "Amazon Polly FAQs",
+        "url": "https://aws.amazon.com/polly/faqs"
+      }
+    ],
+    "changes": "解説で SageMaker Clarify を「サービス」から「Amazon SageMaker AI の機能」に直した。"
+  }
+}

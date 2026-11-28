@@ -1,0 +1,33 @@
+{
+  "id": "aif-0350",
+  "answer": [
+    "D"
+  ],
+  "explanation": "単語フィルターは指定した語句（カスタム単語）を完全一致でブロックできるうえ、AWS が用意する卑語（冒涜的な言葉）のリストを有効にするだけで一般的な罵り言葉にも対応できるため、2つの条件を1つの機能で満たします。拒否トピックは話題単位で拒否する機能で、決まった数語を確実に止める用途に向かず、卑語のリストもありません。コンテンツフィルターはヘイトや侮辱などをカテゴリ単位で強度判定するもので、コード名のような独自の語句は扱えません。機密情報フィルターは個人情報や正規表現に一致する情報が対象で、用意された卑語リストはなく(2)を満たしません。ポイント：「決まった語句」と「卑語リスト」は単語フィルター。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H4-006"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Remove a specific list of words and phrases from conversations with word filters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-word-filters.html"
+      },
+      {
+        "label": "Block denied topics to help remove harmful content",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html"
+      },
+      {
+        "label": "Remove PII from conversations by using sensitive information filters",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html"
+      },
+      {
+        "label": "Amazon Bedrock FAQs",
+        "url": "https://aws.amazon.com/bedrock/faqs/"
+      }
+    ],
+    "changes": ""
+  }
+}

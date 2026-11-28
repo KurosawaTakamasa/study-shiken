@@ -1,0 +1,21 @@
+{
+  "id": "aif-0043",
+  "answer": [
+    "B"
+  ],
+  "explanation": "適合率（Precision）は「陽性と予測したもののうち、実際に陽性だった割合」で、TP ÷（TP ＋ FP）＝ 80 ÷（80 ＋ 20）＝ 0.80 です。約0.67 は再現率（Recall：実際の陽性のうち正しく見つけた割合）で、80 ÷（80 ＋ 40）で求めます。約0.73 は適合率と再現率の調和平均であるF1スコアです。0.94 は正解率（Accuracy）で、（80 ＋ 860）÷ 1,000 です。混同行列（予測と実際の組み合わせを4つのマスで表した表）から各指標を計算できるようにしておきましょう。ポイント：適合率は分母が「予測した陽性」、再現率は分母が「実際の陽性」。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "D1-043"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Metrics and validation - Amazon SageMaker AI",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+      }
+    ],
+    "changes": ""
+  }
+}

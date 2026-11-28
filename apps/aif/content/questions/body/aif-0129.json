@@ -1,0 +1,17 @@
+{
+  "id": "aif-0129",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "ベクトルDBの選択肢",
+  "level": "basic",
+  "status": "draft",
+  "question": "生成AIアプリで、埋め込みベクトルを保存して類似検索を行うためのデータベースとして利用できるAWSサービスはどれか。（2つ選択）",
+  "choices": [
+    "Amazon SQS",
+    "Amazon DocumentDB",
+    "AWS Step Functions",
+    "Amazon RDS for PostgreSQL（pgvector）",
+    "Amazon CloudFront"
+  ],
+  "answerCount": 2
+}

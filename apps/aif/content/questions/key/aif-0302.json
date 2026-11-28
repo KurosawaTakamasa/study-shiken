@@ -1,0 +1,25 @@
+{
+  "id": "aif-0302",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon Bedrock のプレイグラウンドは、AWS マネジメントコンソール上でコードを書かずにプロンプトを入力し、モデルを切り替えて出力を比べられる機能で、自社アカウントの IAM でアクセスを管理できます。PartyRock はノーコードで手軽に試せますが、AWS アカウントを使わず、ソーシャルアカウントなどでサインインして使う体験用のサービスで、自社の IAM で管理された環境という条件を満たさず、機密資料の扱いにも向きません。JumpStart は自社アカウント内で使えますが、この方法では各エンドポイントを呼び出すコードを書く必要があり、プログラムを書けない担当者という条件を満たしません（エンドポイントの稼働費用もかかります）。Q Developer は開発者向けのアシスタントで、複数の基盤モデルの出力を比べる仕組みではありません。ポイント：「ノーコード」でも「自社アカウントで管理」が条件なら、PartyRock ではなく Bedrock のプレイグラウンド。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H2-026"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Text playground（Amazon Bedrock コンソールのヘルプ）",
+        "url": "https://docs.aws.amazon.com/help-panel/bedrock/latest/console/hp-playground-text.html"
+      },
+      {
+        "label": "Introducing new PartyRock capabilities and free daily usage",
+        "url": "https://aws.amazon.com/blogs/aws/introducing-new-partyrock-capabilities-and-free-daily-usage/"
+      }
+    ],
+    "changes": "選択肢Cを Amazon SageMaker JumpStart の正式名に。PartyRock のサインイン方法の説明を具体的にした"
+  }
+}

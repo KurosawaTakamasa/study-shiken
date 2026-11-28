@@ -1,0 +1,25 @@
+{
+  "id": "aif-0339",
+  "answer": [
+    "B"
+  ],
+  "explanation": "漏れる可能性をゼロにできない以上、漏れて困る情報をそもそもプロンプトに入れないことが最も根本的な対策です。認証キーは AWS Secrets Manager（認証情報を安全に保管・ローテーションするサービス）で管理してアプリのコード側で API を呼び、値引き判断のような業務ルールもアプリ側のロジックで処理します。「出力しない」という指示は巧妙な入力で回避されることがあり、完全な防御にはなりません。temperature はランダム性の設定で、漏えいの防止とは関係ありません。KMS で暗号化しても、モデルが内容を読むには復号した平文を渡す必要があるため、漏えいは防げません。ポイント：『プロンプトに書いたものは漏れうる』前提で、秘密はプロンプトの外に置く。",
+  "origin": {
+    "stock": "artifact-380",
+    "originalId": "H3-032"
+  },
+  "factCheck": {
+    "checked": "2026-11-28",
+    "sources": [
+      {
+        "label": "Manage API keys for security-sensitive workloads - AWS Secrets Manager",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/api-keys-security-sensitive.html"
+      },
+      {
+        "label": "Detect prompt attacks with Amazon Bedrock Guardrails",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+      }
+    ],
+    "changes": "選択肢Bのサービス名を公式の表記「AWS Secrets Manager」にした。"
+  }
+}
