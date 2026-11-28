@@ -1,14 +1,12 @@
 /*
-  AWS AI プラクティショナーのアプリの、純粋な関数の単体テスト。
-  出してよい問題の判定・分野の割り振り・問題の選び方・採点・残り時間を確かめます。
+  AWS AI プラクティショナーの純粋な関数（packages/aif-core）の単体テスト。
+  分野の割り振り・問題の選び方・採点を確かめます（残り時間は画面の側 apps/aif/src/lib/timer.test.ts）。
 */
 import { describe, expect, it } from "vitest";
 
 import { parseDomain } from "./domains";
 import { domainCounts, MOCK_TOTAL, overlapMap, pickQuestions, shuffle } from "./exam-plan";
 import { isCorrect, sanitizeSelection, summarize } from "./grading";
-import { allowDraftFromEnv, isUsable } from "./question-status";
-import { formatClock, remainingSeconds } from "./timer";
 import type { DomainId } from "./types";
 
 /** いつも同じ数の並びを返す乱数（テストで結果を決まったものにするため） */
@@ -16,25 +14,6 @@ function fixedRng(values: number[]) {
   let i = 0;
   return () => values[i++ % values.length];
 }
-
-describe("出してよい問題（question-status）", () => {
-  it("reviewed と published はいつでも出せる", () => {
-    expect(isUsable("reviewed", false)).toBe(true);
-    expect(isUsable("published", false)).toBe(true);
-  });
-
-  it("draft は AIF_ALLOW_DRAFT=1 のときだけ出せる", () => {
-    expect(isUsable("draft", false)).toBe(false);
-    expect(isUsable("draft", true)).toBe(true);
-  });
-
-  it("AIF_ALLOW_DRAFT は \"1\" のときだけ有効（\"true\" や空は無効）", () => {
-    expect(allowDraftFromEnv({ AIF_ALLOW_DRAFT: "1" })).toBe(true);
-    expect(allowDraftFromEnv({ AIF_ALLOW_DRAFT: "true" })).toBe(false);
-    expect(allowDraftFromEnv({ AIF_ALLOW_DRAFT: "" })).toBe(false);
-    expect(allowDraftFromEnv({})).toBe(false);
-  });
-});
 
 describe("分野の割り振り（domainCounts）", () => {
   it("65問は配点どおり 13・16・18・9・9 で、合計が65", () => {
@@ -132,17 +111,10 @@ describe("採点（grading）", () => {
   });
 });
 
-describe("分野の番号と残り時間", () => {
+describe("分野の番号", () => {
   it("分野の番号は 1〜5 だけ", () => {
     expect(parseDomain("3")).toBe(3);
     expect(parseDomain("6")).toBeNull();
     expect(parseDomain("abc")).toBeNull();
-  });
-
-  it("残り時間は切り上げで、0 より小さくならない", () => {
-    expect(remainingSeconds(10_500, 0)).toBe(11);
-    expect(remainingSeconds(0, 5_000)).toBe(0);
-    expect(formatClock(5405)).toBe("90:05");
-    expect(formatClock(59)).toBe("0:59");
   });
 });

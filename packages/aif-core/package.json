@@ -1,0 +1,21 @@
+{
+  "name": "@study-shiken/aif-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AWS AI プラクティショナー（AIF-C01）の純粋なロジック（採点・分野・回の組み方・ゲストの範囲）。画面（apps/aif）と Lambda（apps/fe/amplify）の両方から使う。docs/spec/10-multi-exam.md 9-7",
+  "//": "type: module は、Amplify のバックエンドの組み立て（ESM）からも読めるようにするため（apps/fe/shared/package.json の説明と同じ理由）",
+  "type": "module",
+  "exports": {
+    "./types": "./src/types.ts",
+    "./domains": "./src/domains.ts",
+    "./grading": "./src/grading.ts",
+    "./exam-plan": "./src/exam-plan.ts",
+    "./sets": "./src/sets.ts",
+    "./guest-access": "./src/guest-access.ts",
+    "./session": "./src/session.ts",
+    "./my-stats": "./src/my-stats.ts"
+  },
+  "scripts": {
+    "test": "vitest run"
+  }
+}

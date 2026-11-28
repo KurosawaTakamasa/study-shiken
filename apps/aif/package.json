@@ -10,13 +10,18 @@
     "lint": "eslint",
     "test": "vitest run",
     "e2e": "playwright test",
-    "import:stock": "node scripts/import-stock.mjs"
+    "import:stock": "node scripts/import-stock.mjs",
+    "content:build-sets": "tsx scripts/build-sets.ts",
+    "outputs:sandbox": "cp ../fe/amplify_outputs.json ./amplify_outputs.json"
   },
   "dependencies": {
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "@study-shiken/ui": "*"
+    "@study-shiken/ui": "*",
+    "@study-shiken/aif-core": "*",
+    "aws-amplify": "^6.22.2",
+    "@aws-amplify/ui-react": "^6.15.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.0",
@@ -28,6 +33,7 @@
     "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.0",
+    "tsx": "^4.23.15"
   }
 }
