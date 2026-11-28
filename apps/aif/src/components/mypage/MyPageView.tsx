@@ -1,0 +1,199 @@
+"use client";
+/*
+  ================================================================
+  MyPageView：マイページの中身（連続学習日数・次にやること・分野別の正答率・受験の履歴）
+  ================================================================
+  "use client" にしているのは、ログイン状態を読み、本人の成績を Lambda（getAifMyStats）から読むためです。
+  だれの成績を返すかは Lambda がログイン情報（sub）で決めるので、画面から他人の成績を読むことはできません。
+
+  ■ 並び（基本情報のマイページにならう）
+    1. 概要（受けた回数・連続学習日数。連続学習日数は基本情報とあわせて1つ）
+    2. 次にやること（いちばん苦手な分野の練習・まだ受けていない最初の模擬試験）
+    3. 分野別の正答率（これまでのすべての受験の合計）
+    4. 受験の履歴（新しい順。最初は5回だけ、「すべて表示」で残り）
+*/
+
+import { domainName } from "@study-shiken/aif-core/domains";
+import type { AifSetMode } from "@study-shiken/aif-core/sets";
+import type { DomainId } from "@study-shiken/aif-core/types";
+import { useEffect, useState } from "react";
+
+import { Button, LinkButton } from "@/components/ui/Button";
+import { Card, Notice } from "@/components/ui/Card";
+import { fetchMyStats, type MyStatsWithStreak } from "@/lib/aif-backend";
+import { useAuthStatus } from "@/lib/use-auth-status";
+
+/** 画面に渡す回の情報（名前を出すためだけ） */
+export type SetRef = { id: string; mode: AifSetMode; domain: DomainId | null; number: number; title: string };
+
+/** 最初に出す履歴の数 */
+const HISTORY_FIRST = 5;
+
+/** 秒を「◯分◯秒」にする */
+function minSec(sec: number): string {
+  const m = Math.floor(sec / 60);
+  return m > 0 ? `${m}分${sec % 60}秒` : `${sec}秒`;
+}
+
+/** ISO 形式の時刻を、日本の時刻の「11/29 9:05」の形にする */
+function shortDate(iso: string): string {
+  return new Date(iso).toLocaleString("ja-JP", {
+    timeZone: "Asia/Tokyo",
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+}
+
+/**
+ * マイページの中身。
+ *
+ * @param props.sets 回の一覧（ID・名前など）
+ */
+export function MyPageView({ sets }: { sets: SetRef[] }) {
+  const status = useAuthStatus();
+  const [stats, setStats] = useState<MyStatsWithStreak | null>(null);
+  const [error, setError] = useState("");
+  const [showAll, setShowAll] = useState(false);
+
+  // ログインしていると分かったら、成績を読む
+  useEffect(() => {
+    if (status !== "authenticated") return;
+    let cancelled = false; // 読み終わる前に画面を離れたら、結果を使わない
+    fetchMyStats()
+      .then((s) => !cancelled && setStats(s))
+      .catch((e) => !cancelled && setError(e instanceof Error ? e.message : "成績を読み込めませんでした。"));
+    return () => {
+      cancelled = true;
+    };
+  }, [status]);
+
+  if (status === "configuring") return <p className="text-sub">読み込んでいます…</p>;
+  if (status === "unauthenticated") {
+    return (
+      <Notice kind="info" title="ログインすると、マイページを使えます" data-testid="mypage-login">
+        <p className="mb-3">解いた結果が記録に残り、分野別の正答率や受験の履歴を見られます。登録は無料です。</p>
+        <LinkButton href="/login?next=%2Fmypage">ログイン・新規登録</LinkButton>
+      </Notice>
+    );
+  }
+  if (error) {
+    return (
+      <Notice kind="error" title="読み込めませんでした">
+        <p>{error}</p>
+      </Notice>
+    );
+  }
+  if (!stats) return <p className="text-sub">成績を読み込んでいます…</p>;
+
+  const byId = new Map(sets.map((s) => [s.id, s]));
+  const nextMock = sets.find((s) => s.mode === "mock" && stats.bestRateBySet[s.id] === undefined);
+  const weakPractice =
+    stats.weakestDomain === null ? undefined : sets.find((s) => s.mode === "practice" && s.domain === stats.weakestDomain);
+  const history = showAll ? stats.history : stats.history.slice(0, HISTORY_FIRST);
+
+  return (
+    <div className="space-y-6" data-testid="mypage">
+      <Card as="section" aria-labelledby="summary-title">
+        <h2 id="summary-title" className="mb-3 text-lg font-bold text-navy">
+          概要
+        </h2>
+        <dl className="grid grid-cols-2 gap-4">
+          <div>
+            <dt className="text-sm text-sub">受けた回数</dt>
+            <dd className="text-2xl font-bold tabular-nums text-navy" data-testid="attempt-count">
+              {stats.attemptCount}回
+            </dd>
+          </div>
+          <div>
+            <dt className="text-sm text-sub">連続学習日数</dt>
+            <dd className="text-2xl font-bold tabular-nums text-navy">{stats.streak.current}日</dd>
+            <dd className="text-xs text-sub">最長 {stats.streak.longest}日（基本情報とあわせて数えます）</dd>
+          </div>
+        </dl>
+      </Card>
+
+      <Card as="section" aria-labelledby="next-title">
+        <h2 id="next-title" className="mb-3 text-lg font-bold text-navy">
+          次にやること
+        </h2>
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+          {weakPractice && stats.weakestDomain !== null && (
+            <LinkButton href={`/sets/${weakPractice.id}`}>
+              苦手な分野{stats.weakestDomain}を練習する
+            </LinkButton>
+          )}
+          {nextMock ? (
+            <LinkButton href={`/sets/${nextMock.id}`} variant={weakPractice ? "secondary" : "primary"}>
+              {nextMock.title}を解く
+            </LinkButton>
+          ) : (
+            <LinkButton href="/mock" variant="secondary">
+              模擬試験をもう一度解く
+            </LinkButton>
+          )}
+        </div>
+      </Card>
+
+      <Card as="section" aria-labelledby="domain-title">
+        <h2 id="domain-title" className="mb-3 text-lg font-bold text-navy">
+          分野別の正答率
+        </h2>
+        {stats.byDomain.length === 0 ? (
+          <p className="text-sub">まだ記録がありません。模擬試験か分野別の練習を解くと、ここに出ます。</p>
+        ) : (
+          <ul className="space-y-3">
+            {stats.byDomain.map((d) => (
+              <li key={d.domain} className="text-sm">
+                <div className="mb-1 flex flex-wrap justify-between gap-x-3">
+                  <span>
+                    分野{d.domain}：{domainName(d.domain)}
+                    {/* 苦手な分野は、色だけでなく文字でも示す */}
+                    {d.domain === stats.weakestDomain && <span className="ml-2 font-bold text-ng">（いちばん苦手）</span>}
+                  </span>
+                  <span className="tabular-nums">
+                    <span className="font-bold">{d.rate}%</span>（{d.correct}/{d.total}問）
+                  </span>
+                </div>
+                <div aria-hidden="true" className="h-2.5 w-full overflow-hidden rounded-full bg-bg">
+                  <div className="h-full rounded-full bg-navy" style={{ width: `${d.rate}%` }} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+
+      <Card as="section" aria-labelledby="history-title">
+        <h2 id="history-title" className="mb-3 text-lg font-bold text-navy">
+          受験の履歴
+        </h2>
+        {stats.history.length === 0 ? (
+          <p className="text-sub">まだ受けた回はありません。</p>
+        ) : (
+          <>
+            <ul className="divide-y divide-line" data-testid="history">
+              {history.map((h) => (
+                <li key={h.id} className="flex flex-wrap items-baseline justify-between gap-x-3 py-2 text-sm">
+                  <span>
+                    <span className="font-bold">{byId.get(h.setId)?.title ?? h.setId}</span>
+                    <span className="ml-2 text-sub">{shortDate(h.submittedAt)}</span>
+                  </span>
+                  <span className="tabular-nums">
+                    <span className="font-bold text-navy">{h.rate}%</span>（{h.correctCount}/{h.total}問・{minSec(h.durationSec)}）
+                  </span>
+                </li>
+              ))}
+            </ul>
+            {stats.history.length > HISTORY_FIRST && (
+              <Button variant="secondary" className="mt-3" onClick={() => setShowAll(!showAll)}>
+                {showAll ? "新しい5回だけ表示" : `すべて表示（あと${stats.history.length - HISTORY_FIRST}回）`}
+              </Button>
+            )}
+          </>
+        )}
+      </Card>
+    </div>
+  );
+}

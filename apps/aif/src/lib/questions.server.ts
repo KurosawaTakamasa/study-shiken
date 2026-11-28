@@ -1,8 +1,9 @@
 /*
   ================================================================
-  問題のファイルを読む（サーバー専用）
+  問題と回（セット）のファイルを読む（サーバー専用）
   ================================================================
-  content/questions/body（問題文）と key（正解・解説）を読みます。
+  content/sets/sets.json（回の一覧）と、content/questions/body（問題文）・key（正解・解説）を読みます。
+  回の一覧は scripts/build-sets.ts が作ったもので、出してよい問題（reviewed・published）だけで組んであります。
 
   ■ "server-only"
     先頭の import "server-only" は、このファイルをブラウザ側の部品（"use client"）から読み込むと、
@@ -12,56 +13,68 @@
 
   ■ process.cwd()
     コマンドを実行したフォルダ（apps/aif）。開発サーバーも本番のサーバーも、ここから content/ を探します。
+
+  ■ 2026-11-29（MX-7 後半）の変更
+    始めるたびにでたらめに問題を選ぶ形から、決まった回（sets.json）で出す形にしました（開発者の決定）。
+    ログインした人の出題・採点は Lambda（apps/fe/amplify/functions/aif-*）が、同梱した同じ回の組で行います。
 */
 import "server-only";
 
 import fs from "node:fs";
 import path from "node:path";
 
-import { allowDraftFromEnv, isUsable } from "./question-status";
-import type { QuestionBody, QuestionKey } from "./types";
+import type { AifSet } from "@study-shiken/aif-core/sets";
+import type { QuestionBody, QuestionKey } from "@study-shiken/aif-core/types";
 
-const QUESTIONS_DIR = path.join(process.cwd(), "content", "questions");
+const CONTENT_DIR = path.join(process.cwd(), "content");
+const QUESTIONS_DIR = path.join(CONTENT_DIR, "questions");
 
 /**
- * 出してよい問題（状態の決まりに合うもの）の問題文を、すべて読む。
- * 本番では reviewed・published だけ。AIF_ALLOW_DRAFT=1 のときだけ draft も含める（question-status.ts）。
+ * 回の一覧を読む（模擬試験の番号の順 → 練習の分野・番号の順）。
  *
- * @returns 問題文の一覧（ID の順）
+ * @returns 回の一覧。ファイルがなければ空
  */
-export function loadUsableBodies(): QuestionBody[] {
-  const dir = path.join(QUESTIONS_DIR, "body");
-  if (!fs.existsSync(dir)) return [];
-  const allowDraft = allowDraftFromEnv(process.env);
-  return fs
-    .readdirSync(dir)
-    .filter((f) => /^aif-\d{4}\.json$/.test(f))
-    .sort()
-    .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")) as QuestionBody)
-    .filter((b) => isUsable(b.status, allowDraft))
-    // 出題から外す印（key.exclude）の付いた問題は除く（2026-11-28。types.ts の QuestionKey の説明）
-    .filter((b) => !loadKey(b.id).exclude);
+export function loadSets(): AifSet[] {
+  const file = path.join(CONTENT_DIR, "sets", "sets.json");
+  if (!fs.existsSync(file)) return [];
+  return (JSON.parse(fs.readFileSync(file, "utf8")) as { sets: AifSet[] }).sets;
 }
 
 /**
- * 出してよい問題の「よく似た問題」の記録を読む（出題の選び方 pickQuestions に渡すため）。
- * 正解・解説の入った key を読むが、返すのは ID の対応だけ（画面には送らない）。
+ * 回を ID で探す（URL や画面から届いた ID は信用せず、一覧の中にあるかで確かめる）。
  *
- * @param bodies 出してよい問題（loadUsableBodies の結果）
- * @returns ID と overlapWith の並び
+ * @param id 回の ID
+ * @returns 回。なければ null
  */
-export function loadOverlaps(bodies: readonly QuestionBody[]): { id: string; overlapWith?: string[] }[] {
-  return bodies.map((b) => ({ id: b.id, overlapWith: loadKey(b.id).overlapWith }));
+export function findSet(id: unknown): AifSet | null {
+  if (typeof id !== "string") return null;
+  return loadSets().find((s) => s.id === id) ?? null;
 }
 
 /**
- * 1問の正解・解説を読む。ID は先に loadUsableBodies の中にあることを確かめてから渡すこと
- * （画面から届いた ID をそのままファイル名に使うと、別のファイルを読まされるおそれがあるため。下の形の確認も同じ理由）。
+ * 問題 ID の形を確かめる（画面から届いた ID をそのままファイル名に使うと、別のファイルを読まされるおそれがあるため）。
+ * ここで読む ID は、回の一覧（sets.json）から取ったものだけだが、念のため形も確かめる。
+ */
+function assertId(id: string) {
+  if (!/^aif-\d{4}$/.test(id)) throw new Error("問題の ID の形が正しくありません。");
+}
+
+/**
+ * 1問の問題文を読む。
  *
  * @param id 問題の ID（aif-0001 の形）
- * @returns 正解・解説
+ */
+export function loadBody(id: string): QuestionBody {
+  assertId(id);
+  return JSON.parse(fs.readFileSync(path.join(QUESTIONS_DIR, "body", `${id}.json`), "utf8")) as QuestionBody;
+}
+
+/**
+ * 1問の正解・解説を読む。
+ *
+ * @param id 問題の ID（aif-0001 の形）
  */
 export function loadKey(id: string): QuestionKey {
-  if (!/^aif-\d{4}$/.test(id)) throw new Error("問題の ID の形が正しくありません。");
+  assertId(id);
   return JSON.parse(fs.readFileSync(path.join(QUESTIONS_DIR, "key", `${id}.json`), "utf8")) as QuestionKey;
 }

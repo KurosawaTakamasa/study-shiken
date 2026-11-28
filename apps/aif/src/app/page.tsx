@@ -3,15 +3,15 @@
   トップページ（/）：試験の説明と、出題モードへの入口
   ================================================================
   試験の数字（問題数・時間・合格点・分野の配点）は、AWS の公式の試験ガイドで確かめたもの
-  （2026-11-28。docs/spec/10-multi-exam.md 3-1）。配点は src/lib/domains.ts から読みます。
+  （2026-11-28。docs/spec/10-multi-exam.md 3-1）。配点は packages/aif-core/src/domains.ts から読みます。
   だれが見ても同じ内容なので、サーバーで HTML を作る部品（サーバーコンポーネント）です。
 */
 
 import { LinkButton } from "@/components/ui/Button";
 import { Card, PageHeader } from "@/components/ui/Card";
 import { APP_NAME } from "@/lib/brand";
-import { DOMAINS } from "@/lib/domains";
-import { MOCK_MINUTES, MOCK_TOTAL, PRACTICE_COUNT } from "@/lib/exam-plan";
+import { DOMAINS } from "@study-shiken/aif-core/domains";
+import { MOCK_MINUTES, MOCK_TOTAL, PRACTICE_COUNT } from "@study-shiken/aif-core/exam-plan";
 
 /** トップページ */
 export default function Home() {
@@ -29,7 +29,9 @@ export default function Home() {
             分野別に練習する
           </LinkButton>
         </div>
-        <p className="mt-3 text-sm text-sub">ログインしなくても解けます（結果は保存されません）。</p>
+        <p className="mt-3 text-sm text-sub">
+          模擬試験の第1回と、各分野の練習の第1回は、ログインしなくても解けます（結果は保存されません）。ログインすると、すべての回を解けて、結果が記録に残ります（登録は無料。基本情報 科目B と同じアカウントです）。
+        </p>
       </PageHeader>
 
       <section aria-labelledby="home-exam" className="mb-10">

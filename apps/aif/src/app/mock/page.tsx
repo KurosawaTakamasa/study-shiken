@@ -1,36 +1,29 @@
 /*
   ================================================================
-  /mock：模擬試験（65問・90分）
+  /mock：模擬試験の回の一覧（65問・90分）
   ================================================================
-  説明はサーバーで作り、問題を始めてからの操作はブラウザ側の部品（ExamRunner）に任せます。
-  使える問題が足りないときは、開始ボタンのかわりに「準備中」を出します（問題の状態の決まりは question-status.ts）。
+  2026-11-29（MX-7 後半）から、模擬試験は決まった回（第1回〜）で出します（開発者の決定）。
+  回の一覧は content/sets/sets.json（scripts/build-sets.ts が作る）から読みます。
+  押すと、その回の開始画面（/sets/aif-mock-01 など）へ進みます。
 */
 
-import { ExamRunner } from "@/components/ExamRunner";
-import { Notice, PageHeader } from "@/components/ui/Card";
-import { domainCounts, MOCK_MINUTES, MOCK_TOTAL, pickQuestions } from "@/lib/exam-plan";
-import { loadUsableBodies } from "@/lib/questions.server";
+import { PageHeader } from "@/components/ui/Card";
+import { SetList } from "@/components/sets/SetList";
+import { MOCK_MINUTES, MOCK_TOTAL } from "@study-shiken/aif-core/exam-plan";
+import { loadSets } from "@/lib/questions.server";
 
-export const metadata = { title: "模擬試験（65問・90分）" };
+export const metadata = { title: "模擬試験" };
 
-/** 模擬試験のページ */
+/** 模擬試験の回の一覧のページ */
 export default function MockPage() {
-  // 出題に必要な数が、分野ごとにそろっているか（数だけを確かめる。並びは使わないので乱数は 0 でよい）
-  const ready = pickQuestions(loadUsableBodies(), domainCounts(MOCK_TOTAL), () => 0) !== null;
-
+  const sets = loadSets().filter((s) => s.mode === "mock");
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-8">
+    <main className="mx-auto w-full max-w-3xl px-4 py-8">
       <PageHeader
         title="模擬試験"
-        description={`本番と同じ${MOCK_TOTAL}問・${MOCK_MINUTES}分です。分野の配点どおりに出題します。時間になると、それまでの解答で自動的に提出されます。`}
+        description={`本番と同じ${MOCK_TOTAL}問・${MOCK_MINUTES}分です。分野の配点どおりに出題します。回ごとに問題が違います（同じ問題は、ほかの回には出ません）。第1回は登録なしで解けます。`}
       />
-      {ready ? (
-        <ExamRunner request={{ mode: "mock" }} startLabel="模擬試験を始める" />
-      ) : (
-        <Notice kind="info" title="準備中です" data-testid="not-ready">
-          <p>模擬試験に使える問題を確認しています。しばらくお待ちください。</p>
-        </Notice>
-      )}
+      <SetList sets={sets} testId="mock-sets" />
     </main>
   );
 }

@@ -6,17 +6,19 @@
   基本情報のアプリの結果画面の形にならい、得点のすぐ下に「次にやること」、その下に解説を並べます。
   解説は1問ずつ開け閉めでき、最初は不正解の問題だけを開いておきます（長くなりすぎないように）。
 
-  ここに届く正解・解説は、提出のあとにサーバー（submitExam）が返したものです。
+  ここに届く正解・解説は、提出のあとにサーバー（ゲストは submitGuestExam、ログイン中は Lambda submitAifAttempt）が返したものです。
+  ログイン中は結果が記録に残ったことを、ゲストにはログインすると記録が残ることを、「次にやること」の中で知らせます。
   "use client" にしているのは、解説の開け閉め（状態）を持つためです。
 */
 
 import { useState } from "react";
 
-import type { GradedExam } from "@/app/actions";
-import { Button } from "@/components/ui/Button";
+import { domainName } from "@study-shiken/aif-core/domains";
+import type { GradedSet } from "@study-shiken/aif-core/grading";
+import { LABELS, type PublicQuestion } from "@study-shiken/aif-core/types";
+
+import { Button, LinkButton } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { domainName } from "@/lib/domains";
-import { LABELS, type PublicQuestion } from "@/lib/types";
 
 /**
  * 結果画面。
@@ -24,15 +26,24 @@ import { LABELS, type PublicQuestion } from "@/lib/types";
  * @param props.result 採点の結果
  * @param props.questions 出題した問題（問題文と選択肢を表示するため）
  * @param props.onRestart 「もう一度解く」を押したとき
+ * @param props.saved 記録に残ったか（ログイン中に提出した）。ゲストなら false
+ * @param props.late 締め切りを過ぎて届き、途中保存の解答で採点したか
+ * @param props.loginHref ゲストに出す「ログイン」のリンク先（ログインのあと、この回に戻る）
  */
 export function ResultView({
   result,
   questions,
   onRestart,
+  saved,
+  late = false,
+  loginHref,
 }: {
-  result: Extract<GradedExam, { ok: true }>;
+  result: GradedSet;
   questions: PublicQuestion[];
   onRestart: () => void;
+  saved: boolean;
+  late?: boolean;
+  loginHref: string;
 }) {
   // 最初に開いておく解説：不正解の問題
   const [open, setOpen] = useState<Set<string>>(() => new Set(result.items.filter((i) => !i.correct).map((i) => i.id)));
@@ -79,7 +90,26 @@ export function ResultView({
           <Button variant="secondary" onClick={onRestart}>
             もう一度解く
           </Button>
+          {saved ? (
+            <LinkButton href="/mypage" variant="secondary">
+              マイページで成績を見る
+            </LinkButton>
+          ) : (
+            <LinkButton href={loginHref} variant="secondary">
+              ログインして記録を残す
+            </LinkButton>
+          )}
         </div>
+        <p className="mt-3 text-sm text-sub" data-testid="save-note">
+          {saved
+            ? "この結果は記録に残りました。マイページで、分野別の正答率や受験の履歴を見られます。"
+            : "ログインしないで解いたので、この結果は記録に残りません（登録は無料です）。"}
+        </p>
+        {late && (
+          <p className="mt-2 text-sm font-bold text-ng">
+            時間を過ぎてから届いたので、時間内に保存されていた解答で採点しました。
+          </p>
+        )}
       </Card>
 
       <Card as="section" aria-labelledby="domain-title">

@@ -220,6 +220,39 @@ study-shiken.com            ← 入口（apps/portal）。試験を選ぶ・お�
 - 新しい場所で、3つのアプリの単体テスト（932・17・7本）が通ることを確かめた。MX-4 の版の dev のビルド（ジョブ107）が成功し、dev のサイトでゲストの E2E 117本が通過。
 - **開発者の手作業**：Claude Code を新しいフォルダ（~/Dropbox/02_dev/study-shiken）で開き直す。手元の `再生成手順.txt`（コミットしていない直し）の中のパスを `02_dev/study-shiken` に直す。
 
+## 9-7. MX-7 後半（ログイン・記録・マイページ）の決定（2026-11-29）
+
+- 開発者の決定（選択式の質問）：
+  - **出題の形**：基本情報と同じく「決まった回」にする（模擬試験 第1回〜、分野別の練習 分野ごとに第1回〜）。毎回ランダムに選ぶ形はやめる。
+  - **ゲストの範囲**：模擬試験の第1回と、分野別の練習の各分野の第1回だけ。結果は記録しない。
+  - **記録の表**：AWS AI 専用の表（AifSession・AifAttempt・AifAnswerHistory）を作る。基本情報の表に `exam` の項目を足す案（2-3）はとらない。
+    基本情報のマイページ・解き直し・学習日記の Lambda に手を入れずに済み、本番の基本情報の動きが変わらないため。
+- Claude の判断（開発者に計画を示したもの）：
+  - 採点と保存は、共通のバックエンド（apps/fe/amplify）の Lambda で行う。ログインしているかは Lambda の最初に requireSub で確かめる。
+  - Lambda が使う問題（reviewed・published だけ）と回の組は、スクリプトで1つの JSON にして Lambda に同梱する（DB に投入しない）。
+    sandbox・dev・本番の3か所への投入が要らず、画面とサーバーで中身がずれないため。
+  - AWS AI のロジック（複数選択の採点・分野・回の組み方・ゲストの範囲）は `packages/aif-core` に置き、画面と Lambda の両方から使う。
+    `packages/exam-core`（基本情報と共通の採点）は作らない（正解の形が違い、まとめると基本情報の採点にも手が入るため。9-5）。
+  - 連続学習日数は今の UserStats に記録する（試験をまたいで1つ。9-0）。退会のときは AWS AI の記録も消す。
+  - サブドメインをまたいでログインしたままにする設定（cookie の Domain）は、aif の Amplify アプリができてから dev で試す（localhost では確かめられないため）。それまでは「アカウントは共通、ログインはサイトごと」。
+
+## 9-8. MX-7 後半の記録（2026-11-29）
+
+- **回の組**：`apps/aif/scripts/build-sets.ts`（`npm run content:build-sets`。`--check` で最新かだけ確かめる）が、reviewed の439問から、模擬試験6回（65問ずつ、回どうしで問題が重ならない）と、分野別の練習（分野1〜5で 8・10・13・5・6回。10問ずつ）を組み、
+  `apps/aif/content/sets/sets.json`（画面用。正解なし）と `apps/fe/amplify/functions/_lib/aif-pool.json`（Lambda に同梱。正解・解説あり）を書く。すでにある回は変えずに、新しい問題だけで回を足す（前に解いた人の記録と合わなくならないように）。
+  2つのファイルが今の問題と合っているかは、apps/aif の単体テスト（`scripts/build-sets.test.ts`）でも確かめる。
+- **packages/aif-core**：AWS AI の純粋なロジック（型・分野・採点 `gradeSet`・解答の形の確認 `parseAnswerMap`・回の組み方 `buildSets`・ゲストの範囲 `canGuestTake`・締め切り `decideSubmission`・マイページの集計 `summarizeMyStats`）。画面と Lambda の両方から使う。単体テストは apps/aif の `npm run test` で一緒に動く。
+  下書きを手元で出すための `AIF_ALLOW_DRAFT` はなくした（回は reviewed・published の問題だけで組むため）。
+- **バックエンド**（apps/fe/amplify）：表 `AifSession`・`AifAttempt`・`AifAnswerHistory`、Lambda `startAifSession`・`saveAifSession`・`submitAifAttempt`・`getAifMyStats`。問題のテーブルは読まない。退会（`deleteAccount`）で AWS AI の記録も消す。
+- **画面**（apps/aif）：`/mock`・`/practice` は回の一覧（「登録なしで解けます」「ログインすると解けます」の印）、`/sets/[setId]` が開始と解答。ログイン中は Lambda で解いて記録に残し、ゲストはサーバーアクション（`startGuestExam`・`submitGuestExam`。範囲の外の回は断る）で解く。
+  `/login`（基本情報のログイン画面をコピー。規約・プライバシーは fe のページへのリンク）、`/mypage`（概要・連続学習日数・次にやること・分野別の正答率・受験の履歴）、ヘッダーの「ログイン／マイページ・ログアウト」。
+  ログインまわりの部品（use-auth-status・AmplifyClient・LoginScreen・SignUpConsent・NewTabLink）は、基本情報からのコピー（共通部品にすると基本情報の画面にも手が入るため。片方を直すときは両方）。
+- 手元の apps/aif は、基本情報の sandbox の `amplify_outputs.json` を `npm run outputs:sandbox` でコピーして使う。
+- 確認：packages/aif-core と apps/aif の単体テスト43本、lint・build（3アプリ）、基本情報の単体テスト932本。sandbox で AWS AI の結合テスト（`apps/fe/tests/integration/aif.test.ts`。ゲストは使えない・正解を先に返さない・AWS AI の表にだけ記録・他人のセッションに触れない・締め切りのあとは途中保存の解答・2回目の提出は拒否）と、退会のテスト（AWS AI の記録も消える）を含む基本情報の結合テスト109本がすべて通過。
+  AWS AI の E2E 6本（ゲスト5本・ログインして解いてマイページに出る1本）が通過。375px と 1280px のスクリーンショットで見た目を確かめた。ブラウザ用のファイルに正解・解説が入っていないことをビルドの出力で確かめた。
+- **sandbox の作り直し**：フォルダの改名（MX-3）で sandbox の名前が変わり、新しい sandbox（`amplify-fe-…-sandbox-da46891dff`）ができた。基本情報の問題320問・46セットを投入し直した。古い sandbox（`amplify-kamokubapp-…-sandbox-9e998d0032`）は残っている（消すかは開発者が決める）。
+- **残り**：途中で閉じた回を続きから再開する機能（途中の解答はサーバーに保存している）。過去の受験の見直し（解説つき）。1問ずつのモード。サブドメインをまたぐログイン（MX-9 で dev で試す）。規約の「本サービス」に AWS AI のアプリが含まれるかの確認（公開の前）。
+
 ## 9. 要確認事項（開発者に決めてほしいこと）
 
 1. **AWS AI のアプリの名前**（例：「AWS AI プラクティショナー模試」）と、入口の名前（「スタディしけん」のまま）。

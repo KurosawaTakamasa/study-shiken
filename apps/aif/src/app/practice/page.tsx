@@ -1,57 +1,41 @@
 /*
   ================================================================
-  /practice：分野別の練習（分野を選ぶ）
+  /practice：分野別の練習の回の一覧（1回10問・時間なし）
   ================================================================
-  5つの分野を並べ、押すとその分野の練習（/practice/1 など）へ進みます。
-  使える問題が10問に足りない分野は「準備中」と出し、リンクにしません。
+  5つの分野ごとに、決まった回（第1回〜）を並べます（2026-11-29 MX-7 後半。開発者の決定）。
+  回の一覧は content/sets/sets.json から読みます。各分野の第1回は登録なしで解けます。
 */
 
-import Link from "next/link";
+import { DOMAINS } from "@study-shiken/aif-core/domains";
+import { PRACTICE_COUNT } from "@study-shiken/aif-core/exam-plan";
 
+import { SetList } from "@/components/sets/SetList";
 import { PageHeader } from "@/components/ui/Card";
-import { DOMAINS } from "@/lib/domains";
-import { PRACTICE_COUNT } from "@/lib/exam-plan";
-import { loadUsableBodies } from "@/lib/questions.server";
+import { loadSets } from "@/lib/questions.server";
 
 export const metadata = { title: "分野別の練習" };
 
-/** 分野を選ぶページ */
+/** 分野別の練習の回の一覧のページ */
 export default function PracticeIndexPage() {
-  const bodies = loadUsableBodies();
+  const sets = loadSets().filter((s) => s.mode === "practice");
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
       <PageHeader
         title="分野別の練習"
-        description={`分野を1つ選んで、${PRACTICE_COUNT}問を時間の制限なしで解きます。苦手な分野をくり返し練習できます。`}
+        description={`1つの分野から${PRACTICE_COUNT}問を、時間の制限なしで解きます。苦手な分野をくり返し練習できます。各分野の第1回は登録なしで解けます。`}
       />
-      <ul className="grid gap-3 sm:grid-cols-2" data-testid="domain-list">
-        {DOMAINS.map((d) => {
-          const count = bodies.filter((b) => b.domain === d.id).length;
-          const ready = count >= PRACTICE_COUNT;
-          const inner = (
-            <>
-              <span className="text-sm text-sub">分野{d.id}（配点 {d.weight}%）</span>
-              <span className="font-bold text-navy">{d.name}</span>
-              <span className="text-sm text-sub">{ready ? `${count}問から出題` : "準備中"}</span>
-            </>
-          );
-          return (
-            <li key={d.id}>
-              {ready ? (
-                <Link
-                  href={`/practice/${d.id}`}
-                  className="flex h-full min-h-11 flex-col gap-1 rounded-lg border border-line bg-paper p-4 shadow-sm hover:border-navy focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
-                >
-                  {inner}
-                </Link>
-              ) : (
-                <div className="flex h-full flex-col gap-1 rounded-lg border border-line bg-bg p-4">{inner}</div>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+      <div className="space-y-8">
+        {DOMAINS.map((d) => (
+          <section key={d.id} aria-labelledby={`domain-${d.id}`}>
+            <h2 id={`domain-${d.id}`} className="mb-1 text-lg font-bold text-navy">
+              分野{d.id}：{d.name}
+            </h2>
+            <p className="mb-3 text-sm text-sub">配点 {d.weight}%</p>
+            <SetList sets={sets.filter((s) => s.domain === d.id)} testId={`practice-sets-${d.id}`} />
+          </section>
+        ))}
+      </div>
     </main>
   );
 }

@@ -8,6 +8,7 @@ study-shiken（試験対策アプリのモノレポ：Next.js ＋ AWS Amplify Ge
   - apps/fe/tools/verify/.venv/      問題検証用 Python の仮想環境（uv で作る）
   - __pycache__/             Python のキャッシュ
   - apps/fe/.amplify/, apps/fe/amplify_outputs.json   Amplify sandbox を起動すると作られる
+  - apps/aif/amplify_outputs.json   基本情報の sandbox のものを cd apps/aif && npm run outputs:sandbox でコピーして作る
   - test-results/, playwright-report/    テストの出力
 
 ■ 再生成できないもの（消さないこと）

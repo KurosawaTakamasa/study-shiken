@@ -5,13 +5,18 @@
   上から「ヘッダー → 各画面の本文 → フッター」と並べます。日本語のサイトなので lang="ja"。
   見た目は基本情報のアプリ（apps/fe）にそろえています（同じ「スタディしけん」のサイトのため）。
 
-  今は最小版（MX-7 の前半）なので、まだ検索には出しません（robots の noindex）。
+  AmplifyClient で全体を包んで、どの画面でもログイン（基本情報と共通の Cognito）を使えるようにしています（MX-7 後半）。
+  ヘッダーの右側の「ログイン／マイページ・ログアウト」は、ブラウザ側の部品 HeaderAuth が出し分けます。
+
+  まだ公開前（MX-9 の前）なので、検索には出しません（robots の noindex）。
   問題の確認（reviewed）が済んで公開するとき（MX-9）に外します。
 */
 
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { AmplifyClient } from "@/components/AmplifyClient";
+import { HeaderAuth } from "@/components/HeaderAuth";
 import { APP_NAME, DISCLAIMER, SITE_NAME } from "@/lib/brand";
 
 import "./globals.css";
@@ -40,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ja" className="h-full">
       <body className="flex min-h-full flex-col">
+        <AmplifyClient>
         <header className="bg-navy text-white">
           {/* flex-wrap ＝ 入りきらないときは折り返す（スマホ幅で横にはみ出さないように） */}
           <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-x-5 gap-y-1 px-4 py-2">
@@ -54,6 +60,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </Link>
               ))}
             </nav>
+            {/* ml-auto ＝ 右に寄せる。スマホ幅で入りきらないときは、折り返して次の行に出る */}
+            <div className="ml-auto text-[15px] font-bold">
+              <HeaderAuth />
+            </div>
           </div>
         </header>
         {children}
@@ -63,6 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <p className="mt-2">© 2026 {SITE_NAME}</p>
           </div>
         </footer>
+        </AmplifyClient>
       </body>
     </html>
   );

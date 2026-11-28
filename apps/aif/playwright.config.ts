@@ -2,8 +2,8 @@
   Playwright（本物のブラウザで画面を通して確かめるツール）の設定。
   基本情報のアプリ（apps/fe）は 3000 番、このアプリは 3001 番で開発サーバーを動かす（同時に動かせるように）。
 
-  今の問題はすべて下書き（draft）なので、開発サーバーは AIF_ALLOW_DRAFT=1 を付けて起動する
-  （src/lib/question-status.ts。本番では付けない）。
+  問題は決まった回（content/sets/sets.json。reviewed の問題だけで組んだもの）で出すので、特別な環境変数は要らない
+  （2026-11-29。それまでの AIF_ALLOW_DRAFT はなくした）。
 */
 import { defineConfig, devices } from "@playwright/test";
 
@@ -16,7 +16,7 @@ export default defineConfig({
   webServer: process.env.E2E_BASE_URL
     ? undefined
     : {
-        command: "AIF_ALLOW_DRAFT=1 npm run dev",
+        command: "npm run dev",
         url: "http://localhost:3001",
         reuseExistingServer: true,
         timeout: 120_000,

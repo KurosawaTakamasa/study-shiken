@@ -90,12 +90,16 @@ type QuestionKey = {
 | `ShareCard` | `id`（推測できない値。受験ID〈ゲストはトークンの署名〉と秘密の鍵 `SHARE_TOKEN_SECRET` の HMAC。base64url の22文字。M12）, `mode`, `score`, `correctCount`, `total`, `streak`, `daysToExam`, `createdAt`, `ttl` | ゲスト含む全員。**`get` のみ**（`list` は許可しない） | Lambda `createShareCard` のみ（同じ結果は同じ `id` に上書き。2026-11-23 開発者の決定） |
 | `ProcessedStripeEvent` | `eventId`, `processedAt`, `ttl` | なし | Webhook Lambda のみ |
 | `PassPurchase` | `id`＝Checkout Session の ID, `userId`, `stripeCustomerId`, `paidAt`, `expiresBefore`, `expiresAfter` | なし | Webhook Lambda のみ（条件つき書き込み。3か月パックの二重延長を防ぐ。04-billing.md 4-2-1）。退会（`deleteAccount`）で本人の分を削除（購入の記録は Stripe 側に残る）。GSI：`userId`（M6。`passPurchasesByUserId`。`queryField(null)` で画面向けの検索 API は作らず、Lambda だけが使う） |
+| `AifSession` | AWS AI プラクティショナー（MX-7 後半）。`id`, `userId`, `setId`（`aif-mock-01` など）, `startedAt`, `minutes`（練習は空）, `deadline`（練習は空）, `answers`（JSON。`{ 問題ID: ["A","C"] }`）, `status` | 本人 | **Lambda のみ**（`startAifSession` / `saveAifSession` / `submitAifAttempt`）。GSI：`userId`（`aifSessionsByUserId`。退会） |
+| `AifAttempt` | AWS AI。`id`, `userId`, `setId`, `mode`（`mock` / `practice`）, `correctCount`, `total`, `rate`（正答率 0〜100）, `durationSec`, `byDomain`（JSON。分野別の正解数・問題数）, `late`, `submittedAt` | 本人 | Lambda のみ。GSI：`userId`＋`submittedAt`（`aifAttemptsByUserIdAndSubmittedAt`。マイページ・退会） |
+| `AifAnswerHistory` | AWS AI。`id`, `userId`, `questionId`, `attemptId`, `mode`, `chosen`（`"A"` や `"A,C"`。未解答は項目なし）, `correct`, `answeredAt` | 本人 | Lambda のみ。GSI：`userId`＋`answeredAt`（`aifAnswerHistoriesByUserIdAndAnsweredAt`。退会）、`attemptId` |
 | `SnsPostLog` | `id`＝`${platform}#${questionId}`, `platform`（`x` / `instagram`）, `questionId`, `postedAt`, `postId`, `type`（`question` / `answer`） | なし | SNS 投稿 Lambda `snsDailyPost` のみ（M1.5） |
 
+- AWS AI の3つの表は、基本情報の表（`ExamSession`・`Attempt`・`AnswerHistory`）とは別にしている（2026-11-29 開発者の決定。基本情報のマイページなどの Lambda に手を入れずに済むため。docs/spec/10-multi-exam.md 9-7）。AWS AI の問題（問題文・正解・解説）と回の組は DB に入れず、Lambda に同梱する（`apps/fe/amplify/functions/_lib/aif-pool.json`。`apps/aif/scripts/build-sets.ts` が reviewed・published の問題だけで作る）。
 - `ShareCard` には `userId` を保存しない（公開されるため）。
 - 期限つきのデータ（`ShareCard` 90日、`ProcessedStripeEvent` 30日）は DynamoDB の TTL で自動削除する。
 - ポイントインタイムリカバリ（PITR）は、**本番（main ブランチ）のすべてのテーブルだけ**で有効にする（M6。`amplify/backend.ts`。sandbox・dev では付けない。理由は 05-operations.md 4章）。
-- 退会（`deleteAccount`）は、本人のデータのモデル（`ExamSession`・`Attempt`・`AnswerHistory`・`Entitlement`・`UserSettings`・`UserStats`・`Rating`・`PassPurchase`・`StudyDiary`〈M15〉）を削除し、`Report` だけは `userId` を置き換えて残す。何件もありうるモデルは `userId` の GSI で探す（`grantReadWriteData` では GSI への Query が付かないので、各索引への `dynamodb:Query` を `backend.ts` で個別に許可。2026-11-10 開発者の了承）。
+- 退会（`deleteAccount`）は、本人のデータのモデル（`ExamSession`・`Attempt`・`AnswerHistory`・`Entitlement`・`UserSettings`・`UserStats`・`Rating`・`PassPurchase`・`StudyDiary`〈M15〉・`AifSession`・`AifAttempt`・`AifAnswerHistory`〈MX-7 後半〉）を削除し、`Report` だけは `userId` を置き換えて残す。何件もありうるモデルは `userId` の GSI で探す（`grantReadWriteData` では GSI への Query が付かないので、各索引への `dynamodb:Query` を `backend.ts` で個別に許可。2026-11-10 開発者の了承）。
 
 ### 2-3. 「Lambda のみ」「投入スクリプトのみ」の実現方法
 
@@ -132,6 +136,10 @@ type QuestionKey = {
 | `getMyStudyDiary(month)` | query | ログインユーザー | M15。本人の学習日記の1か月分（`month` は `YYYY-MM`。今月から、365日前を含む月まで）と、その月の日ごとの「解いた問題の数・正解の数」（`AnswerHistory` の `userId`＋`answeredAt` の索引を日本の日付の範囲で読んで求める。日記には写さない）。返り値は `{ month, entries: DiaryEntry[], daily: { date, answered, correct }[] }`（`shared/study-diary.ts`）。だれの分かは sub だけで決める |
 | `saveStudyDiary(date, minutes, mood, memo)` | mutation | ログインユーザー | M15。本人のその日の日記を丸ごと置き換える（`id`＝`${sub}#${date}`）。検査は `shared/study-diary.ts` の `parseDiaryInput`（日付は今日〜365日前、時間は0〜1440の整数、気分は3つのどれか、メモは前後の空白を除いて1000文字まで）。範囲の外は何も保存せずにエラー。時間・気分・メモが全部空なら、その日の日記を消す。返り値は保存したあとの `DiaryEntry`（消したときは `null`） |
 | `createShareCard(attemptId, token)` | mutation | ログインユーザー（`attemptId`。本人の受験だけ）・ゲスト（`token`＝署名つきトークン） | M12。どちらか1つを渡す。数値は**サーバーが保存済みの Attempt か、トークンの中身から**取る（クライアントが送った数値は使わない）。連続学習日数・受験日までの日数は、ログインした人だけ `UserStats`・`UserSettings` から入れる（途切れた連続日数・受験日の未設定・過ぎた受験日は空）。カードの `id` は受験ID（ゲストはトークンの署名）と秘密の鍵の HMAC で決め、**同じ結果なら同じカードを上書き**する（何回押してもカードは増えない）。そのため、はじめの案の「1人1時間10件まで」の回数の制限は置かない（2026-11-23 開発者の決定。回数を数える表が要らず、鍵を知らない人は受験ID からカードの ID を計算できない）。`ttl` は作った（上書きした）時から90日。返り値は `{ shareId, card }` |
+| `startAifSession(setId)` | mutation | ログインユーザー | AWS AI（MX-7 後半）。セッションを作り、`deadline` をサーバーの時刻で決め、その回の問題文だけを返す（正解・解説は返さない）。どの回でも始められる（ゲストの範囲の決まりはログインしない人のため） |
+| `saveAifSession(sessionId, answers)` | mutation | 本人 | AWS AI の途中保存。解答中で締め切り（`deadline`＋30秒）までのみ。出題していない問題・形の違う解答は捨てる |
+| `submitAifAttempt(sessionId, answers?)` | mutation | 本人 | AWS AI の提出。セッションの `setId` から問題を決めて採点（複数選択は組がちょうど同じときだけ正解）。締め切りを過ぎて届いたら、送られた解答は使わず途中保存の解答で採点。`AifAttempt`・`AifAnswerHistory` と、セッションの `submitted` への書き換えを1つのトランザクションで保存（2回目は拒否）。そのあと `UserStats` の連続学習日数を更新（試験をまたいで1つ）。正解・解説を返す |
+| `getAifMyStats()` | query | ログインユーザー | AWS AI のマイページ。本人の受験の履歴（新しい順）・分野別の正答率（全受験の合計）・いちばん苦手な分野・回ごとの最高の正答率・連続学習日数（`packages/aif-core/src/my-stats.ts`） |
 | `deleteAccount()` | mutation | ログインユーザー | M6 で追加。退会（05-operations.md 5章）。引数なし（消す相手はログイン情報の sub だけで決める。引数で userId を受け取ると他人を退会させる悪用ができるため）。本人のデータを削除（2026-11-16 までは、その前に Stripe の Customer に退会の印を付けて月額を即時解約していた）（`Report` は `userId` を `"deleted"` に置き換え）→ 最後に Cognito のユーザーを削除。冪等（途中で失敗しても、もう一度呼べば残りが進む）。戻り値は `{ deleted: true, deletedCounts, anonymizedReports }`（`shared/account-deletion.ts`） |
 
 テスト必須：他人の `sessionId` / `attemptId` を指定しても何も返らない。締め切りを過ぎて送られた解答が採点に使われない。

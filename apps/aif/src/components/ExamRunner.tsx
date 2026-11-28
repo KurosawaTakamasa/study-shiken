@@ -6,24 +6,36 @@
   "use client" ＝ ブラウザで動く部品の印。選んだ答え・残り時間・今の問題の番号など、
   操作のたびに変わる値（状態）を持つので、ブラウザで動かす必要があります。
 
-  ■ 正解はブラウザに先に来ない
-    始めるときはサーバーアクション startExam が「問題文だけ」を返します。正解と解説は、
-    提出したときの submitExam の結果で初めて届きます（src/app/actions.ts の説明）。
+  ■ ログイン中とゲストで、呼ぶ先が違う（2026-11-29 MX-7 後半）
+    ログイン中 … Lambda（src/lib/aif-backend.ts）。startAifSession で始め、解答を選ぶたびに saveAifSession で途中保存し、
+                 submitAifAttempt で提出する。サーバーが採点して、結果を記録に残す。
+    ゲスト     … サーバーアクション（src/app/actions.ts）。startGuestExam で始め、submitGuestExam で採点する。記録は残らない。
+                 ゲストが解けるのは決まった回だけ（packages/aif-core/src/guest-access.ts）。範囲の外の回では、ログインの案内を出す
+                 （本当に止めるのはサーバー側。画面の案内は、分かりやすくするためのもの）。
 
-  ■ 今は保存しない（ゲストの最小版）
-    画面を閉じたり再読み込みしたりすると、途中の解答は消えます。続きから再開する機能と、ログインして記録を残す機能は、
-    MX-7 の後半で基本情報のアプリのしくみを使って足します。
+  ■ 正解はブラウザに先に来ない
+    始めるときは「問題文だけ」が返ります。正解と解説は、提出したときの結果で初めて届きます（CLAUDE.md のルール1）。
+
+  ■ まだないこと
+    画面を閉じたり再読み込みしたりしたあとに、続きから再開する機能はまだありません（ログイン中は、途中の解答はサーバーに
+    保存されていて、時間切れのときの採点に使われます）。
 */
 
-import { useEffect, useEffectEvent, useState } from "react";
+import { domainName } from "@study-shiken/aif-core/domains";
+import type { AnswerMap, GradedSet } from "@study-shiken/aif-core/grading";
+import { LABELS, type Label, type PublicQuestion } from "@study-shiken/aif-core/types";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
-import { startExam, submitExam, type GradedExam, type StartedExam } from "@/app/actions";
+import { startGuestExam, submitGuestExam } from "@/app/actions";
 import { ResultView } from "@/components/ResultView";
-import { Button } from "@/components/ui/Button";
+import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
-import { domainName } from "@/lib/domains";
+import { saveSession, startSession, submitAttempt } from "@/lib/aif-backend";
 import { formatClock, remainingSeconds } from "@/lib/timer";
-import { LABELS, type Answers, type Label, type PublicQuestion } from "@/lib/types";
+import { useAuthStatus } from "@/lib/use-auth-status";
+
+/** 途中保存までの待ち時間（ミリ秒）。選ぶたびにすぐ送ると通信が多すぎるので、選び終わって少し待ってから送る */
+const SAVE_DELAY_MS = 1500;
 
 /** 画面の段階 */
 type Phase = "ready" | "loading" | "solving" | "submitting" | "result";
@@ -39,36 +51,74 @@ function isAnswered(q: PublicQuestion, selected: Label[] | undefined): boolean {
 }
 
 /**
+ * 解答済みの問題の解答だけを取り出す（数が足りない複数選択は、未解答として送る決まり）。
+ *
+ * @param questions 出題した問題
+ * @param answers 今の選択
+ */
+function answeredOnly(questions: PublicQuestion[], answers: AnswerMap): AnswerMap {
+  const sent: AnswerMap = {};
+  for (const q of questions) if (isAnswered(q, answers[q.id])) sent[q.id] = answers[q.id];
+  return sent;
+}
+
+/**
  * 出題の流れ。
  *
- * @param props.request startExam に渡す値（模擬試験か、どの分野の練習か）
+ * @param props.setId 回の ID
+ * @param props.guestAllowed ログインしなくても解ける回か（画面の案内に使う。本当に止めるのはサーバー）
  * @param props.startLabel 開始ボタンの文字
  */
 export function ExamRunner({
-  request,
+  setId,
+  guestAllowed,
   startLabel,
 }: {
-  request: { mode: "mock" } | { mode: "practice"; domain: number };
+  setId: string;
+  guestAllowed: boolean;
   startLabel: string;
 }) {
+  const authStatus = useAuthStatus();
+  const loginHref = `/login?next=${encodeURIComponent(`/sets/${setId}`)}`;
   const [phase, setPhase] = useState<Phase>("ready");
   const [error, setError] = useState("");
+  const [needsLogin, setNeedsLogin] = useState(false); //        サーバーに「ログインが必要」と言われたか
+  const [sessionId, setSessionId] = useState<string | null>(null); // ログイン中のセッション（ゲストは null）
+  const [saveFailed, setSaveFailed] = useState(false); //       途中保存に失敗したか（画面に知らせる）
+  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [questions, setQuestions] = useState<PublicQuestion[]>([]);
-  const [answers, setAnswers] = useState<Answers>({});
+  const [answers, setAnswers] = useState<AnswerMap>({});
   const [marked, setMarked] = useState<Set<string>>(new Set()); // 見直しの印を付けた問題
   const [index, setIndex] = useState(0);
   const [endsAt, setEndsAt] = useState<number | null>(null); //   模擬試験の終わる時刻（練習は null）
   const [now, setNow] = useState(0); //                          残り時間の表示に使う「今の時刻」
   const [confirming, setConfirming] = useState(false); //        提出の確認を出しているか
-  const [result, setResult] = useState<Extract<GradedExam, { ok: true }> | null>(null);
+  const [result, setResult] = useState<{ graded: GradedSet; saved: boolean; late: boolean } | null>(null);
 
-  /** 開始ボタン：サーバーに問題を選んでもらう */
+  /** 開始ボタン：ログイン中なら Lambda、ゲストならサーバーアクションで、その回の問題文を受け取る */
   async function begin() {
     setPhase("loading");
     setError("");
-    const started: StartedExam = await startExam(request);
-    if (!started.ok) {
-      setError(started.message);
+    setNeedsLogin(false);
+    let started: { minutes: number | null; questions: PublicQuestion[] };
+    try {
+      if (authStatus === "authenticated") {
+        const s = await startSession(setId);
+        setSessionId(s.sessionId);
+        started = s;
+      } else {
+        const g = await startGuestExam(setId);
+        if (!g.ok) {
+          setError(g.message);
+          setNeedsLogin(!!g.needsLogin);
+          setPhase("ready");
+          return;
+        }
+        setSessionId(null);
+        started = g;
+      }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "始められませんでした。");
       setPhase("ready");
       return;
     }
@@ -88,21 +138,48 @@ export function ExamRunner({
   async function submit() {
     setPhase("submitting");
     setConfirming(false);
-    const sent: Answers = {};
-    for (const q of questions) if (isAnswered(q, answers[q.id])) sent[q.id] = answers[q.id];
-    const graded = await submitExam(
-      questions.map((q) => q.id),
-      sent,
-    );
-    if (!graded.ok) {
-      setError(graded.message);
+    // 待っている途中保存は取りやめる（提出で、今の解答をまとめて送るため）
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    const sent = answeredOnly(questions, answers);
+    try {
+      if (sessionId) {
+        const r = await submitAttempt(sessionId, sent);
+        setResult({ graded: r, saved: true, late: r.late });
+      } else {
+        const g = await submitGuestExam(setId, sent);
+        if (!g.ok) throw new Error(g.message);
+        setResult({ graded: g, saved: false, late: false });
+      }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "提出できませんでした。もう一度お試しください。");
       setPhase("solving");
       return;
     }
-    setResult(graded);
     setPhase("result");
     window.scrollTo({ top: 0 });
   }
+
+  /**
+   * 解答を変えたときに呼ぶ。ログイン中は、少し待ってからサーバーに途中保存する
+   * （時間切れの自動提出が間に合わなかったときでも、ここまでの解答で採点されるように）。
+   *
+   * @param next 変えたあとの解答
+   */
+  function changeAnswers(next: AnswerMap) {
+    setAnswers(next);
+    if (!sessionId) return;
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    saveTimer.current = setTimeout(() => {
+      saveSession(sessionId, answeredOnly(questions, next))
+        .then(() => setSaveFailed(false))
+        .catch(() => setSaveFailed(true));
+    }, SAVE_DELAY_MS);
+  }
+
+  // 部品が消えるとき（別の画面へ移るとき）は、待っている途中保存を止める
+  useEffect(() => () => {
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+  }, []);
 
   /*
     時間切れのときの処理。useEffectEvent ＝ effect（下のタイマー）の中から呼ぶための関数を作るフック。
@@ -132,10 +209,29 @@ export function ExamRunner({
   const remaining = endsAt === null ? null : remainingSeconds(endsAt, now);
 
   if (phase === "result" && result) {
-    return <ResultView result={result} questions={questions} onRestart={() => setPhase("ready")} />;
+    return (
+      <ResultView
+        result={result.graded}
+        questions={questions}
+        onRestart={() => setPhase("ready")}
+        saved={result.saved}
+        late={result.late}
+        loginHref={loginHref}
+      />
+    );
   }
 
   if (phase === "ready" || phase === "loading") {
+    // ゲストが、ログインの要る回を開いたとき（またはサーバーにそう言われたとき）は、開始ボタンのかわりにログインの案内
+    const locked = authStatus === "unauthenticated" && (!guestAllowed || needsLogin);
+    if (locked) {
+      return (
+        <Notice kind="info" title="この回は、ログインすると解けます" data-testid="login-required">
+          <p className="mb-3">登録は無料です。ログインすると、すべての回を解けて、結果が記録に残ります。</p>
+          <LinkButton href={loginHref}>ログイン・新規登録</LinkButton>
+        </Notice>
+      );
+    }
     return (
       <div>
         {error && (
@@ -143,9 +239,29 @@ export function ExamRunner({
             <p>{error}</p>
           </Notice>
         )}
-        <Button size="lg" onClick={() => void begin()} disabled={phase === "loading"} className="w-full sm:w-auto">
+        <Button
+          size="lg"
+          onClick={() => void begin()}
+          // ログイン状態を確かめている間は押せない（ゲストとして始めてしまい、記録が残らないのを防ぐ）
+          disabled={phase === "loading" || authStatus === "configuring"}
+          className="w-full sm:w-auto"
+        >
           {phase === "loading" ? "準備しています…" : startLabel}
         </Button>
+        <p className="mt-3 text-sm text-sub" data-testid="record-note">
+          {authStatus === "authenticated" ? (
+            "ログイン中です。結果は記録に残ります。"
+          ) : authStatus === "unauthenticated" ? (
+            <>
+              ログインしないで解くと、結果は記録に残りません。{" "}
+              <a href={loginHref} className="font-bold text-navy underline underline-offset-4">
+                ログインして解く
+              </a>
+            </>
+          ) : (
+            "ログインの状態を確かめています…"
+          )}
+        </p>
       </div>
     );
   }
@@ -162,7 +278,7 @@ export function ExamRunner({
     else if (cur.includes(label)) next = cur.filter((l) => l !== label);
     else if (cur.length < q.answerCount) next = [...cur, label];
     else return; // もう決められた数を選んでいる（外してから選び直す）
-    setAnswers({ ...answers, [q.id]: next });
+    changeAnswers({ ...answers, [q.id]: next });
   }
 
   return (
@@ -265,6 +381,11 @@ export function ExamRunner({
           <Notice kind="error" className="mt-4">
             <p>{error}</p>
           </Notice>
+        )}
+        {saveFailed && (
+          <p className="mt-3 text-sm text-ng" role="status">
+            途中の解答を保存できませんでした（通信の状態を確かめてください）。提出すれば、今の解答で採点されます。
+          </p>
         )}
       </div>
 

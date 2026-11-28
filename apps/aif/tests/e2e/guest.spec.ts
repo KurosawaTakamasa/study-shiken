@@ -1,10 +1,12 @@
 /*
-  AWS AI プラクティショナーのアプリの通し確認（ゲストの最小版。MX-7 の前半）。
-    1. 分野別の練習を始め、全問に答えて提出すると、結果（正答率・分野別・解説）が出る
-       複数選択の問題は、決められた数を選ぶまで「解答済み」にならない
+  AWS AI プラクティショナーのアプリの通し確認（ゲスト。MX-7。2026-11-29 に決まった回の形に書き直した）。
+    1. 分野別の練習 第1回を始め、全問に答えて提出すると、結果（正答率・分野別・解説）と「記録に残らない」案内が出る
     2. 解く前の画面のデータに、正解が入っていない（正解は提出のあとにだけ届く）
     3. スマホ幅（375px）で、トップ・練習・結果の画面が横にはみ出さない
-  開発サーバーは AIF_ALLOW_DRAFT=1（下書きの問題も出す）で動かす（playwright.config.ts）。
+    4. 模擬試験 第1回は65問・残り時間つき。複数選択は決められた数を選ぶまで「解答済み」にならない
+    5. ゲストの範囲の外の回（第2回）は、開始ボタンのかわりにログインの案内が出る
+       （サーバーアクションを直接呼んでも断られることは、単体テスト src/app/actions.test.ts で確かめる）
+  バックエンド（sandbox）がなくても動く（ゲストはサーバーアクションで解くため）。
 */
 import { expect, test, type Page } from "@playwright/test";
 
@@ -18,7 +20,7 @@ async function answerCurrent(page: Page) {
 
 /** 分野1の練習を始めて、全問に答えて提出する */
 async function solvePractice(page: Page) {
-  await page.goto("/practice/1");
+  await page.goto("/sets/aif-p1-01");
   await page.getByRole("button", { name: "練習を始める" }).click();
   await expect(page.getByTestId("question")).toBeVisible();
   for (let i = 0; i < 10; i++) {
@@ -37,6 +39,7 @@ test("分野別の練習：10問に答えて提出すると、正答率・分野
   await expect(page.getByRole("heading", { name: "分野別の正答率" })).toBeVisible();
   // 10問分の正誤（◯ 正解 か × 不正解）が並ぶ
   await expect(page.getByText(/^(◯ 正解|× 不正解)$/)).toHaveCount(10);
+  await expect(page.getByTestId("save-note")).toContainText("記録に残りません");
 });
 
 test("解く前の画面のデータに、正解・解説が入っていない", async ({ page }) => {
@@ -45,7 +48,7 @@ test("解く前の画面のデータに、正解・解説が入っていない",
   page.on("response", async (r) => {
     if (r.request().method() === "POST") responses.push(await r.text().catch(() => ""));
   });
-  await page.goto("/practice/2");
+  await page.goto("/sets/aif-p2-01");
   await page.getByRole("button", { name: "練習を始める" }).click();
   await expect(page.getByTestId("question")).toBeVisible();
   const all = (await page.content()) + responses.join("\n");
@@ -67,6 +70,8 @@ test.describe("スマホ幅（375px）", () => {
 
 test("模擬試験：65問・残り時間つきで始まり、複数選択は決められた数を選ぶまで解答済みにならない", async ({ page }) => {
   await page.goto("/mock");
+  await expect(page.getByTestId("mock-sets").getByRole("link")).toHaveCount(6);
+  await page.getByRole("link", { name: /模擬試験 第1回/ }).click();
   await page.getByRole("button", { name: "模擬試験を始める" }).click();
   await expect(page.getByText("問1 / 65")).toBeVisible();
   await expect(page.getByRole("timer", { name: "残り時間" })).toHaveText(/残り (90:00|89:\d\d)/);
@@ -84,4 +89,18 @@ test("模擬試験：65問・残り時間つきで始まり、複数選択は決
   await expect(page.getByTestId("answered-count")).toHaveText("解答済み 0 / 65"); // 1つだけでは解答済みにならない
   await choices.first().click();
   await expect(page.getByTestId("answered-count")).toHaveText("解答済み 1 / 65");
+});
+
+test("ゲストの範囲の外の回（第2回）は、ログインの案内が出て、始められない", async ({ page }) => {
+  for (const id of ["aif-mock-02", "aif-p3-02"]) {
+    await page.goto(`/sets/${id}`);
+    await expect(page.getByTestId("login-required")).toBeVisible();
+    await expect(page.getByRole("button", { name: /始める/ })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "ログイン・新規登録" })).toHaveAttribute("href", `/login?next=%2Fsets%2F${id}`);
+  }
+  // 一覧の印も、第1回は「登録なしで解けます」、第2回は「ログインすると解けます」
+  await page.goto("/practice");
+  const p1 = page.getByTestId("practice-sets-1").getByRole("link");
+  await expect(p1.first()).toContainText("登録なしで解けます");
+  await expect(p1.nth(1)).toContainText("ログインすると解けます");
 });

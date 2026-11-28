@@ -7,7 +7,8 @@
 
 - このリポジトリは、複数の試験のアプリをまとめた1つのリポジトリ（モノレポ。npm workspaces）。計画は `docs/spec/10-multi-exam.md`。
   - `apps/fe/` … 基本情報 科目B のアプリ（fe.study-shiken.com）。**この下の説明に出てくる `src/`・`shared/`・`amplify/`・`content/`・`scripts/`・`tests/`・`tools/` は、すべて `apps/fe/` の中のこと。**
-  - `apps/portal/`（入口）・`apps/aif/`（AWS AI プラクティショナー）・`packages/`（共通部品）は、計画の MX-4 以降で作る。
+  - `apps/portal/`（入口）・`apps/aif/`（AWS AI プラクティショナー）・`packages/ui`（共通の画面部品）・`packages/aif-core`（AWS AI の採点などの純粋なロジック）がある。
+  - AWS AI のログイン・記録の Lambda と表も、共通のバックエンド `apps/fe/amplify` にある（`aif-*` の Lambda、`Aif*` の表。`docs/spec/10-multi-exam.md` 9-7）。AWS AI の問題を直したら `cd apps/aif && npm run content:build-sets` で回と Lambda 同梱のファイルを作り直す。
   - `docs/` と `.claude/`（スキル）は、リポジトリのいちばん上に置く。
 - **コマンドは `apps/fe` で実行する**（`cd apps/fe && npm run test` など）。コードのパスは「コマンドを実行したフォルダ」から数えているため。
   リポジトリのいちばん上の `npm run dev`・`build`・`lint`・`test`・`e2e` は、`apps/fe` のものを呼ぶ近道。

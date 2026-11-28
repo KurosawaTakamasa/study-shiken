@@ -881,6 +881,21 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - 本番：main を 5d87d9b に（モノレポへの移行と、CBT 休止の記事など）。本番のバックエンドに作り直し・削除なし。本番のゲストの E2E 117本が通過、IndexNow 40件。
 - dev：AWS AI の演習アプリの最小版（apps/aif）、問題439問（reviewed）、入口のサイト（apps/portal）、共通の画面の部品（packages/ui）。
 
+## 2026-11-29 AWS AI のログイン・記録・マイページ（MX-7 後半）
+
+- 開発者の決定：出題は決まった回（模擬試験 第1〜6回・分野別の練習）、ゲストは模擬試験の第1回と各分野の練習の第1回だけ、記録は AWS AI 専用の表。詳しくは `docs/spec/10-multi-exam.md` 9-7・9-8。
+- 作ったもの：`packages/aif-core`（純粋なロジック）、`apps/aif/scripts/build-sets.ts`（回の組と Lambda 同梱の問題）、Lambda 4つと表3つ（apps/fe/amplify）、AWS AI の `/login`・`/mypage`・`/sets/[setId]`・回の一覧、結合テスト `apps/fe/tests/integration/aif.test.ts`、E2E `apps/aif/tests/e2e/guest.spec.ts`・`user.spec.ts`。
+- 確認：単体テスト（aif 43本・fe 932本）・lint・build（fe・aif）、sandbox の結合テスト（fe 109本。AWS AI の分と退会を含む）、AWS AI の E2E 6本、375px と 1280px のスクリーンショット。
+- フォルダの改名で sandbox が新しく作られた。基本情報の問題を投入し直した。古い sandbox（kamokubapp）は残っている。
+- 本番・dev には何も入れていない（dev に push すると、dev のバックエンドに AWS AI の表と Lambda が足される）。
+
+## 次にやること（2026-11-29 の作業の終わり）
+
+- 開発者が決めること：古い sandbox（`amplify-kamokubapp-…-sandbox-9e998d0032`）を消すか。dev に push してよいか（AWS AI の表と Lambda が dev のバックエンドに足される。基本情報の表は変えない）。
+- 入口（study-shiken.com）と AWS AI（aif.study-shiken.com）の Amplify アプリを作ってドメインにつなぐ（本番・費用に関わるので開発者の確認のあと）。そのとき、サブドメインをまたぐログインを dev で試す。
+- AWS AI：途中で閉じた回の再開・過去の受験の見直し・1問ずつのモード。分野の日本語名を公式の日本語の試験ガイドで確かめる。入口専用の SNS カードの画像。規約に AWS AI のアプリが含まれるかの確認。
+- これまでの続き：Search Console のトップの「インデックス登録をリクエスト」と sitemap の再送信、/playground の挿入ソートの見本の判断、2026-12-07〜14 ごろの CSV で SEO の順位の見直し。
+
 ## 次にやること（2026-11-28 の作業の終わり）
 
 - 開発者の手作業：Claude Code を ~/Dropbox/02_dev/study-shiken で開き直す。`再生成手順.txt` のパスを直す（直したらコミットするかを決める）。

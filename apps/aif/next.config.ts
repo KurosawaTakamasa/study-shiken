@@ -2,10 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /*
-    共通の部品のパッケージ（packages/ui。中身は TypeScript のまま）を、このアプリのビルドで変換する指定（MX-4）。
+    共通の部品のパッケージ（packages/ui・packages/aif-core。中身は TypeScript のまま）を、このアプリのビルドで変換する指定（MX-4・MX-7 後半）。
     npm workspaces のパッケージは node_modules からリンクされるので、指定しないと Next.js が変換しない。
   */
-  transpilePackages: ["@study-shiken/ui"],
+  transpilePackages: ["@study-shiken/ui", "@study-shiken/aif-core"],
   /* config options here */
   experimental: {
     agentFeedback: true,
