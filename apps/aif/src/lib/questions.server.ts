@@ -38,7 +38,20 @@ export function loadUsableBodies(): QuestionBody[] {
     .filter((f) => /^aif-\d{4}\.json$/.test(f))
     .sort()
     .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")) as QuestionBody)
-    .filter((b) => isUsable(b.status, allowDraft));
+    .filter((b) => isUsable(b.status, allowDraft))
+    // 出題から外す印（key.exclude）の付いた問題は除く（2026-11-28。types.ts の QuestionKey の説明）
+    .filter((b) => !loadKey(b.id).exclude);
+}
+
+/**
+ * 出してよい問題の「よく似た問題」の記録を読む（出題の選び方 pickQuestions に渡すため）。
+ * 正解・解説の入った key を読むが、返すのは ID の対応だけ（画面には送らない）。
+ *
+ * @param bodies 出してよい問題（loadUsableBodies の結果）
+ * @returns ID と overlapWith の並び
+ */
+export function loadOverlaps(bodies: readonly QuestionBody[]): { id: string; overlapWith?: string[] }[] {
+  return bodies.map((b) => ({ id: b.id, overlapWith: loadKey(b.id).overlapWith }));
 }
 
 /**

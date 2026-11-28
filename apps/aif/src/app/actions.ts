@@ -17,9 +17,9 @@
 */
 
 import { parseDomain } from "@/lib/domains";
-import { domainCounts, MOCK_MINUTES, MOCK_TOTAL, pickQuestions, PRACTICE_COUNT } from "@/lib/exam-plan";
+import { domainCounts, MOCK_MINUTES, MOCK_TOTAL, overlapMap, pickQuestions, PRACTICE_COUNT } from "@/lib/exam-plan";
 import { isCorrect, sanitizeSelection, summarize } from "@/lib/grading";
-import { loadKey, loadUsableBodies } from "@/lib/questions.server";
+import { loadKey, loadOverlaps, loadUsableBodies } from "@/lib/questions.server";
 import type { DomainId, Label, PublicQuestion } from "@/lib/types";
 
 /** 始めた試験（画面に返すもの） */
@@ -47,7 +47,8 @@ export async function startExam(input: { mode: "mock" } | { mode: "practice"; do
   }
 
   // Math.random はサーバーで動く（だれが何を引いたかで、解答の結果が変わることはない）
-  const ids = pickQuestions(bodies, counts, Math.random);
+  // よく似た問題は、同じ回に一緒に入れない（exam-plan.ts の pickQuestions の説明）
+  const ids = pickQuestions(bodies, counts, Math.random, overlapMap(loadOverlaps(bodies)));
   if (!ids) return { ok: false, message: "この出題に使える問題が、まだ足りません（準備中）。" };
 
   const byId = new Map(bodies.map((b) => [b.id, b]));

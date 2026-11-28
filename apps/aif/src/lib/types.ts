@@ -41,6 +41,16 @@ export type QuestionKey = {
   answer: Label[];
   explanation: string;
   choiceNotes?: [Label, string][]; // 選択肢ごとの解説（ある問題だけ）
+  /*
+    よく似た問題の ID（2026-11-28。別ファイルの35問をブラッシュアップしたときに記録）。
+    開発者の決定で「両方残す」ことにしたので、出題から外すのではなく、同じ回に一緒に入れないために使う。
+  */
+  overlapWith?: string[];
+  /*
+    出題から外す印と理由（2026-11-28）。新しい利用者を受け付けていない AWS のサービスを正解にしていて、
+    今の出題範囲のサービスでは書き直せなかった問題などに付く。
+  */
+  exclude?: { reason: string };
 };
 
 /**

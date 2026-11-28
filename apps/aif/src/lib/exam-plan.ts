@@ -65,20 +65,68 @@ export function shuffle<T>(items: readonly T[], rng: () => number): T[] {
  * @param pool 出してよい問題（id と分野だけでよい）
  * @param counts 分野の番号 → 選ぶ数（数のない分野は選ばない）
  * @param rng 乱数を作る関数
+ * @param overlaps よく似た問題の対応表（overlapMap で作る。なくてもよい）
  * @returns 選んだ問題の ID の並び。足りなければ null
  */
 export function pickQuestions(
   pool: readonly { id: string; domain: DomainId }[],
   counts: Partial<Record<DomainId, number>>,
   rng: () => number,
+  overlaps: ReadonlyMap<string, ReadonlySet<string>> = new Map(),
 ): string[] | null {
   const picked: string[] = [];
+  const pickedSet = new Set<string>();
   for (const d of DOMAINS) {
     const need = counts[d.id] ?? 0;
     if (need === 0) continue;
     const inDomain = pool.filter((q) => q.domain === d.id);
     if (inDomain.length < need) return null;
-    picked.push(...shuffle(inDomain, rng).slice(0, need).map((q) => q.id));
+    /*
+      よく似た問題（overlaps）は、同じ回に一緒に入れない（2026-11-28 開発者の決定「似た問題は両方残す」に合わせて）。
+      まず、すでに選んだ問題と似ていないものだけで選び、それでも足りないときだけ、似た問題でうめる
+      （問題が少ないうちに「準備中」にならないようにするため）。
+    */
+    const shuffled = shuffle(inDomain, rng);
+    const chosen: string[] = [];
+    for (const q of shuffled) {
+      if (chosen.length >= need) break;
+      const similar = overlaps.get(q.id);
+      const clash = similar ? [...similar].some((o) => pickedSet.has(o)) : false;
+      if (!clash) {
+        chosen.push(q.id);
+        pickedSet.add(q.id);
+      }
+    }
+    for (const q of shuffled) {
+      if (chosen.length >= need) break;
+      if (!pickedSet.has(q.id)) {
+        chosen.push(q.id);
+        pickedSet.add(q.id);
+      }
+    }
+    picked.push(...chosen);
   }
   return picked;
+}
+
+/**
+ * 「よく似た問題」の記録（key.overlapWith）から、両方向の対応表を作る。
+ * 35問の側にだけ書いてあっても、380問の側から引けるようにするため（A が B に似ているなら、B も A に似ている）。
+ *
+ * @param keys 問題の ID と、その overlapWith
+ * @returns ID → 似た問題の ID の集まり
+ */
+export function overlapMap(keys: readonly { id: string; overlapWith?: readonly string[] }[]): Map<string, Set<string>> {
+  const map = new Map<string, Set<string>>();
+  const link = (a: string, b: string) => {
+    if (!map.has(a)) map.set(a, new Set());
+    map.get(a)!.add(b);
+  };
+  for (const k of keys) {
+    for (const o of k.overlapWith ?? []) {
+      link(k.id, o);
+      link(o, k.id);
+    }
+  }
+  return map;
 }

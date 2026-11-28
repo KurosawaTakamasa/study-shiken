@@ -5,7 +5,7 @@
 import { describe, expect, it } from "vitest";
 
 import { parseDomain } from "./domains";
-import { domainCounts, MOCK_TOTAL, pickQuestions, shuffle } from "./exam-plan";
+import { domainCounts, MOCK_TOTAL, overlapMap, pickQuestions, shuffle } from "./exam-plan";
 import { isCorrect, sanitizeSelection, summarize } from "./grading";
 import { allowDraftFromEnv, isUsable } from "./question-status";
 import { formatClock, remainingSeconds } from "./timer";
@@ -58,6 +58,26 @@ describe("問題の選び方（pickQuestions・shuffle）", () => {
     expect(ids).toHaveLength(3);
     expect(new Set(ids).size).toBe(3);
     expect(ids!.filter((id) => ["q0", "q1", "q2"].includes(id))).toHaveLength(2);
+  });
+
+  it("よく似た問題は、同じ回に一緒に入れない（ほかに候補があるとき）", () => {
+    // q0 と q1 は似ている。分野1から2問選ぶとき、q0・q1 が両方入らないこと（候補 q2 がある）
+    const overlaps = overlapMap([{ id: "q0", overlapWith: ["q1"] }]);
+    for (const seq of [[0.1, 0.2], [0.9, 0.5], [0.4, 0.8], [0.0, 0.0]]) {
+      const ids = pickQuestions(pool, { 1: 2 }, fixedRng(seq), overlaps)!;
+      expect(ids).toHaveLength(2);
+      expect(ids.includes("q0") && ids.includes("q1")).toBe(false);
+    }
+  });
+
+  it("似た問題を避けると足りないときは、似た問題でうめる（「準備中」にしない）", () => {
+    const overlaps = overlapMap([{ id: "q3", overlapWith: ["q4"] }]);
+    expect(pickQuestions(pool, { 2: 2 }, Math.random, overlaps)!.sort()).toEqual(["q3", "q4"]);
+  });
+
+  it("overlapMap は両方向に引ける", () => {
+    const m = overlapMap([{ id: "a", overlapWith: ["b"] }]);
+    expect(m.get("b")?.has("a")).toBe(true);
   });
 
   it("どれかの分野が足りなければ null（「準備中」と出す）", () => {
