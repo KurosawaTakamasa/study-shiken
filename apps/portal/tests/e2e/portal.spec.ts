@@ -1,0 +1,55 @@
+/*
+  入口のサイト（study-shiken.com）の通し確認（MX-5）。
+    1. トップが開け、基本情報のカードのボタンが fe.study-shiken.com を指す
+    2. AWS AI プラクティショナーのカードは「準備中」で、アプリへのリンクがない
+    3. 運営者のページに肩書きが出て、名前は出ない
+    4. スマホ幅（375px）で横にはみ出さない
+*/
+import { expect, test } from "@playwright/test";
+
+test("トップ：基本情報のカードは公開中で fe.study-shiken.com へ、AWS は準備中でリンクなし", async ({ page }) => {
+  const res = await page.goto("/");
+  expect(res?.ok()).toBe(true);
+  await expect(page.getByRole("heading", { level: 1, name: "スタディしけん" })).toBeVisible();
+
+  const fe = page.getByTestId("exam-fe");
+  await expect(fe.getByTestId("exam-status")).toHaveText(/公開中/);
+  await expect(fe.getByRole("link")).toHaveAttribute("href", "https://fe.study-shiken.com");
+
+  const aif = page.getByTestId("exam-aif");
+  await expect(aif.getByTestId("exam-status")).toHaveText(/準備中/);
+  await expect(aif.getByRole("link")).toHaveCount(0);
+
+  await expect(page.getByTestId("news")).toContainText("2026年11月28日");
+  // 非公式の表記
+  await expect(page.locator("footer")).toContainText("関係のない非公式の学習サイト");
+});
+
+test("運営者のページ：肩書きが出て、構造化データ（AboutPage）がある", async ({ page }) => {
+  await page.goto("/about");
+  await expect(page.getByRole("heading", { level: 1, name: "運営者について" })).toBeVisible();
+  await expect(page.locator("main")).toContainText("専門学校で情報処理技術者試験の授業を担当する教員");
+  const types = await page
+    .locator('script[type="application/ld+json"]')
+    .evaluateAll((s) => s.map((x) => JSON.parse(x.textContent ?? "{}")["@type"]));
+  expect(types).toContain("AboutPage");
+});
+
+test("トップの正規の URL と構造化データ（WebSite・Organization）", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://study-shiken.com");
+  const types = await page
+    .locator('script[type="application/ld+json"]')
+    .evaluateAll((s) => s.map((x) => JSON.parse(x.textContent ?? "{}")["@type"]));
+  expect(types).toEqual(expect.arrayContaining(["WebSite", "Organization"]));
+});
+
+test.describe("スマホ幅（375px）", () => {
+  test.use({ viewport: { width: 375, height: 800 } });
+  test("トップと運営者のページが横にはみ出さない", async ({ page }) => {
+    for (const path of ["/", "/about"]) {
+      await page.goto(path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    }
+  });
+});
