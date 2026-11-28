@@ -133,6 +133,7 @@ describe("並びと説明文", () => {
       "kamoku-b-tree-graph",
       "kamoku-b-security",
       "kamoku-b-time-management",
+      "kamoku-b-cbt-suspension",
     ]);
   });
 
@@ -149,6 +150,7 @@ describe("並びと説明文", () => {
         "kamoku-b-tree-graph",
         "kamoku-b-search",
         "kamoku-b-sort",
+        "kamoku-b-cbt-suspension",
       ]),
     );
     for (const a of targets) {
@@ -211,7 +213,13 @@ describe("並びと説明文", () => {
   it("2026-11-21 より後に足した記事の題名は、後ろに付くサイト名と合わせて60文字以内", () => {
     // 後ろに付く文字（src/app/layout.tsx の title.template「%s｜基本情報技術者試験｜スタディしけん」）
     const suffix = "｜基本情報技術者試験｜スタディしけん";
-    for (const slug of ["kamoku-b-class", "kamoku-b-tree-graph", "kamoku-b-search", "kamoku-b-sort"]) {
+    for (const slug of [
+      "kamoku-b-class",
+      "kamoku-b-tree-graph",
+      "kamoku-b-search",
+      "kamoku-b-sort",
+      "kamoku-b-cbt-suspension",
+    ]) {
       // [...文字列] ＝ 1文字ずつに分ける（length より、見た目の文字数に近い数え方）
       expect([slug, [...(getArticle(slug).title + suffix)].length <= 60]).toEqual([slug, true]);
     }
@@ -230,6 +238,7 @@ describe("並びと説明文", () => {
     expect(description).toContain("クラス");
     expect(description).toContain("木・グラフ");
     expect(description).toContain("探索・整列");
+    expect(description).toContain("CBT休止");
   });
 });
 
@@ -671,5 +680,42 @@ describe("検索語の受け持ち（科目Bの概要と時間配分）", () => 
     expect(article.description).toContain("時間配分");
     expect(article.description).toContain("CBT");
     expect(internalLinks(bodyOf(readArticleSource("kamoku-b-time-management")))).toContain("/mock");
+  });
+});
+
+describe("記事「CBT休止期間の受験計画と対策」と FAQ 構造化データ", () => {
+  const body = bodyOf(readArticleSource("kamoku-b-cbt-suspension"));
+
+  it("根拠のない勉強時間（2けた以上の時間）や模擬試験の回数（全○回）を書いていない", () => {
+    expect(body).not.toMatch(/[0-9０-９]{2,}\s*時間/);
+    expect(body).not.toMatch(/全\s*[0-9０-９]+\s*回/);
+  });
+
+  it("出典に IPA の実施予定ページ（cbt-202701-yotei.html）と試験要綱がある", () => {
+    expect(body).toContain("cbt-202701-yotei.html");
+    expect(body).toContain("youkou_ver5_6.pdf");
+  });
+
+  it("概要・勉強時間・時間配分の記事から CBT 休止の記事へリンクし、この記事からも関連ページへリンクしている", () => {
+    for (const from of ["kamoku-b-overview", "kamoku-b-study-time", "kamoku-b-time-management"]) {
+      expect(internalLinks(bodyOf(readArticleSource(from))), from).toContain("/articles/kamoku-b-cbt-suspension");
+    }
+    expect(internalLinks(body)).toEqual(
+      expect.arrayContaining([
+        "/articles/kamoku-b-overview",
+        "/articles/kamoku-b-study-time",
+        "/articles/kamoku-b-time-management",
+        "/sets/mock-01",
+        "/practice",
+        "/playground",
+        "/q",
+      ]),
+    );
+  });
+
+  it("よくある質問を持つ記事は ArticleFaq（FAQPage 構造化データ）を使っている", () => {
+    for (const slug of ["kamoku-b-passing-score", "kamoku-b-past-questions", "kamoku-b-study-time", "kamoku-b-cbt-suspension"]) {
+      expect(bodyOf(readArticleSource(slug)), slug).toContain("<ArticleFaq ");
+    }
   });
 });

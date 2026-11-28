@@ -25,23 +25,9 @@ import type { Metadata } from "next";
 // "./brand" と相対パス（このファイルから見た場所）で書いているのは、単体テスト（articles.test.ts）からも読めるようにするためです。
 // Vitest には "@/"（src/ を指す別名）の設定がないので、"@/lib/brand" と書くと、テストのときに見つけられません。
 // （下の SubCategory は型だけの import で、実行のときには消えるので、"@/" のままで困りません）
-import { OG_TITLE, SITE_NAME } from "./brand";
+import { SITE_NAME } from "./brand";
+import { OG_IMAGE_ALT, OG_IMAGE_SIZE, SITE_OG_IMAGE_PATH, SITE_TWITTER_IMAGE_PATH } from "./seo";
 import type { Category, SubCategory } from "@/types/question";
-
-/*
-  SNS のカードの画像の大きさと説明（src/lib/og-image.tsx の OG_SIZE と同じ 1200×630）。
-  og-image.tsx から読まずにここへ書いているのは、あちらは画像を作るためのファイル（フォントの読み込みなど）で、
-  記事の一覧を読むだけの場所（sitemap や E2E テスト）にまで、その処理を持ち込まないためです。
-*/
-const OG_IMAGE_SIZE = { width: 1200, height: 630 };
-const OG_IMAGE_ALT = OG_TITLE;
-
-/*
-  記事のカードの画像の URL のパス（src/app/opengraph-image.tsx がビルドのときに作る画像）。
-  OGP（下の articleMetadata）と、記事の構造化データの image（src/components/article/ArticlePage.tsx）の両方で使うので、
-  1か所にまとめています。片方だけ変えて、別の画像を指してしまわないようにするためです。
-*/
-export const ARTICLE_OG_IMAGE_PATH = "/opengraph-image";
 
 /** 記事1本分の情報 */
 export type ArticleMeta = {
@@ -93,7 +79,8 @@ export const ARTICLES: ArticleMeta[] = [
     // 2026-11-16：すべて無料にしたので、案内の文を直した。2026-11-18：新しい記事へのリンクを本文に足した
     // 2026-11-21：「何から始めればよいか」に、過去問の記事と勉強時間の記事へのリンクを足した
     // 2026-11-23：CBT の段落から時間配分の記事へのリンクを足した（「基本情報 科目b」はこの記事が受け持つ。docs/spec/03-features.md 9-1）
-    updated: "2026-11-25",
+    // 2026-11-28：CBT 休止の記事へのリンクを足した
+    updated: "2026-11-28",
   },
   {
     slug: "kamoku-b-passing-score",
@@ -130,7 +117,8 @@ export const ARTICLES: ArticleMeta[] = [
       "科目Bの勉強時間に、公式の目安はありません。時間数のかわりに「読める・追える・時間内に解ける」の段階ごとに、何を何問解くかで計画を立てる方法と、受験日から逆算した1か月・3か月の計画の例を紹介します。",
     published: "2026-11-21",
     // 2026-11-23：「進み具合の確かめ方」に、連続学習日数・学習日記・結果のシェアの段落を足した
-    updated: "2026-11-23",
+    // 2026-11-28：CBT 休止のお知らせから休止期間の記事へのリンクを足した
+    updated: "2026-11-28",
     // 計画の最初の段階（読める・追える）で解く、基本・制御・配列の問題を並べる（勉強法の記事と同じ）
     relatedSubCategories: ["basic", "control", "array"],
   },
@@ -240,7 +228,17 @@ export const ARTICLES: ArticleMeta[] = [
     // 2026-11-16：すべて無料にしたので、案内の文を直した。2026-11-18：新しい記事へのリンクを本文に足した
     // 2026-11-23：検索で「時間配分」と「CBT」の両方が一目で分かるように、説明文と最初の段落を直し、模擬試験の一覧（/mock）へのリンクを足した
     //   （Search Console で 10.8位。docs/research/seo-gsc-2026-11-23.md の提案1）
-    updated: "2026-11-23",
+    // 2026-11-28：CBT 休止のお知らせから休止期間の記事へのリンクを足した
+    updated: "2026-11-28",
+  },
+  {
+    slug: "kamoku-b-cbt-suspension",
+    // 題名は、後ろに付くサイト名（「｜基本情報技術者試験｜スタディしけん」18字）と合わせて60字に収めている（40＋18＝58字）
+    title: "基本情報 科目BのCBT休止期間（2026年末〜2027年1月）の受験計画と対策",
+    description:
+      "基本情報技術者試験のCBTは2026年12月28日〜2027年1月下旬に一時休止します。12月27日までの年内受験やバウチャー、再受験の30日ルール、再開までの科目Bの勉強計画をIPA公式資料をもとにまとめました。",
+    published: "2026-11-28",
+    updated: "2026-11-28",
   },
 ];
 
@@ -397,13 +395,13 @@ export function articleMetadata(slug: string): Metadata {
       description: a.description,
       publishedTime: a.published,
       modifiedTime: a.updated,
-      images: [{ url: ARTICLE_OG_IMAGE_PATH, width: OG_IMAGE_SIZE.width, height: OG_IMAGE_SIZE.height, alt: OG_IMAGE_ALT }],
+      images: [{ url: SITE_OG_IMAGE_PATH, width: OG_IMAGE_SIZE.width, height: OG_IMAGE_SIZE.height, alt: OG_IMAGE_ALT }],
     },
     twitter: {
       card: "summary_large_image",
       title: a.title,
       description: a.description,
-      images: [{ url: "/twitter-image", width: OG_IMAGE_SIZE.width, height: OG_IMAGE_SIZE.height, alt: OG_IMAGE_ALT }],
+      images: [{ url: SITE_TWITTER_IMAGE_PATH, width: OG_IMAGE_SIZE.width, height: OG_IMAGE_SIZE.height, alt: OG_IMAGE_ALT }],
     },
   };
 }

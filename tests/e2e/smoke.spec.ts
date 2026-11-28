@@ -158,3 +158,27 @@ test("トップのいちばん上のボタンが、まだ解いていない最�
   await expect(button).toHaveText("模擬試験 第2回を解く");
   await expect(button).toHaveAttribute("href", "/sets/mock-02");
 });
+
+/*
+  2026-11-28 の SEO 改善：publicPage がページ固有の og:title・og:url と、パンくず（BreadcrumbList）を出すことを確かめる。
+*/
+test("主要公開ページ（/mock・/practice・/single・/playground・/articles）にページ固有の OGP とパンくずがある", async ({
+  page,
+}) => {
+  for (const [path, expectedTitle] of [
+    ["/mock", "科目B 模擬試験（20問・100分）"],
+    ["/practice", "科目B 練習問題（5問・時間制限なし）"],
+    ["/single", "科目B 分野別の練習問題（1問ずつ・解説つき）"],
+    ["/playground", "擬似言語をオンラインで実行（科目B・トレース表つき）"],
+    ["/articles", "科目Bの解説記事"],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", expectedTitle);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", new RegExp(`${path}$`));
+    await expect(page.getByRole("navigation", { name: "パンくず" })).toBeVisible();
+    const types = await page
+      .locator('script[type="application/ld+json"]')
+      .evaluateAll((scripts) => scripts.map((s) => JSON.parse(s.textContent ?? "{}")["@type"]));
+    expect(types).toContain("BreadcrumbList");
+  }
+});

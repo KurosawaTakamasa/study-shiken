@@ -85,6 +85,11 @@ export default function KamokuBTimeManagementArticle() {
         <p className="text-sm">
           IPA の発表によると、CBT 方式の試験は2026年12月28日から一時休止し、2027年1月下旬に再開する予定です（システムの入れ替えのため）。
           再開後の詳しい内容は「決まり次第お知らせ」とされています。受験の前に、IPA の最新の案内を確認してください。
+          休止期間の注意点と受験時期の決め方は、
+          <Link href="/articles/kamoku-b-cbt-suspension" className={LINK}>
+            CBT休止期間の受験計画と対策
+          </Link>
+          の記事で説明しています。
         </p>
       </Notice>
 

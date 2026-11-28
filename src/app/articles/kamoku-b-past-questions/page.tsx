@@ -42,11 +42,13 @@ import Link from "next/link";
 
 import {
   ArticleCta,
+  ArticleFaq,
   ArticlePage,
   ArticleSection,
   ArticleTable,
   Bullets,
   Ext,
+  type FaqItem,
   type Source,
   type TocItem,
 } from "@/components/article/ArticlePage";
@@ -104,6 +106,55 @@ const SOURCES: Source[] = [
     url: "https://www.ipa.go.jp/shiken/syllabus/rcu1hd00000141gq-att/youkou_ver5_6.pdf",
   },
   { label: "IPA 基本情報技術者試験（FE）のページ", url: "https://www.ipa.go.jp/shiken/kubun/fe.html" },
+];
+
+/** よくある質問（画面の表示と構造化データ FAQPage を同じ配列から作る） */
+const FAQ_ITEMS: FaqItem[] = [
+  {
+    question: "科目Bの過去問は、全部公開されていますか？",
+    answerText:
+      "いいえ。公開されているのは、年度ごとに6問です（令和5〜8年度）。実際の試験は20問なので、その一部です。このほかに、2022年に公開されたサンプル問題（6問のものと、20問のセット）があります。",
+  },
+  {
+    question: "公開問題に、解説はありますか？",
+    answerText:
+      "IPA が公開しているのは、問題と解答（解答例）だけです。なぜその答えになるかの公式の解説はありません。",
+  },
+  {
+    question: "サンプル問題と公開問題は、どちらから解けばよいですか？",
+    answerText:
+      "決まりはありませんが、本番と同じ量（20問・100分）で解けるサンプル問題（20問）セットから始めると、試験の全体が分かります。公開問題は6問ずつなので、そのあとに年度ごとに解くのがおすすめです。",
+  },
+  {
+    question: "以前の午後試験の過去問は、科目Bの練習になりますか？",
+    answerText:
+      "プログラムを読む練習にはなりますが、形式が今とは違います。以前の午後試験は長い問題文の大問で、今の科目Bは1問ずつ独立した小問です。今の形式に慣れるには、今の形式の問題で練習するほうが近道です。形式の違いは、基本情報 科目Bとは？の記事で説明しています。",
+    answer: (
+      <>
+        プログラムを読む練習にはなりますが、形式が今とは違います。以前の午後試験は長い問題文の大問で、今の科目Bは1問ずつ独立した小問です。
+        今の形式に慣れるには、今の形式の問題で練習するほうが近道です。形式の違いは、
+        <Link href="/articles/kamoku-b-overview" className={LINK}>
+          基本情報 科目Bとは？
+        </Link>
+        の記事で説明しています。
+      </>
+    ),
+  },
+  {
+    question: "このサイトの模擬試験は、過去問ですか？",
+    answerText:
+      "いいえ。このサイトの問題は、今の科目Bの形式に合わせて新しく作ったもので、IPA の過去問ではありません。模擬試験の点数も、IPA の評価点に換算したものではありません。点数の考え方は、科目Bの合格点の記事で説明しています。",
+    answer: (
+      <>
+        いいえ。このサイトの問題は、今の科目Bの形式に合わせて新しく作ったもので、IPA の過去問ではありません。
+        模擬試験の点数も、IPA の評価点に換算したものではありません。点数の考え方は、
+        <Link href="/articles/kamoku-b-passing-score" className={LINK}>
+          科目Bの合格点の記事
+        </Link>
+        で説明しています。
+      </>
+    ),
+  },
 ];
 
 /** 記事「科目Bの過去問はどこにある？」のページ */
@@ -341,42 +392,7 @@ export default function KamokuBPastQuestionsArticle() {
       </ArticleSection>
 
       <ArticleSection id="faq" title="よくある質問">
-        <h3 className="font-bold">科目Bの過去問は、全部公開されていますか？</h3>
-        <p>
-          いいえ。公開されているのは、年度ごとに6問です（令和5〜8年度）。実際の試験は20問なので、その一部です。
-          このほかに、2022年に公開されたサンプル問題（6問のものと、20問のセット）があります。
-        </p>
-
-        <h3 className="font-bold">公開問題に、解説はありますか？</h3>
-        <p>
-          IPA が公開しているのは、問題と解答（解答例）だけです。なぜその答えになるかの公式の解説はありません。
-        </p>
-
-        <h3 className="font-bold">サンプル問題と公開問題は、どちらから解けばよいですか？</h3>
-        <p>
-          決まりはありませんが、本番と同じ量（20問・100分）で解けるサンプル問題（20問）セットから始めると、試験の全体が分かります。
-          公開問題は6問ずつなので、そのあとに年度ごとに解くのがおすすめです。
-        </p>
-
-        <h3 className="font-bold">以前の午後試験の過去問は、科目Bの練習になりますか？</h3>
-        <p>
-          プログラムを読む練習にはなりますが、形式が今とは違います。以前の午後試験は長い問題文の大問で、今の科目Bは1問ずつ独立した小問です。
-          今の形式に慣れるには、今の形式の問題で練習するほうが近道です。形式の違いは、
-          <Link href="/articles/kamoku-b-overview" className={LINK}>
-            基本情報 科目Bとは？
-          </Link>
-          の記事で説明しています。
-        </p>
-
-        <h3 className="font-bold">このサイトの模擬試験は、過去問ですか？</h3>
-        <p>
-          いいえ。このサイトの問題は、今の科目Bの形式に合わせて新しく作ったもので、IPA の過去問ではありません。
-          模擬試験の点数も、IPA の評価点に換算したものではありません。点数の考え方は、
-          <Link href="/articles/kamoku-b-passing-score" className={LINK}>
-            科目Bの合格点の記事
-          </Link>
-          で説明しています。
-        </p>
+        <ArticleFaq items={FAQ_ITEMS} />
       </ArticleSection>
     </ArticlePage>
   );

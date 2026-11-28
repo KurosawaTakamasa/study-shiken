@@ -9,6 +9,7 @@
 
 import Link from "next/link";
 
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Card, PageHeader } from "@/components/ui/Card";
 import { ARTICLES, formatArticleDate } from "@/lib/articles";
 import { publicPage } from "@/lib/seo";
@@ -25,9 +26,10 @@ import { publicPage } from "@/lib/seo";
   「IPA の公式資料」を「IPA の資料」に、「解説記事の一覧です」を「解説記事です」に短くした（120字）。
   2026-11-24 に探索と整列の2本を足したとき、「探索・整列」を入れ、「、IPA の資料をもとに」を外した（今は114字。
   資料の出典は、記事ごとの末尾に載せている）。
+  2026-11-28 に CBT 休止の記事を足したとき、「形式と合格点、過去問、」を「形式・合格点・過去問、」にして「、CBT休止」を足した（120字）。
 */
 const ARTICLES_DESCRIPTION =
-  "基本情報技術者試験 科目Bの解説記事です。形式と合格点、過去問、勉強法と勉強時間、擬似言語、トレース、探索・整列、再帰、スタック・キュー・連結リスト、クラス、木・グラフ、アルゴリズムとセキュリティの解き方、時間配分を説明します。";
+  "基本情報技術者試験 科目Bの解説記事です。形式・合格点・過去問、勉強法と勉強時間、擬似言語、トレース、探索・整列、再帰、スタック・キュー・連結リスト、クラス、木・グラフ、アルゴリズムとセキュリティの解き方、時間配分、CBT休止を説明します。";
 
 // 題名・説明・正規の URL（src/lib/seo.ts）
 export const metadata = publicPage("/articles", "科目Bの解説記事", ARTICLES_DESCRIPTION);
@@ -36,6 +38,12 @@ export const metadata = publicPage("/articles", "科目Bの解説記事", ARTICL
 export default function ArticlesPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
+      <Breadcrumbs
+        items={[
+          { name: "トップ", href: "/" },
+          { name: "解説記事", href: "/articles" },
+        ]}
+      />
       <PageHeader
         title="科目Bの解説記事"
         description={ARTICLES_DESCRIPTION}

@@ -25,6 +25,7 @@
 import Link from "next/link";
 
 import { RelatedArticles } from "@/components/article/RelatedArticles";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Card, Notice, PageHeader } from "@/components/ui/Card";
 import { SetList } from "@/components/sets/SetList";
 import { featureSubCategoryLimit, setFeatureText } from "@/lib/set-summary";
@@ -70,6 +71,12 @@ export function SetListPage({ mode }: { mode: ExamMode }) {
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
+      <Breadcrumbs
+        items={[
+          { name: "トップ", href: "/" },
+          { name: page.title, href: page.href },
+        ]}
+      />
       <PageHeader title={page.title} description={page.description}>
         <p className="text-sm">
           ほかの解き方：

@@ -31,9 +31,9 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { LinkButton } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/Card";
-import { ARTICLE_OG_IMAGE_PATH, formatArticleDate, getArticle, splitRelatedArticles } from "@/lib/articles";
+import { formatArticleDate, getArticle, splitRelatedArticles } from "@/lib/articles";
 import { AUTHOR_TITLE, SITE_NAME, SITE_ORIGIN } from "@/lib/brand";
-import { AUTHOR, ORGANIZATION } from "@/lib/seo";
+import { AUTHOR, ORGANIZATION, SITE_OG_IMAGE_PATH } from "@/lib/seo";
 import { listLatestDeliveredSnsQuestions } from "@/lib/sns-explanations";
 import { snsQuestionLabel } from "@/lib/sns-questions";
 import { SUB_CATEGORY_LABELS, type SubCategory } from "@/types/question";
@@ -49,6 +49,21 @@ export type TocItem = { id: string; title: string };
 
 /** 出典の1行（資料の名前と URL） */
 export type Source = { label: string; url: string };
+
+/**
+ * よくある質問（FAQ）の1問分。
+ *
+ * 画面に表示する答えと、検索エンジン向けの構造化データ（FAQPage）を同じ配列から作ることで、
+ * 「画面の文と構造化データが食い違う」ことを防ぎます（Breadcrumbs.tsx と同じ考え方）。
+ */
+export type FaqItem = {
+  /** 質問文（<h3> に出す） */
+  question: string;
+  /** 構造化データ（JSON-LD）に出すプレーンテキストの回答。answer を省略したときは画面にもこれが出る */
+  answerText: string;
+  /** 画面の中にリンクを入れたいときだけ指定する表示用の回答 */
+  answer?: ReactNode;
+};
 
 /**
  * 記事の外枠。
@@ -95,7 +110,7 @@ export function ArticlePage({
     dateModified: article.updated,
     inLanguage: "ja",
     mainEntityOfPage: url,
-    image: `${SITE_ORIGIN}${ARTICLE_OG_IMAGE_PATH}`,
+    image: `${SITE_ORIGIN}${SITE_OG_IMAGE_PATH}`,
     author: AUTHOR,
     publisher: ORGANIZATION,
   };
@@ -410,6 +425,39 @@ async function ArticleDailyQuestions({ subCategories }: { subCategories?: readon
         </Link>
       </p>
     </section>
+  );
+}
+
+/**
+ * よくある質問（FAQ）の並びと、検索エンジン向けの構造化データ（FAQPage）。
+ * 画面に出す <h3>・<p> と、JSON-LD の Question・Answer を同じ items から作ります。
+ *
+ * @param props.items 質問と回答の配列
+ */
+export function ArticleFaq({ items }: { items: readonly FaqItem[] }) {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answerText,
+      },
+    })),
+  };
+
+  return (
+    <>
+      <JsonLd data={faqJsonLd} />
+      {items.map((item) => (
+        <div key={item.question} className="space-y-2">
+          <h3 className="font-bold">{item.question}</h3>
+          <p>{item.answer ?? item.answerText}</p>
+        </div>
+      ))}
+    </>
   );
 }
 

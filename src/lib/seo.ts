@@ -24,17 +24,62 @@
 
 import type { Metadata } from "next";
 
-import { AUTHOR_TITLE, SITE_NAME, SITE_ORIGIN } from "@/lib/brand";
+// "./brand" と相対パスにしているのは、articles.ts 経由で単体テストや E2E テストからも読めるようにするため
+import { AUTHOR_TITLE, OG_TITLE, SITE_NAME, SITE_ORIGIN } from "./brand";
+
+/*
+  SNS のカードの画像の大きさとパス（src/lib/og-image.tsx の OG_SIZE と同じ 1200×630）。
+  og-image.tsx から読まずにここへ書いているのは、あちらは画像を作るためのファイル（フォントの読み込みなど）で、
+  metadata や記事の一覧を読むだけの場所にまで、その処理を持ち込まないためです。
+  記事（src/lib/articles.ts の articleMetadata）と共通のページ（publicPage）で同じ定数を使います。
+*/
+export const OG_IMAGE_SIZE = { width: 1200, height: 630 };
+export const OG_IMAGE_ALT = OG_TITLE;
+export const SITE_OG_IMAGE_PATH = "/opengraph-image";
+export const SITE_TWITTER_IMAGE_PATH = "/twitter-image";
 
 /**
  * 検索に出したいページの metadata を作る。
+ *
+ * openGraph と twitter もここでページごとに設定しているのは、Next.js の metadata が「浅い合成」だからです
+ * （node_modules/next/dist/docs/01-app/03-api-reference/04-functions/generate-metadata.md）。
+ * layout.tsx に書いた openGraph・twitter をそのまま引き継ぐと、/mock や /playground を SNS でシェアしても
+ * トップページ用の題名（OG_TITLE）と説明（TAGLINE）が出てしまいます。
+ * そこで、ページごとの題名・説明・URL を入れつつ、サイト共通の画像（opengraph-image / twitter-image）を指定します。
  *
  * @param path ページの URL のパス（例："/mock"）。正規の URL になる（頭のドメインは layout.tsx の metadataBase が付ける）
  * @param title ページの題名（layout.tsx の title.template で、後ろにサイトの名前が付く）
  * @param description 検索結果の題名の下に出る説明（120文字くらいまでが表示されやすい）
  */
-export function publicPage(path: string, title: string, description: string): Metadata {
-  return { title, description, alternates: { canonical: path } };
+export function publicPage(
+  path: string,
+  title: string,
+  description: string,
+): Metadata {
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      locale: "ja_JP",
+      url: path,
+      title,
+      description,
+      images: [
+        { url: SITE_OG_IMAGE_PATH, ...OG_IMAGE_SIZE, alt: OG_IMAGE_ALT },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [
+        { url: SITE_TWITTER_IMAGE_PATH, ...OG_IMAGE_SIZE, alt: OG_IMAGE_ALT },
+      ],
+    },
+  };
 }
 
 /**
@@ -51,7 +96,10 @@ export const NOINDEX: Metadata["robots"] = { index: false, follow: false };
  * たくさん出ていたためです。かわりに、模擬試験・練習の一覧（/mock・/practice）に各回の内訳をまとめ、そちらを検索に出します。
  * follow にしておくのは、開始画面から記事や一覧へのリンクを、検索エンジンにたどってもらうためです。
  */
-export const NOINDEX_FOLLOW: Metadata["robots"] = { index: false, follow: true };
+export const NOINDEX_FOLLOW: Metadata["robots"] = {
+  index: false,
+  follow: true,
+};
 
 /** sitemap.xml に載せるページ（解説記事と今日の1問の問題ページは、sitemap.ts でそれぞれの一覧から足す。セットの開始画面は載せない〈2026-11-21〉） */
 export const SITEMAP_PAGES: { path: string; priority: number }[] = [

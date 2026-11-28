@@ -22,6 +22,7 @@ import { Suspense } from "react";
 
 import { SingleGuide } from "./SingleGuide";
 import { SingleScreen } from "./SingleScreen";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageHeader } from "@/components/ui/Card";
 import { publicPage } from "@/lib/seo";
 
@@ -40,6 +41,12 @@ export const metadata = publicPage(
 export default function SinglePage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
+      <Breadcrumbs
+        items={[
+          { name: "トップ", href: "/" },
+          { name: "1問ずつ", href: "/single" },
+        ]}
+      />
       <PageHeader
         title="1問ずつ"
         description="分野と難易度を選んで、1問ずつ解けます。解答するとすぐに正誤と解説が出ます。まだ解いていない問題、前にまちがえた問題から順に出ます。"

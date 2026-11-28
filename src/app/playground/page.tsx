@@ -31,6 +31,7 @@ import type { ReactNode } from "react";
 
 import { PlaygroundScreen } from "./PlaygroundScreen";
 import { RelatedArticles } from "@/components/article/RelatedArticles";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/ui/Card";
 import { SITE_ORIGIN } from "@/lib/brand";
@@ -116,6 +117,12 @@ export default function PlaygroundPage() {
     // 表（トレース表）が横に長くなるので、読むだけのページ（max-w-3xl）より少し広くする
     <main className="mx-auto w-full max-w-4xl px-4 py-8">
       <JsonLd data={PLAYGROUND_JSON_LD} />
+      <Breadcrumbs
+        items={[
+          { name: "トップ", href: "/" },
+          { name: "擬似言語を動かす", href: "/playground" },
+        ]}
+      />
       <PageHeader
         title="擬似言語を動かす"
         description="基本情報技術者試験 科目B の擬似言語で書いたプログラムを、ブラウザの中で実行できます。出力と、1行ごとの変数の値（トレース表）が見られます。Python のプログラムを、擬似言語に変換（翻訳）することもできます。"

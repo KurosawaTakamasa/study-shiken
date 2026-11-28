@@ -36,8 +36,8 @@ import { NextMockButton } from "@/components/sets/NextMockButton";
 import { LinkButton } from "@/components/ui/Button";
 import { Card, PageHeader } from "@/components/ui/Card";
 import { ARTICLES } from "@/lib/articles";
-import { APP_NAME, FULL_NAME, SEO_HOME_DESCRIPTION, SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
-import { ORGANIZATION } from "@/lib/seo";
+import { APP_NAME, FULL_NAME, OG_TITLE, SEO_HOME_DESCRIPTION, SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
+import { OG_IMAGE_ALT, OG_IMAGE_SIZE, ORGANIZATION, SITE_OG_IMAGE_PATH, SITE_TWITTER_IMAGE_PATH } from "@/lib/seo";
 import { getSetsByMode } from "@/lib/sets";
 
 // ---------------------------------------------------------------
@@ -120,10 +120,28 @@ const FEATURES: { title: string; text: string }[] = [
 // ---------------------------------------------------------------
 
 /*
-  トップページの正規の URL（src/lib/seo.ts）。題名と説明は、ルートのレイアウト（layout.tsx）の
+  トップページの正規の URL と SNS カード（src/lib/seo.ts）。題名と説明は、ルートのレイアウト（layout.tsx）の
   title.default・description（検索向けのもの）がそのまま使われます。
+  openGraph に url: "/" を入れると layout.tsx の openGraph は浅い合成で置き換わるため、画像もここで指定します。
 */
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = {
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "ja_JP",
+    url: "/",
+    title: OG_TITLE,
+    description: TAGLINE,
+    images: [{ url: SITE_OG_IMAGE_PATH, ...OG_IMAGE_SIZE, alt: OG_IMAGE_ALT }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: OG_TITLE,
+    description: TAGLINE,
+    images: [{ url: SITE_TWITTER_IMAGE_PATH, ...OG_IMAGE_SIZE, alt: OG_IMAGE_ALT }],
+  },
+};
 
 /**
  * 構造化データ（src/components/JsonLd.tsx）。

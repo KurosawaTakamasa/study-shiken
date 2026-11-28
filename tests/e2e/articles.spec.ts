@@ -95,6 +95,22 @@ for (const a of ARTICLES) {
   });
 }
 
+for (const slug of ["kamoku-b-passing-score", "kamoku-b-past-questions", "kamoku-b-study-time", "kamoku-b-cbt-suspension"]) {
+  test(`記事 ${slug}：FAQPage 構造化データ（mainEntity）が画面の質問とそろっている`, async ({ page }) => {
+    await page.goto(`/articles/${slug}`);
+    const faqLd = await page
+      .locator('script[type="application/ld+json"]')
+      .evaluateAll((scripts) => scripts.map((s) => JSON.parse(s.textContent ?? "{}")).find((d) => d["@type"] === "FAQPage"));
+    expect(faqLd).toBeDefined();
+    expect(Array.isArray(faqLd.mainEntity)).toBe(true);
+    expect(faqLd.mainEntity.length).toBeGreaterThanOrEqual(4);
+    for (const q of faqLd.mainEntity) {
+      expect(q["@type"]).toBe("Question");
+      await expect(page.getByRole("heading", { level: 3, name: q.name })).toBeVisible();
+    }
+  });
+}
+
 /*
   運営者のページ（2026-11-23 の SEO の更新）。肩書きだけを出し、名前は出さない（開発者の決定）。
   フッターから行け、sitemap.xml にも載る。
