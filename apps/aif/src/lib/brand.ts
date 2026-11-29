@@ -22,6 +22,12 @@ export const SHORT_NAME = "AWS AI 模試";
 export const APP_DESCRIPTION =
   "AWS 認定 AI プラクティショナー（AIF-C01）の無料の模擬試験（本番と同じ65問・90分）と、分野別の練習・1問ずつのモード。全問に解説つき。";
 /**
+ * SNS のカードの画像（src/app/opengraph-image.tsx）の代わりの文（og:image:alt。画像が見えない人や、読み上げソフトのため）。
+ * 画像を作るファイル（src/lib/og-image.tsx）と、ページごとの metadata（src/lib/seo.ts の pageMetadata）の両方で使うので、ここに置く
+ * （og-image.tsx はフォントのファイルを読み込むので、metadata のためだけに読み込まないようにするため）。
+ */
+export const OG_IMAGE_ALT = `${APP_NAME}｜${SITE_NAME}。AWS 認定 AI プラクティショナーの模擬試験（65問・90分）と分野別の練習。全問無料。`;
+/**
  * AWS とは関係がないことの表記（フッターに出す）。
  * AWS の名前を使う非公式の学習サイトなので、公式のものと誤解されないようにするためです。
  */

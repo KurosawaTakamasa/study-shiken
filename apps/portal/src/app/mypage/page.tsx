@@ -11,8 +11,10 @@
 
 import { PortalMyPage } from "@/components/mypage/PortalMyPage";
 import { PageHeader } from "@/components/ui/Card";
+import { privatePage } from "@/lib/seo";
 
-export const metadata = { title: "マイページ", robots: { index: false, follow: false } };
+// 検索に出さない（noindex。src/lib/seo.ts の privatePage）
+export const metadata = privatePage("マイページ", "スタディしけんのマイページです。勉強している試験ごとの正答率や苦手な分野などの状況を、まとめて見られます。");
 
 /**
  * マイページ。

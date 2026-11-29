@@ -19,16 +19,22 @@ import { JsonLd } from "@/components/JsonLd";
 import { SetList } from "@/components/sets/SetList";
 import { LinkButton } from "@/components/ui/Button";
 import { Card, PageHeader } from "@/components/ui/Card";
-import { APP_NAME } from "@/lib/brand";
+import { APP_DESCRIPTION, APP_NAME } from "@/lib/brand";
 import { EXAM_FACTS, FACTS_CHECKED } from "@/lib/exam-facts";
 import { FAQ } from "@/lib/faq";
 import { loadSets } from "@/lib/questions.server";
 import { ARTICLES } from "@/lib/articles";
-import { faqJsonLd, WEBSITE } from "@/lib/seo";
+import { faqJsonLd, pageMetadata, WEBSITE } from "@/lib/seo";
 import { topicsWithPage } from "@/lib/topic-pages";
 
-// 正規の URL（canonical）。layout.tsx の metadataBase の頭に付く
-export const metadata = { alternates: { canonical: "/" } };
+/*
+  題名・説明・正規の URL（canonical。layout.tsx の metadataBase の頭に付く）・SNS のカード。
+  og:url（SNS で共有されたときの正規の URL）も入れるため、ほかのページと同じ pageMetadata で作ります。
+  題名は「共通テスト 情報Ⅰ 模試｜無料の模擬試験と練習問題｜スタディしけん」（後ろのサイト名は pageMetadata が付ける）。
+  アプリの名前のあとに、検索されそうな言葉（無料・模擬試験・練習問題）を足しています。
+  画像は、同じ場所の opengraph-image.tsx・twitter-image.tsx が自動で使われます（withImage は要らない）。
+*/
+export const metadata = pageMetadata({ title: `${APP_NAME}｜無料の模擬試験と練習問題`, description: APP_DESCRIPTION, path: "/" });
 
 /** リンクの見た目 */
 const LINK = "text-navy underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel";

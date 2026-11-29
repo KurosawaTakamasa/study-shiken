@@ -22,6 +22,7 @@ import { AmplifyClient } from "@/components/AmplifyClient";
 import { HeaderAuth } from "@/components/HeaderAuth";
 import { MobileMenu } from "@/components/MobileMenu";
 import { DISCLAIMER, LEGAL_LINKS, SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
+import { HOME_TITLE } from "@/lib/seo";
 
 import "./globals.css";
 
@@ -32,7 +33,8 @@ import "./globals.css";
 */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
-  title: { default: `${SITE_NAME}｜資格試験の無料模擬試験（基本情報 科目B・AWS AI プラクティショナー）`, template: `%s｜${SITE_NAME}` },
+  // default ＝ トップの題名（src/lib/seo.ts の HOME_TITLE。2026-11-29 の SEO の点検で、4つの試験に合わせて短くした）
+  title: { default: HOME_TITLE, template: `%s｜${SITE_NAME}` },
   description: TAGLINE,
   /*
     appleWebApp ＝ iPhone・iPad の Safari で「ホーム画面に追加」したときの設定（PWA。2026-11-29）。

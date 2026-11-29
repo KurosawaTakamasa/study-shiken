@@ -228,10 +228,6 @@ export default function Page() {
           <Link href="/topics/A05" className={LINK}>
             相関関係と因果関係の違い
           </Link>
-          ・
-          <Link href="/topics/A11" className={LINK}>
-            データで確かめられる仮説
-          </Link>
           の論点）。
         </p>
       </ArticleSection>

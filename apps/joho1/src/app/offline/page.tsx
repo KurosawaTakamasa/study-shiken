@@ -17,6 +17,8 @@ import { APP_NAME } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "オフライン",
+  // 説明もこのページ用の文にする（書かないと、トップページと同じサイトの説明が入るため）
+  description: "インターネットにつながっていないときに出る案内のページです。",
   // index: false ＝ 検索結果に出さない。follow: false ＝ ページの中のリンクもたどらなくてよい
   robots: { index: false, follow: false },
 };

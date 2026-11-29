@@ -6,18 +6,21 @@
   Next.js 16 では params は Promise（あとで中身が届く値）です。知らない回の ID は 404（notFound）にします。
   URL はだれでも書き換えられるので、回の一覧（sets.json）にあるかで確かめます。
 
-  ■ params を <Suspense> の中で読む理由
-    Cache Components が有効なので、URL の値に頼らない部分（外枠）を先に作っておき、URL の値で変わる部分は
-    <Suspense> の中で読みます（AWS AI のアプリの /sets/[setId] と同じ書き方。node_modules/next/dist/docs の dynamic-routes.md）。
+  ■ params を <Suspense> で囲まずに読む理由（2026-11-29 の SEO・表示の速さの点検で変えた）
+    generateStaticParams ＝ ビルドのときに作っておくページ（すべての回）の一覧。
+    Cache Components が有効でも、generateStaticParams があれば、ページの中で params をそのまま await してよく、
+    ビルドのときに回ごとの「中身まで入った HTML」が作られます（node_modules/next/dist/docs の dynamic-routes.md
+    「With generateStaticParams」）。
+    以前は <Suspense> で囲んでいたため、HTML の最初には「読み込んでいます…」だけが入り、中身は後から差し替わっていました。
+    そのとき下のフッターが押し下げられて画面がずれ（CLS）、中身が出るのも遅れていました。
+    また、知らない回の ID のときに notFound() が「200 のまま中身だけ 404」になっていたのが、ちゃんと 404 を返すようになります。
 
-  generateStaticParams ＝ ビルドのときに作っておくページ（すべての回）の一覧。
   解く・採点するのは、ブラウザ側の部品 ExamRunner（サーバーアクションを呼ぶ）です。
 */
 
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
-import { setQuestionIds, type Joho1Set } from "@study-shiken/joho1-core/sets";
+import { MOCK_MINUTES, MOCK_POINTS, setQuestionIds, type Joho1Set } from "@study-shiken/joho1-core/sets";
 import { topicName } from "@study-shiken/joho1-core/topics";
 import { wordsForTopics } from "@study-shiken/joho1-core/words";
 
@@ -27,6 +30,8 @@ import { GuestRecordList } from "@/components/GuestRecordList";
 import { setSummary } from "@/components/sets/SetList";
 import { Notice, PageHeader } from "@/components/ui/Card";
 import { findSet, loadBody, loadSets } from "@/lib/questions.server";
+import { fitTitle, pageMetadata } from "@/lib/seo";
+import { shortTopicName } from "@/lib/topic-pages";
 
 /**
  * 回の説明の文（画面の見出しの下と、検索結果の説明に使う）。回ごとに違う文にする
@@ -42,7 +47,22 @@ function describe(set: Joho1Set): string {
 }
 
 /**
- * 回ごとの題名と正規の URL。
+ * 検索結果の題名（回ごとに違う文）。画面の見出し（set.title。例「P01 の練習 第1回」）は変えず、
+ * 検索結果では、検索されそうな言葉（情報Ⅰ・論点の名前・「練習問題」「60分・100点」）を前に置きます。
+ * 論点の ID（P01 など）は検索されないので、題名には入れません（見出しとパンくずには残る）。
+ * 長い論点の名前は、検索結果の幅に収まるよう後ろを削ります（src/lib/seo.ts の fitTitle）。
+ *
+ * @param set 回
+ * @returns 題名（後ろに pageMetadata が「｜スタディしけん」を付ける）
+ */
+function seoTitle(set: Joho1Set): string {
+  return set.mode === "mock"
+    ? `情報Ⅰ ${set.title.replace("【見本】", "")}（${MOCK_MINUTES}分・${MOCK_POINTS}点）`
+    : fitTitle("情報Ⅰ ", shortTopicName(topicName(set.topic ?? "")), `の練習問題 第${set.number}回`);
+}
+
+/**
+ * 回ごとの題名・説明・正規の URL・SNS のカード（og:url も入れるため pageMetadata で作る。src/lib/seo.ts）。
  * generateMetadata ＝ URL の値によって変わる題名などを作る、Next.js の決まった名前の関数。
  *
  * @param props.params URL の [setId] の値（Promise）
@@ -50,9 +70,29 @@ function describe(set: Joho1Set): string {
 export async function generateMetadata({ params }: PageProps<"/sets/[setId]">) {
   const { setId } = await params;
   const set = findSet(setId);
-  if (!set) return {};
-  return { title: set.title, description: describe(set), alternates: { canonical: `/sets/${set.id}` } };
+  // 知らない ID は 404 の画面になる。念のため、検索に載せない印も付ける
+  if (!set) return { title: "見つかりません", robots: { index: false, follow: false } };
+  return pageMetadata({ title: seoTitle(set), description: describe(set), path: `/sets/${set.id}`, withImage: true });
 }
+
+/*
+  ensureStatic = "navigation" ＝ 「このページは、中身まで丸ごと静的に（ビルドのときと同じく、前もって作れる形で）作る」という Next.js の指定
+  （AWS AI のアプリの /sets/[setId] と同じ。node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/02-route-segment-config/ensureStatic.md）。
+  知らない ID（generateStaticParams にない ID）で開かれたとき、Next.js は、ヘッダーなどの外枠を先に送って（HTTP 200）
+  残りをあとから流す動きをします（next.config.ts の partialPrefetching の「外枠を先に出す」しくみ）。
+  それだと notFound() の時点で 200 が送られたあとなので、404 にできません（検索エンジンが「中身の薄いページ」とみなす「ソフト 404」）。
+  この指定があると、ページを最後まで作ってから返すので、知らない ID は本当の 404 になります。
+*/
+export const ensureStatic = "navigation";
+
+/*
+  instant = false ＝ 「このページへの移動は、<Suspense> の仮の表示なしで、中身ができるまで待ってよい」という Next.js の指定
+  （node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/02-route-segment-config/instant.md）。
+  開発サーバー（npm run dev）は、params を <Suspense> の外で読むと「移動が遅くなるかもしれない」というエラーを画面に出します。
+  このページは、すべての回をビルドのときに丸ごと作る（上の ensureStatic）ので、実際の移動は待たずに済みます。
+  そのため、この確かめを止めます（本番のビルド・動きは変わらない。開発の画面に赤いエラーが出なくなるだけ）。
+*/
+export const instant = false;
 
 /** ビルドのときに作るページ（すべての回） */
 export function generateStaticParams() {
@@ -71,18 +111,16 @@ function relatedWordMap(ids: string[]): Record<string, { slug: string; term: str
 }
 
 /**
- * 回のページ（外枠）。中身は <Suspense> の中の SetBody が URL の値を読んで作る。
+ * 回のページ（外枠）。URL の値を読んで、中身は SetBody が作る（<Suspense> で囲まない理由は、ファイルの先頭）。
+ * async ＝ 中で await（Promise の中身が届くまで待つ）を使う関数の印。
  *
  * @param props.params URL の [setId] の値（Promise）
  */
-export default function SetPage({ params }: PageProps<"/sets/[setId]">) {
+export default async function SetPage({ params }: PageProps<"/sets/[setId]">) {
+  const { setId } = await params;
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-8">
-      <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
-        {params.then(({ setId }) => (
-          <SetBody setId={setId} />
-        ))}
-      </Suspense>
+      <SetBody setId={setId} />
     </main>
   );
 }

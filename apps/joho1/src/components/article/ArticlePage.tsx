@@ -39,7 +39,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { LinkButton } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/Card";
-import { formatArticleDate, getArticle, splitRelatedArticles } from "@/lib/articles";
+import { articleDateTime, formatArticleDate, getArticle, splitRelatedArticles } from "@/lib/articles";
 import { AUTHOR_TITLE, PORTAL_ORIGIN, SITE_NAME, SITE_ORIGIN } from "@/lib/brand";
 import { AUTHOR, ORGANIZATION } from "@/lib/seo";
 
@@ -109,8 +109,9 @@ export function ArticlePage({
     "@type": "Article",
     headline: article.title,
     description: article.description,
-    datePublished: article.published,
-    dateModified: article.updated,
+    // 日付は時差（日本の時刻 +09:00）まで入れた形にする（Google のすすめ。src/lib/articles.ts の articleDateTime）
+    datePublished: articleDateTime(article.published),
+    dateModified: articleDateTime(article.updated),
     inLanguage: "ja",
     mainEntityOfPage: url,
     image: `${SITE_ORIGIN}/opengraph-image`,

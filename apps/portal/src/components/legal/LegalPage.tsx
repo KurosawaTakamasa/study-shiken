@@ -15,18 +15,38 @@
 
 import type { ReactNode } from "react";
 
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageHeader } from "@/components/ui/Card";
 
 /**
  * 法務ページの外枠。
  *
- * @param props.title ページの見出し
+ * 見出しの上に、パンくず（トップ ＞ このページ）を出します（2026-11-29 の SEO の点検。検索エンジンにページの位置を伝え、トップへ戻りやすくするため）。
+ *
+ * @param props.title ページの見出し（パンくずの最後の項目にも使う）
+ * @param props.path ページの URL のパス（例："/legal/terms"。パンくずの構造化データの URL になる）
  * @param props.updated 制定日・改定日の表示（例：「2026年○月○日 制定」）
  * @param props.children 本文
  */
-export function LegalPage({ title, updated, children }: { title: string; updated: ReactNode; children: ReactNode }) {
+export function LegalPage({
+  title,
+  path,
+  updated,
+  children,
+}: {
+  title: string;
+  path: string;
+  updated: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
+      <Breadcrumbs
+        items={[
+          { name: "トップ", href: "/" },
+          { name: title, href: path },
+        ]}
+      />
       <PageHeader title={title} />
       {/* 法律の文章は長いので、行の間を広めにして読みやすくする */}
       <div className="space-y-6 rounded-md border border-line bg-paper p-5 leading-relaxed sm:p-8">{children}</div>

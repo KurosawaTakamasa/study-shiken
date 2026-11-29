@@ -11,12 +11,15 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Card, PageHeader } from "@/components/ui/Card";
 import { ARTICLES, formatArticleDate } from "@/lib/articles";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "解説記事",
-  description: "AWS 認定 AI プラクティショナー（AIF-C01）の試験の形式・出題範囲・合格点・勉強法を、AWS の公式資料をもとに解説します。",
-  alternates: { canonical: "/articles" },
-};
+// 題名・説明・正規の URL・SNS のカード（src/lib/seo.ts の pageMetadata）
+export const metadata = pageMetadata({
+  title: "AWS AI プラクティショナー（AIF-C01）解説記事",
+  description:
+    "AWS 認定 AI プラクティショナー（AIF-C01）の試験の形式・出題範囲・合格点・勉強法と、Amazon Bedrock・RAG・責任ある AI など分野ごとの要点を、AWS の公式資料をもとに解説します。",
+  path: "/articles",
+});
 
 /** 記事の一覧のページ */
 export default function ArticlesPage() {

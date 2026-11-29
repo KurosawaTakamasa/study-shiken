@@ -340,7 +340,12 @@ export function ExamRunner({
         >
           {phase === "loading" ? "準備しています…" : resumable && authStatus === "authenticated" ? "最初から始める" : startLabel}
         </Button>
-        <p className="mt-3 text-sm text-sub" data-testid="record-note">
+        {/*
+          max-sm:min-h-[2lh] ＝ スマホの幅では、2行ぶりの高さを先に取っておく（lh ＝ 1行の高さ。2026-11-29 の表示の速さの点検で足した）。
+          ログインの状態が分かる前の文（1行）が、分かったあとの文（スマホでは2行）に変わると、下の欄が押し下げられて
+          画面がずれる（CLS ＝ 読み込み中の画面のずれ。Google が表示の良さの指標にしている）ためです。PC では1行に収まるので変えていません。
+        */}
+        <p className="mt-3 text-sm text-sub max-sm:min-h-[2lh]" data-testid="record-note">
           {authStatus === "authenticated" ? (
             "ログイン中です。結果は記録に残ります。"
           ) : authStatus === "unauthenticated" ? (

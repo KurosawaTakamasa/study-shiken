@@ -12,16 +12,24 @@
 
 import { LinkButton } from "@/components/ui/Button";
 import { Card, PageHeader } from "@/components/ui/Card";
-import { APP_NAME } from "@/lib/brand";
+import { APP_DESCRIPTION, APP_NAME } from "@/lib/brand";
 import { DOMAINS } from "@study-shiken/aif-core/domains";
 import { MOCK_MINUTES, MOCK_TOTAL, PRACTICE_COUNT } from "@study-shiken/aif-core/exam-plan";
 
 import { JsonLd } from "@/components/JsonLd";
 import { FAQ } from "@/lib/faq";
-import { faqJsonLd, WEBSITE } from "@/lib/seo";
+import { faqJsonLd, pageMetadata, WEBSITE } from "@/lib/seo";
 
-// 正規の URL（canonical）。layout.tsx の metadataBase の頭に付く
-export const metadata = { alternates: { canonical: "/" } };
+/*
+  題名・説明・正規の URL（canonical）・SNS のカード（src/lib/seo.ts の pageMetadata）。
+  題名は、検索されそうな言葉（試験の名前・AIF-C01・無料・模試）を前に置いた（2026-11-29 の SEO の点検）。
+*/
+export const metadata = pageMetadata({
+  title: "AWS AI プラクティショナー（AIF-C01）無料模試",
+  // 共通の説明（manifest にも使う APP_DESCRIPTION）に、トップだけの案内を足す（120字以内。E2E の seo.spec.ts で確かめる）
+  description: `${APP_DESCRIPTION}第1回は登録なしで解けます。試験の解説記事もあります。`,
+  path: "/",
+});
 
 /** トップページ */
 export default function Home() {

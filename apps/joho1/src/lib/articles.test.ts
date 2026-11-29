@@ -1,13 +1,22 @@
 /*
   解説記事の一覧（articles.ts）の単体テスト。
-  名前の重なり・説明の長さ・日付の形・分野の番号・記事のファイルがあることと、「関連する記事」の分け方を確かめます。
+  名前の重なり・説明の長さ・日付の形・分野の番号・記事のファイルがあることと、「関連する記事」の分け方、
+  検索結果の短い題名の長さ、記事の本文のリンク切れがないことを確かめます。
 */
 import fs from "node:fs";
 import path from "node:path";
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
-import { ARTICLE_DESCRIPTION_MAX_LENGTH, ARTICLES, formatArticleDate, getArticle, splitRelatedArticles } from "./articles";
+import {
+  ARTICLE_DESCRIPTION_MAX_LENGTH,
+  ARTICLES,
+  articleDateTime,
+  formatArticleDate,
+  getArticle,
+  splitRelatedArticles,
+} from "./articles";
+import { SEARCH_TITLE_MAX_WIDTH, searchTitle, titleWidth } from "./seo";
 
 describe("解説記事の一覧（ARTICLES）", () => {
   it("名前は重ならず、英小文字とハイフンだけ", () => {
@@ -60,5 +69,39 @@ describe("解説記事の一覧（ARTICLES）", () => {
 
   it("日付の書き方", () => {
     expect(formatArticleDate("2026-11-29")).toBe("2026年11月29日");
+    // 構造化データ・og の日付は、日本の時刻の時差（+09:00）まで入れる
+    expect(articleDateTime("2026-11-29")).toBe("2026-11-29T00:00:00+09:00");
+  });
+
+  it("検索結果の短い題名（seoTitle）は「｜スタディしけん」を付けても幅の上限以内で、ほかの記事と重ならない", () => {
+    for (const a of ARTICLES) expect(titleWidth(searchTitle(a.seoTitle)), a.slug).toBeLessThanOrEqual(SEARCH_TITLE_MAX_WIDTH);
+    expect(new Set(ARTICLES.map((a) => a.seoTitle)).size).toBe(ARTICLES.length);
+  });
+});
+
+/*
+  記事の本文の中のリンク（/topics/<ID>・/words/<slug>・/articles/<slug>）が、本当にあるページを指しているか。
+  ページのない論点（用語も練習の回もない論点）へリンクすると、開いた人には「見つかりません」のページが出て、
+  検索エンジンにもリンク切れと見られるためです（2026-11-29 の SEO の点検で、/topics/A11 へのリンク切れを見つけた）。
+  論点のページがあるかは、回の一覧（content/）を読む topic-pages.ts で決まるので、ここではそれを使って確かめます。
+*/
+// questions.server.ts は「サーバーでだけ使う」印（server-only）を読み込むので、テストではその印を空にする
+// （vi.mock はファイルのいちばん最初に動くので、いちばん外側に書く決まり）
+vi.mock("server-only", () => ({}));
+
+describe("記事の本文のリンク切れ", () => {
+  it("/topics/・/words/・/articles/ へのリンクは、すべてあるページを指す", async () => {
+    const { hasTopicPage } = await import("./topic-pages");
+    const { findWord } = await import("@study-shiken/joho1-core/words");
+    const dir = path.join(process.cwd(), "src", "app", "articles");
+    for (const a of ARTICLES) {
+      const src = fs.readFileSync(path.join(dir, a.slug, "page.tsx"), "utf8");
+      for (const [, id] of src.matchAll(/href="\/topics\/([^"#?]+)"/g)) expect(hasTopicPage(id), `${a.slug} → /topics/${id}`).toBe(true);
+      for (const [, slug] of src.matchAll(/href="\/words\/([^"#?]+)"/g)) {
+        if (slug === "cards" || slug === "quiz") continue;
+        expect(findWord(slug), `${a.slug} → /words/${slug}`).toBeDefined();
+      }
+      for (const [, slug] of src.matchAll(/href="\/articles\/([^"#?]+)"/g)) expect(() => getArticle(slug), `${a.slug} → /articles/${slug}`).not.toThrow();
+    }
   });
 });

@@ -16,8 +16,13 @@ import type { Metadata } from "next";
 
 import { AccountSettings } from "@/components/account/AccountSettings";
 import { PageHeader } from "@/components/ui/Card";
+import { privatePage } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "アカウントの設定", robots: { index: false, follow: false } };
+// 検索に出さない（noindex。src/lib/seo.ts の privatePage）
+export const metadata: Metadata = privatePage(
+  "アカウントの設定",
+  "スタディしけんのアカウントの設定です。パスワードと登録メールアドレスを変えられます。",
+);
 
 /**
  * アカウントの設定のページ。

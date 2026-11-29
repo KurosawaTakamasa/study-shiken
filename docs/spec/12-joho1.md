@@ -441,5 +441,24 @@ git の commit はまとめ役がする。バックエンドは足していな�
 ### 残っていること
 
 - 用語の検証（別のセッションで、意味と出典を読み比べる）と、開発者の確認。
-- 記事の題名が長いもの（データの活用・情報デザインとネットワーク）は、検索結果で切れる。公開の前に短くするか決める。
+- ~~記事の題名が長いもの（データの活用・情報デザインとネットワーク）は、検索結果で切れる。公開の前に短くするか決める。~~ → 13-3 で、検索結果用の短い題名（seoTitle）を足した（見出しは長いまま）。
 - Search Console への sitemap の登録は、SITE_PUBLIC を true にしたあと。
+
+---
+
+## 13-3. SEO の決まり（2026-11-29 の点検。開発者の依頼「全てのページに対してSEO対策を万全に」）
+
+すべての公開ページ（sitemap.xml の約300ページ）を1ページずつ点検して直した。決まりは次のとおり（AWS AI のアプリ〈10-multi-exam.md〉とそろえた）。E2E の `tests/e2e/seo.spec.ts` が全ページを確かめる。
+
+| 項目 | 決まり |
+| --- | --- |
+| 題名 | 検索に載せるページは `src/lib/seo.ts` の `pageMetadata` で作り、「ページの題名｜スタディしけん」（`title.template` を使わない absolute）。「情報Ⅰ」や用語・論点の名前を前に置き、全角1・半角0.5で数えた幅が **33 以内**（`SEARCH_TITLE_MAX_WIDTH`）。長い論点の名前は `fitTitle` で後ろを削って「…」。論点の ID（P01 など）は題名に入れない（見出し・パンくずには出す）。記事は見出し用の `title` と別に、検索結果用の短い `seoTitle`（SNS のカードは長い `title`）。記録・オフライン・404 は今までどおり template（「○○｜共通テスト 情報Ⅰ 模試｜スタディしけん」） |
+| 説明 | ページごとに違う文・120字以内。記録・オフラインもトップと同じ説明にしない |
+| 正規の URL・og:url | 検索に載せるページはすべて、本番の URL のそのページ自身（クエリなし。`?topic=` 付きで開いても、クエリのない URL を指す）。noindex のページには付けない |
+| robots・sitemap | `/record`・`/offline`・404 は noindex で、sitemap.xml に載せない。それ以外の公開ページはすべて sitemap.xml に載せる（`src/lib/sitemap-entries.ts`）。lastmod は記事が更新日、ほかは中身を最後に大きく変えた日 |
+| 404 | 知らない回・用語・論点の ID は、本当の 404（HTTP の番号）を返す。動的なページ（`/sets/[setId]`・`/words/[slug]`・`/topics/[id]`）は params を `<Suspense>` で囲まずに読み、`ensureStatic = "navigation"` を付ける（囲むと「読み込んでいます…」の外枠が先に 200 で送られ、ソフト 404 になり、中身の差し替えで画面もずれていた〈CLS 0.25〉）。開発サーバーの確かめを止める `instant = false` も付ける。日本語の 404 の画面（`src/app/not-found.tsx`） |
+| 構造化データ | 運営者 Organization の @id は `https://study-shiken.com/#organization`。トップに WebSite・FAQPage、一覧と各ページに BreadcrumbList、用語集に DefinedTermSet、用語に DefinedTerm・FAQPage、記事に Article（日付は `+09:00` の時差つき）・FAQPage。画面にない文は書かない |
+| リンク | 記事の本文の `/topics/`・`/words/`・`/articles/` へのリンクは、あるページだけ（`articles.test.ts`）。全ページのリンク切れは E2E で確かめる（ページのない論点 A11 へのリンクを外した） |
+
+- Lighthouse（手元の本番のビルド・スマホ）：主な12ページで SEO・Accessibility・Best Practices は 100。Performance は用語のページが 81 → 98（CLS 0.253 → 0.009）、ほかは 86〜98（差は主に TBT の測るたびのぶれ）。
+- 残り：`/words/cards`・`/words/quiz` は `?topic=` を読むために `<Suspense>` の中で画面を作るので、小さな画面のずれ（CLS 0.048。「良い」の範囲）がある。

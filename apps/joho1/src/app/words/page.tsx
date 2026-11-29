@@ -24,7 +24,7 @@ import { definedTermSetJsonLd, pageMetadata, TERM_SET_NAME } from "@/lib/seo";
 import { hasTopicPage } from "@/lib/topic-pages";
 
 export const metadata = pageMetadata({
-  title: "用語集（意味・例・覚え方）",
+  title: "情報Ⅰの用語集（意味・例・覚え方）",
   description: `共通テスト「情報Ⅰ」でよく出る用語${WORDS.length}語の意味と例を、論点の重要度の順にまとめました。カードと4択で、間をあけてくり返して覚えられます。登録なし・無料。`,
   path: "/words",
   withImage: true,

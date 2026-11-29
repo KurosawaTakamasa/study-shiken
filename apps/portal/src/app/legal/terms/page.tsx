@@ -21,14 +21,18 @@ import { LEGAL_ESTABLISHED, LEGAL_REVISED, LEGAL_SCOPE, OPERATOR_NAME, SITE_NAME
 import { publicPage } from "@/lib/seo";
 
 // 題名・説明・正規の URL（src/lib/seo.ts）
-export const metadata = publicPage("/legal/terms", "利用規約", "スタディしけん（基本情報技術者試験 科目B模試・AWS 認定 AI プラクティショナー模試など）の利用規約です。");
+export const metadata = publicPage(
+  "/legal/terms",
+  "利用規約",
+  "スタディしけんの利用規約です。基本情報技術者試験 科目B・AWS 認定 AI プラクティショナー・共通テスト 情報Ⅰ・高校生物など、すべてのサイトで共通の約束ごと（アカウント・禁止事項・免責など）を定めています。",
+);
 
 const LINK = "text-navy underline underline-offset-4 hover:no-underline";
 
 /** 利用規約のページ */
 export default function TermsPage() {
   return (
-    <LegalPage title="利用規約" updated={`制定日：${LEGAL_ESTABLISHED}　改定日：${LEGAL_REVISED}`}>
+    <LegalPage title="利用規約" path="/legal/terms" updated={`制定日：${LEGAL_ESTABLISHED}　改定日：${LEGAL_REVISED}`}>
       <p>
         この利用規約（以下「本規約」といいます）は、{OPERATOR_NAME}
         （以下「運営者」といいます）が提供する「{SITE_NAME}」（{LEGAL_SCOPE}。以下「本サービス」といいます）の利用条件を定めるものです。

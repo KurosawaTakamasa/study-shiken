@@ -8,7 +8,8 @@
   ■ 静的なページ
     generateStaticParams で、すべての用語のページをビルドのときに作ります（だれが見ても同じ内容のため）。
     [slug] は URL の一部を受け取る「動的ルート」で、Next.js 16 では params は Promise です。
-    回のページ（/sets/[setId]）と同じく、URL の値を読む部分は <Suspense> の中に置きます（Cache Components のため）。
+    generateStaticParams があるので、回のページ（/sets/[setId]）と同じく、params を <Suspense> で囲まずに読みます
+    （ビルドのときに中身まで入った HTML ができる。以前は囲んでいて、中身が後から差し替わるときに画面がずれていた〈CLS〉）。
     知らない slug は 404 にします。
 
   ■ 構造化データ
@@ -18,7 +19,6 @@
 
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { areaName, findTopic } from "@study-shiken/joho1-core/topics";
 import { findWord, relatedWords, WORDS, type Word } from "@study-shiken/joho1-core/words";
@@ -29,7 +29,7 @@ import { SetList } from "@/components/sets/SetList";
 import { LinkButton } from "@/components/ui/Button";
 import { Card, PageHeader } from "@/components/ui/Card";
 import { WordStatus } from "@/components/words/WordStatus";
-import { definedTermJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
+import { definedTermJsonLd, faqJsonLd, fitTitle, pageMetadata } from "@/lib/seo";
 import { hasTopicPage, practiceSetsFor } from "@/lib/topic-pages";
 
 /** リンクの見た目 */
@@ -71,9 +71,19 @@ function faqOf(w: Word): { q: string; a: string }[] {
 export async function generateMetadata({ params }: PageProps<"/words/[slug]">) {
   const { slug } = await params;
   const w = findWord(slug);
-  if (!w) return {};
-  return pageMetadata({ title: `${w.term}とは？意味と例`, description: describe(w), path: `/words/${w.slug}` });
+  // 知らない用語は 404 の画面になる。念のため、検索に載せない印も付ける
+  if (!w) return { title: "見つかりません", robots: { index: false, follow: false } };
+  // 題名は「○○とは？意味と例（情報Ⅰ）」。「○○とは」で検索する人に合わせ、用語の名前をいちばん前に置く
+  return pageMetadata({ title: fitTitle("", w.term, "とは？意味と例（情報Ⅰ）"), description: describe(w), path: `/words/${w.slug}` });
 }
+
+/*
+  ensureStatic = "navigation" ＝ 中身まで丸ごと静的に作る指定。知らない slug のときに、本当の 404 を返すため
+  （くわしくは、回のページ src/app/sets/[setId]/page.tsx の同じ指定の説明）。
+*/
+export const ensureStatic = "navigation";
+/* 開発サーバーの「params を <Suspense> の外で読んでいる」確かめを止める指定（理由は src/app/sets/[setId]/page.tsx の instant の説明） */
+export const instant = false;
 
 /** ビルドのときに作るページ（すべての用語） */
 export function generateStaticParams() {
@@ -81,18 +91,15 @@ export function generateStaticParams() {
 }
 
 /**
- * 用語のページ（外枠）。中身は <Suspense> の中の WordBody が URL の値を読んで作る。
+ * 用語のページ（外枠）。URL の値を読んで、中身は WordBody が作る。
  *
  * @param props.params URL の [slug] の値（Promise）
  */
-export default function WordPage({ params }: PageProps<"/words/[slug]">) {
+export default async function WordPage({ params }: PageProps<"/words/[slug]">) {
+  const { slug } = await params;
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
-      <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
-        {params.then(({ slug }) => (
-          <WordBody slug={slug} />
-        ))}
-      </Suspense>
+      <WordBody slug={slug} />
     </main>
   );
 }

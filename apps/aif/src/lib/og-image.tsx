@@ -22,12 +22,12 @@ import { join } from "node:path";
 
 import { ImageResponse } from "next/og";
 
-import { APP_NAME, SITE_NAME } from "@/lib/brand";
+import { OG_IMAGE_ALT, SITE_NAME } from "@/lib/brand";
 
 /** 画像の大きさ。X の summary_large_image・Facebook が勧める 1.91:1 */
 export const OG_SIZE = { width: 1200, height: 630 };
 /** 画像の代わりの文（画像が見えない人や、読み上げソフトのため。og:image:alt になる） */
-export const OG_ALT = `${APP_NAME}｜${SITE_NAME}。AWS 認定 AI プラクティショナーの模擬試験（65問・90分）と分野別の練習。全問無料。`;
+export const OG_ALT = OG_IMAGE_ALT; // 文は src/lib/brand.ts（ページごとの metadata でも使うため）
 
 /** 色（src/app/globals.css と同じ値。基本情報のアプリとそろえている） */
 const COLOR = {

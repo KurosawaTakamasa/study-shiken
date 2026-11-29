@@ -68,9 +68,9 @@ test("利用規約とプライバシーポリシーは入口のサイトにあ�
   await expect(page.locator("footer").getByRole("link", { name: "利用規約" })).toHaveAttribute("href", "/legal/terms");
 });
 
-test("SEO（2026-11-29）：トップに特長・2つの試験の比べ方・解説記事・よくある質問と、構造化データ（ItemList・FAQPage）がある", async ({ page }) => {
+test("SEO（2026-11-29）：トップに特長・基本情報と AWS AI の比べ方・解説記事・よくある質問と、構造化データ（ItemList・FAQPage）がある", async ({ page }) => {
   await page.goto("/");
-  for (const name of ["スタディしけんの特長", "2つの試験の比べ方", "試験の解説記事", "よくある質問"]) {
+  for (const name of ["スタディしけんの特長", "基本情報と AWS AI の比べ方", "試験の解説記事", "よくある質問"]) {
     await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
   }
   // 解説記事のリンクは、各試験のサイトの記事を指す

@@ -28,6 +28,8 @@ import "./globals.css";
 
 /*
   metadata ＝ ページの題名や説明。title.template の %s には、各画面の題名が入る。
+  ただし、検索に載せるページは src/lib/seo.ts の pageMetadata で「ページの題名｜スタディしけん」の形にしていて、この template は使わない
+  （template の後ろだけで長く、検索結果で題名が切れるため。2026-11-29 の SEO の点検）。template は、ログインなど検索に載せないページのタブの題名に使う。
   metadataBase ＝ 正規の URL（canonical）などの頭に付けるドメイン。ページでは "/mock" のように書けばよい。
   openGraph ＝ SNS でリンクを共有したときに出る題名・説明。画像は src/app/opengraph-image.tsx（2026-11-29）。
 */

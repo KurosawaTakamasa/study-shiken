@@ -12,12 +12,15 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SetList } from "@/components/sets/SetList";
 import { PageHeader } from "@/components/ui/Card";
 import { loadSets } from "@/lib/questions.server";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "模擬試験（60分・100点）",
+// 題名・説明・正規の URL・SNS のカード（og:url も入れるため pageMetadata で作る。src/lib/seo.ts）
+export const metadata = pageMetadata({
+  title: "共通テスト情報Ⅰの模擬試験（60分・100点）",
   description: "共通テスト「情報Ⅰ」の模擬試験。本番と同じ60分・100点、第1問〜第4問の形で出題します。登録なしで解けて、空欄ごとに解説つき。",
-  alternates: { canonical: "/mock" },
-};
+  path: "/mock",
+  withImage: true,
+});
 
 /** 模擬試験の回の一覧のページ */
 export default function MockPage() {

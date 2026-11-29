@@ -14,12 +14,10 @@ import type { Metadata } from "next";
 import { OfflineNotice } from "@study-shiken/ui/OfflineNotice";
 
 import { SITE_NAME } from "@/lib/brand";
+import { privatePage } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "オフライン",
-  // index: false ＝ 検索結果に出さない。follow: false ＝ ページの中のリンクもたどらなくてよい
-  robots: { index: false, follow: false },
-};
+// 検索に出さない（noindex。src/lib/seo.ts の privatePage）
+export const metadata: Metadata = privatePage("オフライン", "インターネットにつながっていないときに出る、スタディしけんの案内のページです。");
 
 /** オフラインの案内のページ（受け取る値はない） */
 export default function OfflinePage() {

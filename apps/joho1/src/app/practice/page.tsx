@@ -16,12 +16,15 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SetList } from "@/components/sets/SetList";
 import { PageHeader } from "@/components/ui/Card";
 import { loadSets } from "@/lib/questions.server";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "論点の練習",
+// 題名・説明・正規の URL・SNS のカード（og:url も入れるため pageMetadata で作る。src/lib/seo.ts）
+export const metadata = pageMetadata({
+  title: "共通テスト情報Ⅰの論点別練習問題",
   description: "共通テスト「情報Ⅰ」の論点（配列と添字・箱ひげ図・情報セキュリティなど）ごとに、短い問題を時間の制限なしで練習できます。登録なしで解けます。",
-  alternates: { canonical: "/practice" },
-};
+  path: "/practice",
+  withImage: true,
+});
 
 /** 論点の練習の回の一覧のページ */
 export default function PracticePage() {

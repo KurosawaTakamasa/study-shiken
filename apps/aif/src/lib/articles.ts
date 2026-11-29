@@ -19,14 +19,20 @@
 
 import type { Metadata } from "next";
 
-import { SITE_NAME } from "./brand";
+import { pageMetadata } from "./seo";
 
 /** 記事1本分の情報 */
 export type ArticleMeta = {
   /** URL に使う名前（/articles/<slug>） */
   slug: string;
-  /** 記事の題名（ページの見出し h1 と、検索結果の題名に使う） */
+  /** 記事の題名（ページの見出し h1・記事の一覧・SNS のカードの題名・構造化データの headline に使う） */
   title: string;
+  /**
+   * 検索結果に出す短い題名（<title>。後ろに「｜スタディしけん」が付く。2026-11-29 の SEO の点検で足した）。
+   * title は内容が分かるよう長めにしているので、そのままだと検索結果で後ろが「…」で切れる。
+   * 検索されそうな言葉を前に置き、付いたあとの幅が SEARCH_TITLE_MAX_WIDTH（src/lib/seo.ts）に収まるようにする（articles.test.ts で確かめる）。
+   */
+  seoTitle: string;
   /** 記事の説明（一覧と、検索結果の題名の下に出る。120文字まで） */
   description: string;
   /** 公開日（"2026-11-29" の形） */
@@ -49,6 +55,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "aif-overview",
     title: "AWS 認定 AI プラクティショナー（AIF-C01）とは？ 試験の形式・出題範囲・合格点",
+    seoTitle: "AWS AI プラクティショナーとは？試験の形式と合格点",
     description:
       "AWS 認定 AI プラクティショナー（AIF-C01）は、65問・90分で、700点以上が合格の入門の認定です。試験の形式・5つの分野・合格の条件・受け方を、AWS の公式資料をもとにまとめました。",
     published: "2026-11-29",
@@ -57,6 +64,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "aif-domains",
     title: "AIF-C01 の出題範囲：5つの分野で問われること",
+    seoTitle: "AIF-C01 の出題範囲：5つの分野で問われること",
     description:
       "AWS 認定 AI プラクティショナーの5つの分野（AI と ML の基礎・GenAI の基礎・基盤モデルの応用・責任ある AI・セキュリティとガバナンス）の課題と、学ぶときの要点をまとめました。",
     published: "2026-11-29",
@@ -66,6 +74,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "aif-passing-score",
     title: "AIF-C01 の合格点 700 の意味：スケールスコアと採点のしくみ",
+    seoTitle: "AIF-C01 の合格点 700 の意味とスケールスコア",
     description:
       "AWS 認定 AI プラクティショナーは 1,000点中 700点以上で合格です。スケールスコア・分野ごとの足切りがない採点・採点されない15問のしくみと、練習での目標の立て方を説明します。",
     published: "2026-11-29",
@@ -74,6 +83,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "aif-study-method",
     title: "AWS 認定 AI プラクティショナーの勉強の進め方：前提の知識と範囲外のこと",
+    seoTitle: "AWS AI プラクティショナーの勉強法と前提知識",
     description:
       "AIF-C01 の対象者と前提の知識、勉強しなくてよい範囲外の作業を試験ガイドで確かめ、分野別の練習から模擬試験へ進む勉強の進め方を提案します。",
     published: "2026-11-29",
@@ -83,6 +93,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "aif-ai-services",
     title: "AWS の AI サービスの使い分け：Comprehend・Rekognition・Textract・Transcribe・Polly・Lex など（AIF-C01）",
+    seoTitle: "AWS の AI サービスの使い分け早見表（AIF-C01）",
     description:
       "AIF-C01 で問われる AWS の AI サービス（Comprehend・Rekognition・Textract・Transcribe・Translate・Polly・Lex など）の役割を、入力と出力の早見表で整理します。",
     published: "2026-11-29",
@@ -92,6 +103,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "aif-ml-lifecycle",
     title: "機械学習の開発の流れと学習・推論の種類：教師あり・教師なし・強化学習、リアルタイムとバッチ（AIF-C01 分野1）",
+    seoTitle: "機械学習の開発の流れと学習・推論の種類（AIF-C01）",
     description:
       "機械学習の開発の流れ（データの準備・学習・評価・デプロイ・監視）と、教師あり・教師なし・強化学習の違い、リアルタイム・バッチなど4つの推論の種類を、AIF-C01 の分野1に沿って表でまとめました。",
     published: "2026-11-29",
@@ -101,6 +113,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "aif-model-metrics",
     title: "AIF-C01 のモデルの評価指標：正解率・適合率・再現率・F1・AUC と ROUGE・BLEU・BERTScore",
+    seoTitle: "AIF-C01 の評価指標：適合率・再現率・F1・ROUGE",
     description:
       "正解率・適合率・再現率・F1・AUC、回帰の MAE・RMSE、生成 AI の ROUGE・BLEU・BERTScore、人による評価と LLM-as-a-judge の意味と使い分けを、AIF-C01 の出題範囲に沿ってまとめました。",
     published: "2026-11-29",
@@ -110,6 +123,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "aif-bedrock",
     title: "Amazon Bedrock とは？ 基盤モデルの選び方・ナレッジベース・エージェント・ガードレール・料金【AIF-C01】",
+    seoTitle: "Amazon Bedrock とは？機能と料金の要点（AIF-C01）",
     description:
       "Amazon Bedrock の基本を、AWS 認定 AI プラクティショナー（AIF-C01）向けにまとめました。基盤モデルの選び方、ナレッジベース（RAG）、エージェント、ガードレール、料金の考え方を表で説明します。",
     published: "2026-11-29",
@@ -119,6 +133,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "aif-rag",
     title: "RAG（検索拡張生成）とは？ しくみとファインチューニング・継続的な事前トレーニングとの違い",
+    seoTitle: "RAG（検索拡張生成）とは？しくみと使い分け",
     description:
       "RAG（検索拡張生成）のしくみを、埋め込み・ベクトルデータベース・検索・生成の順に図で説明し、ファインチューニング・継続的な事前トレーニングとの使い分けを AWS の公式資料をもとにまとめました。",
     published: "2026-11-29",
@@ -128,6 +143,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "aif-prompt-engineering",
     title: "プロンプトエンジニアリングとは？ ゼロショット・フューショット・思考の連鎖と温度（Temperature）｜AIF-C01",
+    seoTitle: "プロンプトエンジニアリングとは？手法と温度の要点",
     description:
       "AIF-C01 の分野3で問われるプロンプトエンジニアリングを、ゼロショット・フューショット・思考の連鎖・プロンプトテンプレート、temperature などの推論パラメータ、インジェクションとジェイルブレイクの順にまとめました。",
     published: "2026-11-29",
@@ -137,6 +153,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "aif-responsible-ai",
     title: "責任ある AI とは？ AIF-C01 分野4のバイアス・説明可能性・ハルシネーションと AWS のしくみ",
+    seoTitle: "責任ある AI とは？バイアスと説明可能性【AIF-C01】",
     description:
       "AIF-C01 の分野4「責任ある AI」の要点。公平性・バイアス・説明可能性・ハルシネーションの考え方と、Bedrock のガードレール・SageMaker Clarify・Amazon A2I・モデルカードの使い分けを表で説明します。",
     published: "2026-11-29",
@@ -146,6 +163,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "aif-security-governance",
     title: "AIF-C01 分野5：AI のセキュリティとガバナンス（責任共有モデル・IAM・暗号化・Macie・Config・CloudTrail）",
+    seoTitle: "AIF-C01 分野5：AI のセキュリティとガバナンス",
     description:
       "AIF-C01 の分野5で問われる、責任共有モデル・IAM・暗号化・PrivateLink・Amazon Macie・AWS Config・CloudTrail など、AI システムを守り管理するしくみとサービスをまとめました。",
     published: "2026-11-29",
@@ -187,6 +205,19 @@ export function splitRelatedArticles(slug: string): { related: ArticleMeta[]; ot
 }
 
 /**
+ * 回のページ（/sets/<ID>）の下に出す「関連する解説記事」を選ぶ（2026-11-29 の SEO の点検で足した）。
+ * 問題を解いた人が、その分野の解説を読みに行けるようにするためと、記事と回のページをたがいにリンクでつなぐためです
+ * （検索エンジンは、リンクをたどってページどうしの関係を知る）。
+ *
+ * @param domain 分野別の練習ならその分野（1〜5）。模擬試験（全分野から出る）は undefined
+ * @returns 分野の練習 … その分野を扱う記事。模擬試験 … 試験の全体の話の記事（概要・合格点・勉強法）。どちらも ARTICLES の順
+ */
+export function articlesForSet(domain: number | undefined): ArticleMeta[] {
+  if (domain === undefined) return ARTICLES.filter((a) => (a.relatedDomains ?? []).length === 0);
+  return ARTICLES.filter((a) => (a.relatedDomains ?? []).includes(domain));
+}
+
+/**
  * "2026-11-29" を「2026年11月29日」にする（new Date() を使わないのは、時刻の地域の設定で日付がずれないようにするため）。
  *
  * @param iso "2026-11-29" の形の日付
@@ -199,35 +230,21 @@ export function formatArticleDate(iso: string): string {
 
 /**
  * 記事のページの metadata（題名・説明・正規の URL・SNS のカード）を作る。
- * Next.js の metadata は「浅い合成」で、ページで openGraph を書くとレイアウトの openGraph が丸ごと置き換わるので、
- * サイト名・言語・画像もここに書く（画像はサイト共通の src/app/opengraph-image.tsx が作るもの）。
+ * 作り方はほかのページと同じ src/lib/seo.ts の pageMetadata（Next.js の metadata は「浅い合成」なので、SNS のカードも1ページ分をまとめて作る）。
+ * 検索結果の題名は短い seoTitle、SNS のカードの題名は、内容がよく分かる長い title にする（SNS のカードは2行まで出せるため）。
  *
  * @param slug 記事の名前
  * @returns Next.js の metadata
  */
 export function articleMetadata(slug: string): Metadata {
   const a = getArticle(slug);
-  const path = `/articles/${a.slug}`;
-  return {
-    title: a.title,
+  return pageMetadata({
+    title: a.seoTitle,
+    socialTitle: a.title,
     description: a.description,
-    alternates: { canonical: path },
-    openGraph: {
-      type: "article",
-      siteName: SITE_NAME,
-      locale: "ja_JP",
-      url: path,
-      title: a.title,
-      description: a.description,
-      publishedTime: a.published,
-      modifiedTime: a.updated,
-      images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: a.title,
-      description: a.description,
-      images: [{ url: "/twitter-image", width: 1200, height: 630 }],
-    },
-  };
+    path: `/articles/${a.slug}`,
+    type: "article",
+    published: a.published,
+    modified: a.updated,
+  });
 }

@@ -6,12 +6,12 @@
   YouTube の30秒ショートと同じ論点の ID（P01 など）なので、動画からこのページへ案内することもできます（docs/spec/12-joho1.md 11章）。
 
   ページを作るのは、用語か練習の回がある論点だけです（src/lib/topic-pages.ts）。それ以外の ID は 404 にします。
-  [id] の値の読み方・<Suspense> の理由は、回のページ（/sets/[setId]）と同じです。
+  [id] の値の読み方と、<Suspense> で囲まない理由は、回のページ（/sets/[setId]）と同じです
+  （generateStaticParams があるので、ビルドのときに中身まで入った HTML ができる。表示がずれず、知らない ID は 404 を返す）。
 */
 
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { areaName, findTopic } from "@study-shiken/joho1-core/topics";
 import { wordsForTopic } from "@study-shiken/joho1-core/words";
@@ -20,7 +20,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SetList } from "@/components/sets/SetList";
 import { LinkButton } from "@/components/ui/Button";
 import { Card, PageHeader } from "@/components/ui/Card";
-import { pageMetadata } from "@/lib/seo";
+import { fitTitle, pageMetadata } from "@/lib/seo";
 import { hasTopicPage, practiceSetsFor, shortTopicName, topicsWithPage } from "@/lib/topic-pages";
 
 /** リンクの見た目 */
@@ -34,14 +34,25 @@ const LINK = "text-navy underline underline-offset-4 hover:no-underline focus-vi
 export async function generateMetadata({ params }: PageProps<"/topics/[id]">) {
   const { id } = await params;
   const t = findTopic(id);
-  if (!t || !hasTopicPage(id)) return {};
+  // ページのない論点は 404 の画面になる。念のため、検索に載せない印も付ける
+  if (!t || !hasTopicPage(id)) return { title: "見つかりません", robots: { index: false, follow: false } };
   const n = wordsForTopic(id).length;
   return pageMetadata({
-    title: `${shortTopicName(t.name)}（${t.id}）の用語と練習`,
+    // 題名は「情報Ⅰ」と論点の名前を前に。ID（P01 など）は検索されないので題名に入れない（見出しとパンくずには出す）。
+    // 長い論点の名前は、検索結果の幅に収まるよう後ろを削る（src/lib/seo.ts の fitTitle）
+    title: fitTitle("情報Ⅰ ", shortTopicName(t.name), "の用語と練習問題"),
     description: `共通テスト「情報Ⅰ」の論点 ${t.id}「${t.name}」。覚えたい用語${n}語の意味と、この論点の練習問題。登録なしで解けます。`.slice(0, 120),
     path: `/topics/${t.id}`,
   });
 }
+
+/*
+  ensureStatic = "navigation" ＝ 中身まで丸ごと静的に作る指定。知らない ID のときに、本当の 404 を返すため
+  （くわしくは、回のページ src/app/sets/[setId]/page.tsx の同じ指定の説明）。
+*/
+export const ensureStatic = "navigation";
+/* 開発サーバーの「params を <Suspense> の外で読んでいる」確かめを止める指定（理由は src/app/sets/[setId]/page.tsx の instant の説明） */
+export const instant = false;
 
 /** ビルドのときに作るページ（ページのあるすべての論点） */
 export function generateStaticParams() {
@@ -49,18 +60,15 @@ export function generateStaticParams() {
 }
 
 /**
- * 論点のページ（外枠）。
+ * 論点のページ（外枠）。URL の値を読んで、中身は TopicBody が作る。
  *
  * @param props.params URL の [id] の値（Promise）
  */
-export default function TopicPage({ params }: PageProps<"/topics/[id]">) {
+export default async function TopicPage({ params }: PageProps<"/topics/[id]">) {
+  const { id } = await params;
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
-      <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
-        {params.then(({ id }) => (
-          <TopicBody id={id} />
-        ))}
-      </Suspense>
+      <TopicBody id={id} />
     </main>
   );
 }

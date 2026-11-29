@@ -6,7 +6,7 @@
        メニューは押すと開き（aria-expanded が true）、Esc で閉じてフォーカスがボタンに戻る。リンクを押して画面が移ると閉じる
     2. 「ホーム画面に追加」：ブラウザから beforeinstallprompt（インストールできます、の知らせ）が来ると、
        メニューの中にボタンが出て、押すとブラウザのインストールの画面（prompt()）が呼ばれる
-    3. トップの「2つの試験の比べ方」は、スマホでは試験ごとのカード、PC では表になる
+    3. トップの「基本情報と AWS AI の比べ方」は、スマホでは試験ごとのカード、PC では表になる
     4. PC の幅（1280px）では、メニューボタンも「ホーム画面に追加」も出ない（PC の見た目は変えない決まり）
 
   ゲストの画面だけを使うので、sandbox がなくても動きます。
@@ -85,7 +85,7 @@ test.describe("スマホの幅（375px）", () => {
     await expect(install).toBeHidden();
   });
 
-  test("トップの「2つの試験の比べ方」は、試験ごとのカードになる（表は隠れる）", async ({ page }) => {
+  test("トップの「基本情報と AWS AI の比べ方」は、試験ごとのカードになる（表は隠れる）", async ({ page }) => {
     await page.goto("/");
     const cards = page.getByTestId("compare-cards");
     await expect(cards).toBeVisible();

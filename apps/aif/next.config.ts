@@ -35,6 +35,13 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    /*
+      inlineCss ＝ CSS を別のファイル（<link>）で読ませず、HTML の <head> の中（<style>）に書き込む Next.js の指定（2026-11-29 の表示の速さの点検で足した）。
+      別のファイルだと、ブラウザは HTML を読んでから CSS を取りに行き、届くまで画面を描けません（Lighthouse の「描画を止めるリソース」）。
+      このサイトの CSS は Tailwind の使った分だけで小さい（約 6KB）ので、HTML に入れても重くならず、初めて来た人（検索から来た人）の表示が速くなります
+      （node_modules/next/dist/docs/01-app/03-api-reference/05-config/01-next-config-js/inlineCss.md。試験的な機能で、本番のビルドだけで効く）。
+    */
+    inlineCss: true,
   },
   cacheComponents: true,
   partialPrefetching: true,

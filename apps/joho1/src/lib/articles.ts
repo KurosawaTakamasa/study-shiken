@@ -26,13 +26,22 @@
 import type { Metadata } from "next";
 
 import { SITE_NAME } from "./brand";
+import { searchTitle } from "./seo";
 
 /** 記事1本分の情報 */
 export type ArticleMeta = {
   /** URL に使う名前（/articles/<slug>） */
   slug: string;
-  /** 記事の題名（ページの見出し h1 と、検索結果の題名に使う） */
+  /** 記事の題名（ページの見出し h1・記事の一覧・構造化データの headline に使う） */
   title: string;
+  /**
+   * 検索結果に出す短い題名（2026-11-29 の SEO の点検で足した）。後ろに「｜スタディしけん」が付く。
+   * 見出しの題名（title）は中身がよく分かるよう長めですが、検索結果では全角でおよそ30字ぶりを超えると「…」で切れるので、
+   * 検索されそうな言葉（「情報Ⅰ」・テーマの名前）を前に置いた短い形を別に持ちます。
+   * 「｜スタディしけん」を付けた幅が src/lib/seo.ts の SEARCH_TITLE_MAX_WIDTH 以内（articles.test.ts で確かめる）。
+   * SNS のカードには、長い元の題名（title）を出します（カードは題名を2行まで出せるため）。
+   */
+  seoTitle: string;
   /** 記事の説明（一覧と、検索結果の題名の下に出る。120文字まで） */
   description: string;
   /** 公開日（"2026-11-29" の形） */
@@ -57,6 +66,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "joho1-overview",
     title: "共通テスト「情報Ⅰ」とは？ 試験の日程・時間・配点と大問の形",
+    seoTitle: "共通テスト情報Ⅰとは？日程・時間・配点と大問の形",
     description:
       "共通テスト「情報Ⅰ」は60分・100点。2027年の試験の日程と時間割、出題の方針、これまでの試験の大問の形（第1問〜第4問）を、大学入試センターの資料をもとにまとめました。",
     published: "2026-11-29",
@@ -65,6 +75,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "joho1-program-notation",
     title: "共通テスト「情報Ⅰ」のプログラム表記の読み方：添字は0から？ ÷と％、繰り返しの｜と⎿",
+    seoTitle: "情報Ⅰのプログラム表記の読み方：添字・÷と％",
     description:
       "情報Ⅰのプログラム表記（共通テスト用プログラム表記）の読み方。配列の添字の始まり、÷と％の違い、条件分岐と繰り返しの｜と⎿、表示するの使い方を、自作の例でたどります。",
     published: "2026-11-29",
@@ -74,6 +85,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "joho1-data-analysis",
     title: "情報Ⅰ データの活用（第4問型）の頻出テーマ：箱ひげ図・四分位数・散布図と相関係数・回帰直線と残差",
+    seoTitle: "情報Ⅰ データの活用：箱ひげ図・相関係数・回帰直線",
     description:
       "情報Ⅰのデータの活用でよく問われる、箱ひげ図と四分位数、散布図と相関係数、回帰直線と残差、相関と因果の違いを、自作の例と計算で説明します。",
     published: "2026-11-29",
@@ -83,6 +95,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "joho1-design-network",
     title: "情報Ⅰ 情報デザインとネットワークの頻出テーマ：データ量の計算・圧縮・ユニバーサルデザイン・IPアドレスとDNS・セキュリティ",
+    seoTitle: "情報Ⅰ 情報デザインとネットワークの頻出テーマ",
     description:
       "情報Ⅰの画像・音のデータ量の計算、可逆圧縮と非可逆圧縮、ユニバーサルデザイン、IPアドレスとDNS、情報セキュリティの3要素と認証を、計算の例つきでまとめました。",
     published: "2026-11-29",
@@ -92,6 +105,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "joho1-study-plan",
     title: "共通テスト「情報Ⅰ」の勉強法：試験までの時期ごとの進め方と分野の配分",
+    seoTitle: "共通テスト情報Ⅰの勉強法：時期ごとの進め方と配分",
     description:
       "共通テスト「情報Ⅰ」の勉強の進め方。試験までの時期ごとにやること、配点から考える分野の配分、模擬試験・論点の練習・用語の使い分けを提案します。",
     published: "2026-11-29",
@@ -144,9 +158,24 @@ export function formatArticleDate(iso: string): string {
 }
 
 /**
+ * "2026-11-29" を、時刻と時差まで入れた形（"2026-11-29T00:00:00+09:00"）にする。
+ * 構造化データ（Article の datePublished など）と og の公開日に使います。
+ * Google は、日付だけだと時差（どの国の時刻か）が分からないので、時差まで書くことをすすめているためです。
+ * このサイトは日本の時刻（日本標準時 ＝ +09:00）で書いているので、その日の 0 時にします。
+ *
+ * @param iso "2026-11-29" の形の日付
+ * @returns "2026-11-29T00:00:00+09:00" の形の文字
+ */
+export function articleDateTime(iso: string): string {
+  return `${iso}T00:00:00+09:00`;
+}
+
+/**
  * 記事のページの metadata（題名・説明・正規の URL・SNS のカード）を作る。
  * Next.js の metadata は「浅い合成」（ページで openGraph を書くと、レイアウトの openGraph が丸ごと置き換わる）なので、
  * サイト名・言語・画像もここに書く（画像はサイト共通の src/app/opengraph-image.tsx・twitter-image.tsx が作るもの）。
+ * 検索結果の題名は短い題名（seoTitle）に「｜スタディしけん」を付けたもの（ほかのページと同じ決まり。src/lib/seo.ts の searchTitle）。
+ * SNS のカードの題名は、長い元の題名（title）にする（カードは題名を2行まで出せ、記事の中身が分かりやすいため）。
  *
  * @param slug 記事の名前
  * @returns Next.js の metadata
@@ -155,7 +184,8 @@ export function articleMetadata(slug: string): Metadata {
   const a = getArticle(slug);
   const path = `/articles/${a.slug}`;
   return {
-    title: a.title,
+    // absolute ＝ layout.tsx の title.template を使わず、この題名をそのまま <title> にする
+    title: { absolute: searchTitle(a.seoTitle) },
     description: a.description,
     alternates: { canonical: path },
     openGraph: {
@@ -165,8 +195,8 @@ export function articleMetadata(slug: string): Metadata {
       url: path,
       title: a.title,
       description: a.description,
-      publishedTime: a.published,
-      modifiedTime: a.updated,
+      publishedTime: articleDateTime(a.published),
+      modifiedTime: articleDateTime(a.updated),
       images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     },
     twitter: {

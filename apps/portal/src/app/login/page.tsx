@@ -16,9 +16,13 @@ import { Suspense } from "react";
 
 import { LoginScreen } from "./LoginScreen";
 import { PageHeader } from "@/components/ui/Card";
+import { privatePage } from "@/lib/seo";
 
-// ログイン画面は検索から来ても役に立たないので、検索に出さない（index: false）
-export const metadata = { title: "ログイン", robots: { index: false, follow: false } };
+// ログイン画面は検索から来ても役に立たないので、検索に出さない（noindex。src/lib/seo.ts の privatePage）
+export const metadata = privatePage(
+  "ログイン",
+  "スタディしけんのログイン・新規登録のページです。基本情報 科目B・AWS AI プラクティショナーで共通のアカウントで、登録は無料です。",
+);
 
 /** ログイン画面（見出しと、ブラウザ側の部品 LoginScreen を並べる） */
 export default function LoginPage() {

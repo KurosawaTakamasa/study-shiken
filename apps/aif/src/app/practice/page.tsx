@@ -13,12 +13,14 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SetList } from "@/components/sets/SetList";
 import { PageHeader } from "@/components/ui/Card";
 import { loadSets } from "@/lib/questions.server";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "分野別の練習",
-  description: "AWS 認定 AI プラクティショナーの5つの分野ごとに、10問ずつ時間の制限なしで練習できます。各分野の第1回は登録なしで解けます。",
-  alternates: { canonical: "/practice" },
-};
+// 題名・説明・正規の URL・SNS のカード（src/lib/seo.ts の pageMetadata）
+export const metadata = pageMetadata({
+  title: "AWS AI プラクティショナー分野別の練習問題",
+  description: `AWS 認定 AI プラクティショナー（AIF-C01）の5つの分野ごとに、${PRACTICE_COUNT}問ずつ時間の制限なしで練習できる無料の問題集です。全問に解説つきで、各分野の第1回は登録なしで解けます。`,
+  path: "/practice",
+});
 
 /** 分野別の練習の回の一覧のページ */
 export default function PracticeIndexPage() {

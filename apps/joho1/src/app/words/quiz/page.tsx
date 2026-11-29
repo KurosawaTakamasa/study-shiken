@@ -7,7 +7,7 @@ import { TrainerPage } from "@/components/words/TrainerPage";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "用語の4択クイズ",
+  title: "情報Ⅰの用語4択クイズ",
   description:
     "共通テスト「情報Ⅰ」の用語を4択で確かめます。意味から用語を選ぶ・用語から意味を選ぶの2つの形。まちがえた用語はすぐにまた出ます。登録なし・無料。",
   path: "/words/quiz",

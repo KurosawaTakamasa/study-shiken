@@ -7,7 +7,8 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { ARTICLE_DESCRIPTION_MAX_LENGTH, ARTICLES, formatArticleDate, splitRelatedArticles } from "./articles";
+import { ARTICLE_DESCRIPTION_MAX_LENGTH, ARTICLES, articlesForSet, formatArticleDate, splitRelatedArticles } from "./articles";
+import { SEARCH_TITLE_MAX_WIDTH, searchTitle, titleWidth } from "./seo";
 
 describe("解説記事の一覧（ARTICLES）", () => {
   it("名前は重ならず、英小文字とハイフンだけ", () => {
@@ -36,6 +37,22 @@ describe("解説記事の一覧（ARTICLES）", () => {
       expect(all).not.toContain(a.slug);
       expect(all.length).toBe(ARTICLES.length - 1);
     }
+  });
+
+  it("検索結果の題名（seoTitle｜スタディしけん）は幅の上限に収まり、記事どうしで重ならない（2026-11-29）", () => {
+    for (const a of ARTICLES) expect(titleWidth(searchTitle(a.seoTitle)), a.slug).toBeLessThanOrEqual(SEARCH_TITLE_MAX_WIDTH);
+    expect(new Set(ARTICLES.map((a) => a.seoTitle)).size).toBe(ARTICLES.length);
+  });
+
+  it("回のページの関連する記事：分野の練習はその分野の記事、模擬試験は試験の全体の話の記事", () => {
+    for (const d of [1, 2, 3, 4, 5]) {
+      const list = articlesForSet(d);
+      expect(list.length, `分野${d}`).toBeGreaterThan(0);
+      for (const a of list) expect(a.relatedDomains).toContain(d);
+    }
+    const mock = articlesForSet(undefined).map((a) => a.slug);
+    expect(mock).toContain("aif-overview");
+    for (const slug of mock) expect(ARTICLES.find((a) => a.slug === slug)?.relatedDomains ?? []).toEqual([]);
   });
 
   it("日付の書き方", () => {

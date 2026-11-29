@@ -295,6 +295,27 @@ study-shiken.com            ← 入口（apps/portal）。試験を選ぶ・お�
 - 確認：lint・単体テスト（aif 51本・fe 932本・portal 7本）・build（3アプリ）、E2E（AWS AI のゲスト 9本・入口 5本・基本情報の smoke・articles・legal 54本）。SNS 用の画像は目で確かめた。
 - 残り：Search Console に study-shiken.com をドメインの形で登録（開発者が TXT の値を取り、Route 53 への登録はこちらで）。表示の速さの点検（Lighthouse）。AWS のサービスごとの記事など、記事の追加。
 
+### 9-10-1. 入口（study-shiken.com）の SEO の決まり（2026-11-29 の点検。開発者の依頼「全てのページに対してSEO対策を万全に」）
+
+- 公開ページ（トップ・`/about`・`/legal/terms`・`/legal/privacy`）は `src/lib/seo.ts` の `publicPage` で作る。題名は「ページの名前｜スタディしけん」で全角約30字以内、説明は約120字以内でページごとに変える。正規の URL・og:url は本番（`https://study-shiken.com`）。トップの題名は `HOME_TITLE`（試験の名前を前に）。
+- 人ごとのページ（`/login`・`/mypage`・`/mypage/account`）と `/offline` は `privatePage`（noindex・正規の URL なし・ページごとの説明）。sitemap.xml には公開ページだけを載せ、lastModified は本文を変えた日。
+- トップ以外の公開ページにはパンくず（`src/components/Breadcrumbs.tsx`。画面と BreadcrumbList を同じ並びから）。存在しない URL は日本語の 404（`src/app/not-found.tsx`）。
+- 構造化データ：トップに WebSite（`#website`）・Organization（`#organization`）・ItemList・FAQPage、`/about` に AboutPage。画面にない内容は書かない。
+- 確かめ：E2E `tests/e2e/seo.spec.ts`（sitemap の全ページで title・description・canonical・OG・h1 が1つ、題名と説明が重ならない、noindex のページが sitemap にない、og:image が 200、404）と単体テスト `src/lib/seo.test.ts`。
+- Lighthouse（本番のビルドを手元で、モバイル）：4ページとも SEO・Accessibility・Best Practices は 100、Performance は 91〜97。
+
+### 9-10-2. AWS AI（aif.study-shiken.com）の SEO の決まり（2026-11-29 の点検。開発者の依頼「全てのページに対してSEO対策を万全に」）
+
+- 検索に載せるページ（トップ・`/mock`・`/practice`・`/articles`・記事・回のページ）は `src/lib/seo.ts` の `pageMetadata` で作る（題名・説明・正規の URL・og:url・og:image・twitter:card を1ページ分まとめて）。
+  題名は「試験の名前を前に置いたページの題名｜スタディしけん」（`title.absolute`）で、全角1・半角0.5で数えた幅 33 以内（`SEARCH_TITLE_MAX_WIDTH`）。layout の template（`%s｜AWS AI プラクティショナー模試｜スタディしけん`）は、noindex のページのタブの題名にだけ使う。
+  記事は短い `seoTitle`（`src/lib/articles.ts`）を検索結果に、長い `title` を h1・SNS のカード・Article の headline に使う。説明は約120字以内でページごとに変える。
+- 人ごとのページ（`/login`・`/mypage`・`/single`・`/result/…`・`/offline`）は noindex で、sitemap.xml に載せない。
+- 知らない URL は日本語の 404（`src/app/not-found.tsx`）。知らない回（`/sets/…`）は `ensureStatic = "navigation"` で本当の 404 を返す（それまでは 200 のまま「見つかりません」の画面＝ソフト 404。本番のビルドだけで効く）。
+- 回のページの下に「関連する解説記事」（`articlesForSet`。練習はその分野の記事、模擬試験は試験の全体の記事）。
+- 表示の速さ：`experimental.inlineCss`（CSS を HTML に入れて、描画を止める CSS の読み込みをなくす）。回のページの「ログインの状態」の文は、スマホで2行ぶりの高さを先に取る（CLS 0.01 → 0）。
+- 確かめ：E2E `tests/e2e/seo.spec.ts`（sitemap の全ページで title・description・canonical・OG・h1 が1つ、題名と説明が重ならない、noindex のページが sitemap にない、404、robots.txt・SNS の画像）と単体テスト `src/lib/seo.test.ts`・`articles.test.ts`。
+- Lighthouse（本番のビルドを手元で、モバイル。手元の負荷が高く Performance は ±5 ほどぶれる）：8ページとも SEO・Accessibility・Best Practices は 100、Performance は 96〜98。
+
 ## 9-11. 入口のログインと、試験ごとのマイページ（2026-11-29 開発者の依頼と決定）
 
 - 依頼：入口（study-shiken.com）のトップにもログインのボタンを置き、ログインした人は、勉強している試験ごとの状況が分かるマイページを見られるようにする。

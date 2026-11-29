@@ -8,13 +8,15 @@
   運営責任者の氏名は、法律の決まりに沿ってプライバシーポリシーに書いています（今は基本情報のアプリのページ）。
 */
 
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/ui/Card";
 import { AUTHOR_TITLE, CONTACT_EMAIL, LEGAL_LINKS, SITE_NAME, SITE_ORIGIN } from "@/lib/brand";
-import { EXAMS, statusLabel } from "@/lib/exams";
+import { EXAMS, examHref, statusLabel } from "@/lib/exams";
 import { AUTHOR, ORGANIZATION, publicPage } from "@/lib/seo";
 
-const DESCRIPTION = `資格試験の無料の学習サイト「${SITE_NAME}」の運営者について。${AUTHOR_TITLE}が個人で運営しています。`;
+// 2026-11-29 の SEO の点検で、ページに載っていること（扱っている試験・問い合わせ先）も説明に足した
+const DESCRIPTION = `資格試験の無料の学習サイト「${SITE_NAME}」の運営者について。${AUTHOR_TITLE}が個人で運営しています。扱っている試験と問い合わせ先も載せています。`;
 
 // 題名・説明・正規の URL・SNS のカード（src/lib/seo.ts）
 export const metadata = publicPage("/about", "運営者について", DESCRIPTION);
@@ -42,6 +44,12 @@ export default function AboutPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
       <JsonLd data={jsonLd} />
+      <Breadcrumbs
+        items={[
+          { name: "トップ", href: "/" },
+          { name: "運営者について", href: "/about" },
+        ]}
+      />
       <PageHeader title="運営者について" />
       <div className="space-y-8 rounded-md border border-line bg-paper p-5 leading-relaxed sm:p-8">
         <section aria-labelledby="about-who">
@@ -59,11 +67,26 @@ export default function AboutPage() {
             扱っている試験
           </h2>
           <ul className="list-disc space-y-1 pl-6">
-            {EXAMS.map((e) => (
-              <li key={e.id}>
-                {e.name}（{statusLabel(e.status)}）
-              </li>
-            ))}
+            {/*
+              公開中の試験は、試験の名前をそのサイトへのリンクにする（2026-11-29 の SEO の点検。
+              検索エンジンが、入口と各試験のサイトのつながりをたどれるようにするため）。
+              別のサイト（サブドメイン）なので、Next.js の Link ではなく、ふつうの <a> を使う。
+            */}
+            {EXAMS.map((e) => {
+              const href = examHref(e);
+              return (
+                <li key={e.id}>
+                  {href ? (
+                    <a href={href} className={LINK}>
+                      {e.name}
+                    </a>
+                  ) : (
+                    e.name
+                  )}
+                  （{statusLabel(e.status)}）
+                </li>
+              );
+            })}
           </ul>
           <p className="mt-2">問題はすべてこのサイトのオリジナルで、実際の試験問題ではありません。すべて無料で使えます。</p>
         </section>

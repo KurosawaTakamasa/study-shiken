@@ -11,13 +11,16 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Card, PageHeader } from "@/components/ui/Card";
 import { ARTICLES, formatArticleDate } from "@/lib/articles";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "解説記事",
+// 題名・説明・正規の URL・SNS のカード（og:url も入れるため pageMetadata で作る。src/lib/seo.ts）
+export const metadata = pageMetadata({
+  title: "情報Ⅰの解説記事（試験・頻出テーマ・勉強法）",
   description:
     "共通テスト「情報Ⅰ」の試験の形と配点、プログラム表記の読み方、データの活用・情報デザイン・ネットワークの頻出テーマ、勉強法を解説します。",
-  alternates: { canonical: "/articles" },
-};
+  path: "/articles",
+  withImage: true,
+});
 
 /** 記事の一覧のページ */
 export default function ArticlesPage() {

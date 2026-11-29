@@ -13,7 +13,16 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { GuestRecordList } from "@/components/GuestRecordList";
 import { PageHeader } from "@/components/ui/Card";
 
-export const metadata: Metadata = { title: "記録", robots: { index: false, follow: false } };
+/*
+  説明（description）も、このページ用の文にします。書かないと layout.tsx のサイトの説明がそのまま入り、
+  トップページと同じ説明のページになるためです（検索には出さないページでも、SNS で共有されたときに出る）。
+  正規の URL（canonical）は付けません。検索に出さない（noindex）ページなので、要らないためです。
+*/
+export const metadata: Metadata = {
+  title: "この端末の記録",
+  description: "この端末のブラウザに残っている、共通テスト「情報Ⅰ」の模擬試験・論点の練習の得点の記録です。",
+  robots: { index: false, follow: false },
+};
 
 /** 記録のページ */
 export default function RecordPage() {

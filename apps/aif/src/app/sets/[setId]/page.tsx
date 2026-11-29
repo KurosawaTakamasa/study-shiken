@@ -9,6 +9,7 @@
   ■ params を <Suspense> の中で読む理由
     Cache Components が有効なので、URL の値に頼らない部分（外枠）を先に作っておき、URL の値で変わる部分は
     <Suspense> の中で読みます（基本情報のアプリの /sets/[setId] と同じ書き方。node_modules/next/dist/docs の dynamic-routes.md）。
+    知らない ID を本当の 404 にするしくみは、下の ensureStatic の説明（2026-11-29 の SEO の点検で足した）。
 
   generateStaticParams ＝ ビルドのときに作っておくページ（すべての回）の一覧。
   ログインしているかどうかで変わる部分（開始ボタンの案内・どこで採点するか）は、ブラウザ側の部品 ExamRunner が決めます。
@@ -16,6 +17,7 @@
 
 import { domainName } from "@study-shiken/aif-core/domains";
 import { canGuestTake } from "@study-shiken/aif-core/guest-access";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
@@ -24,7 +26,9 @@ import type { AifSet } from "@study-shiken/aif-core/sets";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ExamRunner } from "@/components/ExamRunner";
 import { PageHeader } from "@/components/ui/Card";
+import { articlesForSet } from "@/lib/articles";
 import { findSet, loadBody, loadSets } from "@/lib/questions.server";
+import { pageMetadata } from "@/lib/seo";
 
 /**
  * 回の説明の文（画面の見出しの下と、検索結果の説明に使う）。回ごとに違う文にする（2026-11-29 の SEO の対策。
@@ -63,9 +67,23 @@ function topicsByDomain(set: AifSet): { domain: number; topics: string[] }[] {
 export async function generateMetadata({ params }: PageProps<"/sets/[setId]">) {
   const { setId } = await params;
   const set = findSet(setId);
-  if (!set) return {};
-  return { title: set.title, description: describe(set), alternates: { canonical: `/sets/${set.id}` } };
+  // 知らない ID は 404 の画面になる。念のため、検索に載せない印も付ける
+  if (!set) return { title: "見つかりません", robots: { index: false, follow: false } };
+  /*
+    検索結果の題名は「AWS AI プラクティショナー 模擬試験 第1回｜スタディしけん」の形。
+    回の名前（set.title）だけだと、何の試験の回か検索結果で分からないので、試験の名前を前に付ける。
+  */
+  return pageMetadata({ title: `AWS AI プラクティショナー ${set.title}`, description: describe(set), path: `/sets/${set.id}` });
 }
+
+/*
+  ensureStatic = "navigation" ＝ 「このページは、中身まで丸ごと静的に（ビルドのときと同じく、前もって作れる形で）作る」という Next.js の指定。
+  知らない ID（generateStaticParams にない ID）で開かれたとき、Next.js は、途中までの外枠を先に送って（HTTP 200）
+  残りをあとから流す動きをします（partialPrefetching の「外枠を先に出す」しくみ）。それだと notFound() の時点で 200 が送られたあとなので、
+  404 にできません。この指定があると、ページを最後まで作ってから返すので、知らない ID は本当の 404 になります
+  （node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/02-route-segment-config/ensureStatic.md）。
+*/
+export const ensureStatic = "navigation";
 
 /** ビルドのときに作るページ（すべての回） */
 export function generateStaticParams() {
@@ -99,6 +117,7 @@ function SetBody({ setId }: { setId: string }) {
   if (!set) notFound();
   const list = set.mode === "mock" ? { name: "模擬試験", href: "/mock" } : { name: "分野別の練習", href: "/practice" };
   const groups = topicsByDomain(set);
+  const related = articlesForSet(set.mode === "practice" && set.domain !== null ? set.domain : undefined);
   return (
     <>
       {/* パンくず（画面の案内と、検索エンジン向けの BreadcrumbList を一緒に出す） */}
@@ -139,6 +158,26 @@ function SetBody({ setId }: { setId: string }) {
           ))}
         </div>
       </details>
+      {/*
+        関連する解説記事（2026-11-29 の SEO の点検で足した。src/lib/articles.ts の articlesForSet）。
+        解いたあとに分野の要点を読みに行けるようにするためと、回のページと記事をリンクでつなぐためです。
+      */}
+      {related.length > 0 && (
+        <section aria-labelledby="set-articles" className="mt-8" data-testid="set-articles">
+          <h2 id="set-articles" className="mb-2 font-bold text-navy">
+            関連する解説記事
+          </h2>
+          <ul className="list-disc space-y-1 pl-6 text-sm">
+            {related.map((a) => (
+              <li key={a.slug}>
+                <Link href={`/articles/${a.slug}`} className="text-navy underline underline-offset-4 hover:no-underline">
+                  {a.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </>
   );
 }

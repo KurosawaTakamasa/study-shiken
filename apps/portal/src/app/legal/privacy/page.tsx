@@ -26,12 +26,16 @@ import { CONTACT_EMAIL, LEGAL_ESTABLISHED, LEGAL_REVISED, LEGAL_SCOPE, OPERATOR_
 import { publicPage } from "@/lib/seo";
 
 // 題名・説明・正規の URL（src/lib/seo.ts）
-export const metadata = publicPage("/legal/privacy", "プライバシーポリシー", "スタディしけん（基本情報技術者試験 科目B模試・AWS 認定 AI プラクティショナー模試など）のプライバシーポリシーです。");
+export const metadata = publicPage(
+  "/legal/privacy",
+  "プライバシーポリシー",
+  "スタディしけんのプライバシーポリシーです。取得する情報と利用目的、Cookie などの利用、サイトの間での取扱い、開示・削除の請求のしかたなど、すべてのサイトで共通の個人情報の扱いを説明しています。",
+);
 
 /** プライバシーポリシーのページ */
 export default function PrivacyPage() {
   return (
-    <LegalPage title="プライバシーポリシー" updated={`制定日：${LEGAL_ESTABLISHED}　改定日：${LEGAL_REVISED}`}>
+    <LegalPage title="プライバシーポリシー" path="/legal/privacy" updated={`制定日：${LEGAL_ESTABLISHED}　改定日：${LEGAL_REVISED}`}>
       <p>
         {OPERATOR_NAME}（以下「運営者」といいます）は、「{SITE_NAME}」（{LEGAL_SCOPE}。以下「本サービス」といいます）における、
         利用者の個人情報の取扱いについて、次のとおりプライバシーポリシーを定めます。

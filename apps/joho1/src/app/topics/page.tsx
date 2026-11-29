@@ -18,7 +18,7 @@ import { pageMetadata } from "@/lib/seo";
 import { practiceSetsFor, topicsWithPage } from "@/lib/topic-pages";
 
 export const metadata = pageMetadata({
-  title: "論点の一覧",
+  title: "情報Ⅰの論点一覧（分野別・重要度順）",
   description: "共通テスト「情報Ⅰ」の論点（配列と添字・箱ひげ図・情報セキュリティなど）を、指導要領の4つの分野ごとに重要度の順に並べました。論点ごとの用語と練習問題へ進めます。",
   path: "/topics",
   withImage: true,

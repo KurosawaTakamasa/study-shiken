@@ -19,7 +19,7 @@ import { Card, PageHeader } from "@/components/ui/Card";
 import { SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
 import { EXAMS, examHref, statusLabel, type ExamEntry } from "@/lib/exams";
 import { formatNewsDate, NEWS } from "@/lib/news";
-import { ARTICLE_LINKS, COMPARE_HEAD, COMPARE_ROWS, FAQ, FEATURES } from "@/lib/home-content";
+import { ARTICLE_LINKS, COMPARE_HEAD, COMPARE_ROWS, COMPARE_TITLE, FAQ, FEATURES } from "@/lib/home-content";
 import { faqJsonLd, ORGANIZATION, publicPage } from "@/lib/seo";
 
 // 題名は layout.tsx の既定の題名、説明・正規の URL・SNS のカードはここで（src/lib/seo.ts）
@@ -32,6 +32,8 @@ export const metadata = publicPage("/", null, TAGLINE);
 const WEBSITE_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  // @id ＝ このデータを、ほかの構造化データから指すための名前（運営者の Organization の "#organization" と同じ書き方）
+  "@id": `${SITE_ORIGIN}/#website`,
   name: SITE_NAME,
   url: `${SITE_ORIGIN}/`,
   inLanguage: "ja",
@@ -176,7 +178,7 @@ export default function Home() {
 
       <section aria-labelledby="home-compare" className="mb-10">
         <h2 id="home-compare" className="mb-3 text-lg font-bold text-navy">
-          2つの試験の比べ方
+          {COMPARE_TITLE}
         </h2>
         <Card>
           {/*

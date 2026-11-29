@@ -12,12 +12,14 @@ import { PageHeader } from "@/components/ui/Card";
 import { SetList } from "@/components/sets/SetList";
 import { MOCK_MINUTES, MOCK_TOTAL } from "@study-shiken/aif-core/exam-plan";
 import { loadSets } from "@/lib/questions.server";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "模擬試験（65問・90分）",
-  description: "AWS 認定 AI プラクティショナーの模擬試験。本番と同じ65問・90分で、分野の配点どおりに出題します。第1回は登録なしで解けます。",
-  alternates: { canonical: "/mock" },
-};
+// 題名・説明・正規の URL・SNS のカード（src/lib/seo.ts の pageMetadata）
+export const metadata = pageMetadata({
+  title: `AWS AI プラクティショナー模擬試験（${MOCK_TOTAL}問・${MOCK_MINUTES}分）`,
+  description: `AWS 認定 AI プラクティショナー（AIF-C01）の無料の模擬試験。本番と同じ${MOCK_TOTAL}問・${MOCK_MINUTES}分で、分野の配点どおりに出題します。全問に解説つきで、第1回は登録なしで解けます。`,
+  path: "/mock",
+});
 
 /** 模擬試験の回の一覧のページ */
 export default function MockPage() {
