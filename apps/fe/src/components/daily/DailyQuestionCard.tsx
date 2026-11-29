@@ -24,6 +24,9 @@ import { dailyMetaText, dailyReasonText, dailyTodayText } from "@/lib/daily-ques
 import { useAuthStatus } from "@/lib/use-auth-status";
 import { useMounted } from "@/lib/use-mounted";
 
+/** 読み込み中に出す説明の文（ログインしているかどうかに関係なく正しいことだけを書く） */
+const DAILY_LOADING_TEXT = "模擬試験の問題から、毎日1問を選んでいます。解き進めると、苦手な分野から選びます。";
+
 /** カードの状態 */
 type State = { kind: "loading" } | { kind: "ready"; res: DailyQuestionResponse } | { kind: "error" };
 
@@ -62,7 +65,19 @@ export function DailyQuestionCard() {
         今日のおすすめ問題
       </h2>
 
-      {state.kind === "loading" && <p className="text-sm text-sub">読み込んでいます…</p>}
+      {/*
+        読み込み中も、読み込んだあとと同じ形（太字の1行と、説明の文）を先に出しておきます（2026-11-29 の表示の速さの点検）。
+        Lighthouse の LCP（いちばん大きな文や画像が出るまでの時間）は、あとから大きな文が出ると、その時刻で測ります。
+        説明の文が問題を受け取ってから初めて出ると、遅いスマホの回線の想定で 4秒あまりかかっていました。
+        同じ大きさの文を先に出しておけば、中身が入れかわっても、表示はすぐに終わったと見なされ、
+        カードの高さも変わらないので、下の部分がずれません（CLS ＝ 表示のずれ）。
+      */}
+      {state.kind === "loading" && (
+        <>
+          <p className="font-bold text-sub">読み込んでいます…</p>
+          <p className="mt-1 text-sm text-sub">{DAILY_LOADING_TEXT}</p>
+        </>
+      )}
 
       {state.kind === "error" && (
         <p className="mb-3 text-sm text-sub">今日のおすすめ問題を読み込めませんでした。解く画面で、もう一度読み込めます。</p>
