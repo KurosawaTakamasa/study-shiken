@@ -6,7 +6,8 @@
   "use client" にしているのは、ログイン状態・選んだ答え・今の問題など、操作のたびに変わる値（状態）を持つためです。
 
   ■ 流れ
-    1. 分野を選ぶ（すべての分野／分野1〜5）→ サーバー（getAifSingle）から最大10問の問題文を受け取る
+    1. 分野（すべての分野／分野1〜5）と出し方（おすすめ順・ランダム・未解答だけ・間違えた問題だけ。2026-11-29）を選ぶ
+       → サーバー（getAifSingle）から最大10問の問題文を受け取る
     2. 選択肢を選んで「解答する」→ サーバー（submitAifSingle）が採点して記録を残し、正解と解説を返す
     3. 「次の問題へ」。10問を解き終えたら、サーバーからもう一度受け取る（解いた結果で、出す順番が変わる）
 
@@ -15,6 +16,7 @@
 */
 
 import { DOMAINS, domainName } from "@study-shiken/aif-core/domains";
+import { SINGLE_ORDERS, type SingleOrder } from "@study-shiken/aif-core/single";
 import type { GradedItem } from "@study-shiken/aif-core/grading";
 import { LABELS, type Label } from "@study-shiken/aif-core/types";
 import { useEffect, useState } from "react";
@@ -29,6 +31,7 @@ import { ExplanationView } from "@/components/ExplanationView";
 export function SingleView() {
   const status = useAuthStatus();
   const [domain, setDomain] = useState<number | null>(null); // 絞り込む分野（null ならすべて）
+  const [order, setOrder] = useState<SingleOrder>("recommended"); // 出し方
   const [batch, setBatch] = useState<SingleBatch | null>(null);
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<Label[]>([]);
@@ -46,11 +49,11 @@ export function SingleView() {
   }
 
   /** サーバーから、次の問題のまとまりを受け取る（分野を変えたとき・まとまりを解き終えたとき） */
-  async function load(d: number | null) {
+  async function load(d: number | null, o: SingleOrder) {
     setBusy(true);
     setError("");
     try {
-      applyBatch(await fetchSingle(d));
+      applyBatch(await fetchSingle(d, o));
     } catch (e) {
       setError(e instanceof Error ? e.message : "問題を読み込めませんでした。");
     } finally {
@@ -118,7 +121,7 @@ export function SingleView() {
       setGraded(null);
       window.scrollTo({ top: 0 });
     } else {
-      void load(domain);
+      void load(domain, order);
     }
   }
 
@@ -137,13 +140,34 @@ export function SingleView() {
           onChange={(e) => {
             const d = e.target.value === "" ? null : Number(e.target.value);
             setDomain(d);
-            void load(d);
+            void load(d, order);
           }}
         >
           <option value="">すべての分野</option>
           {DOMAINS.map((d) => (
             <option key={d.id} value={d.id}>
               分野{d.id}：{d.name}
+            </option>
+          ))}
+        </select>
+        <label htmlFor="single-order" className="text-sm font-bold">
+          出し方
+        </label>
+        <select
+          id="single-order"
+          className="min-h-11 max-w-full rounded-md border border-line bg-white px-3"
+          value={order}
+          disabled={busy}
+          onChange={(e) => {
+            // 選択肢は SINGLE_ORDERS から作っているので、ここに届くのは決まった値だけ（サーバーでも確かめる）
+            const o = e.target.value as SingleOrder;
+            setOrder(o);
+            void load(domain, o);
+          }}
+        >
+          {SINGLE_ORDERS.map((o) => (
+            <option key={o.id} value={o.id}>
+              {o.label}
             </option>
           ))}
         </select>
@@ -160,7 +184,16 @@ export function SingleView() {
         </Notice>
       )}
       {!batch && !error && <p className="text-sub">問題を読み込んでいます…</p>}
-      {batch && !q && <p className="text-sub">この分野の問題はまだありません。</p>}
+      {batch && !q && (
+        <p className="text-sub" data-testid="single-empty">
+          {/* 未解答だけ・間違えた問題だけでは、当てはまる問題がなくなることがあるので、そのときの案内を分ける */}
+          {order === "unanswered"
+            ? "この範囲の問題は、すべて解きました。出し方を変えると、もう一度解けます。"
+            : order === "wrong"
+              ? "この範囲に、前に間違えた問題はありません。"
+              : "この分野の問題はまだありません。"}
+        </p>
+      )}
 
       {q && (
         <Card as="section" aria-labelledby="single-q" data-testid="question">

@@ -131,3 +131,24 @@ test("1問ずつ：分野を選んで解くと、すぐに正解と解説が出�
   await expect(page.getByTestId("single-result")).toHaveCount(0);
   await expect(page.getByTestId("question").locator("p.whitespace-pre-wrap").first()).not.toHaveText(first!);
 });
+
+test("1問ずつ：出し方（ランダム・未解答だけ・間違えた問題だけ）を選べる（2026-11-29）", async ({ page }) => {
+  await login(page, "/single");
+  await expect(page.getByTestId("single-counts")).toBeVisible();
+  const order = page.getByLabel("出し方");
+  await expect(order.locator("option")).toHaveText([
+    "おすすめ順（未解答 → 間違えた → 正解した）",
+    "ランダム",
+    "未解答の問題だけ",
+    "間違えた問題だけ",
+  ]);
+  // 未解答だけ：問題が出る（439問あるので、テスト用の利用者にも未解答の問題が残っている）
+  await order.selectOption("unanswered");
+  await expect(page.getByTestId("question")).toBeVisible();
+  // ランダム：問題が出る
+  await order.selectOption("random");
+  await expect(page.getByTestId("question")).toBeVisible();
+  // 間違えた問題だけ：問題か、「前に間違えた問題はありません」の案内のどちらかが出る
+  await order.selectOption("wrong");
+  await expect(page.getByTestId("question").or(page.getByTestId("single-empty"))).toBeVisible();
+});

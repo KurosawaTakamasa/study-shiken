@@ -177,6 +177,74 @@ export function orderForSingle(
 }
 
 // ---------------------------------------------------------------
+// 出し方（2026-11-29 開発者の依頼「ランダム・未解答・間違えた問題と、どのような問題を解くか選べるように」）
+// ---------------------------------------------------------------
+
+/** 出し方（画面の選択肢と、Lambda が受け取る値）。AWS AI のアプリ（packages/aif-core/src/single.ts）とそろえている */
+export const SINGLE_ORDERS = [
+  { id: "recommended", label: "おすすめ順（未解答 → 間違えた → 正解した）" },
+  { id: "random", label: "ランダム" },
+  { id: "unanswered", label: "未解答の問題だけ" },
+  { id: "wrong", label: "前回間違えた問題だけ" },
+] as const;
+
+/** 出し方の型 */
+export type SingleOrder = (typeof SINGLE_ORDERS)[number]["id"];
+
+/**
+ * 画面から届いた出し方を確かめる（画面から届く値は書き換えられるので、知っている値だけを受け付ける）。
+ *
+ * @param raw 届いた値
+ * @returns 出し方。省略なら "recommended"、知らない値なら null（Lambda はエラーにする）
+ */
+export function parseSingleOrder(raw: unknown): SingleOrder | null {
+  if (raw === null || raw === undefined || raw === "") return "recommended";
+  return SINGLE_ORDERS.some((o) => o.id === raw) ? (raw as SingleOrder) : null;
+}
+
+/**
+ * 並びを、でたらめな順に並べかえた新しい並びを返す（フィッシャー–イェーツのシャッフル）。
+ * 後ろから1つずつ「まだ決まっていない部分のどれか」と入れかえる方法で、どの並びも同じ確率で出ます。
+ *
+ * @param list 元の並び（書き換えない）
+ * @param random 0 以上 1 未満の数を返す関数（ふつうは Math.random。テストでは決まった数を返す関数）
+ * @returns 並べかえた新しい並び
+ */
+export function shuffle<T>(list: readonly T[], random: () => number): T[] {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+/**
+ * おすすめ順の並び（orderForSingle の結果）を、選んだ出し方に合わせて並べかえる・絞る。
+ *
+ * @param ordered orderForSingle の結果
+ * @param order 出し方
+ * @param random ランダムのときに使う関数
+ * @returns 出す順の並び（未解答だけ・間違えただけのときは、当てはまるものだけ）
+ */
+export function applySingleOrder<T extends { progress: QuestionProgress }>(
+  ordered: readonly T[],
+  order: SingleOrder,
+  random: () => number = Math.random,
+): T[] {
+  switch (order) {
+    case "random":
+      return shuffle(ordered, random);
+    case "unanswered":
+      return ordered.filter((x) => x.progress === "unanswered");
+    case "wrong":
+      return ordered.filter((x) => x.progress === "wrong");
+    default:
+      return [...ordered];
+  }
+}
+
+// ---------------------------------------------------------------
 // 間違えた問題の解き直し
 // ---------------------------------------------------------------
 

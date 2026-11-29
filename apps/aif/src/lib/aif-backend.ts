@@ -25,6 +25,7 @@
 import type { AnswerMap, GradedItem, GradedSet } from "@study-shiken/aif-core/grading";
 import type { AifMyStats } from "@study-shiken/aif-core/my-stats";
 import type { Label, PublicQuestion } from "@study-shiken/aif-core/types";
+import type { SingleOrder } from "@study-shiken/aif-core/single";
 import { generateClient } from "aws-amplify/data";
 
 import type { Schema } from "../../../fe/amplify/data/resource";
@@ -148,12 +149,13 @@ export type SingleBatch = {
 };
 
 /**
- * 1問ずつのモードの問題を読む（まだ解いていない → 前に間違えた → 前に正解した、の順に最大10問）。
+ * 1問ずつのモードの問題を読む（最大10問）。
  *
  * @param domain 分野（1〜5）。null ならすべての分野
+ * @param order 出し方（おすすめ順・ランダム・未解答だけ・間違えた問題だけ。packages/aif-core/src/single.ts）
  */
-export async function fetchSingle(domain: number | null): Promise<SingleBatch> {
-  return unwrap<SingleBatch>(await api().queries.getAifSingle({ domain }, { authMode: "userPool" }));
+export async function fetchSingle(domain: number | null, order: SingleOrder = "recommended"): Promise<SingleBatch> {
+  return unwrap<SingleBatch>(await api().queries.getAifSingle({ domain, order }, { authMode: "userPool" }));
 }
 
 /**

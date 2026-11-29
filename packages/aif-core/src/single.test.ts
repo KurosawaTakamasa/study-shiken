@@ -1,7 +1,7 @@
 /* 1問ずつのモードの出す順番（single.ts）の単体テスト */
 import { describe, expect, it } from "vitest";
 
-import { lastResults, pickSingle } from "./single";
+import { lastResults, parseOrder, pickSingle, shuffle } from "./single";
 
 const pool = [
   { id: "q1", domain: 1 as const },
@@ -34,5 +34,37 @@ describe("1問ずつのモード（pickSingle・lastResults）", () => {
   it("分野で絞らないときは全部の分野、数は limit まで", () => {
     expect(pickSingle(pool, [], null, 3).ids).toEqual(["q1", "q2", "q3"]);
     expect(pickSingle(pool, [], null).counts.total).toBe(5);
+  });
+
+  it("出し方：未解答だけ・間違えた問題だけ（内訳の数は範囲全体のまま）（2026-11-29）", () => {
+    expect(pickSingle(pool, history, 1, 10, "unanswered").ids).toEqual(["q4"]);
+    const wrong = pickSingle(pool, history, 1, 10, "wrong");
+    expect(wrong.ids).toEqual(["q2"]);
+    expect(wrong.counts.total).toBe(4);
+  });
+
+  it("出し方：ランダムは、範囲の問題を解いたかどうかに関係なく並べかえる", () => {
+    // random がいつも 0 を返すと、フィッシャー–イェーツでは [q2, q3, q4, q1] になる（手で追える決まった並び）
+    const r = pickSingle(pool, history, 1, 10, "random", () => 0);
+    expect(r.ids).toEqual(["q2", "q3", "q4", "q1"]);
+    expect([...r.ids].sort()).toEqual(["q1", "q2", "q3", "q4"]);
+  });
+});
+
+describe("shuffle・parseOrder", () => {
+  it("shuffle は元の並びを書き換えず、同じ要素を並べかえる", () => {
+    const list = [1, 2, 3, 4, 5];
+    const out = shuffle(list, () => 0.5);
+    expect(list).toEqual([1, 2, 3, 4, 5]);
+    expect([...out].sort()).toEqual(list);
+  });
+
+  it("parseOrder は知っている値だけを受け付け、省略はおすすめ順", () => {
+    expect(parseOrder(undefined)).toBe("recommended");
+    expect(parseOrder(null)).toBe("recommended");
+    expect(parseOrder("random")).toBe("random");
+    expect(parseOrder("wrong")).toBe("wrong");
+    expect(parseOrder("all")).toBeNull();
+    expect(parseOrder(1)).toBeNull();
   });
 });

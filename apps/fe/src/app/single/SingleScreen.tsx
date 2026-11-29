@@ -27,6 +27,7 @@
     解答して submitSingle が採点したあとにだけ、その1問分が届きます（CLAUDE.md の「絶対に守るルール」1）。
 */
 
+import { SINGLE_ORDERS, type SingleOrder } from "../../../shared/single-mode";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
@@ -120,6 +121,7 @@ export function SingleScreen() {
     category: start.category,
     subCategory: start.subCategory,
     difficulty: null,
+    order: "recommended",
   });
   const [queue, setQueue] = useState<QueueItem[]>([]); // 受け取った問題（出す順）
   const [index, setIndex] = useState(0); //               今解いている問題の位置
@@ -144,7 +146,7 @@ export function SingleScreen() {
   useEffect(() => {
     if (!signedIn) return;
     let cancelled = false;
-    fetchSingleQuestions({ category: null, subCategory: null, difficulty: null })
+    fetchSingleQuestions({ category: null, subCategory: null, difficulty: null, order: "recommended" })
       .then((res) => {
         if (cancelled) return;
         setOverview(
@@ -180,6 +182,13 @@ export function SingleScreen() {
           `条件に合う問題 ${res.total} 問（未解答 ${res.counts.unanswered}・前回まちがえた ${res.counts.wrong}・前回正解 ${res.counts.correct}）`,
         );
         if (res.total === 0) setMessage("条件に合う問題がありません。分野や難易度を変えると、問題が見つかるかもしれません。");
+        // 未解答だけ・前回間違えただけでは、条件に合う問題があっても、当てはまるものがないことがある（2026-11-29）
+        else if (res.questions.length === 0)
+          setMessage(
+            f.order === "unanswered"
+              ? "条件に合う問題は、すべて解きました。出し方を変えると、もう一度解けます。"
+              : "条件に合う問題に、前回間違えた問題はありません。",
+          );
       } else {
         const res = await fetchRetryQuestions();
         items = res.questions.map((body) => ({ body, progress: "retry" as const }));
@@ -442,7 +451,7 @@ function FilterForm({
     <Card>
       <form
         aria-label="出題の条件"
-        className="grid gap-4 sm:grid-cols-3"
+        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
         onSubmit={(e) => {
           e.preventDefault(); // フォームの送信でページが読み込み直されないようにする
           onStart();
@@ -506,7 +515,25 @@ function FilterForm({
             ))}
           </select>
         </div>
-        <div className="sm:col-span-3">
+        <div>
+          <label htmlFor="filter-order" className="mb-1 block text-sm font-bold">
+            出し方
+          </label>
+          {/* 2026-11-29 開発者の依頼。ランダム・未解答だけ・前回間違えただけも選べる（サーバーでも値を確かめる） */}
+          <select
+            id="filter-order"
+            className={selectClass}
+            value={value.order}
+            onChange={(e) => onChange({ ...value, order: e.target.value as SingleOrder })}
+          >
+            {SINGLE_ORDERS.map((o) => (
+              <option key={o.id} value={o.id}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="sm:col-span-2 lg:col-span-4">
           <Button type="submit" size="lg" className="w-full sm:w-auto">
             開始する
           </Button>

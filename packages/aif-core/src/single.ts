@@ -8,6 +8,12 @@
     2. 最後に解いたときに間違えた問題
     3. 最後に解いたときに正解した問題（古く解いたものから）
   同じグループの中は、問題の ID の順にします（毎回同じ順になり、テストで確かめやすいため）。
+
+  ■ 出し方を選べるようにした（2026-11-29 開発者の依頼）
+    上の順番は「おすすめ順」です。ほかに、次の出し方も選べます（SingleOrder）。
+      ランダム       … 範囲の問題から、でたらめな順に選ぶ（解いたかどうかに関係なく）
+      未解答だけ     … まだ解いたことのない問題だけ
+      間違えた問題だけ … 最後に解いたときに間違えた問題だけ
   「最後に解いたとき」は、模擬試験・練習・1問ずつのどこで解いた記録も使います（AifAnswerHistory）。
 
   DB に触れない純粋な関数なので、single.test.ts で単体テストしています。
@@ -17,6 +23,49 @@ import type { DomainId } from "./types";
 
 /** 1問ずつのモードで、一度に返す問題の数 */
 export const SINGLE_BATCH = 10;
+
+/** 出し方（画面の選択肢と、Lambda が受け取る値） */
+export const SINGLE_ORDERS = [
+  { id: "recommended", label: "おすすめ順（未解答 → 間違えた → 正解した）" },
+  { id: "random", label: "ランダム" },
+  { id: "unanswered", label: "未解答の問題だけ" },
+  { id: "wrong", label: "間違えた問題だけ" },
+] as const;
+
+/** 出し方の型（"recommended" | "random" | "unanswered" | "wrong"） */
+export type SingleOrder = (typeof SINGLE_ORDERS)[number]["id"];
+
+/**
+ * 画面から届いた出し方を確かめる。
+ *
+ * 画面から届く値は、だれでも書き換えられるので、知っている値だけを受け付けます。
+ *
+ * @param raw 届いた値（省略なら null や undefined）
+ * @returns 出し方。省略なら "recommended"。知らない値なら null（Lambda はエラーにする）
+ */
+export function parseOrder(raw: unknown): SingleOrder | null {
+  if (raw === null || raw === undefined || raw === "") return "recommended";
+  return SINGLE_ORDERS.some((o) => o.id === raw) ? (raw as SingleOrder) : null;
+}
+
+/**
+ * 並びを、でたらめな順に並べかえた新しい並びを返す（フィッシャー–イェーツのシャッフル）。
+ *
+ * 後ろから1つずつ、「まだ決まっていない部分のどれか」と入れかえていく方法で、どの並びも同じ確率で出ます。
+ * （sort に random を渡す書き方は、並びにかたよりが出るので使いません。）
+ *
+ * @param list 元の並び（書き換えない）
+ * @param random 0 以上 1 未満の数を返す関数（ふつうは Math.random。テストでは決まった数を返す関数を渡す）
+ * @returns 並べかえた新しい並び
+ */
+export function shuffle<T>(list: readonly T[], random: () => number): T[] {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
 
 /** 解答の記録（集計に使う項目だけ） */
 export type HistoryRow = { questionId: string; correct: boolean; answeredAt: string };
@@ -49,6 +98,8 @@ export type SingleCounts = { total: number; unanswered: number; wrong: number; c
  * @param history 本人の解答の記録
  * @param domain 分野で絞るなら分野の番号。null ならすべての分野
  * @param limit 返す数（ふつうは SINGLE_BATCH）
+ * @param order 出し方（省略ならおすすめ順）
+ * @param random ランダムのときに使う、0 以上 1 未満の数を返す関数（テストでは決まった数を返す関数を渡す）
  * @returns 出す問題の ID の並びと、絞り込んだ範囲の問題の数の内訳
  */
 export function pickSingle(
@@ -56,6 +107,8 @@ export function pickSingle(
   history: readonly HistoryRow[],
   domain: DomainId | null,
   limit: number = SINGLE_BATCH,
+  order: SingleOrder = "recommended",
+  random: () => number = Math.random,
 ): { ids: string[]; counts: SingleCounts } {
   const last = lastResults(history);
   const inScope = pool.filter((q) => domain === null || q.domain === domain).map((q) => q.id).sort();
@@ -65,8 +118,17 @@ export function pickSingle(
   const correct = inScope
     .filter((id) => last.get(id)?.correct === true)
     .sort((a, b) => last.get(a)!.answeredAt.localeCompare(last.get(b)!.answeredAt) || a.localeCompare(b));
+  // 出し方ごとの並び（内訳の数は、どの出し方でも範囲全体のものを返す）
+  const ordered =
+    order === "random"
+      ? shuffle(inScope, random)
+      : order === "unanswered"
+        ? unanswered
+        : order === "wrong"
+          ? wrong
+          : [...unanswered, ...wrong, ...correct];
   return {
-    ids: [...unanswered, ...wrong, ...correct].slice(0, limit),
+    ids: ordered.slice(0, limit),
     counts: { total: inScope.length, unanswered: unanswered.length, wrong: wrong.length, correct: correct.length },
   };
 }

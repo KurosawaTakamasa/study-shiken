@@ -137,6 +137,27 @@ test("1問ずつ（ログインした利用者）：絞り込んで解答する�
   await expect(page.getByTestId("single-overview")).toContainText("解き直す問題");
 });
 
+test("1問ずつ（ログインした利用者）：出し方（ランダム・未解答だけ・前回間違えただけ）を選べる（2026-11-29）", async ({ page }) => {
+  await login(page, member, "/single");
+  await expect(page.getByTestId("single-overview")).toContainText("全部で");
+  const order = page.getByLabel("出し方", { exact: true });
+  await expect(order.locator("option")).toHaveText([
+    "おすすめ順（未解答 → 間違えた → 正解した）",
+    "ランダム",
+    "未解答の問題だけ",
+    "前回間違えた問題だけ",
+  ]);
+  for (const label of ["ランダム", "未解答の問題だけ"]) {
+    await order.selectOption({ label });
+    await page.getByRole("button", { name: "開始する" }).click();
+    await expect(page.getByTestId("single-overview")).toContainText("条件に合う問題");
+    await expect(page.getByRole("button", { name: "解答する" })).toBeVisible();
+    // 解き始めると条件のフォームは隠れるので、ページを開き直して選び直す
+    await page.goto("/single");
+    await expect(page.getByTestId("single-overview")).toContainText("全部で");
+  }
+});
+
 test.describe("スマホ幅（375px）", () => {
   test.use({ viewport: { width: 375, height: 740 } });
 

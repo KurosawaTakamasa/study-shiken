@@ -6,11 +6,14 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  applySingleOrder,
   matchesFilter,
   orderForSingle,
   parseFilter,
+  parseSingleOrder,
   retryQuestionIds,
   rowsToOvercome,
+  shuffle,
   type HistoryRow,
   type QuestionMeta,
 } from "./single-mode";
@@ -139,5 +142,37 @@ describe("retryQuestionIds・rowsToOvercome（解き直しと克服済み）", (
     const other = row("alg-0002", false, 4);
     const ok = row("alg-0001", true, 5);
     expect(rowsToOvercome([a, b, done, other, ok], "alg-0001")).toEqual([a.id, b.id]);
+  });
+});
+
+// ---------------------------------------------------------------
+// 出し方（2026-11-29）
+// ---------------------------------------------------------------
+describe("出し方（parseSingleOrder・applySingleOrder・shuffle）", () => {
+  const ordered = [
+    { id: "a", progress: "unanswered" as const },
+    { id: "b", progress: "wrong" as const },
+    { id: "c", progress: "correct" as const },
+    { id: "d", progress: "unanswered" as const },
+  ];
+
+  it("知っている出し方だけを受け付け、省略はおすすめ順", () => {
+    expect(parseSingleOrder(undefined)).toBe("recommended");
+    expect(parseSingleOrder("random")).toBe("random");
+    expect(parseSingleOrder("unanswered")).toBe("unanswered");
+    expect(parseSingleOrder("everything")).toBeNull();
+  });
+
+  it("おすすめ順はそのまま、未解答だけ・前回間違えただけは絞る", () => {
+    expect(applySingleOrder(ordered, "recommended").map((x) => x.id)).toEqual(["a", "b", "c", "d"]);
+    expect(applySingleOrder(ordered, "unanswered").map((x) => x.id)).toEqual(["a", "d"]);
+    expect(applySingleOrder(ordered, "wrong").map((x) => x.id)).toEqual(["b"]);
+  });
+
+  it("ランダムは同じ問題を並べかえ、元の並びは書き換えない", () => {
+    // random がいつも 0 を返すと [b, c, d, a]（手で追える決まった並び）
+    expect(applySingleOrder(ordered, "random", () => 0).map((x) => x.id)).toEqual(["b", "c", "d", "a"]);
+    expect(ordered.map((x) => x.id)).toEqual(["a", "b", "c", "d"]);
+    expect(shuffle([1, 2, 3], () => 0.99).sort()).toEqual([1, 2, 3]);
   });
 });

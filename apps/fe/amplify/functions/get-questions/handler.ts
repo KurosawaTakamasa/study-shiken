@@ -3,7 +3,8 @@
   Lambda getQuestions：1問ずつモードの問題を返す（ログインした人）
   ================================================================
   だれが呼べるか：ログインしている人（解答の記録を本人に結びつけるため、ゲストは使えない）
-  受け取るもの：絞り込みの条件（分野・細かい分野・難易度。どれも省略できる）
+  受け取るもの：絞り込みの条件（分野・細かい分野・難易度。どれも省略できる）と、出し方（order。2026-11-29。
+    recommended＝おすすめ順・random＝ランダム・unanswered＝未解答だけ・wrong＝前回まちがえた問題だけ。省略はおすすめ順）
   返すもの：
     total     … 条件に合う問題の数
     counts    … そのうち、未解答・前回まちがえた・前回正解した の数
@@ -19,7 +20,14 @@
     確認するのは「ログインしているかどうか」だけです。
 */
 
-import { orderForSingle, parseFilter, matchesFilter, SINGLE_BATCH_SIZE } from "../../../shared/single-mode";
+import {
+  applySingleOrder,
+  orderForSingle,
+  parseFilter,
+  parseSingleOrder,
+  matchesFilter,
+  SINGLE_BATCH_SIZE,
+} from "../../../shared/single-mode";
 import type { Schema } from "../../data/resource";
 import { getBodies, listHistory, listQuestionMetas } from "../_lib/db";
 import { requireSub } from "../_lib/identity";
@@ -35,13 +43,16 @@ export const handler: Schema["getQuestions"]["functionHandler"] = async (event) 
     difficulty: event.arguments.difficulty,
   });
 
+  const howToOrder = parseSingleOrder(event.arguments.order);
+  if (howToOrder === null) throw new Error("出し方の指定が正しくありません");
   const [metas, history] = await Promise.all([listQuestionMetas(), listHistory(sub)]);
   const order = orderForSingle(
     metas.filter((q) => matchesFilter(q, filter)),
     history,
   );
 
-  const first = order.slice(0, SINGLE_BATCH_SIZE);
+  // 数（total・counts）は条件に合う問題全体のまま、出す問題だけを出し方に合わせる
+  const first = applySingleOrder(order, howToOrder).slice(0, SINGLE_BATCH_SIZE);
   const bodies = await getBodies(first.map((x) => x.id));
 
   return {

@@ -495,10 +495,10 @@ const schema = a.schema({
     1問ずつモード・解き直し（M3）。解答の記録を本人に結びつけるので、ログインユーザーだけが使える
   */
 
-  /** 1問ずつモードの問題（分野・細かい分野・難易度で絞る。どれも省略できる） */
+  /** 1問ずつモードの問題（分野・細かい分野・難易度で絞る。どれも省略できる。order は出し方。2026-11-29） */
   getQuestions: a
     .query()
-    .arguments({ category: a.string(), subCategory: a.string(), difficulty: a.integer() })
+    .arguments({ category: a.string(), subCategory: a.string(), difficulty: a.integer(), order: a.string() })
     .returns(a.json())
     .handler(a.handler.function(getQuestions))
     .authorization((allow) => [allow.authenticated()]),
@@ -714,10 +714,13 @@ const schema = a.schema({
     .handler(a.handler.function(getAifReview))
     .authorization((allow) => [allow.authenticated()]),
 
-  /** AWS AI の1問ずつのモードの問題（分野で絞れる。正解・解説は返さない） */
+  /**
+   * AWS AI の1問ずつのモードの問題（分野で絞れる。正解・解説は返さない）。
+   * order は出し方（recommended・random・unanswered・wrong。省略はおすすめ順。2026-11-29）
+   */
   getAifSingle: a
     .query()
-    .arguments({ domain: a.integer() })
+    .arguments({ domain: a.integer(), order: a.string() })
     .returns(a.json())
     .handler(a.handler.function(getAifSingle))
     .authorization((allow) => [allow.authenticated()]),

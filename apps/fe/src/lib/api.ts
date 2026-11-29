@@ -15,6 +15,7 @@
     parseJson で、文字列ならオブジェクトに直してから使います。
 */
 
+import type { SingleOrder } from "../../shared/single-mode";
 import { fetchAuthSession } from "aws-amplify/auth";
 import { generateClient } from "aws-amplify/data";
 
@@ -232,11 +233,12 @@ export async function listMyAttempts(): Promise<MyAttempt[]> {
 // 1問ずつモード・間違えた問題の解き直し（M3。ログインユーザーのみ）
 // ---------------------------------------------------------------
 
-/** 1問ずつモードの絞り込みの条件（null は「すべて」） */
+/** 1問ずつモードの絞り込みの条件（null は「すべて」）と、出し方（2026-11-29。shared/single-mode.ts の SINGLE_ORDERS） */
 export type SingleFilter = {
   category: Category | null;
   subCategory: SubCategory | null;
   difficulty: Difficulty | null;
+  order: SingleOrder;
 };
 
 /** Lambda getQuestions の返り値 */
