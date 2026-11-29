@@ -27,6 +27,7 @@ import {
   type ScanCommandOutput,
 } from "@aws-sdk/lib-dynamodb";
 
+import type { ExamMode } from "../../../shared/grading";
 import type { HistoryRow, QuestionMeta } from "../../../shared/single-mode";
 import type { Choice, QuestionBody, QuestionKey } from "../../../shared/types/question";
 
@@ -66,6 +67,103 @@ export type ExamSetItem = {
 export async function getExamSet(setId: string): Promise<ExamSetItem | undefined> {
   const res = await ddb.send(new GetCommand({ TableName: tableName("TABLE_EXAM_SET"), Key: { id: setId } }));
   return res.Item as ExamSetItem | undefined;
+}
+
+/**
+ * 模擬試験の回の ID と名前だけを、第1回から順に読む（入口のマイページの「次にやること」で、まだ受けていない回を選ぶため）。
+ *
+ * セットは50件ほどなので Scan（テーブルを端から端まで読む命令）で読み、模擬試験だけを残します。
+ * 問題の ID の一覧（questionIds）は要らないので取り出しません（Lambda に届くデータを小さくするため）。
+ * mode・number は DynamoDB の予約語なので、#名前 で書きます（listOwnAttempts の説明と同じ）。
+ *
+ * @returns 模擬試験の回（第1回から）
+ */
+export async function listMockSetRefs(): Promise<{ id: string; title: string }[]> {
+  const sets: Pick<ExamSetItem, "id" | "mode" | "number" | "title">[] = [];
+  let startKey: ScanCommandOutput["LastEvaluatedKey"];
+  do {
+    const res: ScanCommandOutput = await ddb.send(
+      new ScanCommand({
+        TableName: tableName("TABLE_EXAM_SET"),
+        ProjectionExpression: "#id, #mode, #number, #title",
+        ExpressionAttributeNames: { "#id": "id", "#mode": "mode", "#number": "number", "#title": "title" },
+        ExclusiveStartKey: startKey,
+      }),
+    );
+    for (const item of res.Items ?? []) sets.push(item as Pick<ExamSetItem, "id" | "mode" | "number" | "title">);
+    startKey = res.LastEvaluatedKey;
+  } while (startKey);
+  // Scan の順番は決まっていないので、第1回から並べ直す
+  return sets
+    .filter((s) => s.mode === "mock")
+    .sort((a, b) => a.number - b.number)
+    .map((s) => ({ id: s.id, title: s.title }));
+}
+
+/** DynamoDB に保存されている受験（Attempt）のうち、マイページで読む項目 */
+export type AttemptItem = {
+  id: string;
+  setId: string;
+  mode: ExamMode;
+  correctCount: number;
+  total: number;
+  score?: number | null; // 模擬試験の得点（練習は入っていない）
+  durationSec: number;
+  submittedAt: string;
+};
+
+/**
+ * Attempt の「userId ＋ submittedAt」の GSI の名前。
+ * GSI（グローバルセカンダリインデックス）＝ id 以外の項目で検索できるようにする、テーブルの索引。
+ * 名前は Amplify が data/resource.ts の secondaryIndexes から自動で付けたもの。
+ * この索引への Query の権限は、amplify/backend.ts で、使う関数（getMyStats・getPortalOverview）にだけ付けています。
+ */
+const ATTEMPT_BY_USER_INDEX = "attemptsByUserIdAndSubmittedAt";
+
+/**
+ * 本人の受験をすべて、新しい順に読む（基本情報のマイページ getMyStats と、入口のマイページ getPortalOverview で使う）。
+ *
+ * GSI で userId を指定して Query します。ScanIndexForward: false は「並べ替えのキー（submittedAt）の
+ * 大きい順＝新しい順」に読む指定です。Query は1回で読める量に上限（1MB）があるので、
+ * 続き（LastEvaluatedKey）がなくなるまでくり返します（ページ送り）。
+ *
+ * @param sub 本人の sub（event.identity から取り出したもの。画面から届いた値は使わない）
+ * @returns 受験の一覧（新しい順）
+ */
+export async function listOwnAttempts(sub: string): Promise<AttemptItem[]> {
+  const items: AttemptItem[] = [];
+  let startKey: QueryCommandOutput["LastEvaluatedKey"];
+  do {
+    const res: QueryCommandOutput = await ddb.send(
+      new QueryCommand({
+        TableName: tableName("TABLE_ATTEMPT"),
+        IndexName: ATTEMPT_BY_USER_INDEX,
+        KeyConditionExpression: "userId = :sub",
+        ExpressionAttributeValues: { ":sub": sub },
+        ScanIndexForward: false,
+        /*
+          必要な項目だけを取り出す。mode・total などは DynamoDB の「予約語」（命令の中で特別な意味を持つ言葉）
+          に当たるため、そのまま書くとエラーになります。#名前 と書いて、ExpressionAttributeNames で
+          本当の項目名に置き換えます（予約語かどうかを気にしなくてよいように、すべて置き換えています）。
+        */
+        ProjectionExpression: "#id, #setId, #mode, #correctCount, #total, #score, #durationSec, #submittedAt",
+        ExpressionAttributeNames: {
+          "#id": "id",
+          "#setId": "setId",
+          "#mode": "mode",
+          "#correctCount": "correctCount",
+          "#total": "total",
+          "#score": "score",
+          "#durationSec": "durationSec",
+          "#submittedAt": "submittedAt",
+        },
+        ExclusiveStartKey: startKey,
+      }),
+    );
+    for (const item of res.Items ?? []) items.push(item as AttemptItem);
+    startKey = res.LastEvaluatedKey;
+  } while (startKey);
+  return items;
 }
 
 /**

@@ -57,6 +57,8 @@ import { getAifResume } from "../functions/aif-get-resume/resource";
 import { getAifReview } from "../functions/aif-get-review/resource";
 import { getAifSingle } from "../functions/aif-get-single/resource";
 import { submitAifSingle } from "../functions/aif-submit-single/resource";
+// 入口（study-shiken.com）のマイページの Lambda（2026-11-29。docs/spec/10-multi-exam.md 9-11）
+import { getPortalOverview } from "../functions/portal-get-overview/resource";
 
 /** API の操作をすべて止める（画面からは読むことも書くこともできない） */
 const NO_CLIENT_ACCESS = ["queries", "mutations", "subscriptions"] as const;
@@ -738,6 +740,16 @@ const schema = a.schema({
     .query()
     .returns(a.json())
     .handler(a.handler.function(getAifMyStats))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /**
+   * 入口（study-shiken.com）のマイページ：試験ごとの受験の数・最近の正答率・合格の目安・苦手な分野・次にやることと、
+   * 連続学習日数（試験をまたいで1つ）。本人の分だけ（だれの分かは Lambda が sub で決める）。返す形は shared/portal-overview.ts
+   */
+  getPortalOverview: a
+    .query()
+    .returns(a.json())
+    .handler(a.handler.function(getPortalOverview))
     .authorization((allow) => [allow.authenticated()]),
 });
 

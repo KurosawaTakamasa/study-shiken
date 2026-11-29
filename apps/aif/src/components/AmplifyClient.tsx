@@ -30,6 +30,7 @@
     片方を直すときは、もう片方も同じように直してください（まとめるかどうかは、あとで決める）。
 */
 
+import { setupSharedAuthCookie } from "@study-shiken/ui/auth-cookie";
 import { Amplify } from "aws-amplify";
 import type { ReactNode } from "react";
 
@@ -41,6 +42,12 @@ import outputs from "../../amplify_outputs.json";
   （サーバーコンポーネント）からログイン状態を読むときに必要になるので、最初から有効にしておく
 */
 Amplify.configure(outputs, { ssr: true });
+/*
+  ログインの記録（cookie）を、スタディしけんのサイトどうしで共有する（2026-11-29。docs/spec/10-multi-exam.md 9-11）。
+  本番（*.study-shiken.com）のときだけ cookie の Domain を .study-shiken.com にして、入口・基本情報・AWS AI の
+  どこでログインしても、ほかのサイトでもログインしたままにします。dev や手元では何もしません（packages/ui/src/auth-cookie.ts の説明）。
+*/
+setupSharedAuthCookie();
 
 /**
  * 子の部品（画面全体）をそのまま表示する。

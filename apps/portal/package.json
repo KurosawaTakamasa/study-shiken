@@ -9,13 +9,16 @@
     "start": "next start -p 3002",
     "lint": "eslint",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "outputs:sandbox": "cp ../fe/amplify_outputs.json ./amplify_outputs.json"
   },
   "dependencies": {
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "@study-shiken/ui": "*"
+    "@study-shiken/ui": "*",
+    "aws-amplify": "^6.22.2",
+    "@aws-amplify/ui-react": "^6.15.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.0",

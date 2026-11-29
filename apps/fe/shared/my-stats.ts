@@ -5,6 +5,7 @@
   docs/spec/03-features.md 4-2・4-3。DB や画面に触れない純粋な関数なので、my-stats.test.ts で単体テストしています。
 
     tallyAnswers     … 解答の記録から、細かい分野別・難易度別の正答率を出す（苦手が一目で分かるように）
+    isWeak           … その分野が「苦手」か（マイページの ▲苦手 の印と、「次にやること」の苦手な分野）
     wrongQuestions   … 間違えた問題の一覧（克服済みかどうかつき）
     examCountdown    … 受験日まであと何日か（日本の日付で数える）
     parseExamDate    … 画面から届いた受験日の形を確かめる
@@ -58,6 +59,29 @@ export function tallyAnswers(
       .sort((a, b) => a.rate - b.rate || b.total - a.total || a.key.localeCompare(b.key));
 
   return { bySubCategory: toSorted(sub), byDifficulty: toSorted(diff) };
+}
+
+/*
+  「苦手」の印を付ける条件。
+  正答率だけで決めると、1問解いて1問まちがえただけ（0%）でも「苦手」になってしまいます。
+  たまたまの1問で決めつけないように、ある程度の数（5問以上）を解いたものだけを対象にします。
+  （2026-11-29 に src/components/mypage/WeaknessTable.tsx から移しました。入口のマイページの Lambda
+  getPortalOverview も同じ条件を使うため、画面とサーバーの両方から読める shared/ に置きます）
+*/
+/** 「苦手」とみなす正答率（これ未満）。科目Bの合格ライン（6割）に合わせる */
+export const WEAK_RATE = 0.6;
+/** 「苦手」と判断するのに必要な、解いた問題の数（これ以上） */
+export const WEAK_MIN_TOTAL = 5;
+
+/**
+ * その成績が「苦手」かどうか。
+ *
+ * @param s 1つの分野（または難易度）の成績
+ * @returns 正答率が60%未満で、かつ5問以上解いていれば true
+ * （マイページの「次にやること」で、勧める苦手な分野を選ぶのにも使う。印と勧める分野がずれないように）
+ */
+export function isWeak(s: CategoryStat<string>): boolean {
+  return s.total >= WEAK_MIN_TOTAL && s.rate < WEAK_RATE;
 }
 
 // ---------------------------------------------------------------

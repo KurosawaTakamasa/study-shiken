@@ -53,6 +53,7 @@ import { getAifResume } from "./functions/aif-get-resume/resource";
 import { getAifReview } from "./functions/aif-get-review/resource";
 import { getAifSingle } from "./functions/aif-get-single/resource";
 import { submitAifSingle } from "./functions/aif-submit-single/resource";
+import { getPortalOverview } from "./functions/portal-get-overview/resource";
 
 const backend = defineBackend({
   auth,
@@ -85,6 +86,7 @@ const backend = defineBackend({
   getAifReview,
   getAifSingle,
   submitAifSingle,
+  getPortalOverview,
 });
 
 /** データモデルのテーブル（モデルの名前 → テーブル） */
@@ -212,6 +214,26 @@ const ACCESS: [typeof backend.getSet, Access][] = [
   [backend.getAifSingle, { read: ["TABLE_AIF_ANSWER_HISTORY"], write: [] }],
   [backend.submitAifSingle, { read: [], write: ["TABLE_AIF_ANSWER_HISTORY", "TABLE_USER_STATS"] }],
   /*
+    入口のマイページ（2026-11-29。10-multi-exam.md 9-11）。基本情報と AWS AI の本人の記録・連続学習日数を読むだけで、何も書かない。
+    基本情報の問題（Question）は細かい分野を出すため、セット（ExamSet）は「まだ受けていない模擬試験」を選ぶために読む。
+    正解・解説（QuestionKey）は読めない。索引への Query は下で付ける（AnswerHistory の分は ACCESS から自動で付く）
+  */
+  [
+    backend.getPortalOverview,
+    {
+      read: [
+        "TABLE_ATTEMPT",
+        "TABLE_ANSWER_HISTORY",
+        "TABLE_QUESTION",
+        "TABLE_EXAM_SET",
+        "TABLE_USER_STATS",
+        "TABLE_AIF_ATTEMPT",
+        "TABLE_AIF_ANSWER_HISTORY",
+      ],
+      write: [],
+    },
+  ],
+  /*
     退会（M6）。本人のデータを消すので、利用者のデータのテーブルすべてに読み書き（消す・書き換える）の権限が要る。
     問題・正解・セットのテーブル（Question・QuestionKey・ExamSet）は読めない（退会には不要なため）。
     2026-11-10 開発者の了承済み（下の索引への Query・Cognito の AdminDeleteUser も同じ）
@@ -274,6 +296,25 @@ const appOrigins =
 // snsDailyPost（M1.5）は、投稿に付けるリンクと、問題の画像を取ってくる URL に、先頭のものを使う
 for (const fn of [backend.createReport, backend.snsDailyPost]) {
   fn.addEnvironment("APP_ORIGINS", appOrigins.join(","));
+}
+
+/*
+  ■ 入口のマイページの「次にやること」のリンクの先（環境変数 FE_ORIGIN・AIF_ORIGIN。2026-11-29）
+    getPortalOverview は、基本情報・AWS AI のサイトのページへの絶対 URL を返します。
+    sandbox や dev で試すときに本番のサイトへ飛んでしまうと、ログインも記録も別の環境のものになり、確かめられないので、
+    環境ごとに開くサイトを変えます。
+      sandbox … 手元の開発サーバー（基本情報 http://localhost:3000、AWS AI http://localhost:3001。各 package.json の dev）
+      dev     … dev ブランチのサブドメイン（dev-fe・dev-aif.study-shiken.com。9-11 でログインの共有を試すため）
+      それ以外（main など）… 渡さない。Lambda の中の既定の値（本番の URL）を使う
+*/
+const portalLinkOrigins =
+  backendType === "sandbox"
+    ? { FE_ORIGIN: "http://localhost:3000", AIF_ORIGIN: "http://localhost:3001" }
+    : backendType === "branch" && backendName === "dev"
+      ? { FE_ORIGIN: "https://dev-fe.study-shiken.com", AIF_ORIGIN: "https://dev-aif.study-shiken.com" }
+      : null;
+if (portalLinkOrigins) {
+  for (const [name, value] of Object.entries(portalLinkOrigins)) backend.getPortalOverview.addEnvironment(name, value);
 }
 
 /*
@@ -358,6 +399,21 @@ const aifIndexQuery: [typeof backend.getAifResume, string][] = [
 for (const [fn, arn] of aifIndexQuery) {
   fn.resources.lambda.addToRolePolicy(new PolicyStatement({ actions: ["dynamodb:Query"], resources: [arn] }));
 }
+/*
+  入口のマイページ（getPortalOverview）は、本人の基本情報の受験（Attempt の userId＋submittedAt の索引）と、
+  AWS AI の受験・解答の記録（AifAttempt・AifAnswerHistory の userId の索引）を検索する。使う3つの索引への Query だけを許可する。
+  基本情報の解答の記録（AnswerHistory）の索引は、下のくり返しで ACCESS から自動で付く
+*/
+backend.getPortalOverview.resources.lambda.addToRolePolicy(
+  new PolicyStatement({
+    actions: ["dynamodb:Query"],
+    resources: [
+      ATTEMPT_BY_USER_INDEX_ARN,
+      `${tables.AifAttempt.tableArn}/index/${USER_ID_INDEX.AifAttempt}`,
+      `${tables.AifAnswerHistory.tableArn}/index/${USER_ID_INDEX.AifAnswerHistory}`,
+    ],
+  }),
+);
 
 /*
   ■ 学習日記（M15）の索引（GSI）を使った検索の権限

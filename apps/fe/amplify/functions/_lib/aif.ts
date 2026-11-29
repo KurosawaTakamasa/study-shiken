@@ -46,6 +46,16 @@ export function getAifSet(setId: unknown): AifSet | null {
 }
 
 /**
+ * すべての回の、ID・種類・分野・番号・名前（入口のマイページの「次にやること」で、まだ受けていない回を選ぶため）。
+ * 問題の ID の一覧（questionIds）は返しません（使わないものは渡さない）。
+ *
+ * @returns 回の一覧（同梱したファイルの順）
+ */
+export function allAifSetRefs(): Pick<AifSet, "id" | "mode" | "domain" | "number" | "title">[] {
+  return pool.sets.map((s) => ({ id: s.id, mode: s.mode, domain: s.domain, number: s.number, title: s.title }));
+}
+
+/**
  * 回の問題を、出す順に返す（正解・解説を含む。採点するときだけ使う）。
  *
  * @param set 回

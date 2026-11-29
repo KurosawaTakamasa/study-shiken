@@ -8,10 +8,12 @@
     "./Card": "./src/Card.tsx",
     "./OfflineNotice": "./src/OfflineNotice.tsx",
     "./ServiceWorkerRegister": "./src/ServiceWorkerRegister.tsx",
-    "./pwa": "./src/pwa.ts"
+    "./pwa": "./src/pwa.ts",
+    "./auth-cookie": "./src/auth-cookie.ts"
   },
   "peerDependencies": {
     "next": "*",
-    "react": "*"
+    "react": "*",
+    "aws-amplify": "*"
   }
 }

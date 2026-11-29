@@ -22,36 +22,15 @@
     付けていません（amplify/backend.ts）。
 */
 
-import type { QueryCommandOutput, ScanCommandOutput } from "@aws-sdk/lib-dynamodb";
-import { QueryCommand, ScanCommand } from "@aws-sdk/lib-dynamodb";
+import type { ScanCommandOutput } from "@aws-sdk/lib-dynamodb";
+import { ScanCommand } from "@aws-sdk/lib-dynamodb";
 
-import type { ExamMode } from "../../../shared/grading";
 import { tallyAnswers, wrongQuestions } from "../../../shared/my-stats";
 import type { QuestionMeta } from "../../../shared/single-mode";
 import type { AttemptRow, MyStats } from "../../../shared/types/mypage";
 import type { Schema } from "../../data/resource";
-import { ddb, getExamSet, listHistory, tableName } from "../_lib/db";
+import { ddb, getExamSet, listHistory, listOwnAttempts, tableName } from "../_lib/db";
 import { requireSub } from "../_lib/identity";
-
-/**
- * Attempt の「userId ＋ submittedAt」の GSI の名前。
- * GSI（グローバルセカンダリインデックス）＝ id 以外の項目で検索できるようにする、テーブルの索引。
- * 名前は Amplify が data/resource.ts の secondaryIndexes から自動で付けたもの。
- * この索引への Query の権限は、amplify/backend.ts で付けています。
- */
-const ATTEMPT_BY_USER_INDEX = "attemptsByUserIdAndSubmittedAt";
-
-/** DynamoDB に保存されている受験（Attempt）のうち、この関数で読む項目 */
-type AttemptItem = {
-  id: string;
-  setId: string;
-  mode: ExamMode;
-  correctCount: number;
-  total: number;
-  score?: number | null;
-  durationSec: number;
-  submittedAt: string;
-};
 
 export const handler: Schema["getMyStats"]["functionHandler"] = async (event) => {
   // 本人の sub を取り出す（ゲストならここでエラー）。画面から届く値ではなく、AppSync が入れた値を使う
@@ -78,47 +57,14 @@ export const handler: Schema["getMyStats"]["functionHandler"] = async (event) =>
 /**
  * 本人の受験をすべて、新しい順に読み、画面に出す形（AttemptRow）にする。
  *
- * GSI で userId を指定して Query します。ScanIndexForward: false は「並べ替えのキー（submittedAt）の
- * 大きい順＝新しい順」に読む指定です。Query は1回で読める量に上限（1MB）があるので、
- * 続き（LastEvaluatedKey）がなくなるまでくり返します（ページ送り）。
+ * 読むのは _lib/db.ts の listOwnAttempts（入口のマイページの getPortalOverview と同じ関数）です。
+ * そこにセット名（title）を付けて、画面に出す形にします。
  *
  * @param sub 本人の sub（event.identity から取り出したもの）
  * @returns 受験の一覧（新しい順）
  */
 async function listAttemptRows(sub: string): Promise<AttemptRow[]> {
-  const items: AttemptItem[] = [];
-  let startKey: QueryCommandOutput["LastEvaluatedKey"];
-  do {
-    const res: QueryCommandOutput = await ddb.send(
-      new QueryCommand({
-        TableName: tableName("TABLE_ATTEMPT"),
-        IndexName: ATTEMPT_BY_USER_INDEX,
-        KeyConditionExpression: "userId = :sub",
-        ExpressionAttributeValues: { ":sub": sub },
-        ScanIndexForward: false,
-        /*
-          必要な項目だけを取り出す。mode・total などは DynamoDB の「予約語」（命令の中で特別な意味を持つ言葉）
-          に当たるため、そのまま書くとエラーになります。#名前 と書いて、ExpressionAttributeNames で
-          本当の項目名に置き換えます（予約語かどうかを気にしなくてよいように、すべて置き換えています）。
-        */
-        ProjectionExpression: "#id, #setId, #mode, #correctCount, #total, #score, #durationSec, #submittedAt",
-        ExpressionAttributeNames: {
-          "#id": "id",
-          "#setId": "setId",
-          "#mode": "mode",
-          "#correctCount": "correctCount",
-          "#total": "total",
-          "#score": "score",
-          "#durationSec": "durationSec",
-          "#submittedAt": "submittedAt",
-        },
-        ExclusiveStartKey: startKey,
-      }),
-    );
-    for (const item of res.Items ?? []) items.push(item as AttemptItem);
-    startKey = res.LastEvaluatedKey;
-  } while (startKey);
-
+  const items = await listOwnAttempts(sub);
   const titles = await setTitles(items.map((a) => a.setId));
 
   return items.map((a) => ({
@@ -182,7 +128,7 @@ async function listQuestionMetasWithTheme(): Promise<(QuestionMeta & { theme: st
     const res: ScanCommandOutput = await ddb.send(
       new ScanCommand({
         TableName: tableName("TABLE_QUESTION"),
-        // 予約語を避けるため、すべて #名前 で書く（listAttemptRows の説明と同じ）
+        // 予約語を避けるため、すべて #名前 で書く（_lib/db.ts の listOwnAttempts の説明と同じ）
         ProjectionExpression: "#id, #category, #subCategory, #difficulty, #theme",
         ExpressionAttributeNames: {
           "#id": "id",

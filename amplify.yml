@@ -58,8 +58,11 @@ applications:
           - .npm/**/*
           - node_modules/**/*
   # ---------------------------------------------------------------
-  # 入口（study-shiken.com）。バックエンドは使わない（静的なページが中心）
+  # 入口（study-shiken.com）。静的なページが中心
   # ---------------------------------------------------------------
+  # 2026-11-29 から、ログインとマイページ（docs/spec/10-multi-exam.md 9-11）のために、AWS AI と同じく
+  # 基本情報のアプリ（d2qyfr6ai85ouq）の同じ名前のブランチのバックエンドを使う（自分のバックエンドは持たない）。
+  # Amplify のアプリのサービスロールは、基本情報のアプリと同じものを使う（ampx generate outputs がバックエンドの情報を読めるように）。
   - appRoot: apps/portal
     frontend:
       buildPath: /
@@ -68,6 +71,8 @@ applications:
           commands:
             - node --version
             - npm install --cache .npm --prefer-offline --no-audit --no-fund
+            # かっこ（サブシェル）の中で cd して、次の命令の場所（リポジトリのいちばん上）に影響させない
+            - (cd apps/portal && npx ampx generate outputs --branch $AWS_BRANCH --app-id d2qyfr6ai85ouq)
         build:
           commands:
             - npm run build -w portal

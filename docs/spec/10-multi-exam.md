@@ -303,6 +303,31 @@ study-shiken.com            ← 入口（apps/portal）。試験を選ぶ・お�
   - マイページに出すもの：試験ごとの受験の数と最近の正答率、連続学習日数（試験をまたいで1つ）、苦手な分野と次にやること、合格の目安までの距離。
   - **勉強していない試験は表示しない**（1回も解いていない試験のカードは出さない）。
   - 順番：途中の作業（選択肢の指の形・AWS AI の解説を表や図に・Lighthouse・AWS AI の記事）を先に仕上げてから。
+  - 合格の目安までの距離（2026-11-29 決定）：基本情報は、最近の模擬試験の得点（1問50点・1000点満点）と合格ライン 600点の差。
+    AWS AI は、最近の模擬試験の正答率と **70%** の差（本番の 700/1000 はスケールスコアで計算方法が公開されていないので、「このサイトの目安」と注記する）。
+- 作り（2026-11-29）：Lambda `getPortalOverview`（apps/fe/amplify。本人の分だけ、基本情報と AWS AI の記録をまとめる。受け渡しの型は apps/fe/shared/portal-overview.ts）。
+  入口のアプリは AWS AI と同じく基本情報のバックエンドにつなぐ（ampx generate outputs）。ログインの cookie は packages/ui/src/auth-cookie.ts で、
+  *.study-shiken.com のときだけ Domain=.study-shiken.com にする（dev の *.amplifyapp.com と localhost は今までどおり）。
+  dev で試すため、dev ブランチに dev.study-shiken.com・dev-fe.study-shiken.com・dev-aif.study-shiken.com を足す（本番のドメインの設定は変えない）。
+- **Lambda `getPortalOverview` の記録**（2026-11-29）：
+  - `apps/fe/amplify/functions/portal-get-overview`。query `getPortalOverview`（`.returns(a.json())`、`allow.authenticated()`、中で `requireSub`）。返す形は `shared/portal-overview.ts` のまま（変えていない）。
+  - 集計は `apps/fe/shared/portal-overview-logic.ts`（`feOverview`・`aifOverview`・`portalOverview`。純粋な関数で単体テストあり）。
+    苦手：基本情報は5問以上解いた細かい分野で最も低いもの（「苦手」の条件 `isWeak` は WeaknessTable.tsx から `shared/my-stats.ts` へ移した）、AWS AI は `weakestDomain`。
+    次にやること：基本情報は NextActions.tsx と同じ（`?tab=retry`・`?sub=`・まだ受けていない最初の模擬試験。入口には「模擬試験を受ける」の欄がないので、受験0回でも第1回を勧める）。
+    AWS AI は「間違えた問題（最後の解答が不正解）→ `/single`」「苦手な分野の練習でまだ受けていない最初の回」「まだ受けていない最初の模擬試験」。`/single` は URL で出し方を選べないので、開いたあとに「間違えた問題だけ」を選ぶ。
+  - リンクの先は環境変数 `FE_ORIGIN`・`AIF_ORIGIN`（backend.ts。sandbox は localhost:3000・3001、dev は dev-fe・dev-aif.study-shiken.com、ほかは渡さず本番の URL が既定）。
+  - 権限：読むだけ（Attempt・AnswerHistory・Question・ExamSet・UserStats・AifAttempt・AifAnswerHistory と、その userId の索引への Query）。QuestionKey は読めない。
+  - 読む処理は getMyStats・getAifMyStats と同じ関数（`_lib/db.ts` の `listOwnAttempts`・`listMockSetRefs`、`_lib/aif-attempts.ts` の `listOwnAifAttempts`〈問題の JSON を読み込まないよう `_lib/aif.ts` と分けた〉）。
+  - 確認：単体テスト（apps/fe 955本）、sandbox の結合テスト `tests/integration/portal-overview.test.ts`（ゲストは断られる／何も解いていない→ exams が空・streak は null／基本情報だけ→ fe だけ／AWS AI だけ→ aif だけで連続学習日数も付く／両方→ fe・aif、同じ日なら連続1日）を含む117本がすべて通過。
+- 入口の画面（2026-11-29 作成）：
+  - ヘッダーの右に「ログイン」（ログイン中は「マイページ」「ログアウト」。`src/components/HeaderAuth.tsx`）。ログイン状態の読み方・ログイン画面・規約の同意は AWS AI のアプリからコピー
+    （`src/components/AmplifyClient.tsx` で `Amplify.configure` のすぐあとに `setupSharedAuthCookie()`、`src/lib/use-auth-status.ts`、`src/app/login/`、`src/components/legal/`。同意のリンクは入口の /legal/terms・/legal/privacy）。
+  - ログインのあとの戻り先（?next=）は入口の中のパスだけ（`src/lib/safe-next.ts`。aif の決まりに、`\` を含む値を断る確認を足した）。既定は /mypage。
+  - /mypage（`src/components/mypage/PortalMyPage.tsx` が読み込み、`OverviewView.tsx` が表示）：上に連続学習日数、その下に勉強している試験ごとのカード
+    （受験の数・解いた問題の数・最近の正答率〈新しいほうから5回の平均〉・最後に解いた日、合格の目安まで、苦手な分野、次にやること〈最大3つ〉、各試験のマイページへのリンク）。
+    目安の文は `src/lib/mypage-format.ts`（ちょうど目安と同じときは「目安に届いています」）。どの試験も解いていなければ試験を選ぶ案内、ゲストにはログインの案内。
+  - /login・/mypage は noindex で、sitemap.xml に載せない。
+  - ビルド：amplify.yml の入口の preBuild に `npx ampx generate outputs --branch $AWS_BRANCH --app-id d2qyfr6ai85ouq`（aif と同じ。入口の Amplify のアプリのサービスロールも基本情報と同じものにする）。手元は `npm run outputs:sandbox`。
 
 ## 9-12. PWA（ホーム画面に追加して使える形）の決まり（2026-11-29 開発者の依頼「アプリ全体に対して PWA 化も」）
 

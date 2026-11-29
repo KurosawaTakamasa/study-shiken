@@ -53,10 +53,16 @@ export const LEGAL_REVISED = "2026年11月29日";
 export const LEGAL_SCOPE =
   "study-shiken.com と、そのサブドメインで提供する学習サイト（基本情報技術者試験 科目B模試〈fe.study-shiken.com〉、AWS 認定 AI プラクティショナー模試〈aif.study-shiken.com〉など）";
 
+/** 利用規約のページ（新規登録の同意のチェックボックスのリンクに使う） */
+export const TERMS_URL = "/legal/terms";
+
+/** プライバシーポリシーのページ（同上） */
+export const PRIVACY_URL = "/legal/privacy";
+
 /** フッターなどに出す、規約・ポリシーのリンク */
 export const LEGAL_LINKS = [
-  { label: "利用規約", href: "/legal/terms" },
-  { label: "プライバシーポリシー", href: "/legal/privacy" },
+  { label: "利用規約", href: TERMS_URL },
+  { label: "プライバシーポリシー", href: PRIVACY_URL },
 ] as const;
 
 /**

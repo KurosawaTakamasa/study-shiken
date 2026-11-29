@@ -14,29 +14,17 @@
 */
 
 import type { CategoryStat } from "../../../shared/grading";
+import { isWeak } from "../../../shared/my-stats";
 import type { MyStats } from "../../../shared/types/mypage";
 import { DIFFICULTY_LABELS, SUB_CATEGORY_LABELS, type Difficulty } from "@/types/question";
 
 /*
-  「苦手」の印を付ける条件。
-  正答率だけで決めると、1問解いて1問まちがえただけ（0%）でも「苦手」になってしまいます。
-  たまたまの1問で決めつけないように、ある程度の数（5問以上）を解いたものだけを対象にします。
+  「苦手」の印を付ける条件（正答率60%未満で、5問以上解いたもの）は shared/my-stats.ts の isWeak にあります。
+  入口（study-shiken.com）のマイページの Lambda（getPortalOverview）も同じ条件で「苦手な分野」を選ぶので、
+  画面とサーバーの両方から使える shared/ に置きました（2026-11-29）。
+  マイページの「次にやること」（NextActions）は、これまでどおりこのファイルから読みます。
 */
-/** 「苦手」とみなす正答率（これ未満）。科目Bの合格ライン（6割）に合わせる */
-const WEAK_RATE = 0.6;
-/** 「苦手」と判断するのに必要な、解いた問題の数（これ以上） */
-const WEAK_MIN_TOTAL = 5;
-
-/**
- * その成績が「苦手」かどうか。
- *
- * @param s 1つの分野（または難易度）の成績
- * @returns 正答率が60%未満で、かつ5問以上解いていれば true
- * （マイページの「次にやること」で、勧める苦手な分野を選ぶのにも使うので export している。印と勧める分野がずれないように）
- */
-export function isWeak(s: CategoryStat<string>): boolean {
-  return s.total >= WEAK_MIN_TOTAL && s.rate < WEAK_RATE;
-}
+export { isWeak };
 
 /**
  * 細かい分野別・難易度別の正答率を、2つの表で表示する。

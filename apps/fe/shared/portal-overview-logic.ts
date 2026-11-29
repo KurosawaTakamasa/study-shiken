@@ -1,0 +1,304 @@
+/*
+  ================================================================
+  入口（study-shiken.com）のマイページの集計（2026-11-29。docs/spec/10-multi-exam.md 9-11）
+  ================================================================
+  Lambda getPortalOverview（amplify/functions/portal-get-overview）が DB から読んだ本人の記録を、
+  入口のマイページに出す形（shared/portal-overview.ts の PortalOverview）にまとめます。
+  DB に触れない純粋な関数（同じ入力なら必ず同じ結果を返し、外の世界を変えない関数）なので、
+  portal-overview-logic.test.ts で単体テストしています。
+
+    feOverview      … 基本情報の1枚分（受験の数・最近の正答率・合格の目安・苦手な細かい分野・次にやること）
+    aifOverview     … AWS AI の1枚分（同じ項目。苦手は5つの分野）
+    portalOverview  … 2枚と連続学習日数をまとめる（勉強していない試験は入れない）
+
+  ■ 各試験のマイページと同じ考え方にする
+    「苦手」「次にやること」の決め方は、それぞれのサイトのマイページと同じにします。
+    入口と試験のサイトで違うことを勧めると、利用者が迷うためです。
+      基本情報 … src/components/mypage/NextActions.tsx（解き直し → 苦手な分野の1問ずつ → まだ受けていない最初の模擬試験）
+      AWS AI  … apps/aif/src/components/mypage/MyPageView.tsx（苦手な分野の練習 → まだ受けていない最初の模擬試験）
+                 に、基本情報にならって「間違えた問題の解き直し」を先頭に足したもの
+    画面の部品（NextActions.tsx）は Next.js の書き方（@/ で始まる読み込み）を使っていて Lambda から読めないので、
+    同じ決まりをここに書き直しています。決まりを変えるときは、両方を直してください。
+*/
+
+import { domainName } from "@study-shiken/aif-core/domains";
+import { summarizeMyStats, type AttemptRecord } from "@study-shiken/aif-core/my-stats";
+import type { AifSet } from "@study-shiken/aif-core/sets";
+import { lastResults, type HistoryRow as AifHistoryRow } from "@study-shiken/aif-core/single";
+
+import { SITE_ORIGIN as FE_SITE_ORIGIN } from "./brand";
+import { SCORING_RULES, type ExamMode } from "./grading";
+import { isWeak, tallyAnswers, WEAK_MIN_TOTAL } from "./my-stats";
+import { firstUntakenSet } from "./next-set";
+import type { PortalExamOverview, PortalOverview } from "./portal-overview";
+import type { HistoryRow, QuestionMeta } from "./single-mode";
+import { singleHref } from "./single-query";
+import type { StreakView } from "./streak";
+import { SUB_CATEGORY_LABELS, type SubCategory } from "./types/question";
+
+// ---------------------------------------------------------------
+// 決まった値
+// ---------------------------------------------------------------
+
+/**
+ * 「次にやること」のリンクの先（各試験のサイトの本番の URL）。
+ * Lambda では、環境変数 FE_ORIGIN・AIF_ORIGIN があればそちらを使います（sandbox・dev のため。amplify/backend.ts）。
+ * AWS AI の URL は apps/aif/src/lib/brand.ts の SITE_ORIGIN と同じです（apps/aif は別のアプリなので、ここに書き写しています）。
+ */
+export const DEFAULT_ORIGINS = { fe: FE_SITE_ORIGIN, aif: "https://aif.study-shiken.com" } as const;
+
+/** 「最近の正答率」に使う受験の数（新しいほうから） */
+export const RECENT_ATTEMPTS = 5;
+
+/** 「次にやること」の最大の数（各試験のマイページと同じ） */
+export const MAX_NEXT = 3;
+
+/**
+ * AWS AI の合格の目安（模擬試験の正答率 %）。
+ * 本番の合格点 700/1000 はスケールスコア（問題の難しさで調整した点）で、計算方法が公開されていないため、
+ * 「このサイトの目安」として正答率 70% にしています（2026-11-29 開発者の決定。10-multi-exam.md 9-11）。
+ */
+export const AIF_PASS_RATE = 70;
+
+/** 基本情報の合格ライン（1000点満点の 600点）。採点の決まり（shared/grading.ts）から取り、2か所に数字を書かない */
+const FE_PASS_LINE = (() => {
+  const rule = SCORING_RULES.mock;
+  // 模擬試験は必ず点数で採点する決まり。万一 "count" に変わったら、型チェックではなくここで気づけるようにする
+  if (rule.kind !== "points") throw new Error("模擬試験の採点が点数になっていません");
+  return rule.passLine;
+})();
+
+// ---------------------------------------------------------------
+// 小さな道具
+// ---------------------------------------------------------------
+
+/**
+ * 日時（ISO 形式）の中から、いちばん新しいものを返す。
+ * ISO 形式の日時は、文字の順に並べると時刻の順になるので、文字として比べています。
+ *
+ * @param times 日時の一覧
+ * @returns いちばん新しい日時。1つもなければ null
+ */
+function latest(times: readonly string[]): string | null {
+  let max: string | null = null;
+  for (const t of times) if (max === null || t > max) max = t;
+  return max;
+}
+
+/**
+ * 新しい順に並べた受験の、最初の数回の正答率（0〜100）の平均を、整数にして返す。
+ *
+ * @param rates 受験ごとの正答率（0〜100。新しい順）
+ * @returns 平均（整数）。受験がなければ null
+ */
+function recentAverage(rates: readonly number[]): number | null {
+  const recent = rates.slice(0, RECENT_ATTEMPTS);
+  if (recent.length === 0) return null;
+  return Math.round(recent.reduce((sum, r) => sum + r, 0) / recent.length);
+}
+
+// ---------------------------------------------------------------
+// 基本情報
+// ---------------------------------------------------------------
+
+/** 基本情報の受験1回分（Attempt のうち、集計に使う項目） */
+export type FeAttempt = {
+  setId: string;
+  mode: ExamMode;
+  correctCount: number;
+  total: number;
+  score: number | null; // 模擬試験の得点（練習は null）
+  submittedAt: string;
+};
+
+/** feOverview が受け取るもの（Lambda が DB から読んだ本人の記録） */
+export type FeInput = {
+  attempts: readonly FeAttempt[]; //            本人の受験（並び順は問わない）
+  history: readonly HistoryRow[]; //            本人の解答の記録（模擬試験・練習・1問ずつのすべて。AnswerHistory）
+  metas: readonly QuestionMeta[]; //            問題の分類（細かい分野を出すため）
+  mockSets: readonly { id: string; title: string }[]; // 模擬試験の回（第1回から）
+  origin: string; //                            基本情報のサイトの URL（例："https://fe.study-shiken.com"）
+};
+
+/**
+ * 基本情報の1枚分をまとめる。
+ *
+ * @param input 本人の記録と、模擬試験の回の一覧、サイトの URL
+ * @returns 1枚分。1問も解いていなければ（受験も解答の記録もなければ）null（勉強していない試験は出さない決まり）
+ */
+export function feOverview(input: FeInput): PortalExamOverview | null {
+  const { attempts, history, metas } = input;
+  if (attempts.length === 0 && history.length === 0) return null;
+
+  const sorted = [...attempts].sort((a, b) => b.submittedAt.localeCompare(a.submittedAt)); // 新しい順
+  const latestMock = sorted.find((a) => a.mode === "mock" && typeof a.score === "number");
+
+  /*
+    苦手な分野：細かい分野別の正答率（苦手な順。tallyAnswers）のうち、5問以上解いた最初のもの。
+    「次にやること」に出すのは、それがマイページの「▲苦手」の条件（isWeak。60%未満）にも合うときだけにします
+    （基本情報のマイページと同じ）。苦手の欄は、60%以上でも「いちばん低い分野」として出します（型の説明どおり）。
+  */
+  const { bySubCategory } = tallyAnswers(history, metas);
+  const weakest = bySubCategory.find((s) => s.total >= WEAK_MIN_TOTAL);
+
+  return {
+    exam: "fe",
+    answeredCount: history.length,
+    attemptCount: attempts.length,
+    lastStudiedAt: latest([...attempts.map((a) => a.submittedAt), ...history.map((h) => h.answeredAt)]),
+    recentRate: recentAverage(sorted.map((a) => (a.total === 0 ? 0 : (a.correctCount / a.total) * 100))),
+    pass: latestMock ? { unit: "点", value: latestMock.score as number, target: FE_PASS_LINE } : null,
+    weak: weakest ? { label: SUB_CATEGORY_LABELS[weakest.key], rate: Math.round(weakest.rate * 100) } : null,
+    next: feNext(input, sorted, weakest && isWeak(weakest) ? weakest.key : null),
+  };
+}
+
+/**
+ * 基本情報の「次にやること」（src/components/mypage/NextActions.tsx と同じ決まり）。
+ *
+ * @param input feOverview が受け取ったもの
+ * @param sorted 受験（新しい順）
+ * @param weakSub 勧める苦手な細かい分野（なければ null）
+ * @returns リンク（大事な順に最大3つ）
+ */
+function feNext(
+  input: FeInput,
+  sorted: readonly FeAttempt[],
+  weakSub: SubCategory | null,
+): PortalExamOverview["next"] {
+  const { history, metas, mockSets, origin } = input;
+  const next: PortalExamOverview["next"] = [];
+
+  /*
+    1. 間違えた問題の解き直し：まだ克服していない問題の数。
+       shared/my-stats.ts の wrongQuestions と同じく、間違えた記録がすべて「克服済み」になった問題は数えず、
+       問題プールにない問題（廃棄した問題など）も数えません。
+  */
+  const inPool = new Set(metas.map((m) => m.id));
+  const notOvercome = new Set(
+    history.filter((h) => !h.correct && !h.overcome && inPool.has(h.questionId)).map((h) => h.questionId),
+  );
+  if (notOvercome.size > 0) {
+    next.push({ label: `間違えた${notOvercome.size}問を解き直す`, href: `${origin}${singleHref({ tab: "retry" })}` });
+  }
+
+  // 2. 苦手な分野を1問ずつ（1問ずつモードを、その分野を選んだ状態で開く。?sub= の決まりは shared/single-query.ts）
+  if (weakSub) {
+    next.push({
+      label: `苦手な「${SUB_CATEGORY_LABELS[weakSub]}」を1問ずつ解く`,
+      href: `${origin}${singleHref({ sub: weakSub })}`,
+    });
+  }
+
+  /*
+    3. まだ受けていない最初の模擬試験。
+       基本情報のマイページは「1回も受けていない人」には出しません（概要の欄に「模擬試験を受ける」があるため）。
+       入口のマイページにはその欄がないので、1問ずつだけ解いている人にも、ここで第1回を勧めます。
+  */
+  const nextId = firstUntakenSet(
+    mockSets.map((s) => s.id),
+    sorted.map((a) => a.setId),
+  );
+  const mock = mockSets.find((s) => s.id === nextId);
+  if (mock) next.push({ label: `${mock.title}を解く`, href: `${origin}/sets/${encodeURIComponent(mock.id)}` });
+
+  return next.slice(0, MAX_NEXT);
+}
+
+// ---------------------------------------------------------------
+// AWS AI プラクティショナー
+// ---------------------------------------------------------------
+
+/** aifOverview が受け取るもの（Lambda が DB から読んだ本人の記録） */
+export type AifInput = {
+  attempts: readonly AttemptRecord[]; //  本人の受験（AifAttempt。並び順は問わない）
+  history: readonly AifHistoryRow[]; //   本人の解答の記録（模擬試験・練習・1問ずつのすべて。AifAnswerHistory）
+  sets: readonly Pick<AifSet, "id" | "mode" | "domain" | "number" | "title">[]; // 回の一覧（Lambda に同梱した aif-pool.json）
+  origin: string; //                      AWS AI のサイトの URL（例："https://aif.study-shiken.com"）
+};
+
+/**
+ * AWS AI の1枚分をまとめる。
+ *
+ * @param input 本人の記録と、回の一覧、サイトの URL
+ * @returns 1枚分。1問も解いていなければ null
+ */
+export function aifOverview(input: AifInput): PortalExamOverview | null {
+  const { attempts, history, sets, origin } = input;
+  if (attempts.length === 0 && history.length === 0) return null;
+
+  // 分野別の正答率と、いちばん苦手な分野は、AWS AI のマイページと同じ集計（summarizeMyStats）を使う
+  const stats = summarizeMyStats(attempts);
+  const sorted = stats.history; // 新しい順
+  const latestMock = sorted.find((a) => a.mode === "mock");
+  const weakDomain = stats.weakestDomain;
+  const weakScore = stats.byDomain.find((d) => d.domain === weakDomain);
+
+  const next: PortalExamOverview["next"] = [];
+
+  /*
+    1. 間違えた問題の解き直し：最後に解いたときに間違えた問題の数（AWS AI には「克服済み」の印がないので、
+       同じ問題をあとで正解していれば数えない）。リンクは1問ずつのモード（/single）。
+       /single は今は URL で出し方を選べない（?order= などがない）ので、開いたあとに「間違えた問題だけ」を選んでもらう。
+  */
+  const stillWrong = [...lastResults(history).values()].filter((r) => !r.correct).length;
+  if (stillWrong > 0) next.push({ label: `間違えた${stillWrong}問を1問ずつ解き直す`, href: `${origin}/single` });
+
+  /*
+    2. 苦手な分野の練習：その分野の練習の回のうち、まだ受けていない最初の回（全部受けていれば第1回）。
+       AWS AI のマイページは分野の第1回を勧めているが、入口では受けていない回を先にする（同じ回のくり返しを避ける）。
+  */
+  const taken = sorted.map((a) => a.setId);
+  if (weakDomain !== null) {
+    const practices = sets.filter((s) => s.mode === "practice" && s.domain === weakDomain).sort((a, b) => a.number - b.number);
+    const id = firstUntakenSet(
+      practices.map((s) => s.id),
+      taken,
+    ) ?? practices[0]?.id;
+    if (id) {
+      next.push({ label: `苦手な「${domainName(weakDomain)}」を練習する`, href: `${origin}/sets/${encodeURIComponent(id)}` });
+    }
+  }
+
+  // 3. まだ受けていない最初の模擬試験
+  const mocks = sets.filter((s) => s.mode === "mock").sort((a, b) => a.number - b.number);
+  const mockId = firstUntakenSet(
+    mocks.map((s) => s.id),
+    taken,
+  );
+  const mock = mocks.find((s) => s.id === mockId);
+  if (mock) next.push({ label: `${mock.title}を解く`, href: `${origin}/sets/${encodeURIComponent(mock.id)}` });
+
+  return {
+    exam: "aif",
+    answeredCount: history.length,
+    attemptCount: attempts.length,
+    lastStudiedAt: latest([...attempts.map((a) => a.submittedAt), ...history.map((h) => h.answeredAt)]),
+    recentRate: recentAverage(sorted.map((a) => a.rate)),
+    pass: latestMock ? { unit: "%", value: latestMock.rate, target: AIF_PASS_RATE } : null,
+    weak: weakDomain !== null && weakScore ? { label: domainName(weakDomain), rate: weakScore.rate } : null,
+    next: next.slice(0, MAX_NEXT),
+  };
+}
+
+// ---------------------------------------------------------------
+// まとめ
+// ---------------------------------------------------------------
+
+/**
+ * 連続学習日数と、試験ごとの1枚分をまとめる。
+ *
+ * @param streak 連続学習日数（shared/streak.ts の displayStreak の値。UserStats がまだなければ null）
+ * @param exams 試験ごとの1枚分（基本情報 → AWS AI の順。勉強していない試験は null）
+ * @returns getPortalOverview の返り値
+ */
+export function portalOverview(
+  streak: StreakView | null,
+  exams: readonly (PortalExamOverview | null)[],
+): PortalOverview {
+  return {
+    // 画面に要らない ifStudyToday は返さない（返す形は shared/portal-overview.ts の型のとおり）
+    streak: streak ? { current: streak.current, longest: streak.longest, studiedToday: streak.studiedToday } : null,
+    exams: exams.filter((e): e is PortalExamOverview => e !== null),
+  };
+}
