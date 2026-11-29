@@ -7,7 +7,10 @@
   回のない論点は出しません（問題が増えたら、自動で増える）。
 */
 
+import Link from "next/link";
+
 import { AREAS, findTopic } from "@study-shiken/joho1-core/topics";
+import { wordsForTopic } from "@study-shiken/joho1-core/words";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SetList } from "@/components/sets/SetList";
@@ -48,6 +51,14 @@ export default function PracticePage() {
                       <h3 className="mb-2 font-bold">
                         {t}　{findTopic(t)?.name}
                       </h3>
+                      {/* この論点の用語へ（解く前に用語を確かめたい人のため。内部リンク） */}
+                      {wordsForTopic(t).length > 0 && (
+                        <p className="mb-2 text-sm">
+                          <Link href={`/topics/${t}`} className="text-navy underline underline-offset-4 hover:no-underline">
+                            この論点の用語（{wordsForTopic(t).length}語）を見る
+                          </Link>
+                        </p>
+                      )}
                       <SetList sets={inArea.filter((s) => s.topic === t)} testId={`topic-sets-${t}`} />
                     </div>
                   ))}

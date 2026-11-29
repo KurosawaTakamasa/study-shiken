@@ -19,6 +19,7 @@ import { Suspense } from "react";
 
 import { setQuestionIds, type Joho1Set } from "@study-shiken/joho1-core/sets";
 import { topicName } from "@study-shiken/joho1-core/topics";
+import { wordsForTopics } from "@study-shiken/joho1-core/words";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ExamRunner } from "@/components/ExamRunner";
@@ -56,6 +57,17 @@ export async function generateMetadata({ params }: PageProps<"/sets/[setId]">) {
 /** ビルドのときに作るページ（すべての回） */
 export function generateStaticParams() {
   return loadSets().map((s) => ({ setId: s.id }));
+}
+
+/**
+ * 問題ごとの「関係する用語」（結果の画面で、解説の下に出す。問題の論点の用語を5つまで。slug と名前だけ）。
+ * 用語は答えではない学習用のデータなので、解く前に渡してかまいません（問題の正解・解説とは別）。
+ *
+ * @param ids 回の問題の ID
+ * @returns 問題の ID → 用語の並び
+ */
+function relatedWordMap(ids: string[]): Record<string, { slug: string; term: string }[]> {
+  return Object.fromEntries(ids.map((id) => [id, wordsForTopics(loadBody(id).topics, 5).map((w) => ({ slug: w.slug, term: w.term }))]));
 }
 
 /**
@@ -99,7 +111,12 @@ function SetBody({ setId }: { setId: string }) {
           </p>
         </Notice>
       )}
-      <ExamRunner setId={set.id} title={set.title} startLabel={set.mode === "mock" ? "模擬試験を始める" : "練習を始める"} />
+      <ExamRunner
+        setId={set.id}
+        title={set.title}
+        startLabel={set.mode === "mock" ? "模擬試験を始める" : "練習を始める"}
+        relatedWords={relatedWordMap(setQuestionIds(set))}
+      />
 
       {/*
         この回の中身（大問の型と題材）。解く前に範囲を知りたい人のためと、ページごとに違う中身を検索エンジンに伝えるため。

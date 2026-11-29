@@ -10,6 +10,11 @@
 
 import { MOCK_MINUTES, MOCK_PLAN, MOCK_POINTS } from "@study-shiken/joho1-core/sets";
 
+import Link from "next/link";
+
+import { TOPICS } from "@study-shiken/joho1-core/topics";
+import { WORDS } from "@study-shiken/joho1-core/words";
+
 import { JsonLd } from "@/components/JsonLd";
 import { SetList } from "@/components/sets/SetList";
 import { LinkButton } from "@/components/ui/Button";
@@ -18,10 +23,18 @@ import { APP_NAME } from "@/lib/brand";
 import { EXAM_FACTS, FACTS_CHECKED } from "@/lib/exam-facts";
 import { FAQ } from "@/lib/faq";
 import { loadSets } from "@/lib/questions.server";
+import { ARTICLES } from "@/lib/articles";
 import { faqJsonLd, WEBSITE } from "@/lib/seo";
+import { topicsWithPage } from "@/lib/topic-pages";
 
 // 正規の URL（canonical）。layout.tsx の metadataBase の頭に付く
 export const metadata = { alternates: { canonical: "/" } };
+
+/** リンクの見た目 */
+const LINK = "text-navy underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel";
+
+/** トップに出す、よく出る論点の数（重要度の上から） */
+const TOP_TOPICS = 8;
 
 /** 過去の試験の大問の形（開発者の過去問の分析。2025年・2026年の本試験・追再試験と試作問題で同じ形） */
 const PAST_FORM: Record<string, string> = {
@@ -48,6 +61,9 @@ export default function Home() {
           </LinkButton>
           <LinkButton href="/practice" variant="secondary" size="lg">
             論点ごとに練習する
+          </LinkButton>
+          <LinkButton href="/words" variant="secondary" size="lg">
+            用語を覚える
           </LinkButton>
         </div>
         <p className="mt-3 text-sm text-sub">
@@ -117,6 +133,71 @@ export default function Home() {
           模擬試験の回
         </h2>
         <SetList sets={mocks} testId="home-sets" />
+      </section>
+
+      {/*
+        用語・論点・記事への入口（内部リンク。検索から来た人が、ほかのページにも進めるように。2026-11-29 の SEO の対策）
+      */}
+      <section aria-labelledby="home-words" className="mb-10">
+        <h2 id="home-words" className="mb-3 text-lg font-bold text-navy">
+          用語を覚える
+        </h2>
+        <Card>
+          <p className="text-sm">
+            よく出る用語{WORDS.length}語を、カードと4択で覚えられます。覚えた用語は1日後・3日後・7日後に、覚えていない用語はすぐにまた出ます。
+          </p>
+          <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+            <LinkButton href="/words/cards">カードで覚える</LinkButton>
+            <LinkButton href="/words/quiz" variant="secondary">
+              4択で確かめる
+            </LinkButton>
+            <LinkButton href="/words" variant="secondary">
+              用語集を見る
+            </LinkButton>
+          </div>
+        </Card>
+      </section>
+
+      <section aria-labelledby="home-topics" className="mb-10">
+        <h2 id="home-topics" className="mb-3 text-lg font-bold text-navy">
+          よく出る論点
+        </h2>
+        <Card>
+          <ul className="list-disc space-y-1 pl-5 text-sm" data-testid="home-topics">
+            {topicsWithPage()
+              .filter((t) => t.rank !== null)
+              .slice(0, TOP_TOPICS)
+              .map((t) => (
+                <li key={t.id}>
+                  <Link href={`/topics/${t.id}`} className={LINK}>
+                    {t.id} {t.name}
+                  </Link>
+                </li>
+              ))}
+          </ul>
+          <p className="mt-3 text-sm">
+            <Link href="/topics" className={LINK}>
+              論点の一覧（{TOPICS.length}論点）を見る
+            </Link>
+          </p>
+        </Card>
+      </section>
+
+      <section aria-labelledby="home-articles" className="mb-10">
+        <h2 id="home-articles" className="mb-3 text-lg font-bold text-navy">
+          解説記事
+        </h2>
+        <Card>
+          <ul className="list-disc space-y-1 pl-5 text-sm" data-testid="home-articles">
+            {ARTICLES.map((a) => (
+              <li key={a.slug}>
+                <Link href={`/articles/${a.slug}`} className={LINK}>
+                  {a.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Card>
       </section>
 
       <section aria-labelledby="home-faq" className="mb-10">

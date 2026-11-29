@@ -5,7 +5,7 @@
     3. 解く前の画面のデータに、正解・解説が入っていない（正解は提出のあとにだけ届く）
     4. 論点の練習：正解をマークすると満点になり、空欄ごとの正誤が出る
     5. スマホ幅（375px）で、トップ・解答・結果の画面が横にはみ出さない
-    6. 公開の前なので、どのページも noindex（検索に載せない）。robots.txt と sitemap.xml は出る
+    6. 公開の前なので、どのページも noindex（検索に載せない）。robots.txt と sitemap.xml（公開の前はトップだけ）は出る
     7. フッターに入口のサイトと、利用規約・プライバシーポリシーへのリンクがある
   見本の問題（content/questions/ の j1-0001〜j1-0005）で組んだ見本の回を使います。
   バックエンドは要りません（採点はサーバーアクション）。
@@ -123,6 +123,8 @@ test("論点の練習：正解をマークすると満点になり、空欄ご�
   await page.getByRole("button", { name: "解説を見る" }).click();
   await expect(page.getByText("◯", { exact: false }).first()).toBeVisible();
   await expect(page.getByText("出典（内容を確かめた資料）")).toBeVisible();
+  // 解説の下に、この問題の論点の用語へのリンクがある（用語のページへ進める）
+  await expect(page.getByTestId("result-related-words").getByRole("link").first()).toHaveAttribute("href", /^\/words\//);
 });
 
 test.describe("スマホ幅（375px）", () => {
@@ -152,7 +154,9 @@ test("公開の前：どのページも noindex。robots.txt と sitemap.xml は
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Sitemap: https://joho1.study-shiken.com/sitemap.xml");
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap).toContain("https://joho1.study-shiken.com/sets/j1-mock-01");
+  // 公開の前の sitemap.xml はトップだけ（見本の回の URL を広めない。src/lib/sitemap-entries.ts）
+  expect(sitemap).toContain("<loc>https://joho1.study-shiken.com/</loc>");
+  expect(sitemap).not.toContain("/sets/");
   expect(sitemap).not.toContain("/record");
 });
 
