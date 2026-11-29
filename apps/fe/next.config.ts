@@ -19,6 +19,27 @@ const nextConfig: NextConfig = {
       { source: "/legal/privacy", destination: "https://study-shiken.com/legal/privacy", permanent: true },
     ];
   },
+  /*
+    ■ Service Worker（public/sw.js）の配り方（PWA。2026-11-29。Next.js の公式の手順〈progressive-web-apps.md〉に合わせた）
+    Content-Type … JavaScript のファイルとして読ませる（違う種類と判断されると、Service Worker として登録できない）
+    Cache-Control: no-cache, no-store, must-revalidate … ブラウザや途中のサーバーに sw.js を取っておかせない。
+      新しい版を出したときに、利用者のブラウザが古い sw.js を使い続けないようにするためです。
+    Content-Security-Policy … sw.js の中から読み込めるものを、このサイト自身（'self'）だけに絞る（よそのスクリプトを読み込ませない）。
+    Service-Worker-Allowed（受け持つ範囲を広げるヘッダー）は、sw.js をサイトのいちばん上（/sw.js）に置いていて、
+    受け持つ範囲も「/」なので、付けていません。
+  */
+  async headers() {
+    return [
+      {
+        source: "/sw.js",
+        headers: [
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self'" },
+        ],
+      },
+    ];
+  },
   /* config options here */
   experimental: {
     agentFeedback: true,

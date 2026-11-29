@@ -14,6 +14,14 @@ export const SITE_ORIGIN = "https://aif.study-shiken.com";
 /** このアプリの名前（仮） */
 export const APP_NAME = "AWS AI プラクティショナー模試";
 /**
+ * ホーム画面のアイコンの下に出る短い名前（PWA の manifest の short_name。2026-11-29）。
+ * APP_NAME はアイコンの下に入りきらず「…」で切れるので、短くしたもの。
+ */
+export const SHORT_NAME = "AWS AI 模試";
+/** このアプリの説明（検索結果の説明〈layout.tsx の description〉と、PWA の manifest の説明に使う） */
+export const APP_DESCRIPTION =
+  "AWS 認定 AI プラクティショナー（AIF-C01）の無料の模擬試験（本番と同じ65問・90分）と、分野別の練習・1問ずつのモード。全問に解説つき。";
+/**
  * AWS とは関係がないことの表記（フッターに出す）。
  * AWS の名前を使う非公式の学習サイトなので、公式のものと誤解されないようにするためです。
  */

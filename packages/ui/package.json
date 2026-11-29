@@ -5,7 +5,10 @@
   "description": "スタディしけんの3つのアプリ（portal・fe・aif）で共通の画面の部品（ボタン・カードなど）。MX-4（docs/spec/10-multi-exam.md）",
   "exports": {
     "./Button": "./src/Button.tsx",
-    "./Card": "./src/Card.tsx"
+    "./Card": "./src/Card.tsx",
+    "./OfflineNotice": "./src/OfflineNotice.tsx",
+    "./ServiceWorkerRegister": "./src/ServiceWorkerRegister.tsx",
+    "./pwa": "./src/pwa.ts"
   },
   "peerDependencies": {
     "next": "*",

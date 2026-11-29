@@ -25,6 +25,12 @@ export const APP_NAME = "基本情報技術者試験科目B模試";
 export const FULL_NAME = `${SITE_NAME}｜${APP_NAME}`;
 
 /**
+ * ホーム画面のアイコンの下に出る短い名前（PWA の manifest の short_name。2026-11-29）。
+ * APP_NAME はアイコンの下に入りきらず「…」で切れるので、短くしたもの。
+ */
+export const SHORT_NAME = "科目B模試";
+
+/**
  * SNS でシェアされたときのカード（OGP・X の Twitter Card）の題名（2026-11-14 開発者が決定）。
  * カードは小さく表示されるので、読みやすいように「基本情報技術者試験」と「科目B模試」の間に空白を入れています
  * （ページの題名〈FULL_NAME〉は空白なしのまま）。

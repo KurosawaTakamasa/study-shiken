@@ -13,12 +13,15 @@
   問題の確認（reviewed）が済んで公開するとき（MX-9）に外します。
 */
 
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+
+import { PWA_THEME_COLOR } from "@study-shiken/ui/pwa";
+import { ServiceWorkerRegister } from "@study-shiken/ui/ServiceWorkerRegister";
 
 import { AmplifyClient } from "@/components/AmplifyClient";
 import { HeaderAuth } from "@/components/HeaderAuth";
-import { APP_NAME, DISCLAIMER, PORTAL_ORIGIN, PRIVACY_URL, SITE_NAME, SITE_ORIGIN, TERMS_URL } from "@/lib/brand";
+import { APP_DESCRIPTION, APP_NAME, DISCLAIMER, PORTAL_ORIGIN, PRIVACY_URL, SHORT_NAME, SITE_NAME, SITE_ORIGIN, TERMS_URL } from "@/lib/brand";
 
 import "./globals.css";
 
@@ -30,11 +33,28 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: { default: `${APP_NAME}｜${SITE_NAME}`, template: `%s｜${APP_NAME}｜${SITE_NAME}` },
-  description:
-    "AWS 認定 AI プラクティショナー（AIF-C01）の無料の模擬試験（本番と同じ65問・90分）と、分野別の練習・1問ずつのモード。全問に解説つき。",
+  description: APP_DESCRIPTION,
   openGraph: { siteName: SITE_NAME, type: "website", locale: "ja_JP" },
   // X のカードを「大きな画像つき」にする（画像は src/app/twitter-image.tsx。2026-11-29 の SEO の対策）
   twitter: { card: "summary_large_image" },
+  /*
+    appleWebApp ＝ iPhone・iPad の Safari で「ホーム画面に追加」したときの設定（PWA。2026-11-29）。
+    capable: true … ホーム画面から開いたとき、Safari のアドレスバーを出さず、アプリのように画面いっぱいで開く
+    title … ホーム画面のアイコンの下に出る名前（manifest の short_name と同じ）
+    statusBarStyle: "default" … 画面のいちばん上（時計や電池の帯）を、ふつうの見た目にする
+    アイコンは src/app/apple-icon.png を Next.js が自動で <head> に書きます。
+  */
+  appleWebApp: { capable: true, title: SHORT_NAME, statusBarStyle: "default" },
+};
+
+/*
+  viewport ＝ スマホでの表示のしかた（<meta name="viewport"> や <meta name="theme-color">）の設定。
+  themeColor ＝ スマホのブラウザの上の帯（アドレスバーなど）と、ホーム画面から起動したときの上の帯の色。
+  ヘッダーと同じ紺色にして、つながって見えるようにしています（PWA。2026-11-29。色は packages/ui/src/pwa.ts）。
+  Next.js 14 から、themeColor は metadata ではなく viewport に書く決まりです。
+*/
+export const viewport: Viewport = {
+  themeColor: PWA_THEME_COLOR,
 };
 
 /** ヘッダーのリンク */
@@ -53,6 +73,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ja" className="h-full">
       <body className="flex min-h-full flex-col">
+        {/*
+          Service Worker を登録する部品（画面には何も出さない。本番のビルドのときだけ登録する。packages/ui/src/ServiceWorkerRegister.tsx）。
+          オフラインのときに、案内のページ（/offline）を出せるようにするためです（PWA。2026-11-29）。
+        */}
+        <ServiceWorkerRegister />
         <AmplifyClient>
         <header className="bg-navy text-white">
           {/* flex-wrap ＝ 入りきらないときは折り返す（スマホ幅で横にはみ出さないように） */}

@@ -13,14 +13,17 @@
   ビルド時にフォントをダウンロードする必要もありません。
 */
 
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 import { Suspense } from "react";
+
+import { PWA_THEME_COLOR } from "@study-shiken/ui/pwa";
+import { ServiceWorkerRegister } from "@study-shiken/ui/ServiceWorkerRegister";
 
 import { AmplifyClient } from "@/components/AmplifyClient";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { OG_TITLE, SEO_HOME_DESCRIPTION, SEO_HOME_TITLE, SEO_TITLE_SUFFIX, SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
+import { OG_TITLE, SEO_HOME_DESCRIPTION, SEO_HOME_TITLE, SEO_TITLE_SUFFIX, SHORT_NAME, SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
 
 import "./globals.css";
 
@@ -63,6 +66,24 @@ export const metadata: Metadata = {
     title: OG_TITLE,
     description: TAGLINE,
   },
+  /*
+    appleWebApp ＝ iPhone・iPad の Safari で「ホーム画面に追加」したときの設定（PWA。2026-11-29）。
+    capable: true … ホーム画面から開いたとき、Safari のアドレスバーを出さず、アプリのように画面いっぱいで開く
+    title … ホーム画面のアイコンの下に出る名前（manifest の short_name と同じ）
+    statusBarStyle: "default" … 画面のいちばん上（時計や電池の帯）を、ふつうの見た目にする
+    アイコンは src/app/apple-icon.png を Next.js が自動で <head> に書きます。
+  */
+  appleWebApp: { capable: true, title: SHORT_NAME, statusBarStyle: "default" },
+};
+
+/*
+  viewport ＝ スマホでの表示のしかた（<meta name="viewport"> や <meta name="theme-color">）の設定。
+  themeColor ＝ スマホのブラウザの上の帯（アドレスバーなど）と、ホーム画面から起動したときの上の帯の色。
+  ヘッダーと同じ紺色にして、つながって見えるようにしています（PWA。2026-11-29。色は packages/ui/src/pwa.ts）。
+  Next.js 14 から、themeColor は metadata ではなく viewport に書く決まりです。
+*/
+export const viewport: Viewport = {
+  themeColor: PWA_THEME_COLOR,
 };
 
 /**
@@ -78,6 +99,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         本文が短い画面（404 など）でも、フッターが画面の一番下に来ます。
       */}
       <body className="flex min-h-full flex-col">
+        {/*
+          Service Worker を登録する部品（画面には何も出さない。本番のビルドのときだけ登録する。packages/ui/src/ServiceWorkerRegister.tsx）。
+          オフラインのときに、案内のページ（/offline）を出せるようにするためです（PWA。2026-11-29）。
+        */}
+        <ServiceWorkerRegister />
         {/*
           AmplifyClient で全体を包むと、どの画面でも Amplify の設定（接続先）が読み込まれ、
           ログイン状態（src/lib/use-auth-status.ts）やデータの読み書きが使えるようになります。
