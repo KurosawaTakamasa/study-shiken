@@ -6,6 +6,13 @@ import { expect, test } from "@playwright/test";
 
 import setsJson from "../../content/sets/sets.json";
 
+/*
+  入口のサイトの URL。dev のサイトに当てるとき（E2E_BASE_URL に dev が入る）は、dev のビルドが dev の入口へリンクするので、
+  dev.study-shiken.com を期待する（brand の PORTAL_ORIGIN と next.config.ts の説明。2026-11-29）。
+*/
+const PORTAL = (process.env.E2E_BASE_URL ?? "").includes("dev") ? "https://dev.study-shiken.com" : "https://study-shiken.com";
+
+
 test("トップページが開ける", async ({ page }) => {
   // async / await ＝ 時間のかかる処理（ページの読み込みなど）が終わるのを待ってから次へ進む書き方
   const response = await page.goto("/");
@@ -25,11 +32,11 @@ test("トップページが開ける", async ({ page }) => {
 test("フッターに、入口のサイト（試験を選ぶ）と、入口の利用規約・プライバシーポリシーへのリンクがある", async ({ page }) => {
   await page.goto("/");
   const footer = page.getByRole("contentinfo");
-  await expect(footer.getByTestId("portal-link")).toHaveAttribute("href", "https://study-shiken.com");
-  await expect(footer.getByRole("link", { name: "利用規約" })).toHaveAttribute("href", "https://study-shiken.com/legal/terms");
+  await expect(footer.getByTestId("portal-link")).toHaveAttribute("href", PORTAL);
+  await expect(footer.getByRole("link", { name: "利用規約" })).toHaveAttribute("href", `${PORTAL}/legal/terms`);
   await expect(footer.getByRole("link", { name: "プライバシーポリシー" })).toHaveAttribute(
     "href",
-    "https://study-shiken.com/legal/privacy",
+    `${PORTAL}/legal/privacy`,
   );
 });
 

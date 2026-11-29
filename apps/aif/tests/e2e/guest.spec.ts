@@ -10,6 +10,13 @@
 */
 import { expect, test, type Page } from "@playwright/test";
 
+/*
+  入口のサイトの URL。dev のサイトに当てるとき（E2E_BASE_URL に dev が入る）は、dev のビルドが dev の入口へリンクするので、
+  dev.study-shiken.com を期待する（brand の PORTAL_ORIGIN と next.config.ts の説明。2026-11-29）。
+*/
+const PORTAL = (process.env.E2E_BASE_URL ?? "").includes("dev") ? "https://dev.study-shiken.com" : "https://study-shiken.com";
+
+
 /** 今の問題に、決められた数だけ選択肢を選ぶ（単一は1つ、複数選択は「（2つ選択）」の数） */
 async function answerCurrent(page: Page) {
   const note = page.getByTestId("multi-note");
@@ -137,11 +144,11 @@ test("検索に載せる設定：トップは noindex なしで正規の URL が
 test("フッターに、入口のサイト（試験を選ぶ）と、入口の利用規約・プライバシーポリシーへのリンクがある（2026-11-29）", async ({ page }) => {
   await page.goto("/");
   const footer = page.locator("footer");
-  await expect(footer.getByTestId("portal-link")).toHaveAttribute("href", "https://study-shiken.com");
-  await expect(footer.getByRole("link", { name: "利用規約" })).toHaveAttribute("href", "https://study-shiken.com/legal/terms");
+  await expect(footer.getByTestId("portal-link")).toHaveAttribute("href", PORTAL);
+  await expect(footer.getByRole("link", { name: "利用規約" })).toHaveAttribute("href", `${PORTAL}/legal/terms`);
   await expect(footer.getByRole("link", { name: "プライバシーポリシー" })).toHaveAttribute(
     "href",
-    "https://study-shiken.com/legal/privacy",
+    `${PORTAL}/legal/privacy`,
   );
 });
 
