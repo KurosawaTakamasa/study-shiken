@@ -21,7 +21,7 @@
  * 環境変数ではなくコードに書いているのは、公開したかどうかを Git の記録に残し、ビルドの設定の書き忘れで
  * 公開前のサイトが検索に載ってしまうことを防ぐためです。
  */
-export const SITE_PUBLIC = false;
+export const SITE_PUBLIC = true; // 2026-11-29 公開（開発者の指示）
 
 /** サイトの名前（すべての試験で共通） */
 export const SITE_NAME = "スタディしけん";

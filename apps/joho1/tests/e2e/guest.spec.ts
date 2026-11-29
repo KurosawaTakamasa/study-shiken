@@ -144,19 +144,22 @@ test.describe("スマホ幅（375px）", () => {
   });
 });
 
-test("公開の前：どのページも noindex。robots.txt と sitemap.xml は出る", async ({ page, request }) => {
-  for (const path of ["/", "/mock", "/practice", "/sets/j1-mock-01", "/record"]) {
+test("公開のあと（2026-11-29〜）：主なページは noindex がなく、sitemap.xml に回・用語・記事が載る", async ({ page, request }) => {
+  for (const path of ["/", "/mock", "/practice", "/sets/j1-mock-01"]) {
     await page.goto(path);
-    await expect(page.locator('meta[name="robots"]'), path).toHaveAttribute("content", /noindex/);
+    // robots のメタタグがないページもあるので、待たずに今ある分だけを読む（なければ空の文字）
+    const robots = await page.evaluate(() => document.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "");
+    expect(robots, path).not.toMatch(/noindex/);
   }
   await page.goto("/");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://joho1.study-shiken.com");
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Sitemap: https://joho1.study-shiken.com/sitemap.xml");
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  // 公開の前の sitemap.xml はトップだけ（見本の回の URL を広めない。src/lib/sitemap-entries.ts）
-  expect(sitemap).toContain("<loc>https://joho1.study-shiken.com/</loc>");
-  expect(sitemap).not.toContain("/sets/");
+  for (const loc of ["https://joho1.study-shiken.com/", "/sets/j1-mock-01", "/words/array", "/articles/joho1-overview"]) {
+    expect(sitemap).toContain(loc);
+  }
+  // 端末の中の記録のページは、人ごとに中身が違うので載せない
   expect(sitemap).not.toContain("/record");
 });
 

@@ -100,10 +100,12 @@ test("用語集・論点・記事のページの構造化データ", async ({ pa
   expect(types).toEqual(expect.arrayContaining(["Article", "BreadcrumbList", "FAQPage"]));
 });
 
-test("公開の前：用語・論点・記事のページも noindex のまま", async ({ page }) => {
-  for (const path of ["/words", "/words/array", "/words/cards", "/words/quiz", "/topics", "/topics/P01", "/articles", "/articles/joho1-overview"]) {
+test("公開のあと（2026-11-29〜）：用語・論点・記事のページは検索に載せる（noindex がない）", async ({ page }) => {
+  for (const path of ["/words", "/words/array", "/topics", "/topics/P01", "/articles", "/articles/joho1-overview"]) {
     await page.goto(path);
-    await expect(page.locator('meta[name="robots"]'), path).toHaveAttribute("content", /noindex/);
+    // robots のメタタグがないページもあるので、待たずに今ある分だけを読む（なければ空の文字）
+    const robots = await page.evaluate(() => document.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "");
+    expect(robots, path).not.toMatch(/noindex/);
   }
 });
 
