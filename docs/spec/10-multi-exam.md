@@ -316,6 +316,8 @@ study-shiken.com            ← 入口（apps/portal）。試験を選ぶ・お�
   - `sw.js` は `next.config.ts` の `headers()` で `Cache-Control: no-cache, no-store, must-revalidate`（新しい版がすぐ届くように）と、自分のサイトだけを許す CSP を付ける（Next.js の公式の手順どおり）。
 - `/offline` は noindex で、sitemap.xml に載せない。
 
+- Amplify Hosting では、next.config.ts の headers() が public の sw.js に効かず、`cache-control: max-age=5, stale-while-revalidate` で配られる（2026-11-29 に dev で確認）。5秒なので更新が遅れる心配はなく、登録の updateViaCache: "none" もあるため、このままにした。
+
 ## 9. 要確認事項（開発者に決めてほしいこと）
 
 1. **AWS AI のアプリの名前**（例：「AWS AI プラクティショナー模試」）と、入口の名前（「スタディしけん」のまま）。
