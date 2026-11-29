@@ -11,7 +11,7 @@
     ArticlePage    … 記事の外枠（パンくず・題名・公開日・目次・本文・出典・ほかの記事・構造化データ）
     ArticleSection … 記事の中の1つの章（h2 の見出しと本文）
     Bullets        … 箇条書き
-    ArticleTable   … 表（スマホ幅では、表だけを横にスクロールできる）
+    ArticleTable   … 表（スマホの幅〈640px 未満〉では、1行を1枚のカードにする。2026-11-29）
     ArticleCta     … このサイトの模擬試験などへの案内の枠
     ArticleFaq     … よくある質問（画面と構造化データを同じ配列から作る）
     Ext            … 外のサイト（AWS など）へのリンク
@@ -138,7 +138,7 @@ export function ArticlePage({
           </p>
         </PageHeader>
 
-        <div className="space-y-8 rounded-md border border-line bg-paper p-5 leading-relaxed sm:p-8">
+        <div className="space-y-8 rounded-md border border-line bg-paper p-5 leading-relaxed max-sm:p-4 sm:p-8">
           {/* 目次。章の見出しへ、ページの中で移動できる（href="#id" ＝ 同じページの中の、その id の場所へ飛ぶ） */}
           <nav aria-labelledby="article-toc" className="rounded-md border border-line p-4">
             <h2 id="article-toc" className="mb-2 font-bold">
@@ -282,43 +282,77 @@ export function Bullets({ items }: { items: ReactNode[] }) {
  * @param props.caption 表の題（何の表かを、読み上げソフトにも伝える）
  * @param props.head 見出しの行
  * @param props.rows 中身の行（各行の1つ目は、行の見出しとして扱う）
+ *
+ * スマホの幅（640px 未満）では、表の代わりに「1行を1枚のカード」にして出します（2026-11-29）。
+ * 3列・4列の表を 375px の幅に入れると、横にスクロールしないと読めず、見出しも「試験時／間」のように折れるためです。
+ * カードの見出しが行の見出し（1列め）、その下に「列の名前｜中身」の組を並べます（解説の表 ExplanationView.tsx と同じ形）。
+ * PC では今までどおりの表です。どちらか片方だけを CSS で出すので、読み上げソフトにも見えている方だけが読まれます。
  */
 export function ArticleTable({ caption, head, rows }: { caption: string; head: string[]; rows: ReactNode[][] }) {
   return (
-    // tabIndex={0} ＝ キーボードでもこの枠を選べるようにする（選んでから矢印キーで横にスクロールできる）
-    <div className="overflow-x-auto" tabIndex={0} role="group" aria-label={caption}>
-      <table className="w-full min-w-[28rem] border-collapse text-sm">
-        <caption className="mb-1 text-left font-bold">{caption}</caption>
-        <thead>
-          <tr>
-            {head.map((h) => (
-              // scope="col" ＝ 「この見出しは、下の列の見出しです」という印
-              <th key={h} scope="col" className="border border-line bg-[#f3f6fb] px-3 py-2 text-left">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
+    <>
+      {/* スマホ：行ごとのカード（sm:hidden ＝ 640px 以上では隠す） */}
+      <div className="sm:hidden" role="group" aria-label={caption}>
+        <p className="mb-1 text-sm font-bold">{caption}</p>
+        <ul className="space-y-2">
           {rows.map((row, i) => (
-            <tr key={i}>
-              {row.map((cell, j) =>
-                j === 0 ? (
-                  // scope="row" ＝ 「この見出しは、右の行の見出しです」という印
-                  <th key={j} scope="row" className="border border-line px-3 py-2 text-left font-bold">
-                    {cell}
-                  </th>
-                ) : (
-                  <td key={j} className="border border-line px-3 py-2">
-                    {cell}
-                  </td>
-                ),
+            <li key={i} className="rounded-md border border-line p-3 text-sm">
+              <p className="mb-1 font-bold">{row[0]}</p>
+              {/*
+                2列の表（「項目｜内容」など）は、列の名前を出さずに中身だけ（毎回「内容」と出ても読む手間が増えるだけのため）。
+                3列以上は dl ＝ 「項目名（dt）と中身（dd）」の組の一覧にする
+              */}
+              {row.length === 2 ? (
+                <p>{row[1]}</p>
+              ) : (
+                <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+                  {row.slice(1).map((cell, j) => (
+                    <div key={j} className="contents">
+                      <dt className="text-xs leading-6 whitespace-nowrap text-sub">{head[j + 1]}</dt>
+                      <dd className="min-w-0">{cell}</dd>
+                    </div>
+                  ))}
+                </dl>
               )}
-            </tr>
+            </li>
           ))}
-        </tbody>
-      </table>
-    </div>
+        </ul>
+      </div>
+      {/* PC：表。tabIndex={0} ＝ キーボードでもこの枠を選べるようにする（選んでから矢印キーで横にスクロールできる） */}
+      <div className="overflow-x-auto max-sm:hidden" tabIndex={0} role="group" aria-label={caption}>
+        <table className="w-full min-w-[28rem] border-collapse text-sm">
+          <caption className="mb-1 text-left font-bold">{caption}</caption>
+          <thead>
+            <tr>
+              {head.map((h) => (
+                // scope="col" ＝ 「この見出しは、下の列の見出しです」という印
+                <th key={h} scope="col" className="border border-line bg-[#f3f6fb] px-3 py-2 text-left">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, i) => (
+              <tr key={i}>
+                {row.map((cell, j) =>
+                  j === 0 ? (
+                    // scope="row" ＝ 「この見出しは、右の行の見出しです」という印
+                    <th key={j} scope="row" className="border border-line px-3 py-2 text-left font-bold">
+                      {cell}
+                    </th>
+                  ) : (
+                    <td key={j} className="border border-line px-3 py-2">
+                      {cell}
+                    </td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }
 

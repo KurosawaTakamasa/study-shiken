@@ -452,7 +452,7 @@ export function SingleView() {
                       {on ? "✓" : ""}
                       {label}
                     </span>
-                    <span className="min-w-0 break-words">
+                    <span className="jp-text min-w-0 break-words">
                       {c}
                       {/* 正解は色だけでなく文字でも示す */}
                       {graded && isAns && <span className="ml-1 font-bold text-ok">（正解）</span>}
@@ -464,7 +464,8 @@ export function SingleView() {
           </ul>
 
           {!graded ? (
-            <Button className="mt-4" onClick={() => void answer()} disabled={busy !== null || selected.length !== q.answerCount}>
+            // スマホでは、親指で押しやすいよう幅いっぱいにする（max-sm:w-full。PC は今までどおり）
+            <Button className="mt-4 max-sm:w-full" onClick={() => void answer()} disabled={busy !== null || selected.length !== q.answerCount}>
               {busy === "submit" ? "採点しています…" : "解答する"}
             </Button>
           ) : (
@@ -483,7 +484,7 @@ export function SingleView() {
                   ))}
                 </ul>
               )}
-              <Button onClick={next} disabled={busy !== null}>
+              <Button onClick={next} disabled={busy !== null} className="max-sm:w-full">
                 次の問題へ
               </Button>
             </div>

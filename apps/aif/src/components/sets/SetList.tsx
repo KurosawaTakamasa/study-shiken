@@ -27,11 +27,17 @@ export function SetList({ sets, testId }: { sets: AifSet[]; testId?: string }) {
           <li key={s.id}>
             <Link
               href={`/sets/${s.id}`}
-              className="flex h-full min-h-11 flex-col gap-1 rounded-lg border border-line bg-paper p-4 shadow-sm hover:border-navy focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
+              className="flex h-full min-h-11 flex-col gap-1 rounded-lg border border-line bg-paper p-4 shadow-sm hover:border-navy focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel max-sm:flex-row max-sm:flex-wrap max-sm:items-baseline max-sm:gap-x-3 max-sm:px-4 max-sm:py-3"
             >
-              <span className="font-bold text-navy">{s.title}</span>
+              {/*
+                スマホ（640px 未満）では、1枚を低くする（2026-11-29）。分野別の練習は47回あり、1枚が3行だと一覧がとても長くなるため。
+                1行め：名前（w-full で1行を使う）、2行め：問題数と、登録なしで解けるかの印を横に並べる。
+                練習の「時間の制限なし」は、スマホでは出さない（一覧の上の説明に書いてあり、入れると印が次の行に落ちるため）
+              */}
+              <span className="font-bold text-navy max-sm:w-full">{s.title}</span>
               <span className="text-sm text-sub">
-                {s.questionIds.length}問・{s.minutes === null ? "時間の制限なし" : `${s.minutes}分`}
+                {s.questionIds.length}問
+                {s.minutes === null ? <span className="max-sm:hidden">・時間の制限なし</span> : `・${s.minutes}分`}
               </span>
               <span className={`text-xs font-bold ${guest ? "text-ok" : "text-sub"}`}>
                 {guest ? "✓ 登録なしで解けます" : "🔒 ログインすると解けます（無料）"}

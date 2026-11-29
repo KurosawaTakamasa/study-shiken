@@ -21,6 +21,12 @@
     （締め切りの前のもの）があれば、サーバー（getAifResume）から途中の解答を受け取り、「続きから再開する」を出します。
     残り時間は、サーバーが始めたときに決めた終了時刻（deadline）から数えます（再開しても時間は延びない）。
     ゲストの途中の解答は保存しないので、ゲストは再開できません。
+
+  ■ スマホの解答画面（2026-11-29。640px 未満の幅だけ。PC と 640〜1023px の見た目は今までどおり）
+    - 上の帯（何問目か・解答済みの数・残り時間）を、画面の上に貼り付ける（sticky）。下へ読み進めても、残り時間が見える。
+    - 問題番号の一覧は、ふだんは隠し、下の「一覧」ボタンで、画面の下から出てくる板（ボトムシート）に出す。
+      65問の番号を問題の上に並べると、問題文が画面の下に押し出されてしまうため。番号のボタンは 44px の高さにして押しやすくする。
+    - 「前へ・一覧・次へ・提出する」を、画面の下に貼り付ける。親指で届く場所に、いつも同じ並びで出す。
 */
 
 import { domainName } from "@study-shiken/aif-core/domains";
@@ -98,6 +104,8 @@ export function ExamRunner({
   const [result, setResult] = useState<{ graded: GradedSet; saved: boolean; late: boolean } | null>(null);
   const [resumable, setResumable] = useState<ResumableSession | null>(null); // 続きから再開できるセッション
   const [resumeCheckedAt, setResumeCheckedAt] = useState(0); // 上を読み込んだ時刻（残り時間の表示に使う）
+  const [gridOpen, setGridOpen] = useState(false); //            スマホで問題番号の一覧（ボトムシート）を開いているか
+  const gridButtonRef = useRef<HTMLButtonElement>(null); //      一覧を閉じたとき、フォーカスを戻す先（「一覧」ボタン）
 
   /*
     ログイン中と分かったら、この回の続きから再開できるセッションがあるかを聞く。
@@ -261,6 +269,22 @@ export function ExamRunner({
     return () => clearInterval(timer);
   }, [phase, endsAt]);
 
+  /*
+    スマホの問題番号の一覧（ボトムシート）を開いている間は、Esc キーで閉じられるようにする。
+    閉じたら、フォーカスを「一覧」ボタンに戻す（キーボードで操作している人が、どこにいるか分からなくならないように）。
+  */
+  useEffect(() => {
+    if (!gridOpen) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setGridOpen(false);
+        gridButtonRef.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [gridOpen]);
+
   const remaining = endsAt === null ? null : remainingSeconds(endsAt, now);
 
   if (phase === "result" && result) {
@@ -352,8 +376,11 @@ export function ExamRunner({
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_14rem]">
       <div>
-        {/* 上の帯：何問目か・残り時間・解答済みの数 */}
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+        {/*
+          上の帯：何問目か・残り時間・解答済みの数。
+          スマホでは画面の上に貼り付ける（max-sm:sticky top-0）。-mx-4 と px-4 で、帯の背景を画面の端まで広げる
+        */}
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm max-sm:sticky max-sm:top-0 max-sm:z-20 max-sm:-mx-4 max-sm:flex-nowrap max-sm:border-b max-sm:border-line max-sm:bg-bg max-sm:px-4 max-sm:py-2">
           <span className="font-bold">
             問{index + 1} / {questions.length}
           </span>
@@ -398,14 +425,16 @@ export function ExamRunner({
                     }`}
                   >
                     <span className="font-bold">{on ? "✓" : ""}{label}</span>
-                    <span className="min-w-0 break-words">{c}</span>
+                    <span className="jp-text min-w-0 break-words">{c}</span>
                   </button>
                 </li>
               );
             })}
           </ul>
-          <label className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm">
+          {/* スマホでは、枠つきの幅いっぱいの押しやすい形にする（チェックの印も大きく） */}
+          <label className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm max-sm:flex max-sm:w-full max-sm:rounded-md max-sm:border max-sm:border-line max-sm:px-3">
             <input
+              className="max-sm:size-5"
               type="checkbox"
               checked={marked.has(q.id)}
               onChange={() => {
@@ -419,14 +448,30 @@ export function ExamRunner({
           </label>
         </Card>
 
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={() => setIndex(index - 1)} disabled={index === 0}>
+        {/*
+          前へ・次へ・提出する。スマホでは画面の下に貼り付け（max-sm:sticky bottom-0）、4つを同じ幅で並べる（grid-cols-4）。
+          pb の env(safe-area-inset-bottom) ＝ iPhone の画面の下のバー（ホームに戻る線）の高さ。PWA でホーム画面から開いたとき、
+          ボタンがその線に重ならないように空ける（線のない画面では 0）。
+        */}
+        <div className="mt-4 flex flex-wrap gap-2 max-sm:sticky max-sm:bottom-0 max-sm:z-20 max-sm:-mx-4 max-sm:grid max-sm:grid-cols-4 max-sm:border-t max-sm:border-line max-sm:bg-paper max-sm:px-4 max-sm:pt-2 max-sm:pb-[calc(0.5rem+env(safe-area-inset-bottom))]">
+          <Button variant="secondary" onClick={() => setIndex(index - 1)} disabled={index === 0} className="max-sm:px-2">
             前へ
           </Button>
-          <Button variant="secondary" onClick={() => setIndex(index + 1)} disabled={index === questions.length - 1}>
+          {/* 問題番号の一覧を開くボタン（スマホだけ。PC では一覧がいつも横に出ている） */}
+          <Button
+            ref={gridButtonRef}
+            variant="secondary"
+            onClick={() => setGridOpen(true)}
+            aria-expanded={gridOpen}
+            aria-controls="question-grid"
+            className="max-sm:px-2 sm:hidden"
+          >
+            一覧
+          </Button>
+          <Button variant="secondary" onClick={() => setIndex(index + 1)} disabled={index === questions.length - 1} className="max-sm:px-2">
             次へ
           </Button>
-          <Button onClick={() => setConfirming(true)} disabled={phase === "submitting"} className="ml-auto">
+          <Button onClick={() => setConfirming(true)} disabled={phase === "submitting"} className="ml-auto max-sm:ml-0 max-sm:px-2">
             {phase === "submitting" ? "採点しています…" : "提出する"}
           </Button>
         </div>
@@ -457,35 +502,67 @@ export function ExamRunner({
         )}
       </div>
 
-      {/* 問題番号の一覧：押すとその問題へ。解答済み・見直しの印を、色だけでなく文字でも示す */}
-      <nav aria-label="問題番号の一覧" className="order-first lg:order-none">
-        <ol className="grid grid-cols-8 gap-1 sm:grid-cols-10 lg:grid-cols-5">
-          {questions.map((x, i) => {
-            const done = isAnswered(x, answers[x.id]);
-            const mark = marked.has(x.id);
-            return (
-              <li key={x.id}>
-                <button
-                  type="button"
-                  onClick={() => setIndex(i)}
-                  aria-current={i === index ? "step" : undefined}
-                  aria-label={`問${i + 1}${done ? "（解答済み）" : "（未解答）"}${mark ? "（見直し）" : ""}`}
-                  className={`relative h-9 w-full rounded border text-xs tabular-nums ${
-                    i === index ? "border-2 border-navy font-bold" : "border-line"
-                  } ${done ? "bg-navy/10" : "bg-white"}`}
-                >
-                  {i + 1}
-                  {mark && (
-                    <span aria-hidden="true" className="absolute -top-1 -right-1 text-[10px] text-accent">
-                      ●
-                    </span>
-                  )}
-                </button>
-              </li>
-            );
-          })}
-        </ol>
-      </nav>
+      {/*
+        問題番号の一覧：押すとその問題へ。解答済み・見直しの印を、色だけでなく文字でも示す。
+        スマホでは、ふだんは隠し（max-sm:hidden）、「一覧」ボタンで画面の下から出す板（ボトムシート）にする。
+        後ろの半透明の幕を押すか、「閉じる」か、Esc キーで閉じる。番号を押しても閉じる。
+      */}
+      {gridOpen && (
+        <div aria-hidden="true" className="fixed inset-0 z-30 bg-black/40 sm:hidden" onClick={() => setGridOpen(false)} />
+      )}
+      <div
+        id="question-grid"
+        className={`order-first lg:order-none ${
+          gridOpen
+            ? "max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:z-40 max-sm:max-h-[75vh] max-sm:overflow-y-auto max-sm:rounded-t-xl max-sm:bg-paper max-sm:px-4 max-sm:pt-3 max-sm:pb-[calc(1rem+env(safe-area-inset-bottom))] max-sm:shadow-2xl"
+            : "max-sm:hidden"
+        }`}
+      >
+        <div className="mb-2 flex items-center justify-between sm:hidden">
+          <p className="font-bold text-navy">
+            問題番号の一覧
+            <span className="block text-xs font-normal text-sub">
+              解答済み {answeredCount} / {questions.length}
+            </span>
+          </p>
+          <Button variant="secondary" onClick={() => setGridOpen(false)}>
+            閉じる
+          </Button>
+        </div>
+        <nav aria-label="問題番号の一覧">
+          <ol className="grid grid-cols-8 gap-1 sm:grid-cols-10 lg:grid-cols-5 max-sm:grid-cols-6 max-sm:gap-2">
+            {questions.map((x, i) => {
+              const done = isAnswered(x, answers[x.id]);
+              const mark = marked.has(x.id);
+              return (
+                <li key={x.id}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIndex(i);
+                      setGridOpen(false);
+                    }}
+                    aria-current={i === index ? "step" : undefined}
+                    aria-label={`問${i + 1}${done ? "（解答済み）" : "（未解答）"}${mark ? "（見直し）" : ""}`}
+                    className={`relative h-9 w-full rounded border text-xs tabular-nums max-sm:h-11 max-sm:text-sm ${
+                      i === index ? "border-2 border-navy font-bold" : "border-line"
+                    } ${done ? "bg-navy/10" : "bg-white"}`}
+                  >
+                    {i + 1}
+                    {mark && (
+                      <span aria-hidden="true" className="absolute -top-1 -right-1 text-[10px] text-accent">
+                        ●
+                      </span>
+                    )}
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+        {/* スマホの一覧の下に、印の見方を出す */}
+        <p className="mt-3 text-xs text-sub sm:hidden">色の濃い番号は解答済み、<span className="text-accent">●</span> は「あとで見直す」の印です。</p>
+      </div>
     </div>
   );
 }

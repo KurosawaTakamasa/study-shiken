@@ -15,6 +15,15 @@
     流れの図（flow）と入れ子の図（nest）は、SVG ではなく、四角い枠（div）と矢印の文字（→・↓）で描きます。
     文字が長くても枠の中で折り返すので、スマホの幅でもはみ出しません。
     読み上げソフトでは、枠の中の文字がそのまま順に読まれます（矢印は aria-hidden で読ませない）。
+
+  ■ スマホでの表（2026-11-29）
+    解説の表は、ほとんどが「選択肢｜判定｜理由」の3列です。375px の幅で3列に並べると、1列が狭くなり、
+    「判／定」のように見出しが1文字ずつ折れ、理由の文も細長くなって読みにくくなります。
+    横にスクロールさせる形も試せますが、理由の文を読むたびに横へ動かすのは手間です。
+    そこで、640px 未満では表の代わりに「1行を1枚のカード」にして出します（TableCards）。
+    カードの見出しが1列めの文字（例：「A（…）」）、その下に「判定 ◯」「理由 …」と、列の名前と中身を組で並べます。
+    PC（640px 以上）では、今までどおりの表です。どちらか片方だけを CSS で出す（もう片方は display: none）ので、
+    読み上げソフトにも、見えている方だけが読まれます。
 */
 
 import { splitBold, type ExplBlock } from "@study-shiken/aif-core/explanation";
@@ -72,6 +81,49 @@ function NestBox({ items, depth }: { items: string[]; depth: number }) {
 }
 
 /**
+ * スマホ用：表の1行を1枚のカードにして並べる（640px 未満でだけ出す。sm:hidden）。
+ * dl ＝ 「項目名（dt）と中身（dd）」の組の一覧。列の名前と中身が組であることが、読み上げソフトにも伝わる。
+ *
+ * @param head 表の見出し（列の名前）
+ * @param rows 表の行（1行めのセルをカードの見出しにする）
+ */
+function TableCards({ head, rows }: { head: string[]; rows: string[][] }) {
+  return (
+    <ul className="space-y-2 sm:hidden">
+      {rows.map((row, i) => (
+        <li key={i} className="rounded-md border border-line bg-paper p-3 text-sm">
+          <p className="mb-1 font-bold">
+            <Inline text={row[0]} />
+          </p>
+          {/*
+            2列の表（「用語｜説明」など）は、列の名前を出さずに中身だけ（毎回同じ列の名前が出ても、読む手間が増えるだけのため）。
+            3列以上は、2列めから下を「列の名前（左）と中身（右）」の組にして、1行ずつ並べる
+          */}
+          {row.length === 2 ? (
+            <p className="leading-relaxed">
+              <Inline text={row[1]} />
+            </p>
+          ) : (
+            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+              {row.slice(1).map((cell, j) => (
+                <div key={j} className="contents">
+                  <dt className="text-xs leading-6 whitespace-nowrap text-sub">
+                    <Inline text={head[j + 1] ?? ""} />
+                  </dt>
+                  <dd className="min-w-0 leading-relaxed">
+                    <Inline text={cell} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
  * 解説の部品1つを表示する。
  *
  * @param block 解説の部品
@@ -110,8 +162,13 @@ function Block({ block }: { block: ExplBlock }) {
     case "table":
       return (
         <figure>
-          {/* 表が画面の幅より広いときは、表の中だけ横に動かせるようにする（ページ全体ははみ出さない） */}
-          <div className="overflow-x-auto">
+          {/* スマホ（640px 未満）は、行ごとのカード */}
+          <TableCards head={block.head} rows={block.rows} />
+          {/*
+            PC は表。表が画面の幅より広いときは、表の中だけ横に動かせるようにする（ページ全体ははみ出さない）。
+            max-sm:hidden ＝ スマホでは隠す（上のカードを出すため）
+          */}
+          <div className="overflow-x-auto max-sm:hidden">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr>

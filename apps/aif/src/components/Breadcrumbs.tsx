@@ -56,7 +56,11 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
           {items.map((item, i) => {
             const isLast = i === items.length - 1;
             return (
-              <li key={item.href} className="flex items-center gap-x-2">
+              /*
+                スマホ（640px 未満）では、最後の項目（今いるページ）を出さない（2026-11-29）。
+                すぐ下の見出し（h1）と同じ文字で、長い記事の題名だと「＞」だけが前の行に残る不自然な折り返しになるため
+              */
+              <li key={item.href} className={`flex items-center gap-x-2 ${isLast ? "max-sm:hidden" : ""}`}>
                 {i > 0 && <span aria-hidden="true">＞</span>}
                 {isLast ? (
                   <span aria-current="page">{item.name}</span>

@@ -50,6 +50,33 @@ function shortDate(iso: string): string {
 }
 
 /**
+ * アカウントの設定へのリンク（2026-11-29 docs/spec/10-multi-exam.md 9-11）。
+ * パスワードと登録メールアドレスの変更は、3つのサイトで共通のアカウント（同じ Cognito）なので、
+ * 入口のサイトの1か所（/mypage/account）にだけ画面を置き、ここからリンクする。
+ * 別のサイトなので、Next.js の Link ではなく、ふつうの <a> と絶対 URL（PORTAL_ORIGIN は src/lib/brand.ts）にする。
+ * ログインの記録（cookie）は *.study-shiken.com で共有しているので、移った先でもログインしたままになる。
+ *
+ * 成績の読み込みとは関係のないリンクなので、成績を読めなかったとき・読み込み中にも出す
+ * （基本情報のマイページの退会のリンクや、入口のマイページと同じく、ログインしていればいつでも出る形。2026-11-29）。
+ */
+function AccountSettings() {
+  return (
+    <section aria-labelledby="mypage-account" className="border-t border-line pt-6 text-sm">
+      <h2 id="mypage-account" className="mb-1 font-bold text-sub">
+        アカウントの設定
+      </h2>
+      <p className="mb-1 text-sub">パスワードと登録メールアドレスは、スタディしけんの入口のサイトで変えられます（基本情報 科目B と共通）。</p>
+      <a
+        href={`${PORTAL_ORIGIN}/mypage/account`}
+        className="inline-flex min-h-11 items-center text-navy underline underline-offset-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
+      >
+        アカウントの設定へ
+      </a>
+    </section>
+  );
+}
+
+/**
  * マイページの中身。
  *
  * @param props.sets 回の一覧（ID・名前など）
@@ -81,14 +108,25 @@ export function MyPageView({ sets }: { sets: SetRef[] }) {
       </Notice>
     );
   }
+  // 成績を読めなかったとき・読み込み中も、アカウントの設定へのリンクは出す（上の AccountSettings の説明）
   if (error) {
     return (
-      <Notice kind="error" title="読み込めませんでした">
-        <p>{error}</p>
-      </Notice>
+      <div className="space-y-6">
+        <Notice kind="error" title="読み込めませんでした">
+          <p>{error}</p>
+        </Notice>
+        <AccountSettings />
+      </div>
     );
   }
-  if (!stats) return <p className="text-sub">成績を読み込んでいます…</p>;
+  if (!stats) {
+    return (
+      <div className="space-y-6">
+        <p className="text-sub">成績を読み込んでいます…</p>
+        <AccountSettings />
+      </div>
+    );
+  }
 
   const byId = new Map(sets.map((s) => [s.id, s]));
   const nextMock = sets.find((s) => s.mode === "mock" && stats.bestRateBySet[s.id] === undefined);
@@ -149,14 +187,17 @@ export function MyPageView({ sets }: { sets: SetRef[] }) {
           <ul className="space-y-3">
             {stats.byDomain.map((d) => (
               <li key={d.domain} className="text-sm">
-                <div className="mb-1 flex flex-wrap justify-between gap-x-3">
-                  <span>
+                {/* スマホでは「分野名（左）｜正答率（右）」を折り返さずに並べる（正答率だけが次の行に落ちないように） */}
+                <div className="mb-1 flex flex-wrap justify-between gap-x-3 max-sm:flex-nowrap">
+                  <span className="jp-phrase min-w-0">
                     分野{d.domain}：{domainName(d.domain)}
                     {/* 苦手な分野は、色だけでなく文字でも示す */}
                     {d.domain === stats.weakestDomain && <span className="ml-2 font-bold text-ng">（いちばん苦手）</span>}
                   </span>
-                  <span className="tabular-nums">
-                    <span className="font-bold">{d.rate}%</span>（{d.correct}/{d.total}問）
+                  <span className="tabular-nums max-sm:shrink-0 max-sm:text-right">
+                    <span className="font-bold">{d.rate}%</span>
+                    {/* スマホでは、問題数を正答率の下の行に出す（右の列が広くなりすぎないように） */}
+                    <span className="max-sm:block max-sm:text-xs max-sm:text-sub">（{d.correct}/{d.total}問）</span>
                   </span>
                 </div>
                 <div aria-hidden="true" className="h-2.5 w-full overflow-hidden rounded-full bg-bg">
@@ -204,24 +245,7 @@ export function MyPageView({ sets }: { sets: SetRef[] }) {
         )}
       </Card>
 
-      {/*
-        アカウントの設定（2026-11-29 docs/spec/10-multi-exam.md 9-11）。パスワードと登録メールアドレスの変更は、
-        3つのサイトで共通のアカウント（同じ Cognito）なので、入口のサイトの1か所（/mypage/account）にだけ画面を置き、ここからリンクする。
-        別のサイトなので、Next.js の Link ではなく、ふつうの <a> と絶対 URL（PORTAL_ORIGIN は src/lib/brand.ts）にする。
-        ログインの記録（cookie）は *.study-shiken.com で共有しているので、移った先でもログインしたままになる。
-      */}
-      <section aria-labelledby="mypage-account" className="border-t border-line pt-6 text-sm">
-        <h2 id="mypage-account" className="mb-1 font-bold text-sub">
-          アカウントの設定
-        </h2>
-        <p className="mb-1 text-sub">パスワードと登録メールアドレスは、スタディしけんの入口のサイトで変えられます（基本情報 科目B と共通）。</p>
-        <a
-          href={`${PORTAL_ORIGIN}/mypage/account`}
-          className="inline-flex min-h-11 items-center text-navy underline underline-offset-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
-        >
-          アカウントの設定へ
-        </a>
-      </section>
+      <AccountSettings />
     </div>
   );
 }

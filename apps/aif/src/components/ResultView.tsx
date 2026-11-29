@@ -131,12 +131,15 @@ export function ResultView({
         <ul className="space-y-3">
           {result.byDomain.map((d) => (
             <li key={d.domain} className="text-sm">
-              <div className="mb-1 flex flex-wrap justify-between gap-x-3">
-                <span>
+              {/* スマホでは「分野名（左）｜正答率（右）」を折り返さずに並べる（正答率だけが次の行に落ちないように） */}
+              <div className="mb-1 flex flex-wrap justify-between gap-x-3 max-sm:flex-nowrap">
+                <span className="jp-phrase min-w-0">
                   分野{d.domain}：{domainName(d.domain)}
                 </span>
-                <span className="tabular-nums">
-                  <span className="font-bold">{d.rate}%</span>（{d.correct}/{d.total}問）
+                <span className="tabular-nums max-sm:shrink-0 max-sm:text-right">
+                  <span className="font-bold">{d.rate}%</span>
+                  {/* スマホでは、問題数を正答率の下の行に出す（右の列が広くなりすぎないように） */}
+                  <span className="max-sm:block max-sm:text-xs max-sm:text-sub">（{d.correct}/{d.total}問）</span>
                 </span>
               </div>
               {/* 正答率のバー（数字は上の文字で読み上げられるので、バーは読み上げない） */}

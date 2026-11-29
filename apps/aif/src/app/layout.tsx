@@ -21,6 +21,7 @@ import { ServiceWorkerRegister } from "@study-shiken/ui/ServiceWorkerRegister";
 
 import { AmplifyClient } from "@/components/AmplifyClient";
 import { HeaderAuth } from "@/components/HeaderAuth";
+import { MobileMenu } from "@/components/MobileMenu";
 import { APP_DESCRIPTION, APP_NAME, DISCLAIMER, PORTAL_ORIGIN, PRIVACY_URL, SHORT_NAME, SITE_NAME, SITE_ORIGIN, TERMS_URL } from "@/lib/brand";
 
 import "./globals.css";
@@ -79,14 +80,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         */}
         <ServiceWorkerRegister />
         <AmplifyClient>
-        <header className="bg-navy text-white">
+        {/*
+          ヘッダー。スマホ（640px 未満）と PC で形を変えます（2026-11-29 開発者の依頼「スマホではスマホのデザインに。PC はそのまま」）。
+            PC   … サイトの名前・リンクの並び・ログインまわりを1段に並べる（今までどおり）
+            スマホ … サイトの名前と「メニュー」ボタンの1段だけ。リンクはメニューの中（src/components/MobileMenu.tsx）
+          max-sm: ＝ 640px 未満の幅でだけ効く Tailwind の書き方。sm:hidden ＝ 640px 以上で隠す。
+          こうして「スマホだけ」の決まりを分けておくと、PC の見た目は1画素も変わりません。
+          relative ＝ メニュー（absolute）を、ヘッダーのすぐ下に重ねる基準にするため。
+          pt-[env(safe-area-inset-top)] ＝ iPhone の画面の上の切り欠き（時計の帯）の高さだけ空ける（PWA でホーム画面から開いたときのため。
+          切り欠きのない画面や PC では 0 なので、見た目は変わらない）。
+        */}
+        <header className="relative bg-navy pt-[env(safe-area-inset-top)] text-white">
           {/* flex-wrap ＝ 入りきらないときは折り返す（スマホ幅で横にはみ出さないように） */}
-          <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-x-5 gap-y-1 px-4 py-2">
-            <Link href="/" className="flex flex-col py-1 leading-tight focus-visible:outline-3 focus-visible:outline-white">
+          <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-x-5 gap-y-1 px-4 py-2 max-sm:flex-nowrap max-sm:gap-x-3">
+            <Link href="/" className="flex min-w-0 flex-col py-1 leading-tight focus-visible:outline-3 focus-visible:outline-white">
               <span className="text-xs">{SITE_NAME}</span>
               <span className="font-bold">{APP_NAME}</span>
             </Link>
-            <nav aria-label="出題モード" className="flex gap-4 text-[15px] font-bold">
+            <nav aria-label="出題モード" className="flex gap-4 text-[15px] font-bold max-sm:hidden">
               {NAV.map((n) => (
                 <Link key={n.href} href={n.href} className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-3 focus-visible:outline-white">
                   {n.label}
@@ -94,9 +105,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               ))}
             </nav>
             {/* ml-auto ＝ 右に寄せる。スマホ幅で入りきらないときは、折り返して次の行に出る */}
-            <div className="ml-auto text-[15px] font-bold">
+            <div className="ml-auto text-[15px] font-bold max-sm:hidden">
               <HeaderAuth />
             </div>
+            {/* スマホだけの「メニュー」ボタン（PC では出ない） */}
+            <MobileMenu nav={NAV} />
           </div>
         </header>
         {children}

@@ -70,11 +70,12 @@ export default function Home() {
         <Card>
           <ul className="space-y-2">
             {DOMAINS.map((d) => (
-              <li key={d.id} className="flex flex-wrap items-baseline justify-between gap-x-3">
-                <span>
+              // スマホでは折り返さずに「分野名（左。長いと文節で折り返す）｜配点（右）」に並べる（配点だけが次の行に落ちないように）
+              <li key={d.id} className="flex flex-wrap items-baseline justify-between gap-x-3 max-sm:flex-nowrap">
+                <span className="jp-phrase min-w-0">
                   分野{d.id}：{d.name}
                 </span>
-                <span className="font-bold tabular-nums text-navy">{d.weight}%</span>
+                <span className="font-bold tabular-nums text-navy max-sm:shrink-0">{d.weight}%</span>
               </li>
             ))}
           </ul>
