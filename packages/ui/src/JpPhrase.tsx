@@ -9,9 +9,16 @@
   ■ しくみ
     Chrome・Edge は、CSS の word-break: auto-phrase だけで文節の切れ目で折り返せます（jp-wrap.css）。
     iPhone の Safari はこれに対応していないので、この部品が代わりに次のことをします。
-      1. ページの文字（テキストノード ＝ HTML の中の文字の部分）を1つずつ見て、文節の切れ目に「幅のない空白」（ZWSP）を入れる
-      2. <html> に印のクラス jp-phrase-polyfill を付ける。jp-wrap.css は、この印があるときだけ word-break: keep-all
-         （空白の位置でだけ折り返す）にするので、ZWSP の位置＝文節の切れ目でだけ折り返すようになる
+      1. ページの文字（テキストノード ＝ HTML の中の文字の部分）を1つずつ見て、「短い文字」なら、文節の切れ目に
+         「幅のない空白」（ZWSP）を入れ、その文字の入っているかたまり（段落・見出しなど）に印の属性 data-jp を付ける
+      2. <html> に印のクラス jp-phrase-polyfill を付ける。jp-wrap.css は、この印と data-jp があるところだけ
+         word-break: keep-all（空白の位置でだけ折り返す）にするので、ZWSP の位置＝文節の切れ目でだけ折り返すようになる
+
+    ■ 短い文字だけにする理由
+      問題文・解説のような長い文まで文節で折り返すと、「動き方を、」だけの行ができるなど、行の右端が大きくでこぼこになり、
+      かえって読みにくくなりました（2026-11-30 に iPhone と同じエンジンで確かめた）。長い文は、ふつうの日本語の本と同じく
+      どの文字の間でも折り返し、最後の行に1〜2文字だけ落ちるのは CSS の text-wrap: pretty で防ぎます。
+      「短い」＝ 見出し・ボタン・リンク・項目名など（ALWAYS）か、かたまりの文字が SHORT_LIMIT 文字以下のもの。
       3. あとから画面が変わったとき（ページの移動・問題の切り替えなど）も、MutationObserver
          （ページの中身が変わったことを知らせてくれるブラウザのしくみ）で知り、新しい文字にも同じことをする
     polyfill（ポリフィル）＝ ブラウザにない機能を、JavaScript で後から補うもの。
@@ -19,8 +26,10 @@
   ■ 安全のための決まり
     ・auto-phrase に対応しているブラウザ（Chrome など）と、PC の幅（640px 以上）では何もしない（BudouX も読み込まない）。
       Playwright の通し確認（Chrome で動かす）にも影響しない。
-    ・文字の中身（nodeValue）だけを変え、HTML の要素は足さない。React が管理している画面を、要素ごと作り替えると、
-      React が「知らない要素」でエラーになるため。React が文字を書き換えたときは、印が消えるので、2.の監視で入れ直す。
+    ・文字の中身（nodeValue）と、印の属性（data-jp）だけを変え、HTML の要素は足さない。React が管理している画面を、
+      要素ごと作り替えると、React が「知らない要素」でエラーになるため。class ではなく data-jp にしているのは、
+      React が class を書き直したときに、印が消えないようにするため（React は、自分が書いていない属性には触らない）。
+      React が文字を書き換えたときは、ZWSP が消えるので、3.の監視で入れ直す。
     ・入力欄・プログラムやコードの欄（pre・code）・問題の選択肢など（クラス jp-text）は触らない。
     ・コピーしたときは、ZWSP を取り除いてから貼り付けの文字にする（見えない文字が、貼り付けた先に入らないように）。
     ・React が画面を組み立て終わる（hydration ＝ サーバーで作った HTML に、ブラウザ側の動きをつなぐこと）前に文字を変えると、
@@ -33,6 +42,25 @@ import { insertPhraseBreaks, stripPhraseBreaks, ZWSP } from "./jp-phrase";
 
 /** この中の文字は触らない（入力欄・プログラム・選択肢など） */
 const SKIP = "pre,code,kbd,samp,script,style,noscript,textarea,input,select,option,svg,[contenteditable],.jp-text";
+
+/** 長さに関係なく、いつも文節で折り返すもの（短い文字が入るところ） */
+const ALWAYS = "h1,h2,h3,h4,h5,h6,summary,legend,button,a,label,dt,th,[role=tab]";
+
+/** これ以下の文字数のかたまりは「短い文字」として、文節で折り返す（スマホの1行は15〜20文字ほど。4行くらいまで） */
+const SHORT_LIMIT = 60;
+
+/**
+ * 文字の入っている「かたまり」（段落・見出し・項目など、行を作る要素）を探す。
+ * <span> や <strong> のような、文の中の一部（インライン）の要素は飛ばして、外側をたどる。
+ *
+ * @param el 文字のすぐ外の要素
+ * @returns かたまりの要素
+ */
+function blockOf(el: Element): Element {
+  let cur: Element = el;
+  while (cur.parentElement && getComputedStyle(cur).display.startsWith("inline")) cur = cur.parentElement;
+  return cur;
+}
 
 /** 文節の切れ目に印を入れる、と決める画面の幅（jp-wrap.css と同じ 640px 未満） */
 const NARROW = "(width < 40rem)";
@@ -68,13 +96,18 @@ export function JpPhrase() {
       const parser = new Parser(jaModel);
       const parse = (s: string) => parser.parse(s);
 
-      /** テキストノード1つに印を入れる */
+      /** テキストノード1つに印を入れる（短い文字のときだけ） */
       const fix = (t: Text) => {
         const el = t.parentElement;
         if (!el || done.get(t) === t.data || el.closest(SKIP)) return;
+        done.set(t, t.data);
+        const block = blockOf(el);
+        const short = !!el.closest(ALWAYS) || (block.textContent ?? "").replaceAll(ZWSP, "").length <= SHORT_LIMIT;
+        if (!short) return;
         const next = insertPhraseBreaks(t.data, parse);
         if (next !== t.data) t.data = next;
         done.set(t, t.data);
+        if (!block.hasAttribute("data-jp")) block.setAttribute("data-jp", "");
       };
       /** ある場所より下の、すべてのテキストノードに印を入れる */
       const fixAll = (root: Node) => {

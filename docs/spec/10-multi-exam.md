@@ -406,7 +406,7 @@ study-shiken.com            ← 入口（apps/portal）。試験を選ぶ・お�
 ## 9-16. スマホの文字の折り返しと、引っぱって更新（2026-11-30 開発者の依頼「表示がズレる箇所がたくさんある。スマホの画面サイズによってデザインが崩れないように」「下方向の枠外に画面をスライドすると更新されるように。問題を解いている場合は更新していいか確認する」）
 
 - **折り返し**：5つのアプリで共通の `packages/ui/src/jp-wrap.css`（各アプリの globals.css から @import）と `JpPhrase.tsx`（layout.tsx に置く）。
-  - Chrome・Edge は CSS の `word-break: auto-phrase`（文節の切れ目で折り返す）。iPhone の Safari はこれに対応していないので、`JpPhrase` が BudouX（`budoux@0.10.3`）で文節の切れ目に ZWSP（幅のない空白）を入れ、`<html class="jp-phrase-polyfill">` のときだけ `word-break: keep-all` ＋ `overflow-wrap: anywhere`（表の見出し th は break-word）にする。Chrome と PC の幅（640px 以上）では何もしない。コピーした文からは ZWSP を取り除く。
+  - Chrome・Edge は CSS の `word-break: auto-phrase`（文節の切れ目で折り返す）。iPhone の Safari はこれに対応していないので、`JpPhrase` が BudouX（`budoux@0.10.3`）で短い文字（見出し・ボタン・項目名と、60文字以下のかたまり）の文節の切れ目に ZWSP（幅のない空白）を入れて data-jp を付け、そこだけ `word-break: keep-all` ＋ `overflow-wrap: anywhere`（表の見出し th は break-word）にする。長い文（問題文・解説）は、行の右端がでこぼこにならないよう、ふつうの折り返しのまま。Chrome と PC の幅（640px 以上）では何もしない。コピーした文からは ZWSP を取り除く。
   - 見出しは `text-wrap: balance`、文は `text-wrap: pretty`（最後の行が1〜2文字にならない）。
   - 点検（WebKit＝iPhone と同じエンジン、幅 320・375〈文字 120%〉・390）：AWS AI の短い文字の「言葉の途中の改行」253 → 15、最後の行が短い 80 → 2。5つのアプリとも横のはみ出しなし。残りは「…に／関する」のような助詞のあとの切れ目（自然）と、1行に入らない長い複合語。
 - **引っぱって更新**：`packages/ui/src/PullToRefresh.tsx`（5つのアプリの layout.tsx）と `leave-guard.ts`（`useLeaveGuard`。解いている途中の印と beforeunload を1か所に）。ページのいちばん上で 80px 以上下へ引っぱって離すと読み込み直す。解いている途中（模擬試験・練習・1問ずつ・用語の練習）なら、画面の中の確認（`<dialog>`）を先に出す。ホーム画面に追加した PWA とアプリ内ブラウザには、ブラウザの引っぱって更新がないため。iOS Safari は beforeunload の確認を出さないので、iPhone で確認できるのはこのダイアログだけ。

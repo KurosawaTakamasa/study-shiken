@@ -14,9 +14,11 @@
   ■ ここでの決まり（スマホの幅＝640px 未満だけ。PC の見た目は変えない）
     1. 文節で折り返す
          Chrome・Edge … 見出し・ボタン・リンク・項目名など短い文字に word-break: auto-phrase（文節の切れ目で折り返す）
-         iPhone の Safari … auto-phrase に対応していないので、部品 JpPhrase.tsx が文節の切れ目に「幅のない空白」（ZWSP）を入れ、
-                            <html> に印 jp-phrase-polyfill を付ける。印があるときだけ、ページ全体を word-break: keep-all
+         iPhone の Safari … auto-phrase に対応していないので、部品 JpPhrase.tsx が、短い文字（見出し・ボタン・項目名や、
+                            60文字以下のかたまり）の文節の切れ目に「幅のない空白」（ZWSP）を入れ、そのかたまりに data-jp を付ける。
+                            <html> に印 jp-phrase-polyfill があるときだけ、data-jp のところを word-break: keep-all
                             （空白の位置でだけ折り返す）にする ＝ 文節の切れ目でだけ折り返す。
+                            長い文（問題文・解説）は、行の右端がでこぼこにならないよう、ふつうの折り返しのまま（JpPhrase.tsx の説明）。
                             印は JavaScript が動いたあとに付くので、動かなかったときは今までどおりの折り返しのまま（悪くはならない）。
        overflow-wrap: anywhere … 1つの文節が1行に入りきらないときだけ、その中で折ってよい（画面の横にはみ出さないように）。
          break-word ではなく anywhere にしているのは、表の列やカードの「いちばん狭くできる幅」を、文節の長さに縛らないためです。
@@ -43,7 +45,7 @@
       word-break: auto-phrase;
     }
     /* iPhone の Safari：JpPhrase.tsx が文節の切れ目に印を入れたあとだけ（:where の中に html の印を入れて、細かさを 0 のままにする） */
-    :where(html.jp-phrase-polyfill body) {
+    :where(html.jp-phrase-polyfill [data-jp]) {
       word-break: keep-all;
       overflow-wrap: anywhere;
     }
@@ -51,7 +53,7 @@
       表の見出し（th）だけは break-word にする。anywhere だと、表の列が「1文字の幅」まで縮められてしまい、
       「回数」が「回／数」のように折れたため（見出しは短いので、文節の長さで列の幅を取っても、はみ出しにくい）。
     */
-    :where(html.jp-phrase-polyfill th) {
+    :where(html.jp-phrase-polyfill th[data-jp]) {
       overflow-wrap: break-word;
     }
 
