@@ -1,0 +1,20 @@
+{
+  "name": "@study-shiken/joho1-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "共通テスト「情報Ⅰ」の純粋なロジック（問題の型・採点・形の確認・回の組み方・90論点）。画面（apps/joho1）とスクリプトから使う。docs/spec/12-joho1.md",
+  "//": "type: module は、aif-core と同じく、あとで Amplify のバックエンドの組み立て（ESM）からも読めるようにするため",
+  "type": "module",
+  "exports": {
+    "./types": "./src/types.ts",
+    "./topics": "./src/topics.ts",
+    "./inline": "./src/inline.ts",
+    "./explanation": "./src/explanation.ts",
+    "./grading": "./src/grading.ts",
+    "./sets": "./src/sets.ts",
+    "./check": "./src/check.ts"
+  },
+  "scripts": {
+    "test": "vitest run"
+  }
+}

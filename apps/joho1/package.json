@@ -1,0 +1,36 @@
+{
+  "name": "joho1",
+  "version": "0.1.0",
+  "private": true,
+  "description": "共通テスト「情報Ⅰ」の模試アプリ（joho1.study-shiken.com「共通テスト 情報Ⅰ 模試」。docs/spec/12-joho1.md）。ゲストだけで公開し、採点はサーバーアクション、記録は端末の中（localStorage）",
+  "scripts": {
+    "dev": "next dev -p 3003",
+    "build": "next build",
+    "start": "next start -p 3003",
+    "lint": "eslint",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "content:check": "tsx scripts/check-content.ts",
+    "content:build-sets": "tsx scripts/build-sets.ts"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "@study-shiken/ui": "*",
+    "@study-shiken/joho1-core": "*"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^5.1.0",
+    "tsx": "^4.23.15"
+  }
+}

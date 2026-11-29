@@ -1,0 +1,105 @@
+{
+  "note": "scripts/build-sets.ts が作るファイル（手で直さない）。正解は入っていない。draft: true は確認の済んでいない問題で組んだ見本の回",
+  "sets": [
+    {
+      "id": "j1-mock-01",
+      "mode": "mock",
+      "number": 1,
+      "title": "【見本】模擬試験 第1回",
+      "minutes": 60,
+      "topic": null,
+      "sections": [
+        {
+          "slot": "1",
+          "title": "第1問",
+          "questionIds": [
+            "j1-0002",
+            "j1-0003",
+            "j1-0004",
+            "j1-0005"
+          ]
+        },
+        {
+          "slot": "3",
+          "title": "第3問",
+          "questionIds": [
+            "j1-0001"
+          ]
+        }
+      ],
+      "draft": true
+    },
+    {
+      "id": "j1-t-C02-01",
+      "mode": "topic",
+      "number": 1,
+      "title": "【見本】C02 の練習 第1回",
+      "minutes": null,
+      "topic": "C02",
+      "sections": [
+        {
+          "slot": "topic",
+          "title": "論点の練習",
+          "questionIds": [
+            "j1-0004"
+          ]
+        }
+      ],
+      "draft": true
+    },
+    {
+      "id": "j1-t-A07-01",
+      "mode": "topic",
+      "number": 1,
+      "title": "【見本】A07 の練習 第1回",
+      "minutes": null,
+      "topic": "A07",
+      "sections": [
+        {
+          "slot": "topic",
+          "title": "論点の練習",
+          "questionIds": [
+            "j1-0005"
+          ]
+        }
+      ],
+      "draft": true
+    },
+    {
+      "id": "j1-t-D01-01",
+      "mode": "topic",
+      "number": 1,
+      "title": "【見本】D01 の練習 第1回",
+      "minutes": null,
+      "topic": "D01",
+      "sections": [
+        {
+          "slot": "topic",
+          "title": "論点の練習",
+          "questionIds": [
+            "j1-0003"
+          ]
+        }
+      ],
+      "draft": true
+    },
+    {
+      "id": "j1-t-S01-01",
+      "mode": "topic",
+      "number": 1,
+      "title": "【見本】S01 の練習 第1回",
+      "minutes": null,
+      "topic": "S01",
+      "sections": [
+        {
+          "slot": "topic",
+          "title": "論点の練習",
+          "questionIds": [
+            "j1-0002"
+          ]
+        }
+      ],
+      "draft": true
+    }
+  ]
+}

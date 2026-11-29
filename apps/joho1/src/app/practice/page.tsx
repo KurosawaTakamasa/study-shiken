@@ -1,0 +1,62 @@
+/*
+  ================================================================
+  /practice：論点の練習の回の一覧（時間の制限なし）
+  ================================================================
+  小問を、主な論点（P01 配列と添字 など。packages/joho1-core/src/topics.ts）ごとにまとめた回を、
+  指導要領の4つの分野ごとに並べます。論点の並びは、重要度の順（YouTube のロードマップの順位）です。
+  回のない論点は出しません（問題が増えたら、自動で増える）。
+*/
+
+import { AREAS, findTopic } from "@study-shiken/joho1-core/topics";
+
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { SetList } from "@/components/sets/SetList";
+import { PageHeader } from "@/components/ui/Card";
+import { loadSets } from "@/lib/questions.server";
+
+export const metadata = {
+  title: "論点の練習",
+  description: "共通テスト「情報Ⅰ」の論点（配列と添字・箱ひげ図・情報セキュリティなど）ごとに、短い問題を時間の制限なしで練習できます。登録なしで解けます。",
+  alternates: { canonical: "/practice" },
+};
+
+/** 論点の練習の回の一覧のページ */
+export default function PracticePage() {
+  const sets = loadSets().filter((s) => s.mode === "topic");
+  return (
+    <main className="mx-auto w-full max-w-3xl px-4 py-8">
+      <Breadcrumbs items={[{ name: "トップ", href: "/" }, { name: "論点の練習", href: "/practice" }]} />
+      <PageHeader
+        title="論点の練習"
+        description="1つの論点の短い問題（第1問の小問の形）を、時間の制限なしで解きます。苦手な論点をくり返し練習できます。"
+      />
+      <div className="space-y-8">
+        {AREAS.map((a) => {
+          const inArea = sets.filter((s) => s.topic && findTopic(s.topic)?.area === a.id);
+          const topicIds = [...new Set(inArea.map((s) => s.topic as string))];
+          return (
+            <section key={a.id} aria-labelledby={`area-${a.id}`}>
+              <h2 id={`area-${a.id}`} className="mb-3 text-lg font-bold text-navy">
+                ({a.id}) {a.name}
+              </h2>
+              {topicIds.length === 0 ? (
+                <p className="text-sm text-sub">準備中です。</p>
+              ) : (
+                <div className="space-y-4">
+                  {topicIds.map((t) => (
+                    <div key={t}>
+                      <h3 className="mb-2 font-bold">
+                        {t}　{findTopic(t)?.name}
+                      </h3>
+                      <SetList sets={inArea.filter((s) => s.topic === t)} testId={`topic-sets-${t}`} />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          );
+        })}
+      </div>
+    </main>
+  );
+}
