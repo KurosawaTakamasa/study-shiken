@@ -90,14 +90,45 @@ function ExamCard({ exam }: { exam: ExamEntry }) {
         ))}
       </ul>
       {open ? (
-        // 別のサイト（サブドメイン）へ移るので、Next.js の Link ではなく、ふつうの <a> を使う
-        <a href={href} className={buttonClass("primary", "md", "mt-4 w-full")}>
+        // 別のサイト（サブドメイン）へ移るので、Next.js の Link ではなく、ふつうの <a> を使う。
+        // max-sm:text-balance ＝ スマホで文字が2行になるとき、2行の長さをそろえる（「…ショナーの／演習へ」の形を避ける。globals.css）
+        <a href={href} className={buttonClass("primary", "md", "mt-4 w-full max-sm:text-balance")}>
           {exam.name}の演習へ
         </a>
       ) : (
         <p className="mt-4 text-sm text-sub">公開まで、もうしばらくお待ちください。</p>
       )}
     </Card>
+  );
+}
+
+/**
+ * 2つの試験の比べ方を、スマホ用に「試験ごとのカード」の形で出す（スマホの幅だけ。PC では表を出す）。
+ * 表（COMPARE_HEAD・COMPARE_ROWS）の列を、試験ごとに縦に並べ直したものです。
+ * <dl> ＝ 「項目名（dt）と中身（dd）」の組を並べる HTML の要素。読み上げソフトにも組として伝わります。
+ *
+ * sm:hidden で PC では隠すので、PC の見た目は変わりません。
+ * 表と同じ内容が HTML に2回入りますが、どちらか一方は display: none で、画面にも読み上げにも1つしか出ません。
+ */
+function CompareCards() {
+  // COMPARE_HEAD の1つめは空（行の見出しの列）なので、2つめ・3つめが試験の名前
+  const exams = COMPARE_HEAD.slice(1).map((name, col) => ({ name, col: col + 1 }));
+  return (
+    <div className="space-y-4 sm:hidden" data-testid="compare-cards">
+      {exams.map((exam) => (
+        <section key={exam.name} aria-label={exam.name} className="rounded-md border border-line">
+          <h3 className="rounded-t-md bg-bg px-3 py-2 font-bold text-navy">{exam.name}</h3>
+          <dl className="divide-y divide-line text-sm">
+            {COMPARE_ROWS.map((row) => (
+              <div key={row[0]} className="px-3 py-2">
+                <dt className="text-xs font-bold text-sub">{row[0]}</dt>
+                <dd className="mt-0.5">{row[exam.col]}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </div>
   );
 }
 
@@ -148,8 +179,15 @@ export default function Home() {
           2つの試験の比べ方
         </h2>
         <Card>
-          {/* 表が画面の幅より広いときは、表の中だけ横に動かせる（ページ全体ははみ出さない） */}
-          <div className="overflow-x-auto">
+          {/*
+            スマホ（640px 未満）では、表のかわりに試験ごとのカードの形で出す（CompareCards）。
+            表のままだと、3つめの列が画面の外に出て横に動かさないと読めず、
+            列の幅も狭くなって「合格の条／件」のように見出しが言葉の途中で折れていたため（2026-11-29）。
+            中身は同じ COMPARE_ROWS から作るので、表とカードで内容がずれることはない。
+          */}
+          <CompareCards />
+          {/* PC：表。表が画面の幅より広いときは、表の中だけ横に動かせる（ページ全体ははみ出さない） */}
+          <div className="overflow-x-auto max-sm:hidden">
             <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
               <thead>
                 <tr>

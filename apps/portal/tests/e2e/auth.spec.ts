@@ -48,7 +48,9 @@ test("スマホ幅（375px）：ヘッダーとマイページの案内が、横
   await page.setViewportSize({ width: 375, height: 800 });
   for (const path of ["/", "/mypage", "/login"]) {
     await page.goto(path);
-    await expect(page.locator("header").getByRole("link", { name: "ログイン", exact: true })).toBeVisible();
+    // 2026-11-29 から、スマホではヘッダーのリンクを「メニュー」の中に入れた（MobileMenu.tsx）ので、メニューを開いて確かめる
+    await page.getByRole("button", { name: "メニュー" }).click();
+    await expect(page.getByTestId("mobile-menu").getByRole("link", { name: "ログイン", exact: true })).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, path).toBeLessThanOrEqual(0);
   }

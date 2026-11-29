@@ -20,6 +20,7 @@ import { ServiceWorkerRegister } from "@study-shiken/ui/ServiceWorkerRegister";
 
 import { AmplifyClient } from "@/components/AmplifyClient";
 import { HeaderAuth } from "@/components/HeaderAuth";
+import { MobileMenu } from "@/components/MobileMenu";
 import { DISCLAIMER, LEGAL_LINKS, SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
 
 import "./globals.css";
@@ -53,6 +54,12 @@ export const viewport: Viewport = {
   themeColor: PWA_THEME_COLOR,
 };
 
+/**
+ * スマホのメニュー（MobileMenu）に並べるリンク。PC のヘッダーの「運営者について」と同じ。
+ * ログイン・マイページ・ログアウトは、ログイン状態で変わるので、MobileMenu の中で出し分ける。
+ */
+const NAV = [{ href: "/about", label: "運営者について" }];
+
 /** フッターのリンクの見た目（押せる高さを 44px 以上にする。docs/design/guidelines.md） */
 const FOOTER_LINK = "inline-flex min-h-11 items-center text-navy underline underline-offset-4 hover:no-underline";
 
@@ -70,25 +77,40 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         */}
         <ServiceWorkerRegister />
         <AmplifyClient>
-          <header className="bg-navy text-white">
+          {/*
+            relative ＝ スマホのメニュー（MobileMenu。absolute でヘッダーのすぐ下に重ねて出す）の位置の基準にするため。
+            PC の見た目は変わらない。
+            safe-x ＝ ホーム画面から開いたときに、iPhone を横にしたときの切り欠き（ノッチ）とヘッダーの文字が重ならないようにする（globals.css）。
+          */}
+          <header className="safe-x relative bg-navy text-white">
             <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-5 gap-y-1 px-4 py-2">
               <Link href="/" className="inline-flex min-h-11 items-center text-lg font-bold focus-visible:outline-3 focus-visible:outline-white">
                 {SITE_NAME}
               </Link>
-              {/* flex-wrap ＝ スマホ幅（375px）で入りきらないときは折り返す（横にはみ出さないように） */}
-              <nav aria-label="サイトの案内" className="flex flex-wrap items-center gap-x-4 text-sm font-bold">
+              {/*
+                PC（640px 以上）のリンクの並び。スマホでは隠して（max-sm:hidden）、かわりに MobileMenu を出す
+                （スマホでは、ログインしているとヘッダーが2段になっていたため。2026-11-29）。
+              */}
+              <nav aria-label="サイトの案内" className="flex flex-wrap items-center gap-x-4 text-sm font-bold max-sm:hidden">
                 <Link href="/about" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-3 focus-visible:outline-white">
                   運営者について
                 </Link>
                 <HeaderAuth />
               </nav>
+              {/* スマホ（640px 未満）だけのメニューボタンとメニュー。「ホーム画面に追加」のボタンもこの中 */}
+              <MobileMenu nav={NAV} />
             </div>
           </header>
           {children}
-          <footer className="mt-auto border-t border-line bg-white">
+          {/* safe-bottom ＝ ホーム画面から開いたときに、iPhone の画面の下の帯（ホームバー）と重ならないようにする（globals.css） */}
+          <footer className="safe-bottom mt-auto border-t border-line bg-white">
             <div className="mx-auto w-full max-w-5xl px-4 py-6 text-sm">
-              {/* flex-wrap ＝ 入りきらないときは折り返す（スマホ幅で横にはみ出さないように） */}
-              <ul className="flex flex-wrap gap-x-5">
+              {/*
+                flex-wrap ＝ 入りきらないときは折り返す。
+                スマホ（max-sm）では、折り返すと「プライバシーポリシー」だけが2行めに落ちて不ぞろいに見えたので、
+                1行に1つずつ縦に並べる（2026-11-29）
+              */}
+              <ul className="flex flex-wrap gap-x-5 max-sm:flex-col">
                 <li>
                   <Link href="/about" className={FOOTER_LINK}>
                     運営者について

@@ -84,7 +84,7 @@ function NoExams() {
       <ul className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         {open.map((e) => (
           <li key={e.id}>
-            <LinkButton href={examHref(e)!} className="w-full sm:w-auto">
+            <LinkButton href={examHref(e)!} className="w-full sm:w-auto max-sm:text-balance">
               {e.name}
             </LinkButton>
           </li>
@@ -167,8 +167,11 @@ function ExamOverviewCard({ item }: { item: PortalExamOverview }) {
           <ul className="mt-2 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
             {next.map((n, i) => (
               <li key={n.href + n.label}>
-                {/* 1つめをいちばんのおすすめとして濃い色に、残りは薄い色にする */}
-                <LinkButton href={n.href} variant={i === 0 ? "primary" : "secondary"} className="w-full sm:w-auto">
+                {/*
+                  1つめをいちばんのおすすめとして濃い色に、残りは薄い色にする。
+                  max-sm:text-balance ＝ スマホで文字が2行になるとき、2行の長さをそろえる（「…1問ず／つ解く」のような折り返しを避ける。globals.css）
+                */}
+                <LinkButton href={n.href} variant={i === 0 ? "primary" : "secondary"} className="w-full sm:w-auto max-sm:text-balance">
                   {n.label}
                 </LinkButton>
               </li>
