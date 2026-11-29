@@ -92,7 +92,7 @@ type QuestionKey = {
 | `PassPurchase` | `id`＝Checkout Session の ID, `userId`, `stripeCustomerId`, `paidAt`, `expiresBefore`, `expiresAfter` | なし | Webhook Lambda のみ（条件つき書き込み。3か月パックの二重延長を防ぐ。04-billing.md 4-2-1）。退会（`deleteAccount`）で本人の分を削除（購入の記録は Stripe 側に残る）。GSI：`userId`（M6。`passPurchasesByUserId`。`queryField(null)` で画面向けの検索 API は作らず、Lambda だけが使う） |
 | `AifSession` | AWS AI プラクティショナー（MX-7 後半）。`id`, `userId`, `setId`（`aif-mock-01` など）, `startedAt`, `minutes`（練習は空）, `deadline`（練習は空）, `answers`（JSON。`{ 問題ID: ["A","C"] }`）, `status` | 本人 | **Lambda のみ**（`startAifSession` / `saveAifSession` / `submitAifAttempt`）。GSI：`userId`（`aifSessionsByUserId`。退会） |
 | `AifAttempt` | AWS AI。`id`, `userId`, `setId`, `mode`（`mock` / `practice`）, `correctCount`, `total`, `rate`（正答率 0〜100）, `durationSec`, `byDomain`（JSON。分野別の正解数・問題数）, `late`, `submittedAt` | 本人 | Lambda のみ。GSI：`userId`＋`submittedAt`（`aifAttemptsByUserIdAndSubmittedAt`。マイページ・退会） |
-| `AifAnswerHistory` | AWS AI。`id`, `userId`, `questionId`, `attemptId`, `mode`, `chosen`（`"A"` や `"A,C"`。未解答は項目なし）, `correct`, `answeredAt` | 本人 | Lambda のみ。GSI：`userId`＋`answeredAt`（`aifAnswerHistoriesByUserIdAndAnsweredAt`。退会）、`attemptId` |
+| `AifAnswerHistory` | AWS AI。`id`, `userId`, `questionId`, `attemptId`（1問ずつのモードの記録にはない。2026-11-29）, `mode`（`mock` / `practice` / `single`）, `chosen`（`"A"` や `"A,C"`。未解答は項目なし）, `correct`, `answeredAt` | 本人 | Lambda のみ。GSI：`userId`＋`answeredAt`（`aifAnswerHistoriesByUserIdAndAnsweredAt`。退会）、`attemptId` |
 | `SnsPostLog` | `id`＝`${platform}#${questionId}`, `platform`（`x` / `instagram`）, `questionId`, `postedAt`, `postId`, `type`（`question` / `answer`） | なし | SNS 投稿 Lambda `snsDailyPost` のみ（M1.5） |
 
 - AWS AI の3つの表は、基本情報の表（`ExamSession`・`Attempt`・`AnswerHistory`）とは別にしている（2026-11-29 開発者の決定。基本情報のマイページなどの Lambda に手を入れずに済むため。docs/spec/10-multi-exam.md 9-7）。AWS AI の問題（問題文・正解・解説）と回の組は DB に入れず、Lambda に同梱する（`apps/fe/amplify/functions/_lib/aif-pool.json`。`apps/aif/scripts/build-sets.ts` が reviewed・published の問題だけで作る）。
@@ -139,6 +139,10 @@ type QuestionKey = {
 | `startAifSession(setId)` | mutation | ログインユーザー | AWS AI（MX-7 後半）。セッションを作り、`deadline` をサーバーの時刻で決め、その回の問題文だけを返す（正解・解説は返さない）。どの回でも始められる（ゲストの範囲の決まりはログインしない人のため） |
 | `saveAifSession(sessionId, answers)` | mutation | 本人 | AWS AI の途中保存。解答中で締め切り（`deadline`＋30秒）までのみ。出題していない問題・形の違う解答は捨てる |
 | `submitAifAttempt(sessionId, answers?)` | mutation | 本人 | AWS AI の提出。セッションの `setId` から問題を決めて採点（複数選択は組がちょうど同じときだけ正解）。締め切りを過ぎて届いたら、送られた解答は使わず途中保存の解答で採点。`AifAttempt`・`AifAnswerHistory` と、セッションの `submitted` への書き換えを1つのトランザクションで保存（2回目は拒否）。そのあと `UserStats` の連続学習日数を更新（試験をまたいで1つ）。正解・解説を返す |
+| `getAifResume(setId)` | query | ログインユーザー | AWS AI の続きから再開（2026-11-29）。その回の本人の解答中のセッションのうち、締め切り（`deadline`＋30秒）を過ぎていないいちばん新しいものの、途中の解答・終了時刻・問題文（正解なし）。なければ `null`。`AifSession` の userId の索引を使う |
+| `getAifReview(attemptId)` | query | 本人 | AWS AI の過去の受験の見直し（2026-11-29）。本人の受験だけ（ほかの人の ID は「見つかりません」）。記録の解答を、今の正解で採点し直して、正解・解説と一緒に返す |
+| `getAifSingle(domain?)` | query | ログインユーザー | AWS AI の1問ずつのモード（2026-11-29）。分野（1〜5。空ならすべて）の問題を、まだ解いていない → 前に間違えた → 前に正解した（古い順）の順に最大10問（問題文だけ）と、問題の数の内訳。順番は `packages/aif-core/src/single.ts` |
+| `submitAifSingle(questionId, answer)` | mutation | ログインユーザー | AWS AI の1問ずつのモードの採点。決められた数を選んでいなければ断る。`AifAnswerHistory`（`mode: "single"`）と連続学習日数を保存し、正解・解説を返す |
 | `getAifMyStats()` | query | ログインユーザー | AWS AI のマイページ。本人の受験の履歴（新しい順）・分野別の正答率（全受験の合計）・いちばん苦手な分野・回ごとの最高の正答率・連続学習日数（`packages/aif-core/src/my-stats.ts`） |
 | `deleteAccount()` | mutation | ログインユーザー | M6 で追加。退会（05-operations.md 5章）。引数なし（消す相手はログイン情報の sub だけで決める。引数で userId を受け取ると他人を退会させる悪用ができるため）。本人のデータを削除（2026-11-16 までは、その前に Stripe の Customer に退会の印を付けて月額を即時解約していた）（`Report` は `userId` を `"deleted"` に置き換え）→ 最後に Cognito のユーザーを削除。冪等（途中で失敗しても、もう一度呼べば残りが進む）。戻り値は `{ deleted: true, deletedCounts, anonymizedReports }`（`shared/account-deletion.ts`） |
 

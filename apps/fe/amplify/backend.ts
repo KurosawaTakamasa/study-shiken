@@ -49,6 +49,10 @@ import { getAifMyStats } from "./functions/aif-get-my-stats/resource";
 import { saveAifSession } from "./functions/aif-save-session/resource";
 import { startAifSession } from "./functions/aif-start-session/resource";
 import { submitAifAttempt } from "./functions/aif-submit-attempt/resource";
+import { getAifResume } from "./functions/aif-get-resume/resource";
+import { getAifReview } from "./functions/aif-get-review/resource";
+import { getAifSingle } from "./functions/aif-get-single/resource";
+import { submitAifSingle } from "./functions/aif-submit-single/resource";
 
 const backend = defineBackend({
   auth,
@@ -77,6 +81,10 @@ const backend = defineBackend({
   saveAifSession,
   submitAifAttempt,
   getAifMyStats,
+  getAifResume,
+  getAifReview,
+  getAifSingle,
+  submitAifSingle,
 });
 
 /** データモデルのテーブル（モデルの名前 → テーブル） */
@@ -195,6 +203,14 @@ const ACCESS: [typeof backend.getSet, Access][] = [
     { read: [], write: ["TABLE_AIF_SESSION", "TABLE_AIF_ATTEMPT", "TABLE_AIF_ANSWER_HISTORY", "TABLE_USER_STATS"] },
   ],
   [backend.getAifMyStats, { read: ["TABLE_AIF_ATTEMPT", "TABLE_USER_STATS"], write: [] }],
+  /*
+    AWS AI の続きから再開・見直し・1問ずつ（2026-11-29）。どれも本人の記録を読むだけ（索引への Query は下で付ける）。
+    書くのは1問ずつの採点（submitAifSingle）だけで、書けるのは解答の記録と連続学習日数だけ
+  */
+  [backend.getAifResume, { read: ["TABLE_AIF_SESSION"], write: [] }],
+  [backend.getAifReview, { read: ["TABLE_AIF_ATTEMPT", "TABLE_AIF_ANSWER_HISTORY"], write: [] }],
+  [backend.getAifSingle, { read: ["TABLE_AIF_ANSWER_HISTORY"], write: [] }],
+  [backend.submitAifSingle, { read: [], write: ["TABLE_AIF_ANSWER_HISTORY", "TABLE_USER_STATS"] }],
   /*
     退会（M6）。本人のデータを消すので、利用者のデータのテーブルすべてに読み書き（消す・書き換える）の権限が要る。
     問題・正解・セットのテーブル（Question・QuestionKey・ExamSet）は読めない（退会には不要なため）。
@@ -330,6 +346,18 @@ backend.getAifMyStats.resources.lambda.addToRolePolicy(
     resources: [`${tables.AifAttempt.tableArn}/index/${USER_ID_INDEX.AifAttempt}`],
   }),
 );
+/*
+  AWS AI の続きから再開（本人のセッションを userId の索引で）・見直し（その受験の記録を attemptId の索引で）・
+  1問ずつ（本人の解答の記録を userId の索引で）。それぞれ、使う1つの索引への Query だけを許可する（最小権限の原則）
+*/
+const aifIndexQuery: [typeof backend.getAifResume, string][] = [
+  [backend.getAifResume, `${tables.AifSession.tableArn}/index/${USER_ID_INDEX.AifSession}`],
+  [backend.getAifReview, `${tables.AifAnswerHistory.tableArn}/index/aifAnswerHistoriesByAttemptId`],
+  [backend.getAifSingle, `${tables.AifAnswerHistory.tableArn}/index/${USER_ID_INDEX.AifAnswerHistory}`],
+];
+for (const [fn, arn] of aifIndexQuery) {
+  fn.resources.lambda.addToRolePolicy(new PolicyStatement({ actions: ["dynamodb:Query"], resources: [arn] }));
+}
 
 /*
   ■ 学習日記（M15）の索引（GSI）を使った検索の権限

@@ -7,6 +7,9 @@
     saveAifSession   … 途中の解答を保存する
     submitAifAttempt … 提出する（サーバーで採点・保存し、正解・解説が返る）
     getAifMyStats    … マイページの成績
+    getAifResume     … 続きから再開できるセッション（2026-11-29）
+    getAifReview     … 過去の受験の見直し（2026-11-29）
+    getAifSingle / submitAifSingle … 1問ずつのモード（2026-11-29）
   どれもログインしている人だけが呼べます（AppSync の認可ルールと、Lambda の requireSub の2か所で確かめる）。
   ブラウザ側の部品（"use client"）からだけ使います。ゲストの出題・採点は src/app/actions.ts（サーバーアクション）です。
 
@@ -19,10 +22,9 @@
     （基本情報の src/lib/api.ts と同じ）。
 */
 
-import type { GradedSet } from "@study-shiken/aif-core/grading";
+import type { AnswerMap, GradedItem, GradedSet } from "@study-shiken/aif-core/grading";
 import type { AifMyStats } from "@study-shiken/aif-core/my-stats";
-import type { AnswerMap } from "@study-shiken/aif-core/grading";
-import type { PublicQuestion } from "@study-shiken/aif-core/types";
+import type { Label, PublicQuestion } from "@study-shiken/aif-core/types";
 import { generateClient } from "aws-amplify/data";
 
 import type { Schema } from "../../../fe/amplify/data/resource";
@@ -100,4 +102,69 @@ export async function submitAttempt(sessionId: string, answers: AnswerMap): Prom
 /** マイページの成績を読む */
 export async function fetchMyStats(): Promise<MyStatsWithStreak> {
   return unwrap<MyStatsWithStreak>(await api().queries.getAifMyStats({ authMode: "userPool" }));
+}
+
+/** 続きから再開できるセッション（startSession の結果に、途中の解答が付く） */
+export type ResumableSession = StartedSession & { answers: AnswerMap };
+
+/**
+ * その回の、続きから再開できるセッションを読む（2026-11-29）。
+ *
+ * @param setId 回の ID
+ * @returns 再開できるセッション。なければ null
+ */
+export async function fetchResume(setId: string): Promise<ResumableSession | null> {
+  const res = await api().queries.getAifResume({ setId }, { authMode: "userPool" });
+  if (res.errors && res.errors.length > 0) throw new Error(res.errors[0].message);
+  // 再開できるセッションがないときは、Lambda が null を返す（unwrap は null をエラーにするので使わない）
+  return res.data === null || res.data === undefined ? null : parseJson<ResumableSession>(res.data);
+}
+
+/** 過去の受験の見直し（採点の結果に、回と受験の情報・問題文が付く） */
+export type AttemptReview = GradedSet & {
+  attemptId: string;
+  setId: string;
+  title: string;
+  mode: "mock" | "practice";
+  submittedAt: string;
+  durationSec: number;
+  late: boolean;
+  questions: PublicQuestion[];
+};
+
+/**
+ * 過去の受験の見直しを読む（本人の受験だけ）。
+ *
+ * @param attemptId 受験の ID
+ */
+export async function fetchReview(attemptId: string): Promise<AttemptReview> {
+  return unwrap<AttemptReview>(await api().queries.getAifReview({ attemptId }, { authMode: "userPool" }));
+}
+
+/** 1問ずつのモードの問題と、問題の数の内訳 */
+export type SingleBatch = {
+  counts: { total: number; unanswered: number; wrong: number; correct: number };
+  questions: PublicQuestion[];
+};
+
+/**
+ * 1問ずつのモードの問題を読む（まだ解いていない → 前に間違えた → 前に正解した、の順に最大10問）。
+ *
+ * @param domain 分野（1〜5）。null ならすべての分野
+ */
+export async function fetchSingle(domain: number | null): Promise<SingleBatch> {
+  return unwrap<SingleBatch>(await api().queries.getAifSingle({ domain }, { authMode: "userPool" }));
+}
+
+/**
+ * 1問ずつのモードで1問を採点する（記録に残る）。
+ *
+ * @param questionId 問題の ID
+ * @param answer 選んだ記号（ちょうど決められた数）
+ * @returns 正誤・あなたの解答・正解・解説
+ */
+export async function submitSingle(questionId: string, answer: Label[]): Promise<GradedItem> {
+  return unwrap<GradedItem>(
+    await api().mutations.submitAifSingle({ questionId, answer: JSON.stringify(answer) }, { authMode: "userPool" }),
+  );
 }

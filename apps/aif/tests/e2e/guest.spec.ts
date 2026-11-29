@@ -104,3 +104,10 @@ test("ゲストの範囲の外の回（第2回）は、ログインの案内が�
   await expect(p1.first()).toContainText("登録なしで解けます");
   await expect(p1.nth(1)).toContainText("ログインすると解けます");
 });
+
+test("ゲストが1問ずつ・マイページを開くと、ログインの案内が出る", async ({ page }) => {
+  await page.goto("/single");
+  await expect(page.getByTestId("single-login")).toBeVisible();
+  await page.goto("/mypage");
+  await expect(page.getByTestId("mypage-login")).toBeVisible();
+});

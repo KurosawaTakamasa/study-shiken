@@ -4,6 +4,7 @@
   ================================================================
   ログイン → ゲストでは解けない回（分野1の練習 第2回）を開始 → 全問に答えて提出 → 「記録に残りました」
   → マイページに受験の履歴と分野別の正答率が出る → ログアウト、の流れを確かめます。
+  2026-11-29 に、続きから再開・過去の受験の見直し・1問ずつのモードの流れを足しました。
 
   使うもの：
     - apps/aif/amplify_outputs.json（npm run outputs:sandbox で、基本情報の sandbox のものをコピーしておく）
@@ -38,6 +39,15 @@ async function answerCurrent(page: Page) {
   const need = (await note.count()) > 0 ? Number((await note.textContent())?.match(/（(\d)つ選択）/)?.[1] ?? 1) : 1;
   const choices = page.getByTestId("question").getByRole("button", { pressed: false });
   for (let i = 0; i < need; i++) await choices.first().click();
+}
+
+/** テスト用の利用者でログインして、戻り先（next）に移るまで待つ */
+async function login(page: Page, next: string) {
+  await page.goto(`/login?next=${encodeURIComponent(next)}`);
+  await page.getByLabel("Eメール").or(page.getByLabel("メールアドレス")).first().fill(user.email);
+  await page.getByLabel("パスワード", { exact: true }).fill(user.password);
+  await page.getByRole("button", { name: "サインイン" }).first().click();
+  await expect(page.getByRole("button", { name: "ログアウト" })).toBeVisible();
 }
 
 test("ログインして、ゲストでは解けない回を解いて提出すると、記録に残り、マイページに出る", async ({ page }) => {
@@ -77,4 +87,47 @@ test("ログインして、ゲストでは解けない回を解いて提出す�
   await expect(page.getByRole("link", { name: "ログイン", exact: true })).toBeVisible();
   await page.goto("/mypage");
   await expect(page.getByTestId("mypage-login")).toBeVisible();
+});
+
+test("途中で画面を閉じても、続きから再開でき、マイページの履歴から見直しを開ける", async ({ page }) => {
+  await login(page, "/sets/aif-p2-02");
+  await expect(page).toHaveURL(/\/sets\/aif-p2-02$/);
+  // 前のテストの続きが残っていても、ここでは新しく始める
+  await page.getByRole("button", { name: /練習を始める|最初から始める/ }).click();
+  await expect(page.getByTestId("question")).toBeVisible();
+  await answerCurrent(page);
+  await expect(page.getByTestId("answered-count")).toHaveText("解答済み 1 / 10");
+  await page.waitForTimeout(3000); // 途中保存（選んでから 1.5 秒後）の通信が終わるのを待つ
+
+  // 開き直すと「続きから再開する」が出て、押すと解答済み 1 問のまま再開する
+  await page.reload();
+  await expect(page.getByTestId("resume")).toContainText("解答済み 1 / 10 問");
+  await page.getByRole("button", { name: "続きから再開する" }).click();
+  await expect(page.getByTestId("answered-count")).toHaveText("解答済み 1 / 10");
+
+  // 提出して、マイページの履歴のいちばん上から見直しを開く
+  await page.getByRole("button", { name: "提出する", exact: true }).click();
+  await page.getByTestId("confirm-submit").getByRole("button", { name: "提出する（採点）" }).click();
+  await expect(page.getByTestId("save-note")).toContainText("記録に残りました");
+  await page.goto("/mypage");
+  await page.getByTestId("history").getByRole("link").first().click();
+  await expect(page).toHaveURL(/\/result\/[0-9a-f-]{36}$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("分野2の練習 第2回 の見直し");
+  await expect(page.getByText(/^(◯ 正解|× 不正解)$/)).toHaveCount(10);
+  await expect(page.getByText(/あなたの解答：/).first()).toBeAttached();
+});
+
+test("1問ずつ：分野を選んで解くと、すぐに正解と解説が出て、次の問題へ進める", async ({ page }) => {
+  await login(page, "/single");
+  await expect(page.getByTestId("single")).toBeVisible();
+  await page.getByLabel("分野").selectOption("5");
+  await expect(page.getByTestId("question").getByText(/^分野5：/)).toBeVisible();
+  const first = await page.getByTestId("question").locator("p.whitespace-pre-wrap").first().textContent();
+  await answerCurrent(page);
+  await page.getByRole("button", { name: "解答する" }).click();
+  await expect(page.getByTestId("single-result")).toContainText(/正解：/);
+  await expect(page.getByTestId("single-counts")).toContainText("この画面で解いた数 1問");
+  await page.getByRole("button", { name: "次の問題へ" }).click();
+  await expect(page.getByTestId("single-result")).toHaveCount(0);
+  await expect(page.getByTestId("question").locator("p.whitespace-pre-wrap").first()).not.toHaveText(first!);
 });

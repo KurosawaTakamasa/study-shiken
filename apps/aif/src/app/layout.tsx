@@ -35,6 +35,7 @@ export const metadata: Metadata = {
 const NAV = [
   { href: "/mock", label: "模擬試験" },
   { href: "/practice", label: "分野別の練習" },
+  { href: "/single", label: "1問ずつ" }, // ログインした人だけが使える（ゲストにはログインの案内を出す）
 ];
 
 /**

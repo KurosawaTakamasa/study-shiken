@@ -12,6 +12,9 @@
     4. 他人のセッションには、途中保存も提出もできない。マイページには本人の記録だけが出る
     5. 締め切り（deadline＋猶予）を過ぎて送られた解答は使わず、途中保存の解答で採点する。2回目の提出は拒否する
     6. 存在しない回は始められない
+    7. 続きから再開（getAifResume）：本人の、締め切り前の解答中のセッションだけが、途中の解答つきで返る（2026-11-29）
+    8. 過去の受験の見直し（getAifReview）：本人の受験だけ。他人の受験は断る（2026-11-29）
+    9. 1問ずつのモード（getAifSingle・submitAifSingle）：問題文だけが返り、採点すると記録が残る。まだ解いていない問題から出る（2026-11-29）
 */
 
 import { GetCommand, QueryCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb";
@@ -63,6 +66,9 @@ describe("ゲスト", () => {
     const calls = [
       () => client.mutations.startAifSession({ setId: PRACTICE }, { authMode: "identityPool" }),
       () => client.queries.getAifMyStats({ authMode: "identityPool" }),
+      () => client.queries.getAifResume({ setId: PRACTICE }, { authMode: "identityPool" }),
+      () => client.queries.getAifSingle({ domain: 1 }, { authMode: "identityPool" }),
+      () => client.mutations.submitAifSingle({ questionId: "aif-0001", answer: '["A"]' }, { authMode: "identityPool" }),
     ];
     for (const call of calls) {
       const res = await call();
@@ -177,6 +183,10 @@ describe("締め切りと2回目の提出", () => {
       }),
     );
 
+    // 締め切りを過ぎたセッションは、続きから再開できない（時間を延ばせないように）
+    const resume = unwrap(await client.queries.getAifResume({ setId: MOCK })) as { sessionId?: string } | null;
+    expect(resume?.sessionId).not.toBe(sessionId);
+
     // 締め切りのあとの途中保存は断られる
     await expect(
       client.mutations.saveAifSession({ sessionId, answers: JSON.stringify({}) }).then(unwrap),
@@ -190,5 +200,90 @@ describe("締め切りと2回目の提出", () => {
 
     // 2回目の提出は拒否される
     await expect(client.mutations.submitAifAttempt({ sessionId }).then(unwrap)).rejects.toThrow(/提出済み/);
+  });
+});
+
+describe("続きから再開", () => {
+  it("途中保存した本人のセッションが、途中の解答つきで返る。提出したあとは返らない。他人には返らない", async () => {
+    await loginAs(member);
+    const started = unwrap(await client.mutations.startAifSession({ setId: PRACTICE }));
+    const sessionId = started.sessionId as string;
+    const questions = started.questions as Q[];
+    const partial = { [questions[0].id]: firstChoices(questions)[questions[0].id] };
+    unwrap(await client.mutations.saveAifSession({ sessionId, answers: JSON.stringify(partial) }));
+
+    const resume = unwrap(await client.queries.getAifResume({ setId: PRACTICE }));
+    expect(resume.sessionId).toBe(sessionId); // いちばん新しいセッション
+    expect(resume.answers).toEqual(partial);
+    expect(resume.questions as Q[]).toHaveLength(10);
+    expect(JSON.stringify(resume)).not.toContain('"explanation"');
+
+    // 他人には、この人のセッションは返らない
+    await loginAs(other);
+    const forOther = unwrap(await client.queries.getAifResume({ setId: PRACTICE })) as { sessionId?: string } | null;
+    expect(forOther?.sessionId).not.toBe(sessionId);
+
+    // 提出したあとは、このセッションは返らない
+    await loginAs(member);
+    unwrap(await client.mutations.submitAifAttempt({ sessionId }));
+    const after = unwrap(await client.queries.getAifResume({ setId: PRACTICE })) as { sessionId?: string } | null;
+    expect(after?.sessionId).not.toBe(sessionId);
+  });
+});
+
+describe("過去の受験の見直し", () => {
+  it("本人の受験は解答・正解・解説つきで見直せる。他人の受験は断る", async () => {
+    await loginAs(member);
+    const started = unwrap(await client.mutations.startAifSession({ setId: PRACTICE }));
+    const questions = started.questions as Q[];
+    const answers = firstChoices(questions);
+    const submitted = unwrap(
+      await client.mutations.submitAifAttempt({ sessionId: started.sessionId as string, answers: JSON.stringify(answers) }),
+    );
+    const attemptId = submitted.attemptId as string;
+
+    const review = unwrap(await client.queries.getAifReview({ attemptId }));
+    expect(review.setId).toBe(PRACTICE);
+    const items = review.items as { id: string; selected: string[]; explanation: string }[];
+    expect(items).toHaveLength(10);
+    expect(items.every((i) => JSON.stringify(i.selected) === JSON.stringify(answers[i.id]) && i.explanation.length > 0)).toBe(true);
+    expect(review.correct).toBe(submitted.correct);
+
+    await loginAs(other);
+    await expect(client.queries.getAifReview({ attemptId }).then(unwrap)).rejects.toThrow(/見つかりません/);
+  });
+});
+
+describe("1問ずつのモード", () => {
+  it("分野で絞った問題文だけが返り、採点すると記録が残って、その問題は「まだ解いていない」から外れる", async () => {
+    await loginAs(other); // 記録の少ない利用者 B で確かめる
+    const before = unwrap(await client.queries.getAifSingle({ domain: 4 }));
+    const qs = before.questions as (Q & { domain: number })[];
+    expect(qs.length).toBeGreaterThan(0);
+    expect(qs.length).toBeLessThanOrEqual(10);
+    expect(qs.every((q) => q.domain === 4)).toBe(true);
+    expect(JSON.stringify(before)).not.toContain('"explanation"');
+
+    const q = qs[0];
+    // 決められた数を選んでいない解答は断る
+    await expect(
+      client.mutations.submitAifSingle({ questionId: q.id, answer: "[]" }).then(unwrap),
+    ).rejects.toThrow(/選んでください/);
+
+    const counts = before.counts as { unanswered: number };
+    const graded = unwrap(
+      await client.mutations.submitAifSingle({ questionId: q.id, answer: JSON.stringify(firstChoices([q])[q.id]) }),
+    );
+    expect(graded.id).toBe(q.id);
+    expect((graded.explanation as string).length).toBeGreaterThan(0);
+
+    const after = unwrap(await client.queries.getAifSingle({ domain: 4 }));
+    if (counts.unanswered > 0) {
+      expect((after.counts as { unanswered: number }).unanswered).toBe(counts.unanswered - 1);
+      expect((after.questions as Q[])[0].id).not.toBe(q.id);
+    }
+
+    // 分野の指定が正しくなければ断る
+    await expect(client.queries.getAifSingle({ domain: 9 }).then(unwrap)).rejects.toThrow(/分野/);
   });
 });

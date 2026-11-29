@@ -16,9 +16,11 @@
   ■ 正解はブラウザに先に来ない
     始めるときは「問題文だけ」が返ります。正解と解説は、提出したときの結果で初めて届きます（CLAUDE.md のルール1）。
 
-  ■ まだないこと
-    画面を閉じたり再読み込みしたりしたあとに、続きから再開する機能はまだありません（ログイン中は、途中の解答はサーバーに
-    保存されていて、時間切れのときの採点に使われます）。
+  ■ 続きから再開（2026-11-29。ログイン中だけ）
+    ログイン中は、途中の解答をサーバーに保存しています（saveAifSession）。開始画面を開いたとき、その回の解答中のセッション
+    （締め切りの前のもの）があれば、サーバー（getAifResume）から途中の解答を受け取り、「続きから再開する」を出します。
+    残り時間は、サーバーが始めたときに決めた終了時刻（deadline）から数えます（再開しても時間は延びない）。
+    ゲストの途中の解答は保存しないので、ゲストは再開できません。
 */
 
 import { domainName } from "@study-shiken/aif-core/domains";
@@ -30,7 +32,7 @@ import { startGuestExam, submitGuestExam } from "@/app/actions";
 import { ResultView } from "@/components/ResultView";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
-import { saveSession, startSession, submitAttempt } from "@/lib/aif-backend";
+import { fetchResume, saveSession, startSession, submitAttempt, type ResumableSession } from "@/lib/aif-backend";
 import { formatClock, remainingSeconds } from "@/lib/timer";
 import { useAuthStatus } from "@/lib/use-auth-status";
 
@@ -94,17 +96,68 @@ export function ExamRunner({
   const [now, setNow] = useState(0); //                          残り時間の表示に使う「今の時刻」
   const [confirming, setConfirming] = useState(false); //        提出の確認を出しているか
   const [result, setResult] = useState<{ graded: GradedSet; saved: boolean; late: boolean } | null>(null);
+  const [resumable, setResumable] = useState<ResumableSession | null>(null); // 続きから再開できるセッション
+  const [resumeCheckedAt, setResumeCheckedAt] = useState(0); // 上を読み込んだ時刻（残り時間の表示に使う）
+
+  /*
+    ログイン中と分かったら、この回の続きから再開できるセッションがあるかを聞く。
+    読み終わる前に画面を離れたら、結果を使わない（cancelled）
+  */
+  useEffect(() => {
+    if (authStatus !== "authenticated") return;
+    let cancelled = false;
+    fetchResume(setId)
+      .then((r) => {
+        if (cancelled) return;
+        // 描画の中で Date.now() を呼ぶと、描くたびに結果が変わってしまうので、読み込んだ時刻をここで決めておく
+        setResumeCheckedAt(Date.now());
+        setResumable(r);
+      })
+      .catch(() => {
+        // 読めなくても、「最初から始める」はできるので、ここでは何も出さない
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [authStatus, setId]);
+
+  /**
+   * 解答の画面を始める（最初からでも、再開でも同じ）。
+   *
+   * @param qs 問題文の並び
+   * @param initial 最初の解答（再開なら途中の解答、最初からなら空）
+   * @param deadline 終了の時刻（ミリ秒）。時間なしなら null
+   */
+  function enterSolving(qs: PublicQuestion[], initial: AnswerMap, deadline: number | null) {
+    setQuestions(qs);
+    setAnswers(initial);
+    setMarked(new Set());
+    // 再開のときは、まだ解いていない最初の問題を開く（なければ最初の問題）
+    const firstOpen = qs.findIndex((q) => !isAnswered(q, initial[q.id]));
+    setIndex(firstOpen === -1 ? 0 : firstOpen);
+    setNow(Date.now());
+    setEndsAt(deadline);
+    setPhase("solving");
+  }
+
+  /** 「続きから再開する」：サーバーに保存してあった途中の解答と、終了時刻で再開する */
+  function resume(r: ResumableSession) {
+    setSessionId(r.sessionId);
+    setResumable(null);
+    enterSolving(r.questions, r.answers, r.deadline === null ? null : Date.parse(r.deadline));
+  }
 
   /** 開始ボタン：ログイン中なら Lambda、ゲストならサーバーアクションで、その回の問題文を受け取る */
   async function begin() {
     setPhase("loading");
     setError("");
     setNeedsLogin(false);
-    let started: { minutes: number | null; questions: PublicQuestion[] };
+    let started: { minutes: number | null; questions: PublicQuestion[]; deadline?: string | null };
     try {
       if (authStatus === "authenticated") {
         const s = await startSession(setId);
         setSessionId(s.sessionId);
+        setResumable(null);
         started = s;
       } else {
         const g = await startGuestExam(setId);
@@ -122,14 +175,16 @@ export function ExamRunner({
       setPhase("ready");
       return;
     }
-    setQuestions(started.questions);
-    setAnswers({});
-    setMarked(new Set());
-    setIndex(0);
-    const start = Date.now();
-    setNow(start);
-    setEndsAt(started.minutes === null ? null : start + started.minutes * 60_000);
-    setPhase("solving");
+    /*
+      終了の時刻：ログイン中はサーバーが決めた deadline、ゲストは今から制限時間のあと
+      （ログイン中にサーバーの時刻を使うのは、再開したときと同じ数え方にそろえるため）
+    */
+    const deadline = started.deadline
+      ? Date.parse(started.deadline)
+      : started.minutes === null
+        ? null
+        : Date.now() + started.minutes * 60_000;
+    enterSolving(started.questions, {}, deadline);
   }
 
   /**
@@ -239,14 +294,27 @@ export function ExamRunner({
             <p>{error}</p>
           </Notice>
         )}
+        {resumable && authStatus === "authenticated" && (
+          <Notice kind="info" title="解答の途中の回があります" className="mb-4" data-testid="resume">
+            <p className="mb-3 text-sm">
+              解答済み {resumable.questions.filter((q) => isAnswered(q, resumable.answers[q.id])).length} /{" "}
+              {resumable.questions.length} 問
+              {resumable.deadline &&
+                `・残り ${formatClock(remainingSeconds(Date.parse(resumable.deadline), resumeCheckedAt))}`}
+              。続きから解けます（「最初から始める」を押すと、新しく始めます）。
+            </p>
+            <Button onClick={() => resume(resumable)}>続きから再開する</Button>
+          </Notice>
+        )}
         <Button
           size="lg"
+          variant={resumable && authStatus === "authenticated" ? "secondary" : "primary"}
           onClick={() => void begin()}
           // ログイン状態を確かめている間は押せない（ゲストとして始めてしまい、記録が残らないのを防ぐ）
           disabled={phase === "loading" || authStatus === "configuring"}
           className="w-full sm:w-auto"
         >
-          {phase === "loading" ? "準備しています…" : startLabel}
+          {phase === "loading" ? "準備しています…" : resumable && authStatus === "authenticated" ? "最初から始める" : startLabel}
         </Button>
         <p className="mt-3 text-sm text-sub" data-testid="record-note">
           {authStatus === "authenticated" ? (

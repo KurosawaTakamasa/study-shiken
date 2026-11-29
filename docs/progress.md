@@ -887,13 +887,17 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - 作ったもの：`packages/aif-core`（純粋なロジック）、`apps/aif/scripts/build-sets.ts`（回の組と Lambda 同梱の問題）、Lambda 4つと表3つ（apps/fe/amplify）、AWS AI の `/login`・`/mypage`・`/sets/[setId]`・回の一覧、結合テスト `apps/fe/tests/integration/aif.test.ts`、E2E `apps/aif/tests/e2e/guest.spec.ts`・`user.spec.ts`。
 - 確認：単体テスト（aif 43本・fe 932本）・lint・build（fe・aif）、sandbox の結合テスト（fe 109本。AWS AI の分と退会を含む）、AWS AI の E2E 6本、375px と 1280px のスクリーンショット。
 - フォルダの改名で sandbox が新しく作られた。基本情報の問題を投入し直した。古い sandbox（kamokubapp）は残っている。
-- 本番・dev には何も入れていない（dev に push すると、dev のバックエンドに AWS AI の表と Lambda が足される）。
+- 開発者の指示で、古い sandbox（`amplify-kamokubapp-…-sandbox-9e998d0032`）を削除した（表・S3 も残っていないことを確かめた）。
+- 開発者の指示で、規約・プライバシーポリシーを、すべてのサイトで共通の文書にした（07-legal.md の冒頭。改定日 2026年11月29日）。AWS AI のフッターにもリンク。
+- 開発者の指示で dev に push（ea98a83。ジョブ110 成功。dev のバックエンドに削除・作り直し・失敗なし。dev のサイトで規約と基本の E2E 12本が通過）。
+- 続けて、開発者の依頼で **続きから再開・過去の受験の見直し・1問ずつのモード** を AWS AI に足した（10-multi-exam.md 9-8-1）。Lambda `getAifResume`・`getAifReview`・`getAifSingle`・`submitAifSingle`。
+  確認：単体テスト（aif 46本・fe 932本）・lint・build（3アプリ）、sandbox の結合テスト 112本、AWS AI の E2E 9本、375px のスクリーンショット。そのあと dev に push。
 
 ## 次にやること（2026-11-29 の作業の終わり）
 
-- 開発者が決めること：古い sandbox（`amplify-kamokubapp-…-sandbox-9e998d0032`）を消すか。dev に push してよいか（AWS AI の表と Lambda が dev のバックエンドに足される。基本情報の表は変えない）。
 - 入口（study-shiken.com）と AWS AI（aif.study-shiken.com）の Amplify アプリを作ってドメインにつなぐ（本番・費用に関わるので開発者の確認のあと）。そのとき、サブドメインをまたぐログインを dev で試す。
-- AWS AI：途中で閉じた回の再開・過去の受験の見直し・1問ずつのモード。分野の日本語名を公式の日本語の試験ガイドで確かめる。入口専用の SNS カードの画像。規約に AWS AI のアプリが含まれるかの確認。
+- dev の AWS AI の結合テスト（dev のバックエンドに AWS AI の表と Lambda が入ったので、aif の Amplify アプリができたら dev のサイトで通しの確認）。
+- AWS AI：分野の日本語名を公式の日本語の試験ガイドで確かめる。入口専用の SNS カードの画像。
 - これまでの続き：Search Console のトップの「インデックス登録をリクエスト」と sitemap の再送信、/playground の挿入ソートの見本の判断、2026-12-07〜14 ごろの CSV で SEO の順位の見直し。
 
 ## 次にやること（2026-11-28 の作業の終わり）

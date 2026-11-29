@@ -11,7 +11,7 @@
          回の一覧（回の ID・名前・出す問題の ID）。正解は入っていない。画面（このアプリのサーバー）が読む。
     2. ../fe/amplify/functions/_lib/aif-pool.json
          ログインした人の出題・採点・記録をする Lambda（startAifSession・submitAifAttempt など）が読む問題。
-         回の一覧と、回に入っている問題の問題文・正解・解説が入る。
+         回の一覧と、出してよい問題すべての問題文・正解・解説が入る（1問ずつのモードでは、どの回にも入っていない問題も出すため。2026-11-29）。
          Lambda の中に一緒に入れる（同梱する）ので、DB への投入は要らない（docs/spec/10-multi-exam.md 9-7）。
          正解が入っているので、画面（ブラウザ）の部品から読み込まないこと。Lambda のフォルダに置いているのはそのため。
 
@@ -82,11 +82,9 @@ export function buildFiles(): { setsJson: string; poolJson: string; errors: stri
   );
   const errors = validateSets(sets, usableMap);
 
-  const inSets = new Set(sets.flatMap((s) => s.questionIds));
-  const byId = new Map(usable.map((b) => [b.id, b]));
   const questions: Record<string, PoolQuestion> = {};
-  for (const id of [...inSets].sort()) {
-    const b = byId.get(id)!;
+  for (const b of usable) {
+    const id = b.id;
     const k = keys.get(id)!;
     // Lambda が使う項目だけを入れる（出典などの作業の記録は入れない。ファイルを小さくするため）
     questions[id] = {

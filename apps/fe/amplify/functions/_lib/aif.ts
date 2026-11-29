@@ -13,10 +13,12 @@
     正解（answer）・解説（explanation）は、採点のあと（submitAifAttempt）にだけ返します（CLAUDE.md のルール1）。
 */
 
-import { GetCommand } from "@aws-sdk/lib-dynamodb";
+import { GetCommand, QueryCommand, type QueryCommandOutput } from "@aws-sdk/lib-dynamodb";
 import type { AifSet } from "@study-shiken/aif-core/sets";
+import type { HistoryRow } from "@study-shiken/aif-core/single";
 import type { Label, PublicQuestion } from "@study-shiken/aif-core/types";
 
+import { USER_ID_INDEX } from "../../../shared/account-deletion";
 import { ddb, tableName } from "./db";
 import poolJson from "./aif-pool.json";
 
@@ -57,6 +59,22 @@ export function aifQuestionsOf(set: AifSet): AifPoolQuestion[] {
 }
 
 /**
+ * 1問を ID で探す（1問ずつのモード・見直しで使う。正解・解説を含む）。
+ *
+ * @param id 問題の ID（画面から届いた値。知らない ID・形の違う値なら null）
+ * @returns 問題。なければ null
+ */
+export function getAifQuestion(id: unknown): AifPoolQuestion | null {
+  if (typeof id !== "string" || !Object.hasOwn(pool.questions, id)) return null;
+  return pool.questions[id];
+}
+
+/** 出してよい問題すべて（ID の順。1問ずつのモードで、どの問題から出すかを決めるために使う） */
+export function allAifQuestions(): AifPoolQuestion[] {
+  return Object.values(pool.questions).sort((a, b) => a.id.localeCompare(b.id));
+}
+
+/**
  * 画面に送ってよい項目だけを取り出す（正解・解説を入れない）。
  *
  * @param q 同梱した1問分
@@ -91,4 +109,32 @@ export async function getOwnAifSession(sessionId: string, sub: string): Promise<
   const item = res.Item as AifSessionItem | undefined;
   if (!item || item.userId !== sub) return null;
   return { ...item, minutes: item.minutes ?? null, deadline: item.deadline ?? null };
+}
+
+/**
+ * 本人の AWS AI の解答の記録を、すべて読む（1問ずつのモードで、出す順番を決めるために使う）。
+ * AifAnswerHistory の userId＋answeredAt の索引（GSI）で検索します。読む項目は、問題の ID・正誤・時刻だけです。
+ * Query は1回で読める量に上限（1MB）があるので、続きがなくなるまでくり返します（ページ送り）。
+ *
+ * @param sub 本人の sub
+ * @returns 解答の記録
+ */
+export async function listOwnAifHistory(sub: string): Promise<HistoryRow[]> {
+  const rows: HistoryRow[] = [];
+  let startKey: QueryCommandOutput["LastEvaluatedKey"];
+  do {
+    const res: QueryCommandOutput = await ddb.send(
+      new QueryCommand({
+        TableName: tableName("TABLE_AIF_ANSWER_HISTORY"),
+        IndexName: USER_ID_INDEX.AifAnswerHistory,
+        KeyConditionExpression: "userId = :sub",
+        ExpressionAttributeValues: { ":sub": sub },
+        ProjectionExpression: "questionId, correct, answeredAt",
+        ExclusiveStartKey: startKey,
+      }),
+    );
+    for (const item of res.Items ?? []) rows.push(item as HistoryRow);
+    startKey = res.LastEvaluatedKey;
+  } while (startKey);
+  return rows;
 }

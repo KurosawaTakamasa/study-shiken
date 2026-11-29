@@ -53,6 +53,10 @@ import { getAifMyStats } from "../functions/aif-get-my-stats/resource";
 import { saveAifSession } from "../functions/aif-save-session/resource";
 import { startAifSession } from "../functions/aif-start-session/resource";
 import { submitAifAttempt } from "../functions/aif-submit-attempt/resource";
+import { getAifResume } from "../functions/aif-get-resume/resource";
+import { getAifReview } from "../functions/aif-get-review/resource";
+import { getAifSingle } from "../functions/aif-get-single/resource";
+import { submitAifSingle } from "../functions/aif-submit-single/resource";
 
 /** API の操作をすべて止める（画面からは読むことも書くこともできない） */
 const NO_CLIENT_ACCESS = ["queries", "mutations", "subscriptions"] as const;
@@ -414,12 +418,15 @@ const schema = a.schema({
     .disableOperations(READ_ONLY)
     .authorization((allow) => [allow.ownerDefinedIn("userId").identityClaim("sub").to(["read"])]),
 
-  /** AWS AI の問題ごとの解答の記録。chosen は "A" や "A,C"（選んでいなければ空） */
+  /**
+   * AWS AI の問題ごとの解答の記録。chosen は "A" や "A,C"（選んでいなければ空）。
+   * mode は "mock" / "practice" / "single"。1問ずつのモード（single）の記録には attemptId がない（受験の回に属さないため）
+   */
   AifAnswerHistory: a
     .model({
       userId: a.string().required(),
       questionId: a.string().required(),
-      attemptId: a.string().required(),
+      attemptId: a.string(),
       mode: a.string().required(),
       chosen: a.string(),
       correct: a.boolean().required(),
@@ -686,6 +693,41 @@ const schema = a.schema({
     .arguments({ sessionId: a.id().required(), answers: a.json() })
     .returns(a.json())
     .handler(a.handler.function(submitAifAttempt))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /**
+   * AWS AI の「続きから再開」（2026-11-29）。その回の、本人の解答中のセッション（締め切りの前のもの）があれば、
+   * 途中の解答と問題文を返す。なければ null
+   */
+  getAifResume: a
+    .query()
+    .arguments({ setId: a.string().required() })
+    .returns(a.json())
+    .handler(a.handler.function(getAifResume))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** AWS AI の過去の受験の見直し（本人の受験だけ。解答・正解・解説） */
+  getAifReview: a
+    .query()
+    .arguments({ attemptId: a.id().required() })
+    .returns(a.json())
+    .handler(a.handler.function(getAifReview))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** AWS AI の1問ずつのモードの問題（分野で絞れる。正解・解説は返さない） */
+  getAifSingle: a
+    .query()
+    .arguments({ domain: a.integer() })
+    .returns(a.json())
+    .handler(a.handler.function(getAifSingle))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** AWS AI の1問ずつのモードの採点（記録を残し、正解・解説を返す） */
+  submitAifSingle: a
+    .mutation()
+    .arguments({ questionId: a.string().required(), answer: a.json().required() })
+    .returns(a.json())
+    .handler(a.handler.function(submitAifSingle))
     .authorization((allow) => [allow.authenticated()]),
 
   /** AWS AI のマイページ（受験の履歴・分野別の正答率・連続学習日数） */

@@ -10,12 +10,13 @@
     1. 概要（受けた回数・連続学習日数。連続学習日数は基本情報とあわせて1つ）
     2. 次にやること（いちばん苦手な分野の練習・まだ受けていない最初の模擬試験）
     3. 分野別の正答率（これまでのすべての受験の合計）
-    4. 受験の履歴（新しい順。最初は5回だけ、「すべて表示」で残り）
+    4. 受験の履歴（新しい順。最初は5回だけ、「すべて表示」で残り）。回の名前を押すと見直し（/result/[attemptId]）
 */
 
 import { domainName } from "@study-shiken/aif-core/domains";
 import type { AifSetMode } from "@study-shiken/aif-core/sets";
 import type { DomainId } from "@study-shiken/aif-core/types";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { Button, LinkButton } from "@/components/ui/Button";
@@ -177,7 +178,13 @@ export function MyPageView({ sets }: { sets: SetRef[] }) {
               {history.map((h) => (
                 <li key={h.id} className="flex flex-wrap items-baseline justify-between gap-x-3 py-2 text-sm">
                   <span>
-                    <span className="font-bold">{byId.get(h.setId)?.title ?? h.setId}</span>
+                    {/* 押すと、その受験の解答・正解・解説を見直せる（/result/[attemptId]） */}
+                    <Link
+                      href={`/result/${h.id}`}
+                      className="font-bold text-navy underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
+                    >
+                      {byId.get(h.setId)?.title ?? h.setId}
+                    </Link>
                     <span className="ml-2 text-sub">{shortDate(h.submittedAt)}</span>
                   </span>
                   <span className="tabular-nums">

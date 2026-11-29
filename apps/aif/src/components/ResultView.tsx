@@ -25,7 +25,8 @@ import { Card } from "@/components/ui/Card";
  *
  * @param props.result 採点の結果
  * @param props.questions 出題した問題（問題文と選択肢を表示するため）
- * @param props.onRestart 「もう一度解く」を押したとき
+ * @param props.onRestart 「もう一度解く」を押したとき（解いた直後の結果画面）
+ * @param props.restartHref 「もう一度解く」のリンク先（過去の受験の見直し /result/[attemptId] では、その回の開始画面へ）
  * @param props.saved 記録に残ったか（ログイン中に提出した）。ゲストなら false
  * @param props.late 締め切りを過ぎて届き、途中保存の解答で採点したか
  * @param props.loginHref ゲストに出す「ログイン」のリンク先（ログインのあと、この回に戻る）
@@ -34,13 +35,15 @@ export function ResultView({
   result,
   questions,
   onRestart,
+  restartHref,
   saved,
   late = false,
   loginHref,
 }: {
   result: GradedSet;
   questions: PublicQuestion[];
-  onRestart: () => void;
+  onRestart?: () => void;
+  restartHref?: string;
   saved: boolean;
   late?: boolean;
   loginHref: string;
@@ -87,9 +90,17 @@ export function ResultView({
               間違えた{wrong}問の解説を見る
             </Button>
           )}
-          <Button variant="secondary" onClick={onRestart}>
-            もう一度解く
-          </Button>
+          {onRestart ? (
+            <Button variant="secondary" onClick={onRestart}>
+              もう一度解く
+            </Button>
+          ) : (
+            restartHref && (
+              <LinkButton href={restartHref} variant="secondary">
+                もう一度解く
+              </LinkButton>
+            )
+          )}
           {saved ? (
             <LinkButton href="/mypage" variant="secondary">
               マイページで成績を見る
