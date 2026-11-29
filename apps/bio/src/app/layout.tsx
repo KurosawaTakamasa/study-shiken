@@ -46,6 +46,8 @@ export const viewport: Viewport = {
 const NAV = [
   { href: "/mock", label: "模擬試験" },
   { href: "/practice", label: "章別の練習" },
+  { href: "/words", label: "用語" }, // 用語を覚える（カード・4択クイズ。2026-11-29）
+  { href: "/articles", label: "記事" }, // 解説記事（2026-11-29）
   { href: "/history", label: "記録" }, // この端末の中の記録（localStorage）
 ];
 

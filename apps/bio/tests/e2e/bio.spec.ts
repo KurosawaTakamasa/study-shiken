@@ -9,8 +9,8 @@
 */
 import { expect, test, type Page } from "@playwright/test";
 
-/** 今ある見本の模擬試験（content/sets/sets.json） */
-const MOCK_ID = "bio-kiso-mock-sample";
+/** 模擬試験の第1回（content/sets/sets.json。2026-11-29 に問題が reviewed になり、見本の回から正式な回に変えた） */
+const MOCK_ID = "bio-kiso-mock-01";
 
 /** 画面の幅より中身が広くなっていないか（横にはみ出していないか） */
 const noOverflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
@@ -76,7 +76,13 @@ test("模擬試験：残り時間が出て、「2つ選べ」の問題には案�
   await page.getByRole("button", { name: "模擬試験を始める" }).click();
   await expect(page.getByRole("timer", { name: "残り時間" })).toHaveText(/残り (30:00|29:\d\d)/);
   await expect(page.getByTestId("question")).toBeVisible();
-  // 「2つ選べ」の問題を探す
+  /*
+    「2つ選べ」の問題を探す。模擬試験の第1回にはないので、それがある章別の練習 第1回（bio-0002・0003 が入っている）で確かめる
+    （2026-11-29 に見本の回が正式な回に変わったため）
+  */
+  await page.goto("/sets/bio-kiso-c1-01");
+  await page.getByRole("button", { name: "練習を始める" }).click();
+  await expect(page.getByTestId("question")).toBeVisible();
   const nav = page.getByRole("navigation", { name: "問題の一覧" }).getByRole("button");
   for (let i = 0; i < (await nav.count()); i++) {
     await nav.nth(i).click();
@@ -114,14 +120,16 @@ test.describe("スマホ幅（375px）", () => {
     await expect(page.getByTestId("question")).toBeVisible();
     // すべての中問を開いて確かめる（グラフ・図・会話文・組合せの表がある）
     const nav = page.getByRole("navigation", { name: "問題の一覧" }).getByRole("button");
-    await expect(nav).toHaveCount(5); // 見本の模擬試験は5問
+    // 模擬試験は6つの中問（6分野。第1〜3問の A・B）
+    await expect(nav).toHaveCount(6);
     for (let i = 0; i < (await nav.count()); i++) {
       await nav.nth(i).click();
       expect(await noOverflow(page), `中問 ${i + 1}`).toBe(true);
     }
     await solveMock(page);
-    // 解説をすべて開いてから確かめる
-    for (const b of await page.getByRole("button", { name: "解説を見る" }).all()) await b.click();
+    // 解説をすべて開いてから確かめる（開くとボタンの名前が「解説を閉じる」に変わるので、残っている最初のものを順に押す）
+    const open = page.getByRole("button", { name: "解説を見る", exact: true });
+    while ((await open.count()) > 0) await open.first().click();
     expect(await noOverflow(page)).toBe(true);
   });
 });

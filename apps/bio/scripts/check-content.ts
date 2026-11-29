@@ -10,6 +10,7 @@
     2. 図の画像が public/ にあるか、PNG か、大きさ（幅 FIGURE_MAX_WIDTH ピクセル・FIGURE_MAX_BYTES バイトまで）、
        問題に書いた width・height が画像と同じか（スマホで重くならないように。11-biology.md 4-3）
     3. 回の組（content/sets/sets.json）の中の問題がすべてあるか、下書きを含む回に preview の印があるか
+    4. 用語のデータ（packages/bio-core/data/terms。2026-11-29）の形（checkTerms）と、用語の図の画像（2. と同じ決まり）
   そのあとで、状態ごとの数・分野×問う力の配点の表・正解の位置（①〜⑨）の数の表を出します（偏りを見つけるため）。
 
   エラーが1つでもあれば、終了コード1で止まります（ワークフローや CI で「失敗」と分かるように）。
@@ -22,6 +23,7 @@ import { FIELDS, SKILLS, SKILL_ORDER, type Skill } from "@study-shiken/bio-core/
 import { partMaxPoints } from "@study-shiken/bio-core/grading";
 import { isPublishable, setQuestionIds, type BioSet } from "@study-shiken/bio-core/sets";
 import { choiceSymbol } from "@study-shiken/bio-core/symbols";
+import { checkTerms, TERMS } from "@study-shiken/bio-core/terms";
 import type { FigureBlock } from "@study-shiken/bio-core/blocks";
 
 import { loadAllQuestions, pngSize, PUBLIC_DIR, SETS_FILE } from "./lib/content";
@@ -85,6 +87,26 @@ if (only.length === 0 && fs.existsSync(SETS_FILE)) {
       else if (!isPublishable(q.body.status) && !s.preview) errors.push(`回 ${s.id}：下書きの問題 ${id} が入っているのに preview の印がありません`);
     }
   }
+}
+
+// 用語のデータ（ID を並べてバッチだけを確かめるときは、問題だけを見るので飛ばす）
+if (only.length === 0) {
+  for (const e of checkTerms(TERMS)) errors.push(e);
+  for (const t of TERMS) {
+    const f = t.figure;
+    if (!f?.src) continue;
+    const file = path.join(PUBLIC_DIR, f.src);
+    if (!fs.existsSync(file)) {
+      errors.push(`用語「${t.term}」：図のファイルがありません：public${f.src}`);
+      continue;
+    }
+    const size = pngSize(file);
+    if (!size) errors.push(`用語「${t.term}」：PNG ではありません：public${f.src}`);
+    else if (size.width !== f.width || size.height !== f.height || size.width > FIGURE_MAX_WIDTH)
+      errors.push(`用語「${t.term}」：図の大きさ（${f.width}×${f.height}）が画像（${size.width}×${size.height}）と違うか、幅が上限を超えています`);
+    if (fs.statSync(file).size > FIGURE_MAX_BYTES) errors.push(`用語「${t.term}」：図が ${FIGURE_MAX_BYTES / 1024}KB を超えています`);
+  }
+  console.log(`用語 ${TERMS.length} 語（${FIELDS.map((fl) => `第${fl.id}章 ${TERMS.filter((t) => t.field === fl.id).length}`).join("・")}。図 ${TERMS.filter((t) => t.figure).length}）\n`);
 }
 
 // ---- 表 ----

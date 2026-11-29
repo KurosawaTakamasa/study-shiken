@@ -37,6 +37,14 @@ export const APP_DESCRIPTION =
 export const DISCLAIMER =
   "このサイトは、大学入試センター・文部科学省とは関係のない非公式の学習サイトです。問題はこのサイトのオリジナルで、実際の試験問題ではありません。";
 
+/**
+ * 運営者の肩書き（2026-11-23 開発者の決定：名前は出さず、肩書きだけを出す）。
+ * 入口（apps/portal/src/lib/brand.ts）・基本情報・AWS AI の AUTHOR_TITLE と同じ文にしています。
+ * 記事の「この記事を書いた人」と、構造化データの著者（src/lib/seo.ts の AUTHOR。入口と同じ @id）に使うので、
+ * 1つのサイトだけ違う文にすると、検索エンジンに「同じ人か」が伝わりにくくなるためです。
+ */
+export const AUTHOR_TITLE = "専門学校で情報処理技術者試験の授業を担当する教員";
+
 /** 入口のサイト（試験を選ぶページ。フッターからリンクする） */
 export const PORTAL_ORIGIN = "https://study-shiken.com";
 

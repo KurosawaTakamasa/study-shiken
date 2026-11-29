@@ -10,7 +10,7 @@
     入口のサイト（study-shiken.com）の運営者と同じ @id を使います。@id が同じなら、検索エンジンは「運営者は同じ」と分かるためです。
 */
 
-import { APP_NAME, PORTAL_ORIGIN, SITE_NAME, SITE_ORIGIN } from "./brand";
+import { APP_NAME, AUTHOR_TITLE, PORTAL_ORIGIN, SITE_NAME, SITE_ORIGIN } from "./brand";
 
 /** スタディしけん全体の運営者（入口のサイトの ORGANIZATION と同じ @id） */
 export const ORGANIZATION = {
@@ -19,6 +19,15 @@ export const ORGANIZATION = {
   name: SITE_NAME,
   url: `${PORTAL_ORIGIN}/`,
   logo: `${PORTAL_ORIGIN}/icon.png`,
+};
+
+/** 記事の書き手（Person）。名前は出さず、肩書きだけ（入口のサイトの AUTHOR と同じ @id） */
+export const AUTHOR = {
+  "@type": "Person",
+  "@id": `${PORTAL_ORIGIN}/about#author`,
+  name: `${SITE_NAME} 運営者`,
+  jobTitle: AUTHOR_TITLE,
+  url: `${PORTAL_ORIGIN}/about`,
 };
 
 /** このサイト（WebSite）。トップページに出す */
