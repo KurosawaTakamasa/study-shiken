@@ -42,7 +42,13 @@
     片方を直すときは、もう片方も同じように直してください（まとめるかどうかは、あとで決める）。
 */
 
-import "@aws-amplify/ui-react/styles.css";
+/*
+  Amplify UI の見た目。styles.layer.css は、中身をすべて「@layer amplify」（CSS のレイヤー）に入れた版です（2026-11-29）。
+  以前の styles.css はレイヤーに入っていないため、ログインしたあと別の画面へ移っても読み込まれたまま残り、
+  「button の文字の大きさは親と同じ（font: inherit）」などの決まりが、Tailwind のクラスより強くなって、
+  画面の見た目が崩れることがありました（基本情報のアプリで見つかった問題と同じ）。レイヤーの強さの順は src/app/globals.css の先頭で決めています。
+*/
+import "@aws-amplify/ui-react/styles.layer.css";
 
 import { Authenticator, ThemeProvider, translations, useAuthenticator, type Theme } from "@aws-amplify/ui-react";
 import { I18n } from "aws-amplify/utils";

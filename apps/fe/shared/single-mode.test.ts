@@ -14,6 +14,7 @@ import {
   retryQuestionIds,
   rowsToOvercome,
   shuffle,
+  summarizeSingle,
   type HistoryRow,
   type QuestionMeta,
 } from "./single-mode";
@@ -174,5 +175,31 @@ describe("出し方（parseSingleOrder・applySingleOrder・shuffle）", () => {
     expect(applySingleOrder(ordered, "random", () => 0).map((x) => x.id)).toEqual(["b", "c", "d", "a"]);
     expect(ordered.map((x) => x.id)).toEqual(["a", "b", "c", "d"]);
     expect(shuffle([1, 2, 3], () => 0.99).sort()).toEqual([1, 2, 3]);
+  });
+});
+
+// ---------------------------------------------------------------
+// この回の結果のまとめ（2026-11-29）
+// ---------------------------------------------------------------
+describe("この回の結果のまとめ（summarizeSingle）", () => {
+  /** 正誤だけを並べた記録を作る（summarizeSingle は correct だけを見る） */
+  const records = (...results: boolean[]) => results.map((correct) => ({ correct }));
+
+  it("解いた数・正解数・正答率（%）を出す", () => {
+    expect(summarizeSingle(records(true, false, true, true))).toEqual({ answered: 4, correct: 3, rate: 75 });
+  });
+
+  it("正答率は四捨五入した整数（1/3 → 33%、2/3 → 67%）", () => {
+    expect(summarizeSingle(records(true, false, false)).rate).toBe(33);
+    expect(summarizeSingle(records(true, true, false)).rate).toBe(67);
+  });
+
+  it("全問正解は 100%、全問不正解は 0%", () => {
+    expect(summarizeSingle(records(true, true)).rate).toBe(100);
+    expect(summarizeSingle(records(false)).rate).toBe(0);
+  });
+
+  it("1問も解いていないときは、正答率を null にする（0 で割らない）", () => {
+    expect(summarizeSingle([])).toEqual({ answered: 0, correct: 0, rate: null });
   });
 });

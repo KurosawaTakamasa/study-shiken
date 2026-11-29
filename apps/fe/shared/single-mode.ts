@@ -29,6 +29,7 @@ import {
   SECURITY_SUB_CATEGORIES,
   SUB_CATEGORIES_BY_CATEGORY,
   type Category,
+  type Choice,
   type Difficulty,
   type SubCategory,
 } from "./types/question";
@@ -281,4 +282,46 @@ export function retryQuestionIds(history: readonly HistoryRow[]): string[] {
  */
 export function rowsToOvercome(history: readonly HistoryRow[], questionId: string): string[] {
   return history.filter((r) => r.questionId === questionId && !r.correct && !r.overcome).map((r) => r.id);
+}
+
+// ---------------------------------------------------------------
+// この回の結果のまとめ（2026-11-29 開発者の依頼「終了ボタンを押したら、解いた問題や正答率などを表示する」）
+// ---------------------------------------------------------------
+
+/**
+ * この回で解いた1問分の記録（画面の中だけで持つ）。
+ * 解いた記録そのものは、解答のたびに submitSingle がサーバーに保存しているので、これは「結果の画面に出すため」の控えです。
+ * 正解の記号（answer）は、採点のあとにサーバーから届いたものだけを入れます（先に届くことはない）。
+ */
+export type SingleRecord = {
+  questionId: string;
+  category: Category;
+  subCategory: SubCategory;
+  difficulty: Difficulty;
+  chosen: Choice; //  選んだ答え
+  answer: Choice; //  正解の記号
+  correct: boolean;
+};
+
+/** この回の結果のまとめ */
+export type SingleSummary = {
+  answered: number; //       解いた数
+  correct: number; //        正解した数
+  rate: number | null; //    正答率（%。小数点以下を四捨五入した整数）。1問も解いていなければ null
+};
+
+/**
+ * この回で解いた問題の記録から、解いた数・正解数・正答率を出す。
+ *
+ * 正答率は「正解数 ÷ 解いた数 × 100」を四捨五入した整数（%）です。
+ * 1問も解いていないときに 0 で割ると NaN（数ではない値）になるので、そのときは null を返し、
+ * 画面では「まだ解いていません」と出します（0% と出すと、全部まちがえたように見えてしまうため）。
+ *
+ * @param records この回で解いた問題の記録（correct だけを使う）
+ * @returns 解いた数・正解数・正答率
+ */
+export function summarizeSingle(records: readonly Pick<SingleRecord, "correct">[]): SingleSummary {
+  const answered = records.length;
+  const correct = records.filter((r) => r.correct).length;
+  return { answered, correct, rate: answered === 0 ? null : Math.round((correct / answered) * 100) };
 }

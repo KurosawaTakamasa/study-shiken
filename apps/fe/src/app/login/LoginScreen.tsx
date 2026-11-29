@@ -36,7 +36,13 @@
     チェックが入っていないと「アカウントを作る」を押せないようにします（くわしくは SignUpConsent.tsx）。
 */
 
-import "@aws-amplify/ui-react/styles.css";
+/*
+  Amplify UI の見た目。styles.layer.css は、中身をすべて「@layer amplify」（CSS のレイヤー）に入れた版です（2026-11-29）。
+  以前の styles.css はレイヤーに入っていないため、ログインしたあと別の画面へ移っても読み込まれたまま残り、
+  「button の文字の大きさは親と同じ（font: inherit）」などの決まりが、Tailwind のクラス（text-lg など）より強くなって、
+  1問ずつなどの画面の見た目が崩れていました。レイヤーの強さの順は src/app/globals.css の先頭で決めています。
+*/
+import "@aws-amplify/ui-react/styles.layer.css";
 
 import { Authenticator, ThemeProvider, translations, useAuthenticator, type Theme } from "@aws-amplify/ui-react";
 import { I18n } from "aws-amplify/utils";

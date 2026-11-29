@@ -7,7 +7,8 @@
     2. 1問ずつモード（ゲスト）：ログインの案内が出る。ページの下の説明（18 の細かい分野の名前、
        ログインしないで解けるページへのリンク）が、サーバーの HTML にそのまま入っている（2026-11-21 SEO）
     3. 1問ずつモード（ログインした利用者）：分野・難易度で絞り込み、解答すると正誤と解説が出て、次の問題へ進める
-    4. スマホ幅（375px）で、一覧と1問ずつモードが横にはみ出さない
+       「開始する」を押すまで問題は出ず、「終了する」で、この回の結果（解いた数・正答率・解いた問題の一覧）が出る（2026-11-29）
+    4. スマホ幅（375px）で、一覧と1問ずつモード（解く画面と結果の画面）が横にはみ出さない
 
   2026-11-16 に有料プランをやめたので、ログインした人ならだれでも1問ずつモードを使えます。
 
@@ -107,13 +108,16 @@ test("1問ずつ（ゲスト）：サーバーの HTML に、18 の細かい分�
 test("1問ずつ（ログインした利用者）：絞り込んで解答すると、正誤と解説が出て、次の問題へ進める", async ({ page }) => {
   await login(page, member, "/single");
   await expect(page.getByTestId("single-overview")).toContainText("全部で");
+  // 「開始する」を押すまでは、問題は出ない（条件を選ぶ画面だけ）
+  await expect(page.locator("[data-question-id]")).toHaveCount(0);
 
   // 分野「情報セキュリティ」・難易度「基礎」で絞り込む
   await page.getByLabel("分野", { exact: true }).selectOption({ label: "情報セキュリティ" });
   await page.getByLabel("難易度", { exact: true }).selectOption({ label: "基礎" });
   await page.getByRole("button", { name: "開始する" }).click();
   await expect(page.getByTestId("single-overview")).toContainText("条件に合う問題");
-  await expect(page.getByText("情報セキュリティ・基礎")).toBeVisible();
+  await expect(page.getByTestId("single-meta")).toContainText("情報セキュリティ・");
+  await expect(page.getByTestId("single-meta")).toContainText("基礎");
 
   // 解答する前は、正解・解説（出題のねらい）は出ていない
   await expect(page.getByText("出題のねらい")).toHaveCount(0);
@@ -137,24 +141,68 @@ test("1問ずつ（ログインした利用者）：絞り込んで解答する�
   await expect(page.getByTestId("single-overview")).toContainText("解き直す問題");
 });
 
+test("1問ずつ（ログインした利用者）：「終了する」で、この回の結果（正答率と解いた問題の一覧）が出る（2026-11-29）", async ({
+  page,
+}) => {
+  await login(page, member, "/single");
+  await page.getByRole("button", { name: "開始する" }).click();
+
+  // 2問解く（答えはいつも「ア」。正解かどうかは問題による）
+  for (let i = 0; i < 2; i++) {
+    await page.getByRole("button", { name: "ア", exact: true }).click();
+    await page.getByRole("button", { name: "解答する" }).click();
+    await expect(page.getByTestId("single-verdict")).toBeVisible();
+    if (i === 0) await page.getByRole("button", { name: "次の問題へ" }).click();
+  }
+  await page.getByRole("button", { name: "終了する", exact: true }).click();
+
+  const summary = page.getByTestId("single-summary");
+  await expect(summary.getByRole("heading", { name: "この回の結果" })).toBeVisible();
+  await expect(page.getByTestId("single-summary-stats")).toContainText("解いた数2 問");
+  await expect(page.getByTestId("single-summary-stats")).toContainText(/正答率(0|50|100) %/);
+  // 広い画面では表。1行に、番号・分野・細かい分野・難易度・◯×・正解の記号が並ぶ
+  const rows = page.getByTestId("single-summary-row");
+  await expect(rows).toHaveCount(2);
+  await expect(rows.first()).toContainText("1");
+  await expect(rows.first()).toContainText(/◯ 正解|× 不正解/);
+  await expect(rows.first().locator("td").nth(4)).toHaveText(/^[アイウエオカキクケコ]$/);
+  // 解き終えた問題は、もう解答の画面には出ていない
+  await expect(page.locator("[data-question-id]")).toHaveCount(0);
+
+  // 「同じ条件で続ける」で新しい回が始まり、1問も解かずに終了すると、その旨が出る
+  await page.getByRole("button", { name: "同じ条件で続ける" }).click();
+  await expect(page.getByTestId("single-score")).toContainText("0 / 0 問 正解");
+  await page.getByRole("button", { name: "終了する", exact: true }).click();
+  await expect(page.getByTestId("single-summary-empty")).toContainText("1問も解かずに終了しました");
+
+  // 「条件を変える」で、条件を選ぶ画面に戻る
+  await page.getByRole("button", { name: "条件を変える" }).click();
+  await expect(page.getByRole("button", { name: "開始する" })).toBeVisible();
+  await expect(page.getByTestId("single-overview")).toContainText("全部で");
+  await expect(page.getByRole("link", { name: "マイページへ" })).toHaveCount(0);
+});
+
 test("1問ずつ（ログインした利用者）：出し方（ランダム・未解答だけ・前回間違えただけ）を選べる（2026-11-29）", async ({ page }) => {
   await login(page, member, "/single");
   await expect(page.getByTestId("single-overview")).toContainText("全部で");
-  const order = page.getByLabel("出し方", { exact: true });
-  await expect(order.locator("option")).toHaveText([
-    "おすすめ順（未解答 → 間違えた → 正解した）",
-    "ランダム",
-    "未解答の問題だけ",
-    "前回間違えた問題だけ",
-  ]);
+  // 出し方は、文字が全部見えるよう、ラジオボタンで並べている
+  const order = page.getByRole("group", { name: "出し方" });
+  await expect(order.getByRole("radio")).toHaveCount(4);
+  for (const label of ["おすすめ順（未解答 → 間違えた → 正解した）", "ランダム", "未解答の問題だけ", "前回間違えた問題だけ"]) {
+    await expect(order.getByRole("radio", { name: label, exact: true })).toBeVisible();
+  }
+  await expect(order.getByRole("radio", { name: "おすすめ順（未解答 → 間違えた → 正解した）" })).toBeChecked();
   for (const label of ["ランダム", "未解答の問題だけ"]) {
-    await order.selectOption({ label });
+    await order.getByRole("radio", { name: label, exact: true }).check();
     await page.getByRole("button", { name: "開始する" }).click();
     await expect(page.getByTestId("single-overview")).toContainText("条件に合う問題");
     await expect(page.getByRole("button", { name: "解答する" })).toBeVisible();
-    // 解き始めると条件のフォームは隠れるので、ページを開き直して選び直す
-    await page.goto("/single");
+    // 解き始めると条件のフォームは隠れるので、「終了する」→「条件を変える」で選び直す
+    await page.getByRole("button", { name: "終了する", exact: true }).click();
+    await page.getByRole("button", { name: "条件を変える" }).click();
     await expect(page.getByTestId("single-overview")).toContainText("全部で");
+    // 前に選んだ出し方は、そのまま残っている
+    await expect(order.getByRole("radio", { name: label, exact: true })).toBeChecked();
   }
 });
 
@@ -167,8 +215,18 @@ test.describe("スマホ幅（375px）", () => {
     await expectNoOverflow(page);
 
     await login(page, member, "/single");
+    await expectNoOverflow(page);
     await page.getByRole("button", { name: "開始する" }).click();
     await expect(page.getByRole("button", { name: "解答する" })).toBeVisible();
+    await expectNoOverflow(page);
+
+    // 1問解いて終了すると、結果はスマホ幅では表ではなくカードの並びで出て、横にはみ出さない
+    await page.getByRole("button", { name: "ア", exact: true }).click();
+    await page.getByRole("button", { name: "解答する" }).click();
+    await expect(page.getByTestId("single-verdict")).toBeVisible();
+    await page.getByRole("button", { name: "終了する", exact: true }).click();
+    await expect(page.getByTestId("single-summary-item")).toHaveCount(1);
+    await expect(page.getByTestId("single-summary-row")).toBeHidden();
     await expectNoOverflow(page);
   });
 });
