@@ -327,7 +327,8 @@ export function ExamCountdown({ variant = "card" }: { variant?: "card" | "compac
 
   // まだ表示の準備ができていないとき（読み込み中・読み込みの失敗）
   if (!ready) {
-    const message = loadError || "受験日を読み込んでいます…";
+    // トップページ（compact）では、読み込み中も機能の説明を出す（StudyStreak と同じ理由。2026-11-29）
+    const message = loadError || (variant === "compact" ? "受験日を登録すると、試験の日までの日数を表示します。" : "受験日を読み込んでいます…");
     const text = (
       <p className={loadError ? "text-sm text-ng" : "text-sm text-sub"} role={loadError ? "alert" : undefined}>
         {message}

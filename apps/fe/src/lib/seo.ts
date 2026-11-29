@@ -160,3 +160,21 @@ export const AUTHOR = {
   jobTitle: AUTHOR_TITLE,
   url: `${SITE_ORIGIN}/about`,
 };
+
+/**
+ * よくある質問の構造化データ（FAQPage）を作る（2026-11-29。トップページの「よくある質問」と同じ配列から作る）。
+ *
+ * @param items 質問と答えの並び（src/lib/faq.ts の FAQ）
+ * @returns JSON-LD の中身
+ */
+export function faqJsonLd(items: readonly { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((it) => ({
+      "@type": "Question",
+      name: it.q,
+      acceptedAnswer: { "@type": "Answer", text: it.a },
+    })),
+  };
+}

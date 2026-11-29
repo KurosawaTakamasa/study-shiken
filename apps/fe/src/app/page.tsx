@@ -11,6 +11,7 @@
     4. このサイトの特長
     5. 擬似言語を動かすページ（/playground）への案内
     6. 解説記事への案内
+    6-2. 科目Bの試験の概要と、よくある質問（2026-11-29 の SEO の対策。src/lib/faq.ts）
     7. 開発中だけ：問題のプレビュー画面へのリンク
     （2026-11-16 に有料プランをやめたので、「料金の案内」のまとまりは外した）
 
@@ -36,8 +37,9 @@ import { NextMockButton } from "@/components/sets/NextMockButton";
 import { LinkButton } from "@/components/ui/Button";
 import { Card, PageHeader } from "@/components/ui/Card";
 import { ARTICLES } from "@/lib/articles";
+import { FAQ, KAMOKU_B_FACTS } from "@/lib/faq";
 import { APP_NAME, FULL_NAME, OG_TITLE, SEO_HOME_DESCRIPTION, SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
-import { OG_IMAGE_ALT, OG_IMAGE_SIZE, ORGANIZATION, SITE_OG_IMAGE_PATH, SITE_TWITTER_IMAGE_PATH } from "@/lib/seo";
+import { OG_IMAGE_ALT, OG_IMAGE_SIZE, ORGANIZATION, SITE_OG_IMAGE_PATH, SITE_TWITTER_IMAGE_PATH, faqJsonLd } from "@/lib/seo";
 import { getSetsByMode } from "@/lib/sets";
 
 // ---------------------------------------------------------------
@@ -201,6 +203,7 @@ export default function Home() {
       <JsonLd data={WEBSITE_JSON_LD} />
       <JsonLd data={WEBAPP_JSON_LD} />
       <JsonLd data={ORGANIZATION_JSON_LD} />
+      <JsonLd data={faqJsonLd(FAQ)} />
       {/* 1. 名前・一言の説明・主な操作 */}
       {/*
         見出しは「スタディしけん｜基本情報技術者試験科目B模試」。
@@ -328,6 +331,52 @@ export default function Home() {
             ))}
           </ul>
         </Card>
+      </section>
+
+      {/*
+        6-2. 科目Bの試験の概要と、よくある質問（2026-11-29 の SEO の対策）。
+        検索する人が知りたい試験の基本を、トップページにも短く載せる（詳しくは記事 kamoku-b-overview）。
+        質問は構造化データ（FAQPage）と同じ配列から出す（src/lib/faq.ts の説明）
+      */}
+      <section aria-labelledby="home-exam" className="mb-10">
+        <h2 id="home-exam" className="mb-3 text-lg font-bold text-navy">
+          科目Bの試験の概要
+        </h2>
+        <Card>
+          <table className="w-full border-collapse text-left text-sm">
+            <tbody>
+              {KAMOKU_B_FACTS.map(([label, value]) => (
+                <tr key={label}>
+                  <th scope="row" className="w-32 border border-line bg-bg px-3 py-2 align-top font-bold sm:w-40">
+                    {label}
+                  </th>
+                  <td className="border border-line px-3 py-2">{value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-3 text-sm text-sub">
+            IPA の試験要綱などの公式資料で確かめた内容です。くわしくは
+            <Link href="/articles/kamoku-b-overview" className="text-navy underline underline-offset-4 hover:no-underline">
+              科目Bとは？の記事
+            </Link>
+            で説明しています。
+          </p>
+        </Card>
+      </section>
+
+      <section aria-labelledby="home-faq" className="mb-10">
+        <h2 id="home-faq" className="mb-3 text-lg font-bold text-navy">
+          よくある質問
+        </h2>
+        <div className="space-y-3">
+          {FAQ.map((item) => (
+            <Card key={item.q}>
+              <h3 className="font-bold text-navy">{item.q}</h3>
+              <p className="mt-2">{item.a}</p>
+            </Card>
+          ))}
+        </div>
       </section>
 
       {/* 7. 開発中だけ出すリンク */}

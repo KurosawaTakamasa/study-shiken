@@ -161,7 +161,16 @@ export function StudyStreak({ variant = "card" }: { variant?: "card" | "compact"
   // ---- 読み込み中・読み込みの失敗 ----
   // 連続日数はおまけの表示なので、読めなかったときは目立たない一文だけにする
   if (!signedIn || error || state === undefined) {
-    const message = error ? "連続学習日数を読み込めませんでした。" : "連続学習日数を読み込んでいます…";
+    /*
+      トップページ（compact）では、読み込み中も「読み込んでいます…」ではなく、連続学習日数の説明を出す（2026-11-29）。
+      トップの最初の HTML（検索エンジンが読むもの）に「読み込んでいます…」が並ぶと、中身の薄いページに見えるため。
+      ログイン状態が分かったら、日数やログインの案内に入れかわる。
+    */
+    const message = error
+      ? "連続学習日数を読み込めませんでした。"
+      : variant === "compact"
+        ? "1日に1問以上解くと、連続学習日数が記録されます。"
+        : "連続学習日数を読み込んでいます…";
     if (variant === "card") {
       return (
         <Card as="section" aria-label="連続学習日数" data-testid="study-streak">
