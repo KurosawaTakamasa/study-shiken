@@ -4,7 +4,13 @@
   （画面から送った ID の一覧は使わない）、届いた値の形を確かめることを確かめます。
   本物の content/（sets.json と見本の問題のファイル）を読みます。
 */
+import fs from "node:fs";
+import path from "node:path";
+
 import { describe, expect, it, vi } from "vitest";
+
+/** 問題と回のファイルの置き場所 */
+const CONTENT = path.join(import.meta.dirname, "..", "..", "content");
 
 /*
   "server-only" は、Next.js のビルドの中でだけ意味のある印で、Vitest からそのまま読み込むとエラーになる。
@@ -46,15 +52,25 @@ describe("サーバーアクション", () => {
     expect(r.questions[0].expl.length).toBeGreaterThan(0);
   });
 
-  it("模擬試験：正解をすべてマークすると満点、何もマークしないと0点", async () => {
-    const full = await submitExam("j1-mock-01", {
-      "j1-0001": { ア: "2", イ: "1", ウ: "3", エ: "6", オ: "1", カ: "3", キ: "2", ク: "0" },
-      "j1-0002": { ア: "2", イ: "0", ウ: "1" },
-      "j1-0003": { ア: "2", イ: "4", ウ: "1", エ: "5", オ: "0" },
-      "j1-0004": { ア: "2", イ: "6", ウ: "4" },
-      "j1-0005": { ア: "1", イ: "2", ウ: "2", エ: "0", オ: "1" },
-    });
-    expect(full).toMatchObject({ ok: true, earned: 45, points: 45 });
+  it("模擬試験：正解をすべてマークすると満点（100点）、何もマークしないと0点", async () => {
+    /*
+      正解は key のファイルから組み立てる（問題を足しても、このテストを直さなくてよいように。2026-11-29 に、
+      見本の5問だけの決め打ち〈45点〉から変えた）。回に入っている問題は sets.json から読む。
+    */
+    const sets = JSON.parse(fs.readFileSync(path.join(CONTENT, "sets", "sets.json"), "utf8")) as {
+      sets: { id: string; sections: { questionIds: string[] }[] }[];
+    };
+    const mock = sets.sets.find((x) => x.id === "j1-mock-01")!;
+    const answers: Record<string, Record<string, string>> = {};
+    for (const id of mock.sections.flatMap((sec) => sec.questionIds)) {
+      const key = JSON.parse(fs.readFileSync(path.join(CONTENT, "questions", "key", `${id}.json`), "utf8")) as {
+        items: { blanks: string[]; answer: string[] }[];
+      };
+      answers[id] = {};
+      for (const item of key.items) item.blanks.forEach((b, n) => (answers[id][b] = item.answer[n]));
+    }
+    const full = await submitExam("j1-mock-01", answers);
+    expect(full).toMatchObject({ ok: true, earned: 100, points: 100 });
     const empty = await submitExam("j1-mock-01", "not an object");
     expect(empty).toMatchObject({ ok: true, earned: 0 });
   });

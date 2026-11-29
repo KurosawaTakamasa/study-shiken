@@ -10,7 +10,19 @@
   見本の問題（content/questions/ の j1-0001〜j1-0005）で組んだ見本の回を使います。
   バックエンドは要りません（採点はサーバーアクション）。
 */
+import fs from "node:fs";
+import path from "node:path";
+
 import { expect, test, type Page } from "@playwright/test";
+
+/** 模擬試験 第1回に入っている問題の数（content/sets/sets.json から読む。問題を足しても、このテストを直さなくてよいように） */
+const MOCK1_COUNT = (
+  JSON.parse(fs.readFileSync(path.join(process.cwd(), "content", "sets", "sets.json"), "utf8")) as {
+    sets: { id: string; sections: { questionIds: string[] }[] }[];
+  }
+).sets
+  .find((x) => x.id === "j1-mock-01")!
+  .sections.flatMap((sec) => sec.questionIds).length;
 
 /** 今の問題の、すべての空欄の最初の丸（⓪ か 0）をマークする */
 async function markAllFirst(page: Page) {
@@ -63,9 +75,10 @@ test("模擬試験：60分のタイマーつきで始まり、提出すると得
   const sections = page.getByTestId("section-scores");
   await expect(sections).toContainText("第1問");
   await expect(sections).toContainText("第3問");
-  await expect(page.getByTestId("result-question")).toHaveCount(5);
+  await expect(page.getByTestId("result-question")).toHaveCount(MOCK1_COUNT);
   // 満点でなかった問題の解説は開いていて、トレース表が見える（第3問は ⓪ ばかりでは満点にならない）
-  await expect(page.getByTestId("trace-table")).toBeVisible();
+  // 解説のトレース表（問題が増えたので、いくつかある。少なくとも1つ出ていればよい）
+  await expect(page.getByTestId("trace-table").first()).toBeVisible();
   await expect(page.getByTestId("save-note")).toContainText("この端末のブラウザの中だけ");
 
   // 記録のページに、今の回が残っている

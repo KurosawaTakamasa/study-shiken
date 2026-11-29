@@ -1,0 +1,59 @@
+{
+  "id": "j1-0339",
+  "exam": "joho1",
+  "status": "draft",
+  "kind": "shomon",
+  "slot": "1",
+  "title": "ランレングス法による圧縮",
+  "area": 2,
+  "topics": [
+    "D08",
+    "D06"
+  ],
+  "indexBase": null,
+  "points": 5,
+  "blocks": [
+    {
+      "t": "p",
+      "text": "白と黒の2色だけの画像の1行を，左から順に，白の画素を W，黒の画素を B で表すと，次の 26 文字になった。"
+    },
+    {
+      "t": "p",
+      "text": "WWWWWWWWBBBBWWWWWWWWWWWWBB"
+    },
+    {
+      "t": "p",
+      "text": "この文字列を，同じ文字が続く部分を「文字」と「続く個数」の組に置き換える方法で圧縮する。たとえば，WWWBB は W3B2 になる。個数が 1 のときも W1 のように個数を書き，個数が 10 以上のときは，W12 のように個数を2けたで書く。"
+    },
+    {
+      "t": "p",
+      "text": "このとき，上の 26 文字は {{ア}} 文字に圧縮される。"
+    },
+    {
+      "t": "p",
+      "text": "また，次の文字列のうち，この方法で圧縮すると元の文字列より **長くなる** ものは {{イ}} である。"
+    },
+    {
+      "t": "group",
+      "id": "g1",
+      "title": "イ の解答群",
+      "choices": [
+        "WWWWWWWWWW",
+        "WBWBWBWB",
+        "BBBBBBBBWWWWWWWW",
+        "WWWWWWWWWWWWWWWWWWWB"
+      ]
+    }
+  ],
+  "blanks": [
+    {
+      "id": "ア",
+      "type": "digit"
+    },
+    {
+      "id": "イ",
+      "type": "choice",
+      "group": "g1"
+    }
+  ]
+}

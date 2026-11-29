@@ -1,0 +1,74 @@
+{
+  "id": "j1-0301",
+  "exam": "joho1",
+  "status": "draft",
+  "kind": "shomon",
+  "slot": "1",
+  "title": "配列の添字と最後の要素",
+  "area": 3,
+  "topics": [
+    "P01",
+    "P09"
+  ],
+  "indexBase": 0,
+  "points": 5,
+  "blocks": [
+    {
+      "t": "p",
+      "text": "ある陸上部の5人の記録（点）を，入部した順に配列 Kiroku に入れた。次のプログラムでは，**配列の添字は0から始まる**ものとする。また，要素数(Kiroku) は配列 Kiroku の要素の数を返す関数である。"
+    },
+    {
+      "t": "program",
+      "lines": [
+        "Kiroku = [72, 85, 64, 90, 58]",
+        "x = Kiroku[1] + Kiroku[3]",
+        "表示する(x)"
+      ],
+      "caption": "図1　配列の値を足すプログラム"
+    },
+    {
+      "t": "p",
+      "text": "このプログラムを実行すると，{{ア}}{{イ}}{{ウ}} と表示される。"
+    },
+    {
+      "t": "p",
+      "text": "また，配列 Kiroku の最後の要素（値 58）を表す書き方として正しいものは，{{エ}}・{{オ}} である。ただし，解答の順序は問わない。"
+    },
+    {
+      "t": "group",
+      "id": "g1",
+      "title": "エ・オ の解答群",
+      "choices": [
+        "Kiroku[5]",
+        "Kiroku[4]",
+        "Kiroku[要素数(Kiroku)]",
+        "Kiroku[要素数(Kiroku) - 1]",
+        "Kiroku[0]"
+      ]
+    }
+  ],
+  "blanks": [
+    {
+      "id": "ア",
+      "type": "digit"
+    },
+    {
+      "id": "イ",
+      "type": "digit"
+    },
+    {
+      "id": "ウ",
+      "type": "digit"
+    },
+    {
+      "id": "エ",
+      "type": "choice",
+      "group": "g1"
+    },
+    {
+      "id": "オ",
+      "type": "choice",
+      "group": "g1"
+    }
+  ]
+}
