@@ -7,6 +7,8 @@
     ・試験のカードは src/lib/exams.ts の EXAMS から作る。公開中の試験だけアプリへリンクし、
       準備中の試験には「準備中」の印を出す（色だけでなく文字で）。
     ・お知らせは src/lib/news.ts の NEWS から作る。
+    ・2026-11-29 の SEO の対策で、このサイトの特長・2つの試験の比べ方・解説記事へのリンク・よくある質問を足した
+      （本文は src/lib/home-content.ts。理由もそこに書いた）。構造化データに、試験の一覧（ItemList）とよくある質問（FAQPage）も足した。
 
   だれが見ても同じ内容なので、ビルドのときに HTML を作る静的なページです。
 */
@@ -17,7 +19,8 @@ import { Card, PageHeader } from "@/components/ui/Card";
 import { SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
 import { EXAMS, examHref, statusLabel, type ExamEntry } from "@/lib/exams";
 import { formatNewsDate, NEWS } from "@/lib/news";
-import { ORGANIZATION, publicPage } from "@/lib/seo";
+import { ARTICLE_LINKS, COMPARE_HEAD, COMPARE_ROWS, FAQ, FEATURES } from "@/lib/home-content";
+import { faqJsonLd, ORGANIZATION, publicPage } from "@/lib/seo";
 
 // 題名は layout.tsx の既定の題名、説明・正規の URL・SNS のカードはここで（src/lib/seo.ts）
 export const metadata = publicPage("/", null, TAGLINE);
@@ -36,6 +39,25 @@ const WEBSITE_JSON_LD = {
   publisher: { "@id": ORGANIZATION["@id"] },
 };
 const ORGANIZATION_JSON_LD = { "@context": "https://schema.org", ...ORGANIZATION };
+
+/**
+ * 構造化データ「試験の一覧」（ItemList）。公開中の試験のサイトを、カードと同じ順に並べる。
+ * 検索エンジンに「このページは、これらのサイトへの入口です」と伝えるため。
+ */
+const EXAM_LIST_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "スタディしけんで解ける試験",
+  itemListElement: EXAMS.filter((e) => examHref(e) !== null).map((e, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: `${e.name}の模擬試験・練習問題`,
+    url: e.url,
+  })),
+};
+
+/** 記事のリンクの見た目（下線つき。マウスを乗せると下線を消す） */
+const LINK = "text-navy underline underline-offset-4 hover:no-underline";
 
 /**
  * 試験のカード1枚。
@@ -85,6 +107,8 @@ export default function Home() {
     <main className="mx-auto w-full max-w-4xl px-4 py-10">
       <JsonLd data={WEBSITE_JSON_LD} />
       <JsonLd data={ORGANIZATION_JSON_LD} />
+      <JsonLd data={EXAM_LIST_JSON_LD} />
+      <JsonLd data={faqJsonLd(FAQ)} />
       <PageHeader title={SITE_NAME} description={TAGLINE} />
 
       <section aria-labelledby="home-exams" className="mb-10">
@@ -98,6 +122,103 @@ export default function Home() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="home-features" className="mb-10">
+        <h2 id="home-features" className="mb-3 text-lg font-bold text-navy">
+          スタディしけんの特長
+        </h2>
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {FEATURES.map((f) => (
+            <li key={f.title}>
+              <Card className="h-full">
+                <h3 className="font-bold text-navy">
+                  <span aria-hidden="true">✓ </span>
+                  {f.title}
+                </h3>
+                <p className="mt-1 text-sm">{f.text}</p>
+              </Card>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="home-compare" className="mb-10">
+        <h2 id="home-compare" className="mb-3 text-lg font-bold text-navy">
+          2つの試験の比べ方
+        </h2>
+        <Card>
+          {/* 表が画面の幅より広いときは、表の中だけ横に動かせる（ページ全体ははみ出さない） */}
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
+              <thead>
+                <tr>
+                  {COMPARE_HEAD.map((h, i) => (
+                    <th key={i} scope="col" className="border border-line bg-bg px-3 py-2 font-bold">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {COMPARE_ROWS.map(([label, fe, aif]) => (
+                  <tr key={label}>
+                    <th scope="row" className="border border-line bg-bg px-3 py-2 align-top font-bold">
+                      {label}
+                    </th>
+                    <td className="border border-line px-3 py-2 align-top">{fe}</td>
+                    <td className="border border-line px-3 py-2 align-top">{aif}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-sm text-sub">
+            基本情報は IPA、AWS AI は AWS の公式の資料で確かめた内容です。試験の決まりは変わることがあるので、受ける前に公式のページもご確認ください。
+          </p>
+        </Card>
+      </section>
+
+      <section aria-labelledby="home-articles" className="mb-10">
+        <h2 id="home-articles" className="mb-3 text-lg font-bold text-navy">
+          試験の解説記事
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {ARTICLE_LINKS.map((group) => (
+            <Card key={group.exam}>
+              <h3 className="mb-2 font-bold text-navy">{group.exam}</h3>
+              {/* 別のサイト（サブドメイン）の記事なので、ふつうの <a> を使う */}
+              <ul className="list-disc space-y-2 pl-5 text-sm">
+                {group.items.map((a) => (
+                  <li key={a.slug}>
+                    <a href={`${group.base}/articles/${a.slug}`} className={LINK}>
+                      {a.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-sm">
+                <a href={`${group.base}/articles`} className={LINK}>
+                  記事の一覧を見る
+                </a>
+              </p>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="home-faq" className="mb-10">
+        <h2 id="home-faq" className="mb-3 text-lg font-bold text-navy">
+          よくある質問
+        </h2>
+        <div className="space-y-3">
+          {FAQ.map((item) => (
+            <Card key={item.q}>
+              <h3 className="font-bold text-navy">{item.q}</h3>
+              <p className="mt-2 text-sm">{item.a}</p>
+            </Card>
+          ))}
+        </div>
       </section>
 
       <section aria-labelledby="home-news">

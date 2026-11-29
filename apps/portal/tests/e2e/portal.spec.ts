@@ -67,3 +67,20 @@ test("利用規約とプライバシーポリシーは入口のサイトにあ�
   // フッターのリンクも入口の中を指す
   await expect(page.locator("footer").getByRole("link", { name: "利用規約" })).toHaveAttribute("href", "/legal/terms");
 });
+
+test("SEO（2026-11-29）：トップに特長・2つの試験の比べ方・解説記事・よくある質問と、構造化データ（ItemList・FAQPage）がある", async ({ page }) => {
+  await page.goto("/");
+  for (const name of ["スタディしけんの特長", "2つの試験の比べ方", "試験の解説記事", "よくある質問"]) {
+    await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
+  }
+  // 解説記事のリンクは、各試験のサイトの記事を指す
+  await expect(page.locator('a[href="https://fe.study-shiken.com/articles/kamoku-b-overview"]')).toBeVisible();
+  await expect(page.locator('a[href="https://aif.study-shiken.com/articles/aif-overview"]')).toBeVisible();
+  // 構造化データ：画面の質問の数と、FAQPage の質問の数が同じ
+  const types = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const data = types.map((t) => JSON.parse(t));
+  expect(data.map((d) => d["@type"])).toEqual(expect.arrayContaining(["WebSite", "ItemList", "FAQPage"]));
+  const faq = data.find((d) => d["@type"] === "FAQPage");
+  const shown = await page.getByRole("region", { name: "よくある質問" }).getByRole("heading", { level: 3 }).count();
+  expect(faq.mainEntity).toHaveLength(shown);
+});

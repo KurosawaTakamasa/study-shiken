@@ -22,7 +22,7 @@ import "./globals.css";
 */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
-  title: { default: `${SITE_NAME}｜資格試験の無料模擬試験・練習問題`, template: `%s｜${SITE_NAME}` },
+  title: { default: `${SITE_NAME}｜資格試験の無料模擬試験（基本情報 科目B・AWS AI プラクティショナー）`, template: `%s｜${SITE_NAME}` },
   description: TAGLINE,
 };
 
