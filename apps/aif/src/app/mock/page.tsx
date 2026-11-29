@@ -7,6 +7,7 @@
   押すと、その回の開始画面（/sets/aif-mock-01 など）へ進みます。
 */
 
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageHeader } from "@/components/ui/Card";
 import { SetList } from "@/components/sets/SetList";
 import { MOCK_MINUTES, MOCK_TOTAL } from "@study-shiken/aif-core/exam-plan";
@@ -23,6 +24,7 @@ export default function MockPage() {
   const sets = loadSets().filter((s) => s.mode === "mock");
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
+      <Breadcrumbs items={[{ name: "トップ", href: "/" }, { name: "模擬試験", href: "/mock" }]} />
       <PageHeader
         title="模擬試験"
         description={`本番と同じ${MOCK_TOTAL}問・${MOCK_MINUTES}分です。分野の配点どおりに出題します。回ごとに問題が違います（同じ問題は、ほかの回には出ません）。第1回は登録なしで解けます。`}

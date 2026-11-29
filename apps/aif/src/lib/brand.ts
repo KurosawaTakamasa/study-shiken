@@ -20,6 +20,12 @@ export const APP_NAME = "AWS AI プラクティショナー模試";
 export const DISCLAIMER =
   "このサイトは、Amazon Web Services（AWS）とは関係のない非公式の学習サイトです。AWS および AWS 認定の名称は、Amazon.com, Inc. またはその関連会社の商標です。問題はこのサイトのオリジナルで、実際の試験問題ではありません。";
 
+/**
+ * 記事の書き手・運営者の肩書き（2026-11-23 開発者の決定：名前は出さず、肩書きだけを出す）。
+ * 基本情報のアプリ（apps/fe/shared/brand.ts）・入口（apps/portal/src/lib/brand.ts）の AUTHOR_TITLE と同じ文。
+ */
+export const AUTHOR_TITLE = "専門学校で情報処理技術者試験の授業を担当する教員";
+
 /** 入口のサイト（試験を選ぶページ。2026-11-29。フッターからリンクする） */
 export const PORTAL_ORIGIN = "https://study-shiken.com";
 

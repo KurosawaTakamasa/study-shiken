@@ -9,6 +9,7 @@
 import { DOMAINS } from "@study-shiken/aif-core/domains";
 import { PRACTICE_COUNT } from "@study-shiken/aif-core/exam-plan";
 
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SetList } from "@/components/sets/SetList";
 import { PageHeader } from "@/components/ui/Card";
 import { loadSets } from "@/lib/questions.server";
@@ -25,6 +26,7 @@ export default function PracticeIndexPage() {
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
+      <Breadcrumbs items={[{ name: "トップ", href: "/" }, { name: "分野別の練習", href: "/practice" }]} />
       <PageHeader
         title="分野別の練習"
         description={`1つの分野から${PRACTICE_COUNT}問を、時間の制限なしで解きます。苦手な分野をくり返し練習できます。各分野の第1回は登録なしで解けます。`}

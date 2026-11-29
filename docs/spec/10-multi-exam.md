@@ -275,6 +275,24 @@ study-shiken.com            ← 入口（apps/portal）。試験を選ぶ・お�
 - 開発者の指示（2026-11-29）：各試験のアプリのフッターに、入口（試験を選ぶページ）へのリンクを足した。利用規約・プライバシーポリシーを入口のアプリへ移した（07-legal.md の冒頭）。
 - **気をつけること**：AWS AI の画面のビルドは、基本情報のバックエンドの接続先を読む。基本情報のバックエンドに API を足したときは、基本情報のビルドが終わってから AWS AI をビルドし直す（先にビルドすると、新しい API が入っていない接続先になる）。
 
+## 9-10. サイト全体の SEO の対策（2026-11-29 開発者の依頼。A・B・C すべて）
+
+- **A 技術的な土台**
+  - AWS AI：SNS 用の画像（`opengraph-image`・`twitter-image`。`src/lib/og-image.tsx`）、ファビコン、構造化データ（トップに WebSite・FAQPage、各ページに BreadcrumbList、記事に Article）、ページごとの題名・説明・正規の URL。
+  - 入口：専用の SNS 用の画像（それまでは基本情報の画像を借りていた）。公開中の試験の名前を `exams.ts` から並べる。
+  - 全体：構造化データの運営者（Organization）の @id を、3つのサイトで入口のもの（`https://study-shiken.com/#organization`）にそろえた。
+    IndexNow の鍵のファイルを3つのアプリの public/ に置き、`cd apps/fe && npm run seo:indexnow -- --all` で3つのサイトを送れるようにした。
+  - SNS 用の画像のフォント（Noto Sans JP の小さな版。JIS 第1水準の漢字とかな）は、各アプリの `src/assets/fonts/` にコピーした。「✓」などフォントにない記号は図形で描く。
+- **B AWS AI のページの中身**：回のページ（48ページ）に、回ごとの説明文・パンくず・「この回で出るテーマ」（問題の topic。正解は含まない）。トップに「よくある質問」（`src/lib/faq.ts`。画面と FAQPage を同じ配列から）。
+- **C AWS AI の解説記事**：しくみ（`src/lib/articles.ts`・`src/components/article/ArticlePage.tsx`・`/articles`）を基本情報から移植し、4本を公開
+  （試験の概要 `aif-overview`・出題範囲の5分野 `aif-domains`・合格点 700 の意味 `aif-passing-score`・勉強の進め方 `aif-study-method`）。
+  事実は 2026-11-29 に AWS の公式（認定のページ・試験ガイドの日本語と英語）で確かめ、出典は `src/lib/aws-sources.ts` にまとめた。
+- **事実の確認で直したこと**：分野の日本語名を、日本語の公式の試験ガイドの名前にした（`packages/aif-core/src/domains.ts`。「GenAI の基礎」「責任ある AI に関するガイドライン」など。3-1 の宿題）。
+  問題の形式は、英語の試験ガイドは択一選択・複数選択の2つ、日本語の試験ガイドは並べ替え・内容一致を加えた4つで食い違っているので、言い切らない書き方にした。
+  受験料は、認定のページの表記（100 USD）にした（日本円の額は公式のページで確かめられなかった）。再受験の決まりは確かめられなかったので書いていない。
+- 確認：lint・単体テスト（aif 51本・fe 932本・portal 7本）・build（3アプリ）、E2E（AWS AI のゲスト 9本・入口 5本・基本情報の smoke・articles・legal 54本）。SNS 用の画像は目で確かめた。
+- 残り：Search Console に study-shiken.com をドメインの形で登録（開発者が TXT の値を取り、Route 53 への登録はこちらで）。表示の速さの点検（Lighthouse）。AWS のサービスごとの記事など、記事の追加。
+
 ## 9. 要確認事項（開発者に決めてほしいこと）
 
 1. **AWS AI のアプリの名前**（例：「AWS AI プラクティショナー模試」）と、入口の名前（「スタディしけん」のまま）。

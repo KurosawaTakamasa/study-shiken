@@ -5,6 +5,9 @@
   試験の数字（問題数・時間・合格点・分野の配点）は、AWS の公式の試験ガイドで確かめたもの
   （2026-11-28。docs/spec/10-multi-exam.md 3-1）。配点は packages/aif-core/src/domains.ts から読みます。
   だれが見ても同じ内容なので、サーバーで HTML を作る部品（サーバーコンポーネント）です。
+
+  2026-11-29 の SEO の対策：いちばん下に「よくある質問」（src/lib/faq.ts）を足し、
+  検索エンジン向けの構造化データ（このサイト〈WebSite〉と、よくある質問〈FAQPage〉）を出すようにしました。
 */
 
 import { LinkButton } from "@/components/ui/Button";
@@ -12,6 +15,10 @@ import { Card, PageHeader } from "@/components/ui/Card";
 import { APP_NAME } from "@/lib/brand";
 import { DOMAINS } from "@study-shiken/aif-core/domains";
 import { MOCK_MINUTES, MOCK_TOTAL, PRACTICE_COUNT } from "@study-shiken/aif-core/exam-plan";
+
+import { JsonLd } from "@/components/JsonLd";
+import { FAQ } from "@/lib/faq";
+import { faqJsonLd, WEBSITE } from "@/lib/seo";
 
 // 正規の URL（canonical）。layout.tsx の metadataBase の頭に付く
 export const metadata = { alternates: { canonical: "/" } };
@@ -44,7 +51,9 @@ export default function Home() {
         <Card>
           <ul className="list-disc space-y-1 pl-6">
             <li>問題数は65問（うち15問は採点されない問題。どれかは分からない）、時間は90分。</li>
-            <li>単一選択（4つから1つ）と、複数選択（5つ以上から2つ以上）の2つの形。</li>
+            <li>
+              択一選択（4つから1つ）と、複数選択（5つ以上から2つ以上）が中心です（日本語の試験ガイドには、並べ替え・内容一致の形式も書かれています）。
+            </li>
             <li>100〜1,000 のスコアで、700 以上が合格。分野ごとの合格点はありません。</li>
           </ul>
           <p className="mt-3 text-sm text-sub">
@@ -72,6 +81,23 @@ export default function Home() {
           <p className="mt-3 text-sm text-sub">分野別の練習では、1つの分野から{PRACTICE_COUNT}問を、時間の制限なしで解けます。</p>
         </Card>
       </section>
+      <section aria-labelledby="home-faq" className="mb-10">
+        <h2 id="home-faq" className="mb-3 text-lg font-bold text-navy">
+          よくある質問
+        </h2>
+        <div className="space-y-3">
+          {FAQ.map((item) => (
+            <Card key={item.q}>
+              <h3 className="font-bold text-navy">{item.q}</h3>
+              <p className="mt-2">{item.a}</p>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* 検索エンジン向けの構造化データ（画面には出ない） */}
+      <JsonLd data={WEBSITE} />
+      <JsonLd data={faqJsonLd(FAQ)} />
     </main>
   );
 }

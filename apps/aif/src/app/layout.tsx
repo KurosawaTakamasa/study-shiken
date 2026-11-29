@@ -25,7 +25,7 @@ import "./globals.css";
 /*
   metadata ＝ ページの題名や説明。title.template の %s には、各画面の題名が入る。
   metadataBase ＝ 正規の URL（canonical）などの頭に付けるドメイン。ページでは "/mock" のように書けばよい。
-  openGraph ＝ SNS でリンクを共有したときに出る題名・説明（専用の画像は、あとで作る）。
+  openGraph ＝ SNS でリンクを共有したときに出る題名・説明。画像は src/app/opengraph-image.tsx（2026-11-29）。
 */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
@@ -33,6 +33,8 @@ export const metadata: Metadata = {
   description:
     "AWS 認定 AI プラクティショナー（AIF-C01）の無料の模擬試験（本番と同じ65問・90分）と、分野別の練習・1問ずつのモード。全問に解説つき。",
   openGraph: { siteName: SITE_NAME, type: "website", locale: "ja_JP" },
+  // X のカードを「大きな画像つき」にする（画像は src/app/twitter-image.tsx。2026-11-29 の SEO の対策）
+  twitter: { card: "summary_large_image" },
 };
 
 /** ヘッダーのリンク */
@@ -40,6 +42,7 @@ const NAV = [
   { href: "/mock", label: "模擬試験" },
   { href: "/practice", label: "分野別の練習" },
   { href: "/single", label: "1問ずつ" }, // ログインした人だけが使える（ゲストにはログインの案内を出す）
+  { href: "/articles", label: "解説記事" }, // 2026-11-29 の SEO の対策 C
 ];
 
 /**

@@ -19,9 +19,40 @@ import { canGuestTake } from "@study-shiken/aif-core/guest-access";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import type { AifSet } from "@study-shiken/aif-core/sets";
+
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ExamRunner } from "@/components/ExamRunner";
 import { PageHeader } from "@/components/ui/Card";
-import { findSet, loadSets } from "@/lib/questions.server";
+import { findSet, loadBody, loadSets } from "@/lib/questions.server";
+
+/**
+ * 回の説明の文（画面の見出しの下と、検索結果の説明に使う）。回ごとに違う文にする（2026-11-29 の SEO の対策。
+ * どの回も同じ説明だと、検索エンジンが「中身の同じページ」とみなしやすいため）。
+ *
+ * @param set 回
+ * @returns 説明の文
+ */
+function describe(set: AifSet): string {
+  return set.mode === "mock"
+    ? `AWS 認定 AI プラクティショナー（AIF-C01）の${set.title}。本番と同じ${set.questionIds.length}問・${set.minutes}分で、5つの分野から配点どおりに出題します。全問に解説つき。`
+    : `AWS 認定 AI プラクティショナー（AIF-C01）の分野${set.domain}「${domainName(set.domain ?? 0)}」の練習 第${set.number}回。${set.questionIds.length}問を時間の制限なしで解けます。全問に解説つき。`;
+}
+
+/**
+ * この回で出るテーマ（問題のテーマの名前）を、分野ごとにまとめる。正解・解説は含まない（問題文のファイルの topic だけを読む）。
+ *
+ * @param set 回
+ * @returns 分野の番号と、その分野のテーマの並び（分野の番号の順）
+ */
+function topicsByDomain(set: AifSet): { domain: number; topics: string[] }[] {
+  const map = new Map<number, string[]>();
+  for (const id of set.questionIds) {
+    const b = loadBody(id);
+    map.set(b.domain, [...(map.get(b.domain) ?? []), b.topic]);
+  }
+  return [...map.entries()].sort((a, b) => a[0] - b[0]).map(([domain, topics]) => ({ domain, topics }));
+}
 
 /**
  * 回ごとの題名と正規の URL。
@@ -33,7 +64,7 @@ export async function generateMetadata({ params }: PageProps<"/sets/[setId]">) {
   const { setId } = await params;
   const set = findSet(setId);
   if (!set) return {};
-  return { title: set.title, alternates: { canonical: `/sets/${set.id}` } };
+  return { title: set.title, description: describe(set), alternates: { canonical: `/sets/${set.id}` } };
 }
 
 /** ビルドのときに作るページ（すべての回） */
@@ -66,18 +97,48 @@ export default function SetPage({ params }: PageProps<"/sets/[setId]">) {
 function SetBody({ setId }: { setId: string }) {
   const set = findSet(setId);
   if (!set) notFound();
-  const description =
-    set.mode === "mock"
-      ? `${set.questionIds.length}問・${set.minutes}分。時間になると、それまでの解答で自動的に提出されます。`
-      : `分野${set.domain}：${domainName(set.domain ?? 0)}。${set.questionIds.length}問・時間の制限なし。`;
+  const list = set.mode === "mock" ? { name: "模擬試験", href: "/mock" } : { name: "分野別の練習", href: "/practice" };
+  const groups = topicsByDomain(set);
   return (
     <>
-      <PageHeader title={set.title} description={description} />
+      {/* パンくず（画面の案内と、検索エンジン向けの BreadcrumbList を一緒に出す） */}
+      <Breadcrumbs items={[{ name: "トップ", href: "/" }, list, { name: set.title, href: `/sets/${set.id}` }]} />
+      <PageHeader
+        title={set.title}
+        description={
+          set.mode === "mock"
+            ? `${describe(set)}時間になると、それまでの解答で自動的に提出されます。`
+            : describe(set)
+        }
+      />
       <ExamRunner
         setId={set.id}
         guestAllowed={canGuestTake(set)}
         startLabel={set.mode === "mock" ? "模擬試験を始める" : "練習を始める"}
       />
+      {/*
+        この回で出るテーマ。解く前に範囲を知りたい人のためと、ページごとに違う中身を検索エンジンに伝えるため（2026-11-29）。
+        <details> ＝ 押すと開く欄（解いている間に目に入らないよう、最初は閉じておく。閉じていても検索エンジンは読める）
+      */}
+      <details className="mt-8 rounded-md border border-line bg-paper p-4" data-testid="set-topics">
+        <summary className="min-h-11 cursor-pointer font-bold text-navy">
+          この回で出るテーマ（{set.questionIds.length}問）
+        </summary>
+        <div className="mt-3 space-y-4 text-sm">
+          {groups.map((g) => (
+            <section key={g.domain}>
+              <h2 className="mb-1 font-bold">
+                分野{g.domain}：{domainName(g.domain)}（{g.topics.length}問）
+              </h2>
+              <ul className="list-disc space-y-0.5 pl-5">
+                {g.topics.map((t, i) => (
+                  <li key={`${t}-${i}`}>{t}</li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </details>
     </>
   );
 }

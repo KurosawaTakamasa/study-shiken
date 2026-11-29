@@ -14,8 +14,8 @@ import type { Metadata } from "next";
 
 import { AUTHOR_TITLE, SITE_NAME, SITE_ORIGIN } from "./brand";
 
-/** SNS のカードの画像（今は基本情報のアプリと同じ画像を使う。入口専用の画像は公開のときに考える） */
-export const OG_IMAGE = { url: "https://fe.study-shiken.com/opengraph-image", width: 1200, height: 630, alt: SITE_NAME };
+/** SNS のカードの画像（2026-11-29 から入口専用の画像。src/app/opengraph-image.tsx が作る） */
+export const OG_IMAGE = { url: `${SITE_ORIGIN}/opengraph-image`, width: 1200, height: 630, alt: SITE_NAME };
 
 /**
  * 検索に出したいページの metadata を作る。

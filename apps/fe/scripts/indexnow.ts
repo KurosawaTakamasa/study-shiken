@@ -9,6 +9,10 @@
   ■ 手順
     1. 本番の sitemap.xml（https://fe.study-shiken.com/sitemap.xml）を読み、載っている URL をすべて集める
     2. それを1回の POST で https://api.indexnow.org/indexnow に送る
+  ■ ほかのサイト（2026-11-29）
+    npm run seo:indexnow -- --all とすると、入口（study-shiken.com）と AWS AI（aif.study-shiken.com）にも、
+    サイトごとに同じ手順で送ります（IndexNow は、1回に送る URL がすべて同じサイト〈host〉である必要があるため）。
+    鍵のファイルは、3つのアプリの public/ に同じものを置いています。
   本番に新しいページを入れたあと（記事を足した、問題を足した など）に、手で実行します。
   毎日の「今日の1問」のページは、sitemap にはじめから載っているので、配信のたびに送る必要はありません。
 
@@ -19,29 +23,43 @@
     鍵を変えるときは、public/ の .txt と、下の KEY の両方を変えます。
 */
 
-import { SITE_ORIGIN } from "../shared/brand";
+import { PORTAL_ORIGIN, SITE_ORIGIN } from "../shared/brand";
+
+/** --all のときに送るサイト（このアプリ・入口・AWS AI） */
+const ALL_ORIGINS = [SITE_ORIGIN, PORTAL_ORIGIN, "https://aif.study-shiken.com"];
 
 /** 鍵（public/<鍵>.txt と同じ文字列） */
 const KEY = "f423444a1372db4512438db7b12deb17";
 
-async function main(): Promise<void> {
-  const sitemap = await (await fetch(`${SITE_ORIGIN}/sitemap.xml`)).text();
+/**
+ * 1つのサイトの sitemap.xml の URL を、IndexNow に送る。
+ *
+ * @param origin サイトの頭の URL（例：https://fe.study-shiken.com）
+ */
+async function submit(origin: string): Promise<void> {
+  const sitemap = await (await fetch(`${origin}/sitemap.xml`)).text();
   // <loc>〜</loc> の中の URL を集める（このサイトの sitemap は1つのファイルだけ）
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   if (urls.length === 0) throw new Error("sitemap.xml に URL がありません");
 
-  const host = new URL(SITE_ORIGIN).host;
+  const host = new URL(origin).host;
   const response = await fetch("https://api.indexnow.org/indexnow", {
     method: "POST",
     headers: { "Content-Type": "application/json; charset=utf-8" },
-    body: JSON.stringify({ host, key: KEY, keyLocation: `${SITE_ORIGIN}/${KEY}.txt`, urlList: urls }),
+    body: JSON.stringify({ host, key: KEY, keyLocation: `${origin}/${KEY}.txt`, urlList: urls }),
   });
   // 200 ＝ 受け付けた、202 ＝ 受け付けた（鍵の確かめはこれから）。それ以外は失敗
-  console.log(`${urls.length} 件の URL を送りました：${response.status} ${response.statusText}`);
+  console.log(`${host}：${urls.length} 件の URL を送りました：${response.status} ${response.statusText}`);
   if (response.status !== 200 && response.status !== 202) {
     console.error(await response.text());
     process.exit(1);
   }
+}
+
+/** コマンドとして動かしたときの処理（--all なら3つのサイト、なければこのサイトだけ） */
+async function main(): Promise<void> {
+  const origins = process.argv.includes("--all") ? ALL_ORIGINS : [SITE_ORIGIN];
+  for (const origin of origins) await submit(origin);
 }
 
 main().catch((e) => {

@@ -136,3 +136,28 @@ test("フッターに、入口のサイト（試験を選ぶ）と、入口の�
     "https://study-shiken.com/legal/privacy",
   );
 });
+
+test("SEO（2026-11-29）：解説記事・構造化データ・回のページの説明とテーマ", async ({ page }) => {
+  // 記事の一覧から記事を開ける。記事には出典とパンくずがある
+  await page.goto("/articles");
+  await expect(page.getByTestId("article-list").getByRole("link")).toHaveCount(4);
+  await page.getByRole("link", { name: /AIF-C01）とは/ }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("AWS 認定 AI プラクティショナー");
+  await expect(page.getByRole("heading", { name: "出典" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "パンくず" })).toBeVisible();
+  const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+  expect(ld.some((t) => t.includes('"Article"'))).toBe(true);
+  expect(ld.some((t) => t.includes('"FAQPage"'))).toBe(true);
+
+  // トップ：よくある質問と、WebSite・FAQPage の構造化データ
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "よくある質問" })).toBeVisible();
+  const top = await page.locator('script[type="application/ld+json"]').allTextContents();
+  expect(top.some((t) => t.includes('"WebSite"'))).toBe(true);
+
+  // 回のページ：回ごとの説明と、この回で出るテーマ
+  await page.goto("/sets/aif-p3-02");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /分野3「基盤モデルの応用」の練習 第2回/);
+  await page.getByTestId("set-topics").locator("summary").click();
+  await expect(page.getByTestId("set-topics").getByRole("listitem")).toHaveCount(10);
+});

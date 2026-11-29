@@ -25,7 +25,7 @@
 import type { Metadata } from "next";
 
 // "./brand" と相対パスにしているのは、articles.ts 経由で単体テストや E2E テストからも読めるようにするため
-import { AUTHOR_TITLE, OG_TITLE, SITE_NAME, SITE_ORIGIN } from "./brand";
+import { AUTHOR_TITLE, OG_TITLE, PORTAL_ORIGIN, SITE_NAME, SITE_ORIGIN } from "./brand";
 
 /*
   SNS のカードの画像の大きさとパス（src/lib/og-image.tsx の OG_SIZE と同じ 1200×630）。
@@ -129,12 +129,17 @@ export const SITEMAP_PAGES: { path: string; priority: number }[] = [
  *   新しく画像は作らず、今あるアイコン（src/app/icon.png。192×192。Next.js が /icon.png として出す）を使います。
  *   Google は 112×112 以上の画像を求めているので、この大きさで足ります。
  */
+/*
+ * ■ 2026-11-29 の変更：運営者はスタディしけん全体で1つ
+ *   入口（study-shiken.com）・AWS AI のサイトと同じ @id・URL にそろえました。@id が同じなら、
+ *   検索エンジンは「3つのサイトの運営者は同じ」と分かるためです（アイコンは3つのサイトで同じ画像）。
+ */
 export const ORGANIZATION = {
   "@type": "Organization",
-  "@id": `${SITE_ORIGIN}/#organization`,
+  "@id": `${PORTAL_ORIGIN}/#organization`,
   name: SITE_NAME,
-  url: `${SITE_ORIGIN}/`,
-  logo: `${SITE_ORIGIN}/icon.png`,
+  url: `${PORTAL_ORIGIN}/`,
+  logo: `${PORTAL_ORIGIN}/icon.png`,
 };
 
 /**

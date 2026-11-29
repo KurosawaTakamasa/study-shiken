@@ -3,7 +3,9 @@
   試験の分野と配点（AWS 認定 AI プラクティショナー AIF-C01）
   ================================================================
   配点は AWS の公式の試験ガイドで確かめたもの（2026-11-28。docs/spec/10-multi-exam.md 3-1）。
-  分野の日本語名は、問題のストックで使っていた名前の仮置きです。公式の日本語の試験ガイドで確かめてから決める（要確認）。
+  分野の日本語名は、AWS の日本語の公式の試験ガイドの名前です（2026-11-29 に確かめた。
+  https://docs.aws.amazon.com/ja_jp/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html の「コンテンツ分野」）。
+  それまでは、問題のストックで使っていた名前を仮に置いていました。
 */
 
 import type { DomainId } from "./types";
@@ -17,11 +19,11 @@ export type Domain = {
 
 /** 5つの分野（番号の順） */
 export const DOMAINS: readonly Domain[] = [
-  { id: 1, name: "AIとMLの基礎", weight: 20 },
-  { id: 2, name: "生成AIの基礎", weight: 24 },
+  { id: 1, name: "AI と ML の基礎", weight: 20 },
+  { id: 2, name: "GenAI の基礎", weight: 24 },
   { id: 3, name: "基盤モデルの応用", weight: 28 },
-  { id: 4, name: "責任あるAIのガイドライン", weight: 14 },
-  { id: 5, name: "AIソリューションのセキュリティ・コンプライアンス・ガバナンス", weight: 14 },
+  { id: 4, name: "責任ある AI に関するガイドライン", weight: 14 },
+  { id: 5, name: "AI ソリューションのセキュリティ、コンプライアンス、ガバナンス", weight: 14 },
 ];
 
 /**
