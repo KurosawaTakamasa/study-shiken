@@ -23,12 +23,15 @@
   ■ なぜボタンの上に置くのか
     「チェックを入れてから、ボタンを押す」という順番どおりに、上から目に入るようにするためです。
 
+  規約とポリシーは、すべてのサイトで共通の文書として、入口のサイト（study-shiken.com）にあります（2026-11-29 から）。
   リンクは新しいタブで開きます（NewTabLink.tsx）。同じタブで開くと、入力中のメールアドレスや
   パスワードが消えてしまうためです。
 */
 
 import { CheckboxField } from "@aws-amplify/ui-react";
 import { useId } from "react";
+
+import { PRIVACY_URL, TERMS_URL } from "@/lib/brand";
 
 import { NewTabLink } from "./NewTabLink";
 
@@ -98,11 +101,11 @@ export function SignUpConsent({ error }: { error?: string }) {
         aria-describedby={error ? errorId : undefined}
         label={
           <>
-            <NewTabLink href="/legal/terms" noteId={noteId}>
+            <NewTabLink href={TERMS_URL} noteId={noteId}>
               利用規約
             </NewTabLink>
             と
-            <NewTabLink href="/legal/privacy" noteId={noteId}>
+            <NewTabLink href={PRIVACY_URL} noteId={noteId}>
               プライバシーポリシー
             </NewTabLink>
             に同意します

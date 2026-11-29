@@ -31,7 +31,7 @@ const LINK_CLASS =
 /**
  * 新しいタブで開くリンク。
  *
- * @param props.href 開くページ（このサイトの中のパス。例："/legal/terms"）
+ * @param props.href 開くページ（例：入口のサイトの利用規約 https://study-shiken.com/legal/terms）
  * @param props.noteId 「新しいタブで開きます」と書いた文の id（読み上げソフトに補足として伝える）
  * @param props.children リンクの文字（例：「利用規約」）
  */

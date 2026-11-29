@@ -70,24 +70,17 @@ export const NOREPLY_EMAIL = "noreply@study-shiken.com";
  */
 export const SITE_ORIGIN = "https://fe.study-shiken.com";
 
-/** 法務ページ（利用規約・プライバシーポリシー）の制定日 */
-export const LEGAL_ESTABLISHED = "2026年11月10日";
+/** 入口のサイト（試験を選ぶページ。2026-11-29。各試験のアプリのフッターからリンクする） */
+export const PORTAL_ORIGIN = "https://study-shiken.com";
 
-/**
- * 法務ページの改定日。
- *   2026-11-16 … 有料プランをやめ、料金と支払いの決まり・決済サービスの記述を外した
- *   2026-11-29 … 入口・基本情報・AWS AI など、スタディしけんのすべてのサイトで共通の規約・ポリシーにした（開発者の指示）
- * また有料にするときは、文面を戻して（ブランチ paid-version）、この日付も新しくする。
- */
-export const LEGAL_REVISED = "2026年11月29日";
-
-/**
- * 規約・プライバシーポリシーが対象にするサイトの範囲（2026-11-29。すべてのアプリで共通の文書にした）。
- * 規約とポリシーは fe.study-shiken.com/legal/ の1か所に置き、入口（apps/portal）・AWS AI（apps/aif）からもここへリンクする。
- * 試験のサイトを増やしても、study-shiken.com のサブドメインなら、この文書がそのまま当てはまる。
- */
-export const LEGAL_SCOPE =
-  `study-shiken.com と、そのサブドメインで提供する学習サイト（基本情報技術者試験 科目B模試〈fe.study-shiken.com〉、AWS 認定 AI プラクティショナー模試〈aif.study-shiken.com〉など）`;
+/*
+  利用規約・プライバシーポリシー。2026-11-29 から、すべてのサイトで共通の文書として、入口のサイト（apps/portal）で管理しています
+  （開発者の指示。それまでは、このアプリの /legal/ にあった）。
+  このアプリの /legal/terms・/legal/privacy は、next.config.ts で入口のページへ転送しています（今までのリンクが切れないように）。
+  制定日・改定日・運営者の氏名などの値は、apps/portal/src/lib/brand.ts にあります。
+*/
+export const TERMS_URL = `${PORTAL_ORIGIN}/legal/terms`;
+export const PRIVACY_URL = `${PORTAL_ORIGIN}/legal/privacy`;
 
 /**
  * 記事の書き手・運営者の肩書き（2026-11-23 開発者の決定）。
@@ -96,5 +89,8 @@ export const LEGAL_SCOPE =
  */
 export const AUTHOR_TITLE = "専門学校で情報処理技術者試験の授業を担当する教員";
 
-/** 運営者（運営責任者）の氏名 */
+/**
+ * 運営者（運営責任者）の氏名。このアプリの画面には出さない（規約・ポリシーは入口のサイトにある）。
+ * 記事などに名前が出ていないことを確かめるテスト（tests/e2e/articles.spec.ts）で使う。
+ */
 export const OPERATOR_NAME = "黒澤崇将";

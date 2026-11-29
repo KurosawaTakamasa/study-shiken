@@ -893,10 +893,22 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - 続けて、開発者の依頼で **続きから再開・過去の受験の見直し・1問ずつのモード** を AWS AI に足した（10-multi-exam.md 9-8-1）。Lambda `getAifResume`・`getAifReview`・`getAifSingle`・`submitAifSingle`。
   確認：単体テスト（aif 46本・fe 932本）・lint・build（3アプリ）、sandbox の結合テスト 112本、AWS AI の E2E 9本、375px のスクリーンショット。そのあと dev に push。
 
+## 2026-11-29 入口と AWS AI の公開（MX-5・MX-9。開発者の指示）
+
+- 詳しくは `docs/spec/10-multi-exam.md` 9-9。開発者がコンソールで2つの Amplify アプリを作り、こちらでサービスロールをそろえ、dev で確かめてから main を 72bd02c に早送りした。
+- 本番：基本情報のビルド（ジョブ40）成功。本番のバックエンドの24スタックで削除・作り直し・失敗は0件。AWS AI の表3つができた。入口・AWS AI の main のビルドが成功（AWS AI は、基本情報のバックエンドの更新のあとにビルドし直した）。
+- 本番の画面に当てた E2E：入口 4本・AWS AI のゲスト 7本が通過。基本情報は 187本が通過・34本が失敗・1本スキップ。失敗のうち33本は、本番に当てられないテスト（ログインを使うもの・本番では出さない /preview）。
+  残りの1本は /daily のアクセシビリティの確認（今日のおすすめ問題 alg-0040 の図の SVG に代わりの文字がない。svg-img-alt）。元からある問題で、図のある8問すべてに aria-label がない（手元でも同じ。今回の変更とは関係ない）。
+- ドメイン：study-shiken.com・www.study-shiken.com を入口に、aif.study-shiken.com を AWS AI につないだ（3つとも本番で表示を確かめた）。
+  www は Amplify のルールでトップだけ転送できたが、/about などが転送されなかったので、入口の next.config.ts で 308 の転送にした（手元で確かめた。dev に push）。
+- 続けて開発者の指示で、各試験のアプリ（基本情報・AWS AI）のフッターに入口へのリンクを足し、利用規約・プライバシーポリシーを入口のアプリへ移した
+  （fe の /legal/… は入口へ 308 で転送）。確認：単体テスト（fe 932本・portal 7本）・lint・build（3アプリ）、E2E（入口 5本・AWS AI のゲスト 8本・基本情報の smoke・legal・a11y・articles 113本。落ちた1本は下の元からある図の問題）。dev に push。
+
 ## 次にやること（2026-11-29 の作業の終わり）
 
-- 入口（study-shiken.com）と AWS AI（aif.study-shiken.com）の Amplify アプリを作ってドメインにつなぐ（本番・費用に関わるので開発者の確認のあと）。そのとき、サブドメインをまたぐログインを dev で試す。
-- dev の AWS AI の結合テスト（dev のバックエンドに AWS AI の表と Lambda が入ったので、aif の Amplify アプリができたら dev のサイトで通しの確認）。
+- 図のある問題8問の SVG に、読み上げ用の説明（aria-label）を足す（問題の中身の直しなので kamokub-question-author で）。
+- サブドメインをまたいでログインしたままにする設定（cookie の Domain）を、dev で試すかどうか（dev はサブドメインでないので、試すには dev 用のサブドメインが要る）。
+- Search Console に study-shiken.com と aif.study-shiken.com を登録し、sitemap を送る（開発者の手作業）。
 - AWS AI：分野の日本語名を公式の日本語の試験ガイドで確かめる。入口専用の SNS カードの画像。
 - これまでの続き：Search Console のトップの「インデックス登録をリクエスト」と sitemap の再送信、/playground の挿入ソートの見本の判断、2026-12-07〜14 ごろの CSV で SEO の順位の見直し。
 

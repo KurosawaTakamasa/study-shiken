@@ -45,9 +45,7 @@ const PUBLIC_PAGES: { path: string; ready: (page: Page) => Locator }[] = [
   { path: "/single", ready: (p) => p.getByTestId("single-login") },
   // 今日のおすすめ問題（M11）。ゲストにも問題が出る。問題の枠が出たら読み込み済み
   { path: "/daily", ready: (p) => p.locator("article[data-question-id]") },
-  // 法務ページ（M5 で開発者の依頼により前倒しで作成。docs/spec/07-legal.md）
-  { path: "/legal/terms", ready: (p) => p.getByRole("heading", { name: "利用規約", exact: true }) },
-  { path: "/legal/privacy", ready: (p) => p.getByRole("heading", { name: "プライバシーポリシー", exact: true }) },
+  // 法務ページは、2026-11-29 に入口のサイト（apps/portal）へ移した
   // 解説記事（表と目次がある。スマホ幅で表がはみ出さないことも、下の横スクロールの確認で見る）
   { path: "/articles", ready: (p) => p.getByRole("heading", { level: 1, name: "科目Bの解説記事" }) },
   /*

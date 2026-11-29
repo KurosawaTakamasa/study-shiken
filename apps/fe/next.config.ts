@@ -6,6 +6,19 @@ const nextConfig: NextConfig = {
     npm workspaces のパッケージは node_modules からリンクされるので、指定しないと Next.js が変換しない。
   */
   transpilePackages: ["@study-shiken/ui"],
+  /*
+    ■ 利用規約・プライバシーポリシーの引っ越し（2026-11-29。開発者の指示）
+    規約とポリシーは、すべてのサイトで共通の文書として、入口のサイト（study-shiken.com）で管理することにしました。
+    今までの URL（このアプリの /legal/terms・/legal/privacy）を開いた人を、入口のページへ転送します。
+    登録のときに同意したページへのリンクや、ほかのサイトからのリンク・検索の評価が切れないようにするためです。
+    permanent: true ＝ 恒久的な転送（308）。検索エンジンに「こちらに引っ越した」と伝える。
+  */
+  async redirects() {
+    return [
+      { source: "/legal/terms", destination: "https://study-shiken.com/legal/terms", permanent: true },
+      { source: "/legal/privacy", destination: "https://study-shiken.com/legal/privacy", permanent: true },
+    ];
+  },
   /* config options here */
   experimental: {
     agentFeedback: true,

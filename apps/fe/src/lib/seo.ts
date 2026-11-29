@@ -111,8 +111,7 @@ export const SITEMAP_PAGES: { path: string; priority: number }[] = [
   { path: "/playground", priority: 0.7 },
   { path: "/q", priority: 0.7 }, // 今日の1問の一覧（2026-11-16）。配信した問題のページへの入口
   { path: "/about", priority: 0.3 }, // 運営者について（2026-11-23）
-  { path: "/legal/terms", priority: 0.2 },
-  { path: "/legal/privacy", priority: 0.2 },
+  // 利用規約・プライバシーポリシーは、2026-11-29 に入口のサイトへ移した（入口の sitemap に載る）
 ];
 
 /**

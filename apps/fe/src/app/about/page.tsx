@@ -23,7 +23,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { LinkButton } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/Card";
-import { AUTHOR_TITLE, CONTACT_EMAIL, SITE_NAME, SITE_ORIGIN } from "@/lib/brand";
+import { AUTHOR_TITLE, CONTACT_EMAIL, PRIVACY_URL, SITE_NAME, SITE_ORIGIN } from "@/lib/brand";
 import { AUTHOR, ORGANIZATION, publicPage } from "@/lib/seo";
 
 const DESCRIPTION = `基本情報技術者試験 科目Bの無料模試サイト「${SITE_NAME}」の運営者について。${AUTHOR_TITLE}が、本番のCBTに近い画面で練習できる場所として作っています。`;
@@ -118,9 +118,10 @@ export default function AboutPage() {
           </p>
           <p className="mt-2 text-sm text-sub">
             運営責任者と個人情報の扱いは、
-            <Link href="/legal/privacy" className={LINK}>
+            {/* 規約・ポリシーは、すべてのサイトで共通の文書として入口のサイトにある（2026-11-29） */}
+            <a href={PRIVACY_URL} className={LINK}>
               プライバシーポリシー
-            </Link>
+            </a>
             に書いています。
           </p>
         </section>

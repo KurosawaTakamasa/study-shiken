@@ -53,3 +53,17 @@ test.describe("スマホ幅（375px）", () => {
     }
   });
 });
+
+test("利用規約とプライバシーポリシーは入口のサイトにあり、すべてのサイトが対象（2026-11-29 に基本情報のサイトから移した）", async ({ page }) => {
+  await page.goto("/legal/terms");
+  await expect(page.getByRole("heading", { level: 1, name: "利用規約" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "第3条（料金）" })).toBeVisible();
+  await expect(page.getByText(/aif\.study-shiken\.com/).first()).toBeVisible();
+  await expect(page.getByText(/改定日：2026年11月29日/)).toBeVisible();
+  // 規約の中のプライバシーポリシーへのリンクは、同じ入口のサイトの中
+  await page.getByRole("link", { name: "プライバシーポリシー" }).first().click();
+  await expect(page).toHaveURL(/\/legal\/privacy$/);
+  await expect(page.getByRole("heading", { level: 2, name: "3. 本サービスのサイトの間での取扱い" })).toBeVisible();
+  // フッターのリンクも入口の中を指す
+  await expect(page.locator("footer").getByRole("link", { name: "利用規約" })).toHaveAttribute("href", "/legal/terms");
+});

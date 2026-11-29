@@ -17,17 +17,28 @@ test("トップページが開ける", async ({ page }) => {
   2026-11-16 に有料プランをやめたので、「特定商取引法に基づく表記」（お金を受け取るサイトに必要な表示）の
   ページはなくしました。フッターの法務ページは、利用規約とプライバシーポリシーの2つです。
 */
-test("フッターから法務ページ（利用規約・プライバシーポリシー）を開ける", async ({ page }) => {
-  for (const [label, url] of [
-    ["利用規約", "/legal/terms"],
-    ["プライバシーポリシー", "/legal/privacy"],
-  ]) {
-    await page.goto("/");
-    await page.getByRole("contentinfo").getByRole("link", { name: label }).click();
-    await expect(page).toHaveURL(url);
-    await expect(page.getByRole("heading", { level: 1, name: label })).toBeVisible();
-    // 公開前に埋めるはずの印（【要記入】）が残っていないこと
-    await expect(page.getByText("要記入")).toHaveCount(0);
+/*
+  2026-11-29 から、規約とポリシーはすべてのサイトで共通の文書として、入口のサイト（study-shiken.com）にあります。
+  中身の確認は入口のテスト（apps/portal/tests/e2e/portal.spec.ts）で行い、ここではリンク先だけを確かめます
+  （手元の開発サーバーから本物の入口のサイトへは移らない）。
+*/
+test("フッターに、入口のサイト（試験を選ぶ）と、入口の利用規約・プライバシーポリシーへのリンクがある", async ({ page }) => {
+  await page.goto("/");
+  const footer = page.getByRole("contentinfo");
+  await expect(footer.getByTestId("portal-link")).toHaveAttribute("href", "https://study-shiken.com");
+  await expect(footer.getByRole("link", { name: "利用規約" })).toHaveAttribute("href", "https://study-shiken.com/legal/terms");
+  await expect(footer.getByRole("link", { name: "プライバシーポリシー" })).toHaveAttribute(
+    "href",
+    "https://study-shiken.com/legal/privacy",
+  );
+});
+
+test("今までの規約・ポリシーの URL（/legal/…）は、入口のサイトのページへ恒久的に転送される", async ({ request }) => {
+  for (const name of ["terms", "privacy"]) {
+    // maxRedirects: 0 ＝ 転送先へは移らず、転送の返事そのものを確かめる
+    const res = await request.get(`/legal/${name}`, { maxRedirects: 0 });
+    expect(res.status()).toBe(308);
+    expect(res.headers()["location"]).toBe(`https://study-shiken.com/legal/${name}`);
   }
 });
 

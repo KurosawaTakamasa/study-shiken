@@ -51,8 +51,8 @@ study-shiken.com            ← 入口（apps/portal）。試験を選ぶ・お�
 | Amplify アプリ | appRoot | 役割 | ドメイン |
 | --- | --- | --- | --- |
 | 今のアプリ（`d2qyfr6ai85ouq`） | `apps/fe` | バックエンドのデプロイ（`ampx pipeline-deploy`）＋基本情報の画面 | fe.study-shiken.com |
-| 新規 portal | `apps/portal` | 入口の画面だけ | study-shiken.com |
-| 新規 aif | `apps/aif` | AWS AI の画面だけ。バックエンドは `npx ampx generate outputs --branch main --app-id d2qyfr6ai85ouq` で今のものを使う | aif.study-shiken.com |
+| `study-shiken-portal`（`d2f4zmq2cxqz5u`。2026-11-29 作成） | `apps/portal` | 入口の画面だけ | study-shiken.com |
+| `study-shiken-aif`（`d3n44yb3qo54g2`。2026-11-29 作成） | `apps/aif` | AWS AI の画面だけ。バックエンドは `npx ampx generate outputs --branch main --app-id d2qyfr6ai85ouq` で今のものを使う | aif.study-shiken.com |
 
 - 公式のおすすめは「バックエンドを専用の Amplify アプリでデプロイ」だが、**今の本番の利用者（Cognito）と記録（DynamoDB）は今のアプリが持っている**。新しいアプリに移すと別のリソースが作られ、利用者と記録の移し替えが必要になるので、バックエンドは今のアプリに残す。
 - 今のアプリは、appRoot を変えるときに環境変数 `AMPLIFY_MONOREPO_APP_ROOT=apps/fe` を**手で設定する必要がある**（公式）。**本番に関わる設定なので、変える前に開発者に確認する**（CLAUDE.md のルール5）。dev ブランチだけに先に当てて確かめる。
@@ -261,6 +261,19 @@ study-shiken.com            ← 入口（apps/portal）。試験を選ぶ・お�
   どの回にも入っていない問題も出せるように、Lambda に同梱する問題を「出してよい問題すべて」（439問）に広げた（回の組は変えていない）。
 - 規約・プライバシーポリシーは、すべてのサイトで共通の文書にした（07-legal.md の冒頭。2026-11-29）。
 
+
+## 9-9. MX-5・MX-9 の記録：入口と AWS AI の公開（2026-11-29）
+
+- 開発者が Amplify のコンソールで、入口（`study-shiken-portal`・`d2f4zmq2cxqz5u`）と AWS AI（`study-shiken-aif`・`d3n44yb3qo54g2`）のアプリを作った（GitHub の連携の承認が要るため）。ブランチは dev から。
+- `amplify.yml` に `apps/portal`・`apps/aif` の手順を足した。AWS AI はバックエンドを持たず、`ampx generate outputs --branch $AWS_BRANCH --app-id d2qyfr6ai85ouq` で基本情報の同じ名前のブランチのバックエンドを使う。
+- AWS AI のアプリのサービスロールを、基本情報のアプリと同じもの（AmplifySSRLoggingRole-b1d9e147…。AmplifyBackendDeployFullAccess つき）にした。コンソールが作ったロールでは `cloudformation:GetTemplateSummary` が許されておらず、最初のビルドが失敗したため（IAM の変更はしていない）。
+- dev で確かめた：3つのアプリのビルドが成功。dev のサイトで入口の E2E 4本・AWS AI のゲストの E2E 7本が通過。dev の AWS AI の Lambda 8つに、必要な表の名前だけが渡っている。
+- 開発者の決定：dev の確認のあとに main まで進める／AWS AI は検索に載せて、入口のカードを公開中にする。AWS AI の noindex を外し、正規の URL・robots.txt・sitemap.xml を足した（ログイン・マイページ・見直し・1問ずつは noindex）。入口のお知らせに公開を書いた。
+- main を 72bd02c に早送り。入口・AWS AI のアプリに main ブランチ（本番）を作り、dev ブランチの区分を「開発」にした。
+- ドメイン：入口に `study-shiken.com` と `www.study-shiken.com`（www はトップへ 301 で転送するルール）、AWS AI に `aif.study-shiken.com` をつないだ（Route 53 の同じアカウントのゾーン。メールの MX・TXT はそのまま）。
+- www の転送：Amplify のアプリの転送ルールでは、サーバーで動くアプリの下のページ（/about など）が転送されなかったので、入口の `next.config.ts` の `redirects`（アクセスしてきたドメインが www のとき）で `study-shiken.com` へ 308 で転送する。
+- 開発者の指示（2026-11-29）：各試験のアプリのフッターに、入口（試験を選ぶページ）へのリンクを足した。利用規約・プライバシーポリシーを入口のアプリへ移した（07-legal.md の冒頭）。
+- **気をつけること**：AWS AI の画面のビルドは、基本情報のバックエンドの接続先を読む。基本情報のバックエンドに API を足したときは、基本情報のビルドが終わってから AWS AI をビルドし直す（先にビルドすると、新しい API が入っていない接続先になる）。
 
 ## 9. 要確認事項（開発者に決めてほしいこと）
 

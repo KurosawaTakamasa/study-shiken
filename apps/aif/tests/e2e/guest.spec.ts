@@ -125,3 +125,14 @@ test("検索に載せる設定：トップは noindex なしで正規の URL が
   await page.goto("/mypage");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 });
+
+test("フッターに、入口のサイト（試験を選ぶ）と、入口の利用規約・プライバシーポリシーへのリンクがある（2026-11-29）", async ({ page }) => {
+  await page.goto("/");
+  const footer = page.locator("footer");
+  await expect(footer.getByTestId("portal-link")).toHaveAttribute("href", "https://study-shiken.com");
+  await expect(footer.getByRole("link", { name: "利用規約" })).toHaveAttribute("href", "https://study-shiken.com/legal/terms");
+  await expect(footer.getByRole("link", { name: "プライバシーポリシー" })).toHaveAttribute(
+    "href",
+    "https://study-shiken.com/legal/privacy",
+  );
+});

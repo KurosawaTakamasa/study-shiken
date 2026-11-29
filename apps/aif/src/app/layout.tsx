@@ -18,7 +18,7 @@ import Link from "next/link";
 
 import { AmplifyClient } from "@/components/AmplifyClient";
 import { HeaderAuth } from "@/components/HeaderAuth";
-import { APP_NAME, DISCLAIMER, PRIVACY_URL, SITE_NAME, SITE_ORIGIN, TERMS_URL } from "@/lib/brand";
+import { APP_NAME, DISCLAIMER, PORTAL_ORIGIN, PRIVACY_URL, SITE_NAME, SITE_ORIGIN, TERMS_URL } from "@/lib/brand";
 
 import "./globals.css";
 
@@ -74,8 +74,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <footer className="mt-auto border-t border-line bg-white">
           <div className="mx-auto w-full max-w-5xl px-4 py-6 text-xs text-sub">
+            {/* 入口のサイトへ（試験を選ぶページ。2026-11-29）。ほかの試験の対策サイトも見られるように、いちばん上に目立たせて置く */}
+            <p className="mb-3">
+              <a
+                href={PORTAL_ORIGIN}
+                className="inline-flex min-h-11 items-center text-sm font-bold text-navy underline underline-offset-4 hover:no-underline"
+                data-testid="portal-link"
+              >
+                {SITE_NAME}のトップ（ほかの試験を選ぶ）
+              </a>
+            </p>
             <p>{DISCLAIMER}</p>
-            {/* 規約とポリシーは、すべてのサイトで共通の文書（基本情報のサイトに置いている。src/lib/brand.ts） */}
+            {/* 規約とポリシーは、すべてのサイトで共通の文書（入口のサイトに置いている。src/lib/brand.ts） */}
             <p className="mt-2 flex flex-wrap gap-x-4">
               <a href={TERMS_URL} className="underline underline-offset-4 hover:no-underline">
                 利用規約
