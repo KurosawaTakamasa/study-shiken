@@ -327,6 +327,15 @@ study-shiken.com            ← 入口（apps/portal）。試験を選ぶ・お�
     （受験の数・解いた問題の数・最近の正答率〈新しいほうから5回の平均〉・最後に解いた日、合格の目安まで、苦手な分野、次にやること〈最大3つ〉、各試験のマイページへのリンク）。
     目安の文は `src/lib/mypage-format.ts`（ちょうど目安と同じときは「目安に届いています」）。どの試験も解いていなければ試験を選ぶ案内、ゲストにはログインの案内。
   - /login・/mypage は noindex で、sitemap.xml に載せない。
+  - **アカウントの設定 /mypage/account**（2026-11-29 開発者の依頼「マイページでパスワードや登録メールアドレスの変更ができるようにして」）：
+    アカウントは3つのサイトで共通なので、画面は入口の1か所だけ。入口の /mypage の下と、基本情報・AWS AI のマイページの下から
+    `${PORTAL_ORIGIN}/mypage/account`（各アプリの brand.ts）へリンク。noindex で、sitemap.xml に載せない。ゲストにはログインの案内。
+    - 今のアドレスは毎回 Cognito から読む（fetchUserAttributes）。DB・Lambda は利用者のアドレスの写しを持っていない（記録は sub で結ぶ。誤り報告の通知は管理者のアドレスだけ）ので、変えてもほかに直すところはない。
+    - パスワード：今のパスワード・新しいパスワード（2回）→ updatePassword。決まりの説明は amplify_outputs.json の auth.password_policy から作る（`src/lib/account-settings.ts`）。
+    - メールアドレス：新しいアドレス → updateUserAttributes → 新しいアドレスに届く確認コード → confirmUserAttribute → ID トークンを取り直す（forceRefresh）。
+      **確認が済むまでは元のアドレスのまま**（ユーザープールの AttributesRequireVerificationBeforeUpdate に email。defineAuth が自動で付ける〈keepOriginal〉。本番・dev・sandbox の3つで確認済み。バックエンドは変えていない）。
+    - パスワード・確認コードは URL・ログに出さない（入力欄に name を付けず JavaScript で送る、method="post"）。autocomplete は current-password・new-password・email・one-time-code。
+    - E2E：`apps/portal/tests/e2e/account.spec.ts`（利用者 portal-password。パスワードは変えて元に戻す。Cognito の「今のパスワードが違う」「回数の制限」とメールアドレスの変更は、通信を page.route で差しかえる）。
   - ビルド：amplify.yml の入口の preBuild に `npx ampx generate outputs --branch $AWS_BRANCH --app-id d2qyfr6ai85ouq`（aif と同じ。入口の Amplify のアプリのサービスロールも基本情報と同じものにする）。手元は `npm run outputs:sandbox`。
 
 ## 9-12. PWA（ホーム画面に追加して使える形）の決まり（2026-11-29 開発者の依頼「アプリ全体に対して PWA 化も」）

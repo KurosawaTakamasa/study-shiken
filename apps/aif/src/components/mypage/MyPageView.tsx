@@ -11,6 +11,7 @@
     2. 次にやること（いちばん苦手な分野の練習・まだ受けていない最初の模擬試験）
     3. 分野別の正答率（これまでのすべての受験の合計）
     4. 受験の履歴（新しい順。最初は5回だけ、「すべて表示」で残り）。回の名前を押すと見直し（/result/[attemptId]）
+    5. アカウントの設定（入口のサイトの /mypage/account へのリンク。パスワードと登録メールアドレスの変更。2026-11-29）
 */
 
 import { domainName } from "@study-shiken/aif-core/domains";
@@ -22,6 +23,7 @@ import { useEffect, useState } from "react";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
 import { fetchMyStats, type MyStatsWithStreak } from "@/lib/aif-backend";
+import { PORTAL_ORIGIN } from "@/lib/brand";
 import { useAuthStatus } from "@/lib/use-auth-status";
 
 /** 画面に渡す回の情報（名前を出すためだけ） */
@@ -201,6 +203,25 @@ export function MyPageView({ sets }: { sets: SetRef[] }) {
           </>
         )}
       </Card>
+
+      {/*
+        アカウントの設定（2026-11-29 docs/spec/10-multi-exam.md 9-11）。パスワードと登録メールアドレスの変更は、
+        3つのサイトで共通のアカウント（同じ Cognito）なので、入口のサイトの1か所（/mypage/account）にだけ画面を置き、ここからリンクする。
+        別のサイトなので、Next.js の Link ではなく、ふつうの <a> と絶対 URL（PORTAL_ORIGIN は src/lib/brand.ts）にする。
+        ログインの記録（cookie）は *.study-shiken.com で共有しているので、移った先でもログインしたままになる。
+      */}
+      <section aria-labelledby="mypage-account" className="border-t border-line pt-6 text-sm">
+        <h2 id="mypage-account" className="mb-1 font-bold text-sub">
+          アカウントの設定
+        </h2>
+        <p className="mb-1 text-sub">パスワードと登録メールアドレスは、スタディしけんの入口のサイトで変えられます（基本情報 科目B と共通）。</p>
+        <a
+          href={`${PORTAL_ORIGIN}/mypage/account`}
+          className="inline-flex min-h-11 items-center text-navy underline underline-offset-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
+        >
+          アカウントの設定へ
+        </a>
+      </section>
     </div>
   );
 }

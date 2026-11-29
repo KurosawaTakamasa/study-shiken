@@ -20,6 +20,7 @@
     5.5) 学習日記（StudyDiarySection）       … M15 で追加。今日（または選んだ日）の日記とカレンダー。
                                                ログインした人だけが書ける（記録はサーバーの StudyDiary）。
                                                2026-11-21 の開発者の決定で、成績の項目のいちばん下に置く
+    5.8) アカウントの設定                   … 2026-11-29 追加。入口のサイトの /mypage/account へのリンク
     6) 退会                                 … M6 で追加。一番下に小さな文字のリンクで置く（/mypage/delete へ）
 
   ゲスト（ログインしていない人）には、受験日と「ログインすると…」の案内（成績と、学習日記の2つ）だけを出します。
@@ -46,6 +47,7 @@ import { WrongList } from "@/components/mypage/WrongList";
 import { LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
 import { fetchMyStats } from "@/lib/api";
+import { PORTAL_ORIGIN } from "@/lib/brand";
 import { useAuthStatus } from "@/lib/use-auth-status";
 import { useMounted } from "@/lib/use-mounted";
 
@@ -265,6 +267,26 @@ export function MyPageScreen({ mockSets }: { mockSets: { id: string; title: stri
         連続学習日数と同じく成績とは別に読むので、成績が読めなかったときも出す（stats の中には入れない）。
       */}
       <StudyDiarySection />
+
+      {/*
+        5.8) アカウントの設定（2026-11-29 docs/spec/10-multi-exam.md 9-11）。パスワードと登録メールアドレスの変更は、
+        3つのサイトで共通のアカウント（同じ Cognito）なので、入口のサイトの1か所（/mypage/account）にだけ画面を置き、ここからリンクする。
+        別のサイトなので、Next.js の Link ではなく、ふつうの <a> と絶対 URL（PORTAL_ORIGIN は src/lib/brand.ts）にする。
+        ログインの記録（cookie）は *.study-shiken.com で共有しているので、移った先でもログインしたままになる。
+        成績が読めなかったときも変えられるように、退会と同じく stats の中には入れない。
+      */}
+      <section aria-labelledby="mypage-account" className="border-t border-line pt-6 text-sm">
+        <h2 id="mypage-account" className="mb-1 font-bold text-sub">
+          アカウントの設定
+        </h2>
+        <p className="mb-1 text-sub">パスワードと登録メールアドレスは、スタディしけんの入口のサイトで変えられます（AWS AI プラクティショナーと共通）。</p>
+        <a
+          href={`${PORTAL_ORIGIN}/mypage/account`}
+          className="inline-flex min-h-11 items-center text-navy underline underline-offset-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
+        >
+          アカウントの設定へ
+        </a>
+      </section>
 
       {/*
         6) 退会（M6）。間違えて押されないよう、カードにもボタンにもせず、一番下に小さな文字のリンクで置く。

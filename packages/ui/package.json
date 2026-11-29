@@ -9,7 +9,8 @@
     "./OfflineNotice": "./src/OfflineNotice.tsx",
     "./ServiceWorkerRegister": "./src/ServiceWorkerRegister.tsx",
     "./pwa": "./src/pwa.ts",
-    "./auth-cookie": "./src/auth-cookie.ts"
+    "./auth-cookie": "./src/auth-cookie.ts",
+    "./InstallAppButton": "./src/InstallAppButton.tsx"
   },
   "peerDependencies": {
     "next": "*",

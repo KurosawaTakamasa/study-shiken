@@ -6,7 +6,8 @@
   ログイン状態（src/lib/use-auth-status.ts）で出し分けます。
     確かめている途中 … 「読み込んでいます…」
     ゲスト           … ログインの案内
-    ログイン中       … Lambda getPortalOverview から本人の状況を読み、OverviewView で表示する
+    ログイン中       … Lambda getPortalOverview から本人の状況を読み、OverviewView で表示する。
+                       その下に「アカウントの設定」（/mypage/account）へのリンク
 
   "use client" にしているのは、ログイン状態を読み、本人の記録をブラウザから Lambda に問い合わせるためです。
   利用者ごとのデータなので、サーバーで HTML を作るときには読みません（CLAUDE.md の Next.js 16 の注意：
@@ -14,6 +15,7 @@
   だれの記録を返すかは Lambda がログイン情報で決めるので、この画面から他人の記録を読むことはできません。
 */
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import type { PortalOverview } from "../../../../fe/shared/portal-overview";
@@ -58,13 +60,48 @@ export function PortalMyPage() {
       </Notice>
     );
   }
+  /*
+    ログイン中は、学習の状況の下に「アカウントの設定」へのリンクを置く。
+    学習の状況が読めなかったときもパスワードなどは変えられるように、overview の有無にかかわらず出す。
+  */
+  let body;
   if (error) {
-    return (
+    body = (
       <Notice kind="error" title="読み込めませんでした">
         <p>{error}</p>
       </Notice>
     );
+  } else if (!overview) {
+    body = <p className="text-sub">学習の状況を読み込んでいます…</p>;
+  } else {
+    body = <OverviewView overview={overview} />;
   }
-  if (!overview) return <p className="text-sub">学習の状況を読み込んでいます…</p>;
-  return <OverviewView overview={overview} />;
+  return (
+    <div className="space-y-8">
+      {body}
+      <AccountLink />
+    </div>
+  );
+}
+
+/**
+ * 「アカウントの設定」（/mypage/account）へのリンク。パスワードと登録メールアドレスの変更の画面です。
+ *
+ * @returns 小さな見出しと説明とリンク
+ */
+function AccountLink() {
+  return (
+    <section aria-labelledby="mypage-account" className="border-t border-line pt-6 text-sm">
+      <h2 id="mypage-account" className="mb-1 font-bold text-sub">
+        アカウントの設定
+      </h2>
+      <p className="mb-1 text-sub">パスワードと登録メールアドレスを変えられます（基本情報 科目B・AWS AI プラクティショナーと共通）。</p>
+      <Link
+        href="/mypage/account"
+        className="inline-flex min-h-11 items-center text-navy underline underline-offset-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
+      >
+        アカウントの設定へ
+      </Link>
+    </section>
+  );
 }
