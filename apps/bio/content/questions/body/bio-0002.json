@@ -1,0 +1,23 @@
+{
+  "id": "bio-0002",
+  "exam": "bio",
+  "subject": "kiso",
+  "field": 1,
+  "lec": "1-2",
+  "style": "short",
+  "status": "draft",
+  "topic": "原核生物と真核生物の見分け方",
+  "parts": [
+    {
+      "no": 1,
+      "skill": "knowledge",
+      "stem": [{ "t": "p", "text": "原核生物として適当なものを，次の①〜⑥のうちから二つ選べ。ただし，解答の順序は問わない。" }],
+      "choices": {
+        "t": "list",
+        "items": ["酵母", "乳酸菌", "ゾウリムシ", "オオカナダモ", "シアノバクテリア", "アメーバ"]
+      },
+      "marks": 2,
+      "unordered": true
+    }
+  ]
+}

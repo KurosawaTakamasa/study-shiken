@@ -1,0 +1,139 @@
+/*
+  高校生物 演習のアプリの通し確認（ゲストだけのアプリ。docs/spec/11-biology.md）。
+    1. トップ：公式の事実（出典つき）・回の一覧・よくある質問・フッターのリンクが出る
+    2. 模擬試験：すべての解答番号に答えて提出すると、得点・分野別・問う力別・解説が出て、この端末の記録に残る
+    3. 解く前の画面のデータに、正解・解説が入っていない（正解は提出のあとにだけ届く）
+    4. スマホ幅（375px）で、トップ・解答画面（グラフ・図・表）・結果の画面が横にはみ出さない
+    5. 公開の前なので、サイト全体が noindex（meta とヘッダー）で、robots.txt は sitemap を知らせない
+  バックエンドは使わない（採点はサーバーアクション）。開発サーバー（npm run dev。3004番）で動かす。
+*/
+import { expect, test, type Page } from "@playwright/test";
+
+/** 今ある見本の模擬試験（content/sets/sets.json） */
+const MOCK_ID = "bio-kiso-mock-sample";
+
+/** 画面の幅より中身が広くなっていないか（横にはみ出していないか） */
+const noOverflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+
+/**
+ * 今の中問の、すべての解答番号で、まだ選んでいない最初の記号を押す。
+ * 順不同の「2つ選べ」で同じ記号を選ばないよう、解答番号ごとに何番めの記号を押すかをずらす。
+ */
+async function answerCurrent(page: Page) {
+  const rows = page.getByTestId("mark-row");
+  const n = await rows.count();
+  for (let i = 0; i < n; i++) await rows.nth(i).getByRole("button").nth(i % 2).click();
+}
+
+/** 模擬試験を始めて、すべての中問に答えて提出する */
+async function solveMock(page: Page) {
+  await page.goto(`/sets/${MOCK_ID}`);
+  await page.getByRole("button", { name: "模擬試験を始める" }).click();
+  await expect(page.getByTestId("question")).toBeVisible();
+  const items = await page.getByRole("navigation", { name: "問題の一覧" }).getByRole("button").count();
+  for (let i = 0; i < items; i++) {
+    await answerCurrent(page);
+    if (i < items - 1) await page.getByRole("button", { name: "次へ" }).click();
+  }
+  await expect(page.getByTestId("answered-count")).toHaveText(/解答済み (\d+) \/ \1$/);
+  await page.getByRole("button", { name: "提出する", exact: true }).click();
+  await page.getByTestId("confirm-submit").getByRole("button", { name: "提出する（採点）" }).click();
+  await expect(page.getByTestId("result")).toBeVisible();
+}
+
+test("トップ：公式の事実（出典と確認日）・回の一覧・よくある質問・フッター", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1, name: "高校生物 演習" })).toBeVisible();
+  await expect(page.getByTestId("exam-facts")).toContainText("60分");
+  await expect(page.getByText(/出典（2026-11-29 に確認）/)).toBeVisible();
+  await expect(page.getByRole("link", { name: /令和9年度大学入学者選抜に係る大学入学共通テスト実施要項/ })).toHaveAttribute("href", /dnc\.ac\.jp/);
+  await expect(page.getByTestId("home-sets").getByRole("link").first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "よくある質問" })).toBeVisible();
+  const footer = page.locator("footer");
+  await expect(footer.getByTestId("portal-link")).toHaveAttribute("href", "https://study-shiken.com");
+  await expect(footer.getByRole("link", { name: "利用規約" })).toHaveAttribute("href", "https://study-shiken.com/legal/terms");
+  const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+  expect(ld.some((t) => t.includes('"FAQPage"'))).toBe(true);
+});
+
+test("模擬試験：全部に答えて提出すると、得点・分野別・問う力別・解説が出て、この端末の記録に残る", async ({ page }) => {
+  await page.goto("/mock");
+  await page.getByTestId("mock-sets").getByRole("link").first().click();
+  await expect(page.getByRole("radio", { name: /30分/ })).toBeChecked();
+  await solveMock(page);
+  await expect(page.getByTestId("score")).toHaveText(/^\d+ \/ \d+点$/);
+  await expect(page.getByRole("heading", { name: "分野別の正答率" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "問う力ごとの正答率" })).toBeVisible();
+  await expect(page.getByTestId("explanation").first()).toBeVisible();
+  await expect(page.getByTestId("save-note")).toContainText("この端末");
+  // この端末の記録のページに、今の結果が出る
+  await page.goto("/history");
+  await expect(page.getByTestId("history")).toContainText("模擬試験");
+});
+
+test("模擬試験：残り時間が出て、「2つ選べ」の問題には案内が出る", async ({ page }) => {
+  await page.goto(`/sets/${MOCK_ID}`);
+  await page.getByRole("button", { name: "模擬試験を始める" }).click();
+  await expect(page.getByRole("timer", { name: "残り時間" })).toHaveText(/残り (30:00|29:\d\d)/);
+  await expect(page.getByTestId("question")).toBeVisible();
+  // 「2つ選べ」の問題を探す
+  const nav = page.getByRole("navigation", { name: "問題の一覧" }).getByRole("button");
+  for (let i = 0; i < (await nav.count()); i++) {
+    await nav.nth(i).click();
+    if ((await page.getByTestId("multi-note").count()) > 0) break;
+  }
+  await expect(page.getByTestId("multi-note").first()).toContainText("解答の順序は問いません");
+});
+
+test("解く前の画面のデータに、正解・解説が入っていない", async ({ page }) => {
+  // 始める前と、始めたあと（startExam の応答を受け取ったあと）のページの中身に、key にしかない項目・文が出ないこと
+  const responses: string[] = [];
+  page.on("response", async (r) => {
+    if (r.request().method() === "POST") responses.push(await r.text().catch(() => ""));
+  });
+  await page.goto(`/sets/${MOCK_ID}`);
+  await page.getByRole("button", { name: "模擬試験を始める" }).click();
+  await expect(page.getByTestId("question")).toBeVisible();
+  const all = (await page.content()) + responses.join("\n");
+  expect(responses.length).toBeGreaterThan(0);
+  expect(all).not.toContain('"answer"');
+  expect(all).not.toContain('"expl"');
+  expect(all).not.toContain('"choiceNotes"');
+  expect(all).not.toContain('"sources"');
+  expect(all).not.toContain("反応が止まったら"); // bio-0001 の解説の文
+});
+
+test.describe("スマホ幅（375px）", () => {
+  test.use({ viewport: { width: 375, height: 800 } });
+
+  test("トップ・解答画面（グラフ・図・表）・結果の画面が横にはみ出さない", async ({ page }) => {
+    await page.goto("/");
+    expect(await noOverflow(page)).toBe(true);
+    await page.goto(`/sets/${MOCK_ID}`);
+    await page.getByRole("button", { name: "模擬試験を始める" }).click();
+    await expect(page.getByTestId("question")).toBeVisible();
+    // すべての中問を開いて確かめる（グラフ・図・会話文・組合せの表がある）
+    const nav = page.getByRole("navigation", { name: "問題の一覧" }).getByRole("button");
+    await expect(nav).toHaveCount(5); // 見本の模擬試験は5問
+    for (let i = 0; i < (await nav.count()); i++) {
+      await nav.nth(i).click();
+      expect(await noOverflow(page), `中問 ${i + 1}`).toBe(true);
+    }
+    await solveMock(page);
+    // 解説をすべて開いてから確かめる
+    for (const b of await page.getByRole("button", { name: "解説を見る" }).all()) await b.click();
+    expect(await noOverflow(page)).toBe(true);
+  });
+});
+
+test("公開の前：サイト全体が noindex で、robots.txt は sitemap を知らせない", async ({ page, request }) => {
+  for (const path of ["/", "/mock", "/practice", `/sets/${MOCK_ID}`]) {
+    const res = await page.goto(path);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    expect(res?.headers()["x-robots-tag"], path).toContain("noindex");
+  }
+  const img = await request.get("/figures/ch1/plant-cell.png");
+  expect(img.headers()["x-robots-tag"]).toContain("noindex");
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).not.toContain("Sitemap");
+});

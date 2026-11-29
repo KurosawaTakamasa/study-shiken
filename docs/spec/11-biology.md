@@ -383,3 +383,57 @@ AWS AI の解説の部品（`packages/aif-core/src/explanation.ts`：p・h・ul�
 - 日本学術会議「高等学校の生物教育における重要用語の選定について（2025年版）」：https://www.scj.go.jp/ja/info/kohyo/pdf/kohyo-26-h251114.pdf （検索の要約で確認。本文は未確認）
 
 **未確認のこと**：大学入試センターのサイトの転載・二次利用の決まり／改正個人情報保護法の施行日と、個人情報保護委員会の Q&A の本文／学習指導要領の解説（理科編）の本文／学術会議の 2025年版の用語の一覧／Amplify Hosting・Lambda・DynamoDB の今の料金／共通テストの「生物基礎」1つあたりの時間（公式には決まっていない）。
+
+## 14. 作ったものの記録（土台：BIO-1〜BIO-3 の一部。2026-11-29）
+
+0章の決定（ゲストだけ・バックエンドなし・採点は Server Actions・記録は localStorage）に合わせて、土台を作った。**まだ公開していない**（`apps/bio/src/lib/brand.ts` の `INDEXABLE = false` でサイト全体が noindex）。入口の `exams.ts` にはまだ足していない。
+
+### 14-1. 作ったもの
+
+| 場所 | 中身 |
+| --- | --- |
+| `packages/bio-core/` | 純粋なロジック（Vitest 29件）。`fields.ts`（分野＝授業資料の第1〜6章・レクチャー一覧・問う力5つ・模擬試験の大問／中問と配点 7・9・9・9・9・7）、`blocks.ts`（部品：aif の p・h・point・ul・table・flow・nest に **figure・graph・talk** を足した。形の確認 `checkBlocks`）、`symbols.ts`（①〜⑨／⓪〜）、`types.ts`（body／key の型）、`grading.ts`（採点：**each・all〈完答〉・unordered〈順不同〉・partial〈部分点〉**、届いた解答の確かめ `parseAnswers`、分野別・問う力別の集計）、`check.ts`（1問の形の確認 `checkQuestion`・正解の位置の数）、`sets.ts`（回の組み方：模擬試験は6分野の kyotsu の中問が配点どおりそろったときだけ・章別の練習は解答番号10個まで・すでにある回は変えない・見本〈preview〉は公開のスイッチで出さない・解答番号の通し番号） |
+| `apps/bio/` | Next.js 16（ポート 3004。aif と同じ構成・色・フォント）。トップ（公式で確かめた事実〈出典と確認日〉・このサイトの模擬試験の形・回の一覧・よくある質問）、`/mock`、`/practice`（章ごと）、`/sets/[setId]`（解答画面：中問ごとにリード文・小問・解答群・マークの欄。模擬試験は 30分〈60分も選べる〉）、結果（得点／満点・正答率・分野別・問う力別・小問ごとの正誤と解説・誤答ごとの説明）、`/history`（この端末の記録。localStorage）、PWA（manifest・sw.js〈aif と同じ中身〉・/offline）、OGP 画像、robots・sitemap、noindex のスイッチ |
+| `apps/bio/src/app/actions.ts` | `startExam`（問題文だけ）・`submitExam`（採点のあとに正解・解説）。回の ID から問題を決める・届いた値を確かめる |
+| `apps/bio/content/` | 見本の問題5問（`bio-0001`〜`0005`。第1章。**status は draft**）、`sets/sets.json`（`--allow-draft` で作った見本の回3つ） |
+| `apps/bio/scripts/` | `check-content.ts`（`npm run content:check`。形・図の画像〈PNG・幅1600・300KB まで・width/height の一致〉・回の preview の印・分野×問う力の表・正解の位置の表）、`build-sets.ts`（`npm run content:build-sets [-- --allow-draft]`） |
+| `apps/bio/public/figures/ch1/plant-cell.png` | 授業資料 `生物基礎/図/第1章/植物細胞.png` を幅800に縮め、色数を減らしたもの（84KB。図の中身は変えていない）。出典は bio-0003 の key.sources |
+| `amplify.yml` | `apps/bio` の手順（`ampx generate outputs` なし） |
+
+### 14-2. 見本の5問
+
+| ID | 形 | レクチャー | 中身 | 部品 |
+| --- | --- | --- | --- | --- |
+| bio-0001 | kyotsu（7点） | 1-5 | カタラーゼの実験。問1 酵素は変化しない（知識）、問2 グラフから基質を2倍にしたと読む（資料の読み取り。4点） | graph（架空のデータ） |
+| bio-0002 | short（3点×2） | 1-2 | 原核生物を2つ選ぶ（順不同） | 順不同 |
+| bio-0003 | short（9点） | 1-3 | 植物細胞の図の a〜e。問1 組合せの表、問2 動物細胞にもあるものを2つ（順不同） | figure（授業資料の自作の図。記号を文字で重ねる） |
+| bio-0004 | short（3点） | 1-2 | ミクロメーターの計算（24µm） | 計算 |
+| bio-0005 | kyotsu（9点） | 1-6 | BTB 溶液と水草（対照実験の試験管 C・D つき）。問3 は会話文で「植物は明るいときも呼吸する」 | table・talk・組合せ |
+
+- すべて **draft**（別のセッションで解いて確かめる段階と、開発者の目視がまだ）。公開のスイッチを入れると、見本の回は出なくなる。
+- 正解の位置：①2・②2・③3・④2・⑤2。
+
+### 14-3. 確かめたこと（2026-11-29）
+
+- `cd apps/bio && npx tsc --noEmit -p . && npm run lint && npx vitest run && npm run build`：すべて通った（Vitest 40件。bio-core の29件を含む）。`cd packages/bio-core && npx vitest run`：29件。
+- `npm run content:check`：エラー0件。
+- E2E（`apps/bio/tests/e2e/`。9件）：トップ・模擬試験を解いて結果と記録・残り時間と「2つ選べ」の案内・**解く前のデータに正解がない**・375px ではみ出さない・**noindex（meta と X-Robots-Tag）**・PWA。
+- `src/app/bundle.test.ts`：ビルドのあと、`.next/static/` に解説の文が入っていないこと。
+- 共通テストの事実は、大学入試センターの「令和9年度 実施要項」（令和8年6月2日）の PDF の本文で確かめた（期日・『物理基礎／化学基礎／生物基礎／地学基礎』は4つから2つ・60分（100点）・各50点・多肢選択とマーク方式）。理科の時間割（何時から）はこの PDF では確かめていないので、画面に書いていない。
+
+### 14-4. 問題をたくさん作るときの手順（ワークフローで並行する案）
+
+- **1問 ＝ 1つの中問**（`content/questions/body/bio-XXXX.json` と `key/bio-XXXX.json` の2ファイル）。形は `packages/bio-core/src/types.ts`、見本は bio-0001（kyotsu）と bio-0002（short）。
+- **確認のコマンド**：`cd apps/bio && npm run content:check -- bio-0101 bio-0102 …`（そのバッチだけ）→ 全体で `npm run content:check` → `npm run content:build-sets`（公開の前の見本なら `-- --allow-draft`）。
+- **バッチの単位**：10問（＝1つのレクチャーか、近い2レクチャー）。ID は担当ごとに100番ずつ空けて先に割り当てる（例：第1章 bio-0101〜、第2章 bio-0201〜…）。ID がぶつからず、`sets.json` は最後にまとめ役が1回だけ作り直す（並行して書き換えない）。
+- **模擬試験用**：分野ごとに `style: "kyotsu"`・満点がちょうど 7（分野1・6）か 9（分野2〜5）の中問を作る。1回分＝6分野×1問。
+- **割り当ての案**（授業資料の章 → 担当）：第1章（1-1〜1-6）・第2章（2-1〜2-6。計算：塩基・ゲノム・DNA 量）・第3章（3-1〜3-8。グラフ：血糖・酸素解離。計算：濃縮率）・第4章（4-1〜4-4。グラフ：二次応答）・第5章（5-1〜5-4。グラフ：光合成曲線・バイオームの気温と降水量）・第6章（6-1〜6-4）を、1章に1〜2人。各章の pptx と `図/第N章/`、`共通テスト対策/過去問分析.md` の「1回分の設計図」を読む。過去問の本文・図は使わない。
+- 作成の決まり：授業資料に書いてあることだけ／誤答ごとに `choiceNotes`（どの誤解か）／架空のデータは `fictional`／図を使うなら `public/figures/chN/英字.png` にコピーし、`key.sources` に `kind: "figure"`（授業資料のどのファイルか）／正解の位置を散らす。
+- 検証（別のセッションで解く）・開発者の目視で `reviewed` にしてから、`INDEXABLE` を true にする（BIO-7）。
+
+### 14-5. 情報Ⅰと共通にできる部分（まとめ役への提案。要確認 Q16）
+
+- `bio-core/src/grading.ts`（解答番号ごとの採点 each／完答 all／順不同 unordered／部分点 partial、`parseAnswers`）と `symbols.ts`（①〜／⓪〜）は、試験に依存しない。情報Ⅰの「空欄（ア・イ…）ごとの解答群」も、解答番号の鍵（`markKey`）を空欄の名前にすれば同じ関数で採点できる。**数値を1桁ずつマークする空欄**（情報Ⅰ）は、1桁を1つの解答番号（選択肢 ⓪〜⑨）にして `all`（完答）で採点すれば足りる。
+- `blocks.ts` の部品（とくに graph・table・talk）と `checkBlocks`、画面の `BlockView`・`ChoicesView`・マークの欄（`MarkRow`）も共通にできる。
+- 案：`packages/kyotsu-core`（grading・symbols・blocks・check の共通部分）と、`packages/ui` に解答欄の部品。生物だけのもの（fields・sets・LECTURES）は bio-core に残す。名前（`markKey`・`Scoring`・`PartKey`）は情報Ⅰの担当と並べて決める。
+- 2026-11-29 時点の違い（情報Ⅰの `packages/joho1-core/src/grading.ts` と比べて）：情報Ⅰは「順不同」を `order: "any"`、「各○点」を `scoring: "each"`（点を空欄の数で割る）、別解 `alt`、解答の値は文字（`BlankAnswers = Record<string, string>`）。生物は `scoring: "unordered"`、`points` は解答番号1つあたり、部分点は誤答ごとの表（`partial`）、解答の値は選択肢の番号（数）。共通にするなら、情報Ⅰの形（`scoring` と `order` を分ける・別解）に生物の `partial` を足す形が、両方を満たしやすい。

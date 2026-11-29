@@ -1,0 +1,24 @@
+/*
+  Playwright（本物のブラウザで画面を通して確かめるツール）の設定。
+  ほかのアプリと同時に動かせるように、このアプリは 3004 番で開発サーバーを動かす
+  （基本情報 3000・AWS AI 3001。情報Ⅰのアプリとも重ならない番号）。
+  問題は決まった回（content/sets/sets.json）で出すので、特別な環境変数は要らない。
+  バックエンド（Amplify）は使わない（ゲストだけのアプリ。11-biology.md 0章）。
+*/
+import { defineConfig, devices } from "@playwright/test";
+
+export default defineConfig({
+  testDir: "tests/e2e",
+  timeout: 60_000,
+  expect: { timeout: 20_000 },
+  use: { baseURL: process.env.E2E_BASE_URL ?? "http://localhost:3004" },
+  projects: [{ name: "desktop", use: { ...devices["Desktop Chrome"] } }],
+  webServer: process.env.E2E_BASE_URL
+    ? undefined
+    : {
+        command: "npm run dev",
+        url: "http://localhost:3004",
+        reuseExistingServer: true,
+        timeout: 120_000,
+      },
+});

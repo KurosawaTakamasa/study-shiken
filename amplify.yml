@@ -9,6 +9,7 @@
 #     基本情報（d2qyfr6ai85ouq） … apps/fe     … バックエンドのデプロイ＋画面。fe.study-shiken.com
 #     入口                       … apps/portal … 画面だけ。study-shiken.com
 #     AWS AI                     … apps/aif    … 画面だけ。aif.study-shiken.com
+#     共通テスト 情報Ⅰ（作る前）   … apps/joho1  … 画面だけ。joho1.study-shiken.com（2026-11-29 に手順だけ追加）
 #   applications: の1項目が、Amplify Hosting のアプリ1つ分の手順です。
 #   appRoot ＝ そのアプリのフォルダ。Amplify のアプリ側の環境変数 AMPLIFY_MONOREPO_APP_ROOT と
 #   同じ値にする必要があります（公式：monorepo-configuration。今あるアプリは手で設定する）。
@@ -112,5 +113,58 @@ applications:
       cache:
         paths:
           - apps/aif/.next/cache/**/*
+          - .npm/**/*
+          - node_modules/**/*
+  # ---------------------------------------------------------------
+  # 高校生物 演習（bio.study-shiken.com。docs/spec/11-biology.md）
+  # ---------------------------------------------------------------
+  # ログインなし（ゲストだけ）のアプリで、バックエンドを使わない（採点はサーバーアクション、記録は端末の localStorage）。
+  # そのため ampx generate outputs（バックエンドの接続先を作る命令）は要らない。
+  # Amplify のアプリ（study-shiken-bio）は開発者がコンソールで作り、環境変数 AMPLIFY_MONOREPO_APP_ROOT を apps/bio にする。
+  - appRoot: apps/bio
+    frontend:
+      buildPath: /
+      phases:
+        preBuild:
+          commands:
+            - node --version
+            - npm install --cache .npm --prefer-offline --no-audit --no-fund
+        build:
+          commands:
+            - npm run build -w bio
+      artifacts:
+        baseDirectory: apps/bio/.next
+        files:
+          - "**/*"
+      cache:
+        paths:
+          - apps/bio/.next/cache/**/*
+          - .npm/**/*
+          - node_modules/**/*
+  # ---------------------------------------------------------------
+  # 共通テスト「情報Ⅰ」（joho1.study-shiken.com。docs/spec/12-joho1.md）
+  # ---------------------------------------------------------------
+  # ゲストだけで公開し、ログインも記録の表も使わない（採点はサーバーアクション、記録は端末の localStorage。12-joho1.md 0章）。
+  # そのため、バックエンドの接続先を作る ampx generate outputs は要らない（入口の最初の形〈2026-11-29〉と同じ、画面だけの手順）。
+  # Amplify Hosting のアプリ（study-shiken-joho1）は、開発者がコンソールで作る（12-joho1.md 5-2。AMPLIFY_MONOREPO_APP_ROOT は apps/joho1）。
+  # 公開の前は、サイト全体が noindex（apps/joho1/src/lib/brand.ts の SITE_PUBLIC）。
+  - appRoot: apps/joho1
+    frontend:
+      buildPath: /
+      phases:
+        preBuild:
+          commands:
+            - node --version
+            - npm install --cache .npm --prefer-offline --no-audit --no-fund
+        build:
+          commands:
+            - npm run build -w joho1
+      artifacts:
+        baseDirectory: apps/joho1/.next
+        files:
+          - "**/*"
+      cache:
+        paths:
+          - apps/joho1/.next/cache/**/*
           - .npm/**/*
           - node_modules/**/*

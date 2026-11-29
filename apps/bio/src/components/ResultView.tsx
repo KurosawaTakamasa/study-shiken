@@ -1,0 +1,255 @@
+"use client";
+/*
+  ================================================================
+  ResultView：結果画面（得点・分野別・問う力別・問題ごとの正誤と解説）
+  ================================================================
+  apps/aif の結果画面の形にならい、得点のすぐ下に「次にやること」、その下に分野別・問う力別の点、いちばん下に解説を並べます。
+  解説は中問ごとに開け閉めでき、最初は満点でなかった中問だけを開いておきます（長くなりすぎないように）。
+
+  ここに届く正解・解説は、提出のあとにサーバー（src/app/actions.ts の submitExam）が返したものです。
+  "use client" にしているのは、解説の開け閉め（状態）を持つためです。
+
+  ■ 本番の点への換算はしない
+    共通テストの平均点は年によって大きく動くので、「本番なら何点」とは言えません（docs/spec/11-biology.md 2-2）。
+*/
+
+import { useState } from "react";
+
+import { fieldName, SKILLS } from "@study-shiken/bio-core/fields";
+import type { GradedPart, GradedSet, ScoreRow } from "@study-shiken/bio-core/grading";
+import { markNumbers } from "@study-shiken/bio-core/sets";
+import { choiceSymbol } from "@study-shiken/bio-core/symbols";
+import { markKey, type PublicQuestion } from "@study-shiken/bio-core/types";
+
+import type { SetView } from "@/app/actions";
+import { BlockView } from "@/components/BlockView";
+import { ChoicesView } from "@/components/ChoicesView";
+import { Button, LinkButton } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { entryLabels } from "@/lib/labels";
+
+/**
+ * 点のバーの並び（分野別・問う力別）。
+ *
+ * @param props.rows 点の並び
+ * @param props.name 行の名前を作る関数
+ */
+function ScoreBars<K>({ rows, name }: { rows: ScoreRow<K>[]; name: (k: K) => string }) {
+  return (
+    <ul className="space-y-3">
+      {rows.map((r) => (
+        <li key={String(r.key)} className="text-sm">
+          <div className="mb-1 flex flex-wrap justify-between gap-x-3">
+            <span>{name(r.key)}</span>
+            <span className="tabular-nums">
+              <span className="font-bold">{r.rate}%</span>（{r.earned}/{r.max}点）
+            </span>
+          </div>
+          {/* 正答率のバー（数字は上の文字で読み上げられるので、バーは読み上げない） */}
+          <div aria-hidden="true" className="h-2.5 w-full overflow-hidden rounded-full bg-bg">
+            <div className="h-full rounded-full bg-navy" style={{ width: `${r.rate}%` }} />
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** 選択肢の番号を記号にする（未解答は「未解答」） */
+const sym = (v: number | null) => (v === null ? "未解答" : choiceSymbol(v));
+
+/**
+ * 小問1つの答え合わせと解説。
+ *
+ * @param props.part 小問（問題文）
+ * @param props.graded 小問の採点の結果
+ * @param props.numbers 解答番号の通し番号の一覧
+ * @param props.questionId 問題の ID
+ */
+function PartResult({
+  part,
+  graded,
+  numbers,
+  questionId,
+}: {
+  part: PublicQuestion["parts"][number];
+  graded: GradedPart;
+  numbers: Record<string, number>;
+  questionId: string;
+}) {
+  // 選んでしまった誤答の「どの誤解か」を先に、それ以外の選択肢の説明をあとに出す
+  const wrongPicked = graded.choiceNotes.filter((n) => graded.picked.includes(n.choice));
+  const others = graded.choiceNotes.filter((n) => !graded.picked.includes(n.choice));
+  return (
+    <section aria-label={`問${part.no}`} className="space-y-3 border-t border-line pt-3">
+      <p className="font-bold">
+        問{part.no}{" "}
+        <span className={graded.correct ? "text-ok" : graded.earned > 0 ? "text-ink" : "text-ng"}>
+          {graded.correct ? "◯ 正解" : graded.earned > 0 ? "△ 一部正解" : "× 不正解"}
+        </span>
+        <span className="ml-2 text-sm font-normal text-sub tabular-nums">
+          {graded.earned}/{graded.max}点
+        </span>
+      </p>
+      <BlockView blocks={part.stem} />
+      <ChoicesView choices={part.choices} answer={graded.answer} picked={graded.picked} />
+      <ul className="space-y-1 text-sm">
+        {graded.answer.map((a, i) => (
+          <li key={i}>
+            <span className="font-bold">解答番号 {numbers[markKey(questionId, part.no, i + 1)]}：</span>
+            {/* 順不同の小問は、どの番号に書いても同じなので、正解は集まりとして見せる */}
+            正解 {graded.scoring === "unordered" ? graded.answer.map(sym).join("・") + "（順不同）" : sym(a)}
+            ／ あなたの解答 {sym(graded.picked[i])} {graded.markCorrect[i] ? "◯" : "×"}
+          </li>
+        ))}
+      </ul>
+      <BlockView blocks={graded.expl} testId="explanation" />
+      {(wrongPicked.length > 0 || others.length > 0) && (
+        <div className="rounded-md border border-line p-3 text-sm">
+          <h4 className="mb-1 font-bold text-navy">ほかの選択肢</h4>
+          <ul className="list-disc space-y-1 pl-5">
+            {[...wrongPicked, ...others].map((n) => (
+              <li key={n.choice}>
+                {choiceSymbol(n.choice)}
+                {graded.picked.includes(n.choice) && "（あなたの解答）"}：{n.note}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  );
+}
+
+/**
+ * 結果画面。
+ *
+ * @param props.result 採点の結果
+ * @param props.set 回の情報（中問の名前を出すため）
+ * @param props.questions 出題した問題（問題文と選択肢を表示するため）
+ * @param props.saved この端末に記録できたか
+ * @param props.onRestart 「もう一度解く」を押したとき
+ */
+export function ResultView({
+  result,
+  set,
+  questions,
+  saved,
+  onRestart,
+}: {
+  result: GradedSet;
+  set: SetView;
+  questions: PublicQuestion[];
+  saved: boolean;
+  onRestart: () => void;
+}) {
+  const [open, setOpen] = useState<Set<string>>(() => new Set(result.items.filter((i) => i.earned < i.max).map((i) => i.id)));
+  const byId = new Map(questions.map((q) => [q.id, q]));
+  const labels = new Map(entryLabels(set).map((e) => [e.questionId, e.label]));
+  const numbers = markNumbers(questions);
+  const wrong = result.items.filter((i) => i.earned < i.max).length;
+
+  /** 中問1つの解説を開く・閉じる */
+  function toggle(id: string) {
+    const next = new Set(open);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    setOpen(next);
+  }
+
+  return (
+    <div className="space-y-6" data-testid="result">
+      <Card as="section" aria-labelledby="score-title">
+        <h2 id="score-title" className="text-lg font-bold text-navy">
+          結果
+        </h2>
+        <p className="mt-2 flex flex-wrap items-baseline gap-x-3">
+          <span className="text-4xl font-bold tabular-nums text-navy" data-testid="score">
+            {result.earned} / {result.max}点
+          </span>
+          <span className="text-sub" data-testid="score-rate">
+            正答率 {result.rate}%（解答番号 {result.correctMarks} / {result.totalMarks} 個 正解）
+          </span>
+        </p>
+        <p className="mt-2 text-sm text-sub">
+          共通テストの平均点は年によって大きく変わるので、本番の点への換算はしていません。分野ごとの正答率を、復習の目安にしてください。
+        </p>
+      </Card>
+
+      <Card as="section" aria-labelledby="next-title">
+        <h2 id="next-title" className="mb-3 text-lg font-bold text-navy">
+          次にやること
+        </h2>
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+          {wrong > 0 && (
+            <Button onClick={() => document.getElementById("expl-title")?.scrollIntoView({ behavior: "smooth" })}>
+              まちがえた問題の解説を見る
+            </Button>
+          )}
+          <Button variant="secondary" onClick={onRestart}>
+            もう一度解く
+          </Button>
+          <LinkButton href="/history" variant="secondary">
+            この端末の記録を見る
+          </LinkButton>
+        </div>
+        <p className="mt-3 text-sm text-sub" data-testid="save-note">
+          {saved
+            ? "この結果は、この端末（ブラウザ）の中にだけ記録しました。サーバーには送っていません。"
+            : "この端末に記録できませんでした（ブラウザの設定で、サイトのデータを保存しない形になっているかもしれません）。"}
+        </p>
+      </Card>
+
+      <Card as="section" aria-labelledby="field-title">
+        <h2 id="field-title" className="mb-3 text-lg font-bold text-navy">
+          分野別の正答率
+        </h2>
+        <ScoreBars rows={result.byField} name={(k) => `分野${k}：${fieldName(k)}`} />
+      </Card>
+
+      <Card as="section" aria-labelledby="skill-title">
+        <h2 id="skill-title" className="mb-3 text-lg font-bold text-navy">
+          問う力ごとの正答率
+        </h2>
+        <ScoreBars rows={result.bySkill} name={(k) => SKILLS[k]} />
+      </Card>
+
+      <section aria-labelledby="expl-title">
+        <h2 id="expl-title" className="mb-3 text-lg font-bold text-navy">
+          解説
+        </h2>
+        <ol className="space-y-3">
+          {result.items.map((item) => {
+            const q = byId.get(item.id);
+            if (!q) return null;
+            const isOpen = open.has(item.id);
+            return (
+              <li key={item.id}>
+                <Card>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="font-bold">
+                      {labels.get(item.id)}{" "}
+                      <span className="tabular-nums text-sub">
+                        {item.earned}/{item.max}点
+                      </span>
+                    </p>
+                    <Button variant="secondary" onClick={() => toggle(item.id)} aria-expanded={isOpen} aria-controls={`expl-${item.id}`}>
+                      {isOpen ? "解説を閉じる" : "解説を見る"}
+                    </Button>
+                  </div>
+                  <div id={`expl-${item.id}`} hidden={!isOpen} className="mt-3 space-y-4 text-sm">
+                    {q.lead && <BlockView blocks={q.lead} />}
+                    {q.parts.map((p) => {
+                      const g = item.parts.find((x) => x.no === p.no);
+                      return g ? <PartResult key={p.no} part={p} graded={g} numbers={numbers} questionId={q.id} /> : null;
+                    })}
+                  </div>
+                </Card>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    </div>
+  );
+}

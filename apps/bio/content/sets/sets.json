@@ -1,0 +1,100 @@
+{
+  "sets": [
+    {
+      "id": "bio-kiso-mock-sample",
+      "mode": "mock",
+      "subject": "kiso",
+      "number": 0,
+      "title": "生物基礎 模擬試験（見本）",
+      "minutes": 30,
+      "sections": [
+        {
+          "title": "第1問",
+          "entries": [
+            {
+              "label": "A",
+              "questionId": "bio-0001"
+            },
+            {
+              "label": "B",
+              "questionId": "bio-0002"
+            },
+            {
+              "label": "C",
+              "questionId": "bio-0003"
+            },
+            {
+              "label": "D",
+              "questionId": "bio-0004"
+            },
+            {
+              "label": "E",
+              "questionId": "bio-0005"
+            }
+          ]
+        }
+      ],
+      "maxPoints": 34,
+      "markCount": 11,
+      "preview": true
+    },
+    {
+      "id": "bio-kiso-c1-01",
+      "mode": "chapter",
+      "subject": "kiso",
+      "number": 1,
+      "chapter": 1,
+      "title": "第1章 生物の特徴 練習 第1回（見本）",
+      "minutes": null,
+      "sections": [
+        {
+          "title": "",
+          "entries": [
+            {
+              "label": "1",
+              "questionId": "bio-0001"
+            },
+            {
+              "label": "2",
+              "questionId": "bio-0002"
+            },
+            {
+              "label": "3",
+              "questionId": "bio-0003"
+            },
+            {
+              "label": "4",
+              "questionId": "bio-0004"
+            }
+          ]
+        }
+      ],
+      "maxPoints": 25,
+      "markCount": 8,
+      "preview": true
+    },
+    {
+      "id": "bio-kiso-c1-02",
+      "mode": "chapter",
+      "subject": "kiso",
+      "number": 2,
+      "chapter": 1,
+      "title": "第1章 生物の特徴 練習 第2回（見本）",
+      "minutes": null,
+      "sections": [
+        {
+          "title": "",
+          "entries": [
+            {
+              "label": "1",
+              "questionId": "bio-0005"
+            }
+          ]
+        }
+      ],
+      "maxPoints": 9,
+      "markCount": 3,
+      "preview": true
+    }
+  ]
+}
