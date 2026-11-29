@@ -153,7 +153,11 @@ export function SetList({ sets }: { sets: SetListItem[] }) {
                     ▶ 次に解く回
                   </span>
                 )}
-                <span className="flex items-start justify-between gap-2">
+                {/*
+                  flex-wrap ＝ 回の名前と「ログインが必要」の印が1行に入りきらないときは、印を下の行に送る
+                  （スマホで文字を大きくしていると、印に押されて「模擬試／験」のように名前が折れていたため。2026-11-30）
+                */}
+                <span className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
                   <span className="text-lg font-bold text-navy">{s.title}</span>
                   {/* 色だけでなく、記号と文字で伝える（色の見分けにくい人にも分かるように） */}
                   {isGuest && !s.guestOk && (

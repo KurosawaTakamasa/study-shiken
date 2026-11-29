@@ -17,6 +17,8 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 
 import { PWA_THEME_COLOR } from "@study-shiken/ui/pwa";
+import { PullToRefresh } from "@study-shiken/ui/PullToRefresh";
+import { JpPhrase } from "@study-shiken/ui/JpPhrase";
 import { ServiceWorkerRegister } from "@study-shiken/ui/ServiceWorkerRegister";
 
 import { AmplifyClient } from "@/components/AmplifyClient";
@@ -81,6 +83,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           オフラインのときに、案内のページ（/offline）を出せるようにするためです（PWA。2026-11-29）。
         */}
         <ServiceWorkerRegister />
+        {/* iPhone の Safari で、日本語を文節の切れ目で折り返すための部品（画面には何も出さない。packages/ui/src/JpPhrase.tsx） */}
+        <JpPhrase />
+        {/*
+          スマホで、ページのいちばん上で下へ引っぱって離すと、読み込み直す部品（packages/ui/src/PullToRefresh.tsx。2026-11-30）。
+          ホーム画面に追加したアプリやアプリ内ブラウザには、ブラウザの「引っぱって更新」がないためです。解いている途中なら、先に確認します。
+        */}
+        <PullToRefresh />
         <AmplifyClient>
         {/*
           ヘッダー。スマホ（640px 未満）と PC で形を変えます（2026-11-29 開発者の依頼「スマホではスマホのデザインに。PC はそのまま」）。
@@ -97,7 +106,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-x-5 gap-y-1 px-4 py-2 max-sm:flex-nowrap max-sm:gap-x-3">
             <Link href="/" className="flex min-w-0 flex-col py-1 leading-tight focus-visible:outline-3 focus-visible:outline-white">
               <span className="text-xs">{SITE_NAME}</span>
-              <span className="font-bold">{APP_NAME}</span>
+              {/* スマホ幅では少し小さく（15px）して、右の「メニュー」ボタンと並んでも、名前が言葉の途中で折れないようにする（2026-11-30） */}
+              <span className="font-bold max-sm:text-[15px]">{APP_NAME}</span>
             </Link>
             <nav aria-label="出題モード" className="flex gap-4 text-[15px] font-bold max-sm:hidden">
               {NAV.map((n) => (

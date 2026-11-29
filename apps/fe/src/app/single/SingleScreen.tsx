@@ -46,6 +46,8 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type KeyboardEvent, type Ref } from "react";
 
+import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
+
 import {
   SINGLE_ORDERS,
   summarizeSingle,
@@ -171,6 +173,13 @@ export function SingleScreen() {
   const [records, setRecords] = useState<SingleRecord[]>([]);
   // 文字の大きさ（%）。useFontScale は、読み込みと保存をまとめて引き受けるフック
   const [fontScale, setFontScale] = useFontScale();
+
+  /*
+    解いている途中（開始してから終了するまで）は、「途中です」の印を立てる（packages/ui/src/leave-guard.ts。2026-11-30）。
+    スマホで上へ引っぱって更新したときは、画面の中の確認ダイアログにこの文を出し、ブラウザの再読み込みでは確認を出します。
+    解答の記録はサーバーにあるので消えませんが、この回のまとめ（画面の中だけに持つ控え）は消えるため、先に知らせます。
+  */
+  useLeaveGuard(phase === "solving", "解答した問題の記録は、解答するたびにサーバーに保存しています。読み込み直すと、この回のまとめ（解いた数・正答率）と、まだ解答していない今の問題で選んだ答えが消えます。");
 
   /*
     useRef ＝ 描き直しても消えない「入れ物」。ここでは画面の部品（問題の枠・結果の見出し）そのものを覚えておき、

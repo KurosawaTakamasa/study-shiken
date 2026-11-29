@@ -25,6 +25,7 @@ import { choiceCount, type GradedSet } from "@study-shiken/bio-core/grading";
 import { markNumbers, MOCK_MINUTE_OPTIONS, setQuestionIds } from "@study-shiken/bio-core/sets";
 import { choiceSymbol } from "@study-shiken/bio-core/symbols";
 import { markKey, type AnswerMap, type Part, type PublicQuestion } from "@study-shiken/bio-core/types";
+import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
 import { useEffect, useEffectEvent, useState } from "react";
 
 import { startExam, submitExam, type SetView } from "@/app/actions";
@@ -148,6 +149,16 @@ export function ExamRunner({ setId, startLabel, minutes }: { setId: string; star
   const [now, setNow] = useState(0); //                       残り時間の表示に使う「今の時刻」
   const [confirming, setConfirming] = useState(false);
   const [result, setResult] = useState<{ graded: GradedSet; saved: boolean } | null>(null);
+
+  /*
+    解いている途中（提出の採点を待っているあいだも含む）は、「途中です」の印を立てる（packages/ui/src/leave-guard.ts。2026-11-30）。
+    スマホで上へ引っぱって更新したときは、画面の中の確認ダイアログにこの文を出し、ブラウザの再読み込みでは確認を出します。
+    ファイル先頭の「呼ぶ先」のとおり、途中の解答は保存していないので、読み込み直すと消えることを知らせます。
+  */
+  useLeaveGuard(
+    phase === "solving" || phase === "submitting",
+    "途中の解答は保存していません。読み込み直すと、選んだ答えがすべて消えて、最初からになります。",
+  );
 
   /** 開始ボタン：サーバーアクションで、その回の問題文を受け取る */
   async function begin() {

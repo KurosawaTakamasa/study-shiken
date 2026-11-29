@@ -10,11 +10,18 @@
     "./ServiceWorkerRegister": "./src/ServiceWorkerRegister.tsx",
     "./pwa": "./src/pwa.ts",
     "./auth-cookie": "./src/auth-cookie.ts",
-    "./InstallAppButton": "./src/InstallAppButton.tsx"
+    "./InstallAppButton": "./src/InstallAppButton.tsx",
+    "./JpPhrase": "./src/JpPhrase.tsx",
+    "./jp-phrase": "./src/jp-phrase.ts",
+    "./PullToRefresh": "./src/PullToRefresh.tsx",
+    "./leave-guard": "./src/leave-guard.ts"
   },
   "peerDependencies": {
+    "aws-amplify": "*",
     "next": "*",
-    "react": "*",
-    "aws-amplify": "*"
+    "react": "*"
+  },
+  "dependencies": {
+    "budoux": "0.10.3"
   }
 }

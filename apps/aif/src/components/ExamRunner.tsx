@@ -32,6 +32,7 @@
 import { domainName } from "@study-shiken/aif-core/domains";
 import type { AnswerMap, GradedSet } from "@study-shiken/aif-core/grading";
 import { LABELS, type Label, type PublicQuestion } from "@study-shiken/aif-core/types";
+import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { startGuestExam, submitGuestExam } from "@/app/actions";
@@ -106,6 +107,20 @@ export function ExamRunner({
   const [resumeCheckedAt, setResumeCheckedAt] = useState(0); // 上を読み込んだ時刻（残り時間の表示に使う）
   const [gridOpen, setGridOpen] = useState(false); //            スマホで問題番号の一覧（ボトムシート）を開いているか
   const gridButtonRef = useRef<HTMLButtonElement>(null); //      一覧を閉じたとき、フォーカスを戻す先（「一覧」ボタン）
+
+  /*
+    解いている途中（提出の採点を待っているあいだも含む）は、「途中です」の印を立てる（packages/ui/src/leave-guard.ts。2026-11-30）。
+    スマホで上へ引っぱって更新したときは、画面の中の確認ダイアログにこの文を出し、ブラウザの再読み込みでは確認を出します。
+    文はログイン中とゲストで変える（ファイル先頭の「続きから再開」のとおり、再開できるのはログイン中だけのため）。
+      ログイン中 … sessionId がある。途中の解答は、選んでから少し待って（SAVE_DELAY_MS）サーバーに保存している
+      ゲスト     … 途中の解答はどこにも保存していないので、読み込み直すと消える
+  */
+  useLeaveGuard(
+    phase === "solving" || phase === "submitting",
+    sessionId
+      ? "途中の解答はサーバーに保存しているので、読み込み直したあと「続きから再開する」で続けられます。ただし、最後に選んだ答えは保存が間に合わずに消えることがあります。模擬試験の残り時間は、読み込み直すあいだも進みます。"
+      : "ゲストで解いているときは、途中の解答を保存していません。読み込み直すと、選んだ答えがすべて消えて、最初からになります。",
+  );
 
   /*
     ログイン中と分かったら、この回の続きから再開できるセッションがあるかを聞く。

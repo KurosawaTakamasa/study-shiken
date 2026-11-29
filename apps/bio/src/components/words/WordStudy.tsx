@@ -28,6 +28,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { buildQueue, DAY_MS, nextQueue, review, summarize, type Progress } from "@study-shiken/bio-core/spaced";
 import { buildQuizItem, type QuizDirection, type QuizItem } from "@study-shiken/bio-core/word-quiz";
+import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
 
 import { Button, LinkButton } from "@/components/ui/Button";
 import { readProgress, writeProgress } from "@/lib/word-progress";
@@ -86,6 +87,13 @@ export function WordStudy({ mode, terms, chapters }: { mode: StudyMode; terms: S
   const [picked, setPicked] = useState<number | null>(null);
   const [stats, setStats] = useState({ knew: 0, notYet: 0 });
   const [now, setNow] = useState(0);
+
+  /*
+    覚えている途中は、「途中です」の印を立てる（packages/ui/src/leave-guard.ts。2026-11-30）。
+    スマホで上へ引っぱって更新したときは、画面の中の確認ダイアログにこの文を出し、ブラウザの再読み込みでは確認を出します。
+    1枚ごとの記録は localStorage に残っていて消えませんが、今回の回の数と並び（画面の中だけに持つ値）は消えるため、先に知らせます。
+  */
+  useLeaveGuard(phase === "run", "覚えた記録は、答えるたびにこの端末に残しています。読み込み直すと、今回の数（答えた数・覚えた数）と残りの用語の並びが消えて、はじめの画面に戻ります。");
 
   const bySlug = useMemo(() => new Map(terms.map((t) => [t.slug, t])), [terms]);
   const targets = useMemo(() => terms.filter((t) => chapter === "all" || t.field === chapter).map((t) => t.slug), [terms, chapter]);

@@ -1,0 +1,63 @@
+/*
+  ================================================================
+  スマホの日本語の折り返し（5つのアプリで共通。各アプリの globals.css から @import して使う）
+  ================================================================
+  2026-11-30 開発者の依頼「表示がズレる箇所がたくさんある。スマホの画面サイズによってデザインが崩れないようにして」。
+  iPhone で「メニュ／ー」「模／試」「正解し／た）」のように、言葉の途中で行が折れていました。
+
+  ■ なぜ折れるのか
+    日本語は、ふつう「どの文字の間でも」行を折り返してよいことになっています。
+    それまでは word-break: auto-phrase（文節＝「試験の」「かたち」のような意味のまとまりの切れ目で折り返す）を使っていましたが、
+    これは Chrome・Edge だけが対応していて、iPhone の Safari では無視されていました。
+    また、iPhone で文字を大きくする設定にしていると、1行に入る文字が減るので、折れる場所が増えます。
+
+  ■ ここでの決まり（スマホの幅＝640px 未満だけ。PC の見た目は変えない）
+    1. 文節で折り返す
+         Chrome・Edge … 見出し・ボタン・リンク・項目名など短い文字に word-break: auto-phrase（文節の切れ目で折り返す）
+         iPhone の Safari … auto-phrase に対応していないので、部品 JpPhrase.tsx が文節の切れ目に「幅のない空白」（ZWSP）を入れ、
+                            <html> に印 jp-phrase-polyfill を付ける。印があるときだけ、ページ全体を word-break: keep-all
+                            （空白の位置でだけ折り返す）にする ＝ 文節の切れ目でだけ折り返す。
+                            印は JavaScript が動いたあとに付くので、動かなかったときは今までどおりの折り返しのまま（悪くはならない）。
+       overflow-wrap: anywhere … 1つの文節が1行に入りきらないときだけ、その中で折ってよい（画面の横にはみ出さないように）。
+         break-word ではなく anywhere にしているのは、表の列やカードの「いちばん狭くできる幅」を、文節の長さに縛らないためです。
+         break-word だと、表やカードが「いちばん長い文節」より狭くなれず、スマホで画面の横にはみ出しました（2026-11-30 に確かめた）。
+         ふだんは文節の切れ目で折り返し、入りきらないときだけ文節の中で折ります。
+    2. 見出し … text-wrap: balance（各行の長さをそろえ、2行めに1〜2文字だけ落ちるのを防ぐ。Safari も対応）
+    3. 文（段落・箇条書き・表のます）… text-wrap: pretty（最後の行が1〜2文字だけにならないよう、少し前で折り返す。Safari も対応）
+    4. プログラム・コード（pre・code）と、クラス jp-text を付けたもの（問題の選択肢など、ボタンの中の長い文）は、ふつうの折り返しに戻す。
+
+  ■ 強さ
+    @layer base の中に、:where()（細かさ＝0）で書きます。各画面のクラス（truncate ＝ 1行で「…」にする、whitespace-nowrap など）が、
+    いつもこちらより優先されるようにするためです。
+*/
+@layer base {
+  @media (width < 40rem) {
+    :where(h1, h2, h3, h4, h5, h6, summary, legend) {
+      text-wrap: balance;
+    }
+    :where(p, li, dd, td, figcaption, blockquote) {
+      text-wrap: pretty;
+    }
+
+    :where(h1, h2, h3, h4, h5, h6, summary, legend, button, a, label, dt, dd, th, [role="tab"], .jp-phrase) {
+      word-break: auto-phrase;
+    }
+    /* iPhone の Safari：JpPhrase.tsx が文節の切れ目に印を入れたあとだけ（:where の中に html の印を入れて、細かさを 0 のままにする） */
+    :where(html.jp-phrase-polyfill body) {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    /*
+      表の見出し（th）だけは break-word にする。anywhere だと、表の列が「1文字の幅」まで縮められてしまい、
+      「回数」が「回／数」のように折れたため（見出しは短いので、文節の長さで列の幅を取っても、はみ出しにくい）。
+    */
+    :where(html.jp-phrase-polyfill th) {
+      overflow-wrap: break-word;
+    }
+
+    :where(pre, code, .jp-text, .jp-text *) {
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+  }
+}

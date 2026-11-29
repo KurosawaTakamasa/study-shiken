@@ -108,7 +108,7 @@ export function MobileMenu({
   }, [open]);
 
   return (
-    <div ref={wrapRef} className="ml-auto sm:hidden">
+    <div ref={wrapRef} className="ml-auto shrink-0 sm:hidden">
       <button
         ref={buttonRef}
         type="button"

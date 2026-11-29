@@ -19,6 +19,8 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 
 import { PWA_THEME_COLOR } from "@study-shiken/ui/pwa";
+import { PullToRefresh } from "@study-shiken/ui/PullToRefresh";
+import { JpPhrase } from "@study-shiken/ui/JpPhrase";
 import { ServiceWorkerRegister } from "@study-shiken/ui/ServiceWorkerRegister";
 
 import { APP_DESCRIPTION, APP_NAME, DISCLAIMER, PORTAL_ORIGIN, PRIVACY_URL, SHORT_NAME, SITE_NAME, SITE_ORIGIN, SITE_PUBLIC, TERMS_URL } from "@/lib/brand";
@@ -71,6 +73,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           オフラインのときに、案内のページ（/offline）を出せるようにするためです（PWA）。
         */}
         <ServiceWorkerRegister />
+        {/* iPhone の Safari で、日本語を文節の切れ目で折り返すための部品（画面には何も出さない。packages/ui/src/JpPhrase.tsx） */}
+        <JpPhrase />
+        {/*
+          スマホで、ページのいちばん上で下へ引っぱって離すと、読み込み直す部品（packages/ui/src/PullToRefresh.tsx。2026-11-30）。
+          ホーム画面に追加したアプリやアプリ内ブラウザには、ブラウザの「引っぱって更新」がないためです。解いている途中なら、先に確認します。
+        */}
+        <PullToRefresh />
         <header className="bg-navy text-white">
           {/* flex-wrap ＝ 入りきらないときは折り返す（スマホ幅で横にはみ出さないように） */}
           <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-5 gap-y-1 px-4 py-2">

@@ -14,6 +14,11 @@
 
 @import "tailwindcss";
 /*
+  スマホの日本語の折り返し（見出し・ボタンが言葉の途中で折れないように。5つのアプリで共通）。
+  中身と理由は packages/ui/src/jp-wrap.css に書いています（2026-11-30。iPhone の Safari でも効くように作り直した）。
+*/
+@import "../../../../packages/ui/src/jp-wrap.css";
+/*
   共通の部品（packages/ui）の中のクラス名も、Tailwind に探させる（MX-4）。
   Tailwind はこのアプリのフォルダの中を自動で探すが、アプリの外（リポジトリの packages/）は探さないため。
 */

@@ -27,6 +27,8 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
+
 import {
   flaggedNumbers,
   isTimeUp,
@@ -180,19 +182,19 @@ export function ExamScreen() {
   }, [phase, examSet]);
 
   /*
-    ③ ページを離れるときの確認（タブを閉じる・再読み込み・別のサイトへ移動）。
-    beforeunload ＝ ページを離れる直前にブラウザが出す合図。preventDefault すると、確認の画面が出ます。
-    （確認の文章はブラウザが決めたものになり、こちらでは変えられません）
+    ③ ページを離れるときの確認（タブを閉じる・再読み込み・別のサイトへ移動・引っぱって更新）。
+    useLeaveGuard（packages/ui/src/leave-guard.ts）が、解答中のあいだだけ「途中です」の印を立てます。
+      - ブラウザの再読み込みボタンなど … beforeunload（ページを離れる直前にブラウザが出す合図）で、ブラウザの確認を出す
+      - スマホで上へ引っぱって更新     … 画面の中の確認ダイアログ（PullToRefresh）に、下の文を出す
+    2026-11-30 までは、ここに beforeunload を直接書いていました。引っぱって更新の確認で「更新する」を選んだあとに、
+    ブラウザの確認まで重ねて出ないよう、beforeunload の扱いは leave-guard.ts の1か所にまとめました。
+    文の中身：解答はこまめに保存している（ゲストはこのブラウザ、ログイン中はサーバー。src/lib/exam-backend.ts）ので、
+    読み込み直しても続きから解けます。残り時間は終了時刻から数えるので、読み込み直すあいだも進みます。
   */
-  useEffect(() => {
-    if (phase !== "ready") return;
-    const onBeforeUnload = (e: BeforeUnloadEvent) => {
-      e.preventDefault();
-      e.returnValue = ""; // 古いブラウザ向けの書き方
-    };
-    window.addEventListener("beforeunload", onBeforeUnload);
-    return () => window.removeEventListener("beforeunload", onBeforeUnload);
-  }, [phase]);
+  useLeaveGuard(
+    phase === "ready",
+    "解答はこまめに保存しているので、読み込み直しても続きから解けます。ただし、読み込み直すあいだも残り時間は進みます。通信の状態によっては、最後に選んだ答えが保存されていないことがあります。",
+  );
 
   /*
     ④ スマホで問題一覧を開いたら、今の問題の番号にフォーカスを移す。

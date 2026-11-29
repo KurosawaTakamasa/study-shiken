@@ -28,6 +28,7 @@ import { useMemo, useState } from "react";
 import { AREAS, findTopic, topicName } from "@study-shiken/joho1-core/topics";
 import { buildQuestion, makeRng, type QuizMode, type QuizQuestion, type Rng } from "@study-shiken/joho1-core/word-quiz";
 import { buildQueue, localToday, MAX_LEVEL, requeue, summarizeProgress } from "@study-shiken/joho1-core/word-review";
+import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
 
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -105,6 +106,13 @@ export function WordTrainer({ words, mode }: { words: StudyWord[]; mode: "cards"
   const [session, setSession] = useState<Session | null>(null);
   const [rng, setRng] = useState<Rng | null>(null);
   const { progress, ready } = useWordProgress();
+
+  /*
+    覚えている途中は、「途中です」の印を立てる（packages/ui/src/leave-guard.ts。2026-11-30）。
+    スマホで上へ引っぱって更新したときは、画面の中の確認ダイアログにこの文を出し、ブラウザの再読み込みでは確認を出します。
+    1枚ごとの記録は localStorage に残っていて消えませんが、今回の回の数と並び（画面の中だけに持つ値）は消えるため、先に知らせます。
+  */
+  useLeaveGuard(session !== null && session.queue.length > 0, "覚えた記録は、答えるたびにこの端末に残しています。読み込み直すと、今回の数（答えた数・覚えた数）と残りの用語の並びが消えて、はじめの画面に戻ります。");
 
   const bySlug = useMemo(() => new Map(words.map((w) => [w.slug, w])), [words]);
   // 範囲に入る用語（重要度の順のまま）

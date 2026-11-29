@@ -81,14 +81,14 @@ export function MobileMenu({ nav }: { nav: { href: string; label: string }[] }) 
   }, [open]);
 
   return (
-    <div ref={wrapRef} className="ml-auto sm:hidden">
+    <div ref={wrapRef} className="ml-auto shrink-0 sm:hidden">
       <button
         ref={buttonRef}
         type="button"
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen(!open)}
-        className="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-md border border-white/50 px-3 text-[15px] font-bold focus-visible:outline-3 focus-visible:outline-white"
+        className="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-md border border-white/50 px-3 text-[15px] font-bold whitespace-nowrap focus-visible:outline-3 focus-visible:outline-white"
       >
         {/* 三本線の印（飾りなので読み上げない）。ボタンの名前は「メニュー」 */}
         <span aria-hidden="true" className="text-lg leading-none">
