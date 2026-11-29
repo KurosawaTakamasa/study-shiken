@@ -5,7 +5,7 @@
       "id": "j1-mock-01",
       "mode": "mock",
       "number": 1,
-      "title": "【見本】模擬試験 第1回",
+      "title": "模擬試験 第1回",
       "minutes": 60,
       "topic": null,
       "sections": [
@@ -47,14 +47,13 @@
             "j1-0108"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-mock-02",
       "mode": "mock",
       "number": 2,
-      "title": "【見本】模擬試験 第2回",
+      "title": "模擬試験 第2回",
       "minutes": 60,
       "topic": null,
       "sections": [
@@ -96,14 +95,13 @@
             "j1-0208"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-P01-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】P01 の練習 第1回",
+      "title": "P01 の練習 第1回",
       "minutes": null,
       "topic": "P01",
       "sections": [
@@ -114,14 +112,13 @@
             "j1-0301"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-A02-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】A02 の練習 第1回",
+      "title": "A02 の練習 第1回",
       "minutes": null,
       "topic": "A02",
       "sections": [
@@ -132,14 +129,13 @@
             "j1-0302"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-A01-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】A01 の練習 第1回",
+      "title": "A01 の練習 第1回",
       "minutes": null,
       "topic": "A01",
       "sections": [
@@ -150,14 +146,13 @@
             "j1-0303"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-P04-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】P04 の練習 第1回",
+      "title": "P04 の練習 第1回",
       "minutes": null,
       "topic": "P04",
       "sections": [
@@ -168,14 +163,13 @@
             "j1-0304"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-P02-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】P02 の練習 第1回",
+      "title": "P02 の練習 第1回",
       "minutes": null,
       "topic": "P02",
       "sections": [
@@ -186,14 +180,13 @@
             "j1-0305"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-P03-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】P03 の練習 第1回",
+      "title": "P03 の練習 第1回",
       "minutes": null,
       "topic": "P03",
       "sections": [
@@ -204,14 +197,13 @@
             "j1-0306"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-M01-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】M01 の練習 第1回",
+      "title": "M01 の練習 第1回",
       "minutes": null,
       "topic": "M01",
       "sections": [
@@ -222,14 +214,13 @@
             "j1-0307"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-P05-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】P05 の練習 第1回",
+      "title": "P05 の練習 第1回",
       "minutes": null,
       "topic": "P05",
       "sections": [
@@ -240,14 +231,13 @@
             "j1-0308"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-A06-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】A06 の練習 第1回",
+      "title": "A06 の練習 第1回",
       "minutes": null,
       "topic": "A06",
       "sections": [
@@ -258,14 +248,13 @@
             "j1-0309"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-A04-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】A04 の練習 第1回",
+      "title": "A04 の練習 第1回",
       "minutes": null,
       "topic": "A04",
       "sections": [
@@ -276,14 +265,13 @@
             "j1-0310"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-C01-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】C01 の練習 第1回",
+      "title": "C01 の練習 第1回",
       "minutes": null,
       "topic": "C01",
       "sections": [
@@ -294,14 +282,13 @@
             "j1-0311"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-P07-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】P07 の練習 第1回",
+      "title": "P07 の練習 第1回",
       "minutes": null,
       "topic": "P07",
       "sections": [
@@ -312,14 +299,13 @@
             "j1-0312"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-A03-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】A03 の練習 第1回",
+      "title": "A03 の練習 第1回",
       "minutes": null,
       "topic": "A03",
       "sections": [
@@ -330,14 +316,13 @@
             "j1-0313"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-M02-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】M02 の練習 第1回",
+      "title": "M02 の練習 第1回",
       "minutes": null,
       "topic": "M02",
       "sections": [
@@ -348,14 +333,13 @@
             "j1-0314"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-P06-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】P06 の練習 第1回",
+      "title": "P06 の練習 第1回",
       "minutes": null,
       "topic": "P06",
       "sections": [
@@ -366,14 +350,13 @@
             "j1-0315"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-M04-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】M04 の練習 第1回",
+      "title": "M04 の練習 第1回",
       "minutes": null,
       "topic": "M04",
       "sections": [
@@ -384,14 +367,13 @@
             "j1-0316"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-P09-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】P09 の練習 第1回",
+      "title": "P09 の練習 第1回",
       "minutes": null,
       "topic": "P09",
       "sections": [
@@ -402,14 +384,13 @@
             "j1-0317"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-N01-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】N01 の練習 第1回",
+      "title": "N01 の練習 第1回",
       "minutes": null,
       "topic": "N01",
       "sections": [
@@ -420,14 +401,13 @@
             "j1-0318"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-P10-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】P10 の練習 第1回",
+      "title": "P10 の練習 第1回",
       "minutes": null,
       "topic": "P10",
       "sections": [
@@ -438,14 +418,13 @@
             "j1-0319"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-S08-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】S08 の練習 第1回",
+      "title": "S08 の練習 第1回",
       "minutes": null,
       "topic": "S08",
       "sections": [
@@ -456,14 +435,13 @@
             "j1-0320"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-C02-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】C02 の練習 第1回",
+      "title": "C02 の練習 第1回",
       "minutes": null,
       "topic": "C02",
       "sections": [
@@ -475,14 +453,13 @@
             "j1-0321"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-C03-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】C03 の練習 第1回",
+      "title": "C03 の練習 第1回",
       "minutes": null,
       "topic": "C03",
       "sections": [
@@ -494,14 +471,13 @@
             "j1-0322"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-C04-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】C04 の練習 第1回",
+      "title": "C04 の練習 第1回",
       "minutes": null,
       "topic": "C04",
       "sections": [
@@ -513,14 +489,13 @@
             "j1-0323"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-A05-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】A05 の練習 第1回",
+      "title": "A05 の練習 第1回",
       "minutes": null,
       "topic": "A05",
       "sections": [
@@ -532,14 +507,13 @@
             "j1-0338"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-M03-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】M03 の練習 第1回",
+      "title": "M03 の練習 第1回",
       "minutes": null,
       "topic": "M03",
       "sections": [
@@ -550,14 +524,13 @@
             "j1-0325"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-A07-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】A07 の練習 第1回",
+      "title": "A07 の練習 第1回",
       "minutes": null,
       "topic": "A07",
       "sections": [
@@ -569,14 +542,13 @@
             "j1-0326"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-A10-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】A10 の練習 第1回",
+      "title": "A10 の練習 第1回",
       "minutes": null,
       "topic": "A10",
       "sections": [
@@ -587,14 +559,13 @@
             "j1-0327"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-A08-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】A08 の練習 第1回",
+      "title": "A08 の練習 第1回",
       "minutes": null,
       "topic": "A08",
       "sections": [
@@ -607,14 +578,13 @@
             "j1-0328"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-P15-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】P15 の練習 第1回",
+      "title": "P15 の練習 第1回",
       "minutes": null,
       "topic": "P15",
       "sections": [
@@ -625,14 +595,13 @@
             "j1-0329"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-P14-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】P14 の練習 第1回",
+      "title": "P14 の練習 第1回",
       "minutes": null,
       "topic": "P14",
       "sections": [
@@ -643,14 +612,13 @@
             "j1-0330"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-A09-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】A09 の練習 第1回",
+      "title": "A09 の練習 第1回",
       "minutes": null,
       "topic": "A09",
       "sections": [
@@ -661,14 +629,13 @@
             "j1-0337"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-D01-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】D01 の練習 第1回",
+      "title": "D01 の練習 第1回",
       "minutes": null,
       "topic": "D01",
       "sections": [
@@ -680,14 +647,13 @@
             "j1-0331"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-S01-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】S01 の練習 第1回",
+      "title": "S01 の練習 第1回",
       "minutes": null,
       "topic": "S01",
       "sections": [
@@ -698,14 +664,13 @@
             "j1-0002"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-S02-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】S02 の練習 第1回",
+      "title": "S02 の練習 第1回",
       "minutes": null,
       "topic": "S02",
       "sections": [
@@ -717,14 +682,13 @@
             "j1-0332"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-S07-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】S07 の練習 第1回",
+      "title": "S07 の練習 第1回",
       "minutes": null,
       "topic": "S07",
       "sections": [
@@ -735,14 +699,13 @@
             "j1-0201"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-D08-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】D08 の練習 第1回",
+      "title": "D08 の練習 第1回",
       "minutes": null,
       "topic": "D08",
       "sections": [
@@ -754,14 +717,13 @@
             "j1-0339"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-S12-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】S12 の練習 第1回",
+      "title": "S12 の練習 第1回",
       "minutes": null,
       "topic": "S12",
       "sections": [
@@ -772,14 +734,13 @@
             "j1-0340"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-N03-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】N03 の練習 第1回",
+      "title": "N03 の練習 第1回",
       "minutes": null,
       "topic": "N03",
       "sections": [
@@ -790,14 +751,13 @@
             "j1-0334"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-C06-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】C06 の練習 第1回",
+      "title": "C06 の練習 第1回",
       "minutes": null,
       "topic": "C06",
       "sections": [
@@ -808,14 +768,13 @@
             "j1-0335"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-D04-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】D04 の練習 第1回",
+      "title": "D04 の練習 第1回",
       "minutes": null,
       "topic": "D04",
       "sections": [
@@ -826,14 +785,13 @@
             "j1-0102"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-M05-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】M05 の練習 第1回",
+      "title": "M05 の練習 第1回",
       "minutes": null,
       "topic": "M05",
       "sections": [
@@ -844,14 +802,13 @@
             "j1-0336"
           ]
         }
-      ],
-      "draft": true
+      ]
     },
     {
       "id": "j1-t-D13-01",
       "mode": "topic",
       "number": 1,
-      "title": "【見本】D13 の練習 第1回",
+      "title": "D13 の練習 第1回",
       "minutes": null,
       "topic": "D13",
       "sections": [
@@ -862,8 +819,7 @@
             "j1-0333"
           ]
         }
-      ],
-      "draft": true
+      ]
     }
   ]
 }

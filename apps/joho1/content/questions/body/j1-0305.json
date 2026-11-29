@@ -1,7 +1,7 @@
 {
   "id": "j1-0305",
   "exam": "joho1",
-  "status": "draft",
+  "status": "reviewed",
   "kind": "shomon",
   "slot": "1",
   "title": "代入で2つの値を入れ替える",

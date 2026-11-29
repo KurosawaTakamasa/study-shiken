@@ -1,7 +1,7 @@
 {
   "id": "j1-0321",
   "exam": "joho1",
-  "status": "draft",
+  "status": "reviewed",
   "kind": "shomon",
   "slot": "1",
   "title": "時刻を2進数で表すのに必要なビット数",

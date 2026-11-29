@@ -1,7 +1,7 @@
 {
   "id": "j1-0323",
   "exam": "joho1",
-  "status": "draft",
+  "status": "reviewed",
   "kind": "shomon",
   "slot": "1",
   "title": "参加できる日をビットの論理演算で求める",

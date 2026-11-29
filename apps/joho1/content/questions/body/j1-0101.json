@@ -1,7 +1,7 @@
 {
   "id": "j1-0101",
   "exam": "joho1",
-  "status": "draft",
+  "status": "reviewed",
   "kind": "shomon",
   "slot": "1",
   "title": "二要素認証の組合せ",

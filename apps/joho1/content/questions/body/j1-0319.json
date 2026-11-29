@@ -1,7 +1,7 @@
 {
   "id": "j1-0319",
   "exam": "joho1",
-  "status": "draft",
+  "status": "reviewed",
   "kind": "shomon",
   "slot": "1",
   "title": "表示する で科目と点数を表示する",

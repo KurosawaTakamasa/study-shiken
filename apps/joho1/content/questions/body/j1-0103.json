@@ -1,7 +1,7 @@
 {
   "id": "j1-0103",
   "exam": "joho1",
-  "status": "draft",
+  "status": "reviewed",
   "kind": "shomon",
   "slot": "1",
   "title": "論理演算で1桁の2進数を足す",

@@ -1,7 +1,7 @@
 {
   "id": "j1-0207",
   "exam": "joho1",
-  "status": "draft",
+  "status": "reviewed",
   "kind": "daimon",
   "slot": "3",
   "title": "図書の貸出記録を，組ごと・人ごとに数える",

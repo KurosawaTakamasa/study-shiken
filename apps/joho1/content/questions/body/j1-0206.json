@@ -1,7 +1,7 @@
 {
   "id": "j1-0206",
   "exam": "joho1",
-  "status": "draft",
+  "status": "reviewed",
   "kind": "daimon",
   "slot": "2B",
   "title": "文化祭の受付の待ち時間をシミュレーションする",

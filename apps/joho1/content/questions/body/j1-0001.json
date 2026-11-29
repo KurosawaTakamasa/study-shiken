@@ -1,7 +1,7 @@
 {
   "id": "j1-0001",
   "exam": "joho1",
-  "status": "draft",
+  "status": "reviewed",
   "kind": "daimon",
   "slot": "3",
   "title": "歩数の記録で、前の日より増えた日を数える",

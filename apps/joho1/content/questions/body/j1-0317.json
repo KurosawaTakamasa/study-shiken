@@ -1,7 +1,7 @@
 {
   "id": "j1-0317",
   "exam": "joho1",
-  "status": "draft",
+  "status": "reviewed",
   "kind": "shomon",
   "slot": "1",
   "title": "小テストの平均を小数第1位まで表示する",

@@ -1,7 +1,7 @@
 {
   "id": "j1-0325",
   "exam": "joho1",
-  "status": "draft",
+  "status": "reviewed",
   "kind": "shomon",
   "slot": "1",
   "title": "乱数で天気の確率を作る",

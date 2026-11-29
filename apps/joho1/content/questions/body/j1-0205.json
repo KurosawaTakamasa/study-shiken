@@ -1,7 +1,7 @@
 {
   "id": "j1-0205",
   "exam": "joho1",
-  "status": "draft",
+  "status": "reviewed",
   "kind": "daimon",
   "slot": "2A",
   "title": "購買部の予約システムとデータベース",

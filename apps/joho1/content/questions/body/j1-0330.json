@@ -1,7 +1,7 @@
 {
   "id": "j1-0330",
   "exam": "joho1",
-  "status": "draft",
+  "status": "reviewed",
   "kind": "shomon",
   "slot": "1",
   "title": "配列を使ってアンケートの票を数える",

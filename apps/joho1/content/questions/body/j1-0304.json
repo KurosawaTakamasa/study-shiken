@@ -1,7 +1,7 @@
 {
   "id": "j1-0304",
   "exam": "joho1",
-  "status": "draft",
+  "status": "reviewed",
   "kind": "shomon",
   "slot": "1",
   "title": "得点から評価を決める条件分岐",

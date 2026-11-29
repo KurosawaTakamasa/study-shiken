@@ -1,7 +1,7 @@
 {
   "id": "j1-0329",
   "exam": "joho1",
-  "status": "draft",
+  "status": "reviewed",
   "kind": "shomon",
   "slot": "1",
   "title": "硬貨の枚数を貪欲法で求める",
