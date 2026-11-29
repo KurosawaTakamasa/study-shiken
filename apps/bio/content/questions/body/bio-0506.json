@@ -1,0 +1,35 @@
+{
+  "id": "bio-0506",
+  "exam": "bio",
+  "subject": "kiso",
+  "field": 5,
+  "lec": "5-1",
+  "style": "short",
+  "status": "draft",
+  "topic": "陽生植物と陰生植物の例",
+  "parts": [
+    {
+      "no": 1,
+      "skill": "knowledge",
+      "stem": [
+        {
+          "t": "p",
+          "text": "弱い光の場所でも生育できる陰生植物として適当なものを，次の①〜⑥のうちから二つ選べ。ただし，解答の順序は問わない。"
+        }
+      ],
+      "choices": {
+        "t": "list",
+        "items": [
+          "ススキ",
+          "ベニシダ",
+          "タンポポ",
+          "アカマツ",
+          "ドクダミ",
+          "コナラ"
+        ]
+      },
+      "marks": 2,
+      "unordered": true
+    }
+  ]
+}

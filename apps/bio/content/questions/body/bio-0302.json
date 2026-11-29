@@ -1,0 +1,35 @@
+{
+  "id": "bio-0302",
+  "exam": "bio",
+  "subject": "kiso",
+  "field": 3,
+  "lec": "3-1",
+  "style": "short",
+  "status": "draft",
+  "topic": "肺循環・体循環と動脈血が流れる場所",
+  "parts": [
+    {
+      "no": 1,
+      "skill": "knowledge",
+      "stem": [
+        {
+          "t": "p",
+          "text": "ヒトの心臓と血管のうち，酸素を多く含む血液（動脈血）が流れているものを，次の①〜⑥のうちから二つ選べ。ただし，解答の順序は問わない。"
+        }
+      ],
+      "choices": {
+        "t": "list",
+        "items": [
+          "大静脈",
+          "右心室",
+          "肺静脈",
+          "肺動脈",
+          "右心房",
+          "大動脈"
+        ]
+      },
+      "marks": 2,
+      "unordered": true
+    }
+  ]
+}
