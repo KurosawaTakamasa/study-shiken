@@ -335,6 +335,748 @@
       ],
       "maxPoints": 28,
       "markCount": 9
+    },
+    {
+      "id": "bio-kiso-c2-01",
+      "mode": "chapter",
+      "subject": "kiso",
+      "number": 1,
+      "chapter": 2,
+      "title": "第2章 遺伝子とその働き 練習 第1回",
+      "minutes": null,
+      "sections": [
+        {
+          "title": "",
+          "entries": [
+            {
+              "label": "1",
+              "questionId": "bio-0201"
+            },
+            {
+              "label": "2",
+              "questionId": "bio-0202"
+            },
+            {
+              "label": "3",
+              "questionId": "bio-0203"
+            },
+            {
+              "label": "4",
+              "questionId": "bio-0204"
+            },
+            {
+              "label": "5",
+              "questionId": "bio-0205"
+            },
+            {
+              "label": "6",
+              "questionId": "bio-0206"
+            },
+            {
+              "label": "7",
+              "questionId": "bio-0207"
+            },
+            {
+              "label": "8",
+              "questionId": "bio-0208"
+            },
+            {
+              "label": "9",
+              "questionId": "bio-0209"
+            }
+          ]
+        }
+      ],
+      "maxPoints": 30,
+      "markCount": 10
+    },
+    {
+      "id": "bio-kiso-c2-02",
+      "mode": "chapter",
+      "subject": "kiso",
+      "number": 2,
+      "chapter": 2,
+      "title": "第2章 遺伝子とその働き 練習 第2回",
+      "minutes": null,
+      "sections": [
+        {
+          "title": "",
+          "entries": [
+            {
+              "label": "1",
+              "questionId": "bio-0210"
+            },
+            {
+              "label": "2",
+              "questionId": "bio-0211"
+            },
+            {
+              "label": "3",
+              "questionId": "bio-0212"
+            },
+            {
+              "label": "4",
+              "questionId": "bio-0213"
+            },
+            {
+              "label": "5",
+              "questionId": "bio-0214"
+            },
+            {
+              "label": "6",
+              "questionId": "bio-0215"
+            }
+          ]
+        }
+      ],
+      "maxPoints": 27,
+      "markCount": 9
+    },
+    {
+      "id": "bio-kiso-c2-03",
+      "mode": "chapter",
+      "subject": "kiso",
+      "number": 3,
+      "chapter": 2,
+      "title": "第2章 遺伝子とその働き 練習 第3回",
+      "minutes": null,
+      "sections": [
+        {
+          "title": "",
+          "entries": [
+            {
+              "label": "1",
+              "questionId": "bio-0216"
+            },
+            {
+              "label": "2",
+              "questionId": "bio-0217"
+            },
+            {
+              "label": "3",
+              "questionId": "bio-0218"
+            },
+            {
+              "label": "4",
+              "questionId": "bio-0219"
+            }
+          ]
+        }
+      ],
+      "maxPoints": 27,
+      "markCount": 9
+    },
+    {
+      "id": "bio-kiso-c2-04",
+      "mode": "chapter",
+      "subject": "kiso",
+      "number": 4,
+      "chapter": 2,
+      "title": "第2章 遺伝子とその働き 練習 第4回",
+      "minutes": null,
+      "sections": [
+        {
+          "title": "",
+          "entries": [
+            {
+              "label": "1",
+              "questionId": "bio-0220"
+            },
+            {
+              "label": "2",
+              "questionId": "bio-0902"
+            },
+            {
+              "label": "3",
+              "questionId": "bio-0912"
+            }
+          ]
+        }
+      ],
+      "maxPoints": 24,
+      "markCount": 8
+    },
+    {
+      "id": "bio-kiso-c3-01",
+      "mode": "chapter",
+      "subject": "kiso",
+      "number": 1,
+      "chapter": 3,
+      "title": "第3章 ヒトの体の調節 練習 第1回",
+      "minutes": null,
+      "sections": [
+        {
+          "title": "",
+          "entries": [
+            {
+              "label": "1",
+              "questionId": "bio-0301"
+            },
+            {
+              "label": "2",
+              "questionId": "bio-0302"
+            },
+            {
+              "label": "3",
+              "questionId": "bio-0303"
+            },
+            {
+              "label": "4",
+              "questionId": "bio-0304"
+            },
+            {
+              "label": "5",
+              "questionId": "bio-0305"
+            },
+            {
+              "label": "6",
+              "questionId": "bio-0306"
+            },
+            {
+              "label": "7",
+              "questionId": "bio-0307"
+            },
+            {
+              "label": "8",
+              "questionId": "bio-0308"
+            }
+          ]
+        }
+      ],
+      "maxPoints": 30,
+      "markCount": 10
+    },
+    {
+      "id": "bio-kiso-c3-02",
+      "mode": "chapter",
+      "subject": "kiso",
+      "number": 2,
+      "chapter": 3,
+      "title": "第3章 ヒトの体の調節 練習 第2回",
+      "minutes": null,
+      "sections": [
+        {
+          "title": "",
+          "entries": [
+            {
+              "label": "1",
+              "questionId": "bio-0309"
+            },
+            {
+              "label": "2",
+              "questionId": "bio-0310"
+            },
+            {
+              "label": "3",
+              "questionId": "bio-0311"
+            },
+            {
+              "label": "4",
+              "questionId": "bio-0312"
+            },
+            {
+              "label": "5",
+              "questionId": "bio-0313"
+            },
+            {
+              "label": "6",
+              "questionId": "bio-0314"
+            },
+            {
+              "label": "7",
+              "questionId": "bio-0315"
+            },
+            {
+              "label": "8",
+              "questionId": "bio-0316"
+            },
+            {
+              "label": "9",
+              "questionId": "bio-0317"
+            },
+            {
+              "label": "10",
+              "questionId": "bio-0318"
+            }
+          ]
+        }
+      ],
+      "maxPoints": 30,
+      "markCount": 10
+    },
+    {
+      "id": "bio-kiso-c3-03",
+      "mode": "chapter",
+      "subject": "kiso",
+      "number": 3,
+      "chapter": 3,
+      "title": "第3章 ヒトの体の調節 練習 第3回",
+      "minutes": null,
+      "sections": [
+        {
+          "title": "",
+          "entries": [
+            {
+              "label": "1",
+              "questionId": "bio-0319"
+            },
+            {
+              "label": "2",
+              "questionId": "bio-0320"
+            },
+            {
+              "label": "3",
+              "questionId": "bio-0903"
+            },
+            {
+              "label": "4",
+              "questionId": "bio-0913"
+            }
+          ]
+        }
+      ],
+      "maxPoints": 27,
+      "markCount": 9
+    },
+    {
+      "id": "bio-kiso-c4-01",
+      "mode": "chapter",
+      "subject": "kiso",
+      "number": 1,
+      "chapter": 4,
+      "title": "第4章 免疫 練習 第1回",
+      "minutes": null,
+      "sections": [
+        {
+          "title": "",
+          "entries": [
+            {
+              "label": "1",
+              "questionId": "bio-0401"
+            },
+            {
+              "label": "2",
+              "questionId": "bio-0402"
+            },
+            {
+              "label": "3",
+              "questionId": "bio-0403"
+            },
+            {
+              "label": "4",
+              "questionId": "bio-0404"
+            },
+            {
+              "label": "5",
+              "questionId": "bio-0405"
+            },
+            {
+              "label": "6",
+              "questionId": "bio-0406"
+            },
+            {
+              "label": "7",
+              "questionId": "bio-0407"
+            },
+            {
+              "label": "8",
+              "questionId": "bio-0408"
+            }
+          ]
+        }
+      ],
+      "maxPoints": 30,
+      "markCount": 10
+    },
+    {
+      "id": "bio-kiso-c4-02",
+      "mode": "chapter",
+      "subject": "kiso",
+      "number": 2,
+      "chapter": 4,
+      "title": "第4章 免疫 練習 第2回",
+      "minutes": null,
+      "sections": [
+        {
+          "title": "",
+          "entries": [
+            {
+              "label": "1",
+              "questionId": "bio-0409"
+            },
+            {
+              "label": "2",
+              "questionId": "bio-0410"
+            },
+            {
+              "label": "3",
+              "questionId": "bio-0411"
+            },
+            {
+              "label": "4",
+              "questionId": "bio-0412"
+            },
+            {
+              "label": "5",
+              "questionId": "bio-0413"
+            },
+            {
+              "label": "6",
+              "questionId": "bio-0414"
+            },
+            {
+              "label": "7",
+              "questionId": "bio-0415"
+            },
+            {
+              "label": "8",
+              "questionId": "bio-0416"
+            },
+            {
+              "label": "9",
+              "questionId": "bio-0417"
+            },
+            {
+              "label": "10",
+              "questionId": "bio-0418"
+            }
+          ]
+        }
+      ],
+      "maxPoints": 30,
+      "markCount": 10
+    },
+    {
+      "id": "bio-kiso-c4-03",
+      "mode": "chapter",
+      "subject": "kiso",
+      "number": 3,
+      "chapter": 4,
+      "title": "第4章 免疫 練習 第3回",
+      "minutes": null,
+      "sections": [
+        {
+          "title": "",
+          "entries": [
+            {
+              "label": "1",
+              "questionId": "bio-0419"
+            },
+            {
+              "label": "2",
+              "questionId": "bio-0420"
+            },
+            {
+              "label": "3",
+              "questionId": "bio-0904"
+            },
+            {
+              "label": "4",
+              "questionId": "bio-0914"
+            }
+          ]
+        }
+      ],
+      "maxPoints": 27,
+      "markCount": 9
+    },
+    {
+      "id": "bio-kiso-c5-01",
+      "mode": "chapter",
+      "subject": "kiso",
+      "number": 1,
+      "chapter": 5,
+      "title": "第5章 植生と遷移 練習 第1回",
+      "minutes": null,
+      "sections": [
+        {
+          "title": "",
+          "entries": [
+            {
+              "label": "1",
+              "questionId": "bio-0501"
+            },
+            {
+              "label": "2",
+              "questionId": "bio-0502"
+            },
+            {
+              "label": "3",
+              "questionId": "bio-0503"
+            },
+            {
+              "label": "4",
+              "questionId": "bio-0504"
+            },
+            {
+              "label": "5",
+              "questionId": "bio-0505"
+            },
+            {
+              "label": "6",
+              "questionId": "bio-0506"
+            }
+          ]
+        }
+      ],
+      "maxPoints": 27,
+      "markCount": 9
+    },
+    {
+      "id": "bio-kiso-c5-02",
+      "mode": "chapter",
+      "subject": "kiso",
+      "number": 2,
+      "chapter": 5,
+      "title": "第5章 植生と遷移 練習 第2回",
+      "minutes": null,
+      "sections": [
+        {
+          "title": "",
+          "entries": [
+            {
+              "label": "1",
+              "questionId": "bio-0507"
+            },
+            {
+              "label": "2",
+              "questionId": "bio-0508"
+            },
+            {
+              "label": "3",
+              "questionId": "bio-0509"
+            },
+            {
+              "label": "4",
+              "questionId": "bio-0510"
+            },
+            {
+              "label": "5",
+              "questionId": "bio-0511"
+            },
+            {
+              "label": "6",
+              "questionId": "bio-0512"
+            },
+            {
+              "label": "7",
+              "questionId": "bio-0513"
+            },
+            {
+              "label": "8",
+              "questionId": "bio-0514"
+            }
+          ]
+        }
+      ],
+      "maxPoints": 30,
+      "markCount": 10
+    },
+    {
+      "id": "bio-kiso-c5-03",
+      "mode": "chapter",
+      "subject": "kiso",
+      "number": 3,
+      "chapter": 5,
+      "title": "第5章 植生と遷移 練習 第3回",
+      "minutes": null,
+      "sections": [
+        {
+          "title": "",
+          "entries": [
+            {
+              "label": "1",
+              "questionId": "bio-0515"
+            },
+            {
+              "label": "2",
+              "questionId": "bio-0516"
+            },
+            {
+              "label": "3",
+              "questionId": "bio-0517"
+            },
+            {
+              "label": "4",
+              "questionId": "bio-0518"
+            },
+            {
+              "label": "5",
+              "questionId": "bio-0519"
+            },
+            {
+              "label": "6",
+              "questionId": "bio-0520"
+            },
+            {
+              "label": "7",
+              "questionId": "bio-0905"
+            }
+          ]
+        }
+      ],
+      "maxPoints": 30,
+      "markCount": 10
+    },
+    {
+      "id": "bio-kiso-c6-01",
+      "mode": "chapter",
+      "subject": "kiso",
+      "number": 1,
+      "chapter": 6,
+      "title": "第6章 生態系とその保全 練習 第1回",
+      "minutes": null,
+      "sections": [
+        {
+          "title": "",
+          "entries": [
+            {
+              "label": "1",
+              "questionId": "bio-0601"
+            },
+            {
+              "label": "2",
+              "questionId": "bio-0602"
+            },
+            {
+              "label": "3",
+              "questionId": "bio-0603"
+            },
+            {
+              "label": "4",
+              "questionId": "bio-0604"
+            },
+            {
+              "label": "5",
+              "questionId": "bio-0605"
+            },
+            {
+              "label": "6",
+              "questionId": "bio-0606"
+            },
+            {
+              "label": "7",
+              "questionId": "bio-0607"
+            }
+          ]
+        }
+      ],
+      "maxPoints": 30,
+      "markCount": 10
+    },
+    {
+      "id": "bio-kiso-c6-02",
+      "mode": "chapter",
+      "subject": "kiso",
+      "number": 2,
+      "chapter": 6,
+      "title": "第6章 生態系とその保全 練習 第2回",
+      "minutes": null,
+      "sections": [
+        {
+          "title": "",
+          "entries": [
+            {
+              "label": "1",
+              "questionId": "bio-0608"
+            },
+            {
+              "label": "2",
+              "questionId": "bio-0609"
+            },
+            {
+              "label": "3",
+              "questionId": "bio-0610"
+            },
+            {
+              "label": "4",
+              "questionId": "bio-0611"
+            },
+            {
+              "label": "5",
+              "questionId": "bio-0612"
+            }
+          ]
+        }
+      ],
+      "maxPoints": 27,
+      "markCount": 9
+    },
+    {
+      "id": "bio-kiso-c6-03",
+      "mode": "chapter",
+      "subject": "kiso",
+      "number": 3,
+      "chapter": 6,
+      "title": "第6章 生態系とその保全 練習 第3回",
+      "minutes": null,
+      "sections": [
+        {
+          "title": "",
+          "entries": [
+            {
+              "label": "1",
+              "questionId": "bio-0613"
+            },
+            {
+              "label": "2",
+              "questionId": "bio-0614"
+            },
+            {
+              "label": "3",
+              "questionId": "bio-0615"
+            },
+            {
+              "label": "4",
+              "questionId": "bio-0616"
+            },
+            {
+              "label": "5",
+              "questionId": "bio-0617"
+            }
+          ]
+        }
+      ],
+      "maxPoints": 30,
+      "markCount": 10
+    },
+    {
+      "id": "bio-kiso-c6-04",
+      "mode": "chapter",
+      "subject": "kiso",
+      "number": 4,
+      "chapter": 6,
+      "title": "第6章 生態系とその保全 練習 第4回",
+      "minutes": null,
+      "sections": [
+        {
+          "title": "",
+          "entries": [
+            {
+              "label": "1",
+              "questionId": "bio-0618"
+            },
+            {
+              "label": "2",
+              "questionId": "bio-0619"
+            },
+            {
+              "label": "3",
+              "questionId": "bio-0620"
+            },
+            {
+              "label": "4",
+              "questionId": "bio-0906"
+            },
+            {
+              "label": "5",
+              "questionId": "bio-0916"
+            }
+          ]
+        }
+      ],
+      "maxPoints": 29,
+      "markCount": 9
     }
   ]
 }
