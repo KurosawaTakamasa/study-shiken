@@ -70,7 +70,15 @@ export async function submitGuestExam(setId: unknown, answers: unknown): Promise
   const questions = set.questionIds.map((id) => {
     const body = loadBody(id);
     const key = loadKey(id);
-    return { id, domain: body.domain, choiceCount: body.choices.length, answer: key.answer, explanation: key.explanation, choiceNotes: key.choiceNotes };
+    return {
+      id,
+      domain: body.domain,
+      choiceCount: body.choices.length,
+      answer: key.answer,
+      explanation: key.explanation,
+      expl: key.expl, // 読みやすい形の解説（ある問題だけ）
+      choiceNotes: key.choiceNotes,
+    };
   });
   const parsed = parseAnswerMap(answers, questions);
   return { ok: true, ...gradeSet(questions, parsed) };

@@ -13,6 +13,7 @@
 */
 
 import { DOMAINS } from "./domains";
+import { explBlocksOf, type ExplBlock } from "./explanation";
 import { LABELS, type DomainId, type Label } from "./types";
 
 /**
@@ -118,6 +119,8 @@ export type GradedItem = {
   selected: Label[];
   answer: Label[];
   explanation: string;
+  /** 画面に出す解説の部品（expl がない問題は、explanation を1つの段落にしたもの。explBlocksOf） */
+  expl: ExplBlock[];
   choiceNotes: [Label, string][];
 };
 
@@ -137,6 +140,7 @@ export function gradeSet(
     domain: DomainId;
     answer: Label[];
     explanation: string;
+    expl?: ExplBlock[];
     choiceNotes?: [Label, string][];
   }[],
   answers: AnswerMap,
@@ -149,6 +153,7 @@ export function gradeSet(
       selected,
       answer: q.answer,
       explanation: q.explanation,
+      expl: explBlocksOf(q),
       choiceNotes: q.choiceNotes ?? [],
     };
   });

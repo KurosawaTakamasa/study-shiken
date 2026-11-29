@@ -11,6 +11,8 @@
   ブラウザに届いたデータは、開発者ツールでだれでも見られるので、解く前に正解が分かってしまいます。
 */
 
+import type { ExplBlock } from "./explanation";
+
 /** 選択肢の記号（本番の AWS の試験と同じ A〜E。choices の並び順） */
 export const LABELS = ["A", "B", "C", "D", "E"] as const;
 /** 選択肢の記号の型 */
@@ -40,6 +42,11 @@ export type QuestionKey = {
   id: string;
   answer: Label[];
   explanation: string;
+  /*
+    読みやすい形の解説（2026-11-29）。見出し・箇条書き・表・図の部品の並び（./explanation.ts）。
+    あれば画面はこちらを出し、なければ explanation を1つの段落として出す。
+  */
+  expl?: ExplBlock[];
   choiceNotes?: [Label, string][]; // 選択肢ごとの解説（ある問題だけ）
   /*
     よく似た問題の ID（2026-11-28。別ファイルの35問をブラッシュアップしたときに記録）。

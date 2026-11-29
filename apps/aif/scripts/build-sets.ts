@@ -29,6 +29,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { overlapMap } from "@study-shiken/aif-core/exam-plan";
+import { checkExpl } from "@study-shiken/aif-core/explanation";
 import { buildSets, validateSets, type AifSet } from "@study-shiken/aif-core/sets";
 import type { DomainId, QuestionBody, QuestionKey } from "@study-shiken/aif-core/types";
 
@@ -39,7 +40,7 @@ export const POOL_FILE = path.join(ROOT, "..", "fe", "amplify", "functions", "_l
 
 /** Lambda に同梱する1問分（画面に出す部分と、正解・解説） */
 export type PoolQuestion = Pick<QuestionBody, "id" | "domain" | "topic" | "question" | "choices" | "answerCount"> &
-  Pick<QuestionKey, "answer" | "explanation"> & { choiceNotes: NonNullable<QuestionKey["choiceNotes"]> };
+  Pick<QuestionKey, "answer" | "explanation" | "expl"> & { choiceNotes: NonNullable<QuestionKey["choiceNotes"]> };
 
 /** Lambda に同梱するファイルの中身 */
 export type PoolFile = { note: string; sets: AifSet[]; questions: Record<string, PoolQuestion> };
@@ -81,6 +82,11 @@ export function buildFiles(): { setsJson: string; poolJson: string; errors: stri
     existing,
   );
   const errors = validateSets(sets, usableMap);
+  // 読みやすい形の解説（expl）の形を確かめる。崩れた表などが Lambda に同梱されて、本番の画面に出ないようにするため
+  for (const b of usable) {
+    const k = keys.get(b.id)!;
+    if (k.expl !== undefined) errors.push(...checkExpl(k.expl).map((e) => `${b.id}：${e}`));
+  }
 
   const questions: Record<string, PoolQuestion> = {};
   for (const b of usable) {
@@ -96,6 +102,8 @@ export function buildFiles(): { setsJson: string; poolJson: string; errors: stri
       answerCount: b.answerCount,
       answer: k.answer,
       explanation: k.explanation,
+      // 読みやすい形の解説は、ある問題だけ入れる（ない問題は、画面が explanation を段落にして出す）
+      ...(k.expl ? { expl: k.expl } : {}),
       choiceNotes: k.choiceNotes ?? [],
     };
   }

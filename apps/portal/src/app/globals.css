@@ -50,3 +50,18 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
+
+/*
+  押せる部品にマウスを乗せたとき、マウスの形を「指」（pointer）にする（2026-11-29 開発者の依頼）。
+  Tailwind CSS v4 は、ボタン（<button>）のマウスの形を、ブラウザの決まりどおりの矢印（default）にしています。
+  このサイトでは、問題の選択肢などもボタンで作っているので、そのままだと「押せる」ことが分かりにくいため、
+  Tailwind の公式の説明にある書き方で、押せるものを指の形に戻します。
+  押せないボタン（disabled）は、指にしません（押せるように見えてしまうため）。
+  @layer base に入れるのは、ほかのクラス（disabled:cursor-not-allowed など）で上書きできるようにするためです。
+*/
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}

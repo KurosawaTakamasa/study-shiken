@@ -23,6 +23,7 @@ import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
 import { fetchSingle, submitSingle, type SingleBatch } from "@/lib/aif-backend";
 import { useAuthStatus } from "@/lib/use-auth-status";
+import { ExplanationView } from "@/components/ExplanationView";
 
 /** 1問ずつのモードの中身 */
 export function SingleView() {
@@ -216,7 +217,7 @@ export function SingleView() {
                 <span className={graded.correct ? "text-ok" : "text-ng"}>{graded.correct ? "◯ 正解" : "× 不正解"}</span>
                 <span className="ml-3">正解：{graded.answer.join("・")}</span>
               </p>
-              <p className="whitespace-pre-wrap">{graded.explanation}</p>
+              <ExplanationView expl={graded.expl} />
               {graded.choiceNotes.length > 0 && (
                 <ul className="list-disc space-y-1 pl-5">
                   {graded.choiceNotes.map(([label, note]) => (

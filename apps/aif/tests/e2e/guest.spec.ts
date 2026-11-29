@@ -42,6 +42,13 @@ test("分野別の練習：10問に答えて提出すると、正答率・分野
   await expect(page.getByTestId("save-note")).toContainText("記録に残りません");
 });
 
+test("選択肢にマウスを乗せると、マウスの形が指（pointer）になる（2026-11-29）", async ({ page }) => {
+  await page.goto("/sets/aif-p1-01");
+  await page.getByRole("button", { name: "練習を始める" }).click();
+  const choice = page.getByTestId("question").getByRole("button").first();
+  await expect(choice).toHaveCSS("cursor", "pointer");
+});
+
 test("解く前の画面のデータに、正解・解説が入っていない", async ({ page }) => {
   // 始める前と、始めたあと（startExam の応答を受け取ったあと）のページの中身に、key にしかない項目名が出ないこと
   const responses: string[] = [];
@@ -53,6 +60,7 @@ test("解く前の画面のデータに、正解・解説が入っていない",
   await expect(page.getByTestId("question")).toBeVisible();
   const all = (await page.content()) + responses.join("\n");
   expect(all).not.toContain('"explanation"');
+  expect(all).not.toContain('"expl"'); // 読みやすい形の解説（2026-11-29）も、提出の前には届かない
   expect(all).not.toContain('"answer":[');
 });
 

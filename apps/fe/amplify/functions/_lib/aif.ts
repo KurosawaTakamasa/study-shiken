@@ -14,6 +14,7 @@
 */
 
 import { GetCommand, QueryCommand, type QueryCommandOutput } from "@aws-sdk/lib-dynamodb";
+import type { ExplBlock } from "@study-shiken/aif-core/explanation";
 import type { AifSet } from "@study-shiken/aif-core/sets";
 import type { HistoryRow } from "@study-shiken/aif-core/single";
 import type { Label, PublicQuestion } from "@study-shiken/aif-core/types";
@@ -26,6 +27,7 @@ import poolJson from "./aif-pool.json";
 export type AifPoolQuestion = PublicQuestion & {
   answer: Label[];
   explanation: string;
+  expl?: ExplBlock[]; // 読みやすい形の解説（ある問題だけ。@study-shiken/aif-core/explanation）
   choiceNotes: [Label, string][];
 };
 

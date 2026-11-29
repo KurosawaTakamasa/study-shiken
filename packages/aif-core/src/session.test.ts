@@ -66,7 +66,15 @@ describe("1回分の採点（gradeSet）", () => {
     );
     expect(r.correct).toBe(1);
     expect(r.rate).toBe(50);
-    expect(r.items[1]).toEqual({ id: "q2", correct: false, selected: ["B"], answer: ["B", "D"], explanation: "e2", choiceNotes: [["A", "n"]] });
+    expect(r.items[1]).toEqual({
+      id: "q2",
+      correct: false,
+      selected: ["B"],
+      answer: ["B", "D"],
+      explanation: "e2",
+      expl: [{ t: "p", text: "e2" }], // 読みやすい形の解説がない問題は、explanation を段落1つにして返す
+      choiceNotes: [["A", "n"]],
+    });
     expect(r.items[0].choiceNotes).toEqual([]);
     expect(r.byDomain.map((d) => d.domain)).toEqual([1, 2]);
   });
