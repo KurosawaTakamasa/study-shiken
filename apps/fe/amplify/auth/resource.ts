@@ -23,10 +23,16 @@ export const auth = defineAuth({
   loginWith: {
     email: {
       verificationEmailStyle: "CODE",
-      // 確認メールの件名と本文（名前は shared/brand.ts から読む）
+      /*
+        確認メールの件名と本文（名前は shared/brand.ts から読む）。
+        このメールは、新しく登録するときと、マイページで登録メールアドレスを変えるとき（2026-11-29 から。入口の /mypage/account）の
+        両方で送られます。Cognito では文面を1つしか設定できないので、どちらの場面でも合う文にしています（2026-11-29 開発者の決定）。
+        文面を変えるだけなら、ユーザープールは作り直されません（設定の更新だけ）。
+      */
       verificationEmailSubject: `【${SITE_NAME}】確認コードのお知らせ`,
       verificationEmailBody: (createCode) =>
-        `${SITE_NAME}へのご登録ありがとうございます。\n確認コード：${createCode()}\n\n` +
+        `${SITE_NAME}のメールアドレスの確認コードをお送りします。\n確認コード：${createCode()}\n\n` +
+        "登録の画面、またはアカウントの設定の画面で、このコードを入力してください。\n" +
         "お心当たりがない場合は、このメールを破棄してください。\n" +
         `このメールには返信できません。お問い合わせは ${CONTACT_EMAIL} までお願いいたします。`,
     },
