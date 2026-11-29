@@ -31,7 +31,7 @@ import type { AnswerMap, PublicQuestion } from "@study-shiken/joho1-core/types";
 import { startExam, submitExam } from "@/app/actions";
 import { AnswerSheet } from "@/components/exam/AnswerSheet";
 import { QuestionView } from "@/components/question/QuestionView";
-import { ResultView } from "@/components/ResultView";
+import { ResultView, type RelatedWordMap } from "@/components/ResultView";
 import { Button } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
 import { formatClock, remainingSeconds } from "@/lib/timer";
@@ -56,8 +56,19 @@ function countOpen(qs: PublicQuestion[], answers: AnswerMap): number {
  * @param props.setId 回の ID
  * @param props.title 回の名前（記録に残す）
  * @param props.startLabel 開始ボタンの文字
+ * @param props.relatedWords 問題の ID → その問題の論点の用語（結果の画面の「関係する用語」に出す。用語は答えではないので、先に渡してよい）
  */
-export function ExamRunner({ setId, title, startLabel }: { setId: string; title: string; startLabel: string }) {
+export function ExamRunner({
+  setId,
+  title,
+  startLabel,
+  relatedWords = {},
+}: {
+  setId: string;
+  title: string;
+  startLabel: string;
+  relatedWords?: RelatedWordMap;
+}) {
   const [phase, setPhase] = useState<Phase>("ready");
   const [error, setError] = useState("");
   const [questions, setQuestions] = useState<PublicQuestion[]>([]);
@@ -151,6 +162,7 @@ export function ExamRunner({ setId, title, startLabel }: { setId: string; title:
         questions={questions}
         sections={sections}
         saved={result.saved}
+        relatedWords={relatedWords}
         onRestart={() => {
           setResult(null);
           setPhase("ready");

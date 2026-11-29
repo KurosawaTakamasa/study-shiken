@@ -1,7 +1,7 @@
 /*
   画面のスクリーンショットを撮る（目で見て確かめるため）。ふだんの E2E では動かさず、SHOTS_DIR を指定したときだけ動く。
   例：SHOTS_DIR=/tmp/bio-shots npx playwright test shots
-  撮るもの：トップ・解答画面（グラフ・図・会話文）・結果を、1280px と 375px の幅で。
+  撮るもの：トップ・解答画面（グラフ・図・会話文）・結果と、用語（入口・章・用語・カード・クイズ）・記事を、1280px と 375px の幅で。
 */
 import { expect, test } from "@playwright/test";
 
@@ -16,9 +16,10 @@ for (const [name, width] of [
     test.skip(!DIR, "SHOTS_DIR を指定したときだけ撮る");
 
     test(`スクリーンショット ${name}px`, async ({ page }) => {
+      test.setTimeout(240_000);
       await page.goto("/");
       await page.screenshot({ path: `${DIR}/${name}-top.png`, fullPage: true });
-      await page.goto("/sets/bio-kiso-mock-sample");
+      await page.goto("/sets/bio-kiso-mock-01");
       await page.getByRole("button", { name: "模擬試験を始める" }).click();
       await expect(page.getByTestId("question")).toBeVisible();
       const nav = page.getByRole("navigation", { name: "問題の一覧" }).getByRole("button");
@@ -28,13 +29,46 @@ for (const [name, width] of [
         await expect(page.getByTestId("question")).toBeVisible();
         const rows = page.getByTestId("mark-row");
         for (let r = 0; r < (await rows.count()); r++) await rows.nth(r).getByRole("button").nth(r % 2).click();
-        await page.screenshot({ path: `${DIR}/${name}-q${i + 1}.png`, fullPage: true });
+        // 撮るのは最初の5問だけ（全部撮ると時間がかかりすぎるため）
+        if (i < 5) await page.screenshot({ path: `${DIR}/${name}-q${i + 1}.png`, fullPage: true });
       }
       await page.getByRole("button", { name: "提出する", exact: true }).click();
       await page.getByTestId("confirm-submit").getByRole("button", { name: "提出する（採点）" }).click();
       await expect(page.getByTestId("result")).toBeVisible();
-      for (const b of await page.getByRole("button", { name: "解説を見る" }).all()) await b.click();
+      // 開くとボタンの名前が「解説を閉じる」に変わるので、残っている最初のものを順に押す
+      const open = page.getByRole("button", { name: "解説を見る", exact: true });
+      while ((await open.count()) > 0) await open.first().click();
       await page.screenshot({ path: `${DIR}/${name}-result.png`, fullPage: true });
+    });
+
+    test(`用語と記事のスクリーンショット ${name}px`, async ({ page }) => {
+      for (const [file, path] of [
+        ["words", "/words"],
+        ["words-ch1", "/words/chapter/1"],
+        ["word-atp", "/words/atp"],
+        ["word-islets", "/words/islets-of-langerhans"],
+        ["articles", "/articles"],
+        ["article-overview", "/articles/kyotsu-kiso-overview"],
+      ] as const) {
+        await page.goto(path);
+        // 図は画面に近づいてから読む（lazy）ので、下までスクロールして読み終わるのを待ってから撮る
+        await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+        await page.waitForLoadState("networkidle");
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.screenshot({ path: `${DIR}/${name}-${file}.png`, fullPage: true });
+      }
+      await page.goto("/words/cards?ch=2");
+      await page.getByRole("button", { name: "カードを始める" }).click();
+      await page.screenshot({ path: `${DIR}/${name}-cards-front.png` });
+      await page.getByRole("button", { name: "めくる" }).click();
+      await page.screenshot({ path: `${DIR}/${name}-cards-back.png` });
+      await page.goto("/words/quiz?ch=4");
+      await page.getByRole("button", { name: "クイズを始める" }).click();
+      await page.getByTestId("quiz-choice").nth(1).click();
+      await page.screenshot({ path: `${DIR}/${name}-quiz.png`, fullPage: true });
+      const og = await page.request.get("/words/atp/opengraph-image");
+      const fs = await import("node:fs");
+      if (name === "1280") fs.writeFileSync(`${DIR}/og-atp.png`, await og.body());
     });
   });
 }

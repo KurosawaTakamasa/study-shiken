@@ -13,7 +13,9 @@
   generateStaticParams ＝ ビルドのときに作っておくページ（すべての回）の一覧。
 */
 
-import { fieldName } from "@study-shiken/bio-core/fields";
+import { fieldName, LECTURES } from "@study-shiken/bio-core/fields";
+import { TERMS } from "@study-shiken/bio-core/terms";
+import Link from "next/link";
 import { setQuestionIds, type BioSet } from "@study-shiken/bio-core/sets";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -42,10 +44,10 @@ function describe(set: BioSet): string {
  *
  * @param set 回
  */
-function topicsOf(set: BioSet): { id: string; field: number; topic: string }[] {
+function topicsOf(set: BioSet): { id: string; field: number; lec: string; topic: string }[] {
   return setQuestionIds(set).map((id) => {
     const b = loadBody(id);
-    return { id, field: b.field, topic: b.topic };
+    return { id, field: b.field, lec: b.lec, topic: b.topic };
   });
 }
 
@@ -114,6 +116,50 @@ function SetBody({ setId }: { setId: string }) {
           ))}
         </ul>
       </details>
+      {/*
+        この回に関係する用語（2026-11-29）。回の問題のレクチャーの用語の一覧へのリンク。
+        解く前に用語を確かめたい人のためと、回のページと用語のページを内部リンクでつなぐため。
+        用語の名前だけを出し、問題の正解が分かることは書かない。
+      */}
+      <RelatedWords lecs={[...new Set(topicsOf(set).map((t) => t.lec))]} />
     </>
+  );
+}
+
+/**
+ * この回のレクチャーの用語へのリンク。
+ *
+ * @param props.lecs この回の問題のレクチャーの番号（重なりなし）
+ */
+function RelatedWords({ lecs }: { lecs: string[] }) {
+  const groups = lecs
+    .filter((lec) => LECTURES[lec])
+    .map((lec) => ({ lec, terms: TERMS.filter((t) => t.lec === lec) }))
+    .filter((g) => g.terms.length > 0);
+  if (groups.length === 0) return null;
+  return (
+    <section aria-labelledby="set-words" className="mt-6 rounded-md border border-line bg-paper p-4" data-testid="set-words">
+      <h2 id="set-words" className="font-bold text-navy">
+        この回に関係する用語
+      </h2>
+      <ul className="mt-2 space-y-2 text-sm">
+        {groups.map((g) => (
+          <li key={g.lec}>
+            <Link href={`/words/chapter/${g.terms[0].field}#lec-${g.lec}`} className="font-bold text-navy underline underline-offset-4 hover:no-underline">
+              レクチャー {g.lec}「{LECTURES[g.lec]}」
+            </Link>
+            ：
+            {g.terms.map((t, i) => (
+              <span key={t.slug}>
+                {i > 0 && "・"}
+                <Link href={`/words/${t.slug}`} className="text-navy underline underline-offset-4 hover:no-underline">
+                  {t.term}
+                </Link>
+              </span>
+            ))}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

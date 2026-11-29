@@ -12,6 +12,7 @@
   "use client" にしているのは、解説の開け閉め（状態）を持つためです。
 */
 
+import Link from "next/link";
 import { useState } from "react";
 
 import type { GradedItem, GradedSet } from "@study-shiken/joho1-core/grading";
@@ -55,6 +56,12 @@ function ScoreBar({ earned, points }: { earned: number; points: number }) {
 }
 
 /**
+ * 問題の ID → その問題の論点に関係する用語（slug と用語の名前だけ）。
+ * 回のページ（サーバー）で作って渡します。ここで用語のデータ全体を読み込むと、解答の画面の JavaScript が重くなるためです。
+ */
+export type RelatedWordMap = Record<string, { slug: string; term: string }[]>;
+
+/**
  * 結果画面。
  *
  * @param props.result 採点の結果
@@ -62,6 +69,7 @@ function ScoreBar({ earned, points }: { earned: number; points: number }) {
  * @param props.sections 回の区切り（問題の呼び名に使う）
  * @param props.onRestart 「もう一度解く」を押したとき
  * @param props.saved 端末に記録を残せたか（localStorage が使えないブラウザでは false）
+ * @param props.relatedWords 問題ごとの関係する用語（解説の下に、用語のページへのリンクとして出す）
  */
 export function ResultView({
   result,
@@ -69,12 +77,14 @@ export function ResultView({
   sections,
   onRestart,
   saved,
+  relatedWords = {},
 }: {
   result: GradedSet;
   questions: PublicQuestion[];
   sections: SetSection[];
   onRestart: () => void;
   saved: boolean;
+  relatedWords?: RelatedWordMap;
 }) {
   const [open, setOpen] = useState<Set<string>>(() => new Set(result.questions.filter((q) => q.earned < q.points).map((q) => q.id)));
   const byId = new Map(questions.map((q) => [q.id, q]));
@@ -236,6 +246,24 @@ export function ResultView({
                       </ul>
                     )}
                     <ExplanationView expl={g.expl} />
+                    {/* 関係する用語（この問題の論点の用語。まちがえた問題の用語を、そのまま覚えに行けるように） */}
+                    {(relatedWords[g.id] ?? []).length > 0 && (
+                      <div data-testid="result-related-words">
+                        <p className="mb-1 font-bold">関係する用語</p>
+                        <ul className="flex flex-wrap gap-2">
+                          {relatedWords[g.id].map((w) => (
+                            <li key={w.slug}>
+                              <Link
+                                href={`/words/${w.slug}`}
+                                className="inline-flex min-h-11 items-center rounded-md border border-line bg-paper px-3 font-bold text-navy hover:border-navy"
+                              >
+                                {w.term}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                     <details className="rounded-md border border-line p-3">
                       <summary className="min-h-11 cursor-pointer font-bold text-navy">問題文をもう一度見る</summary>
                       <div className="mt-3">

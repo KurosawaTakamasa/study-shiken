@@ -4,13 +4,13 @@
     2. 模擬試験：すべての解答番号に答えて提出すると、得点・分野別・問う力別・解説が出て、この端末の記録に残る
     3. 解く前の画面のデータに、正解・解説が入っていない（正解は提出のあとにだけ届く）
     4. スマホ幅（375px）で、トップ・解答画面（グラフ・図・表）・結果の画面が横にはみ出さない
-    5. 公開の前なので、サイト全体が noindex（meta とヘッダー）で、robots.txt は sitemap を知らせない
+    5. 公開のあと（2026-11-29〜）：主なページは noindex がなく、robots.txt が sitemap を知らせる
   バックエンドは使わない（採点はサーバーアクション）。開発サーバー（npm run dev。3004番）で動かす。
 */
 import { expect, test, type Page } from "@playwright/test";
 
-/** 今ある見本の模擬試験（content/sets/sets.json） */
-const MOCK_ID = "bio-kiso-mock-sample";
+/** 模擬試験の第1回（content/sets/sets.json。2026-11-29 に問題が reviewed になり、見本の回から正式な回に変えた） */
+const MOCK_ID = "bio-kiso-mock-01";
 
 /** 画面の幅より中身が広くなっていないか（横にはみ出していないか） */
 const noOverflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
@@ -76,7 +76,13 @@ test("模擬試験：残り時間が出て、「2つ選べ」の問題には案�
   await page.getByRole("button", { name: "模擬試験を始める" }).click();
   await expect(page.getByRole("timer", { name: "残り時間" })).toHaveText(/残り (30:00|29:\d\d)/);
   await expect(page.getByTestId("question")).toBeVisible();
-  // 「2つ選べ」の問題を探す
+  /*
+    「2つ選べ」の問題を探す。模擬試験の第1回にはないので、それがある章別の練習 第1回（bio-0002・0003 が入っている）で確かめる
+    （2026-11-29 に見本の回が正式な回に変わったため）
+  */
+  await page.goto("/sets/bio-kiso-c1-01");
+  await page.getByRole("button", { name: "練習を始める" }).click();
+  await expect(page.getByTestId("question")).toBeVisible();
   const nav = page.getByRole("navigation", { name: "問題の一覧" }).getByRole("button");
   for (let i = 0; i < (await nav.count()); i++) {
     await nav.nth(i).click();
@@ -114,26 +120,28 @@ test.describe("スマホ幅（375px）", () => {
     await expect(page.getByTestId("question")).toBeVisible();
     // すべての中問を開いて確かめる（グラフ・図・会話文・組合せの表がある）
     const nav = page.getByRole("navigation", { name: "問題の一覧" }).getByRole("button");
-    await expect(nav).toHaveCount(5); // 見本の模擬試験は5問
+    // 模擬試験は6つの中問（6分野。第1〜3問の A・B）
+    await expect(nav).toHaveCount(6);
     for (let i = 0; i < (await nav.count()); i++) {
       await nav.nth(i).click();
       expect(await noOverflow(page), `中問 ${i + 1}`).toBe(true);
     }
     await solveMock(page);
-    // 解説をすべて開いてから確かめる
-    for (const b of await page.getByRole("button", { name: "解説を見る" }).all()) await b.click();
+    // 解説をすべて開いてから確かめる（開くとボタンの名前が「解説を閉じる」に変わるので、残っている最初のものを順に押す）
+    const open = page.getByRole("button", { name: "解説を見る", exact: true });
+    while ((await open.count()) > 0) await open.first().click();
     expect(await noOverflow(page)).toBe(true);
   });
 });
 
-test("公開の前：サイト全体が noindex で、robots.txt は sitemap を知らせない", async ({ page, request }) => {
+test("公開のあと（2026-11-29〜）：主なページは noindex がなく、robots.txt が sitemap を知らせる", async ({ page, request }) => {
   for (const path of ["/", "/mock", "/practice", `/sets/${MOCK_ID}`]) {
     const res = await page.goto(path);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-    expect(res?.headers()["x-robots-tag"], path).toContain("noindex");
+    // robots のメタタグがないページもあるので、待たずに今ある分だけを読む（なければ空の文字）
+    const robots = await page.evaluate(() => document.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "");
+    expect(robots, path).not.toMatch(/noindex/);
+    expect(res?.headers()["x-robots-tag"] ?? "", path).not.toContain("noindex");
   }
-  const img = await request.get("/figures/ch1/plant-cell.png");
-  expect(img.headers()["x-robots-tag"]).toContain("noindex");
   const robots = await (await request.get("/robots.txt")).text();
-  expect(robots).not.toContain("Sitemap");
+  expect(robots).toContain("Sitemap: https://bio.study-shiken.com/sitemap.xml");
 });

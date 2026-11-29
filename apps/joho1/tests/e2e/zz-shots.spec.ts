@@ -2,7 +2,8 @@
   見た目の確認用のスクリーンショット（1280px と 375px）。テストというより、人が目で見るための画像を作るもの。
   SHOTS_DIR（画像を置くフォルダ）を指定したときだけ動きます（ふだんの E2E では動かさない。画像をリポジトリに入れないため）。
   例：SHOTS_DIR=/tmp/joho1-shots npx playwright test zz-shots
-  撮るもの：トップ・解答の画面（第1問・第3問のプログラム）・結果の画面（解説を開いたところ）
+  撮るもの：トップ・解答の画面（第1問・第3問のプログラム）・結果の画面（解説を開いたところ）、
+           用語集・用語のページ・カード（めくったところ）・4択（答えたところ）・論点のページ・記事（2026-11-29）
 */
 import path from "node:path";
 
@@ -34,6 +35,26 @@ for (const [name, width] of [
       await shot("solve-q3");
       await submitAll(page);
       await shot("result");
+    });
+
+    test("用語・論点・記事", async ({ page }) => {
+      const shot = (file: string, fullPage = true) => page.screenshot({ path: path.join(DIR!, `${name}-${file}.png`), fullPage });
+      await page.goto("/words");
+      await shot("words");
+      await page.goto("/words/array");
+      await shot("word-page");
+      await page.goto("/words/cards");
+      await page.getByRole("button", { name: /カードで覚える/ }).click();
+      await page.getByRole("button", { name: "めくって意味を見る" }).click();
+      await shot("cards", false);
+      await page.goto("/words/quiz");
+      await page.getByRole("button", { name: /4択で確かめる/ }).click();
+      await page.getByTestId("quiz-choice").nth(1).click();
+      await shot("quiz", false);
+      await page.goto("/topics/P01");
+      await shot("topic");
+      await page.goto("/articles/joho1-program-notation");
+      await shot("article");
     });
   });
 }

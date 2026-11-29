@@ -29,8 +29,8 @@ export const OG_SIZE = { width: 1200, height: 630 };
 /** 画像の代わりの文（画像が見えない人や、読み上げソフトのため。og:image:alt になる） */
 export const OG_ALT = `${APP_NAME}｜${SITE_NAME}。共通テスト「情報Ⅰ」の模擬試験（60分・100点）と論点ごとの練習。登録なし・無料。`;
 
-/** 色（src/app/globals.css と同じ値。基本情報のアプリとそろえている） */
-const COLOR = {
+/** 色（src/app/globals.css と同じ値。基本情報のアプリとそろえている。用語・論点のページの画像〈og-label-image.tsx〉でも使う） */
+export const COLOR = {
   navy: "#1f3a68",
   bg: "#eef1f5",
   paper: "#ffffff",
@@ -47,6 +47,14 @@ const COLOR = {
 const FONT_DIR = join(process.cwd(), "src/assets/fonts");
 const fontBold = await readFile(join(FONT_DIR, "NotoSansJP-Bold-og.ttf"));
 const fontRegular = await readFile(join(FONT_DIR, "NotoSansJP-Regular-og.ttf"));
+
+/** ImageResponse に渡すフォント（用語・論点のページの画像〈og-label-image.tsx〉でも使う） */
+export const OG_FONTS = [
+  { name: "Noto Sans JP", data: fontRegular, weight: 400 as const, style: "normal" as const },
+  { name: "Noto Sans JP", data: fontBold, weight: 700 as const, style: "normal" as const },
+];
+/** 太字のフォントのファイルの中身（画像に描く字がフォントに入っているかを調べるため。og-label-image.tsx） */
+export const OG_FONT_BOLD = fontBold;
 
 /**
  * 右側に置く「マークシートの見本」。空欄の記号と、⓪①②③ の丸を図形だけで小さく描きます
@@ -186,10 +194,7 @@ export function renderOgImage(): ImageResponse {
     ),
     {
       ...OG_SIZE,
-      fonts: [
-        { name: "Noto Sans JP", data: fontRegular, weight: 400, style: "normal" },
-        { name: "Noto Sans JP", data: fontBold, weight: 700, style: "normal" },
-      ],
+      fonts: OG_FONTS,
     },
   );
 }

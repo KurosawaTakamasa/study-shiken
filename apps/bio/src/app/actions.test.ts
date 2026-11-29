@@ -13,8 +13,11 @@ vi.mock("server-only", () => ({}));
 
 const { startExam, submitExam } = await import("./actions");
 
-/** content/sets/sets.json にある回（今は見本の回。公開のスイッチが false なので出る） */
-const SET_ID = "bio-kiso-mock-sample";
+/**
+  content/sets/sets.json にある模擬試験 第1回。
+  2026-11-29 に問題が reviewed（開発者の確認済み）になり、見本の回（bio-kiso-mock-sample）がなくなったので、正式な回の ID にした。
+*/
+const SET_ID = "bio-kiso-mock-01";
 
 test("始めたときの応答には、問題文だけが入り、正解・解説・状態は入っていない", async () => {
   const r = await startExam(SET_ID);

@@ -1,0 +1,449 @@
+/*
+  ================================================================
+  ArticlePage など：解説記事（/articles/<名前>）の共通の部品（高校生物 演習）
+  ================================================================
+  AWS AI のアプリ（apps/aif/src/components/article/ArticlePage.tsx）のコピーを、高校生物用に直したものです（2026-11-29）。
+  違うところは2つです。
+    - 出典に「授業資料（開発者の授業のスライド）」を書けるよう、URL のない出典も持てるようにした（Source の url を省略できる）。
+      授業資料は公開の Web ページではないので、ファイルの名前とスライドの番号で示します。
+    - 本文の最後の案内を、用語のカードと章別の練習・模擬試験にした。
+
+  記事ごとに見た目がばらばらにならないよう、枠・見出し・表・出典などを部品にしています。
+  記事のファイル（src/app/articles/<名前>/page.tsx）は、これらを並べて本文を書くだけにします。
+
+    ArticlePage    … 記事の外枠（パンくず・題名・公開日・目次・本文・出典・ほかの記事・構造化データ）
+    ArticleSection … 記事の中の1つの章（h2 の見出しと本文）
+    Bullets        … 箇条書き
+    ArticleTable   … 表（スマホの幅〈640px 未満〉では、1行を1枚のカードにする）
+    ArticleCta     … このサイトの練習などへの案内の枠
+    ArticleFaq     … よくある質問（画面と構造化データを同じ配列から作る）
+    Ext            … 外のサイト（大学入試センターなど）へのリンク
+
+  どれも、だれが見ても同じ内容なので、サーバーコンポーネント（"use client" なし）です。
+  サーバーで HTML を作るので、検索エンジンは本文をそのまま読めます。
+
+  ■ 記事に書いてよいこと（大事な決まり）
+    - 試験の制度・数字は大学入試センターの公式の資料で、生物の内容は授業資料の正本で確かめたことだけを書き、出典と確認日を載せる。
+    - 問題（content/questions/）の正解・解説は、記事に書かない。
+      記事はだれでも読めるので、書くと、模擬試験の正解が解く前に見えてしまうためです（CLAUDE.md の「絶対に守るルール」1）。
+    - 共通テストの過去問の文・図は写さない（docs/spec/11-biology.md 2-3。形の説明だけにする）。
+*/
+
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { JsonLd } from "@/components/JsonLd";
+import { LinkButton } from "@/components/ui/Button";
+import { PageHeader } from "@/components/ui/Card";
+import { formatArticleDate, getArticle, splitRelatedArticles } from "@/lib/articles";
+import { AUTHOR_TITLE, PORTAL_ORIGIN, SITE_NAME, SITE_ORIGIN } from "@/lib/brand";
+import { AUTHOR, ORGANIZATION } from "@/lib/seo";
+
+/** 本文の中のリンクのクラス（下線つき。色だけでリンクだと伝えないため） */
+const LINK_CLASS =
+  "text-navy underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel";
+
+/** 目次の1行（章の id と見出し） */
+export type TocItem = { id: string; title: string };
+
+/**
+ * 出典の1行（資料の名前と URL）。
+ * 授業資料（公開の Web ページでない資料）は url を省き、label にファイルの名前とスライドの番号を書く。
+ */
+export type Source = { label: string; url?: string };
+
+/**
+ * よくある質問（FAQ）の1問分。
+ *
+ * 画面に表示する答えと、検索エンジン向けの構造化データ（FAQPage）を同じ配列から作ることで、
+ * 「画面の文と構造化データが食い違う」ことを防ぎます（Breadcrumbs.tsx と同じ考え方）。
+ */
+export type FaqItem = {
+  /** 質問文（<h3> に出す） */
+  question: string;
+  /** 構造化データ（JSON-LD）に出すプレーンテキストの回答。answer を省略したときは画面にもこれが出る */
+  answerText: string;
+  /** 画面の中にリンクを入れたいときだけ指定する表示用の回答 */
+  answer?: ReactNode;
+};
+
+/**
+ * 記事の外枠。
+ *
+ * @param props.slug 記事の名前（src/lib/articles.ts の ARTICLES にあるもの）。題名・公開日などはここから読む
+ * @param props.toc 目次（章の id と見出し。ArticleSection に渡す id と同じものを書く）
+ * @param props.sources 出典（記事の末尾に並べる）
+ * @param props.checked 出典を確かめた日（例：「2026年11月14日」）
+ * @param props.children 本文（導入の文と ArticleSection を並べる）
+ */
+export function ArticlePage({
+  slug,
+  toc,
+  sources,
+  checked,
+  children,
+}: {
+  slug: string;
+  toc: TocItem[];
+  sources: Source[];
+  checked: string;
+  children: ReactNode;
+}) {
+  const article = getArticle(slug);
+  const url = `${SITE_ORIGIN}/articles/${article.slug}`;
+  // この記事以外の記事を、関係の深い「関連する記事」と、それ以外の「ほかの記事」に分ける（決め方は splitRelatedArticles の説明）
+  const { related, others } = splitRelatedArticles(slug);
+
+  /*
+    構造化データ（src/components/JsonLd.tsx の説明を参照）。
+    Article ＝ 「このページは記事で、題名・公開日・更新日はこれです」と検索エンジンに伝える。
+    パンくず（トップ ＞ 解説記事 ＞ この記事）の構造化データは、共通の部品 Breadcrumbs が出す。
+    著者（author）は記事の書き手（src/lib/seo.ts の AUTHOR。名前は出さず肩書きだけ。2026-11-23）、
+    発行者（publisher）はこのサイトの運営者（ORGANIZATION。名前・URL・ロゴ）です。
+    image は、SNS のカード（OGP）と同じ画像の「https:// から始まる完全な URL」です（2026-11-18 の SEO の更新）。
+    Google は、記事の画像があると、検索結果やおすすめ（Discover）に記事を出しやすくなると案内しています。
+  */
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.description,
+    datePublished: article.published,
+    dateModified: article.updated,
+    inLanguage: "ja",
+    mainEntityOfPage: url,
+    image: `${SITE_ORIGIN}/opengraph-image`,
+    author: AUTHOR,
+    publisher: ORGANIZATION,
+  };
+  return (
+    <main className="mx-auto w-full max-w-3xl px-4 py-8">
+      <JsonLd data={articleJsonLd} />
+
+      {/* パンくず（今いる場所を、トップからの道のりで示す案内）と、その構造化データ（src/components/Breadcrumbs.tsx） */}
+      <Breadcrumbs
+        items={[
+          { name: "トップ", href: "/" },
+          { name: "解説記事", href: "/articles" },
+          { name: article.title, href: `/articles/${article.slug}` },
+        ]}
+      />
+
+      {/* <article> ＝ 「ここからここまでが1本の記事」という意味の HTML の要素 */}
+      <article>
+        <PageHeader title={article.title}>
+          {/* <time dateTime="..."> ＝ 日付を、機械にも読める形（2026-11-15）で伝える要素 */}
+          <p className="text-sm text-sub">
+            公開日：<time dateTime={article.published}>{formatArticleDate(article.published)}</time>
+            {article.updated !== article.published && (
+              <>
+                　更新日：<time dateTime={article.updated}>{formatArticleDate(article.updated)}</time>
+              </>
+            )}
+          </p>
+        </PageHeader>
+
+        <div className="space-y-8 rounded-md border border-line bg-paper p-5 leading-relaxed max-sm:p-4 sm:p-8">
+          {/* 目次。章の見出しへ、ページの中で移動できる（href="#id" ＝ 同じページの中の、その id の場所へ飛ぶ） */}
+          <nav aria-labelledby="article-toc" className="rounded-md border border-line p-4">
+            <h2 id="article-toc" className="mb-2 font-bold">
+              目次
+            </h2>
+            <ol className="list-decimal space-y-1 pl-6">
+              {toc.map((t) => (
+                <li key={t.id}>
+                  <a href={`#${t.id}`} className={LINK_CLASS}>
+                    {t.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+
+          {children}
+
+          {/* 本文の最後に、このサイトの模擬試験への案内（記事を読んだ人が、そのまま解いてみられるように） */}
+          <ArticleCta title="用語を覚えて、問題で確かめる" href="/words" label="生物基礎の用語を覚える（登録なし）">
+            生物基礎の用語を、カードと4択クイズで覚えられます。覚えたら、
+            <Link href="/practice" className={LINK_CLASS}>
+              章別の練習
+            </Link>
+            と
+            <Link href="/mock" className={LINK_CLASS}>
+              共通テストの形の模擬試験
+            </Link>
+            で確かめましょう。どれも登録なし・無料です。
+          </ArticleCta>
+
+          {/*
+            この記事を書いた人。名前は出さず、肩書きだけ（2026-11-23 開発者の決定）。
+            くわしくは入口のサイトの運営者のページへ。構造化データの著者（AUTHOR）と同じ内容にする。
+          */}
+          <section aria-labelledby="article-author" className="rounded-md border border-line p-4">
+            <h2 id="article-author" className="mb-1 font-bold">
+              この記事を書いた人
+            </h2>
+            <p className="text-sm">
+              {SITE_NAME} 運営者（{AUTHOR_TITLE}）。
+              <a href={`${PORTAL_ORIGIN}/about`} className={LINK_CLASS}>
+                運営者について
+              </a>
+            </p>
+          </section>
+
+          {/* 出典。制度や数字の根拠を、読んだ人が自分で確かめられるようにする */}
+          <section aria-labelledby="article-sources">
+            <h2 id="article-sources" className="mb-2 text-lg font-bold text-navy">
+              出典
+            </h2>
+            <p className="mb-2 text-sm text-sub">
+              試験の制度や数字は大学入試センターの公式の資料で、生物の内容は授業資料で確かめました（確認日：{checked}）。
+              試験の制度は変わることがあるので、受験の前に大学入試センターの最新の案内を確認してください。
+            </p>
+            <ul className="list-disc space-y-1 pl-6 text-sm">
+              {sources.map((s) => (
+                <li key={s.url ?? s.label}>{s.url ? <Ext href={s.url}>{s.label}</Ext> : s.label}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      {/*
+        関連する記事への案内（2026-11-25 の SEO の更新）。関係の深い記事を先に出し、次に読む記事を見つけやすくする。
+        どの記事とも分野が重ならない記事では、この欄は出さない。
+      */}
+      {related.length > 0 && (
+        <section aria-labelledby="article-related" className="mt-8">
+          <h2 id="article-related" className="mb-2 text-lg font-bold text-navy">
+            関連する記事
+          </h2>
+          <ul className="list-disc space-y-1 pl-6">
+            {related.map((a) => (
+              <li key={a.slug}>
+                <Link href={`/articles/${a.slug}`} className={LINK_CLASS}>
+                  {a.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* ほかの記事への案内（関連する記事に入らなかった残り。ARTICLES の順） */}
+      {others.length > 0 && (
+        <section aria-labelledby="article-others" className="mt-8">
+          <h2 id="article-others" className="mb-2 text-lg font-bold text-navy">
+            ほかの記事
+          </h2>
+          <ul className="list-disc space-y-1 pl-6">
+            {others.map((a) => (
+              <li key={a.slug}>
+                <Link href={`/articles/${a.slug}`} className={LINK_CLASS}>
+                  {a.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </main>
+  );
+}
+
+/**
+ * 記事の中の1つの章。
+ *
+ * @param props.id 章の id（目次のリンクの行き先。英小文字とハイフン）
+ * @param props.title 章の見出し
+ * @param props.children 章の本文
+ */
+export function ArticleSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    // scroll-mt-4 ＝ 目次から飛んできたとき、見出しが画面の上の端にくっつかないよう、少し余白を空ける
+    <section aria-labelledby={id} className="scroll-mt-4">
+      <h2 id={id} className="mb-3 border-b border-line pb-1 text-xl font-bold text-navy">
+        {title}
+      </h2>
+      <div className="space-y-4">{children}</div>
+    </section>
+  );
+}
+
+/**
+ * 箇条書き。
+ *
+ * @param props.items 各項目
+ */
+export function Bullets({ items }: { items: ReactNode[] }) {
+  return (
+    <ul className="list-disc space-y-1 pl-6">
+      {items.map((item, i) => (
+        <li key={i}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * 表。
+ * スマホ幅で表がはみ出すと、ページ全体が横に動いてしまうので、表の外側の枠（overflow-x-auto）の中だけで
+ * 横にスクロールできるようにしています。
+ *
+ * @param props.caption 表の題（何の表かを、読み上げソフトにも伝える）
+ * @param props.head 見出しの行
+ * @param props.rows 中身の行（各行の1つ目は、行の見出しとして扱う）
+ *
+ * スマホの幅（640px 未満）では、表の代わりに「1行を1枚のカード」にして出します（2026-11-29）。
+ * 3列・4列の表を 375px の幅に入れると、横にスクロールしないと読めず、見出しも「試験時／間」のように折れるためです。
+ * カードの見出しが行の見出し（1列め）、その下に「列の名前｜中身」の組を並べます（解説の表 ExplanationView.tsx と同じ形）。
+ * PC では今までどおりの表です。どちらか片方だけを CSS で出すので、読み上げソフトにも見えている方だけが読まれます。
+ */
+export function ArticleTable({ caption, head, rows }: { caption: string; head: string[]; rows: ReactNode[][] }) {
+  return (
+    <>
+      {/* スマホ：行ごとのカード（sm:hidden ＝ 640px 以上では隠す） */}
+      <div className="sm:hidden" role="group" aria-label={caption}>
+        <p className="mb-1 text-sm font-bold">{caption}</p>
+        <ul className="space-y-2">
+          {rows.map((row, i) => (
+            <li key={i} className="rounded-md border border-line p-3 text-sm">
+              <p className="mb-1 font-bold">{row[0]}</p>
+              {/*
+                2列の表（「項目｜内容」など）は、列の名前を出さずに中身だけ（毎回「内容」と出ても読む手間が増えるだけのため）。
+                3列以上は dl ＝ 「項目名（dt）と中身（dd）」の組の一覧にする
+              */}
+              {row.length === 2 ? (
+                <p>{row[1]}</p>
+              ) : (
+                <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+                  {row.slice(1).map((cell, j) => (
+                    <div key={j} className="contents">
+                      <dt className="text-xs leading-6 whitespace-nowrap text-sub">{head[j + 1]}</dt>
+                      <dd className="min-w-0">{cell}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+      {/* PC：表。tabIndex={0} ＝ キーボードでもこの枠を選べるようにする（選んでから矢印キーで横にスクロールできる） */}
+      <div className="overflow-x-auto max-sm:hidden" tabIndex={0} role="group" aria-label={caption}>
+        <table className="w-full min-w-[28rem] border-collapse text-sm">
+          <caption className="mb-1 text-left font-bold">{caption}</caption>
+          <thead>
+            <tr>
+              {head.map((h) => (
+                // scope="col" ＝ 「この見出しは、下の列の見出しです」という印
+                <th key={h} scope="col" className="border border-line bg-[#f3f6fb] px-3 py-2 text-left">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, i) => (
+              <tr key={i}>
+                {row.map((cell, j) =>
+                  j === 0 ? (
+                    // scope="row" ＝ 「この見出しは、右の行の見出しです」という印
+                    <th key={j} scope="row" className="border border-line px-3 py-2 text-left font-bold">
+                      {cell}
+                    </th>
+                  ) : (
+                    <td key={j} className="border border-line px-3 py-2">
+                      {cell}
+                    </td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
+/**
+ * このサイトの模擬試験・練習への案内の枠。
+ *
+ * @param props.title 案内の見出し
+ * @param props.children 説明の文
+ * @param props.href ボタンの行き先（例："/sets/mock-01"）
+ * @param props.label ボタンの文字
+ */
+export function ArticleCta({
+  title,
+  children,
+  href,
+  label,
+}: {
+  title: string;
+  children: ReactNode;
+  href: string;
+  label: string;
+}) {
+  return (
+    <aside className="rounded-lg border-2 border-navy/40 bg-[#f3f6fb] p-4">
+      <p className="font-bold text-navy">{title}</p>
+      <div className="mt-1 text-sm">{children}</div>
+      <LinkButton href={href} variant="primary" className="mt-3 w-full sm:w-auto">
+        {label}
+      </LinkButton>
+    </aside>
+  );
+}
+
+/**
+ * よくある質問（FAQ）の並びと、検索エンジン向けの構造化データ（FAQPage）。
+ * 画面に出す <h3>・<p> と、JSON-LD の Question・Answer を同じ items から作ります。
+ *
+ * @param props.items 質問と回答の配列
+ */
+export function ArticleFaq({ items }: { items: readonly FaqItem[] }) {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answerText,
+      },
+    })),
+  };
+
+  return (
+    <>
+      <JsonLd data={faqJsonLd} />
+      {items.map((item) => (
+        <div key={item.question} className="space-y-2">
+          <h3 className="font-bold">{item.question}</h3>
+          <p>{item.answer ?? item.answerText}</p>
+        </div>
+      ))}
+    </>
+  );
+}
+
+/**
+ * 外のサイトへのリンク（新しいタブで開く）。
+ * rel="noopener noreferrer" ＝ 開いた先のページから、このサイトのタブを操作されないようにするための指定です
+ * （新しいタブで開くリンクに付ける、セキュリティ上の決まり）。
+ *
+ * @param props.href リンク先の URL
+ * @param props.children リンクの文字
+ */
+export function Ext({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+      {children}
+      <span className="text-xs">（新しいタブで開きます）</span>
+    </a>
+  );
+}

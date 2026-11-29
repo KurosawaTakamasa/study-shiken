@@ -53,6 +53,8 @@ export const viewport: Viewport = {
 const NAV = [
   { href: "/mock", label: "模擬試験" },
   { href: "/practice", label: "論点の練習" },
+  { href: "/words", label: "用語" }, // 用語を覚える（2026-11-29）
+  { href: "/articles", label: "記事" },
   { href: "/record", label: "記録" }, // この端末に残っている記録（localStorage）
 ];
 
@@ -76,7 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <span className="text-xs">{SITE_NAME}</span>
               <span className="font-bold">{APP_NAME}</span>
             </Link>
-            <nav aria-label="メニュー" className="flex gap-4 text-[15px] font-bold">
+            <nav aria-label="メニュー" className="flex flex-wrap gap-x-4 text-[15px] font-bold">
               {NAV.map((n) => (
                 <Link key={n.href} href={n.href} className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-3 focus-visible:outline-white">
                   {n.label}

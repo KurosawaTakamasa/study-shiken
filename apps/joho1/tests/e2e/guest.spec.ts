@@ -5,12 +5,24 @@
     3. 解く前の画面のデータに、正解・解説が入っていない（正解は提出のあとにだけ届く）
     4. 論点の練習：正解をマークすると満点になり、空欄ごとの正誤が出る
     5. スマホ幅（375px）で、トップ・解答・結果の画面が横にはみ出さない
-    6. 公開の前なので、どのページも noindex（検索に載せない）。robots.txt と sitemap.xml は出る
+    6. 公開の前なので、どのページも noindex（検索に載せない）。robots.txt と sitemap.xml（公開の前はトップだけ）は出る
     7. フッターに入口のサイトと、利用規約・プライバシーポリシーへのリンクがある
   見本の問題（content/questions/ の j1-0001〜j1-0005）で組んだ見本の回を使います。
   バックエンドは要りません（採点はサーバーアクション）。
 */
+import fs from "node:fs";
+import path from "node:path";
+
 import { expect, test, type Page } from "@playwright/test";
+
+/** 模擬試験 第1回に入っている問題の数（content/sets/sets.json から読む。問題を足しても、このテストを直さなくてよいように） */
+const MOCK1_COUNT = (
+  JSON.parse(fs.readFileSync(path.join(process.cwd(), "content", "sets", "sets.json"), "utf8")) as {
+    sets: { id: string; sections: { questionIds: string[] }[] }[];
+  }
+).sets
+  .find((x) => x.id === "j1-mock-01")!
+  .sections.flatMap((sec) => sec.questionIds).length;
 
 /** 今の問題の、すべての空欄の最初の丸（⓪ か 0）をマークする */
 async function markAllFirst(page: Page) {
@@ -63,9 +75,10 @@ test("模擬試験：60分のタイマーつきで始まり、提出すると得
   const sections = page.getByTestId("section-scores");
   await expect(sections).toContainText("第1問");
   await expect(sections).toContainText("第3問");
-  await expect(page.getByTestId("result-question")).toHaveCount(5);
+  await expect(page.getByTestId("result-question")).toHaveCount(MOCK1_COUNT);
   // 満点でなかった問題の解説は開いていて、トレース表が見える（第3問は ⓪ ばかりでは満点にならない）
-  await expect(page.getByTestId("trace-table")).toBeVisible();
+  // 解説のトレース表（問題が増えたので、いくつかある。少なくとも1つ出ていればよい）
+  await expect(page.getByTestId("trace-table").first()).toBeVisible();
   await expect(page.getByTestId("save-note")).toContainText("この端末のブラウザの中だけ");
 
   // 記録のページに、今の回が残っている
@@ -110,6 +123,8 @@ test("論点の練習：正解をマークすると満点になり、空欄ご�
   await page.getByRole("button", { name: "解説を見る" }).click();
   await expect(page.getByText("◯", { exact: false }).first()).toBeVisible();
   await expect(page.getByText("出典（内容を確かめた資料）")).toBeVisible();
+  // 解説の下に、この問題の論点の用語へのリンクがある（用語のページへ進める）
+  await expect(page.getByTestId("result-related-words").getByRole("link").first()).toHaveAttribute("href", /^\/words\//);
 });
 
 test.describe("スマホ幅（375px）", () => {
@@ -129,17 +144,22 @@ test.describe("スマホ幅（375px）", () => {
   });
 });
 
-test("公開の前：どのページも noindex。robots.txt と sitemap.xml は出る", async ({ page, request }) => {
-  for (const path of ["/", "/mock", "/practice", "/sets/j1-mock-01", "/record"]) {
+test("公開のあと（2026-11-29〜）：主なページは noindex がなく、sitemap.xml に回・用語・記事が載る", async ({ page, request }) => {
+  for (const path of ["/", "/mock", "/practice", "/sets/j1-mock-01"]) {
     await page.goto(path);
-    await expect(page.locator('meta[name="robots"]'), path).toHaveAttribute("content", /noindex/);
+    // robots のメタタグがないページもあるので、待たずに今ある分だけを読む（なければ空の文字）
+    const robots = await page.evaluate(() => document.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "");
+    expect(robots, path).not.toMatch(/noindex/);
   }
   await page.goto("/");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://joho1.study-shiken.com");
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Sitemap: https://joho1.study-shiken.com/sitemap.xml");
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap).toContain("https://joho1.study-shiken.com/sets/j1-mock-01");
+  for (const loc of ["https://joho1.study-shiken.com/", "/sets/j1-mock-01", "/words/array", "/articles/joho1-overview"]) {
+    expect(sitemap).toContain(loc);
+  }
+  // 端末の中の記録のページは、人ごとに中身が違うので載せない
   expect(sitemap).not.toContain("/record");
 });
 

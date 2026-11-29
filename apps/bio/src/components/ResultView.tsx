@@ -13,9 +13,10 @@
     共通テストの平均点は年によって大きく動くので、「本番なら何点」とは言えません（docs/spec/11-biology.md 2-2）。
 */
 
+import Link from "next/link";
 import { useState } from "react";
 
-import { fieldName, SKILLS } from "@study-shiken/bio-core/fields";
+import { fieldName, LECTURES, SKILLS } from "@study-shiken/bio-core/fields";
 import type { GradedPart, GradedSet, ScoreRow } from "@study-shiken/bio-core/grading";
 import { markNumbers } from "@study-shiken/bio-core/sets";
 import { choiceSymbol } from "@study-shiken/bio-core/symbols";
@@ -243,6 +244,17 @@ export function ResultView({
                       const g = item.parts.find((x) => x.no === p.no);
                       return g ? <PartResult key={p.no} part={p} graded={g} numbers={numbers} questionId={q.id} /> : null;
                     })}
+                    {/*
+                      関係する用語へのリンク（2026-11-29）。問題のレクチャーの用語の一覧（章の用語のページの、そのレクチャーの見出し）へ飛ぶ。
+                      まちがえた問題の用語を、すぐ覚え直せるようにするため。
+                    */}
+                    {LECTURES[q.lec] && (
+                      <p className="rounded-md bg-bg p-3" data-testid="result-words-link">
+                        <Link href={`/words/chapter/${q.field}#lec-${q.lec}`} className="text-navy underline underline-offset-4 hover:no-underline">
+                          レクチャー {q.lec}「{LECTURES[q.lec]}」の用語を見る
+                        </Link>
+                      </p>
+                    )}
                   </div>
                 </Card>
               </li>
