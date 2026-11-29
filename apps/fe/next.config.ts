@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /*
+    dev ブランチのビルドだけ、入口のサイトの URL を dev のものにする（src の brand の PORTAL_ORIGIN。2026-11-29）。
+    AWS_BRANCH は Amplify Hosting がビルドのときに入れるブランチの名前。手元では入らないので、何も足さない。
+  */
+  env: process.env.AWS_BRANCH === "dev" ? { NEXT_PUBLIC_PORTAL_ORIGIN: "https://dev.study-shiken.com" } : {},
+  /*
     共通の部品のパッケージ（packages/ui。中身は TypeScript のまま）を、このアプリのビルドで変換する指定（MX-4）。
     npm workspaces のパッケージは node_modules からリンクされるので、指定しないと Next.js が変換しない。
   */

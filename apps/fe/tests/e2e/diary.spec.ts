@@ -134,7 +134,9 @@ test.describe("ログインした利用者", () => {
     await page.getByLabel("Eメール").or(page.getByLabel("メールアドレス")).first().fill(user.email);
     await page.getByLabel("パスワード", { exact: true }).fill(user.password);
     await page.getByRole("button", { name: "サインイン" }).first().click();
-    await expect(page.getByRole("button", { name: "ログアウト" })).toBeVisible();
+    // ログインできたかは、ヘッダーのログイン状態の印（data-auth）で確かめる。スマホ幅（640px 未満）では
+    // ログアウトのボタンが「メニュー」の中に隠れていて見えないため（2026-11-29 スマホのデザイン）
+    await expect(page.getByRole("banner")).toHaveAttribute("data-auth", "authenticated");
   }
 
   /** カレンダーの、その日のボタン */

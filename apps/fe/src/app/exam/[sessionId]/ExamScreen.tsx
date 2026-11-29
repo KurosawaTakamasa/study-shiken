@@ -287,9 +287,17 @@ export function ExamScreen() {
   */
   return (
     <div className="flex min-h-screen flex-col">
-      {/* ===== 上部の帯：セット名・問題番号（左）、残り時間・中断・解答終了（右） ===== */}
-      <header className="sticky top-0 z-10 bg-navy text-white shadow-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2">
+      {/*
+        ===== 上部の帯：セット名・問題番号（左）、残り時間・中断・解答終了（右） =====
+        スマホ（640px 未満）では、帯が2段（高さ 約110px）になって問題文の見える範囲が狭かったので、1段にまとめる（2026-11-29）。
+          ・折り返さない（max-sm:flex-nowrap）。ボタンと残り時間の左右の余白・すき間を少し詰める
+          ・残り時間は「残り 99:59」と短く出す（Timer.tsx）
+          ・セット名（h1）は入りきらない分を「…」で省く（truncate）。何問目かは大きく出したまま
+          ・ホーム画面から開いたとき（PWA）に、iPhone の上の切り欠きに重ならないよう、その分だけ上を空ける
+            （env(safe-area-inset-top)。切り欠きのない画面では 0。layout.tsx の viewportFit の説明）
+      */}
+      <header className="sticky top-0 z-10 bg-navy text-white shadow-md max-sm:pt-[env(safe-area-inset-top)]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2 max-sm:flex-nowrap max-sm:gap-x-2">
           <div className="min-w-0">
             {/* 画面の一番大きな見出し（h1）はセット名。読み上げソフトで「何の画面か」が最初に分かるように */}
             <h1 className="truncate text-xs font-normal sm:text-sm">{examSet.title}</h1>
@@ -297,7 +305,7 @@ export function ExamScreen() {
               問{current + 1} / {total}
             </p>
           </div>
-          <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-2 max-sm:shrink-0 max-sm:flex-nowrap max-sm:gap-1.5">
             <Timer remaining={remainingMs(session.deadline, now)} />
             <button type="button" onClick={() => setDialog("suspend")} className={headerButton("outline")}>
               中断
@@ -315,6 +323,7 @@ export function ExamScreen() {
           問題番号の一覧。大きい画面（lg 以上）では左に常に出し、
           スマホでは下の帯の「問題一覧」ボタンで開閉します（hidden ＝ 隠す、lg:block ＝ 大きい画面では出す）。
           スマホで開いたときは、画面の下のほうに重ねて出します（fixed ＝ 画面に固定して重ねる）。
+          下の帯の上に出すため、下から 5rem（80px）に、iPhone のホームバーの分（env(safe-area-inset-bottom)）を足した位置に置きます。
           Esc キーでも閉じられるようにしています（キーボードだけで操作する人のため）。
         */}
         <aside
@@ -328,7 +337,7 @@ export function ExamScreen() {
           }}
           className={`${
             navOpen
-              ? "fixed inset-x-3 bottom-20 z-20 block max-h-[70vh] overflow-y-auto rounded-md border border-line shadow-xl"
+              ? "fixed inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-20 block max-h-[70vh] overflow-y-auto rounded-md border border-line shadow-xl"
               : "hidden"
           } bg-paper p-3 lg:static lg:block lg:max-h-none lg:w-60 lg:shrink-0 lg:self-start lg:overflow-visible lg:rounded-md lg:border lg:shadow-none`}
         >
@@ -469,8 +478,13 @@ export function ExamScreen() {
         </main>
       </div>
 
-      {/* ===== 下の帯：問題一覧（スマホ）、前へ・次へ ===== */}
-      <div className="sticky bottom-0 z-10 border-t border-line bg-paper shadow-[0_-2px_6px_rgba(0,0,0,0.08)]">
+      {/*
+        ===== 下の帯：問題一覧（スマホ）、前へ・次へ =====
+        スマホ（640px 未満）では、3つのボタンを帯の幅いっぱいに同じ幅で並べ、高さも 48px にして、親指で押しやすくする（2026-11-29）。
+        ホーム画面から開いたとき（PWA）は、iPhone の画面の下のホームバーに重ならないよう、その分だけ下を空ける
+        （env(safe-area-inset-bottom)。ホームバーのない画面や PC では 0。layout.tsx の viewportFit の説明）。
+      */}
+      <div className="sticky bottom-0 z-10 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_6px_rgba(0,0,0,0.08)]">
         <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 py-2">
           <button
             type="button"
@@ -478,16 +492,16 @@ export function ExamScreen() {
             onClick={() => setNavOpen((o) => !o)}
             aria-expanded={navOpen}
             aria-controls="question-nav"
-            className={`${CBT_BUTTON} border-navy bg-white text-navy lg:hidden`}
+            className={`${CBT_BUTTON} border-navy bg-white text-navy max-sm:min-h-12 max-sm:flex-1 max-sm:px-2 lg:hidden`}
           >
             問題一覧
           </button>
-          <div className="ml-auto flex gap-2">
+          <div className="ml-auto flex gap-2 max-sm:flex-[2]">
             <button
               type="button"
               onClick={() => goTo(current - 1)}
               disabled={current === 0}
-              className={`${CBT_BUTTON} border-navy bg-white px-4 text-navy`}
+              className={`${CBT_BUTTON} border-navy bg-white px-4 text-navy max-sm:min-h-12 max-sm:flex-1 max-sm:px-2`}
             >
               ← 前へ
             </button>
@@ -495,7 +509,7 @@ export function ExamScreen() {
               type="button"
               onClick={() => goTo(current + 1)}
               disabled={current === total - 1}
-              className={`${CBT_BUTTON} border-navy bg-navy px-4 text-white hover:bg-navy2`}
+              className={`${CBT_BUTTON} border-navy bg-navy px-4 text-white hover:bg-navy2 max-sm:min-h-12 max-sm:flex-1 max-sm:px-2`}
             >
               次へ →
             </button>
@@ -554,8 +568,9 @@ const CBT_BUTTON =
  * @returns クラスの文字列
  */
 function headerButton(kind: "outline" | "solid"): string {
+  // max-sm:px-2.5 ＝ スマホでは左右の余白を少し詰めて、上の帯を1段に収める（ExamScreen の上の帯の説明）
   const base =
-    "inline-flex min-h-11 items-center rounded-md px-3 text-sm font-bold " +
+    "inline-flex min-h-11 items-center rounded-md px-3 text-sm font-bold whitespace-nowrap max-sm:px-2.5 " +
     "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white";
   return kind === "solid"
     ? `${base} bg-white text-navy hover:bg-bg`

@@ -687,7 +687,7 @@ test("URL に ?tab=python を付けると、はじめから「Python から訳�
   await expect(page.getByRole("tab", { name: "Python から訳す" })).toHaveAttribute("aria-selected", "true");
 });
 
-test("ヘッダー：リンク4つが1行に並び、横にはみ出さない。PC 幅ではボタンもロゴと同じ行", async ({ page }) => {
+test("ヘッダー：リンク4つが1行に並び、横にはみ出さない。PC 幅ではボタンもロゴと同じ行（スマホ幅はメニューの中）", async ({ page }) => {
   /** ヘッダーのリンクが何行に並んでいるか、ボタンがロゴと同じ行か、横にはみ出した幅 */
   const measure = () =>
     page.evaluate(() => {
@@ -699,7 +699,18 @@ test("ヘッダー：リンク4つが1行に並び、横にはみ出さない。
       return { rows, sameRow, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
     });
 
-  for (const width of [375, 768, 1280]) {
+  /*
+    スマホ幅（375px）は、2026-11-29 のスマホのデザインから、リンクの行を出さず「メニュー」ボタンの中に並べる
+    （MobileMenu.tsx。メニューの開け閉めは mobile-menu.spec.ts で確かめる）。ここでは、リンクの行が出ていないことと、
+    はみ出さないことだけを確かめる。
+  */
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/");
+  await expect(page.getByRole("banner").getByRole("button", { name: "メニュー" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "出題モード" })).toBeHidden();
+  expect((await measure()).overflow, "375px のはみ出し").toBe(0);
+
+  for (const width of [768, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/");
     await expect(page.getByRole("navigation", { name: "出題モード" })).toBeVisible();

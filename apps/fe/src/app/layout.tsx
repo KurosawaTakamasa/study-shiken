@@ -81,9 +81,16 @@ export const metadata: Metadata = {
   themeColor ＝ スマホのブラウザの上の帯（アドレスバーなど）と、ホーム画面から起動したときの上の帯の色。
   ヘッダーと同じ紺色にして、つながって見えるようにしています（PWA。2026-11-29。色は packages/ui/src/pwa.ts）。
   Next.js 14 から、themeColor は metadata ではなく viewport に書く決まりです。
+
+  viewportFit: "cover" ＝ iPhone の画面の切り欠き（上のカメラの部分や、下のホームバー）の下まで、ページを広げて描く指定です
+  （2026-11-29 スマホのデザイン）。これを付けると、CSS の env(safe-area-inset-top / bottom / left / right) で
+  「切り欠きに重なる幅」が分かるようになり、ヘッダー（Header.tsx）・解答画面の下の帯（ExamScreen.tsx）・左右の余白（globals.css）で、
+  その分だけ空けられます。付けないと env() はいつも 0 になり、ホーム画面から開いたときに、下の帯がホームバーに重なることがあります。
+  PC や切り欠きのない画面では env() が 0 なので、見た目は変わりません。
 */
 export const viewport: Viewport = {
   themeColor: PWA_THEME_COLOR,
+  viewportFit: "cover",
 };
 
 /**

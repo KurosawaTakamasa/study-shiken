@@ -80,7 +80,9 @@ async function login(page: Page, next: string) {
   await page.getByRole("button", { name: "サインイン" }).first().click();
   await expect(page).toHaveURL(new RegExp(next));
   // URL だけでは、ログインに失敗して同じ画面に戻った場合と区別できないので、ログアウトのボタンで確かめる
-  await expect(page.getByRole("button", { name: "ログアウト" })).toBeVisible();
+  // ログインできたかは、ヘッダーのログイン状態の印（data-auth）で確かめる。スマホ幅（640px 未満）では
+  // ログアウトのボタンが「メニュー」の中に隠れていて見えないため（2026-11-29 スマホのデザイン）
+  await expect(page.getByRole("banner")).toHaveAttribute("data-auth", "authenticated");
 }
 
 /** ゲストで練習 第1回を始め、解答画面が出るまで待つ。解答画面の URL を返す */

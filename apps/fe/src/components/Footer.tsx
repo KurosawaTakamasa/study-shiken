@@ -22,6 +22,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { InstallAppButton } from "@study-shiken/ui/InstallAppButton";
+
 import { PORTAL_ORIGIN, PRIVACY_URL, SITE_NAME, TERMS_URL } from "@/lib/brand";
 
 /*
@@ -95,6 +97,13 @@ export function Footer() {
             {SITE_NAME}のトップ（ほかの試験を選ぶ）
           </a>
         </p>
+        {/*
+          「ホーム画面に追加」のボタン（PWA。2026-11-29 開発者の依頼「スマホの場合のみ」）。
+          共通の部品（packages/ui）で、追加できないブラウザや、すでにホーム画面から開いているときは何も出さない。
+          sm:hidden ＝ 640px 以上（PC）では出さない（PC の Chrome でもインストールの知らせは来るが、開発者の決めでスマホだけにする）。
+          スマホのメニュー（MobileMenu.tsx）の中にもある。ページを読み終えた人にも見つけてもらえるよう、ここにも置く。
+        */}
+        <InstallAppButton className="mt-4 sm:hidden" />
         <p className="mt-2 text-xs">本サイトは IPA（独立行政法人情報処理推進機構）とは関係ありません。</p>
         <p className="mt-1 text-xs">
           © {COPYRIGHT_YEAR} {SITE_NAME}

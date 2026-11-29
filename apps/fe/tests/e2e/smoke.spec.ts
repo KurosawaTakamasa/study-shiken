@@ -135,17 +135,18 @@ test("模擬試験の一覧：まだ解いていない最初の回を「次に�
 });
 
 /*
-  2026-11-27 の使いやすさの改善 B：スマホ幅（375px）のヘッダーを2段（1段め：ロゴとボタン、2段め：出題モードのリンク）にする。
-  以前はボタンがロゴの下に落ちて3段になっていた。ボタンの上の端がロゴの下の端より上にあれば、同じ段に並んでいる。
+  2026-11-27 の使いやすさの改善 B：スマホ幅（375px）のヘッダーで、ボタンがロゴと同じ段に並ぶ。
+  2026-11-29 のスマホのデザインで、スマホのヘッダーは「ロゴ」と「メニュー」ボタンの1段になった（MobileMenu.tsx）。
+  ボタンの上の端がロゴの下の端より上にあれば、同じ段に並んでいる。メニューの開け閉めは mobile-menu.spec.ts で確かめる。
 */
-test("スマホ幅（375px）のヘッダーで、ログインのボタンがロゴと同じ段に並ぶ", async ({ page }) => {
+test("スマホ幅（375px）のヘッダーで、メニューのボタンがロゴと同じ段に並ぶ", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto("/mock");
   const header = page.getByRole("banner");
   const logo = await header.getByRole("link", { name: /スタディしけん/ }).boundingBox();
-  const login = await header.getByRole("link", { name: "ログイン・新規登録" }).boundingBox();
-  expect(logo && login).toBeTruthy();
-  expect(login!.y).toBeLessThan(logo!.y + logo!.height);
+  const menu = await header.getByRole("button", { name: "メニュー" }).boundingBox();
+  expect(logo && menu).toBeTruthy();
+  expect(menu!.y).toBeLessThan(logo!.y + logo!.height);
   // 横にはみ出さない
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

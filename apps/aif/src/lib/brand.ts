@@ -35,7 +35,14 @@ export const DISCLAIMER =
 export const AUTHOR_TITLE = "専門学校で情報処理技術者試験の授業を担当する教員";
 
 /** 入口のサイト（試験を選ぶページ。2026-11-29。フッターからリンクする） */
-export const PORTAL_ORIGIN = "https://study-shiken.com";
+/*
+  dev のサイト（Amplify Hosting の dev ブランチ）では、dev の入口（dev.study-shiken.com）へリンクする（2026-11-29 開発者の決定）。
+  dev のアカウントは本番とは別なので、本番の入口へ移るとログインし直しになるため。
+  NEXT_PUBLIC_PORTAL_ORIGIN は next.config.ts が、ビルドのときのブランチ（AWS_BRANCH）が dev のときだけ入れる。
+  NEXT_PUBLIC_ で始まる環境変数は、ビルドのときに値がプログラムに書き込まれる（画面でも読める）。秘密の値ではない。
+  手元・本番・Lambda では入らないので、本番の入口になる。
+*/
+export const PORTAL_ORIGIN = process.env.NEXT_PUBLIC_PORTAL_ORIGIN || "https://study-shiken.com";
 
 /*
   利用規約とプライバシーポリシーのページ。スタディしけんのすべてのサイトで共通の文書で、入口のサイトに1か所だけ置いています

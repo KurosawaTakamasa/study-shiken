@@ -34,7 +34,9 @@ async function login(page: Page, user: TestUser, next: string) {
   await page.getByRole("button", { name: "サインイン" }).first().click();
   await expect(page).toHaveURL(new RegExp(next));
   // スマホ幅では「ログイン中」の文字を出さないので（M9）、ログアウトのボタンでログインを確かめる
-  await expect(page.getByRole("button", { name: "ログアウト" })).toBeVisible();
+  // ログインできたかは、ヘッダーのログイン状態の印（data-auth）で確かめる。スマホ幅（640px 未満）では
+  // ログアウトのボタンが「メニュー」の中に隠れていて見えないため（2026-11-29 スマホのデザイン）
+  await expect(page.getByRole("banner")).toHaveAttribute("data-auth", "authenticated");
 }
 
 /** 横にはみ出していない（横スクロールが出ていない）こと */

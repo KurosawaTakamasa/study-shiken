@@ -52,14 +52,26 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
     <>
       <JsonLd data={jsonLd} />
       <nav aria-label="パンくず" className="mb-4 text-sm text-sub">
-        <ol className="flex flex-wrap items-center gap-x-2">
+        {/*
+          スマホ（640px 未満）では、パンくずを1行に収める（max-sm:flex-nowrap）。
+          記事の題名のような長い「今いるページ」の名前は、折り返すと「＞」だけが前の行に残ったりして読みにくいので、
+          入りきらない分を「…」で省く（max-sm:truncate）。同じ名前は、すぐ下の見出し（h1）に全部出ているので困らない。
+          min-w-0 ＝ flex の中の項目が、文字の長さより狭く縮めるようにする指定（これがないと truncate が効かない）。
+          PC では今までどおり、折り返して全部を出す。
+        */}
+        <ol className="flex flex-wrap items-center gap-x-2 max-sm:flex-nowrap">
           {items.map((item, i) => {
             const isLast = i === items.length - 1;
             return (
-              <li key={item.href} className="flex items-center gap-x-2">
+              <li
+                key={item.href}
+                className={`flex items-center gap-x-2 ${isLast ? "max-sm:min-w-0" : "max-sm:shrink-0"}`}
+              >
                 {i > 0 && <span aria-hidden="true">＞</span>}
                 {isLast ? (
-                  <span aria-current="page">{item.name}</span>
+                  <span aria-current="page" className="max-sm:truncate">
+                    {item.name}
+                  </span>
                 ) : (
                   <Link href={item.href} className={LINK_CLASS}>
                     {item.name}

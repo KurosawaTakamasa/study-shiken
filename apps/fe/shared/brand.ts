@@ -77,7 +77,14 @@ export const NOREPLY_EMAIL = "noreply@study-shiken.com";
 export const SITE_ORIGIN = "https://fe.study-shiken.com";
 
 /** 入口のサイト（試験を選ぶページ。2026-11-29。各試験のアプリのフッターからリンクする） */
-export const PORTAL_ORIGIN = "https://study-shiken.com";
+/*
+  dev のサイト（Amplify Hosting の dev ブランチ）では、dev の入口（dev.study-shiken.com）へリンクする（2026-11-29 開発者の決定）。
+  dev のアカウントは本番とは別なので、本番の入口へ移るとログインし直しになるため。
+  NEXT_PUBLIC_PORTAL_ORIGIN は next.config.ts が、ビルドのときのブランチ（AWS_BRANCH）が dev のときだけ入れる。
+  NEXT_PUBLIC_ で始まる環境変数は、ビルドのときに値がプログラムに書き込まれる（画面でも読める）。秘密の値ではない。
+  手元・本番・Lambda では入らないので、本番の入口になる。
+*/
+export const PORTAL_ORIGIN = process.env.NEXT_PUBLIC_PORTAL_ORIGIN || "https://study-shiken.com";
 
 /*
   利用規約・プライバシーポリシー。2026-11-29 から、すべてのサイトで共通の文書として、入口のサイト（apps/portal）で管理しています

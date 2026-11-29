@@ -19,6 +19,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
+import { MobileMenu } from "@/components/MobileMenu";
 import { buttonClass } from "@/components/ui/Button";
 import { APP_NAME, SITE_NAME } from "@/lib/brand";
 import { signOutUser, useAuthStatus } from "@/lib/use-auth-status";
@@ -107,17 +108,17 @@ const NAV_LINK_CLASS =
   buttonClass のフォーカスの枠は青（sel）で、紺色の背景の上では見えにくいので、白に変えている。
   末尾の「!」は Tailwind の「このクラスを優先する」（CSS の !important）という印で、
   buttonClass の中の青い枠の指定より、こちらを確実に優先させるために付けている。
-  スマホ幅（640px 未満）では、左右の余白を少し詰める（max-sm:px-3 ＝ 640px 未満のときだけ px-3）。
-  ログイン中の「マイページ」「ログアウト」を、ロゴと同じ1行目に収めるため（2026-11-27。APP_NAME_BREAK の説明）。
+  スマホ幅（640px 未満）では、このボタンは出さず、「メニュー」の中に置く（2026-11-29。MobileMenu.tsx）。
 */
-const HEADER_BUTTON_CLASS = buttonClass("secondary", "md", "text-sm max-sm:px-3 focus-visible:outline-white!");
+const HEADER_BUTTON_CLASS = buttonClass("secondary", "md", "text-sm focus-visible:outline-white!");
 
 /*
-  アプリ名を「基本情報技術者試験」と「科目B模試」に分ける位置（2026-11-27 の使いやすさの改善 B）。
-  スマホ幅では、アプリ名を1行で出すと幅が足りず、ログインのボタンがロゴの下に落ちて、
-  ヘッダーが「ロゴ／ボタン／リンク」の3段（375px で高さ 152px）になっていました。
-  そこで、スマホ幅だけアプリ名を言葉の切れ目で2行に分けてロゴの幅を狭くし、ボタンをロゴの横に戻して2段にします。
-  名前は brand.ts から読むので、「科目B」が見つからないとき（名前を変えたとき）は分けずに1行で出します。
+  アプリ名を「基本情報技術者試験」と「科目B模試」に分ける位置（2026-11-27 の使いやすさの改善 B。2026-11-29 に見直し）。
+  2026-11-27 は、スマホ幅でアプリ名をいつもここで2行に分けて、ロゴの横にボタンを並べていました。
+  2026-11-29 からスマホのヘッダーは「ロゴ」と「メニュー」ボタンの1段（MobileMenu.tsx）になり、横に余裕ができたので、
+  アプリ名は1行で出し、入りきらない狭い画面（320px など）のときだけ、ここで折り返します
+  （前と後ろを、それぞれ折り返さないかたまり〈inline-block〉にする。言葉の途中では割れない）。
+  名前は brand.ts から読むので、「科目B」が見つからないとき（名前を変えたとき）は分けずに出します。
 */
 const APP_NAME_BREAK = APP_NAME.indexOf("科目B");
 
@@ -137,29 +138,50 @@ export function Header() {
 
   if (pathname.startsWith("/exam/")) return null;
 
+  /** ログアウトのボタンを押したとき（PC のボタンと、スマホのメニューの中のボタンで同じ処理） */
+  const onSignOut = () => {
+    /*
+      ログアウトの処理を始めて、終わるのを待たずにトップへ移動する（以前と同じ動き）。
+      終わると useAuthStatus が "unauthenticated" に変わり、ボタンが「ログイン・新規登録」に切り替わる。
+      void ＝ 「返ってくる Promise（あとで終わる処理の結果）を、ここでは待たない」と明示する書き方。
+    */
+    void signOutUser();
+    router.push("/");
+  };
+
   return (
-    <header className="bg-navy text-white">
-      {/* flex-wrap ＝ 横に入りきらないときは折り返す（スマホ幅で、リンクが画面の外にはみ出さないように） */}
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-0 px-4 py-2">
+    /*
+      relative ＝ スマホのメニュー（MobileMenu。absolute で重ねる）の位置の基準にする。
+      max-sm:pt-[env(safe-area-inset-top)] ＝ スマホで、ホーム画面から開いたとき（PWA）に、
+      iPhone の画面の上の切り欠き（時計や電池の帯）に重ならないよう、その分だけ上を空ける。
+      env(safe-area-inset-top) は、切り欠きのない画面やふつうのブラウザでは 0 なので、見た目は変わらない。
+      data-auth ＝ ログイン状態（テストが、画面の幅に関係なくログインできたかを確かめるための印）。
+    */
+    <header className="relative bg-navy text-white max-sm:pt-[env(safe-area-inset-top)]" data-auth={authStatus}>
+      {/*
+        flex-wrap ＝ 横に入りきらないときは折り返す（640px〜1023px で、リンクを2行目に並べるため）。
+        スマホ（640px 未満）では「ロゴ」と「メニュー」ボタンの1段にするので、折り返さない（max-sm:flex-nowrap）。
+      */}
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-0 px-4 py-2 max-sm:flex-nowrap max-sm:gap-x-3">
         {/*
           ロゴ（トップページへのリンク）。サイト名を小さく・アプリ名を大きく、2段で出す。
           読み上げソフトでは「スタディしけん 基本情報技術者試験科目B模試」と続けて読まれる。
         */}
         <Link
           href="/"
-          className="flex flex-col py-1 leading-tight focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="flex min-w-0 flex-col py-1 leading-tight focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <span className="text-xs">{SITE_NAME}</span>
           {/*
-            アプリ名は長い（「基本情報技術者試験科目B模試」）ので、スマホ幅では2行に分ける（上の APP_NAME_BREAK の説明）。
-            <br className="sm:hidden" /> ＝ 640px 未満のときだけ効く改行。読み上げでは改行に関係なく続けて読まれる。
+            アプリ名は長い（「基本情報技術者試験科目B模試」）ので、スマホ幅では少し小さく（15px）して1行に収め、
+            入りきらないときだけ「科目B」の前で折り返す（上の APP_NAME_BREAK の説明）。
+            max-sm:inline-block ＝ 640px 未満のときだけ、それぞれを折り返さないかたまりにする（PC では今までどおり）。
           */}
-          <span className="text-base font-bold sm:text-lg">
+          <span className="text-base font-bold max-sm:text-[15px] sm:text-lg">
             {APP_NAME_BREAK > 0 ? (
               <>
-                {APP_NAME.slice(0, APP_NAME_BREAK)}
-                <br className="sm:hidden" />
-                {APP_NAME.slice(APP_NAME_BREAK)}
+                <span className="max-sm:inline-block">{APP_NAME.slice(0, APP_NAME_BREAK)}</span>
+                <span className="max-sm:inline-block">{APP_NAME.slice(APP_NAME_BREAK)}</span>
               </>
             ) : (
               APP_NAME
@@ -174,14 +196,13 @@ export function Header() {
               1行に全部を詰めると、ログイン中のボタン（マイページ・ログアウト）が中途半端に折り返してしまうため、
               はじめから「2行目はリンクの行」と決めて、きれいにそろえる。
             ・幅 1024px 以上（lg:）：全部を1行に並べる。
-            ・640px より狭いとき（スマホ）は、リンクの行を1行に収めるため、アイコンを隠し（hidden sm:inline-flex）、
-              文字を少し小さく（15px）、すき間を詰める（gap-x-4）。意味は文字で伝わるので、アイコンがなくても困らない。
-            ・さらに狭い画面（320px など）では、横にはみ出さないように、最後の手段として折り返す（flex-wrap）。
+            ・640px より狭いとき（スマホ）は、このリンクの行を出さず（max-sm:hidden）、「メニュー」ボタンの中に並べる
+              （2026-11-29。MobileMenu.tsx。ヘッダーを1段にして、問題文や解説を読む場所を広く取るため）。
           whitespace-nowrap ＝ 1つのリンクの文字の途中では折り返さない指定（「擬似言語を／動かす」と割れないように）。
         */}
         <nav
           aria-label="出題モード"
-          className="order-last flex w-full flex-wrap gap-x-4 gap-y-0 text-[15px] font-bold sm:gap-x-5 sm:text-base lg:order-none lg:w-auto"
+          className="order-last flex w-full flex-wrap gap-x-4 gap-y-0 text-[15px] font-bold max-sm:hidden sm:gap-x-5 sm:text-base lg:order-none lg:w-auto"
         >
           {MODE_LINKS.map((m) => (
             <Link
@@ -198,8 +219,11 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        {/* whitespace-nowrap：ボタンの文字（「ログイン・新規登録」など）を途中で折り返さない */}
-        <div className="ml-auto flex items-center gap-2 text-sm whitespace-nowrap sm:gap-3">
+        {/*
+          whitespace-nowrap：ボタンの文字（「ログイン・新規登録」など）を途中で折り返さない。
+          スマホ（640px 未満）では、マイページ・ログアウト・ログインも「メニュー」の中に入れるので、ここは出さない（max-sm:hidden）。
+        */}
+        <div className="ml-auto flex items-center gap-2 text-sm whitespace-nowrap max-sm:hidden sm:gap-3">
           {authStatus === "authenticated" && (
             <>
               {/*
@@ -214,19 +238,7 @@ export function Header() {
               >
                 マイページ
               </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  /*
-                    ログアウトの処理を始めて、終わるのを待たずにトップへ移動する（以前と同じ動き）。
-                    終わると useAuthStatus が "unauthenticated" に変わり、ボタンが「ログイン・新規登録」に切り替わる。
-                    void ＝ 「返ってくる Promise（あとで終わる処理の結果）を、ここでは待たない」と明示する書き方。
-                  */
-                  void signOutUser();
-                  router.push("/");
-                }}
-                className={HEADER_BUTTON_CLASS}
-              >
+              <button type="button" onClick={onSignOut} className={HEADER_BUTTON_CLASS}>
                 ログアウト
               </button>
             </>
@@ -237,6 +249,8 @@ export function Header() {
             </Link>
           )}
         </div>
+        {/* スマホ（640px 未満）だけの「メニュー」ボタンと、開け閉めするメニュー（MobileMenu.tsx。PC では出ない） */}
+        <MobileMenu links={MODE_LINKS} authStatus={authStatus} onSignOut={onSignOut} />
       </div>
     </header>
   );

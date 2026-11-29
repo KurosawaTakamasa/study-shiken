@@ -51,14 +51,20 @@
     （Windows の游ゴシック・メイリオ、Mac・iPhone のヒラギノ、Android の Noto Sans JP）。
   */
   --font-sans:
-    "Yu Gothic UI", "Yu Gothic", "Meiryo", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
-    sans-serif;
+    "Yu Gothic UI", "Yu Gothic", "Meiryo", "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
 }
 
 body {
   background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  /*
+    iPhone を横にしたとき、画面の左右の切り欠き（カメラの部分）に文字が重ならないよう、その分だけ空ける
+    （layout.tsx の viewportFit: "cover" の説明）。切り欠きのない画面や PC では 0 なので、見た目は変わらない。
+  */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
 /*
@@ -73,5 +79,58 @@ body {
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]) {
     cursor: pointer;
+  }
+}
+
+/*
+  ================================================================
+  スマホ（幅 640px 未満）だけの文字の折り返し（2026-11-29 開発者の依頼「スマホで見ると不自然な改行がある」）
+  ================================================================
+  日本語は、ふつう「どの文字の間でも」行を折り返せます。PC の広い画面では気になりませんが、スマホの狭い画面では、
+  見出しやボタンが「グラ／フ」「出／題範囲」のように、言葉の途中で折れて読みにくくなっていました。
+  そこで、スマホの幅のときだけ、次の3つを使います（PC の見た目は変えないため、@media で 640px 未満に限る）。
+
+    word-break: auto-phrase … 文節（「基本情報／科目Bの／整列」のような、意味のまとまり）の切れ目で折り返す。
+                              Chrome・Edge（Android のスマホも）が対応。対応していないブラウザ（今の iPhone の Safari など）では、
+                              この行は読み飛ばされ、今までどおりの折り返しになるだけ（壊れはしない）。
+    text-wrap: balance      … 見出しの各行の長さをそろえる（最後の行に1〜2文字だけ落ちるのを防ぐ）。Safari も対応。
+    text-wrap: pretty       … 文章の最後の行が1文字だけにならないよう、少し前で折り返す（Chrome・Safari が対応）。
+
+  overflow-wrap: break-word は、文節がとても長くて1行に入りきらないときに、その中で折り返してよいという指定です
+  （文節で折り返すようにすると、長い文節が画面の横にはみ出すことがあるため。最後の手段）。
+  anywhere ではなく break-word にしているのは、表の列の幅の計算（いちばん狭くできる幅）を変えないためです
+  （anywhere だと、表の列が1文字ずつの幅まで縮んでしまうことがある）。
+
+  @layer base に入れるのは、各画面のクラス（truncate ＝ 1行で「…」にする、など）のほうを優先させるためです
+  （レイヤーの外に書くと、どのクラスよりも強くなり、1行のはずの見出しが折り返してしまう）。
+
+  問題文のプログラム（擬似言語）や、コードの欄（pre・code）は、行の形そのものに意味があるので、ここでは何もしません
+  （それらは、もともと折り返さずに横にスクロールする作り）。
+*/
+@layer base {
+  @media (width < 40rem) {
+    body {
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
+    }
+    pre,
+    code {
+      word-break: normal;
+      overflow-wrap: normal;
+    }
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      text-wrap: balance;
+    }
+    p,
+    li,
+    dd,
+    td {
+      text-wrap: pretty;
+    }
   }
 }

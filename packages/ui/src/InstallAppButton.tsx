@@ -134,8 +134,9 @@ export function InstallAppButton({ variant = "secondary", className = "" }: Prop
       >
         <span aria-hidden="true">＋ </span>ホーム画面に追加
       </button>
+      {/* 手順の枠は、置く場所（紺色のメニューなど）の文字色を受け継がないよう、文字色を text-ink に決めておく */}
       {mode === "ios" && showIosHelp && (
-        <p id="install-ios-help" className="mt-2 rounded-md border border-line bg-paper p-3 text-sm leading-relaxed">
+        <p id="install-ios-help" className="mt-2 rounded-md border border-line bg-paper p-3 text-left text-sm leading-relaxed text-ink">
           Safari の画面の下（iPad は上）にある<span className="font-bold">共有ボタン</span>（四角から上向きの矢印が出ている形）を押し、
           <span className="font-bold">「ホーム画面に追加」</span>を選んでください。ホーム画面のアイコンから、アプリのように開けます。
         </p>

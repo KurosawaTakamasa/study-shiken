@@ -52,7 +52,9 @@ async function login(page: Page, user: TestUser, next: string) {
     ログイン画面の URL（/login?next=/mypage）にも戻り先の文字が含まれるので、URL だけでは
     「ログインが終わった」と言えない。ヘッダーの「ログアウト」ボタンが出るまで待つ。
   */
-  await expect(page.getByRole("button", { name: "ログアウト" })).toBeVisible();
+  // ログインできたかは、ヘッダーのログイン状態の印（data-auth）で確かめる。スマホ幅（640px 未満）では
+  // ログアウトのボタンが「メニュー」の中に隠れていて見えないため（2026-11-29 スマホのデザイン）
+  await expect(page.getByRole("banner")).toHaveAttribute("data-auth", "authenticated");
   await expect(page).toHaveURL(new RegExp(`^[^?]*${next}`));
 }
 
