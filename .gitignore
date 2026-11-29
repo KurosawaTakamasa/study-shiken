@@ -66,3 +66,6 @@ apps/*/tools/verify/.venv/
 
 # Python が自動で作るキャッシュ（作り直せるので Git に入れない）
 __pycache__/
+
+# エディタ（vim）の一時ファイル
+*.swp
