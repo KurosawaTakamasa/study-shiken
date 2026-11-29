@@ -154,7 +154,9 @@ export function gradeSet(
       answer: q.answer,
       explanation: q.explanation,
       expl: explBlocksOf(q),
-      choiceNotes: q.choiceNotes ?? [],
+      // 読みやすい形の解説（expl）がある問題は、選択肢ごとの解説を expl の中（表など）に取り込んでいるので、
+      // 別の箇条書きとしては返さない（同じことが2回出ないようにするため）
+      choiceNotes: q.expl && q.expl.length > 0 ? [] : (q.choiceNotes ?? []),
     };
   });
   const summary = summarize(questions.map((q, i) => ({ domain: q.domain, correct: items[i].correct })));

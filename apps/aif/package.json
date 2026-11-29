@@ -12,6 +12,7 @@
     "e2e": "playwright test",
     "import:stock": "node scripts/import-stock.mjs",
     "content:build-sets": "tsx scripts/build-sets.ts",
+    "content:check-expl": "tsx scripts/check-expl.ts",
     "outputs:sandbox": "cp ../fe/amplify_outputs.json ./amplify_outputs.json"
   },
   "dependencies": {

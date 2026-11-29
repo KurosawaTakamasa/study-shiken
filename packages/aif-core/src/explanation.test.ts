@@ -55,6 +55,18 @@ describe("explBlocksOf", () => {
   });
 });
 
+describe("gradeSet と expl", () => {
+  it("expl がある問題は、choiceNotes を別に返さない（expl に取り込んでいるため）", async () => {
+    const { gradeSet } = await import("./grading");
+    const r = gradeSet(
+      [{ id: "q1", domain: 1, answer: ["A"], explanation: "e", expl: good, choiceNotes: [["B", "違う"]] }],
+      { q1: ["A"] },
+    );
+    expect(r.items[0].expl).toBe(good);
+    expect(r.items[0].choiceNotes).toEqual([]);
+  });
+});
+
 describe("splitBold", () => {
   it("**…** を太字の部分に分ける", () => {
     expect(splitBold("答えは **B** です")).toEqual([
