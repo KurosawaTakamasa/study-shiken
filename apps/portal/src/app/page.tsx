@@ -62,6 +62,29 @@ const EXAM_LIST_JSON_LD = {
 const LINK = "text-navy underline underline-offset-4 hover:no-underline";
 
 /**
+ * 空白で区切った語ごとに、途中で折り返さないように並べる（ボタンの文字用）。
+ * 日本語は、ブラウザがどの文字の間でも折り返してよいと考えるため、
+ * スマホの細い画面では「AWS 認定 AI プラク／ティショナーの演習へ」のように、語の途中で折れてしまいます。
+ * 語を1つずつ white-space: nowrap（折り返さない）の箱に入れ、折り返しを空白の位置だけにします。
+ *
+ * @param props.text 表示する文字（空白で語を区切る）
+ * @returns 語ごとの <span> を空白でつないだもの
+ */
+function NoBreakWords({ text }: { text: string }) {
+  const words = text.split(" ");
+  return (
+    <>
+      {words.map((w, i) => (
+        <span key={i}>
+          <span className="whitespace-nowrap">{w}</span>
+          {i < words.length - 1 ? " " : ""}
+        </span>
+      ))}
+    </>
+  );
+}
+
+/**
  * 試験のカード1枚。
  * 公開中ならカードの下にアプリへのボタンを出し、準備中なら印だけ出す（リンクは出さない）。
  *
@@ -93,9 +116,8 @@ function ExamCard({ exam }: { exam: ExamEntry }) {
       </ul>
       {open ? (
         // 別のサイト（サブドメイン）へ移るので、Next.js の Link ではなく、ふつうの <a> を使う。
-        // max-sm:text-balance ＝ スマホで文字が2行になるとき、2行の長さをそろえる（「…ショナーの／演習へ」の形を避ける。globals.css）
-        <a href={href} className={buttonClass("primary", "md", "mt-4 w-full max-sm:text-balance")}>
-          {exam.name}の演習へ
+        <a href={href} className={buttonClass("primary", "md", "mt-4 w-full")}>
+          <NoBreakWords text={`${exam.name}の演習へ`} />
         </a>
       ) : (
         <p className="mt-4 text-sm text-sub">公開まで、もうしばらくお待ちください。</p>
