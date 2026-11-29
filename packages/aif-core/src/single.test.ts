@@ -1,7 +1,7 @@
 /* 1問ずつのモードの出す順番（single.ts）の単体テスト */
 import { describe, expect, it } from "vitest";
 
-import { lastResults, parseOrder, pickSingle, shuffle } from "./single";
+import { lastResults, parseOrder, pickSingle, shuffle, summarizeSingle } from "./single";
 
 const pool = [
   { id: "q1", domain: 1 as const },
@@ -66,5 +66,14 @@ describe("shuffle・parseOrder", () => {
     expect(parseOrder("wrong")).toBe("wrong");
     expect(parseOrder("all")).toBeNull();
     expect(parseOrder(1)).toBeNull();
+  });
+});
+
+describe("summarizeSingle（終了したときの結果。2026-11-29）", () => {
+  it("解いた数・正解の数・正答率（四捨五入）", () => {
+    expect(summarizeSingle([{ correct: true }, { correct: false }, { correct: true }])).toEqual({ answered: 3, correct: 2, rate: 67 });
+  });
+  it("1問も解いていなければ、正答率は null", () => {
+    expect(summarizeSingle([])).toEqual({ answered: 0, correct: 0, rate: null });
   });
 });

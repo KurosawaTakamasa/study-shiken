@@ -66,36 +66,27 @@ export function DailyQuestionCard() {
       </h2>
 
       {/*
-        読み込み中も、読み込んだあとと同じ形（太字の1行と、説明の文）を先に出しておきます（2026-11-29 の表示の速さの点検）。
-        Lighthouse の LCP（いちばん大きな文や画像が出るまでの時間）は、あとから大きな文が出ると、その時刻で測ります。
-        説明の文が問題を受け取ってから初めて出ると、遅いスマホの回線の想定で 4秒あまりかかっていました。
-        同じ大きさの文を先に出しておけば、中身が入れかわっても、表示はすぐに終わったと見なされ、
-        カードの高さも変わらないので、下の部分がずれません（CLS ＝ 表示のずれ）。
+        読み込み中も、読み込んだあとと同じ形（太字の1行と、説明の文）を出し、中身の文字だけを入れかえます（2026-11-29 の表示の速さの点検）。
+        Lighthouse の LCP（いちばん大きな文や画像が出るまでの時間）は、あとから大きな文が「新しい要素として」出ると、その時刻で測ります。
+        最初は読み込み中と読み込んだあとを別の <p> にしていたため、本番で測り直しても 4.7秒のままでした。
+        同じ <p> を使い続ければ、最初の表示（サーバーで作った HTML）の時刻で測られ、カードの高さも変わりにくくなります（CLS ＝ 表示のずれ）。
+        読み込めなかったとき（error）は、説明の文の代わりに案内を出します。
       */}
-      {state.kind === "loading" && (
-        <>
-          <p className="font-bold text-sub">読み込んでいます…</p>
-          <p className="mt-1 text-sm text-sub">{DAILY_LOADING_TEXT}</p>
-        </>
-      )}
-
-      {state.kind === "error" && (
-        <p className="mb-3 text-sm text-sub">今日のおすすめ問題を読み込めませんでした。解く画面で、もう一度読み込めます。</p>
-      )}
-
-      {state.kind === "ready" && (
-        <>
-          <p className="font-bold" data-testid="daily-card-meta">
-            {dailyMetaText(state.res)}
-          </p>
-          <p className="mt-1 text-sm text-sub">{dailyReasonText(state.res, signedIn)}</p>
-          {dailyTodayText(state.res) && (
-            // 解いたかどうかは、色ではなく文字で伝える
-            <p className="mt-1 text-sm font-bold" data-testid="daily-card-today">
-              ✓ {dailyTodayText(state.res)}
-            </p>
-          )}
-        </>
+      <p className={state.kind === "ready" ? "font-bold" : "font-bold text-sub"} data-testid={state.kind === "ready" ? "daily-card-meta" : undefined}>
+        {state.kind === "ready" ? dailyMetaText(state.res) : state.kind === "error" ? "読み込めませんでした" : "読み込んでいます…"}
+      </p>
+      <p className={state.kind === "error" ? "mt-1 mb-3 text-sm text-sub" : "mt-1 text-sm text-sub"}>
+        {state.kind === "ready"
+          ? dailyReasonText(state.res, signedIn)
+          : state.kind === "error"
+            ? "今日のおすすめ問題を読み込めませんでした。解く画面で、もう一度読み込めます。"
+            : DAILY_LOADING_TEXT}
+      </p>
+      {state.kind === "ready" && dailyTodayText(state.res) && (
+        // 解いたかどうかは、色ではなく文字で伝える
+        <p className="mt-1 text-sm font-bold" data-testid="daily-card-today">
+          ✓ {dailyTodayText(state.res)}
+        </p>
       )}
 
       <div className="mt-3">

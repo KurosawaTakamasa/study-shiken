@@ -1,25 +1,37 @@
 "use client";
 /*
   ================================================================
-  SingleView：1問ずつのモードの中身（2026-11-29）
+  SingleView：1問ずつのモードの中身（2026-11-29。同じ日に、3つの段階の流れに作り直した）
   ================================================================
   "use client" にしているのは、ログイン状態・選んだ答え・今の問題など、操作のたびに変わる値（状態）を持つためです。
 
-  ■ 流れ
-    1. 分野（すべての分野／分野1〜5）と出し方（おすすめ順・ランダム・未解答だけ・間違えた問題だけ。2026-11-29）を選ぶ
-       → サーバー（getAifSingle）から最大10問の問題文を受け取る
-    2. 選択肢を選んで「解答する」→ サーバー（submitAifSingle）が採点して記録を残し、正解と解説を返す
-    3. 「次の問題へ」。10問を解き終えたら、サーバーからもう一度受け取る（解いた結果で、出す順番が変わる）
+  ■ 流れ（3つの段階。状態 phase で切り替える）
+    1. はじめ（setup）
+         出題範囲（すべての分野／分野1〜5）と、出し方（おすすめ順・ランダム・未解答だけ・間違えた問題だけ）を選び、
+         「開始する」を押す。開いただけでは問題を読み込まない（選ぶ前に読み込んでも、むだになるため）。
+    2. 解いている（solving）
+         サーバー（getAifSingle）から最大10問の問題文を受け取り、1問ずつ解く。
+         「解答する」→ サーバー（submitAifSingle）が採点して記録を残し、正解と解説を返す → 「次の問題へ」。
+         10問を解き終えたら、サーバーからもう一度受け取る（解いた結果で、出す順番が変わる）。
+         上の「終了する」は、いつでも押せる。
+    3. 終了（summary）
+         この回（開始してから終了するまで）に解いた数・正解数・正答率と、解いた問題の一覧を出す。
+
+  ■ この回の記録は、画面の状態（state）にだけ持つ
+    解いた記録は、1問ごとにサーバー（submitAifSingle）が DB に残しています。
+    そのため「終了する」で何かを保存する必要はなく、結果の画面に出すための記録（log）を state に持つだけです。
+    （ページを離れると log は消えますが、マイページなどの記録は消えません。）
 
   ■ 正解は解答のあとにだけ届く
     受け取る問題には、正解・解説が入っていません（CLAUDE.md のルール1）。
+    結果の一覧に出す「正解の記号」も、解答したあとにサーバーから届いたものです。
 */
 
 import { DOMAINS, domainName } from "@study-shiken/aif-core/domains";
-import { SINGLE_ORDERS, type SingleOrder } from "@study-shiken/aif-core/single";
+import { SINGLE_ORDERS, summarizeSingle, type SingleLogItem, type SingleOrder } from "@study-shiken/aif-core/single";
 import type { GradedItem } from "@study-shiken/aif-core/grading";
-import { LABELS, type Label } from "@study-shiken/aif-core/types";
-import { useEffect, useState } from "react";
+import { LABELS, type DomainId, type Label } from "@study-shiken/aif-core/types";
+import { useRef, useState } from "react";
 
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
@@ -27,55 +39,115 @@ import { fetchSingle, submitSingle, type SingleBatch } from "@/lib/aif-backend";
 import { useAuthStatus } from "@/lib/use-auth-status";
 import { ExplanationView } from "@/components/ExplanationView";
 
+/** 画面の段階（はじめ・解いている・終了） */
+type Phase = "setup" | "solving" | "summary";
+
+/** 出し方ごとの、ラジオボタンの下に出す説明（選びやすいように） */
+const ORDER_NOTES: Record<SingleOrder, string> = {
+  recommended: "まだ解いていない問題、前に間違えた問題、前に正解した問題の順に出ます。",
+  random: "解いたかどうかに関係なく、範囲の問題からでたらめな順に出ます。",
+  unanswered: "まだ1回も解いていない問題だけを出します。",
+  wrong: "最後に解いたときに間違えた問題だけを出します。復習に向いています。",
+};
+
+/**
+ * 出題範囲を、画面に出す文字にする。
+ *
+ * @param domain 分野の番号（null ならすべての分野）
+ * @returns 「すべての分野」や「分野2：GenAI の基礎」
+ */
+function scopeText(domain: DomainId | null): string {
+  return domain === null ? "すべての分野" : `分野${domain}：${domainName(domain)}`;
+}
+
+/**
+ * 出し方を、画面に出す文字にする。
+ *
+ * @param order 出し方
+ * @returns 出し方の名前（SINGLE_ORDERS の label）
+ */
+function orderText(order: SingleOrder): string {
+  return SINGLE_ORDERS.find((o) => o.id === order)?.label ?? order;
+}
+
 /** 1問ずつのモードの中身 */
 export function SingleView() {
   const status = useAuthStatus();
-  const [domain, setDomain] = useState<number | null>(null); // 絞り込む分野（null ならすべて）
+  const [phase, setPhase] = useState<Phase>("setup");
+  const [domain, setDomain] = useState<DomainId | null>(null); // 絞り込む分野（null ならすべて）
   const [order, setOrder] = useState<SingleOrder>("recommended"); // 出し方
-  const [batch, setBatch] = useState<SingleBatch | null>(null);
-  const [index, setIndex] = useState(0);
+  const [batch, setBatch] = useState<SingleBatch | null>(null); // サーバーから受け取った、今のまとまり（最大10問）
+  const [index, setIndex] = useState(0); // まとまりの中の、今の問題の位置
   const [selected, setSelected] = useState<Label[]>([]);
   const [graded, setGraded] = useState<GradedItem | null>(null);
-  const [busy, setBusy] = useState(false);
+  // 今サーバーと通信している操作（読み込み中か、採点中か）。null なら何もしていない
+  const [busy, setBusy] = useState<"load" | "submit" | null>(null);
   const [error, setError] = useState("");
-  const [solvedCount, setSolvedCount] = useState(0); // この画面で解いた数
+  const [log, setLog] = useState<SingleLogItem[]>([]); // この回に解いた問題の記録（解いた順）
 
-  /** 受け取った問題のまとまりを、画面に出す（最初の問題から） */
-  function applyBatch(b: SingleBatch) {
-    setBatch(b);
-    setIndex(0);
-    setSelected([]);
-    setGraded(null);
-  }
+  /*
+    読み込みの「番号札」。
+    useRef は、描き直しても値が残り、書き換えても描き直しが起きない入れ物です。
+    読み込みの途中で「終了する」や「条件を変える」を押して、また始めたとき、前の読み込みの結果があとから届くことがあります。
+    そのときに古い結果で画面を書き換えないよう、読み込むたびに番号を1つ進め、最新の番号の結果だけを使います。
+  */
+  const loadSeq = useRef(0);
 
-  /** サーバーから、次の問題のまとまりを受け取る（分野を変えたとき・まとまりを解き終えたとき） */
-  async function load(d: number | null, o: SingleOrder) {
-    setBusy(true);
+  /**
+   * サーバーから、問題のまとまりを受け取って画面に出す（開始したとき・まとまりを解き終えたとき）。
+   *
+   * @param d 分野（null ならすべて）
+   * @param o 出し方
+   */
+  async function load(d: DomainId | null, o: SingleOrder) {
+    const seq = ++loadSeq.current;
+    setBusy("load");
     setError("");
     try {
-      applyBatch(await fetchSingle(d, o));
+      const b = await fetchSingle(d, o);
+      if (seq !== loadSeq.current) return; // 古い読み込みの結果は使わない
+      setBatch(b);
+      setIndex(0);
+      setSelected([]);
+      setGraded(null);
+      window.scrollTo({ top: 0 });
     } catch (e) {
+      if (seq !== loadSeq.current) return;
       setError(e instanceof Error ? e.message : "問題を読み込めませんでした。");
     } finally {
-      setBusy(false);
+      if (seq === loadSeq.current) setBusy(null);
     }
   }
 
-  /*
-    ログイン中と分かったら、すべての分野の問題を受け取る。
-    状態の書き換えは、受け取ったあと（then の中）にだけ行う（効果の中ですぐに書き換えると、描き直しが重なるため）。
-    読み終わる前に画面を離れたら、結果を使わない（cancelled）
-  */
-  useEffect(() => {
-    if (status !== "authenticated") return;
-    let cancelled = false;
-    fetchSingle(null)
-      .then((b) => !cancelled && applyBatch(b))
-      .catch((e) => !cancelled && setError(e instanceof Error ? e.message : "問題を読み込めませんでした。"));
-    return () => {
-      cancelled = true;
-    };
-  }, [status]);
+  /**
+   * この回を始める（「開始する」「同じ条件で続ける」）。回の記録 log は新しく始める。
+   *
+   * @param d 分野（null ならすべて）
+   * @param o 出し方
+   */
+  function start(d: DomainId | null, o: SingleOrder) {
+    setLog([]);
+    setBatch(null);
+    setPhase("solving");
+    void load(d, o);
+  }
+
+  /** この回を終えて、結果の画面へ */
+  function finish() {
+    loadSeq.current++; // 読み込みの途中なら、その結果を使わない
+    setBusy(null);
+    setPhase("summary");
+    window.scrollTo({ top: 0 });
+  }
+
+  /** はじめの画面へ戻る（条件を変える） */
+  function backToSetup() {
+    loadSeq.current++;
+    setBusy(null);
+    setError("");
+    setPhase("setup");
+    window.scrollTo({ top: 0 });
+  }
 
   if (status === "configuring") return <p className="text-sub">読み込んでいます…</p>;
   if (status === "unauthenticated") {
@@ -87,7 +159,162 @@ export function SingleView() {
     );
   }
 
+  /* ---------------- 1. はじめ（setup） ---------------- */
+  if (phase === "setup") {
+    return (
+      <Card as="section" aria-labelledby="single-setup-title" data-testid="single-setup">
+        <h2 id="single-setup-title" className="mb-4 text-lg font-bold text-navy">
+          条件を選んでください
+        </h2>
+        {/*
+          ラベルと入力欄は縦に積む（横に並べると、長い分野名の select が横いっぱいに伸びて、ほかの項目が次の行に落ちて崩れるため）。
+          form にして onSubmit で始めると、Enter キーでも始められる。preventDefault ＝ ページの読み直し（フォームの送信）を止める
+        */}
+        <form
+          className="space-y-6"
+          onSubmit={(e) => {
+            e.preventDefault();
+            start(domain, order);
+          }}
+        >
+          <div>
+            <label htmlFor="single-domain" className="mb-1 block font-bold">
+              出題範囲（分野）
+            </label>
+            {/* w-full ＝ カードの幅に合わせる（375px の画面でもはみ出さない）。min-h-11 ＝ 指で押しやすい高さ（44px） */}
+            <select
+              id="single-domain"
+              className="min-h-11 w-full rounded-md border border-line bg-white px-3"
+              value={domain ?? ""}
+              onChange={(e) => setDomain(e.target.value === "" ? null : (Number(e.target.value) as DomainId))}
+            >
+              <option value="">すべての分野</option>
+              {DOMAINS.map((d) => (
+                <option key={d.id} value={d.id}>
+                  分野{d.id}：{d.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* fieldset と legend ＝ ラジオボタンのまとまりと、その見出し（読み上げソフトが「出し方」のまとまりだと分かる） */}
+          <fieldset>
+            <legend className="mb-2 font-bold">出し方</legend>
+            <div className="space-y-2">
+              {SINGLE_ORDERS.map((o) => (
+                <label
+                  key={o.id}
+                  className={`flex cursor-pointer items-start gap-3 rounded-md border-2 px-3 py-2 ${
+                    order === o.id ? "border-sel bg-blue-50" : "border-line bg-white hover:border-navy"
+                  }`}
+                >
+                  {/* 選べる値は SINGLE_ORDERS の id だけ（サーバーでも parseOrder で確かめる） */}
+                  <input
+                    type="radio"
+                    name="single-order"
+                    value={o.id}
+                    checked={order === o.id}
+                    onChange={() => setOrder(o.id)}
+                    className="mt-1 size-4 shrink-0 accent-sel"
+                  />
+                  <span className="min-w-0">
+                    <span className="block font-bold break-words">{o.label}</span>
+                    <span className="block text-sm text-sub">{ORDER_NOTES[o.id]}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <Button type="submit" size="lg" className="w-full sm:w-auto">
+            開始する
+          </Button>
+        </form>
+      </Card>
+    );
+  }
+
+  /* ---------------- 3. 終了（summary） ---------------- */
+  if (phase === "summary") {
+    const sum = summarizeSingle(log);
+    return (
+      <div className="space-y-4" data-testid="single-summary">
+        <Card as="section" aria-labelledby="single-summary-title">
+          <h2 id="single-summary-title" className="mb-1 text-lg font-bold text-navy">
+            この回の結果
+          </h2>
+          <p className="mb-4 text-sm text-sub">
+            出題範囲：{scopeText(domain)}／出し方：{orderText(order)}
+          </p>
+          {sum.answered === 0 ? (
+            <p data-testid="single-summary-empty">この回は、まだ1問も解いていません。</p>
+          ) : (
+            // dl ＝ 「項目名と値」の組の一覧（読み上げソフトにも、組であることが伝わる）
+            <dl className="grid grid-cols-3 gap-2 text-center" data-testid="single-summary-stats">
+              <div className="rounded-md bg-bg p-3">
+                <dt className="text-xs text-sub">解いた数</dt>
+                <dd className="text-2xl font-bold">{sum.answered}問</dd>
+              </div>
+              <div className="rounded-md bg-bg p-3">
+                <dt className="text-xs text-sub">正解数</dt>
+                <dd className="text-2xl font-bold">{sum.correct}問</dd>
+              </div>
+              <div className="rounded-md bg-bg p-3">
+                <dt className="text-xs text-sub">正答率</dt>
+                <dd className="text-2xl font-bold text-navy">{sum.rate}%</dd>
+              </div>
+            </dl>
+          )}
+          {sum.answered > 0 && (
+            <p className="mt-4 text-sm text-sub">解いた記録は、1問ごとに保存しています。マイページの記録にも入っています。</p>
+          )}
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Button onClick={() => start(domain, order)}>同じ条件で続ける</Button>
+            <Button variant="secondary" onClick={backToSetup}>
+              条件を変える
+            </Button>
+            <LinkButton variant="secondary" href="/mypage">
+              マイページへ
+            </LinkButton>
+          </div>
+        </Card>
+
+        {log.length > 0 && (
+          <Card as="section" aria-labelledby="single-log-title">
+            <h2 id="single-log-title" className="mb-3 font-bold text-navy">
+              解いた問題
+            </h2>
+            {/*
+              表（table）にすると、375px の画面では列が入りきらずにはみ出すので、1問を1行のグリッドにする。
+              左から「番号と◯×」「分野と内容（topic）」「正解の記号」。内容の列（1fr）だけが、残りの幅で折り返す
+            */}
+            <ol className="divide-y divide-line" data-testid="single-log">
+              {log.map((item, i) => (
+                <li key={`${item.id}-${i}`} className="grid grid-cols-[auto_1fr_auto] items-start gap-3 py-2 text-sm">
+                  <span className="whitespace-nowrap">
+                    <span className="text-sub">{i + 1}.</span>{" "}
+                    {/* 色だけでなく、記号と文字でも正誤を示す */}
+                    <span className={`font-bold ${item.correct ? "text-ok" : "text-ng"}`}>
+                      {item.correct ? "◯" : "×"}
+                      <span className="sr-only">{item.correct ? "正解" : "不正解"}</span>
+                    </span>
+                  </span>
+                  <span className="min-w-0 break-words">
+                    <span className="text-sub">分野{item.domain}</span> {item.topic}
+                  </span>
+                  <span className="whitespace-nowrap">正解：{item.answer.join("・")}</span>
+                </li>
+              ))}
+            </ol>
+          </Card>
+        )}
+      </div>
+    );
+  }
+
+  /* ---------------- 2. 解いている（solving） ---------------- */
   const q = batch?.questions[index];
+  const sum = summarizeSingle(log);
 
   /** 選択肢を押したとき：単一選択は入れ替え、複数選択は付け外し（決められた数まで） */
   function toggle(label: Label) {
@@ -97,18 +324,19 @@ export function SingleView() {
     else if (selected.length < q.answerCount) setSelected([...selected, label]);
   }
 
-  /** 解答する：サーバーで採点して、正解・解説を受け取る */
+  /** 解答する：サーバーで採点して、正解・解説を受け取り、この回の記録に足す */
   async function answer() {
     if (!q) return;
-    setBusy(true);
+    setBusy("submit");
     setError("");
     try {
-      setGraded(await submitSingle(q.id, selected));
-      setSolvedCount((n) => n + 1);
+      const g = await submitSingle(q.id, selected);
+      setGraded(g);
+      setLog((prev) => [...prev, { id: q.id, domain: q.domain, topic: q.topic, correct: g.correct, answer: g.answer }]);
     } catch (e) {
       setError(e instanceof Error ? e.message : "採点できませんでした。");
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
   }
 
@@ -127,75 +355,70 @@ export function SingleView() {
 
   return (
     <div className="space-y-4" data-testid="single">
-      <div className="flex flex-wrap items-center gap-3">
-        <label htmlFor="single-domain" className="text-sm font-bold">
-          分野
-        </label>
-        {/* min-h-11 ＝ 指で押しやすい高さ（44px）にする */}
-        <select
-          id="single-domain"
-          className="min-h-11 max-w-full rounded-md border border-line bg-white px-3"
-          value={domain ?? ""}
-          disabled={busy}
-          onChange={(e) => {
-            const d = e.target.value === "" ? null : Number(e.target.value);
-            setDomain(d);
-            void load(d, order);
-          }}
-        >
-          <option value="">すべての分野</option>
-          {DOMAINS.map((d) => (
-            <option key={d.id} value={d.id}>
-              分野{d.id}：{d.name}
-            </option>
-          ))}
-        </select>
-        <label htmlFor="single-order" className="text-sm font-bold">
-          出し方
-        </label>
-        <select
-          id="single-order"
-          className="min-h-11 max-w-full rounded-md border border-line bg-white px-3"
-          value={order}
-          disabled={busy}
-          onChange={(e) => {
-            // 選択肢は SINGLE_ORDERS から作っているので、ここに届くのは決まった値だけ（サーバーでも確かめる）
-            const o = e.target.value as SingleOrder;
-            setOrder(o);
-            void load(domain, o);
-          }}
-        >
-          {SINGLE_ORDERS.map((o) => (
-            <option key={o.id} value={o.id}>
-              {o.label}
-            </option>
-          ))}
-        </select>
+      {/* 上の帯：今の条件と、この回の数。「終了する」はいつでも押せる（採点の途中だけ、記録の取りこぼしを防ぐため待つ） */}
+      <div className="rounded-lg border border-line bg-paper p-3 sm:p-4" data-testid="single-bar">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0 text-sm">
+            <p className="break-words">
+              <span className="text-sub">出題範囲：</span>
+              {scopeText(domain)}
+            </p>
+            <p className="break-words">
+              <span className="text-sub">出し方：</span>
+              {orderText(order)}
+            </p>
+            <p className="mt-1 font-bold" data-testid="single-counts">
+              この回で解いた数 {sum.answered}問・正解 {sum.correct}問
+            </p>
+          </div>
+          <Button variant="secondary" onClick={finish} disabled={busy === "submit"}>
+            終了する
+          </Button>
+        </div>
+        {batch && (
+          <p className="mt-2 text-xs text-sub" data-testid="single-scope-counts">
+            この範囲の問題 {batch.counts.total}問（まだ解いていない {batch.counts.unanswered}問・前に間違えた {batch.counts.wrong}問）
+          </p>
+        )}
       </div>
-      {batch && (
-        <p className="text-sm text-sub" data-testid="single-counts">
-          この範囲の問題 {batch.counts.total}問（まだ解いていない {batch.counts.unanswered}問・前に間違えた {batch.counts.wrong}問）
-          ・この画面で解いた数 {solvedCount}問
-        </p>
-      )}
+
       {error && (
         <Notice kind="error">
           <p>{error}</p>
+          <div className="mt-3 flex flex-wrap gap-3">
+            {/* 読み込みに失敗したときは、もう一度読み込めるようにする */}
+            {!q && (
+              <Button onClick={() => void load(domain, order)} disabled={busy !== null}>
+                もう一度読み込む
+              </Button>
+            )}
+            <Button variant="secondary" onClick={backToSetup}>
+              条件を変える
+            </Button>
+          </div>
         </Notice>
       )}
-      {!batch && !error && <p className="text-sub">問題を読み込んでいます…</p>}
-      {batch && !q && (
-        <p className="text-sub" data-testid="single-empty">
-          {/* 未解答だけ・間違えた問題だけでは、当てはまる問題がなくなることがあるので、そのときの案内を分ける */}
-          {order === "unanswered"
-            ? "この範囲の問題は、すべて解きました。出し方を変えると、もう一度解けます。"
-            : order === "wrong"
-              ? "この範囲に、前に間違えた問題はありません。"
-              : "この分野の問題はまだありません。"}
-        </p>
+      {busy === "load" && <p className="text-sub">問題を読み込んでいます…</p>}
+      {batch && !q && busy !== "load" && (
+        <Card data-testid="single-empty">
+          <p className="mb-4">
+            {/* 未解答だけ・間違えた問題だけでは、当てはまる問題がなくなることがあるので、そのときの案内を分ける */}
+            {order === "unanswered"
+              ? "この範囲の問題は、すべて解きました。出し方を変えると、もう一度解けます。"
+              : order === "wrong"
+                ? "この範囲に、前に間違えた問題はありません。"
+                : "この範囲の問題はまだありません。"}
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Button onClick={finish}>終了する</Button>
+            <Button variant="secondary" onClick={backToSetup}>
+              条件を変える
+            </Button>
+          </div>
+        </Card>
       )}
 
-      {q && (
+      {q && busy !== "load" && (
         <Card as="section" aria-labelledby="single-q" data-testid="question">
           <p className="mb-1 text-xs text-sub">
             分野{q.domain}：{domainName(q.domain)}（{q.topic}）
@@ -241,8 +464,8 @@ export function SingleView() {
           </ul>
 
           {!graded ? (
-            <Button className="mt-4" onClick={() => void answer()} disabled={busy || selected.length !== q.answerCount}>
-              {busy ? "採点しています…" : "解答する"}
+            <Button className="mt-4" onClick={() => void answer()} disabled={busy !== null || selected.length !== q.answerCount}>
+              {busy === "submit" ? "採点しています…" : "解答する"}
             </Button>
           ) : (
             <div className="mt-4 space-y-3 text-sm" data-testid="single-result">
@@ -260,7 +483,7 @@ export function SingleView() {
                   ))}
                 </ul>
               )}
-              <Button onClick={next} disabled={busy}>
+              <Button onClick={next} disabled={busy !== null}>
                 次の問題へ
               </Button>
             </div>

@@ -132,3 +132,21 @@ export function pickSingle(
     counts: { total: inScope.length, unanswered: unanswered.length, wrong: wrong.length, correct: correct.length },
   };
 }
+
+/** 1問ずつのモードで、この回（開始してから終了するまで）に解いた1問の記録 */
+export type SingleLogItem = { id: string; domain: DomainId; topic: string; correct: boolean; answer: string[] };
+
+/**
+ * この回に解いた問題の数・正解の数・正答率をまとめる（「終了する」を押したときの結果の画面で使う。2026-11-29）。
+ *
+ * @param log この回に解いた問題の記録（解いた順）
+ * @returns 解いた数・正解の数・正答率（0〜100 の整数。1問も解いていなければ null）
+ */
+export function summarizeSingle(log: readonly Pick<SingleLogItem, "correct">[]): {
+  answered: number;
+  correct: number;
+  rate: number | null;
+} {
+  const correct = log.filter((x) => x.correct).length;
+  return { answered: log.length, correct, rate: log.length === 0 ? null : Math.round((correct / log.length) * 100) };
+}

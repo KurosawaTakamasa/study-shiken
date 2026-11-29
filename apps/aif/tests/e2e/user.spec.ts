@@ -117,38 +117,71 @@ test("途中で画面を閉じても、続きから再開でき、マイペー�
   await expect(page.getByText(/あなたの解答：/).first()).toBeAttached();
 });
 
-test("1問ずつ：分野を選んで解くと、すぐに正解と解説が出て、次の問題へ進める", async ({ page }) => {
+test("1問ずつ：分野を選んで開始し、解くとすぐに正解と解説が出て、終了すると正答率と解いた問題の一覧が出る", async ({ page }) => {
   await login(page, "/single");
-  await expect(page.getByTestId("single")).toBeVisible();
-  await page.getByLabel("分野").selectOption("5");
+  // はじめの画面：開いただけでは問題を読み込まない（2026-11-29 に、開始ボタンで始める流れにした）
+  await expect(page.getByTestId("single-setup")).toBeVisible();
+  await expect(page.getByTestId("question")).toHaveCount(0);
+  await page.getByLabel("出題範囲（分野）").selectOption("5");
+  await page.getByRole("button", { name: "開始する" }).click();
+
+  // 解いている画面：上の帯に条件と数が出る
+  await expect(page.getByTestId("single-bar")).toContainText("分野5：");
+  await expect(page.getByTestId("single-counts")).toHaveText("この回で解いた数 0問・正解 0問");
   await expect(page.getByTestId("question").getByText(/^分野5：/)).toBeVisible();
   const first = await page.getByTestId("question").locator("p.whitespace-pre-wrap").first().textContent();
   await answerCurrent(page);
   await page.getByRole("button", { name: "解答する" }).click();
   await expect(page.getByTestId("single-result")).toContainText(/正解：/);
-  await expect(page.getByTestId("single-counts")).toContainText("この画面で解いた数 1問");
+  await expect(page.getByTestId("single-counts")).toContainText("この回で解いた数 1問");
   await page.getByRole("button", { name: "次の問題へ" }).click();
   await expect(page.getByTestId("single-result")).toHaveCount(0);
   await expect(page.getByTestId("question").locator("p.whitespace-pre-wrap").first()).not.toHaveText(first!);
+  // 2問めも解く
+  await answerCurrent(page);
+  await page.getByRole("button", { name: "解答する" }).click();
+  await expect(page.getByTestId("single-counts")).toContainText("この回で解いた数 2問");
+
+  // 終了：解いた数・正答率と、解いた問題の一覧（2問）が出る
+  await page.getByRole("button", { name: "終了する" }).click();
+  const stats = page.getByTestId("single-summary-stats");
+  await expect(stats).toContainText("解いた数2問");
+  await expect(stats).toContainText(/正答率(0|50|100)%/);
+  await expect(page.getByTestId("single-log").locator("li")).toHaveCount(2);
+  await expect(page.getByTestId("single-log").locator("li").first()).toContainText(/分野5.*正解：/);
+
+  // 同じ条件で続ける：はじめの画面を飛ばして、回の記録は0から
+  await page.getByRole("button", { name: "同じ条件で続ける" }).click();
+  await expect(page.getByTestId("question")).toBeVisible();
+  await expect(page.getByTestId("single-counts")).toHaveText("この回で解いた数 0問・正解 0問");
+  await expect(page.getByTestId("single-bar")).toContainText("分野5：");
 });
 
-test("1問ずつ：出し方（ランダム・未解答だけ・間違えた問題だけ）を選べる（2026-11-29）", async ({ page }) => {
+test("1問ずつ：出し方（ランダム・未解答だけ・間違えた問題だけ）を選べ、1問も解かずに終了するとその旨が出る（2026-11-29）", async ({ page }) => {
   await login(page, "/single");
-  await expect(page.getByTestId("single-counts")).toBeVisible();
-  const order = page.getByLabel("出し方");
-  await expect(order.locator("option")).toHaveText([
-    "おすすめ順（未解答 → 間違えた → 正解した）",
-    "ランダム",
-    "未解答の問題だけ",
-    "間違えた問題だけ",
-  ]);
+  const orders = page.getByTestId("single-setup").getByRole("radio");
+  await expect(orders).toHaveCount(4);
+  await expect(page.getByRole("radio", { name: /おすすめ順/ })).toBeChecked();
+
   // 未解答だけ：問題が出る（439問あるので、テスト用の利用者にも未解答の問題が残っている）
-  await order.selectOption("unanswered");
+  await page.getByRole("radio", { name: /未解答の問題だけ/ }).check();
+  await page.getByRole("button", { name: "開始する" }).click();
   await expect(page.getByTestId("question")).toBeVisible();
-  // ランダム：問題が出る
-  await order.selectOption("random");
+  await expect(page.getByTestId("single-bar")).toContainText("未解答の問題だけ");
+  // 1問も解かずに終了 → その旨が出る
+  await page.getByRole("button", { name: "終了する" }).click();
+  await expect(page.getByTestId("single-summary-empty")).toBeVisible();
+
+  // 条件を変える → ランダム：問題が出る
+  await page.getByRole("button", { name: "条件を変える" }).click();
+  await page.getByRole("radio", { name: /ランダム/ }).check();
+  await page.getByRole("button", { name: "開始する" }).click();
   await expect(page.getByTestId("question")).toBeVisible();
-  // 間違えた問題だけ：問題か、「前に間違えた問題はありません」の案内のどちらかが出る
-  await order.selectOption("wrong");
+
+  // 間違えた問題だけ：問題か、「前に間違えた問題はありません」の案内（終了する・条件を変えるつき）のどちらかが出る
+  await page.getByRole("button", { name: "終了する" }).click();
+  await page.getByRole("button", { name: "条件を変える" }).click();
+  await page.getByRole("radio", { name: /間違えた問題だけ/ }).check();
+  await page.getByRole("button", { name: "開始する" }).click();
   await expect(page.getByTestId("question").or(page.getByTestId("single-empty"))).toBeVisible();
 });
