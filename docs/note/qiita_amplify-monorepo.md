@@ -1,7 +1,7 @@
 # Qiita 記事：Amplify Gen 2 の1つのバックエンドを、npm workspaces のモノレポの3つの Next.js アプリで共有する
 
 - 作成日：2026-11-29
-- 状態：下書き（未投稿）
+- 状態：公開済み（2026-11-29。https://qiita.com/akisawa_takashi_0002/items/26dcd682047f2619c1ea ）
 - 出す先：Qiita（開発者のアカウント）
 - ねらい：SEO の被リンクと話題づくり（study-shiken.com・aif.study-shiken.com・fe.study-shiken.com へのリンク）
 - 材料：docs/spec/10-multi-exam.md（2章・9-1〜9-10）、amplify.yml、apps/fe/amplify/backend.ts・data/resource.ts・functions/_lib/aif.ts・functions/aif-submit-attempt/handler.ts、apps/aif/src/components/AmplifyClient.tsx・src/lib/aif-backend.ts・next.config.ts、apps/portal/next.config.ts、packages/aif-core・packages/ui の package.json。バージョンは 2026-11-29 に node_modules の package.json で確かめた

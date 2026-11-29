@@ -1,7 +1,7 @@
 # Zenn 記事：解説を「部品の並び」で持ち、React で表・図を安全に描く／439問を AI エージェントで書き直して照合した
 
 - 作成日：2026-11-29
-- 状態：下書き（未投稿。あとでまとめ役がブラウザで投稿する）
+- 状態：公開済み（2026-11-29。https://zenn.dev/akisawa_takashi/articles/c6e108b48eb8a8 ）
 - 出す先：Zenn（技術記事 tech）
 - 書き手の表記：肩書き「専門学校の教員（個人開発）」だけ（名前は出さない）
 - 材料にしたファイル：packages/aif-core/src/explanation.ts・packages/aif-core/src/grading.ts・apps/aif/src/components/ExplanationView.tsx・apps/aif/scripts/check-expl.ts・apps/fe/src/components/question/BlockView.tsx・apps/fe/scripts/lib/content-rules.ts
