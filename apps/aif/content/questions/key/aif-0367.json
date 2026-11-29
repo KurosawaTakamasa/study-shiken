@@ -4,6 +4,71 @@
     "B"
   ],
   "explanation": "AWS Config はリソースの設定がルールに準拠しているかを継続的に評価し、自動修復（Systems Manager の Automation を使って設定を戻す機能）まで設定できます。誰がいつ操作したかというAPI呼び出しの記録は CloudTrail で確認します。Audit Manager は監査用の証拠を集めて報告書にまとめるサービスで、設定を自動で元に戻す機能ではありません。Trusted Advisor はチェック結果から推奨事項を示すだけで、操作したプリンシパルの特定はできません。Trusted Advisor で検知して自動修正することもできず、Config の設定履歴は「何がどう変わったか」は分かっても誰が操作したかの主たる記録ではありません。ポイント：設定の状態と準拠＝Config、誰が何をしたか＝CloudTrail。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "(1) は **AWS Config** のルールと自動修復、(2) は **CloudTrail** のイベント履歴で対応するのが適切です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "サービス",
+        "できること"
+      ],
+      "rows": [
+        [
+          "AWS Config",
+          "設定がルールに準拠しているかを継続的に評価し、自動修復（Systems Manager の Automation を使って設定を戻す機能）まで設定できる"
+        ],
+        [
+          "CloudTrail",
+          "誰がいつ操作したかというAPI呼び出しの記録を確認できる"
+        ],
+        [
+          "Audit Manager",
+          "監査用の証拠を集めて報告書にまとめる。設定を自動で元に戻す機能ではない"
+        ],
+        [
+          "Trusted Advisor",
+          "チェック結果から推奨事項を示すだけ。自動修正も、操作したプリンシパルの特定もできない"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Audit Manager＋CloudTrail）",
+          "×",
+          "Audit Managerは設定を自動で元に戻せない"
+        ],
+        [
+          "B（Config自動修復＋CloudTrail）",
+          "◯",
+          "(1)(2)の両方を満たす"
+        ],
+        [
+          "C（Config自動修復＋Trusted Advisor）",
+          "×",
+          "Trusted Advisorでは操作したプリンシパルを特定できない"
+        ],
+        [
+          "D（Trusted Advisor＋Configの設定履歴）",
+          "×",
+          "Trusted Advisorで自動修正できない。Configの設定履歴は「何がどう変わったか」は分かっても、誰が操作したかの主たる記録ではない"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "設定の状態と準拠＝**Config**、誰が何をしたか＝**CloudTrail**。"
+    }
+  ],
   "origin": {
     "stock": "artifact-380",
     "originalId": "H5-005"

@@ -4,6 +4,54 @@
     "D"
   ],
   "explanation": "Amazon Bedrock Flows は、プロンプト、基盤モデル、Knowledge Bases、条件分岐、Lambda 関数などをノード（処理の部品）として線でつなぎ、決まった順番で動くワークフローを画面上で組み立てて実行できる機能です。入力の種類によって使うモデルを分ける処理も、条件分岐のノードで表せます。Amazon Bedrock Agents は、基盤モデルが自分で手順を考えてツールを呼び出すしくみで（現在の名前は Amazon Bedrock Agents Classic で、2026年7月30日から新規の受付を終えています）、あらかじめ決めた手順どおりに動かしたい今回の要件とは考え方が異なります。Amazon Bedrock Prompt Management はプロンプトを作成・保存し、バージョンを管理する機能で、Flows の中で部品として使えますが、処理の流れ全体は組み立てられません。Amazon Bedrock Guardrails は、有害な内容や個人情報などを入出力から防ぐ機能です。ポイント：決めた手順を画面でつなぐなら Bedrock Flows、手順をモデルに考えさせるなら Bedrock Agents。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Amazon Bedrock Flows** は、プロンプト、基盤モデル、Knowledge Bases、条件分岐、Lambda 関数などを**ノード**（処理の部品）として線でつなぎ、決まった順番で動くワークフローを画面上で組み立てて実行できる機能です。"
+    },
+    {
+      "t": "p",
+      "text": "入力の種類によって使うモデルを分ける処理も、条件分岐のノードで表せます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Bedrock Agents）",
+          "×",
+          "基盤モデルが自分で手順を考えてツールを呼び出すしくみで、決めた手順どおりに動かす今回の要件とは考え方が異なる"
+        ],
+        [
+          "B（Prompt Management）",
+          "×",
+          "プロンプトを作成・保存し、バージョンを管理する機能。Flows の部品として使えるが、処理の流れ全体は組み立てられない"
+        ],
+        [
+          "C（Guardrails）",
+          "×",
+          "有害な内容や個人情報などを入出力から防ぐ機能で、ワークフローを組み立てる機能ではない"
+        ],
+        [
+          "D（Bedrock Flows）",
+          "◯",
+          "ノードをつなぎ、決まった手順のワークフローを画面上で組み立てて実行できる"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Amazon Bedrock Agents の現在の名前は Amazon Bedrock Agents Classic で、2026年7月30日から新規の受付を終えています。"
+    },
+    {
+      "t": "point",
+      "text": "決めた手順を画面でつなぐなら Bedrock Flows、手順をモデルに考えさせるなら Bedrock Agents。"
+    }
+  ],
   "choiceNotes": [
     [
       "A",

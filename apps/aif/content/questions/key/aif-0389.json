@@ -5,6 +5,86 @@
     "B"
   ],
   "explanation": "Amazon SageMaker Feature Store は、計算済みの特徴量（モデルに入力する項目の値）を一元的に保存し、チーム間や学習と推論の間で共有できる機能なので要件①に合います。Amazon SageMaker Model Registry は、モデルのバージョンを登録し、承認済み・却下などの承認状態を管理できるので要件②に合います。Amazon SageMaker Pipelines は、データの準備から学習・評価・登録までの手順をワークフロー（決まった順に処理を進める流れ）として定義し、自動で繰り返し実行できるので要件③に合います。したがって、2つの対応がどちらも正しい A と B が正解です。Amazon SageMaker Clarify はバイアスの検出や予測の根拠の説明を行う機能で、特徴量の共有はできません。Amazon SageMaker Ground Truth はラベル付けの機能で、モデルの承認管理は行いません。Amazon Macie は Amazon S3 の機密データを見つけるサービスで、ML の流れの自動化はできません。ポイント：特徴量の共有は Feature Store、バージョンと承認は Model Registry、流れの自動化は Pipelines。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "要件①は **Feature Store**、要件②は **Model Registry**、要件③は **Pipelines** に合います。2つの対応がどちらも正しい A と B が正解です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "要件",
+        "機能",
+        "できること"
+      ],
+      "rows": [
+        [
+          "①特徴量の再利用",
+          "Feature Store",
+          "計算済みの特徴量（モデルに入力する項目の値）を一元的に保存し、チーム間や学習と推論の間で共有"
+        ],
+        [
+          "②バージョンと承認",
+          "Model Registry",
+          "モデルのバージョンを登録し、承認済み・却下などの承認状態を管理"
+        ],
+        [
+          "③流れの自動化",
+          "Pipelines",
+          "準備から学習・評価・登録までをワークフロー（決まった順に処理を進める流れ）として定義し、自動で繰り返し実行"
+        ]
+      ]
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "データの準備",
+        "学習",
+        "評価",
+        "モデルの登録"
+      ],
+      "caption": "Pipelines で自動化する流れ（要件③）"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（①Feature Store・②Model Registry）",
+          "◯",
+          "どちらの対応も正しい"
+        ],
+        [
+          "B（②Model Registry・③Pipelines）",
+          "◯",
+          "どちらの対応も正しい"
+        ],
+        [
+          "C（①Clarify・③Pipelines）",
+          "×",
+          "Pipelines は正しいが、Clarify はバイアスの検出や予測の根拠の説明の機能で、特徴量の共有はできない"
+        ],
+        [
+          "D（①Feature Store・②Ground Truth）",
+          "×",
+          "Feature Store は正しいが、Ground Truth はラベル付けの機能で、承認管理は行わない"
+        ],
+        [
+          "E（②Model Registry・③Macie）",
+          "×",
+          "Model Registry は正しいが、Macie は Amazon S3 の機密データを見つけるサービスで、ML の流れの自動化はできない"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "特徴量の共有は **Feature Store**、バージョンと承認は **Model Registry**、流れの自動化は **Pipelines**。"
+    }
+  ],
   "choiceNotes": [
     [
       "A",

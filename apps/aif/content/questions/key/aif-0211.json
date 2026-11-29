@@ -4,6 +4,54 @@
     "C"
   ],
   "explanation": "AWS AI Service Cards は、AWS が提供するAIサービスごとに、想定ユースケースと制限事項、責任あるAIの設計上の考慮事項、デプロイや性能最適化のベストプラクティスをまとめて公開している資料です。Amazon Rekognition の顔照合などについても提供されています。SageMaker Model Cards は利用者が自分のモデルを記録するもの、AWS Artifact はコンプライアンス関連のレポートを入手するサービス、Clarify はバイアス検出と説明の機能です。ポイント：AWSのAIサービスの「取扱説明書」は AI Service Cards。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS AI Service Cards** は、AWS が提供するAIサービスごとの情報をまとめて公開している資料です。Amazon Rekognition の顔照合などについても提供されています。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "想定ユースケースと制限事項",
+        "責任あるAIの設計上の考慮事項",
+        "デプロイや性能最適化のベストプラクティス"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "何をするものか"
+      ],
+      "rows": [
+        [
+          "A（SageMaker Model Cards）",
+          "×",
+          "利用者が自分のモデルを記録するもの"
+        ],
+        [
+          "B（AWS Artifact）",
+          "×",
+          "コンプライアンス関連のレポートを入手するサービス"
+        ],
+        [
+          "C（AWS AI Service Cards）",
+          "◯",
+          "AWS のAIサービスの想定ユースケース・制限事項などをまとめた資料"
+        ],
+        [
+          "D（SageMaker Clarify）",
+          "×",
+          "バイアス検出と説明の機能"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "AWSのAIサービスの「取扱説明書」は AI Service Cards。"
+    }
+  ],
   "origin": {
     "stock": "artifact-380",
     "originalId": "D4-031"

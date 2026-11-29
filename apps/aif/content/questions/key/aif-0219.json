@@ -4,6 +4,47 @@
     "C"
   ],
   "explanation": "AWS Secrets Manager は、データベースのパスワードやAPIキーなどの秘密情報（シークレット）を暗号化して保管し、アプリケーションから取得したり、ローテーションを設定したりできるサービスです。AWS Artifact はAWSのコンプライアンスレポートの入手先、AWS Config はリソース設定の記録・評価、Amazon Inspector は脆弱性のスキャンを行うサービスで、秘密情報の保管には使いません。ポイント：「パスワード・APIキーをコードから追い出す」→Secrets Manager。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS Secrets Manager** は、データベースのパスワードや API キーなどの **秘密情報（シークレット）** を暗号化して保管し、アプリケーションから取得したり、**ローテーション** を設定したりできるサービスです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "サービス",
+        "主な役割",
+        "この問題"
+      ],
+      "rows": [
+        [
+          "AWS Artifact",
+          "AWS のコンプライアンスレポートの入手先",
+          "×"
+        ],
+        [
+          "AWS Config",
+          "リソース設定の記録・評価",
+          "×"
+        ],
+        [
+          "AWS Secrets Manager",
+          "秘密情報の暗号化保管・取得・ローテーション",
+          "◯"
+        ],
+        [
+          "Amazon Inspector",
+          "脆弱性のスキャン",
+          "×"
+        ]
+      ],
+      "caption": "Secrets Manager 以外は、秘密情報の保管には使いません。"
+    },
+    {
+      "t": "point",
+      "text": "「パスワード・APIキーをコードから追い出す」→Secrets Manager。"
+    }
+  ],
   "origin": {
     "stock": "artifact-380",
     "originalId": "D5-004"

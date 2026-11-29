@@ -4,6 +4,47 @@
     "B"
   ],
   "explanation": "AWS CloudTrail は、AWS アカウント内の API 操作（誰が、いつ、どこから、何をしたか）を記録するサービスで、操作履歴の追跡や監査に使います。Trusted Advisor はベストプラクティスに沿っているかの推奨事項を示すサービス、Macie は S3 内の機密データ検出、Artifact は AWS のコンプライアンスレポートの入手先で、操作履歴は記録しません。ポイント：「誰が・いつ・何をした」→CloudTrail。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS CloudTrail** は、AWS アカウント内の **API 操作**（誰が、いつ、どこから、何をしたか）を記録するサービスで、操作履歴の追跡や**監査**に使います。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "役割"
+      ],
+      "rows": [
+        [
+          "A（Trusted Advisor）",
+          "×",
+          "ベストプラクティスに沿っているかの推奨事項"
+        ],
+        [
+          "B（CloudTrail）",
+          "◯",
+          "API 操作の履歴を記録"
+        ],
+        [
+          "C（Macie）",
+          "×",
+          "S3 内の機密データ検出"
+        ],
+        [
+          "D（Artifact）",
+          "×",
+          "AWS のコンプライアンスレポートの入手先"
+        ]
+      ],
+      "caption": "Trusted Advisor・Macie・Artifact は操作履歴を記録しない"
+    },
+    {
+      "t": "point",
+      "text": "「**誰が・いつ・何をした**」→CloudTrail。"
+    }
+  ],
   "origin": {
     "stock": "artifact-380",
     "originalId": "D5-018"

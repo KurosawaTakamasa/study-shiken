@@ -148,7 +148,8 @@ test("フッターに、入口のサイト（試験を選ぶ）と、入口の�
 test("SEO（2026-11-29）：解説記事・構造化データ・回のページの説明とテーマ", async ({ page }) => {
   // 記事の一覧から記事を開ける。記事には出典とパンくずがある
   await page.goto("/articles");
-  await expect(page.getByTestId("article-list").getByRole("link")).toHaveCount(4);
+  // 記事は12本（2026-11-29 に分野ごとの8本を足した。src/lib/articles.ts）
+  await expect(page.getByTestId("article-list").getByRole("link")).toHaveCount(12);
   await page.getByRole("link", { name: /AIF-C01）とは/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("AWS 認定 AI プラクティショナー");
   await expect(page.getByRole("heading", { name: "出典" })).toBeVisible();

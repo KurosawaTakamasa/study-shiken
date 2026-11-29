@@ -4,6 +4,46 @@
     "A"
   ],
   "explanation": "SageMaker Model Cards は、モデルの意図した用途、リスク評価、学習の詳細、評価結果などを1か所に記録する機能で、作成したモデルカードは PDF にエクスポートして社外と共有できます。AWS AI Service Cards は Amazon Rekognition など AWS が提供する AI サービスについて AWS が公開する資料で、顧客が独自に開発したモデルの説明にはなりません。AWS Artifact で入手できるのは AWS 自体のセキュリティやコンプライアンスの監査レポートで、個別のモデルの用途や評価結果は含まれません。Model Monitor のレポートは本番での品質やドリフトの監視結果で、用途やリスク評価をまとめた資料ではありません。ポイント：自社モデルの説明書は Model Cards、AWS の AI サービスの説明書は AI Service Cards。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**SageMaker Model Cards** は、モデルの意図した用途、リスク評価、学習の詳細、評価結果などを1か所に記録する機能で、作成したモデルカードは **PDF にエクスポート**して社外と共有できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "内容と理由"
+      ],
+      "rows": [
+        [
+          "A（Model Cards）",
+          "◯",
+          "用途・リスク評価・評価結果などを記録し、PDF にエクスポートできる"
+        ],
+        [
+          "B（AI Service Cards）",
+          "×",
+          "Amazon Rekognition など AWS が提供する AI サービスについて AWS が公開する資料で、顧客が独自に開発したモデルの説明にはならない"
+        ],
+        [
+          "C（AWS Artifact）",
+          "×",
+          "AWS 自体のセキュリティやコンプライアンスの監査レポートで、個別のモデルの用途や評価結果は含まれない"
+        ],
+        [
+          "D（Model Monitor）",
+          "×",
+          "本番での品質やドリフトの監視結果で、用途やリスク評価をまとめた資料ではない"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "自社モデルの説明書は **Model Cards**、AWS の AI サービスの説明書は **AI Service Cards**。"
+    }
+  ],
   "origin": {
     "stock": "artifact-380",
     "originalId": "H4-013"

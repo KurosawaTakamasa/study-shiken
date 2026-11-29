@@ -4,6 +4,47 @@
     "B"
   ],
   "explanation": "Amazon Macie は、機械学習とパターンマッチングを使って Amazon S3 内の機密データ（個人を特定できる情報＝PIIなど）を検出するサービスです。CloudTrail はAPI操作の記録、Trusted Advisor はベストプラクティスに沿っているかのチェック、Audit Manager は監査用の証拠収集を行うサービスで、データの中身から個人情報を探す機能ではありません。ポイント：「S3の中の機密データを見つける」→Macie。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Amazon Macie** は、機械学習とパターンマッチングを使って Amazon S3 内の **機密データ**（個人を特定できる情報＝PIIなど）を検出するサービスです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "サービス",
+        "主な役割",
+        "この問題"
+      ],
+      "rows": [
+        [
+          "AWS CloudTrail",
+          "API 操作の記録",
+          "×"
+        ],
+        [
+          "Amazon Macie",
+          "S3 内の機密データ（PII など）の検出",
+          "◯"
+        ],
+        [
+          "AWS Trusted Advisor",
+          "ベストプラクティスに沿っているかのチェック",
+          "×"
+        ],
+        [
+          "AWS Audit Manager",
+          "監査用の証拠収集",
+          "×"
+        ]
+      ],
+      "caption": "Macie 以外は、データの中身から個人情報を探す機能ではありません。"
+    },
+    {
+      "t": "point",
+      "text": "「S3の中の機密データを見つける」→Macie。"
+    }
+  ],
   "origin": {
     "stock": "artifact-380",
     "originalId": "D5-005"

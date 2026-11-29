@@ -4,6 +4,46 @@
     "C"
   ],
   "explanation": "AWS Artifact は、AWS 自身のセキュリティ・コンプライアンスに関するレポート（SOC レポート、ISO 認証など）や、一部の契約（BAA など）をセルフサービスで入手できるポータルです。Audit Manager は利用者自身の環境の監査証拠を集めるサービスで、AWS の第三者監査レポートを配布するものではありません。Config はリソース設定の記録・評価、CloudTrail は API 操作の記録です。ポイント：「AWSの認証・レポートを入手」→Artifact、「自社の証拠を集める」→Audit Manager。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS Artifact** は、AWS 自身のセキュリティ・コンプライアンスに関するレポート（**SOC レポート**、**ISO 認証**など）や、一部の契約（BAA など）を**セルフサービスで入手**できるポータルです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "役割"
+      ],
+      "rows": [
+        [
+          "A（Audit Manager）",
+          "×",
+          "利用者自身の環境の監査証拠を集める。AWS の第三者監査レポートは配布しない"
+        ],
+        [
+          "B（Config）",
+          "×",
+          "リソース設定の記録・評価"
+        ],
+        [
+          "C（Artifact）",
+          "◯",
+          "AWS の認証・レポートを入手"
+        ],
+        [
+          "D（CloudTrail）",
+          "×",
+          "API 操作の記録"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「**AWSの認証・レポートを入手**」→Artifact、「**自社の証拠を集める**」→Audit Manager。"
+    }
+  ],
   "origin": {
     "stock": "artifact-380",
     "originalId": "D5-021"

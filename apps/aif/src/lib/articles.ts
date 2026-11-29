@@ -79,6 +79,79 @@ export const ARTICLES: ArticleMeta[] = [
     published: "2026-11-29",
     updated: "2026-11-29",
   },
+  // 2026-11-29 に足した、分野ごとの記事（分野の順）
+  {
+    slug: "aif-ai-services",
+    title: "AWS の AI サービスの使い分け：Comprehend・Rekognition・Textract・Transcribe・Polly・Lex など（AIF-C01）",
+    description:
+      "AIF-C01 で問われる AWS の AI サービス（Comprehend・Rekognition・Textract・Transcribe・Translate・Polly・Lex など）の役割を、入力と出力の早見表で整理します。",
+    published: "2026-11-29",
+    updated: "2026-11-29",
+    relatedDomains: [1],
+  },
+  {
+    slug: "aif-ml-lifecycle",
+    title: "機械学習の開発の流れと学習・推論の種類：教師あり・教師なし・強化学習、リアルタイムとバッチ（AIF-C01 分野1）",
+    description:
+      "機械学習の開発の流れ（データの準備・学習・評価・デプロイ・監視）と、教師あり・教師なし・強化学習の違い、リアルタイム・バッチなど4つの推論の種類を、AIF-C01 の分野1に沿って表でまとめました。",
+    published: "2026-11-29",
+    updated: "2026-11-29",
+    relatedDomains: [1],
+  },
+  {
+    slug: "aif-model-metrics",
+    title: "AIF-C01 のモデルの評価指標：正解率・適合率・再現率・F1・AUC と ROUGE・BLEU・BERTScore",
+    description:
+      "正解率・適合率・再現率・F1・AUC、回帰の MAE・RMSE、生成 AI の ROUGE・BLEU・BERTScore、人による評価と LLM-as-a-judge の意味と使い分けを、AIF-C01 の出題範囲に沿ってまとめました。",
+    published: "2026-11-29",
+    updated: "2026-11-29",
+    relatedDomains: [1,  3],
+  },
+  {
+    slug: "aif-bedrock",
+    title: "Amazon Bedrock とは？ 基盤モデルの選び方・ナレッジベース・エージェント・ガードレール・料金【AIF-C01】",
+    description:
+      "Amazon Bedrock の基本を、AWS 認定 AI プラクティショナー（AIF-C01）向けにまとめました。基盤モデルの選び方、ナレッジベース（RAG）、エージェント、ガードレール、料金の考え方を表で説明します。",
+    published: "2026-11-29",
+    updated: "2026-11-29",
+    relatedDomains: [2,  3],
+  },
+  {
+    slug: "aif-rag",
+    title: "RAG（検索拡張生成）とは？ しくみとファインチューニング・継続的な事前トレーニングとの違い",
+    description:
+      "RAG（検索拡張生成）のしくみを、埋め込み・ベクトルデータベース・検索・生成の順に図で説明し、ファインチューニング・継続的な事前トレーニングとの使い分けを AWS の公式資料をもとにまとめました。",
+    published: "2026-11-29",
+    updated: "2026-11-29",
+    relatedDomains: [3],
+  },
+  {
+    slug: "aif-prompt-engineering",
+    title: "プロンプトエンジニアリングとは？ ゼロショット・フューショット・思考の連鎖と温度（Temperature）｜AIF-C01",
+    description:
+      "AIF-C01 の分野3で問われるプロンプトエンジニアリングを、ゼロショット・フューショット・思考の連鎖・プロンプトテンプレート、temperature などの推論パラメータ、インジェクションとジェイルブレイクの順にまとめました。",
+    published: "2026-11-29",
+    updated: "2026-11-29",
+    relatedDomains: [3],
+  },
+  {
+    slug: "aif-responsible-ai",
+    title: "責任ある AI とは？ AIF-C01 分野4のバイアス・説明可能性・ハルシネーションと AWS のしくみ",
+    description:
+      "AIF-C01 の分野4「責任ある AI」の要点。公平性・バイアス・説明可能性・ハルシネーションの考え方と、Bedrock のガードレール・SageMaker Clarify・Amazon A2I・モデルカードの使い分けを表で説明します。",
+    published: "2026-11-29",
+    updated: "2026-11-29",
+    relatedDomains: [4],
+  },
+  {
+    slug: "aif-security-governance",
+    title: "AIF-C01 分野5：AI のセキュリティとガバナンス（責任共有モデル・IAM・暗号化・Macie・Config・CloudTrail）",
+    description:
+      "AIF-C01 の分野5で問われる、責任共有モデル・IAM・暗号化・PrivateLink・Amazon Macie・AWS Config・CloudTrail など、AI システムを守り管理するしくみとサービスをまとめました。",
+    published: "2026-11-29",
+    updated: "2026-11-29",
+    relatedDomains: [5],
+  },
 ];
 
 /**

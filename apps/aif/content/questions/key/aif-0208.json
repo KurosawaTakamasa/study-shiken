@@ -5,6 +5,71 @@
     "D"
   ],
   "explanation": "Amazon SageMaker Model Cards は、自社で作ったモデルの意図した用途、リスク評価、学習の詳細、評価結果などを記録・共有するための機能です。AWS AI Service Cards は、AWS が自社のAIサービスについて、想定ユースケース、制限事項、責任あるAIの設計上の考慮事項などを公開している資料です。Trusted Advisor はAWS環境のベストプラクティス点検、Inspector は脆弱性スキャン、Cost Explorer はコスト分析のサービスです。ポイント：自社モデルは Model Cards、AWSのサービスは AI Service Cards。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "自社で作ったモデルの記録には **Amazon SageMaker Model Cards**、AWS のAIサービスの想定ユースケースや制限事項の確認には **AWS AI Service Cards** が適しています。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "もの",
+        "対象",
+        "中身"
+      ],
+      "rows": [
+        [
+          "SageMaker Model Cards",
+          "自社で作ったモデル",
+          "意図した用途、リスク評価、学習の詳細、評価結果などを記録・共有"
+        ],
+        [
+          "AWS AI Service Cards",
+          "AWS のAIサービス",
+          "AWS が想定ユースケース、制限事項、責任あるAIの設計上の考慮事項などを公開"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（SageMaker Model Cards）",
+          "◯",
+          "自社モデルの用途・リスク評価などを記録できる"
+        ],
+        [
+          "B（Trusted Advisor）",
+          "×",
+          "AWS環境のベストプラクティス点検"
+        ],
+        [
+          "C（Inspector）",
+          "×",
+          "脆弱性スキャン"
+        ],
+        [
+          "D（AI Service Cards）",
+          "◯",
+          "AWS のAIサービスの想定ユースケースや制限事項を確認できる"
+        ],
+        [
+          "E（Cost Explorer）",
+          "×",
+          "コスト分析"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "自社モデルは Model Cards、AWSのサービスは AI Service Cards。"
+    }
+  ],
   "origin": {
     "stock": "artifact-380",
     "originalId": "D4-028"

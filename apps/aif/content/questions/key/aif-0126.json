@@ -4,6 +4,55 @@
     "A"
   ],
   "explanation": "Amazon OpenSearch Serverless はベクトル検索に対応したサーバーレスの検索サービスで、Bedrock Knowledge Bases のコンソールの「クイック作成」でベクトルストアを自動で作成できます。サーバーレス（利用者がサーバーやクラスターを管理しない形態）のため運用負担が小さいのが特徴です。なお、クイック作成では Amazon S3 Vectors や Amazon Aurora PostgreSQL Serverless なども選べますが、この選択肢の中では OpenSearch Serverless だけが当てはまります。DynamoDB はキーバリュー型のNoSQLデータベース、S3 Glacier はアーカイブ用のストレージクラス（ベクトル用の S3 Vectors とは別物）、ElastiCache for Memcached はキャッシュサービスで、いずれも Knowledge Bases のベクトルストアとしては使えません。ポイント：Knowledge Bases のクイック作成で選べる代表的なベクトルストア＝OpenSearch Serverless。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Amazon OpenSearch Serverless** はベクトル検索に対応したサーバーレスの検索サービスで、Knowledge Bases のコンソールの「**クイック作成**」でベクトルストアを自動で作成できます。"
+    },
+    {
+      "t": "p",
+      "text": "**サーバーレス**（利用者がサーバーやクラスターを管理しない形態）のため、運用負担が小さいのが特徴です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（OpenSearch Serverless）",
+          "◯",
+          "クイック作成で自動で作れるサーバーレスのベクトルストア"
+        ],
+        [
+          "B（DynamoDB）",
+          "×",
+          "キーバリュー型の NoSQL データベース"
+        ],
+        [
+          "C（S3 Glacier）",
+          "×",
+          "アーカイブ用のストレージクラス（ベクトル用の S3 Vectors とは別物）"
+        ],
+        [
+          "D（ElastiCache for Memcached）",
+          "×",
+          "キャッシュサービス"
+        ]
+      ],
+      "caption": "B〜D は Knowledge Bases のベクトルストアとしては使えない"
+    },
+    {
+      "t": "p",
+      "text": "なお、クイック作成では Amazon S3 Vectors や Amazon Aurora PostgreSQL Serverless なども選べますが、この選択肢の中では OpenSearch Serverless だけが当てはまります。"
+    },
+    {
+      "t": "point",
+      "text": "Knowledge Bases のクイック作成で選べる代表的なベクトルストア＝OpenSearch Serverless。"
+    }
+  ],
   "origin": {
     "stock": "artifact-380",
     "originalId": "D3-016"

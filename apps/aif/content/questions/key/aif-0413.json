@@ -4,6 +4,75 @@
     "D"
   ],
   "explanation": "AWS Artifact は、AWS 自身が受けた第三者監査のレポート（SOC レポートや ISO 認証など）をダウンロードできるサービスなので①に合います。AWS Config は、自社のリソースの設定を記録し、ルールに沿っているかを継続的に評価するサービスなので②に合います。AWS CloudTrail は、AWS の API の呼び出しをイベントとして記録するサービスで、Amazon Bedrock の呼び出しについても、だれが、いつ、どの IP アドレスから行ったかを確認できるので③に合います。CloudTrail と Config を入れ替えた組み合わせや、Config と Artifact を入れ替えた組み合わせは、役割が逆になっています。AWS Trusted Advisor はベストプラクティスに沿っているかの推奨事項を示すサービス、Amazon CloudWatch はメトリクス（性能などの数値）やログを監視するサービスで、社内ルールに沿った設定の継続的な評価や、API の呼び出し履歴の記録そのものには向きません。ポイント：AWS 自身のレポートは Artifact、自社の設定の評価は Config、API の呼び出し履歴は CloudTrail。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "①は **AWS Artifact**、②は **AWS Config**、③は **AWS CloudTrail** が合います。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "目的",
+        "サービス",
+        "できること"
+      ],
+      "rows": [
+        [
+          "① 第三者認証のレポート",
+          "AWS Artifact",
+          "AWS 自身が受けた第三者監査のレポート（SOC レポートや ISO 認証など）をダウンロードできる"
+        ],
+        [
+          "② 設定の評価と変更履歴",
+          "AWS Config",
+          "自社のリソースの設定を記録し、ルールに沿っているかを継続的に評価する"
+        ],
+        [
+          "③ API の呼び出しの記録",
+          "AWS CloudTrail",
+          "API の呼び出しをイベントとして記録し、だれが・いつ・どの IP アドレスから行ったかを確認できる"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**Trusted Advisor** はベストプラクティスに沿っているかの推奨事項を示すサービス、**CloudWatch** はメトリクス（性能などの数値）やログを監視するサービスで、②の継続的な評価や、③の API の呼び出し履歴の記録そのものには向きません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Artifact・CloudTrail・Config）",
+          "×",
+          "CloudTrail と Config の役割が逆になっています。"
+        ],
+        [
+          "B（Config・Artifact・CloudTrail）",
+          "×",
+          "Config と Artifact の役割が逆になっています。"
+        ],
+        [
+          "C（Artifact・Trusted Advisor・CloudWatch）",
+          "×",
+          "Trusted Advisor は推奨事項の提示、CloudWatch はメトリクスやログの監視で、②③の目的とは異なります。"
+        ],
+        [
+          "D（Artifact・Config・CloudTrail）",
+          "◯",
+          "Artifact で AWS のレポートを入手し、Config で設定を評価し、CloudTrail で API の呼び出しを記録します。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "AWS 自身のレポートは **Artifact**、自社の設定の評価は **Config**、API の呼び出し履歴は **CloudTrail**。"
+    }
+  ],
   "choiceNotes": [
     [
       "A",

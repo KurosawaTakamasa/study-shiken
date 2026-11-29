@@ -4,6 +4,50 @@
     "D"
   ],
   "explanation": "pgvector は PostgreSQL にベクトルの保存と類似検索の機能を追加する拡張機能で、Amazon Aurora PostgreSQL や Amazon RDS for PostgreSQL で利用できます。既存のスキルや運用ノウハウを活かして、業務データと埋め込みを同じデータベースで扱えるのが利点です。Neptune はグラフデータベース、Timestream は時系列データベースです。Kendra はエンタープライズ検索サービスで、PostgreSQL のスキルを活かす選択肢ではありません。ポイント：PostgreSQL でベクトル＝pgvector。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**pgvector** は、PostgreSQL にベクトルの保存と類似検索の機能を追加する拡張機能で、Amazon Aurora PostgreSQL や Amazon RDS for PostgreSQL で利用できます。"
+    },
+    {
+      "t": "p",
+      "text": "既存のスキルや運用ノウハウを活かして、業務データと埋め込みを**同じデータベース**で扱えるのが利点です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Neptune）",
+          "×",
+          "グラフデータベース"
+        ],
+        [
+          "B（Kendra）",
+          "×",
+          "エンタープライズ検索サービスで、PostgreSQL のスキルを活かす選択肢ではない"
+        ],
+        [
+          "C（Timestream）",
+          "×",
+          "時系列データベース"
+        ],
+        [
+          "D（Aurora PostgreSQL の pgvector）",
+          "◯",
+          "使い慣れた PostgreSQL でベクトルを保存・類似検索できる"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "PostgreSQL でベクトル＝pgvector。"
+    }
+  ],
   "origin": {
     "stock": "artifact-380",
     "originalId": "D3-017"

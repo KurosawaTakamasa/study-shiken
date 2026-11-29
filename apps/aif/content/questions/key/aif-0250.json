@@ -5,6 +5,72 @@
     "C"
   ],
   "explanation": "操作の記録には、AWS 上の API 操作（誰が、いつ、何をしたか）を記録する AWS CloudTrail を使います。データを改ざんできない形で保持するには、WORM 方式で保持期間中の削除や上書きを防ぐ Amazon S3 Object Lock が適しています。Inspector は脆弱性スキャン、Trusted Advisor はベストプラクティスの推奨、JumpStart は事前学習済みモデルの利用支援であり、いずれも操作履歴の保存やデータ保持の機能ではありません。ポイント：「記録」はCloudTrail、「消せない保管」はObject Lock。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "操作の記録には **AWS CloudTrail**、データを改ざんできない形で保持するには **Amazon S3 Object Lock** を組み合わせます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "要件",
+        "使うもの",
+        "しくみ"
+      ],
+      "rows": [
+        [
+          "操作の記録を残す",
+          "AWS CloudTrail",
+          "API 操作（誰が、いつ、何をしたか）を記録"
+        ],
+        [
+          "改ざんできない形で保持",
+          "Amazon S3 Object Lock",
+          "WORM 方式で保持期間中の削除や上書きを防ぐ"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "役割"
+      ],
+      "rows": [
+        [
+          "A（CloudTrail）",
+          "◯",
+          "API 操作の証跡の記録"
+        ],
+        [
+          "B（Inspector）",
+          "×",
+          "脆弱性スキャン"
+        ],
+        [
+          "C（S3 Object Lock）",
+          "◯",
+          "削除・上書きを防ぐ保持"
+        ],
+        [
+          "D（Trusted Advisor）",
+          "×",
+          "ベストプラクティスの推奨"
+        ],
+        [
+          "E（JumpStart）",
+          "×",
+          "事前学習済みモデルの利用支援"
+        ]
+      ],
+      "caption": "B・D・E は、操作履歴の保存やデータ保持の機能ではありません"
+    },
+    {
+      "t": "point",
+      "text": "「記録」は**CloudTrail**、「消せない保管」は**Object Lock**。"
+    }
+  ],
   "origin": {
     "stock": "artifact-380",
     "originalId": "D5-035"

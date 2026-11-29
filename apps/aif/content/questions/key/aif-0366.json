@@ -4,6 +4,67 @@
     "D"
   ],
   "explanation": "S3 内のデータを調べて個人情報やカード番号などの機密データを見つけるのは Macie、EC2 やコンテナイメージのソフトウェアに既知の脆弱性（CVE：公開済みの脆弱性識別番号）があるかを調べるのは Inspector です。X を GuardDuty とする組み合わせは誤りで、GuardDuty は不審な通信や操作などの脅威を検出し、データの中身は分類しません。Y を GuardDuty とする組み合わせも、GuardDuty がパッケージの脆弱性スキャンを行わないため誤りです。X を Inspector、Y を Macie とする組み合わせは役割が逆です。ポイント：データの中身＝Macie、ソフトウェアの穴＝Inspector、怪しい振る舞い＝GuardDuty。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "S3内のデータからカード番号などの機密データを見つけるのは **Macie**、EC2のソフトウェアに既知の脆弱性があるかを調べるのは **Inspector** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "サービス",
+        "調べるもの"
+      ],
+      "rows": [
+        [
+          "Macie",
+          "S3内のデータの中身（個人情報やカード番号などの機密データ）"
+        ],
+        [
+          "Inspector",
+          "EC2やコンテナイメージのソフトウェアの既知の脆弱性（CVE：公開済みの脆弱性識別番号）"
+        ],
+        [
+          "GuardDuty",
+          "不審な通信や操作などの脅威。データの中身の分類やパッケージの脆弱性スキャンはしない"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（X：GuardDuty、Y：Inspector）",
+          "×",
+          "GuardDutyはデータの中身を分類しない"
+        ],
+        [
+          "B（X：Macie、Y：GuardDuty）",
+          "×",
+          "GuardDutyはパッケージの脆弱性スキャンを行わない"
+        ],
+        [
+          "C（X：Inspector、Y：Macie）",
+          "×",
+          "役割が逆"
+        ],
+        [
+          "D（X：Macie、Y：Inspector）",
+          "◯",
+          "XはMacie、YはInspectorの役割に合う"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "データの中身＝**Macie**、ソフトウェアの穴＝**Inspector**、怪しい振る舞い＝**GuardDuty**。"
+    }
+  ],
   "origin": {
     "stock": "artifact-380",
     "originalId": "H5-004"

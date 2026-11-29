@@ -4,6 +4,64 @@
     "B"
   ],
   "explanation": "Amazon Bedrock では、Amazon 自身のモデル（Amazon Nova や Amazon Titan など）に加え、Anthropic、Meta、Mistral AI、Cohere など複数の提供者の基盤モデルを、共通の API で切り替えながら利用できます。サーバーレスのため、GPU インスタンスの起動や管理は不要です。画像認識専用ではなく、テキスト生成、画像生成、埋め込みなど多様な用途のモデルがそろっています。ポイント：Bedrock は「いろいろな会社の FM が並ぶ売り場」。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Amazon Bedrock では、Amazon 自身のモデルに加え、複数の提供者の基盤モデルを、**共通の API** で切り替えながら利用できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "提供者",
+        "モデルの例"
+      ],
+      "rows": [
+        [
+          "Amazon",
+          "Amazon Nova、Amazon Titan など"
+        ],
+        [
+          "ほかの提供者",
+          "Anthropic、Meta、Mistral AI、Cohere など"
+        ]
+      ],
+      "caption": "Bedrock で使えるモデルの提供者"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon のモデルだけ）",
+          "×",
+          "他社の基盤モデルも利用できる"
+        ],
+        [
+          "B（複数の提供者を共通 API で）",
+          "◯",
+          "複数の提供者のモデルを切り替えながら使える"
+        ],
+        [
+          "C（EC2 の GPU を自分で管理）",
+          "×",
+          "サーバーレスのため、GPU インスタンスの起動や管理は不要"
+        ],
+        [
+          "D（画像認識専用）",
+          "×",
+          "テキスト生成、画像生成、埋め込みなど多様な用途のモデルがある"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Bedrock は「いろいろな会社の FM が並ぶ売り場」。"
+    }
+  ],
   "origin": {
     "stock": "artifact-380",
     "originalId": "D2-039"

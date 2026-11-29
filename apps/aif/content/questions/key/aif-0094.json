@@ -4,6 +4,47 @@
     "B"
   ],
   "explanation": "Amazon Bedrock のモデル評価機能では、精度や頑健性などの自動評価と、人の評価者による評価（ヒューマン評価）を使って、複数のモデルを比較できます。ユースケースに合ったモデルを選ぶ際に役立ちます。CloudWatch はメトリクス（数値データ）の収集と監視、Trusted Advisor は AWS 環境のベストプラクティス確認、SageMaker Model Monitor は SageMaker AI にデプロイしたモデルのデータ品質やドリフトを監視する機能で、Bedrock 上の複数モデルを自動評価と人の評価で比較する用途には使えません。ポイント：「どのモデルが良いか比べる」なら Bedrock の Model Evaluation。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Amazon Bedrock の**モデル評価**（Model Evaluation）では、精度や頑健性などの**自動評価**と、人の評価者による評価（**ヒューマン評価**）を使って、複数のモデルを比較できます。ユースケースに合ったモデルを選ぶ際に役立ちます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（CloudWatch）",
+          "×",
+          "メトリクス（数値データ）の収集と監視"
+        ],
+        [
+          "B（Bedrock のモデル評価）",
+          "◯",
+          "自動評価と人の評価で複数のモデルを比較できる"
+        ],
+        [
+          "C（Trusted Advisor）",
+          "×",
+          "AWS 環境のベストプラクティス確認"
+        ],
+        [
+          "D（SageMaker Model Monitor）",
+          "×",
+          "SageMaker AI にデプロイしたモデルのデータ品質やドリフトの監視"
+        ]
+      ],
+      "caption": "A・C・D は Bedrock 上の複数モデルを比較する用途には使えない"
+    },
+    {
+      "t": "point",
+      "text": "「どのモデルが良いか比べる」なら Bedrock の Model Evaluation。"
+    }
+  ],
   "origin": {
     "stock": "artifact-380",
     "originalId": "D2-044"

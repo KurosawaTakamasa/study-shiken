@@ -5,6 +5,64 @@
     "D"
   ],
   "explanation": "Amazon Transcribe Medical は医療用語に対応した音声の文字起こしサービスで、会話の録音を正確なテキストにする段階を担います。Amazon Comprehend Medical は、医療テキストから病名・薬剤名・用量・検査などのエンティティ（意味を持つ語句）と、その関係を抽出する医療専用の自然言語処理サービスです。通常の Amazon Comprehend は一般的な人名・地名などは抽出できますが、医療情報の構造化には特化していません。Textract は文書画像から文字や表を読み取るサービスで、音声は扱えません。Transcribe Call Analytics はコールセンターの通話分析（感情や通話の特徴の把握）向けで、医療用語の文字起こしには特化していません。ポイント：音声→Transcribe（Medical）、医療テキスト→Comprehend Medical の順につなぐ。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Amazon Transcribe Medical** で会話の録音を医療用語に対応した正確なテキストにし、**Amazon Comprehend Medical** でそのテキストから医療情報を構造化します。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "診察の会話の録音",
+        "Transcribe Medical（文字起こし）",
+        "Comprehend Medical（医療情報の抽出）",
+        "電子カルテ"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Comprehend Medical は、病名・薬剤名・用量・検査などの**エンティティ**（意味を持つ語句）と、その関係を抽出する医療専用の自然言語処理サービスです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Transcribe Medical）",
+          "◯",
+          "医療用語に対応した音声の文字起こしを担う"
+        ],
+        [
+          "B（Comprehend）",
+          "×",
+          "一般的な人名・地名などは抽出できるが、医療情報の構造化には特化していない"
+        ],
+        [
+          "C（Textract）",
+          "×",
+          "文書画像から文字や表を読み取るサービスで、音声は扱えない"
+        ],
+        [
+          "D（Comprehend Medical）",
+          "◯",
+          "医療テキストからエンティティとその関係を抽出する"
+        ],
+        [
+          "E（Transcribe Call Analytics）",
+          "×",
+          "コールセンターの通話分析（感情や通話の特徴の把握）向けで、医療用語の文字起こしには特化していない"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "音声→**Transcribe（Medical）**、医療テキスト→**Comprehend Medical** の順につなぐ。"
+    }
+  ],
   "origin": {
     "stock": "artifact-380",
     "originalId": "H1-010"

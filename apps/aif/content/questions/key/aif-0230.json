@@ -4,6 +4,46 @@
     "A"
   ],
   "explanation": "Amazon Inspector は、Amazon EC2 インスタンス、Amazon ECR のコンテナイメージ、AWS Lambda 関数などを自動でスキャンし、ソフトウェアの既知の脆弱性（CVE：公開済みの脆弱性情報）や意図しないネットワーク公開を検出するサービスです。Macie は S3 内の機密データ検出、Audit Manager は監査証拠の収集、Artifact はコンプライアンス文書の入手に使います。ポイント：「脆弱性スキャン」→Inspector。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Amazon Inspector** は、EC2 インスタンス、**ECR のコンテナイメージ**、Lambda 関数などを自動でスキャンし、ソフトウェアの**既知の脆弱性**（**CVE**：公開済みの脆弱性情報）や意図しないネットワーク公開を検出するサービスです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "役割"
+      ],
+      "rows": [
+        [
+          "A（Inspector）",
+          "◯",
+          "脆弱性やネットワーク公開の自動スキャン"
+        ],
+        [
+          "B（Macie）",
+          "×",
+          "S3 内の機密データ検出"
+        ],
+        [
+          "C（Audit Manager）",
+          "×",
+          "監査証拠の収集"
+        ],
+        [
+          "D（Artifact）",
+          "×",
+          "コンプライアンス文書の入手"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「**脆弱性スキャン**」→Inspector。"
+    }
+  ],
   "origin": {
     "stock": "artifact-380",
     "originalId": "D5-015"

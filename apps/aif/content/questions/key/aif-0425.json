@@ -4,6 +4,80 @@
     "D"
   ],
   "explanation": "Strands Agents はエージェントを「作る」ためのオープンソースの SDK（開発用のライブラリ）で、Amazon Bedrock AgentCore はエージェントを本番で「動かし、運用する」ための AWS のサービスです。AgentCore Runtime はサーバーレス（サーバーの管理が不要）の実行環境で、セッションの分離や自動の拡張を提供し、Strands Agents や LangGraph などのフレームワークを問わずに使えるため、既存のコードに入口の処理を少し加えるだけでデプロイできます。Strands Agents は AWS 上で動かせますし、Bedrock Agents（Classic）は保守モードで新しい利用者を受け付けておらず、作り直す必要もありません。SageMaker AI のトレーニングジョブはモデルを学習させるためのもので、エージェントを常時提供する仕組みではありません。AgentCore は特定のフレームワークに限定されないため、LangGraph への書き直しも不要です。ポイント：Strands Agents＝エージェントを作る SDK、AgentCore Runtime＝フレームワークを問わず本番で動かす場所。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Strands Agents はエージェントを「作る」ための SDK、Amazon Bedrock AgentCore は本番で「動かし、運用する」ためのサービスです。**AgentCore Runtime** はフレームワークを問わずに使えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "Strands Agents",
+        "AgentCore Runtime"
+      ],
+      "rows": [
+        [
+          "役割",
+          "エージェントを作る",
+          "本番で動かし、運用する"
+        ],
+        [
+          "種類",
+          "オープンソースの SDK（開発用のライブラリ）",
+          "サーバーレス（サーバーの管理が不要）の実行環境"
+        ],
+        [
+          "できること",
+          "エージェントをコードで作る",
+          "セッションの分離、自動の拡張"
+        ]
+      ]
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "Strands Agents でエージェントを作る",
+        "コードに入口の処理を少し加える",
+        "AgentCore Runtime にデプロイ"
+      ],
+      "caption": "コードを大きく書き換えずに本番へ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Agents Classic で作り直す）",
+          "×",
+          "Strands Agents は AWS 上で動かせる。Bedrock Agents（Classic）は保守モードで新しい利用者を受け付けておらず、作り直す理由もない"
+        ],
+        [
+          "B（SageMaker AI のトレーニングジョブ）",
+          "×",
+          "モデルを学習させるためのもので、エージェントを常時提供し続ける実行環境ではない"
+        ],
+        [
+          "C（LangGraph で書き直す）",
+          "×",
+          "AgentCore は特定のフレームワークに限定されないため、書き直しは不要"
+        ],
+        [
+          "D（入口の処理を加えて Runtime へ）",
+          "◯",
+          "Runtime はフレームワークを問わず、サーバーレスでセッションを分離して実行できる"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "**Strands Agents**＝エージェントを作る SDK、**AgentCore Runtime**＝フレームワークを問わず本番で動かす場所。"
+    }
+  ],
   "choiceNotes": [
     [
       "A",

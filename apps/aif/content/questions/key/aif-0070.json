@@ -5,6 +5,56 @@
     "E"
   ],
   "explanation": "Amazon OpenSearch Service はベクトル検索（k-NN：近いベクトルを探す検索）に対応しており、埋め込みの保存と類似検索に使えます。Amazon Aurora PostgreSQL 互換エディションも pgvector 拡張を使うことでベクトルの保存と類似検索ができます。Amazon SQS はメッセージキュー、AWS Step Functions はワークフローの制御、Amazon CloudFront はコンテンツ配信のサービスで、ベクトルストアではありません。ポイント：ベクトル検索の定番は OpenSearch と pgvector。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Amazon OpenSearch Service** と、pgvector 拡張を使った **Amazon Aurora PostgreSQL 互換エディション** は、埋め込みの保存と類似検索に使えます。"
+    },
+    {
+      "t": "p",
+      "text": "OpenSearch Service はベクトル検索（**k-NN**：近いベクトルを探す検索）に対応しています。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "サービスの役割"
+      ],
+      "rows": [
+        [
+          "A（SQS）",
+          "×",
+          "メッセージキュー"
+        ],
+        [
+          "B（OpenSearch Service）",
+          "◯",
+          "ベクトル検索（k-NN）に対応"
+        ],
+        [
+          "C（Step Functions）",
+          "×",
+          "ワークフローの制御"
+        ],
+        [
+          "D（CloudFront）",
+          "×",
+          "コンテンツ配信"
+        ],
+        [
+          "E（Aurora PostgreSQL＋pgvector）",
+          "◯",
+          "pgvector 拡張でベクトルの保存と類似検索ができる"
+        ]
+      ],
+      "caption": "A・C・D はベクトルストアではありません"
+    },
+    {
+      "t": "point",
+      "text": "ベクトル検索の定番は **OpenSearch** と **pgvector**。"
+    }
+  ],
   "origin": {
     "stock": "artifact-380",
     "originalId": "D2-020"

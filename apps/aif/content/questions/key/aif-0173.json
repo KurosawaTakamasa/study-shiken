@@ -4,6 +4,54 @@
     "D"
   ],
   "explanation": "Amazon Bedrock Model Evaluation の自動評価では、組み込みのデータセットや独自のプロンプトデータセットを使い、正確性・毒性・堅牢性などの指標でモデルを評価・比較できます。人手をかけずに多数のモデルを同条件で比べられるのが利点です。Bedrock Agents のアクショングループはエージェントが実行する操作を定義する機能（Bedrock Agents は2026年7月30日から新規の受付を終え、現在は Agents Classic）、Knowledge Bases は RAG の機能です。SageMaker Ground Truth はデータのラベル付けが主な用途です。ポイント：Bedrock でモデル比較＝Model Evaluation。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Amazon Bedrock Model Evaluation の自動評価**では、組み込みのデータセットや独自のプロンプトデータセットを使い、**正確性・毒性・堅牢性**などの指標でモデルを評価・比較できます。"
+    },
+    {
+      "t": "p",
+      "text": "人手をかけずに、多数のモデルを**同条件**で比べられるのが利点です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Agents のアクショングループ）",
+          "×",
+          "エージェントが実行する操作を定義する機能"
+        ],
+        [
+          "B（Ground Truth）",
+          "×",
+          "データのラベル付けが主な用途"
+        ],
+        [
+          "C（Knowledge Bases）",
+          "×",
+          "RAG の機能"
+        ],
+        [
+          "D（Model Evaluation の自動評価）",
+          "◯",
+          "組み込みや独自のデータセットで、指標ごとにモデルを比べられる"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "なお、Bedrock Agents は2026年7月30日から新規の受付を終え、現在は **Agents Classic** です。"
+    },
+    {
+      "t": "point",
+      "text": "Bedrock で**モデル比較＝Model Evaluation**。"
+    }
+  ],
   "origin": {
     "stock": "artifact-380",
     "originalId": "D3-063"

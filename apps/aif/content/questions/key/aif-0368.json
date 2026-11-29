@@ -4,6 +4,75 @@
     "C"
   ],
   "explanation": "AWS Artifact では AWS のコンプライアンスレポートの入手だけでなく、BAA などの契約（Artifact Agreements）の確認と締結をセルフサービスで行えます。Trusted Advisor のセキュリティチェックには、ルートユーザーのMFAやS3バケットの公開設定など基本的な推奨事項が含まれており、追加の準備なしにすぐ確認できます。Audit Manager は自社環境の監査証拠を集めるサービスで、AWS との契約手続きはできないため(1)を満たしません。Inspector は脆弱性スキャンのサービスで、MFA 設定などの推奨事項を確認するものではありません。Config でもルールを作れば評価できますが、ルールの準備が必要で(1)も満たしません。ポイント：AWSとの契約・AWS自身の監査報告書＝Artifact、自社の証拠収集＝Audit Manager。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "(1) のBAAの締結は **AWS Artifact**、(2) の基本的なセキュリティ推奨事項の確認は **Trusted Advisor** で行えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "サービス",
+        "できること"
+      ],
+      "rows": [
+        [
+          "AWS Artifact",
+          "AWSのコンプライアンスレポートの入手と、BAAなどの契約（Artifact Agreements）の確認と締結をセルフサービスで行える"
+        ],
+        [
+          "Trusted Advisor",
+          "セキュリティチェックに、ルートユーザーのMFAやS3バケットの公開設定など基本的な推奨事項が含まれ、追加の準備なしにすぐ確認できる"
+        ],
+        [
+          "Audit Manager",
+          "自社環境の監査証拠を集める。AWSとの契約手続きはできない"
+        ],
+        [
+          "Inspector",
+          "脆弱性スキャンのサービスで、MFA設定などの推奨事項を確認するものではない"
+        ],
+        [
+          "Config",
+          "ルールを作れば評価できるが、ルールの準備が必要"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Audit Manager＋Trusted Advisor）",
+          "×",
+          "Audit ManagerではAWSとの契約手続きができず(1)を満たさない"
+        ],
+        [
+          "B（Artifact＋Inspector）",
+          "×",
+          "InspectorではMFA設定などの推奨事項を確認できない"
+        ],
+        [
+          "C（Artifact＋Trusted Advisor）",
+          "◯",
+          "(1)(2)の両方を満たす"
+        ],
+        [
+          "D（Audit Manager＋Config）",
+          "×",
+          "(1)を満たさず、Configはルールの準備が必要"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "AWSとの契約・AWS自身の監査報告書＝**Artifact**、自社の証拠収集＝**Audit Manager**。"
+    }
+  ],
   "origin": {
     "stock": "artifact-380",
     "originalId": "H5-006"
