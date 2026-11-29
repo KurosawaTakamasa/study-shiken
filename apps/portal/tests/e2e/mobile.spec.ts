@@ -87,11 +87,13 @@ test.describe("スマホの幅（375px）", () => {
 
   test("トップの「基本情報と AWS AI の比べ方」は、試験ごとのカードになる（表は隠れる）", async ({ page }) => {
     await page.goto("/");
+    // 比べる表はたたんであるので、開いてから確かめる
+    await page.getByRole("group").filter({ hasText: "基本情報と AWS AI の比べ方" }).locator("summary").click();
     const cards = page.getByTestId("compare-cards");
     await expect(cards).toBeVisible();
     await expect(cards.getByRole("heading", { name: "AWS 認定 AI プラクティショナー" })).toBeVisible();
     await expect(cards).toContainText("100〜1,000 のスコアで700以上");
-    await expect(page.locator("#home-compare + * table")).toBeHidden();
+    await expect(page.getByTestId("compare-table")).toBeHidden();
     // ページが横にはみ出していない
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   });
@@ -105,7 +107,8 @@ test.describe("PC の幅（1280px）", () => {
     await expect(page.getByRole("navigation", { name: "サイトの案内" })).toBeVisible();
     await expect(page.getByRole("button", { name: "メニュー" })).toBeHidden();
     await expect(page.getByRole("button", { name: /ホーム画面に追加/ })).toHaveCount(0);
+    await page.getByRole("group").filter({ hasText: "基本情報と AWS AI の比べ方" }).locator("summary").click();
     await expect(page.getByTestId("compare-cards")).toBeHidden();
-    await expect(page.locator("#home-compare + * table")).toBeVisible();
+    await expect(page.getByTestId("compare-table")).toBeVisible();
   });
 });

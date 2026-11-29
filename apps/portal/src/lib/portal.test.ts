@@ -4,7 +4,7 @@
 */
 import { describe, expect, it } from "vitest";
 
-import { EXAMS, examHref, statusLabel } from "./exams";
+import { EXAM_CATEGORIES, EXAMS, examHref, groupExamsByCategory, statusLabel } from "./exams";
 import { formatNewsDate, NEWS } from "./news";
 
 describe("試験の一覧（EXAMS）", () => {
@@ -33,6 +33,36 @@ describe("試験の一覧（EXAMS）", () => {
   it("状態の印は文字でも伝える", () => {
     expect(statusLabel("open")).toBe("公開中");
     expect(statusLabel("preparing")).toBe("準備中");
+  });
+});
+
+describe("分野（EXAM_CATEGORIES）と、分野ごとのまとめ（2026-11-29）", () => {
+  it("どの試験も、ある分野に入っている（分野の id の書きまちがいがない）", () => {
+    const ids = new Set(EXAM_CATEGORIES.map((c) => c.id));
+    for (const e of EXAMS) expect(ids.has(e.category), e.id).toBe(true);
+  });
+
+  it("分野の id は重ならない", () => {
+    expect(new Set(EXAM_CATEGORIES.map((c) => c.id)).size).toBe(EXAM_CATEGORIES.length);
+  });
+
+  it("分野の順に並び、試験のない分野（ビジネス・経営）は出さない", () => {
+    const groups = groupExamsByCategory();
+    expect(groups.map((g) => g.category.id)).toEqual(["ipa", "cloud-ai", "kyotsu"]);
+    expect(groups.find((g) => g.category.id === "kyotsu")!.exams.map((e) => e.id)).toEqual(["joho1", "bio"]);
+  });
+
+  it("試験を足すと、その分野に入る（新しい分野にも入る）", () => {
+    const sme = { ...EXAMS[0], id: "sme", name: "中小企業診断士", category: "business" };
+    const groups = groupExamsByCategory([...EXAMS, sme]);
+    expect(groups.map((g) => g.category.id)).toEqual(["ipa", "cloud-ai", "business", "kyotsu"]);
+  });
+
+  it("カードをそろえるため、できることは3つ、目安の印は2つまで", () => {
+    for (const e of EXAMS) {
+      expect(e.features, e.id).toHaveLength(3);
+      expect(e.tags.length, e.id).toBeLessThanOrEqual(2);
+    }
   });
 });
 

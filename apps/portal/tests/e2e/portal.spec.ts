@@ -12,13 +12,17 @@ test("トップ：基本情報のカードは fe.study-shiken.com へ、AWS AI �
   expect(res?.ok()).toBe(true);
   await expect(page.getByRole("heading", { level: 1, name: "スタディしけん" })).toBeVisible();
 
-  const fe = page.getByTestId("exam-fe");
-  await expect(fe.getByTestId("exam-status")).toHaveText(/公開中/);
-  await expect(fe.getByRole("link")).toHaveAttribute("href", "https://fe.study-shiken.com");
-
-  const aif = page.getByTestId("exam-aif");
-  await expect(aif.getByTestId("exam-status")).toHaveText(/公開中/);
-  await expect(aif.getByRole("link")).toHaveAttribute("href", "https://aif.study-shiken.com");
+  // 公開中の試験は「準備中」の印がなく、ボタンがそのサイトを指す（2026-11-29 から「公開中」の印は出さない）
+  for (const id of ["fe", "aif", "joho1", "bio"]) {
+    const card = page.getByTestId(`exam-${id}`);
+    await expect(card.getByTestId("exam-status")).toHaveCount(0);
+    await expect(card.getByRole("link")).toHaveAttribute("href", `https://${id}.study-shiken.com`);
+  }
+  // 試験は分野ごとにまとまる：基本情報は情報処理技術者試験、AWS AI はクラウド・AI、情報Ⅰ・生物は共通テスト
+  await expect(page.getByTestId("category-ipa").getByTestId("exam-fe")).toBeVisible();
+  await expect(page.getByTestId("category-cloud-ai").getByTestId("exam-aif")).toBeVisible();
+  await expect(page.getByTestId("category-kyotsu").getByTestId("exam-joho1")).toBeVisible();
+  await expect(page.getByTestId("category-kyotsu").getByTestId("exam-bio")).toBeVisible();
 
   await expect(page.getByTestId("news")).toContainText("2026年11月29日");
   // 非公式の表記
@@ -68,19 +72,30 @@ test("利用規約とプライバシーポリシーは入口のサイトにあ�
   await expect(page.locator("footer").getByRole("link", { name: "利用規約" })).toHaveAttribute("href", "/legal/terms");
 });
 
-test("SEO（2026-11-29）：トップに特長・基本情報と AWS AI の比べ方・解説記事・よくある質問と、構造化データ（ItemList・FAQPage）がある", async ({ page }) => {
+test("目的から選ぶ：押すと、その分野の見出しへ移る", async ({ page }) => {
   await page.goto("/");
-  for (const name of ["スタディしけんの特長", "基本情報と AWS AI の比べ方", "試験の解説記事", "よくある質問"]) {
+  await page.getByTestId("goal-kyotsu").click();
+  await expect(page).toHaveURL(/#cat-kyotsu$/);
+  await expect(page.getByRole("heading", { level: 2, name: "大学入学共通テスト" })).toBeInViewport();
+});
+
+test("SEO（2026-11-29）：トップに分野・試験を比べる・特長・よくある質問と、構造化データ（ItemList・FAQPage）がある", async ({ page }) => {
+  await page.goto("/");
+  for (const name of ["目的から選ぶ", "情報処理技術者試験（国家試験）", "クラウド・AI の資格", "大学入学共通テスト", "試験を比べる", "スタディしけんの特長", "よくある質問"]) {
     await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
   }
-  // 解説記事のリンクは、各試験のサイトの記事を指す
-  await expect(page.locator('a[href="https://fe.study-shiken.com/articles/kamoku-b-overview"]')).toBeVisible();
-  await expect(page.locator('a[href="https://aif.study-shiken.com/articles/aif-overview"]')).toBeVisible();
+  // 解説記事のリンクは、分野の中にたたんである。たたんでいても HTML にあり、開くと見える
+  const feArticle = page.locator('a[href="https://fe.study-shiken.com/articles/kamoku-b-overview"]');
+  await expect(feArticle).toHaveCount(1);
+  await page.getByTestId("articles-ipa").locator("summary").click();
+  await expect(feArticle).toBeVisible();
+  await expect(page.locator('a[href="https://aif.study-shiken.com/articles/aif-overview"]')).toHaveCount(1);
+  await expect(page.locator('a[href="https://bio.study-shiken.com/articles/kiso-study-plan"]')).toHaveCount(1);
   // 構造化データ：画面の質問の数と、FAQPage の質問の数が同じ
   const types = await page.locator('script[type="application/ld+json"]').allTextContents();
   const data = types.map((t) => JSON.parse(t));
   expect(data.map((d) => d["@type"])).toEqual(expect.arrayContaining(["WebSite", "ItemList", "FAQPage"]));
   const faq = data.find((d) => d["@type"] === "FAQPage");
-  const shown = await page.getByRole("region", { name: "よくある質問" }).getByRole("heading", { level: 3 }).count();
+  const shown = await page.locator("#home-faq").locator("..").locator("summary h3").count();
   expect(faq.mainEntity).toHaveLength(shown);
 });

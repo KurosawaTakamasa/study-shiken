@@ -4,6 +4,14 @@
   ================================================================
   試験を足すときは、下の配列 EXAMS に1件足すだけで、トップのカードと sitemap に反映されます。
 
+  ■ 分野（カテゴリー）で分ける（2026-11-29。開発者の依頼「これから様々な試験に対応して行く前提で入口ページを構成して」）
+    試験が増えても入口が見やすいように、試験は必ずどれか1つの分野（EXAM_CATEGORIES）に入れます。
+    トップは「目的から選ぶ」の入口 → 分野ごとのまとまり（見出し・だれ向けか・カード）の順に、
+    この2つの配列から自動で作ります。
+      ・新しい試験が、今ある分野に入る … EXAMS に1件足す（category にその分野の id）
+      ・新しい分野が要る（例：語学・簿記）… EXAM_CATEGORIES に1件足してから、EXAMS に足す
+    試験が1つもない分野は、トップに出しません（分野だけ先に作っておいても、画面には出ない）。
+
   ■ 公開中と準備中
     status が "open" の試験だけ、カードからアプリへリンクします。
     "preparing"（準備中）の試験は、リンクを出さずに「準備中」の印を出します。
@@ -13,6 +21,64 @@
 /** 試験の公開の状態 */
 export type ExamStatus = "open" | "preparing";
 
+/**
+ * 分野（カテゴリー）。トップでは、分野ごとに見出しを立てて試験のカードをまとめる。
+ * 色のクラス（accent）は、Tailwind がこのファイルから文字のまま見つけて CSS を作るので、
+ * "border-t-" + 色 のように組み立てず、クラスの名前をそのまま書く。
+ */
+export type ExamCategory = {
+  /** 分野の短い名前（ページの中の移動先 #cat-<id> に使う） */
+  id: string;
+  /** 分野の見出し（例：IT の資格試験） */
+  title: string;
+  /** 「目的から選ぶ」の入口に出す、目的の言い方（例：IT の資格をとりたい） */
+  goal: string;
+  /** だれ向けか・使い方の違い（登録の要る・要らない）を1〜2文で */
+  lead: string;
+  /** 分野の色（カードの上の線・見出しの左の線・印の枠と文字）。色だけで分けず、見出しの文字でも分ける */
+  accent: { cardTop: string; headLeft: string; chip: string };
+};
+
+/**
+ * 分野（トップに出す順）。
+ * 2026-11-29 時点で、これから足す予定の試験（開発者の予定）と、入れる分野：
+ *   情報処理技術者試験 … 情報処理安全確保支援士
+ *   クラウド・AI の資格 … AWS 認定 クラウドプラクティショナー、ソリューションアーキテクト アソシエイト、G検定
+ *   ビジネス・経営の資格 … 中小企業診断士
+ * 試験がまだない分野は、トップに出ません（groupExamsByCategory が外す）。
+ * 予定の試験の名前は、公開の時期を約束しないよう、公開するまで画面には出しません。
+ */
+export const EXAM_CATEGORIES: ExamCategory[] = [
+  {
+    id: "ipa",
+    title: "情報処理技術者試験（国家試験）",
+    goal: "IT の国家試験に合格したい",
+    lead: "IPA が実施する国家試験です。無料の登録をすると結果が記録に残り、ほかの IT の資格と同じアカウントで使えます。",
+    accent: { cardTop: "border-t-navy", headLeft: "border-l-navy", chip: "border-navy text-navy" },
+  },
+  {
+    id: "cloud-ai",
+    title: "クラウド・AI の資格",
+    goal: "クラウドや AI の資格をとりたい",
+    lead: "AWS 認定など、クラウドと AI の知識を確かめる資格です。無料の登録をすると結果が記録に残り、ほかの IT の資格と同じアカウントで使えます。",
+    accent: { cardTop: "border-t-cat-cloud", headLeft: "border-l-cat-cloud", chip: "border-cat-cloud text-cat-cloud" },
+  },
+  {
+    id: "business",
+    title: "ビジネス・経営の資格",
+    goal: "ビジネスや経営の資格をとりたい",
+    lead: "経営やビジネスの知識を確かめる資格です。",
+    accent: { cardTop: "border-t-cat-biz", headLeft: "border-l-cat-biz", chip: "border-cat-biz text-cat-biz" },
+  },
+  {
+    id: "kyotsu",
+    title: "大学入学共通テスト",
+    goal: "共通テストの勉強をしたい",
+    lead: "高校生向けです。登録しなくても、すべての問題を解けます（記録はその端末の中だけに残ります）。",
+    accent: { cardTop: "border-t-ok", headLeft: "border-l-ok", chip: "border-ok text-ok" },
+  },
+];
+
 /** 入口のカード1枚分の試験の情報 */
 export type ExamEntry = {
   /** 試験の短い名前（URL のサブドメインと同じ。"fe"・"aif"） */
@@ -21,11 +87,15 @@ export type ExamEntry = {
   name: string;
   /** 試験の名前の補足（実施団体・試験の区分など） */
   sub: string;
+  /** 入る分野（EXAM_CATEGORIES の id） */
+  category: string;
+  /** 使い方の目安の短い印（2つまで。例：「登録なしで一部解ける」）。カードの上に小さく出す */
+  tags: string[];
   /** アプリの URL（公開前でも、公開したときの URL を書いておく） */
   url: string;
   /** 公開の状態 */
   status: ExamStatus;
-  /** できることの短い説明（箇条書き） */
+  /** できることの短い説明（箇条書き。カードをそろえるため3つにする） */
   features: string[];
 };
 
@@ -37,12 +107,12 @@ export const EXAMS: ExamEntry[] = [
     sub: "IPA（情報処理推進機構）の国家試験",
     url: "https://fe.study-shiken.com",
     status: "open",
+    category: "ipa",
+    tags: ["登録なしで一部の回を解ける", "国家試験"],
     features: [
-      "本番の CBT に近い画面の模擬試験（20問・100分）と、5問の練習",
+      "本番の CBT に近い画面の模擬試験（20問・100分）と練習",
       "分野と難易度を選んで1問ずつ解ける",
       "擬似言語をブラウザで動かして、トレース表を確かめられる",
-      "試験の形式や勉強のしかたの解説記事",
-      "すべて無料",
     ],
   },
   {
@@ -51,12 +121,12 @@ export const EXAMS: ExamEntry[] = [
     sub: "AWS 認定（AIF-C01）",
     url: "https://aif.study-shiken.com",
     status: "open",
+    category: "cloud-ai",
+    tags: ["第1回は登録なしで解ける", "AWS 認定"],
     features: [
-      "本番と同じ65問・90分の模擬試験（第1回は登録なしで解ける）",
+      "本番と同じ65問・90分の模擬試験",
       "5つの分野ごとの練習と、1問ずつ解けるモード",
-      "全問に解説。マイページで分野別の正答率や苦手な分野が分かる",
-      "基本情報と同じアカウントで使える",
-      "すべて無料",
+      "全問に解説。マイページで苦手な分野が分かる",
     ],
   },
   /*
@@ -69,12 +139,12 @@ export const EXAMS: ExamEntry[] = [
     sub: "大学入学共通テスト「情報Ⅰ」",
     url: "https://joho1.study-shiken.com",
     status: "open",
+    category: "kyotsu",
+    tags: ["登録なし", "60分・100点"],
     features: [
-      "本番と同じ60分・100点の形の模擬試験と、論点ごとの短い練習",
-      "大問・空欄の形（マークの解答欄）で、提出するとすぐに採点と解説",
+      "本番と同じ形の模擬試験と、論点ごとの短い練習",
+      "マークの解答欄で、提出するとすぐに採点と解説",
       "用語を覚えるカードと4択のクイズ",
-      "登録なしで、すべての問題を解ける（記録はその端末の中だけ）",
-      "すべて無料",
     ],
   },
   {
@@ -83,15 +153,31 @@ export const EXAMS: ExamEntry[] = [
     sub: "大学入学共通テスト「生物基礎」・定期テスト",
     url: "https://bio.study-shiken.com",
     status: "open",
+    category: "kyotsu",
+    tags: ["登録なし", "定期テストにも"],
     features: [
       "共通テストの形の模擬試験と、章ごとの練習",
       "グラフ・実験・図の読み取りの問題に、くわしい解説",
       "用語を覚えるカードと4択のクイズ",
-      "登録なしで、すべての問題を解ける（記録はその端末の中だけ）",
-      "すべて無料",
     ],
   },
 ];
+
+/**
+ * 分野ごとに試験をまとめる（トップの並び）。試験が1つもない分野は入れない。
+ *
+ * @param exams 試験の一覧（ふつうは EXAMS。テストでは別の配列を渡せる）
+ * @param categories 分野の一覧（ふつうは EXAM_CATEGORIES）
+ * @returns 分野と、その分野の試験（EXAMS の並びの順）の組の配列
+ */
+export function groupExamsByCategory(
+  exams: ExamEntry[] = EXAMS,
+  categories: ExamCategory[] = EXAM_CATEGORIES,
+): { category: ExamCategory; exams: ExamEntry[] }[] {
+  return categories
+    .map((category) => ({ category, exams: exams.filter((e) => e.category === category.id) }))
+    .filter((g) => g.exams.length > 0);
+}
 
 /**
  * カードのリンク先を決める。公開中の試験だけ URL を返し、準備中なら null（リンクを出さない）。

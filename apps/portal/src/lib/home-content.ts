@@ -21,6 +21,12 @@
   ■ 記事へのリンク
     記事の題名は、各アプリの src/lib/articles.ts の題名と同じにしています（入口のアプリからは読めないのでコピー）。
     記事の題名を変えたときは、ここも直します。
+    どの試験の記事かは examId（src/lib/exams.ts の EXAMS の id）で書き、リンク先の URL と試験の名前は EXAMS から作ります
+    （2026-11-29。試験が増えても、トップで「その試験の分野」の中に自動で並ぶように）。
+
+  ■ 比べる表
+    「どちらから受けるか」迷いやすい試験の組は、COMPARES に表を1つ足すと、トップの「試験を比べる」に出ます
+    （分野をまたぐ組もあるので、分野の中ではなく、分野の外にまとめて置きます）。
     2026-11-29 の SEO の点検で、公開した情報Ⅰのアプリ（SITE_PUBLIC が true）と、
     高校生物のアプリ（apps/bio/src/lib/brand.ts の INDEXABLE が true）の記事も足しました。
 */
@@ -45,6 +51,18 @@ export const FEATURES: readonly { title: string; text: string }[] = [
   },
 ];
 
+/** 比べる表1つ */
+export type CompareTable = {
+  /** 表の題名 */
+  title: string;
+  /** 列の見出し（1つめは空＝行の見出しの列） */
+  head: readonly string[];
+  /** 行（1つめが行の見出し） */
+  rows: readonly (readonly string[])[];
+  /** 表の下の注記（出典など） */
+  note: string;
+};
+
 /**
  * 基本情報と AWS AI の2つの試験を比べる表（行の見出し、基本情報、AWS AI）。
  * どちらも「IT の資格試験」で、どちらから受けるか迷う人が多いので、この2つを比べています（情報Ⅰ・高校生物は高校生向けで、迷う相手がちがうため）。
@@ -60,11 +78,20 @@ export const COMPARE_ROWS: readonly [string, string, string][] = [
   ["このサイトで解けるもの", "模擬試験（20問）・練習（5問）・1問ずつ・擬似言語を動かすページ", "模擬試験（65問）6回・分野別の練習・1問ずつ"],
 ];
 
-/** 解説記事へのリンク（試験ごと。読む順に。題名は各アプリの articles.ts と同じ） */
-export const ARTICLE_LINKS: readonly { exam: string; base: string; items: readonly { slug: string; title: string }[] }[] = [
+/** 比べる表（トップの「試験を比べる」に、この順に出す） */
+export const COMPARES: readonly CompareTable[] = [
   {
-    exam: "基本情報技術者試験 科目B",
-    base: "https://fe.study-shiken.com",
+    title: COMPARE_TITLE,
+    head: COMPARE_HEAD,
+    rows: COMPARE_ROWS,
+    note: "基本情報は IPA、AWS AI は AWS の公式の資料で確かめた内容です。試験の決まりは変わることがあるので、受ける前に公式のページもご確認ください。",
+  },
+];
+
+/** 解説記事へのリンク（試験ごと。読む順に。題名は各アプリの articles.ts と同じ。examId は EXAMS の id） */
+export const ARTICLE_LINKS: readonly { examId: string; items: readonly { slug: string; title: string }[] }[] = [
+  {
+    examId: "fe",
     items: [
       { slug: "kamoku-b-overview", title: "基本情報 科目Bとは？ 試験の形式・出題範囲・合格の条件" },
       { slug: "kamoku-b-passing-score", title: "基本情報 科目Bの合格点は何問正解？ 600点の意味とIRTのしくみ" },
@@ -75,8 +102,7 @@ export const ARTICLE_LINKS: readonly { exam: string; base: string; items: readon
     ],
   },
   {
-    exam: "AWS 認定 AI プラクティショナー",
-    base: "https://aif.study-shiken.com",
+    examId: "aif",
     items: [
       { slug: "aif-overview", title: "AWS 認定 AI プラクティショナー（AIF-C01）とは？ 試験の形式・出題範囲・合格点" },
       { slug: "aif-domains", title: "AIF-C01 の出題範囲：5つの分野で問われること" },
@@ -93,8 +119,7 @@ export const ARTICLE_LINKS: readonly { exam: string; base: string; items: readon
     ],
   },
   {
-    exam: "共通テスト 情報Ⅰ",
-    base: "https://joho1.study-shiken.com",
+    examId: "joho1",
     items: [
       { slug: "joho1-overview", title: "共通テスト「情報Ⅰ」とは？ 試験の日程・時間・配点と大問の形" },
       { slug: "joho1-program-notation", title: "共通テスト「情報Ⅰ」のプログラム表記の読み方：添字は0から？ ÷と％、繰り返しの｜と⎿" },
@@ -110,8 +135,7 @@ export const ARTICLE_LINKS: readonly { exam: string; base: string; items: readon
     ],
   },
   {
-    exam: "高校生物（生物基礎）",
-    base: "https://bio.study-shiken.com",
+    examId: "bio",
     items: [
       { slug: "kyotsu-kiso-overview", title: "共通テスト「生物基礎」とは？ 試験時間・配点・出題の形と分野" },
       { slug: "kiso-ch1-points", title: "生物基礎 第1章「生物の特徴」の要点：細胞・代謝とATP・酵素・光合成と呼吸" },
