@@ -85,6 +85,8 @@ import {
   type SubCategory,
 } from "@/types/question";
 
+import { SINGLE_LOADING_CLASS } from "./single-loading";
+
 /** タブ：filter＝1問ずつ（条件で絞る）、retry＝間違えた問題の解き直し */
 type Tab = "filter" | "retry";
 
@@ -372,7 +374,8 @@ export function SingleScreen() {
   // 表示
   // ---------------------------------------------------------------
 
-  if (authStatus === "configuring") return <p className="text-sub">読み込んでいます…</p>;
+  // 読み込み中の文には、置き換わったあとと同じくらいの高さを取っておく（画面がずれないように。./single-loading.ts）
+  if (authStatus === "configuring") return <p className={SINGLE_LOADING_CLASS}>読み込んでいます…</p>;
 
   if (authStatus === "unauthenticated") {
     return (
@@ -385,7 +388,7 @@ export function SingleScreen() {
     );
   }
 
-  if (phase === "checking") return <p className="text-sub">読み込んでいます…</p>;
+  if (phase === "checking") return <p className={SINGLE_LOADING_CLASS}>読み込んでいます…</p>;
 
   const item = phase === "solving" ? queue[index] : undefined;
   const summary = summarizeSingle(records);

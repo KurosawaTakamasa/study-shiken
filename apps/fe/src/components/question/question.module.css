@@ -221,6 +221,8 @@
   text-indent: 0;
 }
 
+/* h3 も同じ見た目にする（解説の見出しは、置く場所によって h3 か h4 になる。ExplanationView の headingLevel） */
+.expl h3,
 .expl h4 {
   margin: 16px 0 4px;
   font-size: 1em;
@@ -228,6 +230,7 @@
 }
 
 /* 解説の見出しの前に「■」を付ける */
+.expl h3::before,
 .expl h4::before {
   content: "■ ";
 }

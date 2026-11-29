@@ -137,23 +137,9 @@ describe("並びと説明文", () => {
     ]);
   });
 
-  it(`2026-11-21 より後に公開した記事の説明文は、${ARTICLE_DESCRIPTION_MAX_LENGTH} 文字以内`, () => {
-    // それより前の8本には、これより長い説明文がある。今回の作業では直していないので、対象から外している
-    const targets = ARTICLES.filter((a) => a.published >= "2026-11-21");
-    expect(targets.map((a) => a.slug)).toEqual(
-      expect.arrayContaining([
-        "kamoku-b-past-questions",
-        "kamoku-b-study-time",
-        "kamoku-b-recursion",
-        "kamoku-b-data-structures",
-        "kamoku-b-class",
-        "kamoku-b-tree-graph",
-        "kamoku-b-search",
-        "kamoku-b-sort",
-        "kamoku-b-cbt-suspension",
-      ]),
-    );
-    for (const a of targets) {
+  it(`どの記事の説明文も ${ARTICLE_DESCRIPTION_MAX_LENGTH} 文字以内`, () => {
+    // 2026-11-21 より前の8本には長いものがあったが、2026-11-29 の SEO の点検で、すべて縮めたので全部の記事を確かめる
+    for (const a of ARTICLES) {
       expect([a.slug, a.description.length <= ARTICLE_DESCRIPTION_MAX_LENGTH], a.description).toEqual([a.slug, true]);
     }
   });

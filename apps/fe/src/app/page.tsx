@@ -149,15 +149,22 @@ export const metadata = {
  * 構造化データ（src/components/JsonLd.tsx）。
  * WebSite ＝ 「このサイトの名前と URL」。Google が検索結果に出すサイトの名前に使います。
  * alternateName は別の呼び方（アプリの名前を含めた長い名前）。
+ *
+ * ■ @id と publisher（2026-11-29 SEO の点検で足した）
+ *   @id は「この WebSite の名札」（src/lib/seo.ts の ORGANIZATION の説明と同じ考え方）。
+ *   publisher（発行者）には、運営者の @id だけを書きます。同じ @id の Organization（下の3つ目）が同じページにあるので、
+ *   検索エンジンは「このサイトを出しているのは、スタディしけん全体の運営者」とつなげて読めます。
  */
 const WEBSITE_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${SITE_ORIGIN}/#website`,
   name: SITE_NAME,
   alternateName: FULL_NAME,
   url: `${SITE_ORIGIN}/`,
   inLanguage: "ja",
   description: SEO_HOME_DESCRIPTION,
+  publisher: { "@id": ORGANIZATION["@id"] },
 };
 
 /**

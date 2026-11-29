@@ -56,7 +56,7 @@ import { ExplanationView } from "@/components/question/ExplanationView";
 import { QuestionView } from "@/components/question/QuestionView";
 import { Card, PageHeader } from "@/components/ui/Card";
 import { pickArticlesForSubCategory } from "@/lib/articles";
-import { NOINDEX } from "@/lib/seo";
+import { clampDescription, NOINDEX, SEO_DESCRIPTION_MAX_LENGTH, seoTitle } from "@/lib/seo";
 import { getPastSnsExplanation, getRelatedSnsQuestions, type SnsQuestionLink } from "@/lib/sns-explanations";
 import { SNS_IMAGE_SIZE } from "@/lib/sns-image";
 import { allSnsQuestionIds, getPublicSnsBody, snsQuestionLabel, snsQuestionNumber } from "@/lib/sns-questions";
@@ -76,17 +76,38 @@ export function generateStaticParams() {
 }
 
 /**
- * 問題文の先頭を、検索結果の説明文に使う長さ（80文字くらい）に切る。
+ * 問題文の先頭の文（lead）を、ふつうの文字に直して返す。
  * 問題文の中の書き方（{{a}} ＝ 空欄、**語句** ＝ 太字）は、ふつうの文字に直す。
  *
  * @param body 問題の本文
- * @returns 説明文に使う文
+ * @returns 問題文の先頭の文
  */
-function leadExcerpt(body: QuestionBody): string {
+function leadPlainText(body: QuestionBody): string {
   const lead = body.blocks.find((b) => b.t === "lead");
   const text = lead && "text" in lead ? lead.text : "";
-  const plain = text.replace(/\{\{([^{}]*)\}\}/g, "［$1］").replace(/\*\*(.+?)\*\*/g, "$1");
-  return plain.length > 80 ? `${plain.slice(0, 80)}…` : plain;
+  return text.replace(/\{\{([^{}]*)\}\}/g, "［$1］").replace(/\*\*(.+?)\*\*/g, "$1");
+}
+
+/**
+ * 検索結果の説明文（meta description）を作る。
+ *
+ * ■ 形（2026-11-29 SEO の点検で変えた）
+ *   「基本情報技術者試験 科目B「配列」の練習問題（今日の1問 No.1）。<問題文の先頭> ログインなしで解けて、正解と解説が見られます。」
+ *   以前は「<問題文の先頭80字> 基本情報技術者試験 科目Bの練習問題。…」で、次の2つの困りごとがありました。
+ *     - 120字を超えるページがあり、検索結果で後ろが切れていた
+ *     - 問題文の先頭が同じ問題（「次の関数 f を呼び出したときの戻り値はどれか。」など）は、説明がまったく同じになっていた
+ *   そこで、細かい分野と番号を前に置いて（番号はページごとに違うので、説明が重なることがない）、
+ *   問題文の先頭は、120字に収まる分だけにしました（src/lib/seo.ts の SEO_DESCRIPTION_MAX_LENGTH）。
+ *
+ * @param body 問題の本文
+ * @returns 120字以内の説明文
+ */
+function snsQuestionDescription(body: QuestionBody): string {
+  const head = `基本情報技術者試験 科目B「${SUB_CATEGORY_LABELS[body.subCategory]}」の練習問題（今日の1問 No.${snsQuestionNumber(body.id)}）。`;
+  const tail = " ログインなしで解けて、正解と解説が見られます。";
+  // 問題文の先頭に使える字数（全体が 120 字に収まるように、前後の決まった文の分を引く）
+  const room = SEO_DESCRIPTION_MAX_LENGTH - head.length - tail.length;
+  return `${head}${clampDescription(leadPlainText(body), room)}${tail}`;
 }
 
 /**
@@ -123,18 +144,18 @@ function snsQuestionTitle(body: QuestionBody): string {
 export async function generateMetadata({ params }: PageProps<"/q/[questionId]">): Promise<Metadata> {
   const { questionId } = await params;
   const body = getPublicSnsBody(questionId);
-  if (!body) return { title: "問題が見つかりません", robots: NOINDEX };
+  if (!body) return { title: "問題が見つかりません", description: "お探しの問題は見つかりませんでした。", robots: NOINDEX };
 
   const path = `/q/${body.id}`;
   const title = snsQuestionTitle(body);
-  const description = `${leadExcerpt(body)} 基本情報技術者試験 科目Bの練習問題。ログインなしで解けて、答えを選ぶと正解と解説が見られます。`;
+  const description = snsQuestionDescription(body);
   const image = {
     url: `${path}/x-image`,
     ...SNS_IMAGE_SIZE,
     alt: `今日の1問。基本情報技術者試験 科目B・${CATEGORY_LABELS[body.category]}の問題`,
   };
   return {
-    title,
+    title: seoTitle(title),
     description,
     alternates: { canonical: path },
     // ページで openGraph を書くと、レイアウトの openGraph は丸ごと置き換わるので、サイト名なども書く（src/lib/articles.ts と同じ）
@@ -244,7 +265,8 @@ async function PastExplanation({ questionId }: { questionId: string }) {
           正解と解説を見る
         </summary>
         <div className="mt-3">
-          <ExplanationView questionKey={past.key} />
+          {/* 見出し「正解と解説」（h2）のすぐ下なので、解説の中の見出しは h3（ExplanationView の説明） */}
+          <ExplanationView questionKey={past.key} headingLevel={3} />
         </div>
       </details>
     </Card>

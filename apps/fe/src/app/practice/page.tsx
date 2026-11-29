@@ -23,7 +23,7 @@ const PRACTICE_COUNT = getSetsByMode("practice").length;
 export const metadata = publicPage(
   "/practice",
   "科目B 練習問題（5問・時間制限なし）",
-  `全${PRACTICE_COUNT}回無料・第1〜${GUEST_SET_LIMIT.practice}回は登録不要。基本情報技術者試験 科目Bの練習問題です。5問（アルゴリズム4問・情報セキュリティ1問）の短いセットを、時間の制限なしで解けます（第${GUEST_SET_LIMIT.practice + 1}回からは無料の会員登録で）。全問に解説つきで、すきま時間の対策に使えます。`,
+  `全${PRACTICE_COUNT}回無料・第1〜${GUEST_SET_LIMIT.practice}回は登録不要。基本情報技術者試験 科目Bの練習問題です。5問（アルゴリズム4問・情報セキュリティ1問）の短いセットを、時間制限なしで解けます（第${GUEST_SET_LIMIT.practice + 1}回からは無料の会員登録で）。全問解説つきで、すきま時間の対策に使えます。`,
 );
 
 export default function PracticeListPage() {

@@ -134,3 +134,13 @@ body {
     }
   }
 }
+
+/*
+  解答画面（/exam/…）では、ヘッダーが届くまでの帯（src/components/HeaderPlaceholder.tsx）を出さない（2026-11-29）。
+  Header は解答画面では何も出さないので、帯だけが出て、あとで消えると、画面がずれてしまうためです。
+  body:has([data-no-site-header]) ＝「data-no-site-header の印（src/app/exam/[sessionId]/page.tsx）を中に含む body」。
+  @layer の外に書いた決まりは、どのレイヤーの決まりよりも強いので、帯のクラスに関係なく隠れます。
+*/
+body:has([data-no-site-header]) [data-header-placeholder] {
+  display: none;
+}

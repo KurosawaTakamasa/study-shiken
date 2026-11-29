@@ -14,17 +14,15 @@ import type { Metadata } from "next";
 
 import { DeleteAccountScreen } from "./DeleteAccountScreen";
 import { PageHeader } from "@/components/ui/Card";
-import { NOINDEX } from "@/lib/seo";
+import { privatePage } from "@/lib/seo";
 
 /*
   ブラウザのタブに「退会の手続き｜スタディしけん｜…」と出る（layout.tsx の template）。
   robots の index: false ＝ 検索サイト（Google など）に「このページは検索結果に出さないで」と伝える設定。
   退会の画面が検索結果に出ても、だれの役にも立たないためです。
 */
-export const metadata: Metadata = {
-  title: "退会の手続き",
-  robots: NOINDEX, // 検索に出さない（src/lib/seo.ts）
-};
+// 説明（description）もページごとに書く（2026-11-29 SEO の点検。書かないとトップページの説明が付くため。src/lib/seo.ts の privatePage）
+export const metadata: Metadata = privatePage("退会の手続き", "アカウントと学習の記録を削除する手続きの画面です。");
 
 /** 退会の手続きのページ（見出しと、ブラウザ側の部品を並べるだけ） */
 export default function DeleteAccountPage() {

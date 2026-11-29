@@ -15,11 +15,10 @@ import type { Metadata } from "next";
 
 import { LinkButton } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/Card";
+import { privatePage } from "@/lib/seo";
 
-/* ブラウザのタブに「ページが見つかりません｜スタディしけん｜基本情報技術者試験科目B模試」と出る（layout.tsx の template） */
-export const metadata: Metadata = {
-  title: "ページが見つかりません",
-};
+/* ブラウザのタブに「ページが見つかりません｜基本情報技術者試験｜スタディしけん」と出る（layout.tsx の template）。404 の画面には Next.js が noindex を付ける */
+export const metadata: Metadata = privatePage("ページが見つかりません", "お探しのページは見つかりませんでした。");
 
 /** 404 の画面（受け取る値はない） */
 export default function NotFound() {

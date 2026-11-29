@@ -23,6 +23,7 @@ import { ServiceWorkerRegister } from "@study-shiken/ui/ServiceWorkerRegister";
 import { AmplifyClient } from "@/components/AmplifyClient";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { HeaderPlaceholder } from "@/components/HeaderPlaceholder";
 import { OG_TITLE, SEO_HOME_DESCRIPTION, SEO_HOME_TITLE, SEO_TITLE_SUFFIX, SHORT_NAME, SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
 
 import "./globals.css";
@@ -118,7 +119,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Cache Components の決まりに従って <Suspense> で囲んでいます（URL は、アクセスされるまで分からない値のため）。
         */}
         <AmplifyClient>
-          <Suspense fallback={null}>
+          {/*
+            ヘッダーの fallback には、ヘッダーと同じ高さの帯を出す（届いたときに本文が押し下げられないように。
+            2026-11-29 SEO の点検。理由は src/components/HeaderPlaceholder.tsx）
+          */}
+          <Suspense fallback={<HeaderPlaceholder />}>
             <Header />
           </Suspense>
           {children}

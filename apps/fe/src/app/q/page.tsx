@@ -75,7 +75,14 @@ export default function SnsQuestionListPage() {
         title="今日の1問 一覧"
         description="X で毎朝配信している「今日の1問」を、分野ごとにまとめました。ログインなしで解けます。配信の翌日からは、解説もページに載っています。"
       />
-      <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
+      {/*
+        読み込み中の文には、画面の高さ（min-h-screen）を取っておく（2026-11-29 SEO の点検）。
+        一覧は見に来たときに作るので、少し遅れて届きます。読み込み中の文が1行だけだと、PC の広い画面では
+        フッターが一度画面に見えてから、届いた一覧に押し下げられて、画面がガクッと動いていました
+        （CLS ＝ 表示の途中で画面の中身がずれる量。Lighthouse の Performance で 0.33）。
+        届く一覧は画面の高さより長いので、読み込みが終わったあとの見た目は変わりません。
+      */}
+      <Suspense fallback={<p className="min-h-screen text-sub">読み込んでいます…</p>}>
         <DeliveredList />
       </Suspense>
 

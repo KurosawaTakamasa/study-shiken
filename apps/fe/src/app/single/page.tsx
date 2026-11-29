@@ -21,6 +21,7 @@
 import { Suspense } from "react";
 
 import { SingleGuide } from "./SingleGuide";
+import { SINGLE_LOADING_CLASS } from "./single-loading";
 import { SingleScreen } from "./SingleScreen";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageHeader } from "@/components/ui/Card";
@@ -55,8 +56,13 @@ export default function SinglePage() {
         SingleScreen は URL のクエリ（?tab=retry など）を読む（useSearchParams）。クエリはビルドで HTML を作るときには
         分からないので、<Suspense> で囲み、ブラウザで読めるまでは fallback（読み込み中の文）を出す。
         こうすると、見出しや下の説明（SingleGuide）は、今までどおりビルドのときに HTML になる（検索エンジンが読める）。
+
+        ■ 読み込み中の文に高さを取っておく（SINGLE_LOADING_CLASS。2026-11-29 SEO の点検）
+          読み込み中の文（1行）が、あとで「ログインすると使えます」の枠（スマホで約220px・PC で約170px）に置き換わると、
+          下の説明（SingleGuide）が押し下げられて、画面がガクッと動きます（CLS。Lighthouse の Performance で 0.2 を超えていた）。
+          そこで、読み込み中の文にも、その枠と同じくらいの高さ（min-h ＝ 少なくともこの高さ）を取っておきます。読み込みが終わったあとの見た目は変わりません。
       */}
-      <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
+      <Suspense fallback={<p className={SINGLE_LOADING_CLASS}>読み込んでいます…</p>}>
         <SingleScreen />
       </Suspense>
       <SingleGuide />

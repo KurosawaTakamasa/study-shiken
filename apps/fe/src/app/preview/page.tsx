@@ -16,11 +16,11 @@ import { ExplanationView } from "@/components/question/ExplanationView";
 import { QuestionView } from "@/components/question/QuestionView";
 import { getQuestionKey } from "@/lib/question-keys";
 import { getAllQuestionBodies } from "@/lib/questions";
+import { privatePage } from "@/lib/seo";
 import { CATEGORY_LABELS, DIFFICULTY_LABELS } from "@/types/question";
-import { NOINDEX } from "@/lib/seo";
 
 // 開発用の画面（本番では 404）。念のため検索に出さない
-export const metadata = { title: "問題プレビュー（開発用）", robots: NOINDEX };
+export const metadata = privatePage("問題プレビュー（開発用）", "問題の表示を確かめる開発用の画面です。");
 
 export default function PreviewPage() {
   /*

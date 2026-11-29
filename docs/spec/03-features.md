@@ -229,6 +229,18 @@
 - 検索語の受け持ち（2026-11-23 開発者の決定）：「基本情報 科目b」「基本情報技術者試験 科目b」のような大きな語は、科目B の概要の記事（/articles/kamoku-b-overview）が受け持つ。トップページは「模試」「問題」を含む語を受け持つ。分析は docs/research/seo-gsc-2026-11-23.md。
 - 外からのリンク・話題づくり（note・Qiita・Zenn など）は、Claude が下書きを作り、開発者のアカウントで投稿までする（2026-11-23 開発者の決定で「下書きまで」から変更）。
 
+### 9-2. すべてのページの SEO の決まり（2026-11-29 開発者の依頼「全てのページに対してSEO対策を万全に」）
+
+- 題名：ページごとに違う題名にし、検索される言葉を前に置く。後ろには `｜基本情報技術者試験｜スタディしけん` が付く（layout.tsx の template）。題名にもう「基本情報」が入っているページ（記事の多く）は、くり返しを外して `｜スタディしけん` だけを付ける（`src/lib/seo.ts` の `seoTitle`。`publicPage`・記事・今日の1問のページで使う）。
+- 説明（description）：すべてのページで、ページごとに違う説明を 120 字以内で書く（`SEO_DESCRIPTION_MAX_LENGTH`）。今日の1問のページは「科目B「細かい分野」の練習問題（今日の1問 No.◯）。問題文の先頭…」の形（番号があるので重ならない）。検索に出さないページも、トップページの説明を引き継がないよう `privatePage` で短い説明を書く。
+- 正規の URL（canonical）：検索に出すページすべてに、本番の URL（`https://fe.study-shiken.com/…`、クエリなし）を書く。検索に出さないページには書かない（セットの開始画面は従来どおり自分の URL）。
+- 検索に出さないページ（noindex）：ログイン・マイページ・退会・結果・解答中・今日のおすすめ・オフライン・管理・プレビュー・404・セットの開始画面（noindex, follow）・解説がまだの今日の1問（応答ヘッダー）。これらは sitemap.xml に載せない。sitemap.xml の lastModified は、記事と今日の1問だけ（従来どおり）。
+- OGP：ページごとの題名・説明・URL。画像はサイト共通（記事も）。今日の1問は問題の画像、結果のシェアは結果カード。
+- 構造化データ：Organization（`@id` は `https://study-shiken.com/#organization`）・WebSite（`@id` は `https://fe.study-shiken.com/#website`、publisher は Organization）・WebApplication・FAQPage（トップ）、Article・BreadcrumbList（記事。FAQ がある記事は FAQPage）、BreadcrumbList（一覧・今日の1問）、AboutPage（/about）。画面にない内容は書かない。WebApplication に評価（aggregateRating）は書かない（実際の評価がないため。Google のリッチリザルトの対象にはならない）。
+- 見出し：h1 は1ページに1つ。段を飛ばさない（今日の1問のページの解説の見出しは h3。`ExplanationView` の `headingLevel`）。
+- 表示の速さ：読み込み中に場所がずれない（CLS）ように、ヘッダーの Suspense の fallback にヘッダーと同じ高さの帯（`src/components/HeaderPlaceholder.tsx`。解答画面では出さない）、/single と /q の読み込み中の文に高さを取っておく。
+- 確かめ方：`tests/e2e/seo.spec.ts`（sitemap のページすべてに題名・120字以内の説明・本番の canonical があり、noindex でなく、題名と説明が重ならない。noindex のページが sitemap にない）。Lighthouse（本番のビルドを手元で動かして測る）で、主なページの SEO・Accessibility・Best Practices が 100。
+
 ## 10. 擬似言語を動かす（/playground。2026-11-15 開発者の決定）
 
 擬似言語（科目B の記述形式）で書いたプログラムを、ブラウザの中だけで実行できるページ。マイルストーンの外で追加した。

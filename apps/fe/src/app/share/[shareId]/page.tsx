@@ -28,7 +28,7 @@ import { SITE_NAME } from "../../../../shared/brand";
 import { correctRate, SHARE_IMAGE_SIZE, SHARE_MODE_LABEL, shareHeadline } from "../../../../shared/share-card";
 import { LinkButton } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/Card";
-import { NOINDEX, NOINDEX_FOLLOW } from "@/lib/seo";
+import { NOINDEX, NOINDEX_FOLLOW, privatePage } from "@/lib/seo";
 import { getShareCard } from "@/lib/share-cards";
 
 /**
@@ -38,7 +38,7 @@ import { getShareCard } from "@/lib/share-cards";
 export async function generateMetadata({ params }: PageProps<"/share/[shareId]">): Promise<Metadata> {
   const { shareId } = await params;
   const card = await getShareCard(shareId);
-  if (!card) return { title: "カードが見つかりません", robots: NOINDEX };
+  if (!card) return privatePage("カードが見つかりません", "お探しの結果カードは見つかりませんでした。", NOINDEX);
 
   const path = `/share/${shareId}`;
   const title = `${shareHeadline(card)}でした`;

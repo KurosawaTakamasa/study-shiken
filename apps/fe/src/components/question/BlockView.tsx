@@ -17,8 +17,17 @@ import styles from "./question.module.css";
  *
  * @param props.block 表示する部品（問題文の部品か、解説の部品）
  * @param props.questionNo 問題番号。lead（最初の指示文）の前に「問1」のように付ける。省略したら付けない
+ * @param props.headingLevel 見出しの部品（t: "h"）を h3 と h4 のどちらで出すか。省略したら h4（2026-11-29 SEO。ExplanationView の説明）
  */
-export function BlockView({ block, questionNo }: { block: Block | ExplBlock; questionNo?: number }) {
+export function BlockView({
+  block,
+  questionNo,
+  headingLevel = 4,
+}: {
+  block: Block | ExplBlock;
+  questionNo?: number;
+  headingLevel?: 3 | 4;
+}) {
   /*
     switch で block.t（部品の種類）を見分けます。
     各 case の中では、TypeScript が block の型を自動で絞り込むので、
@@ -75,12 +84,15 @@ export function BlockView({ block, questionNo }: { block: Block | ExplBlock; que
           <InlineText text={block.text} />
         </p>
       );
-    case "h":
+    case "h": {
+      // Heading は "h3" か "h4" という文字。JSX では、タグの名前を入れた変数を <Heading> のように書くと、そのタグになる
+      const Heading = `h${headingLevel}` as const;
       return (
-        <h4>
+        <Heading>
           <InlineText text={block.text} />
-        </h4>
+        </Heading>
       );
+    }
     case "table":
       return (
         <>

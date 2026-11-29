@@ -125,7 +125,8 @@ export function SnsAnswerPanel({ questionId, optionCount }: { questionId: string
           </div>
 
           <Card as="section" className="mb-6" aria-label="解説">
-            <ExplanationView questionKey={result.questionKey} />
+            {/* このページの見出しは h1 → h2（解答）なので、解説の中の見出しは h3（ExplanationView の説明） */}
+            <ExplanationView questionKey={result.questionKey} headingLevel={3} />
           </Card>
 
           {/* ほかの問題への案内（どれも無料。2026-11-16 から） */}

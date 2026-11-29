@@ -6,6 +6,8 @@
   ここでは、どのページにも共通する決まりを関数と定数にしています。
 
     - publicPage … 検索に出したいページの metadata（題名・説明・正規の URL）を作る
+    - privatePage … 検索に出さないページの metadata（題名・説明・noindex）を作る（2026-11-29）
+    - seoTitle   … 題名の後ろに付けるサイトの名前を決める（2026-11-29）
     - NOINDEX    … 検索に出さないページ（解答画面・結果・マイページなど）に付ける設定
     - NOINDEX_FOLLOW … 検索には出さないが、ページの中のリンクはたどってほしいページ（セットの開始画面）に付ける設定
     - SITEMAP_PAGES … sitemap.xml（src/app/sitemap.ts）に載せるページの一覧
@@ -39,6 +41,69 @@ export const SITE_OG_IMAGE_PATH = "/opengraph-image";
 export const SITE_TWITTER_IMAGE_PATH = "/twitter-image";
 
 /**
+ * 検索結果の説明（meta description）の長さの目安（2026-11-29 SEO の点検で、記事以外のページにも広げた）。
+ * Google の検索結果では、日本語の説明はおよそ 120 字を超えると後ろが「…」で切れることが多いので、
+ * どのページもこの長さに収めます（src/lib/seo.test.ts と tests/e2e/seo.spec.ts で確かめる）。
+ * 記事の説明の上限（src/lib/articles.ts の ARTICLE_DESCRIPTION_MAX_LENGTH）も、この値を使います。
+ */
+export const SEO_DESCRIPTION_MAX_LENGTH = 120;
+
+/**
+ * ページの題名（<title>）を、サイト共通の決まりに合わせて作る（2026-11-29 SEO の点検）。
+ *
+ * ■ 決まり
+ *   ふだんは layout.tsx の title.template で、後ろに「｜基本情報技術者試験｜スタディしけん」が付きます。
+ *   ただし、題名にもう「基本情報」が入っているとき（記事の多くと、/playground など）は、
+ *   後ろの「基本情報技術者試験」は同じ言葉のくり返しになるので外し、「｜スタディしけん」だけを付けます。
+ * ■ なぜ短くするのか
+ *   検索結果の題名は、全角でおよそ 30 字を超えると後ろが切れます。記事の題名は 30〜40 字あり、
+ *   後ろに 17 字を足すと 50〜60 字になっていました。言葉のくり返しを外すと、10 字ほど短くなり、
+ *   サイトの名前まで読まれやすくなります。検索される言葉（基本情報・科目B）は、どちらの形でも題名の前のほうにあります。
+ * ■ absolute とは
+ *   Next.js の metadata の title に { absolute: "…" } を渡すと、レイアウトの template を使わず、その文字をそのまま題名にします
+ *   （node_modules/next/dist/docs/01-app/03-api-reference/04-functions/generate-metadata.md の title）。
+ *
+ * @param title ページの題名（サイトの名前を付ける前のもの）
+ * @returns Next.js の metadata の title に入れる値
+ */
+export function seoTitle(title: string): NonNullable<Metadata["title"]> {
+  return title.includes("基本情報") ? { absolute: `${title}｜${SITE_NAME}` } : title;
+}
+
+/**
+ * 検索結果の説明文を、決まった長さ（SEO_DESCRIPTION_MAX_LENGTH）に収める（2026-11-29）。
+ * 長いときは、入りきる分で切って「…」を付けます。
+ *
+ * @param text もとの文
+ * @param max いちばん長くて何字にするか（省略したら 120）
+ * @returns max 字以内の文
+ */
+export function clampDescription(text: string, max = SEO_DESCRIPTION_MAX_LENGTH): string {
+  return text.length <= max ? text : `${text.slice(0, max - 1)}…`;
+}
+
+/**
+ * 検索に出さないページの metadata を作る（2026-11-29 SEO の点検）。
+ *
+ * それまで、ログイン・マイページ・結果などのページは説明（description）を書いておらず、
+ * トップページの説明がそのまま全部のページに付いていました。検索には出さないページですが、
+ * リンクを貼られたときやブラウザの履歴などで中身と違う説明が出ないよう、ページごとに短い説明を書きます。
+ * 正規の URL（canonical）は付けません。検索に出さないページなので、検索エンジンに伝える必要がないためです。
+ *
+ * @param title ページの題名
+ * @param description そのページの短い説明
+ * @param robots 検索に出さない設定（ふつうは NOINDEX。中のリンクをたどってほしいページは NOINDEX_FOLLOW）
+ */
+export function privatePage(
+  title: string,
+  description: string,
+  // NOINDEX はこのファイルの下のほうで決めているが、既定の値は関数を呼んだときに読むので、ここで使える
+  robots: Metadata["robots"] = NOINDEX,
+): Metadata {
+  return { title, description, robots };
+}
+
+/**
  * 検索に出したいページの metadata を作る。
  *
  * openGraph と twitter もここでページごとに設定しているのは、Next.js の metadata が「浅い合成」だからです
@@ -57,7 +122,7 @@ export function publicPage(
   description: string,
 ): Metadata {
   return {
-    title,
+    title: seoTitle(title), // 題名に「基本情報」が入っていれば、後ろの「基本情報技術者試験」を付けない（上の seoTitle）
     description,
     alternates: { canonical: path },
     openGraph: {

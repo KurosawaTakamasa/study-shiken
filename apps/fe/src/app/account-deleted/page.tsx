@@ -16,16 +16,14 @@ import type { Metadata } from "next";
 import { LinkButton } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/Card";
 import { SITE_NAME } from "@/lib/brand";
-import { NOINDEX } from "@/lib/seo";
+import { privatePage } from "@/lib/seo";
 
 /*
   ブラウザのタブに「退会しました｜スタディしけん｜…」と出る（layout.tsx の template）。
   robots の index: false ＝ 検索サイトの検索結果に出さないための設定（出ても役に立たないページのため）。
 */
-export const metadata: Metadata = {
-  title: "退会しました",
-  robots: NOINDEX, // 検索に出さない（src/lib/seo.ts）
-};
+// 説明（description）もページごとに書く（2026-11-29 SEO の点検。書かないとトップページの説明が付くため。src/lib/seo.ts の privatePage）
+export const metadata: Metadata = privatePage("退会しました", "アカウントと学習の記録を削除しました。ご利用ありがとうございました。");
 
 /** 退会が終わったあとの画面（受け取る値はない） */
 export default function AccountDeletedPage() {

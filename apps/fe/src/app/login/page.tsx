@@ -11,10 +11,11 @@ import { Suspense } from "react";
 
 import { LoginScreen } from "./LoginScreen";
 import { PageHeader } from "@/components/ui/Card";
-import { NOINDEX } from "@/lib/seo";
+import { privatePage } from "@/lib/seo";
 
 // ログイン画面は検索から来ても役に立たないので、検索に出さない（src/lib/seo.ts）
-export const metadata = { title: "ログイン", robots: NOINDEX };
+// 説明（description）もページごとに書く（2026-11-29 SEO の点検。書かないとトップページの説明が付くため。src/lib/seo.ts の privatePage）
+export const metadata = privatePage("ログイン", "基本情報技術者試験 科目Bの無料模試サイトのログイン・新規登録の画面です。登録すると、すべての回と1問ずつモードが使えます。");
 
 /** ログイン画面（見出しと、ブラウザ側の部品 LoginScreen を並べる） */
 export default function LoginPage() {

@@ -25,15 +25,26 @@ import styles from "./question.module.css";
  * @param props.questionKey 正解・解説のデータ
  *   （名前を key にしないのは、key が React で特別な意味を持つ名前で、部品に渡せないため）
  * @param props.fontScale 文字の大きさの倍率（%）。100 が標準
+ * @param props.headingLevel 「出題のねらい」などの見出しを h3 と h4 のどちらで出すか。省略したら h4
+ *
+ * ■ headingLevel を選べるようにした理由（2026-11-29 SEO の点検）
+ *   見出し（h1〜h6）は、本の章・節のように、1段ずつ下がるのが正しい形です（h2 の次にいきなり h4 にしない）。
+ *   検索エンジンや読み上げソフトは、この段の並びでページの組み立てを読み取ります。
+ *   結果の画面のように、解説が h3 の下に入るところは h4 のまま、
+ *   今日の1問のページ（/q/<問題ID>）のように h2 のすぐ下に入るところは h3 にします。見た目は同じです（question.module.css）。
  */
 export function ExplanationView({
   questionKey,
   fontScale = 100,
+  headingLevel = 4,
 }: {
   questionKey: QuestionKey;
   fontScale?: number;
+  headingLevel?: 3 | 4;
 }) {
   const { answer, aim, expl, choiceNotes, traceTable } = questionKey; // 分割代入＝オブジェクトの項目を、同じ名前の変数に取り出す書き方
+  // Heading は "h3" か "h4" という文字。<Heading> と書くと、そのタグになる（BlockView と同じ）
+  const Heading = `h${headingLevel}` as const;
 
   return (
     <div className={styles.expl} style={{ fontSize: `${fontScale}%` }}>
@@ -41,13 +52,13 @@ export function ExplanationView({
         正解：<b>{answer}</b>
       </p>
 
-      <h4>出題のねらい</h4>
+      <Heading>出題のねらい</Heading>
       <p>
         <InlineText text={aim} />
       </p>
 
       {expl.map((block, i) => (
-        <BlockView key={i} block={block} />
+        <BlockView key={i} block={block} headingLevel={headingLevel} />
       ))}
 
       {/*
@@ -58,12 +69,12 @@ export function ExplanationView({
       */}
       {traceTable && (
         <section aria-label="トレース表" data-trace-table>
-          <h4>トレース表</h4>
+          <Heading>トレース表</Heading>
           <BlockView block={traceTableToBlock(traceTable)} />
         </section>
       )}
 
-      <h4>選択肢ごとの解説</h4>
+      <Heading>選択肢ごとの解説</Heading>
       <table className={styles.notes}>
         <tbody>
           {choiceNotes.map(([choice, note]) => (

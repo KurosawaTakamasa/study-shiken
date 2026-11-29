@@ -18,11 +18,12 @@
 
 import { MyPageScreen } from "./MyPageScreen";
 import { PageHeader } from "@/components/ui/Card";
-import { NOINDEX } from "@/lib/seo";
+import { privatePage } from "@/lib/seo";
 import { getSetsByMode } from "@/lib/sets";
 
 // マイページは人ごとに違うので、検索に出さない（src/lib/seo.ts）
-export const metadata = { title: "マイページ", robots: NOINDEX };
+// 説明（description）もページごとに書く（2026-11-29 SEO の点検。書かないとトップページの説明が付くため。src/lib/seo.ts の privatePage）
+export const metadata = privatePage("マイページ", "受験日までの日数や、これまでの成績を確かめられます。");
 
 /** マイページ（見出しと、ブラウザ側の部品を並べるだけ） */
 export default function MyPage() {

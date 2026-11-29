@@ -15,9 +15,10 @@
 
 import { DailyScreen } from "./DailyScreen";
 import { PageHeader } from "@/components/ui/Card";
-import { NOINDEX } from "@/lib/seo";
+import { privatePage } from "@/lib/seo";
 
-export const metadata = { title: "今日のおすすめ問題", robots: NOINDEX };
+// 説明（description）もページごとに書く（2026-11-29 SEO の点検。書かないとトップページの説明が付くため。src/lib/seo.ts の privatePage）
+export const metadata = privatePage("今日のおすすめ問題", "毎日1問、おすすめの問題を出します。解答するとすぐに正誤と解説が出ます。");
 
 /** 今日のおすすめ問題のページ */
 export default function DailyPage() {

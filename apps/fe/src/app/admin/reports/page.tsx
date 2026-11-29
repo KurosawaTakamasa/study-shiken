@@ -22,11 +22,10 @@ import type { Metadata } from "next";
 
 import { AdminReportsScreen } from "./AdminReportsScreen";
 import { PageHeader } from "@/components/ui/Card";
+import { privatePage } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "誤り報告の管理",
-  robots: { index: false, follow: false },
-};
+// 説明（description）もページごとに書く（2026-11-29 SEO の点検。書かないとトップページの説明が付くため。src/lib/seo.ts の privatePage）
+export const metadata: Metadata = privatePage("誤り報告の管理", "問題の誤り報告を確かめ、状態を変えるための管理者用の画面です。");
 
 /** 誤り報告の管理画面（見出しと、ブラウザ側の部品を並べるだけ） */
 export default function AdminReportsPage() {

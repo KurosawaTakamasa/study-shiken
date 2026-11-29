@@ -12,11 +12,12 @@
 import { Suspense } from "react";
 
 import { ResultScreen } from "@/components/result/ResultScreen";
-import { NOINDEX } from "@/lib/seo";
+import { privatePage } from "@/lib/seo";
 import { setRefs } from "@/lib/sets";
 
 // 結果は人ごとに違うので、検索に出さない（src/lib/seo.ts）
-export const metadata = { title: "結果", robots: NOINDEX };
+// 説明（description）もページごとに書く（2026-11-29 SEO の点検。書かないとトップページの説明が付くため。src/lib/seo.ts の privatePage）
+export const metadata = privatePage("結果", "解いた回の点数・分野ごとの正答率と、1問ずつの解説を確かめる画面です。");
 
 export default function AttemptResultPage({ params }: PageProps<"/result/[attemptId]">) {
   return (

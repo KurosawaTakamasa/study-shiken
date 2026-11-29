@@ -26,7 +26,7 @@ import type { Metadata } from "next";
 // Vitest には "@/"（src/ を指す別名）の設定がないので、"@/lib/brand" と書くと、テストのときに見つけられません。
 // （下の SubCategory は型だけの import で、実行のときには消えるので、"@/" のままで困りません）
 import { SITE_NAME } from "./brand";
-import { OG_IMAGE_ALT, OG_IMAGE_SIZE, SITE_OG_IMAGE_PATH, SITE_TWITTER_IMAGE_PATH } from "./seo";
+import { OG_IMAGE_ALT, OG_IMAGE_SIZE, SEO_DESCRIPTION_MAX_LENGTH, seoTitle, SITE_OG_IMAGE_PATH, SITE_TWITTER_IMAGE_PATH } from "./seo";
 import type { Category, SubCategory } from "@/types/question";
 
 /** 記事1本分の情報 */
@@ -56,7 +56,7 @@ export type ArticleMeta = {
  * 2026-11-21 より後に足す記事は、この長さに収めます（それより前の記事には、これより長いものがあります。
  * どの記事が対象かは、articles.test.ts に書いてあります）。
  */
-export const ARTICLE_DESCRIPTION_MAX_LENGTH = 120;
+export const ARTICLE_DESCRIPTION_MAX_LENGTH = SEO_DESCRIPTION_MAX_LENGTH; // ほかのページと同じ長さ（src/lib/seo.ts）
 
 /** 記事の一覧（上から順に、記事の一覧のページに並ぶ） */
 export const ARTICLES: ArticleMeta[] = [
@@ -103,7 +103,7 @@ export const ARTICLES: ArticleMeta[] = [
     slug: "kamoku-b-study-method",
     title: "基本情報 科目B対策の勉強法｜読めない・追えない・間に合わない別",
     description:
-      "基本情報技術者試験の科目B対策を、つまずき方（擬似言語が読めない・動きを追えない・時間が間に合わない）ごとに説明します。記事専用の例題でトレース表の書き方を示し、情報セキュリティの対策、教材の選び方、本番に近い形式での仕上げ方もまとめました。",
+      "基本情報技術者試験の科目B対策を、つまずき方（擬似言語が読めない・動きを追えない・時間が間に合わない）ごとに説明します。記事専用の例題でトレース表の書き方を示し、情報セキュリティの対策、教材の選び方、本番形式での仕上げ方もまとめました。",
     published: "2026-11-18",
     // 2026-11-21：「全体の流れ」に勉強時間の記事、「教材の選び方」に過去問の記事へのリンクを足した
     // 2026-11-24：「処理の型を知る」の終わりに、探索・整列の記事へのリンクを足した
@@ -126,7 +126,7 @@ export const ARTICLES: ArticleMeta[] = [
     slug: "kamoku-b-pseudocode",
     title: "基本情報 科目Bの擬似言語の読み方｜記号の早見表と間違えやすい点",
     description:
-      "基本情報技術者試験の科目Bで使われる擬似言語の記号と書き方を、IPA の記述形式をもとに早見表にまとめました。代入の「←」、演算子の優先順位、elseif や do … while など読み違えやすい点を、短い例と例題のトレース表で説明します。",
+      "基本情報技術者試験 科目Bの擬似言語の記号と書き方を、IPA の記述形式をもとに早見表にまとめました。代入の「←」、演算子の優先順位、elseif や do … while など読み違えやすい点を、短い例と例題のトレース表で説明します。",
     published: "2026-11-18",
     // 2026-11-21：「普段のプログラム言語と違うところ」に、クラスの記事と二分木・グラフの記事へのリンク（7.「.」の説明を含む）を足した
     updated: "2026-11-25",
@@ -382,7 +382,8 @@ export function articleMetadata(slug: string): Metadata {
   const a = getArticle(slug);
   const path = `/articles/${a.slug}`;
   return {
-    title: a.title,
+    // 題名に「基本情報」が入っている記事は、後ろの「基本情報技術者試験」を付けない（src/lib/seo.ts の seoTitle）
+    title: seoTitle(a.title),
     description: a.description,
     alternates: { canonical: path },
     openGraph: {
