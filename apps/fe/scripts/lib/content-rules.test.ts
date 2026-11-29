@@ -87,10 +87,15 @@ describe("checkQuestion（1問のチェック）", () => {
   });
 
   it("図（SVG）に実行されるコードがあればエラー", () => {
-    const withSvg = (svg: string) => body({ blocks: [...body().blocks, { t: "svg" as const, svg }] });
+    const withSvg = (svg: string) => body({ blocks: [...body().blocks, { t: "svg" as const, svg, alt: "円の図" }] });
     expect(checkQuestion(withSvg('<svg><circle r="5"/></svg>'), key()).errors).toEqual([]);
     expect(checkQuestion(withSvg("<svg><script>alert(1)</script></svg>"), key()).errors.join()).toMatch(/SVG/);
     expect(checkQuestion(withSvg('<svg onload="alert(1)"></svg>'), key()).errors.join()).toMatch(/SVG/);
+  });
+
+  it("図（SVG）に role があればエラー（role と説明は、図を包む要素に付けるため。2026-11-29）", () => {
+    const withSvg = (svg: string) => body({ blocks: [...body().blocks, { t: "svg" as const, svg, alt: "円の図" }] });
+    expect(checkQuestion(withSvg('<svg role="img"><circle r="5"/></svg>'), key()).errors.join()).toMatch(/role/);
   });
 
   it("解答群がないとエラー", () => {

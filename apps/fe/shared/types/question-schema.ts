@@ -60,6 +60,7 @@ const boxBlockSchema = z.strictObject({
 const svgBlockSchema = z.strictObject({
   t: z.literal("svg"),
   svg: z.string().startsWith("<svg"),
+  alt: z.string().min(1), // 読み上げ用の図の説明（必須。2026-11-29）
   caption: z.string().optional(),
 });
 

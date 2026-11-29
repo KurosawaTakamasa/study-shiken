@@ -120,7 +120,18 @@ export function BlockView({ block, questionNo }: { block: Block | ExplBlock; que
             さらに、形式チェック（npm run content:check）で、SVG に <script> や onclick= のような
             実行される書き方が含まれていないことを確かめています。
           */}
-          <div className={styles.fig} dangerouslySetInnerHTML={{ __html: block.svg }} />
+          {/*
+            role="img" と aria-label：読み上げソフトに「これは1枚の図で、内容はこうです」と伝えます（block.alt）。
+            包む div に付けるのは、SVG の文字列の中に属性を書き足すより、React に値を入れてもらうほうが
+            安全だからです（説明の文に " などが入っていても、React が正しく書き出してくれる）。
+            そのため、SVG の文字列のほうには role="img" を書きません（形式チェックで確かめる）。
+          */}
+          <div
+            className={styles.fig}
+            role="img"
+            aria-label={block.alt}
+            dangerouslySetInnerHTML={{ __html: block.svg }}
+          />
           {block.caption && (
             <p className={styles.cap}>
               <InlineText text={block.caption} />

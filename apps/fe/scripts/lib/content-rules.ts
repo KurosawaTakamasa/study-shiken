@@ -180,6 +180,11 @@ export function checkQuestion(
     if (UNSAFE_SVG_PATTERN.test(svg)) {
       errors.push("図（SVG）に、実行されるコード（<script>、on〜= の属性、javascript: など）が含まれています");
     }
+    // role="img" は、図を包む要素（BlockView）に付けて、そこに読み上げ用の説明（alt）を入れる。
+    // SVG にも付いていると、説明のない「図」がもう1つあることになり、読み上げで名前のない図として扱われる
+    if (/\srole\s*=/.test(svg)) {
+      errors.push("図（SVG）に role 属性があります。図の説明は alt に書き、role は付けないでください");
+    }
   }
 
   if (key) {
