@@ -4,7 +4,7 @@
     2. 4択クイズ：選択肢が4つ出て、選ぶと正誤と意味が出て、記録が残る
     3. 用語のページ：意味・構造化データ（DefinedTerm・BreadcrumbList・FAQPage）・正規の URL・用語ごとの SNS 画像・練習への案内
     4. 章の用語の一覧：DefinedTermSet・レクチャーの見出しの id
-    5. 公開の前（INDEXABLE が false）：用語・記事のページも noindex、sitemap.xml は空
+    5. 公開のあと（2026-11-29〜）：用語・記事のページは noindex がなく、sitemap.xml に載る
     6. スマホ幅（375px）で、用語の入口・カード・クイズ・用語のページ・記事が横にはみ出さない
 */
 import { expect, test, type Page } from "@playwright/test";
@@ -89,16 +89,16 @@ test("章の用語の一覧：用語集の構造化データと、レクチャ�
   expect(set["@id"]).toBe("https://bio.study-shiken.com/words/chapter/4#terms");
 });
 
-test("公開の前：用語・記事のページも noindex で、sitemap.xml は空", async ({ page, request }) => {
+test("公開のあと（2026-11-29〜）：用語・記事のページは noindex がなく、sitemap.xml に載る", async ({ page, request }) => {
   for (const path of ["/words", "/words/atp", "/words/chapter/1", "/articles", "/articles/kyotsu-kiso-overview"]) {
     const res = await page.goto(path);
-    await expect(page.locator('meta[name="robots"]'), path).toHaveAttribute("content", /noindex/);
-    expect(res?.headers()["x-robots-tag"], path).toContain("noindex");
+    // robots のメタタグがないページもあるので、待たずに今ある分だけを読む（なければ空の文字）
+    const robots = await page.evaluate(() => document.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "");
+    expect(robots, path).not.toMatch(/noindex/);
+    expect(res?.headers()["x-robots-tag"] ?? "", path).not.toContain("noindex");
   }
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap).not.toContain("<loc>");
-  const fig = await request.get("/figures/terms/atp.png");
-  expect(fig.headers()["x-robots-tag"]).toContain("noindex");
+  for (const loc of ["/words/atp", "/words/chapter/1", "/articles/kyotsu-kiso-overview", "/sets/bio-kiso-mock-01"]) expect(sitemap).toContain(loc);
 });
 
 test("記事：出典と運営者の肩書き・記事の構造化データ", async ({ page }) => {

@@ -210,7 +210,7 @@ function TermBody({ slug }: { slug: string }) {
             <Link href={`${chapterPath(t.field)}#${lectureAnchor(t.lec)}`} className={LINK_CLASS}>
               このレクチャーの用語
             </Link>
-            ）。レクチャーの番号は、授業資料・Udemy の講座・YouTube の「30秒でわかる 高校生物」と同じ番号です。
+            ）。レクチャーの番号は、授業資料と YouTube の「30秒でわかる 高校生物」と同じ番号です。
           </p>
           <p className="mt-1 text-sub">出典：授業資料 {t.sources.map((s) => `「${s.file.replace(/\.pptx$/, "")}」スライド ${s.slides.join("・")}`).join("、")}</p>
         </section>

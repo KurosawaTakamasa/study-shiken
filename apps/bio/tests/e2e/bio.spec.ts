@@ -4,7 +4,7 @@
     2. 模擬試験：すべての解答番号に答えて提出すると、得点・分野別・問う力別・解説が出て、この端末の記録に残る
     3. 解く前の画面のデータに、正解・解説が入っていない（正解は提出のあとにだけ届く）
     4. スマホ幅（375px）で、トップ・解答画面（グラフ・図・表）・結果の画面が横にはみ出さない
-    5. 公開の前なので、サイト全体が noindex（meta とヘッダー）で、robots.txt は sitemap を知らせない
+    5. 公開のあと（2026-11-29〜）：主なページは noindex がなく、robots.txt が sitemap を知らせる
   バックエンドは使わない（採点はサーバーアクション）。開発サーバー（npm run dev。3004番）で動かす。
 */
 import { expect, test, type Page } from "@playwright/test";
@@ -134,14 +134,14 @@ test.describe("スマホ幅（375px）", () => {
   });
 });
 
-test("公開の前：サイト全体が noindex で、robots.txt は sitemap を知らせない", async ({ page, request }) => {
+test("公開のあと（2026-11-29〜）：主なページは noindex がなく、robots.txt が sitemap を知らせる", async ({ page, request }) => {
   for (const path of ["/", "/mock", "/practice", `/sets/${MOCK_ID}`]) {
     const res = await page.goto(path);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-    expect(res?.headers()["x-robots-tag"], path).toContain("noindex");
+    // robots のメタタグがないページもあるので、待たずに今ある分だけを読む（なければ空の文字）
+    const robots = await page.evaluate(() => document.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "");
+    expect(robots, path).not.toMatch(/noindex/);
+    expect(res?.headers()["x-robots-tag"] ?? "", path).not.toContain("noindex");
   }
-  const img = await request.get("/figures/ch1/plant-cell.png");
-  expect(img.headers()["x-robots-tag"]).toContain("noindex");
   const robots = await (await request.get("/robots.txt")).text();
-  expect(robots).not.toContain("Sitemap");
+  expect(robots).toContain("Sitemap: https://bio.study-shiken.com/sitemap.xml");
 });

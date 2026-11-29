@@ -17,7 +17,7 @@
  * 1つのスイッチで「検索」と「下書きを出すか」の両方を切り替えるのは、
  * 公開したのに下書きの問題が出ている、という食い違いを起こさないためです（CLAUDE.md の「絶対に守るルール」6）。
  */
-export const INDEXABLE = false;
+export const INDEXABLE = true; // 2026-11-29 公開（開発者の指示）
 
 /** サイトの名前（すべての試験で共通） */
 export const SITE_NAME = "スタディしけん";
