@@ -6,12 +6,11 @@
   レクチャーの見出しには id（例 lec-1-4）を付け、結果の画面の解説から「このレクチャーの用語」へ直接飛べるようにしています。
 
   構造化データは DefinedTermSet（用語集）。中の用語（DefinedTerm）の @id は用語のページと同じにして、同じ用語だと伝えます。
-  params を <Suspense> の中で読む理由は、回のページ（src/app/sets/[setId]/page.tsx）と同じです。
+  params を <Suspense> で囲まずに読む理由は、回のページ（src/app/sets/[setId]/page.tsx）と同じです（表示のずれを起こさないため）。
 */
 
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { FIELDS, fieldName } from "@study-shiken/bio-core/fields";
 
@@ -27,6 +26,16 @@ function chapterOf(raw: string) {
   return chapters().find((c) => String(c.id) === raw) ?? null;
 }
 
+/*
+  instant = false ＝ 「このページへの移動は、待つことがあってよい」という指定（Cache Components の確かめの対象から外す。
+  node_modules/next/dist/docs の route-segment-config/instant.md）。
+  params を <Suspense> で囲まずに読むと、開発サーバーが「移動がすぐに終わらないかもしれない」と警告を出します。
+  ただし、知っている値（generateStaticParams に渡したもの）のページはビルドのときに全部作ってあり、
+  本番では先読み（prefetch）で中身も届いているので、移動はすぐ終わります。待つのは、知らない値（404 になる URL）のときだけです。
+  表示のずれ（CLS）をなくし、本文を最初の HTML に入れること（SEO）を優先して、この指定にしています。
+*/
+export const instant = false;
+
 /** ビルドのときに作るページ（6つの章） */
 export function generateStaticParams() {
   return FIELDS.map((f) => ({ chapter: String(f.id) }));
@@ -41,7 +50,8 @@ export async function generateMetadata({ params }: PageProps<"/words/chapter/[ch
   const { chapter } = await params;
   const c = chapterOf(chapter);
   if (!c) return {};
-  const title = `生物基礎 第${c.id}章「${c.name}」の用語一覧（${c.count}語）`;
+  // 題名は検索結果で切れないよう短く（全角で約30字。後ろに「｜高校生物 演習」が付く）
+  const title = `生物基礎 第${c.id}章「${c.name}」の用語${c.count}語`;
   const description = clip(
     `生物基礎の第${c.id}章「${c.name}」で覚える${c.count}語の意味を、授業のレクチャーごとにまとめました。${c.lectures
       .flatMap((l) => l.terms.slice(0, 2).map((t) => t.term))
@@ -61,14 +71,11 @@ export async function generateMetadata({ params }: PageProps<"/words/chapter/[ch
  *
  * @param props.params URL の [chapter] の値（Promise）
  */
-export default function ChapterWordsPage({ params }: PageProps<"/words/chapter/[chapter]">) {
+export default async function ChapterWordsPage({ params }: PageProps<"/words/chapter/[chapter]">) {
+  const { chapter } = await params;
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
-      <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
-        {params.then(({ chapter }) => (
-          <ChapterBody raw={chapter} />
-        ))}
-      </Suspense>
+      <ChapterBody raw={chapter} />
     </main>
   );
 }

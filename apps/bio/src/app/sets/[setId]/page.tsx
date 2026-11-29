@@ -6,9 +6,12 @@
   Next.js 16 では params は Promise（あとで中身が届く値）です。知らない回の ID は 404（notFound）にします。
   URL はだれでも書き換えられるので、回の一覧（sets.json）にあるかで確かめます。
 
-  ■ params を <Suspense> の中で読む理由（apps/aif と同じ）
-    Cache Components が有効なので、URL の値に頼らない部分（外枠）を先に作っておき、URL の値で変わる部分は
-    <Suspense> の中で読みます（node_modules/next/dist/docs の dynamic-routes.md）。
+  ■ params を <Suspense> で囲まずに読む理由（2026-11-29 の SEO の点検で変えた）
+    Cache Components が有効でも、generateStaticParams ですべての回の ID を渡していれば、ビルドのときに
+    params の値が分かっているので、ページ全体をそのまま HTML にできます（node_modules/next/dist/docs の dynamic-routes.md の
+    「With generateStaticParams」）。以前は <Suspense> で囲んでいたため、最初に「読み込んでいます…」が出てから
+    本文に入れ替わり、下のフッターが動いて見えていました（Lighthouse の CLS＝表示中のずれ が 0.15）。
+    囲まずに読むと、最初の HTML から見出し（h1）と本文が出るので、ずれがなくなり、検索エンジンにも本文がすぐ読めます。
 
   generateStaticParams ＝ ビルドのときに作っておくページ（すべての回）の一覧。
 */
@@ -18,12 +21,12 @@ import { TERMS } from "@study-shiken/bio-core/terms";
 import Link from "next/link";
 import { setQuestionIds, type BioSet } from "@study-shiken/bio-core/sets";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ExamRunner } from "@/components/ExamRunner";
 import { PageHeader } from "@/components/ui/Card";
 import { findSet, loadBody, loadSets } from "@/lib/questions.server";
+import { pageMetadata } from "@/lib/seo";
 
 /**
  * 回の説明の文（画面の見出しの下と、検索結果の説明に使う）。回ごとに違う文にする。
@@ -35,7 +38,7 @@ function describe(set: BioSet): string {
   if (set.mode === "mock")
     return set.preview
       ? `確認前の問題で組んだ、模擬試験の見本です（本番の形〈3大問・各 A・B・50点〉ではありません）。解答番号 ${set.markCount}個・${set.maxPoints}点満点。${set.minutes}分が目安。`
-      : `共通テスト「生物基礎」の形の模擬試験です。3つの大問に A・B の中問があり、解答番号 ${set.markCount}個・${set.maxPoints}点満点。${set.minutes}分が目安。全問に解説つき。`;
+      : `共通テスト「生物基礎」の形の${set.title.replace("生物基礎 ", "")}です。3つの大問に A・B の中問があり、解答番号 ${set.markCount}個・${set.maxPoints}点満点。${set.minutes}分が目安。全問に解説つき。`;
   return `高校生物（生物基礎）の${set.title}。解答番号 ${set.markCount}個を、時間の制限なしで解けます。全問に解説つき。`;
 }
 
@@ -60,8 +63,23 @@ export async function generateMetadata({ params }: PageProps<"/sets/[setId]">) {
   const { setId } = await params;
   const set = findSet(setId);
   if (!set) return {};
-  return { title: set.title, description: describe(set), alternates: { canonical: `/sets/${set.id}` } };
+  /*
+    題名の頭に「生物基礎」がない回（章別の練習の「第1章 生物の特徴 練習 第1回」など）は、頭に付ける。
+    検索する人は「生物基礎 生物の特徴 問題」のように科目名から探すことが多いためです（画面の見出しはそのまま）。
+  */
+  const title = set.title.startsWith("生物基礎") ? set.title : `生物基礎 ${set.title}`;
+  return pageMetadata({ title, description: describe(set), path: `/sets/${set.id}` });
 }
+
+/*
+  instant = false ＝ 「このページへの移動は、待つことがあってよい」という指定（Cache Components の確かめの対象から外す。
+  node_modules/next/dist/docs の route-segment-config/instant.md）。
+  params を <Suspense> で囲まずに読むと、開発サーバーが「移動がすぐに終わらないかもしれない」と警告を出します。
+  ただし、知っている値（generateStaticParams に渡したもの）のページはビルドのときに全部作ってあり、
+  本番では先読み（prefetch）で中身も届いているので、移動はすぐ終わります。待つのは、知らない値（404 になる URL）のときだけです。
+  表示のずれ（CLS）をなくし、本文を最初の HTML に入れること（SEO）を優先して、この指定にしています。
+*/
+export const instant = false;
 
 /** ビルドのときに作るページ（すべての回） */
 export function generateStaticParams() {
@@ -69,18 +87,16 @@ export function generateStaticParams() {
 }
 
 /**
- * 回のページ（外枠）。中身は <Suspense> の中の SetBody が URL の値を読んで作る。
+ * 回のページ（外枠）。中身は SetBody が作る。
+ * async ＝ 中で await（Promise の中身が届くのを待つ）を使う関数の印。
  *
  * @param props.params URL の [setId] の値（Promise）
  */
-export default function SetPage({ params }: PageProps<"/sets/[setId]">) {
+export default async function SetPage({ params }: PageProps<"/sets/[setId]">) {
+  const { setId } = await params;
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-8">
-      <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
-        {params.then(({ setId }) => (
-          <SetBody setId={setId} />
-        ))}
-      </Suspense>
+      <SetBody setId={setId} />
     </main>
   );
 }

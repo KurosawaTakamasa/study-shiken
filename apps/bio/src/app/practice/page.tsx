@@ -12,12 +12,14 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SetList } from "@/components/sets/SetList";
 import { PageHeader } from "@/components/ui/Card";
 import { loadSets } from "@/lib/questions.server";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "章別の練習",
+// 題名・説明・正規の URL・SNS のカード（og:url など）をまとめて作る（src/lib/seo.ts の pageMetadata）
+export const metadata = pageMetadata({
+  title: "生物基礎の章別練習問題（第1〜6章）",
   description: "高校生物（生物基礎）の授業の章ごとの練習。生物の特徴・遺伝子・体の調節・免疫・植生と遷移・生態系。登録なしで解けて、全問に解説つき。",
-  alternates: { canonical: "/practice" },
-};
+  path: "/practice",
+});
 
 /** 章別の練習の一覧のページ */
 export default function PracticePage() {

@@ -23,12 +23,15 @@ import "./globals.css";
 
 /*
   metadata ＝ ページの題名や説明。title.template の %s には、各画面の題名が入る。
+    後ろに付けるのはアプリの名前「｜高校生物 演習」だけにしている（2026-11-29 の SEO の点検）。
+    検索結果の題名は全角で約30字をこえると後ろが切れるので、検索される言葉（「生物基礎」「○○とは」など）を前に置き、
+    後ろの決まった文は短くするためです。サイトの名前「スタディしけん」は og:site_name と構造化データの WebSite で伝えます。
   metadataBase ＝ 正規の URL（canonical）などの頭に付けるドメイン。
   robots ＝ 検索に載せるかどうか（公開の前は、index: false ＝ 検索結果に出さない、follow: false ＝ リンクもたどらない）。
 */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
-  title: { default: `${APP_NAME}｜${SITE_NAME}`, template: `%s｜${APP_NAME}｜${SITE_NAME}` },
+  title: { default: `${APP_NAME}｜${SITE_NAME}`, template: `%s｜${APP_NAME}` },
   description: APP_DESCRIPTION,
   openGraph: { siteName: SITE_NAME, type: "website", locale: "ja_JP" },
   twitter: { card: "summary_large_image" },

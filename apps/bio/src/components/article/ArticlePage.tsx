@@ -37,7 +37,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { LinkButton } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/Card";
 import { formatArticleDate, getArticle, splitRelatedArticles } from "@/lib/articles";
-import { AUTHOR_TITLE, PORTAL_ORIGIN, SITE_NAME, SITE_ORIGIN } from "@/lib/brand";
+import { BIO_AUTHOR_TITLE, PORTAL_ORIGIN, SITE_NAME, SITE_ORIGIN } from "@/lib/brand";
 import { AUTHOR, ORGANIZATION } from "@/lib/seo";
 
 /** 本文の中のリンクのクラス（下線つき。色だけでリンクだと伝えないため） */
@@ -99,7 +99,7 @@ export function ArticlePage({
     構造化データ（src/components/JsonLd.tsx の説明を参照）。
     Article ＝ 「このページは記事で、題名・公開日・更新日はこれです」と検索エンジンに伝える。
     パンくず（トップ ＞ 解説記事 ＞ この記事）の構造化データは、共通の部品 Breadcrumbs が出す。
-    著者（author）は記事の書き手（src/lib/seo.ts の AUTHOR。名前は出さず肩書きだけ。2026-11-23）、
+    著者（author）は記事の書き手（src/lib/seo.ts の AUTHOR。名前は出さず肩書きだけ。2026-11-23。肩書きは生物用の BIO_AUTHOR_TITLE。2026-11-29）、
     発行者（publisher）はこのサイトの運営者（ORGANIZATION。名前・URL・ロゴ）です。
     image は、SNS のカード（OGP）と同じ画像の「https:// から始まる完全な URL」です（2026-11-18 の SEO の更新）。
     Google は、記事の画像があると、検索結果やおすすめ（Discover）に記事を出しやすくなると案内しています。
@@ -177,7 +177,7 @@ export function ArticlePage({
           </ArticleCta>
 
           {/*
-            この記事を書いた人。名前は出さず、肩書きだけ（2026-11-23 開発者の決定）。
+            この記事を書いた人。名前は出さず、肩書きだけ（2026-11-23 開発者の決定）。肩書きは生物用の文（2026-11-29 開発者の決定）。
             くわしくは入口のサイトの運営者のページへ。構造化データの著者（AUTHOR）と同じ内容にする。
           */}
           <section aria-labelledby="article-author" className="rounded-md border border-line p-4">
@@ -185,7 +185,7 @@ export function ArticlePage({
               この記事を書いた人
             </h2>
             <p className="text-sm">
-              {SITE_NAME} 運営者（{AUTHOR_TITLE}）。
+              {SITE_NAME} 運営者（{BIO_AUTHOR_TITLE}）。
               <a href={`${PORTAL_ORIGIN}/about`} className={LINK_CLASS}>
                 運営者について
               </a>

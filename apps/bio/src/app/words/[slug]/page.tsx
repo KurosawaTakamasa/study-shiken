@@ -13,14 +13,14 @@
   ■ 中身は授業資料の正本だけ
     用語のデータ（packages/bio-core/data/terms）は授業資料に書いてあることだけで作り、出典（スライドの番号）をページに出します。
 
-  ■ params を <Suspense> の中で読む理由
-    回のページ（src/app/sets/[setId]/page.tsx）と同じです（Cache Components が有効なため。dynamic-routes.md）。
+  ■ params を <Suspense> で囲まずに読む理由
+    回のページ（src/app/sets/[setId]/page.tsx）と同じです。generateStaticParams ですべての用語を渡しているので、
+    ビルドのときにページ全体を HTML にでき、「読み込んでいます…」から本文への入れ替わり（表示のずれ）が起きません。
 */
 
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { fieldName } from "@study-shiken/bio-core/fields";
 import { findTerm, findTermByName, lectureName, relatedTerms, TERMS, termsOfField, type Term } from "@study-shiken/bio-core/terms";
@@ -31,6 +31,16 @@ import { LINK_CLASS, StudyLinks, TermChips } from "@/components/words/WordLinks"
 import { SITE_NAME } from "@/lib/brand";
 import { faqJsonLd } from "@/lib/seo";
 import { chapterPath, definedTermJsonLd, lectureAnchor, termDescription, termPath, termTitle } from "@/lib/words";
+
+/*
+  instant = false ＝ 「このページへの移動は、待つことがあってよい」という指定（Cache Components の確かめの対象から外す。
+  node_modules/next/dist/docs の route-segment-config/instant.md）。
+  params を <Suspense> で囲まずに読むと、開発サーバーが「移動がすぐに終わらないかもしれない」と警告を出します。
+  ただし、知っている値（generateStaticParams に渡したもの）のページはビルドのときに全部作ってあり、
+  本番では先読み（prefetch）で中身も届いているので、移動はすぐ終わります。待つのは、知らない値（404 になる URL）のときだけです。
+  表示のずれ（CLS）をなくし、本文を最初の HTML に入れること（SEO）を優先して、この指定にしています。
+*/
+export const instant = false;
 
 /** ビルドのときに作るページ（すべての用語） */
 export function generateStaticParams() {
@@ -59,18 +69,15 @@ export async function generateMetadata({ params }: PageProps<"/words/[slug]">) {
 }
 
 /**
- * 用語のページ（外枠）。中身は <Suspense> の中の TermBody が URL の値を読んで作る。
+ * 用語のページ（外枠）。中身は TermBody が作る。
  *
  * @param props.params URL の [slug] の値（Promise）
  */
-export default function TermPage({ params }: PageProps<"/words/[slug]">) {
+export default async function TermPage({ params }: PageProps<"/words/[slug]">) {
+  const { slug } = await params;
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
-      <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
-        {params.then(({ slug }) => (
-          <TermBody slug={slug} />
-        ))}
-      </Suspense>
+      <TermBody slug={slug} />
     </main>
   );
 }
@@ -139,9 +146,13 @@ function TermBody({ slug }: { slug: string }) {
           <figure className="rounded-lg border border-line bg-paper p-3">
             {/*
               next/image ＝ 画面の幅に合った大きさの画像を作って配る部品。sizes で「スマホでは画面の幅、PC では 720px まで」と伝え、
-              スマホで大きすぎる画像を読まないようにする（表示の速さのため）。図はページの上の方にないことが多いので、遅れて読む（lazy）。
+              スマホで大きすぎる画像を読まないようにする（表示の速さのため）。
+              preload ＝ ページを読み始めてすぐ、この画像を先に読む指定（Next.js 16 で priority から名前が変わった）。
+              図は意味の説明のすぐ下にあり、スマホでも最初の画面に入るので、ページでいちばん大きく描かれるもの（LCP）になる。
+              以前は遅れて読む（lazy）にしていたため、表示が遅く見えていた（2026-11-29 の Lighthouse。lcp-lazy-loaded）。
             */}
             <Image
+              preload
               src={t.figure.src}
               alt={t.figure.alt}
               width={t.figure.width}

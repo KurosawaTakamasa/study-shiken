@@ -28,6 +28,13 @@ export type ArticleMeta = {
   slug: string;
   /** 記事の題名（ページの見出し h1 と、検索結果の題名に使う） */
   title: string;
+  /**
+   * 検索結果とSNS のカードに出す、短い題名（2026-11-29 の SEO の点検で足した）。
+   * 検索結果の題名は全角で約30字をこえると後ろが切れるので、見出し（title）が長い記事は、
+   * 検索される言葉を前に残した短い題名をここに書く（後ろに「｜高校生物 演習」が付く）。書かないときは title を使う。
+   * 中身は見出しと同じことを言う文にする（検索結果とページの見出しが違う話に見えないように）。
+   */
+  seoTitle?: string;
   /** 記事の説明（一覧と、検索結果の題名の下に出る。120文字まで） */
   description: string;
   /** 公開日（"2026-11-29" の形） */
@@ -50,6 +57,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "kyotsu-kiso-overview",
     title: "共通テスト「生物基礎」とは？ 試験時間・配点・出題の形と分野",
+    seoTitle: "共通テスト「生物基礎」とは？試験時間・配点・出題の形",
     description:
       "共通テストの「生物基礎」は、理科の基礎の4つから2つを選んで60分・各50点で解きます。大学入試センターの実施要項で確かめた事実と、これまでの出題の形（3大問・A・B）をまとめました。",
     published: "2026-11-29",
@@ -58,6 +66,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "kiso-ch1-points",
     title: "生物基礎 第1章「生物の特徴」の要点：細胞・代謝とATP・酵素・光合成と呼吸",
+    seoTitle: "生物基礎 第1章の要点：細胞・ATP・酵素・光合成",
     description:
       "生物基礎の第1章「生物の特徴」の要点を、生物の共通性、原核細胞と真核細胞、細胞小器官、代謝とATP、酵素、光合成と呼吸の順にまとめました。まちがえやすい点つき。",
     published: "2026-11-29",
@@ -67,6 +76,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "graph-experiment-reading",
     title: "生物基礎のグラフ・実験の問題の読み取り方：軸・対照実験・条件の比べ方",
+    seoTitle: "生物基礎のグラフ・実験問題の読み取り方",
     description:
       "共通テストの生物基礎で出るグラフや実験の問題を読むときの考え方。軸と単位の確かめ方、対照実験、変える条件は1つ、の3つを、授業資料の例と架空の例で説明します。",
     published: "2026-11-29",
@@ -76,6 +86,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "kiso-word-memorize",
     title: "生物基礎の用語の覚え方：カード・4択・間をあけたくり返し",
+    seoTitle: "生物基礎の用語の覚え方：カード・4択・くり返し",
     description:
       "生物基礎の用語は、意味を自分のことばで言えること、まちがえやすい用語と比べることが大切です。カード・4択クイズ・間をあけたくり返しで覚える方法を説明します。",
     published: "2026-11-29",
@@ -84,6 +95,7 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "kiso-study-plan",
     title: "共通テスト 生物基礎の勉強の進め方：用語 → 章別の練習 → 模擬試験",
+    seoTitle: "共通テスト 生物基礎の勉強法：用語→練習→模試",
     description:
       "生物基礎を共通テストに向けて勉強する進め方を、用語を覚える、章ごとに練習する、模擬試験で時間をはかって解く、苦手な章に戻る、の4段階で提案します。",
     published: "2026-11-29",
@@ -145,8 +157,9 @@ export function formatArticleDate(iso: string): string {
 export function articleMetadata(slug: string): Metadata {
   const a = getArticle(slug);
   const path = `/articles/${a.slug}`;
+  const title = a.seoTitle ?? a.title;
   return {
-    title: a.title,
+    title,
     description: a.description,
     alternates: { canonical: path },
     openGraph: {
@@ -154,7 +167,7 @@ export function articleMetadata(slug: string): Metadata {
       siteName: SITE_NAME,
       locale: "ja_JP",
       url: path,
-      title: a.title,
+      title,
       description: a.description,
       publishedTime: a.published,
       modifiedTime: a.updated,
@@ -162,7 +175,7 @@ export function articleMetadata(slug: string): Metadata {
     },
     twitter: {
       card: "summary_large_image",
-      title: a.title,
+      title,
       description: a.description,
       images: [{ url: "/twitter-image", width: 1200, height: 630 }],
     },

@@ -10,7 +10,10 @@
     入口のサイト（study-shiken.com）の運営者と同じ @id を使います。@id が同じなら、検索エンジンは「運営者は同じ」と分かるためです。
 */
 
-import { APP_NAME, AUTHOR_TITLE, PORTAL_ORIGIN, SITE_NAME, SITE_ORIGIN } from "./brand";
+import type { Metadata } from "next";
+
+import { OG_ALT, OG_SIZE } from "./og-image";
+import { APP_NAME, BIO_AUTHOR_TITLE, PORTAL_ORIGIN, SITE_NAME, SITE_ORIGIN } from "./brand";
 
 /** スタディしけん全体の運営者（入口のサイトの ORGANIZATION と同じ @id） */
 export const ORGANIZATION = {
@@ -21,13 +24,24 @@ export const ORGANIZATION = {
   logo: `${PORTAL_ORIGIN}/icon.png`,
 };
 
-/** 記事の書き手（Person）。名前は出さず、肩書きだけ（入口のサイトの AUTHOR と同じ @id） */
+/*
+  記事の書き手（Person）。名前は出さず、肩書きだけ（2026-11-23 開発者の決定）。
+  肩書きは生物のサイト用の BIO_AUTHOR_TITLE（2026-11-29 開発者の決定。src/lib/brand.ts）。
+
+  ■ @id を入口のもの（https://study-shiken.com/about#author）にしない理由
+    @id は「どのページに書いても同じ1つのもの」を指す名札です。入口の /about の Person（同じ @id）は、
+    肩書き（jobTitle）が「専門学校で情報処理技術者試験の授業を担当する教員」です。
+    生物のページで同じ @id に別の jobTitle を書くと、検索エンジンからは「同じ人に肩書きが2つあり、食い違っている」と見えます。
+    そこで生物のサイトでは、このサイトの中だけの @id（https://bio.study-shiken.com/#author）にして、
+    name と jobTitle をここに書きます。生物の5本の記事は、この同じ @id で「同じ書き手」だと伝わります。
+    url（入口の /about）も付けません。付けると、入口の Person と同じ人だと読まれ、やはり肩書きが食い違うためです
+    （画面の「運営者について」のリンクは、ふつうのリンクとして残します）。
+*/
 export const AUTHOR = {
   "@type": "Person",
-  "@id": `${PORTAL_ORIGIN}/about#author`,
+  "@id": `${SITE_ORIGIN}/#author`,
   name: `${SITE_NAME} 運営者`,
-  jobTitle: AUTHOR_TITLE,
-  url: `${PORTAL_ORIGIN}/about`,
+  jobTitle: BIO_AUTHOR_TITLE,
 };
 
 /** このサイト（WebSite）。トップページに出す */
@@ -57,4 +71,65 @@ export function faqJsonLd(items: readonly { q: string; a: string }[]) {
       acceptedAnswer: { "@type": "Answer", text: it.a },
     })),
   };
+}
+
+/**
+ * ふつうのページの metadata（題名・説明・正規の URL・SNS のカード）をまとめて作る（2026-11-29 の SEO の点検で足した）。
+ *
+ * ■ なぜまとめるか
+ *   Next.js の metadata は「浅い合成」で、ページで openGraph を書くと、レイアウトの openGraph が丸ごと置き換わります。
+ *   ページごとに書くと og:url（SNS で共有したときの正しい URL）や og:type の書き忘れが起きやすいので、
+ *   この関数を通して、どのページにも同じ項目がそろうようにします。
+ *   画像（og:image・twitter:image）は、サイト共通の画像（src/app/opengraph-image.tsx・twitter-image.tsx が作るもの）を書きます。
+ *   決まった名前の画像のファイルは、同じフォルダのページ（トップ）には自動で付きますが、下の階層のページで openGraph を書くと
+ *   付かなくなることが、2026-11-29 の点検で分かったためです（/mock・/practice・回・記事の一覧に og:image がなかった）。
+ *   用語のページなど、自分のフォルダに opengraph-image を持つページは、ファイルの画像が優先されます（この関数は使っていない）。
+ *
+ * @param props.title 題名（layout.tsx の title.template で、後ろに「｜高校生物 演習」が付く）
+ * @param props.description 説明（検索結果の題名の下に出る。120字まで）
+ * @param props.path このページのパス（"/" から始まる。canonical と og:url に使う）
+ * @param props.type og:type（記事は "article"、それ以外は "website"）
+ * @returns Next.js の metadata
+ */
+export function pageMetadata({
+  title,
+  description,
+  path,
+  type = "website",
+}: {
+  title: string;
+  description: string;
+  path: string;
+  type?: "website" | "article";
+}): Metadata {
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type,
+      siteName: SITE_NAME,
+      locale: "ja_JP",
+      url: path,
+      title,
+      description,
+      images: [{ url: "/opengraph-image", ...OG_SIZE, alt: OG_ALT }],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [{ url: "/twitter-image", ...OG_SIZE, alt: OG_ALT }] },
+  };
+}
+
+/**
+ * 検索に載せないページ（人ごとの記録・操作だけの画面・オフラインの案内）の metadata。
+ *
+ * noindex ＝ 検索結果に出さない。follow ＝ ページの中のリンクはたどってよい（ほかのページの評価は伝える）。
+ * canonical は付けません。「このページを検索に載せたい正しい URL」を示す canonical と、noindex は意味が食い違うためです。
+ * sitemap.xml にも載せません（src/app/sitemap.ts。E2E の seo.spec.ts で食い違いがないかを確かめる）。
+ *
+ * @param props.title 題名
+ * @param props.description 説明（検索には出ないが、ブックマークや共有のときに使われる）
+ * @returns Next.js の metadata
+ */
+export function noindexMetadata({ title, description }: { title: string; description: string }): Metadata {
+  return { title, description, robots: { index: false, follow: true } };
 }

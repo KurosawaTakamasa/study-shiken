@@ -477,14 +477,37 @@ AWS AI の解説の部品（`packages/aif-core/src/explanation.ts`：p・h・ul�
 ### 15-3. SEO（公開のときに INDEXABLE を true にすれば効く）
 
 - **題名と説明**：用語は「○○とは？意味をわかりやすく【生物基礎】」、章は「生物基礎 第N章「○○」の用語一覧（N語）」。説明は 120字まで。どのページも canonical。
-- **構造化データ**：用語＝`DefinedTerm`（章の `DefinedTermSet` を `inDefinedTermSet` で指す）・`FAQPage`（「○○とは何ですか？」と、まちがえやすい用語との違い。画面にも同じ質問を出す）・`BreadcrumbList`。章＝`DefinedTermSet`（中の用語の @id は用語のページと同じ）。`/words`＝全体の `DefinedTermSet`（章の集まりを hasPart）。記事＝`Article`（著者は入口と同じ @id `https://study-shiken.com/about#author`、肩書きは入口の `AUTHOR_TITLE` と同じ文。発行者は `https://study-shiken.com/#organization`）。
+- **構造化データ**：用語＝`DefinedTerm`（章の `DefinedTermSet` を `inDefinedTermSet` で指す）・`FAQPage`（「○○とは何ですか？」と、まちがえやすい用語との違い。画面にも同じ質問を出す）・`BreadcrumbList`。章＝`DefinedTermSet`（中の用語の @id は用語のページと同じ）。`/words`＝全体の `DefinedTermSet`（章の集まりを hasPart）。記事＝`Article`（著者は生物のサイトの中の @id `https://bio.study-shiken.com/#author`、肩書きは `BIO_AUTHOR_TITLE`〈16-1〉。発行者は `https://study-shiken.com/#organization`）。
 - **SNS 画像**：用語ごと・章ごとに、名前を大きく出した画像をビルドのときに作る（`src/lib/word-og-image.tsx`）。同梱のフォントにない字は「□」になるので、`src/lib/font-coverage.ts` で TrueType の cmap 表を読み、ない字があれば名前を出さない画像にする。今は215語すべての名前と読みがフォントにある（単体テスト）。
 - **sitemap.xml**：`INDEXABLE` が true のときだけ、トップ・模擬試験・章別の練習・回・用語（入口・章・215語）・記事を載せる。false のあいだは空（noindex と食い違わないように）。カード・クイズ・記録のページは載せない。
 - **表示の速さ**：図は幅 720 まで・next/image（`sizes` でスマホは画面の幅）・遅れて読む。用語・章・記事のページはビルドのときに作る静的なページ（ブラウザで動く JS は、カード・クイズと覚えた数の表示だけ）。
 - 記事5本（`src/lib/articles.ts`）：共通テスト「生物基礎」の概要と出題の形／第1章の要点／グラフ・実験の読み取り／用語の覚え方／勉強の進め方。公式の事実は大学入試センターの実施要項（`src/lib/exam-facts.ts`）、生物の内容と出題の傾向は授業資料（スライド・過去問分析.md・大学入試の傾向_生物基礎.md）で確かめ、記事の末尾に出典（授業資料はファイル名とスライドの番号）と確認日（2026-11-29）。
-  - 気になる点：記事5の「Udemy の講座と同じ番号」は、Udemy の講座がまだ公開前なら言い方を直す。運営者の肩書き（入口と同じ「専門学校で情報処理技術者試験の授業を担当する教員」）は、生物のサイトでは合わない感じがするので、生物用の肩書きにするか開発者に確かめたい（@id は同じでよい）。
+  - 気になる点：記事5の「Udemy の講座と同じ番号」は、Udemy の講座がまだ公開前なら言い方を直す。運営者の肩書きは、2026-11-29 に開発者が生物用の文に決めた（16-1）。
 
 ### 15-4. 確かめたこと（2026-11-29）
 
 - `cd apps/bio && npx tsc --noEmit -p . && npm run lint && npx vitest run && npm run build`：通った。`packages/bio-core` の vitest：52件（用語・4択・くり返しの23件を足した）。`npm run content:check`：エラー0件（用語215語・図45枚の確認を足した）。
 - E2E（`tests/e2e/words.spec.ts`）：カードで「覚えた／まだ」と記録が残る（読み込み直しても）・4択・用語のページの構造化データと SNS 画像・章の用語集・noindex と空の sitemap・375px ではみ出さない。あわせて、回が正式な組（3e5a412。見本の回がなくなった）になったのに合わせて `bio.spec.ts`・`shots.spec.ts` の回の ID を `bio-kiso-mock-01` にし（「2つ選べ」の確認は章別の練習 第1回で）、解説を開くボタンの探し方（「まちがえた問題の解説を見る」にも当たっていた）を直した。E2E は20件すべて通った。Vitest は apps/bio 76件。
+
+## 16. SEO の点検と決まり（2026-11-29 開発者の依頼「全てのページに対してSEO対策を万全に」）
+
+### 16-1. 運営者の肩書き（2026-11-29 開発者の決定）
+
+- 生物のサイトの運営者の肩書きは **「大学・大学院で生物を専攻した専門学校の教員」**（名前は出さない決まりはそのまま）。`apps/bio/src/lib/brand.ts` の `BIO_AUTHOR_TITLE`。記事の「この記事を書いた人」と、構造化データの著者（`src/lib/seo.ts` の `AUTHOR`）が同じ定数を読む。
+- 著者（Person）の **@id は入口のもの（`https://study-shiken.com/about#author`）を使わず**、生物のサイトの中の `https://bio.study-shiken.com/#author` にし、`name`（スタディしけん 運営者）と `jobTitle` を書く。`url`（入口の /about）も付けない。同じ @id に別の jobTitle を書くと、入口の /about の Person（肩書きは「専門学校で情報処理技術者試験の授業を担当する教員」）と食い違って見えるため。画面の「運営者について」のリンクは残す。
+
+### 16-2. ページの決まり
+
+- **題名**：layout の `title.template` は `%s｜高校生物 演習`（以前の `｜高校生物 演習｜スタディしけん` は長く、検索結果で切れていた）。全角で約30字を目安に、検索される言葉（生物基礎・○○とは・共通テスト・模擬試験）を前に置く。トップは `title.absolute`「生物基礎の無料問題・共通テスト模擬試験｜高校生物 演習」。章の練習の回は題名の頭に「生物基礎」を付ける（画面の見出しはそのまま）。見出しが長い記事は、短い `seoTitle`（`src/lib/articles.ts`）を題名と SNS のカードに使う。
+- **説明**：ページごとに違う文で、120字まで。模擬試験の回の説明には回の番号を入れる（第1回と第2回が同じ文だった）。
+- **metadata は `src/lib/seo.ts` の関数で作る**：検索に載せるページは `pageMetadata`（題名・説明・canonical・og:url・og:type・og:image・twitter:card をそろえる。Next.js の metadata は浅い合成で、ページで openGraph を書くとレイアウトの画像などが消えるため）。検索に載せないページは `noindexMetadata`（noindex, follow。canonical は付けない）。
+- **noindex のページ**：`/history`（この端末の記録）・`/offline`・`/words/cards`・`/words/quiz`（操作の画面で、最初の HTML に読む中身がない）。sitemap.xml には載せない。それ以外の公開ページ（238）はすべて sitemap に載せ、noindex・X-Robots-Tag を付けない。
+- **表示のずれ（CLS）**：`/sets/[setId]`・`/words/[slug]`・`/words/chapter/[chapter]` は、generateStaticParams で全部の値を渡しているので、params を `<Suspense>` で囲まずに読む（「読み込んでいます…」から本文への入れ替わりで、回のページの CLS が 0.15 あった）。開発サーバーの「移動がすぐ終わらないかも」の警告には `export const instant = false`（知っている値のページはビルドで作ってあり、本番は先読みで届くため）。`/words` の覚えた数は、記録を読む前も同じ形で出す。用語の図は最初の画面に入るので `preload`。
+- **E2E**：`tests/e2e/seo.spec.ts` で、sitemap のすべてのページの題名・説明・canonical・SNS のカード・h1 が1つ・題名と説明の重なりなし・noindex のページが sitemap にないこと・サイト内リンクが開けることを確かめる。
+
+### 16-3. 点検の結果（2026-11-29。手元の本番ビルド）
+
+- 全242ページ（sitemap 238＋noindex 4）を巡回：リンク切れ・孤立したページ・h1 の数・画像の alt・構造化データの読み取りの問題は 0。直したのは、og:url がない（トップ・一覧・回など11ページ）、og:image がない（下の階層で openGraph を書いたページ）、説明の重なり（模擬試験の第1回・第2回、noindex のページ）、題名の長さ、カード・クイズが「検索に載せる」のに sitemap にない食い違い、CLS。
+- Lighthouse（モバイル、SEO・Performance）：SEO は前も後も9ページすべて 100。Performance は前 84〜96 → 後 95〜99（回のページ 84 → 99〈CLS 0.149 → 0〉、`/words` 94 → 95〈CLS 0.060 → 0〉、用語のページ 94 → 98〈図を preload〉）。Accessibility・Best Practices は前も後も 100。
+- 残り：知らない ID の URL（例 `/sets/nope`）は、中身は 404 の画面で noindex が付くが、HTTP の状態は 200（Cache Components の動的ルートは、外枠を先に返すため。`dynamicParams` は Cache Components では使えない）。
+

@@ -28,27 +28,27 @@ export function WordsProgress({ chapters }: { chapters: { id: number; name: stri
     setNow(Date.now());
   }, [chapters]);
 
-  if (!progress) return <p className="text-sm text-sub">この端末の記録を読んでいます…</p>;
-  const all = summarize(
-    chapters.flatMap((c) => c.slugs),
-    progress,
-    now,
-  );
+  /*
+    記録を読む前（サーバーで作った最初の HTML と、読み込みの直後）も、読んだあとと同じ形（行の数・高さ）で出し、数だけ「…」にする。
+    以前は「読んでいます…」の1行だけを出していたので、記録が出たときに下の用語の一覧が押し下げられ、
+    表示がずれていました（Lighthouse の CLS）。同じ形にしておけば、数が入れ替わるだけで、ずれません。
+  */
+  const all = progress ? summarize(chapters.flatMap((c) => c.slugs), progress, now) : null;
   return (
     <div data-testid="words-progress" className="text-sm">
       <p className="font-bold">
-        覚えた用語：{all.mastered} / {all.total}語（今日の復習 {all.due}語）
+        覚えた用語：{all ? `${all.mastered} / ${all.total}語（今日の復習 ${all.due}語）` : "記録を読んでいます…"}
       </p>
       <ul className="mt-2 grid gap-1 sm:grid-cols-2">
         {chapters.map((c) => {
-          const s = summarize(c.slugs, progress, now);
+          const s = progress ? summarize(c.slugs, progress, now) : null;
           return (
             <li key={c.id} className="flex justify-between gap-3">
               <span>
                 第{c.id}章 {c.name}
               </span>
               <span className="tabular-nums">
-                {s.mastered}/{s.total}
+                {s ? `${s.mastered}/${s.total}` : "…"}
               </span>
             </li>
           );

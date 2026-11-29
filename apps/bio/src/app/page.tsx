@@ -18,18 +18,23 @@ import { SetList } from "@/components/sets/SetList";
 import { LinkButton } from "@/components/ui/Button";
 import { Card, PageHeader } from "@/components/ui/Card";
 import { ARTICLES } from "@/lib/articles";
-import { APP_NAME } from "@/lib/brand";
+import { APP_DESCRIPTION, APP_NAME } from "@/lib/brand";
 import { EXAM_FACTS, FACT_SOURCES, FACTS_CHECKED } from "@/lib/exam-facts";
 import { FAQ } from "@/lib/faq";
 import { loadSets } from "@/lib/questions.server";
-import { faqJsonLd, WEBSITE } from "@/lib/seo";
+import { faqJsonLd, pageMetadata, WEBSITE } from "@/lib/seo";
 import { chapterPath } from "@/lib/words";
 
 /** 本文の中のリンクの見た目（下線つき。色だけでリンクだと伝えないため） */
 const LINK_CLASS = "text-navy underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel";
 
-// 正規の URL（canonical）。layout.tsx の metadataBase の頭に付く
-export const metadata = { alternates: { canonical: "/" } };
+/*
+  トップの題名・説明・正規の URL・SNS のカード（src/lib/seo.ts の pageMetadata）。
+  題名は title.absolute（layout.tsx の「｜高校生物 演習」を後ろに付けない書き方）で、
+  検索されそうな言葉（生物基礎・無料・共通テスト・模擬試験）を前に置き、アプリの名前を後ろに置く（全角で約30字）。
+*/
+const HOME_TITLE = `生物基礎の無料問題・共通テスト模擬試験｜${APP_NAME}`;
+export const metadata = { ...pageMetadata({ title: HOME_TITLE, description: APP_DESCRIPTION, path: "/" }), title: { absolute: HOME_TITLE } };
 
 /** トップページ */
 export default function Home() {

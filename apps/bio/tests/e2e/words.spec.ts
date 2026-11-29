@@ -104,11 +104,13 @@ test("公開のあと（2026-11-29〜）：用語・記事のページは noinde
 test("記事：出典と運営者の肩書き・記事の構造化データ", async ({ page }) => {
   await page.goto("/articles/kyotsu-kiso-overview");
   await expect(page.getByRole("heading", { name: "出典" })).toBeVisible();
-  await expect(page.getByText("専門学校で情報処理技術者試験の授業を担当する教員")).toBeVisible();
+  await expect(page.getByText("大学・大学院で生物を専攻した専門学校の教員")).toBeVisible();
   const lds = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
   const article = lds.find((d) => d["@type"] === "Article");
   expect(article.publisher["@id"]).toBe("https://study-shiken.com/#organization");
-  expect(article.author["@id"]).toBe("https://study-shiken.com/about#author");
+  // 著者は生物のサイトの中だけの @id（入口の Person と肩書きが食い違わないように。src/lib/seo.ts の AUTHOR）
+  expect(article.author["@id"]).toBe("https://bio.study-shiken.com/#author");
+  expect(article.author.jobTitle).toBe("大学・大学院で生物を専攻した専門学校の教員");
 });
 
 test.describe("スマホ幅（375px）", () => {

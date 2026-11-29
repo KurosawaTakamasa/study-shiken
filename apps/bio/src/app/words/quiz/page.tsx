@@ -13,12 +13,17 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageHeader } from "@/components/ui/Card";
 import { WordStudy } from "@/components/words/WordStudy";
 import { allStudyTerms } from "@/lib/words";
+import { noindexMetadata } from "@/lib/seo";
 
-export const metadata = {
+/*
+  4択を選ぶ「操作の画面」で、サーバーで作る HTML には読む中身（用語の意味の一覧）がないため、検索には載せない
+  （noindex、リンクはたどってよい。sitemap.xml にも載せない）。用語の意味を検索から読みに来る人には、
+  中身のある /words・章の一覧・用語のページを見てもらう（同じ内容のページどうしで検索の評価を分け合わないように）。
+*/
+export const metadata = noindexMetadata({
   title: "用語の4択クイズ（生物基礎）",
   description: "生物基礎の用語の4択クイズ。意味から用語、用語から意味を選びます。まちがえやすい用語が選択肢に出ます。登録なし、記録はこの端末の中だけ。",
-  alternates: { canonical: "/words/quiz" },
-};
+});
 
 /** クイズのページ */
 export default function QuizPage() {

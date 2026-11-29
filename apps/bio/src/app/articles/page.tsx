@@ -11,12 +11,14 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Card, PageHeader } from "@/components/ui/Card";
 import { ARTICLES, formatArticleDate } from "@/lib/articles";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "解説記事",
+// 題名・説明・正規の URL・SNS のカード（og:url など）をまとめて作る（src/lib/seo.ts の pageMetadata）
+export const metadata = pageMetadata({
+  title: "生物基礎の解説記事（共通テスト・勉強法）",
   description: "共通テスト「生物基礎」の試験の形・第1章の要点・グラフと実験の読み取り・用語の覚え方・勉強の進め方を、大学入試センターの公式資料と授業資料をもとに解説します。",
-  alternates: { canonical: "/articles" },
-};
+  path: "/articles",
+});
 
 /** 記事の一覧のページ */
 export default function ArticlesPage() {

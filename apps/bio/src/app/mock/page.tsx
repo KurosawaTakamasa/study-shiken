@@ -12,12 +12,14 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SetList } from "@/components/sets/SetList";
 import { PageHeader } from "@/components/ui/Card";
 import { loadSets } from "@/lib/questions.server";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "生物基礎 模擬試験",
+// 題名・説明・正規の URL・SNS のカード（og:url など）をまとめて作る（src/lib/seo.ts の pageMetadata）
+export const metadata = pageMetadata({
+  title: "生物基礎 模擬試験（共通テスト形式・無料）",
   description: "共通テスト「生物基礎」の形の模擬試験（3大問・各 A・B、50点）。30分を目安に、登録なしで解けます。全問に解説つき。",
-  alternates: { canonical: "/mock" },
-};
+  path: "/mock",
+});
 
 /** 模擬試験の回の一覧のページ */
 export default function MockPage() {

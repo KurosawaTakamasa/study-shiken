@@ -14,12 +14,13 @@ import type { Metadata } from "next";
 import { OfflineNotice } from "@study-shiken/ui/OfflineNotice";
 
 import { APP_NAME } from "@/lib/brand";
+import { noindexMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+// 電波がないときの案内だけのページなので、検索には載せない（noindex。src/lib/seo.ts の noindexMetadata）
+export const metadata: Metadata = noindexMetadata({
   title: "オフライン",
-  // index: false ＝ 検索結果に出さない。follow: false ＝ ページの中のリンクもたどらなくてよい
-  robots: { index: false, follow: false },
-};
+  description: "インターネットにつながっていないときに出る案内のページです。つながったら、もう一度開いてください。",
+});
 
 /** オフラインの案内のページ（受け取る値はない） */
 export default function OfflinePage() {

@@ -13,12 +13,17 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageHeader } from "@/components/ui/Card";
 import { WordStudy } from "@/components/words/WordStudy";
 import { allStudyTerms } from "@/lib/words";
+import { noindexMetadata } from "@/lib/seo";
 
-export const metadata = {
+/*
+  カードをめくる「操作の画面」で、サーバーで作る HTML には読む中身（用語の意味の一覧）がないため、検索には載せない
+  （noindex、リンクはたどってよい。sitemap.xml にも載せない）。用語の意味を検索から読みに来る人には、
+  中身のある /words・章の一覧・用語のページを見てもらう（同じ内容のページどうしで検索の評価を分け合わないように）。
+*/
+export const metadata = noindexMetadata({
   title: "用語カード（生物基礎）",
   description: "生物基礎の用語を、カードで覚えます。表に用語、めくると意味。覚えていない用語ほど早く、覚えた用語は間をあけてまた出ます。記録はこの端末の中だけ。",
-  alternates: { canonical: "/words/cards" },
-};
+});
 
 /** カードのページ */
 export default function CardsPage() {

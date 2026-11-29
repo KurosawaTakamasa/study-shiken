@@ -23,7 +23,8 @@ import { WordsProgress } from "@/components/words/WordsProgress";
 import { SITE_NAME, SITE_ORIGIN } from "@/lib/brand";
 import { chapterPath, chapters, termPath, termSetId } from "@/lib/words";
 
-const TITLE = `生物基礎の用語一覧（${TERMS.length}語）：意味・カード・4択クイズ`;
+// 題名は検索結果で切れないよう短く（全角で約30字。後ろに「｜高校生物 演習」が付く）
+const TITLE = `生物基礎の用語一覧（${TERMS.length}語）と4択クイズ`;
 const DESCRIPTION = `共通テスト・定期テストで出る生物基礎の用語${TERMS.length}語を、授業の章ごとに。意味と例・まちがえやすい用語を読み、カードと4択クイズで覚えられます。登録なし・無料。`;
 
 export const metadata = {
