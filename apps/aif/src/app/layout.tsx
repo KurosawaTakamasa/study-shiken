@@ -8,7 +8,8 @@
   AmplifyClient で全体を包んで、どの画面でもログイン（基本情報と共通の Cognito）を使えるようにしています（MX-7 後半）。
   ヘッダーの右側の「ログイン／マイページ・ログアウト」は、ブラウザ側の部品 HeaderAuth が出し分けます。
 
-  まだ公開前（MX-9 の前）なので、検索には出しません（robots の noindex）。
+  2026-11-29 に aif.study-shiken.com で公開し、検索に載せることにしました（開発者の決定）。
+  ログイン・マイページ・見直し・1問ずつのページは、利用者ごとの中身なので、それぞれのページで検索に載せない指定（noindex）をしています。
   問題の確認（reviewed）が済んで公開するとき（MX-9）に外します。
 */
 
@@ -17,18 +18,21 @@ import Link from "next/link";
 
 import { AmplifyClient } from "@/components/AmplifyClient";
 import { HeaderAuth } from "@/components/HeaderAuth";
-import { APP_NAME, DISCLAIMER, PRIVACY_URL, SITE_NAME, TERMS_URL } from "@/lib/brand";
+import { APP_NAME, DISCLAIMER, PRIVACY_URL, SITE_NAME, SITE_ORIGIN, TERMS_URL } from "@/lib/brand";
 
 import "./globals.css";
 
 /*
   metadata ＝ ページの題名や説明。title.template の %s には、各画面の題名が入る。
-  robots の index: false ＝ 検索エンジンに「載せないで」と伝える（公開前のため）。
+  metadataBase ＝ 正規の URL（canonical）などの頭に付けるドメイン。ページでは "/mock" のように書けばよい。
+  openGraph ＝ SNS でリンクを共有したときに出る題名・説明（専用の画像は、あとで作る）。
 */
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_ORIGIN),
   title: { default: `${APP_NAME}｜${SITE_NAME}`, template: `%s｜${APP_NAME}｜${SITE_NAME}` },
-  description: "AWS 認定 AI プラクティショナー（AIF-C01）の模擬試験と分野別の練習。",
-  robots: { index: false, follow: false },
+  description:
+    "AWS 認定 AI プラクティショナー（AIF-C01）の無料の模擬試験（本番と同じ65問・90分）と、分野別の練習・1問ずつのモード。全問に解説つき。",
+  openGraph: { siteName: SITE_NAME, type: "website", locale: "ja_JP" },
 };
 
 /** ヘッダーのリンク */

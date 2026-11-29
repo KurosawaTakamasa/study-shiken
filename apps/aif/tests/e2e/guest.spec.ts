@@ -111,3 +111,17 @@ test("ゲストが1問ずつ・マイページを開くと、ログインの案�
   await page.goto("/mypage");
   await expect(page.getByTestId("mypage-login")).toBeVisible();
 });
+
+test("検索に載せる設定：トップは noindex なしで正規の URL があり、robots.txt と sitemap.xml が出る（2026-11-29 公開）", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://aif.study-shiken.com");
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain("Sitemap: https://aif.study-shiken.com/sitemap.xml");
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("https://aif.study-shiken.com/sets/aif-mock-01");
+  expect(sitemap).not.toContain("/mypage");
+  // 利用者ごとのページは検索に載せない
+  await page.goto("/mypage");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+});

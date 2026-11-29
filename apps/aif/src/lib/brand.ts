@@ -9,6 +9,8 @@
 
 /** サイトの名前（すべての試験で共通） */
 export const SITE_NAME = "スタディしけん";
+/** このサイトの正規の URL（2026-11-29 に公開。正規の URL・sitemap・robots.txt に使う） */
+export const SITE_ORIGIN = "https://aif.study-shiken.com";
 /** このアプリの名前（仮） */
 export const APP_NAME = "AWS AI プラクティショナー模試";
 /**

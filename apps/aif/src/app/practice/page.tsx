@@ -13,7 +13,11 @@ import { SetList } from "@/components/sets/SetList";
 import { PageHeader } from "@/components/ui/Card";
 import { loadSets } from "@/lib/questions.server";
 
-export const metadata = { title: "分野別の練習" };
+export const metadata = {
+  title: "分野別の練習",
+  description: "AWS 認定 AI プラクティショナーの5つの分野ごとに、10問ずつ時間の制限なしで練習できます。各分野の第1回は登録なしで解けます。",
+  alternates: { canonical: "/practice" },
+};
 
 /** 分野別の練習の回の一覧のページ */
 export default function PracticeIndexPage() {

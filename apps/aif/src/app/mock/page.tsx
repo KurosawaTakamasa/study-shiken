@@ -12,7 +12,11 @@ import { SetList } from "@/components/sets/SetList";
 import { MOCK_MINUTES, MOCK_TOTAL } from "@study-shiken/aif-core/exam-plan";
 import { loadSets } from "@/lib/questions.server";
 
-export const metadata = { title: "模擬試験" };
+export const metadata = {
+  title: "模擬試験（65問・90分）",
+  description: "AWS 認定 AI プラクティショナーの模擬試験。本番と同じ65問・90分で、分野の配点どおりに出題します。第1回は登録なしで解けます。",
+  alternates: { canonical: "/mock" },
+};
 
 /** 模擬試験の回の一覧のページ */
 export default function MockPage() {

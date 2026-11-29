@@ -7,8 +7,7 @@
   ■ 公開中と準備中
     status が "open" の試験だけ、カードからアプリへリンクします。
     "preparing"（準備中）の試験は、リンクを出さずに「準備中」の印を出します。
-    AWS AI プラクティショナーを公開するときは、その項目の status を "open" に変えるだけです
-    （URL は url にすでに書いてある。docs/spec/10-multi-exam.md の MX-9）。
+    AWS AI プラクティショナーは、2026-11-29 に公開中にしました（開発者の決定。docs/spec/10-multi-exam.md の MX-9）。
 */
 
 /** 試験の公開の状態 */
@@ -51,8 +50,14 @@ export const EXAMS: ExamEntry[] = [
     name: "AWS 認定 AI プラクティショナー",
     sub: "AWS 認定（AIF-C01）",
     url: "https://aif.study-shiken.com",
-    status: "preparing",
-    features: ["本番と同じ65問・90分の模擬試験", "5つの分野ごとの練習", "全問に解説"],
+    status: "open",
+    features: [
+      "本番と同じ65問・90分の模擬試験（第1回は登録なしで解ける）",
+      "5つの分野ごとの練習と、1問ずつ解けるモード",
+      "全問に解説。マイページで分野別の正答率や苦手な分野が分かる",
+      "基本情報と同じアカウントで使える",
+      "すべて無料",
+    ],
   },
 ];
 

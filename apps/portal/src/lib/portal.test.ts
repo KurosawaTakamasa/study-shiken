@@ -14,16 +14,15 @@ describe("試験の一覧（EXAMS）", () => {
     expect(examHref(fe)).toBe("https://fe.study-shiken.com");
   });
 
-  it("AWS AI プラクティショナーは準備中で、リンクを出さない（公開したときの URL は持っている）", () => {
+  it("AWS AI プラクティショナーは公開中で、リンク先は aif.study-shiken.com（2026-11-29 に公開）", () => {
     const aif = EXAMS.find((e) => e.id === "aif")!;
-    expect(aif.status).toBe("preparing");
-    expect(examHref(aif)).toBeNull();
-    expect(aif.url).toBe("https://aif.study-shiken.com");
+    expect(aif.status).toBe("open");
+    expect(examHref(aif)).toBe("https://aif.study-shiken.com");
   });
 
-  it("状態を変えるだけでリンクが出る（公開の切り替えは1か所）", () => {
+  it("準備中にすると、リンクが出なくなる（公開の切り替えは status の1か所）", () => {
     const aif = EXAMS.find((e) => e.id === "aif")!;
-    expect(examHref({ ...aif, status: "open" })).toBe("https://aif.study-shiken.com");
+    expect(examHref({ ...aif, status: "preparing" })).toBeNull();
   });
 
   it("ID は重ならず、URL は https のサブドメイン", () => {

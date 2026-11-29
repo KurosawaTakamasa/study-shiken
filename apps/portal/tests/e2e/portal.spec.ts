@@ -1,13 +1,13 @@
 /*
   入口のサイト（study-shiken.com）の通し確認（MX-5）。
     1. トップが開け、基本情報のカードのボタンが fe.study-shiken.com を指す
-    2. AWS AI プラクティショナーのカードは「準備中」で、アプリへのリンクがない
+    2. AWS AI プラクティショナーのカードも「公開中」で、aif.study-shiken.com を指す（2026-11-29 に公開）
     3. 運営者のページに肩書きが出て、名前は出ない
     4. スマホ幅（375px）で横にはみ出さない
 */
 import { expect, test } from "@playwright/test";
 
-test("トップ：基本情報のカードは公開中で fe.study-shiken.com へ、AWS は準備中でリンクなし", async ({ page }) => {
+test("トップ：基本情報のカードは fe.study-shiken.com へ、AWS AI のカードは aif.study-shiken.com へ（どちらも公開中）", async ({ page }) => {
   const res = await page.goto("/");
   expect(res?.ok()).toBe(true);
   await expect(page.getByRole("heading", { level: 1, name: "スタディしけん" })).toBeVisible();
@@ -17,10 +17,10 @@ test("トップ：基本情報のカードは公開中で fe.study-shiken.com �
   await expect(fe.getByRole("link")).toHaveAttribute("href", "https://fe.study-shiken.com");
 
   const aif = page.getByTestId("exam-aif");
-  await expect(aif.getByTestId("exam-status")).toHaveText(/準備中/);
-  await expect(aif.getByRole("link")).toHaveCount(0);
+  await expect(aif.getByTestId("exam-status")).toHaveText(/公開中/);
+  await expect(aif.getByRole("link")).toHaveAttribute("href", "https://aif.study-shiken.com");
 
-  await expect(page.getByTestId("news")).toContainText("2026年11月28日");
+  await expect(page.getByTestId("news")).toContainText("2026年11月29日");
   // 非公式の表記
   await expect(page.locator("footer")).toContainText("関係のない非公式の学習サイト");
 });

@@ -10,7 +10,8 @@
 import { SingleView } from "@/components/single/SingleView";
 import { PageHeader } from "@/components/ui/Card";
 
-export const metadata = { title: "1問ずつ" };
+// 中身はログインした人ごとに違う（ゲストにはログインの案内だけ）ので、検索には載せない
+export const metadata = { title: "1問ずつ", robots: { index: false, follow: true } };
 
 /** 1問ずつのモードのページ */
 export default function SinglePage() {

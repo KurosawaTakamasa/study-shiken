@@ -23,6 +23,19 @@ import { ExamRunner } from "@/components/ExamRunner";
 import { PageHeader } from "@/components/ui/Card";
 import { findSet, loadSets } from "@/lib/questions.server";
 
+/**
+ * 回ごとの題名と正規の URL。
+ * generateMetadata ＝ URL の値によって変わる題名などを作る、Next.js の決まった名前の関数。
+ *
+ * @param props.params URL の [setId] の値（Promise）
+ */
+export async function generateMetadata({ params }: PageProps<"/sets/[setId]">) {
+  const { setId } = await params;
+  const set = findSet(setId);
+  if (!set) return {};
+  return { title: set.title, alternates: { canonical: `/sets/${set.id}` } };
+}
+
 /** ビルドのときに作るページ（すべての回） */
 export function generateStaticParams() {
   return loadSets().map((s) => ({ setId: s.id }));

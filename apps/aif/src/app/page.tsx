@@ -13,6 +13,9 @@ import { APP_NAME } from "@/lib/brand";
 import { DOMAINS } from "@study-shiken/aif-core/domains";
 import { MOCK_MINUTES, MOCK_TOTAL, PRACTICE_COUNT } from "@study-shiken/aif-core/exam-plan";
 
+// 正規の URL（canonical）。layout.tsx の metadataBase の頭に付く
+export const metadata = { alternates: { canonical: "/" } };
+
 /** トップページ */
 export default function Home() {
   return (
