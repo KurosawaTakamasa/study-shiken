@@ -21,8 +21,8 @@
   ■ 記事へのリンク
     記事の題名は、各アプリの src/lib/articles.ts の題名と同じにしています（入口のアプリからは読めないのでコピー）。
     記事の題名を変えたときは、ここも直します。
-    2026-11-29 の SEO の点検で、公開した情報Ⅰのアプリ（SITE_PUBLIC が true）の記事も足しました。
-    高校生物のアプリは、まだ検索に出さない設定（apps/bio/src/lib/brand.ts の INDEXABLE が false）なので、記事は載せていません。
+    2026-11-29 の SEO の点検で、公開した情報Ⅰのアプリ（SITE_PUBLIC が true）と、
+    高校生物のアプリ（apps/bio/src/lib/brand.ts の INDEXABLE が true）の記事も足しました。
 */
 
 /** このサイトの特長（見出しと説明） */
@@ -107,6 +107,17 @@ export const ARTICLE_LINKS: readonly { exam: string; base: string; items: readon
         title: "情報Ⅰ 情報デザインとネットワークの頻出テーマ：データ量の計算・圧縮・ユニバーサルデザイン・IPアドレスとDNS・セキュリティ",
       },
       { slug: "joho1-study-plan", title: "共通テスト「情報Ⅰ」の勉強法：試験までの時期ごとの進め方と分野の配分" },
+    ],
+  },
+  {
+    exam: "高校生物（生物基礎）",
+    base: "https://bio.study-shiken.com",
+    items: [
+      { slug: "kyotsu-kiso-overview", title: "共通テスト「生物基礎」とは？ 試験時間・配点・出題の形と分野" },
+      { slug: "kiso-ch1-points", title: "生物基礎 第1章「生物の特徴」の要点：細胞・代謝とATP・酵素・光合成と呼吸" },
+      { slug: "graph-experiment-reading", title: "生物基礎のグラフ・実験の問題の読み取り方：軸・対照実験・条件の比べ方" },
+      { slug: "kiso-word-memorize", title: "生物基礎の用語の覚え方：カード・4択・間をあけたくり返し" },
+      { slug: "kiso-study-plan", title: "共通テスト 生物基礎の勉強の進め方：用語 → 章別の練習 → 模擬試験" },
     ],
   },
 ];
