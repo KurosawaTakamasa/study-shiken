@@ -4,7 +4,11 @@
 # GitHub にブランチを push すると、Amplify Hosting がこの手順でバックエンドと画面をビルドして公開します。
 #
 # ■ モノレポの形（2026-11-28。docs/spec/10-multi-exam.md）
-#   このリポジトリには複数のアプリ（apps/fe・あとで apps/portal・apps/aif）を置きます。
+#   このリポジトリには複数のアプリ（apps/fe・apps/portal・apps/aif）を置きます。
+#   Amplify Hosting のアプリも3つあり、それぞれが AMPLIFY_MONOREPO_APP_ROOT で、下のどの項目を使うかを決めます（2026-11-29）。
+#     基本情報（d2qyfr6ai85ouq） … apps/fe     … バックエンドのデプロイ＋画面。fe.study-shiken.com
+#     入口                       … apps/portal … 画面だけ。study-shiken.com
+#     AWS AI                     … apps/aif    … 画面だけ。aif.study-shiken.com
 #   applications: の1項目が、Amplify Hosting のアプリ1つ分の手順です。
 #   appRoot ＝ そのアプリのフォルダ。Amplify のアプリ側の環境変数 AMPLIFY_MONOREPO_APP_ROOT と
 #   同じ値にする必要があります（公式：monorepo-configuration。今あるアプリは手で設定する）。
@@ -51,5 +55,57 @@ applications:
       cache:
         paths:
           - apps/fe/.next/cache/**/*
+          - .npm/**/*
+          - node_modules/**/*
+  # ---------------------------------------------------------------
+  # 入口（study-shiken.com）。バックエンドは使わない（静的なページが中心）
+  # ---------------------------------------------------------------
+  - appRoot: apps/portal
+    frontend:
+      buildPath: /
+      phases:
+        preBuild:
+          commands:
+            - node --version
+            - npm install --cache .npm --prefer-offline --no-audit --no-fund
+        build:
+          commands:
+            - npm run build -w portal
+      artifacts:
+        baseDirectory: apps/portal/.next
+        files:
+          - "**/*"
+      cache:
+        paths:
+          - apps/portal/.next/cache/**/*
+          - .npm/**/*
+          - node_modules/**/*
+  # ---------------------------------------------------------------
+  # AWS AI プラクティショナー（aif.study-shiken.com）
+  # ---------------------------------------------------------------
+  # バックエンドは持たず、基本情報のアプリ（d2qyfr6ai85ouq）の同じ名前のブランチのバックエンドを使う
+  # （dev → dev、main → main。ログインが共通なのはこのため。docs/spec/10-multi-exam.md 2-2）。
+  # ampx generate outputs ＝ すでにあるバックエンドの接続先（amplify_outputs.json）を作る命令。デプロイはしない。
+  # この命令がバックエンドの情報を読めるように、Amplify のアプリのサービスロールは、基本情報のアプリと同じものを使う。
+  - appRoot: apps/aif
+    frontend:
+      buildPath: /
+      phases:
+        preBuild:
+          commands:
+            - node --version
+            - npm install --cache .npm --prefer-offline --no-audit --no-fund
+            # かっこ（サブシェル）の中で cd して、次の命令の場所（リポジトリのいちばん上）に影響させない
+            - (cd apps/aif && npx ampx generate outputs --branch $AWS_BRANCH --app-id d2qyfr6ai85ouq)
+        build:
+          commands:
+            - npm run build -w aif
+      artifacts:
+        baseDirectory: apps/aif/.next
+        files:
+          - "**/*"
+      cache:
+        paths:
+          - apps/aif/.next/cache/**/*
           - .npm/**/*
           - node_modules/**/*
