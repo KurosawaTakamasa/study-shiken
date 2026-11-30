@@ -234,7 +234,7 @@ export default function KamokuBTimeManagementArticle() {
         />
         <ArticleCta title="100分を測って、20問を通して解いてみる" href="/sets/mock-01" label="模擬試験 第1回を解く（無料）">
           <p>
-            模擬試験は全16回すべて無料で、第1〜3回は会員登録をしなくても解けます。途中で画面を閉じても、続きから再開できます（閉じている間も、残り時間は進みます）。全問に解説があります。
+            模擬試験は全17回すべて無料で、第1〜3回は会員登録をしなくても解けます。途中で画面を閉じても、続きから再開できます（閉じている間も、残り時間は進みます）。全問に解説があります。
           </p>
         </ArticleCta>
         <p className="text-sm text-sub">

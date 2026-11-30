@@ -1,0 +1,92 @@
+[
+  {
+    "id": "alg-0257",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "StopWatch を書き直して main を実行。start(25)・stop(55) は無視され，read(85)=30+15=45，stop(90) で total=50，read(100)=50。出力 45，50 と一致するのはウだけ。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0258",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a に各条件を入れて main を実行し，あわせて「所有者以外の release は何もしない」という仕様を確かめた。owner = w のとき出力は ○○××○（ア）。count > 0 のときは出力 ○○×○○ でエの b と一致するが，所有者以外（B）の release で count が減ってロックが外れるので仕様に反する。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0259",
+    "answer": "オ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "5つの式を例 (10000, 3) と境界の入力（total = n×100，割り切れる・割り切れないなど）で実行。total − p × (n − 1) だけが例の 3400 と全ケースの期待値に一致。エ（p + total mod n）は例で 3301。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0260",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "6つの組を例のパスと境界（\"/\"，\"/..\"，\"/a/..\"，\"//a//b/\" など）で実行。a = stの要素数 > 0，b = name ≠ \".\" and name ≠ \"\" のときだけ例で \"/img/2026\" になり，全ケースで正しい。要素数 > 1 では最上位の直下のフォルダを \"..\" で消せない（例で /data/img/2026）。b が or の形は常に真で \".\" も積む。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0261",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a に e[i − 1] と me[k] を入れて実行。me[k] では {9〜16, 17〜20} にまとまり，戻り値 2，長さの合計 7+3=10（エ）。e[i − 1] では 9〜14 と 12〜16 が重なるのにまとまらず（3，12 でイの c と一致するが），問題文の「まとめている最中の時間帯（ms[k] 時〜me[k] 時）に重なるか接するときはまとめる」に反するので a は me[k] に決まる。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0262",
+    "answer": "カ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "末尾から調べるので w の先頭に c を足す（c の末尾に w）必要があり，ループ後に残った最初の単語を r の末尾に連結する。6つの組を \"sky is blue\"，1単語，2単語などで実行し，カだけが全て正しい。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0263",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "ListElement と removeDup を書き直し，a・b の組を本問のリストと境界（[1,1]，[1]，[1,1,2,2]，[1,2,2] など）で実行。a = prev.next ← cur，b = prev ← cur のときだけ仕様どおりで，本問の結果は 1，3，5（ア）。a = prev ← cur ではリストがつなぎ替わらず元のまま（エの c と一致するが仕様に反する）。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0264",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "n = 0〜4，6 で実行し二項係数と比較。j を i から 2 まで減らしながら c[j] ← c[j] + c[j − 1] のときだけ正しい。増やす向きでは上書きした値を使ってしまい（3段目 1,3,5,5），c[j + 1] は範囲外の番号で実行時エラー。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0065",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "表1〜3を書き写し，図1の手順（遮断された通信も対象，時刻で DHCP の割当てを引く，サーバは固定IP）で機器を求めた。08:55 .20.31→a2→PC-102，09:41 .10.5→SV-01，10:26 .20.12（遮断）→a1→PC-101，13:15 .20.31（遮断）→a5→PC-105。B課長の指示でファイルサーバも隔離するので {PC-101, PC-102, PC-105, SV-01}＝イ。各ログの時刻に該当する割当てはちょうど1件で，一つに決まる。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "sec-0066",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "表1・表2と図1・図2を書き写して判定。(一) 連結＋入力欄＋ブラウザ上の確認だけ→脆弱。(二) プレースホルダ→対策済み。(三) 連結＋URL＋アプリで半角数字を確認し拒否→対策済み。(四) 連結＋隠し項目（図1でブラウザから送られる値）＋確認なし→脆弱。(五) サーバの時刻だけ→対策済み。(六) ブラウザ上だけの確認→脆弱。{(一),(四),(六)}＝エ。",
+    "ambiguities": [],
+    "typos": []
+  }
+]

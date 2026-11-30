@@ -1,7 +1,7 @@
 {
   "generatedFrom": {
-    "algorithm": 256,
-    "security": 64
+    "algorithm": 272,
+    "security": 68
   },
   "sets": [
     {
@@ -481,6 +481,36 @@
         "sec-0062",
         "sec-0063",
         "sec-0064"
+      ],
+      "isFree": false
+    },
+    {
+      "id": "mock-17",
+      "mode": "mock",
+      "number": 17,
+      "title": "模擬試験 第17回",
+      "minutes": 100,
+      "questionIds": [
+        "alg-0257",
+        "alg-0258",
+        "alg-0259",
+        "alg-0260",
+        "alg-0261",
+        "alg-0262",
+        "alg-0263",
+        "alg-0264",
+        "alg-0265",
+        "alg-0266",
+        "alg-0267",
+        "alg-0268",
+        "alg-0269",
+        "alg-0270",
+        "alg-0271",
+        "alg-0272",
+        "sec-0065",
+        "sec-0066",
+        "sec-0067",
+        "sec-0068"
       ],
       "isFree": false
     },
