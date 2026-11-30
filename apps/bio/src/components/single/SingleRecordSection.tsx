@@ -11,6 +11,7 @@
     5. 記録が1件もなければ、短い案内と /single へのリンク
   集計は共通のパッケージ（packages/single-core/src/stats.ts の recordStats）で行います。
 
+  「端末の中だけ」の説明は、記録のページの見出しの下に1回だけ書きます（この欄には書かない。2026-11-30）。
   "use client" ＝ ブラウザで動く部品の印。記録は、この端末のブラウザの localStorage にだけあるためです
   （サーバーには送っていないので、サーバーで作る HTML には記録が入りません。src/lib/single-record.ts）。
 */
@@ -23,9 +24,6 @@ import { recordStats, type CatalogItem } from "@study-shiken/single-core/stats";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { groupLabel, SINGLE_GROUPS, singleStore } from "@/lib/single-record";
 
-/** 記録が端末の中だけにあることの説明（記録のページの見出しの下の文と同じ考え方） */
-const LOCAL_NOTE =
-  "この記録は、この端末（ブラウザ）の中にだけ保存しています。サーバーには送っていないので、ほかの端末やブラウザからは見えません。ブラウザのサイトのデータを消すと、記録も消えます。";
 
 /**
  * 日時を「2026/11/30」の形にする（利用者の端末の日付で）。
@@ -51,7 +49,6 @@ export function SingleRecordSection({ catalog }: { catalog: CatalogItem<FieldId>
 
   return (
     <div data-testid="single-record">
-      <p className="mb-3 text-sm text-sub">{LOCAL_NOTE}</p>
       {!ready ? (
         <p className="text-sm text-sub">読み込んでいます…</p>
       ) : s.answered === 0 ? (

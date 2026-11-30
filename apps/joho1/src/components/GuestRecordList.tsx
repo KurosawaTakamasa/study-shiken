@@ -34,17 +34,20 @@ function formatAt(iso: string): string {
  *
  * @param props.setId この回の記録だけを出すとき、その回の ID（省略するとすべて）
  * @param props.allowClear 「記録をすべて消す」を出すか（記録のページだけ）
+ * @param props.showNote 「端末の中だけ」の説明を出すか（記録のページは、見出しの下に1回だけ書くので false。2026-11-30）
  */
-export function GuestRecordList({ setId, allowClear = false }: { setId?: string; allowClear?: boolean }) {
+export function GuestRecordList({ setId, allowClear = false, showNote = true }: { setId?: string; allowClear?: boolean; showNote?: boolean }) {
   const { records, ready } = useGuestRecords();
   const [confirming, setConfirming] = useState(false);
   const list = setId ? records.filter((r) => r.setId === setId) : records;
 
   return (
     <div data-testid="guest-records">
-      <p className="mb-3 text-sm text-sub" data-testid="local-note">
-        {LOCAL_NOTE}
-      </p>
+      {showNote && (
+        <p className="mb-3 text-sm text-sub" data-testid="local-note">
+          {LOCAL_NOTE}
+        </p>
+      )}
       {!ready ? (
         <p className="text-sm text-sub">読み込んでいます…</p>
       ) : list.length === 0 ? (

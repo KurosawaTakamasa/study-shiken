@@ -12,7 +12,7 @@
 import type { Metadata } from "next";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { GuestRecordList } from "@/components/GuestRecordList";
+import { GuestRecordList, LOCAL_NOTE } from "@/components/GuestRecordList";
 import { SingleRecordSection } from "@/components/single/SingleRecordSection";
 import { PageHeader } from "@/components/ui/Card";
 import { loadSingleCatalog } from "@/lib/questions.server";
@@ -34,6 +34,10 @@ export default function RecordPage() {
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
       <Breadcrumbs items={[{ name: "トップ", href: "/" }, { name: "記録", href: "/record" }]} />
       <PageHeader title="この端末の記録" description="1問ずつ解いた記録と、これまでに解いた回の得点です。" />
+      {/* 「端末の中だけ」の説明は、ここに1回だけ書く（下の2つの欄には書かない。2026-11-30） */}
+      <p className="mb-6 text-sm text-sub" data-testid="local-note">
+        {LOCAL_NOTE}
+      </p>
       <section aria-labelledby="single-record-title" className="mb-10">
         <h2 id="single-record-title" className="mb-2 text-lg font-bold text-navy">
           1問ずつの記録
@@ -45,7 +49,7 @@ export default function RecordPage() {
           模擬試験・論点の練習の記録
         </h2>
         <p className="mb-2 text-sm text-sub">これまでに解いた回と得点です（新しい順）。</p>
-        <GuestRecordList allowClear />
+        <GuestRecordList allowClear showNote={false} />
       </section>
     </main>
   );
