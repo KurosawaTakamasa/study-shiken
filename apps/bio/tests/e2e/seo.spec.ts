@@ -6,7 +6,7 @@
     2. 検索に載せるページなので、noindex（meta と X-Robots-Tag のヘッダー）が付いていない
     3. SNS のカード（og:title・og:description・og:url・og:image・twitter:card）がある
     4. 見出し h1 がちょうど1つ
-    5. 検索に載せないページ（記録・オフライン・カード・クイズ）には noindex があり、sitemap.xml に載っていない
+    5. 検索に載せないページ（記録・オフライン・カード・クイズ・1問ずつ）には noindex があり、sitemap.xml に載っていない
     6. ページの中のサイト内リンクが、すべて開ける（404 などにならない）
 
   1ページずつブラウザで開くと時間がかかるので、HTML を request で受け取り、文字として調べます
@@ -18,7 +18,7 @@ import { expect, test } from "@playwright/test";
 const ORIGIN = "https://bio.study-shiken.com";
 
 /** 検索に載せないページ（src/lib/seo.ts の noindexMetadata を使っているページ） */
-const NOINDEX_PATHS = ["/history", "/offline", "/words/cards", "/words/quiz"];
+const NOINDEX_PATHS = ["/history", "/offline", "/words/cards", "/words/quiz", "/single"]; // /single は条件を選んで解く操作の画面（2026-11-30）
 
 /** HTML の文字の「&amp;」などを元の文字に戻す（題名・説明の比べ合わせに使う） */
 const decode = (s: string) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");

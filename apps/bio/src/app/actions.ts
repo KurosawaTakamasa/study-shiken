@@ -17,13 +17,22 @@
     ・submitExam … 届いた解答を key と照らして採点し、そのあとで初めて正解・解説を返す
     採点する問題は、画面から ID の一覧を受け取らず、回の ID から決めます（好きな問題の正解を聞き出せないように）。
     届いた値（回の ID・解答）は信用せず、形と中身を必ず確かめます（Next.js のドキュメント use-server の Security considerations）。
+
+  ■ 1問ずつのモード（2026-11-30 開発者の依頼。/single）
+    ・getSingleQuestions … 選んだ問題の「問題文だけ」を返す（一度に SINGLE_BATCH 問まで）。正解・解説は返さない
+    ・gradeSingle        … 1問（中問）の解答を採点し、その1問の分だけ正解・解説を返す
+    どの問題を出すかは、端末の中の記録（localStorage）で決めるので、ブラウザが問題の ID を送ってきます。
+    そこで、届いた ID が「出してよい問題」（reviewed・published。src/lib/questions.server.ts の loadSingleCatalog）に
+    入っているかを必ず確かめ、入っていない ID は、問題文も返しません。
 */
 
-import { gradeSet, parseAnswers, type GradedSet } from "@study-shiken/bio-core/grading";
+import { gradeSet, parseAnswers, type GradedQuestion, type GradedSet } from "@study-shiken/bio-core/grading";
 import { setQuestionIds, type BioSet } from "@study-shiken/bio-core/sets";
 import type { PublicQuestion, QuestionBody } from "@study-shiken/bio-core/types";
 
-import { findSet, loadBody, loadKey } from "@/lib/questions.server";
+import { SINGLE_BATCH } from "@study-shiken/single-core/orders";
+
+import { findSet, isSingleQuestion, loadBody, loadKey } from "@/lib/questions.server";
 
 /** 画面に送る回の情報（並び・名前・時間。正解は含まない） */
 export type SetView = Pick<BioSet, "id" | "mode" | "title" | "minutes" | "sections" | "maxPoints" | "markCount" | "preview">;
@@ -87,4 +96,41 @@ export async function submitExam(setId: unknown, answers: unknown): Promise<Grad
   });
   const parsed = parseAnswers(answers, questions);
   return { ok: true, ...gradeSet(questions, parsed) };
+}
+
+/** 1問ずつのモードで受け取る問題 */
+export type SingleQuestions = { ok: true; questions: PublicQuestion[] } | { ok: false; message: string };
+
+/** 1問ずつのモードの採点の結果（correct ＝ 満点をとれたか。中問は、すべての小問が満点のときだけ正解とする） */
+export type GradedSingle = { ok: true; graded: GradedQuestion; correct: boolean } | { ok: false; message: string };
+
+/** 問題が見つからないときの文（知らない ID・確認の済んでいない問題） */
+const NO_QUESTION = "問題が見つかりません。";
+
+/**
+ * 1問ずつのモード：選んだ問題の問題文だけを返す（正解・解説は返さない）。
+ *
+ * @param ids 問題の ID の並び（画面から届いた値。信用せずに確かめる。SINGLE_BATCH 問まで）
+ * @returns 問題文の並び（届いた順）。出してよくない ID が1つでもあれば ok: false
+ */
+export async function getSingleQuestions(ids: unknown): Promise<SingleQuestions> {
+  if (!Array.isArray(ids) || ids.length === 0 || ids.length > SINGLE_BATCH || !ids.every(isSingleQuestion)) {
+    return { ok: false, message: NO_QUESTION };
+  }
+  return { ok: true, questions: ids.map((id) => toPublic(loadBody(id))) };
+}
+
+/**
+ * 1問ずつのモード：1問（中問）の解答を採点する（保存しない。記録は画面の側で端末の中に残す）。
+ *
+ * @param id 問題の ID（画面から届いた値。出してよい問題かを確かめる）
+ * @param answers 解答番号の鍵 → 選んだ選択肢の番号（信用せずに形を確かめる。この問題の解答番号でないものは捨てる）
+ * @returns その1問の正誤・正解・解説
+ */
+export async function gradeSingle(id: unknown, answers: unknown): Promise<GradedSingle> {
+  if (!isSingleQuestion(id)) return { ok: false, message: NO_QUESTION };
+  const body = loadBody(id);
+  // 回の採点と同じ関数（gradeSet）に、この1問だけを渡して採点する
+  const graded = gradeSet([{ id, field: body.field, parts: body.parts, keys: loadKey(id).parts }], parseAnswers(answers, [body])).items[0];
+  return { ok: true, graded, correct: graded.earned === graded.max };
 }

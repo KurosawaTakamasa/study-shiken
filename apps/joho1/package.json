@@ -18,7 +18,8 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "@study-shiken/ui": "*",
-    "@study-shiken/joho1-core": "*"
+    "@study-shiken/joho1-core": "*",
+    "@study-shiken/single-core": "*"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.0",

@@ -11,7 +11,7 @@ import { expect, test, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 
-const { startExam, submitExam } = await import("./actions");
+const { getSingleQuestions, gradeSingle, startExam, submitExam } = await import("./actions");
 
 /**
   content/sets/sets.json にある模擬試験 第1回。
@@ -60,4 +60,34 @@ test("採点：正解を送ると満点。形の違う解答は捨てて未解�
 
   const broken = await submitExam(SET_ID, { ...answers, [Object.keys(answers)[0]]: "0" });
   expect(broken.ok && broken.earned < broken.max).toBe(true);
+});
+
+/* ---------------- 1問ずつのモード（2026-11-30） ---------------- */
+
+test("1問ずつ：問題文だけが返り、正解・解説・状態は入っていない", async () => {
+  const r = await getSingleQuestions(["bio-0001", "bio-0002"]);
+  expect(r.ok).toBe(true);
+  if (!r.ok) return;
+  expect(r.questions.map((q) => q.id)).toEqual(["bio-0001", "bio-0002"]);
+  const text = JSON.stringify(r);
+  for (const name of ['"answer"', '"expl"', '"choiceNotes"', '"sources"', '"status"']) expect(text).not.toContain(name);
+});
+
+test("1問ずつ：知らない ID・形の違う値・多すぎる数は断る", async () => {
+  for (const ids of [["../../etc/passwd"], "bio-0001", [], Array.from({ length: 11 }, () => "bio-0001")]) {
+    expect(await getSingleQuestions(ids)).toEqual({ ok: false, message: "問題が見つかりません。" });
+  }
+  expect(await gradeSingle("bio-9999", {})).toMatchObject({ ok: false });
+  expect(await gradeSingle({ id: "bio-0001" }, {})).toMatchObject({ ok: false });
+});
+
+test("1問ずつ：正解を送ると正解（満点）、何も答えないと不正解。どちらも解説が届く", async () => {
+  const blank = await gradeSingle("bio-0001", {});
+  if (!blank.ok) throw new Error("採点できません");
+  expect(blank.correct).toBe(false);
+  expect(blank.graded.parts[0].expl.length).toBeGreaterThan(0);
+  const answers: Record<string, number> = {};
+  for (const p of blank.graded.parts) p.answer.forEach((a, i) => (answers[`bio-0001:${p.no}:${i + 1}`] = a));
+  const full = await gradeSingle("bio-0001", answers);
+  expect(full).toMatchObject({ ok: true, correct: true });
 });

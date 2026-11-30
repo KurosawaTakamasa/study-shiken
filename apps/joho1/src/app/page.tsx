@@ -61,12 +61,17 @@ export default function Home() {
         title={APP_NAME}
         description="大学入学共通テスト「情報Ⅰ」の対策を、本番と同じ60分・100点の模擬試験と、論点ごとの短い練習でできます。"
       >
-        <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+        {/* sm:flex-wrap ＝ ボタンが横に入りきらないときは折り返す（2026-11-30 に「1問ずつ解く」を足して4つになったため） */}
+        <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <LinkButton href="/mock" size="lg">
             模擬試験を解く
           </LinkButton>
           <LinkButton href="/practice" variant="secondary" size="lg">
             論点ごとに練習する
+          </LinkButton>
+          {/* 1問ずつ解いて、すぐに正解と解説を見る（/single。2026-11-30） */}
+          <LinkButton href="/single" variant="secondary" size="lg">
+            1問ずつ解く
           </LinkButton>
           <LinkButton href="/words" variant="secondary" size="lg">
             用語を覚える

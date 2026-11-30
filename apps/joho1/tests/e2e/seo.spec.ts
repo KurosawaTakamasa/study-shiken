@@ -6,7 +6,7 @@
      題名（ほかのページと重ならない・幅の上限以内）・説明（重ならない・120字以内）・正規の URL（本番の URL で、そのページ自身）・
      og:title・og:description・og:url・og:image・twitter:card、見出し h1 が1つ、構造化データが JSON として読める、noindex でない
   2. どのページの中のリンク（/ から始まるもの）も、sitemap.xml にあるページか、記録のページを指す（リンク切れがない）
-  3. 人ごとのページ（記録・オフライン）は noindex で、sitemap.xml に載っていない
+  3. 人ごとのページ（記録・オフライン）と操作の画面（1問ずつ）は noindex で、sitemap.xml に載っていない
   4. 知らない URL・知らない回・知らない用語・知らない論点は、本当に 404（HTTP の番号）を返す
      （200 のまま「見つかりません」と出す「ソフト 404」にしない。src/app/sets/[setId]/page.tsx の先頭の説明）
   5. robots.txt が sitemap.xml の場所を伝え、SNS のカードの画像が 200 で返る
@@ -25,7 +25,7 @@ const ORIGIN = "https://joho1.study-shiken.com";
 /** 検索結果の題名の幅の上限（src/lib/seo.ts の SEARCH_TITLE_MAX_WIDTH と同じ） */
 const TITLE_MAX_WIDTH = 33;
 /** 人ごとのページ・検索に出さないページ（検索に載せない。sitemap.xml にも載せない） */
-const PRIVATE_PATHS = ["/record", "/offline"];
+const PRIVATE_PATHS = ["/record", "/offline", "/single"]; // /single は条件を選んで解く操作の画面（2026-11-30）
 /** 検索エンジンのロボットの名前（ファイル先頭の説明） */
 const BOT_UA = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
 /** 一度に読むページの数（開発サーバーでも時間内に終わるよう、少しずつまとめて読む） */

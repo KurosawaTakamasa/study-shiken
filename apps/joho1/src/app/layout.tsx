@@ -55,6 +55,7 @@ export const viewport: Viewport = {
 const NAV = [
   { href: "/mock", label: "模擬試験" },
   { href: "/practice", label: "論点の練習" },
+  { href: "/single", label: "1問ずつ" }, // 1問ずつ解いて、すぐに正解と解説を見る（2026-11-30）
   { href: "/words", label: "用語" }, // 用語を覚える（2026-11-29）
   { href: "/articles", label: "記事" },
   { href: "/record", label: "記録" }, // この端末に残っている記録（localStorage）

@@ -12,33 +12,18 @@
   "use client" にしているのは、解説の開け閉め（状態）を持つためです。
 */
 
-import Link from "next/link";
 import { useState } from "react";
 
-import type { GradedItem, GradedSet } from "@study-shiken/joho1-core/grading";
+import type { GradedSet } from "@study-shiken/joho1-core/grading";
 import { questionLabels, type SetSection } from "@study-shiken/joho1-core/sets";
 import { areaName } from "@study-shiken/joho1-core/topics";
-import { markLabel, type PublicQuestion } from "@study-shiken/joho1-core/types";
+import type { PublicQuestion } from "@study-shiken/joho1-core/types";
 
-import { ExplanationView } from "@/components/ExplanationView";
+import { GradedDetail } from "@/components/GradedDetail";
 import { LOCAL_NOTE } from "@/components/GuestRecordList";
 import { QuestionView } from "@/components/question/QuestionView";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-
-/**
- * 採点の単位の、答え方の注記（完答・順不同・部分点）。
- *
- * @param item 採点の単位の結果
- * @param hasChoice 解答群の空欄が入っているか（数値の桁は、全部の桁が合うのが当たり前なので「完答」と書かない）
- */
-function itemNote(item: GradedItem, hasChoice: boolean): string {
-  const notes: string[] = [];
-  if (item.order === "any") notes.push("順不同");
-  if (item.scoring === "each") notes.push("部分点あり");
-  else if (item.blanks.length > 1 && hasChoice) notes.push("完答");
-  return notes.length > 0 ? `（${notes.join("・")}）` : "";
-}
 
 /**
  * 点数のバー（数字は横の文字で読み上げられるので、バーは読み上げない）。
@@ -182,7 +167,6 @@ export function ResultView({
             const q = byId.get(g.id);
             if (!q) return null;
             const isOpen = open.has(g.id);
-            const typeOf = new Map(q.blanks.map((b) => [b.id, b.type]));
             return (
               <li key={g.id}>
                 <Card data-testid="result-question">
@@ -198,93 +182,15 @@ export function ResultView({
                     </Button>
                   </div>
                   <div id={`expl-${g.id}`} hidden={!isOpen} className="mt-3 space-y-4 text-sm">
-                    {/* 空欄ごとの正誤。正誤は色だけでなく「◯」「×」と文字でも示す */}
-                    <div className="overflow-x-auto">
-                      <table className="w-full border-collapse text-left">
-                        <thead>
-                          <tr>
-                            {["空欄", "正解", "あなたの解答", "得点"].map((h) => (
-                              <th key={h} scope="col" className="border border-line bg-bg px-2 py-1 whitespace-nowrap">
-                                {h}
-                              </th>
-                            ))}
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {g.items.map((item) => {
-                            const hasChoice = item.blanks.some((b) => typeOf.get(b) === "choice");
-                            const fmt = (vals: (string | null)[]) =>
-                              vals.map((v, i) => markLabel(typeOf.get(item.blanks[i]) ?? "choice", v)).join(item.order === "any" ? "・" : "");
-                            return (
-                              <tr key={item.blanks.join("")}>
-                                <td className="border border-line px-2 py-1 font-bold whitespace-nowrap">
-                                  {item.blanks.join(item.order === "any" || hasChoice ? "・" : "")}
-                                  <span className="font-normal text-sub">{itemNote(item, hasChoice)}</span>
-                                </td>
-                                <td className="border border-line px-2 py-1 font-bold text-ok">{fmt(item.answer)}</td>
-                                <td className="border border-line px-2 py-1">
-                                  <span className={item.correct ? "text-ok" : "text-ng"}>{item.correct ? "◯ " : "× "}</span>
-                                  {fmt(item.selected)}
-                                </td>
-                                <td className="border border-line px-2 py-1 tabular-nums whitespace-nowrap">
-                                  {item.earned} / {item.points}
-                                </td>
-                              </tr>
-                            );
-                          })}
-                        </tbody>
-                      </table>
-                    </div>
-                    {Object.keys(g.blankNotes).length > 0 && (
-                      <ul className="space-y-1">
-                        {Object.entries(g.blankNotes).map(([b, note]) => (
-                          <li key={b}>
-                            <span className="font-bold">{b}：</span>
-                            {note}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    <ExplanationView expl={g.expl} />
-                    {/* 関係する用語（この問題の論点の用語。まちがえた問題の用語を、そのまま覚えに行けるように） */}
-                    {(relatedWords[g.id] ?? []).length > 0 && (
-                      <div data-testid="result-related-words">
-                        <p className="mb-1 font-bold">関係する用語</p>
-                        <ul className="flex flex-wrap gap-2">
-                          {relatedWords[g.id].map((w) => (
-                            <li key={w.slug}>
-                              <Link
-                                href={`/words/${w.slug}`}
-                                className="inline-flex min-h-11 items-center rounded-md border border-line bg-paper px-3 font-bold text-navy hover:border-navy"
-                              >
-                                {w.term}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                    <details className="rounded-md border border-line p-3">
-                      <summary className="min-h-11 cursor-pointer font-bold text-navy">問題文をもう一度見る</summary>
-                      <div className="mt-3">
-                        <QuestionView question={q} />
-                      </div>
-                    </details>
-                    {g.sources.length > 0 && (
-                      <div className="text-xs text-sub">
-                        <p className="font-bold">出典（内容を確かめた資料）</p>
-                        <ul className="mt-1 list-disc space-y-1 pl-5">
-                          {g.sources.map((s) => (
-                            <li key={s.url + s.title}>
-                              <a href={s.url} className="underline underline-offset-4 hover:no-underline" rel="noopener noreferrer" target="_blank">
-                                {s.title}
-                              </a>
-                              （{s.checked} 確認）
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
+                    {/* 空欄ごとの正誤・解説・関係する用語・出典（src/components/GradedDetail.tsx。1問ずつの画面と同じ部品） */}
+                    <GradedDetail graded={g} question={q} relatedWords={relatedWords[g.id] ?? []}>
+                      <details className="rounded-md border border-line p-3">
+                        <summary className="min-h-11 cursor-pointer font-bold text-navy">問題文をもう一度見る</summary>
+                        <div className="mt-3">
+                          <QuestionView question={q} />
+                        </div>
+                      </details>
+                    </GradedDetail>
                   </div>
                 </Card>
               </li>

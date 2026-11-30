@@ -18,7 +18,7 @@ const CONTENT = path.join(import.meta.dirname, "..", "..", "content");
 */
 vi.mock("server-only", () => ({}));
 
-const { startExam, submitExam } = await import("./actions");
+const { gradeSingle, getSingleQuestions, startExam, submitExam } = await import("./actions");
 
 describe("サーバーアクション", () => {
   it("模擬試験 第1回は始められ、返る問題に正解・解説が入っていない", async () => {
@@ -73,5 +73,47 @@ describe("サーバーアクション", () => {
     expect(full).toMatchObject({ ok: true, earned: 100, points: 100 });
     const empty = await submitExam("j1-mock-01", "not an object");
     expect(empty).toMatchObject({ ok: true, earned: 0 });
+  });
+});
+
+describe("1問ずつのモードのサーバーアクション（2026-11-30）", () => {
+  /** key のファイルから、その問題の正解の解答を組み立てる */
+  function correctAnswers(id: string): Record<string, string> {
+    const key = JSON.parse(fs.readFileSync(path.join(CONTENT, "questions", "key", `${id}.json`), "utf8")) as {
+      items: { blanks: string[]; answer: string[] }[];
+    };
+    const out: Record<string, string> = {};
+    for (const item of key.items) item.blanks.forEach((b, n) => (out[b] = item.answer[n]));
+    return out;
+  }
+
+  it("問題文だけが返り、正解・解説・状態は入っていない", async () => {
+    const r = await getSingleQuestions(["j1-0001", "j1-0002"]);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.questions.map((q) => q.id)).toEqual(["j1-0001", "j1-0002"]);
+    const text = JSON.stringify(r);
+    expect(text).not.toContain('"answer"');
+    expect(text).not.toContain('"expl"');
+    expect(text).not.toContain('"blankNotes"');
+    expect(text).not.toContain('"status"');
+  });
+
+  it("知らない ID・形の違う値・多すぎる数は断る", async () => {
+    expect(await getSingleQuestions(["../../etc/passwd"])).toMatchObject({ ok: false });
+    expect(await getSingleQuestions("j1-0001")).toMatchObject({ ok: false });
+    expect(await getSingleQuestions([])).toMatchObject({ ok: false });
+    expect(await getSingleQuestions(Array.from({ length: 11 }, () => "j1-0001"))).toMatchObject({ ok: false });
+    expect(await gradeSingle("j1-9999", {})).toMatchObject({ ok: false });
+    expect(await gradeSingle({ id: "j1-0001" }, {})).toMatchObject({ ok: false });
+  });
+
+  it("正解をすべてマークすると正解。マークなし・おかしな値は不正解で、どちらも解説が届く", async () => {
+    const ok = await gradeSingle("j1-0001", correctAnswers("j1-0001"));
+    expect(ok).toMatchObject({ ok: true, correct: true });
+    if (ok.ok) expect(ok.graded.earned).toBe(ok.graded.points);
+    const ng = await gradeSingle("j1-0001", { ア: "99", イ: 1 });
+    expect(ng).toMatchObject({ ok: true, correct: false });
+    if (ng.ok) expect(ng.graded.expl.length).toBeGreaterThan(0);
   });
 });

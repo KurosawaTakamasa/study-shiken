@@ -23,8 +23,10 @@ import "server-only";
 import fs from "node:fs";
 import path from "node:path";
 
-import { visibleSets, type BioSet } from "@study-shiken/bio-core/sets";
+import type { FieldId } from "@study-shiken/bio-core/fields";
+import { isPublishable, visibleSets, type BioSet } from "@study-shiken/bio-core/sets";
 import type { QuestionBody, QuestionKey } from "@study-shiken/bio-core/types";
+import type { CatalogItem } from "@study-shiken/single-core/stats";
 
 import { INDEXABLE } from "@/lib/brand";
 
@@ -80,4 +82,36 @@ export function loadBody(id: string): QuestionBody {
 export function loadKey(id: string): QuestionKey {
   assertId(id);
   return JSON.parse(fs.readFileSync(path.join(QUESTIONS_DIR, "key", `${id}.json`), "utf8")) as QuestionKey;
+}
+
+/**
+ * 1問ずつのモードで出してよい問題の一覧（ID・分野・テーマ。正解は入らない。2026-11-30）。
+ *
+ * 出してよいのは、状態が reviewed・published で（sets.ts の isPublishable）、key に出題から外す印（exclude）のない問題だけです
+ * （CLAUDE.md の「絶対に守るルール」6）。1問ずつのモードは、公開のスイッチに関係なく、確認の済んだ問題だけを出します。
+ * 一覧は、1問ずつの画面（どの問題から出すかを決める）と、記録のページ（テーマ・分野・総数を出す）に渡します。
+ * 題には body の topic（テーマ。正解が分かる書き方はしない決まり）を使います。
+ *
+ * @returns 出してよい問題（ID の順）
+ */
+export function loadSingleCatalog(): CatalogItem<FieldId>[] {
+  const dir = path.join(QUESTIONS_DIR, "body");
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => /^bio-\d{4}\.json$/.test(f))
+    .map((f) => loadBody(f.replace(/\.json$/, "")))
+    .filter((b) => isPublishable(b.status) && !loadKey(b.id).exclude)
+    .map((b) => ({ id: b.id, group: b.field, title: b.topic }))
+    .sort((a, b) => a.id.localeCompare(b.id));
+}
+
+/**
+ * 1問ずつのモードで出してよい問題か（画面から届いた ID を信用せず、一覧の中にあるかで確かめる）。
+ *
+ * @param id 届いた値
+ * @returns 出してよい問題の ID なら true
+ */
+export function isSingleQuestion(id: unknown): id is string {
+  return typeof id === "string" && loadSingleCatalog().some((c) => c.id === id);
 }

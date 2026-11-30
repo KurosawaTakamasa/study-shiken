@@ -1,0 +1,20 @@
+{
+  "name": "@study-shiken/single-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ログインのないアプリ（情報Ⅰ・生物）の「1問ずつ」の共通のしくみ：端末の中（localStorage）の記録の形と読み書き、出し方（おすすめ順・ランダム・未解答だけ・間違えただけ）の並べ方、記録のページの集計。2026-11-30 開発者の依頼「1問ずつ解いたものもマイページで正答率や間違った問題をもう一度解く」",
+  "//": "type: module は、ほかの core のパッケージと同じく、ESM のスクリプト（tsx）からも読めるようにするため",
+  "type": "module",
+  "exports": {
+    "./orders": "./src/orders.ts",
+    "./record": "./src/record.ts",
+    "./stats": "./src/stats.ts",
+    "./store": "./src/store.ts"
+  },
+  "peerDependencies": {
+    "react": "*"
+  },
+  "scripts": {
+    "test": "vitest run"
+  }
+}

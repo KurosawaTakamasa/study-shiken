@@ -87,7 +87,7 @@ function MarkRow({ number, count, value, onChange }: { number: number; count: nu
 }
 
 /**
- * 小問1つ（文・解答群・マークの欄）。
+ * 小問1つ（文・解答群・マークの欄）。1問ずつの画面（src/components/single/SingleView.tsx）でも使う（2026-11-30）。
  *
  * @param props.q 問題
  * @param props.part 小問
@@ -95,7 +95,7 @@ function MarkRow({ number, count, value, onChange }: { number: number; count: nu
  * @param props.answers 今の解答
  * @param props.onPick 選んだとき
  */
-function PartView({
+export function PartView({
   q,
   part,
   numbers,

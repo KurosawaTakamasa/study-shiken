@@ -60,14 +60,14 @@ function ScoreBars<K>({ rows, name }: { rows: ScoreRow<K>[]; name: (k: K) => str
 const sym = (v: number | null) => (v === null ? "未解答" : choiceSymbol(v));
 
 /**
- * 小問1つの答え合わせと解説。
+ * 小問1つの答え合わせと解説。1問ずつの画面（src/components/single/SingleView.tsx）でも使う（2026-11-30）。
  *
  * @param props.part 小問（問題文）
  * @param props.graded 小問の採点の結果
  * @param props.numbers 解答番号の通し番号の一覧
  * @param props.questionId 問題の ID
  */
-function PartResult({
+export function PartResult({
   part,
   graded,
   numbers,

@@ -511,3 +511,17 @@ AWS AI の解説の部品（`packages/aif-core/src/explanation.ts`：p・h・ul�
 - Lighthouse（モバイル、SEO・Performance）：SEO は前も後も9ページすべて 100。Performance は前 84〜96 → 後 95〜99（回のページ 84 → 99〈CLS 0.149 → 0〉、`/words` 94 → 95〈CLS 0.060 → 0〉、用語のページ 94 → 98〈図を preload〉）。Accessibility・Best Practices は前も後も 100。
 - 残り：知らない ID の URL（例 `/sets/nope`）は、中身は 404 の画面で noindex が付くが、HTTP の状態は 200（Cache Components の動的ルートは、外枠を先に返すため。`dynamicParams` は Cache Components では使えない）。
 
+
+---
+
+## 17. 1問ずつのモードと、記録のページの「1問ずつの記録」（2026-11-30 開発者の依頼）
+
+依頼：「１問ずつ解いたものもマイページで正答率や間違った問題をもう一度解くなどの機能をつける。これは基本情報でも AWS でもその他の問題でも全て共通でいきます。」
+決定（同日）：**端末の中に記録**（ログインなしのまま。記録はその端末のブラウザの localStorage だけ）。
+作りは情報Ⅰと同じ（12-joho1.md 13-4）。記録の形・読み書き・出し方の並べ方・集計は、共通のパッケージ `packages/single-core` を使う。
+
+- `/single`（`src/app/single/page.tsx`・`src/components/single/SingleView.tsx`）：範囲＝分野1〜6（URL の `?field=` でも選べる）と出し方（おすすめ順・ランダム・未解答だけ・間違えた問題だけ）を選んで開始。1問＝中問1つ（リード文＋小問）。「解答する」で、その中問の分だけ正誤・正解・解説（回の結果と同じ部品 `PartResult`）とレクチャーの用語へのリンク。ヘッダーとトップに「1問ずつ」。noindex で sitemap.xml に載せない。
+- サーバーアクション：`getSingleQuestions(ids)`（問題文だけ。10問まで）・`gradeSingle(id, answers)`（回と同じ `gradeSet` でその1問を採点）。届いた ID が「出してよい問題」（`loadSingleCatalog`：reviewed・published で exclude なし）にあるかを確かめる。
+- `/history` の「1問ずつの記録」（`src/components/single/SingleRecordSection.tsx`）：4サイト共通の形（解いた数・正解の数・正答率・「◯問中 ◯問を解いた」、分野別の正答率、間違えた問題〈テーマ・分野・最後に解いた日〉、「間違えた問題を解き直す」「まだ解いていない問題を解く」、記録がないときの案内）。
+- 決めたこと：localStorage のキーは `study-shiken-bio-single-v1`（問題の ID・正解したか・解いた日時だけ。2000件まで）。**すべての小問が満点のときだけ「正解」**として記録する。記録するのは1問ずつの解答だけ。間違えた問題の題には body の `topic`（テーマ）を使う。
+- 確かめたこと：単体テスト 93本（single-core 14本・サーバーアクション 3本を足した）。E2E `tests/e2e/single.spec.ts`（3本）と `bio.spec.ts`・`seo.spec.ts`（`/single` を noindex のページに足した）が通る。`bundle.test.ts`（ビルドの出力に解説の文がない）も通り、`/single`・`/history` の HTML にも解説の文がないことを調べた。

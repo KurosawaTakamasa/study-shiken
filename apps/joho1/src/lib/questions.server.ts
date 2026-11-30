@@ -25,7 +25,9 @@ import path from "node:path";
 
 import type { GradableQuestion } from "@study-shiken/joho1-core/grading";
 import { setQuestionIds, type Joho1Set } from "@study-shiken/joho1-core/sets";
-import { toPublic, type PublicQuestion, type QuestionBody, type QuestionKey } from "@study-shiken/joho1-core/types";
+import type { AreaId } from "@study-shiken/joho1-core/topics";
+import { PUBLISHABLE, toPublic, type PublicQuestion, type QuestionBody, type QuestionKey } from "@study-shiken/joho1-core/types";
+import type { CatalogItem } from "@study-shiken/single-core/stats";
 
 import { SITE_PUBLIC } from "@/lib/brand";
 
@@ -101,10 +103,50 @@ export function loadPublicQuestions(set: Joho1Set): PublicQuestion[] {
  * @returns 採点に使う問題の並び
  */
 export function loadGradable(set: Joho1Set): GradableQuestion[] {
-  return setQuestionIds(set).map((id) => {
-    const body = loadBody(id);
-    const groupSizes: Record<string, number> = {};
-    for (const b of body.blocks) if (b.t === "group") groupSizes[b.id] = b.choices.length;
-    return { id, area: body.area, points: body.points, blanks: body.blanks, groupSizes, key: loadKey(id) };
-  });
+  return setQuestionIds(set).map(loadGradableOne);
+}
+
+/**
+ * 1問を、採点に使う形で読む（正解・解説が入る。サーバーの中だけで使う。回の採点と1問ずつの採点で共通）。
+ *
+ * @param id 問題の ID（j1-0001 の形）
+ * @returns 採点に使う問題
+ */
+export function loadGradableOne(id: string): GradableQuestion {
+  const body = loadBody(id);
+  const groupSizes: Record<string, number> = {};
+  for (const b of body.blocks) if (b.t === "group") groupSizes[b.id] = b.choices.length;
+  return { id, area: body.area, points: body.points, blanks: body.blanks, groupSizes, key: loadKey(id) };
+}
+
+/**
+ * 1問ずつのモードで出してよい問題の一覧（ID・分野・題。正解は入らない。2026-11-30）。
+ *
+ * 出してよいのは、状態が reviewed・published で、key に出題から外す印（exclude）のない問題だけです
+ * （CLAUDE.md の「絶対に守るルール」6）。回（sets.json）と違い、見本の回のような「確認前でも出す」扱いはしません。
+ * 1問ずつのモードは、公開の前後に関係なく、だれでも開けるページだからです。
+ * 一覧は、1問ずつの画面（どの問題から出すかを決める）と、記録のページ（題・分野・総数を出す）に渡します。
+ *
+ * @returns 出してよい問題（ID の順）
+ */
+export function loadSingleCatalog(): CatalogItem<AreaId>[] {
+  const dir = path.join(QUESTIONS_DIR, "body");
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => /^j1-\d{4}\.json$/.test(f))
+    .map((f) => loadBody(f.replace(/\.json$/, "")))
+    .filter((b) => PUBLISHABLE.includes(b.status) && !loadKey(b.id).exclude)
+    .map((b) => ({ id: b.id, group: b.area, title: b.title }))
+    .sort((a, b) => a.id.localeCompare(b.id));
+}
+
+/**
+ * 1問ずつのモードで出してよい問題か（画面から届いた ID を信用せず、一覧の中にあるかで確かめる）。
+ *
+ * @param id 届いた値
+ * @returns 出してよい問題の ID なら true
+ */
+export function isSingleQuestion(id: unknown): id is string {
+  return typeof id === "string" && loadSingleCatalog().some((c) => c.id === id);
 }
