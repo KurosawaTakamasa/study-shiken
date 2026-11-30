@@ -343,7 +343,12 @@ export async function listHistory(sub: string): Promise<HistoryRow[]> {
         IndexName: HISTORY_BY_USER_INDEX,
         KeyConditionExpression: "userId = :sub",
         ExpressionAttributeValues: { ":sub": sub },
-        ProjectionExpression: "id, questionId, correct, answeredAt, overcome",
+        /*
+          mode は、マイページの「1問ずつの記録」（getMyStats。2026-11-30）で、1問ずつの解答だけを数えるために読む。
+          MODE は DynamoDB の予約語なので、#mode と別名で書く（予約語をそのまま書くとエラーになる）
+        */
+        ProjectionExpression: "id, questionId, correct, answeredAt, overcome, #mode",
+        ExpressionAttributeNames: { "#mode": "mode" },
         ExclusiveStartKey: startKey,
       }),
     );

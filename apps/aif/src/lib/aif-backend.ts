@@ -23,7 +23,7 @@
 */
 
 import type { AnswerMap, GradedItem, GradedSet } from "@study-shiken/aif-core/grading";
-import type { AifMyStats } from "@study-shiken/aif-core/my-stats";
+import type { AifMyStats, AifSingleStats } from "@study-shiken/aif-core/my-stats";
 import type { Label, PublicQuestion } from "@study-shiken/aif-core/types";
 import type { SingleOrder } from "@study-shiken/aif-core/single";
 import { generateClient } from "aws-amplify/data";
@@ -63,9 +63,10 @@ export type StartedSession = {
 /** 提出したときに返るもの（採点の結果に、受験の ID などが付く） */
 export type SubmittedAttempt = GradedSet & { attemptId: string; late: boolean; durationSec: number };
 
-/** マイページの成績（連続学習日数つき） */
+/** マイページの成績（連続学習日数と、1問ずつの記録つき。single は 2026-11-30） */
 export type MyStatsWithStreak = AifMyStats & {
   streak: { current: number; longest: number; studiedToday: boolean; ifStudyToday: number };
+  single: AifSingleStats;
 };
 
 /**

@@ -49,6 +49,23 @@ export function parseOrder(raw: unknown): SingleOrder | null {
 }
 
 /**
+ * URL のクエリ（"?order=wrong" など）から、1問ずつのモードで最初に選んでおく出し方を読む（2026-11-30）。
+ *
+ * マイページの「1問ずつの記録」のボタン（「間違えた問題を解き直す」→ /single?order=wrong、
+ * 「まだ解いていない問題を解く」→ /single?order=unanswered）から開いたときに使います。
+ * クエリはだれでも書き換えられる文字なので、知らない値は使わずに「おすすめ順」にします
+ * （選んでおくだけで、どの問題を返すかは、これまでどおりサーバー（getAifSingle）が決める）。
+ *
+ * @param search location.search の文字（"?" から始まる。空でもよい）
+ * @returns 出し方（知らない値・指定なしなら "recommended"）
+ */
+export function parseOrderQuery(search: string): SingleOrder {
+  // URLSearchParams ＝ ブラウザにも Node.js にもある、クエリを読むための道具
+  const raw = new URLSearchParams(search).get("order");
+  return SINGLE_ORDERS.find((o) => o.id === raw)?.id ?? "recommended";
+}
+
+/**
  * 並びを、でたらめな順に並べかえた新しい並びを返す（フィッシャー–イェーツのシャッフル）。
  *
  * 後ろから1つずつ、「まだ決まっていない部分のどれか」と入れかえていく方法で、どの並びも同じ確率で出ます。
@@ -67,8 +84,12 @@ export function shuffle<T>(list: readonly T[], random: () => number): T[] {
   return out;
 }
 
-/** 解答の記録（集計に使う項目だけ） */
-export type HistoryRow = { questionId: string; correct: boolean; answeredAt: string };
+/**
+ * 解答の記録（集計に使う項目だけ）。
+ * mode（"mock"・"practice"・"single"）は、マイページの「1問ずつの記録」（my-stats.ts の summarizeSingleStats。2026-11-30）で使う。
+ * 出す順番の計算（pickSingle）では使わない（どのモードで解いた記録も「最後に解いたとき」として扱うため）。
+ */
+export type HistoryRow = { questionId: string; correct: boolean; answeredAt: string; mode?: string | null };
 
 /** 問題ごとの「最後に解いたとき」の記録 */
 export type LastResult = { correct: boolean; answeredAt: string };

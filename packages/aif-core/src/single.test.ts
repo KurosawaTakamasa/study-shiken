@@ -1,7 +1,7 @@
 /* 1問ずつのモードの出す順番（single.ts）の単体テスト */
 import { describe, expect, it } from "vitest";
 
-import { lastResults, parseOrder, pickSingle, shuffle, summarizeSingle } from "./single";
+import { lastResults, parseOrder, parseOrderQuery, pickSingle, shuffle, summarizeSingle } from "./single";
 
 const pool = [
   { id: "q1", domain: 1 as const },
@@ -75,5 +75,18 @@ describe("summarizeSingle（終了したときの結果。2026-11-29）", () => 
   });
   it("1問も解いていなければ、正答率は null", () => {
     expect(summarizeSingle([])).toEqual({ answered: 0, correct: 0, rate: null });
+  });
+});
+
+describe("parseOrderQuery（URL の ?order= から出し方を読む。2026-11-30）", () => {
+  it("知っている出し方を読む", () => {
+    expect(parseOrderQuery("?order=wrong")).toBe("wrong");
+    expect(parseOrderQuery("?order=unanswered")).toBe("unanswered");
+    expect(parseOrderQuery("order=random")).toBe("random"); // 先頭の ? がなくても読める
+  });
+  it("指定なし・知らない値は、おすすめ順", () => {
+    expect(parseOrderQuery("")).toBe("recommended");
+    expect(parseOrderQuery("?order=xxx")).toBe("recommended");
+    expect(parseOrderQuery("?order=toString")).toBe("recommended");
   });
 });

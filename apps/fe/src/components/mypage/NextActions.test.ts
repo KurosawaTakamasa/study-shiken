@@ -45,7 +45,9 @@ function wrong(questionId: string, overcome: boolean): WrongQuestion {
 
 /** 空の成績に、上書きしたい項目だけを足す */
 function stats(over: Partial<MyStats>): MyStats {
-  return { attempts: [], mockTrend: [], bySubCategory: [], byDifficulty: [], wrong: [], answeredCount: 0, ...over };
+  // single（1問ずつの記録。2026-11-30）は「次にやること」では使わないので、空の記録を入れておく
+  const single = { answered: 0, correct: 0, rate: null, solvedCount: 0, poolTotal: 0, bySubCategory: [], wrong: [] };
+  return { attempts: [], mockTrend: [], bySubCategory: [], byDifficulty: [], wrong: [], answeredCount: 0, single, ...over };
 }
 
 describe("nextActions", () => {

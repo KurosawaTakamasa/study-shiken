@@ -57,6 +57,7 @@ export function WeaknessTable({ bySubCategory, byDifficulty }: Pick<MyStats, "by
 
 /**
  * 1つの表（見出し＋成績の行の並び）。
+ * マイページの「1問ずつの記録」（SingleRecordSection。2026-11-30）でも、同じ見た目と「苦手」の印で使うので、export している。
  * <K extends string> は「ジェネリクス」… 型を引数のように受け取るしくみです。
  * 細かい分野（"array" など）と難易度（"1" など）のどちらの成績にも、同じ部品を使えるようにしています。
  *
@@ -64,7 +65,7 @@ export function WeaknessTable({ bySubCategory, byDifficulty }: Pick<MyStats, "by
  * @param props.stats 成績の一覧（この順に表示する）
  * @param props.label key を画面に出す名前に変える関数
  */
-function StatList<K extends string>({
+export function StatList<K extends string>({
   title,
   stats,
   label,

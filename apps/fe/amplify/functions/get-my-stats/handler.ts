@@ -11,6 +11,7 @@
     byDifficulty  … 難易度別の正答率（苦手な順）
     wrong         … 間違えた問題の一覧
     answeredCount … これまでに解いた問題の数（のべ）
+    single        … 1問ずつの記録（1問ずつモードの解答だけの集計。2026-11-30 開発者の依頼。shared/single-stats.ts）
 
   ■ だれにでも全部を返す
     2026-11-16 に有料プランをやめたので、ログインしている人には全部の項目を返します。
@@ -26,6 +27,7 @@ import type { ScanCommandOutput } from "@aws-sdk/lib-dynamodb";
 import { ScanCommand } from "@aws-sdk/lib-dynamodb";
 
 import { tallyAnswers, wrongQuestions } from "../../../shared/my-stats";
+import { summarizeSingleStats } from "../../../shared/single-stats";
 import type { QuestionMeta } from "../../../shared/single-mode";
 import type { AttemptRow, MyStats } from "../../../shared/types/mypage";
 import type { Schema } from "../../data/resource";
@@ -50,6 +52,8 @@ export const handler: Schema["getMyStats"]["functionHandler"] = async (event) =>
     byDifficulty,
     wrong: wrongQuestions(history, metas),
     answeredCount: history.length,
+    // 1問ずつの記録。同じ解答の記録（本人の分だけ）から、mode が "single" の行だけを数える。新しく DB を読む必要はない
+    single: summarizeSingleStats(history, metas),
   };
   return stats;
 };

@@ -191,6 +191,59 @@ test("ログインした利用者：「次にやること」が概要の下に�
   await expect(page.getByLabel("分野", { exact: true })).toHaveValue("algorithm");
 });
 
+/**
+ * 1問ずつモードで、少なくとも1問は間違えるまで解く（2026-11-30）。答えはいつも「ア」なので、どれかで不正解になる。
+ * 最大10問まで解いて、間違えた問題があればそこで終える。
+ *
+ * @returns 解いた数
+ */
+async function solveSingleUntilWrong(page: Page): Promise<number> {
+  await page.goto("/single");
+  await page.getByRole("button", { name: "開始する" }).click();
+  for (let i = 1; i <= 10; i++) {
+    await page.getByRole("button", { name: "ア", exact: true }).click();
+    await page.getByRole("button", { name: "解答する" }).click();
+    const verdict = page.getByTestId("single-verdict");
+    await expect(verdict).toBeVisible();
+    if ((await verdict.textContent())?.includes("不正解") || i === 10) return i;
+    await page.getByRole("button", { name: "次の問題へ" }).click();
+  }
+  return 10;
+}
+
+/*
+  1問ずつの記録（2026-11-30 開発者の依頼。docs/spec/10-multi-exam.md 9-17）
+    ・1問ずつで解くと、マイページの「1問ずつの記録」に、解いた数・正答率・「◯問中」と、間違えた問題が出る
+    ・「間違えた問題を解き直す」で、1問ずつモードの「はじめ」の画面が、出し方「前回間違えた問題だけ」を選んだ状態で開く
+      （開いただけでは問題を読み込まない）
+*/
+test("ログインした利用者：1問ずつで解くと「1問ずつの記録」に出て、「間違えた問題を解き直す」で出し方が選ばれた状態になる", async ({
+  page,
+}) => {
+  await login(page, member, "/mypage");
+  await solveSingleUntilWrong(page);
+  await page.goto("/mypage");
+
+  const record = page.getByTestId("single-record");
+  await expect(record).toBeVisible();
+  await expect(page.getByRole("heading", { name: "1問ずつの記録" })).toBeVisible();
+  await expect(record.getByTestId("single-record-answered")).toHaveText(/^\d+問$/);
+  await expect(record.getByTestId("single-record-rate")).toHaveText(/^\d+%$/);
+  await expect(record).toContainText(/全\d+問のうち/);
+  await expect(record.getByTestId("single-record-wrong-list").getByRole("listitem").first()).toContainText("最後に解いた日");
+
+  await record.getByTestId("single-record-retry").click();
+  await expect(page).toHaveURL(/\/single\?order=wrong$/);
+  // はじめの画面のまま、出し方「前回間違えた問題だけ」が選ばれている（まだ問題は出ていない）
+  const order = page.getByRole("group", { name: "出し方" });
+  await expect(order.getByRole("radio", { name: "前回間違えた問題だけ", exact: true })).toBeChecked();
+  await expect(page.getByRole("button", { name: "開始する" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "解答する" })).toHaveCount(0);
+  // 開始すると、問題が出る（前回間違えた問題がある）
+  await page.getByRole("button", { name: "開始する" }).click();
+  await expect(page.getByRole("button", { name: "解答する" })).toBeVisible();
+});
+
 test.describe("スマホ幅（375px）", () => {
   test.use({ viewport: { width: 375, height: 740 } });
 
@@ -201,6 +254,8 @@ test.describe("スマホ幅（375px）", () => {
 
     await login(page, member, "/mypage");
     await expect(page.getByRole("heading", { name: /間違えた問題/ }).first()).toBeVisible();
+    // 1問ずつの記録（2026-11-30）も、横にはみ出さない
+    await expect(page.getByTestId("single-record").or(page.getByTestId("single-record-empty"))).toBeVisible();
     await expectNoOverflow(page);
   });
 });

@@ -19,6 +19,8 @@
        - 正しい日付は保存され、本人の UserSettings で読める（他人からは読めない）
        - 形の誤り・過去の日付は断られる。null で削除できる。ゲストは呼べない
        - クライアントから UserSettings を直接作る・書き換える API はない
+    2.5 getMyStats の「1問ずつの記録」（single。2026-11-30）
+       - 1問ずつで間違えると一覧に入り、正解すると消える。受験の記録は数えない。本人の分だけ。ゲストは呼べない
     4. updateFontScale（文字の大きさの保存。M5。受験日と別の API にした理由は update-my-settings/handler.ts）
        - 80〜150 の10刻みは保存され、本人の UserSettings で読める
        - 範囲の外・10刻みでない値（75・155・85）は断られ、保存済みの値は変わらない
@@ -236,6 +238,69 @@ describe("getReview と getMyStats：ログインした利用者", () => {
 
     // 正解・解説（QuestionKey）の中身が混ざっていない
     expect(JSON.stringify(s)).not.toMatch(KEY_FIELDS);
+  });
+});
+
+// ---------------------------------------------------------------
+// getMyStats の「1問ずつの記録」（single。2026-11-30 docs/spec/10-multi-exam.md 9-17）
+// ---------------------------------------------------------------
+
+/** submitSingle を呼ぶ（エラーなら例外）。正誤だけを返す */
+async function submitOne(questionId: string, chosen: string): Promise<boolean> {
+  const res = unwrap(await client.mutations.submitSingle({ questionId, chosen }));
+  return res.correct as boolean;
+}
+
+describe("getMyStats：1問ずつの記録（single）", () => {
+  // 1問ずつで解く問題。練習 第1回の2問め（同じテストの中の受験とは関係なく、1問ずつで解いた記録だけを数えるか確かめる）
+  const Q = () => questionIdsOf(PRACTICE_SET)[1];
+
+  it("1問ずつで間違えると、のべの数と間違えた問題の一覧に入り、あとで正解すると一覧から消える。受験の記録は数えない", async () => {
+    await loginAs(member);
+    const before = (await myStats()).single;
+    expect(before.poolTotal).toBeGreaterThan(0);
+
+    // 1問ずつで、わざと間違える → のべ +1、正解の数は同じ、一覧のいちばん上（最後に解いたのが新しい順）
+    expect(await submitOne(Q(), wrongAnswerOf(Q()))).toBe(false);
+    const wrongOnce = (await myStats()).single;
+    expect(wrongOnce.answered).toBe(before.answered + 1);
+    expect(wrongOnce.correct).toBe(before.correct);
+    expect(wrongOnce.wrong[0].questionId).toBe(Q());
+    expect(wrongOnce.wrong[0]).toHaveProperty("theme");
+    expect(wrongOnce.solvedCount).toBeLessThanOrEqual(wrongOnce.poolTotal);
+
+    // 練習（受験）で解いても、1問ずつの記録の数は変わらない（受験の記録は数えない）
+    await solve(PRACTICE_SET, Array(5).fill(null), null);
+    expect((await myStats()).single.answered).toBe(wrongOnce.answered);
+
+    // 正解する → のべ +1・正解 +1、一覧から消える
+    expect(await submitOne(Q(), answerOf(Q()))).toBe(true);
+    const fixed = (await myStats()).single;
+    expect(fixed.answered).toBe(wrongOnce.answered + 1);
+    expect(fixed.correct).toBe(wrongOnce.correct + 1);
+    expect(fixed.wrong.map((w) => w.questionId)).not.toContain(Q());
+    expect(fixed.rate).toBe(Math.round((fixed.correct / fixed.answered) * 100));
+
+    // 正解・解説（QuestionKey）の中身が混ざっていない
+    expect(JSON.stringify(fixed)).not.toMatch(KEY_FIELDS);
+  });
+
+  it("本人の分だけ：ほかの人が1問ずつで解いても、自分の記録の数は変わらない", async () => {
+    await loginAs(other);
+    const before = (await myStats()).single;
+    await loginAs(member);
+    await submitOne(Q(), wrongAnswerOf(Q()));
+    await loginAs(other);
+    const after = (await myStats()).single;
+    expect(after.answered).toBe(before.answered);
+    expect(after.wrong).toEqual(before.wrong);
+  });
+
+  it("ゲスト（identityPool）は getMyStats を呼べない", async () => {
+    await signOut();
+    const res = await client.queries.getMyStats({ authMode: "identityPool" });
+    expect(res.errors?.length ?? 0).toBeGreaterThan(0);
+    expect(res.data ?? null).toBeNull();
   });
 });
 

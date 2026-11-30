@@ -196,7 +196,8 @@ const ACCESS: [typeof backend.getSet, Access][] = [
     AWS AI プラクティショナー（MX-7 後半）。問題・正解・回の組は Lambda に同梱しているので、問題のテーブルは読まない。
     基本情報の表（ExamSession・Attempt・AnswerHistory など）には触れない。
     書けるのは AWS AI の表だけで、submitAifAttempt の UserStats は連続学習日数の更新のため（試験をまたいで1つ）。
-    getAifMyStats は、受験の記録と連続学習日数を読むだけ（索引への Query は下で付ける）
+    getAifMyStats は、受験の記録と連続学習日数を読むだけ（索引への Query は下で付ける）。
+    2026-11-30 から、マイページの「1問ずつの記録」のために、本人の解答の記録（AifAnswerHistory）も読む（書かない）
   */
   [backend.startAifSession, { read: [], write: ["TABLE_AIF_SESSION"] }],
   [backend.saveAifSession, { read: [], write: ["TABLE_AIF_SESSION"] }],
@@ -204,7 +205,7 @@ const ACCESS: [typeof backend.getSet, Access][] = [
     backend.submitAifAttempt,
     { read: [], write: ["TABLE_AIF_SESSION", "TABLE_AIF_ATTEMPT", "TABLE_AIF_ANSWER_HISTORY", "TABLE_USER_STATS"] },
   ],
-  [backend.getAifMyStats, { read: ["TABLE_AIF_ATTEMPT", "TABLE_USER_STATS"], write: [] }],
+  [backend.getAifMyStats, { read: ["TABLE_AIF_ATTEMPT", "TABLE_USER_STATS", "TABLE_AIF_ANSWER_HISTORY"], write: [] }],
   /*
     AWS AI の続きから再開・見直し・1問ずつ（2026-11-29）。どれも本人の記録を読むだけ（索引への Query は下で付ける）。
     書くのは1問ずつの採点（submitAifSingle）だけで、書けるのは解答の記録と連続学習日数だけ
@@ -379,12 +380,17 @@ backend.getReview.resources.lambda.addToRolePolicy(
 );
 /*
   AWS AI のマイページ（MX-7 後半）は「本人の受験を新しい順に」を、AifAttempt の userId＋submittedAt の索引で検索する。
+  2026-11-30 から、「1問ずつの記録」のために、本人の解答の記録も AifAnswerHistory の userId の索引で検索する。
+  この2つの索引への Query だけを許可する（最小権限の原則）。
   索引の名前は、退会の一覧（shared/account-deletion.ts の USER_ID_INDEX）と同じものを使う
 */
 backend.getAifMyStats.resources.lambda.addToRolePolicy(
   new PolicyStatement({
     actions: ["dynamodb:Query"],
-    resources: [`${tables.AifAttempt.tableArn}/index/${USER_ID_INDEX.AifAttempt}`],
+    resources: [
+      `${tables.AifAttempt.tableArn}/index/${USER_ID_INDEX.AifAttempt}`,
+      `${tables.AifAnswerHistory.tableArn}/index/${USER_ID_INDEX.AifAnswerHistory}`,
+    ],
   }),
 );
 /*

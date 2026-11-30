@@ -9,6 +9,8 @@
   ■ 並び（基本情報のマイページにならう）
     1. 概要（受けた回数・連続学習日数。連続学習日数は基本情報とあわせて1つ）
     2. 次にやること（いちばん苦手な分野の練習・まだ受けていない最初の模擬試験）
+    2.5 1問ずつの記録（1問ずつのモードの解答だけの集計と、解き直しのボタン。2026-11-30。SingleRecordSection。
+        4つのサイトで同じ形。docs/spec/10-multi-exam.md 9-17）
     3. 分野別の正答率（これまでのすべての受験の合計）
     4. 受験の履歴（新しい順。最初は5回だけ、「すべて表示」で残り）。回の名前を押すと見直し（/result/[attemptId]）
     5. アカウントの設定（入口のサイトの /mypage/account へのリンク。パスワードと登録メールアドレスの変更。2026-11-29）
@@ -20,6 +22,7 @@ import type { DomainId } from "@study-shiken/aif-core/types";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { SingleRecordSection } from "@/components/mypage/SingleRecordSection";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
 import { fetchMyStats, type MyStatsWithStreak } from "@/lib/aif-backend";
@@ -176,6 +179,9 @@ export function MyPageView({ sets }: { sets: SetRef[] }) {
           )}
         </div>
       </Card>
+
+      {/* 1問ずつの記録（2026-11-30）。下の「分野別の正答率」「受験の履歴」は受験だけ、こちらは1問ずつの解答だけを数える */}
+      <SingleRecordSection single={stats.single} />
 
       <Card as="section" aria-labelledby="domain-title">
         <h2 id="domain-title" className="mb-3 text-lg font-bold text-navy">

@@ -125,6 +125,9 @@ export type HistoryRow = {
   correct: boolean;
   answeredAt: string; // ISO 形式の日時。文字の順に並べると、時刻の順になる
   overcome?: boolean | null;
+  // どのモードで解いたか（"mock"・"practice"・"single"）。マイページの「1問ずつの記録」（shared/single-stats.ts）で使う。
+  // 出す順番の計算では使わない（どのモードで解いた記録も「前回」として扱うため）
+  mode?: string | null;
 };
 
 /** 問題ごとの、その人の状況 */

@@ -15,7 +15,12 @@
     7. 続きから再開（getAifResume）：本人の、締め切り前の解答中のセッションだけが、途中の解答つきで返る（2026-11-29）
     8. 過去の受験の見直し（getAifReview）：本人の受験だけ。他人の受験は断る（2026-11-29）
     9. 1問ずつのモード（getAifSingle・submitAifSingle）：問題文だけが返り、採点すると記録が残る。まだ解いていない問題から出る（2026-11-29）
+   10. マイページの「1問ずつの記録」（getAifMyStats の single。2026-11-30）：1問ずつの解答だけを数える。
+       間違えると一覧に入り、正解すると消える。本人の分だけ。正解・解説は入らない
 */
+
+import fs from "node:fs";
+import path from "node:path";
 
 import { GetCommand, QueryCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb";
 import { Amplify } from "aws-amplify";
@@ -285,5 +290,65 @@ describe("1問ずつのモード", () => {
 
     // 分野の指定が正しくなければ断る
     await expect(client.queries.getAifSingle({ domain: 9 }).then(unwrap)).rejects.toThrow(/分野/);
+  });
+});
+
+describe("マイページの1問ずつの記録（2026-11-30）", () => {
+  /*
+    正解は、テストの側だけが Lambda に同梱したファイル（aif-pool.json）から読む（わざと間違える・正解するため）。
+    画面や API からは、採点の前に正解が届くことはない
+  */
+  const pool = JSON.parse(
+    fs.readFileSync(path.join("amplify", "functions", "_lib", "aif-pool.json"), "utf8"),
+  ) as { questions: Record<string, { answer: string[]; answerCount: number; choices: string[] }> };
+  const QID = "aif-0007";
+  const right = pool.questions[QID].answer;
+  // 正解と1つも重ならない選び方（間違いになる）
+  const wrongChoice = ["A", "B", "C", "D", "E"]
+    .slice(0, pool.questions[QID].choices.length)
+    .filter((l) => !right.includes(l))
+    .slice(0, pool.questions[QID].answerCount);
+  type Single = { answered: number; correct: number; rate: number | null; solvedCount: number; poolTotal: number; wrong: { questionId: string }[] };
+  const single = async () => (unwrap(await client.queries.getAifMyStats()).single as Single);
+
+  it("1問ずつで間違えると一覧に入り、正解すると消える。正解・解説は入らない。本人の分だけ", async () => {
+    await loginAs(other);
+    const otherBefore = await single();
+
+    await loginAs(member);
+    const before = await single();
+    expect(before.poolTotal).toBeGreaterThan(0);
+
+    const g1 = unwrap(await client.mutations.submitAifSingle({ questionId: QID, answer: JSON.stringify(wrongChoice) }));
+    expect(g1.correct).toBe(false);
+    const wrongOnce = await single();
+    expect(wrongOnce.answered).toBe(before.answered + 1);
+    expect(wrongOnce.correct).toBe(before.correct);
+    expect(wrongOnce.wrong[0].questionId).toBe(QID);
+
+    const g2 = unwrap(await client.mutations.submitAifSingle({ questionId: QID, answer: JSON.stringify(right) }));
+    expect(g2.correct).toBe(true);
+    const fixed = await single();
+    expect(fixed.answered).toBe(wrongOnce.answered + 1);
+    expect(fixed.correct).toBe(wrongOnce.correct + 1);
+    expect(fixed.wrong.map((w) => w.questionId)).not.toContain(QID);
+    // 正解・解説は入らない（正誤の記録だけで集計している）
+    expect(JSON.stringify(fixed)).not.toMatch(/"explanation"|"answer"|"choiceNotes"/);
+
+    // 受験（練習）で解いても、1問ずつの記録の数は変わらない
+    const started = unwrap(await client.mutations.startAifSession({ setId: PRACTICE }));
+    unwrap(await client.mutations.submitAifAttempt({ sessionId: started.sessionId as string, answers: "{}" }));
+    expect((await single()).answered).toBe(fixed.answered);
+
+    // 他人（利用者 B）の記録は変わらない（本人の分だけを読む）
+    await loginAs(other);
+    expect((await single()).answered).toBe(otherBefore.answered);
+  });
+
+  it("ゲストは getAifMyStats を呼べない", async () => {
+    await signOut();
+    const res = await client.queries.getAifMyStats({ authMode: "identityPool" });
+    expect(res.errors?.length ?? 0).toBeGreaterThan(0);
+    expect(res.data ?? null).toBeNull();
   });
 });

@@ -9,6 +9,8 @@
   中身は本人ごとに違うので、ブラウザ側の部品 SingleView が Lambda（getAifSingle・submitAifSingle）から読みます。
 */
 
+import { Suspense } from "react";
+
 import { SingleView } from "@/components/single/SingleView";
 import { PageHeader } from "@/components/ui/Card";
 
@@ -23,7 +25,13 @@ export default function SinglePage() {
         title="1問ずつ"
         description="出題範囲と出し方を選んで「開始する」を押すと、問題が1問ずつ出ます。1問解くごとに、正解と解説を確かめられます。「終了する」を押すと、解いた数と正答率、解いた問題の一覧が出ます。"
       />
-      <SingleView />
+      {/*
+        SingleView は URL のクエリ（?order=wrong など。2026-11-30）を読む（useSearchParams）。クエリはビルドで HTML を作るときには
+        分からないので、<Suspense> で囲み、ブラウザで読めるまでは fallback（読み込み中の文）を出す（基本情報の /single と同じ）
+      */}
+      <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
+        <SingleView />
+      </Suspense>
     </main>
   );
 }

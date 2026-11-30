@@ -141,7 +141,7 @@ export function SingleScreen() {
   const signedIn = authStatus === "authenticated";
 
   /*
-    最初に開くタブと、選んでおく条件を、URL のクエリ（?tab=retry・?sub=array）から決める（2026-11-27）。
+    最初に開くタブと、選んでおく条件を、URL のクエリ（?tab=retry・?sub=array・?order=wrong）から決める（2026-11-27。order は 2026-11-30）。
     マイページの「次にやること」から、苦手な分野や解き直しをすぐに始められるようにするためです（shared/single-query.ts）。
 
     useSearchParams ＝ 今の URL のクエリを読む Next.js のフック。ページの移動（Link）で来たときも、移動先の URL を読めます
@@ -162,7 +162,9 @@ export function SingleScreen() {
     category: start.category,
     subCategory: start.subCategory,
     difficulty: null,
-    order: "recommended",
+    // 出し方も URL（?order=wrong など）から選んでおく（2026-11-30。マイページの「1問ずつの記録」のボタンから来たとき）。
+    // 選んでおくだけで、読み込みは「開始する」を押してから（開いただけで読み込まない、今の流れのまま）
+    order: start.order,
   });
   const [queue, setQueue] = useState<QueueItem[]>([]); // 受け取った問題（出す順）
   const [index, setIndex] = useState(0); //               今解いている問題の位置

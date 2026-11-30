@@ -125,7 +125,8 @@ export async function getOwnAifSession(sessionId: string, sub: string): Promise<
 
 /**
  * 本人の AWS AI の解答の記録を、すべて読む（1問ずつのモードで、出す順番を決めるために使う）。
- * AifAnswerHistory の userId＋answeredAt の索引（GSI）で検索します。読む項目は、問題の ID・正誤・時刻だけです。
+ * AifAnswerHistory の userId＋answeredAt の索引（GSI）で検索します。読む項目は、問題の ID・正誤・時刻・モードだけです
+ * （モードは、マイページの「1問ずつの記録」で1問ずつの分だけを数えるため。2026-11-30。getAifMyStats も使う）。
  * Query は1回で読める量に上限（1MB）があるので、続きがなくなるまでくり返します（ページ送り）。
  *
  * @param sub 本人の sub
@@ -141,7 +142,9 @@ export async function listOwnAifHistory(sub: string): Promise<HistoryRow[]> {
         IndexName: USER_ID_INDEX.AifAnswerHistory,
         KeyConditionExpression: "userId = :sub",
         ExpressionAttributeValues: { ":sub": sub },
-        ProjectionExpression: "questionId, correct, answeredAt",
+        // MODE は DynamoDB の予約語なので、#mode と別名で書く（予約語をそのまま書くとエラーになる）
+        ProjectionExpression: "questionId, correct, answeredAt, #mode",
+        ExpressionAttributeNames: { "#mode": "mode" },
         ExclusiveStartKey: startKey,
       }),
     );

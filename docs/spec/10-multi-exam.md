@@ -411,6 +411,42 @@ study-shiken.com            ← 入口（apps/portal）。試験を選ぶ・お�
   - 点検（WebKit＝iPhone と同じエンジン、幅 320・375〈文字 120%〉・390）：AWS AI の短い文字の「言葉の途中の改行」253 → 15、最後の行が短い 80 → 2。5つのアプリとも横のはみ出しなし。残りは「…に／関する」のような助詞のあとの切れ目（自然）と、1行に入らない長い複合語。
 - **引っぱって更新**：`packages/ui/src/PullToRefresh.tsx`（5つのアプリの layout.tsx）と `leave-guard.ts`（`useLeaveGuard`。解いている途中の印と beforeunload を1か所に）。ページのいちばん上で 80px 以上下へ引っぱって離すと読み込み直す。解いている途中（模擬試験・練習・1問ずつ・用語の練習）なら、画面の中の確認（`<dialog>`）を先に出す。ホーム画面に追加した PWA とアプリ内ブラウザには、ブラウザの引っぱって更新がないため。iOS Safari は beforeunload の確認を出さないので、iPhone で確認できるのはこのダイアログだけ。
 
+## 9-17. 1問ずつの記録をマイページに（2026-11-30 開発者の依頼）
+
+開発者の依頼：「１問ずつ解いたものもマイページで正答率や間違った問題をもう一度解くなどの機能をつける。これは基本情報でも AWS でもその他の問題でも全て共通でいきます。」
+ログインのない情報Ⅰ・生物は「端末の中に記録」で作る（開発者が 2026-11-30 の選択式の質問で決定。12-joho1.md 13-4・11-biology.md 17章）。ここには、4つのサイトで共通の形と、基本情報（apps/fe）・AWS AI（apps/aif）の作りを書く。
+
+### 9-17-1. 共通の形（4つのサイトで同じ）
+
+マイページ（情報Ⅰ・生物は記録のページ）に「1問ずつの記録」の欄を置く。数えるのは **1問ずつのモードで解いた記録だけ**（模擬試験・練習の受験は入れない）。
+1. 1問ずつで解いた数（のべ）・正解の数・正答率、解いた問題の種類の数と、出してよい問題の総数（「全◯問のうち ◯問」）。記録がなければ正答率は「—」（0% にしない）。
+2. 分野別の正答率（1問ずつの解答だけ）。少なすぎる分野の扱いは、各サイトの既存の「苦手」の決まりに合わせる。
+3. 間違えた問題の一覧：**1問ずつで最後に解いたときに不正解だった問題**（問題の題・分野・最後に解いた日。新しい順。最初の10件、「すべて表示」で残り）。あとで正解すると一覧から消える。
+4. ボタン：「間違えた問題を解き直す」（`/single?order=wrong`）・「まだ解いていない問題を解く」（`/single?order=unanswered`）。開いたあとは1問ずつの「はじめ」の画面で、その出し方が選ばれた状態になる（開いただけでは問題を読み込まない今の流れのまま）。間違えた問題がなければ前者、全部解いていれば後者を出さない。
+5. 1問ずつの記録が1件もなければ、欄の代わりに短い案内と `/single` へのリンク。
+
+### 9-17-2. 基本情報（apps/fe）
+
+- 集計：`apps/fe/shared/single-stats.ts` の `summarizeSingleStats`（純粋な関数。`single-stats.test.ts`）。解答の記録（AnswerHistory）のうち `mode` が `"single"` の行だけを使う。分野別は細かい分野（subCategory）で、数え方はマイページのほかの表と同じ `tallyAnswers`、「▲苦手」の印も同じ `isWeak`（5問以上で60%未満）。プールにない問題の記録は数えない。総数は Question の表の問題の数（1問ずつモードで出る問題と同じ）。
+- Lambda：`getMyStats` の返り値（`MyStats`）に `single` を足した。新しく読む表はない（今までの本人の AnswerHistory の Query に `mode` を足しただけ。`_lib/db.ts` の `listHistory`。MODE は DynamoDB の予約語なので `#mode`）。正解・解説（QuestionKey）は使わない・読めない。今までの項目（受験全体の集計）は変えていない。
+- 画面：`src/components/mypage/SingleRecordSection.tsx`。マイページの「受験日」の下、「分野別・難易度別の正答率」の上に「1問ずつの記録」として置く（下の2つの表はすべての解答の合計、こちらは1問ずつだけ）。分野別の表は `WeaknessTable.tsx` の `StatList` を使い回す。
+- `/single` のクエリ：`shared/single-query.ts` の `parseSingleQuery` が `?order=`（`SINGLE_ORDERS` の id だけ。知らない値はおすすめ順）を読み、「分野・難易度を選ぶ」のタブで出し方を選んだ状態にする。`?sub=` と一緒にも使える。`singleHref({ order })` で URL を作る。
+- 注意：「間違えた問題を解き直す」で開く出し方「前回間違えた問題だけ」は、模擬試験・練習を含むすべての解答の「前回」で決まる（3章の決まりのまま）。そのため、1問ずつで間違えたあと模擬試験で正解した問題は、一覧には出るが、この出し方では出ないことがある（逆も）。マイページの既存の「間違えた問題」（克服済みのしくみ）と解き直しのタブ（`?tab=retry`）は今までどおり。
+
+### 9-17-3. AWS AI（apps/aif）
+
+- 集計：`packages/aif-core/src/my-stats.ts` の `summarizeSingleStats`（`my-stats.test.ts`）。AifAnswerHistory のうち `mode: "single"` の行だけを使う（9-8-1）。分野別は分野1〜5、「いちばん苦手」は受験の集計と同じ決まり（正答率がいちばん低い分野。最少の問題数の決まりはない。分野が1つだけのときは印を出さない）。総数は Lambda に同梱した問題の数。
+- Lambda：`getAifMyStats` が本人の AifAnswerHistory を userId の索引で読み（`_lib/aif.ts` の `listOwnAifHistory`。`mode` も読むようにした）、返り値に `single` を足す。権限は `backend.ts` で、AifAnswerHistory の読み取りと、その userId の索引への Query だけを足した（書き込みはなし。最小権限）。読むのは「userId = 本人の sub」の行だけ。
+- 画面：`src/components/mypage/SingleRecordSection.tsx`。マイページの「次にやること」の下、受験の「分野別の正答率」の上に置く。
+- `/single` のクエリ：`packages/aif-core/src/single.ts` の `parseOrderQuery` で `?order=` を読み、`SingleView` の出し方の最初の値にする（`useSearchParams`。ページで `<Suspense>` で囲む）。
+- 入口のマイページ（`getPortalOverview`）は変えていない。
+
+### 9-17-4. 確かめたこと
+
+- 単体テスト：fe 973本（`single-stats.test.ts` 7本・`single-query.test.ts` に2本を追加）、aif-core 60本（`summarizeSingleStats` 4本・`parseOrderQuery` 2本を追加）、aif 99本。
+- 結合テスト（sandbox。`apps/fe/tests/integration`）：122本すべて通過。追加は `mypage.test.ts` の3本（1問ずつで間違えると一覧に入り正解で消える・受験は数えない／本人の分だけ／ゲストは断られる）と `aif.test.ts` の2本（同じ内容と、正解・解説が入らないこと）。
+- E2E：fe `mypage.spec.ts`（1問ずつで解く → マイページに出る → 「間違えた問題を解き直す」で出し方が選ばれた「はじめ」の画面）、aif `user.spec.ts`（同じ流れと、375px で横にはみ出さない）。375px・1280px のスクリーンショットで見た目を確かめた。
+
 ## 9. 要確認事項（開発者に決めてほしいこと）
 
 1. **AWS AI のアプリの名前**（例：「AWS AI プラクティショナー模試」）と、入口の名前（「スタディしけん」のまま）。

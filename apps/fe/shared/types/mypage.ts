@@ -8,6 +8,7 @@
 
 import type { ExamMode, GradeResult, CategoryStat } from "../grading";
 import type { Countdown, WrongQuestion } from "../my-stats";
+import type { SingleStats } from "../single-stats";
 import type { Difficulty, QuestionBody, QuestionKey, SubCategory } from "./question";
 
 /** 受験1回分の記録（Attempt のうち、画面に出す項目） */
@@ -31,6 +32,7 @@ export type MyStats = {
   byDifficulty: CategoryStat<`${Difficulty}`>[]; //    難易度別の正答率（苦手な順）
   wrong: WrongQuestion[]; //                            間違えた問題（克服していないもの → 克服済み）
   answeredCount: number; //                             これまでに解いた問題の数（のべ）
+  single: SingleStats; //                               1問ずつの記録（1問ずつモードの解答だけ。2026-11-30。shared/single-stats.ts）
 };
 
 /**

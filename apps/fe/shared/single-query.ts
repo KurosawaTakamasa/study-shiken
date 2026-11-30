@@ -7,6 +7,10 @@
 
     /single?tab=retry      … 「間違えた問題を解き直す」のタブを開く
     /single?sub=array      … 「分野・難易度を選ぶ」のタブで、細かい分野「配列」（と、その分野）を選んだ状態にする
+    /single?order=wrong    … 「分野・難易度を選ぶ」のタブで、出し方「前回間違えた問題だけ」を選んだ状態にする（2026-11-30）
+    /single?order=unanswered … 同じく、出し方「未解答の問題だけ」を選んだ状態にする（2026-11-30）
+      マイページの「1問ずつの記録」のボタン（「間違えた問題を解き直す」「まだ解いていない問題を解く」）から使う。
+      出し方の値は shared/single-mode.ts の SINGLE_ORDERS（recommended・random・unanswered・wrong）。sub と一緒に指定してもよい
 
   以前は /single を開くと、毎回「分野・難易度を選ぶ」のタブで、分野は「すべて」でした。
   そのため、マイページで苦手な分野が分かっても、1問ずつモードで選び直す手間がありました。
@@ -18,6 +22,7 @@
   画面にもサーバーにも関係しない「純粋な関数」なので、shared/ に置いて単体テストで確かめます。
 */
 
+import { SINGLE_ORDERS, type SingleOrder } from "./single-mode";
 import { SUB_CATEGORIES_BY_CATEGORY, type Category, type SubCategory } from "./types/question";
 
 /** 1問ずつモードの最初の状態 */
@@ -25,6 +30,7 @@ export type SingleStart = {
   tab: "filter" | "retry"; // filter ＝ 分野・難易度を選ぶ、retry ＝ 間違えた問題を解き直す
   category: Category | null; // 選んでおく分野（null は「すべて」）
   subCategory: SubCategory | null; // 選んでおく細かい分野（null は「すべて」）
+  order: SingleOrder; // 選んでおく出し方（ふつうは "recommended" ＝ おすすめ順。2026-11-30）
 };
 
 /**
@@ -50,21 +56,27 @@ function categoryOf(sub: string): Category | null {
 export function parseSingleQuery(search: string): SingleStart {
   // URLSearchParams ＝ ブラウザにも Node.js にもある、クエリを読むための道具
   const params = new URLSearchParams(search);
-  if (params.get("tab") === "retry") return { tab: "retry", category: null, subCategory: null };
+  if (params.get("tab") === "retry") return { tab: "retry", category: null, subCategory: null, order: "recommended" };
+
+  // 出し方は、知っている値（SINGLE_ORDERS の id）のときだけ使う。知らない値・指定なしは、おすすめ順
+  const rawOrder = params.get("order");
+  const order: SingleOrder = SINGLE_ORDERS.find((o) => o.id === rawOrder)?.id ?? "recommended";
 
   const sub = params.get("sub");
   const category = sub ? categoryOf(sub) : null;
-  if (sub && category) return { tab: "filter", category, subCategory: sub as SubCategory };
+  if (sub && category) return { tab: "filter", category, subCategory: sub as SubCategory, order };
 
-  return { tab: "filter", category: null, subCategory: null };
+  return { tab: "filter", category: null, subCategory: null, order };
 }
 
 /**
  * 1問ずつモードを、決めた状態で開くための URL を作る（parseSingleQuery の逆）。
  *
- * @param start "retry"（間違えた問題の解き直し）か、細かい分野
- * @returns 例："/single?tab=retry"、"/single?sub=array"
+ * @param start "retry"（間違えた問題の解き直し）か、細かい分野か、出し方（2026-11-30）
+ * @returns 例："/single?tab=retry"、"/single?sub=array"、"/single?order=wrong"
  */
-export function singleHref(start: { tab: "retry" } | { sub: SubCategory }): string {
-  return "tab" in start ? "/single?tab=retry" : `/single?sub=${encodeURIComponent(start.sub)}`;
+export function singleHref(start: { tab: "retry" } | { sub: SubCategory } | { order: SingleOrder }): string {
+  if ("tab" in start) return "/single?tab=retry";
+  if ("order" in start) return `/single?order=${encodeURIComponent(start.order)}`;
+  return `/single?sub=${encodeURIComponent(start.sub)}`;
 }

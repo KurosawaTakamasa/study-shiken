@@ -5,6 +5,7 @@
   ログイン → ゲストでは解けない回（分野1の練習 第2回）を開始 → 全問に答えて提出 → 「記録に残りました」
   → マイページに受験の履歴と分野別の正答率が出る → ログアウト、の流れを確かめます。
   2026-11-29 に、続きから再開・過去の受験の見直し・1問ずつのモードの流れを足しました。
+  2026-11-30 に、マイページの「1問ずつの記録」と、そこから「間違えた問題を解き直す」で開く流れを足しました。
 
   使うもの：
     - apps/aif/amplify_outputs.json（npm run outputs:sandbox で、基本情報の sandbox のものをコピーしておく）
@@ -184,4 +185,45 @@ test("1問ずつ：出し方（ランダム・未解答だけ・間違えた問�
   await page.getByRole("radio", { name: /間違えた問題だけ/ }).check();
   await page.getByRole("button", { name: "開始する" }).click();
   await expect(page.getByTestId("question").or(page.getByTestId("single-empty"))).toBeVisible();
+});
+
+test("1問ずつで解くと、マイページの「1問ずつの記録」に出て、「間違えた問題を解き直す」で出し方が選ばれた状態になる（2026-11-30）", async ({ page }) => {
+  await login(page, "/single");
+  await page.getByRole("button", { name: "開始する" }).click();
+  // 間違えるまで解く（いつも先頭から選ぶので、どれかで不正解になる。最大10問）
+  for (let i = 1; i <= 10; i++) {
+    await answerCurrent(page);
+    await page.getByRole("button", { name: "解答する" }).click();
+    const result = page.getByTestId("single-result");
+    await expect(result).toBeVisible();
+    if ((await result.textContent())?.includes("× 不正解") || i === 10) break;
+    await page.getByRole("button", { name: "次の問題へ" }).click();
+  }
+
+  await page.goto("/mypage");
+  const record = page.getByTestId("single-record");
+  await expect(record).toBeVisible();
+  await expect(record.getByRole("heading", { name: "1問ずつの記録" })).toBeVisible();
+  await expect(record.getByTestId("single-record-answered")).toHaveText(/^\d+問$/);
+  await expect(record.getByTestId("single-record-rate")).toHaveText(/^\d+%$/);
+  await expect(record).toContainText(/全\d+問のうち/);
+  await expect(record.getByTestId("single-record-wrong-list").getByRole("listitem").first()).toContainText("最後に解いた日");
+
+  await record.getByTestId("single-record-retry").click();
+  await expect(page).toHaveURL(/\/single\?order=wrong$/);
+  // はじめの画面のまま、出し方「間違えた問題だけ」が選ばれている（開いただけでは問題を読み込まない）
+  await expect(page.getByTestId("single-setup")).toBeVisible();
+  await expect(page.getByRole("radio", { name: /間違えた問題だけ/ })).toBeChecked();
+  await expect(page.getByTestId("question")).toHaveCount(0);
+  await page.getByRole("button", { name: "開始する" }).click();
+  await expect(page.getByTestId("question")).toBeVisible();
+});
+
+test("スマホ幅（375px）：マイページの「1問ずつの記録」が、横にはみ出さない（2026-11-30）", async ({ page }) => {
+  // ログインは広い画面で行う（スマホ幅では「ログアウト」のボタンがメニューの中に隠れ、login の確かめ方が使えないため）
+  await login(page, "/mypage");
+  await page.setViewportSize({ width: 375, height: 740 });
+  await expect(page.getByTestId("single-record")).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  expect(overflow).toBe(false);
 });

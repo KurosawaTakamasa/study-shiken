@@ -9,6 +9,8 @@
     1. はじめ（setup）
          出題範囲（すべての分野／分野1〜5）と、出し方（おすすめ順・ランダム・未解答だけ・間違えた問題だけ）を選び、
          「開始する」を押す。開いただけでは問題を読み込まない（選ぶ前に読み込んでも、むだになるため）。
+         URL のクエリ ?order=wrong・?order=unanswered などで、最初に選んでおく出し方を指定できる（2026-11-30。
+         マイページの「1問ずつの記録」のボタンから来たとき。packages/aif-core/src/single.ts の parseOrderQuery）。
     2. 解いている（solving）
          サーバー（getAifSingle）から最大10問の問題文を受け取り、1問ずつ解く。
          「解答する」→ サーバー（submitAifSingle）が採点して記録を残し、正解と解説を返す → 「次の問題へ」。
@@ -28,10 +30,17 @@
 */
 
 import { DOMAINS, domainName } from "@study-shiken/aif-core/domains";
-import { SINGLE_ORDERS, summarizeSingle, type SingleLogItem, type SingleOrder } from "@study-shiken/aif-core/single";
+import {
+  parseOrderQuery,
+  SINGLE_ORDERS,
+  summarizeSingle,
+  type SingleLogItem,
+  type SingleOrder,
+} from "@study-shiken/aif-core/single";
 import type { GradedItem } from "@study-shiken/aif-core/grading";
 import { LABELS, type DomainId, type Label } from "@study-shiken/aif-core/types";
 import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
+import { useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
 
 import { Button, LinkButton } from "@/components/ui/Button";
@@ -76,7 +85,14 @@ export function SingleView() {
   const status = useAuthStatus();
   const [phase, setPhase] = useState<Phase>("setup");
   const [domain, setDomain] = useState<DomainId | null>(null); // 絞り込む分野（null ならすべて）
-  const [order, setOrder] = useState<SingleOrder>("recommended"); // 出し方
+  /*
+    出し方の最初の値は、URL のクエリ（?order=wrong など）から決める（2026-11-30）。
+    useSearchParams ＝ 今の URL のクエリを読む Next.js のフック。ビルドで HTML を作るときはクエリが分からないので、
+    ページ（src/app/single/page.tsx）でこの部品を <Suspense> で囲んでいる。
+    useState(() => …) と関数を渡すと、最初の1回だけ読む（あとで選び直した値を、クエリで上書きしない）
+  */
+  const searchParams = useSearchParams();
+  const [order, setOrder] = useState<SingleOrder>(() => parseOrderQuery(searchParams.toString())); // 出し方
   const [batch, setBatch] = useState<SingleBatch | null>(null); // サーバーから受け取った、今のまとまり（最大10問）
   const [index, setIndex] = useState(0); // まとまりの中の、今の問題の位置
   const [selected, setSelected] = useState<Label[]>([]);

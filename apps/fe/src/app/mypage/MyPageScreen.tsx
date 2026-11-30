@@ -8,6 +8,8 @@
     0.3) 次にやること（NextActions）         … 2026-11-27 で追加。成績から決めた、次に解くもののボタン
     0.5) 連続学習日数（StudyStreak）         … M11 で追加。ログインした人だけ（記録はサーバーの UserStats）
     1) 受験日（ExamCountdown）              … ゲストも使える（ゲストはブラウザの localStorage に保存）
+    1.5) 1問ずつの記録（SingleRecordSection）… 2026-11-30 追加。1問ずつモードの解答だけの集計と、解き直しのボタン
+                                               （docs/spec/10-multi-exam.md 9-17。4つのサイトで同じ形）
     2) 分野別・難易度別の正答率（WeaknessTable）
     3) 間違えた問題（WrongList）
     4) 受験の履歴（AttemptHistory）          … 最初は新しい5回だけ
@@ -42,6 +44,7 @@ import { ExamCountdown } from "@/components/mypage/ExamCountdown";
 import { StudyStreak } from "@/components/mypage/StudyStreak";
 import { StudyDiarySection } from "@/components/diary/StudyDiarySection";
 import { ScoreTrendChart } from "@/components/mypage/ScoreTrendChart";
+import { SingleRecordSection } from "@/components/mypage/SingleRecordSection";
 import { WeaknessTable } from "@/components/mypage/WeaknessTable";
 import { WrongList } from "@/components/mypage/WrongList";
 import { LinkButton } from "@/components/ui/Button";
@@ -242,6 +245,14 @@ export function MyPageScreen({ mockSets }: { mockSets: { id: string; title: stri
 
       {stats && (
         <>
+          {/*
+            1.5) 1問ずつの記録（2026-11-30）。下の「分野別・難易度別の正答率」「間違えた問題」は、模擬試験・練習・1問ずつの
+            すべての解答を合わせたもの。こちらは1問ずつの解答だけで、解き直しのボタンもここに置く
+          */}
+          <Section id="mypage-single" title="1問ずつの記録">
+            <SingleRecordSection single={stats.single} />
+          </Section>
+
           {/* 苦手と間違い（次の勉強に役立つもの）を先に、記録（履歴・推移）をあとに（ファイルの先頭の説明） */}
           <Section id="mypage-weakness" title="分野別・難易度別の正答率">
             <WeaknessTable bySubCategory={stats.bySubCategory} byDifficulty={stats.byDifficulty} />

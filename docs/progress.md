@@ -948,6 +948,14 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - Qiita「【Next.js / React 19】スマホの「引っぱって更新」を自作して、解答の途中なら <dialog> で確認する」は下書きを保存。公開は開発者
 - [x] 情報Ⅰ・生物：1問ずつのモード `/single` と、記録のページ（/record・/history）の「1問ずつの記録」（開発者の依頼。記録は端末の中〈localStorage〉だけ）。共通の記録・出し方・集計は新しいパッケージ `packages/single-core`。docs/spec/12-joho1.md 13-4・11-biology.md 17章
 
+## 2026-11-30 1問ずつの記録をマイページに（基本情報・AWS AI。開発者の依頼）
+
+- [x] 基本情報：マイページに「1問ずつの記録」（1問ずつモードの解答だけの、解いた数・正答率・「全◯問のうち ◯問」、細かい分野別の正答率、最後に不正解だった問題の一覧、「間違えた問題を解き直す」「まだ解いていない問題を解く」のボタン）。集計は `apps/fe/shared/single-stats.ts`。`getMyStats` の返り値に `single`。`/single?order=wrong` などで出し方を選んだ状態で開く
+- [x] AWS AI：同じ欄をマイページに。集計は `packages/aif-core/src/my-stats.ts` の `summarizeSingleStats`。`getAifMyStats` が本人の AifAnswerHistory も読む（backend.ts で読み取りと userId の索引への Query だけを追加）。`/single?order=` を読む
+- [x] 確かめ：lint・build（fe・aif）、単体テスト（fe 973・aif-core 60・aif 99）、`npx ampx sandbox --once` で反映して結合テスト 122本、E2E（fe の mypage・modes・a11y、aif の user・guest・mobile・seo）すべて通過。375px・1280px の見た目も確認
+- 仕様：docs/spec/10-multi-exam.md 9-17、03-features.md 3章・4-2
+- 残り：本番への反映（dev → main）は親の作業。気になる点は 9-17-2 の「注意」（一覧は1問ずつだけ、「前回間違えた問題だけ」の出し方はすべての解答で決まる）
+
 ## 次にやること（2026-11-29 の作業の終わり）
 
 - SEO の対策を本番に入れる（開発者の指示のあと）。入れたら `npm run seo:indexnow -- --all`。
