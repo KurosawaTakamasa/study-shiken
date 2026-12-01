@@ -12,7 +12,7 @@
 */
 
 /** 試験の ID（入口の apps/portal/src/lib/exams.ts の id と同じ） */
-export type PortalExamId = "fe" | "aif";
+export type PortalExamId = "fe" | "aif" | "clf" | "saa"; // clf・saa は AWS 認定（AWS-7。入口の一覧に出すのは公開のとき）
 
 /** 試験1つ分の状況 */
 export type PortalExamOverview = {
@@ -29,6 +29,7 @@ export type PortalExamOverview = {
    * 合格の目安までの距離。模擬試験をまだ受けていなければ null。
    *   基本情報 … unit "点"：value＝最近の模擬試験の得点（1000点満点）、target＝600
    *   AWS AI  … unit "%"：value＝最近の模擬試験の正答率、target＝70（このサイトの目安）
+   *   CLF・SAA … unit "%"：AWS AI と同じ。target＝CLF 70・SAA 72（このサイトの目安。packages/cert-core の試験の設定）
    */
   pass: { unit: "点" | "%"; value: number; target: number } | null;
   /** いちばん正答率の低い分野（基本情報は細かい分野、AWS AI は5つの分野）。記録が少なくて決められなければ null */
@@ -41,6 +42,6 @@ export type PortalExamOverview = {
 export type PortalOverview = {
   /** 連続学習日数（試験をまたいで1つ）。記録がなければ null */
   streak: { current: number; longest: number; studiedToday: boolean } | null;
-  /** 勉強している試験だけ（並びは exams.ts と同じ：基本情報 → AWS AI） */
+  /** 勉強している試験だけ（並びは exams.ts と同じ：基本情報 → AWS AI → クラウドプラクティショナー → ソリューションアーキテクト アソシエイト） */
   exams: PortalExamOverview[];
 };

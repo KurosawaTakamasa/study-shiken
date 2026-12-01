@@ -9,6 +9,7 @@
 
     feOverview      … 基本情報の1枚分（受験の数・最近の正答率・合格の目安・苦手な細かい分野・次にやること）
     aifOverview     … AWS AI の1枚分（同じ項目。苦手は5つの分野）
+    certOverview    … AWS 認定 CLF・SAA の1枚分（AWS AI と同じ決まり。試験の設定 ExamSpec を受け取る。AWS-7）
     portalOverview  … 2枚と連続学習日数をまとめる（勉強していない試験は入れない）
 
   ■ 各試験のマイページと同じ考え方にする
@@ -25,6 +26,10 @@ import { domainName } from "@study-shiken/aif-core/domains";
 import { summarizeMyStats, type AttemptRecord } from "@study-shiken/aif-core/my-stats";
 import type { AifSet } from "@study-shiken/aif-core/sets";
 import { lastResults, type HistoryRow as AifHistoryRow } from "@study-shiken/aif-core/single";
+import { domainName as certDomainName, type ExamSpec } from "@study-shiken/cert-core/exam-spec";
+import { summarizeMyStats as summarizeCertStats, type AttemptRecord as CertAttemptRecord } from "@study-shiken/cert-core/my-stats";
+import type { CertSet } from "@study-shiken/cert-core/sets";
+import type { HistoryRow as CertHistoryRow } from "@study-shiken/cert-core/single";
 
 import { SITE_ORIGIN as FE_SITE_ORIGIN } from "./brand";
 import { SCORING_RULES, type ExamMode } from "./grading";
@@ -45,7 +50,13 @@ import { SUB_CATEGORY_LABELS, type SubCategory } from "./types/question";
  * Lambda では、環境変数 FE_ORIGIN・AIF_ORIGIN があればそちらを使います（sandbox・dev のため。amplify/backend.ts）。
  * AWS AI の URL は apps/aif/src/lib/brand.ts の SITE_ORIGIN と同じです（apps/aif は別のアプリなので、ここに書き写しています）。
  */
-export const DEFAULT_ORIGINS = { fe: FE_SITE_ORIGIN, aif: "https://aif.study-shiken.com" } as const;
+export const DEFAULT_ORIGINS = {
+  fe: FE_SITE_ORIGIN,
+  aif: "https://aif.study-shiken.com",
+  // AWS 認定 CLF・SAA（AWS-7。docs/spec/13-aws-clf-saa.md 1章 Q2 で決めたドメイン）
+  clf: "https://clf.study-shiken.com",
+  saa: "https://saa.study-shiken.com",
+} as const;
 
 /** 「最近の正答率」に使う受験の数（新しいほうから） */
 export const RECENT_ATTEMPTS = 5;
@@ -277,6 +288,80 @@ export function aifOverview(input: AifInput): PortalExamOverview | null {
     recentRate: recentAverage(sorted.map((a) => a.rate)),
     pass: latestMock ? { unit: "%", value: latestMock.rate, target: AIF_PASS_RATE } : null,
     weak: weakDomain !== null && weakScore ? { label: domainName(weakDomain), rate: weakScore.rate } : null,
+    next: next.slice(0, MAX_NEXT),
+  };
+}
+
+// ---------------------------------------------------------------
+// AWS 認定（クラウドプラクティショナー・ソリューションアーキテクト アソシエイト。AWS-7）
+// ---------------------------------------------------------------
+
+/** certOverview が受け取るもの（Lambda が DB から読んだ本人の、その試験の記録） */
+export type CertInput = {
+  spec: ExamSpec; //                                  試験の設定（分野の名前・合格の目安）
+  attempts: readonly CertAttemptRecord[]; //          本人の受験（CertAttempt のうち、この試験の行。並び順は問わない）
+  history: readonly CertHistoryRow[]; //              本人の解答の記録（この試験の行。模擬試験・練習・1問ずつのすべて）
+  sets: readonly Pick<CertSet, "id" | "mode" | "domain" | "number" | "title">[]; // 回の一覧（Lambda に同梱した <試験>-pool.json）
+  origin: string; //                                  その試験のサイトの URL（例："https://clf.study-shiken.com"）
+};
+
+/**
+ * AWS 認定の試験1つ分の1枚をまとめる。
+ * 決まりは AWS AI（aifOverview）と同じです（解き直し → 苦手な分野の練習 → まだ受けていない最初の模擬試験）。
+ * 違うのは、分野の名前と合格の目安を、試験の設定（spec）から取ることだけです（CLF 70%・SAA 72%）。
+ *
+ * @param input 本人の記録と、試験の設定・回の一覧・サイトの URL
+ * @returns 1枚分。1問も解いていなければ null
+ */
+export function certOverview(input: CertInput): PortalExamOverview | null {
+  const { spec, attempts, history, sets, origin } = input;
+  if (attempts.length === 0 && history.length === 0) return null;
+
+  const stats = summarizeCertStats(spec, attempts);
+  const sorted = stats.history; // 新しい順
+  const latestMock = sorted.find((a) => a.mode === "mock");
+  const weakDomain = stats.weakestDomain;
+  const weakScore = stats.byDomain.find((d) => d.domain === weakDomain);
+
+  const next: PortalExamOverview["next"] = [];
+
+  // 1. 間違えた問題の解き直し（最後に解いたときに間違えた問題の数。リンクは1問ずつのモード）
+  const stillWrong = [...lastResults(history).values()].filter((r) => !r.correct).length;
+  if (stillWrong > 0) next.push({ label: `間違えた${stillWrong}問を1問ずつ解き直す`, href: `${origin}/single` });
+
+  // 2. 苦手な分野の練習：その分野の練習の回のうち、まだ受けていない最初の回（全部受けていれば第1回）
+  const taken = sorted.map((a) => a.setId);
+  if (weakDomain !== null) {
+    const practices = sets.filter((s) => s.mode === "practice" && s.domain === weakDomain).sort((a, b) => a.number - b.number);
+    const id = firstUntakenSet(
+      practices.map((s) => s.id),
+      taken,
+    ) ?? practices[0]?.id;
+    if (id) {
+      next.push({
+        label: `苦手な「${certDomainName(spec, weakDomain)}」を練習する`,
+        href: `${origin}/sets/${encodeURIComponent(id)}`,
+      });
+    }
+  }
+
+  // 3. まだ受けていない最初の模擬試験
+  const mocks = sets.filter((s) => s.mode === "mock").sort((a, b) => a.number - b.number);
+  const mockId = firstUntakenSet(
+    mocks.map((s) => s.id),
+    taken,
+  );
+  const mock = mocks.find((s) => s.id === mockId);
+  if (mock) next.push({ label: `${mock.title}を解く`, href: `${origin}/sets/${encodeURIComponent(mock.id)}` });
+
+  return {
+    exam: spec.id,
+    answeredCount: history.length,
+    attemptCount: attempts.length,
+    lastStudiedAt: latest([...attempts.map((a) => a.submittedAt), ...history.map((h) => h.answeredAt)]),
+    recentRate: recentAverage(sorted.map((a) => a.rate)),
+    pass: latestMock ? { unit: "%", value: latestMock.rate, target: spec.passRate } : null,
+    weak: weakDomain !== null && weakScore ? { label: certDomainName(spec, weakDomain), rate: weakScore.rate } : null,
     next: next.slice(0, MAX_NEXT),
   };
 }

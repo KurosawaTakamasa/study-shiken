@@ -118,6 +118,10 @@ const BY_INDEX: [model: UserIdIndexModel, env: string][] = [
   ["AifSession", "TABLE_AIF_SESSION"],
   ["AifAttempt", "TABLE_AIF_ATTEMPT"],
   ["AifAnswerHistory", "TABLE_AIF_ANSWER_HISTORY"],
+  // AWS 認定（CLF・SAA）の記録（AWS-7。2026-12-02。AWS AI とは別の表）
+  ["CertSession", "TABLE_CERT_SESSION"],
+  ["CertAttempt", "TABLE_CERT_ATTEMPT"],
+  ["CertAnswerHistory", "TABLE_CERT_ANSWER_HISTORY"],
 ];
 
 /** 1人1件のもの（id ＝ sub） */

@@ -1029,3 +1029,9 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] 見本 10問（draft）：CLF `clf-0001`〜`0005`（バッチ `clf-b00`）、SAA `saa-0001`〜`0005`（`saa-b00`。saa-0001 は IAM ポリシーの JSON を code で読む問題）。数値・提供状況は 2026-12-01 に公式の文書で確認。形式チェックはエラー・警告なし
 - 確かめ：cert-content の単体テスト 25本・lint・型の確認が通過
 - 次：見本の10問を別のセッションで検証（kamokub-cert-question-verify）→ AWS-2（CLF の300問。模擬試験 第1回分から）
+
+## AWS-7 サーバー側（CLF・SAA。2026-12-02）
+- [x] Cert* の表3つ（CertSession・CertAttempt・CertAnswerHistory。exam の項目つき）と cert-* の Lambda 8つ、権限（使う表・索引だけ）、退会、入口のマイページ（certOverview）
+- [x] 回を組んだ（clf：模擬試験3回＋練習30回、saa：模擬試験3回＋練習30回）。apps/*/content/sets と _lib/{clf,saa}-pool.json
+- [x] 型・lint・単体テスト（fe 983件・cert-core 73件）・ビルドが通る
+- [ ] **AWS には出していない（sandbox の結合テストも未実施）**。2026-12-02 開発者の決定で、アプリ全体を Cloudflare へ移すことになったため、コミットだけで止めた。移行の計画は docs/spec/14-cloudflare-migration.md

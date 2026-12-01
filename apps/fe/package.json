@@ -30,7 +30,8 @@
     "react-dom": "19.3.0",
     "zod": "^4.6.7",
     "@study-shiken/ui": "*",
-    "@study-shiken/aif-core": "*"
+    "@study-shiken/aif-core": "*",
+    "@study-shiken/cert-core": "*"
   },
   "devDependencies": {
     "@aws-amplify/backend": "^1.25.1",

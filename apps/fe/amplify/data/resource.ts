@@ -57,6 +57,16 @@ import { getAifResume } from "../functions/aif-get-resume/resource";
 import { getAifReview } from "../functions/aif-get-review/resource";
 import { getAifSingle } from "../functions/aif-get-single/resource";
 import { submitAifSingle } from "../functions/aif-submit-single/resource";
+// AWS 認定（クラウドプラクティショナー・ソリューションアーキテクト アソシエイト）で共通の Lambda
+// （AWS-7。2026-12-02。docs/spec/13-aws-clf-saa.md 4-3。引数の exam で試験を分ける）
+import { getCertMyStats } from "../functions/cert-get-my-stats/resource";
+import { getCertResume } from "../functions/cert-get-resume/resource";
+import { getCertReview } from "../functions/cert-get-review/resource";
+import { getCertSingle } from "../functions/cert-get-single/resource";
+import { saveCertSession } from "../functions/cert-save-session/resource";
+import { startCertSession } from "../functions/cert-start-session/resource";
+import { submitCertAttempt } from "../functions/cert-submit-attempt/resource";
+import { submitCertSingle } from "../functions/cert-submit-single/resource";
 // 入口（study-shiken.com）のマイページの Lambda（2026-11-29。docs/spec/10-multi-exam.md 9-11）
 import { getPortalOverview } from "../functions/portal-get-overview/resource";
 
@@ -444,6 +454,77 @@ const schema = a.schema({
     .authorization((allow) => [allow.ownerDefinedIn("userId").identityClaim("sub").to(["read"])]),
 
   // -------------------------------------------------------------
+  // AWS 認定（クラウドプラクティショナー CLF・ソリューションアーキテクト アソシエイト SAA）の記録
+  // （AWS-7。2026-12-02。docs/spec/13-aws-clf-saa.md 4-3 の案2）
+  // -------------------------------------------------------------
+  /*
+    AWS AI の表（Aif*）と同じ形ですが、別の表にしています（開発者の決定 Q3）。
+    公開中の AWS AI の表と Lambda に手を入れずに済み、CLF・SAA で失敗しても AWS AI の記録や動きが変わらないためです。
+    1つの表に複数の試験の記録が入るので、どの行にも試験の ID（exam："clf" | "saa"）を持たせ、
+    マイページ・1問ずつ・入口は exam で絞ります（ID の頭だけに頼らない）。
+    exam を enum（決まった値だけ）にしないのは、このあと試験を足すとき（G検定など）に、表の形を変えずに済ませるためです。
+    どの値を受け付けるかは、Lambda が packages/cert-core の parseExamId で確かめます。
+    考え方は AWS AI と同じです：本人は読むだけ、書くのは Lambda だけ。問題・正解・解説は DB に入れず Lambda に同梱します。
+  */
+
+  /** AWS 認定の解答中のセッション。answers は { 問題ID: ["A", "C"] } の形 */
+  CertSession: a
+    .model({
+      exam: a.string().required(), // 試験の ID（"clf" | "saa"）
+      userId: a.string().required(),
+      setId: a.string().required(),
+      startedAt: a.datetime().required(),
+      minutes: a.integer(), //   制限時間（分）。練習は時間なしなので空
+      deadline: a.datetime(), // 終了時刻。時間なしなら空
+      answers: a.json().required(),
+      status: a.enum(["in_progress", "submitted"]),
+    })
+    // 続きから再開・退会のときに本人のセッションを探すための索引（名前は certSessionsByUserId）
+    .secondaryIndexes((index) => [index("userId")])
+    .disableOperations(READ_ONLY)
+    .authorization((allow) => [allow.ownerDefinedIn("userId").identityClaim("sub").to(["read"])]),
+
+  /** AWS 認定の受験1回分の結果。rate は正答率（0〜100）、byDomain は分野別の成績 */
+  CertAttempt: a
+    .model({
+      exam: a.string().required(),
+      userId: a.string().required(),
+      setId: a.string().required(),
+      mode: a.enum(["mock", "practice"]),
+      correctCount: a.integer().required(),
+      total: a.integer().required(),
+      rate: a.integer().required(),
+      durationSec: a.integer().required(),
+      byDomain: a.json().required(),
+      late: a.boolean(), // 締め切りを過ぎて届き、保存済みの解答で採点したか
+      submittedAt: a.datetime().required(),
+    })
+    // マイページで本人の受験を新しい順に読む・退会で消すための索引（名前は certAttemptsByUserIdAndSubmittedAt）
+    .secondaryIndexes((index) => [index("userId").sortKeys(["submittedAt"])])
+    .disableOperations(READ_ONLY)
+    .authorization((allow) => [allow.ownerDefinedIn("userId").identityClaim("sub").to(["read"])]),
+
+  /**
+   * AWS 認定の問題ごとの解答の記録。chosen は "A" や "A,C"（選んでいなければ空）。
+   * mode は "mock" / "practice" / "single"。1問ずつのモード（single）の記録には attemptId がない
+   */
+  CertAnswerHistory: a
+    .model({
+      exam: a.string().required(),
+      userId: a.string().required(),
+      questionId: a.string().required(),
+      attemptId: a.string(),
+      mode: a.string().required(),
+      chosen: a.string(),
+      correct: a.boolean().required(),
+      answeredAt: a.datetime().required(),
+    })
+    // 本人の記録を読む（1問ずつ・マイページ・退会）索引と、1回の受験の記録をまとめて読む（見直し）索引
+    .secondaryIndexes((index) => [index("userId").sortKeys(["answeredAt"]), index("attemptId")])
+    .disableOperations(READ_ONLY)
+    .authorization((allow) => [allow.ownerDefinedIn("userId").identityClaim("sub").to(["read"])]),
+
+  // -------------------------------------------------------------
   // カスタム操作（Lambda で作る API。docs/spec/02-data-model.md 2-4）
   // 結果の形が複雑なので、返り値は JSON（a.json）にしている
   // -------------------------------------------------------------
@@ -754,6 +835,79 @@ const schema = a.schema({
     .query()
     .returns(a.json())
     .handler(a.handler.function(getAifMyStats))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /*
+    AWS 認定（CLF・SAA。AWS-7）。AWS AI の8つと同じ役割で、引数の exam（"clf" | "saa"）で試験を選ぶ。
+    どれもログインユーザーだけが、本人の分だけを扱う。exam・回・問題が合っているかは Lambda が確かめる。
+    ゲストは各サイトのサーバーアクションで解く（結果は保存しない。packages/cert-core/src/guest-access.ts）
+  */
+
+  /** AWS 認定の解答セッションを作り、その回の問題文だけを返す（正解・解説は返さない） */
+  startCertSession: a
+    .mutation()
+    .arguments({ exam: a.string().required(), setId: a.string().required() })
+    .returns(a.json())
+    .handler(a.handler.function(startCertSession))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** AWS 認定の途中保存（本人のセッションのみ。締め切りまで） */
+  saveCertSession: a
+    .mutation()
+    .arguments({ sessionId: a.id().required(), answers: a.json().required() })
+    .returns(a.json())
+    .handler(a.handler.function(saveCertSession))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** AWS 認定の提出・採点・保存（本人のセッションのみ。2回目は拒否）。採点のあとで正解・解説を返す */
+  submitCertAttempt: a
+    .mutation()
+    .arguments({ sessionId: a.id().required(), answers: a.json() })
+    .returns(a.json())
+    .handler(a.handler.function(submitCertAttempt))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** AWS 認定の「続きから再開」。その回の、本人の解答中のセッション（締め切りの前）があれば途中の解答と問題文。なければ null */
+  getCertResume: a
+    .query()
+    .arguments({ exam: a.string().required(), setId: a.string().required() })
+    .returns(a.json())
+    .handler(a.handler.function(getCertResume))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** AWS 認定の過去の受験の見直し（本人の受験だけ。解答・正解・解説） */
+  getCertReview: a
+    .query()
+    .arguments({ exam: a.string().required(), attemptId: a.id().required() })
+    .returns(a.json())
+    .handler(a.handler.function(getCertReview))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /**
+   * AWS 認定の1問ずつのモードの問題（分野の一覧で絞れる。正解・解説は返さない）。
+   * order は出し方（recommended・random・unanswered・wrong。省略はおすすめ順）
+   */
+  getCertSingle: a
+    .query()
+    .arguments({ exam: a.string().required(), domains: a.integer().array(), order: a.string() })
+    .returns(a.json())
+    .handler(a.handler.function(getCertSingle))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** AWS 認定の1問ずつのモードの採点（記録を残し、正解・解説を返す） */
+  submitCertSingle: a
+    .mutation()
+    .arguments({ exam: a.string().required(), questionId: a.string().required(), answer: a.json().required() })
+    .returns(a.json())
+    .handler(a.handler.function(submitCertSingle))
+    .authorization((allow) => [allow.authenticated()]),
+
+  /** AWS 認定のマイページ（受験の履歴・分野別の正答率・連続学習日数・1問ずつの記録） */
+  getCertMyStats: a
+    .query()
+    .arguments({ exam: a.string().required() })
+    .returns(a.json())
+    .handler(a.handler.function(getCertMyStats))
     .authorization((allow) => [allow.authenticated()]),
 
   /**

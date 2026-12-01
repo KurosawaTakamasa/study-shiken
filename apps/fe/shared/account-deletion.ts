@@ -62,7 +62,21 @@ export const USER_ID_INDEX = {
   AifSession: "aifSessionsByUserId",
   AifAttempt: "aifAttemptsByUserIdAndSubmittedAt",
   AifAnswerHistory: "aifAnswerHistoriesByUserIdAndAnsweredAt",
+  /*
+    AWS 認定（CLF・SAA）の記録（AWS-7。2026-12-02）。退会のときに消す。
+    続きから再開（CertSession）・マイページ（CertAttempt）・1問ずつ（CertAnswerHistory）が本人の行を探すのにも使う
+  */
+  CertSession: "certSessionsByUserId",
+  CertAttempt: "certAttemptsByUserIdAndSubmittedAt",
+  CertAnswerHistory: "certAnswerHistoriesByUserIdAndAnsweredAt",
 } as const;
+
+/**
+ * CertAnswerHistory の attemptId の索引の名前（1回の受験の記録をまとめて読む。見直しの getCertReview が使う）。
+ * userId の索引ではないので USER_ID_INDEX には入れず、Lambda と amplify/backend.ts の権限で同じこの値を使います
+ * （名前を2か所に手で書くと、片方だけ直したときに「権限のない索引を検索して失敗する」おそれがあるため）。
+ */
+export const CERT_HISTORY_BY_ATTEMPT_INDEX = "certAnswerHistoriesByAttemptId";
 
 /** userId の索引を持つモデルの名前（"ExamSession" | "Attempt" | …） */
 export type UserIdIndexModel = keyof typeof USER_ID_INDEX;

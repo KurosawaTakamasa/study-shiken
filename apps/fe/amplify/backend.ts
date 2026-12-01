@@ -20,7 +20,7 @@ import { defineBackend } from "@aws-amplify/backend";
 import type { ITable } from "aws-cdk-lib/aws-dynamodb";
 import { PolicyStatement } from "aws-cdk-lib/aws-iam";
 
-import { USER_ID_INDEX, type UserIdIndexModel } from "../shared/account-deletion";
+import { CERT_HISTORY_BY_ATTEMPT_INDEX, USER_ID_INDEX, type UserIdIndexModel } from "../shared/account-deletion";
 import { NOREPLY_EMAIL, SITE_ORIGIN } from "../shared/brand";
 import { auth } from "./auth/resource";
 import { data } from "./data/resource";
@@ -53,6 +53,15 @@ import { getAifResume } from "./functions/aif-get-resume/resource";
 import { getAifReview } from "./functions/aif-get-review/resource";
 import { getAifSingle } from "./functions/aif-get-single/resource";
 import { submitAifSingle } from "./functions/aif-submit-single/resource";
+// AWS 認定 CLF・SAA で共通（AWS-7。2026-12-02。docs/spec/13-aws-clf-saa.md 4-3）
+import { getCertMyStats } from "./functions/cert-get-my-stats/resource";
+import { getCertResume } from "./functions/cert-get-resume/resource";
+import { getCertReview } from "./functions/cert-get-review/resource";
+import { getCertSingle } from "./functions/cert-get-single/resource";
+import { saveCertSession } from "./functions/cert-save-session/resource";
+import { startCertSession } from "./functions/cert-start-session/resource";
+import { submitCertAttempt } from "./functions/cert-submit-attempt/resource";
+import { submitCertSingle } from "./functions/cert-submit-single/resource";
 import { getPortalOverview } from "./functions/portal-get-overview/resource";
 
 const backend = defineBackend({
@@ -86,6 +95,14 @@ const backend = defineBackend({
   getAifReview,
   getAifSingle,
   submitAifSingle,
+  startCertSession,
+  saveCertSession,
+  submitCertAttempt,
+  getCertResume,
+  getCertReview,
+  getCertSingle,
+  submitCertSingle,
+  getCertMyStats,
   getPortalOverview,
 });
 
@@ -114,6 +131,10 @@ const TABLE_ENV = {
   TABLE_AIF_SESSION: "AifSession",
   TABLE_AIF_ATTEMPT: "AifAttempt",
   TABLE_AIF_ANSWER_HISTORY: "AifAnswerHistory",
+  // AWS 認定 CLF・SAA の記録（AWS-7。AWS AI の表とは別。docs/spec/13-aws-clf-saa.md 4-3）
+  TABLE_CERT_SESSION: "CertSession",
+  TABLE_CERT_ATTEMPT: "CertAttempt",
+  TABLE_CERT_ANSWER_HISTORY: "CertAnswerHistory",
 } as const;
 type TableEnv = keyof typeof TABLE_ENV;
 
@@ -215,6 +236,22 @@ const ACCESS: [typeof backend.getSet, Access][] = [
   [backend.getAifSingle, { read: ["TABLE_AIF_ANSWER_HISTORY"], write: [] }],
   [backend.submitAifSingle, { read: [], write: ["TABLE_AIF_ANSWER_HISTORY", "TABLE_USER_STATS"] }],
   /*
+    AWS 認定 CLF・SAA（AWS-7。2026-12-02）。AWS AI の8つと同じ分け方で、使うのは Cert* の表だけ。
+    問題・正解・回の組は Lambda に同梱しているので、問題のテーブルは読まない。基本情報・AWS AI の表には触れない。
+    UserStats は連続学習日数の更新・表示のため（試験をまたいで1つ）。索引への Query は下で付ける
+  */
+  [backend.startCertSession, { read: [], write: ["TABLE_CERT_SESSION"] }],
+  [backend.saveCertSession, { read: [], write: ["TABLE_CERT_SESSION"] }],
+  [
+    backend.submitCertAttempt,
+    { read: [], write: ["TABLE_CERT_SESSION", "TABLE_CERT_ATTEMPT", "TABLE_CERT_ANSWER_HISTORY", "TABLE_USER_STATS"] },
+  ],
+  [backend.getCertResume, { read: ["TABLE_CERT_SESSION"], write: [] }],
+  [backend.getCertReview, { read: ["TABLE_CERT_ATTEMPT", "TABLE_CERT_ANSWER_HISTORY"], write: [] }],
+  [backend.getCertSingle, { read: ["TABLE_CERT_ANSWER_HISTORY"], write: [] }],
+  [backend.submitCertSingle, { read: [], write: ["TABLE_CERT_ANSWER_HISTORY", "TABLE_USER_STATS"] }],
+  [backend.getCertMyStats, { read: ["TABLE_CERT_ATTEMPT", "TABLE_USER_STATS", "TABLE_CERT_ANSWER_HISTORY"], write: [] }],
+  /*
     入口のマイページ（2026-11-29。10-multi-exam.md 9-11）。基本情報と AWS AI の本人の記録・連続学習日数を読むだけで、何も書かない。
     基本情報の問題（Question）は細かい分野を出すため、セット（ExamSet）は「まだ受けていない模擬試験」を選ぶために読む。
     正解・解説（QuestionKey）は読めない。索引への Query は下で付ける（AnswerHistory の分は ACCESS から自動で付く）
@@ -230,6 +267,9 @@ const ACCESS: [typeof backend.getSet, Access][] = [
         "TABLE_USER_STATS",
         "TABLE_AIF_ATTEMPT",
         "TABLE_AIF_ANSWER_HISTORY",
+        // AWS 認定 CLF・SAA の記録（AWS-7）
+        "TABLE_CERT_ATTEMPT",
+        "TABLE_CERT_ANSWER_HISTORY",
       ],
       write: [],
     },
@@ -258,6 +298,10 @@ const ACCESS: [typeof backend.getSet, Access][] = [
         "TABLE_AIF_SESSION",
         "TABLE_AIF_ATTEMPT",
         "TABLE_AIF_ANSWER_HISTORY",
+        // AWS 認定 CLF・SAA の記録（AWS-7）
+        "TABLE_CERT_SESSION",
+        "TABLE_CERT_ATTEMPT",
+        "TABLE_CERT_ANSWER_HISTORY",
       ],
     },
   ],
@@ -310,9 +354,20 @@ for (const fn of [backend.createReport, backend.snsDailyPost]) {
 */
 const portalLinkOrigins =
   backendType === "sandbox"
-    ? { FE_ORIGIN: "http://localhost:3000", AIF_ORIGIN: "http://localhost:3001" }
+    ? {
+        FE_ORIGIN: "http://localhost:3000",
+        AIF_ORIGIN: "http://localhost:3001",
+        // AWS 認定 CLF・SAA（AWS-7。docs/spec/13-aws-clf-saa.md 3-1 の手元の開発サーバー）
+        CLF_ORIGIN: "http://localhost:3005",
+        SAA_ORIGIN: "http://localhost:3006",
+      }
     : backendType === "branch" && backendName === "dev"
-      ? { FE_ORIGIN: "https://dev-fe.study-shiken.com", AIF_ORIGIN: "https://dev-aif.study-shiken.com" }
+      ? {
+          FE_ORIGIN: "https://dev-fe.study-shiken.com",
+          AIF_ORIGIN: "https://dev-aif.study-shiken.com",
+          CLF_ORIGIN: "https://dev-clf.study-shiken.com",
+          SAA_ORIGIN: "https://dev-saa.study-shiken.com",
+        }
       : null;
 if (portalLinkOrigins) {
   for (const [name, value] of Object.entries(portalLinkOrigins)) backend.getPortalOverview.addEnvironment(name, value);
@@ -406,6 +461,27 @@ for (const [fn, arn] of aifIndexQuery) {
   fn.resources.lambda.addToRolePolicy(new PolicyStatement({ actions: ["dynamodb:Query"], resources: [arn] }));
 }
 /*
+  AWS 認定 CLF・SAA（AWS-7）も、AWS AI と同じ考え方で、それぞれが使う索引への Query だけを許可する（最小権限の原則）。
+    続きから再開 … 本人のセッション（CertSession の userId の索引）
+    見直し       … その受験の記録（CertAnswerHistory の attemptId の索引）
+    1問ずつ      … 本人の解答の記録（CertAnswerHistory の userId の索引）
+    マイページ   … 本人の受験（CertAttempt の userId＋submittedAt の索引）と、本人の解答の記録
+  索引の名前は、Lambda が検索に使うのと同じ値（shared/account-deletion.ts）から作る
+*/
+const CERT_SESSION_BY_USER_ARN = `${tables.CertSession.tableArn}/index/${USER_ID_INDEX.CertSession}`;
+const CERT_ATTEMPT_BY_USER_ARN = `${tables.CertAttempt.tableArn}/index/${USER_ID_INDEX.CertAttempt}`;
+const CERT_HISTORY_BY_USER_ARN = `${tables.CertAnswerHistory.tableArn}/index/${USER_ID_INDEX.CertAnswerHistory}`;
+const CERT_HISTORY_BY_ATTEMPT_ARN = `${tables.CertAnswerHistory.tableArn}/index/${CERT_HISTORY_BY_ATTEMPT_INDEX}`;
+const certIndexQuery: [typeof backend.getCertResume, string[]][] = [
+  [backend.getCertResume, [CERT_SESSION_BY_USER_ARN]],
+  [backend.getCertReview, [CERT_HISTORY_BY_ATTEMPT_ARN]],
+  [backend.getCertSingle, [CERT_HISTORY_BY_USER_ARN]],
+  [backend.getCertMyStats, [CERT_ATTEMPT_BY_USER_ARN, CERT_HISTORY_BY_USER_ARN]],
+];
+for (const [fn, arns] of certIndexQuery) {
+  fn.resources.lambda.addToRolePolicy(new PolicyStatement({ actions: ["dynamodb:Query"], resources: arns }));
+}
+/*
   入口のマイページ（getPortalOverview）は、本人の基本情報の受験（Attempt の userId＋submittedAt の索引）と、
   AWS AI の受験・解答の記録（AifAttempt・AifAnswerHistory の userId の索引）を検索する。使う3つの索引への Query だけを許可する。
   基本情報の解答の記録（AnswerHistory）の索引は、下のくり返しで ACCESS から自動で付く
@@ -417,6 +493,9 @@ backend.getPortalOverview.resources.lambda.addToRolePolicy(
       ATTEMPT_BY_USER_INDEX_ARN,
       `${tables.AifAttempt.tableArn}/index/${USER_ID_INDEX.AifAttempt}`,
       `${tables.AifAnswerHistory.tableArn}/index/${USER_ID_INDEX.AifAnswerHistory}`,
+      // AWS 認定 CLF・SAA の受験・解答の記録（AWS-7）
+      CERT_ATTEMPT_BY_USER_ARN,
+      CERT_HISTORY_BY_USER_ARN,
     ],
   }),
 );
@@ -546,6 +625,10 @@ backend.addOutput({
       AifSession: tables.AifSession.tableName,
       AifAttempt: tables.AifAttempt.tableName,
       AifAnswerHistory: tables.AifAnswerHistory.tableName,
+      // AWS 認定 CLF・SAA（AWS-7）の結合テストで、締め切りを過ぎた状態を作る・記録を確かめる・退会で消えたことを確かめるために使う
+      CertSession: tables.CertSession.tableName,
+      CertAttempt: tables.CertAttempt.tableName,
+      CertAnswerHistory: tables.CertAnswerHistory.tableName,
     },
   },
 });

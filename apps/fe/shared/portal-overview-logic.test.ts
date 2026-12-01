@@ -10,15 +10,19 @@
     - まとめ：連続学習日数（試験をまたいで1つ）と、勉強している試験だけの並び
 */
 import type { AttemptRecord } from "@study-shiken/aif-core/my-stats";
+import { CLF, SAA } from "@study-shiken/cert-core/exam-spec";
+import type { AttemptRecord as CertAttemptRecord } from "@study-shiken/cert-core/my-stats";
 import { describe, expect, it } from "vitest";
 
 import {
   AIF_PASS_RATE,
   aifOverview,
+  certOverview,
   DEFAULT_ORIGINS,
   feOverview,
   portalOverview,
   type AifInput,
+  type CertInput,
   type FeAttempt,
   type FeInput,
 } from "./portal-overview-logic";
@@ -256,6 +260,80 @@ describe("portalOverview（まとめ）", () => {
   });
 
   it("既定のリンクの先は本番のサイト", () => {
-    expect(DEFAULT_ORIGINS).toEqual({ fe: "https://fe.study-shiken.com", aif: "https://aif.study-shiken.com" });
+    expect(DEFAULT_ORIGINS).toEqual({
+      fe: "https://fe.study-shiken.com",
+      aif: "https://aif.study-shiken.com",
+      clf: "https://clf.study-shiken.com",
+      saa: "https://saa.study-shiken.com",
+    });
+  });
+});
+
+// ---------------------------------------------------------------
+// AWS 認定 CLF・SAA（AWS-7。2026-12-02）
+// ---------------------------------------------------------------
+
+const CLF_ORIGIN = "https://clf.example.test";
+const clfSets: CertInput["sets"] = [
+  { id: "clf-mock-01", mode: "mock", domain: null, number: 1, title: "模擬試験 第1回" },
+  { id: "clf-mock-02", mode: "mock", domain: null, number: 2, title: "模擬試験 第2回" },
+  { id: "clf-p3-01", mode: "practice", domain: 3, number: 1, title: "分野3 第1回" },
+  { id: "clf-p3-02", mode: "practice", domain: 3, number: 2, title: "分野3 第2回" },
+];
+/** CLF の受験1回分（分野1 と 分野3 の成績） */
+function clfAttempt(setId: string, day: number, rate: number, d1: [number, number], d3: [number, number]): CertAttemptRecord {
+  return {
+    id: `${setId}-${day}`,
+    exam: "clf",
+    setId,
+    mode: setId.includes("-mock-") ? "mock" : "practice",
+    correctCount: d1[0] + d3[0],
+    total: d1[1] + d3[1],
+    rate,
+    durationSec: 600,
+    byDomain: [
+      { domain: 1, correct: d1[0], total: d1[1] },
+      { domain: 3, correct: d3[0], total: d3[1] },
+    ].filter((d) => d.total > 0),
+    submittedAt: `2026-12-0${day}T00:00:00.000Z`,
+  };
+}
+const clfBase: CertInput = { spec: CLF, attempts: [], history: [], sets: clfSets, origin: CLF_ORIGIN };
+
+describe("certOverview（AWS 認定 CLF・SAA）", () => {
+  it("何も解いていなければ null", () => {
+    expect(certOverview(clfBase)).toBeNull();
+  });
+
+  it("試験の ID・合格の目安・苦手な分野の名前を、試験の設定から取る", () => {
+    const attempts = [clfAttempt("clf-mock-01", 1, 60, [8, 10], [3, 10])]; // 分野3 が苦手
+    const o = certOverview({ ...clfBase, attempts, history: [{ questionId: "clf-0001", correct: true, answeredAt: "2026-12-02T00:00:00.000Z" }] });
+    expect(o?.exam).toBe("clf");
+    expect(o?.pass).toEqual({ unit: "%", value: 60, target: CLF.passRate });
+    expect(o?.weak).toEqual({ label: CLF.domains[2].name, rate: 30 });
+    expect(o?.next).toEqual([
+      { label: `苦手な「${CLF.domains[2].name}」を練習する`, href: `${CLF_ORIGIN}/sets/clf-p3-01` },
+      { label: "模擬試験 第2回を解く", href: `${CLF_ORIGIN}/sets/clf-mock-02` },
+    ]);
+    expect(o?.lastStudiedAt).toBe("2026-12-02T00:00:00.000Z");
+  });
+
+  it("間違えたままの問題があれば、解き直しを先頭に勧める", () => {
+    const history = [
+      { questionId: "clf-0001", correct: false, answeredAt: "2026-12-01T00:00:00.000Z" },
+      { questionId: "clf-0002", correct: false, answeredAt: "2026-12-01T00:00:00.000Z" },
+      { questionId: "clf-0002", correct: true, answeredAt: "2026-12-02T00:00:00.000Z" }, // あとで正解したので数えない
+    ];
+    const o = certOverview({ ...clfBase, history });
+    expect(o?.next[0]).toEqual({ label: "間違えた1問を1問ずつ解き直す", href: `${CLF_ORIGIN}/single` });
+    expect(o?.answeredCount).toBe(3);
+    expect(o?.pass).toBeNull(); // 模擬試験をまだ受けていない
+  });
+
+  it("SAA は合格の目安が 72%", () => {
+    const attempt = { ...clfAttempt("saa-mock-01", 1, 75, [9, 10], [6, 10]), exam: "saa" as const };
+    const o = certOverview({ spec: SAA, attempts: [attempt], history: [], sets: [], origin: "https://saa.example.test" });
+    expect(o?.exam).toBe("saa");
+    expect(o?.pass).toEqual({ unit: "%", value: 75, target: 72 });
   });
 });
