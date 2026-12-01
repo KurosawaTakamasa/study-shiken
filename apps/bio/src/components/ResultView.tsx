@@ -16,6 +16,14 @@
     この部品（QuestionClassify・PartResult）は、1問ずつの画面（SingleView）でも使うので、両方に同じ形で効きます。
     解答中の画面（ExamRunner の PartView）には使わないので、解いている間の見た目は変わりません。
 
+  ■ 次の回と、苦手な章への案内（2026-12-01 の UI の点検で足した。見本は apps/fe/src/components/result/ResultScreen.tsx）
+    「次にやること」に、次の回を解くボタン（いちばん目立つ主なボタン）と、
+    いちばん正答率が低かった章の「練習」「記事」へのリンクを置きます。
+    以前は「もう一度解く」と「記録を見る」しかなく、続けて解きたい人や苦手な章を復習したい人が、一覧に戻って探す必要があったためです。
+    このアプリはログインのないゲストだけのアプリで、どの回も登録なしで解けるので、次の回はそのまま勧めます。
+    次の回・章の練習の第1回は、回のページ（サーバー）が sets.json から ID と名前だけを選んで渡します。
+    どの章が苦手かは、採点の結果（byField。サーバーが計算した点）から、この画面で選びます。
+
   ■ 本番の点への換算はしない
     共通テストの平均点は年によって大きく動くので、「本番なら何点」とは言えません（docs/spec/11-biology.md 2-2）。
 */
@@ -23,7 +31,7 @@
 import Link from "next/link";
 import { useState } from "react";
 
-import { fieldName, LECTURES, SKILLS } from "@study-shiken/bio-core/fields";
+import { fieldName, LECTURES, SKILLS, type FieldId } from "@study-shiken/bio-core/fields";
 import type { GradedPart, GradedSet, ScoreRow } from "@study-shiken/bio-core/grading";
 import { markNumbers } from "@study-shiken/bio-core/sets";
 import { choiceSymbol } from "@study-shiken/bio-core/symbols";
@@ -34,7 +42,24 @@ import { BlockView } from "@/components/BlockView";
 import { ChoicesView } from "@/components/ChoicesView";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { ARTICLES } from "@/lib/articles";
 import { entryLabels } from "@/lib/labels";
+
+/** 回へのリンクに使う、回の最小限の情報（正解などは入れない） */
+export type SetLink = { id: string; title: string };
+
+/**
+ * いちばん正答率が低かった章（分野）を選ぶ。
+ * 全部の章が満点なら null（苦手な章はないので、案内を出さない）。同じ正答率なら、章の番号の小さい方。
+ *
+ * @param rows 分野別の点（採点の結果の byField）
+ * @returns いちばん正答率が低かった章の番号。なければ null
+ */
+function weakestField(rows: ScoreRow<FieldId>[]): FieldId | null {
+  const scored = rows.filter((r) => r.max > 0 && r.rate < 100);
+  if (scored.length === 0) return null;
+  return scored.reduce((min, r) => (r.rate < min.rate ? r : min)).key;
+}
 
 /**
  * 点のバーの並び（分野別・問う力別）。
@@ -192,6 +217,8 @@ export function PartResult({
  * @param props.questions 出題した問題（問題文と選択肢を表示するため）
  * @param props.saved この端末に記録できたか
  * @param props.onRestart 「もう一度解く」を押したとき
+ * @param props.next 次の回。最後の回なら null（「次の回を解く」を出さない）
+ * @param props.practiceByField 章ごとの練習の第1回（苦手な章の練習へのリンクに使う）
  */
 export function ResultView({
   result,
@@ -199,18 +226,26 @@ export function ResultView({
   questions,
   saved,
   onRestart,
+  next,
+  practiceByField,
 }: {
   result: GradedSet;
   set: SetView;
   questions: PublicQuestion[];
   saved: boolean;
   onRestart: () => void;
+  next: SetLink | null;
+  practiceByField: Partial<Record<number, SetLink>>;
 }) {
   const [open, setOpen] = useState<Set<string>>(() => new Set(result.items.filter((i) => i.earned < i.max).map((i) => i.id)));
   const byId = new Map(questions.map((q) => [q.id, q]));
   const labels = new Map(entryLabels(set).map((e) => [e.questionId, e.label]));
   const numbers = markNumbers(questions);
   const wrong = result.items.filter((i) => i.earned < i.max).length;
+  // いちばん正答率が低かった章と、その章の練習・記事（記事は relatedDomains にその章を含むもの。なければ記事の一覧へ）
+  const weak = weakestField(result.byField);
+  const weakPractice = weak === null ? undefined : practiceByField[weak];
+  const weakArticle = weak === null ? undefined : ARTICLES.find((a) => a.relatedDomains?.includes(weak));
 
   /** 中問1つの解説を開く・閉じる */
   function toggle(id: string) {
@@ -244,8 +279,17 @@ export function ResultView({
           次にやること
         </h2>
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+          {/* 次の回を、いちばん目立つ主なボタンにする（続けて解く人がいちばん多い操作なので） */}
+          {next && (
+            <LinkButton href={`/sets/${next.id}`} data-testid="result-next-set">
+              次の回を解く（{next.title}）
+            </LinkButton>
+          )}
           {wrong > 0 && (
-            <Button onClick={() => document.getElementById("expl-title")?.scrollIntoView({ behavior: "smooth" })}>
+            <Button
+              variant={next ? "secondary" : "primary"}
+              onClick={() => document.getElementById("expl-title")?.scrollIntoView({ behavior: "smooth" })}
+            >
               まちがえた問題の解説を見る
             </Button>
           )}
@@ -256,6 +300,36 @@ export function ResultView({
             この端末の記録を見る
           </LinkButton>
         </div>
+        {/* いちばん正答率が低かった章の復習の案内（全部の章が満点なら出さない） */}
+        {weak !== null && (
+          <div className="mt-4 rounded-md bg-bg p-3 text-sm" data-testid="result-weak-field">
+            <p>
+              いちばん正答率が低かったのは「第{weak}章 {fieldName(weak)}」です。この章を復習してみましょう。
+            </p>
+            <ul className="mt-2 space-y-1">
+              {weakPractice && (
+                <li>
+                  <Link href={`/sets/${weakPractice.id}`} className="text-navy underline underline-offset-4 hover:no-underline">
+                    {weakPractice.title}を解く
+                  </Link>
+                </li>
+              )}
+              <li>
+                <Link
+                  href={weakArticle ? `/articles/${weakArticle.slug}` : "/articles"}
+                  className="text-navy underline underline-offset-4 hover:no-underline"
+                >
+                  {weakArticle ? `記事「${weakArticle.title}」を読む` : "解説記事の一覧を見る"}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/words/chapter/${weak}`} className="text-navy underline underline-offset-4 hover:no-underline">
+                  第{weak}章の用語を見る
+                </Link>
+              </li>
+            </ul>
+          </div>
+        )}
         <p className="mt-3 text-sm text-sub" data-testid="save-note">
           {saved
             ? "この結果は、この端末（ブラウザ）の中にだけ記録しました。サーバーには送っていません。"

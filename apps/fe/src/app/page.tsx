@@ -5,10 +5,12 @@
   はじめて来た人に「何ができるサイトか」「すべて無料で使えること」を伝え、
   すぐに問題を解き始められるようにするページです。上から順に、次のまとまりを並べます。
 
-    1. 名前と一言の説明、主な操作（まだ解いていない最初の模擬試験の回・練習）
+    1. 名前と一言の説明、主な操作（まだ解いていない最初の模擬試験の回・練習）。
+       2026-12-01 から、説明の下に「無料・登録なしで解ける・全問解説つき・模擬試験 全◯回」の札を並べる
     2. 連続学習日数、今日のおすすめ問題（M11）、受験日のカウントダウン
     3. 3つの出題モード（模擬試験・練習・1問ずつ）と、使い方（ログインが要るか）。
-       2026-12-01 から、タブ（共通の部品 Tabs）で1つの場所に切り替えて出す（下の「出題の入口のタブ」）
+       2026-12-01 から、タブ（共通の部品 Tabs）で1つの場所に切り替えて出す（下の「出題の入口のタブ」）。
+       「1問ずつ」のタブでは、ゲストに、ログインなしで解ける今日のおすすめの1問（/daily）を先に案内する
     4. このサイトの特長
     5. 擬似言語を動かすページ（/playground）への案内
     6. 解説記事への案内
@@ -233,8 +235,23 @@ function modeTabs(): TabItem[] {
   const practices = getSetsByMode("practice");
   const linkClass = "text-navy underline underline-offset-4 hover:no-underline";
 
-  /** 回・分野のリンクの並び（スマホでは1列、広い画面では2列） */
-  const linkList = (items: { href: string; label: string }[], label: string) => (
+  /*
+    ログインが要るリンクに添える印（2026-12-01 の UI の点検）。
+    「1問ずつ」のリンクは、押してから「ログインすると使えます」と分かると、ゲストには行き止まりに感じられます。
+    押す前に分かるよう、ゲストにだけ小さな印を出します（ログインしている人には要らない文なので GuestOnly で囲む）。
+    使ってよいかの判定は、これまでどおりサーバー側で行います（この印は案内だけ）。
+  */
+  const loginMark = (
+    <GuestOnly>
+      <span className="ml-1 shrink-0 rounded border border-line px-1.5 py-0.5 text-xs text-sub">無料登録で使えます</span>
+    </GuestOnly>
+  );
+
+  /**
+   * 回・分野のリンクの並び（スマホでは1列、広い画面では2列）。
+   * needsLogin が true の項目には、上の「無料登録で使えます」の印を付ける
+   */
+  const linkList = (items: { href: string; label: string; needsLogin?: boolean }[], label: string) => (
     <ul aria-label={label} className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
       {items.map((it) => (
         <li key={it.href} className="flex items-center gap-2">
@@ -245,14 +262,19 @@ function modeTabs(): TabItem[] {
           <Link href={it.href} className={`${linkClass} py-1`}>
             {it.label}
           </Link>
+          {it.needsLogin && loginMark}
         </li>
       ))}
     </ul>
   );
 
-  /** パネル1つ分の中身（説明・リンクの並び・大きなボタン） */
-  const panel = (m: Mode, links: ReactNode, button: string) => (
+  /**
+   * パネル1つ分の中身（説明・リンクの並び・大きなボタン）。
+   * lead はパネルの先頭に置く案内（省略できる）。buttonNote は大きなボタンの横に添える印（省略できる）
+   */
+  const panel = (m: Mode, links: ReactNode, button: string, lead?: ReactNode, buttonNote?: ReactNode) => (
     <Card>
+      {lead}
       <h3 className="font-bold text-navy">{m.title}</h3>
       <p className="mt-1">{m.text}</p>
       <p className="mt-2 text-sm text-sub">{m.note}</p>
@@ -261,6 +283,7 @@ function modeTabs(): TabItem[] {
       <LinkButton href={m.href} size="lg" className="mt-5 w-full sm:w-auto sm:min-w-60" data-testid={`home-mode-${m.id}`}>
         {button}
       </LinkButton>
+      {buttonNote}
     </Card>
   );
 
@@ -297,12 +320,34 @@ function modeTabs(): TabItem[] {
         single,
         linkList(
           [
-            ...SINGLE_PREVIEW_SUBS.map((sub) => ({ href: singleHref({ sub }), label: `${SUB_CATEGORY_LABELS[sub]}の問題` })),
-            { href: singleHref({ tab: "retry" }), label: "間違えた問題を解き直す" },
+            ...SINGLE_PREVIEW_SUBS.map((sub) => ({
+              href: singleHref({ sub }),
+              label: `${SUB_CATEGORY_LABELS[sub]}の問題`,
+              needsLogin: true,
+            })),
+            { href: singleHref({ tab: "retry" }), label: "間違えた問題を解き直す", needsLogin: true },
           ],
           "分野を選んで解く",
         ),
         "1問ずつを始める",
+        /*
+          パネルの先頭：ゲストへの「今日のおすすめ問題」の案内（2026-12-01 の UI の点検）。
+          1問ずつモードは記録を残すのでログインが要りますが、/daily の1問はログインしなくても解けます。
+          ゲストが「1問ずつ」のタブを開いて行き止まりにならないよう、すぐ解ける1問を先に案内します。
+          （ゲストにも1問ずつを開くかどうかは、開発者が決めること。ここでは開かない）
+        */
+        <GuestOnly>
+          <p className="mb-4 rounded border border-line bg-bg px-3 py-2 text-sm">
+            ログインしなくても、
+            <Link href="/daily" className={linkClass} data-testid="home-single-daily">
+              今日のおすすめの1問
+            </Link>
+            は解けます。
+          </p>
+        </GuestOnly>,
+        <GuestOnly>
+          <p className="mt-2 text-sm text-sub">1問ずつは、無料登録（ログイン）をして使えます。</p>
+        </GuestOnly>,
       ),
     },
   ];
@@ -342,6 +387,18 @@ export default function Home() {
         }
         description={TAGLINE}
       >
+        {/*
+          このサイトの約束ごとを、最初の画面で短く伝える（2026-12-01 の UI の点検）。
+          「無料か」「登録が要るか」「解説はあるか」「どれだけ解けるか」は、はじめて来た人が最初に知りたいことなので、
+          ボタンの上に小さな札で並べる。回の数は sets.json から数える（回を足すと自動で増える。約束にならない数だけを書く）
+        */}
+        <ul aria-label="このサイトの要点" className="mb-3 flex flex-wrap gap-2 text-sm" data-testid="home-facts">
+          {["無料", "登録なしで解ける", "全問解説つき", `模擬試験 全${getSetsByMode("mock").length}回`].map((f) => (
+            <li key={f} className="rounded-full border border-navy/30 bg-white px-3 py-1 font-bold text-navy">
+              {f}
+            </li>
+          ))}
+        </ul>
         {/* スマホ幅では2つのボタンを縦に並べ（flex-col）、640px 以上で横に並べる（sm:flex-row）。横にはみ出さないようにするため */}
         <div className="mt-2 flex flex-col gap-3 sm:flex-row">
           {/*

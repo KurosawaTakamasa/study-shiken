@@ -15,6 +15,17 @@
   トップページの中で「どの回から解くか」まで選べ、ページを1つ減らして解き始められるようにするためです。
   タブの部品は、選んでいないパネルも HTML に入れておく（hidden で隠すだけ）ので、検索エンジンはすべてのパネルを読めます。
   各ページ（/mock・/practice・/single）の URL は今までどおりです。
+
+  2026-12-01 の SEO・UX の点検で、次を直しました。
+    ・h1 のすぐ下に「無料・登録なしで解ける・全問解説つき・模擬試験 全◯回」を並べる（回の数は sets.json から数える）。
+      はじめて来た人が、最初の画面だけで「お金も登録も要らない」と分かるようにするため
+    ・主なボタンを「模擬試験 第1回を解く（登録なし）」にして、第1回の回のページへ直接つなぐ（一覧は2番めのボタン）。
+      一覧を1つはさむより、すぐに解き始められるほうが、はじめての人が離れにくいため（基本情報のトップと同じ形）
+    ・「1問ずつ」のタブ：ゲストには、ログインなしで解ける回への案内をパネルの先頭に出し、
+      ログインが要るリンクには「無料登録で使えます」の印を付ける（押してから断られることがないように）
+    ・「5つの分野と配点」の各行を、その分野の練習の第1回と、その分野の解説記事へのリンクにする
+    ・「解説記事」の節（主な記事と、記事の一覧へのリンク）を足す。トップから記事へリンクでつなぐと、
+      検索エンジンが記事を見つけやすくなり、来た人も試験のことを調べやすくなるため
 */
 
 import Link from "next/link";
@@ -28,7 +39,9 @@ import { APP_DESCRIPTION, APP_NAME } from "@/lib/brand";
 import { DOMAINS } from "@study-shiken/aif-core/domains";
 import { MOCK_MINUTES, MOCK_TOTAL, PRACTICE_COUNT } from "@study-shiken/aif-core/exam-plan";
 
+import { GuestOnly } from "@/components/GuestOnly";
 import { JsonLd } from "@/components/JsonLd";
+import { ARTICLES, articlesForSet, getArticle } from "@/lib/articles";
 import { FAQ } from "@/lib/faq";
 import { loadSets } from "@/lib/questions.server";
 import { faqJsonLd, pageMetadata, WEBSITE } from "@/lib/seo";
@@ -43,6 +56,21 @@ export const metadata = pageMetadata({
   description: `${APP_DESCRIPTION}第1回は登録なしで解けます。試験の解説記事もあります。`,
   path: "/",
 });
+
+/**
+ * トップの「解説記事」の節に先に並べる記事（2026-12-01）。試験の全体が分かる記事を、読む順に4本。
+ * 残りは記事の一覧（/articles）へのリンクから読める
+ */
+const HOME_ARTICLE_SLUGS = ["aif-overview", "aif-domains", "aif-passing-score", "aif-study-method"] as const;
+
+/** ログインが要るリンクに付ける印（ゲストにだけ出す。GuestOnly の説明） */
+function LoginBadge() {
+  return (
+    <GuestOnly>
+      <span className="ml-2 inline-block rounded-sm border border-line px-1.5 text-xs text-sub">無料登録で使えます</span>
+    </GuestOnly>
+  );
+}
 
 /** 出題モードのタブで、回の一覧から先に見せる数（全部並べると長くなるので、最初の数件だけ。残りは一覧のページで） */
 const PREVIEW_COUNT = 4;
@@ -62,7 +90,7 @@ function modeTabs(): TabItem[] {
   const linkClass = "text-navy underline underline-offset-4 hover:no-underline";
 
   /** 回のリンクの並び（スマホでは1列、広い画面では2列） */
-  const linkList = (items: { href: string; label: string }[], label: string) => (
+  const linkList = (items: { href: string; label: string; badge?: ReactNode }[], label: string) => (
     <ul aria-label={label} className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
       {items.map((it) => (
         <li key={it.href} className="flex items-start gap-2">
@@ -70,17 +98,30 @@ function modeTabs(): TabItem[] {
           <span aria-hidden="true" className="py-1 text-sub">
             ›
           </span>
-          <Link href={it.href} className={`${linkClass} jp-phrase min-w-0 py-1`}>
-            {it.label}
-          </Link>
+          <span className="min-w-0 py-1">
+            <Link href={it.href} className={`${linkClass} jp-phrase`}>
+              {it.label}
+            </Link>
+            {it.badge}
+          </span>
         </li>
       ))}
     </ul>
   );
 
   /** パネル1つ分の中身（名前・説明・リンクの並び・大きなボタン） */
-  const panel = (id: string, title: string, text: ReactNode, links: ReactNode, href: string, button: string) => (
+  const panel = (
+    id: string,
+    title: string,
+    text: ReactNode,
+    links: ReactNode,
+    href: string,
+    button: string,
+    extra?: { top?: ReactNode; buttonNote?: ReactNode },
+  ) => (
     <Card>
+      {/* パネルの先頭に出す案内（「1問ずつ」のタブの、ゲスト向けの案内） */}
+      {extra?.top}
       <h3 className="font-bold text-navy">{title}</h3>
       <p className="mt-1">{text}</p>
       {links}
@@ -88,6 +129,7 @@ function modeTabs(): TabItem[] {
       <LinkButton href={href} size="lg" className="mt-5 w-full sm:w-auto sm:min-w-60" data-testid={`home-mode-${id}`}>
         {button}
       </LinkButton>
+      {extra?.buttonNote}
     </Card>
   );
 
@@ -128,13 +170,47 @@ function modeTabs(): TabItem[] {
         "分野と出し方を選んで、1問ずつ解き、すぐに正解と解説を読めます。解いた記録を残すので、ログインして使います（登録は無料）。",
         linkList(
           [
-            { href: "/single?order=unanswered", label: "まだ解いていない問題を解く" },
-            { href: "/single?order=wrong", label: "間違えた問題を解き直す" },
+            { href: "/single?order=unanswered", label: "まだ解いていない問題を解く", badge: <LoginBadge /> },
+            { href: "/single?order=wrong", label: "間違えた問題を解き直す", badge: <LoginBadge /> },
           ],
           "出し方を選んで解く",
         ),
         "/single",
         "1問ずつを始める",
+        {
+          /*
+            ゲスト向けの案内（2026-12-01）。1問ずつは記録を残すのでログインが要る（開放するかは開発者が決めること）。
+            ログインしていない人が「まず試したい」ときに行き止まりにならないよう、ログインなしで解ける回へ案内する
+          */
+          top: (
+            <GuestOnly>
+              <div className="mb-4 rounded-md border border-line bg-bg p-3 text-sm" data-testid="single-guest-guide">
+                <p className="font-bold">ログインしなくても、すぐに解ける回があります</p>
+                <ul className="mt-1 list-disc space-y-1 pl-5">
+                  {mocks[0] && (
+                    <li>
+                      <Link href={`/sets/${mocks[0].id}`} className={linkClass}>
+                        {mocks[0].title}（{MOCK_TOTAL}問・{MOCK_MINUTES}分）
+                      </Link>
+                    </li>
+                  )}
+                  {practiceFirsts[0] && (
+                    <li>
+                      <Link href={`/sets/${practiceFirsts[0].id}`} className={linkClass}>
+                        分野別の練習の第1回（{PRACTICE_COUNT}問・時間の制限なし）
+                      </Link>
+                    </li>
+                  )}
+                </ul>
+              </div>
+            </GuestOnly>
+          ),
+          buttonNote: (
+            <GuestOnly>
+              <p className="mt-2 text-sm text-sub">1問ずつは、無料登録をしてログインすると使えます。</p>
+            </GuestOnly>
+          ),
+        },
       ),
     },
   ];
@@ -142,18 +218,35 @@ function modeTabs(): TabItem[] {
 
 /** トップページ */
 export default function Home() {
+  const sets = loadSets();
+  const mocks = sets.filter((s) => s.mode === "mock");
+  // 分野ごとの練習の第1回（「5つの分野と配点」の各行のリンク先。第1回はゲストも解ける）
+  const practiceFirstOf = (domain: number) => sets.find((s) => s.mode === "practice" && s.domain === domain && s.number === 1);
+  /*
+    最初の画面に並べる「このサイトで解ける条件」。回の数はデータ（sets.json）から数えるので、回を足すと自動で変わる。
+    「無料」「登録なし」は、模擬試験の第1回と各分野の練習の第1回がログインなしで解けること（guest-access.ts）に合わせた文
+  */
+  const highlights = ["無料", "登録なしで解ける", "全問解説つき", `模擬試験 全${mocks.length}回`];
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10">
       <PageHeader
         title={APP_NAME}
         description="AWS 認定 AI プラクティショナー（AIF-C01）の対策を、本番と同じ問題数・時間の模擬試験と、分野別の練習でできます。"
       >
+        <ul aria-label="このサイトの特長" className="mb-4 flex flex-wrap gap-2" data-testid="home-highlights">
+          {highlights.map((h) => (
+            <li key={h} className="rounded-full border border-navy/30 bg-paper px-3 py-1 text-sm font-bold text-navy">
+              {h}
+            </li>
+          ))}
+        </ul>
         <div className="mt-2 flex flex-col gap-3 sm:flex-row">
-          <LinkButton href="/mock" size="lg">
-            模擬試験を解く
+          {/* 主なボタンは、第1回の回のページへ直接つなぐ（一覧をはさまずに解き始められるように） */}
+          <LinkButton href={mocks[0] ? `/sets/${mocks[0].id}` : "/mock"} size="lg" data-testid="home-start-mock">
+            {mocks[0] ? `${mocks[0].title}を解く（登録なし）` : "模擬試験を解く"}
           </LinkButton>
-          <LinkButton href="/practice" variant="secondary" size="lg">
-            分野別に練習する
+          <LinkButton href="/mock" variant="secondary" size="lg">
+            模擬試験の一覧へ
           </LinkButton>
         </div>
         <p className="mt-3 text-sm text-sub">
@@ -193,20 +286,77 @@ export default function Home() {
           5つの分野と配点
         </h2>
         <Card>
-          <ul className="space-y-2">
-            {DOMAINS.map((d) => (
-              // スマホでは折り返さずに「分野名（左。長いと文節で折り返す）｜配点（右）」に並べる（配点だけが次の行に落ちないように）
-              <li key={d.id} className="flex flex-wrap items-baseline justify-between gap-x-3 max-sm:flex-nowrap">
-                <span className="jp-phrase min-w-0">
-                  分野{d.id}：{d.name}
-                </span>
-                <span className="font-bold tabular-nums text-navy max-sm:shrink-0">{d.weight}%</span>
-              </li>
-            ))}
+          {/*
+            各行を、その分野の練習の第1回（分野名のリンク）と、その分野の解説記事へのリンクにする（2026-12-01）。
+            配点を見て「この分野を練習したい」と思った人が、そのまま解き始められるようにするため
+          */}
+          <ul className="space-y-3" data-testid="home-domains">
+            {DOMAINS.map((d) => {
+              const first = practiceFirstOf(d.id);
+              /*
+                その分野の記事のうち、扱う分野がいちばん少ない（その分野に絞った）記事を1本。
+                全分野をまとめた記事（aif-domains）より、その分野の中身を説明した記事のほうが役に立つため。
+                toSorted ＝ 元の配列を変えずに並べ替えた新しい配列を返す（同じ数なら元の順のまま）
+              */
+              const article = articlesForSet(d.id).toSorted(
+                (a, b) => (a.relatedDomains ?? []).length - (b.relatedDomains ?? []).length,
+              )[0];
+              return (
+                <li key={d.id}>
+                  {/* スマホでは折り返さずに「分野名（左。長いと文節で折り返す）｜配点（右）」に並べる（配点だけが次の行に落ちないように） */}
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 max-sm:flex-nowrap">
+                    {first ? (
+                      <Link href={`/sets/${first.id}`} className="jp-phrase min-w-0 text-navy underline underline-offset-4 hover:no-underline">
+                        分野{d.id}：{d.name}
+                      </Link>
+                    ) : (
+                      <span className="jp-phrase min-w-0">
+                        分野{d.id}：{d.name}
+                      </span>
+                    )}
+                    <span className="font-bold tabular-nums text-navy max-sm:shrink-0">{d.weight}%</span>
+                  </div>
+                  {article && (
+                    <p className="mt-0.5 text-sm text-sub">
+                      解説：
+                      <Link href={`/articles/${article.slug}`} className="text-navy underline underline-offset-4 hover:no-underline">
+                        {article.title}
+                      </Link>
+                    </p>
+                  )}
+                </li>
+              );
+            })}
           </ul>
-          <p className="mt-3 text-sm text-sub">分野別の練習では、1つの分野から{PRACTICE_COUNT}問を、時間の制限なしで解けます。</p>
+          <p className="mt-3 text-sm text-sub">
+            分野の名前を押すと、その分野の練習の第1回（登録なしで解ける）が開きます。分野別の練習では、1つの分野から{PRACTICE_COUNT}問を、時間の制限なしで解けます。
+          </p>
         </Card>
       </section>
+      {/* 解説記事（2026-12-01。題名は src/lib/articles.ts から読む） */}
+      <section aria-labelledby="home-articles" className="mb-10">
+        <h2 id="home-articles" className="mb-3 text-lg font-bold text-navy">
+          解説記事
+        </h2>
+        <Card>
+          <ul className="list-disc space-y-2 pl-6" data-testid="home-articles">
+            {HOME_ARTICLE_SLUGS.map((slug) => {
+              const a = getArticle(slug);
+              return (
+                <li key={a.slug}>
+                  <Link href={`/articles/${a.slug}`} className="text-navy underline underline-offset-4 hover:no-underline">
+                    {a.title}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <LinkButton href="/articles" variant="secondary" className="mt-4 w-full sm:w-auto">
+            解説記事の一覧へ（全{ARTICLES.length}本）
+          </LinkButton>
+        </Card>
+      </section>
+
       <section aria-labelledby="home-faq" className="mb-10">
         <h2 id="home-faq" className="mb-3 text-lg font-bold text-navy">
           よくある質問

@@ -50,7 +50,8 @@ test("模擬試験と練習の一覧：すべて無料の案内が出て、有�
 }) => {
   await page.goto("/mock");
   // exact: true … 2026-11-21 に足した見出し「模擬試験と練習の違い」にも当たらないよう、名前が完全に同じ見出しだけを探す
-  await expect(page.getByRole("heading", { name: "模擬試験", exact: true })).toBeVisible();
+  // 2026-12-01 から、見出しに試験の名前を小さく添えている（src/components/ExamHeading.tsx）
+  await expect(page.getByRole("heading", { level: 1, name: "基本情報技術者試験 科目B 模擬試験", exact: true })).toBeVisible();
   await expect(page.getByText("すべて無料で解けます")).toBeVisible();
   await expect(page.locator('[data-set-id="mock-01"]')).toContainText("20問・100分");
   // 以前は有料だった第2回も、ほかと同じ形のカードで、「🔒」「有料」の印は付かない

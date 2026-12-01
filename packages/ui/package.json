@@ -16,7 +16,8 @@
     "./PullToRefresh": "./src/PullToRefresh.tsx",
     "./leave-guard": "./src/leave-guard.ts",
     "./Tabs": "./src/Tabs.tsx",
-    "./CheckTiles": "./src/CheckTiles.tsx"
+    "./CheckTiles": "./src/CheckTiles.tsx",
+    "./ErrorView": "./src/ErrorView.tsx"
   },
   "peerDependencies": {
     "aws-amplify": "*",

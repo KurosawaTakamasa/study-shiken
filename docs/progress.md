@@ -975,6 +975,16 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - 答えたあとを「分類」「正解」「解説」の見出しで区切り、解説は薄い色の枠に
   - 確かめ：fe 979・aif 103・aif-core 64・single-core 15・joho1 120・bio 94 の単体テスト、lint・build、ゲストの E2E が通過。sandbox の反映・結合テスト・ログインの E2E は AWS のログインの期限切れで未実施
 
+## 2026-12-01 UI の SEO・UX 点検の指摘の直し（5つのサイト）
+
+- 5つのアプリに日本語の error.tsx（共通の部品 packages/ui/src/ErrorView.tsx。「表示できませんでした」・読み込み直す・トップへ）。bio に日本語の not-found.tsx
+- 一覧・回のページの h1 に試験名を小さい行で入れる（fe /mock・/practice・/single〈ExamHeading〉、aif /mock・/practice・/articles・/sets、joho1 /mock・/practice・/sets〈練習の回は論点名も〉、bio トップ・/practice）
+- トップ：aif・joho1・bio の主なボタンを「模擬試験 第1回を解く（登録なし）」に。fe・aif に「無料・登録なしで解ける・全問解説つき・模擬試験 全◯回」。aif に解説記事の節と、分野の行から練習の第1回・記事へのリンク。fe・aif の「1問ずつ」タブにゲスト向けの案内と「無料登録で使えます」の印（ゲストへの開放はしない）
+- 結果の画面（aif・joho1・bio）に「次の回を解く」と、いちばん低かった分野・論点・章の練習と記事へのリンク（aif の次の回は packages/aif-core/src/next-set.ts。ゲストは解ける回だけ）
+- joho1 の回のページの論点を /topics へのリンクに（名前つき）、下に「関連する解説記事」（articlesForArea）
+- fe /daily の読み込み中の表示に min-h-[70vh]（CLS 対策）
+- 確かめ：5つのアプリの lint・build・単体テスト（fe 979・aif 109・aif-core 70・joho1 123・bio 94・portal 54）、ゲストの E2E が通過（同時に流して時間切れになったものは、やり直して通過）
+
 ## 次にやること（2026-11-29 の作業の終わり）
 
 - SEO の対策を本番に入れる（開発者の指示のあと）。入れたら `npm run seo:indexnow -- --all`。

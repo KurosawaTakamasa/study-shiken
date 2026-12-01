@@ -15,7 +15,8 @@
     "./session": "./src/session.ts",
     "./my-stats": "./src/my-stats.ts",
     "./single": "./src/single.ts",
-    "./explanation": "./src/explanation.ts"
+    "./explanation": "./src/explanation.ts",
+    "./next-set": "./src/next-set.ts"
   },
   "scripts": {
     "test": "vitest run"

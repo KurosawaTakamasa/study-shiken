@@ -53,6 +53,8 @@ test("分野別の練習：10問に答えて提出すると、正答率・分野
     await expect(sections.getByRole("heading", { name, exact: true })).toBeVisible();
   }
   await expect(page.getByTestId("save-note")).toContainText("記録に残りません");
+  // ゲストの「次の回」は、ログインなしで解ける次の分野の第1回（2026-12-01）
+  await expect(page.getByTestId("next-set-link")).toHaveAttribute("href", "/sets/aif-p2-01");
 });
 
 test("選択肢にマウスを乗せると、マウスの形が指（pointer）になる（2026-11-29）", async ({ page }) => {
@@ -193,7 +195,8 @@ test("トップの出題モードは、模擬試験・分野別の練習・1問�
   const tabs = page.getByRole("tablist", { name: "出題の入口" });
   await expect(tabs.getByRole("tab")).toHaveText(["模擬試験", "分野別の練習", "1問ずつ"]);
   // はじめは模擬試験のパネル。回のリンクと、一覧への大きなボタンがある
-  await expect(page.getByRole("link", { name: "模擬試験 第1回" })).toHaveAttribute("href", "/sets/aif-mock-01");
+  // exact：最初の画面の「模擬試験 第1回を解く（登録なし）」と区別するため
+  await expect(page.getByRole("link", { name: "模擬試験 第1回", exact: true })).toHaveAttribute("href", "/sets/aif-mock-01");
   await expect(page.getByTestId("home-mode-mock")).toHaveAttribute("href", "/mock");
   // 選んでいないパネルも HTML には入っている（hidden で隠しているだけ）
   await expect(page.getByTestId("home-mode-single")).toBeAttached();
@@ -207,4 +210,23 @@ test("トップの出題モードは、模擬試験・分野別の練習・1問�
   await tabs.getByRole("tab", { name: "分野別の練習" }).press("ArrowRight");
   await expect(tabs.getByRole("tab", { name: "1問ずつ" })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByTestId("home-mode-single")).toHaveAttribute("href", "/single");
+  // ゲストには、1問ずつのパネルの先頭に、ログインなしで解ける回への案内と、ログインが要るリンクの印が出る（2026-12-01）
+  await expect(page.getByTestId("single-guest-guide").getByRole("link").first()).toHaveAttribute("href", "/sets/aif-mock-01");
+  await expect(page.getByRole("tabpanel").getByText("無料登録で使えます").first()).toBeVisible();
+});
+
+test("トップの最初の画面：無料・登録なし・全問解説つき・回の数と、第1回へ直接つなぐボタン（2026-12-01）", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("home-highlights").getByRole("listitem")).toHaveText([
+    "無料",
+    "登録なしで解ける",
+    "全問解説つき",
+    /^模擬試験 全\d+回$/,
+  ]);
+  await expect(page.getByTestId("home-start-mock")).toHaveText("模擬試験 第1回を解く（登録なし）");
+  await expect(page.getByTestId("home-start-mock")).toHaveAttribute("href", "/sets/aif-mock-01");
+  // 5つの分野の行は、その分野の練習の第1回と、解説記事へのリンク
+  await expect(page.getByTestId("home-domains").getByRole("link", { name: /^分野3：/ })).toHaveAttribute("href", "/sets/aif-p3-01");
+  await expect(page.getByTestId("home-articles").getByRole("link")).toHaveCount(4);
+  await expect(page.getByRole("link", { name: /解説記事の一覧へ/ })).toHaveAttribute("href", "/articles");
 });

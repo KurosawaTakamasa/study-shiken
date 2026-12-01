@@ -33,7 +33,14 @@ export default function PracticePage() {
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
       <Breadcrumbs items={[{ name: "トップ", href: "/" }, { name: "論点の練習", href: "/practice" }]} />
       <PageHeader
-        title="論点の練習"
+        // 見出し（h1）に試験の名前を入れる（検索エンジンが「何の試験の論点の練習か」を読み取るため。2026-12-01）。
+        // 見た目を短く保つため、試験の名前だけを小さい1行にする
+        title={
+          <>
+            <span className="block text-sm font-normal text-sub">共通テスト 情報Ⅰ</span>
+            論点の練習の一覧
+          </>
+        }
         description="1つの論点の短い問題（第1問の小問の形）を、時間の制限なしで解きます。苦手な論点をくり返し練習できます。"
       />
       <div className="space-y-8">

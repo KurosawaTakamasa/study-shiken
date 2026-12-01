@@ -27,8 +27,17 @@ export default function MockPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
       <Breadcrumbs items={[{ name: "トップ", href: "/" }, { name: "模擬試験", href: "/mock" }]} />
+      {/*
+        見出し（h1）に試験の名前を入れる（2026-12-01 の SEO の点検。検索から来た人と検索エンジンに、何の試験のページかを伝えるため）。
+        見た目を短く保つため、試験の名前は h1 の中の小さい行にする
+      */}
       <PageHeader
-        title="模擬試験"
+        title={
+          <>
+            <span className="block text-sm font-normal text-sub">AWS 認定 AI プラクティショナー（AIF-C01）</span>
+            模擬試験（全{sets.length}回）
+          </>
+        }
         description={`本番と同じ${MOCK_TOTAL}問・${MOCK_MINUTES}分です。分野の配点どおりに出題します。回ごとに問題が違います（同じ問題は、ほかの回には出ません）。第1回は登録なしで解けます。`}
       />
       <SetList sets={sets} testId="mock-sets" />

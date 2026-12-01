@@ -147,6 +147,20 @@ export function splitRelatedArticles(slug: string): { related: ArticleMeta[]; ot
 }
 
 /**
+ * 回のページ（/sets/<ID>）の下と、結果の画面に出す「関連する解説記事」を選ぶ（2026-12-01 の UI の点検で足した。
+ * AWS AI のアプリの articlesForSet と同じ考え方）。
+ * 問題を解いた人が、その分野の解説を読みに行けるようにするためと、記事と回のページをたがいにリンクでつなぐためです
+ * （検索エンジンは、リンクをたどってページどうしの関係を知る）。
+ *
+ * @param area 論点の練習ならその論点の分野（1〜4）。模擬試験（全分野から出る）は undefined
+ * @returns 分野の練習 … その分野を扱う記事。模擬試験 … 試験の全体の話の記事（概要・勉強法）。どちらも ARTICLES の順
+ */
+export function articlesForArea(area: number | undefined): ArticleMeta[] {
+  if (area === undefined) return ARTICLES.filter((a) => (a.relatedAreas ?? []).length === 0);
+  return ARTICLES.filter((a) => (a.relatedAreas ?? []).includes(area));
+}
+
+/**
  * "2026-11-29" を「2026年11月29日」にする（new Date() を使わないのは、時刻の地域の設定で日付がずれないようにするため）。
  *
  * @param iso "2026-11-29" の形の日付

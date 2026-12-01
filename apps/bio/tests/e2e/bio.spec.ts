@@ -43,7 +43,12 @@ async function solveMock(page: Page) {
 
 test("トップ：公式の事実（出典と確認日）・回の一覧・よくある質問・フッター", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1, name: "高校生物 演習" })).toBeVisible();
+  // h1 には試験名の小さい行とアプリの名前が入る（2026-12-01 の SEO の点検）
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("共通テスト「生物基礎」");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("高校生物 演習");
+  // 主なボタンは、模擬試験の第1回のページへ直接つながる。一覧へは2番めのリンク（2026-12-01）
+  await expect(page.getByRole("link", { name: "模擬試験 第1回を解く（登録なし）" })).toHaveAttribute("href", `/sets/${MOCK_ID}`);
+  await expect(page.getByRole("link", { name: "模擬試験の一覧を見る" })).toHaveAttribute("href", "/mock");
   await expect(page.getByTestId("exam-facts")).toContainText("60分");
   await expect(page.getByText(/出典（2026-11-29 に確認）/)).toBeVisible();
   await expect(page.getByRole("link", { name: /令和9年度大学入学者選抜に係る大学入学共通テスト実施要項/ })).toHaveAttribute("href", /dnc\.ac\.jp/);
@@ -85,6 +90,14 @@ test("模擬試験：全部に答えて提出すると、得点・分野別・�
   await expect(page.getByRole("heading", { name: "問う力ごとの正答率" })).toBeVisible();
   await expect(page.getByTestId("explanation").first()).toBeVisible();
   await expect(page.getByTestId("save-note")).toContainText("この端末");
+  // 次の回を解くボタン（2026-12-01）。第1回の次は第2回
+  await expect(page.getByTestId("result-next-set")).toHaveAttribute("href", "/sets/bio-kiso-mock-02");
+  // いちばん正答率が低かった章の案内（全問正解でなければ出る）。練習・記事（または記事の一覧）・用語へのリンク
+  const weak = page.getByTestId("result-weak-field");
+  if (await weak.count()) {
+    await expect(weak.getByRole("link", { name: /を解く$/ })).toHaveAttribute("href", /^\/sets\/bio-kiso-c\d-01$/);
+    await expect(weak.getByRole("link", { name: /^第\d章の用語を見る$/ })).toBeVisible();
+  }
   // この端末の記録のページに、今の結果が出る
   await page.goto("/history");
   await expect(page.getByTestId("history")).toContainText("模擬試験");

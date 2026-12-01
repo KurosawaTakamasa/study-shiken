@@ -9,8 +9,15 @@
   ここに届く正解・解説は、提出のあとにサーバー（ゲストは submitGuestExam、ログイン中は Lambda submitAifAttempt）が返したものです。
   ログイン中は結果が記録に残ったことを、ゲストにはログインすると記録が残ることを、「次にやること」の中で知らせます。
   "use client" にしているのは、解説の開け閉め（状態）を持つためです。
+
+  ■ 次の回と、苦手な分野への案内（2026-12-01 の UI の点検で足した。基本情報の ResultScreen.tsx の「次にやること」が見本）
+    - 「次の回を解く」… 一覧に戻らずに続けられるようにする。どの回を勧めるかは packages/aif-core/src/next-set.ts で決める。
+      ゲストには、ログインなしで解ける回だけを勧める（解けない回を勧めても、開いた先でログインを求められるだけのため）。
+    - 「苦手な分野を復習する」… いちばん正答率が低かった分野の、練習の第1回と解説記事へのリンク。
+      回と記事の一覧はサーバー側（回のページ）で作って、名前と URL だけを受け取る（正解などは含まない）。
 */
 
+import Link from "next/link";
 import { useState } from "react";
 
 import { domainName } from "@study-shiken/aif-core/domains";
@@ -20,6 +27,12 @@ import { LABELS, type PublicQuestion } from "@study-shiken/aif-core/types";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { AnswerSections } from "@/components/ExplanationView";
+
+/** 結果の画面に出す「次の回」（ID と名前だけ） */
+export type NextSetLink = { id: string; title: string };
+
+/** 分野ごとの復習のリンク（その分野の練習の第1回と、その分野の解説記事）。回のページ（サーバー側）で作る */
+export type DomainLinks = Record<number, { practice: NextSetLink | null; articles: { slug: string; title: string }[] }>;
 
 /**
  * 結果画面。
@@ -31,6 +44,9 @@ import { AnswerSections } from "@/components/ExplanationView";
  * @param props.saved 記録に残ったか（ログイン中に提出した）。ゲストなら false
  * @param props.late 締め切りを過ぎて届き、途中保存の解答で採点したか
  * @param props.loginHref ゲストに出す「ログイン」のリンク先（ログインのあと、この回に戻る）
+ * @param props.setId 今解いた回の ID（苦手な分野の練習が、今の回と同じならリンクを出さないため）
+ * @param props.next 次に解く回（ゲストなら解ける回だけ）。ないときは null か省略（ボタンを出さない）
+ * @param props.domainLinks 分野ごとの復習のリンク。省略したら「苦手な分野を復習する」を出さない
  */
 export function ResultView({
   result,
@@ -40,6 +56,9 @@ export function ResultView({
   saved,
   late = false,
   loginHref,
+  setId,
+  next,
+  domainLinks,
 }: {
   result: GradedSet;
   questions: PublicQuestion[];
@@ -48,18 +67,30 @@ export function ResultView({
   saved: boolean;
   late?: boolean;
   loginHref: string;
+  setId?: string;
+  next?: NextSetLink | null;
+  domainLinks?: DomainLinks;
 }) {
   // 最初に開いておく解説：不正解の問題
   const [open, setOpen] = useState<Set<string>>(() => new Set(result.items.filter((i) => !i.correct).map((i) => i.id)));
   const byId = new Map(questions.map((q) => [q.id, q]));
   const wrong = result.items.filter((i) => !i.correct).length;
+  /*
+    いちばん正答率が低かった分野（全問正解の分野しかないときは null）。
+    同じ正答率なら、先に並んでいる（番号の小さい）分野にする。reduce ＝ 配列を1つの値にまとめる関数
+  */
+  const weakest = result.byDomain
+    .filter((d) => d.total > 0 && d.rate < 100)
+    .reduce<(typeof result.byDomain)[number] | null>((min, d) => (min === null || d.rate < min.rate ? d : min), null);
+  const weakLinks = weakest && domainLinks ? domainLinks[weakest.domain] : undefined;
+  const weakPractice = weakLinks?.practice && weakLinks.practice.id !== setId ? weakLinks.practice : null;
 
   /** 1問の解説を開く・閉じる */
   function toggle(id: string) {
-    const next = new Set(open);
-    if (next.has(id)) next.delete(id);
-    else next.add(id);
-    setOpen(next);
+    const nextOpen = new Set(open);
+    if (nextOpen.has(id)) nextOpen.delete(id);
+    else nextOpen.add(id);
+    setOpen(nextOpen);
   }
 
   return (
@@ -91,6 +122,12 @@ export function ResultView({
               間違えた{wrong}問の解説を見る
             </Button>
           )}
+          {/* 次の回。全問正解のときは、これをいちばん目立つボタンにする（間違いがあれば、解説を読むのが先なので2番め） */}
+          {next && (
+            <LinkButton href={`/sets/${next.id}`} variant={wrong > 0 ? "secondary" : "primary"} data-testid="next-set-link">
+              次の回を解く（{next.title}）
+            </LinkButton>
+          )}
           {onRestart ? (
             <Button variant="secondary" onClick={onRestart}>
               もう一度解く
@@ -121,6 +158,29 @@ export function ResultView({
           <p className="mt-2 text-sm font-bold text-ng">
             時間を過ぎてから届いたので、時間内に保存されていた解答で採点しました。
           </p>
+        )}
+        {weakest && weakLinks && (weakPractice || weakLinks.articles.length > 0) && (
+          <div className="mt-4 border-t border-line pt-4" data-testid="weak-domain">
+            <h3 className="font-bold">
+              苦手な分野を復習する：<span className="jp-phrase">分野{weakest.domain}：{domainName(weakest.domain)}</span>（{weakest.rate}%）
+            </h3>
+            <ul className="mt-2 list-disc space-y-1 pl-6 text-sm">
+              {weakPractice && (
+                <li>
+                  <Link href={`/sets/${weakPractice.id}`} className="text-navy underline underline-offset-4 hover:no-underline">
+                    この分野の練習（{weakPractice.title}）を解く
+                  </Link>
+                </li>
+              )}
+              {weakLinks.articles.map((a) => (
+                <li key={a.slug}>
+                  <Link href={`/articles/${a.slug}`} className="text-navy underline underline-offset-4 hover:no-underline">
+                    {a.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </Card>
 

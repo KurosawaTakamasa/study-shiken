@@ -31,7 +31,7 @@ import { useEffect, useEffectEvent, useState } from "react";
 import { startExam, submitExam, type SetView } from "@/app/actions";
 import { BlockView } from "@/components/BlockView";
 import { ChoicesView } from "@/components/ChoicesView";
-import { ResultView } from "@/components/ResultView";
+import { ResultView, type SetLink } from "@/components/ResultView";
 import { Button } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
 import { saveEntry } from "@/lib/history";
@@ -136,8 +136,22 @@ export function PartView({
  * @param props.setId 回の ID
  * @param props.startLabel 開始ボタンの文字
  * @param props.minutes 時間の目安（分）。章別の練習は null（時間の制限なし）
+ * @param props.next 次の回（ID と名前だけ。結果画面の「次の回を解く」に使う）。最後の回なら null
+ * @param props.practiceByField 章ごとの練習の第1回（ID と名前だけ。結果画面の「苦手な章の練習」に使う）
  */
-export function ExamRunner({ setId, startLabel, minutes }: { setId: string; startLabel: string; minutes: number | null }) {
+export function ExamRunner({
+  setId,
+  startLabel,
+  minutes,
+  next,
+  practiceByField,
+}: {
+  setId: string;
+  startLabel: string;
+  minutes: number | null;
+  next: SetLink | null;
+  practiceByField: Partial<Record<number, SetLink>>;
+}) {
   const [phase, setPhase] = useState<Phase>("ready");
   const [error, setError] = useState("");
   const [chosenMinutes, setChosenMinutes] = useState<number | null>(minutes);
@@ -235,7 +249,17 @@ export function ExamRunner({ setId, startLabel, minutes }: { setId: string; star
   }, [phase, endsAt]);
 
   if (phase === "result" && result && set) {
-    return <ResultView result={result.graded} set={set} questions={questions} saved={result.saved} onRestart={() => setPhase("ready")} />;
+    return (
+      <ResultView
+        result={result.graded}
+        set={set}
+        questions={questions}
+        saved={result.saved}
+        onRestart={() => setPhase("ready")}
+        next={next}
+        practiceByField={practiceByField}
+      />
+    );
   }
 
   if (phase === "ready" || phase === "loading" || !set) {

@@ -29,7 +29,14 @@ export default function MockPage() {
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
       <Breadcrumbs items={[{ name: "トップ", href: "/" }, { name: "模擬試験", href: "/mock" }]} />
       <PageHeader
-        title="模擬試験"
+        // 見出し（h1）に試験の名前を入れる（検索エンジンが「何の試験の模擬試験か」を読み取るため。2026-12-01）。
+        // 見た目を短く保つため、試験の名前だけを小さい1行にする
+        title={
+          <>
+            <span className="block text-sm font-normal text-sub">共通テスト 情報Ⅰ</span>
+            模擬試験の一覧
+          </>
+        }
         description={`本番と同じ${MOCK_MINUTES}分・${MOCK_POINTS}点で、第1問（小問集合）・第2問A・B・第3問（プログラミング）・第4問（データの活用）を出題します。回ごとに問題が違います。時間になると、それまでの解答で自動的に提出されます。`}
       />
       <SetList sets={sets} testId="mock-sets" />

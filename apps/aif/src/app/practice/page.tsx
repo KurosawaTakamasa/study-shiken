@@ -29,8 +29,17 @@ export default function PracticeIndexPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
       <Breadcrumbs items={[{ name: "トップ", href: "/" }, { name: "分野別の練習", href: "/practice" }]} />
+      {/*
+        見出し（h1）に試験の名前を入れる（2026-12-01 の SEO の点検。検索から来た人と検索エンジンに、何の試験のページかを伝えるため）。
+        見た目を短く保つため、試験の名前は h1 の中の小さい行にする
+      */}
       <PageHeader
-        title="分野別の練習"
+        title={
+          <>
+            <span className="block text-sm font-normal text-sub">AWS 認定 AI プラクティショナー（AIF-C01）</span>
+            分野別の練習
+          </>
+        }
         description={`1つの分野から${PRACTICE_COUNT}問を、時間の制限なしで解きます。苦手な分野をくり返し練習できます。各分野の第1回は登録なしで解けます。`}
       />
       <div className="space-y-8">

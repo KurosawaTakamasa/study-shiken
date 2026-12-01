@@ -24,6 +24,7 @@ import { SingleGuide } from "./SingleGuide";
 import { SINGLE_LOADING_CLASS } from "./single-loading";
 import { SingleScreen } from "./SingleScreen";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ExamHeading } from "@/components/ExamHeading";
 import { PageHeader } from "@/components/ui/Card";
 import { publicPage } from "@/lib/seo";
 
@@ -49,7 +50,8 @@ export default function SinglePage() {
         ]}
       />
       <PageHeader
-        title="1問ずつ"
+        // 見出しに試験の名前を小さく添える（2026-12-01。ExamHeading の説明）
+        title={<ExamHeading>1問ずつ</ExamHeading>}
         description="分野と難易度を選んで、1問ずつ解けます。解答するとすぐに正誤と解説が出ます。まだ解いていない問題、前にまちがえた問題から順に出ます。"
       />
       {/*

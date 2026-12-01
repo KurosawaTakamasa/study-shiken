@@ -156,6 +156,22 @@ export default function Home() {
         title={APP_NAME}
         description="大学入学共通テスト「情報Ⅰ」の対策を、本番と同じ60分・100点の模擬試験と、論点ごとの短い練習でできます。"
       >
+        {/*
+          主な操作（2026-12-01 の UI の点検。基本情報のアプリのトップと同じ形）。
+          いちばん目立つボタンで模擬試験の第1回の回のページへ直接つなぎ、一覧のページは2番めのリンクにする。
+          一覧を経ずに解き始められるようにして、はじめて来た人が迷わないようにするため。
+          スマホ幅では縦に並べ（flex-col）、640px 以上で横に並べる（横にはみ出さないように）
+        */}
+        {mocks[0] && (
+          <div className="mb-3 flex flex-col gap-3 sm:flex-row">
+            <LinkButton href={`/sets/${mocks[0].id}`} size="lg" data-testid="home-first-mock">
+              {mocks[0].title.replace("【見本】", "")}を解く（登録なし）
+            </LinkButton>
+            <LinkButton href="/mock" variant="secondary" size="lg">
+              模擬試験の一覧へ
+            </LinkButton>
+          </div>
+        )}
         <p className="text-sm text-sub">
           すべて無料で、登録しなくても解けます。答えはマークシートと同じく、空欄（ア・イ…）ごとに番号や数字を選びます。解いた結果は、この端末のブラウザの中だけに残ります。
         </p>

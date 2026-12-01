@@ -12,6 +12,7 @@ import {
   ARTICLE_DESCRIPTION_MAX_LENGTH,
   ARTICLES,
   articleDateTime,
+  articlesForArea,
   formatArticleDate,
   getArticle,
   splitRelatedArticles,
@@ -103,5 +104,20 @@ describe("記事の本文のリンク切れ", () => {
       }
       for (const [, slug] of src.matchAll(/href="\/articles\/([^"#?]+)"/g)) expect(() => getArticle(slug), `${a.slug} → /articles/${slug}`).not.toThrow();
     }
+  });
+});
+
+describe("回のページの関連する解説記事（articlesForArea）", () => {
+  it("模擬試験（分野なし）は、試験の全体の話の記事（分野を持たない記事）だけ", () => {
+    const list = articlesForArea(undefined);
+    expect(list.map((a) => a.slug)).toEqual(["joho1-overview", "joho1-study-plan"]);
+  });
+
+  it("論点の練習は、その分野を扱う記事だけ（分野3 ＝ プログラミング）", () => {
+    expect(articlesForArea(3).map((a) => a.slug)).toEqual(["joho1-program-notation"]);
+  });
+
+  it("どの分野（1〜4）にも、少なくとも1本の記事がある（回のページの欄が空にならないように）", () => {
+    for (const area of [1, 2, 3, 4]) expect(articlesForArea(area).length).toBeGreaterThan(0);
   });
 });

@@ -15,7 +15,7 @@
   ログインしているかどうかで変わる部分（開始ボタンの案内・どこで採点するか）は、ブラウザ側の部品 ExamRunner が決めます。
 */
 
-import { domainName } from "@study-shiken/aif-core/domains";
+import { DOMAINS, domainName } from "@study-shiken/aif-core/domains";
 import { canGuestTake } from "@study-shiken/aif-core/guest-access";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -25,6 +25,7 @@ import type { AifSet } from "@study-shiken/aif-core/sets";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ExamRunner } from "@/components/ExamRunner";
+import type { DomainLinks } from "@/components/ResultView";
 import { PageHeader } from "@/components/ui/Card";
 import { articlesForSet } from "@/lib/articles";
 import { findSet, loadBody, loadSets } from "@/lib/questions.server";
@@ -41,6 +42,26 @@ function describe(set: AifSet): string {
   return set.mode === "mock"
     ? `AWS 認定 AI プラクティショナー（AIF-C01）の${set.title}。本番と同じ${set.questionIds.length}問・${set.minutes}分で、5つの分野から配点どおりに出題します。全問に解説つき。`
     : `AWS 認定 AI プラクティショナー（AIF-C01）の分野${set.domain}「${domainName(set.domain ?? 0)}」の練習 第${set.number}回。${set.questionIds.length}問を時間の制限なしで解けます。全問に解説つき。`;
+}
+
+/**
+ * 結果の画面の「苦手な分野を復習する」に出すリンク（分野ごとの練習の第1回と、解説記事）を作る（2026-12-01）。
+ * 回と記事の一覧はサーバー側にあるので、ここで名前と URL だけにまとめて、ブラウザ側の部品（ExamRunner）に渡す。
+ * 練習の第1回は、ゲストも解ける回（packages/aif-core/src/guest-access.ts）。
+ *
+ * @param sets すべての回
+ * @returns 分野の番号ごとのリンク
+ */
+function domainLinks(sets: AifSet[]): DomainLinks {
+  const links: DomainLinks = {};
+  for (const d of DOMAINS) {
+    const first = sets.find((s) => s.mode === "practice" && s.domain === d.id && s.number === 1);
+    links[d.id] = {
+      practice: first ? { id: first.id, title: first.title } : null,
+      articles: articlesForSet(d.id).map((a) => ({ slug: a.slug, title: a.title })),
+    };
+  }
+  return links;
 }
 
 /**
@@ -122,8 +143,21 @@ function SetBody({ setId }: { setId: string }) {
     <>
       {/* パンくず（画面の案内と、検索エンジン向けの BreadcrumbList を一緒に出す） */}
       <Breadcrumbs items={[{ name: "トップ", href: "/" }, list, { name: set.title, href: `/sets/${set.id}` }]} />
+      {/*
+        見出し（h1）に試験の名前とテーマを入れる（2026-12-01 の SEO の点検。回の名前だけだと、何の試験の回か分からないため）。
+        見た目を短く保つため、試験の名前は h1 の中の小さい行にする（生物基礎のアプリの回のページと同じ形）。
+        練習の回は、分野の名前も入れる
+      */}
       <PageHeader
-        title={set.title}
+        title={
+          <>
+            <span className="block text-sm font-normal text-sub">AWS 認定 AI プラクティショナー（AIF-C01）</span>
+            {set.title}
+            {set.mode === "practice" && set.domain !== null && (
+              <span className="block text-base sm:text-lg">分野{set.domain}：{domainName(set.domain)}</span>
+            )}
+          </>
+        }
         description={
           set.mode === "mock"
             ? `${describe(set)}時間になると、それまでの解答で自動的に提出されます。`
@@ -134,6 +168,9 @@ function SetBody({ setId }: { setId: string }) {
         setId={set.id}
         guestAllowed={canGuestTake(set)}
         startLabel={set.mode === "mock" ? "模擬試験を始める" : "練習を始める"}
+        // 結果の画面の「次の回を解く」に使う（ID・種類・分野・番号・名前だけ。問題の ID は送らない）
+        sets={loadSets().map((s) => ({ id: s.id, mode: s.mode, domain: s.domain, number: s.number, title: s.title }))}
+        domainLinks={domainLinks(loadSets())}
       />
       {/*
         この回で出るテーマ。解く前に範囲を知りたい人のためと、ページごとに違う中身を検索エンジンに伝えるため（2026-11-29）。

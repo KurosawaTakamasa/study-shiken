@@ -27,6 +27,7 @@ import Link from "next/link";
 import { RelatedArticles } from "@/components/article/RelatedArticles";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Card, Notice, PageHeader } from "@/components/ui/Card";
+import { ExamHeading } from "@/components/ExamHeading";
 import { SetList } from "@/components/sets/SetList";
 import { featureSubCategoryLimit, setFeatureText } from "@/lib/set-summary";
 import { countByCategory, getSetsByMode, getSetSummary, minutesLabel, MODE_PAGES } from "@/lib/sets";
@@ -77,7 +78,8 @@ export function SetListPage({ mode }: { mode: ExamMode }) {
           { name: page.title, href: page.href },
         ]}
       />
-      <PageHeader title={page.title} description={page.description}>
+      {/* 見出しに試験の名前を小さく添える（2026-12-01。ExamHeading の説明） */}
+      <PageHeader title={<ExamHeading>{page.title}</ExamHeading>} description={page.description}>
         <p className="text-sm">
           ほかの解き方：
           <Link href={other.href} className="text-navy underline">

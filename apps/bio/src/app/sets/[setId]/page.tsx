@@ -55,6 +55,35 @@ function topicsOf(set: BioSet): { id: string; field: number; lec: string; topic:
 }
 
 /**
+ * 次の回（結果画面の「次の回を解く」に使う）。
+ * 同じモード（章別の練習なら同じ章）で、番号が今の回より大きいもののうち、いちばん小さい回です
+ * （apps/fe/shared/next-set.ts の nextSet と同じ考え方。ID の文字を足し算して作らないのは、存在しない回へのリンクを作らないため）。
+ * 見本の回（preview）は勧めない。画面には ID と名前だけを渡す（問題の ID などは送らない）。
+ *
+ * @param set 今の回
+ * @returns 次の回。最後の回なら null
+ */
+function nextOf(set: BioSet): { id: string; title: string } | null {
+  const later = loadSets()
+    .filter((s) => !s.preview && s.mode === set.mode && s.chapter === set.chapter && s.number > set.number)
+    .sort((a, b) => a.number - b.number);
+  return later[0] ? { id: later[0].id, title: later[0].title } : null;
+}
+
+/**
+ * 章ごとの練習の第1回（結果画面の「いちばん正答率が低かった章の練習」に使う）。ID と名前だけ。
+ *
+ * @returns 章の番号 → その章の練習の第1回
+ */
+function practiceByField(): Partial<Record<number, { id: string; title: string }>> {
+  const map: Partial<Record<number, { id: string; title: string }>> = {};
+  for (const s of loadSets()) {
+    if (s.mode === "chapter" && s.chapter && !s.preview && !map[s.chapter]) map[s.chapter] = { id: s.id, title: s.title };
+  }
+  return map;
+}
+
+/**
  * 回ごとの題名と正規の URL。
  *
  * @param props.params URL の [setId] の値（Promise）
@@ -117,7 +146,13 @@ function SetBody({ setId }: { setId: string }) {
         title={set.title}
         description={set.mode === "mock" ? `${describe(set)}時間になると、それまでの解答で自動的に提出されます。` : describe(set)}
       />
-      <ExamRunner setId={set.id} minutes={set.minutes} startLabel={set.mode === "mock" ? "模擬試験を始める" : "練習を始める"} />
+      <ExamRunner
+        setId={set.id}
+        minutes={set.minutes}
+        startLabel={set.mode === "mock" ? "模擬試験を始める" : "練習を始める"}
+        next={nextOf(set)}
+        practiceByField={practiceByField()}
+      />
       {/*
         この回で出るテーマ。解く前に範囲を知りたい人のためと、ページごとに違う中身を検索エンジンに伝えるため。
         <details> ＝ 押すと開く欄（解いている間に目に入らないよう、最初は閉じておく）

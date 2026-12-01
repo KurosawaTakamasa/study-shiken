@@ -36,7 +36,9 @@ import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { startGuestExam, submitGuestExam } from "@/app/actions";
-import { ResultView } from "@/components/ResultView";
+import { nextSetFor, type SetRef } from "@study-shiken/aif-core/next-set";
+
+import { ResultView, type DomainLinks } from "@/components/ResultView";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
 import { fetchResume, saveSession, startSession, submitAttempt, type ResumableSession } from "@/lib/aif-backend";
@@ -77,15 +79,21 @@ function answeredOnly(questions: PublicQuestion[], answers: AnswerMap): AnswerMa
  * @param props.setId 回の ID
  * @param props.guestAllowed ログインしなくても解ける回か（画面の案内に使う。本当に止めるのはサーバー）
  * @param props.startLabel 開始ボタンの文字
+ * @param props.sets すべての回（ID・種類・分野・番号・名前だけ）。結果の画面の「次の回を解く」を決めるのに使う
+ * @param props.domainLinks 分野ごとの復習のリンク（結果の画面の「苦手な分野を復習する」に使う）
  */
 export function ExamRunner({
   setId,
   guestAllowed,
   startLabel,
+  sets = [],
+  domainLinks,
 }: {
   setId: string;
   guestAllowed: boolean;
   startLabel: string;
+  sets?: SetRef[];
+  domainLinks?: DomainLinks;
 }) {
   const authStatus = useAuthStatus();
   const loginHref = `/login?next=${encodeURIComponent(`/sets/${setId}`)}`;
@@ -311,6 +319,13 @@ export function ExamRunner({
         saved={result.saved}
         late={result.late}
         loginHref={loginHref}
+        setId={setId}
+        /*
+          次の回。ログインしていると確かめられないうちは、ゲストとして「ゲストが解ける回」だけから選ぶ
+          （ログイン中の人に、解ける回を少なめに勧めるほうが、解けない回を勧めるより困らないため）
+        */
+        next={nextSetFor(setId, sets, authStatus !== "authenticated")}
+        domainLinks={domainLinks}
       />
     );
   }

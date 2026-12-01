@@ -56,6 +56,9 @@ test("トップ：試験の概要（出典つき）・模擬試験の回・よ�
   await expect(facts.getByRole("link").first()).toHaveAttribute("href", /^https:\/\/www\.dnc\.ac\.jp\//);
   await expect(page.getByTestId("home-sets").getByRole("link")).not.toHaveCount(0);
   await expect(page.getByRole("heading", { name: "よくある質問" })).toBeVisible();
+  // 主なボタン（2026-12-01）：模擬試験の第1回の回のページへ直接つながる
+  await expect(page.getByTestId("home-first-mock")).toHaveText("模擬試験 第1回を解く（登録なし）");
+  await expect(page.getByTestId("home-first-mock")).toHaveAttribute("href", "/sets/j1-mock-01");
 
   // 出題の入口のタブ（2026-12-01）：はじめは「模擬試験」。押すと、そのパネルの一覧と大きなボタンが出る
   const entry = page.getByRole("tablist", { name: "出題の入口" });
@@ -97,11 +100,27 @@ test("模擬試験：60分のタイマーつきで始まり、提出すると得
   // 解説のトレース表（問題が増えたので、いくつかある。少なくとも1つ出ていればよい）
   await expect(page.getByTestId("trace-table").first()).toBeVisible();
   await expect(page.getByTestId("save-note")).toContainText("この端末のブラウザの中だけ");
+  // 次にやること（2026-12-01）：次の回へのボタンと、得点の割合が低かったところの練習・記事へのリンク
+  await expect(page.getByTestId("next-set-link")).toHaveAttribute("href", /^\/sets\/j1-mock-02$/);
+  await expect(page.getByTestId("weak-spots").getByRole("link", { name: "論点の練習" })).toHaveAttribute("href", /^\/practice#area-\d$/);
 
   // 記録のページに、今の回が残っている
   await page.goto("/record");
   await expect(page.getByTestId("local-note")).toContainText("サーバーには送りません");
   await expect(page.getByTestId("guest-records")).toContainText("模擬試験 第1回");
+});
+
+test("回のページ：見出しに試験名と論点名、中身の論点は論点のページへのリンク、関連する解説記事", async ({ page }) => {
+  await page.goto("/sets/j1-mock-01");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("共通テスト 情報Ⅰ模擬試験 第1回");
+  await page.getByTestId("set-contents").locator("summary").click();
+  await expect(page.getByTestId("set-contents").getByRole("link").first()).toHaveAttribute("href", /^\/topics\/[A-Z]\d{2}$/);
+  await expect(page.getByTestId("set-articles").getByRole("link").first()).toHaveAttribute("href", /^\/articles\//);
+
+  // 論点の練習の回は、記号だけでなく論点の名前も見出しに入る
+  await page.goto("/practice");
+  await page.getByTestId("topic-sets-S01").getByRole("link").first().click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("（S01）の練習 第1回");
 });
 
 test("解く前の画面のデータに、正解・解説が入っていない", async ({ page }) => {

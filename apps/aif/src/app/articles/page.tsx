@@ -26,7 +26,18 @@ export default function ArticlesPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
       <Breadcrumbs items={[{ name: "トップ", href: "/" }, { name: "解説記事", href: "/articles" }]} />
-      <PageHeader title="解説記事" description="AWS 認定 AI プラクティショナー（AIF-C01）の試験と勉強のしかたを解説します。" />
+      {/*
+        見出し（h1）に試験の名前を入れる（2026-12-01 の SEO の点検。検索から来た人と検索エンジンに、何の試験のページかを伝えるため）。
+        見た目を短く保つため、試験の名前は h1 の中の小さい行にする
+      */}
+      <PageHeader
+        title={
+          <>
+            <span className="block text-sm font-normal text-sub">AWS 認定 AI プラクティショナー（AIF-C01）</span>
+            解説記事
+          </>
+        }
+        description="AWS 認定 AI プラクティショナー（AIF-C01）の試験と勉強のしかたを解説します。" />
       <ul className="space-y-3" data-testid="article-list">
         {ARTICLES.map((a) => (
           <li key={a.slug}>

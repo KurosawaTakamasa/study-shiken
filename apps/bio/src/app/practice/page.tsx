@@ -27,7 +27,16 @@ export default function PracticePage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
       <Breadcrumbs items={[{ name: "トップ", href: "/" }, { name: "章別の練習", href: "/practice" }]} />
-      <PageHeader title="章別の練習" description="授業の章ごとに、時間の制限なしで解けます。定期テストの前の復習にも使えます。" />
+      {/* 見出し（h1）に試験名を入れる（2026-12-01 の SEO の点検）。見た目を短く保つため、試験名の行だけ小さくする */}
+      <PageHeader
+        title={
+          <>
+            <span className="block text-sm font-normal text-sub">共通テスト「生物基礎」</span>
+            章別の練習問題（第1〜6章）
+          </>
+        }
+        description="授業の章ごとに、時間の制限なしで解けます。定期テストの前の復習にも使えます。"
+      />
       <div className="space-y-8">
         {FIELDS.map((f) => (
           <section key={f.id} aria-labelledby={`ch-${f.id}`}>
