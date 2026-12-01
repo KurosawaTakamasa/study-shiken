@@ -1,0 +1,23 @@
+{
+  "name": "@study-shiken/cert-content",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AWS 認定（CLF-C02・SAA-C03）の問題作りの道具：形式チェック（content:check）・使ってはいけないサービスの名前の一覧・検証の照合（content:compare）。問題の型は @study-shiken/cert-core/types を使う。問題のファイルは apps/clf・apps/saa の content/ にある。docs/spec/13-aws-clf-saa.md の AWS-1",
+  "//": "type: module は、ほかの core のパッケージと同じく、tsx のスクリプトから ESM として読むため",
+  "type": "module",
+  "exports": {
+    "./check": "./src/check.ts",
+    "./services": "./src/services.ts",
+    "./verify": "./src/verify.ts"
+  },
+  "dependencies": {
+    "@study-shiken/cert-core": "*"
+  },
+  "scripts": {
+    "content:check": "tsx scripts/check-content.ts",
+    "content:compare": "tsx scripts/compare.ts",
+    "test": "vitest run",
+    "lint": "eslint",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

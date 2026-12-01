@@ -1,0 +1,16 @@
+{
+  "//": "型の確かめ（npm run typecheck -w @study-shiken/cert-content）だけに使う設定。Vitest と tsx は型を確かめずに動かすので、型の誤りはこちらで見つける",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["esnext"],
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true
+  },
+  "include": ["src/**/*.ts", "scripts/**/*.ts"]
+}

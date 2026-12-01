@@ -1,0 +1,16 @@
+{
+  "id": "saa-0004",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "RDS Proxy（Lambda からの大量の接続）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，Amazon API Gateway と AWS Lambda で作った API から，Amazon RDS for MySQL のデータベースに接続している。キャンペーンの時間帯に Lambda 関数の同時実行が急に増えると，データベースの接続数が上限に達してエラーになる。ピーク時のリクエストを断らず，アプリケーションのコードの変更と運用の手間を最小にして解決したい。どうすればよいか。",
+  "choices": [
+    "Amazon RDS Proxy を作成し，Lambda 関数の接続先をプロキシのエンドポイントに変える。",
+    "Lambda 関数の予約済み同時実行数を小さくし，データベースへの同時の接続を抑える。",
+    "RDS のリードレプリカを追加し，Lambda 関数のすべての接続をリードレプリカに向ける。",
+    "Amazon ElastiCache を置き，すべての問い合わせの結果をキャッシュするようにコードを書き換える。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,228 @@
+/*
+  ================================================================
+  AWS 認定（CLF・SAA）の問題1問（body と key）の形式チェック
+  ================================================================
+  問題をたくさん作るとき（10問ずつのバッチを、いくつも並行して作る）に、決まりに合わない問題が
+  混ざらないよう、ファイルを作った時点で機械で止めるための関数です。
+  scripts/check-content.ts（npm run content:check）が全問に使います。
+
+  結果は2種類に分けます。
+    errors   … 必ず直すもの。1つでもあれば content:check は失敗（終了コード1）で終わる
+    warnings … 目安を超えたもの。直すかどうかは作る担当が判断する（理由があれば残してよい）
+
+  ■ 見ること（docs/spec/13-aws-clf-saa.md 5-1・5-4 と、傾向メモの「長さ・状況設定の定石」）
+    形      … ID の形・試験・分野・難易度・状態・選択肢の数（択一4つ・複数選択5つ）・正解の数・
+               body と key の ID の一致・正解の記号が選択肢の範囲の中か・すべての選択肢の解説（choiceNotes）・
+               解説の部品（expl）・コードのかたまり（code。JSON として読めるか）
+    事実    … key の factCheck（確かめた日と公式の URL）があるか。日付が正しいか・古すぎないか
+    サービス… 正解の選択肢に、2-8 の表のサービス（正解にしない・出題しない）や範囲外のサービスの名前がないか
+               （./services.ts）。出題しないサービスは、問題文・選択肢のどこにも書かない
+    書き方  … 長さの目安（CLF 150字・SAA 400字。選択肢 CLF 40字・SAA 90字。コードは15行前後）、
+               句読点（問題文・選択肢は「，」「。」。CLAUDE.md）、SAA の「最優先の制約」の言葉、
+               「すべて選ぶ」を使っていないか、正解の選択肢だけが長くないか
+
+  ここで見るのは「形」と「機械で分かること」だけです。内容が正しいか・正解が1つに決まるか・
+  他者の問題に似すぎていないかは、別の文脈で解いて確かめる検証の段階（スキル kamokub-cert-question-verify）で見ます。
+*/
+
+import { checkExpl } from "@study-shiken/cert-core/explanation";
+import { EXAM_SPECS, LEVELS, type ExamSpec } from "@study-shiken/cert-core/exam-spec";
+import { checkCode, LABELS, type QuestionBody, type QuestionKey } from "@study-shiken/cert-core/types";
+
+import { findLifecycle, findOutOfScope } from "./services";
+
+/** 状態として書いてよい値（types.ts の QuestionStatus と同じ） */
+const STATUSES = ["draft", "reviewed", "published"];
+
+/** 長さの目安（傾向メモの CLF 第8節・SAA 第11節）。超えたら警告 */
+export const LENGTH_LIMITS = {
+  clf: { question: 150, choice: 40 },
+  saa: { question: 400, choice: 90 },
+} as const;
+
+/** コードのかたまりの行の目安（SAA 第11節「15行前後まで」）。少し余裕をみて、これを超えたら警告 */
+export const CODE_SOFT_MAX_LINES = 18;
+
+/** 事実の確認がこの日数より古ければ、確かめ直しを促す警告を出す（AWS は月ごとに提供状況を変えるため。2-8 の下の注） */
+export const FACT_CHECK_MAX_AGE_DAYS = 92;
+
+/** 事実の確認の出どころとして認める場所（AWS の公式の文書だけ。他社のまとめ記事や問題集は出典にしない） */
+const OFFICIAL_HOSTS = /^https:\/\/(docs\.aws\.amazon\.com|aws\.amazon\.com|repost\.aws|d1\.awsstatic\.com)\//;
+
+/**
+ * SAA の問題文に「最優先の制約」が書かれているかを見るための言葉（SAA 第11節の定石4）。
+ * 書かないと「動くが最適でない」選択肢と区別がつかず、正解が2つになるため。
+ * 言葉の有無しか見られないので、警告にとどめる。
+ */
+const SAA_CONSTRAINT_WORDS = /最も|最小|ダウンタイム|既存の|変えずに|RPO|RTO|インターネットを(通さ|経由せ)|追加の(費用|料金)|運用の手間|コスト/;
+
+/** 1問を確かめた結果 */
+export type CheckResult = { errors: string[]; warnings: string[] };
+
+/** 空でない文字かどうか */
+const isText = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
+
+/** YYYY-MM-DD の形の、実在する日付かどうか */
+function isDate(v: unknown): v is string {
+  if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const d = new Date(`${v}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
+}
+
+/** 2つの日付（YYYY-MM-DD）の差の日数（to − from） */
+function daysBetween(from: string, to: string): number {
+  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
+}
+
+/**
+ * 問題1問の body と key を確かめる。
+ *
+ * @param bodyRaw 問題文のファイルの中身（JSON から読んだ値。型は分からない前提で調べる）
+ * @param keyRaw 正解・解説のファイルの中身
+ * @param today 今日の日付（YYYY-MM-DD）。事実の確認が未来の日付や古すぎる日付でないかを見るのに使う。
+ *              テストで日付を固定できるよう、引数で受け取る
+ * @returns エラーと警告の並び
+ */
+export function checkQuestion(bodyRaw: unknown, keyRaw: unknown, today: string): CheckResult {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const body = (bodyRaw ?? {}) as QuestionBody;
+  const key = (keyRaw ?? {}) as QuestionKey;
+
+  // ---- 試験（ここが分からないと、ほかの決まりが選べない）----
+  const spec: ExamSpec | undefined = EXAM_SPECS[body.exam as keyof typeof EXAM_SPECS];
+  if (!spec) return { errors: [`body.exam は "clf" か "saa" にしてください：${String(body.exam)}`], warnings };
+  const limits = LENGTH_LIMITS[spec.id];
+
+  // ---- body の形 ----
+  const idPattern = new RegExp(`^${spec.idPrefix}-\\d{4}$`);
+  if (!isText(body.id) || !idPattern.test(body.id)) errors.push(`body.id の形が違います（${spec.idPrefix}-0001 の形）：${String(body.id)}`);
+  if (!spec.domains.some((d) => d.id === body.domain)) errors.push(`body.domain は 1〜${spec.domains.length} にしてください：${String(body.domain)}`);
+  if (!(LEVELS as readonly unknown[]).includes(body.level)) errors.push(`body.level は ${LEVELS.join("・")} のどちらかにしてください：${String(body.level)}`);
+  if (!STATUSES.includes(body.status)) errors.push(`body.status は ${STATUSES.join("・")} のどれかにしてください：${String(body.status)}`);
+  if (!isText(body.topic)) errors.push("body.topic（テーマ）が空です");
+  if (!isText(body.question)) errors.push("body.question（問題文）が空です");
+  const known = ["id", "exam", "domain", "topic", "level", "status", "question", "code", "choices", "answerCount"];
+  const extra = Object.keys(body).filter((k) => !known.includes(k));
+  // 知らない項目は、正解のヒント（メモなど）がうっかりブラウザに送られるおそれがあるので止める（CLAUDE.md のルール1）
+  if (extra.length > 0) errors.push(`body に使えない項目があります：${extra.join("・")}（正解や作り方のメモは key に書く）`);
+
+  const choices = Array.isArray(body.choices) ? body.choices : [];
+  if (!Array.isArray(body.choices) || !choices.every(isText)) errors.push("body.choices は空でない文の並びにしてください");
+  if (body.answerCount !== 1 && body.answerCount !== spec.maxAnswerCount) {
+    errors.push(`body.answerCount は 1 か ${spec.maxAnswerCount} にしてください（複数選択は「2つ選ぶ」まで。2-2）：${String(body.answerCount)}`);
+  }
+  // 択一は4つ（A〜D）、複数選択は5つ（A〜E）。本番の AWS の試験と同じ（試験ガイド「試験内容」）
+  const wantChoices = body.answerCount === 1 ? 4 : 5;
+  if (choices.length !== wantChoices) errors.push(`選択肢は ${wantChoices} つにしてください（択一は4つ・複数選択は5つ）：${choices.length} つ`);
+  if (new Set(choices).size !== choices.length) errors.push("同じ文の選択肢があります");
+  if (isText(body.question)) {
+    if (body.answerCount === 2 && !body.question.endsWith("（2つ選択）")) errors.push("複数選択の問題文は「（2つ選択）」で終えてください");
+    if (body.answerCount === 1 && body.question.includes("つ選択）")) errors.push("択一の問題文に「（◯つ選択）」があります");
+    if (/すべて選/.test(body.question)) errors.push("「すべて選ぶ」形は使いません（本番にない形。5-4 の3）");
+  }
+  if (body.code !== undefined) errors.push(...checkCode(body.code));
+
+  // ---- key の形 ----
+  if (key.id !== body.id) errors.push(`key.id（${String(key.id)}）が body.id（${String(body.id)}）と違います`);
+  const usable = LABELS.slice(0, choices.length) as readonly string[];
+  const answer = Array.isArray(key.answer) ? key.answer : [];
+  if (!Array.isArray(key.answer) || answer.length !== body.answerCount) errors.push(`key.answer の数（${answer.length}）が body.answerCount（${String(body.answerCount)}）と違います`);
+  if (answer.some((a) => !usable.includes(a))) errors.push(`key.answer に選択肢の範囲（${usable.join("・")}）の外の記号があります：${answer.join("・")}`);
+  if (new Set(answer).size !== answer.length) errors.push("key.answer に同じ記号が2回あります");
+  if (!isText(key.explanation)) errors.push("key.explanation（解説の文）が空です");
+  if (key.expl === undefined) errors.push("key.expl（読みやすい形の解説）がありません");
+  else errors.push(...checkExpl(key.expl).map((e) => `key.${e}`));
+  // すべての選択肢について「なぜ正しい・なぜ誤り」を書く（5-4 の8。傾向メモの解説の形）
+  const notes = Array.isArray(key.choiceNotes) ? key.choiceNotes : [];
+  const noted = notes.map((n) => (Array.isArray(n) ? n[0] : undefined));
+  const missing = usable.filter((l) => !noted.includes(l as (typeof LABELS)[number]));
+  if (missing.length > 0) errors.push(`key.choiceNotes に選択肢 ${missing.join("・")} の解説がありません`);
+  if (notes.some((n) => !Array.isArray(n) || n.length !== 2 || !isText(n[1]))) errors.push("key.choiceNotes は [記号, 解説の文] の並びにしてください");
+  if (noted.length !== new Set(noted).size || noted.some((l) => !usable.includes(String(l)))) errors.push("key.choiceNotes の記号が重なっているか、選択肢の範囲の外です");
+
+  // ---- 事実を確かめた記録（5-1。数値・提供状況・既定の動きは作るたびに公式で確かめる）----
+  const fc = key.factCheck;
+  if (!fc) {
+    errors.push("key.factCheck（確かめた日と公式の URL）がありません");
+  } else {
+    if (!isDate(fc.checkedOn)) errors.push(`key.factCheck.checkedOn は YYYY-MM-DD の日付にしてください：${String(fc.checkedOn)}`);
+    else if (fc.checkedOn > today) errors.push(`key.factCheck.checkedOn が未来の日付です：${fc.checkedOn}`);
+    else if (daysBetween(fc.checkedOn, today) > FACT_CHECK_MAX_AGE_DAYS) warnings.push(`事実の確認が ${daysBetween(fc.checkedOn, today)} 日前です。公式で確かめ直してください`);
+    const sources = Array.isArray(fc.sources) ? fc.sources : [];
+    if (sources.length === 0) errors.push("key.factCheck.sources に公式の文書の URL を1つ以上書いてください");
+    for (const s of sources) if (typeof s !== "string" || !OFFICIAL_HOSTS.test(s)) errors.push(`key.factCheck.sources は AWS の公式の文書（https）だけにしてください：${String(s)}`);
+  }
+
+  // ---- サービスの名前（./services.ts）----
+  const questionText = [body.question, body.code?.text ?? ""].join("\n");
+  const bodyText = [questionText, ...choices].join("\n");
+  for (const h of findLifecycle(bodyText, ["never"])) errors.push(`出題しないサービス「${h.name}」が問題文か選択肢にあります（${h.detail}。2-8）`);
+  for (const label of answer) {
+    const text = choices[LABELS.indexOf(label)];
+    if (typeof text !== "string") continue;
+    for (const h of findLifecycle(text, ["notAnswer"])) errors.push(`正解 ${label} に、正解にしないサービス「${h.name}」があります（${h.detail}。2-8）`);
+    for (const h of findLifecycle(text, ["confirm"])) warnings.push(`正解 ${label} に「${h.name}」があります（${h.detail}）。factCheck に確かめた URL を残してください`);
+    for (const h of findOutOfScope(spec.id, text)) errors.push(`正解 ${label} に、範囲外のサービス「${h.name}」があります（2-4・2-6・2-7）`);
+  }
+  for (const h of findOutOfScope(spec.id, questionText)) warnings.push(`問題文に範囲外のサービス「${h.name}」があります。範囲内の知識だけで解けるか確かめてください`);
+
+  // ---- 書き方の目安（警告）----
+  if (isText(body.question) && body.question.length > limits.question) {
+    warnings.push(`問題文が ${body.question.length} 字あります（目安は ${limits.question} 字まで）`);
+  }
+  choices.forEach((c, i) => {
+    if (isText(c) && c.length > limits.choice) warnings.push(`選択肢 ${LABELS[i]} が ${c.length} 字あります（目安は ${limits.choice} 字まで）`);
+  });
+  // 正解だけが長いと、読まずに当てられてしまう（SAA 第11節「長さをそろえる」）
+  if (answer.length === 1 && choices.length >= 4) {
+    const idx = LABELS.indexOf(answer[0]);
+    const others = choices.filter((_, i) => i !== idx).map((c) => c.length);
+    const longestOther = Math.max(...others);
+    if (choices[idx] && choices[idx].length > longestOther * 1.3 && choices[idx].length - longestOther >= 10) {
+      warnings.push(`正解 ${answer[0]} だけが目立って長いです（${choices[idx].length} 字。ほかは最長 ${longestOther} 字）`);
+    }
+  }
+  if (body.code && typeof body.code.text === "string") {
+    const lines = body.code.text.split("\n").length;
+    if (lines > CODE_SOFT_MAX_LINES) warnings.push(`コードが ${lines} 行あります（目安は15行前後）`);
+  }
+  // 句読点：問題文・解説は「，」「。」（CLAUDE.md の文章の書き方。IPA の試験問題に合わせる）
+  const bodyComma = [body.question ?? "", ...choices].some((t) => typeof t === "string" && t.includes("、"));
+  if (bodyComma) errors.push("問題文か選択肢に「、」があります（問題文・解説は「，」を使う）");
+  if (JSON.stringify([key.explanation, key.expl, key.choiceNotes]).includes("、")) warnings.push("解説に「、」があります（「，」を使う）");
+  // 読み取りの問題（コードのかたまりを読む）は「どれが正しいか」を問うので、制約の言葉がなくてよい
+  if (spec.id === "saa" && body.level === "advanced" && body.code === undefined && isText(body.question) && !SAA_CONSTRAINT_WORDS.test(body.question)) {
+    warnings.push("問題文に「最優先の制約」（最もコスト効率よく・運用の手間を最小に・ダウンタイムなし など）が見当たりません");
+  }
+
+  return { errors, warnings };
+}
+
+/** 数の表の1つの問題分（集計に使う項目だけ） */
+export type TallyItem = { domain: number; level: string; status: string };
+
+/**
+ * 分野×難易度の数の表を、文字の表（Markdown の形）にする。
+ * 計画の配分（13-aws-clf-saa.md 5-2・5-3）と比べ、足りない分野・難易度から作るために出す。
+ *
+ * @param spec 試験の設定（分野の名前と配点）
+ * @param items 問題の分野・難易度・状態
+ * @returns 表の行の並び
+ */
+export function tallyTable(spec: ExamSpec, items: readonly TallyItem[]): string[] {
+  const lines = ["| 分野 | 配点 | basic | advanced | 計 | うち reviewed 以上 |", "| --- | --- | --- | --- | --- | --- |"];
+  for (const d of spec.domains) {
+    const inDomain = items.filter((q) => q.domain === d.id);
+    const basic = inDomain.filter((q) => q.level === "basic").length;
+    const advanced = inDomain.filter((q) => q.level === "advanced").length;
+    const done = inDomain.filter((q) => q.status === "reviewed" || q.status === "published").length;
+    lines.push(`| ${d.id} ${d.name} | ${d.weight}% | ${basic} | ${advanced} | ${inDomain.length} | ${done} |`);
+  }
+  const total = items.length;
+  const basic = items.filter((q) => q.level === "basic").length;
+  const pct = (n: number) => (total === 0 ? "-" : `${Math.round((n / total) * 100)}%`);
+  lines.push(`| 計 | 100% | ${basic}（${pct(basic)}） | ${total - basic}（${pct(total - basic)}） | ${total} | ${items.filter((q) => q.status !== "draft").length} |`);
+  lines.push(`（難易度の目安：basic ${spec.levelMix.basic}%・advanced ${spec.levelMix.advanced}%）`);
+  return lines;
+}

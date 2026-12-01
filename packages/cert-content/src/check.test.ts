@@ -1,0 +1,262 @@
+/*
+  形式チェック（check.ts）・サービスの名前の一覧（services.ts）・検証の照合（verify.ts）の単体テスト。
+  正しい問題を1つ用意し、1か所ずつ壊して、決まりどおりにエラーや警告が出ることを確かめます。
+  最後に、置いてある本物の問題（apps/clf・apps/saa の content）がすべてエラーなしであることも確かめます。
+*/
+import { describe, expect, it } from "vitest";
+
+import { CLF, SAA } from "@study-shiken/cert-core/exam-spec";
+
+import { checkQuestion, tallyTable } from "./check";
+import { loadQuestions } from "./content";
+import { findLifecycle, findOutOfScope } from "./services";
+import { compareAnswers, reportMarkdown } from "./verify";
+
+const TODAY = "2026-12-01";
+
+/** 決まりどおりの CLF の問題（テストの土台） */
+function validClf() {
+  const body = {
+    id: "clf-9001",
+    exam: "clf",
+    domain: 3,
+    topic: "テスト",
+    level: "basic",
+    status: "draft",
+    question: "ある会社は，API の操作の記録を残したい。最も適したサービスはどれか。",
+    choices: ["AWS CloudTrail", "Amazon CloudWatch", "AWS Config", "AWS Trusted Advisor"],
+    answerCount: 1,
+  };
+  const key = {
+    id: "clf-9001",
+    answer: ["A"],
+    explanation: "CloudTrail は API の操作を記録する。",
+    expl: [{ t: "p", text: "CloudTrail は API の操作を記録する。" }],
+    choiceNotes: [
+      ["A", "正しい。"],
+      ["B", "メトリクスとログ。"],
+      ["C", "設定の変化。"],
+      ["D", "ベストプラクティスの確認。"],
+    ],
+    factCheck: { checkedOn: "2026-12-01", sources: ["https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"] },
+  };
+  return { body, key };
+}
+
+/** 決まりどおりの SAA の複数選択の問題 */
+function validSaaMulti() {
+  const { body, key } = validClf();
+  return {
+    body: {
+      ...body,
+      id: "saa-9001",
+      exam: "saa",
+      level: "advanced",
+      question: "ある会社は，Web アプリケーションを高可用にしたい。運用の手間を最小にする組み合わせはどれか。（2つ選択）",
+      choices: ["選択肢の一", "選択肢の二", "選択肢の三", "選択肢の四", "選択肢の五"],
+      answerCount: 2,
+    },
+    key: { ...key, id: "saa-9001", answer: ["A", "C"], choiceNotes: ["A", "B", "C", "D", "E"].map((l) => [l, "理由。"]) },
+  };
+}
+
+describe("checkQuestion：正しい問題", () => {
+  it("CLF の択一も SAA の複数選択も、エラーも警告もない", () => {
+    const a = validClf();
+    expect(checkQuestion(a.body, a.key, TODAY)).toEqual({ errors: [], warnings: [] });
+    const b = validSaaMulti();
+    expect(checkQuestion(b.body, b.key, TODAY)).toEqual({ errors: [], warnings: [] });
+  });
+});
+
+describe("checkQuestion：形", () => {
+  it("試験・ID・分野・難易度・状態の誤りを見つける", () => {
+    const { body, key } = validClf();
+    expect(checkQuestion({ ...body, exam: "aif" }, key, TODAY).errors[0]).toMatch(/body.exam/);
+    const r = checkQuestion({ ...body, id: "saa-0001", domain: 5, level: "hard", status: "done" }, { ...key, id: "saa-0001" }, TODAY);
+    expect(r.errors.join("\n")).toMatch(/body.id の形/);
+    expect(r.errors.join("\n")).toMatch(/body.domain は 1〜4/);
+    expect(r.errors.join("\n")).toMatch(/body.level/);
+    expect(r.errors.join("\n")).toMatch(/body.status/);
+  });
+
+  it("body に知らない項目があると止める（正解のメモがブラウザに送られないように）", () => {
+    const { body, key } = validClf();
+    expect(checkQuestion({ ...body, memo: "正解は A" }, key, TODAY).errors.join()).toMatch(/使えない項目/);
+  });
+
+  it("選択肢の数・複数選択の書き方・正解の数を確かめる", () => {
+    const { body, key } = validClf();
+    expect(checkQuestion({ ...body, choices: body.choices.slice(0, 3) }, key, TODAY).errors.join()).toMatch(/選択肢は 4 つ/);
+    const m = validSaaMulti();
+    expect(checkQuestion({ ...m.body, question: "どれか。" }, m.key, TODAY).errors.join()).toMatch(/（2つ選択）/);
+    expect(checkQuestion(m.body, { ...m.key, answer: ["A"] }, TODAY).errors.join()).toMatch(/key.answer の数/);
+    expect(checkQuestion({ ...body, answerCount: 3 }, key, TODAY).errors.join()).toMatch(/answerCount は 1 か 2/);
+    expect(checkQuestion(body, { ...key, answer: ["E"] }, TODAY).errors.join()).toMatch(/範囲（A・B・C・D）の外/);
+    expect(checkQuestion({ ...m.body, question: "当てはまるものをすべて選べ。（2つ選択）" }, m.key, TODAY).errors.join()).toMatch(/すべて選ぶ/);
+  });
+
+  it("すべての選択肢の解説（choiceNotes）と expl を求める", () => {
+    const { body, key } = validClf();
+    expect(checkQuestion(body, { ...key, choiceNotes: key.choiceNotes.slice(0, 3) }, TODAY).errors.join()).toMatch(/選択肢 D の解説/);
+    expect(checkQuestion(body, { ...key, expl: undefined }, TODAY).errors.join()).toMatch(/key.expl/);
+    expect(checkQuestion(body, { ...key, expl: [{ t: "code", lang: "json", text: "{ 壊れた" }] }, TODAY).errors.join()).toMatch(/JSON として読めません/);
+  });
+
+  it("問題文のコードのかたまりを確かめる（JSON として読めるか・行の数の目安）", () => {
+    const { body, key } = validClf();
+    expect(checkQuestion({ ...body, code: { lang: "json", text: "{ 壊れた" } }, key, TODAY).errors.join()).toMatch(/JSON として読めません/);
+    const long = { lang: "text", text: Array.from({ length: 20 }, (_, i) => `行${i}`).join("\n") };
+    expect(checkQuestion({ ...body, code: long }, key, TODAY).warnings.join()).toMatch(/20 行/);
+  });
+});
+
+describe("checkQuestion：事実の確認（factCheck）", () => {
+  it("ない・日付が正しくない・未来・公式でない URL はエラー", () => {
+    const { body, key } = validClf();
+    expect(checkQuestion(body, { ...key, factCheck: undefined }, TODAY).errors.join()).toMatch(/factCheck/);
+    expect(checkQuestion(body, { ...key, factCheck: { checkedOn: "2026-02-30", sources: key.factCheck.sources } }, TODAY).errors.join()).toMatch(/YYYY-MM-DD/);
+    expect(checkQuestion(body, { ...key, factCheck: { checkedOn: "2026-12-02", sources: key.factCheck.sources } }, TODAY).errors.join()).toMatch(/未来/);
+    expect(checkQuestion(body, { ...key, factCheck: { checkedOn: TODAY, sources: [] } }, TODAY).errors.join()).toMatch(/1つ以上/);
+    expect(checkQuestion(body, { ...key, factCheck: { checkedOn: TODAY, sources: ["https://example.com/aws-matome"] } }, TODAY).errors.join()).toMatch(/公式の文書/);
+  });
+
+  it("古い確認は警告（確かめ直しを促す）", () => {
+    const { body, key } = validClf();
+    const r = checkQuestion(body, { ...key, factCheck: { checkedOn: "2026-06-01", sources: key.factCheck.sources } }, TODAY);
+    expect(r.errors).toEqual([]);
+    expect(r.warnings.join()).toMatch(/確かめ直して/);
+  });
+});
+
+describe("checkQuestion：サービスの名前", () => {
+  it("正解にしないサービスを正解の選択肢に書くとエラー。誤りの選択肢ならよい", () => {
+    const { body, key } = validClf();
+    const choices = ["AWS Snowball Edge", "AWS DataSync", "Amazon S3", "Amazon EBS"];
+    expect(checkQuestion({ ...body, choices }, key, TODAY).errors.join()).toMatch(/正解 A に、正解にしないサービス「AWS Snow/);
+    expect(checkQuestion({ ...body, choices }, { ...key, answer: ["B"] }, TODAY).errors).toEqual([]);
+  });
+
+  it("出題しないサービスは、誤りの選択肢でもエラー", () => {
+    const { body, key } = validClf();
+    const choices = ["AWS CloudTrail", "AWS OpsWorks", "AWS Config", "AWS Trusted Advisor"];
+    expect(checkQuestion({ ...body, choices }, key, TODAY).errors.join()).toMatch(/出題しないサービス「AWS OpsWorks」/);
+  });
+
+  it("範囲外のサービスは、試験ごとに見る（Lightsail は CLF では範囲内・SAA では範囲外）", () => {
+    const clf = validClf();
+    const choices = ["Amazon Lightsail", "Amazon EC2", "AWS Lambda", "AWS Batch"];
+    expect(checkQuestion({ ...clf.body, choices }, clf.key, TODAY).errors).toEqual([]);
+    const saa = { ...clf.body, id: "saa-9002", exam: "saa", choices };
+    expect(checkQuestion(saa, { ...clf.key, id: "saa-9002" }, TODAY).errors.join()).toMatch(/範囲外のサービス「Amazon Lightsail」/);
+  });
+
+  it("問題文の範囲外のサービスは警告", () => {
+    const { body, key } = validClf();
+    expect(checkQuestion({ ...body, question: "ある会社は，AWS Transfer Family で受け取ったファイルの操作の記録を残したい。最も適したサービスはどれか。" }, key, TODAY).warnings.join()).toMatch(/Transfer Family/);
+  });
+});
+
+describe("checkQuestion：書き方の目安", () => {
+  it("長さの目安を超えると警告（CLF 150字・SAA 400字）", () => {
+    const { body, key } = validClf();
+    expect(checkQuestion({ ...body, question: "あ".repeat(151) }, key, TODAY).warnings.join()).toMatch(/151 字/);
+    const m = validSaaMulti();
+    const q = `ある会社は，運用の手間を最小にしたい。${"い".repeat(390)}（2つ選択）`;
+    expect(checkQuestion({ ...m.body, question: q }, m.key, TODAY).warnings.join()).toMatch(/目安は 400 字/);
+  });
+
+  it("問題文・選択肢の「、」はエラー、解説の「、」は警告", () => {
+    const { body, key } = validClf();
+    expect(checkQuestion({ ...body, question: "ある会社は、記録を残したい。どれか。" }, key, TODAY).errors.join()).toMatch(/「、」/);
+    expect(checkQuestion(body, { ...key, explanation: "記録する、サービス。" }, TODAY).warnings.join()).toMatch(/解説に「、」/);
+  });
+
+  it("SAA の本番の問題に最優先の制約がないと警告（コードを読む問題は除く）", () => {
+    const m = validSaaMulti();
+    const body = { ...m.body, question: "ある会社は，Web アプリケーションを高可用にしたい。どの組み合わせがよいか。（2つ選択）" };
+    expect(checkQuestion(body, m.key, TODAY).warnings.join()).toMatch(/最優先の制約/);
+    expect(checkQuestion({ ...body, code: { lang: "text", text: "a" } }, m.key, TODAY).warnings).toEqual([]);
+  });
+
+  it("正解だけが目立って長いと警告", () => {
+    const { body, key } = validClf();
+    const choices = ["AWS CloudTrail で証跡を作成し，すべてのリージョンの管理イベントを S3 に保存する", "Amazon CloudWatch", "AWS Config", "AWS Trusted Advisor"];
+    expect(checkQuestion({ ...body, choices }, key, TODAY).warnings.join()).toMatch(/正解 A だけが目立って長い/);
+  });
+});
+
+describe("services：名前の見分け", () => {
+  it("新しいサポートプラン（Business Support+）は出題してよく、終了するプランは出題しない", () => {
+    expect(findLifecycle("Business Support+ に加入する", ["never"])).toEqual([]);
+    expect(findLifecycle("Business サポートに加入する", ["never"]).map((h) => h.name)).toContain("サポートプラン Developer・Business・Enterprise On-Ramp");
+    expect(findLifecycle("Enterprise On-Ramp", ["never"])).toHaveLength(1);
+  });
+
+  it("S3 の Glacier ストレージクラスはよく、Glacier のボールトは正解にしない", () => {
+    expect(findLifecycle("S3 Glacier Deep Archive に移す", ["notAnswer"])).toEqual([]);
+    expect(findLifecycle("S3 Glacier のボールトにアップロードする", ["notAnswer"])).toHaveLength(1);
+  });
+
+  it("Amazon Quick Sight を Amazon Q と取りちがえない", () => {
+    expect(findLifecycle("Amazon Quick Sight で可視化する", ["notAnswer", "confirm"])).toEqual([]);
+    expect(findLifecycle("Amazon Q に質問する", ["confirm"])).toHaveLength(1);
+    expect(findLifecycle("Amazon Q Business に質問する", ["confirm"])).toEqual([]);
+    expect(findLifecycle("Amazon Q Business に質問する", ["notAnswer"])).toHaveLength(1);
+  });
+
+  it("試験ごとの範囲外", () => {
+    expect(findOutOfScope("clf", "Amazon FSx for Lustre")).toHaveLength(1);
+    expect(findOutOfScope("saa", "Amazon FSx for Lustre")).toEqual([]);
+    expect(findOutOfScope("saa", "AWS IoT Core")).toHaveLength(1);
+    expect(findOutOfScope("clf", "AWS IoT Core")).toEqual([]);
+  });
+});
+
+describe("tallyTable：分野×難易度の表", () => {
+  it("分野ごとの数と合計を出す", () => {
+    const lines = tallyTable(SAA, [
+      { domain: 1, level: "basic", status: "draft" },
+      { domain: 1, level: "advanced", status: "reviewed" },
+      { domain: 4, level: "advanced", status: "draft" },
+    ]);
+    expect(lines[2]).toBe("| 1 セキュアなアーキテクチャの設計 | 30% | 1 | 1 | 2 | 1 |");
+    expect(lines[6]).toBe("| 計 | 100% | 1（33%） | 2（67%） | 3 | 1 |");
+    expect(tallyTable(CLF, [])).toHaveLength(8);
+  });
+});
+
+describe("compareAnswers：検証の照合", () => {
+  const keys = { "clf-0001": ["A" as const], "clf-0002": ["B" as const, "D" as const] };
+  it("一致して指摘がないものだけ合格（複数選択は順番を問わない）", () => {
+    const rows = compareAnswers(["clf-0001", "clf-0002"], [
+      { id: "clf-0001", answer: ["A"], confidence: "high", reasoning: "", concerns: [] },
+      { id: "clf-0002", answer: ["D", "B"], confidence: "medium", reasoning: "", concerns: [] },
+    ], keys);
+    expect(rows.map((r) => r.pass)).toEqual([true, true]);
+  });
+
+  it("不一致・指摘あり・自信が low・答えなしは要確認", () => {
+    const rows = compareAnswers(["clf-0001", "clf-0002"], [
+      { id: "clf-0001", answer: ["B"], confidence: "high", reasoning: "", concerns: [] },
+      { id: "clf-0002", answer: ["B", "D"], confidence: "low", reasoning: "", concerns: ["正解が2つありうる"] },
+    ], keys);
+    expect(rows[0].reasons).toEqual(["答えが正解と違います"]);
+    expect(rows[1].reasons.join()).toMatch(/指摘：正解が2つありうる/);
+    expect(rows[1].reasons.join()).toMatch(/low/);
+    expect(compareAnswers(["clf-0001"], [], keys)[0].reasons).toEqual(["答えがありません"]);
+    expect(reportMarkdown("clf-b00", rows)).toMatch(/要確認：2 問/);
+  });
+});
+
+describe("置いてある問題（apps/clf・apps/saa の content）", () => {
+  it.each(["clf", "saa"] as const)("%s：すべての問題がエラーなし", (exam) => {
+    const questions = loadQuestions(exam);
+    expect(questions.length).toBeGreaterThan(0);
+    for (const q of questions) {
+      expect(q.error).toBeUndefined();
+      // 本物の問題は、あとから作るものも含むので、今日の日付で確かめる（確認の古さは警告なので、ここでは落ちない）
+      expect(checkQuestion(q.body, q.key, new Date().toISOString().slice(0, 10)).errors, q.id).toEqual([]);
+    }
+  });
+});

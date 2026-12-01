@@ -1021,3 +1021,11 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] 回を組むスクリプトの土台：`src/build-files.ts`（読み終わった問題から sets.json と `<試験>-pool.json` の中身を作る）と `scripts/build-sets.ts`・`scripts/question-files.ts`（ファイルを読む部分。置き場所は apps/<試験>/content、AWS-1 の `packages/cert-content` と同じ）。`npm run sets:build -w @study-shiken/cert-core -- --exam clf`。問題がそろうまでは実行しない（0問でも空のファイルを書くため）
 - AWS AI（aif-core・apps/aif）は変えていない。cert-core は解説の部品の決まりだけ aif-core を使う
 - 確かめ：cert-core 73本（計画書の300問の配分のテストの問題で、模擬試験3回・練習29回・各回の分野の数と難易度）と型の確認、aif-core 70本・aif 109本の単体テスト、aif の build が通過
+
+## 2026-12-01 AWS-1 範囲と計画（AWS クラウドプラクティショナー・SAA の問題作りの準備。docs/spec/13-aws-clf-saa.md）
+- [x] 問題の置き場所と形：`apps/clf/content/questions/{body,key}/clf-0001.json`・`apps/saa/…/saa-0001.json`（計画書 5-1。アプリの画面はまだない）、バッチは `apps/<試験>/content/batches/<試験>-bNN.json`、検証は `apps/<試験>/content/verify/<バッチ名>/`。**型は `packages/cert-core/src/types.ts`（AWS-6）のものをそのまま使う**（body の `code`、key の `factCheck: { checkedOn, sources: [URL] }`）
+- [x] `packages/cert-content` を新しく作った：形式チェック `npm run content:check -w @study-shiken/cert-content -- <clf|saa> [バッチ名・ID]`（形・body と key の一致・choiceNotes と expl・factCheck〈公式の URL・日付・92日より古いと警告〉・正解の選択肢に 2-8 の表のサービス／範囲外のサービスがないか〈出題しないものは問題文・選択肢のどこにもないか〉・長さの目安〈CLF 150字・SAA 400字、選択肢 40字・90字、コード15行前後〉・「、」・SAA の最優先の制約・正解だけ長い）と、分野×難易度の表。照合 `npm run content:compare -w @study-shiken/cert-content -- <試験> <バッチ名> [--apply]`。サービスの名前の一覧は `src/services.ts`（2-8 の表と、試験ガイドの範囲外の一覧〈2026-12-01 に公式の付録で確認〉）
+- [x] スキル `kamokub-cert-question-author`（作る）・`kamokub-cert-question-verify`（別の文脈で正解を見ずに解いて照合）
+- [x] 見本 10問（draft）：CLF `clf-0001`〜`0005`（バッチ `clf-b00`）、SAA `saa-0001`〜`0005`（`saa-b00`。saa-0001 は IAM ポリシーの JSON を code で読む問題）。数値・提供状況は 2026-12-01 に公式の文書で確認。形式チェックはエラー・警告なし
+- 確かめ：cert-content の単体テスト 25本・lint・型の確認が通過
+- 次：見本の10問を別のセッションで検証（kamokub-cert-question-verify）→ AWS-2（CLF の300問。模擬試験 第1回分から）

@@ -1,0 +1,72 @@
+{
+  "id": "clf-0005",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Compute Savings Plans は，一定の使用量を1年か3年約束する代わりに割引を受けるしくみで，インスタンスファミリー・サイズ・リージョン・OS に関係なく EC2 に適用され，Fargate と Lambda にも適用されます。EC2 Instance Savings Plans は選んだリージョンのインスタンスファミリーに限られます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Compute Savings Plans** は，一定の使用量（1時間あたりの金額）を **1年か3年** 約束する代わりに割引を受けるしくみです。インスタンスファミリー・サイズ・リージョン・OS を変えても割引が続き，**Fargate と Lambda** にも適用されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Compute Savings Plans）",
+          "◯",
+          "ファミリー・リージョンを変えても，Lambda に移しても割引が続きます。"
+        ],
+        [
+          "B（EC2 Instance Savings Plans）",
+          "×",
+          "選んだリージョンのインスタンスファミリーに限られ，Lambda には適用されません。"
+        ],
+        [
+          "C（スタンダード RI）",
+          "×",
+          "交換ができず，Lambda の使用には割引が効きません。"
+        ],
+        [
+          "D（スポット）",
+          "×",
+          "中断されることがあり，使い続ける約束で割引を受けるしくみではありません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "変更の可能性が大きい・Lambda や Fargate も → Compute Savings Plans。ファミリーとリージョンが決まっている → EC2 Instance Savings Plans（割引はより大きい）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ファミリー・リージョンを変えても，Lambda や Fargate に移しても割引が続く。"
+    ],
+    [
+      "B",
+      "選んだリージョンのインスタンスファミリーに限られ，Lambda には適用されない。"
+    ],
+    [
+      "C",
+      "スタンダード RI は交換ができず，Lambda の使用には適用されない。"
+    ],
+    [
+      "D",
+      "スポットは中断されることがあり，一定量を使い続ける約束で割引を受けるしくみではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html"
+    ]
+  }
+}

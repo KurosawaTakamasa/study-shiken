@@ -1,0 +1,82 @@
+{
+  "id": "saa-0001",
+  "answer": [
+    "A"
+  ],
+  "explanation": "IAM のポリシーの評価では，明示的な Deny が Allow より常に優先されます。2つめの文は，送信元 IP アドレスが 203.0.113.0/24 でないときに，このバケットのオブジェクトへのすべての S3 の操作を拒否します。ListBucket はどの文でも許可されていないので，社内からでも暗黙的に拒否されます。文の書かれた順番は評価に関係しません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "IAM のポリシーの評価では，**明示的な Deny は Allow より常に優先** されます。どの文にも許可されていない操作は **暗黙的に拒否** されます。文を書いた順番は関係ありません。"
+    },
+    {
+      "t": "code",
+      "lang": "text",
+      "caption": "効いている部分（2つめの文の条件）",
+      "text": "\"Condition\": {\n  \"NotIpAddress\": { \"aws:SourceIp\": \"203.0.113.0/24\" }\n}"
+    },
+    {
+      "t": "p",
+      "text": "NotIpAddress は「送信元 IP アドレスが指定の範囲 **ではない** とき」に当てはまります。社外からのリクエストには，2つめの文の Deny（s3:* なので GetObject も PutObject も）が当てはまります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（社外からの GetObject は拒否）",
+          "◯",
+          "明示的な Deny が Allow より優先されるので正しいです。"
+        ],
+        [
+          "B（社内なら ListBucket も可）",
+          "×",
+          "ListBucket はどの文でも許可されていない（リソースもバケット自体の ARN ではない）ので，暗黙的に拒否されます。"
+        ],
+        [
+          "C（後ろの文が優先）",
+          "×",
+          "文の順番は評価に関係しません。明示的な Deny が優先されます。"
+        ],
+        [
+          "D（社外は PutObject だけ拒否）",
+          "×",
+          "Deny の Action は s3:* なので，GetObject も拒否されます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "評価の順：明示的な Deny があれば拒否 → Allow があれば許可 → どちらもなければ暗黙的に拒否。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "社外からのリクエストには s3:* の明示的な Deny が当てはまり，Allow より優先されるので正しい。"
+    ],
+    [
+      "B",
+      "ListBucket はどの文でも許可されていないので，社内からでも暗黙的に拒否される。"
+    ],
+    [
+      "C",
+      "文の順番は評価に関係せず，明示的な Deny が優先される。"
+    ],
+    [
+      "D",
+      "Deny の Action は s3:* なので，GetObject も拒否される。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html"
+    ]
+  }
+}

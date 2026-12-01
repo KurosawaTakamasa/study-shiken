@@ -1,0 +1,17 @@
+{
+  "id": "clf-0003",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "ルートユーザーでしかできない作業",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，AWS Organizations に属していない単独の AWS アカウントを使っている。ルートユーザーでサインインしなければ行えない作業はどれか。（2つ選択）",
+  "choices": [
+    "IAM ユーザーを作成し，グループに追加する。",
+    "AWS アカウントを閉鎖する。",
+    "アカウント名を変更する。",
+    "S3 バケットで MFA Delete を有効にする。",
+    "AWS CloudTrail の証跡を作成する。"
+  ],
+  "answerCount": 2
+}

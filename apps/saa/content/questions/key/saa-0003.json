@@ -1,0 +1,91 @@
+{
+  "id": "saa-0003",
+  "answer": [
+    "A",
+    "B"
+  ],
+  "explanation": "複数の AZ にまたがる Auto Scaling グループでインスタンスを置き，複数の AZ で有効にした Application Load Balancer がヘルスチェックに合格したインスタンスにだけ振り分けると，1つの AZ で障害が起きても，ほかの AZ のインスタンスで処理を続けられます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "1つの AZ の障害に耐えるには，インスタンスを **複数の AZ に置く**（Auto Scaling グループ）ことと，**正常なインスタンスにだけ振り分ける**（Application Load Balancer）ことを組み合わせます。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "利用者",
+        "ALB（2つ以上の AZ）",
+        "Auto Scaling グループ（2つ以上の AZ）"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（複数 AZ の Auto Scaling）",
+          "◯",
+          "複数の AZ にインスタンスを置き，失われた分を別の AZ で起動できます。"
+        ],
+        [
+          "B（複数 AZ の ALB）",
+          "◯",
+          "ヘルスチェックに合格したインスタンスにだけ振り分けるので，止まった AZ を避けられます。ALB は2つ以上の AZ のサブネットを選んで作ります。"
+        ],
+        [
+          "C（大きなインスタンス）",
+          "×",
+          "1つの AZ にある限り，その AZ の障害で止まります。"
+        ],
+        [
+          "D（クラスタープレイスメントグループ）",
+          "×",
+          "クラスタープレイスメントグループは1つの AZ の中だけに作られるので，AZ の障害に耐えられません。"
+        ],
+        [
+          "E（EBS のスナップショット）",
+          "×",
+          "バックアップにはなりますが，障害のときに自動で処理を続けることはできません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "AZ の障害に耐える基本の形：ALB ＋ 複数の AZ にまたがる Auto Scaling グループ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "複数の AZ にインスタンスを置くので，1つの AZ の障害でもほかの AZ で動き続けられる。"
+    ],
+    [
+      "B",
+      "正常なインスタンスにだけ振り分けるので，障害の AZ を避けて処理を続けられる。"
+    ],
+    [
+      "C",
+      "1つの AZ にある限り，その AZ の障害で止まる。"
+    ],
+    [
+      "D",
+      "クラスタープレイスメントグループは1つの AZ の中だけなので，AZ の障害に耐えられない。"
+    ],
+    [
+      "E",
+      "スナップショットはバックアップであり，障害のときに自動で処理を続ける構成ではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html",
+      "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-availability-zone-balanced.html",
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html"
+    ]
+  }
+}

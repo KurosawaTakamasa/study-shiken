@@ -1,0 +1,21 @@
+{
+  "id": "saa-0001",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "IAM ポリシーの評価（明示的な Deny と Condition）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，分析担当者の IAM ユーザーに，次の IAM ポリシーだけをアタッチした。バケット example-reports には，ほかに許可や拒否を書いたポリシーはない。社内の送信元 IP アドレスは 203.0.113.0/24 の範囲で，リクエストはインターネットを経由して S3 に送る。このユーザーのリクエストの扱いとして正しいものはどれか。",
+  "code": {
+    "lang": "json",
+    "text": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [\"s3:GetObject\", \"s3:PutObject\"],\n      \"Resource\": \"arn:aws:s3:::example-reports/*\"\n    },\n    {\n      \"Effect\": \"Deny\",\n      \"Action\": \"s3:*\",\n      \"Resource\": \"arn:aws:s3:::example-reports/*\",\n      \"Condition\": {\n        \"NotIpAddress\": { \"aws:SourceIp\": \"203.0.113.0/24\" }\n      }\n    }\n  ]\n}",
+    "caption": "分析担当者の IAM ユーザーにアタッチしたポリシー"
+  },
+  "choices": [
+    "203.0.113.0/24 以外の IP アドレスからの GetObject は，Allow があっても明示的な Deny により拒否される。",
+    "203.0.113.0/24 からのリクエストであれば，バケット内のオブジェクトの一覧（ListBucket）も取得できる。",
+    "同じ操作に Allow と Deny の両方が当てはまるときは，ポリシーの後ろに書かれた文が優先される。",
+    "203.0.113.0/24 以外の IP アドレスからは PutObject だけが拒否され，GetObject は許可される。"
+  ],
+  "answerCount": 1
+}
