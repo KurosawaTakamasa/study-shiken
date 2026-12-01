@@ -58,13 +58,20 @@ const COLOR = {
 };
 
 /*
-  フォントのファイルを読む。
-  await をファイルの一番外側（関数の外）で書くと、このファイルが読み込まれたときに1回だけ読みます
-  （画像を作るたびに読み直さないため）。process.cwd() は、ビルドを動かしているフォルダ（このリポジトリの一番上）。
+  フォントのファイルを読む（CF-1 の試作：読み込まれた瞬間ではなく、画像を作るときに初めて読む形に変えた）。
+  ファイルの一番外側で読むと、ページの題名（metadata）を作るためにこのファイルが読み込まれただけで読みに行き、
+  ディスクのない Cloudflare Workers では失敗して、記事などのページが表示できなくなったため。
+  1回読んだら fontsPromise に覚えておき、画像を作るたびに読み直さない。
 */
 const FONT_DIR = join(process.cwd(), "src/assets/fonts");
-const fontBold = await readFile(join(FONT_DIR, "NotoSansJP-Bold-og.ttf"));
-const fontRegular = await readFile(join(FONT_DIR, "NotoSansJP-Regular-og.ttf"));
+let fontsPromise: Promise<[Buffer, Buffer]> | null = null;
+function loadFonts(): Promise<[Buffer, Buffer]> {
+  fontsPromise ??= Promise.all([
+    readFile(join(FONT_DIR, "NotoSansJP-Bold-og.ttf")),
+    readFile(join(FONT_DIR, "NotoSansJP-Regular-og.ttf")),
+  ]);
+  return fontsPromise;
+}
 
 /**
  * 右側に置く「CBT の画面の見本」。
@@ -158,7 +165,8 @@ function CbtMock() {
  *
  * @returns ImageResponse（画像の Response。opengraph-image.tsx の default export がそのまま返す）
  */
-export function renderOgImage(): ImageResponse {
+export async function renderOgImage(): Promise<ImageResponse> {
+  const [fontBold, fontRegular] = await loadFonts();
   return new ImageResponse(
     (
       <div

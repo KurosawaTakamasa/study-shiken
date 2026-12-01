@@ -148,3 +148,20 @@
 - Workers の料金：https://developers.cloudflare.com/workers/about/pricing
 - Email Sending（ベータ）：https://developers.cloudflare.com/email-service/ ・ https://developers.cloudflare.com/changelog/post/2026-04-16-email-sending-public-beta/
 - Better Auth（D1 で使う）：https://better-auth.com/docs/guides/supabase-migration-guide.md （ほかの認証からの移し方の例）
+
+---
+
+## 10. CF-1（試作）の結果（2026-12-02。ブランチ cloudflare）
+
+道具：`@opennextjs/cloudflare` 1.20.19・`wrangler` 4.170.0・Next.js 16.4.6。手元の Cloudflare の環境（`opennextjs-cloudflare preview`。workerd）で確かめた。Cloudflare にはまだ何も出していない。
+
+| 項目 | 結果 | このあとの扱い |
+| --- | --- | --- |
+| vinext と OpenNext | vinext は PPR に対応していない・Cache Components は一部だけ（vinext 自身の説明）。OpenNext を使う | 決定 |
+| 作り置きの保存場所 | 指定しないと、Cache Components のページがすべて止まった。**R2（`r2IncrementalCache`）を指定**したら動いた | 各アプリで R2 を使う（本番用の入れ物は CF-8 で作る） |
+| 入口（portal） | **E2E 30件がすべて通った**（Cache Components あり・ログイン・マイページを含む） | |
+| 基本情報（fe） | **E2E 216件が通り、15件が失敗**。失敗は、結果・マイページ・下見（preview）・シェア・今日の1問の画像 | 下の「ディスクを読む処理」を直せば通る見込み |
+| ディスクを読む処理 | **Worker にはディスクがない**。`readFileSync`・`readFile` で、問題・正解・セット・フォントを、動いている最中に読む処理が失敗する（ビルドのときに作るページでは動く）。`og-image.tsx` のフォントは試作で「画像を作るときに読む」形に直した | CF-4〜6 で、**ビルドのときにプログラムへ取り込む形（import）か、API の Worker から読む形に変える**。対象：apps/fe の src/lib/questions.ts・question-keys.ts・sets.ts・og-image.tsx・share-image.tsx・sns-image.tsx ほか、ほかのアプリの同じ処理 |
+| Cache Components | ページは表示されるが、記事などで React #419（流し込む部分をブラウザ側で作り直す）が出る。OpenNext の未解決の課題 #1369・直す作業 #1318（未取り込み） | **当面は使い続ける**（表示も動きも正しい）。ディスクの処理を直したあとに、残る #419 を確かめる。困る画面があれば、Cache Components を切る（`"use cache"` は全体で3か所だけなので、切る手間は小さい） |
+| proxy.ts | 「Node.js のミドルウェアは試験的な対応」と注意が出る。E2E では動いている | 様子を見る |
+| プログラムの大きさ | 基本情報 4.1MB・入口 2.4MB（圧縮後。有料プランの上限は 10MB） | 問題なし |

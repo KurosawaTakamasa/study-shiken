@@ -1,0 +1,20 @@
+/*
+  入口（study-shiken.com）を Cloudflare Workers で動かす設定（Cloudflare 移行の CF-1 の試作。docs/spec/14-cloudflare-migration.md）。
+  OpenNext（@opennextjs/cloudflare）が Next.js のビルドの結果を、Worker 1つで動く形（.open-next/）に変えます。
+    main   … Worker の入口のプログラム（OpenNext が作る）
+    assets … 画像・CSS などの、そのまま配るファイル（OpenNext が .open-next/assets に集める）
+    compatibility_flags の nodejs_compat … Node.js の標準の機能（Buffer など）を Workers の中で使えるようにする指定。Next.js に必要
+    services の WORKER_SELF_REFERENCE … Worker が自分自身を呼ぶための口（OpenNext のキャッシュの再検証で使う）
+*/
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "study-shiken-portal",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // "use cache" の結果をしまう R2 の入れ物（手元では wrangler が自動で仮のものを作る。本番用は CF-8 で作る）
+  "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "study-shiken-portal-cache" }],
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "study-shiken-portal" }],
+  "observability": { "enabled": true }
+}

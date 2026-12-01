@@ -69,3 +69,13 @@ __pycache__/
 
 # エディタ（vim）の一時ファイル
 *.swp
+
+# Cloudflare（OpenNext・wrangler）のビルドの結果と手元の状態（CF-1）
+.open-next/
+.wrangler/
+.dev.vars*
+
+# Cloudflare（OpenNext・wrangler）のビルドの結果と手元の状態（CF-1）
+.open-next/
+.wrangler/
+.dev.vars*
