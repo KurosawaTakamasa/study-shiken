@@ -25,7 +25,7 @@
   - Q3：サーバー側は**案2**（新しい共通の表と Lambda に試験を引数で渡す。公開中の AWS AI はそのまま）。表・Lambda の名前は `Cert*`・`cert-*` の仮名で進める。
   - Q7：模擬試験は**各試験3回**＋分野別の練習。試験の設定に模擬試験の回数の上限を持たせる。
   - Q9：本文に**コードのかたまり（`code`）を足す**（SAA の JSON のポリシー・CloudFormation の一部。等幅で出す）。
-  - Q12：公開中の AWS AI の問題で、新規受付を終えたサービス（Ground Truth・Clarify・Model Monitor・A2I・Kendra・Q Business など）を正解にしていないかを**点検して直す**。
+  - Q12：公開中の AWS AI の問題で、新規受付を終えたサービス（Ground Truth・Clarify・Model Monitor・A2I・Kendra・Q Business など）を正解にしていないかを**点検して直す**。→ **済み（2026-12-01、コミット d2dbab7。正解にしていた問題は0問。誤りの選択肢・解説の67問に提供状況の注記と確認日を足した。記録は 10-multi-exam.md 9-18）**。
 
 ## 2. 試験範囲（2026-12-01 に公式で確認）
 
