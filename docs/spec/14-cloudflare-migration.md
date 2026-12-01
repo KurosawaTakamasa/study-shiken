@@ -185,3 +185,29 @@
 | 結合テスト | `cd apps/api && npm run test`。wrangler の `getPlatformProxy` で手元に本物の D1（SQLite）を作り、migrations を流してから API を呼ぶ。**24件が通った（約2秒。AWS の sandbox が要らない）**。Workers 用の Vitest の拡張（`@cloudflare/vitest-pool-workers`）は Vitest 4 までの対応で、このリポジトリの Vitest 5 では使えないため、この形にした |
 
 このあと：CF-3（Better Auth・初回ログインでの Cognito からの移行）。そのあと、CF-4・CF-5 の操作の移し替えを、この見本（`src/routes/settings.ts`・`tests/settings.test.ts`）の形で手分けして進める。
+
+---
+
+## 12. CF-3（認証）の結果（2026-12-02。ブランチ cloudflare）
+
+道具：`better-auth` 1.7.29（D1 にそのまま対応）・`aws4fetch` 1.0.20（SES を呼ぶときの AWS の署名）。
+
+| 項目 | 決めたこと・結果 |
+| --- | --- |
+| 表 | `migrations/0002_auth.sql`：user・session・account・verification・rateLimit。SQL は Better Auth 自身に作らせた（`npx tsx scripts/print-auth-schema.ts`）。「1人に同じ方法のログインは1つ」の UNIQUE を足した |
+| できること | 登録 → 6けたの確認コード（10分・5回まちがえたら無効・表にはハッシュで保存）→ そのままログイン、ログイン・ログアウト、パスワードの再設定（確認コード。ほかの端末のログインを切る）、パスワードの変更、メールアドレスの変更（新しいアドレスに届く確認コード）、退会（`/v1/deleteAccount`）、管理者（user.role = "admin"。本文から書きかえられない） |
+| 入口 | API の Worker の `/auth/*`（Better Auth）。画面の Worker が `/api/auth/*` をここへ取り次ぐ形にする（CF-6）。使わない入口（確認コードだけのログイン・リンクでのメールアドレスの変更・Better Auth の退会）は止めた |
+| パスワードの決まり | **今の Cognito と同じ**（8文字以上・英大文字・英小文字・数字・記号。2026-12-02 に読むだけの操作で確認）。Better Auth は長さしか見ないので、残りはフックで確かめる |
+| ログインの印 | cookie の名前は `study-shiken.session_token`。本番は `.study-shiken.com` で共有（`COOKIE_DOMAIN`）。期限30日（1日ごとに延長） |
+| 安全のための設定 | ほかのサイトからの書き込みの要求を断る（`TRUSTED_ORIGINS`。テストでも働くよう明示）。回数の制限（ログインは1分に10回・確認コードの送信は1分に3回など。記録は D1。送り元は `cf-connecting-ip`）。統計の送信（テレメトリー）は切る |
+| **Cognito から移す（D2）** | ログインの前に、パスワードの記録がない人だけ、**今の Cognito で確かめて**、合えば ID＝Cognito の sub で移す（admin のグループなら管理者）。2回目からは Cognito に問い合わせない。表の ID と sub が食い違うときは移さない。まだ移っていない人がパスワードを忘れても、確認コードの再設定で入れる |
+| **Cognito の設定は変えない** | 今のアプリのクライアントは SRP（パスワードを送らずに確かめる方式）だけを許している（3つのプールとも）。設定を変えずに済むよう、**API の側で SRP の手順を組んだ**（`src/lib/cognito-srp.ts`）。ブラウザの Amplify の計算と、同じ入力で鍵・署名が一致することをテストで確かめた |
+| メール | SES（v2 の SendEmail を署名つきの fetch で呼ぶ）。文面は今の Cognito のものを元にした。手元の開発だけ `MAIL_MODE=log`（送らずにログに出す。見本は `apps/api/dev.vars.example`） |
+| 設定の値 | 本番の値（`AUTH_BASE_URL`・`TRUSTED_ORIGINS`・`COOKIE_DOMAIN`・`MAIL_MODE`）は wrangler.jsonc の vars。秘密（`BETTER_AUTH_SECRET`・SES の鍵）は wrangler secret（CF-7 で開発者が入れる）。Cognito のプールとクライアントの ID・移す期間の最後の日（`LEGACY_MIGRATION_UNTIL`）は切り替えの日が決まったら足す（それまでは移す処理は動かない） |
+| テスト | 結合テスト **56件**（ログインの通し・Cognito から移す・SRP・退会・回数の制限・ほかのサイトからの要求）。手元の Workers の実行環境（wrangler dev）でも、登録 → 確認コード → ログイン → 本人の設定の保存 が通った（ログインは約0.07秒） |
+| 大きさ | まとめた Worker は 1.9MB・圧縮後 363KB（上限 10MB） |
+
+残っていること（このあとのマイルストーンで）：
+- **本物の Cognito での SRP の確かめ**：パスワードを知っている本物の利用者が要る。dev の環境（CF-8・CF-9）で、開発者の利用者で1回ログインして確かめる
+- **SES の鍵**：SES で送るだけの権限の IAM の利用者と鍵を作る（IAM の変更なので、CF-7 で確認を取ってから）
+- 画面（ログイン・登録・パスワードの再設定・アカウントの設定）を Amplify の部品から、この API を呼ぶ形に作り直す（CF-6）
