@@ -1,0 +1,144 @@
+# 14 アプリ全体を AWS から Cloudflare へ移す計画（2026-12-02 作成）
+
+> 開発者の指示（2026-12-02）：「このアプリ全体をクラウドフレアへ移行する。データベース、認証基盤含めて丸ごと移行して」。
+> この文書は**計画**です。開発者が 8章の要確認事項に答え、計画を了承してから作り始めます。
+> 切り替えの日までは、本番は今の AWS のまま動かします。AWS の資源を消すのは、切り替えのあとで、開発者の了承を得てからです（CLAUDE.md ルール5）。
+
+---
+
+## 1. 決まったこと（2026-12-02 開発者の回答）
+
+| # | 決めたこと | 内容 |
+| --- | --- | --- |
+| D1 | 途中の作業 | AWS-7（CLF・SAA のサーバー側）はテストとコミットだけ（07a1b81）。AWS には出さない。採点・回の組み方などのロジック（packages/cert-core）は移行後もそのまま使う |
+| D2 | 認証の移し方 | Cloudflare 側に認証を作る。**今の利用者は、初回ログインのときに Cognito でパスワードを1回確かめて、新しい認証へ移す**（利用者は何もしなくてよい）。一定の期間のあと Cognito を止める |
+| D3 | 進め方 | この計画書を先に作り、了承を得てから作る |
+
+---
+
+## 2. 今の AWS の構成（2026-12-02 に読むだけの操作で確認）
+
+| 部品 | 今使っているもの | 規模 |
+| --- | --- | --- |
+| 画面のアプリ | Next.js 16.4.6（App Router・Cache Components）。apps/fe・aif・portal・joho1・bio（公開中）、clf・saa（作成中） | Amplify Hosting のアプリ5つ（dev と main） |
+| API | AppSync（Amplify Data）＋ Lambda | 関数 約36（apps/fe/amplify/functions。_lib を除く） |
+| データベース | DynamoDB（Amplify のモデル22。本番の表は「…-r2cz65e7bzc6pcxcd2cawgcu2y-NONE」） | 本番の記録は**合わせて数 MB**（例：AnswerHistory 1,490件・AifAnswerHistory 1,436件・Attempt 103件・UserStats 18件。問題の表 Question・QuestionKey は各340件） |
+| 認証 | Cognito ユーザープール（メール＋パスワード、確認コード、パスワードの再設定、admin のグループ）＋ ゲスト用の ID プール | 利用者 **約30人**（本番のプール。推定値） |
+| メール | Amazon SES（noreply@study-shiken.com。確認コード・誤り報告の通知・投稿失敗の通知） | 少ない |
+| 定期実行 | EventBridge Scheduler（毎朝 7:30 の X への自動投稿 snsDailyPost） | 1つ |
+| 秘密情報 | Amplify の secret()（SSM）：X の鍵4つ・SHARE_TOKEN_SECRET・通知のメールアドレス2つ | 7つ |
+| DNS | Route 53（study-shiken.com と各サブドメイン、SES の DKIM のレコード） | 1ゾーン |
+| バックアップ | DynamoDB の PITR（本番のみ）、ShareCard の TTL（90日で自動削除） | |
+| 動かしていないもの | Stripe（2026-11-16 に無料化。コードはブランチ paid-version） | |
+
+ログインの要らないアプリ：joho1・bio は、記録をブラウザの中に持つ（`guest-records`・`history`）ので、サーバーの記録は使っていない。
+
+---
+
+## 3. 移す先（AWS → Cloudflare の対応）
+
+| 今（AWS） | 移す先（Cloudflare） | 決め方・注意 |
+| --- | --- | --- |
+| Amplify Hosting（Next.js） | **Workers ＋ OpenNext の Cloudflare 用の変換**（`@opennextjs/cloudflare`）。アプリごとに Worker を1つ | 公式の説明では Next.js 16 のすべての版に対応。ただし **Cache Components（`cacheComponents`）に未解決の課題があった**（GitHub の課題 #1130）。**最初に試作で確かめる（CF-1）**。だめなら、その画面だけ `"use cache"` をやめる等の手当てを決める |
+| AppSync ＋ Lambda 約36 | **API の Worker を1つ**（仮の名前 `study-shiken-api`。Hono などの小さな枠組み）。画面の Worker からは **Service Binding**（Worker どうしを、インターネットを通さずに直接つなぐしくみ）で呼ぶ | 今の「共通のバックエンド1つ」と同じ形にする。正解・解説は API の Worker の中だけに置き、ブラウザに先に送らない（ルール1は変えない）。Lambda の処理（採点・集計）は、DB の読み書きの部分だけを書き直し、ロジック（shared/・packages/*-core）はそのまま使う |
+| DynamoDB | **D1**（Cloudflare の SQLite のデータベース）。本番用・dev 用・手元用（wrangler のローカル）の3つ | 表は SQL の表に作り直す（索引は SQL の INDEX）。1つの DB は 10GB まで（Workers の有料プラン）で、今は数 MB なので十分。読み書きは少量なので、有料プランの含まれる量の中に収まる見込み |
+| 問題の表（Question・QuestionKey・ExamSet） | API の Worker に同梱する JSON（AWS AI・CLF・SAA と同じ形）か D1 | 案：基本情報も同梱にそろえる（投入の手順が要らなくなる）。Worker の大きさの上限に入るかを CF-1 で確かめる |
+| Cognito | **Better Auth**（Workers と D1 で動く認証の道具）を API の Worker に組み込む | メール＋パスワード、確認コード（6けた）、パスワードの再設定、admin の役割。ログインの印（cookie）は `.study-shiken.com` に置き、サブドメインの間で共有する（今と同じ考え方）。パスワードの保存は Better Auth の方式（ハッシュ） |
+| Cognito の ID プール（ゲスト） | なし（ゲスト用の API は「ログイン不要」の口にして、回数の制限〈Rate Limiting〉をかける） | ゲストが解ける範囲の確かめは、今と同じくサーバー側で行う（ルール2） |
+| 初回ログインでの移行（D2） | ログインのとき、新しい認証にその人がいなければ、**Cognito の InitiateAuth（USER_PASSWORD_AUTH）でパスワードを確かめ**、合えば新しい認証にその人を作る | Cognito の「アプリのクライアント」で USER_PASSWORD_AUTH を許す設定が要る（**本番の設定の変更なので、実行前に確認を取る**）。利用者の ID は、今の Cognito の sub をそのまま新しい利用者の ID にする（記録の userId を書き換えずに済む） |
+| SES | 案A：**Cloudflare Email Sending**（Workers から送るしくみ。**2026-12 時点でまだ試験提供〈ベータ〉**）／案B：移行の間だけ SES を API で呼ぶ／案C：外部のメール配信サービス | 要確認 Q1。確認コードが届かないとだれも登録できないので、いちばん大事なところ |
+| EventBridge Scheduler | **Cron Triggers**（Worker を決まった時刻に動かすしくみ） | 毎朝 7:30（日本時間）＝ UTC 22:30 |
+| SSM の秘密情報 | Worker の secret（`wrangler secret put`） | 値を入れるのは**開発者の手作業**（値をこちらは見ない・書かない） |
+| Route 53 | **Cloudflare DNS**（ドメインのネームサーバーを Cloudflare に替える） | 替えるのは**開発者の手作業**。メールのレコード（DKIM・SPF・MX など）を漏れなく写す |
+| PITR（バックアップ） | D1 の **Time Travel**（過去30日の好きな時点に戻せる。有料プラン） | 加えて、毎週の書き出しを残すか（要確認 Q4） |
+| ShareCard の TTL | Cron で90日を過ぎた行を消す | |
+| CloudWatch Logs | Workers Logs | 秘密情報・個人の情報をログに書かない決まりは同じ |
+| sandbox（開発者ごとの AWS） | 手元：`wrangler dev`（ローカルの D1）。dev：Cloudflare の dev 用の Worker と D1 | 結合テストは、手元のローカル D1 に対して流せる（AWS に出さなくてよくなる） |
+| Amplify の dev・main のブランチ | Workers Builds（GitHub とつなぐ）か GitHub Actions で、dev → dev 用、main → 本番 | 今の release3.sh（dev で E2E → main）と同じ流れを作り直す |
+
+---
+
+## 4. データベースの作り（D1）
+
+- 今の22のモデルを、SQL の表に1つずつ写す（項目名はそのまま、JSON の項目〈answers・byDomain など〉は TEXT に JSON で入れる）。
+- 主な索引：`userId`（＋`submittedAt`・`answeredAt`）、`attemptId`、Cert* は `(userId, exam)`。
+- 利用者の表は Better Auth の表（user・session・account・verification）。`user.id` ＝ 今の Cognito の sub。
+- 「本人の行だけ」の決まりは、SQL の `WHERE userId = ?` に、ログインの印から取り出した ID だけを入れて守る（画面から届いた ID は使わない。今の requireSub と同じ）。
+- 2回目の提出を断る（今の TransactWrite の条件）は、D1 の `batch`（まとめて1回で実行。途中で失敗したら全部やめる）と `UPDATE … WHERE status = 'in_progress'` の結果の件数で守る。
+- 表の作り方は、`migrations/` の SQL ファイル（`wrangler d1 migrations`）で管理する。
+
+---
+
+## 5. 移す順番（マイルストーン）
+
+1回の作業は1マイルストーン以内。各マイルストーンの最後に lint・test・build（と E2E）、progress.md の更新、コミット。
+
+| # | 名前 | やること | 完了の条件 | 開発者の手作業 |
+| --- | --- | --- | --- | --- |
+| CF-0 | 計画の確認 | この文書の確認、8章の答え | 1章に追記 | 決める。**Cloudflare のアカウントを作り、Workers の有料プラン（月 $5〜）にする**。API トークンを作って手元に置く（値はこちらに貼らない） |
+| CF-1 | 試作（いちばん危ないところを先に） | 入口（portal）と基本情報（fe）を OpenNext で Workers にのせ、Cache Components・画像の生成（OG 画像）・サーバーアクションが動くかを、**workers.dev の仮の URL** で確かめる。Worker の大きさの上限も確かめる | 試作の結果の報告。だめなところと対処を決める | なし |
+| CF-2 | データベースと API の土台 | D1 の表（migrations）、API の Worker の骨組み、Service Binding、手元の結合テストのしくみ | 手元で API の結合テストが流れる | なし |
+| CF-3 | 認証 | Better Auth（登録・確認コード・ログイン・ログアウト・パスワードの再設定・メールアドレスの変更・退会・admin）、cookie の共有、初回ログインでの Cognito からの移行 | 手元で認証の結合テストが通る（移行は Cognito の sandbox のプールで確かめる） | メールの方法（Q1）の準備 |
+| CF-4 | 基本情報の API | getSet・start/save/submit・1問ずつ・解き直し・マイページ・学習日記・評価・誤り報告・シェア・今日の1問 ほか | 今の結合テスト（tests/integration）を新しい API 向けに書き直して全部通る | なし |
+| CF-5 | AWS 認定の API | AWS AI（aif-*）と CLF・SAA（cert-*）、入口のマイページ、退会 | 同上 | なし |
+| CF-6 | 画面を新しい API へ | 5つのアプリ（＋clf・saa）の、Amplify の読み込み（generateClient・adapter-nextjs）を新しい API の呼び出しに替える | 手元の E2E がすべて通る（今の数：fe 59・aif 24・joho1 26・bio 21・portal 16） | なし |
+| CF-7 | 定期実行・メール・秘密情報 | Cron（X への投稿・ShareCard の掃除）、メール、secret | dev で動く | **secret の値を入れる**（手順を渡す） |
+| CF-8 | dev の環境 | dev 用の Worker と D1、GitHub とつないで dev に自動で出す。dev のサイトで E2E | dev の E2E がすべて通る | **dev のドメイン**（dev-fe.study-shiken.com など）を Cloudflare につなぐ。DNS を Cloudflare に移すのは CF-10 まで待てるので、それまでは workers.dev の URL で確かめる |
+| CF-9 | 記録の移し替えの練習 | 本番の DynamoDB を**読むだけ**で書き出し → 変換 → dev の D1 に入れる → 件数と中身を照らし合わせる | 件数が全部合う。dev で、移した利用者の記録がマイページに出る | なし |
+| CF-10 | 切り替え（**ここで止めて、開発者の指示を待つ**） | 手順書どおりに：お知らせ → 短い時間（目安30分）記録の書き込みを止める → 最後の書き出しと取り込み → DNS を Cloudflare に替える → 本番の E2E | 本番の E2E が通る。利用者が今までの記録でログインできる | **切り替えの日時を決める。ネームサーバーを替える**（ドメインの登録先で） |
+| CF-11 | 片付け（**開発者の了承を得てから**） | 一定の期間（案：90日）後、まだ移っていない利用者への案内、Cognito を止める、AWS の資源（Amplify のアプリ・表・Lambda・SES など）を消す | 開発者の了承と、消した一覧の報告 | 了承する |
+
+**作業中の CLF・SAA**：画面（AWS-8）は、CF-6 の形（新しい API）で作る。公開（AWS-11）は切り替えのあと。
+
+---
+
+## 6. 記録の移し替えと切り替えの手順（CF-9・CF-10 の考え方）
+
+1. 本番の DynamoDB の表を Scan（読むだけ）で書き出す。書き出したファイルは個人の情報を含むので、手元の作業用の場所（Git に入れない）に置き、終わったら消す。
+2. 項目を D1 の表の形に変換する（userId はそのまま）。Cognito の利用者の一覧（メールアドレス・確認済みか・admin か）も書き出し、Better Auth の user の表に「パスワードなし（初回ログインで移す）」として入れる。
+3. 件数と、何件かの中身を照らし合わせる。
+4. 切り替えの日は、AWS 側の書き込みを止めて（画面に「メンテナンス中」）、差分を取り直してから DNS を替える。DNS が行き渡るまでの間（数分〜数時間）は、AWS 側を読むだけで開けておく。
+5. 切り替えのあと、AWS 側は一定の期間、消さずに止めておく（戻す必要が出たときのため）。
+
+---
+
+## 7. 費用とリスク
+
+**費用の見込み（2026-12 の公開の情報。CF-0 で開発者が最新の料金を確かめる）**
+- Workers の有料プラン：月 $5（Workers・KV・Durable Objects などを含む）。D1：読み書き・保存とも、含まれる量の中に収まる見込み。データの転送の料金はなし。
+- メール：Cloudflare Email Sending は有料プランで月3,000通まで含む、という第三者の情報があるが、公式で未確認（Q1 で決める）。
+- AWS：切り替えまでは今の料金が続く。移行の期間（案 90日）は Cognito だけ残る（30人規模なので無料の範囲の見込み）。
+
+**リスクと対策**
+
+| リスク | 対策 |
+| --- | --- |
+| OpenNext が Cache Components を正しく扱えない | CF-1 で最初に試す。だめなら、だれが見ても同じページは静的に作る・`"use cache"` の使い方を変える、などを開発者と決める |
+| メールの送信が試験提供（ベータ）で止まる・届かない | Q1。確認コードのメールは、移行の前に dev で届くことを確かめる |
+| 初回ログインの移行で、Cognito の設定を変える | USER_PASSWORD_AUTH を許すのは、本番のプールの設定の変更。実行の前に確認を取る。だめなら案：パスワードの再設定をしてもらう（30人規模なので案内もできる） |
+| 本番の記録を失う | 書き出しは読むだけ。切り替えのあとも AWS は止めるだけで、一定の期間は消さない。D1 は Time Travel |
+| SEO（検索の順位） | URL は変えない。サイトマップ・canonical・noindex の決まりも同じ。切り替えのあと IndexNow を送る |
+| Worker の大きさの上限 | 問題の同梱のファイル（合わせて約4MB＋基本情報）が入るかを CF-1 で確かめる。入らなければ D1 か R2（Cloudflare の保存場所）に置く |
+
+---
+
+## 8. 要確認事項（開発者に決めてほしいこと）
+
+| # | 質問 | おすすめ |
+| --- | --- | --- |
+| Q1 | メールの送り方：A Cloudflare Email Sending（ベータ）／B 移行の間だけ SES を使い続け、Email Sending が正式になってから替える／C 外部のメール配信サービス | **B**（いちばん大事な確認コードを、実績のある SES で送り続ける。完全に AWS をやめるのは少し遅れる） |
+| Q2 | Cognito に残す期間（初回ログインでの移行を受け付ける期間）と、その後まだ移っていない人の扱い | **90日**。その後はパスワードの再設定で入ってもらう（記録は残る） |
+| Q3 | 切り替えの時期 | CF-9 が終わってから、利用の少ない時間帯（例：平日の深夜） |
+| Q4 | D1 の Time Travel（30日）に加えて、毎週の書き出しを別の場所（R2）に残すか | 残す（費用はほぼかからない） |
+| Q5 | 有料にしていたころのコード（ブランチ paid-version の Stripe）も、Cloudflare 向けに書き直しておくか | 今はしない（また有料にするときに書き直す） |
+
+---
+
+## 9. 確かめた資料（2026-12-02）
+
+- OpenNext の Cloudflare 用の説明：https://opennext.js.org/cloudflare （Next.js 16 に対応、proxy.ts は試験的）
+- 同 GitHub の課題（Next.js 16.3 の対応状況。cacheComponents の課題 #1130 など）：https://github.com/opennextjs/opennextjs-cloudflare/issues/1300
+- D1 の上限：https://developers.cloudflare.com/d1/platform/limits/ ／ 料金：https://developers.cloudflare.com/d1/platform/pricing/
+- Workers の料金：https://developers.cloudflare.com/workers/about/pricing
+- Email Sending（ベータ）：https://developers.cloudflare.com/email-service/ ・ https://developers.cloudflare.com/changelog/post/2026-04-16-email-sending-public-beta/
+- Better Auth（D1 で使う）：https://better-auth.com/docs/guides/supabase-migration-guide.md （ほかの認証からの移し方の例）
