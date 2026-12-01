@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "Savings Plans の種類",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，今後3年間，一定量のコンピューティングを使い続ける見込みである。途中で EC2 のインスタンスファミリーやリージョンを変えたり，一部の処理を AWS Lambda に移したりする可能性がある。割引を受けるのに最も適したものはどれか。",
   "choices": [
     "Compute Savings Plans",

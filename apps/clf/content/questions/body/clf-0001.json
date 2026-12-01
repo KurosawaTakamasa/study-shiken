@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "Well-Architected の柱（持続可能性）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，AWS で動かしているワークロードについて，資源の無駄を減らし，環境への影響を小さくする方針を決めた。この方針に最も関係が深い AWS Well-Architected フレームワークの柱はどれか。",
   "choices": [
     "持続可能性",

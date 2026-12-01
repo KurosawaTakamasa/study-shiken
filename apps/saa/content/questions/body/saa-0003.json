@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "マルチ AZ（ALB と Auto Scaling）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，1つのアベイラビリティーゾーン（AZ）にある1台の EC2 インスタンスで Web アプリケーションを動かしている。1つの AZ で障害が起きても，アプリケーションを使い続けられるようにしたい。どの2つを組み合わせればよいか。（2つ選択）",
   "choices": [
     "2つ以上の AZ のサブネットにまたがる EC2 Auto Scaling グループでインスタンスを動かす。",

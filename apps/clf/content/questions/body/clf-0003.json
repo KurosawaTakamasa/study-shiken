@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "ルートユーザーでしかできない作業",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，AWS Organizations に属していない単独の AWS アカウントを使っている。ルートユーザーでサインインしなければ行えない作業はどれか。（2つ選択）",
   "choices": [
     "IAM ユーザーを作成し，グループに追加する。",

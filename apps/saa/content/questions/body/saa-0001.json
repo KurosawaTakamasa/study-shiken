@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "IAM ポリシーの評価（明示的な Deny と Condition）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，分析担当者の IAM ユーザーに，次の IAM ポリシーだけをアタッチした。バケット example-reports には，ほかに許可や拒否を書いたポリシーはない。社内の送信元 IP アドレスは 203.0.113.0/24 の範囲で，リクエストはインターネットを経由して S3 に送る。このユーザーのリクエストの扱いとして正しいものはどれか。",
   "code": {
     "lang": "json",

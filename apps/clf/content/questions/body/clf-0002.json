@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "責任共有モデル（Lambda）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，AWS Lambda で注文データを処理する関数を動かしている。責任共有モデルにおいて，この会社（利用者）の責任になるものはどれか。",
   "choices": [
     "関数を動かすサーバーの OS にセキュリティパッチを当てる。",
