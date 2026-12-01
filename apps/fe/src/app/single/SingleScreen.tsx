@@ -8,7 +8,7 @@
   ■ 画面の流れ（2026-11-29 開発者の依頼「出題範囲やパターンを選んで開始ボタンを押したらスタートし、
     終了ボタンを押したら解いた問題や正答率などを表示する」で、次の3つの段階に整理した）
     ゲスト              … ログインの案内だけを出す（API は呼ばない）
-    ① 選ぶ（setup）     … 分野・細かい分野・難易度・出し方を選ぶ。「開始する」を押すまで、問題は出さない
+    ① 選ぶ（setup）     … 細かい分野・難易度（チェックでいくつでも）と出し方を選ぶ。「開始する」を押すまで、問題は出さない
     ② 解く（solving）   … 1問解く → 正誤と解説 → 次の問題 …。上の帯の「終了する」で、いつでもやめられる
     ③ 結果（summary）   … この回で解いた数・正解数・正答率と、解いた問題の一覧。
                           「同じ条件で続ける」「条件を変える」「マイページへ」を選べる
@@ -21,8 +21,15 @@
     このとき受け取る問題の本文は使いません（数を知るためだけ。正解・解説はもともと含まれない）。
     問題を出し始めるのは「開始する」を押したときで、そのときに選んだ条件で、あらためて受け取ります。
 
+  ■ 条件の選び方（2026-12-01 UI の見直し。参考：過去問道場の「分野を選択」）
+    以前は「分野」「細かい分野」「難易度」を、1つずつしか選べない選択欄（<select>）で選んでいました。
+    今は、細かい分野を大分野（アルゴリズムとプログラミング／情報セキュリティ）ごとのチェックの枠（CheckTiles）で、
+    難易度も同じくチェックの枠で、いくつでも組み合わせて選べます。各枠の横には、その分類の問題数を出します
+    （数は getQuestions が返す pool。本文側の分類を数えただけで、正解・解説は含まない）。
+    はじめは全部にチェックが付いています。どれか1つも選んでいないと、開始できません（理由を文で出します）。
+
   ■ 2つのタブ
-    分野・難易度を選ぶ     … getQuestions（分野・細かい分野・難易度で絞る）
+    分野・難易度を選ぶ     … getQuestions（細かい分野・難易度の一覧で絞る）
     間違えた問題を解き直す … getRetryQuestions（まちがえたまま「克服済み」でない問題）
     採点はどちらも submitSingle。正解すると、その問題は「克服済み」になる。
     どちらのタブでも、①〜③の流れは同じです。
@@ -51,6 +58,7 @@ import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
 import {
   SINGLE_ORDERS,
   summarizeSingle,
+  type PoolCounts,
   type QuestionProgress,
   type SingleOrder,
   type SingleRecord,
@@ -80,12 +88,13 @@ import {
   DIFFICULTY_LABELS,
   SUB_CATEGORIES_BY_CATEGORY,
   SUB_CATEGORY_LABELS,
-  type Category,
   type Choice,
   type Difficulty,
   type QuestionBody,
   type SubCategory,
 } from "@/types/question";
+
+import { CheckTiles } from "@study-shiken/ui/CheckTiles";
 
 import { SINGLE_LOADING_CLASS } from "./single-loading";
 
@@ -131,7 +140,17 @@ function describeCounts(prefix: string, res: SingleQuestions): string {
 }
 
 /** 全体の数を知るための条件（すべて「すべて」。出し方は数に関係しないので、おすすめ順） */
-const ALL_FILTER: SingleFilter = { category: null, subCategory: null, difficulty: null, order: "recommended" };
+const ALL_FILTER: SingleFilter = { subCategories: null, difficulties: null, order: "recommended" };
+
+/** すべての細かい分野（大分野の順。チェックの枠の並びと同じ） */
+const ALL_SUB_CATEGORIES: readonly SubCategory[] = CATEGORIES.flatMap((c) => SUB_CATEGORIES_BY_CATEGORY[c]);
+
+/** ①で選ぶ条件（画面の中だけの形。何も選んでいない＝空の一覧もありうる） */
+type FilterChoice = {
+  subCategories: SubCategory[];
+  difficulties: Difficulty[];
+  order: SingleOrder;
+};
 
 /** 1問ずつモード・解き直しの画面 */
 export function SingleScreen() {
@@ -158,10 +177,12 @@ export function SingleScreen() {
   const [phase, setPhase] = useState<Phase>("checking");
   const [message, setMessage] = useState(""); //        empty・error・summary のときに出す文
   const [overview, setOverview] = useState(""); //      問題の数の説明（例：「全部で135問（未解答 120 …）」）
-  const [filter, setFilter] = useState<SingleFilter>({
-    category: start.category,
-    subCategory: start.subCategory,
-    difficulty: null,
+  // プール全体の、細かい分野ごと・難易度ごとの問題の数（チェックの枠の横に出す。最初の読み込みで受け取る）
+  const [pool, setPool] = useState<PoolCounts | null>(null);
+  const [filter, setFilter] = useState<FilterChoice>({
+    // URL で細かい分野（?sub=array）が指定されていれば、それだけにチェックを付ける。なければ全部に付ける
+    subCategories: start.subCategory ? [start.subCategory] : [...ALL_SUB_CATEGORIES],
+    difficulties: [...DIFFICULTIES],
     // 出し方も URL（?order=wrong など）から選んでおく（2026-11-30。マイページの「1問ずつの記録」のボタンから来たとき）。
     // 選んでおくだけで、読み込みは「開始する」を押してから（開いただけで読み込まない、今の流れのまま）
     order: start.order,
@@ -202,6 +223,7 @@ export function SingleScreen() {
       .then((res) => {
         if (cancelled) return;
         setOverview(describeCounts("全部で", res));
+        setPool(res.pool ?? null);
         setPhase("setup");
       })
       .catch((e: unknown) => {
@@ -219,10 +241,12 @@ export function SingleScreen() {
    * 「開始する」のほか、10問を解き終えて続きを受け取るときにも呼ぶ。
    *
    * @param source どちらのタブの問題か
-   * @param f 1問ずつモードの条件（解き直しでは使わない）
+   * @param choice ①で選んだ条件（解き直しでは使わない）
    * @param continuing true なら、解いている途中の続き（この回の記録を残す）。false なら、新しい回を始める
    */
-  async function load(source: Tab, f: SingleFilter, continuing = false) {
+  async function load(source: Tab, choice: FilterChoice, continuing = false) {
+    // サーバーに送る条件。選んだ一覧をそのまま送る（中身が決まった値かどうかは、Lambda があらためて確かめる）
+    const f: SingleFilter = { subCategories: choice.subCategories, difficulties: choice.difficulties, order: choice.order };
     setPhase("loading");
     if (!continuing) setRecords([]); // 新しい回：前の回の控えを消す
     try {
@@ -438,7 +462,7 @@ export function SingleScreen() {
         )}
 
         {phase === "setup" && tab === "filter" && (
-          <FilterForm value={filter} onChange={setFilter} onStart={() => void load("filter", filter)} />
+          <FilterForm value={filter} pool={pool} onChange={setFilter} onStart={() => void load("filter", filter)} />
         )}
 
         {phase === "setup" && tab === "retry" && (
@@ -535,6 +559,7 @@ export function SingleScreen() {
               <AnswerFeedback
                 result={result}
                 fontScale={fontScale}
+                question={item.body}
                 actions={
                   // 解説を読み終えた位置（画面の下）からも終われるよう、ここにも結果へのボタンを置く
                   <div className="flex flex-col gap-3 sm:flex-row">
@@ -727,105 +752,97 @@ function ResultMark({ correct }: { correct: boolean }) {
 }
 
 /**
- * ① 絞り込みの条件を選ぶフォーム。
- * 細かい分野の選択肢は、選んだ分野に合わせて変わります（分野を変えたら、細かい分野は「すべて」に戻す）。
+ * 選んだ条件では開始できない理由を返す（開始できるなら null）。
+ * ボタンを押せなくするだけだと、なぜ押せないのかが分からないので、理由を文で出すために使う。
  *
- * 2026-11-29 見た目の直し：4つを1行に並べると、出し方の長い文字（「おすすめ順（未解答 → …）」）が欄に入りきらず、
- * 途中で切れていました。そこで、分野・細かい分野・難易度の3つを1行に並べ、出し方は下に
- * ラジオボタン（1つだけ選べる丸いボタン）で並べて、文字が全部見えるようにしました。
+ * @param value 今の条件
+ * @returns 理由の文。開始できるなら null
+ */
+function cannotStartReason(value: FilterChoice): string | null {
+  if (value.subCategories.length === 0 && value.difficulties.length === 0) return "分野と難易度を、それぞれ1つ以上選ぶと開始できます。";
+  if (value.subCategories.length === 0) return "分野を1つ以上選ぶと開始できます。";
+  if (value.difficulties.length === 0) return "難易度を1つ以上選ぶと開始できます。";
+  return null;
+}
+
+/**
+ * ① 絞り込みの条件を選ぶフォーム。
+ *
+ * 2026-12-01 UI の見直し（参考：過去問道場の「分野を選択」）：
+ *   細かい分野を、大分野（アルゴリズムとプログラミング／情報セキュリティ）ごとのチェックの枠（共通の部品 CheckTiles）で、
+ *   難易度も同じチェックの枠で、いくつでも組み合わせて選べるようにしました。
+ *   「配列と再帰だけ」「基礎と標準だけ」のように、苦手なところをまとめて練習できるようにするためです。
+ *   出し方は1つだけ選ぶものなので、今までどおりラジオボタン（1つだけ選べる丸いボタン）です。
  *
  * @param props.value 今の条件
+ * @param props.pool プール全体の分類ごとの問題数（まだ読めていなければ null。そのときは数を出さない）
  * @param props.onChange 条件を変えたときに呼ぶ関数
  * @param props.onStart 「開始する」を押したときに呼ぶ関数
  */
 function FilterForm({
   value,
+  pool,
   onChange,
   onStart,
 }: {
-  value: SingleFilter;
-  onChange: (f: SingleFilter) => void;
+  value: FilterChoice;
+  pool: PoolCounts | null;
+  onChange: (f: FilterChoice) => void;
   onStart: () => void;
 }) {
-  // 細かい分野の選択肢：分野を選んでいればその分野のもの、選んでいなければ全部
-  const subs: readonly SubCategory[] = value.category
-    ? SUB_CATEGORIES_BY_CATEGORY[value.category]
-    : CATEGORIES.flatMap((c) => SUB_CATEGORIES_BY_CATEGORY[c]);
-  // min-h-11 ＝ 高さ 44px 以上（指で押しやすい大きさ）。フォーカスの枠は消さずに、はっきりさせる
-  const selectClass =
-    "min-h-11 w-full rounded-md border-2 border-line bg-white px-3 py-2 hover:border-navy focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-sel";
-  // label の htmlFor と select の id を同じにして、文字と選択欄を結びつける（読み上げでも「分野」と読まれる）
+  const reason = cannotStartReason(value);
+
+  /**
+   * 1つの大分野の枠で選び方が変わったとき、ほかの大分野の選び方と合わせて、全体の一覧を作り直す。
+   * 並びは ALL_SUB_CATEGORIES の順にそろえる（どの順で押しても、送る一覧が同じ順になるように）。
+   */
+  function changeSubs(category: (typeof CATEGORIES)[number], next: SubCategory[]) {
+    const own = SUB_CATEGORIES_BY_CATEGORY[category];
+    const kept = value.subCategories.filter((s) => !own.includes(s)); // ほかの大分野で選んでいるもの
+    const set = new Set([...kept, ...next]);
+    onChange({ ...value, subCategories: ALL_SUB_CATEGORIES.filter((s) => set.has(s)) });
+  }
 
   return (
     <Card>
       <form
         aria-label="出題の条件"
-        className="space-y-5"
+        className="space-y-6"
         onSubmit={(e) => {
           e.preventDefault(); // フォームの送信でページが読み込み直されないようにする
-          onStart();
+          if (reason === null) onStart();
         }}
       >
-        <div className="grid gap-4 sm:grid-cols-3">
-          <div>
-            <label htmlFor="filter-category" className="mb-1 block text-sm font-bold">
-              分野
-            </label>
-            <select
-              id="filter-category"
-              className={selectClass}
-              value={value.category ?? ""}
-              onChange={(e) =>
-                onChange({ ...value, category: (e.target.value || null) as Category | null, subCategory: null })
-              }
-            >
-              <option value="">すべて</option>
-              {CATEGORIES.map((c) => (
-                <option key={c} value={c}>
-                  {CATEGORY_LABELS[c]}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="filter-subCategory" className="mb-1 block text-sm font-bold">
-              細かい分野
-            </label>
-            <select
-              id="filter-subCategory"
-              className={selectClass}
-              value={value.subCategory ?? ""}
-              onChange={(e) => onChange({ ...value, subCategory: (e.target.value || null) as SubCategory | null })}
-            >
-              <option value="">すべて</option>
-              {subs.map((s) => (
-                <option key={s} value={s}>
-                  {SUB_CATEGORY_LABELS[s]}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="filter-difficulty" className="mb-1 block text-sm font-bold">
-              難易度
-            </label>
-            <select
-              id="filter-difficulty"
-              className={selectClass}
-              value={value.difficulty ?? ""}
-              onChange={(e) =>
-                onChange({ ...value, difficulty: e.target.value ? (Number(e.target.value) as Difficulty) : null })
-              }
-            >
-              <option value="">すべて</option>
-              {DIFFICULTIES.map((d) => (
-                <option key={d} value={d}>
-                  {DIFFICULTY_LABELS[d]}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
+        {/* 細かい分野：大分野ごとに1つのチェックの枠の並び */}
+        {CATEGORIES.map((c) => (
+          <CheckTiles
+            key={c}
+            name={`sub-${c}`}
+            legend={CATEGORY_LABELS[c]}
+            columns={3}
+            options={SUB_CATEGORIES_BY_CATEGORY[c].map((s) => ({
+              value: s,
+              label: SUB_CATEGORY_LABELS[s],
+              // 数がまだ読めていないときは出さない（0問と出すと、問題がないように見えるため）
+              count: pool ? (pool.subCategory[s] ?? 0) : undefined,
+            }))}
+            selected={value.subCategories.filter((s) => SUB_CATEGORIES_BY_CATEGORY[c].includes(s))}
+            onChange={(next) => changeSubs(c, next)}
+          />
+        ))}
+
+        <CheckTiles
+          name="difficulty"
+          legend="難易度"
+          columns={3}
+          options={DIFFICULTIES.map((d) => ({
+            value: d,
+            label: DIFFICULTY_LABELS[d],
+            count: pool ? (pool.difficulty[d] ?? 0) : undefined,
+          }))}
+          selected={value.difficulties}
+          onChange={(next) => onChange({ ...value, difficulties: next })}
+        />
 
         {/*
           出し方（2026-11-29 開発者の依頼。サーバーでも値を確かめる）。
@@ -833,12 +850,12 @@ function FilterForm({
           has-checked: ＝ 中のラジオボタンが選ばれているとき、has-focus-visible: ＝ キーボードで選んでいるときの見た目（Tailwind v4）
         */}
         <fieldset>
-          <legend className="mb-1 text-sm font-bold">出し方</legend>
+          <legend className="mb-2 font-bold">出し方</legend>
           <div className="grid gap-2 sm:grid-cols-2">
             {SINGLE_ORDERS.map((o) => (
               <label
                 key={o.id}
-                className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md border-2 border-line bg-white px-3 py-2 hover:border-navy has-checked:border-navy has-checked:bg-[#f3f6fb] has-checked:font-bold has-focus-visible:outline-3 has-focus-visible:outline-offset-1 has-focus-visible:outline-sel"
+                className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-line bg-white px-3 py-2.5 hover:border-navy/40 has-checked:border-navy/60 has-checked:bg-[#f3f6fb] has-checked:font-bold has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-sel"
               >
                 <input
                   type="radio"
@@ -846,7 +863,7 @@ function FilterForm({
                   value={o.id}
                   checked={value.order === o.id}
                   onChange={() => onChange({ ...value, order: o.id as SingleOrder })}
-                  className="size-4 shrink-0 accent-navy"
+                  className="size-5 shrink-0 accent-navy"
                 />
                 <span>{o.label}</span>
               </label>
@@ -854,9 +871,27 @@ function FilterForm({
           </div>
         </fieldset>
 
-        <Button type="submit" size="lg" className="w-full sm:w-auto">
-          開始する
-        </Button>
+        <div>
+          {/*
+            開始ボタン。大きく（size="lg"）、スマホでは幅いっぱいにして押しやすくする。
+            何も選んでいないときは押せなくし、その理由をすぐ下に文で出す。
+            aria-describedby ＝ ボタンと理由の文を結びつけ、読み上げソフトがボタンを読むときに理由も読むようにする
+          */}
+          <Button
+            type="submit"
+            size="lg"
+            className="w-full sm:w-auto sm:min-w-60"
+            disabled={reason !== null}
+            aria-describedby={reason ? "single-start-reason" : undefined}
+          >
+            開始する
+          </Button>
+          {reason && (
+            <p id="single-start-reason" className="mt-2 text-sm font-bold text-ng" data-testid="single-start-reason">
+              {reason}
+            </p>
+          )}
+        </div>
       </form>
     </Card>
   );

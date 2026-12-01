@@ -56,6 +56,23 @@ test("トップ：試験の概要（出典つき）・模擬試験の回・よ�
   await expect(facts.getByRole("link").first()).toHaveAttribute("href", /^https:\/\/www\.dnc\.ac\.jp\//);
   await expect(page.getByTestId("home-sets").getByRole("link")).not.toHaveCount(0);
   await expect(page.getByRole("heading", { name: "よくある質問" })).toBeVisible();
+
+  // 出題の入口のタブ（2026-12-01）：はじめは「模擬試験」。押すと、そのパネルの一覧と大きなボタンが出る
+  const entry = page.getByRole("tablist", { name: "出題の入口" });
+  await expect(entry.getByRole("tab", { name: "模擬試験" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("link", { name: /模擬試験の一覧を見る/ })).toHaveAttribute("href", "/mock");
+  await entry.getByRole("tab", { name: "論点の練習" }).click();
+  await expect(page.getByTestId("home-sets")).toBeHidden();
+  await expect(page.getByTestId("home-practice-sets").getByRole("link")).not.toHaveCount(0);
+  await expect(page.getByRole("link", { name: /論点の練習の一覧を見る/ })).toHaveAttribute("href", "/practice");
+  // キーボードの → で次のタブ（1問ずつ）へ
+  await page.keyboard.press("ArrowRight");
+  await expect(entry.getByRole("tab", { name: "1問ずつ" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByTestId("home-single-areas").getByRole("link").first()).toHaveAttribute("href", "/single?area=1");
+  await expect(page.getByRole("link", { name: /1問ずつ解く（全\d+問）/ })).toHaveAttribute("href", "/single");
+  // 選んでいないパネルの見出しも HTML に入っている（検索エンジンが読めるように）
+  const html = await page.content();
+  for (const h of ["模擬試験の回", "論点ごとの練習", "1問ずつ解く"]) expect(html).toContain(h);
   const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(ld.some((t) => t.includes('"WebSite"'))).toBe(true);
   expect(ld.some((t) => t.includes('"FAQPage"'))).toBe(true);

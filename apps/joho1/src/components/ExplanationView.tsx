@@ -14,6 +14,10 @@
   ■ 図の描き方
     流れの図（flow）と入れ子の図（nest）は、SVG ではなく、四角い枠（div）と矢印の文字（→・↓）で描きます。
     文字が長くても枠の中で折り返すので、スマホの幅でもはみ出しません（表とプログラムは、その枠の中だけ横に動かせる）。
+
+  ■ 置く場所（2026-12-01 UI の見直し）
+    答え合わせ（GradedDetail.tsx）の「解説」の見出しの下の、薄い色の枠（bg-[#f6f8fb]）の中に置きます。
+    表・図・プログラム・計算の段階は白い地（bg-paper）にして、枠の色の上でも、線や文字がくっきり読めるようにしています。
 */
 
 import type { ExplBlock } from "@study-shiken/joho1-core/explanation";
@@ -41,7 +45,8 @@ function Caption({ text }: { text?: string }) {
 function Grid({ head, rows, mono }: { head: string[]; rows: string[][]; mono?: boolean }) {
   return (
     <div className="overflow-x-auto">
-      <table className={`w-full border-collapse text-left text-sm ${mono ? "font-code tabular-nums" : ""}`}>
+      {/* bg-paper ＝ 白い地（解説の薄い色の枠の中でも、表のマス目が読みやすいように） */}
+      <table className={`w-full border-collapse bg-paper text-left text-sm ${mono ? "font-code tabular-nums" : ""}`}>
         <thead>
           <tr>
             {head.map((h, i) => (

@@ -9,9 +9,10 @@
 
   ■ 流れ（3つの段階。状態 phase で切り替える）
     1. はじめ（setup）
-         出題範囲（すべての分野／分野(1)〜(4)）と、出し方（おすすめ順・ランダム・未解答だけ・間違えた問題だけ）を選び、
+         出題範囲（分野(1)〜(4)をチェックの枠でいくつでも）と、出し方（おすすめ順・ランダム・未解答だけ・間違えた問題だけ）を選び、
          「開始する」を押す。開いただけでは問題を読み込まない（選ぶ前に読み込んでも、むだになるため）。
          URL の ?order=wrong などで来たときは、その出し方を選んだ状態で始まる（記録のページの「間違えた問題を解き直す」）。
+         分野は ?area=3（1つ。今までの形）や ?area=1,3（複数。2026-12-01 から）でも選べる。
     2. 解いている（solving）
          「開始する」で、端末の中の記録から出す順番をすべて決め（packages/single-core の pickSingle）、
          問題文を SINGLE_BATCH 問ずつサーバー（getSingleQuestions）から受け取って、1問ずつ解く。
@@ -38,6 +39,7 @@ import { AREAS, type AreaId } from "@study-shiken/joho1-core/topics";
 import type { BlankAnswers, PublicQuestion } from "@study-shiken/joho1-core/types";
 import { ORDER_NOTES, orderLabel, parseOrder, pickSingle, SINGLE_BATCH, SINGLE_ORDERS, type SingleOrder } from "@study-shiken/single-core/orders";
 import { summarizeSession, type CatalogItem } from "@study-shiken/single-core/stats";
+import { CheckTiles } from "@study-shiken/ui/CheckTiles";
 import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
 
 import { getSingleQuestions, gradeSingle } from "@/app/actions";
@@ -46,22 +48,13 @@ import { GradedDetail } from "@/components/GradedDetail";
 import { QuestionView } from "@/components/question/QuestionView";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
-import { groupLabel, singleStore } from "@/lib/single-record";
+import { areasLabel, groupLabel, parseAreas, singleStore } from "@/lib/single-record";
 
 /** 画面の段階（はじめ・解いている・結果） */
 type Phase = "setup" | "solving" | "summary";
 
 /** この回に解いた1問の記録（結果の画面の一覧に出す） */
 type LogItem = { id: string; title: string; area: AreaId; correct: boolean; earned: number; points: number };
-
-/**
- * URL の ?area= を確かめて、分野の番号にする（知らない値は「すべての分野」）。
- *
- * @param raw URL の値
- */
-function parseArea(raw: string | null): AreaId | null {
-  return AREAS.find((a) => String(a.id) === raw)?.id ?? null;
-}
 
 /**
  * 1問ずつのモードの中身。
@@ -79,7 +72,8 @@ export function SingleView({
   const params = useSearchParams();
   const { attempts, ready } = singleStore.useAttempts();
   const [phase, setPhase] = useState<Phase>("setup");
-  const [area, setArea] = useState<AreaId | null>(() => parseArea(params.get("area"))); // 範囲（null ならすべて）
+  // 範囲：選んだ分野の番号の配列（AREAS の順。すべて選んでいれば「すべての分野」。空なら開始できない）
+  const [areas, setAreas] = useState<AreaId[]>(() => parseAreas(params.get("area")));
   const [order, setOrder] = useState<SingleOrder>(() => parseOrder(params.get("order"))); // 出し方
   const [queue, setQueue] = useState<string[]>([]); //             この回で出す問題の ID（出す順。「開始する」で決める）
   const [loaded, setLoaded] = useState<PublicQuestion[]>([]); //   サーバーから受け取った問題文（queue の先頭から順に）
@@ -124,15 +118,29 @@ export function SingleView({
     // URL（React の外の値）に合わせて状態を選び直す（上の説明の理由で、effect の中で行う）
     /* eslint-disable react-hooks/set-state-in-effect */
     setOrder(parseOrder(orderParam));
-    setArea(parseArea(areaParam));
+    setAreas(parseAreas(areaParam));
     setBusy(null);
     setError("");
     setPhase("setup");
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [orderParam, areaParam]);
 
-  // はじめの画面に出す、範囲の問題の数の内訳（端末の記録から数える）
-  const counts = pickSingle(catalog, attempts, area, order).counts;
+  /*
+    はじめの画面に出す、範囲の問題の数の内訳（端末の記録から数える）。
+    pickSingle の範囲には、分野の番号の配列をそのまま渡せる（配列のどれかに入る問題。空の配列なら0問。packages/single-core/src/orders.ts）
+  */
+  const counts = pickSingle(catalog, attempts, areas, order).counts;
+  // 分野ごとの問題の数（チェックの枠の横に出す。記録によらない、出してよい問題の数）
+  const areaOptions = AREAS.map((a) => ({
+    value: a.id,
+    label: groupLabel(a.id),
+    count: catalog.filter((c) => c.group === a.id).length,
+  }));
+  /*
+    開始できない理由（なければ空の文字）。ボタンを押せなくするだけだと、なぜ押せないのかが分からないので、文でも出す。
+    記録を読み終えるまで（ready でない間）も押せないが、そのときは下の数の欄に「読んでいます…」が出るので、ここでは書かない。
+  */
+  const cannotStart = areas.length === 0 ? "分野を1つ以上選ぶと、開始できます。" : "";
 
   /**
    * queue の from 番めから、SINGLE_BATCH 問の問題文をサーバーから受け取る。
@@ -159,7 +167,7 @@ export function SingleView({
 
   /** この回を始める（「開始する」「同じ条件で続ける」）。出す順番は、今の端末の記録から決める */
   function start() {
-    const ids = pickSingle(catalog, singleStore.read(), area, order).ids;
+    const ids = pickSingle(catalog, singleStore.read(), areas, order).ids;
     setQueue(ids);
     setLoaded([]);
     setIndex(0);
@@ -203,25 +211,11 @@ export function SingleView({
             start();
           }}
         >
-          <div>
-            <label htmlFor="single-area" className="mb-1 block font-bold">
-              出題範囲（分野）
-            </label>
-            {/* w-full ＝ カードの幅に合わせる（375px の画面でもはみ出さない）。min-h-11 ＝ 指で押しやすい高さ（44px） */}
-            <select
-              id="single-area"
-              className="min-h-11 w-full rounded-md border border-line bg-white px-3"
-              value={area ?? ""}
-              onChange={(e) => setArea(parseArea(e.target.value))}
-            >
-              <option value="">すべての分野</option>
-              {AREAS.map((a) => (
-                <option key={a.id} value={a.id}>
-                  {groupLabel(a.id)}
-                </option>
-              ))}
-            </select>
-          </div>
+          {/*
+            出題範囲：チェックの枠（packages/ui/src/CheckTiles.tsx）で、分野をいくつでも選べる。各分野の問題の数も出す。
+            「すべて選ぶ」「すべて外す」で、まとめて切り替えられる。
+          */}
+          <CheckTiles legend="出題範囲（分野）" options={areaOptions} selected={areas} onChange={setAreas} name="single-areas" />
 
           {/* fieldset と legend ＝ ラジオボタンのまとまりと、その見出し（読み上げソフトが「出し方」のまとまりだと分かる） */}
           <fieldset>
@@ -258,9 +252,26 @@ export function SingleView({
               : "この端末の記録を読んでいます…"}
           </p>
 
-          <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={!ready}>
-            開始する
-          </Button>
+          <div>
+            {/*
+              開始ボタンは大きく、スマホの幅では横いっぱいにする（いちばん大事な操作なので、指で押しやすく）。
+              aria-describedby ＝ ボタンを選んだときに、読み上げソフトが「開始できない理由」の文も一緒に読む
+            */}
+            <Button
+              type="submit"
+              size="lg"
+              className="w-full sm:w-auto"
+              disabled={!ready || cannotStart !== ""}
+              aria-describedby={cannotStart ? "single-start-note" : undefined}
+            >
+              開始する
+            </Button>
+            {cannotStart && (
+              <p id="single-start-note" className="mt-2 text-sm font-bold text-ng" data-testid="single-start-note">
+                {cannotStart}
+              </p>
+            )}
+          </div>
           <p className="text-sm text-sub">登録は要りません。解いた記録は、この端末のブラウザの中だけに残ります（サーバーには送りません）。</p>
         </form>
       </Card>
@@ -277,7 +288,7 @@ export function SingleView({
             この回の結果
           </h2>
           <p className="mb-4 text-sm text-sub">
-            出題範囲：{groupLabel(area)}／出し方：{orderLabel(order)}
+            出題範囲：{areasLabel(areas)}／出し方：{orderLabel(order)}
           </p>
           {sum.answered === 0 ? (
             <p data-testid="single-summary-empty">この回は、まだ1問も解いていません。</p>
@@ -383,7 +394,7 @@ export function SingleView({
           <div className="min-w-0 text-sm">
             <p className="break-words">
               <span className="text-sub">出題範囲：</span>
-              {groupLabel(area)}
+              {areasLabel(areas)}
             </p>
             <p className="break-words">
               <span className="text-sub">出し方：</span>

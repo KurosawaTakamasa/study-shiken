@@ -201,3 +201,34 @@ test("主要公開ページ（/mock・/practice・/single・/playground・/artic
     expect(types).toContain("BreadcrumbList");
   }
 });
+
+/*
+  トップの「3つの出題モード」のタブ（2026-12-01 UI の見直し。packages/ui/src/Tabs.tsx）。
+  3つのタブを切り替えられ、選んでいないパネルの中身も HTML に入っている（検索エンジンが読めるように）。
+  見出し（h2「3つの出題モード」）は今までどおり残っている。
+*/
+test("トップの出題モードは、模擬試験・練習・1問ずつのタブで切り替えられる", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 2, name: "3つの出題モード" })).toBeVisible();
+  const tabs = page.getByRole("tablist", { name: "出題の入口" });
+  await expect(tabs.getByRole("tab")).toHaveText(["模擬試験", "練習", "1問ずつ"]);
+  // はじめは模擬試験のパネル。回のリンクと、一覧への大きなボタンがある
+  const mockPanel = page.locator('[data-tabpanel="mock"]');
+  await expect(mockPanel.getByRole("link", { name: "模擬試験 第1回" })).toHaveAttribute("href", "/sets/mock-01");
+  await expect(page.getByTestId("home-mode-mock")).toHaveAttribute("href", "/mock");
+  // 選んでいないパネルも HTML には入っている（hidden で隠しているだけ）
+  await expect(page.getByTestId("home-mode-single")).toBeAttached();
+  await expect(page.getByTestId("home-mode-single")).toBeHidden();
+
+  await tabs.getByRole("tab", { name: "練習" }).click();
+  await expect(page.locator('[data-tabpanel="practice"]').getByRole("link", { name: "練習 第1回" })).toHaveAttribute(
+    "href",
+    "/sets/practice-01",
+  );
+
+  // キーボードの → で次のタブへ移る。1問ずつのパネルには、分野を選んだ状態で開くリンクがある
+  await tabs.getByRole("tab", { name: "練習" }).press("ArrowRight");
+  await expect(tabs.getByRole("tab", { name: "1問ずつ" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("link", { name: "配列の問題" })).toHaveAttribute("href", "/single?sub=array");
+  await expect(page.getByTestId("home-mode-single")).toHaveAttribute("href", "/single");
+});

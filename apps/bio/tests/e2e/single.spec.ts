@@ -6,6 +6,8 @@
     3. 3問解く（1問めは正解、あとは各解答番号の ①）→ 記録のページに、解いた数・正解の数・「◯問中 ◯問を解いた」・間違えた問題が出る
     4. 「間違えた問題を解き直す」で /single?order=wrong が開き、「間違えた問題だけ」が選ばれた状態になる
     5. スマホ幅（375px）で、1問ずつの画面と記録のページが横にはみ出さない
+    6. 出題範囲をチェックの枠でいくつでも選べ、?field=3（前からの形）と ?field=1,3（いくつか）の URL で選んだ状態になる。
+       1つも選ばないと開始できず、理由が出る。採点のあとは「分類」「正解」「解説」の見出しで区切られる（2026-12-01）
   記録は、このテストのブラウザの localStorage にだけ残ります（テストごとに新しいブラウザなので、前のテストの記録は残らない）。
 */
 import fs from "node:fs";
@@ -21,6 +23,15 @@ const TOTAL = fs
   .filter((f) => /^bio-\d{4}\.json$/.test(f))
   .filter((f) => ["reviewed", "published"].includes((JSON.parse(fs.readFileSync(path.join(QDIR, "body", f), "utf8")) as { status: string }).status))
   .length;
+
+/** 分野ごとの、出してよい問題の数（content/ から数える） */
+function countOf(field: number): number {
+  return fs
+    .readdirSync(path.join(QDIR, "body"))
+    .filter((f) => /^bio-\d{4}\.json$/.test(f))
+    .map((f) => JSON.parse(fs.readFileSync(path.join(QDIR, "body", f), "utf8")) as { status: string; field: number })
+    .filter((b) => ["reviewed", "published"].includes(b.status) && b.field === field).length;
+}
 
 /** 今の問題のマークの欄（解答番号1つ分の行。小問の順 → 解答番号の順に並ぶ） */
 const markRows = (page: Page) => page.getByTestId("question").getByTestId("mark-row");
@@ -125,6 +136,52 @@ test("記録がなければ、記録のページに案内と1問ずつへのリ�
   await expect(page.getByTestId("single-record-empty").getByRole("link", { name: "1問ずつ解く" })).toHaveAttribute("href", "/single");
   await page.goto("/single?order=unanswered");
   await expect(page.getByRole("radio", { name: /未解答の問題だけ/ })).toBeChecked();
+});
+
+test("1問ずつ：分野をチェックの枠で選べ、URL の ?field= で選んだ状態になり、1つも選ばないと開始できない", async ({ page }) => {
+  const tiles = page.locator('[data-check-tiles="single-fields"]');
+  // はじめは、すべての分野が選ばれている
+  await page.goto("/single");
+  await expect(tiles.getByRole("checkbox")).toHaveCount(6);
+  for (const box of await tiles.getByRole("checkbox").all()) await expect(box).toBeChecked();
+  // 各分野の横に問題の数が出る
+  await expect(tiles.getByText(`${countOf(1)}問`, { exact: true }).first()).toBeVisible();
+
+  // すべて外すと、開始できず、理由が出る
+  await tiles.getByRole("button", { name: "すべて外す" }).click();
+  await expect(page.getByRole("button", { name: "開始する" })).toBeDisabled();
+  await expect(page.getByTestId("single-setup-counts")).toContainText("分野が1つも選ばれていません");
+  // 1つ選ぶと、その分野の数になり、開始できる
+  await tiles.getByRole("checkbox", { name: /分野1：/ }).check();
+  await expect(page.getByTestId("single-setup-counts")).toContainText(`この範囲の問題 ${countOf(1)}問`);
+  await expect(page.getByRole("button", { name: "開始する" })).toBeEnabled();
+
+  // 前からの形（1つ）：?field=3 は分野3だけ
+  await page.goto("/single?field=3");
+  await expect(tiles.getByRole("checkbox", { name: /分野3：/ })).toBeChecked();
+  await expect(tiles.getByRole("checkbox", { name: /分野1：/ })).not.toBeChecked();
+  await expect(page.getByTestId("single-setup-counts")).toContainText(`この範囲の問題 ${countOf(3)}問`);
+
+  // いくつかの形：?field=1,3 は分野1と3。解いて終了すると、出題範囲の文に2つの分野が出る
+  await page.goto("/single?field=1,3");
+  await expect(tiles.getByRole("checkbox", { name: /分野1：/ })).toBeChecked();
+  await expect(tiles.getByRole("checkbox", { name: /分野3：/ })).toBeChecked();
+  await expect(tiles.getByRole("checkbox", { name: /分野2：/ })).not.toBeChecked();
+  await expect(page.getByTestId("single-setup-counts")).toContainText(`この範囲の問題 ${countOf(1) + countOf(3)}問`);
+  await page.getByRole("button", { name: "開始する" }).click();
+  await expect(page.getByTestId("single-bar")).toContainText("分野1・3（2つの分野：");
+  await expect(page.getByTestId("question")).toBeVisible(); // 問題文が届くのを待ってからマークする
+  await markAllFirst(page);
+  await submit(page);
+  // 採点のあとは「分類」「正解」「解説」の見出しで区切られる
+  const expl = page.getByTestId("single-explanation");
+  await expect(expl.getByRole("heading", { name: "分類" })).toBeVisible();
+  await expect(expl.getByTestId("classify")).toContainText(/分野[13]：/);
+  await expect(expl.getByRole("heading", { name: "正解", exact: true }).first()).toBeVisible();
+  await expect(expl.getByRole("heading", { name: "解説", exact: true }).first()).toBeVisible();
+  await expect(expl.getByTestId("part-explanation").first().getByTestId("explanation")).toBeVisible();
+  await page.getByRole("button", { name: "終了する" }).click();
+  await expect(page.getByTestId("single-summary")).toContainText("出題範囲：分野1・3（2つの分野：生物の特徴、ヒトの体の調節）");
 });
 
 test.describe("スマホ幅（375px）", () => {

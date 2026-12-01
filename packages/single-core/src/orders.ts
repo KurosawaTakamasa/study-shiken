@@ -87,13 +87,28 @@ export function shuffle<T>(list: readonly T[], random: () => number): T[] {
 export type SingleCounts = { total: number; unanswered: number; wrong: number; correct: number };
 
 /**
+ * 問題のグループが、選んだ範囲に入っているか。
+ *
+ * @param g 問題のグループ
+ * @param group 選んだ範囲（null ＝ すべて、1つの値、または値の配列）
+ * @returns 範囲に入っていれば true
+ */
+export function inGroups<G extends string | number>(g: G, group: G | readonly G[] | null): boolean {
+  if (group === null) return true;
+  // Array.isArray ＝ 配列かどうかを調べる。配列なら「どれかと同じか」、1つの値なら「同じか」を見る
+  return Array.isArray(group) ? group.includes(g) : g === group;
+}
+
+/**
  * 1問ずつのモードで出す問題の ID を、出す順にすべて選ぶ。
  * 「開始する」を押したときに1回だけ呼び、その並びの順に出します（解いている途中で並びを変えない。
  * 前の問題で間違えた問題が、すぐまた出てくることがないように）。
  *
  * @param pool 出してよい問題（ID とグループ）。サーバーが reviewed・published だけを選んで渡したもの
  * @param attempts この端末の記録
- * @param group 範囲（グループ）。null ならすべて
+ * @param group 範囲（グループ）。null ならすべて。
+ *   配列を渡すと、その中のどれかのグループの問題を出す（2026-12-01。分野をチェックの枠で複数選べるようにした。
+ *   参考：過去問道場の「分野を指定して出題」）。空の配列は「1つも選んでいない」なので、問題は0問になる
  * @param order 出し方
  * @param random ランダムのときに使う、0 以上 1 未満の数を返す関数（テストでは決まった数を返す関数を渡す）
  * @returns 出す問題の ID の並びと、範囲の問題の数の内訳（内訳は、どの出し方でも範囲全体のもの）
@@ -101,13 +116,13 @@ export type SingleCounts = { total: number; unanswered: number; wrong: number; c
 export function pickSingle<G extends string | number>(
   pool: readonly { id: string; group: G }[],
   attempts: readonly SingleAttempt[],
-  group: G | null,
+  group: G | readonly G[] | null,
   order: SingleOrder = "recommended",
   random: () => number = Math.random,
 ): { ids: string[]; counts: SingleCounts } {
   const last = lastResults(attempts);
   const inScope = pool
-    .filter((q) => group === null || q.group === group)
+    .filter((q) => inGroups(q.group, group))
     .map((q) => q.id)
     .sort();
   const unanswered = inScope.filter((id) => !last.has(id));

@@ -173,7 +173,7 @@ export function DailyScreen() {
           )}
         </div>
       ) : (
-        <AnswerFeedback result={result} fontScale={fontScale} actions={<NextActions signedIn={signedIn} />} />
+        <AnswerFeedback result={result} fontScale={fontScale} question={question} actions={<NextActions signedIn={signedIn} />} />
       )}
     </section>
   );

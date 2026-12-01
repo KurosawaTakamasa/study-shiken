@@ -24,6 +24,13 @@ for (const [name, width] of [
       const shot = (file: string) => page.screenshot({ path: path.join(DIR!, `${name}-${file}.png`), fullPage: true });
       await page.goto("/");
       await shot("top");
+      // 出題の入口のタブ（2026-12-01）：「論点の練習」「1問ずつ」を選んだところ
+      await page.getByRole("tab", { name: "論点の練習" }).click();
+      await page.waitForTimeout(400); // タブの線の色が変わる動き（transition）が終わってから撮る
+      await page.getByTestId("home-entry").screenshot({ path: path.join(DIR!, `${name}-top-tab-practice.png`) });
+      await page.getByRole("tab", { name: "1問ずつ" }).click();
+      await page.waitForTimeout(400);
+      await page.getByTestId("home-entry").screenshot({ path: path.join(DIR!, `${name}-top-tab-single.png`) });
       await page.goto("/sets/j1-mock-01");
       await page.getByRole("button", { name: "模擬試験を始める" }).click();
       await expect(page.getByTestId("question")).toBeVisible();
@@ -35,6 +42,28 @@ for (const [name, width] of [
       await shot("solve-q3");
       await submitAll(page);
       await shot("result");
+    });
+
+    test("1問ずつ（分野のチェック・答えたあとの解説）", async ({ page }) => {
+      const shot = (file: string) => page.screenshot({ path: path.join(DIR!, `${name}-${file}.png`), fullPage: true });
+      await page.goto("/single?area=1,3");
+      await expect(page.getByTestId("single-setup-counts")).toContainText("この範囲の問題");
+      // 記録を読み終えると「開始する」が押せるようになる。色が変わる動きが終わってから撮る
+      await expect(page.getByRole("button", { name: "開始する" })).toBeEnabled();
+      await page.waitForTimeout(400);
+      await shot("single-setup");
+      await page.getByRole("button", { name: "すべて外す" }).click();
+      await page.waitForTimeout(400);
+      await page.getByTestId("single-setup").screenshot({ path: path.join(DIR!, `${name}-single-setup-none.png`) });
+      await page.getByRole("button", { name: "すべて選ぶ" }).click();
+      await page.getByRole("button", { name: "開始する" }).click();
+      await expect(page.getByTestId("question")).toBeVisible();
+      const rows = page.getByTestId("answer-sheet").locator('[data-testid^="sheet-row-"]');
+      for (let i = 0; i < (await rows.count()); i++) await rows.nth(i).getByRole("button").first().click();
+      await page.getByRole("button", { name: "解答する" }).click();
+      await expect(page.getByTestId("single-explanation")).toBeVisible();
+      await shot("single-answered");
+      await page.getByTestId("single-explanation").screenshot({ path: path.join(DIR!, `${name}-single-explanation.png`) });
     });
 
     test("用語・論点・記事", async ({ page }) => {

@@ -6,14 +6,20 @@
   出典と確認日を一緒に出します（src/lib/exam-facts.ts）。
   大問の形（第1問〜第4問）は公式の発表ではないので、「これまでの試験の形」として分けて書きます（docs/spec/12-joho1.md 3-2）。
   だれが見ても同じ内容なので、サーバーで HTML を作る部品（サーバーコンポーネント）です。
+
+  ■ 出題の入口のタブ（2026-12-01 UI の見直し。参考：過去問道場の「試験回を指定／分野を指定／模擬試験形式」のタブ）
+    「模擬試験」「論点の練習」「1問ずつ」を、ページを移らずにタブで選べるようにしています（packages/ui/src/Tabs.tsx）。
+    タブは押したものを覚えるのでブラウザで動く部品ですが、各パネルの中身（回の一覧など）は、このサーバーの部品で作って渡します。
+    選んでいないパネルも HTML に入っている（見えないだけ）ので、検索エンジンはどのパネルの見出し・リンクも読めます。
 */
 
 import { MOCK_MINUTES, MOCK_PLAN, MOCK_POINTS } from "@study-shiken/joho1-core/sets";
 
 import Link from "next/link";
 
-import { TOPICS } from "@study-shiken/joho1-core/topics";
+import { AREAS, TOPICS } from "@study-shiken/joho1-core/topics";
 import { WORDS } from "@study-shiken/joho1-core/words";
+import { Tabs, type TabItem } from "@study-shiken/ui/Tabs";
 
 import { JsonLd } from "@/components/JsonLd";
 import { SetList } from "@/components/sets/SetList";
@@ -22,7 +28,8 @@ import { Card, PageHeader } from "@/components/ui/Card";
 import { APP_DESCRIPTION, APP_NAME } from "@/lib/brand";
 import { EXAM_FACTS, FACTS_CHECKED } from "@/lib/exam-facts";
 import { FAQ } from "@/lib/faq";
-import { loadSets } from "@/lib/questions.server";
+import { loadSets, loadSingleCatalog } from "@/lib/questions.server";
+import { groupLabel } from "@/lib/single-areas";
 import { ARTICLES } from "@/lib/articles";
 import { faqJsonLd, pageMetadata, WEBSITE } from "@/lib/seo";
 import { topicsWithPage } from "@/lib/topic-pages";
@@ -38,6 +45,15 @@ export const metadata = pageMetadata({ title: `${APP_NAME}｜無料の模擬試�
 
 /** リンクの見た目 */
 const LINK = "text-navy underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel";
+
+/** 出題の入口のタブに出す、回の一覧の最初の数（全部は、それぞれの一覧のページで見る） */
+const TAB_SETS = 4;
+
+/** タブの中の見出し（パネルごとに1つ。検索エンジン向けに、前と同じ h2 の文言を残す） */
+const TAB_H2 = "mb-2 text-lg font-bold text-navy";
+
+/** タブの中の「一覧のページへ」の大きなボタン（スマホの幅では横いっぱい。指で押しやすく） */
+const TAB_BUTTON = "mt-4 w-full sm:w-auto";
 
 /** トップに出す、よく出る論点の数（重要度の上から） */
 const TOP_TOPICS = 8;
@@ -55,32 +71,100 @@ const PAST_FORM: Record<string, string> = {
 export default function Home() {
   const sets = loadSets();
   const mocks = sets.filter((s) => s.mode === "mock");
+  const topicSets = sets.filter((s) => s.mode === "topic");
+  // 1問ずつで出せる問題（分野ごとの数をタブに出すため。正解は入っていない。src/lib/questions.server.ts）
+  const catalog = loadSingleCatalog();
+
+  /*
+    出題の入口のタブ。各パネルは「短い説明 → 回の一覧の最初の数件（リンク）→ 一覧のページへの大きなボタン」の形にそろえる。
+    一覧のページ（/mock・/practice・/single）の URL は今までのまま（ブックマークや検索からのリンクが切れないように）。
+  */
+  const entryTabs: TabItem[] = [
+    {
+      id: "mock",
+      label: "模擬試験",
+      content: (
+        <section aria-labelledby="home-sets">
+          <h2 id="home-sets" className={TAB_H2}>
+            模擬試験の回
+          </h2>
+          <p className="mb-3 text-sm">
+            本番と同じ{MOCK_MINUTES}分・{MOCK_POINTS}点で、第1問〜第4問を解きます。時間になると、それまでの解答で自動的に提出されます。
+          </p>
+          <SetList sets={mocks.slice(0, TAB_SETS)} testId="home-sets" />
+          <LinkButton href="/mock" size="lg" className={TAB_BUTTON}>
+            模擬試験の一覧を見る（{mocks.length}回）
+          </LinkButton>
+        </section>
+      ),
+    },
+    {
+      id: "practice",
+      label: "論点の練習",
+      content: (
+        <section aria-labelledby="home-practice">
+          <h2 id="home-practice" className={TAB_H2}>
+            論点ごとの練習
+          </h2>
+          <p className="mb-3 text-sm">1つの論点の短い問題を、時間の制限なしで解きます。苦手な論点をくり返し練習できます。</p>
+          <SetList sets={topicSets.slice(0, TAB_SETS)} testId="home-practice-sets" />
+          <LinkButton href="/practice" size="lg" className={TAB_BUTTON}>
+            論点の練習の一覧を見る（{topicSets.length}回）
+          </LinkButton>
+        </section>
+      ),
+    },
+    {
+      id: "single",
+      label: "1問ずつ",
+      content: (
+        <section aria-labelledby="home-single">
+          <h2 id="home-single" className={TAB_H2}>
+            1問ずつ解く
+          </h2>
+          <p className="mb-3 text-sm">
+            問題を1問ずつ解いて、すぐに正解と解説を確かめます。分野と出し方（おすすめ順・ランダム・まだ解いていない問題・前に間違えた問題）を選べます。
+          </p>
+          {/*
+            分野ごとに始めるリンク（/single?area=1 など。押すと、その分野だけを選んだ状態で「はじめ」の画面が開く）。
+            回の一覧の代わりに、1問ずつでは「どの分野から解くか」を最初の数件として並べる。
+          */}
+          <ul className="grid gap-3 sm:grid-cols-2" data-testid="home-single-areas">
+            {AREAS.map((a) => (
+              <li key={a.id}>
+                <Link
+                  href={`/single?area=${a.id}`}
+                  className="flex h-full min-h-11 flex-col gap-1 rounded-lg border border-line bg-paper p-4 shadow-sm hover:border-navy focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
+                >
+                  {/* 呼び名は1問ずつの画面と同じ関数で作る（フックを読み込まない src/lib/single-areas.ts なので、サーバーの部品でも使える） */}
+                  <span className="font-bold text-navy">{groupLabel(a.id)}</span>
+                  <span className="text-sm text-sub">{catalog.filter((c) => c.group === a.id).length}問</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <LinkButton href="/single" size="lg" className={TAB_BUTTON}>
+            1問ずつ解く（全{catalog.length}問）
+          </LinkButton>
+        </section>
+      ),
+    },
+  ];
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10">
       <PageHeader
         title={APP_NAME}
         description="大学入学共通テスト「情報Ⅰ」の対策を、本番と同じ60分・100点の模擬試験と、論点ごとの短い練習でできます。"
       >
-        {/* sm:flex-wrap ＝ ボタンが横に入りきらないときは折り返す（2026-11-30 に「1問ずつ解く」を足して4つになったため） */}
-        <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <LinkButton href="/mock" size="lg">
-            模擬試験を解く
-          </LinkButton>
-          <LinkButton href="/practice" variant="secondary" size="lg">
-            論点ごとに練習する
-          </LinkButton>
-          {/* 1問ずつ解いて、すぐに正解と解説を見る（/single。2026-11-30） */}
-          <LinkButton href="/single" variant="secondary" size="lg">
-            1問ずつ解く
-          </LinkButton>
-          <LinkButton href="/words" variant="secondary" size="lg">
-            用語を覚える
-          </LinkButton>
-        </div>
-        <p className="mt-3 text-sm text-sub">
+        <p className="text-sm text-sub">
           すべて無料で、登録しなくても解けます。答えはマークシートと同じく、空欄（ア・イ…）ごとに番号や数字を選びます。解いた結果は、この端末のブラウザの中だけに残ります。
         </p>
       </PageHeader>
+
+      {/* 出題の入口（タブ）。用語はタブにせず、下の「用語を覚える」の欄から入る */}
+      <Card className="mb-10" data-testid="home-entry">
+        <Tabs items={entryTabs} label="出題の入口" />
+      </Card>
 
       <section aria-labelledby="home-exam" className="mb-10">
         <h2 id="home-exam" className="mb-3 text-lg font-bold text-navy">
@@ -137,13 +221,6 @@ export default function Home() {
             </table>
           </div>
         </Card>
-      </section>
-
-      <section aria-labelledby="home-sets" className="mb-10">
-        <h2 id="home-sets" className="mb-3 text-lg font-bold text-navy">
-          模擬試験の回
-        </h2>
-        <SetList sets={mocks} testId="home-sets" />
       </section>
 
       {/*

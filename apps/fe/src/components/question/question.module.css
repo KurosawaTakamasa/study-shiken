@@ -221,9 +221,10 @@
   text-indent: 0;
 }
 
-/* h3 も同じ見た目にする（解説の見出しは、置く場所によって h3 か h4 になる。ExplanationView の headingLevel） */
+/* h3・h5 も同じ見た目にする（解説の見出しは、置く場所によって h3・h4・h5 になる。ExplanationView の headingLevel） */
 .expl h3,
-.expl h4 {
+.expl h4,
+.expl h5 {
   margin: 16px 0 4px;
   font-size: 1em;
   color: var(--color-navy);
@@ -231,8 +232,66 @@
 
 /* 解説の見出しの前に「■」を付ける */
 .expl h3::before,
-.expl h4::before {
+.expl h4::before,
+.expl h5::before {
   content: "■ ";
+}
+
+/*
+  「分類」「正解」「解説」の3つの見出し（2026-12-01 UI の見直し。ExplanationView の説明）。
+  中の「■ 出題のねらい」などより一段大きな区切りなので、「■」を付けずに、下に線を引いて区切りを示す
+*/
+.expl .explSection {
+  margin: 20px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 1.05em;
+}
+
+.expl .explSection::before {
+  content: none;
+}
+
+/* 最初の見出しの上は空けない（カードの上の余白と重なって、間が空きすぎるため） */
+.expl > section:first-child > .explSection {
+  margin-top: 0;
+}
+
+/*
+  解説の枠：薄い青みの灰色の背景と、左の線。
+  問題文（白い紙に黒い文字。本番の CBT に近い見た目）と区別して、ここからが解説だと分かるようにする
+*/
+.explBox {
+  background: #f6f8fb;
+  border-left: 4px solid color-mix(in srgb, var(--color-navy) 45%, transparent);
+  border-radius: 0 6px 6px 0;
+  padding: 4px 16px 8px;
+}
+
+/* 枠の中の最初の見出し（■ 出題のねらい）の上は少しだけ空ける */
+.explBox > h4:first-child,
+.explBox > h5:first-child {
+  margin-top: 8px;
+}
+
+/* 選択肢ごとの解説の表は、枠の色の上でも読みやすいよう白い地にする（正解の行は .notes tr.right td の色のまま） */
+.explBox .notes td {
+  background: #fff;
+}
+
+.explBox .notes tr.right td {
+  background: #e3f4ea;
+}
+
+/* 正解の記号のとなりに出す「◯ 正解」「× 不正解」（色だけでなく記号と文字でも示す） */
+.verdictOk {
+  color: var(--color-ok);
+  font-weight: bold;
+}
+
+.verdictNg {
+  color: var(--color-ng);
+  font-weight: bold;
 }
 
 .expl ul {

@@ -9,6 +9,13 @@
   ここに届く正解・解説は、提出のあとにサーバー（src/app/actions.ts の submitExam）が返したものです。
   "use client" にしているのは、解説の開け閉め（状態）を持つためです。
 
+  ■ 答えたあとを見出しで区切る（2026-12-01 開発者の決定。参考：過去問道場の解説の画面）
+    中問ごとに「分類」（分野・章・レクチャー・問う力）、小問ごとに「正解」（正解と、あなたの答えの ◯×）と「解説」の見出しを付けます。
+    長い解説の中で「どこに何が書いてあるか」がすぐ分かり、読み上げソフトでも見出しで飛べるようにするためです。
+    解説は薄い色の付いた枠（左に線）に入れて、問題文や選択肢と見分けやすくします。
+    この部品（QuestionClassify・PartResult）は、1問ずつの画面（SingleView）でも使うので、両方に同じ形で効きます。
+    解答中の画面（ExamRunner の PartView）には使わないので、解いている間の見た目は変わりません。
+
   ■ 本番の点への換算はしない
     共通テストの平均点は年によって大きく動くので、「本番なら何点」とは言えません（docs/spec/11-biology.md 2-2）。
 */
@@ -56,11 +63,50 @@ function ScoreBars<K>({ rows, name }: { rows: ScoreRow<K>[]; name: (k: K) => str
   );
 }
 
+/** 見出し「分類」「正解」「解説」の見た目（小さめの紺の太字。本文と区別できるように） */
+const SUBHEAD = "mb-1.5 text-sm font-bold text-navy";
+
+/**
+ * 中問1つの「分類」（分野・章・レクチャー・問う力）。採点のあとの表示の先頭に出す。
+ * どの章のどのレクチャーの問題だったかが分かると、教科書・授業資料のどこを復習すればよいかが分かるため。
+ *
+ * @param props.q 問題（正解・解説は入っていない問題文。分野・レクチャー・小問の問う力だけを使う）
+ */
+export function QuestionClassify({ q }: { q: PublicQuestion }) {
+  // 問う力は小問ごとに付いているので、同じものを1つにまとめて出す（Set ＝ 同じ値を1つしか持たない入れ物）
+  const skills = [...new Set(q.parts.map((p) => p.skill))].map((k) => SKILLS[k]);
+  return (
+    <section aria-labelledby={`classify-${q.id}`} data-testid="classify">
+      <h3 id={`classify-${q.id}`} className={SUBHEAD}>
+        分類
+      </h3>
+      {/* dl ＝ 「項目名と値」の組の一覧。grid-cols-[auto_1fr] ＝ 左の列は項目名の幅だけ、右の列は残りの幅（値が長いときは右の列の中で折り返す） */}
+      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-md border border-line p-3 text-sm">
+        <dt className="text-sub">分野</dt>
+        <dd className="min-w-0 break-words">
+          分野{q.field}：{fieldName(q.field)}（授業の第{q.field}章）
+        </dd>
+        {LECTURES[q.lec] && (
+          <>
+            <dt className="text-sub">レクチャー</dt>
+            <dd className="min-w-0 break-words">
+              {q.lec}「{LECTURES[q.lec]}」
+            </dd>
+          </>
+        )}
+        <dt className="text-sub">問う力</dt>
+        <dd className="min-w-0 break-words">{skills.join("・")}</dd>
+      </dl>
+    </section>
+  );
+}
+
 /** 選択肢の番号を記号にする（未解答は「未解答」） */
 const sym = (v: number | null) => (v === null ? "未解答" : choiceSymbol(v));
 
 /**
  * 小問1つの答え合わせと解説。1問ずつの画面（src/components/single/SingleView.tsx）でも使う（2026-11-30）。
+ * 並びは「問n（◯×と点）→ 問題文と選択肢 →『正解』の見出しと、解答番号ごとの正解・あなたの答え・◯× →『解説』の見出しと解説の枠」（2026-12-01）。
  *
  * @param props.part 小問（問題文）
  * @param props.graded 小問の採点の結果
@@ -83,7 +129,8 @@ export function PartResult({
   const others = graded.choiceNotes.filter((n) => !graded.picked.includes(n.choice));
   return (
     <section aria-label={`問${part.no}`} className="space-y-3 border-t border-line pt-3">
-      <p className="font-bold">
+      {/* 小問の名前を見出し（h3）にして、その下の「正解」「解説」（h4）がどの小問のものか、読み上げでも分かるようにする */}
+      <h3 className="font-bold">
         問{part.no}{" "}
         <span className={graded.correct ? "text-ok" : graded.earned > 0 ? "text-ink" : "text-ng"}>
           {graded.correct ? "◯ 正解" : graded.earned > 0 ? "△ 一部正解" : "× 不正解"}
@@ -91,33 +138,48 @@ export function PartResult({
         <span className="ml-2 text-sm font-normal text-sub tabular-nums">
           {graded.earned}/{graded.max}点
         </span>
-      </p>
+      </h3>
       <BlockView blocks={part.stem} />
       <ChoicesView choices={part.choices} answer={graded.answer} picked={graded.picked} />
-      <ul className="space-y-1 text-sm">
-        {graded.answer.map((a, i) => (
-          <li key={i}>
-            <span className="font-bold">解答番号 {numbers[markKey(questionId, part.no, i + 1)]}：</span>
-            {/* 順不同の小問は、どの番号に書いても同じなので、正解は集まりとして見せる */}
-            正解 {graded.scoring === "unordered" ? graded.answer.map(sym).join("・") + "（順不同）" : sym(a)}
-            ／ あなたの解答 {sym(graded.picked[i])} {graded.markCorrect[i] ? "◯" : "×"}
-          </li>
-        ))}
-      </ul>
-      <BlockView blocks={graded.expl} testId="explanation" />
-      {(wrongPicked.length > 0 || others.length > 0) && (
-        <div className="rounded-md border border-line p-3 text-sm">
-          <h4 className="mb-1 font-bold text-navy">ほかの選択肢</h4>
-          <ul className="list-disc space-y-1 pl-5">
-            {[...wrongPicked, ...others].map((n) => (
-              <li key={n.choice}>
-                {choiceSymbol(n.choice)}
-                {graded.picked.includes(n.choice) && "（あなたの解答）"}：{n.note}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <div data-testid="part-answer">
+        <h4 className={SUBHEAD}>正解</h4>
+        <ul className="space-y-1 text-sm">
+          {graded.answer.map((a, i) => (
+            <li key={i}>
+              <span className="font-bold">解答番号 {numbers[markKey(questionId, part.no, i + 1)]}：</span>
+              {/* 順不同の小問は、どの番号に書いても同じなので、正解は集まりとして見せる */}
+              正解 {graded.scoring === "unordered" ? graded.answer.map(sym).join("・") + "（順不同）" : sym(a)}
+              ／ あなたの解答 {sym(graded.picked[i])}{" "}
+              {/* 色だけでなく、記号と文字でも正誤を示す */}
+              <span className={`font-bold ${graded.markCorrect[i] ? "text-ok" : "text-ng"}`}>
+                {graded.markCorrect[i] ? "◯" : "×"}
+                <span className="sr-only">{graded.markCorrect[i] ? "正解" : "不正解"}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {/*
+        解説の枠。薄い青灰色（#f6f8fb）の地と左の線で、問題文・選択肢と見分けやすくする。
+        min-w-0 ＝ 中の表や図が広くても、枠が画面の外へ広がらないようにする（375px の画面のため）。
+      */}
+      <div className="min-w-0 rounded-md border-l-4 border-navy/50 bg-[#f6f8fb] p-3" data-testid="part-explanation">
+        <h4 className={SUBHEAD}>解説</h4>
+        <BlockView blocks={graded.expl} testId="explanation" />
+        {(wrongPicked.length > 0 || others.length > 0) && (
+          <div className="mt-3 rounded-md border border-line bg-white p-3 text-sm">
+            <h5 className="mb-1 font-bold text-navy">ほかの選択肢</h5>
+            <ul className="list-disc space-y-1 pl-5">
+              {[...wrongPicked, ...others].map((n) => (
+                <li key={n.choice}>
+                  {choiceSymbol(n.choice)}
+                  {graded.picked.includes(n.choice) && "（あなたの解答）"}：{n.note}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
     </section>
   );
 }
@@ -239,6 +301,7 @@ export function ResultView({
                     </Button>
                   </div>
                   <div id={`expl-${item.id}`} hidden={!isOpen} className="mt-3 space-y-4 text-sm">
+                    <QuestionClassify q={q} />
                     {q.lead && <BlockView blocks={q.lead} />}
                     {q.parts.map((p) => {
                       const g = item.parts.find((x) => x.no === p.no);

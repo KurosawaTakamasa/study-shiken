@@ -94,6 +94,17 @@ describe("出し方（orders.ts）", () => {
   test("グループが文字でも使える", () => {
     expect(pickSingle([{ id: "x", group: "a" }, { id: "y", group: "b" }], [], "b").ids).toEqual(["y"]);
   });
+
+  test("グループを配列で渡すと、そのどれかに入る問題を出す（空の配列なら0問）", () => {
+    const pool3 = [
+      { id: "x", group: "a" },
+      { id: "y", group: "b" },
+      { id: "z", group: "c" },
+    ];
+    expect(pickSingle(pool3, [], ["a", "c"]).ids).toEqual(["x", "z"]);
+    expect(pickSingle(pool3, [], ["a", "c"]).counts.total).toBe(2);
+    expect(pickSingle(pool3, [], []).ids).toEqual([]);
+  });
 });
 
 describe("集計（stats.ts）", () => {

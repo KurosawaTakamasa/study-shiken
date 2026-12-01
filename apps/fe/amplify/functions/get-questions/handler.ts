@@ -9,6 +9,14 @@
     total     … 条件に合う問題の数
     counts    … そのうち、未解答・前回まちがえた・前回正解した の数
     questions … 出す順に、先頭から最大10問の本文と、それぞれの状況（正解・解説は含まない）
+    pool      … プール全体の、細かい分野ごと・難易度ごとの問題の数（2026-12-01。画面のチェックの枠の横に出す。
+                分類の数だけで、正解・解説には関係しない）
+
+  ■ いくつかの値の条件（2026-12-01 UI の見直し）
+    subCategories（細かい分野の一覧）・difficulties（難易度の一覧）でも絞れます。画面のチェックの枠で、
+    いくつでも組み合わせて選べるようにするためです。一覧の中身が決まった値かどうかは、parseFilter が1つずつ確かめます
+    （画面から届く値は書き換えられるので、サーバー側で必ず確かめる。CLAUDE.md の「絶対に守るルール」2）。
+    1つの値の引数（subCategory・difficulty）も、前からある画面や URL のために残しています。
 
   ■ 出す順番
     その人の解答の記録（AnswerHistory）から、未解答 → 前回まちがえた → 前回正解した の順にします
@@ -22,6 +30,7 @@
 
 import {
   applySingleOrder,
+  countPool,
   orderForSingle,
   parseFilter,
   parseSingleOrder,
@@ -41,6 +50,8 @@ export const handler: Schema["getQuestions"]["functionHandler"] = async (event) 
     category: event.arguments.category,
     subCategory: event.arguments.subCategory,
     difficulty: event.arguments.difficulty,
+    subCategories: event.arguments.subCategories,
+    difficulties: event.arguments.difficulties,
   });
 
   const howToOrder = parseSingleOrder(event.arguments.order);
@@ -63,5 +74,6 @@ export const handler: Schema["getQuestions"]["functionHandler"] = async (event) 
       correct: order.filter((x) => x.progress === "correct").length,
     },
     questions: bodies.map((body, i) => ({ body, progress: first[i].progress })),
+    pool: countPool(metas),
   };
 };

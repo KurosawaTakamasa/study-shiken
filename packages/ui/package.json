@@ -14,7 +14,9 @@
     "./JpPhrase": "./src/JpPhrase.tsx",
     "./jp-phrase": "./src/jp-phrase.ts",
     "./PullToRefresh": "./src/PullToRefresh.tsx",
-    "./leave-guard": "./src/leave-guard.ts"
+    "./leave-guard": "./src/leave-guard.ts",
+    "./Tabs": "./src/Tabs.tsx",
+    "./CheckTiles": "./src/CheckTiles.tsx"
   },
   "peerDependencies": {
     "aws-amplify": "*",

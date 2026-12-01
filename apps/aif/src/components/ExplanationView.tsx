@@ -5,6 +5,7 @@
   解説のデータは「部品（ブロック）の並び」です（packages/aif-core/src/explanation.ts）。
   この部品は、並びを先頭から1つずつ、種類に合った HTML にして並べます。
   結果の画面（ResultView）と、1問ずつのモード（SingleView）の両方で使います。
+  2026-12-01 から、答えたあとの内容を「分類」「正解」「解説」の見出しで区切る部品（AnswerSections。いちばん下）もここに置きます。
 
   ■ 安全のために
     文字は、すべて React に書き出してもらいます（{text} のように書くと、< や > は自動で無害な文字になる）。
@@ -238,6 +239,91 @@ export function ExplanationView({ expl }: { expl: ExplBlock[] }) {
       {expl.map((block, i) => (
         <Block key={i} block={block} />
       ))}
+    </div>
+  );
+}
+
+/**
+ * 答えたあとの内容を、「分類」「正解」「解説」の3つの見出しで区切って出す（2026-12-01 UI の見直し。
+ * 参考：過去問道場の、答えたあとの見出し）。1問ずつのモード（SingleView）と、結果の画面（ResultView）で使います。
+ *
+ *   分類 … 分野の番号と名前、テーマ（topic）。AWS AI の問題には難易度がないので、分野とテーマだけ
+ *   正解 … 正解の記号と、あなたの答えの ◯×（色だけでなく、記号と文字でも示す）
+ *   解説 … 解説の部品（ExplanationView）と、選択肢ごとの説明。薄い色の付いた枠（背景 #f6f8fb と左の線）に入れて、
+ *          問題文（白い地）と区別し、長い文章でも読みやすくする
+ *
+ * 正解・解説は、サーバーが採点したあとにだけ届くものです（CLAUDE.md のルール1）。この部品は、届いたものを並べるだけです。
+ *
+ * @param props.domainLabel 分野の表示（例：「分野2：GenAI の基礎」）
+ * @param props.topic 問題のテーマ（例：「RAG」）
+ * @param props.answer 正解の記号
+ * @param props.selected あなたの答え（空なら「未解答」）
+ * @param props.correct 正解だったか
+ * @param props.expl 解説の部品の並び
+ * @param props.choiceNotes 選択肢ごとの説明（ない問題は空）
+ */
+export function AnswerSections({
+  domainLabel,
+  topic,
+  answer,
+  selected,
+  correct,
+  expl,
+  choiceNotes,
+}: {
+  domainLabel: string;
+  topic: string;
+  answer: readonly string[];
+  selected: readonly string[];
+  correct: boolean;
+  expl: ExplBlock[];
+  choiceNotes: readonly (readonly [string, string])[];
+}) {
+  // 3つの見出しの見た目（下に線を引いて区切る。中の見出し h4 より一段大きな区切り）
+  const sectionHead = "mb-2 border-b border-line pb-1 font-bold text-navy";
+  return (
+    <div className="space-y-5 text-sm" data-testid="answer-sections">
+      <section data-expl-section="classification">
+        <h3 className={sectionHead}>分類</h3>
+        <p className="break-words">
+          {domainLabel}
+          <span className="text-sub">　／　</span>
+          {topic}
+        </p>
+      </section>
+
+      <section data-expl-section="answer">
+        <h3 className={sectionHead}>正解</h3>
+        <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <span>
+            正解：<span className="font-bold">{answer.join("・")}</span>
+          </span>
+          <span>
+            あなたの答え：<span className="font-bold">{selected.length ? selected.join("・") : "未解答"}</span>{" "}
+            <span className={`font-bold ${correct ? "text-ok" : "text-ng"}`}>{correct ? "◯ 正解" : "× 不正解"}</span>
+          </span>
+        </p>
+      </section>
+
+      <section data-expl-section="explanation">
+        <h3 className={sectionHead}>解説</h3>
+        {/* 薄い色の付いた枠（背景と左の線）。rounded-r ＝ 右側の角だけ丸める（左は線なので角を立てる） */}
+        <div className="space-y-3 rounded-r-md border-l-4 border-navy/45 bg-[#f6f8fb] px-3 py-3 sm:px-4">
+          <ExplanationView expl={expl} />
+          {choiceNotes.length > 0 && (
+            <>
+              <h4 className="border-l-4 border-navy pl-2 text-sm font-bold text-navy">選択肢ごとの説明</h4>
+              <ul className="list-disc space-y-1 pl-5 leading-relaxed">
+                {choiceNotes.map(([label, note]) => (
+                  <li key={label}>
+                    {label}：{note}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      </section>
     </div>
   );
 }

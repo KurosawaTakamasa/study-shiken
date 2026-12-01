@@ -19,6 +19,7 @@ import { ExplanationView } from "@/components/question/ExplanationView";
 import { Card } from "@/components/ui/Card";
 import type { SingleResult } from "@/lib/api";
 import { useFeedback } from "@/lib/use-feedback";
+import type { QuestionBody } from "@/types/question";
 
 /**
  * 採点のあとの表示：正誤・克服済み・解説・評価と報告の欄・画面ごとのボタン。
@@ -26,15 +27,19 @@ import { useFeedback } from "@/lib/use-feedback";
  * @param props.result 採点の結果（submitSingle・submitDailyQuestion が返したもの）
  * @param props.fontScale 文字の大きさ（%）
  * @param props.actions 解説の下に置くボタンなど（ReactNode ＝ 画面に置ける部品や文字なら何でも入る型）
+ * @param props.question 解いた問題の分類（分野・細かい分野・難易度。問題本文にある情報）。
+ *   渡すと、解説の上に「分類」の見出しで出す（2026-12-01。ExplanationView の「見出しで3つに区切る」）
  */
 export function AnswerFeedback({
   result,
   fontScale,
   actions,
+  question,
 }: {
   result: SingleResult;
   fontScale: number;
   actions?: ReactNode;
+  question?: Pick<QuestionBody, "category" | "subCategory" | "difficulty">;
 }) {
   // 誤り報告・評価の欄（M10）に使う「ログインしているか」と「前につけた星」
   const feedback = useFeedback();
@@ -63,7 +68,13 @@ export function AnswerFeedback({
       </div>
 
       <Card as="section" className="mb-4" aria-label="解説">
-        <ExplanationView questionKey={result.key} fontScale={fontScale} />
+        {/* 「分類」「正解」（あなたの答えの ◯×）「解説」の見出しで区切って出す（2026-12-01） */}
+        <ExplanationView
+          questionKey={result.key}
+          fontScale={fontScale}
+          classification={question}
+          yourAnswer={{ chosen: result.chosen, correct: result.correct }}
+        />
         <QuestionFeedback
           questionId={result.questionId}
           access={feedback.access}

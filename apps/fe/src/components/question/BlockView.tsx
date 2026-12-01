@@ -17,7 +17,8 @@ import styles from "./question.module.css";
  *
  * @param props.block 表示する部品（問題文の部品か、解説の部品）
  * @param props.questionNo 問題番号。lead（最初の指示文）の前に「問1」のように付ける。省略したら付けない
- * @param props.headingLevel 見出しの部品（t: "h"）を h3 と h4 のどちらで出すか。省略したら h4（2026-11-29 SEO。ExplanationView の説明）
+ * @param props.headingLevel 見出しの部品（t: "h"）を h3・h4・h5 のどれで出すか。省略したら h4（2026-11-29 SEO。ExplanationView の説明。
+ *   h5 は 2026-12-01 から。「解説」の見出しの中に入るとき）
  */
 export function BlockView({
   block,
@@ -26,7 +27,7 @@ export function BlockView({
 }: {
   block: Block | ExplBlock;
   questionNo?: number;
-  headingLevel?: 3 | 4;
+  headingLevel?: 3 | 4 | 5;
 }) {
   /*
     switch で block.t（部品の種類）を見分けます。
@@ -85,7 +86,7 @@ export function BlockView({
         </p>
       );
     case "h": {
-      // Heading は "h3" か "h4" という文字。JSX では、タグの名前を入れた変数を <Heading> のように書くと、そのタグになる
+      // Heading は "h3"・"h4"・"h5" のどれかの文字。JSX では、タグの名前を入れた変数を <Heading> のように書くと、そのタグになる
       const Heading = `h${headingLevel}` as const;
       return (
         <Heading>

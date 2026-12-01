@@ -44,8 +44,21 @@ test("分野別の練習：10問に答えて提出すると、正答率・分野
   await solvePractice(page);
   await expect(page.getByTestId("score-rate")).toHaveText(/^\d{1,3}%$/);
   await expect(page.getByRole("heading", { name: "分野別の正答率" })).toBeVisible();
-  // 10問分の正誤（◯ 正解 か × 不正解）が並ぶ
-  await expect(page.getByText(/^(◯ 正解|× 不正解)$/)).toHaveCount(10);
+  /*
+    10問分の正誤（◯ 正解 か × 不正解）が並ぶ。
+    解説の中の「正解」の見出しの下にも ◯× が入る（2026-12-01。AnswerSections）ので、解説の中の分を引いて数える
+  */
+  const marks = /^(◯ 正解|× 不正解)$/;
+  await expect(page.getByTestId("result").getByRole("listitem").first()).toBeVisible();
+  const all = await page.getByText(marks).count();
+  const inSections = await page.getByTestId("answer-sections").getByText(marks).count();
+  expect(all - inSections).toBe(10);
+  // 解説を開くと、「分類」「正解」「解説」の見出しで区切られている
+  await page.getByRole("button", { name: "解説を見る" }).first().click();
+  const sections = page.getByTestId("answer-sections").first();
+  for (const name of ["分類", "正解", "解説"]) {
+    await expect(sections.getByRole("heading", { name, exact: true })).toBeVisible();
+  }
   await expect(page.getByTestId("save-note")).toContainText("記録に残りません");
 });
 
@@ -176,4 +189,29 @@ test("SEO（2026-11-29）：解説記事・構造化データ・回のページ�
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /分野3「基盤モデルの応用」の練習 第2回/);
   await page.getByTestId("set-topics").locator("summary").click();
   await expect(page.getByTestId("set-topics").getByRole("listitem")).toHaveCount(10);
+});
+
+/*
+  トップの「出題モード」のタブ（2026-12-01 UI の見直し。packages/ui/src/Tabs.tsx）。
+  3つのタブを切り替えられ、選んでいないパネルの中身も HTML に入っている（検索エンジンが読めるように）。
+*/
+test("トップの出題モードは、模擬試験・分野別の練習・1問ずつのタブで切り替えられる", async ({ page }) => {
+  await page.goto("/");
+  const tabs = page.getByRole("tablist", { name: "出題の入口" });
+  await expect(tabs.getByRole("tab")).toHaveText(["模擬試験", "分野別の練習", "1問ずつ"]);
+  // はじめは模擬試験のパネル。回のリンクと、一覧への大きなボタンがある
+  await expect(page.getByRole("link", { name: "模擬試験 第1回" })).toHaveAttribute("href", "/sets/aif-mock-01");
+  await expect(page.getByTestId("home-mode-mock")).toHaveAttribute("href", "/mock");
+  // 選んでいないパネルも HTML には入っている（hidden で隠しているだけ）
+  await expect(page.getByTestId("home-mode-single")).toBeAttached();
+  await expect(page.getByTestId("home-mode-single")).toBeHidden();
+
+  await tabs.getByRole("tab", { name: "分野別の練習" }).click();
+  await expect(page.getByTestId("home-mode-practice")).toBeVisible();
+  await expect(page.getByRole("link", { name: /分野1の練習 第1回/ })).toHaveAttribute("href", "/sets/aif-p1-01");
+
+  // キーボードの → で次のタブへ移る
+  await tabs.getByRole("tab", { name: "分野別の練習" }).press("ArrowRight");
+  await expect(tabs.getByRole("tab", { name: "1問ずつ" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByTestId("home-mode-single")).toHaveAttribute("href", "/single");
 });

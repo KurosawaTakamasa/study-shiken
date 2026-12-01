@@ -113,9 +113,21 @@ test("1問ずつ（ログインした利用者）：絞り込んで解答する�
   // 「開始する」を押すまでは、問題は出ない（条件を選ぶ画面だけ）
   await expect(page.locator("[data-question-id]")).toHaveCount(0);
 
-  // 分野「情報セキュリティ」・難易度「基礎」で絞り込む
-  await page.getByLabel("分野", { exact: true }).selectOption({ label: "情報セキュリティ" });
-  await page.getByLabel("難易度", { exact: true }).selectOption({ label: "基礎" });
+  /*
+    分野「情報セキュリティ」・難易度「基礎」で絞り込む（2026-12-01 からチェックの枠。はじめは全部にチェックが付いている）。
+    アルゴリズムの枠は「すべて外す」、難易度は「すべて外す」→「基礎」だけにチェック
+  */
+  const algorithm = page.locator('[data-check-tiles="sub-algorithm"]');
+  const difficulty = page.locator('[data-check-tiles="difficulty"]');
+  // 各枠の横に、問題の数が出ている（例：「配列 12問」）
+  await expect(algorithm.getByText(/\d+問/).first()).toBeVisible();
+  await algorithm.getByRole("button", { name: "すべて外す" }).click();
+  await difficulty.getByRole("button", { name: "すべて外す" }).click();
+  // 何も選んでいない項目があると開始できず、理由が文で出る
+  await expect(page.getByRole("button", { name: "開始する" })).toBeDisabled();
+  await expect(page.getByTestId("single-start-reason")).toContainText("難易度");
+  await difficulty.getByRole("checkbox", { name: /基礎/ }).check();
+  await expect(page.getByTestId("single-start-reason")).toHaveCount(0);
   await page.getByRole("button", { name: "開始する" }).click();
   await expect(page.getByTestId("single-overview")).toContainText("条件に合う問題");
   await expect(page.getByTestId("single-meta")).toContainText("情報セキュリティ・");
@@ -129,6 +141,13 @@ test("1問ずつ（ログインした利用者）：絞り込んで解答する�
   await page.getByRole("button", { name: "解答する" }).click();
   await expect(page.getByTestId("single-verdict")).toContainText(/正解です|不正解です/);
   await expect(page.getByText("出題のねらい")).toBeVisible();
+  // 答えたあとは「分類」「正解」「解説」の見出しで区切られている（2026-12-01）
+  const explanation = page.getByTestId("explanation");
+  for (const name of ["分類", "正解", "解説"]) {
+    await expect(explanation.getByRole("heading", { name, exact: true })).toBeVisible();
+  }
+  await expect(explanation.locator('[data-expl-section="classification"]')).toContainText("情報セキュリティ");
+  await expect(explanation.locator('[data-expl-section="answer"]')).toContainText(/あなたの答え：ア (◯ 正解|× 不正解)/);
   await expect(page.getByTestId("single-score")).toContainText("/ 1 問 正解");
 
   // 次の問題へ

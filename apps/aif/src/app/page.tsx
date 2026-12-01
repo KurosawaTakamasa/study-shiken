@@ -8,7 +8,19 @@
 
   2026-11-29 の SEO の対策：いちばん下に「よくある質問」（src/lib/faq.ts）を足し、
   検索エンジン向けの構造化データ（このサイト〈WebSite〉と、よくある質問〈FAQPage〉）を出すようにしました。
+
+  2026-12-01 UI の見直し（参考：過去問道場の「試験回を指定／分野を指定／模擬試験形式」のタブ）：
+  いちばん上の説明のすぐ下に「出題モード」の欄を置き、タブ（共通の部品 Tabs）で「模擬試験」「分野別の練習」「1問ずつ」を
+  切り替えられるようにしました。各タブに、短い説明・回の一覧の最初の数件（リンク）・一覧のページへの大きなボタンを並べます。
+  トップページの中で「どの回から解くか」まで選べ、ページを1つ減らして解き始められるようにするためです。
+  タブの部品は、選んでいないパネルも HTML に入れておく（hidden で隠すだけ）ので、検索エンジンはすべてのパネルを読めます。
+  各ページ（/mock・/practice・/single）の URL は今までどおりです。
 */
+
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+import { Tabs, type TabItem } from "@study-shiken/ui/Tabs";
 
 import { LinkButton } from "@/components/ui/Button";
 import { Card, PageHeader } from "@/components/ui/Card";
@@ -18,6 +30,7 @@ import { MOCK_MINUTES, MOCK_TOTAL, PRACTICE_COUNT } from "@study-shiken/aif-core
 
 import { JsonLd } from "@/components/JsonLd";
 import { FAQ } from "@/lib/faq";
+import { loadSets } from "@/lib/questions.server";
 import { faqJsonLd, pageMetadata, WEBSITE } from "@/lib/seo";
 
 /*
@@ -30,6 +43,102 @@ export const metadata = pageMetadata({
   description: `${APP_DESCRIPTION}第1回は登録なしで解けます。試験の解説記事もあります。`,
   path: "/",
 });
+
+/** 出題モードのタブで、回の一覧から先に見せる数（全部並べると長くなるので、最初の数件だけ。残りは一覧のページで） */
+const PREVIEW_COUNT = 4;
+
+/**
+ * 出題モードのタブの中身を作る（2026-12-01）。
+ * 回の一覧は content/sets/sets.json（loadSets）から、回の ID と名前だけを使います（問題の ID などは使わない）。
+ *
+ * @returns Tabs に渡すタブの一覧
+ */
+function modeTabs(): TabItem[] {
+  const sets = loadSets();
+  const mocks = sets.filter((s) => s.mode === "mock");
+  // 分野別の練習は、各分野の第1回を先に見せる（どの分野からでも始められるように。第1回は登録なしで解ける）
+  const practiceFirsts = sets.filter((s) => s.mode === "practice" && s.number === 1);
+  const practiceCount = sets.filter((s) => s.mode === "practice").length;
+  const linkClass = "text-navy underline underline-offset-4 hover:no-underline";
+
+  /** 回のリンクの並び（スマホでは1列、広い画面では2列） */
+  const linkList = (items: { href: string; label: string }[], label: string) => (
+    <ul aria-label={label} className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+      {items.map((it) => (
+        <li key={it.href} className="flex items-start gap-2">
+          {/* 飾りの記号なので、読み上げソフトには読ませない（aria-hidden） */}
+          <span aria-hidden="true" className="py-1 text-sub">
+            ›
+          </span>
+          <Link href={it.href} className={`${linkClass} jp-phrase min-w-0 py-1`}>
+            {it.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+
+  /** パネル1つ分の中身（名前・説明・リンクの並び・大きなボタン） */
+  const panel = (id: string, title: string, text: ReactNode, links: ReactNode, href: string, button: string) => (
+    <Card>
+      <h3 className="font-bold text-navy">{title}</h3>
+      <p className="mt-1">{text}</p>
+      {links}
+      {/* 大きなボタン。スマホでは幅いっぱいにして押しやすくする */}
+      <LinkButton href={href} size="lg" className="mt-5 w-full sm:w-auto sm:min-w-60" data-testid={`home-mode-${id}`}>
+        {button}
+      </LinkButton>
+    </Card>
+  );
+
+  return [
+    {
+      id: "mock",
+      label: "模擬試験",
+      content: panel(
+        "mock",
+        "模擬試験",
+        `本番と同じ${MOCK_TOTAL}問・${MOCK_MINUTES}分で、5つの分野から本番の配点どおりに出題します。第1回はログインしなくても解けます。`,
+        linkList(mocks.slice(0, PREVIEW_COUNT).map((s) => ({ href: `/sets/${s.id}`, label: s.title })), "模擬試験の回"),
+        "/mock",
+        `模擬試験の一覧へ（全${mocks.length}回）`,
+      ),
+    },
+    {
+      id: "practice",
+      label: "分野別の練習",
+      content: panel(
+        "practice",
+        "分野別の練習",
+        `1つの分野から${PRACTICE_COUNT}問を、時間の制限なしで解きます。各分野の第1回はログインしなくても解けます。`,
+        linkList(
+          practiceFirsts.map((s) => ({ href: `/sets/${s.id}`, label: `${s.title}（${DOMAINS.find((d) => d.id === s.domain)?.name ?? ""}）` })),
+          "各分野の第1回",
+        ),
+        "/practice",
+        `分野別の練習の一覧へ（全${practiceCount}回）`,
+      ),
+    },
+    {
+      id: "single",
+      label: "1問ずつ",
+      content: panel(
+        "single",
+        "1問ずつ",
+        "分野と出し方を選んで、1問ずつ解き、すぐに正解と解説を読めます。解いた記録を残すので、ログインして使います（登録は無料）。",
+        linkList(
+          [
+            { href: "/single?order=unanswered", label: "まだ解いていない問題を解く" },
+            { href: "/single?order=wrong", label: "間違えた問題を解き直す" },
+          ],
+          "出し方を選んで解く",
+        ),
+        "/single",
+        "1問ずつを始める",
+      ),
+    },
+  ];
+}
 
 /** トップページ */
 export default function Home() {
@@ -51,6 +160,14 @@ export default function Home() {
           模擬試験の第1回と、各分野の練習の第1回は、ログインしなくても解けます（結果は保存されません）。ログインすると、すべての回を解けて、結果が記録に残ります（登録は無料。基本情報 科目B と同じアカウントです）。
         </p>
       </PageHeader>
+
+      {/* 出題モード（2026-12-01 からタブで切り替える。上の modeTabs） */}
+      <section aria-labelledby="home-modes" className="mb-10">
+        <h2 id="home-modes" className="mb-3 text-lg font-bold text-navy">
+          出題モード
+        </h2>
+        <Tabs items={modeTabs()} label="出題の入口" />
+      </section>
 
       <section aria-labelledby="home-exam" className="mb-10">
         <h2 id="home-exam" className="mb-3 text-lg font-bold text-navy">

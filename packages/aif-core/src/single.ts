@@ -19,6 +19,7 @@
   DB に触れない純粋な関数なので、single.test.ts で単体テストしています。
 */
 
+import { parseDomain } from "./domains";
 import type { DomainId } from "./types";
 
 /** 1問ずつのモードで、一度に返す問題の数 */
@@ -109,6 +110,44 @@ export function lastResults(history: readonly HistoryRow[]): Map<string, LastRes
   return map;
 }
 
+/**
+ * 画面から届いた「分野の一覧」を確かめる（2026-12-01 UI の見直し。分野をチェックでいくつでも選べるようにした）。
+ *
+ * 画面から届く値は、だれでも書き換えられるので、次のどれかなら断ります（null を返し、Lambda はエラーにする）。
+ *   - 一覧（配列）でない
+ *   - 空の一覧（何も選んでいない。画面でも開始できないようにしている。空を「すべて」と読みかえると、
+ *     画面の不具合で「何も選んでいないのに全部が出る」ことに気づけないため）
+ *   - 分野の数（5）より長い一覧（大きな値を送られても、処理を重くしないため）
+ *   - 1〜5 以外の値が1つでも入っている
+ *
+ * @param raw 届いた値
+ * @returns 分野の番号の一覧（同じ番号は1つにまとめ、小さい順）。正しくなければ null
+ */
+export function parseDomainList(raw: unknown): DomainId[] | null {
+  if (!Array.isArray(raw) || raw.length === 0 || raw.length > 5) return null;
+  const ids: DomainId[] = [];
+  for (const v of raw) {
+    // 数（number）だけを受け付ける（"1" のような文字は、GraphQL の型で先に断られるが、念のためここでも断る）
+    const id = typeof v === "number" ? parseDomain(v) : null;
+    if (id === null) return null;
+    if (!ids.includes(id)) ids.push(id);
+  }
+  return ids.sort((a, b) => a - b);
+}
+
+/**
+ * 分野ごとの問題の数を数える（2026-12-01。画面のチェックの枠の「分野1 12問」のような表示に使う）。
+ * 数えるのは問題文側の分野だけで、正解・解説には触れません（CLAUDE.md のルール1）。
+ *
+ * @param pool 出してよい問題（ID と分野）
+ * @returns 分野の番号 → 問題の数（1問もない分野は 0）
+ */
+export function countByDomain(pool: readonly { domain: DomainId }[]): Record<DomainId, number> {
+  const counts: Record<DomainId, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  for (const q of pool) counts[q.domain] = (counts[q.domain] ?? 0) + 1;
+  return counts;
+}
+
 /** 1問ずつのモードの問題の数の内訳（画面に出す） */
 export type SingleCounts = { total: number; unanswered: number; wrong: number; correct: number };
 
@@ -117,7 +156,7 @@ export type SingleCounts = { total: number; unanswered: number; wrong: number; c
  *
  * @param pool 出してよい問題（ID と分野）
  * @param history 本人の解答の記録
- * @param domain 分野で絞るなら分野の番号。null ならすべての分野
+ * @param domain 分野で絞るなら分野の番号か、その一覧（2026-12-01。一覧のどれかに入る問題。空の一覧なら0問）。null ならすべての分野
  * @param limit 返す数（ふつうは SINGLE_BATCH）
  * @param order 出し方（省略ならおすすめ順）
  * @param random ランダムのときに使う、0 以上 1 未満の数を返す関数（テストでは決まった数を返す関数を渡す）
@@ -126,13 +165,15 @@ export type SingleCounts = { total: number; unanswered: number; wrong: number; c
 export function pickSingle(
   pool: readonly { id: string; domain: DomainId }[],
   history: readonly HistoryRow[],
-  domain: DomainId | null,
+  domain: DomainId | readonly DomainId[] | null,
   limit: number = SINGLE_BATCH,
   order: SingleOrder = "recommended",
   random: () => number = Math.random,
 ): { ids: string[]; counts: SingleCounts } {
   const last = lastResults(history);
-  const inScope = pool.filter((q) => domain === null || q.domain === domain).map((q) => q.id).sort();
+  // 1つの番号も一覧にそろえてから絞る（Array.isArray ＝ 一覧（配列）かどうかを調べる）
+  const domains: readonly DomainId[] | null = domain === null ? null : Array.isArray(domain) ? domain : [domain as DomainId];
+  const inScope = pool.filter((q) => domains === null || domains.includes(q.domain)).map((q) => q.id).sort();
   const unanswered = inScope.filter((id) => !last.has(id));
   const wrong = inScope.filter((id) => last.get(id)?.correct === false);
   // 正解した問題は、古く解いたものから（しばらく解いていない問題を先に復習する）

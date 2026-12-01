@@ -244,7 +244,7 @@ function readContent(kind: "body" | "key", id: string) {
 }
 
 /** 手元の問題ファイルから、条件に合う問題の数を数える */
-function countLocal(pred: (b: { category: string; difficulty: number }) => boolean): number {
+function countLocal(pred: (b: { category: string; subCategory: string; difficulty: number }) => boolean): number {
   return fs
     .readdirSync(path.join("content", "questions", "body"))
     .map((f) => readContent("body", f.replace(/\.json$/, "")))
@@ -274,6 +274,31 @@ describe("1問ずつモード・解き直し（M3）", () => {
     // 正解・解説の項目が混ざっていない
     const text = JSON.stringify(res);
     expect(text).not.toMatch(/"answer"|"aim"|"choiceNotes"/);
+  });
+
+  /*
+    細かい分野・難易度の一覧（2026-12-01 UI の見直し。チェックでいくつでも選べるようにした）。
+    一覧の中身が決まった値かどうかは、サーバー（parseFilter）が1つずつ確かめる（CLAUDE.md の「絶対に守るルール」2）
+  */
+  it("ログインした利用者：細かい分野・難易度の一覧で絞れ、分類ごとの数（pool）も返る。知らない値・空の一覧は断られる", async () => {
+    await loginAs(member);
+    const res = unwrap(await client.queries.getQuestions({ subCategories: ["array", "crypto"], difficulties: [1, 2] }));
+    const expected = countLocal(
+      (b) => (b.subCategory === "array" || b.subCategory === "crypto") && (b.difficulty === 1 || b.difficulty === 2),
+    );
+    expect(res.total).toBe(expected);
+    for (const q of res.questions as { body: Record<string, unknown> }[]) {
+      expect(["array", "crypto"]).toContain(q.body.subCategory);
+      expect([1, 2]).toContain(q.body.difficulty);
+    }
+    const pool = res.pool as { subCategory: Record<string, number>; difficulty: Record<string, number> };
+    expect(pool.subCategory.array).toBe(countLocal((b) => b.subCategory === "array"));
+    expect(pool.difficulty["3"]).toBe(countLocal((b) => b.difficulty === 3));
+    expect(JSON.stringify(res)).not.toMatch(/"answer"|"aim"|"choiceNotes"/);
+
+    await expect(client.queries.getQuestions({ subCategories: ["array", "unknown"] }).then(unwrap)).rejects.toThrow(/条件/);
+    await expect(client.queries.getQuestions({ difficulties: [1, 4] }).then(unwrap)).rejects.toThrow(/条件/);
+    await expect(client.queries.getQuestions({ subCategories: [] }).then(unwrap)).rejects.toThrow(/条件/);
   });
 
   it("ログインした利用者：決まっていない条件・選択肢の範囲の外の答えは断られる", async () => {

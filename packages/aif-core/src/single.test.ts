@@ -1,7 +1,7 @@
 /* 1問ずつのモードの出す順番（single.ts）の単体テスト */
 import { describe, expect, it } from "vitest";
 
-import { lastResults, parseOrder, parseOrderQuery, pickSingle, shuffle, summarizeSingle } from "./single";
+import { countByDomain, lastResults, parseDomainList, parseOrder, parseOrderQuery, pickSingle, shuffle, summarizeSingle } from "./single";
 
 const pool = [
   { id: "q1", domain: 1 as const },
@@ -88,5 +88,36 @@ describe("parseOrderQuery（URL の ?order= から出し方を読む。2026-11-3
     expect(parseOrderQuery("")).toBe("recommended");
     expect(parseOrderQuery("?order=xxx")).toBe("recommended");
     expect(parseOrderQuery("?order=toString")).toBe("recommended");
+  });
+});
+
+describe("分野をいくつか選ぶ（parseDomainList・pickSingle に一覧を渡す。2026-12-01）", () => {
+  it("一覧のどれかの分野に入る問題を選ぶ。空の一覧なら0問", () => {
+    expect(pickSingle(pool, [], [2]).ids).toEqual(["q5"]);
+    expect(pickSingle(pool, [], [1, 2], 3).ids).toEqual(["q1", "q2", "q3"]);
+    expect(pickSingle(pool, [], [1, 2]).counts.total).toBe(5);
+    expect(pickSingle(pool, [], []).ids).toEqual([]);
+  });
+
+  it("決まった番号の一覧だけを受け付け、同じ番号は1つにまとめて小さい順にする", () => {
+    expect(parseDomainList([3, 1, 3])).toEqual([1, 3]);
+    expect(parseDomainList([1, 2, 3, 4, 5])).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  it("一覧でない・空・長すぎる・知らない番号・文字が混ざっていれば断る（null）", () => {
+    expect(parseDomainList(1)).toBeNull();
+    expect(parseDomainList(null)).toBeNull();
+    expect(parseDomainList([])).toBeNull();
+    expect(parseDomainList([1, 1, 1, 1, 1, 1])).toBeNull();
+    expect(parseDomainList([1, 6])).toBeNull();
+    expect(parseDomainList([0])).toBeNull();
+    expect(parseDomainList(["1"])).toBeNull();
+    expect(parseDomainList([1.5])).toBeNull();
+  });
+});
+
+describe("分野ごとの問題の数（countByDomain。2026-12-01）", () => {
+  it("分野ごとに数え、1問もない分野は 0", () => {
+    expect(countByDomain(pool)).toEqual({ 1: 4, 2: 1, 3: 0, 4: 0, 5: 0 });
   });
 });

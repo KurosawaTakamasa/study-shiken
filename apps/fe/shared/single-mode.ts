@@ -41,11 +41,21 @@ export const SINGLE_BATCH_SIZE = 10;
 // 絞り込みの条件
 // ---------------------------------------------------------------
 
-/** 絞り込みの条件。null（または省略）は「すべて」 */
+/**
+ * 絞り込みの条件。null（または省略）は「すべて」。
+ *
+ * 1つの値の条件（category・subCategory・difficulty）と、いくつかの値の条件（subCategories・difficulties）があります。
+ * いくつかの値の条件は、2026-12-01 の UI の見直し（参考：過去問道場の「分野を選択」）で足しました。
+ * 画面で、細かい分野や難易度を、チェックでいくつでも組み合わせて選べるようにするためです。
+ * 1つの値の条件は、前からある画面や、ブラウザに残っている古い画面のために残しています。
+ * 両方が指定されたときは、両方に合う問題だけにします（「かつ」）。
+ */
 export type QuestionFilter = {
   category: Category | null;
   subCategory: SubCategory | null;
   difficulty: Difficulty | null;
+  subCategories: readonly SubCategory[] | null; // このどれかに当てはまる問題（null は「すべて」）
+  difficulties: readonly Difficulty[] | null; //   このどれかに当てはまる問題（null は「すべて」）
 };
 
 /** 絞り込みに使う、問題の情報（本文のうち分類だけ） */
@@ -64,22 +74,31 @@ const ALL_SUB_CATEGORIES = [...ALGORITHM_SUB_CATEGORIES, ...SECURITY_SUB_CATEGOR
   条件は画面から自由に送れるので、決まった値以外は受け付けません。
   （例えば、知らない分野の名前を送っても、DB の検索に変な値が混ざらないようにする）
 */
+const difficultySchema = z
+  .number()
+  .int()
+  .refine((d): d is Difficulty => (DIFFICULTIES as readonly number[]).includes(d));
+
 const filterSchema = z.object({
   category: z.enum(CATEGORIES).nullish(),
   subCategory: z.enum(ALL_SUB_CATEGORIES).nullish(),
-  difficulty: z
-    .number()
-    .int()
-    .refine((d): d is Difficulty => (DIFFICULTIES as readonly number[]).includes(d))
-    .nullish(),
+  difficulty: difficultySchema.nullish(),
+  /*
+    いくつかの値の条件（2026-12-01）。どの値も、決まった一覧（細かい分野18・難易度3）に入っているものだけを受け付けます。
+    - min(1)：空の一覧は「何も選んでいない」なので断る（画面でも、何も選んでいないと開始できない）。
+      空を「すべて」と読みかえると、画面の不具合で「何も選んでいないのに全部が出る」ことに気づけないため。
+    - max(…)：決まった値の数より長い一覧は断る（同じ値を何万回も並べた大きな値を送られても、処理を重くしないため）。
+  */
+  subCategories: z.array(z.enum(ALL_SUB_CATEGORIES)).min(1).max(ALL_SUB_CATEGORIES.length).nullish(),
+  difficulties: z.array(difficultySchema).min(1).max(DIFFICULTIES.length).nullish(),
 });
 
 /**
  * 画面から届いた絞り込みの条件を確かめる。
  *
- * @param value 条件（{ category, subCategory, difficulty }。どれも省略・null 可）
- * @returns 確かめた条件（省略された項目は null）
- * @throws 決まった値以外が入っていればエラー。分野と細かい分野の組合せがおかしいときもエラー
+ * @param value 条件（{ category, subCategory, difficulty, subCategories, difficulties }。どれも省略・null 可）
+ * @returns 確かめた条件（省略された項目は null。一覧は、同じ値が2回あっても1回にまとめる）
+ * @throws 決まった値以外が入っていればエラー。空の一覧・長すぎる一覧もエラー。分野と細かい分野の組合せがおかしいときもエラー
  */
 export function parseFilter(value: unknown): QuestionFilter {
   const parsed = filterSchema.safeParse(value ?? {});
@@ -88,6 +107,9 @@ export function parseFilter(value: unknown): QuestionFilter {
     category: parsed.data.category ?? null,
     subCategory: parsed.data.subCategory ?? null,
     difficulty: (parsed.data.difficulty as Difficulty | null | undefined) ?? null,
+    // new Set(…) ＝ 同じ値をまとめる（["array","array"] → ["array"]）
+    subCategories: parsed.data.subCategories ? [...new Set(parsed.data.subCategories)] : null,
+    difficulties: parsed.data.difficulties ? [...new Set(parsed.data.difficulties as Difficulty[])] : null,
   };
   // 例：分野が「セキュリティ」なのに、細かい分野が「配列」になっている
   if (
@@ -110,8 +132,33 @@ export function matchesFilter(q: QuestionMeta, f: QuestionFilter): boolean {
   return (
     (f.category === null || q.category === f.category) &&
     (f.subCategory === null || q.subCategory === f.subCategory) &&
-    (f.difficulty === null || q.difficulty === f.difficulty)
+    (f.difficulty === null || q.difficulty === f.difficulty) &&
+    (f.subCategories === null || f.subCategories.includes(q.subCategory)) &&
+    (f.difficulties === null || f.difficulties.includes(q.difficulty))
   );
+}
+
+/** プール全体の、細かい分野ごと・難易度ごとの問題の数（画面のチェックの枠の横に出す） */
+export type PoolCounts = {
+  subCategory: Partial<Record<SubCategory, number>>;
+  difficulty: Partial<Record<Difficulty, number>>;
+};
+
+/**
+ * 問題の分類から、細かい分野ごと・難易度ごとの問題の数を数える（2026-12-01）。
+ * 画面の「配列 12問」のような表示に使います。数えるのは本文側の分類（分野・難易度）だけで、
+ * 正解・解説には触れません（CLAUDE.md の「絶対に守るルール」1）。
+ *
+ * @param metas 問題の分類の一覧
+ * @returns 細かい分野ごと・難易度ごとの数（1問もない値は入らない）
+ */
+export function countPool(metas: readonly QuestionMeta[]): PoolCounts {
+  const counts: PoolCounts = { subCategory: {}, difficulty: {} };
+  for (const q of metas) {
+    counts.subCategory[q.subCategory] = (counts.subCategory[q.subCategory] ?? 0) + 1;
+    counts.difficulty[q.difficulty] = (counts.difficulty[q.difficulty] ?? 0) + 1;
+  }
+  return counts;
 }
 
 // ---------------------------------------------------------------

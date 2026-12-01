@@ -7,7 +7,8 @@
 
     1. 名前と一言の説明、主な操作（まだ解いていない最初の模擬試験の回・練習）
     2. 連続学習日数、今日のおすすめ問題（M11）、受験日のカウントダウン
-    3. 3つの出題モード（模擬試験・練習・1問ずつ）と、使い方（ログインが要るか）
+    3. 3つの出題モード（模擬試験・練習・1問ずつ）と、使い方（ログインが要るか）。
+       2026-12-01 から、タブ（共通の部品 Tabs）で1つの場所に切り替えて出す（下の「出題の入口のタブ」）
     4. このサイトの特長
     5. 擬似言語を動かすページ（/playground）への案内
     6. 解説記事への案内
@@ -27,6 +28,9 @@
 */
 
 import Link from "next/link";
+import type { ReactNode } from "react";
+
+import { Tabs, type TabItem } from "@study-shiken/ui/Tabs";
 
 import { DailyQuestionCard } from "@/components/daily/DailyQuestionCard";
 import { GuestOnly } from "@/components/GuestOnly";
@@ -41,6 +45,8 @@ import { FAQ, KAMOKU_B_FACTS } from "@/lib/faq";
 import { APP_NAME, FULL_NAME, OG_TITLE, SEO_HOME_DESCRIPTION, SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
 import { OG_IMAGE_ALT, OG_IMAGE_SIZE, ORGANIZATION, SITE_OG_IMAGE_PATH, SITE_TWITTER_IMAGE_PATH, faqJsonLd } from "@/lib/seo";
 import { getSetsByMode } from "@/lib/sets";
+import { SUB_CATEGORY_LABELS, type SubCategory } from "@/types/question";
+import { singleHref } from "../../shared/single-query";
 
 // ---------------------------------------------------------------
 // ページに出す内容（データ）
@@ -52,6 +58,8 @@ import { getSetsByMode } from "@/lib/sets";
 
 /** 出題モード1つ分の説明 */
 type Mode = {
+  /** タブの ID（英数字。テストの目印にも使う） */
+  id: "mock" | "practice" | "single";
   /** 一覧の画面の URL */
   href: string;
   /** モードの名前 */
@@ -65,24 +73,36 @@ type Mode = {
 /** 3つの出題モード（docs/spec/03-features.md 3章） */
 const MODES: Mode[] = [
   {
+    id: "mock",
     href: "/mock",
     title: "模擬試験",
     text: "本番と同じ20問・100分で、1000点満点の目安の得点を出します。",
     note: "全回無料。第1〜3回はログインしなくても解けます（第4回からは無料の会員登録で）。",
   },
   {
+    id: "practice",
     href: "/practice",
     title: "練習",
     text: "5問だけの短いセットで、すきま時間に練習できます。",
     note: "全回無料。第1〜5回はログインしなくても解けます（第6回からは無料の会員登録で）。",
   },
   {
+    id: "single",
     href: "/single",
     title: "1問ずつ",
     text: "分野と難易度を選んで、1問ずつ解いてすぐに解説を読めます。",
     note: "解いた記録を残すので、無料の会員登録をして使います。",
   },
 ];
+
+/** 出題の入口のタブで、回の一覧から先に見せる数（全部並べると長くなるので、最初の数件だけ。残りは一覧のページで） */
+const PREVIEW_COUNT = 4;
+
+/**
+ * 「1問ずつ」のタブで、先に見せる細かい分野（科目Bでよく出る分野から。押すと、その分野を選んだ状態で /single が開く）。
+ * どれを並べても使い方は同じなので、アルゴリズムの代表的なものと、セキュリティを1つ入れている
+ */
+const SINGLE_PREVIEW_SUBS: readonly SubCategory[] = ["array", "recursion", "search", "auth"];
 
 /*
   このサイトの特長（実装済みの機能だけを書く。問題数のような約束になる数字は書かない）。
@@ -196,6 +216,99 @@ const WEBAPP_JSON_LD = {
 const ORGANIZATION_JSON_LD = { "@context": "https://schema.org", ...ORGANIZATION };
 
 /**
+ * 出題の入口のタブ（2026-12-01 UI の見直し。参考：過去問道場の「試験回を指定／分野を指定／模擬試験形式」のタブ）。
+ *
+ * 以前は3つのモードのカードを横に並べ、それぞれのボタンから一覧のページへ進む形でした。
+ * タブにすると、トップページの中で「どの回から解くか」まで選べ、ページを1つ減らして解き始められます。
+ * タブの部品（Tabs）は、選んでいないパネルも HTML に入れておく（hidden で隠すだけ）ので、
+ * 検索エンジンは3つのパネルの文章とリンクをすべて読めます（モードの名前の h3 も残している）。
+ * 各パネル：短い説明 → 回の一覧の最初の数件（リンク）→ 一覧のページへの大きなボタン。
+ * 一覧のページ（/mock・/practice・/single）の URL は今までどおりです。
+ *
+ * @returns Tabs に渡すタブの一覧
+ */
+function modeTabs(): TabItem[] {
+  // 回の ID と名前だけを使う（問題の ID などは、このページでは使わない）
+  const mocks = getSetsByMode("mock");
+  const practices = getSetsByMode("practice");
+  const linkClass = "text-navy underline underline-offset-4 hover:no-underline";
+
+  /** 回・分野のリンクの並び（スマホでは1列、広い画面では2列） */
+  const linkList = (items: { href: string; label: string }[], label: string) => (
+    <ul aria-label={label} className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+      {items.map((it) => (
+        <li key={it.href} className="flex items-center gap-2">
+          {/* 飾りの記号なので、読み上げソフトには読ませない（aria-hidden） */}
+          <span aria-hidden="true" className="text-sub">
+            ›
+          </span>
+          <Link href={it.href} className={`${linkClass} py-1`}>
+            {it.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+
+  /** パネル1つ分の中身（説明・リンクの並び・大きなボタン） */
+  const panel = (m: Mode, links: ReactNode, button: string) => (
+    <Card>
+      <h3 className="font-bold text-navy">{m.title}</h3>
+      <p className="mt-1">{m.text}</p>
+      <p className="mt-2 text-sm text-sub">{m.note}</p>
+      {links}
+      {/* 大きなボタン。スマホでは幅いっぱいにして押しやすくする */}
+      <LinkButton href={m.href} size="lg" className="mt-5 w-full sm:w-auto sm:min-w-60" data-testid={`home-mode-${m.id}`}>
+        {button}
+      </LinkButton>
+    </Card>
+  );
+
+  const [mock, practice, single] = MODES;
+  return [
+    {
+      id: mock.id,
+      label: mock.title,
+      content: panel(
+        mock,
+        linkList(
+          mocks.slice(0, PREVIEW_COUNT).map((s) => ({ href: `/sets/${s.id}`, label: s.title })),
+          "模擬試験の回",
+        ),
+        `模擬試験の一覧へ（全${mocks.length}回）`,
+      ),
+    },
+    {
+      id: practice.id,
+      label: practice.title,
+      content: panel(
+        practice,
+        linkList(
+          practices.slice(0, PREVIEW_COUNT).map((s) => ({ href: `/sets/${s.id}`, label: s.title })),
+          "練習の回",
+        ),
+        `練習の一覧へ（全${practices.length}回）`,
+      ),
+    },
+    {
+      id: single.id,
+      label: single.title,
+      content: panel(
+        single,
+        linkList(
+          [
+            ...SINGLE_PREVIEW_SUBS.map((sub) => ({ href: singleHref({ sub }), label: `${SUB_CATEGORY_LABELS[sub]}の問題` })),
+            { href: singleHref({ tab: "retry" }), label: "間違えた問題を解き直す" },
+          ],
+          "分野を選んで解く",
+        ),
+        "1問ずつを始める",
+      ),
+    },
+  ];
+}
+
+/**
  * トップページ。
  * Next.js では、app/page.tsx が default export する部品が「/」の画面になります。
  *
@@ -258,25 +371,13 @@ export default function Home() {
         <ExamCountdown variant="compact" />
       </div>
 
-      {/* 3. 3つの出題モード（03-features.md 3章） */}
+      {/* 3. 3つの出題モード（03-features.md 3章）。2026-12-01 からタブで切り替える */}
       <section aria-labelledby="home-modes" className="mb-10">
         <h2 id="home-modes" className="mb-3 text-lg font-bold text-navy">
           3つの出題モード
         </h2>
-        <ul className="grid gap-4 sm:grid-cols-3">
-          {MODES.map((m) => (
-            <li key={m.href}>
-              <Card className="flex h-full flex-col">
-                <h3 className="font-bold text-navy">{m.title}</h3>
-                <p className="mt-1 flex-1 text-sm">{m.text}</p>
-                <p className="mt-3 text-sm text-sub">{m.note}</p>
-                <LinkButton href={m.href} variant="secondary" className="mt-4 w-full">
-                  {m.title}を見る
-                </LinkButton>
-              </Card>
-            </li>
-          ))}
-        </ul>
+        {/* タブ（packages/ui/src/Tabs.tsx）。中身は上の modeTabs で作る */}
+        <Tabs items={modeTabs()} label="出題の入口" />
       </section>
 
       {/* 4. このサイトの特長 */}

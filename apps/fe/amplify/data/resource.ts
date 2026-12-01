@@ -497,10 +497,22 @@ const schema = a.schema({
     1問ずつモード・解き直し（M3）。解答の記録を本人に結びつけるので、ログインユーザーだけが使える
   */
 
-  /** 1問ずつモードの問題（分野・細かい分野・難易度で絞る。どれも省略できる。order は出し方。2026-11-29） */
+  /*
+    1問ずつモードの問題（分野・細かい分野・難易度で絞る。どれも省略できる。order は出し方。2026-11-29）。
+    subCategories・difficulties（2026-12-01）は、細かい分野・難易度を「いくつでも」選ぶための一覧。
+    a.string().array() ＝ 文字の一覧（GraphQL の [String]）。中身が決まった値かどうかは Lambda が確かめる
+    （AppSync は「文字かどうか」しか見ないため）。1つの値の引数は、古い画面のために残している
+  */
   getQuestions: a
     .query()
-    .arguments({ category: a.string(), subCategory: a.string(), difficulty: a.integer(), order: a.string() })
+    .arguments({
+      category: a.string(),
+      subCategory: a.string(),
+      difficulty: a.integer(),
+      subCategories: a.string().array(),
+      difficulties: a.integer().array(),
+      order: a.string(),
+    })
     .returns(a.json())
     .handler(a.handler.function(getQuestions))
     .authorization((allow) => [allow.authenticated()]),
@@ -719,10 +731,12 @@ const schema = a.schema({
   /**
    * AWS AI の1問ずつのモードの問題（分野で絞れる。正解・解説は返さない）。
    * order は出し方（recommended・random・unanswered・wrong。省略はおすすめ順。2026-11-29）
+   * domains は分野の番号の一覧（2026-12-01。チェックでいくつでも選べるようにした）。中身は Lambda が確かめる。
+   * domain（1つの番号）は、古い画面のために残している
    */
   getAifSingle: a
     .query()
-    .arguments({ domain: a.integer(), order: a.string() })
+    .arguments({ domain: a.integer(), domains: a.integer().array(), order: a.string() })
     .returns(a.json())
     .handler(a.handler.function(getAifSingle))
     .authorization((allow) => [allow.authenticated()]),

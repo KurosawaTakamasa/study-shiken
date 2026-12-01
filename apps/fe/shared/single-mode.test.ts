@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   applySingleOrder,
+  countPool,
   matchesFilter,
   orderForSingle,
   parseFilter,
@@ -41,8 +42,9 @@ function row(questionId: string, correct: boolean, day: number, overcome = false
 
 describe("parseFilter（画面から届く条件を確かめる）", () => {
   it("省略・null は「すべて」", () => {
-    expect(parseFilter({})).toEqual({ category: null, subCategory: null, difficulty: null });
-    expect(parseFilter(null)).toEqual({ category: null, subCategory: null, difficulty: null });
+    const all = { category: null, subCategory: null, difficulty: null, subCategories: null, difficulties: null };
+    expect(parseFilter({})).toEqual(all);
+    expect(parseFilter(null)).toEqual(all);
   });
 
   it("正しい値はそのまま受け付ける", () => {
@@ -50,7 +52,25 @@ describe("parseFilter（画面から届く条件を確かめる）", () => {
       category: "algorithm",
       subCategory: "array",
       difficulty: 2,
+      subCategories: null,
+      difficulties: null,
     });
+  });
+
+  it("いくつかの値の条件（2026-12-01）：決まった値の一覧を受け付け、同じ値は1つにまとめる", () => {
+    expect(parseFilter({ subCategories: ["array", "crypto", "array"], difficulties: [1, 3] })).toMatchObject({
+      subCategories: ["array", "crypto"],
+      difficulties: [1, 3],
+    });
+  });
+
+  it("いくつかの値の条件：決まった値以外・空の一覧・長すぎる一覧は断る", () => {
+    expect(() => parseFilter({ subCategories: ["array", "unknown"] })).toThrow();
+    expect(() => parseFilter({ difficulties: [1, 4] })).toThrow();
+    expect(() => parseFilter({ subCategories: [] })).toThrow();
+    expect(() => parseFilter({ difficulties: [] })).toThrow();
+    expect(() => parseFilter({ subCategories: Array(100).fill("array") })).toThrow();
+    expect(() => parseFilter({ subCategories: "array" })).toThrow(); // 一覧でない
   });
 
   it("決まった値以外は断る", () => {
@@ -69,8 +89,13 @@ describe("parseFilter（画面から届く条件を確かめる）", () => {
 });
 
 describe("matchesFilter（絞り込み）", () => {
-  const ids = (f: Parameters<typeof matchesFilter>[1]) =>
-    questions.filter((q) => matchesFilter(q, f)).map((q) => q.id);
+  // いくつかの値の条件は、省略したら null（すべて）にして渡す
+  const ids = (f: Partial<Parameters<typeof matchesFilter>[1]>) =>
+    questions
+      .filter((q) =>
+        matchesFilter(q, { category: null, subCategory: null, difficulty: null, subCategories: null, difficulties: null, ...f }),
+      )
+      .map((q) => q.id);
 
   it("分野で絞る", () => {
     expect(ids({ category: "security", subCategory: null, difficulty: null })).toEqual(["sec-0001"]);
@@ -86,6 +111,27 @@ describe("matchesFilter（絞り込み）", () => {
 
   it("条件なしなら全部", () => {
     expect(ids({ category: null, subCategory: null, difficulty: null })).toHaveLength(4);
+  });
+
+  it("細かい分野をいくつか選ぶと、そのどれかに当てはまる問題", () => {
+    expect(ids({ subCategories: ["sort", "crypto"] })).toEqual(["alg-0002", "sec-0001"]);
+  });
+
+  it("細かい分野と難易度をいくつか選ぶと、両方に当てはまる問題", () => {
+    expect(ids({ subCategories: ["array", "crypto"], difficulties: [1, 2] })).toEqual(["alg-0001", "sec-0001"]);
+  });
+
+  it("1つの値の条件と、いくつかの値の条件は「かつ」でつなぐ", () => {
+    expect(ids({ category: "algorithm", subCategories: ["array", "crypto"] })).toEqual(["alg-0001", "alg-0003"]);
+  });
+});
+
+describe("countPool（細かい分野ごと・難易度ごとの数）", () => {
+  it("分類ごとに数える", () => {
+    expect(countPool(questions)).toEqual({
+      subCategory: { array: 2, sort: 1, crypto: 1 },
+      difficulty: { 1: 1, 2: 2, 3: 1 },
+    });
   });
 });
 

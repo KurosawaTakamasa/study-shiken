@@ -10,10 +10,28 @@
   サーバーが渡すものです（CLAUDE.md の「絶対に守るルール」1）。
   この部品を、提出前の解答画面で使ってはいけません。
   今は開発用のプレビュー画面（/preview）で使い、M1 で結果画面でも使います。
+
+  ■ 見出しで3つに区切る（2026-12-01 UI の見直し。参考：過去問道場の、答えたあとの「分類」「正解」「解説」の見出し）
+    答えたあとに出る内容を、次の3つの見出しで区切ります。どこに何が書いてあるかが、ひと目で分かるようにするためです。
+      分類 … 分野・細かい分野・難易度（classification を渡したときだけ）
+      正解 … 正解の記号と、あなたの答えの ◯×（yourAnswer を渡したときだけ、あなたの答えも出す）
+      解説 … 出題のねらい・解説・トレース表・選択肢ごとの解説
+    解説は、薄い色の付いた枠（背景 #f6f8fb と左の線）に入れて、問題文（白い紙に黒い文字。本番の CBT に近い見た目）と
+    区別し、長い文章でも読みやすくします。問題文の見た目は変えていません。
+    3つの見出しは headingLevel の段（h3 か h4）、その中の「出題のねらい」などの見出しは1段下（h4 か h5）にします。
 */
 
 import { traceTableToBlock } from "@/lib/trace-table";
-import type { QuestionKey } from "@/types/question";
+import {
+  CATEGORY_LABELS,
+  DIFFICULTY_LABELS,
+  SUB_CATEGORY_LABELS,
+  type Category,
+  type Choice,
+  type Difficulty,
+  type QuestionKey,
+  type SubCategory,
+} from "@/types/question";
 
 import { BlockView } from "./BlockView";
 import { InlineText } from "./InlineText";
@@ -25,7 +43,11 @@ import styles from "./question.module.css";
  * @param props.questionKey 正解・解説のデータ
  *   （名前を key にしないのは、key が React で特別な意味を持つ名前で、部品に渡せないため）
  * @param props.fontScale 文字の大きさの倍率（%）。100 が標準
- * @param props.headingLevel 「出題のねらい」などの見出しを h3 と h4 のどちらで出すか。省略したら h4
+ * @param props.headingLevel 「分類」「正解」「解説」の見出しを h3 と h4 のどちらで出すか。省略したら h4。
+ *   その中の「出題のねらい」などの見出しは、1段下（h4 か h5）になります
+ * @param props.classification 問題の分類（分野・細かい分野・難易度。問題本文にある情報）。省略したら「分類」の見出しを出さない
+ * @param props.yourAnswer あなたの答えと正誤（採点の結果）。省略したら、正解の記号だけを出す
+ *   （chosen が null なら「未解答」と出す。模擬試験で答えずに提出した問題のため）
  *
  * ■ headingLevel を選べるようにした理由（2026-11-29 SEO の点検）
  *   見出し（h1〜h6）は、本の章・節のように、1段ずつ下がるのが正しい形です（h2 の次にいきなり h4 にしない）。
@@ -37,60 +59,95 @@ export function ExplanationView({
   questionKey,
   fontScale = 100,
   headingLevel = 4,
+  classification,
+  yourAnswer,
 }: {
   questionKey: QuestionKey;
   fontScale?: number;
   headingLevel?: 3 | 4;
+  classification?: { category: Category; subCategory: SubCategory; difficulty: Difficulty };
+  yourAnswer?: { chosen: Choice | null; correct: boolean };
 }) {
   const { answer, aim, expl, choiceNotes, traceTable } = questionKey; // 分割代入＝オブジェクトの項目を、同じ名前の変数に取り出す書き方
   // Heading は "h3" か "h4" という文字。<Heading> と書くと、そのタグになる（BlockView と同じ）
   const Heading = `h${headingLevel}` as const;
+  // 「解説」の中の見出しは、1段下にする（h3 の下なら h4、h4 の下なら h5）
+  const subLevel = (headingLevel + 1) as 4 | 5;
+  const SubHeading = `h${subLevel}` as const;
 
   return (
-    <div className={styles.expl} style={{ fontSize: `${fontScale}%` }}>
-      <p>
-        正解：<b>{answer}</b>
-      </p>
-
-      <Heading>出題のねらい</Heading>
-      <p>
-        <InlineText text={aim} />
-      </p>
-
-      {expl.map((block, i) => (
-        <BlockView key={i} block={block} headingLevel={headingLevel} />
-      ))}
-
-      {/*
-        トレース表（M11）。アルゴリズムの問題の多くに付いています。
-        解説の文を読んだあとに、変数の値の移り変わりを表で確かめられるよう、
-        解説の後ろ・選択肢ごとの解説の前に置きます。
-        traceTable がない問題（セキュリティの問題など）では、見出しごと出しません。
-      */}
-      {traceTable && (
-        <section aria-label="トレース表" data-trace-table>
-          <Heading>トレース表</Heading>
-          <BlockView block={traceTableToBlock(traceTable)} />
+    <div className={styles.expl} style={{ fontSize: `${fontScale}%` }} data-testid="explanation">
+      {classification && (
+        <section data-expl-section="classification">
+          <Heading className={styles.explSection}>分類</Heading>
+          <p>
+            {CATEGORY_LABELS[classification.category]}　／　{SUB_CATEGORY_LABELS[classification.subCategory]}　／　難易度：
+            {DIFFICULTY_LABELS[classification.difficulty]}
+          </p>
         </section>
       )}
 
-      <Heading>選択肢ごとの解説</Heading>
-      <table className={styles.notes}>
-        <tbody>
-          {choiceNotes.map(([choice, note]) => (
-            // 正解の行は、背景色に加えて「（正解）」の文字でも区別する（色が見分けにくい人のため）
-            <tr key={choice} className={choice === answer ? styles.right : undefined}>
-              <td>
-                {choice}
-                {choice === answer && "（正解）"}
-              </td>
-              <td>
-                <InlineText text={note} />
-              </td>
-            </tr>
+      <section data-expl-section="answer">
+        <Heading className={styles.explSection}>正解</Heading>
+        <p>
+          正解：<b>{answer}</b>
+          {yourAnswer && (
+            <>
+              　あなたの答え：<b>{yourAnswer.chosen ?? "未解答"}</b>{" "}
+              {/* 色だけでなく、◯・× の記号と「正解」「不正解」の文字でも示す（色の見分けがつきにくい人にも伝わるように） */}
+              <span className={yourAnswer.correct ? styles.verdictOk : styles.verdictNg}>
+                {yourAnswer.correct ? "◯ 正解" : "× 不正解"}
+              </span>
+            </>
+          )}
+        </p>
+      </section>
+
+      <section data-expl-section="explanation">
+        <Heading className={styles.explSection}>解説</Heading>
+        {/* 薄い色の付いた枠。問題文（白い紙）と見分けやすくし、長い解説を読みやすくする */}
+        <div className={styles.explBox}>
+          <SubHeading>出題のねらい</SubHeading>
+          <p>
+            <InlineText text={aim} />
+          </p>
+
+          {expl.map((block, i) => (
+            <BlockView key={i} block={block} headingLevel={subLevel} />
           ))}
-        </tbody>
-      </table>
+
+          {/*
+            トレース表（M11）。アルゴリズムの問題の多くに付いています。
+            解説の文を読んだあとに、変数の値の移り変わりを表で確かめられるよう、
+            解説の後ろ・選択肢ごとの解説の前に置きます。
+            traceTable がない問題（セキュリティの問題など）では、見出しごと出しません。
+          */}
+          {traceTable && (
+            <section aria-label="トレース表" data-trace-table>
+              <SubHeading>トレース表</SubHeading>
+              <BlockView block={traceTableToBlock(traceTable)} />
+            </section>
+          )}
+
+          <SubHeading>選択肢ごとの解説</SubHeading>
+          <table className={styles.notes}>
+            <tbody>
+              {choiceNotes.map(([choice, note]) => (
+                // 正解の行は、背景色に加えて「（正解）」の文字でも区別する（色が見分けにくい人のため）
+                <tr key={choice} className={choice === answer ? styles.right : undefined}>
+                  <td>
+                    {choice}
+                    {choice === answer && "（正解）"}
+                  </td>
+                  <td>
+                    <InlineText text={note} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   );
 }

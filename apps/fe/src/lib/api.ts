@@ -23,12 +23,11 @@ import type { Schema } from "../../amplify/data/resource";
 import type { DailyQuestionResponse } from "../../shared/daily-question";
 import type { ReportCategory, ReportRow, ReportStatus } from "../../shared/feedback";
 import type { ShareCardContent } from "../../shared/share-card";
-import type { QuestionProgress } from "../../shared/single-mode";
+import type { PoolCounts, QuestionProgress } from "../../shared/single-mode";
 import type { StreakState } from "../../shared/streak";
 import type { DiaryEntry, StudyDiaryMonth } from "../../shared/study-diary";
 import type { MySettings, MyStats, ReviewResponse } from "../../shared/types/mypage";
 import type {
-  Category,
   Choice,
   Difficulty,
   QuestionBody,
@@ -233,11 +232,16 @@ export async function listMyAttempts(): Promise<MyAttempt[]> {
 // 1問ずつモード・間違えた問題の解き直し（M3。ログインユーザーのみ）
 // ---------------------------------------------------------------
 
-/** 1問ずつモードの絞り込みの条件（null は「すべて」）と、出し方（2026-11-29。shared/single-mode.ts の SINGLE_ORDERS） */
+/**
+ * 1問ずつモードの絞り込みの条件（null は「すべて」）と、出し方（2026-11-29。shared/single-mode.ts の SINGLE_ORDERS）。
+ *
+ * 2026-12-01 の UI の見直しで、細かい分野・難易度を「いくつでも」選べるようにしたので、条件は一覧（配列）で送ります。
+ * Lambda には1つの値の引数（category・subCategory・difficulty）も残っていますが、この画面では使いません。
+ * 空の一覧（何も選んでいない）は、Lambda が断ります。画面でも、何も選んでいないときは開始できないようにしています。
+ */
 export type SingleFilter = {
-  category: Category | null;
-  subCategory: SubCategory | null;
-  difficulty: Difficulty | null;
+  subCategories: SubCategory[] | null;
+  difficulties: Difficulty[] | null;
   order: SingleOrder;
 };
 
@@ -246,6 +250,8 @@ export type SingleQuestions = {
   total: number;
   counts: { unanswered: number; wrong: number; correct: number };
   questions: { body: QuestionBody; progress: QuestionProgress }[];
+  // プール全体の、細かい分野ごと・難易度ごとの問題の数（2026-12-01。チェックの枠の横に出す。分類の数だけ）
+  pool: PoolCounts;
 };
 
 /** 1問ずつモードの問題を受け取る（正解・解説は含まない） */

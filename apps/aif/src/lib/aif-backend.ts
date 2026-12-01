@@ -24,7 +24,7 @@
 
 import type { AnswerMap, GradedItem, GradedSet } from "@study-shiken/aif-core/grading";
 import type { AifMyStats, AifSingleStats } from "@study-shiken/aif-core/my-stats";
-import type { Label, PublicQuestion } from "@study-shiken/aif-core/types";
+import type { DomainId, Label, PublicQuestion } from "@study-shiken/aif-core/types";
 import type { SingleOrder } from "@study-shiken/aif-core/single";
 import { generateClient } from "aws-amplify/data";
 
@@ -146,17 +146,25 @@ export async function fetchReview(attemptId: string): Promise<AttemptReview> {
 /** 1問ずつのモードの問題と、問題の数の内訳 */
 export type SingleBatch = {
   counts: { total: number; unanswered: number; wrong: number; correct: number };
+  // 分野ごとの問題の数（2026-12-01。チェックの枠の横に出す。分野の数だけで、正解・解説は含まない）
+  domainCounts?: Record<DomainId, number>;
   questions: PublicQuestion[];
 };
 
 /**
  * 1問ずつのモードの問題を読む（最大10問）。
  *
- * @param domain 分野（1〜5）。null ならすべての分野
+ * 2026-12-01 の UI の見直しで、分野をチェックでいくつでも選べるようにしたので、分野は一覧（domains）で送ります。
+ * Lambda には1つの番号の引数（domain）も残っていますが、この画面では使いません。
+ * 空の一覧（何も選んでいない）は、Lambda が断ります。画面でも、何も選んでいないときは開始できないようにしています。
+ *
+ * @param domains 分野の番号の一覧（1〜5）。null ならすべての分野
  * @param order 出し方（おすすめ順・ランダム・未解答だけ・間違えた問題だけ。packages/aif-core/src/single.ts）
  */
-export async function fetchSingle(domain: number | null, order: SingleOrder = "recommended"): Promise<SingleBatch> {
-  return unwrap<SingleBatch>(await api().queries.getAifSingle({ domain, order }, { authMode: "userPool" }));
+export async function fetchSingle(domains: readonly DomainId[] | null, order: SingleOrder = "recommended"): Promise<SingleBatch> {
+  return unwrap<SingleBatch>(
+    await api().queries.getAifSingle({ domains: domains ? [...domains] : null, order }, { authMode: "userPool" }),
+  );
 }
 
 /**

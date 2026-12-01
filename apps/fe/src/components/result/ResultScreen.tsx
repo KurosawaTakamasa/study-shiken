@@ -470,7 +470,13 @@ function ResultView({ data, sets }: { data: ResultData; sets: readonly SetRef[] 
                     </div>
                   )}
                   <div className="min-w-0">
-                    <ExplanationView questionKey={keys[i]} fontScale={fontScale} />
+                    {/* 「分類」「正解」（あなたの答えの ◯×）「解説」の見出しで区切って出す（2026-12-01。ExplanationView の説明） */}
+                    <ExplanationView
+                      questionKey={keys[i]}
+                      fontScale={fontScale}
+                      classification={bodies[i]}
+                      yourAnswer={{ chosen: q.chosen, correct: q.correct }}
+                    />
                     <QuestionFeedback
                       questionId={bodies[i].id}
                       access={feedback.access}

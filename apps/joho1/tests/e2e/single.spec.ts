@@ -5,6 +5,9 @@
     3. 3問解く（1問めは正解、あとは各空欄の最初の丸）→ 記録のページに、解いた数・正解の数・「◯問中 ◯問を解いた」・間違えた問題が出る
     4. 「間違えた問題を解き直す」で /single?order=wrong が開き、「間違えた問題だけ」が選ばれた状態になる
     5. スマホ幅（375px）で、1問ずつの画面と記録のページが横にはみ出さない
+    6. 分野をチェックの枠で選ぶ（2026-12-01）：何も選ばないと開始できない（理由の文が出る）、?area=3（今までの形）・?area=1,3（複数）で開ける、
+       結果の画面の「出題範囲：…」に選んだ分野が出る
+    7. 答えたあとの解説が「分類」「正解」「解説」の見出しで区切られている（2026-12-01）
   記録は、このテストのブラウザの localStorage にだけ残ります（テストごとに新しいブラウザなので、前のテストの記録は残らない）。
 */
 import fs from "node:fs";
@@ -54,7 +57,12 @@ async function submit(page: Page): Promise<boolean> {
   await page.getByRole("button", { name: "解答する" }).click();
   const result = page.getByTestId("single-result");
   await expect(result).toBeVisible();
-  await expect(page.getByTestId("single-explanation")).toBeVisible();
+  const expl = page.getByTestId("single-explanation");
+  await expect(expl).toBeVisible();
+  // 7. 「分類」「正解」「解説」の見出しで区切られ、解説は色の付いた枠の中にある
+  for (const name of ["分類", "正解", "解説"]) await expect(expl.getByRole("heading", { level: 3, name, exact: true })).toBeVisible();
+  await expect(expl.getByTestId("part-answer")).toContainText(/あなたの答え：(◯ 正解|× 不正解)/);
+  await expect(expl.getByTestId("explanation-box").getByTestId("explanation")).toBeVisible();
   return (await result.textContent())!.includes("◯ 正解");
 }
 
@@ -123,6 +131,39 @@ test("1問ずつ：解答の前に正解は届かず、3問解くと記録のペ
   await expect(page.getByTestId("single-setup-counts")).toContainText(`前に間違えた ${wrong}問`);
   await page.getByRole("button", { name: "開始する" }).click();
   await expect(page.getByTestId("single-counts")).toContainText(`1 / ${wrong}問め`);
+});
+
+test("分野をチェックの枠で選ぶ：何も選ばないと開始できず、?area=3・?area=1,3 で開け、結果に選んだ分野が出る", async ({ page }) => {
+  const box = (n: number) => page.getByRole("group", { name: "出題範囲（分野）" }).getByRole("checkbox", { name: new RegExp(`分野\\(${n}\\)`) });
+  const start = page.getByRole("button", { name: "開始する" });
+
+  // ?area= がなければ、すべての分野を選んだ状態。各分野の問題の数も出る
+  await page.goto("/single");
+  for (const n of [1, 2, 3, 4]) await expect(box(n)).toBeChecked();
+  await expect(page.locator('[data-check-tiles="single-areas"]')).toContainText(/分野\(1\) 情報社会の問題解決\d+問/);
+
+  // 「すべて外す」→ 開始できず、理由の文が出る
+  await page.getByRole("button", { name: "すべて外す" }).click();
+  await expect(start).toBeDisabled();
+  await expect(page.getByTestId("single-start-note")).toHaveText("分野を1つ以上選ぶと、開始できます。");
+  await expect(page.getByTestId("single-setup-counts")).toContainText("この範囲の問題 0問");
+  await box(2).check();
+  await expect(start).toBeEnabled();
+  await expect(page.getByTestId("single-start-note")).toHaveCount(0);
+
+  // 今までの形（?area=3）：その分野だけ
+  await page.goto("/single?area=3");
+  await expect(box(3)).toBeChecked();
+  for (const n of [1, 2, 4]) await expect(box(n)).not.toBeChecked();
+
+  // 複数（?area=1,3）：2つの分野。開始して終了すると、結果に2つの分野が出る
+  await page.goto("/single?area=1,3");
+  for (const n of [1, 3]) await expect(box(n)).toBeChecked();
+  for (const n of [2, 4]) await expect(box(n)).not.toBeChecked();
+  await start.click();
+  await expect(page.getByTestId("single-bar")).toContainText("2つの分野（分野(1) 情報社会の問題解決、分野(3) コンピュータとプログラミング）");
+  await page.getByRole("button", { name: "終了する" }).click();
+  await expect(page.getByTestId("single-summary")).toContainText("出題範囲：2つの分野（分野(1)");
 });
 
 test("記録がなければ、記録のページに案内と1問ずつへのリンクが出る", async ({ page }) => {

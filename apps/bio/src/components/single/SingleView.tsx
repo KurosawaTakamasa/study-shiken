@@ -13,9 +13,15 @@
 
   ■ 流れ（3つの段階。状態 phase で切り替える）
     1. はじめ（setup）
-         出題範囲（すべての分野／分野1〜6）と、出し方（おすすめ順・ランダム・未解答だけ・間違えた問題だけ）を選び、
+         出題範囲（分野1〜6。チェックの枠でいくつでも選べる）と、出し方（おすすめ順・ランダム・未解答だけ・間違えた問題だけ）を選び、
          「開始する」を押す。開いただけでは問題を読み込まない（選ぶ前に読み込んでも、むだになるため）。
          URL の ?order=wrong などで来たときは、その出し方を選んだ状態で始まる（記録のページの「間違えた問題を解き直す」）。
+         分野は ?field=3（1つ）でも ?field=1,3（いくつか。2026-12-01 に足した）でも選んだ状態で始められる。
+
+  ■ 分野をチェックの枠で選ぶ（2026-12-01 開発者の決定。参考：過去問道場の「分野を指定して出題」）
+    前は <select> で「すべて」か「分野1つ」しか選べませんでした。定期テストの範囲は「第3章と第4章」のように
+    いくつかの章にまたがることが多いので、共通の部品 CheckTiles（packages/ui/src/CheckTiles.tsx）で、いくつでも選べるようにしました。
+    1つも選んでいないときは、出す問題がないので「開始する」を押せなくし、その理由を文で出します。
     2. 解いている（solving）
          「開始する」で、端末の中の記録から出す順番をすべて決め（packages/single-core の pickSingle）、
          問題文を SINGLE_BATCH 問ずつサーバー（getSingleQuestions）から受け取って、1問ずつ解く。
@@ -37,18 +43,19 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-import { FIELDS, LECTURES, type FieldId } from "@study-shiken/bio-core/fields";
+import { fieldName, FIELDS, LECTURES, type FieldId } from "@study-shiken/bio-core/fields";
 import type { GradedQuestion } from "@study-shiken/bio-core/grading";
 import { markNumbers } from "@study-shiken/bio-core/sets";
 import { markKey, type AnswerMap, type PublicQuestion } from "@study-shiken/bio-core/types";
 import { ORDER_NOTES, orderLabel, parseOrder, pickSingle, SINGLE_BATCH, SINGLE_ORDERS, type SingleOrder } from "@study-shiken/single-core/orders";
 import { summarizeSession, type CatalogItem } from "@study-shiken/single-core/stats";
+import { CheckTiles } from "@study-shiken/ui/CheckTiles";
 import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
 
 import { getSingleQuestions, gradeSingle } from "@/app/actions";
 import { BlockView } from "@/components/BlockView";
 import { PartView } from "@/components/ExamRunner";
-import { PartResult } from "@/components/ResultView";
+import { PartResult, QuestionClassify } from "@/components/ResultView";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
 import { groupLabel, singleStore } from "@/lib/single-record";
@@ -59,13 +66,36 @@ type Phase = "setup" | "solving" | "summary";
 /** この回に解いた1問の記録（結果の画面の一覧に出す） */
 type LogItem = { id: string; title: string; field: FieldId; correct: boolean; earned: number; max: number };
 
+/** すべての分野の番号（1〜6。FIELDS の順） */
+const ALL_FIELDS: FieldId[] = FIELDS.map((f) => f.id);
+
 /**
- * URL の ?field= を確かめて、分野の番号にする（知らない値は「すべての分野」）。
+ * URL の ?field= を確かめて、選んだ分野の番号の並びにする。
+ *   ?field=3   … 分野3だけ（前からある、1つを指定する形。今もそのまま読む）
+ *   ?field=1,3 … 分野1と3（2026-12-01 に足した、いくつかを指定する形。「,」で区切る）
+ *   なし・知らない値だけ … すべての分野
+ * URL はだれでも書き換えられるので、知っている番号（1〜6）だけを受け付けます。
+ * 並びは FIELDS の順にそろえ、同じ番号が2回あっても1つにします（filter で FIELDS の側から選ぶため）。
  *
- * @param raw URL の値
+ * @param raw URL の値（なければ null）
+ * @returns 選んだ分野の番号（1つ以上）
  */
-function parseField(raw: string | null): FieldId | null {
-  return FIELDS.find((f) => String(f.id) === raw)?.id ?? null;
+function parseFields(raw: string | null): FieldId[] {
+  const parts = (raw ?? "").split(",").map((x) => x.trim());
+  const picked = ALL_FIELDS.filter((id) => parts.includes(String(id)));
+  return picked.length > 0 ? picked : ALL_FIELDS;
+}
+
+/**
+ * 選んだ範囲の呼び名（解いている画面の上の帯と、結果の画面の「出題範囲：…」に出す）。
+ *
+ * @param fields 選んだ分野の番号
+ * @returns 「すべての分野」「分野3：ヒトの体の調節」「分野1・3（2つの分野：生物の特徴、ヒトの体の調節）」など
+ */
+function scopeLabel(fields: readonly FieldId[]): string {
+  if (fields.length === ALL_FIELDS.length) return groupLabel(null);
+  if (fields.length === 1) return groupLabel(fields[0]);
+  return `分野${fields.join("・")}（${fields.length}つの分野：${fields.map((f) => fieldName(f)).join("、")}）`;
 }
 
 /**
@@ -86,7 +116,7 @@ export function SingleView({ catalog }: { catalog: CatalogItem<FieldId>[] }) {
   const params = useSearchParams();
   const { attempts, ready } = singleStore.useAttempts();
   const [phase, setPhase] = useState<Phase>("setup");
-  const [field, setField] = useState<FieldId | null>(() => parseField(params.get("field"))); // 範囲（null ならすべて）
+  const [fields, setFields] = useState<FieldId[]>(() => parseFields(params.get("field"))); // 範囲（選んだ分野。空なら開始できない）
   const [order, setOrder] = useState<SingleOrder>(() => parseOrder(params.get("order"))); //   出し方
   const [queue, setQueue] = useState<string[]>([]); //             この回で出す問題の ID（出す順。「開始する」で決める）
   const [loaded, setLoaded] = useState<PublicQuestion[]>([]); //   サーバーから受け取った問題文（queue の先頭から順に）
@@ -131,15 +161,15 @@ export function SingleView({ catalog }: { catalog: CatalogItem<FieldId>[] }) {
     // URL（React の外の値）に合わせて状態を選び直す（上の説明の理由で、effect の中で行う）
     /* eslint-disable react-hooks/set-state-in-effect */
     setOrder(parseOrder(orderParam));
-    setField(parseField(fieldParam));
+    setFields(parseFields(fieldParam));
     setBusy(null);
     setError("");
     setPhase("setup");
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [orderParam, fieldParam]);
 
-  // はじめの画面に出す、範囲の問題の数の内訳（端末の記録から数える）
-  const counts = pickSingle(catalog, attempts, field, order).counts;
+  // はじめの画面に出す、範囲の問題の数の内訳（端末の記録から数える）。fields は配列なので、そのどれかに入る問題を数える
+  const counts = pickSingle(catalog, attempts, fields, order).counts;
 
   /**
    * queue の from 番めから、SINGLE_BATCH 問の問題文をサーバーから受け取る。
@@ -166,7 +196,8 @@ export function SingleView({ catalog }: { catalog: CatalogItem<FieldId>[] }) {
 
   /** この回を始める（「開始する」「同じ条件で続ける」）。出す順番は、今の端末の記録から決める */
   function start() {
-    const ids = pickSingle(catalog, singleStore.read(), field, order).ids;
+    if (fields.length === 0) return; // 範囲を1つも選んでいないときは始めない（ボタンも押せないが、Enter キーで送られたときのため）
+    const ids = pickSingle(catalog, singleStore.read(), fields, order).ids;
     setQueue(ids);
     setLoaded([]);
     setIndex(0);
@@ -210,25 +241,22 @@ export function SingleView({ catalog }: { catalog: CatalogItem<FieldId>[] }) {
             start();
           }}
         >
-          <div>
-            <label htmlFor="single-field" className="mb-1 block font-bold">
-              出題範囲（分野）
-            </label>
-            {/* w-full ＝ カードの幅に合わせる（375px の画面でもはみ出さない）。min-h-11 ＝ 指で押しやすい高さ（44px） */}
-            <select
-              id="single-field"
-              className="min-h-11 w-full rounded-md border border-line bg-white px-3"
-              value={field ?? ""}
-              onChange={(e) => setField(parseField(e.target.value))}
-            >
-              <option value="">すべての分野</option>
-              {FIELDS.map((f) => (
-                <option key={f.id} value={f.id}>
-                  {groupLabel(f.id)}
-                </option>
-              ))}
-            </select>
-          </div>
+          {/*
+            出題範囲（分野）のチェックの枠。各分野の横に、出してよい問題の数を出す（catalog から数える。端末の記録には関係ない）。
+            生物基礎の分野は授業資料の章と同じ番号なので、「第◯章」も小さく添えて、授業の範囲と照らし合わせやすくする。
+          */}
+          <CheckTiles
+            legend="出題範囲（分野）"
+            name="single-fields"
+            options={FIELDS.map((f) => ({
+              value: f.id,
+              label: `分野${f.id}：${f.name}`,
+              count: catalog.filter((c) => c.group === f.id).length,
+              note: `授業の第${f.id}章`,
+            }))}
+            selected={fields}
+            onChange={setFields}
+          />
 
           {/* fieldset と legend ＝ ラジオボタンのまとまりと、その見出し（読み上げソフトが「出し方」のまとまりだと分かる） */}
           <fieldset>
@@ -258,14 +286,21 @@ export function SingleView({ catalog }: { catalog: CatalogItem<FieldId>[] }) {
             </div>
           </fieldset>
 
-          {/* 記録を読み終えるまでは数を出さない（サーバーで作った最初の表示では、記録がまだ読めないため） */}
-          <p className="text-sm text-sub" data-testid="single-setup-counts">
-            {ready
-              ? `この範囲の問題 ${counts.total}問（まだ解いていない ${counts.unanswered}問・前に間違えた ${counts.wrong}問）`
-              : "この端末の記録を読んでいます…"}
+          {/*
+            記録を読み終えるまでは数を出さない（サーバーで作った最初の表示では、記録がまだ読めないため）。
+            分野を1つも選んでいないときは、数の代わりに「開始できない理由」を出す（ボタンを押せない理由が分かるように）。
+            aria-live="polite" ＝ 中身が変わったら、読み上げソフトが今の読み上げのあとに読む（チェックを変えるたびに数が変わるため）。
+          */}
+          <p className="text-sm text-sub" data-testid="single-setup-counts" aria-live="polite">
+            {fields.length === 0
+              ? "出題範囲の分野が1つも選ばれていません。分野を1つ以上選ぶと、開始できます。"
+              : ready
+                ? `この範囲の問題 ${counts.total}問（まだ解いていない ${counts.unanswered}問・前に間違えた ${counts.wrong}問）`
+                : "この端末の記録を読んでいます…"}
           </p>
 
-          <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={!ready}>
+          {/* 開始ボタンは大きく（size="lg"）。スマホでは親指で押しやすいよう幅いっぱいにする（max-sm:w-full） */}
+          <Button type="submit" size="lg" className="max-sm:w-full" disabled={!ready || fields.length === 0}>
             開始する
           </Button>
           <p className="text-sm text-sub">登録なしで解けます。解いた記録は、この端末（ブラウザ）の中にだけ残り、サーバーには送られません。</p>
@@ -284,7 +319,7 @@ export function SingleView({ catalog }: { catalog: CatalogItem<FieldId>[] }) {
             この回の結果
           </h2>
           <p className="mb-4 text-sm text-sub">
-            出題範囲：{groupLabel(field)}／出し方：{orderLabel(order)}
+            出題範囲：{scopeLabel(fields)}／出し方：{orderLabel(order)}
           </p>
           {sum.answered === 0 ? (
             <p data-testid="single-summary-empty">この回は、まだ1問も解いていません。</p>
@@ -406,7 +441,7 @@ export function SingleView({ catalog }: { catalog: CatalogItem<FieldId>[] }) {
           <div className="min-w-0 text-sm">
             <p className="break-words">
               <span className="text-sub">出題範囲：</span>
-              {groupLabel(field)}
+              {scopeLabel(fields)}
             </p>
             <p className="break-words">
               <span className="text-sub">出し方：</span>
@@ -506,6 +541,8 @@ export function SingleView({ catalog }: { catalog: CatalogItem<FieldId>[] }) {
                   次の問題へ
                 </Button>
               </div>
+              {/* 採点のあとは「分類」→（リード文）→ 小問ごとの「正解」「解説」の順に、見出しで区切って出す（ResultView.tsx の説明） */}
+              <QuestionClassify q={q} />
               {q.lead && <BlockView blocks={q.lead} />}
               {q.parts.map((p) => {
                 const g = graded.result.parts.find((x) => x.no === p.no);

@@ -48,6 +48,25 @@ test("トップ：公式の事実（出典と確認日）・回の一覧・よ�
   await expect(page.getByText(/出典（2026-11-29 に確認）/)).toBeVisible();
   await expect(page.getByRole("link", { name: /令和9年度大学入学者選抜に係る大学入学共通テスト実施要項/ })).toHaveAttribute("href", /dnc\.ac\.jp/);
   await expect(page.getByTestId("home-sets").getByRole("link").first()).toBeVisible();
+  // 出題の入口のタブ（2026-12-01）。はじめは「模擬試験」のパネルが見え、ほかのパネルは隠れている（HTML には入っている）
+  const entry = page.getByTestId("home-entry");
+  await expect(entry.getByRole("tab")).toHaveText(["模擬試験", "章別の練習", "1問ずつ"]);
+  await expect(entry.getByRole("tab", { name: "模擬試験" })).toHaveAttribute("aria-selected", "true");
+  await expect(entry.getByTestId("home-tab-mock-sets").getByRole("link").first()).toBeVisible();
+  await expect(entry.getByRole("link", { name: "模擬試験の一覧へ" })).toHaveAttribute("href", "/mock");
+  await expect(entry.getByRole("link", { name: "章別の練習の一覧へ" })).toBeHidden();
+  // 「章別の練習」を押すと、そのパネルに切り替わる。キーボードの → で「1問ずつ」へ移れる
+  await entry.getByRole("tab", { name: "章別の練習" }).click();
+  await expect(entry.getByRole("link", { name: "章別の練習の一覧へ" })).toHaveAttribute("href", "/practice");
+  // 章別の練習のパネルは、各章の第1回（回のある章の数だけ。どれも「第1回」）
+  const practiceLinks = entry.getByTestId("home-tab-practice-sets").getByRole("link");
+  expect(await practiceLinks.count()).toBeGreaterThan(1);
+  for (const link of await practiceLinks.all()) await expect(link).toContainText(/第\d章 .+ 第1回/);
+  await expect(entry.getByRole("link", { name: "模擬試験の一覧へ" })).toBeHidden();
+  await page.keyboard.press("ArrowRight");
+  await expect(entry.getByRole("tab", { name: "1問ずつ" })).toHaveAttribute("aria-selected", "true");
+  await expect(entry.getByRole("link", { name: "第3章 ヒトの体の調節を1問ずつ" })).toHaveAttribute("href", "/single?field=3");
+  await expect(entry.getByRole("link", { name: "1問ずつ解く" })).toHaveAttribute("href", "/single");
   await expect(page.getByRole("heading", { name: "よくある質問" })).toBeVisible();
   const footer = page.locator("footer");
   await expect(footer.getByTestId("portal-link")).toHaveAttribute("href", "https://study-shiken.com");

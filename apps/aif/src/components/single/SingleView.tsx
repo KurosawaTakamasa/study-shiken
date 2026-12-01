@@ -7,8 +7,11 @@
 
   ■ 流れ（3つの段階。状態 phase で切り替える）
     1. はじめ（setup）
-         出題範囲（すべての分野／分野1〜5）と、出し方（おすすめ順・ランダム・未解答だけ・間違えた問題だけ）を選び、
-         「開始する」を押す。開いただけでは問題を読み込まない（選ぶ前に読み込んでも、むだになるため）。
+         出題範囲（分野1〜5。チェックの枠でいくつでも選べる。2026-12-01）と、出し方（おすすめ順・ランダム・未解答だけ・
+         間違えた問題だけ）を選び、「開始する」を押す。問題を読み込むのは「開始する」を押してから。
+         ただし、各分野の問題数をチェックの枠の横に出すため、ログインしていれば、開いたときに一度だけ数を受け取る
+         （getAifSingle が返す domainCounts。分野ごとの数だけで、正解・解説は含まない）。
+         どの分野も選んでいないときは開始できない（理由を文で出す）。
          URL のクエリ ?order=wrong・?order=unanswered などで、最初に選んでおく出し方を指定できる（2026-11-30。
          マイページの「1問ずつの記録」のボタンから来たとき。packages/aif-core/src/single.ts の parseOrderQuery）。
     2. 解いている（solving）
@@ -39,15 +42,16 @@ import {
 } from "@study-shiken/aif-core/single";
 import type { GradedItem } from "@study-shiken/aif-core/grading";
 import { LABELS, type DomainId, type Label } from "@study-shiken/aif-core/types";
+import { CheckTiles } from "@study-shiken/ui/CheckTiles";
 import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
 import { useSearchParams } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
 import { fetchSingle, submitSingle, type SingleBatch } from "@/lib/aif-backend";
 import { useAuthStatus } from "@/lib/use-auth-status";
-import { ExplanationView } from "@/components/ExplanationView";
+import { AnswerSections } from "@/components/ExplanationView";
 
 /** 画面の段階（はじめ・解いている・終了） */
 type Phase = "setup" | "solving" | "summary";
@@ -60,14 +64,19 @@ const ORDER_NOTES: Record<SingleOrder, string> = {
   wrong: "最後に解いたときに間違えた問題だけを出します。復習に向いています。",
 };
 
+/** すべての分野の番号（はじめは全部にチェックを付けておく） */
+const ALL_DOMAINS: readonly DomainId[] = DOMAINS.map((d) => d.id);
+
 /**
  * 出題範囲を、画面に出す文字にする。
  *
- * @param domain 分野の番号（null ならすべての分野）
- * @returns 「すべての分野」や「分野2：GenAI の基礎」
+ * @param domains 選んだ分野の番号の一覧
+ * @returns 全部なら「すべての分野」、1つなら「分野2：GenAI の基礎」、いくつかなら「分野1・分野3」
  */
-function scopeText(domain: DomainId | null): string {
-  return domain === null ? "すべての分野" : `分野${domain}：${domainName(domain)}`;
+function scopeText(domains: readonly DomainId[]): string {
+  if (domains.length === ALL_DOMAINS.length) return "すべての分野";
+  if (domains.length === 1) return `分野${domains[0]}：${domainName(domains[0])}`;
+  return domains.map((d) => `分野${d}`).join("・");
 }
 
 /**
@@ -84,7 +93,10 @@ function orderText(order: SingleOrder): string {
 export function SingleView() {
   const status = useAuthStatus();
   const [phase, setPhase] = useState<Phase>("setup");
-  const [domain, setDomain] = useState<DomainId | null>(null); // 絞り込む分野（null ならすべて）
+  // 絞り込む分野の一覧（2026-12-01。チェックの枠でいくつでも選べる。はじめは全部）
+  const [domains, setDomains] = useState<DomainId[]>([...ALL_DOMAINS]);
+  // 分野ごとの問題の数（チェックの枠の横に出す。読めるまでは null で、数を出さない）
+  const [domainCounts, setDomainCounts] = useState<Record<DomainId, number> | null>(null);
   /*
     出し方の最初の値は、URL のクエリ（?order=wrong など）から決める（2026-11-30）。
     useSearchParams ＝ 今の URL のクエリを読む Next.js のフック。ビルドで HTML を作るときはクエリが分からないので、
@@ -117,13 +129,33 @@ export function SingleView() {
   */
   const loadSeq = useRef(0);
 
+  /*
+    分野ごとの問題の数を、ログインしていれば一度だけ受け取る（2026-12-01）。
+    getAifSingle を「すべての分野」で呼び、返り値のうち domainCounts（分野ごとの数）だけを使う
+    （一緒に届く問題文は使わない。正解・解説はもともと入っていない）。
+    数が読めなくても分野は選べるので、失敗したときは数を出さないだけにする。
+    cancelled ＝ 読み込みの途中でページを離れたときに、離れたあとの画面を書き換えないための印
+  */
+  useEffect(() => {
+    if (status !== "authenticated") return;
+    let cancelled = false;
+    fetchSingle(null)
+      .then((b) => {
+        if (!cancelled && b.domainCounts) setDomainCounts(b.domainCounts);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [status]);
+
   /**
    * サーバーから、問題のまとまりを受け取って画面に出す（開始したとき・まとまりを解き終えたとき）。
    *
-   * @param d 分野（null ならすべて）
+   * @param d 分野の番号の一覧
    * @param o 出し方
    */
-  async function load(d: DomainId | null, o: SingleOrder) {
+  async function load(d: readonly DomainId[], o: SingleOrder) {
     const seq = ++loadSeq.current;
     setBusy("load");
     setError("");
@@ -146,10 +178,10 @@ export function SingleView() {
   /**
    * この回を始める（「開始する」「同じ条件で続ける」）。回の記録 log は新しく始める。
    *
-   * @param d 分野（null ならすべて）
+   * @param d 分野の番号の一覧
    * @param o 出し方
    */
-  function start(d: DomainId | null, o: SingleOrder) {
+  function start(d: readonly DomainId[], o: SingleOrder) {
     setLog([]);
     setBatch(null);
     setPhase("solving");
@@ -198,28 +230,28 @@ export function SingleView() {
           className="space-y-6"
           onSubmit={(e) => {
             e.preventDefault();
-            start(domain, order);
+            if (domains.length > 0) start(domains, order);
           }}
         >
-          <div>
-            <label htmlFor="single-domain" className="mb-1 block font-bold">
-              出題範囲（分野）
-            </label>
-            {/* w-full ＝ カードの幅に合わせる（375px の画面でもはみ出さない）。min-h-11 ＝ 指で押しやすい高さ（44px） */}
-            <select
-              id="single-domain"
-              className="min-h-11 w-full rounded-md border border-line bg-white px-3"
-              value={domain ?? ""}
-              onChange={(e) => setDomain(e.target.value === "" ? null : (Number(e.target.value) as DomainId))}
-            >
-              <option value="">すべての分野</option>
-              {DOMAINS.map((d) => (
-                <option key={d.id} value={d.id}>
-                  分野{d.id}：{d.name}
-                </option>
-              ))}
-            </select>
-          </div>
+          {/*
+            出題範囲：分野をチェックの枠（共通の部品 CheckTiles）で、いくつでも選ぶ（2026-12-01 UI の見直し。
+            参考：過去問道場の「分野を選択」）。以前は「すべて」か1つの分野を選ぶ選択欄（select）でした。
+            「分野1と分野3だけ」のように、苦手な分野をまとめて練習できるようにするためです。
+            選んだ一覧は、サーバー（getAifSingle）でも1つずつ確かめます（parseDomainList）。
+          */}
+          <CheckTiles
+            name="domains"
+            legend="出題範囲（分野）"
+            options={DOMAINS.map((d) => ({
+              value: d.id,
+              label: d.name,
+              note: `分野${d.id}・本番の出題の割合 ${d.weight}%`,
+              // 数がまだ読めていないときは出さない（0問と出すと、問題がないように見えるため）
+              count: domainCounts ? domainCounts[d.id] : undefined,
+            }))}
+            selected={domains}
+            onChange={setDomains}
+          />
 
           {/* fieldset と legend ＝ ラジオボタンのまとまりと、その見出し（読み上げソフトが「出し方」のまとまりだと分かる） */}
           <fieldset>
@@ -250,9 +282,27 @@ export function SingleView() {
             </div>
           </fieldset>
 
-          <Button type="submit" size="lg" className="w-full sm:w-auto">
-            開始する
-          </Button>
+          <div>
+            {/*
+              開始ボタン。大きく（size="lg"）、スマホでは幅いっぱいにして押しやすくする。
+              どの分野も選んでいないときは押せなくし、その理由をすぐ下に文で出す（押せない理由が分からないと困るため）。
+              aria-describedby ＝ ボタンと理由の文を結びつけ、読み上げソフトがボタンを読むときに理由も読むようにする
+            */}
+            <Button
+              type="submit"
+              size="lg"
+              className="w-full sm:w-auto sm:min-w-60"
+              disabled={domains.length === 0}
+              aria-describedby={domains.length === 0 ? "single-start-reason" : undefined}
+            >
+              開始する
+            </Button>
+            {domains.length === 0 && (
+              <p id="single-start-reason" className="mt-2 text-sm font-bold text-ng" data-testid="single-start-reason">
+                分野を1つ以上選ぶと開始できます。
+              </p>
+            )}
+          </div>
         </form>
       </Card>
     );
@@ -268,7 +318,7 @@ export function SingleView() {
             この回の結果
           </h2>
           <p className="mb-4 text-sm text-sub">
-            出題範囲：{scopeText(domain)}／出し方：{orderText(order)}
+            出題範囲：{scopeText(domains)}／出し方：{orderText(order)}
           </p>
           {sum.answered === 0 ? (
             <p data-testid="single-summary-empty">この回は、まだ1問も解いていません。</p>
@@ -293,7 +343,7 @@ export function SingleView() {
             <p className="mt-4 text-sm text-sub">解いた記録は、1問ごとに保存しています。マイページの記録にも入っています。</p>
           )}
           <div className="mt-4 flex flex-wrap gap-3">
-            <Button onClick={() => start(domain, order)}>同じ条件で続ける</Button>
+            <Button onClick={() => start(domains, order)}>同じ条件で続ける</Button>
             <Button variant="secondary" onClick={backToSetup}>
               条件を変える
             </Button>
@@ -373,7 +423,7 @@ export function SingleView() {
       setGraded(null);
       window.scrollTo({ top: 0 });
     } else {
-      void load(domain, order);
+      void load(domains, order);
     }
   }
 
@@ -385,7 +435,7 @@ export function SingleView() {
           <div className="min-w-0 text-sm">
             <p className="break-words">
               <span className="text-sub">出題範囲：</span>
-              {scopeText(domain)}
+              {scopeText(domains)}
             </p>
             <p className="break-words">
               <span className="text-sub">出し方：</span>
@@ -412,7 +462,7 @@ export function SingleView() {
           <div className="mt-3 flex flex-wrap gap-3">
             {/* 読み込みに失敗したときは、もう一度読み込めるようにする */}
             {!q && (
-              <Button onClick={() => void load(domain, order)} disabled={busy !== null}>
+              <Button onClick={() => void load(domains, order)} disabled={busy !== null}>
                 もう一度読み込む
               </Button>
             )}
@@ -493,22 +543,23 @@ export function SingleView() {
               {busy === "submit" ? "採点しています…" : "解答する"}
             </Button>
           ) : (
-            <div className="mt-4 space-y-3 text-sm" data-testid="single-result">
-              <p className="text-base font-bold">
+            <div className="mt-4 space-y-4 text-sm" data-testid="single-result">
+              {/* 正誤をまず大きく出す（role="status" ＝ 出たときに、読み上げソフトが読んでくれる場所） */}
+              <p role="status" className="text-base font-bold">
                 <span className={graded.correct ? "text-ok" : "text-ng"}>{graded.correct ? "◯ 正解" : "× 不正解"}</span>
                 <span className="ml-3">正解：{graded.answer.join("・")}</span>
               </p>
-              <ExplanationView expl={graded.expl} />
-              {graded.choiceNotes.length > 0 && (
-                <ul className="list-disc space-y-1 pl-5">
-                  {graded.choiceNotes.map(([label, note]) => (
-                    <li key={label}>
-                      {label}：{note}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <Button onClick={next} disabled={busy !== null} className="max-sm:w-full">
+              {/* 「分類」「正解」「解説」の見出しで区切って出す（2026-12-01。ExplanationView.tsx の AnswerSections） */}
+              <AnswerSections
+                domainLabel={`分野${q.domain}：${domainName(q.domain)}`}
+                topic={q.topic}
+                answer={graded.answer}
+                selected={graded.selected}
+                correct={graded.correct}
+                expl={graded.expl}
+                choiceNotes={graded.choiceNotes}
+              />
+              <Button onClick={next} disabled={busy !== null} size="lg" className="max-sm:w-full">
                 次の問題へ
               </Button>
             </div>

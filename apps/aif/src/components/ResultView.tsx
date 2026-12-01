@@ -19,7 +19,7 @@ import { LABELS, type PublicQuestion } from "@study-shiken/aif-core/types";
 
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { ExplanationView } from "@/components/ExplanationView";
+import { AnswerSections } from "@/components/ExplanationView";
 
 /**
  * 結果画面。
@@ -189,22 +189,16 @@ export function ResultView({
                         );
                       })}
                     </ul>
-                    <p>
-                      <span className="font-bold">正解：</span>
-                      {item.answer.join("・")}
-                      <span className="ml-3 font-bold">あなたの解答：</span>
-                      {item.selected.length ? item.selected.join("・") : "未解答"}
-                    </p>
-                    <ExplanationView expl={item.expl} />
-                    {item.choiceNotes.length > 0 && (
-                      <ul className="list-disc space-y-1 pl-5">
-                        {item.choiceNotes.map(([label, note]) => (
-                          <li key={label}>
-                            {label}：{note}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+                    {/* 「分類」「正解」（あなたの答えの ◯×）「解説」の見出しで区切って出す（2026-12-01。ExplanationView.tsx の AnswerSections） */}
+                    <AnswerSections
+                      domainLabel={`分野${q.domain}：${domainName(q.domain)}`}
+                      topic={q.topic}
+                      answer={item.answer}
+                      selected={item.selected}
+                      correct={item.correct}
+                      expl={item.expl}
+                      choiceNotes={item.choiceNotes}
+                    />
                   </div>
                 </Card>
               </li>

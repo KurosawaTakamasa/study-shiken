@@ -291,6 +291,29 @@ describe("1問ずつのモード", () => {
     // 分野の指定が正しくなければ断る
     await expect(client.queries.getAifSingle({ domain: 9 }).then(unwrap)).rejects.toThrow(/分野/);
   });
+
+  /*
+    分野の一覧（domains。2026-12-01 UI の見直しで、分野をチェックでいくつでも選べるようにした）。
+    一覧の中身は、サーバー（parseDomainList）が1つずつ確かめる（CLAUDE.md の「絶対に守るルール」2）
+  */
+  it("分野の一覧で絞れ、分野ごとの問題の数（domainCounts）も返る。知らない番号・空の一覧は断る（2026-12-01）", async () => {
+    await loginAs(other);
+    const res = unwrap(await client.queries.getAifSingle({ domains: [2, 4] }));
+    const qs = res.questions as (Q & { domain: number })[];
+    expect(qs.length).toBeGreaterThan(0);
+    expect(qs.every((q) => q.domain === 2 || q.domain === 4)).toBe(true);
+    const domainCounts = res.domainCounts as Record<string, number>;
+    expect((res.counts as { total: number }).total).toBe(domainCounts["2"] + domainCounts["4"]);
+    expect(JSON.stringify(res)).not.toContain('"explanation"');
+
+    // 古い画面のための1つの番号（domain）も、今までどおり使える
+    const one = unwrap(await client.queries.getAifSingle({ domain: 3 }));
+    expect((one.counts as { total: number }).total).toBe(domainCounts["3"]);
+
+    await expect(client.queries.getAifSingle({ domains: [1, 9] }).then(unwrap)).rejects.toThrow(/分野/);
+    await expect(client.queries.getAifSingle({ domains: [] }).then(unwrap)).rejects.toThrow(/分野/);
+    await expect(client.queries.getAifSingle({ domains: [1, 1, 1, 1, 1, 1] }).then(unwrap)).rejects.toThrow(/分野/);
+  });
 });
 
 describe("マイページの1問ずつの記録（2026-11-30）", () => {

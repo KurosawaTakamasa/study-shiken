@@ -123,7 +123,16 @@ test("1問ずつ：分野を選んで開始し、解くとすぐに正解と解�
   // はじめの画面：開いただけでは問題を読み込まない（2026-11-29 に、開始ボタンで始める流れにした）
   await expect(page.getByTestId("single-setup")).toBeVisible();
   await expect(page.getByTestId("question")).toHaveCount(0);
-  await page.getByLabel("出題範囲（分野）").selectOption("5");
+  /*
+    分野はチェックの枠（2026-12-01。はじめは全部にチェック）。「すべて外す」と開始できず、理由が文で出る。
+    そのあと分野5だけにチェックを付けて始める
+  */
+  const domains = page.locator('[data-check-tiles="domains"]');
+  await expect(domains.getByText(/\d+問/).first()).toBeVisible(); // 各分野の問題数が出ている
+  await domains.getByRole("button", { name: "すべて外す" }).click();
+  await expect(page.getByRole("button", { name: "開始する" })).toBeDisabled();
+  await expect(page.getByTestId("single-start-reason")).toContainText("分野を1つ以上選ぶ");
+  await domains.getByRole("checkbox", { name: /分野5/ }).check();
   await page.getByRole("button", { name: "開始する" }).click();
 
   // 解いている画面：上の帯に条件と数が出る
@@ -134,6 +143,13 @@ test("1問ずつ：分野を選んで開始し、解くとすぐに正解と解�
   await answerCurrent(page);
   await page.getByRole("button", { name: "解答する" }).click();
   await expect(page.getByTestId("single-result")).toContainText(/正解：/);
+  // 答えたあとは「分類」「正解」「解説」の見出しで区切られている（2026-12-01）
+  const sections = page.getByTestId("answer-sections");
+  for (const name of ["分類", "正解", "解説"]) {
+    await expect(sections.getByRole("heading", { name, exact: true })).toBeVisible();
+  }
+  await expect(sections.locator('[data-expl-section="classification"]')).toContainText("分野5：");
+  await expect(sections.locator('[data-expl-section="answer"]')).toContainText(/あなたの答え：.+(◯ 正解|× 不正解)/);
   await expect(page.getByTestId("single-counts")).toContainText("この回で解いた数 1問");
   await page.getByRole("button", { name: "次の問題へ" }).click();
   await expect(page.getByTestId("single-result")).toHaveCount(0);

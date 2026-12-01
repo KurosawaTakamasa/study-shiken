@@ -2,6 +2,7 @@
   画面のスクリーンショットを撮る（目で見て確かめるため）。ふだんの E2E では動かさず、SHOTS_DIR を指定したときだけ動く。
   例：SHOTS_DIR=/tmp/bio-shots npx playwright test shots
   撮るもの：トップ・解答画面（グラフ・図・会話文）・結果と、用語（入口・章・用語・カード・クイズ）・記事を、1280px と 375px の幅で。
+  2026-12-01：トップのタブ（章別の練習・1問ずつのパネル）と、1問ずつ（はじめの画面・分野を選んだところ・採点のあと）も撮る。
 */
 import { expect, test } from "@playwright/test";
 
@@ -69,6 +70,40 @@ for (const [name, width] of [
       const og = await page.request.get("/words/atp/opengraph-image");
       const fs = await import("node:fs");
       if (name === "1280") fs.writeFileSync(`${DIR}/og-atp.png`, await og.body());
+    });
+
+    test(`タブと1問ずつのスクリーンショット ${name}px`, async ({ page }) => {
+      await page.goto("/");
+      const entry = page.getByTestId("home-entry");
+      await entry.getByRole("tab", { name: "章別の練習" }).click();
+      await entry.screenshot({ path: `${DIR}/${name}-top-tab-practice.png` });
+      await entry.getByRole("tab", { name: "1問ずつ" }).click();
+      await entry.screenshot({ path: `${DIR}/${name}-top-tab-single.png` });
+      await page.goto("/single");
+      await expect(page.getByTestId("single-setup-counts")).toContainText("この範囲の問題");
+      const startButton = page.getByRole("button", { name: "開始する" });
+      await expect(startButton).toBeEnabled();
+      /*
+        ボタンは、押せる・押せないが変わると、色の濃さを 0.15秒かけて変える（packages/ui の Button の transition）。
+        変わる途中で撮ると、押せるのに薄い色（押せない色）に見えてしまうので、濃さが変わり終わるのを待ってから撮る。
+      */
+      await expect.poll(() => startButton.evaluate((e) => getComputedStyle(e).opacity)).toBe("1");
+      await page.screenshot({ path: `${DIR}/${name}-single-setup.png`, fullPage: true });
+      await page.getByRole("button", { name: "すべて外す" }).click();
+      await expect(startButton).toBeDisabled();
+      await expect.poll(() => startButton.evaluate((e) => getComputedStyle(e).opacity)).not.toBe("1");
+      await page.waitForTimeout(300); // 薄い色に変わり終わるまで（0.15秒）待つ
+      await page.screenshot({ path: `${DIR}/${name}-single-setup-none.png`, fullPage: true });
+      await page.goto("/single?field=1,3");
+      await expect(page.getByTestId("single-setup-counts")).toContainText("この範囲の問題");
+      await page.getByRole("button", { name: "開始する" }).click();
+      await expect(page.getByTestId("question")).toBeVisible();
+      await page.screenshot({ path: `${DIR}/${name}-single-solving.png`, fullPage: true });
+      const rows = page.getByTestId("question").getByTestId("mark-row");
+      for (let r = 0; r < (await rows.count()); r++) await rows.nth(r).getByRole("button").first().click();
+      await page.getByRole("button", { name: "解答する" }).click();
+      await expect(page.getByTestId("single-explanation")).toBeVisible();
+      await page.screenshot({ path: `${DIR}/${name}-single-graded.png`, fullPage: true });
     });
   });
 }
