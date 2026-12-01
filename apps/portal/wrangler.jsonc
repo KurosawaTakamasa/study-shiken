@@ -5,6 +5,8 @@
     assets … 画像・CSS などの、そのまま配るファイル（OpenNext が .open-next/assets に集める）
     compatibility_flags の nodejs_compat … Node.js の標準の機能（Buffer など）を Workers の中で使えるようにする指定。Next.js に必要
     services の WORKER_SELF_REFERENCE … Worker が自分自身を呼ぶための口（OpenNext のキャッシュの再検証で使う）
+    services の API … API の Worker（apps/api。study-shiken-api）を呼ぶ口（Service Binding ＝ Worker どうしを、
+                       インターネットを通さずに直接つなぐしくみ）。CF-2 で足し、画面からの呼び出しは CF-6 でこれに替える
 */
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
@@ -15,6 +17,9 @@
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   // "use cache" の結果をしまう R2 の入れ物（手元では wrangler が自動で仮のものを作る。本番用は CF-8 で作る）
   "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "study-shiken-portal-cache" }],
-  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "study-shiken-portal" }],
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "study-shiken-portal" },
+    { "binding": "API", "service": "study-shiken-api" }
+  ],
   "observability": { "enabled": true }
 }

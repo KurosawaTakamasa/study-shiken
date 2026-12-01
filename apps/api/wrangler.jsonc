@@ -1,0 +1,34 @@
+/*
+  API の Worker（study-shiken-api）の設定（Cloudflare 移行の CF-2。docs/spec/14-cloudflare-migration.md）。
+  今の AppSync ＋ Lambda の代わりに、この Worker 1つがすべての試験の API を受け持ちます。
+
+    main               … Worker の入口のプログラム（src/index.ts。wrangler が1つのファイルにまとめてから送る）
+    nodejs_compat      … Node.js の標準の機能（node:crypto の randomUUID など）を Workers の中で使えるようにする指定。
+                         今の Lambda から持ってくる処理（shared/・packages/*-core）がそのまま動くように付けます
+    d1_databases       … D1（Cloudflare の SQLite のデータベース）をつなぐ指定。プログラムからは env.DB で使う。
+                         migrations_dir の SQL ファイル（表の作り方）を、wrangler d1 migrations apply で順に流す
+    workers_dev: false … インターネットから直接呼べる URL（*.workers.dev）を作らない指定。
+                         この API は、画面の Worker から Service Binding（Worker どうしを、インターネットを
+                         通さずに直接つなぐしくみ）でだけ呼ばれます。外に口がなければ、知らない人が
+                         API を直接たたいて回数の制限などをすり抜ける、ということもできません。
+
+  database_id は、手元（wrangler dev・テスト）では使われないので仮の値です。
+  本番用・dev 用の D1 は CF-8 で作り、そのときに本物の ID に替えます（ID は秘密ではありません）。
+*/
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "study-shiken-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "study-shiken",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": { "enabled": true }
+}

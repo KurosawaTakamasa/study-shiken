@@ -165,3 +165,23 @@
 | Cache Components | ページは表示されるが、記事などで React #419（流し込む部分をブラウザ側で作り直す）が出る。OpenNext の未解決の課題 #1369・直す作業 #1318（未取り込み） | **当面は使い続ける**（表示も動きも正しい）。ディスクの処理を直したあとに、残る #419 を確かめる。困る画面があれば、Cache Components を切る（`"use cache"` は全体で3か所だけなので、切る手間は小さい） |
 | proxy.ts | 「Node.js のミドルウェアは試験的な対応」と注意が出る。E2E では動いている | 様子を見る |
 | プログラムの大きさ | 基本情報 4.1MB・入口 2.4MB（圧縮後。有料プランの上限は 10MB） | 問題なし |
+
+---
+
+## 11. CF-2（データベースと API の土台）の結果（2026-12-02。ブランチ cloudflare）
+
+作ったもの：`apps/api`（npm workspaces の名前は `api`。Worker の名前は `study-shiken-api`）。
+
+| 項目 | 決めたこと・結果 |
+| --- | --- |
+| 表（D1） | `apps/api/migrations/0001_init.sql`。今のモデルから **16の表**（基本情報3・設定と連続日数と日記3・報告と評価とシェアと SNS 4・AWS AI 3・CLF と SAA 3）。表と項目の名前は今のモデルと同じ（CF-9 で名前を読みかえずに移せる）。真偽値は 0・1、JSON は TEXT（`json_valid` で確かめる）、決まった値は CHECK、1人1日・1人1問は UNIQUE。`wrangler d1 migrations apply --local` で 33の命令が通った |
+| 写さなかったモデル | **Question・QuestionKey・ExamSet**：基本情報の問題も、AWS AI・CLF・SAA と同じく API の Worker に同梱する（CF-4）。**Entitlement・ProcessedStripeEvent・PassPurchase**：有料のころの表で今は使っていない（D8）。利用者の表は CF-3 で Better Auth の表として足す |
+| API の形 | Hono。**`POST /v1/<操作の名前>`**（引数も結果も JSON）。操作の名前は今の AppSync と同じにして、CF-6 で画面の呼び出しを1対1で置きかえる。`GET /health` は動作の確認だけ |
+| 外からの口 | `workers_dev: false`。インターネットからは直接呼べず、画面の Worker から **Service Binding（`env.API`）でだけ**呼ぶ。入口・基本情報の wrangler.jsonc に `API` のつなぎ目を足した。手元で2つの Worker を同時に動かし、つなぎ目越しに呼べることを確かめた |
+| ログインの確認 | どのリクエストでも最初に「呼んだ人」を割り出し（`identify`）、ログインが必要な操作は `userIdOf(c)` で ID を取り出す（ログインしていなければ 401）。本人の ID はこれでしか取れない。割り出す関数は `createApp` に渡す形で、本番は今は「だれもログインしていない扱い」（CF-3 で Better Auth に替える）、テストは見出し `x-test-user` を使う（テストのファイルの中だけ） |
+| エラー | 画面に見せてよいもの（入力の誤り・401 など）は `ApiError` で文言を返す。それ以外は中身（SQL・表の名前）を返さず 500。shared の確かめる関数（parseExamDate など）が投げた文言は `userInput()` で 400 に直す |
+| 共通のロジック | `apps/fe/shared/` と `packages/*-core` を、今の Lambda と同じく相対の import でそのまま使う（wrangler がまとめる。まとめた大きさは 68KB・圧縮後 18KB） |
+| 見本として移した操作 | `getMySettings`・`updateMySettings`・`updateFontScale`（設定）と、連続学習日数の読み書き（`src/lib/streak.ts`。DynamoDB の条件つき書き込みを、`INSERT … ON CONFLICT DO UPDATE … WHERE` と変わった行の数で置きかえた） |
+| 結合テスト | `cd apps/api && npm run test`。wrangler の `getPlatformProxy` で手元に本物の D1（SQLite）を作り、migrations を流してから API を呼ぶ。**24件が通った（約2秒。AWS の sandbox が要らない）**。Workers 用の Vitest の拡張（`@cloudflare/vitest-pool-workers`）は Vitest 4 までの対応で、このリポジトリの Vitest 5 では使えないため、この形にした |
+
+このあと：CF-3（Better Auth・初回ログインでの Cognito からの移行）。そのあと、CF-4・CF-5 の操作の移し替えを、この見本（`src/routes/settings.ts`・`tests/settings.test.ts`）の形で手分けして進める。

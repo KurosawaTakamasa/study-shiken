@@ -1035,3 +1035,10 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] 回を組んだ（clf：模擬試験3回＋練習30回、saa：模擬試験3回＋練習30回）。apps/*/content/sets と _lib/{clf,saa}-pool.json
 - [x] 型・lint・単体テスト（fe 983件・cert-core 73件）・ビルドが通る
 - [ ] **AWS には出していない（sandbox の結合テストも未実施）**。2026-12-02 開発者の決定で、アプリ全体を Cloudflare へ移すことになったため、コミットだけで止めた。移行の計画は docs/spec/14-cloudflare-migration.md
+
+## Cloudflare への移行（2026-12-02〜。docs/spec/14-cloudflare-migration.md。ブランチ cloudflare）
+- [x] CF-0 計画書と、開発者の答え（Q1〜Q5）
+- [x] CF-1 試作：入口と基本情報を OpenNext で Workers の形に。入口 E2E 30件すべて、基本情報 216件が通る（残り15件はディスクを読む処理。CF-6 で直す）。計画書の10章
+- [x] CF-2 データベースと API の土台：`apps/api`（Hono・D1・`POST /v1/<操作>`・外から直接呼べない・Service Binding）、16の表の migrations、見本の操作（設定）と連続学習日数、手元の D1 での結合テスト 24件が通る。計画書の11章
+- [ ] CF-3 認証（Better Auth・初回ログインでの Cognito からの移行）
+- [ ] CF-4〜CF-11

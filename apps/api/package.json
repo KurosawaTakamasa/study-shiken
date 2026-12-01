@@ -1,0 +1,20 @@
+{
+  "name": "api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "スタディしけんの API（Cloudflare Workers ＋ D1）。今の AppSync ＋ Lambda ＋ DynamoDB の置きかえ（docs/spec/14-cloudflare-migration.md の CF-2〜）。画面の Worker からだけ、Service Binding で呼ばれる",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local"
+  },
+  "dependencies": {
+    "hono": "^4.13.23"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "wrangler": "^4.170.0"
+  }
+}
