@@ -79,3 +79,6 @@ __pycache__/
 .open-next/
 .wrangler/
 .dev.vars*
+
+# cf（Cloudflare の新しいコマンド）が作る組み立ての結果と、手元の D1 などの状態
+.cloudflare/

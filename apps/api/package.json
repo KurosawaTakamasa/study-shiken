@@ -5,10 +5,10 @@
   "description": "スタディしけんの API（Cloudflare Workers ＋ D1）。今の AppSync ＋ Lambda ＋ DynamoDB の置きかえ（docs/spec/14-cloudflare-migration.md の CF-2〜）。画面の Worker からだけ、Service Binding で呼ばれる",
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "cf dev",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
-    "db:migrate:local": "wrangler d1 migrations apply DB --local"
+    "db:migrate:local": "cf d1 migrations apply 00000000-0000-4000-8000-000000000001 --local"
   },
   "dependencies": {
     "aws4fetch": "^1.0.20",
@@ -16,7 +16,10 @@
     "hono": "^4.13.23"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0-rc.8",
     "@cloudflare/workers-types": "^5.20261129.1",
-    "wrangler": "^4.170.0"
+    "cf": "^1.0.0-rc.7",
+    "miniflare": "^5.20261129.0-beta",
+    "vite": "^8.4.0"
   }
 }

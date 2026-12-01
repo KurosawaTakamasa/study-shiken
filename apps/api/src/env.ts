@@ -4,7 +4,7 @@
   ================================================================
   Workers では、データベースや秘密の値は、プログラムの中の変数（import）ではなく、
   リクエストのたびに渡される env（環境）から使います。env.DB のように書きます。
-  何が入るかは wrangler.jsonc に書いた設定で決まります（d1_databases の binding: "DB" → env.DB）。
+  何が入るかは cloudflare.config.ts に書いた設定で決まります（env の DB: bindings.d1(…) → env.DB）。
 
   AppEnv は、Hono（この API で使う小さな Web の枠組み）に「env と、途中で覚えておく値の型」を教えるための型です。
     Bindings … env の中身
@@ -15,8 +15,8 @@
 import type { User } from "./lib/auth";
 
 /**
- * wrangler.jsonc でつないだもの（D1 など）と、設定の値（vars）・秘密の値（secret）。
- * 秘密の値は wrangler secret put で入れる（コードにもログにも書かない）。手元の開発では .dev.vars（Git に入れない）に書く。
+ * cloudflare.config.ts でつないだもの（D1 など）と、設定の値（text）・秘密の値（secret）。
+ * 秘密の値は cf workers secrets update で入れる（コードにもログにも書かない）。手元の開発では .dev.vars（Git に入れない）に書く。
  */
 export type Bindings = {
   DB: D1Database;

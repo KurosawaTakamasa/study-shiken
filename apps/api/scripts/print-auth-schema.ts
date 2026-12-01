@@ -9,21 +9,22 @@
   画面に出すだけで、どこにも書きこみません。
 */
 
-import { join } from "node:path";
-
 import { getMigrations } from "better-auth/db/migration";
-import { getPlatformProxy } from "wrangler";
+import { convertV4MiniflareOptions, Miniflare } from "miniflare";
 
 import { createAuth } from "../src/auth";
 import type { Bindings } from "../src/env";
 import { logMailer } from "../src/lib/mail";
 
-const proxy = await getPlatformProxy<Bindings>({
-  configPath: join(import.meta.dirname, "..", "wrangler.jsonc"),
-  persist: false,
-});
+const mf = new Miniflare(
+  convertV4MiniflareOptions({
+    modules: true,
+    script: "export default { fetch() { return new Response('') } }",
+    d1Databases: { DB: "schema" },
+  }),
+);
 const env: Bindings = {
-  ...proxy.env,
+  DB: (await mf.getD1Database("DB")) as unknown as D1Database,
   BETTER_AUTH_SECRET: "print-schema-only-0123456789abcdef",
   AUTH_BASE_URL: "http://localhost:8787",
   TRUSTED_ORIGINS: "http://localhost:8787",
@@ -32,4 +33,4 @@ const env: Bindings = {
 const auth = createAuth(env, { mailer: () => logMailer, legacy: () => null });
 const { compileMigrations } = await getMigrations(auth.options);
 console.log(await compileMigrations());
-await proxy.dispose();
+await mf.dispose();

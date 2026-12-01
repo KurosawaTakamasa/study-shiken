@@ -1,12 +1,9 @@
-# 手元の開発（wrangler dev）で使う値の見本です（Cloudflare 移行の CF-3）。
+# 手元の開発（cf dev）で使う秘密の値の見本です（Cloudflare 移行の CF-3）。
 # このファイルを .dev.vars という名前で写して使います（.dev.vars は Git に入れません）。
-# wrangler.jsonc の vars（本番の値）より、.dev.vars の値が優先されます。
+# 秘密ではない値（URL・メールの送り方など）は、cloudflare.config.ts が手元（development のモード）の値に切りかえます。
 
 # ログインの印の署名に使う鍵。手元用なので、でたらめな文字列なら何でもよい（本番の値は使わない）
 BETTER_AUTH_SECRET=local-dev-only-change-me-0123456789abcdef
-AUTH_BASE_URL=http://localhost:8787
-TRUSTED_ORIGINS=http://localhost:3000,http://localhost:3001,http://localhost:3002,http://localhost:3003,http://localhost:3004,http://localhost:3005,http://localhost:3006
-# 手元では cookie を共有する範囲を決めない（localhost のまま）
-COOKIE_DOMAIN=
-# メールを送らずに、確認コードを wrangler dev のログに出す（手元だけ）
-MAIL_MODE=log
+# 手元ではメールを送らない（MAIL_MODE=log）ので、SES の鍵は空のままでよい
+SES_ACCESS_KEY_ID=
+SES_SECRET_ACCESS_KEY=

@@ -1042,4 +1042,5 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] CF-2 データベースと API の土台：`apps/api`（Hono・D1・`POST /v1/<操作>`・外から直接呼べない・Service Binding）、16の表の migrations、見本の操作（設定）と連続学習日数、手元の D1 での結合テスト 24件が通る。計画書の11章
 - [x] CF-3 認証：Better Auth（登録・6けたの確認コード・ログイン・ログアウト・パスワードの再設定と変更・メールアドレスの変更・退会・管理者）、パスワードの決まりは Cognito と同じ、回数の制限・ほかのサイトからの要求を断る。初回ログインで Cognito から移す（Cognito の設定は変えずに、API の側で SRP を組む。Amplify と答え合わせ済み）。結合テスト 56件、手元の Workers でも通し確認。計画書の12章
   - 残り：本物の Cognito での SRP の確かめ（CF-8・9 で開発者の利用者で）、SES の鍵（CF-7。IAM なので確認を取る）、画面（CF-6）
+- [x] コマンドを cf に（開発者の指示）：API は cloudflare.config.ts・Vite の拡張で組み立て、wrangler.jsonc を消した。手元と本番の値は mode で切りかえ。テストは Miniflare。cf dev で通し確認、cf deploy --dry-run で本番の値を確認。画面の Worker（OpenNext）は当面 wrangler.jsonc のまま。計画書の13章
 - [ ] CF-4〜CF-11

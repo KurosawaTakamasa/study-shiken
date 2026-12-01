@@ -9,7 +9,7 @@
     Mailer は「メールを1通送る関数」の型です。どれを使うかは env.MAIL_MODE で決めます（src/auth/index.ts）。
       ses     … 本番・dev。SES の API（v2 の SendEmail）を、AWS の署名（SigV4）を付けて fetch で呼ぶ。
                 署名の計算は aws4fetch（Workers で動く、小さな AWS の署名の道具）に任せる
-      log     … 手元の開発（wrangler dev）だけ。送らずに、Worker のログに件名と宛先と本文を出す
+      log     … 手元の開発（cf dev）だけ。送らずに、Worker のログに件名と宛先と本文を出す
                 （手元で確認コードを見て、登録の流れを試すため。本番・dev では使わない）
     テストでは、送ったメールを配列にためる Mailer を渡して、届いたコードを読みます。
 

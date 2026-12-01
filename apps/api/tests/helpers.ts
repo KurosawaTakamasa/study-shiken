@@ -7,10 +7,10 @@
   D1 は手元で本物と同じものが動くので、ネットにつながずに数秒で流せます。
 
   ■ しくみ
-    - wrangler の getPlatformProxy … wrangler.jsonc の設定どおりの env（env.DB など）を、手元の Node.js の中に作る機能。
-      D1 は Miniflare（Cloudflare の手元用の再現の道具）が動かす本物の SQLite です。
-      persist: false で、ファイルに残さない（テストのたびに空の DB から始める）
-    - migrations/ の SQL を、番号の順に流して表を作る（本番で wrangler d1 migrations apply が流すのと同じファイル）
+    - Miniflare（Cloudflare の手元用の再現の道具。cf dev の中でも使われている）で、D1 を手元の Node.js の中に作る。
+      本物と同じ SQLite で、ファイルに残さない（テストのたびに空の DB から始める）。
+      設定の値（AUTH_BASE_URL など）は、テスト用の値をここで渡す（本番の値は cloudflare.config.ts）
+    - migrations/ の SQL を、番号の順に流して表を作る（本番で cf d1 migrations apply が流すのと同じファイル）
     - メールは送らずに mails の配列にためる（届いた確認コードを、テストで読むため）
     - 呼んだ人の割り出し方は2通り：
         testUsers: true（ふだん）… 見出し x-test-user の値を「呼んだ人の ID」とみなす。記録の操作のテストを短く書くため。
@@ -22,7 +22,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { getPlatformProxy } from "wrangler";
+import { convertV4MiniflareOptions, Miniflare } from "miniflare";
 
 import { createApp } from "../src/app";
 import type { Bindings } from "../src/env";
@@ -70,12 +70,17 @@ async function applyMigrations(db: D1Database): Promise<void> {
  * @returns call … 操作を呼ぶ関数、auth … ログインの入口を呼ぶ関数、db … 表を直接確かめるための D1、mails … 送ったメール
  */
 export async function setupApi(options: { testUsers?: boolean; legacy?: LegacyVerifier } = {}) {
-  const proxy = await getPlatformProxy<Bindings>({
-    configPath: join(API_DIR, "wrangler.jsonc"),
-    persist: false,
-  });
+  // D1 を1つ持つだけの、空の Worker を手元で動かす（API そのものは、下の createApp で Node.js の中で動かす）
+  // convertV4MiniflareOptions ＝ Miniflare 4 までの短い書き方の設定を、5 の形に直す関数
+  const mf = new Miniflare(
+    convertV4MiniflareOptions({
+      modules: true,
+      script: "export default { fetch() { return new Response('') } }",
+      d1Databases: { DB: "test" },
+    }),
+  );
   const env: Bindings = {
-    ...proxy.env,
+    DB: (await mf.getD1Database("DB")) as unknown as D1Database,
     BETTER_AUTH_SECRET: "test-only-secret-0123456789abcdef0123456789",
     AUTH_BASE_URL: "http://localhost:8787",
     TRUSTED_ORIGINS: TEST_ORIGIN,
@@ -161,5 +166,5 @@ export async function setupApi(options: { testUsers?: boolean; legacy?: LegacyVe
     return code;
   }
 
-  return { app, env, db: env.DB, call, auth, mails, lastOtp, dispose: () => proxy.dispose() };
+  return { app, env, db: env.DB, call, auth, mails, lastOtp, dispose: () => mf.dispose() };
 }

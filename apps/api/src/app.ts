@@ -84,6 +84,8 @@ export function createApp(deps: AppDeps) {
     if (err instanceof ApiError) return c.json({ error: err.message }, err.status);
     // 思いがけないエラー：中身（SQL・表の名前など）は返さず、ログにも名前だけを残す（利用者の情報を書かない）
     console.error("API で思いがけないエラーが起きました", err.name);
+    // 手元の開発（MAIL_MODE=log。.dev.vars にだけ書く）のときだけ、原因を探せるように中身もログに出す
+    if (c.env.MAIL_MODE === "log") console.error(err);
     return c.json({ error: "サーバーで問題が起きました。時間をおいてもう一度お試しください" }, 500);
   });
 

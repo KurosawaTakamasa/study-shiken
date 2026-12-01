@@ -211,3 +211,19 @@
 - **本物の Cognito での SRP の確かめ**：パスワードを知っている本物の利用者が要る。dev の環境（CF-8・CF-9）で、開発者の利用者で1回ログインして確かめる
 - **SES の鍵**：SES で送るだけの権限の IAM の利用者と鍵を作る（IAM の変更なので、CF-7 で確認を取ってから）
 - 画面（ログイン・登録・パスワードの再設定・アカウントの設定）を Amplify の部品から、この API を呼ぶ形に作り直す（CF-6）
+
+---
+
+## 13. コマンドは cf に（2026-12-02 開発者の指示）
+
+> 開発者の指示（2026-12-02）：「なおコマンドは今後 wrangler ではなく cf で」。
+
+| 項目 | 決めたこと・結果 |
+| --- | --- |
+| API（apps/api） | `cf migrate` で **wrangler.jsonc を cloudflare.config.ts に移し、wrangler.jsonc は消した**。組み立ては Cloudflare の Vite の拡張（`@cloudflare/vite-plugin` 2.0 rc・`vite.config.ts`）。cf 1.0.0-rc.7 は、wrangler で組み立てる方式だと API のフォルダの node_modules しか探さず、このリポジトリ（道具を一番上にまとめて入れる npm workspaces）では wrangler を見つけられないため |
+| 手元と本番の値 | `cloudflare.config.ts` の `defineConfig(({ mode }) => …)` で切りかえる。`cf dev` は development（localhost・メールはログに出す）、`cf deploy` は production。`.dev.vars` には秘密の値（`BETTER_AUTH_SECRET` など）だけを書く（cf は .dev.vars で秘密ではない値を上書きしないため） |
+| よく使うコマンド | 手元で動かす `cd apps/api && npm run dev`（＝ `cf dev`）。手元の表を作る `npm run db:migrate:local`（＝ `cf d1 migrations apply <手元の仮の ID> --local`。cf は D1 の名前ではなく ID を求める）。出すときの下見 `cf deploy --dry-run`。秘密の値を入れる `cf workers secrets update <名前> --worker study-shiken-api`（開発者の手作業） |
+| テスト | wrangler の getPlatformProxy（wrangler.jsonc を読む）をやめ、Miniflare で D1 を作る形にした。56件が通る |
+| 確かめたこと | `cf dev` で 登録 → 確認コード → ログイン → 設定の保存 が通る。`cf deploy --dry-run` で本番の値（`https://study-shiken.com`・`MAIL_MODE=ses` など）になっていることを確かめた（まとめた Worker は 1.7MB・圧縮後 376KB） |
+| 画面の Worker（portal・fe など） | **当面は wrangler.jsonc のまま**。OpenNext（Next.js を Workers で動かす道具）が中で wrangler を使い、wrangler.jsonc を読むため。cf で扱えるかは、CF-6・CF-8 で OpenNext の対応を確かめてから決める |
+| 手元の D1 の ID | cloudflare.config.ts に手元だけの仮の ID を書いている。本番用・dev 用の D1 を作る CF-8 で本物の ID に替える |
