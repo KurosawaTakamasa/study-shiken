@@ -88,9 +88,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <span className="text-xs">{SITE_NAME}</span>
               <span className="font-bold">{APP_NAME}</span>
             </Link>
-            <nav aria-label="メニュー" className="flex flex-wrap gap-x-4 text-[15px] font-bold">
+            {/*
+              スマホの幅では、メニューを1行にして、入りきらない分は横に動かして見る（2026-12-01 UI の見直し）。
+              折り返すと「記録」だけが2行めに残り、ヘッダーが高くなって落ち着かないため。
+              -mx-4 と px-4 ＝ 画面の端までスクロールできるようにしつつ、最初の文字の位置は見出しとそろえる。
+              mask-image ＝ 右の端を少しずつ透明にして、「まだ右に続きがある」ことを伝える（pr-10 で、最後の項目は透明の外まで動かせる）。
+              [scrollbar-width:none] ＝ スクロールバーを隠す（指で横に動かせば分かるので、帯が出ないほうがすっきりする）。
+              PC の幅（sm 以上）では、今までどおり横に並べる。
+            */}
+            <nav
+              aria-label="メニュー"
+              className="-mx-4 flex w-[calc(100%+2rem)] gap-x-5 overflow-x-auto px-4 pr-10 text-[15px] font-bold whitespace-nowrap [mask-image:linear-gradient(to_right,black_85%,transparent)] [scrollbar-width:none] sm:mx-0 sm:[mask-image:none] sm:w-auto sm:flex-wrap sm:gap-x-4 sm:overflow-visible sm:px-0 sm:pr-0"
+            >
               {NAV.map((n) => (
-                <Link key={n.href} href={n.href} className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-3 focus-visible:outline-white">
+                <Link key={n.href} href={n.href} className="inline-flex min-h-11 shrink-0 items-center opacity-90 hover:underline hover:opacity-100 focus-visible:outline-3 focus-visible:outline-white">
                   {n.label}
                 </Link>
               ))}

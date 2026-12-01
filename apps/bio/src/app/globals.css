@@ -18,6 +18,8 @@
   中身と理由は packages/ui/src/jp-wrap.css に書いています（2026-11-30。iPhone の Safari でも効くように作り直した）。
 */
 @import "../../../../packages/ui/src/jp-wrap.css";
+/* 5つのアプリで共通の、文字の描き方・見出しの字間などの仕上げ（packages/ui/src/polish.css。2026-12-01） */
+@import "../../../../packages/ui/src/polish.css";
 /*
   共通の部品（packages/ui）の中のクラス名も、Tailwind に探させる（MX-4）。
   Tailwind はこのアプリのフォルダの中を自動で探すが、アプリの外（リポジトリの packages/）は探さないため。
@@ -28,7 +30,7 @@
   --color-navy: #1f3a68; /*   見出し・ボタンなどの基本の色 */
   --color-navy2: #2c4f8a; /*  基本の色の、少し明るい色（ボタンにマウスを乗せたときなど） */
   --color-line: #c9d1dc; /*   枠線 */
-  --color-bg: #eef1f5; /*     画面の背景 */
+  --color-bg: #f3f5f8; /*     画面の背景（2026-12-01 に #eef1f5 から少し明るくした。すっきり見せるため） */
   --color-paper: #ffffff; /*  問題用紙の背景 */
   --color-ink: #1a1a1a; /*    文字 */
   --color-sub: #5b6470; /*    補足の文字 */

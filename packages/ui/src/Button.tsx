@@ -27,9 +27,13 @@ export type ButtonSize = "md" | "lg";
 
 /** 見た目ごとのクラス */
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
-  primary: "bg-navy text-white hover:bg-navy2 border-2 border-navy",
-  secondary: "bg-white text-navy border-2 border-line hover:border-navy",
-  danger: "bg-white text-ng border-2 border-ng/60 hover:border-ng",
+  /*
+    2026-12-01（UI の見直し）：枠を 2px から 1px にして軽くし、primary には紺の薄い影を付けて「押せる」ことを示す。
+    secondary の枠は、背景（灰色）の上でも形が分かるよう、薄い灰色ではなく紺を薄くした色にする。
+  */
+  primary: "bg-navy text-white hover:bg-navy2 border border-navy shadow-sm shadow-navy/25 hover:shadow-md hover:shadow-navy/25",
+  secondary: "bg-white text-navy border border-navy/30 shadow-sm shadow-navy/5 hover:border-navy/70 hover:bg-[#f7f9fc]",
+  danger: "bg-white text-ng border border-ng/50 hover:border-ng hover:bg-red-50/40",
 };
 
 /** 大きさごとのクラス（押しやすいよう、高さは 44px 以上にする） */
@@ -47,7 +51,12 @@ const SIZE_CLASS: Record<ButtonSize, string> = {
  */
 export function buttonClass(variant: ButtonVariant = "primary", size: ButtonSize = "md", extra = ""): string {
   return [
-    "inline-flex items-center justify-center gap-2 rounded-md font-bold transition-colors",
+    // rounded-lg ＝ 角を少し大きめに丸める。transition ＝ 色・影・位置の変化をなめらかにする（2026-12-01）
+    "inline-flex items-center justify-center gap-2 rounded-lg font-bold tracking-wide transition duration-150",
+    // active ＝ 押しているあいだ。1px 下げて、押した手ごたえを出す（disabled のときは動かさない）
+    "enabled:active:translate-y-px",
+    // leading-normal ＝ 行間 1.5。リンクのボタン（<a>）も <button> と同じ高さにする（polish.css で本文の行間を 1.8 にしたため）
+    "leading-normal",
     // focus-visible ＝ キーボードで選んだときだけ出る枠。マウスで押したときには出ない
     "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel",
     "disabled:cursor-not-allowed disabled:opacity-50",

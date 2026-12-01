@@ -32,7 +32,11 @@ export function Card({
   as?: "div" | "section" | "article";
 } & Record<`data-${string}` | `aria-${string}`, string | undefined>) {
   return (
-    <Tag className={`rounded-lg border border-line bg-paper p-4 shadow-sm sm:p-5 ${className}`} {...rest}>
+    // 2026-12-01（UI の見直し）：角を大きめに丸め、枠を薄く、影をやわらかくして、紙が少し浮いて見えるようにした
+    <Tag
+      className={`rounded-xl border border-line/70 bg-paper p-4 shadow-[0_1px_2px_rgb(16_24_40/0.04),0_2px_8px_rgb(16_24_40/0.04)] sm:p-5 ${className}`}
+      {...rest}
+    >
       {children}
     </Tag>
   );
@@ -40,10 +44,11 @@ export function Card({
 
 /** お知らせの種類ごとの、記号と見た目（色だけで意味を伝えないよう、記号も付ける） */
 const NOTICE_STYLE = {
-  info: { mark: "ℹ︎", className: "border-navy/40 bg-[#f3f6fb]" },
-  success: { mark: "◯", className: "border-ok bg-green-50" },
-  warning: { mark: "⚠︎", className: "border-accent bg-orange-50" },
-  error: { mark: "×", className: "border-ng bg-red-50" },
+  // 2026-12-01（UI の見直し）：まわりの枠は細く薄くし、種類の色は左の太い線で示す
+  info: { mark: "ℹ︎", className: "border-navy/20 border-l-navy bg-[#f3f6fb]" },
+  success: { mark: "◯", className: "border-ok/30 border-l-ok bg-green-50" },
+  warning: { mark: "⚠︎", className: "border-accent/40 border-l-accent bg-orange-50" },
+  error: { mark: "×", className: "border-ng/30 border-l-ng bg-red-50" },
 } as const;
 
 /**
@@ -69,7 +74,7 @@ export function Notice({
   const style = NOTICE_STYLE[kind];
   return (
     <div
-      className={`rounded-lg border-2 p-4 ${style.className} ${className}`}
+      className={`rounded-xl border border-l-4 p-4 ${style.className} ${className}`}
       role={kind === "error" ? "alert" : undefined}
       {...rest}
     >
@@ -104,8 +109,8 @@ export function PageHeader({
 }) {
   return (
     <header className="mb-6">
-      <h1 className="text-2xl font-bold text-navy sm:text-3xl">{title}</h1>
-      {description && <p className="mt-2 text-sub">{description}</p>}
+      <h1 className="text-2xl leading-snug font-bold text-navy sm:text-3xl">{title}</h1>
+      {description && <p className="mt-2 leading-relaxed text-sub">{description}</p>}
       {children && <div className="mt-3">{children}</div>}
     </header>
   );
