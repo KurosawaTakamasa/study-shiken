@@ -1,0 +1,37 @@
+[
+  {
+    "id": "clf-0001",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "「環境への影響を小さくする」が合図で，持続可能性の柱。B はリソースを効率よく使って性能要件を満たす柱で，環境への影響が主目的ではない。C は費用を下げる柱で，「資源の無駄を減らす」は重なるが環境への影響は扱わない。D は運用・監視・改善の柱。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0002",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "Lambda はサーバーレスで，OS のパッチ（A）・物理的なセキュリティ（C）・基盤のネットワーク機器（D）は AWS の責任。利用者の責任は関数のコードと IAM の権限（実行ロールなど）の設定で B。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0003",
+    "answer": ["B", "D"],
+    "confidence": "high",
+    "reasoning": "IAM ユーザーガイド「Tasks that require root user credentials」（https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html）で確認。Organizations に属さない単独のアカウントの閉鎖（B）と，S3 バケットの MFA（MFA Delete）の設定（D）はルートユーザーでしかできない。アカウント名（C）は同じページに「account name ... don't require root user credentials」とあり，権限のある IAM で変更できる（昔はルートのみだったので，古い知識だと C を選びうるが，今の文書では誤り）。A・E は IAM の権限があればできる。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0004",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "「1つの場所（データセンター群）」＝アベイラビリティーゾーン。同じリージョンの複数の AZ に分けて置けば1つの AZ の障害に耐えられる。B・C は1つの AZ のままで AZ の障害に耐えられない。D のエッジロケーションは CloudFront などのキャッシュ・配信の拠点で，EC2 インスタンスを置いて冗長化する場所ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0005",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "インスタンスファミリー・リージョンの変更や Lambda への移行にも割引が適用されるのは Compute Savings Plans（EC2・Fargate・Lambda が対象）。B は特定のリージョンのインスタンスファミリーに固定され，Lambda は対象外。C のスタンダード RI も属性が固定でリージョン・ファミリーを変えられず Lambda に使えない。D のスポットは中断がありうる余剰容量で，「一定量を3年使い続ける」約束による割引ではない。",
+    "concerns": []
+  }
+]
