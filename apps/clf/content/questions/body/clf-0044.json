@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "CAF のクラウド導入の段階",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，AWS CAF に沿ってクラウドへの変革を進めている。6つのパースペクティブで能力の不足を洗い出し，部門をまたぐ依存関係と関係者の懸念を明らかにする段階はどれか。",
   "choices": [
     "拡大（Scale）",

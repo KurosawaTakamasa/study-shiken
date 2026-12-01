@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "データベースをプライベートサブネットに置く理由",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Web サーバーと Amazon RDS のデータベースを1つの VPC に置く。データベースには，インターネットから直接届かないようにしたい。データベースの置き場所として最も適しているものはどれか。",
   "choices": [
     "エッジロケーション",

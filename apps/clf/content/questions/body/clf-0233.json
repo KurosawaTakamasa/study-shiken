@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "FSx for Windows File Server：Windows のファイル共有",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，オンプレミスの Windows のファイルサーバーを AWS に移したい。Windows の EC2 インスタンスから SMB で使え，Active Directory と連携できるフルマネージドなファイル共有が必要である。最も適したサービスはどれか。",
   "choices": [
     "Amazon Elastic File System（Amazon EFS）",

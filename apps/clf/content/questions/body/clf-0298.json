@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "Enterprise Support のテクニカルアカウントマネージャー",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は AWS Enterprise Support に加入した。指定された担当者から，耐障害性・コスト・セキュリティについて継続して助言を受けたい。この役割を担うのはどれか。",
   "choices": [
     "テクニカルアカウントマネージャー（TAM）",

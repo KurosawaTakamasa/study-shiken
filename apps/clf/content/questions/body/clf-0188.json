@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "EC2 の高速コンピューティングインスタンス（GPU）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，画像を使う機械学習モデルの学習を Amazon EC2 で行う。GPU を使って，大量の並列計算を効率よく処理したい。最も適したインスタンスの種類はどれか。",
   "choices": [
     "メモリ最適化インスタンス",

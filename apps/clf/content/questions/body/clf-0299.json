@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "Unified Operations の特徴",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，止まると事業に大きな影響が出るミッションクリティカルなワークロードを AWS で運用している。24時間365日のワークロードの監視と，重大な停止時にインシデント管理エンジニアが5分未満で対応するプランを選びたい。どれか。",
   "choices": [
     "ベーシックサポート",

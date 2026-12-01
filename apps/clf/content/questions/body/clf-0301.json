@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "Trust & Safety への悪用の報告",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，AWS 上の IP アドレスから自社のサーバーへの不正アクセスの試みが続いていることに気づいた。AWS の資源が悪用されている疑いを AWS に報告したい。報告先として適切なものはどれか。",
   "choices": [
     "AWS Professional Services",

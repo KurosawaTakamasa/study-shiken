@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "サーバーの OS を管理しなくてよい実行環境（Lambda・Fargate）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon EC2 で動かしている処理の一部を移し，サーバーの OS のパッチ当てやサーバーの台数の管理をしなくてよい実行環境にしたい。条件に合うものはどれか。（2つ選択）",
   "choices": [
     "Amazon Lightsail",

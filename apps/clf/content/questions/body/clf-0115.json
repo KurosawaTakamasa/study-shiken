@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "セキュリティの調査に使う記録（CloudTrail と Config）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，セキュリティの事故を調べるため，だれがどの API を呼び出したかの記録と，リソースの設定が以前どうなっていたかの履歴を集めたい。使うサービスはどれか。（2つ選択）",
   "choices": [
     "Amazon GuardDuty",

@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "クラウドに移しても利用者に残る費用",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，オンプレミスで動かしている業務アプリケーションを Amazon EC2 に移す。移した後も，この会社が負担し続ける費用はどれか。（2つ選択）",
   "choices": [
     "データセンターの電力と冷却の費用",

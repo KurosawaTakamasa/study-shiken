@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Elastic Disaster Recovery（サーバーを AWS に複製して速く復旧する）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，オンプレミスのサーバーを普段はそのまま使い続けながら，データを AWS に継続して複製しておき，災害が起きたら数分で AWS 上にサーバーを立ち上げて復旧したい。最も適したサービスはどれか。",
   "choices": [
     "AWS Backup",

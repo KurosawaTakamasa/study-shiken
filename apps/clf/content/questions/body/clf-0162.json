@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "CloudWatch と CloudTrail の違い（操作の記録）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社で，セキュリティグループの設定が知らないうちに変えられていた。いつ，どの IAM ユーザーがこの変更の API を呼び出したかを調べたい。この調査に最も適したサービスはどれか。",
   "choices": [
     "Amazon CloudWatch",

@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "DynamoDB グローバルテーブル：複数のリージョンへの複製",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon DynamoDB を使うアプリを北米・欧州・アジアで提供している。各地の利用者が近いリージョンで低レイテンシーに読み書きでき，あるリージョンが使えなくても他のリージョンで続けられるようにしたい。最も適した機能はどれか。",
   "choices": [
     "DynamoDB のオンデマンドキャパシティモード",

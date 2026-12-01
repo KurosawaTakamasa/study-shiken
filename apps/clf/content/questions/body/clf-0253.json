@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "データレイク（形式を問わず S3 に集めてから分析する考え方）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，CSV・JSON・画像など形式の違うデータを，加工せずに Amazon S3 へそのまま集め，あとから必要に応じて分析したい。このような，データを一元的に集めておく保存場所を何と呼ぶか。",
   "choices": [
     "データウェアハウス",

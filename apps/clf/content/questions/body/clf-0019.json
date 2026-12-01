@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "信頼性の設計原則（障害から自動で復旧）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon EC2 インスタンスで Web アプリケーションを動かしている。インスタンスに障害が起きたとき，担当者の対応を待たずに，異常なインスタンスを新しいインスタンスに置き換えて台数を保ちたい。信頼性の柱の設計原則に沿った方法として最も適切なものはどれか。",
   "choices": [
     "Elastic Load Balancing で通信を正常なインスタンスに限る。",

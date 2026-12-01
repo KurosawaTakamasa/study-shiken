@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Lightsail：小さなサイトを手軽に動かす",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あなたは，小さな店舗の紹介サイトを AWS で公開したい。クラウドの経験は少なく，サーバー・ストレージ・データ転送量がまとまった分かりやすい月額の料金プランで手軽に始めたい。最も適したサービスはどれか。",
   "choices": [
     "Amazon Lightsail",

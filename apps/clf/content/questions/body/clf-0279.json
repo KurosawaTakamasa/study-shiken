@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "S3 の料金の要素（保存量・リクエスト・取り出し・転送）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon S3 に資料を保存し，インターネットの利用者にダウンロードしてもらう予定である。AWS Pricing Calculator で S3 の料金を見積もるとき，考える料金の要素として最も適切なものはどれか。",
   "choices": [
     "保存する量だけ（リクエストと転送は無料）",

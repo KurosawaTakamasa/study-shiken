@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "S3 の署名付き URL（期限付きでオブジェクトを渡す）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，非公開の S3 バケットにある資料を，AWS のアカウントを持たない取引先に渡したい。バケットを公開せず，決めた時間だけダウンロードできるようにしたい。最も適しているものはどれか。",
   "choices": [
     "S3 Transfer Acceleration",

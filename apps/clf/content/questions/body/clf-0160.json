@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Cognito と IAM Identity Center の違い（アプリの利用者か従業員か）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，一般の顧客が使う Web アプリの会員のサインインと，従業員が AWS アカウントや業務アプリに入るときのシングルサインオンを整えたい。Amazon Cognito と AWS IAM Identity Center の使い分けとして最も適切なものはどれか。",
   "choices": [
     "顧客は IAM Identity Center，従業員は Cognito",

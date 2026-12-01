@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "AWS パートナーになる利点（パートナー向けのトレーニング・認定・イベント）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある IT サービスの会社は，AWS Partner Network（APN）に参加して AWS パートナーになることを検討している。パートナーになることで，この会社が得られる利点として最も適したものはどれか。",
   "choices": [
     "パートナー向けのトレーニングや認定の準備の支援，イベントを利用できる。",

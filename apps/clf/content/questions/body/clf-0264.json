@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "学習済みの AI サービスと SageMaker AI の使い分け",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "機械学習の専門家がいない会社が，商品の写真に写っている物を判定する機能をアプリに加えたい。開発と運用の手間を最小にする方法として最も適したものはどれか。",
   "choices": [
     "SageMaker AI で画像分類のモデルを一から学習させる。",

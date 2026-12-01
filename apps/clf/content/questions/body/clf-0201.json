@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Amazon ECR（コンテナイメージの保管）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある開発チームは，自分たちで作ったコンテナイメージを保管し，Amazon ECS から取り出して使いたい。プッシュ時に脆弱性をスキャンできるフルマネージドなレジストリを使いたい。最も適したサービスはどれか。",
   "choices": [
     "Amazon EBS",

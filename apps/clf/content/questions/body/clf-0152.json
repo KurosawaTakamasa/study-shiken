@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "S3 バケットポリシー（アクセスの条件をバケットに書く）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon S3 のバケットへのアクセスを，社内の IP アドレス範囲からのリクエストだけに限りたい。バケットそのものに付けて，アクセスできる条件を JSON で書くものはどれか。",
   "choices": [
     "S3 バージョニング",

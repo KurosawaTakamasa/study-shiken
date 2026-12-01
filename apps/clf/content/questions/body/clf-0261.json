@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Polly：文章を自然な音声に変える",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，学習教材の文章を読み上げる音声を自動で作り，目の不自由な利用者にも教材を使ってもらいたい。文章を自然な音声に変えるサービスはどれか。",
   "choices": [
     "Amazon Transcribe",

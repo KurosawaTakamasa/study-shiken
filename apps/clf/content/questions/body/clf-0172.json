@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "CodePipeline（リリースの流れの自動化）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，ソースコードが変更されるたびに，ビルド，テスト，本番環境へのデプロイまでのリリースの流れを自動で進めたい。この一連の流れ全体をまとめて管理するのに最も適したサービスはどれか。",
   "choices": [
     "AWS CloudFormation",

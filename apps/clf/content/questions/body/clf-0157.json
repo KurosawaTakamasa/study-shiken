@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Security Hub と GuardDuty の違い（検出結果の集約）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，複数の AWS アカウントで Amazon GuardDuty，Amazon Inspector，Amazon Macie を使っている。それぞれが出す検出結果を1か所に集め，優先度を付けて確認したい。この要件に最も適したサービスはどれか。",
   "choices": [
     "AWS Security Hub",

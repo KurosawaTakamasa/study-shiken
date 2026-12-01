@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "EBS：EC2 につなぐブロックストレージ",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，EC2 インスタンスで動かすデータベースのために，インスタンスに接続して使うブロックストレージが必要である。インスタンスを停止してもデータが残る必要がある。最も適したサービスはどれか。",
   "choices": [
     "Amazon EBS",

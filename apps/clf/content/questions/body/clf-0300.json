@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "AWS Health API で自分のアカウントのイベントを取得",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "Business Support+ に加入している会社が，自社のアカウントのリソースに影響する障害や予定されたメンテナンスの情報を，社内の運用システムにプログラムから取り込みたい。最も適したものはどれか。",
   "choices": [
     "Amazon CloudWatch のメトリクス",

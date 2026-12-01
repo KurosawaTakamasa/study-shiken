@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "AWS Global Accelerator（AWS のネットワークと固定の IP アドレス）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，複数のリージョンで動く TCP のアプリケーションを世界に提供している。利用者の通信を AWS のグローバルネットワークに乗せて応答を速くし，取引先には固定の IP アドレスを伝えたい。最も適したサービスはどれか。",
   "choices": [
     "Amazon CloudFront",

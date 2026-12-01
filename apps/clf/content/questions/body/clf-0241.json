@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "SES（アプリからのメールの送信）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，自社の Web アプリから，自社のドメインのメールアドレスを差出人にして，注文の確認メールを顧客ごとに送りたい。メールサーバーを自分で運用したくない。使うサービスはどれか。",
   "choices": [
     "Amazon Connect",

@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Batch：大量のバッチ処理のジョブの実行",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある研究機関は，数万件の計算ジョブをまとめて実行したい。ジョブの量に合わせて必要なコンピューティング資源を自動で用意し，ジョブの順番待ちや実行の管理も任せたい。最も適したサービスはどれか。",
   "choices": [
     "Amazon EC2 Auto Scaling",

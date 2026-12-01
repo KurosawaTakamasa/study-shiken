@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "サーバーを管理せずにデータの準備と分析ができる組み合わせ（Glue・Athena）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，S3 にたまった CSV を分析しやすい形式に変換し，そのデータを SQL で集計したい。サーバーやクラスターは管理したくない。変換と集計に使うサービスの組み合わせはどれか。（2つ選択）",
   "choices": [
     "Amazon EC2",

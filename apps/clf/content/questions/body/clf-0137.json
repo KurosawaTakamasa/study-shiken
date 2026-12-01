@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "AWS RAM（アカウント間でリソースをコピーせずに共有する）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Organizations の複数のアカウントで，1つのアカウントで作ったサブネットを使いたい。各アカウントで同じリソースを作り直さずに共有できるサービスはどれか。",
   "choices": [
     "AWS Control Tower",

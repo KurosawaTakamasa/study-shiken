@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "規制のある業界で利用者がすること（2つ選ぶ）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "医療の規制を受ける会社が，患者の情報を扱うシステムを AWS で作る。この会社が自分で行う必要があることはどれか。（2つ選択）",
   "choices": [
     "AWS のデータセンターの物理的な監査を自社で行う",

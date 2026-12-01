@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "SCP（アカウントで使える操作の上限を決める）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は AWS Organizations で複数のアカウントを管理している。サービスコントロールポリシー（SCP）についての説明として正しいものはどれか。",
   "choices": [
     "IAM ユーザーとロールに操作の権限を与える",

@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "X-Ray（リクエストの追跡とボトルネックの発見）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社のアプリケーションは，複数のマイクロサービスに分かれている。応答が遅いという声があり，1つのリクエストがどのサービスを通り，どこで時間がかかっているかを追跡したい。最も適したサービスはどれか。",
   "choices": [
     "AWS CloudTrail",

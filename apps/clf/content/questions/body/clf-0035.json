@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "オンプレミスと比べて AWS に任せられること",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，オンプレミスのデータセンターから AWS に移ることを考えている。移った後に AWS に任せられるものはどれか。（2つ選択）",
   "choices": [
     "サーバーなどのハードウェアの調達と設置",

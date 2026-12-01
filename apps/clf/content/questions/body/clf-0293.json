@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "Compute Optimizer（インスタンスの適切なサイズ）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，多数の Amazon EC2 インスタンスの性能に余裕がありすぎるのではないかと考えている。実際の使用状況のメトリクスをもとに，適切なインスタンスタイプとサイズを勧めてほしい。最も適したサービスはどれか。",
   "choices": [
     "AWS Pricing Calculator",

@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "Cost and Usage Report（最も詳しい請求のデータ）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，リソースごとの明細まで含む最も詳しい費用と使用量のデータを，Amazon S3 に定期的に出力し，Amazon Athena で分析したい。最も適したものはどれか。",
   "choices": [
     "AWS Cost Explorer の画面のグラフ",

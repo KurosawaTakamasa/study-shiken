@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "RDS のリードレプリカ：読み取りの負荷の分散",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社の Amazon RDS for MySQL は，集計の画面からの読み取りが増え，書き込みの処理まで遅くなっている。読み取り専用のコピーを作って読み取りの要求をそちらへ向け，元の DB の負荷を減らしたい。最も適した方法はどれか。",
   "choices": [
     "DB のストレージの容量を増やす",

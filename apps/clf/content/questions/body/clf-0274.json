@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "RI の割引の共有（Organizations の一括請求）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，AWS Organizations の一括請求で複数のアカウントをまとめている。アカウント A が買ったリザーブドインスタンスに，アカウント A では使われていない分がある。既定の設定での割引の扱いとして正しいものはどれか。",
   "choices": [
     "アカウント A の使用量にだけ割引が適用される。",

@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "AWS Fargate（サーバーを管理しないコンテナの起動タイプ）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon ECS でコンテナを動かしている。コンテナを載せる EC2 インスタンスの種類の選定やパッチ適用，台数の調整をやめ，運用の手間を最小にしたい。最も適したものはどれか。",
   "choices": [
     "AWS Fargate",

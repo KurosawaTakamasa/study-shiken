@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "オンプレミスの見えにくい費用",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，自社のデータセンターで動かしているシステムの費用を，AWS と比べるために洗い出している。サーバーの購入費のほかに，見落としやすいオンプレミスの費用はどれか。",
   "choices": [
     "Amazon EC2 インスタンスの時間単位の料金",

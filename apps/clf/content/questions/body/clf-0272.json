@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "Dedicated Instances と Dedicated Hosts の違い",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "Amazon EC2 の Dedicated Instances と Dedicated Hosts は，どちらも自分専用の物理サーバーでインスタンスを動かせる。このうち Dedicated Hosts だけで利用できることはどれか。",
   "choices": [
     "ほかの利用者と物理サーバーを共有しないで動かせる。",

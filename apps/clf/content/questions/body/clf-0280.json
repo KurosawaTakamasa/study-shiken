@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "EBS の料金：用意した容量に対してかかる",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon EC2 インスタンスに 500 GB の Amazon EBS ボリュームを付けているが，実際に保存しているデータは 50 GB だけである。このボリュームのストレージの料金はどのように決まるか。",
   "choices": [
     "用意した 500 GB に対してかかる。",

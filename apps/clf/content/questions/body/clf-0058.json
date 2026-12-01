@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "BYOL とライセンス込みの違い（Dedicated Hosts）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，物理サーバーのソケット数とコア数で数えるソフトウェアのライセンスを持っている。このライセンスを AWS でも使い続け，新たにライセンス費を払いたくない。最も適した方法はどれか。",
   "choices": [
     "EC2 Dedicated Instances で BYOL として使う",

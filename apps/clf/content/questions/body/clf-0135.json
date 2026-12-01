@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "認証情報をソースコードに書かずに済む方法（Secrets Manager・IAM ロール）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある開発チームは，Amazon EC2 で動くアプリケーションのソースコードに，データベースのパスワードと AWS のアクセスキーを書いている。これらをソースコードに書かずに済む方法はどれか。（2つ選択）",
   "choices": [
     "EC2 インスタンスに IAM ロールを割り当てる。",

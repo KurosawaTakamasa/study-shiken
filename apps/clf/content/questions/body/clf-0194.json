@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "WorkSpaces Applications（旧 AppStream 2.0）：アプリだけをブラウザに配信",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，社内で使う Windows の設計用アプリケーション1つだけを，協力会社の担当者にも使わせたい。デスクトップ全体は渡さず，アプリケーションをブラウザから使えるように配信したい。最も適したサービスはどれか。",
   "choices": [
     "Amazon WorkSpaces Applications",

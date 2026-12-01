@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Transcribe：音声を文字に起こす",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，会議の録音ファイルを Amazon S3 に保存している。この音声を自動で文字に起こし，議事録の下書きを作りたい。最も適したサービスはどれか。",
   "choices": [
     "Amazon Polly",

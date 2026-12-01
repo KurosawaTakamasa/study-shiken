@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "Business Support+ の特徴",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，本番のワークロードを AWS で動かし始めた。生成 AI による状況に合わせた回答と，業務に重要なシステムが停止したときに30分未満の人による対応を受けたい。指定の担当者は不要である。最も費用を抑えられるプランはどれか。",
   "choices": [
     "ベーシックサポート",

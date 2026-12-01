@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Translate：文章の機械翻訳",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，日本語で書いたサポート記事を，英語と韓国語にも自動で翻訳して公開したい。この目的に最も適したサービスはどれか。",
   "choices": [
     "Amazon Comprehend",

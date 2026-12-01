@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Textract：書類の画像から文字と表を取り出す",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，紙の申込書をスキャンした画像から，手書きを含む文字と，表の行と列の内容を取り出してデータベースに登録したい。この目的に最も適したサービスはどれか。",
   "choices": [
     "Amazon Textract",

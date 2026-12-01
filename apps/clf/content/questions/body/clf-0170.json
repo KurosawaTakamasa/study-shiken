@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "CloudFormation（テンプレートから同じ環境を作る）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，開発用・検証用・本番用に，VPC やデータベースを含む同じ構成の環境を何度も作りたい。構成をテンプレートとしてコードで書き，手作業による設定の誤りを減らしたい。最も適したサービスはどれか。",
   "choices": [
     "AWS Trusted Advisor",

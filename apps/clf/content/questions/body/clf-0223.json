@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "AWS Direct Connect（専用線で安定した帯域）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，オンプレミスのデータセンターと AWS の間で，毎日大量のデータをやり取りしている。インターネットを経由せず，帯域が安定した接続を使いたい。最も適しているサービスはどれか。",
   "choices": [
     "AWS Site-to-Site VPN",

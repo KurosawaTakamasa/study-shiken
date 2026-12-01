@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "サービスモデル（IaaS・PaaS・SaaS）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Web アプリケーションのコードを書くことに集中したい。OS やミドルウェアのパッチ適用と実行環境の管理は提供者に任せ，コードとデータだけを自社で管理する。このサービスモデルはどれか。",
   "choices": [
     "IaaS（Infrastructure as a Service）",

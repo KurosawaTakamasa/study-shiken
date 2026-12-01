@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "IAM ロール（EC2 上のアプリに一時的な認証情報を渡す）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon EC2 インスタンス上のアプリから Amazon S3 にデータを保存する。アクセスキーをサーバーに保存せず，一時的な認証情報を使わせたい。最も適した方法はどれか。",
   "choices": [
     "IAM ユーザーのアクセスキーを設定ファイルに書く。",

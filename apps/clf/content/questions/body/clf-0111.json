@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "CloudTrail の記録を S3 に長期保存",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，監査に備えて，AWS アカウントで行われた API の操作の記録を数年間保存する必要がある。CloudTrail のイベント履歴は既定で使えている。最も適した方法はどれか。",
   "choices": [
     "CloudTrail のイベント履歴の保存期間を延ばす。",

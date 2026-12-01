@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Parameter Store と Secrets Manager の違い（自動のローテーション）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，アプリケーションの設定値とデータベースのパスワードを AWS で保管する。パスワードは，仕組みを自分で作らずに定期的に自動で変更したい。パスワードの保管先と理由の組み合わせとして最も適したものはどれか。",
   "choices": [
     "Parameter Store。値を暗号化して保管できるため。",

@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "特定の国からのアクセスを拒否する方法（2つ選ぶ）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon CloudFront で Web サイトを配信している。法令上の理由で，特定の国からのアクセスを拒否する必要がある。この要件を満たす方法はどれか。（2つ選択）",
   "choices": [
     "CloudFront の地理的制限を設定する",

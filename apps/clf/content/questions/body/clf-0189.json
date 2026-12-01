@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "EC2 の汎用インスタンス",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，アクセス数が中程度の社内向け Web サーバーを Amazon EC2 で動かす。CPU・メモリ・ネットワークを同じくらいずつ使う処理で，特定の資源に特化する必要はない。最も適したインスタンスの種類はどれか。",
   "choices": [
     "コンピューティング最適化インスタンス",

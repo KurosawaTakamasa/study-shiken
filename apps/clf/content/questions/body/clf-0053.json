@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "AWS SCT（異なる種類の DB へのスキーマ変換）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，オンプレミスの Oracle のデータベースを Amazon Aurora PostgreSQL へ移す。データを移す前に，テーブルやストアドプロシージャなどの定義を移行先の形に変換したい。最も適したものはどれか。",
   "choices": [
     "AWS Schema Conversion Tool",

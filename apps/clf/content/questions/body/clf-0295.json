@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "Organizations の一括請求の利点",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，部門ごとに分かれた複数の AWS アカウントを AWS Organizations にまとめ，一括請求を使うことにした。一括請求で得られる利点はどれか。（2つ選択）",
   "choices": [
     "一括請求の利用料として，毎月の請求額の一定割合が加わる。",

@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "セキュリティの設計原則（最小権限とデータの保護）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，AWS Well-Architected フレームワークのセキュリティの柱の設計原則に沿って，新しいワークロードの設定を見直している。設計原則に沿った対応はどれか。（2つ選択）",
   "choices": [
     "アプリケーションに IAM ユーザーのアクセスキーを埋め込み，長期間使い続ける。",

@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "IAM のパスワードポリシー（長さ・使い回しの禁止）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，IAM ユーザーが短いパスワードや以前と同じパスワードを使うことを防ぎたい。この要件を満たすために設定するものはどれか。",
   "choices": [
     "AWS CloudTrail",

@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "Budgets（予算を超えそうなときの通知）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，月ごとの AWS の費用が決めておいた金額を超えそうになったら，担当者にメールで知らせるしくみを作りたい。最も適したサービスはどれか。",
   "choices": [
     "AWS Pricing Calculator",

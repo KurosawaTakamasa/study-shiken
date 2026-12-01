@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "AWS DMS（元の DB を動かしたまま移す）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，オンプレミスの MySQL のデータを Amazon RDS for MySQL へ移す。移行中も元のデータベースで注文を受け付け，その間の変更も移行先に反映し続けたい。最も適したサービスはどれか。",
   "choices": [
     "AWS Schema Conversion Tool",

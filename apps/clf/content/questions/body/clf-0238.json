@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "EventBridge（イベントのルールで振り分ける・決まった時刻に実行する）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，毎日午前2時に Lambda 関数を実行したい。また，EC2 インスタンスが停止したというイベントだけを条件で選び，別の Lambda 関数に送りたい。運用の手間を最小にして両方を実現できるサービスはどれか。",
   "choices": [
     "Amazon EventBridge",

@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "持続可能性の設計原則（使用率を最大にする）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，CPU の使用率が平均20%ほどの Amazon EC2 インスタンスを多数動かしている。AWS Well-Architected フレームワークの持続可能性の柱の設計原則に沿った対応として最も適切なものはどれか。",
   "choices": [
     "適切なサイズに見直して台数をまとめ，アイドルの資源を減らす。",

@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Storage Gateway：オンプレミスからクラウドのストレージを使う",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，オンプレミスのアプリケーションを変えずに，ファイル共有のデータを Amazon S3 に保存したい。よく使うデータはオンプレミスの仮想アプライアンスにキャッシュして，低レイテンシーで読みたい。最も適したサービスはどれか。",
   "choices": [
     "AWS Direct Connect",

@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "クライアント側の暗号化とサーバー側の暗号化の違い",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon S3 に保存する機密ファイルが，AWS 側で一度も暗号化されていない状態で扱われないようにしたい。この要件を満たす方法はどれか。",
   "choices": [
     "送る前に自社の環境でファイルを暗号化する。",

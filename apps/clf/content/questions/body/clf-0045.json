@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "CAF を使って得られる成果",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社の経営陣は，AWS CAF を使ってクラウドへの変革を進めたときに期待できるビジネスの成果を知りたい。AWS CAF が示す成果として正しいものはどれか。（2つ選択）",
   "choices": [
     "社内の IT 担当者を不要にする",

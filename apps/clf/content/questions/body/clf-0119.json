@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Detective（検出結果の原因の調査）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，GuardDuty が出した検出結果について，関係するユーザーや IP アドレス，リソースのやり取りを時系列で可視化し，根本原因を調べたい。この調査に最も適したサービスはどれか。",
   "choices": [
     "Amazon Inspector",

@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "ライトサイジングで費用を下げる",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon EC2 インスタンスの CPU 使用率が，長い間 10% 前後しかないことに気づいた。必要な性能を保ちながら，費用を下げたい。最も適した対応はどれか。",
   "choices": [
     "同じ構成のまま別のリージョンに作り直す",

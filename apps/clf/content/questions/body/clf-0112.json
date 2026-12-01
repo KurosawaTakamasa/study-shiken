@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Systems Manager Patch Manager（パッチの自動適用）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，数百台の EC2 インスタンスに，OS のセキュリティパッチを決まった時間に自動で適用したい。運用の手間を最小にするために使うものはどれか。",
   "choices": [
     "AWS Systems Manager Patch Manager",

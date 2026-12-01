@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "AWS Artifact（AWS の監査報告書〈SOC など〉を入手する）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，取引先の監査人から，利用している AWS の SOC 2 報告書を提出するよう求められた。この報告書をセルフサービスで入手できる AWS のサービスはどれか。",
   "choices": [
     "AWS Config",

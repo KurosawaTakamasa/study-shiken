@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Macie と GuardDuty の違い（データの中身の機密情報）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon S3 に保存している大量のファイルの中に，クレジットカード番号などの機密データが含まれていないかを自動で見つけたい。この要件に最も適したサービスはどれか。",
   "choices": [
     "Amazon GuardDuty",

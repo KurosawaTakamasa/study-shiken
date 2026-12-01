@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Amazon VPC（論理的に分けた自分のネットワーク）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，AWS 上に自社専用のネットワークを作り，IP アドレスの範囲やサブネット，ルートテーブルを自分で決めたい。ほかのネットワークから論理的に分けられた仮想ネットワークを作れるサービスはどれか。",
   "choices": [
     "Amazon CloudFront",

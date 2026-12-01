@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "データ転送の料金：同じリージョンの AZ 間",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，高可用性のために，同じリージョンの2つの AZ に Amazon EC2 インスタンスを分けて置き，互いにデータを同期させている。この AZ 間の通信のデータ転送の料金について正しいものはどれか。",
   "choices": [
     "同じリージョンの中なので料金はかからない。",

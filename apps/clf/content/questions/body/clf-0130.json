@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "転送中の暗号化：HTTPS（TLS）で通信を守る",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，利用者のブラウザと自社の Web サイトの間でやり取りする個人情報が，通信の途中で盗み見られないようにしたい。この要件を満たす対策はどれか。",
   "choices": [
     "Amazon EBS ボリュームを暗号化する。",

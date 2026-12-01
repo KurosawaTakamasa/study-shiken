@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "Cost Explorer の予測（これからの費用）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社の財務担当者は，新しい構成を見積もるのではなく，これまでの利用の実績をもとに，今後数か月の AWS の費用の見込みを確認したい。最も適したものはどれか。",
   "choices": [
     "AWS Compute Optimizer の推奨",

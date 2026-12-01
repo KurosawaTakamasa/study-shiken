@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "移行の戦略（リパーチェス）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，自社のサーバーで動かしている顧客管理システムの利用をやめ，同じ機能をもつ SaaS 製品に乗り換えることにした。この移行の戦略はどれか。",
   "choices": [
     "リホスト",

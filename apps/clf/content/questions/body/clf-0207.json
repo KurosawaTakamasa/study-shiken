@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "RDS のマルチ AZ 配置：障害のときの自動フェイルオーバー",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon RDS のデータベースを使っている。DB を置いているアベイラビリティーゾーン（AZ）で障害が起きても，人の操作なしに別の AZ へ自動で切り替えて運転を続けたい。使う機能はどれか。",
   "choices": [
     "自動バックアップ",

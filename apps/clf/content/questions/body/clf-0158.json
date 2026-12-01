@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "WAF と Shield の違い（Web アプリへの攻撃）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Application Load Balancer の後ろで Web アプリを動かしている。SQL インジェクションのような，Web リクエストの中身を使った攻撃をルールで判定してブロックしたい。この要件に最も適したサービスはどれか。",
   "choices": [
     "AWS Shield",

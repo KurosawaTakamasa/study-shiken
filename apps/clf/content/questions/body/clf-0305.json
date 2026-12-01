@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "Trusted Advisor のチェックの区分",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，AWS Trusted Advisor で自社の環境を点検しようとしている。Trusted Advisor のチェックの区分に含まれるものはどれか。（2つ選択）",
   "choices": [
     "コスト最適化",

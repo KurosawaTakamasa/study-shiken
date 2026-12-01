@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "コンプライアンスプログラム（AWS が認証を受けていても，ワークロードの準拠は利用者の責任）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，カード情報を扱うシステムを，PCI DSS の対象になっている AWS のサービスで作る。この会社のシステムの PCI DSS への準拠について正しい説明はどれか。",
   "choices": [
     "対象のサービスを使えば，システムは自動で準拠になる",

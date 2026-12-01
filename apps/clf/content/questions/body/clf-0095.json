@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "ルートユーザーを守る推奨（MFA・アクセスキーを作らない）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，新しく作った AWS アカウントのルートユーザーを守りたい。AWS が推奨する対策はどれか。（2つ選択）",
   "choices": [
     "日常の管理作業もルートユーザーで行う。",

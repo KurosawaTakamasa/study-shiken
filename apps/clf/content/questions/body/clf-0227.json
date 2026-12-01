@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "S3 Intelligent-Tiering：アクセスの傾向が分からないデータ",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，S3 に保存するデータが今後どのくらいの頻度で読まれるか予測できない。アクセスの傾向に合わせて保存の階層を自動で切り替え，運用の手間をかけずにコストを抑えたい。最も適したストレージクラスはどれか。",
   "choices": [
     "S3 Standard-IA",

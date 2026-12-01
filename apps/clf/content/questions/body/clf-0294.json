@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "Trusted Advisor のコスト最適化のチェック",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，関連付けられていない Elastic IP アドレスや利用率の低い EC2 インスタンスなど，費用の無駄を自動でチェックしたい。同じサービスでセキュリティや耐障害性の推奨も確認したい。最も適したものはどれか。",
   "choices": [
     "AWS Trusted Advisor",

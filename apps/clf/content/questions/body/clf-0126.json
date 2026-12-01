@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "AWS KMS：暗号化の鍵の作成と管理",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon S3 や Amazon EBS に保存するデータの暗号化に使う鍵を作成し，鍵を使える人を一元的に管理したい。AWS の多くのサービスと統合されたマネージドサービスを使いたい。最も適したサービスはどれか。",
   "choices": [
     "AWS Certificate Manager (ACM)",

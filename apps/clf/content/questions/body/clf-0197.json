@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Amazon API Gateway（API の作成と公開）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，AWS Lambda の関数で作った処理を，スマートフォンのアプリから呼べる REST API として公開したい。API キーごとに呼び出し回数の上限も設けたい。最も適したサービスはどれか。",
   "choices": [
     "Amazon API Gateway",

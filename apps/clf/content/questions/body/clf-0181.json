@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "AWS Local Zones（大都市の近くで低レイテンシー）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，特定の大都市に住む利用者向けに，リアルタイムのオンラインゲームを提供する。その都市の近くで Amazon EC2 を動かし，低レイテンシーにしたい。最も適したものはどれか。",
   "choices": [
     "AWS Outposts",

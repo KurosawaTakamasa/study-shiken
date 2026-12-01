@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "AWS SDK（アプリのコードから AWS のサービスを呼ぶ）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，自社で開発している Python のアプリケーションの中から，Amazon S3 にファイルを保存する処理を呼び出したい。プログラミング言語に合った形で AWS のサービスを使えるようにするものはどれか。",
   "choices": [
     "AWS SDK",

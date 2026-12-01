@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "AWS Professional Services による専門家の支援",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，大規模なシステムを AWS に移すにあたり，AWS 自身の専門家のチームに設計から移行の実施までを支援してもらいたい。最も適したものはどれか。",
   "choices": [
     "AWS Professional Services",

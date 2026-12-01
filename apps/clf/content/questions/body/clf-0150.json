@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "VPC フローログ（受け付けた通信と拒否された通信の記録）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon EC2 インスタンスにつながらない原因を調べるため，VPC のネットワークインターフェイスで受け付けた通信と拒否された通信の記録を集めたい。使う機能として最も適しているものはどれか。",
   "choices": [
     "AWS CloudTrail",

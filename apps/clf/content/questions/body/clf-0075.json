@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "信頼性の設計原則（水平スケーリングと変更の自動化）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Web アプリケーションの信頼性を高めたい。Well-Architected フレームワークの信頼性の柱の設計原則に沿った対応はどれか。（2つ選択）",
   "choices": [
     "需要の最大に合わせて，容量を固定で用意する",

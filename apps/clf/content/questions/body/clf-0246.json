@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Athena（S3 のデータにサーバーなしで SQL を実行する）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon S3 にためた CSV 形式のログを，データベースに読み込まずにそのまま標準 SQL で調べたい。サーバーの用意や管理はしたくない。最も適したサービスはどれか。",
   "choices": [
     "Amazon RDS",

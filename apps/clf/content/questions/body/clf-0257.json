@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Rekognition：画像・動画の中の物体や顔の分析",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，倉庫で撮影した画像に写っている物体を検出し，入館時に撮った写真の顔を登録済みの顔と比較したい。機械学習の専門知識なしにこれを行えるサービスはどれか。",
   "choices": [
     "Amazon Textract",

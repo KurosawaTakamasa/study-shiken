@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Amazon ECS（コンテナのオーケストレーション）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Docker のコンテナで動くウェブアプリケーションを AWS で運用したい。Kubernetes は使わずに，多数のコンテナの起動・停止や配置をマネージドサービスで管理したい。最も適したサービスはどれか。",
   "choices": [
     "Amazon ECR",

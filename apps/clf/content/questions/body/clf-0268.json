@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "スタンダード RI とコンバーティブル RI の違い",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon EC2 のリザーブドインスタンスを3年の期間で買う予定である。期間の途中で，インスタンスファミリーや OS を別のものに変える可能性がある。最も適した買い方はどれか。",
   "choices": [
     "スタンダード RI を買い，あとで別のファミリーに変更する。",

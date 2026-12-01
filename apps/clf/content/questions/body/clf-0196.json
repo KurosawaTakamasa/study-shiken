@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "AWS Lambda（イベントで動くコード）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon S3 のバケットに画像がアップロードされるたびに，縮小版の画像を作るコードを動かしたい。サーバーのプロビジョニングや管理はしたくない。最も適したサービスはどれか。",
   "choices": [
     "Amazon EC2",

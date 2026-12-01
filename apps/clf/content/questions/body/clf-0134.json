@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "S3 Block Public Access：意図しない公開を防ぐ",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，社員の設定の誤りによって Amazon S3 のデータがインターネットに公開されることを防ぎたい。アカウントの既存と今後のバケットにまとめて適用できる機能はどれか。",
   "choices": [
     "S3 バージョニング",

@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Trusted Advisor のセキュリティのチェック（公開されたポート・ルートユーザーの MFA）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，ベーシックサポートのまま，特定のポートが制限なく開いたセキュリティグループや，ルートユーザーの MFA の有無を自動でチェックしたい。使うサービスはどれか。",
   "choices": [
     "Amazon GuardDuty",

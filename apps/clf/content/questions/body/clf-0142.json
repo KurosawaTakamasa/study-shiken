@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "セキュリティの情報源（AWS セキュリティブログ）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社のセキュリティ担当者は，AWS のセキュリティの新しい機能や，ベストプラクティス・設定の手順の解説記事を継続して読みたい。最も適した AWS の情報源はどれか。",
   "choices": [
     "AWS セキュリティブログ",

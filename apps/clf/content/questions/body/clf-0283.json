@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "License Manager：ソフトウェアのライセンスの使用数を管理する",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，契約で数が決まった商用ソフトウェアのライセンスを，オンプレミスと Amazon EC2 の両方で使っている。使用数をまとめて追跡し，契約の数を超えないようにしたい。最も適したサービスはどれか。",
   "choices": [
     "AWS License Manager",

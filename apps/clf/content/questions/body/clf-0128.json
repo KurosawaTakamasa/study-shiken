@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "ACM：SSL/TLS 証明書の発行と自動の更新",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Application Load Balancer で公開している Web サイトに使う SSL/TLS 証明書を発行したい。証明書の期限切れを防ぐため，更新の手間をなくしたい。最も適したサービスはどれか。",
   "choices": [
     "AWS Certificate Manager (ACM)",

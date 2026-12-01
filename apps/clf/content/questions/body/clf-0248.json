@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "EMR（Hadoop・Spark での大規模なデータ処理）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，オンプレミスで動かしている Apache Hadoop と Apache Spark の大規模なデータ処理を AWS に移したい。これらのフレームワークをマネージドなクラスターで実行できるサービスはどれか。",
   "choices": [
     "Amazon EMR",

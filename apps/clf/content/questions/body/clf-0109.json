@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Config と CloudTrail の違い（設定の変化の記録）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，あるセキュリティグループのインバウンドルールが過去にどう変わってきたかを確かめたい。API の呼び出しの一覧ではなく，各時点の設定の内容そのものを時系列で見たい。最も適したサービスはどれか。",
   "choices": [
     "AWS CloudTrail",

@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Amazon RDS：マネージドなリレーショナル DB",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，オンプレミスの MySQL で動く受注管理システムを AWS に移したい。SQL とテーブルの構造はそのまま使い，ハードウェアの用意や DB エンジンのパッチ適用などの管理の手間を減らしたい。最も適したサービスはどれか。",
   "choices": [
     "Amazon EC2",

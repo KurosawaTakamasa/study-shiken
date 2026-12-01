@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "Lambda の料金：リクエストの数と実行時間",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，画像がアップロードされるたびに AWS Lambda の関数を動かし，縮小した画像を作っている。Lambda の料金を決める主な要素はどれか。",
   "choices": [
     "関数を置いている期間とコードの大きさ",

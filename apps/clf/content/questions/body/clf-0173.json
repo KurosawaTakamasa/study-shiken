@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "CodeBuild（ソースのビルドとテストの実行）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，ソースコードのコンパイルと単体テストを自社のビルド用サーバーで行っているが，ビルドが重なると待ち時間が長くなる。サーバーを管理せずに，必要に応じてビルドを並行して実行したい。最も適したサービスはどれか。",
   "choices": [
     "AWS Elastic Beanstalk",

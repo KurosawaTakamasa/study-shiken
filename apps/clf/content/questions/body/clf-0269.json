@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "RI の支払い方法と割引の大きさ",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon EC2 のスタンダードリザーブドインスタンスを買う。期間は決めており，手元の資金に余裕がある。支払い方法の中で割引を最も大きくしたいとき，選ぶべきものはどれか。",
   "choices": [
     "一部前払い（Partial Upfront）",

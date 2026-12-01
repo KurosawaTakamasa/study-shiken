@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "クラウドへの移行で得られる利点",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，自社のデータセンターで動かしているシステムを AWS へ移すことを検討している。移行によって得られる利点として正しいものはどれか。（2つ選択）",
   "choices": [
     "EC2 の OS のパッチ適用をすべて AWS に任せられる",

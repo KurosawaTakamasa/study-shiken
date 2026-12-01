@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "SNS（1つの通知を多数の宛先に配信する）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，新しい注文が入るたびに，1つのメッセージを在庫管理用の SQS キュー・集計用の Lambda 関数・担当者のメールアドレスへ同時に届けたい。この配信に最も適したサービスはどれか。",
   "choices": [
     "Amazon SNS",

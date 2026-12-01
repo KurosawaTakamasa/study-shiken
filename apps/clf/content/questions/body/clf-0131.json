@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Secrets Manager：DB のパスワードの保管と自動のローテーション",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，アプリケーションが Amazon RDS のデータベースに接続するときのパスワードを安全に保管し，定期的に自動で変更（ローテーション）したい。最も適したサービスはどれか。",
   "choices": [
     "AWS Key Management Service (AWS KMS)",

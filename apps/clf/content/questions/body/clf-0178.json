@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "エッジロケーション（CloudFront のキャッシュの拠点）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon CloudFront で Web サイトの画像を配信している。利用者の近くでコンテンツのコピーをキャッシュし，配信の遅延を小さくする AWS の拠点はどれか。",
   "choices": [
     "エッジロケーション",

@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "障害を前提にした設計（Design for failure）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社の設計の担当者は「クラウドのハードウェアは壊れないので，障害への備えはいらない」と考えている。AWS Well-Architected フレームワークの信頼性の考え方に沿った見直しとして最も適したものはどれか。",
   "choices": [
     "部品はいつか故障する前提で，自動で復旧するしくみを作る",

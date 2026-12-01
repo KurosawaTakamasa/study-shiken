@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "OpenSearch Service（ログなどの全文検索と分析）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，多数のサーバーのアプリケーションログを集め，エラーメッセージの単語で全文検索したい。ログの分析やアプリの監視にも使い，検索エンジンのクラスターの運用は AWS に任せたい。最も適したサービスはどれか。",
   "choices": [
     "Amazon Redshift",

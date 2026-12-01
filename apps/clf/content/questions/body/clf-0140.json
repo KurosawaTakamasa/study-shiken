@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "AWS 適正利用規約（Acceptable Use Policy）で禁止されている使い方",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "AWS 適正利用規約（Acceptable Use Policy）で禁止されている AWS の使い方はどれか。",
   "choices": [
     "自社の Web サイトを EC2 インスタンスで公開する",

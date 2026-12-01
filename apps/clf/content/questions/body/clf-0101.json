@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "フェデレーション（社内の ID プロバイダーの認証で AWS にサインインする）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，社員ごとに IAM ユーザーを作らずに，社内で使っている既存の ID プロバイダーで認証された社員が AWS を使えるようにしたい。この考え方を表すものはどれか。",
   "choices": [
     "多要素認証（MFA）",

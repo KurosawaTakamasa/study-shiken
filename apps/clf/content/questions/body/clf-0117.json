@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Inspector（EC2 とコンテナイメージの脆弱性のスキャン）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，EC2 インスタンスと Amazon ECR のコンテナイメージに，既知の脆弱性を持つソフトウェアが含まれていないかを自動で継続的に確かめたい。この目的に最も適したサービスはどれか。",
   "choices": [
     "Amazon GuardDuty",
