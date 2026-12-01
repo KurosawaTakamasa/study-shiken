@@ -3,7 +3,7 @@
   "answer": [
     "A"
   ],
-  "explanation": "Amazon Lex は、音声やテキストによる会話型インターフェース（チャットボットや音声ボット）を構築するサービスです。ユーザーの意図（インテント：例「予約したい」）を理解し、必要な情報（スロット：例「日付」「行き先」）を聞き返しながら会話を進められます。Amazon Polly は音声の読み上げだけを行うサービスで、会話の流れは管理しません。Amazon Kendra は文書検索のサービス、Amazon Personalize はおすすめ（レコメンド）を作るサービスです。ポイント：「チャットボット・会話で受付」は Lex。",
+  "explanation": "Amazon Lex は、音声やテキストによる会話型インターフェース（チャットボットや音声ボット）を構築するサービスです。ユーザーの意図（インテント：例「予約したい」）を理解し、必要な情報（スロット：例「日付」「行き先」）を聞き返しながら会話を進められます。Amazon Polly は音声の読み上げだけを行うサービスで、会話の流れは管理しません。Amazon Kendra は文書検索のサービス、Amazon Personalize はおすすめ（レコメンド）を作るサービスです。なお、Amazon Kendra は2026年7月30日から新しい利用者の受け付けを終えており、AWS は似た用途に Amazon Bedrock のナレッジベースを案内しています。ポイント：「チャットボット・会話で受付」は Lex。",
   "expl": [
     {
       "t": "p",
@@ -60,6 +60,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、Amazon Kendra は2026年7月30日から新しい利用者の受け付けを終えており、AWS は似た用途に Amazon Bedrock のナレッジベースを案内しています。"
+    },
+    {
       "t": "point",
       "text": "「チャットボット・会話で受付」は **Lex**。"
     }
@@ -88,6 +92,20 @@
         "url": "https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon Kendra availability change",
+          "url": "https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html"
+        },
+        {
+          "label": "AIF-C01 試験ガイド：対象の AWS サービス",
+          "url": "https://docs.aws.amazon.com/ja_jp/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

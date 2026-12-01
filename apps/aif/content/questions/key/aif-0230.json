@@ -3,7 +3,7 @@
   "answer": [
     "A"
   ],
-  "explanation": "Amazon Inspector は、Amazon EC2 インスタンス、Amazon ECR のコンテナイメージ、AWS Lambda 関数などを自動でスキャンし、ソフトウェアの既知の脆弱性（CVE：公開済みの脆弱性情報）や意図しないネットワーク公開を検出するサービスです。Macie は S3 内の機密データ検出、Audit Manager は監査証拠の収集、Artifact はコンプライアンス文書の入手に使います。ポイント：「脆弱性スキャン」→Inspector。",
+  "explanation": "Amazon Inspector は、Amazon EC2 インスタンス、Amazon ECR のコンテナイメージ、AWS Lambda 関数などを自動でスキャンし、ソフトウェアの既知の脆弱性（CVE：公開済みの脆弱性情報）や意図しないネットワーク公開を検出するサービスです。Macie は S3 内の機密データ検出、Audit Manager は監査証拠の収集、Artifact はコンプライアンス文書の入手に使います。なお、AWS Audit Manager は保守に入り、2026年4月30日から新しいアカウントでは使い始められません。AWS は代わりに AWS Config のコンフォーマンスパックを案内しています。ポイント：「脆弱性スキャン」→Inspector。",
   "expl": [
     {
       "t": "p",
@@ -40,6 +40,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、AWS Audit Manager は保守に入り、2026年4月30日から新しいアカウントでは使い始められません。AWS は代わりに AWS Config のコンフォーマンスパックを案内しています。"
+    },
+    {
       "t": "point",
       "text": "「**脆弱性スキャン**」→Inspector。"
     }
@@ -72,6 +76,20 @@
         "url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "AWS Audit Manager availability change",
+          "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html"
+        },
+        {
+          "label": "Services in Maintenance - AWS General Reference",
+          "url": "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

@@ -3,7 +3,7 @@
   "answer": [
     "D"
   ],
-  "explanation": "外部システムの操作がなく、文書に基づいて答えるだけなら、Knowledge Bases の RetrieveAndGenerate API（検索と回答生成を1回の呼び出しで行うAPI）だけで実現でき、構成が最も単純です。Agents のアクショングループは API 呼び出しや複数ステップの処理が必要な場合の仕組みで、今回は Lambda 関数などの開発・運用が余計に増えます。Agents と Knowledge Bases の組み合わせも、操作が不要な用途には過剰な構成です。ファインチューニングは学習コストがかかり、規程の改定にも追従しにくいため不適切です。ポイント：『文書から答えるだけ＝Knowledge Bases』『システムを操作する・手順を踏む＝Agents』。",
+  "explanation": "外部システムの操作がなく、文書に基づいて答えるだけなら、Knowledge Bases の RetrieveAndGenerate API（検索と回答生成を1回の呼び出しで行うAPI）だけで実現でき、構成が最も単純です。Agents のアクショングループは API 呼び出しや複数ステップの処理が必要な場合の仕組みで、今回は Lambda 関数などの開発・運用が余計に増えます。Agents と Knowledge Bases の組み合わせも、操作が不要な用途には過剰な構成です。ファインチューニングは学習コストがかかり、規程の改定にも追従しにくいため不適切です。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：『文書から答えるだけ＝Knowledge Bases』『システムを操作する・手順を踏む＝Agents』。",
   "expl": [
     {
       "t": "p",
@@ -57,6 +57,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
+    },
+    {
       "t": "point",
       "text": "『文書から答えるだけ＝Knowledge Bases』『システムを操作する・手順を踏む＝Agents』。"
     }
@@ -81,6 +85,16 @@
         "url": "https://docs.aws.amazon.com/solutions/automating-tasks-using-agents-for-amazon-bedrock/"
       }
     ],
-    "changes": "選択肢Dのサービス名を公式の表記「Amazon Bedrock Knowledge Bases」にした。"
+    "changes": "選択肢Dのサービス名を公式の表記「Amazon Bedrock Knowledge Bases」にした。",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon Bedrock Agents Classic maintenance mode",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

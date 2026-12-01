@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "SageMaker JumpStart は、公開されている多数の事前学習済みモデルを選び、自社アカウントの SageMaker エンドポイントにデプロイできる機能で、インスタンスの種類や台数を利用者が選べます。Bedrock のオンデマンドはサーバーレスでインフラ管理が不要な反面、インスタンスの種類や台数を利用者が選んで調整する方式ではなく、さらに提供中の近いバージョンで代用するのは「特定バージョン」の条件を満たしません。PartyRock は AWS アカウントと切り離された体験・学習用の環境で、インスタンスを選んで運用する用途ではありません。Q Developer はコード作成を支援するアシスタントで、モデルをホストする仕組みそのものではありません。ポイント：「インフラを自分で選びたい・管理したい」は JumpStart、「管理したくない」は Bedrock のオンデマンド。",
+  "explanation": "SageMaker JumpStart は、公開されている多数の事前学習済みモデルを選び、自社アカウントの SageMaker エンドポイントにデプロイできる機能で、インスタンスの種類や台数を利用者が選べます。Bedrock のオンデマンドはサーバーレスでインフラ管理が不要な反面、インスタンスの種類や台数を利用者が選んで調整する方式ではなく、さらに提供中の近いバージョンで代用するのは「特定バージョン」の条件を満たしません。PartyRock は AWS アカウントと切り離された体験・学習用の環境で、インスタンスを選んで運用する用途ではありません。Q Developer はコード作成を支援するアシスタントで、モデルをホストする仕組みそのものではありません。なお、Amazon Q Developer の IDE プラグインは2027年4月30日に提供を終える予定で、AWS は後継として Kiro を案内しています。ポイント：「インフラを自分で選びたい・管理したい」は JumpStart、「管理したくない」は Bedrock のオンデマンド。",
   "expl": [
     {
       "t": "p",
@@ -40,6 +40,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、Amazon Q Developer の IDE プラグインは2027年4月30日に提供を終える予定で、AWS は後継として Kiro を案内しています。"
+    },
+    {
       "t": "point",
       "text": "「インフラを自分で選びたい・管理したい」は JumpStart、「管理したくない」は Bedrock のオンデマンド。"
     }
@@ -64,6 +68,16 @@
         "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Services in Sunset - AWS General Reference（Amazon Q Developer IDE plugins）",
+          "url": "https://docs.aws.amazon.com/general/latest/gr/sunset_services.html"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

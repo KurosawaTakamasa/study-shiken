@@ -3,7 +3,7 @@
   "answer": [
     "B"
   ],
-  "explanation": "Amazon Bedrock Knowledge Bases は、データソースの取り込み、チャンク分割（文書を小さな塊に分けること）、埋め込み（文章を数値ベクトルに変換すること）、ベクトルストアへの保存、検索までの RAG の流れをフルマネージドで提供します。SageMaker Ground Truth はデータのラベル付けサービスです。Bedrock Guardrails は有害な入出力を制御する安全対策の機能です。AWS Glue DataBrew はデータの前処理を視覚的に行うサービスです。ポイント：Bedrock で RAG といえば Knowledge Bases。",
+  "explanation": "Amazon Bedrock Knowledge Bases は、データソースの取り込み、チャンク分割（文書を小さな塊に分けること）、埋め込み（文章を数値ベクトルに変換すること）、ベクトルストアへの保存、検索までの RAG の流れをフルマネージドで提供します。SageMaker Ground Truth はデータのラベル付けサービスです。Bedrock Guardrails は有害な入出力を制御する安全対策の機能です。AWS Glue DataBrew はデータの前処理を視覚的に行うサービスです。なお、Amazon SageMaker の Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。ポイント：Bedrock で RAG といえば Knowledge Bases。",
   "expl": [
     {
       "t": "p",
@@ -58,6 +58,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、Amazon SageMaker の Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。"
+    },
+    {
       "t": "point",
       "text": "Bedrock で RAG といえば Knowledge Bases。"
     }
@@ -86,6 +90,20 @@
         "url": "https://docs.aws.amazon.com/databrew/latest/dg/what-is.html"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Training data labeling using humans with Amazon SageMaker Ground Truth",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+        },
+        {
+          "label": "AWS Service Availability Updates（2026-06-30）",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

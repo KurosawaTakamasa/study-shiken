@@ -3,7 +3,7 @@
   "answer": [
     "D"
   ],
-  "explanation": "Amazon Personalize は、ユーザーの行動履歴（閲覧・購入・視聴など）のデータから、ユーザーごとのおすすめ（パーソナライズされたレコメンデーション）を作るマネージドサービスで、機械学習の専門知識がなくても利用できます。Amazon Comprehend はテキスト分析、Amazon Kendra は文書の検索、Amazon Rekognition は画像・動画の分析を行うサービスで、いずれもおすすめの作成は主な用途ではありません。ポイント：「あなたへのおすすめ」は Personalize。",
+  "explanation": "Amazon Personalize は、ユーザーの行動履歴（閲覧・購入・視聴など）のデータから、ユーザーごとのおすすめ（パーソナライズされたレコメンデーション）を作るマネージドサービスで、機械学習の専門知識がなくても利用できます。Amazon Comprehend はテキスト分析、Amazon Kendra は文書の検索、Amazon Rekognition は画像・動画の分析を行うサービスで、いずれもおすすめの作成は主な用途ではありません。なお、Amazon Kendra は2026年7月30日から新しい利用者の受け付けを終えており、AWS は似た用途に Amazon Bedrock のナレッジベースを案内しています。ポイント：「あなたへのおすすめ」は Personalize。",
   "expl": [
     {
       "t": "p",
@@ -44,6 +44,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、Amazon Kendra は2026年7月30日から新しい利用者の受け付けを終えており、AWS は似た用途に Amazon Bedrock のナレッジベースを案内しています。"
+    },
+    {
       "t": "point",
       "text": "「あなたへのおすすめ」は **Personalize**。"
     }
@@ -72,6 +76,20 @@
         "url": "https://docs.aws.amazon.com/rekognition/latest/dg/moderation.html"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon Kendra availability change",
+          "url": "https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html"
+        },
+        {
+          "label": "AIF-C01 試験ガイド：対象の AWS サービス",
+          "url": "https://docs.aws.amazon.com/ja_jp/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

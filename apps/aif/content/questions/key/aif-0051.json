@@ -3,7 +3,7 @@
   "answer": [
     "A"
   ],
-  "explanation": "トークンは、LLMが文章を処理するときの最小単位で、単語・単語の一部・句読点などに分割されたものです。モデルの入力も出力もトークンの並びとして扱われ、Amazon Bedrock のテキスト生成モデルのオンデマンド料金も、入力・出力のトークン数で計算されます。AWS STS（一時的な認証情報を発行するサービス）が発行する資格情報なども「トークン」と呼ばれることがありますが、生成AIの文脈では意味が異なります。SageMaker Ground Truth などで付ける正解ラベルは教師あり学習の用語で、モデルの重みを保存するファイル形式もトークンとは無関係です。ポイント：トークン＝文章を細かく刻んだ処理単位で、料金や上限の基準にもなる。",
+  "explanation": "トークンは、LLMが文章を処理するときの最小単位で、単語・単語の一部・句読点などに分割されたものです。モデルの入力も出力もトークンの並びとして扱われ、Amazon Bedrock のテキスト生成モデルのオンデマンド料金も、入力・出力のトークン数で計算されます。AWS STS（一時的な認証情報を発行するサービス）が発行する資格情報なども「トークン」と呼ばれることがありますが、生成AIの文脈では意味が異なります。SageMaker Ground Truth などで付ける正解ラベルは教師あり学習の用語で、モデルの重みを保存するファイル形式もトークンとは無関係です。なお、Amazon SageMaker の Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。ポイント：トークン＝文章を細かく刻んだ処理単位で、料金や上限の基準にもなる。",
   "expl": [
     {
       "t": "p",
@@ -47,6 +47,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、Amazon SageMaker の Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。"
+    },
+    {
       "t": "point",
       "text": "トークン＝文章を細かく刻んだ処理単位で、料金や上限の基準にもなる。"
     }
@@ -75,6 +79,20 @@
         "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
       }
     ],
-    "changes": "解説の料金の説明を「テキスト生成モデルのオンデマンド料金」に限定した（埋め込みモデルは入力トークンのみで課金されるため）。"
+    "changes": "解説の料金の説明を「テキスト生成モデルのオンデマンド料金」に限定した（埋め込みモデルは入力トークンのみで課金されるため）。",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Training data labeling using humans with Amazon SageMaker Ground Truth",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+        },
+        {
+          "label": "AWS Service Availability Updates（2026-06-30）",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

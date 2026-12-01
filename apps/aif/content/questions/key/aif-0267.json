@@ -86,7 +86,21 @@
         "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
       }
     ],
-    "changes": "保守モードの SageMaker Model Monitor を正解にしていたので、データキャプチャで本番の入力をため、学習時の統計と定期的に比べる仕組み（AWS が Model Monitor の代わりとして示す構成）に書き直し。保守モードの Clarify を使った誤りの選択肢は、学習前に一度だけ確認する案に変更。正解の記号を B から D に。"
+    "changes": "保守モードの SageMaker Model Monitor を正解にしていたので、データキャプチャで本番の入力をため、学習時の統計と定期的に比べる仕組み（AWS が Model Monitor の代わりとして示す構成）に書き直し。保守モードの Clarify を使った誤りの選択肢は、学習前に一度だけ確認する案に変更。正解の記号を B から D に。",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon SageMaker Model Monitor availability change",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+        },
+        {
+          "label": "AWS Service Availability Updates（2026-06-30）",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+        }
+      ],
+      "changes": "解説の注記が公式の提供状況と合っていることを確かめた（直したところはない）。"
+    }
   },
   "choiceNotes": [
     [

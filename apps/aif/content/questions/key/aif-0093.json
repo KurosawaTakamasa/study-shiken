@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "Amazon Bedrock のプレイグラウンドは、コンソール上でモデルを選んでプロンプトを入力し、応答を確認できる機能です。コードを書かずに、モデルや推論パラメータを変えながら試せるため、モデル選定の初期検討に便利です。Guardrails は不適切な入出力を制御する機能、Agents は複数の手順のタスクを自動実行する機能、Knowledge Bases は RAG を構築する機能で、手軽な試行とは目的が異なります。ポイント：コードなしで「とりあえず試す」はプレイグラウンド。",
+  "explanation": "Amazon Bedrock のプレイグラウンドは、コンソール上でモデルを選んでプロンプトを入力し、応答を確認できる機能です。コードを書かずに、モデルや推論パラメータを変えながら試せるため、モデル選定の初期検討に便利です。Guardrails は不適切な入出力を制御する機能、Agents は複数の手順のタスクを自動実行する機能、Knowledge Bases は RAG を構築する機能で、手軽な試行とは目的が異なります。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：コードなしで「とりあえず試す」はプレイグラウンド。",
   "expl": [
     {
       "t": "p",
@@ -41,6 +41,10 @@
       "caption": "B〜D は手軽な試行とは目的が異なる"
     },
     {
+      "t": "p",
+      "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
+    },
+    {
       "t": "point",
       "text": "コードなしで「とりあえず試す」はプレイグラウンド。"
     }
@@ -61,6 +65,16 @@
         "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started-console.html"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon Bedrock Agents Classic maintenance mode",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

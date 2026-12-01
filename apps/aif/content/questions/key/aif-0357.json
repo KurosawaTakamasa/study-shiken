@@ -3,7 +3,7 @@
   "answer": [
     "A"
   ],
-  "explanation": "SageMaker Model Cards は、モデルの意図した用途、リスク評価、学習の詳細、評価結果などを1か所に記録する機能で、作成したモデルカードは PDF にエクスポートして社外と共有できます。AWS AI Service Cards は Amazon Rekognition など AWS が提供する AI サービスについて AWS が公開する資料で、顧客が独自に開発したモデルの説明にはなりません。AWS Artifact で入手できるのは AWS 自体のセキュリティやコンプライアンスの監査レポートで、個別のモデルの用途や評価結果は含まれません。Model Monitor のレポートは本番での品質やドリフトの監視結果で、用途やリスク評価をまとめた資料ではありません。ポイント：自社モデルの説明書は Model Cards、AWS の AI サービスの説明書は AI Service Cards。",
+  "explanation": "SageMaker Model Cards は、モデルの意図した用途、リスク評価、学習の詳細、評価結果などを1か所に記録する機能で、作成したモデルカードは PDF にエクスポートして社外と共有できます。AWS AI Service Cards は Amazon Rekognition など AWS が提供する AI サービスについて AWS が公開する資料で、顧客が独自に開発したモデルの説明にはなりません。AWS Artifact で入手できるのは AWS 自体のセキュリティやコンプライアンスの監査レポートで、個別のモデルの用途や評価結果は含まれません。Model Monitor のレポートは本番での品質やドリフトの監視結果で、用途やリスク評価をまとめた資料ではありません。なお、Amazon SageMaker の Model Monitor は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。ポイント：自社モデルの説明書は Model Cards、AWS の AI サービスの説明書は AI Service Cards。",
   "expl": [
     {
       "t": "p",
@@ -40,6 +40,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、Amazon SageMaker の Model Monitor は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。"
+    },
+    {
       "t": "point",
       "text": "自社モデルの説明書は **Model Cards**、AWS の AI サービスの説明書は **AI Service Cards**。"
     }
@@ -64,6 +68,20 @@
         "url": "https://repost.aws/knowledge-center/download-share-artifact-documents"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon SageMaker Model Monitor availability change",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+        },
+        {
+          "label": "AWS Service Availability Updates（2026-06-30）",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

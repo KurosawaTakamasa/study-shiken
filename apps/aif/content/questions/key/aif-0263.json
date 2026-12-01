@@ -3,7 +3,7 @@
   "answer": [
     "B"
   ],
-  "explanation": "Amazon Comprehend のカスタム分類は、ラベル付きのテキストを用意するだけで、自社独自のカテゴリに文章を分類するモデルをマネージドに作れる機能で、ML専門家やインフラ管理が不要という条件を満たします。組み込みの感情分析は肯定・否定などの感情を判定するだけで、独自の15区分には振り分けられません。Kendra は文書検索のサービスで、分類用に作られていないため精度や運用の面で不向きです。SageMaker AI での独自開発は可能ですが、学習やエンドポイントの運用負担が大きく条件に合いません。ポイント：独自カテゴリのテキスト分類＋ラベルあり＋運用負荷小＝Comprehend カスタム分類。",
+  "explanation": "Amazon Comprehend のカスタム分類は、ラベル付きのテキストを用意するだけで、自社独自のカテゴリに文章を分類するモデルをマネージドに作れる機能で、ML専門家やインフラ管理が不要という条件を満たします。組み込みの感情分析は肯定・否定などの感情を判定するだけで、独自の15区分には振り分けられません。Kendra は文書検索のサービスで、分類用に作られていないため精度や運用の面で不向きです。SageMaker AI での独自開発は可能ですが、学習やエンドポイントの運用負担が大きく条件に合いません。なお、Amazon Kendra は2026年7月30日から新しい利用者の受け付けを終えており、AWS は似た用途に Amazon Bedrock のナレッジベースを案内しています。ポイント：独自カテゴリのテキスト分類＋ラベルあり＋運用負荷小＝Comprehend カスタム分類。",
   "expl": [
     {
       "t": "p",
@@ -40,6 +40,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、Amazon Kendra は2026年7月30日から新しい利用者の受け付けを終えており、AWS は似た用途に Amazon Bedrock のナレッジベースを案内しています。"
+    },
+    {
       "t": "point",
       "text": "独自カテゴリのテキスト分類＋ラベルあり＋運用負荷小＝**Comprehend カスタム分類**。"
     }
@@ -64,6 +68,20 @@
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon Kendra availability change",
+          "url": "https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html"
+        },
+        {
+          "label": "AIF-C01 試験ガイド：対象の AWS サービス",
+          "url": "https://docs.aws.amazon.com/ja_jp/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

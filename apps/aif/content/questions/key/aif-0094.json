@@ -3,7 +3,7 @@
   "answer": [
     "B"
   ],
-  "explanation": "Amazon Bedrock のモデル評価機能では、精度や頑健性などの自動評価と、人の評価者による評価（ヒューマン評価）を使って、複数のモデルを比較できます。ユースケースに合ったモデルを選ぶ際に役立ちます。CloudWatch はメトリクス（数値データ）の収集と監視、Trusted Advisor は AWS 環境のベストプラクティス確認、SageMaker Model Monitor は SageMaker AI にデプロイしたモデルのデータ品質やドリフトを監視する機能で、Bedrock 上の複数モデルを自動評価と人の評価で比較する用途には使えません。ポイント：「どのモデルが良いか比べる」なら Bedrock の Model Evaluation。",
+  "explanation": "Amazon Bedrock のモデル評価機能では、精度や頑健性などの自動評価と、人の評価者による評価（ヒューマン評価）を使って、複数のモデルを比較できます。ユースケースに合ったモデルを選ぶ際に役立ちます。CloudWatch はメトリクス（数値データ）の収集と監視、Trusted Advisor は AWS 環境のベストプラクティス確認、SageMaker Model Monitor は SageMaker AI にデプロイしたモデルのデータ品質やドリフトを監視する機能で、Bedrock 上の複数モデルを自動評価と人の評価で比較する用途には使えません。なお、Amazon SageMaker の Model Monitor は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。ポイント：「どのモデルが良いか比べる」なら Bedrock の Model Evaluation。",
   "expl": [
     {
       "t": "p",
@@ -41,6 +41,10 @@
       "caption": "A・C・D は Bedrock 上の複数モデルを比較する用途には使えない"
     },
     {
+      "t": "p",
+      "text": "なお、Amazon SageMaker の Model Monitor は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。"
+    },
+    {
       "t": "point",
       "text": "「どのモデルが良いか比べる」なら Bedrock の Model Evaluation。"
     }
@@ -61,6 +65,20 @@
         "url": "https://aws.amazon.com/blogs/machine-learning/llm-as-a-judge-on-amazon-bedrock-model-evaluation/"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon SageMaker Model Monitor availability change",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+        },
+        {
+          "label": "AWS Service Availability Updates（2026-06-30）",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

@@ -80,6 +80,20 @@
         "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
       }
     ],
-    "changes": "問題文のサービス名を Amazon SageMaker Clarify に。解説に Clarify が新規の受付を終了したことの注記を足した。"
+    "changes": "問題文のサービス名を Amazon SageMaker Clarify に。解説に Clarify が新規の受付を終了したことの注記を足した。",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Clarify availability change - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
+        },
+        {
+          "label": "AWS Service Availability Updates（2026-06-30）",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+        }
+      ],
+      "changes": "解説の注記が公式の提供状況と合っていることを確かめた（直したところはない）。"
+    }
   }
 }

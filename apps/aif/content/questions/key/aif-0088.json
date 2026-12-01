@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "Amazon Bedrock は、さまざまな提供者の基盤モデルを、単一の API からサーバーレスで利用できるフルマネージドサービスです。インフラの構築や管理が不要で、利用した分だけ支払えます。Amazon EC2 で自前ホストするとインフラ管理が必要になります。SageMaker Ground Truth はデータのラベル付けのサービス、Amazon Comprehend は感情分析などの自然言語処理を行う学習済みAIサービスで、さまざまな基盤モデルを利用する用途には合いません。ポイント：「インフラ管理なしで複数の FM を API で」なら Bedrock。",
+  "explanation": "Amazon Bedrock は、さまざまな提供者の基盤モデルを、単一の API からサーバーレスで利用できるフルマネージドサービスです。インフラの構築や管理が不要で、利用した分だけ支払えます。Amazon EC2 で自前ホストするとインフラ管理が必要になります。SageMaker Ground Truth はデータのラベル付けのサービス、Amazon Comprehend は感情分析などの自然言語処理を行う学習済みAIサービスで、さまざまな基盤モデルを利用する用途には合いません。なお、Amazon SageMaker の Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。ポイント：「インフラ管理なしで複数の FM を API で」なら Bedrock。",
   "expl": [
     {
       "t": "p",
@@ -41,6 +41,10 @@
       "caption": "B・D は、さまざまな基盤モデルを利用する用途には合わない"
     },
     {
+      "t": "p",
+      "text": "なお、Amazon SageMaker の Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。"
+    },
+    {
       "t": "point",
       "text": "「インフラ管理なしで複数の FM を API で」なら Bedrock。"
     }
@@ -61,6 +65,20 @@
         "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Training data labeling using humans with Amazon SageMaker Ground Truth",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+        },
+        {
+          "label": "AWS Service Availability Updates（2026-06-30）",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

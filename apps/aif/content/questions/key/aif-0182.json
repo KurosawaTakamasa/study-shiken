@@ -88,7 +88,21 @@
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
       }
     ],
-    "changes": "保守モード（2026-07-30 から新規受付終了）の Amazon SageMaker Clarify を正解にしていた問題を、サービスに頼らない「SHAP による個々の予測の説明」を問う問題に書き直し、選択肢を手法に変えた。Clarify の状態は解説で1文だけ触れた。"
+    "changes": "保守モード（2026-07-30 から新規受付終了）の Amazon SageMaker Clarify を正解にしていた問題を、サービスに頼らない「SHAP による個々の予測の説明」を問う問題に書き直し、選択肢を手法に変えた。Clarify の状態は解説で1文だけ触れた。",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Clarify availability change - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
+        },
+        {
+          "label": "AWS Service Availability Updates（2026-06-30）",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+        }
+      ],
+      "changes": "解説の注記が公式の提供状況と合っていることを確かめた（直したところはない）。"
+    }
   },
   "choiceNotes": [
     [

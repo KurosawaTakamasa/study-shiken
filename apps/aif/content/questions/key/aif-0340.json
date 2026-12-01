@@ -4,7 +4,7 @@
     "A",
     "E"
   ],
-  "explanation": "Guardrails のプロンプト攻撃フィルターは、システムの指示を上書きしようとする入力を検出して遮断でき、入口での防御になります。さらに、Lambda 関数（エージェントが呼び出す処理）の IAM 権限やロジックを、対象の1件だけを扱える最小権限にしておけば、万一モデルがだまされても全注文の返金のような大きな被害を防げます。temperature を上げると応答のぶれが増えるだけで、攻撃への耐性は上がりません。モデルを大きくしても攻撃を確実に見抜ける保証はなく、根本的な対策になりません。最大トークン長は出力の長さの上限で、防御とは無関係です。ポイント：『入口で検知（Guardrails）』と『突破されても被害を限定（最小権限）』の多層防御。",
+  "explanation": "Guardrails のプロンプト攻撃フィルターは、システムの指示を上書きしようとする入力を検出して遮断でき、入口での防御になります。さらに、Lambda 関数（エージェントが呼び出す処理）の IAM 権限やロジックを、対象の1件だけを扱える最小権限にしておけば、万一モデルがだまされても全注文の返金のような大きな被害を防げます。temperature を上げると応答のぶれが増えるだけで、攻撃への耐性は上がりません。モデルを大きくしても攻撃を確実に見抜ける保証はなく、根本的な対策になりません。最大トークン長は出力の長さの上限で、防御とは無関係です。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：『入口で検知（Guardrails）』と『突破されても被害を限定（最小権限）』の多層防御。",
   "expl": [
     {
       "t": "p",
@@ -55,6 +55,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
+    },
+    {
       "t": "point",
       "text": "『入口で検知（Guardrails）』と『突破されても被害を限定（最小権限）』の多層防御。"
     }
@@ -75,6 +79,16 @@
         "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-injection.html"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon Bedrock Agents Classic maintenance mode",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+        }
+      ],
+      "changes": "問題文に今の名前（Agents Classic）を足した。答えは変わらない。"
+    }
   }
 }

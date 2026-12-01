@@ -4,7 +4,7 @@
     "A",
     "B"
   ],
-  "explanation": "Amazon SageMaker Feature Store は、計算済みの特徴量（モデルに入力する項目の値）を一元的に保存し、チーム間や学習と推論の間で共有できる機能なので要件①に合います。Amazon SageMaker Model Registry は、モデルのバージョンを登録し、承認済み・却下などの承認状態を管理できるので要件②に合います。Amazon SageMaker Pipelines は、データの準備から学習・評価・登録までの手順をワークフロー（決まった順に処理を進める流れ）として定義し、自動で繰り返し実行できるので要件③に合います。したがって、2つの対応がどちらも正しい A と B が正解です。Amazon SageMaker Clarify はバイアスの検出や予測の根拠の説明を行う機能で、特徴量の共有はできません。Amazon SageMaker Ground Truth はラベル付けの機能で、モデルの承認管理は行いません。Amazon Macie は Amazon S3 の機密データを見つけるサービスで、ML の流れの自動化はできません。ポイント：特徴量の共有は Feature Store、バージョンと承認は Model Registry、流れの自動化は Pipelines。",
+  "explanation": "Amazon SageMaker Feature Store は、計算済みの特徴量（モデルに入力する項目の値）を一元的に保存し、チーム間や学習と推論の間で共有できる機能なので要件①に合います。Amazon SageMaker Model Registry は、モデルのバージョンを登録し、承認済み・却下などの承認状態を管理できるので要件②に合います。Amazon SageMaker Pipelines は、データの準備から学習・評価・登録までの手順をワークフロー（決まった順に処理を進める流れ）として定義し、自動で繰り返し実行できるので要件③に合います。したがって、2つの対応がどちらも正しい A と B が正解です。Amazon SageMaker Clarify はバイアスの検出や予測の根拠の説明を行う機能で、特徴量の共有はできません。Amazon SageMaker Ground Truth はラベル付けの機能で、モデルの承認管理は行いません。Amazon Macie は Amazon S3 の機密データを見つけるサービスで、ML の流れの自動化はできません。なお、Amazon SageMaker の Clarify と Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。ポイント：特徴量の共有は Feature Store、バージョンと承認は Model Registry、流れの自動化は Pipelines。",
   "expl": [
     {
       "t": "p",
@@ -81,6 +81,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、Amazon SageMaker の Clarify と Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。"
+    },
+    {
       "t": "point",
       "text": "特徴量の共有は **Feature Store**、バージョンと承認は **Model Registry**、流れの自動化は **Pipelines**。"
     }
@@ -135,6 +139,24 @@
         "url": "https://aws.amazon.com/sagemaker/ai/features/"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Clarify availability change - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
+        },
+        {
+          "label": "Training data labeling using humans with Amazon SageMaker Ground Truth",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+        },
+        {
+          "label": "AWS Service Availability Updates（2026-06-30）",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

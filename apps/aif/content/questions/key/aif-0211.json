@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "AWS AI Service Cards は、AWS が提供するAIサービスごとに、想定ユースケースと制限事項、責任あるAIの設計上の考慮事項、デプロイや性能最適化のベストプラクティスをまとめて公開している資料です。Amazon Rekognition の顔照合などについても提供されています。SageMaker Model Cards は利用者が自分のモデルを記録するもの、AWS Artifact はコンプライアンス関連のレポートを入手するサービス、Clarify はバイアス検出と説明の機能です。ポイント：AWSのAIサービスの「取扱説明書」は AI Service Cards。",
+  "explanation": "AWS AI Service Cards は、AWS が提供するAIサービスごとに、想定ユースケースと制限事項、責任あるAIの設計上の考慮事項、デプロイや性能最適化のベストプラクティスをまとめて公開している資料です。Amazon Rekognition の顔照合などについても提供されています。SageMaker Model Cards は利用者が自分のモデルを記録するもの、AWS Artifact はコンプライアンス関連のレポートを入手するサービス、Clarify はバイアス検出と説明の機能です。なお、Amazon SageMaker の Clarify は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。ポイント：AWSのAIサービスの「取扱説明書」は AI Service Cards。",
   "expl": [
     {
       "t": "p",
@@ -48,6 +48,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、Amazon SageMaker の Clarify は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。"
+    },
+    {
       "t": "point",
       "text": "AWSのAIサービスの「取扱説明書」は AI Service Cards。"
     }
@@ -80,6 +84,20 @@
         "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Clarify availability change - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
+        },
+        {
+          "label": "AWS Service Availability Updates（2026-06-30）",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

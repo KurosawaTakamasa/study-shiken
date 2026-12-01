@@ -3,7 +3,7 @@
   "answer": [
     "B"
   ],
-  "explanation": "Amazon Bedrock のモデル呼び出しのログ記録（Model Invocation Logging）を有効にすると、入力したプロンプト、生成された応答、メタデータを Amazon S3 や Amazon CloudWatch Logs に保存できます。ログに個人情報が含まれることがあるため、保存先の暗号化とアクセス制限もあわせて考えます。AWS CloudTrail（API の呼び出し履歴を記録するサービス）は「だれが・いつ・どの API を呼んだか」を記録しますが、プロンプトや応答の本文は記録しません。AWS Artifact は AWS 自身のコンプライアンスレポートを入手するサービスで、自社アプリケーションのログはありません。Amazon SageMaker Ground Truth はデータにラベルを付ける作業を支援するサービスです。ポイント：API を呼んだ記録は CloudTrail、プロンプトと応答の中身はモデル呼び出しのログ記録。",
+  "explanation": "Amazon Bedrock のモデル呼び出しのログ記録（Model Invocation Logging）を有効にすると、入力したプロンプト、生成された応答、メタデータを Amazon S3 や Amazon CloudWatch Logs に保存できます。ログに個人情報が含まれることがあるため、保存先の暗号化とアクセス制限もあわせて考えます。AWS CloudTrail（API の呼び出し履歴を記録するサービス）は「だれが・いつ・どの API を呼んだか」を記録しますが、プロンプトや応答の本文は記録しません。AWS Artifact は AWS 自身のコンプライアンスレポートを入手するサービスで、自社アプリケーションのログはありません。Amazon SageMaker Ground Truth はデータにラベルを付ける作業を支援するサービスです。なお、Amazon SageMaker の Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。ポイント：API を呼んだ記録は CloudTrail、プロンプトと応答の中身はモデル呼び出しのログ記録。",
   "expl": [
     {
       "t": "p",
@@ -64,6 +64,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、Amazon SageMaker の Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。"
+    },
+    {
       "t": "point",
       "text": "API を呼んだ記録は **CloudTrail**、プロンプトと応答の中身は**モデル呼び出しのログ記録**。"
     }
@@ -105,6 +109,20 @@
         "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Training data labeling using humans with Amazon SageMaker Ground Truth",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+        },
+        {
+          "label": "AWS Service Availability Updates（2026-06-30）",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

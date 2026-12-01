@@ -4,7 +4,7 @@
     "B",
     "C"
   ],
-  "explanation": "Agents は、基盤モデルの推論能力を使ってユーザーの依頼を複数のステップに分解し、必要な処理を順に計画・実行（オーケストレーション）します。また、アクショングループに定義した API を Lambda 関数などを通じて呼び出し、内見予約の登録のような外部システムの操作を行えます。Agents は実行のたびにモデルの重みを再学習することはなく、モデルのカスタマイズは別の機能です。個人情報（PII）のマスクは Amazon Bedrock Guardrails の機密情報フィルターの役割で、Agents に Guardrails を関連付けて初めて適用されます。文書を継続事前学習用データに自動変換する機能は Agents にはありません。ポイント：Agents＝『計画（タスク分解）＋行動（API呼び出し）』。",
+  "explanation": "Agents は、基盤モデルの推論能力を使ってユーザーの依頼を複数のステップに分解し、必要な処理を順に計画・実行（オーケストレーション）します。また、アクショングループに定義した API を Lambda 関数などを通じて呼び出し、内見予約の登録のような外部システムの操作を行えます。Agents は実行のたびにモデルの重みを再学習することはなく、モデルのカスタマイズは別の機能です。個人情報（PII）のマスクは Amazon Bedrock Guardrails の機密情報フィルターの役割で、Agents に Guardrails を関連付けて初めて適用されます。文書を継続事前学習用データに自動変換する機能は Agents にはありません。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：Agents＝『計画（タスク分解）＋行動（API呼び出し）』。",
   "expl": [
     {
       "t": "p",
@@ -55,6 +55,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
+    },
+    {
       "t": "point",
       "text": "Agents＝『計画（タスク分解）＋行動（API呼び出し）』。"
     }
@@ -75,6 +79,16 @@
         "url": "https://aws.amazon.com/bedrock/faqs/"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon Bedrock Agents Classic maintenance mode",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+        }
+      ],
+      "changes": "問題文を「以前から使っている Agents（今の名前は Agents Classic）」にした（新しい利用者は作れないため）。答えは変わらない。"
+    }
   }
 }

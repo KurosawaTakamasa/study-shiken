@@ -125,6 +125,16 @@
         "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
       }
     ],
-    "changes": "保守モードで出題範囲外の AWS Audit Manager（正解）を、範囲内の AWS Config（Config ルールとコンフォーマンスパック）に書き直し。問題文を「設定がルールに沿っているかを継続的に評価・記録した証拠」に合わせ、選択肢から Audit Manager を外した。解説の Audit Manager の補足は、移行先として Config を案内していることに変えた。choiceNotes を追加。"
+    "changes": "保守モードで出題範囲外の AWS Audit Manager（正解）を、範囲内の AWS Config（Config ルールとコンフォーマンスパック）に書き直し。問題文を「設定がルールに沿っているかを継続的に評価・記録した証拠」に合わせ、選択肢から Audit Manager を外した。解説の Audit Manager の補足は、移行先として Config を案内していることに変えた。choiceNotes を追加。",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "AWS Audit Manager availability change",
+          "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html"
+        }
+      ],
+      "changes": "解説の注記が公式の提供状況と合っていることを確かめた（直したところはない）。"
+    }
   }
 }

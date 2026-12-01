@@ -3,7 +3,7 @@
   "answer": [
     "D"
   ],
-  "explanation": "Strands Agents はエージェントを「作る」ためのオープンソースの SDK（開発用のライブラリ）で、Amazon Bedrock AgentCore はエージェントを本番で「動かし、運用する」ための AWS のサービスです。AgentCore Runtime はサーバーレス（サーバーの管理が不要）の実行環境で、セッションの分離や自動の拡張を提供し、Strands Agents や LangGraph などのフレームワークを問わずに使えるため、既存のコードに入口の処理を少し加えるだけでデプロイできます。Strands Agents は AWS 上で動かせますし、Bedrock Agents（Classic）は保守モードで新しい利用者を受け付けておらず、作り直す必要もありません。SageMaker AI のトレーニングジョブはモデルを学習させるためのもので、エージェントを常時提供する仕組みではありません。AgentCore は特定のフレームワークに限定されないため、LangGraph への書き直しも不要です。ポイント：Strands Agents＝エージェントを作る SDK、AgentCore Runtime＝フレームワークを問わず本番で動かす場所。",
+  "explanation": "Strands Agents はエージェントを「作る」ためのオープンソースの SDK（開発用のライブラリ）で、Amazon Bedrock AgentCore はエージェントを本番で「動かし、運用する」ための AWS のサービスです。AgentCore Runtime はサーバーレス（サーバーの管理が不要）の実行環境で、セッションの分離や自動の拡張を提供し、Strands Agents や LangGraph などのフレームワークを問わずに使えるため、既存のコードに入口の処理を少し加えるだけでデプロイできます。Strands Agents は AgentCore Runtime などで AWS 上で動かせるので「AWS 上では動かせない」という前提が誤りで、作ったコードを生かせるのに別のしくみで作り直す必要もありません。SageMaker AI のトレーニングジョブはモデルを学習させるためのもので、エージェントを常時提供する仕組みではありません。AgentCore は特定のフレームワークに限定されないため、LangGraph への書き直しも不要です。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：Strands Agents＝エージェントを作る SDK、AgentCore Runtime＝フレームワークを問わず本番で動かす場所。",
   "expl": [
     {
       "t": "p",
@@ -54,7 +54,7 @@
         [
           "A（Agents Classic で作り直す）",
           "×",
-          "Strands Agents は AWS 上で動かせる。Bedrock Agents（Classic）は保守モードで新しい利用者を受け付けておらず、作り直す理由もない"
+          "Strands Agents は AgentCore Runtime などで AWS 上で動かせるので前提が誤り。作ったコードを生かせるのに、別のしくみで作り直す理由もない"
         ],
         [
           "B（SageMaker AI のトレーニングジョブ）",
@@ -74,6 +74,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
+    },
+    {
       "t": "point",
       "text": "**Strands Agents**＝エージェントを作る SDK、**AgentCore Runtime**＝フレームワークを問わず本番で動かす場所。"
     }
@@ -81,7 +85,7 @@
   "choiceNotes": [
     [
       "A",
-      "Strands Agents は AWS 上で動かせる。Bedrock Agents（Classic）は保守モードであり、作り直す理由もない。"
+      "「AWS 上では動かせない」という前提が誤り。Strands Agents は AgentCore Runtime などで AWS 上で動かせ、作ったコードを生かせるので作り直す理由もない。"
     ],
     [
       "B",
@@ -112,6 +116,16 @@
         "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/using-any-agent-framework.html"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon Bedrock Agents Classic maintenance mode",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+        }
+      ],
+      "changes": "誤りの選択肢 A の理由が「保守モードだから」に寄っていたのを、前提の誤りと役割の違いで説明するようにした。"
+    }
   }
 }

@@ -3,7 +3,7 @@
   "answer": [
     "D"
   ],
-  "explanation": "Amazon Bedrock Guardrails のコンテンツフィルターは、ヘイト、侮辱、性的表現、暴力、不正行為といったカテゴリの有害コンテンツを入力と出力の両方で検出し、強度を設定してブロックできます。プロンプト攻撃（ジェイルブレイクやプロンプトインジェクション）の検出もコンテンツフィルターのカテゴリに含まれます（こちらは利用者の入力が対象）。Model Monitor は本番モデルのデータ品質やドリフトの監視、AWS WAF はIPアドレスやリクエストのパターンでWebアクセスを制御するファイアウォール、Rekognition のラベル検出は画像内の物体認識で、いずれも生成AIの入出力の有害表現やプロンプト攻撃には対応しません。ポイント：有害表現＋プロンプト攻撃はコンテンツフィルター。",
+  "explanation": "Amazon Bedrock Guardrails のコンテンツフィルターは、ヘイト、侮辱、性的表現、暴力、不正行為といったカテゴリの有害コンテンツを入力と出力の両方で検出し、強度を設定してブロックできます。プロンプト攻撃（ジェイルブレイクやプロンプトインジェクション）の検出もコンテンツフィルターのカテゴリに含まれます（こちらは利用者の入力が対象）。Model Monitor は本番モデルのデータ品質やドリフトの監視、AWS WAF はIPアドレスやリクエストのパターンでWebアクセスを制御するファイアウォール、Rekognition のラベル検出は画像内の物体認識で、いずれも生成AIの入出力の有害表現やプロンプト攻撃には対応しません。なお、Amazon SageMaker の Model Monitor は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。ポイント：有害表現＋プロンプト攻撃はコンテンツフィルター。",
   "expl": [
     {
       "t": "p",
@@ -55,6 +55,10 @@
       "text": "A〜C は、いずれも生成AIの入出力の有害表現やプロンプト攻撃には対応しません。"
     },
     {
+      "t": "p",
+      "text": "なお、Amazon SageMaker の Model Monitor は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。"
+    },
+    {
       "t": "point",
       "text": "有害表現＋プロンプト攻撃はコンテンツフィルター。"
     }
@@ -79,6 +83,20 @@
         "url": "https://aws.amazon.com/bedrock/faqs/"
       }
     ],
-    "changes": "解説に、プロンプト攻撃の検出は利用者の入力が対象であることを補足した。"
+    "changes": "解説に、プロンプト攻撃の検出は利用者の入力が対象であることを補足した。",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon SageMaker Model Monitor availability change",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+        },
+        {
+          "label": "AWS Service Availability Updates（2026-06-30）",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

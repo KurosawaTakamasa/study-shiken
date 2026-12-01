@@ -4,7 +4,7 @@
     "C",
     "E"
   ],
-  "explanation": "外部文書に仕込まれた命令でモデルを操る攻撃（間接プロンプトインジェクション）には、被害の範囲を最小権限と人の承認で抑える対策と、取得元の限定や文書をデータとして扱う指示で入口を狭める対策を重ねるのが有効です。temperature を 0 にしても出力のばらつきが減るだけで、仕込まれた指示に従ってしまう点は変わりません。大きなモデルに替えても、攻撃に従わない保証にはなりません。暗号化は保存データの機密性を守るもので、エージェントが正規の権限で送信してしまう操作は防げません。ポイント：プロンプトインジェクションは「入口を狭める」と「できることを絞る」の多層で守る。",
+  "explanation": "外部文書に仕込まれた命令でモデルを操る攻撃（間接プロンプトインジェクション）には、被害の範囲を最小権限と人の承認で抑える対策と、取得元の限定や文書をデータとして扱う指示で入口を狭める対策を重ねるのが有効です。temperature を 0 にしても出力のばらつきが減るだけで、仕込まれた指示に従ってしまう点は変わりません。大きなモデルに替えても、攻撃に従わない保証にはなりません。暗号化は保存データの機密性を守るもので、エージェントが正規の権限で送信してしまう操作は防げません。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：プロンプトインジェクションは「入口を狭める」と「できることを絞る」の多層で守る。",
   "expl": [
     {
       "t": "p",
@@ -64,6 +64,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
+    },
+    {
       "t": "point",
       "text": "プロンプトインジェクションは「**入口を狭める**」と「**できることを絞る**」の多層で守る。"
     }
@@ -88,6 +92,16 @@
         "url": "https://aws.amazon.com/blogs/machine-learning/securing-amazon-bedrock-agents-a-guide-to-safeguarding-against-indirect-prompt-injections/"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon Bedrock Agents Classic maintenance mode",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+        }
+      ],
+      "changes": "問題文に今の名前（Agents Classic）を足した。答えは変わらない。"
+    }
   }
 }

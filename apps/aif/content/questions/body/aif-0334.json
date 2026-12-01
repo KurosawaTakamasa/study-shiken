@@ -5,7 +5,7 @@
   "topic": "Agents の機能",
   "level": "advanced",
   "status": "reviewed",
-  "question": "ある不動産会社が、Amazon Bedrock Agents で「週末に内見できる駅近の物件を探して、予約まで済ませて」といった依頼に対応するアシスタントを構築する。Agents が提供する機能として正しいものはどれか。（2つ選択）",
+  "question": "ある不動産会社が、以前から使っている Amazon Bedrock Agents（今の名前は Amazon Bedrock Agents Classic）で「週末に内見できる駅近の物件を探して、予約まで済ませて」といった依頼に対応するアシスタントを構築する。Agents が提供する機能として正しいものはどれか。（2つ選択）",
   "choices": [
     "実行のたびに基盤モデルの重みを自動で再学習し、精度を高める",
     "依頼を複数のステップに分解し、順番に実行する計画を立てる",

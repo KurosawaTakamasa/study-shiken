@@ -101,7 +101,17 @@
         "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
       }
     ],
-    "changes": "保守モードのAmazon Bedrock Agents（Agents Classic）を正解にした問題を、Amazon Bedrock AgentCoreを正解にする問題に書き直し。問題文を「作ったエージェントをインフラを管理せずに本番で動かす」に変更し、選択肢から旧Agentsを外した。"
+    "changes": "保守モードのAmazon Bedrock Agents（Agents Classic）を正解にした問題を、Amazon Bedrock AgentCoreを正解にする問題に書き直し。問題文を「作ったエージェントをインフラを管理せずに本番で動かす」に変更し、選択肢から旧Agentsを外した。",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon Bedrock Agents Classic maintenance mode",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+        }
+      ],
+      "changes": "解説の注記が公式の提供状況と合っていることを確かめた（直したところはない）。"
+    }
   },
   "choiceNotes": [
     [

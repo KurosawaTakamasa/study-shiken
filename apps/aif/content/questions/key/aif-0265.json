@@ -100,6 +100,20 @@
         "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
       }
     ],
-    "changes": "保守モードの Amazon Augmented AI（A2I、正解）から、Textract が返す確信度のしきい値で人の確認に振り分ける設計（ヒューマンインザループ）を問う問題に書き直し。「独自開発せずに」の条件を外し、保守モードの Ground Truth・Model Monitor・Clarify の選択肢を、抜き取り集計・Comprehend・全件自動採用に入れ替えた。choiceNotes を追加。"
+    "changes": "保守モードの Amazon Augmented AI（A2I、正解）から、Textract が返す確信度のしきい値で人の確認に振り分ける設計（ヒューマンインザループ）を問う問題に書き直し。「独自開発せずに」の条件を外し、保守モードの Ground Truth・Model Monitor・Clarify の選択肢を、抜き取り集計・Comprehend・全件自動採用に入れ替えた。choiceNotes を追加。",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Using Amazon Augmented AI for Human Review",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html"
+        },
+        {
+          "label": "AWS Service Availability Updates（2026-06-30）",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+        }
+      ],
+      "changes": "解説の注記が公式の提供状況と合っていることを確かめた（直したところはない）。"
+    }
   }
 }

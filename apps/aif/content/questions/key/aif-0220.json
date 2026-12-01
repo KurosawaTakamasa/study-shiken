@@ -3,7 +3,7 @@
   "answer": [
     "B"
   ],
-  "explanation": "Amazon Macie は、機械学習とパターンマッチングを使って Amazon S3 内の機密データ（個人を特定できる情報＝PIIなど）を検出するサービスです。CloudTrail はAPI操作の記録、Trusted Advisor はベストプラクティスに沿っているかのチェック、Audit Manager は監査用の証拠収集を行うサービスで、データの中身から個人情報を探す機能ではありません。ポイント：「S3の中の機密データを見つける」→Macie。",
+  "explanation": "Amazon Macie は、機械学習とパターンマッチングを使って Amazon S3 内の機密データ（個人を特定できる情報＝PIIなど）を検出するサービスです。CloudTrail はAPI操作の記録、Trusted Advisor はベストプラクティスに沿っているかのチェック、Audit Manager は監査用の証拠収集を行うサービスで、データの中身から個人情報を探す機能ではありません。なお、AWS Audit Manager は保守に入り、2026年4月30日から新しいアカウントでは使い始められません。AWS は代わりに AWS Config のコンフォーマンスパックを案内しています。ポイント：「S3の中の機密データを見つける」→Macie。",
   "expl": [
     {
       "t": "p",
@@ -41,6 +41,10 @@
       "caption": "Macie 以外は、データの中身から個人情報を探す機能ではありません。"
     },
     {
+      "t": "p",
+      "text": "なお、AWS Audit Manager は保守に入り、2026年4月30日から新しいアカウントでは使い始められません。AWS は代わりに AWS Config のコンフォーマンスパックを案内しています。"
+    },
+    {
       "t": "point",
       "text": "「S3の中の機密データを見つける」→Macie。"
     }
@@ -69,6 +73,20 @@
         "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "AWS Audit Manager availability change",
+          "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html"
+        },
+        {
+          "label": "Services in Maintenance - AWS General Reference",
+          "url": "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

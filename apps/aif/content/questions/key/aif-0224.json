@@ -3,7 +3,7 @@
   "answer": [
     "B"
   ],
-  "explanation": "Amazon SageMaker Model Cards は、モデルの用途、学習の詳細、評価結果、リスク評価などを記録・共有するための文書化機能で、ガバナンスや監査に役立ちます。Model Monitor は本番モデルのデータ品質やドリフト（データの傾向変化）を監視する機能、JumpStart は事前学習済みモデルやソリューションを使い始めるための機能、Ground Truth はデータのラベル付けを行う機能です。ポイント：「モデルの説明書・カルテ」→Model Cards。",
+  "explanation": "Amazon SageMaker Model Cards は、モデルの用途、学習の詳細、評価結果、リスク評価などを記録・共有するための文書化機能で、ガバナンスや監査に役立ちます。Model Monitor は本番モデルのデータ品質やドリフト（データの傾向変化）を監視する機能、JumpStart は事前学習済みモデルやソリューションを使い始めるための機能、Ground Truth はデータのラベル付けを行う機能です。なお、Amazon SageMaker の Model Monitor と Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。ポイント：「モデルの説明書・カルテ」→Model Cards。",
   "expl": [
     {
       "t": "p",
@@ -40,6 +40,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、Amazon SageMaker の Model Monitor と Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。"
+    },
+    {
       "t": "point",
       "text": "「モデルの説明書・カルテ」→Model Cards。"
     }
@@ -68,6 +72,24 @@
         "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon SageMaker Model Monitor availability change",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+        },
+        {
+          "label": "Training data labeling using humans with Amazon SageMaker Ground Truth",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+        },
+        {
+          "label": "AWS Service Availability Updates（2026-06-30）",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "AWS Artifact は、AWS 自身のセキュリティ・コンプライアンスに関するレポート（SOC レポート、ISO 認証など）や、一部の契約（BAA など）をセルフサービスで入手できるポータルです。Audit Manager は利用者自身の環境の監査証拠を集めるサービスで、AWS の第三者監査レポートを配布するものではありません。Config はリソース設定の記録・評価、CloudTrail は API 操作の記録です。ポイント：「AWSの認証・レポートを入手」→Artifact、「自社の証拠を集める」→Audit Manager。",
+  "explanation": "AWS Artifact は、AWS 自身のセキュリティ・コンプライアンスに関するレポート（SOC レポート、ISO 認証など）や、一部の契約（BAA など）をセルフサービスで入手できるポータルです。Audit Manager は利用者自身の環境の監査証拠を集めるサービスで、AWS の第三者監査レポートを配布するものではありません。Config はリソース設定の記録・評価、CloudTrail は API 操作の記録です。なお、AWS Audit Manager は保守に入り、2026年4月30日から新しいアカウントでは使い始められません。AWS は代わりに AWS Config のコンフォーマンスパックを案内しています。ポイント：「AWSの認証・レポートを入手」→Artifact、「自社の証拠を集める」→Audit Manager。",
   "expl": [
     {
       "t": "p",
@@ -40,6 +40,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、AWS Audit Manager は保守に入り、2026年4月30日から新しいアカウントでは使い始められません。AWS は代わりに AWS Config のコンフォーマンスパックを案内しています。"
+    },
+    {
       "t": "point",
       "text": "「**AWSの認証・レポートを入手**」→Artifact、「**自社の証拠を集める**」→Audit Manager。"
     }
@@ -64,6 +68,20 @@
         "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "AWS Audit Manager availability change",
+          "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html"
+        },
+        {
+          "label": "Services in Maintenance - AWS General Reference",
+          "url": "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

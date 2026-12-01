@@ -3,7 +3,7 @@
   "answer": [
     "D"
   ],
-  "explanation": "Amazon Bedrock Model Evaluation の自動評価では、組み込みのデータセットや独自のプロンプトデータセットを使い、正確性・毒性・堅牢性などの指標でモデルを評価・比較できます。人手をかけずに多数のモデルを同条件で比べられるのが利点です。Bedrock Agents のアクショングループはエージェントが実行する操作を定義する機能（Bedrock Agents は2026年7月30日から新規の受付を終え、現在は Agents Classic）、Knowledge Bases は RAG の機能です。SageMaker Ground Truth はデータのラベル付けが主な用途です。ポイント：Bedrock でモデル比較＝Model Evaluation。",
+  "explanation": "Amazon Bedrock Model Evaluation の自動評価では、組み込みのデータセットや独自のプロンプトデータセットを使い、正確性・毒性・堅牢性などの指標でモデルを評価・比較できます。人手をかけずに多数のモデルを同条件で比べられるのが利点です。Bedrock Agents のアクショングループはエージェントが実行する操作を定義する機能（Bedrock Agents は2026年7月30日から新規の受付を終え、現在は Agents Classic）、Knowledge Bases は RAG の機能です。SageMaker Ground Truth はデータのラベル付けが主な用途です。なお、Amazon SageMaker の Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。ポイント：Bedrock でモデル比較＝Model Evaluation。",
   "expl": [
     {
       "t": "p",
@@ -48,6 +48,10 @@
       "text": "なお、Bedrock Agents は2026年7月30日から新規の受付を終え、現在は **Agents Classic** です。"
     },
     {
+      "t": "p",
+      "text": "また、Amazon SageMaker の Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。"
+    },
+    {
       "t": "point",
       "text": "Bedrock で**モデル比較＝Model Evaluation**。"
     }
@@ -76,6 +80,24 @@
         "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-action-create.html"
       }
     ],
-    "changes": "解説に、Bedrock Agents のアクショングループの役割と、Agents Classic として新規受付を終えたことを補足した。"
+    "changes": "解説に、Bedrock Agents のアクショングループの役割と、Agents Classic として新規受付を終えたことを補足した。",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Training data labeling using humans with Amazon SageMaker Ground Truth",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+        },
+        {
+          "label": "AWS Service Availability Updates（2026-06-30）",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+        },
+        {
+          "label": "Amazon Bedrock Agents Classic maintenance mode",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

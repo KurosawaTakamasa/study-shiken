@@ -5,7 +5,7 @@
   "topic": "Agents（アクショングループの定義）",
   "level": "advanced",
   "status": "reviewed",
-  "question": "ある企業が Amazon Bedrock Agents で、受注照会 API と在庫照会 API の2つを1つのアクショングループに登録した。テストすると、ユーザーが「注文した商品はいつ届く？」と聞いても、エージェントが在庫照会 API を呼び出してしまうことが多い。最も効果的な改善策はどれか。",
+  "question": "ある企業が Amazon Bedrock Agents（今の名前は Amazon Bedrock Agents Classic）で、受注照会 API と在庫照会 API の2つを1つのアクショングループに登録した。テストすると、ユーザーが「注文した商品はいつ届く？」と聞いても、エージェントが在庫照会 API を呼び出してしまうことが多い。最も効果的な改善策はどれか。",
   "choices": [
     "エージェントの基盤モデルの temperature を上げ、別の API も試させる",
     "アクショングループの API スキーマで、各 API と引数の説明を具体的に書く",

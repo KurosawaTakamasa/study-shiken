@@ -104,6 +104,16 @@
         "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
       }
     ],
-    "changes": "保守モードの Amazon SageMaker Model Monitor（正解）から、本番データを学習時のベースラインと比べてずれの指標を Amazon CloudWatch のアラームで通知する考え方に書き直し（AWS が Model Monitor の代わりに案内している方法にもとづく）。選択肢を文の形にし、Ground Truth・Model Cards を CloudTrail・Trusted Advisor に入れ替えた。choiceNotes を追加。"
+    "changes": "保守モードの Amazon SageMaker Model Monitor（正解）から、本番データを学習時のベースラインと比べてずれの指標を Amazon CloudWatch のアラームで通知する考え方に書き直し（AWS が Model Monitor の代わりに案内している方法にもとづく）。選択肢を文の形にし、Ground Truth・Model Cards を CloudTrail・Trusted Advisor に入れ替えた。choiceNotes を追加。",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon SageMaker Model Monitor availability change",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-availability-change.html"
+        }
+      ],
+      "changes": "解説の注記が公式の提供状況と合っていることを確かめた（直したところはない）。"
+    }
   }
 }

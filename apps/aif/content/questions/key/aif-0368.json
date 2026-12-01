@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "AWS Artifact では AWS のコンプライアンスレポートの入手だけでなく、BAA などの契約（Artifact Agreements）の確認と締結をセルフサービスで行えます。Trusted Advisor のセキュリティチェックには、ルートユーザーのMFAやS3バケットの公開設定など基本的な推奨事項が含まれており、追加の準備なしにすぐ確認できます。Audit Manager は自社環境の監査証拠を集めるサービスで、AWS との契約手続きはできないため(1)を満たしません。Inspector は脆弱性スキャンのサービスで、MFA 設定などの推奨事項を確認するものではありません。Config でもルールを作れば評価できますが、ルールの準備が必要で(1)も満たしません。ポイント：AWSとの契約・AWS自身の監査報告書＝Artifact、自社の証拠収集＝Audit Manager。",
+  "explanation": "AWS Artifact では AWS のコンプライアンスレポートの入手だけでなく、BAA などの契約（Artifact Agreements）の確認と締結をセルフサービスで行えます。Trusted Advisor のセキュリティチェックには、ルートユーザーのMFAやS3バケットの公開設定など基本的な推奨事項が含まれており、追加の準備なしにすぐ確認できます。Audit Manager は自社環境の監査証拠を集めるサービスで、AWS との契約手続きはできないため(1)を満たしません。Inspector は脆弱性スキャンのサービスで、MFA 設定などの推奨事項を確認するものではありません。Config でもルールを作れば評価できますが、ルールの準備が必要で(1)も満たしません。なお、AWS Audit Manager は保守に入り、2026年4月30日から新しいアカウントでは使い始められません。AWS は代わりに AWS Config のコンフォーマンスパックを案内しています。ポイント：AWSとの契約・AWS自身の監査報告書＝Artifact、自社の証拠収集＝Audit Manager。",
   "expl": [
     {
       "t": "p",
@@ -69,6 +69,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、AWS Audit Manager は保守に入り、2026年4月30日から新しいアカウントでは使い始められません。AWS は代わりに AWS Config のコンフォーマンスパックを案内しています。"
+    },
+    {
       "t": "point",
       "text": "AWSとの契約・AWS自身の監査報告書＝**Artifact**、自社の証拠収集＝**Audit Manager**。"
     }
@@ -89,6 +93,20 @@
         "url": "https://aws.amazon.com/premiumsupport/faqs/"
       }
     ],
-    "changes": "解説の Trusted Advisor の例から、基本の（無料の）チェックに含まれない「公開されたアクセスキー」を外し、S3バケットの公開設定に替えた。"
+    "changes": "解説の Trusted Advisor の例から、基本の（無料の）チェックに含まれない「公開されたアクセスキー」を外し、S3バケットの公開設定に替えた。",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "AWS Audit Manager availability change",
+          "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html"
+        },
+        {
+          "label": "Services in Maintenance - AWS General Reference",
+          "url": "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

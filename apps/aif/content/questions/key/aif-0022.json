@@ -3,7 +3,7 @@
   "answer": [
     "B"
   ],
-  "explanation": "Amazon Rekognition は、画像や動画から物体・顔・テキストの検出や、不適切なコンテンツの検出（コンテンツモデレーション）を行えるマネージドサービスで、自分でモデルを学習させなくてもAPIを呼び出すだけで使えます。Amazon Textract は文書画像から文字や表を抽出するサービスで、画像の内容の適切さは判定しません。Amazon Comprehend はテキストを分析するサービス、Amazon Kendra は社内文書を検索するサービスです。ポイント：「画像・動画の中身を見る」は Rekognition。",
+  "explanation": "Amazon Rekognition は、画像や動画から物体・顔・テキストの検出や、不適切なコンテンツの検出（コンテンツモデレーション）を行えるマネージドサービスで、自分でモデルを学習させなくてもAPIを呼び出すだけで使えます。Amazon Textract は文書画像から文字や表を抽出するサービスで、画像の内容の適切さは判定しません。Amazon Comprehend はテキストを分析するサービス、Amazon Kendra は社内文書を検索するサービスです。なお、Amazon Kendra は2026年7月30日から新しい利用者の受け付けを終えており、AWS は似た用途に Amazon Bedrock のナレッジベースを案内しています。ポイント：「画像・動画の中身を見る」は Rekognition。",
   "expl": [
     {
       "t": "p",
@@ -40,6 +40,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、Amazon Kendra は2026年7月30日から新しい利用者の受け付けを終えており、AWS は似た用途に Amazon Bedrock のナレッジベースを案内しています。"
+    },
+    {
       "t": "point",
       "text": "「画像・動画の中身を見る」は Rekognition。"
     }
@@ -72,6 +76,20 @@
         "url": "https://aws.amazon.com/kendra/faqs/"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon Kendra availability change",
+          "url": "https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html"
+        },
+        {
+          "label": "AIF-C01 試験ガイド：対象の AWS サービス",
+          "url": "https://docs.aws.amazon.com/ja_jp/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

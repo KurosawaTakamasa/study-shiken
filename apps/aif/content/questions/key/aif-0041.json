@@ -4,7 +4,7 @@
     "B",
     "D"
   ],
-  "explanation": "Amazon SageMaker Pipelines は、データ処理・学習・評価・登録などの手順をワークフローとして定義し自動実行する機能で、毎回同じ手順で実行できるため再現性が高まります。Amazon SageMaker Model Registry は、学習済みモデルをバージョンごとに登録し、メタデータや承認状態（承認済み・却下など）を管理する機能です。これらはMLOps（機械学習モデルの開発から運用までを継続的・自動的に回すための考え方と仕組み）の中心になります。Ground Truth はラベル付け、Canvas はノーコードのモデル作成、Data Wrangler はデータ準備の機能で、ワークフロー自動化やモデルのバージョン管理は主目的ではありません。ポイント：手順の自動化は Pipelines、モデルの版管理は Model Registry。",
+  "explanation": "Amazon SageMaker Pipelines は、データ処理・学習・評価・登録などの手順をワークフローとして定義し自動実行する機能で、毎回同じ手順で実行できるため再現性が高まります。Amazon SageMaker Model Registry は、学習済みモデルをバージョンごとに登録し、メタデータや承認状態（承認済み・却下など）を管理する機能です。これらはMLOps（機械学習モデルの開発から運用までを継続的・自動的に回すための考え方と仕組み）の中心になります。Ground Truth はラベル付け、Canvas はノーコードのモデル作成、Data Wrangler はデータ準備の機能で、ワークフロー自動化やモデルのバージョン管理は主目的ではありません。なお、Amazon SageMaker の Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。ポイント：手順の自動化は Pipelines、モデルの版管理は Model Registry。",
   "expl": [
     {
       "t": "p",
@@ -65,6 +65,10 @@
       "text": "**MLOps** は、機械学習モデルの開発から運用までを継続的・自動的に回すための考え方としくみです。"
     },
     {
+      "t": "p",
+      "text": "なお、Amazon SageMaker の Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。"
+    },
+    {
       "t": "point",
       "text": "手順の自動化は Pipelines、モデルの版管理は Model Registry。"
     }
@@ -85,6 +89,20 @@
         "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Training data labeling using humans with Amazon SageMaker Ground Truth",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+        },
+        {
+          "label": "AWS Service Availability Updates（2026-06-30）",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

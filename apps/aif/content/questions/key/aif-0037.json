@@ -78,7 +78,21 @@
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
       }
     ],
-    "changes": "保守モードの Amazon SageMaker Ground Truth を正解にした問題を、サービスに頼らない「アクティブラーニングでラベル付けの作業を減らす」考え方を問う問題に書き直した。選択肢をすべて作り直し、正解の記号を C から D に変えた。"
+    "changes": "保守モードの Amazon SageMaker Ground Truth を正解にした問題を、サービスに頼らない「アクティブラーニングでラベル付けの作業を減らす」考え方を問う問題に書き直した。選択肢をすべて作り直し、正解の記号を C から D に変えた。",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Training data labeling using humans with Amazon SageMaker Ground Truth",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html"
+        },
+        {
+          "label": "AWS Service Availability Updates（2026-06-30）",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+        }
+      ],
+      "changes": "解説の注記が公式の提供状況と合っていることを確かめた（直したところはない）。"
+    }
   },
   "choiceNotes": [
     [

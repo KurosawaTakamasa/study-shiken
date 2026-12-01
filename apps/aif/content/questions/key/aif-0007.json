@@ -86,7 +86,21 @@
         "url": "https://aws.amazon.com/polly/faqs"
       }
     ],
-    "changes": "保守モードの Amazon SageMaker Clarify を正解にした選択肢を、サービスに頼らない「年齢層ごとの指標で偏りを測る」に書き直した。正解の記号を B・E から A・D に変え、解説に Clarify の受け付け終了を書き足した。"
+    "changes": "保守モードの Amazon SageMaker Clarify を正解にした選択肢を、サービスに頼らない「年齢層ごとの指標で偏りを測る」に書き直した。正解の記号を B・E から A・D に変え、解説に Clarify の受け付け終了を書き足した。",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Clarify availability change - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
+        },
+        {
+          "label": "AWS Service Availability Updates（2026-06-30）",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+        }
+      ],
+      "changes": "解説の注記が公式の提供状況と合っていることを確かめた（直したところはない）。"
+    }
   },
   "choiceNotes": [
     [

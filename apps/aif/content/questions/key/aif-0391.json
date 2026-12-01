@@ -133,6 +133,16 @@
         "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
       }
     ],
-    "changes": "保守モードの Amazon Kendra を正解にしていた問題を、Amazon Bedrock のナレッジベース（Managed Knowledge Base のコネクタで S3・SharePoint・Confluence を取り込む RAG）を正解にする問題に書き直した。出題範囲外の Amazon Forecast の選択肢を Amazon Translate に替え、正解の位置を A から C に移した。Kendra の新規受け付け終了は解説に残した。"
+    "changes": "保守モードの Amazon Kendra を正解にしていた問題を、Amazon Bedrock のナレッジベース（Managed Knowledge Base のコネクタで S3・SharePoint・Confluence を取り込む RAG）を正解にする問題に書き直した。出題範囲外の Amazon Forecast の選択肢を Amazon Translate に替え、正解の位置を A から C に移した。Kendra の新規受け付け終了は解説に残した。",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon Kendra availability change",
+          "url": "https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html"
+        }
+      ],
+      "changes": "解説の注記が公式の提供状況と合っていることを確かめた（直したところはない）。"
+    }
   }
 }

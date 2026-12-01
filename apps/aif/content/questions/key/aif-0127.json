@@ -3,7 +3,7 @@
   "answer": [
     "D"
   ],
-  "explanation": "pgvector は PostgreSQL にベクトルの保存と類似検索の機能を追加する拡張機能で、Amazon Aurora PostgreSQL や Amazon RDS for PostgreSQL で利用できます。既存のスキルや運用ノウハウを活かして、業務データと埋め込みを同じデータベースで扱えるのが利点です。Neptune はグラフデータベース、Timestream は時系列データベースです。Kendra はエンタープライズ検索サービスで、PostgreSQL のスキルを活かす選択肢ではありません。ポイント：PostgreSQL でベクトル＝pgvector。",
+  "explanation": "pgvector は PostgreSQL にベクトルの保存と類似検索の機能を追加する拡張機能で、Amazon Aurora PostgreSQL や Amazon RDS for PostgreSQL で利用できます。既存のスキルや運用ノウハウを活かして、業務データと埋め込みを同じデータベースで扱えるのが利点です。Neptune はグラフデータベース、Timestream は時系列データベースです。Kendra はエンタープライズ検索サービスで、PostgreSQL のスキルを活かす選択肢ではありません。なお、Amazon Kendra は2026年7月30日から新しい利用者の受け付けを終えており、AWS は似た用途に Amazon Bedrock のナレッジベースを案内しています。ポイント：PostgreSQL でベクトル＝pgvector。",
   "expl": [
     {
       "t": "p",
@@ -44,6 +44,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、Amazon Kendra は2026年7月30日から新しい利用者の受け付けを終えており、AWS は似た用途に Amazon Bedrock のナレッジベースを案内しています。"
+    },
+    {
       "t": "point",
       "text": "PostgreSQL でベクトル＝pgvector。"
     }
@@ -64,6 +68,20 @@
         "url": "https://docs.aws.amazon.com/kendra/latest/dg/what-is-kendra.html"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon Kendra availability change",
+          "url": "https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html"
+        },
+        {
+          "label": "AIF-C01 試験ガイド：対象の AWS サービス",
+          "url": "https://docs.aws.amazon.com/ja_jp/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

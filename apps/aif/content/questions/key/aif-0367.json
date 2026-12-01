@@ -3,7 +3,7 @@
   "answer": [
     "B"
   ],
-  "explanation": "AWS Config はリソースの設定がルールに準拠しているかを継続的に評価し、自動修復（Systems Manager の Automation を使って設定を戻す機能）まで設定できます。誰がいつ操作したかというAPI呼び出しの記録は CloudTrail で確認します。Audit Manager は監査用の証拠を集めて報告書にまとめるサービスで、設定を自動で元に戻す機能ではありません。Trusted Advisor はチェック結果から推奨事項を示すだけで、操作したプリンシパルの特定はできません。Trusted Advisor で検知して自動修正することもできず、Config の設定履歴は「何がどう変わったか」は分かっても誰が操作したかの主たる記録ではありません。ポイント：設定の状態と準拠＝Config、誰が何をしたか＝CloudTrail。",
+  "explanation": "AWS Config はリソースの設定がルールに準拠しているかを継続的に評価し、自動修復（Systems Manager の Automation を使って設定を戻す機能）まで設定できます。誰がいつ操作したかというAPI呼び出しの記録は CloudTrail で確認します。Audit Manager は監査用の証拠を集めて報告書にまとめるサービスで、設定を自動で元に戻す機能ではありません。Trusted Advisor はチェック結果から推奨事項を示すだけで、操作したプリンシパルの特定はできません。Trusted Advisor で検知して自動修正することもできず、Config の設定履歴は「何がどう変わったか」は分かっても誰が操作したかの主たる記録ではありません。なお、AWS Audit Manager は保守に入り、2026年4月30日から新しいアカウントでは使い始められません。AWS は代わりに AWS Config のコンフォーマンスパックを案内しています。ポイント：設定の状態と準拠＝Config、誰が何をしたか＝CloudTrail。",
   "expl": [
     {
       "t": "p",
@@ -65,6 +65,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、AWS Audit Manager は保守に入り、2026年4月30日から新しいアカウントでは使い始められません。AWS は代わりに AWS Config のコンフォーマンスパックを案内しています。"
+    },
+    {
       "t": "point",
       "text": "設定の状態と準拠＝**Config**、誰が何をしたか＝**CloudTrail**。"
     }
@@ -85,6 +89,20 @@
         "url": "https://repost.aws/knowledge-center/s3-bucket-public-access"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "AWS Audit Manager availability change",
+          "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html"
+        },
+        {
+          "label": "Services in Maintenance - AWS General Reference",
+          "url": "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

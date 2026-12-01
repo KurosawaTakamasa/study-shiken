@@ -3,7 +3,7 @@
   "answer": [
     "B"
   ],
-  "explanation": "Agents は、アクショングループに定義された OpenAPI スキーマ（または関数の定義）の説明文をもとに、どの API をどの引数で呼ぶかを基盤モデルが判断します。そのため、「注文番号から配送予定日を返す」のように、各 API の用途と引数を具体的に書き分けることが最も直接的な改善になります。temperature を上げると判断のぶれが増え、誤った API 呼び出しがかえって増える可能性があります。API の仕様書を Knowledge Bases で検索させても、呼び出し先の判断に使われるのはアクショングループの定義です。最大トークン長は出力の長さの上限で、API の選択精度とは関係しません。ポイント：エージェントの API 選択は『スキーマの説明文の質』で決まる。",
+  "explanation": "Agents は、アクショングループに定義された OpenAPI スキーマ（または関数の定義）の説明文をもとに、どの API をどの引数で呼ぶかを基盤モデルが判断します。そのため、「注文番号から配送予定日を返す」のように、各 API の用途と引数を具体的に書き分けることが最も直接的な改善になります。temperature を上げると判断のぶれが増え、誤った API 呼び出しがかえって増える可能性があります。API の仕様書を Knowledge Bases で検索させても、呼び出し先の判断に使われるのはアクショングループの定義です。最大トークン長は出力の長さの上限で、API の選択精度とは関係しません。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：エージェントの API 選択は『スキーマの説明文の質』で決まる。",
   "expl": [
     {
       "t": "p",
@@ -44,6 +44,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
+    },
+    {
       "t": "point",
       "text": "エージェントの API 選択は『スキーマの説明文の質』で決まる。"
     }
@@ -64,6 +68,16 @@
         "url": "https://docs.aws.amazon.com/solutions/automating-tasks-using-agents-for-amazon-bedrock/"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon Bedrock Agents Classic maintenance mode",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+        }
+      ],
+      "changes": "問題文に今の名前（Agents Classic）を足した。答えは変わらない。"
+    }
   }
 }

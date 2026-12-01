@@ -94,6 +94,16 @@
         "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
       }
     ],
-    "changes": "解説に、Amazon Bedrock Agents が今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新規の受付を終えていることを補足した（選択肢の名前は試験で使われる名前のまま）。"
+    "changes": "解説に、Amazon Bedrock Agents が今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新規の受付を終えていることを補足した（選択肢の名前は試験で使われる名前のまま）。",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon Bedrock Agents Classic maintenance mode",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+        }
+      ],
+      "changes": "解説の注記が公式の提供状況と合っていることを確かめた（直したところはない）。"
+    }
   }
 }

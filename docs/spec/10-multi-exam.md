@@ -448,6 +448,17 @@ study-shiken.com            ← 入口（apps/portal）。試験を選ぶ・お�
 - 結合テスト（sandbox。`apps/fe/tests/integration`）：122本すべて通過。追加は `mypage.test.ts` の3本（1問ずつで間違えると一覧に入り正解で消える・受験は数えない／本人の分だけ／ゲストは断られる）と `aif.test.ts` の2本（同じ内容と、正解・解説が入らないこと）。
 - E2E：fe `mypage.spec.ts`（1問ずつで解く → マイページに出る → 「間違えた問題を解き直す」で出し方が選ばれた「はじめ」の画面）、aif `user.spec.ts`（同じ流れと、375px で横にはみ出さない）。375px・1280px のスクリーンショットで見た目を確かめた。
 
+## 9-18. AWS AI の問題の提供状況の点検（2026-12-01。13-aws-clf-saa.md の要確認 Q12、開発者の決定「点検して直す」）
+
+- 公式で確かめたこと（すべて 2026-12-01）：試験ガイドは AIF-C01 のまま（改訂 1.2・2026-10-29。新しい版の発表はなし〈certification/coming-soon〉）。範囲内の一覧に SageMaker AI はあるが、Ground Truth・Clarify・Model Monitor・A2I・Kendra・Q Business・Audit Manager は個別には載っていない（分野4・5 で名前が出るのは Model Cards・Bedrock の評価・Guardrails・Config・Inspector・Artifact・CloudTrail・Trusted Advisor）。
+  SageMaker AI の A2I・Clarify・Debugger・Ground Truth・Model Monitor ほか、Kendra、Q Business、Bedrock Agents（今は Agents Classic）は、2026-06-30 の発表で保守になり、2026-07-30 から新しい利用者を受け付けていない（What's New「AWS Service Availability Updates」と各サービスのページ）。Ground Truth Plus・Mechanical Turk は提供終了。Nova Canvas・Nova Reel は 2026-09-30 に EOL。Audit Manager は 2026-04-30 から新しいアカウントで使えない。Q Developer の IDE プラグインは 2027-04-30 に終了予定（後継 Kiro）。
+- 結果：これらを**正解にしている問題は0問**（11-28 の書き直しで直っていた）。誤りの選択肢・問題文・解説に出る67問の key を直し、`factCheck.availability`（確認日・出典・何をしたか）を足した。
+  - 誤りの選択肢で使う問題：理由はもともと役割の違いだった。解説に「2026-07-30 から新しい利用者の受け付けを終えた（保守）」などの注記を足した。aif-0425 だけは理由が「保守モードだから」に寄っていたので、前提の誤りと役割の違いで書き直した。
+  - 解説で保守のサービスを勧めていた問題：aif-0355（Clarify → 指標そのもので確かめる）・0358（Clarify → SHAP のライブラリ）・0199（覚えるポイントから Clarify を外す）・0300・0410（Q Business → 後継の Amazon Quick）。aif-0166 は Agents Classic への名前の変更の日付を公式の発表日に直した。
+  - 問題文を直した6問（答えは変えていない）：aif-0333・0334・0340・0376（「Amazon Bedrock Agents（今の名前は Amazon Bedrock Agents Classic）」。0334 は「以前から使っている」も）、aif-0401・0409（提供を終えた Nova Canvas を外し「Amazon Bedrock の画像生成モデル」）。別のエージェントが正解を見ずに解き、6問とも正解と一致したので reviewed のままにした。
+- 回（sets.json）は変わらず、`aif-pool.json` だけ作り直した。lint・単体テスト（aif 109本）・build が通過。
+- 残した要確認：aif-0101 の正解「Amazon Q in QuickSight」は旧名（今は Amazon Quick の Quick Sight。試験ガイドの表記は「Amazon Quick」）で、名前を直すかは別に判断が要る。
+
 ## 9. 要確認事項（開発者に決めてほしいこと）
 
 1. **AWS AI のアプリの名前**（例：「AWS AI プラクティショナー模試」）と、入口の名前（「スタディしけん」のまま）。

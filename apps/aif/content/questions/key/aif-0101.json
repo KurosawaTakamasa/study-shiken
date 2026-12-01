@@ -3,7 +3,7 @@
   "answer": [
     "D"
   ],
-  "explanation": "Amazon Q in QuickSight は、BI サービスである Amazon QuickSight に組み込まれた生成AI機能で、自然な文章で質問するとデータに基づく回答やグラフ、ダッシュボード、データの要約（ストーリー）を作成できます。SQL などの専門知識がない業務担当者でもデータ分析ができるようになります。なお、Amazon QuickSight は現在、AWS Quick の機能の1つである AWS Quick Sight として提供されています。Amazon Athena は SQL で S3 のデータを分析するサービス、Amazon Q Developer は開発者向け、Bedrock Agents はタスクを自動実行するエージェントを作る機能です。ポイント：「自然な文章でグラフ・ダッシュボード」は Q in QuickSight。",
+  "explanation": "Amazon Q in QuickSight は、BI サービスである Amazon QuickSight に組み込まれた生成AI機能で、自然な文章で質問するとデータに基づく回答やグラフ、ダッシュボード、データの要約（ストーリー）を作成できます。SQL などの専門知識がない業務担当者でもデータ分析ができるようになります。なお、Amazon QuickSight は現在、AWS Quick の機能の1つである AWS Quick Sight として提供されています。Amazon Athena は SQL で S3 のデータを分析するサービス、Amazon Q Developer は開発者向け、Bedrock Agents はタスクを自動実行するエージェントを作る機能です。なお、Amazon Q Developer の IDE プラグインは2027年4月30日に提供を終える予定で、AWS は後継として Kiro を案内しています。また、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：「自然な文章でグラフ・ダッシュボード」は Q in QuickSight。",
   "expl": [
     {
       "t": "p",
@@ -44,6 +44,14 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、Amazon Q Developer の IDE プラグインは2027年4月30日に提供を終える予定で、AWS は後継として Kiro を案内しています。"
+    },
+    {
+      "t": "p",
+      "text": "また、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
+    },
+    {
       "t": "point",
       "text": "「自然な文章でグラフ・ダッシュボード」は Q in QuickSight。"
     }
@@ -64,6 +72,20 @@
         "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
       }
     ],
-    "changes": "QuickSight が AWS Quick の機能（AWS Quick Sight）になったことを解説に補足した。"
+    "changes": "QuickSight が AWS Quick の機能（AWS Quick Sight）になったことを解説に補足した。",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Services in Sunset - AWS General Reference（Amazon Q Developer IDE plugins）",
+          "url": "https://docs.aws.amazon.com/general/latest/gr/sunset_services.html"
+        },
+        {
+          "label": "Amazon Bedrock Agents Classic maintenance mode",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }

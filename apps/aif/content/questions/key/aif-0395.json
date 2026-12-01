@@ -111,6 +111,16 @@
         "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/what-is-nova-2.html"
       }
     ],
-    "changes": "提供を終了した Nova Canvas（画像生成）と Nova Reel（動画生成）を正解にしていた要件(2)(3)を、今のモデルの Nova 2 Sonic（リアルタイムの音声会話）と Nova Multimodal Embeddings（画像・動画・テキストの埋め込み）の要件に書き直した。選択肢をそれに合わせて替え、正解の位置を A から B に移した。Canvas と Reel の提供終了は解説に残した。"
+    "changes": "提供を終了した Nova Canvas（画像生成）と Nova Reel（動画生成）を正解にしていた要件(2)(3)を、今のモデルの Nova 2 Sonic（リアルタイムの音声会話）と Nova Multimodal Embeddings（画像・動画・テキストの埋め込み）の要件に書き直した。選択肢をそれに合わせて替え、正解の位置を A から B に移した。Canvas と Reel の提供終了は解説に残した。",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Model lifecycle (Legacy) - Amazon Bedrock（Nova Canvas・Nova Reel の EOL）",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html"
+        }
+      ],
+      "changes": "解説の注記が公式の提供状況と合っていることを確かめた（直したところはない）。"
+    }
   }
 }

@@ -100,6 +100,16 @@
         "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
       }
     ],
-    "changes": "「Amazon Bedrock Agents でも使えます」を、今は Agents Classic で新規の受付が終わっていることがわかる書き方に改め、既定の動き方が ReAct であることを補足した。"
+    "changes": "「Amazon Bedrock Agents でも使えます」を、今は Agents Classic で新規の受付が終わっていることがわかる書き方に改め、既定の動き方が ReAct であることを補足した。",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Amazon Bedrock Agents Classic maintenance mode",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
+        }
+      ],
+      "changes": "解説の注記が公式の提供状況と合っていることを確かめた（直したところはない）。"
+    }
   }
 }

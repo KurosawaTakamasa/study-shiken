@@ -3,7 +3,7 @@
   "answer": [
     "D"
   ],
-  "explanation": "SageMaker Feature Store は特徴量を一元的に保存・共有するサービスで、学習用の履歴を持つオフラインストアと、推論時に最新値を低レイテンシで返すオンラインストアを備えています。同じ特徴量を学習と推論の両方で使えるため、食い違い（学習・推論スキュー）を防げます。Data Wrangler は前処理を効率化しますが、推論時に最新値を低レイテンシで提供する仕組みではありません。Model Registry はモデルのバージョンと承認状態を管理するもので、特徴量の提供は行いません。Clarify は説明可能性やバイアスの分析ツールで、特徴量を削除しても根本原因は解決しません。ポイント：「学習と推論で同じ特徴量を」「オンラインで低レイテンシ」＝Feature Store。",
+  "explanation": "SageMaker Feature Store は特徴量を一元的に保存・共有するサービスで、学習用の履歴を持つオフラインストアと、推論時に最新値を低レイテンシで返すオンラインストアを備えています。同じ特徴量を学習と推論の両方で使えるため、食い違い（学習・推論スキュー）を防げます。Data Wrangler は前処理を効率化しますが、推論時に最新値を低レイテンシで提供する仕組みではありません。Model Registry はモデルのバージョンと承認状態を管理するもので、特徴量の提供は行いません。Clarify は説明可能性やバイアスの分析ツールで、特徴量を削除しても根本原因は解決しません。なお、Amazon SageMaker の Clarify は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。ポイント：「学習と推論で同じ特徴量を」「オンラインで低レイテンシ」＝Feature Store。",
   "expl": [
     {
       "t": "p",
@@ -58,6 +58,10 @@
       ]
     },
     {
+      "t": "p",
+      "text": "なお、Amazon SageMaker の Clarify は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。"
+    },
+    {
       "t": "point",
       "text": "「学習と推論で同じ特徴量を」「オンラインで低レイテンシ」＝**Feature Store**。"
     }
@@ -90,6 +94,20 @@
         "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
       }
     ],
-    "changes": ""
+    "changes": "",
+    "availability": {
+      "checked": "2026-12-01",
+      "sources": [
+        {
+          "label": "Clarify availability change - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-availability-change.html"
+        },
+        {
+          "label": "AWS Service Availability Updates（2026-06-30）",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
+        }
+      ],
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+    }
   }
 }
