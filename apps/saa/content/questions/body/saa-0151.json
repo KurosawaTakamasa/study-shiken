@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "RTO が数時間でよく費用を最も抑える DR（バックアップと復元と，CloudFormation による再構築）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある製造業の会社は，社内向けの在庫管理システムを1つのリージョンの EC2 インスタンスと Amazon RDS で動かしている。リージョンの障害に備えた災害対策を求められたが，止まっても業務への影響は小さく，RPO は24時間，RTO は8時間でよい。ふだんの費用を最も抑えて，この要件を満たす方法はどれか。",
   "choices": [
     "別のリージョンに少ない台数の EC2 と RDS のリードレプリカを常に動かし，障害時に Auto Scaling で台数を増やす。",

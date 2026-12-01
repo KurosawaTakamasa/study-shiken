@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "たまり続ける EBS スナップショットを自動で作り，古いものを消す（Amazon Data Lifecycle Manager）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，業務用の EC2 インスタンスの EBS ボリュームのスナップショットを，担当者が毎日手作業で取っている。古いスナップショットを消す決まりがないため数百個たまり，スナップショットの料金が増え続けている。復元に使うのは直近の30日分だけである。運用の手間を最小にし，最もコスト効率よくスナップショットを管理する方法はどれか。",
   "choices": [
     "Amazon Data Lifecycle Manager のポリシーで毎日スナップショットを作り，30日を過ぎたものを自動で消す。",

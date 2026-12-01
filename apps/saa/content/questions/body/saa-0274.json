@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "Service Catalog の製品・起動制約・TagOption（承認済みの構成だけを作らせ，タグを付けさせる）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，開発者が各自で Amazon EC2 と Amazon RDS の検証環境を作っている。しかし，承認していない構成で作られたり，費用を集計するための cost-center のタグが付いていなかったりする。開発者には承認済みの構成だけを自分で作らせ，作った資源には決まった値の cost-center のタグを付けさせたい。開発者に EC2 や RDS を直接作る権限を与えない，最小権限の方法はどれか。（2つ選択）",
   "choices": [
     "承認済みの構成を AWS Systems Manager のドキュメントにし，開発者に EC2 と RDS の作成の権限も与えて実行させる。",

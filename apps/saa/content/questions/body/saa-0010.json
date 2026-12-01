@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "IAM ポリシーの読み取り（aws:MultiFactorAuthPresent と Deny で MFA なしの操作を拒否）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，EC2 インスタンスを運用する担当者の IAM ユーザーに，次の IAM ポリシーだけをアタッチした。このユーザーには，ほかに許可や拒否を書いたポリシーは付いていない。担当者が MFA を使わずに，パスワードだけでマネジメントコンソールにサインインして操作したときの扱いとして，正しいものはどれか。",
   "code": {
     "lang": "json",

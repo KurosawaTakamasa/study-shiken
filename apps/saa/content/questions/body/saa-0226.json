@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Athena・Redshift・EMR の違い（サーバーなしの SQL・データウェアハウス・大規模な分散処理）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある小売企業は，AWS にデータ分析の基盤を作っている。用途は，(1) S3 に置いたログにときどき SQL で問い合わせる，(2) 店舗の売上を集めた大量の表を定型のレポートのために高速に集計する，(3) Apache Spark のプログラムで大量のデータを分散して処理する，の3つである。それぞれの用途に最も適したサービスの組み合わせはどれか。",
   "choices": [
     "(1) Amazon Redshift，(2) Amazon Athena，(3) Amazon EMR を使い，用途ごとに分ける。",

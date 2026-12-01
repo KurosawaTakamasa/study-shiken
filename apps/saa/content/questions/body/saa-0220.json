@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Web サイトのクリックの記録を最小の運用で S3 に溜める（Firehose のバッファと Parquet への変換）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるメディアの会社は，Web サイトのクリックの記録を JSON の形で集め，Amazon S3 に溜めて Amazon Athena で分析したい。記録は数分遅れて保存されてもよい。Athena が読み取るデータの量を減らすため，列指向の形式で保存したい。サーバーの管理をせず，運用の手間を最小にするには，どうすればよいか。",
   "choices": [
     "Amazon Kinesis Data Streams で受け取り，EC2 インスタンスの独自のアプリケーションで Parquet に変換して S3 に書き込む。",

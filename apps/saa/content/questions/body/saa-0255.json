@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "四半期に1度だけ読み，すぐに表示したい画像（Glacier Instant Retrieval）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある不動産会社は，物件の写真を Amazon S3 Standard に保存し，社内の Web アプリケーションで表示している。掲載を終えた物件の写真は，四半期ごとの社内の見直しのときにしか読まれないが，そのときはアプリケーションからミリ秒で表示できる必要がある。写真は作り直せず，長く保管する。最もコスト効率よく保存するには，掲載を終えた写真をどうすればよいか。",
   "choices": [
     "S3 Glacier Flexible Retrieval に移し，見直しの前に迅速取り出しで写真を復元しておく。",

@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "API Gateway の REST API・HTTP API・WebSocket API の違い",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある教育サービスの会社は，学習アプリに，講師と受講者がリアルタイムでメッセージをやり取りする機能を加える。サーバー側から接続中の受講者へ，受講者からの要求を待たずにメッセージを送れる必要がある。サーバーを管理しないため，Amazon API Gateway を使う。運用の手間を最小にして要件を満たすには，どの種類の API を作ればよいか。",
   "choices": [
     "REST API を作り，受講者のアプリが数秒ごとに新しいメッセージを問い合わせるようにする。",

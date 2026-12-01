@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "流れてくるデータを時間の区切りで集計する（Amazon Managed Service for Apache Flink）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある決済代行の会社は，加盟店の取引のデータを Amazon Kinesis Data Streams に流している。不正の兆候を早く見つけるため，加盟店ごとに1分の区切りで取引の件数と金額の合計を集計し，結果を数秒以内に別のストリームに書き出したい。集計を動かすサーバーやクラスターは管理せず，運用の手間を最小にしたい。どうすればよいか。",
   "choices": [
     "Amazon Data Firehose でデータを S3 に配信し，Amazon Athena で1分ごとに集計のクエリを実行する。",

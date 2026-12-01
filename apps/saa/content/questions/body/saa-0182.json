@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "HPC の計算で，S3 のデータを高速なファイルシステムとして使う（FSx for Lustre と S3 の連携）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある製薬会社の研究部門は，数百 TB のゲノムのデータを Amazon S3 に保存している。月に数回，数百台の EC2 インスタンスで並列の計算を行い，データを POSIX のファイルとして高いスループットで読み書きしたい。計算の結果は S3 に戻す必要がある。データを手作業でコピーせずに，運用の手間を最小にする方法はどれか。",
   "choices": [
     "Amazon EFS を作り，計算の前に AWS DataSync で S3 から EFS へデータを毎回コピーする。",

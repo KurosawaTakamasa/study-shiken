@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "EC2 Auto Scaling と AWS Auto Scaling（複数のサービスのスケーリングをまとめて設定）の違い",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社のアプリケーションは，AWS CloudFormation のスタックで作った EC2 の Auto Scaling グループ，Amazon ECS のサービス，プロビジョニング済みの容量の Amazon DynamoDB のテーブル，Aurora レプリカで構成されている。担当者は，これらの増減の設定を1か所でまとめて作り，推奨される設定も参考にしたい。運用の手間を最小にしてこの要件を満たす方法はどれか。",
   "choices": [
     "Amazon EC2 Auto Scaling の Auto Scaling グループに，ECS のサービスと DynamoDB のテーブルを追加して増減させる。",

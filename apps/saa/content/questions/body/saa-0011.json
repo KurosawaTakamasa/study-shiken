@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "IAM ポリシーの読み取り（s3:prefix の条件とポリシー変数でユーザーごとのフォルダだけを操作させる）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある設計事務所は，社員ごとに IAM ユーザーを作り，全員が入っている IAM グループに次のポリシーをアタッチした。バケット example-docs にはほかのポリシーはなく，社員はそれぞれ自分の IAM ユーザーで AWS CLI からアクセスする。IAM ユーザー名が user-a の社員の操作の結果として，正しいものはどれか。",
   "code": {
     "lang": "json",

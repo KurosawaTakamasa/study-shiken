@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "期限を過ぎた DynamoDB の項目を書き込みのキャパシティを使わずに消す（TTL）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるオンラインゲームの会社は，プレイヤーのセッション情報を Amazon DynamoDB の表に保存している。各項目は作られてから 24 時間を過ぎると不要になる。今は毎晩 Amazon EC2 インスタンスのバッチが表をスキャンして期限切れの項目を消しており，その読み書きのキャパシティの費用とバッチの管理が負担になっている。削除は期限から数日遅れてもよい。運用の手間を最小にして，最もコスト効率よく期限切れの項目を消す方法はどれか。",
   "choices": [
     "バッチを AWS Lambda 関数に置き換え，Amazon EventBridge Scheduler で毎晩スキャンと削除を行う。",

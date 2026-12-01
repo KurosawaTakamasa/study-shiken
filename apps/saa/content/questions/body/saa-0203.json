@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "DynamoDB のテーブルの定義を読み，別の属性での検索を速くする（グローバルセカンダリインデックス）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある通販の会社は，注文を次の定義の Amazon DynamoDB のテーブルに保存している。各項目には，ほかに顧客の ID（CustomerId）と注文日時（OrderDate）の属性がある。顧客ごとの注文を新しい順に表示する画面は，今はテーブル全体を Scan して絞り込んでおり，遅いうえに読み込みのキャパシティを多く使う。テーブルを作り直さずに，この検索を Query で行えるようにする方法はどれか。",
   "code": {
     "lang": "yaml",

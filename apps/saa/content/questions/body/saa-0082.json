@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "複数アカウントの検出結果と設定のチェックを AWS Security Hub CSPM の委任管理者に集める",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある小売会社は，AWS Organizations で約50のアカウントを管理し，各アカウントで Amazon GuardDuty と Amazon Inspector を有効にしている。セキュリティチームは，すべてのアカウントの検出結果と，AWS のセキュリティのベストプラクティスに沿った設定のチェックの結果を，セキュリティ専用のアカウントでまとめて見たい。新しく作るアカウントも自動で対象にし，運用の手間を最小にする方法はどれか。",
   "choices": [
     "セキュリティ専用のアカウントを AWS Security Hub CSPM の委任管理者に指定し，組織のアカウントを自動でメンバーにする。",

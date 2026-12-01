@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "API Gateway の Cognito ユーザープールオーソライザー",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，会員向けの Web アプリの API を Amazon API Gateway の REST API と AWS Lambda で作っている。会員は Amazon Cognito ユーザープールで登録とサインインをしている。API はサインインした会員だけが呼び出せるようにしたいが，トークンを検証するコードを自分で書いて保守するのは避けたい。運用の手間を最小にして実現するにはどうすればよいか。",
   "choices": [
     "Lambda オーソライザーを作り，ユーザープールの公開鍵でトークンの署名と有効期限を検証するコードを書く。",

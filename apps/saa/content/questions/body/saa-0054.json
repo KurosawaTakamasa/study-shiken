@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "ALB に CloudFront 経由のアクセスだけを通す（マネージドプレフィックスリストとカスタムヘッダー）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるメディアの会社は，ニュースサイトを Amazon CloudFront で配信し，オリジンにインターネット向けの Application Load Balancer（ALB）を使っている。CloudFront には AWS WAF のウェブ ACL を関連付けている。最近，攻撃者が ALB の DNS 名に直接リクエストを送り，WAF の検査を迂回していることが分かった。既存の構成を大きく変えずに，ALB が自社の CloudFront のディストリビューションを経由したリクエストだけを受け付けるようにするには，どの2つを組み合わせればよいか。（2つ選択）",
   "choices": [
     "ALB のセキュリティグループのインバウンドルールを，すべての送信元からの HTTPS の通信だけに絞る。",

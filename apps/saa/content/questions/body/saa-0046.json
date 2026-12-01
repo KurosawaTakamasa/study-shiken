@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "AWS WAF・AWS Shield・Amazon GuardDuty の役割の違い",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある旅行予約サイトの会社は，Application Load Balancer（ALB）の背後の EC2 インスタンスで Web アプリケーションを動かしている。セキュリティの担当者は，SQL インジェクションなどの悪意のある HTTP リクエストの遮断，DDoS 攻撃からの保護，アカウント内の不審な API の呼び出しや通信の検知の3つを，AWS のマネージドサービスで実現したい。運用の手間を最小にするには，どの組み合わせが最も適切か。",
   "choices": [
     "HTTP リクエストの遮断に AWS Shield，DDoS 攻撃からの保護に AWS WAF，不審な動きの検知に Amazon GuardDuty を使う。",

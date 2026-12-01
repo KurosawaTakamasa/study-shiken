@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "Trusted Advisor のコスト最適化のチェック（使われていない資源の発見）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，AWS Business Support+ を契約している。複数のチームが長年使ってきた AWS アカウントには，どの EC2 インスタンスにも関連付けられていない Elastic IP アドレスや，ほとんど使われていない Amazon EBS ボリュームが残っていると思われる。新しい仕組みを作らずに，運用の手間を最小にして，このような使われていない資源を一覧で見つけるには，どうすればよいか。",
   "choices": [
     "AWS Budgets で資源の種類ごとに予算を作り，予算を超えた種類の資源を使われていない資源と判断する。",

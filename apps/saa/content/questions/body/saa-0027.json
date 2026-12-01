@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "AWS Managed Microsoft AD と AD Connector の違い",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，オンプレミスに Active Directory を持っていない。今回，AWS 上で Windows Server の Amazon EC2 インスタンスを動かすことになり，インスタンスをドメインに参加させてグループポリシーで管理したい。ドメインコントローラーのパッチ適用や冗長化は AWS に任せ，運用の手間を最小にしたい。どうすればよいか。",
   "choices": [
     "AD Connector を作成し，EC2 インスタンスを AD Connector が示すドメインに参加させる。",

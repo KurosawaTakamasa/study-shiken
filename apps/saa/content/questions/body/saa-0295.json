@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "VPN の帯域が足りないとき，専用線を引かずに広げる（Transit Gateway の VPN と ECMP）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある製造業の会社は，工場のネットワークと VPC を，仮想プライベートゲートウェイを使う AWS Site-to-Site VPN（静的ルーティング）でつないでいる。工場から送る生産データが増え，多数の通信を合わせて約 2 Gbps の帯域が必要になったが，今は1本のトンネルの上限（約 1.25 Gbps）で頭打ちになっている。専用線は準備に数か月かかるので使わない。工場のルーターは BGP と ECMP に対応している。最もコスト効率よく帯域を広げる方法はどれか。",
   "choices": [
     "Transit Gateway を作って VPC を付け，BGP を使う VPN 接続を作って，ECMP で2本のトンネルを同時に使う。",

@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "Lambda 関数の秘密情報を環境変数に平文で置かない（Secrets Manager と拡張機能のキャッシュ）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるゲームの会社は，1分間に数千回呼び出される AWS Lambda 関数で，外部の決済サービスの API キーを使っている。API キーは今，関数の環境変数に値のまま入っており，関数の設定を見られる人に見えてしまう。API キーを Secrets Manager で管理することにした。Secrets Manager の API の呼び出しを減らし，最もコスト効率よく取得する方法はどれか。",
   "choices": [
     "API キーは環境変数に値のまま残し，関数の設定を見られる IAM ユーザーを IAM ポリシーで減らしておく。",

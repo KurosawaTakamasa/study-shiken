@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "一定の負荷はベースを Savings Plans，ピークはスポットを混ぜた Auto Scaling グループ",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，会員向けの Web アプリケーションを ALB と Amazon EC2 の Auto Scaling グループで動かしている。1日を通して最低10台が必要で，夕方の数時間だけ最大30台まで増える。Web 層はステートレスで，増えた分のインスタンスは中断されても残りのインスタンスが処理を引き継げる。最低10台は中断させずに，全体の費用を最も抑えたい。どうすればよいか。",
   "choices": [
     "30台分の Savings Plans を購入し，すべてのインスタンスをオンデマンドインスタンスで起動する。",

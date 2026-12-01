@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Auto Scaling グループで ELB のヘルスチェックを使う（EC2 のステータスチェックとの違い）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある学習サービスの会社は，Application Load Balancer（ALB）の背後で，Auto Scaling グループの EC2 インスタンスを使って Web アプリケーションを動かしている。ときどきアプリケーションのプロセスが応答しなくなり，ALB のヘルスチェックでは異常と判定されるが，そのインスタンスは置き換えられずに残り続ける。運用の手間を最小にして，このようなインスタンスを自動で置き換えるにはどうすればよいか。",
   "choices": [
     "Auto Scaling グループのヘルスチェックの設定で，Elastic Load Balancing のヘルスチェックを有効にする。",

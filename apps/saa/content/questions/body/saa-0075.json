@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "組織のアカウント全体で，タグに応じたバックアップの方針を一元で適用する（AWS Organizations のバックアップポリシー）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある製造会社は，AWS Organizations で約40の AWS アカウントを管理している。各アカウントのチームが AWS Backup のバックアッププランを個別に作っており，バックアップの漏れや保持期間のばらつきを監査で指摘された。タグ backup=daily が付いたリソースを，すべてのアカウントで同じ方針で毎日バックアップし，各アカウントでは方針を変更できないようにしたい。運用の手間を最小にする方法はどれか。",
   "choices": [
     "同じ内容のバックアッププランを AWS CloudFormation のテンプレートで配り，各チームに作成を依頼する。",

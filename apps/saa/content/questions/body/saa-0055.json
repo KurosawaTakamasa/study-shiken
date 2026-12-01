@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "利用者からオリジンまで HTTPS で通す（プロトコルポリシーと ACM の us-east-1 の証明書）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある証券の会社は，東京リージョンの Application Load Balancer（ALB）をオリジンにした Amazon CloudFront で，独自ドメイン www.example.com の Web サイトを配信している。ALB には東京リージョンの ACM の証明書で HTTPS のリスナーを設定済みである。監査で，利用者から CloudFront まで，CloudFront から ALB までのすべての通信を暗号化することを求められた。HTTP で来た利用者を締め出さずに，証明書の更新の手間を最小にするには，どうすればよいか。",
   "choices": [
     "us-east-1 の ACM で発行した証明書を CloudFront に設定し，ビューワーは HTTP を HTTPS にリダイレクト，オリジンは HTTPS のみにする。",

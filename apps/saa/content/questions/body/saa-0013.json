@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "タグに基づくアクセス制御（ABAC：aws:PrincipalTag と aws:ResourceTag）でプロジェクトごとに EC2 の操作を制限する",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある研究機関は，1つの AWS アカウントで多数の研究プロジェクトの EC2 インスタンスを動かしている。研究者の IAM ロールと各インスタンスには，プロジェクト名を値にしたタグ project が付いている。研究者には自分のプロジェクトのインスタンスだけを起動・停止させたい。プロジェクトが増えてもポリシーを書き換えずに済む，運用の手間が最も少ない方法はどれか。",
   "choices": [
     "プロジェクトごとに IAM ポリシーを作り，Resource にそのプロジェクトのインスタンスの ARN を並べて書く。",

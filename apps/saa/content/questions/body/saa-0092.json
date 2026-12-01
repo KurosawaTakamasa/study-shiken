@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "在宅の社員がプライベートサブネットの社内システムに安全に接続する（Client VPN と AD の認証）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，VPC のプライベートサブネットで社内向けの業務システムを動かしている。社員のアカウントは AWS Directory Service for Microsoft Active Directory で管理している。在宅勤務の社員が自宅の PC から業務システムを使えるようにしたい。社員が今の AD のアカウントで認証し，運用の手間を最小にできる方法はどれか。",
   "choices": [
     "パブリックサブネットに EC2 インスタンスを立てて VPN のソフトウェアを自分で入れ，AD と連携させて社員を認証する。",

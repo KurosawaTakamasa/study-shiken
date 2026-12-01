@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "Dedicated Hosts と Dedicated Instances の違い（物理サーバーの見え方とライセンス）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，オンプレミスで使っているデータベースのソフトウェアを Amazon EC2 に移す。このソフトウェアのライセンスは物理サーバーのソケット数とコア数で数える契約で，今持っているライセンスをそのまま使いたい。そのため，インスタンスが動く物理サーバーのソケットとコアの数を確認でき，同じ物理サーバーに続けて配置できる必要がある。この要件を満たすものはどれか。",
   "choices": [
     "共有のテナンシーのインスタンスで起動し，EC2 Instance Savings Plans で料金を割り引く。",

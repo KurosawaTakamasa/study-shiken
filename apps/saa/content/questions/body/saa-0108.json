@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "AWS Serverless Application Repository の役割（公開されたサーバーレスアプリを再利用する）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社の開発チームは，画像の形式の変換やログの転送など，よくあるサーバーレスの処理を毎回一から作っている。ほかの開発者が公開したサーバーレスのアプリケーションを探し，必要な値を設定するだけでデプロイしたい。また，自社で作ったアプリケーションを組織の中のほかのチームと共有したい。この目的に最も適したものはどれか。",
   "choices": [
     "AWS CloudFormation の StackSets で，テンプレートを複数のアカウントとリージョンに一度にデプロイする。",

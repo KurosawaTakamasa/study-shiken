@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "I/O の料金が大きい Aurora の費用を下げて予測しやすくする（Aurora I/O-Optimized）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある決済代行の会社は，取引の記録に Amazon Aurora PostgreSQL の DB クラスター（ストレージの設定は Aurora Standard）を使っている。書き込みと読み取りが絶えず多く，請求を調べると Aurora の費用の約半分が I/O の料金で，月ごとの I/O の量も大きく変わるため予算を立てにくい。DB インスタンスのクラスは今のままで性能が足りている。アプリを変えず，費用を下げて月ごとの費用を予測しやすくする，最もコスト効率のよい方法はどれか。",
   "choices": [
     "DB クラスターを Aurora Serverless に移し，負荷に合わせて容量を自動で増減させて費用を下げる。",

@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "ECS のタスクに DB のパスワードを渡す（タスク定義の secrets とタスク実行ロール）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Amazon ECS（AWS Fargate）でコンテナのアプリケーションを動かしている。データベースのパスワードは，タスク定義の環境変数に値のまま書かれている。パスワードを Secrets Manager に移し，アプリケーションは今までと同じ名前の環境変数で読めるようにしたい。アプリケーションのコードを変えずに，最小権限で要件を満たす方法はどれか。",
   "choices": [
     "タスク定義の environment にシークレットの ARN を書き，アプリケーションのコードが ARN を使ってシークレットを取得する。",

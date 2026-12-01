@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "海外の利用者からのキャッシュできない API の応答を速くする（Global Accelerator）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある旅行予約の会社は，東京リージョンの Application Load Balancer（ALB）の後ろで予約の API を動かしている。欧州と北米の利用者から，応答が遅く，ときどき接続が途切れるという声が届いている。API の応答は利用者ごとに異なるのでキャッシュできず，一部の法人の利用者は接続先を固定の IP アドレスで許可したいと求めている。アプリとデータベースの場所を変えずに，これらを最も少ない手間で満たす方法はどれか。",
   "choices": [
     "ALB の前に Amazon CloudFront を置き，API の応答をエッジロケーションに1日キャッシュしてから利用者に返す。",

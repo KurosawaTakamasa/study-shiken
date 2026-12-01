@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "DynamoDB の読み取りをマイクロ秒にするキャッシュ（ElastiCache と DynamoDB Accelerator〔DAX〕の違い）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある動画配信の会社は，利用者の視聴履歴を Amazon DynamoDB のテーブルに保存している。人気の作品の画面では同じ項目の読み取りが集中し，応答をマイクロ秒単位まで速くしたい。アプリは DynamoDB の API を呼ぶ今のコードのまま，変更を最小にしたい。この要件を満たし，運用の手間が最も少ないキャッシュの構成はどれか。",
   "choices": [
     "Amazon ElastiCache のクラスターを作り，読み取りのたびに先にキャッシュを調べ，なければテーブルから読んで書き込むようにアプリを作り直す。",

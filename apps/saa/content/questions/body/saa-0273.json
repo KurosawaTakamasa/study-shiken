@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "一括請求での RI・Savings Plans の割引の共有と，特定のアカウントの共有の停止",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，AWS Organizations の一括請求で10の AWS アカウントの費用をまとめて支払っている。本番のアカウントで Compute Savings Plans を購入したが，購入した分を使い切らない時間帯があり，その分の割引を開発用のアカウントにも回したい。一方，共同事業に使う1つのアカウントだけは，ほかのアカウントの割引を受けずに費用を単独で計算したい。運用の手間を最小にしてこの要件を満たすには，どうすればよいか。",
   "choices": [
     "開発用の各アカウントでも同じ種類の Compute Savings Plans を購入し，共同事業のアカウントでは購入しない。",

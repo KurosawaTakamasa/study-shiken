@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "SCP の読み取り（ec2:InstanceType の条件で高価なインスタンスタイプの起動を拒否する）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，AWS Organizations で開発用の OU を作り，費用を抑えるために次の SCP をアタッチした。開発用の OU とその上の root には，既定の FullAWSAccess の SCP もアタッチされており，ほかの SCP はない。開発用の OU のメンバーアカウントで EC2 インスタンスを起動するときの扱いとして，正しいものはどれか。",
   "code": {
     "lang": "json",

@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "VPC ピアリングは推移しない（多数の VPC を相互につなぐ Transit Gateway との違い）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある製造業の会社は，工場ごとに3つの VPC（A・B・C）を使っている。VPC A と VPC B，VPC B と VPC C をそれぞれ VPC ピアリングで接続したが，VPC A のサーバーから VPC C のサーバーには通信できない。VPC は今後も工場の数に合わせて増える予定である。すべての VPC を相互に通信させ，接続とルートの管理の手間を最小にするには，どうすればよいか。",
   "choices": [
     "VPC B のルートテーブルに VPC A と VPC C の CIDR へのルートを追加し，VPC B を2つの VPC の中継点にする。",

@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "DMS のフルロードと，継続的な変更の複製（CDC）の違い",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある EC サイトの会社は，オンプレミスの MySQL のデータベースを Amazon RDS for MySQL に移す。移行の作業中も注文の受け付けは止められず，その間に入った注文も移行先に反映させたい。切り替えのときのアプリケーションの停止時間を最小にすることを最優先にする。AWS Database Migration Service（AWS DMS）のタスクの移行の種類をどう設定すればよいか。",
   "choices": [
     "移行の種類をフルロードのみにし，今あるデータを1回だけ移してから，アプリケーションの接続先を切り替える。",

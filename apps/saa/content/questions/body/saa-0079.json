@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "Amazon Detective で GuardDuty の検出結果の原因と影響の範囲を調べる",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるゲーム会社は，Amazon GuardDuty を有効にしている。ある EC2 インスタンスについて，不審な IP アドレスとの通信を示す検出結果が出た。担当者は，この通信がいつ始まり，ほかにどの IAM ロールや EC2 インスタンスが関わっているかを調べたい。ログを自分で集めたり検索の仕組みを作ったりせず，運用の手間を最小にして調査できる方法はどれか。",
   "choices": [
     "Amazon Inspector を有効にし，インスタンスのソフトウェアの脆弱性の一覧から通信の経緯を調べる。",

@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "エッジでの簡単なヘッダーの書き換えやリダイレクト（CloudFront Functions と Lambda@Edge の使い分け）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるニュースサイトの会社は，Amazon CloudFront で記事を配信している。すべての応答にセキュリティ用の HTTP ヘッダーを足し，古い URL へのリクエストを新しい URL へリダイレクトしたい。処理は簡単で，外部のサービスやリクエストの本文は使わない。リクエストの数は非常に多い。オリジンに負荷をかけずに，最もコスト効率よく，低いレイテンシーでこの処理を行うには，どうすればよいか。",
   "choices": [
     "Lambda@Edge の関数をオリジンリクエストとオリジンレスポンスのイベントに関連付けて処理する。",

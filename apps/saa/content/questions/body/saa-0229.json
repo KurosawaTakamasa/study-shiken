@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "S3 の CSV を Athena で調べ，AWS Glue の ETL で列指向の Parquet に変えてスキャン量を減らす",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるメディア企業は，動画の視聴ログを CSV 形式で S3 に毎日保存し，Amazon Athena で集計している。表には約80の列があるが，よく使うクエリが読むのはそのうち数列だけである。データが増えるにつれて，クエリごとにスキャンするデータの量と料金が増えてきた。サーバーを管理せずに，スキャンする量を最も効果的に減らしたい。どうすればよいか。",
   "choices": [
     "CSV のファイルを gzip で圧縮して置き直し，Athena の表は CSV の形式のまま使い続ける。",

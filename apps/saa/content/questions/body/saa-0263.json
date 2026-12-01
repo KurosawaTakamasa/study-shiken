@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "コア単位のライセンスを持ち込んで使用数を管理する（Dedicated Hosts と License Manager）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，コア単位でライセンスを数える商用のデータベースソフトウェアを，持っているライセンスのまま Amazon EC2 で使う。契約上，インスタンスが動く物理サーバーのコア数を把握する必要があり，持っているライセンスの数を超えてインスタンスを起動してはならない。運用の手間を最小にしながら，ライセンスの使用数を追跡し，超える起動を防ぎたい。どうすればよいか。",
   "choices": [
     "Dedicated Hosts を使い，AWS License Manager でハードリミットのあるライセンス設定をホストリソースグループに関連付ける。",

@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "SCP は権限を与えない（FullAWSAccess を外した OU での評価）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，サンドボックス用の OU で使えるサービスを絞るため，この OU から FullAWSAccess の SCP を外し，Amazon EC2 と Amazon S3 の操作だけを許可する SCP をアタッチした。ルートとアカウントには FullAWSAccess が残っている。この OU のアカウントの開発者は，IAM ポリシーで DynamoDB のすべての操作を許可されているが，テーブルの作成が拒否された。サービスを絞る方針は保ち，変更を最小にして DynamoDB を使えるようにするにはどうすればよいか。",
   "choices": [
     "開発者の IAM ポリシーに DynamoDB の操作を許可する文をもう1つ加える。IAM の許可は SCP より優先されるため。",

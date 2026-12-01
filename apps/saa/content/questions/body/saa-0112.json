@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "同じ問い合わせが多い API のバックエンドの負荷を減らす（API Gateway のキャッシュ）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある旅行情報サイトは，Amazon API Gateway の REST API と Lambda 関数，Amazon RDS for MySQL で，観光地の紹介の情報を返している。紹介の情報は1日に1回しか更新されないが，同じ観光地への問い合わせが多く，データベースの負荷が高い。数分前の情報を返してもよい。アプリケーションのコードを変えずに，バックエンドの負荷を最も少ない手間で減らすにはどうすればよいか。",
   "choices": [
     "API Gateway のステージで API キャッシュを有効にし，TTL を設定して同じ要求に応答をキャッシュから返す。",

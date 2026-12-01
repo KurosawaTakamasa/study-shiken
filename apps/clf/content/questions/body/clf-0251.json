@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "AWS Quick Sight（BI のダッシュボードでデータを見える化する）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，経営層が売上の推移をグラフやダッシュボードでブラウザから見られるようにしたい。BI のサーバーは自分たちで管理したくない。最も適したサービスはどれか。",
   "choices": [
     "AWS Quick Sight",

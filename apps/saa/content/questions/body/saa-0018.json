@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "AWS RAM でサブネットと Transit Gateway をアカウント間で共有する",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある製造業の会社は，AWS Organizations で複数のアカウントを管理している。ネットワーク担当のアカウントで VPC と AWS Transit Gateway を一元的に作り，各部門は自分のアカウントの EC2 インスタンスをそのサブネットに起動したい。インスタンスは各部門のアカウントの所有にして費用を分けたい。部門ごとに VPC を作って管理する手間を増やさずに実現する方法はどれか。",
   "choices": [
     "各部門のアカウントにも VPC を作り，ネットワーク担当のアカウントの VPC と VPC ピアリングで接続する。",

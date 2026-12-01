@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Amazon MQ を選ぶ場面（既存の ActiveMQ を使うアプリをコードを書き換えずに移す）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある保険会社は，オンプレミスで Apache ActiveMQ のメッセージブローカーを動かし，複数の業務アプリが JMS と AMQP でつながっている。データセンターの閉鎖に合わせて AWS へ移すことになったが，業務アプリのメッセージの送受信のコードは書き換えたくない。ブローカーのパッチ当てや障害の対応の手間も最小にしたい。どの構成を選べばよいか。",
   "choices": [
     "Amazon SQS の FIFO キューに置き換え，業務アプリのメッセージの送受信を SQS の API に書き換える。",

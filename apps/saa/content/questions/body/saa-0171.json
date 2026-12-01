@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "同じ構成を複数のアカウント・リージョンにまとめて作る（CloudFormation StackSets）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，AWS Organizations で約40の AWS アカウントを管理している。セキュリティの部門は，すべてのアカウントの東京と大阪の2つのリージョンに，同じ設定の Amazon SNS トピックと Amazon EventBridge のルールを置きたい。今後組織に加わるアカウントにも，同じリソースが自動で作られるようにしたい。運用の手間を最小にしてこの要件を満たすには，どうすればよいか。",
   "choices": [
     "管理用のアカウントでスクリプトを作り，各アカウントのロールを引き受けて，リージョンごとにスタックを順に作る。",

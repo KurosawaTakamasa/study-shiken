@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "多層構成で，DB 層のセキュリティグループのインバウンドの送信元に Web 層のセキュリティグループ ID を指定する",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある旅行予約サイトの会社は，Application Load Balancer の後ろの Auto Scaling グループで Web 層の EC2 インスタンスを動かし，Amazon RDS for MySQL の DB 層に接続している。Web 層のインスタンスはスケールのたびに入れ替わり，プライベート IP アドレスも変わる。DB 層には Web 層からの 3306 番ポートの接続だけを届けたい。台数が変わってもルールを書き換えずに済み，最小権限となる設定はどれか。",
   "choices": [
     "DB 層のセキュリティグループのインバウンドで，3306 番ポートの送信元に VPC 全体の CIDR ブロックを指定する。",

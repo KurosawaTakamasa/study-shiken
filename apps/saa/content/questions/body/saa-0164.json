@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "オンプレミスと VPC の間で名前解決をする（Route 53 VPC Resolver のインバウンド・アウトバウンドのエンドポイント）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある製造業の会社は，オンプレミスと VPC を AWS Direct Connect でつないでいる。社内の名前 corp.example.com はオンプレミスの DNS サーバーが管理し，VPC の中の名前 aws.example.com は Amazon Route 53 のプライベートホストゾーンで管理している。EC2 インスタンスから社内の名前を，オンプレミスのサーバーから VPC の中の名前を引けるようにしたい。DNS サーバーを建てずに，運用の手間を最小にするには，Route 53 VPC Resolver をどう使えばよいか。",
   "choices": [
     "VPC Resolver のアウトバウンドエンドポイントと，corp.example.com をオンプレミスの DNS サーバーへ送る転送ルールだけを作る。",

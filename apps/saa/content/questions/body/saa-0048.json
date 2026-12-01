@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "AWS Firewall Manager で組織のアカウント全体に WAF のルールを一元で適用する",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある小売の会社は，AWS Organizations で約40のアカウントを管理しており，各アカウントの Application Load Balancer（ALB）に AWS WAF のウェブ ACL を手作業で設定している。アカウントや ALB が増えるたびに，設定の漏れが起きている。組織のすべてのアカウントに共通の WAF のルールを一元で適用し，新しく作られた ALB にも自動で適用したい。運用の手間を最小にするには，どうすればよいか。",
   "choices": [
     "各アカウントで AWS CloudFormation のテンプレートからウェブ ACL を作り，ALB ごとに手作業で関連付ける。",

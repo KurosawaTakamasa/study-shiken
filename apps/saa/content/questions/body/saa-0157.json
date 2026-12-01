@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "エイリアスレコードと CNAME レコードの違い（ゾーンの頂点に設定できるか）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるメディアの会社は，ドメイン example.com を Amazon Route 53 のパブリックホストゾーンで管理している。Web サイトは Application Load Balancer（ALB）の後ろで動いている。利用者が「www」を付けずに example.com と入力したときも，この ALB にアクセスさせたい。ALB の IP アドレスは変わることがあるので，運用の手間を最小にしたい。どのレコードを作ればよいか。",
   "choices": [
     "ゾーンの頂点の example.com に，ALB を値とするエイリアスレコード（タイプは A）を作る。",

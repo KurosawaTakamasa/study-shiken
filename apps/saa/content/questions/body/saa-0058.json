@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "ACM の公開証明書の自動更新とインポートした証明書",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Application Load Balancer（ALB）の HTTPS リスナーに，外部の認証局から購入して AWS Certificate Manager（ACM）にインポートした公開証明書を設定している。昨年，この証明書の期限切れでサイトに接続できない障害が起きた。証明書の発行元に決まりはない。運用の手間を最小にして，今後の期限切れを防ぐには，どうすればよいか。",
   "choices": [
     "ACM のコンソールで，インポートした証明書の自動更新を有効にし，期限が近づいたら自動で更新されるようにする。",

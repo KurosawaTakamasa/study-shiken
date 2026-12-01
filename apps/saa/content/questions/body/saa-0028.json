@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "IAM Identity Center の ID ソースの種類",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，社員の ID を SAML 2.0 に対応した外部の ID プロバイダー（IdP）で一元管理している。今回，AWS Organizations の複数のアカウントへの社員のアクセスを IAM Identity Center で管理することにした。社員の ID を AWS 側で二重に管理せず，入社や退職の反映の運用の手間を最小にしたい。Identity Center の設定として正しいものはどれか。",
   "choices": [
     "ID ソースは Identity Center のディレクトリのままにし，社員のユーザーを Identity Center に手で作成する。",

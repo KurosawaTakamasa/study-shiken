@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "コスト配分タグ（請求とコスト管理のコンソールで有効にして初めて集計に使える）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，プロジェクトごとの AWS の費用を AWS Cost Explorer で分けて見たいと考え，すべての Amazon EC2 インスタンスと Amazon S3 バケットに，キーが project のタグを付けた。しかし，数日たっても Cost Explorer で project の値ごとに費用を分けて表示できない。最小の変更で，タグごとに費用を集計できるようにするには，どうすればよいか。",
   "choices": [
     "AWS Config のルールで，project のタグが付いていない資源を検出し，検出結果を管理者に知らせる。",

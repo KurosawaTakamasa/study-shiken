@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "S3 のライフサイクルの設定（JSON）の読み取り",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある EC サイトを運営する会社は，Web サーバーのアクセスログを Amazon S3 のバケットの logs/ プレフィックスに S3 Standard で保存している。費用を下げるため，バケットに次のライフサイクルの設定を適用した。バケットのバージョニングは有効にしていない。logs/ に保存したオブジェクトがどうなるかの説明として，正しいものはどれか。",
   "code": {
     "lang": "json",

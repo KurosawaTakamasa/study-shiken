@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "AWS Budgets・Cost Explorer・Data Exports（CUR 2.0）の違い（予算を超えそうなときの通知）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，複数の部門が1つの AWS アカウントで Amazon EC2 と Amazon RDS を使っている。費用の推移をグラフで見る方法はすでにあるが，経理担当者から，月の費用が決めた金額を超えそうになったら，月末を待たずに担当者へメールで知らせてほしいと求められた。運用の手間を最小にしてこの要件を満たすには，どうすればよいか。",
   "choices": [
     "AWS Cost Explorer で月ごとの費用のグラフを作り，担当者が毎朝グラフを開いて予算との差を確かめる。",

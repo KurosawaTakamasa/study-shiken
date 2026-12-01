@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "多数の小さな Web サイトを1つの ALB にまとめて費用を下げる（ホストベースのルーティング）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある Web 制作会社は，顧客ごとの小さな Web サイト20個を，サイトごとに別の Application Load Balancer（ALB）と Amazon EC2 インスタンスで動かしている。どのサイトもアクセスは少なく，ALB の時間あたりの料金が費用の大きな割合を占めている。各サイトは example.com のサブドメイン（例：site1.example.com）を使い続ける。構成を大きく変えずに，ロードバランサーの費用を最も抑えるには，どうすればよいか。",
   "choices": [
     "サイトごとの ALB を Network Load Balancer に置き換え，サイトごとに1つずつ用意し直す。",

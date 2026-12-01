@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "Compute Savings Plans と EC2 Instance Savings Plans の違い（範囲と割引の大きさ）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある物流会社は，配送管理システムを1つのリージョンの Amazon EC2 で24時間動かしている。システムは止められないため，中断されない形で動かす必要がある。今後3年間は同じリージョンで同じインスタンスファミリーを使い続ける計画で，インスタンスのサイズや OS を変えることはある。Fargate や Lambda は使っていない。この使い方で，割引が最も大きくなる料金の仕組みはどれか。",
   "choices": [
     "Compute Savings Plans を購入し，リージョンやインスタンスファミリーを問わず割引を受ける。",

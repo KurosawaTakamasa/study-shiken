@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "同じデータを NFS と SMB の両方から使う（FSx for NetApp ONTAP）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある大学は，オンプレミスのファイルサーバーの同じデータのフォルダを，Linux の解析サーバーからは NFS で，Windows の事務用の PC からは SMB で使っている。このファイルサーバーを AWS のマネージドなサービスへ移す。データを2か所に複製せずに，同じデータを両方のプロトコルから使い続け，運用の手間を最小にしたい。最も適切な方法はどれか。",
   "choices": [
     "Amazon EFS を Linux から NFS で使い，Windows 向けには FSx for Windows File Server へ定期的に複製する。",

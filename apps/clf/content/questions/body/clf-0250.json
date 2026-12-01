@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Kinesis（ストリーミングデータのリアルタイムの取り込み）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，Web サイトのクリックストリームを多数の利用者から絶え間なく受け取り，リアルタイムに処理するアプリケーションへ渡したい。この取り込みに最も適したサービスはどれか。",
   "choices": [
     "Amazon Athena",

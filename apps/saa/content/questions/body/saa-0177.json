@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "EBS のボリュームの種類（gp3・io2 Block Express・st1・sc1）の向き不向き",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある物流会社は，EC2 インスタンスで毎日何度もログを集計している。集計では数 TiB のログファイルを先頭から順に大きな単位で読み，小さなランダムな読み書きはほとんどない。このデータ用のボリュームは起動ボリュームには使わない。性能の要件を満たしながら，最もコスト効率のよい EBS のボリュームの種類はどれか。",
   "choices": [
     "プロビジョンド IOPS SSD（io2 Block Express）を使い，必要な IOPS を多めに指定する。",

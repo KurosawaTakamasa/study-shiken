@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "ECS Anywhere・EKS Anywhere の役割（オンプレミスのコンテナを AWS から管理）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある製造業の会社は，AWS で Amazon ECS を使ってコンテナを動かしている。工場にあるオンプレミスのサーバーでも現場のデータを処理するコンテナを動かしており，そのデータは工場の外に出せない。今ある ECS のタスク定義を使い，AWS 側から同じ方法でオンプレミスのコンテナもまとめて管理したい。新しい機器は買わずに，運用の手間を最小にする方法はどれか。",
   "choices": [
     "Amazon ECS Anywhere で工場のサーバーを外部インスタンスとして ECS のクラスターに登録する。",

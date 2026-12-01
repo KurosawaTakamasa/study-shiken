@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "SCP の読み取り（aws:RequestedRegion で許可したリージョン以外を拒否し，グローバルサービスを除外する）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，データを国内のリージョンだけに置く社内規程に合わせるため，次の SCP をワークロード用の OU にアタッチした。組織のルートとこの OU とアカウントには FullAWSAccess の SCP もアタッチされている。この OU のメンバーアカウントの開発者には，AdministratorAccess の IAM ポリシーが付いている。この開発者の操作の扱いとして正しいものはどれか。",
   "code": {
     "lang": "json",

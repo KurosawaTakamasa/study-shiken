@@ -4,7 +4,7 @@
   "domain": 4,
   "topic": "多数の VPC のインターフェイス型エンドポイントを共有の VPC にまとめる（Transit Gateway 経由）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある金融サービスの会社は，同じリージョンに30の VPC を持ち，すべてを AWS Transit Gateway につないでいる。各 VPC には，AWS Systems Manager や AWS Key Management Service（AWS KMS）など5つのサービスのインターフェイス型の VPC エンドポイントを2つの AZ に作っており，エンドポイントの時間単位の料金が膨らんでいる。通信はインターネットを通さず，AZ の冗長性も保つ必要がある。最もコスト効率よく料金を下げるにはどうすればよいか。",
   "choices": [
     "すべてのサービスについて，各 VPC のインターフェイス型のエンドポイントをゲートウェイ型に作り直す。",

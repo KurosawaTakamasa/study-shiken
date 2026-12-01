@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Amazon SQS・Amazon SNS・Amazon EventBridge の役割の違い（キュー・pub/sub・イベントバス）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある物流会社は，倉庫のシステムをサーバーレスの構成で作り直している。受注は，処理側が自分の速さで1件ずつ取り出せるようにためておきたい。出荷が済んだら，メール・SMS・社内のシステムなど複数の購読者へ同時に通知したい。さらに，AWS の各サービスが発するイベントを，内容に応じたルールで別々の処理へ振り分けたい。運用の手間を最小にするには，それぞれにどのサービスを使えばよいか。",
   "choices": [
     "受注は Amazon SQS のキューにため，出荷の通知は Amazon SNS のトピックで配り，イベントは Amazon EventBridge のルールで振り分ける。",

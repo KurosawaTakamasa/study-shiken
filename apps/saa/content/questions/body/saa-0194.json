@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Lambda の実行時間の上限を超える長い処理の移し先（ECS on Fargate と AWS Batch）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある動画配信の会社は，Amazon S3 に置かれた動画を変換する処理を AWS Lambda 関数で動かしてきた。最近は高画質の動画が増え，1回の処理に最長で約3時間かかるようになり，Lambda の実行時間の上限を超えて失敗している。処理はコンテナのイメージにまとめられる。サーバー（EC2 インスタンス）を管理せず，運用の手間を最小にできる移し先はどれか。（2つ選択）",
   "choices": [
     "Lambda 関数のタイムアウトの値を3時間に変え，メモリの設定も増やしてそのまま動かし続ける。",

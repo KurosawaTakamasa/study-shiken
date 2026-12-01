@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "Amazon ECR の役割（コンテナイメージの保存）とライフサイクルポリシー",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "あるゲーム会社は，CI/CD のパイプラインでビルドしたコンテナイメージを Amazon ECR のプライベートリポジトリに保存している。ビルドのたびにイメージが増え続け，保存の費用が上がってきた。新しいほうから30個のイメージだけを残し，それより古いイメージは自動で消したい。運用の手間を最小にしてこの要件を満たす方法はどれか。",
   "choices": [
     "EventBridge Scheduler で毎日 Lambda 関数を動かし，古いイメージを ECR の API で削除する。",

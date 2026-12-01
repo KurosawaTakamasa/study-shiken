@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Application Migration Service と DMS の違い（サーバーを丸ごと移すか，DB のデータを移すか）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある物流の会社は，オンプレミスの物理サーバーで，OS の設定やミドルウェアを含めて作り込んだ業務アプリケーションを動かしている。このサーバーを，アプリケーションの作り直しや再インストールをせずに，そのまま Amazon EC2 に移したい。移行の作業の手間を最小にすることを最優先にする。どのサービスを使えばよいか。",
   "choices": [
     "AWS Application Migration Service で，サーバーのディスクを丸ごと AWS に複製し，EC2 インスタンスとして起動する。",

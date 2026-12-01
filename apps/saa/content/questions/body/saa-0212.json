@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "自社のサービスを CIDR が重なる多数の顧客の VPC に公開する（PrivateLink のエンドポイントサービスと NLB）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，請求データを集計する API を自社の VPC で動かし，ソフトウェアのサービスとして提供している。数百の顧客が，それぞれの AWS アカウントの VPC からこの API を呼びたいと考えているが，多くの顧客の VPC は自社の VPC と CIDR が重なっている。インターネットを通さず，顧客には自社の VPC のほかのリソースを見せずに，この API だけを公開したい。最も適切な方法はどれか。",
   "choices": [
     "自社の VPC と各顧客の VPC を VPC ピアリングで接続し，セキュリティグループで API のポートだけを許可する。",

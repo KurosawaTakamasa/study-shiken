@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "S3 の個人情報を Macie の定期的なジョブで検出し，EventBridge と SNS で通知する",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある人材紹介会社は，取引先から受け取ったファイルを Amazon S3 のバケットに保存している。最近，履歴書などの個人情報を含むファイルが，共有用のバケットに誤って置かれることがあった。セキュリティの担当者は，共有用のバケットを毎日調べて個人情報を含むファイルを見つけ，見つかったらすぐに担当者にメールで知らせたい。独自の検出の仕組みを作らず，運用の手間を最小にする方法はどれか。",
   "choices": [
     "Amazon GuardDuty の S3 保護を有効にし，検出結果を Amazon EventBridge のルールで Amazon SNS のトピックに送る。",

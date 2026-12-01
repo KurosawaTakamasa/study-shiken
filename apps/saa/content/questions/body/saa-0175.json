@@ -4,7 +4,7 @@
   "domain": 2,
   "topic": "スタックを消しても DB のデータを残す（CloudFormation の DeletionPolicy の Snapshot と Retain）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある会社は，検証のたびに AWS CloudFormation のスタックで EC2 インスタンスと Amazon RDS for MySQL の DB インスタンスを作り，検証が終わるとスタックを削除している。今のテンプレートでは DB インスタンスに DeletionPolicy: Delete を指定しているため，削除するとデータも消える。今後は，削除の時点のデータをあとで復元できるようにしたいが，使わない DB インスタンスの料金はかけたくない。最もコスト効率よくこの要件を満たすには，どうすればよいか。",
   "choices": [
     "DB インスタンスの DeletionPolicy を Snapshot にし，削除の前に作られるスナップショットから復元する。",

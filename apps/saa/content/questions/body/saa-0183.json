@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "Windows のファイルサーバー（SMB・AD 連携）を，使い方を変えずに移す（FSx for Windows File Server）",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある設計事務所は，オンプレミスの Windows のファイルサーバーで共有フォルダを提供している。社員は SMB でドライブを割り当て，Active Directory のユーザーとグループに設定したアクセス権でファイルを使っている。このファイルサーバーを AWS へ移す。社員の使い方を変えず，サーバーの OS の管理もしない，運用の手間が最小の方法はどれか。",
   "choices": [
     "Amazon EFS のファイルシステムを作り，社員の Windows の PC から NFS でマウントしてもらう。",

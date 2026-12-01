@@ -4,7 +4,7 @@
   "domain": 1,
   "topic": "Amazon Inspector で ECR のコンテナイメージと Lambda 関数の脆弱性を継続してスキャンする",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "ある決済サービスの会社は，コンテナのイメージを Amazon ECR に保存して Amazon ECS で動かし，一部の処理を AWS Lambda の関数で動かしている。イメージや関数のパッケージに既知の脆弱性があれば，公開した後に新しい脆弱性が見つかった場合も含めて検出したい。ECR のイメージと Lambda の関数を1つのサービスでまとめて扱い，運用の手間を最小にする方法はどれか。",
   "choices": [
     "ECR の基本スキャンでプッシュ時のスキャンを有効にし，Lambda の関数は Amazon GuardDuty の Lambda 保護で調べる。",
