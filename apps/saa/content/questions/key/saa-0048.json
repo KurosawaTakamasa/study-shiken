@@ -1,0 +1,80 @@
+{
+  "id": "saa-0048",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS Firewall Manager は，AWS Organizations の組織の複数のアカウントに，WAF のルールなどのセキュリティのポリシーを一元で適用するサービスです。Firewall Manager の管理者アカウントで WAF のポリシーを作ると，対象のアカウントの ALB にウェブ ACL が適用され，あとから作られたリソースにも自動で適用されます。使う前には，組織ですべての機能を有効にし，各アカウントで AWS Config を有効にしておく必要があります（新しいリソースを見つけるため）。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "組織の多数のアカウントに同じ WAF のルールを配るなら **AWS Firewall Manager** です。管理者アカウントで作った **ポリシー** が，対象のアカウントのリソースに自動で適用されます。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "Firewall Manager の管理者アカウント",
+        "WAF のポリシー",
+        "組織の各アカウントの ALB（新しい ALB にも自動で適用）"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（CloudFormation ＋ 手作業）",
+          "×",
+          "ウェブ ACL を作るのは楽になりますが，関連付けは手作業のままで，新しい ALB への漏れは防げません。"
+        ],
+        [
+          "B（Config で検出して手作業）",
+          "×",
+          "漏れを見つけられますが，設定は担当者の手作業で，一元で自動に適用することはできません。"
+        ],
+        [
+          "C（Firewall Manager）",
+          "◯",
+          "組織の ALB に共通のルールを一元で適用し，新しい ALB にも自動で適用できます。"
+        ],
+        [
+          "D（Shield Advanced）",
+          "×",
+          "DDoS 攻撃からの保護のサービスで，共通の WAF のルールを一元で適用するものではありません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "組織の多数のアカウントに WAF のルールを一元で適用・新しいリソースにも自動で → Firewall Manager。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "関連付けが手作業のままで，新しい ALB への設定の漏れを防げない。"
+    ],
+    [
+      "B",
+      "漏れは見つけられるが，設定は手作業で一元の自動の適用にならない。"
+    ],
+    [
+      "C",
+      "Firewall Manager の WAF のポリシーで，組織の ALB に共通のルールを自動で適用できる。"
+    ],
+    [
+      "D",
+      "Shield Advanced は DDoS 攻撃からの保護で，WAF のルールを配るサービスではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://aws.amazon.com/firewall-manager/faqs/",
+      "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html"
+    ]
+  }
+}

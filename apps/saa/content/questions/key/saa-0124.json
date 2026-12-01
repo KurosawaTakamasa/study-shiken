@@ -1,0 +1,91 @@
+{
+  "id": "saa-0124",
+  "answer": [
+    "A",
+    "C"
+  ],
+  "explanation": "Kubernetes の Horizontal Pod Autoscaler（HPA）は，CPU 使用率などのメトリクスに応じてデプロイのポッドの数を自動で増減します。Cluster Autoscaler は，ノードの空きが足りずに配置できないポッドがあるとノードグループのノードを増やし，使われていないノードは減らします。この2つを組み合わせると，まずポッドが増え，置く場所が足りなくなればノードも増えます。負荷が下がればポッドもノードも減るので，費用も抑えられます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "EKS のスケーリングは **2段階** です。**ポッドの数** は Horizontal Pod Autoscaler，**ノードの数** は Cluster Autoscaler が増減させます。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "負荷が上がる",
+        "HPA がポッドを増やす",
+        "置けないポッド → Cluster Autoscaler がノードを増やす"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（HPA）",
+          "◯",
+          "CPU 使用率に応じてポッドの数を増減させるので，ポッドを増やす要件を満たす。"
+        ],
+        [
+          "B（VPA）",
+          "×",
+          "ポッドの CPU とメモリの要求量を変えるもので，ポッドの数は増えない。"
+        ],
+        [
+          "C（Cluster Autoscaler）",
+          "◯",
+          "配置できないポッドがあるとノードを増やし，使われないノードは減らすので費用も抑えられる。"
+        ],
+        [
+          "D（ECS の Auto Scaling）",
+          "×",
+          "ECS のサービスのしくみで，EKS のポッドやノードは増減できない。"
+        ],
+        [
+          "E（ノード数を最大で固定）",
+          "×",
+          "ノードは足りても，負荷が低いときも費用がかかり，ポッドの数も増えない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「ポッドの数」→ Horizontal Pod Autoscaler。「ノードの数」→ Cluster Autoscaler。Vertical は数ではなく大きさを変える。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "CPU 使用率に応じてポッドの数を増減させるので，ポッドを増やす要件を満たす。"
+    ],
+    [
+      "B",
+      "ポッドの CPU とメモリの要求量を変えるもので，ポッドの数は増えない。"
+    ],
+    [
+      "C",
+      "配置できないポッドがあるとノードを増やし，使われないノードは減らすので費用も抑えられる。"
+    ],
+    [
+      "D",
+      "ECS のサービスのしくみで，EKS のポッドやノードは増減できない。"
+    ],
+    [
+      "E",
+      "ノードは足りても，負荷が低いときも費用がかかり，ポッドの数も増えない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/eks/latest/userguide/horizontal-pod-autoscaler.html",
+      "https://docs.aws.amazon.com/eks/latest/userguide/vertical-pod-autoscaler.html",
+      "https://docs.aws.amazon.com/eks/latest/best-practices/cas.html"
+    ]
+  }
+}

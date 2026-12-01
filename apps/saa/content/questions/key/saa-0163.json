@@ -1,0 +1,97 @@
+{
+  "id": "saa-0163",
+  "answer": [
+    "B",
+    "D"
+  ],
+  "explanation": "AWS Global Accelerator の標準アクセラレーターは固定のエニーキャスト IP アドレスを用意し，TCP や UDP のリスナーで通信を受けます。リスナーにはリージョンごとのエンドポイントグループを作り，NLB などをエンドポイントとして登録します。Global Accelerator はエンドポイントの状態を確かめ（NLB では NLB のヘルスチェックを使う），正常なエンドポイントだけに通信を流すので，片方のリージョンが異常になるともう片方へ自動で流れます。端末は同じ固定の IP アドレスのままで済みます。CloudFront と Application Load Balancer は UDP を扱えず，Elastic IP アドレスを両方書き込むと切り替えを端末側で作る必要があります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS Global Accelerator** の標準アクセラレーターは **固定のエニーキャスト IP アドレス** を用意し，**TCP・UDP のリスナー** で通信を受けて AWS のネットワークで運びます。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "プレイヤーの端末（固定の IP アドレス）",
+        "Global Accelerator（UDP のリスナー）",
+        "リージョンごとのエンドポイントグループ（NLB）"
+      ],
+      "caption": "通信の流れ"
+    },
+    {
+      "t": "p",
+      "text": "リスナーには **リージョンごとのエンドポイントグループ** を作り，NLB などを登録します。Global Accelerator は **正常なエンドポイントだけ** に通信を流すので，リージョンの障害のときは自動で別のリージョンへ流れます（NLB ではそのヘルスチェックの結果を使います）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（CloudFront）",
+          "×",
+          "CloudFront は HTTP・HTTPS のコンテンツ配信のサービスで，UDP のゲームの通信は中継できない。"
+        ],
+        [
+          "B（Global Accelerator の UDP リスナー）",
+          "◯",
+          "固定のエニーキャスト IP アドレスで UDP の通信を受けられるので，端末に書き込む接続先になる。"
+        ],
+        [
+          "C（Elastic IP アドレスを両方書き込む）",
+          "×",
+          "切り替えのしくみを端末側で作る必要があり，リージョンの障害のときに自動で流すという要件を満たしにくい。"
+        ],
+        [
+          "D（エンドポイントグループ＋ヘルスチェック）",
+          "◯",
+          "リージョンごとのエンドポイントグループに NLB を登録すると，正常なリージョンだけに通信が流れる。"
+        ],
+        [
+          "E（ALB＋Route 53）",
+          "×",
+          "Application Load Balancer は HTTP・HTTPS を扱うもので UDP を扱えず，DNS の切り替えでは固定の IP アドレスにならない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「UDP・固定の IP アドレス・リージョンの自動の切り替え」→ Global Accelerator（リスナー＋リージョンごとのエンドポイントグループ）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "CloudFront は HTTP・HTTPS のコンテンツ配信のサービスで，UDP のゲームの通信は中継できない。"
+    ],
+    [
+      "B",
+      "固定のエニーキャスト IP アドレスで UDP の通信を受けられるので，端末に書き込む接続先になる。"
+    ],
+    [
+      "C",
+      "切り替えのしくみを端末側で作る必要があり，リージョンの障害のときに自動で流すという要件を満たしにくい。"
+    ],
+    [
+      "D",
+      "リージョンごとのエンドポイントグループに NLB を登録すると，正常なリージョンだけに通信が流れる。"
+    ],
+    [
+      "E",
+      "Application Load Balancer は HTTP・HTTPS を扱うもので UDP を扱えず，DNS の切り替えでは固定の IP アドレスにならない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://aws.amazon.com/global-accelerator/faqs/",
+      "https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html",
+      "https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoint-groups.html",
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html"
+    ]
+  }
+}

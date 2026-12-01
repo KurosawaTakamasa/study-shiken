@@ -1,0 +1,16 @@
+{
+  "id": "saa-0104",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "特定の条件のイベントだけで処理を起動する（EventBridge のルールのイベントパターン）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，Amazon EC2 インスタンスが停止したときに担当者へ通知する AWS Lambda 関数を作った。今はこの関数を5分ごとに起動し，すべてのインスタンスの状態を調べて停止したものを探しているため，無駄な実行が多く，通知も最大5分遅れる。インスタンスの状態が stopped に変わったときだけ，すぐに関数を起動したい。運用の手間を最小にするにはどうすればよいか。",
+  "choices": [
+    "Amazon EventBridge Scheduler で関数を1分ごとに起動し，すべてのインスタンスの状態を調べる。",
+    "AWS CloudTrail の証跡を S3 に保存し，ログのファイルが置かれるたびに S3 のイベント通知で関数を起動する。",
+    "Amazon EventBridge のルールで source が aws.ec2 のイベントをすべて受け，関数の中で stopped を選ぶ。",
+    "Amazon EventBridge のルールのイベントパターンで，EC2 の状態変化の通知のうち state が stopped のものだけを関数に送る。"
+  ],
+  "answerCount": 1
+}

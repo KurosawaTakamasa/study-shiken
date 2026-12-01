@@ -103,6 +103,7 @@
 
 - **前の想定から変わった点**：分野4のサポートプランの名前が新しくなっている。AWS の公式で、**Developer・Business・Enterprise On-Ramp は 2027-01-01 に終了**（https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html）。今の試験ガイドも新しいプランの名前で書かれている。**古いプラン（Developer・Business・Enterprise On-Ramp）の名前・応答時間を正解にする問題は作らない**。
 - 試験ガイドの表記で「Amazon QuickSight」は「Amazon Quick Sight」、SageMaker は「Amazon SageMaker AI」になっている。画面と問題では、試験ガイドの表記に合わせる。
+  - ただし Quick は、2026-11-09 の発表（https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/）で「Amazon Quick」が「AWS Quick」、「Amazon Quick Sight」が「AWS Quick Sight」に名前が変わった。問題では今の名前（AWS Quick・AWS Quick Sight）を使い、解説で「試験ガイドでは Amazon Quick Sight（SAA は Amazon Quick）の名前で出てくる」と一言そえる（2026-12-01 に確認）。
 
 ### 2-4. CLF の範囲内のサービス（分野ごとに整理）と範囲外のサービス
 
@@ -184,7 +185,7 @@
 | Amazon Elastic Transcoder | **提供終了 2025-11-13**（後継の案内は Elemental MediaConvert。範囲外） | **SAA の範囲内の一覧に残っている** | 出題しない | full_shutdown_services.html |
 | AWS Migration Hub | 保守（2025-11-07 から新規の受付なし。後継の案内は AWS Transform） | **CLF の範囲内** | 正解にしない | https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html |
 | AWS Application Discovery Service | 保守（2025-11-07 から新規の受付なし） | **CLF の範囲内** | 正解にしない | https://docs.aws.amazon.com/application-discovery/latest/userguide/application-discovery-service-availability-change.html |
-| Amazon Q Business | 新規の受付なし（後継の案内は Amazon Quick） | CLF の「Amazon Q」 | 正解にしない | https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/qbusiness-availability-change.html |
+| Amazon Q Business | 新規の受付なし（後継の案内は AWS Quick。2026-11 に Amazon Quick から改名） | CLF の「Amazon Q」 | 正解にしない | https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/qbusiness-availability-change.html |
 | Amazon Q Developer の IDE プラグイン | 終了予定（2026-04-30 発表、2027-04-30 終了。後継の案内は Kiro） | CLF の「Amazon Q」 | 正解にしない（要確認 Q5） | sunset_services.html |
 | Amazon WorkSpaces Secure Browser | **2026-10-29 から新規の受付なし** | **CLF の範囲内** | 正解にしない | https://docs.aws.amazon.com/workspaces-web/latest/adminguide/workspaces-secure-browser-maintenance-mode.html |
 | WorkSpaces の PCoIP・プール・Thin Client | 終了予定（2027 年） | CLF（WorkSpaces） | 正解にしない | sunset_services.html |

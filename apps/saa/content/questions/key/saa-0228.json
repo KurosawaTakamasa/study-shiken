@@ -1,0 +1,73 @@
+{
+  "id": "saa-0228",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS Quick Sight は，データをつないで対話的なグラフや表のダッシュボードを作り，共有できるビジネスインテリジェンス（BI）の機能で，サーバーを用意する必要はありません。Athena をデータソースにでき，見る人はブラウザやモバイル端末で絞り込みやドリルダウンができます。Quick Sight は AWS Quick（以前の名前は Amazon Quick）の中の BI の機能で，試験ガイドでは Amazon Quick（Quick Sight）として出てきます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**ダッシュボードで可視化して共有する（BI）＝ AWS Quick Sight** です。Athena や Redshift などで集めたデータをつなぎ，対話的なダッシュボードにして共有します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Athena のコンソール）",
+          "×",
+          "SQL を実行する画面で，対話的なダッシュボードにはならず，経営層に SQL の操作を求めることになります。"
+        ],
+        [
+          "B（CloudWatch のダッシュボード）",
+          "×",
+          "CloudWatch はシステムの監視のための機能で，売上の分析のための絞り込みやドリルダウンには向きません。"
+        ],
+        [
+          "C（Quick Sight）",
+          "◯",
+          "Athena をつないで対話的なダッシュボードを作り，共有できるので正しいです。"
+        ],
+        [
+          "D（EMR のノートブック）",
+          "×",
+          "クラスターの運用が必要で，経営層向けのダッシュボードの共有には向きません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "経営層向けの対話的なダッシュボード → Quick Sight（AWS Quick の BI の機能）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "SQL を実行する画面で，対話的なダッシュボードにはならず，経営層に SQL の操作を求めることになります。"
+    ],
+    [
+      "B",
+      "CloudWatch はシステムの監視のための機能で，売上の分析のための絞り込みやドリルダウンには向きません。"
+    ],
+    [
+      "C",
+      "Athena をつないで対話的なダッシュボードを作り，共有できるので正しいです。"
+    ],
+    [
+      "D",
+      "クラスターの運用が必要で，経営層向けのダッシュボードの共有には向きません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/quick/latest/userguide/quick-bi.html",
+      "https://docs.aws.amazon.com/quick/latest/userguide/using-dashboards.html",
+      "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/"
+    ]
+  }
+}

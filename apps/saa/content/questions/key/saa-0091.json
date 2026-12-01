@@ -1,0 +1,87 @@
+{
+  "id": "saa-0091",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Direct Connect は既定では通信を暗号化しませんが，Direct Connect の上に AWS Site-to-Site VPN を張ると，IPsec で暗号化した通信路を作れます。VPN の通信は Direct Connect の専用線を通るので，インターネットを経由しません。仮想プライベートゲートウェイにつなぐときはパブリック仮想インターフェイス，Transit Gateway につなぐときはトランジット仮想インターフェイスを使います。MACsec も暗号化の方法ですが，IPsec ではないので規定に合いません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Direct Connect の上に Site-to-Site VPN** を張ると，専用線の安定した経路のまま，**IPsec** で暗号化した通信路にできます。通信は専用線を通るので **インターネットを経由しません**。"
+    },
+    {
+      "t": "p",
+      "text": "仮想プライベートゲートウェイにつなぐときは **パブリック仮想インターフェイス**，Transit Gateway につなぐときは **トランジット仮想インターフェイス** を経由して VPN を作ります。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "データセンター",
+        "Direct Connect（専用線）",
+        "Site-to-Site VPN（IPsec）",
+        "VPC"
+      ],
+      "caption": "専用線の上に IPsec の通信路を重ねる"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Direct Connect の上に VPN）",
+          "◯",
+          "専用線を使い続け，インターネットを経由せずに IPsec で暗号化できます。"
+        ],
+        [
+          "B（インターネット経由の VPN）",
+          "×",
+          "IPsec にはなりますが，インターネットを経由し，Direct Connect を使い続ける条件も満たしません。"
+        ],
+        [
+          "C（MACsec）",
+          "×",
+          "暗号化はできますが，IPsec ではないので規定に合いません。"
+        ],
+        [
+          "D（Client VPN）",
+          "×",
+          "Client VPN は1台ずつの端末から接続するためのもので，拠点どうしをつなぐ役割ではありません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「Direct Connect ＋ IPsec で暗号化」→ Direct Connect の上に Site-to-Site VPN。「IPsec」と指定されたら MACsec ではない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Direct Connect の上に Site-to-Site VPN を張り，インターネットを経由せずに IPsec で暗号化できる。"
+    ],
+    [
+      "B",
+      "インターネットを経由し，既存の Direct Connect を使い続ける条件も満たさない。"
+    ],
+    [
+      "C",
+      "MACsec は IPsec ではないので，IPsec で暗号化するという規定に合わない。"
+    ],
+    [
+      "D",
+      "Client VPN は端末ごとの接続のためのもので，データセンター全体をつなぐ用途ではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html",
+      "https://repost.aws/knowledge-center/create-vpn-direct-connect",
+      "https://docs.aws.amazon.com/directconnect/latest/UserGuide/MACsec.html"
+    ]
+  }
+}

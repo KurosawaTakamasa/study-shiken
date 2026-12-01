@@ -1,0 +1,74 @@
+{
+  "id": "saa-0266",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS Budgets は，費用や使用量の予算を決め，実際の値または予測の値がしきい値を超えたときにアラートを送るサービスです。アラートはメールのアドレスと Amazon SNS のトピックに送れるので，月末を待たずに担当者へ知らせられます。Cost Explorer は費用を見て分析する道具，Data Exports で出す CUR 2.0（Cost and Usage Report）は細かい明細のデータで，どちらも自動で通知はしません。Pricing Calculator は使う前の見積もりの道具です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "役割で分けて覚えます。**予算と通知 → AWS Budgets**，**グラフで見て分析 → Cost Explorer**，**いちばん細かい明細のデータ → Data Exports の CUR 2.0**，**使う前の見積もり → Pricing Calculator**。予測の値に対するアラートなら，月の途中でも「超えそう」な段階で知らせられます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Cost Explorer を毎朝確認）",
+          "×",
+          "費用を見ることはできますが，自動で通知しないので，毎日の手作業が残ります。"
+        ],
+        [
+          "B（Data Exports の CUR 2.0 を毎日集計）",
+          "×",
+          "明細のデータを出すだけで通知はしません。集計の手間もかかります。"
+        ],
+        [
+          "C（Budgets の予測アラート）",
+          "◯",
+          "予算を作り，予測の費用がしきい値を超えたらメールで知らせられます。"
+        ],
+        [
+          "D（Pricing Calculator）",
+          "×",
+          "使う前に費用を見積もる道具で，実際の費用を見張って通知する機能はありません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "予算を決めて「超えたら・超えそうなら知らせる」は AWS Budgets。予測の値へのアラートは，履歴が約5週間分たまってから使えます。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "費用を見ることはできますが，自動で通知しないので，毎日の手作業が残ります。"
+    ],
+    [
+      "B",
+      "明細のデータを出すだけで通知はしません。集計の手間もかかります。"
+    ],
+    [
+      "C",
+      "予算を作り，予測の費用がしきい値を超えたらメールで知らせられます。"
+    ],
+    [
+      "D",
+      "使う前に費用を見積もる道具で，実際の費用を見張って通知する機能はありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-best-practices.html",
+      "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+      "https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html",
+      "https://docs.aws.amazon.com/cur/latest/userguide/table-dictionary-cur2.html"
+    ]
+  }
+}

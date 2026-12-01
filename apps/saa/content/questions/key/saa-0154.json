@@ -1,0 +1,78 @@
+{
+  "id": "saa-0154",
+  "answer": [
+    "C"
+  ],
+  "explanation": "S3 Replication Time Control（S3 RTC）は，レプリケーションルールで有効にする機能で，ほとんどのオブジェクトを数秒で，公式の文書では99.9%を15分以内に複製します。RTC を有効にすると複製の遅れなどのメトリクスが出され，15分を過ぎたオブジェクトがあると S3 のイベント通知で知らせを受け取れます。今のクロスリージョンレプリケーションのルールに設定を加えるだけなので，構成を大きく変えずに済みます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**S3 Replication Time Control（S3 RTC）** は，レプリケーションルールで有効にする機能です。公式の文書では，ほとんどのオブジェクトを数秒で，**99.9% を15分以内** に複製すると説明されています。"
+    },
+    {
+      "t": "p",
+      "text": "RTC を有効にすると **レプリケーションのメトリクス**（複製待ちの量や最大の遅れ）が出され，15分のしきい値を過ぎたオブジェクトがあると **S3 のイベント通知**（OperationMissedThreshold など）で知らせを受け取れます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Transfer Acceleration）",
+          "×",
+          "利用者からバケットへのアップロードを速くする機能で，バケットの間の複製の時間は決まりません。"
+        ],
+        [
+          "B（Lambda で15分ごとにコピー）",
+          "×",
+          "自分で作るしくみが増えて構成が大きく変わり，15分以内に終わる保証も通知のしくみもありません。"
+        ],
+        [
+          "C（S3 RTC）",
+          "◯",
+          "今のルールに設定を加えるだけで，15分以内の複製と遅れの通知の両方を満たします。"
+        ],
+        [
+          "D（1日1回のバッチレプリケーション）",
+          "×",
+          "既存のオブジェクトをまとめて複製する機能で，1日1回では15分以内に複製できません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「複製を◯分以内に・遅れを通知」→ S3 Replication Time Control（15分のしきい値）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "アップロードを速くする機能で，バケットの間の複製の時間は決まらない。"
+    ],
+    [
+      "B",
+      "しくみを自作するので構成が大きく変わり，時間の保証も通知もない。"
+    ],
+    [
+      "C",
+      "今のルールに設定を加えるだけで，15分以内の複製と遅れの通知を満たす。"
+    ],
+    [
+      "D",
+      "1日1回の実行では，15分以内に複製する要件を満たせない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-time-control.html",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "saa-0244",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "オンプレミスと AWS の Windows の利用者が同じファイル共有を使う（FSx for Windows File Server と Direct Connect）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある建設会社は，オンプレミスの Windows のファイルサーバーを AWS に移し，事務所の利用者と AWS 上の Windows の EC2 インスタンスの両方から，同じ SMB のファイル共有を使いたい。アクセスの権限は，オンプレミスの既存の Active Directory の利用者とグループで管理し続ける。オンプレミスからの通信はインターネットを通さず，安定した帯域で使えることを最優先にする。どの2つを組み合わせればよいか。（2つ選択）",
+  "choices": [
+    "Amazon FSx for Windows File Server のファイルシステムを作り，オンプレミスの既存の Active Directory に参加させる。",
+    "Amazon EFS のファイルシステムを作り，オンプレミスと EC2 の Windows の利用者から NFS でマウントさせる。",
+    "AWS Site-to-Site VPN をインターネット経由で張り，オンプレミスの利用者からファイル共有に接続させる。",
+    "AWS Transfer Family で SFTP サーバーを作り，オンプレミスの利用者に共有のファイルを送受信させる。",
+    "AWS Direct Connect でオンプレミスと VPC をつなぎ，オンプレミスの利用者からファイル共有に接続させる。"
+  ],
+  "answerCount": 2
+}

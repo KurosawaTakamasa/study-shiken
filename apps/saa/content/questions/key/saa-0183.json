@@ -1,0 +1,72 @@
+{
+  "id": "saa-0183",
+  "answer": [
+    "B"
+  ],
+  "explanation": "FSx for Windows File Server は，Windows Server で動くフルマネージドのファイルサーバーで，SMB と Windows のファイルシステムの機能をそのまま使えます。自社で管理する Active Directory や AWS Managed Microsoft AD に参加させられるので，今のユーザーとグループのアクセス権を使い続けられます。OS の更新やバックアップは AWS が行うので，運用の手間も最小です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**FSx for Windows File Server** は，SMB と Active Directory の連携をそのまま使える，フルマネージドの Windows のファイルサーバーです。今のコードやツール，使い方を変えずに移せます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（EFS ＋ NFS）",
+          "×",
+          "EFS は Linux 向けの NFS のファイルストレージで，SMB と AD のアクセス権の使い方を続けられません。"
+        ],
+        [
+          "B（FSx for Windows File Server）",
+          "◯",
+          "SMB と AD の連携を保ち，サーバーの管理は AWS が行います。"
+        ],
+        [
+          "C（EC2 の Windows Server）",
+          "×",
+          "使い方は変わりませんが，OS の更新やバックアップを自分で行う必要があります。"
+        ],
+        [
+          "D（S3 に移す）",
+          "×",
+          "ドライブの割り当てや AD のアクセス権での使い方が変わります。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「Windows・SMB・Active Directory」をそのまま → FSx for Windows File Server。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "EFS は NFS のファイルストレージで，SMB と AD のアクセス権の使い方を続けられない。"
+    ],
+    [
+      "B",
+      "SMB と AD の連携を保ったまま，サーバーの管理を AWS に任せられる。"
+    ],
+    [
+      "C",
+      "使い方は変わらないが，OS の更新やバックアップの手間が残る。"
+    ],
+    [
+      "D",
+      "ドライブの割り当てや AD のアクセス権での使い方が変わってしまう。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html",
+      "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/self-managed-AD.html"
+    ]
+  }
+}

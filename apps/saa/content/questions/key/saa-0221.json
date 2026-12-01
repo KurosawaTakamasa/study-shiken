@@ -1,0 +1,81 @@
+{
+  "id": "saa-0221",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon Managed Service for Apache Flink は，Apache Flink のアプリケーションを AWS が用意した環境で動かし，流れてくるデータをその場で処理・分析するサービスです。Kinesis Data Streams から読み，1分ごとの区切り（タンブリングウィンドウ）で加盟店ごとに集計し，結果を別のストリームに書き出せます。サーバーやクラスターを管理しなくてよいので，運用の手間を最小にできます。EMR の Flink でも集計できますが，クラスターの管理が必要です。S3 や Redshift に溜めてから集計する方法では，数秒以内に結果を出せません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "流れてくるデータを **溜める前に** 時間の区切り（**ウィンドウ**）で集計するのは，ストリーム処理のサービス **Amazon Managed Service for Apache Flink** の役割です。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "Kinesis Data Streams（取引）",
+        "Managed Service for Apache Flink（1分のウィンドウで集計）",
+        "別のストリーム（集計の結果）"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Firehose ＋ Athena）",
+          "×",
+          "S3 への配信を待ってからクエリを動かすので，数秒以内に結果を出せません。"
+        ],
+        [
+          "B（EMR で Flink）",
+          "×",
+          "集計はできますが，EMR のクラスターを管理する手間がかかります。"
+        ],
+        [
+          "C（Managed Service for Apache Flink）",
+          "◯",
+          "マネージドの環境でウィンドウの集計ができ，数秒以内に結果を書き出せます。"
+        ],
+        [
+          "D（Redshift に1時間ごと）",
+          "×",
+          "1時間ごとに読み込むので，数秒以内に結果を出す要件を満たせません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「流れてくるデータを時間の区切りで集計・すぐに結果」→ Managed Service for Apache Flink（旧名 Kinesis Data Analytics）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "S3 に溜めてから集計するので，数秒以内の要件を満たせない。"
+    ],
+    [
+      "B",
+      "集計はできるが，クラスターを管理する手間がかかる。"
+    ],
+    [
+      "C",
+      "サーバーを管理せずに，流れてくるデータを1分のウィンドウで集計できる。"
+    ],
+    [
+      "D",
+      "1時間ごとに読み込むため，数秒以内に結果を出せない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/help-panel/managed-flink/latest/console/what-is.html",
+      "https://aws.amazon.com/documentation-overview/msf/",
+      "https://docs.aws.amazon.com/managed-flink/latest/java/earlier.html"
+    ]
+  }
+}

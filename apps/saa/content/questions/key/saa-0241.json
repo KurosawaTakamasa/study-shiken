@@ -1,0 +1,76 @@
+{
+  "id": "saa-0241",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Tape Gateway は，バックアップソフトウェアに iSCSI の仮想テープライブラリ（VTL）として見えるので，ソフトウェアと今のジョブを変えずに物理テープを置き換えられます。仮想テープは Amazon S3 に保存され，バックアップソフトウェアからテープを取り出す（イジェクトする）と，S3 Glacier や S3 Glacier Deep Archive のアーカイブに移せます。ほとんど復元しない長期の保管なら，Deep Archive に移すのが最もコスト効率のよい方法です。ライブラリに置いたままのテープは S3 Standard に保存されるため，費用が高くなります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Tape Gateway** は，バックアップソフトウェアから **仮想テープライブラリ（VTL）** として見えます。iSCSI で接続するので，バックアップソフトウェアと今のジョブを変えずに，物理テープを AWS に置き換えられます。"
+    },
+    {
+      "t": "p",
+      "text": "ライブラリで使っている仮想テープは **S3 Standard** に保存されます。バックアップソフトウェアからテープを取り出すと，**S3 Glacier** や **S3 Glacier Deep Archive** のアーカイブに移ります。ほとんど復元しない長期の保管なら Deep Archive が最も安くなります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（S3 File Gateway）",
+          "×",
+          "ジョブの保存先をファイル共有に変える必要があり，「ジョブを変えない」に合いません。"
+        ],
+        [
+          "B（Tape Gateway ＋ Deep Archive）",
+          "◯",
+          "ソフトウェアを変えずにテープを置き換え，長期の保管を最も安くできます。"
+        ],
+        [
+          "C（Tape Gateway ＋ 取り出さない）",
+          "×",
+          "動きますが，すべてのテープが S3 Standard に残るので費用が高くなります。"
+        ],
+        [
+          "D（保管型の Volume Gateway）",
+          "×",
+          "テープとしては見えないので，ジョブの設定を変える必要があります。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「バックアップソフトを変えずにテープを置き換える」→ Tape Gateway。「ほとんど復元しない長期の保管」→ 取り出して Deep Archive へ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ジョブの保存先をファイル共有に変える必要があり，要件に合わない。"
+    ],
+    [
+      "B",
+      "ソフトウェアとジョブを変えずにテープを置き換え，長期の保管を最も安くできる。"
+    ],
+    [
+      "C",
+      "動くが，テープが S3 Standard に残り続けるので費用が高い。"
+    ],
+    [
+      "D",
+      "テープとして見えないので，ジョブの設定を変える必要がある。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://aws.amazon.com/storagegateway/",
+      "https://aws.amazon.com/blogs/storage/escaping-the-pain-of-physical-tape-management-with-aws-storage-gateway/"
+    ]
+  }
+}

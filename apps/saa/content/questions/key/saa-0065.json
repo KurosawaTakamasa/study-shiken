@@ -1,0 +1,89 @@
+{
+  "id": "saa-0065",
+  "answer": [
+    "B",
+    "D"
+  ],
+  "explanation": "転送中のデータの暗号化は，通信の経路ごとに TLS（HTTPS）を使わせることで実現します。S3 では，バケットポリシーで aws:SecureTransport が false（HTTP で送られたリクエスト）を明示的に拒否すると，アプリケーションと S3 の間を HTTPS だけにできます。利用者と ALB の間は，ACM の証明書を設定した HTTPS リスナーで暗号化し，HTTP は HTTPS へリダイレクトします。ACM で発行した証明書は自動で更新されるので，運用の手間も小さく済みます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "転送中の暗号化は **経路ごとに HTTPS を強制** します。S3 は **aws:SecureTransport が false を Deny**，ALB は **ACM の証明書で HTTPS リスナー**。保存データの暗号化（SSE-KMS・EBS）とは別のものです。"
+    },
+    {
+      "t": "code",
+      "lang": "json",
+      "caption": "S3 のバケットポリシーの文（HTTP を拒否）",
+      "text": "{\n  \"Effect\": \"Deny\",\n  \"Principal\": \"*\",\n  \"Action\": \"s3:*\",\n  \"Resource\": [\"arn:aws:s3:::amzn-s3-demo-bucket\", \"arn:aws:s3:::amzn-s3-demo-bucket/*\"],\n  \"Condition\": { \"Bool\": { \"aws:SecureTransport\": \"false\" } }\n}"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（SSE-KMS）",
+          "×",
+          "保存データの暗号化で，転送中のデータは守れません。"
+        ],
+        [
+          "B（aws:SecureTransport で拒否）",
+          "◯",
+          "HTTP で送られた S3 へのリクエストを拒否し，HTTPS だけにできるので正しいです。"
+        ],
+        [
+          "C（セキュリティグループで443番）",
+          "×",
+          "ALB が HTTP で受ける限り利用者と ALB の間は暗号化されず，ポートを絞っても暗号化にはなりません。"
+        ],
+        [
+          "D（ALB の HTTPS リスナー）",
+          "◯",
+          "ACM の証明書で利用者と ALB の間を暗号化し，HTTP をリダイレクトできるので正しいです。"
+        ],
+        [
+          "E（EBS の既定の暗号化）",
+          "×",
+          "保存データの暗号化で，転送中のデータは守れません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "転送中の暗号化を強制 → S3 はバケットポリシーで aws:SecureTransport が false を拒否，ALB は ACM の証明書で HTTPS。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "保存データの暗号化で，転送中のデータは守れません。"
+    ],
+    [
+      "B",
+      "HTTP で送られた S3 へのリクエストを拒否し，HTTPS だけにできるので正しいです。"
+    ],
+    [
+      "C",
+      "ALB が HTTP で受ける限り利用者と ALB の間は暗号化されず，ポートを絞っても暗号化にはなりません。"
+    ],
+    [
+      "D",
+      "ACM の証明書で利用者と ALB の間を暗号化し，HTTP をリダイレクトできるので正しいです。"
+    ],
+    [
+      "E",
+      "保存データの暗号化で，転送中のデータは守れません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html",
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html",
+      "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html"
+    ]
+  }
+}

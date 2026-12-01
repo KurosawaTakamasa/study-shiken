@@ -1,0 +1,72 @@
+{
+  "id": "saa-0166",
+  "answer": [
+    "B"
+  ],
+  "explanation": "スタックを作るときに値を入力させるのは Parameters 節です。作ったリソースの情報（DNS 名や ID など）をスタックの出力として返すのは Outputs 節で，コンソールのスタックの出力のタブで確かめられます。Mappings はテンプレートに書いておく固定の対応表で，入力を受け取ったり，作成後の値を書き出したりはできません。Resources は作るリソースを書く必須の節です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CloudFormation のテンプレートの主な節の役割は次のとおりです。**Parameters**＝作成時に値を入力させる，**Mappings**＝キーで値を引く固定の対応表（Fn::FindInMap で使う），**Resources**＝作るリソース（必須の節），**Outputs**＝作成後に返す値。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Mappings で入力）",
+          "×",
+          "Mappings はテンプレートに書いた固定の表で，作成時に入力させることはできません。"
+        ],
+        [
+          "B（Parameters と Outputs）",
+          "◯",
+          "入力は Parameters，作成後に確かめる値は Outputs で返せます。"
+        ],
+        [
+          "C（Mappings に書き出す）",
+          "×",
+          "Mappings は読むだけの表で，作成後の値を書き出す場所ではありません。"
+        ],
+        [
+          "D（Resources で入力）",
+          "×",
+          "Resources は作るリソースを書く節です。Parameters は値を受け取る節で，値を返す節ではありません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "入力は Parameters，固定の対応表は Mappings，作るものは Resources，返す値は Outputs。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Mappings は固定の対応表で，作成時の入力は受け取れない。"
+    ],
+    [
+      "B",
+      "作成時の入力は Parameters，作成後に確かめる値は Outputs で返せるので正しい。"
+    ],
+    [
+      "C",
+      "Mappings はテンプレートに書いた値を読むだけで，作成後の値は書き出せない。"
+    ],
+    [
+      "D",
+      "Resources はリソースを書く節で，Parameters は値を返す節ではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-anatomy.html",
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-findinmap.html"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "saa-0011",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "IAM ポリシーの読み取り（s3:prefix の条件とポリシー変数でユーザーごとのフォルダだけを操作させる）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある設計事務所は，社員ごとに IAM ユーザーを作り，全員が入っている IAM グループに次のポリシーをアタッチした。バケット example-docs にはほかのポリシーはなく，社員はそれぞれ自分の IAM ユーザーで AWS CLI からアクセスする。IAM ユーザー名が user-a の社員の操作の結果として，正しいものはどれか。",
+  "code": {
+    "lang": "json",
+    "text": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": \"s3:ListBucket\",\n      \"Resource\": \"arn:aws:s3:::example-docs\",\n      \"Condition\": { \"StringLike\": { \"s3:prefix\": \"home/${aws:username}/*\" } }\n    },\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [\"s3:GetObject\", \"s3:PutObject\"],\n      \"Resource\": \"arn:aws:s3:::example-docs/home/${aws:username}/*\"\n    }\n  ]\n}",
+    "caption": "社員の IAM グループにアタッチしたポリシー"
+  },
+  "choices": [
+    "home/ の直下を一覧すると，ほかの社員のフォルダの名前も含めて，すべてのフォルダが表示される。",
+    "home/user-a/ の下のオブジェクトの一覧の取得と，そこにあるオブジェクトの読み書きができる。",
+    "${aws:username} はグループのポリシーでは使えないので，どのオブジェクトも読み書きできない。",
+    "home/user-b/ の下のオブジェクトも，オブジェクトのキーが分かれば GetObject で読み取れる。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "saa-0245",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "オンプレミスの Hadoop（HDFS）のデータを S3 へ移し，EMR で処理する（DataSync）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある研究機関は，オンプレミスの Hadoop クラスターの HDFS に約 300 TB の観測データを持っている。クラスターの保守をやめ，データを Amazon S3 に移して Amazon EMR で処理することにした。データセンターとは AWS Direct Connect でつながっている。移行のための中間のサーバーやスクリプトを作らず，運用の手間を最小にすることを最優先にすると，どの方法がよいか。",
+  "choices": [
+    "AWS Transfer Family で SFTP サーバーを作り，HDFS から取り出したファイルをスクリプトで S3 に送る。",
+    "AWS Database Migration Service のタスクで HDFS のデータを S3 に移し，EMR から S3 のデータを読む。",
+    "AWS DataSync のエージェントを置き，HDFS の場所から S3 へ転送して，EMR から S3 のデータを読む。",
+    "AWS DataSync のエージェントを置き，HDFS の場所から Amazon EFS へ転送して，EMR から EFS を読む。"
+  ],
+  "answerCount": 1
+}

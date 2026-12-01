@@ -1,0 +1,16 @@
+{
+  "id": "saa-0123",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "夜間の定期バッチをコンテナで，常時起動せずに動かす（EventBridge Scheduler と ECS）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある小売業の会社は，売上の集計のバッチを EC2 インスタンスの cron で毎晩2時に動かしている。処理はコンテナにまとめてあり約40分かかるが，インスタンスは日中も起動したままで費用がかかっている。常時起動のサーバーをなくし，運用の手間とコストを最小にして毎晩の集計を動かしたい。この要件を満たす方法はどれか。",
+  "choices": [
+    "EventBridge Scheduler で毎晩2時に Systems Manager の Run Command を呼び，今の EC2 で集計する。",
+    "Fargate の Amazon ECS サービスで常に1つのタスクを動かし，タスクの中の cron で集計を始める。",
+    "EventBridge Scheduler で毎晩2時に Amazon ECS のタスクを Fargate で起動し，集計を実行する。",
+    "EC2 インスタンスをリザーブドインスタンスに変え，今の cron のまま毎晩2時に集計を実行する。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,83 @@
+{
+  "id": "saa-0274",
+  "answer": [
+    "B",
+    "E"
+  ],
+  "explanation": "AWS Service Catalog では，承認済みの CloudFormation テンプレートを製品としてポートフォリオに登録し，開発者に使わせられます。起動制約で起動用の IAM ロールを指定すると，製品の起動はそのロールの権限で行われるので，開発者には EC2 や RDS を直接作る権限を与えずに済みます。TagOption は Service Catalog で管理するタグのキーと値の組で，ポートフォリオや製品に関連付けると，起動のときに開発者が決められた値から選び，作られた製品にタグが付きます。この2つで，承認済みの構成とタグの付与を最小権限で守れます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**承認済みの構成をセルフサービスで → Service Catalog の製品**，**利用者の権限を最小に → 起動制約（起動用の IAM ロール）**，**タグをそろえる → TagOption**。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Systems Manager＋作成の権限）",
+          "×",
+          "開発者に EC2 と RDS を作る権限を与えるので，最小権限の条件に反します。"
+        ],
+        [
+          "B（製品＋起動制約）",
+          "◯",
+          "起動用の IAM ロールで作るので，開発者は直接作る権限なしに承認済みの構成だけを作れます。"
+        ],
+        [
+          "C（StackSets で先に作る）",
+          "×",
+          "開発者が必要なときに自分で作るという要件に合わず，使わない環境の費用もかかります。"
+        ],
+        [
+          "D（Config で検出）",
+          "×",
+          "タグの付け忘れを見つけるだけで，タグを付けさせることも構成を限ることもできません。"
+        ],
+        [
+          "E（TagOption を関連付け）",
+          "◯",
+          "起動のときに決められたキーと値を選ばせ，作られた製品にタグを付けられます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Service Catalog：製品（承認済みテンプレート）＋起動制約（最小権限）＋TagOption（タグの統一）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "開発者に EC2 と RDS を作る権限を与えるので，最小権限の条件に反します。"
+    ],
+    [
+      "B",
+      "起動用の IAM ロールで作るので，開発者は直接作る権限なしに承認済みの構成だけを作れます。"
+    ],
+    [
+      "C",
+      "開発者が必要なときに自分で作るという要件に合わず，使わない環境の費用もかかります。"
+    ],
+    [
+      "D",
+      "タグの付け忘れを見つけるだけで，タグを付けさせることも構成を限ることもできません。"
+    ],
+    [
+      "E",
+      "起動のときに決められたキーと値を選ばせ，作られた製品にタグを付けられます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/constraints-launch.html",
+      "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/tagoptions.html",
+      "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/tagoption-policies.html"
+    ]
+  }
+}

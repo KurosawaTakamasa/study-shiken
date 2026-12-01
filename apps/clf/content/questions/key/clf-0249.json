@@ -28,7 +28,7 @@
           "Hadoop や Spark で変換はできるが，クラスターを用意して使うもので，データカタログを自動で作るサービスではない。"
         ],
         [
-          "C（Amazon Quick Sight）",
+          "C（AWS Quick Sight）",
           "×",
           "データを見える化する BI サービスで，ETL やデータカタログの作成はしない。"
         ],
@@ -55,7 +55,7 @@
     ],
     [
       "C",
-      "データを見える化する BI サービスで，ETL やデータカタログの作成はしない。"
+      "データを見える化する BI サービスで，ETL やデータカタログの作成はしない。試験ガイドでは Amazon Quick Sight の名前で出てくる。"
     ],
     [
       "D",
@@ -66,7 +66,8 @@
     "checkedOn": "2026-12-01",
     "sources": [
       "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
-      "https://docs.aws.amazon.com/whitepapers/latest/building-data-lakes/data-cataloging.html"
+      "https://docs.aws.amazon.com/whitepapers/latest/building-data-lakes/data-cataloging.html",
+      "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/"
     ]
   }
 }

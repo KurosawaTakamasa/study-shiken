@@ -1,0 +1,76 @@
+{
+  "id": "saa-0158",
+  "answer": [
+    "B"
+  ],
+  "explanation": "CloudFront はコンテンツ配信ネットワーク（CDN）で，画像や動画などをエッジロケーションにキャッシュして配ります。Global Accelerator は固定のエニーキャスト IP アドレスを用意し，TCP や UDP の通信をエッジで受けて AWS のネットワークでリージョンのアプリまで運びます。キャッシュはしません。そのため，UDP のゲームや音声通話，固定の IP アドレスや速いリージョンの切り替えが必要な場合に向いています。この会社では，画像や動画の Web サイトに CloudFront，音声通話のアプリに Global Accelerator が合います。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**CloudFront** は CDN で，画像や動画などを **エッジにキャッシュ** して配ります（API などの動的なコンテンツも速くできます）。"
+    },
+    {
+      "t": "p",
+      "text": "**Global Accelerator** はキャッシュをせず，**固定のエニーキャスト IP アドレス** で **TCP・UDP の通信** をエッジで受けて，AWS のネットワークでリージョンのアプリまで運びます。UDP のゲームや音声通話などに向いています。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（役割が逆）",
+          "×",
+          "2つのサービスの役割を逆に説明している。"
+        ],
+        [
+          "B（CloudFront＝キャッシュ，Global Accelerator＝TCP・UDP）",
+          "◯",
+          "CloudFront はキャッシュして配る CDN，Global Accelerator は TCP・UDP の通信を AWS のネットワークで運ぶサービスで，正しい。"
+        ],
+        [
+          "C（どちらもキャッシュ）",
+          "×",
+          "Global Accelerator はコンテンツをキャッシュしない。"
+        ],
+        [
+          "D（扱う通信が逆）",
+          "×",
+          "CloudFront は HTTP・HTTPS のコンテンツ配信のサービスで，Global Accelerator はキャッシュをしない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "キャッシュできる Web のコンテンツ → CloudFront。UDP・固定の IP アドレス・速いリージョンの切り替え → Global Accelerator。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "2つのサービスの役割を逆に説明している。"
+    ],
+    [
+      "B",
+      "CloudFront はキャッシュして配る CDN，Global Accelerator は TCP・UDP の通信を AWS のネットワークで運ぶサービスで，正しい。"
+    ],
+    [
+      "C",
+      "Global Accelerator はコンテンツをキャッシュしない。"
+    ],
+    [
+      "D",
+      "CloudFront は HTTP・HTTPS のコンテンツ配信のサービスで，Global Accelerator はキャッシュをしない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://aws.amazon.com/global-accelerator/faqs/",
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+    ]
+  }
+}

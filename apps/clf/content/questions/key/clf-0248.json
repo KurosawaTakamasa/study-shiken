@@ -28,7 +28,7 @@
           "SQL で集計するデータウェアハウスで，Hadoop や Spark のクラスターを動かすサービスではない。"
         ],
         [
-          "C（Amazon Quick Sight）",
+          "C（AWS Quick Sight）",
           "×",
           "ダッシュボードでデータを見える化する BI サービスで，大規模なデータ処理の実行基盤ではない。"
         ],
@@ -55,7 +55,7 @@
     ],
     [
       "C",
-      "ダッシュボードでデータを見える化する BI サービスで，大規模なデータ処理の実行基盤ではない。"
+      "ダッシュボードでデータを見える化する BI サービスで，大規模なデータ処理の実行基盤ではない。試験ガイドでは Amazon Quick Sight の名前で出てくる。"
     ],
     [
       "D",
@@ -65,7 +65,8 @@
   "factCheck": {
     "checkedOn": "2026-12-01",
     "sources": [
-      "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+      "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html",
+      "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/"
     ]
   }
 }

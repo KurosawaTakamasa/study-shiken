@@ -1,0 +1,16 @@
+{
+  "id": "saa-0291",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "少数の VPC の間の大量の通信は VPC ピアリング（Transit Gateway のデータ処理の料金がない）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "あるメディアの会社は，同じリージョンにアプリケーション用と分析用の2つの VPC を持ち，AWS Transit Gateway でつないでいる。今後も VPC を増やす予定はない。2つの VPC の間では毎月数百 TB のデータを送っており，Transit Gateway のデータ処理の料金が請求の大部分を占めている。通信はプライベートの IP アドレスのままにし，最もコスト効率よく料金を下げるにはどうすればよいか。",
+  "choices": [
+    "Transit Gateway のアタッチメントを各 AZ のサブネットに追加し，同じ AZ の中で通信させるようにする。",
+    "分析用の VPC に Network Load Balancer と AWS PrivateLink のエンドポイントサービスを作って接続する。",
+    "2つの VPC の間の通信を，NAT ゲートウェイとインターネットゲートウェイを通るパブリック IP の通信に変える。",
+    "2つの VPC を VPC ピアリングでつなぎ，ルートテーブルの経路を Transit Gateway からピアリングに変える。"
+  ],
+  "answerCount": 1
+}

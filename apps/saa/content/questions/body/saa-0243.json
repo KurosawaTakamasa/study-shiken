@@ -1,0 +1,16 @@
+{
+  "id": "saa-0243",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "物理サーバーを最小の停止時間で EC2 に移す（Application Migration Service の継続的な複製とテストの起動）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある小売の会社は，オンプレミスの物理サーバー20台で受発注のシステムを動かしており，これらを Amazon EC2 に移す。アプリケーションには手を加えず，本番の切り替えの前に AWS 上で動作を確かめておきたい。切り替えのときの停止時間を最小にすることを最優先にする。どの方法がよいか。",
+  "choices": [
+    "各サーバーのフルバックアップを取って S3 にコピーし，切り替えの日に EC2 インスタンスを手作業で作り直す。",
+    "AWS Application Migration Service で継続的に複製し，テストの起動をせずに切り替えの日に本番を起動する。",
+    "AWS Application Migration Service で継続的に複製し，テストのインスタンスで確かめてから切り替えを起動する。",
+    "AWS Database Migration Service のフルロードと CDC で，各サーバーのデータを EC2 上の DB に複製し続ける。"
+  ],
+  "answerCount": 1
+}

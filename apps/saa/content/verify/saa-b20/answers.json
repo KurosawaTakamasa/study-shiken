@@ -1,0 +1,93 @@
+[
+  {
+    "id": "saa-0196",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "「マイクロ秒単位」「DynamoDB の API を呼ぶ今のコードのまま」「運用の手間が最も少ない」から，DynamoDB 互換の API を持つインメモリキャッシュの DAX。A は動くがキャッシュの処理をアプリに作り込む必要があり，コードの変更が大きい。C の GSI はキャッシュではなく，読み取りの速さもミリ秒のまま。D の CloudFront は DynamoDB のテーブルを直接オリジンにしてキャッシュする構成にならない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0197",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "「友達の友達」のような何段ものつながりをたどる検索はグラフ DB の Neptune が得意。A の DocumentDB は配列の参照を何段もたどると結局アプリ側で何度も問い合わせる。B の Keyspaces は広い列のストアで多段の関係の走査に向かない。D の Redshift は分析用の DWH で，オンラインの推薦の検索に向かず，JOIN を重ねる問題も残る。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0198",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "「予測できない」「見積もりや調整をせず，使った分だけ支払う」からオンデマンド。A はピークに合わせ常に確保し夜間に無駄。B は最小値・最大値の設定が要り，急な増加に Auto Scaling が遅れることもある。D は1年分を前払いで確保し予測できない負荷に合わない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0199",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "強い整合性の読み取りは 4 KB ごとに 1 RCU。9 KB は 12 KB に切り上げて 3 RCU，80 回/秒で 240 RCU。A は大きさを無視。B は結果整合性で半分にしており，問題の強い整合性と合わない。C は切り上げをしておらず誤り。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0200",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "同じ読み取りの集中で，数分古くてもよい→ ElastiCache で遅延読み込み（キャッシュアサイド）と TTL。DB の負荷も下がり応答もサブミリ秒に速くなる。A の従来のマルチ AZ のスタンバイは読み取りに使えない。B は費用が上がり，同じ読み取りの繰り返しは解消しない。C はレプリカを商品の数だけ置くのは費用が大きく非現実的。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0201",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "日付をパーティションキーにすると，その日の書き込みがすべて1つのキーに集中するホットパーティションになる。カーディナリティの高い機器の ID に変えれば書き込みが分散する。A はキャパシティを増やしており条件に反し，1つのパーティションの上限も解消しない。B の LSI はテーブルの作成時にしか作れず，パーティションキーが同じなので分散もしない。C の DAX は書き込みをまとめる機能ではない（ライトスルー）。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0202",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Aurora のカスタムエンドポイントで任意のインスタンスの組をまとめられ，大きな2台と元の3台をそれぞれのエンドポイントにして接続先を分ければ，負荷の分離と分散が両方でき，台の入れ替えにも強い。B は BI が1台にしか届かず2台を使えないうえ，在庫の照会が大きな2台にも振られて分離できない。C は台数を増やすだけで集計と照会が同じレプリカに混ざる。D はキャッシュで集計の負荷が分けられるとは限らず，2台だけで集計する要件を満たさない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0203",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "テーブルのキーは OrderId のみ。CustomerId で Query し OrderDate で並べるには，CustomerId をパーティションキー，OrderDate をソートキーにした GSI を追加する（GSI は既存のテーブルに後から追加できる）。B の LSI はテーブルの作成時にしか作れず，パーティションキーもテーブルと同じ（OrderId）になるので顧客ごとの検索にならない。C のフィルター式は読み取った後に絞るので，消費する RCU は減らない（射影式も消費は減らない）。D の DAX は Scan そのものを Query にせず，結果のキャッシュも新しい注文で古くなる。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0204",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "「MySQL 互換」「負荷に合わせて自動で細かく増減」「使われない時間の費用を抑える」から Aurora Serverless（ACU の最小・最大を決めて自動で増減，0 ACU までの自動一時停止もできる）。名前は 2026 年の公式の発表でも「Aurora serverless」。A はピークに合わせ常時起動で無駄。C は手動で手間がかかり細かく増減しない。D の DynamoDB はリレーショナル DB ではなく要件に反する。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0205",
+    "answer": [
+      "D",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "異種 DB の移行（Oracle→PostgreSQL）では，スキーマとストアドプロシージャの変換に DMS Schema Conversion（D），データは DMS の全件ロード＋CDC で切り替えまで変更を反映（E）。A の Application Migration Service はサーバーの再ホストで，Aurora PostgreSQL への移行にならない。B は1回だけの読み込みで変更を反映し続けられず，コードの変換もない。C は移行先が RDS for Oracle で Aurora PostgreSQL ではない。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "id": "saa-0047",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "Shield Standard と Shield Advanced の違い（DDoS のコスト保護と専門チームの支援）",
+  "level": "basic",
+  "status": "draft",
+  "question": "あるオンラインゲームの会社は，Amazon CloudFront と Application Load Balancer（ALB）でゲームの Web サイトを公開している。過去に DDoS 攻撃を受けたとき，攻撃に合わせて CloudFront などの利用料が増え，対応にも時間がかかった。今後は攻撃の間に AWS の DDoS 対応の専門チームの支援を24時間受けられ，攻撃による利用料の増加分の補償も申請できるようにしたい。この要件を満たす最も適切な方法はどれか。",
+  "choices": [
+    "すべての利用者に追加料金なしで自動で適用される AWS Shield Standard の保護をそのまま使う。",
+    "AWS Shield Advanced に登録し，CloudFront のディストリビューションと ALB を保護の対象に加える。",
+    "ALB に AWS WAF のウェブ ACL を関連付け，レートベースのルールで大量のリクエストを遮断する。",
+    "Amazon GuardDuty を有効にし，DDoS 攻撃の兆候を検出したら担当者にメールで通知する。"
+  ],
+  "answerCount": 1
+}

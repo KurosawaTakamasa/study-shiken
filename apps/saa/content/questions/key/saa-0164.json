@@ -1,0 +1,87 @@
+{
+  "id": "saa-0164",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Route 53 VPC Resolver（以前の名前は Route 53 Resolver）のインバウンドエンドポイントは，オンプレミスの DNS サーバーから VPC への問い合わせを受ける入口です。オンプレミスの DNS サーバーで aws.example.com をこのエンドポイントの IP アドレスへ転送すると，プライベートホストゾーンの名前を引けます。アウトバウンドエンドポイントは VPC からオンプレミスへ問い合わせを送る出口で，corp.example.com を送る転送ルールと組み合わせて使います。どちらもマネージドなので，DNS サーバーを建てて運用する必要がありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**インバウンドエンドポイント** は，オンプレミスから VPC への問い合わせを受ける **入口** です。オンプレミスの DNS サーバーで aws.example.com をここへ転送します。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "オンプレミスの DNS サーバー",
+        "インバウンドエンドポイント",
+        "VPC Resolver（プライベートホストゾーン）"
+      ],
+      "caption": "通信の流れ"
+    },
+    {
+      "t": "p",
+      "text": "**アウトバウンドエンドポイント** は，VPC からオンプレミスへ問い合わせを送る **出口** です。**転送ルール** で「corp.example.com はオンプレミスの DNS サーバーへ」と決めます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（アウトバウンドだけ）",
+          "×",
+          "VPC から社内の名前は引けるが，オンプレミスから VPC の中の名前を引くための入口がない。"
+        ],
+        [
+          "B（向きの取り違え）",
+          "×",
+          "入口と出口の役割が逆で，インバウンドは問い合わせを受ける側，アウトバウンドは送る側である。"
+        ],
+        [
+          "C（EC2 に DNS サーバー）",
+          "×",
+          "動くが，DNS サーバーを建てて運用することになり，新しく建てないという条件と手間の条件に合わない。"
+        ],
+        [
+          "D（インバウンド＋アウトバウンド＋転送ルール）",
+          "◯",
+          "両方の向きの名前解決をマネージドなエンドポイントと転送ルールで実現するので要件を満たす。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "オンプレミス → VPC はインバウンドエンドポイント，VPC → オンプレミスはアウトバウンドエンドポイント＋転送ルール。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "VPC から社内の名前は引けるが，オンプレミスから VPC の中の名前を引くための入口がない。"
+    ],
+    [
+      "B",
+      "入口と出口の役割が逆で，インバウンドは問い合わせを受ける側，アウトバウンドは送る側である。"
+    ],
+    [
+      "C",
+      "動くが，DNS サーバーを建てて運用することになり，新しく建てないという条件と手間の条件に合わない。"
+    ],
+    [
+      "D",
+      "両方の向きの名前解決をマネージドなエンドポイントと転送ルールで実現するので要件を満たす。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html",
+      "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-overview-DSN-queries-to-vpc.html",
+      "https://docs.aws.amazon.com/whitepapers/latest/hybrid-cloud-dns-options-for-vpc/route-53-resolver-endpoints-and-forwarding-rules.html",
+      "https://repost.aws/knowledge-center/route-53-resolver-on-premises-dns"
+    ]
+  }
+}

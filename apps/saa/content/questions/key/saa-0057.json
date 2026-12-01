@@ -1,0 +1,73 @@
+{
+  "id": "saa-0057",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS CloudHSM は，自社の VPC の中に，自社だけが使う専有（シングルテナント）の HSM を用意するサービスです。HSM のユーザーと鍵の生成・使用は利用者が管理し，AWS は HSM の健全性やネットワークを監視するだけです。AWS KMS も HSM で鍵を守りますが，その HSM は AWS が管理するもので，利用者が専有したり HSM のユーザーを自分で作ったりはできません。規程が「専有の HSM」と「HSM のユーザーを自社で管理」を求めているので，CloudHSM が当てはまります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS CloudHSM** は，自社の VPC に **専有（シングルテナント）の HSM** を置き，**HSM のユーザーと鍵を利用者が管理** するサービスです。**AWS KMS** は AWS が管理する HSM で鍵を守るマネージドサービスで，多くの場面ではこちらで十分ですが，HSM の専有までは求められません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（KMS のカスタマーマネージドキー）",
+          "×",
+          "キーポリシーで使える人は決められますが，HSM は AWS が管理するもので，専有の HSM の要件を満たしません。"
+        ],
+        [
+          "B（Secrets Manager）",
+          "×",
+          "パスワードなどの秘密情報を保管するサービスで，専有の HSM で鍵を生成・管理するものではありません。"
+        ],
+        [
+          "C（AWS マネージドキー＋CloudTrail）",
+          "×",
+          "記録は残せますが，鍵は AWS が管理し，専有の HSM でもありません。"
+        ],
+        [
+          "D（CloudHSM）",
+          "◯",
+          "自社の VPC に専有の HSM を置き，HSM のユーザーと鍵を自社で管理できるので正しいです。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "専有（シングルテナント）の HSM・HSM のユーザーを自分で管理 → AWS CloudHSM。それ以外の多くの暗号化 → AWS KMS。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "キーポリシーで使える人は決められますが，HSM は AWS が管理するもので，専有の HSM の要件を満たしません。"
+    ],
+    [
+      "B",
+      "パスワードなどの秘密情報を保管するサービスで，専有の HSM で鍵を生成・管理するものではありません。"
+    ],
+    [
+      "C",
+      "記録は残せますが，鍵は AWS が管理し，専有の HSM でもありません。"
+    ],
+    [
+      "D",
+      "自社の VPC に専有の HSM を置き，HSM のユーザーと鍵を自社で管理できるので正しいです。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html",
+      "https://aws.amazon.com/cloudhsm/features/",
+      "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+    ]
+  }
+}

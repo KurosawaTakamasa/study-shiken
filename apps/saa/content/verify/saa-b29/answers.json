@@ -1,0 +1,93 @@
+[
+  {
+    "id": "saa-0286",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "EC2 からインターネットへのデータ転送（送信）は有料。A はインターネットからの受信なので無料。C はゲートウェイ型エンドポイントに料金がなく，同じリージョンの S3 から EC2 への転送も無料。D は同じ AZ のプライベート IP の通信で無料。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0287",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "NAT ゲートウェイはマネージドで AZ の中で冗長化されており，AZ ごとに置いて同じ AZ の経路を向けるのが高可用・最小の運用。A は NAT インスタンスの管理とスクリプトの保守が残る。C はインターネットからの直接接続を許す形になり条件に反する。D は単一障害点のままで，パッチの手間も残る。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0288",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "2024-02 からパブリック IPv4 アドレスは使用中か未使用かにかかわらず1時間ごとに料金がかかるので，使う予定のない Elastic IP アドレスは解放するのが唯一料金をなくす方法。A は停止中のインスタンスに関連付けても料金はかかり続ける（今は使用中でも有料）。B の Savings Plans はパブリック IPv4 アドレスの料金に適用されない。D の Elastic IP アドレスはリージョンをまたいで移せない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0289",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "開発は1つの AZ の障害を許容するので NAT ゲートウェイを1つにまとめて時間料金を減らせる。本番は AZ の独立性が必要なので AZ ごとに残す。A・B は本番の要件に反する。D は NAT インスタンスの管理の手間が増える。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0290",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "インターフェイス型のエンドポイントを共有サービスの VPC に集約し，Transit Gateway 経由（プライベートホストゾーンで名前解決）で使えば，エンドポイントの数が30分の1になり，2つの AZ に置けば冗長性も保てる。A はゲートウェイ型が S3 と DynamoDB だけなので不可。B は AZ の冗長性を失う。C はインターネットを通る。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0291",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "VPC ピアリングにはデータ処理の料金がなく（同じ AZ の間の転送は無料，AZ をまたぐ分は通常の AZ 間転送料），増やす予定のない2つの VPC なら管理も簡単。A は Transit Gateway のデータ処理の料金が残る。B は PrivateLink のエンドポイントの時間とデータ処理の料金がかかる。C はプライベート IP の条件に反し，NAT の料金もかかる。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0292",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Direct Connect 経由の送信のデータ転送料金はインターネット経由より安く，安定した帯域も得られる。準備に数週間かかってもよいとある。B のアクセラレーションは Global Accelerator の追加料金がかかり転送料は下がらない。C の Transfer Acceleration は追加料金で，主にアップロードの高速化。D は帯域は増えるがインターネット経由の転送料は変わらない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0293",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "S3 から CloudFront への転送は無料で，繰り返しダウンロードされるファイルはキャッシュで配信でき，CloudFront の転送料金は S3 から直接より安い（無料枠もある）。Price Class 100 は北米・ヨーロッパなどの安いエッジだけを使い，それ以外の地域は遅くなってもよいという条件に合う。A は追加料金。B は複製の料金がかかり送信の料金は残る。D は取り出しの料金がかかり，頻繁なダウンロードではかえって高くなる。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0294",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "同じ VPC の中なのでプライベート IP で呼べば local の経路で直接届き，NAT のデータ処理の料金がなくなる。設定の変更だけで済む。B は NAT の料金が残る。C のゲートウェイ型エンドポイントは S3 と DynamoDB だけ。D はインターネット向けなのでプライベートサブネットからは NAT を通り，ALB の料金も増える。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0295",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Transit Gateway に BGP（動的ルーティング）の VPN 接続を付けると ECMP で複数のトンネルを同時に使え，2本で約 2.5 Gbps になる（工場のルーターも BGP・ECMP に対応）。B は仮想プライベートゲートウェイが ECMP に対応せず，静的ルーティングでも帯域を合わせられない。C の Direct Connect は準備に時間がかかり問題文で除かれている。D のトンネルの帯域の上限は調整できない値で，ルートの数とも関係ない。補足：Transit Gateway なら 5 Gbps の大きな帯域のトンネルも選べるが，選択肢にはなく，A の正しさは変わらない（https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html）。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "id": "saa-0263",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Dedicated Hosts は物理サーバーのソケットとコアが見えるので，コア単位のライセンスを持ち込めます。AWS License Manager のライセンス設定にライセンスの数とハードリミットを決めておくと，使用数が自動で追跡され，上限を超えるインスタンスの起動が止められます。ホストリソースグループにライセンス設定を関連付けると，ホストの割り当てや配置も License Manager に任せられます。Dedicated Instances では物理サーバーのコアが見えず，手作業の記録は手間がかかり，Budgets は費用を見るもので使用数は数えません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ライセンスの **使用数の追跡と上限** は **AWS License Manager**（ハードリミットで超える起動を止める）。コア単位のライセンスを持ち込む土台は **Dedicated Hosts**。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Dedicated Hosts＋License Manager）",
+          "◯",
+          "コアが見え，使用数の追跡と超える起動の防止を自動で行えます。"
+        ],
+        [
+          "B（Dedicated Instances＋License Manager）",
+          "×",
+          "物理サーバーのコア数が見えず，契約の要件を満たせません。"
+        ],
+        [
+          "C（Dedicated Hosts＋表計算で手作業）",
+          "×",
+          "記録はできても手間が大きく，超える起動を自動では止められません。"
+        ],
+        [
+          "D（Dedicated Hosts＋AWS Budgets）",
+          "×",
+          "Budgets は費用を見るもので，ライセンスの使用数は数えません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ライセンスの使用数を管理する → AWS License Manager。物理のコア・ソケットが要る → Dedicated Hosts。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "コアが見え，License Manager が使用数を追跡して超える起動を止める。"
+    ],
+    [
+      "B",
+      "Dedicated Instances では物理サーバーのコア数が見えない。"
+    ],
+    [
+      "C",
+      "手作業で手間が大きく，超える起動を自動では止められない。"
+    ],
+    [
+      "D",
+      "Budgets は費用を見るもので，ライセンスの使用数は数えない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/license-manager/latest/userguide/host-resource-groups.html",
+      "https://aws.amazon.com/license-manager/features/",
+      "https://aws.amazon.com/ec2/dedicated-hosts/"
+    ]
+  }
+}

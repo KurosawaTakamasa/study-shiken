@@ -1,0 +1,85 @@
+{
+  "id": "saa-0245",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS DataSync は，HDFS を転送元の場所（ロケーション）として直接読み，Amazon S3 などに転送できます。エージェントを置いてタスクを作るだけなので，中間のサーバーやスクリプトが要らず，Direct Connect の回線も使えます。S3 に移したデータは，Amazon EMR からそのまま読んで処理できるので，Hadoop クラスターの保守をやめられます。AWS DMS はデータベースを移すサービスで，HDFS のファイルを移す役割ではありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS DataSync** は **HDFS** を転送元の場所として直接読み，Amazon S3 などに転送できます。エージェントを置いてタスクを作るだけで，中間のサーバーやスクリプトは要りません。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "オンプレミスの HDFS",
+        "DataSync（Direct Connect 経由）",
+        "Amazon S3",
+        "Amazon EMR で処理"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "S3 に置いたデータは EMR からそのまま読めるので，クラスターを常に動かして保守する必要がなくなります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Transfer Family ＋ スクリプト）",
+          "×",
+          "取り出しと送信のスクリプトを作る必要があり，運用の手間を最小にできません。"
+        ],
+        [
+          "B（DMS）",
+          "×",
+          "DMS はデータベースを移すサービスで，HDFS のファイルを移す役割ではありません。"
+        ],
+        [
+          "C（DataSync で S3 へ）",
+          "◯",
+          "HDFS から S3 へ直接転送でき，EMR で S3 のデータを処理できます。"
+        ],
+        [
+          "D（DataSync で EFS へ）",
+          "×",
+          "転送はできますが，データを S3 に移すという要件を満たしません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「HDFS・NFS・SMB から AWS のストレージへ移す」→ DataSync。「EMR で処理」→ データは S3 に置く。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "取り出しと送信のスクリプトが要り，運用の手間を最小にできない。"
+    ],
+    [
+      "B",
+      "DMS はデータベースを移すサービスで，HDFS のファイルを移す役割ではない。"
+    ],
+    [
+      "C",
+      "HDFS から S3 へ直接転送でき，EMR で処理できるので要件に合う。"
+    ],
+    [
+      "D",
+      "転送はできるが，データを S3 に移すという要件を満たさない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/datasync/latest/userguide/create-hdfs-location.html",
+      "https://aws.amazon.com/datasync/faqs/"
+    ]
+  }
+}

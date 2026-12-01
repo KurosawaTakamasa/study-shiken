@@ -1,0 +1,73 @@
+{
+  "id": "saa-0106",
+  "answer": [
+    "B"
+  ],
+  "explanation": "WebSocket API は，クライアントとの接続を保ったまま，クライアントとサーバーの両方からメッセージを送れる（全二重の）API です。サーバー側は接続中のクライアントへ，要求を待たずにメッセージを送れるので，リアルタイムのやり取りに向いています。REST API と HTTP API は，クライアントの要求に応答を返す形なので，サーバーから先にメッセージを送ることはできません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "API Gateway の API には3つの種類があります。**REST API** と **HTTP API** は要求に応答を返す RESTful な API（HTTP API は機能を絞って安い），**WebSocket API** は接続を保ったまま **双方向** にメッセージを送れる API です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（REST API ＋ 数秒ごとの問い合わせ）",
+          "×",
+          "問い合わせ（ポーリング）では受講者からの要求を待つことになり，要件を満たせません。無駄な要求も増えます。"
+        ],
+        [
+          "B（WebSocket API）",
+          "◯",
+          "接続を保ったまま，サーバー側から接続中の受講者へメッセージを送れます。"
+        ],
+        [
+          "C（HTTP API ＋ プロキシ統合）",
+          "×",
+          "HTTP API も要求に応答を返す形で，サーバーから先にメッセージを送れません。"
+        ],
+        [
+          "D（プライベート API）",
+          "×",
+          "VPC の中からだけ呼べるようにする機能で，双方向のやり取りとは関係がありません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「サーバーから送る・リアルタイム・双方向」→ WebSocket API。「機能を絞って安く」→ HTTP API。「API キー・使用量プラン・キャッシュ」→ REST API。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ポーリングは受講者からの要求を待つ形で，サーバーから先に送る要件を満たせない。"
+    ],
+    [
+      "B",
+      "接続を保ったまま双方向で送れるので，サーバーから接続中の受講者へメッセージを送れる。"
+    ],
+    [
+      "C",
+      "HTTP API は要求に応答を返す形で，サーバーから先にメッセージを送れない。"
+    ],
+    [
+      "D",
+      "プライベート API は呼べる場所を VPC の中に限る機能で，双方向のやり取りとは関係がない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api.html",
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html",
+      "https://aws.amazon.com/api-gateway/faqs/"
+    ]
+  }
+}

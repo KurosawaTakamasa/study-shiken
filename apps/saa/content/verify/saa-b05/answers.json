@@ -1,0 +1,72 @@
+[
+  {
+    "id": "saa-0046",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "L7 の悪意のある HTTP リクエスト（SQL インジェクション）は AWS WAF，DDoS は AWS Shield，不審な API 呼び出しや通信の検知は GuardDuty。A は WAF と Shield の取り違え。C の Inspector は脆弱性の検査で脅威検知ではない。D の GuardDuty は遮断せず，Config は設定の記録。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0047",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "24時間の SRT（Shield Response Team）の支援と，DDoS による利用料の増加分のクレジット申請（コスト保護）は Shield Advanced の機能。保護の対象に CloudFront と ALB を加える。A の Standard には SRT もコスト保護もない。C は L7 の緩和だけで支援・補償がない。D は検知・通知だけ。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0048",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "Organizations と組み合わせ，管理者アカウントから WAF のポリシーを組織全体に一元適用し，新しいリソースにも自動で適用できるのは Firewall Manager。A・B は手作業が残る。D の Shield Advanced は DDoS 保護で WAF のルールの一元適用ではない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0049",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "コアルールセット（XSS などを含む）と SQL データベースのルールグループ（SQL インジェクション）は AWS が保守するマネージドルールで，自分で書く手間がない。A は送信元 IP の追跡で攻撃の内容に対処できない。B のセキュリティグループは拒否のルールを書けず L7 も検査しない。D は自分で書いて保守する手間がかかる。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0050",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "WAF の地理的一致（geo match）ルールは国コードで指定でき，IP の一覧は AWS が保守する。ALB に関連付ければ EC2 に届く前に遮断できる。A は IP 一覧の保守が必要で NACL のルール数の上限もある。B は DNS の応答を変えるだけで直接のリクエストを拒否できない。C のセキュリティグループは拒否のルールも国の指定もできない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0051",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "レートベースのルールをスコープダウンで /login に絞り，送信元 IP ごとに集計すれば，IP が変わっても自動で一定数を超えた送信元だけを遮断でき，通常の利用者への影響が小さい。A は毎日の手作業。B は総当たりを止めない。C は送信元を区別しないため通常の利用者も巻き込まれる。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0052",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "OAC を設定し，バケットポリシーで cloudfront.amazonaws.com のサービスプリンシパルに AWS:SourceArn でそのディストリビューションに限って s3:GetObject を許可し，パブリックアクセスをブロックするのが推奨の方法。B は公開を続けており，CloudFront の IP 範囲は他人のディストリビューションも含む。C は S3 の直接の URL が残る。D はファイルごとの署名付き URL で運用が重く CloudFront を経由させる仕組みでもない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0053",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "多数のファイルへのアクセスをまとめて許可し，今の URL を変えたくない場合は CloudFront の署名付き Cookie（公式の文書の使い分けのとおり）。B はファイルごとに URL が変わり HLS のプレイリストの書き換えも必要。C は会員かどうかを判定しない。D は公開で第三者も読める。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0054",
+    "answer": ["B", "C"],
+    "confidence": "high",
+    "reasoning": "セキュリティグループで CloudFront のオリジン向けマネージドプレフィックスリスト（com.amazonaws.global.cloudfront.origin-facing）だけを許可し，さらに秘密のカスタムヘッダーを ALB のリスナールールで確かめれば，他人の CloudFront 経由も含めて自社のディストリビューション以外を拒否できる。A はすべての送信元を許可したまま。D・E は国で絞るだけで ALB への直接のアクセスを防げない（D は国内の攻撃者には効かない，E は ALB 直撃には無関係）。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0055",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "CloudFront で使う ACM の証明書は us-east-1 で発行する必要がある（ACM の証明書は自動更新で手間が少ない）。ビューワーは Redirect HTTP to HTTPS で HTTP の利用者を締め出さず，オリジンは HTTPS Only で ALB まで暗号化する。B は東京の証明書を CloudFront に使えない。C はオリジン側が暗号化されない。D は HTTP の利用者の通信が暗号化されない。",
+    "concerns": []
+  }
+]

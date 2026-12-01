@@ -1,0 +1,81 @@
+{
+  "id": "saa-0188",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon EC2 Auto Scaling は EC2 インスタンスの台数を増減させるサービスで，Auto Scaling グループの中に入れられるのは EC2 インスタンスだけです。AWS Auto Scaling のスケーリングプランは，CloudFormation のスタックやタグで選んだアプリケーションの中から，増減できるリソース（Auto Scaling グループ・ECS のサービス・DynamoDB のテーブルとインデックス・Aurora レプリカ・スポットフリート）を見つけ，増減の設定を1か所でまとめて作れます。性能やコストを重視する推奨の設定も用意されているので，この問題の要件に合います。なお，スケーリングプランは今も使えますが，EC2 の予測スケーリングについては，機能の多い Amazon EC2 Auto Scaling の予測スケーリングへ移すことを公式の文書が案内しています（2024年4月から）。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Amazon EC2 Auto Scaling** は EC2 インスタンスの台数を増減させるサービスで，Auto Scaling グループの中に入れられるのは EC2 インスタンスだけです。"
+    },
+    {
+      "t": "p",
+      "text": "**AWS Auto Scaling** のスケーリングプランは，CloudFormation のスタックやタグで選んだアプリケーションの中から，増減できるリソース（Auto Scaling グループ・ECS のサービス・DynamoDB のテーブルとインデックス・Aurora レプリカ・スポットフリート）を見つけ，増減の設定を1か所でまとめて作れます。性能やコストを重視する推奨の設定も用意されているので，この問題の要件に合います。"
+    },
+    {
+      "t": "p",
+      "text": "なお，スケーリングプランは今も使えますが，EC2 の予測スケーリングについては，機能の多い Amazon EC2 Auto Scaling の予測スケーリングへ移すことを公式の文書が案内しています（2024年4月から）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "Auto Scaling グループで増減できるのは EC2 インスタンスだけです（役割の取り違え）。"
+        ],
+        [
+          "B",
+          "◯",
+          "複数のサービスの増減を1か所でまとめて設定でき，推奨の設定も使えます。"
+        ],
+        [
+          "C",
+          "×",
+          "動きますが，4種類の設定を別々に作って管理するので手間が大きくなります。"
+        ],
+        [
+          "D",
+          "×",
+          "自分で作ったしくみを保守する必要があり，負荷に応じた増減も自分で作ることになります。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「EC2 の台数」→ EC2 Auto Scaling。「複数のサービスの増減を1か所でまとめて」→ AWS Auto Scaling（スケーリングプラン）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Auto Scaling グループには EC2 インスタンスしか入れられない。"
+    ],
+    [
+      "B",
+      "スタック内の複数のリソースの増減を1か所でまとめて設定できる。"
+    ],
+    [
+      "C",
+      "動くが，個別に作って管理するので手間が大きい。"
+    ],
+    [
+      "D",
+      "自作のしくみの保守が必要で，運用の手間が大きい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-a-scaling-plan.html",
+      "https://aws.amazon.com/autoscaling/faqs/",
+      "https://docs.aws.amazon.com/autoscaling/plans/userguide/scaling-plan-doc-history.html"
+    ]
+  }
+}

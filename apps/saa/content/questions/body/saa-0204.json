@@ -1,0 +1,16 @@
+{
+  "id": "saa-0204",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "負荷の予測がつかない新しいリレーショナル DB の容量を自動で合わせる（Aurora Serverless。以前の名前は Aurora Serverless v2）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，社内の新しい申請システムのために MySQL 互換のリレーショナル DB を用意する。利用者の数はまだ読めず，主に平日の日中に使われ，月末には負荷が数倍になると見込まれる。DB の容量を負荷に合わせて自動で細かく増減させ，使われない時間の費用を抑えたい。運用の手間を最小にして，最もコスト効率よく要件を満たす構成はどれか。",
+  "choices": [
+    "Amazon Aurora MySQL のプロビジョンドの DB インスタンスを月末のピークに合わせた大きさで作り，常に動かす。",
+    "Amazon Aurora Serverless で DB クラスターを作り，容量（ACU）の最小値と最大値を決めて負荷に合わせて増減させる。",
+    "Amazon RDS for MySQL の DB インスタンスを作り，毎月の月末の前に手動でインスタンスのクラスを大きいものに変える。",
+    "Amazon DynamoDB のオンデマンドキャパシティモードのテーブルを作り，申請のデータを項目として保存する。"
+  ],
+  "answerCount": 1
+}

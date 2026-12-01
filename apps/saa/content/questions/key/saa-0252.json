@@ -1,0 +1,73 @@
+{
+  "id": "saa-0252",
+  "answer": [
+    "C"
+  ],
+  "explanation": "S3 One Zone-IA は，データを1つの AZ だけに保存するストレージクラスで，S3 Standard-IA より保存の料金が安くなります。そのかわり，AZ が失われるとデータも失われるため，公式は作り直せるデータに使うよう勧めています。ミリ秒で読み出せるので，月に1回ほど読み，すぐに表示したい縮小画像に合います。作り直せないデータなら，S3 Standard-IA を選びます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "合図の言葉は **作り直せる（失われてもよい）・月に1回ほど・すぐに表示** です。S3 One Zone-IA は **1つの AZ** だけに保存するぶん，**S3 Standard-IA より安く**，ミリ秒で読み出せます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Standard-IA）",
+          "×",
+          "要件は満たしますが，作り直せるデータに複数の AZ の耐障害性は要らず，S3 One Zone-IA より保存の料金が高くなります。"
+        ],
+        [
+          "B（Glacier Deep Archive）",
+          "×",
+          "読む前に復元が必要で，読まれるときにすぐ表示する要件を満たしません。"
+        ],
+        [
+          "C（One Zone-IA）",
+          "◯",
+          "作り直せる低頻度アクセスのデータ向けで，ミリ秒で読み出せ，S3 Standard-IA より保存の料金が安いので，最もコスト効率がよいです。"
+        ],
+        [
+          "D（Standard＋複製）",
+          "×",
+          "月に1回しか読まないデータを S3 Standard に置き，さらに複製するので，費用が増えるだけです。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "作り直せる → One Zone-IA，作り直せない（ただ1つのコピー） → Standard-IA。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "要件は満たしますが，作り直せるデータに複数の AZ の耐障害性は要らず，S3 One Zone-IA より保存の料金が高くなります。"
+    ],
+    [
+      "B",
+      "読む前に復元が必要で，読まれるときにすぐ表示する要件を満たしません。"
+    ],
+    [
+      "C",
+      "作り直せる低頻度アクセスのデータ向けで，ミリ秒で読み出せ，S3 Standard-IA より保存の料金が安いので，最もコスト効率がよいです。"
+    ],
+    [
+      "D",
+      "月に1回しか読まないデータを S3 Standard に置き，さらに複製するので，費用が増えるだけです。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+      "https://aws.amazon.com/s3/storage-classes/",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html"
+    ]
+  }
+}

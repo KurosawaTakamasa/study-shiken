@@ -1,0 +1,16 @@
+{
+  "id": "saa-0215",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "1つの ALB で，パスやホスト名によって別のサービスに振り分ける（リスナールール）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある EC サイトの会社は，商品の検索，カート，管理画面の3つのサービスを別々の Amazon ECS のサービスとして動かし，サービスごとに Application Load Balancer（ALB）を1つずつ置いている。利用者は example.com/search/ と example.com/cart/ の下に，管理者は admin.example.com にアクセスする。今の URL を変えずに ALB を1つにまとめ，運用の手間を最小にするには，どうすればよいか。",
+  "choices": [
+    "1つの ALB で3つのサービスを1つのターゲットグループに登録し，ラウンドロビンでリクエストを振り分ける。",
+    "1つの Network Load Balancer にまとめ，リスナーのポート番号ごとに3つのサービスのターゲットグループへ振り分ける。",
+    "1つの ALB のリスナーに，パスとホスト名を条件とするルールを作り，サービスごとのターゲットグループへ転送する。",
+    "1つの ALB にまとめ，Amazon Route 53 の加重ルーティングで3つのサービスへのリクエストの割合を決めて振り分ける。"
+  ],
+  "answerCount": 1
+}

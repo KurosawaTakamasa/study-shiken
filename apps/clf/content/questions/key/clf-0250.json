@@ -33,7 +33,7 @@
           "蓄積したデータを集計するデータウェアハウスで，ストリーミングの取り込み口ではない。"
         ],
         [
-          "D（Amazon Quick Sight）",
+          "D（AWS Quick Sight）",
           "×",
           "データを見える化する BI サービスで，データを取り込んでアプリケーションに渡すものではない。"
         ]
@@ -59,13 +59,14 @@
     ],
     [
       "D",
-      "データを見える化する BI サービスで，データを取り込んでアプリケーションに渡すものではない。"
+      "データを見える化する BI サービスで，データを取り込んでアプリケーションに渡すものではない。試験ガイドでは Amazon Quick Sight の名前で出てくる。"
     ]
   ],
   "factCheck": {
     "checkedOn": "2026-12-01",
     "sources": [
-      "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+      "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+      "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/"
     ]
   }
 }

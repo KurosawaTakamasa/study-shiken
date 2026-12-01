@@ -1,0 +1,74 @@
+{
+  "id": "saa-0292",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS Direct Connect の専用の接続を通るデータは，インターネットのデータ転送の料金ではなく，Direct Connect のデータ転送の料金で課金され，多くの場合インターネット経由より単価が低くなります。ポートの時間単位の料金はかかりますが，毎月数十 TB を何年も送るなら，転送の単価が下がる効果が大きくなります。専用の回線なので帯域も安定し，準備に数週間かかってもよいという条件にも合います。VPN はインターネット経由のデータ転送の料金のままで，アクセラレーションや ECMP は料金を増やすだけです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "大量のデータを長く送り続けるなら **AWS Direct Connect**。専用の接続を通るデータは **Direct Connect のデータ転送の料金**（インターネットより低い単価）になり，帯域も安定します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Direct Connect）",
+          "◯",
+          "転送の単価が下がり，帯域も安定するので，長期の大量の送信に合います。"
+        ],
+        [
+          "B（アクセラレーション付き VPN）",
+          "×",
+          "Global Accelerator の料金などが加わり，転送の料金はかえって高くなります。"
+        ],
+        [
+          "C（S3 Transfer Acceleration）",
+          "×",
+          "長い距離の S3 への転送を速くするしくみで，追加の料金がかかり，送信の料金は下がりません。"
+        ],
+        [
+          "D（Transit Gateway と複数の VPN の ECMP）",
+          "×",
+          "帯域は増えますが，インターネットの転送の料金のままで，Transit Gateway の料金も加わります。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「大量・長期・安定した帯域・準備に時間をかけてよい」→ Direct Connect。「すぐに・少ない量」→ Site-to-Site VPN。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "転送の単価が下がり，帯域も安定するので，長期の大量の送信に合う。"
+    ],
+    [
+      "B",
+      "Global Accelerator の料金などが加わり，費用はかえって高くなる。"
+    ],
+    [
+      "C",
+      "S3 への転送を速くするしくみで追加の料金がかかり，送信の料金は下がらない。"
+    ],
+    [
+      "D",
+      "帯域は増えるが転送の料金は変わらず，Transit Gateway の料金も加わる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/whitepapers/latest/hybrid-connectivity/cost.html",
+      "https://repost.aws/knowledge-center/direct-connect-reduce-costs",
+      "https://aws.amazon.com/vpn/pricing/",
+      "https://aws.amazon.com/blogs/networking-and-content-delivery/aws-network-optimization-tips/"
+    ]
+  }
+}

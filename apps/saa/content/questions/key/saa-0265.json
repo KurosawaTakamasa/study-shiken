@@ -1,0 +1,73 @@
+{
+  "id": "saa-0265",
+  "answer": [
+    "B"
+  ],
+  "explanation": "オンデマンドキャパシティ予約は特定のアベイラビリティーゾーンで容量を確保しますが，それ自体に割引はなく，オンデマンドと同じ料金がかかります。一方，Savings Plans とリージョンのリザーブドインスタンスは割引のしくみで，容量は確保しません。キャパシティ予約に Savings Plans を組み合わせると，条件が合う予約の料金に割引が自動で適用されるので，容量の確保と割引の両方を得られます。どちらか一方だけでは，容量か割引のどちらかが欠けます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**容量の確保**（オンデマンドキャパシティ予約）と **割引**（Savings Plans）は別のしくみです。両方が要るときは **組み合わせます**。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（リージョンのリザーブドインスタンス）",
+          "×",
+          "割引は受けられますが，リージョンのリザーブドインスタンスは容量を確保しません。"
+        ],
+        [
+          "B（キャパシティ予約＋Savings Plans）",
+          "◯",
+          "容量を確保し，その料金にも割引が適用されます。"
+        ],
+        [
+          "C（キャパシティ予約だけ）",
+          "×",
+          "容量は確保できますが，オンデマンドの料金のままで割引がありません。"
+        ],
+        [
+          "D（Compute Savings Plans だけ）",
+          "×",
+          "割引は受けられますが，Savings Plans は容量を確保しません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "容量の確保 ＋ 割引 → オンデマンドキャパシティ予約 ＋ Savings Plans（またはリージョンのリザーブドインスタンス）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "割引は受けられるが，容量は確保されない。"
+    ],
+    [
+      "B",
+      "キャパシティ予約で容量を確保し，Savings Plans で割引も受けられる。"
+    ],
+    [
+      "C",
+      "容量は確保できるが，割引がない。"
+    ],
+    [
+      "D",
+      "割引は受けられるが，容量は確保されない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html",
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-reservations-pricing-billing.html",
+      "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html"
+    ]
+  }
+}

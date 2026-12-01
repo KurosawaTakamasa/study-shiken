@@ -1,0 +1,73 @@
+{
+  "id": "saa-0060",
+  "answer": [
+    "A"
+  ],
+  "explanation": "KMS では，キーポリシーがキーへのアクセスの基本で，キーポリシー（またはグラント）で許可されないと，だれもキーを使えません。このキーポリシーは，KeyAdminRole にキーの作成・有効化・ポリシーの設定・削除の予約などの管理の操作だけを許し，AppRole に暗号化・復号・データキーの生成を許しています。アカウント（root）を Principal にした文がないので，IAM ポリシーでの許可はこのキーには効きません。そのため，AnalystRole は IAM ポリシーで許可されていても復号できません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "KMS では **キーポリシーが出発点** です。キーポリシーに **アカウントを Principal にした文がないと，IAM ポリシーの許可は効きません**。管理の操作と暗号の操作は別の Action なので，管理者と使用者を分けられます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AppRole は復号できる）",
+          "◯",
+          "AppRole には kms:Decrypt が許され，KeyAdminRole には管理の操作だけが許されているので正しいです。"
+        ],
+        [
+          "B（KeyAdminRole は復号できる）",
+          "×",
+          "管理者でも，キーポリシーで kms:Decrypt を許されていなければ復号できません。"
+        ],
+        [
+          "C（AnalystRole は復号できる）",
+          "×",
+          "キーポリシーにアカウントを Principal にした文がないので，IAM ポリシーの許可はこのキーに効きません。"
+        ],
+        [
+          "D（KeyAdminRole は暗号化できる）",
+          "×",
+          "kms:Put* はキーポリシーの設定などの操作で，kms:Encrypt は含みません。キーポリシーを変えない限り暗号化できません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "キーポリシーにない Principal は使えない。IAM ポリシーを効かせるには，キーポリシーでアカウントを Principal にした文が必要。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "AppRole には kms:Decrypt が許され，KeyAdminRole には管理の操作だけが許されているので正しいです。"
+    ],
+    [
+      "B",
+      "管理者でも，キーポリシーで kms:Decrypt を許されていなければ復号できません。"
+    ],
+    [
+      "C",
+      "キーポリシーにアカウントを Principal にした文がないので，IAM ポリシーの許可はこのキーに効きません。"
+    ],
+    [
+      "D",
+      "kms:Put* はキーポリシーの設定などの操作で，kms:Encrypt は含みません。キーポリシーを変えない限り暗号化できません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html",
+      "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html",
+      "https://docs.aws.amazon.com/kms/latest/developerguide/iam-policies.html"
+    ]
+  }
+}

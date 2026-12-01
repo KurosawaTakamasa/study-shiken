@@ -1,0 +1,16 @@
+{
+  "id": "saa-0228",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "AWS Quick（Quick Sight）によるダッシュボードの可視化の役割",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，Amazon Athena で集計できる売上のデータを，経営層がブラウザやスマートフォンで見られるようにしたい。グラフや表を並べた対話的なダッシュボードを作り，見る人が絞り込みやドリルダウンをできるようにしたい。サーバーを用意せず，運用の手間を最小にしたい。この要件に最も適した方法はどれか。",
+  "choices": [
+    "Athena のコンソールに集計のクエリを保存し，経営層に IAM ユーザーを発行して実行してもらう。",
+    "売上の数値を Amazon CloudWatch のカスタムメトリクスとして送り，CloudWatch のダッシュボードに出す。",
+    "AWS Quick Sight で Athena をデータソースにしてダッシュボードを作り，経営層に共有する。",
+    "Amazon EMR で Apache Spark のノートブックを動かし，集計の結果のグラフを経営層に見せる。"
+  ],
+  "answerCount": 1
+}

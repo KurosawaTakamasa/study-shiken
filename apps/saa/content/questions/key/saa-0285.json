@@ -1,0 +1,93 @@
+{
+  "id": "saa-0285",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Aurora のストレージの設定には，Aurora Standard と Aurora I/O-Optimized の2つがあります。Aurora Standard はインスタンスとストレージの料金に加えて I/O の回数に応じた料金がかかり，Aurora I/O-Optimized はインスタンスとストレージの単価が上がる代わりに読み書きの I/O の料金がかかりません。公式の案内では，I/O の費用が Aurora の費用全体の25%以上なら I/O-Optimized で費用を下げられるとされており，この会社は約半分なので当てはまります。I/O の量で費用が変わらなくなるので，予算も立てやすくなります。設定の変更だけでよく，アプリを変える必要もありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Aurora の費用は **インスタンス・ストレージ・I/O** の3つでできています。**Aurora Standard** は I/O の回数に応じて料金がかかり，**Aurora I/O-Optimized** は I/O の料金がない代わりにインスタンスとストレージの単価が高くなります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "ストレージの設定",
+        "I/O の料金",
+        "向いている場合"
+      ],
+      "rows": [
+        [
+          "Aurora Standard",
+          "あり（回数に応じて）",
+          "I/O の費用が全体の25%未満"
+        ],
+        [
+          "Aurora I/O-Optimized",
+          "なし",
+          "I/O の費用が全体の25%以上・費用を予測しやすくしたい"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Aurora Serverless）",
+          "×",
+          "容量の自動の増減はインスタンスの費用に効くもので，費用の約半分を占める I/O の料金は Aurora Standard のままでは残る。"
+        ],
+        [
+          "B（リザーブドインスタンス）",
+          "×",
+          "リザーブドインスタンスはインスタンスの料金だけを割り引くので，I/O の料金は減らず，月ごとの変動も残る。"
+        ],
+        [
+          "C（Aurora レプリカの追加）",
+          "×",
+          "レプリカの読み取りも共有のストレージへの I/O として料金がかかり，インスタンスの費用も増える。"
+        ],
+        [
+          "D（Aurora I/O-Optimized）",
+          "◯",
+          "I/O の料金がかからなくなり，I/O が費用の25%以上を占めるクラスターでは費用が下がり，予測もしやすくなる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "I/O の料金が Aurora の費用の大きな割合を占める・費用を予測しやすくしたい → Aurora I/O-Optimized。Standard から I/O-Optimized への切り替えは30日に1回までです。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "容量の自動の増減はインスタンスの費用に効くもので，費用の約半分を占める I/O の料金は Aurora Standard のままでは残る。"
+    ],
+    [
+      "B",
+      "リザーブドインスタンスはインスタンスの料金だけを割り引くので，I/O の料金は減らず，月ごとの変動も残る。"
+    ],
+    [
+      "C",
+      "レプリカの読み取りも共有のストレージへの I/O として料金がかかり，インスタンスの費用も増える。"
+    ],
+    [
+      "D",
+      "I/O の料金がかからなくなり，I/O が費用の25%以上を占めるクラスターでは費用が下がり，予測もしやすくなる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html",
+      "https://aws.amazon.com/rds/aurora/pricing/",
+      "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_WorkingWithReservedDBInstances.html"
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "saa-0171",
+  "answer": [
+    "D"
+  ],
+  "explanation": "CloudFormation StackSets は，1回の操作で複数のアカウントと複数のリージョンにスタックを作成・更新・削除できます。サービスマネージド型の権限を使うと，Organizations の組織や OU を対象にでき，必要な IAM ロールを各アカウントに手で作る必要がありません。さらに自動デプロイを有効にすると，あとから組織（対象の OU）に加わったアカウントにも，自動でスタックが作られます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**複数のアカウント × 複数のリージョン** に同じ構成 → **CloudFormation StackSets**。Organizations と組み合わせる **サービスマネージド型の権限** なら，**自動デプロイ** で新しいアカウントにも作られます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（自作のスクリプト）",
+          "×",
+          "動きますが，新しいアカウントへの対応やスクリプトの保守が必要で，手間が最小ではありません。"
+        ],
+        [
+          "B（ネストされたスタック）",
+          "×",
+          "ネストされたスタックは1つのスタックの中で部品を使い回すしくみで，ほかのアカウントには作れません。"
+        ],
+        [
+          "C（Service Catalog）",
+          "×",
+          "各アカウントの担当者が起動する必要があり，新しいアカウントに自動で作られません。"
+        ],
+        [
+          "D（StackSets と自動デプロイ）",
+          "◯",
+          "組織の全アカウントの2つのリージョンにまとめて作り，新しいアカウントにも自動で作ります。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "複数アカウント・複数リージョンに同じ構成 → StackSets（サービスマネージド型の権限＋自動デプロイ）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "動くが，スクリプトの保守と新しいアカウントへの対応が必要で，手間が最小ではない。"
+    ],
+    [
+      "B",
+      "ネストされたスタックは1つのスタックの中の部品で，ほかのアカウントには作れない。"
+    ],
+    [
+      "C",
+      "各アカウントの担当者が起動する必要があり，新しいアカウントに自動では作られない。"
+    ],
+    [
+      "D",
+      "StackSets の自動デプロイで，組織の全アカウントと新しいアカウントに作られるので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html",
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-manage-auto-deployment.html",
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-nested-stacks.html",
+      "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html"
+    ]
+  }
+}

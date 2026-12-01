@@ -1,0 +1,80 @@
+{
+  "id": "saa-0170",
+  "answer": [
+    "D"
+  ],
+  "explanation": "ImageId は Fn::FindInMap で，RegionMap の表から「今のリージョン（疑似パラメータ AWS::Region）」の行の AMI の値を引いています。表に ap-southeast-2 の行がないため，値が見つからずに失敗しました。RegionMap に ap-southeast-2 のキーと，そのリージョンの AMI ID を足せば，ほかのリージョンの行はそのままで動きます。AMI ID はリージョンごとに異なるので，別のリージョンの ID は使えません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Fn::FindInMap は **[表の名前, 1つめのキー, 2つめのキー]** で Mappings の値を引きます。ここでは1つめのキーが **!Ref \"AWS::Region\"**（スタックを作ったリージョン）なので，表に **そのリージョンの行がないと失敗** します。"
+    },
+    {
+      "t": "code",
+      "lang": "yaml",
+      "caption": "直したあとの RegionMap（足した行）",
+      "text": "    ap-southeast-2:\n      AMI: <ap-southeast-2 の AMI ID>"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Outputs と GetAtt）",
+          "×",
+          "Outputs は作成後に値を返す節で，Fn::GetAtt はリソースの属性を取る関数です。Outputs の値は参照できません。"
+        ],
+        [
+          "B（別のリージョンの AMI ID）",
+          "×",
+          "AMI ID はリージョンごとに異なるので，ap-northeast-1 の ID は ap-southeast-2 では使えません。"
+        ],
+        [
+          "C（キーを固定の文字に）",
+          "×",
+          "表に ap-southeast-2 の行がないので失敗は直らず，ほかのリージョンでも同じキーを引いてしまいます。"
+        ],
+        [
+          "D（RegionMap に行を足す）",
+          "◯",
+          "今のリージョンの行が見つかるようになり，ほかの行は変わりません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Fn::FindInMap ＋ AWS::Region の表に行がないリージョンでは，スタックの作成が失敗する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Outputs は作成後に値を返す節で，Fn::GetAtt で Outputs の値は参照できない。"
+    ],
+    [
+      "B",
+      "AMI ID はリージョンごとに異なるので，別のリージョンの ID は使えない。"
+    ],
+    [
+      "C",
+      "表に ap-southeast-2 の行がないので失敗は直らず，ほかのリージョンの動きも変わる。"
+    ],
+    [
+      "D",
+      "表に今のリージョンの行を足せば値が引けるようになり，ほかの行も変わらないので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-findinmap.html",
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/mappings-section-structure.html",
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/pseudo-parameter-reference.html",
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/CopyingAMIs.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "saa-0158",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "CloudFront と Global Accelerator の違い（コンテンツのキャッシュか，TCP・UDP の経路の改善か）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，世界中の利用者に向けて2つのサービスを運営している。1つは画像や動画を配る Web サイト，もう1つは UDP で通信する音声通話のアプリである。担当者は，それぞれに Amazon CloudFront と AWS Global Accelerator のどちらが合うかを決めるため，2つのサービスの違いを整理している。2つのサービスの違いの説明として，最も適切なものはどれか。",
+  "choices": [
+    "Global Accelerator はエッジでコンテンツをキャッシュして配り，CloudFront は TCP と UDP の通信を AWS のネットワークで運ぶ。",
+    "CloudFront はエッジでコンテンツをキャッシュして配り，Global Accelerator は TCP と UDP の通信を AWS のネットワークで運ぶ。",
+    "どちらもエッジでコンテンツをキャッシュして配るサービスで，違いは料金の決まり方と使えるリージョンの数だけである。",
+    "CloudFront は UDP の通信だけを扱い，Global Accelerator は HTTP と HTTPS の通信だけをキャッシュして配る。"
+  ],
+  "answerCount": 1
+}

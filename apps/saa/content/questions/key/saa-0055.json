@@ -1,0 +1,81 @@
+{
+  "id": "saa-0055",
+  "answer": [
+    "A"
+  ],
+  "explanation": "CloudFront で独自ドメインの HTTPS を使うときは，証明書を米国東部（バージニア北部）リージョン（us-east-1）の ACM で発行するか取り込む必要があります。ACM で発行した証明書は自動で更新されるので，更新の手間がかかりません。ビューワープロトコルポリシーを「Redirect HTTP to HTTPS」にすると，HTTP で来た利用者も HTTPS に切り替えて受け付けられます。オリジンプロトコルポリシーを「HTTPS Only」にすると，CloudFront から ALB への通信も常に暗号化されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "利用者 → CloudFront は **ビューワープロトコルポリシー**，CloudFront → オリジンは **オリジンプロトコルポリシー** で決めます。CloudFront に付ける ACM の証明書は **us-east-1** で発行します。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "利用者",
+        "CloudFront（us-east-1 の ACM の証明書・HTTP は HTTPS にリダイレクト）",
+        "ALB（HTTPS のみで接続）"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（us-east-1・リダイレクト・HTTPS のみ）",
+          "◯",
+          "HTTP の利用者も受け付けたうえで，すべての区間を暗号化できます。"
+        ],
+        [
+          "B（東京リージョンの証明書）",
+          "×",
+          "CloudFront には us-east-1 の ACM の証明書しか関連付けられません。"
+        ],
+        [
+          "C（ビューワー HTTPS のみ・オリジン HTTP）",
+          "×",
+          "HTTP で来た利用者を拒否してしまい，CloudFront から ALB までも暗号化されません。"
+        ],
+        [
+          "D（HTTP と HTTPS・ビューワーに合わせる）",
+          "×",
+          "HTTP で来た利用者との通信と，そのときのオリジンへの通信が暗号化されません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "CloudFront の独自ドメインの証明書 → us-east-1 の ACM。すべて暗号化 → ビューワーは「Redirect HTTP to HTTPS」，オリジンは「HTTPS Only」。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "us-east-1 の証明書とリダイレクトと HTTPS のみで，HTTP の利用者も受け付けてすべての区間を暗号化できる。"
+    ],
+    [
+      "B",
+      "CloudFront に関連付ける ACM の証明書は us-east-1 で発行する必要がある。"
+    ],
+    [
+      "C",
+      "HTTP の利用者を拒否し，CloudFront から ALB までも暗号化されない。"
+    ],
+    [
+      "D",
+      "HTTP で来た利用者の通信と，そのときのオリジンへの通信が暗号化されない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-viewers-to-cloudfront.html",
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-cloudfront-to-custom-origin.html",
+      "https://repost.aws/knowledge-center/migrate-ssl-cert-us-east"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "saa-0205",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "オンプレミスの Oracle を Aurora PostgreSQL へ移す（DMS Schema Conversion でスキーマを変換し，DMS でデータを移す）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある製造業の会社は，オンプレミスの Oracle Database で動く生産管理のシステムの DB を，Amazon Aurora PostgreSQL 互換エディションへ移すことにした。テーブルのほか，ストアドプロシージャなどのコードも PostgreSQL の形に直す必要がある。移行の間も業務は止められず，切り替えの直前まで変更を反映し続けたい。運用の手間を最小にして要件を満たす方法はどれか。（2つ選択）",
+  "choices": [
+    "AWS Application Migration Service で Oracle のサーバーを丸ごと EC2 に複製し，そのまま移行先の DB として使う。",
+    "Oracle から書き出したデータのファイルを AWS DataSync で Amazon S3 へ送り，Aurora に1回だけ読み込む。",
+    "Amazon RDS for Oracle の DB インスタンスを作り，Oracle のネイティブのバックアップから復元して移行先にする。",
+    "AWS DMS Schema Conversion で，Oracle のスキーマとストアドプロシージャを PostgreSQL の形に変換して適用する。",
+    "AWS DMS で全件のロードと変更データキャプチャ（CDC）のタスクを動かし，切り替えまで変更を反映し続ける。"
+  ],
+  "answerCount": 2
+}

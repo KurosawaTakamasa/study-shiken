@@ -1,0 +1,73 @@
+{
+  "id": "saa-0251",
+  "answer": [
+    "C"
+  ],
+  "explanation": "S3 Glacier Deep Archive は，S3 で最も保存の料金が安いストレージクラスで，年に1〜2回ほどしか読まない長期保管のデータに向きます。規制のために何年も残すデータや，テープ装置の置き換えにも使われます。取り出しは標準で12時間以内，大容量で48時間以内です。12時間ほどかかってよいという条件なので，保存の料金がより高い Glacier Instant Retrieval や Glacier Flexible Retrieval を選ぶ理由はありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "決め手は **ほとんど読まない・長く保管する・取り出しに12時間ほどかかってよい** です。S3 Glacier Deep Archive は **S3 で最も保存の料金が安い** ストレージクラスで，標準取り出しなら **12時間以内**，大容量取り出しなら **48時間以内** に取り出せます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Glacier Instant Retrieval）",
+          "×",
+          "ミリ秒の取り出しは要件にないので，そのぶん保存の料金が高くなり，最も低い費用になりません。"
+        ],
+        [
+          "B（Glacier Flexible Retrieval）",
+          "×",
+          "要件は満たしますが，保存の料金は S3 Glacier Deep Archive より高いので，最も低い費用になりません。"
+        ],
+        [
+          "C（Glacier Deep Archive）",
+          "◯",
+          "S3 で最も保存の料金が安く，標準取り出しで12時間以内に取り出せるので，要件に合っています。"
+        ],
+        [
+          "D（One Zone-IA）",
+          "×",
+          "保存の料金は Glacier のクラスより高く，AZ が失われると記録も失われるので，規制で残す記録に向きません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "取り出しに待てる時間が長いほど，安いクラスを選べる：ミリ秒 → Instant Retrieval，分〜時間 → Flexible Retrieval，12時間ほど → Deep Archive。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ミリ秒の取り出しは要件にないので，そのぶん保存の料金が高くなり，最も低い費用になりません。"
+    ],
+    [
+      "B",
+      "要件は満たしますが，保存の料金は S3 Glacier Deep Archive より高いので，最も低い費用になりません。"
+    ],
+    [
+      "C",
+      "S3 で最も保存の料金が安く，標準取り出しで12時間以内に取り出せるので，要件に合っています。"
+    ],
+    [
+      "D",
+      "保存の料金は Glacier のクラスより高く，AZ が失われると記録も失われるので，規制で残す記録に向きません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://aws.amazon.com/s3/storage-classes/",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "saa-0028",
+  "answer": [
+    "D"
+  ],
+  "explanation": "IAM Identity Center の ID ソースには，Identity Center のディレクトリ，Active Directory，外部 ID プロバイダーの3種類があります。社員の ID を外部の IdP で管理しているときは，ID ソースを外部 ID プロバイダーにし，SAML 2.0 でサインインを IdP に任せます。さらに SCIM の自動プロビジョニングを使うと，IdP のユーザーとグループが Identity Center に自動で反映されるので，入社や退職のたびに手で直す必要がありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "IAM Identity Center の **ID ソース** は1つだけ選びます。種類は **Identity Center のディレクトリ**（Identity Center の中でユーザーを作る），**Active Directory**（AWS Managed Microsoft AD か AD Connector），**外部 ID プロバイダー**（SAML 2.0）の3つです。"
+    },
+    {
+      "t": "p",
+      "text": "外部 ID プロバイダーを選ぶと，サインインは IdP で行います。**SCIM** による自動プロビジョニングを設定すると，IdP のユーザーとグループの追加・削除が Identity Center に自動で反映されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Identity Center のディレクトリに手で作成）",
+          "×",
+          "社員の ID を AWS 側でも管理することになり，二重管理の手間がかかる。"
+        ],
+        [
+          "B（AD Connector で外部の IdP へ）",
+          "×",
+          "AD Connector は Active Directory へ中継するもので，SAML の IdP へは接続できない。"
+        ],
+        [
+          "C（アカウントごとの IAM の SAML）",
+          "×",
+          "動くが，アカウントごとに設定が要り，Identity Center でまとめて管理するより手間が大きい。"
+        ],
+        [
+          "D（外部 ID プロバイダー ＋ SCIM）",
+          "◯",
+          "サインインを IdP に任せ，ユーザーとグループを自動で同期できるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ID をすでに外部の IdP で管理 → ID ソースを外部 ID プロバイダーにし，SAML 2.0 ＋ SCIM。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "社員の ID を AWS 側でも管理することになり，二重管理の手間がかかる。"
+    ],
+    [
+      "B",
+      "AD Connector は Active Directory へ中継するもので，SAML の IdP へは接続できない。"
+    ],
+    [
+      "C",
+      "動くが，アカウントごとに設定が要り，Identity Center でまとめて管理するより手間が大きい。"
+    ],
+    [
+      "D",
+      "サインインを IdP に任せ，ユーザーとグループを自動で同期できるので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source.html",
+      "https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-idp.html"
+    ]
+  }
+}

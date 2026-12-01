@@ -1,0 +1,83 @@
+{
+  "id": "saa-0080",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Amazon Macie の機密データの検出ジョブは，1回だけのほかに，毎日・毎週・毎月の定期的な実行を選べます。定期的なジョブは，2回目からは前回の後に作られたり変わったりしたオブジェクトだけを調べます。Macie は新しい検出結果を Amazon EventBridge にイベントとして自動で送るので，EventBridge のルールで Amazon SNS のトピックに送れば，担当者にメールで知らせられます。独自のコードを書かずに済み，運用の手間を最小にできます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "S3 の中の **個人情報（機密データ）** を見つけるのは **Amazon Macie** です。検出ジョブは **1回だけ** か **毎日・毎週・毎月** を選べ，定期的なジョブは2回目から **新しく作られたものと変わったものだけ** を調べます。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "Macie の毎日のジョブ",
+        "検出結果を EventBridge へ",
+        "ルールで SNS のトピック",
+        "担当者にメール"
+      ],
+      "caption": "検出から通知まで，コードを書かずにつなぐ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（GuardDuty の S3 保護）",
+          "×",
+          "S3 への不審なアクセスなどの脅威を見つけるもので，ファイルの中の個人情報は探しません。"
+        ],
+        [
+          "B（Macie の1回だけのジョブ）",
+          "×",
+          "1回だけなので，その後に置かれたファイルを毎日調べられません。"
+        ],
+        [
+          "C（Lambda で独自に検出）",
+          "×",
+          "動きますが，個人情報を探すコードを自分で作って保守する手間がかかります。"
+        ],
+        [
+          "D（Macie の毎日のジョブ）",
+          "◯",
+          "毎日調べ，検出結果を EventBridge と SNS で手間なく知らせられます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「S3 の機密データ」→ Macie。「定期的に」→ 毎日・毎週・毎月のジョブ。「通知」→ EventBridge ＋ SNS。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "GuardDuty の S3 保護は脅威の検出で，ファイルの中の個人情報は探さない。"
+    ],
+    [
+      "B",
+      "1回だけのジョブでは，その後に置かれたファイルを毎日調べられない。"
+    ],
+    [
+      "C",
+      "動くが，個人情報を探すコードを自分で作って保守する手間がかかる。"
+    ],
+    [
+      "D",
+      "Macie の毎日のジョブで検出し，EventBridge のルールから SNS でメールを送れる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/macie/latest/user/discovery-jobs-create.html",
+      "https://docs.aws.amazon.com/macie/latest/user/findings-monitor-events-eventbridge.html",
+      "https://docs.aws.amazon.com/guardduty/latest/ug/s3-protection.html"
+    ]
+  }
+}

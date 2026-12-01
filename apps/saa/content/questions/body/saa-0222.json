@@ -1,0 +1,16 @@
+{
+  "id": "saa-0222",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "保存する前にレコードの形を変える（Firehose のデータ変換に Lambda を使う）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある小売の会社は，店舗の POS 端末から送られる売上のレコードを Amazon Data Firehose で受け取り，Amazon S3 に保存している。分析の担当から，保存する前にレコードの中のカード番号の一部を伏せ字にし，項目の名前をそろえてほしいと求められた。新しいサーバーは増やさず，今の配信の流れを大きく変えずに，運用の手間を最小にしたい。どうすればよいか。",
+  "choices": [
+    "S3 に保存したあとにイベント通知で AWS Lambda 関数を起動し，オブジェクトを書き換えて保存し直す。",
+    "Firehose の前に Kinesis Data Streams と EC2 のアプリケーションを置き，書き換えてから Firehose に送る。",
+    "Firehose のデータ変換を有効にし，伏せ字と項目の名前をそろえる処理をする Lambda 関数を呼び出す。",
+    "Firehose のレコードの形式の変換を有効にし，AWS Glue のテーブルの定義でカード番号を伏せ字にする。"
+  ],
+  "answerCount": 1
+}

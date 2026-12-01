@@ -1,0 +1,74 @@
+{
+  "id": "saa-0290",
+  "answer": [
+    "D"
+  ],
+  "explanation": "インターフェイス型の VPC エンドポイントは，エンドポイントと AZ ごとに時間単位の料金がかかるため，30の VPC に5つずつ2つの AZ で作ると，その数だけ料金が重なります。共有サービス用の VPC（ハブ）にエンドポイントをまとめ，ほかの VPC（スポーク）からすでにある Transit Gateway を通して使うと，エンドポイントの数を大きく減らせます。各 VPC からエンドポイントの名前を引けるように，Route 53 のプライベートホストゾーンを各 VPC に関連付けます。通信は AWS のネットワークの中を通り，共有の VPC のエンドポイントを2つの AZ に置けば冗長性も保てます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "インターフェイス型のエンドポイントは **エンドポイント×AZ ごとに時間の料金** がかかります。VPC が多いと料金が重なるので，**共有サービス用の VPC に集約** し，Transit Gateway でつないだ各 VPC から使います。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ゲートウェイ型に作り直す）",
+          "×",
+          "ゲートウェイ型は S3 と DynamoDB だけで，Systems Manager や KMS には使えません。"
+        ],
+        [
+          "B（各 VPC で1つの AZ に減らす）",
+          "×",
+          "料金は半分程度になりますが，AZ の冗長性がなくなり，要件に反します。"
+        ],
+        [
+          "C（NAT ゲートウェイ経由に変える）",
+          "×",
+          "公開エンドポイントへの通信がインターネットゲートウェイを通る構成になり，NAT の料金もかかります。"
+        ],
+        [
+          "D（共有の VPC に集約して Transit Gateway 経由）",
+          "◯",
+          "エンドポイントの数を大きく減らし，冗長性とプライベートな通信を保てます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "多数の VPC で同じインターフェイス型エンドポイント → ハブの VPC に集約して Transit Gateway 経由で共有（DNS は Route 53 のプライベートホストゾーン）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ゲートウェイ型は S3 と DynamoDB だけで，ほかのサービスには使えない。"
+    ],
+    [
+      "B",
+      "AZ の冗長性がなくなり，要件に反する。"
+    ],
+    [
+      "C",
+      "インターネットゲートウェイを通る構成になり，NAT の料金もかかる。"
+    ],
+    [
+      "D",
+      "エンドポイントを集約して数を減らし，冗長性とプライベートな通信を保てる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://aws.amazon.com/privatelink/pricing/",
+      "https://docs.aws.amazon.com/reference-architecture-diagrams/latest/centralizing-vpc-endpoints-tgw/centralizing-vpc-endpoint-access.html",
+      "https://aws.amazon.com/blogs/networking-and-content-delivery/centralize-access-using-vpc-interface-endpoints/",
+      "https://docs.aws.amazon.com/eks/latest/best-practices/cost-opt-networking.html"
+    ]
+  }
+}

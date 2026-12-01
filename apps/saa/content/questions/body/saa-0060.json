@@ -1,0 +1,21 @@
+{
+  "id": "saa-0060",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "KMS のキーポリシーの読み取り（キーの管理者と使用者を分ける）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，キーの管理者と，データを暗号化・復号するアプリケーションの役割を分けるため，AWS KMS のカスタマーマネージドキーに次のキーポリシーを設定した。このキーには，ほかにグラントなどのアクセスを許可するしくみは使っていない。同じアカウントには，IAM ポリシーで kms:Decrypt を許可された AnalystRole もある。このキーポリシーの効果として正しいものはどれか。",
+  "code": {
+    "lang": "json",
+    "text": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    { \"Sid\": \"KeyAdmins\", \"Effect\": \"Allow\",\n      \"Principal\": { \"AWS\": \"arn:aws:iam::111122223333:role/KeyAdminRole\" },\n      \"Action\": [\"kms:Create*\", \"kms:Describe*\", \"kms:Enable*\", \"kms:Put*\",\n                 \"kms:Disable*\", \"kms:ScheduleKeyDeletion\"],\n      \"Resource\": \"*\" },\n    { \"Sid\": \"KeyUsers\", \"Effect\": \"Allow\",\n      \"Principal\": { \"AWS\": \"arn:aws:iam::111122223333:role/AppRole\" },\n      \"Action\": [\"kms:Encrypt\", \"kms:Decrypt\", \"kms:GenerateDataKey\"],\n      \"Resource\": \"*\" }\n  ]\n}",
+    "caption": "カスタマーマネージドキーのキーポリシー（全文）"
+  },
+  "choices": [
+    "AppRole は kms:Decrypt でデータを復号できるが，KeyAdminRole はキーの管理はできても復号はできない。",
+    "KeyAdminRole はキーの管理者なので，キーポリシーに書かれていなくても kms:Decrypt で復号できる。",
+    "AnalystRole は IAM ポリシーで kms:Decrypt を許可されているので，このキーポリシーのままでも復号できる。",
+    "KeyAdminRole は kms:Put* を許可されているので，キーポリシーを変えずにそのままデータを暗号化できる。"
+  ],
+  "answerCount": 1
+}

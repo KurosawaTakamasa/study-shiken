@@ -1,0 +1,75 @@
+{
+  "id": "saa-0269",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS Compute Optimizer は，EC2 インスタンス，Auto Scaling グループ，EBS ボリューム，Lambda 関数などの設定と使用率のメトリクスを分析し，費用を下げ性能を保つための推奨を出すサービスです。大きすぎるインスタンスには，より小さく安いインスタンスタイプを勧めます。推奨は自動で作られるので，担当者が1台ずつメトリクスを調べる手間がかかりません。台数の調整や割引の購入は，インスタンスの大きさそのものを見直すことにはなりません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**使用状況から適切なサイズを勧める（ライトサイジング）→ AWS Compute Optimizer** です。台数を変える Auto Scaling や，料金を割り引く Savings Plans とは役割が違います。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Compute Optimizer）",
+          "◯",
+          "使用率のメトリクスを分析し，インスタンスごとに適したインスタンスタイプを勧めます。"
+        ],
+        [
+          "B（ターゲット追跡）",
+          "×",
+          "台数を変える仕組みで，1台ごとの大きさは見直せません。"
+        ],
+        [
+          "C（Savings Plans の推奨）",
+          "×",
+          "単価は下がりますが，大きすぎるインスタンスはそのまま残ります。"
+        ],
+        [
+          "D（ダッシュボードで手作業）",
+          "×",
+          "判断は人が行うことになり，運用の手間が大きくなります。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "サイズの見直しは Compute Optimizer，台数の調整は Auto Scaling，単価の割引は Savings Plans。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "使用率のメトリクスを分析し，インスタンスごとに適したインスタンスタイプを勧めます。"
+    ],
+    [
+      "B",
+      "台数を変える仕組みで，1台ごとの大きさは見直せません。"
+    ],
+    [
+      "C",
+      "単価は下がりますが，大きすぎるインスタンスはそのまま残ります。"
+    ],
+    [
+      "D",
+      "判断は人が行うことになり，運用の手間が大きくなります。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0275"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/compute-optimizer/latest/APIReference/Welcome.html",
+      "https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html"
+    ]
+  }
+}

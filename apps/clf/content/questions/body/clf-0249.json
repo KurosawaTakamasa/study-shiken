@@ -4,12 +4,12 @@
   "domain": 3,
   "topic": "Glue（ETL とデータカタログ）",
   "level": "advanced",
-  "status": "reviewed",
+  "status": "draft",
   "question": "ある会社は，S3 にたまったデータの列名や型を自動で調べて一元的なデータカタログに登録し，データを変換する ETL ジョブも実行したい。サーバーは管理したくない。最も適したサービスはどれか。",
   "choices": [
     "Amazon Athena",
     "Amazon EMR",
-    "Amazon Quick Sight",
+    "AWS Quick Sight",
     "AWS Glue"
   ],
   "answerCount": 1

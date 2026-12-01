@@ -1,0 +1,80 @@
+{
+  "id": "saa-0120",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon EKS は，Kubernetes のコントロールプレーン（クラスター全体を管理する部分）を AWS が運用するマネージドのサービスです。標準の Kubernetes と互換があるので，今のマニフェストや Helm チャート，kubectl などのツールをそのまま使えます。そのため，配備の定義の変更を最小にしたまま，コントロールプレーンの運用もなくせます。ECS や Lambda に移すと定義やコードを書き直す必要があり，EC2 に自分で構築するとコントロールプレーンの運用が残ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Kubernetes で動いているものを **変更を最小にして** 移すなら，同じ Kubernetes を使える **Amazon EKS** です。コントロールプレーンは AWS が運用します。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "オンプレミスの Kubernetes",
+        "マニフェスト・Helm チャートはそのまま",
+        "Amazon EKS"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（EKS に今の定義で配備）",
+          "◯",
+          "Kubernetes と互換があり，今の定義のまま移せて，コントロールプレーンは AWS が運用する。"
+        ],
+        [
+          "B（ECS に書き直す）",
+          "×",
+          "ECS は Kubernetes ではないので，定義を書き直す必要があり変更が大きい。"
+        ],
+        [
+          "C（EC2 に自分で構築）",
+          "×",
+          "定義はそのまま使えるが，コントロールプレーンを自分で運用する手間が残る。"
+        ],
+        [
+          "D（Lambda に書き換え）",
+          "×",
+          "コードを書き換える必要があり，アプリの変更が最も大きい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「今の Kubernetes の定義をそのまま」＋「コントロールプレーンの運用をなくす」→ EKS。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Kubernetes と互換があり，今の定義のまま移せて，コントロールプレーンは AWS が運用する。"
+    ],
+    [
+      "B",
+      "ECS は Kubernetes ではないので，定義を書き直す必要があり変更が大きい。"
+    ],
+    [
+      "C",
+      "定義はそのまま使えるが，コントロールプレーンを自分で運用する手間が残る。"
+    ],
+    [
+      "D",
+      "コードを書き換える必要があり，アプリの変更が最も大きい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+      "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-container-service.html"
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "saa-0076",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "不審な API 呼び出し・悪意のある通信は GuardDuty，EC2 のソフトウェアの脆弱性は Inspector，S3 の個人情報は Macie。A・C・D は役割の取り違え。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0077",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "だれが・いつ変更したかは CloudTrail の API 記録，設定の履歴と準拠の評価は Config（設定の記録とルール）。A は役割が逆。B の CloudWatch メトリクスでは変更者も設定履歴も分からない。D の VPC フローログは通信の記録で，変更者は記録しない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0078",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "SOC レポートの入手と BAA の確認・受け入れはどちらも AWS Artifact で行える。A・D は自社環境の設定評価で第三者監査報告ではない。B の Trusted Advisor は BAA の代わりにならない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0079",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "GuardDuty の検出結果の原因・関係するエンティティ・時系列の調査は Detective の行動グラフで，ログ収集の仕組みが要らない。A は脆弱性，B は機密データで目的が違う。C は動くが独自の仕組みを作るので手間が大きい。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0080",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "S3 の個人情報の検出は Macie。毎日調べるには定期（日次）の機密データ検出ジョブ，検出結果は EventBridge 経由で SNS のメール通知。B は1回だけのジョブで毎日にならない。A の GuardDuty S3 保護は脅威検出で個人情報は見ない。C は独自の仕組み。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0081",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "「すでにあるものも今後作られるものも」「継続して検出」「人の作業を待たずに置き換える」「運用の手間を最小」。AWS Config のマネージドルール encrypted-volumes（アタッチされた EBS ボリュームが暗号化されているかを評価）で検出し、自動修復に Systems Manager Automation のランブックを設定する D が満たす。A の既定の暗号化は今後のボリュームだけで、すでにある暗号化されていないボリュームは変わらず、検出もしない。B は手作業で直すので「人の作業を待たずに」に合わない。C は週1回の手作業で継続的でも自動でもない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0082",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Organizations と統合し，セキュリティ専用アカウントを Security Hub CSPM の委任管理者にして自動でメンバー化すれば，GuardDuty・Inspector の検出結果とベストプラクティスのチェック（FSBP 標準）を集約でき，新規アカウントも自動で対象になる。B は招待方式で新規アカウントが自動にならず手間が大きい。C の Detective は調査用で設定チェックはしない。D は独自の仕組み。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0083",
+    "answer": [
+      "C",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "保存後の変更・削除の確認はログファイルの整合性の検証（ダイジェストファイル）。各アカウントの管理者でも書き換えられないようにするには，そのアカウントの外（ログ専用アカウント）の S3 に集める。A は API の量の異常検出で改ざん対策でない。B は保持期間で改ざん防止ではない。E は暗号化で，そのアカウントの管理者は削除・上書きできる。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0084",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "「インスタンスは止めずに状態を残す」「同じサブネットのほかのインスタンスに影響しない」「人の作業を待たない」「運用の手間を最小」。GuardDuty の検出結果は EventBridge に送られるので、ルールで受けて Lambda がそのインスタンスの ENI のセキュリティグループを隔離用に付け替える A がすべてを満たす（インスタンス単位で効き、止めない）。B は終了するのでメモリの状態が失われる。C のネットワーク ACL はサブネット単位なので同じサブネットのほかのインスタンスも止まる。D の抑制ルールは検出結果をアーカイブするだけで通信を止めない。補足：セキュリティグループの付け替えでは、すでに追跡されている接続はすぐには切れないことがあるが、選択肢の比較には影響しない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0085",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Inspector は ECR の拡張スキャン（継続スキャン）と Lambda の関数のスキャンを1つのサービスでまとめて行え，新しい CVE が出たときも再評価する。A の基本スキャンはプッシュ時のみで継続しない，GuardDuty Lambda 保護はネットワークの脅威検出で脆弱性スキャンではない。C の Macie は S3 の機密データ。D は独自の仕組みで公開後の新しい脆弱性に追随しない。",
+    "concerns": []
+  }
+]

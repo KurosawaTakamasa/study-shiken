@@ -1,0 +1,91 @@
+{
+  "id": "saa-0023",
+  "answer": [
+    "A",
+    "C"
+  ],
+  "explanation": "AWS Control Tower の Account Factory は，ランディングゾーンの決まりに沿ったアカウントを作る仕組みです。作成先に登録済みの OU を選ぶと，新しいアカウントは Control Tower に登録され，その OU で有効にしたコントロールが自動で効きます。そのため，担当者の手作業による設定漏れを防げます。ルートの直下に作ったり，手作業で設定を配ったりする方法は，設定漏れを防ぐ要件と運用の手間の条件に合いません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Account Factory** は，Control Tower のランディングゾーンの決まりに沿ったアカウントを作る仕組みです。作成先に **登録済みの OU** を選ぶと，アカウントは Control Tower に登録され，その OU で有効にした **コントロールが自動で効き** ます。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "Account Factory でアカウントを作る",
+        "登録済みの OU に置く",
+        "OU のコントロール（予防的・検出的）が自動で効く"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Account Factory で作る）",
+          "◯",
+          "ランディングゾーンの決まりに沿ってアカウントを作れます。"
+        ],
+        [
+          "B（ルート直下＋あとで SCP）",
+          "×",
+          "あとで手作業で付けるので，設定漏れを防げません。"
+        ],
+        [
+          "C（登録済みの OU に置く）",
+          "◯",
+          "OU で有効にしたコントロールが新しいアカウントに自動で効きます。"
+        ],
+        [
+          "D（テンプレートを手作業で）",
+          "×",
+          "アカウントごとの手作業が残り，設定漏れや手間の問題が解決しません。"
+        ],
+        [
+          "E（組織に入れない）",
+          "×",
+          "組織に入れないと SCP やコントロールが効かず，許可セットも組織のアカウントに割り当てるものです。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "統制を自動で効かせる → Account Factory で作り，コントロールを有効にした登録済みの OU に置く。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Account Factory でランディングゾーンの決まりに沿ったアカウントを作れるので正しい。"
+    ],
+    [
+      "B",
+      "SCP をあとから手作業で付けるので，設定漏れを防ぐ要件に合わない。"
+    ],
+    [
+      "C",
+      "登録済みの OU に置くと，その OU のコントロールが新しいアカウントに自動で効くので正しい。"
+    ],
+    [
+      "D",
+      "アカウントごとの手作業が残り，設定漏れも運用の手間も減らない。"
+    ],
+    [
+      "E",
+      "組織に入れないと SCP や Control Tower のコントロールが効かず，統制を自動で効かせられない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/controltower/latest/userguide/account-factory.html",
+      "https://docs.aws.amazon.com/controltower/latest/userguide/methods-of-provisioning.html",
+      "https://docs.aws.amazon.com/controltower/latest/controlreference/control-behavior.html"
+    ]
+  }
+}

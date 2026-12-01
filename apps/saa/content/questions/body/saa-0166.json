@@ -1,0 +1,16 @@
+{
+  "id": "saa-0166",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "CloudFormation のテンプレートの節（Parameters・Mappings・Resources・Outputs）の役割",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，開発・検証・本番の3つの環境を，同じ AWS CloudFormation テンプレートから作っている。環境ごとに異なる EC2 のインスタンスタイプは，スタックを作るときに担当者が入力して指定したい。また，作られた Application Load Balancer の DNS 名を，スタックの作成後に別のチームがコンソールで確かめられるようにしたい。テンプレートを環境ごとに書き分けずにこれを実現するには，どの節をどう使えばよいか。",
+  "choices": [
+    "Mappings にインスタンスタイプの入力欄を作り，Outputs に ALB の DNS 名を書いて返す。",
+    "Parameters でインスタンスタイプを受け取り，Outputs で ALB の DNS 名を値として返す。",
+    "Parameters でインスタンスタイプを受け取り，Mappings に ALB の DNS 名を書き出して返す。",
+    "Resources にインスタンスタイプの入力欄を作り，Parameters で ALB の DNS 名を書き出す。"
+  ],
+  "answerCount": 1
+}

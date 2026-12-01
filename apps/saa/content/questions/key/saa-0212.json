@@ -1,0 +1,76 @@
+{
+  "id": "saa-0212",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS PrivateLink では，サービスを提供する側が Network Load Balancer の後ろにサービスを置いて，エンドポイントサービスを作ります。顧客は自分の VPC にインターフェイス VPC エンドポイントを作り，自分の VPC の中のプライベート IP アドレスでサービスに接続します。通信は AWS のネットワークの中を通り，顧客に見えるのは公開したサービスだけです。VPC の間でルートを交換しないので，CIDR が重なっていても使え，多数の顧客にも公開できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS PrivateLink** では，提供する側が **Network Load Balancer** の後ろのサービスを **エンドポイントサービス** として公開し，利用する側が **インターフェイス VPC エンドポイント** で接続します。"
+    },
+    {
+      "t": "p",
+      "text": "利用する側からは，自分の VPC の中のネットワークインターフェイスとして見えます。**VPC の間でルートを交換しない** ので，**CIDR が重なっていても使え**，公開したサービスのほかは見えません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（VPC ピアリング）",
+          "×",
+          "CIDR が重なる VPC の間では VPC ピアリングを作れず，ルートでつなぐとほかのリソースにも届きうる。"
+        ],
+        [
+          "B（エンドポイントサービス＋NLB）",
+          "◯",
+          "PrivateLink はルートを交換せず CIDR が重なっても使え，公開した API だけに接続させられるので正しい。"
+        ],
+        [
+          "C（Transit Gateway）",
+          "×",
+          "CIDR が重なるとルートがぶつかり，数百の顧客とネットワークを直接つなぐのはほかのリソースを見せることになる。"
+        ],
+        [
+          "D（インターネット向け ALB＋WAF）",
+          "×",
+          "通信がインターネットを通るので，インターネットを通さないという要件に合わない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "自社のサービスを多数の VPC に公開・CIDR が重なる → PrivateLink（NLB＋エンドポイントサービス）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "CIDR が重なる VPC の間では VPC ピアリングを作れず，ルートでつなぐとほかのリソースにも届きうる。"
+    ],
+    [
+      "B",
+      "PrivateLink はルートを交換せず CIDR が重なっても使え，公開した API だけに接続させられるので正しい。"
+    ],
+    [
+      "C",
+      "CIDR が重なるとルートがぶつかり，数百の顧客とネットワークを直接つなぐのはほかのリソースを見せることになる。"
+    ],
+    [
+      "D",
+      "通信がインターネットを通るので，インターネットを通さないという要件に合わない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/vpc/latest/privatelink/create-endpoint-service.html",
+      "https://aws.amazon.com/blogs/networking-and-content-delivery/connecting-networks-with-overlapping-ip-ranges/"
+    ]
+  }
+}

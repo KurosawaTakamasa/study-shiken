@@ -1,0 +1,77 @@
+{
+  "id": "saa-0211",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS Transit Gateway は，VPC・VPN・Direct Connect の接続をまとめる中央のハブ（中継点）です。各 VPC を Transit Gateway にアタッチすれば，VPC の間の通信をまとめて扱えます。オンプレミスとは，Direct Connect ゲートウェイを Transit Gateway に関連付け，Direct Connect の接続にトランジット VIF を作ってつなぎます。こうすると，1本の Direct Connect の接続で，Transit Gateway の先のすべての VPC と通信できます。VPC が増えても，アタッチを1つ足すだけで済みます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Transit Gateway** は VPC・VPN・Direct Connect をまとめる **中央のハブ** です。多数の VPC を **アタッチ** するだけで相互に通信できます。"
+    },
+    {
+      "t": "p",
+      "text": "Direct Connect から Transit Gateway へは，**Direct Connect ゲートウェイ** を Transit Gateway に **関連付け**，**トランジット VIF** で接続します。1本の接続で，Transit Gateway の先のすべての VPC に届きます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Transit Gateway＋トランジット VIF）",
+          "◯",
+          "Transit Gateway で VPC をまとめ，Direct Connect ゲートウェイとトランジット VIF でオンプレミスとつなぐので正しい。"
+        ],
+        [
+          "B（ピアリング＋VPC ごとの VIF）",
+          "×",
+          "今の構成と同じで，VPC が増えるたびにピアリングと VIF が増え，管理の手間が減らない。"
+        ],
+        [
+          "C（パブリック VIF）",
+          "×",
+          "パブリック VIF は AWS の公開のエンドポイントに接続するためのもので，Transit Gateway にはつながらない。"
+        ],
+        [
+          "D（中継用の VPC）",
+          "×",
+          "VPC ピアリングは推移しないので，中継用の VPC を経由して VPC の間やオンプレミスと通信できない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "多数の VPC＋オンプレミス（Direct Connect） → Transit Gateway ＋ Direct Connect ゲートウェイ ＋ トランジット VIF。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Transit Gateway で VPC をまとめ，Direct Connect ゲートウェイとトランジット VIF でオンプレミスとつなぐので正しい。"
+    ],
+    [
+      "B",
+      "今の構成と同じで，VPC が増えるたびにピアリングと VIF が増え，管理の手間が減らない。"
+    ],
+    [
+      "C",
+      "パブリック VIF は AWS の公開のエンドポイントに接続するためのもので，Transit Gateway にはつながらない。"
+    ],
+    [
+      "D",
+      "VPC ピアリングは推移しないので，中継用の VPC を経由して VPC の間やオンプレミスと通信できない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-transit-gateways.html",
+      "https://docs.aws.amazon.com/vpc/latest/userguide/extend-tgw.html",
+      "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+    ]
+  }
+}

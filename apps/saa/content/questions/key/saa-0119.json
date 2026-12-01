@@ -1,0 +1,81 @@
+{
+  "id": "saa-0119",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon ECS Anywhere は，オンプレミスのサーバーや仮想マシンを「外部インスタンス」として ECS のクラスターに登録し，AWS 側の ECS から同じ方法でタスクを動かせるしくみです。今のタスク定義をそのまま使え，工場のサーバーを使うのでデータも工場の外に出ません。Amazon EKS Anywhere は自分の設備で Kubernetes のクラスターを作って運用するもので，ECS のタスク定義をそのまま使えません。AWS Outposts は AWS の機器を設置するので，新しい機器を買わないという条件に合いません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**ECS Anywhere** は手元のサーバーを ECS のクラスターに登録します。ECS を使っているなら ECS Anywhere，Kubernetes を使っているなら **EKS Anywhere**（自分の設備で Kubernetes のクラスターを作る）が合います。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "AWS の ECS（コントロール）",
+        "工場のサーバー（外部インスタンス）",
+        "コンテナ（データは工場の中）"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ECS Anywhere）",
+          "◯",
+          "工場のサーバーを ECS のクラスターに登録し，今のタスク定義のままデータを工場に残して管理できる。"
+        ],
+        [
+          "B（Outposts）",
+          "×",
+          "AWS の機器を設置することになり，新しい機器を買わない条件に合わない。"
+        ],
+        [
+          "C（EKS Anywhere）",
+          "×",
+          "Kubernetes へ移す必要があり，今の ECS のタスク定義をそのまま使えない。"
+        ],
+        [
+          "D（Fargate へ移す）",
+          "×",
+          "コンテナを AWS へ移すと，データが工場の外に出てしまう。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「オンプレミスのサーバーで動くコンテナを ECS からまとめて管理」→ ECS Anywhere。「オンプレミスで Kubernetes」→ EKS Anywhere。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "工場のサーバーを ECS のクラスターに登録し，今のタスク定義のままデータを工場に残して管理できる。"
+    ],
+    [
+      "B",
+      "AWS の機器を設置することになり，新しい機器を買わない条件に合わない。"
+    ],
+    [
+      "C",
+      "Kubernetes へ移す必要があり，今の ECS のタスク定義をそのまま使えない。"
+    ],
+    [
+      "D",
+      "コンテナを AWS へ移すと，データが工場の外に出てしまう。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html",
+      "https://aws.amazon.com/documentation-overview/eks-anywhere/",
+      "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-container-service.html"
+    ]
+  }
+}

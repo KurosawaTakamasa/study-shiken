@@ -1,0 +1,16 @@
+{
+  "id": "saa-0108",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "AWS Serverless Application Repository の役割（公開されたサーバーレスアプリを再利用する）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社の開発チームは，画像の形式の変換やログの転送など，よくあるサーバーレスの処理を毎回一から作っている。ほかの開発者が公開したサーバーレスのアプリケーションを探し，必要な値を設定するだけでデプロイしたい。また，自社で作ったアプリケーションを組織の中のほかのチームと共有したい。この目的に最も適したものはどれか。",
+  "choices": [
+    "AWS CloudFormation の StackSets で，テンプレートを複数のアカウントとリージョンに一度にデプロイする。",
+    "Amazon ECR のリポジトリに，処理を入れたコンテナイメージを保存してほかのチームと共有する。",
+    "AWS Serverless Application Repository で，公開されたアプリを探してデプロイし，自社のアプリも共有する。",
+    "AWS Service Catalog で，管理者が承認した製品の一覧を作り，利用者に製品の起動を許可する。"
+  ],
+  "answerCount": 1
+}

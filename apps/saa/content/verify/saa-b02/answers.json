@@ -1,0 +1,93 @@
+[
+  {
+    "id": "saa-0016",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "請求の一本化とボリューム割引の合算は Organizations の一括請求，グループごとのポリシーは OU と SCP。既存アカウントは招待で残せる。A は見える化だけで請求はまとまらない。C の RAM はリソース共有で請求をまとめない。D は既存アカウントを残す条件に反し，移行の手間も大きい。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0017",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ベストプラクティスの複数アカウント環境（ログアーカイブ・監査アカウント）をすばやく作るのは Control Tower のランディングゾーン。事前に防ぐのは予防的コントロール，見つけて知らせるのは検出的コントロールなので両方を有効にする B。A は SCP で設定違反の検出はできない。C は検出的コントロールでは事前に防げない。D は手作業が多い。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0018",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "VPC 共有：RAM でサブネットを組織内のアカウントと共有すると，参加アカウントが自分の所有のインスタンスを共有サブネットに起動できる。Transit Gateway も RAM で共有できる。A は部門ごとに VPC を作るので条件に反する。B はインスタンスがネットワーク担当のアカウントの所有になる。D の SCP は権限を与えない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0019",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "複数アカウントへの人のアクセスを1回のサインインで一元管理するのは IAM Identity Center の許可セットとグループ・アカウントの割り当て。A は各アカウントに IAM ユーザーが残り手間が減らない。B の SCP は権限を与えず，他アカウントへのアクセスを許可するものでもない。D は Cognito の用途違いで，アクセスキーを渡すのは安全でない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0020",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "文は1つだけ：Effect Deny，NotAction（iam・organizations・route53・cloudfront・support 以外のすべての操作），条件は aws:RequestedRegion が ap-northeast-1・ap-northeast-3 のどちらでもないとき。FullAWSAccess の SCP と AdministratorAccess で許可はある。A：us-east-1 の EC2 は Deny に当たり，明示的な Deny は IAM の許可より優先されるので誤り。B：NotAction は「書いたもの以外」が対象なので iam:* は Deny の対象外で，IAM ロールは作れる。誤り。C：ap-northeast-1 は条件（StringNotEquals）に当たらないので Deny されず，EC2 を起動できる。誤り。D：ap-northeast-3 の S3 は条件に当たらず Deny されないので作成でき，NotAction の操作はリージョンに関係なくこの文の対象外。正しい。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0021",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "SCP は権限を与えず上限を決めるだけで，ルート・OU・アカウントの各階層の SCP すべてで許可されている必要がある。OU の SCP が EC2 と S3 だけを許可しているので DynamoDB が拒否された。OU の SCP に DynamoDB を加える D が，方針を保ち変更も最小。A：IAM の許可は SCP の上限を超えられない。B：ルートで許可しても OU の SCP の許可がなければ通らない。C：permissions boundary も上限を決めるだけで SCP の制限を超えられない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0022",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS の推奨（マルチアカウント戦略）は管理アカウントでワークロードを動かさない，組織の証跡でログアーカイブ用アカウントのバケットに集め，監査（セキュリティツール）用アカウントから調べる構成。B は管理アカウントに SCP が効かず，担当者がログを消せる問題が残る。C は一か所に集まらない。D の Config アグリゲーターは設定情報の集約で，CloudTrail の操作の記録を集めるものではない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0023",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Control Tower の Account Factory でアカウントを作ると，ランディングゾーンの標準の設定が自動で入り，作成先の登録済み OU で有効にしたコントロールが自動で効く。B はあとから手作業で SCP を付けるので設定漏れが起きうる。D は手作業。E は組織に入れないので SCP やコントロールが効かず，IAM Identity Center の割り当ても組織のアカウントが前提。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0024",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "aws:PrincipalOrgID の条件で組織内のプリンシパルだけに限れば，アカウント ID を並べて更新する必要がなく，組織の外のアカウントからは読み書きできない。B は IP の管理が増え，プリンシパルの所属も確かめられない。C のブロックパブリックアクセスは特定の外部アカウントへの許可を防がず，手作業も残る。D の SCP は組織のアカウントのプリンシパルにしか効かず，組織の外のアカウントの操作は止められない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0025",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "タグポリシーはタグを付けたときの値の表記を強制できるが，タグのないリソースの作成は防げない。タグのない起動は aws:RequestTag/CostCenter のない ec2:RunInstances を拒否する SCP で防ぐ。両方を組み合わせる B。A はタグのない起動を防げない。C は事後の検出と手作業。D は表記がそろわない。",
+    "concerns": []
+  }
+]

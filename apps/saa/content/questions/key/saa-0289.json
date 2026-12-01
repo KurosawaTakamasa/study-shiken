@@ -1,0 +1,74 @@
+{
+  "id": "saa-0289",
+  "answer": [
+    "C"
+  ],
+  "explanation": "NAT ゲートウェイは1つごとに時間単位の料金がかかるので，開発の VPC で3つを1つにまとめると，その分の料金が減ります。まとめると，ほかの AZ のインスタンスからの通信は AZ をまたぐため AZ 間のデータ転送の料金がかかり，NAT ゲートウェイのある AZ の障害で全体が外部へ接続できなくなりますが，開発環境ではどちらも許されています。本番環境は，AWS が勧めるとおり AZ ごとに NAT ゲートウェイを置き，同じ AZ の中で通信させることで，AZ の障害の影響を広げず，AZ 間の転送料も避けられます。NAT インスタンスは OS の保守が必要になるので，運用の手間が増えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ゾーン型の NAT ゲートウェイは **1つごとに時間単位の料金** がかかります。1つにまとめると料金は減りますが，**AZ をまたぐ通信の料金** が増え，その AZ の障害で全体が止まります。どこまで許されるかで，環境ごとに置き方を変えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（両方とも1つにまとめる）",
+          "×",
+          "本番環境で，NAT ゲートウェイのある AZ の障害がほかの AZ に広がり，要件に反します。"
+        ],
+        [
+          "B（本番だけまとめる）",
+          "×",
+          "まとめる環境が逆で，本番の要件に反し，開発の費用も下がりません。"
+        ],
+        [
+          "C（開発だけまとめる）",
+          "◯",
+          "開発の時間単位の料金が減り，本番は AZ の障害の影響を広げない構成を保てます。"
+        ],
+        [
+          "D（開発を NAT インスタンスに置き換える）",
+          "×",
+          "OS の保守や障害の対応が必要になり，運用の手間が増えます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "本番 → AZ ごとに NAT ゲートウェイ（AZ の独立性）。開発 → 1つにまとめて時間の料金を減らす（障害と AZ 間の転送料は許容）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "本番で，NAT ゲートウェイのある AZ の障害がほかの AZ に広がる。"
+    ],
+    [
+      "B",
+      "まとめる環境が逆で，本番の要件に反し，開発の費用も下がらない。"
+    ],
+    [
+      "C",
+      "開発の時間単位の料金が減り，本番は AZ ごとの独立した構成を保てる。"
+    ],
+    [
+      "D",
+      "NAT インスタンスは OS の保守が必要で，運用の手間が増える。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html",
+      "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-comparison.html",
+      "https://aws.amazon.com/blogs/networking-and-content-delivery/using-nat-gateways-with-multiple-amazon-vpcs-at-scale/",
+      "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html"
+    ]
+  }
+}

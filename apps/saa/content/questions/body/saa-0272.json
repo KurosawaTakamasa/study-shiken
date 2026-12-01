@@ -1,0 +1,21 @@
+{
+  "id": "saa-0272",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "SCP の読み取り（ec2:InstanceType の条件で高価なインスタンスタイプの起動を拒否する）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，AWS Organizations で開発用の OU を作り，費用を抑えるために次の SCP をアタッチした。開発用の OU とその上の root には，既定の FullAWSAccess の SCP もアタッチされており，ほかの SCP はない。開発用の OU のメンバーアカウントで EC2 インスタンスを起動するときの扱いとして，正しいものはどれか。",
+  "code": {
+    "lang": "json",
+    "text": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"DenyExpensiveInstanceTypes\",\n      \"Effect\": \"Deny\",\n      \"Action\": \"ec2:RunInstances\",\n      \"Resource\": \"arn:aws:ec2:*:*:instance/*\",\n      \"Condition\": {\n        \"StringNotLike\": {\n          \"ec2:InstanceType\": [\"t3.*\", \"t4g.*\", \"m7g.large\"]\n        }\n      }\n    }\n  ]\n}",
+    "caption": "開発用の OU にアタッチした SCP"
+  },
+  "choices": [
+    "開発用の OU のアカウントでは，利用者の IAM ポリシーで許可していれば m7g.xlarge のインスタンスも起動できる。",
+    "開発用の OU のアカウントで t3.large を起動するには，その利用者の IAM ポリシーでも起動の許可が必要である。",
+    "この SCP をアタッチすると，開発用の OU ですでに動いている m7g.xlarge のインスタンスは自動で停止される。",
+    "開発用の OU のアカウントの root ユーザーは，SCP の対象外なので，どのインスタンスタイプでも起動できる。"
+  ],
+  "answerCount": 1
+}

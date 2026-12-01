@@ -1,0 +1,83 @@
+{
+  "id": "saa-0264",
+  "answer": [
+    "B",
+    "D"
+  ],
+  "explanation": "スポットインスタンスは，中断の2分前にインスタンスのメタデータと Amazon EventBridge で中断の通知が届きます。この間に途中結果を S3 のような消えない場所に保存すれば，別のインスタンスで続きから処理できます。また，複数のインスタンスタイプを指定し，price-capacity-optimized の配分戦略にすると，中断されにくく価格も低いプールが選ばれ，中断が減ります。lowest-price は価格だけで選ぶので中断が増えやすく，インスタンスストアはインスタンスが終了すると消えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "中断に備える2つの柱：**中断の通知（2分前）で途中結果を消えない場所に保存** する，**タイプを増やして容量に余裕のあるプールを選ぶ**（price-capacity-optimized）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（lowest-price）",
+          "×",
+          "価格だけでプールを選び，容量を考えないので中断が増えやすくなります（公式も推奨しない）。"
+        ],
+        [
+          "B（中断の通知で S3 に保存）",
+          "◯",
+          "2分の間に途中結果を保存し，別のインスタンスで続きから処理できます。"
+        ],
+        [
+          "C（インスタンスストアに保存）",
+          "×",
+          "インスタンスストアはインスタンスが終了すると消えるので，次のインスタンスで読めません。"
+        ],
+        [
+          "D（複数タイプ＋price-capacity-optimized）",
+          "◯",
+          "中断されにくく価格も低いプールが選ばれ，中断が減ります。"
+        ],
+        [
+          "E（Dedicated Instances）",
+          "×",
+          "中断はなくなりますが，スポットより大幅に高く，追加の費用がかかります。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "スポットの中断 → 通知（2分前）で状態を保存，複数タイプ＋price-capacity-optimized で中断を減らす。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "価格だけで選ぶので中断が増えやすく，公式も推奨していない。"
+    ],
+    [
+      "B",
+      "中断の通知の2分の間に途中結果を S3 に保存し，続きから処理できる。"
+    ],
+    [
+      "C",
+      "インスタンスストアは終了すると消えるので，次のインスタンスで読めない。"
+    ],
+    [
+      "D",
+      "中断されにくく価格も低いプールが選ばれ，中断が減る。"
+    ],
+    [
+      "E",
+      "中断はなくなるが，費用が大きく増える。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html",
+      "https://docs.aws.amazon.com/autoscaling/ec2/userguide/allocation-strategies.html",
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html"
+    ]
+  }
+}

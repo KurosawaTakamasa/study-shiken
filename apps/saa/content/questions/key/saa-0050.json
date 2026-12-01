@@ -1,0 +1,81 @@
+{
+  "id": "saa-0050",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS WAF の地理的一致ルールは，リクエストの送信元の IP アドレスから国を判定し，指定した国コードに一致するリクエストを遮断できます。国と IP アドレスの対応は AWS WAF が持っているので，IP アドレスの一覧を自分で調べて保守する必要がありません。ウェブ ACL を ALB に関連付けると，EC2 インスタンスに届く前に遮断できます。CloudFront を使っていないので，CloudFront の地理的制限ではなく WAF の地理的一致ルールを使います。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "国で拒否するなら **AWS WAF の地理的一致ルール**（国コードを指定）です。ALB に関連付けたウェブ ACL で，インスタンスに届く前に遮断します。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "その国の利用者",
+        "ALB ＋ AWS WAF（地理的一致ルールで遮断）",
+        "EC2 インスタンス"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ネットワーク ACL に範囲を登録）",
+          "×",
+          "拒否はできますが，国ごとの IP アドレスの範囲を調べて保守し続ける手間がかかり，制約に合いません。"
+        ],
+        [
+          "B（Route 53 の位置情報ルーティング）",
+          "×",
+          "DNS の応答を変えるだけで，ALB の DNS 名や IP アドレスに直接送られたリクエストは拒否できません。"
+        ],
+        [
+          "C（セキュリティグループで拒否）",
+          "×",
+          "セキュリティグループは許可のルールだけで，拒否のルールや国の指定はできません。"
+        ],
+        [
+          "D（WAF の地理的一致ルール）",
+          "◯",
+          "国コードを指定するだけで，その国からのリクエストを ALB で遮断できます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "国で制限 → WAF の地理的一致ルール（CloudFront を使っていれば CloudFront の地理的制限も候補）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "拒否はできるが，国の IP アドレスの範囲を自分で保守する手間がかかる。"
+    ],
+    [
+      "B",
+      "DNS の応答を変えるだけで，直接送られたリクエストは拒否できない。"
+    ],
+    [
+      "C",
+      "セキュリティグループには拒否のルールも国の指定もない。"
+    ],
+    [
+      "D",
+      "WAF の地理的一致ルールで，国コードを指定してその国からのリクエストを遮断できる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-geo-match.html",
+      "https://repost.aws/knowledge-center/waf-allow-block-country-geolocation",
+      "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+    ]
+  }
+}

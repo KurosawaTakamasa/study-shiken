@@ -1,0 +1,21 @@
+{
+  "id": "saa-0010",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "IAM ポリシーの読み取り（aws:MultiFactorAuthPresent と Deny で MFA なしの操作を拒否）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，EC2 インスタンスを運用する担当者の IAM ユーザーに，次の IAM ポリシーだけをアタッチした。このユーザーには，ほかに許可や拒否を書いたポリシーは付いていない。担当者が MFA を使わずに，パスワードだけでマネジメントコンソールにサインインして操作したときの扱いとして，正しいものはどれか。",
+  "code": {
+    "lang": "json",
+    "text": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [\"ec2:Describe*\", \"ec2:StartInstances\", \"ec2:StopInstances\", \"ec2:TerminateInstances\"],\n      \"Resource\": \"*\"\n    },\n    {\n      \"Effect\": \"Deny\",\n      \"Action\": [\"ec2:StopInstances\", \"ec2:TerminateInstances\"],\n      \"Resource\": \"*\",\n      \"Condition\": { \"BoolIfExists\": { \"aws:MultiFactorAuthPresent\": \"false\" } }\n    }\n  ]\n}",
+    "caption": "担当者の IAM ユーザーにアタッチしたポリシー"
+  },
+  "choices": [
+    "Deny の条件はキーがないときには当てはまらないので，停止と終了も MFA なしで実行できる。",
+    "インスタンスの一覧の表示と起動はできるが，停止と終了は明示的な Deny によって拒否される。",
+    "Deny の文が1つでもあるので，一覧の表示と起動も含めて EC2 のすべての操作が拒否される。",
+    "停止と終了は拒否され，一覧の表示にも MFA が必要なので，起動の操作だけが許可される。"
+  ],
+  "answerCount": 1
+}

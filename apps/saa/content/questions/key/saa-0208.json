@@ -1,0 +1,76 @@
+{
+  "id": "saa-0208",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Network Load Balancer（NLB）はレイヤー4（TCP・UDP・TLS）で動くロードバランサーで，1秒あたり数百万のリクエストを非常に小さい遅延で処理できます。NLB はアベイラビリティーゾーンごとに固定の IP アドレスを持ち，各ゾーンに Elastic IP アドレスを割り当てることもできます。そのため，取引先のファイアウォールに接続先の IP アドレスを登録しておけます。独自のプロトコルの TCP の通信も，TCP のリスナーでそのまま受けられます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Network Load Balancer** は **レイヤー4（TCP・UDP・TLS）** のロードバランサーで，**非常に小さい遅延** で大量のリクエストを処理できます。"
+    },
+    {
+      "t": "p",
+      "text": "NLB は **アベイラビリティーゾーンごとに固定の IP アドレス** を持ち，**Elastic IP アドレス** を割り当てることもできます。相手のファイアウォールに IP アドレスを登録する必要がある場合に向いています。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ALB のパスルーティング）",
+          "×",
+          "ALB は HTTP・HTTPS のロードバランサーで，独自のプロトコルの TCP を扱えず，IP アドレスも固定でない。"
+        ],
+        [
+          "B（Gateway Load Balancer）",
+          "×",
+          "Gateway Load Balancer はファイアウォールなどの仮想アプライアンスを入れるためのもので，役割が違う。"
+        ],
+        [
+          "C（CloudFront＋ALB）",
+          "×",
+          "CloudFront は HTTP・HTTPS のコンテンツ配信のサービスで，独自の TCP を受けられず，IP アドレスも固定でない。"
+        ],
+        [
+          "D（NLB＋Elastic IP）",
+          "◯",
+          "NLB は TCP を非常に小さい遅延で処理し，ゾーンごとに Elastic IP アドレスを割り当てられるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "固定の IP アドレス・TCP や UDP・非常に小さい遅延 → Network Load Balancer。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ALB は HTTP・HTTPS のロードバランサーで，独自のプロトコルの TCP を扱えず，IP アドレスも固定でない。"
+    ],
+    [
+      "B",
+      "Gateway Load Balancer はファイアウォールなどの仮想アプライアンスを入れるためのもので，役割が違う。"
+    ],
+    [
+      "C",
+      "CloudFront は HTTP・HTTPS のコンテンツ配信のサービスで，独自の TCP を受けられず，IP アドレスも固定でない。"
+    ],
+    [
+      "D",
+      "NLB は TCP を非常に小さい遅延で処理し，ゾーンごとに Elastic IP アドレスを割り当てられるので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://aws.amazon.com/elasticloadbalancing/network-load-balancer/",
+      "https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/elastic-load-balancing-bp6.html"
+    ]
+  }
+}

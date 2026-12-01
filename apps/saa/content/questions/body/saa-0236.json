@@ -1,0 +1,16 @@
+{
+  "id": "saa-0236",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "Storage Gateway の種類（キャッシュ型の Volume Gateway と，ほかのゲートウェイの役割）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある製造業の会社は，オンプレミスのアプリケーションサーバーが iSCSI で接続するブロックストレージの容量が足りなくなってきた。データの本体は AWS に置き，よく読むデータだけを手元に残して低いレイテンシーで読めるようにしたい。接続の方法（iSCSI）は変えず，オンプレミスのディスクを増やさないことを最優先にする。AWS Storage Gateway のどの種類を使えばよいか。",
+  "choices": [
+    "Amazon S3 File Gateway を置き，NFS のファイル共有としてサーバーにマウントさせて，S3 にファイルを保存する。",
+    "Tape Gateway を置き，仮想テープライブラリとしてサーバーに接続させて，データを仮想テープに書き込む。",
+    "保管型の Volume Gateway を置き，データの本体を手元のディスクに置いて，非同期で AWS にバックアップする。",
+    "キャッシュ型の Volume Gateway を置き，データの本体を AWS に置いて，よく読むデータだけを手元に残す。"
+  ],
+  "answerCount": 1
+}

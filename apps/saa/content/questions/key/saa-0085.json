@@ -1,0 +1,82 @@
+{
+  "id": "saa-0085",
+  "answer": [
+    "B"
+  ],
+  "explanation": "ECR で拡張スキャンを有効にすると，Amazon Inspector と連携して，イメージの OS とプログラミング言語のパッケージの脆弱性を継続してスキャンし，新しい脆弱性が出ると結果が更新されます。Amazon Inspector は Lambda の関数とレイヤーのパッケージの依存関係もスキャンし，新しい CVE がデータベースに加わったときにも関係する関数を調べ直します。1つのサービスでイメージと関数をまとめて扱えるので，運用の手間を最小にできます。ECR の基本スキャンはプッシュ時か手動のスキャンで，公開後に見つかった脆弱性を継続しては調べません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Amazon Inspector** は，**ECR のイメージ**（拡張スキャン）と **Lambda の関数**（Lambda のスキャン）の脆弱性を **継続して** 調べます。新しい脆弱性が見つかると，関係するイメージや関数を調べ直します。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "ECR の基本スキャン：プッシュ時か手動でスキャンする",
+        "ECR の拡張スキャン（Inspector）：継続してスキャンし，新しい脆弱性で結果が更新される",
+        "Inspector の Lambda のスキャン：関数とレイヤーのパッケージの依存関係を調べる"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（基本スキャン ＋ GuardDuty）",
+          "×",
+          "基本スキャンは公開後を継続して調べず，GuardDuty の Lambda 保護は脆弱性ではなく不審な通信を見つけます。"
+        ],
+        [
+          "B（Inspector）",
+          "◯",
+          "イメージと関数の両方を1つのサービスで継続してスキャンできます。"
+        ],
+        [
+          "C（Macie）",
+          "×",
+          "Macie は S3 の機密データを見つけるサービスで，脆弱性は調べません。"
+        ],
+        [
+          "D（CodeBuild で独自にスキャン）",
+          "×",
+          "ビルドのときしか調べず，公開後の新しい脆弱性を見逃します。仕組みを作る手間もかかります。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「コンテナのイメージと Lambda の脆弱性を継続して」→ Amazon Inspector。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "基本スキャンは公開後を継続して調べず，GuardDuty の Lambda 保護は脆弱性を調べない。"
+    ],
+    [
+      "B",
+      "Inspector で ECR のイメージと Lambda の関数を1つのサービスで継続してスキャンできる。"
+    ],
+    [
+      "C",
+      "Macie は S3 の機密データを見つけるサービスで，脆弱性は調べない。"
+    ],
+    [
+      "D",
+      "ビルドのときしか調べず公開後の新しい脆弱性を見逃し，仕組みを作る手間もかかる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/inspector/latest/user/scanning-ecr.html",
+      "https://docs.aws.amazon.com/inspector/latest/user/scanning_resources_lambda.html",
+      "https://docs.aws.amazon.com/lambda/latest/dg/governance-code-scanning.html",
+      "https://docs.aws.amazon.com/guardduty/latest/ug/lambda-protection.html"
+    ]
+  }
+}

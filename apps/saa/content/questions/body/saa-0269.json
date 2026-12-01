@@ -1,0 +1,16 @@
+{
+  "id": "saa-0269",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "Compute Optimizer の役割（使用状況から EC2 のインスタンスタイプを勧める）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，数十台の Amazon EC2 インスタンスで社内のアプリケーションを動かしている。インスタンスタイプは構築したときに大きめに選んだまま見直しておらず，CPU の使用率が低いものが多いと考えている。過去の使用状況のメトリクスをもとに，インスタンスごとに適したインスタンスタイプを勧めてもらいたい。運用の手間を最小にしてこの要件を満たすには，どうすればよいか。",
+  "choices": [
+    "AWS Compute Optimizer を有効にし，使用状況をもとにした EC2 のインスタンスタイプの推奨を確かめる。",
+    "Amazon EC2 Auto Scaling のターゲット追跡ポリシーを設定し，CPU の使用率に合わせて台数を増減させる。",
+    "AWS Cost Explorer で Savings Plans の購入の推奨を確かめ，今のインスタンスタイプのまま割引を受ける。",
+    "Amazon CloudWatch のダッシュボードに全インスタンスの CPU の使用率を並べ，担当者がタイプを決める。"
+  ],
+  "answerCount": 1
+}

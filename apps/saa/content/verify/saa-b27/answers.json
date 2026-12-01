@@ -1,0 +1,93 @@
+[
+  {
+    "id": "saa-0266",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "「超えそうになったら月末を待たずにメールで」は AWS Budgets の予測（forecasted）の費用に対するしきい値のアラートで，設定だけで済む。A は人が毎朝確かめる手間がかかり自動の通知でない。B も毎日の集計の手間が大きい。D の Pricing Calculator は見積もりを作る道具で，実際の費用を見張って通知する機能はない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0267",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ユーザー定義のタグは，Billing and Cost Management のコンソールでコスト配分タグとして有効にして初めて Cost Explorer などで集計に使える（有効化後のデータから）。A は検出だけ，B は書き方をそろえるだけ，C は大きな変更で最小ではない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0268",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Trusted Advisor のコスト最適化のチェックに「関連付けのない Elastic IP アドレス」「使用率の低い EBS ボリューム」がある。Business Support+ は全チェックを使える（Premium Support FAQ）。A は予算で未使用は分からない，B の GuardDuty は脅威検出，C は仕組みを新しく作る必要がある。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0269",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "過去のメトリクスからインスタンスごとに適したタイプを勧めるのは Compute Optimizer。B は台数の調整でタイプは変わらない，C は割引でサイズは見直さない，D は人が決めるので手間が大きい。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0270",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Budgets の予算アクションで，しきい値（実際の費用 90%）に達したら IAM ポリシーを IAM グループに自動で適用でき，同じアラートでメール通知もできる。コード不要。B は手作業，C はコードを書く，D は手作業でしきい値の条件にも合わない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0271",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "資源ごと・時間ごとの明細は CUR（今は Data Exports の CUR 2.0）。S3 に出して Athena で SQL を実行すればサーバー管理なし・使った分だけの費用。A は SQL で自由に集計できず粒度も粗い，C は常時起動の Redshift で費用が高い，D は予算の比較で明細の分析ではない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0272",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "文を評価：Deny は instance リソースに対し，InstanceType が t3.*・t4g.*・m7g.large のいずれにも一致しないとき適用。A の m7g.xlarge は一致しないので明示的な Deny→起動できない（誤り）。B の t3.large は Deny されないが，SCP は許可を与えないので IAM ポリシーの許可が必要（正しい）。C：SCP は動いている資源を止めない。D：メンバーアカウントの root ユーザーも SCP の対象。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0273",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "一括請求では RI・Savings Plans の割引の共有が既定で有効で，管理アカウントの請求の設定でアカウントごとに共有を無効にできる。A は余分な購入，B は組織から外す大きな変更で手作業の割り当てはできない，D の RAM は Savings Plans の共有に使わない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0274",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "Service Catalog の製品＋起動制約（起動用の IAM ロール）で，開発者は直接の作成権限なしに承認済みの構成だけを起動できる。TagOption ライブラリのキーと値をポートフォリオに関連付けると，起動する資源に決まったタグを付けさせられる。A は直接の作成権限を与える，C は各自で作らせる要件に合わない，D は検出だけで付けさせない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0275",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Compute Optimizer は EC2 のインスタンスタイプと Lambda のメモリサイズの両方を推奨する。A はサイズの見直しをしない，B は止めると性能を保てず Lambda を最小にすると性能が落ちる，D は費用が増える。",
+    "concerns": []
+  }
+]

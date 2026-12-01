@@ -1,0 +1,77 @@
+{
+  "id": "saa-0150",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Aurora Global Database は，専用のしくみでプライマリのリージョンから別のリージョンのセカンダリクラスターへ，ふつう1秒未満の遅れでデータを複製します。セカンダリクラスターはふだんから読み取りに使え，リージョンの障害時はマネージドフェイルオーバーで1分ほどでプライマリに昇格させられます。このため RPO 数秒・RTO 数分の要件を満たし，複製のしくみを自分で作る必要もありません。スナップショットのコピーは RPO が長すぎ，同じリージョンのレプリカはリージョンの障害に備えられません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Aurora Global Database** は，プライマリのリージョンのクラスターから別のリージョンの **セカンダリクラスター** へ，ストレージの層でデータを複製します。複製の遅れはふつう **1秒未満** で，セカンダリクラスターはふだんから **読み取り** に使えます。"
+    },
+    {
+      "t": "p",
+      "text": "リージョンの障害時は **マネージドフェイルオーバー** でセカンダリクラスターをプライマリに昇格させます。公式の文書では，リージョン全体の障害でも1分ほどで読み書きを引き継げると説明されています。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Aurora Global Database）",
+          "◯",
+          "複製の遅れが小さく，昇格も速いので，RPO 数秒・RTO 数分を満たし，ふだんの読み取りにも使えます。"
+        ],
+        [
+          "B（1時間ごとのスナップショットのコピー）",
+          "×",
+          "最大で1時間分のデータを失うので RPO を満たさず，復元にも時間がかかります。"
+        ],
+        [
+          "C（同じリージョンの Aurora レプリカ）",
+          "×",
+          "AZ の障害には備えられますが，リージョン全体の障害ではレプリカも使えなくなります。"
+        ],
+        [
+          "D（DynamoDB のグローバルテーブル）",
+          "×",
+          "データベースの種類を変える大きな移行が必要で，運用の手間を最小にする条件に合いません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Aurora で「別のリージョン・RPO 数秒・RTO 数分」→ Aurora Global Database。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "別のリージョンへの複製の遅れが小さく昇格も速いので，RPO と RTO を満たし読み取りにも使える。"
+    ],
+    [
+      "B",
+      "1時間ごとのコピーでは最大1時間分のデータを失い，RPO を満たさない。"
+    ],
+    [
+      "C",
+      "同じリージョンの中なので，リージョン全体の障害には備えられない。"
+    ],
+    [
+      "D",
+      "データベースの種類を変える大きな移行が必要で，運用の手間を最小にできない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+      "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html",
+      "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+    ]
+  }
+}

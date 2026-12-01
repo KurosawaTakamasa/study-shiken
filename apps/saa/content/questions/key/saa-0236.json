@@ -1,0 +1,77 @@
+{
+  "id": "saa-0236",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Volume Gateway は，オンプレミスのサーバーに iSCSI のブロックストレージのボリュームを見せるゲートウェイです。キャッシュ型（cached）では，データの本体を Amazon S3 に置き，よく読むデータだけを手元のキャッシュに残すので，オンプレミスのディスクを増やさずに低いレイテンシーで読めます。保管型（stored）はデータの本体を手元に置くため，ディスクを増やさないという要件に合いません。S3 File Gateway は NFS・SMB のファイル共有，Tape Gateway は仮想テープライブラリで，iSCSI のブロックストレージとは役割が違います。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS Storage Gateway には，**S3 File Gateway**（NFS・SMB のファイル共有）・**Volume Gateway**（iSCSI のブロックストレージ）・**Tape Gateway**（仮想テープライブラリ）などの種類があります。iSCSI のまま使うなら Volume Gateway です。"
+    },
+    {
+      "t": "p",
+      "text": "Volume Gateway には2つのモードがあります。**キャッシュ型** はデータの本体を S3 に置き，よく読むデータだけを手元に残します。**保管型** はデータの本体を手元に置き，非同期で AWS にバックアップします。「手元のディスクを増やさない」ならキャッシュ型です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（S3 File Gateway）",
+          "×",
+          "NFS・SMB のファイル共有を見せるもので，iSCSI のブロックストレージではありません。"
+        ],
+        [
+          "B（Tape Gateway）",
+          "×",
+          "バックアップソフトウェア向けの仮想テープライブラリで，ふだんの読み書きのボリュームには使いません。"
+        ],
+        [
+          "C（保管型の Volume Gateway）",
+          "×",
+          "データの本体を手元に置くので，オンプレミスのディスクを増やす必要があります。"
+        ],
+        [
+          "D（キャッシュ型の Volume Gateway）",
+          "◯",
+          "本体を AWS に置き，よく読むデータだけを手元に残すので，ディスクを増やさずに速く読めます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「iSCSI」→ Volume Gateway。本体を AWS・手元はキャッシュ → キャッシュ型。本体を手元 → 保管型。「NFS・SMB」→ S3 File Gateway。「テープ」→ Tape Gateway。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "NFS のファイル共有で，iSCSI のブロックストレージの要件に合わない。"
+    ],
+    [
+      "B",
+      "仮想テープライブラリで，ふだんの読み書きのボリュームの役割ではない。"
+    ],
+    [
+      "C",
+      "データの本体を手元に置くので，オンプレミスのディスクを増やす必要がある。"
+    ],
+    [
+      "D",
+      "本体を AWS に置き，よく読むデータだけを手元にキャッシュするので要件に合う。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/storagegateway/latest/vgw/StorageGatewayConcepts.html",
+      "https://aws.amazon.com/storagegateway/",
+      "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+    ]
+  }
+}

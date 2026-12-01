@@ -1,0 +1,87 @@
+{
+  "id": "saa-0033",
+  "answer": [
+    "A",
+    "D"
+  ],
+  "explanation": "Amazon Cognito ユーザープールは，アプリの利用者の登録とサインインを受け持つマネージドなユーザーディレクトリです。Google や Apple などをソーシャル ID プロバイダーとして追加すると，マネージドログインのページにサインインのボタンが加わり，どの方法でサインインしても同じ形のトークンを受け取れます。ユーザープールでは MFA を有効にでき，認証アプリの TOTP などを2つめの要素にできます。自社で認証サーバーを運用する必要はありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Amazon Cognito ユーザープール** は，アプリの利用者（顧客）の登録とサインインをまとめて受け持つマネージドなサービスです。**ソーシャル ID プロバイダー**（Google・Apple・Facebook・Login with Amazon）を追加でき，どの方法でサインインしてもユーザープールの **同じ形のトークン** がアプリに渡ります。"
+    },
+    {
+      "t": "p",
+      "text": "ユーザープールでは **MFA** を有効にでき，認証アプリの **TOTP** や SMS などのコードを2つめの要素にできます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ユーザープール ＋ ソーシャル IdP）",
+          "◯",
+          "ユーザープールにソーシャル ID プロバイダーを追加すれば，Google や Apple でのサインインを用意できるので正しい。"
+        ],
+        [
+          "B（アイデンティティプールだけ）",
+          "×",
+          "アイデンティティプールは AWS の一時的な認証情報を渡すもので，利用者の登録やパスワードの管理はしない。"
+        ],
+        [
+          "C（IAM Identity Center）",
+          "×",
+          "Identity Center は社員などが AWS アカウントや業務アプリへサインインするためのもので，顧客向けアプリの認証には使わない。"
+        ],
+        [
+          "D（ユーザープールで MFA）",
+          "◯",
+          "ユーザープールの MFA で TOTP を2つめの要素にでき，基盤を運用せずに MFA を求められるので正しい。"
+        ],
+        [
+          "E（EC2 で認証サーバー）",
+          "×",
+          "動くが，認証の基盤を自社で運用することになり，手間の条件に合わない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "顧客向けアプリのサインイン・ソーシャルログイン・MFA → Cognito ユーザープール。社員の AWS へのサインイン → IAM Identity Center。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ユーザープールにソーシャル ID プロバイダーを追加すれば，Google や Apple でのサインインを用意できるので正しい。"
+    ],
+    [
+      "B",
+      "アイデンティティプールは AWS の一時的な認証情報を渡すもので，利用者の登録やパスワードの管理はしない。"
+    ],
+    [
+      "C",
+      "Identity Center は社員などが AWS アカウントや業務アプリへサインインするためのもので，顧客向けアプリの認証には使わない。"
+    ],
+    [
+      "D",
+      "ユーザープールの MFA で TOTP を2つめの要素にでき，基盤を運用せずに MFA を求められるので正しい。"
+    ],
+    [
+      "E",
+      "動くが，認証の基盤を自社で運用することになり，手間の条件に合わない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-social-idp.html",
+      "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-mfa.html",
+      "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-mfa-totp.html"
+    ]
+  }
+}

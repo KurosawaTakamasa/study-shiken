@@ -1,0 +1,72 @@
+{
+  "id": "saa-0268",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS Trusted Advisor は，アカウントを点検し，費用の節約・可用性・セキュリティなどの改善点を勧めるサービスです。コスト最適化のチェックには，関連付けのない Elastic IP アドレス，使用率の低い EBS ボリューム，使用率の低い EC2 インスタンス，アイドル状態のロードバランサーなどがあります。Business Support+ 以上のプランでは Trusted Advisor のチェックを使えるので，新しい仕組みを作らずに一覧で確かめられます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**使われていない・使用率の低い資源の発見 → Trusted Advisor のコスト最適化のチェック** と覚えます。ベーシックのプランで使えるのは，サービスの上限のチェックと一部のセキュリティ・耐障害性のチェックだけです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Budgets）",
+          "×",
+          "予算を超えたかどうかは分かっても，どの資源が使われていないかは分かりません。"
+        ],
+        [
+          "B（GuardDuty）",
+          "×",
+          "GuardDuty は脅威を検知するサービスで，使われていない資源を探す役割ではありません。"
+        ],
+        [
+          "C（CloudTrail＋Athena）",
+          "×",
+          "操作の記録から推測はできますが，クエリを作る手間がかかり，使用率も分かりません。"
+        ],
+        [
+          "D（Trusted Advisor のコスト最適化）",
+          "◯",
+          "関連付けのない Elastic IP アドレスや使用率の低い EBS ボリュームを，チェックの結果で一覧にできます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "使われていない資源・使用率の低い資源 → Trusted Advisor のコスト最適化のチェック（Business Support+ 以上で使える）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "予算を超えたかどうかは分かっても，どの資源が使われていないかは分かりません。"
+    ],
+    [
+      "B",
+      "GuardDuty は脅威を検知するサービスで，使われていない資源を探す役割ではありません。"
+    ],
+    [
+      "C",
+      "操作の記録から推測はできますが，クエリを作る手間がかかり，使用率も分かりません。"
+    ],
+    [
+      "D",
+      "関連付けのない Elastic IP アドレスや使用率の低い EBS ボリュームを，チェックの結果で一覧にできます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+      "https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html"
+    ]
+  }
+}

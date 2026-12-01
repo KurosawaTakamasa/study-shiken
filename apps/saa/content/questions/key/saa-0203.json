@@ -1,0 +1,84 @@
+{
+  "id": "saa-0203",
+  "answer": [
+    "A"
+  ],
+  "explanation": "このテーブルのキーは OrderId のパーティションキーだけなので，CustomerId で探すにはテーブル全体を Scan するしかありません。グローバルセカンダリインデックス（GSI）は，テーブルとは別の属性をパーティションキーとソートキーにしたインデックスで，既存のテーブルにあとから追加できます。CustomerId をパーティションキー，OrderDate をソートキーにすれば，顧客ごとの注文を日時の順に Query で取り出せます。ローカルセカンダリインデックスはテーブルと同じパーティションキーを使い，テーブルを作るときにしか作れません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "定義の **KeySchema** は OrderId（HASH ＝ パーティションキー）だけです。CustomerId はキーではないので，今は **Scan（全件を読む）** で絞り込むしかありません。"
+    },
+    {
+      "t": "code",
+      "lang": "text",
+      "caption": "追加するインデックスのキー",
+      "text": "グローバルセカンダリインデックス\n  パーティションキー：CustomerId\n  ソートキー        ：OrderDate（新しい順に並べられる）"
+    },
+    {
+      "t": "p",
+      "text": "**グローバルセカンダリインデックス（GSI）** は，テーブルと **別のパーティションキー** を持てるインデックスで，**既存のテーブルにあとから追加** できます。インデックスに Query すれば，読む項目が顧客の注文だけになります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（GSI を追加）",
+          "◯",
+          "別の属性をキーにでき，あとから追加して Query で検索できます。"
+        ],
+        [
+          "B（LSI を追加）",
+          "×",
+          "LSI はテーブルと同じパーティションキー（OrderId）を使い，テーブルを作るときにしか作れません。"
+        ],
+        [
+          "C（Scan ＋フィルター式）",
+          "×",
+          "フィルター式は読んだあとで絞るので，読み込みのキャパシティは全件分使います。"
+        ],
+        [
+          "D（DAX で Scan をキャッシュ）",
+          "×",
+          "2回めから速くなることはあっても，Scan で全件を読むことは変わりません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "キー以外の属性で検索したい → GSI（あとから追加できる）。LSI は同じパーティションキーで，作成時だけ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "GSI は別の属性をキーにでき，既存のテーブルにあとから追加して Query で検索できる。"
+    ],
+    [
+      "B",
+      "LSI はテーブルと同じパーティションキーを使い，テーブルを作るときにしか作れない。"
+    ],
+    [
+      "C",
+      "フィルター式は読んだあとで絞るので，読み込みのキャパシティは全件分使う。"
+    ],
+    [
+      "D",
+      "DAX でキャッシュしても，Scan で全件を読むことは変わらず，根本の解決にならない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html",
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.OnlineOps.html",
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html",
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "saa-0218",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "Kinesis Video Streams の役割（カメラの映像を取り込み，保存・解析する）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある警備会社は，契約先の建物に置いた数百台のネットワークカメラの映像を，建物ごとの録画機に保存している。録画機の保守の手間を減らすため，映像を AWS に送り，決めた期間だけ保存したい。保存した映像は時刻を指定して再生し，自社のアプリケーションで解析にも使う。映像を取り込んで保存するしくみを自分で作る手間を最小にしたい。最も適した構成はどれか。",
+  "choices": [
+    "Amazon Kinesis Data Streams に映像を細かく分けて送り，独自のアプリケーションで動画に組み立てて保存する。",
+    "Amazon Kinesis Video Streams に映像を送り，保持期間を設定して保存し，時刻を指定して取り出す。",
+    "Amazon Data Firehose に映像を送り，Amazon S3 にまとめて保存してから時刻で探して再生する。",
+    "Amazon Rekognition に映像を直接送り，映像の保存と時刻を指定した再生を Rekognition に任せる。"
+  ],
+  "answerCount": 1
+}

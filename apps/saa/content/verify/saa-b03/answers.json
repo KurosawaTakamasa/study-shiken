@@ -1,0 +1,72 @@
+[
+  {
+    "id": "saa-0026",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "サインイン（登録・認証）はユーザープール、一時的な AWS の認証情報はアイデンティティプールがユーザープールのトークンと交換して発行する。A はユーザープールは AWS の認証情報を出さない。B は役割が逆。D は長期の認証情報をアプリに持たせるため条件に反する。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0027",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "オンプレミスに AD がなく、DC の運用を AWS に任せたいのでマネージドの AWS Managed Microsoft AD。A の AD Connector は既存のオンプレミスの AD へのプロキシで、AD がないと使えない。B は自社運用で手間が大きい。C の Identity Center のディレクトリに EC2 をドメイン参加させることはできない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0028",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "外部 IdP を ID ソースにして SAML 2.0 で認証し、SCIM でユーザーとグループを自動プロビジョニングすれば二重管理と入退社の手作業がなくなる。A は手作業の二重管理。B の AD Connector は AD 用で SAML IdP にはつなげない。C は各アカウントで設定が要り運用の手間が大きい。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0029",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "文は1つ。Principal が 111122223333 のアカウントで、Condition の StringEquals sts:ExternalId により、一致する外部 ID がない AssumeRole は Allow に合わず暗黙的に拒否される。B は Principal がこのアカウントに限られるため誤り。C は信頼ポリシーは引き受けを許すだけで、データの読み取りにはロールの権限ポリシーが要る。D は外部 ID は混乱した代理の防止のためで MFA とは関係ない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0030",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "AWS に DC を置かずオンプレミスの AD の資格情報を使うなら、AD Connector を Identity Center の ID ソースにし、AD のグループに許可セットを割り当てる。B は AWS に DC を置くことになり条件に反する。C はパスワードの二重管理。D は IAM ユーザーを各アカウントに作る運用の手間が大きく、AD の資格情報も使えない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0031",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "ユーザープールのトークンをアイデンティティプールで一時的な認証情報に交換し、認証済みロールのポリシーでポリシー変数 ${cognito-identity.amazonaws.com:sub}（アイデンティティ ID）を使ってプレフィックスを利用者ごとに限るのが最小権限。A はバケット全体で他人のデータに触れる。C は長期の認証情報。D はグループ単位で、利用者ごとに分けられない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0032",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "REST API の Cognito ユーザープールオーソライザーは、トークンの検証を API Gateway が行うのでコードが要らない。A は検証コードを自分で書いて保守する。C は会員ごとの IAM ユーザーで運用が重く、長期の認証情報も配ることになる。D の API キーは認証の手段ではなく（使用量の識別用）、サインインの確認にならない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0033",
+    "answer": ["A", "D"],
+    "confidence": "high",
+    "reasoning": "ユーザープールは Google・Sign in with Apple をソーシャル IdP として追加でき、ユーザープールの MFA（TOTP）でメールとパスワードの利用者に2つめの要素を求められる。B のアイデンティティプールは利用者の登録・パスワード管理をしない。C の Identity Center は社員の AWS アカウント・業務アプリへのアクセス用で、一般利用者のアプリのサインインには向かず、Google・Apple を直接の IdP にもできない。E は自社運用で手間が大きい。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0034",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "RDS for PostgreSQL は IAM データベース認証に対応しており、ロールに rds-db:connect を許可して生成した認証トークン（15分有効）で接続すればパスワードが要らず、IAM の権限で接続を管理できる。A・B はパスワードの保管場所を変えるだけでパスワードを使い続ける。D はデータベースの種類を変えるため条件に反する。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0035",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "クロスアカウントでは、キューのリソースベースのポリシー（アカウント A）と、呼び出し側の実行ロールのアイデンティティベースのポリシー（アカウント B）の両方で許可が要る。送信だけに絞った C が最小権限。SSE-SQS は KMS のキーポリシーが不要なので追加設定はない。A は長期の認証情報を渡す。B は sqs:* と全プリンシパルで広すぎる。D は SNS を足しても権限の許可は別途必要で、構成が増えるだけ。",
+    "concerns": []
+  }
+]

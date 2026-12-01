@@ -1,0 +1,74 @@
+{
+  "id": "saa-0291",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Transit Gateway は，アタッチメントごとの時間単位の料金に加えて，送ったデータ1 GB ごとにデータ処理の料金がかかります。VPC ピアリングは作成の料金がなく，データ処理の料金もかからず，同じ AZ の中に収まる通信は無料です（AZ をまたぐ通信には AZ 間の転送料がかかります）。VPC が2つだけで増やす予定もないので，多数の VPC をまとめる Transit Gateway の利点は小さく，ピアリングに変えると大量の通信の費用を大きく下げられます。ピアリングの通信はプライベートの IP アドレスのまま AWS のネットワークを通ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Transit Gateway** は多数の VPC をまとめるのに便利ですが，**データ処理の料金（GB ごと）** がかかります。**VPC ピアリング** はデータ処理の料金がなく，同じ AZ の中なら転送も無料です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（アタッチメントを各 AZ に追加）",
+          "×",
+          "Transit Gateway を通る限りデータ処理の料金は残り，費用は下がりません。"
+        ],
+        [
+          "B（NLB と PrivateLink）",
+          "×",
+          "NLB とインターフェイス型エンドポイントの時間とデータ処理の料金がかかり，安くなりません。"
+        ],
+        [
+          "C（NAT とパブリック IP の通信）",
+          "×",
+          "プライベートの IP アドレスのままという要件に反し，NAT のデータ処理の料金もかかります。"
+        ],
+        [
+          "D（VPC ピアリングに変える）",
+          "◯",
+          "データ処理の料金がなく，同じ AZ の中の通信は無料なので，費用を大きく下げられます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "VPC が少なく通信量が多い → VPC ピアリング。VPC が多く経路の管理を簡単にしたい → Transit Gateway。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Transit Gateway を通る限りデータ処理の料金は残る。"
+    ],
+    [
+      "B",
+      "NLB とインターフェイス型エンドポイントの料金がかかり，安くならない。"
+    ],
+    [
+      "C",
+      "プライベートの IP アドレスのままという要件に反し，NAT の料金もかかる。"
+    ],
+    [
+      "D",
+      "データ処理の料金がなく，同じ AZ の中の通信は無料になる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html",
+      "https://aws.amazon.com/transit-gateway/pricing/",
+      "https://aws.amazon.com/blogs/architecture/overview-of-data-transfer-costs-for-common-architectures/",
+      "https://aws.amazon.com/privatelink/pricing/"
+    ]
+  }
+}

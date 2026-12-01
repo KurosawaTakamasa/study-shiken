@@ -1,0 +1,73 @@
+{
+  "id": "saa-0088",
+  "answer": [
+    "D"
+  ],
+  "explanation": "VPC フローログは，VPC・サブネット・ネットワークインターフェイスを出入りする IP の通信について，送信元と宛先の IP アドレス・ポート・プロトコル・許可（ACCEPT）か拒否（REJECT）かを記録する機能です。記録は Amazon CloudWatch Logs・Amazon S3・Amazon Data Firehose に送れます。通信の経路の外で集めるので，通信の速さや遅延に影響しません。CloudTrail は API の呼び出し，Config は設定の履歴を記録するもので，実際の通信は記録しません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**どの通信が来て，許可されたか拒否されたか → VPC フローログ** です。送信元・宛先の IP アドレス，ポート，プロトコル，ACCEPT・REJECT などが1行ずつ記録されます（パケットの中身は記録しません）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（CloudTrail）",
+          "×",
+          "CloudTrail が記録するのは AWS の API の呼び出しで，インスタンスへの通信の送信元やポート，許可か拒否かは記録しない。"
+        ],
+        [
+          "B（AWS Config）",
+          "×",
+          "AWS Config が記録するのはセキュリティグループなどの設定の履歴で，実際に流れた通信は記録しない。"
+        ],
+        [
+          "C（GuardDuty）",
+          "×",
+          "GuardDuty はフローログを分析して脅威を見つけるが，そのログを利用者が見られる形で残すことはしない。"
+        ],
+        [
+          "D（VPC フローログ）",
+          "◯",
+          "VPC フローログは，ネットワークインターフェイスの通信の送信元・宛先・ポート・許可か拒否かを記録し，通信の性能にも影響しない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "API の呼び出し → CloudTrail，設定の履歴 → Config，脅威の検出 → GuardDuty，IP の通信の記録 → VPC フローログ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "CloudTrail が記録するのは AWS の API の呼び出しで，インスタンスへの通信の送信元やポート，許可か拒否かは記録しない。"
+    ],
+    [
+      "B",
+      "AWS Config が記録するのはセキュリティグループなどの設定の履歴で，実際に流れた通信は記録しない。"
+    ],
+    [
+      "C",
+      "GuardDuty はフローログを分析して脅威を見つけるが，そのログを利用者が見られる形で残すことはしない。"
+    ],
+    [
+      "D",
+      "VPC フローログは，ネットワークインターフェイスの通信の送信元・宛先・ポート・許可か拒否かを記録し，通信の性能にも影響しない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html",
+      "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_data-sources.html",
+      "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+    ]
+  }
+}

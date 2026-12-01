@@ -1,0 +1,76 @@
+{
+  "id": "saa-0196",
+  "answer": [
+    "B"
+  ],
+  "explanation": "DynamoDB Accelerator（DAX）は DynamoDB 専用のインメモリのキャッシュで，DynamoDB と同じ API で呼べます。アプリは接続先を DAX のクライアントに変えるだけでよく，読み取りの応答はミリ秒からマイクロ秒に速くなります。キャッシュにない項目は DAX がテーブルから読んで入れるので，キャッシュの出し入れのコードを書く必要もありません。ElastiCache も速いキャッシュですが，キャッシュの出し入れをアプリに書く必要があり，コードの変更が大きくなります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**DAX** は DynamoDB 専用のインメモリのキャッシュです。**DynamoDB と同じ API** で呼べるので，アプリの変更は接続先を DAX のクライアントに変えるくらいで済みます。読み取りの応答は **ミリ秒からマイクロ秒** に速くなります。"
+    },
+    {
+      "t": "p",
+      "text": "**ElastiCache** はどの DB の前にも置ける汎用のキャッシュです。そのぶん「キャッシュを読む → なければ DB から読んで書き込む」処理を **アプリに自分で書く** 必要があります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ElastiCache ＋アプリを作り直す）",
+          "×",
+          "速くはなりますが，キャッシュの出し入れをアプリに書くのでコードの変更が大きくなります。"
+        ],
+        [
+          "B（DAX）",
+          "◯",
+          "同じ API のまま，マイクロ秒の読み取りにできます。"
+        ],
+        [
+          "C（グローバルセカンダリインデックス）",
+          "×",
+          "検索のキーを増やすしくみで，キャッシュではないので応答はミリ秒のままです。"
+        ],
+        [
+          "D（CloudFront）",
+          "×",
+          "CloudFront は HTTP のコンテンツを配るしくみで，DynamoDB の API の読み取りのキャッシュには使いません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "DynamoDB ＋マイクロ秒＋コードを変えない → DAX。DB を選ばない汎用のキャッシュ → ElastiCache。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ElastiCache でも速くなるが，キャッシュの出し入れをアプリに書くのでコードの変更が大きい。"
+    ],
+    [
+      "B",
+      "DAX は DynamoDB と同じ API で呼べるインメモリのキャッシュで，マイクロ秒の読み取りにできる。"
+    ],
+    [
+      "C",
+      "グローバルセカンダリインデックスは検索のキーを増やすしくみで，応答を速くするキャッシュではない。"
+    ],
+    [
+      "D",
+      "CloudFront は HTTP のコンテンツを配るしくみで，DynamoDB の API の読み取りのキャッシュには使わない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html",
+      "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+    ]
+  }
+}

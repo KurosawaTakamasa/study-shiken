@@ -1,0 +1,84 @@
+{
+  "id": "saa-0173",
+  "answer": [
+    "B",
+    "E"
+  ],
+  "explanation": "Systems Manager の Patch Manager は，パッチベースラインの規則（更新の分類・重要度・公開からの日数など）で，当てるパッチを自動で承認します。メンテナンスウィンドウで決まった時間帯を定め，その中で AWS-RunPatchBaseline を「Scan and install」で実行すると，ベースラインで承認したパッチだけが各インスタンスに当たります。Linux と Windows の両方に対応し，結果はコンプライアンスとして一覧で確かめられます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**何を当てるか** はパッチベースライン，**いつ当てるか** はメンテナンスウィンドウで決めます。どちらも Systems Manager の機能で，マネージドノードにまとめて当てられます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Inspector）",
+          "×",
+          "Inspector は脆弱性を見つけて知らせるサービスで，パッチを当てる機能はありません。"
+        ],
+        [
+          "B（パッチベースライン）",
+          "◯",
+          "どの更新を承認して当てるかを規則で決められます。"
+        ],
+        [
+          "C（cron と手作業）",
+          "×",
+          "200台に設定を配り，結果を手で集めるので，手間が最小ではありません。"
+        ],
+        [
+          "D（AMI で置き換え）",
+          "×",
+          "毎週すべてのインスタンスを止めて作り直すので過剰で，手間も大きいです。"
+        ],
+        [
+          "E（メンテナンスウィンドウ）",
+          "◯",
+          "決まった時間帯にパッチの適用を自動で実行できます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "パッチの自動化 → パッチベースライン（何を）＋メンテナンスウィンドウ（いつ）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Inspector は脆弱性を見つけるサービスで，パッチは当てない。"
+    ],
+    [
+      "B",
+      "パッチベースラインで承認するパッチの規則を決められるので正しい。"
+    ],
+    [
+      "C",
+      "200台の cron の設定と結果の収集に手間がかかる。"
+    ],
+    [
+      "D",
+      "毎週全台を止めて作り直すのは過剰で，手間も大きい。"
+    ],
+    [
+      "E",
+      "メンテナンスウィンドウで決まった時間帯にパッチの適用を実行できるので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html",
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-patch-baselines.html",
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/maintenance-windows.html",
+      "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+    ]
+  }
+}

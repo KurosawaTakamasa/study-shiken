@@ -1,0 +1,16 @@
+{
+  "id": "saa-0078",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "AWS Artifact で AWS のコンプライアンスのレポート（SOC など）を入手し，契約（BAA）を確認する",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある医療機器メーカーは，患者のデータを扱うシステムを AWS に移すことを検討している。社内の監査部門から，AWS が第三者の監査を受けていることを示す SOC 2 のレポートを出すよう求められた。また，米国の HIPAA の対象のデータを扱うため，AWS と事業提携者契約（BAA）を結ぶ必要がある。最も手間をかけずに両方を行える方法はどれか。",
+  "choices": [
+    "AWS Config の適合パックを導入し，その評価の結果を SOC 2 のレポートとして監査部門に渡す。",
+    "AWS Trusted Advisor のセキュリティのチェックの結果を出力し，BAA の代わりに監査部門に出す。",
+    "AWS Artifact から SOC 2 のレポートをダウンロードし，同じく AWS Artifact で BAA を確認して受け入れる。",
+    "AWS Security Hub CSPM で基準のチェックを有効にし，その結果を SOC 2 のレポートとして提出する。"
+  ],
+  "answerCount": 1
+}

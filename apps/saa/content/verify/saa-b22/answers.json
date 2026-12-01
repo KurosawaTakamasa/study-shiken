@@ -1,0 +1,72 @@
+[
+  {
+    "id": "saa-0216",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "複数のアプリが独立してすべてを読み，数秒以内に処理し，保持期間内なら読み直せるのは Kinesis Data Streams。B は Firehose はコンシューマーが直接読めない（配信先へ送るだけ）。C はバッファで数分遅れ，数秒以内の要件に合わない。D の SQS 標準キューは受信・削除したメッセージは他のアプリに届かず，読み直しもできない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0217",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "Kafka のクライアントのままコードをほぼ変えずに移せ，ブローカーの保守を AWS に任せられるのは Amazon MSK。B は Kinesis の API への書き換えが必要。C は SQS はトピックの読み書きの仕組みが違い，書き換えが必要。D は保守の手間が減らない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0218",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "カメラの映像を取り込み，保持期間を決めて保存し，時刻（タイムスタンプ）を指定して取り出せ，解析にも使えるのは Kinesis Video Streams。A は動画への組み立てを自作する手間が大きい。C の Firehose は映像の取り込み・時刻での再生向きではない。D の Rekognition は解析のサービスで，映像の保存・再生の基盤ではない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0219",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "プロビジョンドモードの1シャードの書き込みの上限は毎秒1 MB または毎秒1,000レコード。量では3シャードで足りるが，件数6,000件/秒は6シャード必要で，両方を満たす最小は6。A は件数の上限を見落とし。C は読み取りの上限を書き込みに使う誤り。D は上限を足し合わせる誤り（大きい方で決まる）。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0220",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "数分の遅れを許し，サーバー管理なしで列指向（Parquet）にして S3 に配信できるのは Firehose のレコード形式の変換（Glue のテーブル定義を使う）。A は EC2 の管理が必要。C は JSON のままで列指向にならない。D は1件ずつの小さなファイルで Athena に不向き，列指向でもない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0221",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "ストリームを1分のウィンドウで集計し，数秒以内に別のストリームへ書き出し，サーバー・クラスターを管理しないのは Amazon Managed Service for Apache Flink。A は Firehose のバッファと Athena で数秒以内にならない。B は EMR のクラスターの管理が残る。D は1時間ごとの読み込みで間に合わない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0222",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "Firehose のデータ変換で Lambda を呼べば，保存の前にレコードを書き換えられ，流れも変えずサーバーも増えない。A は保存のあとで書き換えるため，伏せ字前のデータが一度 S3 に保存される。B は EC2 の管理が増え流れも大きく変わる。D の形式の変換は Parquet/ORC への変換で，値の伏せ字はできない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0223",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "共有の読み取りは1シャードあたり毎秒2 MB・GetRecords 5回/秒をすべてのコンシューマーで分け合うため，コンシューマーが増えると遅れる。拡張ファンアウトなら各コンシューマーが専用の毎秒2 MB でプッシュ配信を受け，遅れが小さくなる。A は書き込みに余裕があるのに主因（共有の読み取り）を直接解かない。B は遅れを減らさない。C の SQS は同じメッセージを5つに配れない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0224",
+    "answer": ["A", "C"],
+    "confidence": "high",
+    "reasoning": "Firehose の配信先に OpenSearch Service を指定すれば数分以内にインデックスに入り全文検索でき，ドメインに付く OpenSearch Dashboards でエラー件数の推移のグラフを作れる。B は S3 のタグではログの中身の全文検索はできない。D は可視化ツールの管理が必要。E はドメインの CPU 使用率で，ログのエラー件数ではない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0225",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "Kafka のクライアントのまま，ブローカーの台数・大きさ・ストレージの調整をせずに量の変動に対応できるのは MSK Serverless（接続は IAM のアクセス制御）。A は容量を決める手間がある。B はコードの書き換えが必要。C は Kafka の運用を自分で行う。",
+    "concerns": []
+  }
+]

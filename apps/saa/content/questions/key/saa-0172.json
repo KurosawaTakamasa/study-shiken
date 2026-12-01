@@ -1,0 +1,75 @@
+{
+  "id": "saa-0172",
+  "answer": [
+    "A"
+  ],
+  "explanation": "音声を文字にするのは Amazon Transcribe，文章が肯定的・否定的・中立・混在のどれかを判定するのは Amazon Comprehend の感情分析です。どちらも日本語に対応した学習済みのマネージドサービスで，API を呼ぶだけで使えるので，モデルを作る必要がありません。Polly は文字を音声にするサービスで向きが逆です。SageMaker AI で自分でモデルを作るのは，専門家がいない会社には手間が大きすぎます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**音声 → 文字** は Transcribe，**文章 → 感情** は Comprehend。学習済みの AI サービスを **つなぐ** と，モデルを作らずに実現できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Transcribe ＋ Comprehend）",
+          "◯",
+          "文字起こしと感情分析を，どちらもモデルを作らずに行えます。"
+        ],
+        [
+          "B（Polly ＋ Comprehend）",
+          "×",
+          "Polly は文字を音声にするサービスで，音声を文字にはできません。"
+        ],
+        [
+          "C（Transcribe ＋ Translate）",
+          "×",
+          "翻訳するだけで，肯定的か否定的かの判定ができません。"
+        ],
+        [
+          "D（SageMaker AI で学習）",
+          "×",
+          "モデルを作って学習させるので，要件と手間の条件に合いません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "通話の感情分析 → Transcribe（音声→文字）＋ Comprehend（感情）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Transcribe で文字にし Comprehend で感情を判定すれば，モデルを作らずに済むので正しい。"
+    ],
+    [
+      "B",
+      "Polly は文字を音声にするサービスで，音声を文字にはできない。"
+    ],
+    [
+      "C",
+      "Translate は翻訳するだけで，感情の判定はできない。"
+    ],
+    [
+      "D",
+      "自分でモデルを作って学習させるので，要件に合わず手間も大きい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html",
+      "https://docs.aws.amazon.com/transcribe/latest/dg/supported-languages.html",
+      "https://docs.aws.amazon.com/comprehend/latest/dg/how-sentiment.html",
+      "https://docs.aws.amazon.com/comprehend/latest/dg/supported-languages.html",
+      "https://docs.aws.amazon.com/polly/latest/dg/what-is.html"
+    ]
+  }
+}

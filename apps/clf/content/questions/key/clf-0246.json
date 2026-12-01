@@ -33,7 +33,7 @@
           "ストリーミングデータをリアルタイムに取り込むサービスで，S3 のファイルに SQL を実行するものではない。"
         ],
         [
-          "D（Amazon Quick Sight）",
+          "D（AWS Quick Sight）",
           "×",
           "グラフやダッシュボードでデータを見える化する BI サービスで，S3 のデータに SQL を実行するサービスではない。"
         ]
@@ -59,13 +59,14 @@
     ],
     [
       "D",
-      "グラフやダッシュボードでデータを見える化する BI サービスで，S3 のデータに SQL を実行するサービスではない。"
+      "グラフやダッシュボードでデータを見える化する BI サービスで，S3 のデータに SQL を実行するサービスではない。試験ガイドでは Amazon Quick Sight の名前で出てくる。"
     ]
   ],
   "factCheck": {
     "checkedOn": "2026-12-01",
     "sources": [
-      "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+      "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
+      "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/"
     ]
   }
 }

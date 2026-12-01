@@ -1,0 +1,91 @@
+{
+  "id": "saa-0224",
+  "answer": [
+    "A",
+    "C"
+  ],
+  "explanation": "Amazon Data Firehose は配信先に Amazon OpenSearch Service のドメインを指定でき，届いたログをインデックスに入れるので，数分以内にキーワードで全文検索できます。OpenSearch Service のドメインには OpenSearch Dashboards が用意されているので，自分で可視化のツールを入れなくても，検索の画面やエラーの件数の推移のグラフを作れます。S3 のオブジェクトのタグではログの中身を全文検索できません。EC2 に可視化のツールを入れる方法は動きますが，管理の手間がかかります。CloudWatch のダッシュボードでドメインの CPU 使用率を見ても，ログの中身の検索にはなりません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Firehose の配信先に **OpenSearch Service** を指定するとログが検索できる形（インデックス）で入り，ドメインに付いている **OpenSearch Dashboards** でグラフの画面を作れます。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "EC2 のアプリケーション（ログ）",
+        "Amazon Data Firehose",
+        "OpenSearch Service（全文検索）",
+        "OpenSearch Dashboards（グラフ）"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Firehose → OpenSearch Service）",
+          "◯",
+          "ログがインデックスに入り，数分以内にキーワードで全文検索できます。"
+        ],
+        [
+          "B（Firehose → S3 のタグで検索）",
+          "×",
+          "オブジェクトのタグはログの中身ではないので，全文検索になりません。"
+        ],
+        [
+          "C（OpenSearch Dashboards）",
+          "◯",
+          "ドメインに付いているので，ツールを入れずに検索とグラフの画面を作れます。"
+        ],
+        [
+          "D（EC2 に可視化のツール）",
+          "×",
+          "動きますが，ツールを入れて管理する手間がかかります。"
+        ],
+        [
+          "E（CloudWatch で CPU 使用率）",
+          "×",
+          "ドメインの性能の指標を見るだけで，ログの中身の検索や件数の推移にはなりません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「流れてくるログを全文検索・グラフで見る」→ Firehose → OpenSearch Service ＋ OpenSearch Dashboards。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ログが OpenSearch Service のインデックスに入り，全文検索できる。"
+    ],
+    [
+      "B",
+      "タグはログの中身ではないので，キーワードで全文検索できない。"
+    ],
+    [
+      "C",
+      "ドメインに付いている OpenSearch Dashboards で，ツールを入れずにグラフを作れる。"
+    ],
+    [
+      "D",
+      "動くが，可視化のツールを自分で入れて管理する手間がかかる。"
+    ],
+    [
+      "E",
+      "ドメインの CPU 使用率はログの中身ではなく，検索やエラーの件数の推移にならない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/help-panel/firehose/latest/console/kdf-delivery-stream-opensearch-destination-settings.html",
+      "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/dashboards.html"
+    ]
+  }
+}

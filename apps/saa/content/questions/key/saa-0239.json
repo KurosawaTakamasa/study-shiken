@@ -1,0 +1,80 @@
+{
+  "id": "saa-0239",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS Application Migration Service は，物理・仮想・ほかのクラウドのサーバーを，OS やアプリケーションを含めて丸ごと AWS に複製し，EC2 インスタンスとして起動するリホスト（そのまま移す）のサービスです。アプリケーションの作り直しや再インストールが要らないので，移行の作業の手間を最小にできます。AWS DMS はデータベースのデータを移すサービスで，サーバーそのものは移せません。なお，AWS の今の文書では，このサービスは AWS Transform MGN という名前でも書かれています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "サーバーを **OS やミドルウェアごとそのまま（リホスト）** AWS に移すときは **AWS Application Migration Service** を使います。サーバーのディスクを丸ごと複製し，EC2 インスタンスとして起動します。"
+    },
+    {
+      "t": "p",
+      "text": "**AWS DMS** はデータベースの **データ** を移すサービス，**DataSync** は **ファイル** を移すサービスです。どちらもサーバーそのものは移せず，アプリケーションを作り直す手間がかかります。なお，Application Migration Service は2026年6月に AWS Transform MGN という名前に変わったと発表されています。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Application Migration Service）",
+          "◯",
+          "サーバーを丸ごと複製して EC2 で起動するので，作り直しが要りません。"
+        ],
+        [
+          "B（DMS）",
+          "×",
+          "データベースのデータは移せますが，アプリケーションの作り直しが必要です。"
+        ],
+        [
+          "C（DataSync）",
+          "×",
+          "ファイルは移せますが，OS やミドルウェアを含むサーバーとしては移せません。"
+        ],
+        [
+          "D（Transfer Family）",
+          "×",
+          "ファイルを受け取る口で，サーバーの移行には向かず，手作業が多くなります。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「サーバーをそのまま EC2 へ」→ Application Migration Service。「DB のデータを移す」→ DMS。「ファイルを移す」→ DataSync。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "サーバーを丸ごと複製して EC2 で起動するので，作り直しや再インストールが要らない。"
+    ],
+    [
+      "B",
+      "DB のデータは移せるが，アプリケーションを作り直す手間がかかる。"
+    ],
+    [
+      "C",
+      "ファイルは移せるが，OS やミドルウェアを含むサーバーとしては移せない。"
+    ],
+    [
+      "D",
+      "ファイルを受け取る口で，サーバーの移行には手作業が多くなる。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0243"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://aws.amazon.com/blogs/aws/how-to-use-the-new-aws-application-migration-service-for-lift-and-shift-migrations/",
+      "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-transform-mgn-rebrand/",
+      "https://docs.aws.amazon.com/help-panel/dms/latest/console/hp-dms-classic-migration-type.html"
+    ]
+  }
+}

@@ -5,7 +5,7 @@
       "B"
     ],
     "confidence": "high",
-    "reasoning": "「S3 のデータを読み込まずにそのまま標準 SQL」「サーバーの用意や管理はしない」はサーバーレスの対話型クエリの Athena（B）。A の RDS はデータを読み込む必要がありインスタンスも残る。C はストリーミングの取り込み。D は可視化（BI）で、SQL で S3 を直接調べるサービスではない。",
+    "reasoning": "S3 のデータをロードせずに標準 SQL で直接クエリでき，サーバーレスなのは Amazon Athena。A の RDS はデータの読み込みと DB インスタンスが要る。C の Kinesis Data Streams はストリーミングの取り込み。D の Quick Sight は可視化（BI）で，SQL でログを調べる主役ではない。",
     "concerns": []
   },
   {
@@ -23,7 +23,7 @@
       "A"
     ],
     "confidence": "high",
-    "reasoning": "Hadoop・Spark をマネージドなクラスターで動かすのは EMR（A）。B はデータウェアハウス、C は BI、D はストリーミングの取り込みで、Hadoop・Spark の実行環境ではない。",
+    "reasoning": "Hadoop・Spark をマネージドなクラスターで動かすのは Amazon EMR。B の Redshift はデータウェアハウス，C の Quick Sight は BI，D の Kinesis Data Streams はストリーミングの取り込み。",
     "concerns": []
   },
   {
@@ -32,7 +32,7 @@
       "D"
     ],
     "confidence": "high",
-    "reasoning": "クローラーで列名・型を調べて Data Catalog に登録し、サーバーレスの ETL ジョブも実行できるのは Glue（D）。A の Athena はクエリで、カタログは Glue のものを使う側。B の EMR はクラスターの管理が残り、カタログの自動登録が主目的ではない。C は可視化。",
+    "reasoning": "クローラーで列名や型を自動で調べてデータカタログに登録し，サーバーレスで ETL ジョブを実行できるのは AWS Glue。A の Athena はクエリ（カタログは Glue のものを使う側），B の EMR はクラスターを使うビッグデータ処理でサーバーの管理が残りやすく，カタログの自動作成の役ではない。C の Quick Sight は可視化。",
     "concerns": []
   },
   {
@@ -41,7 +41,7 @@
       "B"
     ],
     "confidence": "high",
-    "reasoning": "多数の利用者からのクリックストリームを絶え間なく受け取り、リアルタイムに処理するアプリへ渡すのは Kinesis Data Streams（B）。A は S3 への SQL、C はデータウェアハウス、D は可視化で、取り込みのサービスではない。",
+    "reasoning": "多数の送り手からのクリックストリームをリアルタイムに取り込み，処理するアプリケーションへ渡すのは Amazon Kinesis Data Streams。A の Athena は保存済みのデータへのクエリ，C の Redshift はデータウェアハウス，D の Quick Sight は可視化。",
     "concerns": []
   },
   {
@@ -50,7 +50,7 @@
       "A"
     ],
     "confidence": "high",
-    "reasoning": "グラフやダッシュボードをブラウザで見せる、BI サーバーを管理しない、はマネージドの BI の Quick Sight（A）。B はクエリ、C は ETL・カタログ、D はストリーミングの取り込みで、ダッシュボードは作れない。",
+    "reasoning": "ブラウザで見られるダッシュボードやグラフを，BI サーバーを管理せずに作れるのは AWS Quick Sight（試験ガイドでは Amazon Quick Sight）。B の Athena は SQL のクエリ，C の Glue は ETL・カタログ，D の Kinesis Data Streams はストリーミングの取り込みで，いずれも可視化の道具ではない。",
     "concerns": []
   },
   {

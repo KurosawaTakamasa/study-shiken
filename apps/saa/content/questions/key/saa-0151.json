@@ -1,0 +1,82 @@
+{
+  "id": "saa-0151",
+  "answer": [
+    "B"
+  ],
+  "explanation": "RPO 24時間・RTO 8時間と目標がゆるく，費用を最も抑えたいので，4つの戦略のうち最も安いバックアップと復元が合います。AMI と RDS のスナップショットを毎日別のリージョンへコピーすれば，失うデータは最大で1日分です。障害時は CloudFormation のテンプレート（コードで書いたインフラ）で環境をまちがいなく作り直し，スナップショットからデータを復元します。ふだん別のリージョンで動かすのはバックアップの保管だけなので，費用が最も低くなります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "目標が **RPO 24時間・RTO 8時間** とゆるいときは，最も安い **バックアップと復元** の戦略で足ります。AMI と RDS のスナップショットを毎日別のリージョンへコピーすれば，失うデータは最大で1日分です。"
+    },
+    {
+      "t": "p",
+      "text": "障害時は **CloudFormation のテンプレート** で VPC や EC2 などの環境を作り直し，スナップショットから RDS を復元します。インフラをコードで書いておくと，手作業より速く，まちがいなく作り直せるので RTO を守りやすくなります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ウォームスタンバイ）",
+          "×",
+          "要件は満たしますが，別のリージョンで EC2 と DB を常に動かすので，この目標には費用がかかりすぎます。"
+        ],
+        [
+          "B（バックアップと復元＋CloudFormation）",
+          "◯",
+          "ふだんはバックアップの保管の費用だけで，RPO 24時間・RTO 8時間を満たせます。"
+        ],
+        [
+          "C（パイロットライト）",
+          "×",
+          "要件は満たしますが，リードレプリカを常に動かす費用がかかり，最も安くはありません。"
+        ],
+        [
+          "D（マルチ AZ）",
+          "×",
+          "AZ の障害には備えられますが，1つのリージョンの中なのでリージョンの障害には備えられません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "RPO・RTO が数時間〜1日でよく「費用を最も抑える」→ バックアップを別のリージョンへコピー＋IaC（CloudFormation）で作り直す。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "要件は満たすが，別のリージョンで EC2 と DB を常に動かすので費用が高い。"
+    ],
+    [
+      "B",
+      "ふだんはバックアップの保管の費用だけで，RPO 24時間と RTO 8時間を満たせる。"
+    ],
+    [
+      "C",
+      "要件は満たすが，リードレプリカを常に動かす分だけ費用が高い。"
+    ],
+    [
+      "D",
+      "1つのリージョンの中なので，リージョンの障害には備えられない。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0152",
+    "saa-0155"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+      "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html",
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/CopyingAMIs.html",
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CopySnapshot.html"
+    ]
+  }
+}

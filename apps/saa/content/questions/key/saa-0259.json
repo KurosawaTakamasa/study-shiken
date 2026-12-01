@@ -1,0 +1,76 @@
+{
+  "id": "saa-0259",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Dedicated Hosts は，1つの顧客だけが使う物理サーバーを割り当てるもので，ソケット・コア・ホストの ID が見え，インスタンスをどのホストに置くかを制御できます。インスタンスとホストを結び付け，同じ物理サーバーに続けて配置することもできます。そのため，ソケットやコアの数で数えるライセンスを持ち込む用途に合います。Dedicated Instances も専有のハードウェアで動きますが，ソケットやコアは見えず，配置するホストも選べません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Dedicated Hosts** は物理サーバーの **ソケット・コア・ホスト ID が見え**，配置も制御できます。**Dedicated Instances** は専有のハードウェアで動くだけで，それらは見えません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（共有のテナンシー＋Savings Plans）",
+          "×",
+          "物理サーバーを専有せず，ソケットやコアの数も確認できません。"
+        ],
+        [
+          "B（Dedicated Instances）",
+          "×",
+          "専有のハードウェアで動きますが，ソケットやコアは見えず，配置するホストも選べません。"
+        ],
+        [
+          "C（Dedicated Hosts）",
+          "◯",
+          "ソケットとコアが見え，同じ物理サーバーに続けて配置できます。"
+        ],
+        [
+          "D（オンデマンドキャパシティ予約）",
+          "×",
+          "容量を確保するしくみで，物理サーバーの情報は見えません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ソケット・コア単位のライセンスを持ち込む → Dedicated Hosts。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "物理サーバーを専有せず，ソケットやコアの数も確認できない。"
+    ],
+    [
+      "B",
+      "専有のハードウェアで動くが，ソケットやコアは見えず，ホストも選べない。"
+    ],
+    [
+      "C",
+      "ソケットとコアが見え，同じ物理サーバーに続けて配置できる。"
+    ],
+    [
+      "D",
+      "容量を確保するしくみで，ライセンスの要件とは関係がない。"
+    ]
+  ],
+  "overlapWith": [
+    "saa-0263"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://aws.amazon.com/ec2/dedicated-hosts/",
+      "https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/byol-ded-hosts.html",
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html"
+    ]
+  }
+}

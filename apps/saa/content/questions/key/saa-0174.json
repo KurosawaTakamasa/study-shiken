@@ -1,0 +1,74 @@
+{
+  "id": "saa-0174",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS X-Ray は，1つのリクエストがサービスの間をどう通ったかをトレースとして記録し，区間（セグメント）ごとの時間やエラーを表示します。API Gateway の REST API はステージで，Lambda は関数の設定で X-Ray のトレースを有効にできます。トレースマップでは，サービスのつながりと，時間のかかっている接続やエラーの多いサービスを一目で確かめられます。関数の中からほかのサービスを呼ぶ部分まで細かく見るには，コードへの計装（今は OpenTelemetry が推奨）を足します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**分散したサービスのどこが遅いか** → **X-Ray のトレース**（1つのリクエストの区間ごとの時間）と **トレースマップ**（サービスのつながりと遅い接続）。以前の「サービスマップ」は，今はトレースマップとして CloudWatch のコンソールにまとまっています。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（X-Ray のトレース）",
+          "◯",
+          "リクエストごとに区間の時間が記録され，遅い区間を特定できます。"
+        ],
+        [
+          "B（CloudTrail）",
+          "×",
+          "API の呼び出しの記録（誰がいつ何をしたか）で，リクエストの区間ごとの処理時間は分かりません。"
+        ],
+        [
+          "C（VPC フローログ）",
+          "×",
+          "ネットワークの通信の記録で，リクエストをつないで区間の処理時間を見る用途ではありません。"
+        ],
+        [
+          "D（メモリを増やす）",
+          "×",
+          "原因を特定せずに対策しており，どの区間が遅いかは分かりません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "どこで遅れているか（分散トレース） → X-Ray。誰がいつ API を呼んだか → CloudTrail。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "X-Ray のトレースで区間ごとの時間を見て，遅い所を特定できるので正しい。"
+    ],
+    [
+      "B",
+      "CloudTrail は API の呼び出しの記録で，区間ごとの処理時間は分からない。"
+    ],
+    [
+      "C",
+      "VPC フローログは通信の記録で，リクエストの区間ごとの処理時間は分からない。"
+    ],
+    [
+      "D",
+      "原因を調べずに対策しており，遅い区間の特定にならない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-servicemap.html",
+      "https://docs.aws.amazon.com/xray/latest/devguide/xray-services-apigateway.html",
+      "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html",
+      "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html"
+    ]
+  }
+}

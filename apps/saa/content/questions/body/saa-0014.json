@@ -1,0 +1,16 @@
+{
+  "id": "saa-0014",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "Lambda 関数のリソースベースのポリシーで EventBridge からの呼び出しを許可する（実行ロールとの区別）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，EC2 インスタンスが停止したときに担当者へ知らせるため，AWS CLI で Amazon EventBridge のルールを作り，通知用の AWS Lambda 関数をターゲットにした。ところが，ルールはイベントに一致しているのに，関数が一度も呼び出されない。関数の実行ロールには，通知に使う Amazon SNS への発行の権限だけがある。最小権限で，このルールから関数を呼び出せるようにするにはどうすればよいか。",
+  "choices": [
+    "関数の実行ロールに lambda:InvokeFunction を追加し，Resource にその関数の ARN を指定する。",
+    "関数のリソースベースのポリシーで，Principal を * にして lambda:InvokeFunction を許可する。",
+    "関数の実行ロールの信頼ポリシーに，Principal として events.amazonaws.com を追加する。",
+    "関数のリソースベースのポリシーで，events.amazonaws.com にこのルールの ARN からの呼び出しを許可する。"
+  ],
+  "answerCount": 1
+}

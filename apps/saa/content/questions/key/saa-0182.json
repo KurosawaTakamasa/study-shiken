@@ -1,0 +1,82 @@
+{
+  "id": "saa-0182",
+  "answer": [
+    "B"
+  ],
+  "explanation": "FSx for Lustre は，HPC のような並列の計算に向く高性能なファイルシステムです。S3 のバケットやプレフィックスとデータリポジトリの関連付け（DRA）でつなぐと，S3 のオブジェクトがファイルとして見え，自動のインポートとエクスポートで変更を S3 との間で反映できます。そのため，手作業のコピーなしで S3 のデータを高いスループットで使い，結果も S3 に戻せます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**FSx for Lustre** は並列の計算（HPC・機械学習）向けの高速なファイルシステムです。**データリポジトリの関連付け** で S3 とつなぐと，S3 のオブジェクトをファイルとして読み，書いたファイルを S3 へ自動でエクスポートできます。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "S3（元のデータ）",
+        "FSx for Lustre（自動インポート）",
+        "数百台の計算",
+        "S3（自動エクスポート）"
+      ],
+      "caption": "S3 と FSx for Lustre の連携"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（EFS ＋ DataSync）",
+          "×",
+          "毎回のコピーの手間がかかり，並列の計算向けの性能も FSx for Lustre に及びません。"
+        ],
+        [
+          "B（FSx for Lustre ＋ S3 の関連付け）",
+          "◯",
+          "コピーなしで S3 のデータを高速なファイルとして使い，結果も S3 へ戻せます。"
+        ],
+        [
+          "C（FSx for Windows File Server）",
+          "×",
+          "Windows の SMB の共有向けで，Linux の HPC や S3 との連携の役割ではありません。"
+        ],
+        [
+          "D（台ごとに取り込む）",
+          "×",
+          "数百台それぞれでデータを出し入れする手間がかかり，要件に合いません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「HPC・並列の計算」＋「S3 のデータをファイルとして」→ FSx for Lustre と S3 の連携。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "毎回のコピーの手間がかかり，並列の計算向けの性能も劣る。"
+    ],
+    [
+      "B",
+      "S3 とつないでコピーなしで高速に読み書きし，結果も S3 へ戻せる。"
+    ],
+    [
+      "C",
+      "Windows の SMB の共有向けで，HPC と S3 の連携の役割ではない。"
+    ],
+    [
+      "D",
+      "数百台それぞれでデータを出し入れする手間がかかる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/fsx/latest/LustreGuide/create-dra-linked-data-repo.html",
+      "https://docs.aws.amazon.com/efs/latest/ug/performance.html"
+    ]
+  }
+}

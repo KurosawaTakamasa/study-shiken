@@ -1,0 +1,12 @@
+[
+  {"id":"saa-0236","answer":["D"],"confidence":"high","reasoning":"iSCSI のまま，本体を AWS に置き，よく読むデータだけを手元にキャッシュするのはキャッシュ型の Volume Gateway。A は NFS に変わる。B はテープでブロックストレージの代わりにならない。C の保管型は本体を手元に置くので手元のディスクが減らない。","concerns":[]},
+  {"id":"saa-0237","answer":["D"],"confidence":"high","reasoning":"NFS の NAS から S3 へ，差分転送・整合性の確認・スケジュール実行を自前のスクリプトなしでできるのは DataSync。A はスクリプトが残り差分・検証も自前。B の Firehose はストリームのレコード用でファイルの同期ではない。C は EC2 と cron の運用が残る。","concerns":[]},
+  {"id":"saa-0238","answer":["D"],"confidence":"high","reasoning":"移行中の変更も反映し，停止時間を最小にするにはフルロード＋CDC。A は移行中の注文が失われるか停止が長い。B は既存データが移らない。C の SCT はスキーマ変換だけでデータを移さない（MySQL 同士なら不要）。","concerns":[]},
+  {"id":"saa-0239","answer":["A"],"confidence":"high","reasoning":"OS・ミドルウェアごとサーバーを丸ごと EC2 に移すリホストは Application Migration Service。B はアプリの作り直しが要る。C・D はファイルの転送だけで再構築の手間が大きい。","concerns":[]},
+  {"id":"saa-0240","answer":["A"],"confidence":"high","reasoning":"DataSync は差分転送ができ，タスクに帯域の上限を設定できるので，共用の Direct Connect の業務通信を妨げない。B は上限なしで業務通信を圧迫する。C はスクリプトの運用と差分の管理が自前。D はインターネット経由で要件に反する。","concerns":[]},
+  {"id":"saa-0241","answer":["B"],"confidence":"high","reasoning":"バックアップソフトとジョブを変えずにテープを置き換えるのは Tape Gateway（VTL）。取り出した（アーカイブした）テープは S3 Glacier Deep Archive に置け，ほとんど復元しない7年保管で最も安い。C はライブラリ内（S3 標準）に置き続けるので割高。A・D は保存先の形が変わり，ジョブの設定を変える必要がある。","concerns":[]},
+  {"id":"saa-0242","answer":["B"],"confidence":"high","reasoning":"NFS のまま S3 にオブジェクトとして保存し，最近使ったファイルを手元でキャッシュするのは S3 File Gateway。A は iSCSI でアプリの接続方法が変わり，S3 のオブジェクトとして見えない。C は手元の容量不足が解消しない。D の EFS は S3 のオブジェクトにならず，手元のキャッシュもない。","concerns":[]},
+  {"id":"saa-0243","answer":["C"],"confidence":"high","reasoning":"Application Migration Service の継続的な複製で切り替え時の差分を小さくし，テストの起動で事前に動作を確かめてから切り替える。B は要件の『事前に確かめる』を満たさない。A は停止時間が長く手作業。D は DB のデータだけでサーバー丸ごとの移行にならない。","concerns":[]},
+  {"id":"saa-0244","answer":["A","E"],"confidence":"high","reasoning":"SMB と既存の自己管理 AD での権限管理は FSx for Windows File Server を既存 AD に参加させる（A）。インターネットを通さず安定した帯域は Direct Connect（E）。B の EFS は NFS で Windows の SMB 共有にならない。C はインターネット経由。D は SFTP でファイル共有にならない。","concerns":[]},
+  {"id":"saa-0245","answer":["C"],"confidence":"high","reasoning":"DataSync は HDFS を転送元の場所として扱え，S3 へスクリプトなしで移せる。EMR は S3（EMRFS）を直接読む。A はスクリプトが要る。B の DMS はデータベースの移行用で HDFS を扱わない。D は EFS を移行先にすると EMR の標準的な構成から外れ，S3 に移すという方針にも合わない。","concerns":[]}
+]

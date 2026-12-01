@@ -1,0 +1,81 @@
+{
+  "id": "saa-0222",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon Data Firehose のデータ変換を有効にすると，Firehose が受け取ったレコードをまとめて Lambda 関数に渡し，関数が返した書き換え後のレコードを配信先に届けます。伏せ字にする処理や項目の名前をそろえる処理を関数に書けば，S3 に保存する前にレコードを変えられます。今の Firehose の流れはそのままで，サーバーも増えません。S3 に保存したあとに書き換える方法では，伏せ字にする前のカード番号がいったん保存されてしまいます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Firehose の **データ変換** は，配信の途中で **Lambda 関数** を呼び出してレコードを書き換えるしくみです。保存する **前に** 形を変えられます。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "POS 端末（売上のレコード）",
+        "Amazon Data Firehose",
+        "Lambda 関数（伏せ字・項目の名前）",
+        "Amazon S3"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（S3 のあとで書き換え）",
+          "×",
+          "伏せ字にする前のカード番号がいったん S3 に保存されるので，要件に合いません。"
+        ],
+        [
+          "B（Kinesis Data Streams ＋ EC2）",
+          "×",
+          "動きますが，EC2 を増やし，配信の流れも大きく変わるので手間がかかります。"
+        ],
+        [
+          "C（Firehose のデータ変換（Lambda））",
+          "◯",
+          "今の流れのまま，保存する前に Lambda 関数でレコードを書き換えられます。"
+        ],
+        [
+          "D（形式の変換（Glue））",
+          "×",
+          "形式の変換は JSON を Parquet などに変えるだけで，値を伏せ字にする機能はありません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「Firehose で配信する前にレコードを変える」→ Firehose のデータ変換 ＋ Lambda 関数。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "保存したあとに書き換えるので，伏せ字にする前のデータが S3 に残ってしまう。"
+    ],
+    [
+      "B",
+      "サーバーが増え，配信の流れも大きく変わるので手間がかかる。"
+    ],
+    [
+      "C",
+      "Firehose が Lambda 関数を呼び出し，保存する前にレコードを書き換えられる。"
+    ],
+    [
+      "D",
+      "形式の変換は列指向の形式に変えるだけで，値を伏せ字にすることはできない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/firehose/latest/dev/data-transformation.html",
+      "https://docs.aws.amazon.com/firehose/latest/dev/record-format-conversion.html"
+    ]
+  }
+}

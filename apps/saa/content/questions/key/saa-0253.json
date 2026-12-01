@@ -1,0 +1,79 @@
+{
+  "id": "saa-0253",
+  "answer": [
+    "D"
+  ],
+  "explanation": "バージョニングを有効にしたバケットでは，ライフサイクルのルールの NoncurrentVersionExpiration で，古く（最新でなく）なってから指定の日数を過ぎたバージョンを完全に削除できます。AbortIncompleteMultipartUpload では，開始から指定の日数のうちに完了しないマルチパートアップロードを中止し，残った部品を削除できます。公式は，費用を下げるために AbortIncompleteMultipartUpload のルールを設定することを勧めています。どちらもルールを1度作れば S3 が自動で行うので，運用の手間が最も少なくなります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "費用が増える原因は **古いバージョン** と **未完了のマルチパートアップロードの部品** の2つです。どちらも **ライフサイクルのルール** で自動で消せます。"
+    },
+    {
+      "t": "code",
+      "lang": "json",
+      "caption": "ルールの例（必要な部分だけ）",
+      "text": "{\n  \"NoncurrentVersionExpiration\": { \"NoncurrentDays\": 30 },\n  \"AbortIncompleteMultipartUpload\": { \"DaysAfterInitiation\": 7 }\n}"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（現在のバージョンを失効）",
+          "×",
+          "現在のバージョンを失効させると，使っている設計図に削除マーカーが付き，古いバージョンは消えずに残ります。"
+        ],
+        [
+          "B（古いバージョンを Deep Archive へ）",
+          "×",
+          "古いバージョンの保存は続き，未完了の部品の料金も残るので，要件の一部しか満たしません。"
+        ],
+        [
+          "C（Lambda で削除）",
+          "×",
+          "動きますが，関数の作成と保守が必要になり，運用の手間を最小にする要件に合いません。"
+        ],
+        [
+          "D（古いバージョンの失効＋アップロードの中止）",
+          "◯",
+          "古いバージョンの失効と，未完了のマルチパートアップロードの中止を，どちらもライフサイクルのルールで自動で行えます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "現在のバージョンの失効（Expiration）は，バージョニングが有効なバケットでは削除マーカーを付けるだけ。古いバージョンを消すのは NoncurrentVersionExpiration。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "現在のバージョンを失効させると，使っている設計図に削除マーカーが付き，古いバージョンは消えずに残ります。"
+    ],
+    [
+      "B",
+      "古いバージョンの保存は続き，未完了の部品の料金も残るので，要件の一部しか満たしません。"
+    ],
+    [
+      "C",
+      "動きますが，関数の作成と保守が必要になり，運用の手間を最小にする要件に合いません。"
+    ],
+    [
+      "D",
+      "古いバージョンの失効と，未完了のマルチパートアップロードの中止を，どちらもライフサイクルのルールで自動で行えます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html"
+    ]
+  }
+}

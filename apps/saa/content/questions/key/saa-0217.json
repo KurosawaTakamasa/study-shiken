@@ -1,0 +1,78 @@
+{
+  "id": "saa-0217",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon MSK（Managed Streaming for Apache Kafka）は，Apache Kafka のクラスターを AWS が用意し，壊れたノードの入れ替えなどを管理するサービスです。Kafka の API をそのまま使えるので，アプリケーションは接続先を変えるだけで使い続けられます。Kinesis Data Streams や SQS はしくみも API も Kafka と違うため，アプリケーションの書き換えが必要です。EC2 に自分で Kafka を入れると，保守の手間は減りません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Amazon MSK** は Apache Kafka をそのまま動かすマネージドのサービスです。Kafka の API とツールが使えるので，既存のアプリケーションは **接続先を変えるだけ** で移せます。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "Kafka のクライアントのアプリケーション",
+        "Amazon MSK のブローカー（AWS が管理）"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon MSK）",
+          "◯",
+          "Kafka の API がそのまま使え，クラスターの管理を AWS に任せられます。"
+        ],
+        [
+          "B（Kinesis Data Streams）",
+          "×",
+          "動きはしますが，Kafka とは API が違うので，アプリケーションを書き換える必要があります。"
+        ],
+        [
+          "C（SQS の FIFO キュー）",
+          "×",
+          "SQS は Kafka のトピックとしくみが違い，アプリケーションを大きく書き換える必要があります。"
+        ],
+        [
+          "D（EC2 に自分で Kafka）",
+          "×",
+          "コードは変えずに済みますが，パッチ適用や台数の調整を自社で行うので保守の手間が減りません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「既存の Kafka のアプリをそのまま」→ Amazon MSK。Kinesis に移すとアプリの書き換えが要る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Kafka の API をそのまま使え，クラスターの運用は AWS が管理する。"
+    ],
+    [
+      "B",
+      "Kafka と API が違うため，アプリケーションの書き換えが必要になる。"
+    ],
+    [
+      "C",
+      "SQS は Kafka とはしくみが違い，アプリケーションを大きく書き換える必要がある。"
+    ],
+    [
+      "D",
+      "コードは変えずに済むが，ブローカーの保守を自社で続けるので手間が減らない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/whitepapers/latest/big-data-analytics-options/amazon-msk.html"
+    ]
+  }
+}

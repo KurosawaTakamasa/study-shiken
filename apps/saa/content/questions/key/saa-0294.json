@@ -1,0 +1,74 @@
+{
+  "id": "saa-0294",
+  "answer": [
+    "A"
+  ],
+  "explanation": "パブリックの IP アドレス（Elastic IP アドレス）を宛先にすると，プライベートサブネットからの通信は NAT ゲートウェイを通っていったん VPC の外へ出るため，NAT ゲートウェイのデータ処理の料金がかかります。同じ VPC の中にあるサーバーなら，プライベート IP アドレスを宛先にすれば，VPC の中のローカルの経路で直接届き，NAT ゲートウェイを通りません。さらに呼び出し元と同じ AZ に置けば，データ転送の料金もかかりません。設定の変更だけですみ，新しいリソースも要りません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "同じ VPC の相手を **パブリック IP で呼ぶ** と，通信が **NAT ゲートウェイ** を通って外へ出てしまい，データ処理の料金がかかります。**プライベート IP** で呼べば VPC の中の経路で届きます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（プライベート IP で呼ぶ）",
+          "◯",
+          "VPC の中の経路で届き，NAT ゲートウェイのデータ処理の料金がかかりません。"
+        ],
+        [
+          "B（AZ ごとに NAT ゲートウェイ）",
+          "×",
+          "AZ 間の転送料は減っても，データ処理の料金は残り，時間単位の料金が増えます。"
+        ],
+        [
+          "C（ゲートウェイ型エンドポイント）",
+          "×",
+          "ゲートウェイ型は S3 と DynamoDB のためのもので，自社の API には使えません。"
+        ],
+        [
+          "D（インターネット向け ALB）",
+          "×",
+          "パブリックの宛先のままなので NAT を通り，ALB の料金も加わります。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "同じリージョン・同じ VPC の中の通信は，パブリック IP ではなくプライベート IP で行う（NAT や外への経路を通さない）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "VPC の中の経路で届き，NAT ゲートウェイのデータ処理の料金がかからない。"
+    ],
+    [
+      "B",
+      "データ処理の料金は残り，NAT ゲートウェイの時間単位の料金が増える。"
+    ],
+    [
+      "C",
+      "ゲートウェイ型は S3 と DynamoDB のためのもので，自社の API には使えない。"
+    ],
+    [
+      "D",
+      "パブリックの宛先のままなので NAT を通り，ALB の料金も加わる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html",
+      "https://aws.amazon.com/about-aws/global-infrastructure/global-network/faqs/",
+      "https://aws.amazon.com/blogs/architecture/overview-of-data-transfer-costs-for-common-architectures/",
+      "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "id": "saa-0205",
+  "answer": [
+    "D",
+    "E"
+  ],
+  "explanation": "Oracle から PostgreSQL のように DB のエンジンが変わる移行（異種間の移行）では，まずスキーマとコードを変換し，次にデータを移します。AWS DMS Schema Conversion は，Oracle のスキーマやストアドプロシージャを PostgreSQL の形に変換し，移行先に適用できます（手元に入れて使う AWS Schema Conversion Tool〔AWS SCT〕でも同じことができます）。データは AWS DMS の全件のロードと変更データキャプチャ（CDC）で移し，移行の間の変更も反映し続けられるので，業務を止める時間を切り替えの一瞬だけにできます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Oracle → PostgreSQL のように **エンジンが変わる移行**（異種間の移行）は，**① スキーマとコードの変換** と **② データの移行** の2段階で行います。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "DMS Schema Conversion（または AWS SCT）でスキーマ・コードを変換",
+        "AWS DMS で全件のロード",
+        "CDC で変更を反映し続ける",
+        "切り替え"
+      ],
+      "caption": "異種間の DB の移行の流れ"
+    },
+    {
+      "t": "p",
+      "text": "**DMS Schema Conversion** は DMS のコンソールから使えるスキーマの変換の機能です。手元に入れて使う **AWS SCT** でも同じ変換ができます。**CDC（変更データキャプチャ）** は，全件のロードのあとに元の DB の変更を読み取って移行先に反映し続けるしくみです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Application Migration Service）",
+          "×",
+          "サーバーを丸ごと複製するサービスで，Oracle のまま動き Aurora PostgreSQL にはなりません。"
+        ],
+        [
+          "B（DataSync で1回だけ）",
+          "×",
+          "1回だけの読み込みでは，移行の間の変更を反映し続けられません。"
+        ],
+        [
+          "C（RDS for Oracle）",
+          "×",
+          "移行先が Oracle のままで，Aurora PostgreSQL という要件を満たしません。"
+        ],
+        [
+          "D（DMS Schema Conversion）",
+          "◯",
+          "スキーマとストアドプロシージャを PostgreSQL の形に変換できます。"
+        ],
+        [
+          "E（DMS の全件のロード＋CDC）",
+          "◯",
+          "データを移し，切り替えまで変更を反映し続けられます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "異種間の DB の移行 → スキーマは DMS Schema Conversion（または AWS SCT），データは DMS（＋CDC で止めずに移す）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Application Migration Service はサーバーを丸ごと複製するので，DB は Oracle のままで Aurora PostgreSQL にならない。"
+    ],
+    [
+      "B",
+      "1回だけの読み込みでは，移行の間の変更を反映し続けられない。"
+    ],
+    [
+      "C",
+      "移行先が Oracle のままなので，Aurora PostgreSQL へ移すという要件を満たさない。"
+    ],
+    [
+      "D",
+      "DMS Schema Conversion でスキーマとストアドプロシージャを PostgreSQL の形に変換できる。"
+    ],
+    [
+      "E",
+      "DMS の全件のロードと CDC でデータを移し，切り替えまで変更を反映し続けられる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/dms/latest/sbs/schema-conversion-oracle-postgresql.html",
+      "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html",
+      "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Source.Oracle.ToPostgreSQL.html",
+      "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html"
+    ]
+  }
+}

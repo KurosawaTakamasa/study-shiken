@@ -1,0 +1,16 @@
+{
+  "id": "saa-0155",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "小さい規模で常時動かしておき，切り替え時に本番の規模へ広げる（ウォームスタンバイと Auto Scaling）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "あるチケット販売の会社は，ALB と EC2 の Auto Scaling グループ，Amazon Aurora で動くサイトを1つのリージョンで運用している。リージョンの障害でも RTO を数分以内にし，切り替えた直後から利用者の要求を処理できるようにしたい。ただし，DR 先で本番と同じ規模を常に動かす費用はかけられない。最もコスト効率よく要件を満たす方法はどれか。",
+  "choices": [
+    "DR 先に Aurora Global Database のセカンダリクラスターだけを置き，障害時に CloudFormation で ALB と EC2 を作る。",
+    "DR 先に本番と同じ台数の EC2 と ALB を常に動かし，Route 53 で2つのリージョンへ要求を振り分ける。",
+    "DR 先に少ない台数の EC2 と ALB と Aurora のセカンダリクラスターを動かし，切り替え時に Auto Scaling で台数を増やす。",
+    "AMI と Aurora のスナップショットを DR 先へ定期的にコピーし，障害時にそれらから環境を作り直す。"
+  ],
+  "answerCount": 1
+}

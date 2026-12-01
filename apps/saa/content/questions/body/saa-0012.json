@@ -1,0 +1,16 @@
+{
+  "id": "saa-0012",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "アクセス許可の境界（permissions boundary）で開発者が作るロールの権限の上限を決める",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある SaaS の会社は，開発者が AWS Lambda 関数の実行ロールを自分で作れるように，開発者に iam:CreateRole と iam:PutRolePolicy を許可したい。ただし，開発者が自分より強い権限を持つロールを作って権限を広げることは防ぎたい。管理者がロールを1つずつ確認する手間をかけずに，作られるロールの権限の上限を決める方法として最も適切なものはどれか。",
+  "choices": [
+    "開発者のポリシーに iam:CreateRole の Deny を加え，実行ロールの作成はすべて管理者に依頼させる。",
+    "作られたロールを AWS Config で毎日評価し，広すぎる権限のロールが見つかれば管理者が削除する。",
+    "上限のポリシーを用意し，iam:PermissionsBoundary の条件でそれを境界に付けたときだけ作成を許可する。",
+    "開発者が作るロールの信頼ポリシーで，Principal を lambda.amazonaws.com だけに限るよう決める。"
+  ],
+  "answerCount": 1
+}

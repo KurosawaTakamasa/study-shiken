@@ -1,0 +1,80 @@
+{
+  "id": "saa-0250",
+  "answer": [
+    "B"
+  ],
+  "explanation": "このルールは Filter の Prefix により logs/ のオブジェクトだけに当てはまります。Transitions と Expiration の Days は，どれもオブジェクトの作成からの日数です。そのため，作成から30日後に STANDARD_IA（S3 Standard-IA）へ，120日後に GLACIER（S3 Glacier Flexible Retrieval）へ移り，365日後に失効して削除されます。バージョニングが無効なので，失効したオブジェクトは完全に削除されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ライフサイクルのルールは，**Filter** で対象を絞り，**Transitions**（移行）と **Expiration**（失効）で何日後に何をするかを決めます。**Days は作成からの日数** です。"
+    },
+    {
+      "t": "code",
+      "lang": "text",
+      "caption": "読み方のまとめ（logs/ のオブジェクト）",
+      "text": "作成から 30日後  → S3 Standard-IA（STANDARD_IA）\n作成から120日後  → S3 Glacier Flexible Retrieval（GLACIER）\n作成から365日後  → 失効して削除（Expiration）"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（120日後に Deep Archive）",
+          "×",
+          "ストレージクラス GLACIER は S3 Glacier Flexible Retrieval を表します。S3 Glacier Deep Archive は DEEP_ARCHIVE です。"
+        ],
+        [
+          "B（30日・120日・365日）",
+          "◯",
+          "Days はどれも作成からの日数で，GLACIER は S3 Glacier Flexible Retrieval なので，正しい読み方です。"
+        ],
+        [
+          "C（作成から150日後）",
+          "×",
+          "Days は前の移行からの日数ではなく，作成からの日数です。120日後に移ります。"
+        ],
+        [
+          "D（バケット内のすべて）",
+          "×",
+          "Filter の Prefix が logs/ なので，ルールが当てはまるのは logs/ のオブジェクトだけです。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ストレージクラスの書き方：STANDARD_IA＝Standard-IA，ONEZONE_IA＝One Zone-IA，GLACIER_IR＝Glacier Instant Retrieval，GLACIER＝Glacier Flexible Retrieval，DEEP_ARCHIVE＝Glacier Deep Archive。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ストレージクラス GLACIER は S3 Glacier Flexible Retrieval を表します。S3 Glacier Deep Archive は DEEP_ARCHIVE です。"
+    ],
+    [
+      "B",
+      "Days はどれも作成からの日数で，GLACIER は S3 Glacier Flexible Retrieval なので，正しい読み方です。"
+    ],
+    [
+      "C",
+      "Days は前の移行からの日数ではなく，作成からの日数です。120日後に移ります。"
+    ],
+    [
+      "D",
+      "Filter の Prefix が logs/ なので，ルールが当てはまるのは logs/ のオブジェクトだけです。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-expire-general-considerations.html",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+    ]
+  }
+}

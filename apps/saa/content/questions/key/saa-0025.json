@@ -1,0 +1,84 @@
+{
+  "id": "saa-0025",
+  "answer": [
+    "B"
+  ],
+  "explanation": "aws:RequestTag はリクエストで付けようとしているタグを表す条件キーです。SCP で，aws:RequestTag/CostCenter がない（Null の条件が true の）ec2:RunInstances を拒否すると，組織のすべてのメンバーアカウントでタグのない起動を防げます。タグポリシーはタグのキーや値の書き方を組織全体でそろえる機能ですが，一度もタグが付いていないリソースの作成は止めません。そのため，SCP でタグの有無を，タグポリシーで値の表記を受け持つ組み合わせが必要です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**aws:RequestTag/キー** は，リクエストで付けようとしているタグを表す条件キーです。SCP で「このタグが **ない**（Null が true）ec2:RunInstances を拒否」とすると，組織のメンバーアカウントで **タグのない起動を防げ** ます。"
+    },
+    {
+      "t": "code",
+      "lang": "json",
+      "caption": "SCP の文の例",
+      "text": "{\n  \"Effect\": \"Deny\",\n  \"Action\": \"ec2:RunInstances\",\n  \"Resource\": \"arn:aws:ec2:*:*:instance/*\",\n  \"Condition\": {\n    \"Null\": { \"aws:RequestTag/CostCenter\": \"true\" }\n  }\n}"
+    },
+    {
+      "t": "p",
+      "text": "**タグポリシー** は，タグのキーや値の書き方を組織全体でそろえる機能です。ただし，**一度もタグが付いていないリソースの作成は止めません**。そのため，タグの有無は SCP，値の表記はタグポリシーで受け持ちます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（タグポリシーだけ）",
+          "×",
+          "タグポリシーはタグのないリソースの作成を止めないので，要件の一部しか満たしません。"
+        ],
+        [
+          "B（SCP＋タグポリシー）",
+          "◯",
+          "タグのない起動を SCP で防ぎ，値の表記をタグポリシーでそろえられます。"
+        ],
+        [
+          "C（Config で検出して手作業）",
+          "×",
+          "見つけてから直すので起動は防げず，手作業の手間もかかります。"
+        ],
+        [
+          "D（SCP＋文書で周知）",
+          "×",
+          "タグのない起動は防げますが，値の表記をそろえる仕組みがありません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "タグを必ず付けさせる → SCP（aws:RequestTag と Null）。値の書き方をそろえる → タグポリシー。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "タグポリシーはタグのないリソースの作成を止めないので，タグのない起動を防げない。"
+    ],
+    [
+      "B",
+      "SCP でタグのない起動を防ぎ，タグポリシーで値の表記をそろえられるので正しい。"
+    ],
+    [
+      "C",
+      "検出してから手作業で直す方法で，起動を防げず運用の手間もかかる。"
+    ],
+    [
+      "D",
+      "タグのない起動は防げるが，値の表記を強制してそろえる仕組みがない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies-best-practices.html",
+      "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html",
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/supported-iam-actions-tagging.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html"
+    ]
+  }
+}

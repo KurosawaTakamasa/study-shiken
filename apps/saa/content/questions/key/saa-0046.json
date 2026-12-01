@@ -1,0 +1,73 @@
+{
+  "id": "saa-0046",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS WAF は HTTP や HTTPS のリクエストの中身を調べて，SQL インジェクションなどの攻撃のリクエストを遮断する Web アプリケーションファイアウォールです。AWS Shield は DDoS 攻撃から守るサービスで，Shield Standard はすべての利用者に追加料金なしで自動で適用されます。Amazon GuardDuty は CloudTrail のイベントや VPC フローログや DNS のログを分析し，不審な API の呼び出しや悪意のある IP アドレスとの通信を検知します。3つはいずれもマネージドサービスなので，運用の手間を抑えられます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "3つのサービスは名前が似た場面で出ますが，役割ははっきり分かれています。**AWS WAF** はリクエストの中身で遮断，**AWS Shield** は DDoS 攻撃からの保護，**Amazon GuardDuty** はログを分析して脅威を検知します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Shield で遮断・WAF で DDoS）",
+          "×",
+          "WAF と Shield の役割が逆です。Shield はリクエストの中身を見て SQL インジェクションを遮断するサービスではありません。"
+        ],
+        [
+          "B（WAF・Shield・GuardDuty）",
+          "◯",
+          "3つの役割がそれぞれ正しく対応しています。"
+        ],
+        [
+          "C（検知に Inspector）",
+          "×",
+          "Amazon Inspector は EC2 インスタンスなどのソフトウェアの脆弱性を調べるサービスで，不審な API の呼び出しの検知はしません。"
+        ],
+        [
+          "D（GuardDuty で遮断・Config で検知）",
+          "×",
+          "GuardDuty は検知するサービスでリクエストを遮断しません。AWS Config は設定の記録と準拠の評価をするサービスです。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "リクエストの中身で遮断 → WAF，DDoS 攻撃 → Shield，脅威の検知 → GuardDuty，脆弱性の検査 → Inspector。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "WAF と Shield の役割が逆になっている。"
+    ],
+    [
+      "B",
+      "遮断は WAF，DDoS 攻撃は Shield，脅威の検知は GuardDuty で，役割が正しく対応している。"
+    ],
+    [
+      "C",
+      "Inspector は脆弱性を調べるサービスで，不審な API の呼び出しや通信は検知しない。"
+    ],
+    [
+      "D",
+      "GuardDuty は検知だけで遮断はせず，Config は設定の準拠を評価するサービスである。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+      "https://docs.aws.amazon.com/guardduty/latest/APIReference/Welcome.html",
+      "https://aws.amazon.com/shield/"
+    ]
+  }
+}

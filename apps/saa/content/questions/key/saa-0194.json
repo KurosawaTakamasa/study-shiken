@@ -1,0 +1,92 @@
+{
+  "id": "saa-0194",
+  "answer": [
+    "C",
+    "E"
+  ],
+  "explanation": "Lambda 関数のタイムアウトは最大 1,800 秒（30分）で，Lambda Managed Instances の非同期の呼び出しでも最大 5,400 秒（90分）なので，約3時間かかる処理は Lambda では動かせません。Amazon ECS の Fargate で動かすタスクは実行時間の上限がなく，サーバーを管理せずにコンテナを動かせます。EventBridge のルールで S3 のイベントからタスクを起動できます。AWS Batch で Fargate を使うマネージドの計算環境を作ると，ジョブキューに送った処理を，サーバーを管理せずに順に実行できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Lambda 関数のタイムアウトは最大 1,800 秒（30分）で，Lambda Managed Instances の非同期の呼び出しでも最大 5,400 秒（90分）なので，約3時間かかる処理は Lambda では動かせません。"
+    },
+    {
+      "t": "p",
+      "text": "**Amazon ECS の Fargate** で動かすタスクは実行時間の上限がなく，サーバーを管理せずにコンテナを動かせます。EventBridge のルールで S3 のイベントからタスクを起動できます。"
+    },
+    {
+      "t": "p",
+      "text": "**AWS Batch** で Fargate を使うマネージドの計算環境を作ると，ジョブキューに送った処理を，サーバーを管理せずに順に実行できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "タイムアウトは最大30分（Managed Instances の非同期の呼び出しでも90分）で，3時間には設定できません。"
+        ],
+        [
+          "B",
+          "×",
+          "Express ワークフローは1回の実行が最大5分なので，3時間の処理は完了できません。"
+        ],
+        [
+          "C",
+          "◯",
+          "Fargate のタスクは実行時間の上限がなく，サーバーの管理も不要です。"
+        ],
+        [
+          "D",
+          "×",
+          "動きますが，EC2 インスタンスの管理が必要で，常時起動の費用もかかります。"
+        ],
+        [
+          "E",
+          "◯",
+          "Fargate の計算環境とジョブキューで，サーバーを管理せずに長い処理を実行できます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「Lambda の実行時間の上限を超える処理・サーバーを管理しない」→ ECS on Fargate か AWS Batch（Fargate）。Step Functions の Express は最大5分。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Lambda のタイムアウトには上限（最大でも90分）があり，3時間にはできない。"
+    ],
+    [
+      "B",
+      "Express ワークフローは最大5分で，3時間の処理は完了できない。"
+    ],
+    [
+      "C",
+      "Fargate のタスクは実行時間の上限がなく，サーバーの管理も不要。"
+    ],
+    [
+      "D",
+      "動くが，EC2 の管理が必要で常時起動の費用もかかる。"
+    ],
+    [
+      "E",
+      "Fargate の計算環境とジョブキューで，サーバーを管理せずに実行できる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
+      "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html",
+      "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+      "https://docs.aws.amazon.com/batch/latest/userguide/fargate.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "saa-0084",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "GuardDuty の検出結果をきっかけに EventBridge と Lambda で EC2 を隔離用のセキュリティグループに付け替える",
+  "level": "advanced",
+  "status": "draft",
+  "question": "あるメディア会社は，Amazon GuardDuty を有効にしている。EC2 インスタンスが暗号通貨のマイニングに関わる通信をしているという検出結果が出たら，人の作業を待たずにそのインスタンスのネットワークの通信を止めたい。調査のため，インスタンスは止めずにメモリやディスクの状態を残し，同じサブネットのほかのインスタンスには影響を与えないこととする。運用の手間を最小にする方法はどれか。",
+  "choices": [
+    "Amazon EventBridge のルールで検出結果を受け，AWS Lambda 関数でインスタンスのセキュリティグループを隔離用のものに付け替える。",
+    "Amazon EventBridge のルールで検出結果を受け，AWS Lambda 関数でインスタンスを終了して Auto Scaling で置き換える。",
+    "Amazon EventBridge のルールで検出結果を受け，AWS Lambda 関数でサブネットのネットワーク ACL にすべてを拒否するルールを足す。",
+    "GuardDuty の抑制ルールで暗号通貨のマイニングの検出結果を自動でアーカイブし，あとで担当者がまとめて確認する。"
+  ],
+  "answerCount": 1
+}

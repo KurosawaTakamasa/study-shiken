@@ -1,0 +1,87 @@
+{
+  "id": "saa-0081",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS Config のマネージドルール encrypted-volumes は，アタッチされた EBS ボリュームが暗号化されているかを調べ，暗号化されていなければ準拠していない（NON_COMPLIANT）と判定します。Config のルールには修復のアクションとして Systems Manager Automation のランブックを関連付けられ，自動修復を選ぶと準拠していないリソースに対して人の作業を待たずに実行されます。ランブックでは，スナップショットを取り，暗号化したコピーからボリュームを作って付け替える，といった手順を自動で行えます。なお，AWS が用意している管理のランブック（AWSConfigRemediation-EnableEbsEncryptionByDefault など）は既定の暗号化を有効にするもので，アタッチしたままのボリュームを置き換えるものではありません。そのため，この置き換えの手順は自前のランブックとして作ることがあります（AWS の規範ガイダンスに例があります）。既定の暗号化は今後作るボリュームにしか効かず，すでにあるボリュームは暗号化されません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS Config のルール** で「準拠していないリソース」を見つけ，**修復のアクション**（Systems Manager **Automation のランブック**）を **自動** で実行させると，検出から修復までを人の手を待たずに行えます。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "Config：encrypted-volumes で検出",
+        "自動修復：Automation のランブック",
+        "スナップショット → 暗号化したコピー → 付け替え"
+      ],
+      "caption": "検出と修復をつなぐ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（既定の暗号化だけ）",
+          "×",
+          "今後作るボリュームにしか効かず，すでにある暗号化されていないボリュームが残ります。"
+        ],
+        [
+          "B（Config ＋ 手作業）",
+          "×",
+          "検出はできますが，直すのが人の作業になり要件に合いません。"
+        ],
+        [
+          "C（CloudTrail ＋ 週1回の確認）",
+          "×",
+          "週に1回の手作業で，すでにあるボリュームも見落とします。手間も大きいです。"
+        ],
+        [
+          "D（Config ＋ 自動修復）",
+          "◯",
+          "継続して検出し，ランブックで自動で置き換えられます。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "AWS が用意している管理のランブックには，アタッチしたままのボリュームを暗号化したものに置き換えるものはふつうありません。この手順は **自前のランブック** として作ることがあります（途中でインスタンスを一時的に止めることもあります）。それでも，一度作れば Config の自動修復から人の手を待たずに実行されます。"
+    },
+    {
+      "t": "point",
+      "text": "「検出して自動で直す」→ Config のルール ＋ Systems Manager Automation による自動修復。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "既定の暗号化は今後作るボリュームにしか効かず，すでにあるボリュームは暗号化されない。"
+    ],
+    [
+      "B",
+      "検出はできるが，直すのが手作業になり「人の作業を待たずに」に合わない。"
+    ],
+    [
+      "C",
+      "週に1回の手作業で，すでにあるボリュームも見落とし，手間も大きい。"
+    ],
+    [
+      "D",
+      "Config のルールで継続して検出し，Automation のランブックで自動で置き換えられる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/config/latest/developerguide/encrypted-volumes.html",
+      "https://docs.aws.amazon.com/config/latest/developerguide/setup-autoremediation.html",
+      "https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/automatically-encrypt-existing-and-new-amazon-ebs-volumes.html",
+      "https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-aws-enable-ebs-encryption.html"
+    ]
+  }
+}

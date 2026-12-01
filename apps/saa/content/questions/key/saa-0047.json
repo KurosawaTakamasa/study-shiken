@@ -1,0 +1,73 @@
+{
+  "id": "saa-0047",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS Shield Advanced は有料のサービスで，登録して保護の対象に加えたリソースについて，Shield Response Team（SRT）の24時間の支援と DDoS のコスト保護が受けられます。コスト保護は，DDoS 攻撃によって保護の対象の CloudFront や ELB などの利用料が増えたとき，その分のサービスクレジットを申請できるしくみです。Shield Standard は追加料金なしで自動で適用され，一般的なネットワーク層とトランスポート層の攻撃から守りますが，専門チームの支援とコスト保護はありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Shield Standard** はすべての利用者に自動で無料で適用されます。**Shield Advanced** は有料で，専門チーム（**SRT**）の24時間の支援と **DDoS のコスト保護** などが加わります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Shield Standard のまま）",
+          "×",
+          "一般的な DDoS 攻撃からは守られますが，専門チームの支援もコスト保護もありません。"
+        ],
+        [
+          "B（Shield Advanced）",
+          "◯",
+          "SRT の24時間の支援と，攻撃による利用料の増加分のクレジットを申請できるコスト保護が受けられます。"
+        ],
+        [
+          "C（WAF のレートベースのルール）",
+          "×",
+          "大量のリクエストを抑える助けにはなりますが，専門チームの支援やコスト保護は得られません。"
+        ],
+        [
+          "D（GuardDuty で通知）",
+          "×",
+          "GuardDuty は脅威を検知するサービスで，DDoS 攻撃を防いだり利用料を補償したりはしません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "DDoS 攻撃で「専門チームの支援」「利用料の補償（コスト保護）」→ Shield Advanced。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Shield Standard には専門チームの支援も DDoS のコスト保護もない。"
+    ],
+    [
+      "B",
+      "Shield Advanced は SRT の24時間の支援と DDoS のコスト保護を受けられる。"
+    ],
+    [
+      "C",
+      "レートベースのルールは大量のリクエストを抑えるが，支援や利用料の補償は得られない。"
+    ],
+    [
+      "D",
+      "GuardDuty は脅威の検知のサービスで，DDoS 攻撃の防御や利用料の補償はしない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://aws.amazon.com/shield/",
+      "https://aws.amazon.com/shield/features/",
+      "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html"
+    ]
+  }
+}

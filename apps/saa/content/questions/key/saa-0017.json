@@ -1,0 +1,98 @@
+{
+  "id": "saa-0017",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS Control Tower は，ベストプラクティスに沿った複数アカウントの環境（ランディングゾーン）を自動で作るサービスで，ログ用（Log Archive）と監査用（Audit）の共有アカウントも用意します。コントロールには，SCP などで違反の操作を事前に止める予防的コントロールと，AWS Config ルールで違反の設定を見つけてダッシュボードで知らせる検出的コントロールがあります。両方を OU に有効にすれば，要件をマネージドな仕組みで満たせます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS Control Tower** は，ベストプラクティスに沿った複数アカウントの環境（**ランディングゾーン**）を自動で作ります。ログをためる **Log Archive** アカウントと，監査に使う **Audit** アカウントも用意されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "コントロールの種類",
+        "しくみ",
+        "働き"
+      ],
+      "rows": [
+        [
+          "予防的",
+          "SCP など（Organizations のポリシー）",
+          "違反の操作を事前に止める"
+        ],
+        [
+          "検出的",
+          "AWS Config ルール",
+          "違反の設定を見つけてダッシュボードで知らせる"
+        ],
+        [
+          "プロアクティブ",
+          "CloudFormation フック",
+          "CloudFormation で作る前に設定を確かめる"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Organizations と SCP だけ）",
+          "×",
+          "SCP は操作を止めるもので，設定の違反を見つけて知らせることはできません。環境づくりも手作業になります。"
+        ],
+        [
+          "B（Control Tower・予防的＋検出的）",
+          "◯",
+          "ランディングゾーンで環境をすばやく作り，予防的と検出的の両方を使えます。"
+        ],
+        [
+          "C（検出的だけ）",
+          "×",
+          "検出的コントロールは見つけて知らせるだけで，操作を事前に防ぎません。"
+        ],
+        [
+          "D（StackSets と手作業）",
+          "×",
+          "ログの確認が手作業で，事前に防ぐ仕組みもなく，運用の手間が大きくなります。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "事前に防ぐ → 予防的（SCP）。見つけて知らせる → 検出的（Config ルール）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "SCP は操作を止めるだけで，設定の違反を検出して知らせる機能はなく，環境づくりも手作業になる。"
+    ],
+    [
+      "B",
+      "Control Tower のランディングゾーンで環境をすばやく作り，予防的と検出的のコントロールを両方使えるので正しい。"
+    ],
+    [
+      "C",
+      "検出的コントロールは違反を見つけて知らせるもので，操作を事前に防ぐことはできない。"
+    ],
+    [
+      "D",
+      "ログを手作業で確かめる方法で，事前に防ぐ仕組みもなく運用の手間が大きい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/controltower/latest/controlreference/control-behavior.html",
+      "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
+      "https://docs.aws.amazon.com/controltower/latest/userguide/2022-all.html"
+    ]
+  }
+}

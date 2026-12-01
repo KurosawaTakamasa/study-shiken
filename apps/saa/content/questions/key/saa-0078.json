@@ -1,0 +1,76 @@
+{
+  "id": "saa-0078",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS Artifact は，AWS のセキュリティとコンプライアンスのレポートと，一部のオンラインの契約をいつでも入手できるサービスです。SOC のレポートや PCI のレポートなど，第三者の監査機関による AWS の報告書をダウンロードできます。契約には BAA や NDA があり，AWS Artifact の画面で確認して受け入れられます。Config・Trusted Advisor・Security Hub CSPM の結果は自社の環境の評価で，AWS 自体の監査レポートや契約の代わりにはなりません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS Artifact** は，**AWS 自体** が受けた第三者の監査の **レポート**（SOC・PCI など）と，**契約**（BAA・NDA など）を入手するための窓口です。"
+    },
+    {
+      "t": "p",
+      "text": "一方，Config・Trusted Advisor・Security Hub CSPM は **自社の AWS の環境の設定** を評価するもので，AWS の監査レポートや契約にはなりません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Config の適合パック）",
+          "×",
+          "自社の設定の評価で，AWS の SOC 2 のレポートではありません。BAA も結べません。"
+        ],
+        [
+          "B（Trusted Advisor）",
+          "×",
+          "自社の環境の推奨事項で，BAA の代わりにはなりません。"
+        ],
+        [
+          "C（Artifact）",
+          "◯",
+          "SOC 2 のレポートの入手も BAA の受け入れも Artifact でできます。"
+        ],
+        [
+          "D（Security Hub CSPM）",
+          "×",
+          "自社の設定のチェックで，AWS の第三者監査のレポートではありません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「AWS の監査レポート・コンプライアンスの契約」→ AWS Artifact。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Config の評価は自社の設定のチェックで，AWS の SOC 2 のレポートにも BAA にもならない。"
+    ],
+    [
+      "B",
+      "Trusted Advisor は自社の環境の推奨事項で，BAA の代わりにはならない。"
+    ],
+    [
+      "C",
+      "Artifact で SOC 2 のレポートを入手し，BAA も確認して受け入れられる。"
+    ],
+    [
+      "D",
+      "Security Hub CSPM の結果は自社の設定のチェックで，AWS の第三者監査のレポートではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+      "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-services.html"
+    ]
+  }
+}

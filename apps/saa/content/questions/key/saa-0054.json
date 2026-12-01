@@ -1,0 +1,91 @@
+{
+  "id": "saa-0054",
+  "answer": [
+    "B",
+    "C"
+  ],
+  "explanation": "ALB のセキュリティグループで CloudFront のオリジン向けの AWS マネージドプレフィックスリスト（com.amazonaws.global.cloudfront.origin-facing）だけを許可すると，CloudFront 以外からの通信をネットワークの段階で止められます。ただし，このリストにはほかの利用者のディストリビューションも使う CloudFront の IP アドレスが含まれるので，自社のディストリビューションかどうかまでは区別できません。そこで CloudFront のオリジンに秘密の値のカスタムヘッダーを追加し，ALB のリスナールールでその値を持つリクエストだけを転送して，自社のディストリビューション経由であることを確かめます。2つを組み合わせると，ALB への直接のリクエストで WAF を迂回されなくなります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ALB に CloudFront 経由の通信だけを通すには，**ネットワークの段階**（セキュリティグループで CloudFront の **マネージドプレフィックスリスト** だけを許可）と，**アプリケーションの段階**（**カスタムヘッダー** の秘密の値を ALB のリスナールールで確かめる）を組み合わせます。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "利用者",
+        "CloudFront ＋ WAF（カスタムヘッダーを付ける）",
+        "ALB（プレフィックスリストで許可・ヘッダーを確認）"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（HTTPS だけに絞る）",
+          "×",
+          "ポートを絞るだけで送信元は誰でもよいので，直接のリクエストを止められません。"
+        ],
+        [
+          "B（マネージドプレフィックスリスト）",
+          "◯",
+          "CloudFront 以外の IP アドレスからの通信をネットワークの段階で止められます。"
+        ],
+        [
+          "C（カスタムヘッダー ＋ リスナールール）",
+          "◯",
+          "自社のディストリビューションが付けた秘密の値を確かめ，ほかの経路のリクエストを転送しません。"
+        ],
+        [
+          "D（ALB の WAF で国内だけ許可）",
+          "×",
+          "国内からの直接のリクエストは通ってしまい，CloudFront 経由かどうかを区別できません。"
+        ],
+        [
+          "E（CloudFront の地理的制限）",
+          "×",
+          "CloudFront を通るリクエストにしか効かず，ALB への直接のリクエストは止められません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ALB を CloudFront 経由だけに → セキュリティグループに CloudFront のマネージドプレフィックスリスト ＋ カスタムヘッダーを ALB のリスナールールで確認。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "送信元を限らないので，ALB への直接のリクエストを止められない。"
+    ],
+    [
+      "B",
+      "CloudFront のマネージドプレフィックスリストだけを許可し，CloudFront 以外からの通信を止める。"
+    ],
+    [
+      "C",
+      "秘密の値のカスタムヘッダーで，自社のディストリビューション経由のリクエストだけを転送する。"
+    ],
+    [
+      "D",
+      "国内からの直接のリクエストは通ってしまう。"
+    ],
+    [
+      "E",
+      "CloudFront を通らない直接のリクエストには効かない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html",
+      "https://repost.aws/knowledge-center/waf-restrict-alb-allow-cloudfront",
+      "https://repost.aws/knowledge-center/waf-ipset-rules-alb-cloudfront"
+    ]
+  }
+}

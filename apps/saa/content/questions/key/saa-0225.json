@@ -1,0 +1,79 @@
+{
+  "id": "saa-0225",
+  "answer": [
+    "D"
+  ],
+  "explanation": "MSK Serverless は Amazon MSK のクラスターの種類の1つで，ブローカーの台数や大きさ，ストレージを決めずに Apache Kafka を使えます。必要な容量は自動で用意・拡大縮小され，使った量に応じて支払うので，量の見通しが立たない新しいアプリケーションに向いています。Kafka と互換があるので，アプリケーションは Kafka のクライアントのまま使えます（MSK Serverless では接続に IAM のアクセス制御を使います）。プロビジョンドのクラスターは台数や大きさを自分で決める必要があり，Kinesis はアプリケーションの書き換えが必要です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**MSK Serverless** は，ブローカーの台数や大きさ，ストレージを決めずに使える Amazon MSK のクラスターです。容量は自動で増減し，Kafka のクライアントのまま使えます。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "Kafka のクライアントのアプリケーション",
+        "Amazon MSK Serverless（容量は自動）"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（MSK のプロビジョンド）",
+          "×",
+          "ブローカーの台数と大きさを自分で決めて調整する必要があり，手間が残ります。"
+        ],
+        [
+          "B（Kinesis のオンデマンド）",
+          "×",
+          "容量の管理はなくなりますが，Kafka のクライアントのまま使うという要件を満たせません。"
+        ],
+        [
+          "C（EC2 で自分で Kafka）",
+          "×",
+          "Kafka のブローカーを自分で動かして管理するので，運用の手間が大きくなります。"
+        ],
+        [
+          "D（MSK Serverless）",
+          "◯",
+          "容量を決めずに使え，Kafka のクライアントのまま IAM のアクセス制御で接続できます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「Kafka のまま・容量の見通しが立たない・管理しない」→ MSK Serverless。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ブローカーの台数と大きさを決めて調整する手間が残る。"
+    ],
+    [
+      "B",
+      "Kafka のクライアントのまま使い続ける要件を満たせない。"
+    ],
+    [
+      "C",
+      "Kafka のブローカーを自分で管理するので，運用の手間が大きい。"
+    ],
+    [
+      "D",
+      "容量を管理せずに，Kafka のクライアントのまま使える。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/msk/latest/developerguide/serverless.html",
+      "https://docs.aws.amazon.com/whitepapers/latest/big-data-analytics-options/amazon-msk.html"
+    ]
+  }
+}

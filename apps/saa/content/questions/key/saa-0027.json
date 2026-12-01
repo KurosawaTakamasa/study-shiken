@@ -1,0 +1,77 @@
+{
+  "id": "saa-0027",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS Managed Microsoft AD は，Microsoft Active Directory をマネージドサービスとして AWS 上に用意するものです。ドメインコントローラーは既定で2つの AZ に置かれ，パッチの適用も AWS が行います。EC2 インスタンスのドメイン参加やグループポリシーの管理にも使えます。AD Connector は既存のオンプレミスの AD へ要求を中継するゲートウェイなので，AD を持たないこの会社では使えません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS Managed Microsoft AD** は，本物の Microsoft Active Directory をマネージドサービスとして AWS 上に作ります。ドメインコントローラーは既定で **2つの AZ** に置かれ，**パッチの適用は AWS** が行います。"
+    },
+    {
+      "t": "p",
+      "text": "**AD Connector** は，ディレクトリへの要求を **既存のオンプレミスの AD へ中継するゲートウェイ** です。自分ではユーザーの情報を持たないので，中継先の AD がない会社では使えません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AD Connector）",
+          "×",
+          "AD Connector は既存のオンプレミスの AD へ中継するだけで，中継先の AD がないこの会社では使えない。"
+        ],
+        [
+          "B（EC2 に自分で AD）",
+          "×",
+          "動くが，ドメインコントローラーのパッチや冗長化を自社で運用することになり，手間の条件に合わない。"
+        ],
+        [
+          "C（Identity Center のディレクトリ）",
+          "×",
+          "Identity Center は AWS アカウントやアプリへのサインインを管理するもので，EC2 をドメインに参加させる用途ではない。"
+        ],
+        [
+          "D（AWS Managed Microsoft AD）",
+          "◯",
+          "AWS が運用する AD を作り，ドメイン参加とグループポリシーに使えるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "AWS 上に AD そのものが要る → AWS Managed Microsoft AD。既存のオンプレミスの AD を使いたい → AD Connector。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "AD Connector は既存のオンプレミスの AD へ中継するだけで，中継先の AD がないこの会社では使えない。"
+    ],
+    [
+      "B",
+      "動くが，ドメインコントローラーのパッチや冗長化を自社で運用することになり，手間の条件に合わない。"
+    ],
+    [
+      "C",
+      "Identity Center は AWS アカウントやアプリへのサインインを管理するもので，EC2 をドメインに参加させる用途ではない。"
+    ],
+    [
+      "D",
+      "AWS が運用する AD を作り，ドメイン参加とグループポリシーに使えるので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_microsoft_ad.html",
+      "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/ms_ad_key_concepts.html",
+      "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_ad_connector.html"
+    ]
+  }
+}

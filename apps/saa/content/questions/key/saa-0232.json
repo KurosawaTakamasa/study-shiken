@@ -1,0 +1,72 @@
+{
+  "id": "saa-0232",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon Redshift Spectrum を使うと，S3 のファイルを Redshift の表に読み込まずに，外部表として SQL で問い合わせられます。外部スキーマ（AWS Glue Data Catalog などを参照）と外部表を作れば，Redshift の表と S3 の古いデータを1つの SQL で結合して集計できます。データは S3 に置いたままなので，めったに使わない古いデータのためにクラスターの容量を増やす必要がありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Redshift Spectrum＝Redshift から S3 のデータを読み込まずに問い合わせる機能** です。よく使うデータは Redshift に，古いデータは S3 に置いて，必要なときだけまとめて問い合わせます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Redshift Spectrum）",
+          "◯",
+          "S3 のデータを読み込まずに外部表として結合できるので正しいです。"
+        ],
+        [
+          "B（毎回 COPY で読み込む）",
+          "×",
+          "読み込まないという要件に反し，読み込みと削除の手間と時間もかかります。"
+        ],
+        [
+          "C（ノードを増やして全部読み込む）",
+          "×",
+          "動きますが，めったに使わないデータのために容量を増やすので過剰です。"
+        ],
+        [
+          "D（Athena の結果を手で突き合わせる）",
+          "×",
+          "1つの SQL で集計できず，毎回の手作業が必要です。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Redshift の表と S3 のデータを読み込まずに一緒に問い合わせる → Redshift Spectrum。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "S3 のデータを読み込まずに外部表として結合できるので正しいです。"
+    ],
+    [
+      "B",
+      "読み込まないという要件に反し，読み込みと削除の手間と時間もかかります。"
+    ],
+    [
+      "C",
+      "動きますが，めったに使わないデータのために容量を増やすので過剰です。"
+    ],
+    [
+      "D",
+      "1つの SQL で集計できず，毎回の手作業が必要です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/redshift/latest/dg/c-using-spectrum.html",
+      "https://docs.aws.amazon.com/whitepapers/latest/data-warehousing-on-aws/amazon-redshift-deep-dive.html"
+    ]
+  }
+}

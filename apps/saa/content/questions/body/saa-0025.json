@@ -1,0 +1,16 @@
+{
+  "id": "saa-0025",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "作成時にタグのないリソースを拒否する（aws:RequestTag）とタグポリシーで値をそろえる",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，AWS Organizations で複数のアカウントを管理し，費用を部門ごとに分けるため EC2 インスタンスに CostCenter タグを付ける決まりにしている。しかし，タグを付けずに起動されたインスタンスや，「sales」と「Sales」のように値の表記が違うものがあり，費用を正しく集計できない。すべてのアカウントで，タグのない起動を防ぎ，値の表記もそろえたい。運用の手間を最小にする方法はどれか。",
+  "choices": [
+    "CostCenter の値を定めて強制するタグポリシーだけを組織に適用し，タグのない起動もこのタグポリシーで防ぐ。",
+    "aws:RequestTag/CostCenter のない ec2:RunInstances を拒否する SCP と，値を定めるタグポリシーを組織に適用する。",
+    "各アカウントで AWS Config ルールを使ってタグのないインスタンスを検出し，見つけたら担当者がタグを付け直す。",
+    "aws:RequestTag/CostCenter のない ec2:RunInstances を拒否する SCP を適用し，値の表記は各部門に文書で知らせる。"
+  ],
+  "answerCount": 1
+}

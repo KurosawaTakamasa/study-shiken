@@ -1,0 +1,81 @@
+{
+  "id": "saa-0052",
+  "answer": [
+    "A"
+  ],
+  "explanation": "オリジンアクセスコントロール（OAC）を設定すると，CloudFront は署名したリクエストで S3 バケットからファイルを読みます。バケットポリシーで CloudFront のサービスプリンシパルに，そのディストリビューションの ARN を条件にして s3:GetObject を許可すれば，そのディストリビューションからだけ読めます。そのうえでパブリックアクセスをブロックすれば，S3 の URL から直接は読めなくなります。以前のオリジンアクセスアイデンティティ（OAI）はレガシーで，今は OAC が推奨です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "S3 を **CloudFront からだけ** 読ませるには **OAC（オリジンアクセスコントロール）** を使います。バケットポリシーで「このディストリビューションからの読み取りだけ」を許可し，**パブリックアクセスをブロック** します。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "利用者",
+        "CloudFront（OAC で署名して読む）",
+        "S3 バケット（非公開・バケットポリシーで許可）"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（OAC ＋ バケットポリシー）",
+          "◯",
+          "バケットを非公開にしたまま，そのディストリビューションからだけ読めるようにできます。"
+        ],
+        [
+          "B（CloudFront の IP アドレスで許可）",
+          "×",
+          "バケットは公開のままで，IP アドレスの範囲はほかの利用者のディストリビューションとも共通なので，自社の配信だけに限れません。"
+        ],
+        [
+          "C（CloudFront の署名付き URL）",
+          "×",
+          "CloudFront での閲覧は制限できますが，公開されたバケットには S3 の URL から直接読めてしまいます。"
+        ],
+        [
+          "D（S3 の署名付き URL）",
+          "×",
+          "CloudFront を通らなくなり，ファイルごとに期限のある URL を作り続ける手間もかかります。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "S3 を CloudFront からだけ → OAC ＋ バケットポリシー ＋ パブリックアクセスのブロック（OAI は使わない）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "OAC とバケットポリシーで，非公開のバケットをそのディストリビューションからだけ読ませられる。"
+    ],
+    [
+      "B",
+      "バケットは公開のままで，IP アドレスの範囲では自社のディストリビューションだけに限れない。"
+    ],
+    [
+      "C",
+      "CloudFront の閲覧は制限できるが，公開のバケットには直接読めてしまう。"
+    ],
+    [
+      "D",
+      "CloudFront を通らなくなり，期限のある URL を作り続ける手間もかかる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html",
+      "https://docs.aws.amazon.com/whitepapers/latest/secure-content-delivery-amazon-cloudfront/s3-origin-with-cloudfront.html"
+    ]
+  }
+}

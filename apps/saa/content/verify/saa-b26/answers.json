@@ -1,0 +1,12 @@
+[
+  {"id":"saa-0256","answer":["B"],"confidence":"high","reasoning":"中断されては困る・2週間だけ・長期契約なし、なのでオンデマンドの B。A のスポットは中断されうる。C は1年契約で2週間には割高で長期契約になる。D は専有で割高、要件にない。","concerns":[]},
+  {"id":"saa-0257","answer":["B"],"confidence":"high","reasoning":"同じリージョンで同じファミリーを3年使い、サイズや OS だけ変える。EC2 Instance Savings Plans はファミリーとリージョンを固定する代わりに割引が最大（最大72%）で、サイズ・OS・テナンシーの変更にも適用される。A は柔軟だが割引が小さい（最大66%）。C は中断される。D は容量の確保で割引はない。","concerns":[]},
+  {"id":"saa-0258","answer":["C"],"confidence":"high","reasoning":"特定の AZ で容量を確実に確保し、長期契約なしなのはオンデマンドキャパシティ予約（期間の指定も可能）。A と D は料金の割引で容量を確保しない（リージョンの RI は容量の予約がない）。B のスポットは容量が保証されない。","concerns":[]},
+  {"id":"saa-0259","answer":["C"],"confidence":"high","reasoning":"ソケットとコアの数が見え、同じ物理サーバーに配置し続けられる（ホストのアフィニティ）のは Dedicated Hosts。B の Dedicated Instances は専有だがソケット・コアが見えず配置を制御できない。A は共有テナンシー。D は容量の確保だけ。","concerns":[]},
+  {"id":"saa-0260","answer":["D"],"confidence":"high","reasoning":"中断されてもやり直せ、時間に融通があるのでスポットが最も安い。台数をなるべく確実にそろえるには複数のインスタンスタイプと複数の AZ を指定してプールを分散する D。A は1つのプールだけで容量不足・中断に弱い。B・C はスポットより高い（C は毎晩だけの利用に1年分の RI）。","concerns":[]},
+  {"id":"saa-0261","answer":["D"],"confidence":"high","reasoning":"常時10台は中断させずオンデマンドのベース容量にして Savings Plans で割り引き、ピークの増分はスポット（混合インスタンスポリシー）が最安。A は使わない時間の30台分を払う。B はベースも中断されうる。C は増分をオンデマンドで払うので D より高い。","concerns":[]},
+  {"id":"saa-0262","answer":["A"],"confidence":"high","reasoning":"EC2・Fargate・Lambda の3つすべてを割り引け、ファミリーやリージョンの変更にも自動で適用されるのは Compute Savings Plans だけ。B はファミリーとリージョンに固定で Fargate・Lambda に効かない。C・D は EC2 だけで、D は交換の手間がかかる。","concerns":[]},
+  {"id":"saa-0263","answer":["A"],"confidence":"high","reasoning":"コア数を把握するには Dedicated Hosts、使用数の追跡と超える起動の防止は License Manager のハードリミット付きライセンス設定。ホストリソースグループに関連付けるとホストの割り当て・管理も自動化でき手間が最小。B は Dedicated Instances で物理コア数が見えない。C は手作業で起動を防げない。D は費用の上限でライセンス数を管理できない。","concerns":[]},
+  {"id":"saa-0264","answer":["B","D"],"confidence":"high","reasoning":"B：2分前の中断通知をメタデータで確かめて途中結果を S3 に保存すれば、最初からやり直さずに済む。D：複数のインスタンスタイプと price-capacity-optimized で容量に余裕のあるプールを選び、中断を減らす。A の lowest-price は中断が増えやすい。C のインスタンスストアは終了で消える。E は費用が増える。","concerns":[]},
+  {"id":"saa-0265","answer":["B"],"confidence":"high","reasoning":"特定の AZ の容量の確保はオンデマンドキャパシティ予約、割引は Savings Plans（リージョンの RI と同じくキャパシティ予約にも適用される）。A のリージョンの RI は容量を予約しない。C は確保できるが割引がない。D は割引だけで容量を確保しない。","concerns":[]}
+]

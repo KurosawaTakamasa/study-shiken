@@ -1,0 +1,17 @@
+{
+  "id": "saa-0173",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "多数の EC2 のパッチ適用を自動化する（Systems Manager Patch Manager とメンテナンスウィンドウ）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある製造業の会社は，Amazon Linux と Windows Server の EC2 インスタンス約200台を動かしており，すべて AWS Systems Manager のマネージドノードになっている。今は担当者が各インスタンスに順にログインして OS のパッチを当てており，時間がかかるうえに当て忘れも起きている。承認したセキュリティ更新だけを，毎週日曜の深夜の決まった時間帯に自動で当てたい。運用の手間を最小にするには，どの2つを組み合わせればよいか。（2つ選択）",
+  "choices": [
+    "Amazon Inspector を有効にし，見つかった脆弱性に対するパッチを Inspector に自動で当てさせる。",
+    "Patch Manager のパッチベースラインで，自動で承認する更新の分類と重要度の規則を定める。",
+    "各インスタンスの cron に OS の更新のコマンドを登録し，結果のログを担当者が手で集める。",
+    "毎週新しい AMI を作り，すべてのインスタンスを止めて，その AMI から起動し直して置き換える。",
+    "メンテナンスウィンドウで日曜の深夜の時間帯を決め，その中で AWS-RunPatchBaseline を実行させる。"
+  ],
+  "answerCount": 2
+}

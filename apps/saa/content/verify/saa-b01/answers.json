@@ -1,0 +1,72 @@
+[
+  {
+    "id": "saa-0006",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "「長期の認証情報を手作業で管理せず」「最も安全に」なので，インスタンスプロファイルのロールで一時的な認証情報を自動で使う A。B は長期キーの手作業の管理が残る。C は EC2 インスタンスを IAM グループのメンバーにはできない（グループに入れるのは IAM ユーザーだけ）。D は保管場所を変えただけで長期キーが残る。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0007",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "クロスアカウントでは呼び出す側（B のアイデンティティベースのポリシー）とリソース側（A のバケットポリシー）の両方の許可が要る。B 側は済んでいるので，A 側で B のロールを Principal にしたバケットポリシーを付ける A。B は長期キーを渡すので不適切。C は B 側の追加でありリソース側の許可にならない。D は全員に公開するので最小権限に反する。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0008",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "ベストプラクティスはルートユーザーに MFA を設定し，アクセスキーを作らない（あれば削除する），日常の作業には使わない。これをすべて満たす A。B は日常の作業に使い続ける。C は MFA がなくキーも残る。D はルートユーザーに IAM ポリシーをアタッチして権限を絞ることはできない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0009",
+    "answer": ["A", "B"],
+    "confidence": "high",
+    "reasoning": "使われていない権限を見つける仕組みは，IAM Access Analyzer の未使用アクセスの分析（A）と IAM の最終アクセス情報（B）。C の GuardDuty は脅威の検出で，未使用の権限の一覧は出さない。D の Inspector は脆弱性のスキャンで IAM の未使用権限は対象外。E は最小権限の逆で危険。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0010",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "文を1つずつ評価。1つめの Allow で Describe*・Start・Stop・Terminate が許可。2つめの Deny は BoolIfExists で aws:MultiFactorAuthPresent が false（パスワードだけのコンソールのサインインでは false）か，キーがない場合にも当てはまるので，Stop と Terminate が明示的に拒否される。よって一覧と起動はでき，停止と終了は拒否の B。A は BoolIfExists の意味の取り違え（キーがなくても当てはまる）。C は Deny の対象は Stop と Terminate だけ。D は Describe* に MFA の条件はない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0011",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "ListBucket は s3:prefix が home/user-a/* に一致するときだけ許可（prefix に home/user-a/ を指定した一覧は * が0文字以上に一致するので可）。Get/Put は home/user-a/ の下のオブジェクトだけ。よって B。A は prefix が home/ だと条件に一致せず一覧できない。C はポリシー変数 ${aws:username} はグループにアタッチしたポリシーでも，リクエストした IAM ユーザーの名前に置き換わるので誤り。D は Resource が自分のフォルダだけなので user-b のオブジェクトは暗黙的に拒否。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0012",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "開発者にロールを作らせつつ権限の上限を決めるのは，アクセス許可の境界と，作成時に iam:PermissionsBoundary の条件キーで境界の付与を必須にする方法（C）。A は開発者に作らせるという要件を満たさない。B は事後の検出で管理者の手間が残り，作られた直後は広い権限が使える。D は信頼ポリシーで「だれが引き受けるか」を絞るだけで，ロールの権限の上限にはならない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0013",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "ABAC で aws:ResourceTag/project と ${aws:PrincipalTag/project} の一致を条件にすれば，プロジェクトが増えてもポリシーを変えずに済む C。A はプロジェクトや インスタンスが増えるたびに書き換えが要る。B のセキュリティグループはネットワークの通信の制御で，API の操作の権限は制限できない。D はタグがあればどのプロジェクトのインスタンスも操作できてしまう。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0014",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "EventBridge から Lambda を呼ぶには，関数のリソースベースのポリシーで events.amazonaws.com に lambda:InvokeFunction を許可する（CLI でルールを作るとこれが自動で付かない）。最小権限なので SourceArn でルールを限定した D。A の実行ロールは関数が他のサービスを呼ぶための権限で，呼び出される側の許可にならない。B は Principal * で広すぎる。C の信頼ポリシーはロールを引き受けるもので，関数の呼び出しの許可ではない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0015",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "AWS の外のサーバーが X.509 証明書で IAM ロールの一時的な認証情報を得るのは IAM Roles Anywhere。社内 CA を信頼アンカーに登録する D。A は長期キーがサーバー側の処理に残る（Secrets Manager を読むための認証情報も別に要る）。B は認証なしのアップロードで安全でない。C の EC2 インスタンスプロファイルはオンプレミスのサーバーには関連付けられない。",
+    "concerns": []
+  }
+]

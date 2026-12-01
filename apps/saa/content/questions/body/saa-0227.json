@@ -1,0 +1,16 @@
+{
+  "id": "saa-0227",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "AWS Glue のクローラーと AWS Glue Data Catalog の役割（スキーマを推定して表を登録する）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社では，複数の部署が S3 バケットに CSV や JSON のファイルを置いている。分析担当者は Amazon Athena でこれらのファイルを表として問い合わせたいが，列の構成を1つずつ調べて表の定義を手で書くのは手間がかかる。新しいファイルや列が増えたときも，表の定義が自動で更新されるようにしたい。運用の手間を最小にする方法はどれか。",
+  "choices": [
+    "Amazon EMR のクラスターを起動し，Hive のメタストアに表の定義を担当者が毎回登録する。",
+    "Amazon Macie の自動検出を有効にし，見つかったファイルの形式から表の定義を作らせる。",
+    "AWS Glue のクローラーを定期的に動かし，推定したスキーマを AWS Glue Data Catalog に登録する。",
+    "AWS Glue Data Catalog に表を作り，列の定義はファイルが増えるたびに担当者が手で直す。"
+  ],
+  "answerCount": 1
+}

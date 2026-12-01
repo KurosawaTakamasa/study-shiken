@@ -1,0 +1,72 @@
+{
+  "id": "saa-0257",
+  "answer": [
+    "B"
+  ],
+  "explanation": "EC2 Instance Savings Plans は，1つのリージョンの1つのインスタンスファミリーの利用を約束する代わりに，オンデマンドから最大72%割り引かれます。同じファミリーの中ならサイズ・OS・テナンシーが変わっても割引が続きます。Compute Savings Plans はリージョン・ファミリーを問わず Fargate や Lambda にも使える柔軟さがある代わりに，割引は最大66%です。リージョンもファミリーも変えないこの使い方では，EC2 Instance Savings Plans のほうが割引が大きくなります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**EC2 Instance Savings Plans** はリージョンとインスタンスファミリーを決める代わりに割引が大きく（最大72%），**Compute Savings Plans** は範囲が広い代わりに割引が小さめ（最大66%）です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Compute Savings Plans）",
+          "×",
+          "使えますが，柔軟さの分だけ割引が小さく，変えない使い方では最大になりません。"
+        ],
+        [
+          "B（EC2 Instance Savings Plans）",
+          "◯",
+          "同じリージョン・同じファミリーを使い続けるなら，割引が最も大きくなります。"
+        ],
+        [
+          "C（スポットインスタンス）",
+          "×",
+          "中断されることがあり，止められないシステムには使えません。"
+        ],
+        [
+          "D（オンデマンドキャパシティ予約）",
+          "×",
+          "容量を確保するしくみで，それだけでは料金の割引はありません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ファミリーとリージョンを変えない → EC2 Instance Savings Plans。変える可能性・Fargate や Lambda も → Compute Savings Plans。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "使えるが割引は最大66%で，変えない使い方では EC2 Instance Savings Plans より小さい。"
+    ],
+    [
+      "B",
+      "リージョンとファミリーを固定する代わりに最大72%の割引で，この使い方では最も大きい。"
+    ],
+    [
+      "C",
+      "中断されることがあるので，止められないシステムには合わない。"
+    ],
+    [
+      "D",
+      "容量を確保するだけで，料金の割引はない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html",
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "saa-0185",
+  "answer": [
+    "C"
+  ],
+  "explanation": "FSx for NetApp ONTAP は，NetApp の ONTAP を使うフルマネージドのファイルストレージで，NFS・SMB・iSCSI などの複数のプロトコルで同じデータにアクセスできます。Linux と Windows や macOS の両方から使えるので，データを複製せずに同じボリュームを NFS と SMB で共有できます。オンプレミスのファイルサーバーから，使い方を変えずに移す用途にも向いています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**FSx for NetApp ONTAP** は，**NFS と SMB（ほかに iSCSI など）の複数のプロトコル** で同じデータを使えるマネージドのファイルストレージです。Linux と Windows が同じデータを共有する場合に合います。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（EFS ＋ 定期的な複製）",
+          "×",
+          "データを2か所に複製するので要件に反し，複製の管理の手間もかかります。"
+        ],
+        [
+          "B（FSx for OpenZFS ＋ SMB）",
+          "×",
+          "FSx for OpenZFS のファイルの共有は NFS で，SMB では使えません。"
+        ],
+        [
+          "C（FSx for NetApp ONTAP）",
+          "◯",
+          "同じボリュームを NFS と SMB の両方で共有できます。"
+        ],
+        [
+          "D（FSx for Windows File Server ＋ NFS）",
+          "×",
+          "FSx for Windows File Server は SMB のファイルサーバーで，NFS では共有できません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「NFS と SMB の両方」→ FSx for NetApp ONTAP，「SMB だけ」→ FSx for Windows File Server，「NFS だけ」→ EFS・FSx for OpenZFS。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "データを2か所に複製するので要件に反し，複製の手間もかかる。"
+    ],
+    [
+      "B",
+      "FSx for OpenZFS のファイルの共有は NFS で，SMB では使えない。"
+    ],
+    [
+      "C",
+      "同じボリュームを NFS と SMB の両方で共有でき，要件に合う。"
+    ],
+    [
+      "D",
+      "FSx for Windows File Server は SMB のファイルサーバーで，NFS では共有できない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html",
+      "https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/what-is-fsx.html",
+      "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+    ]
+  }
+}

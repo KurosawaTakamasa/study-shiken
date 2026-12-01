@@ -1,0 +1,72 @@
+[
+  {
+    "id": "saa-0056",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "キーポリシーを自社で決めることとローテーションの間隔（90〜2560日で指定できる）を変えられるのはカスタマーマネージドキーだけなので C。A は AWS マネージドキーのキーポリシーは編集できず、ローテーションも毎年で変えられない。B は CloudHSM とアプリの作り直しで手間が大きい。D の SSE-S3 では鍵を使える IAM ロールをキーポリシーで決められない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0057",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "専有（シングルテナント）の HSM で、HSM のユーザーと鍵を自社で管理するのは AWS CloudHSM なので D。A・C の KMS は AWS が管理するマルチテナントの HSM で、HSM ユーザーを自社で管理できない。B の Secrets Manager は HSM での鍵の生成・保管の要件を満たさない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0058",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "ACM がマネージド更新するのは ACM が発行した証明書（DNS 検証なら自動）だけ。発行元に決まりがないので、ACM で発行して DNS 検証にする D。A はインポートした証明書は自動更新できない。B は同じ証明書なので同時に切れる。C は動くが自作の仕組みと買い直しで手間が大きい。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0059",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "鍵を利用者が持ち、AWS に保存させず、暗号化・復号は S3 が行うのは SSE-C なので A。B・C は鍵が AWS 側に保存される。D は鍵を AWS に置かないが、暗号化の処理がアプリケーションに増える。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0060",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "文ごとに評価。KeyAdmins の文は Create*・Describe*・Enable*・Put*・Disable*・ScheduleKeyDeletion だけで、Decrypt・Encrypt は含まない。KeyUsers の文で AppRole は Encrypt・Decrypt・GenerateDataKey を許可。アカウントのルートを許可する文がないので IAM ポリシーは効かず、AnalystRole は復号できない（C は誤り）。B は管理者でもキーポリシーにない操作はできない。D の kms:Put* は PutKeyPolicy などで、Encrypt は含まない。よって A。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0061",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "EBS の既定の暗号化はリージョンごとの設定で、有効にするとそのリージョンで新しく作るボリュームが起動の手順を変えずに暗号化されるので B。A は全チームの手順を変える必要がある。C は検出と通知だけで暗号化を強制しない。D は今あるボリュームの対応で、今後作るものを必ず暗号化する仕組みにならない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0062",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "AWS マネージドキーで暗号化した RDS のスナップショットは共有できない。カスタマーマネージドキーでコピーし、キーポリシーで相手のアカウントに許可して共有する B。A は暗号化をやめるので要件に反する（また暗号化済みのスナップショットから暗号化なしのコピーは作れない）。C は AWS マネージドキーのキーポリシーは変えられない。D は公開になり要件に反し、暗号化済みのスナップショットは公開もできない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0063",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "暗号化されていない DB インスタンスは設定変更で暗号化できない。スナップショットを取り、KMS キーを指定して暗号化コピーを作り、そこから復元する B。A はできない。C は暗号化されていないインスタンスから暗号化したリードレプリカは作れない。D は追加のサービスを使い、停止できる条件では手間が大きい。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0064",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "S3 バケットキーはバケット単位のキーで、S3 から KMS へのリクエストを大きく減らし（最大99%）、SSE-KMS とキーポリシーのまま使え、アプリの変更も要らないので C。A はキーポリシーによる管理をやめることになる。B は料金が下がらない。D はアプリを作り直すので条件に反する。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0065",
+    "answer": ["B", "D"],
+    "confidence": "high",
+    "reasoning": "利用者と ALB の間は ACM の証明書で HTTPS リスナーを作り HTTP を HTTPS へリダイレクトする D。アプリと S3 の間は aws:SecureTransport が false のリクエストを拒否するバケットポリシーの B で TLS を強制する。A・E は保存データの暗号化で転送中の暗号化ではない。C は HTTP リスナーが残り、利用者と ALB の間が暗号化されない（セキュリティグループは ALB と EC2 の間に効くだけ）。",
+    "concerns": []
+  }
+]

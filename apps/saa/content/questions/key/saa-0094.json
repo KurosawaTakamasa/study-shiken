@@ -1,0 +1,86 @@
+{
+  "id": "saa-0094",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS Parameters and Secrets Lambda Extension は，Lambda 関数のレイヤーとして追加する拡張機能で，Secrets Manager のシークレットや Parameter Store のパラメータを取得してキャッシュします。関数は拡張機能のローカルの HTTP のエンドポイントから値を受け取り，キャッシュの期限（既定は300秒）の間は Secrets Manager を呼び出しません。呼び出しが多い関数でも Secrets Manager の API の呼び出しの回数と料金を抑えられます。関数の実行ロールには，そのシークレットの読み取りを許可します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS Parameters and Secrets Lambda Extension** は，Lambda 関数に **レイヤー** として追加する拡張機能です。Secrets Manager のシークレットを取得して **キャッシュ**（取得した値をしばらく手元に置いて使い回すこと）します。"
+    },
+    {
+      "t": "p",
+      "text": "キャッシュの期限（既定は300秒）の間は Secrets Manager を呼び出さないので，呼び出しが多い関数でも **API の呼び出しの回数と料金** を抑えられます。実行ロールにはそのシークレットの読み取りだけを許可します。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "Lambda 関数",
+        "拡張機能（キャッシュ）",
+        "Secrets Manager"
+      ],
+      "caption": "期限の間はキャッシュから返す"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（環境変数のまま）",
+          "×",
+          "見える人を減らしても値は環境変数に残り，Secrets Manager で管理するという方針にも合いません。"
+        ],
+        [
+          "B（拡張機能でキャッシュ）",
+          "◯",
+          "Secrets Manager の呼び出しをキャッシュで減らし，費用を抑えて安全に取得できます。"
+        ],
+        [
+          "C（毎回 GetSecretValue）",
+          "×",
+          "動きますが，呼び出しのたびに API を呼ぶので，回数と料金が多くなります。"
+        ],
+        [
+          "D（デプロイパッケージに入れる）",
+          "×",
+          "コードを読める人に値が見え，値を変えるたびに関数を作り直す必要があります。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Lambda で秘密情報を何度も使う → Secrets Manager ＋ Parameters and Secrets Lambda Extension のキャッシュ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "値が環境変数に残ったままで，Secrets Manager で管理する方針に合わない。"
+    ],
+    [
+      "B",
+      "拡張機能のキャッシュで Secrets Manager の呼び出しを減らし，費用を抑えて取得できる。"
+    ],
+    [
+      "C",
+      "呼び出しのたびに API を呼ぶため，回数と料金が多くなる。"
+    ],
+    [
+      "D",
+      "パッケージの中に値が残り，コードを読める人に見えてしまう。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/with-secrets-manager.html",
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-integration-lambda-extensions.html",
+      "https://aws.amazon.com/secrets-manager/pricing/"
+    ]
+  }
+}

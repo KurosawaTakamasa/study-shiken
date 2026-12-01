@@ -48,7 +48,8 @@ description: AWS 認定 クラウドプラクティショナー（CLF-C02）・�
 
 ### 共通
 - 句読点は問題文・選択肢・解説とも「，」「。」（「、」は形式チェックでエラー・警告になる）。
-- サービス名は試験ガイドの表記（「Amazon Quick Sight」「Amazon SageMaker AI」など）。問題文で初めて出るときは正式な名前。
+- サービス名は試験ガイドの表記（「Amazon SageMaker AI」など）。問題文で初めて出るときは正式な名前。
+  - 例外：試験ガイドのあとで名前が変わったものは今の公式の名前にし、解説で「試験ガイドでは〇〇の名前で出てくる」と一言そえる。Quick は 2026-11 に「AWS Quick」「AWS Quick Sight」へ改名（試験ガイドでは Amazon Quick Sight・Amazon Quick）。Cost and Usage Report は今の名前の「AWS Data Exports の CUR 2.0」を使う。
 - 解説（key）は AWS AI と同じ形：`explanation`（1つの文章）、`expl`（部品の並び：`p`・`h`・`ul`・`table`・`point`・`flow`・`nest`・`code`。表は「選択肢・判定・理由」で全選択肢を並べる）、`choiceNotes`（**すべての選択肢**について1文）。正解の理由は CLF 2〜3文・SAA 3〜5文。長い補足は書かない（記事に回す）。
 
 ## ファイルの置き場所と形

@@ -1,0 +1,77 @@
+{
+  "id": "saa-0207",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS Site-to-Site VPN はインターネットの上に IPsec の暗号化されたトンネルを作るので，すぐに使い始められます。ただし，インターネットを通るため，遅延や帯域は混雑の影響を受けます。AWS Direct Connect は専用の回線で，安定した遅延と帯域を得られますが，Direct Connect ロケーションでの物理的な接続（クロスコネクト）の手配が必要で，使えるまでに時間がかかります。まず VPN で始め，並行して Direct Connect を準備すれば，試験を遅らせずに将来の帯域の要件も満たせます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Site-to-Site VPN** はインターネットの上に **IPsec のトンネル** を作るので，**すぐに使い始められます**。ただし帯域（標準のトンネルで最大 1.25 Gbps）や遅延はインターネットの状態に左右されます。"
+    },
+    {
+      "t": "p",
+      "text": "**Direct Connect** は **専用の回線** で，安定した遅延と帯域を得られます。一方で，パートナーを通じたクロスコネクトなど **物理的な準備** が必要で，使えるまでに時間がかかります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Direct Connect だけ）",
+          "×",
+          "Direct Connect は準備に時間がかかるので，試験の開始を遅らせないという制約に合わない。"
+        ],
+        [
+          "B（VPN だけ）",
+          "×",
+          "すぐ始められるが，インターネットを通るので，混雑に左右されない安定した帯域にはならない。"
+        ],
+        [
+          "C（Client VPN）",
+          "×",
+          "Client VPN は人が PC から接続するためのもので，データセンターの間の大量の転送には向かない。"
+        ],
+        [
+          "D（VPN で始めて Direct Connect へ）",
+          "◯",
+          "VPN ですぐに始め，準備ができた Direct Connect に主な経路を移すので，両方の要件を満たし正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "すぐに必要 → Site-to-Site VPN。安定した帯域・遅延 → Direct Connect（準備に時間がかかる）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Direct Connect は準備に時間がかかるので，試験の開始を遅らせないという制約に合わない。"
+    ],
+    [
+      "B",
+      "すぐ始められるが，インターネットを通るので，混雑に左右されない安定した帯域にはならない。"
+    ],
+    [
+      "C",
+      "Client VPN は人が PC から接続するためのもので，データセンターの間の大量の転送には向かない。"
+    ],
+    [
+      "D",
+      "VPN ですぐに始め，準備ができた Direct Connect に主な経路を移すので，両方の要件を満たし正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html",
+      "https://docs.aws.amazon.com/directconnect/latest/UserGuide/dedicated_connection.html",
+      "https://docs.aws.amazon.com/wellarchitected/latest/performance-efficiency-pillar/perf_networking_choose_appropriate_dedicated_connectivity_or_vpn.html"
+    ]
+  }
+}

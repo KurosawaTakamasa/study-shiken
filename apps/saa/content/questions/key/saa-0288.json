@@ -1,0 +1,74 @@
+{
+  "id": "saa-0288",
+  "answer": [
+    "C"
+  ],
+  "explanation": "2024年2月から，パブリック IPv4 アドレスには，リソースに関連付けて使っているかどうかに関係なく1時間ごとの料金がかかります。Elastic IP アドレスはアカウントに確保したパブリック IPv4 アドレスで，インスタンスを終了しても自動では解放されず，確保している間は料金がかかり続けます。使う予定がないなら解放するのが最も確実に料金をなくす方法です。インスタンスに関連付けても料金はかかり，Savings Plans の割引の対象でもありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**パブリック IPv4 アドレスは，使用中でも未使用でも1時間ごとに料金がかかります。** Elastic IP アドレスはインスタンスを終了しても残るので，使わないものは **解放** します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（停止中のインスタンスに関連付け）",
+          "×",
+          "パブリック IPv4 アドレスは使用中でも料金がかかるので，関連付けても料金はなくならない。"
+        ],
+        [
+          "B（Compute Savings Plans）",
+          "×",
+          "Savings Plans はコンピューティングの使用の料金を割り引くもので，パブリック IPv4 アドレスの料金は対象ではない。"
+        ],
+        [
+          "C（解放する）",
+          "◯",
+          "使う予定のないアドレスを解放すれば，そのアドレスの料金はかからなくなる。"
+        ],
+        [
+          "D（別のリージョンへ移す）",
+          "×",
+          "Elastic IP アドレスはリージョンごとのもので，別のリージョンへは移せない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "使わない Elastic IP アドレス → 解放する。外から直接つなぐ必要がないインスタンスは，パブリック IPv4 アドレスを持たせない設計にすると費用も下がります。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "パブリック IPv4 アドレスは使用中でも料金がかかるので，関連付けても料金はなくならない。"
+    ],
+    [
+      "B",
+      "Savings Plans はコンピューティングの使用の料金を割り引くもので，パブリック IPv4 アドレスの料金は対象ではない。"
+    ],
+    [
+      "C",
+      "使う予定のないアドレスを解放すれば，そのアドレスの料金はかからなくなる。"
+    ],
+    [
+      "D",
+      "Elastic IP アドレスはリージョンごとのもので，別のリージョンへは移せない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://aws.amazon.com/blogs/aws/new-aws-public-ipv4-address-charge-public-ip-insights/",
+      "https://aws.amazon.com/vpc/pricing/",
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html",
+      "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+    ]
+  }
+}

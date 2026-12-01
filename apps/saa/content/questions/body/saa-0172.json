@@ -1,0 +1,16 @@
+{
+  "id": "saa-0172",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "通話の音声を文字にして感情を分析する（Transcribe と Comprehend）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある通信販売の会社は，コールセンターの日本語の通話を録音し，音声ファイルを Amazon S3 に保存している。品質の担当者は，通話ごとに内容が肯定的か否定的かを判定し，否定的な通話を優先して聞き直したい。社内に機械学習の専門家はおらず，モデルを自分で作ったり学習させたりはしない。運用の手間を最小にしてこの要件を満たすには，どうすればよいか。",
+  "choices": [
+    "Amazon Transcribe で音声を文字に起こし，その文章を Amazon Comprehend の感情分析にかけて結果を保存する。",
+    "Amazon Polly で音声を文字に起こし，その文章を Amazon Comprehend の感情分析にかけて結果を保存する。",
+    "Amazon Transcribe で音声を文字に起こし，その文章を Amazon Translate で英語にしてから結果を保存する。",
+    "Amazon SageMaker AI で感情を判定するモデルを学習させ，音声ファイルを直接入力して結果を保存する。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,86 @@
+{
+  "id": "saa-0021",
+  "answer": [
+    "D"
+  ],
+  "explanation": "SCP は権限を与えるものではなく，メンバーアカウントの IAM ユーザーやロールが使える権限の上限を決めるものです。ある操作が許可されるには，ルートから OU，アカウントまでのすべての階層の SCP で許可され，さらに IAM ポリシーでも許可される必要があります。この OU の SCP は EC2 と S3 しか許可していないので，DynamoDB の操作は暗黙的に拒否されます。OU の SCP の許可に DynamoDB を加えれば，ほかのサービスは絞ったまま，最小の変更で使えるようになります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**SCP は権限を与えません。** メンバーアカウントで使える権限の **上限** を決めるだけです。操作が許可されるには，次の **すべて** で許可されている必要があります。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "ルートの SCP（FullAWSAccess）",
+        "OU の SCP（EC2・S3 だけ → DynamoDB はここで止まる）",
+        "アカウントの SCP（FullAWSAccess）",
+        "IAM ポリシー（DynamoDB を許可）"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "どれか1つの階層でも許可がなければ **暗黙的に拒否** されます。止まっているのは OU の SCP なので，そこに DynamoDB の許可を加えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（IAM ポリシーに許可を追加）",
+          "×",
+          "IAM ポリシーではすでに許可されています。SCP の上限を IAM の許可で超えることはできません。"
+        ],
+        [
+          "B（ルートの SCP に許可を追加）",
+          "×",
+          "ルートはすでに FullAWSAccess で許可しています。下の OU の SCP で許可されていなければ使えません。"
+        ],
+        [
+          "C（アクセス許可の境界）",
+          "×",
+          "アクセス許可の境界も上限を決めるもので，権限を与えません。OU の SCP の制限も残ります。"
+        ],
+        [
+          "D（OU の SCP に許可を追加）",
+          "◯",
+          "止まっている OU の SCP の許可に加えるので，方針を保ったまま最小の変更で使えます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "SCP・アクセス許可の境界＝上限（ガードレール）。実際の許可は IAM ポリシーなどで与える。両方で許可されて初めて使える。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "IAM ポリシーではすでに許可されており，SCP の上限を IAM の許可で超えることはできない。"
+    ],
+    [
+      "B",
+      "ルートはすでに FullAWSAccess で許可しており，下の OU の SCP で許可されていなければ使えない。"
+    ],
+    [
+      "C",
+      "アクセス許可の境界も上限を決めるだけで，OU の SCP による制限は残る。"
+    ],
+    [
+      "D",
+      "SCP は上限を決めるだけで，OU の SCP の許可に DynamoDB を加えれば最小の変更で使えるので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+      "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+    ]
+  }
+}

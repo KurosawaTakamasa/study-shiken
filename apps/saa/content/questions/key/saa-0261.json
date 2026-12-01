@@ -1,0 +1,73 @@
+{
+  "id": "saa-0261",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Auto Scaling グループでは，1つのグループの中でオンデマンドインスタンスとスポットインスタンスを混ぜて使えます。オンデマンドのベースの容量を10台にすると，最低10台は中断されないオンデマンドで動き，1日中使うこの10台は Savings Plans で割り引けます。夕方に増える分は中断されてもよいので，安いスポットインスタンスにすると全体の費用が最も下がります。30台分の Savings Plans は夕方以外に約束の分が余り，すべてスポットでは最低10台が中断されることがあります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**一定の部分（ベース）** はオンデマンド＋Savings Plans，**増える部分（ピーク）** はスポット，と1つの Auto Scaling グループの中で分けます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（30台分の Savings Plans）",
+          "×",
+          "夕方以外は20台分の約束が使われずに余り，費用が高くなります。"
+        ],
+        [
+          "B（すべてスポット）",
+          "×",
+          "安くなりますが，最低10台も中断されることがあり，要件に合いません。"
+        ],
+        [
+          "C（10台分の Savings Plans＋すべてオンデマンド）",
+          "×",
+          "動きますが，ピークの20台をオンデマンドで払うので，スポットより高くなります。"
+        ],
+        [
+          "D（ベースはオンデマンド＋Savings Plans，超える分はスポット）",
+          "◯",
+          "最低10台を守りつつ，ピークを最も安く処理できます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "一定の量 → Savings Plans（オンデマンドのベースの容量），時々のピークで中断してよい → スポット。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "夕方以外は約束した分が余り，費用が高くなる。"
+    ],
+    [
+      "B",
+      "最低10台も中断されることがあり，要件に合わない。"
+    ],
+    [
+      "C",
+      "動くが，ピークの分をオンデマンドで払うのでスポットより高い。"
+    ],
+    [
+      "D",
+      "最低10台を中断させずに割り引き，ピークをスポットで安く処理できる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-mixed-instances-groups.html",
+      "https://docs.aws.amazon.com/autoscaling/ec2/userguide/allocation-strategies.html",
+      "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html"
+    ]
+  }
+}

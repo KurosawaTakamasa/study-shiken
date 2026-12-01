@@ -1,0 +1,76 @@
+{
+  "id": "saa-0204",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon Aurora Serverless は，Aurora の容量を負荷に合わせて自動で増減させる構成です（以前の名前は Aurora Serverless v2）。容量は ACU という単位で，決めた最小値と最大値の間を 0.5 ACU 刻みで細かく増減し，使った分だけ支払います。予測できない負荷や，時間によって大きく変わる負荷に向いています。プロビジョンドをピークに合わせると使われない時間も費用がかかり，手動の変更は運用の手間がかかります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Amazon Aurora Serverless**（以前の名前は Aurora Serverless v2）は，Aurora の容量を **負荷に合わせて自動で増減** させる構成です。容量の単位は **ACU** で，決めた **最小値と最大値** の間を **0.5 ACU 刻み** で細かく増減し，使った分だけ支払います。"
+    },
+    {
+      "t": "p",
+      "text": "負荷が **予測できない** とき・時間によって **大きく変わる** ときに向いています。MySQL 互換と PostgreSQL 互換があります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（プロビジョンドをピークに合わせる）",
+          "×",
+          "動きますが，使われない時間もピークの大きさの費用がかかります。"
+        ],
+        [
+          "B（Aurora Serverless）",
+          "◯",
+          "負荷に合わせて自動で細かく増減し，使った分だけ支払います。"
+        ],
+        [
+          "C（RDS を手動で変える）",
+          "×",
+          "毎月の手作業が必要で，クラスの変更のたびに停止の時間もかかります。"
+        ],
+        [
+          "D（DynamoDB オンデマンド）",
+          "×",
+          "リレーショナル DB（MySQL 互換）という要件を満たしません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "リレーショナル DB ＋予測できない負荷＋自動で増減 → Aurora Serverless（ACU の最小・最大を決める）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ピークに合わせて常に動かすと，使われない時間も費用がかかる。"
+    ],
+    [
+      "B",
+      "Aurora Serverless は ACU の範囲で負荷に合わせて自動で増減し，使った分だけ支払う。"
+    ],
+    [
+      "C",
+      "毎月の手作業が必要で，クラスの変更のたびに停止の時間もかかる。"
+    ],
+    [
+      "D",
+      "DynamoDB はリレーショナル DB ではないので，MySQL 互換という要件を満たさない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html",
+      "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html"
+    ]
+  }
+}

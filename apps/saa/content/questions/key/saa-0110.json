@@ -1,0 +1,82 @@
+{
+  "id": "saa-0110",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Step Functions のコールバックの形（.waitForTaskToken）を使うと，ワークフローはタスクトークンが返されるまで止まって待ちます。タスクトークンを担当者への通知に含めておき，承認の画面からそのトークンを付けて SendTaskSuccess を呼ぶと，すぐに次の手順へ進みます。Standard ワークフローは最大1年まで待てるので，数日の承認にも対応でき，待つ間に処理を動かし続ける必要もありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "人の承認や外部のシステムの応答を待つときは，**コールバックの形（.waitForTaskToken）** を使います。待つ間ワークフローは止まり，**SendTaskSuccess / SendTaskFailure** でトークンが返されると再開します。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "書類の確認",
+        "承認を待つ（.waitForTaskToken）",
+        "担当者が SendTaskSuccess",
+        "支払い"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Lambda の中で待つ）",
+          "×",
+          "Lambda 関数のタイムアウトは最大30分なので，数日の承認は待てません。待つ間の実行時間にも料金がかかります。"
+        ],
+        [
+          "B（Wait 状態の繰り返し）",
+          "×",
+          "動きますが，承認から最大1時間遅れ，確認の繰り返しで状態の遷移も増えます。"
+        ],
+        [
+          "C（Express ＋ .waitForTaskToken）",
+          "×",
+          "Express ワークフローは最大5分で，.waitForTaskToken の形にも対応していません。"
+        ],
+        [
+          "D（タスクトークン ＋ SendTaskSuccess）",
+          "◯",
+          "承認されるまで止まって待ち，承認されたらすぐに再開します。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「人の承認を待つ・外部の処理の完了を待つ」→ Standard ワークフロー ＋ .waitForTaskToken（タスクトークン）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Lambda 関数のタイムアウトは最大30分なので，数日の承認を待てない。"
+    ],
+    [
+      "B",
+      "動くが，承認から再開まで最大1時間遅れ，確認の繰り返しで状態の遷移も増える。"
+    ],
+    [
+      "C",
+      "Express ワークフローは最大5分で，.waitForTaskToken の形にも対応していない。"
+    ],
+    [
+      "D",
+      "承認されるまでタスクトークンで止まって待ち，SendTaskSuccess が呼ばれるとすぐに再開する。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html",
+      "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html",
+      "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html"
+    ]
+  }
+}

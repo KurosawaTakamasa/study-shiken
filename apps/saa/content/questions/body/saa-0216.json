@@ -1,0 +1,16 @@
+{
+  "id": "saa-0216",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "Kinesis Data Streams と Amazon Data Firehose の違い（自作のアプリで読む・読み直す）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある物流会社は，配送車両から数秒ごとに送られる位置情報を AWS で受け取る仕組みを作る。受け取ったデータは，自社で作った2つのアプリケーションがそれぞれ独立してすべて読み取り，届いてから数秒以内に処理する。処理に失敗したときは，少し前のデータから読み直せるようにしたい。この要件に最も適した構成はどれか。",
+  "choices": [
+    "Amazon Kinesis Data Streams でデータを受け取り，2つのアプリケーションがそれぞれストリームから読み取る。",
+    "Amazon Data Firehose でデータを受け取り，2つのアプリケーションがそれぞれ Firehose から直接読み取る。",
+    "Amazon Data Firehose でデータを受け取り，Amazon S3 に5分ごとにまとめて保存してからアプリケーションが読む。",
+    "Amazon SQS の標準キューでデータを受け取り，2つのアプリケーションが同じキューからメッセージを受信する。"
+  ],
+  "answerCount": 1
+}

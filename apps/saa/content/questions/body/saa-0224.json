@@ -1,0 +1,17 @@
+{
+  "id": "saa-0224",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "流れてくるログを検索し，ダッシュボードで見る（Firehose から OpenSearch Service，OpenSearch Dashboards）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある SaaS の会社は，多数の EC2 インスタンスで動くアプリケーションのログを Amazon Data Firehose に送っている。運用の担当は，届いたログを数分以内にキーワードで全文検索し，エラーの件数の推移をグラフで見たい。検索のためのサーバーや可視化のツールを自分で入れて管理する手間を最小にしたい。どの2つを組み合わせればよいか。（2つ選択）",
+  "choices": [
+    "Firehose の配信先に Amazon OpenSearch Service のドメインを指定し，ログをインデックスに入れる。",
+    "Firehose の配信先に Amazon S3 を指定し，S3 のオブジェクトのタグを使ってキーワードで検索する。",
+    "OpenSearch Service のドメインに付いている OpenSearch Dashboards で，検索とグラフの画面を作る。",
+    "EC2 インスタンスにオープンソースの可視化ツールを入れ，ログのグラフの画面を作って運用する。",
+    "Amazon CloudWatch のダッシュボードで，OpenSearch Service のドメインの CPU 使用率のグラフを作る。"
+  ],
+  "answerCount": 2
+}

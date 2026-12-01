@@ -1,0 +1,16 @@
+{
+  "id": "saa-0237",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "DataSync と Transfer Family の違い（NAS からの定期的な同期か，SFTP などの受け口か）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある研究機関は，オンプレミスの NAS に NFS で保存している実験データを，毎晩 Amazon S3 にコピーして分析に使いたい。2回目からは変わったファイルだけを送り，転送したデータの整合性も確かめたい。コピーのためのスクリプトやサーバーを作らず，運用の手間を最小にすることを最優先にする。どの方法を選べばよいか。",
+  "choices": [
+    "AWS Transfer Family で SFTP サーバーを作り，オンプレミスのスクリプトから毎晩ファイルを送らせる。",
+    "Amazon Data Firehose のストリームを作り，NAS のファイルの中身をレコードとして毎晩送らせる。",
+    "Amazon EC2 インスタンスに NAS をマウントし，コピーのスクリプトを毎晩 cron で動かして S3 に送る。",
+    "AWS DataSync のエージェントを置き，NFS の場所から S3 へのタスクをスケジュールで毎晩動かす。"
+  ],
+  "answerCount": 1
+}

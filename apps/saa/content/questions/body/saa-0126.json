@@ -1,0 +1,16 @@
+{
+  "id": "saa-0126",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "ALB・NLB・GWLB の違い（他社製のアプライアンスを透過的に入れる）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある製造業の会社は，VPC 内のアプリケーションへの通信をすべて，他社製の仮想ファイアウォールのアプライアンスで検査することになった。アプライアンスは複数の EC2 インスタンスで動かし，通信の送信元と宛先からは見えない形（透過的）で通り道に入れたい。アプライアンスの台数の増減にも追従させたい。運用の手間を最小にしてこの要件を満たすロードバランサーの使い方はどれか。",
+  "choices": [
+    "Gateway Load Balancer にアプライアンスを登録し，アプリ側のルートテーブルで Gateway Load Balancer エンドポイントを次のホップにする。",
+    "Network Load Balancer の背後にアプライアンスを登録し，クライアントには Network Load Balancer の DNS 名に接続させて通信を検査する。",
+    "Application Load Balancer の背後にアプライアンスを登録し，パスに基づくルーティングで検査が必要なリクエストだけを転送する。",
+    "アプライアンスの EC2 インスタンスごとに Elastic IP アドレスを割り当て，Amazon Route 53 の加重ルーティングで各台に振り分ける。"
+  ],
+  "answerCount": 1
+}

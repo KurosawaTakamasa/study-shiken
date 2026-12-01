@@ -1,0 +1,21 @@
+{
+  "id": "saa-0170",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "CloudFormation のテンプレートの読み取り（Mappings と Fn::FindInMap でリージョンごとの AMI を選ぶ）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，次の AWS CloudFormation テンプレートで Web サーバーを作っている。us-east-1 と ap-northeast-1 ではスタックを作れたが，ap-southeast-2 で同じテンプレートからスタックを作ると，マッピングの値が見つからないというエラーで失敗した。ap-southeast-2 には，同じ内容の AMI がそのリージョンの AMI ID で用意してある。ほかのリージョンの動きを変えずに，最小の変更で直すには，テンプレートをどう直せばよいか。",
+  "code": {
+    "lang": "yaml",
+    "text": "Parameters:\n  InstanceType:\n    Type: String\n    Default: t3.micro\nMappings:\n  RegionMap:\n    us-east-1:\n      AMI: ami-0123456789abcdef0\n    ap-northeast-1:\n      AMI: ami-0fedcba9876543210\nResources:\n  WebServer:\n    Type: AWS::EC2::Instance\n    Properties:\n      InstanceType: !Ref InstanceType\n      ImageId: !FindInMap [RegionMap, !Ref \"AWS::Region\", AMI]",
+    "caption": "Web サーバーを作るテンプレート（一部）"
+  },
+  "choices": [
+    "Outputs に ap-southeast-2 の AMI ID を書き，Resources の ImageId から Fn::GetAtt でその値を参照する。",
+    "Parameters に Region という引数を足し，ap-southeast-2 でも ap-northeast-1 の行の AMI ID を使わせる。",
+    "Fn::FindInMap の2つめのキーを，!Ref \"AWS::Region\" から ap-southeast-2 という固定の文字に書き換える。",
+    "Mappings の RegionMap に ap-southeast-2 のキーを足し，その下の AMI に，そのリージョンの AMI ID を書く。"
+  ],
+  "answerCount": 1
+}

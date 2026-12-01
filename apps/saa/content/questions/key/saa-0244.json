@@ -1,0 +1,87 @@
+{
+  "id": "saa-0244",
+  "answer": [
+    "A",
+    "E"
+  ],
+  "explanation": "Amazon FSx for Windows File Server は，SMB のファイル共有を提供するマネージドの Windows のファイルサーバーで，作るときにオンプレミスの既存の Active Directory（自己管理の AD）のドメインに参加させられます。これで，今の利用者とグループのまま権限を管理でき，EC2 の Windows からも同じ共有を使えます。オンプレミスの利用者からは，AWS Direct Connect の専用の接続で VPC につなげば，インターネットを通さず，安定した帯域でファイル共有に接続できます。Site-to-Site VPN はインターネットを通るので，最優先の条件に合いません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Windows の利用者が **SMB** で使い，**既存の Active Directory** で権限を管理するファイル共有には，**Amazon FSx for Windows File Server** を使います。作るときに，オンプレミスの既存の AD のドメインに参加させられます。"
+    },
+    {
+      "t": "p",
+      "text": "オンプレミスからの経路は，インターネットを通さず安定した帯域で使える **AWS Direct Connect** にします。Site-to-Site VPN は暗号化されますが，インターネットを通るため，帯域や遅延が安定しません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（FSx for Windows File Server ＋ 既存の AD）",
+          "◯",
+          "SMB の共有を既存の AD の利用者とグループで管理でき，EC2 からも使えます。"
+        ],
+        [
+          "B（EFS を NFS で）",
+          "×",
+          "EFS は NFS のファイルシステムで，Windows の SMB の共有と AD の権限の要件に合いません。"
+        ],
+        [
+          "C（Site-to-Site VPN）",
+          "×",
+          "インターネットを通るので，最優先の条件に合いません。"
+        ],
+        [
+          "D（Transfer Family の SFTP）",
+          "×",
+          "ファイルを送受信する口で，利用者が同じ共有を直接開いて使う役割ではありません。"
+        ],
+        [
+          "E（Direct Connect）",
+          "◯",
+          "インターネットを通さず，安定した帯域でオンプレミスから共有に接続できます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「Windows・SMB・既存の AD」→ FSx for Windows File Server。「インターネットを通さず安定した帯域」→ Direct Connect。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "SMB の共有を既存の AD の利用者とグループで管理でき，EC2 からも使える。"
+    ],
+    [
+      "B",
+      "NFS のファイルシステムで，Windows の SMB の共有と AD の権限の要件に合わない。"
+    ],
+    [
+      "C",
+      "インターネットを通るので，最優先の条件に合わない。"
+    ],
+    [
+      "D",
+      "ファイルを送受信する口で，同じ共有を直接使う役割ではない。"
+    ],
+    [
+      "E",
+      "インターネットを通さず，安定した帯域でオンプレミスから共有に接続できる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/self-managed-AD.html",
+      "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+      "https://docs.aws.amazon.com/filegateway/latest/filefsxw/DocumentHistory.html"
+    ]
+  }
+}

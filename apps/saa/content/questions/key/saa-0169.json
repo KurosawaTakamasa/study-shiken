@@ -1,0 +1,74 @@
+{
+  "id": "saa-0169",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Lambda の同時実行数には，リージョンごとにアカウント全体のクォータ（既定は 1,000）があり，これに達すると呼び出しがスロットリングされます。このクォータは引き上げられる値で，Service Quotas のコンソールで今の適用値を確かめ，引き上げを申請できます。予約された同時実行数はアカウントのクォータの中から関数に取り分けるもので，全体の上限は増えません。メモリを増やしても同時実行数のクォータは変わりません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS のサービスには，アカウントごと・リージョンごとの **クォータ（上限）** があります。**Service Quotas** で既定値・今の適用値・引き上げられるかを確かめ，引き上げを申請できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（予約された同時実行数）",
+          "×",
+          "アカウントのクォータの中から関数に取り分けるだけで，全体の上限を超えられません。"
+        ],
+        [
+          "B（メモリを増やす）",
+          "×",
+          "メモリの量と同時実行数のクォータは関係しません。"
+        ],
+        [
+          "C（Service Quotas で引き上げ）",
+          "◯",
+          "上限そのものを引き上げるので，ピーク時の呼び出しも処理できます。"
+        ],
+        [
+          "D（API Gateway で絞る）",
+          "×",
+          "拒否する場所が変わるだけで，すべてのリクエストを処理する要件を満たせません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "上限に達してスロットリング → Service Quotas で適用値を確かめて引き上げを申請。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "予約された同時実行数はアカウントのクォータの中で取り分けるだけで，全体の上限は増えない。"
+    ],
+    [
+      "B",
+      "メモリを増やしても同時実行数のクォータは変わらない。"
+    ],
+    [
+      "C",
+      "Service Quotas で同時実行数のクォータの引き上げを申請すれば，ピーク時も処理できるので正しい。"
+    ],
+    [
+      "D",
+      "API Gateway で拒否するだけになり，すべてのリクエストを処理できない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+      "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html",
+      "https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html",
+      "https://docs.aws.amazon.com/servicequotas/latest/userguide/gs-request-quota.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "saa-0232",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "Redshift の表と S3 に置いた古いデータをまとめて問い合わせる（Amazon Redshift Spectrum）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある製造業の会社は，直近1年分の生産データを Amazon Redshift に入れて分析している。それより古い数年分のデータは Parquet 形式で S3 に置いてあり，ふだんは使わない。年に数回，直近のデータと古いデータを合わせて1つの SQL で集計したい。古いデータを Redshift の表に読み込まずに，最もコスト効率よく実現したい。どうすればよいか。",
+  "choices": [
+    "Redshift Spectrum の外部スキーマと外部表を作り，Redshift の表と S3 の古いデータを SQL で結合する。",
+    "集計のたびに COPY コマンドで古いデータを Redshift の表に読み込み，集計が終わったら削除する。",
+    "Redshift クラスターのノードを増やし，古いデータもすべて Redshift の表に読み込んでおく。",
+    "古いデータを Athena で集計して結果を CSV で取り出し，担当者が表計算ソフトで突き合わせる。"
+  ],
+  "answerCount": 1
+}

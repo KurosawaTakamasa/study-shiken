@@ -1,0 +1,17 @@
+{
+  "id": "saa-0023",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "新しいアカウントに標準の統制を自動で効かせる（Account Factory と登録済みの OU）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，AWS Control Tower でランディングゾーンを作り，本番用の OU を登録して必要なコントロールを有効にしている。今後は新しいプロジェクトのたびにアカウントを作るが，手作業の設定漏れで統制の効かないアカウントが出ることを防ぎたい。新しいアカウントに標準の統制が自動で効くようにし，運用の手間を最小にするには，どうすればよいか。（2つ選択）",
+  "choices": [
+    "AWS Control Tower の Account Factory で，必要な項目を入力して新しいアカウントを作成する。",
+    "AWS Organizations の API で新しいアカウントをルートの直下に作り，あとで担当者が SCP を個別にアタッチする。",
+    "新しいアカウントの作成先を，コントロールを有効にした Control Tower の登録済みの OU にする。",
+    "新しいアカウントごとに，AWS Config ルールと IAM ロールを CloudFormation のテンプレートから手作業でデプロイする。",
+    "新しいアカウントを組織に入れずに単独で作り，IAM Identity Center の許可セットで操作を制限する。"
+  ],
+  "answerCount": 2
+}

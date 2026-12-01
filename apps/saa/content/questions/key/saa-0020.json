@@ -1,0 +1,84 @@
+{
+  "id": "saa-0020",
+  "answer": [
+    "D"
+  ],
+  "explanation": "この SCP は，NotAction に書いたサービス以外のすべての操作を，リクエストのリージョン（aws:RequestedRegion）が ap-northeast-1 と ap-northeast-3 のどちらでもないときに拒否します。ap-northeast-3 で S3 のバケットを作る操作は条件に当てはまらないので拒否されず，IAM ポリシーと FullAWSAccess で許可されます。NotAction は「この文の対象から外す」という意味なので，IAM や Organizations などのグローバルサービスの操作はこの SCP では拒否されません。SCP の Deny は，メンバーアカウントのどの IAM ポリシーの許可よりも優先されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**NotAction** は「ここに書いた操作 **以外** が対象」という意味です。この SCP は，IAM・Organizations・Route 53・CloudFront・サポート **以外** の操作を，リクエストのリージョンが2つの国内リージョンの **どちらでもない** ときに拒否します。"
+    },
+    {
+      "t": "code",
+      "lang": "text",
+      "caption": "条件の読み方",
+      "text": "\"StringNotEquals\": {\n  \"aws:RequestedRegion\": [\"ap-northeast-1\", \"ap-northeast-3\"]\n}\n→ リージョンがこのどれとも一致しないとき，Deny が効く"
+    },
+    {
+      "t": "p",
+      "text": "グローバルサービスの IAM などはリクエストのリージョンが国内にならないことがあるので，NotAction で **除外** しておくのが定石です。SCP の Deny はメンバーアカウントの IAM ポリシーより優先されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（us-east-1 で EC2 を起動できる）",
+          "×",
+          "us-east-1 は条件に当てはまり，SCP の Deny が IAM ポリシーの許可より優先されるので起動できません。"
+        ],
+        [
+          "B（IAM ロールを作れない）",
+          "×",
+          "NotAction は対象から外すという意味なので，iam:* はこの SCP では拒否されません。"
+        ],
+        [
+          "C（国内でも EC2 を起動できない）",
+          "×",
+          "ap-northeast-1 は条件に当てはまらないので Deny は効かず，起動できます。"
+        ],
+        [
+          "D（ap-northeast-3 で S3・IAM は拒否されない）",
+          "◯",
+          "ap-northeast-3 は許可したリージョンで，IAM などは NotAction で除外されているので，どちらも拒否されません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Deny＋NotAction＋StringNotEquals（aws:RequestedRegion）＝「除外したサービス以外を，許可したリージョンの外で拒否」。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "us-east-1 は条件に当てはまり，SCP の Deny はメンバーアカウントの IAM ポリシーの許可より優先されるので起動できない。"
+    ],
+    [
+      "B",
+      "NotAction は文の対象から外す意味なので，iam:* の操作はこの SCP では拒否されない。"
+    ],
+    [
+      "C",
+      "ap-northeast-1 は許可したリージョンなので条件に当てはまらず，EC2 の操作は拒否されない。"
+    ],
+    [
+      "D",
+      "ap-northeast-3 は許可したリージョンなので条件に当てはまらず，IAM などのグローバルサービスは NotAction で除外されているので，どちらの操作もこの SCP では拒否されないため。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html",
+      "https://docs.aws.amazon.com/controltower/latest/controlreference/primary-region-deny-policy.html",
+      "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+    ]
+  }
+}

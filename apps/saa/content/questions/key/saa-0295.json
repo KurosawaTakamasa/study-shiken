@@ -1,0 +1,83 @@
+{
+  "id": "saa-0295",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Site-to-Site VPN の標準のトンネルは1本あたり最大 1.25 Gbps で，この上限は引き上げられません。Transit Gateway につないだ VPN では，動的ルーティング（BGP）にすると ECMP（等コストマルチパス）で複数のトンネルを同時に使え，通信を分けて合計の帯域を広げられます。1つの VPN 接続には2本のトンネルがあるので，多数の通信を合わせれば約 2.5 Gbps まで使えます。仮想プライベートゲートウェイは ECMP に対応しないため，Transit Gateway に移すことが鍵です。なお1つの通信（フロー）は1本のトンネルを通るので，1つの通信の速さの上限は変わりません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "VPN の帯域を広げる合図は **Transit Gateway・BGP（動的ルーティング）・ECMP** の3つです。仮想プライベートゲートウェイや静的ルーティングでは ECMP を使えません。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "工場のルーター（BGP・ECMP）",
+        "VPN のトンネル2本を同時に使う",
+        "Transit Gateway",
+        "VPC"
+      ],
+      "caption": "ECMP で複数のトンネルに通信を分ける"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Transit Gateway と ECMP）",
+          "◯",
+          "Transit Gateway の VPN は BGP と ECMP で複数のトンネルを同時に使えるので，インターネットの回線のまま合計の帯域を広げられる。"
+        ],
+        [
+          "B（仮想プライベートゲートウェイに追加）",
+          "×",
+          "仮想プライベートゲートウェイは ECMP に対応しないので，VPN 接続を増やしても同時に使えるトンネルは増えない。"
+        ],
+        [
+          "C（Direct Connect 10 Gbps）",
+          "×",
+          "Direct Connect は帯域は足りるが，準備に時間がかかり，この帯域のためには過剰で費用も高い。"
+        ],
+        [
+          "D（上限の引き上げ）",
+          "×",
+          "1本のトンネルの帯域の上限は引き上げられない値で，静的ルートの数とも関係がない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "VPN の帯域が足りない → Transit Gateway の VPN を BGP にして ECMP で束ねる。Transit Gateway につなぐ VPN では，1本で最大 5 Gbps の大きな帯域のトンネルも選べます。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Transit Gateway の VPN は BGP と ECMP で複数のトンネルを同時に使えるので，インターネットの回線のまま合計の帯域を広げられる。"
+    ],
+    [
+      "B",
+      "仮想プライベートゲートウェイは ECMP に対応しないので，VPN 接続を増やしても同時に使えるトンネルは増えない。"
+    ],
+    [
+      "C",
+      "Direct Connect は帯域は足りるが，準備に時間がかかり，この帯域のためには過剰で費用も高い。"
+    ],
+    [
+      "D",
+      "1本のトンネルの帯域の上限は引き上げられない値で，静的ルートの数とも関係がない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html",
+      "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html",
+      "https://aws.amazon.com/blogs/networking-and-content-delivery/aws-site-to-site-vpn-choosing-the-right-options-to-optimize-performance/"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "saa-0110",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "人の承認を途中に挟む処理の流れを作る（Step Functions のタスクトークンで待つ）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある保険会社は，保険金の請求を受け付けると，書類を確認し，担当者の承認を得てから支払う処理を AWS Step Functions の Standard ワークフローで作っている。担当者の承認には数時間から数日かかることがある。承認を待つ間は処理を動かし続けず，承認されたらすぐに次の手順へ進めたい。運用の手間を最小にして要件を満たすにはどうすればよいか。",
+  "choices": [
+    "Lambda 関数の中で承認の結果を確認し続け，承認されるまで関数を終了させずにそのまま待たせる。",
+    "Wait 状態で1時間ずつ待ち，Lambda 関数で承認の結果を確認する繰り返しをワークフローに組む。",
+    "Express ワークフローに作り直し，承認を待つ手順を .waitForTaskToken の形で待たせる。",
+    "タスクトークンを通知に含めて .waitForTaskToken で待ち，承認の画面から SendTaskSuccess を呼ぶ。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,72 @@
+{
+  "id": "saa-0255",
+  "answer": [
+    "D"
+  ],
+  "explanation": "S3 Glacier Instant Retrieval は，めったに読まないがミリ秒で取り出したい長期保管のデータ向けのストレージクラスです。公式の比較では四半期に1回ほどのアクセスを想定しており，そのときは S3 Standard-IA より保存の費用を最大68%下げられます。復元は要らず，S3 Standard と同じくミリ秒で読み出せ，データは複数の AZ に保存されます。そのかわり取り出しの料金は高めで，最低の保存期間は90日です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "合図の言葉は **四半期に1回・ミリ秒で表示・長く保管・作り直せない** です。S3 Glacier Instant Retrieval は **復元なしでミリ秒** で読み出せるアーカイブのクラスで，四半期に1回ほどのアクセスなら **S3 Standard-IA より安く** 保存できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Flexible Retrieval＋迅速取り出し）",
+          "×",
+          "見直しのたびに復元の作業と料金がかかり，アプリケーションからそのままミリ秒で表示できません。"
+        ],
+        [
+          "B（One Zone-IA）",
+          "×",
+          "1つの AZ だけに保存するので，作り直せない写真には向きません。"
+        ],
+        [
+          "C（Standard-IA）",
+          "×",
+          "要件は満たしますが，四半期に1回しか読まないデータでは，S3 Glacier Instant Retrieval より保存の料金が高くなります。"
+        ],
+        [
+          "D（Glacier Instant Retrieval）",
+          "◯",
+          "四半期に1回ほど読み，ミリ秒で取り出したい長期保管のデータ向けで，S3 Standard-IA より保存の料金が安いので正しいです。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "月に1回ほど → Standard-IA，四半期に1回ほど＋ミリ秒 → Glacier Instant Retrieval，年に1〜2回＋待てる → Flexible Retrieval・Deep Archive。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "見直しのたびに復元の作業と料金がかかり，アプリケーションからそのままミリ秒で表示できません。"
+    ],
+    [
+      "B",
+      "1つの AZ だけに保存するので，作り直せない写真には向きません。"
+    ],
+    [
+      "C",
+      "要件は満たしますが，四半期に1回しか読まないデータでは，S3 Glacier Instant Retrieval より保存の料金が高くなります。"
+    ],
+    [
+      "D",
+      "四半期に1回ほど読み，ミリ秒で取り出したい長期保管のデータ向けで，S3 Standard-IA より保存の料金が安いので正しいです。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://aws.amazon.com/s3/storage-classes/",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+    ]
+  }
+}

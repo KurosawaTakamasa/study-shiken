@@ -1,0 +1,16 @@
+{
+  "id": "saa-0091",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "Direct Connect 経由の通信を IPsec で暗号化する（Direct Connect の上に Site-to-Site VPN）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある証券会社は，データセンターと VPC を AWS Direct Connect の専用接続でつないでいる。社内の規定が改められ，データセンターと AWS の間の通信は IPsec で暗号化することが求められた。既存の Direct Connect の接続を使い続け，インターネットを経由せずに暗号化したい。この要件を満たす方法はどれか。",
+  "choices": [
+    "Direct Connect の仮想インターフェイスを経由して AWS Site-to-Site VPN の接続を作り，その IPsec の通信路で VPC と通信する。",
+    "インターネット回線を使って AWS Site-to-Site VPN の接続を作り，Direct Connect の接続はやめて VPN だけで VPC と通信する。",
+    "MACsec に対応した Direct Connect の専用接続に切り替え，データセンターと Direct Connect ロケーションの間を MACsec で暗号化する。",
+    "VPC に AWS Client VPN エンドポイントを作り，データセンターのサーバーごとにクライアントソフトウェアを入れて接続する。"
+  ],
+  "answerCount": 1
+}

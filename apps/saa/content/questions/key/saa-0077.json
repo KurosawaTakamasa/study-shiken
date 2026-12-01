@@ -1,0 +1,81 @@
+{
+  "id": "saa-0077",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS CloudTrail は，AWS のアカウントで行われた API の呼び出しを，だれが・いつ・どこから行ったかとともに記録します。セキュリティグループのルールの変更も API の呼び出しなので，CloudTrail で変更した人と時刻が分かります。AWS Config は，リソースの設定を記録して変更の履歴を残し，Config のルールで設定が基準に準拠しているかを評価します。2つを組み合わせると，独自の仕組みを作らずに監査の両方の問いに答えられます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS CloudTrail** は「**だれが・いつ・どの API を呼んだか**」を記録します。**AWS Config** は「**リソースの設定がどう変わったか**」を記録し，**ルール** で基準に準拠しているかを評価します。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "API の呼び出し（ルールの変更）",
+        "CloudTrail：だれが・いつ",
+        "Config：設定の履歴と準拠"
+      ],
+      "caption": "同じ変更を2つの面から記録する"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Config で人・CloudTrail で準拠）",
+          "×",
+          "役割が逆です。CloudTrail は準拠の評価をしません。"
+        ],
+        [
+          "B（CloudWatch だけ）",
+          "×",
+          "CloudWatch のメトリクスでは，だれが変更したかも，設定の履歴も分かりません。"
+        ],
+        [
+          "C（CloudTrail で人・Config で準拠）",
+          "◯",
+          "変更した人と時刻は CloudTrail，設定の履歴と準拠は Config で答えられます。"
+        ],
+        [
+          "D（フローログで人・Config で準拠）",
+          "×",
+          "VPC フローログは通信の記録で，だれがルールを変更したかは記録しません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「だれが・いつ API を」→ CloudTrail。「設定の履歴・基準に準拠しているか」→ Config。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "役割が逆で，CloudTrail は設定が基準に準拠しているかを評価しない。"
+    ],
+    [
+      "B",
+      "CloudWatch のメトリクスとアラームでは，変更した人も設定の履歴も分からない。"
+    ],
+    [
+      "C",
+      "変更した人と時刻は CloudTrail，設定の履歴と準拠は Config のルールで答えられる。"
+    ],
+    [
+      "D",
+      "VPC フローログは通信の記録で，ルールを変更した人と時刻は記録しない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+      "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+    ]
+  }
+}

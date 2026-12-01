@@ -1,0 +1,16 @@
+{
+  "id": "saa-0275",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "Compute Optimizer の推奨で EC2 のサイズと Lambda のメモリの設定を見直す",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，Amazon EC2 インスタンスで Web アプリケーションを，AWS Lambda 関数で画像の処理を動かしている。メトリクスを見ると，多くのインスタンスで CPU の使用率が低く，Lambda 関数にもメモリを多めに割り当てている。性能を保ちながら費用を下げたいが，インスタンスごと・関数ごとに適した設定を手作業で調べる時間はない。運用の手間を最小にして，最もコスト効率よくこの要件を満たすには，どうすればよいか。",
+  "choices": [
+    "EC2 インスタンスの分の Compute Savings Plans を購入し，Lambda 関数のメモリは今の設定のまま使い続ける。",
+    "Trusted Advisor のチェックで使用率の低い EC2 インスタンスを止め，Lambda 関数のメモリはすべて最小にする。",
+    "AWS Compute Optimizer を有効にし，EC2 のインスタンスタイプと Lambda のメモリの推奨に沿って設定を変える。",
+    "EC2 インスタンスを Auto Scaling グループに入れて台数を増やし，Lambda 関数にプロビジョニング済み同時実行を設定する。"
+  ],
+  "answerCount": 1
+}

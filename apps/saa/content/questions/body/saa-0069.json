@@ -1,0 +1,21 @@
+{
+  "id": "saa-0069",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "バケットポリシーの読み取り：aws:SourceVpce の条件で，特定の VPC エンドポイント以外からのアクセスを拒否する",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある研究機関は，バケット example-research-data に次のバケットポリシーだけを設定した。分析用の EC2 インスタンスは VPC の中にあり，ゲートウェイ型の VPC エンドポイント vpce-0a1b2c3d4e5f67890 を通ってこのバケットにアクセスする。研究員の IAM ユーザーには，このバケットへの s3:* を許可する IAM ポリシーがアタッチされている。このバケットポリシーの効果として正しいものはどれか。",
+  "code": {
+    "lang": "json",
+    "text": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Deny\",\n      \"Principal\": \"*\",\n      \"Action\": \"s3:*\",\n      \"Resource\": [\n        \"arn:aws:s3:::example-research-data\",\n        \"arn:aws:s3:::example-research-data/*\"\n      ],\n      \"Condition\": {\n        \"StringNotEquals\": { \"aws:SourceVpce\": \"vpce-0a1b2c3d4e5f67890\" }\n      }\n    }\n  ]\n}",
+    "caption": "バケット example-research-data のバケットポリシー"
+  },
+  "choices": [
+    "指定した VPC エンドポイントを通るリクエストは，IAM ポリシーに許可がなくても，このバケットポリシーで許可される。",
+    "研究員が自宅からインターネット経由でマネジメントコンソールを使うと，オブジェクトの一覧も取得も拒否される。",
+    "Deny はバケットの中のオブジェクトだけに効くので，VPC エンドポイント以外からでもバケットの設定は変更できる。",
+    "同じアカウントの IAM ユーザーには Deny が効かず，ほかのアカウントからのアクセスだけが拒否される。"
+  ],
+  "answerCount": 1
+}

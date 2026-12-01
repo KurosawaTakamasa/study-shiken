@@ -1,0 +1,83 @@
+{
+  "id": "saa-0010",
+  "answer": [
+    "B"
+  ],
+  "explanation": "aws:MultiFactorAuthPresent は，リクエストが MFA で認証された一時的な認証情報で送られたかを表す条件キーです。MFA を使わずにサインインしたときは値が false になり，BoolIfExists はキーがないときも条件に当てはまったものとして扱います。そのため2つめの文の Deny が当てはまり，停止と終了は Allow より優先される明示的な Deny で拒否されます。一覧の表示（ec2:Describe*）と起動は Deny の対象ではないので，1つめの文で許可されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**aws:MultiFactorAuthPresent** は，リクエストが MFA で認証されたかを表す条件キーです。MFA なしでサインインすると値は false です。**BoolIfExists** は，キーがないときも条件に当てはまったものとして扱います。"
+    },
+    {
+      "t": "code",
+      "lang": "text",
+      "caption": "効いている部分（2つめの文の条件）",
+      "text": "\"Condition\": { \"BoolIfExists\": { \"aws:MultiFactorAuthPresent\": \"false\" } }"
+    },
+    {
+      "t": "p",
+      "text": "したがって MFA なしでは2つめの文の **Deny** が当てはまり，停止と終了は拒否されます（明示的な Deny は Allow より優先）。Deny の Action にない **一覧の表示と起動** は，1つめの文で許可されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Deny の条件はキーがないときには当ては…）",
+          "×",
+          "BoolIfExists はキーがないときも条件に当てはまるとみなすので，MFA なしでは Deny が効く。"
+        ],
+        [
+          "B（インスタンスの一覧の表示と起動はできるが，…）",
+          "◯",
+          "停止と終了だけが明示的な Deny に当たり，一覧の表示と起動は Allow で許可されるので正しい。"
+        ],
+        [
+          "C（Deny の文が1つでもあるので，一覧の表…）",
+          "×",
+          "Deny は Action に書いた停止と終了だけに効き，ほかの操作には影響しない。"
+        ],
+        [
+          "D（停止と終了は拒否され，一覧の表示にも MF…）",
+          "×",
+          "一覧の表示（ec2:Describe*）は Deny の対象ではないので，MFA なしでも許可される。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "大事な操作だけ MFA を求める → その操作を Deny にし，条件に BoolIfExists と aws:MultiFactorAuthPresent が false を書く。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "BoolIfExists はキーがないときも条件に当てはまるとみなすので，MFA なしでは Deny が効く。"
+    ],
+    [
+      "B",
+      "停止と終了だけが明示的な Deny に当たり，一覧の表示と起動は Allow で許可されるので正しい。"
+    ],
+    [
+      "C",
+      "Deny は Action に書いた停止と終了だけに効き，ほかの操作には影響しない。"
+    ],
+    [
+      "D",
+      "一覧の表示（ec2:Describe*）は Deny の対象ではないので，MFA なしでも許可される。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_ec2_require-mfa.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "saa-0098",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon MQ は Apache ActiveMQ と RabbitMQ のマネージドなメッセージブローカーです。JMS・AMQP・STOMP・MQTT などの業界標準の API とプロトコルを使えるので，多くの場合はメッセージのコードを書き換えずに，接続先を変えるだけで移せます。ブローカーの準備・設定・保守は AWS が行うので，パッチ当てなどの手間も減ります。SQS や SNS は独自の API なので，送受信のコードの書き換えが必要です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Amazon MQ** は，ActiveMQ と RabbitMQ を AWS が管理して動かすサービスです。今のアプリが使っている **JMS・AMQP などの標準のプロトコル** のままつなげるのが強みです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（SQS に置き換え）",
+          "×",
+          "SQS は独自の API なので，送受信のコードを書き換える必要があります。"
+        ],
+        [
+          "B（Amazon MQ）",
+          "◯",
+          "標準のプロトコルのまま接続先を変えるだけで移せ，ブローカーの保守も AWS が行います。"
+        ],
+        [
+          "C（EC2 に ActiveMQ）",
+          "×",
+          "コードは変えずに済みますが，パッチ当てや障害の対応を自社で行うので手間が残ります。"
+        ],
+        [
+          "D（SNS に置き換え）",
+          "×",
+          "SNS も独自の API なので，コードの書き換えが必要です。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「既存の ActiveMQ・RabbitMQ」「JMS・AMQP」「コードを変えずに」→ Amazon MQ。新しく作るなら SQS・SNS。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "SQS は独自の API なので，送受信のコードを書き換える必要がある。"
+    ],
+    [
+      "B",
+      "Amazon MQ は標準のプロトコルのまま接続先を変えるだけで移せ，ブローカーの保守も AWS が行う。"
+    ],
+    [
+      "C",
+      "コードは変えずに済むが，ブローカーのパッチ当てや障害の対応を自社で行う手間が残る。"
+    ],
+    [
+      "D",
+      "SNS も独自の API なので，送受信のコードを書き換える必要がある。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/application-integration.html",
+      "https://docs.aws.amazon.com/amazon-mq/latest/migration-guide/concept-chapter-about.html"
+    ]
+  }
+}

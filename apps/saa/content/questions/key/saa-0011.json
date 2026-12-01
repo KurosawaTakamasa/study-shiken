@@ -1,0 +1,82 @@
+{
+  "id": "saa-0011",
+  "answer": [
+    "B"
+  ],
+  "explanation": "${aws:username} はポリシー変数で，リクエストした IAM ユーザーの名前に置き換えて評価されます。グループに付けたポリシーでも，評価はリクエストしたユーザーごとに行われるので，user-a には home/user-a/ が当てはまります。1つめの文は s3:prefix が home/user-a/ で始まる一覧だけを許可し，2つめの文は home/user-a/ の下のオブジェクトの読み書きだけを許可します。home/ の直下の一覧や，ほかの社員のフォルダのオブジェクトは，どの文でも許可されていないので暗黙的に拒否されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**${aws:username}** は **ポリシー変数** で，リクエストした IAM ユーザーの名前に置き換えて評価されます。グループのポリシーでも，ユーザーごとに置き換わります。"
+    },
+    {
+      "t": "code",
+      "lang": "text",
+      "caption": "user-a のリクエストでの置き換え",
+      "text": "home/${aws:username}/*  →  home/user-a/*"
+    },
+    {
+      "t": "p",
+      "text": "ListBucket はバケットに対する操作なので，**s3:prefix** の条件で一覧できる範囲を絞ります。GetObject・PutObject はオブジェクトの ARN で範囲を絞ります。どちらも **home/user-a/** の下だけが当てはまり，ほかは **暗黙的に拒否** されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（home/ の直下を一覧すると，ほかの社員…）",
+          "×",
+          "s3:prefix が home/ だけの一覧は条件に当てはまらないので，暗黙的に拒否される。"
+        ],
+        [
+          "B（home/user-a/ の下のオブジェク…）",
+          "◯",
+          "一覧も読み書きも home/user-a/ の下だけが許可されるので正しい。"
+        ],
+        [
+          "C（${aws:username} はグループ…）",
+          "×",
+          "ポリシー変数はグループのポリシーでも使え，リクエストしたユーザーの名前に置き換わる。"
+        ],
+        [
+          "D（home/user-b/ の下のオブジェク…）",
+          "×",
+          "Resource は home/user-a/ の下だけなので，ほかの社員のオブジェクトは暗黙的に拒否される。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ユーザーごとのフォルダ → ${aws:username} のポリシー変数。一覧は s3:prefix の条件，読み書きはオブジェクトの ARN で絞る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "s3:prefix が home/ だけの一覧は条件に当てはまらないので，暗黙的に拒否される。"
+    ],
+    [
+      "B",
+      "一覧も読み書きも home/user-a/ の下だけが許可されるので正しい。"
+    ],
+    [
+      "C",
+      "ポリシー変数はグループのポリシーでも使え，リクエストしたユーザーの名前に置き換わる。"
+    ],
+    [
+      "D",
+      "Resource は home/user-a/ の下だけなので，ほかの社員のオブジェクトは暗黙的に拒否される。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_s3_home-directory-console.html"
+    ]
+  }
+}

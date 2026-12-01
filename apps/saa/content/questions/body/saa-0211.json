@@ -1,0 +1,16 @@
+{
+  "id": "saa-0211",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "数十の VPC とオンプレミスを相互につなぐ（Transit Gateway と Direct Connect ゲートウェイ，トランジット VIF）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある物流の会社は，1つのリージョンで部署ごとに 40 の VPC を使っており，VPC は今後も増える。オンプレミスのデータセンターとは AWS Direct Connect の接続が1本ある。今は VPC の間を多数の VPC ピアリングで，オンプレミスとは VPC ごとのプライベート VIF でつないでおり，接続とルートの管理が大きな負担になっている。すべての VPC とオンプレミスを相互に通信させ，管理の手間を最小にするには，どうすればよいか。",
+  "choices": [
+    "Transit Gateway に各 VPC をアタッチし，Direct Connect ゲートウェイを関連付けて，トランジット VIF で接続する。",
+    "すべての VPC の間を VPC ピアリングでつなぎ，各 VPC の仮想プライベートゲートウェイにプライベート VIF を作る。",
+    "Transit Gateway に各 VPC をアタッチし，オンプレミスとは Direct Connect のパブリック VIF で Transit Gateway に接続する。",
+    "中継用の VPC を1つ作ってほかの VPC とピアリングし，オンプレミスとは中継用の VPC にプライベート VIF で接続する。"
+  ],
+  "answerCount": 1
+}

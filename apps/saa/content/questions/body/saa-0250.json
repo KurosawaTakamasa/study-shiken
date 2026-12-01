@@ -1,0 +1,21 @@
+{
+  "id": "saa-0250",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "S3 のライフサイクルの設定（JSON）の読み取り",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある EC サイトを運営する会社は，Web サーバーのアクセスログを Amazon S3 のバケットの logs/ プレフィックスに S3 Standard で保存している。費用を下げるため，バケットに次のライフサイクルの設定を適用した。バケットのバージョニングは有効にしていない。logs/ に保存したオブジェクトがどうなるかの説明として，正しいものはどれか。",
+  "code": {
+    "lang": "json",
+    "text": "{\n  \"Rules\": [\n    {\n      \"ID\": \"access-logs\",\n      \"Filter\": { \"Prefix\": \"logs/\" },\n      \"Status\": \"Enabled\",\n      \"Transitions\": [\n        { \"Days\": 30, \"StorageClass\": \"STANDARD_IA\" },\n        { \"Days\": 120, \"StorageClass\": \"GLACIER\" }\n      ],\n      \"Expiration\": { \"Days\": 365 }\n    }\n  ]\n}",
+    "caption": "バケットに適用したライフサイクルの設定"
+  },
+  "choices": [
+    "作成から30日後に S3 Standard-IA へ移り，120日後に S3 Glacier Deep Archive へ移り，365日後に削除される。",
+    "作成から30日後に S3 Standard-IA へ移り，120日後に S3 Glacier Flexible Retrieval へ移り，365日後に削除される。",
+    "作成から30日後に S3 Standard-IA へ移り，その120日後（作成から150日後）に S3 Glacier Flexible Retrieval へ移る。",
+    "バケット内のすべてのオブジェクトが，30日後に S3 Standard-IA へ，120日後に S3 Glacier Flexible Retrieval へ移る。"
+  ],
+  "answerCount": 1
+}

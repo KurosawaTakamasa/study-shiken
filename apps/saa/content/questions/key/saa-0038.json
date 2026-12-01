@@ -1,0 +1,86 @@
+{
+  "id": "saa-0038",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS Systems Manager Session Manager を使うと，インバウンドのポートを開けず，踏み台サーバーや SSH キーも使わずに，インスタンスにシェルで接続できます。インスタンス側の SSM Agent が Systems Manager へ外向きに接続するしくみなので，セキュリティグループにインバウンドのルールは要りません。必要なのは，Systems Manager 用の権限を持つ IAM ロール（インスタンスプロファイル）と，Systems Manager のエンドポイントへの経路（NAT ゲートウェイか VPC エンドポイント）です。だれが接続できるかは IAM のポリシーで制御でき，操作は AWS CloudTrail で監査できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS Systems Manager Session Manager** を使うと，インバウンドのポートを開けず，踏み台サーバーや SSH キーも使わずに，インスタンスにシェルで接続できます。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "管理者（IAM で許可）",
+        "Session Manager",
+        "SSM Agent（外向きに接続）",
+        "EC2 インスタンス"
+      ],
+      "caption": "通信の流れ"
+    },
+    {
+      "t": "p",
+      "text": "インスタンス側の SSM Agent が Systems Manager へ外向きに接続するしくみなので，セキュリティグループにインバウンドのルールは要りません。必要なのは，Systems Manager 用の権限を持つ IAM ロール（インスタンスプロファイル）と，Systems Manager のエンドポイントへの経路（NAT ゲートウェイか VPC エンドポイント）です。だれが接続できるかは IAM のポリシーで制御でき，操作は AWS CloudTrail で監査できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（踏み台を増やす）",
+          "×",
+          "踏み台サーバーも SSH のポートも残るので，指摘を解消できない。"
+        ],
+        [
+          "B（Session Manager）",
+          "◯",
+          "インバウンドのポートも SSH キーも使わず，IAM で接続を制御できる。"
+        ],
+        [
+          "C（SSH を全開放）",
+          "×",
+          "ポートを広く開けることになり，監査の指摘がさらに悪くなる。"
+        ],
+        [
+          "D（VPN で SSH）",
+          "×",
+          "SSH のポートと SSH キーの管理が残るうえ，VPN の用意と運用の手間がかかる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「ポートを開けない・踏み台をなくす・SSH キーを管理しない」→ Systems Manager Session Manager。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "踏み台サーバーも SSH のポートも残るので，指摘を解消できない。"
+    ],
+    [
+      "B",
+      "インバウンドのポートも SSH キーも使わず，IAM で接続を制御できる。"
+    ],
+    [
+      "C",
+      "ポートを広く開けることになり，監査の指摘がさらに悪くなる。"
+    ],
+    [
+      "D",
+      "SSH のポートと SSH キーの管理が残るうえ，VPN の用意と運用の手間がかかる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html",
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-prerequisites.html"
+    ]
+  }
+}

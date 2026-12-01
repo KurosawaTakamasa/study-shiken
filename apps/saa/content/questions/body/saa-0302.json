@@ -1,0 +1,17 @@
+{
+  "id": "saa-0302",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "EC2 で動かしている静的な Web サイトの費用を下げる（S3 に置き，CloudFront で配信）（2つ選択）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "あるイベント会社は，HTML・CSS・画像だけでできた静的な Web サイトを，Application Load Balancer の後ろの2台の Amazon EC2 インスタンスで配信している。サーバー側の処理はなく，アクセスは告知の直後に一時的に急増する。サーバーの管理をなくし，世界中の利用者に速く届けながら，最もコスト効率よく配信するには，どの組み合わせを選べばよいか。（2つ選択）",
+  "choices": [
+    "EC2 インスタンスを Auto Scaling グループに入れ，告知の前にスケジュールで台数を増やす。",
+    "Web サイトのファイルを Amazon EFS に置き，EC2 インスタンスの台数を1台に減らして配信する。",
+    "ALB の前に AWS Global Accelerator を置き，世界中からの通信を AWS のネットワークに乗せる。",
+    "Web サイトのファイルを Amazon S3 のバケットに置き，ブロックパブリックアクセスは有効のままにする。",
+    "Amazon CloudFront のディストリビューションを作り，オリジンアクセスコントロール（OAC）で S3 から読む。"
+  ],
+  "answerCount": 2
+}

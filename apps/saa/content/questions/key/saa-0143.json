@@ -1,0 +1,94 @@
+{
+  "id": "saa-0143",
+  "answer": [
+    "A",
+    "E"
+  ],
+  "explanation": "Aurora Auto Scaling は，CloudWatch の指標（レプリカの平均 CPU 使用率や接続数）と目標の値に応じて，Aurora レプリカの台数を最小と最大の間で自動で増減させます。リーダーエンドポイントは，クラスターの読み取り用の1つの接続先で，接続を使える Aurora レプリカに振り分けます。Auto Scaling で増えたレプリカもリーダーエンドポイントの振り分け先に入るので，台数が変わってもアプリの設定を変える必要がありません。この2つを組み合わせると，運用の手間を最小にして要件を満たせます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Aurora Auto Scaling** は，レプリカの平均 CPU 使用率などの指標と目標の値に応じて，**Aurora レプリカの台数** を自動で増減させます（ライターの負荷は対象外）。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "アプリの検索",
+        "リーダーエンドポイント",
+        "Aurora レプリカ（Auto Scaling で増減）"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**リーダーエンドポイント** は読み取り用の1つの接続先で，接続を Aurora レプリカに振り分けます。増えたレプリカも自動で振り分け先に入るので，アプリは接続先を1つ指定するだけで済みます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Aurora Auto Scaling）",
+          "◯",
+          "指標に応じてレプリカの台数を自動で増減させます。"
+        ],
+        [
+          "B（EC2 Auto Scaling グループ）",
+          "×",
+          "Aurora レプリカは EC2 Auto Scaling グループでは増減できません。"
+        ],
+        [
+          "C（ライターを大きくする）",
+          "×",
+          "読み取りをライターに集め，レプリカに分けることになりません。"
+        ],
+        [
+          "D（NLB に手で登録）",
+          "×",
+          "台数が変わるたびに手で登録し直す必要があります。"
+        ],
+        [
+          "E（リーダーエンドポイント）",
+          "◯",
+          "接続先を1つにまとめ，増えたレプリカにも自動で振り分けます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「Aurora の読み取りの台数を自動で増減」→ Aurora Auto Scaling。「接続先を1つに」→ リーダーエンドポイント。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Aurora Auto Scaling は指標と目標の値に応じて Aurora レプリカの台数を自動で増減させる。"
+    ],
+    [
+      "B",
+      "Aurora レプリカは EC2 Auto Scaling グループの起動テンプレートでは作れず，増減できない。"
+    ],
+    [
+      "C",
+      "検索をライターに集めることになり，レプリカの台数の自動の増減も実現しない。"
+    ],
+    [
+      "D",
+      "レプリカが増減するたびにターゲットを手で登録し直すので，運用の手間が大きい。"
+    ],
+    [
+      "E",
+      "リーダーエンドポイントは接続を Aurora レプリカに振り分け，増えたレプリカも自動で対象に入る。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Integrating.AutoScaling.html",
+      "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html"
+    ]
+  }
+}

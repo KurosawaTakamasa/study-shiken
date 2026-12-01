@@ -1,0 +1,98 @@
+{
+  "id": "saa-0197",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon Neptune はグラフ DB で，データ（頂点）とつながり（辺）をそのまま保存し，つながりを何段もたどる検索を速く行えます。SNS の知り合いの推薦のように「関係」をたどる処理は，グラフ DB の代表的な使い道です。DocumentDB は JSON のドキュメント，Keyspaces は Cassandra 互換の大量の書き込み，Redshift は分析の集計に向いた DB で，つながりを何段もたどる検索には向きません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Amazon Neptune** は **グラフ DB** です。データを頂点，関係を辺として保存するので，「友達の友達」のように **つながりを何段もたどる検索** をリレーショナル DB の結合より速く行えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "DB",
+        "得意なこと"
+      ],
+      "rows": [
+        [
+          "Neptune",
+          "グラフ（SNS のつながり・推薦・不正の検出）"
+        ],
+        [
+          "DocumentDB",
+          "JSON のドキュメント（MongoDB 互換）"
+        ],
+        [
+          "Keyspaces",
+          "Apache Cassandra 互換の表（CQL）"
+        ],
+        [
+          "Redshift",
+          "大量のデータの分析・集計（データウェアハウス）"
+        ]
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（DocumentDB）",
+          "×",
+          "ドキュメントを保存する DB で，つながりを何段もたどるにはアプリで何度も読み直す必要があります。"
+        ],
+        [
+          "B（Keyspaces）",
+          "×",
+          "Cassandra 互換の表で，つながりを何段もたどる検索は得意ではありません。"
+        ],
+        [
+          "C（Neptune）",
+          "◯",
+          "グラフ DB なので，つながりをたどる検索を速く行えます。"
+        ],
+        [
+          "D（Redshift）",
+          "×",
+          "分析の集計に向いた DB で，アプリからの推薦の検索には向きません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "関係・つながり → Neptune。JSON・MongoDB → DocumentDB。Cassandra → Keyspaces。分析 → Redshift。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "DocumentDB はドキュメントを保存する DB で，つながりを何段もたどる検索は得意ではない。"
+    ],
+    [
+      "B",
+      "Keyspaces は Cassandra 互換の表で，つながりをたどる検索には向かない。"
+    ],
+    [
+      "C",
+      "Neptune はグラフ DB で，つながりを何段もたどる検索を速く行える。"
+    ],
+    [
+      "D",
+      "Redshift は分析の集計に向いたデータウェアハウスで，アプリからの推薦の検索には向かない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://aws.amazon.com/neptune/getting-started/",
+      "https://aws.amazon.com/keyspaces/faqs/",
+      "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html"
+    ]
+  }
+}

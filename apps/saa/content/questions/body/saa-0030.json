@@ -1,0 +1,16 @@
+{
+  "id": "saa-0030",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "オンプレミスの AD の利用者で AWS にサインイン（AD Connector と Identity Center）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある製造業の会社は，オンプレミスの Active Directory で社員のアカウントとパスワードのポリシーを管理しており，オンプレミスと AWS は AWS Site-to-Site VPN でつながっている。社員が今の AD のユーザー名とパスワードで，AWS Organizations の複数のアカウントにサインインできるようにしたい。AWS 上にドメインコントローラーを置かず，運用の手間を最小にしたい。どうすればよいか。",
+  "choices": [
+    "AD Connector を作成して IAM Identity Center の ID ソースにし，AD のグループに許可セットを割り当てる。",
+    "AWS Managed Microsoft AD を作成してオンプレミスの AD と信頼関係を結び，Identity Center の ID ソースにする。",
+    "Identity Center のディレクトリに社員のユーザーを作り，オンプレミスの AD と同じパスワードを設定してもらう。",
+    "各アカウントに社員ごとの IAM ユーザーを作り，AD のグループと同じ名前の IAM グループに入れて権限を与える。"
+  ],
+  "answerCount": 1
+}

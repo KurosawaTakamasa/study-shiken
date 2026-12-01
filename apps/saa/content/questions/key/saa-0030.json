@@ -1,0 +1,86 @@
+{
+  "id": "saa-0030",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AD Connector は，ディレクトリへの要求をオンプレミスの AD へ中継するゲートウェイで，クラウドに情報をキャッシュしません。AD Connector を IAM Identity Center の ID ソースにすると，社員は今の AD のユーザー名とパスワードでサインインでき，認証はオンプレミスの AD で行われます。AD のグループに許可セットを割り当てれば，複数のアカウントへのアクセスをまとめて管理できます。AWS 上にドメインコントローラーを置く必要もありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AD Connector** は，サインインなどの要求を **オンプレミスの AD へ中継** するゲートウェイです。AWS 上にドメインコントローラーを置かず，パスワードのポリシーもオンプレミスの AD のものがそのまま効きます。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "社員",
+        "IAM Identity Center",
+        "AD Connector",
+        "オンプレミスの AD（VPN 経由）"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Identity Center の ID ソースを Active Directory（AD Connector）にし，AD のグループに **許可セット** を割り当てると，Organizations の複数のアカウントへのアクセスをまとめて管理できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AD Connector ＋ Identity Center）",
+          "◯",
+          "オンプレミスの AD で認証し，AWS に DC を置かずに複数のアカウントへサインインできるので正しい。"
+        ],
+        [
+          "B（Managed Microsoft AD ＋ 信頼関係）",
+          "×",
+          "動くが，AWS 上にドメインコントローラーを置くことになり，条件に合わない。"
+        ],
+        [
+          "C（Identity Center のディレクトリ）",
+          "×",
+          "ID とパスワードを二重に管理することになり，今の AD のパスワードでのサインインにならない。"
+        ],
+        [
+          "D（アカウントごとの IAM ユーザー）",
+          "×",
+          "ユーザーを二重に管理し，アカウントの数だけ手間が増える。AD の認証も使われない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "既存のオンプレミスの AD でサインイン ＋ AWS に DC を置かない → AD Connector ＋ IAM Identity Center。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "オンプレミスの AD で認証し，AWS に DC を置かずに複数のアカウントへサインインできるので正しい。"
+    ],
+    [
+      "B",
+      "動くが，AWS 上にドメインコントローラーを置くことになり，条件に合わない。"
+    ],
+    [
+      "C",
+      "ID とパスワードを二重に管理することになり，今の AD のパスワードでのサインインにならない。"
+    ],
+    [
+      "D",
+      "ユーザーを二重に管理し，アカウントの数だけ手間が増える。AD の認証も使われない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_ad_connector.html",
+      "https://docs.aws.amazon.com/singlesignon/latest/userguide/connectonpremad.html",
+      "https://docs.aws.amazon.com/singlesignon/latest/userguide/gs-ad.html"
+    ]
+  }
+}

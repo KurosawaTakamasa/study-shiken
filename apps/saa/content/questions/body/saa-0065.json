@@ -1,0 +1,17 @@
+{
+  "id": "saa-0065",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "転送中のデータの暗号化を強制する（aws:SecureTransport と ALB の HTTPS）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，Application Load Balancer（ALB）の背後の Amazon EC2 インスタンスで Web アプリケーションを動かし，利用者がアップロードしたファイルを Amazon S3 に保存している。監査で，利用者と ALB の間，およびアプリケーションと S3 の間の転送中のデータを必ず暗号化することを求められた。運用の手間を最小にしてこの要件を満たすには，どの組み合わせを行えばよいか。（2つ選択）",
+  "choices": [
+    "S3 バケットの既定の暗号化を SSE-KMS に変え，カスタマーマネージドキーでオブジェクトを暗号化する。",
+    "S3 のバケットポリシーで，aws:SecureTransport が false のリクエストをすべて拒否する文を加える。",
+    "ALB の HTTP リスナーはそのまま残し，EC2 インスタンスのセキュリティグループで443番ポートだけを許可する。",
+    "ACM で発行した証明書を使って ALB に HTTPS リスナーを作り，HTTP のリクエストは HTTPS へリダイレクトする。",
+    "EBS の既定の暗号化を有効にし，EC2 インスタンスに一時的に置くファイルを暗号化する。"
+  ],
+  "answerCount": 2
+}

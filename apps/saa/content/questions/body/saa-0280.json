@@ -1,0 +1,16 @@
+{
+  "id": "saa-0280",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "めったに読まれない項目が多い DynamoDB の表の費用を下げる（Standard-IA テーブルクラス）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある交流サイトを運営する会社は，利用者の投稿を Amazon DynamoDB の表に保存している。表には数年分の投稿が数十 TB あり，古い投稿はめったに読まれないが，読まれたときは新しい投稿と同じ速さで返す必要がある。請求を調べると，表の費用の大半はストレージが占めていた。アプリケーションのコードを変えずに，最もコスト効率よく表の費用を下げる方法はどれか。",
+  "choices": [
+    "表のキャパシティモードをプロビジョンドに変え，読み書きのキャパシティに Auto Scaling を設定する。",
+    "古い投稿を Amazon S3 Glacier Flexible Retrieval へ移し，読まれたときに取り出して返す。",
+    "表のテーブルクラスを DynamoDB Standard-IA に変え，同じ API とエンドポイントで使い続ける。",
+    "表の前に DynamoDB Accelerator（DAX）のクラスターを置き，古い投稿の読み取りをキャッシュから返す。"
+  ],
+  "answerCount": 1
+}

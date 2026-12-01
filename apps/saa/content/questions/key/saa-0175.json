@@ -1,0 +1,74 @@
+{
+  "id": "saa-0175",
+  "answer": [
+    "A"
+  ],
+  "explanation": "DeletionPolicy は，スタックを削除したときにそのリソースをどう扱うかを決める属性です。Snapshot にすると，CloudFormation は DB インスタンスのスナップショットを作ってから DB インスタンスを削除するので，データはスナップショットから復元でき，DB インスタンスの料金はかかりません（スナップショットの保存料金はかかります）。Retain は DB インスタンスそのものを残すので，動き続けて料金がかかります。UpdateReplacePolicy は更新でリソースが置き換わるときの扱いで，スタックの削除には効きません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "DeletionPolicy の値：**Delete**＝消す，**Retain**＝リソースを残す（料金がかかり続ける），**Snapshot**＝スナップショットを作ってから消す。RDS の DB インスタンスや EBS ボリュームなど，スナップショットに対応したリソースで使えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Snapshot）",
+          "◯",
+          "データはスナップショットに残り，DB インスタンスは削除されるので料金を抑えられます。"
+        ],
+        [
+          "B（Retain）",
+          "×",
+          "データは残りますが，DB インスタンスが動き続けて料金がかかります。"
+        ],
+        [
+          "C（UpdateReplacePolicy）",
+          "×",
+          "更新でリソースが置き換わるときの扱いで，スタックの削除ではデータが消えます。"
+        ],
+        [
+          "D（削除保護）",
+          "×",
+          "スタックを削除できなくなるだけで，検証後にスタックを消す運用と合いません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "スタックの削除でデータを残す → DeletionPolicy（Snapshot は料金を抑える，Retain はリソースごと残す）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "スナップショットを作ってから DB インスタンスを消すので，データを残しつつ料金を抑えられ正しい。"
+    ],
+    [
+      "B",
+      "DB インスタンスが残って動き続けるので，使わない料金がかかる。"
+    ],
+    [
+      "C",
+      "UpdateReplacePolicy は置き換えのときの扱いで，削除のときはデータが消える。"
+    ],
+    [
+      "D",
+      "スタックを削除できなくなり，検証後にスタックを消す運用と合わない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html",
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-updatereplacepolicy.html",
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-protect-stacks.html",
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-rds-dbinstance.html"
+    ]
+  }
+}

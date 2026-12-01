@@ -1,0 +1,72 @@
+{
+  "id": "saa-0053",
+  "answer": [
+    "A"
+  ],
+  "explanation": "CloudFront の署名付き Cookie は，今の URL を変えたくないときや，会員向けのエリアのように多数のファイルへのアクセスをまとめて許可したいときに使います。ログインした会員に Set-Cookie で署名付き Cookie を渡せば，その Cookie を持つリクエストだけが指定したパスのファイルを受け取れます。署名付き URL はファイルごとに URL が変わるので，数百のファイルに分かれた動画では URL の作り直しが多くなります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CloudFront の限定公開には **署名付き URL** と **署名付き Cookie** があります。1つのファイルなら署名付き URL，**多数のファイル** や **URL を変えたくない** ときは署名付き Cookie です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（署名付き Cookie）",
+          "◯",
+          "URL を変えずに，会員向けのパスにある多数のファイルへのアクセスをまとめて許可できます。"
+        ],
+        [
+          "B（署名付き URL）",
+          "×",
+          "会員だけに限れますが，ファイルごとに URL が変わり，作り直す改修が大きくなります。"
+        ],
+        [
+          "C（地理的制限）",
+          "×",
+          "国で制限するだけで，ログインした有料会員かどうかは区別できません。"
+        ],
+        [
+          "D（推測しにくいフォルダー）",
+          "×",
+          "公開されたバケットは URL を知れば誰でも読め，会員だけに限れません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "多数のファイル・URL を変えたくない → 署名付き Cookie，1つのファイル → 署名付き URL。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "署名付き Cookie で，URL を変えずに多数のファイルへのアクセスをまとめて許可できる。"
+    ],
+    [
+      "B",
+      "ファイルごとに署名した URL が必要で，URL が変わり改修が大きくなる。"
+    ],
+    [
+      "C",
+      "国で制限するだけで，有料会員かどうかを区別できない。"
+    ],
+    [
+      "D",
+      "公開されたバケットは URL を知れば誰でも読めるので，会員に限れない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-cookies.html",
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-overview.html"
+    ]
+  }
+}

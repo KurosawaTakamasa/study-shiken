@@ -1,0 +1,16 @@
+{
+  "id": "saa-0292",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "毎月大量のデータをオンプレミスへ送る費用を下げる（Direct Connect のデータ転送の料金）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある研究機関は，AWS で解析した結果のデータを，毎月数十 TB ずつオンプレミスのデータセンターへ送っている。今はインターネット経由の AWS Site-to-Site VPN を使っており，データ転送の料金が高い。この送信は今後何年も続き，安定した帯域も必要である。専用の回線の準備に数週間かかってもよい。長期的に最もコスト効率よく送るにはどうすればよいか。",
+  "choices": [
+    "AWS Direct Connect の接続を用意し，プライベート仮想インターフェイスを通してデータを送る。",
+    "Site-to-Site VPN の接続でアクセラレーションを有効にし，AWS のネットワークを通してデータを送る。",
+    "Amazon S3 Transfer Acceleration を有効にし，オンプレミスから S3 のデータを高速に読み出させる。",
+    "Transit Gateway に Site-to-Site VPN の接続を複数つなぎ，ECMP で帯域を増やしてデータを送る。"
+  ],
+  "answerCount": 1
+}

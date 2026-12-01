@@ -1,0 +1,81 @@
+{
+  "id": "saa-0220",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon Data Firehose は，受け取ったデータをバッファにためて，決めた大きさか間隔に達したら S3 などに配信するマネージドのサービスです。レコードの形式の変換を有効にすると，JSON を列指向の Apache Parquet に変えてから S3 に保存できます（スキーマは AWS Glue Data Catalog のテーブルで指定します）。Parquet は必要な列だけを読めるので，Athena が読み取るデータの量を減らせます。数分の遅れは許されているので，バッファでまとめて大きめのファイルにするのも問題ありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Firehose のバッファ** でデータをまとめて S3 に配信し，**レコードの形式の変換** で JSON を **Parquet**（列指向）にします。サーバーは要りません。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "Web サイト（クリックの記録・JSON）",
+        "Amazon Data Firehose（バッファ・Parquet に変換）",
+        "Amazon S3",
+        "Amazon Athena"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Kinesis Data Streams ＋ EC2）",
+          "×",
+          "動きますが，EC2 のアプリケーションを作って管理するので運用の手間が大きくなります。"
+        ],
+        [
+          "B（Firehose ＋ Parquet への変換）",
+          "◯",
+          "バッファでまとめて配信し，Parquet への変換も Firehose に任せられます。"
+        ],
+        [
+          "C（Firehose ＋ JSON を GZIP）",
+          "×",
+          "圧縮で大きさは減りますが，JSON は行指向なので，必要な列だけを読むことはできません。"
+        ],
+        [
+          "D（SQS ＋ Lambda で1件ずつ）",
+          "×",
+          "小さなファイルが大量にでき，列指向の形式にもならないので分析の効率が悪くなります。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「S3 に溜める・数分遅れてよい・最小の運用」→ Firehose。「列指向で Athena を安く」→ Parquet への変換。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "動くが，変換のアプリケーションと EC2 を管理する手間がかかる。"
+    ],
+    [
+      "B",
+      "Firehose のバッファと形式の変換で，サーバーなしに Parquet で S3 に溜められる。"
+    ],
+    [
+      "C",
+      "圧縮はできるが JSON のままなので，列指向の形式で保存する要件を満たさない。"
+    ],
+    [
+      "D",
+      "小さなファイルが大量にでき，列指向でもないので Athena の読み取り量を減らせない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/firehose/latest/dev/create-configure-backup.html",
+      "https://docs.aws.amazon.com/firehose/latest/dev/record-format-conversion.html"
+    ]
+  }
+}

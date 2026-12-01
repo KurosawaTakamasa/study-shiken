@@ -1,0 +1,16 @@
+{
+  "id": "saa-0208",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "NLB の特徴（固定の IP アドレス，TCP・UDP，非常に小さい遅延）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある証券の会社は，取引の注文を受けるサーバーを Amazon EC2 インスタンスで動かしている。取引先は自社のファイアウォールで接続先の IP アドレスを許可する必要があるため，接続先の IP アドレスが変わらないことが求められる。通信は独自のプロトコルを使った TCP で，大量の接続を非常に小さい遅延で処理する必要がある。この要件を満たすロードバランサーの構成として，最も適切なものはどれか。",
+  "choices": [
+    "Application Load Balancer を使い，パスに基づくルーティングで注文の種類ごとにターゲットグループを分ける。",
+    "Gateway Load Balancer を使い，注文を受ける EC2 インスタンスをファイアウォールのアプライアンスとして登録する。",
+    "Application Load Balancer の前に Amazon CloudFront を置き，エッジロケーションで取引先の TCP の接続を受ける。",
+    "Network Load Balancer を使い，各アベイラビリティーゾーンに Elastic IP アドレスを割り当てて TCP のリスナーで受ける。"
+  ],
+  "answerCount": 1
+}

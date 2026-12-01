@@ -1,0 +1,16 @@
+{
+  "id": "saa-0240",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "数百 TB の NAS のデータを Direct Connect 経由で移し，切り替えまで差分を同期する（DataSync と帯域の制限）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "あるメディアの会社は，オンプレミスの NAS（NFS）にある約 400 TB の映像素材を Amazon S3 に移す。データセンターと AWS は AWS Direct Connect でつながっており，同じ回線を業務の通信にも使っている。移行中も NAS では素材の追加と更新が続くため，切り替えの日まで差分を同期したい。業務の通信を妨げず，インターネットを通さないことを最優先にすると，どの方法がよいか。",
+  "choices": [
+    "AWS DataSync のエージェントを置き，帯域の上限を決めたタスクを Direct Connect 経由で動かして，変更分を繰り返し転送する。",
+    "AWS DataSync のエージェントを置き，帯域の上限を決めずにタスクを Direct Connect 経由で動かして，変更分を繰り返し転送する。",
+    "AWS Transfer Family で SFTP サーバーを作り，オンプレミスのスクリプトから Direct Connect 経由で素材を毎晩送る。",
+    "S3 Transfer Acceleration を有効にし，AWS CLI からインターネット経由でマルチパートアップロードを繰り返す。"
+  ],
+  "answerCount": 1
+}

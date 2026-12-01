@@ -1,0 +1,75 @@
+{
+  "id": "saa-0168",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon Textract は，スキャンした書類の画像や PDF から文字を読み取るだけでなく，フォームのキーと値の組（「氏名：〇〇」など）や，表のセルの内容を構造のまま取り出せるマネージドサービスです。学習済みのモデルを API で呼ぶだけなので，モデルを作る必要はありません。Rekognition は画像や動画の物・顔・場面の分析，Comprehend は文章の分析，Transcribe は音声の文字起こしが役割です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "名前の近い AI のサービスは，**入力の種類**で見分けます。書類の画像 → **Textract**，写真・動画 → Rekognition，文章 → Comprehend（分析）・Translate（翻訳），音声 → Transcribe（文字に），文字 → Polly（音声に），会話のボット → Lex。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Rekognition）",
+          "×",
+          "物や顔や場面の分析が役割で，書類の記入欄や表を構造のまま取り出す用途ではありません。"
+        ],
+        [
+          "B（Comprehend）",
+          "×",
+          "文章（テキスト）の感情やエンティティを分析するサービスで，画像は読めません。"
+        ],
+        [
+          "C（Textract）",
+          "◯",
+          "書類の画像からキーと値の組と表のセルを取り出せます。"
+        ],
+        [
+          "D（Transcribe）",
+          "×",
+          "音声を文字にするサービスで，画像は扱えません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "書類の画像から項目と表 → Textract。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Rekognition は物や顔や場面の分析が役割で，書類の項目と表を取り出す用途ではない。"
+    ],
+    [
+      "B",
+      "Comprehend は文章を分析するサービスで，画像から文字を読み取れない。"
+    ],
+    [
+      "C",
+      "Textract は書類の画像からキーと値の組と表を取り出せるので正しい。"
+    ],
+    [
+      "D",
+      "Transcribe は音声を文字にするサービスで，画像は扱えない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
+      "https://docs.aws.amazon.com/textract/latest/dg/how-it-works-tables.html",
+      "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html",
+      "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+      "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html"
+    ]
+  }
+}

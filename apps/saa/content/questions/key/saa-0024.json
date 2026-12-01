@@ -1,0 +1,83 @@
+{
+  "id": "saa-0024",
+  "answer": [
+    "A"
+  ],
+  "explanation": "aws:PrincipalOrgID は，リクエストしたプリンシパルが属する組織の ID を比べる条件キーです。バケットポリシーでこの条件を使うと，アカウント ID を並べなくても組織のアカウントだけを対象にでき，アカウントが増えたり減ったりしても書き換えが要りません。組織 ID と一致しないプリンシパルを Deny の文で拒否しておけば，ほかの文で誤って組織の外のアカウントを許可しても，読み書きは拒否されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**aws:PrincipalOrgID** は，リクエストしたプリンシパルが属する **組織の ID** を比べる条件キーです。アカウント ID を並べる代わりに使え，アカウントの増減に合わせた書き換えが要りません。"
+    },
+    {
+      "t": "code",
+      "lang": "json",
+      "caption": "組織の外を拒否する文の例（組織 ID は例）",
+      "text": "{\n  \"Effect\": \"Deny\",\n  \"Principal\": \"*\",\n  \"Action\": \"s3:*\",\n  \"Resource\": \"arn:aws:s3:::example-analytics/*\",\n  \"Condition\": {\n    \"StringNotEquals\": { \"aws:PrincipalOrgID\": \"o-exampleorgid\" }\n  }\n}"
+    },
+    {
+      "t": "p",
+      "text": "明示的な Deny は Allow より優先されるので，ほかの文で誤って組織の外のアカウントを許可しても拒否されます。なお，この条件は AWS のサービスからの書き込み（CloudTrail のログの配信など）も止めるので，その場合は別の条件で除外します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（aws:PrincipalOrgID）",
+          "◯",
+          "組織のアカウントだけに限れ，アカウントが増えても書き換えが要りません。"
+        ],
+        [
+          "B（aws:SourceIp）",
+          "×",
+          "IP アドレスの一覧の管理が必要になり，手間が増えます。組織の外かどうかも判断できません。"
+        ],
+        [
+          "C（ブロックパブリックアクセス）",
+          "×",
+          "公開を防ぐ機能で，アカウント ID を指定した他のアカウントへの許可は防げず，手作業も残ります。"
+        ],
+        [
+          "D（SCP で拒否）",
+          "×",
+          "SCP は組織の中のアカウントにだけ効き，組織の外のアカウントの操作は止められません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "組織のアカウントだけに限る → aws:PrincipalOrgID。組織の外の利用者には SCP は効かない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "aws:PrincipalOrgID で組織のアカウントだけに限れ，Deny で組織の外を拒否できるので正しい。"
+    ],
+    [
+      "B",
+      "IP アドレスの一覧を管理する手間が増え，組織の外のアカウントかどうかで判断することもできない。"
+    ],
+    [
+      "C",
+      "公開を防ぐ機能で，アカウント ID を指定した他のアカウントへの許可は防げず，手作業の管理も残る。"
+    ],
+    [
+      "D",
+      "SCP は組織の中のアカウントのプリンシパルにだけ効き，組織の外のアカウントの操作は止められない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html",
+      "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+    ]
+  }
+}

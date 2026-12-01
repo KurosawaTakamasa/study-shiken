@@ -1,0 +1,78 @@
+{
+  "id": "saa-0272",
+  "answer": [
+    "B"
+  ],
+  "explanation": "この SCP は，起動するインスタンスタイプが t3.*・t4g.*・m7g.large のどれにも当てはまらないとき，ec2:RunInstances を拒否します。SCP は権限を与えるものではなく，アカウントで使える権限の上限を決めるだけなので，t3.large を起動するには利用者の IAM ポリシーでも許可が必要です。m7g.xlarge は一覧に当てはまらないので，IAM ポリシーで許可していても拒否されます。SCP はメンバーアカウントの root ユーザーにも効き，すでに動いているインスタンスを止めることはありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "SCP は **権限の上限（ガードレール）** を決めるだけで，**権限そのものは与えません**。明示的な Deny は，IAM ポリシーの Allow より優先されます。"
+    },
+    {
+      "t": "code",
+      "lang": "text",
+      "caption": "効いている部分",
+      "text": "\"StringNotLike\": {\n  \"ec2:InstanceType\": [\"t3.*\", \"t4g.*\", \"m7g.large\"]\n}\n→ 一覧に当てはまらないタイプの RunInstances を拒否"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（IAM で許可すれば m7g.xlarge も可）",
+          "×",
+          "m7g.xlarge は StringNotLike の一覧に当てはまらないので，SCP の Deny が優先され拒否されます。"
+        ],
+        [
+          "B（t3.large には IAM の許可も必要）",
+          "◯",
+          "SCP は権限を与えないので，IAM ポリシーでの許可が必要です。"
+        ],
+        [
+          "C（動いているインスタンスを停止）",
+          "×",
+          "SCP は API の呼び出しを許可・拒否するだけで，すでに動いているインスタンスには何もしません。"
+        ],
+        [
+          "D（root ユーザーは対象外）",
+          "×",
+          "SCP はメンバーアカウントの root ユーザーにも効きます。対象外なのは管理アカウントです。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "SCP は権限を与えない・メンバーアカウントの root ユーザーにも効く・管理アカウントには効かない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "m7g.xlarge は StringNotLike の一覧に当てはまらないので，SCP の Deny が優先され拒否されます。"
+    ],
+    [
+      "B",
+      "SCP は権限を与えないので，IAM ポリシーでの許可が必要です。"
+    ],
+    [
+      "C",
+      "SCP は API の呼び出しを許可・拒否するだけで，すでに動いているインスタンスには何もしません。"
+    ],
+    [
+      "D",
+      "SCP はメンバーアカウントの root ユーザーにも効きます。対象外なのは管理アカウントです。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+      "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_syntax.html"
+    ]
+  }
+}

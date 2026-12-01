@@ -1,0 +1,72 @@
+{
+  "id": "saa-0262",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Compute Savings Plans は，1時間あたりの利用額を1年か3年約束する代わりに，EC2 の利用をインスタンスファミリー・サイズ・AZ・リージョン・OS・テナンシーを問わず割り引き，Fargate と Lambda の利用にも自動で適用されます。ファミリーを変えたりリージョンを移したりしても，交換などの手続きなしで割引が続きます。EC2 Instance Savings Plans とリザーブドインスタンスは EC2 だけが対象で，Fargate と Lambda は割り引かれません。コンバーティブルリザーブドインスタンスは変更できますが，手作業の交換が必要です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Compute Savings Plans** は EC2（ファミリー・リージョンを問わず）・**Fargate**・**Lambda** にまとめて自動で割引が適用されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Compute Savings Plans）",
+          "◯",
+          "3つすべてを割り引き，ファミリーやリージョンを変えても手続きが要りません。"
+        ],
+        [
+          "B（EC2 Instance Savings Plans）",
+          "×",
+          "1つのリージョンの1つのファミリーの EC2 だけが対象で，Fargate と Lambda は割り引かれません。"
+        ],
+        [
+          "C（スタンダードリザーブドインスタンス）",
+          "×",
+          "EC2 だけが対象で，ファミリーやリージョンを変えると割引を受けられなくなります。"
+        ],
+        [
+          "D（コンバーティブルリザーブドインスタンス）",
+          "×",
+          "変更はできますが手作業の交換が必要で，Fargate と Lambda も割り引かれません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "EC2 に加えて Fargate・Lambda も，変える可能性がある → Compute Savings Plans。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "EC2・Fargate・Lambda をまとめて割り引き，ファミリーやリージョンを変えても手続きが要らない。"
+    ],
+    [
+      "B",
+      "EC2 の1つのファミリー・1つのリージョンだけが対象で，Fargate と Lambda は割り引かれない。"
+    ],
+    [
+      "C",
+      "EC2 だけが対象で，ファミリーやリージョンを変えると割引を受けられない。"
+    ],
+    [
+      "D",
+      "手作業の交換が必要で，Fargate と Lambda も割り引かれない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html",
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html"
+    ]
+  }
+}

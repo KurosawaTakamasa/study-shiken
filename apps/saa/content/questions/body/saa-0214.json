@@ -1,0 +1,17 @@
+{
+  "id": "saa-0214",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "Direct Connect の回線の障害に備える（別のロケーションの2本目の Direct Connect，または Site-to-Site VPN を予備にする）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある保険の会社は，オンプレミスのデータセンターと VPC を，1つの Direct Connect ロケーションにある1本の AWS Direct Connect の接続で結んでいる。監査で，この接続が単一障害点になっていると指摘された。既存の Direct Connect の接続は使い続けたまま，回線や機器だけでなく Direct Connect ロケーション全体の障害でも通信を続けられるように，予備の経路を用意したい。この要件を満たす方法はどれか。（2つ選択）",
+  "choices": [
+    "別の Direct Connect ロケーションに2本目の Direct Connect の接続を用意し，BGP で両方の経路を使えるようにする。",
+    "AWS Site-to-Site VPN を予備の経路として用意し，Direct Connect の障害時は BGP で VPN の経路に切り替える。",
+    "同じ Direct Connect ロケーションに2本目の接続を追加し，今の接続とリンクアグリゲーショングループ（LAG）にまとめる。",
+    "今の Direct Connect の接続に2つ目のプライベート VIF を作り，2つの VIF で同じ VPC に接続するようにする。",
+    "VPC にインターネットゲートウェイを付け，障害時はオンプレミスから VPC のプライベート IP アドレスへ直接接続する。"
+  ],
+  "answerCount": 2
+}

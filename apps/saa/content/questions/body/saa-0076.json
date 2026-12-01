@@ -1,0 +1,16 @@
+{
+  "id": "saa-0076",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "Amazon GuardDuty（脅威の検出）・Amazon Inspector（脆弱性）・Amazon Macie（機密データ）の役割の違い",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある保険会社は，顧客の申込書の画像を Amazon S3 に保存し，Amazon EC2 で業務アプリを動かしている。セキュリティの担当者は，次の3つを AWS のマネージドサービスで行いたい。（1）不審な API の呼び出しや悪意のある通信の検出（2）EC2 のソフトウェアの既知の脆弱性の検出（3）S3 に保存したデータの中の個人情報の検出。運用の手間を最も少なくできるサービスの組み合わせはどれか。",
+  "choices": [
+    "（1）に Amazon Inspector，（2）に Amazon GuardDuty，（3）に Amazon Macie を使う。",
+    "（1）に Amazon GuardDuty，（2）に Amazon Inspector，（3）に Amazon Macie を使う。",
+    "（1）に Amazon GuardDuty，（2）に Amazon Macie，（3）に Amazon Inspector を使う。",
+    "（1）に Amazon Macie，（2）に Amazon Inspector，（3）に Amazon GuardDuty を使う。"
+  ],
+  "answerCount": 1
+}

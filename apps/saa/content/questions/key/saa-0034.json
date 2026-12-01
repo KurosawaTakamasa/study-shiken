@@ -1,0 +1,85 @@
+{
+  "id": "saa-0034",
+  "answer": [
+    "C"
+  ],
+  "explanation": "RDS の IAM データベース認証を使うと，パスワードの代わりに認証トークンで接続できます。トークンは AWS の SDK や CLI で作り，15分で期限が切れます。EC2 インスタンスのロールに rds-db:connect を許可すれば，接続してよいかを IAM の権限で管理でき，アプリにデータベースのパスワードを持たせる必要がありません。Secrets Manager や Parameter Store は保管の場所を変えるだけで，パスワードで接続することは変わりません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**IAM データベース認証** を有効にすると，**パスワードの代わりに認証トークン** で接続できます。トークンは SDK や CLI で作り，**15分** で期限が切れます。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "EC2（インスタンスのロールに rds-db:connect）",
+        "認証トークンを作る",
+        "トークンで RDS for PostgreSQL に接続"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "接続してよいかは IAM のポリシー（rds-db:connect）で決まるので，データベースのパスワードをアプリに書く必要がありません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Secrets Manager）",
+          "×",
+          "保管とローテーションは安全になるが，パスワードで接続することは変わらず，要件の一部しか満たさない。"
+        ],
+        [
+          "B（Parameter Store）",
+          "×",
+          "パスワードの保管の場所を変えるだけで，パスワードを使わない接続にはならない。"
+        ],
+        [
+          "C（IAM データベース認証）",
+          "◯",
+          "パスワードの代わりに認証トークンで接続し，接続の可否を IAM で管理できるので正しい。"
+        ],
+        [
+          "D（DynamoDB に移行）",
+          "×",
+          "データベースの種類を変えずにという条件に反し，移行の手間も大きい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "DB のパスワードを使わず IAM で接続を管理 → RDS の IAM データベース認証。パスワードを安全に保管・ローテーション → Secrets Manager。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "保管とローテーションは安全になるが，パスワードで接続することは変わらず，要件の一部しか満たさない。"
+    ],
+    [
+      "B",
+      "パスワードの保管の場所を変えるだけで，パスワードを使わない接続にはならない。"
+    ],
+    [
+      "C",
+      "パスワードの代わりに認証トークンで接続し，接続の可否を IAM で管理できるので正しい。"
+    ],
+    [
+      "D",
+      "データベースの種類を変えずにという条件に反し，移行の手間も大きい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html",
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.Connecting.html",
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.IAMPolicy.html"
+    ]
+  }
+}

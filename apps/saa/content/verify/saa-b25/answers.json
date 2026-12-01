@@ -1,0 +1,72 @@
+[
+  {
+    "id": "saa-0246",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "月に1回ほどの読み出し・ミリ秒・AZ が1つ失われても残る（複数 AZ）を満たし最も安いのは Standard-IA。B の One Zone-IA は1つの AZ だけで要件に反する。C の Deep Archive は復元に時間がかかりミリ秒で読めない。D は動くが保存の料金が高い。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0247",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "アクセスの傾向が予測できず，ルールの見直しをしたくないので，自動で階層を移す Intelligent-Tiering。B は急に読まれる古いオブジェクトで取り出しの料金がかかり最適でない。C は Glacier Flexible Retrieval で復元が要り，すぐに表示できない。D は手作業の運用が残る。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0248",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "リクエスタ支払いのバケットでは，保存の料金は所有者，リクエストとダウンロードの料金はリクエストした側が払う。B は転送の料金を下げるだけで負担者は変わらない。C は速くするもので料金はむしろ増える。D は取り出しを遅くし，負担者も変わらない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0249",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "Glacier Flexible Retrieval の迅速取り出しは 250 MB 未満なら通常1〜5分。A の標準は3〜5時間，C の大容量は5〜12時間で数分以内に間に合わない。D はこのクラスでは復元が必要でミリ秒では読めない（ミリ秒は Glacier Instant Retrieval）。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0250",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "Filter は logs/ だけ。Days は作成からの日数で数える。STORAGE_CLASS の GLACIER は S3 Glacier Flexible Retrieval（Deep Archive は DEEP_ARCHIVE）。Expiration 365 日で削除。A は Deep Archive と取り違え。C は日数を前の移行から数えている誤りで，削除も抜けている。D はプレフィックスの絞り込みを無視している。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0251",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "年に1回未満の読み出しで取り出しに12時間かかってよく，保存の費用を最も低くしたいので Deep Archive（標準取り出しは12時間以内）。A・B は動くが保存の料金が Deep Archive より高い。D は保存の料金が Deep Archive より高く，1つの AZ で規制の記録には不向き。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0252",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "作り直せるデータで，月に1回・すぐに表示が必要なので One Zone-IA が最も安い。A は動くが複数 AZ の分高い。B は復元が必要ですぐに表示できない。D は高い Standard のうえ複製でさらに費用が増える。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0253",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "古いバージョンは NoncurrentVersionExpiration（古くなってからの日数）で失効させ，未完了のマルチパートアップロードは AbortIncompleteMultipartUpload で中止する。A は現在のバージョンを失効させてしまい，設計図が消える（削除マーカーが付く）。B は未完了の部品が残り，Deep Archive への移行は不要なデータの保存を続ける。C は運用の手間が増える。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0254",
+    "answer": ["B", "C"],
+    "confidence": "high",
+    "reasoning": "30日間は毎日読むので30日後に Standard-IA（B），90日後以降は数時間で取り出せればよいので Glacier Flexible Retrieval（C）。A は Standard-IA へは作成から30日以上たたないと移せず，毎日読む期間に IA は取り出しの料金がかさむ。D はライフサイクルで S3 Standard へ戻す移行はできない。E は監査に備えて残す要件に反する。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0255",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "四半期に1回の読み出しでミリ秒が必要，作り直せず長期保管なので Glacier Instant Retrieval（複数 AZ・ミリ秒・Standard-IA より保存が安い）。A は復元の手間があり，アプリからミリ秒で表示できない。B は1つの AZ で作り直せない写真に不向き。C は動くが四半期に1回なら Glacier IR のほうが安い。",
+    "concerns": []
+  }
+]

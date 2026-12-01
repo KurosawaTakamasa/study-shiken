@@ -1,0 +1,83 @@
+{
+  "id": "saa-0069",
+  "answer": [
+    "B"
+  ],
+  "explanation": "このポリシーは，リクエストが指定の VPC エンドポイント（vpce-0a1b2c3d4e5f67890）を通っていないとき，すべてのプリンシパルのすべての S3 の操作を拒否します。インターネット経由のリクエストには aws:SourceVpce のキーがなく，StringNotEquals のような否定の条件はキーがないときにも当てはまるので，Deny が適用されます。明示的な Deny は IAM ポリシーの Allow より優先されるため，研究員の s3:* の許可があっても拒否されます。なお，このポリシーには Allow がないので，エンドポイントを通るリクエストも IAM ポリシーなどで許可されている必要があります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "このポリシーは **Deny だけ** を書いています。条件は「aws:SourceVpce が vpce-0a1b2c3d4e5f67890 と **等しくない** とき」です。"
+    },
+    {
+      "t": "code",
+      "lang": "text",
+      "caption": "効いている部分（条件と対象）",
+      "text": "\"Resource\": [バケット自体, バケットの中のすべてのオブジェクト]\n\"StringNotEquals\": { \"aws:SourceVpce\": \"vpce-0a1b2c3d4e5f67890\" }"
+    },
+    {
+      "t": "p",
+      "text": "インターネット経由のリクエストには **aws:SourceVpce のキーがありません**。StringNotEquals のような否定の条件は，キーがないときにも当てはまるので，Deny が適用されます。明示的な Deny は IAM ポリシーの Allow より優先されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（エンドポイント経由は許可）",
+          "×",
+          "このポリシーは Deny だけで，許可は与えません。許可は IAM ポリシーなどで必要です。"
+        ],
+        [
+          "B（インターネット経由は拒否）",
+          "◯",
+          "エンドポイントを通らないので条件に当てはまり，明示的な Deny で拒否されます。"
+        ],
+        [
+          "C（オブジェクトだけに効く）",
+          "×",
+          "Resource にバケット自体の ARN もあるので，バケットの設定の変更も拒否されます。"
+        ],
+        [
+          "D（同じアカウントには効かない）",
+          "×",
+          "Principal は \"*\" なので，同じアカウントの IAM ユーザーにも Deny が効きます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「aws:SourceVpce ＋ StringNotEquals の Deny」→ 指定したエンドポイントを通らないリクエストは，だれでもすべて拒否（管理者も締め出されるので注意）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "このポリシーは Deny だけで許可を与えないので，IAM ポリシーなどの許可がなければアクセスできない。"
+    ],
+    [
+      "B",
+      "インターネット経由のリクエストはエンドポイントを通らないので条件に当てはまり，明示的な Deny で拒否されるので正しい。"
+    ],
+    [
+      "C",
+      "Resource にバケット自体の ARN も含まれるので，バケットの設定の変更も拒否される。"
+    ],
+    [
+      "D",
+      "Principal が \"*\" なので，同じアカウントの IAM ユーザーにも Deny が効く。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+    ]
+  }
+}

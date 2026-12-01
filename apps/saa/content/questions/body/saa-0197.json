@@ -1,0 +1,16 @@
+{
+  "id": "saa-0197",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "目的別の DB の選び方（つながりをたどる検索は Neptune，ドキュメントは DocumentDB，Cassandra 互換は Keyspaces）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある SNS のアプリを運営する会社は，会員どうしのつながり（フォローや友達）をもとに「友達の友達」を知り合い候補として勧める機能を作る。今はリレーショナル DB で結合（JOIN）を何段も重ねており，つながりが深くなるほどクエリが遅くなる。つながりをたどる検索を速くでき，運用の手間が最も少ないマネージドの DB はどれか。",
+  "choices": [
+    "Amazon DocumentDB（MongoDB 互換）に会員ごとの JSON のドキュメントを保存し，つながりを配列の属性として持たせる。",
+    "Amazon Keyspaces（Apache Cassandra 互換）に，会員の ID をパーティションキーにした表を作ってつながりを保存する。",
+    "Amazon Neptune に会員を頂点，つながりを辺として保存し，グラフのクエリで何段ものつながりをたどる。",
+    "Amazon Redshift に会員とつながりの表を読み込み，列指向の集計の SQL で何段ものつながりをたどる。"
+  ],
+  "answerCount": 1
+}

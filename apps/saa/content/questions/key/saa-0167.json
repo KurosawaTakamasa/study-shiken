@@ -1,0 +1,74 @@
+{
+  "id": "saa-0167",
+  "answer": [
+    "B"
+  ],
+  "explanation": "EC2 が標準で CloudWatch に送るメトリクスは，ハイパーバイザーの側から見える CPU 使用率・ネットワーク・ディスクの読み書きなどで，OS の中のメモリの使用率やディスクの使用率は含まれません。これらは CloudWatch エージェントを OS に入れて集め，カスタムメトリクスとして送ります。送ったメトリクスには通常のメトリクスと同じようにアラームを作れます。30台への導入と設定の配布は Systems Manager を使うとまとめて行えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "OS の中で分かる値（**メモリの使用率・ディスクの使用率**）は，EC2 の標準のメトリクスにはありません。**CloudWatch エージェント**を入れて集めます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（詳細モニタリング）",
+          "×",
+          "送る間隔が5分から1分になるだけで，メモリの使用率は増えません。"
+        ],
+        [
+          "B（CloudWatch エージェント）",
+          "◯",
+          "エージェントがメモリとディスクの使用率を集めて送るので，アラームを作れます。"
+        ],
+        [
+          "C（CloudTrail）",
+          "×",
+          "CloudTrail は API の呼び出しの記録で，メモリの使用率は記録しません。"
+        ],
+        [
+          "D（EBS の読み書きの量）",
+          "×",
+          "読み書きの量であり，メモリやディスクの使用率ではありません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "メモリ・ディスクの使用率 → CloudWatch エージェント（標準のメトリクスにはない）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "詳細モニタリングは送る間隔を短くするだけで，メモリの使用率は送られない。"
+    ],
+    [
+      "B",
+      "CloudWatch エージェントでメモリとディスクの使用率を集めれば，アラームを作れるので正しい。"
+    ],
+    [
+      "C",
+      "CloudTrail は API の呼び出しの記録で，メモリの使用率は記録しない。"
+    ],
+    [
+      "D",
+      "読み書きの量のメトリクスであり，メモリやディスクの使用率は分からない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html",
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html",
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-detailed-monitoring.html",
+      "https://repost.aws/knowledge-center/cloudwatch-memory-metrics-ec2"
+    ]
+  }
+}

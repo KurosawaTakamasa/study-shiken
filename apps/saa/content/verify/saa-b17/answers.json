@@ -1,0 +1,72 @@
+[
+  {
+    "id": "saa-0166",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "スタック作成時に入力する値は Parameters，作成後に確かめる値（ALB の DNS 名）は Outputs。A：Mappings は固定の対応表で入力欄にならない。C：Mappings は値を書き出す場所ではない。D：Resources は入力欄ではなく，Parameters は出力しない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0167",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "メモリ・ディスクの使用率は OS の中の値で，標準のメトリクスにない。CloudWatch エージェントで送るのが正しい。A：詳細モニタリングは頻度が1分になるだけでメモリは増えない。C：CloudTrail は API の記録でメトリクスではない。D：EBS の読み書きのバイト数は使用率ではない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0168",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "書類の画像からキーと値の組（Forms）と表（Tables）を取り出すのは Textract。A：Rekognition は物や顔のラベル付け。B：Comprehend は文章の自然言語処理で画像は扱わない。D：Transcribe は音声の文字起こし。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0169",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "アカウントの同時実行数のクォータに張り付いているので，Service Quotas で引き上げを申請する。A：予約された同時実行数はアカウントのクォータの中から割り当てるもので，超えられない。B：メモリはクォータに影響しない。D：上限を下げると拒否されるリクエストが増え，すべて処理する要件に反する。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0170",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "FindInMap が AWS::Region のキーで RegionMap を引くため，ap-southeast-2 のキーがなくて失敗している。RegionMap にそのキーと AMI ID を足すのが最小の変更。A：Outputs は Fn::GetAtt で参照できない（GetAtt はリソースの属性）。B：別リージョンの AMI ID は使えない。C：固定にすると，ap-southeast-2 のキーがないままなので失敗し，ほかのリージョンの動きも変わる。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0171",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "Organizations の多数のアカウント・複数リージョンへの一括展開と，新しく加わるアカウントへの自動展開は，サービスマネージド型の StackSets の自動デプロイ。A：スクリプトの保守が要り，新しいアカウントへの自動化もない。B：ネストされたスタックは1つのアカウント・リージョンの中。C：各担当者の手作業が残る。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0172",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "音声の文字起こしは Transcribe（日本語 ja-JP に対応），文章の感情分析は Comprehend（日本語に対応）。B：Polly は文字から音声を作るサービス。C：Translate は翻訳だけで感情を判定しない。D：モデルを自分で学習させないという条件に反する。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0173",
+    "answer": ["B", "E"],
+    "confidence": "high",
+    "reasoning": "承認する更新はパッチベースラインの自動承認の規則で決め，時間帯はメンテナンスウィンドウで AWS-RunPatchBaseline を実行して当てる。A：Inspector は脆弱性を見つけるだけでパッチは当てない。C：手作業が残り，承認した更新だけに絞れない。D：手間とダウンタイムが大きい。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0174",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "1つのリクエストが通る区間ごとの時間を見るのは X-Ray のトレース（API Gateway のステージと Lambda で有効にできる）とトレースマップ。B：CloudTrail は管理の API の記録で応答時間の区間は分からない。C：Lambda どうしの呼び出しの区間時間はフローログでは分からない。D：原因を特定していない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0175",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "DeletionPolicy: Snapshot で削除の前にスナップショットが残り，DB インスタンスの料金はかからない（スナップショットのストレージ料金だけ）。B：DB インスタンスが残り料金がかかる。C：UpdateReplacePolicy は置き換えのときの動きで，スタックの削除には効かない。D：削除保護はスタックの削除自体を止めるだけで，検証のたびの削除ができない。",
+    "concerns": []
+  }
+]

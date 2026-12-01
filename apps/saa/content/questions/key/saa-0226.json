@@ -1,0 +1,73 @@
+{
+  "id": "saa-0226",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon Athena は，S3 にあるデータに標準の SQL でそのまま問い合わせられるサーバーレスのサービスで，実行したクエリの分だけ料金がかかります。ときどき行う問い合わせ（1）に向きます。Amazon Redshift はデータウェアハウスで，大量の構造化データを集めて定型のレポートを高速に集計する用途（2）に向きます。Amazon EMR は Apache Hadoop や Apache Spark などの分散処理の枠組みをマネージドなクラスターで動かすサービスで，Spark のプログラムによる大量のデータの処理（3）に向きます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Athena＝S3 にそのまま SQL（サーバーなし）**，**Redshift＝データウェアハウス（集めて高速に集計）**，**EMR＝Spark・Hadoop の分散処理（マネージドなクラスター）** と覚えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Redshift・Athena・EMR）",
+          "×",
+          "(1) と (2) が逆で，ときどきの問い合わせのためにデータウェアハウスを用意するのは過剰です。"
+        ],
+        [
+          "B（Athena・Redshift・EMR）",
+          "◯",
+          "それぞれの役割に合っているので正しいです。"
+        ],
+        [
+          "C（Athena・EMR・Redshift）",
+          "×",
+          "(2) と (3) が逆で，Redshift は Spark のプログラムを動かす場所ではありません。"
+        ],
+        [
+          "D（EMR・Redshift・Athena）",
+          "×",
+          "(1) と (3) が逆で，ときどきの SQL のためにクラスターの EMR を用意するのは過剰です。Spark の大量の分散処理には EMR が向きます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ときどきの SQL → Athena，集めて定型の集計 → Redshift，Spark・Hadoop → EMR。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "(1) と (2) が逆で，ときどきの問い合わせのためにデータウェアハウスを用意するのは過剰です。"
+    ],
+    [
+      "B",
+      "それぞれの役割に合っているので正しいです。"
+    ],
+    [
+      "C",
+      "(2) と (3) が逆で，Redshift は Spark のプログラムを動かす場所ではありません。"
+    ],
+    [
+      "D",
+      "(1) と (3) が逆で，ときどきの SQL のためにクラスターの EMR を用意するのは過剰です。Spark の大量の分散処理には EMR が向きます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
+      "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html",
+      "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+    ]
+  }
+}

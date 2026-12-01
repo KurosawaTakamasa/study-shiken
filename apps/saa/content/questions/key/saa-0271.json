@@ -1,0 +1,74 @@
+{
+  "id": "saa-0271",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Cost and Usage Report（CUR）は，資源ごと・時間ごとまでの最も細かい費用と使用量の明細で，今は AWS Data Exports で CUR 2.0 として Amazon S3 に出力できます。コスト配分タグも列として含まれます。Parquet 形式で出力したデータは，サーバーレスの Amazon Athena で標準の SQL を使ってそのまま集計でき，料金は読み取ったデータの量に応じてかかるだけです。Redshift のクラスターを常に動かすより安く，サーバーの管理もいりません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**いちばん細かい明細を SQL で自由に集計 → CUR（CUR 2.0）を S3 に出して Athena**。グラフで見るだけなら Cost Explorer で足ります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Cost Explorer＋表計算）",
+          "×",
+          "グループ化はできますが，SQL で自由に集計するという要件を満たさず，毎月の手作業も残ります。"
+        ],
+        [
+          "B（CUR 2.0＋Athena）",
+          "◯",
+          "最も細かい明細を S3 に出し，サーバーレスの Athena で SQL を実行できます。"
+        ],
+        [
+          "C（常時起動の Redshift）",
+          "×",
+          "集計はできますが，クラスターを常に動かす費用と管理がかかり，過剰です。"
+        ],
+        [
+          "D（Budgets のレポート）",
+          "×",
+          "予算と実績を比べる機能で，明細を SQL で自由に集計することはできません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "細かい明細＋SQL＋サーバーレス → CUR 2.0（Data Exports）を S3 へ，Athena でクエリ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "グループ化はできますが，SQL で自由に集計するという要件を満たさず，毎月の手作業も残ります。"
+    ],
+    [
+      "B",
+      "最も細かい明細を S3 に出し，サーバーレスの Athena で SQL を実行できます。"
+    ],
+    [
+      "C",
+      "集計はできますが，クラスターを常に動かす費用と管理がかかり，過剰です。"
+    ],
+    [
+      "D",
+      "予算と実績を比べる機能で，明細を SQL で自由に集計することはできません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/cur/latest/userguide/dataexports-processing.html",
+      "https://docs.aws.amazon.com/cur/latest/userguide/dataexports-migrate.html",
+      "https://docs.aws.amazon.com/cur/latest/userguide/cur-query-athena.html",
+      "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html"
+    ]
+  }
+}

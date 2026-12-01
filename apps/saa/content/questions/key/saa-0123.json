@@ -1,0 +1,81 @@
+{
+  "id": "saa-0123",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon EventBridge Scheduler は，決まった日時や間隔で AWS のサービスを呼び出せるサーバーレスのスケジューラーで，Amazon ECS の RunTask（タスクを1回起動する操作）を対象にできます。毎晩2時に Fargate でタスクを起動すれば，集計が終わったらタスクは止まり，動いた時間の分だけ費用がかかります。今のコンテナをそのまま使えて，cron を動かすサーバーも要りません。Run Command やリザーブドインスタンスでは，EC2 インスタンスが常に起動したままになります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**EventBridge Scheduler** から **ECS のタスク（Fargate）** を決まった時刻に起動すると，処理の間だけコンテナが動き，サーバーを常に動かす必要がなくなります。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "EventBridge Scheduler（毎晩2時）",
+        "ECS の RunTask（Fargate）",
+        "集計が終わるとタスクは止まる"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Scheduler ＋ Run Command）",
+          "×",
+          "起動のしかたは変わるが，EC2 インスタンスは常に起動したままで費用がなくならない。"
+        ],
+        [
+          "B（常時1タスクの cron）",
+          "×",
+          "タスクが常に動き続けるので，常時起動の費用がなくならない。"
+        ],
+        [
+          "C（Scheduler ＋ ECS のタスク）",
+          "◯",
+          "決まった時刻だけタスクを起動し，終われば止まるので，費用と運用の手間を最小にできる。"
+        ],
+        [
+          "D（リザーブドインスタンス）",
+          "×",
+          "割引にはなるが，インスタンスは常に起動したままで，サーバーの管理も残る。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「決まった時刻のバッチ・コンテナ・常時起動しない」→ EventBridge Scheduler ＋ ECS のタスク（Fargate）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "起動のしかたは変わるが，EC2 インスタンスは常に起動したままで費用がなくならない。"
+    ],
+    [
+      "B",
+      "タスクが常に動き続けるので，常時起動の費用がなくならない。"
+    ],
+    [
+      "C",
+      "決まった時刻だけタスクを起動し，終われば止まるので，費用と運用の手間を最小にできる。"
+    ],
+    [
+      "D",
+      "割引にはなるが，インスタンスは常に起動したままで，サーバーの管理も残る。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/scheduler/latest/UserGuide/what-is-scheduler.html",
+      "https://docs.aws.amazon.com/scheduler/latest/UserGuide/managing-targets-templated.html",
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/run-command.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "saa-0262",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "EC2・Fargate・Lambda をまとめて割り引き，ファミリーやリージョンを変えられる（Compute Savings Plans）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "あるメディア企業は，動画の変換を Amazon EC2，API を AWS Fargate 上の Amazon ECS，通知の処理を AWS Lambda で動かしている。利用量は3年間ほぼ一定と見込まれるが，今後インスタンスファミリーを新しい世代に変えたり，処理の一部を別のリージョンに移したりする可能性がある。購入後の交換などの運用の手間を最小にしながら，3つすべての料金を割り引きたい。どれを購入すればよいか。",
+  "choices": [
+    "Compute Savings Plans を購入し，EC2・Fargate・Lambda の利用にまとめて割引を適用する。",
+    "EC2 Instance Savings Plans を購入し，今使っているインスタンスファミリーの利用を割り引く。",
+    "3年間のスタンダードリザーブドインスタンスを購入し，EC2 の今のインスタンスタイプを割り引く。",
+    "コンバーティブルリザーブドインスタンスを購入し，世代を変えるときは手作業で交換する。"
+  ],
+  "answerCount": 1
+}

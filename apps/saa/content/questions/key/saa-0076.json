@@ -1,0 +1,81 @@
+{
+  "id": "saa-0076",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon GuardDuty は，CloudTrail のイベントや VPC フローログ，DNS のログなどを分析し，不審な API の呼び出しや悪意のある通信といった脅威を検出します。Amazon Inspector は，EC2 インスタンスやコンテナのイメージ，Lambda 関数のソフトウェアの既知の脆弱性を継続してスキャンします。Amazon Macie は，S3 に保存したデータから個人情報などの機密データを機械学習とパターンの照合で見つけます。3つともマネージドサービスなので，有効にするだけで使え，運用の手間を少なくできます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "3つのサービスは名前が似た「見つける」サービスですが，**何を見つけるか** が違います。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**Amazon GuardDuty**：ログを分析して **脅威**（不審な API の呼び出し・悪意のある通信など）を検出する",
+        "**Amazon Inspector**：EC2・コンテナのイメージ・Lambda 関数の **ソフトウェアの脆弱性** をスキャンする",
+        "**Amazon Macie**：**S3 のデータの中の機密データ**（個人情報など）を見つける"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Inspector・GuardDuty・Macie）",
+          "×",
+          "（1）と（2）の役割が逆です。Inspector は脆弱性，GuardDuty は脅威を見つけます。"
+        ],
+        [
+          "B（GuardDuty・Inspector・Macie）",
+          "◯",
+          "3つの役割に正しく当てはまっています。"
+        ],
+        [
+          "C（GuardDuty・Macie・Inspector）",
+          "×",
+          "（2）と（3）が逆です。Macie は S3 の機密データ，Inspector はソフトウェアの脆弱性を見つけます。"
+        ],
+        [
+          "D（Macie・Inspector・GuardDuty）",
+          "×",
+          "（1）と（3）が逆です。Macie は脅威の検出をせず，GuardDuty は S3 の中の個人情報を探しません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "脅威 → GuardDuty，脆弱性 → Inspector，S3 の機密データ → Macie。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Inspector は脆弱性のスキャン，GuardDuty は脅威の検出で，（1）と（2）が逆になっている。"
+    ],
+    [
+      "B",
+      "脅威は GuardDuty，脆弱性は Inspector，S3 の個人情報は Macie で，すべて正しく当てはまる。"
+    ],
+    [
+      "C",
+      "Macie は S3 の機密データ，Inspector はソフトウェアの脆弱性を見つけるので，（2）と（3）が逆になっている。"
+    ],
+    [
+      "D",
+      "Macie は脅威を検出せず，GuardDuty は S3 の中の個人情報を探さないので，（1）と（3）が逆になっている。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+      "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+      "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+    ]
+  }
+}

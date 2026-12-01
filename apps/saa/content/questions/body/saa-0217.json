@@ -1,0 +1,16 @@
+{
+  "id": "saa-0217",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "Amazon MSK を選ぶ場面（既存の Apache Kafka のアプリを使い続ける）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある金融情報の会社は，オンプレミスで Apache Kafka のクラスターを運用している。Kafka のクライアントライブラリを使う多数のアプリケーションが，トピックにデータを書き込み，読み取っている。サーバーの保守の手間を減らすため AWS に移したいが，アプリケーションのコードはほぼ変えずに使い続けたい。最も適したサービスの使い方はどれか。",
+  "choices": [
+    "Amazon MSK のクラスターを作り，アプリケーションの接続先をそのクラスターのブローカーに切り替える。",
+    "Amazon Kinesis Data Streams のストリームを作り，書き込みと読み取りを Kinesis の API に書き換える。",
+    "Amazon SQS の FIFO キューをトピックごとに作り，アプリケーションからメッセージを送受信する。",
+    "Amazon EC2 インスタンスに Apache Kafka を入れ，ブローカーのパッチ適用と台数の調整を自社で行う。"
+  ],
+  "answerCount": 1
+}

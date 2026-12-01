@@ -1,0 +1,92 @@
+{
+  "id": "saa-0254",
+  "answer": [
+    "B",
+    "C"
+  ],
+  "explanation": "アクセスの頻度が時間とともに決まった形で下がるデータは，ライフサイクルのルールで段階的に安いストレージクラスへ移します。毎日読む最初の30日は S3 Standard のまま置き，月に1回ほど読む30〜90日目は S3 Standard-IA へ移します。90日を過ぎてほとんど読まず，数時間で取り出せればよいデータは，S3 Glacier Flexible Retrieval へ移します（標準取り出しで3〜5時間）。ライフサイクルの移行は安いクラスへ向かう一方向だけで，作成から30日たたないと S3 Standard-IA へは移せません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "読まれる頻度が **毎日 → 月に1回 → ほとんど読まない** と決まった形で下がるので，**ライフサイクルのルール** で段階的に移します。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "0〜30日：S3 Standard（毎日読む）",
+        "30〜90日：S3 Standard-IA（月に1回）",
+        "90日〜：S3 Glacier Flexible Retrieval（数時間で取り出す）"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（1日後に Standard-IA）",
+          "×",
+          "毎日読む期間に移すと取り出しの料金がかさみます。また，ライフサイクルでは作成から30日たたないと S3 Standard-IA へ移せません。"
+        ],
+        [
+          "B（30日後に Standard-IA）",
+          "◯",
+          "月に1回ほど読む期間に，ミリ秒で読めて保存の料金が安い S3 Standard-IA へ移すので正しいです。"
+        ],
+        [
+          "C（90日後に Glacier Flexible Retrieval）",
+          "◯",
+          "ほとんど読まず，数時間で取り出せればよい期間に，保存の料金がより安い S3 Glacier Flexible Retrieval へ移すので正しいです。"
+        ],
+        [
+          "D（Standard へ戻す）",
+          "×",
+          "ライフサイクルの移行は安いクラスへ向かう一方向だけで，S3 Standard へ戻すことはできません。"
+        ],
+        [
+          "E（90日後に削除）",
+          "×",
+          "監査に備えて残し続ける要件に反します。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ライフサイクルの移行は「滝」の形で下へだけ。S3 Standard-IA・One Zone-IA へは作成から30日たってから。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "毎日読む期間に移すと取り出しの料金がかさみます。また，ライフサイクルでは作成から30日たたないと S3 Standard-IA へ移せません。"
+    ],
+    [
+      "B",
+      "月に1回ほど読む期間に，ミリ秒で読めて保存の料金が安い S3 Standard-IA へ移すので正しいです。"
+    ],
+    [
+      "C",
+      "ほとんど読まず，数時間で取り出せればよい期間に，保存の料金がより安い S3 Glacier Flexible Retrieval へ移すので正しいです。"
+    ],
+    [
+      "D",
+      "ライフサイクルの移行は安いクラスへ向かう一方向だけで，S3 Standard へ戻すことはできません。"
+    ],
+    [
+      "E",
+      "監査に備えて残し続ける要件に反します。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html",
+      "https://repost.aws/knowledge-center/s3-lifecycle-configuration-rule",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "saa-0116",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Amazon ECS は AWS が作ったコンテナのオーケストレーション（コンテナの配置・起動・入れ替えを自動で行うしくみ）のサービスで，Kubernetes の知識がなくてもタスク定義とサービスでコンテナを動かせます。IAM・Elastic Load Balancing・CloudWatch など AWS のサービスとの統合も最初から用意されています。Amazon EKS は Kubernetes をそのまま使いたい組織に向いたサービスで，Kubernetes を使う予定がないこのチームには学ぶことが増えます。そのため，運用と学習の手間が最も少ないのは ECS です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Kubernetes を使うかどうかが **ECS と EKS を分ける合図** です。Kubernetes の経験も予定もなければ，AWS のしくみだけで動かせる **Amazon ECS** を選びます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（EKS でマニフェスト）",
+          "×",
+          "Kubernetes の経験も使う予定もないチームには，学ぶことが増えて手間が大きい。"
+        ],
+        [
+          "B（EC2 に自分で Kubernetes）",
+          "×",
+          "コントロールプレーンまで自分で運用するので，運用の手間が最も大きい。"
+        ],
+        [
+          "C（ECR から直接起動）",
+          "×",
+          "ECR はイメージを保存する場所で，コンテナを起動して動かす役割はない。"
+        ],
+        [
+          "D（ECS でタスク定義とサービス）",
+          "◯",
+          "AWS 独自のしくみで Kubernetes の知識がなくても動かせ，AWS のサービスとの統合もしやすい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「Kubernetes を使わない・AWS と統合しやすく簡単に」→ ECS。「Kubernetes のツールや API をそのまま使う」→ EKS。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Kubernetes の経験も使う予定もないチームには，学ぶことが増えて手間が大きい。"
+    ],
+    [
+      "B",
+      "コントロールプレーンまで自分で運用するので，運用の手間が最も大きい。"
+    ],
+    [
+      "C",
+      "ECR はイメージを保存する場所で，コンテナを起動して動かす役割はない。"
+    ],
+    [
+      "D",
+      "AWS 独自のしくみで Kubernetes の知識がなくても動かせ，AWS のサービスとの統合もしやすい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-container-service.html",
+      "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+      "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+    ]
+  }
+}

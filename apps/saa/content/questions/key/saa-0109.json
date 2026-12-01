@@ -1,0 +1,80 @@
+{
+  "id": "saa-0109",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS Transfer Family は，SFTP などのプロトコルでファイルを受け取るサーバーを，フルマネージドで用意するサービスです。保存先に S3 のバケットを指定できるので，受け取ったファイルはそのまま S3 に入り，分析に使えます。OS やソフトウェアの更新は AWS が行うので，運用の手間を最小にでき，取引先は今の SFTP の送り方のまま接続できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS Transfer Family** は，SFTP・FTPS・FTP などでファイルをやり取りするサーバーを **マネージド** で提供します。保存先に **S3** を選べるので，「SFTP で受けて S3 に置く」が1つのサービスでできます。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "取引先（SFTP）",
+        "AWS Transfer Family",
+        "Amazon S3"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（EC2 に SFTP サーバー）",
+          "×",
+          "動きますが，OS やソフトウェアの更新・可用性の確保を自分で行うので，運用の手間が大きくなります。"
+        ],
+        [
+          "B（DataSync で転送）",
+          "×",
+          "社内の SFTP サーバーを残したままなので，サーバーを AWS に移して管理をなくす要件を満たせません。"
+        ],
+        [
+          "C（Transfer Family ＋ S3）",
+          "◯",
+          "マネージドの SFTP のサーバーで受け取り，そのまま S3 に保存できます。取引先の送り方も変わりません。"
+        ],
+        [
+          "D（署名付き URL）",
+          "×",
+          "取引先に SFTP から HTTPS へ送り方を変えてもらうことになり，要件に合いません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「SFTP で受け取りたい・サーバーを管理したくない」→ AWS Transfer Family（保存先は S3 か EFS）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "動くが，OS やソフトウェアの管理が必要で運用の手間が大きい。"
+    ],
+    [
+      "B",
+      "社内の SFTP サーバーが残るので，サーバーを AWS に移して管理をなくす要件を満たせない。"
+    ],
+    [
+      "C",
+      "マネージドの SFTP のサーバーで受け取り，そのまま S3 に保存できる。取引先の送り方も変わらない。"
+    ],
+    [
+      "D",
+      "取引先の送り方を SFTP から HTTPS に変えることになり，要件に合わない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+      "https://docs.aws.amazon.com/transfer/latest/userguide/sftp-for-transfer-family.html"
+    ]
+  }
+}

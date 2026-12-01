@@ -1,0 +1,16 @@
+{
+  "id": "saa-0116",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "Amazon ECS と Amazon EKS の違い（Kubernetes を使うかどうか）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある旅行予約サイトの会社は，新しい予約 API をコンテナで動かすことにした。開発チームには Kubernetes の経験がなく，今後も Kubernetes の API やツールを使う予定はない。AWS のほかのサービスと統合しやすく，学ぶことと運用の手間が最も少ないコンテナの実行方法が求められている。運用の手間を最小にしてこの要件を満たす方法はどれか。",
+  "choices": [
+    "Amazon EKS のクラスターを作り，Kubernetes のマニフェストでアプリの配備を定義して動かす。",
+    "EC2 インスタンスに Kubernetes を自分で構築し，コントロールプレーンも自分たちで運用する。",
+    "Amazon ECR のリポジトリにイメージを保存し，ECR の機能でコンテナを直接起動して動かす。",
+    "Amazon ECS でタスク定義とサービスを作り，AWS のコンソールと API でコンテナを動かす。"
+  ],
+  "answerCount": 1
+}

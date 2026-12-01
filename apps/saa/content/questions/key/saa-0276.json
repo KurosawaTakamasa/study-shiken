@@ -1,0 +1,74 @@
+{
+  "id": "saa-0276",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon Data Lifecycle Manager は，EBS スナップショットの作成・保持・削除を，タグで選んだボリュームについてスケジュールどおりに自動で行う機能です。保持の決まりを「30日」のように決めると，期限を過ぎたスナップショットを自動で消すので，手作業も，不要なスナップショットの料金もなくせます。スナップショットは差分で保存されますが，消さなければその分の料金はかかり続けます。EBS スナップショットは裏側で S3 に保存されますが，利用者のバケットには見えないので，S3 のライフサイクルのルールでは管理できません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**スナップショットを決まった間隔で作り，古いものを自動で消す → Amazon Data Lifecycle Manager**。保持は「何個まで」か「何日まで」で決められます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Data Lifecycle Manager）",
+          "◯",
+          "Data Lifecycle Manager のポリシーで作成と削除を自動にでき，30日分だけを残して料金を抑えられる。"
+        ],
+        [
+          "B（アーカイブ層に移す）",
+          "×",
+          "アーカイブ層に移しても消えないので料金はかかり続け，アーカイブ層では差分ではなく全体の大きさで料金がかかる。"
+        ],
+        [
+          "C（S3 のライフサイクル）",
+          "×",
+          "EBS スナップショットは自分の S3 バケットには置かれないので，S3 のライフサイクルのルールでは消せない。"
+        ],
+        [
+          "D（ボリュームを複製）",
+          "×",
+          "ボリュームを丸ごともう1つ持つと，使っていない部分も含めた容量の料金がかかり，手作業も残る。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "スナップショットの作成と削除の自動化 → Data Lifecycle Manager。めったに使わないが長く残す必要があるものだけをアーカイブ層に移します。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Data Lifecycle Manager のポリシーで作成と削除を自動にでき，30日分だけを残して料金を抑えられる。"
+    ],
+    [
+      "B",
+      "アーカイブ層に移しても消えないので料金はかかり続け，アーカイブ層では差分ではなく全体の大きさで料金がかかる。"
+    ],
+    [
+      "C",
+      "EBS スナップショットは自分の S3 バケットには置かれないので，S3 のライフサイクルのルールでは消せない。"
+    ],
+    [
+      "D",
+      "ボリュームを丸ごともう1つ持つと，使っていない部分も含めた容量の料金がかかり，手作業も残る。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-lifecycle.html",
+      "https://docs.aws.amazon.com/ebs/latest/userguide/how_snapshots_work.html",
+      "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html",
+      "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+    ]
+  }
+}

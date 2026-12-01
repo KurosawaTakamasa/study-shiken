@@ -1,0 +1,72 @@
+[
+  {
+    "id": "saa-0116",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "Kubernetes を使わず，AWS と統合しやすく学ぶ手間が少ないのは ECS の D。A は Kubernetes の知識が要る。B はコントロールプレーンの運用まで残る。C は ECR がイメージの保存先で，コンテナを起動する機能はない（役割の取り違え）。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0117",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "サーバーの管理をなくし，同じイメージを使い続けるなら Fargate の D。A・B は EC2 のパッチ適用が残る。C はコンテナをやめ，管理がむしろ増える。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0118",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "ECR のライフサイクルポリシー（imageCountMoreThan 30）で古いイメージを自動で期限切れにできる。A は動くが自前のコードの運用が残る。B は上書きを防ぐだけで削除しない。C は別リージョンにコピーするだけで費用はむしろ増える。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0119",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "今の ECS のタスク定義を使い，オンプレミスの既存サーバーを外部インスタンスとして登録できる ECS Anywhere の A。B は新しい機器（Outposts のラック）が要る。C は Kubernetes への移行が必要で ECS のタスク定義を使えない。D はデータを工場の外に出すことになり制約に反する。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0120",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "マニフェストと Helm チャートをそのまま使え，コントロールプレーンを AWS が管理する EKS の A。B はタスク定義への書き直しが要る。C はコントロールプレーンの運用が残る。D は大規模な書き換え。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0121",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "負荷がタスクあたりのリクエスト数と連動するので，ALBRequestCountPerTarget を使うターゲット追跡の B。A は予告なしの急増に対応できない。C は負荷と連動しにくい CPU 使用率を指標にしている。D は費用がかかり自動で増減しない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0122",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "複数の AZ のタスクから同じパスで読み書きでき，タスクが入れ替わっても残るのは EFS の B（Fargate はタスク定義で EFS ボリュームを指定できる）。A の EBS はタスクごとで共有できない。C のエフェメラルストレージはタスクが終わると消え，共有もできない。D は管理するサーバーが増える。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0123",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "EventBridge Scheduler から ECS の RunTask（Fargate）を毎晩起動すれば，動く40分だけ費用がかかり常時起動のサーバーがない。A は EC2 が常時起動のまま。B は Fargate のタスクが常に動き費用がかかる。D は割引になるだけで常時起動は残る。40分なので Lambda の15分の制限の話にもならない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0124",
+    "answer": ["A", "C"],
+    "confidence": "high",
+    "reasoning": "ポッドの数を CPU 使用率に応じて増やすのは HPA（A），配置できないポッドがあるときにノードを増やすのは Cluster Autoscaler（C）。B の VPA はポッドの要求量を変えるもので数を増やさない。D は ECS の機能で EKS には使えない。E は負荷が低いときの費用を抑えられない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-0125",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "Beanstalk のブルー/グリーン配備：環境を複製して新しい版を配備し，確かめてから環境の URL（CNAME）を入れ替える C。すぐ戻すにはもう一度入れ替えればよい。A は同じ環境での更新で，別の環境で確かめられない。B は動くが手作業が多い。D は同じ環境への配備で，配備の間の停止と戻しの遅さが残る。",
+    "concerns": []
+  }
+]
