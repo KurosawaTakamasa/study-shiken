@@ -147,7 +147,7 @@ test("1問ずつ（ログインした利用者）：絞り込んで解答する�
     await expect(explanation.getByRole("heading", { name, exact: true })).toBeVisible();
   }
   await expect(explanation.locator('[data-expl-section="classification"]')).toContainText("情報セキュリティ");
-  await expect(explanation.locator('[data-expl-section="answer"]')).toContainText(/あなたの答え：ア (◯ 正解|× 不正解)/);
+  await expect(explanation.locator('[data-expl-section="answer"]')).toContainText(/あなたの答え：ア（(正解|不正解)）/);
   await expect(page.getByTestId("single-score")).toContainText("/ 1 問 正解");
 
   // 次の問題へ

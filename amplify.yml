@@ -158,6 +158,11 @@ applications:
             - npm install --cache .npm --prefer-offline --no-audit --no-fund
         build:
           commands:
+            # ビルドの前に、Next.js（Turbopack）のビルドの取っておき（.next/cache）を消す（2026-12-01）。
+            # 2026-12-01 の dev のビルド（ジョブ 19）で、HTML は新しくなったのに、CSS だけが前の版のまま公開された
+            # （取っておきから古い CSS の結果が使われたとみられる。同じ設定の生物では起きなかったので、原因は分かっていない）。
+            # 情報Ⅰは小さなサイトで、取っておきがなくてもビルドは数十秒なので、毎回消して確実に作り直す。
+            - rm -rf apps/joho1/.next/cache
             - npm run build -w joho1
       artifacts:
         baseDirectory: apps/joho1/.next

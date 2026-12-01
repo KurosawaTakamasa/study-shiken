@@ -298,9 +298,13 @@ export function AnswerSections({
           <span>
             正解：<span className="font-bold">{answer.join("・")}</span>
           </span>
+          {/*
+            正誤は、上の正誤の帯（「◯ 正解」「× 不正解」）と同じ言い方にすると、同じ文字が2回並んでしまうので、
+            ここでは「B（不正解）」のように、答えに添える形にする。色だけでなく文字でも示す
+          */}
           <span>
-            あなたの答え：<span className="font-bold">{selected.length ? selected.join("・") : "未解答"}</span>{" "}
-            <span className={`font-bold ${correct ? "text-ok" : "text-ng"}`}>{correct ? "◯ 正解" : "× 不正解"}</span>
+            あなたの答え：<span className="font-bold">{selected.length ? selected.join("・") : "未解答"}</span>
+            <span className={`font-bold ${correct ? "text-ok" : "text-ng"}`}>{correct ? "（正解）" : "（不正解）"}</span>
           </span>
         </p>
       </section>

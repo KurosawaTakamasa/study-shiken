@@ -93,10 +93,14 @@ export function ExplanationView({
           正解：<b>{answer}</b>
           {yourAnswer && (
             <>
-              　あなたの答え：<b>{yourAnswer.chosen ?? "未解答"}</b>{" "}
-              {/* 色だけでなく、◯・× の記号と「正解」「不正解」の文字でも示す（色の見分けがつきにくい人にも伝わるように） */}
+              　あなたの答え：<b>{yourAnswer.chosen ?? "未解答"}</b>
+              {/*
+                色だけでなく「正解」「不正解」の文字でも示す（色の見分けがつきにくい人にも伝わるように）。
+                上の正誤の帯（「◯ 正解」「正解です」など）と同じ言い方にすると、同じ文字が2回並ぶので、
+                ここでは「ア（不正解）」のように、答えに添える形にする
+              */}
               <span className={yourAnswer.correct ? styles.verdictOk : styles.verdictNg}>
-                {yourAnswer.correct ? "◯ 正解" : "× 不正解"}
+                {yourAnswer.correct ? "（正解）" : "（不正解）"}
               </span>
             </>
           )}

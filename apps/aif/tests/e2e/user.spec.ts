@@ -115,7 +115,8 @@ test("途中で画面を閉じても、続きから再開でき、マイペー�
   await expect(page).toHaveURL(/\/result\/[0-9a-f-]{36}$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("分野2の練習 第2回 の見直し");
   await expect(page.getByText(/^(◯ 正解|× 不正解)$/)).toHaveCount(10);
-  await expect(page.getByText(/あなたの解答：/).first()).toBeAttached();
+  // 解説の「正解」の欄に、あなたの答えが出る（2026-12-01 から「あなたの答え：」の言い方。AnswerSections）
+  await expect(page.getByText(/あなたの答え：/).first()).toBeAttached();
 });
 
 test("1問ずつ：分野を選んで開始し、解くとすぐに正解と解説が出て、終了すると正答率と解いた問題の一覧が出る", async ({ page }) => {
@@ -149,7 +150,7 @@ test("1問ずつ：分野を選んで開始し、解くとすぐに正解と解�
     await expect(sections.getByRole("heading", { name, exact: true })).toBeVisible();
   }
   await expect(sections.locator('[data-expl-section="classification"]')).toContainText("分野5：");
-  await expect(sections.locator('[data-expl-section="answer"]')).toContainText(/あなたの答え：.+(◯ 正解|× 不正解)/);
+  await expect(sections.locator('[data-expl-section="answer"]')).toContainText(/あなたの答え：.+（(正解|不正解)）/);
   await expect(page.getByTestId("single-counts")).toContainText("この回で解いた数 1問");
   await page.getByRole("button", { name: "次の問題へ" }).click();
   await expect(page.getByTestId("single-result")).toHaveCount(0);

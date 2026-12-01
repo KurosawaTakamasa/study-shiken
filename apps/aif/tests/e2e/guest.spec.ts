@@ -44,15 +44,8 @@ test("分野別の練習：10問に答えて提出すると、正答率・分野
   await solvePractice(page);
   await expect(page.getByTestId("score-rate")).toHaveText(/^\d{1,3}%$/);
   await expect(page.getByRole("heading", { name: "分野別の正答率" })).toBeVisible();
-  /*
-    10問分の正誤（◯ 正解 か × 不正解）が並ぶ。
-    解説の中の「正解」の見出しの下にも ◯× が入る（2026-12-01。AnswerSections）ので、解説の中の分を引いて数える
-  */
-  const marks = /^(◯ 正解|× 不正解)$/;
-  await expect(page.getByTestId("result").getByRole("listitem").first()).toBeVisible();
-  const all = await page.getByText(marks).count();
-  const inSections = await page.getByTestId("answer-sections").getByText(marks).count();
-  expect(all - inSections).toBe(10);
+  // 10問分の正誤（◯ 正解 か × 不正解）が並ぶ（解説の中の「正解」の欄は「B（不正解）」の言い方なので、数に入らない）
+  await expect(page.getByText(/^(◯ 正解|× 不正解)$/)).toHaveCount(10);
   // 解説を開くと、「分類」「正解」「解説」の見出しで区切られている
   await page.getByRole("button", { name: "解説を見る" }).first().click();
   const sections = page.getByTestId("answer-sections").first();
