@@ -1,0 +1,93 @@
+[
+  {
+    "id": "clf-0156",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "盗まれた認証情報の使用・不審な IP との通信など「今起きている悪意のある活動」を継続的に検知するのは GuardDuty（C）。A の Inspector は EC2・コンテナイメージ・Lambda の脆弱性の検査。B の Macie は S3 の機密データの発見。D の Config は設定の記録と準拠の評価で、脅威の検知ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0157",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "GuardDuty・Inspector・Macie などの検出結果を複数アカウントから1か所に集約し、重要度で優先度を付けて確認するのは Security Hub（A）。B の GuardDuty は脅威を検知して検出結果を出す側で、Inspector・Macie の結果は集めない。C の Detective は GuardDuty などの検出結果を手がかりに原因・影響範囲を調査するもので、集約・優先度付けではない。D の Trusted Advisor はベストプラクティスに照らした推奨で、他サービスの検出結果の集約ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0158",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ALB に付けて、SQL インジェクションなどリクエストの中身をルールで判定してブロックするのは WAF（D）。A の Shield は DDoS 対策でリクエストの中身のルール判定ではない。B の GuardDuty は脅威の検知でブロックはしない。C の Inspector は脆弱性の検査。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0159",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "DB のパスワードをコードから外して実行時に取り出し、自動ローテーションするのは Secrets Manager（B）。A の KMS は暗号化キーの管理で、パスワードの保管・ローテーションではない。C の ACM は SSL/TLS 証明書の管理。D の CloudHSM は専用 HSM による鍵の管理。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0160",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "一般の顧客が使う Web アプリの会員のサインインは Cognito、従業員の AWS アカウントや業務アプリへのシングルサインオンは IAM Identity Center なので C。A は逆。B・D はどちらか一方に寄せており、用途に合わない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0161",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "費用の最適化・セキュリティ・耐障害性などの観点でアカウント全体をベストプラクティスと照らして推奨を出すのは Trusted Advisor（A）。B の Inspector は脆弱性の検査。C の GuardDuty は脅威の検知。D の CloudTrail は API 操作の記録。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0162",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "いつ・どの IAM ユーザーが API を呼んだかを記録しているのは CloudTrail（B）。A の CloudWatch はメトリクス・ログの監視で、API 呼び出しの記録の本体ではない。C の Trusted Advisor は推奨。D の Inspector は脆弱性の検査。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0163",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "S3 のファイルの中からクレジットカード番号などの機密データを自動で見つけるのは Macie（D）。A の GuardDuty は脅威の検知（S3 の不審なアクセスは見るが中身の機密データは見ない）。B の Inspector は脆弱性の検査。C の Security Hub は検出結果の集約で、自分で中身を調べない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0164",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "SCP は使える権限の上限（ガードレール）を決めるだけで、自分では権限を付与しない。IAM にもバケットポリシーにも許可がなければ、暗黙的な拒否で S3 は操作できない（A）。B・C は SCP が権限を付与・優先するという誤り。D は理由が誤り（SCP で S3 の操作を上限として許可することはできる）。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0165",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "継続的な不審な活動の検知は GuardDuty（B）、見つかった結果の原因と影響範囲の調査は Detective（D）。A の Inspector は脆弱性の検査。C の Artifact はコンプライアンスのレポートの入手。E の Macie は S3 の機密データの発見。",
+    "concerns": []
+  }
+]

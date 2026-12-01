@@ -1,0 +1,16 @@
+{
+  "id": "clf-0251",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Quick Sight（BI のダッシュボードでデータを見える化する）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，経営層が売上の推移をグラフやダッシュボードでブラウザから見られるようにしたい。BI のサーバーは自分たちで管理したくない。最も適したサービスはどれか。",
+  "choices": [
+    "Amazon Quick Sight",
+    "Amazon Athena",
+    "AWS Glue",
+    "Amazon Kinesis Data Streams"
+  ],
+  "answerCount": 1
+}

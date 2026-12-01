@@ -1,0 +1,16 @@
+{
+  "id": "clf-0018",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "セキュリティの設計原則（トレーサビリティ）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，セキュリティの柱の設計原則に沿って，AWS 環境での操作を記録し，監査できるようにしたい。誰がいつどの API を呼び出したかを記録するサービスはどれか。",
+  "choices": [
+    "AWS Config",
+    "AWS CloudTrail",
+    "Amazon CloudWatch",
+    "AWS Trusted Advisor"
+  ],
+  "answerCount": 1
+}

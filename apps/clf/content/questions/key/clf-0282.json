@@ -1,0 +1,71 @@
+{
+  "id": "clf-0282",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Service Quotas は，AWS のサービスごとの上限（クォータ）の値を1か所で確認し，引き上げられる上限について引き上げを申請できるサービスです。コンソールのほか，API や CLI からも申請できます。上限の多くはリージョンごとに決まっています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "サービスの **上限（クォータ）の確認と引き上げの申請** は **Service Quotas** で行います。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Budgets）",
+          "×",
+          "予算と通知のサービスです。"
+        ],
+        [
+          "B（Service Quotas）",
+          "◯",
+          "上限の確認と引き上げの申請ができます。"
+        ],
+        [
+          "C（AWS Compute Optimizer）",
+          "×",
+          "サイズの見直しを勧めるサービスです。"
+        ],
+        [
+          "D（AWS Cost Explorer）",
+          "×",
+          "費用の分析のサービスです。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「上限」「クォータ」「引き上げの申請」→ Service Quotas。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Budgets は費用の予算を決め，超えそうなときに通知するサービスである。"
+    ],
+    [
+      "B",
+      "Service Quotas は上限の確認と引き上げの申請ができるので正しい。"
+    ],
+    [
+      "C",
+      "Compute Optimizer は使い方を分析し，適切なサイズを勧めるサービスである。"
+    ],
+    [
+      "D",
+      "Cost Explorer は過去の費用を分析するサービスで，上限は扱わない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html"
+    ]
+  }
+}

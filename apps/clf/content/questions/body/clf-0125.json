@@ -1,0 +1,17 @@
+{
+  "id": "clf-0125",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "Web アプリの前に置いて攻撃から守るもの（WAF・Shield Advanced）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，CloudFront の後ろで Web アプリを公開する。Web アプリへの攻撃をブロックし，大規模な DDoS 攻撃への備えも強めたい。Web アプリの前で攻撃を防ぐものはどれか。（2つ選択）",
+  "choices": [
+    "Amazon Inspector",
+    "Amazon Detective",
+    "Amazon Macie",
+    "AWS WAF",
+    "AWS Shield Advanced"
+  ],
+  "answerCount": 2
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0132",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "Parameter Store と Secrets Manager の違い（自動のローテーション）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，アプリケーションの設定値とデータベースのパスワードを AWS で保管する。パスワードは，仕組みを自分で作らずに定期的に自動で変更したい。パスワードの保管先と理由の組み合わせとして最も適したものはどれか。",
+  "choices": [
+    "Parameter Store。値を暗号化して保管できるため。",
+    "Parameter Store。設定値とまとめて管理できるため。",
+    "AWS KMS。鍵を自動でローテーションできるため。",
+    "Secrets Manager。自動のローテーションがあるため。"
+  ],
+  "answerCount": 1
+}

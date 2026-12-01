@@ -1,0 +1,16 @@
+{
+  "id": "clf-0204",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Elastic Load Balancing（複数の AZ への負荷の分散とヘルスチェック）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，ウェブサーバーの EC2 インスタンスを2つのアベイラビリティーゾーンに分けて置いた。リクエストの負荷を正常なインスタンスだけに分散し，可用性を高めたい。最も適したサービスはどれか。",
+  "choices": [
+    "Amazon EC2 Auto Scaling",
+    "Amazon VPC",
+    "AWS Direct Connect",
+    "Elastic Load Balancing"
+  ],
+  "answerCount": 1
+}

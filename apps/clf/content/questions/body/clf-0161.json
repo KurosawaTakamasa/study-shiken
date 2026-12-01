@@ -1,0 +1,16 @@
+{
+  "id": "clf-0161",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "Trusted Advisor と Inspector の違い（アカウント全体のベストプラクティスの確認）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，AWS アカウント全体を，費用の節約・セキュリティ・耐障害性などの観点でベストプラクティスと照らし合わせ，改善の推奨を受けたい。この要件に最も適したサービスはどれか。",
+  "choices": [
+    "AWS Trusted Advisor",
+    "Amazon Inspector",
+    "Amazon GuardDuty",
+    "AWS CloudTrail"
+  ],
+  "answerCount": 1
+}

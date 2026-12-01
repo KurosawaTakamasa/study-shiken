@@ -1,0 +1,71 @@
+{
+  "id": "clf-0199",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon EKS は，Kubernetes のコントロールプレーンを AWS が管理する，マネージドな Kubernetes のサービスです。Kubernetes と互換があるため，今の設定やツールをそのまま使えます。「Kubernetes をそのまま使う」「コントロールプレーンを任せる」が合図です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Amazon EKS は，Kubernetes のコントロールプレーンを AWS が管理する，マネージドな Kubernetes のサービスです。Kubernetes と互換があるため，今の設定やツールをそのまま使えます。「Kubernetes をそのまま使う」「コントロールプレーンを任せる」が合図です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon ECS）",
+          "×",
+          "AWS 独自のオーケストレーションで，Kubernetes の設定をそのままは使えない。"
+        ],
+        [
+          "B（Amazon EKS）",
+          "◯",
+          "Kubernetes のコントロールプレーンを AWS が管理し，今の設定やツールを使える。"
+        ],
+        [
+          "C（AWS Elastic Beanstalk）",
+          "×",
+          "アプリケーションのデプロイを任せるサービスで，Kubernetes の運用には使わない。"
+        ],
+        [
+          "D（Amazon ECR）",
+          "×",
+          "コンテナイメージを保管するレジストリで，コンテナを動かす管理はしない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "今の Kubernetes をそのまま使いたい → Amazon EKS。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "AWS 独自のオーケストレーションで，Kubernetes の設定をそのままは使えない。"
+    ],
+    [
+      "B",
+      "Kubernetes のコントロールプレーンを AWS が管理し，今の設定やツールを使える。"
+    ],
+    [
+      "C",
+      "アプリケーションのデプロイを任せるサービスで，Kubernetes の運用には使わない。"
+    ],
+    [
+      "D",
+      "コンテナイメージを保管するレジストリで，コンテナを動かす管理はしない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+    ]
+  }
+}

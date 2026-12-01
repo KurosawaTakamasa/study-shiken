@@ -1,0 +1,16 @@
+{
+  "id": "clf-0099",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "AWS Control Tower（ガードレール付きのマルチアカウント環境を自動で作る）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，ベストプラクティスに沿ったマルチアカウント環境（ランディングゾーン）を自動で作り，ガードレールで統制したい。運用の手間を最小にして，この要件を満たすサービスはどれか。",
+  "choices": [
+    "AWS Service Catalog",
+    "AWS Trusted Advisor",
+    "AWS Organizations",
+    "AWS Control Tower"
+  ],
+  "answerCount": 1
+}

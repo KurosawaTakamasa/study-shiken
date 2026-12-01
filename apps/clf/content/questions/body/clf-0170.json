@@ -1,0 +1,16 @@
+{
+  "id": "clf-0170",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "CloudFormation（テンプレートから同じ環境を作る）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，開発用・検証用・本番用に，VPC やデータベースを含む同じ構成の環境を何度も作りたい。構成をテンプレートとしてコードで書き，手作業による設定の誤りを減らしたい。最も適したサービスはどれか。",
+  "choices": [
+    "AWS Trusted Advisor",
+    "AWS Elastic Beanstalk",
+    "AWS Config",
+    "AWS CloudFormation"
+  ],
+  "answerCount": 1
+}

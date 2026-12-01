@@ -1,0 +1,16 @@
+{
+  "id": "clf-0230",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "EBS：EC2 につなぐブロックストレージ",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，EC2 インスタンスで動かすデータベースのために，インスタンスに接続して使うブロックストレージが必要である。インスタンスを停止してもデータが残る必要がある。最も適したサービスはどれか。",
+  "choices": [
+    "Amazon EBS",
+    "Amazon S3",
+    "Amazon EFS",
+    "EC2 のインスタンスストア"
+  ],
+  "answerCount": 1
+}

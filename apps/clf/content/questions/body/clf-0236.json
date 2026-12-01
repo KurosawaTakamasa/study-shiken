@@ -1,0 +1,16 @@
+{
+  "id": "clf-0236",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "SQS（キューで処理を待たせて部品を分ける）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，注文を受け付ける Web サーバーと注文を処理するサーバーを分けたい。処理側が止まっても注文を失わず，処理側が自分のペースで取り出せるように，メッセージを一時的にためておく必要がある。使うサービスはどれか。",
+  "choices": [
+    "Amazon SQS",
+    "Amazon SNS",
+    "Amazon EventBridge",
+    "AWS Step Functions"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,71 @@
+{
+  "id": "clf-0183",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS Global Accelerator は，利用者の通信を AWS のグローバルネットワークに乗せ，状態のよい最適なリージョンのエンドポイントへ届けます。アクセラレーターには固定の IP アドレスが割り当てられ，エンドポイントを変えても同じアドレスを使い続けられます。キャッシュではなく通信の経路を速くするので，TCP のアプリケーションに向いています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**固定の IP アドレス** と **AWS のグローバルネットワーク** による高速化を両方満たすのは **AWS Global Accelerator** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon CloudFront）",
+          "×",
+          "コンテンツをキャッシュして配信するサービスで，固定の IP アドレスを提供するものではない。"
+        ],
+        [
+          "B（Amazon Route 53）",
+          "×",
+          "DNS で名前を解決するサービスで，通信を AWS のネットワークに乗せるものではない。"
+        ],
+        [
+          "C（AWS Direct Connect）",
+          "×",
+          "自社と AWS を専用の回線でつなぐサービスで，世界の利用者向けではない。"
+        ],
+        [
+          "D（AWS Global Accelerator）",
+          "◯",
+          "AWS のネットワーク経由で応答を速くし，固定の IP アドレスを提供するので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「固定の IP アドレス」「TCP」「AWS のネットワーク」→ Global Accelerator。「キャッシュ」→ CloudFront。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "コンテンツをキャッシュして配信するサービスで，固定の IP アドレスを提供するものではない。"
+    ],
+    [
+      "B",
+      "DNS で名前を解決するサービスで，通信を AWS のネットワークに乗せるものではない。"
+    ],
+    [
+      "C",
+      "自社と AWS を専用の回線でつなぐサービスで，世界の利用者向けではない。"
+    ],
+    [
+      "D",
+      "AWS のネットワーク経由で応答を速くし，固定の IP アドレスを提供するので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "clf-0263",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon Translate は，機械学習を使って文章を別の言語に翻訳するサービスです。記事やチャットなどを多言語で提供したいときに使います。Comprehend は文章の分析，Transcribe は文字起こし，Polly は音声の合成のサービスです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "文章を別の言語に **機械翻訳** するサービスは **Amazon Translate** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon Comprehend）",
+          "×",
+          "文章の感情やキーフレーズを分析するサービスで，翻訳はしません。"
+        ],
+        [
+          "B（Amazon Transcribe）",
+          "×",
+          "音声を文字に起こすサービスです。"
+        ],
+        [
+          "C（Amazon Translate）",
+          "◯",
+          "機械学習を使って文章を別の言語に翻訳するサービスです。"
+        ],
+        [
+          "D（Amazon Polly）",
+          "×",
+          "文章を音声に変えるサービスです。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "翻訳・多言語化 → Translate。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "文章の感情やキーフレーズを分析するサービスで，翻訳はしません。"
+    ],
+    [
+      "B",
+      "音声を文字に起こすサービスです。"
+    ],
+    [
+      "C",
+      "機械学習を使って文章を別の言語に翻訳するサービスです。"
+    ],
+    [
+      "D",
+      "文章を音声に変えるサービスです。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/translate/latest/dg/what-is.html"
+    ]
+  }
+}

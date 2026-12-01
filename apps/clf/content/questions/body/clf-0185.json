@@ -1,0 +1,17 @@
+{
+  "id": "clf-0185",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "リージョンを選ばずに使うグローバルなサービス（IAM・Route 53）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，AWS のサービスを使うときにリージョンを選ぶ必要があるかを整理している。リソースが特定のリージョンに属さない，グローバルなサービスはどれか。（2つ選択）",
+  "choices": [
+    "AWS Identity and Access Management（IAM）",
+    "Amazon EC2",
+    "Amazon RDS",
+    "Amazon Route 53",
+    "Amazon VPC"
+  ],
+  "answerCount": 2
+}

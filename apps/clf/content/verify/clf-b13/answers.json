@@ -1,0 +1,93 @@
+[
+  {
+    "id": "clf-0126",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "「暗号化に使う鍵を作成」「鍵を使える人を一元的に管理（キーポリシー）」「多くのサービスと統合」は AWS KMS。ACM は証明書、Secrets Manager はパスワードなどのシークレット、Macie は S3 の機密データの発見で鍵の管理ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0127",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "「シングルテナントの専用 HSM」「鍵を自社で完全に管理」は CloudHSM。KMS は AWS が運用するマルチテナントのマネージドサービス。Secrets Manager・ACM は鍵の保管用の HSM ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0128",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ALB で使う SSL/TLS 証明書の発行と、ACM 発行の証明書の自動更新（マネージド更新）は ACM。KMS・CloudHSM は暗号鍵、Secrets Manager はシークレットの保管で証明書を発行しない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0129",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "EBS の暗号化をデフォルトで有効にする設定（アカウント・リージョン単位）を入れると、以後作成されるボリュームは必ず暗号化される。A は忘れるおそれが残り手間も多い。B は通信の制御、C はバックアップで暗号化と無関係。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0130",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "「通信の途中で盗み見られない」は転送中の暗号化なので HTTPS（TLS）。A は保管中の暗号化、C は上書き・削除からの復旧、D は認証の強化で通信の盗聴は防げない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0131",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "RDS の DB パスワードの安全な保管と自動ローテーションは Secrets Manager の機能。KMS は鍵の管理、Cognito はアプリ利用者の認証、ACM は証明書。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0132",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "「仕組みを自分で作らずに定期的に自動で変更」には組み込みの自動ローテーションがある Secrets Manager。Parameter Store は SecureString で暗号化して保管できるが、パスワードの自動ローテーションの機能はない（A・B は理由が要件を満たさない）。KMS は暗号鍵のローテーションで、DB パスワードの保管先ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0133",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS 側で平文のまま扱われないようにするには、送る前に自社で暗号化するクライアント側の暗号化。SSE-S3・SSE-KMS は S3 が受け取ってから（平文を受け取って）暗号化する。HTTPS は転送中だけの暗号化で、S3 では平文として受け取られる。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0134",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "S3 Block Public Access はアカウント単位で設定でき、既存と今後のバケットの公開をまとめて防げる。バージョニングは復旧、Object Lock は削除・上書きの防止、ライフサイクルはクラスの移行・削除で公開の防止ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0135",
+    "answer": [
+      "A",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS のアクセスキーは EC2 に IAM ロール（インスタンスプロファイル）を割り当てれば一時的な認証情報が自動で使われ不要になる。DB のパスワードは実行時に Secrets Manager から取り出せばコードに書かずに済む。MFA はサインインの強化、CloudTrail は記録、セキュリティグループは通信の制御で、どれもコードの認証情報を無くさない。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0182",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "AWS Outposts（オンプレミスで AWS のインフラを動かす）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，データを自社の施設の外に出せないため，オンプレミスで処理する必要がある。自社の施設で AWS と同じインフラやサービス，API を使いたい。最も適したサービスはどれか。",
+  "choices": [
+    "AWS Outposts",
+    "AWS Local Zones",
+    "AWS Direct Connect",
+    "AWS Storage Gateway"
+  ],
+  "answerCount": 1
+}

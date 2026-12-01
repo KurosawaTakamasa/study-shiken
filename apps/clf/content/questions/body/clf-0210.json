@@ -1,0 +1,16 @@
+{
+  "id": "clf-0210",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Amazon DynamoDB：大規模で低レイテンシーなキーバリューの NoSQL",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，モバイルゲームのプレイヤーの情報を保存するデータベースを選んでいる。利用者が何百万人に増えても，キーを指定した読み書きを1桁ミリ秒の応答で続けたい。サーバーの管理はしたくない。最も適したものはどれか。",
+  "choices": [
+    "Amazon Redshift",
+    "Amazon Neptune",
+    "Amazon RDS",
+    "Amazon DynamoDB"
+  ],
+  "answerCount": 1
+}

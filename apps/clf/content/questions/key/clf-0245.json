@@ -1,0 +1,82 @@
+{
+  "id": "clf-0245",
+  "answer": [
+    "A",
+    "C"
+  ],
+  "explanation": "AWS Backup は，複数の AWS サービスのバックアップをバックアップ計画で1か所から一元管理するサービスです。対象はデータを持つリソースで，EBS ボリュームや RDS の DB インスタンスのほか，EFS・DynamoDB・S3 などに対応しています。IAM ユーザー・CloudWatch のアラーム・セキュリティグループは権限・監視・通信の設定で，AWS Backup の対象ではありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS Backup** は，複数の AWS サービスのバックアップを **バックアップ計画** で1か所から一元管理するサービスです。対象はデータを持つリソースで，**EBS ボリューム** や **RDS の DB インスタンス** のほか，EFS・DynamoDB・S3 などに対応しています。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon EBS ボリューム）",
+          "◯",
+          "AWS Backup が対応しているリソースで，バックアップ計画でまとめてバックアップできます。"
+        ],
+        [
+          "B（IAM ユーザーとポリシー）",
+          "×",
+          "アクセスの権限の設定で，AWS Backup が対応しているリソースではありません。"
+        ],
+        [
+          "C（Amazon RDS の DB インスタンス）",
+          "◯",
+          "AWS Backup が対応しているリソースで，バックアップ計画でまとめてバックアップできます。"
+        ],
+        [
+          "D（Amazon CloudWatch のアラーム）",
+          "×",
+          "監視の設定で，AWS Backup が対応しているリソースではありません。"
+        ],
+        [
+          "E（VPC のセキュリティグループ）",
+          "×",
+          "通信を許可する設定で，AWS Backup が対応しているリソースではありません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "AWS Backup の対象はデータを持つリソース（EBS・RDS・EFS・DynamoDB・S3 など）。権限や監視の設定は対象ではない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "AWS Backup が対応しているので正しい。"
+    ],
+    [
+      "B",
+      "権限の設定で，AWS Backup の対象ではない。"
+    ],
+    [
+      "C",
+      "AWS Backup が対応しているので正しい。"
+    ],
+    [
+      "D",
+      "監視の設定で，AWS Backup の対象ではない。"
+    ],
+    [
+      "E",
+      "通信を許可する設定で，AWS Backup の対象ではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+      "https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html"
+    ]
+  }
+}

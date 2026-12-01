@@ -1,0 +1,16 @@
+{
+  "id": "clf-0144",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "Trusted Advisor のセキュリティのチェック（公開されたポート・ルートユーザーの MFA）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，ベーシックサポートのまま，特定のポートが制限なく開いたセキュリティグループや，ルートユーザーの MFA の有無を自動でチェックしたい。使うサービスはどれか。",
+  "choices": [
+    "Amazon GuardDuty",
+    "AWS CloudTrail",
+    "AWS Artifact",
+    "AWS Trusted Advisor"
+  ],
+  "answerCount": 1
+}

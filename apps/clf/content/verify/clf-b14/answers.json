@@ -1,0 +1,93 @@
+[
+  {
+    "id": "clf-0136",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "SOC 報告書などの AWS のコンプライアンス報告書をセルフサービスで入手できるのは Artifact。A・B・D は報告書の入手手段ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0137",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "サブネットなどのリソースをアカウント間で作り直さずに共有するのは RAM。A は複数アカウント環境の構築，C はサインインと権限の一元管理，D は承認済み製品のカタログ。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0138",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "責任共有モデルにより，AWS 側の認証は基盤の部分だけで，利用者は自分の構成と運用の準拠を確かめる必要がある。A・B・C はいずれも利用者の責任を AWS に移せると誤解している。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0139",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS は利用者が選んだリージョンの外へ，利用者の同意なくデータを移さない。A・B は誤り（自動で移さない），D はリージョンは利用者が選ぶ。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0140",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "求められていない大量の宣伝メール（スパム）の送信は AUP で禁止。A・C・D は通常の正当な使い方。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0141",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "侵入テストの方針で，EC2 などの許可されたサービスへの自社のリソースへのテストは事前承認不要。A の Route 53 のゾーンウォーキングと B の DoS の模擬（別の方針で事前の手続きが必要）は禁止，C の AWS の基盤への診断は不可。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0142",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "新機能・ベストプラクティス・設定手順の解説記事を継続して読むなら AWS セキュリティブログ。C は報告書，B はサービスの障害やアカウントへの影響の通知，D は推奨のチェック。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0143",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "他社製品を探して購入し，料金を AWS の請求にまとめられるのは Marketplace。B は社内向けの承認済み製品のカタログ，C はライセンスの管理，D は報告書。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0144",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Trusted Advisor はベーシックサポートでも，特定のポートが制限なく開いたセキュリティグループとルートユーザーの MFA を含むセキュリティのチェックを使える。A は脅威検知，B は API の記録，C は報告書。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0145",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "使うサービスが HIPAA などのプログラムの対象かを確かめること（C）と，自社の設定と運用が要件を満たすか確かめること（E）は利用者の責任。A は利用者がデータセンターを監査することはできない（第三者監査の報告書を使う），B は AWS の責任，D は責任共有モデルに反する。",
+    "concerns": []
+  }
+]

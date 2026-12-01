@@ -1,0 +1,93 @@
+[
+  {
+    "id": "clf-0236",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "「メッセージを一時的にためておく」「処理側が自分のペースで取り出す」はキューによる疎結合で SQS。SNS は配信（プッシュ）型でためておかない。EventBridge はイベントの振り分け。Step Functions は処理の流れの制御で、メッセージをためる用途ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0237",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "1つのメッセージを SQS キュー・Lambda・メールへ同時に届けるのは SNS のトピックによるファンアウト（SNS は SQS・Lambda・email をサブスクリプションにできる）。SQS は1つのキューを取り出す側が受け取るだけ。SES はメール送信専用で SQS や Lambda へは配信しない。Step Functions はワークフロー。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0238",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "決まった時刻の実行（EventBridge のスケジュール／EventBridge Scheduler）と，EC2 の状態変化（stopped）イベントをイベントパターンで選んで Lambda に送るルールの両方を EventBridge 1つで実現できる。SQS はキューで，時刻実行もイベントパターンでの選別も持たない。SNS は配信型でフィルターはメッセージ属性向けで，EC2 のイベントを直接受けず時刻実行もない。Step Functions はワークフローで，単独では定時起動や EC2 イベントの受け取りをしない（EventBridge から起動される側）。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0239",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "複数の Lambda を順番に実行し，結果で分岐し，各ステップの進み具合をコンソールのグラフで目で見て確かめられるのは Step Functions。EventBridge はイベントの振り分けで順序や分岐の状態管理をしない。SQS・SNS はメッセージの受け渡し。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0240",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "電話・チャットにオペレーターが応対するクラウドのコンタクトセンターは Amazon Connect。Lex は会話ボットを作るサービスで窓口そのものではない。SES はメール送信。WorkSpaces は仮想デスクトップ。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0241",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "自社ドメインを差出人にしてアプリから顧客ごとのメールを送り，メールサーバーを運用しないのは SES。SNS のメール通知はトピックの購読者向けで差出人を自社ドメインにできず，個別の顧客への取引メールに向かない。Connect はコンタクトセンター。SQS はキュー。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0242",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "GitHub と連携してコードの更新ごとに自動でビルド・公開し，インフラの設定を最小にできるのは AWS Amplify（Amplify Hosting）。CodeBuild はビルドだけで公開（ホスティング）は別に用意が要る。Lightsail・EC2 はサーバーの管理と自動デプロイの仕組みづくりが残る。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0243",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "多数の機器を X.509 証明書で認証し MQTT でつなぎ，ルールでほかの AWS サービスへデータを送れるのは IoT Core。Kinesis Data Streams はストリームの受け取りで，MQTT の接続や機器の証明書認証は持たない。API Gateway は HTTP/WebSocket の API（MQTT ではない）。Direct Connect は専用線。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0244",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "オンプレミスで普段どおり動かしながら AWS へ継続的にブロックレベル複製し，災害時に数分で AWS 上に起動して復旧するのは Elastic Disaster Recovery（RPO は秒，RTO は分）。Backup は定期的なバックアップの一元管理で，継続複製・数分での立ち上げが目的ではない。Application Migration Service も継続複製するが目的は移行（切り替えて移る）で，災害復旧用の常時待機ではない。DMS はデータベースの移行。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0245",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS Backup の対象には EBS ボリュームと RDS の DB インスタンスが含まれる。IAM ユーザーとポリシー・CloudWatch アラーム・セキュリティグループは AWS Backup の対象リソースではない（設定は IaC や Config などで管理する）。",
+    "concerns": []
+  }
+]

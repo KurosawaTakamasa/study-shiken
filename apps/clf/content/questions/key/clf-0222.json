@@ -1,0 +1,72 @@
+{
+  "id": "clf-0222",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS Site-to-Site VPN は，オンプレミスのネットワークと VPC を IPsec の VPN でつなぐサービスです。インターネットを経由しますが，通信は暗号化されたトンネルを通ります。Direct Connect は専用線を使うため，接続の用意に時間がかかります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS Site-to-Site VPN** は，**オンプレミスのネットワーク全体** と VPC を，インターネット経由の **暗号化したトンネル（IPsec）** でつなぎます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Direct Connect）",
+          "×",
+          "専用線でつなぐサービスで，今あるインターネット回線は使いません。"
+        ],
+        [
+          "B（Site-to-Site VPN）",
+          "◯",
+          "今あるインターネット回線を使い，拠点のネットワークと VPC を暗号化してつなぎます。"
+        ],
+        [
+          "C（Client VPN）",
+          "×",
+          "PC などのクライアント1台ずつから接続するもので，拠点のネットワーク全体をつなぐものではありません。"
+        ],
+        [
+          "D（VPC ピアリング接続）",
+          "×",
+          "VPC どうしをつなぐもので，オンプレミスとはつなげません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「拠点のネットワーク」「インターネット経由」「暗号化」→ Site-to-Site VPN。「専用線」→ Direct Connect。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "専用線でつなぐサービスで，今あるインターネット回線は使いません。"
+    ],
+    [
+      "B",
+      "今あるインターネット回線を使い，拠点のネットワークと VPC を暗号化してつなぎます。"
+    ],
+    [
+      "C",
+      "PC などのクライアント1台ずつから接続するもので，拠点のネットワーク全体をつなぐものではありません。"
+    ],
+    [
+      "D",
+      "VPC どうしをつなぐもので，オンプレミスとはつなげません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+      "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+    ]
+  }
+}

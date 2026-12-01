@@ -1,0 +1,16 @@
+{
+  "id": "clf-0113",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "Systems Manager Session Manager（SSH を使わない接続）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，EC2 インスタンスに接続して，対話的にコマンドを入力して作業したい。セキュリティのため，インバウンドのポートを開けず，SSH のキーも管理したくない。最も適したものはどれか。",
+  "choices": [
+    "Amazon EC2 のキーペア",
+    "AWS Site-to-Site VPN",
+    "AWS Systems Manager Run Command",
+    "AWS Systems Manager Session Manager"
+  ],
+  "answerCount": 1
+}

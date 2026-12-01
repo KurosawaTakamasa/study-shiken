@@ -1,0 +1,73 @@
+{
+  "id": "clf-0053",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS Schema Conversion Tool（SCT）は，データベースのスキーマを別の種類のデータベースエンジンの形に変換するツールです。Oracle から Aurora PostgreSQL のように種類が違う移行では，まずスキーマを変換し，その後にデータを AWS DMS などで移します。自動で変換できない部分は，手で直すための情報が示されます。なお，同じ変換は AWS DMS の機能の DMS Schema Conversion（SCT の変換のしくみをもとにした，マネージドの機能）でも行えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**種類の違う DB へ移す** とき，**スキーマ（テーブルやプロシージャの定義）を変換** するのは **AWS Schema Conversion Tool（SCT）** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Schema Conversion Tool）",
+          "◯",
+          "異なる種類の DB へスキーマを変換するツールなので正しいです。"
+        ],
+        [
+          "B（AWS Glue）",
+          "×",
+          "データの抽出・変換・読み込み（ETL）のサービスで，DB のスキーマを変換するものではありません。"
+        ],
+        [
+          "C（AWS Application Migration Service）",
+          "×",
+          "サーバーをそのまま移すサービスで，DB の種類は変えられません。"
+        ],
+        [
+          "D（AWS DataSync）",
+          "×",
+          "ファイルやオブジェクトを転送するサービスで，スキーマは変換しません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「異なる種類の DB へ」「スキーマ・ストアドプロシージャを変換」→ SCT（または AWS DMS の DMS Schema Conversion）。データを移す → DMS。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "異なる種類の DB へスキーマを変換するツールなので正しい。"
+    ],
+    [
+      "B",
+      "データの抽出・変換・読み込み（ETL）のサービスで，DB のスキーマを変換するものではない。"
+    ],
+    [
+      "C",
+      "サーバーをそのまま移すサービスで，DB の種類は変えられない。"
+    ],
+    [
+      "D",
+      "ファイルやオブジェクトを転送するサービスで，スキーマは変換しない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html",
+      "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+      "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html"
+    ]
+  }
+}

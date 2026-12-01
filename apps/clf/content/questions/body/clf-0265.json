@@ -1,0 +1,17 @@
+{
+  "id": "clf-0265",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "通話の録音から顧客の感情を調べる組み合わせ（Transcribe・Comprehend）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，コールセンターの通話を録音した音声ファイルを使い，顧客が通話の中で肯定的だったか否定的だったかを分析したい。まず音声を文字に起こし，次にその文章を自然言語処理のサービスで分析する，という2段階の流れで作りたい。それぞれの段階で使うサービスはどれか。（2つ選択）",
+  "choices": [
+    "Amazon Translate",
+    "Amazon Polly",
+    "Amazon Comprehend",
+    "Amazon Transcribe",
+    "Amazon Lex"
+  ],
+  "answerCount": 2
+}

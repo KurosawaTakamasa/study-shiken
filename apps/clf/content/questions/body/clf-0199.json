@@ -1,0 +1,16 @@
+{
+  "id": "clf-0199",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Amazon EKS（マネージドな Kubernetes）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，オンプレミスで Kubernetes を使ってコンテナを運用している。今の Kubernetes の設定やツールをそのまま使って AWS に移し，コントロールプレーンの運用は AWS に任せたい。最も適したサービスはどれか。",
+  "choices": [
+    "Amazon ECS",
+    "Amazon EKS",
+    "AWS Elastic Beanstalk",
+    "Amazon ECR"
+  ],
+  "answerCount": 1
+}

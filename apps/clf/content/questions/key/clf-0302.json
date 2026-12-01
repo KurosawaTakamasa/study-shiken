@@ -1,0 +1,72 @@
+{
+  "id": "clf-0302",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS re:Post は，AWS の利用者・パートナー・社員が参加する質問と回答のサービスで，以前のフォーラムに代わるものです。re:Post の中のナレッジセンターには，よくある質問への AWS による解説記事があります。見つからなければ re:Post で質問できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS re:Post は，AWS の利用者・パートナー・社員が参加する質問と回答のサービスで，以前のフォーラムに代わるものです。re:Post の中のナレッジセンターには，よくある質問への AWS による解説記事があります。見つからなければ re:Post で質問できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS re:Post）",
+          "◯",
+          "ナレッジセンターの記事を探し，見つからなければコミュニティに質問できる。"
+        ],
+        [
+          "B（AWS Artifact）",
+          "×",
+          "Artifact は AWS の監査報告書や契約を入手するサービスで，Q&A の場ではない。"
+        ],
+        [
+          "C（AWS Marketplace）",
+          "×",
+          "Marketplace はソフトウェアなどを探して購入するカタログで，質問の場ではない。"
+        ],
+        [
+          "D（AWS Trusted Advisor）",
+          "×",
+          "Trusted Advisor は環境を点検して推奨を示すもので，記事や質問の場ではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "よくある質問の記事・コミュニティの Q&A → re:Post（ナレッジセンター）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ナレッジセンターの記事を探し，見つからなければコミュニティに質問できる。"
+    ],
+    [
+      "B",
+      "Artifact は AWS の監査報告書や契約を入手するサービスで，Q&A の場ではない。"
+    ],
+    [
+      "C",
+      "Marketplace はソフトウェアなどを探して購入するカタログで，質問の場ではない。"
+    ],
+    [
+      "D",
+      "Trusted Advisor は環境を点検して推奨を示すもので，記事や質問の場ではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://repost.aws/knowledge-center/get-aws-help",
+      "https://aws.amazon.com/blogs/aws/aws-repost-a-reimagined-qa-experience-for-the-aws-community/"
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "clf-0296",
+  "answer": [
+    "C"
+  ],
+  "explanation": "ベーシックサポートは，すべての AWS のお客様が追加の料金なしで使えるプランです。ドキュメント・ホワイトペーパー・AWS re:Post・AWS Health Dashboard に加えて，Trusted Advisor の主要なセキュリティチェックとサービスクォータのチェックが含まれます。技術的な問い合わせや Health API は Business Support+ 以上で使えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ベーシックサポートは，すべての AWS のお客様が追加の料金なしで使えるプランです。ドキュメント・ホワイトペーパー・AWS re:Post・AWS Health Dashboard に加えて，Trusted Advisor の主要なセキュリティチェックとサービスクォータのチェックが含まれます。技術的な問い合わせや Health API は Business Support+ 以上で使えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（TAM による助言）",
+          "×",
+          "TAM は Enterprise Support 以上で付く担当者で，ベーシックには含まれない。"
+        ],
+        [
+          "B（24時間の電話相談）",
+          "×",
+          "クラウドサポートエンジニアへの24時間の電話・チャットは Business Support+ 以上の特典である。"
+        ],
+        [
+          "C（Trusted Advisor の主要なセキュリティチェック）",
+          "◯",
+          "主要なセキュリティチェックとサービスクォータのチェックは，ベーシックを含むすべてのアカウントで使える。"
+        ],
+        [
+          "D（Health API）",
+          "×",
+          "Health API は Business Support+ 以上のプランが必要で，ベーシックでは使えない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ベーシック → ドキュメント・re:Post・Health Dashboard・Trusted Advisor の一部のチェック。技術サポートの窓口・Health API・TAM は有料のプランから。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "TAM は Enterprise Support 以上で付く担当者で，ベーシックには含まれない。"
+    ],
+    [
+      "B",
+      "クラウドサポートエンジニアへの24時間の電話・チャットは Business Support+ 以上の特典である。"
+    ],
+    [
+      "C",
+      "主要なセキュリティチェックとサービスクォータのチェックは，ベーシックを含むすべてのアカウントで使える。"
+    ],
+    [
+      "D",
+      "Health API は Business Support+ 以上のプランが必要で，ベーシックでは使えない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
+      "https://aws.amazon.com/premiumsupport/plans/",
+      "https://docs.aws.amazon.com/help-panel/awsconsolehelpdocs/latest/console/hp-trusted-advisor.html",
+      "https://docs.aws.amazon.com/health/latest/ug/aws-health-concepts-and-terms.html"
+    ]
+  }
+}

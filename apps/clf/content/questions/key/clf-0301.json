@@ -1,0 +1,72 @@
+{
+  "id": "clf-0301",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS の資源から不正アクセスの試み・スパム・フィッシングなどの悪用があると疑われるときは，AWS Trust & Safety チームに報告します。報告は専用のフォームか電子メールで行い，AWS のお客様でなくても報告できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS の資源から不正アクセスの試み・スパム・フィッシングなどの悪用があると疑われるときは，AWS Trust & Safety チームに報告します。報告は専用のフォームか電子メールで行い，AWS のお客様でなくても報告できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Professional Services）",
+          "×",
+          "Professional Services は移行や設計を支援する専門家のチームで，悪用の報告先ではない。"
+        ],
+        [
+          "B（AWS re:Post のコミュニティ）",
+          "×",
+          "re:Post は技術的な質問と回答の場で，悪用の報告を受け付ける窓口ではない。"
+        ],
+        [
+          "C（AWS Trust & Safety チーム）",
+          "◯",
+          "AWS の資源の悪用の報告を受け付けるチームで，専用のフォームか電子メールで報告する。"
+        ],
+        [
+          "D（AWS Partner Network のパートナー）",
+          "×",
+          "パートナーは導入や開発を支援する事業者で，AWS の資源の悪用を調べる立場にない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "AWS の資源が悪用されている → Trust & Safety に報告（AWS のお客様でなくてもよい）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Professional Services は移行や設計を支援する専門家のチームで，悪用の報告先ではない。"
+    ],
+    [
+      "B",
+      "re:Post は技術的な質問と回答の場で，悪用の報告を受け付ける窓口ではない。"
+    ],
+    [
+      "C",
+      "AWS の資源の悪用の報告を受け付けるチームで，専用のフォームか電子メールで報告する。"
+    ],
+    [
+      "D",
+      "パートナーは導入や開発を支援する事業者で，AWS の資源の悪用を調べる立場にない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://repost.aws/knowledge-center/report-aws-abuse",
+      "https://repost.aws/articles/ARDaJQbZSdSdKpFjrFMNmgzQ/abuse-reporting-faqs"
+    ]
+  }
+}

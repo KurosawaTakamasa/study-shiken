@@ -1,0 +1,72 @@
+{
+  "id": "clf-0127",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS CloudHSM は，利用者専用（シングルテナント）の HSM を自社の VPC の中で使えるサービスです。鍵とアルゴリズムを利用者が完全に管理でき，AWS からはデータが見えない形で使えます。AWS KMS も鍵を管理しますが，AWS が運用するマネージドサービスで，専用の HSM を利用者に割り当てるものではありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS CloudHSM は，利用者専用（シングルテナント）の HSM を自社の VPC の中で使えるサービスです。鍵とアルゴリズムを利用者が完全に管理でき，AWS からはデータが見えない形で使えます。AWS KMS も鍵を管理しますが，AWS が運用するマネージドサービスで，専用の HSM を利用者に割り当てるものではありません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Key Management Service (AWS KMS)）",
+          "×",
+          "AWS が運用するマネージドサービスで，専用の HSM を利用者に割り当てるものではない。"
+        ],
+        [
+          "B（AWS Secrets Manager）",
+          "×",
+          "秘密情報を保管するサービスで，専用の HSM を提供するものではない。"
+        ],
+        [
+          "C（AWS CloudHSM）",
+          "◯",
+          "利用者専用（シングルテナント）の HSM で鍵を完全に管理できるので正しい。"
+        ],
+        [
+          "D（AWS Certificate Manager (ACM)）",
+          "×",
+          "SSL/TLS 証明書を発行・管理するサービスで，HSM を提供するものではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「専用（シングルテナント）の HSM」「鍵を自社で完全に管理」→ AWS CloudHSM。手間の少ない鍵管理 → AWS KMS。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "AWS が運用するマネージドサービスで，専用の HSM を利用者に割り当てるものではない。"
+    ],
+    [
+      "B",
+      "秘密情報を保管するサービスで，専用の HSM を提供するものではない。"
+    ],
+    [
+      "C",
+      "利用者専用（シングルテナント）の HSM で鍵を完全に管理できるので正しい。"
+    ],
+    [
+      "D",
+      "SSL/TLS 証明書を発行・管理するサービスで，HSM を提供するものではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html",
+      "https://aws.amazon.com/cloudhsm/"
+    ]
+  }
+}

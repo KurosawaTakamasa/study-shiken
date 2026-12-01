@@ -1,0 +1,12 @@
+[
+  {"id":"clf-0176","answer":["B"],"confidence":"high","reasoning":"リージョンは複数の AZ からなる地理的な場所。A エッジロケーションは CloudFront などの配信拠点で AZ を含まない。C Local Zones はリージョンの拡張で大都市の近くに置く拠点。D リージョナルエッジキャッシュはエッジとオリジンの間のキャッシュ層。","concerns":[]},
+  {"id":"clf-0177","answer":["C"],"confidence":"high","reasoning":"AZ は電源・ネットワーク・接続を冗長かつ独立して持ち、物理的に離れているため1つの障害が他に波及しにくい。A は同じ建物ではない。B マルチ AZ は別リージョンへの自動移動ではない。D AZ は CloudFront の拠点ではない。","concerns":[]},
+  {"id":"clf-0178","answer":["A"],"confidence":"high","reasoning":"CloudFront は利用者に近いエッジロケーションでキャッシュして遅延を小さくする。B AZ はリージョン内のデータセンター群。C Outposts はオンプレミスに置く AWS のインフラ。D Local Zones は大都市近くでコンピューティングを動かす拠点でキャッシュの拠点ではない。","concerns":[]},
+  {"id":"clf-0179","answer":["D"],"confidence":"high","reasoning":"データの保存場所の法令要件（データ主権・コンプライアンス）が最優先なので，その国の中のリージョンを選ぶ。A エッジロケーションはデータを保存するリージョンの選択ではない。B・C は料金・新機能で法令要件を満たさない。","concerns":[]},
+  {"id":"clf-0180","answer":["B"],"confidence":"high","reasoning":"リージョン全体の障害に備えるには別リージョンにデータとシステムを用意する（マルチリージョンの DR）。A マルチ AZ はリージョン内の障害まで。C キャッシュ配信は業務の継続にならない。D 1つの AZ 内の台数増加は AZ 障害にも耐えない。","concerns":[]},
+  {"id":"clf-0181","answer":["C"],"confidence":"high","reasoning":"Local Zones は大都市の近くで EC2 などを動かし1桁ミリ秒の低レイテンシーを提供する。A Outposts は自社施設に置くもので都市の利用者向けではない。B CloudFront はコンテンツ配信で EC2 を都市の近くで動かすものではない。D Global Accelerator はネットワーク経路の最適化で計算資源の場所は変わらない。","concerns":[]},
+  {"id":"clf-0182","answer":["A"],"confidence":"high","reasoning":"Outposts は自社の施設に AWS と同じインフラ・サービス・API を置ける。B Local Zones は AWS が運用する拠点で自社施設ではない。C Direct Connect は専用線。D Storage Gateway はオンプレミスと AWS のストレージをつなぐもので AWS と同じインフラを動かすものではない。","concerns":[]},
+  {"id":"clf-0183","answer":["D"],"confidence":"high","reasoning":"Global Accelerator は固定のエニーキャスト IP アドレスを2つ提供し，TCP/UDP の通信を AWS のグローバルネットワークで最適なエンドポイントへ送る。A CloudFront は HTTP のコンテンツ配信で固定 IP を基本としない。B Route 53 は DNS。C Direct Connect は専用線で世界の利用者向けではない。","concerns":[]},
+  {"id":"clf-0184","answer":["B"],"confidence":"high","reasoning":"CloudFront は S3 などをオリジンにエッジでキャッシュし低レイテンシーで配信する CDN。A Route 53 は DNS。C Direct Connect は専用線。D Outposts はオンプレミスの AWS インフラ。","concerns":[]},
+  {"id":"clf-0185","answer":["A","D"],"confidence":"high","reasoning":"IAM と Route 53 はグローバルなサービスで，リソースが特定のリージョンに属さない。EC2・RDS・VPC はリージョンを選んで作るリージョナルなサービス。","concerns":[]}
+]

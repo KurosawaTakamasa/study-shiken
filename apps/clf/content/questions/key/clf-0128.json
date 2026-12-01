@@ -1,0 +1,72 @@
+{
+  "id": "clf-0128",
+  "answer": [
+    "A"
+  ],
+  "explanation": "ACM は，SSL/TLS 証明書を発行し，Elastic Load Balancing や Amazon CloudFront などのサービスに関連付けて使えるサービスです。DNS 検証で発行し，サービスに関連付けて使っている証明書は，期限が来る前に ACM が自動で更新します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ACM は，SSL/TLS 証明書を発行し，Elastic Load Balancing や Amazon CloudFront などのサービスに関連付けて使えるサービスです。DNS 検証で発行し，サービスに関連付けて使っている証明書は，期限が来る前に ACM が自動で更新します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Certificate Manager (ACM)）",
+          "◯",
+          "SSL/TLS 証明書を発行し，自動で更新できるので正しい。"
+        ],
+        [
+          "B（AWS Key Management Service (AWS KMS)）",
+          "×",
+          "データの暗号化の鍵を管理するサービスで，証明書を発行するものではない。"
+        ],
+        [
+          "C（AWS CloudHSM）",
+          "×",
+          "専用の HSM で鍵を管理するサービスで，証明書を発行・更新するものではない。"
+        ],
+        [
+          "D（AWS Secrets Manager）",
+          "×",
+          "秘密情報を保管するサービスで，証明書を発行するものではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「SSL/TLS 証明書」「自動で更新」→ AWS Certificate Manager (ACM)。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "SSL/TLS 証明書を発行し，自動で更新できるので正しい。"
+    ],
+    [
+      "B",
+      "データの暗号化の鍵を管理するサービスで，証明書を発行するものではない。"
+    ],
+    [
+      "C",
+      "専用の HSM で鍵を管理するサービスで，証明書を発行・更新するものではない。"
+    ],
+    [
+      "D",
+      "秘密情報を保管するサービスで，証明書を発行するものではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html",
+      "https://aws.amazon.com/certificate-manager/faqs/"
+    ]
+  }
+}

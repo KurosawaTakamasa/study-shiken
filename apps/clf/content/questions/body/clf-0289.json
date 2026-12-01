@@ -1,0 +1,16 @@
+{
+  "id": "clf-0289",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "Budgets（予算を超えそうなときの通知）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，月ごとの AWS の費用が決めておいた金額を超えそうになったら，担当者にメールで知らせるしくみを作りたい。最も適したサービスはどれか。",
+  "choices": [
+    "AWS Pricing Calculator",
+    "AWS Trusted Advisor",
+    "AWS Budgets",
+    "AWS Cost Explorer"
+  ],
+  "answerCount": 1
+}

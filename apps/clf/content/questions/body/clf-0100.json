@@ -1,0 +1,16 @@
+{
+  "id": "clf-0100",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "IAM Identity Center（複数のアカウントへのシングルサインオン）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社の社員は，複数の AWS アカウントを仕事で使っている。1回のサインインで，割り当てられたアカウントとロールをポータルから選んで使えるようにしたい。最も適したサービスはどれか。",
+  "choices": [
+    "Amazon Cognito",
+    "AWS IAM Identity Center",
+    "AWS Directory Service",
+    "AWS Organizations"
+  ],
+  "answerCount": 1
+}

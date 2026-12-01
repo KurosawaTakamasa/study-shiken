@@ -1,0 +1,16 @@
+{
+  "id": "clf-0239",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Step Functions（複数の処理の流れをつなぐ）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，在庫の確認・決済・発送の手配という3つの Lambda 関数を順番に実行し，結果によって次の処理を分けたい。各ステップの進み具合を画面で目で見て確かめられる必要がある。最も適したサービスはどれか。",
+  "choices": [
+    "Amazon SNS",
+    "Amazon EventBridge",
+    "Amazon SQS",
+    "AWS Step Functions"
+  ],
+  "answerCount": 1
+}

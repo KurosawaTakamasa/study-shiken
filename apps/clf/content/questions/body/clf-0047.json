@@ -1,0 +1,16 @@
+{
+  "id": "clf-0047",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "移行の戦略（リプラットフォーム：DB を RDS へ）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，自社で管理している SQL Server のデータベースを AWS へ移す。アプリケーションの作りはほぼ変えずに，バックアップやパッチ適用の手間を減らすため，Amazon RDS for SQL Server を使う。この移行の戦略はどれか。",
+  "choices": [
+    "リホスト",
+    "リファクタリング",
+    "リプラットフォーム",
+    "リパーチェス"
+  ],
+  "answerCount": 1
+}

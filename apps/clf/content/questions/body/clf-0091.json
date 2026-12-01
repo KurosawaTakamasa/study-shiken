@@ -1,0 +1,16 @@
+{
+  "id": "clf-0091",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "IAM のパスワードポリシー（長さ・使い回しの禁止）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，IAM ユーザーが短いパスワードや以前と同じパスワードを使うことを防ぎたい。この要件を満たすために設定するものはどれか。",
+  "choices": [
+    "AWS CloudTrail",
+    "IAM Access Analyzer",
+    "IAM のアカウントのパスワードポリシー",
+    "AWS Artifact"
+  ],
+  "answerCount": 1
+}

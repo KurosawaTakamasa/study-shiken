@@ -1,0 +1,79 @@
+{
+  "id": "clf-0122",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS Shield Advanced は，有料で申し込む DDoS の防御です。レイヤー3・4・7 の攻撃への備えに加え，Shield Response Team（SRT）の24時間の支援や，攻撃で増えた利用料の補償（コスト保護）が受けられます。なお，SRT に支援を頼むには，Shield Advanced への申し込みだけでは足りず，ビジネス以上のサポートプランへの加入も必要です（Shield の公式の文書では「Business Support または Enterprise Support」と書かれています。AWS のサポートプランは2025年12月に Business Support+・Enterprise Support・Unified Operations の3つに改められました）。問題文で「すでにビジネス以上のサポートプランに加入している」としているのは，この前提を満たしていることを示すためです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS Shield Advanced は，**大規模な DDoS 攻撃への備え** を強める有料のサービスです。**Shield Response Team（SRT）** の24時間の支援と，攻撃で増えた利用料の **コスト保護** が付きます（SRT の支援には，ビジネス以上のサポートプランへの加入も必要です）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Shield Standard）",
+          "×",
+          "追加の料金なしの基本の防御で，専門チームの支援やコスト保護はありません。"
+        ],
+        [
+          "B（AWS WAF）",
+          "×",
+          "Web アプリへの攻撃を防ぐファイアウォールで，専門チームの支援やコスト保護は含みません。"
+        ],
+        [
+          "C（AWS Shield Advanced）",
+          "◯",
+          "SRT の24時間の支援（サポートプランの前提は満たしている）とコスト保護が受けられます。"
+        ],
+        [
+          "D（Amazon GuardDuty）",
+          "×",
+          "ログから脅威を検知するサービスで，DDoS の防御はしません。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "なお，SRT に支援を頼むには，Shield Advanced への申し込みだけでは足りず，**ビジネス以上のサポートプラン** への加入も必要です。Shield の公式の文書では「Business Support または Enterprise Support」と書かれています（AWS のサポートプランは2025年12月に **Business Support+**・**Enterprise Support**・**Unified Operations** の3つに改められました）。問題文の「すでにビジネス以上のサポートプランに加入している」は，この前提を満たしていることを示しています。"
+    },
+    {
+      "t": "point",
+      "text": "「専門チームの支援」「利用料の補償（コスト保護）」→ Shield Advanced。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "基本の防御で，専門チームの支援やコスト保護はない。"
+    ],
+    [
+      "B",
+      "Web アプリへの攻撃を防ぐもので，専門チームの支援は含まない。"
+    ],
+    [
+      "C",
+      "SRT の支援とコスト保護が受けられるので正しい。"
+    ],
+    [
+      "D",
+      "ログから脅威を検知するサービスで，DDoS の防御はしない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary.html",
+      "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-srt-support.html",
+      "https://aws.amazon.com/shield/faqs/",
+      "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
+      "https://aws.amazon.com/premiumsupport/"
+    ]
+  }
+}

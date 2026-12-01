@@ -1,0 +1,16 @@
+{
+  "id": "clf-0096",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "AWS Organizations（複数のアカウントをまとめて管理する）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，部門ごとに作った10個の AWS アカウントを1つの組織にまとめて一元管理し，請求も1つにまとめたい。この要件を最も少ない手間で満たすサービスはどれか。",
+  "choices": [
+    "AWS IAM Identity Center",
+    "AWS Organizations",
+    "AWS Config",
+    "AWS Budgets"
+  ],
+  "answerCount": 1
+}

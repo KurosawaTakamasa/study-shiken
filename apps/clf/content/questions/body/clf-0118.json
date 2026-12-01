@@ -1,0 +1,16 @@
+{
+  "id": "clf-0118",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "Security Hub CSPM（検出結果の集約と基準へのチェック）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，GuardDuty や Inspector など複数のサービスの検出結果を1か所に集めて優先度を付けたい。あわせて，業界標準やベストプラクティスに照らした自動チェックも行いたい。最も適したサービスはどれか。",
+  "choices": [
+    "AWS Security Hub CSPM",
+    "Amazon Detective",
+    "Amazon GuardDuty",
+    "AWS CloudTrail"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0214",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Amazon Neptune：つながりを扱うグラフ DB",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，交流サイトで「友だちの友だち」のように何段階ものつながりをたどり，おすすめの相手を探す機能を作りたい。大量の関係を高速に問い合わせられるマネージドなデータベースを使いたい。最も適したものはどれか。",
+  "choices": [
+    "Amazon Neptune",
+    "Amazon DocumentDB",
+    "Amazon Aurora",
+    "Amazon DynamoDB"
+  ],
+  "answerCount": 1
+}

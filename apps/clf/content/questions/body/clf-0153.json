@@ -1,0 +1,16 @@
+{
+  "id": "clf-0153",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "S3 の署名付き URL（期限付きでオブジェクトを渡す）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，非公開の S3 バケットにある資料を，AWS のアカウントを持たない取引先に渡したい。バケットを公開せず，決めた時間だけダウンロードできるようにしたい。最も適しているものはどれか。",
+  "choices": [
+    "S3 Transfer Acceleration",
+    "バケットの公開設定",
+    "S3 の署名付き URL",
+    "S3 レプリケーション"
+  ],
+  "answerCount": 1
+}

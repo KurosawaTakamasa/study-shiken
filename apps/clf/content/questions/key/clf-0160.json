@@ -1,0 +1,72 @@
+{
+  "id": "clf-0160",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon Cognito は，Web やモバイルのアプリの利用者のサインアップやサインインを扱うサービスです。AWS IAM Identity Center は，従業員を AWS アカウントや AWS のアプリにつなぐためのサービスで，シングルサインオンができます。顧客は Cognito，従業員は IAM Identity Center と使い分けます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**アプリの利用者（顧客）** は **Amazon Cognito**，**従業員** の AWS アカウントや業務アプリへのシングルサインオンは **IAM Identity Center** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（顧客 IAM Identity Center・従業員 Cognito）",
+          "×",
+          "役割が逆です。IAM Identity Center は従業員向けです。"
+        ],
+        [
+          "B（どちらも IAM Identity Center）",
+          "×",
+          "IAM Identity Center は従業員向けで，一般の顧客の会員管理には使いません。"
+        ],
+        [
+          "C（顧客 Cognito・従業員 IAM Identity Center）",
+          "◯",
+          "アプリの利用者は Cognito，従業員は IAM Identity Center という正しい使い分けです。"
+        ],
+        [
+          "D（どちらも Cognito）",
+          "×",
+          "Cognito はアプリの利用者向けで，従業員の AWS アカウントへのシングルサインオンには使いません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「アプリの利用者・会員」→ Cognito。「従業員・複数アカウントへのシングルサインオン」→ IAM Identity Center。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "役割が逆で，IAM Identity Center は従業員向けである。"
+    ],
+    [
+      "B",
+      "IAM Identity Center は従業員向けで，顧客の会員管理には使わない。"
+    ],
+    [
+      "C",
+      "顧客は Cognito，従業員は IAM Identity Center なので正しい。"
+    ],
+    [
+      "D",
+      "Cognito はアプリの利用者向けで，従業員の AWS アカウントへのシングルサインオンには使わない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
+      "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+    ]
+  }
+}

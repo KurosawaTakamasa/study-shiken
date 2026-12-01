@@ -1,0 +1,71 @@
+{
+  "id": "clf-0198",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon ECS は，コンテナの起動・停止・配置などを管理する，フルマネージドなコンテナのオーケストレーションサービスです。Kubernetes を使わずに，AWS 独自のしくみでコンテナを運用できます。「コンテナの管理」「Kubernetes は使わない」が合図です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Amazon ECS は，コンテナの起動・停止・配置などを管理する，フルマネージドなコンテナのオーケストレーションサービスです。Kubernetes を使わずに，AWS 独自のしくみでコンテナを運用できます。「コンテナの管理」「Kubernetes は使わない」が合図です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon ECR）",
+          "×",
+          "コンテナイメージを保管するレジストリで，コンテナを動かす管理はしない。"
+        ],
+        [
+          "B（Amazon EKS）",
+          "×",
+          "Kubernetes のマネージドサービスなので，Kubernetes を使わない条件に合わない。"
+        ],
+        [
+          "C（Amazon ECS）",
+          "◯",
+          "Kubernetes を使わずに，コンテナの起動・停止・配置を管理できる。"
+        ],
+        [
+          "D（AWS Lambda）",
+          "×",
+          "関数を実行するサービスで，多数のコンテナを管理するしくみではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "コンテナのオーケストレーション：Kubernetes を使わない → ECS，Kubernetes を使う → EKS。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "コンテナイメージを保管するレジストリで，コンテナを動かす管理はしない。"
+    ],
+    [
+      "B",
+      "Kubernetes のマネージドサービスなので，Kubernetes を使わない条件に合わない。"
+    ],
+    [
+      "C",
+      "Kubernetes を使わずに，コンテナの起動・停止・配置を管理できる。"
+    ],
+    [
+      "D",
+      "関数を実行するサービスで，多数のコンテナを管理するしくみではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+    ]
+  }
+}

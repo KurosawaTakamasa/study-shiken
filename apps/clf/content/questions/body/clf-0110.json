@@ -1,0 +1,16 @@
+{
+  "id": "clf-0110",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "Config ルール（社内の規則への準拠の評価）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社には，EC2 インスタンスに接続した EBS ボリュームは必ず暗号化するという社内の規則がある。リソースの設定がこの規則に合っているかを継続して評価し，合っていないものを見つけたい。最も適したものはどれか。",
+  "choices": [
+    "Amazon Inspector",
+    "AWS Config のルール",
+    "AWS CloudTrail の証跡",
+    "Amazon CloudWatch のアラーム"
+  ],
+  "answerCount": 1
+}

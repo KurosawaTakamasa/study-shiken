@@ -1,0 +1,72 @@
+{
+  "id": "clf-0283",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS License Manager は，ソフトウェアのライセンスの使用数を，AWS とオンプレミスの両方にわたって1か所で追跡できるサービスです。ライセンスの数のルールを決めておき，超えそうなときに分かるようにしたり，超える起動を止めたりできます。契約の数を守る（コンプライアンス）ための管理に使います。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**ライセンスの使用数の追跡**（AWS とオンプレミスの両方）には **AWS License Manager** を使います。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS License Manager）",
+          "◯",
+          "ライセンスの使用数を追跡できます。"
+        ],
+        [
+          "B（AWS Config）",
+          "×",
+          "設定の変化を記録するサービスです。"
+        ],
+        [
+          "C（Service Quotas）",
+          "×",
+          "AWS のサービスの上限を扱います。"
+        ],
+        [
+          "D（AWS Marketplace）",
+          "×",
+          "ソフトウェアを探して買う場所です。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「ライセンスの数」「使用数の追跡」→ License Manager。「サービスの上限」→ Service Quotas。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "License Manager はライセンスの使用数を AWS とオンプレミスにわたって追跡できるので正しい。"
+    ],
+    [
+      "B",
+      "Config はリソースの設定の変化と準拠を見るサービスで，ライセンスの数は扱わない。"
+    ],
+    [
+      "C",
+      "Service Quotas は AWS のサービスの上限を扱い，ソフトウェアのライセンスは扱わない。"
+    ],
+    [
+      "D",
+      "Marketplace はソフトウェアを探して買う場所で，持っているライセンスの使用数の追跡はしない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html",
+      "https://aws.amazon.com/documentation-overview/license-manager/"
+    ]
+  }
+}

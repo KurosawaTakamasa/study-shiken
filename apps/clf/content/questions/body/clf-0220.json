@@ -1,0 +1,16 @@
+{
+  "id": "clf-0220",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Amazon Route 53（DNS とドメインの登録）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，新しい Web サイトのために example.com のようなドメイン名を取得し，そのドメインの DNS の管理も AWS で行いたい。最も適しているサービスはどれか。",
+  "choices": [
+    "AWS Certificate Manager（ACM）",
+    "Amazon CloudFront",
+    "Amazon Route 53",
+    "Elastic Load Balancing"
+  ],
+  "answerCount": 1
+}

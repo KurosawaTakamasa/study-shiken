@@ -1,0 +1,16 @@
+{
+  "id": "clf-0159",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "Secrets Manager と KMS の違い（秘密の値の保管とローテーション）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，アプリのソースコードに書き込んでいるデータベースのパスワードをなくし，実行時に取り出す形に変えたい。あわせて，パスワードを定期的に自動でローテーションしたい。この要件に最も適したサービスはどれか。",
+  "choices": [
+    "AWS Key Management Service（AWS KMS）",
+    "AWS Secrets Manager",
+    "AWS Certificate Manager（ACM）",
+    "AWS CloudHSM"
+  ],
+  "answerCount": 1
+}

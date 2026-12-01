@@ -1,0 +1,16 @@
+{
+  "id": "clf-0021",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "パフォーマンス効率の設計原則（サーバーレスアーキテクチャ）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，静的な Web サイトを公開したい。パフォーマンス効率の柱の設計原則に沿って，サーバーを動かして保守する手間をなくしたい。最も適切な方法はどれか。",
+  "choices": [
+    "Amazon EC2 インスタンスに Web サーバーを入れて公開する。",
+    "Amazon S3 の静的ウェブサイトホスティングで公開する。",
+    "Amazon EC2 Auto Scaling で Web サーバーを増減する。",
+    "Amazon EBS ボリュームにファイルを置き，EC2 から公開する。"
+  ],
+  "answerCount": 1
+}

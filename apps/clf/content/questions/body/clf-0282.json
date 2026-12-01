@@ -1,0 +1,16 @@
+{
+  "id": "clf-0282",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "Service Quotas：サービスの上限の確認と引き上げの申請",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，新しい案件で Amazon EC2 インスタンスを多く起動する予定だが，アカウントの上限に届きそうである。上限の値を確認し，引き上げを申請するのに使うサービスはどれか。",
+  "choices": [
+    "AWS Budgets",
+    "Service Quotas",
+    "AWS Compute Optimizer",
+    "AWS Cost Explorer"
+  ],
+  "answerCount": 1
+}

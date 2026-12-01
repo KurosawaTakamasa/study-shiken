@@ -1,0 +1,73 @@
+{
+  "id": "clf-0059",
+  "answer": [
+    "B"
+  ],
+  "explanation": "RDS for SQL Server のライセンス込みのモデルでは，SQL Server のライセンス費が料金に含まれるため，別にライセンスを買う必要がありません。使った時間の分だけ払えるので，ライセンスを持っておらず，短い期間だけ使う場合に向いています。ライセンスを新たに買って持ち込むと，購入と管理の手間がかかります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**ライセンス込み** のモデルでは，ライセンス費が料金に含まれます。ライセンスを持っていない場合や，**短い期間だけ** 使う場合に向いています。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（EC2 Dedicated Hosts を割り当てる）",
+          "×",
+          "Dedicated Hosts は RDS のインスタンスに対応していません。"
+        ],
+        [
+          "B（ライセンス込みのモデル）",
+          "◯",
+          "別にライセンスを買わずに，使った分だけ払えます。"
+        ],
+        [
+          "C（ライセンスを新たに買って持ち込む）",
+          "×",
+          "購入と管理の手間がかかり，3か月の検証には向きません。"
+        ],
+        [
+          "D（3年のリザーブド DB インスタンス）",
+          "×",
+          "3年の契約になり，3か月だけの利用には向きません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「ライセンスを持っていない」「短期間だけ」→ ライセンス込み。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Dedicated Hosts は RDS のインスタンスに対応していない。"
+    ],
+    [
+      "B",
+      "ライセンス費が料金に含まれ，使った分だけ払えるので正しい。"
+    ],
+    [
+      "C",
+      "購入と管理の手間がかかり，短期間の検証には向かない。"
+    ],
+    [
+      "D",
+      "3年の契約になり，3か月だけの利用には向かない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/SQLServer.Concepts.General.Licensing.html",
+      "https://aws.amazon.com/rds/sqlserver/pricing/",
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html"
+    ]
+  }
+}

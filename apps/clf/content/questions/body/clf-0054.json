@@ -1,0 +1,16 @@
+{
+  "id": "clf-0054",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "Migration Evaluator（移行前の費用の見積もりとビジネスケース）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，AWS への移行を決める前に，オンプレミスのサーバーの実際の使用状況のデータをもとに移行後の費用を見積もり，経営層に示すビジネスケースを作りたい。最も適したものはどれか。",
+  "choices": [
+    "AWS Cost Explorer",
+    "AWS Trusted Advisor",
+    "Migration Evaluator",
+    "AWS Budgets"
+  ],
+  "answerCount": 1
+}

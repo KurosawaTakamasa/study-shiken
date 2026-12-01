@@ -1,0 +1,16 @@
+{
+  "id": "clf-0233",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "FSx for Windows File Server：Windows のファイル共有",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，オンプレミスの Windows のファイルサーバーを AWS に移したい。Windows の EC2 インスタンスから SMB で使え，Active Directory と連携できるフルマネージドなファイル共有が必要である。最も適したサービスはどれか。",
+  "choices": [
+    "Amazon Elastic File System（Amazon EFS）",
+    "Amazon Elastic Block Store（Amazon EBS）",
+    "Amazon FSx for Windows File Server",
+    "AWS Storage Gateway"
+  ],
+  "answerCount": 1
+}

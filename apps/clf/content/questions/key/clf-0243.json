@@ -1,0 +1,72 @@
+{
+  "id": "clf-0243",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS IoT Core は，多数の IoT 機器を AWS のサービスにつなぐサービスです。機器は MQTT や HTTPS で通信でき，X.509 証明書で機器を認証できます。受け取ったデータはルールでほかの AWS のサービスへ送れます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS IoT Core** は，多数の IoT 機器を AWS のサービスにつなぐサービスです。機器は **MQTT** や HTTPS で通信し，X.509 証明書で認証できます。受け取ったデータはルールでほかの AWS のサービスへ送れます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Direct Connect）",
+          "×",
+          "社内のネットワークと AWS を専用線でつなぐサービスで，機器をつなぐものではありません。"
+        ],
+        [
+          "B（Amazon Kinesis Data Streams）",
+          "×",
+          "大量のデータを流れのまま受け取るサービスで，機器を証明書で認証して MQTT でつなぐものではありません。"
+        ],
+        [
+          "C（Amazon API Gateway）",
+          "×",
+          "API を作って公開するサービスで，MQTT で多数の機器をつなぐものではありません。"
+        ],
+        [
+          "D（AWS IoT Core）",
+          "◯",
+          "多数の IoT 機器を証明書で認証し，MQTT などで AWS のサービスとつなぐサービスです。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「多数の機器（IoT）」「MQTT」「証明書で認証」→ IoT Core。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "社内のネットワークと AWS を専用線でつなぐサービスである。"
+    ],
+    [
+      "B",
+      "データを流れのまま受け取るサービスで，機器の認証や MQTT の接続は行わない。"
+    ],
+    [
+      "C",
+      "API を公開するサービスで，MQTT で機器をつなぐものではない。"
+    ],
+    [
+      "D",
+      "多数の機器を証明書で認証し，MQTT でつなげるので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html",
+      "https://docs.aws.amazon.com/iot/latest/developerguide/x509-client-certs.html"
+    ]
+  }
+}

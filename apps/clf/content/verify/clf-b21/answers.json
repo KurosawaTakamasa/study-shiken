@@ -1,0 +1,93 @@
+[
+  {
+    "id": "clf-0206",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "MySQL の SQL とテーブルの構造をそのまま使い，ハードウェアとパッチの管理を減らすならマネージドなリレーショナル DB の RDS。A は管理が残る，B は分析用の DWH，D は NoSQL でテーブル構造と SQL をそのまま使えない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0207",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "AZ の障害で人の操作なしに別の AZ のスタンバイへ自動で切り替えるのはマルチ AZ 配置。A・C は復元に操作が要る，D は読み取りの分散が主目的。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0208",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "読み取り専用のコピーへ読み取りを向けて元の DB の負荷を減らすのはリードレプリカ。A は容量で読み取りの負荷は減らない，B・C はバックアップの話。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0209",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "PostgreSQL 互換で，複数の AZ に複製するストレージによる高可用性と標準の PostgreSQL より高い性能を持つマネージドな DB は Aurora。A は NoSQL，C はグラフ DB，D は MongoDB 互換。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0210",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "何百万人規模でもキーを指定した読み書きを1桁ミリ秒で返し，サーバー管理が不要なのは DynamoDB。A は分析用，B はグラフ DB，C はリレーショナルで大規模なキーバリューには向かない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0211",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "複数のリージョンに複製し，各地で低レイテンシーに読み書きでき，リージョンの障害でも続けられるのは DynamoDB グローバルテーブル。A はキャパシティの課金方式，B はコンテンツの配信で DB の書き込みを複製しない，D は復元の機能。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0212",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "よく読まれるデータをメモリに置いて読み取りを速くし DB の負荷を減らすのは ElastiCache。B はドキュメント DB，C は移行のサービス，D は DWH。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0213",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "MongoDB 互換で，アプリのコードやドライバーをほとんど変えずに移せるマネージドな DB は DocumentDB。A はリレーショナル，B はグラフ，C は API が違うのでコードの変更が要る。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0214",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "「友だちの友だち」のような何段階ものつながりを高速に問い合わせるのはグラフ DB の Neptune。B・C・D は関係を何段階もたどる問い合わせに向かない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0215",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "RDS では DB エンジンのパッチの適用（C）と自動バックアップの取得（E）を AWS に任せられる。A のスキーマの設計，B の DB のユーザーとアクセス権の管理，D のクエリのチューニングは利用者に残る。",
+    "concerns": []
+  }
+]

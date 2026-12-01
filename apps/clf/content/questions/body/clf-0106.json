@@ -1,0 +1,16 @@
+{
+  "id": "clf-0106",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "CloudTrail（誰がいつ API を呼んだか）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，本番の AWS アカウントで EC2 インスタンスが削除されていることに気づいた。どの IAM ユーザーが，いつ削除の API を呼び出したかを調べたい。最も適したサービスはどれか。",
+  "choices": [
+    "Amazon CloudWatch",
+    "AWS CloudTrail",
+    "Amazon Inspector",
+    "AWS Trusted Advisor"
+  ],
+  "answerCount": 1
+}

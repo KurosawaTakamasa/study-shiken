@@ -1,0 +1,16 @@
+{
+  "id": "clf-0124",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "Firewall Manager（複数のアカウントの WAF のルールを一元管理）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，AWS Organizations で多数のアカウントを管理している。すべてのアカウントに同じ WAF のルールを一元的に適用し，新しく加わったアカウントにも自動で適用したい。最も適したサービスはどれか。",
+  "choices": [
+    "AWS WAF",
+    "AWS Firewall Manager",
+    "AWS Shield Advanced",
+    "AWS Config"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0202",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Amazon EC2 Auto Scaling（需要に合わせた台数の増減）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社の EC2 で動くウェブサイトは，平日の昼に利用者が増え，夜はほとんど使われない。需要に合わせて EC2 インスタンスの台数を自動で増減し，コストを最適化したい。最も適したサービスはどれか。",
+  "choices": [
+    "Elastic Load Balancing",
+    "Amazon EC2 Auto Scaling",
+    "AWS Trusted Advisor",
+    "AWS Compute Optimizer"
+  ],
+  "answerCount": 1
+}

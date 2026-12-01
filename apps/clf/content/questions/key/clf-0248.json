@@ -1,0 +1,71 @@
+{
+  "id": "clf-0248",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon EMR は，Apache Hadoop や Apache Spark などのビッグデータのフレームワークを，マネージドなクラスターで実行できるサービスです。クラスターの構築や設定を AWS が助けるので，大量のデータの処理や分析を始めやすくなります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Hadoop・Spark** と **マネージドなクラスター** が合図です。これに当たるのは **Amazon EMR** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon EMR）",
+          "◯",
+          "Hadoop や Spark などのフレームワークを，マネージドなクラスターで実行できる。"
+        ],
+        [
+          "B（Amazon Redshift）",
+          "×",
+          "SQL で集計するデータウェアハウスで，Hadoop や Spark のクラスターを動かすサービスではない。"
+        ],
+        [
+          "C（Amazon Quick Sight）",
+          "×",
+          "ダッシュボードでデータを見える化する BI サービスで，大規模なデータ処理の実行基盤ではない。"
+        ],
+        [
+          "D（Amazon Kinesis Data Streams）",
+          "×",
+          "ストリーミングデータの取り込みのサービスで，Hadoop や Spark のクラスターを動かすものではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Hadoop・Spark をマネージドなクラスターで → EMR。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Hadoop や Spark などのフレームワークを，マネージドなクラスターで実行できる。"
+    ],
+    [
+      "B",
+      "SQL で集計するデータウェアハウスで，Hadoop や Spark のクラスターを動かすサービスではない。"
+    ],
+    [
+      "C",
+      "ダッシュボードでデータを見える化する BI サービスで，大規模なデータ処理の実行基盤ではない。"
+    ],
+    [
+      "D",
+      "ストリーミングデータの取り込みのサービスで，Hadoop や Spark のクラスターを動かすものではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+    ]
+  }
+}

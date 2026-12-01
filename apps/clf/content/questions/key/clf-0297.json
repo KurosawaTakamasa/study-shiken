@@ -1,0 +1,74 @@
+{
+  "id": "clf-0297",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Business Support+ は，生成 AI による状況に合わせた回答と，クラウドサポートエンジニアへの24時間の電話・ウェブ・チャットでの相談を受けられるプランです。業務に重要なシステムが停止したときは30分未満で人が対応します。AWS は本番のワークロードに最低限すすめるプランとしており，要件を満たすプランのうち最も費用が低いものです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Business Support+ は，生成 AI による状況に合わせた回答と，クラウドサポートエンジニアへの24時間の電話・ウェブ・チャットでの相談を受けられるプランです。業務に重要なシステムが停止したときは30分未満で人が対応します。AWS は本番のワークロードに最低限すすめるプランとしており，要件を満たすプランのうち最も費用が低いものです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ベーシックサポート）",
+          "×",
+          "ベーシックには技術的な問い合わせの窓口がなく，停止時の対応時間の約束もない。"
+        ],
+        [
+          "B（AWS Business Support+）",
+          "◯",
+          "生成 AI の回答と停止時30分未満の対応があり，要件を満たす中で最も費用が低い。"
+        ],
+        [
+          "C（AWS Enterprise Support）",
+          "×",
+          "要件は満たすが，TAM などが加わる上のプランで，最も費用を抑えるという条件に合わない。"
+        ],
+        [
+          "D（AWS Unified Operations）",
+          "×",
+          "最上位のプランで，指定の専門家などが加わるため，費用を抑えるという条件に合わない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "本番の最低限・生成 AI の回答・停止時30分未満 → Business Support+。TAM が要る → Enterprise Support。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ベーシックには技術的な問い合わせの窓口がなく，停止時の対応時間の約束もない。"
+    ],
+    [
+      "B",
+      "生成 AI の回答と停止時30分未満の対応があり，要件を満たす中で最も費用が低い。"
+    ],
+    [
+      "C",
+      "要件は満たすが，TAM などが加わる上のプランで，最も費用を抑えるという条件に合わない。"
+    ],
+    [
+      "D",
+      "最上位のプランで，指定の専門家などが加わるため，費用を抑えるという条件に合わない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
+      "https://aws.amazon.com/premiumsupport/plans/",
+      "https://aws.amazon.com/premiumsupport/pricing/",
+      "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+    ]
+  }
+}

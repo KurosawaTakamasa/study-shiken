@@ -1,0 +1,71 @@
+{
+  "id": "clf-0257",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon Rekognition は，画像や動画の中の物体や場面を検出し，顔の検出・分析・比較を行える学習済みの AI サービスです。機械学習の専門知識がなくても API を呼ぶだけで使えます。Textract は書類の読み取り，Polly は音声の合成，Transcribe は文字起こしのサービスです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "画像や動画の中の **物体の検出** や **顔の分析・比較** を行う学習済みの AI サービスは **Amazon Rekognition** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon Textract）",
+          "×",
+          "書類の画像から文字や表を取り出すサービスで，物体の検出や顔の比較はしません。"
+        ],
+        [
+          "B（Amazon Rekognition）",
+          "◯",
+          "画像・動画の物体の検出や，顔の検出・比較を API で行えます。"
+        ],
+        [
+          "C（Amazon Polly）",
+          "×",
+          "文章を音声に変えるサービスです。"
+        ],
+        [
+          "D（Amazon Transcribe）",
+          "×",
+          "音声を文字に起こすサービスです。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "画像・動画の物体・顔 → Rekognition。書類の文字・表 → Textract。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "書類の画像から文字や表を取り出すサービスで，物体の検出や顔の比較はしません。"
+    ],
+    [
+      "B",
+      "画像・動画の物体の検出や，顔の検出・比較を API で行えます。"
+    ],
+    [
+      "C",
+      "文章を音声に変えるサービスです。"
+    ],
+    [
+      "D",
+      "音声を文字に起こすサービスです。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
+    ]
+  }
+}

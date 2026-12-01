@@ -1,0 +1,73 @@
+{
+  "id": "clf-0213",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Amazon DocumentDB（MongoDB 互換）は，MongoDB 互換のデータベースをクラウドで簡単に設定・運用・拡張できるフルマネージドのサービスです。MongoDB で使っているアプリケーションのコード・ドライバー・ツールを，ほとんど変えずに使えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Amazon DocumentDB（MongoDB 互換）** は，JSON のドキュメントを扱う **フルマネージドのドキュメント DB** です。MongoDB の **コード・ドライバー・ツール** をほとんど変えずに使えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Aurora）",
+          "×",
+          "MySQL・PostgreSQL 互換のリレーショナル DB で，MongoDB のコードは動かない。"
+        ],
+        [
+          "B（Neptune）",
+          "×",
+          "つながりを扱うグラフ DB で，MongoDB 互換ではない。"
+        ],
+        [
+          "C（DynamoDB）",
+          "×",
+          "ドキュメントも扱えるが，MongoDB 互換ではないので，コードの書き直しが要る。"
+        ],
+        [
+          "D（DocumentDB）",
+          "◯",
+          "MongoDB 互換で，今のコードやドライバーをほとんど変えずに使える。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "MongoDB 互換・JSON のドキュメント → DocumentDB。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "MySQL・PostgreSQL 互換のリレーショナル DB で，MongoDB のコードは動かない。"
+    ],
+    [
+      "B",
+      "つながりを扱うグラフ DB で，MongoDB 互換ではない。"
+    ],
+    [
+      "C",
+      "ドキュメントも扱えるが，MongoDB 互換ではないので，コードの書き直しが要る。"
+    ],
+    [
+      "D",
+      "MongoDB 互換で，今のコードやドライバーをほとんど変えずに使えるので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html",
+      "https://docs.aws.amazon.com/documentdb/latest/devguide/compatibility.html",
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+    ]
+  }
+}

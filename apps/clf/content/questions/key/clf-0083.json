@@ -1,0 +1,72 @@
+{
+  "id": "clf-0083",
+  "answer": [
+    "C"
+  ],
+  "explanation": "DynamoDB のような抽象化されたサービスでは，AWS が基盤・OS・プラットフォームを運用します。それでも利用者は，自分のデータの管理（暗号化の選び方を含む）と，IAM を使ったアクセス権の設定に責任を負います。サーバーの OS・装置の故障・DynamoDB のソフトウェアは AWS の責任です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "サーバーの管理が要らないサービスでも，**データとアクセス権（IAM）は利用者** に残ります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（装置の故障への対応）",
+          "×",
+          "ストレージの装置は AWS が管理します。"
+        ],
+        [
+          "B（サーバーの OS のパッチ）",
+          "×",
+          "DynamoDB を動かす OS は AWS が管理します。"
+        ],
+        [
+          "C（IAM でアクセスを制限）",
+          "◯",
+          "だれが読み書きできるかは利用者が IAM で設定します。"
+        ],
+        [
+          "D（ソフトウェアの更新）",
+          "×",
+          "DynamoDB のソフトウェアは AWS が更新します。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "S3・DynamoDB などの抽象化されたサービスで利用者に残るもの：データの管理・暗号化の選択・資産の分類・IAM による権限。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ストレージの装置は AWS が管理します。"
+    ],
+    [
+      "B",
+      "DynamoDB を動かす OS は AWS が管理します。"
+    ],
+    [
+      "C",
+      "だれが読み書きできるかは利用者が IAM で設定します。"
+    ],
+    [
+      "D",
+      "DynamoDB のソフトウェアは AWS が更新します。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/security.html",
+      "https://aws.amazon.com/compliance/shared-responsibility-model/"
+    ]
+  }
+}

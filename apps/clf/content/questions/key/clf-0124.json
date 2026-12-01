@@ -1,0 +1,72 @@
+{
+  "id": "clf-0124",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS Firewall Manager は，AWS Organizations の組織にあるアカウントとリソースに対して，WAF のルールや Shield Advanced の保護などを一元的に設定・管理するサービスです。一度設定すれば，新しく加わったアカウントやリソースにも自動で適用されます。「複数のアカウント」「一元管理」が合図です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS Firewall Manager は，**組織の複数のアカウントに WAF のルールなどを一元的に適用** するサービスです。新しいアカウントやリソースにも自動で広がります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS WAF）",
+          "×",
+          "ルールを作るのは WAF ですが，アカウントごとに設定することになり，一元管理には向きません。"
+        ],
+        [
+          "B（AWS Firewall Manager）",
+          "◯",
+          "組織のアカウントに WAF のルールを一元的に適用し，新しいアカウントにも自動で広げます。"
+        ],
+        [
+          "C（AWS Shield Advanced）",
+          "×",
+          "DDoS 攻撃への備えを強めるサービスで，WAF のルールの一元管理はしません。"
+        ],
+        [
+          "D（AWS Config）",
+          "×",
+          "設定の記録と準拠の評価が役割で，WAF のルールを配ることはしません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「複数のアカウント」「WAF のルールを一元管理」→ Firewall Manager。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ルールはアカウントごとの設定になり，一元管理には向かない。"
+    ],
+    [
+      "B",
+      "組織のアカウントにルールを一元的に適用できるので正しい。"
+    ],
+    [
+      "C",
+      "DDoS 攻撃への備えが役割で，ルールの一元管理はしない。"
+    ],
+    [
+      "D",
+      "設定の記録と評価が役割で，ルールを配ることはしない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html",
+      "https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-fms.html"
+    ]
+  }
+}

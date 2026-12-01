@@ -1,0 +1,93 @@
+[
+  {
+    "id": "clf-0096",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "複数アカウントを組織にまとめ，一括請求（統合請求）も行えるのは AWS Organizations。A はアカウントへのサインインの一元化で請求はまとめない。C は構成の記録と評価。D は予算の通知。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0097",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "SCP はメンバーアカウントで使える権限の上限（ガードレール）を決めるもので，権限そのものは与えない（A は誤り）。SCP は管理アカウントの利用者には効かない（B は誤り）。D は一括請求の説明。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0098",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Organizations でアカウントをまとめ，まとまりごとに SCP などのポリシーを当てる単位は組織単位（OU）。IAM グループ・ロールはアカウント内の利用者・権限の単位で，アカウントをまとめない。コスト配分タグは費用の集計用。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0099",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ランディングゾーンを自動で作り，ガードレール（コントロール）で統制するのは AWS Control Tower。C の Organizations は土台だが，ベストプラクティスの環境を自動では組まず，手間が多い。A は承認済み製品の配布，B は推奨事項の確認。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0100",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "社員が1回のサインインでポータル（AWS アクセスポータル）から割り当てられたアカウントとロール（許可セット）を選べるのは IAM Identity Center。A は一般利用者向けアプリの認証。C は Active Directory の提供。D はアカウントの管理でサインインの仕組みではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0101",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "既存の外部 ID プロバイダーの認証を信頼して AWS へのアクセスを許すのは ID フェデレーション。MFA・パスワードポリシーは IAM ユーザーの認証の強化，ルートユーザーのアクセスキーは作らないのが推奨。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0102",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "一般利用者向けアプリのサインアップ・サインインを自前のサーバーなしで用意できるのは Amazon Cognito（ユーザープール）。B は社員（従業員）の AWS アカウント・業務アプリへのアクセス，C は Active Directory，D は AWS リソースへの権限管理でアプリの利用者向けではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0103",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS 上でマネージドの Microsoft Active Directory（AWS Managed Microsoft AD）を提供するのは AWS Directory Service。ドメインコントローラーの運用を AWS に任せられる。A・B・C はいずれも AD のドメインサービスを提供しない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0104",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "IT 部門が承認した構成（製品・ポートフォリオ）を一覧にし，各チームがセルフサービスで起動できるのは AWS Service Catalog。A は第三者のソフトウェアの購入の場で社内の承認済み構成の統制ではない。C は構成の記録・評価，D は推奨事項。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0105",
+    "answer": [
+      "A",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "アカウントは影響範囲（セキュリティ・障害・クォータ）の境界になり（A），請求もアカウントごとに分かれて費用を把握しやすい（E）。B は単価は下がらない（一括請求のボリューム割引はむしろまとめた場合）。C は各アカウントで IAM の設定は引き続き必要。D は使えるリージョンはアカウントを分けても増えない。",
+    "concerns": []
+  }
+]

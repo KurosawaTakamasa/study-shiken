@@ -1,0 +1,16 @@
+{
+  "id": "clf-0156",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "GuardDuty と Inspector の違い（動いている脅威の検知）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，AWS アカウントの中で，盗まれた認証情報の使用や不審な IP アドレスとの通信など，今まさに起きている悪意のある活動を継続的に検知したい。この目的に最も適したサービスはどれか。",
+  "choices": [
+    "Amazon Inspector",
+    "Amazon Macie",
+    "Amazon GuardDuty",
+    "AWS Config"
+  ],
+  "answerCount": 1
+}

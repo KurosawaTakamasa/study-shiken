@@ -1,0 +1,71 @@
+{
+  "id": "clf-0100",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS IAM Identity Center は，社員（ワークフォース）が1回のサインインで複数の AWS アカウントやアプリケーションを使えるようにするシングルサインオンのサービスです。利用者はポータルで割り当てられたアカウントとロールを選べます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS IAM Identity Center は，社員（ワークフォース）が1回のサインインで複数の AWS アカウントやアプリケーションを使えるようにするシングルサインオンのサービスです。利用者はポータルで割り当てられたアカウントとロールを選べます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon Cognito）",
+          "×",
+          "Web やモバイルのアプリの利用者のサインインに使うサービスで，社員の AWS アカウントへのアクセスは扱わない。"
+        ],
+        [
+          "B（AWS IAM Identity Center）",
+          "◯",
+          "社員が1回のサインインで複数のアカウントを使えるので正しい。"
+        ],
+        [
+          "C（AWS Directory Service）",
+          "×",
+          "AWS 上で Microsoft Active Directory を使うためのサービスである。"
+        ],
+        [
+          "D（AWS Organizations）",
+          "×",
+          "アカウントをまとめて管理するサービスで，サインインのポータルは用意しない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「社員」「複数のアカウント」「1回のサインイン」→ IAM Identity Center。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Web やモバイルのアプリの利用者のサインインに使うサービスで，社員の AWS アカウントへのアクセスは扱わない。"
+    ],
+    [
+      "B",
+      "社員が1回のサインインで複数のアカウントを使えるので正しい。"
+    ],
+    [
+      "C",
+      "AWS 上で Microsoft Active Directory を使うためのサービスである。"
+    ],
+    [
+      "D",
+      "アカウントをまとめて管理するサービスで，サインインのポータルは用意しない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+    ]
+  }
+}

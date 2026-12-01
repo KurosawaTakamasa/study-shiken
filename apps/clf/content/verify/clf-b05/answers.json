@@ -1,0 +1,93 @@
+[
+  {
+    "id": "clf-0046",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "「できるだけ早く」「アプリケーションには手を加えない」はリホスト（リフト＆シフト）の合図。A のリファクタリングは設計し直すので時間がかかる。C のリプラットフォームは一部を最適化する（手を加える）。D のリパーチェスは別製品への乗り換え。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0047",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "アプリの作りはほぼ変えず，マネージドの RDS に移して運用の手間を減らすのはリプラットフォーム（リフト・ティンカー＆シフト）。A のリホストは EC2 などにそのまま移す（DB の管理は残る）。B は設計し直し。D は製品の乗り換え。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0048",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "マイクロサービス・サーバーレスへの設計し直しで機能追加の速さと拡張性を得るのはリファクタリング（リアーキテクト）。B・C は設計を大きく変えない。D のリテインは移さずに残す。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0049",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "自社運用のシステムをやめ，同じ機能の SaaS 製品に乗り換えるのはリパーチェス（ドロップ＆ショップ）。A・B・C はいずれも自社のアプリを移す戦略。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0050",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "使われていない X は廃止するリタイア，今は移せない Y は手元に残すリテイン。A は逆。B は Y を移すことになり「今は移せない」と合わない。D は使われていない X を買い替える意味がない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0051",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "物理・仮想サーバーを変えずに EC2 へ移し，継続的なレプリケーションで切り替えの停止時間を短くできるのは AWS Application Migration Service。A の DataSync はファイルのデータ転送。C の DMS はデータベース。D の Elastic Beanstalk はアプリのデプロイ環境で，サーバーの移行ツールではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0052",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "元の DB を動かしたまま移し，変更データキャプチャ（CDC）で継続的にレプリケーションできるのは AWS DMS。同じエンジン（MySQL→MySQL）なので A の SCT は不要。B の DataSync はファイル転送。C の MGN はサーバー単位の移行で RDS には移せない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0053",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "異なるエンジン（Oracle→Aurora PostgreSQL）の間で，データを移す前にテーブル・ビュー・ストアドプロシージャなどのスキーマとコードを移行先の形に変換するのは AWS Schema Conversion Tool（SCT）。B の Glue はサーバーレスの ETL・データカタログで，スキーマ（コード）の変換ツールではない。C の Application Migration Service はサーバーをそのまま EC2 へ移すリホスト用。D の DataSync はファイル・オブジェクトのデータ転送。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0054",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "移行前に，オンプレミスの実際の使用状況のデータから移行後の費用を見積もりビジネスケースを作るのは Migration Evaluator。A の Cost Explorer はすでに使った AWS の費用の分析。B の Trusted Advisor は使っている AWS 環境の推奨事項。D の Budgets は予算のしきい値と通知。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0055",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "B：データセンターの設置・電源などの物理的な管理は AWS の責任になり負担が減る。E：俊敏性（リソースを数分で用意でき試行が速い）。A：EC2 のゲスト OS のパッチはお客様の責任（責任共有モデル）。C：従量課金で使った分だけ払うので一定にはならない。D：データの暗号化の設定はお客様の責任。",
+    "concerns": []
+  }
+]

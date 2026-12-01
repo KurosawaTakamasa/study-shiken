@@ -1,0 +1,72 @@
+{
+  "id": "clf-0228",
+  "answer": [
+    "D"
+  ],
+  "explanation": "S3 Glacier Deep Archive は，年に1回も読まないような長期保存のデータ向けのクラスで，AWS で最も安いストレージです。オブジェクトはアーカイブされ，読むには先に復元が必要で，取り出しには時間がかかります。取り出しに時間がかかってよく，費用を最も安くしたいという条件に合います。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**長期保存** で **取り出しに時間がかかってよい**，**最も安く** したいなら **S3 Glacier Deep Archive** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（S3 Standard-IA）",
+          "×",
+          "アクセスが少ないがすぐ読みたいデータ向けで，長期保存の費用は Deep Archive より高い。"
+        ],
+        [
+          "B（S3 Glacier Instant Retrieval）",
+          "×",
+          "ミリ秒で取り出せる分だけ，保存の費用は Deep Archive より高い。"
+        ],
+        [
+          "C（S3 Glacier Flexible Retrieval）",
+          "×",
+          "数分から数時間で取り出せるアーカイブ向けだが，保存の費用は Deep Archive より高い。"
+        ],
+        [
+          "D（S3 Glacier Deep Archive）",
+          "◯",
+          "AWS で最も安いストレージで，取り出しに時間がかかってよい長期保存に向くので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「長期保存」「取り出しに時間がかかってよい」「最も安く」→ S3 Glacier Deep Archive。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "アクセスが少ないがすぐ読みたいデータ向けで，長期保存の費用は Deep Archive より高い。"
+    ],
+    [
+      "B",
+      "ミリ秒で取り出せる分だけ，保存の費用は Deep Archive より高い。"
+    ],
+    [
+      "C",
+      "数分から数時間で取り出せるアーカイブ向けだが，保存の費用は Deep Archive より高い。"
+    ],
+    [
+      "D",
+      "AWS で最も安いストレージで，取り出しに時間がかかってよい長期保存に向くので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+    ]
+  }
+}

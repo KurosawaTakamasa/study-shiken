@@ -1,0 +1,72 @@
+{
+  "id": "clf-0293",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS Compute Optimizer は，リソースの構成と Amazon CloudWatch の使用状況のメトリクスを分析し，過剰や不足を見つけて適切なインスタンスタイプやサイズを勧めます。CloudWatch はメトリクスを集めて見せますが，サイズの推奨はしません。Auto Scaling はインスタンスの台数を増減するもので，サイズは変えません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**使用状況にもとづいて適切なサイズを勧める**（ライトサイジング）のは **AWS Compute Optimizer** です。CloudWatch のメトリクスを分析し，過剰（over-provisioned）・不足（under-provisioned）を判定します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Pricing Calculator）",
+          "×",
+          "使う前の費用を見積もるツールで，実際の使用状況の分析はしない。"
+        ],
+        [
+          "B（EC2 Auto Scaling）",
+          "×",
+          "負荷に合わせてインスタンスの台数を増減するもので，サイズの推奨はしない。"
+        ],
+        [
+          "C（Compute Optimizer）",
+          "◯",
+          "使用状況のメトリクスを分析し，適切なインスタンスタイプとサイズを勧めるので正しい。"
+        ],
+        [
+          "D（CloudWatch）",
+          "×",
+          "メトリクスを集めて表示するが，インスタンスのサイズを勧める働きはない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「使用状況から適切なサイズを勧める」→ Compute Optimizer。「台数を増減」→ Auto Scaling。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "使う前の費用を見積もるツールで，実際の使用状況の分析はしない。"
+    ],
+    [
+      "B",
+      "負荷に合わせてインスタンスの台数を増減するもので，サイズの推奨はしない。"
+    ],
+    [
+      "C",
+      "使用状況のメトリクスを分析し，適切なインスタンスタイプとサイズを勧めるので正しい。"
+    ],
+    [
+      "D",
+      "メトリクスを集めて表示するが，インスタンスのサイズを勧める働きはない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html",
+      "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-sap-cost-optimization/cost-optimization-services.html"
+    ]
+  }
+}

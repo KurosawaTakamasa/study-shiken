@@ -1,0 +1,82 @@
+{
+  "id": "clf-0165",
+  "answer": [
+    "B",
+    "D"
+  ],
+  "explanation": "Amazon GuardDuty はログを継続的に分析して不審な活動を検知します。Amazon Detective はログのデータを自動で集めて可視化し，GuardDuty の検出結果などの原因や影響の範囲を調べるのを助けます。検知は GuardDuty，調査は Detective という流れになります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**検知** は **Amazon GuardDuty**，検出結果の **原因と影響の範囲の調査** は **Amazon Detective** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon Inspector）",
+          "×",
+          "ソフトウェアの脆弱性を調べるサービスで，不審な活動の検知や調査ではありません。"
+        ],
+        [
+          "B（Amazon GuardDuty）",
+          "◯",
+          "ログを継続的に分析し，不審な活動を検知します。"
+        ],
+        [
+          "C（AWS Artifact）",
+          "×",
+          "AWS のコンプライアンスの報告書を入手するためのサービスです。"
+        ],
+        [
+          "D（Amazon Detective）",
+          "◯",
+          "ログを集めて可視化し，検出結果の原因や影響の範囲の調査を助けます。"
+        ],
+        [
+          "E（Amazon Macie）",
+          "×",
+          "S3 の機密データを見つけるサービスです。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「検知」→ GuardDuty。「原因の調査・影響の範囲」→ Detective。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "脆弱性を調べるサービスで，不審な活動の検知や調査ではない。"
+    ],
+    [
+      "B",
+      "不審な活動を継続的に検知するので正しい。"
+    ],
+    [
+      "C",
+      "コンプライアンスの報告書を入手するサービスである。"
+    ],
+    [
+      "D",
+      "検出結果の原因と影響の範囲の調査を助けるので正しい。"
+    ],
+    [
+      "E",
+      "S3 の機密データを見つけるサービスである。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+      "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html"
+    ]
+  }
+}

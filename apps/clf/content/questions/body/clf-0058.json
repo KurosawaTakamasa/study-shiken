@@ -1,0 +1,16 @@
+{
+  "id": "clf-0058",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "BYOL とライセンス込みの違い（Dedicated Hosts）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，物理サーバーのソケット数とコア数で数えるソフトウェアのライセンスを持っている。このライセンスを AWS でも使い続け，新たにライセンス費を払いたくない。最も適した方法はどれか。",
+  "choices": [
+    "EC2 Dedicated Instances で BYOL として使う",
+    "ライセンス込みの AMI から EC2 インスタンスを起動する",
+    "共有テナンシーのオンデマンドインスタンスで使う",
+    "EC2 Dedicated Hosts で BYOL として使う"
+  ],
+  "answerCount": 1
+}

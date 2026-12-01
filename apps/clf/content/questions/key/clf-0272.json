@@ -1,0 +1,72 @@
+{
+  "id": "clf-0272",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Dedicated Hosts では，物理サーバーのソケット数・コア数・ホスト ID が見え，インスタンスを置くサーバーの指定もできます。Dedicated Instances も専用の物理サーバーで動きますが，物理サーバーの中身は見えません。ハードウェアの障害時の自動の復旧や，インスタンスを空いている物理サーバーへ自動で置くことは，両方でできます。料金は，Dedicated Instances がインスタンス単位，Dedicated Hosts がホスト（物理サーバー）単位です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "どちらも **専用の物理サーバー** で動きますが，**Dedicated Hosts だけ** が物理サーバーの **ソケット数・コア数・ホスト ID** を見せ，置くサーバーの指定ができます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ほかの利用者と物理サーバーを共有…）",
+          "×",
+          "どちらも専用の物理サーバーで動くので，両方でできることです。"
+        ],
+        [
+          "B（物理サーバーのソケット数やコア数…）",
+          "◯",
+          "Dedicated Hosts だけで確認できます。"
+        ],
+        [
+          "C（ハードウェアの障害時にインスタンスを自動…）",
+          "×",
+          "自動の復旧は両方でできます。"
+        ],
+        [
+          "D（インスタンス単位で料金が請求される）",
+          "×",
+          "インスタンス単位の請求は Dedicated Instances の特徴で，Dedicated Hosts はホスト単位です。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「ソケット・コアが見える」「サーバーを指定」「ホスト単位の請求」→ Dedicated Hosts。自動の復旧や自動の配置は，両方でできるので決め手になりません。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "専用の物理サーバーで動くのは両方に共通する。"
+    ],
+    [
+      "B",
+      "ソケット数やコア数が見えるのは Dedicated Hosts だけなので正しい。"
+    ],
+    [
+      "C",
+      "障害時の自動の復旧は，Dedicated Hosts と Dedicated Instances の両方で使える。"
+    ],
+    [
+      "D",
+      "インスタンス単位の請求は Dedicated Instances で，Dedicated Hosts はホスト単位。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html",
+      "https://aws.amazon.com/ec2/dedicated-hosts/"
+    ]
+  }
+}

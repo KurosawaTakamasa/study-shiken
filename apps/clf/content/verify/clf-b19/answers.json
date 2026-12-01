@@ -1,0 +1,93 @@
+[
+  {
+    "id": "clf-0186",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "高性能プロセッサーによる計算の速さが最優先なのでコンピューティング最適化。A はメモリ、C はローカルストレージの I/O、D は均衡型で特化しない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0187",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "数百 GB のデータを RAM に置いたまま処理し、CPU もディスク I/O も高くないのでメモリ最適化。A は均衡型で数百 GB のメモリに特化しない、B は CPU 重視で条件に合わない、D はローカルストレージの高い I/O 向けで読み書きがほとんどない条件に合わない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0188",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "GPU による並列計算は高速コンピューティング（アクセラレーテッド）インスタンス。A・B は GPU を持たず、C は CPU のバースト用。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0189",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "CPU・メモリ・ネットワークを均衡に使い特化の必要がないので汎用。A・C・D はそれぞれ CPU・GPU・ストレージに特化。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0190",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "設定済みのインスタンスから AMI を作れば同じ構成を何台も起動できる。A は1台の性能、B は固定 IP、D は通信の許可で、構成の複製にならない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0191",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "経験が少なく、サーバー・ストレージ・データ転送量をまとめた分かりやすい月額プランは Lightsail の特長。B は使った資源の従量課金、C は専有の物理サーバーで高価、D はオンプレミスに置く設備。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0192",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ジョブの量に応じた資源の用意とジョブのキュー・実行管理は AWS Batch。A は台数の増減のみでジョブ管理はしない、B はメッセージのキューで実行はしない、C は小規模向けの VPS。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0193",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "社員ごとの専用の仮想デスクトップは Amazon WorkSpaces。A はコンタクトセンター、B はリモートアクセスの VPN でデスクトップは用意しない、D は Web・モバイルアプリの開発とホスティング。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0194",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "デスクトップ全体は渡さず、アプリ1つだけをブラウザから使わせるのはアプリのストリーミング配信の Amazon WorkSpaces Applications（旧 AppStream 2.0）。B はデスクトップ全体を渡す仮想デスクトップで条件に反する、C は Web アプリのデプロイ・実行環境で既存の Windows アプリの配信ではない、D はコンテンツ配信網でアプリの実行はしない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0195",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "Lambda と Fargate はサーバーレスで、OS のパッチやサーバー台数の管理が不要。A の Lightsail は OS の管理が利用者に残る、B は専有ホストで管理が増える、D の EC2 起動タイプはコンテナを載せる EC2 の管理が残る。",
+    "concerns": []
+  }
+]

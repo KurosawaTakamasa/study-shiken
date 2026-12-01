@@ -1,0 +1,93 @@
+[
+  {
+    "id": "clf-0196",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "「S3 へのアップロードのたびに」「サーバーの管理はしたくない」から、S3 のイベント通知で起動できるサーバーレスの Lambda。A の EC2 と C の Lightsail はサーバーの管理が残る。D の Batch はバッチジョブ向けで、アップロードごとのイベント駆動の処理には最適でない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0197",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Lambda の処理を REST API として公開し、API キーごとに使用量プラン（スロットリング・クォータ）を設けられるのは API Gateway。B の CloudFront はコンテンツ配信、C の Route 53 は DNS、D の ELB は負荷分散で、API キーごとの呼び出し上限は設けられない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0198",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "「Kubernetes は使わずに」コンテナのオーケストレーションをマネージドで行うのは ECS。A の ECR はイメージのレジストリ、B の EKS は Kubernetes、D の Lambda は関数の実行でコンテナ群の配置管理ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0199",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "今の Kubernetes の設定やツールをそのまま使い、コントロールプレーンを AWS に任せるのは EKS。A の ECS は Kubernetes と互換ではない。C の Elastic Beanstalk はアプリのデプロイ管理で Kubernetes ではない。D の ECR はレジストリ。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0200",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ECS でインスタンスの種類選び・パッチ・台数調整をなくすのは、サーバーレスの起動タイプ Fargate。B の Auto Scaling は台数調整だけで、インスタンスの選定・パッチは残る。C のスポットはコスト削減で中断もある。D の Dedicated Hosts は物理サーバーの専有で運用はむしろ増える。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0201",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "コンテナイメージのフルマネージドなレジストリで、プッシュ時の脆弱性スキャン（scan on push）ができ、ECS から取り出せるのは ECR。A の EBS はブロックストレージ、B の EFS はファイルストレージ、C の S3 はオブジェクトストレージでレジストリ機能やイメージのスキャンはない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0202",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "需要に合わせて EC2 の台数を自動で増減するのは EC2 Auto Scaling。A の ELB は負荷の分散で台数は変えない。C の Trusted Advisor は推奨事項の確認、D の Compute Optimizer はサイズの推奨で、台数の自動の増減はしない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0203",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Auto Scaling グループはヘルスチェックで異常なインスタンスを終了し、新しいインスタンスを起動して希望する容量（2台）を保つ。A の ELB のヘルスチェックは送信を止めるだけで置き換えない。B のダッシュボードは表示だけ。D のバックアップは自動の置き換えをしない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0204",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "複数の AZ にあるインスタンスのうち、ヘルスチェックで正常なものだけにリクエストを分散するのは ELB。A の Auto Scaling は台数の増減で、リクエストの分散はしない。C の Direct Connect はオンプレミスとの専用線、B の VPC はネットワークの区画。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0205",
+    "answer": [
+      "A",
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ALB のリスナールールはパスベース・ホストベースのルーティングでターゲットグループを分けられる（A・B）。C は Route 53 のレイテンシーベースのルーティング（または Global Accelerator）の働き。D は CloudFront。E の UDP・レイヤー4 は Network Load Balancer で、ALB はレイヤー7（HTTP/HTTPS）。",
+    "concerns": []
+  }
+]

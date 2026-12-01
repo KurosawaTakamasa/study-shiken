@@ -1,0 +1,93 @@
+[
+  {
+    "id": "clf-0226",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "「オブジェクトとして保存」「容量の上限を気にせず」「高い耐久性」「インターネット経由で読み書き」は S3 の特徴（イレブンナイン）。EBS は EC2 につなぐブロックストレージで容量を決める必要がある。ElastiCache はインメモリのキャッシュで保管用ではない。インスタンスストアは一時的で耐久性がない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0227",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "「アクセスの頻度が予測できない」「階層を自動で切り替え」は S3 Intelligent-Tiering。Standard-IA・One Zone-IA はアクセスが少ないと分かっているデータ向けで自動の切り替えはなく，頻繁に読むと取り出し料金がかさむ。Glacier Flexible Retrieval はアーカイブ向けで，取り出しに分〜時間かかる。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0228",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ほとんど読まない・10年の長期保存・取り出しに数時間以上かかってよい・保存費用を最安に、は S3 Glacier Deep Archive（取り出しは標準で12時間以内）。Flexible Retrieval も条件は満たすが保存単価は Deep Archive より高い。Standard-IA と Glacier Instant Retrieval はミリ秒の取り出し向けで割高。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0229",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "作成からの日数で別のストレージクラスへ移す（移行アクション）と一定期間後に削除する（有効期限アクション）は S3 ライフサイクル設定のルールで自動化できる。バージョニングは古い版を残すしくみ。Intelligent-Tiering はアクセスに応じて移すだけで，決まった日数での Glacier Flexible Retrieval への移行や削除はできない。クロスリージョンレプリケーションは別リージョンへの複製。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0230",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "EC2 に接続するブロックストレージで，停止してもデータが残るのは Amazon EBS。S3 はオブジェクトストレージ，EFS はファイルストレージ。インスタンスストアはブロックストレージだが停止でデータが消える。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0231",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "一時ファイル・高速・停止で消えてよい・追加料金をかけたくない、はインスタンスストア（インスタンスの料金に含まれ，物理的に接続された高速なディスク）。EFS・EBS・S3 は容量に応じた料金がかかり，データを残すための機能で条件に対して過剰。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0232",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "複数 AZ の Linux の EC2 から同時にマウント（NFS），容量が自動で増減、は Amazon EFS。EBS は基本的に1つの AZ の1台につなぐ（Multi-Attach は同じ AZ・io1/io2 に限られ，容量の自動増減もない）。インスタンスストアは共有できない。FSx for Windows File Server は Windows 向けの SMB で，容量は自動で増減しない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0233",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Windows のファイルサーバーの移行，SMB，Active Directory 連携，フルマネージド、は Amazon FSx for Windows File Server。EFS は Linux 向けの NFS で Windows はサポートしない。EBS はブロックストレージで共有のファイルサーバーではない。Storage Gateway はオンプレミスからクラウドのストレージを使うハイブリッドのサービスで，AWS 上の Windows 用ファイルサーバーの置き換えではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0234",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "オンプレミスのアプリを変えずにファイル共有（NFS/SMB）のデータを S3 に保存し，よく使うデータをオンプレミスの仮想アプライアンスでキャッシュする、は AWS Storage Gateway（S3 File Gateway）。Direct Connect は専用線の接続でストレージではない。EFS は AWS 上のファイルシステムでオンプレミスのキャッシュを持たない。CloudFront は利用者向けのコンテンツ配信のキャッシュ。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0235",
+    "answer": [
+      "B",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ミリ秒の取り出しができ，S3 Standard より保存費用が安いのは S3 Standard-IA と S3 Glacier Instant Retrieval（どちらも取り出しはミリ秒，アクセスが少ないデータ向け）。Deep Archive と Flexible Retrieval は取り出しに分〜時間かかる。S3 Standard は費用を下げられない。",
+    "concerns": []
+  }
+]

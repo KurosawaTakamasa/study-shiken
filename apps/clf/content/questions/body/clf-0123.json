@@ -1,0 +1,16 @@
+{
+  "id": "clf-0123",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "WAF（SQL インジェクションなど Web アプリへの攻撃を防ぐ）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，Application Load Balancer の後ろで Web アプリを動かしている。HTTP リクエストの中身を調べて，SQL インジェクションやクロスサイトスクリプティングの攻撃を防ぎたい。最も適したサービスはどれか。",
+  "choices": [
+    "AWS Shield Standard",
+    "Amazon Inspector",
+    "Amazon GuardDuty",
+    "AWS WAF"
+  ],
+  "answerCount": 1
+}

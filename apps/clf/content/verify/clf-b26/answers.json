@@ -1,0 +1,93 @@
+[
+  {
+    "id": "clf-0256",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "独自の機械学習モデルを作り，学習させ，デプロイするまでをマネージドで行うのは SageMaker AI。A・C・D は学習済みの AI サービスで，独自モデルの開発の場ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0257",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "画像の物体の検出と顔の比較は Rekognition。A は書類の文字の抽出，C は音声合成，D は文字起こし。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0258",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "スキャンした書類の画像から手書きを含む文字と表の行と列を取り出すのは Textract。B は画像の中の文字の検出はできても表の構造や書類の抽出には向かない，C は文章の分析，D は翻訳。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0259",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "感情分析とキーフレーズの抽出を学習済みのモデルで行うのは Comprehend。A は自分でモデルを作るので手間が大きい，B は翻訳，D は文字の抽出。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0260",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "文章や音声で答える会話型のチャットボットを作るのは Lex。B は音声合成，C は文字起こし，D は文章の分析。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0261",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "文章を自然な音声に変える（テキスト読み上げ）のは Polly。A は逆向き（音声から文字），C はチャットボット，B は翻訳。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0262",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "音声ファイルを文字に起こすのは Transcribe。A は音声合成，B は画像の書類から文字を取り出す，D は文章の分析。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0263",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "文章の機械翻訳は Translate。A は分析，B は文字起こし，D は音声合成。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0264",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "専門家がいなく手間を最小にするなら，学習済みの Rekognition の API を呼ぶ。A・C は学習と運用の手間が大きい，B は文字を読むだけで物の判定ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0265",
+    "answer": [
+      "C",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "1段階めの文字起こしは Transcribe，2段階めの感情の分析は Comprehend。B は音声合成，A は翻訳，E はチャットボット。",
+    "concerns": []
+  }
+]

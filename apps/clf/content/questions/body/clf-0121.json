@@ -1,0 +1,16 @@
+{
+  "id": "clf-0121",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "Shield Standard（追加料金なしの DDoS 防御）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，CloudFront と Route 53 を使って Web サイトを公開している。追加の料金を払わずに，よくあるネットワーク層やトランスポート層の DDoS 攻撃から自動で守られるものはどれか。",
+  "choices": [
+    "AWS Shield Standard",
+    "AWS Shield Advanced",
+    "AWS WAF",
+    "AWS Firewall Manager"
+  ],
+  "answerCount": 1
+}

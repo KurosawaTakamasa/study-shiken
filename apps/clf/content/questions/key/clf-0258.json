@@ -1,0 +1,72 @@
+{
+  "id": "clf-0258",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon Textract は，書類の画像やスキャンから印刷された文字や手書きの文字を取り出し，表やフォームの構造も取り出せるサービスです。表の行と列の内容をそのままデータとして使えます。Rekognition は画像の中の文字も検出できますが，書類の表の構造を取り出す用途には Textract が適しています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "書類の画像から **印刷・手書きの文字** と **表やフォームの構造** を取り出すサービスは **Amazon Textract** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon Textract）",
+          "◯",
+          "書類の画像から文字・手書き・表・フォームを取り出せます。"
+        ],
+        [
+          "B（Amazon Rekognition）",
+          "×",
+          "画像の中の文字を見つけられますが，書類の表の行と列の構造を取り出す用途には向きません。"
+        ],
+        [
+          "C（Amazon Comprehend）",
+          "×",
+          "文章を分析するサービスで，画像から文字を取り出しません。"
+        ],
+        [
+          "D（Amazon Translate）",
+          "×",
+          "文章を翻訳するサービスです。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "書類（申込書・請求書など）の文字と表 → Textract。写真の中の物体・顔 → Rekognition。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "書類の画像から文字・手書き・表・フォームを取り出せます。"
+    ],
+    [
+      "B",
+      "画像の中の文字を見つけられますが，書類の表の行と列の構造を取り出す用途には向きません。"
+    ],
+    [
+      "C",
+      "文章を分析するサービスで，画像から文字を取り出しません。"
+    ],
+    [
+      "D",
+      "文章を翻訳するサービスです。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/textract/latest/dg/what-is.html",
+      "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
+    ]
+  }
+}

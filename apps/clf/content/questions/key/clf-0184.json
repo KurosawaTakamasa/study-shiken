@@ -1,0 +1,72 @@
+{
+  "id": "clf-0184",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon CloudFront は，静的・動的な Web コンテンツを，エッジロケーションと呼ばれる世界中の拠点から配信するサービスです。利用者の要求は遅延が最も小さいエッジロケーションに送られ，キャッシュがあればそこから返されます。S3 のバケットをオリジンにして配信できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**世界中の利用者** に **低レイテンシー** でコンテンツを配信するのは **Amazon CloudFront** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon Route 53）",
+          "×",
+          "DNS のサービスで，コンテンツをキャッシュして配信するものではない。"
+        ],
+        [
+          "B（Amazon CloudFront）",
+          "◯",
+          "エッジロケーションでキャッシュし，世界に低レイテンシーで配信できるので正しい。"
+        ],
+        [
+          "C（AWS Direct Connect）",
+          "×",
+          "自社と AWS を専用の回線でつなぐサービスで，利用者への配信には使わない。"
+        ],
+        [
+          "D（AWS Outposts）",
+          "×",
+          "自社の施設で AWS を動かすサービスで，世界への配信には使わない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「静的なコンテンツ」「世界に低レイテンシーで配信」→ CloudFront。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "DNS のサービスで，コンテンツをキャッシュして配信するものではない。"
+    ],
+    [
+      "B",
+      "エッジロケーションでキャッシュし，世界に低レイテンシーで配信できるので正しい。"
+    ],
+    [
+      "C",
+      "自社と AWS を専用の回線でつなぐサービスで，利用者への配信には使わない。"
+    ],
+    [
+      "D",
+      "自社の施設で AWS を動かすサービスで，世界への配信には使わない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+    ]
+  }
+}

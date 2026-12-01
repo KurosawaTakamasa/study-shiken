@@ -1,0 +1,16 @@
+{
+  "id": "clf-0066",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "Well-Architected のレンズ（業種・技術ごとの追加の指針）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，AWS Well-Architected Tool でサーバーレスのワークロードをレビューする。フレームワークの一般的なベストプラクティスに加えて，サーバーレスという技術に特化した指針でも確かめたい。最も適したものはどれか。",
+  "choices": [
+    "AWS Trusted Advisor のチェック",
+    "AWS Config のマネージドルール",
+    "AWS Artifact のレポート",
+    "Lens Catalog のレンズ"
+  ],
+  "answerCount": 1
+}

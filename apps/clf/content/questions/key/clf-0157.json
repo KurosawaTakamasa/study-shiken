@@ -1,0 +1,78 @@
+{
+  "id": "clf-0157",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS Security Hub は，GuardDuty・Inspector・Macie などのサービスから検出結果を受け取り，1か所にまとめて優先度を付けて確認できるようにするサービスです。GuardDuty は脅威を検知して検出結果を出す側で，ほかのサービスの結果を集める役割ではありません。なお，2025 年からの新しい Security Hub では，従来のセキュリティ基準のチェック機能が「AWS Security Hub CSPM」という名前に分かれました。Security Hub は，Security Hub CSPM や GuardDuty・Inspector・Macie の検出結果を受け取り，関連づけて優先度を付けます。集約して優先度を付けるという役割は変わりません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ほかのサービスの **検出結果を1か所に集めて優先度を付ける** のは **AWS Security Hub** です。GuardDuty は **脅威を検知する** 側のサービスです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Security Hub）",
+          "◯",
+          "GuardDuty・Inspector・Macie などの検出結果を集め，優先度を付けて示します。"
+        ],
+        [
+          "B（Amazon GuardDuty）",
+          "×",
+          "脅威を検知して検出結果を出す側で，ほかの結果を集めるものではありません。"
+        ],
+        [
+          "C（Amazon Detective）",
+          "×",
+          "検出結果や不審な活動の原因を調べるためのサービスです。"
+        ],
+        [
+          "D（AWS Trusted Advisor）",
+          "×",
+          "アカウントをベストプラクティスに照らして確認し，推奨を出すサービスです。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "なお，2025 年からの新しい Security Hub では，従来のセキュリティ基準のチェック機能が **AWS Security Hub CSPM** という名前に分かれました。Security Hub は，Security Hub CSPM や GuardDuty・Inspector・Macie の検出結果を受け取って関連づけ，優先度を付けます。**検出結果を集約して優先度を付ける** という役割は変わりません。"
+    },
+    {
+      "t": "point",
+      "text": "「検出結果を1か所に集約・優先度付け」→ Security Hub。「脅威の検知」→ GuardDuty。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "複数のサービスの検出結果を集めて優先度を付けるので正しい。"
+    ],
+    [
+      "B",
+      "脅威を検知する側のサービスで，結果の集約は役割ではない。"
+    ],
+    [
+      "C",
+      "原因の調査のためのサービスで，結果の集約と優先度付けではない。"
+    ],
+    [
+      "D",
+      "ベストプラクティスに照らした推奨を出すサービスである。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/securityhub/latest/userguide/what-are-securityhub-services.html",
+      "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html",
+      "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html",
+      "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+    ]
+  }
+}

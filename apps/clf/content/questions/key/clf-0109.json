@@ -1,0 +1,72 @@
+{
+  "id": "clf-0109",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS Config は，リソースの設定と，それが過去にどう設定されていたかを記録し，設定や関係が時間とともにどう変わったかを見られるサービスです。CloudTrail は API の呼び出しを記録しますが，各時点のリソースの設定の内容を並べて見るのは Config の役割です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS Config** は，リソースの **設定の内容** と，過去にどう設定されていたかを記録し，**時系列で** 変化を見られます。**CloudTrail** が記録するのは **API の呼び出し（操作）** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS CloudTrail）",
+          "×",
+          "API の呼び出しを記録するが，各時点の設定の内容を時系列で見るものではない。"
+        ],
+        [
+          "B（Amazon CloudWatch）",
+          "×",
+          "メトリクスやログの監視のサービスで，設定の履歴は記録しない。"
+        ],
+        [
+          "C（AWS Trusted Advisor）",
+          "×",
+          "ベストプラクティスに沿っているかを確かめるもので，設定の履歴は記録しない。"
+        ],
+        [
+          "D（AWS Config）",
+          "◯",
+          "リソースの設定の内容と，その時系列の変化を記録するので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「設定がどう変わったか」「各時点の設定」→ Config。「だれがどの API を呼んだか」→ CloudTrail。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "API の呼び出しを記録するが，各時点の設定の内容を時系列で見るものではない。"
+    ],
+    [
+      "B",
+      "メトリクスやログの監視のサービスで，設定の履歴は記録しない。"
+    ],
+    [
+      "C",
+      "ベストプラクティスに沿っているかを確かめるもので，設定の履歴は記録しない。"
+    ],
+    [
+      "D",
+      "リソースの設定の内容と，その時系列の変化を記録するので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+      "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+    ]
+  }
+}

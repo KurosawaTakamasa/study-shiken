@@ -1,0 +1,72 @@
+{
+  "id": "clf-0249",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS Glue は，サーバーレスのデータ統合サービスです。クローラーがデータの形式を調べて Data Catalog に登録し，データの抽出・変換・ロード（ETL）のジョブも実行できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**データカタログ**・**ETL**・**サーバーの管理なし** が合図です。この3つを1つで満たすのは **AWS Glue** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon Athena）",
+          "×",
+          "カタログに登録されたデータに SQL でクエリするサービスで，データの形式を調べてカタログを作るのは Glue の役目である。"
+        ],
+        [
+          "B（Amazon EMR）",
+          "×",
+          "Hadoop や Spark で変換はできるが，クラスターを用意して使うもので，データカタログを自動で作るサービスではない。"
+        ],
+        [
+          "C（Amazon Quick Sight）",
+          "×",
+          "データを見える化する BI サービスで，ETL やデータカタログの作成はしない。"
+        ],
+        [
+          "D（AWS Glue）",
+          "◯",
+          "サーバーレスで，クローラーによる Data Catalog への登録と ETL ジョブの実行ができる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "データカタログ・ETL をサーバーなしで → Glue。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "カタログに登録されたデータに SQL でクエリするサービスで，データの形式を調べてカタログを作るのは Glue の役目である。"
+    ],
+    [
+      "B",
+      "Hadoop や Spark で変換はできるが，クラスターを用意して使うもので，データカタログを自動で作るサービスではない。"
+    ],
+    [
+      "C",
+      "データを見える化する BI サービスで，ETL やデータカタログの作成はしない。"
+    ],
+    [
+      "D",
+      "サーバーレスで，クローラーによる Data Catalog への登録と ETL ジョブの実行ができる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
+      "https://docs.aws.amazon.com/whitepapers/latest/building-data-lakes/data-cataloging.html"
+    ]
+  }
+}

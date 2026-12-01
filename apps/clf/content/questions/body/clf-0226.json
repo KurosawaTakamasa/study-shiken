@@ -1,0 +1,16 @@
+{
+  "id": "clf-0226",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "S3：高い耐久性のオブジェクトストレージ",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，大量の画像や動画をオブジェクトとして保存し，アプリケーションからインターネット経由で読み書きしたい。容量の上限を気にせず，高い耐久性で保管できるサービスとして最も適したものはどれか。",
+  "choices": [
+    "Amazon S3",
+    "Amazon EBS",
+    "Amazon ElastiCache",
+    "EC2 のインスタンスストア"
+  ],
+  "answerCount": 1
+}

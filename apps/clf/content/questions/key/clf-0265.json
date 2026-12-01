@@ -1,0 +1,87 @@
+{
+  "id": "clf-0265",
+  "answer": [
+    "C",
+    "D"
+  ],
+  "explanation": "録音された音声はそのままでは文章の分析にかけられないので，まず Amazon Transcribe で文字に起こします。次に，その文章を自然言語処理のサービスである Amazon Comprehend で分析すると，肯定的か否定的かといった感情が分かります。Polly は音声の合成，Translate は翻訳，Lex はチャットボットのサービスです。なお，Transcribe には通話の分析に特化した Call Analytics という機能もあり，それだけで感情を調べることもできますが，この問題は「文字起こし」と「文章を自然言語処理で分析する」の2段階に分けて作る場合を問うているので，Transcribe と Comprehend を選びます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "問題文の2段階の流れのとおり，まず **Amazon Transcribe** で通話の音声を文字に起こし，その文章を自然言語処理のサービスの **Amazon Comprehend** で感情分析します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon Translate）",
+          "×",
+          "翻訳のサービスで，感情は分析しません。"
+        ],
+        [
+          "B（Amazon Polly）",
+          "×",
+          "文章を音声に変えるサービスで，この流れには要りません。"
+        ],
+        [
+          "C（Amazon Comprehend）",
+          "◯",
+          "文字に起こした文章の感情（肯定的・否定的など）を分析します。"
+        ],
+        [
+          "D（Amazon Transcribe）",
+          "◯",
+          "通話の音声を文字に起こします。"
+        ],
+        [
+          "E（Amazon Lex）",
+          "×",
+          "チャットボットを作るサービスで，録音の分析には使いません。"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "なお，Amazon Transcribe には通話の分析向けの **Call Analytics** という機能があり，それだけで感情を調べることもできます。この問題は「文字起こし」と「文章を自然言語処理で分析する」の2段階に分けて作る場合を問うているので，文字起こしの Transcribe と，文章の分析の Comprehend を選びます。"
+    },
+    {
+      "t": "point",
+      "text": "音声 →（Transcribe）→ 文章 →（Comprehend）→ 感情。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "翻訳のサービスで，感情は分析しません。"
+    ],
+    [
+      "B",
+      "文章を音声に変えるサービスで，この流れには要りません。"
+    ],
+    [
+      "C",
+      "文字に起こした文章の感情（肯定的・否定的など）を分析します。"
+    ],
+    [
+      "D",
+      "通話の音声を文字に起こします。"
+    ],
+    [
+      "E",
+      "チャットボットを作るサービスで，録音の分析には使いません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html",
+      "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+      "https://docs.aws.amazon.com/transcribe/latest/dg/call-analytics.html"
+    ]
+  }
+}

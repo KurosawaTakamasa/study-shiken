@@ -1,0 +1,72 @@
+{
+  "id": "clf-0197",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon API Gateway は，REST・HTTP・WebSocket の API を作成し，公開・監視・保護するサービスです。Lambda の前に置いて API の入口にでき，API キーと使用量プランで呼び出し回数を制限できます。「API の作成と公開」「API キー」が合図です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Amazon API Gateway は，REST・HTTP・WebSocket の API を作成し，公開・監視・保護するサービスです。Lambda の前に置いて API の入口にでき，API キーと使用量プランで呼び出し回数を制限できます。「API の作成と公開」「API キー」が合図です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon API Gateway）",
+          "◯",
+          "API の作成・公開と，API キーごとの使用量の制限ができる。"
+        ],
+        [
+          "B（Amazon CloudFront）",
+          "×",
+          "コンテンツをエッジロケーションから配信するサービスで，API キーごとの制限はない。"
+        ],
+        [
+          "C（Amazon Route 53）",
+          "×",
+          "DNS のサービスで，API を作成・公開する機能はない。"
+        ],
+        [
+          "D（Elastic Load Balancing）",
+          "×",
+          "トラフィックをターゲットに分散するが，API キーごとの使用量の管理はしない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "API の作成・公開・使用量の制限 → Amazon API Gateway（Lambda の前に置く入口）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "API の作成・公開と，API キーごとの使用量の制限ができる。"
+    ],
+    [
+      "B",
+      "コンテンツをエッジロケーションから配信するサービスで，API キーごとの制限はない。"
+    ],
+    [
+      "C",
+      "DNS のサービスで，API を作成・公開する機能はない。"
+    ],
+    [
+      "D",
+      "トラフィックをターゲットに分散するが，API キーごとの使用量の管理はしない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html"
+    ]
+  }
+}

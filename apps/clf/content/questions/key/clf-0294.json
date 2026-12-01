@@ -1,0 +1,78 @@
+{
+  "id": "clf-0294",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS Trusted Advisor は，環境をベストプラクティスに照らしてチェックし，推奨を出すサービスです。コスト最適化のチェックでは使われていない資源や利用率の低い資源を見つけ，ほかにセキュリティ・耐障害性・パフォーマンス・サービスの上限などのカテゴリも確認できます。Compute Optimizer はサイズの推奨が中心で，セキュリティのチェックはしません。なお，利用率の低い EC2 インスタンスのチェックなど，すべてのチェックを使うには，Business 以上の有料のサポートプランが必要です（Basic サポートでは，サービスの上限のチェックと，セキュリティ・耐障害性の一部のチェックだけ）。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS Trusted Advisor** は，**コスト最適化・パフォーマンス・セキュリティ・耐障害性・サービスの上限・運用上の優秀性** のカテゴリでベストプラクティスのチェックをします。コスト最適化では，使われていない資源を見つけます。"
+    },
+    {
+      "t": "p",
+      "text": "なお，利用率の低い EC2 インスタンスのチェックなど，すべてのチェックを使うには，Business 以上の有料のサポートプランが必要です（Basic サポートでは，サービスの上限のチェックと，セキュリティ・耐障害性の一部のチェックだけ）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Trusted Advisor）",
+          "◯",
+          "使われていない資源をチェックし，セキュリティや耐障害性の推奨も同じサービスで確認できるので正しい。"
+        ],
+        [
+          "B（Budgets）",
+          "×",
+          "予算を決めて通知するサービスで，資源の無駄やセキュリティのチェックはしない。"
+        ],
+        [
+          "C（Cost Explorer）",
+          "×",
+          "費用を分析するツールで，使われていない資源やセキュリティを自動でチェックしない。"
+        ],
+        [
+          "D（Compute Optimizer）",
+          "×",
+          "インスタンスなどのサイズの推奨が中心で，セキュリティや耐障害性のチェックはしない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「ベストプラクティスの自動チェック」「コストもセキュリティも」→ Trusted Advisor。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "使われていない資源をチェックし，セキュリティや耐障害性の推奨も同じサービスで確認できるので正しい。"
+    ],
+    [
+      "B",
+      "予算を決めて通知するサービスで，資源の無駄やセキュリティのチェックはしない。"
+    ],
+    [
+      "C",
+      "費用を分析するツールで，使われていない資源やセキュリティを自動でチェックしない。"
+    ],
+    [
+      "D",
+      "インスタンスなどのサイズの推奨が中心で，セキュリティや耐障害性のチェックはしない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html",
+      "https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html",
+      "https://aws.amazon.com/blogs/mt/a-detailed-overview-of-trusted-advisor-organizational-dashboard/",
+      "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+    ]
+  }
+}

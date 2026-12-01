@@ -1,0 +1,16 @@
+{
+  "id": "clf-0094",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "IAM Access Analyzer（外部と共有されているリソースを見つける）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，自社の S3 バケットや IAM ロールのうち，外部のアカウントや一般に公開されて共有されているものを見つけたい。最も適したものはどれか。",
+  "choices": [
+    "IAM Access Analyzer",
+    "Amazon Inspector",
+    "AWS CloudTrail",
+    "AWS Artifact"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0287",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "Cost Explorer（過去の費用の分析）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，過去6か月の AWS の費用がどのサービスで増えたのかを，グラフで確かめて原因を調べたい。データの出力先などを準備せずに，コンソールで分析できるものはどれか。",
+  "choices": [
+    "AWS Budgets",
+    "AWS Cost Explorer",
+    "AWS Trusted Advisor",
+    "AWS Pricing Calculator"
+  ],
+  "answerCount": 1
+}

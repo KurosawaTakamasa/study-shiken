@@ -1,0 +1,16 @@
+{
+  "id": "clf-0107",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "CloudWatch（メトリクスとアラーム）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，EC2 インスタンスの CPU 使用率が 80% を超えた状態が続いたら，運用担当者にメールで知らせたい。この監視に最も適したサービスはどれか。",
+  "choices": [
+    "AWS CloudTrail",
+    "AWS Config",
+    "Amazon CloudWatch",
+    "AWS Health Dashboard"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,72 @@
+{
+  "id": "clf-0233",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon FSx for Windows File Server は，Windows Server の上に作られたフルマネージドのファイルサーバーで，SMB プロトコルでファイル共有を使えます。AWS Directory Service for Microsoft Active Directory などと連携でき，Windows のアプリをそのまま移せます。EFS は Windows の EC2 インスタンスでは使えません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Windows** のファイル共有（**SMB**・**Active Directory**）をマネージドで使うなら **Amazon FSx for Windows File Server** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon Elastic File System（Amazon EFS））",
+          "×",
+          "NFS で使う Linux 向けのファイルストレージで，Windows の EC2 では使えない。"
+        ],
+        [
+          "B（Amazon Elastic Block Store（Amazon EBS））",
+          "×",
+          "1つのインスタンスにつなぐブロックストレージで，ファイル共有のサービスではない。"
+        ],
+        [
+          "C（Amazon FSx for Windows File Server）",
+          "◯",
+          "SMB で使えて Active Directory と連携できる Windows のファイルサーバーなので正しい。"
+        ],
+        [
+          "D（AWS Storage Gateway）",
+          "×",
+          "オンプレミスからクラウドのストレージを使うためのもので，移行先のファイルサーバーではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「Windows」「SMB」「Active Directory」→ FSx for Windows File Server。「Linux」「NFS」→ EFS。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "NFS で使う Linux 向けのファイルストレージで，Windows の EC2 では使えない。"
+    ],
+    [
+      "B",
+      "1つのインスタンスにつなぐブロックストレージで，ファイル共有のサービスではない。"
+    ],
+    [
+      "C",
+      "SMB で使えて Active Directory と連携できる Windows のファイルサーバーなので正しい。"
+    ],
+    [
+      "D",
+      "オンプレミスからクラウドのストレージを使うためのもので，移行先のファイルサーバーではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html",
+      "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0169",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "API（コンソール・CLI・SDK の操作の土台）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "AWS のリソースは，マネジメントコンソール，AWS CLI，AWS SDK のどれからでも操作できる。この3つの方法に共通する説明として正しいものはどれか。",
+  "choices": [
+    "いずれも，裏側で AWS のサービスの API を呼んで操作する。",
+    "いずれも，CloudFormation のテンプレートに変換されて動く。",
+    "コンソールだけが API を使い，CLI と SDK は API を使わない。",
+    "リソースの作成はコンソールでしかできず，CLI と SDK ではできない。"
+  ],
+  "answerCount": 1
+}

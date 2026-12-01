@@ -1,0 +1,16 @@
+{
+  "id": "clf-0196",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "AWS Lambda（イベントで動くコード）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，Amazon S3 のバケットに画像がアップロードされるたびに，縮小版の画像を作るコードを動かしたい。サーバーのプロビジョニングや管理はしたくない。最も適したサービスはどれか。",
+  "choices": [
+    "Amazon EC2",
+    "AWS Lambda",
+    "Amazon Lightsail",
+    "AWS Batch"
+  ],
+  "answerCount": 1
+}

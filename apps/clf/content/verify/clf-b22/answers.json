@@ -1,0 +1,93 @@
+[
+  {
+    "id": "clf-0216",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "IP アドレス範囲・サブネット・ルートテーブルを自分で決める論理的に分離された仮想ネットワークは Amazon VPC。CloudFront は CDN，Direct Connect はオンプレミスとの専用線，Route 53 は DNS。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0217",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "パブリックサブネットの定義は，関連付けられたルートテーブルにインターネットゲートウェイへのルートがあること。ネットワーク ACL の許可設定は定義ではない。サブネットは1つの AZ に収まり複数 AZ にまたがれない。NAT ゲートウェイへのルートだけを持つのはプライベートサブネット。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0218",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "個々の利用者の端末から VPC へ暗号化して接続するマネージドのクライアント VPN は AWS Client VPN。Site-to-Site VPN は拠点のネットワーク同士の接続，Direct Connect は専用線，CloudFront は CDN。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0219",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "プライベートサブネットから外向きの通信だけを許し，インターネット側からの接続開始を受け付けないのは NAT ゲートウェイ。インターネットゲートウェイを直接使うとパブリックになり外から接続されうる。VPC ピアリングは VPC 同士，仮想プライベートゲートウェイは VPN／Direct Connect 用。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0220",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ドメイン名の登録と DNS の管理（ホストゾーン）ができるのは Amazon Route 53。ACM は証明書，CloudFront は CDN，ELB は負荷分散。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0221",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ふだんはプライマリへ送り，ヘルスチェックで異常のときだけセカンダリへ切り替えるのはフェイルオーバールーティング（アクティブ／パッシブ）。加重は割合で振り分け，レイテンシーは遅延の小さいリージョンへ，位置情報は利用者の場所で振り分け。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0222",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "既存のインターネット回線を使い，オンプレミスのネットワークと VPC を IPsec で暗号化してすぐつなげるのは Site-to-Site VPN。Direct Connect は専用線で開通に時間がかかる。Client VPN は個々の端末用。VPC ピアリングは VPC 同士。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0223",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "インターネットを経由せず，帯域が安定した専用の接続は AWS Direct Connect。Site-to-Site VPN はインターネット経由で帯域が安定しない。Client VPN は個々の端末用，CloudFront は CDN。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0224",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "多数の VPC とオンプレミスをハブとして中央でまとめて接続するのは AWS Transit Gateway。ピアリングを増やすと管理がさらに複雑になる。Client VPN は端末用，NAT ゲートウェイは外向き通信用。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0225",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "パブリックサブネットにするには，VPC にインターネットゲートウェイをアタッチし，サブネットのルートテーブルに 0.0.0.0/0 → インターネットゲートウェイのルートを足す。NAT ゲートウェイは外向き専用（しかも NAT ゲートウェイ自体がパブリックサブネットを必要とする），仮想プライベートゲートウェイは VPN 用，サブネットは2つの AZ に広げられない。",
+    "concerns": []
+  }
+]

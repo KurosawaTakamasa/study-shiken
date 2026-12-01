@@ -1,0 +1,73 @@
+{
+  "id": "clf-0054",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Migration Evaluator は，オンプレミスのサーバーの構成や使用状況を集めて分析し，AWS へ移した場合の費用を見積もって，移行のビジネスケースを作るのを助けるサービスです。今あるライセンスを持ち込む場合（BYOL）とライセンス込みの場合の比較もできます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "移行の前に，**オンプレミスの使用状況をもとに費用を見積もり，ビジネスケースを作る** のは **Migration Evaluator** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Cost Explorer）",
+          "×",
+          "AWS ですでに使った費用を分析するサービスで，移行前のオンプレミスは分析しません。"
+        ],
+        [
+          "B（AWS Trusted Advisor）",
+          "×",
+          "AWS 上の今の環境をベストプラクティスと照らしてチェックするサービスです。"
+        ],
+        [
+          "C（Migration Evaluator）",
+          "◯",
+          "オンプレミスの使用状況から移行後の費用を見積もりビジネスケースを作るので正しいです。"
+        ],
+        [
+          "D（AWS Budgets）",
+          "×",
+          "AWS の費用や使用量の予算を決め，超えそうなときに通知するサービスです。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「移行前」「オンプレミスの使用状況」「ビジネスケース」→ Migration Evaluator。AWS で使った費用の分析 → Cost Explorer。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "AWS ですでに使った費用を分析するサービスで，移行前のオンプレミスは分析しない。"
+    ],
+    [
+      "B",
+      "AWS 上の今の環境をベストプラクティスと照らしてチェックするサービスである。"
+    ],
+    [
+      "C",
+      "オンプレミスの使用状況から移行後の費用を見積もりビジネスケースを作るので正しい。"
+    ],
+    [
+      "D",
+      "AWS の費用や使用量の予算を決め，超えそうなときに通知するサービスである。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://aws.amazon.com/migration-evaluator/",
+      "https://aws.amazon.com/migration-evaluator/features/",
+      "https://docs.aws.amazon.com/whitepapers/latest/how-aws-pricing-works/aws-pricingtco-tools.html"
+    ]
+  }
+}

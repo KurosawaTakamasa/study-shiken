@@ -1,0 +1,72 @@
+{
+  "id": "clf-0144",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS Trusted Advisor は，アカウントの設定をベストプラクティスと比べてチェックするサービスです。ベーシックサポートでも，「特定のポートが制限なく開いたセキュリティグループ」「ルートアカウントの MFA」などのセキュリティのチェックを使えます。GuardDuty は脅威の検出，CloudTrail は API の記録のサービスです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "設定を **ベストプラクティスと比べて自動でチェック** するのが **AWS Trusted Advisor** です。ベーシックサポートでも，セキュリティのいくつかのチェック（開いたポート・ルートの MFA など）を使えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon GuardDuty）",
+          "×",
+          "ログから不審な動きや脅威を検出するサービスです。"
+        ],
+        [
+          "B（AWS CloudTrail）",
+          "×",
+          "誰がいつどの API を呼んだかを記録するサービスです。"
+        ],
+        [
+          "C（AWS Artifact）",
+          "×",
+          "AWS の監査報告書をダウンロードするサービスです。"
+        ],
+        [
+          "D（AWS Trusted Advisor）",
+          "◯",
+          "開いたポートやルートの MFA などを，ベーシックサポートでもチェックできます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「ベストプラクティスの自動チェック」「開いたポート」「ルートの MFA」→ Trusted Advisor。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ログから脅威を検出するサービスで，設定のベストプラクティスのチェックではない。"
+    ],
+    [
+      "B",
+      "API の呼び出しを記録するサービスである。"
+    ],
+    [
+      "C",
+      "AWS の監査報告書をダウンロードするサービスである。"
+    ],
+    [
+      "D",
+      "開いたポートやルートの MFA を，ベーシックサポートでもチェックできるので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://aws.amazon.com/premiumsupport/faqs/",
+      "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor-check-reference.html"
+    ]
+  }
+}

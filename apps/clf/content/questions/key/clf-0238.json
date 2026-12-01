@@ -1,0 +1,72 @@
+{
+  "id": "clf-0238",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon EventBridge は，AWS のサービスやアプリのイベントを受け取り，ルールの条件に合うものだけを Lambda 関数などの宛先へ届けるサーバーレスのサービスです。決まった時刻の実行には，EventBridge の機能の一つである EventBridge Scheduler を使い，cron 式などで日時を指定します（以前からある「スケジュールのルール」よりも，今は Scheduler が勧められています）。どちらも EventBridge の中の機能なので，サーバーを用意せずに両方を1つのサービスで実現でき，運用の手間が最小になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Amazon EventBridge** は，AWS のサービスやアプリのイベントを受け取り，**ルール** の条件に合うものだけを宛先（Lambda 関数など）へ届けるサービスです。決まった時刻の実行には，EventBridge の機能の一つである **EventBridge Scheduler** を使い，cron 式などで日時を指定します（以前からある「スケジュールのルール」よりも，今は Scheduler が勧められています）。どちらも EventBridge の中の機能なので，1つのサービスで両方を実現できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon EventBridge）",
+          "◯",
+          "ルールでイベントを条件に合わせて振り分けられ，EventBridge の機能の一つの Scheduler で決まった時刻の実行もできます。"
+        ],
+        [
+          "B（Amazon SQS）",
+          "×",
+          "メッセージをためるキューで，イベントを条件で選ぶことも時刻での実行もできません。"
+        ],
+        [
+          "C（Amazon SNS）",
+          "×",
+          "トピックの購読者へ配信するしくみで，AWS のイベントを条件で選んで振り分けたり，時刻で実行したりするものではありません。"
+        ],
+        [
+          "D（AWS Step Functions）",
+          "×",
+          "処理の流れをつなぐサービスで，単独で決まった時刻に実行したりイベントを選んだりはしません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「イベントを条件で振り分ける」「決まった時刻に実行（cron）」→ EventBridge。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "イベントの振り分けと決まった時刻の実行の両方ができるので正しい。"
+    ],
+    [
+      "B",
+      "メッセージをためるキューで，イベントを選ぶことも時刻での実行もできない。"
+    ],
+    [
+      "C",
+      "購読者へ配信するしくみで，イベントを条件で選んだり時刻で実行したりしない。"
+    ],
+    [
+      "D",
+      "処理の流れをつなぐサービスで，単独では時刻での実行やイベントの選別をしない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
+      "https://docs.aws.amazon.com/scheduler/latest/UserGuide/what-is-scheduler.html"
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "clf-0288",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS Cost Explorer は，過去の利用の実績をもとに将来の費用を予測できます。月単位では今後18か月まで予測でき，予算づくりの参考になります。Pricing Calculator は実績ではなく，入力した構成から見積もるツールです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**実績をもとにした将来の費用の見込み** は，**AWS Cost Explorer の予測** で確認します。過去の使い方から，月単位で今後 **18か月** まで予測できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Compute Optimizer）",
+          "×",
+          "インスタンスなどの適切なサイズを勧めるもので，費用全体の予測はしない。"
+        ],
+        [
+          "B（Pricing Calculator）",
+          "×",
+          "入力した構成から費用を見積もるもので，実績にもとづく予測ではない。"
+        ],
+        [
+          "C（Budgets の実績アラート）",
+          "×",
+          "実際の費用がしきい値を超えたら知らせるもので，将来の見込みを示すものではない。"
+        ],
+        [
+          "D（Cost Explorer の予測）",
+          "◯",
+          "過去の利用の実績から将来の費用を予測する機能なので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「実績から将来を予測」→ Cost Explorer の予測。「構成から見積もり」→ Pricing Calculator。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "インスタンスなどの適切なサイズを勧めるもので，費用全体の予測はしない。"
+    ],
+    [
+      "B",
+      "入力した構成から費用を見積もるもので，実績にもとづく予測ではない。"
+    ],
+    [
+      "C",
+      "実際の費用がしきい値を超えたら知らせるもので，将来の見込みを示すものではない。"
+    ],
+    [
+      "D",
+      "過去の利用の実績から将来の費用を予測する機能なので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-forecast.html",
+      "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+    ]
+  }
+}

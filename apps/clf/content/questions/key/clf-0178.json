@@ -1,0 +1,72 @@
+{
+  "id": "clf-0178",
+  "answer": [
+    "A"
+  ],
+  "explanation": "CloudFront は，エッジロケーションと呼ばれる世界中の拠点でコンテンツを配信します。利用者の要求は遅延が最も小さいエッジロケーションに送られ，キャッシュにあればそこからすぐに返されます。キャッシュになければ，オリジンから取り寄せて次の要求のためにキャッシュします。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CloudFront がコンテンツを **キャッシュ** して利用者の近くから配信する拠点は **エッジロケーション** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（エッジロケーション）",
+          "◯",
+          "CloudFront がコンテンツをキャッシュして配信する拠点なので正しい。"
+        ],
+        [
+          "B（アベイラビリティーゾーン）",
+          "×",
+          "リージョンの中にあるデータセンターの集まりで，CloudFront のキャッシュの拠点ではない。"
+        ],
+        [
+          "C（AWS Outposts）",
+          "×",
+          "自社の施設に AWS のインフラを置くサービスで，CloudFront のキャッシュの拠点ではない。"
+        ],
+        [
+          "D（AWS Local Zones）",
+          "×",
+          "大都市の近くでコンピューティングなどを動かす場所で，CloudFront のキャッシュの拠点ではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「CloudFront」「キャッシュ」→ エッジロケーション。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "CloudFront がコンテンツをキャッシュして配信する拠点なので正しい。"
+    ],
+    [
+      "B",
+      "リージョンの中にあるデータセンターの集まりで，CloudFront のキャッシュの拠点ではない。"
+    ],
+    [
+      "C",
+      "自社の施設に AWS のインフラを置くサービスで，CloudFront のキャッシュの拠点ではない。"
+    ],
+    [
+      "D",
+      "大都市の近くでコンピューティングなどを動かす場所で，CloudFront のキャッシュの拠点ではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "clf-0119",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Amazon Detective は，CloudTrail や VPC フローログ，GuardDuty の検出結果などからデータを集め，ユーザー・IP アドレス・リソースの関係を時系列でつないだ行動グラフを作ります。このグラフをたどることで，検出結果の根本原因を調べられます。「原因の調査」「関係の可視化」が合図です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Amazon Detective は，**検出結果の根本原因を調べる** ためのサービスです。ログや検出結果から **行動グラフ** を作り，ユーザー・IP アドレス・リソースのやり取りを時系列で見られるようにします。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon Inspector）",
+          "×",
+          "ソフトウェアの脆弱性をスキャンするサービスで，原因の調査には使いません。"
+        ],
+        [
+          "B（Amazon Macie）",
+          "×",
+          "S3 の中の機密データを見つけるサービスです。"
+        ],
+        [
+          "C（Amazon CloudWatch）",
+          "×",
+          "メトリクスやログを監視するサービスで，検出結果の関係を可視化するものではありません。"
+        ],
+        [
+          "D（Amazon Detective）",
+          "◯",
+          "行動グラフで関係を可視化し，検出結果の根本原因を調べられます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「見つける」→ GuardDuty，「集める」→ Security Hub，「原因を調べる」→ Detective。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "脆弱性のスキャンが役割で，原因の調査には使わない。"
+    ],
+    [
+      "B",
+      "S3 の機密データを見つけるサービスである。"
+    ],
+    [
+      "C",
+      "メトリクスやログの監視が役割で，関係の可視化はしない。"
+    ],
+    [
+      "D",
+      "行動グラフで関係を可視化し原因を調べられるので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
+      "https://aws.amazon.com/detective/faqs/"
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "clf-0136",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS Artifact は，SOC 1・SOC 2・SOC 3 や PCI などの AWS の監査報告書を，コンソールからいつでもダウンロードできるセルフサービスのポータルです。第三者の監査人による AWS 自身の監査の結果は，ここで入手します。Config・CloudTrail・Trusted Advisor は，自分のアカウントの中の設定や操作を調べるサービスで，AWS の監査報告書は配っていません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**監査報告書**（SOC・PCI など）が必要なときは **AWS Artifact** からダウンロードします。AWS 自身が第三者の監査を受けた結果を，利用者が自分の監査に使うためのものです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Config）",
+          "×",
+          "自分のアカウントのリソースの設定の変化と準拠を記録・評価するサービスです。"
+        ],
+        [
+          "B（AWS CloudTrail）",
+          "×",
+          "自分のアカウントで，誰がいつどの API を呼んだかを記録するサービスです。"
+        ],
+        [
+          "C（AWS Artifact）",
+          "◯",
+          "SOC 1/2/3・PCI などの AWS の監査報告書を，セルフサービスでダウンロードできます。"
+        ],
+        [
+          "D（AWS Trusted Advisor）",
+          "×",
+          "自分のアカウントの設定をベストプラクティスと比べてチェックするサービスです。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「監査報告書」「SOC」「PCI の報告書」→ AWS Artifact。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "自分のリソースの設定を記録・評価するサービスで，AWS の監査報告書は配らない。"
+    ],
+    [
+      "B",
+      "自分のアカウントの API の呼び出しを記録するサービスである。"
+    ],
+    [
+      "C",
+      "AWS の監査報告書をセルフサービスで入手できるので正しい。"
+    ],
+    [
+      "D",
+      "自分のアカウントの設定をベストプラクティスと比べるサービスである。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/artifact/latest/ug/downloading-documents.html",
+      "https://repost.aws/knowledge-center/access-artifact-soc-reports"
+    ]
+  }
+}

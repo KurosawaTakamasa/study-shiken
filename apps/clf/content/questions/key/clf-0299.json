@@ -1,0 +1,73 @@
+{
+  "id": "clf-0299",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Unified Operations は，ミッションクリティカルなワークロード向けの最上位のプランです。24時間365日のワークロードの監視があり，ミッションクリティカルなシステムの停止時にはインシデント管理エンジニアが5分未満で対応します。指定の TAM に加えて，指定のドメインスペシャリストエンジニアも付きます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Unified Operations は，ミッションクリティカルなワークロード向けの最上位のプランです。24時間365日のワークロードの監視があり，ミッションクリティカルなシステムの停止時にはインシデント管理エンジニアが5分未満で対応します。指定の TAM に加えて，指定のドメインスペシャリストエンジニアも付きます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ベーシックサポート）",
+          "×",
+          "ベーシックには技術サポートの窓口もワークロードの監視もない。"
+        ],
+        [
+          "B（AWS Business Support+）",
+          "×",
+          "停止時の対応は30分未満で，24時間のワークロードの監視は含まれない。"
+        ],
+        [
+          "C（AWS Enterprise Support）",
+          "×",
+          "停止時の対応は15分未満で，24時間のワークロードの監視は含まれない。"
+        ],
+        [
+          "D（AWS Unified Operations）",
+          "◯",
+          "24時間のワークロードの監視と，5分未満のインシデント管理エンジニアの対応がある。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ミッションクリティカル・24時間の監視・5分未満 → Unified Operations。停止時15分未満・TAM → Enterprise Support。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ベーシックには技術サポートの窓口もワークロードの監視もない。"
+    ],
+    [
+      "B",
+      "停止時の対応は30分未満で，24時間のワークロードの監視は含まれない。"
+    ],
+    [
+      "C",
+      "停止時の対応は15分未満で，24時間のワークロードの監視は含まれない。"
+    ],
+    [
+      "D",
+      "24時間のワークロードの監視と，5分未満のインシデント管理エンジニアの対応がある。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
+      "https://aws.amazon.com/premiumsupport/plans/",
+      "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+    ]
+  }
+}

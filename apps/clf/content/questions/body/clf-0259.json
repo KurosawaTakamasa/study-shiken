@@ -1,0 +1,16 @@
+{
+  "id": "clf-0259",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Comprehend：文章の感情やキーフレーズの分析",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，商品レビューの文章が肯定的か否定的かを判定し，よく出てくる語句も抜き出したい。自分でモデルを作らずに，運用の手間を最小にして実現できるサービスはどれか。",
+  "choices": [
+    "Amazon SageMaker AI",
+    "Amazon Translate",
+    "Amazon Comprehend",
+    "Amazon Textract"
+  ],
+  "answerCount": 1
+}

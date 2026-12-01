@@ -1,0 +1,16 @@
+{
+  "id": "clf-0247",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Redshift（大量の過去データを集計するデータウェアハウス）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，数年分・数十 TB の売上データを1か所に集め，BI ツールから複雑な集計クエリを高速に実行したい。この目的のデータウェアハウスとして最も適したサービスはどれか。",
+  "choices": [
+    "Amazon DynamoDB",
+    "Amazon ElastiCache",
+    "Amazon Redshift",
+    "Amazon Kinesis Data Streams"
+  ],
+  "answerCount": 1
+}

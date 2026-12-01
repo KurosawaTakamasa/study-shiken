@@ -1,0 +1,73 @@
+{
+  "id": "clf-0138",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS が PCI DSS などの認証を受けているのは，AWS の側の統制（クラウドのセキュリティ）についてです。利用者の構成・データ・運用が準拠しているかは，利用者の責任です。利用者の責任の範囲は，データの機密性・会社の目的・適用される法令で決まります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS が認証を受けている** ことと，**利用者のシステムが準拠している** ことは別です。AWS の統制は引き継げますが，自分の構成と運用の準拠は利用者が確かめます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（自動で準拠）",
+          "×",
+          "サービスが対象でも，利用者の設定しだいで準拠にならないことがあります。"
+        ],
+        [
+          "B（すべて AWS）",
+          "×",
+          "AWS が確かめるのは AWS の側の統制だけです。"
+        ],
+        [
+          "C（審査は不要）",
+          "×",
+          "Artifact の報告書は AWS の統制の証明で，会社のシステムの審査の代わりにはなりません。"
+        ],
+        [
+          "D（会社が確かめる）",
+          "◯",
+          "クラウドの中のセキュリティと準拠は利用者の責任です。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "AWS の認証 ＝ AWS の側の統制。利用者のワークロードの準拠 ＝ 利用者の責任（責任共有モデル）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "対象のサービスを使っても，利用者の設定や運用が準拠していなければ準拠にならない。"
+    ],
+    [
+      "B",
+      "AWS が確かめるのは AWS の側の統制で，利用者のシステムではない。"
+    ],
+    [
+      "C",
+      "Artifact の報告書は AWS の統制の証明で，利用者のシステムの審査を代わりにしない。"
+    ],
+    [
+      "D",
+      "利用者の構成と運用の準拠は利用者の責任なので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/whitepapers/latest/introduction-aws-security/compliance.html",
+      "https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/compliance-validation.html",
+      "https://aws.amazon.com/compliance/shared-responsibility-model/"
+    ]
+  }
+}

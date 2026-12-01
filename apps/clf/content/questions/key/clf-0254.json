@@ -1,0 +1,73 @@
+{
+  "id": "clf-0254",
+  "answer": [
+    "D"
+  ],
+  "explanation": "1件ずつの注文のように，小さな書き込みと読み取りがひっきりなしに続く処理（OLTP）には，Amazon RDS のようなリレーショナルデータベースが向いています。過去の大量のデータをまとめて読み出して集計する分析には，データウェアハウスの Amazon Redshift が向いています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**1件ずつの記録（日々の取引）** は **RDS**，**大量の過去データの集計（分析）** は **Redshift** と分けるのが定石です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（注文の記録に Redshift，集計に RDS）",
+          "×",
+          "役割が逆で，データウェアハウスは1件ずつ書き込み続ける処理より，大量データの読み出しと集計に向いている。"
+        ],
+        [
+          "B（注文の記録に RDS，集計に ElastiCache）",
+          "×",
+          "ElastiCache はキャッシュのサービスで，過去数年分の大量データを集計する分析には向かない。"
+        ],
+        [
+          "C（注文の記録に ElastiCache，集計に Redshift）",
+          "×",
+          "ElastiCache はデータをメモリに置くキャッシュで，注文を記録する主なデータベースには向かない。"
+        ],
+        [
+          "D（注文の記録に RDS，集計に Redshift）",
+          "◯",
+          "日々の取引の記録はリレーショナルデータベース，大量の過去データの集計はデータウェアハウスで行う。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "日々の取引（OLTP）→ RDS，大量データの分析 → Redshift。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "役割が逆で，データウェアハウスは1件ずつ書き込み続ける処理より，大量データの読み出しと集計に向いている。"
+    ],
+    [
+      "B",
+      "ElastiCache はキャッシュのサービスで，過去数年分の大量データを集計する分析には向かない。"
+    ],
+    [
+      "C",
+      "ElastiCache はデータをメモリに置くキャッシュで，注文を記録する主なデータベースには向かない。"
+    ],
+    [
+      "D",
+      "日々の取引の記録はリレーショナルデータベース，大量の過去データの集計はデータウェアハウスで行う。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/whitepapers/latest/data-warehousing-on-aws/modern-analytics-and-data-warehousing-architecture.html",
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+      "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0019",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "信頼性の設計原則（障害から自動で復旧）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，Amazon EC2 インスタンスで Web アプリケーションを動かしている。インスタンスに障害が起きたとき，担当者の対応を待たずに，異常なインスタンスを新しいインスタンスに置き換えて台数を保ちたい。信頼性の柱の設計原則に沿った方法として最も適切なものはどれか。",
+  "choices": [
+    "Elastic Load Balancing で通信を正常なインスタンスに限る。",
+    "Amazon CloudWatch のアラームで障害を検知し，担当者に通知する。",
+    "Amazon EC2 Auto Scaling で異常なインスタンスを交換する。",
+    "Amazon EBS のスナップショットを毎日取得しておく。"
+  ],
+  "answerCount": 1
+}

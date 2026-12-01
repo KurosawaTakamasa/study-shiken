@@ -1,0 +1,16 @@
+{
+  "id": "clf-0116",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "ログを分析して脅威を検知するサービス",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，AWS アカウントで起きている不審な API 呼び出しや，悪意のある IP アドレスとの通信を見つけたい。CloudTrail のイベントや VPC フローログなどを継続的に分析して脅威を検知するサービスはどれか。",
+  "choices": [
+    "Amazon Inspector",
+    "Amazon GuardDuty",
+    "Amazon Macie",
+    "AWS Config"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0198",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Amazon ECS（コンテナのオーケストレーション）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，Docker のコンテナで動くウェブアプリケーションを AWS で運用したい。Kubernetes は使わずに，多数のコンテナの起動・停止や配置をマネージドサービスで管理したい。最も適したサービスはどれか。",
+  "choices": [
+    "Amazon ECR",
+    "Amazon EKS",
+    "Amazon ECS",
+    "AWS Lambda"
+  ],
+  "answerCount": 1
+}

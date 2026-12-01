@@ -1,0 +1,72 @@
+{
+  "id": "clf-0126",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS KMS は，データの暗号化に使う鍵を作成し，鍵の使用や管理を許す相手をポリシーで一元的に制御できるマネージドサービスです。Amazon S3 や Amazon EBS など多くの AWS のサービスと統合されており，鍵の使用は AWS CloudTrail に記録されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS KMS は，データの暗号化に使う鍵を作成し，鍵の使用や管理を許す相手をポリシーで一元的に制御できるマネージドサービスです。Amazon S3 や Amazon EBS など多くの AWS のサービスと統合されており，鍵の使用は AWS CloudTrail に記録されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Certificate Manager (ACM)）",
+          "×",
+          "SSL/TLS 証明書を発行・管理するサービスで，データの暗号化の鍵を管理するものではない。"
+        ],
+        [
+          "B（AWS Key Management Service (AWS KMS)）",
+          "◯",
+          "暗号化の鍵を作成し，使える人を一元的に管理できるマネージドサービスなので正しい。"
+        ],
+        [
+          "C（AWS Secrets Manager）",
+          "×",
+          "パスワードなどの秘密情報を保管するサービスで，暗号化の鍵そのものを管理するものではない。"
+        ],
+        [
+          "D（Amazon Macie）",
+          "×",
+          "S3 にある機密データを見つけるサービスで，鍵を管理するものではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「暗号化の鍵を作成・管理」「AWS のサービスと統合」→ AWS KMS。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "SSL/TLS 証明書を発行・管理するサービスで，データの暗号化の鍵を管理するものではない。"
+    ],
+    [
+      "B",
+      "暗号化の鍵を作成し，使える人を一元的に管理できるマネージドサービスなので正しい。"
+    ],
+    [
+      "C",
+      "パスワードなどの秘密情報を保管するサービスで，暗号化の鍵そのものを管理するものではない。"
+    ],
+    [
+      "D",
+      "S3 にある機密データを見つけるサービスで，鍵を管理するものではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://aws.amazon.com/kms/features/",
+      "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+    ]
+  }
+}

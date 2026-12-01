@@ -1,0 +1,73 @@
+{
+  "id": "clf-0284",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS パートナーネットワーク（APN）には，設計・構築・移行・運用を手伝うサービスパートナー（システムの設計や構築を請け負うシステムインテグレーター〈SI〉など）と，AWS で動くソフトウェアを提供する ISV（独立系ソフトウェアベンダー）がいます。設計から移行までを任せたいときは，移行の実績や専門分野が認められたサービスパートナーを探すのが適しています。会社がパートナーになると，AWS の資料やトレーニング，共同での販売などの支援を受けられます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "設計や移行を **任せたい** ときは，**AWS パートナー** のうち，移行を得意とする **サービスパートナー**（システムの設計や構築を請け負うシステムインテグレーターなど）を探します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Marketplace で移行用の AMI を購入する。）",
+          "×",
+          "ソフトウェアを買うだけです。"
+        ],
+        [
+          "B（AWS re:Post に質問を投稿して回答を待つ。）",
+          "×",
+          "質問の場で，作業は任せられません。"
+        ],
+        [
+          "C（AWS Trusted Advisor のチェックを有効にする。）",
+          "×",
+          "ベストプラクティスの自動チェックです。"
+        ],
+        [
+          "D（AWS パートナーから移行が得意なサービスパートナーを探す。）",
+          "◯",
+          "設計から移行までを任せられます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "作業を任せる → サービスパートナー。ソフトウェア → ISV（ソフトウェアの会社）・Marketplace。質問 → re:Post。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Marketplace の AMI はソフトウェアの購入で，設計から移行までを任せることにはならない。"
+    ],
+    [
+      "B",
+      "re:Post は質問と回答の場で，設計や移行の作業を任せることはできない。"
+    ],
+    [
+      "C",
+      "Trusted Advisor は環境を自動でチェックするサービスで，作業を代わりに行う会社ではない。"
+    ],
+    [
+      "D",
+      "移行が得意なサービスパートナーに，設計から移行までを任せられるので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/whitepapers/latest/how-customers-can-work-with-aws-and-our-apn-partners/apn-partners.html",
+      "https://docs.aws.amazon.com/whitepapers/latest/how-customers-can-work-with-aws-and-our-apn-partners/the-apn-partnership-model.html",
+      "https://aws.amazon.com/partners/"
+    ]
+  }
+}

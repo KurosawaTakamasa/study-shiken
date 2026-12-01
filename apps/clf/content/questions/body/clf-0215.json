@@ -1,0 +1,17 @@
+{
+  "id": "clf-0215",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "マネージド DB で AWS に任せられること（EC2 に自分で入れる場合との比較）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，EC2 インスタンスに自分で PostgreSQL を入れて動かしている。これを Amazon RDS for PostgreSQL に移すと，AWS に任せられるようになる作業はどれか。（2つ選択）",
+  "choices": [
+    "テーブルとインデックスの設計",
+    "DB のユーザーとアクセス権の管理",
+    "DB エンジンへのパッチの適用",
+    "SQL のクエリのチューニング",
+    "自動バックアップの取得"
+  ],
+  "answerCount": 2
+}

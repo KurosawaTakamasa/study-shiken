@@ -1,0 +1,17 @@
+{
+  "id": "clf-0235",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "アクセスは少ないがすぐ取り出したいデータに向くクラス",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，S3 に保存する古い画像を，月に1回も読まない。ただし読むときはミリ秒で取り出す必要がある。保存の費用を S3 Standard より下げたい。条件に合うストレージクラスはどれか。（2つ選択）",
+  "choices": [
+    "S3 Glacier Deep Archive",
+    "S3 Standard-IA",
+    "S3 Glacier Instant Retrieval",
+    "S3 Standard",
+    "S3 Glacier Flexible Retrieval"
+  ],
+  "answerCount": 2
+}

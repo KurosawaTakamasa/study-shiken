@@ -1,0 +1,72 @@
+{
+  "id": "clf-0024",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS Well-Architected Tool は，Well-Architected フレームワークの質問に答えながらワークロードを点検するサービスです。答えをもとに高リスク・中リスクの問題を示し，改善の計画を作ります。マイルストーンで点検の時点ごとの状態を残し，改善の進み具合を追えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS Well-Architected Tool** は，ワークロードごとにフレームワークの **質問に答えて点検** し，**高リスク・中リスクの問題** と **改善の計画** を示すサービスです。マイルストーンで改善の進み具合も追えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Trusted Advisor）",
+          "×",
+          "アカウントの状態を自動でチェックして推奨を出すが，柱ごとの質問に答える点検ではない。"
+        ],
+        [
+          "B（Well-Architected Tool）",
+          "◯",
+          "柱ごとの質問に答えて点検し，リスクと改善の計画を示すので目的に合う。"
+        ],
+        [
+          "C（Config）",
+          "×",
+          "リソースの設定の変化を記録し，ルールへの準拠を評価するサービスである。"
+        ],
+        [
+          "D（Artifact）",
+          "×",
+          "AWS のコンプライアンスの報告書や契約を入手するサービスである。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「柱ごとの質問に答えて点検」「改善の計画」→ Well-Architected Tool。「自動のチェック」→ Trusted Advisor。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "アカウントの状態を自動でチェックして推奨を出すが，柱ごとの質問に答える点検ではない。"
+    ],
+    [
+      "B",
+      "柱ごとの質問に答えて点検し，リスクと改善の計画を示すので目的に合う。"
+    ],
+    [
+      "C",
+      "リソースの設定の変化を記録し，ルールへの準拠を評価するサービスである。"
+    ],
+    [
+      "D",
+      "AWS のコンプライアンスの報告書や契約を入手するサービスである。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/wellarchitected/latest/userguide/well-architected.html",
+      "https://docs.aws.amazon.com/wellarchitected/latest/userguide/tutorial.html"
+    ]
+  }
+}

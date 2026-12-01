@@ -1,0 +1,16 @@
+{
+  "id": "clf-0104",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "AWS Service Catalog（承認済みの構成だけを利用者に配る）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社の IT 部門は，社内で承認した構成だけを一覧にして，各チームがそこから選んで自分で起動できるようにしたい。統制を保ちながら，この要件を満たすサービスはどれか。",
+  "choices": [
+    "AWS Marketplace",
+    "AWS Service Catalog",
+    "AWS Config",
+    "AWS Trusted Advisor"
+  ],
+  "answerCount": 1
+}

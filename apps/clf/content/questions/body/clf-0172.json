@@ -1,0 +1,16 @@
+{
+  "id": "clf-0172",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "CodePipeline（リリースの流れの自動化）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，ソースコードが変更されるたびに，ビルド，テスト，本番環境へのデプロイまでのリリースの流れを自動で進めたい。この一連の流れ全体をまとめて管理するのに最も適したサービスはどれか。",
+  "choices": [
+    "AWS CloudFormation",
+    "AWS CodeBuild",
+    "AWS X-Ray",
+    "AWS CodePipeline"
+  ],
+  "answerCount": 1
+}

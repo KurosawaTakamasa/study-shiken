@@ -1,0 +1,93 @@
+[
+  {
+    "id": "clf-0116",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "CloudTrail のイベント・VPC フローログ・DNS ログを分析して脅威を検知するのは GuardDuty。A は脆弱性のスキャン，C は S3 の機密データの発見，D は設定の記録と評価。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0117",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "EC2 と ECR のイメージの既知の脆弱性（CVE）を自動で継続スキャンするのは Inspector。A は脅威検知，B は推奨のチェックで脆弱性スキャンではない，D は S3 の機密データ。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0118",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "「GuardDuty や Inspector など複数のサービスの検出結果を1か所に集めて優先度を付ける」「業界標準やベストプラクティスに照らした自動チェック（CIS，AWS 基礎セキュリティのベストプラクティスなどのセキュリティ標準）」の両方を満たすのは AWS Security Hub CSPM（2025年に旧 Security Hub がこの名前になった）なので A。B の Detective は検出結果の根本原因の調査・可視化で，基準へのチェックはしない。C の GuardDuty は脅威の検出そのもので，ほかのサービスの検出結果の集約や基準チェックはしない。D の CloudTrail は API 呼び出しの記録で，検出結果の集約はしない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0119",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "検出結果に関わるユーザー・IP・リソースのやり取りをグラフと時系列で可視化し根本原因を調べるのは Detective。A・B は検出側，C は監視とメトリクス。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0120",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "S3 の中の個人情報などの機密データを機械学習とパターンで自動で見つけるのは Macie。A は脅威検知，C は脆弱性，D は調査。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0121",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Shield Standard は追加料金なしですべての利用者に自動で適用され，L3・L4 の一般的な DDoS から守る。B は有料，C はルールの設定が必要で L7 向けかつ有料，D は一元管理で有料。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0122",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "SRT（Shield Response Team）への24時間の支援と，DDoS で増えた料金の補償（cost protection）は Shield Advanced。SRT の利用にビジネス以上のサポートが要る条件も問題文で満たしている。A には SRT・補償なし，B・D は該当しない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0123",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "HTTP リクエストを検査し SQL インジェクション・XSS を防ぐのは WAF（ALB に関連付けられる）。A は L3・L4 の DDoS，B は脆弱性スキャン，C は検知のみで防がない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0124",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Organizations の全アカウントに WAF のルールを一元適用し，新しいアカウントにも自動で適用するのは Firewall Manager。A は個別のアカウントのルール，C は DDoS 防御，D は設定の評価。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0125",
+    "answer": [
+      "D",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "Web アプリ（L7）への攻撃をブロックするのは WAF，大規模な DDoS への備えを強めるのは Shield Advanced。A・C・B は検査・発見・調査で，前に置いて防ぐものではない。",
+    "concerns": []
+  }
+]

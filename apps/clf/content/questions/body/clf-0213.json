@@ -1,0 +1,16 @@
+{
+  "id": "clf-0213",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Amazon DocumentDB：MongoDB 互換のドキュメント DB",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，MongoDB に JSON 形式のドキュメントを保存するアプリケーションを動かしている。今のアプリケーションのコードやドライバーをほとんど変えずに，マネージドなデータベースへ移したい。最も適したサービスはどれか。",
+  "choices": [
+    "Amazon Aurora",
+    "Amazon Neptune",
+    "Amazon DynamoDB",
+    "Amazon DocumentDB"
+  ],
+  "answerCount": 1
+}

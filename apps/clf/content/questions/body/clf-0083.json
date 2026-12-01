@@ -1,0 +1,16 @@
+{
+  "id": "clf-0083",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "責任共有モデル（DynamoDB）：利用者に残るアクセス権の管理",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，Amazon DynamoDB のテーブルに顧客の注文データを保存している。DynamoDB はサーバーの管理が要らないサービスだが，それでもこの会社が責任を負うものはどれか。",
+  "choices": [
+    "データを保存する装置の故障に対応する。",
+    "テーブルを置くサーバーの OS にパッチを当てる。",
+    "IAM でテーブルを読み書きできる人を制限する。",
+    "DynamoDB のソフトウェアを新しい版に更新する。"
+  ],
+  "answerCount": 1
+}

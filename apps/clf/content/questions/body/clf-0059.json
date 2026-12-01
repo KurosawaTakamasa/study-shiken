@@ -1,0 +1,16 @@
+{
+  "id": "clf-0059",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "ライセンス込みが向く場面（短期間・ライセンスなし）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，3か月だけの検証のために Amazon RDS for SQL Server を使う。SQL Server のライセンスは持っておらず，ライセンスの管理の手間もかけたくない。最も適した使い方はどれか。",
+  "choices": [
+    "EC2 Dedicated Hosts を割り当ててから使う",
+    "ライセンス込み（License Included）のモデルで使う",
+    "SQL Server のライセンスを新たに買って持ち込む",
+    "3年のリザーブド DB インスタンスを買って使う"
+  ],
+  "answerCount": 1
+}

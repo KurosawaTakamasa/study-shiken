@@ -1,0 +1,16 @@
+{
+  "id": "clf-0232",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "EFS：複数の EC2 から使う共有のファイルシステム",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，複数の Availability Zone にある Linux の EC2 インスタンスから，同じファイルシステムをマウントして同時に読み書きしたい。容量は自動で増減してほしい。最も適したサービスはどれか。",
+  "choices": [
+    "Amazon EBS",
+    "Amazon EFS",
+    "EC2 のインスタンスストア",
+    "Amazon FSx for Windows File Server"
+  ],
+  "answerCount": 1
+}

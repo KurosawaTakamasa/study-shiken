@@ -1,0 +1,16 @@
+{
+  "id": "clf-0286",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "料金見積りツール（使う前の見積もり）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，まだ AWS アカウントを作成していない。オンプレミスのサーバーを AWS に移した場合の月々の費用を，移行を始める前に見積もりたい。この目的に最も適したものはどれか。",
+  "choices": [
+    "AWS Cost Explorer",
+    "AWS Budgets",
+    "AWS Pricing Calculator",
+    "AWS Cost and Usage Report"
+  ],
+  "answerCount": 1
+}

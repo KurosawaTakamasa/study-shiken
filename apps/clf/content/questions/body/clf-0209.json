@@ -1,0 +1,16 @@
+{
+  "id": "clf-0209",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Amazon Aurora：MySQL・PostgreSQL 互換の高い性能と可用性",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，PostgreSQL で動くアプリケーションをほとんど変えずに AWS へ移したい。複数の AZ にデータを複製するストレージによる高い可用性と，標準の PostgreSQL より高い性能をマネージドで得たい。最も適したものはどれか。",
+  "choices": [
+    "Amazon DynamoDB",
+    "Amazon Aurora",
+    "Amazon Neptune",
+    "Amazon DocumentDB"
+  ],
+  "answerCount": 1
+}

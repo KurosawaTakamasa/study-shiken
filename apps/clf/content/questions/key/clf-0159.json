@@ -1,0 +1,72 @@
+{
+  "id": "clf-0159",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS Secrets Manager は，データベースの認証情報や API キーなどの秘密の値を保管し，アプリが実行時に取り出せるようにするサービスです。自動のローテーションも設定できます。AWS KMS はデータを暗号化するための鍵を作って管理するサービスで，パスワードそのものを保管するものではありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**パスワードなどの秘密の値を保管し，自動でローテーション** するのは **AWS Secrets Manager** です。AWS KMS は **暗号化の鍵** を管理します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS KMS）",
+          "×",
+          "暗号化や署名に使う鍵を作って管理するサービスです。"
+        ],
+        [
+          "B（AWS Secrets Manager）",
+          "◯",
+          "DB の認証情報などを保管し，実行時の取り出しと自動のローテーションができます。"
+        ],
+        [
+          "C（ACM）",
+          "×",
+          "SSL/TLS 証明書を発行・管理するサービスです。"
+        ],
+        [
+          "D（AWS CloudHSM）",
+          "×",
+          "専用のハードウェアセキュリティモジュールで暗号化の鍵を扱うサービスです。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「パスワード・API キーの保管とローテーション」→ Secrets Manager。「暗号化の鍵」→ KMS。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "暗号化の鍵を管理するサービスで，パスワードの保管には使わない。"
+    ],
+    [
+      "B",
+      "秘密の値を保管し，自動でローテーションできるので正しい。"
+    ],
+    [
+      "C",
+      "SSL/TLS 証明書を管理するサービスである。"
+    ],
+    [
+      "D",
+      "暗号化の鍵を専用のハードウェアで扱うサービスである。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
+      "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+    ]
+  }
+}

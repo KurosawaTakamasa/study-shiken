@@ -1,0 +1,16 @@
+{
+  "id": "clf-0140",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "AWS 適正利用規約（Acceptable Use Policy）で禁止されている使い方",
+  "level": "basic",
+  "status": "draft",
+  "question": "AWS 適正利用規約（Acceptable Use Policy）で禁止されている AWS の使い方はどれか。",
+  "choices": [
+    "自社の Web サイトを EC2 インスタンスで公開する",
+    "相手が求めていない宣伝メールを大量に送る",
+    "登録した会員にだけ，お知らせのメールを送る",
+    "自社の顧客データを暗号化して S3 に保存する"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,72 @@
+{
+  "id": "clf-0163",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Amazon Macie は，機械学習とパターンマッチングを使って S3 のデータの中から機密データを見つけるサービスです。Amazon GuardDuty はログから不審な振る舞いを検知するもので，ファイルの中身から機密データを探すものではありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**S3 のデータの中身から機密データを見つける** のは **Amazon Macie** です。GuardDuty は **不審な振る舞い** を検知します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon GuardDuty）",
+          "×",
+          "ログから不審な振る舞いを検知するもので，データの中身は調べません。"
+        ],
+        [
+          "B（Amazon Inspector）",
+          "×",
+          "ソフトウェアの脆弱性を調べるサービスです。"
+        ],
+        [
+          "C（AWS Security Hub）",
+          "×",
+          "ほかのサービスの検出結果を集めて優先度を付けるサービスです。"
+        ],
+        [
+          "D（Amazon Macie）",
+          "◯",
+          "S3 のデータを調べ，機密データを自動で見つけます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「S3 の中の機密データ・個人情報」→ Macie。「不審な振る舞い」→ GuardDuty。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "不審な振る舞いを検知するもので，データの中身は調べない。"
+    ],
+    [
+      "B",
+      "ソフトウェアの脆弱性を調べるサービスである。"
+    ],
+    [
+      "C",
+      "検出結果を集めるサービスで，自分でデータの中身は調べない。"
+    ],
+    [
+      "D",
+      "S3 のデータから機密データを自動で見つけるので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+      "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+    ]
+  }
+}

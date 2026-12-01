@@ -1,0 +1,16 @@
+{
+  "id": "clf-0222",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "AWS Site-to-Site VPN（インターネット経由で暗号化してオンプレミスとつなぐ）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，オンプレミスのデータセンターのネットワークと VPC を，今あるインターネット回線を使い暗号化してつなぎたい。専用線を新しく引く時間はない。最も適しているサービスはどれか。",
+  "choices": [
+    "AWS Direct Connect",
+    "AWS Site-to-Site VPN",
+    "AWS Client VPN",
+    "VPC ピアリング接続"
+  ],
+  "answerCount": 1
+}

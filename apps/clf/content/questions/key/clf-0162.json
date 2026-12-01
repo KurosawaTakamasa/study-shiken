@@ -1,0 +1,72 @@
+{
+  "id": "clf-0162",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS CloudTrail は，ユーザー・ロール・AWS のサービスが行った操作を，コンソールや API からのものも含めてイベントとして記録します。いつ，だれが，どの API を呼び出したかを調べられます。Amazon CloudWatch はメトリクスやログを使って性能や状態を監視するサービスです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**いつ・だれが・どの API を呼んだか** を調べるのは **AWS CloudTrail** です。Amazon CloudWatch は **性能の数値（メトリクス）や状態** を監視します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon CloudWatch）",
+          "×",
+          "メトリクスやアラームで性能や状態を監視するサービスです。"
+        ],
+        [
+          "B（AWS CloudTrail）",
+          "◯",
+          "API の呼び出しを，だれがいつ行ったかを含めて記録します。"
+        ],
+        [
+          "C（AWS Trusted Advisor）",
+          "×",
+          "ベストプラクティスに照らして推奨を出すサービスです。"
+        ],
+        [
+          "D（Amazon Inspector）",
+          "×",
+          "ソフトウェアの脆弱性を調べるサービスです。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「だれが・いつ API を呼んだか」→ CloudTrail。「メトリクス・アラーム」→ CloudWatch。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "性能や状態の監視が役割で，だれが操作したかの記録ではない。"
+    ],
+    [
+      "B",
+      "だれがいつ API を呼んだかを記録するので正しい。"
+    ],
+    [
+      "C",
+      "ベストプラクティスに照らした推奨を出すサービスである。"
+    ],
+    [
+      "D",
+      "ソフトウェアの脆弱性を調べるサービスである。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+    ]
+  }
+}

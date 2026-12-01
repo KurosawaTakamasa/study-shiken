@@ -1,0 +1,72 @@
+{
+  "id": "clf-0304",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS Professional Services は，AWS の専門家のチームが，ワークロードの設計・構築・移行・運用を支援するサービスです。大規模な移行やモダナイズなどを，実績のある手法で進めます。AWS のソリューションアーキテクトも，技術の知識を生かしてお客様の課題に合う構成を一緒に考えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS Professional Services は，AWS の専門家のチームが，ワークロードの設計・構築・移行・運用を支援するサービスです。大規模な移行やモダナイズなどを，実績のある手法で進めます。AWS のソリューションアーキテクトも，技術の知識を生かしてお客様の課題に合う構成を一緒に考えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Professional Services）",
+          "◯",
+          "AWS の専門家のチームが設計・構築・移行を支援する。"
+        ],
+        [
+          "B（AWS Trusted Advisor）",
+          "×",
+          "Trusted Advisor は環境を自動で点検して推奨を示すもので，人による支援ではない。"
+        ],
+        [
+          "C（AWS Health Dashboard）",
+          "×",
+          "Health Dashboard は AWS のイベントを確認する画面で，移行の支援はしない。"
+        ],
+        [
+          "D（AWS re:Post）",
+          "×",
+          "re:Post は質問と回答のコミュニティで，移行の実施を支援するチームではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "AWS の専門家のチームに設計・移行を支援してもらう → AWS Professional Services。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "AWS の専門家のチームが設計・構築・移行を支援する。"
+    ],
+    [
+      "B",
+      "Trusted Advisor は環境を自動で点検して推奨を示すもので，人による支援ではない。"
+    ],
+    [
+      "C",
+      "Health Dashboard は AWS のイベントを確認する画面で，移行の支援はしない。"
+    ],
+    [
+      "D",
+      "re:Post は質問と回答のコミュニティで，移行の実施を支援するチームではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://aws.amazon.com/professional-services/",
+      "https://aws.amazon.com/blogs/architecture/introducing-aws-solutions-expert-architectures-on-demand/"
+    ]
+  }
+}

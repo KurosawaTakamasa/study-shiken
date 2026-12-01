@@ -1,0 +1,72 @@
+{
+  "id": "clf-0202",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon EC2 Auto Scaling は，需要に合わせて EC2 インスタンスの台数を自動で増やしたり減らしたりするサービスです。利用者が少ない時間は台数を減らせるので，必要な分だけの料金で済みます。「需要に合わせて台数を自動で増減」が合図です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Amazon EC2 Auto Scaling は，需要に合わせて EC2 インスタンスの台数を自動で増やしたり減らしたりするサービスです。利用者が少ない時間は台数を減らせるので，必要な分だけの料金で済みます。「需要に合わせて台数を自動で増減」が合図です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Elastic Load Balancing）",
+          "×",
+          "トラフィックを分散するが，インスタンスの台数は変えない。"
+        ],
+        [
+          "B（Amazon EC2 Auto Scaling）",
+          "◯",
+          "需要に合わせてインスタンスの台数を自動で増減する。"
+        ],
+        [
+          "C（AWS Trusted Advisor）",
+          "×",
+          "ベストプラクティスに照らして助言するが，台数は変えない。"
+        ],
+        [
+          "D（AWS Compute Optimizer）",
+          "×",
+          "インスタンスの種類やサイズの見直しを推奨するが，台数は自動で変えない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "需要に合わせて台数を自動で増減 → Amazon EC2 Auto Scaling。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "トラフィックを分散するが，インスタンスの台数は変えない。"
+    ],
+    [
+      "B",
+      "需要に合わせてインスタンスの台数を自動で増減する。"
+    ],
+    [
+      "C",
+      "ベストプラクティスに照らして助言するが，台数は変えない。"
+    ],
+    [
+      "D",
+      "インスタンスの種類やサイズの見直しを推奨するが，台数は自動で変えない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+      "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+    ]
+  }
+}

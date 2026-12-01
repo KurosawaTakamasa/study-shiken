@@ -1,0 +1,73 @@
+{
+  "id": "clf-0194",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon WorkSpaces Applications（旧称 Amazon AppStream 2.0）は，デスクトップアプリケーションを AWS 上で動かし，利用者の端末にストリーミングで配信するフルマネージドサービスです。利用者はブラウザから使え，データは端末に残りません。デスクトップ全体を渡す Amazon WorkSpaces とは，配信するものが違います。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Amazon WorkSpaces Applications** は，**アプリケーションだけ** をブラウザなどにストリーミングで配信するサービスです。試験ガイドでは旧称の **Amazon AppStream 2.0** で書かれています。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（WorkSpaces Applications）",
+          "◯",
+          "デスクトップアプリケーションだけをブラウザに配信できます。"
+        ],
+        [
+          "B（WorkSpaces）",
+          "×",
+          "社員ごとの仮想デスクトップ全体を用意するサービスです。"
+        ],
+        [
+          "C（Elastic Beanstalk）",
+          "×",
+          "Web アプリケーションのデプロイを自動化するサービスで，Windows のデスクトップアプリは配信しません。"
+        ],
+        [
+          "D（CloudFront）",
+          "×",
+          "Web のコンテンツをエッジから配信する CDN で，アプリを動かして配信するものではありません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「アプリケーションだけ」「ブラウザから」→ WorkSpaces Applications（旧 AppStream 2.0）。「デスクトップ全体」→ WorkSpaces。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "アプリケーションだけをブラウザに配信するサービス（旧称 AppStream 2.0）なので正しい。"
+    ],
+    [
+      "B",
+      "デスクトップ全体を用意するサービスで，アプリケーションだけを渡す要件に合わない。"
+    ],
+    [
+      "C",
+      "Web アプリケーションのデプロイを自動化するサービスで，デスクトップアプリを配信しない。"
+    ],
+    [
+      "D",
+      "コンテンツを配信する CDN で，アプリケーションを動かして配信するものではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/appstream2/latest/developerguide/what-is-appstream.html",
+      "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html",
+      "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html"
+    ]
+  }
+}

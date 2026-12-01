@@ -1,0 +1,74 @@
+{
+  "id": "clf-0034",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS CloudFormation は，必要な AWS のリソースをテンプレートに書いておくと，そのとおりに作成と設定を行うサービスです（Infrastructure as Code）。同じテンプレートを使えば，どの環境も同じ構成で，人の手による誤りなく繰り返し作れます。CloudTrail・Config・Trusted Advisor は記録や確認のためのサービスで，環境を作るものではありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "構成をコードで書いて自動で作る **Infrastructure as Code（IaC）** を使うと，**同じ環境を誤りなく何度でも再現** できます。AWS では **AWS CloudFormation** のテンプレートで行います。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS CloudTrail で手作業の操作…）",
+          "×",
+          "誰がいつどの API を呼んだかを記録するサービスで，環境を作るものではありません。"
+        ],
+        [
+          "B（AWS Config で設定の変化を記録して…）",
+          "×",
+          "設定の変化を記録して評価するサービスで，環境を作るものではありません。"
+        ],
+        [
+          "C（AWS CloudFormation のテン…）",
+          "◯",
+          "テンプレートに書いた構成のとおりに，同じ環境を繰り返し作れます。"
+        ],
+        [
+          "D（AWS Trusted Advisor で推…）",
+          "×",
+          "ベストプラクティスに沿っているかを確認するサービスで，環境を作るものではありません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「同じ環境を繰り返し」「手作業の誤りをなくす」→ IaC（AWS CloudFormation）。記録 → CloudTrail・Config。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "誰がいつどの API を呼んだかを記録するサービスで，環境を作るものではありません。"
+    ],
+    [
+      "B",
+      "設定の変化を記録して評価するサービスで，環境を作るものではありません。"
+    ],
+    [
+      "C",
+      "テンプレートに書いた構成のとおりに，同じ環境を繰り返し作れます。"
+    ],
+    [
+      "D",
+      "ベストプラクティスに沿っているかを確認するサービスで，環境を作るものではありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+      "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+      "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+      "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+    ]
+  }
+}

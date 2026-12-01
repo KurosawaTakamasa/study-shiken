@@ -1,0 +1,72 @@
+{
+  "id": "clf-0113",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS Systems Manager Session Manager を使うと，インバウンドのポートを開けず，踏み台サーバーや SSH のキーを管理しなくても，ブラウザーのシェルや AWS CLI からインスタンスに接続できます。だれが接続できるかは IAM のポリシーで管理します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS Systems Manager Session Manager** は，**インバウンドのポートを開けず**，踏み台サーバーや **SSH のキーを管理しなくても**，ブラウザーのシェルや AWS CLI からインスタンスに接続できます。接続できる人は **IAM のポリシー** で決めます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon EC2 のキーペア）",
+          "×",
+          "SSH で接続するためのキーで，キーの管理が必要になる。"
+        ],
+        [
+          "B（AWS Site-to-Site VPN）",
+          "×",
+          "オンプレミスと VPC を暗号化してつなぐもので，SSH のポートやキーは別に必要になる。"
+        ],
+        [
+          "C（AWS Systems Manager Run Command）",
+          "×",
+          "コマンドをまとめて実行するもので，対話的に作業する接続の手段ではない。"
+        ],
+        [
+          "D（AWS Systems Manager Session Manager）",
+          "◯",
+          "ポートを開けず SSH のキーもなしで，対話的にインスタンスに接続できるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「SSH のポートを開けない」「キーを管理しない」「対話的に」→ Session Manager。「コマンドをまとめて実行」→ Run Command。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "SSH で接続するためのキーで，キーの管理が必要になる。"
+    ],
+    [
+      "B",
+      "オンプレミスと VPC を暗号化してつなぐもので，SSH のポートやキーは別に必要になる。"
+    ],
+    [
+      "C",
+      "コマンドをまとめて実行するもので，対話的に作業する接続の手段ではない。"
+    ],
+    [
+      "D",
+      "ポートを開けず SSH のキーもなしで，対話的にインスタンスに接続できるので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html",
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/run-command.html"
+    ]
+  }
+}

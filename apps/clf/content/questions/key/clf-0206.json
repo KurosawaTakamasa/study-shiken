@@ -1,0 +1,73 @@
+{
+  "id": "clf-0206",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon RDS は，MySQL・PostgreSQL などのリレーショナル DB をクラウドで簡単に設定・運用・拡張できるマネージドなサービスです。ハードウェアの用意やパッチ適用，バックアップなどを AWS が行うので，SQL やテーブルの構造を保ったまま管理の手間を減らせます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Amazon RDS** は，**リレーショナル DB** をマネージドで使えるサービスです。SQL・テーブルの構造はそのままで，ハードウェアの用意やパッチ適用などの管理を AWS に任せられます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（EC2）",
+          "×",
+          "自分で DB を入れると，OS や DB エンジンのパッチ適用は利用者の作業のまま残る。"
+        ],
+        [
+          "B（Redshift）",
+          "×",
+          "分析用のデータウェアハウスで，日々の受注を記録する業務システムの DB には向かない。"
+        ],
+        [
+          "C（RDS）",
+          "◯",
+          "MySQL などのリレーショナル DB をマネージドで使え，管理の手間を減らせる。"
+        ],
+        [
+          "D（DynamoDB）",
+          "×",
+          "キーバリューの NoSQL で，SQL とテーブルの構造をそのまま使う移行には向かない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "SQL・リレーショナル DB をそのまま，管理の手間を減らして → Amazon RDS。分析のデータウェアハウス → Redshift。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "自分で DB を入れると，OS や DB エンジンのパッチ適用は利用者の作業のまま残る。"
+    ],
+    [
+      "B",
+      "分析用のデータウェアハウスで，日々の受注を記録する業務システムの DB には向かない。"
+    ],
+    [
+      "C",
+      "MySQL などのリレーショナル DB をマネージドで使え，管理の手間を減らせるので正しい。"
+    ],
+    [
+      "D",
+      "キーバリューの NoSQL で，SQL とテーブルの構造をそのまま使う移行には向かない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+      "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+    ]
+  }
+}

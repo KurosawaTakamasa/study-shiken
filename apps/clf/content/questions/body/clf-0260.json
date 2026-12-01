@@ -1,0 +1,16 @@
+{
+  "id": "clf-0260",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Lex：会話のチャットボットを作る",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，Web サイトで顧客の質問に文章や音声で答える，会話型のチャットボットを作りたい。この目的に最も適したサービスはどれか。",
+  "choices": [
+    "Amazon Lex",
+    "Amazon Polly",
+    "Amazon Transcribe",
+    "Amazon Comprehend"
+  ],
+  "answerCount": 1
+}

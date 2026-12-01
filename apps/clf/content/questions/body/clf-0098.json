@@ -1,0 +1,16 @@
+{
+  "id": "clf-0098",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "Organizations の OU（組織単位）でアカウントを分けてポリシーを当てる",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は AWS Organizations で多数のアカウントを管理している。開発用と本番用のアカウントをそれぞれまとめ，まとまりごとに異なるポリシーを当てたい。この目的で使うものはどれか。",
+  "choices": [
+    "組織単位（OU）",
+    "IAM グループ",
+    "IAM ロール",
+    "コスト配分タグ"
+  ],
+  "answerCount": 1
+}

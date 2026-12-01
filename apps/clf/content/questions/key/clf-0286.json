@@ -1,0 +1,72 @@
+{
+  "id": "clf-0286",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS Pricing Calculator（料金見積りツール）は，AWS のサービスを使う前に構成を入力して費用を見積もる無料の Web ツールです。AWS アカウントがなくても使えるため，移行前の検討に向いています。Cost Explorer・Budgets・Cost and Usage Report は，アカウントで実際に使った費用をもとにするしくみです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "使う前の **見積もり** には **AWS Pricing Calculator**（料金見積りツール）を使います。AWS アカウントがなくても，構成を入力して月々や年間の費用を見積もれます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Cost Explorer）",
+          "×",
+          "アカウントで実際に使った費用を分析するツールで，使う前の見積もりには使えない。"
+        ],
+        [
+          "B（Budgets）",
+          "×",
+          "使い始めた後の費用を予算と比べて通知するサービスで，移行前の見積もりには使わない。"
+        ],
+        [
+          "C（Pricing Calculator）",
+          "◯",
+          "使う前に構成を入力して費用を見積もるツールで，アカウントがなくても使えるので正しい。"
+        ],
+        [
+          "D（Cost and Usage Report）",
+          "×",
+          "実際に使った費用と使用量の詳しいデータを出力するもので，使う前の見積もりではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「使う前」「見積もり」→ Pricing Calculator。「使った後の分析」→ Cost Explorer。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "アカウントで実際に使った費用を分析するツールで，使う前の見積もりには使えない。"
+    ],
+    [
+      "B",
+      "使い始めた後の費用を予算と比べて通知するサービスで，移行前の見積もりには使わない。"
+    ],
+    [
+      "C",
+      "使う前に構成を入力して費用を見積もるツールで，アカウントがなくても使えるので正しい。"
+    ],
+    [
+      "D",
+      "実際に使った費用と使用量の詳しいデータを出力するもので，使う前の見積もりではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html",
+      "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/getting-started.html"
+    ]
+  }
+}

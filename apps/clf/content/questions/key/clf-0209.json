@@ -1,0 +1,72 @@
+{
+  "id": "clf-0209",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon Aurora は，MySQL と PostgreSQL に互換性があるフルマネージドのリレーショナル DB エンジンで，今のコードやツールをそのまま使えます。データは複数の AZ にまたがって6つのコピーとして保存され，標準の MySQL・PostgreSQL より高いスループットを出せるように作られています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Amazon Aurora** は **MySQL・PostgreSQL 互換** のリレーショナル DB エンジンです。ストレージは **複数の AZ にまたがって6つのコピー** を持ち，標準のエンジンより高い性能を出せるように作られています。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（DynamoDB）",
+          "×",
+          "キーバリューの NoSQL で，PostgreSQL のアプリケーションはそのまま動かない。"
+        ],
+        [
+          "B（Aurora）",
+          "◯",
+          "PostgreSQL 互換で，複数の AZ に複製するストレージと高い性能を持つ。"
+        ],
+        [
+          "C（Neptune）",
+          "×",
+          "つながりを扱うグラフ DB で，PostgreSQL とは互換性がない。"
+        ],
+        [
+          "D（DocumentDB）",
+          "×",
+          "MongoDB 互換のドキュメント DB で，PostgreSQL のアプリケーションはそのまま動かない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "MySQL・PostgreSQL 互換＋高い性能・可用性 → Amazon Aurora。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "キーバリューの NoSQL で，PostgreSQL のアプリケーションはそのまま動かない。"
+    ],
+    [
+      "B",
+      "PostgreSQL 互換で，複数の AZ に複製するストレージと高い性能を持つので正しい。"
+    ],
+    [
+      "C",
+      "つながりを扱うグラフ DB で，PostgreSQL とは互換性がない。"
+    ],
+    [
+      "D",
+      "MongoDB 互換のドキュメント DB で，PostgreSQL のアプリケーションはそのまま動かない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html",
+      "https://docs.aws.amazon.com/whitepapers/latest/migrating-databases-to-amazon-aurora/migrating-databases-to-amazon-aurora.html"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "clf-0112",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS Systems Manager Patch Manager は，マネージドノード（Systems Manager で管理するサーバー）へのセキュリティ更新などのパッチの適用を自動化する機能です。適用してよいパッチをパッチベースラインで決め，定期的にまとめて適用でき，どのノードでパッチが足りないかも報告できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS Systems Manager Patch Manager** は，マネージドノード（Systems Manager で管理するサーバー）への **パッチの適用を自動化** します。適用してよいパッチを **パッチベースライン** で決め，定期的にまとめて適用できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Systems Manager Patch Manager）",
+          "◯",
+          "多数のサーバーへのパッチの適用を自動化できるので正しい。"
+        ],
+        [
+          "B（AWS Systems Manager Session Manager）",
+          "×",
+          "SSH を使わずにインスタンスに接続する機能で，パッチの適用を自動化するものではない。"
+        ],
+        [
+          "C（AWS Systems Manager Parameter Store）",
+          "×",
+          "設定の値やパスワードなどを保存する機能で，パッチは適用しない。"
+        ],
+        [
+          "D（Amazon Inspector）",
+          "×",
+          "脆弱性を見つけるサービスで，パッチを適用するものではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「多数のサーバーにパッチを自動で」→ Systems Manager Patch Manager。「脆弱性を見つける」→ Inspector。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "多数のサーバーへのパッチの適用を自動化できるので正しい。"
+    ],
+    [
+      "B",
+      "SSH を使わずにインスタンスに接続する機能で，パッチの適用を自動化するものではない。"
+    ],
+    [
+      "C",
+      "設定の値やパスワードなどを保存する機能で，パッチは適用しない。"
+    ],
+    [
+      "D",
+      "脆弱性を見つけるサービスで，パッチを適用するものではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html",
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html",
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+    ]
+  }
+}

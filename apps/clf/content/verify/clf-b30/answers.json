@@ -1,0 +1,93 @@
+[
+  {
+    "id": "clf-0296",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ベーシックサポートでも Trusted Advisor の主要なセキュリティチェック（core checks）は使える。A の TAM は Enterprise 以上。B の24時間のクラウドサポートエンジニアへの電話は Business Support+ 以上。D の AWS Health API は Business Support+・Enterprise・Unified Operations が必要（https://docs.aws.amazon.com/health/latest/APIReference/Welcome.html）。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0297",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "生成 AI による状況に合わせた回答（Real time and contextual responses through generative AI）と，業務に重要なシステムの停止に30分未満で人が対応するのは Business Support+ の特徴（https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html）。指定の担当者（TAM）は不要なので Enterprise・Unified Operations は過剰で高い。ベーシックには技術サポートがなく条件を満たさない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0298",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Enterprise Support の指定の担当者として継続的な助言をするのは TAM。Trust & Safety は悪用の報告先，re:Post はコミュニティの Q&A，Marketplace の販売者はソフトウェアの販売者。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0299",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "24時間365日のワークロードの監視と，重大なインシデントにインシデント管理エンジニアが5分以内に対応するのはミッションクリティカル向けの AWS Unified Operations（https://aws.amazon.com/premiumsupport/）。Enterprise は最大15分（https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html），Business Support+ は30分未満，ベーシックは技術サポートなし。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0300",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "自分のアカウントに影響するイベント（障害・予定メンテナンス）をプログラムから取るのは AWS Health API。Business Support+ で使える。C の Service health は全体の公開情報で，自社のリソースへの影響ではない・画面。A はリソースの数値，D はベストプラクティスの点検。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0301",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS の資源の悪用（不正アクセス・スパムなど）の報告先は AWS Trust & Safety チーム。他は報告先ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0302",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS re:Post にはナレッジセンター（AWS が書いたよくある質問の記事）とコミュニティの Q&A がある。Artifact はコンプライアンスの報告書，Marketplace はソフトウェアの購入，Trusted Advisor は環境の点検。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0303",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS Prescriptive Guidance のパターンは，手順・構成図・ツール・コードをまとめた検証済みの具体的な実装手順。ホワイトペーパーは考え方，API リファレンスは個々の操作，ナレッジセンターは個別の疑問の解決。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0304",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS 自身の専門家チームが設計から移行の実施までを支援するのは AWS Professional Services。他は点検・状態表示・コミュニティ。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0305",
+    "answer": [
+      "A",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "Trusted Advisor のチェックの区分はコスト最適化・パフォーマンス・セキュリティ・耐障害性・サービスの制限・運用上の優秀性（https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html）。持続可能性は Well-Architected の柱だが Trusted Advisor の区分ではない。料金の見積もりは Pricing Calculator，監査報告書は Artifact。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0151",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "AWS PrivateLink（インターネットを通らずにサービスへ接続）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，プライベートサブネットの EC2 インスタンスから Amazon SQS の API を呼び出したい。セキュリティの方針で，通信がインターネットを通らないようにし，NAT ゲートウェイも使わない。最も適しているものはどれか。",
+  "choices": [
+    "AWS Direct Connect",
+    "インターネットゲートウェイ",
+    "AWS Site-to-Site VPN",
+    "AWS PrivateLink"
+  ],
+  "answerCount": 1
+}

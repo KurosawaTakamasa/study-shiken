@@ -1,0 +1,84 @@
+{
+  "id": "clf-0195",
+  "answer": [
+    "C",
+    "E"
+  ],
+  "explanation": "AWS Lambda と AWS Fargate は，サーバーを用意・管理せずにコードやコンテナを動かせるサーバーレスの実行環境で，OS のパッチ当てなどは AWS が行います。Lightsail・Dedicated Hosts・ECS の EC2 起動タイプでは，サーバーの OS や台数の管理が利用者に残ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS Lambda**（関数を動かす）と **AWS Fargate**（コンテナを動かす）は，**サーバーを意識しない（サーバーレス）** 実行環境です。OS のパッチ当てやサーバーの台数の調整は AWS が受け持ちます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Lightsail）",
+          "×",
+          "仮想サーバーを使うサービスで，OS の管理は利用者に残ります。"
+        ],
+        [
+          "B（Dedicated Hosts）",
+          "×",
+          "物理サーバーを専有する EC2 のしくみで，OS の管理は利用者です。"
+        ],
+        [
+          "C（Lambda）",
+          "◯",
+          "サーバーを管理せずにコードを動かせ，OS も AWS が管理します。"
+        ],
+        [
+          "D（ECS の EC2 起動タイプ）",
+          "×",
+          "コンテナを動かす EC2 の用意・パッチ当て・台数の管理が利用者に残ります。"
+        ],
+        [
+          "E（Fargate）",
+          "◯",
+          "サーバーを管理せずにコンテナを動かせ，パッチ当ても AWS が行います。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「サーバーの管理をしない」「OS のパッチ当てをしない」→ Lambda（関数）・Fargate（コンテナ）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "仮想サーバーを使うサービスで，OS の管理は利用者に残る。"
+    ],
+    [
+      "B",
+      "物理サーバーを専有する EC2 のしくみで，OS の管理は利用者に残る。"
+    ],
+    [
+      "C",
+      "サーバーを管理せずにコードを動かせるサーバーレスのサービスなので正しい。"
+    ],
+    [
+      "D",
+      "コンテナを動かす EC2 インスタンスのパッチ当てや台数の管理が利用者に残る。"
+    ],
+    [
+      "E",
+      "サーバーを管理せずにコンテナを動かせるサーバーレスのサービスなので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html",
+      "https://aws.amazon.com/fargate/faqs/",
+      "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html",
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html"
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "clf-0125",
+  "answer": [
+    "D",
+    "E"
+  ],
+  "explanation": "AWS WAF は，HTTP リクエストを調べて SQL インジェクションなどの Web アプリへの攻撃をブロックします。AWS Shield Advanced は，CloudFront などのリソースを守り，大規模な DDoS 攻撃への備えを強めます。ほかの3つは，見つける・調べるためのサービスで，攻撃を止めるものではありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Web アプリの前で **攻撃を止める** のは，**AWS WAF**（Web アプリへの攻撃）と **AWS Shield Advanced**（大規模な DDoS 攻撃）です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon Inspector）",
+          "×",
+          "脆弱性を見つけるサービスで，攻撃を止めるものではありません。"
+        ],
+        [
+          "B（Amazon Detective）",
+          "×",
+          "検出結果の原因を調べるサービスです。"
+        ],
+        [
+          "C（Amazon Macie）",
+          "×",
+          "S3 の機密データを見つけるサービスです。"
+        ],
+        [
+          "D（AWS WAF）",
+          "◯",
+          "Web アプリへの攻撃をリクエストの段階でブロックします。"
+        ],
+        [
+          "E（AWS Shield Advanced）",
+          "◯",
+          "CloudFront などを守り，大規模な DDoS 攻撃への備えを強めます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "止める → WAF・Shield。見つける → GuardDuty・Inspector・Macie。集める → Security Hub。調べる → Detective。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "脆弱性を見つけるだけで，攻撃は止めない。"
+    ],
+    [
+      "B",
+      "検出結果の原因を調べるサービスである。"
+    ],
+    [
+      "C",
+      "S3 の機密データを見つけるサービスである。"
+    ],
+    [
+      "D",
+      "Web アプリへの攻撃をブロックするので正しい。"
+    ],
+    [
+      "E",
+      "大規模な DDoS 攻撃への備えを強めるので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html",
+      "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary.html"
+    ]
+  }
+}

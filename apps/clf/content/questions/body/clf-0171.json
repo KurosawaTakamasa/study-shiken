@@ -1,0 +1,16 @@
+{
+  "id": "clf-0171",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Elastic Beanstalk（コードを上げるだけで実行環境を用意する）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社の開発チームは，Java の Web アプリケーションを AWS で公開したい。サーバーの用意，ロードバランサー，Auto Scaling の設定は AWS に任せ，チームはコードをアップロードすることに集中したい。最も適したサービスはどれか。",
+  "choices": [
+    "Amazon EC2",
+    "AWS CloudFormation",
+    "AWS Elastic Beanstalk",
+    "AWS CodeBuild"
+  ],
+  "answerCount": 1
+}

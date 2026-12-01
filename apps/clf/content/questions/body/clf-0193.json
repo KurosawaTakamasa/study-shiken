@@ -1,0 +1,16 @@
+{
+  "id": "clf-0193",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "WorkSpaces：仮想デスクトップを社員に用意する",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，在宅勤務の社員に Windows のデスクトップ環境を AWS 上で用意したい。社員ごとに自分専用のデスクトップを持たせ，ハードウェアを買わずに人数の増減に合わせたい。最も適したサービスはどれか。",
+  "choices": [
+    "Amazon Connect",
+    "AWS Client VPN",
+    "Amazon WorkSpaces",
+    "AWS Amplify"
+  ],
+  "answerCount": 1
+}

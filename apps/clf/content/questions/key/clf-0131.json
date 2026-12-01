@@ -1,0 +1,72 @@
+{
+  "id": "clf-0131",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS Secrets Manager は，データベースのパスワードや API キーなどの秘密情報を暗号化して保管するサービスです。自動のローテーションを設定でき，データベースとシークレットの両方のパスワードを定期的に更新できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS Secrets Manager は，データベースのパスワードや API キーなどの秘密情報を暗号化して保管するサービスです。自動のローテーションを設定でき，データベースとシークレットの両方のパスワードを定期的に更新できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Key Management Service (AWS KMS)）",
+          "×",
+          "暗号化の鍵を管理するサービスで，パスワードの保管やローテーションをするものではない。"
+        ],
+        [
+          "B（Amazon Cognito）",
+          "×",
+          "アプリの利用者のサインインを扱うサービスで，DB のパスワードを保管するものではない。"
+        ],
+        [
+          "C（AWS Secrets Manager）",
+          "◯",
+          "パスワードを保管し，自動でローテーションできるので正しい。"
+        ],
+        [
+          "D（AWS Certificate Manager (ACM)）",
+          "×",
+          "SSL/TLS 証明書を扱うサービスで，パスワードを保管するものではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「DB のパスワード」「自動でローテーション」→ AWS Secrets Manager。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "暗号化の鍵を管理するサービスで，パスワードの保管やローテーションをするものではない。"
+    ],
+    [
+      "B",
+      "アプリの利用者のサインインを扱うサービスで，DB のパスワードを保管するものではない。"
+    ],
+    [
+      "C",
+      "パスワードを保管し，自動でローテーションできるので正しい。"
+    ],
+    [
+      "D",
+      "SSL/TLS 証明書を扱うサービスで，パスワードを保管するものではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html",
+      "https://aws.amazon.com/secrets-manager/faqs/"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0103",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "AWS Directory Service（AWS 上の Microsoft Active Directory）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，Active Directory の認証を前提にした Windows のアプリケーションを EC2 に移したい。ドメインコントローラーの運用の手間を最小にして，AWS 上で Active Directory を使いたい。最も適したサービスはどれか。",
+  "choices": [
+    "Amazon Cognito",
+    "AWS IAM Identity Center",
+    "AWS Organizations",
+    "AWS Directory Service"
+  ],
+  "answerCount": 1
+}

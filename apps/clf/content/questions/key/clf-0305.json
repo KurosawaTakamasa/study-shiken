@@ -1,0 +1,82 @@
+{
+  "id": "clf-0305",
+  "answer": [
+    "A",
+    "E"
+  ],
+  "explanation": "Trusted Advisor は，コスト最適化・パフォーマンス・セキュリティ・耐障害性・サービスの上限・運用上の優秀性の区分でベストプラクティスとの差を点検し，対応を推奨します。持続可能性は Well-Architected フレームワークの柱で，Trusted Advisor の区分ではありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Trusted Advisor は，コスト最適化・パフォーマンス・セキュリティ・耐障害性・サービスの上限・運用上の優秀性の区分でベストプラクティスとの差を点検し，対応を推奨します。持続可能性は Well-Architected フレームワークの柱で，Trusted Advisor の区分ではありません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（コスト最適化）",
+          "◯",
+          "使われていないリソースなど，費用を減らせる点を示す区分である。"
+        ],
+        [
+          "B（持続可能性）",
+          "×",
+          "持続可能性は Well-Architected の柱で，Trusted Advisor のチェックの区分ではない。"
+        ],
+        [
+          "C（料金の見積もり）",
+          "×",
+          "料金の見積もりは AWS Pricing Calculator の役割である。"
+        ],
+        [
+          "D（監査報告書の提供）",
+          "×",
+          "監査報告書の入手は AWS Artifact の役割である。"
+        ],
+        [
+          "E（セキュリティ）",
+          "◯",
+          "セキュリティの設定の問題を示す区分である。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Trusted Advisor の区分 → コスト最適化・パフォーマンス・セキュリティ・耐障害性・サービスの上限・運用上の優秀性。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "使われていないリソースなど，費用を減らせる点を示す区分である。"
+    ],
+    [
+      "B",
+      "持続可能性は Well-Architected の柱で，Trusted Advisor のチェックの区分ではない。"
+    ],
+    [
+      "C",
+      "料金の見積もりは AWS Pricing Calculator の役割である。"
+    ],
+    [
+      "D",
+      "監査報告書の入手は AWS Artifact の役割である。"
+    ],
+    [
+      "E",
+      "セキュリティの設定の問題を示す区分である。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html",
+      "https://aws.amazon.com/premiumsupport/technology/trusted-advisor/"
+    ]
+  }
+}

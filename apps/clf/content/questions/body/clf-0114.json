@@ -1,0 +1,16 @@
+{
+  "id": "clf-0114",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "IAM のアクセスアドバイザーと認証情報レポート",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社のセキュリティ担当者は，最小権限の原則に沿うため，IAM ロールに与えた権限のうち，長く使われていない AWS のサービスへの権限を見つけて削除したい。最も適したものはどれか。",
+  "choices": [
+    "IAM の認証情報レポート",
+    "IAM のアクセスアドバイザー",
+    "IAM ポリシーシミュレーター",
+    "AWS Artifact"
+  ],
+  "answerCount": 1
+}

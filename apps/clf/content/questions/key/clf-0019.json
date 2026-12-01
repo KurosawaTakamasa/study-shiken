@@ -1,0 +1,73 @@
+{
+  "id": "clf-0019",
+  "answer": [
+    "C"
+  ],
+  "explanation": "信頼性の柱の設計原則の1つに「障害から自動で復旧する」があり，監視の値がしきい値を超えたときに自動で復旧の処理を動かすことを勧めています。Amazon EC2 Auto Scaling はヘルスチェックで異常と判断したインスタンスを新しいインスタンスに置き換え，台数を保ちます。Elastic Load Balancing は異常なインスタンスへの通信を止めますが，インスタンスを置き換えることはしません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "設計原則「**障害から自動で復旧する**」では，監視の結果に応じて自動で復旧の処理を動かします。**Amazon EC2 Auto Scaling** は，ヘルスチェックで異常と判断したインスタンスを **自動で新しいインスタンスに置き換え**，台数を保ちます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ELB で正常なものだけに送る）",
+          "×",
+          "異常なインスタンスへの通信は止めるが，新しいインスタンスに置き換えて台数を保つことはしない。"
+        ],
+        [
+          "B（CloudWatch で検知して通知）",
+          "×",
+          "障害には早く気づけるが，置き換えは担当者の対応を待つことになる。"
+        ],
+        [
+          "C（Amazon EC2 Auto Scaling で自動置換）",
+          "◯",
+          "ヘルスチェックで異常なインスタンスを自動で置き換え，台数を保つので要件に合う。"
+        ],
+        [
+          "D（EBS スナップショットを毎日取得）",
+          "×",
+          "データの復元には使えるが，障害が起きたインスタンスを自動で置き換えるしくみではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「担当者を待たずに置き換え，台数を保つ」→ 自動で復旧する。EC2 なら Amazon EC2 Auto Scaling のヘルスチェック。ELB は通信先を正常なものにしぼるだけ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "異常なインスタンスへの通信は止めるが，新しいインスタンスに置き換えて台数を保つことはしない。"
+    ],
+    [
+      "B",
+      "障害には早く気づけるが，置き換えは担当者の対応を待つことになる。"
+    ],
+    [
+      "C",
+      "ヘルスチェックで異常なインスタンスを自動で置き換え，台数を保つので要件に合う。"
+    ],
+    [
+      "D",
+      "データの復元には使えるが，障害が起きたインスタンスを自動で置き換えるしくみではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html",
+      "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html",
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "clf-0066",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Well-Architected のレンズは，フレームワークの指針を特定の業種や技術の分野に広げたものです。Well-Architected Tool の Lens Catalog には，Serverless Applications などの AWS 公式のレンズがあり，追加の作業なしでレビューに使えます。Trusted Advisor・Config・Artifact は，技術に特化した設計のレビューの指針ではありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Well-Architected の **レンズ** は，フレームワークの指針を **特定の業種や技術** に広げたものです。Well-Architected Tool の **Lens Catalog** から，Serverless Applications・Machine Learning・Financial Services Industry などのレンズを選んでレビューに使えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Trusted Advisor のチェック）",
+          "×",
+          "今のアカウントの設定を自動でチェックするもので，設計のレビューの指針ではありません。"
+        ],
+        [
+          "B（Config のマネージドルール）",
+          "×",
+          "リソースの設定がルールに合っているかを評価するもので，技術ごとの設計の指針ではありません。"
+        ],
+        [
+          "C（Artifact のレポート）",
+          "×",
+          "AWS のコンプライアンスの報告書を入手するサービスです。"
+        ],
+        [
+          "D（Lens Catalog のレンズ）",
+          "◯",
+          "サーバーレスなど，技術に特化したベストプラクティスでレビューできます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「業種・技術に特化した Well-Architected の指針」→ レンズ（Lens Catalog）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "アカウントの設定を自動でチェックするもので，技術ごとの設計の指針ではない。"
+    ],
+    [
+      "B",
+      "リソースの設定がルールに合うかを評価するもので，設計のレビューの指針ではない。"
+    ],
+    [
+      "C",
+      "AWS のコンプライアンスの報告書を入手するサービスである。"
+    ],
+    [
+      "D",
+      "サーバーレスなど技術に特化したベストプラクティスでレビューできるので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/wellarchitected/latest/userguide/lens-catalog.html",
+      "https://docs.aws.amazon.com/wellarchitected/"
+    ]
+  }
+}

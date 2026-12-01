@@ -1,0 +1,16 @@
+{
+  "id": "clf-0229",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "S3 のライフサイクル設定：古いデータを自動で移す・消す",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，S3 のオブジェクトを作成から90日後に S3 Glacier Flexible Retrieval へ移し，5年後に削除したい。手作業やプログラムを作らずに実現する方法として最も適したものはどれか。",
+  "choices": [
+    "S3 バケットでバージョニングを有効にする",
+    "S3 ライフサイクル設定のルールを作る",
+    "S3 Intelligent-Tiering にデータを置く",
+    "S3 のクロスリージョンレプリケーションを設定する"
+  ],
+  "answerCount": 1
+}

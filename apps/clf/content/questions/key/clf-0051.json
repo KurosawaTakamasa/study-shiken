@@ -1,0 +1,71 @@
+{
+  "id": "clf-0051",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS Application Migration Service は，物理・仮想・ほかのクラウドのサーバーを，ブロックレベルで継続的に複製して AWS 上で起動できるようにするサービスです。複製し続けるので，切り替えの停止時間を短くできます。なお，AWS の今の文書では AWS Transform MGN という名前でも書かれています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "サーバーを **そのまま（リホストで）AWS へ移す** ときに使うのは **AWS Application Migration Service** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS DataSync）",
+          "×",
+          "ファイルやオブジェクトのデータを転送するサービスで，サーバーそのものは移さません。"
+        ],
+        [
+          "B（AWS Application Migration Service）",
+          "◯",
+          "サーバーを継続的に複製して EC2 で起動できるので正しいです。"
+        ],
+        [
+          "C（AWS Database Migration Service）",
+          "×",
+          "データベースのデータを移すサービスで，サーバー全体は移さません。"
+        ],
+        [
+          "D（AWS Elastic Beanstalk）",
+          "×",
+          "アプリケーションをデプロイして動かす環境を作るサービスで，移行用ではません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「サーバーをそのまま EC2 へ」「停止時間を短く」→ Application Migration Service。DB のデータ → DMS。ファイル → DataSync。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ファイルやオブジェクトのデータを転送するサービスで，サーバーそのものは移さない。"
+    ],
+    [
+      "B",
+      "サーバーを継続的に複製して EC2 で起動できるので正しい。"
+    ],
+    [
+      "C",
+      "データベースのデータを移すサービスで，サーバー全体は移さない。"
+    ],
+    [
+      "D",
+      "アプリケーションをデプロイして動かす環境を作るサービスで，移行用ではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html"
+    ]
+  }
+}

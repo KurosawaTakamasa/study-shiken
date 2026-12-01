@@ -1,0 +1,73 @@
+{
+  "id": "clf-0161",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS Trusted Advisor は，AWS の環境を調べ，費用の節約・可用性や性能の向上・セキュリティの穴をふさぐ機会があるときに推奨を出すサービスです。Amazon Inspector は EC2 や Lambda などのソフトウェアの脆弱性を調べるもので，費用などアカウント全体の観点は扱いません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**アカウント全体をベストプラクティスに照らして推奨を出す** のは **AWS Trusted Advisor** です。Amazon Inspector は **ソフトウェアの脆弱性** を調べます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Trusted Advisor）",
+          "◯",
+          "費用・セキュリティ・耐障害性などの観点でアカウントを調べ，推奨を出します。"
+        ],
+        [
+          "B（Amazon Inspector）",
+          "×",
+          "ソフトウェアの脆弱性を調べるもので，費用の観点は扱いません。"
+        ],
+        [
+          "C（Amazon GuardDuty）",
+          "×",
+          "不審な活動を検知するサービスで，改善の推奨を出すものではありません。"
+        ],
+        [
+          "D（AWS CloudTrail）",
+          "×",
+          "API の呼び出しを記録するサービスです。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「ベストプラクティスの自動チェック・費用の節約の推奨」→ Trusted Advisor。「CVE などの脆弱性」→ Inspector。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "アカウント全体をベストプラクティスに照らして推奨を出すので正しい。"
+    ],
+    [
+      "B",
+      "ソフトウェアの脆弱性を調べるもので，費用などの観点は扱わない。"
+    ],
+    [
+      "C",
+      "不審な活動を検知するサービスである。"
+    ],
+    [
+      "D",
+      "API の呼び出しを記録するサービスである。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+      "https://docs.aws.amazon.com/awssupport/latest/user/security-checks.html",
+      "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0290",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "コスト配分タグ（部門ごとの集計）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社では，複数の部門が同じ AWS アカウントでリソースを使っている。部門ごとの費用を AWS Cost Explorer で分けて集計できるようにしたい。必要な作業はどれか。",
+  "choices": [
+    "部門ごとに IAM グループを作成して分ける。",
+    "リソースにタグを付け，コスト配分タグとして有効にする。",
+    "部門ごとに AWS Budgets で予算を作成する。",
+    "部門ごとに AWS Pricing Calculator で見積もる。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,73 @@
+{
+  "id": "clf-0151",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Amazon SQS には，VPC の中に「インターフェイス VPC エンドポイント」を作って接続します。インターフェイス VPC エンドポイントは AWS PrivateLink のしくみで動くもので，VPC の中のリソースがプライベート IP アドレスで AWS のサービスに接続できます。インターネットゲートウェイ，NAT デバイス，VPN 接続は要りません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Amazon SQS には，VPC の中に **インターフェイス VPC エンドポイント** を作って接続します。これは **AWS PrivateLink** のしくみで動くもので，AWS のサービスに **VPC の中にあるかのように** プライベート IP アドレスで接続できます。インターネットゲートウェイも NAT デバイスも要りません。選択肢の「AWS PrivateLink」は，このしくみ全体を指しています。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Direct Connect）",
+          "×",
+          "オンプレミスと AWS を専用線でつなぐもので，VPC からサービスへの接続ではない。"
+        ],
+        [
+          "B（インターネットゲートウェイ）",
+          "×",
+          "通信がインターネットを通るので，方針に合わない。"
+        ],
+        [
+          "C（AWS Site-to-Site…）",
+          "×",
+          "オンプレミスと VPC を暗号化した通信でつなぐもので，この目的ではない。"
+        ],
+        [
+          "D（AWS PrivateLink）",
+          "◯",
+          "インターフェイス VPC エンドポイント（AWS PrivateLink）で，インターネットを通らずにプライベート IP で SQS に接続できるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "インターネットを通らずに AWS のサービスへ・NAT なし → インターフェイス VPC エンドポイント（AWS PrivateLink のしくみ）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "オンプレミスと AWS を専用線でつなぐもので，VPC からサービスへの接続ではない。"
+    ],
+    [
+      "B",
+      "通信がインターネットを通るので，方針に合わない。"
+    ],
+    [
+      "C",
+      "オンプレミスと VPC を暗号化した通信でつなぐもので，この目的ではない。"
+    ],
+    [
+      "D",
+      "インターフェイス VPC エンドポイント（AWS PrivateLink）で，インターネットを通らずにプライベート IP で SQS に接続できるので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
+      "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html",
+      "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-internetwork-traffic-privacy.html"
+    ]
+  }
+}

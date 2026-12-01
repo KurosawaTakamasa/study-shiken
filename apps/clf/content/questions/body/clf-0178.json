@@ -1,0 +1,16 @@
+{
+  "id": "clf-0178",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "エッジロケーション（CloudFront のキャッシュの拠点）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，Amazon CloudFront で Web サイトの画像を配信している。利用者の近くでコンテンツのコピーをキャッシュし，配信の遅延を小さくする AWS の拠点はどれか。",
+  "choices": [
+    "エッジロケーション",
+    "アベイラビリティーゾーン",
+    "AWS Outposts",
+    "AWS Local Zones"
+  ],
+  "answerCount": 1
+}

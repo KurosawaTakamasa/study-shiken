@@ -1,0 +1,93 @@
+[
+  {
+    "id": "clf-0246",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "「S3 のデータを読み込まずにそのまま標準 SQL」「サーバーの用意や管理はしない」はサーバーレスの対話型クエリの Athena（B）。A の RDS はデータを読み込む必要がありインスタンスも残る。C はストリーミングの取り込み。D は可視化（BI）で、SQL で S3 を直接調べるサービスではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0247",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "数十 TB の過去データを集めて BI から複雑な集計クエリを高速に、はデータウェアハウスの Redshift（C）。A は NoSQL のキーバリュー型で複雑な集計向きではない。B はインメモリのキャッシュ。D はストリーミングの取り込み。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0248",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Hadoop・Spark をマネージドなクラスターで動かすのは EMR（A）。B はデータウェアハウス、C は BI、D はストリーミングの取り込みで、Hadoop・Spark の実行環境ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0249",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "クローラーで列名・型を調べて Data Catalog に登録し、サーバーレスの ETL ジョブも実行できるのは Glue（D）。A の Athena はクエリで、カタログは Glue のものを使う側。B の EMR はクラスターの管理が残り、カタログの自動登録が主目的ではない。C は可視化。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0250",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "多数の利用者からのクリックストリームを絶え間なく受け取り、リアルタイムに処理するアプリへ渡すのは Kinesis Data Streams（B）。A は S3 への SQL、C はデータウェアハウス、D は可視化で、取り込みのサービスではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0251",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "グラフやダッシュボードをブラウザで見せる、BI サーバーを管理しない、はマネージドの BI の Quick Sight（A）。B はクエリ、C は ETL・カタログ、D はストリーミングの取り込みで、ダッシュボードは作れない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0252",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ログを単語で全文検索し、ログ分析・アプリの監視にも使い、検索エンジンのクラスター運用を任せる、は OpenSearch Service（C）。A はデータウェアハウスで全文検索向きではない。B は取り込みだけ。D は ETL。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0253",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "形式の違うデータを加工せずにそのまま一元的に集め、あとから分析する保存場所はデータレイク（D）。A のデータウェアハウスは整えた（スキーマを決めた）データを入れる分析用 DB。B は読み取りを分散する DB の複製。C はコンテンツの配信の仕組み。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0254",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "注文を1件ずつ記録する（OLTP）のはリレーショナル DB の RDS、過去数年分の集計（OLAP）はデータウェアハウスの Redshift なので D。A は役割が逆。C の ElastiCache はキャッシュで注文の記録の正本には向かない。B の ElastiCache は集計の分析向きではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0255",
+    "answer": [
+      "D",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "サーバーレスで CSV を分析しやすい形式に変換するのは Glue の ETL（D）、変換後の S3 のデータを SQL で集計するのはサーバーレスの Athena（E）。A の EC2 はサーバーの管理が残る。C の RDS はインスタンスの管理とデータの読み込みが要る。B はキャッシュ。",
+    "concerns": []
+  }
+]

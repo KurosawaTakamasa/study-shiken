@@ -1,0 +1,71 @@
+{
+  "id": "clf-0102",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon Cognito は，Web やモバイルのアプリのための ID の基盤です。ユーザープールを使うと，アプリの利用者のサインアップとサインインを，認証サーバーを自分で作らずに用意できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Amazon Cognito は，Web やモバイルのアプリのための ID の基盤です。ユーザープールを使うと，アプリの利用者のサインアップとサインインを，認証サーバーを自分で作らずに用意できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon Cognito）",
+          "◯",
+          "アプリの利用者のサインアップとサインインを用意できるので正しい。"
+        ],
+        [
+          "B（AWS IAM Identity Center）",
+          "×",
+          "社員が AWS アカウントや業務アプリに入るためのサービスで，一般の利用者向けではない。"
+        ],
+        [
+          "C（AWS Directory Service）",
+          "×",
+          "AWS 上で Microsoft Active Directory を使うためのサービスである。"
+        ],
+        [
+          "D（AWS Identity and Access Management（IAM））",
+          "×",
+          "AWS を操作する人や処理の権限を管理するもので，アプリの利用者の登録には使わない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「アプリの利用者」「サインアップ」→ Cognito。「社員」「複数のアカウント」→ IAM Identity Center。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "アプリの利用者のサインアップとサインインを用意できるので正しい。"
+    ],
+    [
+      "B",
+      "社員が AWS アカウントや業務アプリに入るためのサービスで，一般の利用者向けではない。"
+    ],
+    [
+      "C",
+      "AWS 上で Microsoft Active Directory を使うためのサービスである。"
+    ],
+    [
+      "D",
+      "AWS を操作する人や処理の権限を管理するもので，アプリの利用者の登録には使わない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0108",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "CloudWatch Logs（ログの集約）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，複数の EC2 インスタンスで動くアプリケーションのログを，サーバーごとにログインせずに1か所に集めて検索したい。最も適したものはどれか。",
+  "choices": [
+    "Amazon CloudWatch Logs",
+    "AWS CloudTrail",
+    "AWS X-Ray",
+    "AWS Config"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0127",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "AWS CloudHSM：単一テナントの専用 HSM で鍵を管理",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，規制への対応のため，暗号化の鍵をほかの利用者と共有しない専用（シングルテナント）のハードウェアセキュリティモジュール（HSM）で保管し，鍵を自社で完全に管理する必要がある。最も適したサービスはどれか。",
+  "choices": [
+    "AWS Key Management Service (AWS KMS)",
+    "AWS Secrets Manager",
+    "AWS CloudHSM",
+    "AWS Certificate Manager (ACM)"
+  ],
+  "answerCount": 1
+}

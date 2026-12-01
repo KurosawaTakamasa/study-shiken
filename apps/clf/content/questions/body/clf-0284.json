@@ -1,0 +1,16 @@
+{
+  "id": "clf-0284",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "AWS パートナー（サービスパートナー・ISV）：設計や移行を任せる",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，オンプレミスのシステムを AWS へ移行したいが，社内に AWS の設計の経験を持つ人がいない。設計から移行までを任せられる外部の専門の会社を探す方法として最も適切なものはどれか。",
+  "choices": [
+    "AWS Marketplace で移行用の AMI を購入する。",
+    "AWS re:Post に質問を投稿して回答を待つ。",
+    "AWS Trusted Advisor のチェックを有効にする。",
+    "AWS パートナーから移行が得意なサービスパートナーを探す。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0024",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "AWS Well-Architected Tool の役割",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，自社のワークロードが AWS のベストプラクティスに沿っているかを，柱ごとの質問に答えながら点検し，リスクと改善の計画をまとめたい。この目的に最も適したサービスはどれか。",
+  "choices": [
+    "AWS Trusted Advisor",
+    "AWS Well-Architected Tool",
+    "AWS Config",
+    "AWS Artifact"
+  ],
+  "answerCount": 1
+}

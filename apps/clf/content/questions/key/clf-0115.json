@@ -1,0 +1,82 @@
+{
+  "id": "clf-0115",
+  "answer": [
+    "B",
+    "C"
+  ],
+  "explanation": "だれがどの API を呼び出したかの記録は AWS CloudTrail で，リソースの設定が過去にどうなっていたかの履歴は AWS Config で得られます。2つを合わせると，どの操作で設定がどう変わったかを追えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "操作の記録は **AWS CloudTrail**，設定の履歴は **AWS Config** で得られます。2つを合わせると，**どの操作** で **設定がどう変わったか** を追えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon GuardDuty）",
+          "×",
+          "脅威を検出して結果を示すサービスで，操作の記録や設定の履歴を集めるものではない。"
+        ],
+        [
+          "B（AWS CloudTrail）",
+          "◯",
+          "だれがどの API を呼び出したかを記録するので正しい。"
+        ],
+        [
+          "C（AWS Config）",
+          "◯",
+          "リソースの設定が過去にどうなっていたかの履歴を記録するので正しい。"
+        ],
+        [
+          "D（AWS Trusted Advisor）",
+          "×",
+          "ベストプラクティスに沿っているかを確かめるもので，記録や履歴は集めない。"
+        ],
+        [
+          "E（Amazon Inspector）",
+          "×",
+          "脆弱性を見つけるサービスで，操作の記録や設定の履歴は集めない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "調査の2つの記録：操作（API）→ CloudTrail，設定の履歴 → Config。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "脅威を検出して結果を示すサービスで，操作の記録や設定の履歴を集めるものではない。"
+    ],
+    [
+      "B",
+      "だれがどの API を呼び出したかを記録するので正しい。"
+    ],
+    [
+      "C",
+      "リソースの設定が過去にどうなっていたかの履歴を記録するので正しい。"
+    ],
+    [
+      "D",
+      "ベストプラクティスに沿っているかを確かめるもので，記録や履歴は集めない。"
+    ],
+    [
+      "E",
+      "脆弱性を見つけるサービスで，操作の記録や設定の履歴は集めない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+      "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+    ]
+  }
+}

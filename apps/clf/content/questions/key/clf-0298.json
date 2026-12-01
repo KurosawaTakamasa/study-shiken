@@ -1,0 +1,73 @@
+{
+  "id": "clf-0298",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Enterprise Support では，指定のテクニカルアカウントマネージャー（TAM）が付きます。TAM は AI による分析と人の判断を組み合わせ，耐障害性・コスト・効率・セキュリティについて戦略的な助言をします。Business Support+ には TAM は付きません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Enterprise Support では，指定のテクニカルアカウントマネージャー（TAM）が付きます。TAM は AI による分析と人の判断を組み合わせ，耐障害性・コスト・効率・セキュリティについて戦略的な助言をします。Business Support+ には TAM は付きません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（テクニカルアカウントマネージャー（TAM））",
+          "◯",
+          "Enterprise Support で指定され，耐障害性・コスト・セキュリティについて継続して助言する。"
+        ],
+        [
+          "B（AWS Trust & Safety チーム）",
+          "×",
+          "Trust & Safety は AWS の資源の悪用の報告を受け付けるチームで，助言の担当ではない。"
+        ],
+        [
+          "C（AWS re:Post のコミュニティ）",
+          "×",
+          "re:Post は質問と回答のコミュニティで，会社ごとに指定された担当者ではない。"
+        ],
+        [
+          "D（AWS Marketplace の販売者）",
+          "×",
+          "Marketplace の販売者はソフトウェアなどを提供する事業者で，サポートの担当ではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "指定の担当者・継続した助言 → TAM（Enterprise Support 以上）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Enterprise Support で指定され，耐障害性・コスト・セキュリティについて継続して助言する。"
+    ],
+    [
+      "B",
+      "Trust & Safety は AWS の資源の悪用の報告を受け付けるチームで，助言の担当ではない。"
+    ],
+    [
+      "C",
+      "re:Post は質問と回答のコミュニティで，会社ごとに指定された担当者ではない。"
+    ],
+    [
+      "D",
+      "Marketplace の販売者はソフトウェアなどを提供する事業者で，サポートの担当ではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html",
+      "https://aws.amazon.com/premiumsupport/",
+      "https://repost.aws/knowledge-center/report-aws-abuse"
+    ]
+  }
+}

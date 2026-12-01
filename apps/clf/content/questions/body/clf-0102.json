@@ -1,0 +1,16 @@
+{
+  "id": "clf-0102",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "Amazon Cognito（Web・モバイルアプリの利用者のサインアップとサインイン）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，一般の利用者向けのスマートフォンアプリを作っている。利用者が自分でサインアップしてサインインできるしくみを，自前で認証サーバーを作らずに用意したい。最も適したサービスはどれか。",
+  "choices": [
+    "Amazon Cognito",
+    "AWS IAM Identity Center",
+    "AWS Directory Service",
+    "AWS Identity and Access Management（IAM）"
+  ],
+  "answerCount": 1
+}

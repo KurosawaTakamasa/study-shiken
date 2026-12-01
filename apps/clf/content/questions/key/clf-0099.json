@@ -1,0 +1,71 @@
+{
+  "id": "clf-0099",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS Control Tower は，ベストプラクティスに沿ったマルチアカウント環境（ランディングゾーン）を自動で作り，コントロール（ガードレール）で統制し続けるサービスです。裏側で Organizations・Service Catalog・IAM Identity Center などを組み合わせて設定してくれます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS Control Tower は，ベストプラクティスに沿ったマルチアカウント環境（ランディングゾーン）を自動で作り，コントロール（ガードレール）で統制し続けるサービスです。裏側で Organizations・Service Catalog・IAM Identity Center などを組み合わせて設定してくれます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Service Catalog）",
+          "×",
+          "承認済みの構成を利用者に配るサービスで，ランディングゾーンは作らない。"
+        ],
+        [
+          "B（AWS Trusted Advisor）",
+          "×",
+          "ベストプラクティスに合っているかを点検して勧めるサービスで，環境は作らない。"
+        ],
+        [
+          "C（AWS Organizations）",
+          "×",
+          "アカウントをまとめる土台だが，ランディングゾーンを自動では作らない。"
+        ],
+        [
+          "D（AWS Control Tower）",
+          "◯",
+          "ランディングゾーンを自動で作りガードレールで統制するので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「ランディングゾーン」「ガードレール」「マルチアカウント環境を自動で」→ AWS Control Tower。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "承認済みの構成を利用者に配るサービスで，ランディングゾーンは作らない。"
+    ],
+    [
+      "B",
+      "ベストプラクティスに合っているかを点検して勧めるサービスで，環境は作らない。"
+    ],
+    [
+      "C",
+      "アカウントをまとめる土台だが，ランディングゾーンを自動では作らない。"
+    ],
+    [
+      "D",
+      "ランディングゾーンを自動で作りガードレールで統制するので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "clf-0103",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS Directory Service の AWS Managed Microsoft AD は，Microsoft Active Directory をマネージドサービスとして動かします。AWS が2つのアベイラビリティーゾーンにドメインコントローラーを置き，監視・復旧・更新を行うため，運用の手間を小さくできます。EC2 のインスタンスをドメインに参加させることもできます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS Directory Service の AWS Managed Microsoft AD は，Microsoft Active Directory をマネージドサービスとして動かします。AWS が2つのアベイラビリティーゾーンにドメインコントローラーを置き，監視・復旧・更新を行うため，運用の手間を小さくできます。EC2 のインスタンスをドメインに参加させることもできます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon Cognito）",
+          "×",
+          "Web やモバイルのアプリの利用者を扱うサービスで，Active Directory そのものは用意しない。"
+        ],
+        [
+          "B（AWS IAM Identity Center）",
+          "×",
+          "複数のアカウントへのシングルサインオンのサービスで，Active Directory のドメインは作らない。"
+        ],
+        [
+          "C（AWS Organizations）",
+          "×",
+          "アカウントをまとめて管理するサービスである。"
+        ],
+        [
+          "D（AWS Directory Service）",
+          "◯",
+          "AWS 上でマネージドの Active Directory を使えるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「Active Directory」「ドメインコントローラー」→ AWS Directory Service（AWS Managed Microsoft AD）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Web やモバイルのアプリの利用者を扱うサービスで，Active Directory そのものは用意しない。"
+    ],
+    [
+      "B",
+      "複数のアカウントへのシングルサインオンのサービスで，Active Directory のドメインは作らない。"
+    ],
+    [
+      "C",
+      "アカウントをまとめて管理するサービスである。"
+    ],
+    [
+      "D",
+      "AWS 上でマネージドの Active Directory を使えるので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_microsoft_ad.html"
+    ]
+  }
+}

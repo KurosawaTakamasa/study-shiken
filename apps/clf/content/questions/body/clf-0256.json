@@ -1,0 +1,16 @@
+{
+  "id": "clf-0256",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "SageMaker AI：機械学習のモデルを作る・学習させる・デプロイする",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社のデータサイエンティストは，自社のデータを使って独自の機械学習モデルを作り，学習させ，本番環境にデプロイしたい。サーバーを自分で管理せずに，この一連の作業を行えるサービスはどれか。",
+  "choices": [
+    "Amazon Rekognition",
+    "Amazon SageMaker AI",
+    "Amazon Comprehend",
+    "Amazon Lex"
+  ],
+  "answerCount": 1
+}

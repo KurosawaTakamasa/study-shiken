@@ -1,0 +1,16 @@
+{
+  "id": "clf-0184",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Amazon CloudFront（コンテンツを世界に低レイテンシーで配信）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，Amazon S3 に置いた画像や動画などの静的なコンテンツを，世界中の利用者に低レイテンシーで配信したい。最も適したサービスはどれか。",
+  "choices": [
+    "Amazon Route 53",
+    "Amazon CloudFront",
+    "AWS Direct Connect",
+    "AWS Outposts"
+  ],
+  "answerCount": 1
+}

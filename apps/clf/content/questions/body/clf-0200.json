@@ -1,0 +1,16 @@
+{
+  "id": "clf-0200",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "AWS Fargate（サーバーを管理しないコンテナの起動タイプ）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，Amazon ECS でコンテナを動かしている。コンテナを載せる EC2 インスタンスの種類の選定やパッチ適用，台数の調整をやめ，運用の手間を最小にしたい。最も適したものはどれか。",
+  "choices": [
+    "AWS Fargate",
+    "Amazon EC2 Auto Scaling",
+    "Amazon EC2 スポットインスタンス",
+    "Amazon EC2 Dedicated Hosts"
+  ],
+  "answerCount": 1
+}

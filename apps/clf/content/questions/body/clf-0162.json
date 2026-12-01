@@ -1,0 +1,16 @@
+{
+  "id": "clf-0162",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "CloudWatch と CloudTrail の違い（操作の記録）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社で，セキュリティグループの設定が知らないうちに変えられていた。いつ，どの IAM ユーザーがこの変更の API を呼び出したかを調べたい。この調査に最も適したサービスはどれか。",
+  "choices": [
+    "Amazon CloudWatch",
+    "AWS CloudTrail",
+    "AWS Trusted Advisor",
+    "Amazon Inspector"
+  ],
+  "answerCount": 1
+}

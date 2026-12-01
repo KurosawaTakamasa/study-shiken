@@ -1,0 +1,16 @@
+{
+  "id": "clf-0271",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "Dedicated Hosts（物理サーバーへの配置の指定とライセンス）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，サーバー単位で数えるソフトウェアのライセンスを AWS に持ち込みたい。ライセンスの条件のため，インスタンスを置く物理サーバーを自分で指定し，停止して起動し直しても同じサーバーで動かしたい。最も適したものはどれか。",
+  "choices": [
+    "Amazon EC2 Dedicated Instances",
+    "オンデマンドキャパシティ予約",
+    "スポットインスタンス",
+    "Amazon EC2 Dedicated Hosts"
+  ],
+  "answerCount": 1
+}

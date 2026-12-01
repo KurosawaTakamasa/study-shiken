@@ -1,0 +1,16 @@
+{
+  "id": "clf-0034",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "自動化の利点（IaC で同じ環境を再現）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，開発・検証・本番の環境をコンソールの手作業で作っており，環境ごとの設定の違いが障害の原因になった。同じ構成の環境を誤りなく繰り返し作りたい。最も適したものはどれか。",
+  "choices": [
+    "AWS CloudTrail で手作業の操作を記録する",
+    "AWS Config で設定の変化を記録して調べる",
+    "AWS CloudFormation のテンプレートで構成を定義する",
+    "AWS Trusted Advisor で推奨事項を確認する"
+  ],
+  "answerCount": 1
+}

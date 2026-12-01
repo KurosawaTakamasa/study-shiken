@@ -1,0 +1,16 @@
+{
+  "id": "clf-0224",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "AWS Transit Gateway（多数の VPC とオンプレミスを中央でつなぐ）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，数十個の VPC とオンプレミスのネットワークを互いにつないでいる。VPC ピアリング接続の数が増えて管理が難しくなったため，中央の1か所で接続をまとめたい。最も適しているサービスはどれか。",
+  "choices": [
+    "VPC ピアリング接続",
+    "NAT ゲートウェイ",
+    "AWS Client VPN",
+    "AWS Transit Gateway"
+  ],
+  "answerCount": 1
+}

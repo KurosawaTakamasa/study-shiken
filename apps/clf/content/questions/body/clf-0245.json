@@ -1,0 +1,17 @@
+{
+  "id": "clf-0245",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "AWS Backup で一元管理できるリソース",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，AWS Backup のバックアップ計画を使い，複数のサービスのバックアップを1か所で一元管理したい。AWS Backup でバックアップできるリソースはどれか。（2つ選択）",
+  "choices": [
+    "Amazon EBS ボリューム",
+    "IAM ユーザーとポリシー",
+    "Amazon RDS の DB インスタンス",
+    "Amazon CloudWatch のアラーム",
+    "VPC のセキュリティグループ"
+  ],
+  "answerCount": 2
+}

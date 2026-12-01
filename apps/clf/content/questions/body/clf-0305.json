@@ -1,0 +1,17 @@
+{
+  "id": "clf-0305",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "Trusted Advisor のチェックの区分",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，AWS Trusted Advisor で自社の環境を点検しようとしている。Trusted Advisor のチェックの区分に含まれるものはどれか。（2つ選択）",
+  "choices": [
+    "コスト最適化",
+    "持続可能性",
+    "料金の見積もり",
+    "監査報告書の提供",
+    "セキュリティ"
+  ],
+  "answerCount": 2
+}

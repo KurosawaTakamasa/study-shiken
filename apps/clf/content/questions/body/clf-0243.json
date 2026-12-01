@@ -1,0 +1,16 @@
+{
+  "id": "clf-0243",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "IoT Core（多数の機器を安全にクラウドにつなぐ）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，工場にある数千台のセンサー機器を，証明書で認証したうえで MQTT でクラウドにつなぎ，送られてくるデータを AWS のサービスで使いたい。最も適したサービスはどれか。",
+  "choices": [
+    "AWS Direct Connect",
+    "Amazon Kinesis Data Streams",
+    "Amazon API Gateway",
+    "AWS IoT Core"
+  ],
+  "answerCount": 1
+}

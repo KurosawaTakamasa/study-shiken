@@ -1,0 +1,72 @@
+{
+  "id": "clf-0212",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon ElastiCache は，インメモリのデータストアやキャッシュをクラウドで簡単に用意・管理できるサービスです。よく読まれるデータをメモリに置くと，元の DB を読まずに速く返せるので，応答が速くなり DB の負荷も減ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Amazon ElastiCache** は，**インメモリのキャッシュ** をマネージドで使えるサービスです（Valkey・Memcached・Redis OSS のエンジン）。よく読まれるデータをメモリから返し，**DB の負荷を減らして応答を速く** します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ElastiCache）",
+          "◯",
+          "よく読まれるデータをメモリに置き，読み取りを速くできる。"
+        ],
+        [
+          "B（DocumentDB）",
+          "×",
+          "MongoDB 互換のドキュメント DB で，メモリに置くキャッシュの層ではない。"
+        ],
+        [
+          "C（DMS）",
+          "×",
+          "DB を別の場所へ移すためのサービスで，読み取りを速くするものではない。"
+        ],
+        [
+          "D（Redshift）",
+          "×",
+          "分析用のデータウェアハウスで，ウェブサイトの読み取りを速くするキャッシュではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "インメモリ・キャッシュ・よく読まれるデータの読み取りを速く → ElastiCache。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "よく読まれるデータをメモリに置き，読み取りを速くできるので正しい。"
+    ],
+    [
+      "B",
+      "MongoDB 互換のドキュメント DB で，メモリに置くキャッシュの層ではない。"
+    ],
+    [
+      "C",
+      "DB を別の場所へ移すためのサービスで，読み取りを速くするものではない。"
+    ],
+    [
+      "D",
+      "分析用のデータウェアハウスで，ウェブサイトの読み取りを速くするキャッシュではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
+      "https://docs.aws.amazon.com/whitepapers/latest/scale-performance-elasticache/scale-performance-elasticache.html"
+    ]
+  }
+}

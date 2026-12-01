@@ -1,0 +1,16 @@
+{
+  "id": "clf-0298",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "Enterprise Support のテクニカルアカウントマネージャー",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は AWS Enterprise Support に加入した。指定された担当者から，耐障害性・コスト・セキュリティについて継続して助言を受けたい。この役割を担うのはどれか。",
+  "choices": [
+    "テクニカルアカウントマネージャー（TAM）",
+    "AWS Trust & Safety チーム",
+    "AWS re:Post のコミュニティ",
+    "AWS Marketplace の販売者"
+  ],
+  "answerCount": 1
+}

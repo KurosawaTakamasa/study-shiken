@@ -1,0 +1,16 @@
+{
+  "id": "clf-0242",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Amplify（Web アプリの開発とホスティング）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある開発者は，GitHub のリポジトリにある Web アプリを，コードを更新するたびに自動でビルドして公開したい。サーバーやインフラの設定は最小にしたい。最も適したサービスはどれか。",
+  "choices": [
+    "AWS CodeBuild",
+    "Amazon Lightsail",
+    "AWS Amplify",
+    "Amazon EC2"
+  ],
+  "answerCount": 1
+}

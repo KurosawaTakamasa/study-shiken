@@ -1,0 +1,16 @@
+{
+  "id": "clf-0218",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "AWS Client VPN（社員の PC から VPC へのリモート接続）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，在宅勤務の社員が自宅の PC から VPC 内の社内システムに安全に接続できるようにしたい。社員一人ひとりの PC から暗号化して接続できる，マネージドの VPN サービスはどれか。",
+  "choices": [
+    "AWS Site-to-Site VPN",
+    "AWS Client VPN",
+    "AWS Direct Connect",
+    "Amazon CloudFront"
+  ],
+  "answerCount": 1
+}

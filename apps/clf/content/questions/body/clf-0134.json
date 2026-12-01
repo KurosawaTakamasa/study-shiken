@@ -1,0 +1,16 @@
+{
+  "id": "clf-0134",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "S3 Block Public Access：意図しない公開を防ぐ",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，社員の設定の誤りによって Amazon S3 のデータがインターネットに公開されることを防ぎたい。アカウントの既存と今後のバケットにまとめて適用できる機能はどれか。",
+  "choices": [
+    "S3 バージョニング",
+    "S3 Object Lock",
+    "S3 Block Public Access",
+    "S3 ライフサイクル設定"
+  ],
+  "answerCount": 1
+}

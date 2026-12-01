@@ -1,0 +1,72 @@
+{
+  "id": "clf-0132",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS Secrets Manager には，データベースのパスワードなどを自動でローテーションするしくみが組み込まれています。AWS Systems Manager Parameter Store も SecureString で値を暗号化して保管できますが，AWS は自動のローテーションが必要な認証情報には Secrets Manager を勧めています。AWS KMS の鍵のローテーションは暗号化の鍵を替えるもので，パスワードは変わりません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS Secrets Manager には，データベースのパスワードなどを自動でローテーションするしくみが組み込まれています。AWS Systems Manager Parameter Store も SecureString で値を暗号化して保管できますが，AWS は自動のローテーションが必要な認証情報には Secrets Manager を勧めています。AWS KMS の鍵のローテーションは暗号化の鍵を替えるもので，パスワードは変わりません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Parameter Store。値を暗号化して保管できるため）",
+          "×",
+          "Parameter Store は暗号化して保管できるが，要件の自動のローテーションの理由にならない。"
+        ],
+        [
+          "B（Parameter Store。設定値とまとめて管理できるため）",
+          "×",
+          "まとめて管理できても，パスワードの自動のローテーションの要件を満たさない。"
+        ],
+        [
+          "C（AWS KMS。鍵を自動でローテーションできるため）",
+          "×",
+          "KMS がローテーションするのは暗号化の鍵で，データベースのパスワードではない。"
+        ],
+        [
+          "D（Secrets Manager。自動のローテーションがあるため）",
+          "◯",
+          "自動のローテーションが組み込まれているので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "設定値・暗号化した値の保管 → Parameter Store。自動のローテーションが必要な認証情報 → Secrets Manager。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Parameter Store は暗号化して保管できるが，要件の自動のローテーションの理由にならない。"
+    ],
+    [
+      "B",
+      "まとめて管理できても，パスワードの自動のローテーションの要件を満たさない。"
+    ],
+    [
+      "C",
+      "KMS がローテーションするのは暗号化の鍵で，データベースのパスワードではない。"
+    ],
+    [
+      "D",
+      "自動のローテーションが組み込まれているので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-a-parameter.html",
+      "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+    ]
+  }
+}

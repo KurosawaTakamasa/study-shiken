@@ -1,0 +1,72 @@
+{
+  "id": "clf-0052",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS DMS は，データベースのデータを AWS へ移すサービスです。最初にまとめてデータを移した後も，元のデータベースの変更を取り込んで移行先に反映し続ける「継続的なレプリケーション（CDC）」ができます。そのため，元のデータベースを使いながら移行を進め，都合のよいときに切り替えられます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "元の DB を動かしたまま，**変更を移行先に反映し続けて** DB を移すのは **AWS Database Migration Service（DMS）** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Schema Conversion Tool）",
+          "×",
+          "異なる種類の DB へ移すときにスキーマを変換するツールで，データを移し続けるものではません。"
+        ],
+        [
+          "B（AWS DataSync）",
+          "×",
+          "ファイルやオブジェクトを転送するサービスで，DB の変更を反映し続けるものではません。"
+        ],
+        [
+          "C（AWS Application Migration Service）",
+          "×",
+          "サーバーを EC2 へ移すサービスで，RDS へ DB のデータを移すものではません。"
+        ],
+        [
+          "D（AWS Database Migration Service）",
+          "◯",
+          "継続的なレプリケーションで変更を反映し続けられるので正しいです。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「移行中も元の DB を使う」「変更を反映し続ける」→ DMS の継続的なレプリケーション（CDC）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "異なる種類の DB へ移すときにスキーマを変換するツールで，データを移し続けるものではない。"
+    ],
+    [
+      "B",
+      "ファイルやオブジェクトを転送するサービスで，DB の変更を反映し続けるものではない。"
+    ],
+    [
+      "C",
+      "サーバーを EC2 へ移すサービスで，RDS へ DB のデータを移すものではない。"
+    ],
+    [
+      "D",
+      "継続的なレプリケーションで変更を反映し続けられるので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+      "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html"
+    ]
+  }
+}

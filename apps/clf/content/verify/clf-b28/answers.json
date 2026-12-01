@@ -1,0 +1,93 @@
+[
+  {
+    "id": "clf-0276",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "EC2 からインターネットへの送信（データ転送アウト）は GB 単位で有料。インターネットからの受信は無料。同じ AZ のプライベート IP どうしは無料。同じリージョンの EC2 と SQS の間の転送は無料（SQS の料金ページ）。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0277",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "同じリージョンの AZ 間の転送は、送信側・受信側それぞれの方向に GB 単位の料金がかかる（EC2 オンデマンド料金ページのデータ転送）。同じリージョンでも無料ではなく、プライベート IP でも AZ をまたげばかかる。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0278",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "リージョン間の転送は送信元のリージョンから出るデータ（アウト）に GB 単位でかかり、受信側の入りは無料。AWS の中でも無料ではない。ファイルの数で決まるものではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0279",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "S3 の料金は、保存量（GB-月）、リクエストとデータ取り出し（標準以外のクラスでは取り出しの料金も）、データ転送（インターネットへのアウト）で決まる（S3 料金ページ）。インターネットの利用者がダウンロードするので転送アウトも考える。A はリクエストと転送が無料という誤り。B は EBS のように用意した容量で払う形。C は Lambda の料金の要素。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0280",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "EBS は用意（プロビジョン）した容量に対して GB-月でかかり、実際に書いた量ではない。インスタンスが止まっていてもボリュームの料金はかかる。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0281",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Lambda はリクエストの数と、割り当てたメモリに応じた実行時間（GB-秒）で料金が決まる。B は EC2、D は S3 の要素。A は該当しない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0282",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Service Quotas でサービスの上限（クォータ）を確認し、引き上げを申請できる。Budgets は予算の通知、Compute Optimizer はサイズの推奨、Cost Explorer は費用の分析。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0283",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS License Manager はオンプレミスと AWS のライセンスの使用数を追跡し、ルールで上限を超えないようにできる。Config は設定の記録、Service Quotas は AWS の上限、Marketplace はソフトウェアの購入の場。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0284",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "設計から移行までを任せる外部の専門の会社は、AWS パートナー（AWS Partner Network のサービスパートナー。Partner Solutions Finder で移行の実績などから探せる）から探す。A の AMI はソフトウェアであり人による支援ではない。B の re:Post は Q&A のコミュニティで、作業を任せられない。C の Trusted Advisor はベストプラクティスのチェックで、外部の会社は探せない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0285",
+    "answer": [
+      "C",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "インターネットからの受信（イン）は無料。同じリージョンの S3 から EC2 への転送は無料。インターネットへの送信、AZ 間、リージョン間の送信は有料。",
+    "concerns": []
+  }
+]

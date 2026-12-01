@@ -1,0 +1,16 @@
+{
+  "id": "clf-0263",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Translate：文章の機械翻訳",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，日本語で書いたサポート記事を，英語と韓国語にも自動で翻訳して公開したい。この目的に最も適したサービスはどれか。",
+  "choices": [
+    "Amazon Comprehend",
+    "Amazon Transcribe",
+    "Amazon Translate",
+    "Amazon Polly"
+  ],
+  "answerCount": 1
+}

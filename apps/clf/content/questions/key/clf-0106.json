@@ -1,0 +1,72 @@
+{
+  "id": "clf-0106",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS CloudTrail は，ユーザー・ロール・AWS のサービスが行った操作（API の呼び出し）をイベントとして記録するサービスです。だれが，いつ，どの API を呼んだかを調べられ，イベント履歴では過去90日分の管理イベントを追加の設定なしで検索できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS CloudTrail** は，ユーザー・ロール・AWS のサービスが行った **操作（API の呼び出し）** をイベントとして記録します。イベント履歴では，過去 **90日分** の管理イベントを追加の設定なしで検索できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon CloudWatch）",
+          "×",
+          "メトリクスの監視とアラームのサービスで，だれが API を呼んだかは記録しない。"
+        ],
+        [
+          "B（AWS CloudTrail）",
+          "◯",
+          "API の呼び出しを，だれが・いつ行ったかまで記録するので正しい。"
+        ],
+        [
+          "C（Amazon Inspector）",
+          "×",
+          "EC2 などの脆弱性を見つけるサービスで，操作の記録ではない。"
+        ],
+        [
+          "D（AWS Trusted Advisor）",
+          "×",
+          "ベストプラクティスに沿っているかを確かめるサービスで，操作の記録ではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「だれが」「いつ」「どの API を」→ CloudTrail。「数値の監視・アラーム」→ CloudWatch。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "メトリクスの監視とアラームのサービスで，だれが API を呼んだかは記録しない。"
+    ],
+    [
+      "B",
+      "API の呼び出しを，だれが・いつ行ったかまで記録するので正しい。"
+    ],
+    [
+      "C",
+      "EC2 などの脆弱性を見つけるサービスで，操作の記録ではない。"
+    ],
+    [
+      "D",
+      "ベストプラクティスに沿っているかを確かめるサービスで，操作の記録ではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+      "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"
+    ]
+  }
+}

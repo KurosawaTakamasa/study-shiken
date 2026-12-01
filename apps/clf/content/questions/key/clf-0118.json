@@ -1,0 +1,74 @@
+{
+  "id": "clf-0118",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS Security Hub CSPM は，GuardDuty・Inspector・Macie などの検出結果を集約し，優先度を付けて1か所で確認できるようにするサービスです。CIS や PCI DSS，AWS Foundational Security Best Practices などの基準に照らした自動チェックも行えます。2025 年に，以前の AWS Security Hub が今の名前（Security Hub CSPM）になりました。「集約」と「基準へのチェック」が合図です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS Security Hub CSPM は，**複数のサービスの検出結果を集約** し，**セキュリティ基準に照らした自動チェック** も行うサービスです。2025 年に，以前の AWS Security Hub が **Security Hub CSPM** という名前になりました（今の AWS Security Hub は，Security Hub CSPM などの検出結果を関連づけてリスクの優先度を付ける，別のサービスです）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Security Hub CSPM）",
+          "◯",
+          "検出結果を集約し，基準に照らした自動チェックも行えます。"
+        ],
+        [
+          "B（Amazon Detective）",
+          "×",
+          "検出結果の原因を調べるサービスで，基準へのチェックは行いません。"
+        ],
+        [
+          "C（Amazon GuardDuty）",
+          "×",
+          "脅威を検知して検出結果を出す側で，他のサービスの結果は集約しません。"
+        ],
+        [
+          "D（AWS CloudTrail）",
+          "×",
+          "API の呼び出しを記録するサービスで，検出結果の集約は行いません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「検出結果を1か所に集約」「業界標準・ベストプラクティスに照らしたチェック」→ Security Hub CSPM（以前の Security Hub）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "検出結果の集約と基準に照らした自動チェックを行うので正しい。"
+    ],
+    [
+      "B",
+      "検出結果の原因の調査が役割で，基準へのチェックは行わない。"
+    ],
+    [
+      "C",
+      "脅威を検知する側で，他のサービスの結果は集約しない。"
+    ],
+    [
+      "D",
+      "API の呼び出しを記録するサービスである。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/securityhub/latest/userguide/what-are-securityhub-services.html",
+      "https://docs.aws.amazon.com/securityhub/latest/userguide/standards-view-manage.html",
+      "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/security-tooling.html",
+      "https://aws.amazon.com/security-hub/cspm/"
+    ]
+  }
+}

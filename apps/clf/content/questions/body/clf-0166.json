@@ -1,0 +1,16 @@
+{
+  "id": "clf-0166",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "マネジメントコンソール（画面での1回限りの操作）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社の担当者は，検証のために Amazon S3 バケットを1つだけ作りたい。コマンドやプログラムには慣れておらず，Web ブラウザの画面を見ながら1回だけ操作できればよい。最も適した方法はどれか。",
+  "choices": [
+    "AWS マネジメントコンソール",
+    "AWS CLI",
+    "AWS SDK",
+    "AWS CloudFormation"
+  ],
+  "answerCount": 1
+}

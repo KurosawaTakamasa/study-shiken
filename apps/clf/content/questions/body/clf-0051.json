@@ -1,0 +1,16 @@
+{
+  "id": "clf-0051",
+  "exam": "clf",
+  "domain": 1,
+  "topic": "AWS Application Migration Service（サーバーをそのまま移す）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，オンプレミスの物理サーバーと仮想サーバー数十台を，アプリケーションを変えずに Amazon EC2 へ移したい。切り替えのときの停止時間を短くしたい。最も適したサービスはどれか。",
+  "choices": [
+    "AWS DataSync",
+    "AWS Application Migration Service",
+    "AWS Database Migration Service",
+    "AWS Elastic Beanstalk"
+  ],
+  "answerCount": 1
+}

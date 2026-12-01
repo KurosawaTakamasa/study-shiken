@@ -1,0 +1,16 @@
+{
+  "id": "clf-0212",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Amazon ElastiCache：インメモリのキャッシュで読み取りを速くする",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社のウェブサイトは，同じ商品情報を何度も Amazon RDS から読み出しており，DB の負荷が高く応答が遅い。よく読まれるデータをメモリに置き，読み取りを速くしたい。最も適したサービスはどれか。",
+  "choices": [
+    "Amazon ElastiCache",
+    "Amazon DocumentDB",
+    "AWS Database Migration Service",
+    "Amazon Redshift"
+  ],
+  "answerCount": 1
+}

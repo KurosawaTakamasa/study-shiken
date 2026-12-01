@@ -1,0 +1,82 @@
+{
+  "id": "clf-0205",
+  "answer": [
+    "A",
+    "B"
+  ],
+  "explanation": "Application Load Balancer は HTTP・HTTPS のリクエストの中身を見て振り分ける（レイヤー7）ロードバランサーです。リスナールールの条件に，URL のパス（path-pattern）やホスト名（host-header）を使い，それぞれ別のターゲットグループに送れます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Application Load Balancer は HTTP・HTTPS のリクエストの中身を見て振り分ける（レイヤー7）ロードバランサーです。リスナールールの条件に，URL のパス（path-pattern）やホスト名（host-header）を使い，それぞれ別のターゲットグループに送れます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（パスによる振り分け）",
+          "◯",
+          "パスの条件（path-pattern）で，ターゲットグループを分けられる。"
+        ],
+        [
+          "B（ホスト名による振り分け）",
+          "◯",
+          "ホスト名の条件（host-header）で，ターゲットグループを分けられる。"
+        ],
+        [
+          "C（近いリージョンを返す）",
+          "×",
+          "DNS で近いリージョンを返すのは Amazon Route 53 の役割である。"
+        ],
+        [
+          "D（エッジでのキャッシュ）",
+          "×",
+          "エッジロケーションでのキャッシュは Amazon CloudFront の役割である。"
+        ],
+        [
+          "E（UDP の振り分け）",
+          "×",
+          "UDP をレイヤー4で扱うのは Network Load Balancer の役割である。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ALB：パス・ホスト名などで振り分け（レイヤー7）。NLB：TCP・UDP（レイヤー4）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "パスの条件（path-pattern）で，ターゲットグループを分けられる。"
+    ],
+    [
+      "B",
+      "ホスト名の条件（host-header）で，ターゲットグループを分けられる。"
+    ],
+    [
+      "C",
+      "DNS で近いリージョンを返すのは Amazon Route 53 の役割である。"
+    ],
+    [
+      "D",
+      "エッジロケーションでのキャッシュは Amazon CloudFront の役割である。"
+    ],
+    [
+      "E",
+      "UDP をレイヤー4で扱うのは Network Load Balancer の役割である。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html",
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+    ]
+  }
+}

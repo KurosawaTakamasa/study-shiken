@@ -1,0 +1,16 @@
+{
+  "id": "clf-0174",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "X-Ray（リクエストの追跡とボトルネックの発見）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社のアプリケーションは，複数のマイクロサービスに分かれている。応答が遅いという声があり，1つのリクエストがどのサービスを通り，どこで時間がかかっているかを追跡したい。最も適したサービスはどれか。",
+  "choices": [
+    "AWS CloudTrail",
+    "AWS X-Ray",
+    "AWS Config",
+    "Amazon Inspector"
+  ],
+  "answerCount": 1
+}

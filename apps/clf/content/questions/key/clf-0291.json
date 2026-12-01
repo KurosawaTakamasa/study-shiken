@@ -1,0 +1,73 @@
+{
+  "id": "clf-0291",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS Cost and Usage Report（CUR）は，AWS の費用と使用量を最も詳しい形で出力するしくみです。今は AWS Data Exports で CUR 2.0 を作成し，Amazon S3 に定期的に届けるのが推奨の方法で，Athena などで分析できます。Cost Explorer は画面で分析するツールで，最も詳しいデータを S3 に出力するものではありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**最も詳しい費用と使用量のデータ** を S3 に出力するのは **AWS Cost and Usage Report（CUR）** です。今は **AWS Data Exports** で **CUR 2.0** を作るのが推奨の方法で，Athena などで分析できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Cost Explorer）",
+          "×",
+          "画面で費用を分析するツールで，最も詳しい明細を S3 に定期的に出力するものではない。"
+        ],
+        [
+          "B（Pricing Calculator）",
+          "×",
+          "使う前の見積もりのツールで，実際の費用と使用量のデータは出力しない。"
+        ],
+        [
+          "C（Budgets のレポート）",
+          "×",
+          "予算と実績の状況をまとめて知らせるもので，最も詳しい明細のデータではない。"
+        ],
+        [
+          "D（Cost and Usage Report）",
+          "◯",
+          "最も詳しい費用と使用量のデータを S3 に定期的に出力でき，Athena で分析できるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「最も詳しい」「S3 に出力」「Athena で分析」→ Cost and Usage Report（CUR 2.0。AWS Data Exports で作る）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "画面で費用を分析するツールで，最も詳しい明細を S3 に定期的に出力するものではない。"
+    ],
+    [
+      "B",
+      "使う前の見積もりのツールで，実際の費用と使用量のデータは出力しない。"
+    ],
+    [
+      "C",
+      "予算と実績の状況をまとめて知らせるもので，最も詳しい明細のデータではない。"
+    ],
+    [
+      "D",
+      "最も詳しい費用と使用量のデータを S3 に定期的に出力でき，Athena で分析できるので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html",
+      "https://docs.aws.amazon.com/cur/latest/userguide/table-dictionary-cur2.html",
+      "https://aws.amazon.com/aws-cost-management/aws-data-exports/features/"
+    ]
+  }
+}

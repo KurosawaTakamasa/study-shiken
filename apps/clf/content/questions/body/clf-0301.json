@@ -1,0 +1,16 @@
+{
+  "id": "clf-0301",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "Trust & Safety への悪用の報告",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，AWS 上の IP アドレスから自社のサーバーへの不正アクセスの試みが続いていることに気づいた。AWS の資源が悪用されている疑いを AWS に報告したい。報告先として適切なものはどれか。",
+  "choices": [
+    "AWS Professional Services",
+    "AWS re:Post のコミュニティ",
+    "AWS Trust & Safety チーム",
+    "AWS Partner Network のパートナー"
+  ],
+  "answerCount": 1
+}

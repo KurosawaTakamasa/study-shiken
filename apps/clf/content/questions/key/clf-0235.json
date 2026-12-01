@@ -1,0 +1,82 @@
+{
+  "id": "clf-0235",
+  "answer": [
+    "B",
+    "C"
+  ],
+  "explanation": "S3 Standard-IA と S3 Glacier Instant Retrieval は，アクセスが少ないデータ向けで，S3 Standard より保存の費用が安く，ミリ秒で取り出せます。そのかわり，取り出しの料金と最小保存期間（Standard-IA は30日，Glacier Instant Retrieval は90日）があります。Glacier Flexible Retrieval と Deep Archive はアーカイブされ，読む前に復元が必要なのでミリ秒では取り出せません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**アクセスが少ない** が **ミリ秒で取り出したい** なら **S3 Standard-IA** と **S3 Glacier Instant Retrieval** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（S3 Glacier Deep Archive）",
+          "×",
+          "アーカイブされ，読む前に復元が必要なので，ミリ秒では取り出せない。"
+        ],
+        [
+          "B（S3 Standard-IA）",
+          "◯",
+          "アクセスが少ないデータ向けで，Standard より安く，ミリ秒で取り出せるので正しい。"
+        ],
+        [
+          "C（S3 Glacier Instant Retrieval）",
+          "◯",
+          "まれにしか読まないデータ向けで，Standard より安く，ミリ秒で取り出せるので正しい。"
+        ],
+        [
+          "D（S3 Standard）",
+          "×",
+          "ミリ秒で取り出せるが，費用を Standard より下げるという条件に合わない。"
+        ],
+        [
+          "E（S3 Glacier Flexible Retrieval）",
+          "×",
+          "アーカイブされ，取り出しに数分から数時間かかる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「アクセスは少ない」「すぐ（ミリ秒で）取り出す」→ Standard-IA・Glacier Instant Retrieval。「復元が必要」→ Flexible Retrieval・Deep Archive。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "アーカイブされ，読む前に復元が必要なので，ミリ秒では取り出せない。"
+    ],
+    [
+      "B",
+      "アクセスが少ないデータ向けで，Standard より安く，ミリ秒で取り出せるので正しい。"
+    ],
+    [
+      "C",
+      "まれにしか読まないデータ向けで，Standard より安く，ミリ秒で取り出せるので正しい。"
+    ],
+    [
+      "D",
+      "ミリ秒で取り出せるが，費用を Standard より下げるという条件に合わない。"
+    ],
+    [
+      "E",
+      "アーカイブされ，取り出しに数分から数時間かかる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html"
+    ]
+  }
+}

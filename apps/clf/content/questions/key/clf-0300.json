@@ -1,0 +1,73 @@
+{
+  "id": "clf-0300",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS Health API を使うと，AWS Health Dashboard に表示される情報，つまり自分のアカウントのサービスやリソースに影響するイベントをプログラムから取得できます。Health API は Business Support+・Enterprise Support・Unified Operations で使えます。Dashboard の Service health は全体の状態を示すもので，アカウントごとの情報ではありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS Health API を使うと，AWS Health Dashboard に表示される情報，つまり自分のアカウントのサービスやリソースに影響するイベントをプログラムから取得できます。Health API は Business Support+・Enterprise Support・Unified Operations で使えます。Dashboard の Service health は全体の状態を示すもので，アカウントごとの情報ではありません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon CloudWatch のメトリクス）",
+          "×",
+          "CloudWatch のメトリクスは自分のリソースの数値で，AWS 側の障害や予定のイベントではない。"
+        ],
+        [
+          "B（AWS Health API）",
+          "◯",
+          "アカウントに影響するイベントをプログラムから取得でき，加入しているプランで使える。"
+        ],
+        [
+          "C（AWS Health Dashboard の Service health）",
+          "×",
+          "Service health は AWS のサービス全体の状態で，自社のアカウントに絞った情報ではない。"
+        ],
+        [
+          "D（AWS Trusted Advisor のチェック）",
+          "×",
+          "Trusted Advisor はベストプラクティスとの差を点検するもので，障害や予定は扱わない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "自分のアカウントに影響する障害・予定 → AWS Health（Your account health）。プログラムから → Health API（Business Support+ 以上）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "CloudWatch のメトリクスは自分のリソースの数値で，AWS 側の障害や予定のイベントではない。"
+    ],
+    [
+      "B",
+      "アカウントに影響するイベントをプログラムから取得でき，加入しているプランで使える。"
+    ],
+    [
+      "C",
+      "Service health は AWS のサービス全体の状態で，自社のアカウントに絞った情報ではない。"
+    ],
+    [
+      "D",
+      "Trusted Advisor はベストプラクティスとの差を点検するもので，障害や予定は扱わない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html",
+      "https://docs.aws.amazon.com/health/latest/ug/aws-health-concepts-and-terms.html",
+      "https://aws.amazon.com/premiumsupport/faqs/"
+    ]
+  }
+}

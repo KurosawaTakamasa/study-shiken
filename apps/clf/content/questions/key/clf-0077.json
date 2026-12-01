@@ -1,0 +1,73 @@
+{
+  "id": "clf-0077",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon RDS はマネージドなデータベースのサービスで，基盤の OS と DB エンジンへのパッチの適用は AWS が行います。利用者はメンテナンスウィンドウ（パッチを当てる時間帯）を選べます。セキュリティグループ・データベースのユーザーと権限・データの分類は利用者の責任です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "RDS では，**OS と DB エンジンのパッチの適用を AWS** が行います。利用者は，それを行う時間帯（メンテナンスウィンドウ）を選びます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（OS と DB エンジンのパッチ）",
+          "◯",
+          "RDS のメンテナンスとして AWS が適用します。"
+        ],
+        [
+          "B（セキュリティグループ）",
+          "×",
+          "どこから接続を許すかは利用者が設定します。"
+        ],
+        [
+          "C（ユーザーと権限）",
+          "×",
+          "データベースのユーザーと権限は利用者が管理します。"
+        ],
+        [
+          "D（データの分類）",
+          "×",
+          "データの扱いは利用者の責任です。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "マネージドなサービスほど AWS の責任が広がる。それでも，アクセスの制御とデータは利用者に残る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "RDS のメンテナンスとして AWS が適用します。"
+    ],
+    [
+      "B",
+      "どこから接続を許すかは利用者が設定します。"
+    ],
+    [
+      "C",
+      "データベースのユーザーと権限は利用者が管理します。"
+    ],
+    [
+      "D",
+      "データの扱いは利用者の責任です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html",
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html",
+      "https://aws.amazon.com/compliance/shared-responsibility-model/"
+    ]
+  }
+}

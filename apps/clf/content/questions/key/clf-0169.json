@@ -1,0 +1,73 @@
+{
+  "id": "clf-0169",
+  "answer": [
+    "A"
+  ],
+  "explanation": "コンソール・CLI・SDK はどれも，AWS のサービスが公開している API を呼び出してリソースを操作します。そのため，どの方法で操作しても API の呼び出しとして CloudTrail に記録されます。CLI は公開 API に直接アクセスし，SDK は API の呼び出しをプログラミング言語から使いやすくしたものです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "マネジメントコンソール・AWS CLI・AWS SDK は，どれも **AWS のサービスの API** を呼び出してリソースを操作します。そのため，どの方法の操作も **CloudTrail** に API の呼び出しとして記録されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（いずれも，裏側で AWS のサービスの …）",
+          "◯",
+          "3つとも裏側で API を呼び出しているので正しい。"
+        ],
+        [
+          "B（いずれも，CloudFormation …）",
+          "×",
+          "テンプレートに変換されるわけではなく，直接 API を呼び出している。"
+        ],
+        [
+          "C（コンソールだけが API を使い，CLI…）",
+          "×",
+          "CLI は公開 API に直接アクセスし，SDK も API を呼ぶので誤り。"
+        ],
+        [
+          "D（リソースの作成はコンソールでしかできず…）",
+          "×",
+          "コンソールでできる管理の操作は，API と CLI でも行えるので誤り。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "コンソール・CLI・SDK はどれも「API を呼ぶ入り口」。だから操作はすべて CloudTrail に残る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "3つとも裏側で API を呼び出しているので正しい。"
+    ],
+    [
+      "B",
+      "テンプレートに変換されるわけではなく，直接 API を呼び出している。"
+    ],
+    [
+      "C",
+      "CLI は公開 API に直接アクセスし，SDK も API を呼ぶので誤り。"
+    ],
+    [
+      "D",
+      "コンソールでできる管理の操作は，API と CLI でも行えるので誤り。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html",
+      "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html"
+    ]
+  }
+}

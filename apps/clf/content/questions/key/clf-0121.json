@@ -1,0 +1,72 @@
+{
+  "id": "clf-0121",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS Shield Standard は，すべての AWS の利用者に追加の料金なしで自動的に適用される DDoS の防御です。よくあるネットワーク層（レイヤー3）やトランスポート層（レイヤー4）の攻撃から守ります。CloudFront や Route 53 では常に有効になっています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS Shield Standard は，**追加の料金なし** で **自動的に** 有効になる DDoS の防御です。申し込みや設定は要りません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Shield Standard）",
+          "◯",
+          "追加の料金なしで自動的に適用され，よくある DDoS 攻撃から守ります。"
+        ],
+        [
+          "B（AWS Shield Advanced）",
+          "×",
+          "月額の料金がかかる有料のサービスです。"
+        ],
+        [
+          "C（AWS WAF）",
+          "×",
+          "ルールやリクエストの数に応じて料金がかかり，自分でルールを設定します。"
+        ],
+        [
+          "D（AWS Firewall Manager）",
+          "×",
+          "複数のアカウントの防御のルールを一元管理するサービスで，料金がかかります。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「追加の料金なし」「自動で」の DDoS 防御 → Shield Standard。「専門チーム」「大規模な攻撃への備え」→ Shield Advanced。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "追加の料金なしで自動的に適用されるので正しい。"
+    ],
+    [
+      "B",
+      "月額の料金がかかる有料のサービスである。"
+    ],
+    [
+      "C",
+      "料金がかかり，ルールも自分で設定する必要がある。"
+    ],
+    [
+      "D",
+      "複数のアカウントのルールの一元管理が役割で，料金がかかる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-standard-summary.html",
+      "https://aws.amazon.com/shield/faqs/"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "clf-0165",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "脅威の検知から原因の調査までの流れ（GuardDuty と Detective）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，AWS アカウントで不審な活動が起きていないかを継続的に見張り，見つかった場合はその原因と影響の範囲を調べたい。検知と調査のそれぞれに使うサービスはどれか。（2つ選択）",
+  "choices": [
+    "Amazon Inspector",
+    "Amazon GuardDuty",
+    "AWS Artifact",
+    "Amazon Detective",
+    "Amazon Macie"
+  ],
+  "answerCount": 2
+}

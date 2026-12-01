@@ -1,0 +1,76 @@
+{
+  "id": "clf-0244",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS Elastic Disaster Recovery は，オンプレミスやクラウドのサーバーを AWS に継続して複製しておき，災害のときに数分で AWS 上に復旧用のインスタンスを起動できる災害対策のサービスです。普段は元のサーバーを使い続け，問題が解決したら元の場所へ戻す（フェイルバック）こともできます。AWS Application Migration Service もサーバーを継続して複製しますが，目的は AWS への移行で，複製が済んだら AWS 側へ切り替えて（カットオーバー）元のサーバーは使わなくなります。「普段はそのまま使い続け」「災害が起きたら復旧」という目的なので，Elastic Disaster Recovery が適しています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS Elastic Disaster Recovery** は，オンプレミスやクラウドのサーバーを AWS に **継続して複製** しておき，災害のときに数分で AWS 上に復旧用のインスタンスを起動できる **災害対策** のサービスです。問題が解決したら，元の場所へ戻す（フェイルバック）こともできます。"
+    },
+    {
+      "t": "p",
+      "text": "**AWS Application Migration Service** も，サーバーを AWS に継続して複製するところは同じです。違いは **目的** です。Application Migration Service は **AWS へ移行する** ためのもので，複製が済んだら AWS 側へ切り替え（カットオーバー），元のサーバーは使わなくなります。この問題は「普段はオンプレミスを使い続け」「災害が起きたら復旧」なので，災害対策の Elastic Disaster Recovery を選びます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Backup）",
+          "×",
+          "バックアップを一元管理するサービスで，継続して複製したサーバーを数分で起動する災害復旧のためのものではありません。"
+        ],
+        [
+          "B（AWS Elastic Disaster Recovery）",
+          "◯",
+          "サーバーを AWS に継続して複製し，災害のときに数分で AWS 上に復旧用のインスタンスを起動できます。"
+        ],
+        [
+          "C（AWS Application Migration Service）",
+          "×",
+          "サーバーを継続して複製する点は同じですが，目的は AWS への移行で，切り替えたあとは元のサーバーを使いません。普段はオンプレミスで動かし続ける災害対策の用途ではありません。"
+        ],
+        [
+          "D（AWS Database Migration Service）",
+          "×",
+          "データベースを移行・複製するサービスで，サーバー全体を復旧するものではありません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "同じ「継続して複製」でも，目的で見分ける。「普段はオンプレミスのまま」「災害のときに数分で AWS 上に復旧」→ Elastic Disaster Recovery。「AWS へ移して切り替える」→ Application Migration Service。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "バックアップを一元管理するサービスで，数分で起動する災害復旧のためのものではない。"
+    ],
+    [
+      "B",
+      "継続して複製し，災害のときに数分で AWS 上に復旧できるので正しい。"
+    ],
+    [
+      "C",
+      "継続して複製する点は同じだが，目的は AWS への移行（切り替えたら元は使わない）で，災害対策ではない。"
+    ],
+    [
+      "D",
+      "データベースを移行・複製するサービスで，サーバー全体は復旧しない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html",
+      "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clf-0122",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "大規模な DDoS への備えと専門チームの支援",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，大規模な DDoS 攻撃に備えたい。この会社は，すでにビジネス以上の AWS のサポートプランに加入している。攻撃の最中に DDoS 対応の専門チームに24時間いつでも支援を頼め，攻撃で増えた利用料の補償も受けられるものを選びたい。最も適したものはどれか。",
+  "choices": [
+    "AWS Shield Standard",
+    "AWS WAF",
+    "AWS Shield Advanced",
+    "Amazon GuardDuty"
+  ],
+  "answerCount": 1
+}

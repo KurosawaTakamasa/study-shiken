@@ -1,0 +1,72 @@
+{
+  "id": "clf-0156",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Amazon GuardDuty は，CloudTrail の管理イベント・VPC フローログ・DNS ログなどを継続的に分析し，認証情報の悪用や不審な通信といった脅威を検知するサービスです。Amazon Inspector はソフトウェアの脆弱性を調べるサービスで，今起きている攻撃の活動を見張るものではありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**今まさに起きている不審な活動（脅威）** を見張るのは **Amazon GuardDuty** です。Amazon Inspector は **ソフトウェアの脆弱性**（弱点）を調べます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon Inspector）",
+          "×",
+          "EC2 などのソフトウェアの脆弱性や意図しないネットワークの公開を調べるサービスです。"
+        ],
+        [
+          "B（Amazon Macie）",
+          "×",
+          "S3 のデータの中から機密データを見つけるサービスです。"
+        ],
+        [
+          "C（Amazon GuardDuty）",
+          "◯",
+          "ログを継続的に分析し，認証情報の悪用や不審な通信などの脅威を検知します。"
+        ],
+        [
+          "D（AWS Config）",
+          "×",
+          "リソースの設定の記録と，ルールへの準拠の評価を行うサービスです。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「不審な活動・脅威の検知」→ GuardDuty。「脆弱性のスキャン」→ Inspector。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "脆弱性を調べるサービスで，動いている脅威の検知には使わない。"
+    ],
+    [
+      "B",
+      "S3 の機密データを見つけるサービスである。"
+    ],
+    [
+      "C",
+      "ログを分析して不審な活動を継続的に検知するので正しい。"
+    ],
+    [
+      "D",
+      "設定の記録と準拠の評価を行うサービスである。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+      "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {"id":"clf-0006","answer":["B"],"confidence":"high","reasoning":"「サーバー購入の大きな初期投資をやめ，使った時間と量に応じて支払う」は AWS の公式の6つの利点の Trade fixed expense for variable expense（データセンターやサーバーへの先行投資の代わりに，使った分だけ払う）にそのまま当たる。A は需要の見積もり（遊休・不足）の解消で支払い方の話ではない。C は多数の利用者の集約で従量の単価が下がる話で，初期投資から従量への切り替えではない。D はラック・電源・冷却などの運用作業の話。","concerns":[]},
+  {"id":"clf-0007","answer":["C"],"confidence":"high","reasoning":"「買いすぎて余らせるか，足りなくて困る」は Stop guessing capacity の説明（idle resources / limited capacity）。A は用意の時間の短縮，B は支払い方，D は地理的な展開で，見積もりの心配の解消ではない。","concerns":[]},
+  {"id":"clf-0008","answer":["A"],"confidence":"high","reasoning":"「数多くの利用者の使用量がまとめられ，低い従量料金」は Benefit from massive economies of scale の説明そのもの。B は初期投資から従量への変化，C は需要の見積もり，D は運用作業の話。","concerns":[]},
+  {"id":"clf-0009","answer":["D"],"confidence":"high","reasoning":"「数週間かかっていた用意が数分に」「新しいアイデアを試す」は Increase speed and agility の説明（weeks to minutes, experiment）。A は複数リージョンへの展開，B は単価，C は見積もりで，試す速さの変化ではない。","concerns":[]},
+  {"id":"clf-0010","answer":["B"],"confidence":"high","reasoning":"「ラックへの取り付け・電源・冷却」をやめ「自社の顧客に向けた開発に人を回す」は Stop spending money running and maintaining data centers の説明（racking, stacking, powering / focus on your own customers）。A は支払い方，C は用意の速さ，D は単価。","concerns":[]},
+  {"id":"clf-0011","answer":["C"],"confidence":"high","reasoning":"「海外の利用者に低いレイテンシー」「数回のクリックで複数のリージョンに展開」は Go global in minutes の説明そのもの。A は一般的な用意の速さで地理の話がない，B は容量の見積もり，D は運用作業。","concerns":[]},
+  {"id":"clf-0012","answer":["A"],"confidence":"high","reasoning":"需要に合わせて自動で増やし，不要になれば減らして無駄をなくすのは弾力性（elasticity）。スケーラビリティは増える負荷に対応できる能力で，減らして費用を抑える点まで含まない。耐障害性・高可用性は故障や停止への強さで，需要の増減とは別。","concerns":[]},
+  {"id":"clf-0013","answer":["D"],"confidence":"high","reasoning":"（1）停止時間を短くし使える状態を保つ＝高可用性，（2）部品が故障しても予備が引き継いで動き続ける＝耐障害性。A は逆，B・C は需要に合わせて増減する弾力性を混ぜていて当てはまらない。","concerns":[]},
+  {"id":"clf-0014","answer":["B"],"confidence":"high","reasoning":"1台のインスタンスをより大きなインスタンスタイプに変えるのは垂直方向の拡張＝スケールアップ。スケールアウトは台数を増やす，スケールインは台数を減らす，スケールダウンは小さくする。","concerns":[]},
+  {"id":"clf-0015","answer":["A","D"],"confidence":"high","reasoning":"「台数を前もって見積もらずに需要に合わせて増減」＝キャパシティの予測が不要（A），「別の大陸向けに数回のクリックで近いリージョンに展開」＝数分で世界中に展開（D）。B（単価）・C（支払い方）・E（運用作業）は状況に書かれていない。","concerns":[]}
+]

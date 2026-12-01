@@ -1,0 +1,16 @@
+{
+  "id": "clf-0254",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Redshift（分析）と RDS（日々の取引の処理）の使い分け",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，EC サイトの注文を1件ずつ記録する処理と，過去数年分の注文をまとめて集計する分析を，別々のサービスで行いたい。組み合わせとして最も適したものはどれか。",
+  "choices": [
+    "記録：Amazon Redshift／集計：Amazon RDS",
+    "記録：Amazon RDS／集計：Amazon ElastiCache",
+    "記録：Amazon ElastiCache／集計：Amazon Redshift",
+    "記録：Amazon RDS／集計：Amazon Redshift"
+  ],
+  "answerCount": 1
+}

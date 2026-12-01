@@ -1,0 +1,16 @@
+{
+  "id": "clf-0240",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Amazon Connect（クラウドのコンタクトセンター）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，顧客からの電話やチャットにオペレーターが応対する窓口を，自前の電話設備を持たずにクラウドで用意したい。この目的に最も適したサービスはどれか。",
+  "choices": [
+    "Amazon Lex",
+    "Amazon Connect",
+    "Amazon SES",
+    "Amazon WorkSpaces"
+  ],
+  "answerCount": 1
+}

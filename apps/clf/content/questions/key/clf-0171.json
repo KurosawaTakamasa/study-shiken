@@ -1,0 +1,72 @@
+{
+  "id": "clf-0171",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS Elastic Beanstalk は，アプリケーションのコードをアップロードすると，容量の用意・ロードバランサー・Auto Scaling・状態の監視などを自動で行い，実行環境を作るサービスです。開発者はアプリケーションに集中できます。CloudFormation も環境を作れますが，必要なリソースを自分でテンプレートに書く必要があります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS Elastic Beanstalk** は，アプリケーションの **コードをアップロードするだけ** で，容量の用意・ロードバランサー・Auto Scaling・状態の監視を自動で行い，実行環境を作ります。開発者は **アプリケーションに集中** できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon EC2）",
+          "×",
+          "仮想サーバーそのもので，ロードバランサーなどの設定は自分で行う必要がある。"
+        ],
+        [
+          "B（AWS CloudFormation）",
+          "×",
+          "環境を作れるが，必要なリソースを自分でテンプレートに書く必要がある。"
+        ],
+        [
+          "C（AWS Elastic Beanstalk）",
+          "◯",
+          "コードを上げるだけで，サーバー・ロードバランサー・Auto Scaling を用意してくれるので正しい。"
+        ],
+        [
+          "D（AWS CodeBuild）",
+          "×",
+          "ソースのビルドとテストを行うサービスで，アプリの実行環境は用意しない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「コードを上げるだけ」「サーバーや Auto Scaling は任せる」→ Elastic Beanstalk。「テンプレートを自分で書く」→ CloudFormation。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "仮想サーバーそのもので，ロードバランサーなどの設定は自分で行う必要がある。"
+    ],
+    [
+      "B",
+      "環境を作れるが，必要なリソースを自分でテンプレートに書く必要がある。"
+    ],
+    [
+      "C",
+      "コードを上げるだけで，サーバー・ロードバランサー・Auto Scaling を用意してくれるので正しい。"
+    ],
+    [
+      "D",
+      "ソースのビルドとテストを行うサービスで，アプリの実行環境は用意しない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-01",
+    "sources": [
+      "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html",
+      "https://aws.amazon.com/elasticbeanstalk/faqs/"
+    ]
+  }
+}

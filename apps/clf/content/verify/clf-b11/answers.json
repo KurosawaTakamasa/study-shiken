@@ -1,0 +1,93 @@
+[
+  {
+    "id": "clf-0106",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "「どの IAM ユーザーが，いつ API を呼び出したか」は API の操作の記録なので CloudTrail（B）。A はメトリクス・ログ・アラーム、C は脆弱性の評価、D はベストプラクティスの確認で、呼び出した人は分からない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0107",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "CPU 使用率のメトリクスにアラームを付けて SNS でメール通知するのは CloudWatch（C）。A は API の記録、B は設定の記録と評価、D は AWS 側の障害や予定の通知で、自分のインスタンスの CPU 監視には使わない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0108",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "CloudWatch エージェントでアプリのログを CloudWatch Logs に集め、Logs Insights などで検索できる（A）。B は API の記録、C は分散トレース、D は設定の記録で、アプリのログの集約ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0109",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "「API の呼び出しの一覧ではなく，各時点の設定の内容そのものを時系列で」は AWS Config の設定項目と設定の履歴（D）。A は API の呼び出しの記録で、問題文が明示的に外している。B・C は設定の履歴を持たない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0110",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "リソースの設定が規則に合うかを継続して評価し、非準拠を見つけるのは AWS Config のルール（B。encrypted-volumes というマネージドルールもある）。A は脆弱性の検査、C は API の記録、D はメトリクスのしきい値で、設定の準拠は評価しない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0111",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "CloudTrail のイベント履歴は過去 90 日分で、期間は延ばせない（A は誤り）。長期保存には証跡を作って S3 に配信する（C）。B は回数しか残らず操作の中身がない。D の Config は設定の記録で、API の操作の記録ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0112",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "多数のインスタンスへのパッチ適用をメンテナンスウィンドウで自動化するのは Patch Manager（A）。B はシェルの接続、C は設定値・秘密の保存、D は脆弱性の検出までで適用はしない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0113",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "インバウンドのポートを開けず、SSH キーなしで対話的なシェルを使えるのは Session Manager（D）。A は SSH キーそのもの、B はネットワークの接続でキーの管理は残る、C はポートを開けずにコマンドを実行できるが対話的ではない（「対話的に」が決め手）。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0114",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "アクセスアドバイザー（最終アクセス情報）は、ロールやユーザーなどが各サービスに最後にアクセスした日時を示し、使われていない権限の削除に使う（B）。A はアカウントの IAM ユーザーの認証情報（パスワード・アクセスキー）の状態の一覧でロールは対象外、C はポリシーの許可・拒否の試験、D はコンプライアンスのレポートの入手。",
+    "concerns": []
+  },
+  {
+    "id": "clf-0115",
+    "answer": [
+      "B",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "だれがどの API を呼んだかは CloudTrail（B）、設定が以前どうだったかの履歴は Config（C）。A は脅威の検出、E は脆弱性の評価、D はベストプラクティスの確認で、どちらの記録も集めない。",
+    "concerns": []
+  }
+]
