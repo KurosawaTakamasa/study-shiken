@@ -78,10 +78,12 @@ export function CheckTiles<V extends string | number>({
     <fieldset data-check-tiles={name}>
       {/*
         legend は fieldset のいちばん最初の子でないと、まとまりの名前として読まれないので、外の div に入れない。
-        float-left ＝ 左に寄せて、右の「すべて選ぶ・外す」と同じ行に並べる（legend は flex の中に入れられないため）
+        スマホ（狭い画面）：見出しを1行めに置き、「すべて選ぶ・外す」はその下の行にする。
+          見出しが長い（例：「アルゴリズム・プログラミング」）と、同じ行ではボタンに隠れてしまったため（2026-12-01 に開発者が見つけた）。
+        sm 以上（広い画面）：sm:float-left で左に寄せ、右のボタンと同じ行に並べる（legend は flex の中に入れられないため）。
       */}
-      <legend className="float-left mt-1.5 mb-2 font-bold">{legend}</legend>
-      <div className="mb-2 flex flex-wrap items-center justify-end gap-2">
+      <legend className="mb-2 w-full font-bold sm:float-left sm:mt-1.5 sm:w-auto">{legend}</legend>
+      <div className="mb-2 flex flex-wrap items-center justify-start gap-2 sm:justify-end">
         {/* まとめて選ぶ・外すボタン（過去問道場の「全項目チェック ON／OFF」にあたる） */}
         <div className="flex gap-2">
           <button type="button" className={smallButton} disabled={allSelected} onClick={() => onChange(options.map((o) => o.value))}>
