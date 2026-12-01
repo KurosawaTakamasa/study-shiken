@@ -1015,3 +1015,9 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - 東京の Lambda 103個のうち、Node.js 22 は2つだけ。どちらも Amplify が自動で作る「ブランチをつなぐ部品」（AmplifyBranchLinkerCustomResource、dev と main）。自分たちの関数はすべて Node.js 24。
 - 原因は Amplify の部品（@aws-amplify/backend 1.25.1、最新）の中で Node.js 22 が決め打ちになっていること。配備のときだけ動く部品で、サイトの動きには関係しない。
 - **2027年3月に確かめる**：Amplify の更新で Node.js 24 になっていれば、部品を更新して配備する。まだなら、backend.ts でこの関数だけ Node.js 24 に上書きする（本番のバックエンドの変更なので、dev で確かめてから）。
+
+## 2026-12-01 AWS-6 共通のロジック（AWS クラウドプラクティショナー・SAA。docs/spec/13-aws-clf-saa.md）
+- [x] `packages/cert-core` を新しく作った（npm workspaces の packages/* に入る）。試験の設定 `ExamSpec`（exam-spec.ts：CLF-C02 は4分野 24/30/34/12%・65問90分・目安70%・難易度 60:40、SAA-C03 は 30/26/24/20%・65問130分・目安72%・35:65。どちらも模擬試験は3回まで・練習10問・ゲストは第1回だけ・複数選択は2つまで。分野名は公式の日本語の試験ガイドで確認）を引数で受け取る形の、採点・回の組み方（難易度の割合をそろえる・模擬試験の回数の上限）・ゲストの範囲・セッション・1問ずつ・マイページの集計（exam で絞る・合格の目安）・次の回・問題の型（body の `code`、key の `factCheck`）・解説の `code` の部品
+- [x] 回を組むスクリプトの土台：`src/build-files.ts`（読み終わった問題から sets.json と `<試験>-pool.json` の中身を作る）と `scripts/build-sets.ts`・`scripts/question-files.ts`（ファイルを読む部分。置き場所は apps/<試験>/content、AWS-1 の `packages/cert-content` と同じ）。`npm run sets:build -w @study-shiken/cert-core -- --exam clf`。問題がそろうまでは実行しない（0問でも空のファイルを書くため）
+- AWS AI（aif-core・apps/aif）は変えていない。cert-core は解説の部品の決まりだけ aif-core を使う
+- 確かめ：cert-core 73本（計画書の300問の配分のテストの問題で、模擬試験3回・練習29回・各回の分野の数と難易度）と型の確認、aif-core 70本・aif 109本の単体テスト、aif の build が通過
