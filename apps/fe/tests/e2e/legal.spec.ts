@@ -12,6 +12,11 @@
 */
 import { expect, test } from "@playwright/test";
 
+import { expectedPortalOrigin } from "./helpers/portal-origin";
+
+// 入口のサイトの URL。当てる画面（手元・dev・本番）で変わる（helpers/portal-origin.ts）
+const PORTAL = expectedPortalOrigin();
+
 test("ログイン画面：新規登録には、利用規約とプライバシーポリシーへの同意のチェックが必要", async ({ page }) => {
   await page.goto("/login");
   // 新規登録のタブ（共通のログイン画面 AuthScreen。タブは role="tab"）
@@ -21,10 +26,10 @@ test("ログイン画面：新規登録には、利用規約とプライバシ�
   const consent = page.getByLabel("利用規約とプライバシーポリシーに同意します");
   // 同意欄のリンクは、入口のサイトの規約・ポリシー（すべてのサイトで共通の文書。2026-11-29）
   const consentBox = page.getByTestId("signup-consent");
-  await expect(consentBox.getByRole("link", { name: "利用規約" })).toHaveAttribute("href", "https://study-shiken.com/legal/terms");
+  await expect(consentBox.getByRole("link", { name: "利用規約" })).toHaveAttribute("href", `${PORTAL}/legal/terms`);
   await expect(consentBox.getByRole("link", { name: "プライバシーポリシー" })).toHaveAttribute(
     "href",
-    "https://study-shiken.com/legal/privacy",
+    `${PORTAL}/legal/privacy`,
   );
   // リンクは新しいタブで開く（入力中の内容が消えないように）
   await expect(consentBox.getByRole("link", { name: "利用規約" })).toHaveAttribute("target", "_blank");

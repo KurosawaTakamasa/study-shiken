@@ -24,6 +24,9 @@ export const BATCHES_DIR = path.join(QUESTIONS_DIR, "batches");
 /** 模擬試験・練習のセット（scripts/build-sets.ts が作る） */
 export const SETS_FILE = path.join(process.cwd(), "content", "sets", "sets.json");
 
+/** 問題の分類（分野・細かい分野・難易度）の一覧（scripts/build-question-summaries.ts が作る。src/lib/sets.ts が読む） */
+export const QUESTION_SUMMARIES_FILE = path.join(process.cwd(), "content", "sets", "question-summaries.generated.json");
+
 /** SNS の配信専用の問題（M1.5）。問題プールと同じく、本文と正解・解説を別のフォルダに置く */
 export const SNS_DIR = path.join(process.cwd(), "content", "sns");
 export const SNS_BODY_DIR = path.join(SNS_DIR, "body");

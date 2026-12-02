@@ -14,7 +14,10 @@ export const alt = OG_ALT;
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
-/** 画像を作る（だれが見ても同じなので、ビルドのときに1回だけ作られる） */
-export default function Image() {
+/**
+ * 画像を作る（だれが見ても同じなので、ビルドのときに1回だけ作られる）。
+ * Workers の上での扱い（フォントの読み方・作り直し）は src/lib/og-image.tsx の先頭に書いています。
+ */
+export default async function Image() {
   return renderOgImage();
 }

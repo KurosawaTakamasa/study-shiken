@@ -244,7 +244,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
     og:title は `shared/brand.ts` の OG_TITLE（「スタディしけん｜基本情報技術者試験 科目B模試」。カードでは読みやすさのため空白あり）、
     og:description はトップの説明文（TAGLINE）。各ページは title だけを決めているので、どのページも同じカードになる。
   - 画像は `src/app/opengraph-image.tsx`・`twitter-image.tsx`（中身は `src/lib/og-image.tsx`。1200×630、ビルドのときに作る）。
-    日本語フォントは Noto Sans JP（OFL）を `scripts/og-font.sh` でサブセットにして `src/assets/fonts/` に同梱（約330KB×2、OFL.txt も同梱）。
+    日本語フォントは Noto Sans JP（OFL）を `scripts/og-font.sh` でサブセットにして `src/assets/fonts/` に同梱（約330KB×2、OFL.txt も同梱。2026-12-02 の CF-8 で `public/og-fonts/` に移した）。
     画像の文言に新しい漢字を足したら、このスクリプトを実行し直す。
   - 確認：build・lint・単体テスト228本が通過。手元の本番用サーバーで、/・/pricing・/mock の <head> に og:*・twitter:* が出ることと、画像の見た目を確認。
 - **2026-11-14 公開**：開発者の許可を得て、main のアクセス制限（Basic 認証）を外した（`aws amplify update-branch --no-enable-basic-auth`。ビルドし直しは不要）。
@@ -1047,4 +1047,5 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] CF-5 AWS 認定と入口の API：AWS AI・CLF・SAA の同梱ファイルを apps/api/src/content へ（今の Lambda もそこから読む）、17の操作を D1 に。結合テスト 337件。計画書の15章
 - [x] CF-6 画面を新しい API へ：/api/v1・/api/auth を API の Worker へ取り次ぐ共通の部品、共通のログイン画面（Amplify UI をやめた）、基本情報・入口・AWS AI のつなぎ替え。E2E は基本情報 231・入口 29・AWS AI 34 がすべて通過（手元の API に対して）。計画書の16章
 - [x] CF-7 定期実行・メール・秘密情報：Cron Trigger で X への今日の1問（切り替えまで止めておく）とシェアのカードの片付け、Lambda から X の部品を移した。結合テスト 349件。秘密の値と SES の鍵は、CF-8 で開発者が入れる（手順は計画書の17章）
-- [ ] CF-8〜CF-11
+- [x] CF-8 dev の環境：dev の D1・R2・5つの Worker（API・入口・基本情報・AWS AI）を作って出した。Workers でディスクを読む処理を直した（import と ASSETS）。dev の E2E は入口 30・AWS AI 35・基本情報 226 が通過。計画書の18章（CI はまだ）
+- [ ] CF-9〜CF-11

@@ -12,6 +12,7 @@
     "content:check": "tsx scripts/content-check.ts",
     "content:review": "tsx scripts/content-review.ts",
     "content:build-sets": "tsx scripts/build-sets.ts",
+    "content:build-summaries": "tsx scripts/build-question-summaries.ts",
     "sns:build": "tsx scripts/sns-build.ts",
     "sns:check": "tsx scripts/sns-check-one.ts",
     "sns:schedule": "tsx scripts/sns-schedule.ts",

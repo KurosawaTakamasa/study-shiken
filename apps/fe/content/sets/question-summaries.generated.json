@@ -1,0 +1,1702 @@
+{
+  "alg-0001": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1
+  },
+  "alg-0002": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 1
+  },
+  "alg-0003": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 2
+  },
+  "alg-0004": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2
+  },
+  "alg-0005": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1
+  },
+  "alg-0006": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 1
+  },
+  "alg-0007": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2
+  },
+  "alg-0008": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2
+  },
+  "alg-0009": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1
+  },
+  "alg-0010": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 1
+  },
+  "alg-0011": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2
+  },
+  "alg-0012": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 2
+  },
+  "alg-0013": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 1
+  },
+  "alg-0014": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 2
+  },
+  "alg-0015": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 2
+  },
+  "alg-0016": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 2
+  },
+  "alg-0017": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 1
+  },
+  "alg-0018": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 1
+  },
+  "alg-0019": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2
+  },
+  "alg-0020": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2
+  },
+  "alg-0021": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 1
+  },
+  "alg-0022": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 1
+  },
+  "alg-0023": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 2
+  },
+  "alg-0024": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2
+  },
+  "alg-0025": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2
+  },
+  "alg-0026": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 1
+  },
+  "alg-0027": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2
+  },
+  "alg-0028": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 3
+  },
+  "alg-0029": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 1
+  },
+  "alg-0030": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1
+  },
+  "alg-0031": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1
+  },
+  "alg-0032": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1
+  },
+  "alg-0033": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 1
+  },
+  "alg-0034": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 1
+  },
+  "alg-0035": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2
+  },
+  "alg-0036": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2
+  },
+  "alg-0037": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 2
+  },
+  "alg-0038": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2
+  },
+  "alg-0039": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 2
+  },
+  "alg-0040": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 2
+  },
+  "alg-0041": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2
+  },
+  "alg-0042": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2
+  },
+  "alg-0043": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2
+  },
+  "alg-0044": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 2
+  },
+  "alg-0045": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1
+  },
+  "alg-0046": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1
+  },
+  "alg-0047": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 1
+  },
+  "alg-0048": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1
+  },
+  "alg-0049": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1
+  },
+  "alg-0050": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1
+  },
+  "alg-0051": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 2
+  },
+  "alg-0052": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 2
+  },
+  "alg-0053": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 2
+  },
+  "alg-0054": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2
+  },
+  "alg-0055": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2
+  },
+  "alg-0056": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2
+  },
+  "alg-0057": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 2
+  },
+  "alg-0058": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2
+  },
+  "alg-0059": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2
+  },
+  "alg-0060": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 2
+  },
+  "alg-0061": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 1
+  },
+  "alg-0062": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1
+  },
+  "alg-0063": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1
+  },
+  "alg-0064": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1
+  },
+  "alg-0065": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1
+  },
+  "alg-0066": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1
+  },
+  "alg-0067": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 2
+  },
+  "alg-0068": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2
+  },
+  "alg-0069": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 2
+  },
+  "alg-0070": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 2
+  },
+  "alg-0071": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2
+  },
+  "alg-0072": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2
+  },
+  "alg-0073": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2
+  },
+  "alg-0074": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2
+  },
+  "alg-0075": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 2
+  },
+  "alg-0076": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 2
+  },
+  "alg-0077": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 1
+  },
+  "alg-0078": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1
+  },
+  "alg-0079": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1
+  },
+  "alg-0080": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1
+  },
+  "alg-0081": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 1
+  },
+  "alg-0082": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 1
+  },
+  "alg-0083": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2
+  },
+  "alg-0084": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2
+  },
+  "alg-0085": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2
+  },
+  "alg-0086": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 2
+  },
+  "alg-0087": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2
+  },
+  "alg-0088": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 2
+  },
+  "alg-0089": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2
+  },
+  "alg-0090": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 2
+  },
+  "alg-0091": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 3
+  },
+  "alg-0092": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 2
+  },
+  "alg-0093": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 2
+  },
+  "alg-0094": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1
+  },
+  "alg-0095": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 1
+  },
+  "alg-0096": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 1
+  },
+  "alg-0097": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 1
+  },
+  "alg-0098": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 1
+  },
+  "alg-0099": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2
+  },
+  "alg-0100": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 2
+  },
+  "alg-0101": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2
+  },
+  "alg-0102": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 1
+  },
+  "alg-0103": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2
+  },
+  "alg-0104": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 2
+  },
+  "alg-0105": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 2
+  },
+  "alg-0106": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2
+  },
+  "alg-0107": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2
+  },
+  "alg-0108": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 3
+  },
+  "alg-0109": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 2
+  },
+  "alg-0110": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 2
+  },
+  "alg-0111": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 2
+  },
+  "alg-0112": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 3
+  },
+  "alg-0113": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 3
+  },
+  "alg-0114": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 3
+  },
+  "alg-0115": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 3
+  },
+  "alg-0116": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 3
+  },
+  "alg-0117": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 3
+  },
+  "alg-0118": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 2
+  },
+  "alg-0119": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2
+  },
+  "alg-0120": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2
+  },
+  "alg-0121": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2
+  },
+  "alg-0122": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 3
+  },
+  "alg-0123": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 3
+  },
+  "alg-0124": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 3
+  },
+  "alg-0125": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 3
+  },
+  "alg-0126": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 3
+  },
+  "alg-0127": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 3
+  },
+  "alg-0128": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 3
+  },
+  "alg-0129": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 2
+  },
+  "alg-0130": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 3
+  },
+  "alg-0131": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 3
+  },
+  "alg-0132": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 3
+  },
+  "alg-0133": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 3
+  },
+  "alg-0134": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 3
+  },
+  "alg-0135": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 3
+  },
+  "alg-0136": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 2
+  },
+  "alg-0137": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2
+  },
+  "alg-0138": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2
+  },
+  "alg-0139": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 2
+  },
+  "alg-0140": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 2
+  },
+  "alg-0141": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 3
+  },
+  "alg-0142": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 3
+  },
+  "alg-0143": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 3
+  },
+  "alg-0144": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 3
+  },
+  "alg-0145": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 3
+  },
+  "alg-0146": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2
+  },
+  "alg-0147": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 3
+  },
+  "alg-0148": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 3
+  },
+  "alg-0149": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 2
+  },
+  "alg-0150": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 2
+  },
+  "alg-0151": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 3
+  },
+  "alg-0152": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 3
+  },
+  "alg-0153": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 3
+  },
+  "alg-0154": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 3
+  },
+  "alg-0155": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2
+  },
+  "alg-0156": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 3
+  },
+  "alg-0157": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 3
+  },
+  "alg-0158": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 3
+  },
+  "alg-0159": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2
+  },
+  "alg-0160": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2
+  },
+  "alg-0161": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 2
+  },
+  "alg-0162": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 3
+  },
+  "alg-0163": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 1
+  },
+  "alg-0164": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 3
+  },
+  "alg-0165": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 3
+  },
+  "alg-0166": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2
+  },
+  "alg-0167": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 3
+  },
+  "alg-0168": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2
+  },
+  "alg-0169": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 3
+  },
+  "alg-0170": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 2
+  },
+  "alg-0171": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2
+  },
+  "alg-0172": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 2
+  },
+  "alg-0173": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2
+  },
+  "alg-0174": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 3
+  },
+  "alg-0175": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 3
+  },
+  "alg-0176": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 3
+  },
+  "alg-0177": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 2
+  },
+  "alg-0178": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 3
+  },
+  "alg-0179": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 1
+  },
+  "alg-0180": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 3
+  },
+  "alg-0181": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 3
+  },
+  "alg-0182": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2
+  },
+  "alg-0183": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 3
+  },
+  "alg-0184": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2
+  },
+  "alg-0185": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 3
+  },
+  "alg-0186": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 2
+  },
+  "alg-0187": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2
+  },
+  "alg-0188": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 2
+  },
+  "alg-0189": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2
+  },
+  "alg-0190": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 3
+  },
+  "alg-0191": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 3
+  },
+  "alg-0192": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 3
+  },
+  "alg-0193": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 2
+  },
+  "alg-0194": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 3
+  },
+  "alg-0195": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 1
+  },
+  "alg-0196": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 3
+  },
+  "alg-0197": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 3
+  },
+  "alg-0198": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2
+  },
+  "alg-0199": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 3
+  },
+  "alg-0200": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2
+  },
+  "alg-0201": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 3
+  },
+  "alg-0202": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 2
+  },
+  "alg-0203": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2
+  },
+  "alg-0204": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 2
+  },
+  "alg-0205": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2
+  },
+  "alg-0206": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 3
+  },
+  "alg-0207": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 3
+  },
+  "alg-0208": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 3
+  },
+  "alg-0209": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 2
+  },
+  "alg-0210": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 3
+  },
+  "alg-0211": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 1
+  },
+  "alg-0212": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 3
+  },
+  "alg-0213": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 3
+  },
+  "alg-0214": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2
+  },
+  "alg-0215": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 3
+  },
+  "alg-0216": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2
+  },
+  "alg-0217": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 3
+  },
+  "alg-0218": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 2
+  },
+  "alg-0219": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2
+  },
+  "alg-0220": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 2
+  },
+  "alg-0221": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2
+  },
+  "alg-0222": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 3
+  },
+  "alg-0223": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 3
+  },
+  "alg-0224": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 3
+  },
+  "alg-0225": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 2
+  },
+  "alg-0226": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 3
+  },
+  "alg-0227": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 1
+  },
+  "alg-0228": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 3
+  },
+  "alg-0229": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 3
+  },
+  "alg-0230": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2
+  },
+  "alg-0231": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 3
+  },
+  "alg-0232": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2
+  },
+  "alg-0233": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 3
+  },
+  "alg-0234": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 2
+  },
+  "alg-0235": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2
+  },
+  "alg-0236": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 2
+  },
+  "alg-0237": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2
+  },
+  "alg-0238": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 3
+  },
+  "alg-0239": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 3
+  },
+  "alg-0240": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 3
+  },
+  "alg-0241": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 2
+  },
+  "alg-0242": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 3
+  },
+  "alg-0243": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 1
+  },
+  "alg-0244": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 3
+  },
+  "alg-0245": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 3
+  },
+  "alg-0246": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2
+  },
+  "alg-0247": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 3
+  },
+  "alg-0248": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2
+  },
+  "alg-0249": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 3
+  },
+  "alg-0250": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 2
+  },
+  "alg-0251": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2
+  },
+  "alg-0252": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 2
+  },
+  "alg-0253": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2
+  },
+  "alg-0254": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 3
+  },
+  "alg-0255": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 3
+  },
+  "alg-0256": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 3
+  },
+  "alg-0257": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 2
+  },
+  "alg-0258": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 3
+  },
+  "alg-0259": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 1
+  },
+  "alg-0260": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 3
+  },
+  "alg-0261": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 3
+  },
+  "alg-0262": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2
+  },
+  "alg-0263": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 3
+  },
+  "alg-0264": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2
+  },
+  "alg-0265": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 1
+  },
+  "alg-0266": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 2
+  },
+  "alg-0267": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2
+  },
+  "alg-0268": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2
+  },
+  "alg-0269": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 3
+  },
+  "alg-0270": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 3
+  },
+  "alg-0271": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 3
+  },
+  "alg-0272": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 2
+  },
+  "sec-0001": {
+    "category": "security",
+    "subCategory": "auth",
+    "difficulty": 1
+  },
+  "sec-0002": {
+    "category": "security",
+    "subCategory": "incident",
+    "difficulty": 1
+  },
+  "sec-0003": {
+    "category": "security",
+    "subCategory": "auth",
+    "difficulty": 1
+  },
+  "sec-0004": {
+    "category": "security",
+    "subCategory": "threat",
+    "difficulty": 1
+  },
+  "sec-0005": {
+    "category": "security",
+    "subCategory": "auth",
+    "difficulty": 1
+  },
+  "sec-0006": {
+    "category": "security",
+    "subCategory": "management",
+    "difficulty": 1
+  },
+  "sec-0007": {
+    "category": "security",
+    "subCategory": "management",
+    "difficulty": 2
+  },
+  "sec-0008": {
+    "category": "security",
+    "subCategory": "management",
+    "difficulty": 1
+  },
+  "sec-0009": {
+    "category": "security",
+    "subCategory": "incident",
+    "difficulty": 2
+  },
+  "sec-0010": {
+    "category": "security",
+    "subCategory": "management",
+    "difficulty": 1
+  },
+  "sec-0011": {
+    "category": "security",
+    "subCategory": "auth",
+    "difficulty": 2
+  },
+  "sec-0012": {
+    "category": "security",
+    "subCategory": "incident",
+    "difficulty": 1
+  },
+  "sec-0013": {
+    "category": "security",
+    "subCategory": "threat",
+    "difficulty": 2
+  },
+  "sec-0014": {
+    "category": "security",
+    "subCategory": "management",
+    "difficulty": 1
+  },
+  "sec-0015": {
+    "category": "security",
+    "subCategory": "threat",
+    "difficulty": 2
+  },
+  "sec-0016": {
+    "category": "security",
+    "subCategory": "auth",
+    "difficulty": 1
+  },
+  "sec-0017": {
+    "category": "security",
+    "subCategory": "auth",
+    "difficulty": 2
+  },
+  "sec-0018": {
+    "category": "security",
+    "subCategory": "network",
+    "difficulty": 1
+  },
+  "sec-0019": {
+    "category": "security",
+    "subCategory": "incident",
+    "difficulty": 2
+  },
+  "sec-0020": {
+    "category": "security",
+    "subCategory": "threat",
+    "difficulty": 1
+  },
+  "sec-0021": {
+    "category": "security",
+    "subCategory": "management",
+    "difficulty": 1
+  },
+  "sec-0022": {
+    "category": "security",
+    "subCategory": "management",
+    "difficulty": 1
+  },
+  "sec-0023": {
+    "category": "security",
+    "subCategory": "incident",
+    "difficulty": 2
+  },
+  "sec-0024": {
+    "category": "security",
+    "subCategory": "auth",
+    "difficulty": 1
+  },
+  "sec-0025": {
+    "category": "security",
+    "subCategory": "management",
+    "difficulty": 1
+  },
+  "sec-0026": {
+    "category": "security",
+    "subCategory": "threat",
+    "difficulty": 2
+  },
+  "sec-0027": {
+    "category": "security",
+    "subCategory": "crypto",
+    "difficulty": 2
+  },
+  "sec-0028": {
+    "category": "security",
+    "subCategory": "crypto",
+    "difficulty": 2
+  },
+  "sec-0029": {
+    "category": "security",
+    "subCategory": "crypto",
+    "difficulty": 2
+  },
+  "sec-0030": {
+    "category": "security",
+    "subCategory": "crypto",
+    "difficulty": 2
+  },
+  "sec-0031": {
+    "category": "security",
+    "subCategory": "crypto",
+    "difficulty": 3
+  },
+  "sec-0032": {
+    "category": "security",
+    "subCategory": "crypto",
+    "difficulty": 3
+  },
+  "sec-0033": {
+    "category": "security",
+    "subCategory": "network",
+    "difficulty": 2
+  },
+  "sec-0034": {
+    "category": "security",
+    "subCategory": "network",
+    "difficulty": 2
+  },
+  "sec-0035": {
+    "category": "security",
+    "subCategory": "network",
+    "difficulty": 3
+  },
+  "sec-0036": {
+    "category": "security",
+    "subCategory": "network",
+    "difficulty": 2
+  },
+  "sec-0037": {
+    "category": "security",
+    "subCategory": "network",
+    "difficulty": 3
+  },
+  "sec-0038": {
+    "category": "security",
+    "subCategory": "threat",
+    "difficulty": 2
+  },
+  "sec-0039": {
+    "category": "security",
+    "subCategory": "threat",
+    "difficulty": 3
+  },
+  "sec-0040": {
+    "category": "security",
+    "subCategory": "incident",
+    "difficulty": 2
+  },
+  "sec-0041": {
+    "category": "security",
+    "subCategory": "crypto",
+    "difficulty": 2
+  },
+  "sec-0042": {
+    "category": "security",
+    "subCategory": "auth",
+    "difficulty": 1
+  },
+  "sec-0043": {
+    "category": "security",
+    "subCategory": "network",
+    "difficulty": 2
+  },
+  "sec-0044": {
+    "category": "security",
+    "subCategory": "threat",
+    "difficulty": 2
+  },
+  "sec-0045": {
+    "category": "security",
+    "subCategory": "crypto",
+    "difficulty": 2
+  },
+  "sec-0046": {
+    "category": "security",
+    "subCategory": "auth",
+    "difficulty": 1
+  },
+  "sec-0047": {
+    "category": "security",
+    "subCategory": "network",
+    "difficulty": 2
+  },
+  "sec-0048": {
+    "category": "security",
+    "subCategory": "threat",
+    "difficulty": 2
+  },
+  "sec-0049": {
+    "category": "security",
+    "subCategory": "incident",
+    "difficulty": 2
+  },
+  "sec-0050": {
+    "category": "security",
+    "subCategory": "management",
+    "difficulty": 1
+  },
+  "sec-0051": {
+    "category": "security",
+    "subCategory": "crypto",
+    "difficulty": 2
+  },
+  "sec-0052": {
+    "category": "security",
+    "subCategory": "network",
+    "difficulty": 2
+  },
+  "sec-0053": {
+    "category": "security",
+    "subCategory": "threat",
+    "difficulty": 2
+  },
+  "sec-0054": {
+    "category": "security",
+    "subCategory": "auth",
+    "difficulty": 1
+  },
+  "sec-0055": {
+    "category": "security",
+    "subCategory": "incident",
+    "difficulty": 2
+  },
+  "sec-0056": {
+    "category": "security",
+    "subCategory": "crypto",
+    "difficulty": 2
+  },
+  "sec-0057": {
+    "category": "security",
+    "subCategory": "network",
+    "difficulty": 2
+  },
+  "sec-0058": {
+    "category": "security",
+    "subCategory": "management",
+    "difficulty": 1
+  },
+  "sec-0059": {
+    "category": "security",
+    "subCategory": "threat",
+    "difficulty": 2
+  },
+  "sec-0060": {
+    "category": "security",
+    "subCategory": "incident",
+    "difficulty": 2
+  },
+  "sec-0061": {
+    "category": "security",
+    "subCategory": "crypto",
+    "difficulty": 2
+  },
+  "sec-0062": {
+    "category": "security",
+    "subCategory": "auth",
+    "difficulty": 1
+  },
+  "sec-0063": {
+    "category": "security",
+    "subCategory": "network",
+    "difficulty": 2
+  },
+  "sec-0064": {
+    "category": "security",
+    "subCategory": "management",
+    "difficulty": 2
+  },
+  "sec-0065": {
+    "category": "security",
+    "subCategory": "incident",
+    "difficulty": 2
+  },
+  "sec-0066": {
+    "category": "security",
+    "subCategory": "threat",
+    "difficulty": 2
+  },
+  "sec-0067": {
+    "category": "security",
+    "subCategory": "auth",
+    "difficulty": 2
+  },
+  "sec-0068": {
+    "category": "security",
+    "subCategory": "network",
+    "difficulty": 3
+  }
+}

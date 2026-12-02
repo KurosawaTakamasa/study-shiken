@@ -13,13 +13,28 @@
 
   ■ 日本語のフォント
     画像を作るサーバーには日本語のフォントがないことがあるので、Noto Sans JP（SIL Open Font License。同梱・再配布してよい）を
-    src/assets/fonts/ に置いて読み込みます。基本情報のアプリと同じファイルで、よく使う漢字（JIS 第1水準）とかなが入っています。
+    public/og-fonts/ に置いて読み込みます。基本情報のアプリと同じファイルで、よく使う漢字（JIS 第1水準）とかなが入っています。
     第2水準の漢字など、入っていない字を使うと「□」になるので、文言を変えたら画像を見て確かめてください。
+
+  ■ フォントの読み方（Cloudflare 移行の CF-8。2026-12-02。入口のアプリ apps/portal/src/lib/og-image.tsx と同じ形）
+    以前は、このファイルが読み込まれたときに fs の readFile で src/assets/fonts/ から読んでいました。
+    ところが Cloudflare Workers（この画面のサーバーが動く所）には、ディスク（ファイルを置いておく場所）がありません。
+    ビルドのときに作り置いた画像を返す間は動きますが、作り置きが消えて Worker の中で画像を作り直すことになると、
+    フォントが読めずに 500 のエラーになります。
+    そこでフォントを public/og-fonts/ に移し、読む所を次の2つに分けました。
+      - Workers の上 … 静的なファイルの置き場所（Workers Static Assets）から、ASSETS という口（binding）で取り出す。
+                        OpenNext が public/ の中身をこの置き場所に入れてくれます（wrangler.jsonc の assets）。
+      - ディスクがある所（next build のときの作り置き・next dev・Vitest）… これまでどおり readFile で読む。
+    フォントをプログラムに取り込む（import でバイト列にする）方法もありますが、2つで約 2.7MB あり、
+    このアプリは問題（約 1.7MB）もプログラムに取り込んでいる（src/lib/questions.server.ts）ので、
+    Worker のプログラムの大きさの上限に近づかないよう、置き場所から取り出す形にしました。
+    public/ に置いたので、フォントは /og-fonts/… でだれでも取れますが、無料で配ってよいフォント（OFL。同じフォルダの OFL.txt）なので問題ありません。
 */
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
+import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 
 import { OG_IMAGE_ALT, SITE_NAME } from "@/lib/brand";
@@ -40,13 +55,58 @@ const COLOR = {
   sel: "#2c6bd6",
 };
 
-/*
-  フォントのファイルを読む。関数の外で await すると、このファイルが読み込まれたときに1回だけ読みます。
-  process.cwd() は、ビルドを動かしているフォルダ（apps/aif）。
-*/
-const FONT_DIR = join(process.cwd(), "src/assets/fonts");
-const fontBold = await readFile(join(FONT_DIR, "NotoSansJP-Bold-og.ttf"));
-const fontRegular = await readFile(join(FONT_DIR, "NotoSansJP-Regular-og.ttf"));
+/** フォントのファイルを置いたフォルダ（public の中。URL では /og-fonts/…） */
+const FONT_PATH = "og-fonts";
+
+/** 静的なファイルの置き場所を呼ぶ口（Workers Static Assets の binding）の形 */
+type AssetsFetcher = { fetch: (request: Request) => Promise<Response> };
+
+/**
+ * いま Cloudflare Workers の上で動いているかを調べる。
+ * Workers の中では navigator.userAgent が "Cloudflare-Workers" になる（Node.js では "Node.js/…"）。
+ *
+ * @returns Workers の上なら true
+ */
+function isOnWorkers(): boolean {
+  return typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers";
+}
+
+/**
+ * フォントのファイル1つを、バイト列（ArrayBuffer）で読む。
+ *
+ * "use cache" ＝ この関数の結果を取っておき、次からは読み直さずに使い回す、という Next.js の指定（Cache Components）。
+ * フォントはだれが見ても同じなので、取っておいてよいものです。付けている理由は2つあります。
+ *   1. Workers の上で画像を作り直すとき、Next.js は「作り置きのページ」として作ります。その中で、取っておかない
+ *      読み込み（ASSETS からの取り出し）をすると「作り置きにできない読み込みをした」というエラーで止まります
+ *      （入口のアプリで、手元の Workers〈wrangler dev〉で確かめた。2026-12-02）。"use cache" の中の読み込みなら、作り置きの中でもできます。
+ *   2. 同じ Worker の中で、2回目からは読み直さずに済みます。
+ * cacheLife("max") ＝ 取っておく長さを最長にする指定。フォントはビルドしない限り変わらないので。
+ *
+ * @param fileName ファイルの名前（例："NotoSansJP-Bold-og.ttf"）
+ * @returns フォントのバイト列
+ */
+async function loadFont(fileName: string): Promise<ArrayBuffer> {
+  "use cache";
+  cacheLife("max");
+  if (isOnWorkers()) {
+    /*
+      getCloudflareContext ＝ OpenNext（Next.js を Workers で動かす道具）が用意する、env（binding の一覧）を取り出す関数。
+      env.ASSETS.fetch に渡す URL の「場所」（https://assets.local）は使われず、道（/og-fonts/…）だけが意味を持つ。
+      import を関数の中に書くのは、Workers の外（next build・Vitest）でこの部品を読み込まずに済ませるため。
+    */
+    const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+    const { env } = await getCloudflareContext({ async: true });
+    const assets = (env as { ASSETS?: AssetsFetcher }).ASSETS;
+    if (!assets) throw new Error("静的なファイルの置き場所（ASSETS）につなぐ口がありません");
+    const res = await assets.fetch(new Request(`https://assets.local/${FONT_PATH}/${fileName}`));
+    if (!res.ok) throw new Error(`OGP 画像のフォントが読めません（${fileName}：${res.status}）`);
+    return res.arrayBuffer();
+  }
+  // ディスクがある所。process.cwd() は apps/aif（next build・next dev・Vitest はこのフォルダで動かす）
+  const buf = await readFile(join(process.cwd(), "public", FONT_PATH, fileName));
+  // Buffer は大きな入れ物の一部を指すことがあるので、このファイルの分だけを切り出した ArrayBuffer にする
+  return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer;
+}
 
 /**
  * 右側に置く「試験の画面の見本」。A〜D の選択肢と、複数選択の印を図形だけで小さく描きます
@@ -132,9 +192,16 @@ function ExamMock() {
 /**
  * OGP 画像（PNG）を作って返す。
  *
+ * async（非同期の関数）にしたのは、フォントを読み終えるのを待ってから画像を作るため。
+ *
  * @returns ImageResponse（opengraph-image.tsx・twitter-image.tsx の default export がそのまま返す）
  */
-export function renderOgImage(): ImageResponse {
+export async function renderOgImage(): Promise<ImageResponse> {
+  // 2つのフォント（ふつう・太字）を同時に読む（Promise.all ＝ 複数の「あとで結果が届く約束」を、すべて届くまで待つ）
+  const [fontRegular, fontBold] = await Promise.all([
+    loadFont("NotoSansJP-Regular-og.ttf"),
+    loadFont("NotoSansJP-Bold-og.ttf"),
+  ]);
   return new ImageResponse(
     (
       <div

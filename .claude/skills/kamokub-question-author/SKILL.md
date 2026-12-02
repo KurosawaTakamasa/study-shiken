@@ -69,6 +69,7 @@ content/questions/batches/<バッチ名>.json … このバッチに含まれる
 ## 作り終えたら
 
 1. `npm run content:check` が通ることを確認する。
+   問題を足したり、分野・細かい分野・難易度を直したりしたときは、`npm run content:build-summaries` も実行する（Cloudflare の画面の Worker が読む分類の一覧。2026-12-02 の CF-8）。
 2. バッチファイルを作り、開発者に「バッチ名・問題ID・分野・難易度・テーマ」の一覧を報告する。
 3. 「**新しいセッション**で `kamokub-question-verify` を使い、このバッチを検証してください」と伝える。このセッションで続けて検証しない（作ったときの考えに引っぱられるため）。
 

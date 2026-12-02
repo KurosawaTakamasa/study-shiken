@@ -6,18 +6,26 @@ import { expect, test } from "@playwright/test";
 
 import setsJson from "../../content/sets/sets.json";
 
-/*
-  入口のサイトの URL。dev のサイトに当てるとき（E2E_BASE_URL に dev が入る）は、dev のビルドが dev の入口へリンクするので、
-  dev.study-shiken.com を期待する（brand の PORTAL_ORIGIN と next.config.ts の説明。2026-11-29）。
-*/
-const PORTAL = (process.env.E2E_BASE_URL ?? "").includes("dev") ? "https://dev.study-shiken.com" : "https://study-shiken.com";
+import { expectedPortalOrigin } from "./helpers/portal-origin";
 
+// 入口のサイトの URL（フッターのリンク先）。当てる画面（手元・dev・本番）で変わる（helpers/portal-origin.ts）
+const PORTAL = expectedPortalOrigin();
 
 test("トップページが開ける", async ({ page }) => {
   // async / await ＝ 時間のかかる処理（ページの読み込みなど）が終わるのを待ってから次へ進む書き方
   const response = await page.goto("/");
   expect(response?.ok()).toBe(true);
   await expect(page.locator("body")).toBeVisible();
+});
+
+/*
+  開発用の問題プレビュー（/preview）は、本番のビルドでは 404 になる（正解・解説がまとめて見えてしまうため）。
+  手元の開発サーバーでは表示するので、公開された画面（E2E_BASE_URL。Cloudflare の dev・本番）に当てるときだけ確かめる。
+*/
+test("公開された画面では、開発用の問題プレビュー（/preview）が 404 になる", async ({ page }) => {
+  test.skip(!process.env.E2E_BASE_URL, "手元の開発サーバーでは表示するため");
+  const response = await page.goto("/preview");
+  expect(response?.status()).toBe(404);
 });
 
 /*

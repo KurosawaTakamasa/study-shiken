@@ -9,6 +9,11 @@
   M2 以降、本番の採点は Lambda が DynamoDB から読むので、この関数は使わなくなります。
 
   import "server-only" があるので、ブラウザ側の部品から読み込むとビルドがエラーになります。
+
+  ■ 今これを使うのは、開発用のプレビュー画面（/preview）だけ（Cloudflare 移行の CF-8。2026-12-02）
+    画面のサーバーが動く Cloudflare Workers には、ディスクがありません。ここの fs の読み込みは、手元の開発サーバー（next dev）でしか動きません。
+    /preview は本番のビルドでは、ファイルを読む前に 404 にするので、Workers では呼ばれません。
+    正解・解説を、画面の Worker のプログラムに取り込む（import する）こともしていません（採点は API の Worker で行う）。
 */
 import "server-only";
 

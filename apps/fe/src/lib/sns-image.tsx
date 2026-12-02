@@ -25,13 +25,12 @@
     よく使う漢字（JIS 第1水準）は入れてあるので、ふつうの問題文なら作り直しは要りません。
 */
 
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
-
 import { ImageResponse } from "next/og";
 
 import { SITE_NAME, SITE_ORIGIN } from "../../shared/brand";
 import { CATEGORY_LABELS, CHOICES, type Block, type QuestionBody } from "@/types/question";
+
+import { loadOgFonts } from "./og-fonts";
 
 /** 画像の大きさ（4:3。X のタイムラインで、切り取られずに全体が見える比率） */
 export const SNS_IMAGE_SIZE = { width: 1200, height: 900 };
@@ -55,23 +54,10 @@ const CODE_FONT_SIZE = 23;
 const CODE_INDENT_PX = 12;
 
 /*
-  フォントを読む。
-  1回読んだら、その結果（Promise ＝ あとで値が届く約束）を覚えておき、2回目からは読み直しません。
-  ファイルの一番外側ではなく関数の中で読むのは、問題が見つからないとき（404）には読まずに済ませるためです。
-
-  ファイルの場所は、src/lib/og-image.tsx と同じく join(process.cwd(), "src/assets/fonts", "ファイル名") と、
-  1回で全部書いています（Next.js が「どのファイルを読むか」を読み取りやすい書き方）。
+  フォントは、画像を作るときに src/lib/og-fonts.ts の loadOgFonts で読みます（1回読んだら使い回す）。
+  関数の中で読むのは、見つからないとき（404）には読まずに済ませるためです。
+  Cloudflare Workers にはディスクがないので、fs で直接は読みません（読み方は og-fonts.ts の先頭の説明）。
 */
-let fontsPromise: Promise<{ regular: Buffer; bold: Buffer }> | null = null;
-function loadFonts() {
-  if (!fontsPromise) {
-    fontsPromise = Promise.all([
-      readFile(join(process.cwd(), "src/assets/fonts", "NotoSansJP-Regular-og.ttf")),
-      readFile(join(process.cwd(), "src/assets/fonts", "NotoSansJP-Bold-og.ttf")),
-    ]).then(([regular, bold]) => ({ regular, bold }));
-  }
-  return fontsPromise;
-}
 
 /**
  * 問題文の中の書き方（{{a}} ＝ 空欄、**語句** ＝ 太字）を、画像用のふつうの文字に直す。
@@ -168,7 +154,7 @@ function Options({ items, fontSize = 28 }: { items: string[]; fontSize?: number 
  * @returns ImageResponse（画像の Response。Route Handler がそのまま返せる）
  */
 export async function renderSnsImage(body: QuestionBody): Promise<ImageResponse> {
-  const fonts = await loadFonts();
+  const fonts = await loadOgFonts();
   // 解答群（list か grid）を探す。配信専用の問題は、このどちらかを1つだけ持つ（content:check で確認済み）
   const options = body.blocks.flatMap((block) => (block.t === "list" || block.t === "grid" ? block.items : []));
   // プログラムがあるかどうかで、並べ方を変える（書ける長さの決まりは shared/sns.ts の SNS_IMAGE_LIMITS）

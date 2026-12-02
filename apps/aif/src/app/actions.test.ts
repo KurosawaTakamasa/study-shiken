@@ -2,7 +2,7 @@
   ゲストのサーバーアクション（actions.ts）の単体テスト（MX-7 後半）。
   画面を通さずに直接呼んでも、ゲストの範囲の外の回は断られること、解く前に正解が返らないこと、
   採点する問題が回の ID から決まること（画面から送った ID の一覧は使わない）を確かめます。
-  本物の content/（sets.json と問題のファイル）を読みます。
+  本物の問題（scripts/build-sets.ts が作る ../api/src/content/aif-pool.json。src/lib/questions.server.ts が取り込む）を使います。
 */
 import { describe, expect, it, vi } from "vitest";
 

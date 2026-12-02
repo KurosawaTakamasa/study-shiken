@@ -77,7 +77,7 @@ const PREVIEW_COUNT = 4;
 
 /**
  * 出題モードのタブの中身を作る（2026-12-01）。
- * 回の一覧は content/sets/sets.json（loadSets）から、回の ID と名前だけを使います（問題の ID などは使わない）。
+ * 回の一覧（src/lib/questions.server.ts の loadSets。中身は content/sets/sets.json と同じ）から、回の ID と名前だけを使います（問題の ID などは使わない）。
  *
  * @returns Tabs に渡すタブの一覧
  */

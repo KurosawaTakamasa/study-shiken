@@ -12,6 +12,13 @@ const nextConfig: NextConfig = {
   */
   transpilePackages: ["@study-shiken/ui"],
   /*
+    ■ 正解・解説のファイルを、組み立ての結果に入れない（Cloudflare 移行の CF-8。CLAUDE.md のルール1）
+    開発用の /preview（本番では 404）が正解・解説（content/questions/key）を読むので、Next.js の「使うファイルの追跡」
+    （output file tracing）が、組み立ての結果（.open-next の中）に key のファイルを写していました。
+    Worker のプログラムにも、だれでも取れるファイルにも入らないことは確かめてありますが、念のため、追跡から外します。
+  */
+  outputFileTracingExcludes: { "*": ["content/questions/key/**"] },
+  /*
     ■ 利用規約・プライバシーポリシーの引っ越し（2026-11-29。開発者の指示）
     規約とポリシーは、すべてのサイトで共通の文書として、入口のサイト（study-shiken.com）で管理することにしました。
     今までの URL（このアプリの /legal/terms・/legal/privacy）を開いた人を、入口のページへ転送します。

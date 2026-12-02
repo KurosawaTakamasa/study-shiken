@@ -3,7 +3,7 @@
   /practice：分野別の練習の回の一覧（1回10問・時間なし）
   ================================================================
   5つの分野ごとに、決まった回（第1回〜）を並べます（2026-11-29 MX-7 後半。開発者の決定）。
-  回の一覧は content/sets/sets.json から読みます。各分野の第1回は登録なしで解けます。
+  回の一覧は scripts/build-sets.ts が作ったもの（src/lib/questions.server.ts の loadSets）を使います。各分野の第1回は登録なしで解けます。
 */
 
 import { DOMAINS } from "@study-shiken/aif-core/domains";

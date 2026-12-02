@@ -19,18 +19,16 @@
   ■ 日本語のフォントを同梱する理由
     画像を作るサーバーには日本語のフォントが入っていないことがあり、そのままだと文字が「□」になります。
     そこで、Noto Sans JP（SIL Open Font License。同梱・再配布してよいライセンス）を
-    src/assets/fonts/ に置いて読み込みます。元のファイルは約9MB と大きいので、画像に使う文字だけを残した
+    public/og-fonts/ に置いて読み込みます（読み方は src/lib/og-fonts.ts。Cloudflare Workers にはディスクがないため）。元のファイルは約9MB と大きいので、画像に使う文字だけを残した
     小さなファイル（サブセット）にしています。作り方は scripts/og-font.sh を見てください。
     ここの文言を変えて、新しい漢字を使ったときは、scripts/og-font.sh を実行し直します
     （しないと、その字だけが「□」になる）。
 */
 
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
-
 import { ImageResponse } from "next/og";
 
 import { OG_TITLE, SITE_NAME } from "../../shared/brand";
+import { loadOgFonts } from "./og-fonts";
 
 /** 画像の大きさ。X の summary_large_image・Facebook が勧める 1.91:1 */
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -58,20 +56,10 @@ const COLOR = {
 };
 
 /*
-  フォントのファイルを読む（CF-1 の試作：読み込まれた瞬間ではなく、画像を作るときに初めて読む形に変えた）。
+  フォントは、画像を作るときに初めて読みます（src/lib/og-fonts.ts の loadOgFonts）。
   ファイルの一番外側で読むと、ページの題名（metadata）を作るためにこのファイルが読み込まれただけで読みに行き、
-  ディスクのない Cloudflare Workers では失敗して、記事などのページが表示できなくなったため。
-  1回読んだら fontsPromise に覚えておき、画像を作るたびに読み直さない。
+  ディスクのない Cloudflare Workers では失敗して、記事などのページが表示できなくなったため（CF-1 の試作）。
 */
-const FONT_DIR = join(process.cwd(), "src/assets/fonts");
-let fontsPromise: Promise<[Buffer, Buffer]> | null = null;
-function loadFonts(): Promise<[Buffer, Buffer]> {
-  fontsPromise ??= Promise.all([
-    readFile(join(FONT_DIR, "NotoSansJP-Bold-og.ttf")),
-    readFile(join(FONT_DIR, "NotoSansJP-Regular-og.ttf")),
-  ]);
-  return fontsPromise;
-}
 
 /**
  * 右側に置く「CBT の画面の見本」。
@@ -166,7 +154,7 @@ function CbtMock() {
  * @returns ImageResponse（画像の Response。opengraph-image.tsx の default export がそのまま返す）
  */
 export async function renderOgImage(): Promise<ImageResponse> {
-  const [fontBold, fontRegular] = await loadFonts();
+  const fonts = await loadOgFonts();
   return new ImageResponse(
     (
       <div
@@ -233,8 +221,8 @@ export async function renderOgImage(): Promise<ImageResponse> {
       ...OG_SIZE,
       // fontFamily の "Noto Sans JP" に、太さごとのファイルを結び付ける
       fonts: [
-        { name: "Noto Sans JP", data: fontRegular, weight: 400, style: "normal" },
-        { name: "Noto Sans JP", data: fontBold, weight: 700, style: "normal" },
+        { name: "Noto Sans JP", data: fonts.regular, weight: 400, style: "normal" },
+        { name: "Noto Sans JP", data: fonts.bold, weight: 700, style: "normal" },
       ],
     },
   );

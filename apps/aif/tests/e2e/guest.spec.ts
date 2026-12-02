@@ -10,11 +10,29 @@
 */
 import { expect, test, type Page } from "@playwright/test";
 
-/*
-  入口のサイトの URL。dev のサイトに当てるとき（E2E_BASE_URL に dev が入る）は、dev のビルドが dev の入口へリンクするので、
-  dev.study-shiken.com を期待する（brand の PORTAL_ORIGIN と next.config.ts の説明。2026-11-29）。
-*/
-const PORTAL = (process.env.E2E_BASE_URL ?? "").includes("dev") ? "https://dev.study-shiken.com" : "https://study-shiken.com";
+/**
+ * 画面のリンクに出るはずの、入口のサイトの URL を決める。
+ *
+ * dev の Worker に当てるとき（E2E_BASE_URL が https://study-shiken-aif-dev.〈アカウントの workers.dev の名前〉）は、
+ * dev のビルドが dev の入口（https://study-shiken-portal-dev.〈同じ名前〉）へリンクする（package.json の deploy:dev。CF-8）。
+ * アカウントの workers.dev の名前は個人の名前を含むので、ここに書かず、E2E_BASE_URL から作ります。
+ * ほかの形の URL に当てるときは、E2E_PORTAL_ORIGIN で入口の URL を渡せます。
+ *
+ * @returns 入口のサイトの URL（最後の / なし）
+ */
+function expectedPortalOrigin(): string {
+  if (process.env.E2E_PORTAL_ORIGIN) return process.env.E2E_PORTAL_ORIGIN;
+  const base = process.env.E2E_BASE_URL;
+  if (base) {
+    const url = new URL(base);
+    if (url.hostname.startsWith("study-shiken-aif-dev.")) {
+      return `${url.protocol}//${url.hostname.replace(/^study-shiken-aif-dev\./, "study-shiken-portal-dev.")}`;
+    }
+  }
+  return "https://study-shiken.com";
+}
+
+const PORTAL = expectedPortalOrigin();
 
 
 /** 今の問題に、決められた数だけ選択肢を選ぶ（単一は1つ、複数選択は「（2つ選択）」の数） */

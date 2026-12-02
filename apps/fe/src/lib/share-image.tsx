@@ -18,9 +18,6 @@
   src/lib/og-image.tsx の説明と同じです。フォントは JIS 第1水準の漢字をすべて含むので、ここの文言の漢字は表示できます。
 */
 
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
-
 import { ImageResponse } from "next/og";
 
 import { SITE_NAME, SITE_ORIGIN } from "../../shared/brand";
@@ -31,6 +28,7 @@ import {
   shareMaxScore,
   type ShareCardContent,
 } from "../../shared/share-card";
+import { loadOgFonts } from "./og-fonts";
 
 /** 色（src/app/globals.css の @theme と同じ値。og-image.tsx と合わせる） */
 const COLOR = {
@@ -44,20 +42,10 @@ const COLOR = {
 };
 
 /*
-  フォントを読む（src/lib/sns-image.tsx と同じやり方）。
-  1回読んだら、その結果を覚えておき、2回目からは読み直しません。
-  関数の中で読むのは、カードが見つからないとき（404）には読まずに済ませるためです。
+  フォントは、画像を作るときに src/lib/og-fonts.ts の loadOgFonts で読みます（1回読んだら使い回す）。
+  関数の中で読むのは、見つからないとき（404）には読まずに済ませるためです。
+  Cloudflare Workers にはディスクがないので、fs で直接は読みません（読み方は og-fonts.ts の先頭の説明）。
 */
-let fontsPromise: Promise<{ regular: Buffer; bold: Buffer }> | null = null;
-function loadFonts() {
-  if (!fontsPromise) {
-    fontsPromise = Promise.all([
-      readFile(join(process.cwd(), "src/assets/fonts", "NotoSansJP-Regular-og.ttf")),
-      readFile(join(process.cwd(), "src/assets/fonts", "NotoSansJP-Bold-og.ttf")),
-    ]).then(([regular, bold]) => ({ regular, bold }));
-  }
-  return fontsPromise;
-}
 
 /**
  * 右側に並べる小さな札（「連続学習 3日」など）。
@@ -96,7 +84,7 @@ function Tile({ label, value, unit }: { label: string; value: string; unit: stri
  * @returns ImageResponse（画像の Response。Route Handler がそのまま返す）
  */
 export async function renderShareImage(card: ShareCardContent): Promise<ImageResponse> {
-  const fonts = await loadFonts();
+  const fonts = await loadOgFonts();
   const maxScore = shareMaxScore(card.mode);
   const rate = correctRate(card.correctCount, card.total);
   const isMock = card.mode === "mock" && card.score !== null && maxScore !== null;

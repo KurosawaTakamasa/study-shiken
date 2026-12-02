@@ -1,0 +1,70 @@
+/*
+  ================================================================
+  proxy.ts：知らない回の URL（/sets/<回の一覧にない ID>）を、ページを作る前に 404 へ回す（Cloudflare 移行の CF-8。2026-12-02）
+  ================================================================
+  Proxy（Next.js 15 までは「middleware」と呼ばれていたもの）は、ページを作る処理より前に動き、
+  リダイレクトしたり、別の URL の中身を返したり（rewrite）できるしくみです。src/ の中の proxy.ts という名前のファイルが、それになります
+  （node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/proxy.md）。
+
+  ■ なぜ要るのか
+    回のページ（src/app/sets/[setId]/page.tsx）は ensureStatic = "navigation"（ページを丸ごと前もって作る指定）にしてあり、
+    知らない ID で開かれると、Next.js はその場で「前もって作る形」のページを作ろうとし、notFound() で本当の 404 を返します。
+    ところが Cloudflare Workers の上（OpenNext）では、この「その場で前もって作る」処理が止まったまま返ってこず、
+    Workers が要求を打ち切って 500（error code: 1101）になりました（2026-12-02 に dev で確かめた。ログには
+    「Cache Components が、この実行環境の setTimeout では思ったとおりに動かないかもしれない」という Next.js の注意が出ていた）。
+    OpenNext も「Cache Components にはまだ全部は対応していない」と言っています。
+    そこで、回の一覧にない ID は、ページを作らせる前にここで止め、どのページにも当たらない URL の中身（404 の画面）を返します。
+    回の一覧にある ID は、ビルドのときに作ったページがそのまま返るので、何もしません。
+
+  ■ 速さと動く場所
+    - matcher で /sets/<ID> だけに絞っています。ほかのページ・画像・JavaScript のファイルでは、Proxy は動きません。
+    - やることは、回の一覧（content/sets/sets.json。ビルドのときに取り込む）に ID があるかを見るだけです。
+      sets.json には回の ID と名前と問題の ID しか入っていません（正解・解説は入っていない）。
+    - サーバーアクション（ゲストの出題・採点。src/app/actions.ts）も /sets/<ID> への POST で届くので、ここを通ります。
+      回の一覧にある ID なら、そのまま通します（回の確かめは、サーバーアクションの中でも必ず行っている）。
+*/
+
+import { NextResponse, type NextRequest } from "next/server";
+
+import type { AifSet } from "@study-shiken/aif-core/sets";
+
+/*
+  回の一覧。fs で読まずに import で取り込むのは、Workers にはディスクがなく、動いている最中にファイルを読めないため
+  （src/lib/questions.server.ts の説明）。ここでは問題文・正解の入ったファイルではなく、回の一覧だけのファイルを使います
+  （Proxy のプログラムに、要らない正解を入れないため）。
+*/
+import setsJson from "../content/sets/sets.json";
+
+/** 回の ID の集まり（Set ＝ 「中にあるか」をすばやく調べられる入れ物） */
+const SET_IDS = new Set((setsJson as unknown as { sets: AifSet[] }).sets.map((s) => s.id));
+
+/*
+  知らない回のときに中身を返す URL。どのページにも当たらない URL なので、Next.js は 404 の画面（src/app/not-found.tsx）を、
+  HTTP の番号 404 で返します（/no-such-page を開いたときと同じ）。
+*/
+const NOT_FOUND_PATH = "/__unknown-set";
+
+/**
+ * /sets/<ID> への要求ごとに動く関数。
+ *
+ * NextResponse.next() ＝ 「このまま、ふつうにページを作って返してください」という意味の応答。
+ * NextResponse.rewrite(url) ＝ ブラウザの URL はそのままで、別の URL の中身を返す応答。
+ *
+ * @param request 届いた要求
+ * @returns 知っている回ならそのまま、知らない回なら 404 の画面
+ */
+export function proxy(request: NextRequest): NextResponse {
+  /*
+    "/sets/aif-mock-01" を "/" で分けると ["", "sets", "aif-mock-01"]。3つ目が回の ID。
+    回の ID は英数字とハイフンだけなので、%XX の形（URL の中の特別な字の書き方）を元に戻さずに、そのまま比べます
+    （戻すと、壊れた %XX でエラーになるため）。
+  */
+  const setId = request.nextUrl.pathname.split("/")[2] ?? "";
+  if (SET_IDS.has(setId)) return NextResponse.next();
+  return NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url));
+}
+
+/** Proxy を動かす URL（/sets/<ID> だけ。値は、ビルドのときに読めるよう、決まった文字で書く） */
+export const config = {
+  matcher: "/sets/:setId",
+};

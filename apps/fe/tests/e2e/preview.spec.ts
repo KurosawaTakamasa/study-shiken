@@ -2,11 +2,19 @@
   問題プレビュー画面（/preview）の通し確認。
   全問が表示されること、空欄・図・解答群などの部品が表示されること、
   解説を開けることを確かめます。
+
+  ■ 公開された画面（E2E_BASE_URL。Cloudflare の dev・本番）に当てるとき
+    /preview は開発用の画面で、本番のビルドでは 404 にします（正解・解説がまとめて見えてしまうため。src/app/preview/page.tsx）。
+    dev の Worker も本番のビルドなので、このファイルのテストは飛ばします。
+    代わりに「404 になること」を tests/e2e/smoke.spec.ts で確かめます。
 */
 import fs from "node:fs";
 import path from "node:path";
 
 import { expect, test } from "@playwright/test";
+
+// test.skip(条件, 理由) をファイルの一番外に書くと、条件が成り立つとき、このファイルのテストをすべて飛ばす
+test.skip(Boolean(process.env.E2E_BASE_URL), "公開された画面（本番のビルド）では /preview が 404 になるため（ファイル先頭の説明）");
 
 // 問題本文のファイルの数（＝表示されるはずの問題の数）
 const bodyCount = fs

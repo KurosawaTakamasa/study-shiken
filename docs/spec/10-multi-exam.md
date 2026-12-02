@@ -285,7 +285,7 @@ study-shiken.com            ← 入口（apps/portal）。試験を選ぶ・お�
   - 入口：専用の SNS 用の画像（それまでは基本情報の画像を借りていた）。公開中の試験の名前を `exams.ts` から並べる。
   - 全体：構造化データの運営者（Organization）の @id を、3つのサイトで入口のもの（`https://study-shiken.com/#organization`）にそろえた。
     IndexNow の鍵のファイルを3つのアプリの public/ に置き、`cd apps/fe && npm run seo:indexnow -- --all` で3つのサイトを送れるようにした。
-  - SNS 用の画像のフォント（Noto Sans JP の小さな版。JIS 第1水準の漢字とかな）は、各アプリの `src/assets/fonts/` にコピーした。「✓」などフォントにない記号は図形で描く。
+  - SNS 用の画像のフォント（Noto Sans JP の小さな版。JIS 第1水準の漢字とかな）は、各アプリの `src/assets/fonts/` にコピーした（2026-12-02 の Cloudflare 移行〈CF-8〉で `public/og-fonts/` に移した。Workers にはディスクがないため）。「✓」などフォントにない記号は図形で描く。
 - **B AWS AI のページの中身**：回のページ（48ページ）に、回ごとの説明文・パンくず・「この回で出るテーマ」（問題の topic。正解は含まない）。トップに「よくある質問」（`src/lib/faq.ts`。画面と FAQPage を同じ配列から）。
 - **C AWS AI の解説記事**：しくみ（`src/lib/articles.ts`・`src/components/article/ArticlePage.tsx`・`/articles`）を基本情報から移植し、4本を公開
   （試験の概要 `aif-overview`・出題範囲の5分野 `aif-domains`・合格点 700 の意味 `aif-passing-score`・勉強の進め方 `aif-study-method`）。

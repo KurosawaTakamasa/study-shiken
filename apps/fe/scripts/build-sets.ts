@@ -29,6 +29,7 @@ import { questionBodySchema } from "../shared/types/question-schema";
 import { setsFileSchema, type SetsFile } from "../shared/types/set-schema";
 
 import { BODY_DIR, SETS_FILE, listJsonNames, readJson, writeJson } from "./lib/content-files";
+import { writeQuestionSummaries } from "./lib/question-summaries";
 
 function main(): void {
   // process.argv の [0] は node、[1] はこのスクリプトのパスなので、[2] から後が引数
@@ -66,6 +67,11 @@ function main(): void {
     sets,
   };
   writeJson(SETS_FILE, file);
+  /*
+    画面がセットの「分野と難易度」の表に使う、問題の分類の一覧も作り直す（scripts/lib/question-summaries.ts）。
+    Cloudflare Workers にはディスクがなく、画面は問題本文のファイルを読めないため、この一覧を import で取り込む。
+  */
+  writeQuestionSummaries(bodies);
 
   const count = (mode: string) => sets.filter((s) => s.mode === mode).length;
   console.log(

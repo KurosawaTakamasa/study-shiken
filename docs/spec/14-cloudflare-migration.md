@@ -161,7 +161,7 @@
 | 作り置きの保存場所 | 指定しないと、Cache Components のページがすべて止まった。**R2（`r2IncrementalCache`）を指定**したら動いた | 各アプリで R2 を使う（本番用の入れ物は CF-8 で作る） |
 | 入口（portal） | **E2E 30件がすべて通った**（Cache Components あり・ログイン・マイページを含む） | |
 | 基本情報（fe） | **E2E 216件が通り、15件が失敗**。失敗は、結果・マイページ・下見（preview）・シェア・今日の1問の画像 | 下の「ディスクを読む処理」を直せば通る見込み |
-| ディスクを読む処理 | **Worker にはディスクがない**。`readFileSync`・`readFile` で、問題・正解・セット・フォントを、動いている最中に読む処理が失敗する（ビルドのときに作るページでは動く）。`og-image.tsx` のフォントは試作で「画像を作るときに読む」形に直した | CF-4〜6 で、**ビルドのときにプログラムへ取り込む形（import）か、API の Worker から読む形に変える**。対象：apps/fe の src/lib/questions.ts・question-keys.ts・sets.ts・og-image.tsx・share-image.tsx・sns-image.tsx ほか、ほかのアプリの同じ処理 |
+| ディスクを読む処理 | **Worker にはディスクがない**。`readFileSync`・`readFile` で、問題・正解・セット・フォントを、動いている最中に読む処理が失敗する（ビルドのときに作るページでは動く）。`og-image.tsx` のフォントは試作で「画像を作るときに読む」形に直した | **CF-8 で直した**（計画書の18章）。以前の案：CF-4〜6 で、**ビルドのときにプログラムへ取り込む形（import）か、API の Worker から読む形に変える**。対象：apps/fe の src/lib/questions.ts・question-keys.ts・sets.ts・og-image.tsx・share-image.tsx・sns-image.tsx ほか、ほかのアプリの同じ処理 |
 | Cache Components | ページは表示されるが、記事などで React #419（流し込む部分をブラウザ側で作り直す）が出る。OpenNext の未解決の課題 #1369・直す作業 #1318（未取り込み） | **当面は使い続ける**（表示も動きも正しい）。ディスクの処理を直したあとに、残る #419 を確かめる。困る画面があれば、Cache Components を切る（`"use cache"` は全体で3か所だけなので、切る手間は小さい） |
 | proxy.ts | 「Node.js のミドルウェアは試験的な対応」と注意が出る。E2E では動いている | 様子を見る |
 | プログラムの大きさ | 基本情報 4.1MB・入口 2.4MB（圧縮後。有料プランの上限は 10MB） | 問題なし |
@@ -318,3 +318,23 @@ CF-7・CF-9 で気をつけること：
 | `X_API_KEY`・`X_API_SECRET`・`X_ACCESS_TOKEN`・`X_ACCESS_TOKEN_SECRET` | 今の Amplify の secret と同じ（本番だけでよい） |
 
 **SES の鍵（IAM の変更なので、作る前に確認を取る。CLAUDE.md ルール5）**：AWS のコンソールで IAM の利用者（例：`study-shiken-ses-sender`）を作り、許可は「`ses:SendEmail`・`ses:SendRawEmail` を、送信元のドメインの ID（`arn:aws:ses:ap-northeast-1:<アカウント>:identity/study-shiken.com`）にだけ」とするインラインのポリシー1つにする。アクセスキーを1つ作り、上の2つの secret に入れる。鍵はどこにも保存しない（なくしたら作り直す）。
+
+---
+
+## 18. CF-8（dev の環境）の結果（2026-12-02。ブランチ cloudflare）
+
+| 項目 | 決めたこと・結果 |
+| --- | --- |
+| 作ったもの（dev） | D1 `study-shiken-dev`（表は migrations で作った）、R2 `study-shiken-{fe,portal,aif}-cache-dev`、Worker `study-shiken-api-dev`（外の URL なし・定期実行2つ）・`study-shiken-{portal,fe,aif}-dev`（workers.dev の URL）。本番の DNS・データには触っていない。R2 は開発者が管理画面で有効にした |
+| 出し方 | API：`cd apps/api && DEV_WORKERS_DEV=<アカウントの workers.dev の名前> npm run deploy:dev`（＝ `cf deploy --mode dev`）。画面：`cd apps/<アプリ> && DEV_WORKERS_DEV=… npm run deploy:dev`（OpenNext。wrangler.jsonc の `env.dev`）。workers.dev の名前に個人の名前が入るので、**リポジトリには書かず環境変数で渡す** |
+| dev の秘密の値 | ログインの印の鍵とシェアの鍵は、dev 用のでたらめな値をその場で作って入れた（だれも見ていない。値を書いたファイルはすぐ消した）。SES・X・管理者のメールアドレスは空。dev のメールは、SES の鍵を入れるまで送らずにログに出す（`cloudflare.config.ts` の `DEV_MAIL_MODE`） |
+| Workers で動かすための直し | **動いている最中にディスクを読む処理**を直した：セットは JSON の import（基本情報は分類だけの `question-summaries.generated.json`。`npm run content:build-summaries`。`content:build-sets` でも作り直される）、AWS AI の問題は API と同じ `aif-pool.json` を import（server-only）、OG・シェア・X の画像のフォントは `public/og-fonts/` に置き、Workers では `env.ASSETS` から取り出す（取り込むと Worker が大きくなりすぎるため）。基本情報の正解・解説のファイルは、組み立ての結果に入らないよう追跡から外した |
+| テスト | **dev の E2E：入口 30・AWS AI 35・基本情報 226（7件は dev では飛ばす /preview など）がすべて通過**（同時に流すとログインの回数の制限に当たるので、1つずつ流す。最後の通しで当たった2件は、単独で流し直して通過）。手元の E2E・単体テスト（基本情報 987・入口 55・AWS AI 136・API 349）・型・lint も通過 |
+| E2E を dev に当てる | `E2E_BASE_URL=<dev の画面の URL> E2E_D1_ID=<dev の D1 の ID> npx playwright test --workers=1`。テスト用の利用者は dev の画面から登録し、dev の D1 に `cf d1 raw` で「確認済み」を入れる（`packages/ui/src/testing/local-user.ts`）。Cloudflare には `cf-connecting-ip` を付けて送らない（Error 1000 で断られる） |
+| Worker の大きさ（圧縮後） | 基本情報 約3.6MB・AWS AI 約3.2MB・入口 約2.3MB・API 約1.6MB。**無料プランの上限 3MB を超えるものがあるので、有料プラン（10MB）が要る**（契約済み） |
+
+残っていること・気をつけること：
+- **ログインの回数の制限**（同じ送り元から1分に10回）。学校で教室の全員が同じ回線から一斉にログインすると当たるおそれがある。上げるかは開発者が決める
+- 作り置きの OG 画像を Workers の上で作り直す道は確かめていない（出し直せば新しくなる）。OpenNext の Node.js の Proxy（基本情報・AWS AI の proxy.ts）は「試験的」。OpenNext を上げたら、知らない回が 404 になるかを確かめる
+- dev で、新規登録 → 確認コード → パスワードの再設定 を開発者が手で1回通す（確認コードは、SES の鍵を入れるまでは Worker のログに出る）
+- CI（GitHub と連携して dev に自動で出す）は、まだ作っていない

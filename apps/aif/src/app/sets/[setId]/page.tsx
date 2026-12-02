@@ -103,6 +103,8 @@ export async function generateMetadata({ params }: PageProps<"/sets/[setId]">) {
   残りをあとから流す動きをします（partialPrefetching の「外枠を先に出す」しくみ）。それだと notFound() の時点で 200 が送られたあとなので、
   404 にできません。この指定があると、ページを最後まで作ってから返すので、知らない ID は本当の 404 になります
   （node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/02-route-segment-config/ensureStatic.md）。
+  Cloudflare Workers の上では、知らない ID でこのページを作ろうとすると止まってしまうので、知らない ID は
+  src/proxy.ts が、ページを作る前に 404 へ回しています（Cloudflare 移行の CF-8。2026-12-02）。
 */
 export const ensureStatic = "navigation";
 

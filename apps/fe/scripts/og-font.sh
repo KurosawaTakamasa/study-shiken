@@ -3,7 +3,9 @@
 # OGP 画像用の日本語フォント（サブセット）を作る
 # ================================================================
 # OGP 画像（src/lib/og-image.tsx）に使う Noto Sans JP を、画像に使う文字だけに絞った
-# 小さなファイル（サブセット）にして、src/assets/fonts/ に置きます。
+# 小さなファイル（サブセット）にして、public/og-fonts/ に置きます。
+# （以前は src/assets/fonts/。Cloudflare Workers にはディスクがないため、静的なファイルの置き場所から取り出せるように
+#   public/ へ移した。CF-8。読み方は src/lib/og-fonts.ts）
 #
 # ■ なぜサブセットにするのか
 #   元のフォント（NotoSansJP[wght].ttf）は約9MB あり、そのままリポジトリに入れると重いためです。
@@ -28,7 +30,7 @@ if [ $# -ne 1 ] || [ ! -f "$1" ]; then
 fi
 SRC="$1"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-OUT="$ROOT/src/assets/fonts"
+OUT="$ROOT/public/og-fonts"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
@@ -62,5 +64,5 @@ for pair in "400:Regular" "700:Bold"; do
     --text-file="$WORK/text.txt" --unicodes="$UNICODES" \
     --layout-features='*' --no-hinting \
     --output-file="$OUT/NotoSansJP-$name-og.ttf"
-  echo "作りました: src/assets/fonts/NotoSansJP-$name-og.ttf ($(wc -c < "$OUT/NotoSansJP-$name-og.ttf") バイト)"
+  echo "作りました: public/og-fonts/NotoSansJP-$name-og.ttf ($(wc -c < "$OUT/NotoSansJP-$name-og.ttf") バイト)"
 done
