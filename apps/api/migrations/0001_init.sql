@@ -38,8 +38,8 @@ CREATE TABLE ExamSession (
   startedAt TEXT NOT NULL,
   minutes   INTEGER,                                   -- 選んだ試験時間（分）。制限なしなら NULL
   deadline  TEXT,                                      -- 終了時刻。制限なしなら NULL
-  answers   TEXT NOT NULL CHECK (json_valid(answers)), -- { 問題ID: "ア" } の JSON
-  flags     TEXT NOT NULL CHECK (json_valid(flags)),   -- 付箋の付いた問題 ID の JSON
+  answers   TEXT NOT NULL CHECK (json_valid(answers)), -- 出題順の解答の配列の JSON（例：["ア", null, …]）
+  flags     TEXT NOT NULL CHECK (json_valid(flags)),   -- 出題順の見直しチェックの配列の JSON（例：[false, true, …]）
   current   INTEGER,                                   -- 今開いている問題の番号
   status    TEXT CHECK (status IN ('in_progress', 'submitted')),
   createdAt TEXT NOT NULL,

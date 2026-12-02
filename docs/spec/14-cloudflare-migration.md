@@ -227,3 +227,30 @@
 | 確かめたこと | `cf dev` で 登録 → 確認コード → ログイン → 設定の保存 が通る。`cf deploy --dry-run` で本番の値（`https://study-shiken.com`・`MAIL_MODE=ses` など）になっていることを確かめた（まとめた Worker は 1.7MB・圧縮後 376KB） |
 | 画面の Worker（portal・fe など） | **当面は wrangler.jsonc のまま**。OpenNext（Next.js を Workers で動かす道具）が中で wrangler を使い、wrangler.jsonc を読むため。cf で扱えるかは、CF-6・CF-8 で OpenNext の対応を確かめてから決める |
 | 手元の D1 の ID | cloudflare.config.ts に手元だけの仮の ID を書いている。本番用・dev 用の D1 を作る CF-8 で本物の ID に替える |
+
+---
+
+## 14. CF-4（基本情報の API）の結果（2026-12-02。ブランチ cloudflare）
+
+| 項目 | 決めたこと・結果 |
+| --- | --- |
+| 問題の置き場所 | 基本情報の問題・正解・セットを **API の Worker に同梱**（`apps/api/src/content/fe-pool.json`。340問・47セット）。作り直しは `cd apps/api && npm run content:build-fe-pool`。中身は今の投入と同じ `planSeed(…, "production")` で決める（**reviewed・published だけ**。ルール6）。作り直し忘れ・本番に出せない問題の混入・本文への正解の混入は、テスト `tests/fe-pool.test.ts` が知らせる |
+| 読む部品 | `src/lib/fe-content.ts`（同梱から読む。今の `_lib/db.ts` と同じ名前の関数）・`src/lib/fe-records.ts`（本人のセッション・受験・解答の記録を D1 で読む。どれも `WHERE userId = ?` で本人だけ）・`src/lib/db.ts` の `insertRow`（条件つきで行を足す）・`src/lib/share-token.ts`（Lambda から移した。計算は同じなので、今の鍵を secret に入れれば今までのカードの ID がそのまま使える） |
+| 2回目の提出を断る | DynamoDB の TransactWrite ＋ 条件の置きかえ。D1 の batch（1つのトランザクション）の中に「セッションが本人のもので解答中なら受験の結果を足す」→「その結果があれば問題ごとの記録を足す」→「提出済みにする」の順に並べ、足されたかを `meta.changes` で確かめる。「読んだあと、書く前に別の提出が済んだ」状態をわざと作るテストで、条件が効いていることを確かめた |
+| 移した操作（26） | 解答：getSet・startSession・saveSession・submitAttempt・submitGuestAttempt。1問ずつ：getQuestions・submitSingle・getRetryQuestions・getDailyQuestion・submitDailyQuestion。マイページ：getReview・getMyStats。学習日記：getMyStudyDiary・saveStudyDiary。報告と評価：createReport・rateQuestion。シェア：createShareCard |
+| 新しく足した操作 | 画面が今 AppSync のモデルを直接読み書きしているものの置きかえ：getUserSession・findInProgressSession・listMyAttempts・getMyStreak・listMyRatings・getShareCard（だれでも。表示の項目だけ・期限切れは null）、管理者だけの listReports・updateReportStatus・listRatings |
+| 今の Lambda との違い | エラーに状態番号を付けた（文言は同じ。見つからない 404・提出済み 409・入力の誤り 400・ゲストが使えない回や今日の問題でないもの 403・回数の制限 429）。JSON の項目は文字列ではなく JSON の値で受け取り・返す（文字列で届いても受け付ける。CF-6 までの互換）。1問ずつの「記録を足す」と「克服済みにする」を1つの batch にした |
+| 新しい設定の値 | 秘密：`SHARE_TOKEN_SECRET`（今の Amplify と同じ値を入れる）・`ADMIN_NOTICE_EMAIL`（誤り報告のお知らせ先）。設定：`FE_ORIGIN`。管理者へのメールは、応答のあとに送る（`c.var.sendMailSafely`。送れなくても報告は成功） |
+| テスト | 結合テスト **258件**（基本情報の操作ごとの6つのファイル。今の `apps/fe/tests/integration` の確かめを移し、正解が採点前に返らない・他人の記録を読めない／変えられない・同時の提出を足した）。6組に分け、組ごとに書く人と確かめる人を別にした |
+| 大きさ | まとめた Worker は 3.7MB・**圧縮後 816KB**（上限 10MB） |
+
+CF-6 で気をつけること：
+- ゲストが解けない回は 403。画面は今、文言で見分けているので困らないが、401（ログインが切れた）とは分けて扱う
+- getUserSession・getShareCard は、ない・他人のものを 200 の null で返す（今の画面の関数に合わせた）
+- 学習日記の読み込みの操作の名前は `getMyStudyDiary`（今の AppSync と同じ名前）
+- listMyRatings はゲストに 401。画面はゲストのときは呼ばない
+
+CF-7・CF-9 で気をつけること：
+- 期限を過ぎた ShareCard を消す定期実行（索引 shareCardsByTtl はある）
+- 学習日記の id は `<userId>#<日付>` にそろえて移す（UNIQUE(userId, date) とぶつからないように）
+- 管理画面の一覧（listReports・listRatings）はページ分けをしていない。件数が増えたら分ける
