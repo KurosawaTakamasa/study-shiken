@@ -24,7 +24,7 @@
                         dev 用の D1 は CF-8 で作った（DEV_D1_ID）。本番用は切り替えの前に作る（id は秘密ではない）
 
   Cognito から移すための値（COGNITO_USER_POOL_ID・COGNITO_CLIENT_ID・LEGACY_MIGRATION_UNTIL）は env の中に説明があります。
-  本番の LEGACY_MIGRATION_UNTIL は、切り替え（CF-10）の日が決まったときに書きます。それまで本番では移す処理は動きません。
+  移す期間の終わりの日は、下の LEGACY_MIGRATION_UNTIL（切り替えの日＋90日）。
 */
 
 import { bindings, defineConfig, triggers } from "cf/config";
@@ -33,8 +33,8 @@ import { bindings, defineConfig, triggers } from "cf/config";
 const LOCAL_D1_ID = "00000000-0000-4000-8000-000000000001";
 /** dev の D1（study-shiken-dev。2026-12-02 に CF-8 で作った。ID は秘密ではない） */
 const DEV_D1_ID = "b25c5337-08a5-4fa6-9d4e-6a41751425f2";
-/** 本番の D1。まだ作っていない（切り替えの前〈CF-9・CF-10〉に作って、ここに書く）。仮の値のままでは本番に出せない */
-const PRODUCTION_D1_ID = LOCAL_D1_ID;
+/** 本番の D1（study-shiken。2026-12-02 に CF-10 の準備で作った。ID は秘密ではない） */
+const PRODUCTION_D1_ID = "03a1a2d5-8f5b-495f-bb0f-541f3b11203f";
 
 /**
  * dev の画面のサイトの URL の終わりの部分（<Worker の名前>.<この部分>）。Cloudflare のアカウントの workers.dev の名前
@@ -86,6 +86,12 @@ const PRODUCTION_SITES: Sites = {
 */
 const DEV_MAIL_MODE: "ses" | "log" = "log";
 
+/**
+ * 今の Cognito から移す期間の終わりの日（この日まで。計画書の D5：切り替えの日＋90日）。
+ * 2026-12-02 に切り替えを始めたので、その90日後にした。切り替えの日がずれたら、ここを直して出し直す
+ */
+const LEGACY_MIGRATION_UNTIL = "2027-03-02";
+
 /** 今の本番の Cognito（Amplify の main のブランチ）。CF-9 で確かめた。秘密ではない */
 const PRODUCTION_COGNITO = { userPoolId: "ap-northeast-1_c5rBn0GwW", clientId: "2pn8odpt1tkbsp0kcmdjcihedj" };
 
@@ -133,12 +139,11 @@ export default defineConfig(({ mode }) => {
           頼むだけで、Cognito の設定も利用者も変えない。
             dev   … 本番の Cognito（main）を使う。CF-9 で本番の記録を dev の D1 に移したので、開発者が自分の本番の
                     メールアドレスとパスワードで dev にログインして、自分の記録が出るかを確かめるため
-            本番  … 切り替え（CF-10）の日が決まったら、LEGACY_MIGRATION_UNTIL に「切り替えの日＋90日」を書く。
-                    空のあいだは移す処理が動かない（auth/index.ts の isLegacyMigrationOpen）
+            本番  … 同じ。移す期間（LEGACY_MIGRATION_UNTIL）は「切り替えの日＋90日」（計画書の D5）
         */
         COGNITO_USER_POOL_ID: bindings.text(target === "local" ? "" : PRODUCTION_COGNITO.userPoolId),
         COGNITO_CLIENT_ID: bindings.text(target === "local" ? "" : PRODUCTION_COGNITO.clientId),
-        LEGACY_MIGRATION_UNTIL: bindings.text(target === "dev" ? "2027-03-02" : ""),
+        LEGACY_MIGRATION_UNTIL: bindings.text(target === "local" ? "" : LEGACY_MIGRATION_UNTIL),
         X_API_KEY: bindings.secret(),
         X_API_SECRET: bindings.secret(),
         X_ACCESS_TOKEN: bindings.secret(),

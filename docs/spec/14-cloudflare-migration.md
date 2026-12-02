@@ -357,3 +357,40 @@ CF-7・CF-9 で気をつけること：
 残っていること：
 - **開発者が、自分の本番のメールアドレスとパスワードで dev の入口にログイン**し、Cognito から移ること（本物の SRP）と、基本情報・AWS AI のマイページに自分の記録が出ることを確かめる
 - 切り替えの日（CF-10）は、AWS 側の書き込みを止めてから、本番の D1 に同じ手順（`--production`）で流す
+
+---
+
+## 20. CF-10（切り替え）の手順書（2026-12-02 に開発者の指示「切り替えを進めて」で開始）
+
+**考え方：DNS の引っ越しと、サイトの切り替えを分ける。**
+1. まず DNS の置き場所だけを Route 53 から Cloudflare に移す。Cloudflare のゾーンには Route 53 の記録をそのまま写してある（全31件。サイトは「DNS だけ」で今の CloudFront〈Amplify〉を指す）。**ネームサーバーを替えても、サイトもメールも今の AWS のまま動く。**
+2. ゾーンが有効になったら、サイトを1つずつ Worker の独自ドメイン（Custom Domain）につなぎ替える。Cloudflare の中だけの変更なので、数秒で切り替わり、戻すのも記録を CloudFront に戻すだけ。
+
+### 準備（利用者に影響しない）
+
+| # | 作業 | 担当 | 状態 |
+| --- | --- | --- | --- |
+| P1 | 本番の D1 `study-shiken`（`03a1a2d5-…`）を作り、表を作る（migrations） | Claude | 済 |
+| P2 | 本番・dev の R2（`study-shiken-{fe,portal,aif,joho1,bio}-cache`・joho1/bio の `-dev`） | Claude | 済 |
+| P3 | Cloudflare に study-shiken.com のゾーン（保留の状態）を作り、Route 53 の記録を写す。Cloudflare のネームサーバーが AWS と同じ行き先を答えることを確かめた。DNSSEC は無効（そのまま替えてよい） | Claude | 済 |
+| P4 | joho1・bio を Workers に載せる（dev で確かめる） | Claude | 作業中 |
+| P5 | **ネームサーバーを替える**：AWS のコンソール → Route 53 → 登録済みドメイン → study-shiken.com → ネームサーバーを編集 → `lucy.ns.cloudflare.com`・`rohin.ns.cloudflare.com` の2つだけにする | **開発者** | |
+| P6 | **本番の API を出す**：`cd apps/api && npx tsx scripts/migrate/deploy-production.ts --first`（今の Amplify の secret を SSM から読み、ログインの印の鍵を作って、値を見せずに渡す。SES の鍵がなければ仮の値） | **開発者**（秘密の値をほかに見せないため） | |
+| P7 | **SES の鍵**（17章）を作り、`npx cf workers secrets update SES_ACCESS_KEY_ID --worker study-shiken-api`（`SES_SECRET_ACCESS_KEY` も）で入れる | **開発者** | |
+| P8 | 本番の画面の Worker（入口・基本情報・AWS AI・joho1・bio）を出す（独自ドメインはまだつながない） | Claude（P6 のあと） | |
+| P9 | dev で、本番のメールアドレスとパスワードでログインし、記録が出るかを見る（CF-9） | **開発者** | |
+| P10 | プライバシーポリシーの AWS の記述を直す | **開発者** | |
+
+### 切り替え（P5 のゾーンが有効〈active〉になり、P6〜P9 が済んだあと。目安30分）
+
+1. 本番の記録を書き出して、本番の D1 に入れる：`npm run migrate:export -- --api-id 2ttpzhpgirdvxc6eczcg5kwpxy --user-pool-id ap-northeast-1_c5rBn0GwW --out <外のフォルダ>` → `npm run migrate:load -- --in <フォルダ> --d1-id 03a1a2d5-8f5b-495f-bb0f-541f3b11203f --production`（件数・中身の照らし合わせまで）
+2. サイトを Worker につなぎ替える（study-shiken.com・www・fe・aif・joho1・bio）。それぞれ、写した CNAME を消して、Worker の独自ドメインを足す
+3. もう一度 1 を流す（つなぎ替えの数分の間に AWS 側に書かれた記録を拾う。何回流しても重ならない）
+4. X の投稿：開発者が AWS のコンソールで EventBridge Scheduler の毎朝の投稿のスケジュールを「無効」にする → `SNS_POST_ENABLED` を本番だけ `"true"` にして API を出し直す
+5. 本番で確かめる：各サイトが開く・ログイン（Cognito から移る）・マイページの記録・模擬試験の提出・シェアの画像・sitemap
+6. 戻し方：つないだ独自ドメインを外し、写しておいた CNAME（CloudFront）を足し直す。AWS は何も変えていないので、そのまま元に戻る
+
+### 切り替えのあと
+- 今のログイン（Amplify の cookie）は使えないので、利用者は1回ログインし直す（そのときに Cognito から移る）
+- dev-*.study-shiken.com（Amplify の dev）は、CF-11 まで今のまま
+- Amplify の main に push すると、Amplify も組み立て直す（害はない）。止めるのは CF-11
