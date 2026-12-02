@@ -50,8 +50,14 @@ export const DISCLAIMER =
  */
 export const AUTHOR_TITLE = "専門学校で情報処理技術者試験の授業を担当する教員";
 
-/** 入口のサイト（試験を選ぶページ。フッターからリンクする） */
-export const PORTAL_ORIGIN = "https://study-shiken.com";
+/*
+  入口のサイト（試験を選ぶページ。フッターからリンクする）。
+  dev の Worker（Cloudflare 移行の CF-8）では、dev の入口（https://study-shiken-portal-dev.〈アカウントの workers.dev の名前〉）へリンクする。
+  NEXT_PUBLIC_PORTAL_ORIGIN は package.json の deploy:dev が、ビルドのときにだけ入れる（入口・AWS AI のアプリと同じ）。
+  NEXT_PUBLIC_ で始まる環境変数は、ビルドのときに値がプログラムに書き込まれる（画面でも読める）。秘密の値ではない。
+  手元・本番では入らないので、本番の入口になる。
+*/
+export const PORTAL_ORIGIN = process.env.NEXT_PUBLIC_PORTAL_ORIGIN || "https://study-shiken.com";
 
 /*
   利用規約とプライバシーポリシーのページ。スタディしけんのすべてのサイトで共通の文書で、入口のサイトに1か所だけ置いています

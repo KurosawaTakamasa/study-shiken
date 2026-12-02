@@ -29,7 +29,8 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const t = findTopic(id);
   return renderLabelOgImage({
     kicker: "共通テスト 情報Ⅰ の論点",
-    title: t ? topicOgTitle(t.id, shortTopicName(t.name)) : "論点",
+    // 題名は、フォントを読んだあとで決める（名前に描けない字があれば ID で出すため。og-label-image.tsx）
+    title: t ? (hasGlyph) => topicOgTitle(t.id, shortTopicName(t.name), hasGlyph) : "論点",
     sub: t ? `分野(${t.area}) ${areaName(t.area)}` : "",
   });
 }

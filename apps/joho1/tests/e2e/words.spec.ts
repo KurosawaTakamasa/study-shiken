@@ -10,6 +10,8 @@
 */
 import { expect, test, type Page } from "@playwright/test";
 
+import { expectedPortalOrigin } from "./portal-origin";
+
 /** localStorage の用語の覚え具合（src/lib/word-progress.ts の WORD_PROGRESS_KEY） */
 async function progressOf(page: Page): Promise<Record<string, { level: number; due: string; seen: number }>> {
   return page.evaluate(() => JSON.parse(window.localStorage.getItem("joho1.word-progress.v1") ?? "{}"));
@@ -89,7 +91,8 @@ test("用語集・論点・記事のページの構造化データ", async ({ pa
     publisher: { "@id": string };
   };
   expect(set.hasDefinedTerm.length).toBeGreaterThanOrEqual(140);
-  expect(set.publisher["@id"]).toBe("https://study-shiken.com/#organization");
+  // 入口のサイトの URL は、dev の Worker に当てるときは dev の入口になる（portal-origin.ts）
+  expect(set.publisher["@id"]).toBe(`${expectedPortalOrigin()}/#organization`);
 
   await page.goto("/topics/P01");
   await expect(page.getByTestId("topic-words").getByRole("link").first()).toHaveAttribute("href", /^\/words\//);

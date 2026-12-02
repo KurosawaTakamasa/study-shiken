@@ -4,7 +4,7 @@
   1. 公開したら（SITE_PUBLIC が true）、見本の回（確認の済んでいない問題で組んだ回）が残っていてはいけない
      （CLAUDE.md の「絶対に守るルール」6：本番に出してよいのは reviewed・published の問題だけ）
   2. どの回も、問題のファイルがそろっている
-  3. sets.json は、今の問題から組んだものと同じ（npm run content:build-sets のし忘れに気づくため）
+  3. sets.json・pool.json は、今の問題から組んだものと同じ（npm run content:build-sets のし忘れに気づくため）
 */
 import { describe, expect, it, vi } from "vitest";
 
@@ -34,7 +34,7 @@ describe("回と公開のスイッチ", () => {
     for (const s of loadSets(true)) for (const id of setQuestionIds(s)) expect(() => loadBody(id)).not.toThrow();
   });
 
-  it("sets.json は、今の問題から組んだものと同じ", () => {
+  it("sets.json・pool.json は、今の問題から組んだものと同じ", () => {
     const r = buildFiles();
     expect(r.errors).toEqual([]);
     expect(r.upToDate).toBe(true);

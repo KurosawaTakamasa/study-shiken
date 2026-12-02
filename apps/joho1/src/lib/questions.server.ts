@@ -2,8 +2,19 @@
   ================================================================
   問題と回（セット）のファイルを読む（サーバー専用）
   ================================================================
-  content/sets/sets.json（回の一覧）と、content/questions/body（問題文）・key（正解・解説）を読みます。
-  回の一覧は scripts/build-sets.ts が作ったものです。
+  回の一覧・問題文（body）・正解と解説（key）を、scripts/build-sets.ts が作ったまとめのファイル（content/pool.json）から読みます。
+  中身は content/sets/sets.json（回の一覧）と content/questions/body・key（1問ずつのファイル）と同じです。
+
+  ■ ファイルを「読む」のではなく、ビルドのときに「取り込む」（Cloudflare 移行の CF-8。2026-12-02。AWS AI のアプリと同じ考え方）
+    以前は、動いている最中に fs.readFileSync で content/ の中のファイルを1つずつ読んでいました。
+    ところが、この画面のサーバーが動く Cloudflare Workers には、ディスク（ファイルを置いておく場所）がありません。
+    ビルドのときに作り置くページでは動きますが、動いている最中に読む所（採点のサーバーアクション、1問ずつのモードの出題など）は、
+    ファイルが見つからずに 500 のエラーになります。
+    そこで、まとめのファイルを import で読み込み、ビルドのときにプログラムの中へ取り込む形にしました
+    （import した JSON は、ビルドの道具〈Turbopack〉がプログラムの一部として埋め込むので、動いている最中にディスクは要らない）。
+    1問ずつのファイルを1つずつ import する書き方は、問題を足すたびにこのファイルも直す必要があるので、
+    スクリプトが作る1つのファイルにまとめました。問題を直したら npm run content:build-sets を動かします
+    （し忘れは、単体テスト〈questions.server.test.ts〉と npm run content:check で気づけます）。
 
   ■ "server-only"
     先頭の import "server-only" は、このファイルをブラウザ側の部品（"use client"）から読み込むと、
@@ -14,14 +25,8 @@
   ■ 見本の回（draft）
     確認の済んでいない問題で組んだ回です（packages/joho1-core/src/sets.ts）。
     公開の前（src/lib/brand.ts の SITE_PUBLIC が false）だけ出し、公開したら出しません（CLAUDE.md の「絶対に守るルール」6）。
-
-  ■ process.cwd()
-    コマンドを実行したフォルダ（apps/joho1）。開発サーバーも本番のサーバーも、ここから content/ を探します。
 */
 import "server-only";
-
-import fs from "node:fs";
-import path from "node:path";
 
 import type { GradableQuestion } from "@study-shiken/joho1-core/grading";
 import { setQuestionIds, type Joho1Set } from "@study-shiken/joho1-core/sets";
@@ -31,8 +36,17 @@ import type { CatalogItem } from "@study-shiken/single-core/stats";
 
 import { SITE_PUBLIC } from "@/lib/brand";
 
-const CONTENT_DIR = path.join(process.cwd(), "content");
-const QUESTIONS_DIR = path.join(CONTENT_DIR, "questions");
+/*
+  回の一覧と、すべての問題の問題文・正解・解説が1つになったファイル（scripts/build-sets.ts が作る）。
+  JSON の import は、中身をそのまま値として受け取れる書き方です（tsconfig.json の resolveJsonModule）。
+  中身の形は TypeScript が JSON から推し量りますが、細かい形は要らないので、下の PoolFile の形として扱います。
+*/
+import poolJson from "../../content/pool.json";
+
+/** 取り込むファイルの形（scripts/build-sets.ts で作る形と同じ） */
+type PoolFile = { sets: Joho1Set[]; questions: Record<string, { body: QuestionBody; key: QuestionKey }> };
+
+const POOL = poolJson as unknown as PoolFile;
 
 /**
  * 回の一覧を読む（ファイルに書いてある順：模擬試験の番号の順 → 論点の練習）。
@@ -41,9 +55,7 @@ const QUESTIONS_DIR = path.join(CONTENT_DIR, "questions");
  * @returns 回の一覧。ファイルがなければ空
  */
 export function loadSets(includeDraft = !SITE_PUBLIC): Joho1Set[] {
-  const file = path.join(CONTENT_DIR, "sets", "sets.json");
-  if (!fs.existsSync(file)) return [];
-  const sets = (JSON.parse(fs.readFileSync(file, "utf8")) as { sets: Joho1Set[] }).sets;
+  const sets = POOL.sets;
   return includeDraft ? sets : sets.filter((s) => !s.draft);
 }
 
@@ -59,11 +71,19 @@ export function findSet(id: unknown): Joho1Set | null {
 }
 
 /**
- * 問題 ID の形を確かめる（ID をそのままファイル名に使うので、別のファイルを読まされないように）。
- * ここで読む ID は、回の一覧（sets.json）から取ったものだけだが、念のため形も確かめる。
+ * 1問を ID で探す。
+ * ID の形を確かめ、Object.hasOwn で「このファイルに書いてある問題か」を確かめます。
+ * "__proto__" や "constructor" のような名前を渡されたときに、JavaScript のオブジェクトがもともと持っている値を、
+ * 問題とまちがえて返さないためです。ここで読む ID は、回の一覧から取ったものだけだが、念のため確かめる。
+ *
+ * @param id 問題の ID（j1-0001 の形）
+ * @returns 問題文と正解・解説の組
+ * @throws Error 形が違う・知らない ID のとき
  */
-function assertId(id: string) {
+function findQuestion(id: string): { body: QuestionBody; key: QuestionKey } {
   if (!/^j1-\d{4}$/.test(id)) throw new Error("問題の ID の形が正しくありません。");
+  if (!Object.hasOwn(POOL.questions, id)) throw new Error(`問題が見つかりません（${id}）`);
+  return POOL.questions[id];
 }
 
 /**
@@ -72,8 +92,7 @@ function assertId(id: string) {
  * @param id 問題の ID（j1-0001 の形）
  */
 export function loadBody(id: string): QuestionBody {
-  assertId(id);
-  return JSON.parse(fs.readFileSync(path.join(QUESTIONS_DIR, "body", `${id}.json`), "utf8")) as QuestionBody;
+  return findQuestion(id).body;
 }
 
 /**
@@ -82,8 +101,7 @@ export function loadBody(id: string): QuestionBody {
  * @param id 問題の ID（j1-0001 の形）
  */
 export function loadKey(id: string): QuestionKey {
-  assertId(id);
-  return JSON.parse(fs.readFileSync(path.join(QUESTIONS_DIR, "key", `${id}.json`), "utf8")) as QuestionKey;
+  return findQuestion(id).key;
 }
 
 /**
@@ -130,13 +148,9 @@ export function loadGradableOne(id: string): GradableQuestion {
  * @returns 出してよい問題（ID の順）
  */
 export function loadSingleCatalog(): CatalogItem<AreaId>[] {
-  const dir = path.join(QUESTIONS_DIR, "body");
-  if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir)
-    .filter((f) => /^j1-\d{4}\.json$/.test(f))
-    .map((f) => loadBody(f.replace(/\.json$/, "")))
-    .filter((b) => PUBLISHABLE.includes(b.status) && !loadKey(b.id).exclude)
+  return Object.values(POOL.questions)
+    .filter(({ body, key }) => PUBLISHABLE.includes(body.status) && !key.exclude)
+    .map(({ body }) => body)
     .map((b) => ({ id: b.id, group: b.area, title: b.title }))
     .sort((a, b) => a.id.localeCompare(b.id));
 }

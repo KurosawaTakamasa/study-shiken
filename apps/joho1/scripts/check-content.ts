@@ -46,7 +46,7 @@ if (only.length === 0) {
   const built = buildFiles();
   errors.push(...built.errors);
   if (built.errors.length === 0 && !built.upToDate) {
-    errors.push("content/sets/sets.json が今の問題と合っていません。npm run content:build-sets を動かしてください");
+    errors.push("content/sets/sets.json・content/pool.json が今の問題と合っていません。npm run content:build-sets を動かしてください");
   }
 }
 

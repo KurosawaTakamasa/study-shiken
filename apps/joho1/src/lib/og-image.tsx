@@ -13,16 +13,15 @@
 
   ■ 日本語のフォント
     画像を作るサーバーには日本語のフォントがないことがあるので、Noto Sans JP（SIL Open Font License。同梱・再配布してよい）を
-    src/assets/fonts/ に置いて読み込みます。基本情報のアプリと同じファイルで、よく使う漢字（JIS 第1水準）とかなが入っています。
+    public/og-fonts/ に置いて読み込みます（読み方は src/lib/og-fonts.ts。Cloudflare Workers ではディスクがないので、
+    静的なファイルの置き場所から取り出す）。基本情報のアプリと同じファイルで、よく使う漢字（JIS 第1水準）とかなが入っています。
     第2水準の漢字など、入っていない字を使うと「□」になるので、文言を変えたら画像を見て確かめてください。
 */
-
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 
 import { ImageResponse } from "next/og";
 
 import { APP_NAME, SITE_NAME } from "@/lib/brand";
+import { loadOgFonts, ogFontOptions } from "@/lib/og-fonts";
 
 /** 画像の大きさ。X の summary_large_image・Facebook が勧める 1.91:1 */
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -39,22 +38,6 @@ export const COLOR = {
   accent: "#e8833a",
   sel: "#2c6bd6",
 };
-
-/*
-  フォントのファイルを読む。関数の外で await すると、このファイルが読み込まれたときに1回だけ読みます。
-  process.cwd() は、ビルドを動かしているフォルダ（apps/joho1）。
-*/
-const FONT_DIR = join(process.cwd(), "src/assets/fonts");
-const fontBold = await readFile(join(FONT_DIR, "NotoSansJP-Bold-og.ttf"));
-const fontRegular = await readFile(join(FONT_DIR, "NotoSansJP-Regular-og.ttf"));
-
-/** ImageResponse に渡すフォント（用語・論点のページの画像〈og-label-image.tsx〉でも使う） */
-export const OG_FONTS = [
-  { name: "Noto Sans JP", data: fontRegular, weight: 400 as const, style: "normal" as const },
-  { name: "Noto Sans JP", data: fontBold, weight: 700 as const, style: "normal" as const },
-];
-/** 太字のフォントのファイルの中身（画像に描く字がフォントに入っているかを調べるため。og-label-image.tsx） */
-export const OG_FONT_BOLD = fontBold;
 
 /**
  * 右側に置く「マークシートの見本」。空欄の記号と、⓪①②③ の丸を図形だけで小さく描きます
@@ -134,9 +117,12 @@ function SheetMock() {
 /**
  * OGP 画像（PNG）を作って返す。
  *
+ * async（非同期の関数）にしたのは、フォントを読み終えるのを待ってから画像を作るため（src/lib/og-fonts.ts）。
+ *
  * @returns ImageResponse（opengraph-image.tsx・twitter-image.tsx の default export がそのまま返す）
  */
-export function renderOgImage(): ImageResponse {
+export async function renderOgImage(): Promise<ImageResponse> {
+  const fonts = await loadOgFonts();
   return new ImageResponse(
     (
       <div
@@ -194,7 +180,7 @@ export function renderOgImage(): ImageResponse {
     ),
     {
       ...OG_SIZE,
-      fonts: OG_FONTS,
+      fonts: ogFontOptions(fonts),
     },
   );
 }

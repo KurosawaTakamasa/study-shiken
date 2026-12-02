@@ -15,6 +15,8 @@ import path from "node:path";
 
 import { expect, test, type Page } from "@playwright/test";
 
+import { expectedPortalOrigin } from "./portal-origin";
+
 /** 模擬試験 第1回に入っている問題の数（content/sets/sets.json から読む。問題を足しても、このテストを直さなくてよいように） */
 const MOCK1_COUNT = (
   JSON.parse(fs.readFileSync(path.join(process.cwd(), "content", "sets", "sets.json"), "utf8")) as {
@@ -23,6 +25,9 @@ const MOCK1_COUNT = (
 ).sets
   .find((x) => x.id === "j1-mock-01")!
   .sections.flatMap((sec) => sec.questionIds).length;
+
+/** 画面のリンクに出るはずの、入口のサイトの URL（dev の Worker に当てるときは dev の入口。portal-origin.ts） */
+const PORTAL = expectedPortalOrigin();
 
 /** 今の問題の、すべての空欄の最初の丸（⓪ か 0）をマークする */
 async function markAllFirst(page: Page) {
@@ -202,8 +207,8 @@ test("公開のあと（2026-11-29〜）：主なページは noindex がなく�
 test("フッターに、入口のサイトと、入口の利用規約・プライバシーポリシーへのリンクがある", async ({ page }) => {
   await page.goto("/");
   const footer = page.locator("footer");
-  await expect(footer.getByTestId("portal-link")).toHaveAttribute("href", "https://study-shiken.com");
-  await expect(footer.getByRole("link", { name: "利用規約" })).toHaveAttribute("href", "https://study-shiken.com/legal/terms");
-  await expect(footer.getByRole("link", { name: "プライバシーポリシー" })).toHaveAttribute("href", "https://study-shiken.com/legal/privacy");
+  await expect(footer.getByTestId("portal-link")).toHaveAttribute("href", PORTAL);
+  await expect(footer.getByRole("link", { name: "利用規約" })).toHaveAttribute("href", `${PORTAL}/legal/terms`);
+  await expect(footer.getByRole("link", { name: "プライバシーポリシー" })).toHaveAttribute("href", `${PORTAL}/legal/privacy`);
   await expect(footer).toContainText("大学入試センターとは関係のない非公式の学習サイト");
 });

@@ -18,6 +18,8 @@ export const ROOT = path.join(import.meta.dirname, "..");
 export const QUESTIONS = path.join(ROOT, "content", "questions");
 /** 回の一覧のファイル */
 export const SETS_FILE = path.join(ROOT, "content", "sets", "sets.json");
+/** 回の一覧とすべての問題をまとめたファイル（画面のサーバーが import で取り込む。scripts/build-sets.ts） */
+export const POOL_FILE = path.join(ROOT, "content", "pool.json");
 
 /** 1つのフォルダの j1-XXXX.json の名前を、ID の順にすべて返す */
 function listFiles(dir: string): string[] {
