@@ -415,3 +415,8 @@ CF-7・CF-9 で気をつけること：
 | | このサイトと関係のないもの（`2026_ymg_fe` のアプリ、ほかの S3、CDK の共通の準備） |
 
 費用の見直し（2026-12-02。開発者が Cost Explorer の結果を見せ、消すものを選んだ）：入口の Amplify アプリが作った WAF（月 約5ドル。アプリを消したあとも残っていた）を消した。試験サイトとは別のもの（止めてあった EC2 3台とそのディスク、固定 IP 4つ、余ったディスク 8GB、RDS の控え）も、開発者が選んで消した。IAM Identity Center の KMS の鍵（AWS へのログインに使う）とドメインの登録は残す。
+
+追加の片付け（2026-12-02。開発者の指示「AWS 上の不要なリソースを全て削除して」。ルートユーザーで確認）：
+- 消えた資源のあとに残っていた CloudWatch Logs のロググループ 97個（消した Amplify アプリ・基本情報の dev と sandbox・有料プランのころの Lambda〈Stripe・パスの期限の通知〉のもの）を消した。今ある Lambda と基本情報の Amplify アプリのものは残した。
+- 試験サイトとは別のもので、開発者が中身を見て選んだもの：S3 8つ（`ymg-video-ray2`・`ymg-video-screens-app`・`ymg-youtube-polly`・`myprofile2025-oyama`・`myprofile2026ymg`・`oharamyprofileymg2026`・`ymg-uchilog-sample`・`uchilog-deploy`）、CloudFront 2つ（スマホ画面アプリのもの、agct1116.net〈もとの S3 はすでになかった〉）、ロググループ `udemy-flowlogs`。
+- 残したもの：基本情報の本番のバックエンド（2027-03-02 まで）、Route 53 のゾーン（2026-12-04 以降に消す）、SES・ses-sender・ドメインの登録、`2026_ymg_fe` のアプリと S3（`2026-fe-test`・`ymg-2026-fe-cbt-demo`）、CDK の共通の準備。
