@@ -114,7 +114,8 @@ export function createAuth(env: Bindings, deps: AuthDeps) {
           総当たりの防ぎとしては弱くなるが、パスワードの決まり（8文字以上・英大小・数字・記号）があるので、1分に60回では当てられない
         */
         "/sign-in/email": { window: 60, max: SIGN_IN_PER_MINUTE },
-        "/sign-up/email": { window: 60, max: 5 },
+        // 新規登録も、授業で全員が一斉に登録できるように1分に30回まで（2026-12-02 に開発者が 5 → 30 に決めた）
+        "/sign-up/email": { window: 60, max: 30 },
         "/email-otp/send-verification-otp": { window: 60, max: 3 },
         "/email-otp/request-password-reset": { window: 60, max: 3 },
         "/email-otp/request-email-change": { window: 60, max: 3 },
