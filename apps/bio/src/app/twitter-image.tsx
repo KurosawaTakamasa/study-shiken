@@ -11,6 +11,6 @@ export const size = OG_SIZE;
 export const contentType = "image/png";
 
 /** 画像を作る（だれが見ても同じなので、ビルドのときに1回だけ作られる） */
-export default function Image() {
+export default async function Image() {
   return renderOgImage();
 }

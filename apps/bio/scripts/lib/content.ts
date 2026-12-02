@@ -17,6 +17,15 @@ export const CONTENT_DIR = path.join(process.cwd(), "content");
 export const BODY_DIR = path.join(CONTENT_DIR, "questions", "body");
 export const KEY_DIR = path.join(CONTENT_DIR, "questions", "key");
 export const SETS_FILE = path.join(CONTENT_DIR, "sets", "sets.json");
+/*
+  すべての問題の問題文（body）と正解・解説（key）を1つにまとめたファイル（content:build-sets が sets.json と一緒に作る）。
+  画面のサーバー（src/lib/questions.server.ts）は、このファイルを import でプログラムに取り込んで使います。
+  Cloudflare Workers にはディスクがなく、動いている最中に1問ずつのファイルを読めないためです（2026-12-02）。
+*/
+export const POOL_FILE = path.join(CONTENT_DIR, "sets", "pool.json");
+
+/** まとめたファイル（POOL_FILE）の形。問題の ID → その問題の body と key */
+export type PoolFile = { questions: Record<string, { body: QuestionBody; key: QuestionKey }> };
 export const PUBLIC_DIR = path.join(process.cwd(), "public");
 
 /** 1問分のファイル（読めなかったときは error に理由） */

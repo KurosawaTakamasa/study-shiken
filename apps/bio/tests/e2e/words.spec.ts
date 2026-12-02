@@ -9,6 +9,13 @@
 */
 import { expect, test, type Page } from "@playwright/test";
 
+/*
+  入口のサイトの URL（フッターのリンクの行き先）。
+  dev の Worker（npm run deploy:dev で出したもの）に当てるときは、dev の入口へリンクするので
+  （src/lib/brand.ts の PORTAL_ORIGIN）、E2E_PORTAL_ORIGIN にその URL を入れて動かす。入れないときは本番の入口。
+*/
+const PORTAL = process.env.E2E_PORTAL_ORIGIN ?? "https://study-shiken.com";
+
 /** 画面の幅より中身が広くなっていないか（横にはみ出していないか） */
 const noOverflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 
@@ -107,7 +114,7 @@ test("記事：出典と運営者の肩書き・記事の構造化データ", as
   await expect(page.getByText("大学・大学院で生物を専攻した専門学校の教員")).toBeVisible();
   const lds = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((t) => JSON.parse(t));
   const article = lds.find((d) => d["@type"] === "Article");
-  expect(article.publisher["@id"]).toBe("https://study-shiken.com/#organization");
+  expect(article.publisher["@id"]).toBe(`${PORTAL}/#organization`);
   // 著者は生物のサイトの中だけの @id（入口の Person と肩書きが食い違わないように。src/lib/seo.ts の AUTHOR）
   expect(article.author["@id"]).toBe("https://bio.study-shiken.com/#author");
   expect(article.author.jobTitle).toBe("大学・大学院で生物を専攻した専門学校の教員");

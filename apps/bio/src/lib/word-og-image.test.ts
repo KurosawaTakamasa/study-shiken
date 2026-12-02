@@ -10,7 +10,7 @@ import { describe, expect, it } from "vitest";
 
 import { covers, fontCodePoints } from "./font-coverage";
 
-const points = fontCodePoints(new Uint8Array(fs.readFileSync(path.join(process.cwd(), "src/assets/fonts/NotoSansJP-Bold-og.ttf"))));
+const points = fontCodePoints(new Uint8Array(fs.readFileSync(path.join(process.cwd(), "public/og-fonts/NotoSansJP-Bold-og.ttf"))));
 
 describe("SNS 用の画像のフォント", () => {
   it("フォントの文字の表を読める（かなと、よく使う漢字が入っている）", () => {

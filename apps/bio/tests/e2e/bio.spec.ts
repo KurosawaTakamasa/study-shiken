@@ -9,6 +9,13 @@
 */
 import { expect, test, type Page } from "@playwright/test";
 
+/*
+  入口のサイトの URL（フッターのリンクの行き先）。
+  dev の Worker（npm run deploy:dev で出したもの）に当てるときは、dev の入口へリンクするので
+  （src/lib/brand.ts の PORTAL_ORIGIN）、E2E_PORTAL_ORIGIN にその URL を入れて動かす。入れないときは本番の入口。
+*/
+const PORTAL = process.env.E2E_PORTAL_ORIGIN ?? "https://study-shiken.com";
+
 /** 模擬試験の第1回（content/sets/sets.json。2026-11-29 に問題が reviewed になり、見本の回から正式な回に変えた） */
 const MOCK_ID = "bio-kiso-mock-01";
 
@@ -74,8 +81,8 @@ test("トップ：公式の事実（出典と確認日）・回の一覧・よ�
   await expect(entry.getByRole("link", { name: "1問ずつ解く" })).toHaveAttribute("href", "/single");
   await expect(page.getByRole("heading", { name: "よくある質問" })).toBeVisible();
   const footer = page.locator("footer");
-  await expect(footer.getByTestId("portal-link")).toHaveAttribute("href", "https://study-shiken.com");
-  await expect(footer.getByRole("link", { name: "利用規約" })).toHaveAttribute("href", "https://study-shiken.com/legal/terms");
+  await expect(footer.getByTestId("portal-link")).toHaveAttribute("href", PORTAL);
+  await expect(footer.getByRole("link", { name: "利用規約" })).toHaveAttribute("href", `${PORTAL}/legal/terms`);
   const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(ld.some((t) => t.includes('"FAQPage"'))).toBe(true);
 });

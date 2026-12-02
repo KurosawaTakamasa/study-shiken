@@ -13,13 +13,11 @@
   ImageResponse（next/og）のしくみと、使える CSS の決まりは src/lib/og-image.tsx の説明と同じです。
 */
 
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
-
 import { ImageResponse } from "next/og";
 
 import { APP_NAME, SITE_NAME } from "@/lib/brand";
 import { covers, fontCodePoints } from "@/lib/font-coverage";
+import { loadOgFonts } from "@/lib/og-fonts";
 
 /** 画像の大きさ（サイト全体の画像と同じ） */
 export const WORD_OG_SIZE = { width: 1200, height: 630 };
@@ -27,11 +25,12 @@ export const WORD_OG_SIZE = { width: 1200, height: 630 };
 /** 色（src/app/globals.css と同じ値） */
 const COLOR = { navy: "#1f3a68", bg: "#eef1f5", paper: "#ffffff", ink: "#1a1a1a", sub: "#5b6470", accent: "#e8833a", line: "#c9d1dc" };
 
-const FONT_DIR = join(process.cwd(), "src/assets/fonts");
-const fontBold = await readFile(join(FONT_DIR, "NotoSansJP-Bold-og.ttf"));
-const fontRegular = await readFile(join(FONT_DIR, "NotoSansJP-Regular-og.ttf"));
-/** 太字のフォントに入っている字（名前は太字で描くので、太字で調べる） */
-const BOLD_POINTS = fontCodePoints(new Uint8Array(fontBold));
+/*
+  太字のフォントに入っている字（名前は太字で描くので、太字で調べる）。
+  フォントは src/lib/og-fonts.ts で読みます（Cloudflare Workers ではディスクから読めないため。説明はそのファイルの先頭）。
+  字の表を作るのは少し手間がかかるので、1回目に作ったものを取っておき、同じサーバーの中では使い回します。
+*/
+let boldPoints: ReturnType<typeof fontCodePoints> | null = null;
 
 /**
  * 名前の長さに合わせて、字の大きさを決める（長い名前でも1〜2行に収まるように）。
@@ -52,11 +51,15 @@ function nameSize(name: string): number {
  * @param props.name 大きく出す名前（用語の名前、または「第1章 生物の特徴」）
  * @param props.sub 名前の下に出す文（読み、または用語の数）
  * @param props.note いちばん下に出す文（章とレクチャー）
- * @returns ImageResponse
+ * @returns ImageResponse（Promise）
  */
-export function renderWordOgImage({ name, sub, note }: { name: string; sub: string; note: string }): ImageResponse {
+export async function renderWordOgImage({ name, sub, note }: { name: string; sub: string; note: string }): Promise<ImageResponse> {
+  // フォントを読み終えるのを待つ（async ＝ 待つことができる関数。結果は Promise〈あとで届く約束〉で返る）
+  const { regular: fontRegular, bold: fontBold } = await loadOgFonts();
+  boldPoints ??= fontCodePoints(new Uint8Array(fontBold));
+  const points = boldPoints;
   // フォントにない字があれば、その文は出さない（「□」の画像にしないため）
-  const show = (s: string) => (covers(s, BOLD_POINTS) ? s : "");
+  const show = (s: string) => (covers(s, points) ? s : "");
   const title = show(name);
   return new ImageResponse(
     (

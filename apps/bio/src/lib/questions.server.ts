@@ -2,26 +2,31 @@
   ================================================================
   問題と回（セット）のファイルを読む（サーバー専用）
   ================================================================
-  content/sets/sets.json（回の一覧）と、content/questions/body（問題文）・key（正解・解説）を読みます。
-  回の一覧は scripts/build-sets.ts が作ったものです。
+  content/sets/sets.json（回の一覧）と、content/sets/pool.json（すべての問題の問題文〈body〉と正解・解説〈key〉）を読みます。
+  どちらも scripts/build-sets.ts（npm run content:build-sets）が、content/questions/ の1問ずつのファイルから作ったものです。
+
+  ■ ファイルを「読む」のではなく、ビルドのときに「取り込む」（Cloudflare 移行。2026-12-02）
+    以前は、動いている最中に fs.readFileSync・readdirSync で content/questions/body・key の1問ずつのファイルを読んでいました。
+    ところが、この画面のサーバーが動く Cloudflare Workers には、ディスク（ファイルを置いておく場所）がありません。
+    ビルドのときに作り置くページでは動きますが、動いている最中に読む所（出題・採点のサーバーアクション、1問ずつのモード）は、
+    ファイルが見つからずに 500 のエラーになります。
+    そこで、JSON のファイルを import で読み込み、ビルドのときにプログラムの中へ取り込む形にしました
+    （import した JSON は、ビルドの道具〈Turbopack〉がプログラムの一部として埋め込むので、動いている最中にディスクは要らない）。
+    1問ずつのファイル（約150問）は import で並べて書けない（ファイル名の一覧を動いている最中に調べられない）ので、
+    build-sets で1つにまとめたファイル（pool.json）を取り込みます（AWS AI のアプリ apps/aif/src/lib/questions.server.ts と同じ考え方）。
+    問題を直したのに pool.json を作り直し忘れると、画面が古い問題のままになるので、単体テスト（scripts/pool.test.ts）で気づけるようにしています。
 
   ■ "server-only"
     先頭の import "server-only" は、このファイルをブラウザ側の部品（"use client"）から読み込むと、
     ビルドがエラーで止まるようにする印です（Next.js が用意しているしくみ）。
-    このファイルは正解（key）を読むので、うっかりブラウザに送るコードに混ざると、解く前に正解が見えてしまいます。
+    このファイルは正解（key）を取り込むので、うっかりブラウザに送るコードに混ざると、解く前に正解が見えてしまいます。
     それを、人の注意ではなくビルドで防ぐためです（CLAUDE.md の「絶対に守るルール」1）。
 
   ■ 見本の回
     公開のスイッチ（src/lib/brand.ts の INDEXABLE）が入っていると、下書きを含む見本の回は一覧にも出さず、
     ID を直接指定しても見つからない（findSet が null を返す）ようにします。
-
-  ■ process.cwd()
-    コマンドを実行したフォルダ（apps/bio）。開発サーバーも本番のサーバーも、ここから content/ を探します。
 */
 import "server-only";
-
-import fs from "node:fs";
-import path from "node:path";
 
 import type { FieldId } from "@study-shiken/bio-core/fields";
 import { isPublishable, visibleSets, type BioSet } from "@study-shiken/bio-core/sets";
@@ -30,19 +35,26 @@ import type { CatalogItem } from "@study-shiken/single-core/stats";
 
 import { INDEXABLE } from "@/lib/brand";
 
-const CONTENT_DIR = path.join(process.cwd(), "content");
-const QUESTIONS_DIR = path.join(CONTENT_DIR, "questions");
+/*
+  JSON の import は、中身をそのまま値として受け取れる書き方です（tsconfig.json の resolveJsonModule）。
+  中身の形は TypeScript が JSON から推し量りますが、細かい形は要らないので、下の形として扱います。
+*/
+import poolJson from "../../content/sets/pool.json";
+import setsJson from "../../content/sets/sets.json";
+
+/** 回の一覧（content/sets/sets.json） */
+const ALL_SETS = (setsJson as unknown as { sets: BioSet[] }).sets;
+
+/** すべての問題の問題文と正解・解説（content/sets/pool.json。問題の ID → body と key） */
+const POOL = (poolJson as unknown as { questions: Record<string, { body: QuestionBody; key: QuestionKey }> }).questions;
 
 /**
  * 画面に出してよい回の一覧を読む（模擬試験 → 章別の練習の順）。
  *
- * @returns 回の一覧。ファイルがなければ空
+ * @returns 回の一覧
  */
 export function loadSets(): BioSet[] {
-  const file = path.join(CONTENT_DIR, "sets", "sets.json");
-  if (!fs.existsSync(file)) return [];
-  const sets = (JSON.parse(fs.readFileSync(file, "utf8")) as { sets: BioSet[] }).sets;
-  return visibleSets(sets, INDEXABLE);
+  return visibleSets(ALL_SETS, INDEXABLE);
 }
 
 /**
@@ -57,11 +69,19 @@ export function findSet(id: unknown): BioSet | null {
 }
 
 /**
- * 問題 ID の形を確かめる（画面から届いた ID をそのままファイル名に使うと、別のファイルを読まされるおそれがあるため）。
- * ここで読む ID は、回の一覧（sets.json）から取ったものだけだが、念のため形も確かめる。
+ * 1問を ID で探す。
+ * 形（bio-0001 の形）を確かめたうえで、Object.hasOwn で「このファイルに書いてある問題か」を確かめます。
+ * "__proto__" や "constructor" のような名前を渡されたときに、JavaScript のオブジェクトがもともと持っている値を、
+ * 問題とまちがえて返さないためです。ここで読む ID は、回の一覧（sets.json）から取ったものだけだが、念のため確かめる。
+ *
+ * @param id 問題の ID
+ * @returns 問題文と正解・解説
+ * @throws Error 知らない ID・おかしな形の ID のとき
  */
-function assertId(id: string) {
+function findQuestion(id: string): { body: QuestionBody; key: QuestionKey } {
   if (!/^bio-\d{4}$/.test(id)) throw new Error("問題の ID の形が正しくありません。");
+  if (!Object.hasOwn(POOL, id)) throw new Error(`問題が見つかりません（${id}）`);
+  return POOL[id];
 }
 
 /**
@@ -70,8 +90,7 @@ function assertId(id: string) {
  * @param id 問題の ID（bio-0001 の形）
  */
 export function loadBody(id: string): QuestionBody {
-  assertId(id);
-  return JSON.parse(fs.readFileSync(path.join(QUESTIONS_DIR, "body", `${id}.json`), "utf8")) as QuestionBody;
+  return findQuestion(id).body;
 }
 
 /**
@@ -80,8 +99,7 @@ export function loadBody(id: string): QuestionBody {
  * @param id 問題の ID（bio-0001 の形）
  */
 export function loadKey(id: string): QuestionKey {
-  assertId(id);
-  return JSON.parse(fs.readFileSync(path.join(QUESTIONS_DIR, "key", `${id}.json`), "utf8")) as QuestionKey;
+  return findQuestion(id).key;
 }
 
 /**
@@ -95,14 +113,9 @@ export function loadKey(id: string): QuestionKey {
  * @returns 出してよい問題（ID の順）
  */
 export function loadSingleCatalog(): CatalogItem<FieldId>[] {
-  const dir = path.join(QUESTIONS_DIR, "body");
-  if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir)
-    .filter((f) => /^bio-\d{4}\.json$/.test(f))
-    .map((f) => loadBody(f.replace(/\.json$/, "")))
-    .filter((b) => isPublishable(b.status) && !loadKey(b.id).exclude)
-    .map((b) => ({ id: b.id, group: b.field, title: b.topic }))
+  return Object.values(POOL)
+    .filter(({ body, key }) => isPublishable(body.status) && !key.exclude)
+    .map(({ body }) => ({ id: body.id, group: body.field, title: body.topic }))
     .sort((a, b) => a.id.localeCompare(b.id));
 }
 

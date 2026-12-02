@@ -49,7 +49,14 @@ export const DISCLAIMER =
 export const BIO_AUTHOR_TITLE = "大学・大学院で生物を専攻した専門学校の教員";
 
 /** 入口のサイト（試験を選ぶページ。フッターからリンクする） */
-export const PORTAL_ORIGIN = "https://study-shiken.com";
+/*
+  dev（確かめ用）の Worker では、dev の入口へリンクする（AWS AI のアプリ〈apps/aif/src/lib/brand.ts〉と同じ考え方）。
+  dev で画面を確かめている途中で、フッターから本番の入口へ飛んでしまわないようにするためです。
+  NEXT_PUBLIC_PORTAL_ORIGIN は package.json の deploy:dev が、dev へ出すビルドのときだけ入れる。
+  NEXT_PUBLIC_ で始まる環境変数は、ビルドのときに値がプログラムに書き込まれる（画面でも読める）。秘密の値ではない。
+  手元・本番では入らないので、本番の入口になる。
+*/
+export const PORTAL_ORIGIN = process.env.NEXT_PUBLIC_PORTAL_ORIGIN || "https://study-shiken.com";
 
 /*
   利用規約とプライバシーポリシーのページ。スタディしけんのすべてのサイトで共通の文書で、入口のサイトに1か所だけ置いています。

@@ -13,16 +13,14 @@
 
   ■ 日本語のフォント
     画像を作るサーバーには日本語のフォントがないことがあるので、Noto Sans JP（SIL Open Font License。同梱・再配布してよい）を
-    src/assets/fonts/ に置いて読み込みます。基本情報のアプリと同じファイルで、よく使う漢字（JIS 第1水準）とかなが入っています。
+    public/og-fonts/ に置いて読み込みます（読み方は src/lib/og-fonts.ts。Cloudflare Workers ではディスクから読めないため）。基本情報のアプリと同じファイルで、よく使う漢字（JIS 第1水準）とかなが入っています。
     第2水準の漢字など、入っていない字を使うと「□」になるので、文言を変えたら画像を見て確かめてください。
 */
-
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 
 import { ImageResponse } from "next/og";
 
 import { APP_NAME, SITE_NAME } from "@/lib/brand";
+import { loadOgFonts } from "@/lib/og-fonts";
 
 /** 画像の大きさ。X の summary_large_image・Facebook が勧める 1.91:1 */
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -39,14 +37,6 @@ const COLOR = {
   accent: "#e8833a",
   sel: "#2c6bd6",
 };
-
-/*
-  フォントのファイルを読む。関数の外で await すると、このファイルが読み込まれたときに1回だけ読みます。
-  process.cwd() は、ビルドを動かしているフォルダ（apps/bio）。
-*/
-const FONT_DIR = join(process.cwd(), "src/assets/fonts");
-const fontBold = await readFile(join(FONT_DIR, "NotoSansJP-Bold-og.ttf"));
-const fontRegular = await readFile(join(FONT_DIR, "NotoSansJP-Regular-og.ttf"));
 
 /**
  * 右側に置く「試験の画面の見本」。1〜4 のマークの欄を図形だけで小さく描きます
@@ -131,10 +121,13 @@ function ExamMock() {
 
 /**
  * OGP 画像（PNG）を作って返す。
+ * async（非同期の関数）にしたのは、フォントを読み終えるのを待ってから画像を作るため
+ * （以前はファイルが読み込まれたときに fs で読んでいたが、Workers ではディスクがないので、src/lib/og-fonts.ts で読む形にした）。
  *
  * @returns ImageResponse（opengraph-image.tsx・twitter-image.tsx の default export がそのまま返す）
  */
-export function renderOgImage(): ImageResponse {
+export async function renderOgImage(): Promise<ImageResponse> {
+  const { regular: fontRegular, bold: fontBold } = await loadOgFonts();
   return new ImageResponse(
     (
       <div

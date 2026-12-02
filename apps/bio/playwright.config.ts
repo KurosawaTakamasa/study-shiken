@@ -4,6 +4,8 @@
   （基本情報 3000・AWS AI 3001。情報Ⅰのアプリとも重ならない番号）。
   問題は決まった回（content/sets/sets.json）で出すので、特別な環境変数は要らない。
   バックエンド（Amplify）は使わない（ゲストだけのアプリ。11-biology.md 0章）。
+  公開された画面（Cloudflare の dev の Worker など）に当てるときは、E2E_BASE_URL に URL を入れる（そのときは開発サーバーを起動しない）。
+  dev の Worker は dev の入口へリンクするので、E2E_PORTAL_ORIGIN にもその URL を入れる（tests/e2e/bio.spec.ts の PORTAL）。
 */
 import { defineConfig, devices } from "@playwright/test";
 

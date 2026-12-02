@@ -12,6 +12,6 @@ export const size = WORD_OG_SIZE;
 export const contentType = "image/png";
 
 /** 画像を作る（だれが見ても同じなので、ビルドのときに1回だけ作られる） */
-export default function Image() {
+export default async function Image() {
   return renderWordOgImage({ name: "用語を覚える", sub: `第1〜6章の${TERMS.length}語`, note: "カード・4択クイズ・間をあけたくり返し" });
 }
