@@ -23,7 +23,12 @@ import { expect, test, testClientIp, type Page, type Request } from "./fixtures"
 import { RATE_LIMIT_WAIT_MS, ensureLocalUser, type LocalTestUser } from "./local-user";
 
 /** 手元の API（cf dev）。最初にパスワードを元へ戻すときだけ、直接呼ぶ */
-const API_ORIGIN = process.env.API_ORIGIN ?? "http://localhost:8787";
+/*
+  ログインのしくみの入口の頭。手元では API（cf dev）を直接呼ぶ。Cloudflare の上の dev に当てるとき（E2E_BASE_URL）は、
+  API は外から直接呼べないので、画面の取り次ぎ（<画面の URL>/api/auth/…）を通す
+*/
+const REMOTE_BASE = process.env.E2E_BASE_URL;
+const AUTH_BASE = REMOTE_BASE ? `${REMOTE_BASE}/api/auth` : `${process.env.API_ORIGIN ?? "http://localhost:8787"}/auth`;
 
 /** テストで変える先のパスワード（手元だけのテスト用の値。決まり＝8文字以上・英大文字・英小文字・数字・記号 を満たす） */
 const CHANGED_PASSWORD = "Portal-Changed-Passw0rd!";
@@ -62,9 +67,12 @@ function errorBox(page: Page) {
  */
 async function restorePassword(user: LocalTestUser) {
   // cf-connecting-ip ＝ 送り元の IP。回数の制限をほかのテストと分けるため（./fixtures.ts の説明）
-  const headers = { "content-type": "application/json", origin: "http://localhost:3002", "cf-connecting-ip": testClientIp() };
+  // Cloudflare の上に当てるときは cf-connecting-ip を付けない（付けると断られる。./fixtures.ts の説明）
+  const headers: Record<string, string> = REMOTE_BASE
+    ? { "content-type": "application/json", origin: REMOTE_BASE }
+    : { "content-type": "application/json", origin: "http://localhost:3002", "cf-connecting-ip": testClientIp() };
   const signIn = async (password: string) =>
-    fetch(`${API_ORIGIN}/auth/sign-in/email`, { method: "POST", headers, body: JSON.stringify({ email: user.email, password }) });
+    fetch(`${AUTH_BASE}/sign-in/email`, { method: "POST", headers, body: JSON.stringify({ email: user.email, password }) });
   if ((await signIn(user.password)).ok) return; // 元のパスワードのまま
   const res = await signIn(CHANGED_PASSWORD);
   if (!res.ok) throw new Error(`テスト用の利用者にログインできません（状態番号 ${res.status}）`);
@@ -73,7 +81,7 @@ async function restorePassword(user: LocalTestUser) {
     .getSetCookie()
     .map((c) => c.split(";")[0])
     .join("; ");
-  const changed = await fetch(`${API_ORIGIN}/auth/change-password`, {
+  const changed = await fetch(`${AUTH_BASE}/change-password`, {
     method: "POST",
     headers: { ...headers, cookie },
     body: JSON.stringify({ currentPassword: CHANGED_PASSWORD, newPassword: user.password }),

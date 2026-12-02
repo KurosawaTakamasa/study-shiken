@@ -41,7 +41,12 @@ export function testClientIp(): string {
 */
 export const test = base.extend({
   page: async ({ page }, provide) => {
-    await page.setExtraHTTPHeaders({ "cf-connecting-ip": testClientIp() });
+    /*
+      手元（next dev）のときだけ付ける。Cloudflare の上の dev・本番に当てるとき（E2E_BASE_URL）は付けない。
+      Cloudflare は、外から cf-connecting-ip を付けた要求を断る（Error 1000。2026-12-02 に dev で確かめた）。
+      そもそも Cloudflare の上では、本当の送り元の IP が自動で入るので、付ける必要がない
+    */
+    if (!process.env.E2E_BASE_URL) await page.setExtraHTTPHeaders({ "cf-connecting-ip": testClientIp() });
     await provide(page);
   },
 });

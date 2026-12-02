@@ -16,13 +16,45 @@
     これは手元の cf dev（localhost）だけにある入口です。本番・dev の D1 には触りません。
 
   パスワードは、テストのたびに同じ決まった値です（手元だけの、テスト用の値。本物の利用者のものではない）。
+
+  ■ dev の環境に当てるとき（CF-8）
+    E2E_BASE_URL（dev の画面の URL）と E2E_D1_ID（dev の D1 の ID）を付けて流すと、
+    登録は dev の画面の /api/auth/sign-up/email へ、SQL は cf d1 raw <ID>（Cloudflare の上の dev の D1。手元のファイルではない）へ送ります。
+    本番の D1 の ID は渡さないこと（本番の利用者の表を書き換えてしまうため）。dev の D1 は study-shiken-dev だけです。
 */
+
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 
 /** API の手元の URL（cf dev） */
 export const LOCAL_API_ORIGIN = process.env.API_ORIGIN ?? "http://localhost:8787";
 
 /** 手元の D1 の仮の ID（apps/api/cloudflare.config.ts の LOCAL_D1_ID と同じ） */
 const LOCAL_D1_ID = "00000000-0000-4000-8000-000000000001";
+
+/** dev の環境に当てるときの、画面の URL と dev の D1 の ID（ファイル先頭の説明）。両方そろったときだけ dev に当てる */
+const REMOTE_BASE = process.env.E2E_BASE_URL;
+const REMOTE_D1_ID = process.env.E2E_D1_ID;
+const REMOTE = Boolean(REMOTE_BASE && REMOTE_D1_ID);
+
+/**
+ * dev の D1 に SQL を1つ流す（cf d1 raw。Cloudflare の上の D1 なので、手元のファイルを開くことはない）。
+ * 同時にたくさん呼ぶと Cloudflare の API の回数の制限にかかるので、1つずつ順に流す（queue）。
+ */
+let remoteQueue: Promise<unknown> = Promise.resolve();
+async function remoteSql(sql: string, params: string[]): Promise<Record<string, unknown>[]> {
+  const run = async () => {
+    const args = ["cf", "d1", "raw", REMOTE_D1_ID as string, "--sql", sql, ...(params.length > 0 ? ["--params", ...params] : []), "--quiet"];
+    const { stdout } = await promisify(execFile)("npx", args, { maxBuffer: 10 * 1024 * 1024 });
+    const json = JSON.parse(stdout) as { success?: boolean; results?: { columns: string[]; rows: unknown[][] } }[];
+    const r = json[0]?.results;
+    if (!json[0]?.success || !r) return [];
+    return r.rows.map((row) => Object.fromEntries(r.columns.map((c, i) => [c, row[i]])));
+  };
+  const p = remoteQueue.then(run, run);
+  remoteQueue = p.catch(() => undefined);
+  return p;
+}
 
 /** テスト用の利用者 */
 export type LocalTestUser = { email: string; password: string };
@@ -39,6 +71,15 @@ const TEST_PASSWORD = "E2e-Test-Passw0rd!";
  * @returns 結果の行（列の名前 → 値）
  */
 export async function localSql(sql: string, params: (string | number | null)[] = []): Promise<Record<string, unknown>[]> {
+  if (REMOTE) {
+    return remoteSql(
+      sql,
+      params.map((v) => {
+        if (v === null) throw new Error("localSql には null を渡せません。SQL に NULL と直接書いてください");
+        return String(v);
+      }),
+    );
+  }
   const res = await fetch(`${LOCAL_API_ORIGIN}/cdn-cgi/local/explorer/api/d1/database/${LOCAL_D1_ID}/raw`, {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -77,9 +118,12 @@ export async function ensureLocalUser(
   options: { admin?: boolean; origin?: string } = {},
 ): Promise<LocalTestUser> {
   const email = `${label}@e2e.example.com`;
-  const res = await fetch(`${LOCAL_API_ORIGIN}/auth/sign-up/email`, {
+  // dev に当てるときは、dev の画面の取り次ぎ（/api/auth/…）を通して登録する（dev の API は外から直接呼べないため）
+  const url = REMOTE ? `${REMOTE_BASE}/api/auth/sign-up/email` : `${LOCAL_API_ORIGIN}/auth/sign-up/email`;
+  const origin = REMOTE ? (REMOTE_BASE as string) : (options.origin ?? "http://localhost:3000");
+  const res = await fetch(url, {
     method: "POST",
-    headers: { "content-type": "application/json", origin: options.origin ?? "http://localhost:3000" },
+    headers: { "content-type": "application/json", origin },
     body: JSON.stringify({ email, password: TEST_PASSWORD, name: "" }),
   });
   if (!res.ok) {

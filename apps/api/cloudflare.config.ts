@@ -37,10 +37,11 @@ const DEV_D1_ID = "b25c5337-08a5-4fa6-9d4e-6a41751425f2";
 const PRODUCTION_D1_ID = LOCAL_D1_ID;
 
 /**
- * dev の画面のサイトの URL の終わりの部分（<Worker の名前>.<この部分>）。Cloudflare のアカウントの workers.dev の名前。
- * dev の画面の Worker を最初に出したときの URL から写す（秘密ではない）
+ * dev の画面のサイトの URL の終わりの部分（<Worker の名前>.<この部分>）。Cloudflare のアカウントの workers.dev の名前
+ * （例："<アカウントの名前>.workers.dev"）。秘密ではないが、アカウントの名前に個人の名前が入るので、リポジトリには書かず、
+ * dev に出すときに環境変数 DEV_WORKERS_DEV で渡す（各アプリの package.json の deploy:dev と同じ値。計画書の18章）
  */
-const DEV_WORKERS_DEV = "study-shiken.workers.dev";
+const DEV_WORKERS_DEV = process.env.DEV_WORKERS_DEV ?? "";
 
 /** 3つの置き場所（手元・dev・本番）ごとの、画面のサイトの URL */
 type Sites = { portal: string; fe: string; aif: string; joho1: string; bio: string; clf: string; saa: string };
@@ -87,6 +88,8 @@ const DEV_MAIL_MODE: "ses" | "log" = "log";
 
 export default defineConfig(({ mode }) => {
   const target = mode === "development" ? "local" : mode === "dev" ? "dev" : "production";
+  // dev に出すのに workers.dev の名前がないと、URL が壊れたまま出てしまうので止める
+  if (target === "dev" && !DEV_WORKERS_DEV) throw new Error("環境変数 DEV_WORKERS_DEV（dev の workers.dev の名前）を付けて動かしてください");
   const sites = target === "local" ? LOCAL_SITES : target === "dev" ? DEV_SITES : PRODUCTION_SITES;
   return {
     worker: {
