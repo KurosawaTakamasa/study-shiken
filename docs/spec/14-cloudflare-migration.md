@@ -373,7 +373,7 @@ CF-7・CF-9 で気をつけること：
 | P1 | 本番の D1 `study-shiken`（`03a1a2d5-…`）を作り、表を作る（migrations） | Claude | 済 |
 | P2 | 本番・dev の R2（`study-shiken-{fe,portal,aif,joho1,bio}-cache`・joho1/bio の `-dev`） | Claude | 済 |
 | P3 | Cloudflare に study-shiken.com のゾーン（保留の状態）を作り、Route 53 の記録を写す。Cloudflare のネームサーバーが AWS と同じ行き先を答えることを確かめた。DNSSEC は無効（そのまま替えてよい） | Claude | 済 |
-| P4 | joho1・bio を Workers に載せる（dev で確かめる） | Claude | 作業中 |
+| P4 | joho1・bio を Workers に載せる（dev で確かめる）。問題は `content:build-sets` が作るまとめのファイル（pool.json）を import、OG 画像のフォントは `public/og-fonts` と ASSETS。joho1 は知らない回などを proxy.ts で 404 に。dev の E2E は joho1 26・bio 21 が通過 | Claude | 済 |
 | P5 | **ネームサーバーを替える**：AWS のコンソール → Route 53 → 登録済みドメイン → study-shiken.com → ネームサーバーを編集 → `lucy.ns.cloudflare.com`・`rohin.ns.cloudflare.com` の2つだけにする | **開発者** | |
 | P6 | **本番の API を出す**：`cd apps/api && npx tsx scripts/migrate/deploy-production.ts --first`（今の Amplify の secret を SSM から読み、ログインの印の鍵を作って、値を見せずに渡す。SES の鍵がなければ仮の値） | **開発者**（秘密の値をほかに見せないため） | |
 | P7 | **SES の鍵**（17章）を作り、`npx cf workers secrets update SES_ACCESS_KEY_ID --worker study-shiken-api`（`SES_SECRET_ACCESS_KEY` も）で入れる | **開発者** | |
