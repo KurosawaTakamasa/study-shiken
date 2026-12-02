@@ -1,0 +1,185 @@
+# ================================================================
+# 出す（CD）：main に push したら本番、dev に push したら dev の Cloudflare に出す
+# ================================================================
+# 計画書：docs/spec/14-cloudflare-migration.md の18章（出し方）・21章（CI）。
+# 2026-12-02 に AWS Amplify から Cloudflare に移し、Amplify の自動の組み立ては止めたので、その代わりです。
+#
+# ■ 流れ（上から順に。前が失敗したら、あとは動かない）
+#   1. test    … テスト（test.yml を呼ぶ）。push する前と比べて、変わったアプリだけをテストし、その一覧を次に渡す
+#   2. approve … 出す先の Environment（GitHub の「環境」）に入る。
+#                2026-12-02 の開発者の決定で、本番も承認なしで自動で出す（main に push したら、そのまま本番へ）。
+#                あとで承認を挟みたくなったら、GitHub の設定で production に「承認が要る」を付ければ、ここで止まる
+#                （ただし非公開のリポジトリでは、承認〈Required reviewers〉は GitHub Enterprise でないと使えない。21章）
+#   3. api     … API（apps/api）：D1 の表の変更（migrations/）を流してから、Worker を出す。
+#                表を先に変えるのは、新しいプログラムが新しい列を読んだときに「列がない」で失敗しないようにするため
+#                （migrations は「列や表を足す」形で書き、古いプログラムが動いていても困らないようにしておく）
+#   4. screens … 画面のアプリ（Next.js ＋ OpenNext）を、matrix で並行に組み立てて出す。
+#                画面は API を呼ぶので、API を出し終えてから（API に変更がなければ、すぐに）出す
+#
+# ■ 出すのは「変わったアプリ」だけ
+#   全部を毎回組み立てると、1回に数十分かかり、GitHub Actions の無料の時間（非公開のリポジトリは月 2,000 分）を早く使うため。
+#   出すのに失敗したアプリや、全部を出し直したいときは、GitHub の Actions のタブ →「出す」→「Run workflow」で
+#   ブランチ（main か dev）を選んで手で動かす（workflow_dispatch）。手で動かしたときは、全部のアプリを出す。
+#
+# ■ 秘密の値（GitHub の Settings → Secrets and variables → Actions に、開発者が入れる。21章）
+#   secrets.CLOUDFLARE_API_TOKEN  … Cloudflare の API トークン（出すのに要る最小の権限だけ）
+#   secrets.CLOUDFLARE_ACCOUNT_ID … Cloudflare のアカウントの ID
+#   vars.DEV_WORKERS_DEV          … dev の URL の終わりの部分（<アカウントの workers.dev の名前>）。秘密ではないが、
+#                                   個人の名前が入るので、リポジトリのファイルには書かず、GitHub の Variables に入れる
+#   秘密の値は、それを使う手順（step）の env にだけ渡す。ほかの手順（パッケージを入れる、など）からは見えないようにして、
+#   よそのパッケージのプログラムに読まれる機会を減らすため。GitHub は、ログに秘密の値が出ても *** に置きかえる。
+
+name: 出す
+
+on:
+  push:
+    branches: [main, dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 同じ環境（main なら本番、dev なら dev）へは、同時に1つだけ出す。
+# cancel-in-progress: false … 出している途中のものは止めない（途中で止めると、API と画面の版が食い違ったままになるため）。
+# あとから来たものは、前のものが終わるまで待つ（待っているものがさらに来たら、いちばん新しいものだけが残る）
+concurrency:
+  group: deploy-${{ github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  CF_SEND_TELEMETRY: "false"
+  WRANGLER_SEND_METRICS: "false"
+  NEXT_TELEMETRY_DISABLED: "1"
+  # 本番の D1 と dev の D1 の ID（apps/api/cloudflare.config.ts と同じ。ID は秘密ではない）
+  D1_ID: ${{ github.ref_name == 'main' && '03a1a2d5-8f5b-495f-bb0f-541f3b11203f' || 'b25c5337-08a5-4fa6-9d4e-6a41751425f2' }}
+
+jobs:
+  # ----------------------------------------------------------------
+  # 1. テスト（test.yml を部品として呼ぶ）
+  # ----------------------------------------------------------------
+  test:
+    name: テスト
+    uses: ./.github/workflows/test.yml
+
+  # ----------------------------------------------------------------
+  # 2. 出す先の Environment に入る（本番は、ここで開発者の承認を待てる）
+  # ----------------------------------------------------------------
+  approve:
+    name: 出す先（${{ github.ref_name == 'main' && 'production' || 'dev' }}）
+    needs: test
+    # main・dev 以外のブランチから手で動かされたら、何もしない（出す先が決まらないため）
+    if: github.ref_name == 'main' || github.ref_name == 'dev'
+    runs-on: ubuntu-latest
+    # environment ＝ GitHub の「環境」。承認の要る・要らない、どのブランチから出せるか、を GitHub の設定で決められる。
+    # 承認は、この job で1回だけ求める（API と画面の job ごとに承認を求めると、何回も押すことになるため）
+    environment: ${{ github.ref_name == 'main' && 'production' || 'dev' }}
+    steps:
+      - name: 出すアプリを表示する
+        env:
+          API: ${{ needs.test.outputs.api }}
+          APPS: ${{ needs.test.outputs.apps }}
+        run: echo "ブランチ ${GITHUB_REF_NAME} を出します。API：${API}　画面：${APPS}"
+
+  # ----------------------------------------------------------------
+  # 3. API（apps/api。cf のコマンドで出す）
+  # ----------------------------------------------------------------
+  api:
+    name: API を出す
+    needs: [test, approve]
+    if: needs.test.outputs.api == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          # cache は付けない：出す job では、ほかの実行（pull request など）が作ったパッケージの取り置きを使わず、
+          # 毎回 package-lock.json のとおりに入れ直す。取り置きに悪いものを混ぜられると、それが本番に出てしまうため
+          # （GitHub・setup-node の公式の「キャッシュの汚染」の注意）
+      - name: パッケージを入れる
+        working-directory: .
+        run: npm ci --no-audit --no-fund
+      - name: D1 の表を変える（migrations）
+        # まだ流していない migrations/ の SQL だけを、順に流す（流したものは D1 の中の表に記録されるので、2回は流れない）
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DEV_WORKERS_DEV: ${{ vars.DEV_WORKERS_DEV }}
+          MODE: ${{ github.ref_name == 'main' && 'production' || 'dev' }}
+        run: npx cf d1 migrations apply "$D1_ID" --mode "$MODE"
+      - name: Worker を出す
+        # 本番：cf deploy --mode production（Worker study-shiken-api）
+        # dev ：cf deploy --mode dev（Worker study-shiken-api-dev。cloudflare.config.ts は DEV_WORKERS_DEV がないと止まる）
+        # 秘密の値（ログインの鍵など）は Cloudflare に入っているので、ここでは渡さない（cf deploy は入っている値をそのまま使う）。
+        # --message … Cloudflare の管理画面の「版」の一覧に、どのコミットから出したかを残す
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DEV_WORKERS_DEV: ${{ vars.DEV_WORKERS_DEV }}
+          MODE: ${{ github.ref_name == 'main' && 'production' || 'dev' }}
+        run: npx cf deploy --mode "$MODE" --message "GitHub Actions ${GITHUB_SHA::7}"
+
+  # ----------------------------------------------------------------
+  # 4. 画面のアプリ（OpenNext ＋ wrangler.jsonc で出す）
+  # ----------------------------------------------------------------
+  screens:
+    name: 画面を出す（${{ matrix.app }}）
+    needs: [test, approve, api]
+    # always() … 前の job が「飛ばされた」（API に変更がない）ときでも、この job を考えるようにする指定。
+    # 何も書かないと、needs のどれかが飛ばされただけで、この job も飛ばされてしまう。
+    # そのうえで「承認が済んだ」「API が成功したか、出す必要がなかった」ときだけ動かす
+    if: >-
+      always()
+      && needs.approve.result == 'success'
+      && (needs.api.result == 'success' || needs.api.result == 'skipped')
+      && needs.test.outputs.apps != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      # 1つのアプリが失敗しても、ほかのアプリは出す（アプリどうしは別の Worker で、互いに影響しないため）
+      fail-fast: false
+      matrix:
+        # test.yml の changes が決めた一覧（例 ["fe","aif"]）。
+        # 全部のときは ["portal","fe","aif","joho1","bio"]。CLF・SAA（apps/clf・apps/saa）ができたら、test.yml の changes に足す
+        # （ここは一覧を受け取るだけなので、直さなくてよい）
+        app: ${{ fromJSON(needs.test.outputs.apps) }}
+    defaults:
+      run:
+        working-directory: apps/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          # cache は付けない（API の job と同じ理由）
+      - name: パッケージを入れる
+        working-directory: .
+        run: npm ci --no-audit --no-fund
+      - name: 組み立てる（本番）
+        if: github.ref_name == 'main'
+        # opennextjs-cloudflare build ＝ next build をしてから、その結果を Worker 1つで動く形（.open-next/）に変える。
+        # 本番では NEXT_PUBLIC_SITE_ENV・NEXT_PUBLIC_PORTAL_ORIGIN を付けない（付けると dev 用の画面〈検索に載せない印など〉になる）
+        run: npx opennextjs-cloudflare build
+      - name: Cloudflare に出す（本番）
+        if: github.ref_name == 'main'
+        # wrangler.jsonc のいちばん上の設定（本番の Worker。独自ドメイン〈routes〉つき）で出す。
+        # deploy は、作り置きのページ（"use cache" の結果）を R2 に入れてから、Worker を出す
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx opennextjs-cloudflare deploy
+      - name: 組み立てて出す（dev）
+        if: github.ref_name == 'dev'
+        # 各アプリの package.json の deploy:dev を、そのまま使う（dev の入口へのリンク、検索に載せない印〈NEXT_PUBLIC_SITE_ENV=dev〉、
+        # wrangler.jsonc の env.dev〈-dev の Worker・workers.dev の URL〉）。
+        # 命令をここに書き写すと、アプリ側で deploy:dev を直したときに食い違うので、呼ぶだけにする。
+        # deploy:dev は DEV_WORKERS_DEV がないと止まる（URL が壊れた画面を出さないため）
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DEV_WORKERS_DEV: ${{ vars.DEV_WORKERS_DEV }}
+        run: npm run deploy:dev

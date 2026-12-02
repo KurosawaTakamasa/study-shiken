@@ -1,0 +1,207 @@
+# ================================================================
+# テスト（CI）：pull request と push のたびに、API と各画面のテストを流す
+# ================================================================
+# GitHub Actions ＝ GitHub が用意したコンピューター（ランナー）で、push などをきっかけに
+# 決めた手順を自動で動かすしくみです。この手順書（ワークフロー）は .github/workflows/ に置きます。
+# 計画書：docs/spec/14-cloudflare-migration.md の21章。
+#
+# ■ 何をするか
+#   1. changes … このコミットで変わったファイルを調べ、テストが要るアプリを決める
+#                （全部を毎回流すと時間がかかるため。下の「絞り込みの決まり」）
+#   2. api     … API（apps/api）の型チェック・lint・テスト
+#   3. screens … 画面のアプリ（入口・基本情報・AWS AI・情報Ⅰ・生物）ごとに lint・テスト。
+#                matrix（同じ手順を、値を変えて並行に動かすしくみ）で、アプリごとに別のランナーで同時に動かす
+#
+# ■ いつ動くか
+#   - pull request を作った・更新したとき（どのブランチ向けでも）
+#   - main・dev 以外のブランチに push したとき
+#       main・dev への push は、出し方のワークフロー（deploy.yml）が、このワークフローを呼び出して
+#       テストしてから出すので、ここでは動かさない（同じテストが2回動くのを避けるため）
+#   - deploy.yml から呼ばれたとき（workflow_call ＝ ほかのワークフローから部品として呼ぶしくみ）
+#
+# ■ 秘密の値
+#   テストは Cloudflare に触らない（API のテストは Miniflare ＝ 手元で Workers をまねる道具で動く）ので、
+#   秘密の値（API トークンなど）は1つも使いません。よその人の pull request でも安全に動かせます。
+
+name: テスト
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main, dev]
+  workflow_call:
+    # deploy.yml が「どのアプリを出すか」を決めるのに使うので、絞り込みの結果を返す
+    outputs:
+      api:
+        description: API（apps/api）に関係する変更があれば "true"
+        value: ${{ jobs.changes.outputs.api }}
+      apps:
+        description: 関係する変更があった画面のアプリの一覧（JSON の配列。例 ["fe","aif"]）
+        value: ${{ jobs.changes.outputs.apps }}
+  # GitHub の画面（Actions のタブ）から手で動かせるようにする。手で動かしたときは、全部のアプリを流す
+  workflow_dispatch:
+
+# このワークフローに与える権限を「リポジトリを読むだけ」にしぼる。
+# GitHub が自動で渡す鍵（GITHUB_TOKEN）は、何も書かないと書き込みもできることがあるため、要るものだけにする
+permissions:
+  contents: read
+
+# concurrency ＝ 同じ group の名前の実行を、同時に1つだけにするしくみ。
+# pull request に新しい push があったら、古いほうのテストは止める（結果を待つ意味がないため）。
+# github.workflow は、deploy.yml から呼ばれたときは呼んだほう（「出す」）の名前になるので、出す前のテストは別の group になる。
+# 出す前のテストは止めない（止めると、出す途中で消えてしまう。順番待ちは deploy.yml の concurrency がする）
+concurrency:
+  group: test-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # cf・wrangler・Next.js が、使い方の統計を外に送らないようにする
+  CF_SEND_TELEMETRY: "false"
+  WRANGLER_SEND_METRICS: "false"
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  # ----------------------------------------------------------------
+  # 1. 変わったファイルから、テストが要るアプリを決める
+  # ----------------------------------------------------------------
+  changes:
+    name: 変わったアプリを調べる
+    runs-on: ubuntu-latest
+    outputs:
+      api: ${{ steps.pick.outputs.api }}
+      apps: ${{ steps.pick.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: pick
+        name: 絞り込み
+        # 比べる相手（BASE）：pull request なら向け先のブランチの先頭、push なら push する前の先頭。
+        # github.event.〜 の値はシェルの命令に直接埋めこまず、env で渡す（値に記号が入っていても命令として動かないようにするため。
+        # GitHub の公式の「スクリプトインジェクション」の対策）
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          # ■ 絞り込みの決まり
+          #   全部のアプリ … いちばん上の package.json・package-lock.json・.node-version（パッケージや Node の版が変わる）、
+          #                   .github/（このワークフロー自身）、packages/（共通の部品。どのアプリも使う）、
+          #                   apps/api/src/content/（問題のまとめのファイル。API と画面の両方が読む）
+          #   API          … apps/api/、apps/fe/（API は基本情報の shared/ と content/ を読みこんでいるため）
+          #   各画面       … apps/<アプリ>/
+          #   それ以外（docs/ など）だけの変更なら、何も流さない
+          ALL_APPS='["portal","fe","aif","joho1","bio"]'
+          # CLF・SAA の画面（apps/clf・apps/saa）ができたら、上の ALL_APPS と、下の case の for の並びに "clf" "saa" を足す
+
+          BASE=""
+          if [ "$EVENT_NAME" = "pull_request" ]; then BASE="$PR_BASE"; fi
+          if [ "$EVENT_NAME" = "push" ]; then BASE="$PUSH_BEFORE"; fi
+          # 新しいブランチの最初の push（before が 0000…）や、手で動かしたとき（workflow_dispatch）は、比べずに全部流す。
+          # deploy.yml から呼ばれたときも github.event_name は呼んだほうのきっかけ（push か workflow_dispatch）になるので、
+          # main・dev への push なら「push する前」と比べ、ここで決めた一覧が、そのまま出すアプリの一覧になる
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ] \
+             || [ "$EVENT_NAME" = "workflow_dispatch" ] \
+             || ! git fetch --no-tags --depth=1 origin "$BASE" 2>/dev/null; then
+            echo "比べる相手がないので、全部のアプリを流します"
+            echo "api=true" >> "$GITHUB_OUTPUT"
+            echo "apps=$ALL_APPS" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # 変わったファイルの一覧（BASE と今のコミットの中身を比べる）
+          CHANGED=$(git diff --name-only "$BASE" HEAD)
+          echo "変わったファイル："
+          echo "$CHANGED"
+
+          API=false
+          PICKED=""
+          # PICKED に、まだ入っていなければアプリの名前を足す
+          add() { case " $PICKED " in *" $1 "*) ;; *) PICKED="$PICKED $1" ;; esac; }
+          while IFS= read -r f; do
+            case "$f" in
+              package.json|package-lock.json|.node-version|.github/*|packages/*|apps/api/src/content/*)
+                API=true; for a in portal fe aif joho1 bio; do add "$a"; done ;;
+              apps/api/*) API=true ;;
+              apps/fe/*) API=true; add fe ;;
+              apps/portal/*) add portal ;;
+              apps/aif/*) add aif ;;
+              apps/joho1/*) add joho1 ;;
+              apps/bio/*) add bio ;;
+            esac
+          done <<< "$CHANGED"
+
+          # 画面の一覧を JSON の配列にする（matrix に渡すため）。例：" fe aif" → ["fe","aif"]
+          APPS="[$(for a in $PICKED; do printf '"%s",' "$a"; done | sed 's/,$//')]"
+          echo "API：$API　画面：$APPS"
+          echo "api=$API" >> "$GITHUB_OUTPUT"
+          echo "apps=$APPS" >> "$GITHUB_OUTPUT"
+
+  # ----------------------------------------------------------------
+  # 2. API（apps/api）
+  # ----------------------------------------------------------------
+  api:
+    name: API
+    needs: changes
+    if: needs.changes.outputs.api == 'true'
+    runs-on: ubuntu-latest
+    # 決まった時間を過ぎたら止める（何かで止まったまま、無料の利用時間を使い切らないように）
+    timeout-minutes: 20
+    defaults:
+      run:
+        # CLAUDE.md の決まりどおり、命令はアプリのフォルダで動かす
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          # Node の版は、手元と同じ .node-version から読む（手元とランナーで版がずれないように）
+          node-version-file: .node-version
+          # 入れたパッケージを次回のために取っておく（npm ci が速くなる）。
+          # 出し方（deploy.yml）では、取っておいたものを使わない（「キャッシュの汚染」の対策。deploy.yml の説明）
+          cache: npm
+      - name: パッケージを入れる
+        # npm ci ＝ package-lock.json のとおりに、きっちり同じ版を入れる命令（ずれていたら止まる）。
+        # パッケージはリポジトリのいちばん上にまとめて入る（npm workspaces）ので、いちばん上で動かす
+        working-directory: .
+        run: npm ci --no-audit --no-fund
+      - name: 型チェック
+        run: npm run typecheck
+      - name: lint
+        run: npm run lint
+      - name: テスト（Miniflare）
+        run: npm run test
+
+  # ----------------------------------------------------------------
+  # 3. 画面のアプリ（Next.js）
+  # ----------------------------------------------------------------
+  screens:
+    name: 画面（${{ matrix.app }}）
+    needs: changes
+    if: needs.changes.outputs.apps != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      # 1つのアプリが失敗しても、ほかのアプリのテストは最後まで流す（どれが壊れているかを一度に知るため）
+      fail-fast: false
+      matrix:
+        # changes が決めた一覧（例 ["fe","aif"]）。CLF・SAA を足すのは changes のほうだけでよい
+        app: ${{ fromJSON(needs.changes.outputs.apps) }}
+    defaults:
+      run:
+        working-directory: apps/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: パッケージを入れる
+        working-directory: .
+        run: npm ci --no-audit --no-fund
+      - name: lint
+        run: npm run lint
+      - name: テスト（Vitest）
+        run: npm run test
+      - name: 問題のファイルの形式チェック
+        # content:check を持っているアプリ（基本情報・情報Ⅰ・生物）だけ。問題の形が崩れていたら止める
+        if: contains(fromJSON('["fe","joho1","bio"]'), matrix.app)
+        run: npm run content:check

@@ -430,3 +430,96 @@ CF-7・CF-9 で気をつけること：
 | トップの応答が遅い（TTFB 0.6〜1.5秒） | 測ると、温まった Worker では約0.15秒、遅いのは Worker の起動（別の拠点・新しい isolate）のとき。OpenNext の regional cache（R2 の前に各拠点の Cache API）を portal・fe・joho1・bio の `open-next.config.ts` に入れた（置くものは R2 と同じ作り置きだけなので、人ごとのデータが混ざる危険は増えない）。`enableCacheInterception` は PPR（Cache Components）と使えないので入れない | コード済み。効果は未計測 |
 
 **事故（2026-12-02）**：`wrangler.jsonc` の `env.dev` に `routes` がなく、本番の独自ドメインを引き継いでいたため、`deploy:dev` で **fe.study-shiken.com と bio.study-shiken.com が dev の Worker に付け替えられた**（dev の API・D1 につながり、robots が Disallow に）。portal・joho1・aif の dev には出していない。再発を防ぐため、portal・fe・joho1・bio の `env.dev` に `"routes": []` を足した（aif は担当外のため未対応。**aif の `deploy:dev` は、`"routes": []` を足すまで実行しないこと**）。本番の Worker にドメインを戻すには、各アプリで `npx wrangler triggers deploy`（今の本番の版のまま routes だけを出し直す）か、`npm run deploy`（新しい版を出す）が要る。
+
+---
+
+## 21. CI（GitHub Actions）（2026-12-02。ブランチ cloudflare）
+
+Amplify の自動の組み立てを止めたので、その代わりに GitHub Actions でテストと出し方を自動にする。**ブランチ cloudflare を main・dev に取り込むまでは動かない**（取り込むかどうか・いつかは開発者が決める）。
+
+### 作ったもの
+
+| ファイル | いつ動くか | すること |
+| --- | --- | --- |
+| `.github/workflows/test.yml`（テスト） | pull request・main と dev 以外への push・deploy.yml から呼ばれたとき・手で | 変わったアプリだけ：API は 型チェック・lint・テスト、画面（入口・基本情報・AWS AI・情報Ⅰ・生物）は lint・テスト（基本情報・情報Ⅰ・生物は `content:check` も）。画面は matrix で並行 |
+| `.github/workflows/deploy.yml`（出す） | **main に push → 本番**、**dev に push → dev**、手で（Actions のタブの Run workflow。全部を出す） | ① テスト（test.yml を呼ぶ）→ ② Environment（本番は `production`、dev は `dev`）に入る → ③ API：`cf d1 migrations apply <D1 の ID>` のあと `cf deploy --mode production`（dev は `--mode dev`）→ ④ 画面：matrix で並行。本番は `opennextjs-cloudflare build` と `deploy`、dev は各アプリの `npm run deploy:dev` |
+| `apps/api/eslint.config.mjs` ほか | — | API に ESLint を足した（`npm run lint`。@eslint/js と typescript-eslint の recommended。日本語のコメント・文字列の中の全角の空白だけは許す）。今のコードで指摘0件 |
+
+- **絞り込みの決まり**（test.yml の `changes`）：`package.json`・`package-lock.json`・`.node-version`・`.github/`・`packages/`・`apps/api/src/content/` が変わったら全部。`apps/api/` は API、`apps/fe/` は基本情報と API（API が `apps/fe/shared`・`content` を読むため）、`apps/<アプリ>/` はそのアプリ。`docs/` などだけなら何も流さない。push の比べる相手は「push する前の先頭」なので、**出すのに失敗したアプリは、次の push で変更がなければ出し直されない**。そのときは手で動かす（全部を出す）。
+- **同時に出さない**：`concurrency` の group を `deploy-<ブランチ>` にした。出している途中のものは止めず、あとのものは待つ。
+- **承認**：2026-12-02 の決定で、本番も承認なし（(3) の 4）。あとで承認を挟むなら、Environment の job（②）で1回だけ求める（API と画面の job ごとに求めると何回も押すことになるため）。
+- 出す job では、パッケージの取り置き（cache）を使わない（取り置きに悪いものを混ぜられると本番に出るため。テストの job だけ使う）。
+- 秘密の値は、それを使う手順（step）の env にだけ渡す。GitHub はログに出た秘密の値を `***` に置きかえる。
+- CLF・SAA（`apps/clf`・`apps/saa`）ができたら、test.yml の `ALL_APPS` と、`case` の中の全部のアプリの並び、アプリごとの行（`apps/clf/*) add clf ;;`）に足す。deploy.yml は一覧を受け取るだけなので直さなくてよい。**出す前に、wrangler.jsonc の `env.dev` に `"routes": []` があることを確かめる**（20章の事故の再発防止。CI が dev に出すたびに本番のドメインを奪うことになる）。
+
+### 開発者の手作業
+
+#### (1) Cloudflare の API トークンを作る
+
+管理画面 → 右上の人のアイコン → **My Profile → API Tokens → Create Token → Custom token（Get started）**。
+
+| 種類 | 権限 | 何に使うか |
+| --- | --- | --- |
+| Account | **Workers Scripts：Edit** | Worker を出す（API・画面）。独自ドメインのつなぎ（`routes` の `custom_domain`）も、この権限で動く（API の公式の説明） |
+| Account | **D1：Edit** | `cf d1 migrations apply`（表の変更） |
+| Account | **Workers R2 Storage：Edit** | OpenNext が作り置きのページを R2 に入れる |
+| Account | **Account Settings：Read** | cf・wrangler がアカウントの情報を読む |
+| Zone | **Workers Routes：Edit** | wrangler が出すときに、ゾーンの Worker のルートを読み書きする |
+| Zone | **Zone：Read** | `study-shiken.com` のゾーンの ID を名前から引く |
+
+- **Account Resources**：Include → このサイトのアカウントだけ。**Zone Resources**：Include → Specific zone → `study-shiken.com` だけ。
+- 「Edit Cloudflare Workers」のひな形（Workers Scripts・KV・R2・Tail・Workers Routes）から始めてもよいが、そのときは KV と Tail を外し、D1：Edit と Zone：Read を足す。
+- Client IP Address Filtering は付けない（GitHub のランナーの IP は毎回変わる）。TTL（期限）は付けてよい（切れたら作り直して (2) を入れ直す）。
+- 作ると、トークンが**1回だけ**表示される。どこにも保存せず、すぐ (2) で GitHub に入れる（なくしたら作り直す）。
+- 権限が足りないと、出す job が `Authentication error [code: 10000]` などで止まる。そのときは、止まった命令と足りない権限を見て足す（User の権限〈User Details：Read・Memberships：Read〉を求められたら足す）。
+
+#### (2) GitHub に入れる
+
+GitHub のリポジトリ → **Settings → Secrets and variables → Actions**。
+
+| 置き場所 | 名前 | 値 |
+| --- | --- | --- |
+| Secrets（Repository secrets） | `CLOUDFLARE_API_TOKEN` | (1) のトークン |
+| Secrets（Repository secrets） | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare の管理画面の Workers & Pages の右側、または URL の `dash.cloudflare.com/<ここ>/` |
+| Variables（Repository variables） | `DEV_WORKERS_DEV` | 手元の deploy:dev で使っている値（`<アカウントの workers.dev の名前>`）。**リポジトリのファイルには書かない**（個人の名前が入るため） |
+
+- Secrets は、入れたあとは GitHub でも中身を見られない。Variables は見られる（秘密ではない値の置き場所）。
+- Secrets を Environment の中（Environment secrets）ではなく Repository に置くのは、承認を求める job（②）と出す job（③④）を分けたため（③④は Environment に入らないので、Environment secrets は読めない）。
+
+#### (3) Environment を作る（承認を求めるなら）
+
+**Settings → Environments → New environment**。
+
+1. `production` を作る。**Required reviewers** に自分を入れる（main に push すると、テストのあと「承認を待つ」で止まり、Actions の画面の **Review deployments → Approve and deploy** で先に進む）。**Deployment branches and tags** を「Selected branches」にして `main` だけにする。
+2. `dev` を作る（承認なし。Deployment branches を `dev` だけに）。作らなくても、初めて動いたときに GitHub が自動で作る。
+3. **注意（GitHub の公式で確かめた。2026-12-02）**：このリポジトリは**非公開**。非公開のリポジトリでは、**Required reviewers は GitHub Enterprise でないと使えない**（Free・Pro・Team は公開のリポジトリだけ）。Deployment branches は Pro・Team 以上。Free のままなら、Environment は「出した記録」が残るだけで、承認なしで本番に出る。承認を求めたいときの道は次のどれか（開発者が決める）：
+   - (a) そのまま（main に入れたら、テストが通れば本番に出る。main に入れること自体を「承認」とみなす）
+   - (b) 本番だけ「手で動かしたときだけ出す」にする（deploy.yml の `on.push.branches` から `main` を外す。出すときは Actions のタブ → 出す → Run workflow で main を選ぶ）
+   - (c) リポジトリを公開にする（問題の正解・解説のファイルが Git に入っていないかなどを先に確かめる必要がある）
+4. **決定（2026-12-02 開発者）：(a) そのまま**。main に push したら、テストが通れば承認なしで本番に出す。Environment の `production` には Required reviewers を付けない（作るなら Deployment branches だけ。作らなくても初めて動いたときに GitHub が作る）。
+
+#### (4) main・dev に取り込む
+
+1. 先に (1)〜(3) を済ませる（済ませずに取り込むと、出す job が「トークンがない」で止まる。止まるだけで何も壊れない）。
+2. ブランチ cloudflare を **dev** に取り込んで push → dev に出ることを確かめる（Actions のタブで、テスト → 出す先（dev）→ API → 画面 が緑になる。dev の URL を開く）。
+3. cloudflare を **main** に取り込んで push → （承認を付けたなら承認して）本番に出ることを確かめる。
+4. GitHub の **Settings → Branches** で、main に「テストが通らないと取り込めない」（Require status checks to pass）を付けると、壊れたものが main に入りにくくなる（任意。非公開のリポジトリでは Pro 以上が要る）。
+5. 手元からの `npx cf deploy`・`opennextjs-cloudflare deploy` も今までどおり使える（CI と同時に出すと順番が前後するので、CI に任せたあとは手元から出さない）。
+
+### 手元で確かめたこと（2026-12-02）
+
+- actionlint 1.7.12：2つのワークフローとも指摘なし。
+- 絞り込みのシェル：仮のリポジトリで、docs だけ・fe・portal と bio・api・`apps/api/src/content`・packages・ワークフロー・新しいブランチ・手で動かす、の場合に、意図どおりのアプリが選ばれることを確かめた。
+- `npm ci`：package.json とロックファイルだけを写した場所で通った（約50秒。Amplify のパッケージが残っていても通る）。
+- 各ジョブの命令（手元の作業ツリーで、1つずつ）：
+
+| ジョブ | 命令 | 結果 |
+| --- | --- | --- |
+| API | `npm run typecheck`・`npm run lint`・`npm run test` | 通過（テスト 364件） |
+| API を出す | `cf d1 migrations apply <本番の D1> --mode production --dry-run`、`cf deploy --mode production --dry-run`、`cf deploy --mode dev --dry-run`（DEV_WORKERS_DEV は仮の値） | 通過（本番は `SNS_POST_ENABLED="true"`・独自ドメインの値、dev は `"false"` になることを見た） |
+| 画面 | 5アプリの `npm run lint`・`npm run test` | 通過（入口 55・基本情報 990・AWS AI 136・情報Ⅰ 128・生物 100） |
+| 画面 | `content:check`（基本情報・情報Ⅰ・生物） | 通過 |
+| 画面を出す | 入口で `opennextjs-cloudflare build` | 通過（`.open-next/worker.js` ができた。ほかのアプリは時間がかかるので試していない） |
+
+- **本番にも dev にも出していない。push もしていない。**
+- 気づいたこと：作業の途中で、別の担当が `apps/saa` を作りかけていて（`apps/clf` と同じ名前の package.json）、npm が「同じ名前のワークスペースが2つ」で止まった。CI でも、名前が重なったまま push すると、すべての job が npm の段階で止まる。なお、ロックファイルにはすでに `apps/clf`・`packages/cert-ui` が入っているが、この2つのフォルダがなくても `npm ci` は通ることを確かめた（そのぶんを飛ばして入れる）。
