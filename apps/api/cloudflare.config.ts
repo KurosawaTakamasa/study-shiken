@@ -84,7 +84,7 @@ const PRODUCTION_SITES: Sites = {
   dev のメールは、SES の鍵を入れる（開発者の手作業。計画書の17章）までは、送らずにログに出す（cf の Worker のログで確認コードを見る）。
   鍵を入れたら DEV_MAIL_MODE を "ses" にする。
 */
-const DEV_MAIL_MODE: "ses" | "log" = "log"; // dev の SES の鍵は空のまま（2026-12-02 に確かめた）。入れたら "ses" にする
+const DEV_MAIL_MODE: "ses" | "log" = "ses"; // 2026-12-02 に開発者が本番と同じ SES の鍵を dev にも入れた（scripts/migrate/put-ses-key.sh）
 
 /**
  * 今の Cognito から移す期間の終わりの日（この日まで。計画書の D5：切り替えの日＋90日）。

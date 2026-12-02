@@ -81,7 +81,11 @@ export function sesMailer(accessKeyId: string, secretAccessKey: string, region =
       }),
     });
     // 失敗の中身には宛先などが入ることがあるので、ログには状態番号だけを出す
-    if (!res.ok) throw new Error(`メールを送れませんでした（SES の状態番号 ${res.status}）`);
+    if (!res.ok) {
+      // 断られた理由の種類（例：AccessDeniedException・InvalidClientTokenId）。鍵の値やメールアドレスは入らない
+      const type = res.headers.get("x-amzn-errortype")?.split(":")[0] ?? "";
+      throw new Error(`メールを送れませんでした（SES の状態番号 ${res.status} ${type}）`);
+    }
   };
 }
 

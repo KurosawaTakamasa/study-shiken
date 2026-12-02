@@ -70,7 +70,7 @@ export function createAuth(env: Bindings, deps: AuthDeps) {
   const legacy = deps.legacy(env);
   const send = (p: Promise<void>) => {
     // メールの送信は待たずに応答する（送るのに時間がかかると、「その人がいるか」が応答の時間から分かってしまうため）
-    if (deps.waitUntil) deps.waitUntil(p.catch((e) => console.error("メールの送信に失敗しました", (e as Error).name)));
+    if (deps.waitUntil) deps.waitUntil(p.catch((e) => console.error("メールの送信に失敗しました", (e as Error).message)));
     else return p;
   };
 

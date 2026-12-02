@@ -317,7 +317,7 @@ CF-7・CF-9 で気をつけること：
 | `ADMIN_NOTICE_EMAIL` | 今の Amplify の secret と同じ（誤り報告・投稿の失敗の知らせ先） |
 | `X_API_KEY`・`X_API_SECRET`・`X_ACCESS_TOKEN`・`X_ACCESS_TOKEN_SECRET` | 今の Amplify の secret と同じ（本番だけでよい） |
 
-**SES の鍵（IAM の変更なので、作る前に確認を取る。CLAUDE.md ルール5）**：AWS のコンソールで IAM の利用者（例：`study-shiken-ses-sender`）を作り、許可は「`ses:SendEmail`・`ses:SendRawEmail` を、送信元のドメインの ID（`arn:aws:ses:ap-northeast-1:<アカウント>:identity/study-shiken.com`）にだけ」とするインラインのポリシー1つにする。アクセスキーを1つ作り、上の2つの secret に入れる。鍵はどこにも保存しない（なくしたら作り直す）。
+**SES の鍵（IAM の変更なので、作る前に確認を取る。CLAUDE.md ルール5）**：AWS のコンソールで IAM の利用者（例：`study-shiken-ses-sender`）を作り、許可は「`ses:SendEmail`・`ses:SendRawEmail` を、送信元のドメインの ID（`arn:aws:ses:ap-northeast-1:<アカウント>:identity/study-shiken.com`）にだけ」とするインラインのポリシー1つにする。**送信元のドメインに既定の設定セット（`my-first-configuration-set`）が付いているので、その設定セット（`arn:aws:ses:ap-northeast-1:<アカウント>:configuration-set/my-first-configuration-set`）も Resource に入れる**（入れないと AccessDeniedException。2026-12-02 に見つかった）。鍵は `bash apps/api/scripts/migrate/put-ses-key.sh` で本番と dev に入れる。アクセスキーを1つ作り、上の2つの secret に入れる。鍵はどこにも保存しない（なくしたら作り直す）。
 
 ---
 
@@ -376,7 +376,7 @@ CF-7・CF-9 で気をつけること：
 | P4 | joho1・bio を Workers に載せる（dev で確かめる）。問題は `content:build-sets` が作るまとめのファイル（pool.json）を import、OG 画像のフォントは `public/og-fonts` と ASSETS。joho1 は知らない回などを proxy.ts で 404 に。dev の E2E は joho1 26・bio 21 が通過 | Claude | 済 |
 | P5 | **ネームサーバーを替える**：AWS のコンソール → Route 53 → 登録済みドメイン → study-shiken.com → ネームサーバーを編集 → `lucy.ns.cloudflare.com`・`rohin.ns.cloudflare.com` の2つだけにする | **開発者** | |
 | P6 | **本番の API を出す**：`cd apps/api && npx tsx scripts/migrate/deploy-production.ts --first`（今の Amplify の secret を SSM から読み、ログインの印の鍵を作って、値を見せずに渡す。SES の鍵がなければ仮の値） | **開発者**（秘密の値をほかに見せないため） | 済 |
-| P7 | **SES の鍵**（17章）を作り、`npx cf workers secrets update SES_ACCESS_KEY_ID --worker study-shiken-api`（`SES_SECRET_ACCESS_KEY` も）で入れる。値は `--text` で渡すので、ターミナルで `read -s V` で読んでから渡す | **開発者** | 1回めは中身が空で入った（入れ直す）。空のあいだもメール以外は動く（src/index.ts の mailerFor） |
+| P7 | **SES の鍵**（17章）を作り、`npx cf workers secrets update SES_ACCESS_KEY_ID --worker study-shiken-api`（`SES_SECRET_ACCESS_KEY` も）で入れる。値は `--text` で渡すので、ターミナルで `read -s V` で読んでから渡す | **開発者** | 済（1回めは中身が空で入り、2回めは設定セットの許可が足りなかった。直して、dev から送信できることを確かめた） |
 | P8 | 本番の画面の Worker（入口・基本情報・AWS AI・joho1・bio）を出す（独自ドメインはまだつながない。切り替えまでは workers.dev の仮の URL で確かめる） | Claude（P6 のあと） | 済（5つとも、トップ・サイトマップ・OG 画像・本番の API〈回の読み込み〉を確かめた） |
 | P9 | dev で、本番のメールアドレスとパスワードでログインし、記録が出るかを見る（CF-9） | **開発者** | ログインできた（本物の Cognito の SRP で確かめ、パスワードの記録が作られた。記録は解答 48・受験 3・AWS AI 81 が本人のもの） |
 | P10 | プライバシーポリシーの AWS の記述を直す | **開発者** | |
