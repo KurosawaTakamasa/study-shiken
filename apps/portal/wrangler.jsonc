@@ -27,7 +27,11 @@
     2026-12-02 の切り替え（CF-10）で、Amplify（CloudFront）からつなぎ替えた。
     workers_dev: false … 本番の Worker を workers.dev の仮の URL では開けないようにする（同じページが2か所にあると、検索の評価が割れるため）
   */
-  "routes": [{ "pattern": "study-shiken.com", "custom_domain": true }],
+  "routes": [
+    { "pattern": "study-shiken.com", "custom_domain": true },
+    // www は入口の Worker につなぎ、next.config.ts の redirects で study-shiken.com へ転送する（2026-12-02。前は Amplify が転送していた）
+    { "pattern": "www.study-shiken.com", "custom_domain": true }
+  ],
   "workers_dev": false,
   /*
     env.dev … dev（確かめ用。CF-8）の Worker。npx opennextjs-cloudflare deploy --env dev で出す（package.json の deploy:dev）。
