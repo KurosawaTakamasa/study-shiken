@@ -28,11 +28,14 @@ import type { AppEnv, Bindings } from "./env";
 import { identify, sessionResolver, type UserResolver } from "./lib/auth";
 import { ApiError } from "./lib/errors";
 import { accountRoutes } from "./routes/account";
+import { aifRoutes } from "./routes/aif-exam";
+import { certRoutes } from "./routes/cert-exam";
 import { feExamRoutes } from "./routes/fe-exam";
 import { feFeedbackRoutes } from "./routes/fe-feedback";
 import { feMypageRoutes } from "./routes/fe-mypage";
 import { feShareRoutes } from "./routes/fe-share";
 import { feSingleRoutes } from "./routes/fe-single";
+import { portalRoutes } from "./routes/portal";
 import { settingsRoutes } from "./routes/settings";
 import { studyDiaryRoutes } from "./routes/study-diary";
 
@@ -109,6 +112,10 @@ export function createApp(deps: AppDeps) {
   app.route("/v1", feFeedbackRoutes);
   app.route("/v1", feShareRoutes);
   app.route("/v1", studyDiaryRoutes);
+  // AWS AI・AWS 認定（CLF・SAA）・入口のマイページ（CF-5）
+  app.route("/v1", aifRoutes);
+  app.route("/v1", certRoutes);
+  app.route("/v1", portalRoutes);
 
   // 知らない操作の名前は 404
   app.notFound((c) => c.json({ error: "その操作はありません" }, 404));

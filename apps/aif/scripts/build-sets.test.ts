@@ -1,5 +1,5 @@
 /*
-  回のファイル（content/sets/sets.json と、Lambda に同梱する apps/fe/amplify/functions/_lib/aif-pool.json）が、
+  回のファイル（content/sets/sets.json と、API に同梱する apps/api/src/content/aif-pool.json）が、
   今の問題から作り直したものと同じかを確かめるテスト（MX-7 後半）。
   問題を直したのに npm run content:build-sets を忘れると、画面（sets.json）と Lambda（aif-pool.json）で
   問題文や正解が食い違うので、ふだんの単体テスト（npm run test）で気づけるようにします。

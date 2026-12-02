@@ -322,7 +322,7 @@ describe("マイページの1問ずつの記録（2026-11-30）", () => {
     画面や API からは、採点の前に正解が届くことはない
   */
   const pool = JSON.parse(
-    fs.readFileSync(path.join("amplify", "functions", "_lib", "aif-pool.json"), "utf8"),
+    fs.readFileSync(path.join("..", "api", "src", "content", "aif-pool.json"), "utf8"),
   ) as { questions: Record<string, { answer: string[]; answerCount: number; choices: string[] }> };
   const QID = "aif-0007";
   const right = pool.questions[QID].answer;

@@ -46,6 +46,10 @@ export type Bindings = {
   ADMIN_NOTICE_EMAIL?: string;
   /** 基本情報のサイトの URL（管理者へのメールに書くリンクに使う。本番は https://fe.study-shiken.com） */
   FE_ORIGIN: string;
+  /** AWS AI・CLF・SAA のサイトの URL（入口のマイページの「次にやること」のリンクに使う。CF-5） */
+  AIF_ORIGIN: string;
+  CLF_ORIGIN: string;
+  SAA_ORIGIN: string;
 };
 
 export type AppEnv = {

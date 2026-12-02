@@ -71,6 +71,10 @@ export default defineConfig(({ mode }) => {
         SHARE_TOKEN_SECRET: bindings.secret(),
         ADMIN_NOTICE_EMAIL: bindings.secret(),
         FE_ORIGIN: bindings.text(local ? "http://localhost:3000" : "https://fe.study-shiken.com"),
+        // CLF・SAA の画面はまだない（AWS-8）。手元のポートは、作るときに決めた番号に合わせる
+        AIF_ORIGIN: bindings.text(local ? "http://localhost:3001" : "https://aif.study-shiken.com"),
+        CLF_ORIGIN: bindings.text(local ? "http://localhost:3005" : "https://clf.study-shiken.com"),
+        SAA_ORIGIN: bindings.text(local ? "http://localhost:3006" : "https://saa.study-shiken.com"),
         // id は手元だけの仮の値（cf d1 migrations apply が id を求めるため）。本番用の D1 を作る CF-8 で本物に替える
         DB: bindings.d1({ name: "study-shiken", id: LOCAL_D1_ID }),
       },

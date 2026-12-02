@@ -7,7 +7,7 @@
   関数はどれも、最初に「どの試験か」（ExamId："clf" | "saa"）を受け取ります。
 
   ■ 問題は Lambda に同梱している
-    問題（問題文・正解・解説）と回の組は、DB ではなく、このフォルダの clf-pool.json・saa-pool.json から読みます。
+    問題（問題文・正解・解説）と回の組は、DB ではなく、apps/api/src/content/ の clf-pool.json・saa-pool.json から読みます。
     この2つは packages/cert-core の回を組むスクリプト（npm run sets:build -w @study-shiken/cert-core -- --exam clf）が作るファイルで、
     出してよい問題（reviewed・published）だけが入っています（CLAUDE.md のルール6）。
     Lambda を組み立てるとき（esbuild）に、JSON の中身がプログラムに取り込まれます。
@@ -32,8 +32,9 @@ import type { PublicQuestion } from "@study-shiken/cert-core/types";
 
 import { USER_ID_INDEX } from "../../../shared/account-deletion";
 import { ddb, tableName } from "./db";
-import clfPoolJson from "./clf-pool.json";
-import saaPoolJson from "./saa-pool.json";
+// 同梱するファイルは、Cloudflare 移行（CF-5）で API の Worker の置き場所に移した。移行が済むまでは Lambda もそこから読む
+import clfPoolJson from "../../../../api/src/content/clf-pool.json";
+import saaPoolJson from "../../../../api/src/content/saa-pool.json";
 
 /** 同梱した1問分（問題文と、正解・解説） */
 export type CertPoolQuestion = PoolQuestion;

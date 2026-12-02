@@ -35,8 +35,8 @@ export const REPO_ROOT = path.join(import.meta.dirname, "..", "..", "..");
 export function defaultPaths(spec: ExamSpec): { contentDir: string; poolFile: string } {
   return {
     contentDir: path.join(REPO_ROOT, "apps", spec.id, "content"),
-    // AWS AI の aif-pool.json と同じく、基本情報のバックエンドの Lambda の共通のフォルダに置く（docs/spec/13-aws-clf-saa.md 4-3）
-    poolFile: path.join(REPO_ROOT, "apps", "fe", "amplify", "functions", "_lib", `${spec.idPrefix}-pool.json`),
+    // AWS AI の aif-pool.json と同じく、API の Worker に同梱する（Cloudflare 移行の CF-5 で移した。今の Lambda もここから読む）
+    poolFile: path.join(REPO_ROOT, "apps", "api", "src", "content", `${spec.idPrefix}-pool.json`),
   };
 }
 

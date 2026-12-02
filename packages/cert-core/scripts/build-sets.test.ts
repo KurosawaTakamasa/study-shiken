@@ -32,10 +32,10 @@ afterEach(() => {
 });
 
 describe("既定の場所", () => {
-  it("問題は apps/clf/content、同梱のファイルは apps/fe/amplify/functions/_lib/clf-pool.json", () => {
+  it("問題は apps/clf/content、同梱のファイルは apps/api/src/content/clf-pool.json", () => {
     const p = defaultPaths(CLF);
     expect(path.relative(REPO_ROOT, p.contentDir)).toBe(path.join("apps", "clf", "content"));
-    expect(path.relative(REPO_ROOT, p.poolFile)).toBe(path.join("apps", "fe", "amplify", "functions", "_lib", "clf-pool.json"));
+    expect(path.relative(REPO_ROOT, p.poolFile)).toBe(path.join("apps", "api", "src", "content", "clf-pool.json"));
     expect(fs.existsSync(path.join(REPO_ROOT, "packages", "cert-core", "package.json"))).toBe(true);
   });
 });

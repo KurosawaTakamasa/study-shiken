@@ -3,7 +3,7 @@
   AWS AI プラクティショナー（apps/aif）の Lambda で共通に使う部品（MX-7 後半。2026-11-29）
   ================================================================
   ■ 問題は Lambda に同梱している
-    AWS AI の問題（問題文・正解・解説）と回の組は、DB ではなく、このフォルダの aif-pool.json から読みます。
+    AWS AI の問題（問題文・正解・解説）と回の組は、DB ではなく、apps/api/src/content/aif-pool.json から読みます。
     aif-pool.json は apps/aif/scripts/build-sets.ts が作るファイルで、出してよい問題（reviewed・published）だけが入っています
     （CLAUDE.md のルール6）。Lambda を組み立てるとき（esbuild）に、JSON の中身がプログラムに取り込まれます。
     DB に入れない理由は docs/spec/10-multi-exam.md 9-7（sandbox・dev・本番への投入が要らず、画面とずれないため）。
@@ -21,7 +21,8 @@ import type { Label, PublicQuestion } from "@study-shiken/aif-core/types";
 
 import { USER_ID_INDEX } from "../../../shared/account-deletion";
 import { ddb, tableName } from "./db";
-import poolJson from "./aif-pool.json";
+// 同梱するファイルは、Cloudflare 移行（CF-5）で API の Worker の置き場所に移した。移行が済むまでは Lambda もそこから読む
+import poolJson from "../../../../api/src/content/aif-pool.json";
 
 /** 同梱した1問分（問題文と、正解・解説） */
 export type AifPoolQuestion = PublicQuestion & {

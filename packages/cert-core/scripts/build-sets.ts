@@ -7,7 +7,7 @@
     npm run sets:build -w @study-shiken/cert-core -- --exam clf --check    … 書かずに、2つのファイルが今の問題と合っているかだけ確かめる
   ほかの指定（問題の置き場所が決まるまでの、差し替え用）：
     --content <フォルダ>   問題のフォルダ（既定は apps/<試験>/content。scripts/question-files.ts）
-    --pool-out <ファイル>  Lambda に同梱するファイル（既定は apps/fe/amplify/functions/_lib/<試験>-pool.json）
+    --pool-out <ファイル>  Lambda に同梱するファイル（既定は apps/api/src/content/<試験>-pool.json）
 
   作るファイルの中身と決まりは src/build-files.ts の説明を見てください。
   apps/clf・apps/saa ができたら、それぞれの package.json に「content:build-sets」として、このスクリプトを呼ぶ近道を足す予定です

@@ -90,6 +90,9 @@ export async function setupApi(options: { testUsers?: boolean; legacy?: LegacyVe
     SHARE_TOKEN_SECRET: "test-only-share-secret-0123456789abcdef",
     ADMIN_NOTICE_EMAIL: "admin@example.com",
     FE_ORIGIN: "http://localhost:3000",
+    AIF_ORIGIN: "http://localhost:3001",
+    CLF_ORIGIN: "http://localhost:3005",
+    SAA_ORIGIN: "http://localhost:3006",
   };
   await applyMigrations(env.DB);
   const mails: Mail[] = [];

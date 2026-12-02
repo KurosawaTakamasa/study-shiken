@@ -31,6 +31,9 @@ const env: Bindings = {
   MAIL_MODE: "log",
   SHARE_TOKEN_SECRET: "print-schema-only",
   FE_ORIGIN: "http://localhost:3000",
+  AIF_ORIGIN: "http://localhost:3001",
+  CLF_ORIGIN: "http://localhost:3005",
+  SAA_ORIGIN: "http://localhost:3006",
 };
 const auth = createAuth(env, { mailer: () => logMailer, legacy: () => null });
 const { compileMigrations } = await getMigrations(auth.options);

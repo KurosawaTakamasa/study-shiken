@@ -1,0 +1,223 @@
+/*
+  ================================================================
+  AWS 認定（クラウドプラクティショナー CLF・ソリューションアーキテクト アソシエイト SAA）の問題と、本人の記録を読む
+  （Cloudflare 移行の CF-5）
+  ================================================================
+  今の Lambda の部品 apps/fe/amplify/functions/_lib/cert.ts・cert-attempts.ts を、API の Worker に移したものです。
+  関数はどれも、最初に「どの試験か」（ExamId："clf" | "saa"）を受け取ります。
+
+  ■ 問題は Worker に同梱している
+    問題（問題文・正解・解説）と回の組は、DB ではなく src/content/clf-pool.json・saa-pool.json から読みます。
+    この2つは packages/cert-core の回を組むスクリプト（npm run sets:build -w @study-shiken/cert-core -- --exam clf）が作るファイルで、
+    出してよい問題（reviewed・published）だけが入っています（CLAUDE.md のルール6）。
+
+  ■ 試験の取り違えを防ぐ
+    回の ID・問題の ID は、試験のファイルの中からだけ探します。たとえば exam が "clf" のとき、
+    SAA の回の ID（saa-mock-01）を送られても「見つからない」になります。記録を読むときも WHERE exam = ? で絞ります。
+
+  ■ 正解はこのファイルから外に出さない（CLAUDE.md のルール1）
+    toPublicQuestion は、画面に送ってよい項目だけを取り出します。正解・解説は、採点のあとにだけ返します。
+
+  ■ 本人の記録だけを読む（CLAUDE.md ルール2）
+    記録を読む関数は userId（ログインの印から取り出した本人の ID）で WHERE userId = ? と絞ります。
+*/
+
+import { parseExamId, type ExamId } from "@study-shiken/cert-core/exam-spec";
+import type { PoolFile, PoolQuestion } from "@study-shiken/cert-core/build-files";
+import type { AttemptRecord } from "@study-shiken/cert-core/my-stats";
+import type { CertSet } from "@study-shiken/cert-core/sets";
+import type { HistoryRow } from "@study-shiken/cert-core/single";
+import type { PublicQuestion } from "@study-shiken/cert-core/types";
+
+import clfPoolJson from "../content/clf-pool.json";
+import saaPoolJson from "../content/saa-pool.json";
+import { parseJson, toBool } from "./db";
+import { ApiError } from "./errors";
+
+/** 同梱した1問分（問題文と、正解・解説） */
+export type CertPoolQuestion = PoolQuestion;
+
+/*
+  試験の ID → 同梱したファイルの中身。
+  JSON の読み込みは配列の中の文字を string としか見ないので、型を付け直します（as unknown as ＝ 型を言い直す書き方）。
+*/
+const POOLS: Readonly<Record<ExamId, PoolFile>> = {
+  clf: clfPoolJson as unknown as PoolFile,
+  saa: saaPoolJson as unknown as PoolFile,
+};
+
+/**
+ * 画面から届いた試験の ID を確かめる。知らない値なら例外にする（その先の処理をさせない）。
+ *
+ * @param value 画面から届いた値
+ * @returns 試験の ID（"clf" | "saa"）
+ */
+export function requireExam(value: unknown): ExamId {
+  const exam = parseExamId(value);
+  if (!exam) throw new ApiError(400, "試験の指定が正しくありません");
+  return exam;
+}
+
+/**
+ * 回を ID で探す（その試験の回の中だけ）。
+ *
+ * @param exam 試験の ID（requireExam で確かめたもの）
+ * @param setId 回の ID（画面から届いた値。知らない ID なら null）
+ * @returns 回。なければ null
+ */
+export function getCertSet(exam: ExamId, setId: unknown): CertSet | null {
+  if (typeof setId !== "string") return null;
+  const set = POOLS[exam].sets.find((s) => s.id === setId);
+  // 回のデータに入っている試験の ID も確かめる（ファイルの取り違えがあっても、別の試験の回を出さないため）
+  return set && set.exam === exam ? set : null;
+}
+
+/**
+ * すべての回の、ID・種類・分野・番号・名前（入口のマイページの「次にやること」で使う）。
+ * 問題の ID の一覧（questionIds）は返しません（使わないものは渡さない）。
+ *
+ * @param exam 試験の ID
+ * @returns 回の一覧（同梱したファイルの順）
+ */
+export function allCertSetRefs(exam: ExamId): Pick<CertSet, "id" | "mode" | "domain" | "number" | "title">[] {
+  return POOLS[exam].sets.map((s) => ({ id: s.id, mode: s.mode, domain: s.domain, number: s.number, title: s.title }));
+}
+
+/**
+ * 回の問題を、出す順に返す（正解・解説を含む。採点するときだけ使う）。
+ *
+ * @param exam 試験の ID
+ * @param set 回（getCertSet で探したもの）
+ * @returns 問題の並び
+ */
+export function certQuestionsOf(exam: ExamId, set: CertSet): CertPoolQuestion[] {
+  const questions = POOLS[exam].questions;
+  return set.questionIds.map((id) => {
+    // 回の組を作るときに確かめているので、ここに来ることはないはず（来たら、同梱のファイルが壊れている）
+    if (!Object.hasOwn(questions, id)) throw new Error(`問題 ${id} が見つかりません`);
+    return questions[id];
+  });
+}
+
+/**
+ * 1問を ID で探す（その試験の問題の中だけ。1問ずつのモードで使う。正解・解説を含む）。
+ *
+ * @param exam 試験の ID
+ * @param id 問題の ID（画面から届いた値。知らない ID・形の違う値なら null）
+ * @returns 問題。なければ null
+ */
+export function getCertQuestion(exam: ExamId, id: unknown): CertPoolQuestion | null {
+  const questions = POOLS[exam].questions;
+  // Object.hasOwn ＝ そのオブジェクト自身が持つ項目か。"constructor" のような、元から付いている名前を問題と取り違えないため
+  if (typeof id !== "string" || !Object.hasOwn(questions, id)) return null;
+  return questions[id];
+}
+
+/**
+ * 出してよい問題すべて（ID の順。1問ずつのモード・マイページの集計で使う）。
+ *
+ * @param exam 試験の ID
+ * @returns 問題の並び
+ */
+export function allCertQuestions(exam: ExamId): CertPoolQuestion[] {
+  return Object.values(POOLS[exam].questions).sort((a, b) => a.id.localeCompare(b.id));
+}
+
+/**
+ * 画面に送ってよい項目だけを取り出す（正解・解説を入れない）。
+ * code（ポリシーの JSON などのコードのかたまり）は問題文の一部なので、ある問題だけ入れます。
+ *
+ * @param q 同梱した1問分
+ * @returns 問題文・コード・選択肢・分野・テーマ・正解の数
+ */
+export function toPublicQuestion(q: CertPoolQuestion): PublicQuestion {
+  const base: PublicQuestion = {
+    id: q.id,
+    domain: q.domain,
+    topic: q.topic,
+    question: q.question,
+    choices: q.choices,
+    answerCount: q.answerCount,
+  };
+  return q.code ? { ...base, code: q.code } : base;
+}
+
+/**
+ * 回の問題の「形」（問題の ID と選択肢の数）。解答の形を確かめる parseAnswerMap に渡す。
+ *
+ * @param questions 問題の並び
+ * @returns 問題の ID と選択肢の数の並び
+ */
+export function shapeOf(questions: readonly CertPoolQuestion[]): { id: string; choiceCount: number }[] {
+  return questions.map((q) => ({ id: q.id, choiceCount: q.choices.length }));
+}
+
+/** D1 に保存した AWS 認定のセッション（今の CertSessionItem と同じ形） */
+export type CertSessionItem = {
+  id: string;
+  exam: ExamId;
+  userId: string;
+  setId: string;
+  startedAt: string;
+  minutes: number | null;
+  deadline: string | null;
+  answers: Record<string, unknown>;
+  status: "in_progress" | "submitted";
+};
+
+/**
+ * 本人のセッションを読む。ない・本人のものでない・保存した試験の ID が知らない値なら null。
+ *
+ * @param db D1 のデータベース
+ * @param sessionId セッションの ID（画面から届いた値）
+ * @param userId 本人の ID
+ */
+export async function getOwnCertSession(db: D1Database, sessionId: unknown, userId: string): Promise<CertSessionItem | null> {
+  if (typeof sessionId !== "string") return null;
+  const row = await db
+    .prepare("SELECT id, exam, userId, setId, startedAt, minutes, deadline, answers, status FROM CertSession WHERE id = ? AND userId = ?")
+    .bind(sessionId, userId)
+    .first<Omit<CertSessionItem, "answers" | "exam"> & { answers: string; exam: string }>();
+  if (!row) return null;
+  const exam = parseExamId(row.exam);
+  if (!exam) return null;
+  return {
+    ...row,
+    exam,
+    minutes: row.minutes ?? null,
+    deadline: row.deadline ?? null,
+    answers: parseJson<Record<string, unknown>>(row.answers) ?? {},
+  };
+}
+
+/**
+ * 本人の、その試験の解答の記録をすべて読む（1問ずつのモードの出す順番・マイページの「1問ずつの記録」に使う）。
+ *
+ * @param db D1 のデータベース
+ * @param userId 本人の ID
+ * @param exam 試験の ID
+ */
+export async function listOwnCertHistory(db: D1Database, userId: string, exam: ExamId): Promise<HistoryRow[]> {
+  const { results } = await db
+    .prepare("SELECT questionId, correct, answeredAt, mode FROM CertAnswerHistory WHERE userId = ? AND exam = ?")
+    .bind(userId, exam)
+    .all<{ questionId: string; correct: number; answeredAt: string; mode: string }>();
+  return results.map((r) => ({ questionId: r.questionId, correct: toBool(r.correct) ?? false, answeredAt: r.answeredAt, mode: r.mode }));
+}
+
+/**
+ * 本人の、その試験の受験をすべて、新しい順に読む（AWS 認定のマイページと、入口のマイページで使う）。
+ *
+ * @param db D1 のデータベース
+ * @param userId 本人の ID
+ * @param exam 試験の ID
+ */
+export async function listOwnCertAttempts(db: D1Database, userId: string, exam: ExamId): Promise<AttemptRecord[]> {
+  const { results } = await db
+    .prepare(
+      "SELECT id, exam, setId, mode, correctCount, total, rate, durationSec, byDomain, submittedAt FROM CertAttempt WHERE userId = ? AND exam = ? ORDER BY submittedAt DESC",
+    )
+    .bind(userId, exam)
+    .all<Omit<AttemptRecord, "byDomain" | "exam"> & { byDomain: string; exam: string }>();
+  return results.map((r) => ({ ...r, exam, byDomain: parseJson<AttemptRecord["byDomain"]>(r.byDomain) ?? [] }));
+}

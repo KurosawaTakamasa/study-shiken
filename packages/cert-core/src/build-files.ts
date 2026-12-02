@@ -6,7 +6,7 @@
 
     1. sets.json
          回の一覧（回の ID・名前・出す問題の ID）。正解は入っていない。画面のアプリ（のサーバー）が読む。
-    2. <試験>-pool.json（apps/fe/amplify/functions/_lib/clf-pool.json など）
+    2. <試験>-pool.json（apps/api/src/content/clf-pool.json など）
          ログインした人の出題・採点・記録をする Lambda（cert-* の仮名）が読む問題。
          回の一覧と、出してよい問題すべての問題文・正解・解説が入る（1問ずつのモードでは、どの回にも入っていない問題も出すため）。
          正解が入っているので、画面（ブラウザ）の部品から読み込まないこと（CLAUDE.md のルール1）。

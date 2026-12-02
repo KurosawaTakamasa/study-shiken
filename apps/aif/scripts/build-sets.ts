@@ -9,7 +9,7 @@
   作るファイル：
     1. content/sets/sets.json
          回の一覧（回の ID・名前・出す問題の ID）。正解は入っていない。画面（このアプリのサーバー）が読む。
-    2. ../fe/amplify/functions/_lib/aif-pool.json
+    2. ../api/src/content/aif-pool.json
          ログインした人の出題・採点・記録をする Lambda（startAifSession・submitAifAttempt など）が読む問題。
          回の一覧と、出してよい問題すべての問題文・正解・解説が入る（1問ずつのモードでは、どの回にも入っていない問題も出すため。2026-11-29）。
          Lambda の中に一緒に入れる（同梱する）ので、DB への投入は要らない（docs/spec/10-multi-exam.md 9-7）。
@@ -36,7 +36,8 @@ import type { DomainId, QuestionBody, QuestionKey } from "@study-shiken/aif-core
 const ROOT = path.join(import.meta.dirname, "..");
 const QUESTIONS = path.join(ROOT, "content", "questions");
 export const SETS_FILE = path.join(ROOT, "content", "sets", "sets.json");
-export const POOL_FILE = path.join(ROOT, "..", "fe", "amplify", "functions", "_lib", "aif-pool.json");
+// 置き場所は API の Worker（Cloudflare 移行の CF-5 で移した。今の Lambda もここから読む）
+export const POOL_FILE = path.join(ROOT, "..", "api", "src", "content", "aif-pool.json");
 
 /** Lambda に同梱する1問分（画面に出す部分と、正解・解説） */
 export type PoolQuestion = Pick<QuestionBody, "id" | "domain" | "topic" | "question" | "choices" | "answerCount"> &
