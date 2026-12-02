@@ -375,10 +375,10 @@ CF-7・CF-9 で気をつけること：
 | P3 | Cloudflare に study-shiken.com のゾーン（保留の状態）を作り、Route 53 の記録を写す。Cloudflare のネームサーバーが AWS と同じ行き先を答えることを確かめた。DNSSEC は無効（そのまま替えてよい） | Claude | 済 |
 | P4 | joho1・bio を Workers に載せる（dev で確かめる）。問題は `content:build-sets` が作るまとめのファイル（pool.json）を import、OG 画像のフォントは `public/og-fonts` と ASSETS。joho1 は知らない回などを proxy.ts で 404 に。dev の E2E は joho1 26・bio 21 が通過 | Claude | 済 |
 | P5 | **ネームサーバーを替える**：AWS のコンソール → Route 53 → 登録済みドメイン → study-shiken.com → ネームサーバーを編集 → `lucy.ns.cloudflare.com`・`rohin.ns.cloudflare.com` の2つだけにする | **開発者** | |
-| P6 | **本番の API を出す**：`cd apps/api && npx tsx scripts/migrate/deploy-production.ts --first`（今の Amplify の secret を SSM から読み、ログインの印の鍵を作って、値を見せずに渡す。SES の鍵がなければ仮の値） | **開発者**（秘密の値をほかに見せないため） | |
-| P7 | **SES の鍵**（17章）を作り、`npx cf workers secrets update SES_ACCESS_KEY_ID --worker study-shiken-api`（`SES_SECRET_ACCESS_KEY` も）で入れる | **開発者** | |
-| P8 | 本番の画面の Worker（入口・基本情報・AWS AI・joho1・bio）を出す（独自ドメインはまだつながない） | Claude（P6 のあと） | |
-| P9 | dev で、本番のメールアドレスとパスワードでログインし、記録が出るかを見る（CF-9） | **開発者** | |
+| P6 | **本番の API を出す**：`cd apps/api && npx tsx scripts/migrate/deploy-production.ts --first`（今の Amplify の secret を SSM から読み、ログインの印の鍵を作って、値を見せずに渡す。SES の鍵がなければ仮の値） | **開発者**（秘密の値をほかに見せないため） | 済 |
+| P7 | **SES の鍵**（17章）を作り、`npx cf workers secrets update SES_ACCESS_KEY_ID --worker study-shiken-api`（`SES_SECRET_ACCESS_KEY` も）で入れる。値は `--text` で渡すので、ターミナルで `read -s V` で読んでから渡す | **開発者** | 1回めは中身が空で入った（入れ直す）。空のあいだもメール以外は動く（src/index.ts の mailerFor） |
+| P8 | 本番の画面の Worker（入口・基本情報・AWS AI・joho1・bio）を出す（独自ドメインはまだつながない。切り替えまでは workers.dev の仮の URL で確かめる） | Claude（P6 のあと） | 済（5つとも、トップ・サイトマップ・OG 画像・本番の API〈回の読み込み〉を確かめた） |
+| P9 | dev で、本番のメールアドレスとパスワードでログインし、記録が出るかを見る（CF-9） | **開発者** | ログインできた（本物の Cognito の SRP で確かめ、パスワードの記録が作られた。記録は解答 48・受験 3・AWS AI 81 が本人のもの） |
 | P10 | プライバシーポリシーの AWS の記述を直す | **開発者** | |
 
 ### 切り替え（P5 のゾーンが有効〈active〉になり、P6〜P9 が済んだあと。目安30分）
