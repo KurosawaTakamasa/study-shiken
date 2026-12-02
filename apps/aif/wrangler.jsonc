@@ -38,6 +38,11 @@
     "dev": {
       "name": "study-shiken-aif-dev",
       "workers_dev": true,
+      /*
+        env.dev は上の段の routes（独自ドメイン）を引き継ぐので、空にしておく。書かないと deploy:dev で
+        本番の aif.study-shiken.com が dev の Worker に付け替わる（2026-12-02 に fe・bio で起きた）
+      */
+      "routes": [],
       "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "study-shiken-aif-cache-dev" }],
       "services": [
         { "binding": "WORKER_SELF_REFERENCE", "service": "study-shiken-aif-dev" },
