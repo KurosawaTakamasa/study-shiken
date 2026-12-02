@@ -28,7 +28,14 @@ import { runScheduled } from "./scheduled";
 function mailerFor(env: Bindings): Mailer {
   if (env.MAIL_MODE === "log") return logMailer;
   if (!env.SES_ACCESS_KEY_ID || !env.SES_SECRET_ACCESS_KEY) {
-    throw new Error("SES の鍵が設定されていません（cf workers secrets update SES_ACCESS_KEY_ID など）");
+    /*
+      鍵がないときは、メールを送ろうとしたときにだけエラーにする。
+      ここ（どの呼び出しでも、ログインのしくみを作るときに通る）でエラーにすると、問題の読み込みなど
+      メールと関係のない呼び出しまで全部止まってしまうため（2026-12-02 の本番の準備で起きた）
+    */
+    return async () => {
+      throw new Error("SES の鍵が設定されていません（cf workers secrets update SES_ACCESS_KEY_ID など）");
+    };
   }
   return sesMailer(env.SES_ACCESS_KEY_ID, env.SES_SECRET_ACCESS_KEY);
 }
