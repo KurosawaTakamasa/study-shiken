@@ -271,3 +271,24 @@ CF-7・CF-9 で気をつけること：
 気をつけること：
 - 65問の模擬試験の提出は、1つの batch に約67の文が入る。手元の D1 では通るが、本物の D1 でも dev（CF-8）で一度確かめる
 - apps/api には ESLint の設定がまだない（CF-8 で CI を作るときに足す）
+
+---
+
+## 16. CF-6（画面を新しい API へ）の結果（2026-12-02。ブランチ cloudflare）
+
+| 項目 | 決めたこと・結果 |
+| --- | --- |
+| 呼び方 | ブラウザは、いま開いているサイトの **`/api/v1/<操作>`・`/api/auth/<入口>`** を呼ぶ。各アプリの `src/app/api/[...path]/route.ts` が `packages/ui/src/api/proxy.ts` の `proxyToApi` で API の Worker へ取り次ぐ（Cloudflare の上は Service Binding の `env.API`、手元の開発は `API_ORIGIN`＝`http://localhost:8787`）。取り次ぐのはこの2つの道と、決まった見出しだけ |
+| 共通の部品（packages/ui） | `api/client.ts`（`callApi`）・`api/auth-client.ts`（登録・確認コード・ログイン・再設定・パスワードとメールアドレスの変更・ログアウト。エラーは日本語）・`api/use-auth-status.ts`（ログイン状態。各アプリの `use-auth-status.ts` はこれの再エクスポート）・`api/server.ts`（サーバーから「だれでも同じ答え」の操作を呼ぶ）・**`AuthScreen.tsx`（共通のログイン画面。Amplify UI をやめた）**・`testing/local-user.ts`（E2E のテスト用の利用者） |
+| つなぎ替えたアプリ | 基本情報（`api.ts`・シェアのカード・退会・ログイン）・入口（マイページ・アカウントの設定・ログイン）・AWS AI（`aif-backend.ts`・ログイン）。3つとも src の中の Amplify の読み込みは0件。Amplify の cookie を共有する部品（`auth-cookie.ts`）は消した（API の `COOKIE_DOMAIN` が受け持つ） |
+| 安全 | ログインのあとの戻り先は `safeNextPath`（"//"・"\\"・タブや改行を含むものも断る。前より厳しい）。ログイン状態の確かめ（`/get-session`）は回数の制限から外した（読むだけ。学校のように1つの IP の後ろに大勢いても、ゲストに見えないように） |
+| テスト | 単体：API 337・共通部品 44・基本情報 984・入口 55・AWS AI 136。**E2E：基本情報 231・入口 29・AWS AI 34 がすべて通過**（どれも1件は、もとから飛ばす「本番の形」の PWA）。手元の API（cf dev）に対して流す。playwright.config の webServer の先頭で API を起動する |
+| E2E の利用者 | `ensureLocalUser` が API で登録し、動いている cf dev の中で SQL を流して「確認済み」にする（`localSql`。値は文字列で渡す決まり）。**`cf d1 raw --local` は使わない**（動いている cf dev と同じ SQLite を別のプロセスが開き、手元の D1 が壊れた） |
+| 手元の環境 | **Dropbox の同期が、手元の D1 の SQLite を壊した**（WAL を競合コピーの名前に変える）。`apps/api/.cloudflare`・各アプリの `.wrangler`・`.open-next`・`.next`・`test-results` に、同期から外す印（`com.apple.fileprovider.ignore#P`）を付けた。cf dev のポートは 8787 に固定 |
+
+残っていること：
+- 新規登録・確認コード・パスワードの再設定の画面の流れは、E2E ではログインの道しか通していない（確認コードをテストから読めないため）。dev（CF-8）で、開発者が手で1回通す
+- `amplify.yml` の入口・AWS AI の `ampx generate outputs` の行は、画面がもう amplify_outputs.json を読まないので要らない（本番の main は AWS のままなので、切り替え〈CF-10〉のときに Amplify の設定ごと片付ける）
+- `apps/fe` の package.json の Amplify の依存・`amplify/`・`tests/integration` は、移行が済むまで残す（CF-11）
+- プライバシーポリシーの AWS の記述（開発者が CF-10 で直す）
+- AWS AI を Workers に載せるとき（CF-8）、`@opennextjs/cloudflare` を依存に足す

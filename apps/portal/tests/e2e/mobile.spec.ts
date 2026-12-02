@@ -9,11 +9,12 @@
     3. トップの「基本情報と AWS AI の比べ方」は、スマホでは試験ごとのカード、PC では表になる
     4. PC の幅（1280px）では、メニューボタンも「ホーム画面に追加」も出ない（PC の見た目は変えない決まり）
 
-  ゲストの画面だけを使うので、sandbox がなくても動きます。
+  ゲストの画面だけを使います（ログイン状態の確認で、手元の API を呼ぶ。playwright.config.ts が動かす）。
   Playwright の Chromium は、ふつうは beforeinstallprompt を出さないので、
   page.addInitScript（ページの読み込みの前に動かすスクリプト）で、にせの知らせを出す関数を用意して確かめます。
 */
-import { expect, test } from "@playwright/test";
+// test・expect は、テストごとに別の送り元の IP を名乗る準備をしたもの（./fixtures.ts。手元の API の回数の制限のため）
+import { expect, test } from "./fixtures";
 
 test.describe("スマホの幅（375px）", () => {
   test.use({ viewport: { width: 375, height: 800 } });

@@ -12,7 +12,7 @@
        押すと、1問ずつモードの「はじめ」の画面で、その出し方が選ばれた状態になる（読み込みは「開始する」を押してから）
     5. 1問ずつの記録が1件もなければ、欄の代わりに短い案内と /single へのリンク
 
-  データは Lambda getMyStats が集計したもの（MyStats の single。shared/single-stats.ts の summarizeSingleStats）を、そのまま受け取ります。
+  データは API の getMyStats が集計したもの（MyStats の single。shared/single-stats.ts の summarizeSingleStats）を、そのまま受け取ります。
   正解・解説は入っていません（本人の正誤の記録だけ）。
 
   "use client" を付けている理由：
@@ -68,7 +68,7 @@ function Stat({ label, value, note, testId }: { label: string; value: string; no
 /**
  * マイページの「1問ずつの記録」の中身（見出しは MyPageScreen の Section が付ける）。
  *
- * @param props.single 1問ずつの記録（Lambda getMyStats の返り値の single）
+ * @param props.single 1問ずつの記録（API の getMyStats の返り値の single）
  */
 export function SingleRecordSection({ single }: { single: SingleStats }) {
   // useState ＝ 部品が覚えておく値。間違えた問題を全部出しているか

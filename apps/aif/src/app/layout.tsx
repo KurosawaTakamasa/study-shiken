@@ -5,7 +5,10 @@
   上から「ヘッダー → 各画面の本文 → フッター」と並べます。日本語のサイトなので lang="ja"。
   見た目は基本情報のアプリ（apps/fe）にそろえています（同じ「スタディしけん」のサイトのため）。
 
-  AmplifyClient で全体を包んで、どの画面でもログイン（基本情報と共通の Cognito）を使えるようにしています（MX-7 後半）。
+  ログインは、スタディしけんの3つのサイトで共通のアカウントです（MX-7 後半）。
+  Cloudflare 移行の CF-6 で、以前ここで全体を包んでいた AmplifyClient（Amplify の設定をする部品）はなくしました。
+  新しいログインのしくみ（Better Auth）は、ブラウザが /api/auth/… を呼ぶだけで使え、前もって設定することがないためです
+  （呼ぶ部品は packages/ui/src/api/。/api/… は src/app/api/[...path]/route.ts が API の Worker へ取り次ぐ）。
   ヘッダーの右側の「ログイン／マイページ・ログアウト」は、ブラウザ側の部品 HeaderAuth が出し分けます。
 
   2026-11-29 に aif.study-shiken.com で公開し、検索に載せることにしました（開発者の決定）。
@@ -21,7 +24,6 @@ import { PullToRefresh } from "@study-shiken/ui/PullToRefresh";
 import { JpPhrase } from "@study-shiken/ui/JpPhrase";
 import { ServiceWorkerRegister } from "@study-shiken/ui/ServiceWorkerRegister";
 
-import { AmplifyClient } from "@/components/AmplifyClient";
 import { HeaderAuth } from "@/components/HeaderAuth";
 import { MobileMenu } from "@/components/MobileMenu";
 import { APP_DESCRIPTION, APP_NAME, DISCLAIMER, PORTAL_ORIGIN, PRIVACY_URL, SHORT_NAME, SITE_NAME, SITE_ORIGIN, TERMS_URL } from "@/lib/brand";
@@ -90,7 +92,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           ホーム画面に追加したアプリやアプリ内ブラウザには、ブラウザの「引っぱって更新」がないためです。解いている途中なら、先に確認します。
         */}
         <PullToRefresh />
-        <AmplifyClient>
         {/*
           ヘッダー。スマホ（640px 未満）と PC で形を変えます（2026-11-29 開発者の依頼「スマホではスマホのデザインに。PC はそのまま」）。
             PC   … サイトの名前・リンクの並び・ログインまわりを1段に並べる（今までどおり）
@@ -150,7 +151,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <p className="mt-2">© 2026 {SITE_NAME}</p>
           </div>
         </footer>
-        </AmplifyClient>
       </body>
     </html>
   );

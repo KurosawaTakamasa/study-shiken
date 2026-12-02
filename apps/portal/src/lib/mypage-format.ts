@@ -2,7 +2,7 @@
   ================================================================
   入口のマイページの表示用の文を作る関数（2026-11-29 docs/spec/10-multi-exam.md 9-11）
   ================================================================
-  Lambda getPortalOverview が返す数（PortalOverview）を、画面に出す文に直します。
+  API の操作 getPortalOverview が返す数（PortalOverview）を、画面に出す文に直します。
   画面の部品（src/components/mypage/ExamOverviewCard.tsx）から分けて「純粋な関数」（同じ値を渡せば、いつも同じ答えを返す関数）
   にしているのは、単体テスト（mypage-format.test.ts）で、文の作り方を確かめやすくするためです。
 
@@ -42,7 +42,7 @@ export const AIF_PASS_NOTE =
  * 合格の目安までの距離を、画面に出す文にする。
  *
  * @param exam 試験の ID
- * @param pass Lambda が返した値（模擬試験をまだ受けていなければ null）
+ * @param pass API が返した値（模擬試験をまだ受けていなければ null）
  * @returns 画面に出す文。模擬試験をまだ受けていなければ null
  */
 export function passView(exam: PortalExamId, pass: PortalExamOverview["pass"]): PassView | null {
@@ -76,7 +76,7 @@ export function formatStudyDate(iso: string | null): string {
  * 試験の ID から、入口の試験の一覧（exams.ts）の情報を探す。
  *
  * @param exam 試験の ID
- * @returns 試験の情報。一覧にない ID なら undefined（新しい試験を Lambda だけ先に足したときなど）
+ * @returns 試験の情報。一覧にない ID なら undefined（新しい試験を API だけ先に足したときなど）
  */
 export function examEntry(exam: PortalExamId): ExamEntry | undefined {
   return EXAMS.find((e) => e.id === exam);

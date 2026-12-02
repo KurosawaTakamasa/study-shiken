@@ -6,7 +6,7 @@
   間違えた問題だけ。packages/aif-core/src/single.ts）を選んで「開始する」を押すと始まり、「終了する」で、
   その回に解いた数・正答率・解いた問題の一覧を出します（2026-11-29 に、この3つの段階の流れに作り直した）。
   解いた記録は本人に結びつけて残すので、ログインが必要です。
-  中身は本人ごとに違うので、ブラウザ側の部品 SingleView が Lambda（getAifSingle・submitAifSingle）から読みます。
+  中身は本人ごとに違うので、ブラウザ側の部品 SingleView が API の操作（getAifSingle・submitAifSingle）から読みます。
 */
 
 import { Suspense } from "react";

@@ -1,16 +1,16 @@
 /*
   ================================================================
-  ログインユーザーの通し確認（M2。sandbox のバックエンドが必要）
+  ログインユーザーの通し確認（M2。手元の API〈cf dev〉が必要）
   ================================================================
   ログイン → セット（模擬試験 第1回）を開始 → 解答 → 再読み込みしても解答がサーバーから戻る → 提出 → /result/<受験ID>
   → ログアウト、の流れを確かめます。
 
-  テスト用の利用者は、sandbox の Cognito に管理者の操作で作ります（tests/integration/test-users.ts）。
+  テスト用の利用者は、手元の API の D1 に作ります（tests/e2e/helpers/local-api.ts）。
   登録画面での「確認コードの入力」は、メールを受け取れないので自動テストでは確かめず、開発者が手で確認します。
 */
 import { expect, test } from "@playwright/test";
 
-import { ensureTestUser, type TestUser } from "../integration/test-users";
+import { ensureTestUser, login, type TestUser } from "./helpers/local-api";
 
 let user: TestUser;
 
@@ -21,11 +21,8 @@ test.beforeAll(async () => {
 test("ログインして解き、途中保存から再開して提出すると、結果が記録される", async ({ page }) => {
   page.on("dialog", (d) => d.accept()); // ページ離脱の確認などは自動で OK にする
 
-  // ログイン（Amplify UI の Authenticator）
-  await page.goto("/login?next=/sets/mock-01");
-  await page.getByLabel("Eメール").or(page.getByLabel("メールアドレス")).first().fill(user.email);
-  await page.getByLabel("パスワード", { exact: true }).fill(user.password);
-  await page.getByRole("button", { name: "サインイン" }).first().click();
+  // ログイン（共通のログイン画面 AuthScreen）
+  await login(page, user, "/sets/mock-01");
 
   // 戻り先（開始画面）に移動し、ヘッダーがログイン中の形（マイページとログアウト）になる
   // （「ログイン中」の文字は、2026-11-15 にヘッダーから外した。Header.tsx の説明を参照）

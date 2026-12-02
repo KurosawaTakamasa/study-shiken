@@ -8,12 +8,18 @@
   そこで、このサイトの中のパス（"/" で始まるもの）だけを受け付けます。
 
   ■ 受け付けないもの
-    "https://…"  … 外のサイトの URL
-    "//evil.com" … "//" で始まると、ブラウザは「同じ通信のしかた（https）で、別のサイトへ」と読む
-    "/\evil.com" … ブラウザは URL の中の「\」を「/」と同じに読むので、"//evil.com" と同じ意味になる
-  AWS AI のアプリ（apps/aif の LoginScreen）と同じ決まりに、「\」の確認を1つ足しています。
+    "https://…"     … 外のサイトの URL
+    "//evil.com"    … "//" で始まると、ブラウザは「同じ通信のしかた（https）で、別のサイトへ」と読む
+    "/\evil.com"    … ブラウザは URL の中の「\」を「/」と同じに読むので、"//evil.com" と同じ意味になる
+    "/<タブ>/evil.com" … ブラウザは URL の中のタブ・改行を取り除いて読むので、"//evil.com" になる
+
+  ■ 中身は共通の safeNextPath（Cloudflare 移行の CF-6）
+    3つのアプリで同じ決まりにするため、packages/ui/src/auth-screen-logic.ts の safeNextPath を使います。
+    以前のこのファイルの決まりは、タブ・改行を確かめていなかったので、"/<タブ>/evil.com" を通してしまう穴がありました。
   （純粋な関数にして、単体テスト safe-next.test.ts で確かめています。）
 */
+
+import { safeNextPath } from "@study-shiken/ui/auth-screen-logic";
 
 /** 戻り先がないとき・使えないときに移動する画面 */
 export const DEFAULT_NEXT = "/mypage";
@@ -25,7 +31,5 @@ export const DEFAULT_NEXT = "/mypage";
  * @returns 移動してよいパス（このサイトの中の画面だけ）
  */
 export function safeNext(next: string | null): string {
-  if (!next || !next.startsWith("/")) return DEFAULT_NEXT;
-  if (next.startsWith("//") || next.includes("\\")) return DEFAULT_NEXT;
-  return next;
+  return safeNextPath(next, DEFAULT_NEXT);
 }

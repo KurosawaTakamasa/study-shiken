@@ -172,7 +172,7 @@ function SavedResult({ attemptId, sets }: { attemptId: string; sets: readonly Se
       })
       .catch((e: unknown) => {
         if (cancelled) return;
-        // Lambda が throw したメッセージ（例：「受験の記録が見つかりません」）が届く
+        // API が返したエラーの文言（例：「受験の記録が見つかりません」）が届く
         setState({ kind: "error", message: e instanceof Error ? e.message : "結果を読み込めませんでした。" });
       });
     return () => {

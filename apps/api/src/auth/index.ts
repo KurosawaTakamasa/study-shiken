@@ -113,6 +113,11 @@ export function createAuth(env: Bindings, deps: AuthDeps) {
         "/email-otp/send-verification-otp": { window: 60, max: 3 },
         "/email-otp/request-password-reset": { window: 60, max: 3 },
         "/email-otp/request-email-change": { window: 60, max: 3 },
+        /*
+          ログイン状態の確かめ（画面を開くたびに呼ぶ。読むだけ）は、回数の制限から外す。
+          学校のように1つの IP の後ろに大勢いると、1分に60回では足りず、ログイン中の人がゲストに見えてしまうため
+        */
+        "/get-session": false,
       },
     },
     disabledPaths: ["/sign-in/email-otp", "/change-email", "/delete-user"],

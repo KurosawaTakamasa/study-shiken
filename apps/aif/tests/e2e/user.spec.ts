@@ -1,37 +1,35 @@
 /*
   ================================================================
-  ログインした人の通し確認（AWS AI。MX-7 後半。sandbox のバックエンドが必要）
+  ログインした人の通し確認（AWS AI。MX-7 後半。手元の API が必要）
   ================================================================
   ログイン → ゲストでは解けない回（分野1の練習 第2回）を開始 → 全問に答えて提出 → 「記録に残りました」
   → マイページに受験の履歴と分野別の正答率が出る → ログアウト、の流れを確かめます。
   2026-11-29 に、続きから再開・過去の受験の見直し・1問ずつのモードの流れを足しました。
   2026-11-30 に、マイページの「1問ずつの記録」と、そこから「間違えた問題を解き直す」で開く流れを足しました。
 
-  使うもの：
-    - apps/aif/amplify_outputs.json（npm run outputs:sandbox で、基本情報の sandbox のものをコピーしておく）
-    - テスト用の利用者（基本情報の tests/integration/test-users.ts で、sandbox の Cognito に管理者の操作で作る。
-      基本情報と AWS AI はログインが共通なので、同じ利用者でログインできる）
-  sandbox がないときは、このファイルのテストを飛ばします（ゲストのテスト guest.spec.ts だけで確かめられるように）。
+  使うもの（Cloudflare 移行の CF-6 で変えた）：
+    - 手元の API（apps/api で npm run dev ＝ cf dev。http://localhost:8787）。playwright.config.ts の webServer が、
+      動いていなければ動かし、動いていればそれを使う
+    - テスト用の利用者（packages/ui/src/testing/local-user.ts の ensureLocalUser で、global-setup.ts が手元の API に作る。
+      メールアドレスの確認は、動いている cf dev の中で手元の D1 を書き換えて済ませる。本番・dev の D1 には触らない）
+  以前は、基本情報の sandbox（AWS）の amplify_outputs.json と Cognito の利用者が要り、なければ飛ばしていましたが、
+  今は手元だけで流せるので、飛ばさずにいつも流します。
 */
-import fs from "node:fs";
-
 import { expect, test, type Page } from "@playwright/test";
 
-import { ensureTestUser, type TestUser } from "../../../fe/tests/integration/test-users";
+import { AUTH_STATE_FILE, e2eUser, type LocalTestUser } from "./local-user";
 
-/** sandbox の接続先があるか（なければ飛ばす） */
-const hasSandbox = (() => {
-  try {
-    return JSON.parse(fs.readFileSync("amplify_outputs.json", "utf8")).custom?.backendType === "sandbox";
-  } catch {
-    return false;
-  }
-})();
-test.skip(!hasSandbox, "apps/aif/amplify_outputs.json（sandbox）がないので飛ばします");
+/*
+  テスト用の利用者は、global-setup.ts が手元の API に用意し、1回だけログインして、ログインの印（cookie）を AUTH_STATE_FILE に書いています。
+  storageState ＝ ブラウザを開くときに、書いておいた cookie などを読み込ませる設定。これで、どのテストもログインした状態で始まります。
+  画面からログインするところを確かめるテストだけは、cookie を消してから（clearCookies）画面でログインします。
+  毎回画面からログインしないのは、API のログインの回数の制限（1分に10回）にかからないようにするためです（global-setup.ts の説明）。
+*/
+test.use({ storageState: AUTH_STATE_FILE });
 
-let user: TestUser;
-test.beforeAll(async () => {
-  user = await ensureTestUser("aif-e2e");
+let user: LocalTestUser;
+test.beforeAll(() => {
+  user = e2eUser();
 });
 
 /** 今の問題に、決められた数だけ選択肢を選ぶ（guest.spec.ts と同じ） */
@@ -42,21 +40,32 @@ async function answerCurrent(page: Page) {
   for (let i = 0; i < need; i++) await choices.first().click();
 }
 
-/** テスト用の利用者でログインして、戻り先（next）に移るまで待つ */
+/*
+  ログイン画面（共通の AuthScreen。packages/ui/src/AuthScreen.tsx）に入力して、ログインのボタンを押す。
+  「パスワード」は、ほかに「パスワードを忘れた方」などもあるので exact: true で探す。
+  「ログイン」はタブ（role="tab"）とボタン（role="button"）の両方にあるので、役割で分ける（ヘッダーの「ログイン」はリンク）。
+*/
+async function fillLogin(page: Page) {
+  await page.getByLabel("メールアドレス", { exact: true }).fill(user.email);
+  await page.getByLabel("パスワード", { exact: true }).fill(user.password);
+  await page.getByRole("button", { name: "ログイン", exact: true }).click();
+}
+
+/**
+ * ログインした状態（storageState）で next の画面を開き、ヘッダーがログイン中の形になるまで待つ。
+ * ログイン画面を通るので、「ログイン中なら、すぐに戻り先へ移る」動き（LoginScreen.tsx）も毎回確かめられる。
+ */
 async function login(page: Page, next: string) {
   await page.goto(`/login?next=${encodeURIComponent(next)}`);
-  await page.getByLabel("Eメール").or(page.getByLabel("メールアドレス")).first().fill(user.email);
-  await page.getByLabel("パスワード", { exact: true }).fill(user.password);
-  await page.getByRole("button", { name: "サインイン" }).first().click();
+  await expect(page).toHaveURL(new RegExp(`${next.replace(/[?]/g, "\\?")}$`));
   await expect(page.getByRole("button", { name: "ログアウト" })).toBeVisible();
 }
 
 test("ログインして、ゲストでは解けない回を解いて提出すると、記録に残り、マイページに出る", async ({ page }) => {
-  // ログイン（Amplify UI の Authenticator。基本情報の user.spec.ts と同じ操作）
+  // ログイン（共通のログイン画面 AuthScreen）。画面からのログインを確かめるので、使い回しのログインの印を消してから入る
+  await page.context().clearCookies();
   await page.goto("/login?next=%2Fsets%2Faif-p1-02");
-  await page.getByLabel("Eメール").or(page.getByLabel("メールアドレス")).first().fill(user.email);
-  await page.getByLabel("パスワード", { exact: true }).fill(user.password);
-  await page.getByRole("button", { name: "サインイン" }).first().click();
+  await fillLogin(page);
 
   // 戻り先（分野1の練習 第2回）に移動し、ヘッダーがログイン中の形になる
   await expect(page).toHaveURL(/\/sets\/aif-p1-02$/);
@@ -243,4 +252,20 @@ test("スマホ幅（375px）：マイページの「1問ずつの記録」が�
   await expect(page.getByTestId("single-record")).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   expect(overflow).toBe(false);
+});
+
+test("ログインのあとの戻り先に外のサイト（//・タブ入り）を渡しても、マイページへ移る（オープンリダイレクトを防ぐ。CF-6）", async ({ page, baseURL }) => {
+  // "/\t/evil.example" は、ブラウザがタブを取り除くと "//evil.example"（別のサイト）になる値。safeNextPath が断る
+  for (const next of ["//evil.example/", "/\t/evil.example/"]) {
+    // 画面からログインするので、使い回しのログインの印を消してから入る
+    await page.context().clearCookies();
+    await page.goto(`/login?next=${encodeURIComponent(next)}`);
+    await fillLogin(page);
+    await expect(page).toHaveURL(/\/mypage$/);
+    // このサイト（baseURL）の中にいること（外のサイトへ移っていないこと）
+    expect(new URL(page.url()).origin).toBe(new URL(baseURL!).origin);
+    await expect(page.getByTestId("mypage")).toBeVisible();
+    await page.getByRole("button", { name: "ログアウト" }).click();
+    await expect(page.getByRole("link", { name: "ログイン", exact: true })).toBeVisible();
+  }
 });

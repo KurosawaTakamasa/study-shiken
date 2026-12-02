@@ -12,16 +12,6 @@
   各試験のアプリ（白い紙に黒い文字の、本番の CBT に近い見た目）と、入口の見た目をそろえるためです。
 */
 
-/*
-  CSS のレイヤー（@layer）の強さの順（2026-11-29 入口のログイン。AWS AI のアプリの globals.css と同じ）。あとに書いたものほど強い。
-  @layer ＝ CSS の決まりをグループに分け、グループどうしの強さを、セレクタの細かさに関係なく決めるしくみ。
-  amplify は、ログイン画面の部品（Amplify UI。src/app/login/LoginScreen.tsx が読む styles.layer.css）の見た目です。
-  Tailwind の土台（base）より強くしてログイン画面の見た目は崩さずに、
-  Tailwind のクラス（utilities）より弱くして、ログインしたあとの画面で Tailwind のクラスが負けないようにします。
-  （最初に出てきた順で強さが決まるので、tailwindcss を読み込むより前に書く）
-*/
-@layer theme, base, amplify, components, utilities;
-
 @import "tailwindcss";
 /*
   スマホの日本語の折り返し（見出し・ボタンが言葉の途中で折れないように。5つのアプリで共通）。

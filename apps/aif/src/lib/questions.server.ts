@@ -16,7 +16,8 @@
 
   ■ 2026-11-29（MX-7 後半）の変更
     始めるたびにでたらめに問題を選ぶ形から、決まった回（sets.json）で出す形にしました（開発者の決定）。
-    ログインした人の出題・採点は Lambda（apps/fe/amplify/functions/aif-*）が、同梱した同じ回の組で行います。
+    ログインした人の出題・採点は API の Worker（apps/api/src/routes/aif-exam.ts）が、同梱した同じ回の組で行います
+    （Cloudflare 移行の CF-5 で、Lambda から移した）。
 */
 import "server-only";
 

@@ -22,7 +22,6 @@ import { PullToRefresh } from "@study-shiken/ui/PullToRefresh";
 import { JpPhrase } from "@study-shiken/ui/JpPhrase";
 import { ServiceWorkerRegister } from "@study-shiken/ui/ServiceWorkerRegister";
 
-import { AmplifyClient } from "@/components/AmplifyClient";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { HeaderPlaceholder } from "@/components/HeaderPlaceholder";
@@ -122,24 +121,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         */}
         <PullToRefresh />
         {/*
-          AmplifyClient で全体を包むと、どの画面でも Amplify の設定（接続先）が読み込まれ、
-          ログイン状態（src/lib/use-auth-status.ts）やデータの読み書きが使えるようになります。
           Header と Footer は今の URL（usePathname）を読む（解答画面では出さないため）ので、
           Cache Components の決まりに従って <Suspense> で囲んでいます（URL は、アクセスされるまで分からない値のため）。
+          （以前はここを AmplifyClient で包み、Amplify の設定を読み込んでいました。Cloudflare 移行の CF-6 で、
+          画面は API を /api/… で呼ぶ形になり、前もって設定することがなくなったので外しました）
+
+          ヘッダーの fallback には、ヘッダーと同じ高さの帯を出す（届いたときに本文が押し下げられないように。
+          2026-11-29 SEO の点検。理由は src/components/HeaderPlaceholder.tsx）
         */}
-        <AmplifyClient>
-          {/*
-            ヘッダーの fallback には、ヘッダーと同じ高さの帯を出す（届いたときに本文が押し下げられないように。
-            2026-11-29 SEO の点検。理由は src/components/HeaderPlaceholder.tsx）
-          */}
-          <Suspense fallback={<HeaderPlaceholder />}>
-            <Header />
-          </Suspense>
-          {children}
-          <Suspense fallback={null}>
-            <Footer />
-          </Suspense>
-        </AmplifyClient>
+        <Suspense fallback={<HeaderPlaceholder />}>
+          <Header />
+        </Suspense>
+        {children}
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
       </body>
     </html>
   );

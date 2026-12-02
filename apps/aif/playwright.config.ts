@@ -4,6 +4,13 @@
 
   問題は決まった回（content/sets/sets.json。reviewed の問題だけで組んだもの）で出すので、特別な環境変数は要らない
   （2026-11-29。それまでの AIF_ALLOW_DRAFT はなくした）。
+
+  ■ 手元の API も動かす（Cloudflare 移行の CF-6）
+    ログイン・解答の記録は、API の Worker（apps/api）が受け持ちます。画面の /api/… は、手元では http://localhost:8787 へ取り次ぎます
+    （src/app/api/[...path]/route.ts → packages/ui/src/api/proxy.ts）。
+    そこで webServer を配列にして、先に API（cd ../api && npm run dev ＝ cf dev）、次に画面（next dev）を動かします。
+    reuseExistingServer: true ＝ すでに動いていれば、それを使う（手元で動かしたままの API を止めたり、二重に動かしたりしない）。
+    以前のように、基本情報の sandbox の amplify_outputs.json をコピーしておく必要はなくなりました。
 */
 import { defineConfig, devices } from "@playwright/test";
 
@@ -13,12 +20,24 @@ export default defineConfig({
   expect: { timeout: 20_000 },
   use: { baseURL: process.env.E2E_BASE_URL ?? "http://localhost:3001" },
   projects: [{ name: "desktop", use: { ...devices["Desktop Chrome"] } }],
+  // テストを並べて動かす前に、開発サーバーの /api を1回呼んで準備を済ませる（理由は tests/e2e/global-setup.ts）
+  globalSetup: "./tests/e2e/global-setup.ts",
   webServer: process.env.E2E_BASE_URL
     ? undefined
-    : {
-        command: "npm run dev",
-        url: "http://localhost:3001",
-        reuseExistingServer: true,
-        timeout: 120_000,
-      },
+    : [
+        {
+          // 手元の API（cf dev）。/health が { ok: true } を返せば、動いている
+          command: "npm run dev",
+          cwd: "../api",
+          url: "http://localhost:8787/health",
+          reuseExistingServer: true,
+          timeout: 120_000,
+        },
+        {
+          command: "npm run dev",
+          url: "http://localhost:3001",
+          reuseExistingServer: true,
+          timeout: 120_000,
+        },
+      ],
 });

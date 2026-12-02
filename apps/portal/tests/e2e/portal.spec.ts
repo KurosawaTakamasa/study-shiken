@@ -5,7 +5,8 @@
     3. 運営者のページに肩書きが出て、名前は出ない
     4. スマホ幅（375px）で横にはみ出さない
 */
-import { expect, test } from "@playwright/test";
+// test・expect は、テストごとに別の送り元の IP を名乗る準備をしたもの（./fixtures.ts。手元の API の回数の制限のため）
+import { expect, test } from "./fixtures";
 
 test("トップ：基本情報のカードは fe.study-shiken.com へ、AWS AI のカードは aif.study-shiken.com へ（どちらも公開中）", async ({ page }) => {
   const res = await page.goto("/");

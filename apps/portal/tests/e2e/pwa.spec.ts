@@ -10,7 +10,8 @@
   （packages/ui/src/ServiceWorkerRegister.tsx）なので、4 は E2E_BASE_URL を指定したときだけ動かします。
   例：npm run build && npx next start -p 4000 を動かしておいて、E2E_BASE_URL=http://localhost:4000 npx playwright test pwa
 */
-import { expect, test } from "@playwright/test";
+// test・expect は、テストごとに別の送り元の IP を名乗る準備をしたもの（./fixtures.ts。手元の API の回数の制限のため）
+import { expect, test } from "./fixtures";
 
 test("manifest：200 で、名前・起動のしかた・アイコンが正しい", async ({ request }) => {
   const res = await request.get("/manifest.webmanifest");

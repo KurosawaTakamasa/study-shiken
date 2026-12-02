@@ -33,7 +33,7 @@ type Action = { href: string; label: string; testId: string };
 /**
  * 成績から「次にやること」を決める。
  *
- * @param stats 成績（Lambda getMyStats の返り値）
+ * @param stats 成績（API の getMyStats の返り値）
  * @param mockSets 模擬試験の回（第1回から。ID と名前だけ）
  * @returns 並べるボタン（大事な順）
  */

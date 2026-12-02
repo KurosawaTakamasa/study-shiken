@@ -1,6 +1,6 @@
 /*
   ================================================================
-  学習日記（M15）の通し確認（ログインのテストは sandbox のバックエンドが必要）
+  学習日記（M15）の通し確認（ログインのテストは手元の API〈cf dev〉が必要）
   ================================================================
   docs/spec/03-features.md 11章を、本物のブラウザで確かめます。
     1. ゲスト：マイページの「学習日記」の欄に、ログインの案内だけが出る（入力欄は出ない）。
@@ -20,24 +20,22 @@
        - axe で serious・critical の問題がない（入力欄が出ている状態と、保存した内容が出ている状態）
        - 375px で横にはみ出さない
 
-  ■ ゲストのテストは、sandbox がなくても通るようにしています
-    ログインのテストに要る利用者（ensureTestUser）は、AWS の管理者の権限で sandbox の Cognito に作るので、
-    ゲストのテストと同じ場所（ファイルの一番外の beforeAll）で作ると、AWS に入れないときにゲストのテストまで落ちます。
+  ■ ゲストのテストは、利用者を作れなくても通るようにしています
+    ログインのテストに要る利用者（ensureTestUser）は、手元の API（cf dev）の D1 に作るので、
+    ゲストのテストと同じ場所（ファイルの一番外の beforeAll）で作ると、利用者を作れないときにゲストのテストまで落ちます。
     そこで、利用者を作る beforeAll は「ログインした利用者」の describe の中にだけ置いています。
 
   毎回「まだ日記を書いていない」状態から始めるため、テストの前に、この利用者の今日と昨日の日記を、
-  管理者の権限で消します（テスト用の利用者は tests/integration/test-users.ts）。
+  手元の D1 から消します（テスト用の利用者と D1 の操作は tests/e2e/helpers/local-api.ts）。
 */
 import AxeBuilder from "@axe-core/playwright";
-import { DeleteCommand } from "@aws-sdk/lib-dynamodb";
 import { expect, test, type Page } from "@playwright/test";
 
 import fs from "node:fs";
 import path from "node:path";
 
 import { addDays, jstDate } from "../../shared/date";
-import { diaryId } from "../../shared/study-diary";
-import { adminDdb, ensureTestUser, sandboxTables, type TestUser } from "../integration/test-users";
+import { ensureTestUser, localSql, login as signInAs, type TestUser } from "./helpers/local-api";
 
 /** axe（アクセシビリティの自動検査）を流し、serious・critical の問題の一覧を返す（a11y.spec.ts と同じタグ） */
 async function seriousAxeViolations(page: Page): Promise<string[]> {
@@ -63,7 +61,7 @@ async function expectNoOverflow(page: Page) {
 }
 
 // ---------------------------------------------------------------
-// ゲスト（sandbox がなくても通る）
+// ゲスト（利用者を作れなくても通る）
 // ---------------------------------------------------------------
 
 test("ゲスト：学習日記の欄に、ログインの案内だけが出る", async ({ page }) => {
@@ -101,7 +99,7 @@ test.describe("ゲスト・スマホ幅（375px）", () => {
 });
 
 // ---------------------------------------------------------------
-// ログインした利用者（sandbox が必要）
+// ログインした利用者（手元の API が必要）
 // ---------------------------------------------------------------
 
 test.describe("ログインした利用者", () => {
@@ -115,25 +113,22 @@ test.describe("ログインした利用者", () => {
   test.beforeEach(async ({ page }) => {
     // 確認ダイアログ（解答終了の確認など）は、自動で「OK」にする
     page.on("dialog", (d) => d.accept());
-    await resetDiary(member.sub);
+    await resetDiary(member);
   });
 
   /** この利用者の今日と昨日の日記を消して、まだ書いていない状態にする（テストで書くのはこの2日だけ） */
-  async function resetDiary(sub: string) {
-    const { ddb } = adminDdb();
-    const table = sandboxTables(["StudyDiary"]).StudyDiary;
+  async function resetDiary(user: TestUser) {
     const today = jstDate(new Date());
-    for (const date of [today, addDays(today, -1)]) {
-      await ddb.send(new DeleteCommand({ TableName: table, Key: { id: diaryId(sub, date) } }));
-    }
+    await localSql(
+      'DELETE FROM StudyDiary WHERE userId = (SELECT id FROM "user" WHERE email = ?) AND date IN (?, ?)',
+      [user.email, today, addDays(today, -1)],
+    );
   }
 
   /** ログイン画面から、指定した利用者でログインし、戻り先に移動するまで待つ（mypage.spec.ts と同じ手順） */
   async function login(page: Page, user: TestUser, next: string) {
-    await page.goto(`/login?next=${next}`);
-    await page.getByLabel("Eメール").or(page.getByLabel("メールアドレス")).first().fill(user.email);
-    await page.getByLabel("パスワード", { exact: true }).fill(user.password);
-    await page.getByRole("button", { name: "サインイン" }).first().click();
+    // 共通のログイン画面（AuthScreen）から入力して、ログインが終わるまで待つ（tests/e2e/helpers/local-api.ts）
+    await signInAs(page, user, next);
     // ログインできたかは、ヘッダーのログイン状態の印（data-auth）で確かめる。スマホ幅（640px 未満）では
     // ログアウトのボタンが「メニュー」の中に隠れていて見えないため（2026-11-29 スマホのデザイン）
     await expect(page.getByRole("banner")).toHaveAttribute("data-auth", "authenticated");
@@ -333,19 +328,16 @@ test.describe("ログインした利用者", () => {
 
     /*
       page.route ＝ ブラウザが送る通信を、テストの側で横取りして、好きな返事にするしくみ。
-      AppSync（/graphql）への通信のうち、saveStudyDiary だけを横取りします。
+      API への通信のうち、saveStudyDiary（/api/v1/saveStudyDiary）だけを横取りします。
     */
     let mode: "abort" | "server" = "abort";
-    await page.route("**/graphql", async (route) => {
-      if (!route.request().postData()?.includes("saveStudyDiary")) return route.continue();
+    await page.route("**/api/v1/saveStudyDiary", async (route) => {
       if (mode === "abort") return route.abort("failed");
-      // サーバー（Lambda）が日本語の理由で断ったときの形
+      // サーバー（API）が日本語の理由で断ったときの形（状態番号 400 と { error: 文 }）
       return route.fulfill({
+        status: 400,
         contentType: "application/json",
-        body: JSON.stringify({
-          data: { saveStudyDiary: null },
-          errors: [{ message: "日記を書けるのは、365日前までです", errorType: "Lambda:Unhandled" }],
-        }),
+        body: JSON.stringify({ error: "日記を書けるのは、365日前までです" }),
       });
     });
 

@@ -1,6 +1,6 @@
 /*
   ================================================================
-  退会（M6）の通し確認（sandbox のバックエンドが必要）
+  退会（M6）の通し確認（手元の API〈cf dev〉が必要）
   ================================================================
   docs/spec/03-features.md の退会の流れを、本物のブラウザで確かめます。
     ログイン → マイページ → 「退会の手続きへ」→ 確認画面
@@ -8,26 +8,20 @@
     → /account-deleted（「退会しました」）に移動
     → このブラウザの "kamokub:" で始まる保存データ（localStorage・sessionStorage）が消えている
     → ヘッダーがログアウトした状態になる
-    → 同じメールアドレスとパスワードでは、もうログインできない（Cognito から利用者が消えている）
+    → 同じメールアドレスとパスワードでは、もうログインできない（ログインのしくみから利用者が消えている）
 
   ■ 使い捨ての利用者を使う理由
     退会すると利用者そのものが消えます。ほかのテストと共有している利用者（e2e・e2e-a11y など）を
     退会させると、そのテストが動かなくなるので、このテストでは毎回新しい利用者を作ります
-    （tests/integration/test-users.ts の createDisposableUser。統合テストの退会のテストと同じ関数）。
+    （tests/e2e/helpers/local-api.ts の createDisposableUser。手元の API の D1 に作る）。
     テストが途中で失敗しても利用者が残らないよう、afterAll（＝ このファイルのテストがすべて終わったあと、
     成功・失敗にかかわらず必ず動く処理）で消します。
 */
 import { expect, test, type Page } from "@playwright/test";
 
-import {
-  cognitoUserExists,
-  createDisposableUser,
-  deleteDisposableUser,
-  type DisposableUser,
-  type TestUser,
-} from "../integration/test-users";
+import { createDisposableUser, deleteUser, submitLogin, userExists, type TestUser } from "./helpers/local-api";
 
-let user: DisposableUser | undefined;
+let user: TestUser | undefined;
 
 test.beforeAll(async () => {
   user = await createDisposableUser("e2e-delete");
@@ -35,17 +29,8 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => {
   // 退会がうまくいっていれば、もう消えているので何もしない。途中で失敗したときは、ここで消す
-  if (user) await deleteDisposableUser(user);
+  if (user) await deleteUser(user);
 });
-
-/** ログイン画面で、メールアドレスとパスワードを入れて「サインイン」を押す（成功したかは呼び出し側で確かめる） */
-async function submitLogin(page: Page, u: TestUser, next: string) {
-  await page.goto(`/login?next=${next}`);
-  await page.getByLabel("Eメール").or(page.getByLabel("メールアドレス")).first().fill(u.email);
-  await page.getByLabel("パスワード", { exact: true }).fill(u.password);
-  // 「サインイン」はタブとボタンの両方にあるので、.first() でボタン（フォームの中のもの）を押す（ほかのテストと同じ）
-  await page.getByRole("button", { name: "サインイン" }).first().click();
-}
 
 /** このブラウザの localStorage・sessionStorage にある、"kamokub:" で始まるキーの一覧 */
 async function kamokubStorageKeys(page: Page): Promise<string[]> {
@@ -61,8 +46,8 @@ async function kamokubStorageKeys(page: Page): Promise<string[]> {
   });
 }
 
-test("退会すると、ログアウトして、このブラウザの保存データと Cognito の利用者が消える", async ({ page }) => {
-  // ログイン（Cognito）・退会（Lambda）・ログインの失敗の確認があるので、制限時間を長めにする
+test("退会すると、ログアウトして、このブラウザの保存データとログインのしくみの利用者が消える", async ({ page }) => {
+  // ログイン・退会・ログインの失敗の確認があるので、制限時間を長めにする
   test.setTimeout(150_000);
   page.on("dialog", (d) => d.accept()); // ページ離脱の確認などは自動で OK にする
   if (!user) throw new Error("使い捨ての利用者を作れませんでした");
@@ -118,12 +103,12 @@ test("退会すると、ログアウトして、このブラウザの保存デ�
   // 7. 同じメールアドレスとパスワードでは、もうログインできない
   await submitLogin(page, user, "/mypage");
   /*
-    Cognito の設定によって、「ユーザーが存在しません」か「ユーザー名かパスワードが異なります」のどちらかが出る
-    （利用者がいるかどうかを他人に知られないよう、後者に統一する設定がある）。どちらでもよいので、両方を受け付ける。
+    利用者がいるかどうかを他人に知られないよう、「いない」ときも「パスワードが違う」ときも同じ文が出る
+    （packages/ui/src/api/auth-client.ts の INVALID_EMAIL_OR_PASSWORD）
   */
-  await expect(page.getByText(/ユーザーが存在しません|ユーザー名かパスワードが異なります/)).toBeVisible();
+  await expect(page.getByRole("alert").filter({ hasText: "メールアドレスかパスワードが違います" })).toBeVisible();
   await expect(page.getByRole("button", { name: "ログアウト" })).toHaveCount(0);
 
-  // 画面だけでなく、Cognito（サーバー側）からも利用者が消えていることを、管理者の操作で確かめる
-  expect(await cognitoUserExists(user.username)).toBe(false);
+  // 画面だけでなく、サーバー側（手元の D1 のログインのしくみの表）からも利用者が消えていることを確かめる
+  expect(await userExists(user)).toBe(false);
 });

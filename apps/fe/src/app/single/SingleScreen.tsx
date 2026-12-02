@@ -245,7 +245,7 @@ export function SingleScreen() {
    * @param continuing true なら、解いている途中の続き（この回の記録を残す）。false なら、新しい回を始める
    */
   async function load(source: Tab, choice: FilterChoice, continuing = false) {
-    // サーバーに送る条件。選んだ一覧をそのまま送る（中身が決まった値かどうかは、Lambda があらためて確かめる）
+    // サーバーに送る条件。選んだ一覧をそのまま送る（中身が決まった値かどうかは、API があらためて確かめる）
     const f: SingleFilter = { subCategories: choice.subCategories, difficulties: choice.difficulties, order: choice.order };
     setPhase("loading");
     if (!continuing) setRecords([]); // 新しい回：前の回の控えを消す

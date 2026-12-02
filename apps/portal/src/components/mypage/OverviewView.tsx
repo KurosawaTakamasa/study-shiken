@@ -2,7 +2,7 @@
   ================================================================
   OverviewView：入口のマイページの中身（連続学習日数と、試験ごとのカード）（2026-11-29 docs/spec/10-multi-exam.md 9-11）
   ================================================================
-  Lambda getPortalOverview が返したデータ（PortalOverview）を受け取って、表示するだけの部品です。
+  API の操作 getPortalOverview が返したデータ（PortalOverview）を受け取って、表示するだけの部品です。
   データを読む部分（PortalMyPage.tsx）と分けているのは、表示の確かめをしやすくするため（サンプルのデータを渡せば、
   バックエンドがなくても見た目を確かめられる）と、それぞれの役割を読みやすくするためです。
   "use client" を付けていないので、ブラウザ側の部品（PortalMyPage）の中でも、サーバー側でも使えます。
@@ -30,7 +30,7 @@ const NEXT_MAX = 3;
 /**
  * マイページの中身。
  *
- * @param props.overview Lambda getPortalOverview の返り値
+ * @param props.overview API の操作 getPortalOverview の返り値
  */
 export function OverviewView({ overview }: { overview: PortalOverview }) {
   return (
@@ -101,7 +101,7 @@ function NoExams() {
  */
 function ExamOverviewCard({ item }: { item: PortalExamOverview }) {
   const entry = examEntry(item.exam);
-  // 入口の一覧にない試験（Lambda だけ先に足したときなど）は、名前もリンク先も分からないので出さない
+  // 入口の一覧にない試験（API だけ先に足したときなど）は、名前もリンク先も分からないので出さない
   if (!entry) return null;
   const titleId = `exam-${item.exam}-title`;
   const pass = passView(item.exam, item.pass);

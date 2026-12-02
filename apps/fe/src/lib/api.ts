@@ -1,25 +1,40 @@
 /*
   ================================================================
-  画面から呼ぶ API（Lambda で作ったカスタム操作）をまとめたもの
+  画面から呼ぶ API の操作をまとめたもの
   ================================================================
-  amplify/data/resource.ts で定義した getSet・startSession などを、画面から呼ぶための関数です。
+  API の Worker（apps/api。Cloudflare の上で動く）の getSet・startSession などを、画面から呼ぶための関数です。
   ブラウザ側の部品（"use client"）からだけ使います。
 
-  ■ だれとして呼ぶか（authMode）
-    ログインしている人 … userPool（Cognito のログイン情報を付けて呼ぶ）
-    ゲスト            … identityPool（ゲスト用の一時的な権限で呼ぶ）
-    どちらで呼んでも、本当に使ってよいかは Lambda が判断します。
+  ■ 呼び方（Cloudflare 移行の CF-6）
+    どの操作も、共通の部品 callApi（packages/ui/src/api/client.ts）で、このサイトの /api/v1/<操作の名前> に POST します。
+    画面の Worker（src/app/api/[...path]/route.ts）が、それを API の Worker へ取り次ぎます。
+    以前は Amplify の client.queries.〇〇・client.mutations.〇〇 と、モデル（client.models.〇〇）の直接の読み書きを
+    使っていました。操作の名前は以前の AppSync と同じにしてあり、モデルを直接読んでいた所は、
+    同じ形を返す新しい操作（getUserSession・listMyAttempts など）に置きかえました。
+    関数の名前と返す形は以前のままなので、呼ぶ側の画面は変えずに済みます。
 
-  ■ JSON の返り値
-    カスタム操作の返り値は JSON（a.json）にしているので、文字列で届くことがあります。
-    parseJson で、文字列ならオブジェクトに直してから使います。
+  ■ だれとして呼ぶか
+    ログインの印（cookie）は、同じサイトへの通信なので、ブラウザが自動で付けます。
+    以前のように「ログインしているなら userPool、ゲストなら identityPool」と呼び分ける必要はありません。
+    だれが呼んだか・使ってよいかは、API が毎回 cookie から確かめます（CLAUDE.md のルール2）。
+    ほかの人の記録を指定する引数（userId など）は、どの操作にもありません（他人の ID を送る悪用を防ぐため）。
+
+  ■ エラー
+    API が断ったときは、callApi が ApiCallError（status ＝ 状態番号、message ＝ 画面に出してよい日本語の文）を投げます。
+    画面は以前と同じく message をそのまま出します。状態番号は、401＝ログインが必要（ログインが切れた）、
+    403＝使えない（ゲストが解けない回など）、404＝見つからない、409＝提出済みなど、です。
+
+  ■ JSON の値
+    以前の AppSync では、解答（answers）などの JSON の項目を文字列にして送り、文字列で届くこともありました。
+    新しい API は JSON の値のまま受け取り・返すので、文字列にしたり、文字列から直したりする処理は要りません。
 */
 
-import type { SingleOrder } from "../../shared/single-mode";
-import { fetchAuthSession } from "aws-amplify/auth";
-import { generateClient } from "aws-amplify/data";
+import { ApiCallError, callApi } from "@study-shiken/ui/api/client";
+import type { SessionUser } from "@study-shiken/ui/api/auth-client";
 
-import type { Schema } from "../../amplify/data/resource";
+import { getAuthStatusSnapshot, getCurrentSessionUser, subscribeAuthStatus } from "@/lib/use-auth-status";
+
+import type { SingleOrder } from "../../shared/single-mode";
 import type { DailyQuestionResponse } from "../../shared/daily-question";
 import type { ReportCategory, ReportRow, ReportStatus } from "../../shared/feedback";
 import type { ShareCardContent } from "../../shared/share-card";
@@ -36,57 +51,74 @@ import type {
 } from "../../shared/types/question";
 import type { AttemptResult, ExamSetForClient, GuestResult } from "@/types/exam";
 
-/*
-  generateClient ＝ スキーマ（Schema）の型に合わせて、API を呼ぶための道具を作る関数。
-  client.queries.getSet(...) のように、型の付いた形で呼べるようになります。
-*/
-const client = generateClient<Schema>();
-
-type AuthMode = "userPool" | "identityPool";
-
-/** 今ログインしているか（ログイン情報＝ID トークンがあるか） */
-export async function isSignedIn(): Promise<boolean> {
-  try {
-    const session = await fetchAuthSession();
-    return !!session.tokens?.idToken;
-  } catch {
-    return false;
+/**
+ * 今ログインしている人（ゲストなら null）を、ログイン状態のしくみ（use-auth-status.ts）から受け取る。
+ *
+ * ■ 毎回ログインのしくみに問い合わせない理由
+ *   ログインしているかは、ログインのしくみ（/api/auth/get-session）に聞けば分かります。
+ *   ただ、解答画面の読み込み・今日の問題の採点などのたびに聞くと、問い合わせがとても多くなり、
+ *   API の「同じ送り元からの回数の制限」（1分に60回）に当たって、断られることがあります。
+ *   ヘッダーなどが使っているログイン状態のしくみは、ページを開いたときに1回だけ聞き、
+ *   ログイン・ログアウトのたびに聞き直して覚えているので、その答えを使います。
+ *   まだ確かめている途中（"configuring"）なら、答えが出るまで待ちます。
+ *
+ * @returns ログインしている人（id・email・isAdmin）。ゲスト・確かめられなかったときは null
+ */
+async function sessionUser(): Promise<SessionUser | null> {
+  if (getAuthStatusSnapshot() === "configuring") {
+    /*
+      new Promise ＝ 「あとで終わる処理」を自分で作る書き方。resolve を呼ぶと、await している所が先へ進む。
+      subscribeAuthStatus で「状態が変わったら知らせて」と登録し、確かめ終わったら登録を取り消して進む。
+      subscribeAuthStatus は、最初に呼ばれたときに確かめる処理も始める。
+    */
+    await new Promise<void>((resolve) => {
+      const unsubscribe = subscribeAuthStatus(() => {
+        if (getAuthStatusSnapshot() === "configuring") return;
+        unsubscribe();
+        resolve();
+      });
+    });
   }
-}
-
-/** ログインしていれば userPool、していなければ identityPool */
-async function currentAuthMode(): Promise<AuthMode> {
-  return (await isSignedIn()) ? "userPool" : "identityPool";
-}
-
-/** JSON の返り値を、オブジェクトに直す */
-function parseJson<T>(data: unknown): T {
-  return (typeof data === "string" ? JSON.parse(data) : data) as T;
+  return getAuthStatusSnapshot() === "authenticated" ? getCurrentSessionUser() : null;
 }
 
 /**
- * API の結果から、データを取り出す。エラーなら、Lambda が付けたメッセージで例外にする。
- * （Lambda で throw new Error("…") したメッセージが、errors[0].message に入って届く）
+ * 今ログインしているか（解答の保存先や採点の操作を選ぶため。画面の出し分けの補助で、本当の確かめは API が行う）。
+ *
+ * @returns ログインしていれば true
  */
-function unwrap<T>(res: { data?: unknown; errors?: { message: string }[] }): T {
-  if (res.errors && res.errors.length > 0) throw new Error(res.errors[0].message);
-  if (res.data === null || res.data === undefined) throw new Error("サーバーから結果が返りませんでした");
-  return parseJson<T>(res.data);
+export async function isSignedIn(): Promise<boolean> {
+  return (await sessionUser()) !== null;
+}
+
+/**
+ * ゲストに対して API が 401（ログインが必要）を返したら、決まった値を返す。それ以外のエラーはそのまま投げる。
+ *
+ * 以前の fetchMySettings などは、ログインしていなければ API を呼ばずに「まだ何もない」値を返していました。
+ * 新しいしくみでは、だれのログインかを画面で調べずに API に任せるので、
+ * 「ログインしていない」（401）だけを、以前と同じ「まだ何もない」値に直します。
+ *
+ * @param run API を呼ぶ処理
+ * @param guestValue ログインしていなかったときに返す値
+ * @returns API の結果か guestValue
+ */
+async function orIfGuest<T>(run: () => Promise<T>, guestValue: T): Promise<T> {
+  try {
+    return await run();
+  } catch (e) {
+    if (e instanceof ApiCallError && e.status === 401) return guestValue;
+    throw e;
+  }
 }
 
 /** セットの問題本文を受け取る（正解・解説は含まない） */
 export async function fetchSet(setId: string): Promise<ExamSetForClient> {
-  const res = await client.queries.getSet({ setId }, { authMode: await currentAuthMode() });
-  return unwrap<ExamSetForClient>(res);
+  return callApi<ExamSetForClient>("getSet", { setId });
 }
 
-/** ゲストの採点（無料セットのみ） */
+/** ゲストの採点（ゲストが解ける回のみ。どの回が解けるかは API が決める） */
 export async function submitGuest(setId: string, answers: (Choice | null)[], durationSec: number): Promise<GuestResult> {
-  const res = await client.mutations.submitGuestAttempt(
-    { setId, answers: JSON.stringify(answers), durationSec },
-    { authMode: await currentAuthMode() },
-  );
-  return unwrap<GuestResult>(res);
+  return callApi<GuestResult>("submitGuestAttempt", { setId, answers, durationSec });
 }
 
 /** createShareCard の返り値（M12） */
@@ -105,11 +137,10 @@ export type CreatedShareCard = {
  * @param source { attemptId } か { token } のどちらか
  */
 export async function createShareCard(source: { attemptId: string } | { token: string }): Promise<CreatedShareCard> {
-  const res = await client.mutations.createShareCard(source, { authMode: await currentAuthMode() });
-  return unwrap<CreatedShareCard>(res);
+  return callApi<CreatedShareCard>("createShareCard", source);
 }
 
-/** startSession の返り値 */
+/** startSession の返り値（API はほかの項目も返すが、画面が使うのはこれだけ） */
 export type StartedSession = {
   sessionId: string;
   setId: string;
@@ -122,8 +153,7 @@ export type StartedSession = {
 
 /** ログインユーザーの解答セッションを始める（終了時刻はサーバーが決める） */
 export async function startUserSession(setId: string, minutes: number | null): Promise<StartedSession> {
-  const res = await client.mutations.startSession({ setId, minutes }, { authMode: "userPool" });
-  return unwrap<StartedSession>(res);
+  return callApi<StartedSession>("startSession", { setId, minutes });
 }
 
 /** 解答中のセッション（サーバーに保存されているもの） */
@@ -140,31 +170,16 @@ export type ServerSession = {
 
 /**
  * 本人の解答セッションを読む。なければ null。
- * ExamSession は「本人だけが読める」認可ルールなので、他人のセッションIDを指定しても読めない。
+ * API は、ログインの印の本人のセッションだけを探すので、他人のセッションIDを指定しても読めません
+ * （そのときも「ない」と同じ null が返る）。
  */
 export async function getUserSession(sessionId: string): Promise<ServerSession | null> {
-  const res = await client.models.ExamSession.get({ id: sessionId }, { authMode: "userPool" });
-  const s = res.data;
-  if (!s) return null;
-  return {
-    id: s.id,
-    setId: s.setId,
-    startedAt: s.startedAt,
-    deadline: s.deadline ?? null,
-    answers: parseJson<(Choice | null)[]>(s.answers),
-    flags: parseJson<boolean[]>(s.flags),
-    current: s.current ?? 0,
-    status: s.status === "submitted" ? "submitted" : "in_progress",
-  };
+  return callApi<ServerSession | null>("getUserSession", { sessionId });
 }
 
 /** このセットで解答中の、本人のセッションを探す（開始画面の「続きから再開」に使う）。なければ null */
 export async function findInProgressSession(setId: string): Promise<{ id: string } | null> {
-  const res = await client.models.ExamSession.list({
-    filter: { setId: { eq: setId }, status: { eq: "in_progress" } },
-    authMode: "userPool",
-  });
-  return res.data[0] ? { id: res.data[0].id } : null;
+  return callApi<{ id: string } | null>("findInProgressSession", { setId });
 }
 
 /** 途中保存 */
@@ -174,11 +189,7 @@ export async function saveUserSession(
   flags: boolean[],
   current: number,
 ): Promise<void> {
-  const res = await client.mutations.saveSession(
-    { sessionId, answers: JSON.stringify(answers), flags: JSON.stringify(flags), current },
-    { authMode: "userPool" },
-  );
-  unwrap(res);
+  await callApi("saveSession", { sessionId, answers, flags, current });
 }
 
 /** 提出して採点を受ける */
@@ -187,11 +198,7 @@ export async function submitUserAttempt(
   answers: (Choice | null)[],
   flags: boolean[],
 ): Promise<AttemptResult> {
-  const res = await client.mutations.submitAttempt(
-    { sessionId, answers: JSON.stringify(answers), flags: JSON.stringify(flags) },
-    { authMode: "userPool" },
-  );
-  return unwrap<AttemptResult>(res);
+  return callApi<AttemptResult>("submitAttempt", { sessionId, answers, flags });
 }
 
 // ---------------------------------------------------------------
@@ -209,23 +216,10 @@ export type MyAttempt = {
 
 /**
  * 本人の受験の記録をすべて読む（ログインユーザーのみ）。
- * Attempt は「本人だけが読める」認可ルールなので、ほかの人の記録は返りません。
- * 1回で返る件数には上限があるので、続き（nextToken）がなくなるまでくり返します。
+ * API は、ログインの印の本人の記録だけを返すので、ほかの人の記録は返りません。
  */
 export async function listMyAttempts(): Promise<MyAttempt[]> {
-  const all: MyAttempt[] = [];
-  let nextToken: string | null | undefined;
-  do {
-    const res = await client.models.Attempt.list({
-      authMode: "userPool",
-      selectionSet: ["setId", "correctCount", "total", "score", "submittedAt"],
-      limit: 1000,
-      nextToken,
-    });
-    for (const a of res.data) all.push({ ...a, score: a.score ?? null });
-    nextToken = res.nextToken;
-  } while (nextToken);
-  return all;
+  return callApi<MyAttempt[]>("listMyAttempts");
 }
 
 // ---------------------------------------------------------------
@@ -236,8 +230,7 @@ export async function listMyAttempts(): Promise<MyAttempt[]> {
  * 1問ずつモードの絞り込みの条件（null は「すべて」）と、出し方（2026-11-29。shared/single-mode.ts の SINGLE_ORDERS）。
  *
  * 2026-12-01 の UI の見直しで、細かい分野・難易度を「いくつでも」選べるようにしたので、条件は一覧（配列）で送ります。
- * Lambda には1つの値の引数（category・subCategory・difficulty）も残っていますが、この画面では使いません。
- * 空の一覧（何も選んでいない）は、Lambda が断ります。画面でも、何も選んでいないときは開始できないようにしています。
+ * 空の一覧（何も選んでいない）は、API が断ります。画面でも、何も選んでいないときは開始できないようにしています。
  */
 export type SingleFilter = {
   subCategories: SubCategory[] | null;
@@ -245,7 +238,7 @@ export type SingleFilter = {
   order: SingleOrder;
 };
 
-/** Lambda getQuestions の返り値 */
+/** getQuestions の返り値 */
 export type SingleQuestions = {
   total: number;
   counts: { unanswered: number; wrong: number; correct: number };
@@ -256,20 +249,18 @@ export type SingleQuestions = {
 
 /** 1問ずつモードの問題を受け取る（正解・解説は含まない） */
 export async function fetchSingleQuestions(filter: SingleFilter): Promise<SingleQuestions> {
-  const res = await client.queries.getQuestions(filter, { authMode: "userPool" });
-  return unwrap<SingleQuestions>(res);
+  return callApi<SingleQuestions>("getQuestions", filter);
 }
 
-/** Lambda getRetryQuestions の返り値 */
+/** getRetryQuestions の返り値 */
 export type RetryQuestions = { total: number; questions: QuestionBody[] };
 
 /** 解き直しの問題（まちがえたまま克服していない問題）を受け取る */
 export async function fetchRetryQuestions(): Promise<RetryQuestions> {
-  const res = await client.queries.getRetryQuestions({ authMode: "userPool" });
-  return unwrap<RetryQuestions>(res);
+  return callApi<RetryQuestions>("getRetryQuestions");
 }
 
-/** Lambda submitSingle の返り値（採点のあとにだけ、正解・解説が届く） */
+/** submitSingle の返り値（採点のあとにだけ、正解・解説が届く） */
 export type SingleResult = {
   questionId: string;
   correct: boolean;
@@ -281,8 +272,7 @@ export type SingleResult = {
 
 /** 1問ずつモード・解き直しの採点 */
 export async function submitSingleAnswer(questionId: string, chosen: Choice): Promise<SingleResult> {
-  const res = await client.mutations.submitSingle({ questionId, chosen }, { authMode: "userPool" });
-  return unwrap<SingleResult>(res);
+  return callApi<SingleResult>("submitSingle", { questionId, chosen });
 }
 
 // ---------------------------------------------------------------
@@ -291,8 +281,7 @@ export async function submitSingleAnswer(questionId: string, chosen: Choice): Pr
 
 /** 今日のおすすめ問題の本文を受け取る（ゲストも呼べる。正解・解説は含まない） */
 export async function fetchDailyQuestion(): Promise<DailyQuestionResponse> {
-  const res = await client.queries.getDailyQuestion({ authMode: await currentAuthMode() });
-  return unwrap<DailyQuestionResponse>(res);
+  return callApi<DailyQuestionResponse>("getDailyQuestion");
 }
 
 /**
@@ -302,8 +291,7 @@ export async function fetchDailyQuestion(): Promise<DailyQuestionResponse> {
  */
 export async function submitDailyAnswer(questionId: string, chosen: Choice): Promise<SingleResult> {
   if (await isSignedIn()) return submitSingleAnswer(questionId, chosen);
-  const res = await client.mutations.submitDailyQuestion({ questionId, chosen }, { authMode: "identityPool" });
-  return unwrap<SingleResult>(res);
+  return callApi<SingleResult>("submitDailyQuestion", { questionId, chosen });
 }
 
 // ---------------------------------------------------------------
@@ -311,53 +299,35 @@ export async function submitDailyAnswer(questionId: string, chosen: Choice): Pro
 // ---------------------------------------------------------------
 
 /**
- * 過去の受験の見直し（解答・正解・解説）。本人の受験だけ。見せられないとき（見つからないなど）は、Lambda のメッセージで例外になる。
+ * 過去の受験の見直し（解答・正解・解説）。本人の受験だけ。見せられないとき（見つからないなど）は、API の文言で例外になる。
  *
  * @param attemptId 受験ID
  */
 export async function fetchReview(attemptId: string): Promise<ReviewResponse> {
-  const res = await client.queries.getReview({ attemptId }, { authMode: "userPool" });
-  return unwrap<ReviewResponse>(res);
+  return callApi<ReviewResponse>("getReview", { attemptId });
 }
 
 /** マイページの成績（受験の履歴・得点の推移・苦手分野・間違えた問題） */
 export async function fetchMyStats(): Promise<MyStats> {
-  const res = await client.queries.getMyStats({ authMode: "userPool" });
-  return unwrap<MyStats>(res);
+  return callApi<MyStats>("getMyStats");
 }
 
 /**
  * 本人の設定（受験日・文字の大きさ）を読む。まだ設定していない項目は null。
- * UserSettings は「本人だけが読める」認可ルールで、id は本人の sub です。
+ * だれの設定かは、API がログインの印で決めます。ログインしていなければ、両方 null を返します（以前と同じ）。
  */
 export async function fetchMySettings(): Promise<MySettings> {
-  const session = await fetchAuthSession();
-  const sub = session.tokens?.idToken?.payload.sub;
-  if (!sub) return { examDate: null, fontScale: null };
-  const res = await client.models.UserSettings.get({ id: sub }, { authMode: "userPool" });
-  return { examDate: res.data?.examDate ?? null, fontScale: res.data?.fontScale ?? null };
+  return orIfGuest(() => callApi<MySettings>("getMySettings"), { examDate: null, fontScale: null });
 }
 
 /**
  * 本人の連続学習日数を読む（M11）。
- * UserStats の認可ルールは「本人だけ読める」（amplify/data/resource.ts）なので、
- * 画面から直接読んでも、ほかの人の記録は読めません。書くのは解答を保存する Lambda だけです。
+ * だれの記録かは、API がログインの印で決めます（画面から ID は送らない）。書くのは解答を保存する操作だけです。
  *
- * @returns 保存されている値。まだ1問も解いていなければ null
+ * @returns 保存されている値。まだ1問も解いていない・ログインしていなければ null
  */
 export async function fetchMyStreak(): Promise<StreakState | null> {
-  const session = await fetchAuthSession();
-  const sub = session.tokens?.idToken?.payload.sub;
-  if (!sub) return null;
-  const res = await client.models.UserStats.get({ id: sub }, { authMode: "userPool" });
-  const d = res.data;
-  // UserStats はあっても（誤り報告だけした人など）、まだ解いたことがなければ lastStudyDate がない
-  if (!d?.lastStudyDate) return null;
-  return {
-    currentStreak: d.currentStreak ?? 0,
-    longestStreak: d.longestStreak ?? 0,
-    lastStudyDate: d.lastStudyDate,
-  };
+  return orIfGuest(() => callApi<StreakState | null>("getMyStreak"), null);
 }
 
 /**
@@ -367,8 +337,7 @@ export async function fetchMyStreak(): Promise<StreakState | null> {
  * @returns 保存したあとの設定
  */
 export async function saveExamDate(examDate: string | null): Promise<MySettings> {
-  const res = await client.mutations.updateMySettings({ examDate }, { authMode: "userPool" });
-  return unwrap<MySettings>(res);
+  return callApi<MySettings>("updateMySettings", { examDate });
 }
 
 /**
@@ -379,15 +348,14 @@ export async function saveExamDate(examDate: string | null): Promise<MySettings>
  * @returns 保存したあとの設定（受験日の今の値も入っている）
  */
 export async function saveFontScaleSetting(scale: number | null): Promise<MySettings> {
-  const res = await client.mutations.updateFontScale({ fontScale: scale }, { authMode: "userPool" });
-  return unwrap<MySettings>(res);
+  return callApi<MySettings>("updateFontScale", { fontScale: scale });
 }
 
 // ---------------------------------------------------------------
 // 学習日記（M15。docs/spec/03-features.md 11章）
 // ---------------------------------------------------------------
 /*
-  日記はログインした人の本人の分だけを扱います。だれの日記かは Lambda がログイン情報（sub）だけで決めるので、
+  日記はログインした人の本人の分だけを扱います。だれの日記かは API がログインの印だけで決めるので、
   ここから userId は送りません（送れる形にすると、他人の ID を送る悪用ができてしまうため）。
   入力の検査（時間・気分・メモの範囲）は、呼ぶ前に画面で shared/study-diary.ts の parseDiaryInput を通しますが、
   サーバー（saveStudyDiary）でも同じ関数で必ず確かめます。
@@ -400,8 +368,7 @@ export async function saveFontScaleSetting(scale: number | null): Promise<MySett
  * @returns { month, entries（書いた日の日記）, daily（問題を解いた日ごとの数） }
  */
 export async function fetchStudyDiary(month: string): Promise<StudyDiaryMonth> {
-  const res = await client.queries.getMyStudyDiary({ month }, { authMode: "userPool" });
-  return unwrap<StudyDiaryMonth>(res);
+  return callApi<StudyDiaryMonth>("getMyStudyDiary", { month });
 }
 
 /** saveStudyDiary に渡す値。時間・気分・メモは、空でもいつも全部送る（その日の日記を丸ごと置き換えるため） */
@@ -417,17 +384,24 @@ export type StudyDiaryInput = {
 };
 
 /**
- * 本人のその日の日記を保存する。時間・気分・メモが全部空なら、その日の日記を消す。
- * unwrap を使わないのは、消したときにサーバーが null を返す（エラーではない）ためです。
+ * サーバーの不具合（状態番号 500 番台）や通信の失敗（状態番号 0）か。
+ * このときの文言は「サーバーで問題が起きました」「通信できませんでした」のような決まった文で、
+ * 画面ごとに用意した、より具体的な案内の文に置きかえたいので、見分けます。
+ *
+ * @param e 受け取ったエラー
+ */
+function isServerOrNetworkError(e: unknown): boolean {
+  return !(e instanceof ApiCallError) || e.status === 0 || e.status >= 500;
+}
+
+/**
+ * 本人のその日の日記を保存する。時間・気分・メモが全部空なら、その日の日記を消す（そのときサーバーは null を返す）。
  *
  * 失敗したときの例外のメッセージは、画面の「保存できませんでした。」のあとにそのまま続けられる文にします。
  * 失敗の理由で、伝える文を2つに分けます。
- *   - サーバー（Lambda）が日本語の理由を返したとき（例：「日記を書けるのは、365日前までです」）… その文をそのまま。
+ *   - API が理由を返して断ったとき（状態番号 400 番台。例：「日記を書けるのは、365日前までです」）… その文をそのまま。
  *     日付が変わって書けない日になったときなどに、「通信」のせいだと勘ちがいさせないため
- *   - それ以外（通信が切れた・返事が来ない・AppSync の英語のエラー "Network error" "Unauthorized" など）
- *     … 「通信の状態を確かめて、もう一度お試しください。」。
- *     Amplify の client は、通信のエラーを例外にせず、英語の文の errors にして返すことがあるので、
- *     「日本語かどうか」で分けます（deleteMyAccount と同じ考え方。英語の文は画面に出しても伝わらないため）
+ *   - それ以外（通信が切れた・サーバーの不具合）… 「通信の状態を確かめて、もう一度お試しください。」
  *
  * @param input 保存する値（parseDiaryInput で確かめたもの）
  * @returns 保存したあとの日記。消したときは null
@@ -435,24 +409,18 @@ export type StudyDiaryInput = {
  */
 export async function saveStudyDiary(input: StudyDiaryInput): Promise<DiaryEntry | null> {
   const networkMessage = "通信の状態を確かめて、もう一度お試しください。";
-  let res: Awaited<ReturnType<typeof client.mutations.saveStudyDiary>>;
   try {
-    res = await client.mutations.saveStudyDiary(
-      { date: input.date, minutes: input.minutes, mood: input.mood, memo: input.memo },
-      { authMode: "userPool" },
-    );
-  } catch {
-    // 返事が来ないまま例外になったとき（通信のエラーなど）
-    throw new Error(networkMessage);
+    return await callApi<DiaryEntry | null>("saveStudyDiary", {
+      date: input.date,
+      minutes: input.minutes,
+      mood: input.mood,
+      memo: input.memo,
+    });
+  } catch (e) {
+    if (isServerOrNetworkError(e)) throw new Error(networkMessage);
+    // 文の終わりの「。」を1つにそろえる（API の文に「。」があってもなくても、同じ見た目にする）
+    throw new Error(`${(e as Error).message.replace(/。$/, "")}。`);
   }
-  if (res.errors && res.errors.length > 0) {
-    const message = res.errors[0].message;
-    // 日本語の文字（ひらがな・カタカナ・漢字）を含むなら、Lambda が付けた日本語の理由
-    const isJapanese = /[\u3040-\u30ff\u4e00-\u9fff]/.test(message);
-    throw new Error(isJapanese ? `${message.replace(/。$/, "")}。` : networkMessage);
-  }
-  if (res.data === null || res.data === undefined) return null;
-  return parseJson<DiaryEntry>(res.data);
 }
 
 // ---------------------------------------------------------------
@@ -462,43 +430,31 @@ export async function saveStudyDiary(input: StudyDiaryInput): Promise<DiaryEntry
 /**
  * 退会する（本人のアカウントと、本人のデータをすべて消す）。ログインユーザーのみ。
  *
- * 実際に消すのはサーバー（Lambda deleteAccount）です。次の順に進みます（docs/spec/05-operations.md 5章）。
- *   1) 本人の受験の記録・設定などを、データベースから消す
- *   2) 最後に、Cognito（ログインのしくみ）のユーザーを消す
- * 「だれのデータを消すか」は、引数で受け取らず、サーバーがログイン情報（userPool のトークン）から決めます。
+ * 実際に消すのはサーバー（API の deleteAccount）です（docs/spec/05-operations.md 5章）。
+ * 本人の記録と、ログインのしくみの利用者を、1回のまとまり（D1 の batch）で消します。
+ * どれかが失敗したら全部が取り消されるので、途中まで消えた状態にはなりません。もう一度押せば、はじめからやり直せます。
+ * 「だれのデータを消すか」は、引数で受け取らず、サーバーがログインの印から決めます。
  * 引数で ID を受け取ると、他人の ID を送って、その人のデータを消す悪用ができてしまうためです。
  *
- * 途中で失敗したときは、例外になります。そのメッセージは、画面にそのまま出せる「1つの文」です
+ * 失敗したときは、例外になります。そのメッセージは、画面にそのまま出せる「1つの文」です
  * （何が起きたかと、もう一度押すとどうなるかを、この文だけで伝える。画面側では文を足さない）。
- * サーバーは「もう一度実行すれば、残りが消える」作りなので、画面ではもう一度試せるようにします。
  */
 export async function deleteMyAccount(): Promise<void> {
   /*
-    Lambda 以外で失敗したとき（通信が切れた、ログインの期限が切れた、など）に出す文。
-    この場合はサーバーで何が消えたか分からないので、Lambda の文と同じく「もう一度押せば続きから進む」ことを伝えます。
+    通信が切れた・サーバーの不具合などで失敗したときに出す文。
+    「もう一度押せばよい」ことを伝えます。
   */
   const fallback =
-    "退会の処理を最後まで終えられませんでした。時間をおいて、もう一度「退会する」を押すと、続きから進みます。";
-
-  let message: string;
+    "退会の処理を終えられませんでした。時間をおいて、もう一度「退会する」を押すと、はじめからやり直せます。";
   try {
-    const res = await client.mutations.deleteAccount({ authMode: "userPool" });
-    if (!res.errors || res.errors.length === 0) return; // 成功
-    message = res.errors[0].message;
-  } catch {
-    // 通信のエラーなど、サーバーから返事が来なかったとき
-    throw new Error(fallback);
+    await callApi("deleteAccount");
+  } catch (e) {
+    /*
+      API が理由を返して断ったとき（ログインが切れた 401 など）は、その日本語の文をそのまま出します。
+      それ以外は上の fallback にします（「サーバーで問題が起きました」より、次にどうすればよいかが分かる文のため）。
+    */
+    throw new Error(isServerOrNetworkError(e) ? fallback : (e as Error).message);
   }
-
-  /*
-    Lambda（deleteAccount）が失敗したときは、画面向けのやさしい日本語の文を1つだけ返す作りです。それをそのまま出します。
-    ただし AppSync（Lambda の手前の受付）が返すエラー（"Unauthorized" や、時間切れの "Lambda:Unhandled" など）は
-    英語なので、日本語の文字（ひらがな・カタカナ・漢字）を含まないものは、上の fallback に置き換えます。
-    英語の文を出したり、日本語の文に括弧で添えたりすると、同じことを二度言うことになり、かえって分かりにくいためです
-    （元の英語の文は、サーバーのログ（CloudWatch）で確かめられます）。
-  */
-  const isJapanese = /[\u3040-\u30ff\u4e00-\u9fff]/.test(message);
-  throw new Error(isJapanese ? message : fallback);
 }
 
 // ---------------------------------------------------------------
@@ -507,16 +463,15 @@ export async function deleteMyAccount(): Promise<void> {
 
 /**
  * 問題の誤りを報告する（ログインユーザーのみ）。
- * ログインしているか・回数の制限（1分に1件、1日10件）・文字数は、サーバー（Lambda createReport）が確かめます。
- * 断られたときは、Lambda のメッセージ（画面にそのまま出せる文）で例外になります。
+ * ログインしているか・回数の制限（1分に1件、1日10件）・文字数は、サーバー（createReport）が確かめます。
+ * 断られたときは、API の文言（画面にそのまま出せる文）で例外になります。
  *
  * @param questionId 問題ID
  * @param category 報告の種類（shared/feedback.ts の REPORT_CATEGORIES）
  * @param comment コメント（500文字まで。空でもよい。「その他」のときは必要）
  */
 export async function sendReport(questionId: string, category: ReportCategory, comment: string): Promise<void> {
-  const res = await client.mutations.createReport({ questionId, category, comment }, { authMode: "userPool" });
-  unwrap<{ id: string }>(res);
+  await callApi<{ id: string }>("createReport", { questionId, category, comment });
 }
 
 /**
@@ -526,91 +481,47 @@ export async function sendReport(questionId: string, category: ReportCategory, c
  * @param score 星の数（1〜5）
  */
 export async function sendRating(questionId: string, score: number): Promise<void> {
-  const res = await client.mutations.rateQuestion({ questionId, score }, { authMode: "userPool" });
-  unwrap<{ score: number }>(res);
+  await callApi<{ score: number }>("rateQuestion", { questionId, score });
 }
 
 /**
  * 本人がつけた評価を、問題ID → 星の数 の形で読む（前につけた星を表示するため）。
- * Rating は「本人だけが読める」認可ルールです。userId の索引（GSI）で、本人の分だけを検索します
- * （listRatingByUserId は、data/resource.ts の secondaryIndexes から Amplify が自動で作った API）。
+ * API は、ログインの印の本人の評価だけを返します。ログインしていなければ {} を返します（以前と同じ）。
  */
 export async function fetchMyRatings(): Promise<Record<string, number>> {
-  const session = await fetchAuthSession();
-  const sub = session.tokens?.idToken?.payload.sub;
-  if (typeof sub !== "string") return {};
-  const scores: Record<string, number> = {};
-  let nextToken: string | null | undefined;
-  do {
-    const res = await client.models.Rating.listRatingByUserId({ userId: sub }, { authMode: "userPool", nextToken });
-    for (const r of res.data) scores[r.questionId] = r.score;
-    nextToken = res.nextToken;
-  } while (nextToken);
-  return scores;
+  return orIfGuest(() => callApi<Record<string, number>>("listMyRatings"), {});
 }
 
 // ---------------------------------------------------------------
-// 管理画面（M10。admin グループの人だけが使える）
+// 管理画面（M10。管理者だけが使える）
 // ---------------------------------------------------------------
 
 /**
- * 今ログインしている人が admin グループに入っているか（画面の出し分けのためだけ）。
- * ID トークンの "cognito:groups" に、入っているグループの名前が入っています。
- * 本当に読める・変えられるかは、AppSync の認可ルール（allow.group("admin")）が決めるので、
+ * 今ログインしている人が管理者か（画面の出し分けのためだけ）。
+ * ログインのしくみが返す利用者の情報（role が "admin"。use-auth-status.ts が覚えているもの）で決めます。
+ * 本当に読める・変えられるかは、API の操作（listReports など）が毎回確かめるので、
  * ここを書き換えられても、管理者でない人が報告を読んだり変えたりすることはできません。
  */
 export async function isAdmin(): Promise<boolean> {
-  try {
-    const session = await fetchAuthSession();
-    const groups = session.tokens?.idToken?.payload["cognito:groups"];
-    return Array.isArray(groups) && groups.includes("admin");
-  } catch {
-    return false;
-  }
+  return (await sessionUser())?.isAdmin ?? false;
 }
 
-/** すべての誤り報告を読む（admin のみ。続きがあるあいだ、くり返し読む） */
+/** すべての誤り報告を読む（管理者のみ。新しい順） */
 export async function fetchAllReports(): Promise<ReportRow[]> {
-  const rows: ReportRow[] = [];
-  let nextToken: string | null | undefined;
-  do {
-    const res = await client.models.Report.list({ authMode: "userPool", nextToken, limit: 1000 });
-    if (res.errors?.length) throw new Error(res.errors[0].message);
-    for (const r of res.data) {
-      rows.push({
-        id: r.id,
-        questionId: r.questionId,
-        category: (r.category ?? "other") as ReportCategory,
-        comment: r.comment ?? "",
-        status: (r.status ?? "open") as ReportStatus,
-        createdAt: r.createdAt,
-      });
-    }
-    nextToken = res.nextToken;
-  } while (nextToken);
-  return rows;
+  return callApi<ReportRow[]>("listReports");
 }
 
 /**
- * 誤り報告の状態を変える（admin のみ。AppSync の認可ルールで、admin 以外は断られる）。
+ * 誤り報告の状態を変える（管理者のみ。管理者でなければ API が断る）。
  *
  * @param id 報告ID
  * @param status 新しい状態
  */
 export async function updateReportStatus(id: string, status: ReportStatus): Promise<void> {
-  const res = await client.models.Report.update({ id, status }, { authMode: "userPool" });
-  if (res.errors?.length) throw new Error(res.errors[0].message);
+  await callApi("updateReportStatus", { id, status });
 }
 
-/** すべての評価を読む（admin のみ。問題ごとの平均を出すため） */
+/** すべての評価を読む（管理者のみ。問題ごとの平均を出すため） */
 export async function fetchAllRatings(): Promise<{ questionId: string; score: number }[]> {
-  const rows: { questionId: string; score: number }[] = [];
-  let nextToken: string | null | undefined;
-  do {
-    const res = await client.models.Rating.list({ authMode: "userPool", nextToken, limit: 1000 });
-    if (res.errors?.length) throw new Error(res.errors[0].message);
-    for (const r of res.data) rows.push({ questionId: r.questionId, score: r.score });
-    nextToken = res.nextToken;
-  } while (nextToken);
-  return rows;
+  return callApi<{ questionId: string; score: number }[]>("listRatings");
 }

@@ -66,7 +66,7 @@ export function ShareResult({ attemptId, shareToken }: { attemptId?: string; sha
       setText(defaultShareText(created.card));
       setState({ kind: "ready", shareId: created.shareId, card: created.card });
     } catch (e) {
-      // Lambda が throw したメッセージ（例：シェアできる時間を過ぎました）が届く
+      // API が返したエラーの文言（例：シェアできる時間を過ぎました）が届く
       setState({ kind: "error", message: e instanceof Error ? e.message : "カードを作れませんでした" });
     }
   };

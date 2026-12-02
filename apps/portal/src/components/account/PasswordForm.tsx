@@ -3,10 +3,16 @@
   ================================================================
   PasswordForm：パスワードの変更（入口の /mypage/account。2026-11-29 docs/spec/10-multi-exam.md 9-11）
   ================================================================
-  今のパスワードと、新しいパスワード（2回）を入力して、Amplify v6 の updatePassword で変えます。
-  updatePassword は、ログイン中の人のトークンを使って Cognito の ChangePassword を呼ぶ関数です。
-  Cognito が「今のパスワードが合っているか」「新しいパスワードが決まりを満たすか」を確かめるので、
+  今のパスワードと、新しいパスワード（2回）を入力して、共通の部品 changePassword（packages/ui/src/api/auth-client.ts）で変えます。
+  changePassword は、このサイトの /api/auth/change-password を呼び、API の Worker のログインのしくみ（Better Auth）が、
+  ログインの印（cookie）の人のパスワードを変えます（Cloudflare 移行の CF-6。以前は Amplify の updatePassword で Cognito を呼んでいた）。
+  API が「今のパスワードが合っているか」「新しいパスワードが決まりを満たすか」を確かめるので、
   この画面のチェックは「送る前に分かるまちがいを早めに知らせる」ためだけのものです。
+
+  ■ ほかの端末のログインは切れる
+    changePassword は、変えたあと、ほかの端末（スマホなど）のログインを切ります（revokeOtherSessions）。
+    パスワードを知られたかもしれないと思って変えた人が、知らない端末のログインを残さないためです。
+    いま使っているこの端末のログインは、そのまま続きます。
 
   ■ セキュリティ（パスワードを画面・ログ・URL に出さない）
     - 入力欄は type="password"（入力した文字を「●」で隠す）。表示に切り替えるボタンは置きません。
@@ -20,7 +26,7 @@
       アカウント（メールアドレス）を伝えるため、見えない username の欄も置きます（Chrome の公式の勧め）。
 */
 
-import { updatePassword } from "aws-amplify/auth";
+import { changePassword } from "@study-shiken/ui/api/auth-client";
 import { useRef, useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/Button";
@@ -33,7 +39,7 @@ import { FieldLabel, INPUT_CLASS } from "./fields";
  * パスワードの変更の欄。
  *
  * @param props.email 今のメールアドレス（パスワード管理ソフトに「どのアカウントか」を伝える、見えない欄に入れる）
- * @param props.policy パスワードの決まり（amplify_outputs.json の auth.password_policy）
+ * @param props.policy パスワードの決まり（src/lib/account-settings.ts の PASSWORD_POLICY）
  * @returns 入力欄と「パスワードを変える」ボタン
  */
 export function PasswordForm({ email, policy }: { email: string; policy: PasswordPolicy }) {
@@ -48,7 +54,7 @@ export function PasswordForm({ email, policy }: { email: string; policy: Passwor
 
   /**
    * 「パスワードを変える」を押したときの処理。
-   * 送る前に、空欄・決まり・2回の入力の一致を確かめ、それから updatePassword を呼びます。
+   * 送る前に、空欄・決まり・2回の入力の一致を確かめ、それから changePassword を呼びます。
    *
    * @param e フォームの送信のできごと（ページの再読み込みを止めるために使う）
    */
@@ -66,7 +72,7 @@ export function PasswordForm({ email, policy }: { email: string; policy: Passwor
     setSaving(true);
     setError("");
     try {
-      await updatePassword({ oldPassword: current, newPassword: next });
+      await changePassword(current, next);
       // 変え終わったら、入力欄を空に戻す（パスワードを画面の中に残しておかないため）
       setCurrent("");
       setNext("");

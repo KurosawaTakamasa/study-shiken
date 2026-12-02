@@ -18,4 +18,10 @@ describe("safeNext", () => {
       expect(safeNext(v)).toBe("/mypage");
     }
   });
+
+  it("タブ・改行などの制御文字が入った値も、/mypage にする（ブラウザが取り除くと \"//evil.example\" になるため）", () => {
+    for (const v of ["/\t/evil.example", "/\n/evil.example", "/\r/evil.example", "/mypage\u0000"]) {
+      expect(safeNext(v)).toBe("/mypage");
+    }
+  });
 });

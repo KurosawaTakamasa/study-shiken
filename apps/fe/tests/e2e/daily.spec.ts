@@ -4,7 +4,7 @@
     2. ゲスト・スマホ幅（375px）：解いたあとも横にはみ出さない
     3. ログインした人（記録なし）：日替わりの案内が出る。解くと、開き直したときとトップのカードに「今日は解きました」
 
-  ログインを使うテストは sandbox の Cognito に利用者を作るので、公開された画面（E2E_BASE_URL）には当てません。
+  ログインを使うテストは手元の API（cf dev）の D1 に利用者を作るので、公開された画面（E2E_BASE_URL）には当てません。
   （1・2 はゲストだけなので、公開された画面にも当てられます）
 */
 import fs from "node:fs";
@@ -14,7 +14,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { dailyPool, dailyPoolSetIds, pickPoolQuestion } from "../../shared/daily-question";
 import { jstDate } from "../../shared/date";
-import { clearAnswerHistory, ensureTestUser, type TestUser } from "../integration/test-users";
+import { clearUserRows, ensureTestUser, login as signInAs, type TestUser } from "./helpers/local-api";
 
 /** 範囲（模擬試験 第1〜3回）の今日の問題（サーバーと同じ関数で求める） */
 function todaysPoolQuestion(): string {
@@ -68,23 +68,21 @@ test.describe("スマホ幅（375px）", () => {
   });
 });
 
-test.describe("ログインした人（sandbox）", () => {
-  // 公開された画面には当てない（sandbox の Cognito の利用者でログインするため）
-  test.skip(!!process.env.E2E_BASE_URL, "ログインを使うテストは sandbox だけで行う");
+test.describe("ログインした人（手元の API）", () => {
+  // 公開された画面には当てない（手元の API の利用者でログインするため）
+  test.skip(!!process.env.E2E_BASE_URL, "ログインを使うテストは手元の API だけで行う");
 
   let member: TestUser;
 
   test.beforeAll(async () => {
     member = await ensureTestUser("e2e-daily");
-    await clearAnswerHistory(member.sub); // 記録のない人にする（毎回同じ状態から始める）
+    await clearUserRows(member, ["AnswerHistory"]); // 記録のない人にする（毎回同じ状態から始める）
   });
 
   /** ログイン画面から、指定した利用者でログインし、戻り先に移動するまで待つ（modes.spec.ts と同じ） */
   async function login(page: Page, next: string) {
-    await page.goto(`/login?next=${next}`);
-    await page.getByLabel("Eメール").or(page.getByLabel("メールアドレス")).first().fill(member.email);
-    await page.getByLabel("パスワード", { exact: true }).fill(member.password);
-    await page.getByRole("button", { name: "サインイン" }).first().click();
+    // 共通のログイン画面（AuthScreen）から入力して、ログインが終わるまで待つ（tests/e2e/helpers/local-api.ts）
+    await signInAs(page, member, next);
     await expect(page).toHaveURL(new RegExp(next));
     await expect(page.getByRole("button", { name: "ログアウト" })).toBeVisible();
   }

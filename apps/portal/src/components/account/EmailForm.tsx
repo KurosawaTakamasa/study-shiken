@@ -3,19 +3,22 @@
   ================================================================
   EmailForm：登録メールアドレスの変更（入口の /mypage/account。2026-11-29 docs/spec/10-multi-exam.md 9-11）
   ================================================================
-  次の2段階で変えます。
+  次の2段階で変えます（Cloudflare 移行の CF-6 から。共通の部品 packages/ui/src/api/auth-client.ts の関数を使う）。
 
-    1) 新しいアドレスを入力 → Amplify v6 の updateUserAttributes で Cognito に送る
-       → Cognito が、新しいアドレスに6けたの確認コードをメールで送る
-    2) 届いた確認コードを入力 → confirmUserAttribute で Cognito に送る → ここで初めてアドレスが変わる
+    1) 新しいアドレスを入力 → requestEmailChange（このサイトの /api/auth/email-otp/request-email-change）
+       → API のログインのしくみ（Better Auth）が、新しいアドレスに6けたの確認コードをメールで送る
+    2) 届いた確認コードを入力 → changeEmail（/api/auth/email-otp/change-email）→ ここで初めてアドレスが変わる
+  以前は Amplify の updateUserAttributes・confirmUserAttribute で Cognito を呼んでいました。流れは同じです。
 
   ■ 確認が終わるまで、ログインに使うアドレスは変わらない（安全のため）
-    ユーザープールは「確認が済むまで元のアドレスのまま」の設定です
-    （Cognito の UserAttributeUpdateSettings.AttributesRequireVerificationBeforeUpdate に email。
-    Amplify Gen 2 の defineAuth は、メールでログインする設定のとき、これを自動で付けます〈keepOriginal: email〉。
-    2026-11-29 に本番・dev・sandbox の3つのユーザープールで、この設定になっていることを確かめた）。
+    1) の時点では、API はアドレスを変えず、確認コードを送るだけです。
     そのため、打ちまちがえたアドレスを送っても、確認コードを入力しないかぎり、今のアドレスでそのままログインできます。
-    もしこの設定がないと、確認の前にアドレスが変わり、まちがったアドレスではログインも再設定もできなくなるおそれがあります。
+    もし確認の前にアドレスが変わると、まちがったアドレスではログインも再設定もできなくなるおそれがあります。
+
+  ■ 別のアカウントで使われているアドレスのとき
+    API は、1) の時点では「そのアドレスが使われているか」を教えません（コードを送ったのと同じ答えを返す）。
+    だれかが登録しているかどうかを、ほかの人に知られないようにするためです。
+    使われているアドレスだったときは、2) で確認コードを入れたときに断られ、その案内を出します（src/lib/account-settings.ts）。
 
   ■ 確認コードの扱い（セキュリティ）
     確認コードは URL に入れません（URL は履歴やアクセスの記録に残るため）。入力欄に name を付けず、JavaScript で送ります。
@@ -23,11 +26,11 @@
 
   ■ 変えたあと
     基本情報 科目B・AWS AI プラクティショナーも同じアカウントなので、次からは新しいアドレスでログインします。
-    ブラウザが持っているログイン情報（ID トークン）には古いアドレスが入っているので、
-    fetchAuthSession({ forceRefresh: true }) で取り直します（ほかの画面が古いアドレスを使わないように）。
+    ログインの印（cookie）の中身は、API が changeEmail の応答で新しいアドレスのものに入れ替えるので、
+    この画面では、今のアドレスを読み直す（onChanged）だけです。
 */
 
-import { confirmUserAttribute, fetchAuthSession, updateUserAttributes } from "aws-amplify/auth";
+import { changeEmail, requestEmailChange } from "@study-shiken/ui/api/auth-client";
 import { useRef, useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/Button";
@@ -55,7 +58,7 @@ export function EmailForm({ currentEmail, onChanged }: { currentEmail: string; o
   const [step, setStep] = useState<Step>("edit");
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
-  /** Cognito が教えてくれる送り先（「n***@e***」のように一部を伏せた形） */
+  /** 確認コードを送った先（入力された新しいアドレス。確認コードの入力の段階で、このアドレスに変える） */
   const [destination, setDestination] = useState("");
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
@@ -86,23 +89,14 @@ export function EmailForm({ currentEmail, onChanged }: { currentEmail: string; o
   }
 
   /**
-   * 新しいアドレスを Cognito に送り、確認コードを送ってもらう（「確認コードをもう一度送る」でも使う）。
+   * 新しいアドレスに、確認コードを送ってもらう（「確認コードをもう一度送る」でも使う）。
+   * まだアドレスは変わりません（2) で確認コードを入れたときに変わる）。
    *
    * @param address 新しいアドレス
    */
   async function requestCode(address: string) {
-    const result = await updateUserAttributes({ userAttributes: { email: address } });
-    const next = result.email?.nextStep;
-    /*
-      確認が要る設定なので、ふつうは CONFIRM_ATTRIBUTE_WITH_CODE（コードを入力する）が返ります。
-      もし DONE（もう変わった）が返ったら、設定が変わったということなので、そのまま「変えました」にします。
-    */
-    if (next?.updateAttributeStep === "DONE") {
-      setStep("done");
-      onChanged();
-      return;
-    }
-    setDestination(next?.codeDeliveryDetails?.destination ?? address);
+    await requestEmailChange(address);
+    setDestination(address);
     setStep("confirm");
   }
 
@@ -125,15 +119,10 @@ export function EmailForm({ currentEmail, onChanged }: { currentEmail: string; o
     const digits = code.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).replace(/\D/g, "");
     if (digits.length === 0) return setError("確認コードが、まだ入力されていません。");
     void run("code", async () => {
-      await confirmUserAttribute({ userAttributeKey: "email", confirmationCode: digits });
+      // 確認コードを送ったときのアドレス（destination）に変える。入力欄の値をあとで書きかえても、コードを送った先と食い違わないように
+      await changeEmail(destination, digits);
       setCode("");
       setStep("done");
-      try {
-        // ブラウザが持つログイン情報を取り直す（中の古いアドレスを、新しいアドレスにするため）
-        await fetchAuthSession({ forceRefresh: true });
-      } catch {
-        // 取り直せなくても、アドレスはもう変わっている。次に自動で取り直すときに新しくなるので、ここでは止めない
-      }
       onChanged();
     });
   }
@@ -211,7 +200,7 @@ export function EmailForm({ currentEmail, onChanged }: { currentEmail: string; o
                 disabled={busy}
                 onClick={() =>
                   void run("email", async () => {
-                    await requestCode(email.trim());
+                    await requestCode(destination);
                     setInfo("確認コードをもう一度送りました。いちばん新しいメールのコードをお使いください。");
                   })
                 }

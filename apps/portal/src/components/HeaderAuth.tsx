@@ -5,7 +5,7 @@
   ================================================================
   ログイン状態（src/lib/use-auth-status.ts）で出し分けます。状態はブラウザでしか分からないので "use client" です。
   確かめている途中（configuring）は何も出しません（「ログイン」が一瞬出て消えるちらつきを避けるため）。
-  この表示はただの案内で、マイページの中身（本人の記録）を守っているのはサーバー（Lambda getPortalOverview）です。
+  この表示はただの案内で、マイページの中身（本人の記録）を守っているのはサーバー（API の操作 getPortalOverview）です。
 
   AWS AI のアプリ（apps/aif/src/components/HeaderAuth.tsx）をコピーしたものです。
 */

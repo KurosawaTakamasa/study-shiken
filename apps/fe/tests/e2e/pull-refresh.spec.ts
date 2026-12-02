@@ -9,7 +9,7 @@
        （ダイアログの文「読み込み直しても続きから解けます」がうそでないことも、ここで確かめる）
   指の操作のまね方・読み込み直したかの見分け方は、apps/aif/tests/e2e/pull-refresh.spec.ts の先頭と同じ
   （Chrome の開発用の窓口 CDP で touch の合図を送る・window に置いたしるしが消えたかを見る）。
-  問題本文の読み込みに sandbox のバックエンドが要る（exam.spec.ts と同じ）。
+  問題本文の読み込みに手元の API（cf dev）が要る（exam.spec.ts と同じ）。
 */
 import { expect, test, type Page } from "@playwright/test";
 

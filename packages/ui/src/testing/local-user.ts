@@ -8,24 +8,21 @@
   ■ 作り方
     1. API の新規登録の入口（/auth/sign-up/email）で登録する（もう登録してあれば、そのまま使う）
     2. メールの確認コードは、手元ではメールを送らずにログに出すだけなので、テストからは読めない。
-       そこで、手元の D1（cf dev が使う .cloudflare/state の中の SQLite）を cf d1 raw --local で直接書き換え、
-       「メールアドレスを確かめた」ことにする。管理者にするときは role も書き換える
-    これは「手元の D1」だけに対する操作です（--local）。本番・dev の D1 には触りません。
+       そこで、手元の D1 を直接書き換えて「メールアドレスを確かめた」ことにする。管理者にするときは role も書き換える。
+    D1 を書き換えるのは、動いている cf dev の「手元の確かめ用の入口」（/cdn-cgi/local/explorer/api の d1 の raw）です。
+    以前は cf d1 raw --local（別のプロセスが同じ SQLite のファイルを開く）を使っていましたが、E2E を並行で流して
+    同時にたくさん呼んだときに、手元の D1 のファイルが壊れました（2026-12-02）。動いている cf dev の中で流せば、
+    ファイルを開くのは cf dev だけなので、壊れません。
+    これは手元の cf dev（localhost）だけにある入口です。本番・dev の D1 には触りません。
 
   パスワードは、テストのたびに同じ決まった値です（手元だけの、テスト用の値。本物の利用者のものではない）。
 */
-
-import { execFileSync } from "node:child_process";
-import path from "node:path";
 
 /** API の手元の URL（cf dev） */
 export const LOCAL_API_ORIGIN = process.env.API_ORIGIN ?? "http://localhost:8787";
 
 /** 手元の D1 の仮の ID（apps/api/cloudflare.config.ts の LOCAL_D1_ID と同じ） */
 const LOCAL_D1_ID = "00000000-0000-4000-8000-000000000001";
-
-/** apps/api の場所（このファイルから数える） */
-const API_DIR = path.join(import.meta.dirname, "..", "..", "..", "..", "apps", "api");
 
 /** テスト用の利用者 */
 export type LocalTestUser = { email: string; password: string };
@@ -34,16 +31,37 @@ export type LocalTestUser = { email: string; password: string };
 const TEST_PASSWORD = "E2e-Test-Passw0rd!";
 
 /**
- * 手元の D1 に SQL を1つ流す（cf d1 raw --local）。
+ * 手元の D1 に SQL を1つ流す（動いている cf dev の中で。ファイル先頭の説明）。
+ * テストの中で、表の中身を確かめたり、用意したりするときにも使える。
  *
  * @param sql SQL（値は ? で書き、params で渡す）
  * @param params ? に入れる値
+ * @returns 結果の行（列の名前 → 値）
  */
-function localSql(sql: string, params: string[]): void {
-  execFileSync("npx", ["cf", "d1", "raw", LOCAL_D1_ID, "--local", "--sql", sql, "--params", ...params, "--quiet"], {
-    cwd: API_DIR,
-    stdio: "pipe",
+export async function localSql(sql: string, params: (string | number | null)[] = []): Promise<Record<string, unknown>[]> {
+  const res = await fetch(`${LOCAL_API_ORIGIN}/cdn-cgi/local/explorer/api/d1/database/${LOCAL_D1_ID}/raw`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    /*
+      この入口は、? に入れる値として文字列しか受け付けない（数を渡すと「Invalid input」になる。2026-12-02 に確かめた）。
+      数は文字列に直して渡す（INTEGER の列に入れると、SQLite が数に直す）。NULL は値で渡せないので、SQL に NULL と直接書く
+    */
+    body: JSON.stringify({
+      sql,
+      params: params.map((v) => {
+        if (v === null) throw new Error("localSql には null を渡せません。SQL に NULL と直接書いてください");
+        return String(v);
+      }),
+    }),
   });
+  const json = (await res.json().catch(() => null)) as {
+    success?: boolean;
+    result?: { results?: { columns: string[]; rows: unknown[][] } }[];
+  } | null;
+  if (!res.ok || !json?.success) throw new Error(`手元の D1 に SQL を流せませんでした（状態番号 ${res.status}）`);
+  const r = json.result?.[0]?.results;
+  if (!r) return [];
+  return r.rows.map((row) => Object.fromEntries(r.columns.map((c, i) => [c, row[i]])));
 }
 
 /**
@@ -71,6 +89,6 @@ export async function ensureLocalUser(
       throw new Error(`テスト用の利用者を作れませんでした（状態番号 ${res.status}。apps/api で npm run dev を動かしていますか）`);
     }
   }
-  localSql('UPDATE "user" SET emailVerified = 1, role = ? WHERE email = ?', [options.admin ? "admin" : "user", email]);
+  await localSql('UPDATE "user" SET emailVerified = 1, role = ? WHERE email = ?', [options.admin ? "admin" : "user", email]);
   return { email, password: TEST_PASSWORD };
 }

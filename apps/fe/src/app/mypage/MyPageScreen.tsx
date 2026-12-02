@@ -107,7 +107,7 @@ const PASS_LINE = MOCK_RULE.kind === "points" ? MOCK_RULE.passLine : 600;
  *
  * 受験の回数・模擬試験の最高点・解いた問題の数（のべ）を出します。
  *
- * @param stats サーバー（Lambda getMyStats）から受け取った成績
+ * @param stats サーバー（API の getMyStats）から受け取った成績
  */
 function Overview({ stats }: { stats: MyStats }) {
   const latest = stats.attempts[0];

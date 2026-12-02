@@ -4,7 +4,7 @@
   ================================================================
   docs/spec/03-features.md 4-2「subCategory 別・difficulty 別の正答率（苦手が一目で分かる表示）」。
 
-  データは Lambda getMyStats が集計したもの（MyStats の bySubCategory・byDifficulty）を、そのまま受け取ります。
+  データは API の getMyStats が集計したもの（MyStats の bySubCategory・byDifficulty）を、そのまま受け取ります。
   どちらも shared/my-stats.ts の tallyAnswers で「正答率の低い順（苦手な順）」に並べてあるので、
   この部品では並べ替えをせず、上から順に表示するだけです（並び順のルールを1か所にまとめるため）。
 
@@ -20,7 +20,7 @@ import { DIFFICULTY_LABELS, SUB_CATEGORY_LABELS, type Difficulty } from "@/types
 
 /*
   「苦手」の印を付ける条件（正答率60%未満で、5問以上解いたもの）は shared/my-stats.ts の isWeak にあります。
-  入口（study-shiken.com）のマイページの Lambda（getPortalOverview）も同じ条件で「苦手な分野」を選ぶので、
+  入口（study-shiken.com）のマイページの API の操作（getPortalOverview）も同じ条件で「苦手な分野」を選ぶので、
   画面とサーバーの両方から使える shared/ に置きました（2026-11-29）。
   マイページの「次にやること」（NextActions）は、これまでどおりこのファイルから読みます。
 */

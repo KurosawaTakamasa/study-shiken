@@ -12,7 +12,7 @@
        押すと、1問ずつのモードの「はじめ」の画面で、その出し方が選ばれた状態になる（読み込みは「開始する」を押してから）
     5. 1問ずつの記録が1件もなければ、欄の代わりに短い案内と /single へのリンク
 
-  データは Lambda getAifMyStats が集計したもの（single。packages/aif-core/src/my-stats.ts の summarizeSingleStats）です。
+  データは API の操作 getAifMyStats が集計したもの（single。packages/aif-core/src/my-stats.ts の summarizeSingleStats）です。
   正解・解説は入っていません（本人の正誤の記録だけ）。
 
   "use client" を付けている理由：
@@ -43,7 +43,7 @@ function shortDay(iso: string): string {
 /**
  * マイページの「1問ずつの記録」の欄（見出しつきのカード）。
  *
- * @param props.single 1問ずつの記録（Lambda getAifMyStats の返り値の single）
+ * @param props.single 1問ずつの記録（API の操作 getAifMyStats の返り値の single）
  */
 export function SingleRecordSection({ single }: { single: AifSingleStats }) {
   // useState ＝ 部品が覚えておく値。間違えた問題を全部出しているか

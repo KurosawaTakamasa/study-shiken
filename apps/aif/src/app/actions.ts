@@ -8,7 +8,7 @@
 
   ■ だれが使うか
     ログインしない人（ゲスト）だけです。結果は保存しません。
-    ログインしている人は、Lambda（startAifSession・submitAifAttempt）で解き、結果が記録に残ります（src/lib/aif-backend.ts）。
+    ログインしている人は、API の Worker の操作（startAifSession・submitAifAttempt）で解き、結果が記録に残ります（src/lib/aif-backend.ts）。
 
   ■ ゲストが解ける回だけ（packages/aif-core/src/guest-access.ts）
     模擬試験の第1回と、分野別の練習の各分野の第1回だけです。サーバーアクションは、だれでも好きな値で呼べる

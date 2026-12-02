@@ -1045,4 +1045,5 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] コマンドを cf に（開発者の指示）：API は cloudflare.config.ts・Vite の拡張で組み立て、wrangler.jsonc を消した。手元と本番の値は mode で切りかえ。テストは Miniflare。cf dev で通し確認、cf deploy --dry-run で本番の値を確認。画面の Worker（OpenNext）は当面 wrangler.jsonc のまま。計画書の13章
 - [x] CF-4 基本情報の API：問題・正解・セットを API に同梱（本番に出す問題だけ）、26の操作と、画面がモデルを直接読んでいた分の9つの操作を D1 に。2回目の提出は batch の条件で断る。結合テスト 258件。計画書の14章
 - [x] CF-5 AWS 認定と入口の API：AWS AI・CLF・SAA の同梱ファイルを apps/api/src/content へ（今の Lambda もそこから読む）、17の操作を D1 に。結合テスト 337件。計画書の15章
-- [ ] CF-6〜CF-11
+- [x] CF-6 画面を新しい API へ：/api/v1・/api/auth を API の Worker へ取り次ぐ共通の部品、共通のログイン画面（Amplify UI をやめた）、基本情報・入口・AWS AI のつなぎ替え。E2E は基本情報 231・入口 29・AWS AI 34 がすべて通過（手元の API に対して）。計画書の16章
+- [ ] CF-7〜CF-11

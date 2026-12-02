@@ -1,6 +1,6 @@
 /*
   ================================================================
-  マイページ（M9）の通し確認（sandbox のバックエンドが必要）
+  マイページ（M9）の通し確認（手元の API〈cf dev〉が必要）
   ================================================================
   docs/spec/03-features.md 4-2（マイページ）・4-3（受験日カウントダウン）を、本物のブラウザで確かめます。
     1. ゲスト：ログインの案内が出る。受験日はこのブラウザに保存でき、「受験日まであと○日」が出る
@@ -15,12 +15,12 @@
 
   画面の文言は変わることがあるので、見出しは「受験日」「受験の履歴」などの言葉を含むか、くらいの
   ゆるさで確かめます（getByRole("heading", { name: /…/ })）。
-  テスト用の利用者は、sandbox の Cognito に管理者の操作で作ります（tests/integration/test-users.ts）。
+  テスト用の利用者は、手元の API（cf dev）の D1 に作ります（tests/e2e/helpers/local-api.ts）。
 */
 import { expect, test, type Page } from "@playwright/test";
 
 import { addDays, jstDate } from "../../shared/date";
-import { ensureTestUser, type TestUser } from "../integration/test-users";
+import { ensureTestUser, login as signInAs, type TestUser } from "./helpers/local-api";
 
 /** ログインした利用者（マイページを見る人） */
 let member: TestUser;
@@ -44,10 +44,8 @@ function fromToday(days: number): string {
  * （スマホ幅では「ログイン中」の文字が隠れるので、「ログアウト」ボタンで確かめる）
  */
 async function login(page: Page, user: TestUser, next: string) {
-  await page.goto(`/login?next=${next}`);
-  await page.getByLabel("Eメール").or(page.getByLabel("メールアドレス")).first().fill(user.email);
-  await page.getByLabel("パスワード", { exact: true }).fill(user.password);
-  await page.getByRole("button", { name: "サインイン" }).first().click();
+  // 共通のログイン画面（AuthScreen）から入力して、ログインが終わるまで待つ（tests/e2e/helpers/local-api.ts）
+  await signInAs(page, user, next);
   /*
     ログイン画面の URL（/login?next=/mypage）にも戻り先の文字が含まれるので、URL だけでは
     「ログインが終わった」と言えない。ヘッダーの「ログアウト」ボタンが出るまで待つ。
@@ -185,10 +183,14 @@ test("ログインした利用者：「次にやること」が概要の下に�
   // ログインしている人には、ゲスト向けの「ログインしないで試すなら」は出ない
   await expect(page.getByRole("heading", { name: "ログインしないで試すなら" })).toHaveCount(0);
 
-  // ?sub= で開くと、その細かい分野（と分野）を選んだ状態になる
+  /*
+    ?sub= で開くと、その細かい分野だけにチェックが付いた状態になる
+    （2026-12-01 から、分野・細かい分野の選択欄はチェックの枠〈data-check-tiles〉に変わった。SingleScreen.tsx）
+  */
   await page.goto("/single?sub=array");
-  await expect(page.getByLabel("細かい分野")).toHaveValue("array");
-  await expect(page.getByLabel("分野", { exact: true })).toHaveValue("algorithm");
+  const algorithm = page.locator('[data-check-tiles="sub-algorithm"]');
+  await expect(algorithm.getByRole("checkbox", { name: /^配列/ })).toBeChecked();
+  await expect(algorithm.getByRole("checkbox", { name: /^リスト/ })).not.toBeChecked();
 });
 
 /**

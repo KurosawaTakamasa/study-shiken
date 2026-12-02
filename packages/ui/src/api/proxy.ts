@@ -17,7 +17,7 @@
   ■ 手元の開発（next dev）
     Service Binding は Cloudflare の上でしか使えないので、手元では API_ORIGIN（既定は http://localhost:8787。
     apps/api で npm run dev ＝ cf dev を動かしておく）へ、ふつうの通信で取り次ぎます。
-    本番（NODE_ENV=production）で env.API が見つからないときは、取り次がずにエラーにします
+    本番（NODE_ENV=production）では env.API だけを使い、見つからないときは取り次がずにエラーにします
     （設定の誤りで、思わぬ先へログインの印を送らないため）。
 
   ■ セキュリティ
@@ -57,6 +57,16 @@ export function apiPathFor(pathname: string, method: string): string | null {
  * @returns 呼ぶ口。見つからなければ null
  */
 export async function apiFetcher(): Promise<Fetcher | null> {
+  /*
+    手元の開発（next dev。NODE_ENV が production でない）では、getCloudflareContext を呼ばずに、すぐ API_ORIGIN へ取り次ぐ。
+    next dev の中で getCloudflareContext を呼ぶと、OpenNext が wrangler でこのアプリの wrangler.jsonc を読み、
+    「study-shiken-api という Worker への口」を作ってしまう。手元の API は cf dev（Vite）で動いていて wrangler の名簿に載らないので、
+    その口からは見つからず、すべての呼び出しが 503 になったため（2026-12-02）
+  */
+  if (process.env.NODE_ENV !== "production") {
+    const origin = process.env.API_ORIGIN ?? "http://localhost:8787";
+    return { fetch: (request) => fetch(new Request(origin + new URL(request.url).pathname + new URL(request.url).search, request)) };
+  }
   try {
     /*
       getCloudflareContext ＝ OpenNext（Next.js を Workers で動かす道具）が用意する、env などを取り出す関数。
@@ -70,9 +80,7 @@ export async function apiFetcher(): Promise<Fetcher | null> {
   } catch {
     // Cloudflare の外。下へ
   }
-  if (process.env.NODE_ENV === "production") return null;
-  const origin = process.env.API_ORIGIN ?? "http://localhost:8787";
-  return { fetch: (request) => fetch(new Request(origin + new URL(request.url).pathname + new URL(request.url).search, request)) };
+  return null;
 }
 
 /**

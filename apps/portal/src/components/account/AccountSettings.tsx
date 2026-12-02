@@ -6,42 +6,48 @@
   ログイン状態（src/lib/use-auth-status.ts）で出し分けます。
     確かめている途中 … 「読み込んでいます…」
     ゲスト           … ログインの案内
-    ログイン中       … 今のメールアドレス（fetchUserAttributes で Cognito から読む）と、
+    ログイン中       … 今のメールアドレス（getSessionUser でログインのしくみから読む）と、
                        パスワードの変更（PasswordForm）・メールアドレスの変更（EmailForm）
 
-  アカウントは、基本情報 科目B・AWS AI プラクティショナー・この入口で共通（同じ Cognito のユーザープール）なので、
+  アカウントは、基本情報 科目B・AWS 認定・この入口で共通（同じログインのしくみ）なので、
   ここで変えると、すべてのサイトで変わります。そのため、設定の画面は入口の1か所にだけ置き、各試験のマイページからリンクします。
 
-  ■ 今のメールアドレスを、どこから読むか
-    毎回 Cognito から読みます（fetchUserAttributes ＝ Cognito の GetUser を呼び、本人の属性を返す関数）。
-    このアプリのデータベースや Lambda は、利用者のメールアドレスの写しを持っていません（記録は Cognito の sub〈利用者ごとの ID〉で結んでいる）。
-    写しがないので、アドレスを変えても、ほかに直すところはありません。
+  ■ 今のメールアドレスを、どこから読むか（Cloudflare 移行の CF-6）
+    以前は Cognito から読んでいました（Amplify の fetchUserAttributes）。
+    今は、共通の部品 getSessionUser（packages/ui/src/api/auth-client.ts。このサイトの /api/auth/get-session を呼ぶ）で、
+    API のログインのしくみ（Better Auth）から、毎回読みます。
+    学習の記録は利用者の ID で結んでいて、メールアドレスの写しは持っていないので、アドレスを変えても、ほかに直すところはありません。
 
-  ■ セキュリティ
-    どの利用者の設定を変えるかは、Cognito がログイン情報（アクセストークン）で決めます。この画面から利用者の ID は送りません。
-    ゲストの案内は表示を分けているだけで、守っているのは Cognito です（トークンがなければ、変更の API は断られる）。
+  ■ セキュリティ（CLAUDE.md のルール2）
+    どの利用者の設定を変えるかは、API がログインの印（cookie）で決めます。この画面から利用者の ID は送りません。
+    ゲストの案内は表示を分けているだけで、守っているのは API です（ログインの印がなければ、変更の要求は 401 で断られる）。
 
   "use client" にしているのは、ログイン状態や本人の属性がブラウザで読むものだからです。
 */
 
-import { fetchUserAttributes } from "aws-amplify/auth";
+import { getSessionUser } from "@study-shiken/ui/api/auth-client";
 import { useCallback, useEffect, useState } from "react";
 
 import { LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
-import type { PasswordPolicy } from "@/lib/account-settings";
+import { PASSWORD_POLICY } from "@/lib/account-settings";
 import { useAuthStatus } from "@/lib/use-auth-status";
-
-import outputs from "../../../amplify_outputs.json";
 
 import { EmailForm } from "./EmailForm";
 import { PasswordForm } from "./PasswordForm";
 
-/*
-  パスワードの決まり。Cognito の設定が amplify_outputs.json に書き出されたものを、そのまま使います
-  （src/lib/account-settings.ts の説明。秘密の情報ではないので、ブラウザに渡しても問題ない）。
-*/
-const POLICY: PasswordPolicy = outputs.auth.password_policy ?? {};
+/**
+ * 今のメールアドレスを、ログインのしくみから読む。
+ * ログインが切れていて利用者が分からないときも、読めなかったものとして扱います（エラーの文を出す）。
+ *
+ * @returns 今のメールアドレス
+ * @throws Error 読めなかったとき
+ */
+async function readEmail(): Promise<string> {
+  const user = await getSessionUser();
+  if (!user) throw new Error("not signed in");
+  return user.email;
+}
 
 /** 今のメールアドレスを読めなかったときの文 */
 const LOAD_ERROR = "アカウントの情報を読み込めませんでした。通信の状態を確かめて、ページを読み込み直してください。";
@@ -56,11 +62,10 @@ export function AccountSettings() {
   const [email, setEmail] = useState<string | null>(null);
   const [error, setError] = useState("");
 
-  /** 今のメールアドレスを Cognito から読む（最初と、アドレスを変えたあと） */
+  /** 今のメールアドレスを読み直す（アドレスを変えたあと） */
   const loadEmail = useCallback(async () => {
     try {
-      const attrs = await fetchUserAttributes();
-      setEmail(attrs.email ?? "");
+      setEmail(await readEmail());
       setError("");
     } catch {
       setError(LOAD_ERROR);
@@ -71,8 +76,8 @@ export function AccountSettings() {
   useEffect(() => {
     if (status !== "authenticated") return;
     let cancelled = false; // 読み終わる前に画面を離れたら、結果を使わない
-    fetchUserAttributes()
-      .then((attrs) => !cancelled && setEmail(attrs.email ?? ""))
+    readEmail()
+      .then((address) => !cancelled && setEmail(address))
       .catch(() => !cancelled && setError(LOAD_ERROR));
     return () => {
       cancelled = true;
@@ -111,7 +116,7 @@ export function AccountSettings() {
           ログインに使うアドレスです。基本情報 科目B・AWS AI プラクティショナーと共通のアカウントなので、ここで変えると、すべてのサイトで変わります。
         </p>
       </Card>
-      <PasswordForm email={email} policy={POLICY} />
+      <PasswordForm email={email} policy={PASSWORD_POLICY} />
       <EmailForm currentEmail={email} onChanged={() => void loadEmail()} />
       <p>
         <LinkButton href="/mypage" variant="secondary">

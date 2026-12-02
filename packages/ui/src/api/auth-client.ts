@@ -93,6 +93,11 @@ async function authRequest<T>(path: string, body?: Record<string, unknown>): Pro
     const code = typeof json?.code === "string" ? json.code : "";
     const raw = typeof json?.message === "string" ? json.message : "";
     let message = MESSAGES[code] ?? (JAPANESE.test(raw) ? raw : "");
+    /*
+      メールアドレスの変更で、新しいアドレスがもう使われているとき、Better Auth は符号なしで「Email already in use」などの
+      英語の文だけを返すことがある。英語のまま出さないよう、"already" を含む文はここで日本語に直す
+    */
+    if (!message && /already/i.test(raw)) message = "このメールアドレスは、すでに使われています";
     if (!message) {
       message =
         res.status === 429

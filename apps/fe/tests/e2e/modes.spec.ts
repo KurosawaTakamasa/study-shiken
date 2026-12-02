@@ -1,6 +1,6 @@
 /*
   ================================================================
-  3つの出題モード（M3）の通し確認（sandbox のバックエンドが必要）
+  3つの出題モード（M3）の通し確認（手元の API〈cf dev〉が必要）
   ================================================================
     1. 模擬試験・練習の一覧：「すべて無料で解けます」の案内、問題数・時間、前回の得点、開始画面へのリンク。
        以前の「無料」「🔒 有料」の印は出ない
@@ -12,12 +12,12 @@
 
   2026-11-16 に有料プランをやめたので、ログインした人ならだれでも1問ずつモードを使えます。
 
-  テスト用の利用者は、sandbox の Cognito に管理者の操作で作ります（tests/integration/test-users.ts）。
+  テスト用の利用者は、手元の API（cf dev）の D1 に作ります（tests/e2e/helpers/local-api.ts）。
 */
 import { expect, test, type Page } from "@playwright/test";
 
 import { SUB_CATEGORY_LABELS } from "../../shared/types/question";
-import { ensureTestUser, type TestUser } from "../integration/test-users";
+import { ensureTestUser, login as signInAs, type TestUser } from "./helpers/local-api";
 
 /** ログインした利用者（1問ずつモードを使う人） */
 let member: TestUser;
@@ -28,10 +28,8 @@ test.beforeAll(async () => {
 
 /** ログイン画面から、指定した利用者でログインし、戻り先に移動するまで待つ */
 async function login(page: Page, user: TestUser, next: string) {
-  await page.goto(`/login?next=${next}`);
-  await page.getByLabel("Eメール").or(page.getByLabel("メールアドレス")).first().fill(user.email);
-  await page.getByLabel("パスワード", { exact: true }).fill(user.password);
-  await page.getByRole("button", { name: "サインイン" }).first().click();
+  // 共通のログイン画面（AuthScreen）から入力して、ログインが終わるまで待つ（tests/e2e/helpers/local-api.ts）
+  await signInAs(page, user, next);
   await expect(page).toHaveURL(new RegExp(next));
   // スマホ幅では「ログイン中」の文字を出さないので（M9）、ログアウトのボタンでログインを確かめる
   // ログインできたかは、ヘッダーのログイン状態の印（data-auth）で確かめる。スマホ幅（640px 未満）では

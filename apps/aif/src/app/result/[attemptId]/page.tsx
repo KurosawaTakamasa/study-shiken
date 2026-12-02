@@ -3,7 +3,7 @@
   /result/[attemptId]：過去の受験の見直し（2026-11-29。ログインした人の、本人の受験だけ）
   ================================================================
   マイページの「受験の履歴」から開きます。中身（解答・正解・解説）は本人ごとに違うので、サーバーでは作らず、
-  ブラウザ側の部品 ReviewView が Lambda getAifReview から読みます（本人の受験かどうかは Lambda が確かめる）。
+  ブラウザ側の部品 ReviewView が API の操作 getAifReview から読みます（本人の受験かどうかは API が確かめる）。
   [attemptId] は URL の一部で、Next.js 16 では params は Promise です。<Suspense> の中で読みます（/sets/[setId] と同じ）。
 */
 

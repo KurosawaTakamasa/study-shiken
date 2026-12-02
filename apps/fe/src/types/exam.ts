@@ -1,11 +1,11 @@
 /*
-  解答画面・結果画面と、サーバー側（Lambda）とのあいだでやり取りするデータの型です。
+  解答画面・結果画面と、サーバー側（API）とのあいだでやり取りするデータの型です。
 */
 
 import type { ExamMode, GradeResult } from "../../shared/grading";
 import type { QuestionBody, QuestionKey } from "../../shared/types/question";
 
-/** 解答画面に渡すセットの情報（正解・解説は含まない）。Lambda getSet の返り値 */
+/** 解答画面に渡すセットの情報（正解・解説は含まない）。API の getSet の返り値 */
 export type ExamSetForClient = {
   id: string;
   title: string;
@@ -15,7 +15,7 @@ export type ExamSetForClient = {
 };
 
 /**
- * 採点後に画面へ返す結果。Lambda submitGuestAttempt の返り値。
+ * 採点後に画面へ返す結果。API の submitGuestAttempt の返り値。
  * 正解・解説（keys）は、提出して採点が終わったあとにだけ返す（CLAUDE.md の「絶対に守るルール」1）。
  */
 export type GuestResult = {
@@ -34,7 +34,7 @@ export type GuestResult = {
   shareToken?: string;
 };
 
-/** ログインユーザーの採点結果。Lambda submitAttempt の返り値（結果は DB にも保存されている） */
+/** ログインユーザーの採点結果。API の submitAttempt の返り値（結果は DB にも保存されている） */
 export type AttemptResult = GuestResult & {
   attemptId: string;
   late: boolean; // 締め切りを過ぎて届き、保存済みの解答で採点したか

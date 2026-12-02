@@ -6,13 +6,13 @@
   ログイン状態（src/lib/use-auth-status.ts）で出し分けます。
     確かめている途中 … 「読み込んでいます…」
     ゲスト           … ログインの案内
-    ログイン中       … Lambda getPortalOverview から本人の状況を読み、OverviewView で表示する。
+    ログイン中       … API の操作 getPortalOverview から本人の状況を読み、OverviewView で表示する。
                        その下に「アカウントの設定」（/mypage/account）へのリンク
 
-  "use client" にしているのは、ログイン状態を読み、本人の記録をブラウザから Lambda に問い合わせるためです。
+  "use client" にしているのは、ログイン状態を読み、本人の記録をブラウザから API に問い合わせるためです。
   利用者ごとのデータなので、サーバーで HTML を作るときには読みません（CLAUDE.md の Next.js 16 の注意：
   ある人のデータが、キャッシュを通して別の人に見えてしまわないように）。
-  だれの記録を返すかは Lambda がログイン情報で決めるので、この画面から他人の記録を読むことはできません。
+  だれの記録を返すかは API がログインの印（cookie）で決めるので、この画面から他人の記録を読むことはできません。
 */
 
 import Link from "next/link";

@@ -13,7 +13,8 @@
     失敗の理由も分かりにくくなります。<head> のタグはサーバーが作る HTML に最初から入っているので、
     ページを開いたあとに、その場で読んで（evaluate）確かめます。
 */
-import { expect, test, type Page } from "@playwright/test";
+// test・expect は、テストごとに別の送り元の IP を名乗る準備をしたもの（./fixtures.ts。手元の API の回数の制限のため）
+import { expect, test, type Page } from "./fixtures";
 
 /** 本番のドメイン（canonical と sitemap.xml の URL の頭） */
 const ORIGIN = "https://study-shiken.com";

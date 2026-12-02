@@ -6,9 +6,11 @@
   見た目は基本情報のアプリ（apps/fe）にそろえています（紺色のヘッダー。docs/design/guidelines.md）。
 
   ほとんどのページは、だれが見ても同じ内容の静的なページです。
-  2026-11-29 から、ログイン（基本情報・AWS AI と共通の Cognito）と、試験ごとの状況が分かるマイページ（/mypage）を足しました
-  （docs/spec/10-multi-exam.md 9-11）。AmplifyClient で全体を包んで、どの画面でもログインを使えるようにし、
-  ヘッダーの右側の「ログイン／マイページ・ログアウト」は、ブラウザ側の部品 HeaderAuth が出し分けます。
+  2026-11-29 から、ログイン（基本情報・AWS 認定と共通のアカウント）と、試験ごとの状況が分かるマイページ（/mypage）を足しました
+  （docs/spec/10-multi-exam.md 9-11）。ヘッダーの右側の「ログイン／マイページ・ログアウト」は、ブラウザ側の部品 HeaderAuth が出し分けます。
+  以前は、全体を AmplifyClient（Amplify の接続先を設定する部品）で包んでいましたが、Cloudflare 移行の CF-6 で、
+  ログインのしくみを API の Worker（Better Auth）に移したので、外しました。新しいしくみは設定が要らず、
+  ブラウザはこのサイトの /api/auth/… を呼ぶだけです（src/app/api/[...path]/route.ts が API へ取り次ぐ）。
   ログイン状態はブラウザでしか分からないので、サーバーで作る HTML（静的なページ）はゲストと同じ形のままです。
 */
 
@@ -20,7 +22,6 @@ import { PullToRefresh } from "@study-shiken/ui/PullToRefresh";
 import { JpPhrase } from "@study-shiken/ui/JpPhrase";
 import { ServiceWorkerRegister } from "@study-shiken/ui/ServiceWorkerRegister";
 
-import { AmplifyClient } from "@/components/AmplifyClient";
 import { HeaderAuth } from "@/components/HeaderAuth";
 import { MobileMenu } from "@/components/MobileMenu";
 import { DISCLAIMER, LEGAL_LINKS, SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
@@ -87,59 +88,57 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           ホーム画面に追加したアプリやアプリ内ブラウザには、ブラウザの「引っぱって更新」がないためです。解いている途中なら、先に確認します。
         */}
         <PullToRefresh />
-        <AmplifyClient>
-          {/*
-            relative ＝ スマホのメニュー（MobileMenu。absolute でヘッダーのすぐ下に重ねて出す）の位置の基準にするため。
-            PC の見た目は変わらない。
-            safe-x ＝ ホーム画面から開いたときに、iPhone を横にしたときの切り欠き（ノッチ）とヘッダーの文字が重ならないようにする（globals.css）。
-          */}
-          <header className="safe-x relative bg-navy text-white">
-            <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-5 gap-y-1 px-4 py-2">
-              <Link href="/" className="inline-flex min-h-11 items-center text-lg font-bold focus-visible:outline-3 focus-visible:outline-white">
-                {SITE_NAME}
+        {/*
+          relative ＝ スマホのメニュー（MobileMenu。absolute でヘッダーのすぐ下に重ねて出す）の位置の基準にするため。
+          PC の見た目は変わらない。
+          safe-x ＝ ホーム画面から開いたときに、iPhone を横にしたときの切り欠き（ノッチ）とヘッダーの文字が重ならないようにする（globals.css）。
+        */}
+        <header className="safe-x relative bg-navy text-white">
+          <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-5 gap-y-1 px-4 py-2">
+            <Link href="/" className="inline-flex min-h-11 items-center text-lg font-bold focus-visible:outline-3 focus-visible:outline-white">
+              {SITE_NAME}
+            </Link>
+            {/*
+              PC（640px 以上）のリンクの並び。スマホでは隠して（max-sm:hidden）、かわりに MobileMenu を出す
+              （スマホでは、ログインしているとヘッダーが2段になっていたため。2026-11-29）。
+            */}
+            <nav aria-label="サイトの案内" className="flex flex-wrap items-center gap-x-4 text-sm font-bold max-sm:hidden">
+              <Link href="/about" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-3 focus-visible:outline-white">
+                運営者について
               </Link>
-              {/*
-                PC（640px 以上）のリンクの並び。スマホでは隠して（max-sm:hidden）、かわりに MobileMenu を出す
-                （スマホでは、ログインしているとヘッダーが2段になっていたため。2026-11-29）。
-              */}
-              <nav aria-label="サイトの案内" className="flex flex-wrap items-center gap-x-4 text-sm font-bold max-sm:hidden">
-                <Link href="/about" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-3 focus-visible:outline-white">
+              <HeaderAuth />
+            </nav>
+            {/* スマホ（640px 未満）だけのメニューボタンとメニュー。「ホーム画面に追加」のボタンもこの中 */}
+            <MobileMenu nav={NAV} />
+          </div>
+        </header>
+        {children}
+        {/* safe-bottom ＝ ホーム画面から開いたときに、iPhone の画面の下の帯（ホームバー）と重ならないようにする（globals.css） */}
+        <footer className="safe-bottom mt-auto border-t border-line bg-white">
+          <div className="mx-auto w-full max-w-5xl px-4 py-6 text-sm">
+            {/*
+              flex-wrap ＝ 入りきらないときは折り返す。
+              スマホ（max-sm）では、折り返すと「プライバシーポリシー」だけが2行めに落ちて不ぞろいに見えたので、
+              1行に1つずつ縦に並べる（2026-11-29）
+            */}
+            <ul className="flex flex-wrap gap-x-5 max-sm:flex-col">
+              <li>
+                <Link href="/about" className={FOOTER_LINK}>
                   運営者について
                 </Link>
-                <HeaderAuth />
-              </nav>
-              {/* スマホ（640px 未満）だけのメニューボタンとメニュー。「ホーム画面に追加」のボタンもこの中 */}
-              <MobileMenu nav={NAV} />
-            </div>
-          </header>
-          {children}
-          {/* safe-bottom ＝ ホーム画面から開いたときに、iPhone の画面の下の帯（ホームバー）と重ならないようにする（globals.css） */}
-          <footer className="safe-bottom mt-auto border-t border-line bg-white">
-            <div className="mx-auto w-full max-w-5xl px-4 py-6 text-sm">
-              {/*
-                flex-wrap ＝ 入りきらないときは折り返す。
-                スマホ（max-sm）では、折り返すと「プライバシーポリシー」だけが2行めに落ちて不ぞろいに見えたので、
-                1行に1つずつ縦に並べる（2026-11-29）
-              */}
-              <ul className="flex flex-wrap gap-x-5 max-sm:flex-col">
-                <li>
-                  <Link href="/about" className={FOOTER_LINK}>
-                    運営者について
-                  </Link>
+              </li>
+              {LEGAL_LINKS.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className={FOOTER_LINK}>
+                    {l.label}
+                  </a>
                 </li>
-                {LEGAL_LINKS.map((l) => (
-                  <li key={l.href}>
-                    <a href={l.href} className={FOOTER_LINK}>
-                      {l.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 text-xs text-sub">{DISCLAIMER}</p>
-              <p className="mt-2 text-xs text-sub">© 2026 {SITE_NAME}</p>
-            </div>
-          </footer>
-        </AmplifyClient>
+              ))}
+            </ul>
+            <p className="mt-3 text-xs text-sub">{DISCLAIMER}</p>
+            <p className="mt-2 text-xs text-sub">© 2026 {SITE_NAME}</p>
+          </div>
+        </footer>
       </body>
     </html>
   );

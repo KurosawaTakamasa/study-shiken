@@ -1,6 +1,6 @@
 /*
   ================================================================
-  誤り報告と評価（M10）の通し確認（sandbox のバックエンドが必要）
+  誤り報告と評価（M10）の通し確認（手元の API〈cf dev〉が必要）
   ================================================================
     1. ゲストの結果画面：解説の下に「ログインすると、評価と報告ができます」の案内と、ログインの画面への
        リンクだけが出る（星や報告のボタンは出ない）
@@ -8,15 +8,15 @@
        報告のフォームが開き、文字数が数えられ、「やめる」で閉じる
     3. 管理画面：管理者でない人には「管理者だけが使えます」と出る
 
-  報告を実際に送ると、sandbox の管理者のメールに通知が届き、連続投稿の制限にも数えられるので、
+  報告を実際に送ると、管理者へのお知らせが送られ（手元の API ではログに出るだけ）、連続投稿の制限にも数えられるので、
   2026-11-16 に有料プランをやめたので、ログインした人ならだれでも評価・報告ができます（有料会員かどうかは見ない）。
 
   E2E では送らずにフォームの動きまでを確かめます（送ったときの動きは tests/integration/feedback.test.ts）。
-  テスト用の利用者は、sandbox の Cognito に管理者の操作で作ります（tests/integration/test-users.ts）。
+  テスト用の利用者は、手元の API（cf dev）の D1 に作ります（tests/e2e/helpers/local-api.ts）。
 */
 import { expect, test, type Page } from "@playwright/test";
 
-import { ensureTestUser, type TestUser } from "../integration/test-users";
+import { ensureTestUser, login as signInAs, type TestUser } from "./helpers/local-api";
 
 /** ログインした利用者（評価・報告のフォームを使う人。管理者ではない） */
 let member: TestUser;
@@ -27,10 +27,8 @@ test.beforeAll(async () => {
 
 /** ログイン画面から、指定した利用者でログインし、戻り先に移動するまで待つ（modes.spec.ts と同じ） */
 async function login(page: Page, user: TestUser, next: string) {
-  await page.goto(`/login?next=${next}`);
-  await page.getByLabel("Eメール").or(page.getByLabel("メールアドレス")).first().fill(user.email);
-  await page.getByLabel("パスワード", { exact: true }).fill(user.password);
-  await page.getByRole("button", { name: "サインイン" }).first().click();
+  // 共通のログイン画面（AuthScreen）から入力して、ログインが終わるまで待つ（tests/e2e/helpers/local-api.ts）
+  await signInAs(page, user, next);
   await expect(page).toHaveURL(new RegExp(next));
   await expect(page.getByRole("button", { name: "ログアウト" })).toBeVisible();
 }

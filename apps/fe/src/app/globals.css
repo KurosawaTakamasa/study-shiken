@@ -15,12 +15,12 @@
 /*
   CSS のレイヤー（@layer）の強さの順（2026-11-29）。あとに書いたものほど強い。
   @layer ＝ CSS の決まりをグループに分け、グループどうしの強さを、セレクタの細かさに関係なく決めるしくみ。
-  amplify は、ログイン画面の部品（Amplify UI。src/app/login/LoginScreen.tsx）の見た目です。
-  Tailwind の土台（base）より強くしてログイン画面の見た目は今までどおりにしつつ、
-  Tailwind のクラス（utilities）より弱くして、ログインしたあとの画面で Tailwind のクラスが負けないようにします。
+  以前は、ログイン画面の部品（Amplify UI）の見た目を入れる「amplify」のレイヤーを、base と components の間に置いていました。
+  Cloudflare 移行の CF-6 で、ログイン画面は Tailwind のクラスで描く共通の部品（packages/ui/src/AuthScreen.tsx）になり、
+  Amplify UI の見た目を読み込まなくなったので、そのレイヤーは外しました。
   （最初に出てきた順で強さが決まるので、tailwindcss を読み込むより前に書く）
 */
-@layer theme, base, amplify, components, utilities;
+@layer theme, base, components, utilities;
 
 @import "tailwindcss";
 /*

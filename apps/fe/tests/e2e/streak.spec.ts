@@ -1,6 +1,6 @@
 /*
   ================================================================
-  連続学習日数（M11）の通し確認（ログインのテストは sandbox のバックエンドが必要）
+  連続学習日数（M11）の通し確認（ログインのテストは手元の API〈cf dev〉が必要）
   ================================================================
   docs/spec/03-features.md 6章を、本物のブラウザで確かめます。
     1. ゲスト：トップページに「ログインすると記録できます」の案内が出る
@@ -9,12 +9,11 @@
     3. スマホ幅（375px）で、トップページが横にはみ出さない
 
   毎回「まだ一度も解いていない」状態から始めるため、テストの前に、この利用者の UserStats を消します。
-  テスト用の利用者は、sandbox の Cognito に管理者の操作で作ります（tests/integration/test-users.ts）。
+  テスト用の利用者は、手元の API（cf dev）の D1 に作ります（tests/e2e/helpers/local-api.ts）。
 */
-import { DeleteCommand } from "@aws-sdk/lib-dynamodb";
 import { expect, test, type Page } from "@playwright/test";
 
-import { adminDdb, ensureTestUser, sandboxTables, type TestUser } from "../integration/test-users";
+import { clearUserRows, ensureTestUser, login as signInAs, type TestUser } from "./helpers/local-api";
 
 /** ログインして問題を解く利用者 */
 let member: TestUser;
@@ -23,19 +22,15 @@ test.beforeAll(async () => {
   member = await ensureTestUser("e2e-streak-member");
 });
 
-/** この利用者の連続日数の記録（UserStats）を消して、まだ一度も解いていない状態にする */
-async function resetStats(sub: string) {
-  const { ddb } = adminDdb();
-  const table = sandboxTables(["UserStats"]).UserStats;
-  await ddb.send(new DeleteCommand({ TableName: table, Key: { id: sub } }));
+/** この利用者の連続日数の記録（UserStats）を、手元の D1 から消して、まだ一度も解いていない状態にする */
+async function resetStats(user: TestUser) {
+  await clearUserRows(user, ["UserStats"]);
 }
 
 /** ログイン画面から、指定した利用者でログインし、戻り先に移動するまで待つ（mypage.spec.ts と同じ手順） */
 async function login(page: Page, user: TestUser, next: string) {
-  await page.goto(`/login?next=${next}`);
-  await page.getByLabel("Eメール").or(page.getByLabel("メールアドレス")).first().fill(user.email);
-  await page.getByLabel("パスワード", { exact: true }).fill(user.password);
-  await page.getByRole("button", { name: "サインイン" }).first().click();
+  // 共通のログイン画面（AuthScreen）から入力して、ログインが終わるまで待つ（tests/e2e/helpers/local-api.ts）
+  await signInAs(page, user, next);
   // ログインできたかは、ヘッダーのログイン状態の印（data-auth）で確かめる。スマホ幅（640px 未満）では
   // ログアウトのボタンが「メニュー」の中に隠れていて見えないため（2026-11-29 スマホのデザイン）
   await expect(page.getByRole("banner")).toHaveAttribute("data-auth", "authenticated");
@@ -47,7 +42,7 @@ test("ゲスト：トップページに、ログインすると記録できる�
 });
 
 test("ログインした利用者：1問解くと、トップページとマイページに「1日連続」が出る", async ({ page }) => {
-  await resetStats(member.sub);
+  await resetStats(member);
   await login(page, member, "/");
 
   // まだ解いていないので「今日から…」の案内

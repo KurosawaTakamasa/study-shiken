@@ -1,36 +1,32 @@
 /*
   ================================================================
-  アカウントの設定（/mypage/account）の通し確認（2026-11-29 docs/spec/10-multi-exam.md 9-11）
+  アカウントの設定（/mypage/account）の通し確認（2026-11-29 docs/spec/10-multi-exam.md 9-11。CF-6 から手元の API で）
   ================================================================
-    1. ゲストには、ログインの案内が出る（sandbox がなくても動く）
+    1. ゲストには、ログインの案内が出る
     2. ログインした利用者で、パスワードを変える → 新しいパスワードでログインし直せる → 元のパスワードに戻す
-       （決まりを満たさない・2回の入力が違う・今のパスワードが違う、のときの文も確かめる）
+       （決まりを満たさない・2回の入力が違う・今のパスワードが違う・回数の制限、のときの文も確かめる）
+       パスワードの変更は、本物の手元の API（Better Auth の /auth/change-password）で確かめます。
     3. メールアドレスの変更の流れ：新しいアドレス → 確認コードの入力欄 → まちがったコードの文 → 正しいコードで「変えました」
-       sandbox では確認コードのメールを受け取れず、本当に変えるとテスト用の利用者のアドレスが壊れるので、
-       Cognito への UpdateUserAttributes・VerifyUserAttribute・GetUser の通信を page.route で横取りして、決まった答えを返します
-       （Cognito には届かないので、テスト用の利用者のアドレスは変わらない）。
+       手元の API は確認コードをメールで送らず、ログに出すだけなので、テストからはコードを読めません。
+       そこで、このサイトの /api/auth/email-otp/request-email-change・change-email への通信を page.route で横取りして、
+       決まった答えを返します（API には届かないので、テスト用の利用者のアドレスは変わらない）。
+       変えたあとに今のアドレスを読み直す /api/auth/get-session は、本物の答えのアドレスだけを新しいものに差しかえます。
     どのテストでも、パスワードや確認コードが URL に出ていないことを確かめます。
 
-  使うもの：apps/portal/amplify_outputs.json（sandbox）と、テスト用の利用者。
-  利用者は user.spec.ts と同じ ensureTestUser で作りますが、名前は「portal-password」にしています。
-  パスワードを変えるテストなので、ほかの E2E（aif-e2e を使う）と同じ利用者だと、同時に動いたときにログインできなくなるためです。
-  それでも、パスワードを変えるので、ほかのテストと同時には動かさないでください（このファイルの中も1つずつ順に動かす）。
+  使うもの：手元の API（playwright.config.ts が動かす）と、テスト用の利用者「portal-password」
+  （./local-user.ts の ensureLocalUser で作る）。パスワードを変えるテストなので、ほかの E2E と同じ利用者だと、
+  同時に動いたときにログインできなくなるため、専用の利用者にしています（このファイルの中も1つずつ順に動かす）。
+  前の実行が途中で止まって、パスワードが変わったままになっていても、最初に元へ戻します（restorePassword）。
 */
-import fs from "node:fs";
+// test・expect は、テストごとに別の送り元の IP を名乗る準備をしたもの（./fixtures.ts。手元の API の回数の制限のため）
+import { expect, test, testClientIp, type Page, type Request } from "./fixtures";
+import { RATE_LIMIT_WAIT_MS, ensureLocalUser, type LocalTestUser } from "./local-user";
 
-import { expect, test, type Page, type Request } from "@playwright/test";
+/** 手元の API（cf dev）。最初にパスワードを元へ戻すときだけ、直接呼ぶ */
+const API_ORIGIN = process.env.API_ORIGIN ?? "http://localhost:8787";
 
-import { ensureTestUser, type TestUser } from "../../../fe/tests/integration/test-users";
-
-/** sandbox の接続先（なければ null。null ならログインが要るテストを飛ばす） */
-const outputs = (() => {
-  try {
-    const o = JSON.parse(fs.readFileSync("amplify_outputs.json", "utf8"));
-    return o.custom?.backendType === "sandbox" ? (o as { auth: { aws_region: string } }) : null;
-  } catch {
-    return null;
-  }
-})();
+/** テストで変える先のパスワード（手元だけのテスト用の値。決まり＝8文字以上・英大文字・英小文字・数字・記号 を満たす） */
+const CHANGED_PASSWORD = "Portal-Changed-Passw0rd!";
 
 // パスワードを変えるので、このファイルのテストは1つずつ順に動かす
 test.describe.configure({ mode: "serial" });
@@ -56,6 +52,35 @@ function errorBox(page: Page) {
   return page.locator('[role="alert"]:not(#__next-route-announcer__)');
 }
 
+/**
+ * 前の実行が途中で止まり、パスワードが CHANGED_PASSWORD のままになっていたら、元のパスワードに戻す。
+ * 手元の API に直接ログインして、その cookie で /auth/change-password を呼びます。
+ * origin の見出しは、API が受け付ける画面のサイト（TRUSTED_ORIGINS にある http://localhost:3002）にします
+ * （Better Auth は、ほかのサイトからの書き込みの要求を断るため）。
+ *
+ * @param user テスト用の利用者
+ */
+async function restorePassword(user: LocalTestUser) {
+  // cf-connecting-ip ＝ 送り元の IP。回数の制限をほかのテストと分けるため（./fixtures.ts の説明）
+  const headers = { "content-type": "application/json", origin: "http://localhost:3002", "cf-connecting-ip": testClientIp() };
+  const signIn = async (password: string) =>
+    fetch(`${API_ORIGIN}/auth/sign-in/email`, { method: "POST", headers, body: JSON.stringify({ email: user.email, password }) });
+  if ((await signIn(user.password)).ok) return; // 元のパスワードのまま
+  const res = await signIn(CHANGED_PASSWORD);
+  if (!res.ok) throw new Error(`テスト用の利用者にログインできません（状態番号 ${res.status}）`);
+  // Set-Cookie の「名前=値」の部分だけを集めて、次の要求の cookie にする
+  const cookie = res.headers
+    .getSetCookie()
+    .map((c) => c.split(";")[0])
+    .join("; ");
+  const changed = await fetch(`${API_ORIGIN}/auth/change-password`, {
+    method: "POST",
+    headers: { ...headers, cookie },
+    body: JSON.stringify({ currentPassword: CHANGED_PASSWORD, newPassword: user.password }),
+  });
+  if (!changed.ok) throw new Error(`テスト用の利用者のパスワードを戻せません（状態番号 ${changed.status}）`);
+}
+
 test("ゲストには、ログインの案内が出る", async ({ page }) => {
   await page.goto("/mypage/account");
   const notice = page.getByTestId("account-login");
@@ -66,11 +91,12 @@ test("ゲストには、ログインの案内が出る", async ({ page }) => {
 });
 
 test.describe("ログインした利用者", () => {
-  test.skip(!outputs, "apps/portal/amplify_outputs.json（sandbox）がないので飛ばします");
-
-  let user: TestUser;
+  let user: LocalTestUser;
   test.beforeAll(async () => {
-    user = await ensureTestUser("portal-password");
+    // 回数の制限にかかったときに、待ってやり直す分だけ、時間の上限をのばす（./local-user.ts の説明）
+    test.setTimeout(60_000 + RATE_LIMIT_WAIT_MS);
+    user = await ensureLocalUser("portal-password");
+    await restorePassword(user);
   });
 
   /**
@@ -81,9 +107,10 @@ test.describe("ログインした利用者", () => {
    */
   async function login(page: Page, password: string) {
     await page.goto("/login?next=%2Fmypage%2Faccount");
-    await page.getByLabel("Eメール").or(page.getByLabel("メールアドレス")).first().fill(user.email);
+    await page.getByLabel("メールアドレス").fill(user.email);
     await page.getByLabel("パスワード", { exact: true }).fill(password);
-    await page.getByRole("button", { name: "サインイン" }).first().click();
+    // 「ログイン」はタブとボタンの両方にあるので、ボタン（role="button"）を押す
+    await page.getByRole("button", { name: "ログイン", exact: true }).click();
     await expect(page).toHaveURL(/\/mypage\/account$/);
     await expect(page.getByTestId("current-email")).toHaveText(user.email);
   }
@@ -107,7 +134,7 @@ test.describe("ログインした利用者", () => {
   test("マイページから設定へ移れて、パスワードを変えられる（変えたあと元に戻す）", async ({ page }) => {
     const urls = recordUrls(page);
     const original = user.password;
-    const changed = `Bb2#${Date.now()}`;
+    const changed = CHANGED_PASSWORD;
 
     await login(page, original);
     // 入口のマイページからのリンク
@@ -126,29 +153,21 @@ test.describe("ログインした利用者", () => {
     await expect(errorBox(page)).toContainText("新しいパスワードに、次のものが足りません：8文字以上");
     await changePassword(page, original, changed, `${changed}x`);
     await expect(errorBox(page)).toContainText("2回目の入力と一致しません");
+
+    // 今のパスワードが違う（本物の手元の API が INVALID_PASSWORD で断る）
+    await changePassword(page, `${original}wrong`, changed);
+    await expect(errorBox(page)).toContainText("今のパスワードが違うようです");
+
     /*
-      Cognito が断るとき（今のパスワードが違う・回数の制限）の文。
-      本物の Cognito にまちがったパスワードを送ると、テストを何回か動かすうちに回数の制限にかかり、
-      本当の変更まで断られるようになるので、ChangePassword の答えを差しかえて確かめます（Cognito には届かない）。
+      回数の制限（429）の文。本物の API で回数の制限にかけると、しばらくほかのテストも動かなくなるので、
+      このサイトの /api/auth/change-password の答えだけを差しかえて確かめます（API には届かない）。
     */
-    const cognitoUrl = `https://cognito-idp.${outputs!.auth.aws_region}.amazonaws.com/`;
-    for (const [type, text] of [
-      ["NotAuthorizedException", "今のパスワードが違うようです"],
-      ["LimitExceededException", "しばらく時間をおいてから"],
-    ] as const) {
-      await page.route(cognitoUrl, (route) =>
-        route.request().headers()["x-amz-target"]?.endsWith(".ChangePassword")
-          ? route.fulfill({
-              status: 400,
-              contentType: "application/x-amz-json-1.1",
-              body: JSON.stringify({ __type: type, message: "faked" }),
-            })
-          : route.continue(),
-      );
-      await changePassword(page, `${original}wrong`, changed);
-      await expect(errorBox(page)).toContainText(text);
-      await page.unroute(cognitoUrl);
-    }
+    await page.route("**/api/auth/change-password", (route) =>
+      route.fulfill({ status: 429, json: { message: "Too many requests. Please try again later." } }),
+    );
+    await changePassword(page, original, changed);
+    await expect(errorBox(page)).toContainText("しばらく時間をおいてから");
+    await page.unroute("**/api/auth/change-password");
 
     // 変える
     await changePassword(page, original, changed);
@@ -160,7 +179,7 @@ test.describe("ログインした利用者", () => {
     await expect(page.locator("header").getByRole("link", { name: "ログイン", exact: true })).toBeVisible();
     await login(page, changed);
 
-    // 元に戻す（ほかのテストが同じ利用者を使っても困らないように）
+    // 元に戻す（次に動かしたときも、同じパスワードでログインできるように）
     await changePassword(page, changed, original);
     await expect(page.getByTestId("password-done")).toBeVisible();
 
@@ -168,53 +187,44 @@ test.describe("ログインした利用者", () => {
     for (const u of urls) {
       expect(u).not.toContain(encodeURIComponent(original));
       expect(u).not.toContain(encodeURIComponent(changed));
+      expect(u).not.toContain(original);
+      expect(u).not.toContain(changed);
     }
   });
 
-  test("メールアドレスの変更の流れ（Cognito への通信は差しかえる。テスト用の利用者のアドレスは変わらない）", async ({ page }) => {
+  test("メールアドレスの変更の流れ（API への通信は差しかえる。テスト用の利用者のアドレスは変わらない）", async ({ page }) => {
     const urls = recordUrls(page);
-    const newEmail = "kamokub-test-portal-password-new@example.com";
-    const cognitoUrl = `https://cognito-idp.${outputs!.auth.aws_region}.amazonaws.com/`;
-    /** 横取りした操作の名前（本当に Cognito へ送っていないかを、あとで確かめる） */
+    const newEmail = "portal-password-new@e2e.example.com";
+    /** 横取りした入口の名前（本当に API へ送っていないかを、あとで確かめる） */
     const faked: string[] = [];
+    /** 横取りした要求の本文（新しいアドレス・確認コードが本文で送られていることを確かめる） */
+    const bodies: Record<string, unknown>[] = [];
     let verified = false;
 
     await login(page, user.password);
 
     /*
-      Cognito の API は、1つの URL に POST し、ヘッダー X-Amz-Target で操作を分けるしくみです。
-      変更に関わる3つの操作だけを横取りし、ほか（ログインの更新など）は本物の Cognito に送ります。
+      変更に関わる2つの入口だけを横取りし、ほか（ログイン状態の確認など）は本物の手元の API に送ります。
+      get-session は、変えたあと（verified）だけ、本物の答えのアドレスを新しいものに差しかえます。
     */
-    await page.route(cognitoUrl, async (route) => {
-      const target = route.request().headers()["x-amz-target"] ?? "";
-      const op = target.split(".").pop() ?? "";
-      const json = (status: number, body: unknown) =>
-        route.fulfill({ status, contentType: "application/x-amz-json-1.1", body: JSON.stringify(body) });
-      if (op === "UpdateUserAttributes") {
-        faked.push(op);
-        return json(200, {
-          CodeDeliveryDetailsList: [{ AttributeName: "email", DeliveryMedium: "EMAIL", Destination: "k***@e***" }],
-        });
-      }
-      if (op === "VerifyUserAttribute") {
-        faked.push(op);
-        const code = JSON.parse(route.request().postData() ?? "{}").Code;
-        if (code !== "123456") return json(400, { __type: "CodeMismatchException", message: "Invalid verification code provided" });
-        verified = true;
-        return json(200, {});
-      }
-      if (op === "GetUser" && verified) {
-        // 変えたあとに今のアドレスを読み直すところ。新しいアドレスを返す
-        return json(200, {
-          Username: user.sub,
-          UserAttributes: [
-            { Name: "sub", Value: user.sub },
-            { Name: "email", Value: newEmail },
-            { Name: "email_verified", Value: "true" },
-          ],
-        });
-      }
-      return route.continue();
+    await page.route("**/api/auth/email-otp/request-email-change", async (route) => {
+      faked.push("request-email-change");
+      bodies.push(route.request().postDataJSON());
+      await route.fulfill({ json: { success: true } });
+    });
+    await page.route("**/api/auth/email-otp/change-email", async (route) => {
+      faked.push("change-email");
+      const body = route.request().postDataJSON() as { newEmail: string; otp: string };
+      bodies.push(body);
+      if (body.otp !== "123456") return route.fulfill({ status: 400, json: { code: "INVALID_OTP", message: "Invalid OTP" } });
+      verified = true;
+      await route.fulfill({ json: { success: true } });
+    });
+    await page.route("**/api/auth/get-session", async (route) => {
+      const res = await route.fetch();
+      const json = await res.json();
+      if (verified && json?.user) json.user.email = newEmail;
+      await route.fulfill({ response: res, json });
     });
 
     const form = page.getByTestId("email-form");
@@ -231,7 +241,7 @@ test.describe("ログインした利用者", () => {
     // 確認コードを送る → コードの入力欄が出る
     await form.getByLabel("新しいメールアドレス").fill(newEmail);
     await form.getByRole("button", { name: "確認コードを送る" }).click();
-    await expect(page.getByTestId("email-code-sent")).toContainText("k***@e***");
+    await expect(page.getByTestId("email-code-sent")).toContainText(newEmail);
     const codeInput = page.getByTestId("email-code-form").getByLabel("確認コード");
     await expect(codeInput).toHaveAttribute("autocomplete", "one-time-code");
     // まだ今のアドレスのまま
@@ -247,7 +257,8 @@ test.describe("ログインした利用者", () => {
     await page.getByRole("button", { name: "メールアドレスを変える" }).click();
     await expect(page.getByTestId("email-done")).toBeVisible();
     await expect(page.getByTestId("current-email")).toHaveText(newEmail);
-    expect(faked).toEqual(["UpdateUserAttributes", "VerifyUserAttribute", "VerifyUserAttribute"]);
+    expect(faked).toEqual(["request-email-change", "change-email", "change-email"]);
+    expect(bodies).toEqual([{ newEmail }, { newEmail, otp: "000000" }, { newEmail, otp: "123456" }]);
 
     // 確認コードが URL に出ていない
     for (const u of urls) {

@@ -1,42 +1,32 @@
 /*
   ================================================================
-  ログインした人の通し確認（入口のマイページ。2026-11-29 docs/spec/10-multi-exam.md 9-11。sandbox のバックエンドが必要）
+  ログインした人の通し確認（入口のマイページ。2026-11-29 docs/spec/10-multi-exam.md 9-11。CF-6 から手元の API で）
   ================================================================
     1. ログインすると、戻り先（/mypage）へ移り、ヘッダーが「マイページ・ログアウト」になる
-    2. /mypage に、連続学習日数と、勉強している試験のカード（AWS AI）が出る（Lambda getPortalOverview の本物の結果）
-    3. 表示の確かめ：Lambda の結果をサンプルのデータに差しかえて、2つの試験のカードの中身
+    2. /mypage に、連続学習日数と、勉強している試験のカード（基本情報）が出る（手元の API の getPortalOverview の本物の結果）
+    3. 表示の確かめ：API の結果をサンプルのデータに差しかえて、2つの試験のカードの中身
        （合格の目安までの距離・AWS AI の注記・苦手な分野・次にやることのリンク・各試験のマイページへのリンク）を確かめる
     4. どの試験も勉強していなければ、試験を選ぶ案内が出る（これもサンプルのデータで）
     5. ログアウトすると、ヘッダーが「ログイン」に戻る
 
-  使うもの：
-    - apps/portal/amplify_outputs.json（npm run outputs:sandbox で、基本情報の sandbox のものをコピーしておく）
-    - テスト用の利用者（基本情報の tests/integration/test-users.ts で、sandbox の Cognito に管理者の操作で作る）。
-      AWS AI の E2E（apps/aif/tests/e2e/user.spec.ts）と同じ利用者「aif-e2e」を使います。
-      その E2E で AWS AI の回を解いているので、2 で AWS AI のカードが出ます（先に AWS AI の E2E を動かしておく）。
-  sandbox がないときは、このファイルのテストを飛ばします（ゲストのテスト auth.spec.ts だけで確かめられるように）。
+  使うもの（Cloudflare 移行の CF-6 から）：
+    - 手元の API（apps/api の cf dev。playwright.config.ts が動かす。動いていればそれを使う）
+    - テスト用の利用者「portal-e2e」（packages/ui/src/testing/local-user.ts の ensureLocalUser を ./local-user.ts から呼び、手元の API に作る）
+  以前は AWS の sandbox（amplify_outputs.json）と、AWS AI の E2E で解いた利用者を使っていましたが、
+  今は 2 の前に、このテストの中で基本情報の問題を1問解いて、記録を作ります（ほかの E2E を先に動かさなくてよい）。
 */
-import fs from "node:fs";
-
-import { expect, test, type Page } from "@playwright/test";
+// test・expect は、テストごとに別の送り元の IP を名乗る準備をしたもの（./fixtures.ts。手元の API の回数の制限のため）
+import { expect, test, type Page } from "./fixtures";
 
 import type { PortalOverview } from "../../../fe/shared/portal-overview";
-import { ensureTestUser, type TestUser } from "../../../fe/tests/integration/test-users";
 
-/** sandbox の接続先（なければ null。null ならテストを飛ばす） */
-const outputs = (() => {
-  try {
-    const o = JSON.parse(fs.readFileSync("amplify_outputs.json", "utf8"));
-    return o.custom?.backendType === "sandbox" ? (o as { data: { url: string } }) : null;
-  } catch {
-    return null;
-  }
-})();
-test.skip(!outputs, "apps/portal/amplify_outputs.json（sandbox）がないので飛ばします");
+import { RATE_LIMIT_WAIT_MS, ensureLocalUser, type LocalTestUser } from "./local-user";
 
-let user: TestUser;
+let user: LocalTestUser;
 test.beforeAll(async () => {
-  user = await ensureTestUser("aif-e2e");
+  // 回数の制限にかかったときに、待ってやり直す分だけ、時間の上限をのばす（./local-user.ts の説明）
+  test.setTimeout(60_000 + RATE_LIMIT_WAIT_MS);
+  user = await ensureLocalUser("portal-e2e");
 });
 
 /** 2つの試験を勉強している人のサンプル（表示の確かめ用） */
@@ -73,37 +63,61 @@ const SAMPLE: PortalOverview = {
 
 /**
  * getPortalOverview の結果を、渡したデータに差しかえる。
- * AppSync（GraphQL の API）への POST のうち、本文に getPortalOverview を含むものだけを横取りして、決まった答えを返します。
+ * 画面は /api/v1/getPortalOverview を呼ぶので、その通信だけを横取りして、決まった答え（JSON の値）を返します。
  *
  * @param page 画面
  * @param overview 返すデータ
  */
 async function fakeOverview(page: Page, overview: PortalOverview) {
-  await page.route(outputs!.data.url, async (route) => {
-    if (!route.request().postData()?.includes("getPortalOverview")) return route.continue();
-    await route.fulfill({ json: { data: { getPortalOverview: JSON.stringify(overview) } } });
-  });
+  await page.route("**/api/v1/getPortalOverview", (route) => route.fulfill({ json: overview }));
 }
 
 /** テスト用の利用者でログインして、マイページに移るまで待つ */
 async function login(page: Page) {
   await page.goto("/login?next=%2Fmypage");
-  await page.getByLabel("Eメール").or(page.getByLabel("メールアドレス")).first().fill(user.email);
+  await page.getByLabel("メールアドレス").fill(user.email);
+  // 「パスワード」のラベルは「パスワード（確認）」などにも含まれるので、exact で探す
   await page.getByLabel("パスワード", { exact: true }).fill(user.password);
-  await page.getByRole("button", { name: "サインイン" }).first().click();
+  // 「ログイン」はタブとボタンの両方にあるので、ボタン（role="button"）を押す
+  await page.getByRole("button", { name: "ログイン", exact: true }).click();
   await expect(page).toHaveURL(/\/mypage$/);
   await expect(page.getByRole("button", { name: "ログアウト" })).toBeVisible();
 }
 
-test("ログインすると、マイページに連続学習日数と、勉強している試験（AWS AI）のカードが出る。ログアウトで戻る", async ({ page }) => {
+/**
+ * 基本情報の問題を1問解いて、記録を作る（ログインした画面の cookie を使って、このサイトの /api/v1/… を呼ぶ）。
+ * 入口のマイページに、基本情報のカードが出るようにするためです。
+ *
+ * @param page ログインした画面
+ */
+async function solveOneFeQuestion(page: Page) {
+  const res = await page.request.post("/api/v1/getQuestions", { data: {} });
+  expect(res.ok(), await res.text()).toBe(true);
+  // 返る形は { questions: [{ body: 問題の本文, progress }] … }（正解・解説は入っていない）
+  const { questions } = (await res.json()) as { questions: { body: { id: string } }[] };
+  expect(questions.length).toBeGreaterThan(0);
+  const submitted = await page.request.post("/api/v1/submitSingle", { data: { questionId: questions[0].body.id, chosen: "ア" } });
+  expect(submitted.ok(), await submitted.text()).toBe(true);
+}
+
+test("ログインすると、マイページに連続学習日数と、勉強している試験（基本情報）のカードが出る。ログアウトで戻る", async ({ page }) => {
   await login(page);
+  await solveOneFeQuestion(page);
+  await page.reload();
   await expect(page.locator("header").getByRole("link", { name: "マイページ" })).toBeVisible();
   await expect(page.getByTestId("streak")).toContainText(/\d+日/);
-  const aif = page.getByTestId("exam-card-aif");
-  await expect(aif).toBeVisible();
-  await expect(aif).toContainText("AWS 認定 AI プラクティショナー");
-  await expect(aif).toContainText(/受験の数\d+回/);
-  await expect(aif.getByRole("link", { name: /のマイページを見る$/ })).toHaveAttribute("href", "https://aif.study-shiken.com/mypage");
+  const fe = page.getByTestId("exam-card-fe");
+  await expect(fe).toBeVisible();
+  await expect(fe).toContainText("基本情報技術者試験 科目B");
+  /*
+    リンク先は、基本情報のサイトのマイページ。サイトの URL は API の env の FE_ORIGIN で決まり、手元では http://localhost:3000 のはずですが、
+    2026-12-02 の時点の cf dev では FE_ORIGIN が空で届き、API が既定の本番の URL（https://fe.study-shiken.com）を使っています
+    （apps/api/src/routes/portal.ts の originsOf）。どちらでも「基本情報のサイトの /mypage」であることを確かめます。
+  */
+  await expect(fe.getByRole("link", { name: /のマイページを見る$/ })).toHaveAttribute(
+    "href",
+    /^(http:\/\/localhost:3000|https:\/\/fe\.study-shiken\.com)\/mypage$/,
+  );
 
   await page.getByRole("button", { name: "ログアウト" }).click();
   await expect(page).toHaveURL(/\/$/);

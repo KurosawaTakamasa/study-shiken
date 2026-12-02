@@ -7,7 +7,7 @@
   操作のたびに変わる値（状態）を持つので、ブラウザで動かす必要があります。
 
   ■ ログイン中とゲストで、呼ぶ先が違う（2026-11-29 MX-7 後半）
-    ログイン中 … Lambda（src/lib/aif-backend.ts）。startAifSession で始め、解答を選ぶたびに saveAifSession で途中保存し、
+    ログイン中 … API の Worker の操作（src/lib/aif-backend.ts）。startAifSession で始め、解答を選ぶたびに saveAifSession で途中保存し、
                  submitAifAttempt で提出する。サーバーが採点して、結果を記録に残す。
     ゲスト     … サーバーアクション（src/app/actions.ts）。startGuestExam で始め、submitGuestExam で採点する。記録は残らない。
                  ゲストが解けるのは決まった回だけ（packages/aif-core/src/guest-access.ts）。範囲の外の回では、ログインの案内を出す
@@ -178,7 +178,7 @@ export function ExamRunner({
     enterSolving(r.questions, r.answers, r.deadline === null ? null : Date.parse(r.deadline));
   }
 
-  /** 開始ボタン：ログイン中なら Lambda、ゲストならサーバーアクションで、その回の問題文を受け取る */
+  /** 開始ボタン：ログイン中なら API の操作（startAifSession）、ゲストならサーバーアクションで、その回の問題文を受け取る */
   async function begin() {
     setPhase("loading");
     setError("");

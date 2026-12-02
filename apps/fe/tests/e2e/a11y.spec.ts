@@ -1,6 +1,6 @@
 /*
   ================================================================
-  アクセシビリティ（だれでも使えること）の確認（M5。sandbox のバックエンドが必要）
+  アクセシビリティ（だれでも使えること）の確認（M5。手元の API〈cf dev〉が必要）
   ================================================================
   docs/design/guidelines.md の「操作のしやすさ」の節を、本物のブラウザで確かめます。
     1. axe で主な画面を調べ、重大度が serious・critical の問題が0件であること
@@ -12,14 +12,14 @@
        Esc（閉じる）だけで操作します。そのため、クリックではなくキーを押してテストします。
     3. スマホ幅（375px）で、主な画面が横にはみ出さないこと
 
-  ログインが必要な画面は、テスト用の利用者（e2e-a11y）で開きます（tests/integration/test-users.ts）。
+  ログインが必要な画面は、テスト用の利用者（fe-e2e-a11y）で開きます（tests/e2e/helpers/local-api.ts）。
   2026-11-16 に有料プランをやめたので、料金ページ（/pricing）と特定商取引法に基づく表記（/legal/tokushoho）は
   なくなり、調べる画面からも外しました。
 */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-import { ensureTestUser, type TestUser } from "../integration/test-users";
+import { ensureTestUser, login as signInAs, type TestUser } from "./helpers/local-api";
 import { ARTICLES } from "../../src/lib/articles";
 
 /** ゲストで解くセット（練習 第1回。5問なので、短い時間で結果画面まで進める） */
@@ -74,10 +74,8 @@ test.beforeEach(async ({ page }) => {
 
 /** ログイン画面から、テスト用の利用者でログインし、戻り先に移動するまで待つ（modes.spec.ts と同じ手順） */
 async function login(page: Page, next: string) {
-  await page.goto(`/login?next=${next}`);
-  await page.getByLabel("Eメール").or(page.getByLabel("メールアドレス")).first().fill(user.email);
-  await page.getByLabel("パスワード", { exact: true }).fill(user.password);
-  await page.getByRole("button", { name: "サインイン" }).first().click();
+  // 共通のログイン画面（AuthScreen）から入力して、ログインが終わるまで待つ（tests/e2e/helpers/local-api.ts）
+  await signInAs(page, user, next);
   await expect(page).toHaveURL(new RegExp(next));
   // URL だけでは、ログインに失敗して同じ画面に戻った場合と区別できないので、ログアウトのボタンで確かめる
   // ログインできたかは、ヘッダーのログイン状態の印（data-auth）で確かめる。スマホ幅（640px 未満）では
@@ -191,7 +189,7 @@ test.describe("axe：serious・critical の問題が0件", () => {
   });
 
   test("/mypage と /single（ログインした利用者）", async ({ page }) => {
-    // ログイン（Cognito）と、2つの画面の検査があるので、制限時間を長めにする
+    // ログインと、2つの画面の検査があるので、制限時間を長めにする
     test.setTimeout(150_000);
     await login(page, "/mypage");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -215,7 +213,14 @@ test.describe("axe：serious・critical の問題が0件", () => {
     await page.waitForLoadState("networkidle");
     await expectNoSeriousViolations(page, "/mypage/delete（チェック前）");
     await page.getByLabel("上の内容を理解しました").check();
-    await expect(page.getByRole("button", { name: "退会する", exact: true })).toBeEnabled();
+    const deleteButton = page.getByRole("button", { name: "退会する", exact: true });
+    await expect(deleteButton).toBeEnabled();
+    /*
+      ボタンは、押せない（薄い）状態から押せる状態へ、0.15秒かけて色が変わる（packages/ui/src/Button.tsx の transition）。
+      変わっている途中に検査すると、薄い文字のまま「文字と背景の色の差が足りない」と判定されるので、
+      薄さ（opacity）が 1 になる＝変わり終わるのを待ってから検査する
+    */
+    await expect(deleteButton).toHaveCSS("opacity", "1");
     await expectNoSeriousViolations(page, "/mypage/delete（チェック後）");
   });
 });
