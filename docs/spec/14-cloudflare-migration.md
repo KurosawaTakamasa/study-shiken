@@ -338,3 +338,22 @@ CF-7・CF-9 で気をつけること：
 - 作り置きの OG 画像を Workers の上で作り直す道は確かめていない（出し直せば新しくなる）。OpenNext の Node.js の Proxy（基本情報・AWS AI の proxy.ts）は「試験的」。OpenNext を上げたら、知らない回が 404 になるかを確かめる
 - dev で、新規登録 → 確認コード → パスワードの再設定 を開発者が手で1回通す（確認コードは、SES の鍵を入れるまでは Worker のログに出る）
 - CI（GitHub と連携して dev に自動で出す）は、まだ作っていない
+
+---
+
+## 19. CF-9（記録の移し替えの練習）の結果（2026-12-02。ブランチ cloudflare）
+
+| 項目 | 決めたこと・結果 |
+| --- | --- |
+| 本番の見分け方 | 表の名前は `<モデル>-<API の ID>-NONE`。AppSync の API の目印（`amplify:branch-name`）で、本番（main）の ID を確かめた。Cognito は main の目印のついたプール（`ap-northeast-1_c5rBn0GwW`。アプリクライアントは SRP を許している）。sandbox・dev のプールと取り違えない |
+| 書き出し | `cd apps/api && npm run migrate:export -- --api-id <本番の ID> --user-pool-id <本番のプール> --out <リポジトリの外のフォルダ>`。AWS には読む操作（Scan・ListUsers・ListUsersInGroup・ListTables）だけ。書き出し先がリポジトリの中なら断る。CLF・SAA の表（Cert*）は AWS にないので0件 |
+| 変換 | `scripts/migrate/lib/transform.ts`（テスト `tests/migrate-transform.test.ts` 9件）。真偽値は 0・1、JSON は文字列、日時の穴は別の日時で埋める、学習日記の id は `<userId>#<日付>`。D1 にない項目は捨てて数える（今回0件）。利用者は Cognito の sub を id にして「パスワードなし」で入れる。UNCONFIRMED と、重なるメールアドレスは移さない |
+| 読み込み | `npm run migrate:load -- --in <フォルダ> --d1-id <D1 の ID> [--reset] [--dry-run]`。記録は INSERT OR REPLACE、利用者は「同じ id なら書きかえ」（REPLACE だと、移った人のパスワードの記録が cascade で消えるため）。何回流しても重ならない。dev 以外の D1 には `--production` が要る |
+| 照らし合わせ | 件数（表ごと・移した利用者）と、**全部の行・全部の項目の中身**を比べる |
+| 結果（dev の D1） | 本番から書き出した ExamSession 17・Attempt 14・AnswerHistory 524・UserSettings 2・UserStats 5・Rating 1・ShareCard 29・SnsPostLog 18・AifAnswerHistory 81・利用者 7（ほかは0件）が、**件数・中身ともすべて一致**。2回めに流しても重ならないことも確かめた。持ち主のいない記録は0件 |
+| dev のログイン | dev の API に、本番の Cognito の値（`COGNITO_USER_POOL_ID`・`COGNITO_CLIENT_ID`。秘密ではない）と `LEGACY_MIGRATION_UNTIL=2027-03-02` を入れた。Cognito にはパスワードの確かめを頼むだけで、設定も利用者も変えない。架空のアドレスでは「違います」（401）が返ることを確かめた |
+| 個人の情報 | 書き出したファイルは作業用の場所（Git・Dropbox の外。持ち主だけが読める）に置き、練習が終わったら消す |
+
+残っていること：
+- **開発者が、自分の本番のメールアドレスとパスワードで dev の入口にログイン**し、Cognito から移ること（本物の SRP）と、基本情報・AWS AI のマイページに自分の記録が出ることを確かめる
+- 切り替えの日（CF-10）は、AWS 側の書き込みを止めてから、本番の D1 に同じ手順（`--production`）で流す

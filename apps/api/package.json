@@ -10,7 +10,9 @@
     "typecheck": "tsc -p tsconfig.json",
     "db:migrate:local": "cf d1 migrations apply 00000000-0000-4000-8000-000000000001 --local",
     "content:build-fe-pool": "tsx scripts/build-fe-pool.ts",
-    "deploy:dev": "test -n \"$DEV_WORKERS_DEV\" && cf deploy --mode dev"
+    "deploy:dev": "test -n \"$DEV_WORKERS_DEV\" && cf deploy --mode dev",
+    "migrate:export": "tsx scripts/migrate/export-aws.ts",
+    "migrate:load": "tsx scripts/migrate/load-d1.ts"
   },
   "dependencies": {
     "aws4fetch": "^1.0.20",

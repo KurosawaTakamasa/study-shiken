@@ -23,8 +23,8 @@
                         手元では npm run db:migrate:local で表を作る。
                         dev 用の D1 は CF-8 で作った（DEV_D1_ID）。本番用は切り替えの前に作る（id は秘密ではない）
 
-  Cognito から移すための値（COGNITO_USER_POOL_ID・COGNITO_CLIENT_ID・LEGACY_MIGRATION_UNTIL）は、
-  切り替え（CF-10）の日が決まったときに足します。それまでは Cognito から移す処理は動きません。
+  Cognito から移すための値（COGNITO_USER_POOL_ID・COGNITO_CLIENT_ID・LEGACY_MIGRATION_UNTIL）は env の中に説明があります。
+  本番の LEGACY_MIGRATION_UNTIL は、切り替え（CF-10）の日が決まったときに書きます。それまで本番では移す処理は動きません。
 */
 
 import { bindings, defineConfig, triggers } from "cf/config";
@@ -86,6 +86,9 @@ const PRODUCTION_SITES: Sites = {
 */
 const DEV_MAIL_MODE: "ses" | "log" = "log";
 
+/** 今の本番の Cognito（Amplify の main のブランチ）。CF-9 で確かめた。秘密ではない */
+const PRODUCTION_COGNITO = { userPoolId: "ap-northeast-1_c5rBn0GwW", clientId: "2pn8odpt1tkbsp0kcmdjcihedj" };
+
 export default defineConfig(({ mode }) => {
   const target = mode === "development" ? "local" : mode === "dev" ? "dev" : "production";
   // dev に出すのに workers.dev の名前がないと、URL が壊れたまま出てしまうので止める
@@ -124,6 +127,18 @@ export default defineConfig(({ mode }) => {
           ここも投稿すると同じ問題が2回投稿される。切り替えの日に、AWS の投稿を止めてから本番だけ "true" にする（dev はずっと "false"）
         */
         SNS_POST_ENABLED: bindings.text("false"),
+        /*
+          今の Cognito から、初めてのログインで利用者を移す（src/auth/legacy-migration.ts）。値は秘密ではない
+          （今もブラウザに配っている amplify_outputs.json に入っている値）。Cognito にはパスワードの確かめ（SRP）を
+          頼むだけで、Cognito の設定も利用者も変えない。
+            dev   … 本番の Cognito（main）を使う。CF-9 で本番の記録を dev の D1 に移したので、開発者が自分の本番の
+                    メールアドレスとパスワードで dev にログインして、自分の記録が出るかを確かめるため
+            本番  … 切り替え（CF-10）の日が決まったら、LEGACY_MIGRATION_UNTIL に「切り替えの日＋90日」を書く。
+                    空のあいだは移す処理が動かない（auth/index.ts の isLegacyMigrationOpen）
+        */
+        COGNITO_USER_POOL_ID: bindings.text(target === "local" ? "" : PRODUCTION_COGNITO.userPoolId),
+        COGNITO_CLIENT_ID: bindings.text(target === "local" ? "" : PRODUCTION_COGNITO.clientId),
+        LEGACY_MIGRATION_UNTIL: bindings.text(target === "dev" ? "2027-03-02" : ""),
         X_API_KEY: bindings.secret(),
         X_API_SECRET: bindings.secret(),
         X_ACCESS_TOKEN: bindings.secret(),
