@@ -77,10 +77,12 @@ export async function setupApi(options: { testUsers?: boolean; legacy?: LegacyVe
       modules: true,
       script: "export default { fetch() { return new Response('') } }",
       d1Databases: { DB: "test" },
+      r2Buckets: ["BACKUP"],
     }),
   );
   const env: Bindings = {
     DB: (await mf.getD1Database("DB")) as unknown as D1Database,
+    BACKUP: (await mf.getR2Bucket("BACKUP")) as unknown as R2Bucket,
     BETTER_AUTH_SECRET: "test-only-secret-0123456789abcdef0123456789",
     AUTH_BASE_URL: "http://localhost:8787",
     TRUSTED_ORIGINS: TEST_ORIGIN,

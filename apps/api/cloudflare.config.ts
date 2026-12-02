@@ -112,8 +112,14 @@ export default defineConfig(({ mode }) => {
         定期実行（Cron Trigger）。時刻は UTC で書く（日本の時刻の9時間前）。何をするかは src/scheduled/index.ts
           "30 22 * * *" … 日本の 7:30。X に「今日の1問」を投稿する（SNS_POST_ENABLED が true のときだけ）
           "0 18 * * *"  … 日本の 3:00。期限を過ぎたシェアのカードを消す
+          "0 19 * * SUN" … 日本の月曜 4:00。D1 の中身を R2 に控える
       */
-      triggers: [triggers.scheduled({ schedule: "30 22 * * *" }), triggers.scheduled({ schedule: "0 18 * * *" })],
+      triggers: [
+        triggers.scheduled({ schedule: "30 22 * * *" }),
+        triggers.scheduled({ schedule: "0 18 * * *" }),
+        // 日曜の UTC 19:00 ＝ 日本の月曜 4:00。D1 の中身を R2 に控える（src/scheduled/backup.ts）
+        triggers.scheduled({ schedule: "0 19 * * SUN" }),
+      ],
       env: {
         AUTH_BASE_URL: bindings.text(target === "local" ? "http://localhost:8787" : target === "dev" ? sites.portal : "https://study-shiken.com"),
         TRUSTED_ORIGINS: bindings.text(Object.values(sites).join(",")),
@@ -149,6 +155,8 @@ export default defineConfig(({ mode }) => {
         X_API_SECRET: bindings.secret(),
         X_ACCESS_TOKEN: bindings.secret(),
         X_ACCESS_TOKEN_SECRET: bindings.secret(),
+        // 週1回の D1 の控えの置き場所（2026-12-02 に作った。本番 study-shiken-backup・dev study-shiken-backup-dev）
+        BACKUP: bindings.r2({ name: target === "dev" ? "study-shiken-backup-dev" : "study-shiken-backup" }),
         DB: bindings.d1({
           name: target === "dev" ? "study-shiken-dev" : "study-shiken",
           id: target === "local" ? LOCAL_D1_ID : target === "dev" ? DEV_D1_ID : PRODUCTION_D1_ID,

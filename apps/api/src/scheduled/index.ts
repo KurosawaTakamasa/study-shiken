@@ -9,6 +9,7 @@
   cron の時刻は UTC（協定世界時）で書きます。日本の時刻は UTC の9時間あとです。
     "30 22 * * *" … 毎日 UTC 22:30 ＝ 日本の 7:30。X に「今日の1問」を投稿する（今の Lambda と同じ時刻）
     "0 18 * * *"  … 毎日 UTC 18:00 ＝ 日本の 3:00。期限を過ぎたシェアのカードを消す（使う人の少ない時間）
+    "0 19 * * SUN" … 日曜 UTC 19:00 ＝ 日本の月曜 4:00。D1 の中身を R2 に控える（backup.ts）
 
   ■ シェアのカードを消す理由
     今の DynamoDB では、ttl（この時刻を過ぎたら消してよい）を付けておくと、AWS が自動で消していました。
@@ -17,12 +18,15 @@
 
 import type { Bindings } from "../env";
 import type { Mailer } from "../lib/mail";
+import { backupD1 } from "./backup";
 import { snsDailyPost, type SnsPostDeps } from "./sns-daily-post";
 
 /** X への投稿の時刻（UTC 22:30 ＝ 日本の 7:30） */
 export const CRON_SNS_DAILY_POST = "30 22 * * *";
 /** シェアのカードの片付けの時刻（UTC 18:00 ＝ 日本の 3:00） */
 export const CRON_SHARE_CARD_CLEANUP = "0 18 * * *";
+/** D1 の控えの時刻（日曜の UTC 19:00 ＝ 日本の月曜 4:00） */
+export const CRON_WEEKLY_BACKUP = "0 19 * * SUN";
 
 /**
  * 期限（ttl。1970年からの秒数）を過ぎたシェアのカードを消す。
@@ -55,6 +59,11 @@ export async function runScheduled(
   if (cron === CRON_SHARE_CARD_CLEANUP) {
     const count = await cleanupShareCards(env.DB);
     console.log(`期限を過ぎたシェアのカードを ${count} 件消しました`);
+    return;
+  }
+  if (cron === CRON_WEEKLY_BACKUP) {
+    const r = await backupD1(env.DB, env.BACKUP);
+    console.log(`D1 の控えを ${r.key} に書きました（${Object.values(r.counts).reduce((a, b) => a + b, 0)} 行）。古い控えを ${r.deleted.length} 個消しました`);
     return;
   }
   // 設定と食い違っている（時刻を変えたのに、ここを直し忘れた）。気づけるようにエラーにする

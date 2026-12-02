@@ -22,6 +22,8 @@ import type { Mail } from "./lib/mail";
  */
 export type Bindings = {
   DB: D1Database;
+  /** 週1回の D1 の控えを置く R2（src/scheduled/backup.ts）。だれにも公開していない入れ物 */
+  BACKUP: R2Bucket;
   /** 秘密：ログインの印の署名・暗号に使う鍵（32文字以上のでたらめな文字列） */
   BETTER_AUTH_SECRET: string;
   /** ログインのしくみの基準の URL（本番は https://study-shiken.com） */
