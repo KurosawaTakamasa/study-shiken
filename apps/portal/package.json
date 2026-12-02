@@ -9,7 +9,8 @@
     "start": "next start -p 3002",
     "lint": "eslint",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "deploy:dev": "NEXT_PUBLIC_PORTAL_ORIGIN=https://study-shiken-portal-dev.study-shiken.workers.dev opennextjs-cloudflare build && opennextjs-cloudflare deploy --env dev"
   },
   "dependencies": {
     "@study-shiken/ui": "*",

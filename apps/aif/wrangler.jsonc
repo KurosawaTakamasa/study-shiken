@@ -1,0 +1,41 @@
+/*
+  AWS 認定 AI プラクティショナー（aif.study-shiken.com）を Cloudflare Workers で動かす設定（Cloudflare 移行の CF-8。入口・基本情報と同じ形）。
+  OpenNext（@opennextjs/cloudflare）が Next.js のビルドの結果を、Worker 1つで動く形（.open-next/）に変えます。
+    main   … Worker の入口のプログラム（OpenNext が作る）
+    assets … 画像・CSS などの、そのまま配るファイル（OpenNext が .open-next/assets に集める）
+    compatibility_flags の nodejs_compat … Node.js の標準の機能を Workers の中で使えるようにする指定。Next.js に必要
+    r2_buckets … "use cache" やページの作り置きの置き場所（R2）
+    services の WORKER_SELF_REFERENCE … Worker が自分自身を呼ぶための口（OpenNext のキャッシュの再検証で使う）
+    services の API … API の Worker（apps/api）を呼ぶ口（Service Binding）。画面の /api/… をここへ取り次ぐ（packages/ui/src/api/proxy.ts）
+*/
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "study-shiken-aif",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // "use cache" の結果をしまう R2 の入れ物（手元では wrangler が自動で仮のものを作る。本番用は CF-8 で作る）
+  "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "study-shiken-aif-cache" }],
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "study-shiken-aif" },
+    { "binding": "API", "service": "study-shiken-api" }
+  ],
+  "observability": { "enabled": true },
+  /*
+    env.dev … dev（確かめ用。CF-8）の Worker。npx opennextjs-cloudflare deploy --env dev で出す（package.json の deploy:dev）。
+    名前・作り置きの置き場所（R2）・API のつなぎ先を、dev のものにする（本番の Worker・R2・API には触らない）。
+    URL は https://study-shiken-aif-dev.<アカウントの workers.dev の名前>
+  */
+  "env": {
+    "dev": {
+      "name": "study-shiken-aif-dev",
+      "workers_dev": true,
+      "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "study-shiken-aif-cache-dev" }],
+      "services": [
+        { "binding": "WORKER_SELF_REFERENCE", "service": "study-shiken-aif-dev" },
+        { "binding": "API", "service": "study-shiken-api-dev" }
+      ]
+    }
+  }
+}

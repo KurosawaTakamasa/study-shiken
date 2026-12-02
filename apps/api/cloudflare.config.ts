@@ -21,7 +21,7 @@
       bindings.d1     … D1（Cloudflare の SQLite のデータベース）。表の作り方は migrations/ の SQL で、
                         cf d1 migrations apply が順に流す（migrations/ はこのコマンドのもとからの置き場所）。
                         手元では npm run db:migrate:local で表を作る。
-                        本番用・dev 用の D1 は CF-8 で作り、そのときに本物の id に替える（id は秘密ではない）
+                        dev 用の D1 は CF-8 で作った（DEV_D1_ID）。本番用は切り替えの前に作る（id は秘密ではない）
 
   Cognito から移すための値（COGNITO_USER_POOL_ID・COGNITO_CLIENT_ID・LEGACY_MIGRATION_UNTIL）は、
   切り替え（CF-10）の日が決まったときに足します。それまでは Cognito から移す処理は動きません。
@@ -31,30 +31,66 @@ import { bindings, defineConfig, triggers } from "cf/config";
 
 /** 手元の D1 の仮の ID（package.json の db:migrate:local と同じ値） */
 const LOCAL_D1_ID = "00000000-0000-4000-8000-000000000001";
+/** dev の D1（study-shiken-dev。2026-12-02 に CF-8 で作った。ID は秘密ではない） */
+const DEV_D1_ID = "b25c5337-08a5-4fa6-9d4e-6a41751425f2";
+/** 本番の D1。まだ作っていない（切り替えの前〈CF-9・CF-10〉に作って、ここに書く）。仮の値のままでは本番に出せない */
+const PRODUCTION_D1_ID = LOCAL_D1_ID;
 
-/** 画面のサイト（ログインなどの書き込みを受け付ける相手）。本番 */
-const PRODUCTION_ORIGINS = [
-  "https://study-shiken.com",
-  "https://fe.study-shiken.com",
-  "https://aif.study-shiken.com",
-  "https://joho1.study-shiken.com",
-  "https://bio.study-shiken.com",
-  "https://clf.study-shiken.com",
-  "https://saa.study-shiken.com",
-];
-/** 手元の開発の画面のサイト（各アプリの npm run dev のポート） */
-const LOCAL_ORIGINS = [3000, 3001, 3002, 3003, 3004, 3005, 3006].map((port) => `http://localhost:${port}`);
+/**
+ * dev の画面のサイトの URL の終わりの部分（<Worker の名前>.<この部分>）。Cloudflare のアカウントの workers.dev の名前。
+ * dev の画面の Worker を最初に出したときの URL から写す（秘密ではない）
+ */
+const DEV_WORKERS_DEV = "study-shiken.workers.dev";
+
+/** 3つの置き場所（手元・dev・本番）ごとの、画面のサイトの URL */
+type Sites = { portal: string; fe: string; aif: string; joho1: string; bio: string; clf: string; saa: string };
+
+const LOCAL_SITES: Sites = {
+  portal: "http://localhost:3002",
+  fe: "http://localhost:3000",
+  aif: "http://localhost:3001",
+  joho1: "http://localhost:3003",
+  bio: "http://localhost:3004",
+  // CLF・SAA の画面はまだない（AWS-8）。手元のポートは、作るときに決めた番号に合わせる
+  clf: "http://localhost:3005",
+  saa: "http://localhost:3006",
+};
+const DEV_SITES: Sites = {
+  portal: `https://study-shiken-portal-dev.${DEV_WORKERS_DEV}`,
+  fe: `https://study-shiken-fe-dev.${DEV_WORKERS_DEV}`,
+  aif: `https://study-shiken-aif-dev.${DEV_WORKERS_DEV}`,
+  joho1: `https://study-shiken-joho1-dev.${DEV_WORKERS_DEV}`,
+  bio: `https://study-shiken-bio-dev.${DEV_WORKERS_DEV}`,
+  clf: `https://study-shiken-clf-dev.${DEV_WORKERS_DEV}`,
+  saa: `https://study-shiken-saa-dev.${DEV_WORKERS_DEV}`,
+};
+const PRODUCTION_SITES: Sites = {
+  portal: "https://study-shiken.com",
+  fe: "https://fe.study-shiken.com",
+  aif: "https://aif.study-shiken.com",
+  joho1: "https://joho1.study-shiken.com",
+  bio: "https://bio.study-shiken.com",
+  clf: "https://clf.study-shiken.com",
+  saa: "https://saa.study-shiken.com",
+};
 
 /*
-  mode（モード）で、手元と本番の値を切りかえる。cf dev は "development"、cf deploy は "production" で動く。
-  手元（development）だけ、URL を localhost にし、cookie を共有する範囲を決めず、メールは送らずにログに出す（MAIL_MODE=log）。
-  dev の環境（CF-8）のモードは、そのときに足す。
+  mode（モード）で、手元・dev・本番の値を切りかえる。
+    cf dev                 … "development"（手元）。URL は localhost、cookie は共有しない、メールは送らずにログに出す
+    cf deploy --mode dev   … "dev"（確かめ用。CF-8）。Worker の名前は study-shiken-api-dev、D1 は study-shiken-dev。
+                              URL は *.workers.dev。workers.dev のサイトどうしは cookie を共有できないので、共有しない
+    cf deploy              … "production"（本番）。切り替え（CF-10）まで使わない
+  dev のメールは、SES の鍵を入れる（開発者の手作業。計画書の17章）までは、送らずにログに出す（cf の Worker のログで確認コードを見る）。
+  鍵を入れたら DEV_MAIL_MODE を "ses" にする。
 */
+const DEV_MAIL_MODE: "ses" | "log" = "log";
+
 export default defineConfig(({ mode }) => {
-  const local = mode === "development";
+  const target = mode === "development" ? "local" : mode === "dev" ? "dev" : "production";
+  const sites = target === "local" ? LOCAL_SITES : target === "dev" ? DEV_SITES : PRODUCTION_SITES;
   return {
     worker: {
-      name: "study-shiken-api",
+      name: target === "dev" ? "study-shiken-api-dev" : "study-shiken-api",
       compatibilityDate: "2026-11-01",
       compatibilityFlags: ["nodejs_compat"],
       entrypoint: "src/index.ts",
@@ -62,36 +98,37 @@ export default defineConfig(({ mode }) => {
       observability: { enabled: true },
       /*
         定期実行（Cron Trigger）。時刻は UTC で書く（日本の時刻の9時間前）。何をするかは src/scheduled/index.ts
-          "30 22 * * *" … 日本の 7:30。X に「今日の1問」を投稿する
+          "30 22 * * *" … 日本の 7:30。X に「今日の1問」を投稿する（SNS_POST_ENABLED が true のときだけ）
           "0 18 * * *"  … 日本の 3:00。期限を過ぎたシェアのカードを消す
       */
       triggers: [triggers.scheduled({ schedule: "30 22 * * *" }), triggers.scheduled({ schedule: "0 18 * * *" })],
       env: {
-        AUTH_BASE_URL: bindings.text(local ? "http://localhost:8787" : "https://study-shiken.com"),
-        TRUSTED_ORIGINS: bindings.text((local ? LOCAL_ORIGINS : PRODUCTION_ORIGINS).join(",")),
-        COOKIE_DOMAIN: bindings.text(local ? "" : ".study-shiken.com"),
-        MAIL_MODE: bindings.text(local ? "log" : "ses"),
+        AUTH_BASE_URL: bindings.text(target === "local" ? "http://localhost:8787" : target === "dev" ? sites.portal : "https://study-shiken.com"),
+        TRUSTED_ORIGINS: bindings.text(Object.values(sites).join(",")),
+        COOKIE_DOMAIN: bindings.text(target === "production" ? ".study-shiken.com" : ""),
+        MAIL_MODE: bindings.text(target === "local" ? "log" : target === "dev" ? DEV_MAIL_MODE : "ses"),
         BETTER_AUTH_SECRET: bindings.secret(),
         SES_ACCESS_KEY_ID: bindings.secret(),
         SES_SECRET_ACCESS_KEY: bindings.secret(),
         SHARE_TOKEN_SECRET: bindings.secret(),
         ADMIN_NOTICE_EMAIL: bindings.secret(),
-        FE_ORIGIN: bindings.text(local ? "http://localhost:3000" : "https://fe.study-shiken.com"),
-        // CLF・SAA の画面はまだない（AWS-8）。手元のポートは、作るときに決めた番号に合わせる
-        AIF_ORIGIN: bindings.text(local ? "http://localhost:3001" : "https://aif.study-shiken.com"),
-        CLF_ORIGIN: bindings.text(local ? "http://localhost:3005" : "https://clf.study-shiken.com"),
-        SAA_ORIGIN: bindings.text(local ? "http://localhost:3006" : "https://saa.study-shiken.com"),
+        FE_ORIGIN: bindings.text(sites.fe),
+        AIF_ORIGIN: bindings.text(sites.aif),
+        CLF_ORIGIN: bindings.text(sites.clf),
+        SAA_ORIGIN: bindings.text(sites.saa),
         /*
           X への自動の投稿（src/scheduled/sns-daily-post.ts）。切り替え（CF-10）までは今の AWS の Lambda が毎朝投稿しているので、
-          ここも投稿すると同じ問題が2回投稿される。切り替えの日に、AWS の投稿を止めてから "true" にする
+          ここも投稿すると同じ問題が2回投稿される。切り替えの日に、AWS の投稿を止めてから本番だけ "true" にする（dev はずっと "false"）
         */
         SNS_POST_ENABLED: bindings.text("false"),
         X_API_KEY: bindings.secret(),
         X_API_SECRET: bindings.secret(),
         X_ACCESS_TOKEN: bindings.secret(),
         X_ACCESS_TOKEN_SECRET: bindings.secret(),
-        // id は手元だけの仮の値（cf d1 migrations apply が id を求めるため）。本番用の D1 を作る CF-8 で本物に替える
-        DB: bindings.d1({ name: "study-shiken", id: LOCAL_D1_ID }),
+        DB: bindings.d1({
+          name: target === "dev" ? "study-shiken-dev" : "study-shiken",
+          id: target === "local" ? LOCAL_D1_ID : target === "dev" ? DEV_D1_ID : PRODUCTION_D1_ID,
+        }),
       },
     },
   };

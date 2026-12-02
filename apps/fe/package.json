@@ -18,7 +18,8 @@
     "seo:indexnow": "tsx scripts/indexnow.ts",
     "seed": "tsx scripts/seed.ts",
     "sandbox": "ampx sandbox",
-    "test:authz": "vitest run --config vitest.integration.config.mts"
+    "test:authz": "vitest run --config vitest.integration.config.mts",
+    "deploy:dev": "NEXT_PUBLIC_PORTAL_ORIGIN=https://study-shiken-portal-dev.study-shiken.workers.dev opennextjs-cloudflare build && opennextjs-cloudflare deploy --env dev"
   },
   "dependencies": {
     "@aws-amplify/adapter-nextjs": "^1.8.1",
