@@ -7,22 +7,25 @@
   （個人情報保護法で、利用目的を知らせることなどが求められています）。
 
   書いている内容は、このアプリの実際のしくみに合わせています。
-    - メールアドレス・パスワード … Amazon Cognito（AWS）が管理
-    - 学習の記録・受験日・文字の大きさ … Amazon DynamoDB（AWS）に保存
+    - メールアドレス・パスワード（元に戻せない形〈ハッシュ〉にしたもの）・学習の記録・受験日・文字の大きさ
+        … Cloudflare（Workers と D1）に保存（2026-12-02 に AWS から移した。docs/spec/14-cloudflare-migration.md）
+    - メールの送信 … Amazon SES（AWS）。送るメールの宛先と本文を AWS に渡す
+    - 移る前のアカウント（Amazon Cognito）… 移行の期間（apps/api/cloudflare.config.ts の LEGACY_MIGRATION_UNTIL）は、
+        まだ移っていない人の初めてのログインのときに、パスワードを確かめるためだけに使う。期間が終わったら消す（CF-11）
     - Cookie … ログインの状態を保つため（ログインのしくみが使う）
     - localStorage … ゲストの途中の解答・文字の大きさ・白黒反転などの、このブラウザでの設定
     - アクセス解析のツールは、今は使っていない（使い始めるときは、この文書も直す）
   2026-11-16 に有料プランをやめたので、契約の状態・決済サービス（Stripe）・お支払いのお知らせについての記述を外しました
   （有料プランがあったころの文面は、ブランチ paid-version に残しています）。
   2026-11-29 に、入口・基本情報・AWS AI など、スタディしけんのすべてのサイトで共通のポリシーにしました（開発者の指示）。
-  アカウントと学習の記録は、同じバックエンド（apps/fe/amplify）で、サイトをまたいで扱っています（連続学習日数は試験をまたいで1つ）。
+  アカウントと学習の記録は、同じバックエンド（2026-12-02 から apps/api。それまでは apps/fe/amplify）で、サイトをまたいで扱っています（連続学習日数は試験をまたいで1つ）。
   2026-11-29 に、基本情報のアプリ（apps/fe）から、この入口のアプリに移しました（開発者の指示。大元の入口で管理する）。
   以前の URL（fe.study-shiken.com/legal/…）は、基本情報のアプリの next.config.ts でここへ転送しています。
   運営者の氏名・問い合わせ先・制定日は src/lib/brand.ts（2026-11-10 開発者が決定）。文面は必要に応じて専門家に確認してもらいます。
 */
 
 import { LegalPage, LegalSection, NumberedList } from "@/components/legal/LegalPage";
-import { CONTACT_EMAIL, LEGAL_ESTABLISHED, LEGAL_REVISED, LEGAL_SCOPE, OPERATOR_NAME, SITE_NAME } from "@/lib/brand";
+import { CONTACT_EMAIL, LEGAL_ESTABLISHED, LEGAL_SCOPE, OPERATOR_NAME, PRIVACY_REVISED, SITE_NAME } from "@/lib/brand";
 import { publicPage } from "@/lib/seo";
 
 // 題名・説明・正規の URL（src/lib/seo.ts）
@@ -35,7 +38,7 @@ export const metadata = publicPage(
 /** プライバシーポリシーのページ */
 export default function PrivacyPage() {
   return (
-    <LegalPage title="プライバシーポリシー" path="/legal/privacy" updated={`制定日：${LEGAL_ESTABLISHED}　改定日：${LEGAL_REVISED}`}>
+    <LegalPage title="プライバシーポリシー" path="/legal/privacy" updated={`制定日：${LEGAL_ESTABLISHED}　改定日：${PRIVACY_REVISED}`}>
       <p>
         {OPERATOR_NAME}（以下「運営者」といいます）は、「{SITE_NAME}」（{LEGAL_SCOPE}。以下「本サービス」といいます）における、
         利用者の個人情報の取扱いについて、次のとおりプライバシーポリシーを定めます。
@@ -79,9 +82,14 @@ export default function PrivacyPage() {
         </p>
         <NumberedList
           items={[
-            "Amazon Web Services（アカウントの管理、データの保存、メールの送信、サイトの配信）",
+            "Cloudflare（サイトの配信、アカウントの管理、データの保存）",
+            "Amazon Web Services（メールの送信）",
           ]}
         />
+        <p>
+          また、2026年12月2日より前に登録したアカウントの情報は、Amazon Web Services（Amazon Cognito）でも管理しています。
+          この情報は、2027年3月2日までの移行の期間に、新しいしくみへ初めてログインするときの本人確認にだけ使い、期間が終わったあとに削除します。
+        </p>
         <p>
           これらの事業者は、日本の国外（米国など）でデータを取り扱うことがあります。
           各事業者は、それぞれのプライバシーポリシーに基づいて、情報を適切に管理しています。

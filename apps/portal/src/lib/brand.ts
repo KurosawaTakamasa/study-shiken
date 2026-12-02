@@ -54,6 +54,12 @@ export const LEGAL_ESTABLISHED = "2026年11月10日";
  */
 export const LEGAL_REVISED = "2026年11月29日";
 
+/**
+ * プライバシーポリシーだけの改定日（利用規約は変えていないので、LEGAL_REVISED とは分ける）。
+ * 2026-12-02：サービスを動かす場所を AWS から Cloudflare に移したので、委託先を書き直した（Cloudflare 移行の CF-10）
+ */
+export const PRIVACY_REVISED = "2026年12月2日";
+
 /** 規約・ポリシーが対象にするサイトの範囲（文書の中の「本サービス」） */
 export const LEGAL_SCOPE =
   "study-shiken.com と、そのサブドメインで提供する学習サイト（基本情報技術者試験 科目B模試〈fe.study-shiken.com〉、AWS 認定 AI プラクティショナー模試〈aif.study-shiken.com〉など）";
