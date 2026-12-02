@@ -144,3 +144,25 @@ describe("パスワードを忘れた、まだ移っていない人", () => {
     expect(r.json.user.id).toBe(sub);
   });
 });
+
+describe("先に入れておいた利用者のまちがい・Cognito の失敗", () => {
+  it("先に入れておいた（パスワードなしの）利用者が、違うパスワードでログインすると 401", async () => {
+    const r = await api.auth("/sign-in/email", { email: "imported@example.com", password: "Wrong-Passw0rd!" });
+    expect(r.status).toBe(401);
+  });
+
+  it("Cognito への確かめが失敗しても 500 にせず、「違います」（401）を返す", async () => {
+    const broken = await setupApi({
+      testUsers: false,
+      legacy: async () => {
+        throw new Error("通信に失敗しました");
+      },
+    });
+    try {
+      const r = await broken.auth("/sign-in/email", { email: "someone@example.com", password: "Some-Passw0rd!" });
+      expect(r.status).toBe(401);
+    } finally {
+      await broken.dispose();
+    }
+  });
+});

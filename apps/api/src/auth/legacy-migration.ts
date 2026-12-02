@@ -47,8 +47,19 @@ export async function migrateFromCognito(ctx: GenericEndpointContext, verify: Le
   const found = await db.findUserByEmail(email, { includeAccounts: true });
   if (found?.accounts.some((a) => a.providerId === "credential")) return;
 
-  // 2. 今の Cognito で確かめる
-  const legacy = await verify(email, password);
+  /*
+    2. 今の Cognito で確かめる。
+    Cognito への問い合わせや計算が失敗しても（通信の失敗・思いがけない応答など）、ログイン全体を 500 にはせず、
+    「確かめられなかった」として、ふつうのログインの処理に進める（移っていない人は「違います」になる）。
+    原因を探せるように、エラーの種類と文をログに残す（文は Cognito かこのプログラムが決めたもので、パスワードやメールアドレスは入らない）
+  */
+  let legacy: Awaited<ReturnType<LegacyVerifier>>;
+  try {
+    legacy = await verify(email, password);
+  } catch (e) {
+    console.error("Cognito での確かめに失敗しました", (e as Error).name, (e as Error).message);
+    return;
+  }
   if (!legacy) return;
 
   // 3. 利用者を用意する
