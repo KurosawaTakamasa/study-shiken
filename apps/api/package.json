@@ -8,6 +8,7 @@
     "dev": "cf dev",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint",
     "db:migrate:local": "cf d1 migrations apply 00000000-0000-4000-8000-000000000001 --local",
     "content:build-fe-pool": "tsx scripts/build-fe-pool.ts",
     "deploy:dev": "test -n \"$DEV_WORKERS_DEV\" && cf deploy --mode dev",
@@ -22,8 +23,11 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.0.0-rc.8",
     "@cloudflare/workers-types": "^5.20261129.1",
+    "@eslint/js": "^9.39.5",
     "cf": "^1.0.0-rc.7",
+    "eslint": "^9.39.5",
     "miniflare": "^5.20261129.0-beta",
+    "typescript-eslint": "^8.72.1",
     "vite": "^8.4.0"
   }
 }
