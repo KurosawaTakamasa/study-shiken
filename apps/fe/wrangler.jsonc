@@ -23,6 +23,13 @@
   ],
   "observability": { "enabled": true },
   /*
+    本番の URL（独自ドメイン ＝ Custom Domain）。Cloudflare が DNS の記録と証明書を自動で作り、この Worker につなぐ。
+    2026-12-02 の切り替え（CF-10）で、Amplify（CloudFront）からつなぎ替えた。
+    workers_dev: false … 本番の Worker を workers.dev の仮の URL では開けないようにする（同じページが2か所にあると、検索の評価が割れるため）
+  */
+  "routes": [{ "pattern": "fe.study-shiken.com", "custom_domain": true }],
+  "workers_dev": false,
+  /*
     env.dev … dev（確かめ用。CF-8）の Worker。npx opennextjs-cloudflare deploy --env dev で出す（package.json の deploy:dev）。
     名前・作り置きの置き場所（R2）・API のつなぎ先を、dev のものにする（本番の Worker・R2・API には触らない）。
     URL は https://study-shiken-fe-dev.<アカウントの workers.dev の名前>
