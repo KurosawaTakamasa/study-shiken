@@ -5,6 +5,9 @@ import type { NextConfig } from "next";
 
 import { INDEXABLE } from "./src/lib/brand";
 
+/** dev（確かめ用）の Worker へ出す組み立てかどうか（package.json の deploy:dev が NEXT_PUBLIC_SITE_ENV=dev を入れる） */
+const IS_DEV_SITE = process.env.NEXT_PUBLIC_SITE_ENV === "dev";
+
 const nextConfig: NextConfig = {
   /*
     共通の部品のパッケージ（packages/ui・packages/bio-core・packages/single-core〈1問ずつの記録。2026-11-30〉。中身は TypeScript のまま）を、このアプリのビルドで変換する指定。
@@ -20,6 +23,10 @@ const nextConfig: NextConfig = {
     ■ 公開の前（INDEXABLE が false）の X-Robots-Tag: noindex
     すべての応答に「検索に載せない」のヘッダーを付けます。ページの <meta name="robots"> は HTML にしか付かないので、
     画像（問題の図）など HTML でないファイルも検索に出ないようにするためです（src/lib/brand.ts の INDEXABLE）。
+
+    ■ dev（確かめ用）の組み立てでも、同じ X-Robots-Tag: noindex, nofollow を付ける（2026-12-02 の SEO の確認で直した）
+    dev の Worker（https://study-shiken-bio-dev.<workers.dev の名前>）が検索に載らないようにするためです（理由は src/app/robots.ts）。
+    NEXT_PUBLIC_SITE_ENV は、package.json の deploy:dev が dev へ出すビルドのときだけ "dev" を入れる値。本番の組み立てでは入りません。
   */
   async headers() {
     return [
@@ -31,7 +38,7 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self'" },
         ],
       },
-      ...(INDEXABLE ? [] : [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]),
+      ...(INDEXABLE && !IS_DEV_SITE ? [] : [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]),
     ];
   },
   experimental: {

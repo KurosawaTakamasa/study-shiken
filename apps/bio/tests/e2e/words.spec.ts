@@ -10,6 +10,14 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /*
+  dev（確かめ用）の Worker に当てているか。dev の組み立ては、どのページも noindex・robots.txt は Disallow にしてある
+  （src/app/robots.ts。2026-12-02）ので、「検索に載せるページに noindex がない」の確かめは、dev では飛ばします
+  （dev の noindex は tests/e2e/dev-site.spec.ts で確かめる）。
+  dev の URL は https://study-shiken-<アプリ>-dev.<workers.dev の名前>。workers.dev の名前は個人の名前を含むので書かず、形で見分けます。
+*/
+const IS_DEV_SITE = /^https:\/\/study-shiken-[a-z0-9]+-dev\./.test(process.env.E2E_BASE_URL ?? "");
+
+/*
   入口のサイトの URL（フッターのリンクの行き先）。
   dev の Worker（npm run deploy:dev で出したもの）に当てるときは、dev の入口へリンクするので
   （src/lib/brand.ts の PORTAL_ORIGIN）、E2E_PORTAL_ORIGIN にその URL を入れて動かす。入れないときは本番の入口。
@@ -97,6 +105,7 @@ test("章の用語の一覧：用語集の構造化データと、レクチャ�
 });
 
 test("公開のあと（2026-11-29〜）：用語・記事のページは noindex がなく、sitemap.xml に載る", async ({ page, request }) => {
+  test.skip(IS_DEV_SITE, "dev の Worker は、どのページも noindex にしてあるため（ファイル内の IS_DEV_SITE の説明）");
   for (const path of ["/words", "/words/atp", "/words/chapter/1", "/articles", "/articles/kyotsu-kiso-overview"]) {
     const res = await page.goto(path);
     // robots のメタタグがないページもあるので、待たずに今ある分だけを読む（なければ空の文字）

@@ -420,3 +420,13 @@ CF-7・CF-9 で気をつけること：
 - 消えた資源のあとに残っていた CloudWatch Logs のロググループ 97個（消した Amplify アプリ・基本情報の dev と sandbox・有料プランのころの Lambda〈Stripe・パスの期限の通知〉のもの）を消した。今ある Lambda と基本情報の Amplify アプリのものは残した。
 - 試験サイトとは別のもので、開発者が中身を見て選んだもの：S3 8つ（`ymg-video-ray2`・`ymg-video-screens-app`・`ymg-youtube-polly`・`myprofile2025-oyama`・`myprofile2026ymg`・`oharamyprofileymg2026`・`ymg-uchilog-sample`・`uchilog-deploy`）、CloudFront 2つ（スマホ画面アプリのもの、agct1116.net〈もとの S3 はすでになかった〉）、ロググループ `udemy-flowlogs`。
 - 残したもの：基本情報の本番のバックエンド（2027-03-02 まで）、Route 53 のゾーン（2026-12-04 以降に消す）、SES・ses-sender・ドメインの登録、`2026_ymg_fe` のアプリと S3（`2026-fe-test`・`ymg-2026-fe-cbt-demo`）、CDK の共通の準備。
+
+### SEO の確認と直し（2026-12-02）
+
+| 問題 | 直し方 | 状態 |
+| --- | --- | --- |
+| dev のサイトが検索に載る（robots.txt が Allow、noindex なし） | `deploy:dev` が `NEXT_PUBLIC_SITE_ENV=dev` を入れ、そのときだけ robots.txt を `Disallow: /`（sitemap なし）に、`next.config.ts` の headers で全ページに `X-Robots-Tag: noindex, nofollow`（5アプリ）。本番の組み立ては変わらない。dev 用の E2E（`tests/e2e/dev-site.spec.ts`。aif 以外）と、本番向けの「noindex がない」確かめを dev では飛ばす印 | コード済み。dev の fe・bio に出した |
+| 存在しない回などが 200（ソフト 404） | fe：`src/proxy.ts` で `/sets/<ID>`・`/q/<ID>`・`/share/<形の違う ID>` を、bio：新しい `src/proxy.ts` で `/sets/<ID>`・`/words/<slug>`・`/words/chapter/<番号>`（画像も）を、ページを作る前に 404 へ回す（aif・joho1 と同じ考え方。正解の入ったファイルは読まない）。単体テストと E2E を足した | コード済み |
+| トップの応答が遅い（TTFB 0.6〜1.5秒） | 測ると、温まった Worker では約0.15秒、遅いのは Worker の起動（別の拠点・新しい isolate）のとき。OpenNext の regional cache（R2 の前に各拠点の Cache API）を portal・fe・joho1・bio の `open-next.config.ts` に入れた（置くものは R2 と同じ作り置きだけなので、人ごとのデータが混ざる危険は増えない）。`enableCacheInterception` は PPR（Cache Components）と使えないので入れない | コード済み。効果は未計測 |
+
+**事故（2026-12-02）**：`wrangler.jsonc` の `env.dev` に `routes` がなく、本番の独自ドメインを引き継いでいたため、`deploy:dev` で **fe.study-shiken.com と bio.study-shiken.com が dev の Worker に付け替えられた**（dev の API・D1 につながり、robots が Disallow に）。portal・joho1・aif の dev には出していない。再発を防ぐため、portal・fe・joho1・bio の `env.dev` に `"routes": []` を足した（aif は担当外のため未対応。**aif の `deploy:dev` は、`"routes": []` を足すまで実行しないこと**）。本番の Worker にドメインを戻すには、各アプリで `npx wrangler triggers deploy`（今の本番の版のまま routes だけを出し直す）か、`npm run deploy`（新しい版を出す）が要る。

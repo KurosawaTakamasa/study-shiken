@@ -14,6 +14,14 @@
 */
 import { expect, test } from "@playwright/test";
 
+/*
+  dev（確かめ用）の Worker に当てているか。dev の組み立ては、どのページも noindex・robots.txt は Disallow にしてある
+  （src/app/robots.ts。2026-12-02）ので、「検索に載せるページに noindex がない」の確かめは、dev では飛ばします
+  （dev の noindex は tests/e2e/dev-site.spec.ts で確かめる）。
+  dev の URL は https://study-shiken-<アプリ>-dev.<workers.dev の名前>。workers.dev の名前は個人の名前を含むので書かず、形で見分けます。
+*/
+const IS_DEV_SITE = /^https:\/\/study-shiken-[a-z0-9]+-dev\./.test(process.env.E2E_BASE_URL ?? "");
+
 /** 本番の URL（canonical・sitemap.xml の頭） */
 const ORIGIN = "https://bio.study-shiken.com";
 
@@ -37,6 +45,7 @@ function meta(html: string, attr: "name" | "property", key: string): string | nu
 }
 
 test("SEO：sitemap.xml のすべてのページに題名・説明・正規の URL・SNS のカードがあり、noindex のページは sitemap にない", async ({ request }) => {
+  test.skip(IS_DEV_SITE, "dev の Worker は、どのページも noindex にしてあるため（ファイル内の IS_DEV_SITE の説明）");
   test.setTimeout(600_000); // 240ページほどを順に読むため（開発サーバーでは、最初の1回にページの組み立てが入る）
 
   const sitemap = await (await request.get("/sitemap.xml")).text();
@@ -95,5 +104,12 @@ test("SEO：sitemap.xml のすべてのページに題名・説明・正規の U
     if (paths.includes(link)) continue; // 上で 200 を確かめた
     const res = await request.get(link);
     expect(res.status(), `リンク ${link}`).toBe(200);
+  }
+});
+
+test("知らない URL・回・用語・章は、HTTP の番号が 404（ソフト 404 にしない。src/proxy.ts）", async ({ request }) => {
+  for (const path of ["/no-such-page", "/sets/no-such-set", "/words/no-such-word", "/words/no-such-word/opengraph-image", "/words/chapter/99", "/articles/no-such-article"]) {
+    const res = await request.get(path);
+    expect(res.status(), path).toBe(404);
   }
 });

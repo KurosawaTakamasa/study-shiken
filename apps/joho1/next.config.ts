@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
 
+/** dev（確かめ用）の Worker へ出す組み立てかどうか（package.json の deploy:dev が NEXT_PUBLIC_SITE_ENV=dev を入れる） */
+const IS_DEV_SITE = process.env.NEXT_PUBLIC_SITE_ENV === "dev";
+
 const nextConfig: NextConfig = {
   /*
     共通の部品のパッケージ（packages/ui・packages/joho1-core・packages/single-core〈1問ずつの記録。2026-11-30〉。中身は TypeScript のまま）を、このアプリのビルドで変換する指定（AWS AI のアプリと同じ）。
@@ -25,6 +28,14 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self'" },
         ],
       },
+      /*
+        ■ dev（確かめ用）の組み立てだけ、すべての応答に「X-Robots-Tag: noindex, nofollow」を付ける（2026-12-02 の SEO の確認で直した）
+        X-Robots-Tag ＝ HTML の <meta name="robots"> と同じ意味を、HTTP の応答ヘッダーで伝える書き方。
+        ヘッダーなら、HTML でないファイル（画像など）にも付きます。dev の Worker が検索に載らないようにするためです（理由は src/app/robots.ts）。
+        NEXT_PUBLIC_SITE_ENV は、package.json の deploy:dev が dev へ出すビルドのときだけ "dev" を入れる値。
+        本番の組み立てでは入らないので、この行は空になり、本番の応答は今までと変わりません。
+      */
+      ...(IS_DEV_SITE ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] : []),
     ];
   },
   /* config options here */

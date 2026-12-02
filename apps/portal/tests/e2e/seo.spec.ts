@@ -16,6 +16,14 @@
 // test・expect は、テストごとに別の送り元の IP を名乗る準備をしたもの（./fixtures.ts。手元の API の回数の制限のため）
 import { expect, test, type Page } from "./fixtures";
 
+/*
+  dev（確かめ用）の Worker に当てているか。dev の組み立ては、どのページも noindex・robots.txt は Disallow にしてある
+  （src/app/robots.ts。2026-12-02）ので、「検索に載せるページに noindex がない」の確かめは、dev では飛ばします
+  （dev の noindex は tests/e2e/dev-site.spec.ts で確かめる）。
+  dev の URL は https://study-shiken-<アプリ>-dev.<workers.dev の名前>。workers.dev の名前は個人の名前を含むので書かず、形で見分けます。
+*/
+const IS_DEV_SITE = /^https:\/\/study-shiken-[a-z0-9]+-dev\./.test(process.env.E2E_BASE_URL ?? "");
+
 /** 本番のドメイン（canonical と sitemap.xml の URL の頭） */
 const ORIGIN = "https://study-shiken.com";
 
@@ -54,6 +62,7 @@ async function sitemapPaths(page: Page): Promise<string[]> {
 }
 
 test("公開ページ：title・description・canonical・OG があり、h1 は1つ、JSON-LD は正しい JSON。題名と説明はページごとに違う", async ({ page }) => {
+  test.skip(IS_DEV_SITE, "dev の Worker は、どのページも noindex にしてあるため（ファイル内の IS_DEV_SITE の説明）");
   const paths = await sitemapPaths(page);
   // 載せ忘れの確かめ：入口の公開ページ（トップ・運営者・規約・ポリシー）がすべて載っている
   expect(paths).toEqual(expect.arrayContaining(["/", "/about", "/legal/terms", "/legal/privacy"]));

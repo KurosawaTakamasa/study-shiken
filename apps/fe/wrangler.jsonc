@@ -38,6 +38,12 @@
     "dev": {
       "name": "study-shiken-fe-dev",
       "workers_dev": true,
+      /*
+        routes: [] … dev には独自ドメインをつながない（2026-12-02 に足した。大事）。
+        env の中に routes を書かないと、上の本番の routes（独自ドメイン）をそのまま引き継ぎ、
+        deploy --env dev で本番のドメインが dev の Worker に付け替えられてしまう（2026-12-02 に fe・bio で実際に起きた）。
+      */
+      "routes": [],
       "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "study-shiken-fe-cache-dev" }],
       "services": [
         { "binding": "WORKER_SELF_REFERENCE", "service": "study-shiken-fe-dev" },

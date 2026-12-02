@@ -6,7 +6,10 @@
   リダイレクトしたり、応答ヘッダーを足したりできるしくみです。src/ の中の proxy.ts という名前のファイルが、それになります
   （node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/proxy.md）。
 
-  このアプリで使っているのは、1つだけです。
+  このアプリで使っているのは、次の2つです。
+    1. まだ解説が載っていない「今日の1問」の問題ページに noindex を付ける（下の1つ目の ■）
+    2. 知らない回・問題の URL（/sets/<一覧にない ID>・/q/<出せない ID>）と、形の違うシェアのカードの URL（/share/<形の違う ID>）を、
+       ページを作る前に 404 へ回す（下の「知らない ID」の ■）
 
   ■ まだ解説が載っていない「今日の1問」の問題ページに、noindex を付ける（2026-11-21 の SEO の更新。開発者の決定）
     配信の当日まで（まだ配信していない問題も）の問題ページ（/q/sns-0001 など）は、問題文だけの「中身の薄いページ」です。
@@ -34,22 +37,50 @@
           Proxy はリクエストのたびに「今日」で決めるので、ビルドし直さなくても、配信の翌日から自動で noindex が外れます。
     そこで (b) にしました。
 
+  ■ 知らない ID を 404 へ回す（Cloudflare 移行のあとの SEO の直し。2026-12-02）
+    回のページ（src/app/sets/[setId]/page.tsx）と問題ページ（src/app/q/[questionId]/page.tsx）は、
+    generateStaticParams（ビルドのときに作るページの一覧）で知っている ID のページを全部作ってあります。
+    Cloudflare Workers の上（OpenNext）で知らない ID の URL を開くと、Next.js の Partial Prerender（ページの外枠を先に送るしくみ）が
+    先に「200 OK」の番号と外枠を送ってしまい、そのあとで notFound() になっても、番号を 404 に変えられませんでした
+    （2026-12-02 の SEO の確認で、/sets/nope・/q/nope・/q/sns-9999 が 200）。中身は「見つかりません」で noindex も付いていますが、
+    検索エンジンは番号を見て「ある（200）のに中身が薄いページ」と数えてしまいます（ソフト 404）。
+    そこで、AWS AI・情報Ⅰのアプリの src/proxy.ts と同じく、一覧にない ID は、ページを作らせる前にここで止め、
+    どのページにも当たらない URL の中身（404 の画面。src/app/not-found.tsx）を返します。
+    一覧の決まりは、ページと同じにします（ずれていないことは proxy.test.ts で確かめる）。
+      - 回 … 回の一覧（content/sets/sets.json）。src/lib/sets.ts の getAllSets と同じ。
+             src/lib/sets.ts をそのまま使わないのは、あちらは import "server-only" で「ページを作るサーバーの部品」専用にしてあるため。
+             sets.json には回の ID・名前・問題の ID しか入っていません（正解・解説は入っていない）。
+      - 問題 … 公開の問題ページに出してよい問題（src/lib/sns-questions.ts の getPublicSnsBody。配信専用の問題の本文だけを見る。
+               正解・解説〈src/lib/sns-keys.ts〉は読まない）。
+      - シェアのカード（/share/<ID>）… カードは利用者がシェアするたびに作られ、データベースにあるので、ここでは一覧を持てません。
+               そこで、ID の形（shared/share-card.ts の isShareId。ページが API に問い合わせる前に見ているのと同じ決まり）だけを見て、
+               形の違う ID（/share/nope など）を 404 にします。形は合っているがカードがない・期限切れの ID は、今までどおり
+               ページの側で「見つかりません」（noindex）になります（Proxy からデータベースに問い合わせると、見るたびに問い合わせが
+               2回になるため、ここではしません）。
+    サーバーアクション（ゲストの出題など）も /sets/<ID> への POST で届くので、ここを通ります。一覧にある ID なら、そのまま通します
+    （回の確かめは、サーバーアクションの中でも必ず行っている）。
+
   ■ 速さと動く場所
-    - matcher で /q/<問題ID> だけに絞っています。ほかのページ・画像・JavaScript のファイルでは、Proxy は動きません。
-    - やることは、配信の予定（content/sns/queue.json。ビルドのときに取り込む）と今日の日付を比べるだけです。
+    - matcher で /q/<問題ID>・/sets/<回の ID>・/share/<カードの ID> だけに絞っています。ほかのページ・画像・JavaScript のファイルでは、Proxy は動きません。
+    - やることは、取り込み済みの一覧に ID があるかを見ることと、配信の予定（content/sns/queue.json。ビルドのときに取り込む）と今日の日付を比べることだけです。
       ファイルや DB を読みに行かないので、ほとんど時間はかかりません（Proxy に遅い処理を書かない、という Next.js の決まりにも合う）。
     - Next.js 16 の Proxy は Node.js の上で動きます。Amplify Hosting では、ページを作るのと同じサーバー（コンピューティング）で動きます
       （Amplify Hosting は Next.js の middleware〈今の Proxy〉に対応している）。
 
   ■ 本文・正解は扱わない
-    ここでは、配信の予定（いつ配信するか）だけを読みます。問題の本文・正解・解説には触れません。
+    ここでは、配信の予定（いつ配信するか）と、回の一覧・配信専用の問題の本文（あるか・公開してよい状態か）だけを読みます。
+    正解・解説には触れません（CLAUDE.md の「絶対に守るルール」1。Proxy のプログラムに要らない正解を入れないため）。
 */
 
 import { NextResponse, type NextRequest } from "next/server";
 
+import setsJson from "../content/sets/sets.json";
 import queueJson from "../content/sns/queue.json";
 import { jstDate } from "../shared/date";
 import { isSnsPageIndexable, SNS_UNPUBLISHED_X_ROBOTS_TAG, snsQueueSchema } from "../shared/sns";
+import { isShareId } from "../shared/share-card";
+import { setsFileSchema } from "../shared/types/set-schema";
+import { allSnsQuestionIds, getPublicSnsBody } from "./lib/sns-questions";
 
 /*
   配信の予定（形を確かめたもの）。ファイルが読み込まれたときに1回だけ確かめます。
@@ -60,26 +91,45 @@ import { isSnsPageIndexable, SNS_UNPUBLISHED_X_ROBOTS_TAG, snsQueueSchema } from
 */
 const SNS_QUEUE = snsQueueSchema.parse(queueJson);
 
+/** 回の ID の集まり（Set ＝ 「中にあるか」をすばやく調べられる入れ物）。getAllSets と同じ一覧 */
+export const SET_IDS = new Set(setsFileSchema.parse(setsJson).sets.map((s) => s.id));
+
+/** 公開の問題ページを出してよい問題の ID の集まり（ページの getPublicSnsBody と同じ決まり） */
+export const PUBLIC_SNS_IDS = new Set(allSnsQuestionIds().filter((id) => getPublicSnsBody(id) !== undefined));
+
+/*
+  知らない ID のときに中身を返す URL。どのページにも当たらない URL なので、Next.js は 404 の画面（src/app/not-found.tsx）を、
+  HTTP の番号 404 で返します（/no-such-page を開いたときと同じ）。
+*/
+const NOT_FOUND_PATH = "/__unknown-page";
+
 /**
- * 問題ページ（/q/<問題ID>）へのリクエストごとに動く関数。
- * まだ解説が載っていない問題なら、応答に「X-Robots-Tag: noindex, follow」を足します。
+ * 問題ページ（/q/<問題ID>）・回のページ（/sets/<回の ID>）・シェアのページ（/share/<カードの ID>）へのリクエストごとに動く関数。
+ * 知らない ID なら 404 の画面の中身を返し、まだ解説が載っていない問題なら、応答に「X-Robots-Tag: noindex, follow」を足します。
  *
  * NextResponse.next() ＝ 「このまま、ふつうにページを作って返してください」という意味の応答。
  * その応答のヘッダーに書き足すと、ページの応答にそのヘッダーが付きます。
+ * NextResponse.rewrite(url) ＝ ブラウザの URL はそのままで、別の URL の中身を返す応答。
  *
  * @param request 届いたリクエスト
- * @returns ページをそのまま作る応答（必要なら noindex のヘッダー付き）
+ * @returns ページをそのまま作る応答（必要なら noindex のヘッダー付き）か、404 の画面
  */
 export function proxy(request: NextRequest): NextResponse {
+  /*
+    "/q/sns-0001" を "/" で分けると ["", "q", "sns-0001"]。2つ目が道の種類（q・sets・share）、3つ目が ID。
+    ID は英数字とハイフンだけなので、%XX の形（URL の中の特別な字の書き方）を元に戻さずに、そのまま比べます
+    （戻すと、壊れた %XX でエラーになるため）。
+  */
+  const [, kind = "", id = ""] = request.nextUrl.pathname.split("/");
+  const known = kind === "sets" ? SET_IDS.has(id) : kind === "share" ? isShareId(id) : PUBLIC_SNS_IDS.has(id);
+  // 知らない ID は、ページを作らせずに 404 の画面の中身を返す（ファイル先頭の「知らない ID」の説明）
+  if (!known) return NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url));
+  // 回・シェアのページには、ほかに手を加えることはない
+  if (kind !== "q") return NextResponse.next();
+
   const response = NextResponse.next();
-  // "/q/sns-0001" を "/" で分けると ["", "q", "sns-0001"]。3つ目が問題ID
-  const questionId = request.nextUrl.pathname.split("/")[2] ?? "";
   // 見に来た日の日本の日付で決める（ビルドの日ではない。ファイル先頭の説明）
-  if (!isSnsPageIndexable(SNS_QUEUE, questionId, jstDate(new Date()))) {
-    /*
-      配信の予定にない ID（alg-0001 など。ページは 404 になる）にも付きますが、
-      404 のページは検索に出ないうえ、ページ側でも noindex にしているので、困ることはありません。
-    */
+  if (!isSnsPageIndexable(SNS_QUEUE, id, jstDate(new Date()))) {
     response.headers.set("X-Robots-Tag", SNS_UNPUBLISHED_X_ROBOTS_TAG);
   }
   return response;
@@ -88,9 +138,10 @@ export function proxy(request: NextRequest): NextResponse {
 /*
   Proxy を動かす URL の決まり（matcher）。
   "/q/:questionId" は /q/sns-0001 には合いますが、一覧の /q や、画像の /q/sns-0001/x-image には合いません
-  （:questionId は「/ を含まない1つの区切り」に合うため）。
+  （:questionId は「/ を含まない1つの区切り」に合うため）。画像の URL は、知らない ID ならもともと 404 になる（route.tsx の generateStaticParams）。
+  "/sets/:setId"・"/share/:shareId" も同じく、ページの URL にだけ合います（シェアの画像 /share/…/image には合わない）。
   matcher は、ビルドのときに読み取れるよう、変数を使わずに直接書く決まりです。
 */
 export const config = {
-  matcher: "/q/:questionId",
+  matcher: ["/q/:questionId", "/sets/:setId", "/share/:shareId"],
 };

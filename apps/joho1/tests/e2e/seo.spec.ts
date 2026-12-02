@@ -20,6 +20,14 @@
 */
 import { expect, test, type APIRequestContext } from "@playwright/test";
 
+/*
+  dev（確かめ用）の Worker に当てているか。dev の組み立ては、どのページも noindex・robots.txt は Disallow にしてある
+  （src/app/robots.ts。2026-12-02）ので、「検索に載せるページに noindex がない」の確かめは、dev では飛ばします
+  （dev の noindex は tests/e2e/dev-site.spec.ts で確かめる）。
+  dev の URL は https://study-shiken-<アプリ>-dev.<workers.dev の名前>。workers.dev の名前は個人の名前を含むので書かず、形で見分けます。
+*/
+const IS_DEV_SITE = /^https:\/\/study-shiken-[a-z0-9]+-dev\./.test(process.env.E2E_BASE_URL ?? "");
+
 /** 本番の URL（src/lib/brand.ts の SITE_ORIGIN と同じ） */
 const ORIGIN = "https://joho1.study-shiken.com";
 /** 検索結果の題名の幅の上限（src/lib/seo.ts の SEARCH_TITLE_MAX_WIDTH と同じ） */
@@ -62,6 +70,7 @@ async function sitemapPaths(request: APIRequestContext): Promise<string[]> {
 }
 
 test("sitemap.xml のすべてのページに、題名・説明・正規の URL・SNS のカード・h1 がそろい、重ならず、リンク切れがない", async ({ request }) => {
+  test.skip(IS_DEV_SITE, "dev の Worker は、どのページも noindex にしてあるため（ファイル内の IS_DEV_SITE の説明）");
   test.setTimeout(600_000); // 300 ページほどを読むため（開発サーバーでは、はじめて開くページを作るのに時間がかかる）
   const paths = await sitemapPaths(request);
   expect(paths.length).toBeGreaterThan(200);
@@ -133,6 +142,7 @@ test("知らない URL・知らない回・用語・論点は、HTTP の番号�
 });
 
 test("robots.txt が sitemap.xml の場所を伝え、SNS のカードの画像が 200 で返る", async ({ request }) => {
+  test.skip(IS_DEV_SITE, "dev の Worker は、どのページも noindex にしてあるため（ファイル内の IS_DEV_SITE の説明）");
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain(`Sitemap: ${ORIGIN}/sitemap.xml`);
   for (const path of ["/opengraph-image", "/twitter-image", "/words/array/opengraph-image", "/topics/P01/opengraph-image"]) {

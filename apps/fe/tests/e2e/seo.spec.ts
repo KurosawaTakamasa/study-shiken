@@ -26,6 +26,14 @@ import { expect, test, type APIRequestContext } from "@playwright/test";
 import { SEO_HOME_DESCRIPTION, SITE_ORIGIN } from "../../shared/brand";
 import { SEO_DESCRIPTION_MAX_LENGTH } from "../../src/lib/seo";
 
+/*
+  dev（確かめ用）の Worker に当てているか。dev の組み立ては、どのページも noindex・robots.txt は Disallow にしてある
+  （src/app/robots.ts。2026-12-02）ので、「検索に載せるページに noindex がない」の確かめは、dev では飛ばします
+  （dev の noindex は tests/e2e/dev-site.spec.ts で確かめる）。
+  dev の URL は https://study-shiken-<アプリ>-dev.<workers.dev の名前>。workers.dev の名前は個人の名前を含むので書かず、形で見分けます。
+*/
+const IS_DEV_SITE = /^https:\/\/study-shiken-[a-z0-9]+-dev\./.test(process.env.E2E_BASE_URL ?? "");
+
 /** 検索に出さないページ（人ごとに中身が違う・検索から来ても役に立たないページ。src/lib/seo.ts の NOINDEX と NOINDEX_FOLLOW） */
 const NOINDEX_PATHS = [
   "/login",
@@ -121,6 +129,7 @@ async function sitemapPaths(request: APIRequestContext): Promise<string[]> {
 test("sitemap.xml のページは、題名・説明・正規の URL があり、noindex ではなく、題名と説明がほかと重ならない", async ({
   request,
 }) => {
+  test.skip(IS_DEV_SITE, "dev の Worker は、どのページも noindex にしてあるため（ファイル内の IS_DEV_SITE の説明）");
   test.setTimeout(180_000); // 40 ページほどを順に読むので、ふつうの1分より長くする
   const paths = await sitemapPaths(request);
   expect(paths.length).toBeGreaterThan(20);
@@ -162,5 +171,12 @@ test("検索に出さないページは noindex で、sitemap.xml に載って�
     expect([path, Boolean(head.description)]).toEqual([path, true]);
     expect([path, head.description]).not.toEqual([path, SEO_HOME_DESCRIPTION]);
     expect([path, inSitemap.has(path)]).toEqual([path, false]);
+  }
+});
+
+test("知らない回・問題・形の違うシェアのカードは、HTTP の番号が 404（ソフト 404 にしない。src/proxy.ts）", async ({ request }) => {
+  for (const path of ["/no-such-page", "/sets/no-such-set", "/q/no-such-question", "/q/sns-9999", "/share/no-such-card", "/articles/no-such-article"]) {
+    const res = await request.get(path);
+    expect(res.status(), path).toBe(404);
   }
 });
