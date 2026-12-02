@@ -8,4 +8,9 @@
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { defineConfig } from "vite";
 
-export default defineConfig({ plugins: [cloudflare()] });
+/*
+  手元の開発（cf dev）の待ち受けのポートは 8787 に決める（Vite の既定の 5173 ではなく）。
+  画面のアプリ（next dev）は API_ORIGIN の既定の http://localhost:8787 へ取り次ぐので（packages/ui/src/api/proxy.ts）、番号を固定する。
+  strictPort ＝ 8787 が使われていたら、ほかの番号に逃げずに止まる（気づかずに別の番号で動くのを防ぐ）
+*/
+export default defineConfig({ plugins: [cloudflare()], server: { port: 8787, strictPort: true } });

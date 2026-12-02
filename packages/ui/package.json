@@ -17,7 +17,13 @@
     "./leave-guard": "./src/leave-guard.ts",
     "./Tabs": "./src/Tabs.tsx",
     "./CheckTiles": "./src/CheckTiles.tsx",
-    "./ErrorView": "./src/ErrorView.tsx"
+    "./ErrorView": "./src/ErrorView.tsx",
+    "./api/proxy": "./src/api/proxy.ts",
+    "./api/client": "./src/api/client.ts",
+    "./api/auth-client": "./src/api/auth-client.ts",
+    "./api/use-auth-status": "./src/api/use-auth-status.ts",
+    "./api/server": "./src/api/server.ts",
+    "./testing/local-user": "./src/testing/local-user.ts"
   },
   "peerDependencies": {
     "aws-amplify": "*",
