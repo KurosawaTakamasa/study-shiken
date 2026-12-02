@@ -9,10 +9,12 @@
   AppEnv は、Hono（この API で使う小さな Web の枠組み）に「env と、途中で覚えておく値の型」を教えるための型です。
     Bindings … env の中身
     Variables … 1つのリクエストを処理する間だけ覚えておく値（c.set・c.get で使う）。
-                ここでは、ログインの確認（lib/auth.ts の identify）で分かった「呼んだ人」を入れます（ゲストなら null）
+                ここでは、ログインの確認（lib/auth.ts の identify）で分かった「呼んだ人」（ゲストなら null）と、
+                メールを送る関数を入れます
 */
 
 import type { User } from "./lib/auth";
+import type { Mail } from "./lib/mail";
 
 /**
  * cloudflare.config.ts でつないだもの（D1 など）と、設定の値（text）・秘密の値（secret）。
@@ -38,9 +40,23 @@ export type Bindings = {
   COGNITO_CLIENT_ID?: string;
   /** 今の Cognito から移す期間の最後の日（"YYYY-MM-DD"。計画書の D5：切り替えから90日）。空なら移さない */
   LEGACY_MIGRATION_UNTIL?: string;
+  /** 秘密：シェア用のトークンの署名と、カードの ID を決める鍵（今の Amplify の secret と同じ値を入れる。CF-4） */
+  SHARE_TOKEN_SECRET: string;
+  /** 秘密：誤り報告などを知らせる管理者のメールアドレス（個人のアドレスをリポジトリに書かないため secret。空なら送らない） */
+  ADMIN_NOTICE_EMAIL?: string;
+  /** 基本情報のサイトの URL（管理者へのメールに書くリンクに使う。本番は https://fe.study-shiken.com） */
+  FE_ORIGIN: string;
 };
 
 export type AppEnv = {
   Bindings: Bindings;
-  Variables: { user: User | null };
+  Variables: {
+    user: User | null;
+    /**
+     * メールを1通送る（管理者へのお知らせなど。app.ts で用意する）。
+     * 本番では応答を返したあとに送り（waitUntil）、送れなくても例外を投げずにログにだけ残す。
+     * 操作の本体（誤り報告の保存など）は、メールが送れなくても成功にするため。
+     */
+    sendMailSafely: (mail: Mail) => Promise<void>;
+  };
 };

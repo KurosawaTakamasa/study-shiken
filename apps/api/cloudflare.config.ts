@@ -15,7 +15,7 @@
                       API を直接たたいて回数の制限などをすり抜ける、ということもできません。
     env             … プログラムから env.〜 で使うもの（意味は src/env.ts）
       bindings.text   … 秘密ではない設定の値。手元と本番の値は、下の mode で切りかえる
-      bindings.secret … 秘密の値（ログインの印の鍵・SES の鍵）。ここには値を書かず、「要る」とだけ宣言する。
+      bindings.secret … 秘密の値（ログインの印の鍵・SES の鍵・シェアの鍵・管理者のメールアドレス）。ここには値を書かず、「要る」とだけ宣言する。
                         本番の値は開発者が cf workers secrets update で入れる（CF-7）。
                         手元では、Git に入れないファイル .dev.vars に書く（見本は dev.vars.example）
       bindings.d1     … D1（Cloudflare の SQLite のデータベース）。表の作り方は migrations/ の SQL で、
@@ -68,6 +68,9 @@ export default defineConfig(({ mode }) => {
         BETTER_AUTH_SECRET: bindings.secret(),
         SES_ACCESS_KEY_ID: bindings.secret(),
         SES_SECRET_ACCESS_KEY: bindings.secret(),
+        SHARE_TOKEN_SECRET: bindings.secret(),
+        ADMIN_NOTICE_EMAIL: bindings.secret(),
+        FE_ORIGIN: bindings.text(local ? "http://localhost:3000" : "https://fe.study-shiken.com"),
         // id は手元だけの仮の値（cf d1 migrations apply が id を求めるため）。本番用の D1 を作る CF-8 で本物に替える
         DB: bindings.d1({ name: "study-shiken", id: LOCAL_D1_ID }),
       },

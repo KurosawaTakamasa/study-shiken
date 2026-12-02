@@ -29,6 +29,8 @@ const env: Bindings = {
   AUTH_BASE_URL: "http://localhost:8787",
   TRUSTED_ORIGINS: "http://localhost:8787",
   MAIL_MODE: "log",
+  SHARE_TOKEN_SECRET: "print-schema-only",
+  FE_ORIGIN: "http://localhost:3000",
 };
 const auth = createAuth(env, { mailer: () => logMailer, legacy: () => null });
 const { compileMigrations } = await getMigrations(auth.options);

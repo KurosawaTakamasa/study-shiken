@@ -7,3 +7,7 @@ BETTER_AUTH_SECRET=local-dev-only-change-me-0123456789abcdef
 # 手元ではメールを送らない（MAIL_MODE=log）ので、SES の鍵は空のままでよい
 SES_ACCESS_KEY_ID=
 SES_SECRET_ACCESS_KEY=
+# シェア用のトークンの署名の鍵。手元用なので、でたらめな文字列なら何でもよい（本番の値は使わない）
+SHARE_TOKEN_SECRET=local-dev-only-share-secret-0123456789
+# 誤り報告などを知らせる管理者のメールアドレス。手元ではメールを送らずにログに出すので、空のままでよい
+ADMIN_NOTICE_EMAIL=

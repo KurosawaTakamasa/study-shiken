@@ -28,7 +28,13 @@ import type { AppEnv, Bindings } from "./env";
 import { identify, sessionResolver, type UserResolver } from "./lib/auth";
 import { ApiError } from "./lib/errors";
 import { accountRoutes } from "./routes/account";
+import { feExamRoutes } from "./routes/fe-exam";
+import { feFeedbackRoutes } from "./routes/fe-feedback";
+import { feMypageRoutes } from "./routes/fe-mypage";
+import { feShareRoutes } from "./routes/fe-share";
+import { feSingleRoutes } from "./routes/fe-single";
 import { settingsRoutes } from "./routes/settings";
+import { studyDiaryRoutes } from "./routes/study-diary";
 
 /** createApp が受け取る部品 */
 export type AppDeps = {
@@ -73,9 +79,36 @@ export function createApp(deps: AppDeps) {
   // 操作の前に、呼んだ人を割り出しておく（ゲストなら null）
   app.use("/v1/*", identify(deps.resolveUser ?? sessionResolver(authFor)));
 
+  /*
+    メールを送る関数を用意する（誤り報告の、管理者へのお知らせなど。env.ts の sendMailSafely の説明）。
+    送れなくても例外は投げず、ログには失敗したことだけを書く（宛先や本文は書かない）。
+    waitUntil があれば（本番）応答を待たせずに送り、なければ（テスト）送り終わるまで待つ。
+  */
+  app.use("/v1/*", async (c, next) => {
+    c.set("sendMailSafely", async (mail) => {
+      const sending = (async () => {
+        try {
+          await deps.auth.mailer(c.env)(mail);
+        } catch (e) {
+          console.warn("メールを送れませんでした", (e as Error).name);
+        }
+      })();
+      if (deps.auth.waitUntil) deps.auth.waitUntil(sending);
+      else await sending;
+    });
+    await next();
+  });
+
   // 操作（試験ごと・機能ごとのファイルに分ける。CF-4・CF-5 で足していく）
   app.route("/v1", settingsRoutes);
   app.route("/v1", accountRoutes);
+  // 基本情報（CF-4）
+  app.route("/v1", feExamRoutes);
+  app.route("/v1", feSingleRoutes);
+  app.route("/v1", feMypageRoutes);
+  app.route("/v1", feFeedbackRoutes);
+  app.route("/v1", feShareRoutes);
+  app.route("/v1", studyDiaryRoutes);
 
   // 知らない操作の名前は 404
   app.notFound((c) => c.json({ error: "その操作はありません" }, 404));

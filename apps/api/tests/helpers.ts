@@ -87,6 +87,9 @@ export async function setupApi(options: { testUsers?: boolean; legacy?: LegacyVe
     COOKIE_DOMAIN: "",
     MAIL_MODE: "log",
     LEGACY_MIGRATION_UNTIL: options.legacy ? "2999-12-31" : undefined,
+    SHARE_TOKEN_SECRET: "test-only-share-secret-0123456789abcdef",
+    ADMIN_NOTICE_EMAIL: "admin@example.com",
+    FE_ORIGIN: "http://localhost:3000",
   };
   await applyMigrations(env.DB);
   const mails: Mail[] = [];
