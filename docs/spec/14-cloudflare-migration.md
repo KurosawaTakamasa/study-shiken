@@ -292,3 +292,29 @@ CF-7・CF-9 で気をつけること：
 - `apps/fe` の package.json の Amplify の依存・`amplify/`・`tests/integration` は、移行が済むまで残す（CF-11）
 - プライバシーポリシーの AWS の記述（開発者が CF-10 で直す）
 - AWS AI を Workers に載せるとき（CF-8）、`@opennextjs/cloudflare` を依存に足す
+
+---
+
+## 17. CF-7（定期実行・メール・秘密情報）の結果（2026-12-02。ブランチ cloudflare）
+
+| 項目 | 決めたこと・結果 |
+| --- | --- |
+| 定期実行 | API の Worker の **Cron Trigger**（`cloudflare.config.ts` の `triggers`。時刻は UTC）。`"30 22 * * *"`＝日本の 7:30 に X へ「今日の1問」、`"0 18 * * *"`＝日本の 3:00 に期限を過ぎたシェアのカードを消す（DynamoDB の TTL の代わり）。振り分けは `src/scheduled/index.ts` |
+| X への投稿 | 今の Lambda `snsDailyPost` を `src/scheduled/sns-daily-post.ts` に移した（手順は今と同じ `shared/sns.ts` の `runDailyPost`。X の署名 `oauth1.ts`・呼び出し `x-client.ts` も移した）。「これから投稿する」の記録は `INSERT … ON CONFLICT DO NOTHING` の足された行の数で取り合う（同時に2つ動いても投稿は1回）。**`SNS_POST_ENABLED` は切り替え（CF-10）の日まで `"false"`**（今の AWS も毎朝投稿しているので、二重にならないように） |
+| メール | 定期実行の知らせも、ログインの確認コードと同じ送り方（`MAIL_MODE`。本番は SES） |
+| 確かめたこと | 結合テスト **349件**（投稿・2回めは投稿しない・同時に2つ・失敗したら記録を消して知らせる・予定のない日・カードの片付け）。手元の cf dev で、2つの時刻の定期実行を呼んで動くことを確かめた |
+
+### 開発者にお願いする手作業（dev・本番の Worker を作る CF-8 のときにまとめて）
+
+秘密の値は、**値をコマンドの引数（`--text`）に書かずに**、聞かれたところに貼って入れます（シェルの履歴に残さないため）。
+`cd apps/api && npx cf workers secrets update <名前> --worker study-shiken-api`（dev は CF-8 で決める dev の Worker の名前）
+
+| 名前 | 値 |
+| --- | --- |
+| `BETTER_AUTH_SECRET` | 新しく作るでたらめな文字列（32文字以上。例：`openssl rand -base64 48` の結果）。dev と本番で別の値 |
+| `SES_ACCESS_KEY_ID`・`SES_SECRET_ACCESS_KEY` | SES で送るだけの IAM の利用者の鍵（下） |
+| `SHARE_TOKEN_SECRET` | **今の Amplify の secret と同じ値**（違うと、今までのシェアのリンクが開けなくなる） |
+| `ADMIN_NOTICE_EMAIL` | 今の Amplify の secret と同じ（誤り報告・投稿の失敗の知らせ先） |
+| `X_API_KEY`・`X_API_SECRET`・`X_ACCESS_TOKEN`・`X_ACCESS_TOKEN_SECRET` | 今の Amplify の secret と同じ（本番だけでよい） |
+
+**SES の鍵（IAM の変更なので、作る前に確認を取る。CLAUDE.md ルール5）**：AWS のコンソールで IAM の利用者（例：`study-shiken-ses-sender`）を作り、許可は「`ses:SendEmail`・`ses:SendRawEmail` を、送信元のドメインの ID（`arn:aws:ses:ap-northeast-1:<アカウント>:identity/study-shiken.com`）にだけ」とするインラインのポリシー1つにする。アクセスキーを1つ作り、上の2つの secret に入れる。鍵はどこにも保存しない（なくしたら作り直す）。

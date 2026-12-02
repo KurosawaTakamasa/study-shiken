@@ -11,3 +11,8 @@ SES_SECRET_ACCESS_KEY=
 SHARE_TOKEN_SECRET=local-dev-only-share-secret-0123456789
 # 誤り報告などを知らせる管理者のメールアドレス。手元ではメールを送らずにログに出すので、空のままでよい
 ADMIN_NOTICE_EMAIL=
+# X の API の4つの鍵。手元では自動で投稿しない（SNS_POST_ENABLED が false）ので、空のままでよい
+X_API_KEY=
+X_API_SECRET=
+X_ACCESS_TOKEN=
+X_ACCESS_TOKEN_SECRET=

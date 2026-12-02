@@ -27,7 +27,7 @@
   切り替え（CF-10）の日が決まったときに足します。それまでは Cognito から移す処理は動きません。
 */
 
-import { bindings, defineConfig } from "cf/config";
+import { bindings, defineConfig, triggers } from "cf/config";
 
 /** 手元の D1 の仮の ID（package.json の db:migrate:local と同じ値） */
 const LOCAL_D1_ID = "00000000-0000-4000-8000-000000000001";
@@ -60,6 +60,12 @@ export default defineConfig(({ mode }) => {
       entrypoint: "src/index.ts",
       workersDev: false,
       observability: { enabled: true },
+      /*
+        定期実行（Cron Trigger）。時刻は UTC で書く（日本の時刻の9時間前）。何をするかは src/scheduled/index.ts
+          "30 22 * * *" … 日本の 7:30。X に「今日の1問」を投稿する
+          "0 18 * * *"  … 日本の 3:00。期限を過ぎたシェアのカードを消す
+      */
+      triggers: [triggers.scheduled({ schedule: "30 22 * * *" }), triggers.scheduled({ schedule: "0 18 * * *" })],
       env: {
         AUTH_BASE_URL: bindings.text(local ? "http://localhost:8787" : "https://study-shiken.com"),
         TRUSTED_ORIGINS: bindings.text((local ? LOCAL_ORIGINS : PRODUCTION_ORIGINS).join(",")),
@@ -75,6 +81,15 @@ export default defineConfig(({ mode }) => {
         AIF_ORIGIN: bindings.text(local ? "http://localhost:3001" : "https://aif.study-shiken.com"),
         CLF_ORIGIN: bindings.text(local ? "http://localhost:3005" : "https://clf.study-shiken.com"),
         SAA_ORIGIN: bindings.text(local ? "http://localhost:3006" : "https://saa.study-shiken.com"),
+        /*
+          X への自動の投稿（src/scheduled/sns-daily-post.ts）。切り替え（CF-10）までは今の AWS の Lambda が毎朝投稿しているので、
+          ここも投稿すると同じ問題が2回投稿される。切り替えの日に、AWS の投稿を止めてから "true" にする
+        */
+        SNS_POST_ENABLED: bindings.text("false"),
+        X_API_KEY: bindings.secret(),
+        X_API_SECRET: bindings.secret(),
+        X_ACCESS_TOKEN: bindings.secret(),
+        X_ACCESS_TOKEN_SECRET: bindings.secret(),
         // id は手元だけの仮の値（cf d1 migrations apply が id を求めるため）。本番用の D1 を作る CF-8 で本物に替える
         DB: bindings.d1({ name: "study-shiken", id: LOCAL_D1_ID }),
       },

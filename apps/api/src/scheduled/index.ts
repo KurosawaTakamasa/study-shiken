@@ -1,0 +1,62 @@
+/*
+  ================================================================
+  定期実行の振り分け（Cloudflare 移行の CF-7）
+  ================================================================
+  Cloudflare は、cloudflare.config.ts の triggers に書いた時刻（cron の形）になると、Worker の scheduled を呼びます
+  （Cron Trigger。今の AWS の EventBridge Scheduler の代わり）。どの時刻で呼ばれたかは controller.cron で分かるので、
+  ここで、その時刻の仕事に振り分けます。
+
+  cron の時刻は UTC（協定世界時）で書きます。日本の時刻は UTC の9時間あとです。
+    "30 22 * * *" … 毎日 UTC 22:30 ＝ 日本の 7:30。X に「今日の1問」を投稿する（今の Lambda と同じ時刻）
+    "0 18 * * *"  … 毎日 UTC 18:00 ＝ 日本の 3:00。期限を過ぎたシェアのカードを消す（使う人の少ない時間）
+
+  ■ シェアのカードを消す理由
+    今の DynamoDB では、ttl（この時刻を過ぎたら消してよい）を付けておくと、AWS が自動で消していました。
+    D1 にはそのしくみがないので、毎日1回、ttl を過ぎた行を消します。消すまでの間も、getShareCard は期限切れを返しません。
+*/
+
+import type { Bindings } from "../env";
+import type { Mailer } from "../lib/mail";
+import { snsDailyPost, type SnsPostDeps } from "./sns-daily-post";
+
+/** X への投稿の時刻（UTC 22:30 ＝ 日本の 7:30） */
+export const CRON_SNS_DAILY_POST = "30 22 * * *";
+/** シェアのカードの片付けの時刻（UTC 18:00 ＝ 日本の 3:00） */
+export const CRON_SHARE_CARD_CLEANUP = "0 18 * * *";
+
+/**
+ * 期限（ttl。1970年からの秒数）を過ぎたシェアのカードを消す。
+ *
+ * @param db D1 のデータベース
+ * @param now 今の時刻
+ * @returns 消した行の数
+ */
+export async function cleanupShareCards(db: D1Database, now: Date = new Date()): Promise<number> {
+  const r = await db.prepare("DELETE FROM ShareCard WHERE ttl IS NOT NULL AND ttl < ?").bind(Math.floor(now.getTime() / 1000)).run();
+  return r.meta.changes;
+}
+
+/**
+ * 定期実行の入口（src/index.ts の scheduled から呼ぶ）。
+ *
+ * @param cron 呼ばれた時刻の cron（controller.cron）
+ * @param env Worker の env
+ * @param deps メールなどの部品
+ */
+export async function runScheduled(
+  cron: string,
+  env: Bindings,
+  deps: { mailer: Mailer } & Omit<SnsPostDeps, "mailer">,
+): Promise<void> {
+  if (cron === CRON_SNS_DAILY_POST) {
+    await snsDailyPost(env, deps);
+    return;
+  }
+  if (cron === CRON_SHARE_CARD_CLEANUP) {
+    const count = await cleanupShareCards(env.DB);
+    console.log(`期限を過ぎたシェアのカードを ${count} 件消しました`);
+    return;
+  }
+  // 設定と食い違っている（時刻を変えたのに、ここを直し忘れた）。気づけるようにエラーにする
+  throw new Error(`知らない定期実行の時刻です：${cron}`);
+}
