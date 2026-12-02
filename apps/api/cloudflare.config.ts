@@ -132,7 +132,8 @@ export default defineConfig(({ mode }) => {
           X への自動の投稿（src/scheduled/sns-daily-post.ts）。切り替え（CF-10）までは今の AWS の Lambda が毎朝投稿しているので、
           ここも投稿すると同じ問題が2回投稿される。切り替えの日に、AWS の投稿を止めてから本番だけ "true" にする（dev はずっと "false"）
         */
-        SNS_POST_ENABLED: bindings.text("false"),
+        // 2026-12-02 の切り替えで、AWS のスケジュールを無効にしてから、本番だけ "true" にした（dev はずっと "false"）
+        SNS_POST_ENABLED: bindings.text(target === "production" ? "true" : "false"),
         /*
           今の Cognito から、初めてのログインで利用者を移す（src/auth/legacy-migration.ts）。値は秘密ではない
           （今もブラウザに配っている amplify_outputs.json に入っている値）。Cognito にはパスワードの確かめ（SRP）を
