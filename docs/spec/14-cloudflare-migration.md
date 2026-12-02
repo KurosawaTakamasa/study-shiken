@@ -374,12 +374,12 @@ CF-7・CF-9 で気をつけること：
 | P2 | 本番・dev の R2（`study-shiken-{fe,portal,aif,joho1,bio}-cache`・joho1/bio の `-dev`） | Claude | 済 |
 | P3 | Cloudflare に study-shiken.com のゾーン（保留の状態）を作り、Route 53 の記録を写す。Cloudflare のネームサーバーが AWS と同じ行き先を答えることを確かめた。DNSSEC は無効（そのまま替えてよい） | Claude | 済 |
 | P4 | joho1・bio を Workers に載せる（dev で確かめる）。問題は `content:build-sets` が作るまとめのファイル（pool.json）を import、OG 画像のフォントは `public/og-fonts` と ASSETS。joho1 は知らない回などを proxy.ts で 404 に。dev の E2E は joho1 26・bio 21 が通過 | Claude | 済 |
-| P5 | **ネームサーバーを替える**：AWS のコンソール → Route 53 → 登録済みドメイン → study-shiken.com → ネームサーバーを編集 → `lucy.ns.cloudflare.com`・`rohin.ns.cloudflare.com` の2つだけにする | **開発者** | |
+| P5 | **（済）ネームサーバーを替える**：AWS のコンソール → Route 53 → 登録済みドメイン → study-shiken.com → ネームサーバーを編集 → `lucy.ns.cloudflare.com`・`rohin.ns.cloudflare.com` の2つだけにする | **開発者** | |
 | P6 | **本番の API を出す**：`cd apps/api && npx tsx scripts/migrate/deploy-production.ts --first`（今の Amplify の secret を SSM から読み、ログインの印の鍵を作って、値を見せずに渡す。SES の鍵がなければ仮の値） | **開発者**（秘密の値をほかに見せないため） | 済 |
 | P7 | **SES の鍵**（17章）を作り、`npx cf workers secrets update SES_ACCESS_KEY_ID --worker study-shiken-api`（`SES_SECRET_ACCESS_KEY` も）で入れる。値は `--text` で渡すので、ターミナルで `read -s V` で読んでから渡す | **開発者** | 済（1回めは中身が空で入り、2回めは設定セットの許可が足りなかった。直して、dev から送信できることを確かめた） |
 | P8 | 本番の画面の Worker（入口・基本情報・AWS AI・joho1・bio）を出す（独自ドメインはまだつながない。切り替えまでは workers.dev の仮の URL で確かめる） | Claude（P6 のあと） | 済（5つとも、トップ・サイトマップ・OG 画像・本番の API〈回の読み込み〉を確かめた） |
 | P9 | dev で、本番のメールアドレスとパスワードでログインし、記録が出るかを見る（CF-9） | **開発者** | ログインできた（本物の Cognito の SRP で確かめ、パスワードの記録が作られた。記録は解答 48・受験 3・AWS AI 81 が本人のもの） |
-| P10 | プライバシーポリシーの AWS の記述を直す | **開発者** | |
+| P10 | プライバシーポリシーの AWS の記述を直す | Claude（開発者の指示） | 済（委託先を Cloudflare と AWS〈メールの送信〉に。Cognito は 2027-03-02 までの移行の確認だけ） |
 
 ### 切り替え（P5 のゾーンが有効〈active〉になり、P6〜P9 が済んだあと。目安30分）
 
@@ -394,3 +394,22 @@ CF-7・CF-9 で気をつけること：
 - 今のログイン（Amplify の cookie）は使えないので、利用者は1回ログインし直す（そのときに Cognito から移る）
 - dev-*.study-shiken.com（Amplify の dev）は、CF-11 まで今のまま
 - Amplify の main に push すると、Amplify も組み立て直す（害はない）。止めるのは CF-11
+
+### 切り替えの結果（2026-12-02 の夜。開発者の指示「切り替えて下さい」）
+
+| 項目 | 結果 |
+| --- | --- |
+| 記録 | 切り替えの前とあとに2回、本番の DynamoDB と Cognito を書き出して本番の D1 に入れた。2回とも件数・中身がすべて一致（つなぎ替えの間の新しい書き込みはなかった） |
+| URL | study-shiken.com・www（入口の Worker が study-shiken.com へ 308 で転送）・fe・aif・joho1・bio を Worker の独自ドメインにつないだ。本番の workers.dev の仮の URL は閉じた（`workers_dev: false`） |
+| 確かめ | 5サイトのトップ・ログイン画面・プライバシー・ログイン状態・回の読み込み・サイトマップ・OG 画像・404、X に投稿する問題の画像（Workers の上で作れる） |
+| X の投稿 | AWS の本番のスケジュールを無効にしてから、本番の `SNS_POST_ENABLED` を `"true"` に。2026-12-03 の朝から Cloudflare が投稿する |
+| つまずき | ① dev・本番の SES の鍵が空で入り、ログインが 500 に → 鍵がなくてもメール以外は動くように直し、`scripts/migrate/put-ses-key.sh` で入れ直した。② IAM の許可に SES の設定セットが足りなかった（17章を直した）。③ Amplify のアプリを消したら Route 53 のサイトの記録も消え、古いネームサーバーを覚えている人に CloudFront の 403 が出た → Route 53 にも Cloudflare を指す A・AAAA を入れた（ネームサーバーの TTL が2日なので、**Route 53 のゾーンは 2026-12-04 以降に消す**） |
+
+### AWS の片付け（2026-12-02。開発者の指示「削除して下さい」）
+
+| 消したもの | 残したもの（理由） |
+| --- | --- |
+| Amplify のアプリ：入口・AWS AI・情報Ⅰ・高校生物 | 基本情報の Amplify アプリの main と本番のバックエンド（Cognito を含む組。2027-03-02 まで。自動の組み立ては止めた。URL のつなぎは外した） |
+| 基本情報のアプリの dev のブランチと dev のバックエンド、sandbox のバックエンド（Cognito・表・Lambda・S3 ごと） | SES・送信用の IAM の利用者・ドメインの登録（ずっと使う） |
+| sandbox の秘密の値（SSM）9件、Cloudflare の DNS の古い記録15件（dev-* と証明書の確認用） | Route 53 のゾーン（2026-12-04 以降に消す） |
+| | このサイトと関係のないもの（`2026_ymg_fe` のアプリ、ほかの S3、CDK の共通の準備） |
