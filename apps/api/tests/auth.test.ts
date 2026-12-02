@@ -6,6 +6,7 @@
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
+import { SIGN_IN_PER_MINUTE } from "../src/auth";
 import { setupApi } from "./helpers";
 
 let api: Awaited<ReturnType<typeof setupApi>>;
@@ -98,10 +99,10 @@ describe("ログインの印で操作を呼ぶ", () => {
 
   it("同じ送り元から短い時間にログインを何回も試すと、429 で断る（総当たりを防ぐ）", async () => {
     const statuses: number[] = [];
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < SIGN_IN_PER_MINUTE + 2; i++) {
       statuses.push((await api.auth("/sign-in/email", { email: EMAIL, password: "Wrong123!" }, undefined, "192.0.2.1")).status);
     }
-    expect(statuses.slice(0, 10).every((s) => s === 401)).toBe(true);
+    expect(statuses.slice(0, SIGN_IN_PER_MINUTE).every((s) => s === 401)).toBe(true);
     expect(statuses.at(-1)).toBe(429);
   });
 

@@ -108,7 +108,12 @@ export function createAuth(env: Bindings, deps: AuthDeps) {
       window: 60,
       max: 60,
       customRules: {
-        "/sign-in/email": { window: 60, max: 10 },
+        /*
+          ログインは、同じ送り元から1分に60回まで（2026-12-02 に開発者が 10 → 60 に決めた）。
+          学校では教室の全員が同じ回線（同じ IP）から一斉にログインするので、10回では11人めから入れなくなるため。
+          総当たりの防ぎとしては弱くなるが、パスワードの決まり（8文字以上・英大小・数字・記号）があるので、1分に60回では当てられない
+        */
+        "/sign-in/email": { window: 60, max: SIGN_IN_PER_MINUTE },
         "/sign-up/email": { window: 60, max: 5 },
         "/email-otp/send-verification-otp": { window: 60, max: 3 },
         "/email-otp/request-password-reset": { window: 60, max: 3 },
@@ -178,6 +183,9 @@ export function createAuth(env: Bindings, deps: AuthDeps) {
 
 /** createAuth が返すものの型 */
 export type Auth = ReturnType<typeof createAuth>;
+
+/** 同じ送り元からの、1分あたりのログインの回数の上限（テストでも使う） */
+export const SIGN_IN_PER_MINUTE = 60;
 
 /** 今の Cognito から移す期間の中か（計画書の D5：90日。LEGACY_MIGRATION_UNTIL の日まで） */
 function isWithinMigrationPeriod(env: Bindings, now: Date = new Date()): boolean {
