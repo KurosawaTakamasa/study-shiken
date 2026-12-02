@@ -254,3 +254,20 @@ CF-7・CF-9 で気をつけること：
 - 期限を過ぎた ShareCard を消す定期実行（索引 shareCardsByTtl はある）
 - 学習日記の id は `<userId>#<日付>` にそろえて移す（UNIQUE(userId, date) とぶつからないように）
 - 管理画面の一覧（listReports・listRatings）はページ分けをしていない。件数が増えたら分ける
+
+---
+
+## 15. CF-5（AWS 認定と入口の API）の結果（2026-12-02。ブランチ cloudflare）
+
+| 項目 | 決めたこと・結果 |
+| --- | --- |
+| 問題の置き場所 | AWS AI・CLF・SAA の同梱ファイル（`aif-pool.json`・`clf-pool.json`・`saa-pool.json`）を `apps/fe/amplify/functions/_lib` から **`apps/api/src/content`** へ移した。作るスクリプト（`apps/aif` の `content:build-sets`、`cert-core` の `sets:build`）の書き出し先も直した。**今の Lambda もそこから読む**形にしたので、AWS の動きは変わらない（移行が済んで amplify を消すとき、ファイルは残る） |
+| 読む部品 | `src/lib/aif.ts`・`src/lib/cert.ts`（問題を探す関数は今と同じ。記録を読む関数は D1 に。CLF・SAA は `WHERE exam = ?` でも絞る） |
+| 移した操作（17） | AWS AI：startAifSession・saveAifSession・submitAifAttempt・getAifResume・getAifReview・getAifSingle・submitAifSingle・getAifMyStats。CLF・SAA：同じ8つの Cert 版。入口：getPortalOverview |
+| 今の Lambda との違い | 状態番号を付けた（CF-4 と同じ）。途中保存で answers を省くと 400（今は AppSync の必須の引数で断っていた。省いたまま通すと途中の解答が空で上書きされるため）。**saveCertSession・submitCertAttempt も exam を必ず受け取る**（セッションの試験と違えば 404。これを呼ぶ画面はまだない）。入口のリンクの URL は設定の値（`FE_ORIGIN`・`AIF_ORIGIN`・`CLF_ORIGIN`・`SAA_ORIGIN`）から |
+| テスト | 結合テスト **337件**（AWS AI 22・CLF/SAA 41・入口 16 を足した）。2回目の提出・「読んだあと書く前に別の提出が済んだ」・他人の記録・試験の取り違え（基本情報↔AWS AI、CLF↔SAA）を確かめた |
+| 大きさ | まとめた Worker は 7.0MB・**圧縮後 1.5MB**（有料プランの上限 10MB・無料 3MB） |
+
+気をつけること：
+- 65問の模擬試験の提出は、1つの batch に約67の文が入る。手元の D1 では通るが、本物の D1 でも dev（CF-8）で一度確かめる
+- apps/api には ESLint の設定がまだない（CF-8 で CI を作るときに足す）

@@ -1044,4 +1044,5 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - 残り：本物の Cognito での SRP の確かめ（CF-8・9 で開発者の利用者で）、SES の鍵（CF-7。IAM なので確認を取る）、画面（CF-6）
 - [x] コマンドを cf に（開発者の指示）：API は cloudflare.config.ts・Vite の拡張で組み立て、wrangler.jsonc を消した。手元と本番の値は mode で切りかえ。テストは Miniflare。cf dev で通し確認、cf deploy --dry-run で本番の値を確認。画面の Worker（OpenNext）は当面 wrangler.jsonc のまま。計画書の13章
 - [x] CF-4 基本情報の API：問題・正解・セットを API に同梱（本番に出す問題だけ）、26の操作と、画面がモデルを直接読んでいた分の9つの操作を D1 に。2回目の提出は batch の条件で断る。結合テスト 258件。計画書の14章
-- [ ] CF-5〜CF-11
+- [x] CF-5 AWS 認定と入口の API：AWS AI・CLF・SAA の同梱ファイルを apps/api/src/content へ（今の Lambda もそこから読む）、17の操作を D1 に。結合テスト 337件。計画書の15章
+- [ ] CF-6〜CF-11
