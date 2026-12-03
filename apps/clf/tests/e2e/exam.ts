@@ -9,3 +9,8 @@ export const EXAM = "clf";
 export const MOCK_MINUTES = 90;
 /** アプリの名前（ヘッダー・トップの見出し） */
 export const APP_NAME = "AWS クラウドプラクティショナー模試";
+/**
+ * 検索に載せる設定か（src/lib/site.ts の indexable と同じ値にする）。2026-12-03 に公開した。
+ * 公開すると、ページの noindex の印と robots.txt の中身が変わるので、テストの確かめ方もこの値で変える。
+ */
+export const INDEXABLE = true;

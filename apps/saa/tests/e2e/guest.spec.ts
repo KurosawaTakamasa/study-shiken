@@ -2,7 +2,9 @@
   ================================================================
   ゲスト（ログインしない人）の通し確認（AWS 認定 CLF・SAA で共通の中身。試験の値は exam.ts）
   ================================================================
-    1. トップ：見出し・特長・出題モードのタブ・分野の一覧が出る。公開の前なので noindex が付いている
+    1. トップ：見出し・特長・出題モードのタブ・分野の一覧が出る。検索に載せない印（noindex）は、
+       公開の前（exam.ts の INDEXABLE が false）なら付き、公開したあとは付かない。dev のサイトは公開したあとも、
+       ヘッダー（X-Robots-Tag）と robots.txt で検索に載せない
     2. 一覧：模擬試験は3回、練習は4つの分野。第1回だけに「登録なしで解けます」の印
     3. 分野1の練習 第1回をゲストで解いて提出すると、正答率・分野別・解説が出て、「記録に残りません」と出る
        解く前のページ（HTML）には、正解・解説が入っていない（CLAUDE.md のルール1）
@@ -12,16 +14,31 @@
 */
 import { expect, test } from "@playwright/test";
 
-import { APP_NAME, EXAM, MOCK_MINUTES } from "./exam";
+import { APP_NAME, EXAM, INDEXABLE, MOCK_MINUTES } from "./exam";
+
+/**
+ * dev（確かめ用）のサイトに向けて流しているか。dev の URL は study-shiken-<アプリ>-dev.… の形
+ * （E2E_BASE_URL がないときは、手元の開発サーバー）。dev は公開したあとも検索に載せない。
+ */
+const IS_DEV_SITE = /-dev\./.test(process.env.E2E_BASE_URL ?? "");
 import { answerAllAndSubmit } from "./helpers";
 
-test("トップ：見出し・特長・出題モード・分野が出て、検索に載せない印（noindex）が付いている", async ({ page }) => {
+test("トップ：見出し・特長・出題モード・分野が出て、検索に載せるかの印が設定どおり", async ({ page }) => {
   const res = await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(APP_NAME);
   await expect(page.getByTestId("home-highlights")).toContainText("模擬試験 全3回");
   await expect(page.getByTestId("home-domains").getByRole("listitem")).toHaveCount(4);
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  expect(res?.headers()["x-robots-tag"]).toContain("noindex");
+  if (INDEXABLE) {
+    // 公開したあと：ページの中の印はない（dev でも同じ。dev はヘッダーで止める）
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  } else {
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  }
+  if (!INDEXABLE || IS_DEV_SITE) {
+    expect(res?.headers()["x-robots-tag"]).toContain("noindex");
+  } else {
+    expect(res?.headers()["x-robots-tag"] ?? "").not.toContain("noindex");
+  }
   // タブで「分野別の練習」に切り替えられる
   await page.getByRole("tab", { name: "分野別の練習" }).click();
   await expect(page.getByTestId("home-mode-practice")).toBeVisible();
@@ -85,8 +102,16 @@ test("知らない回の URL は 404", async ({ page }) => {
 
 test("robots.txt・sitemap.xml・manifest が出る", async ({ request }) => {
   const robots = await (await request.get("/robots.txt")).text();
-  // 公開の前なので、sitemap は知らせない
-  expect(robots).not.toContain("Sitemap");
+  if (IS_DEV_SITE) {
+    // dev は、ロボットに読ませない
+    expect(robots).toContain("Disallow: /");
+  } else if (INDEXABLE) {
+    // 公開したあとは、sitemap の場所を知らせる
+    expect(robots).toContain(`Sitemap: https://${EXAM}.study-shiken.com/sitemap.xml`);
+  } else {
+    // 公開の前なので、sitemap は知らせない
+    expect(robots).not.toContain("Sitemap");
+  }
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain(`/sets/${EXAM}-mock-01`);
   const manifest = await (await request.get("/manifest.webmanifest")).json();
