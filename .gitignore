@@ -82,3 +82,7 @@ __pycache__/
 
 # cf（Cloudflare の新しいコマンド）が作る組み立ての結果と、手元の D1 などの状態
 .cloudflare/
+
+# IPA の過去問の PDF（情報処理安全確保支援士の分析用。IPA の著作物なので Git には入れない）
+docs/research/sc/kakomon-pdf/
+docs/research/sc/kakomon-txt/

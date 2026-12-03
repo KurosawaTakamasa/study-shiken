@@ -1054,6 +1054,8 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] 公開の前の確かめ：公式の Coming soon と認定のページで、新しい版の発表がなく SAA-C03 のまま（試験ガイドのリンクも solutions-architect-associate-03）
 - [x] CLF と同じ変更（indexable・saa.study-shiken.com の custom_domain・入口のカード・CI に saa・E2E の INDEXABLE）。本番の API の SAA_ORIGIN は、もとから https://saa.study-shiken.com
 - [x] 手元：入口の lint とテスト（55）、SAA の lint・本番用の組み立て・テスト（14。ブラウザ用のファイルに正解・解説がないことを含む）
+- [x] dev で E2E 15件が通過。本番に公開（CI run 47085908525）：https://saa.study-shiken.com が開く、robots.txt に sitemap、入口にカード
+- [ ] 解説記事・構造化データ（AWS-9）、お知らせ、IndexNow・Search Console
 
 ## Cloudflare への移行（2026-12-02〜。docs/spec/14-cloudflare-migration.md。ブランチ cloudflare）
 - [x] CF-0 計画書と、開発者の答え（Q1〜Q5）
