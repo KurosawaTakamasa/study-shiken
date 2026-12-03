@@ -217,6 +217,16 @@ export const OUT_OF_SCOPE: Readonly<Record<ExamId, readonly OutOfScopeEntry[]>> 
     { name: "AWS SAM", pattern: /\bSAM\b|Serverless Application Model/i },
     { name: "Amazon Comprehend Medical", pattern: /Comprehend Medical/i },
   ],
+  // AIB：試験ガイドは「AWS のサービスの知識は問わない」とし、対象は Bedrock・SageMaker AI・Quick（基本だけ）、CAF、
+  // 責任共有モデル、料金とコストの道具（Pricing Calculator・Cost Explorer・Marketplace）。EC2・S3・IAM などの
+  // 基盤のサービスは対象外（docs/research/aws-aib/official-facts.md 4章）。正解にしないよう、代表的な名前を止める
+  aib: [
+    { name: "Amazon EC2（AIB は対象外）", pattern: /\bEC2\b/ },
+    { name: "Amazon S3（AIB は対象外）", pattern: /\bS3\b/ },
+    { name: "AWS IAM（AIB は対象外）", pattern: /\bIAM\b/ },
+    { name: "Amazon VPC（AIB は対象外）", pattern: /\bVPC\b/ },
+    { name: "AWS Lambda（AIB は対象外）", pattern: /\bLambda\b/ },
+  ],
 };
 
 /** 文の中に見つかった名前 */

@@ -75,7 +75,7 @@ describe.each([
   ["CLF", CLF, { 1: 7, 2: 9, 3: 10, 4: 3 }, 39],
   ["SAA", SAA, { 1: 9, 2: 7, 3: 7, 4: 6 }, 23],
 ] as const)("%s：計画書の 300問で回を組む", (_name, spec, practicePerDomain, basicPerMock) => {
-  const pool = planPool(spec, PLAN_300[spec.id]);
+  const pool = planPool(spec, PLAN_300[spec.id as "clf" | "saa"]); // この表は CLF・SAA だけ（AIB は 16-aws-aib.md の計画で別）
   const sets = buildSets(spec, pool, new Map());
   const mocks = sets.filter((s) => s.mode === "mock");
 

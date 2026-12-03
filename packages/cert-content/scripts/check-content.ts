@@ -25,7 +25,7 @@ import { SERVICES_CHECKED_ON } from "../src/services";
 const [examArg, ...rest] = process.argv.slice(2);
 const exam = parseExamId(examArg);
 if (!exam) {
-  console.error("試験を clf か saa で指定してください（例：npm run content:check -w @study-shiken/cert-content -- clf）");
+  console.error("試験を clf・saa・aib のどれかで指定してください（例：npm run content:check -w @study-shiken/cert-content -- clf）");
   process.exit(2);
 }
 const spec = getExamSpec(exam);

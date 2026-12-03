@@ -75,7 +75,7 @@ export function parseArgs(argv: readonly string[]): RunOptions | string {
     return i >= 0 ? argv[i + 1] : undefined;
   };
   const exam = parseExamId(value("--exam"));
-  if (!exam) return "--exam clf か --exam saa を指定してください";
+  if (!exam) return "--exam clf・saa・aib のどれかを指定してください";
   const spec = getExamSpec(exam);
   const defaults = defaultPaths(spec);
   const content = value("--content");

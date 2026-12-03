@@ -29,8 +29,8 @@
 */
 
 /** 試験の ID（URL・DB の exam の項目・問題の ID の頭に使う） */
-export const EXAM_IDS = ["clf", "saa"] as const;
-/** 試験の ID の型（"clf" | "saa"） */
+export const EXAM_IDS = ["clf", "saa", "aib"] as const;
+/** 試験の ID の型（"clf" | "saa" | "aib"） */
 export type ExamId = (typeof EXAM_IDS)[number];
 
 /** 分野の番号（1 から。試験ごとに数が違うので、ただの数にして、設定で確かめる） */
@@ -126,8 +126,39 @@ export const SAA: ExamSpec = {
   maxAnswerCount: 2,
 };
 
+/**
+ * AWS 認定 AI Business Strategist（AIB-C01。2026-12-03 に追加。docs/spec/16-aws-aib.md）
+ *
+ * 値の出どころ（2026-12-03 に公式の認定のページと試験ガイドで確かめた。docs/research/aws-aib/official-facts.md）
+ *   - 分野と配点 … 試験ガイドの4分野（24・28・24・24%）
+ *   - 問題数・時間 … ベータ試験の 85問・170分（2026-12-03 の時点でベータ中。標準版の値は未発表なので、発表されたら直す）
+ *   - 合格の目安 … 本番は 100〜1,000 の換算スコアで 700。換算のしかたは公開されていないので、正答率 70% を目安にする（CLF と同じ考え）
+ * 開発者の判断を待たずに決めたこと（16-aws-aib.md の要確認事項に書いた）
+ *   - 模擬試験は2回（85問×2 ＝ 170問を重ねずに使うため。問題が増えたら3回に）
+ *   - 難易度は basic 30%・advanced 70%（公式のサンプル問題は、ほぼすべて場面から判断する形のため）
+ */
+export const AIB: ExamSpec = {
+  id: "aib",
+  code: "AIB-C01",
+  name: "AWS Certified AI Business Strategist",
+  siteName: "AWS AI ビジネスストラテジスト模試",
+  idPrefix: "aib",
+  domains: [
+    { id: 1, name: "AI の基礎とリテラシー", weight: 24 },
+    { id: 2, name: "AI 戦略とビジネス価値の創造", weight: 28 },
+    { id: 3, name: "AI ガバナンスと責任ある AI リーダーシップ", weight: 24 },
+    { id: 4, name: "ビジネス準備状況、リーダーシップ、AI トランスフォーメーション", weight: 24 },
+  ],
+  mock: { total: 85, minutes: 170, maxSets: 2 },
+  practice: { total: 10 },
+  passRate: 70,
+  levelMix: { basic: 30, advanced: 70 },
+  guestSetLimit: { mock: 1, practice: 1 },
+  maxAnswerCount: 2,
+};
+
 /** 試験の ID → 設定 */
-export const EXAM_SPECS: Readonly<Record<ExamId, ExamSpec>> = { clf: CLF, saa: SAA };
+export const EXAM_SPECS: Readonly<Record<ExamId, ExamSpec>> = { clf: CLF, saa: SAA, aib: AIB };
 
 /**
  * 届いた値を試験の ID として読む。

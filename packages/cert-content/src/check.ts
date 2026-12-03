@@ -38,6 +38,8 @@ const STATUSES = ["draft", "reviewed", "published"];
 export const LENGTH_LIMITS = {
   clf: { question: 150, choice: 40 },
   saa: { question: 400, choice: 90 },
+  // AIB：公式のサンプル問題は 3〜6文の場面と、30〜80字の方針の文の選択肢（docs/research/aws-aib/sample-trends-2026-12-03.md 1章）
+  aib: { question: 350, choice: 90 },
 } as const;
 
 /** コードのかたまりの行の目安（SAA 第11節「15行前後まで」）。少し余裕をみて、これを超えたら警告 */
@@ -91,7 +93,7 @@ export function checkQuestion(bodyRaw: unknown, keyRaw: unknown, today: string):
 
   // ---- 試験（ここが分からないと、ほかの決まりが選べない）----
   const spec: ExamSpec | undefined = EXAM_SPECS[body.exam as keyof typeof EXAM_SPECS];
-  if (!spec) return { errors: [`body.exam は "clf" か "saa" にしてください：${String(body.exam)}`], warnings };
+  if (!spec) return { errors: [`body.exam は "clf"・"saa"・"aib" のどれかにしてください：${String(body.exam)}`], warnings };
   const limits = LENGTH_LIMITS[spec.id];
 
   // ---- body の形 ----
