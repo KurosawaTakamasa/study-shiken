@@ -1,1 +1,0 @@
-export { handler } from "./apps/fe/handler.mjs";

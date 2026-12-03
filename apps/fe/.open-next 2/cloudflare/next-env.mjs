@@ -1,3 +1,0 @@
-export const production = {"NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY":"pk_test_51UOScIKxhpBCo8tfGWxzaZXvxQaBS76KYzSa3PpcczOtSJndszVpN9Zw9p6Ji3jPnaXybaoKyQZVN4aYshmLp62E000tmeBsxL"};
-export const development = {"NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY":"pk_test_51UOScIKxhpBCo8tfGWxzaZXvxQaBS76KYzSa3PpcczOtSJndszVpN9Zw9p6Ji3jPnaXybaoKyQZVN4aYshmLp62E000tmeBsxL"};
-export const test = {};

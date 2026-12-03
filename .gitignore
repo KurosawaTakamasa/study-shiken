@@ -72,6 +72,8 @@ __pycache__/
 
 # Cloudflare（OpenNext・wrangler）のビルドの結果と手元の状態（CF-1）
 .open-next/
+# Dropbox が同期の衝突で作る「.open-next 2」などの写し（組み立ての結果なので Git に入れない。2026-12-04 に誤って入ったため足した）
+.open-next */
 .wrangler/
 .dev.vars*
 
