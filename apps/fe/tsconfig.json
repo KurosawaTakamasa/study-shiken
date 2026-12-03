@@ -30,5 +30,8 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules"]
+  // tests/integration … AWS の sandbox に向けて動かす古い結合テスト（npm run test:authz）。
+  // Git に入れない amplify_outputs.json を読むので、それがない GitHub Actions では next build の型チェックが止まる。
+  // 画面のコードではないので、next build の型チェックの対象から外す（2026-12-03。Cloudflare への移行・計画書21章）
+  "exclude": ["node_modules", "tests/integration"]
 }
