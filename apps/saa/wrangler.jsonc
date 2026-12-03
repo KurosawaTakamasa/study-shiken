@@ -9,10 +9,11 @@
     services の WORKER_SELF_REFERENCE … Worker が自分自身を呼ぶための口（OpenNext のキャッシュの再検証で使う）
     services の API … API の Worker（apps/api）を呼ぶ口（Service Binding）。画面の /api/… をここへ取り次ぐ（packages/ui/src/api/proxy.ts）
 
-  ■ 公開の前（docs/spec/13-aws-clf-saa.md 1章：公開の手前で止める）
-    本番の設定（--env なし）は、公開するときのための形だけを書いています。本番の Worker はまだ出していません。
-    独自ドメイン（routes の custom_domain）も、まだつないでいません。公開するとき（AWS-11。開発者の指示があってから）に
-    routes を足し、workers_dev を false にします（同じページが2か所にあると、検索の評価が割れるため）。
+  ■ 公開（2026-12-03。開発者の指示。docs/spec/13-aws-clf-saa.md の AWS-11）
+    routes の custom_domain … 独自ドメイン saa.study-shiken.com をこの Worker につなぐ指定。
+      Cloudflare が DNS の記録と証明書（https の鍵）を自動で作る（study-shiken.com のゾーンが同じアカウントにあるため）。
+    workers_dev: false … 本番の Worker を workers.dev の仮の URL では開けないようにする
+      （同じページが2か所にあると、検索の評価が割れるため）。
 */
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
@@ -28,7 +29,8 @@
     { "binding": "API", "service": "study-shiken-api" }
   ],
   "observability": { "enabled": true },
-  // 公開の前なので、本番の Worker を workers.dev の仮の URL でも開けないようにしておく（上の説明）
+  "routes": [{ "pattern": "saa.study-shiken.com", "custom_domain": true }],
+  // 本番の Worker を workers.dev の仮の URL では開けないようにしておく（上の説明）
   "workers_dev": false,
   /*
     env.dev … dev（確かめ用）の Worker。npx opennextjs-cloudflare deploy --env dev で出す（package.json の deploy:dev）。
@@ -42,8 +44,7 @@
       /*
         routes: [] … dev の Worker には、独自ドメインを1つも付けない、という明示。
         書かないと、上の段の routes を env.dev が引き継ぎ、deploy:dev で本番のドメインが dev の Worker に付け替わる
-        （基本情報・高校生物のアプリで実際に起きた。2026-12-02）。今は上の段にも routes はないが、公開するときに足しても
-        dev に引き継がれないよう、最初から書いておく。
+        （基本情報・高校生物のアプリで実際に起きた。2026-12-02）。
       */
       "routes": [],
       "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "study-shiken-saa-cache-dev" }],

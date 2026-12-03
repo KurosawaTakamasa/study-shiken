@@ -10,7 +10,7 @@ export const MOCK_MINUTES = 130;
 /** アプリの名前（ヘッダー・トップの見出し） */
 export const APP_NAME = "AWS ソリューションアーキテクト アソシエイト模試";
 /**
- * 検索に載せる設定か（src/lib/site.ts の indexable と同じ値にする）。まだ公開していない。
+ * 検索に載せる設定か（src/lib/site.ts の indexable と同じ値にする）。2026-12-03 に公開した。
  * 公開すると、ページの noindex の印と robots.txt の中身が変わるので、テストの確かめ方もこの値で変える。
  */
-export const INDEXABLE = false;
+export const INDEXABLE = true;

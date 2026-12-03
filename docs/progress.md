@@ -1050,6 +1050,10 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] dev で E2E（ゲスト・ログインして解く・マイページ・スマホ。15件）が通過。E2E の noindex の確かめを、公開の状態（tests/e2e/exam.ts の INDEXABLE）と dev かどうかで変えた（342a3cf）
 - [x] 本番に公開（CI run 47050023616）：https://clf.study-shiken.com が開く、robots.txt に sitemap、入口にカード、マイページは noindex、知らない回は 404。本番の E2E は、本番にテスト用の利用者ができるので流していない
 - [ ] 解説記事・構造化データ（AWS-9）、お知らせ、検索エンジンへの知らせ（IndexNow・Search Console）
+## AWS-11 ソリューションアーキテクト アソシエイトの公開（2026-12-03。開発者の指示「ソリューションアーキテクトアソシエイトも」）
+- [x] 公開の前の確かめ：公式の Coming soon と認定のページで、新しい版の発表がなく SAA-C03 のまま（試験ガイドのリンクも solutions-architect-associate-03）
+- [x] CLF と同じ変更（indexable・saa.study-shiken.com の custom_domain・入口のカード・CI に saa・E2E の INDEXABLE）。本番の API の SAA_ORIGIN は、もとから https://saa.study-shiken.com
+- [x] 手元：入口の lint とテスト（55）、SAA の lint・本番用の組み立て・テスト（14。ブラウザ用のファイルに正解・解説がないことを含む）
 
 ## Cloudflare への移行（2026-12-02〜。docs/spec/14-cloudflare-migration.md。ブランチ cloudflare）
 - [x] CF-0 計画書と、開発者の答え（Q1〜Q5）

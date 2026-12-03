@@ -32,10 +32,10 @@ export const SITE: CertSite = {
   */
   portalOrigin: portalOriginFrom(process.env.NEXT_PUBLIC_PORTAL_ORIGIN),
   /*
-    検索に載せてよいか。公開の前なので false（すべてのページに noindex。開発者の決定：公開の手前で止める）。
-    公開するとき（AWS-11。開発者の指示があってから）に true にする。
+    検索に載せてよいか。2026-12-03 に開発者の指示で公開したので true（AWS-11）。
+    false にすると、すべてのページに noindex が付き、検索に載らなくなる。
   */
-  indexable: false,
+  indexable: true,
 };
 
 /**
