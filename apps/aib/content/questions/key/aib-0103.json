@@ -1,0 +1,72 @@
+{
+  "id": "aib-0103",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS Pricing Calculator は，AWS のサービスを使う前に，使い方の見込みを入れて費用を見積もる無料の道具です。作る前に費用を試算し，見積もりを共有したり書き出したりできるので，予算の申請に向いています。AWS Cost Explorer は，すでに使った費用と使用量を分析する道具なので，まだ何も作っていない段階では使えません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS Pricing Calculator は，AWS のサービスを使う前に，使い方の見込みを入れて費用を見積もる無料の道具です。作る前に費用を試算し，見積もりを共有したり書き出したりできるので，予算の申請に向いています。AWS Cost Explorer は，すでに使った費用と使用量を分析する道具なので，まだ何も作っていない段階では使えません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Pricing Calc…）",
+          "◯",
+          "使う前に費用を見積もる道具なので正しい。"
+        ],
+        [
+          "B（AWS Cost Explorer）",
+          "×",
+          "すでに使った費用を分析する道具で，作る前の見積もりには使えない。"
+        ],
+        [
+          "C（Savings Plans）",
+          "×",
+          "一定の使用量を約束して割引を受けるしくみで，見積もりの道具ではない。"
+        ],
+        [
+          "D（AWS Marketplace）",
+          "×",
+          "ソフトウェアやサービスを探して買う場で，費用の見積もりの道具ではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "使う前の見積もり → Pricing Calculator。使った後の分析 → Cost Explorer。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "使う前に費用を見積もる道具なので正しい。"
+    ],
+    [
+      "B",
+      "すでに使った費用を分析する道具で，作る前の見積もりには使えない。"
+    ],
+    [
+      "C",
+      "一定の使用量を約束して割引を受けるしくみで，見積もりの道具ではない。"
+    ],
+    [
+      "D",
+      "ソフトウェアやサービスを探して買う場で，費用の見積もりの道具ではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-03",
+    "sources": [
+      "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html",
+      "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+    ]
+  }
+}

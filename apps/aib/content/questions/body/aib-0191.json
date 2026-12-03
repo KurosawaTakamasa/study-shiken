@@ -1,0 +1,16 @@
+{
+  "id": "aib-0191",
+  "exam": "aib",
+  "domain": 4,
+  "topic": "変革の4つの段階の順番",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "試験ガイドは，AI の取り組みを繰り返しながら段階を踏んで進める方法の例として，launch・scale・envision・experiment の4つの段階を挙げている。試験ガイドに例として挙げられているこれらの段階の名前を，進む順に並べたものとして，正しいものはどれですか。",
+  "choices": [
+    "experiment → envision → launch → scale",
+    "envision → launch → experiment → scale",
+    "envision → experiment → launch → scale",
+    "envision → experiment → scale → launch"
+  ],
+  "answerCount": 1
+}

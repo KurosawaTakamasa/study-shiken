@@ -1,0 +1,16 @@
+{
+  "id": "aib-0044",
+  "exam": "aib",
+  "domain": 1,
+  "topic": "ISO/IEC 42001 の位置付け",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある企業は，AI を提供・利用する組織として，AI のマネジメントシステムを整え，第三者の認証を受けることを考えている。この目的に最も合うものはどれですか。",
+  "choices": [
+    "ISO/IEC 27001",
+    "AWS Well-Architected フレームワークの Responsible AI Lens",
+    "ISO/IEC 42001",
+    "AWS クラウド導入フレームワーク（AWS CAF）"
+  ],
+  "answerCount": 1
+}

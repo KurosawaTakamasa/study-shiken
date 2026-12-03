@@ -1,0 +1,72 @@
+{
+  "id": "aib-0191",
+  "answer": [
+    "C"
+  ],
+  "explanation": "試験ガイドのタスク 4.4 は，envision・experiment・launch・scale の段階を踏んで繰り返し進める方法を挙げています。まず目指す姿と機会を描き（envision），小さく試し（experiment），本番に出して価値を示し（launch），必要な広さへ広げて効果を保ちます（scale）。AWS CAF の変革の道のりでも，Envision で始まり Launch のあとに Scale が来る流れは同じです。試す前に描く，広げる前に本番で示す，という順番が要点です。なお，AWS CAF の文書では2つめの段階を Align と呼びます。この問題は試験ガイドに例として挙げられている名前で問うています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "試験ガイドのタスク 4.4 は，envision・experiment・launch・scale の段階を踏んで繰り返し進める方法を挙げています。まず目指す姿と機会を描き（envision），小さく試し（experiment），本番に出して価値を示し（launch），必要な広さへ広げて効果を保ちます（scale）。AWS CAF の変革の道のりでも，Envision で始まり Launch のあとに Scale が来る流れは同じです。試す前に描く，広げる前に本番で示す，という順番が要点です。なお，AWS CAF の文書では2つめの段階を Align と呼びます。この問題は試験ガイドに例として挙げられている名前で問うています。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "目指す姿を描く前に試しており，順番を飛ばしている。"
+        ],
+        [
+          "B",
+          "×",
+          "試す前に本番へ出しており，試行で学ぶ前に launch している。"
+        ],
+        [
+          "C",
+          "◯",
+          "描く → 試す → 本番で示す → 広げる，の正しい順番である。"
+        ],
+        [
+          "D",
+          "×",
+          "本番で価値を示す前に広げており，launch と scale が逆である。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "envision（描く）→ experiment（試す）→ launch（本番で示す）→ scale（広げて保つ）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "目指す姿を描く前に試しており，順番を飛ばしている。"
+    ],
+    [
+      "B",
+      "試す前に本番へ出しており，試行で学ぶ前に launch している。"
+    ],
+    [
+      "C",
+      "描く → 試す → 本番で示す → 広げる，の正しい順番である。"
+    ],
+    [
+      "D",
+      "本番で価値を示す前に広げており，launch と scale が逆である。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-03",
+    "sources": [
+      "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain4.html",
+      "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/your-cloud-transformation-journey.html"
+    ]
+  }
+}

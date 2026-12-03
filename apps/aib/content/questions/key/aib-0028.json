@@ -1,0 +1,73 @@
+{
+  "id": "aib-0028",
+  "answer": [
+    "B"
+  ],
+  "explanation": "生成 AI がもっともらしい誤った内容を作ることをハルシネーションといいます。AWS の資料は，ハルシネーションを減らす方法として，プロンプトの改善や，RAG でより関係の深いデータをモデルに渡すことを挙げています。学内の規則の文書を検索して渡し，その内容にもとづいて答えさせれば，存在しない規則を答える例を減らせます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "もっともらしい誤り（ハルシネーション）は，**根拠の文書を渡して答えさせる** と減らせます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "正確さを高める要件に対し，表示で済ませる別の観点の対策である。"
+        ],
+        [
+          "B",
+          "◯",
+          "学内の規則の文書を根拠に答えさせる RAG で，もっともらしい誤りを減らせる。"
+        ],
+        [
+          "C",
+          "×",
+          "ランダムさを高めると，根拠のない答えはむしろ出やすくなる。"
+        ],
+        [
+          "D",
+          "×",
+          "事後の対応で，正確さを高めることにはならない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "正確さが要る → 根拠のデータを渡す。注意書き・報告待ちは別の観点・事後の対応。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "正確さを高める要件に対し，表示で済ませる別の観点の対策である。"
+    ],
+    [
+      "B",
+      "学内の規則の文書を根拠に答えさせる RAG で，もっともらしい誤りを減らせる。"
+    ],
+    [
+      "C",
+      "ランダムさを高めると，根拠のない答えはむしろ出やすくなる。"
+    ],
+    [
+      "D",
+      "事後の対応で，正確さを高めることにはならない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-03",
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
+      "https://docs.aws.amazon.com/prescriptive-guidance/latest/retrieval-augmented-generation-options/rag-vs-fine-tuning.html",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+    ]
+  }
+}

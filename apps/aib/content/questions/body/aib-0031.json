@@ -1,0 +1,16 @@
+{
+  "id": "aib-0031",
+  "exam": "aib",
+  "domain": 1,
+  "topic": "Amazon Bedrock の位置付け",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある企業は，複数の AI 企業が提供する基盤モデルを比べながら，自社の生成 AI アプリケーションを作りたいと考えている。モデルを動かす基盤は自社で管理せず，フルマネージドのサービスとして利用したい。この要件に最も合う AWS のサービスはどれですか。",
+  "choices": [
+    "Amazon SageMaker AI を使い，自社のデータで新しいモデルを一から学習させる",
+    "AWS Quick を使い，社員向けのダッシュボードとチャットを用意する",
+    "Amazon Bedrock を使い，複数の提供元の基盤モデルを選んで利用する",
+    "AWS Cost Explorer を使い，モデルごとの利用料金を比べて選ぶ"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,75 @@
+{
+  "id": "aib-0069",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS Marketplace は，ほかの企業のソフトウェア・データ・サービスを探して購入できるカタログです。購入した製品の料金は AWS の請求にまとめて載り，支払いも AWS を通して行われます。出品者と個別の価格や条件で契約するプライベートオファーもあります。そのため，作る・買う・組むのうち「買う」を選ぶときの調達の手段になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS Marketplace は，ほかの企業のソフトウェア・データ・サービスを探して購入できるカタログです。購入した製品の料金は AWS の請求にまとめて載り，支払いも AWS を通して行われます。出品者と個別の価格や条件で契約するプライベートオファーもあります。そのため，作る・買う・組むのうち「買う」を選ぶときの調達の手段になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Pricing Calculator）",
+          "×",
+          "AWS のサービスを使う前に費用を見積もる道具で，ソフトウェアの購入には使わない。"
+        ],
+        [
+          "B（AWS Marketplace）",
+          "◯",
+          "ほかの企業のソフトウェアを購入でき，料金が AWS の請求にまとまるので正しい。"
+        ],
+        [
+          "C（AWS Cost Explorer）",
+          "×",
+          "使った費用と利用量を見て分析する道具で，ソフトウェアの購入には使わない。"
+        ],
+        [
+          "D（Amazon SageMaker AI）",
+          "×",
+          "機械学習のモデルを作るためのサービスで，他社のソフトウェアを買う場ではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "他社のソフトウェアを買って AWS の請求にまとめる → AWS Marketplace。見積もり → Pricing Calculator。使った費用の分析 → Cost Explorer。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "AWS のサービスを使う前に費用を見積もる道具で，ソフトウェアの購入には使わない。"
+    ],
+    [
+      "B",
+      "ほかの企業のソフトウェアを購入でき，料金が AWS の請求にまとまるので正しい。"
+    ],
+    [
+      "C",
+      "使った費用と利用量を見て分析する道具で，ソフトウェアの購入には使わない。"
+    ],
+    [
+      "D",
+      "機械学習のモデルを作るためのサービスで，他社のソフトウェアを買う場ではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-03",
+    "sources": [
+      "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain2.html",
+      "https://docs.aws.amazon.com/marketplace/latest/buyerguide/what-is-marketplace.html",
+      "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html",
+      "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+      "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "aib-0175",
+  "exam": "aib",
+  "domain": 4,
+  "topic": "データガバナンスを扱う CAF の観点",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AWS クラウド導入フレームワーク（AWS CAF）で，データの持ち主や管理者の役割を決め，データの質の基準を定める「データガバナンス」の能力が含まれる観点（パースペクティブ）はどれですか。",
+  "choices": [
+    "ピープル（People）の観点",
+    "ガバナンス（Governance）の観点",
+    "ビジネス（Business）の観点",
+    "オペレーション（Operations）の観点"
+  ],
+  "answerCount": 1
+}

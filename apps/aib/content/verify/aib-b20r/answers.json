@@ -1,0 +1,9 @@
+[
+  {
+    "id": "aib-0191",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "試験ガイドのタスク 4.4 は，段階を踏んで繰り返し進める例として envision・experiment・launch・scale を挙げている（official-facts.md）。構想（envision）→ 試行（experiment）→ 本番の開始（launch）→ 全社展開（scale）の順が自然で，C。A は構想より前に試行していて順が逆。B は本番の開始の後に試行していて逆。D は全社展開の後に本番の開始で逆。AWS CAF の Envision・Align・Launch・Scale と混ざるおそれについて：問題文が「試験ガイドに例として挙げられている」名前と明示し，選択肢に Align がなく4つとも experiment を含むので，CAF の知識で答えが揺れることはない。CAF の順（Envision の後に Launch）を当てはめても C 以外の候補（B）は experiment を launch の後に置く点で不自然で，選びにくい。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "id": "aib-0069",
+  "exam": "aib",
+  "domain": 2,
+  "topic": "AWS Marketplace の役割",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある人材サービスの会社は，複数の企業の AI ソフトウェアを比べて購入したい。契約と支払いの手続きを企業ごとに進める手間を減らし，費用を今の AWS の請求にまとめたいと考えている。この目的に最も合うものはどれですか。",
+  "choices": [
+    "AWS Pricing Calculator",
+    "AWS Marketplace",
+    "AWS Cost Explorer",
+    "Amazon SageMaker AI"
+  ],
+  "answerCount": 1
+}

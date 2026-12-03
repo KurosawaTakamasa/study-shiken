@@ -1,0 +1,93 @@
+[
+  {
+    "id": "aib-0141",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "事業効果と技術・法令・リスクをあわせて判断＝部門をまたいだ構成。B・C・D は一部に集めるかバラバラ。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0142",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "目的に必要な項目だけを渡す（データ最小化）。A は不要な情報まで渡す，B は正確性の話，D は閲覧範囲を広げて逆効果。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0143",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "つなぐ前に機密度で区分し，区分ごとのアクセス権を決める。A は機密が漏れる，B は価値を捨てる過剰な制限，C は事後の人手確認で根本に効かない。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0144",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "根本原因は責任の所在の不明確さ。ユースケースごとの事業側の責任者と承認・監視・停止の分担を文書化。A は一部に集める，C はその都度で再発する，D は外部に責任を押しつけるだけ。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0145",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "職員の確認なしで患者に薬の飲み方を直接答える＝健康被害の深刻さが大きく人の確認もない。A・B・D は社内向けや人の確認がある。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0146",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "開発前に法務・コンプライアンスと国ごとの要件を洗い出し承認条件に入れる。B は事後，C はバラバラに任せる，D は機会を捨てる過剰な対応。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0147",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "元の閲覧権限を引き継いで検索する（権限に応じた検索）。A は指示文だけで確実でない，B は使いやすさを損なう，C は事後。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0148",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "第三者の目的に使わせない約束＝入力の保存とモデルの学習に使われるかを利用条件で確かめる。A・C は約束と無関係，D は透明性で別観点。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0149",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Responsible AI Lens は「コンプライアンスのチェックリストとして使わない」「問い・良い慣行は要件ではなく検討事項」「当てはまるかは作る側が判断」と明記（wellarchitected responsible-ai-lens）。汎用の基盤モデル向けではないので B も誤り。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0150",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "リスク＝起こりやすさ×深刻さで見積もり（B），リスク一覧に登録して同じ物差しで比べる（E）ことで限られた審査を優先付けできる。A は基準がバラバラ，C は簡略化しすぎ，D は運用後の見直しが要る。",
+    "concerns": []
+  }
+]

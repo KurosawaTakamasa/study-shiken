@@ -32,7 +32,7 @@ const spec = getExamSpec(exam);
 const today = new Date().toISOString().slice(0, 10);
 
 // 引数のバッチ名を、問題 ID の並びに広げる
-const only = rest.flatMap((a) => (/^[a-z]+-b\d+$/.test(a) ? loadBatch(exam, a).questionIds : [a]));
+const only = rest.flatMap((a) => (/^[a-z]+-b\d+r?$/.test(a) ? loadBatch(exam, a).questionIds : [a]));
 const all = loadQuestions(exam);
 const targets = only.length > 0 ? all.filter((q) => only.includes(q.id)) : all;
 

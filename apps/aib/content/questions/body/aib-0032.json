@@ -1,0 +1,16 @@
+{
+  "id": "aib-0032",
+  "exam": "aib",
+  "domain": 1,
+  "topic": "Quick と Bedrock の使い分け",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある建材メーカーには2つの要望がある。1つは，営業企画部の社員が開発をせずに，社内の資料や業務アプリのデータについて自然な言葉で質問し，分析や調べものを進めたいというもの。もう1つは，製品開発チームが自社の顧客向けアプリに生成 AI の機能を組み込みたいというもの。それぞれの要望に合うサービスの組み合わせとして，最も適切なものはどれですか。",
+  "choices": [
+    "営業企画部には AWS Quick を，製品開発チームには Amazon Bedrock を使う",
+    "営業企画部には Amazon Bedrock を，製品開発チームには AWS Quick を使う",
+    "両方の要望に Amazon SageMaker AI を使い，それぞれ専用のモデルを学習させる",
+    "両方の要望に Amazon Bedrock を使い，営業企画部の社員にもアプリを開発してもらう"
+  ],
+  "answerCount": 1
+}

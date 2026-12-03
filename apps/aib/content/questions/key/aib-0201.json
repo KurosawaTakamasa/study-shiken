@@ -1,0 +1,72 @@
+{
+  "id": "aib-0201",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS CAF の変革の道のりでは，Scale の段階は，本番の試験的な取り組みと事業の価値を望む広さまで広げ，投資による事業の効果が実現し，続くようにすることに重点を置きます。試験ガイドのタスク 4.4 も，scale を最後の段階として挙げています。機会を挙げて優先順位を付けるのは envision，小さく試すのは experiment，最初の取り組みを本番に出して少しずつ価値を示すのは launch の段階です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS CAF の変革の道のりでは，Scale の段階は，本番の試験的な取り組みと事業の価値を望む広さまで広げ，投資による事業の効果が実現し，続くようにすることに重点を置きます。試験ガイドのタスク 4.4 も，scale を最後の段階として挙げています。機会を挙げて優先順位を付けるのは envision，小さく試すのは experiment，最初の取り組みを本番に出して少しずつ価値を示すのは launch の段階です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "本番で示した価値を広げて効果を続かせるのが scale の段階なので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "機会を挙げて優先順位を付けるのは envision の段階である。"
+        ],
+        [
+          "C",
+          "×",
+          "小さく試して見込みを確かめるのは experiment の段階である。"
+        ],
+        [
+          "D",
+          "×",
+          "最初の取り組みを本番に出して学ぶのは launch の段階である。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "scale ＝ 本番で示した価値を必要な広さへ広げ，効果を続かせる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "本番で示した価値を広げて効果を続かせるのが scale の段階なので正しい。"
+    ],
+    [
+      "B",
+      "機会を挙げて優先順位を付けるのは envision の段階である。"
+    ],
+    [
+      "C",
+      "小さく試して見込みを確かめるのは experiment の段階である。"
+    ],
+    [
+      "D",
+      "最初の取り組みを本番に出して学ぶのは launch の段階である。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-03",
+    "sources": [
+      "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain4.html",
+      "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/your-cloud-transformation-journey.html"
+    ]
+  }
+}

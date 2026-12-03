@@ -1,0 +1,16 @@
+{
+  "id": "aib-0103",
+  "exam": "aib",
+  "domain": 2,
+  "topic": "企画段階の費用の見積もり",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある食品メーカーの企画担当者は，生成 AI を使った新しい取り組みの予算を申請する。まだ AWS で何も作っておらず，使う量の見込みから月ごとの費用を見積もって，申請書に添えたい。この目的に最も適した道具はどれですか。",
+  "choices": [
+    "AWS Pricing Calculator",
+    "AWS Cost Explorer",
+    "Savings Plans",
+    "AWS Marketplace"
+  ],
+  "answerCount": 1
+}

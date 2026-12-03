@@ -1,0 +1,73 @@
+{
+  "id": "aib-0032",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS Quick は，社員が自然な言葉でつながったデータやアプリに質問し，分析や調べものを進める AI のワークスペースで，インフラやモデルの管理も ML の専門知識も要りません。Amazon Bedrock は，基盤モデルを使って自社の生成 AI アプリケーションを作るためのサービスです。開発をしない社員には Quick，自社の製品に組み込む開発チームには Bedrock が合います。なお，試験ガイドでは AWS Quick は Amazon Quick の名前で出てきます（2026-11 に改名）。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "「開発をせずに使いたい社員」と「自社の製品に組み込みたい開発チーム」では，合うサービスが違います。社員には **AWS Quick**，開発チームには **Amazon Bedrock** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "社員には開発不要の Quick，製品への組み込みには Bedrock で，要望の言葉に正確に応えるので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "役割を逆にしている（用語の取り違え）。"
+        ],
+        [
+          "C",
+          "×",
+          "どちらの要望も独自の学習は求めていない。手間と期間がかかる「技術から入る」誤り。"
+        ],
+        [
+          "D",
+          "×",
+          "「開発をせずに」という営業企画部の条件に合わない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「開発をせずに社員が使う」→ AWS Quick。「自社のアプリに組み込む」→ Amazon Bedrock。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "社員には開発不要の Quick，製品への組み込みには Bedrock で，要望の言葉に正確に応えるので正しい。"
+    ],
+    [
+      "B",
+      "役割を逆にしている（用語の取り違え）。"
+    ],
+    [
+      "C",
+      "どちらの要望も独自の学習は求めていない。手間と期間がかかる「技術から入る」誤り。"
+    ],
+    [
+      "D",
+      "「開発をせずに」という営業企画部の条件に合わない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-03",
+    "sources": [
+      "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+      "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html"
+    ]
+  }
+}

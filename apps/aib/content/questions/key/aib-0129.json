@@ -1,0 +1,74 @@
+{
+  "id": "aib-0129",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Responsible AI Lens は，責任ある AI をライフサイクル全体に組み込みつつ，とくに設計の段階で問題を見つけて解決することを重んじています（Responsible by design）。最初の段階では，解く課題を絞って定め，影響を受ける利害関係者と起こりうる害を洗い出します。ユースケースを狭く定めるほど，リスクを正確に評価して減らせます。モデルから入るのは順番が逆で，公開後の窓口は事後の対応です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Responsible AI Lens は，責任ある AI をライフサイクル全体に組み込みつつ，とくに設計の段階で問題を見つけて解決することを重んじています（Responsible by design）。最初の段階では，解く課題を絞って定め，影響を受ける利害関係者と起こりうる害を洗い出します。ユースケースを狭く定めるほど，リスクを正確に評価して減らせます。モデルから入るのは順番が逆で，公開後の窓口は事後の対応です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "モデルを選んで試作してから問題を探すのは，技術から入る誤りで，設計の段階で組み込めていない。"
+        ],
+        [
+          "B",
+          "×",
+          "公開後に報告を待つ事後の対応で，最初から組み込むという方針に合わない。"
+        ],
+        [
+          "C",
+          "×",
+          "リスクの大きさに関係なく最も厳しい基準を一律に課す過剰な統制である。"
+        ],
+        [
+          "D",
+          "◯",
+          "課題を絞り，利害関係者と起こりうる害を設計の前に洗い出すので，最初から組み込む方針に合う。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "責任ある AI は設計の段階から：課題を絞る → 利害関係者と害を洗い出す → 設計に生かす。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "モデルを選んで試作してから問題を探すのは，技術から入る誤りで，設計の段階で組み込めていない。"
+    ],
+    [
+      "B",
+      "公開後に報告を待つ事後の対応で，最初から組み込むという方針に合わない。"
+    ],
+    [
+      "C",
+      "リスクの大きさに関係なく最も厳しい基準を一律に課す過剰な統制である。"
+    ],
+    [
+      "D",
+      "課題を絞り，利害関係者と起こりうる害を設計の前に洗い出すので，最初から組み込む方針に合う。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-03",
+    "sources": [
+      "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/responsible-ai-lens.html",
+      "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/design-principles.html",
+      "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raiuc01.html",
+      "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raiuc02.html"
+    ]
+  }
+}

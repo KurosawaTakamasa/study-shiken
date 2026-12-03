@@ -1,0 +1,74 @@
+{
+  "id": "aib-0025",
+  "answer": [
+    "C"
+  ],
+  "explanation": "料金が入力のトークンの数に応じてかかるため，毎回200ページを丸ごと送ると費用が大きくなります。RAG（検索拡張生成）は，質問に関係する情報をデータから探してプロンプトに加える方法で，必要な部分だけを渡せます。Amazon Bedrock Knowledge Bases は，このしくみを用意する機能です。手引きを渡さない・答えを打ち切る，は正確さや有用さを損ないます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**関係する部分だけを検索して渡す（RAG）** と，入力のトークンを減らせます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "手引きの内容を渡さなくなるので，答えの正確さが下がる。"
+        ],
+        [
+          "B",
+          "×",
+          "使う人を減らすと，業務の効果そのものが下がる。"
+        ],
+        [
+          "C",
+          "◯",
+          "関係する部分だけを渡す RAG で，入力のトークンを減らしつつ正確さを保てる。"
+        ],
+        [
+          "D",
+          "×",
+          "費用の大部分は毎回の長い入力で，答えを打ち切ると役に立たなくなる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "入力が長い × 回数が多い → 費用が増える。必要な部分だけ渡す。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "手引きの内容を渡さなくなるので，答えの正確さが下がる。"
+    ],
+    [
+      "B",
+      "使う人を減らすと，業務の効果そのものが下がる。"
+    ],
+    [
+      "C",
+      "関係する部分だけを渡す RAG で，入力のトークンを減らしつつ正確さを保てる。"
+    ],
+    [
+      "D",
+      "費用の大部分は毎回の長い入力で，答えを打ち切ると役に立たなくなる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-03",
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+      "https://aws.amazon.com/bedrock/pricing/",
+      "https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+      "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain1.html"
+    ]
+  }
+}

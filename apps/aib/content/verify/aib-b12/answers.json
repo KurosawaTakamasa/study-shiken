@@ -1,0 +1,93 @@
+[
+  {
+    "id": "aib-0111",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "governance by design は企画の段階から組み込み、開発・運用の間も続ける。B・C・D はいずれも後からの対応。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0112",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "開始時期は守りつつ、評価が終わるまでは人が最終判断する（人の監督）ことで公平性のリスクを抑える。A は事後の対応、B は期限の条件に反する、D は精度と公平性の取り違え。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0113",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "契約で理由を具体的に伝える必要があるので、説明可能な第2のモデル。A の免責の文では理由を示せない、C はプライバシー・セキュリティで別の観点、D は判断の先延ばし。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0114",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "同意の範囲外の利用なので、新しい目的を説明して同意を取り直し、同意した会員の記録だけ使う。A は同意違反、B は過剰で事業目標を捨てる、C は名前を消しても同意の問題は残る。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0115",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Guardrails の内容フィルターは強さ（None/Low/Medium/High）を調整できる（docs.aws.amazon.com/bedrock/latest/userguide/guardrails-content-filters.html）。正当な例で調整・評価してから反映する。B は安全を捨てる、C は過剰で即時性を失う、D は問題を放置。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0116",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "公開の直前に止められた反省から、開発前に公開してよい基準を数値で決める。A・C は後からの確認、D は技術から入る対策で基準がないことは解決しない。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0117",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "安全に関わる回答は根拠がなければ出さない（C）、安全に関わる質問や確信の低い回答は人に回す（E）で、速さと正確さ・安全を両立。A は全件確認で待ち時間の目標に反する、B は表示だけで対策にならない、D は事後で頻度も低い。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0118",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "地域によって待ち時間に差が出るのは利用者の扱いの公平性の問題。説明可能性・堅牢性・透明性は別の観点。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0119",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "事前に決めた基準と責任者のもとで判断し、受け入れたリスクと理由を記録する。A は責任者がいない、B は一方に偏る、D は判断の放棄。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0120",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "買う場合も選ぶ段階の評価項目と契約条件に責任ある AI の要件を入れるのが「最初から組み込む」。B は後から、C は責任の取り違え（使う側の責任は残る）、D は過剰。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "aib-0131",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "電話番号・口座番号＝機密情報（PII）。Bedrock Guardrails の公式文書（guardrails.html）で機密情報フィルターはブロック・マスクできる。拒否されたトピックは話題，単語フィルターは決めた語句，グラウンディングは根拠との一致。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0132",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "診断・投資助言など特定の話題を避ける＝拒否されたトピック。機密情報フィルターは PII，グラウンディングは根拠との一致，自動推論チェックは規則に照らした論理的な検証。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0133",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "取り消しが難しい操作＝実行前に人が承認（human-in-the-loop）。B・C は事後，D は記録だけで誤りを防げない。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0134",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "速さを保ちつつ重大な誤りを防ぐ＝リスクに比例した統制。高額・取り消し不可だけ事前承認の C。A は過剰で速さを損なう，B は事後，D はバラバラに任せる。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0135",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "急ぎの訴えの条件を前もって決め人へ回す＝エスカレーションの基準。効率も保てる。A は AI に医療判断させる，C は全件確認で効率が落ちる，D は事後。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0136",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "誤検出（止めすぎ）と方針の両立＝止めるべき例・通すべき例で測って調整（公式文書も設定を試して要件を満たすか確かめるよう勧める）。B は方針違反，C は止めすぎが悪化，D は事後。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0137",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "RAG で規程にない内容を答える＝根拠に基づくかを確かめ，根拠のない回答を止める（コンテキストグラウンディングの考え方）。人の窓口へ回す。A は注意書きだけ，B は根本原因に効かない，C は事後。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0138",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "根本原因は責任と手順が決まっていないこと。しきい値・担当者・停止の手順を決める C。A は指標を増やすだけ，B は人の判断を外す，D は過剰な統制。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0139",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "確認が形だけ（自動化バイアス）。根拠と確信の低い箇所を示して人が実質的に確かめられるようにし，承認の質を抜き取りで点検する B。A は監督をなくす，C は同じ手順の人数増で根本に効かない，D は一部だけの事後対応。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0140",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Bedrock Guardrails の公式文書（guardrails.html）に入力プロンプトとモデル応答の両方を評価，PII をブロックまたはマスクできるとある。B は再学習はしない，C は規制適合を保証しない，E は人の監督と監視は引き続き要る。",
+    "concerns": []
+  }
+]

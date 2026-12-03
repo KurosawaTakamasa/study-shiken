@@ -1,0 +1,93 @@
+[
+  {
+    "id": "aib-0101",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Bedrock のオンデマンドは入力・出力トークンの量で課金（aws.amazon.com/bedrock/pricing で確認）。A は席の数、C はプロビジョンドスループット（時間課金）、D は固定契約。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0102",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "席の数の料金なので、未使用の300席を外すと使う人の効果を保ったまま費用が下がる。A は使う人の効果を下げ費用も下がらない、B も費用は変わらない、C は費用を下げない。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0103",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "まだ何も作っていない段階での見込みの見積もりは AWS Pricing Calculator。Cost Explorer は実績の分析、Savings Plans は割引の約束、Marketplace は購入の場。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0104",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "タグはすでに使える状態なので、Cost Explorer で期間とタグで分ければ、どの取り組みがいつから増えたか分かる。A は過剰、B は見積もりで実績の原因は分からない、D は原因分析の前の約束。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0105",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "安定した使用量を長く続けるので、1年か3年の $/時間 の約束で割引を受ける SageMaker Savings Plans（aws.amazon.com/savingsplans/ml-pricing で確認）。A は1日中使うので動かし方が変わる、C は費用を下げない、D は料金の形の取り違え。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0106",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "使用量が読めず続けるか未定の試行では、使った分だけ払い推移を見るのが妥当。A・B は早すぎる長期の約束、C は記録を取らないのは管理の放棄。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0107",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "費用を意識させたいが部署間で請求・予算移転ができないので、見せるだけのショーバック。B のチャージバックは請求するので条件に反する。C は意識させられない。D は請求していて按分も不正確。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0108",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "製品ごとに費用を分けるには、タグを決めて付け、コスト配分タグとして有効にするのが最初（有効にしないと請求のデータに出ない。docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html）。A は見積もりで実績でない、B は年度末で不正確、D は目的が違う。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0109",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "1件あたり 100万÷2万＝50円、140万÷4万＝35円で効率は良くなった。A は単位あたりを見ていない、B は規模の効果を無視、C は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0110",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "急ぎでない処理はオンデマンドの半額のバッチ推論（一部のモデル。Bedrock の料金のページ）。小さめのモデルを品質の基準で評価して替えれば品質を保てる。B は費用が増える、C はトークンが増える、E は料金の形の取り違えで品質も担保されない。",
+    "concerns": []
+  }
+]

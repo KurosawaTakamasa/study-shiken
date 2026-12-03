@@ -1,0 +1,16 @@
+{
+  "id": "aib-0034",
+  "exam": "aib",
+  "domain": 1,
+  "topic": "Knowledge Bases の役割",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある企業は，生成 AI の回答を社内の規程集に基づかせ，回答の根拠になった文書も示したい。モデルを学習し直すことはしない。Amazon Bedrock の機能のうち，この目的に最も合うものはどれですか。",
+  "choices": [
+    "Amazon Bedrock Guardrails の単語フィルター",
+    "Amazon Bedrock Knowledge Bases",
+    "Amazon Bedrock のバッチ推論",
+    "Amazon Bedrock のプロビジョンドスループット"
+  ],
+  "answerCount": 1
+}

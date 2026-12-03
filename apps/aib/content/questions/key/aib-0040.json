@@ -1,0 +1,73 @@
+{
+  "id": "aib-0040",
+  "answer": [
+    "A"
+  ],
+  "explanation": "RAG は，回答のたびに自社のデータから関係する情報を探して使うので，モデルを学習し直さずに最新の仕様を回答に反映できます。Bedrock では Knowledge Bases がこのしくみを提供します。仕様書が毎月変わる場合，ファインチューニングでは更新のたびに作り直す手間と費用がかかります。まず小さく効果を確かめるという経営層の方針にも合います。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "頻繁に変わる自社の情報を回答に反映するには，学習し直さない **RAG（Knowledge Bases）** から試すのが近道です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "学習し直さずに最新の仕様を反映でき，費用と期間を抑えて効果を確かめられるので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "毎月の更新のたびに作り直す手間と費用がかかり，方針に合わない。"
+        ],
+        [
+          "C",
+          "×",
+          "費用も期間も最も大きく，まず効果を確かめる段階には過剰。"
+        ],
+        [
+          "D",
+          "×",
+          "質の確認の前に全部門へ広げる「一度に全部」の誤り。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「情報が頻繁に変わる」「まず小さく試す」→ RAG（Knowledge Bases）から。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "学習し直さずに最新の仕様を反映でき，費用と期間を抑えて効果を確かめられるので正しい。"
+    ],
+    [
+      "B",
+      "毎月の更新のたびに作り直す手間と費用がかかり，方針に合わない。"
+    ],
+    [
+      "C",
+      "費用も期間も最も大きく，まず効果を確かめる段階には過剰。"
+    ],
+    [
+      "D",
+      "質の確認の前に全部門へ広げる「一度に全部」の誤り。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-03",
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+      "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain1.html",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "aib-0131",
+  "exam": "aib",
+  "domain": 3,
+  "topic": "Guardrails（機密情報フィルター）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある不動産管理会社は，入居者からの問い合わせを生成 AI で要約し，担当者に渡している。要約に入居者の電話番号や口座番号がそのまま残ることが問題になった。Amazon Bedrock Guardrails でこの問題に対応するとき，使う機能はどれですか。",
+  "choices": [
+    "拒否されたトピック",
+    "機密情報フィルター",
+    "単語フィルター",
+    "コンテキストグラウンディングチェック"
+  ],
+  "answerCount": 1
+}

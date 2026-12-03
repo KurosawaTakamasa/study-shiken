@@ -1,0 +1,73 @@
+{
+  "id": "aib-0022",
+  "answer": [
+    "A"
+  ],
+  "explanation": "プロンプトに入力と望む出力の組の例をいくつか入れる方法を few-shot プロンプト（文脈内学習）といいます。例を示すことで，モデルの追加の学習なしに出力を期待に近づけられます。ファインチューニングは時間と予算がかかるので，今月中という条件に合いません。生成のランダムさを高めると，答えのばらつきはむしろ増えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "追加の学習なしで判断をそろえるには，**例を示す few-shot プロンプト** を使います。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "入力と正解の組の例を示す few-shot プロンプトで，追加の学習なしに判断をそろえられる。"
+        ],
+        [
+          "B",
+          "×",
+          "追加の学習に時間と予算をかけられないという条件に合わない。"
+        ],
+        [
+          "C",
+          "×",
+          "ランダムさを高めると，区分の付け方はさらにぶれる（用語の取り違え）。"
+        ],
+        [
+          "D",
+          "×",
+          "同じ指示を繰り返しても，判断の基準となる例が伝わらない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "学習なし・すぐに・出力をそろえたい → few-shot。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "入力と正解の組の例を示す few-shot プロンプトで，追加の学習なしに判断をそろえられる。"
+    ],
+    [
+      "B",
+      "追加の学習に時間と予算をかけられないという条件に合わない。"
+    ],
+    [
+      "C",
+      "ランダムさを高めると，区分の付け方はさらにぶれる（用語の取り違え）。"
+    ],
+    [
+      "D",
+      "同じ指示を繰り返しても，判断の基準となる例が伝わらない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-03",
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html",
+      "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain1.html"
+    ]
+  }
+}

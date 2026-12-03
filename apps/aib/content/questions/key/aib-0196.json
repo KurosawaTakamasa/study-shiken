@@ -1,0 +1,72 @@
+{
+  "id": "aib-0196",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS CAF の変革の道のりでは，Envision の段階は，戦略上の目標に沿って変革の機会を見つけて優先順位を付け，主な関係者と測れる事業の成果に結び付けることに重点を置きます。測る成果を最初に決めておくと，後の段階で価値を示せます。試験ガイドのタスク 4.4 も，envision から段階を踏んで進めることを挙げています。一度に作り直すのは順番を飛ばす誤りで，本番での利用は launch，ほかの拠点へ広げるのは scale の段階です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS CAF の変革の道のりでは，Envision の段階は，戦略上の目標に沿って変革の機会を見つけて優先順位を付け，主な関係者と測れる事業の成果に結び付けることに重点を置きます。測る成果を最初に決めておくと，後の段階で価値を示せます。試験ガイドのタスク 4.4 も，envision から段階を踏んで進めることを挙げています。一度に作り直すのは順番を飛ばす誤りで，本番での利用は launch，ほかの拠点へ広げるのは scale の段階です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "目的を決めずに一度に作り直すのは，技術から入り順番を飛ばす誤りである。"
+        ],
+        [
+          "B",
+          "×",
+          "本番の判断に使うのは launch の段階の内容で，envision では早すぎる。"
+        ],
+        [
+          "C",
+          "◯",
+          "機会の優先順位と，関係者・測る成果を決めるのが envision なので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "ほかの拠点へ広げて効果を保つのは scale の段階の内容である。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "envision ＝ 機会を見つけて優先順位 ＋ 関係者と「測る成果」を決める。本番や展開はまだ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "目的を決めずに一度に作り直すのは，技術から入り順番を飛ばす誤りである。"
+    ],
+    [
+      "B",
+      "本番の判断に使うのは launch の段階の内容で，envision では早すぎる。"
+    ],
+    [
+      "C",
+      "機会の優先順位と，関係者・測る成果を決めるのが envision なので正しい。"
+    ],
+    [
+      "D",
+      "ほかの拠点へ広げて効果を保つのは scale の段階の内容である。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-03",
+    "sources": [
+      "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain4.html",
+      "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/your-cloud-transformation-journey.html"
+    ]
+  }
+}

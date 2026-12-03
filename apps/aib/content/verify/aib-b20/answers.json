@@ -1,0 +1,95 @@
+[
+  {
+    "id": "aib-0191",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "試験ガイド 4.4 の順は envision → experiment → launch → scale。A は envision が最初でない。B は launch が experiment より前。D は scale と launch が逆。",
+    "concerns": [
+      "AWS CAF の変革の段階（Envision・Align・Launch・Scale）だけを知っている受験者には experiment の位置が分からず B と C で迷いうる。問題文が「試験ガイドは」と出どころを示しているので正解は1つに決まるが，CAF との名前の違いを解説で触れるとよい（軽い指摘）。"
+    ]
+  },
+  {
+    "id": "aib-0192",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "CoE は基準・再利用できる型・知見をまとめて各部門を支える。B は一部に集める。C はバラバラに任せる。D は監査・処分の部署で役割の取り違え。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0193",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "「学びながら事業の価値も確かめる」に応えるのは自分の業務の課題での PoC（期間と成功基準つき）。A は資格で業務とつながらない。B は座学の延長。C は技術チーム主導で社員が手を動かさない。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0194",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "スポンサー交代での勢いの低下には，新しいスポンサーと現場の推進役の層を作る。A は一度に全部。C は止める。D は IT 部門の指示と監視で協力が得られない。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0195",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "一律の一般的な研修が効かず誤用も続くので，職種ごとの実際の場面での練習と確かめ方・ルールを一緒に学ぶ形にする。B は同じ内容を増やすだけ。C は研修をなくす。D は広がらない部門を見捨てる。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0196",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "envision は事業の目標に合う機会を挙げて優先順位を付け，測る成果を決める段階。A は一度に全部・技術から入る。B は launch／本番の内容。D は scale の内容。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0197",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "launch は限られた範囲で本番に出し，価値を測りながら学ぶ。A は一度に全部。B は本番を飛ばす。C は experiment のくり返し。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0198",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "短期の成果には，データがそろいリスクが低く短期間で効果を示せて多くの人に見える業務がよい。A は時間がかかる。C は測れない。D は人の監督なしの高リスク業務。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0199",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "本番の品質に移るにはガバナンスと運用の条件が要る。A は監視と対応の手順（運用），D はリスク評価・承認と業務側の責任者（ガバナンス）。B は紹介資料で統制にならない。C は一度に全部。E は技術の変更で別の観点。",
+    "concerns": []
+  },
+  {
+    "id": "aib-0200",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "続けて意見を集めて見直し，結果を返すしくみは B。A は一度だけ。C は事後・まれ。D は利用回数だけで意見を集めていない。",
+    "concerns": []
+  }
+]
