@@ -4,7 +4,9 @@
   ================================================================
   外枠（ヘッダー・フッター・PWA の部品）と、サイト全体の metadata は、SAA のサイトと共有の部品
   （packages/cert-ui/src/pages/Shell.tsx）にあります。ここでは、このサイトの設定（src/lib/site.ts）を渡すだけです。
-  公開の前なので、すべてのページに noindex（検索に載せない印）が付きます（site.ts の indexable が false）。
+  検索に載せるかどうかは site.ts の indexable で決まります（2026-12-03 に公開して true。false の間は、すべてのページに noindex が付く）。
+
+  解説記事へのリンクは、共有の部品のヘッダー（Shell.tsx の NAV）にあります（2026-12-03）。
 */
 
 import { certViewport, CertShell, layoutMetadata } from "@study-shiken/cert-ui/pages/Shell";

@@ -5,7 +5,10 @@
   ■ 試験の事実
     問題数・時間・合格点・受験料・有効期間・分野は、AWS の公式（日本語の試験ガイド・認定のページ・受験料のページ）で
     2026-12-01 に確かめたものです（docs/spec/13-aws-clf-saa.md 2-2・2-3）。変わりやすいので、AWS の発表があったら見直します。
-  ■ 構造化データ（FAQPage）は、まだ出していません（公開の前で検索に載せないため。packages/cert-ui/src/lib/seo.ts の説明）。
+  ■ 構造化データ（FAQPage）
+    2026-12-03（AWS-9）から、トップページ（src/app/page.tsx）で、この配列から FAQPage の構造化データも出しています
+    （src/lib/seo.ts の faqJsonLd）。画面の質問と構造化データが食い違わないよう、質問を直すときはここだけを直します。
+    解説記事（src/app/articles/）の数字も、ここと食い違わないようにします。
 */
 
 import type { FaqItem } from "@study-shiken/cert-ui/pages/Home";

@@ -139,6 +139,30 @@ export const ARTICLE_LINKS: readonly { examId: string; items: readonly { slug: s
     ],
   },
   {
+    examId: "clf",
+    items: [
+      { slug: "clf-overview", title: "AWS 認定 クラウドプラクティショナー（CLF-C02）とは？ 試験の形式・4つの分野・合格点・受け方" },
+      { slug: "clf-domains", title: "CLF-C02 の出題範囲：4つの分野と配点で問われること" },
+      { slug: "clf-passing-score", title: "CLF-C02 の合格点 700 の意味：スケールスコアと採点のしくみ" },
+      { slug: "clf-study-method", title: "AWS 認定 クラウドプラクティショナーの勉強の進め方：対象の人・範囲外のこと・演習の使い方" },
+    ],
+  },
+  {
+    examId: "saa",
+    items: [
+      {
+        slug: "saa-overview",
+        title: "AWS 認定 ソリューションアーキテクト アソシエイト（SAA-C03）とは？ 試験の形式・4つの分野・合格点・受け方",
+      },
+      {
+        slug: "saa-domains",
+        title: "SAA-C03 の出題範囲：4つの分野（セキュア・レジリエント・高パフォーマンス・コスト最適化）で問われること",
+      },
+      { slug: "saa-passing-score", title: "SAA-C03 の合格点 720 の意味：スケールスコアと採点のしくみ" },
+      { slug: "saa-study-method", title: "AWS SAA の勉強の進め方：要件と「最優先の制約」の読み方と、練習から模擬試験への順番" },
+    ],
+  },
+  {
     examId: "joho1",
     items: [
       { slug: "joho1-overview", title: "共通テスト「情報Ⅰ」とは？ 試験の日程・時間・配点と大問の形" },
