@@ -10,9 +10,9 @@
     1. 本番の sitemap.xml（https://fe.study-shiken.com/sitemap.xml）を読み、載っている URL をすべて集める
     2. それを1回の POST で https://api.indexnow.org/indexnow に送る
   ■ ほかのサイト（2026-11-29）
-    npm run seo:indexnow -- --all とすると、入口（study-shiken.com）・AWS AI（aif）・情報Ⅰ（joho1）・生物（bio）にも、
+    npm run seo:indexnow -- --all とすると、入口（study-shiken.com）・AWS AI（aif）・情報Ⅰ（joho1）・生物（bio）・CLF・SAA にも、
     サイトごとに同じ手順で送ります（IndexNow は、1回に送る URL がすべて同じサイト〈host〉である必要があるため）。
-    鍵のファイルは、5つのアプリの public/ に同じものを置いています。
+    鍵のファイルは、7つのアプリの public/ に同じものを置いています（2026-12-03 に CLF・SAA を足した）。
   本番に新しいページを入れたあと（記事を足した、問題を足した など）に、手で実行します。
   毎日の「今日の1問」のページは、sitemap にはじめから載っているので、配信のたびに送る必要はありません。
 
@@ -32,6 +32,8 @@ const ALL_ORIGINS = [
   "https://aif.study-shiken.com",
   "https://joho1.study-shiken.com", // 2026-11-29 公開
   "https://bio.study-shiken.com", // 2026-11-29 公開
+  "https://clf.study-shiken.com", // 2026-12-03 公開
+  "https://saa.study-shiken.com", // 2026-12-03 公開
 ];
 
 /** 鍵（public/<鍵>.txt と同じ文字列） */
