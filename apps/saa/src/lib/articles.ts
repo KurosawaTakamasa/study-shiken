@@ -51,7 +51,7 @@ export type ArticleMeta = {
 /** 説明（description）の長さの上限。検索結果では、長いと後ろが「…」で切れるため */
 export const ARTICLE_DESCRIPTION_MAX_LENGTH = 120;
 
-/** 記事の一覧（上から順に、記事の一覧のページに並ぶ。並びは「読む順」：試験の全体 → 出題範囲 → 合格点 → 勉強の進め方） */
+/** 記事の一覧（上から順に、記事の一覧のページに並ぶ。並びは「読む順」：試験の全体 → 出題範囲 → 合格点 → 勉強の進め方 → テーマ別の記事） */
 export const ARTICLES: ArticleMeta[] = [
   {
     slug: "saa-overview",
@@ -89,6 +89,16 @@ export const ARTICLES: ArticleMeta[] = [
       "SAA-C03 の問題は、どの選択肢も動きそうに見えるのが特徴です。要件と「最優先の制約」の読み方と、分野別の練習・1問ずつ・模擬試験を使う勉強の進め方を提案します。",
     published: "2026-12-03",
     updated: "2026-12-03",
+  },
+  {
+    slug: "saa-iam-policy",
+    title: "SAA の IAM ポリシーの読み方：JSON の要素・評価の順序（明示的な Deny → Allow → 暗黙的な拒否）・SCP と境界",
+    seoTitle: "SAA の IAM ポリシーの読み方と評価の順序",
+    description:
+      "IAM ポリシーの JSON（Effect・Action・Resource・Condition・Principal）の読み方と、明示的な Deny が優先される評価の順序、SCP・アクセス許可の境界の効き方を、例を読みながら説明します。",
+    published: "2026-12-03",
+    updated: "2026-12-03",
+    relatedDomains: [1],
   },
 ];
 

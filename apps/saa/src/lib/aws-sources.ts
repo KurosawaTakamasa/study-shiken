@@ -15,6 +15,19 @@
       4つの分野と配点（30%・26%・24%・20%）、各分野のタスク
     - 受験料のページ … アソシエイトは 150 USD・20,000 円（1回分。税がかかる場合あり）、英語で受けるときの 30分の延長（ESL +30）
   apps/saa/src/lib/faq.ts（トップのよくある質問。2026-12-01 に確かめた）とも食い違いがないことを確かめました。
+
+  ■ IAM ポリシーの記事（saa-iam-policy）のために確かめた中身（2026-12-03。IAM ユーザーガイドなど・英語）
+    - ポリシーの評価論理 … 既定ではすべての要求が暗黙的に拒否される（ルートユーザーを除く）、明示的な拒否は許可より強い、
+      評価の流れ（明示的な Deny の確認 → RCP → SCP → リソースベースのポリシー → ID ベースのポリシー → アクセス許可の境界 → セッションポリシー）、
+      同じアカウントでは ID ベースとリソースベースの許可の和、境界とは共通部分
+    - アカウントをまたぐ評価 … 要求する側の ID ベースのポリシーと、リソースの側のリソースベースのポリシーの両方で許可が要る
+    - JSON の要素（Version・Effect・Principal・Action・Resource・Condition）と、条件の AND・OR の決まり、
+      要求に含まれない条件キーは「一致しない」
+    - ID ベースとリソースベースのポリシーの違い（Principal はリソースベースのポリシーでだけ使う・リソースベースのポリシーはインラインだけ）
+    - アクセス許可の境界（ユーザーとロールに設定・それだけでは許可を与えない）、SCP（許可を与えない・管理アカウントには効かない・
+      メンバーアカウントのルートユーザーにも効く・サービスにリンクされたロールには効かない）
+    - S3 … s3:ListBucket はバケットの ARN、オブジェクトの操作はオブジェクトの ARN を Resource にする、
+      aws:SecureTransport で HTTP の要求を拒否するバケットポリシーの例、aws:SourceIp は VPC エンドポイント経由の要求では含まれない
 */
 
 /** 出典1件（資料の名前と URL。src/components/article/ArticlePage.tsx の Source と同じ形） */
@@ -49,5 +62,50 @@ export const SRC = {
   fees: {
     label: "AWS 認定の受験の前に（受験料・英語で受けるときの延長。AWS のページ・英語）",
     url: "https://aws.amazon.com/certification/policies/before-testing/",
+  },
+  // ↓ IAM ポリシーの記事（saa-iam-policy）の出典。2026-12-03 に読んで確かめたのは英語版なので、英語版を出典にする
+  iamEvalLogic: {
+    label: "Policy evaluation logic（IAM ユーザーガイド：ポリシーの評価論理・英語）",
+    url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+  },
+  iamEvalDenyAllow: {
+    label: "How AWS enforcement code logic evaluates requests to allow or deny access（IAM ユーザーガイド：許可と拒否の評価の流れ・英語）",
+    url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html",
+  },
+  iamCrossAccount: {
+    label: "Cross-account policy evaluation logic（IAM ユーザーガイド：アカウントをまたぐ要求の評価・英語）",
+    url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic-cross-account.html",
+  },
+  iamElements: {
+    label: "IAM JSON policy element reference（IAM ユーザーガイド：JSON ポリシーの要素・英語）",
+    url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html",
+  },
+  iamCondition: {
+    label: "Conditions with multiple context keys or values（IAM ユーザーガイド：条件の AND と OR・英語）",
+    url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-logic-multiple-context-keys-or-values.html",
+  },
+  iamIdentityVsResource: {
+    label: "Identity-based policies and resource-based policies（IAM ユーザーガイド：ID ベースとリソースベースのポリシー・英語）",
+    url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html",
+  },
+  iamBoundaries: {
+    label: "Permissions boundaries for IAM entities（IAM ユーザーガイド：アクセス許可の境界・英語）",
+    url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+  },
+  orgsScp: {
+    label: "Service control policies (SCPs)（AWS Organizations ユーザーガイド：SCP・英語）",
+    url: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+  },
+  s3PolicyActions: {
+    label: "Required permissions for Amazon S3 API operations（Amazon S3 ユーザーガイド：操作ごとに要る権限・英語）",
+    url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-policy-actions.html",
+  },
+  s3BucketPolicyExamples: {
+    label: "Examples of Amazon S3 bucket policies（Amazon S3 ユーザーガイド：バケットポリシーの例・英語）",
+    url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html",
+  },
+  iamConditionKeys: {
+    label: "AWS global condition context keys（IAM ユーザーガイド：グローバル条件キー・英語）",
+    url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html",
   },
 } satisfies Record<string, Src>;

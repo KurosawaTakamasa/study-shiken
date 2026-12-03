@@ -50,7 +50,10 @@ export type ArticleMeta = {
 /** 説明（description）の長さの上限。検索結果では、長いと後ろが「…」で切れるため */
 export const ARTICLE_DESCRIPTION_MAX_LENGTH = 120;
 
-/** 記事の一覧（上から順に、記事の一覧のページに並ぶ。並びは「読む順」：試験の全体 → 出題範囲 → 合格点 → 勉強の進め方） */
+/**
+ * 記事の一覧（上から順に、記事の一覧のページに並ぶ。並びは「読む順」：試験の全体 → 出題範囲 → 合格点 → 勉強の進め方
+ * → テーマ別の記事〈責任共有モデル（分野2）・料金とサポート（分野4）〉）
+ */
 export const ARTICLES: ArticleMeta[] = [
   {
     slug: "clf-overview",
@@ -88,6 +91,27 @@ export const ARTICLES: ArticleMeta[] = [
       "CLF-C02 の対象の人と、試験の範囲外の作業を試験ガイドで確かめ、分野別の練習・1問ずつ・模擬試験を組み合わせた勉強の進め方を提案します。",
     published: "2026-12-03",
     updated: "2026-12-03",
+  },
+  // ここから下はテーマ別の記事（1つの分野の大事な論点を深く説明する）
+  {
+    slug: "clf-shared-responsibility",
+    title: "CLF の責任共有モデル：AWS とお客様の分担と、EC2・RDS・Lambda・S3 での違い",
+    seoTitle: "CLF-C02 の責任共有モデル：サービスごとの違い",
+    description:
+      "AWS 認定 クラウドプラクティショナー（CLF-C02）の分野2で問われる責任共有モデルを、AWS の公式資料をもとに整理します。EC2・RDS・Lambda・S3 で分担がどう変わるかを表で比べます。",
+    published: "2026-12-03",
+    updated: "2026-12-03",
+    relatedDomains: [2],
+  },
+  {
+    slug: "clf-pricing-support",
+    title: "CLF の料金とサポートプラン：オンデマンド・Savings Plans・スポットと、コスト管理の道具",
+    seoTitle: "CLF-C02 の料金モデルとサポートプランの違い",
+    description:
+      "クラウドプラクティショナー（CLF-C02）の分野4で問われる料金の買い方、無料利用枠、料金見積りツール・Cost Explorer・Budgets の使い分け、今のサポートプランの違いを公式資料で整理します。",
+    published: "2026-12-03",
+    updated: "2026-12-03",
+    relatedDomains: [4],
   },
 ];
 
