@@ -1,0 +1,24 @@
+{
+  "name": "@study-shiken/sc-content",
+  "version": "0.1.0",
+  "private": true,
+  "description": "情報処理安全確保支援士（SC）の問題作りの道具：試験の設定（分野・記号）・問題の型・形式チェック（content:check）・検証の照合（content:compare）。問題のファイルは apps/sc/content/ にある。docs/spec/15-sc.md の SC-1",
+  "//": "type: module は、ほかの core のパッケージと同じく、tsx のスクリプトから ESM として読むため",
+  "type": "module",
+  "exports": {
+    "./spec": "./src/spec.ts",
+    "./types": "./src/types.ts",
+    "./check": "./src/check.ts",
+    "./verify": "./src/verify.ts"
+  },
+  "dependencies": {
+    "@study-shiken/cert-core": "*"
+  },
+  "scripts": {
+    "content:check": "tsx scripts/check-content.ts",
+    "content:compare": "tsx scripts/compare.ts",
+    "test": "vitest run",
+    "lint": "eslint",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

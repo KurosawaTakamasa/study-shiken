@@ -1,0 +1,53 @@
+[
+  {
+    "id": "sc-a2-0001",
+    "answer": ["ウ"],
+    "confidence": "high",
+    "reasoning": "RFC 8446 1.2 に「Static RSA and Diffie-Hellman cipher suites have been removed; all public-key based key exchange mechanisms now provide forward secrecy」とあり，サーバの秘密鍵が後で漏れても過去の通信を復号されにくい（前方秘匿性）ので ウ。ア は証明書検証は引き続き必要。イ は鍵交換方式と相互認証は無関係。エ は TLS 1.3 でもデータは共通鍵暗号（AEAD）で暗号化する。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0002",
+    "answer": ["エ"],
+    "confidence": "high",
+    "reasoning": "CISA の DNS Amplification Attacks（https://www.cisa.gov/news-events/alerts/2013/03/29/dns-amplification-attacks）のとおり，送信元を攻撃対象に偽装してオープンリゾルバに問い合わせ，問合せより大きい応答を攻撃対象に集中させるので エ。ア は DNS キャッシュポイズニング。イ はランダムサブドメイン攻撃（水責め攻撃）。ウ は DNS トンネリング。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0003",
+    "answer": ["イ"],
+    "confidence": "high",
+    "reasoning": "RFC 4033 は DNSSEC が data origin authentication と data integrity を提供し，confidentiality と DoS 対策は提供しないと明記しているので イ。ア は暗号化（DoT/DoH の役割）。ウ は DoS 対策ではない（RFC 4033 に「provides no protection against denial of service attacks」とある）。エ はドメインの中身の正当性は判定しない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0004",
+    "answer": ["ア"],
+    "confidence": "high",
+    "reasoning": "MDN Set-Cookie の SameSite=Lax の説明（RFC 6265bis）のとおり，クロスサイトでは「トップレベルのナビゲーション」かつ「安全なメソッド（GET など）」のときだけ Cookie を送るので ア。イ は POST なので送らない（2分間の例外は SameSite 未指定で Lax が既定になる場合だけで，明示した本問には当たらない）。ウ の img はサブリソース，エ の fetch はトップレベルのナビゲーションでないので送らない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0005",
+    "answer": ["ウ"],
+    "confidence": "high",
+    "reasoning": "FIPS 203（https://csrc.nist.gov/pubs/fips/203/final）の要旨に，ML-KEM は公開の通信路で2者が共有の秘密鍵を確立するための鍵カプセル化メカニズムとあるので ウ。ア のデジタル署名は ML-DSA（FIPS 204）や SLH-DSA（FIPS 205）。イ のハッシュ関数は SHA-2/SHA-3。エ のブロック暗号は AES など。",
+    "concerns": []
+  },
+  {
+    "id": "sc-b-0001",
+    "answer": ["オ"],
+    "confidence": "high",
+    "reasoning": "図1 は location.search の q を innerHTML に連結して代入しており，サーバを経ずにブラウザ内で HTML として解釈される DOM ベースの XSS（例：<img src=x onerror=...>）。OWASP DOM based XSS Prevention Cheat Sheet は textContent を安全な代入先として勧めており，見た目も変わらないので オ。ア の charset 指定は UTF-7 などの文字コード起因の XSS 対策で，本件の根本対策ではない。イ の HttpOnly は Cookie 窃取の被害を減らすだけでスクリプト実行は防げない。ウ・エ は SQL インジェクションではない（図1 はブラウザ内の表示処理）うえ，POST 化や送信前の JavaScript での除去は対策にならない。カ はオープンリダイレクトではない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-b-0002",
+    "answer": ["イ", "エ", "ウ"],
+    "confidence": "high",
+    "reasoning": "設問1：2行目の ' で 500（SQL 構文エラー），3行目 AND 1=1 で通常と同じ 5120 バイト，4行目 AND 1=2 で 1024 バイト（該当なし）と応答が変わることから，id の値が SQL 文の一部として解釈されるかを確かめている。よって イ。ア は 1行目の通常アクセスで分かる（会員でなくても閲覧できると本文にもある）。ウ・エ はログの内容と合わない。設問2：図1 は id を文字列連結で SQL に入れているので，PreparedStatement とプレースホルダでバインドする エ（OWASP SQL Injection Prevention Cheat Sheet の第一の対策）。ア はクライアント側の処理で迂回でき，数値の文脈ではクォートなしでも注入できる。イ はエラーを隠すだけ。ウ は会員になれば攻撃できるので根本対策でない。設問3：5行目の UNION で login_id と pw_hash が取得されている（応答 48211 バイト）。ハッシュ値はオフラインで総当たり・辞書攻撃されうるため，C 社は全会員のパスワードを無効にして再設定を求め，会員には同じパスワードを使い回している他サイトでの変更を依頼する ウ。ア は Cookie・セッションの対策でパスワード漏えいには効かない。イ はハッシュ値も解析されうるので不適切。エ はハッシュ関数を変えないうえ，パスワードへの対処になっていない。",
+    "concerns": [
+      "設問3 の選択肢 ウ が他の選択肢（約45〜50文字）より目立って長い（約70文字）。正解が長さで推測されないよう，ほかの選択肢の長さをそろえることを検討してほしい。"
+    ]
+  }
+]

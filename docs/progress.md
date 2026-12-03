@@ -1057,6 +1057,17 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] dev で E2E 15件が通過。本番に公開（CI run 47085908525）：https://saa.study-shiken.com が開く、robots.txt に sitemap、入口にカード
 - [ ] 解説記事・構造化データ（AWS-9）、お知らせ、IndexNow・Search Console
 
+## 情報処理安全確保支援士（2026-12-03〜。docs/spec/15-sc.md）
+- [x] SC-0 過去問の分析（午前Ⅱ 325問・午前Ⅰ 180問・午後 60問）とロードマップ。要確認事項 Q1〜Q8 は開発者の決定（すべておすすめ）
+- [x] SC-1 範囲と型（2026-12-03）
+  - 論点の一覧 `docs/research/sc/topics.md`：科目A-2 218論点（7分野・重み S/A/B/C・過去問の回数・新シラバス案での扱い）、科目B 50型（6題材）。RFC・NIST の番号は作るときに一次資料で確かめる（0-4）
+  - 問題の形（15-sc.md 5-4）：科目A-2 の自作（sc-a2-0001）・過去問（sc-r07a-01。出典と PDF の照らし合わせの記録が必須）・科目B の1問1答・1問3答（sc-b-0001）。記号はア〜ク
+  - `packages/sc-content`：試験の設定・型・形式チェック（content:check）・照合（content:compare）。単体テスト 33件。公開中の CLF・SAA のため cert-core は変えていない（組み込みは SC-4）
+  - スキル `kamokub-sc-question-author`・`kamokub-sc-question-verify`
+  - 見本 7問（バッチ sc-b00）：別の文脈の検証で 7問とも答えが一致。sc-b-0002 は「設問3 の正解だけ長い」の指摘で直し、sc-b00r で再検証。形式チェックに「正解だけ長い」の警告を足した
+  - [ ] 合格の問題を reviewed にする（開発者の了承待ち）
+- [ ] SC-2 科目A-2 の問題作り
+
 ## Cloudflare への移行（2026-12-02〜。docs/spec/14-cloudflare-migration.md。ブランチ cloudflare）
 - [x] CF-0 計画書と、開発者の答え（Q1〜Q5）
 - [x] CF-1 試作：入口と基本情報を OpenNext で Workers の形に。入口 E2E 30件すべて、基本情報 216件が通る（残り15件はディスクを読む処理。CF-6 で直す）。計画書の10章

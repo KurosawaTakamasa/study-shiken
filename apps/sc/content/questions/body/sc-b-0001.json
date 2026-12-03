@@ -1,0 +1,35 @@
+{
+  "id": "sc-b-0001",
+  "exam": "sc",
+  "subject": "b",
+  "kind": "single",
+  "domain": 1,
+  "topic": "DOM ベースの XSS と安全な表示",
+  "level": "advanced",
+  "status": "draft",
+  "passage": [
+    {
+      "t": "p",
+      "text": "A 社は，商品を検索できる Web サイトを運営している。検索結果のページでは，図1 の JavaScript によって，利用者が入力した検索語を見出しに表示している。"
+    },
+    {
+      "t": "code",
+      "lang": "javascript",
+      "text": "// 検索語を URL のパラメータから取り出して，画面に表示する\nconst params = new URLSearchParams(location.search);\nconst word = params.get(\"q\") ?? \"\";\ndocument.getElementById(\"result-title\").innerHTML =\n  \"「\" + word + \"」の検索結果\";",
+      "caption": "図1 検索結果のページの JavaScript（抜粋）"
+    },
+    {
+      "t": "p",
+      "text": "セキュリティ診断で，図1 の処理に脆弱性があると指摘された。開発者の B さんは，表示の見た目を変えずに，この脆弱性を解消する修正を検討している。"
+    }
+  ],
+  "question": "図1 の脆弱性と，その修正方法の組合せとして，最も適切なものはどれか。",
+  "choices": [
+    "DOM ベースの XSS。サーバ側で HTTP 応答の Content-Type ヘッダに charset を指定する。",
+    "DOM ベースの XSS。Cookie に HttpOnly 属性を付けて JavaScript から読めないようにする。",
+    "SQL インジェクション。検索語を URL のパラメータではなく POST で送るようにする。",
+    "SQL インジェクション。検索語をサーバに送る前に JavaScript で特殊文字を取り除く。",
+    "DOM ベースの XSS。innerHTML の代わりに textContent を使って検索語を文字として表示する。",
+    "オープンリダイレクト。検索語を URL エンコードしてから画面に表示する。"
+  ]
+}

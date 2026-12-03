@@ -1,0 +1,97 @@
+{
+  "id": "sc-b-0001",
+  "answer": [
+    "オ"
+  ],
+  "explanation": "図1 は，URL のパラメータ q の値を，エスケープせずに innerHTML に代入している。攻撃者が「?q=<img src=x onerror=alert(1)>」のような URL を利用者に開かせると，ブラウザの中でスクリプトが動く。サーバの応答には攻撃の文字列が現れず，ブラウザの JavaScript が画面（DOM）を書き換えるときに起きるので，DOM ベースの XSS と呼ぶ。修正は，文字として表示する textContent を使うことである。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "URL の値を **innerHTML** にそのまま入れているので，HTML として解釈され，スクリプトが動く（**DOM ベースの XSS**）。"
+    },
+    {
+      "t": "code",
+      "lang": "javascript",
+      "text": "// 修正後：文字として表示する（HTML として解釈しない）\ndocument.getElementById(\"result-title\").textContent =\n  \"「\" + word + \"」の検索結果\";",
+      "caption": "修正の例"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "ア",
+          "×",
+          "charset の指定では防げない"
+        ],
+        [
+          "イ",
+          "×",
+          "HttpOnly は被害を減らすだけ"
+        ],
+        [
+          "ウ",
+          "×",
+          "SQL を組み立てていない"
+        ],
+        [
+          "エ",
+          "×",
+          "SQL ではない・ブラウザ側の対策は回避できる"
+        ],
+        [
+          "オ",
+          "◯",
+          "textContent なら文字として表示される"
+        ],
+        [
+          "カ",
+          "×",
+          "画面の移動の処理はない"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "DOM ベースの XSS の対策：innerHTML・document.write を避け，textContent などの「文字として扱う」API を使う。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "ア",
+      "誤り。charset の指定は文字コードの解釈の違いを悪用する攻撃への備えで，この脆弱性の修正にはならない。"
+    ],
+    [
+      "イ",
+      "誤り。HttpOnly はスクリプトから Cookie を盗まれる被害を減らすだけで，スクリプトが動くこと自体は防げない。"
+    ],
+    [
+      "ウ",
+      "誤り。図1 はブラウザの中で画面に表示するだけで，データベースへの問合せはないので SQL インジェクションではない。"
+    ],
+    [
+      "エ",
+      "誤り。SQL インジェクションではない。また，ブラウザ側の対策は利用者が回避できるので，対策の要にならない。"
+    ],
+    [
+      "オ",
+      "正しい。URL の値をそのまま innerHTML に入れると，<img src=x onerror=...> のような値でスクリプトが動く。textContent なら HTML として解釈されず，文字として表示される。"
+    ],
+    [
+      "カ",
+      "誤り。画面の移動先を指定する処理はないので，オープンリダイレクトではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-03",
+    "sources": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "https://www.ipa.go.jp/security/vuln/websecurity/about.html"
+    ]
+  },
+  "topicIds": []
+}
