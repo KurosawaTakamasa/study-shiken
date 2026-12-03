@@ -90,7 +90,7 @@ test("目的から選ぶ：押すと、その分野の見出しへ移る", async
 
 test("SEO（2026-11-29）：トップに分野・試験を比べる・特長・よくある質問と、構造化データ（ItemList・FAQPage）がある", async ({ page }) => {
   await page.goto("/");
-  for (const name of ["目的から選ぶ", "情報処理技術者試験（国家試験）", "クラウド・AI の資格", "大学入学共通テスト", "試験を比べる", "スタディしけんの特長", "よくある質問"]) {
+  for (const name of ["目的から選ぶ", "情報処理技術者試験（国家試験）", "AWS 認定（クラウド・AI）", "大学入学共通テスト", "試験を比べる", "スタディしけんの特長", "よくある質問"]) {
     await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
   }
   // 解説記事のリンクは、分野の中にたたんである。たたんでいても HTML にあり、開くと見える
@@ -99,6 +99,9 @@ test("SEO（2026-11-29）：トップに分野・試験を比べる・特長・�
   await page.getByTestId("articles-ipa").locator("summary").click();
   await expect(feArticle).toBeVisible();
   await expect(page.locator('a[href="https://aif.study-shiken.com/articles/aif-overview"]')).toHaveCount(1);
+  // CLF・SAA の記事も、AWS 認定の分野の中に並ぶ（2026-12-03）
+  await expect(page.locator('a[href="https://clf.study-shiken.com/articles/clf-overview"]')).toHaveCount(1);
+  await expect(page.locator('a[href="https://saa.study-shiken.com/articles/saa-overview"]')).toHaveCount(1);
   await expect(page.locator('a[href="https://bio.study-shiken.com/articles/kiso-study-plan"]')).toHaveCount(1);
   // 構造化データ：画面の質問の数と、FAQPage の質問の数が同じ
   const types = await page.locator('script[type="application/ld+json"]').allTextContents();

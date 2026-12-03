@@ -1055,7 +1055,16 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] CLF と同じ変更（indexable・saa.study-shiken.com の custom_domain・入口のカード・CI に saa・E2E の INDEXABLE）。本番の API の SAA_ORIGIN は、もとから https://saa.study-shiken.com
 - [x] 手元：入口の lint とテスト（55）、SAA の lint・本番用の組み立て・テスト（14。ブラウザ用のファイルに正解・解説がないことを含む）
 - [x] dev で E2E 15件が通過。本番に公開（CI run 47085908525）：https://saa.study-shiken.com が開く、robots.txt に sitemap、入口にカード
-- [ ] 解説記事・構造化データ（AWS-9）、お知らせ、IndexNow・Search Console
+- [x] 解説記事・構造化データ（AWS-9）・お知らせ（2026-12-03）
+- [ ] IndexNow・Search Console
+
+## 2026-12-03 入口の組み直しと、CLF・SAA の SEO（開発者の依頼「アプリの入口を今の試験対策のラインナップで再構成」「SEO 対策も」「記事を3つ書いて」）
+- [x] 入口：「クラウド・AI の資格」を「AWS 認定（クラウド・AI）」に。CLF → AIF → SAA の順に並べ、おすすめの順番（各カードへのリンク）・「基礎レベル」「アソシエイト」の印・比べる表「AWS 認定の3つの比べ方」・FAQ・説明文・アカウントの文言を直した
+- [x] CLF・SAA（AWS-9）：記事 4本ずつ（概要・出題範囲・合格点・勉強の進め方）と記事の一覧、構造化データ（WebSite・Organization・FAQPage・Article・BreadcrumbList）、sitemap、共通のヘッダーに「解説記事」
+- [x] 記事 3本：CLF の責任共有モデル・料金とサポートプラン（今の4プランだけ）、SAA の IAM ポリシーの読み方。入口のトップの記事の一覧に計11本
+- [x] Lighthouse（スコア 98）の提案の整理：/_next/static/ を1年・immutable に（7つのサイトの public/_headers）。Rocket Loader・Argo・Polish・Zaraz は使わない（理由は会話の記録）
+- [x] dev の E2E：入口 30・CLF 15・SAA 15 が通過
+- [ ] IndexNow・Search Console への登録（CLF・SAA）
 
 ## 情報処理安全確保支援士（2026-12-03〜。docs/spec/15-sc.md）
 - [x] SC-0 過去問の分析（午前Ⅱ 325問・午前Ⅰ 180問・午後 60問）とロードマップ。要確認事項 Q1〜Q8 は開発者の決定（すべておすすめ）
