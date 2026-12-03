@@ -1,0 +1,33 @@
+{
+  "name": "@study-shiken/cert-ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AWS 認定（クラウドプラクティショナー apps/clf・ソリューションアーキテクト アソシエイト apps/saa）の画面の部品とページの中身。2つのサイトで共有する（docs/spec/13-aws-clf-saa.md 3-2 の案B。AWS-8）。AWS AI（apps/aif）は今の部品のまま（移すかは、あとで画素の比較をしてから決める）",
+  "exports": {
+    "./site": "./src/site.ts",
+    "./backend": "./src/lib/backend.ts",
+    "./guest.server": "./src/lib/guest.server.ts",
+    "./seo": "./src/lib/seo.ts",
+    "./og-image": "./src/lib/og-image.tsx",
+    "./single-ui": "./src/lib/single-ui.ts",
+    "./timer": "./src/lib/timer.ts",
+    "./pages/Shell": "./src/pages/Shell.tsx",
+    "./pages/Home": "./src/pages/Home.tsx",
+    "./pages/SetLists": "./src/pages/SetLists.tsx",
+    "./pages/SetPage": "./src/pages/SetPage.tsx",
+    "./pages/Simple": "./src/pages/Simple.tsx",
+    "./components/ExamRunner": "./src/components/ExamRunner.tsx",
+    "./components/CodeBlockView": "./src/components/CodeBlockView.tsx"
+  },
+  "peerDependencies": {
+    "next": "*",
+    "react": "*"
+  },
+  "dependencies": {
+    "@study-shiken/cert-core": "*",
+    "@study-shiken/ui": "*"
+  },
+  "scripts": {
+    "lint": "eslint src"
+  }
+}

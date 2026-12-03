@@ -452,3 +452,45 @@ body の `level` は AIF と同じ2段（`basic`・`advanced`）。
 11. **入口の見せ方**：AWS 認定を「ベンダー → レベル」で並べ、カードに説明・問題数・無料・公式へのリンクを出す案でよいか。公開前の試験は `hidden` の印で画面に出さない案でよいか。
 12. **AWS AI（公開中）への影響**：今回の確認で、AWS AI の問題が扱う **SageMaker AI の Ground Truth・Clarify・Model Monitor・A2I（2026-06-30 に保守＝新規の受付なし）、Amazon Kendra（2026-07-30 から新規の受付なし）、Amazon Q Business（新規の受付なし）**が分かった。AWS AI の問題（Ground Truth 24問・Clarify 22問・Model Monitor 22問・Kendra 7問・Q Business 8問などに名前が出る。正解かどうかは未確認）を見直すか。AIF の試験ガイドがまだこれらを範囲に入れているかも、あわせて確かめる必要がある（この計画の外の作業）。
 13. **公開の目安**：CLF と SAA を同時に公開するか、問題がそろった順（CLF が先）にするか。
+
+---
+
+## 9. AWS-8 画面の結果（2026-12-02。Cloudflare に移したあとの形）
+
+### 9-1. 作ったもの
+
+| もの | 中身 |
+| --- | --- |
+| `packages/cert-ui`（新しい共通の部品） | 解答画面（ExamRunner）・結果（ResultView）・解説（ExplanationView。`code` の部品つき）・コードのかたまり（CodeBlockView。等幅・折り返さない・横にスクロール・文字として出すだけ）・1問ずつ（SingleView）・マイページ（MyPageView・SingleRecordSection・ReviewView）・回の一覧・ヘッダーとメニュー・ログイン画面、ページの中身（トップ・一覧・回・ログイン・マイページ・1問ずつ・見直し・404・オフライン）、外枠（ヘッダー・フッター・PWA・noindex）、API の呼び方（`exam` を必ず渡す）、ゲストの出題・採点（"server-only"）、OGP 画像（ASSETS でフォントを読む） |
+| `apps/clf`（localhost:3005）・`apps/saa`（localhost:3006） | サイトの設定（`src/lib/site.ts`：名前・URL・説明・`indexable: false`）、よくある質問、問題のファイルの取り込み（`apps/api/src/content/<試験>-pool.json`。"server-only"）、回の一覧（`content/sets/sets.json`）、ゲストのサーバーアクション、薄いページのファイル、proxy.ts（知らない回は 404）、robots・sitemap・manifest・OGP、wrangler.jsonc（`study-shiken-clf`・`-saa`。本番の routes なし・`workers_dev: false`、env.dev は `routes: []`）、PWA（sw.js は AWS AI と同じ中身） |
+| R2 | `study-shiken-clf-cache`・`-dev`、`study-shiken-saa-cache`・`-dev`（apac） |
+
+- ゲストの範囲：模擬試験の第1回と各分野の練習の第1回（`canGuestTake`）。サーバーアクションでも必ず確かめる。それより後の回・1問ずつ・マイページはログインの案内。
+- **公開はしていない**：全ページに `noindex, nofollow`（meta と X-Robots-Tag）、robots.txt は sitemap を知らせない（dev の組み立ては `Disallow: /`）。入口（apps/portal）にカードは出していない。独自ドメインもつないでいない。
+- 解説記事・構造化データ（JSON-LD）はまだない（AWS-9）。JSON-LD は `dangerouslySetInnerHTML` が要るので、公開の前は出さない（この作業の指示を優先）。
+
+### 9-2. 画面の部品の共通化の判断（Q10 の案B をどこまで行ったか）
+
+- **CLF と SAA は `packages/cert-ui` を共有する（案B）。AWS AI（apps/aif）はまだ移していない。**
+- 理由：
+  1. AWS AI の部品は `packages/aif-core`（分野は 1〜5 の決め打ち・`code` がない・API の操作の名前が `*Aif*`）に結びついていて、CLF・SAA の `cert-core`（試験の設定を引数で受け取る・`exam` を渡す API）とは型も呼ぶ先も違う。AWS AI を同じ部品に載せるには、aif-core の型を cert-core に寄せるか、部品に2通りの呼び方を持たせる必要があり、公開中の AWS AI の画面と記録（`Aif*` の表）に触れることになる。
+  2. AWS AI を移すときの確かめ（E2E と 375px・1280px の画素の比較。3-2）は、それだけで1回の作業になる。同じ時間に別の担当が apps/aif の package.json・robots.ts・proxy.ts を直していて、ぶつかる危険もあった。
+  3. CLF と SAA の2つは、試験の設定とサイトの設定（名前・URL・説明）以外がまったく同じなので、共有の効果がいちばん大きく、危険はない（2つとも新しいサイト）。
+- したがって今は、同じ部品が「AWS AI」と「cert-ui」の2か所にある（前の案Aなら3か所）。**apps/aif には触れていない**（package.json・robots.ts・proxy.ts も含めて変更なし）。
+- **次の一歩の案**：AWS AI を cert-ui に移す作業を、別のマイルストーンとして行う（aif-core の値を `ExamSpec` の形で用意し、API の操作の名前を部品に渡す口〈今の `backend.ts` を差し替えられる形〉を足す → apps/aif のページを薄くする → AWS AI の E2E と画素の比較）。
+
+### 9-3. 確かめたこと
+
+- 単体テスト：CLF・SAA それぞれ（ゲストのサーバーアクション：問題文に正解・解説の項目がない・範囲の外と知らない回は断る・変な形の解答でも落ちない、manifest、sw.js が AWS AI と同じ、cert-ui の残り時間と出し方の読み取り）。
+- **ブラウザ用のファイルに正解・解説がないこと**：`src/app/bundle.test.ts` が、ビルドのあとに `.next/static` と `.open-next/assets` のすべての文字のファイルを読み、全問の解説（explanation）と選択肢ごとの説明（choiceNotes）の先頭20字が含まれていないことを確かめる（同じ文がサーバー用の `.next/server` には入っていることも確かめ、確かめ方が効いていることを見た）。
+- E2E（手元の API・dev の API）：結果は docs/progress.md の AWS-8。
+
+### 9-4. AWS-10・AWS-11 を Cloudflare の形に直す案（6章の表の、Amplify を前提にした書き方の置きかえ）
+
+6章の AWS-10・AWS-11 と「開発者の手作業」は Amplify Hosting を前提に書いてある。2026-12-02 に全体を Cloudflare に移したので、次のように直す案。
+
+| # | 直した案 |
+| --- | --- |
+| AWS-10 dev で確かめる | Amplify のアプリは作らない。dev の Worker（`study-shiken-clf-dev`・`study-shiken-saa-dev`）は `npm run deploy:dev`（apps/clf・apps/saa）で出す（**AWS-8 で済み**）。dev の API（`study-shiken-api-dev`）の `CLF_ORIGIN`・`SAA_ORIGIN` に dev の URL が入っていることを確かめる。ドメインの `dev-clf.study-shiken.com` などは作らず、workers.dev の URL で E2E を流す（AWS AI と同じ）。もう一度 Coming soon・試験ガイド・2-8 の表を確かめる |
+| AWS-11 公開の手順（ここで止める） | ① `site.ts` の `indexable` を true にする ② `wrangler.jsonc` の上の段に `"routes": [{ "pattern": "clf.study-shiken.com", "custom_domain": true }]` を足す（env.dev の `routes: []` は残す） ③ 本番の API の `CLF_ORIGIN`・`SAA_ORIGIN` を確かめる ④ `npx opennextjs-cloudflare build && npx opennextjs-cloudflare deploy`（本番。**開発者の指示があってから**） ⑤ 入口のカード（3-3）を出す ⑥ 解説記事・構造化データ（AWS-9） ⑦ お知らせ・main への反映。実行は開発者の指示があってから |
+| 開発者の手作業 | Amplify のアプリ作成・サービスロール・Route 53 の作業はなくなる。残るのは「公開するかの判断」と、本番に出す指示だけ（Cloudflare のゾーンは同じアカウントにあり、独自ドメインの証明書と DNS は Worker の custom_domain が作る） |

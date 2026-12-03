@@ -1,0 +1,340 @@
+/*
+  ================================================================
+  AWS 認定（CLF・SAA）の解説を、見出し・箇条書き・表・図・コードで表示する部品
+  ================================================================
+  AWS AI の部品（apps/aif/src/components/ExplanationView.tsx。2026-11-29）を、CLF・SAA で共有するために写したものです（AWS-8）。
+  AWS AI との違いは、コードのかたまりの部品（t: "code"。SAA の JSON のポリシーなど）を出せることだけです（CodeBlockView で等幅に出す）。
+  解説のデータは「部品（ブロック）の並び」です（packages/cert-core/src/explanation.ts）。
+  この部品は、並びを先頭から1つずつ、種類に合った HTML にして並べます。
+  結果の画面（ResultView）と、1問ずつのモード（SingleView）の両方で使います。
+  2026-12-01 から、答えたあとの内容を「分類」「正解」「解説」の見出しで区切る部品（AnswerSections。いちばん下）もここに置きます。
+
+  ■ 安全のために
+    文字は、すべて React に書き出してもらいます（{text} のように書くと、< や > は自動で無害な文字になる）。
+    HTML の文字列を流し込む dangerouslySetInnerHTML は使いません。太字（**…**）も、
+    splitBold で「ふつう／太字」の部分に分けてから、<strong> で包んでいます。
+
+  ■ 図の描き方
+    流れの図（flow）と入れ子の図（nest）は、SVG ではなく、四角い枠（div）と矢印の文字（→・↓）で描きます。
+    文字が長くても枠の中で折り返すので、スマホの幅でもはみ出しません。
+    読み上げソフトでは、枠の中の文字がそのまま順に読まれます（矢印は aria-hidden で読ませない）。
+
+  ■ スマホでの表（2026-11-29）
+    解説の表は、ほとんどが「選択肢｜判定｜理由」の3列です。375px の幅で3列に並べると、1列が狭くなり、
+    「判／定」のように見出しが1文字ずつ折れ、理由の文も細長くなって読みにくくなります。
+    横にスクロールさせる形も試せますが、理由の文を読むたびに横へ動かすのは手間です。
+    そこで、640px 未満では表の代わりに「1行を1枚のカード」にして出します（TableCards）。
+    カードの見出しが1列めの文字（例：「A（…）」）、その下に「判定 ◯」「理由 …」と、列の名前と中身を組で並べます。
+    PC（640px 以上）では、今までどおりの表です。どちらか片方だけを CSS で出す（もう片方は display: none）ので、
+    読み上げソフトにも、見えている方だけが読まれます。
+*/
+
+import { splitBold, type CertExplBlock } from "@study-shiken/cert-core/explanation";
+
+import { CodeBlockView } from "./CodeBlockView";
+
+/**
+ * 文の中の **太字** を太字にして表示する。
+ *
+ * @param text 文
+ */
+function Inline({ text }: { text: string }) {
+  return (
+    <>
+      {splitBold(text).map((part, i) =>
+        part.bold ? (
+          <strong key={i} className="font-bold text-navy">
+            {part.text}
+          </strong>
+        ) : (
+          <span key={i}>{part.text}</span>
+        ),
+      )}
+    </>
+  );
+}
+
+/** 図の下の説明（ある図だけ） */
+function Caption({ text }: { text?: string }) {
+  if (!text) return null;
+  return (
+    <figcaption className="mt-1 text-center text-xs text-sub">
+      <Inline text={text} />
+    </figcaption>
+  );
+}
+
+/**
+ * 入れ子の図。items[0] をいちばん外側の枠にして、後ろの項目ほど内側に入れる。
+ * 枠を「中に中に」入れるため、自分自身を呼び出す（再帰）。
+ *
+ * @param items まだ描いていない項目（先頭が今の枠）
+ * @param depth 今の深さ（0 がいちばん外側。深いほど背景を濃くして、内側だと分かるようにする）
+ */
+function NestBox({ items, depth }: { items: string[]; depth: number }) {
+  const [head, ...rest] = items;
+  // 深さごとの背景の色（Tailwind のクラスは、文字をつなげて作ると読み込まれないので、そのまま並べる）
+  const shades = ["bg-paper", "bg-bg", "bg-sel/10", "bg-sel/20", "bg-sel/30"];
+  return (
+    <div className={`rounded-md border-2 border-navy/40 p-2 ${shades[depth] ?? shades[shades.length - 1]}`}>
+      <p className="mb-1 font-bold text-navy">
+        <Inline text={head} />
+      </p>
+      {rest.length > 0 && <NestBox items={rest} depth={depth + 1} />}
+    </div>
+  );
+}
+
+/**
+ * スマホ用：表の1行を1枚のカードにして並べる（640px 未満でだけ出す。sm:hidden）。
+ * dl ＝ 「項目名（dt）と中身（dd）」の組の一覧。列の名前と中身が組であることが、読み上げソフトにも伝わる。
+ *
+ * @param head 表の見出し（列の名前）
+ * @param rows 表の行（1行めのセルをカードの見出しにする）
+ */
+function TableCards({ head, rows }: { head: string[]; rows: string[][] }) {
+  return (
+    <ul className="space-y-2 sm:hidden">
+      {rows.map((row, i) => (
+        <li key={i} className="rounded-md border border-line bg-paper p-3 text-sm">
+          <p className="mb-1 font-bold">
+            <Inline text={row[0]} />
+          </p>
+          {/*
+            2列の表（「用語｜説明」など）は、列の名前を出さずに中身だけ（毎回同じ列の名前が出ても、読む手間が増えるだけのため）。
+            3列以上は、2列めから下を「列の名前（左）と中身（右）」の組にして、1行ずつ並べる
+          */}
+          {row.length === 2 ? (
+            <p className="leading-relaxed">
+              <Inline text={row[1]} />
+            </p>
+          ) : (
+            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+              {row.slice(1).map((cell, j) => (
+                <div key={j} className="contents">
+                  <dt className="text-xs leading-6 whitespace-nowrap text-sub">
+                    <Inline text={head[j + 1] ?? ""} />
+                  </dt>
+                  <dd className="min-w-0 leading-relaxed">
+                    <Inline text={cell} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * 解説の部品1つを表示する。
+ *
+ * @param block 解説の部品
+ */
+function Block({ block }: { block: CertExplBlock }) {
+  switch (block.t) {
+    case "code":
+      // コードのかたまり（等幅・折り返さない・横にスクロール）。中身は文字として出すだけ（CodeBlockView の説明）
+      return <CodeBlockView code={{ lang: block.lang, text: block.text, caption: block.caption }} />;
+    case "h":
+      return (
+        <h4 className="border-l-4 border-navy pl-2 text-sm font-bold text-navy">
+          <Inline text={block.text} />
+        </h4>
+      );
+    case "p":
+      return (
+        <p className="leading-relaxed">
+          <Inline text={block.text} />
+        </p>
+      );
+    case "point":
+      return (
+        <p className="rounded-md border border-accent/60 bg-accent/10 p-3 leading-relaxed">
+          <span className="mr-1 font-bold text-navy">ポイント</span>
+          <Inline text={block.text} />
+        </p>
+      );
+    case "ul":
+      return (
+        <ul className="list-disc space-y-1 pl-5 leading-relaxed">
+          {block.items.map((item, i) => (
+            <li key={i}>
+              <Inline text={item} />
+            </li>
+          ))}
+        </ul>
+      );
+    case "table":
+      return (
+        <figure>
+          {/* スマホ（640px 未満）は、行ごとのカード */}
+          <TableCards head={block.head} rows={block.rows} />
+          {/*
+            PC は表。表が画面の幅より広いときは、表の中だけ横に動かせるようにする（ページ全体ははみ出さない）。
+            max-sm:hidden ＝ スマホでは隠す（上のカードを出すため）
+          */}
+          <div className="overflow-x-auto max-sm:hidden">
+            <table className="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr>
+                  {block.head.map((h, i) => (
+                    <th key={i} scope="col" className="border border-line bg-bg px-2 py-1 font-bold">
+                      <Inline text={h} />
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {block.rows.map((row, i) => (
+                  <tr key={i}>
+                    {row.map((cell, j) => (
+                      <td key={j} className="border border-line px-2 py-1 align-top">
+                        <Inline text={cell} />
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <Caption text={block.caption} />
+        </figure>
+      );
+    case "flow":
+      return (
+        <figure>
+          {/* スマホの幅では縦に（↓）、640px 以上では横に（→）並べる */}
+          <ol className="flex flex-col items-stretch gap-1 sm:flex-row sm:items-center">
+            {block.steps.map((step, i) => (
+              <li key={i} className="flex flex-col items-center gap-1 sm:flex-1 sm:flex-row">
+                <span className="w-full rounded-md border-2 border-navy/40 bg-paper px-2 py-2 text-center text-sm">
+                  <Inline text={step} />
+                </span>
+                {i < block.steps.length - 1 && (
+                  <span aria-hidden="true" className="font-bold text-navy">
+                    <span className="sm:hidden">↓</span>
+                    <span className="hidden sm:inline">→</span>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+          <Caption text={block.caption} />
+        </figure>
+      );
+    case "nest":
+      return (
+        <figure>
+          <NestBox items={block.items} depth={0} />
+          <Caption text={block.caption} />
+        </figure>
+      );
+  }
+}
+
+/**
+ * 解説の部品の並びを表示する。
+ *
+ * @param expl 解説の部品の並び（採点の結果の expl。gradeSet が、ない問題も段落1つにしてくれる）
+ */
+export function ExplanationView({ expl }: { expl: CertExplBlock[] }) {
+  return (
+    <div className="space-y-3" data-testid="explanation">
+      {expl.map((block, i) => (
+        <Block key={i} block={block} />
+      ))}
+    </div>
+  );
+}
+
+/**
+ * 答えたあとの内容を、「分類」「正解」「解説」の3つの見出しで区切って出す（2026-12-01 UI の見直し。
+ * 参考：過去問道場の、答えたあとの見出し）。1問ずつのモード（SingleView）と、結果の画面（ResultView）で使います。
+ *
+ *   分類 … 分野の番号と名前、テーマ（topic）。難易度は出さない（AWS AI と同じ）
+ *   正解 … 正解の記号と、あなたの答えの ◯×（色だけでなく、記号と文字でも示す）
+ *   解説 … 解説の部品（ExplanationView）と、選択肢ごとの説明。薄い色の付いた枠（背景 #f6f8fb と左の線）に入れて、
+ *          問題文（白い地）と区別し、長い文章でも読みやすくする
+ *
+ * 正解・解説は、サーバーが採点したあとにだけ届くものです（CLAUDE.md のルール1）。この部品は、届いたものを並べるだけです。
+ *
+ * @param props.domainLabel 分野の表示（例：「分野2：セキュリティとコンプライアンス」）
+ * @param props.topic 問題のテーマ（例：「責任共有モデル」）
+ * @param props.answer 正解の記号
+ * @param props.selected あなたの答え（空なら「未解答」）
+ * @param props.correct 正解だったか
+ * @param props.expl 解説の部品の並び
+ * @param props.choiceNotes 選択肢ごとの説明（ない問題は空）
+ */
+export function AnswerSections({
+  domainLabel,
+  topic,
+  answer,
+  selected,
+  correct,
+  expl,
+  choiceNotes,
+}: {
+  domainLabel: string;
+  topic: string;
+  answer: readonly string[];
+  selected: readonly string[];
+  correct: boolean;
+  expl: CertExplBlock[];
+  choiceNotes: readonly (readonly [string, string])[];
+}) {
+  // 3つの見出しの見た目（下に線を引いて区切る。中の見出し h4 より一段大きな区切り）
+  const sectionHead = "mb-2 border-b border-line pb-1 font-bold text-navy";
+  return (
+    <div className="space-y-5 text-sm" data-testid="answer-sections">
+      <section data-expl-section="classification">
+        <h3 className={sectionHead}>分類</h3>
+        <p className="break-words">
+          {domainLabel}
+          <span className="text-sub">　／　</span>
+          {topic}
+        </p>
+      </section>
+
+      <section data-expl-section="answer">
+        <h3 className={sectionHead}>正解</h3>
+        <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <span>
+            正解：<span className="font-bold">{answer.join("・")}</span>
+          </span>
+          {/*
+            正誤は、上の正誤の帯（「◯ 正解」「× 不正解」）と同じ言い方にすると、同じ文字が2回並んでしまうので、
+            ここでは「B（不正解）」のように、答えに添える形にする。色だけでなく文字でも示す
+          */}
+          <span>
+            あなたの答え：<span className="font-bold">{selected.length ? selected.join("・") : "未解答"}</span>
+            <span className={`font-bold ${correct ? "text-ok" : "text-ng"}`}>{correct ? "（正解）" : "（不正解）"}</span>
+          </span>
+        </p>
+      </section>
+
+      <section data-expl-section="explanation">
+        <h3 className={sectionHead}>解説</h3>
+        {/* 薄い色の付いた枠（背景と左の線）。rounded-r ＝ 右側の角だけ丸める（左は線なので角を立てる） */}
+        <div className="space-y-3 rounded-r-md border-l-4 border-navy/45 bg-[#f6f8fb] px-3 py-3 sm:px-4">
+          <ExplanationView expl={expl} />
+          {choiceNotes.length > 0 && (
+            <>
+              <h4 className="border-l-4 border-navy pl-2 text-sm font-bold text-navy">選択肢ごとの説明</h4>
+              <ul className="list-disc space-y-1 pl-5 leading-relaxed">
+                {choiceNotes.map(([label, note]) => (
+                  <li key={label}>
+                    {label}：{note}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}

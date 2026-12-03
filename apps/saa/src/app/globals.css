@@ -1,0 +1,96 @@
+/*
+  ================================================================
+  アプリ全体の基本の見た目
+  ================================================================
+  Tailwind CSS v4 を読み込み、アプリで使う色を「テーマ」として登録します。
+
+  @theme に --color-navy のように書くと、Tailwind のクラス（text-navy、bg-navy、border-navy など）が
+  使えるようになり、CSS の中でも var(--color-navy) として使えます。
+  色は基本情報のアプリ（apps/fe）と同じにしています（同じ「スタディしけん」のサイトとして見た目をそろえるため。MX-4 で packages/ui にまとめる）。
+
+  画面の暗い表示（ダークモード）には、今は対応しません。
+  本番の CBT と同じく、白い紙に黒い文字の見た目で練習できるようにするためです。
+*/
+
+/*
+  CSS のレイヤー（@layer）の強さの順（2026-11-29）。あとに書いたものほど強い。
+  @layer ＝ CSS の決まりをグループに分け、グループどうしの強さを、セレクタの細かさに関係なく決めるしくみ。
+  以前は、ログイン画面の部品（Amplify UI）の見た目を入れる amplify のレイヤーも、ここに並べていました。
+  Cloudflare 移行の CF-6 で、ログイン画面を Tailwind のクラスで書いた共通の AuthScreen（packages/ui/src/AuthScreen.tsx）に
+  置きかえ、Amplify UI の CSS を読み込まなくなったので、amplify のレイヤーはなくしました。
+  （最初に出てきた順で強さが決まるので、tailwindcss を読み込むより前に書く）
+*/
+@layer theme, base, components, utilities;
+
+@import "tailwindcss";
+/*
+  スマホの日本語の折り返し（見出し・ボタンが言葉の途中で折れないように。5つのアプリで共通）。
+  中身と理由は packages/ui/src/jp-wrap.css に書いています（2026-11-30。iPhone の Safari でも効くように作り直した）。
+*/
+@import "../../../../packages/ui/src/jp-wrap.css";
+/* 5つのアプリで共通の、文字の描き方・見出しの字間などの仕上げ（packages/ui/src/polish.css。2026-12-01） */
+@import "../../../../packages/ui/src/polish.css";
+/*
+  共通の部品（packages/ui）の中のクラス名も、Tailwind に探させる（MX-4）。
+  Tailwind はこのアプリのフォルダの中を自動で探すが、アプリの外（リポジトリの packages/）は探さないため。
+*/
+@source "../../../../packages/ui/src";
+/*
+  AWS 認定（CLF・SAA）で共有する画面の部品（packages/cert-ui。AWS-8）のクラス名も探させる。
+  部品をこのアプリの外に置いたので、指定しないと、そこで使ったクラス（解答画面の色など）の CSS が作られない。
+*/
+@source "../../../../packages/cert-ui/src";
+/*
+  問題のファイル（content/。問題文・正解・解説の JSON が600あまり）は、Tailwind に探させない。
+  クラス名は入っていないので探す意味がなく、Dropbox の中では、たくさんのファイルを同時に読むと読み込みが止まり、
+  開発サーバー（next dev）の CSS の組み立てが終わらなくなったため（2026-12-02 の AWS-8 で起きた）。
+*/
+@source not "../../content";
+
+@theme {
+  --color-navy: #1f3a68; /*   見出し・ボタンなどの基本の色 */
+  --color-navy2: #2c4f8a; /*  基本の色の、少し明るい色（ボタンにマウスを乗せたときなど） */
+  --color-line: #c9d1dc; /*   枠線 */
+  --color-bg: #f3f5f8; /*     画面の背景（2026-12-01 に #eef1f5 から少し明るくした。すっきり見せるため） */
+  --color-paper: #ffffff; /*  問題用紙の背景 */
+  --color-ink: #1a1a1a; /*    文字 */
+  --color-sub: #5b6470; /*    補足の文字 */
+  --color-accent: #e8833a; /* 見直しチェック（付箋）など、目立たせたいもの */
+  /*
+    正解・成功の緑。はじめは #1e8a4c だったが、白の背景で 4.38:1 しかなく、
+    文字の読みやすさの基準（WCAG AA：4.5:1 以上）に届かなかったので、少し濃くした（M5。白で 5.39:1）
+  */
+  --color-ok: #177a42;
+  --color-ng: #c8312b; /*     不正解・エラー */
+  --color-sel: #2c6bd6; /*    選んだ解答 */
+
+  /*
+    日本語のフォント。左から順に、利用者の端末に入っているものが使われます
+    （Windows の游ゴシック・メイリオ、Mac・iPhone のヒラギノ、Android の Noto Sans JP）。
+  */
+  --font-sans:
+    "Yu Gothic UI", "Yu Gothic", "Meiryo", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    sans-serif;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/*
+  押せる部品にマウスを乗せたとき、マウスの形を「指」（pointer）にする（2026-11-29 開発者の依頼）。
+  Tailwind CSS v4 は、ボタン（<button>）のマウスの形を、ブラウザの決まりどおりの矢印（default）にしています。
+  このサイトでは、問題の選択肢などもボタンで作っているので、そのままだと「押せる」ことが分かりにくいため、
+  Tailwind の公式の説明にある書き方で、押せるものを指の形に戻します。
+  押せないボタン（disabled）は、指にしません（押せるように見えてしまうため）。
+  @layer base に入れるのは、ほかのクラス（disabled:cursor-not-allowed など）で上書きできるようにするためです。
+*/
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+

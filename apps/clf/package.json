@@ -1,0 +1,36 @@
+{
+  "name": "clf",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AWS 認定 クラウドプラクティショナー（CLF-C02）の演習アプリ（clf.study-shiken.com。公開の前。docs/spec/13-aws-clf-saa.md）。画面の部品は SAA と共有（packages/cert-ui）",
+  "scripts": {
+    "dev": "next dev -p 3005",
+    "build": "next build",
+    "start": "next start -p 3005",
+    "lint": "eslint",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "deploy:dev": "test -n \"$DEV_WORKERS_DEV\" && NEXT_PUBLIC_SITE_ENV=dev NEXT_PUBLIC_PORTAL_ORIGIN=https://study-shiken-portal-dev.$DEV_WORKERS_DEV opennextjs-cloudflare build && opennextjs-cloudflare deploy --env dev"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "@study-shiken/ui": "*",
+    "@study-shiken/cert-core": "*",
+    "@study-shiken/cert-ui": "*"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^5.1.0",
+    "@opennextjs/cloudflare": "^1.20.19"
+  }
+}

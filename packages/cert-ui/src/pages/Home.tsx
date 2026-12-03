@@ -1,0 +1,309 @@
+/*
+  ================================================================
+  トップページ（/）の中身：試験の説明と、出題モードへの入口（AWS 認定 CLF・SAA で共通）
+  ================================================================
+  AWS AI のトップ（apps/aif/src/app/page.tsx）と同じ並びです（docs/spec/13-aws-clf-saa.md 3-2）。
+    1. 見出しと特長（無料・登録なしで解ける・全問解説つき・模擬試験 全◯回）、第1回へのボタン
+    2. 出題モード（タブで「模擬試験」「分野別の練習」「1問ずつ」を切り替える。共通の部品 Tabs）
+    3. 試験のかたち（問題数・時間・合格点。試験の設定 ExamSpec から出す）
+    4. 4つの分野と配点（各行は、その分野の練習の第1回へのリンク）
+    5. よくある質問（各アプリの src/lib/faq.ts）
+  AWS AI との違い：
+    - 試験の数字は、すべて試験の設定（packages/cert-core/src/exam-spec.ts）から読む（CLF と SAA で同じ部品を使うため）
+    - 解説記事の節はまだない（記事は AWS-9 で書く）
+    - 構造化データ（JSON-LD）は出さない（../lib/seo.ts の説明。公開の前で検索に載せないため）
+  だれが見ても同じ内容なので、サーバーで HTML を作る部品（サーバーコンポーネント）です。
+*/
+
+import { PASS_RATE_NOTE } from "@study-shiken/cert-core/exam-spec";
+import type { CertSet } from "@study-shiken/cert-core/sets";
+import { Tabs, type TabItem } from "@study-shiken/ui/Tabs";
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+import { GuestOnly } from "../components/GuestOnly";
+import { LinkButton } from "../components/ui/Button";
+import { Card, PageHeader } from "../components/ui/Card";
+import { pageMetadata } from "../lib/seo";
+import { specOf, type CertSite } from "../site";
+
+/** よくある質問の1つ（答えは文字だけ） */
+export type FaqItem = { q: string; a: string };
+
+/**
+ * トップページの metadata（題名・説明・正規の URL・SNS のカード）。
+ *
+ * @param site サイトの設定
+ * @param title 検索結果の題名（試験の名前・試験コード・無料・模試を前に置く）
+ */
+export function homeMetadata(site: CertSite, title: string) {
+  return pageMetadata(site, { title, description: `${site.description}第1回は登録なしで解けます。`, path: "/" });
+}
+
+/** ログインが要るリンクに付ける印（ゲストにだけ出す。GuestOnly の説明） */
+function LoginBadge() {
+  return (
+    <GuestOnly>
+      <span className="ml-2 inline-block rounded-sm border border-line px-1.5 text-xs text-sub">無料登録で使えます</span>
+    </GuestOnly>
+  );
+}
+
+/** 出題モードのタブで、回の一覧から先に見せる数（全部並べると長くなるので、最初の数件だけ。残りは一覧のページで） */
+const PREVIEW_COUNT = 4;
+
+/** リンクの見た目 */
+const LINK_CLASS = "text-navy underline underline-offset-4 hover:no-underline";
+
+/**
+ * 出題モードのタブの中身を作る。回の ID と名前だけを使う（問題の ID などは使わない）。
+ *
+ * @param site サイトの設定
+ * @param sets すべての回
+ * @returns Tabs に渡すタブの一覧
+ */
+function modeTabs(site: CertSite, sets: readonly CertSet[]): TabItem[] {
+  const spec = specOf(site);
+  const mocks = sets.filter((s) => s.mode === "mock");
+  // 分野別の練習は、各分野の第1回を先に見せる（どの分野からでも始められるように。第1回は登録なしで解ける）
+  const practiceFirsts = sets.filter((s) => s.mode === "practice" && s.number === 1);
+  const practiceCount = sets.filter((s) => s.mode === "practice").length;
+
+  /** 回のリンクの並び（スマホでは1列、広い画面では2列） */
+  const linkList = (items: { href: string; label: string; badge?: ReactNode }[], label: string) => (
+    <ul aria-label={label} className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+      {items.map((it) => (
+        <li key={it.href} className="flex items-start gap-2">
+          {/* 飾りの記号なので、読み上げソフトには読ませない（aria-hidden） */}
+          <span aria-hidden="true" className="py-1 text-sub">
+            ›
+          </span>
+          <span className="min-w-0 py-1">
+            <Link href={it.href} className={`${LINK_CLASS} jp-phrase`}>
+              {it.label}
+            </Link>
+            {it.badge}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+
+  /** パネル1つ分の中身（名前・説明・リンクの並び・大きなボタン） */
+  const panel = (id: string, title: string, text: ReactNode, links: ReactNode, href: string, button: string, extra?: { top?: ReactNode; buttonNote?: ReactNode }) => (
+    <Card>
+      {extra?.top}
+      <h3 className="font-bold text-navy">{title}</h3>
+      <p className="mt-1">{text}</p>
+      {links}
+      {/* 大きなボタン。スマホでは幅いっぱいにして押しやすくする */}
+      <LinkButton href={href} size="lg" className="mt-5 w-full sm:w-auto sm:min-w-60" data-testid={`home-mode-${id}`}>
+        {button}
+      </LinkButton>
+      {extra?.buttonNote}
+    </Card>
+  );
+
+  return [
+    {
+      id: "mock",
+      label: "模擬試験",
+      content: panel(
+        "mock",
+        "模擬試験",
+        `本番と同じ${spec.mock.total}問・${spec.mock.minutes}分で、${spec.domains.length}つの分野から本番の配点どおりに出題します。第1回はログインしなくても解けます。`,
+        linkList(mocks.slice(0, PREVIEW_COUNT).map((s) => ({ href: `/sets/${s.id}`, label: s.title })), "模擬試験の回"),
+        "/mock",
+        `模擬試験の一覧へ（全${mocks.length}回）`,
+      ),
+    },
+    {
+      id: "practice",
+      label: "分野別の練習",
+      content: panel(
+        "practice",
+        "分野別の練習",
+        `1つの分野から${spec.practice.total}問を、時間の制限なしで解きます。各分野の第1回はログインしなくても解けます。`,
+        linkList(
+          practiceFirsts.map((s) => ({ href: `/sets/${s.id}`, label: `${s.title}（${spec.domains.find((d) => d.id === s.domain)?.name ?? ""}）` })),
+          "各分野の第1回",
+        ),
+        "/practice",
+        `分野別の練習の一覧へ（全${practiceCount}回）`,
+      ),
+    },
+    {
+      id: "single",
+      label: "1問ずつ",
+      content: panel(
+        "single",
+        "1問ずつ",
+        "分野と出し方を選んで、1問ずつ解き、すぐに正解と解説を読めます。解いた記録を残すので、ログインして使います（登録は無料）。",
+        linkList(
+          [
+            { href: "/single?order=unanswered", label: "まだ解いていない問題を解く", badge: <LoginBadge /> },
+            { href: "/single?order=wrong", label: "間違えた問題を解き直す", badge: <LoginBadge /> },
+          ],
+          "出し方を選んで解く",
+        ),
+        "/single",
+        "1問ずつを始める",
+        {
+          // ゲスト向けの案内。ログインしていない人が「まず試したい」ときに行き止まりにならないよう、ログインなしで解ける回へ案内する
+          top: (
+            <GuestOnly>
+              <div className="mb-4 rounded-md border border-line bg-bg p-3 text-sm" data-testid="single-guest-guide">
+                <p className="font-bold">ログインしなくても、すぐに解ける回があります</p>
+                <ul className="mt-1 list-disc space-y-1 pl-5">
+                  {mocks[0] && (
+                    <li>
+                      <Link href={`/sets/${mocks[0].id}`} className={LINK_CLASS}>
+                        {mocks[0].title}（{spec.mock.total}問・{spec.mock.minutes}分）
+                      </Link>
+                    </li>
+                  )}
+                  {practiceFirsts[0] && (
+                    <li>
+                      <Link href={`/sets/${practiceFirsts[0].id}`} className={LINK_CLASS}>
+                        分野別の練習の第1回（{spec.practice.total}問・時間の制限なし）
+                      </Link>
+                    </li>
+                  )}
+                </ul>
+              </div>
+            </GuestOnly>
+          ),
+          buttonNote: (
+            <GuestOnly>
+              <p className="mt-2 text-sm text-sub">1問ずつは、無料登録をしてログインすると使えます。</p>
+            </GuestOnly>
+          ),
+        },
+      ),
+    },
+  ];
+}
+
+/**
+ * トップページの中身。
+ *
+ * @param props.site サイトの設定
+ * @param props.sets すべての回（content/sets/sets.json。正解は入っていない）
+ * @param props.faq よくある質問
+ */
+export function HomePage({ site, sets, faq }: { site: CertSite; sets: readonly CertSet[]; faq: readonly FaqItem[] }) {
+  const spec = specOf(site);
+  const mocks = sets.filter((s) => s.mode === "mock");
+  // 分野ごとの練習の第1回（「4つの分野と配点」の各行のリンク先。第1回はゲストも解ける）
+  const practiceFirstOf = (domain: number) => sets.find((s) => s.mode === "practice" && s.domain === domain && s.number === 1);
+  /*
+    最初の画面に並べる「このサイトで解ける条件」。回の数はデータ（sets.json）から数えるので、回を足すと自動で変わる。
+    「無料」「登録なし」は、模擬試験の第1回と各分野の練習の第1回がログインなしで解けること（guest-access.ts）に合わせた文
+  */
+  const highlights = ["無料", "登録なしで解ける", "全問解説つき", `模擬試験 全${mocks.length}回`];
+
+  return (
+    <main className="mx-auto w-full max-w-4xl px-4 py-10">
+      <PageHeader
+        title={site.appName}
+        description={`${site.examLabel}（${spec.code}）の対策を、本番と同じ問題数・時間の模擬試験と、分野別の練習でできます。`}
+      >
+        <ul aria-label="このサイトの特長" className="mb-4 flex flex-wrap gap-2" data-testid="home-highlights">
+          {highlights.map((h) => (
+            <li key={h} className="rounded-full border border-navy/30 bg-paper px-3 py-1 text-sm font-bold text-navy">
+              {h}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+          {/* 主なボタンは、第1回の回のページへ直接つなぐ（一覧をはさまずに解き始められるように） */}
+          <LinkButton href={mocks[0] ? `/sets/${mocks[0].id}` : "/mock"} size="lg" data-testid="home-start-mock">
+            {mocks[0] ? `${mocks[0].title}を解く（登録なし）` : "模擬試験を解く"}
+          </LinkButton>
+          <LinkButton href="/mock" variant="secondary" size="lg">
+            模擬試験の一覧へ
+          </LinkButton>
+        </div>
+        <p className="mt-3 text-sm text-sub">
+          模擬試験の第1回と、各分野の練習の第1回は、ログインしなくても解けます（結果は保存されません）。ログインすると、すべての回を解けて、結果が記録に残ります（登録は無料。基本情報 科目B・AWS AI プラクティショナーと同じアカウントです）。
+        </p>
+      </PageHeader>
+
+      <section aria-labelledby="home-modes" className="mb-10">
+        <h2 id="home-modes" className="mb-3 text-lg font-bold text-navy">
+          出題モード
+        </h2>
+        <Tabs items={modeTabs(site, sets)} label="出題の入口" />
+      </section>
+
+      <section aria-labelledby="home-exam" className="mb-10">
+        <h2 id="home-exam" className="mb-3 text-lg font-bold text-navy">
+          試験のかたち（AWS の試験ガイドより）
+        </h2>
+        <Card>
+          <ul className="list-disc space-y-1 pl-6">
+            <li>問題数は65問（うち15問は採点されない問題。どれかは分からない）、時間は{spec.mock.minutes}分。</li>
+            <li>択一選択（4つから1つ）と、複数選択（5つ以上から2つ以上）の2つの形です。</li>
+            <li>100〜1,000 のスコアで、{spec.passRate * 10} 以上が合格。分野ごとの合格点はありません。</li>
+          </ul>
+          <p className="mt-3 text-sm text-sub">
+            このサイトの模擬試験は{spec.mock.total}問・{spec.mock.minutes}分で、すべての問題を採点し、正答率で示します
+            （本番のスコアの計算方法は公開されていないため、スコアへの換算はしません。{PASS_RATE_NOTE}は正答率 {spec.passRate}%）。
+          </p>
+          <p className="mt-2 text-sm">
+            <a href={site.officialUrl} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+              AWS の公式サイトの試験のページ（新しいタブで開きます）
+            </a>
+          </p>
+        </Card>
+      </section>
+
+      <section aria-labelledby="home-domains" className="mb-10">
+        <h2 id="home-domains" className="mb-3 text-lg font-bold text-navy">
+          {spec.domains.length}つの分野と配点
+        </h2>
+        <Card>
+          <ul className="space-y-3" data-testid="home-domains">
+            {spec.domains.map((d) => {
+              const first = practiceFirstOf(d.id);
+              return (
+                <li key={d.id}>
+                  {/* スマホでは折り返さずに「分野名（左。長いと文節で折り返す）｜配点（右）」に並べる（配点だけが次の行に落ちないように） */}
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 max-sm:flex-nowrap">
+                    {first ? (
+                      <Link href={`/sets/${first.id}`} className="jp-phrase min-w-0 text-navy underline underline-offset-4 hover:no-underline">
+                        分野{d.id}：{d.name}
+                      </Link>
+                    ) : (
+                      <span className="jp-phrase min-w-0">
+                        分野{d.id}：{d.name}
+                      </span>
+                    )}
+                    <span className="font-bold tabular-nums text-navy max-sm:shrink-0">{d.weight}%</span>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-3 text-sm text-sub">
+            分野の名前を押すと、その分野の練習の第1回（登録なしで解ける）が開きます。分野別の練習では、1つの分野から{spec.practice.total}問を、時間の制限なしで解けます。
+          </p>
+        </Card>
+      </section>
+
+      <section aria-labelledby="home-faq" className="mb-10">
+        <h2 id="home-faq" className="mb-3 text-lg font-bold text-navy">
+          よくある質問
+        </h2>
+        <div className="space-y-3">
+          {faq.map((item) => (
+            <Card key={item.q}>
+              <h3 className="font-bold text-navy">{item.q}</h3>
+              <p className="mt-2">{item.a}</p>
+            </Card>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}

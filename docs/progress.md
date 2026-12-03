@@ -1036,6 +1036,19 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] 型・lint・単体テスト（fe 983件・cert-core 73件）・ビルドが通る
 - [ ] **AWS には出していない（sandbox の結合テストも未実施）**。2026-12-02 開発者の決定で、アプリ全体を Cloudflare へ移すことになったため、コミットだけで止めた。移行の計画は docs/spec/14-cloudflare-migration.md
 
+## AWS-8 画面（CLF・SAA。2026-12-02。Cloudflare の形で。docs/spec/13-aws-clf-saa.md 9章）
+- [x] `packages/cert-ui`（CLF・SAA で共有する画面の部品とページの中身。案B）。AWS AI（apps/aif）は移していない（理由と次の一歩は計画書 9-2）。apps/aif のファイルは変えていない
+- [x] `apps/clf`（3005）・`apps/saa`（3006）：ゲストの範囲（模擬試験の第1回・各分野の練習の第1回。サーバーアクションでも確かめる）、ログイン、マイページ、模擬試験・練習・1問ずつ・解き直し（続きから再開・見直し）、コードのかたまり（SAA の JSON）、PWA、スマホ、SEO の土台（**noindex のまま**・入口にカードなし・独自ドメインなし）
+- [x] R2：study-shiken-clf-cache・-dev、study-shiken-saa-cache・-dev
+- [x] ブラウザ用のファイル（.next/static・.open-next/assets）に正解・解説がないことを、ビルドのあとに確かめるテスト（src/app/bundle.test.ts）
+- 結果（2026-12-03 に確かめ直した）：CLF・SAA の lint とテストが通過（CLF 14・SAA 14。CLF は本番用に組み立てたあとの、ブラウザ用のファイルに正解・解説がないことのテストを含む）、cert-ui の lint が通過。前の作業の E2E の結果は記録が残っていなかったので、CLF は公開の作業（AWS-11）で dev の URL で確かめる
+- [ ] 残り：解説記事・構造化データ（AWS-9）、AWS AI を cert-ui に移すか（計画書 9-2）、SAA の公開
+## AWS-11 クラウドプラクティショナーの公開（2026-12-03。開発者の指示「クラウドプラクティショナーも公開する」）
+- [x] 公開の前の確かめ：公式の Coming soon と認定のページで、新しい版の発表がなく CLF-C02 のまま（試験ガイドのリンクも cloud-practitioner-02）
+- [x] `apps/clf/src/lib/site.ts` の `indexable` を true、`wrangler.jsonc` に `clf.study-shiken.com` の custom_domain、入口（apps/portal の EXAMS）にカード、CI（test.yml）に clf を足した。SAA は公開しない（CI にも入れない）
+- [x] 本番の API の CLF_ORIGIN は、もとから https://clf.study-shiken.com
+- [ ] 解説記事・構造化データ（AWS-9）、お知らせ
+
 ## Cloudflare への移行（2026-12-02〜。docs/spec/14-cloudflare-migration.md。ブランチ cloudflare）
 - [x] CF-0 計画書と、開発者の答え（Q1〜Q5）
 - [x] CF-1 試作：入口と基本情報を OpenNext で Workers の形に。入口 E2E 30件すべて、基本情報 216件が通る（残り15件はディスクを読む処理。CF-6 で直す）。計画書の10章

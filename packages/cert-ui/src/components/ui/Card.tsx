@@ -1,0 +1,7 @@
+/*
+  カード・お知らせ・ページの見出し（実体は packages/ui/src/Card.tsx）
+  2026-11-28（MX-4）：3つのアプリで同じ部品を使うので、実体を packages/ui（パッケージ名 @study-shiken/ui）にまとめた。
+  このファイルは、AWS AI のアプリと同じ "./ui/Card" の形で読み込めるように、実体をそのまま読み込み直す（再エクスポート）だけ。
+  見た目や動きを直すときは、packages/ui の方を直す（3つのアプリにそろって効く）。
+*/
+export * from "@study-shiken/ui/Card";

@@ -89,8 +89,9 @@ jobs:
           #   API          … apps/api/、apps/fe/（API は基本情報の shared/ と content/ を読みこんでいるため）
           #   各画面       … apps/<アプリ>/
           #   それ以外（docs/ など）だけの変更なら、何も流さない
-          ALL_APPS='["portal","fe","aif","joho1","bio"]'
-          # CLF・SAA の画面（apps/clf・apps/saa）ができたら、上の ALL_APPS と、下の case の for の並びに "clf" "saa" を足す
+          ALL_APPS='["portal","fe","aif","joho1","bio","clf"]'
+          # CLF は 2026-12-03 に公開したので足した。SAA（apps/saa）を公開するときは、上の ALL_APPS と、
+          # 下の case の for の並びと、アプリごとの行に "saa" を足す（足すまで、SAA は CI では出さない）
 
           BASE=""
           if [ "$EVENT_NAME" = "pull_request" ]; then BASE="$PR_BASE"; fi
@@ -119,13 +120,14 @@ jobs:
           while IFS= read -r f; do
             case "$f" in
               package.json|package-lock.json|.node-version|.github/*|packages/*|apps/api/src/content/*)
-                API=true; for a in portal fe aif joho1 bio; do add "$a"; done ;;
+                API=true; for a in portal fe aif joho1 bio clf; do add "$a"; done ;;
               apps/api/*) API=true ;;
               apps/fe/*) API=true; add fe ;;
               apps/portal/*) add portal ;;
               apps/aif/*) add aif ;;
               apps/joho1/*) add joho1 ;;
               apps/bio/*) add bio ;;
+              apps/clf/*) add clf ;;
             esac
           done <<< "$CHANGED"
 

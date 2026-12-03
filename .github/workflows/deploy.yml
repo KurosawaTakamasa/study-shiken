@@ -144,7 +144,7 @@ jobs:
       fail-fast: false
       matrix:
         # test.yml の changes が決めた一覧（例 ["fe","aif"]）。
-        # 全部のときは ["portal","fe","aif","joho1","bio"]。CLF・SAA（apps/clf・apps/saa）ができたら、test.yml の changes に足す
+        # 全部のときは ["portal","fe","aif","joho1","bio","clf"]。SAA（apps/saa）を公開するときは、test.yml の changes に足す
         # （ここは一覧を受け取るだけなので、直さなくてよい）
         app: ${{ fromJSON(needs.test.outputs.apps) }}
     defaults:
