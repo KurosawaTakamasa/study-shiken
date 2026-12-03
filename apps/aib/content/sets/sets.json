@@ -279,6 +279,27 @@
       ]
     },
     {
+      "id": "aib-p1-05",
+      "exam": "aib",
+      "mode": "practice",
+      "domain": 1,
+      "number": 5,
+      "title": "分野1の練習 第5回",
+      "minutes": null,
+      "questionIds": [
+        "aib-0018",
+        "aib-0029",
+        "aib-0038",
+        "aib-0022",
+        "aib-0039",
+        "aib-0044",
+        "aib-0031",
+        "aib-0013",
+        "aib-0047",
+        "aib-0020"
+      ]
+    },
+    {
       "id": "aib-p2-01",
       "exam": "aib",
       "mode": "practice",
