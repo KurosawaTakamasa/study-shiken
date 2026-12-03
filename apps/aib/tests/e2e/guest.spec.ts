@@ -82,7 +82,7 @@ test("模擬試験の第1回は、残り時間が出る", async ({ page }) => {
   await page.goto(`/sets/${EXAM}-mock-01`);
   await page.getByRole("button", { name: "模擬試験を始める" }).click();
   await expect(page.getByRole("timer")).toContainText(`残り ${MOCK_MINUTES - 1}:`);
-  await expect(page.getByText("問1 / 65")).toBeVisible();
+  await expect(page.getByText("問1 / 85")).toBeVisible();
 });
 
 test("ゲストが解けない回・1問ずつ・マイページは、ログインの案内になる", async ({ page }) => {

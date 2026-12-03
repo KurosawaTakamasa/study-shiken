@@ -51,7 +51,7 @@ test.describe("スマホの幅（375px）", () => {
     await expect(grid).toBeVisible();
     await grid.getByRole("button", { name: /^問5（/ }).click();
     await expect(grid).toBeHidden();
-    await expect(page.getByText("問5 / 65")).toBeVisible();
+    await expect(page.getByText("問5 / 85")).toBeVisible();
     await expectNoHorizontalScroll(page);
   });
 
