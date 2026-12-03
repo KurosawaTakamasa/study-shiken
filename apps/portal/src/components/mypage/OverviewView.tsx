@@ -70,7 +70,7 @@ function StreakCard({ streak }: { streak: PortalOverview["streak"] }) {
       ) : (
         <p className="mt-1 text-sub">まだ記録がありません。</p>
       )}
-      <p className="mt-2 text-xs text-sub">基本情報と AWS AI のどちらを解いても、1日として数えます。</p>
+      <p className="mt-2 text-xs text-sub">基本情報と AWS 認定のどれを解いても、1日として数えます。</p>
     </Card>
   );
 }

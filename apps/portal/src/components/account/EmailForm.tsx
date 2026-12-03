@@ -25,7 +25,7 @@
     autocomplete="one-time-code" を付けると、スマホがメールや SMS のコードを入力の候補に出してくれます。
 
   ■ 変えたあと
-    基本情報 科目B・AWS AI プラクティショナーも同じアカウントなので、次からは新しいアドレスでログインします。
+    基本情報 科目B・AWS 認定の各サイトも同じアカウントなので、次からは新しいアドレスでログインします。
     ログインの印（cookie）の中身は、API が changeEmail の応答で新しいアドレスのものに入れ替えるので、
     この画面では、今のアドレスを読み直す（onChanged）だけです。
 */
@@ -219,7 +219,7 @@ export function EmailForm({ currentEmail, onChanged }: { currentEmail: string; o
         <div role="status">
           <Notice kind="success" title="メールアドレスを変えました" data-testid="email-done">
             <p className="text-sm">
-              次にログインするときから、新しいアドレスを使います。基本情報 科目B・AWS AI プラクティショナーでも同じです。
+              次にログインするときから、新しいアドレスを使います。基本情報 科目B・AWS 認定の各サイトでも同じです。
             </p>
           </Notice>
         </div>

@@ -22,6 +22,14 @@ test("トップ：基本情報のカードは fe.study-shiken.com へ、AWS AI �
   // 試験は分野ごとにまとまる：基本情報は情報処理技術者試験、AWS AI はクラウド・AI、情報Ⅰ・生物は共通テスト
   await expect(page.getByTestId("category-ipa").getByTestId("exam-fe")).toBeVisible();
   await expect(page.getByTestId("category-cloud-ai").getByTestId("exam-aif")).toBeVisible();
+  // AWS 認定は3つ。おすすめの順番（CLF → AIF → SAA）が出て、押すとそのカードへ移る（2026-12-03 の組み直し）
+  for (const id of ["clf", "saa"]) {
+    await expect(page.getByTestId("category-cloud-ai").getByTestId(`exam-${id}`)).toBeVisible();
+  }
+  const path = page.getByTestId("path-cloud-ai");
+  await expect(path.getByRole("listitem")).toHaveText([/クラウドプラクティショナー/, /AI プラクティショナー/, /ソリューションアーキテクト アソシエイト/]);
+  await path.getByRole("link", { name: /ソリューションアーキテクト アソシエイト/ }).click();
+  await expect(page).toHaveURL(/#exam-card-saa$/);
   await expect(page.getByTestId("category-kyotsu").getByTestId("exam-joho1")).toBeVisible();
   await expect(page.getByTestId("category-kyotsu").getByTestId("exam-bio")).toBeVisible();
 

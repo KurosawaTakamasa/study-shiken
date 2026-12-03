@@ -12,6 +12,12 @@
       ・新しい分野が要る（例：語学・簿記）… EXAM_CATEGORIES に1件足してから、EXAMS に足す
     試験が1つもない分野は、トップに出しません（分野だけ先に作っておいても、画面には出ない）。
 
+  ■ 2026-12-03 の組み直し（開発者の依頼「アプリの入口を今の試験対策のラインナップで再構成」）
+    AWS 認定が3つ（クラウドプラクティショナー・AI プラクティショナー・ソリューションアーキテクト アソシエイト）になったので、
+    「クラウド・AI の資格」の分野を「AWS 認定」として見せ、受ける順（基礎レベル → アソシエイト）に並べ替えました。
+    分野には「おすすめの順番」（path）を持てるようにし、どれから受けるか迷う人が、カードを見る前に分かるようにします。
+    分野の id（cloud-ai）は、ページの中の移動先（#cat-cloud-ai）や外からのリンクが変わらないよう、そのままにしています。
+
   ■ 公開中と準備中
     status が "open" の試験だけ、カードからアプリへリンクします。
     "preparing"（準備中）の試験は、リンクを出さずに「準備中」の印を出します。
@@ -37,6 +43,11 @@ export type ExamCategory = {
   lead: string;
   /** 分野の色（カードの上の線・見出しの左の線・印の枠と文字）。色だけで分けず、見出しの文字でも分ける */
   accent: { cardTop: string; headLeft: string; chip: string };
+  /**
+   * おすすめの順番（任意）。見出しの下に「A → B → C」の形で出す。
+   * steps は試験の id（EXAMS の id）か、試験の名前を短くした文字。note はその順をすすめる理由の1文。
+   */
+  path?: { steps: { examId: string; label: string }[]; note: string };
 };
 
 /**
@@ -58,10 +69,23 @@ export const EXAM_CATEGORIES: ExamCategory[] = [
   },
   {
     id: "cloud-ai",
-    title: "クラウド・AI の資格",
-    goal: "クラウドや AI の資格をとりたい",
-    lead: "AWS 認定など、クラウドと AI の知識を確かめる資格です。無料の登録をすると結果が記録に残り、ほかの IT の資格と同じアカウントで使えます。",
+    title: "AWS 認定（クラウド・AI）",
+    goal: "AWS 認定をとりたい",
+    lead: "クラウドと AI の知識を確かめる AWS の資格です。3つとも本番と同じ65問の模擬試験があり、無料の登録をすると結果が記録に残ります（ほかの IT の資格と同じアカウント）。",
     accent: { cardTop: "border-t-cat-cloud", headLeft: "border-l-cat-cloud", chip: "border-cat-cloud text-cat-cloud" },
+    /*
+      AWS の認定は「基礎レベル（Foundational）→ アソシエイト → プロフェッショナル」の順に難しくなります（AWS の認定のページの区分）。
+      クラウドプラクティショナーと AI プラクティショナーはどちらも基礎レベルで、受ける順の決まりはありません。
+      このサイトでは、クラウドの全体をつかんでから AI へ、最後に設計のアソシエイトへ、の順をすすめます。
+    */
+    path: {
+      steps: [
+        { examId: "clf", label: "クラウドプラクティショナー" },
+        { examId: "aif", label: "AI プラクティショナー" },
+        { examId: "saa", label: "ソリューションアーキテクト アソシエイト" },
+      ],
+      note: "はじめての方は、基礎レベルの2つから。受ける順の決まりはないので、AI に関心があれば AI プラクティショナーからでも大丈夫です。",
+    },
   },
   {
     id: "business",
@@ -99,7 +123,7 @@ export type ExamEntry = {
   features: string[];
 };
 
-/** 選べる試験（並びの順にカードを出す） */
+/** 選べる試験（並びの順にカードを出す。AWS 認定は、おすすめの順番〈path〉と同じ順） */
 export const EXAMS: ExamEntry[] = [
   {
     id: "fe",
@@ -115,20 +139,6 @@ export const EXAMS: ExamEntry[] = [
       "擬似言語をブラウザで動かして、トレース表を確かめられる",
     ],
   },
-  {
-    id: "aif",
-    name: "AWS 認定 AI プラクティショナー",
-    sub: "AWS 認定（AIF-C01）",
-    url: "https://aif.study-shiken.com",
-    status: "open",
-    category: "cloud-ai",
-    tags: ["第1回は登録なしで解ける", "AWS 認定"],
-    features: [
-      "本番と同じ65問・90分の模擬試験",
-      "5つの分野ごとの練習と、1問ずつ解けるモード",
-      "全問に解説。マイページで苦手な分野が分かる",
-    ],
-  },
   /*
     AWS 認定 クラウドプラクティショナーは、2026-12-03 に公開中にしました（開発者の指示「クラウドプラクティショナーも公開する」。
     docs/spec/13-aws-clf-saa.md の AWS-11）。ゲストの範囲は AWS AI と同じ（模擬試験の第1回と、各分野の練習の第1回）。
@@ -140,10 +150,24 @@ export const EXAMS: ExamEntry[] = [
     url: "https://clf.study-shiken.com",
     status: "open",
     category: "cloud-ai",
-    tags: ["第1回は登録なしで解ける", "AWS 認定"],
+    tags: ["基礎レベル", "第1回は登録なしで解ける"],
     features: [
       "本番と同じ65問・90分の模擬試験",
       "4つの分野ごとの練習と、1問ずつ解けるモード",
+      "全問に解説。マイページで苦手な分野が分かる",
+    ],
+  },
+  {
+    id: "aif",
+    name: "AWS 認定 AI プラクティショナー",
+    sub: "AWS 認定（AIF-C01）",
+    url: "https://aif.study-shiken.com",
+    status: "open",
+    category: "cloud-ai",
+    tags: ["基礎レベル", "第1回は登録なしで解ける"],
+    features: [
+      "本番と同じ65問・90分の模擬試験",
+      "5つの分野ごとの練習と、1問ずつ解けるモード",
       "全問に解説。マイページで苦手な分野が分かる",
     ],
   },
@@ -158,7 +182,7 @@ export const EXAMS: ExamEntry[] = [
     url: "https://saa.study-shiken.com",
     status: "open",
     category: "cloud-ai",
-    tags: ["第1回は登録なしで解ける", "AWS 認定"],
+    tags: ["アソシエイト", "第1回は登録なしで解ける"],
     features: [
       "本番と同じ65問・130分の模擬試験",
       "4つの分野ごとの練習と、1問ずつ解けるモード",

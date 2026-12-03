@@ -34,7 +34,7 @@ export default function AccountPage() {
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
       <PageHeader
         title="アカウントの設定"
-        description="パスワードと登録メールアドレスを変えられます。基本情報 科目B・AWS AI プラクティショナーと共通のアカウントです。"
+        description="パスワードと登録メールアドレスを変えられます。基本情報 科目B・AWS 認定の各サイトと共通のアカウントです。"
       />
       <AccountSettings />
     </main>

@@ -54,7 +54,7 @@ export function PortalMyPage() {
     return (
       <Notice kind="info" title="ログインすると、マイページを使えます" data-testid="mypage-login">
         <p className="mb-3">
-          基本情報 科目B・AWS AI プラクティショナーで共通のアカウントです。試験ごとの正答率や苦手な分野、合格の目安までの距離をまとめて見られます。登録は無料です。
+          基本情報 科目B・AWS 認定の各サイトで共通のアカウントです。試験ごとの正答率や苦手な分野、合格の目安までの距離をまとめて見られます。登録は無料です。
         </p>
         <LinkButton href="/login?next=%2Fmypage">ログイン・新規登録</LinkButton>
       </Notice>
@@ -95,7 +95,7 @@ function AccountLink() {
       <h2 id="mypage-account" className="mb-1 font-bold text-sub">
         アカウントの設定
       </h2>
-      <p className="mb-1 text-sub">パスワードと登録メールアドレスを変えられます（基本情報 科目B・AWS AI プラクティショナーと共通）。</p>
+      <p className="mb-1 text-sub">パスワードと登録メールアドレスを変えられます（基本情報 科目B・AWS 認定の各サイトと共通）。</p>
       <Link
         href="/mypage/account"
         className="inline-flex min-h-11 items-center text-navy underline underline-offset-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"

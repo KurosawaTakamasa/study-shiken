@@ -21,7 +21,7 @@ import { privatePage } from "@/lib/seo";
 // ログイン画面は検索から来ても役に立たないので、検索に出さない（noindex。src/lib/seo.ts の privatePage）
 export const metadata = privatePage(
   "ログイン",
-  "スタディしけんのログイン・新規登録のページです。基本情報 科目B・AWS AI プラクティショナーで共通のアカウントで、登録は無料です。",
+  "スタディしけんのログイン・新規登録のページです。基本情報 科目B・AWS 認定の各サイトで共通のアカウントで、登録は無料です。",
 );
 
 /** ログイン画面（見出しと、ブラウザ側の部品 LoginScreen を並べる） */
@@ -31,7 +31,7 @@ export default function LoginPage() {
       {/* 画面の一番上の見出し（h1）と説明は、どの画面も共通の部品 PageHeader で出す（docs/design/guidelines.md） */}
       <PageHeader
         title="ログイン・新規登録"
-        description="基本情報 科目B・AWS AI プラクティショナーで共通のアカウントです。ログインすると、マイページで試験ごとの学習の状況（正答率・苦手な分野・合格の目安まで）をまとめて見られます。登録は無料です。"
+        description="基本情報 科目B・AWS 認定の各サイトで共通のアカウントです。ログインすると、マイページで試験ごとの学習の状況（正答率・苦手な分野・合格の目安まで）をまとめて見られます。登録は無料です。"
       />
       <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
         <LoginScreen />

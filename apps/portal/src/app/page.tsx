@@ -11,6 +11,11 @@
     3. 分野ごとのまとまり … 見出し・だれ向けか（登録の要る・要らない）・試験のカード・その分野の解説記事（たたむ）
     4. 試験を比べる（たたむ）・このサイトの特長・よくある質問（たたむ）・お知らせ（新しい3件）
 
+  ■ 2026-12-03 の組み直し（開発者の依頼「アプリの入口を今の試験対策のラインナップで再構成」）
+    AWS 認定が3つになったので、分野に「おすすめの順番」（src/lib/exams.ts の path）を持たせ、
+    見出しの下に「クラウドプラクティショナー → AI プラクティショナー → ソリューションアーキテクト アソシエイト」の形で出します。
+    順番の各段は、その試験のカードへのリンク（ページの中の移動）です。比べる表にも AWS 認定の3つを足しました。
+
     それまでは、高校生向けと社会人向けの試験、登録の要るものと要らないものが1つの並びに混ざり、
     比べる表や記事も試験をまたいで並んでいて、自分に関係のあるところを探しにくかったため、「分野」で分けました。
     試験が増えても、src/lib/exams.ts の EXAMS（と、新しい分野なら EXAM_CATEGORIES）に足すだけで、
@@ -196,6 +201,37 @@ function GoalNav({ groups }: { groups: { category: ExamCategory; exams: ExamEntr
 }
 
 /**
+ * おすすめの順番（「A → B → C」）。各段は、下にあるその試験のカードへのページの中のリンク。
+ * <ol>（番号つきの並び）にするのは、順番に意味があることを、読み上げソフトにも伝えるため。
+ *
+ * @param props.path 分野のおすすめの順番
+ * @param props.category 分野（印の色）
+ */
+function PathGuide({ path, category }: { path: NonNullable<ExamCategory["path"]>; category: ExamCategory }) {
+  return (
+    <div className="mb-4 rounded-lg border border-line bg-paper px-4 py-3" data-testid={`path-${category.id}`}>
+      <p className="text-sm font-bold text-navy">おすすめの順番</p>
+      <ol className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm">
+        {path.steps.map((step, i) => (
+          <li key={step.examId} className="flex items-center gap-2">
+            {i > 0 && (
+              <span aria-hidden="true" className="text-sub">
+                →
+              </span>
+            )}
+            <a href={`#exam-card-${step.examId}`} className={`rounded border px-2 py-1 font-bold hover:bg-bg ${category.accent.chip}`}>
+              <span className="sr-only">{i + 1}番め：</span>
+              {step.label}
+            </a>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-2 text-sm text-sub">{path.note}</p>
+    </div>
+  );
+}
+
+/**
  * 分野1つ分のまとまり：見出し・だれ向けか・試験のカード・その分野の解説記事（たたむ）。
  *
  * @param props.category 分野
@@ -217,9 +253,11 @@ function CategorySection({ category, exams }: { category: ExamCategory; exams: E
         </h2>
         <p className="mt-1 text-sm text-sub">{category.lead}</p>
       </div>
+      {category.path && <PathGuide path={category.path} category={category} />}
       <ul className="grid gap-4 sm:grid-cols-2">
         {exams.map((e) => (
-          <li key={e.id}>
+          // id ＝ おすすめの順番からのページの中の移動先。scroll-mt-20 で、固定したヘッダーにカードの上が隠れないようにする
+          <li key={e.id} id={`exam-card-${e.id}`} className="scroll-mt-20">
             <ExamCard exam={e} category={category} />
           </li>
         ))}

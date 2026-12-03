@@ -58,6 +58,24 @@ describe("分野（EXAM_CATEGORIES）と、分野ごとのまとめ（2026-11-29
     expect(groups.map((g) => g.category.id)).toEqual(["ipa", "cloud-ai", "business", "kyotsu"]);
   });
 
+  it("AWS 認定は、おすすめの順番（CLF → AIF → SAA）とカードの並びが同じで、順番の試験はすべて公開中（2026-12-03）", () => {
+    const aws = EXAM_CATEGORIES.find((c) => c.id === "cloud-ai")!;
+    const steps = aws.path!.steps.map((s) => s.examId);
+    expect(steps).toEqual(["clf", "aif", "saa"]);
+    expect(groupExamsByCategory().find((g) => g.category.id === "cloud-ai")!.exams.map((e) => e.id)).toEqual(steps);
+    for (const id of steps) expect(examHref(EXAMS.find((e) => e.id === id)!), id).not.toBeNull();
+  });
+
+  it("おすすめの順番に、公開していない試験や、ない試験を書かない", () => {
+    for (const c of EXAM_CATEGORIES) {
+      for (const step of c.path?.steps ?? []) {
+        const exam = EXAMS.find((e) => e.id === step.examId);
+        expect(exam?.category, `${c.id}:${step.examId}`).toBe(c.id);
+        expect(exam?.status, step.examId).toBe("open");
+      }
+    }
+  });
+
   it("カードをそろえるため、できることは3つ、目安の印は2つまで", () => {
     for (const e of EXAMS) {
       expect(e.features, e.id).toHaveLength(3);

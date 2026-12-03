@@ -147,7 +147,7 @@ export function PasswordForm({ email, policy }: { email: string; policy: Passwor
         // role="status" ＝ 読み上げソフトに、変わった内容を（今の読み上げを止めずに）伝える
         <div role="status" className="mt-4">
           <Notice kind="success" title="パスワードを変えました" data-testid="password-done">
-            <p className="text-sm">次にログインするときから、新しいパスワードを使います。基本情報 科目B・AWS AI プラクティショナーでも同じパスワードです。</p>
+            <p className="text-sm">次にログインするときから、新しいパスワードを使います。基本情報 科目B・AWS 認定の各サイトでも同じパスワードです。</p>
           </Notice>
         </div>
       )}

@@ -113,7 +113,7 @@ export function AccountSettings() {
           {email}
         </p>
         <p className="mt-2 text-sm text-sub">
-          ログインに使うアドレスです。基本情報 科目B・AWS AI プラクティショナーと共通のアカウントなので、ここで変えると、すべてのサイトで変わります。
+          ログインに使うアドレスです。基本情報 科目B・AWS 認定の各サイトと共通のアカウントなので、ここで変えると、すべてのサイトで変わります。
         </p>
       </Card>
       <PasswordForm email={email} policy={PASSWORD_POLICY} />
