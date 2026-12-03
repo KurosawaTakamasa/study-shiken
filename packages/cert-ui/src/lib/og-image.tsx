@@ -1,6 +1,6 @@
 /*
   ================================================================
-  SNS でシェアされたときの画像（OGP 画像）を作る（AWS 認定 CLF・SAA で共通。AWS AI のアプリ apps/aif/src/lib/og-image.tsx の写し）
+  SNS でシェアされたときの画像（OGP 画像）を作る（AWS 認定 CLF・SAA・AIB で共通。AWS AI のアプリ apps/aif/src/lib/og-image.tsx の写し）
   ================================================================
   OGP（Open Graph Protocol）＝ X・LINE・Facebook などで URL を貼ったときに出る「題名・説明・画像のカード」の決まり。
   ここでは、そのカードに出る画像（1200×630 ピクセル）を作ります。
@@ -103,7 +103,7 @@ async function loadFont(fileName: string): Promise<ArrayBuffer> {
     if (!res.ok) throw new Error(`OGP 画像のフォントが読めません（${fileName}：${res.status}）`);
     return res.arrayBuffer();
   }
-  // ディスクがある所。process.cwd() は apps/clf・apps/saa（next build・next dev・Vitest はこのフォルダで動かす）
+  // ディスクがある所。process.cwd() は apps/clf・apps/saa・apps/aib（next build・next dev・Vitest はこのフォルダで動かす）
   const buf = await readFile(join(process.cwd(), "public", FONT_PATH, fileName));
   // Buffer は大きな入れ物の一部を指すことがあるので、このファイルの分だけを切り出した ArrayBuffer にする
   return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer;

@@ -1,10 +1,12 @@
 /*
   ================================================================
-  回（セット）を組み、Lambda に同梱する問題のファイルを作るスクリプト（AWS 認定 CLF・SAA。AWS-6 の土台）
+  回（セット）を組み、Lambda に同梱する問題のファイルを作るスクリプト（AWS 認定 CLF・SAA・AIB。AWS-6 の土台）
   ================================================================
   使い方（リポジトリのいちばん上で）：
     npm run sets:build -w @study-shiken/cert-core -- --exam clf            … 回を組んで、2つのファイルを書く
     npm run sets:build -w @study-shiken/cert-core -- --exam clf --check    … 書かずに、2つのファイルが今の問題と合っているかだけ確かめる
+  AIB（2026-12-03）は、出してよい問題（reviewed）がまだないので、回が0の「空のファイル」ができます（エラーにはしない）。
+  そのままでもサイトはビルドでき、回の一覧が空になるだけです。問題が reviewed になったら、もう一度動かして作り直します。
   ほかの指定（問題の置き場所が決まるまでの、差し替え用）：
     --content <フォルダ>   問題のフォルダ（既定は apps/<試験>/content。scripts/question-files.ts）
     --pool-out <ファイル>  Lambda に同梱するファイル（既定は apps/api/src/content/<試験>-pool.json）

@@ -15,7 +15,7 @@
 
   ■ AWS AI（apps/aif/src/components/ExamRunner.tsx）からの変更（AWS-8。2026-12-02）
     - 試験の ID（exam）と、ゲストのサーバーアクション（guest）を props で受け取る。
-      この部品は CLF・SAA の2つのサイトで共有する（packages/cert-ui）ので、どのサイトのものかを外から教えてもらう形にした。
+      この部品は CLF・SAA・AIB の3つのサイトで共有する（packages/cert-ui）ので、どのサイトのものかを外から教えてもらう形にした。
       サーバーアクションは、サーバーの部品（回のページ）からブラウザの部品へ props で渡せる（Next.js のしくみ）。
     - 問題文の下に、コードのかたまり（q.code。SAA の JSON のポリシーなど）を等幅で出す（CodeBlockView）。
 
@@ -91,7 +91,7 @@ function answeredOnly(questions: PublicQuestion[], answers: AnswerMap): AnswerMa
 /**
  * 出題の流れ。
  *
- * @param props.exam 試験の ID（"clf" | "saa"）
+ * @param props.exam 試験の ID（"clf" | "saa" | "aib"）
  * @param props.guest ゲストの出題・採点のサーバーアクション
  * @param props.setId 回の ID
  * @param props.guestAllowed ログインしなくても解ける回か（画面の案内に使う。本当に止めるのはサーバー）

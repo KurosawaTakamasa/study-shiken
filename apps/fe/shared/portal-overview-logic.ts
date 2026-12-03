@@ -56,6 +56,8 @@ export const DEFAULT_ORIGINS = {
   // AWS 認定 CLF・SAA（AWS-7。docs/spec/13-aws-clf-saa.md 1章 Q2 で決めたドメイン）
   clf: "https://clf.study-shiken.com",
   saa: "https://saa.study-shiken.com",
+  // AWS 認定 AI Business Strategist（2026-12-03。docs/spec/16-aws-aib.md）
+  aib: "https://aib.study-shiken.com",
 } as const;
 
 /** 「最近の正答率」に使う受験の数（新しいほうから） */

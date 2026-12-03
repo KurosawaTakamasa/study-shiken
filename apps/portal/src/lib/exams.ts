@@ -18,6 +18,11 @@
     分野には「おすすめの順番」（path）を持てるようにし、どれから受けるか迷う人が、カードを見る前に分かるようにします。
     分野の id（cloud-ai）は、ページの中の移動先（#cat-cloud-ai）や外からのリンクが変わらないよう、そのままにしています。
 
+  ■ 2026-12-03 に AI Business Strategist（AIB）を足した（docs/spec/16-aws-aib.md）
+    AIB は技術の試験ではなく「AI の使い道・戦略・ガバナンスをビジネスの立場で判断する」認定（区分は Business）なので、
+    おすすめの順番（CLF → AIF → SAA。技術の段階の順）には入れず、同じ分野の最後にカードを並べ、順番の説明の文で触れます
+    （16-aws-aib.md の要確認 B。開発者の決定が出るまでの扱い）。
+
   ■ 公開中と準備中
     status が "open" の試験だけ、カードからアプリへリンクします。
     "preparing"（準備中）の試験は、リンクを出さずに「準備中」の印を出します。
@@ -71,7 +76,7 @@ export const EXAM_CATEGORIES: ExamCategory[] = [
     id: "cloud-ai",
     title: "AWS 認定（クラウド・AI）",
     goal: "AWS 認定をとりたい",
-    lead: "クラウドと AI の知識を確かめる AWS の資格です。3つとも本番と同じ65問の模擬試験があり、無料の登録をすると結果が記録に残ります（ほかの IT の資格と同じアカウント）。",
+    lead: "クラウドと AI の知識や、AI をビジネスで生かす判断力を確かめる AWS の資格です。どれも本番と同じ問題数の模擬試験があり、無料の登録をすると結果が記録に残ります（ほかの IT の資格と同じアカウント）。",
     accent: { cardTop: "border-t-cat-cloud", headLeft: "border-l-cat-cloud", chip: "border-cat-cloud text-cat-cloud" },
     /*
       AWS の認定は「基礎レベル（Foundational）→ アソシエイト → プロフェッショナル」の順に難しくなります（AWS の認定のページの区分）。
@@ -84,7 +89,7 @@ export const EXAM_CATEGORIES: ExamCategory[] = [
         { examId: "aif", label: "AI プラクティショナー" },
         { examId: "saa", label: "ソリューションアーキテクト アソシエイト" },
       ],
-      note: "はじめての方は、基礎レベルの2つから。受ける順の決まりはないので、AI に関心があれば AI プラクティショナーからでも大丈夫です。",
+      note: "はじめての方は、基礎レベルの2つから。受ける順の決まりはないので、AI に関心があれば AI プラクティショナーからでも大丈夫です。AI の取り組みをビジネスの立場で進める方には、AI Business Strategist もあります。",
     },
   },
   {
@@ -123,7 +128,7 @@ export type ExamEntry = {
   features: string[];
 };
 
-/** 選べる試験（並びの順にカードを出す。AWS 認定は、おすすめの順番〈path〉と同じ順） */
+/** 選べる試験（並びの順にカードを出す。AWS 認定は、おすすめの順番〈path〉と同じ順で、その後ろに AI Business Strategist） */
 export const EXAMS: ExamEntry[] = [
   {
     id: "fe",
@@ -187,6 +192,26 @@ export const EXAMS: ExamEntry[] = [
       "本番と同じ65問・130分の模擬試験",
       "4つの分野ごとの練習と、1問ずつ解けるモード",
       "全問に解説。構成を選ぶ問題やポリシーの読み取りも",
+    ],
+  },
+  /*
+    AWS 認定 AI Business Strategist は、2026-12-03 に公開中にしました（開発者の指示「最優先でデプロイまで」。docs/spec/16-aws-aib.md）。
+    ベータ試験の最中（2026-12-03 の時点）なので、問題数・時間はベータ試験の値（85問・170分）。ゲストの範囲は CLF と同じ。
+    おすすめの順番（path）には入れていない（上の説明）。
+  */
+  {
+    id: "aib",
+    name: "AWS 認定 AI Business Strategist",
+    sub: "AWS 認定（AIB-C01）",
+    url: "https://aib.study-shiken.com",
+    status: "open",
+    category: "cloud-ai",
+    // 目安の印は2つまで（カードをそろえる決まり）なので、区分とベータを1つにまとめた
+    tags: ["Business・ベータ試験中", "第1回は登録なしで解ける"],
+    features: [
+      "AI の使い道・戦略・ガバナンスを判断する、ビジネスの立場の人向け",
+      "ベータ試験と同じ85問・170分の模擬試験",
+      "4つの分野ごとの練習と、1問ずつ。全問に解説",
     ],
   },
   /*

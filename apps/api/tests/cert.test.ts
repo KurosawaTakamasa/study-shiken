@@ -655,3 +655,32 @@ describe("試験の取り違え", () => {
     expect(single.json.counts.unanswered).toBe(single.json.counts.total);
   });
 });
+
+/*
+  AWS 認定 AI Business Strategist（AIB。2026-12-03 に足した）。
+  問題が reviewed になるまでは、回も問題も空のファイル（src/content/aib-pool.json）なので、上の describe.each には入れていません
+  （回を始めるテストができないため）。ここでは「試験の ID として受け付けること」と「ほかの試験の回・問題を渡しても見つからないこと」
+  だけを確かめます（回があってもなくても通る形にしてある）。問題が入ったら、上の describe.each(["clf", "saa"]) に "aib" を足します。
+*/
+describe("AIB（試験の取り違え）", () => {
+  const user = "aib-user";
+
+  it("AIB の操作に CLF・SAA の回・問題を渡しても見つからず、何も書かれない", async () => {
+    for (const setId of ["clf-p1-01", "saa-p1-01"]) {
+      const start = await api.call<{ error: string }>("startCertSession", { exam: "aib", setId }, user);
+      expect(start.status).toBe(404);
+    }
+    const single = await api.call("submitCertSingle", { exam: "aib", questionId: "clf-0001", answer: ["A"] }, user);
+    expect(single.status).toBe(404);
+    expect(await count("CertSession WHERE userId = ?", user)).toBe(0);
+    expect(await count("CertAnswerHistory WHERE userId = ?", user)).toBe(0);
+  });
+
+  it("AIB のマイページは、記録がなければ空（ほかの試験の記録は混ざらない）", async () => {
+    const r = await api.call<MyStats>("getCertMyStats", { exam: "aib" }, user);
+    expect(r.status).toBe(200);
+    expect(r.json.exam).toBe("aib");
+    expect(r.json.attemptCount).toBe(0);
+    expect(r.json.history).toEqual([]);
+  });
+});

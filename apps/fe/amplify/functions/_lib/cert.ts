@@ -46,6 +46,11 @@ export type CertPoolQuestion = PoolQuestion;
 const POOLS: Readonly<Record<ExamId, PoolFile>> = {
   clf: clfPoolJson as unknown as PoolFile,
   saa: saaPoolJson as unknown as PoolFile,
+  /*
+    AI Business Strategist（2026-12-03 に試験の設定へ足した）。この Lambda は AWS 時代の名残で、AIB は Cloudflare の API だけで動かす。
+    型（Record<ExamId, …>）を満たすためだけに、回も問題もない空の中身を置く（どの回の ID も「見つからない」になる）。
+  */
+  aib: { exam: "aib", sets: [], questions: {} } as unknown as PoolFile,
 };
 
 /**

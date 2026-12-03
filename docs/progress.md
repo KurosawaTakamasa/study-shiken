@@ -1092,3 +1092,13 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] CF-9 記録の移し替えの練習：本番の DynamoDB・Cognito を読むだけで書き出し、dev の D1 に入れた。件数・中身（全部の行・全部の項目）がすべて一致。dev の API は本番の Cognito でパスワードを確かめて移せる。計画書の19章（開発者が dev でログインして記録が出るかを確かめる）
 - [x] CF-10 切り替え（2026-12-02）：本番の D1・R2・ゾーン・Worker を作り、記録を2回入れて一致を確かめ、6つの URL を Cloudflare の Worker につなぎ替えた。joho1・bio も Workers に。X の投稿を引き継ぎ、プライバシーポリシーを直し、AWS の要らないもの（Amplify のアプリ4つ・dev と sandbox のバックエンドなど）を消した。計画書の20章
 - [ ] CF-11 片付けの残り：Route 53 のゾーン（2026-12-04 以降）、本番のバックエンドと Cognito（2027-03-02 以降）、amplify のコード・amplify.yml、CI、週1回の R2 への控え
+
+## AWS 認定 AI Business Strategist（AIB-C01。2026-12-03。docs/spec/16-aws-aib.md）
+
+- [x] 公式の情報（official-facts.md）と、公式のサンプル問題20問の傾向メモ（傾向だけ。問題は写さない）
+- [x] 試験の設定（4分野 24・28・24・24%、85問・170分、模擬試験2回）と形式チェックに AIB を足す
+- [x] 問題 210問（7人で作成 → 別の担当が答えを見ずに検証）。209問を reviewed（aib-0022 はサンプルと同じ型の論点のため draft のまま）
+- [x] サイト apps/aib（aib.study-shiken.com）・API・CI・入口のカードと比べる表・お知らせ
+- [x] 解説記事 7本（概要・出題範囲・合格点・勉強方法・AIF との違い・責任ある AI・KPI と ROI）・構造化データ・sitemap・IndexNow の鍵
+- [ ] dev の E2E → 本番 → IndexNow・Search Console（sitemap の送信は開発者の手作業）
+- 要確認（開発者）：模擬試験の回数（今は2回）、標準版が出たら時間を 130分にするか、入口のおすすめの順番に AIB をどう入れるか

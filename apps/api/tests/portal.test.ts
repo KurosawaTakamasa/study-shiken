@@ -1,7 +1,7 @@
 /*
   入口のマイページ（getPortalOverview）の結合テスト（CF-5）。
   今の apps/fe/tests/integration/portal-overview.test.ts（AWS の sandbox に対して流していたもの）の確かめを、
-  D1 に対して流します。あわせて、CLF・SAA（AWS 認定）の1枚と、試験の取り違えがないことも確かめます。
+  D1 に対して流します。あわせて、CLF・SAA・AIB（AWS 認定）の1枚と、試験の取り違えがないことも確かめます。
 
   記録は、ほかの組の操作（提出・1問ずつ）に頼らず、表 Attempt・AnswerHistory・AifAttempt・AifAnswerHistory・
   CertAttempt・CertAnswerHistory・UserStats に api.db で直接行を入れて作ります
@@ -104,10 +104,10 @@ async function insertAifAttempt(
   );
 }
 
-/** AWS 認定（CLF・SAA）の受験を1回分入れる。どの行にも試験の ID（exam）を入れる */
+/** AWS 認定（CLF・SAA・AIB）の受験を1回分入れる。どの行にも試験の ID（exam）を入れる */
 async function insertCertAttempt(
   userId: string,
-  exam: "clf" | "saa",
+  exam: "clf" | "saa" | "aib",
   setId: string,
   mode: "mock" | "practice",
   domain: number,
@@ -176,6 +176,12 @@ beforeAll(async () => {
 
   // SAA だけ（模擬試験 第1回を20問・15問正解 → 75%）
   await insertCertAttempt("p-saa", "saa", "saa-mock-01", "mock", 3, 15, 20);
+
+  /*
+    AIB だけ（分野2の練習 第1回を10問・7問正解）。
+    2026-12-03 の時点で AIB の回のファイルは空（問題が reviewed になる前）なので、記録はあっても「次の練習・模擬試験」の回は勧めない。
+  */
+  await insertCertAttempt("p-aib", "aib", "aib-p2-01", "practice", 2, 7, 10);
 
   // 全部（4つの試験を少しずつ。連続学習日数は1つ）
   await insertFeSingle("p-all", FE_QUESTION, false);
@@ -304,6 +310,18 @@ describe("AWS 認定（CLF・SAA）", () => {
     expect(card(o, "saa").next.every((n) => n.href.startsWith("http://localhost:3006/") && !n.href.includes("clf-"))).toBe(true);
     // 受けた SAA の練習（分野4の第1回・第2回）は、次の練習として勧めない
     expect(card(o, "saa").next.map((n) => n.href)).toContain("http://localhost:3006/sets/saa-p4-03");
+  });
+});
+
+describe("AWS 認定 AI Business Strategist（AIB）", () => {
+  it("AIB だけ解いた人は、AIB の1枚だけ。分野の名前は AIB のもの、リンクは AIB のサイト", async () => {
+    const o = await overviewOf("p-aib");
+    expect(o.exams.map((e) => e.exam)).toEqual(["aib"]);
+    const aib = card(o, "aib");
+    expect(aib).toMatchObject({ answeredCount: 10, attemptCount: 1, recentRate: 70, pass: null });
+    expect(aib.weak).toEqual({ label: "AI 戦略とビジネス価値の創造", rate: 70 });
+    expect(aib.next.length).toBeGreaterThan(0);
+    expect(aib.next.every((n) => n.href.startsWith("http://localhost:3007/") && !n.href.includes("clf-") && !n.href.includes("saa-"))).toBe(true);
   });
 });
 

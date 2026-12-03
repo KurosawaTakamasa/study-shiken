@@ -48,10 +48,11 @@ export type Bindings = {
   ADMIN_NOTICE_EMAIL?: string;
   /** 基本情報のサイトの URL（管理者へのメールに書くリンクに使う。本番は https://fe.study-shiken.com） */
   FE_ORIGIN: string;
-  /** AWS AI・CLF・SAA のサイトの URL（入口のマイページの「次にやること」のリンクに使う。CF-5） */
+  /** AWS AI・CLF・SAA・AIB のサイトの URL（入口のマイページの「次にやること」のリンクに使う。CF-5） */
   AIF_ORIGIN: string;
   CLF_ORIGIN: string;
   SAA_ORIGIN: string;
+  AIB_ORIGIN: string;
   /** X に「今日の1問」を自動で投稿するか（"true" のときだけ。切り替え〈CF-10〉までは今の AWS が投稿するので "false"。CF-7） */
   SNS_POST_ENABLED?: string;
   /** 秘密：X の API の4つの鍵（自動で投稿するときだけ要る。CF-7） */

@@ -89,7 +89,7 @@ test.describe("スマホの幅（375px）", () => {
   test("トップの「基本情報と AWS AI の比べ方」は、試験ごとのカードになる（表は隠れる）", async ({ page }) => {
     await page.goto("/");
     // 比べる表はたたんであるので、開いてから確かめる
-    // 比べる表は2つある（2026-12-03 に「AWS 認定の3つの比べ方」を足した）ので、開いた欄の中だけで探す
+    // 比べる表は2つある（2026-12-03 に「AWS 認定の比べ方」を足した。同じ日に AIB を足して4つ）ので、開いた欄の中だけで探す
     const fold = page.getByRole("group").filter({ hasText: "基本情報と AWS AI の比べ方" });
     await fold.locator("summary").click();
     const cards = fold.getByTestId("compare-cards");
@@ -97,11 +97,12 @@ test.describe("スマホの幅（375px）", () => {
     await expect(cards.getByRole("heading", { name: "AWS 認定 AI プラクティショナー" })).toBeVisible();
     await expect(cards).toContainText("100〜1,000 のスコアで700以上");
     await expect(fold.getByTestId("compare-table")).toBeHidden();
-    // AWS 認定の3つの比べ方（列が4つ）も、スマホではカードになり、横にはみ出さない
+    // AWS 認定の4つの比べ方（列が5つ）も、スマホではカードになり、横にはみ出さない
     // よくある質問の答えにも同じ言葉があるので、見出し（summary）でしぼる
-    const aws = page.locator("details").filter({ has: page.locator("summary", { hasText: "AWS 認定の3つの比べ方" }) });
+    const aws = page.locator("details").filter({ has: page.locator("summary", { hasText: "AWS 認定の4つの比べ方" }) });
     await aws.locator("summary").click();
     await expect(aws.getByTestId("compare-cards").getByRole("heading", { name: "ソリューションアーキテクト アソシエイト" })).toBeVisible();
+    await expect(aws.getByTestId("compare-cards").getByRole("heading", { name: "AI Business Strategist" })).toBeVisible();
     // ページが横にはみ出していない
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   });

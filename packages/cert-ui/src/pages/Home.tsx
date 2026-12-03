@@ -1,6 +1,6 @@
 /*
   ================================================================
-  トップページ（/）の中身：試験の説明と、出題モードへの入口（AWS 認定 CLF・SAA で共通）
+  トップページ（/）の中身：試験の説明と、出題モードへの入口（AWS 認定 CLF・SAA・AIB で共通）
   ================================================================
   AWS AI のトップ（apps/aif/src/app/page.tsx）と同じ並びです（docs/spec/13-aws-clf-saa.md 3-2）。
     1. 見出しと特長（無料・登録なしで解ける・全問解説つき・模擬試験 全◯回）、第1回へのボタン
@@ -242,7 +242,8 @@ export function HomePage({ site, sets, faq }: { site: CertSite; sets: readonly C
         </h2>
         <Card>
           <ul className="list-disc space-y-1 pl-6">
-            <li>問題数は65問（うち15問は採点されない問題。どれかは分からない）、時間は{spec.mock.minutes}分。</li>
+            {/* 1行目は、サイトの設定に差しかえの文があればそれを出す（AIB はベータ試験の値。site.ts の examFormatNote） */}
+            <li>{site.examFormatNote ?? `問題数は65問（うち15問は採点されない問題。どれかは分からない）、時間は${spec.mock.minutes}分。`}</li>
             <li>択一選択（4つから1つ）と、複数選択（5つ以上から2つ以上）の2つの形です。</li>
             <li>100〜1,000 のスコアで、{spec.passRate * 10} 以上が合格。分野ごとの合格点はありません。</li>
           </ul>

@@ -17,8 +17,8 @@
     submitCertSingle  … 1問ずつのモードの採点（記録を残し、正解・解説を返す）   ← Lambda cert-submit-single
     getCertMyStats    … マイページの成績（受験の履歴・分野別・1問ずつの記録）   ← Lambda cert-get-my-stats
 
-  どの操作も、引数に試験の ID（exam："clf" | "saa"）を受け取り、lib/cert.ts の requireExam で確かめます。
-  問題・正解・解説は DB ではなく Worker に同梱したファイル（src/content/clf-pool.json・saa-pool.json）から読みます。
+  どの操作も、引数に試験の ID（exam："clf" | "saa" | "aib"）を受け取り、lib/cert.ts の requireExam で確かめます。
+  問題・正解・解説は DB ではなく Worker に同梱したファイル（src/content/clf-pool.json・saa-pool.json・aib-pool.json）から読みます。
 
   ■ 今の Lambda との違い
     - saveCertSession・submitCertAttempt も exam を受け取ります（今の Lambda はセッションの ID だけ）。

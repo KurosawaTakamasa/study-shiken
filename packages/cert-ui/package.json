@@ -2,7 +2,7 @@
   "name": "@study-shiken/cert-ui",
   "version": "0.1.0",
   "private": true,
-  "description": "AWS 認定（クラウドプラクティショナー apps/clf・ソリューションアーキテクト アソシエイト apps/saa）の画面の部品とページの中身。2つのサイトで共有する（docs/spec/13-aws-clf-saa.md 3-2 の案B。AWS-8）。AWS AI（apps/aif）は今の部品のまま（移すかは、あとで画素の比較をしてから決める）",
+  "description": "AWS 認定（クラウドプラクティショナー apps/clf・ソリューションアーキテクト アソシエイト apps/saa・AI Business Strategist apps/aib）の画面の部品とページの中身。3つのサイトで共有する（AIB は 2026-12-03 に足した。docs/spec/13-aws-clf-saa.md 3-2 の案B。AWS-8）。AWS AI（apps/aif）は今の部品のまま（移すかは、あとで画素の比較をしてから決める）",
   "exports": {
     "./site": "./src/site.ts",
     "./backend": "./src/lib/backend.ts",

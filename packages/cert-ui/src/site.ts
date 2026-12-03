@@ -1,8 +1,8 @@
 /*
   ================================================================
-  サイトの設定（CertSite）：AWS 認定 CLF・SAA のサイトごとに違う「名前・URL・説明」をまとめたもの
+  サイトの設定（CertSite）：AWS 認定 CLF・SAA・AIB のサイトごとに違う「名前・URL・説明」をまとめたもの
   ================================================================
-  packages/cert-ui の部品（解答画面・結果・マイページなど）は、CLF と SAA の2つのサイトで同じものを使います
+  packages/cert-ui の部品（解答画面・結果・マイページなど）は、CLF・SAA・AIB の3つのサイトで同じものを使います
   （docs/spec/13-aws-clf-saa.md 3-2 の案B）。サイトごとに違うのは、試験（分野・時間など）と、名前・URL・説明の文だけです。
     - 試験の値 … packages/cert-core の試験の設定（ExamSpec。exam-spec.ts）。この設定では試験の ID（exam）だけを持ち、
                   中身は getExamSpec(exam) で読みます（同じ値を2か所に書かないため）
@@ -34,7 +34,7 @@ export const DISCLAIMER =
 
 /** 1つのサイトの設定 */
 export type CertSite = {
-  /** 試験の ID（"clf" | "saa"）。API にも毎回この値を渡す（apps/api/src/routes/cert-exam.ts の requireExam） */
+  /** 試験の ID（"clf" | "saa" | "aib"）。API にも毎回この値を渡す（apps/api/src/routes/cert-exam.ts の requireExam） */
   exam: ExamId;
   /** このサイトの正規の URL（例：https://clf.study-shiken.com。canonical・sitemap に使う） */
   siteOrigin: string;
@@ -57,6 +57,13 @@ export type CertSite = {
    * 公開するとき（13-aws-clf-saa.md の AWS-11。開発者の指示があってから）に true にする。
    */
   indexable: boolean;
+  /**
+   * トップの「試験のかたち」の1行目（問題数と時間）を、このサイトだけの文に差しかえるとき指定する（省略できる）。
+   * 省略すると「問題数は65問（うち15問は採点されない問題…）」の文になる（CLF・SAA の試験ガイドの値）。
+   * AIB（2026-12-03）は、ベータ試験の 85問・170分で、採点されない問題の数が試験ガイドに書かれていないため、この値で差しかえる
+   * （CLF・SAA の画面を変えずに、AIB だけ正しい事実を出すため）。
+   */
+  examFormatNote?: string;
 };
 
 /**

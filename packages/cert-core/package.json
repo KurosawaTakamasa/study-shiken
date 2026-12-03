@@ -2,7 +2,7 @@
   "name": "@study-shiken/cert-core",
   "version": "0.1.0",
   "private": true,
-  "description": "AWS 認定（クラウドプラクティショナー CLF-C02・ソリューションアーキテクト アソシエイト SAA-C03）で共通の純粋なロジック（試験の設定・採点・回の組み方・ゲストの範囲・マイページの集計・問題の型）。試験の設定（ExamSpec）を引数で受け取るので、試験を足すときは設定を足すだけ。docs/spec/13-aws-clf-saa.md の AWS-6。AWS AI は今までどおり aif-core を使う",
+  "description": "AWS 認定（クラウドプラクティショナー CLF-C02・ソリューションアーキテクト アソシエイト SAA-C03・AI Business Strategist AIB-C01）で共通の純粋なロジック（試験の設定・採点・回の組み方・ゲストの範囲・マイページの集計・問題の型）。試験の設定（ExamSpec）を引数で受け取るので、試験を足すときは設定を足すだけ。docs/spec/13-aws-clf-saa.md の AWS-6。AWS AI は今までどおり aif-core を使う",
   "//": "type: module は、aif-core と同じく、Amplify のバックエンドの組み立て（ESM）と tsx のスクリプトからも読めるようにするため",
   "type": "module",
   "exports": {

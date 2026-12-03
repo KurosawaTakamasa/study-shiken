@@ -73,6 +73,6 @@
 - [x] 公式の情報とサンプルの傾向（2026-12-03）
 - [x] 試験の設定・形式チェックに AIB を足す（2026-12-03）
 - [ ] 問題 210問（作成 → 形式チェック → 検証 → reviewed）
-- [ ] サイト・API・CI・入口
-- [ ] 記事・構造化データ・sitemap・IndexNow
+- [x] サイト・API・CI・入口（2026-12-03。apps/aib を CLF から作成、API の POOLS・入口のまとめ・CI・入口のカードと比べる表に AIB。回のファイルは問題がまだ reviewed でないので空。問題が reviewed になったら `npm run sets:build -w @study-shiken/cert-core -- --exam aib` で作り直す）
+- [ ] 記事・構造化データ・sitemap・IndexNow（しくみと IndexNow の鍵・送る先は 2026-12-03 に用意。記事は aib-overview の1本だけ。残りの記事は別の担当）
 - [ ] dev で E2E → 本番

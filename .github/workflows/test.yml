@@ -89,8 +89,8 @@ jobs:
           #   API          … apps/api/、apps/fe/（API は基本情報の shared/ と content/ を読みこんでいるため）
           #   各画面       … apps/<アプリ>/
           #   それ以外（docs/ など）だけの変更なら、何も流さない
-          ALL_APPS='["portal","fe","aif","joho1","bio","clf","saa"]'
-          # CLF・SAA は 2026-12-03 に公開したので足した。アプリを足すときは、上の ALL_APPS と、
+          ALL_APPS='["portal","fe","aif","joho1","bio","clf","saa","aib"]'
+          # CLF・SAA は 2026-12-03 に公開したので足した。AIB（AI Business Strategist）も 2026-12-03 に足した。アプリを足すときは、上の ALL_APPS と、
           # 下の case の for の並びと、アプリごとの行に足す
 
           BASE=""
@@ -120,7 +120,7 @@ jobs:
           while IFS= read -r f; do
             case "$f" in
               package.json|package-lock.json|.node-version|.github/*|packages/*|apps/api/src/content/*)
-                API=true; for a in portal fe aif joho1 bio clf saa; do add "$a"; done ;;
+                API=true; for a in portal fe aif joho1 bio clf saa aib; do add "$a"; done ;;
               apps/api/*) API=true ;;
               apps/fe/*) API=true; add fe ;;
               apps/portal/*) add portal ;;
@@ -129,6 +129,7 @@ jobs:
               apps/bio/*) add bio ;;
               apps/clf/*) add clf ;;
               apps/saa/*) add saa ;;
+              apps/aib/*) add aib ;;
             esac
           done <<< "$CHANGED"
 

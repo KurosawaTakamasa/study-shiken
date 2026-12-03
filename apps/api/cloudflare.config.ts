@@ -44,7 +44,7 @@ const PRODUCTION_D1_ID = "03a1a2d5-8f5b-495f-bb0f-541f3b11203f";
 const DEV_WORKERS_DEV = process.env.DEV_WORKERS_DEV ?? "";
 
 /** 3つの置き場所（手元・dev・本番）ごとの、画面のサイトの URL */
-type Sites = { portal: string; fe: string; aif: string; joho1: string; bio: string; clf: string; saa: string };
+type Sites = { portal: string; fe: string; aif: string; joho1: string; bio: string; clf: string; saa: string; aib: string };
 
 const LOCAL_SITES: Sites = {
   portal: "http://localhost:3002",
@@ -52,9 +52,10 @@ const LOCAL_SITES: Sites = {
   aif: "http://localhost:3001",
   joho1: "http://localhost:3003",
   bio: "http://localhost:3004",
-  // CLF・SAA の画面はまだない（AWS-8）。手元のポートは、作るときに決めた番号に合わせる
+  // AWS 認定の画面（手元のポートは、各アプリの package.json の dev の番号に合わせる）
   clf: "http://localhost:3005",
   saa: "http://localhost:3006",
+  aib: "http://localhost:3007", // AI Business Strategist（2026-12-03。docs/spec/16-aws-aib.md）
 };
 const DEV_SITES: Sites = {
   portal: `https://study-shiken-portal-dev.${DEV_WORKERS_DEV}`,
@@ -64,6 +65,7 @@ const DEV_SITES: Sites = {
   bio: `https://study-shiken-bio-dev.${DEV_WORKERS_DEV}`,
   clf: `https://study-shiken-clf-dev.${DEV_WORKERS_DEV}`,
   saa: `https://study-shiken-saa-dev.${DEV_WORKERS_DEV}`,
+  aib: `https://study-shiken-aib-dev.${DEV_WORKERS_DEV}`,
 };
 const PRODUCTION_SITES: Sites = {
   portal: "https://study-shiken.com",
@@ -73,6 +75,7 @@ const PRODUCTION_SITES: Sites = {
   bio: "https://bio.study-shiken.com",
   clf: "https://clf.study-shiken.com",
   saa: "https://saa.study-shiken.com",
+  aib: "https://aib.study-shiken.com",
 };
 
 /*
@@ -134,6 +137,7 @@ export default defineConfig(({ mode }) => {
         AIF_ORIGIN: bindings.text(sites.aif),
         CLF_ORIGIN: bindings.text(sites.clf),
         SAA_ORIGIN: bindings.text(sites.saa),
+        AIB_ORIGIN: bindings.text(sites.aib),
         /*
           X への自動の投稿（src/scheduled/sns-daily-post.ts）。切り替え（CF-10）までは今の AWS の Lambda が毎朝投稿しているので、
           ここも投稿すると同じ問題が2回投稿される。切り替えの日に、AWS の投稿を止めてから本番だけ "true" にする（dev はずっと "false"）

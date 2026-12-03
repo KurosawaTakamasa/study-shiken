@@ -1,0 +1,58 @@
+/*
+  AWS AI ビジネスストラテジスト模試（aib.study-shiken.com）を Cloudflare Workers で動かす設定（CLF・SAA の apps/clf/wrangler.jsonc と同じ形）。
+  OpenNext（@opennextjs/cloudflare）が Next.js のビルドの結果を、Worker 1つで動く形（.open-next/）に変えます。
+    main   … Worker の入口のプログラム（OpenNext が作る）
+    assets … 画像・CSS などの、そのまま配るファイル（OpenNext が .open-next/assets に集める）。
+             binding の ASSETS は、Worker の中からこの置き場所のファイルを取り出す口（OGP 画像のフォントを読むのに使う）
+    compatibility_flags の nodejs_compat … Node.js の標準の機能を Workers の中で使えるようにする指定。Next.js に必要
+    r2_buckets … "use cache" やページの作り置きの置き場所（R2）
+    services の WORKER_SELF_REFERENCE … Worker が自分自身を呼ぶための口（OpenNext のキャッシュの再検証で使う）
+    services の API … API の Worker（apps/api）を呼ぶ口（Service Binding）。画面の /api/… をここへ取り次ぐ（packages/ui/src/api/proxy.ts）
+
+  ■ 公開（2026-12-03。開発者の指示「最優先でデプロイまで」。docs/spec/16-aws-aib.md）
+    routes の custom_domain … 独自ドメイン aib.study-shiken.com をこの Worker につなぐ指定。
+      Cloudflare が DNS の記録と証明書（https の鍵）を自動で作る（study-shiken.com のゾーンが同じアカウントにあるため）。
+    r2_buckets の study-shiken-aib-cache・study-shiken-aib-cache-dev は、最初に出す前に Cloudflare で作っておく（CLF と同じ）。
+    workers_dev: false … 本番の Worker を workers.dev の仮の URL では開けないようにする
+      （同じページが2か所にあると、検索の評価が割れるため）。
+*/
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "study-shiken-aib",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // "use cache" の結果をしまう R2 の入れ物（手元では wrangler が自動で仮のものを作る）
+  "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "study-shiken-aib-cache" }],
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "study-shiken-aib" },
+    { "binding": "API", "service": "study-shiken-api" }
+  ],
+  "observability": { "enabled": true },
+  "routes": [{ "pattern": "aib.study-shiken.com", "custom_domain": true }],
+  // 本番の Worker を workers.dev の仮の URL では開けないようにしておく（上の説明）
+  "workers_dev": false,
+  /*
+    env.dev … dev（確かめ用）の Worker。npx opennextjs-cloudflare deploy --env dev で出す（package.json の deploy:dev）。
+    名前・作り置きの置き場所（R2）・API のつなぎ先を、dev のものにする（本番の Worker・R2・API には触らない）。
+    URL は https://study-shiken-aib-dev.<アカウントの workers.dev の名前>
+  */
+  "env": {
+    "dev": {
+      "name": "study-shiken-aib-dev",
+      "workers_dev": true,
+      /*
+        routes: [] … dev の Worker には、独自ドメインを1つも付けない、という明示。
+        書かないと、上の段の routes を env.dev が引き継ぎ、deploy:dev で本番のドメインが dev の Worker に付け替わる
+        （基本情報・高校生物のアプリで実際に起きた。2026-12-02）。
+      */
+      "routes": [],
+      "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "study-shiken-aib-cache-dev" }],
+      "services": [
+        { "binding": "WORKER_SELF_REFERENCE", "service": "study-shiken-aib-dev" },
+        { "binding": "API", "service": "study-shiken-api-dev" }
+      ]
+    }
+  }
+}

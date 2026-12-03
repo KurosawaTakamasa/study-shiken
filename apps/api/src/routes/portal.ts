@@ -8,7 +8,7 @@
   操作（ログインが必要。ゲストは 401）：
     POST /v1/getPortalOverview  {} … 入口のマイページの中身（apps/fe/shared/portal-overview.ts の PortalOverview）
       streak … 連続学習日数（試験をまたいで1つ。どの試験を解いても UserStats が更新される）
-      exams  … 勉強している試験ごとの状況（基本情報 → AWS AI → CLF → SAA。1問も解いていない試験は入れない）
+      exams  … 勉強している試験ごとの状況（基本情報 → AWS AI → CLF → SAA → AIB。1問も解いていない試験は入れない）
 
   ■ このファイルは「DB から読む」だけ
     集計は apps/fe/shared/portal-overview-logic.ts（純粋な関数 ＝ 同じ入力なら必ず同じ結果を返し、外の世界を変えない関数。
@@ -21,14 +21,14 @@
     本文に userId などが入っていても使いません（使うと、他人の ID を名乗って、その人の記録を読めてしまうため）。
     今の Lambda も、画面から何も受け取らずに、AppSync が入れた sub（ログインした人の ID）で読んでいました。
 
-  ■ CLF・SAA は、同じ表（CertAttempt・CertAnswerHistory）に入っているので、試験ごとに exam で絞って読む
+  ■ CLF・SAA・AIB は、同じ表（CertAttempt・CertAnswerHistory）に入っているので、試験ごとに exam で絞って読む
     絞らずに読むと、CLF の記録が SAA の1枚に数えられてしまうためです（lib/cert.ts の関数が WHERE exam = ? を付けます）。
 
   ■ 読まないもの（CLAUDE.md ルール1）
     正解・解説は一切読みません。集計には、解答の記録にある「正解したかどうか」だけで足ります。
     問題のファイル（同梱の JSON）からも、回の ID・名前・番号・分野だけを使います（allAifSetRefs・allCertSetRefs・listMockSetRefs）。
 
-  ■ リンクの先の URL（env の FE_ORIGIN・AIF_ORIGIN・CLF_ORIGIN・SAA_ORIGIN）
+  ■ リンクの先の URL（env の FE_ORIGIN・AIF_ORIGIN・CLF_ORIGIN・SAA_ORIGIN・AIB_ORIGIN）
     「次にやること」のリンクは、入口ではなく各試験のサイトを開くので、絶対 URL（https://〜 から書いた URL）で返します。
     環境ごとに開くべきサイトが違う（手元は開発サーバー、dev は dev 用のサイト）ので、cloudflare.config.ts が env で渡します。
     値が空のときは本番の URL を使います（設定し忘れても、本番の利用者が壊れたリンクを押すことがないように、本番を既定にしています）。
@@ -59,7 +59,7 @@ export const portalRoutes = new Hono<AppEnv>();
 
 /**
  * 入口のマイページの中身を返す。
- *   1. 本人の記録（基本情報・AWS AI・CLF・SAA・連続学習日数）を、同時に D1 から読む
+ *   1. 本人の記録（基本情報・AWS AI・CLF・SAA・AIB・連続学習日数）を、同時に D1 から読む
  *   2. 試験ごとの1枚分を、各試験のマイページと同じ決まりでまとめる（勉強していない試験は null → 入れない）
  *   3. 連続学習日数は、今日（日本の日付）から見た表示用の値にする（昨日までに途切れていれば 0 日）
  *
@@ -76,14 +76,15 @@ portalRoutes.post("/getPortalOverview", async (c) => {
     だれも解いていない試験があっても、解いたかどうかは記録を読むまで分からないので、ここでは全部を読みます
     （どれも「本人の行だけ」を索引で読むので、待ち時間はほとんど増えません）。
   */
-  const [feAttempts, feHistory, aifAttempts, aifHistory, clf, saa, streakState] = await Promise.all([
+  const [feAttempts, feHistory, aifAttempts, aifHistory, clf, saa, aib, streakState] = await Promise.all([
     listOwnAttempts(db, userId),
     listHistory(db, userId),
     listOwnAifAttempts(db, userId),
     listOwnAifHistory(db, userId),
-    // AWS 認定。同じ表に2つの試験の記録があるので、試験ごとに exam で絞って読む
+    // AWS 認定。同じ表に3つの試験の記録があるので、試験ごとに exam で絞って読む
     readCertRecords(db, userId, "clf"),
     readCertRecords(db, userId, "saa"),
+    readCertRecords(db, userId, "aib"),
     readStreak(db, userId),
   ]);
 
@@ -109,6 +110,7 @@ portalRoutes.post("/getPortalOverview", async (c) => {
     aifOverview({ attempts: aifAttempts, history: aifHistory, sets: allAifSetRefs(), origin: origins.aif }),
     certCard("clf", clf, origins.clf),
     certCard("saa", saa, origins.saa),
+    certCard("aib", aib, origins.aib),
   ]);
   return c.json(overview);
 });
@@ -118,7 +120,7 @@ portalRoutes.post("/getPortalOverview", async (c) => {
  *
  * @param db D1 のデータベース
  * @param userId 本人の ID（ログインの印から取り出したもの）
- * @param exam 試験の ID（"clf" か "saa"。画面から届いた値ではなく、このファイルに書いた値）
+ * @param exam 試験の ID（"clf"・"saa"・"aib"。画面から届いた値ではなく、このファイルに書いた値）
  * @returns 受験（新しい順）と解答の記録。どちらも、その試験の行だけ
  */
 async function readCertRecords(db: D1Database, userId: string, exam: ExamId) {
@@ -159,5 +161,6 @@ function originsOf(env: Bindings): Record<keyof typeof DEFAULT_ORIGINS, string> 
     aif: pick(env.AIF_ORIGIN, DEFAULT_ORIGINS.aif),
     clf: pick(env.CLF_ORIGIN, DEFAULT_ORIGINS.clf),
     saa: pick(env.SAA_ORIGIN, DEFAULT_ORIGINS.saa),
+    aib: pick(env.AIB_ORIGIN, DEFAULT_ORIGINS.aib),
   };
 }

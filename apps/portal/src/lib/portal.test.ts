@@ -20,6 +20,13 @@ describe("試験の一覧（EXAMS）", () => {
     expect(examHref(aif)).toBe("https://aif.study-shiken.com");
   });
 
+  it("AWS 認定 AI Business Strategist は公開中で、リンク先は aib.study-shiken.com（2026-12-03）", () => {
+    const aib = EXAMS.find((e) => e.id === "aib")!;
+    expect(aib.status).toBe("open");
+    expect(aib.category).toBe("cloud-ai");
+    expect(examHref(aib)).toBe("https://aib.study-shiken.com");
+  });
+
   it("準備中にすると、リンクが出なくなる（公開の切り替えは status の1か所）", () => {
     const aif = EXAMS.find((e) => e.id === "aif")!;
     expect(examHref({ ...aif, status: "preparing" })).toBeNull();
@@ -58,11 +65,12 @@ describe("分野（EXAM_CATEGORIES）と、分野ごとのまとめ（2026-11-29
     expect(groups.map((g) => g.category.id)).toEqual(["ipa", "cloud-ai", "business", "kyotsu"]);
   });
 
-  it("AWS 認定は、おすすめの順番（CLF → AIF → SAA）とカードの並びが同じで、順番の試験はすべて公開中（2026-12-03）", () => {
+  it("AWS 認定は、おすすめの順番（CLF → AIF → SAA）とカードの並びが同じで、その後ろに AI Business Strategist（2026-12-03）", () => {
     const aws = EXAM_CATEGORIES.find((c) => c.id === "cloud-ai")!;
     const steps = aws.path!.steps.map((s) => s.examId);
     expect(steps).toEqual(["clf", "aif", "saa"]);
-    expect(groupExamsByCategory().find((g) => g.category.id === "cloud-ai")!.exams.map((e) => e.id)).toEqual(steps);
+    // AIB はビジネスの立場の認定なので、技術の段階の順番には入れず、カードだけ最後に並べる（exams.ts の説明）
+    expect(groupExamsByCategory().find((g) => g.category.id === "cloud-ai")!.exams.map((e) => e.id)).toEqual([...steps, "aib"]);
     for (const id of steps) expect(examHref(EXAMS.find((e) => e.id === id)!), id).not.toBeNull();
   });
 

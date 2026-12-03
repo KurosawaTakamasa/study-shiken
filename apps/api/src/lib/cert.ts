@@ -4,11 +4,11 @@
   （Cloudflare 移行の CF-5）
   ================================================================
   今の Lambda の部品 apps/fe/amplify/functions/_lib/cert.ts・cert-attempts.ts を、API の Worker に移したものです。
-  関数はどれも、最初に「どの試験か」（ExamId："clf" | "saa"）を受け取ります。
+  関数はどれも、最初に「どの試験か」（ExamId："clf" | "saa" | "aib"）を受け取ります。
 
   ■ 問題は Worker に同梱している
-    問題（問題文・正解・解説）と回の組は、DB ではなく src/content/clf-pool.json・saa-pool.json から読みます。
-    この2つは packages/cert-core の回を組むスクリプト（npm run sets:build -w @study-shiken/cert-core -- --exam clf）が作るファイルで、
+    問題（問題文・正解・解説）と回の組は、DB ではなく src/content/clf-pool.json・saa-pool.json・aib-pool.json から読みます（AI Business Strategist の aib は 2026-12-03 に足した）。
+    これらは packages/cert-core の回を組むスクリプト（npm run sets:build -w @study-shiken/cert-core -- --exam clf）が作るファイルで、
     出してよい問題（reviewed・published）だけが入っています（CLAUDE.md のルール6）。
 
   ■ 試験の取り違えを防ぐ
@@ -31,6 +31,7 @@ import type { PublicQuestion } from "@study-shiken/cert-core/types";
 
 import clfPoolJson from "../content/clf-pool.json";
 import saaPoolJson from "../content/saa-pool.json";
+import aibPoolJson from "../content/aib-pool.json";
 import { parseJson, toBool } from "./db";
 import { ApiError } from "./errors";
 
@@ -44,13 +45,15 @@ export type CertPoolQuestion = PoolQuestion;
 const POOLS: Readonly<Record<ExamId, PoolFile>> = {
   clf: clfPoolJson as unknown as PoolFile,
   saa: saaPoolJson as unknown as PoolFile,
+  // AI Business Strategist（2026-12-03）。問題が reviewed になるまでは、回も問題も空のファイル（どの回の ID も「見つからない」になる）
+  aib: aibPoolJson as unknown as PoolFile,
 };
 
 /**
  * 画面から届いた試験の ID を確かめる。知らない値なら例外にする（その先の処理をさせない）。
  *
  * @param value 画面から届いた値
- * @returns 試験の ID（"clf" | "saa"）
+ * @returns 試験の ID（"clf" | "saa" | "aib"）
  */
 export function requireExam(value: unknown): ExamId {
   const exam = parseExamId(value);

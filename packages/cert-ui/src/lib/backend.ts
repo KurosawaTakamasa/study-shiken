@@ -1,8 +1,8 @@
 /*
   ================================================================
-  ログインした人が呼ぶ API の操作をまとめたもの（AWS 認定 CLF・SAA で共通。docs/spec/13-aws-clf-saa.md の AWS-8）
+  ログインした人が呼ぶ API の操作をまとめたもの（AWS 認定 CLF・SAA・AIB で共通。docs/spec/13-aws-clf-saa.md の AWS-8）
   ================================================================
-  API の Worker（apps/api/src/routes/cert-exam.ts）にある、AWS 認定（CLF・SAA）用の操作を呼びます。
+  API の Worker（apps/api/src/routes/cert-exam.ts）にある、AWS 認定（CLF・SAA・AIB）用の操作を呼びます。
     startCertSession  … 回を始める（問題文だけが返る）
     saveCertSession   … 途中の解答を保存する
     submitCertAttempt … 提出する（サーバーで採点・保存し、正解・解説が返る）
@@ -14,8 +14,8 @@
   ブラウザ側の部品（"use client"）からだけ使います。ゲストの出題・採点は、各アプリの src/app/actions.ts（サーバーアクション）です。
 
   ■ AWS AI（apps/aif/src/lib/aif-backend.ts）との違い：試験の ID（exam）を毎回渡す
-    CLF と SAA は、同じ表・同じ操作を使います（13-aws-clf-saa.md 4章の案2）。どちらの試験の操作かを、
-    引数の exam（"clf" | "saa"）で伝えます。API は exam を確かめ、その試験の問題・記録だけを使います
+    CLF・SAA・AIB は、同じ表・同じ操作を使います（13-aws-clf-saa.md 4章の案2）。どちらの試験の操作かを、
+    引数の exam（"clf" | "saa" | "aib"）で伝えます。API は exam を確かめ、その試験の問題・記録だけを使います
     （CLF のマイページに SAA の記録が混ざらない）。
     exam は、ここではサイトの設定（site.ts の CertSite）の値をそのまま渡します。画面で書き換えられても、
     API は自分の持つ試験の一覧と記録の exam の項目で確かめるので、別の人の記録が見えることはありません。

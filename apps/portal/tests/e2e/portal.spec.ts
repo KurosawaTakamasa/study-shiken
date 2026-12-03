@@ -22,8 +22,9 @@ test("トップ：基本情報のカードは fe.study-shiken.com へ、AWS AI �
   // 試験は分野ごとにまとまる：基本情報は情報処理技術者試験、AWS AI はクラウド・AI、情報Ⅰ・生物は共通テスト
   await expect(page.getByTestId("category-ipa").getByTestId("exam-fe")).toBeVisible();
   await expect(page.getByTestId("category-cloud-ai").getByTestId("exam-aif")).toBeVisible();
-  // AWS 認定は3つ。おすすめの順番（CLF → AIF → SAA）が出て、押すとそのカードへ移る（2026-12-03 の組み直し）
-  for (const id of ["clf", "saa"]) {
+  // AWS 認定は4つ。おすすめの順番（CLF → AIF → SAA）が出て、押すとそのカードへ移る（2026-12-03 の組み直し）。
+  // AI Business Strategist（aib）は順番には入れず、カードだけ同じ分野に並ぶ（2026-12-03）
+  for (const id of ["clf", "saa", "aib"]) {
     await expect(page.getByTestId("category-cloud-ai").getByTestId(`exam-${id}`)).toBeVisible();
   }
   const path = page.getByTestId("path-cloud-ai");
@@ -102,6 +103,7 @@ test("SEO（2026-11-29）：トップに分野・試験を比べる・特長・�
   // CLF・SAA の記事も、AWS 認定の分野の中に並ぶ（2026-12-03）
   await expect(page.locator('a[href="https://clf.study-shiken.com/articles/clf-overview"]')).toHaveCount(1);
   await expect(page.locator('a[href="https://saa.study-shiken.com/articles/saa-overview"]')).toHaveCount(1);
+  await expect(page.locator('a[href="https://aib.study-shiken.com/articles/aib-overview"]')).toHaveCount(1);
   await expect(page.locator('a[href="https://bio.study-shiken.com/articles/kiso-study-plan"]')).toHaveCount(1);
   // 構造化データ：画面の質問の数と、FAQPage の質問の数が同じ
   const types = await page.locator('script[type="application/ld+json"]').allTextContents();
