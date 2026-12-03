@@ -458,14 +458,14 @@ Amplify の自動の組み立てを止めたので、その代わりに GitHub A
 
 管理画面 → 右上の人のアイコン → **My Profile → API Tokens → Create Token → Custom token（Get started）**。
 
-| 種類 | 権限 | 何に使うか |
-| --- | --- | --- |
-| Account | **Workers Scripts：Edit** | Worker を出す（API・画面）。独自ドメインのつなぎ（`routes` の `custom_domain`）も、この権限で動く（API の公式の説明） |
-| Account | **D1：Edit** | `cf d1 migrations apply`（表の変更） |
-| Account | **Workers R2 Storage：Edit** | OpenNext が作り置きのページを R2 に入れる |
-| Account | **Account Settings：Read** | cf・wrangler がアカウントの情報を読む |
-| Zone | **Workers Routes：Edit** | wrangler が出すときに、ゾーンの Worker のルートを読み書きする |
-| Zone | **Zone：Read** | `study-shiken.com` のゾーンの ID を名前から引く |
+| 種類      | 権限                          | 何に使うか                                                                          |
+| ------- | --------------------------- | ------------------------------------------------------------------------------ |
+| Account | **Workers Scripts：Edit**    | Worker を出す（API・画面）。独自ドメインのつなぎ（`routes` の `custom_domain`）も、この権限で動く（API の公式の説明） |
+| Account | **D1：Edit**                 | `cf d1 migrations apply`（表の変更）                                                 |
+| Account | **Workers R2 Storage：Edit** | OpenNext が作り置きのページを R2 に入れる                                                    |
+| Account | **Account Settings：Read**   | cf・wrangler がアカウントの情報を読む                                                       |
+| Zone    | **Workers Routes：Edit**     | wrangler が出すときに、ゾーンの Worker のルートを読み書きする                                        |
+| Zone    | **Zone：Read**               | `study-shiken.com` のゾーンの ID を名前から引く                                            |
 
 - **Account Resources**：Include → このサイトのアカウントだけ。**Zone Resources**：Include → Specific zone → `study-shiken.com` だけ。
 - 「Edit Cloudflare Workers」のひな形（Workers Scripts・KV・R2・Tail・Workers Routes）から始めてもよいが、そのときは KV と Tail を外し、D1：Edit と Zone：Read を足す。
@@ -505,6 +505,12 @@ GitHub のリポジトリ → **Settings → Secrets and variables → Actions**
 3. cloudflare を **main** に取り込んで push → （承認を付けたなら承認して）本番に出ることを確かめる。
 4. GitHub の **Settings → Branches** で、main に「テストが通らないと取り込めない」（Require status checks to pass）を付けると、壊れたものが main に入りにくくなる（任意。非公開のリポジトリでは Pro 以上が要る）。
 5. 手元からの `npx cf deploy`・`opennextjs-cloudflare deploy` も今までどおり使える（CI と同時に出すと順番が前後するので、CI に任せたあとは手元から出さない）。
+
+### 取り込みの記録（2026-12-03）
+
+- 開発者が Secrets・Variables を入れた。初めは API トークンの権限が足りず、D1 の表の変更で `[7403]` で止まった → 開発者が (1) の表のとおりに直して通った。
+- 基本情報の `next build` が、`tests/integration/`（AWS の古い結合テスト。Git に入れない `amplify_outputs.json` を読む）の型チェックで止まった → `apps/fe/tsconfig.json` の `exclude` に足した（2500329）。
+- dev：run 47043811345 で成功。main：開発者の了承を得て cloudflare を早送りで取り込み、run 47045045226 で本番の API と画面5つを出した。本番の URL はすべて開く（www は study-shiken.com への 308）。
 
 ### 手元で確かめたこと（2026-12-02）
 
