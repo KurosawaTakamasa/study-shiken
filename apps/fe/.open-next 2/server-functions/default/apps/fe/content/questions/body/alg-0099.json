@@ -1,0 +1,57 @@
+{
+  "id": "alg-0099",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "stack-queue",
+  "difficulty": 2,
+  "theme": "窓口の待ち時間の計算",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "窓口が一つの受付で，客は到着した順に1人ずつ対応を受ける。前の客の対応が終わっていなければ，終わるまで待つ。整数型の配列 arrive と service には，到着した順に，客の到着時刻（分）と対応に掛かる時間（分）を格納している。関数 totalWait は，全ての客の待ち時間の合計を返す。関数 max は二つの引数のうち大きい方を，関数 min は小さい方を返す。"
+    },
+    {
+      "t": "p",
+      "text": "arrive ＝ {0, 2, 3, 9, 10}，service ＝ {4, 3, 2, 1, 5} のとき，戻り値は {{b}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: totalWait(整数型の配列: arrive, 整数型の配列: service)\n  整数型: finish ← 0   // 直前の客の対応が終わる時刻\n  整数型: wait ← 0\n  整数型: i, start\n  for (i を 1 から arriveの要素数 まで 1 ずつ増やす)\n    start ← {{a}}\n    wait ← wait + (start − arrive[i])\n    finish ← start + service[i]\n  endfor\n  return wait"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "arrive[i] + finish",
+          "6"
+        ],
+        [
+          "max(arrive[i], finish)",
+          "6"
+        ],
+        [
+          "max(arrive[i], finish)",
+          "8"
+        ],
+        [
+          "min(arrive[i], finish)",
+          "0"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

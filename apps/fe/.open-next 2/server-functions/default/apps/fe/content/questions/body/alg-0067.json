@@ -1,0 +1,57 @@
+{
+  "id": "alg-0067",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "search",
+  "difficulty": 2,
+  "theme": "二分探索による挿入位置の探索",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 lowerBound は，昇順に整列された整数型の配列 data と整数 x を受け取り，data[i] ≧ x を満たす最小の要素番号 i を返す。そのような要素がない場合は，dataの要素数 + 1 を返す。例えば，data が {2, 4, 4, 7} のとき，x が 4 なら 2 を，x が 5 なら 4 を，x が 9 なら 5 を返す。"
+    },
+    {
+      "t": "p",
+      "text": "変数 lo と hi は，答えが lo 以上 hi 以下の範囲にあることを表す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: lowerBound(整数型の配列: data, 整数型: x)\n  整数型: lo ← 1\n  整数型: hi ← dataの要素数 + 1\n  整数型: mid\n  while (lo < hi)\n    mid ← (lo + hi) ÷ 2 の商\n    if (data[mid] < x)\n      lo ← {{a}}\n    else\n      hi ← {{b}}\n    endif\n  endwhile\n  return lo"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "mid",
+          "mid"
+        ],
+        [
+          "mid",
+          "mid − 1"
+        ],
+        [
+          "mid + 1",
+          "mid"
+        ],
+        [
+          "mid + 1",
+          "mid − 1"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

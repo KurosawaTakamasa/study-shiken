@@ -626,8 +626,14 @@ function SummaryView({
   onBack: () => void;
 }) {
   const summary = summarizeSingle(records);
-  // 表の見出しのセル（th）と中身のセル（td）に共通の余白
-  const cell = "border-b border-line px-2 py-2 text-left sm:px-3";
+  // 表の見出しのセル（th）と中身のセル（td）に共通の余白。左寄せは「分野」の列（文の列）だけ
+  const cell = "border-b border-line px-2 py-2 text-left align-middle sm:px-3";
+  /*
+    番号・難易度・結果（◯×）・正解・あなたの答え（「ア」など）は、中身が短い列。左に寄せると、広い表の中で
+    記号がマスの左にぽつんと寄って見えるので、左右も上下も中央にそろえる
+    （どのサイトの表とも同じ考え。packages/ui/src/table-layout.ts。2026-12-03）
+  */
+  const center = "border-b border-line px-2 py-2 text-center align-middle sm:px-3";
 
   return (
     <section aria-labelledby="single-summary-heading" data-testid="single-summary">
@@ -693,29 +699,29 @@ function SummaryView({
               <caption className="sr-only">この回で解いた問題（解いた順）</caption>
               <thead className="bg-[#f3f6fb] text-navy">
                 <tr>
-                  <th scope="col" className={cell}>番号</th>
+                  <th scope="col" className={center}>番号</th>
                   <th scope="col" className={cell}>分野</th>
-                  <th scope="col" className={cell}>難易度</th>
-                  <th scope="col" className={cell}>結果</th>
-                  <th scope="col" className={cell}>正解</th>
-                  <th scope="col" className={cell}>あなたの答え</th>
+                  <th scope="col" className={center}>難易度</th>
+                  <th scope="col" className={center}>結果</th>
+                  <th scope="col" className={center}>正解</th>
+                  <th scope="col" className={center}>あなたの答え</th>
                 </tr>
               </thead>
               <tbody>
                 {records.map((r, i) => (
                   <tr key={`${r.questionId}-${i}`} data-testid="single-summary-row">
-                    <td className={cell}>{i + 1}</td>
+                    <td className={center}>{i + 1}</td>
                     {/* 分野と細かい分野は2行に分けて、表の横幅をおさえる */}
                     <td className={`${cell} whitespace-normal`}>
                       <span className="block">{CATEGORY_LABELS[r.category]}</span>
                       <span className="block text-sub">{SUB_CATEGORY_LABELS[r.subCategory]}</span>
                     </td>
-                    <td className={cell}>{DIFFICULTY_LABELS[r.difficulty]}</td>
-                    <td className={cell}>
+                    <td className={center}>{DIFFICULTY_LABELS[r.difficulty]}</td>
+                    <td className={center}>
                       <ResultMark correct={r.correct} />
                     </td>
-                    <td className={`${cell} font-bold`}>{r.answer}</td>
-                    <td className={cell}>{r.chosen}</td>
+                    <td className={`${center} font-bold`}>{r.answer}</td>
+                    <td className={center}>{r.chosen}</td>
                   </tr>
                 ))}
               </tbody>

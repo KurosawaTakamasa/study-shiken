@@ -235,7 +235,8 @@ function SetGuide({ mode }: { mode: ExamMode }) {
           <tbody>
             {GUIDE_ROWS.map((row) => (
               <tr key={row.label} className="border-b border-line align-top">
-                <th scope="row" className="py-1.5 pr-3 text-left font-normal text-sub">
+                {/* 行の名前（「標準の試験時間」など）は、言葉の途中で折れないように折り返さない（2026-12-03） */}
+                <th scope="row" className="py-1.5 pr-3 text-left font-normal whitespace-nowrap text-sub">
                   {row.label}
                 </th>
                 {shapes.map((s) => (

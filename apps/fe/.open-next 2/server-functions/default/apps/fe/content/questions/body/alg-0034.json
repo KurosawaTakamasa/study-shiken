@@ -1,0 +1,39 @@
+{
+  "id": "alg-0034",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "basic",
+  "difficulty": 1,
+  "theme": "関数呼出しのトレース",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "次のプログラムにおいて，手続 main を呼び出すと，{{}} が出力される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○main()\n  整数型: x ← 2\n  x ← f(x)\n  x ← g(x)\n  x ← f(x)\n  x の値を出力する\n\n○整数型: f(整数型: a)\n  return a × 2 + 1\n\n○整数型: g(整数型: a)\n  return f(a) − 3"
+    },
+    {
+      "t": "grid",
+      "items": [
+        "5",
+        "8",
+        "11",
+        "17",
+        "35"
+      ],
+      "cols": 5
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "alg-0002",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "search",
+  "difficulty": 1,
+  "theme": "二分探索のトレース",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 search は，昇順に整列された整数型の配列 data から値 target を二分探索で探し，見つかるまでに data の要素と target を比較した回数を返す。見つからない場合は −1 を返す。"
+    },
+    {
+      "t": "p",
+      "text": "関数 search を search({3, 8, 12, 17, 25, 31, 40, 46, 52}, 31) として呼び出す。このとき，戻り値は {{}} となる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: search(整数型の配列: data, 整数型: target)\n  整数型: low ← 1\n  整数型: high ← dataの要素数\n  整数型: mid\n  整数型: count ← 0\n  while (low ≦ high)\n    mid ← (low + high) ÷ 2 の商\n    count ← count + 1\n    if (data[mid] が target と等しい)\n      return count\n    elseif (data[mid] < target)\n      low ← mid + 1\n    else\n      high ← mid − 1\n    endif\n  endwhile\n  return −1"
+    },
+    {
+      "t": "grid",
+      "items": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "cols": 5
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

@@ -1,0 +1,69 @@
+{
+  "id": "alg-0157",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "stack-queue",
+  "difficulty": 3,
+  "theme": "両端キューを使った区間の最大値（スライディングウィンドウ）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "手続 windowMax は，整数型の配列 data の連続する k 個の要素から成る区間を，先頭から一つずつずらしながら，各区間の要素の最大値を順に出力する。k は1以上 data の要素数以下とする。"
+    },
+    {
+      "t": "p",
+      "text": "windowMax は，区間の最大値の候補になる要素番号を，両端キュー（先頭と末尾のどちらからでも要素を取り除けるキュー）に保持する。両端キューは配列 dq の dq[head] から dq[tail] までで表し，tail が head より小さいときは空である。両端キューの中の要素番号は先頭から小さい順に並び，それらが指す data の値は先頭から大きい順に並ぶように保つ。そのため，先頭の要素番号が指す値が，区間の最大値になる。"
+    },
+    {
+      "t": "note",
+      "text": "注　and は，左側の条件が偽のときは，右側の条件を評価しない。"
+    },
+    {
+      "t": "p",
+      "text": "windowMax({4, 2, 12, 3, 8, 5, 1, 7}, 3) を呼び出すと，{{b}} の順に値が出力される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○windowMax(整数型の配列: data, 整数型: k)\n  整数型: n ← dataの要素数\n  整数型の配列: dq ← {n個の 0}\n  整数型: head ← 1\n  整数型: tail ← 0\n  整数型: i\n  for (i を 1 から n まで 1 ずつ増やす)\n    while ((tail ≧ head) and (data[dq[tail]] ≦ data[i]))\n      tail ← tail − 1   // 末尾から取り除く\n    endwhile\n    tail ← tail + 1\n    dq[tail] ← i\n    if ({{a}})\n      head ← head + 1   // 先頭から取り除く\n    endif\n    if (i ≧ k)\n      data[dq[head]] の値を出力する\n    endif\n  endfor"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "dq[head] < i − k",
+          "12，12，12，8，8，7"
+        ],
+        [
+          "dq[head] ≦ i − k + 1",
+          "12，12，8，8，5，7"
+        ],
+        [
+          "dq[head] ≦ i − k",
+          "12，12，12，8，8，8"
+        ],
+        [
+          "dq[head] ≦ i − k",
+          "12，12，12，8，8，7"
+        ],
+        [
+          "dq[head] < i − k",
+          "12，12，12，12，8，8"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

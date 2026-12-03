@@ -7,6 +7,8 @@
   学校用アプリ（2026_ymg_fe/index.html の blockHtml 関数）と同じ表示になるように作っています。
 */
 
+import { analyzeTable } from "@study-shiken/ui/table-layout";
+
 import { CHOICES, type Block, type ExplBlock, type TableBlock } from "@/types/question";
 
 import { InlineText } from "./InlineText";
@@ -205,8 +207,26 @@ function boxLineClass(line: string): string | undefined {
 /**
  * 表を表示する（問題文の表と、表の形の解答群で共通）。
  * 横に入りきらない表は、表だけを横にスクロールできるようにする（スマホ幅のため）。
+ *
+ * 列の並べ方（2026-12-03）：
+ *   問題のデータで中央揃えと決めた列（center）に加えて、どのサイトの表とも同じ共通のルール
+ *   （packages/ui/src/table-layout.ts）で「短い列」と分かった列（「ア」「〇」「12」など）も、中央揃え・折り返さない形にする。
+ *   これがないと、短い列にも文章の列と同じ最低限の幅（8em）が付き、「ア」がマスの左にぽつんと寄ってしまうため。
+ *   「名前の列」（12字以下の短い言葉だけの列）は、左寄せのまま折り返さない（言葉の途中で折れないように）。
+ *
+ * @param props.head 見出し
+ * @param props.rows 行
+ * @param props.center 中央揃えにする列の番号（問題のデータで決めたもの。省略できる）
  */
 function Table({ head, rows, center = [] }: Pick<TableBlock, "head" | "rows" | "center">) {
+  const layout = analyzeTable(head, rows);
+  /** 列 c のマスに付ける CSS のクラス（中央揃え・折り返さない・なし のどれか） */
+  const cellClass = (c: number) =>
+    center.includes(c) || layout.kinds[c] === "short"
+      ? styles.center
+      : layout.kinds[c] === "label"
+        ? styles.nowrap
+        : undefined;
   return (
     // 表が入りきらないときに横にスクロールする枠。キーボードでも選べるようにする（理由は、上の code の説明と同じ）
     <div className={styles.scroll} tabIndex={0} role="group" aria-label="表">
@@ -224,7 +244,7 @@ function Table({ head, rows, center = [] }: Pick<TableBlock, "head" | "rows" | "
           {rows.map((row, r) => (
             <tr key={r}>
               {row.map((cell, c) => (
-                <td key={c} className={center.includes(c) ? styles.center : undefined}>
+                <td key={c} className={cellClass(c)}>
                   <InlineText text={cell} />
                 </td>
               ))}

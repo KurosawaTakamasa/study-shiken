@@ -1,0 +1,91 @@
+{
+  "id": "alg-0114",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "list",
+  "difficulty": 3,
+  "theme": "項のリストで表した多項式の加算",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "整数係数の x の多項式を，係数が 0 でない項だけを次数の大きい順につないだ単方向リストで表す。同じ次数の項は1個しかない。係数が全て 0 の多項式は，空のリストで表す。クラス Term はリストの要素（項）を表し，表のメンバ変数をもつ。Term(c, e) は，coef が c，exp が e で，next が未定義の要素を生成する。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "メンバ変数",
+        "型",
+        "説明"
+      ],
+      "rows": [
+        [
+          "coef",
+          "整数型",
+          "係数"
+        ],
+        [
+          "exp",
+          "整数型",
+          "次数（0以上）"
+        ],
+        [
+          "next",
+          "Term",
+          "次の項の参照。次の項がないときは未定義"
+        ]
+      ],
+      "caption": "表　クラス Term のメンバ変数"
+    },
+    {
+      "t": "p",
+      "text": "関数 addPoly は，多項式 P と Q を表すリストの先頭の要素の参照 p と q を受け取り，P ＋ Q を表すリストを新たに作って，その先頭の要素の参照を返す。P や Q が空のリストのときは，p や q は未定義である。P と Q のリストは変更しない。"
+    },
+    {
+      "t": "p",
+      "text": "例えば，P ＝ 3x⁴ ＋ 2x² − 5，Q ＝ −3x⁴ ＋ x³ − 6x² ＋ 4x ＋ 1 のとき，addPoly は x³ − 4x² ＋ 4x − 4 を表すリストを返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○Term: addPoly(Term: p, Term: q)\n  Term: dummy ← Term(0, 0)\n  Term: t ← dummy\n  整数型: c\n  while ((p が 未定義でない) and (q が 未定義でない))\n    if (p.exp > q.exp)\n      t.next ← Term(p.coef, p.exp)\n      t ← t.next\n      p ← p.next\n    elseif ({{a}})\n      t.next ← Term(q.coef, q.exp)\n      t ← t.next\n      q ← q.next\n    else\n      c ← p.coef + q.coef\n      if ({{b}})\n        t.next ← Term(c, p.exp)\n        t ← t.next\n      endif\n      p ← p.next\n      q ← q.next\n    endif\n  endwhile\n  while (p が 未定義でない)\n    t.next ← Term(p.coef, p.exp)\n    t ← t.next\n    p ← p.next\n  endwhile\n  while (q が 未定義でない)\n    t.next ← Term(q.coef, q.exp)\n    t ← t.next\n    q ← q.next\n  endwhile\n  return dummy.next"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "p.exp < q.exp",
+          "c > 0"
+        ],
+        [
+          "p.exp ≦ q.exp",
+          "c ≠ 0"
+        ],
+        [
+          "p.exp < q.exp",
+          "c ＝ 0"
+        ],
+        [
+          "p.exp < q.exp",
+          "c ≠ 0"
+        ],
+        [
+          "p.exp > q.exp",
+          "c ≠ 0"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

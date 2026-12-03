@@ -1,0 +1,69 @@
+{
+  "id": "alg-0155",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "stack-queue",
+  "difficulty": 2,
+  "theme": "スタックを使ったスパン（さかのぼって連続する日数）の計算",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "ある商品の毎日の価格が，整数型の配列 price に日付の順に格納されている。i 日目のスパンとは，i 日目から1日ずつさかのぼったとき，価格が price[i] 以下である日が続く日数（i 日目を含む）をいう。例えば，価格が順に 10，9，10 のとき，3日目のスパンは 3 である。"
+    },
+    {
+      "t": "p",
+      "text": "関数 span は，各日のスパンを格納した配列を返す。配列 st はスタックとして使い，日の番号を積む。st[stの要素数] はスタックの一番上の値である。"
+    },
+    {
+      "t": "note",
+      "text": "注　and は，左側の条件が偽のときは，右側の条件を評価しない。"
+    },
+    {
+      "t": "p",
+      "text": "span({30, 25, 28, 28, 32, 27, 29}) の戻り値は {{b}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型の配列: span(整数型の配列: price)\n  整数型: n ← priceの要素数\n  整数型の配列: result ← {n個の 0}\n  整数型の配列: st ← {}   // 要素数0の配列\n  整数型: i\n  for (i を 1 から n まで 1 ずつ増やす)\n    while ((stの要素数 > 0) and ({{a}}))\n      stの末尾の要素を削除する\n    endwhile\n    if (stの要素数 が 0 と等しい)\n      result[i] ← i\n    else\n      result[i] ← i − st[stの要素数]\n    endif\n    stの末尾 に i を追加する\n  endfor\n  return result"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "price[st[stの要素数]] < price[i]",
+          "{1, 1, 2, 1, 5, 1, 2}"
+        ],
+        [
+          "price[st[stの要素数]] < price[i]",
+          "{1, 1, 2, 3, 5, 1, 2}"
+        ],
+        [
+          "price[st[stの要素数]] ≦ price[i]",
+          "{1, 1, 2, 3, 5, 1, 2}"
+        ],
+        [
+          "price[st[stの要素数]] ≦ price[i]",
+          "{1, 1, 2, 1, 5, 1, 2}"
+        ],
+        [
+          "price[st[stの要素数]] ≦ price[i]",
+          "{1, 2, 3, 4, 5, 2, 3}"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

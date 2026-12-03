@@ -1,0 +1,60 @@
+{
+  "id": "alg-0070",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "tree-graph",
+  "difficulty": 2,
+  "theme": "幅優先探索による最短距離",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "8個の駅と，駅の間を結ぶ9本の路線がある。路線は 1-2，1-4，2-3，3-6，4-5，5-6，5-7，6-8，7-8 であり，どの路線も1区間とする。整数型配列の配列 graph の要素 graph[v] には，駅 v と路線で結ばれている駅の番号を昇順に格納している。"
+    },
+    {
+      "t": "p",
+      "text": "関数 distances は，駅1から各駅までの最小の区間数を配列 dist に求めて返す。dist の値が −1 の駅は，まだ訪れていないことを表す。関数 distances を呼び出したとき，戻り値の dist[8] の値は {{b}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型配列の配列: graph ← {{2, 4}, {1, 3}, {2, 6}, {1, 5}, {4, 6, 7}, {3, 5, 8}, {5, 8}, {6, 7}}\n\n○整数型の配列: distances()\n  整数型の配列: dist ← {8個の −1}\n  整数型の配列: queue ← {1}\n  整数型: v, w, k\n  dist[1] ← 0\n  while (queueの要素数 > 0)\n    v ← queue[1]\n    queueの先頭の要素を削除する\n    for (k を 1 から graph[v]の要素数 まで 1 ずつ増やす)\n      w ← graph[v][k]\n      if (dist[w] が −1 と等しい)\n        dist[w] ← {{a}}\n        queueの末尾 に w を追加する\n      endif\n    endfor\n  endwhile\n  return dist"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "dist[v] + 1",
+          "4"
+        ],
+        [
+          "dist[v] + 1",
+          "5"
+        ],
+        [
+          "dist[w] + 1",
+          "4"
+        ],
+        [
+          "v + 1",
+          "4"
+        ]
+      ],
+      "center": [
+        1
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "alg-0119",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 2,
+  "theme": "間隔を空けた挿入ソート（シェルソートの1回分）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 gapSort は，大域の整数型の配列 data について，要素番号が h ずつ離れた要素どうし（例えば h が 3 のときは，要素番号 1，4，7，… の要素どうし）を一つのグループとみなし，それぞれのグループの中で，挿入ソートの考え方によって値を昇順に並べる。これは，シェルソートと呼ばれる整列方法の1回分の処理である。関数 gapSort は，処理の中で要素を h だけ後ろにずらした回数を返す。"
+    },
+    {
+      "t": "p",
+      "text": "data が {6, 9, 2, 8, 4, 1, 5, 3} のとき，gapSort(3) を呼び出すと，処理後の data は {{a}} となり，戻り値は {{b}} となる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型の配列: data\n\n○整数型: gapSort(整数型: h)\n  整数型: i, j, key\n  整数型: moved ← 0\n  for (i を h + 1 から dataの要素数 まで 1 ずつ増やす)\n    key ← data[i]\n    j ← i − h\n    while (j ≧ 1)\n      if (data[j] ≦ key)\n        繰返し処理を終了する\n      endif\n      data[j + h] ← data[j]\n      moved ← moved + 1\n      j ← j − h\n    endwhile\n    data[j + h] ← key\n  endfor\n  return moved"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "{2, 6, 9, 1, 4, 8, 3, 5}",
+          "6"
+        ],
+        [
+          "{5, 3, 1, 6, 4, 2, 8, 9}",
+          "4"
+        ],
+        [
+          "{5, 3, 1, 6, 4, 2, 8, 9}",
+          "6"
+        ],
+        [
+          "{1, 2, 3, 4, 5, 6, 8, 9}",
+          "19"
+        ]
+      ],
+      "center": [
+        1
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

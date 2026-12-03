@@ -1,0 +1,86 @@
+{
+  "id": "alg-0205",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 2,
+  "theme": "選択ソートで同じキーの記録の順序が入れ替わる（安定でない整列）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "手続 sortByScore は，生徒5人の成績の記録を，得点の昇順に整列する。k 番目の記録の名前は大域変数の文字列型の配列 name の k 番目の要素に，得点は大域変数の整数型の配列 score の k 番目の要素に格納されている。整列には，まだ整列していない範囲から得点が最小の記録を探し，その記録と，その範囲の先頭の記録とを入れ替えることを繰り返す方法（選択ソート）を用いる。"
+    },
+    {
+      "t": "p",
+      "text": "整列する前の記録を，表に示す。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "要素番号",
+        "name",
+        "score"
+      ],
+      "rows": [
+        [
+          "1",
+          "A",
+          "70"
+        ],
+        [
+          "2",
+          "B",
+          "80"
+        ],
+        [
+          "3",
+          "C",
+          "70"
+        ],
+        [
+          "4",
+          "D",
+          "60"
+        ],
+        [
+          "5",
+          "E",
+          "70"
+        ]
+      ],
+      "center": [
+        0,
+        1,
+        2
+      ],
+      "caption": "表　整列する前の記録"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 文字列型の配列: name ← {\"A\", \"B\", \"C\", \"D\", \"E\"}\n大域: 整数型の配列: score ← {70, 80, 70, 60, 70}\n\n○sortByScore()\n  整数型: n ← scoreの要素数\n  整数型: i, j, m, t\n  文字列型: s\n  for (i を 1 から n − 1 まで 1 ずつ増やす)\n    m ← i\n    for (j を i + 1 から n まで 1 ずつ増やす)\n      if (score[j] < score[m])\n        m ← j\n      endif\n    endfor\n    s ← name[i]\n    name[i] ← name[m]\n    name[m] ← s\n    t ← score[i]\n    score[i] ← score[m]\n    score[m] ← t\n  endfor"
+    },
+    {
+      "t": "p",
+      "text": "手続 sortByScore を呼び出した後，配列 name の要素を要素番号の順に並べると {{}} となる。"
+    },
+    {
+      "t": "list",
+      "items": [
+        "D，A，C，E，B",
+        "D，E，A，C，B",
+        "D，E，C，A，B",
+        "D，C，A，E，B"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

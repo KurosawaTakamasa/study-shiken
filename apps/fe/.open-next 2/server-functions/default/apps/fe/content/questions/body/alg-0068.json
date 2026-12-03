@@ -1,0 +1,61 @@
+{
+  "id": "alg-0068",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 2,
+  "theme": "文字列の照合（力まかせ法）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "関数 search は，文字列 t の中で文字列 p が最初に現れる位置を，t の先頭から1文字ずつずらしながら照合して求める。見つかった場合は p の先頭文字に対応する t の文字の位置を，見つからない場合は 0 を返す。大域変数 cnt は，文字どうしを比較した回数を数える。"
+    },
+    {
+      "t": "p",
+      "text": "cnt が 0 のときに，関数 search を search(\"ABABABC\", \"ABC\") として呼び出すと，戻り値は {{a}} であり，呼出し後の cnt は {{b}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型: cnt ← 0\n\n○整数型: search(文字列型: t, 文字列型: p)\n  整数型: n ← tの文字数\n  整数型: m ← pの文字数\n  整数型: i, j\n  for (i を 1 から n − m + 1 まで 1 ずつ増やす)\n    j ← 1\n    while (j ≦ m)\n      cnt ← cnt + 1\n      if (t の (i + j − 1) 文字目の文字 が p の j 文字目の文字 と等しくない)\n        繰返し処理を終了する\n      endif\n      j ← j + 1\n    endwhile\n    if (j > m)\n      return i\n    endif\n  endfor\n  return 0"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "4",
+          "11"
+        ],
+        [
+          "5",
+          "9"
+        ],
+        [
+          "5",
+          "11"
+        ],
+        [
+          "5",
+          "21"
+        ]
+      ],
+      "center": [
+        0,
+        1
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

@@ -1,0 +1,90 @@
+{
+  "id": "alg-0215",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "list",
+  "difficulty": 3,
+  "theme": "値の順に並んだ環状の単方向リストへの挿入（最大の値と最小の値のつなぎ目の扱い）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "クラス ListElement は単方向リストの要素を表し，表のメンバ変数をもつ。ListElement(x) は，val が x で next が未定義の要素を生成する。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "メンバ変数",
+        "型",
+        "説明"
+      ],
+      "rows": [
+        [
+          "val",
+          "整数型",
+          "要素の値"
+        ],
+        [
+          "next",
+          "ListElement",
+          "次の要素の参照"
+        ]
+      ],
+      "caption": "表　クラス ListElement のメンバ変数"
+    },
+    {
+      "t": "p",
+      "text": "要素が1個以上の環状の単方向リストがある。このリストでは，最小の値の要素から next をたどると値が昇順（等しい値があってもよい）に並び，最大の値の要素の next は最小の値の要素を参照している。要素が1個だけのときは，その要素の next はその要素自身を参照している。"
+    },
+    {
+      "t": "p",
+      "text": "手続 insert は，このリストのいずれかの要素の参照 start と整数 x を受け取り，値が x の要素を，リストが上の性質を保つ位置に挿入する。挿入する位置は，値が x の要素を p が参照する要素の次に入れる位置として探す。全ての要素の値が等しいなど，どの位置に入れても性質が保たれるときは，どの位置に入れてもよい。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○insert(ListElement: start, 整数型: x)\n  ListElement: p ← start\n  ListElement: e ← ListElement(x)\n  論理型: found ← false\n  do\n    if ((p.val ≦ x) and (x ≦ p.next.val))\n      found ← true\n    elseif ({{a}})\n      found ← true\n    else\n      p ← p.next\n    endif\n  while ((found が false と等しい) and (p が start と等しくない))\n  e.next ← p.next\n  p.next ← e"
+    },
+    {
+      "t": "p",
+      "text": "値が 5 → 8 → 12 → 15 → 2 の順につながり，値が 2 の要素の next が値が 5 の要素を参照しているリストについて，値が 8 の要素の参照を start として insert(start, 1) を呼び出す。呼出しの後に，値が 5 の要素から next を5回たどり，通った6個の要素の値を順に並べると {{b}} となる。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "(p.val > p.next.val) and (x ≧ p.val)",
+          "5 → 8 → 1 → 12 → 15 → 2"
+        ],
+        [
+          "(x ≧ p.val) or (x ≦ p.next.val)",
+          "5 → 8 → 1 → 12 → 15 → 2"
+        ],
+        [
+          "(p.val > p.next.val) and ((x ≧ p.val) or (x ≦ p.next.val))",
+          "5 → 8 → 12 → 15 → 2 → 1"
+        ],
+        [
+          "(p.val > p.next.val) and ((x ≧ p.val) or (x ≦ p.next.val))",
+          "5 → 8 → 12 → 15 → 1 → 2"
+        ],
+        [
+          "(p.val > p.next.val) and ((x ≧ p.val) or (x ≦ p.next.val))",
+          "5 → 8 → 12 → 15 → 1 → 1"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "alg-0045",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 1,
+  "theme": "平均値以上の要素の個数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 countAtLeastAvg は，0以上の整数だけから成る，要素数1以上の整数型の配列 data を受け取り，要素の平均値（要素の合計を要素数で割った商。小数点以下は切り捨てる）を求めてから，その平均値以上の要素の個数を返す。"
+    },
+    {
+      "t": "p",
+      "text": "関数 countAtLeastAvg を countAtLeastAvg({4, 9, 5, 6, 2}) として呼び出すと，戻り値は {{}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: countAtLeastAvg(整数型の配列: data)\n  整数型: s ← 0\n  整数型: cnt ← 0\n  整数型: avg, i\n  for (i を 1 から dataの要素数 まで 1 ずつ増やす)\n    s ← s + data[i]\n  endfor\n  avg ← s ÷ dataの要素数 の商\n  for (i を 1 から dataの要素数 まで 1 ずつ増やす)\n    if (data[i] ≧ avg)\n      cnt ← cnt + 1\n    endif\n  endfor\n  return cnt"
+    },
+    {
+      "t": "grid",
+      "items": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "cols": 4
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

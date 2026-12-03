@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fexam\u002F[sessionId]","\u002Fq\u002F[questionId]","\u002Fresult\u002F[attemptId]","\u002Fsets\u002F[setId]","\u002Fshare\u002F[shareId]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

@@ -1,0 +1,61 @@
+{
+  "id": "alg-0025",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 2,
+  "theme": "二つの整列済み配列の併合（マージ）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 merge は，それぞれ昇順に整列された整数型の配列 x と y を受け取り，x と y の全ての要素を昇順に並べた配列を返す。x の要素と y の要素の値が等しいときは，x の要素を先に追加する。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型の配列: merge(整数型の配列: x, 整数型の配列: y)\n  整数型の配列: c ← {}   // 要素数0の配列\n  整数型: i ← 1\n  整数型: j ← 1\n  while ((i ≦ xの要素数) and (j ≦ yの要素数))\n    if ({{a}})\n      cの末尾 に x[i] を追加する\n      i ← i + 1\n    else\n      cの末尾 に y[j] を追加する\n      j ← j + 1\n    endif\n  endwhile\n  while (i ≦ xの要素数)\n    cの末尾 に x[i] を追加する\n    i ← i + 1\n  endwhile\n  while (j ≦ yの要素数)\n    cの末尾 に y[j] を追加する\n    j ← j + 1\n  endwhile\n  return c"
+    },
+    {
+      "t": "p",
+      "text": "関数 merge を merge({2, 5, 8}, {1, 5, 6, 9}) として呼び出すと，最初の while の繰返しは {{b}} 回実行される。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "x[i] ＜ y[j]",
+          "6"
+        ],
+        [
+          "x[i] ≦ y[j]",
+          "6"
+        ],
+        [
+          "x[i] ≦ y[j]",
+          "7"
+        ],
+        [
+          "x[i] ≧ y[j]",
+          "3"
+        ]
+      ],
+      "center": [
+        0,
+        1
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

@@ -27,6 +27,8 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense, type ReactNode } from "react";
 
+import { analyzeTable, bodyCellClass, headCellClass, nodeText } from "@study-shiken/ui/table-layout";
+
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { LinkButton } from "@/components/ui/Button";
@@ -290,8 +292,15 @@ export function Bullets({ items }: { items: ReactNode[] }) {
  * @param props.caption 表の題（何の表かを、読み上げソフトにも伝える）
  * @param props.head 見出しの行
  * @param props.rows 中身の行（各行の1つ目は、行の見出しとして扱う）
+ *
+ * 列の並べ方は、どのサイトの表とも同じ共通のルール（packages/ui/src/table-layout.ts。2026-12-03）で決めます。
+ * 「100分」のような短い列は折り返さず・中央に、「試験時間」のような行の名前の列は折り返さず・左寄せにして、
+ * 短い言葉が途中で折れたり、短い値がマスの左に寄ったりしないようにします。
  */
 export function ArticleTable({ caption, head, rows }: { caption: string; head: string[]; rows: ReactNode[][] }) {
+  // マスには <Link> なども入るので、字数を数えるために、まず文字だけを取り出す（nodeText）
+  const textRows = rows.map((row) => row.map(nodeText));
+  const layout = analyzeTable(head, textRows);
   return (
     // tabIndex={0} ＝ キーボードでもこの枠を選べるようにする（選んでから矢印キーで横にスクロールできる）
     <div className="overflow-x-auto" tabIndex={0} role="group" aria-label={caption}>
@@ -299,9 +308,9 @@ export function ArticleTable({ caption, head, rows }: { caption: string; head: s
         <caption className="mb-1 text-left font-bold">{caption}</caption>
         <thead>
           <tr>
-            {head.map((h) => (
+            {head.map((h, i) => (
               // scope="col" ＝ 「この見出しは、下の列の見出しです」という印
-              <th key={h} scope="col" className="border border-line bg-[#f3f6fb] px-3 py-2 text-left">
+              <th key={h} scope="col" className={`border border-line bg-[#f3f6fb] px-3 py-2 ${headCellClass(layout, i, h)}`}>
                 {h}
               </th>
             ))}
@@ -313,11 +322,11 @@ export function ArticleTable({ caption, head, rows }: { caption: string; head: s
               {row.map((cell, j) =>
                 j === 0 ? (
                   // scope="row" ＝ 「この見出しは、右の行の見出しです」という印
-                  <th key={j} scope="row" className="border border-line px-3 py-2 text-left font-bold">
+                  <th key={j} scope="row" className={`border border-line px-3 py-2 font-bold ${bodyCellClass(layout, j, textRows[i][j])}`}>
                     {cell}
                   </th>
                 ) : (
-                  <td key={j} className="border border-line px-3 py-2">
+                  <td key={j} className={`border border-line px-3 py-2 ${bodyCellClass(layout, j, textRows[i][j])}`}>
                     {cell}
                   </td>
                 ),

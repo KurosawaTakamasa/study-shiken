@@ -1,0 +1,41 @@
+{
+  "id": "alg-0080",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 1,
+  "theme": "各行の最大値",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{}} に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 rowMax は，1行以上1列以上の整数型の二次元配列 m を受け取り，各行の最大値を行の順に格納した配列を返す。m の要素には負の値も含まれる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型の配列: rowMax(整数型の二次元配列: m)\n  整数型の配列: result ← {}   // 要素数0の配列\n  整数型: i, j, mx\n  for (i を 1 から mの行数 まで 1 ずつ増やす)\n    mx ← {{}}\n    for (j を 2 から mの列数 まで 1 ずつ増やす)\n      if (m[i, j] > mx)\n        mx ← m[i, j]\n      endif\n    endfor\n    resultの末尾 に mx を追加する\n  endfor\n  return result"
+    },
+    {
+      "t": "note",
+      "text": "注記　for 文で終了値が開始値より小さいときは，繰返し処理を実行しない。"
+    },
+    {
+      "t": "list",
+      "items": [
+        "m[1, 1]",
+        "0",
+        "m[1, i]",
+        "m[i, 1]"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

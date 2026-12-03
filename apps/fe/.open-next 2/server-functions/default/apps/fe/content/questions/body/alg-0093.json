@@ -1,0 +1,61 @@
+{
+  "id": "alg-0093",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 2,
+  "theme": "和が指定した値になる組の探索",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "手続 findPair は，整数型の配列 data と整数 target を受け取り，data[i] ＋ data[j] が target と等しくなる要素番号の組 i，j（i < j）を探し，最初に見つかった組を出力して終了する。大域変数 cnt は，和を比較した回数を数える。"
+    },
+    {
+      "t": "p",
+      "text": "cnt が 0 のときに，手続 findPair を findPair({3, 8, 1, 6, 4}, 9) として呼び出すと，\"{{a}}\" が出力され，呼出し後の cnt は {{b}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型: cnt ← 0\n\n○findPair(整数型の配列: data, 整数型: target)\n  整数型: n ← dataの要素数\n  整数型: i, j\n  for (i を 1 から n − 1 まで 1 ずつ増やす)\n    for (j を i + 1 から n まで 1 ずつ増やす)\n      cnt ← cnt + 1\n      if (data[i] + data[j] が target と等しい)\n        i の値 と j の値 をこの順にコンマ区切りで出力する\n        return\n      endif\n    endfor\n  endfor"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "1,4",
+          "3"
+        ],
+        [
+          "1,4",
+          "4"
+        ],
+        [
+          "2,3",
+          "3"
+        ],
+        [
+          "2,3",
+          "5"
+        ]
+      ],
+      "center": [
+        0,
+        1
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

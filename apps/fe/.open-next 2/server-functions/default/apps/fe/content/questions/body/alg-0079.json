@@ -1,0 +1,38 @@
+{
+  "id": "alg-0079",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 1,
+  "theme": "符号を交互に変えた和",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "次の関数 alt を alt({5, 3, 8, 2, 6}) として呼び出すと，戻り値は {{}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: alt(整数型の配列: data)\n  整数型: s ← 0\n  整数型: sign ← 1\n  整数型: i\n  for (i を 1 から dataの要素数 まで 1 ずつ増やす)\n    s ← s + sign × data[i]\n    sign ← −sign\n  endfor\n  return s"
+    },
+    {
+      "t": "grid",
+      "items": [
+        "−14",
+        "2",
+        "14",
+        "24"
+      ],
+      "cols": 4
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

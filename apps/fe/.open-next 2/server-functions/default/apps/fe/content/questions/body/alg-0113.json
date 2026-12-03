@@ -1,0 +1,91 @@
+{
+  "id": "alg-0113",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "list",
+  "difficulty": 3,
+  "theme": "双方向リストによる使用順の管理と追い出し",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "ある装置は，最近使ったデータの番号を最大 CAP 個まで記憶しておく。関数 access は，番号 x のデータを使うときに呼び出され，x を記憶していれば true を，記憶していなければ false を返す。"
+    },
+    {
+      "t": "p",
+      "text": "記憶している番号は，クラス Node の要素をつないだ双方向リストで管理し，最後に使った順に，先頭から並べる。大域変数 head と tail には，それぞれ先頭と末尾の要素の参照が格納され，リストが空のときはどちらも未定義である。大域変数 count には，記憶している番号の個数が格納される。Node(x) は，page が x で，prev と next が未定義の要素を生成する。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "メンバ変数",
+        "型",
+        "説明"
+      ],
+      "rows": [
+        [
+          "page",
+          "整数型",
+          "データの番号"
+        ],
+        [
+          "prev",
+          "Node",
+          "前の要素の参照。前の要素がないときは未定義"
+        ],
+        [
+          "next",
+          "Node",
+          "次の要素の参照。次の要素がないときは未定義"
+        ]
+      ],
+      "caption": "表　クラス Node のメンバ変数"
+    },
+    {
+      "t": "p",
+      "text": "CAP が 3 で，番号を一つも記憶していない状態から，access(4)，access(7)，access(4)，access(2)，access(9)，access(4)，access(7)，access(9) の順に呼び出すと，false が返される回数は {{a}} 回であり，最後の呼出しが終わった後に head から next をたどった番号の並びは {{b}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: Node: head ← 未定義\n大域: Node: tail ← 未定義\n大域: 整数型: count ← 0\n大域: 整数型: CAP ← 3\n\n○論理型: access(整数型: x)\n  Node: p ← head\n  while (p が 未定義でない)\n    if (p.page ＝ x)\n      繰返し処理を終了する\n    endif\n    p ← p.next\n  endwhile\n  if (p が 未定義でない)\n    if (p が head と等しくない)\n      p.prev.next ← p.next\n      if (p が tail と等しい)\n        tail ← p.prev\n      else\n        p.next.prev ← p.prev\n      endif\n      p.prev ← 未定義\n      p.next ← head\n      head.prev ← p\n      head ← p\n    endif\n    return true\n  endif\n  p ← Node(x)\n  p.next ← head\n  if (head が 未定義)\n    tail ← p\n  else\n    head.prev ← p\n  endif\n  head ← p\n  count ← count + 1\n  if (count > CAP)\n    tail ← tail.prev\n    tail.next ← 未定義\n    count ← count − 1\n  endif\n  return false"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "3",
+          "9 → 7 → 4"
+        ],
+        [
+          "6",
+          "7 → 4 → 9"
+        ],
+        [
+          "5",
+          "4 → 7 → 9"
+        ],
+        [
+          "6",
+          "9 → 7 → 4"
+        ],
+        [
+          "5",
+          "9 → 7 → 4"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

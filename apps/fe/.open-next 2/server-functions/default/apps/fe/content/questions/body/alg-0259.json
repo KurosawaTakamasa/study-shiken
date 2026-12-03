@@ -1,0 +1,42 @@
+{
+  "id": "alg-0259",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "basic",
+  "difficulty": 1,
+  "theme": "割り勘で幹事以外の額を100円未満切捨てにし，残りを幹事が払う額",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{}} に入れる正しい答えを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "ある会の食事代を，幹事を含む参加者 n 人で分けて支払う。幹事以外の n − 1 人は，それぞれ同じ額 p を支払う。p は，食事代の合計 total を n で割った商の100円未満を切り捨てた額とする。食事代のうち残りの額は，全て幹事が支払う。"
+    },
+    {
+      "t": "p",
+      "text": "関数 organizerPays は，total（n × 100 以上の整数）と n（2以上の整数）を受け取り，幹事が支払う額を返す。例えば，total が 10000，n が 3 のとき，幹事以外の2人は 3300 円ずつ支払い，organizerPays(10000, 3) は 3400 を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: organizerPays(整数型: total, 整数型: n)\n  整数型: p ← total ÷ n の商\n  p ← (p ÷ 100 の商) × 100   // 100円未満を切り捨てる\n  return {{}}"
+    },
+    {
+      "t": "list",
+      "items": [
+        "p × (n − 1)",
+        "total − p",
+        "total − p × n",
+        "p + total mod n",
+        "total − p × (n − 1)"
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

@@ -1,0 +1,66 @@
+{
+  "id": "alg-0268",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 2,
+  "theme": "0・1・2 の3種類の値だけを，3つの位置を動かしながら1回の走査で整列する（三つに分ける整列）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "ある検査では，製品を良品・要再検査・不良品の三つに分け，それぞれを 0，1，2 で表す。手続 sortThree は，0，1，2 のいずれかの値だけを要素にもつ整数型の配列 data を受け取り，data の要素を昇順に並べ替える。data の要素数は1以上である。"
+    },
+    {
+      "t": "p",
+      "text": "sortThree は，3つの要素番号 low，mid，high を使い，data を先頭から1回だけ調べて並べ替える。並べ替えの途中では，常に次の状態を保つ。"
+    },
+    {
+      "t": "box",
+      "lines": [
+        "・data[1] 〜 data[low − 1] は全て 0",
+        "・data[low] 〜 data[mid − 1] は全て 1",
+        "・data[mid] 〜 data[high] は，まだ調べていない要素",
+        "・data[high + 1] 〜 data[dataの要素数] は全て 2"
+      ]
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○sortThree(整数型の配列: data)\n  整数型: low ← 1\n  整数型: mid ← 1\n  整数型: high ← dataの要素数\n  整数型: tmp\n  while ({{a}})\n    if (data[mid] が 0 と等しい)\n      tmp ← data[low]\n      data[low] ← data[mid]\n      data[mid] ← tmp\n      low ← low + 1\n      mid ← mid + 1\n    elseif (data[mid] が 1 と等しい)\n      mid ← mid + 1\n    else\n      tmp ← data[high]\n      data[high] ← data[mid]\n      data[mid] ← tmp\n      {{b}}\n    endif\n  endwhile"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "mid ≦ high",
+          "high ← high − 1"
+        ],
+        [
+          "mid ≦ high",
+          "mid ← mid + 1，high ← high − 1"
+        ],
+        [
+          "mid < high",
+          "high ← high − 1"
+        ],
+        [
+          "mid < high",
+          "mid ← mid + 1，high ← high − 1"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

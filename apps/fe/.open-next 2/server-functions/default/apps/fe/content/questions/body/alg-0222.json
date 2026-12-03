@@ -1,0 +1,73 @@
+{
+  "id": "alg-0222",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "search",
+  "difficulty": 3,
+  "theme": "k番目に小さい値を，分割を繰り返して絞り込む探索",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えと，記述中の {{c}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 select は，大域の整数型の配列 data に格納された値のうち，k 番目に小さい値を返す。data の要素の値は全て異なり，k は1以上 dataの要素数 以下とする。"
+    },
+    {
+      "t": "p",
+      "text": "関数 partition は，引数 lo と hi（lo < hi）を受け取り，data[hi] を基準値として，data[lo]〜data[hi] を，基準値より小さい値，基準値，基準値より大きい値 の順に並べ替え，基準値を置いた要素番号を返す。基準値より小さい値どうし，大きい値どうしは，並べ替える前の順序を保つ。partition のプログラムは省略する。"
+    },
+    {
+      "t": "p",
+      "text": "select は，調べる範囲 data[lo]〜data[hi] の外側について，左側には範囲の中のどの値よりも小さい値だけが，右側には範囲の中のどの値よりも大きい値だけがあるように，範囲を絞っていく。このため，partition が返した要素番号を p とすると，data[p] は data 全体で p 番目に小さい値である。select は，k 番目に小さい値がある側だけを残して，範囲を絞ることを繰り返す。"
+    },
+    {
+      "t": "p",
+      "text": "data が {6, 9, 1, 7, 2, 4, 8, 5} のとき，select(6) を呼び出すと，partition を呼び出す回数と，select の戻り値は，{{c}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型の配列: data\n\n○整数型: select(整数型: k)\n  整数型: lo ← 1\n  整数型: hi ← dataの要素数\n  整数型: p\n  while (lo < hi)\n    p ← partition(lo, hi)\n    if (p が k と等しい)\n      return data[p]\n    elseif (k < p)\n      {{a}}\n    else\n      {{b}}\n    endif\n  endwhile\n  return data[lo]"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": [
+        [
+          "lo ← p + 1",
+          "hi ← p − 1",
+          "3 回，1"
+        ],
+        [
+          "hi ← p − 1",
+          "lo ← p + 1",
+          "3 回，7"
+        ],
+        [
+          "hi ← p − 1",
+          "lo ← p + 1",
+          "5 回，7"
+        ],
+        [
+          "hi ← p − 1",
+          "k ← k − p と lo ← p + 1 をこの順に実行",
+          "3 回，6"
+        ]
+      ],
+      "center": [
+        2
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

@@ -109,12 +109,17 @@
   white-space: nowrap;
 }
 
+/* 名前の列（12字以下の短い言葉だけの列。BlockView の Table が決める）：左寄せのまま、言葉の途中で折り返さない */
+.table td.nowrap {
+  white-space: nowrap;
+}
+
 /*
   文章の列に最低限の幅を持たせる。
   スマホ幅では、折り返さない列（中央揃えの列）に場所を取られて、文章の列が1文字幅まで
   押しつぶされてしまうため。入りきらない分は、外側の .scroll で表だけを横にスクロールさせる。
 */
-.table td:not(.center) {
+.table td:not(.center):not(.nowrap) {
   min-width: 8em;
 }
 
@@ -323,8 +328,15 @@
   overflow-wrap: anywhere;
 }
 
+/*
+  1列めは選択肢の記号（「ア」「イ（正解）」など）。折り返さず、左右も上下も中央にそろえる。
+  右の解説の文が何行にもなったとき、記号だけがマスの左上に寄って見えないようにするため
+  （どのサイトの表とも同じ考え。packages/ui/src/table-layout.ts。2026-12-03）
+*/
 .notes td:first-child {
   white-space: nowrap;
+  text-align: center;
+  vertical-align: middle;
 }
 
 /* 正解の行を目立たせる。色だけに頼らず、「（正解）」という文字も添える（ExplanationView） */

@@ -1,0 +1,78 @@
+{
+  "id": "alg-0182",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 2,
+  "theme": "引用符で囲んだ部分のコンマを区切りとみなさない項目の分割",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，文字列の文字の位置は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "住所録のデータは，1人分を1行の文字列で表し，項目をコンマ \",\" で区切って並べる。項目の中にコンマを含めたいときは，その項目の全体を引用符 \"'\" で囲む。引用符で囲んだ部分にあるコンマは，項目の区切りとはみなさない。引用符は必ず開きと閉じが対になっていて，引用符で囲んだ部分に引用符そのものは現れない。"
+    },
+    {
+      "t": "p",
+      "text": "関数 countFields は，1行の文字列 line を受け取り，項目の数を返す。line は1文字以上である。変数 inQuote は，調べている位置が引用符で囲んだ部分の中にあるときに true，そうでないときに false とする。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: countFields(文字列型: line)\n  整数型: count ← 1\n  論理型: inQuote ← false\n  整数型: i\n  文字型: c\n  for (i を 1 から lineの文字数 まで 1 ずつ増やす)\n    c ← line の i 文字目の文字\n    if (c が \"'\" と等しい)\n      inQuote ← not inQuote\n    elseif ({{a}})\n      count ← count + 1\n    endif\n  endfor\n  return count"
+    },
+    {
+      "t": "p",
+      "text": "正しく作成した関数 countFields に，次の1行を line として与えると，戻り値は {{b}} である。"
+    },
+    {
+      "t": "box",
+      "lines": [
+        "1001,'鈴木,一郎',東京都,'港区1-2,3階',会員"
+      ]
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "c が \",\" と等しい",
+          "5"
+        ],
+        [
+          "c が \",\" と等しい",
+          "7"
+        ],
+        [
+          "(c が \",\" と等しい) and inQuote",
+          "3"
+        ],
+        [
+          "(c が \",\" と等しい) and (not inQuote)",
+          "2"
+        ],
+        [
+          "(c が \",\" と等しい) and (not inQuote)",
+          "4"
+        ],
+        [
+          "(c が \",\" と等しい) and (not inQuote)",
+          "5"
+        ]
+      ],
+      "center": [
+        1
+      ]
+    }
+  ],
+  "optionCount": 6,
+  "status": "reviewed"
+}

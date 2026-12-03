@@ -1,0 +1,82 @@
+{
+  "id": "alg-0196",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "stack-queue",
+  "difficulty": 3,
+  "theme": "先に仕入れた分から払い出す在庫の原価（キューの先頭の仕入れを一部だけ使う）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}}，及び記述中の {{c}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "ある文房具店では，ノートの在庫を，仕入れごとの数量と単価で管理している。出庫するときは，先に仕入れた分から順に払い出す。仕入れの記録は，大域変数の配列 qty，price と整数 head を使ったキューで管理する。i 回目の仕入れについて，qty[i] はまだ払い出していない数量を，price[i] は1冊当たりの単価（円）を表す。head はキューの先頭の要素番号であり，要素番号が head より小さい仕入れは，使い切ってキューから取り出したものである。"
+    },
+    {
+      "t": "box",
+      "lines": [
+        "・手続 buy(n, p) は，単価 p 円で n 冊を仕入れた記録を，キューの末尾に追加する。",
+        "・関数 ship(n) は，n 冊を出庫し，払い出したノートの原価の合計を返す。原価は，払い出した1冊ごとに，そのノートを仕入れたときの単価である。",
+        "・ship は，キューの先頭の仕入れの数量が，まだ払い出していない数量 rest より多いときは，先頭の仕入れから rest 冊だけを払い出し，残りの数量をキューの先頭に残す。そうでないときは，先頭の仕入れを使い切ってキューから取り出し，次の仕入れに進む。",
+        "・ship を呼び出すとき，在庫の数量の合計は n より多いものとする。"
+      ],
+      "caption": "図　手続 buy と関数 ship の説明"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型の配列: qty ← {}     // 要素数0の配列\n大域: 整数型の配列: price ← {}   // 要素数0の配列\n大域: 整数型: head ← 1\n\n○buy(整数型: n, 整数型: p)\n  qtyの末尾 に n を追加する\n  priceの末尾 に p を追加する\n\n○整数型: ship(整数型: n)\n  整数型: cost ← 0\n  整数型: rest ← n   // まだ払い出していない数量\n  while (rest > 0)\n    if (qty[head] > rest)\n      cost ← cost + {{a}}\n      {{b}}\n      rest ← 0\n    else\n      cost ← cost + qty[head] × price[head]\n      rest ← rest − qty[head]\n      head ← head + 1\n    endif\n  endwhile\n  return cost\n\n○main()\n  整数型: total ← 0\n  buy(10, 50)\n  buy(5, 60)\n  buy(8, 70)\n  total ← total + ship(4)\n  buy(6, 80)\n  total ← total + ship(15)\n  buy(10, 65)\n  buy(9, 75)\n  total ← total + ship(7)\n  total と qty[head] をこの順に出力する"
+    },
+    {
+      "t": "p",
+      "text": "プログラムが図の説明どおりに動作するとき，手続 main を呼び出すと，{{c}} の順に出力される。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": [
+        [
+          "qty[head] × price[head]",
+          "qty[head] ← qty[head] − rest",
+          "2420，3"
+        ],
+        [
+          "rest × price[head]",
+          "head ← head + 1",
+          "1675，9"
+        ],
+        [
+          "rest × price[head]",
+          "qty[head] ← rest",
+          "1620，1"
+        ],
+        [
+          "rest × price[head]",
+          "qty[head] ← qty[head] − rest",
+          "1600，3"
+        ],
+        [
+          "rest × price[head]",
+          "qty[head] ← qty[head] − rest",
+          "1600，6"
+        ],
+        [
+          "rest × price[head]",
+          "qty[head] ← qty[head] − rest",
+          "1865，10"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 6,
+  "status": "reviewed"
+}

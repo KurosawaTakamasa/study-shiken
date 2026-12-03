@@ -1,0 +1,73 @@
+{
+  "id": "alg-0180",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "stack-queue",
+  "difficulty": 3,
+  "theme": "入れ子になった繰返しの略記の展開（回数のスタックと文字列のスタック）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号と，文字列の文字の位置は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "ある工場では，作業の手順を，作業を表す英大文字を並べた文字列で記録している。同じ並びを繰り返す部分は，「回数[内容]」の形に略して書く。回数は 1〜9 の数字1文字であり，内容の中に更に「回数[内容]」を書いてもよい。例えば，\"A2[B]\" は \"ABB\" を，\"2[AB]C\" は \"ABABC\" を表す。"
+    },
+    {
+      "t": "p",
+      "text": "関数 expand は，この略記で正しく書かれた文字列 s を受け取り，略さずに書いた文字列を返す。配列 strSt と numSt は，スタックとして使う。\"[\" を読んだときに，それまでに作った文字列と，直前に読んだ回数とをそれぞれのスタックに積み，\"]\" を読んだときに，それらを取り出して文字列を組み立てる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 isDigit は，引数の文字が数字のときに true を，そうでないときに false を返す。関数 toInt は，数字1文字を対応する整数に変換して返す。関数 repeat(t, n) は，文字列 t を n 回続けて連結した文字列を返す（例：repeat(\"AB\", 3) は \"ABABAB\"）。演算子 + は，文字列と文字列，又は文字列と文字を連結する。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○文字列型: expand(文字列型: s)\n  文字列型の配列: strSt ← {}   // 要素数0の配列\n  整数型の配列: numSt ← {}     // 要素数0の配列\n  文字列型: cur ← \"\"\n  文字列型: prev\n  整数型: num ← 0\n  整数型: i, cnt\n  文字型: c\n  for (i を 1 から sの文字数 まで 1 ずつ増やす)\n    c ← s の i 文字目の文字\n    if (isDigit(c) が true と等しい)\n      num ← toInt(c)\n    elseif (c が \"[\" と等しい)\n      strStの末尾 に cur を追加する\n      numStの末尾 に num を追加する\n      cur ← \"\"\n    elseif (c が \"]\" と等しい)\n      prev ← strSt[strStの要素数]\n      strStの末尾の要素を削除する\n      cnt ← numSt[numStの要素数]\n      numStの末尾の要素を削除する\n      cur ← {{a}}\n    else\n      cur ← cur + c\n    endif\n  endfor\n  return cur"
+    },
+    {
+      "t": "p",
+      "text": "expand(\"2[A3[B]C]\") の戻り値は {{b}} である。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "prev + repeat(cur, cnt)",
+          "\"ABBCABBCABBC\""
+        ],
+        [
+          "repeat(cur, cnt) + prev",
+          "\"ABBBCABBBC\""
+        ],
+        [
+          "repeat(cur, cnt) + prev",
+          "\"BBBACBBBAC\""
+        ],
+        [
+          "prev + repeat(cur, cnt)",
+          "\"ABBBCABBBC\""
+        ],
+        [
+          "repeat(prev, cnt) + cur",
+          "\"AAABC\""
+        ],
+        [
+          "repeat(prev + cur, cnt)",
+          "\"ABABABCABABABC\""
+        ]
+      ]
+    }
+  ],
+  "optionCount": 6,
+  "status": "reviewed"
+}

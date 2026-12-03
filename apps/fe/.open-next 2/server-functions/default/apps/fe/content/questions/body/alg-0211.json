@@ -1,0 +1,46 @@
+{
+  "id": "alg-0211",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "basic",
+  "difficulty": 1,
+  "theme": "スイッチを押すたびに反転する論理型の変数（not による切替え）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "ある建物の廊下の照明は，スイッチを押すたびに，消灯しているときは点灯し，点灯しているときは消灯する。時刻を，記録を始めてからの経過時間（分）で表す。時刻 0 では照明は消灯している。"
+    },
+    {
+      "t": "p",
+      "text": "手続 lightTime は，スイッチが押された時刻を早い順に格納した整数型の配列 press と，記録を終える時刻 endTime を受け取り，時刻 endTime での照明の状態を表す論理型の変数 on の値と，時刻 0 から endTime までの間に照明が点灯していた時間の合計 total を出力する。ここで，press の要素は全て 0 より大きく endTime より小さい。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○lightTime(整数型の配列: press, 整数型: endTime)\n  論理型: on ← false   // 点灯しているときは true\n  整数型: total ← 0    // 点灯していた時間の合計（分）\n  整数型: prev ← 0     // 直前にスイッチが押された時刻\n  整数型: i\n  for (i を 1 から pressの要素数 まで 1 ずつ増やす)\n    if (on が true と等しい)\n      total ← total + (press[i] − prev)\n    endif\n    on ← not on\n    prev ← press[i]\n  endfor\n  if (on が true と等しい)\n    total ← total + (endTime − prev)\n  endif\n  on と total をこの順に出力する"
+    },
+    {
+      "t": "p",
+      "text": "手続 lightTime を lightTime({3, 7, 10, 18, 25}, 30) として呼び出すと，{{}} の順に出力される。"
+    },
+    {
+      "t": "list",
+      "items": [
+        "false，13",
+        "false，17",
+        "true，12",
+        "true，17",
+        "true，13"
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

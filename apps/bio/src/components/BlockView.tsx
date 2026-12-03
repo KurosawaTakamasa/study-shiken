@@ -18,11 +18,16 @@
       （色の見分けにくい人がいるため）。凡例にも同じ線と点を描きます。
     - グラフと図には、代わりの文（alt）を読み上げソフト向けに付けます。
     - 図の上の記号（a・b…）は画像に描き込まず、文字で重ねます（読み上げソフトでも読めるように）。
+
+  ■ 表の列の並べ方（2026-12-03）
+    中身の短い列（「+」「−」「〇」や短い言葉）は折り返さず・中央に、長い文の列は左寄せ・上寄せにします。
+    どのサイトの表とも同じ共通のルール（packages/ui/src/table-layout.ts）で決めます。
 */
 
 import Image from "next/image";
 
 import { splitBold, type Block, type FigureBlock, type GraphBlock } from "@study-shiken/bio-core/blocks";
+import { analyzeTable, bodyCellClass, headCellClass } from "@study-shiken/ui/table-layout";
 
 /**
  * 文の中の **太字** を太字にして表示する。
@@ -276,16 +281,18 @@ function BlockItem({ block }: { block: Block }) {
           ))}
         </ul>
       );
-    case "table":
+    case "table": {
+      // 列ごとの並べ方（短い列は折り返さず・中央、文の列は左寄せ。packages/ui/src/table-layout.ts）
+      const layout = analyzeTable(block.head, block.rows);
       return (
         <figure>
           {/* 表が画面の幅より広いときは、表の中だけ横に動かせるようにする（ページ全体ははみ出さない） */}
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left text-sm">
+            <table className="w-full border-collapse text-sm">
               <thead>
                 <tr>
                   {block.head.map((h, i) => (
-                    <th key={i} scope="col" className="border border-line bg-bg px-2 py-1 font-bold">
+                    <th key={i} scope="col" className={`border border-line bg-bg px-2 py-1 font-bold ${headCellClass(layout, i, h)}`}>
                       <Inline text={h} />
                     </th>
                   ))}
@@ -295,7 +302,7 @@ function BlockItem({ block }: { block: Block }) {
                 {block.rows.map((row, i) => (
                   <tr key={i}>
                     {row.map((cell, j) => (
-                      <td key={j} className="border border-line bg-paper px-2 py-1 align-top">
+                      <td key={j} className={`border border-line bg-paper px-2 py-1 ${bodyCellClass(layout, j, cell)}`}>
                         <Inline text={cell} />
                       </td>
                     ))}
@@ -307,6 +314,7 @@ function BlockItem({ block }: { block: Block }) {
           <Caption text={block.caption} />
         </figure>
       );
+    }
     case "flow":
       return (
         <figure>

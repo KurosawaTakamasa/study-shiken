@@ -1,0 +1,57 @@
+{
+  "id": "alg-0039",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "tree-graph",
+  "difficulty": 2,
+  "theme": "隣接行列と出次数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "有向グラフの頂点には1から順に番号が付けられている。このグラフを，頂点の個数と等しい行数及び列数をもつ整数型の二次元配列 adj で表す。頂点 i から頂点 j への辺があるとき adj[i, j] は1，ないときは0である。"
+    },
+    {
+      "t": "p",
+      "text": "関数 outDegrees は，adj を受け取り，各頂点の出次数（その頂点から出ている辺の本数）を格納した配列を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型の配列: outDegrees(整数型の二次元配列: adj)\n  整数型: n ← adjの行数\n  整数型の配列: deg ← {n個の 0}\n  整数型: i, j\n  for (i を 1 から n まで 1 ずつ増やす)\n    for (j を 1 から n まで 1 ずつ増やす)\n      deg[{{a}}] ← deg[{{a}}] + {{b}}\n    endfor\n  endfor\n  return deg"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "adj[i, j]",
+          "1"
+        ],
+        [
+          "i",
+          "1"
+        ],
+        [
+          "i",
+          "adj[i, j]"
+        ],
+        [
+          "j",
+          "adj[i, j]"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

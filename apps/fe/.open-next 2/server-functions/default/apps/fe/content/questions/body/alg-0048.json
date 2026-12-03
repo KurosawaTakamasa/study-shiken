@@ -1,0 +1,39 @@
+{
+  "id": "alg-0048",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 1,
+  "theme": "繰返しの回数（コラッツの操作）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "次のプログラムを実行すると，{{}} が出力される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "整数型: n ← 6\n整数型: cnt ← 0\nwhile (n > 1)\n  if (n mod 2 が 0 と等しい)\n    n ← n ÷ 2 の商\n  else\n    n ← n × 3 + 1\n  endif\n  cnt ← cnt + 1\nendwhile\ncnt の値を出力する"
+    },
+    {
+      "t": "grid",
+      "items": [
+        "6",
+        "7",
+        "8",
+        "9",
+        "16"
+      ],
+      "cols": 5
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

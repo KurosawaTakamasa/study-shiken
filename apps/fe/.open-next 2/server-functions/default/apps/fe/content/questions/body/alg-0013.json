@@ -1,0 +1,53 @@
+{
+  "id": "alg-0013",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "search",
+  "difficulty": 1,
+  "theme": "最後に現れる位置の探索",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 findLast は，整数型の配列 data と整数 x を受け取り，data の中で x が格納されている要素のうち，最も大きい要素番号を返す。x が格納されていない場合は 0 を返す。例えば，findLast({4, 2, 7, 2, 5}, 2) として呼び出すと 4 を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: findLast(整数型の配列: data, 整数型: x)\n  整数型: i\n  for (i を {{a}})\n    if (data[i] が x と等しい)\n      return {{b}}\n    endif\n  endfor\n  return 0"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "1 から dataの要素数 まで 1 ずつ増やす",
+          "i"
+        ],
+        [
+          "1 から dataの要素数 まで 1 ずつ増やす",
+          "data[i]"
+        ],
+        [
+          "dataの要素数 から 1 まで 1 ずつ減らす",
+          "i"
+        ],
+        [
+          "dataの要素数 から 1 まで 1 ずつ減らす",
+          "data[i]"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

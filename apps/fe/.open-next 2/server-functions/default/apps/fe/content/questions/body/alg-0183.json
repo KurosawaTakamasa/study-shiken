@@ -1,0 +1,102 @@
+{
+  "id": "alg-0183",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "list",
+  "difficulty": 3,
+  "theme": "空き領域を単方向リストで管理する割当て（最初に見つかった空きを分割する）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}}，及び記述中の {{c}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "記憶領域のうち，使われていない連続した部分（以下，空き領域という）を，単方向リストで管理する。クラス Block は空き領域を表し，表のメンバ変数をもつ。リストの要素は，start の昇順に並んでいる。大域の変数 freeHead は，リストの先頭の要素を参照する。リストに要素がないときは，freeHead は未定義である。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "メンバ変数",
+        "型",
+        "説明"
+      ],
+      "rows": [
+        [
+          "start",
+          "整数型",
+          "空き領域の開始位置"
+        ],
+        [
+          "size",
+          "整数型",
+          "空き領域の大きさ（1以上）"
+        ],
+        [
+          "next",
+          "Block",
+          "次の要素の参照。次の要素がないときは未定義"
+        ]
+      ],
+      "caption": "表　クラス Block のメンバ変数"
+    },
+    {
+      "t": "p",
+      "text": "関数 allocate は，大きさ n（1以上）の領域を割り当てる。リストを先頭からたどり，大きさが n 以上である最初の空き領域を選ぶ。選んだ空き領域の大きさが n と等しいときは，その要素をリストから外す。n より大きいときは，その空き領域の前から n の分を割り当て，残りを空き領域としてリストに残す。戻り値は，割り当てた領域の開始位置である。大きさが n 以上の空き領域がないときは，−1 を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: Block: freeHead\n\n○整数型: allocate(整数型: n)\n  Block: prev ← 未定義の値\n  Block: cur ← freeHead\n  整数型: pos\n  while (cur が 未定義でない)\n    if (cur.size ≧ n)\n      pos ← cur.start\n      if (cur.size が n と等しい)\n        if (prev が 未定義)\n          {{a}}\n        else\n          prev.next ← cur.next\n        endif\n      else\n        {{b}}\n        cur.size ← cur.size − n\n      endif\n      return pos\n    endif\n    prev ← cur\n    cur ← cur.next\n  endwhile\n  return −1"
+    },
+    {
+      "t": "p",
+      "text": "空き領域を (start, size) の形で表す。リストが先頭から順に (10, 30) → (50, 20) → (100, 40) → (160, 10) である状態から，正しく作成した関数 allocate を allocate(20)，allocate(10)，allocate(40)，allocate(15) の順に呼び出した。呼び出した後のリストは，先頭から順に {{c}} である。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": [
+        [
+          "freeHead ← cur",
+          "cur.start ← cur.start + n",
+          "(30, 10) → (65, 5) → (160, 10)"
+        ],
+        [
+          "freeHead ← cur.next",
+          "cur.start ← n",
+          "(15, 5) → (160, 10)"
+        ],
+        [
+          "freeHead ← cur.next",
+          "cur.start ← cur.start + n",
+          "(65, 5) → (160, 10)"
+        ],
+        [
+          "freeHead ← cur.next",
+          "cur.start ← cur.start + n",
+          "(25, 15)"
+        ],
+        [
+          "freeHead ← cur.next",
+          "cur.start ← cur.start + n",
+          "(50, 5) → (160, 10)"
+        ],
+        [
+          "freeHead ← 未定義の値",
+          "cur.start ← cur.start + n",
+          "要素がない"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 6,
+  "status": "reviewed"
+}

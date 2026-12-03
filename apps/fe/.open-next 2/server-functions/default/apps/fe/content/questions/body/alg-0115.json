@@ -1,0 +1,90 @@
+{
+  "id": "alg-0115",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "list",
+  "difficulty": 3,
+  "theme": "2つの参照による単方向リストの循環の検出",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "単方向リストの末尾の要素の next が，未定義ではなく，そのリストの中のいずれかの要素を参照していることがある。このとき，リストを先頭からたどると，同じ要素の並びを限りなく繰り返す。この繰り返される並び（以下，循環という）に含まれる要素の個数を，循環の長さという。"
+    },
+    {
+      "t": "p",
+      "text": "関数 loopLength は，リストに循環があれば循環の長さを返し，循環がなければ 0 を返す。loopLength は，1回に要素一つ分ずつ進む参照 slow と，1回に要素二つ分ずつ進む参照 fast を使う。循環があると，fast は循環の中を回り続けるので，やがて slow と fast が同じ要素を参照する。"
+    },
+    {
+      "t": "p",
+      "text": "クラス ListElement は単方向リストの要素を表し，表のメンバ変数をもつ。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "メンバ変数",
+        "型",
+        "説明"
+      ],
+      "rows": [
+        [
+          "val",
+          "整数型",
+          "要素の値"
+        ],
+        [
+          "next",
+          "ListElement",
+          "次の要素の参照。次の要素がないときは未定義"
+        ]
+      ],
+      "caption": "表　クラス ListElement のメンバ変数"
+    },
+    {
+      "t": "p",
+      "text": "値が 10，20，30，40，50，60，70，80 の8個の要素をこの順に next でつなぎ，値が 80 の要素の next が値が 30 の要素を参照しているリストがある。値が 10 の要素の参照を head として loopLength(head) を呼び出すと，slow と fast が初めて同じ要素を参照したとき，その要素の値は {{a}} であり，loopLength の戻り値は {{b}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: loopLength(ListElement: head)\n  ListElement: slow ← head\n  ListElement: fast ← head\n  整数型: n\n  while (fast が 未定義でない)\n    if (fast.next が 未定義)\n      return 0\n    endif\n    slow ← slow.next\n    fast ← fast.next.next\n    if (slow と fast が同じ要素を参照している)\n      n ← 1\n      fast ← fast.next\n      while (fast と slow が異なる要素を参照している)\n        fast ← fast.next\n        n ← n + 1\n      endwhile\n      return n\n    endif\n  endwhile\n  return 0"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "70",
+          "7"
+        ],
+        [
+          "70",
+          "6"
+        ],
+        [
+          "60",
+          "6"
+        ],
+        [
+          "30",
+          "6"
+        ],
+        [
+          "70",
+          "8"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

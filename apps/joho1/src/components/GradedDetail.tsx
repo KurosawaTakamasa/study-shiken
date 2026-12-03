@@ -109,13 +109,18 @@ export function GradedDetail({
             （{graded.earned} / {graded.points}点）
           </span>
         </p>
-        {/* 空欄ごとの正誤。正誤は色だけでなく「◯」「×」と文字でも示す */}
+        {/*
+          空欄ごとの正誤。正誤は色だけでなく「◯」「×」と文字でも示す。
+          4つの列はどれも中身が短い（「ア」「⓪」「◯ ⓪」「3 / 3」など）ので、表の幅いっぱいに広げると、
+          短い文字がマスの左にぽつんと寄って見える。そこで、どの列も折り返さず・左右も上下も中央にそろえる
+          （ほかの表と同じ考え。packages/ui/src/table-layout.ts。2026-12-03）
+        */}
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left">
+          <table className="w-full border-collapse text-center">
             <thead>
               <tr>
                 {["空欄", "正解", "あなたの解答", "得点"].map((h) => (
-                  <th key={h} scope="col" className="border border-line bg-bg px-2 py-1 whitespace-nowrap">
+                  <th key={h} scope="col" className="border border-line bg-bg px-2 py-1 align-middle whitespace-nowrap">
                     {h}
                   </th>
                 ))}
@@ -128,16 +133,16 @@ export function GradedDetail({
                   vals.map((v, i) => markLabel(typeOf.get(item.blanks[i]) ?? "choice", v)).join(item.order === "any" ? "・" : "");
                 return (
                   <tr key={item.blanks.join("")}>
-                    <td className="border border-line px-2 py-1 font-bold whitespace-nowrap">
+                    <td className="border border-line px-2 py-1 align-middle font-bold whitespace-nowrap">
                       {item.blanks.join(item.order === "any" || hasChoice ? "・" : "")}
                       <span className="font-normal text-sub">{itemNote(item, hasChoice)}</span>
                     </td>
-                    <td className="border border-line px-2 py-1 font-bold text-ok">{fmt(item.answer)}</td>
-                    <td className="border border-line px-2 py-1">
+                    <td className="border border-line px-2 py-1 align-middle font-bold whitespace-nowrap text-ok">{fmt(item.answer)}</td>
+                    <td className="border border-line px-2 py-1 align-middle whitespace-nowrap">
                       <span className={item.correct ? "text-ok" : "text-ng"}>{item.correct ? "◯ " : "× "}</span>
                       {fmt(item.selected)}
                     </td>
-                    <td className="border border-line px-2 py-1 tabular-nums whitespace-nowrap">
+                    <td className="border border-line px-2 py-1 align-middle tabular-nums whitespace-nowrap">
                       {item.earned} / {item.points}
                     </td>
                   </tr>

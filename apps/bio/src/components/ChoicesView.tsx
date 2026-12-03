@@ -10,6 +10,7 @@
 
 import type { ChoiceList } from "@study-shiken/bio-core/types";
 import { choiceSymbol } from "@study-shiken/bio-core/symbols";
+import { analyzeTable } from "@study-shiken/ui/table-layout";
 
 import { Inline } from "@/components/BlockView";
 
@@ -53,17 +54,26 @@ export function ChoicesView({ choices, answer, picked }: { choices: ChoiceList; 
       </ol>
     );
   }
-  // 組合せの表：1行が1つの選択肢。左の列に記号
+  /*
+    組合せの表：1行が1つの選択肢。左の列に記号。
+    問題冊子と同じく、どのマスも左右・上下の中央にそろえる。
+    さらに、中身の短い列（「正しい」「+」など）は折り返さない（見出しが「は／たらき」のように1文字ずつ折れないように）。
+    長い文の入る列（「雨で表土が流失し，…」など）は、はみ出さないよう折り返してよい。
+    短い列かどうかは、ほかの表と同じ共通のルール（packages/ui/src/table-layout.ts。2026-12-03）で決める
+  */
+  const layout = analyzeTable(choices.head, choices.rows);
+  /** 列 j が折り返さない列（短い列・名前の列）なら whitespace-nowrap */
+  const wrapClass = (j: number) => (layout.kinds[j] === "text" ? "" : "whitespace-nowrap");
   return (
     <div className="overflow-x-auto" data-testid="choices">
       <table className="border-collapse text-sm">
         <thead>
           <tr>
-            <th scope="col" className="border border-line bg-bg px-2 py-1">
+            <th scope="col" className="border border-line bg-bg px-2 py-1 text-center align-middle whitespace-nowrap">
               <span className="sr-only">選択肢</span>
             </th>
             {choices.head.map((h, i) => (
-              <th key={i} scope="col" className="border border-line bg-bg px-3 py-1 font-bold">
+              <th key={i} scope="col" className={`border border-line bg-bg px-3 py-1 text-center align-middle font-bold ${wrapClass(i)}`}>
                 <Inline text={h} />
               </th>
             ))}
@@ -72,12 +82,12 @@ export function ChoicesView({ choices, answer, picked }: { choices: ChoiceList; 
         <tbody>
           {choices.rows.map((row, i) => (
             <tr key={i} className={isAns(i) ? "font-bold text-ok" : ""}>
-              <th scope="row" className="border border-line bg-paper px-2 py-1 font-bold">
+              <th scope="row" className="border border-line bg-paper px-2 py-1 text-center align-middle font-bold whitespace-nowrap">
                 {choiceSymbol(i)}
                 <Marks correct={isAns(i)} picked={isPicked(i)} />
               </th>
               {row.map((cell, j) => (
-                <td key={j} className="border border-line bg-paper px-3 py-1 text-center">
+                <td key={j} className={`border border-line bg-paper px-3 py-1 text-center align-middle ${wrapClass(j)}`}>
                   <Inline text={cell} />
                 </td>
               ))}

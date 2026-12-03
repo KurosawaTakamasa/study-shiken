@@ -1,0 +1,134 @@
+{
+  "id": "alg-0194",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "oop",
+  "difficulty": 3,
+  "theme": "部署と社員が互いを参照する関連の付け替え（異動の処理）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム1中の {{a}} と {{b}}，及び記述中の {{c}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "クラス Dept は部署を，クラス Staff は社員を表す。Dept 型と Staff 型の変数，及び配列の要素には，インスタンスの参照が格納される。各クラスの説明を表に示す。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "種類",
+        "説明"
+      ],
+      "rows": [
+        [
+          "Dept()",
+          "Dept のコンストラクタ",
+          "members が要素数10の配列（要素は未定義），count が 0 のインスタンスを生成する。"
+        ],
+        [
+          "members",
+          "Dept のメンバ変数（Staff の配列）",
+          "所属する社員の参照。members[1]〜members[count] に格納する。"
+        ],
+        [
+          "count",
+          "Dept のメンバ変数（整数型）",
+          "所属する社員の人数"
+        ],
+        [
+          "Staff(整数型: n)",
+          "Staff のコンストラクタ",
+          "id が n，dept が未定義のインスタンスを生成する。"
+        ],
+        [
+          "id",
+          "Staff のメンバ変数（整数型）",
+          "社員の番号"
+        ],
+        [
+          "dept",
+          "Staff のメンバ変数（Dept）",
+          "所属する部署の参照"
+        ]
+      ],
+      "caption": "表　クラス Dept と Staff の説明"
+    },
+    {
+      "t": "p",
+      "text": "部署に所属している社員は，自分の dept が参照する部署の members にちょうど1回だけ格納され，ほかの部署の members には格納されていない。プログラム1の手続は，この状態を保つように作る。一つの部署に所属する社員は10人以下とする。"
+    },
+    {
+      "t": "box",
+      "lines": [
+        "・手続 enter(s, d) は，どの部署にも所属していない社員 s を，部署 d に所属させる。s を d の members の末尾に加え，s.dept が d を参照するようにする。",
+        "・手続 detach(x, s) は，部署 x の members から社員 s を外し，s より後ろに格納されていた社員を一つずつ前に詰める。x の members に s が格納されていないときは，何もしない。s.dept は変更しない。",
+        "・手続 move(s, d) は，いずれかの部署に所属している社員 s を，部署 d に異動させる。s を今の部署の members から外して詰めた後，d の members の末尾に加え，s.dept が d を参照するようにする。s が今所属している部署と d とが同じ部署であってもよい。"
+      ],
+      "caption": "図　手続の説明"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム1〕"
+    },
+    {
+      "t": "code",
+      "text": "○enter(Staff: s, Dept: d)\n  d.count ← d.count + 1\n  d.members[d.count] ← s\n  s.dept ← d\n\n○detach(Dept: x, Staff: s)\n  整数型: i\n  整数型: k ← 0\n  for (i を 1 から x.count まで 1 ずつ増やす)\n    if (x.members[i] と s が同じインスタンスを参照している)\n      k ← i\n    endif\n  endfor\n  if (k > 0)\n    for (i を k から x.count − 1 まで 1 ずつ増やす)\n      x.members[i] ← x.members[i + 1]\n    endfor\n    x.count ← x.count − 1\n  endif\n\n○move(Staff: s, Dept: d)\n  {{a}}\n  {{b}}"
+    },
+    {
+      "t": "p",
+      "text": "プログラム1が図の説明どおりに動作するとき，プログラム2の手続 main を呼び出すと，{{c}} のとおりに出力される。ここで，出力は，部署ごとに，members[1]〜members[count] に格納されている社員の id を順に並べて表す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム2〕"
+    },
+    {
+      "t": "code",
+      "text": "○main()\n  Dept: d1 ← Dept()\n  Dept: d2 ← Dept()\n  Dept: d3 ← Dept()\n  Staff: s1 ← Staff(1)\n  Staff: s2 ← Staff(2)\n  Staff: s3 ← Staff(3)\n  Staff: s4 ← Staff(4)\n  Staff: s5 ← Staff(5)\n  enter(s1, d1)\n  enter(s2, d1)\n  enter(s3, d1)\n  enter(s4, d2)\n  enter(s5, d2)\n  move(s1, d2)\n  move(s4, d3)\n  move(s5, d2)\n  move(s2, d3)\n  move(s4, d1)\n  show(d1)\n  show(d2)\n  show(d3)\n\n○show(Dept: d)   // 部署 d の members[1]〜members[count] の社員の id を，この順に出力する\n  整数型: i\n  for (i を 1 から d.count まで 1 ずつ増やす)\n    d.members[i].id を出力する\n  endfor"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": [
+        [
+          "detach(s.dept, s)",
+          "enter(s, d)",
+          "d1：3，4　d2：1，5　d3：2"
+        ],
+        [
+          "detach(s.dept, s)",
+          "enter(s, d)",
+          "d1：3，4　d2：5，1　d3：2"
+        ],
+        [
+          "detach(s.dept, s)",
+          "enter(s, d)",
+          "d1：1，2，3，4　d2：4，1，5　d3：4，2"
+        ],
+        [
+          "detach(d, s)",
+          "enter(s, d)",
+          "d1：3，4　d2：1，5　d3：2"
+        ],
+        [
+          "enter(s, d)",
+          "detach(s.dept, s)",
+          "d1：3，4　d2：1，5　d3：2"
+        ],
+        [
+          "enter(s, d)",
+          "detach(s.dept, s)",
+          "d1：1，2，3　d2：4，5　d3：なし"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 6,
+  "status": "reviewed"
+}

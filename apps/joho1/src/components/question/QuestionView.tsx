@@ -8,7 +8,8 @@
     p       … 段落
     talk    … 会話文（話し手の名前を左に）
     ul      … 箇条書き
-    table   … 表（横に長いときは表の中だけ横に動かせる）
+    table   … 表（横に長いときは表の中だけ横に動かせる。中身の短い列は折り返さず中央に。
+              共通のルール packages/ui/src/table-layout.ts。2026-12-03）
     program … プログラム（ProgramView）
     group   … 解答群（⓪①②…。マークは解答欄〈AnswerSheet〉でする）
 
@@ -17,6 +18,7 @@
 */
 
 import { CHOICE_LABELS, type Block, type PublicQuestion } from "@study-shiken/joho1-core/types";
+import { analyzeTable, bodyCellClass, headCellClass } from "@study-shiken/ui/table-layout";
 
 import { InlineText } from "@/components/question/InlineText";
 import { ProgramView } from "@/components/question/ProgramView";
@@ -56,15 +58,17 @@ function BlockView({ block }: { block: Block }) {
           ))}
         </ul>
       );
-    case "table":
+    case "table": {
+      // 列ごとの並べ方（短い列は折り返さず・中央、文の列は左寄せ。packages/ui/src/table-layout.ts）
+      const layout = analyzeTable(block.head, block.rows);
       return (
         <figure>
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left">
+            <table className="w-full border-collapse">
               <thead>
                 <tr>
                   {block.head.map((h, i) => (
-                    <th key={i} scope="col" className="border border-line bg-bg px-2 py-1 font-bold">
+                    <th key={i} scope="col" className={`border border-line bg-bg px-2 py-1 font-bold ${headCellClass(layout, i, h)}`}>
                       <InlineText text={h} />
                     </th>
                   ))}
@@ -74,7 +78,7 @@ function BlockView({ block }: { block: Block }) {
                 {block.rows.map((row, i) => (
                   <tr key={i}>
                     {row.map((cell, j) => (
-                      <td key={j} className="border border-line px-2 py-1 align-top">
+                      <td key={j} className={`border border-line px-2 py-1 ${bodyCellClass(layout, j, cell)}`}>
                         <InlineText text={cell} />
                       </td>
                     ))}
@@ -86,6 +90,7 @@ function BlockView({ block }: { block: Block }) {
           {block.caption && <figcaption className="mt-1 text-center text-sm text-sub">{block.caption}</figcaption>}
         </figure>
       );
+    }
     case "program":
       return <ProgramView lines={block.lines} caption={block.caption} />;
     case "group":

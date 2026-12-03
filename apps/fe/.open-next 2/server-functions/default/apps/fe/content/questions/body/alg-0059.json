@@ -1,0 +1,60 @@
+{
+  "id": "alg-0059",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 2,
+  "theme": "移動平均",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 movingAvg は，整数型の配列 data と正の整数 k を受け取り，data の連続する k 個の要素の平均値を，先頭から1要素ずつずらしながら求めて，実数型の配列で返す。ここで，k は data の要素数以下とする。プログラムでは，配列の領域外を参照してはならないものとする。"
+    },
+    {
+      "t": "p",
+      "text": "関数 movingAvg を movingAvg({2, 4, 9, 5, 1, 6}, 3) として呼び出すと，戻り値の2番目の要素（実数）は {{b}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○実数型の配列: movingAvg(整数型の配列: data, 整数型: k)\n  実数型の配列: result ← {}   // 要素数0の配列\n  整数型: i, j, s\n  for (i を 1 から {{a}} まで 1 ずつ増やす)\n    s ← 0\n    for (j を 0 から k − 1 まで 1 ずつ増やす)\n      s ← s + data[i + j]\n    endfor\n    resultの末尾 に s ÷ k を追加する   /* 実数として計算する */\n  endfor\n  return result"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "dataの要素数",
+          "6.0"
+        ],
+        [
+          "dataの要素数 − k",
+          "6.0"
+        ],
+        [
+          "dataの要素数 − k + 1",
+          "5.0"
+        ],
+        [
+          "dataの要素数 − k + 1",
+          "6.0"
+        ]
+      ],
+      "center": [
+        1
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "alg-0084",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "numeric",
+  "difficulty": 2,
+  "theme": "分散の計算",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 variance は，要素数1以上の整数型の配列 data を受け取り，要素の分散を返す。分散は「各要素と平均値との差の2乗」の平均値であり，「各要素の2乗の平均値」から「平均値の2乗」を引いた値と等しい。この関数は後者の方法で計算する。"
+    },
+    {
+      "t": "p",
+      "text": "関数 variance を variance({2, 4, 4, 4, 5, 5, 7, 9}) として呼び出すと，戻り値は {{b}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○実数型: variance(整数型の配列: data)\n  整数型: n ← dataの要素数\n  整数型: s ← 0\n  整数型: sq ← 0\n  実数型: mean\n  整数型: i\n  for (i を 1 から n まで 1 ずつ増やす)\n    s ← s + data[i]\n    sq ← sq + data[i] × data[i]\n  endfor\n  mean ← s ÷ n      /* 実数として計算する */\n  return sq ÷ n − {{a}}   /* 実数として計算する */"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "mean",
+          "24"
+        ],
+        [
+          "mean × 2",
+          "23"
+        ],
+        [
+          "mean × mean",
+          "2"
+        ],
+        [
+          "mean × mean",
+          "4"
+        ]
+      ],
+      "center": [
+        1
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

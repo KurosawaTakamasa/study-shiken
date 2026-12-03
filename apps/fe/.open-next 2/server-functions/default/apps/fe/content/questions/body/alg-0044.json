@@ -1,0 +1,43 @@
+{
+  "id": "alg-0044",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "oop",
+  "difficulty": 2,
+  "theme": "インスタンスの参照",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "クラス Counter は，整数型のメンバ変数 value をもつ。Counter() は value が 0 のインスタンスを生成する。メソッド add(n) は value に n を加える。Counter 型の変数には，インスタンスの参照が格納される。"
+    },
+    {
+      "t": "p",
+      "text": "次のプログラムにおいて，手続 main を呼び出すと，{{}} の順に出力される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○main()\n  Counter: a ← Counter()\n  Counter: b ← a\n  Counter: c ← Counter()\n  a.add(3)\n  b.add(5)\n  c.add(a.value)\n  b ← c\n  b.add(1)\n  a.value と c.value をこの順に出力する"
+    },
+    {
+      "t": "grid",
+      "items": [
+        "3，4",
+        "9，9",
+        "8，8",
+        "3，9",
+        "8，9"
+      ],
+      "cols": 5
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "alg-0160",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "stack-queue",
+  "difficulty": 2,
+  "theme": "ラウンドロビン方式によるタスクの処理",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "1台の処理装置で，n 個のタスク（タスク1〜タスク n）をラウンドロビン方式で処理する。各タスクの処理に必要な時間は整数型の配列 need で与え，タスク t に必要な時間は need[t] である。処理装置は，待ち行列（キュー）の先頭からタスクを1個取り出し，最大で q（1回に処理できる時間）だけ処理する。処理が終わらなかったタスクは，残りの時間を記録して待ち行列の末尾に戻す。最初は，タスク1からタスク n までがこの順に待ち行列に並んでいて，時刻は0とする。"
+    },
+    {
+      "t": "p",
+      "text": "関数 roundRobin は，各タスクの処理が全て終わった時刻を格納した配列 finish を返す。待ち行列は配列 queue で表し，queue[1] が先頭である。"
+    },
+    {
+      "t": "p",
+      "text": "関数 roundRobin を roundRobin({5, 2, 7, 3}, 3) として呼び出すと，戻り値は {{a}} であり，while 文の中の処理（α の行から始まる処理）は {{b}} 回実行される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型の配列: roundRobin(整数型の配列: need, 整数型: q)\n  整数型: n ← needの要素数\n  整数型の配列: finish ← {n個の 0}\n  整数型の配列: queue ← {}  /* 要素数0の配列 */\n  整数型: time ← 0\n  整数型: t, run\n  for (t を 1 から n まで 1 ずつ増やす)\n    queue の末尾に t の値を追加する\n  endfor\n  while (queueの要素数 > 0)\n    t ← queue[1]                       /* α */\n    queue の先頭の要素を削除する  /* 後ろの要素は一つずつ前に詰める */\n    if (need[t] > q)\n      run ← q\n    else\n      run ← need[t]\n    endif\n    time ← time + run\n    need[t] ← need[t] − run\n    if (need[t] > 0)\n      queue の末尾に t の値を追加する\n    else\n      finish[t] ← time\n    endif\n  endwhile\n  return finish"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "{5, 7, 14, 17}",
+          "4"
+        ],
+        [
+          "{13, 5, 17, 11}",
+          "6"
+        ],
+        [
+          "{13, 5, 17, 11}",
+          "7"
+        ],
+        [
+          "{13, 5, 17, 11}",
+          "8"
+        ],
+        [
+          "{11, 5, 17, 13}",
+          "7"
+        ]
+      ],
+      "center": [
+        1
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

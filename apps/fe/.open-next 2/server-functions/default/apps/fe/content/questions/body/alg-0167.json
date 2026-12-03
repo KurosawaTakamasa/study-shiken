@@ -1,0 +1,86 @@
+{
+  "id": "alg-0167",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "list",
+  "difficulty": 3,
+  "theme": "二つの整列済み単方向リストの併合（同じ値の順序を保つ）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "クラス ListElement は単方向リストの要素を表し，表のメンバ変数をもつ。ListElement(x) は，val が x で next が未定義の要素を生成する。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "メンバ変数",
+        "型",
+        "説明"
+      ],
+      "rows": [
+        [
+          "val",
+          "整数型",
+          "要素の値"
+        ],
+        [
+          "next",
+          "ListElement",
+          "次の要素の参照。次の要素がないときは未定義"
+        ]
+      ],
+      "caption": "表　クラス ListElement のメンバ変数"
+    },
+    {
+      "t": "p",
+      "text": "関数 merge は，要素の値が昇順に並んだ二つの単方向リストの，先頭の要素の参照 p と q を受け取る。p と q はどちらも未定義ではない。関数 merge は，両方のリストの全ての要素を値の昇順に並べた一つのリストに組み替えて，その先頭の要素の参照を返す。値が等しい要素どうしは，p のリストの要素を先に並べる。要素の値は書き換えず，next の付替えによって組み替える。dummy は，組み替えたリストの先頭の要素の前に置く，値を使わない要素である。t は，組み替えたリストの現時点の末尾の要素を参照する。"
+    },
+    {
+      "t": "p",
+      "text": "要素の値が先頭から順に 1 → 4 → 6 → 8 → 20 のリストと，3 → 5 → 7 のリストについて，それぞれの先頭の要素の参照を p，q として merge(p, q) を呼び出すと，while 文の繰返しの処理は {{b}} 回実行される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○ListElement: merge(ListElement: p, ListElement: q)\n  ListElement: dummy ← ListElement(0)\n  ListElement: t ← dummy\n  while ((p が 未定義でない) and (q が 未定義でない))\n    if ({{a}})\n      t.next ← p\n      p ← p.next\n    else\n      t.next ← q\n      q ← q.next\n    endif\n    t ← t.next\n  endwhile\n  if (p が 未定義でない)\n    t.next ← p\n  else\n    t.next ← q\n  endif\n  return dummy.next"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "p.val < q.val",
+          "6"
+        ],
+        [
+          "p.val < q.val",
+          "8"
+        ],
+        [
+          "p.val ≦ q.val",
+          "6"
+        ],
+        [
+          "p.val ≦ q.val",
+          "8"
+        ],
+        [
+          "p.val ≧ q.val",
+          "6"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

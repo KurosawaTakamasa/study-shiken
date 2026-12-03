@@ -1,0 +1,99 @@
+{
+  "id": "alg-0117",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "list",
+  "difficulty": 3,
+  "theme": "番兵をもつ双方向循環リストによる文字の編集",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "1行の文字列を編集するプログラムである。文字列の各文字をクラス Cell の要素（以下，セルという）に1文字ずつ格納し，双方向リストでつなぐ。Cell(c) は，ch が c で，prev と next が未定義のセルを生成する。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "メンバ変数",
+        "型",
+        "説明"
+      ],
+      "rows": [
+        [
+          "ch",
+          "文字型",
+          "格納する文字"
+        ],
+        [
+          "prev",
+          "Cell",
+          "前のセルの参照"
+        ],
+        [
+          "next",
+          "Cell",
+          "次のセルの参照"
+        ]
+      ],
+      "caption": "表　クラス Cell のメンバ変数"
+    },
+    {
+      "t": "p",
+      "text": "大域変数 sentinel は，文字を格納しないセル（以下，番兵という）を参照する。先頭のセルの prev と末尾のセルの next は番兵を参照し，番兵の next は先頭のセルを，番兵の prev は末尾のセルを参照する。文字列が空のときは，番兵の prev と next はどちらも番兵自身を参照する。"
+    },
+    {
+      "t": "p",
+      "text": "文字列の中には編集する位置を示すカーソルがある。大域変数 cursor は，カーソルの直前にあるセルを参照し，カーソルが文字列の先頭にあるときは番兵を参照する。初期状態では，文字列は空で，cursor は番兵を参照している。"
+    },
+    {
+      "t": "p",
+      "text": "手続 typeChar(c) は，カーソルの位置に文字 c を挿入し，カーソルを c の直後に移す。手続 moveLeft と moveRight は，カーソルをそれぞれ1文字分左と右に移す。ただし，カーソルが文字列の先頭にあるときの moveLeft と，末尾にあるときの moveRight では，カーソルを移さない。手続 backspace は，カーソルの直前の1文字を削除する。ただし，カーソルが文字列の先頭にあるときは何もしない。"
+    },
+    {
+      "t": "p",
+      "text": "例えば，初期状態から typeChar(\"A\")，typeChar(\"B\")，typeChar(\"C\")，moveLeft()，moveLeft()，typeChar(\"X\")，moveRight()，backspace()，moveRight()，moveLeft()，typeChar(\"Y\") の順に呼び出すと，文字列は \"AXYC\" となり，カーソルは Y の直後にある。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: Cell: sentinel\n大域: Cell: cursor\n\n○typeChar(文字型: c)\n  Cell: e ← Cell(c)\n  e.prev ← cursor\n  e.next ← cursor.next\n  {{a}}\n  cursor.next ← e\n  cursor ← e\n\n○moveLeft()\n  if (cursor が sentinel と等しくない)\n    cursor ← cursor.prev\n  endif\n\n○moveRight()\n  if (cursor.next が sentinel と等しくない)\n    cursor ← cursor.next\n  endif\n\n○backspace()\n  if (cursor が sentinel と等しくない)\n    cursor.prev.next ← cursor.next\n    {{b}}\n    cursor ← cursor.prev\n  endif"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "e.next.prev ← e",
+          "cursor.next.prev ← cursor"
+        ],
+        [
+          "e.next.prev ← cursor",
+          "cursor.next.prev ← cursor.prev"
+        ],
+        [
+          "e.prev.next ← e",
+          "cursor.next.prev ← cursor.prev"
+        ],
+        [
+          "e.next.prev ← e",
+          "cursor.next.prev ← cursor.prev"
+        ],
+        [
+          "e.prev.next ← e",
+          "cursor.next.prev ← cursor"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "alg-0083",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 2,
+  "theme": "二つの整列済み配列の共通要素",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 countCommon は，昇順に整列された整数型の配列 a と b を受け取り，両方に含まれる値の個数を返す。それぞれの配列の中に同じ値は含まれない。例えば，a が {1, 3, 5, 8}，b が {2, 3, 8, 9} のとき，3 と 8 が共通なので 2 を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: countCommon(整数型の配列: a, 整数型の配列: b)\n  整数型: i ← 1\n  整数型: j ← 1\n  整数型: cnt ← 0\n  while ((i ≦ aの要素数) and (j ≦ bの要素数))\n    if (a[i] が b[j] と等しい)\n      cnt ← cnt + 1\n      i ← i + 1\n      j ← j + 1\n    elseif ({{a}})\n      i ← i + 1\n    else\n      {{b}}\n    endif\n  endwhile\n  return cnt"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "a[i] < b[j]",
+          "i ← i + 1"
+        ],
+        [
+          "a[i] < b[j]",
+          "j ← j + 1"
+        ],
+        [
+          "a[i] > b[j]",
+          "i ← i + 1"
+        ],
+        [
+          "a[i] > b[j]",
+          "j ← j + 1"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

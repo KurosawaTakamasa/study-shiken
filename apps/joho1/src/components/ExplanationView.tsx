@@ -15,12 +15,18 @@
     流れの図（flow）と入れ子の図（nest）は、SVG ではなく、四角い枠（div）と矢印の文字（→・↓）で描きます。
     文字が長くても枠の中で折り返すので、スマホの幅でもはみ出しません（表とプログラムは、その枠の中だけ横に動かせる）。
 
+  ■ 表の列の並べ方（2026-12-03）
+    中身の短い列（選択肢・判定など）が「判／定」と1文字ずつ折れたり、「〇」「×」がマスの左に寄ったりしないよう、
+    共通のルール（packages/ui/src/table-layout.ts）で列ごとに並べ方を決めます（短い列は折り返さず・中央、文の列は左寄せ）。
+    トレース表は、数字の桁をそろえるための右寄せ（等幅）のままにします（意図のある並べ方なので、このルールは当てない）。
+
   ■ 置く場所（2026-12-01 UI の見直し）
     答え合わせ（GradedDetail.tsx）の「解説」の見出しの下の、薄い色の枠（bg-[#f6f8fb]）の中に置きます。
     表・図・プログラム・計算の段階は白い地（bg-paper）にして、枠の色の上でも、線や文字がくっきり読めるようにしています。
 */
 
 import type { ExplBlock } from "@study-shiken/joho1-core/explanation";
+import { analyzeTable, bodyCellClass, headCellClass } from "@study-shiken/ui/table-layout";
 
 import { InlineText } from "@/components/question/InlineText";
 import { ProgramView } from "@/components/question/ProgramView";
@@ -43,14 +49,20 @@ function Caption({ text }: { text?: string }) {
  * @param props.mono 等幅のフォントにするか（トレース表は、数字の桁をそろえて読みやすくするため）
  */
 function Grid({ head, rows, mono }: { head: string[]; rows: string[][]; mono?: boolean }) {
+  // 列ごとの並べ方（短い列は折り返さず・中央。packages/ui/src/table-layout.ts）。トレース表（mono）は右寄せのまま
+  const layout = analyzeTable(head, rows);
   return (
     <div className="overflow-x-auto">
       {/* bg-paper ＝ 白い地（解説の薄い色の枠の中でも、表のマス目が読みやすいように） */}
-      <table className={`w-full border-collapse bg-paper text-left text-sm ${mono ? "font-code tabular-nums" : ""}`}>
+      <table className={`w-full border-collapse bg-paper text-sm ${mono ? "font-code text-left tabular-nums" : ""}`}>
         <thead>
           <tr>
             {head.map((h, i) => (
-              <th key={i} scope="col" className="border border-line bg-bg px-2 py-1 font-bold whitespace-nowrap">
+              <th
+                key={i}
+                scope="col"
+                className={`border border-line bg-bg px-2 py-1 font-bold whitespace-nowrap ${mono ? "" : headCellClass(layout, i, h)}`}
+              >
                 <InlineText text={h} />
               </th>
             ))}
@@ -60,7 +72,10 @@ function Grid({ head, rows, mono }: { head: string[]; rows: string[][]; mono?: b
           {rows.map((row, i) => (
             <tr key={i}>
               {row.map((cell, j) => (
-                <td key={j} className={`border border-line px-2 py-1 align-top ${mono ? "text-right" : ""}`}>
+                <td
+                  key={j}
+                  className={`border border-line px-2 py-1 ${mono ? "text-right align-top" : bodyCellClass(layout, j, cell)}`}
+                >
                   <InlineText text={cell} />
                 </td>
               ))}

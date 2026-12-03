@@ -1,0 +1,37 @@
+{
+  "id": "alg-0094",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 1,
+  "theme": "整列済み配列の重複の除去",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{}} に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 dedup は，昇順に整列された要素数1以上の整数型の配列 data を受け取り，同じ値の要素が一つずつになるように data の先頭から詰めて格納し，残った要素の個数を返す。戻り値より後ろの要素の内容は問わない。例えば，data が {2, 2, 3, 5, 5, 5} のとき，data の先頭3要素は {2, 3, 5} となり，3 を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: dedup(整数型の配列: data)\n  整数型: k ← 1\n  整数型: i\n  for (i を 2 から dataの要素数 まで 1 ずつ増やす)\n    if (data[i] が data[{{}}] と等しくない)\n      k ← k + 1\n      data[k] ← data[i]\n    endif\n  endfor\n  return k"
+    },
+    {
+      "t": "list",
+      "items": [
+        "k + 1",
+        "k",
+        "i",
+        "1"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

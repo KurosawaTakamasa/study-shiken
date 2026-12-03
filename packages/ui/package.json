@@ -15,6 +15,7 @@
     "./PullToRefresh": "./src/PullToRefresh.tsx",
     "./leave-guard": "./src/leave-guard.ts",
     "./Tabs": "./src/Tabs.tsx",
+    "./table-layout": "./src/table-layout.ts",
     "./CheckTiles": "./src/CheckTiles.tsx",
     "./ErrorView": "./src/ErrorView.tsx",
     "./AuthScreen": "./src/AuthScreen.tsx",

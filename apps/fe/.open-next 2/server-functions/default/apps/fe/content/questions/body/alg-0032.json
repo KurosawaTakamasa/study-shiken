@@ -1,0 +1,37 @@
+{
+  "id": "alg-0032",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 1,
+  "theme": "得点の度数分布",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{}} に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 histogram は，0以上100以下の整数の得点を格納した整数型の配列 scores を受け取り，得点を10点ごとの区間に分けて，各区間の人数を格納した要素数11の配列を返す。戻り値の要素番号1には0～9点，要素番号2には10～19点，…，要素番号10には90～99点，要素番号11には100点の人数を格納する。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型の配列: histogram(整数型の配列: scores)\n  整数型の配列: cnt ← {11個の 0}\n  整数型: i, k\n  for (i を 1 から scoresの要素数 まで 1 ずつ増やす)\n    k ← {{}}\n    cnt[k] ← cnt[k] + 1\n  endfor\n  return cnt"
+    },
+    {
+      "t": "list",
+      "items": [
+        "(scores[i] + 9) ÷ 10 の商",
+        "scores[i] ÷ 10 の商",
+        "scores[i] mod 10 + 1",
+        "scores[i] ÷ 10 の商 + 1"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

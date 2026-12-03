@@ -512,10 +512,16 @@ export default function Home() {
             <tbody>
               {KAMOKU_B_FACTS.map(([label, value]) => (
                 <tr key={label}>
-                  <th scope="row" className="w-32 border border-line bg-bg px-3 py-2 align-top font-bold sm:w-40">
+                  {/*
+                    行の名前（「試験時間」「プログラムの書き方」など）は、折り返さず、幅は中身ぴったり（w-px）にする。
+                    以前は幅を決めていた（w-32）ため、スマホで「プログラムの書き／方」のように言葉の途中で折れた。
+                    右の文と上の端をそろえる（align-top）のは、文が2行になったときに名前が真ん中に浮かないように
+                    （どのサイトの表とも同じ考え。packages/ui/src/table-layout.ts。2026-12-03）
+                  */}
+                  <th scope="row" className="w-px border border-line bg-bg px-3 py-2 align-top font-bold whitespace-nowrap">
                     {label}
                   </th>
-                  <td className="border border-line px-3 py-2">{value}</td>
+                  <td className="border border-line px-3 py-2 align-top">{value}</td>
                 </tr>
               ))}
             </tbody>

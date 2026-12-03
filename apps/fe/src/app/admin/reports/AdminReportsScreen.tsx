@@ -285,10 +285,11 @@ function RatingTable({ ratings }: { ratings: { questionId: string; score: number
                 <th scope="col" className="py-2 pr-4">
                   問題ID
                 </th>
-                <th scope="col" className="py-2 pr-4">
+                {/* 数の列（平均・件数）は、見出しも数も中央にそろえる（ほかの表と同じ考え。packages/ui/src/table-layout.ts。2026-12-03） */}
+                <th scope="col" className="py-2 pr-4 text-center whitespace-nowrap">
                   平均（星）
                 </th>
-                <th scope="col" className="py-2">
+                <th scope="col" className="py-2 text-center whitespace-nowrap">
                   件数
                 </th>
               </tr>
@@ -296,9 +297,9 @@ function RatingTable({ ratings }: { ratings: { questionId: string; score: number
             <tbody>
               {rows.map((r) => (
                 <tr key={r.questionId} className="border-b border-line">
-                  <td className="py-2 pr-4">{r.questionId}</td>
-                  <td className="py-2 pr-4">{r.average.toFixed(1)}</td>
-                  <td className="py-2">{r.count}</td>
+                  <td className="py-2 pr-4 whitespace-nowrap">{r.questionId}</td>
+                  <td className="py-2 pr-4 text-center tabular-nums">{r.average.toFixed(1)}</td>
+                  <td className="py-2 text-center tabular-nums">{r.count}</td>
                 </tr>
               ))}
             </tbody>

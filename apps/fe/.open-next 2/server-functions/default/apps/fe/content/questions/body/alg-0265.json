@@ -1,0 +1,64 @@
+{
+  "id": "alg-0265",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 1,
+  "theme": "重さの合計が上限を超えない範囲で，並んだ順にエレベーターに乗れる人数（加える前に調べる繰返しの条件）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "あるエレベーターでは，乗っている人の体重の合計が上限以下になるように乗せる。エレベーターの前に並んだ人は，並んだ順に1人ずつ乗る。ある人が乗ると体重の合計が上限を超えるときは，その人も，その人より後ろに並んだ人も乗らない。"
+    },
+    {
+      "t": "p",
+      "text": "関数 boardCount は，並んだ順に各人の体重（kg）を格納した整数型の配列 w と，体重の合計の上限 limit を受け取り，乗る人数を返す。w の要素と limit は全て正の整数である。ここで，and の左側の条件が false のときは，右側の条件は評価しない。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: boardCount(整数型の配列: w, 整数型: limit)\n  整数型: total ← 0   // 乗った人の体重の合計\n  整数型: i ← 1\n  while ((i ≦ wの要素数) and ({{a}}))\n    total ← total + w[i]\n    i ← i + 1\n  endwhile\n  return i − 1"
+    },
+    {
+      "t": "p",
+      "text": "boardCount({60, 75, 52, 80, 45}, 187) の戻り値は {{b}} である。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "total < limit",
+          "3"
+        ],
+        [
+          "total ≦ limit",
+          "4"
+        ],
+        [
+          "total + w[i] < limit",
+          "2"
+        ],
+        [
+          "total + w[i] ≦ limit",
+          "3"
+        ]
+      ],
+      "center": [
+        1
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

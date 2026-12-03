@@ -1,0 +1,96 @@
+{
+  "id": "alg-0257",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "oop",
+  "difficulty": 2,
+  "theme": "動いている間の start と止まっている間の stop を無視するストップウォッチのクラス",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "作業に掛かった時間を計る装置では，ストップウォッチを表すクラス StopWatch を使う。時刻は，装置を起動してからの経過秒数（整数）で表す。ストップウォッチは，止めてから再び動かすと，前に計った時間の続きから計る。StopWatch 型の変数には，インスタンスの参照が格納される。クラス StopWatch の説明を表に示す。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "種類",
+        "説明"
+      ],
+      "rows": [
+        [
+          "StopWatch()",
+          "コンストラクタ",
+          "running が false，startAt と total が 0 のインスタンスを生成する。"
+        ],
+        [
+          "running",
+          "メンバ変数（論理型）",
+          "動いているときは true，止まっているときは false"
+        ],
+        [
+          "startAt",
+          "メンバ変数（整数型）",
+          "最後に動かし始めた時刻"
+        ],
+        [
+          "total",
+          "メンバ変数（整数型）",
+          "最後に止めたときまでに計った時間の合計（秒）"
+        ],
+        [
+          "start(整数型: t)",
+          "メソッド",
+          "時刻 t にストップウォッチを動かす。プログラム1に示す。"
+        ],
+        [
+          "stop(整数型: t)",
+          "メソッド",
+          "時刻 t にストップウォッチを止める。プログラム1に示す。"
+        ],
+        [
+          "read(整数型: t)",
+          "メソッド（整数型）",
+          "時刻 t までに計った時間の合計（秒）を返す。プログラム1に示す。"
+        ]
+      ],
+      "caption": "表　クラス StopWatch の説明"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム1〕"
+    },
+    {
+      "t": "code",
+      "text": "○start(整数型: t)   // クラス StopWatch のメソッド\n  if (not running)\n    running ← true\n    startAt ← t\n  endif\n\n○stop(整数型: t)   // クラス StopWatch のメソッド\n  if (running)\n    total ← total + (t − startAt)\n    running ← false\n  endif\n\n○整数型: read(整数型: t)   // クラス StopWatch のメソッド\n  if (running)\n    return total + (t − startAt)\n  endif\n  return total"
+    },
+    {
+      "t": "p",
+      "text": "プログラム2の手続 main を呼び出すと，{{}} の順に出力される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム2〕"
+    },
+    {
+      "t": "code",
+      "text": "○main()\n  StopWatch: w ← StopWatch()\n  w.start(10)\n  w.start(25)\n  w.stop(40)\n  w.stop(55)\n  w.start(70)\n  w.read(85) の戻り値を出力する\n  w.stop(90)\n  w.read(100) の戻り値を出力する"
+    },
+    {
+      "t": "grid",
+      "items": [
+        "30，35",
+        "30，50",
+        "45，50",
+        "45，80"
+      ],
+      "cols": 4
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

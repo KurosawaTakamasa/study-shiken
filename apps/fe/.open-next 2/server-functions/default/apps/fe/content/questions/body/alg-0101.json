@@ -1,0 +1,60 @@
+{
+  "id": "alg-0101",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 2,
+  "theme": "値ごとの出現回数の集計",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "手続 tally は，文字列型の配列 words を受け取り，異なる値ごとの出現回数を数える。大域の配列 keys には現れた値を最初に現れた順に格納し，counts にはその値の出現回数を同じ要素番号で格納する。keys と counts が空の状態で tally を呼び出すと，どのような words に対しても，tally の終了時には，keys の各要素番号 k について，counts[k] は keys[k] の値が words に現れた回数と等しくなる。関数 indexOf は，配列 keys に値 w が格納されていればその要素番号を，格納されていなければ 0 を返す。"
+    },
+    {
+      "t": "p",
+      "text": "keys と counts が空の状態で，手続 tally を tally({\"red\", \"blue\", \"red\", \"green\", \"blue\", \"red\"}) として呼び出すと，counts は {{b}} となる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 文字列型の配列: keys ← {}   // 要素数0の配列\n大域: 整数型の配列: counts ← {}\n\n○tally(文字列型の配列: words)\n  整数型: i, k\n  for (i を 1 から wordsの要素数 まで 1 ずつ増やす)\n    k ← indexOf(keys, words[i])\n    if (k が 0 と等しい)\n      keysの末尾 に words[i] を追加する\n      countsの末尾 に {{a}} を追加する\n    else\n      counts[k] ← counts[k] + 1\n    endif\n  endfor"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "0",
+          "{2, 1, 0}"
+        ],
+        [
+          "0",
+          "{3, 2, 1}"
+        ],
+        [
+          "1",
+          "{1, 1, 1}"
+        ],
+        [
+          "1",
+          "{3, 2, 1}"
+        ]
+      ],
+      "center": [
+        0
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

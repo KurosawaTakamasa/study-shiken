@@ -1,0 +1,60 @@
+{
+  "id": "alg-0064",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 1,
+  "theme": "正方行列の対角線上の和",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 antiDiagSum は，n 行 n 列の整数型の二次元配列 m を受け取り，右上の成分から左下の成分へ向かう対角線上の成分の和を返す。"
+    },
+    {
+      "t": "p",
+      "text": "m が {{1, 2, 0}, {4, 5, 6}, {3, 8, 9}}（1行目が {1, 2, 0}）のとき，戻り値は {{b}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: antiDiagSum(整数型の二次元配列: m)\n  整数型: n ← mの行数\n  整数型: s ← 0\n  整数型: i\n  for (i を 1 から n まで 1 ずつ増やす)\n    s ← s + {{a}}\n  endfor\n  return s"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "m[i, n − i + 1]",
+          "8"
+        ],
+        [
+          "m[i, n − i + 1]",
+          "15"
+        ],
+        [
+          "m[i, n − i]",
+          "8"
+        ],
+        [
+          "m[n − i + 1, n − i + 1]",
+          "15"
+        ]
+      ],
+      "center": [
+        1
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

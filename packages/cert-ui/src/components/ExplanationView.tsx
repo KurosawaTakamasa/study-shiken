@@ -27,9 +27,15 @@
     カードの見出しが1列めの文字（例：「A（…）」）、その下に「判定 ◯」「理由 …」と、列の名前と中身を組で並べます。
     PC（640px 以上）では、今までどおりの表です。どちらか片方だけを CSS で出す（もう片方は display: none）ので、
     読み上げソフトにも、見えている方だけが読まれます。
+
+  ■ 表の列の並べ方（2026-12-03）
+    PC の表で、「選択肢」「判定」の見出しが「選択／肢」「判／定」と1文字ずつ折れ、「A」「×」がマスの左に寄っていたため、
+    共通のルール（packages/ui/src/table-layout.ts）で列ごとに並べ方を決めます。
+    中身の短い列（選択肢・判定など）は折り返さず・中央にそろえ・幅は中身ぴったりに、長い文の列は左寄せ・上寄せのままです。
 */
 
 import { splitBold, type CertExplBlock } from "@study-shiken/cert-core/explanation";
+import { analyzeTable, bodyCellClass, headCellClass } from "@study-shiken/ui/table-layout";
 
 import { CodeBlockView } from "./CodeBlockView";
 
@@ -167,7 +173,9 @@ function Block({ block }: { block: CertExplBlock }) {
           ))}
         </ul>
       );
-    case "table":
+    case "table": {
+      // 列ごとに「短い列（選択肢・判定など。折り返さない・中央）」か「文の列（左寄せ）」かを決める（packages/ui/src/table-layout.ts）
+      const layout = analyzeTable(block.head, block.rows);
       return (
         <figure>
           {/* スマホ（640px 未満）は、行ごとのカード */}
@@ -177,11 +185,11 @@ function Block({ block }: { block: CertExplBlock }) {
             max-sm:hidden ＝ スマホでは隠す（上のカードを出すため）
           */}
           <div className="overflow-x-auto max-sm:hidden">
-            <table className="w-full border-collapse text-left text-sm">
+            <table className="w-full border-collapse text-sm">
               <thead>
                 <tr>
                   {block.head.map((h, i) => (
-                    <th key={i} scope="col" className="border border-line bg-bg px-2 py-1 font-bold">
+                    <th key={i} scope="col" className={`border border-line bg-bg px-2 py-1 font-bold ${headCellClass(layout, i, h)}`}>
                       <Inline text={h} />
                     </th>
                   ))}
@@ -191,7 +199,7 @@ function Block({ block }: { block: CertExplBlock }) {
                 {block.rows.map((row, i) => (
                   <tr key={i}>
                     {row.map((cell, j) => (
-                      <td key={j} className="border border-line px-2 py-1 align-top">
+                      <td key={j} className={`border border-line px-2 py-1 ${bodyCellClass(layout, j, cell)}`}>
                         <Inline text={cell} />
                       </td>
                     ))}
@@ -203,6 +211,7 @@ function Block({ block }: { block: CertExplBlock }) {
           <Caption text={block.caption} />
         </figure>
       );
+    }
     case "flow":
       return (
         <figure>

@@ -1,0 +1,82 @@
+{
+  "id": "alg-0060",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 2,
+  "theme": "分類結果の評価（適合率と再現率）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "迷惑メールを判定するAIの性能を評価する。論理型の配列 actual にはメールが実際に迷惑メールであるかどうかを，論理型の配列 pred にはAIが迷惑メールと判定したかどうかを，同じ要素番号に格納している。"
+    },
+    {
+      "t": "p",
+      "text": "AIが迷惑メールと判定したもののうち実際に迷惑メールだった割合を適合率，実際の迷惑メールのうちAIが迷惑メールと判定できた割合を再現率という。手続 evaluate は，適合率と再現率を求めて出力する。ここで，tp，fp，fn はいずれも0にならないものとする。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "",
+        "AIの判定：迷惑メール",
+        "AIの判定：迷惑メールでない"
+      ],
+      "rows": [
+        [
+          "実際：迷惑メール",
+          "tp",
+          "fn"
+        ],
+        [
+          "実際：迷惑メールでない",
+          "fp",
+          "（数えない）"
+        ]
+      ],
+      "center": [
+        1,
+        2
+      ],
+      "caption": "表　判定結果の分類"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○evaluate(論理型の配列: actual, 論理型の配列: pred)\n  整数型: tp ← 0\n  整数型: fp ← 0\n  整数型: fn ← 0\n  整数型: i\n  for (i を 1 から actualの要素数 まで 1 ずつ増やす)\n    if (pred[i] and actual[i])\n      tp ← tp + 1\n    elseif ({{a}})\n      fp ← fp + 1\n    elseif ({{b}})\n      fn ← fn + 1\n    endif\n  endfor\n  tp ÷ (tp + fp) と tp ÷ (tp + fn) をこの順に出力する   /* 実数として計算する */"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "(not pred[i]) and actual[i]",
+          "pred[i] and (not actual[i])"
+        ],
+        [
+          "actual[i]",
+          "pred[i]"
+        ],
+        [
+          "not actual[i]",
+          "not pred[i]"
+        ],
+        [
+          "pred[i] and (not actual[i])",
+          "(not pred[i]) and actual[i]"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

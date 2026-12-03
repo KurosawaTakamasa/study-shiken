@@ -1,0 +1,61 @@
+{
+  "id": "alg-0105",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "recursion",
+  "difficulty": 2,
+  "theme": "べき乗の高速な計算（再帰）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "関数 pw は，整数 x と0以上の整数 n を受け取り，x の n 乗を返す。n が偶数なら x の (n ÷ 2) 乗を2乗し，奇数ならさらに x を掛けることで，掛け算の回数を減らしている。"
+    },
+    {
+      "t": "p",
+      "text": "関数 pw を pw(2, 13) として呼び出すと，戻り値は {{a}} であり，関数 pw は最初の呼出しを含めて {{b}} 回呼び出される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: pw(整数型: x, 整数型: n)\n  整数型: h\n  if (n が 0 と等しい)\n    return 1\n  endif\n  h ← pw(x, n ÷ 2 の商)\n  if (n mod 2 が 0 と等しい)\n    return h × h\n  endif\n  return h × h × x"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "4096",
+          "5"
+        ],
+        [
+          "8192",
+          "4"
+        ],
+        [
+          "8192",
+          "5"
+        ],
+        [
+          "8192",
+          "14"
+        ]
+      ],
+      "center": [
+        0,
+        1
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

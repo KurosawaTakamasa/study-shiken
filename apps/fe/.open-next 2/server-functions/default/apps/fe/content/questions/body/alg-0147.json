@@ -1,0 +1,65 @@
+{
+  "id": "alg-0147",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 3,
+  "theme": "文字列の最小の周期",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，文字列の文字の位置は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 period は，1文字以上の文字列 s を受け取り，s の先頭の p 文字の並びを繰り返すと s になるような p のうち，最小のものを返す。ここで，p は s の文字数 n の約数とする。例えば，s が \"abab\" のときは 2 を，\"aaa\" のときは 1 を，\"abc\" のときは 3 を返す。"
+    },
+    {
+      "t": "p",
+      "text": "関数 period を period(\"abaabaabaaba\") として呼び出したとき，プログラム中の α の if 文で文字どうしを比較する回数は，合計 {{b}} 回である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: period(文字列型: s)\n  整数型: n ← sの文字数\n  整数型: p, i\n  論理型: ok\n  for (p を 1 から n まで 1 ずつ増やす)\n    if (n mod p が 0 と等しい)\n      ok ← true\n      i ← p + 1\n      while (ok が true と等しい and i ≦ n)\n        if (s の i 文字目の文字 が s の ({{a}}) 文字目の文字 と等しくない)   /*** α ***/\n          ok ← false\n        endif\n        i ← i + 1\n      endwhile\n      if (ok が true と等しい)\n        return p\n      endif\n    endif\n  endfor\n  return n"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "i − p",
+          "9"
+        ],
+        [
+          "i − p",
+          "12"
+        ],
+        [
+          "i − p",
+          "30"
+        ],
+        [
+          "i − 1",
+          "7"
+        ],
+        [
+          "p",
+          "7"
+        ]
+      ],
+      "center": [
+        0,
+        1
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

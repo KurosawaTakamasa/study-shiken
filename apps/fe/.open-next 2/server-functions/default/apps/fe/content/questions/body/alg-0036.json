@@ -1,0 +1,57 @@
+{
+  "id": "alg-0036",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 2,
+  "theme": "重複する値の除去",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 unique は，1以上100以下の整数を要素にもつ整数型の配列 data を受け取り，同じ値が2回目以降に現れた要素を取り除いた配列を，元の並び順のまま返す。例えば，unique({3, 1, 3, 2, 1}) として呼び出すと {3, 1, 2} を返す。"
+    },
+    {
+      "t": "p",
+      "text": "配列 seen の要素番号 v の要素は，値 v が既に現れたかどうかを表す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型の配列: unique(整数型の配列: data)\n  論理型の配列: seen ← {100個の false}\n  整数型の配列: out ← {}   // 要素数0の配列\n  整数型: i\n  for (i を 1 から dataの要素数 まで 1 ずつ増やす)\n    if ({{a}})\n      outの末尾 に data[i] を追加する\n      {{b}}\n    endif\n  endfor\n  return out"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "seen[data[i]] が false と等しい",
+          "seen[data[i]] ← true"
+        ],
+        [
+          "seen[data[i]] が false と等しい",
+          "seen[i] ← true"
+        ],
+        [
+          "seen[data[i]] が true と等しい",
+          "seen[data[i]] ← false"
+        ],
+        [
+          "seen[i] が false と等しい",
+          "seen[i] ← true"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

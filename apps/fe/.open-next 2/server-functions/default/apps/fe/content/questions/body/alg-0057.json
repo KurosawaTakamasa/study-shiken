@@ -1,0 +1,60 @@
+{
+  "id": "alg-0057",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "recursion",
+  "difficulty": 2,
+  "theme": "ハノイの塔",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "ハノイの塔は，3本の棒 A，B，C と，大きさの異なる n 枚の円盤を使うパズルである。最初は全ての円盤が棒 A に大きい順に積まれている。1回に1枚ずつ円盤を移動し，小さい円盤の上に大きい円盤を置かずに，全ての円盤を棒 C に移す。円盤には小さい順に1から n の番号が付いている。"
+    },
+    {
+      "t": "p",
+      "text": "手続 hanoi は，n 枚の円盤を棒 from から棒 to に，棒 via を使って移動する手順を出力する。hanoi(3, \"A\", \"C\", \"B\") を呼び出すと，出力は全部で {{a}} 行であり，5行目には {{b}} と出力される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○hanoi(整数型: n, 文字型: from, 文字型: to, 文字型: via)\n  if (n が 0 と等しい)\n    return\n  endif\n  hanoi(n − 1, from, via, to)\n  \"円盤\" と n と from と \"から\" と to と \"へ\" をこの順に連結して出力する\n  hanoi(n − 1, via, to, from)"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "7",
+          "円盤1BからAへ"
+        ],
+        [
+          "7",
+          "円盤1CからAへ"
+        ],
+        [
+          "7",
+          "円盤2BからCへ"
+        ],
+        [
+          "8",
+          "円盤1BからAへ"
+        ]
+      ],
+      "center": [
+        0
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

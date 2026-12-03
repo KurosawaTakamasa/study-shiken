@@ -1,0 +1,64 @@
+{
+  "id": "alg-0149",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "search",
+  "difficulty": 2,
+  "theme": "ジャンプ探索（区間ごとに飛ばして探す探索）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 jumpSearch は，昇順に整列された整数型の配列 data から，値 target を探す。まず，data を先頭から w 個ずつの区間に分け，区間の末尾の要素と target を比べて，target が含まれ得る区間を探す。次に，その区間の要素を先頭から一つずつ調べる。data に target と等しい要素があればその要素番号を，なければ −1 を返す。data の要素の値は全て異なり，w は1以上とする。関数 min は，二つの引数のうち小さい方を返す。"
+    },
+    {
+      "t": "p",
+      "text": "data ＝ {2, 5, 8, 11, 14, 17, 20, 23, 26, 29} のとき，jumpSearch(data, 23, 3) を呼び出すと，for の繰返しの中で data[i] と target を比較する回数は {{b}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: jumpSearch(整数型の配列: data, 整数型: target, 整数型: w)\n  整数型: n ← dataの要素数\n  整数型: lo ← 1\n  整数型: hi ← min(w, n)\n  整数型: i\n  while ((hi < n) and ({{a}}))\n    lo ← hi + 1\n    hi ← min(hi + w, n)\n  endwhile\n  for (i を lo から hi まで 1 ずつ増やす)\n    if (data[i] が target と等しい)\n      return i\n    endif\n  endfor\n  return −1"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "data[hi] ≦ target",
+          "2"
+        ],
+        [
+          "data[hi] < target",
+          "3"
+        ],
+        [
+          "data[hi] < target",
+          "2"
+        ],
+        [
+          "data[hi] > target",
+          "3"
+        ],
+        [
+          "data[hi] ≦ target",
+          "3"
+        ]
+      ],
+      "center": [
+        1
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

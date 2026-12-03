@@ -1,0 +1,87 @@
+{
+  "id": "alg-0142",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "oop",
+  "difficulty": 3,
+  "theme": "上位の承認者へ回していく承認経路",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "ある会社の経費の申請は，最初に申請を受け付けた承認者から上位の承認者へ順に回され，承認できる承認者が現れた時点で承認される。最上位の承認者まで回しても承認されなかった申請は，却下となる。"
+    },
+    {
+      "t": "p",
+      "text": "クラス Approver は承認者を表す。Approver 型の変数，配列の要素，メンバ変数には，インスタンスの参照が格納される。クラス Approver の説明を表に示す。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "種類",
+        "説明"
+      ],
+      "rows": [
+        [
+          "limit",
+          "メンバ変数（整数型）",
+          "承認できる金額の上限。申請の金額がこの値以下であれば承認できる"
+        ],
+        [
+          "boss",
+          "メンバ変数（Approver）",
+          "上位の承認者の参照。上位の承認者がいないときは未定義"
+        ],
+        [
+          "absent",
+          "メンバ変数（論理型）",
+          "不在のとき true。不在の承認者は承認しない"
+        ],
+        [
+          "count",
+          "メンバ変数（整数型）",
+          "承認した件数"
+        ],
+        [
+          "Approver(整数型: m, Approver: up)",
+          "コンストラクタ",
+          "limit が m，boss が up，absent が false，count が 0 のインスタンスを生成する。"
+        ]
+      ],
+      "caption": "表　クラス Approver の説明"
+    },
+    {
+      "t": "p",
+      "text": "手続 approve は，最初に申請を受け付ける承認者 first と申請の金額 amount を受け取り，申請を処理する。"
+    },
+    {
+      "t": "p",
+      "text": "次のプログラムにおいて，手続 main を呼び出すと，{{}} の順に出力される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○approve(Approver: first, 整数型: amount)\n  Approver: p ← first\n  while (p が 未定義でない)\n    if (p.absent が false と等しい and amount ≦ p.limit)\n      p.count ← p.count + 1\n      繰返し処理を終了する\n    endif\n    p ← p.boss\n  endwhile\n\n○main()\n  Approver: d ← Approver(100, 未定義)\n  Approver: c ← Approver(30, d)\n  Approver: b ← Approver(10, c)\n  Approver: e ← Approver(50, d)\n  Approverの配列: from ← {b, b, e, b, b, b, e}\n  整数型の配列: amt ← {10, 25, 40, 60, 25, 120, 70}\n  整数型: i\n  for (i を 1 から fromの要素数 まで 1 ずつ増やす)\n    if (i が 5 と等しい)\n      c.absent ← true\n    endif\n    approve(from[i], amt[i])\n  endfor\n  b.count，c.count，d.count，e.count をこの順に出力する"
+    },
+    {
+      "t": "grid",
+      "items": [
+        "0，2，3，1",
+        "1，1，2，1",
+        "1，1，3，1",
+        "1，1，4，1",
+        "1，2，2，1"
+      ],
+      "cols": 3
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

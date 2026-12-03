@@ -1,0 +1,37 @@
+{
+  "id": "alg-0097",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 1,
+  "theme": "最大値と2番目に大きい値",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{}} に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "手続 top2 は，要素数2以上で，同じ値を含まない整数型の配列 data を受け取り，最大値と2番目に大きい値をこの順に出力する。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○top2(整数型の配列: data)\n  整数型: first, second, i\n  if (data[1] > data[2])\n    first ← data[1]\n    second ← data[2]\n  else\n    first ← data[2]\n    second ← data[1]\n  endif\n  for (i を 3 から dataの要素数 まで 1 ずつ増やす)\n    if (data[i] > first)\n      {{}}\n      first ← data[i]\n    elseif (data[i] > second)\n      second ← data[i]\n    endif\n  endfor\n  first と second をこの順に出力する"
+    },
+    {
+      "t": "list",
+      "items": [
+        "data[i] ← first",
+        "second ← data[i]",
+        "first ← second",
+        "second ← first"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

@@ -1,0 +1,106 @@
+{
+  "id": "alg-0263",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "list",
+  "difficulty": 3,
+  "theme": "値の昇順に並んだ単方向リストから，2個以上現れる値の要素を全て取り除く（ダミーの要素と，残すことが決まった最後の要素の参照）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えと，記述中の {{c}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "クラス ListElement は，正の整数を格納する単方向リストの要素を表す。ListElement のメンバ変数とコンストラクタを，表1と表2に示す。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "メンバ変数",
+        "型",
+        "説明"
+      ],
+      "rows": [
+        [
+          "val",
+          "整数型",
+          "要素の値"
+        ],
+        [
+          "next",
+          "ListElement",
+          "次の要素の参照。次の要素がないときは未定義"
+        ]
+      ],
+      "caption": "表1　クラス ListElement のメンバ変数"
+    },
+    {
+      "t": "table",
+      "head": [
+        "コンストラクタ",
+        "説明"
+      ],
+      "rows": [
+        [
+          "ListElement(整数型: v)",
+          "val が v で，next が未定義の要素を生成する"
+        ]
+      ],
+      "caption": "表2　クラス ListElement のコンストラクタ"
+    },
+    {
+      "t": "p",
+      "text": "関数 removeDup は，値の昇順に並んだ単方向リストの先頭の要素の参照 head を受け取り，2個以上の要素に現れる値について，その値をもつ要素を全てリストから取り除き，取り除いた後のリストの先頭の要素の参照を返す。全ての要素を取り除いたときは未定義を返す。removeDup は，先頭の要素の手前にダミーの要素 dummy を置き，取り除かずに残すことが決まった要素のうち最後のもの（まだないときは dummy）を prev で参照しながら，リストを先頭から調べる。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○ListElement: removeDup(ListElement: head)\n  ListElement: dummy ← ListElement(0)\n  ListElement: prev ← dummy\n  ListElement: cur ← head\n  整数型: v\n  dummy.next ← head\n  while (cur が 未定義でない)\n    if ((cur.next が 未定義でない) and (cur.next.val が cur.val と等しい))\n      v ← cur.val\n      while ((cur が 未定義でない) and (cur.val が v と等しい))\n        cur ← cur.next\n      endwhile\n      {{a}}\n    else\n      {{b}}\n      cur ← cur.next\n    endif\n  endwhile\n  return dummy.next"
+    },
+    {
+      "t": "p",
+      "text": "値が 1 → 2 → 2 → 3 → 4 → 4 → 4 → 5 の順に並んだリストの先頭の要素の参照を引数として removeDup を呼び出したとき，戻り値からたどった要素の値は，先頭から順に {{c}} である。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": [
+        [
+          "prev.next ← cur",
+          "prev ← cur",
+          "1，3，5"
+        ],
+        [
+          "prev.next ← cur",
+          "prev ← cur",
+          "1，2，3，4，5"
+        ],
+        [
+          "prev.next ← cur",
+          "prev.next ← cur",
+          "5"
+        ],
+        [
+          "prev ← cur",
+          "prev ← cur",
+          "1，2，2，3，4，4，4，5"
+        ],
+        [
+          "prev ← cur",
+          "prev ← cur",
+          "1，3，5"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

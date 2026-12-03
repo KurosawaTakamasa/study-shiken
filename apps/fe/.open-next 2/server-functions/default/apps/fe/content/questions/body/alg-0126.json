@@ -1,0 +1,65 @@
+{
+  "id": "alg-0126",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "recursion",
+  "difficulty": 3,
+  "theme": "交換による順列の生成（再帰）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "手続 perm は，大域の文字型の配列 p の要素の並べ方（順列）を全て出力する。perm(k) は，p[1]〜p[k − 1] を固定したまま，i を k から p の要素数まで増やしながら，p[k] と p[i] を交換してから perm(k + 1) を呼び出し，戻ってきたら交換を元に戻す，という方法で p[k] 以降の並べ方を順に作る。"
+    },
+    {
+      "t": "p",
+      "text": "p が {\"A\", \"B\", \"C\", \"D\"} のとき，perm(1) を呼び出すと，24通りの文字列が1行に一つずつ出力される。このとき，13番目に出力される文字列は {{a}} であり，perm は最初の呼出しを含めて {{b}} 回呼び出される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 文字型の配列: p\n\n○perm(整数型: k)\n  整数型: i\n  文字型: tmp\n  if (k が pの要素数 と等しい)\n    p[1]，p[2]，…，p[pの要素数] の文字をこの順に続けて1行に出力する\n    return\n  endif\n  for (i を k から pの要素数 まで 1 ずつ増やす)\n    tmp ← p[k]\n    p[k] ← p[i]\n    p[i] ← tmp\n    perm(k + 1)\n    tmp ← p[k]\n    p[k] ← p[i]\n    p[i] ← tmp\n  endfor"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "CABD",
+          "41"
+        ],
+        [
+          "CABD",
+          "24"
+        ],
+        [
+          "CBAD",
+          "41"
+        ],
+        [
+          "CBAD",
+          "24"
+        ],
+        [
+          "CBAD",
+          "85"
+        ]
+      ],
+      "center": [
+        0,
+        1
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

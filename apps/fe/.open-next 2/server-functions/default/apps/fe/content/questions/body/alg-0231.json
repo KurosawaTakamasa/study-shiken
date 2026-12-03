@@ -1,0 +1,96 @@
+{
+  "id": "alg-0231",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "list",
+  "difficulty": 3,
+  "theme": "単方向リストの隣り合う2要素ずつの入替え（参照の付替え）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}}，及び記述中の {{c}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "手続 swapPairs は，単方向リストの要素を先頭から2個ずつ組にして，各組の2個の要素の順序を入れ替える。要素の値は書き換えずに，次の要素の参照を付け替えることで入れ替える。要素の個数が奇数のときは，最後の1個はそのまま残す。例えば，値が 1，2，3 の順に並んだリストは，2，1，3 の順に並ぶ。"
+    },
+    {
+      "t": "p",
+      "text": "リストの各要素は，クラス ListElement を用いて表現する。クラス ListElement のメンバ変数の説明を表に示す。ListElement 型の変数は，クラス ListElement のインスタンスの参照を格納するものとする。大域変数 listHead には，リストの先頭の要素の参照があらかじめ格納されている。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "メンバ変数",
+        "型",
+        "説明"
+      ],
+      "rows": [
+        [
+          "val",
+          "整数型",
+          "要素の値。"
+        ],
+        [
+          "next",
+          "ListElement",
+          "次の要素の参照。次の要素がないときの状態は未定義。"
+        ]
+      ],
+      "caption": "表　クラス ListElement のメンバ変数"
+    },
+    {
+      "t": "p",
+      "text": "なお，演算子 and は，左側の式が false のときは右側の式を評価しない。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: ListElement: listHead   // リストの先頭の要素の参照\n\n○swapPairs()\n  ListElement: prev ← 未定義の値   // 入れ替える組の直前の要素\n  ListElement: first ← listHead    // 入れ替える組の前側の要素\n  ListElement: second              // 入れ替える組の後ろ側の要素\n  while ((first が 未定義でない) and (first.next が 未定義でない))\n    second ← first.next\n    first.next ← second.next\n    second.next ← first\n    if (prev が 未定義)\n      listHead ← second\n    else\n      prev.next ← {{a}}\n    endif\n    prev ← {{b}}\n    first ← first.next\n  endwhile"
+    },
+    {
+      "t": "p",
+      "text": "値が 1，2，3，4，5 の順に並んだリストに対して，正しく作成した手続 swapPairs を呼び出した後に，listHead から次の要素の参照を順にたどると，値は {{c}} の順に並ぶ。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": [
+        [
+          "first",
+          "first",
+          "2，1，3，5"
+        ],
+        [
+          "second",
+          "second",
+          "2，4，3，5"
+        ],
+        [
+          "second",
+          "first.next",
+          "swapPairs の繰返しが終わらない"
+        ],
+        [
+          "second",
+          "first",
+          "1，4，3，5"
+        ],
+        [
+          "second",
+          "first",
+          "2，1，4，3，5"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}

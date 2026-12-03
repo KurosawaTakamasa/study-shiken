@@ -1,0 +1,41 @@
+{
+  "id": "alg-0058",
+  "source": "legacy",
+  "category": "algorithm",
+  "subCategory": "numeric",
+  "difficulty": 2,
+  "theme": "2進数の文字列の加算",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{}} に入れる正しい答えを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "関数 addBinary は，\"0\" と \"1\" だけから成る，同じ文字数の二つの文字列 x，y を受け取り，それぞれを符号なしの2進数とみなしたときの和を2進数の文字列で返す。例えば，addBinary(\"1011\", \"0110\") として呼び出すと \"10001\" を返す。"
+    },
+    {
+      "t": "p",
+      "text": "関数 int は文字 \"0\" 又は \"1\" を整数 0 又は 1 に変換し，関数 str は整数 0 又は 1 を文字列 \"0\" 又は \"1\" に変換する。演算子 + は文字列の連結を表す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○文字列型: addBinary(文字列型: x, 文字列型: y)\n  文字列型: r ← \"\"\n  整数型: carry ← 0\n  整数型: i, s\n  for (i を xの文字数 から 1 まで 1 ずつ減らす)\n    s ← int(x の i 文字目の文字) + int(y の i 文字目の文字) + carry\n    r ← str(s mod 2) + r\n    carry ← {{}}\n  endfor\n  if (carry が 1 と等しい)\n    r ← \"1\" + r\n  endif\n  return r"
+    },
+    {
+      "t": "list",
+      "items": [
+        "s ÷ 2 の商",
+        "s mod 2",
+        "s − 1",
+        "1"
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "reviewed"
+}

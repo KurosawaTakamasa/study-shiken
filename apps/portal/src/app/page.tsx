@@ -27,6 +27,8 @@
 
 import type { ReactNode } from "react";
 
+import { analyzeTable, bodyCellClass, headCellClass } from "@study-shiken/ui/table-layout";
+
 import { JsonLd } from "@/components/JsonLd";
 import { buttonClass } from "@/components/ui/Button";
 import { Card, PageHeader } from "@/components/ui/Card";
@@ -300,11 +302,15 @@ function CategorySection({ category, exams }: { category: ExamCategory; exams: E
  * 表とカードは同じ table.rows から作るので、内容がずれることはない。どちらか一方は display: none で、画面にも読み上げにも1つしか出ない。
  * <dl> ＝ 「項目名（dt）と中身（dd）」の組を並べる HTML の要素。読み上げソフトにも組として伝わります。
  *
+ * PC の表の列の並べ方（折り返し・左右と上下のそろえ方）は、どのサイトの表とも同じ共通のルール
+ * （packages/ui/src/table-layout.ts。2026-12-03）で決める。「100分」のような短い列は中央に、行の名前の列は折り返さない。
+ *
  * @param props.table 比べる表
  */
 function CompareView({ table }: { table: CompareTable }) {
   // head の1つめは空（行の見出しの列）なので、2つめから後が試験の名前
   const cols = table.head.slice(1).map((name, i) => ({ name, col: i + 1 }));
+  const layout = analyzeTable(table.head, table.rows);
   return (
     <>
       <div className="space-y-4 sm:hidden" data-testid="compare-cards">
@@ -324,11 +330,11 @@ function CompareView({ table }: { table: CompareTable }) {
       </div>
       {/* PC：表。表が画面の幅より広いときは、表の中だけ横に動かせる（ページ全体ははみ出さない） */}
       <div className="overflow-x-auto max-sm:hidden" data-testid="compare-table">
-        <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
+        <table className="w-full min-w-[32rem] border-collapse text-sm">
           <thead>
             <tr>
               {table.head.map((h, i) => (
-                <th key={i} scope="col" className="border border-line bg-bg px-3 py-2 font-bold">
+                <th key={i} scope="col" className={`border border-line bg-bg px-3 py-2 font-bold ${headCellClass(layout, i, h)}`}>
                   {h}
                 </th>
               ))}
@@ -337,11 +343,11 @@ function CompareView({ table }: { table: CompareTable }) {
           <tbody>
             {table.rows.map(([label, ...cells]) => (
               <tr key={label}>
-                <th scope="row" className="border border-line bg-bg px-3 py-2 align-top font-bold">
+                <th scope="row" className={`border border-line bg-bg px-3 py-2 font-bold ${bodyCellClass(layout, 0, label)}`}>
                   {label}
                 </th>
                 {cells.map((cell, i) => (
-                  <td key={i} className="border border-line px-3 py-2 align-top">
+                  <td key={i} className={`border border-line px-3 py-2 ${bodyCellClass(layout, i + 1, cell)}`}>
                     {cell}
                   </td>
                 ))}

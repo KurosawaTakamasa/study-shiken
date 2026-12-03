@@ -35,6 +35,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { analyzeTable, bodyCellClass, headCellClass, nodeText } from "@study-shiken/ui/table-layout";
+
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { LinkButton } from "@/components/ui/Button";
@@ -300,8 +302,15 @@ export function Bullets({ items }: { items: ReactNode[] }) {
  * 3列・4列の表を 375px の幅に入れると、横にスクロールしないと読めず、見出しも「試験時／間」のように折れるためです。
  * カードの見出しが行の見出し（1列め）、その下に「列の名前｜中身」の組を並べます（解説の表 ExplanationView.tsx と同じ形）。
  * PC では今までどおりの表です。どちらか片方だけを CSS で出すので、読み上げソフトにも見えている方だけが読まれます。
+ *
+ * PC の表の列の並べ方は、どのサイトの表とも同じ共通のルール（packages/ui/src/table-layout.ts。2026-12-03）で決めます。
+ * 「配点」「24%」のような短い列は折り返さず・中央に、「試験コード」のような行の名前の列は折り返さず・左寄せにして、
+ * 「認定の有効／期間」のように短い言葉が途中で折れたり、「24%」がマスの左に寄ったりしないようにします。
  */
 export function ArticleTable({ caption, head, rows }: { caption: string; head: string[]; rows: ReactNode[][] }) {
+  // マスには <Link> なども入るので、字数を数えるために、まず文字だけを取り出す（nodeText）
+  const textRows = rows.map((row) => row.map(nodeText));
+  const layout = analyzeTable(head, textRows);
   return (
     <>
       {/* スマホ：行ごとのカード（sm:hidden ＝ 640px 以上では隠す） */}
@@ -337,9 +346,9 @@ export function ArticleTable({ caption, head, rows }: { caption: string; head: s
           <caption className="mb-1 text-left font-bold">{caption}</caption>
           <thead>
             <tr>
-              {head.map((h) => (
+              {head.map((h, i) => (
                 // scope="col" ＝ 「この見出しは、下の列の見出しです」という印
-                <th key={h} scope="col" className="border border-line bg-[#f3f6fb] px-3 py-2 text-left">
+                <th key={h} scope="col" className={`border border-line bg-[#f3f6fb] px-3 py-2 ${headCellClass(layout, i, h)}`}>
                   {h}
                 </th>
               ))}
@@ -351,11 +360,11 @@ export function ArticleTable({ caption, head, rows }: { caption: string; head: s
                 {row.map((cell, j) =>
                   j === 0 ? (
                     // scope="row" ＝ 「この見出しは、右の行の見出しです」という印
-                    <th key={j} scope="row" className="border border-line px-3 py-2 text-left font-bold">
+                    <th key={j} scope="row" className={`border border-line px-3 py-2 font-bold ${bodyCellClass(layout, j, textRows[i][j])}`}>
                       {cell}
                     </th>
                   ) : (
-                    <td key={j} className="border border-line px-3 py-2">
+                    <td key={j} className={`border border-line px-3 py-2 ${bodyCellClass(layout, j, textRows[i][j])}`}>
                       {cell}
                     </td>
                   ),

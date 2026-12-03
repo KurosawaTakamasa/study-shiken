@@ -19,6 +19,7 @@ import Link from "next/link";
 
 import { AREAS, TOPICS } from "@study-shiken/joho1-core/topics";
 import { WORDS } from "@study-shiken/joho1-core/words";
+import { analyzeTable, bodyCellClass, headCellClass } from "@study-shiken/ui/table-layout";
 import { Tabs, type TabItem } from "@study-shiken/ui/Tabs";
 
 import { JsonLd } from "@/components/JsonLd";
@@ -68,6 +69,14 @@ const PAST_FORM: Record<string, string> = {
 };
 
 /** トップページ */
+/*
+  「これまでの試験の形」の表の中身。列の並べ方（短い「大問」「配点」の列は折り返さず・中央・幅は最小、
+  「中身」の列は左寄せ）は、どのサイトの表とも同じ共通のルール（packages/ui/src/table-layout.ts）で決める（2026-12-03）。
+*/
+const FORM_HEAD = ["大問", "中身", "配点"];
+const FORM_ROWS = MOCK_PLAN.map((p) => [p.title, PAST_FORM[p.slot], `${p.points}点`]);
+const FORM_LAYOUT = analyzeTable(FORM_HEAD, FORM_ROWS);
+
 export default function Home() {
   const sets = loadSets();
   const mocks = sets.filter((s) => s.mode === "mock");
@@ -217,20 +226,24 @@ export default function Home() {
             これまでの試験（2025年・2026年の本試験・追再試験と試作問題）は、どれも次の形でした。このサイトの模擬試験も、同じ形・{MOCK_MINUTES}分・{MOCK_POINTS}点で作っています。2027年の大問の形は、公式には発表されていません。
           </p>
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left text-sm">
+            <table className="w-full border-collapse text-sm">
               <thead>
                 <tr>
-                  <th scope="col" className="border border-line bg-bg px-2 py-1 whitespace-nowrap">大問</th>
-                  <th scope="col" className="border border-line bg-bg px-2 py-1">中身</th>
-                  <th scope="col" className="border border-line bg-bg px-2 py-1 whitespace-nowrap">配点</th>
+                  {FORM_HEAD.map((h, i) => (
+                    <th key={h} scope="col" className={`border border-line bg-bg px-2 py-1 ${headCellClass(FORM_LAYOUT, i, h)}`}>
+                      {h}
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
-                {MOCK_PLAN.map((p) => (
-                  <tr key={p.slot}>
-                    <td className="border border-line px-2 py-1 whitespace-nowrap">{p.title}</td>
-                    <td className="border border-line px-2 py-1">{PAST_FORM[p.slot]}</td>
-                    <td className="border border-line px-2 py-1 tabular-nums whitespace-nowrap">{p.points}点</td>
+                {FORM_ROWS.map((row, r) => (
+                  <tr key={MOCK_PLAN[r].slot}>
+                    {row.map((cell, j) => (
+                      <td key={j} className={`border border-line px-2 py-1 tabular-nums ${bodyCellClass(FORM_LAYOUT, j, cell)}`}>
+                        {cell}
+                      </td>
+                    ))}
                   </tr>
                 ))}
               </tbody>

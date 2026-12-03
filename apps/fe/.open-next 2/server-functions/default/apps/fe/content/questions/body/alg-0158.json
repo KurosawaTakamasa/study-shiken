@@ -1,0 +1,65 @@
+{
+  "id": "alg-0158",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "stack-queue",
+  "difficulty": 3,
+  "theme": "キューを使ったラウンドロビン方式の処理の終了時刻",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "1台の処理装置で，n 個のジョブをラウンドロビン方式で実行する。ジョブには1から n までの番号が付いており，全てのジョブは時刻 0 に，番号の順にキューに並ぶ。キューの先頭のジョブを取り出し，最大 q 単位時間だけ実行する。実行が終わっていないジョブはキューの末尾に戻し，実行が終わったジョブは，その時刻を記録する。ジョブの切替えに掛かる時間は無視する。"
+    },
+    {
+      "t": "p",
+      "text": "関数 roundRobin は，ジョブ i の実行に必要な時間を格納した整数型の配列 need と，1回に実行する時間の上限 q（1以上）を受け取り，ジョブ i の実行が終わった時刻を i 番目の要素に格納した配列を返す。関数 min は二つの引数のうち小さい方を，関数 max は大きい方を返す。"
+    },
+    {
+      "t": "p",
+      "text": "roundRobin({5, 2, 7, 3}, 2) の戻り値は {{b}} である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型の配列: roundRobin(整数型の配列: need, 整数型: q)\n  整数型: n ← needの要素数\n  整数型の配列: rest ← {n個の 0}   // 残りの実行時間\n  整数型の配列: fin ← {n個の 0}    // 実行が終わった時刻\n  整数型の配列: queue ← {}   // 要素数0の配列\n  整数型: time ← 0\n  整数型: i, p, run\n  for (i を 1 から n まで 1 ずつ増やす)\n    rest[i] ← need[i]\n    queueの末尾 に i を追加する\n  endfor\n  while (queueの要素数 > 0)\n    p ← queue[1]\n    queueの先頭の要素を削除する   // 後ろの要素は一つずつ前に詰める\n    run ← {{a}}\n    time ← time + run\n    rest[p] ← rest[p] − run\n    if (rest[p] > 0)\n      queueの末尾 に p を追加する\n    else\n      fin[p] ← time\n    endif\n  endwhile\n  return fin"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "min(q, rest[p])",
+          "{14, 4, 17, 13}"
+        ],
+        [
+          "q",
+          "{16, 4, 20, 14}"
+        ],
+        [
+          "max(q, rest[p])",
+          "{5, 7, 14, 17}"
+        ],
+        [
+          "min(q, rest[p])",
+          "{13, 2, 16, 12}"
+        ],
+        [
+          "q",
+          "{14, 4, 17, 13}"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "reviewed"
+}
