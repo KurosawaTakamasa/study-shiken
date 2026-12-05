@@ -20,6 +20,8 @@ export const SITE: CertSite = {
   appName: "AWS AI ビジネスストラテジスト模試",
   // ホーム画面のアイコンの下に出る短い名前（長いと「…」で切れるので短く）
   shortName: "AWS AIB 模試",
+  // スマホのヘッダーでだけ使う短い表示名（2026-12-06 開発者の決定。packages/cert-ui/src/site.ts の headerShortName）
+  headerShortName: "AI ビジネス/ストラテジスト模試",
   examLabel: "AWS 認定 AI Business Strategist",
   description:
     "AWS 認定 AI Business Strategist（AIB-C01）の無料の模擬試験（ベータ試験と同じ85問・170分）と、分野別の練習・1問ずつのモード。全問に解説つき。",

@@ -23,7 +23,7 @@ import { HEADER_BRAND_LINK, HEADER_CTA, HEADER_GHOST, HEADER_INNER, HEADER_NAV_L
 import { Logo } from "@study-shiken/ui/Logo";
 
 import { MobileMenu } from "@/components/MobileMenu";
-import { APP_NAME, SITE_NAME } from "@/lib/brand";
+import { APP_NAME, HEADER_SHORT_NAME, SITE_NAME } from "@/lib/brand";
 import { signOutUser, useAuthStatus } from "@/lib/use-auth-status";
 import { useMounted } from "@/lib/use-mounted";
 
@@ -112,14 +112,10 @@ const NAV_LINK_CLASS = HEADER_NAV_LINK;
 */
 
 /*
-  アプリ名を「基本情報技術者試験」と「科目B模試」に分ける位置（2026-11-27 の使いやすさの改善 B。2026-11-29 に見直し）。
-  2026-11-27 は、スマホ幅でアプリ名をいつもここで2行に分けて、ロゴの横にボタンを並べていました。
-  2026-11-29 からスマホのヘッダーは「ロゴ」と「メニュー」ボタンの1段（MobileMenu.tsx）になり、横に余裕ができたので、
-  アプリ名は1行で出し、入りきらない狭い画面（320px など）のときだけ、ここで折り返します
-  （前と後ろを、それぞれ折り返さないかたまり〈inline-block〉にする。言葉の途中では割れない）。
-  名前は brand.ts から読むので、「科目B」が見つからないとき（名前を変えたとき）は分けずに出します。
+  2026-11-27〜12-05 は、スマホ幅でアプリ名を「科目B」の前で2行に分けていました（APP_NAME_BREAK）。
+  2026-12-06 からは、スマホのヘッダーでは短い表示名（HEADER_SHORT_NAME「基本情報 科目B模試」）を出すので、分ける必要がなくなりました
+  （開発者の決定。ロゴのシンボルを入れて、横の幅が足りなくなったため）。PC では今までどおり APP_NAME を1行で出します。
 */
-const APP_NAME_BREAK = APP_NAME.indexOf("科目B");
 
 /** ヘッダー（受け取る値はない） */
 export function Header() {
@@ -169,31 +165,13 @@ export function Header() {
         */}
         <Link href="/" className={HEADER_BRAND_LINK}>
           {/* ロゴ（シンボル＋「スタディしけん」＋アプリ名。packages/ui/src/Logo.tsx。2026-12-05） */}
-          {/*
-            アプリ名は長い（「基本情報技術者試験科目B模試」）ので、スマホ幅では少し小さく（15px）して1行に収め、
-            入りきらないときだけ「科目B」の前で折り返す（上の APP_NAME_BREAK の説明）。
-            max-sm:inline-block ＝ 640px 未満のときだけ、それぞれを折り返さないかたまりにする（PC では今までどおり）。
-          */}
-          <Logo
-            tone="onDark"
-            siteName={SITE_NAME}
-            examName={
-              APP_NAME_BREAK > 0 ? (
-                <>
-                  <span className="max-sm:inline-block">{APP_NAME.slice(0, APP_NAME_BREAK)}</span>
-                  <span className="max-sm:inline-block">{APP_NAME.slice(APP_NAME_BREAK)}</span>
-                </>
-              ) : (
-                APP_NAME
-              )
-            }
-          />
+          {/* スマホの幅では、短い表示名にする（Logo の examNameShort。PC・見出し・題名は APP_NAME のまま） */}
+          <Logo tone="onDark" siteName={SITE_NAME} examName={APP_NAME} examNameShort={HEADER_SHORT_NAME} />
         </Link>
         {/* 出題モードは、このサイトのいちばん大事な入口なので、ほかのリンク（text-sm）より大きく太くし、アイコンも付ける */}
         {/*
           ヘッダーの並べ方（リンクが4つになったので、2026-11-15 に見直し）
             ・幅 1024px 未満：1行目に「ロゴ」と「ボタン」、2行目に4つのリンク（order-last w-full）。
-              スマホ幅でも1行目に収まるよう、アプリ名を2行に分けている（2026-11-27。APP_NAME_BREAK の説明）。
               1行に全部を詰めると、ログイン中のボタン（マイページ・ログアウト）が中途半端に折り返してしまうため、
               はじめから「2行目はリンクの行」と決めて、きれいにそろえる。
             ・幅 1024px 以上（lg:）：全部を1行に並べる。

@@ -47,6 +47,12 @@ export type CertSite = {
   appName: string;
   /** ホーム画面のアイコンの下に出る短い名前（PWA の short_name。長いと「…」で切れるので短くしたもの） */
   shortName: string;
+  /**
+   * スマホの幅のヘッダーでだけ使う、短い表示名（例：「クラウドプラクティショナー模試」）。
+   * 2026-12-06 開発者の決定。appName のままだと、スマホのヘッダーで3行になるため。PC・見出し・題名・検索の名前は appName のまま。
+   * 「/」は、スマホで2行になるときに折り返してよい位置（画面には出ない。packages/ui/src/Logo.tsx の shortNameParts）。
+   */
+  headerShortName: string;
   /** 画面に出す試験の名前（例：「AWS 認定 クラウドプラクティショナー」） */
   examLabel: string;
   /** サイトの説明（検索結果の説明と、PWA の説明に使う） */

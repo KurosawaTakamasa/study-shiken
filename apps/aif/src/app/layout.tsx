@@ -29,7 +29,7 @@ import { SiteFooter } from "@study-shiken/ui/SiteFooter";
 
 import { HeaderAuth } from "@/components/HeaderAuth";
 import { MobileMenu } from "@/components/MobileMenu";
-import { APP_DESCRIPTION, APP_NAME, DISCLAIMER, PORTAL_ORIGIN, PRIVACY_URL, SHORT_NAME, SITE_NAME, SITE_ORIGIN, TERMS_URL } from "@/lib/brand";
+import { APP_DESCRIPTION, APP_NAME, DISCLAIMER, HEADER_SHORT_NAME, PORTAL_ORIGIN, PRIVACY_URL, SHORT_NAME, SITE_NAME, SITE_ORIGIN, TERMS_URL } from "@/lib/brand";
 
 import "./globals.css";
 
@@ -115,7 +115,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               スマホ幅では名前を少し小さく（15px）して、右の「メニュー」ボタンと並んでも、名前が言葉の途中で折れないようにする（2026-11-30）
             */}
             <Link href="/" className={HEADER_BRAND_LINK}>
-              <Logo tone="onDark" siteName={SITE_NAME} examName={APP_NAME} />
+              <Logo tone="onDark" siteName={SITE_NAME} examName={APP_NAME} examNameShort={HEADER_SHORT_NAME} />
             </Link>
             <nav aria-label="出題モード" className="flex gap-1 text-[15px] font-bold max-sm:hidden">
               {NAV.map((n) => (

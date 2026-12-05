@@ -95,12 +95,36 @@ const SIZES = {
 } as const;
 
 /**
+ * 短い表示名を「/」の位置で区切り、区切りごとに折り返さないかたまり（inline-block）にする。
+ * スマホの狭いヘッダーでは、短い表示名でも2行になることがある（「クラウドプラクティショナー模試」など）。
+ * そのとき、ブラウザに任せると「…ショナ／ー模試」や「AI／ビジネス…」のように、言葉の途中や変な所で折れてしまう。
+ * かたまりにしておけば、折れるのはかたまりの間だけになる（jp-wrap.css の「言葉の途中で折らない」と同じ考え）。
+ * 「/」そのものは画面に出さない。
+ *
+ * @param name 短い表示名（例 "AI ビジネス/ストラテジスト模試"）
+ * @returns 画面に出す要素の並び
+ */
+function shortNameParts(name: string): ReactNode {
+  const parts = name.split("/");
+  if (parts.length === 1) return name;
+  return parts.map((part, i) => (
+    <span key={i} className="inline-block">
+      {part}
+    </span>
+  ));
+}
+
+/**
  * ロゴ（シンボル＋ロゴタイプ。試験の名前を添えることもできる）。
  * リンク（トップへ戻る）にはしていないので、使う側で <Link href="/"> の中に入れる。
  *
  * @param props.tone 色の組み合わせ（紺のヘッダーの中なら onDark）
  * @param props.size 大きさ（sm・md・lg。省略時は md）
  * @param props.examName 添える試験の名前（省略するとロゴタイプだけ）。改行の位置を決めたいときは、要素で渡せる
+ * @param props.examNameShort スマホの幅（640px 未満）でだけ、examName の代わりに出す短い名前（省略できる）。
+ *                            2026-12-06 開発者の決定「スマホのヘッダーの長い試験名は短い表示名にしてよい」。
+ *                            PC・ページの見出し・題名（title）・検索向けの名前は変えず、スマホのヘッダーの中だけ短くする。
+ *                            文字で渡すときは「/」で折り返してよい位置を示せる（例 "AI ビジネス/ストラテジスト模試"。shortNameParts の説明）
  * @param props.siteName ロゴタイプの文字（省略時は「スタディしけん」。各アプリの brand.ts の SITE_NAME を渡す）
  * @param props.className 足したいクラス
  * @param props.compactOnMobile スマホの幅で、小さなロゴタイプを隠すか（省略時は true。右に「メニュー」ボタンのないヘッダー〈情報Ⅰ・生物〉では false）
@@ -109,6 +133,7 @@ export function Logo({
   tone = "onLight",
   size = "md",
   examName,
+  examNameShort,
   siteName = "スタディしけん",
   className = "",
   compactOnMobile = true,
@@ -116,6 +141,7 @@ export function Logo({
   tone?: LogoTone;
   size?: keyof typeof SIZES;
   examName?: ReactNode;
+  examNameShort?: string;
   siteName?: string;
   className?: string;
   compactOnMobile?: boolean;
@@ -135,7 +161,20 @@ export function Logo({
             シンボルがブランドの印になるので、限られた幅を試験の名前に使い、ヘッダーが3段・4段に高くならないようにするため（2026-12-05 に iPhone 13 で確かめた）。
           */}
           <span className={`${s.wordWithExam} font-bold tracking-[0.12em] opacity-80 ${size !== "sm" && compactOnMobile ? "max-sm:sr-only" : ""}`}>{siteName}</span>
-          <span className={`${s.exam} font-bold tracking-[0.02em]`}>{examName}</span>
+          <span className={`${s.exam} font-bold tracking-[0.02em]`}>
+            {examNameShort ? (
+              <>
+                {/*
+                  max-sm:hidden ＝ スマホでは隠す、sm:hidden ＝ PC では隠す。どちらも display: none なので、
+                  読み上げソフトには、いま見えているほうの名前だけが読まれる（2つが続けて読まれることはない）
+                */}
+                <span className="max-sm:hidden">{examName}</span>
+                <span className="sm:hidden">{shortNameParts(examNameShort)}</span>
+              </>
+            ) : (
+              examName
+            )}
+          </span>
         </span>
       ) : (
         <span className={`${s.word} leading-none font-extrabold tracking-[0.06em] ${wordColor}`}>{siteName}</span>

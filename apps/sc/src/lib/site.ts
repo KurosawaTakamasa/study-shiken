@@ -24,6 +24,8 @@ export const SITE: CertSite = {
   appName: "情報処理安全確保支援士 模試",
   // ホーム画面のアイコンの下に出る短い名前（長いと「…」で切れるので短く）
   shortName: "支援士 模試",
+  // スマホのヘッダーでだけ使う短い表示名（2026-12-06 開発者の決定。packages/cert-ui/src/site.ts の headerShortName）
+  headerShortName: "安全確保支援士/模試",
   // 共有の部品は「examLabel（試験の設定の code）」の形で出すので、ここに科目の名前を入れない（「科目A-2（科目A-2）」と重なるため）
   examLabel: "情報処理安全確保支援士試験",
   description:

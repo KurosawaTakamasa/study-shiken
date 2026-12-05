@@ -20,6 +20,8 @@ export const SITE: CertSite = {
   appName: "AWS ソリューションアーキテクト アソシエイト模試",
   // ホーム画面のアイコンの下に出る短い名前（長いと「…」で切れるので短く）
   shortName: "AWS SAA 模試",
+  // スマホのヘッダーでだけ使う短い表示名（2026-12-06 開発者の決定。packages/cert-ui/src/site.ts の headerShortName）
+  headerShortName: "ソリューション/アーキテクト/模試",
   examLabel: "AWS 認定 ソリューションアーキテクト アソシエイト",
   description:
     "AWS 認定 ソリューションアーキテクト アソシエイト（SAA-C03）の無料の模擬試験（本番と同じ65問・130分）と、分野別の練習・1問ずつのモード。全問に解説つき。",

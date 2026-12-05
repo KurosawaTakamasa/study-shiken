@@ -21,6 +21,13 @@ export const SITE_NAME = "スタディしけん";
 */
 export const APP_NAME = "基本情報技術者試験科目B模試";
 
+/**
+ * スマホの幅のヘッダーでだけ使う、短い表示名（2026-12-06 開発者の決定「スマホのヘッダーの長い試験名は短い表示名にしてよい」）。
+ * APP_NAME のままだと、ロゴのシンボルと「メニュー」ボタンに挟まれて2〜3行に折れるため。
+ * PC のヘッダー・ページの見出し・題名（title）・検索向けの名前は APP_NAME のまま変えない。
+ */
+export const HEADER_SHORT_NAME = "基本情報/科目B模試";
+
 /** 並べて表示するときの名前（ページの題名・ヘッダーなど） */
 export const FULL_NAME = `${SITE_NAME}｜${APP_NAME}`;
 

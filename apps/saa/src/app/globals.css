@@ -50,6 +50,14 @@
 @source not "../../content";
 
 @theme {
+  /*
+    このサイトのアクセントの色（2026-12-06 開発者の決定「試験ごとにアクセントの色を変える」）。
+    ソリューションアーキテクトの色（packages/ui/src/brand.css の --color-exam-saa。値の一覧は docs/design/brand.md の 8章）で、共通の値（入口のオレンジ）を上書きする。
+    ヒーローのにじみ・見出しの縦線・札の ✓・ヘッダーの下の線が、この色になる。
+  */
+  --color-brand-accent: var(--color-exam-saa);
+  --color-brand-accent-ink: var(--color-exam-saa-ink);
+
   --color-navy: #1f3a68; /*   見出し・ボタンなどの基本の色 */
   --color-navy2: #2c4f8a; /*  基本の色の、少し明るい色（ボタンにマウスを乗せたときなど） */
   --color-line: #c9d1dc; /*   枠線 */

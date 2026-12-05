@@ -39,22 +39,62 @@
   */
   --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 2px 8px rgb(16 24 40 / 0.04);
   --shadow-raised: 0 1px 2px rgb(16 24 40 / 0.05), 0 12px 32px -12px rgb(31 58 104 / 0.22);
+
+  /*
+    サイトのアクセント（2026-12-06 開発者の決定「試験ごとにアクセントの色を変える」。brand.md の 8章）。
+    ヒーローのにじみ・まとまりの見出しの縦線・ヒーローのラベルの丸・札の ✓・ヘッダーの下の細い線に使う。
+      brand-accent     … 線・丸・にじみなど、文字でないものの色
+      brand-accent-ink … 文字や細い記号（札の ✓）に使う濃い色（白の背景で 4.5:1 以上）
+    ここの値は入口（study-shiken.com）のオレンジ。各試験のアプリは、自分の globals.css の @theme で、
+    下の「試験ごとの色」に上書きする（@theme はあとに書いたほうが勝つので、brand.css を読み込んだあとに書けばよい）。
+    主色の紺（navy）・意味の色（ok・ng・sel）・ロゴのシンボルの色は、どのサイトでも変えない。
+    付箋（見直しチェック）の色 accent も変えない（解答画面の意味の色なので、試験ごとに変えると迷うため）。
+  */
+  --color-brand-accent: #e8833a;
+  --color-brand-accent-ink: #b25a12;
+}
+
+/*
+  試験ごとのアクセントの色の一覧（brand.md の 8章の表と同じ値）。
+  入口のサイトの試験のカードの上の線（border-t-exam-fe など）と、各アプリの brand-accent の値に使う。
+  @theme static ＝ 画面で使っていなくても、すべての値を CSS の変数として書き出す指定
+  （各アプリの globals.css が var(--color-exam-fe) のように読むので、Tailwind が「使っていない」と消さないようにするため）。
+  公式のブランドの色（AWS のオレンジ・IPA の青など）に寄せないよう、色の向き（色相）をずらして選んでいる。
+*/
+@theme static {
+  --color-exam-fe: #1f9e8f; /*       基本情報 … 青緑（ティール） */
+  --color-exam-fe-ink: #0f7569;
+  --color-exam-sc: #8a4fd0; /*       支援士 … 紫 */
+  --color-exam-sc-ink: #6e36b3;
+  --color-exam-aif: #c4479b; /*      AWS AI プラクティショナー … 赤紫 */
+  --color-exam-aif-ink: #a3337f;
+  --color-exam-clf: #2b9ad8; /*      クラウドプラクティショナー … 空色 */
+  --color-exam-clf-ink: #14709f;
+  --color-exam-saa: #4a62d8; /*      ソリューションアーキテクト … 瑠璃（黄色・橙は AWS の色に近いので避けた） */
+  --color-exam-saa-ink: #3249b8;
+  --color-exam-aib: #7fa11c; /*      AI ビジネスストラテジスト … 若草 */
+  --color-exam-aib-ink: #546c0b;
+  --color-exam-joho1: #e0607a; /*    共通テスト 情報Ⅰ … 珊瑚 */
+  --color-exam-joho1-ink: #b23652;
+  --color-exam-bio: #3fa156; /*      高校生物 … 緑 */
+  --color-exam-bio-ink: #227538;
 }
 
 @layer components {
   /*
     サイトのヘッダーの帯（すべてのサイト）。
-    紺から、少し深い紺へ、上から下に少しずつ変える。下のふちに、ごく薄い白の線を1本引いて、本文との境目をはっきりさせる。
+    紺から、少し深い紺へ、上から下に少しずつ変える。下のふちに、サイトのアクセントの細い線（3px）を引いて、本文との境目と、
+    「どの試験のサイトか」をそっと示す（2026-12-06。試験ごとの色）。inset の影で描くので、ヘッダーの高さは変わらない。
     上のほうの色は navy のままなので、スマホのブラウザの上の帯（theme-color ＝ navy）と、つながって見える。
   */
   .site-header {
     background: linear-gradient(180deg, var(--color-navy) 0%, var(--color-navy-deep) 100%);
-    box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.08);
+    box-shadow: inset 0 -3px 0 var(--color-brand-accent);
     color: #fff;
   }
 
   /*
-    まとまり（section）の見出し h2。左に、ロゴの丸と同じオレンジの短い縦線を付ける。
+    まとまり（section）の見出し h2。左に、サイトのアクセントの色（入口はロゴの丸と同じオレンジ）の短い縦線を付ける。
     文字の大きさ・太さだけでなく、形でも「ここから新しいまとまり」と分かるようにするため（brand.md の 5章）。
     縦線は中身が空の飾り（content: ""）なので、読み上げソフトには何も読まれない。
   */
@@ -74,11 +114,11 @@
     width: 4px;
     height: 1.05em;
     border-radius: 2px;
-    background: var(--color-accent);
+    background: var(--color-brand-accent);
   }
 
   /*
-    トップのいちばん上の枠（ヒーロー）。白から、ごく薄い紺へ変わる背景に、右上にだけ、ロゴの丸と同じオレンジをごく薄く広げる。
+    トップのいちばん上の枠（ヒーロー）。白から、ごく薄い紺へ変わる背景に、右上にだけ、サイトのアクセントの色をごく薄く広げる。
     ほかのカードより角を大きく丸め、影を少し強くして、「このページの入口」だと分かるようにする。
   */
   .hero-panel {
@@ -87,7 +127,8 @@
     border: 1px solid rgb(31 58 104 / 0.1);
     border-radius: 1.25rem;
     background:
-      radial-gradient(90% 120% at 100% 0%, rgb(232 131 58 / 0.1) 0%, transparent 55%),
+      /* color-mix ＝ 2つの色を混ぜる CSS の書き方。アクセントの色を 12% だけ使い、残りは透明にする */
+      radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--color-brand-accent) 12%, transparent) 0%, transparent 55%),
       linear-gradient(180deg, #ffffff 0%, var(--color-tint) 100%);
     box-shadow: var(--shadow-raised);
     padding: 1.75rem 1.25rem;
@@ -105,8 +146,7 @@
   @media (width < 40rem) {
     .hero-panel {
       margin-inline: -1rem;
-      /* 上は、画面の本文の上の余白（py-10 ＝ 2.5rem）の分だけ引き上げて、ヘッダーのすぐ下に付ける（間に灰色の帯が残らないように） */
-      margin-top: -2.5rem;
+      margin-top: 0;
       border-radius: 0;
       border-inline: 0;
       padding: 1.75rem 1rem 1.5rem;
@@ -115,7 +155,7 @@
 
   /*
     ヒーローの見出しの上に出す小さなラベル（例：「基本情報技術者試験 対策」）。
-    字の間を広く取り、オレンジの丸を頭に付ける（ロゴの丸と同じ印で、ブランドのつながりを出す）。
+    字の間を広く取り、サイトのアクセントの丸を頭に付ける（ロゴの丸と同じ形の印で、ブランドのつながりを出す）。
   */
   .eyebrow {
     display: inline-flex;
@@ -131,7 +171,7 @@
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 9999px;
-    background: var(--color-accent);
+    background: var(--color-brand-accent);
   }
 
   /*
@@ -155,7 +195,8 @@
   }
   .chip::before {
     content: "✓" / "";
-    color: var(--color-ok);
+    /* ✓ は細い記号なので、文字と同じ基準（4.5:1）を満たす濃い色にする */
+    color: var(--color-brand-accent-ink);
     font-weight: 800;
   }
 
@@ -176,5 +217,19 @@
     font-size: 0.5em;
     font-weight: 700;
     letter-spacing: 0;
+  }
+}
+
+/*
+  ヒーローを持つ本文（main）は、スマホの幅で上の余白をなくして、ヒーローをヘッダーのすぐ下に付ける（間に灰色の帯が残らないように）。
+  2026-12-05 は「本文の上の余白（2.5rem）の分だけヒーローを引き上げる」形にしたが、本文の上の余白は画面ごとに違い
+  （基本情報のトップは py-10 sm:py-14 など）、iPhone で約 40px のすき間が残ったと開発者から報告があった（2026-12-06）。
+  :has() ＝「中に〜を含む要素」を選ぶ CSS の書き方。余白の値に頼らないので、どの画面でも同じに付く。
+  この決まりだけは @layer の外に書く。main に付いている py-10 などの Tailwind のクラス（utilities の層）は、
+  層の中の決まりより強いので、層の中に書くと負けてしまうため（層の外の決まりは、どの層よりも強い）。
+*/
+@media (width < 40rem) {
+  main:has(> .hero-panel) {
+    padding-top: 0;
   }
 }

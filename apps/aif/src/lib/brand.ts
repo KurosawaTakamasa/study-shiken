@@ -13,6 +13,13 @@ export const SITE_NAME = "スタディしけん";
 export const SITE_ORIGIN = "https://aif.study-shiken.com";
 /** このアプリの名前（仮） */
 export const APP_NAME = "AWS AI プラクティショナー模試";
+
+/**
+ * スマホの幅のヘッダーでだけ使う、短い表示名（2026-12-06 開発者の決定「スマホのヘッダーの長い試験名は短い表示名にしてよい」）。
+ * APP_NAME のままだと、ロゴのシンボルと「メニュー」ボタンに挟まれて2〜3行に折れるため。
+ * PC のヘッダー・ページの見出し・題名（title）・検索向けの名前は APP_NAME のまま変えない。
+ */
+export const HEADER_SHORT_NAME = "AI プラクティショナー/模試";
 /**
  * ホーム画面のアイコンの下に出る短い名前（PWA の manifest の short_name。2026-11-29）。
  * APP_NAME はアイコンの下に入りきらず「…」で切れるので、短くしたもの。

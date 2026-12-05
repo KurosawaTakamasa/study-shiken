@@ -95,7 +95,7 @@ export function OverviewView({ overview, now }: { overview: PortalOverview; now:
       ) : (
         <section aria-labelledby="exams-title">
           <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h2 id="exams-title" className="text-base font-bold text-navy">
+            <h2 id="exams-title" className="section-title">
               試験ごとの状況
             </h2>
             <p className="text-xs text-sub">最近解いた順です。2行めを押すと、くわしく出ます。</p>
@@ -135,7 +135,7 @@ function TodaySummary({ streak }: { streak: PortalOverview["streak"] }) {
 
   return (
     <section aria-labelledby="today-title" data-testid="streak">
-      <h2 id="today-title" className="mb-2 text-base font-bold text-navy">
+      <h2 id="today-title" className="section-title mb-2">
         今日のまとめ
       </h2>
       {/* dl（説明つきの一覧）で「名前」と「値」を組にして、読み上げソフトでも対応が分かるようにする */}

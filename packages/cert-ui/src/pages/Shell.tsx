@@ -103,7 +103,13 @@ export function CertShell({ site, children }: { site: CertSite; children: ReactN
               スマホ幅では名前を少し小さく（15px）して、右の「メニュー」ボタンと並んでも、言葉の途中で折れにくくする。
             */}
             <Link href="/" className={HEADER_BRAND_LINK}>
-              <Logo tone="onDark" siteName={SITE_NAME} examName={<span className="jp-phrase">{site.appName}</span>} />
+              <Logo
+                tone="onDark"
+                siteName={SITE_NAME}
+                examName={<span className="jp-phrase">{site.appName}</span>}
+                // スマホでは短い表示名（3行にならないように。2026-12-06 開発者の決定）
+                examNameShort={site.headerShortName}
+              />
             </Link>
             <nav aria-label="出題モード" className="flex gap-1 text-[15px] font-bold max-sm:hidden">
               {NAV.map((n) => (

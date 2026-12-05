@@ -1119,5 +1119,14 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] アイコン：apps/fe/scripts/make-icons.mjs（sharp）で、全9アプリの favicon・icon・apple-icon・PWA のアイコンを作り直した（古い make-icons.sh・make-pwa-icons.mjs は消した）
 - [x] 共通の見た目：brand.css（ヘッダーの帯・まとまりの見出し .section-title・ヒーロー・札・大きな数字）、header-styles.ts、SiteFooter.tsx。各サイトのトップを PageHeader variant="hero" に
 - [x] 全アプリの型チェック・lint・単体テスト・next build。E2E（fe の主な5本・portal・aif・clf ほか）
-- [ ] 開発者の確認：ロゴの形（案A を整えたもの）・試験ごとにアクセントの色を変えるか（brand.md 8章）
-- [ ] 入口のマイページの作り直し（別の担当）が終わったら、マイページの見出しも .section-title にそろえるか確かめる
+- [x] 開発者の確認（2026-12-06）：ロゴは案A を整えたもので決定。試験ごとにアクセントの色を変える
+- [x] 入口のマイページの見出し（今日のまとめ・試験ごとの状況）も .section-title にそろえた（2026-12-06）
+
+## 試験ごとのアクセントの色・スマホの短い表示名（2026-12-06。開発者の決定。brand.md 8章）
+
+- [x] 試験ごとのアクセントの色（brand-accent・brand-accent-ink。packages/ui/src/brand.css の --color-exam-*）。ヒーローのにじみ・見出しの縦線・ラベルの丸・札の ✓・ヘッダーの下の線（3px）に使う。主色の紺・ロゴのシンボル・付箋の色は全サイト共通のまま。入口はオレンジのまま
+- [x] 入口の試験のカードの上の線を、各試験のアクセントの色に（apps/portal/src/app/page.tsx の EXAM_CARD_TOP）
+- [x] スマホのヘッダーだけ、短い表示名（Logo の examNameShort。「/」で折り返してよい位置を示す）。PC・見出し・題名・検索の名前は変えない
+- [x] 基本情報などのトップで、スマホのヘッダーとヒーローの間にすき間が出ないように（main:has(> .hero-panel) の上の余白を 0 に。本文の余白の値に頼らない形）
+- [x] 全アプリの型チェック・lint・単体テスト・next build・E2E。スクリーンショットは scratchpad の design/after2
+

@@ -115,6 +115,23 @@ function Fold({ summary, children, testId }: { summary: ReactNode; children: Rea
 }
 
 /**
+ * 試験のカードの上の線の色（2026-12-06 開発者の決定「試験ごとにアクセントの色を変え、入口のカードの色の印もそれに合わせる」）。
+ * 各試験のサイトのアクセントの色（packages/ui/src/brand.css の --color-exam-…。docs/design/brand.md の 8章）と同じにして、
+ * 入口でカードを選んでサイトへ移ったときに、同じ色で「つながっている」と分かるようにする。
+ * Tailwind はファイルの中の文字からクラスを見つけるので、"border-t-exam-" + id のように組み立てず、そのまま書く。
+ */
+const EXAM_CARD_TOP: Record<string, string> = {
+  fe: "border-t-exam-fe",
+  sc: "border-t-exam-sc",
+  clf: "border-t-exam-clf",
+  aif: "border-t-exam-aif",
+  saa: "border-t-exam-saa",
+  aib: "border-t-exam-aib",
+  joho1: "border-t-exam-joho1",
+  bio: "border-t-exam-bio",
+};
+
+/**
  * 試験のカード1枚。
  * 試験名・補足・使い方の目安の印・できること（3つ）・ボタンを、どの試験でも同じ形で並べる（見比べやすくするため）。
  * 公開中ならアプリへのボタンを出し、準備中なら「準備中」の印だけ出す（リンクは出さない）。
@@ -126,7 +143,12 @@ function Fold({ summary, children, testId }: { summary: ReactNode; children: Rea
 function ExamCard({ exam, category }: { exam: ExamEntry; category: ExamCategory }) {
   const href = examHref(exam);
   return (
-    <Card as="article" className={`flex h-full flex-col border-t-4 ${category.accent.cardTop}`} data-testid={`exam-${exam.id}`}>
+    <Card
+      as="article"
+      // カードの上の線は、その試験のサイトのアクセントの色（EXAM_CARD_TOP）。一覧にない試験は、分野の色のまま
+      className={`flex h-full flex-col border-t-4 ${EXAM_CARD_TOP[exam.id] ?? category.accent.cardTop}`}
+      data-testid={`exam-${exam.id}`}
+    >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h3 className="text-lg font-bold text-navy">{exam.name}</h3>
         {href === null && (
