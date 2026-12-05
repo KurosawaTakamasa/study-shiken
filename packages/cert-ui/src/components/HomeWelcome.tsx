@@ -23,6 +23,7 @@
 
 import type { SetRef } from "@study-shiken/cert-core/next-set";
 import { buttonClass } from "@study-shiken/ui/Button";
+import { setHomeMember } from "@study-shiken/ui/display-prefs";
 import { HomeGuestPanel, HomeMemberPanel, HomeSkeleton } from "@study-shiken/ui/HomeWelcome";
 import { Icon } from "@study-shiken/ui/icons";
 import Link from "next/link";
@@ -50,6 +51,15 @@ export function HomeWelcome({ site, sets }: { site: Pick<CertSite, "exam">; sets
   const auth = useAuthStatus();
   const [loaded, setLoaded] = useState<Loaded>({ state: "loading" });
   const firstMock = sets.find((s) => s.mode === "mock");
+
+  /*
+    ログインしているかが分かったら、<html> の印（home-member）を付け外しする。
+    印があると、この欄がヒーローより上に出て、ヒーローは題名と短い一文だけになる（mobile.css の 7章）。
+  */
+  useEffect(() => {
+    if (auth === "authenticated") setHomeMember(true);
+    if (auth === "unauthenticated") setHomeMember(false);
+  }, [auth]);
 
   useEffect(() => {
     if (auth !== "authenticated") return;

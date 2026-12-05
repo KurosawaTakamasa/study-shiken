@@ -419,14 +419,20 @@ export default function Home() {
       <JsonLd data={EXAM_LIST_JSON_LD} />
       <JsonLd data={faqJsonLd(FAQ)} />
       {/* トップのいちばん上の枠（ヒーロー）。白からごく薄い紺へ変わる枠に、大きめの見出し（packages/ui/src/Card.tsx の PageHeader。2026-12-05 docs/design/brand.md） */}
-      <PageHeader variant="hero" title={SITE_NAME} description={TAGLINE} art="portal" />
-
       {/*
-        ホームの「あなたの欄」（2026-12-06 開発者の依頼「ログインしていれば いま取り組んでいる試験、
-        ログアウトであればログインや登録を促す」）。人ごとの中身なので、ブラウザで読む部品（HomeWelcome.tsx の説明）。
-        このページの HTML はだれが見ても同じで、ここにはいつも骨組みだけが入る。
+        home-top ＝ ヒーローと「あなたの欄」を包む箱。ログインしている人には、欄をヒーローより上に出し、
+        ヒーローは題名と memberLead の一文だけにする（packages/ui/src/mobile.css の 7章。2026-12-06）
       */}
-      <PortalHomePanel />
+      <div className="home-top">
+        <PageHeader variant="hero" title={SITE_NAME} description={TAGLINE} art="portal" memberLead="いま取り組んでいる試験の続きから、どうぞ。" />
+
+        {/*
+          ホームの「あなたの欄」（2026-12-06 開発者の依頼「ログインしていれば いま取り組んでいる試験、
+          ログアウトであればログインや登録を促す」）。人ごとの中身なので、ブラウザで読む部品（HomeWelcome.tsx の説明）。
+          このページの HTML はだれが見ても同じで、ここにはいつも骨組みだけが入る。
+        */}
+        <PortalHomePanel />
+      </div>
 
       <GoalNav groups={groups} />
 

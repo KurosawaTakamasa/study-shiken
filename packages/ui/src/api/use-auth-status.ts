@@ -25,6 +25,7 @@
 
 import { useSyncExternalStore } from "react";
 
+import { setHomeMember } from "../display-prefs";
 import { AUTH_EVENT, getSessionUser, signOut, type SessionUser } from "./auth-client";
 
 /** ログイン状態（確かめている途中・ログイン中・ゲスト） */
@@ -114,4 +115,9 @@ export function useAuthStatus(): AuthStatus {
  */
 export async function signOutUser(): Promise<void> {
   await signOut();
+  /*
+    「この端末で前にログインしていた」印（ss-home-member。トップの「あなたの欄」を上に出すための印）も消す。
+    残っていると、ログアウトしたあとに開いたトップで、一瞬だけログインした人の並びの骨組みが出てしまうため。
+  */
+  setHomeMember(false);
 }

@@ -279,3 +279,46 @@ html.is-dark:not(:has([data-focus-screen])) .ui-card {
     max-width: 28.5rem;
   }
 }
+
+/*
+  ----------------------------------------------------------------
+  7. ホームの「あなたの欄」を、ログインしている人にはヒーローより上に出す（2026-12-06。brand.md の 11-3）
+  ----------------------------------------------------------------
+  <html> の home-member ＝ ログインしている（情報Ⅰ・生物は、ブラウザに記録がある）人の印（display-prefs.ts の setHomeMember）。
+  ページの HTML は、だれが見ても同じ（ヒーローが上、欄が下の順）。印があるときだけ、見た目の順番を入れかえる。
+    .home-top        … ヒーローと欄を包む箱。縦に並べる（flex）
+    .home-panel-slot … 欄。印があると order: -1 で、ヒーローより上（ヘッダーのすぐ下）に出る
+  文書の順番（読み上げ・Tab で移る順）は、見出し（h1）が先のまま。印があるときのヒーローには押せるものがないので、
+  見た目と Tab の順が食い違って迷うことはない。
+  ヒーローは、題名と短い一文（.hero-member-only）だけの小さな形にする（説明・札・ボタン・注記の .hero-guest-only を隠す）。
+  どの画面幅でも同じ（PC・スマホとも）。層の外に書くのは、画面の側のクラス（mt-5 など）より強くするため。
+*/
+.home-top {
+  display: flex;
+  flex-direction: column;
+}
+.hero-member-only {
+  display: none;
+}
+html.home-member .home-panel-slot {
+  order: -1;
+}
+html.home-member .hero-member-only {
+  display: block;
+}
+html.home-member .hero-guest-only {
+  display: none;
+}
+html.home-member .home-top .hero-panel {
+  margin-bottom: 2.5rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+html.home-member .home-top .hero-panel h1 {
+  font-size: 1.375rem;
+}
+@media (width >= 40rem) {
+  html.home-member .home-top .hero-panel h1 {
+    font-size: 1.75rem;
+  }
+}

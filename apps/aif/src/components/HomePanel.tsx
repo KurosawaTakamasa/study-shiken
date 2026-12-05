@@ -26,6 +26,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { setHomeMember } from "@study-shiken/ui/display-prefs";
 import { HomeGuestPanel, HomeMemberPanel, HomeSkeleton } from "@study-shiken/ui/HomeWelcome";
 import { Icon } from "@study-shiken/ui/icons";
 
@@ -61,6 +62,15 @@ export function HomePanel({ sets }: { sets: SetRef[] }) {
   const status = useAuthStatus();
   const [data, setData] = useState<MemberData | null>(null);
   const [error, setError] = useState(false);
+
+  /*
+    ログインしているかが分かったら、<html> の印（home-member）を付け外しする。
+    印があると、この欄がヒーローより上に出て、ヒーローは題名と短い一文だけになる（packages/ui/src/mobile.css の 7章）。
+  */
+  useEffect(() => {
+    if (status === "authenticated") setHomeMember(true);
+    if (status === "unauthenticated") setHomeMember(false);
+  }, [status]);
 
   // ログインしていると分かったら、本人の成績と、続きから再開できる回を読む
   useEffect(() => {

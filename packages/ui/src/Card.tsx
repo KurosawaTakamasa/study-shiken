@@ -107,6 +107,9 @@ export function Notice({
  * @param props.variant 形（page ＝ ふつうの画面、hero ＝ トップのいちばん上の枠。省略時は page）
  * @param props.eyebrow 見出しの上に出す小さなラベル（例：「IT の国家試験の対策」。省略できる）
  * @param props.art hero のとき、右に重ねる試験のモチーフ（ExamArt.tsx の HeroArt。2026-12-06。省略すると絵なし）
+ * @param props.memberLead hero のとき、ログインしている人（<html> に home-member のクラス）にだけ出す短い一文。
+ *   渡すと、その人には説明（description）と下の札・ボタン（children）を出さず、題名とこの一文だけの小さなヒーローにする
+ *   （2026-12-06。ログインしている人には要らない「登録なしで解ける」などの情報を省き、「あなたの欄」を上に出すため。brand.md の 11-3）
  */
 export function PageHeader({
   title,
@@ -115,6 +118,7 @@ export function PageHeader({
   variant = "page",
   eyebrow,
   art,
+  memberLead,
 }: {
   title: ReactNode;
   description?: ReactNode;
@@ -122,8 +126,11 @@ export function PageHeader({
   variant?: "page" | "hero";
   eyebrow?: ReactNode;
   art?: ArtMotif;
+  memberLead?: ReactNode;
 }) {
   if (variant === "hero") {
+    // hero-guest-only ＝ ログインしている人には隠す部分（mobile.css の 7章）。memberLead がなければ、だれにでも出す
+    const guestOnly = memberLead ? "hero-guest-only" : "";
     return (
       <header className="hero-panel mb-10">
         {/* 絵柄はうしろに敷き、文字・ボタンは relative で上に重ねる（位置を決めた要素は、あとに書いたものが上に描かれる） */}
@@ -131,8 +138,9 @@ export function PageHeader({
         {eyebrow && <p className="eyebrow relative mb-3">{eyebrow}</p>}
         {/* トップの見出しは、PC ではほかの画面より一段大きくする（36px）。スマホは言葉の途中で折れないよう、ほかの画面と同じ 24px */}
         <h1 className="relative text-2xl leading-snug font-bold tracking-[0.01em] text-navy sm:text-4xl sm:leading-tight">{title}</h1>
-        {description && <p className="relative mt-3 max-w-2xl leading-relaxed text-sub sm:text-[17px]">{description}</p>}
-        {children && <div className="relative mt-5">{children}</div>}
+        {description && <p className={`relative mt-3 max-w-2xl leading-relaxed text-sub sm:text-[17px] ${guestOnly}`}>{description}</p>}
+        {memberLead && <p className="hero-member-only relative mt-2 leading-relaxed text-sub">{memberLead}</p>}
+        {children && <div className={`relative mt-5 ${guestOnly}`}>{children}</div>}
       </header>
     );
   }

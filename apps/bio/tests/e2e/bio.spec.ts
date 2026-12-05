@@ -208,6 +208,11 @@ test("トップのあなたの欄：記録がないと、はじめての人向�
   await page.goto("/");
   const member = page.getByTestId("home-member");
   await expect(member).toBeVisible();
+  // 記録のある人（ログインしている人）には、欄がヒーローより上に出て、ヒーローは題名と短い一文だけになる（packages/ui/src/mobile.css の 7章）
+  await expect(page.locator("html")).toHaveClass(/home-member/);
+  await expect(page.locator(".hero-panel .hero-member-only")).toBeVisible();
+  await expect(page.locator(".hero-panel .hero-guest-only").first()).toBeHidden();
+  expect((await member.boundingBox())!.y).toBeLessThan((await page.locator(".hero-panel").boundingBox())!.y);
   await expect(member.getByRole("heading", { name: "おかえりなさい" })).toBeVisible();
   await expect(page.getByTestId("home-continue")).toBeVisible();
   await expect(page.getByTestId("home-recent")).toContainText("模擬試験");

@@ -88,6 +88,33 @@ export function parseTheme(raw: string | null): ThemePref {
 }
 
 /*
+  ホームの「あなたの欄」を、ヒーローより上に出す印（2026-12-06。docs/design/brand.md の 11-3）。
+  ログインしている（情報Ⅰ・生物は、ブラウザに記録がある）と分かったら、ホームの部品が setHomeMember(true) を呼び、
+  <html> に home-member のクラスを付けて、この端末のブラウザに "1" を覚える。
+  次にページを開いたときは、下のスクリプトが描く前にクラスを付けるので、ヒーローが大きく出てから縮む「ちらつき」が起きない。
+  覚えるのは「この端末で前にログインしていたか」の印だけ（名前や成績は入れない。サーバーにも送らない）。
+  本当にログインしているかは、毎回ホームの部品が API に聞いて確かめ、違っていたら印を外す。
+*/
+export const HOME_MEMBER_KEY = "ss-home-member";
+
+/**
+ * ホームの「あなたの欄」を上に出す印を、付ける・外す（ブラウザの中だけで動く）。
+ *
+ * @param on true ＝ ログインしている（記録がある）人の形にする、false ＝ ログインしていない人の形に戻す
+ */
+export function setHomeMember(on: boolean): void {
+  // ブラウザの外（サーバー・単体テスト）では document がないので、何もしない（ログアウトの処理からも呼ぶため）
+  if (typeof document === "undefined") return;
+  document.documentElement.classList.toggle("home-member", on);
+  try {
+    if (on) localStorage.setItem(HOME_MEMBER_KEY, "1");
+    else localStorage.removeItem(HOME_MEMBER_KEY);
+  } catch {
+    // localStorage が使えないブラウザでも、今のページのクラスだけは付け外しできるので、そのまま続ける
+  }
+}
+
+/*
   <head> の中で、HTML を読みながらすぐに動かすスクリプト（文字のまま入れる）。
   上の isMobileLook・isDarkLook と同じ決まりを、ブラウザがそのまま動かせる古い書き方（var・function）で書いている。
   window.__ssDisplay() ＝ 選びなおしたとき（DisplaySwitcher）や、画面の幅・端末の色の設定が変わったときに、クラスを付け直す関数。
@@ -100,7 +127,7 @@ for(var i=0;i<ms.length;i++){if(v==="pc")ms[i].content="width=${PC_VIEWPORT_WIDT
 var w=v==="pc"?${PC_VIEWPORT_WIDTH}:window.innerWidth;var mob=v==="sp"?true:v==="pc"?false:w<${MOBILE_MAX_WIDTH};
 var sd=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var dk=t==="dark"?true:t==="light"?false:(sd&&mob);
 d.classList.toggle("view-sp",v==="sp");d.classList.toggle("view-pc",v==="pc");d.classList.toggle("is-mob",mob);d.classList.toggle("is-dark",dk);
-d.style.colorScheme=dk?"dark":"light"}
+d.style.colorScheme=dk?"dark":"light";d.classList.toggle("home-member",g("${HOME_MEMBER_KEY}")==="1")}
 window.__ssDisplay=a;a();window.addEventListener("resize",a);
 if(window.matchMedia){var q=window.matchMedia("(prefers-color-scheme: dark)");if(q.addEventListener)q.addEventListener("change",a)}
 document.addEventListener("DOMContentLoaded",a)})();`;

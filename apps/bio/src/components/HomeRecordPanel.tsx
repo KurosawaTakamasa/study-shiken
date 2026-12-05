@@ -21,6 +21,7 @@
 */
 
 import { buttonClass } from "@study-shiken/ui/Button";
+import { setHomeMember } from "@study-shiken/ui/display-prefs";
 import { HomeMemberPanel, HomeSkeleton } from "@study-shiken/ui/HomeWelcome";
 import Link from "next/link";
 
@@ -62,6 +63,14 @@ export function HomeRecordPanel({ mocks }: { mocks: HomeSetRef[] }) {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setRecords(readHistory());
   }, []);
+  /*
+    ブラウザに記録があるかが分かったら、<html> の印（home-member）を付け外しする。
+    印があると、この欄がヒーローより上に出て、ヒーローは題名と短い一文だけになる（packages/ui/src/mobile.css の 7章）。
+    このサイトにはアカウントがないので、「記録がある人」を、ログインしている人と同じ形にする（2026-12-06）
+  */
+  useEffect(() => {
+    if (records !== null) setHomeMember(records.length > 0);
+  }, [records]);
   if (records === null) return <HomeSkeleton />;
 
   const first = mocks[0];

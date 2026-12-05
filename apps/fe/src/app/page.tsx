@@ -408,62 +408,69 @@ export default function Home() {
         サイト名（小さく）とアプリ名を2行に分ける。
       */}
       {/* トップのいちばん上の枠（ヒーロー）。白からごく薄い紺へ変わる枠に、大きめの見出し（packages/ui/src/Card.tsx の PageHeader。2026-12-05 docs/design/brand.md） */}
-      <PageHeader
-        variant="hero"
-        // 右に、基本情報のモチーフ（流れ図と擬似言語の行）をうすく重ねる（2026-12-06 開発者の依頼「イラストや模様を」）
-        art="fe"
-        title={
-          <>
-            {/*
-              2026-12-05（ヒーローの形にしたとき）：広い画面でも2行に分け、サイト名は小さく・薄い色にする。
-              ヘッダーのロゴにサイト名があるので、ここではアプリ名を主役にするため。
-              「｜」は画面には出さず（sr-only ＝ 見えないが、読み上げソフトと検索エンジンには読まれる）、見出しの文は今までと同じにしている。
-            */}
-            <span className="block text-base text-sub sm:text-lg">
-              {SITE_NAME}
-              <span className="sr-only">｜</span>
-            </span>
-            <span className="block sm:inline">{APP_NAME}</span>
-          </>
-        }
-        description={TAGLINE}
-      >
-        {/*
-          このサイトの約束ごとを、最初の画面で短く伝える（2026-12-01 の UI の点検）。
-          「無料か」「登録が要るか」「解説はあるか」「どれだけ解けるか」は、はじめて来た人が最初に知りたいことなので、
-          ボタンの上に小さな札で並べる。回の数は sets.json から数える（回を足すと自動で増える。約束にならない数だけを書く）
-        */}
-        <ul aria-label="このサイトの要点" className="mb-3 flex flex-wrap gap-2 text-sm" data-testid="home-facts">
-          {["無料", "登録なしで解ける", "全問解説つき", `模擬試験 全${getSetsByMode("mock").length}回`].map((f) => (
-            <li key={f} className="chip">
-              {f}
-            </li>
-          ))}
-        </ul>
-        {/* スマホ幅では2つのボタンを縦に並べ（flex-col）、640px 以上で横に並べる（sm:flex-row）。横にはみ出さないようにするため */}
-        <div className="mt-2 flex flex-col gap-3 sm:flex-row">
-          {/*
-            いちばん上のボタンは「まだ解いていない最初の模擬試験の回」（2026-11-27 の改善 C。NextMockButton の説明）。
-            模擬試験の回の ID と名前だけを渡す（questionIds などの使わない項目をブラウザに送らないため）
-          */}
-          <NextMockButton sets={getSetsByMode("mock").map((s) => ({ id: s.id, title: s.title }))} />
-          <LinkButton href="/practice" variant="secondary" size="lg">
-            練習から始める
-          </LinkButton>
-        </div>
-        {/* ゲスト向けの文なので、ログインしている人には出さない（2026-11-27。GuestOnly の説明） */}
-        <GuestOnly>
-          <p className="mt-3 text-sm text-sub">会員登録をしなくても、すぐに解き始められます。</p>
-        </GuestOnly>
-      </PageHeader>
-
       {/*
-        1-2. あなたの欄（2026-12-06 開発者の依頼「ホームらしく」。src/components/home/HomeWelcome.tsx）。
-        ログインしていれば「続きから・最近の結果・次にやること」、していなければ登録とログインの案内。
-        人ごとの中身はブラウザで API から読むので、このページの HTML（キャッシュされる）には骨組みしか入らない。
-        模擬試験の回は、ID と名前だけを渡す（使わない項目をブラウザに送らないため）
+        home-top ＝ ヒーローと「あなたの欄」を包む箱。ログインしている人には、欄をヒーローより上に出し、
+        ヒーローは題名と memberLead の一文だけにする（札・ボタン・注記は出さない。packages/ui/src/mobile.css の 7章。2026-12-06）
       */}
-      <HomeWelcome mocks={getSetsByMode("mock").map((s) => ({ id: s.id, title: s.title }))} />
+      <div className="home-top">
+        <PageHeader
+          variant="hero"
+          memberLead="今日も、続きから進めましょう。"
+          // 右に、基本情報のモチーフ（流れ図と擬似言語の行）をうすく重ねる（2026-12-06 開発者の依頼「イラストや模様を」）
+          art="fe"
+          title={
+            <>
+              {/*
+                2026-12-05（ヒーローの形にしたとき）：広い画面でも2行に分け、サイト名は小さく・薄い色にする。
+                ヘッダーのロゴにサイト名があるので、ここではアプリ名を主役にするため。
+                「｜」は画面には出さず（sr-only ＝ 見えないが、読み上げソフトと検索エンジンには読まれる）、見出しの文は今までと同じにしている。
+              */}
+              <span className="block text-base text-sub sm:text-lg">
+                {SITE_NAME}
+                <span className="sr-only">｜</span>
+              </span>
+              <span className="block sm:inline">{APP_NAME}</span>
+            </>
+          }
+          description={TAGLINE}
+        >
+          {/*
+            このサイトの約束ごとを、最初の画面で短く伝える（2026-12-01 の UI の点検）。
+            「無料か」「登録が要るか」「解説はあるか」「どれだけ解けるか」は、はじめて来た人が最初に知りたいことなので、
+            ボタンの上に小さな札で並べる。回の数は sets.json から数える（回を足すと自動で増える。約束にならない数だけを書く）
+          */}
+          <ul aria-label="このサイトの要点" className="mb-3 flex flex-wrap gap-2 text-sm" data-testid="home-facts">
+            {["無料", "登録なしで解ける", "全問解説つき", `模擬試験 全${getSetsByMode("mock").length}回`].map((f) => (
+              <li key={f} className="chip">
+                {f}
+              </li>
+            ))}
+          </ul>
+          {/* スマホ幅では2つのボタンを縦に並べ（flex-col）、640px 以上で横に並べる（sm:flex-row）。横にはみ出さないようにするため */}
+          <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+            {/*
+              いちばん上のボタンは「まだ解いていない最初の模擬試験の回」（2026-11-27 の改善 C。NextMockButton の説明）。
+              模擬試験の回の ID と名前だけを渡す（questionIds などの使わない項目をブラウザに送らないため）
+            */}
+            <NextMockButton sets={getSetsByMode("mock").map((s) => ({ id: s.id, title: s.title }))} />
+            <LinkButton href="/practice" variant="secondary" size="lg">
+              練習から始める
+            </LinkButton>
+          </div>
+          {/* ゲスト向けの文なので、ログインしている人には出さない（2026-11-27。GuestOnly の説明） */}
+          <GuestOnly>
+            <p className="mt-3 text-sm text-sub">会員登録をしなくても、すぐに解き始められます。</p>
+          </GuestOnly>
+        </PageHeader>
+
+        {/*
+          1-2. あなたの欄（2026-12-06 開発者の依頼「ホームらしく」。src/components/home/HomeWelcome.tsx）。
+          ログインしていれば「続きから・最近の結果・次にやること」、していなければ登録とログインの案内。
+          人ごとの中身はブラウザで API から読むので、このページの HTML（キャッシュされる）には骨組みしか入らない。
+          模擬試験の回は、ID と名前だけを渡す（使わない項目をブラウザに送らないため）
+        */}
+        <HomeWelcome mocks={getSetsByMode("mock").map((s) => ({ id: s.id, title: s.title }))} />
+      </div>
 
       {/*
         2. 連続学習日数（03-features.md 6章）・今日のおすすめ問題（6章。M11）・受験日のカウントダウン（4-3）。

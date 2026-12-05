@@ -28,7 +28,7 @@ import { buttonClass } from "./Button";
 import { Icon, type IconName } from "./icons";
 
 /** 欄の外枠の見た目（白い面・角の丸み・影。暗い表示では mobile.css で紙の色になる） */
-const PANEL = "ui-card mb-10 rounded-2xl border border-line bg-white p-5 shadow-card sm:p-6";
+const PANEL = "home-panel-slot ui-card mb-10 rounded-2xl border border-line bg-white p-5 shadow-card sm:p-6";
 
 /**
  * ログインの状態を確かめている間の骨組み。

@@ -21,8 +21,10 @@
 */
 
 import { buttonClass } from "@study-shiken/ui/Button";
+import { setHomeMember } from "@study-shiken/ui/display-prefs";
 import { HomeMemberPanel, HomeSkeleton } from "@study-shiken/ui/HomeWelcome";
 import Link from "next/link";
+import { useEffect } from "react";
 
 import { useGuestRecords } from "@/lib/use-guest-records";
 
@@ -53,6 +55,14 @@ function monthDay(iso: string): string {
  */
 export function HomeRecordPanel({ mocks }: { mocks: HomeSetRef[] }) {
   const { records, ready } = useGuestRecords();
+  /*
+    ブラウザに記録があるかが分かったら、<html> の印（home-member）を付け外しする。
+    印があると、この欄がヒーローより上に出て、ヒーローは題名と短い一文だけになる（packages/ui/src/mobile.css の 7章）。
+    このサイトにはアカウントがないので、「記録がある人」を、ログインしている人と同じ形にする（2026-12-06）
+  */
+  useEffect(() => {
+    if (ready) setHomeMember(records.length > 0);
+  }, [ready, records.length]);
   if (!ready) return <HomeSkeleton />;
 
   const first = mocks[0];

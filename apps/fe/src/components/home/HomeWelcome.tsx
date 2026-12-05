@@ -26,6 +26,7 @@
       ほかの回の途中は、その回の開始画面で「続きから再開する」が出る（今までどおり）。
 */
 
+import { setHomeMember } from "@study-shiken/ui/display-prefs";
 import { HomeGuestPanel, HomeMemberPanel, HomeSkeleton } from "@study-shiken/ui/HomeWelcome";
 import { Icon } from "@study-shiken/ui/icons";
 import Link from "next/link";
@@ -106,6 +107,15 @@ export function HomeWelcome({ mocks }: { mocks: SetRef[] }) {
   const [failed, setFailed] = useState(false);
 
   // ゲストのとき：このブラウザの途中保存を読む
+  /*
+    ログインしているかが分かったら、<html> の印（home-member）を付け外しする。
+    印があると、この欄がヒーローより上に出て、ヒーローは題名と短い一文だけになる（packages/ui/src/mobile.css の 7章）。
+  */
+  useEffect(() => {
+    if (authStatus === "authenticated") setHomeMember(true);
+    if (authStatus === "unauthenticated") setHomeMember(false);
+  }, [authStatus]);
+
   useEffect(() => {
     if (authStatus !== "unauthenticated") return;
     const s = loadSession();

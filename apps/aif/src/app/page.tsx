@@ -272,40 +272,47 @@ export default function Home() {
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10">
       {/* トップのいちばん上の枠（ヒーロー）。白からごく薄い紺へ変わる枠に、大きめの見出し（packages/ui/src/Card.tsx の PageHeader。2026-12-05 docs/design/brand.md） */}
-      <PageHeader
-        variant="hero"
-        // 右に、AWS AI のモチーフ（ニューラルネットの点と線）をうすく敷く（packages/ui/src/ExamArt.tsx の HeroArt）
-        art="aif"
-        title={APP_NAME}
-        description="AWS 認定 AI プラクティショナー（AIF-C01）の対策を、本番と同じ問題数・時間の模擬試験と、分野別の練習でできます。"
-      >
-        <ul aria-label="このサイトの特長" className="mb-4 flex flex-wrap gap-2" data-testid="home-highlights">
-          {highlights.map((h) => (
-            <li key={h} className="chip">
-              {h}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-2 flex flex-col gap-3 sm:flex-row">
-          {/* 主なボタンは、第1回の回のページへ直接つなぐ（一覧をはさまずに解き始められるように） */}
-          <LinkButton href={mocks[0] ? `/sets/${mocks[0].id}` : "/mock"} size="lg" data-testid="home-start-mock">
-            {mocks[0] ? `${mocks[0].title}を解く（登録なし）` : "模擬試験を解く"}
-          </LinkButton>
-          <LinkButton href="/mock" variant="secondary" size="lg">
-            模擬試験の一覧へ
-          </LinkButton>
-        </div>
-        <p className="mt-3 text-sm text-sub">
-          模擬試験の第1回と、各分野の練習の第1回は、ログインしなくても解けます（結果は保存されません）。ログインすると、すべての回を解けて、結果が記録に残ります（登録は無料。基本情報 科目B と同じアカウントです）。
-        </p>
-      </PageHeader>
-
       {/*
-        あなたの欄（2026-12-06）：ログインしていれば、続きから・最近の結果・次にやること。していなければ、登録とログインの案内。
-        人ごとのデータはブラウザで読む（src/components/HomePanel.tsx の説明）。このページの HTML は、だれが見ても同じまま。
-        回の一覧は、ID・種類・分野・番号・名前だけを渡す（問題の ID の並びは要らない）
+        home-top ＝ ヒーローと「あなたの欄」を包む箱。ログインしている人には、欄をヒーローより上に出し、
+        ヒーローは題名と memberLead の一文だけにする（札・ボタン・注記は出さない。packages/ui/src/mobile.css の 7章。2026-12-06）
       */}
-      <HomePanel sets={sets.map(({ id, mode, domain, number, title }) => ({ id, mode, domain, number, title }))} />
+      <div className="home-top">
+        <PageHeader
+          variant="hero"
+          memberLead="AWS 認定 AI プラクティショナー（AIF-C01）の対策を、続けていきましょう。"
+          // 右に、AWS AI のモチーフ（ニューラルネットの点と線）をうすく敷く（packages/ui/src/ExamArt.tsx の HeroArt）
+          art="aif"
+          title={APP_NAME}
+          description="AWS 認定 AI プラクティショナー（AIF-C01）の対策を、本番と同じ問題数・時間の模擬試験と、分野別の練習でできます。"
+        >
+          <ul aria-label="このサイトの特長" className="mb-4 flex flex-wrap gap-2" data-testid="home-highlights">
+            {highlights.map((h) => (
+              <li key={h} className="chip">
+                {h}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+            {/* 主なボタンは、第1回の回のページへ直接つなぐ（一覧をはさまずに解き始められるように） */}
+            <LinkButton href={mocks[0] ? `/sets/${mocks[0].id}` : "/mock"} size="lg" data-testid="home-start-mock">
+              {mocks[0] ? `${mocks[0].title}を解く（登録なし）` : "模擬試験を解く"}
+            </LinkButton>
+            <LinkButton href="/mock" variant="secondary" size="lg">
+              模擬試験の一覧へ
+            </LinkButton>
+          </div>
+          <p className="mt-3 text-sm text-sub">
+            模擬試験の第1回と、各分野の練習の第1回は、ログインしなくても解けます（結果は保存されません）。ログインすると、すべての回を解けて、結果が記録に残ります（登録は無料。基本情報 科目B と同じアカウントです）。
+          </p>
+        </PageHeader>
+
+        {/*
+          あなたの欄（2026-12-06）：ログインしていれば、続きから・最近の結果・次にやること。していなければ、登録とログインの案内。
+          人ごとのデータはブラウザで読む（src/components/HomePanel.tsx の説明）。このページの HTML は、だれが見ても同じまま。
+          回の一覧は、ID・種類・分野・番号・名前だけを渡す（問題の ID の並びは要らない）
+        */}
+        <HomePanel sets={sets.map(({ id, mode, domain, number, title }) => ({ id, mode, domain, number, title }))} />
+      </div>
 
       {/* 出題モード（2026-12-01 からタブで切り替える。上の modeTabs） */}
       <section aria-labelledby="home-modes" className="mb-10">

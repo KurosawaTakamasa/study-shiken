@@ -86,41 +86,48 @@ export default function Home() {
         「共通テスト 生物基礎」「無料の模擬試験・問題」の言葉を入れる。見た目を短く保つため、試験名の行だけ小さくする。
       */}
       {/* トップのいちばん上の枠（ヒーロー）。白からごく薄い紺へ変わる枠に、大きめの見出し（packages/ui/src/Card.tsx の PageHeader。2026-12-05 docs/design/brand.md） */}
-      <PageHeader
-        variant="hero"
-        art="bio"
-        title={
-          <>
-            <span className="block text-sm font-normal text-sub">共通テスト「生物基礎」の無料の模擬試験・問題集</span>
-            {APP_NAME}
-          </>
-        }
-        description="高校生物（生物基礎）の問題を、共通テストの形の模擬試験と、授業の章ごとの練習で解けます。登録なしで、すべて無料です。"
-      >
-        {/*
-          主なボタンは、模擬試験の第1回のページへ直接つなぐ（2026-12-01 の UI の点検。fe のトップが見本）。
-          一覧のページを1つ通らずに解き始められるようにするためです。一覧へは2番めのリンクにする。
-          スマホ幅では縦に並べ（flex-col）、640px 以上で横に並べる（sm:flex-row）。
-        */}
-        <div className="mb-3 flex flex-col gap-3 sm:flex-row">
-          <LinkButton href={mocks[0] ? `/sets/${mocks[0].id}` : "/mock"} size="lg" data-testid="home-first-mock">
-            模擬試験 第1回を解く（登録なし）
-          </LinkButton>
-          <LinkButton href="/mock" variant="secondary" size="lg">
-            模擬試験の一覧を見る
-          </LinkButton>
-        </div>
-        <p className="text-sm text-sub">
-          解いた結果は、この端末（ブラウザ）の中にだけ記録されます。名前やメールアドレスの登録は要りません。
-        </p>
-      </PageHeader>
-
       {/*
-        あなたの欄（記録があれば「続きから」と最近の結果、なければはじめての人向けの案内）。
-        記録はこの端末のブラウザの中にしかないので、ブラウザで読む部品（src/components/HomeRecordPanel.tsx）。
-        渡すのは、だれが見ても同じ回の ID と名前だけ。
+        home-top ＝ ヒーローと「あなたの欄」を包む箱。ブラウザに記録がある人には、欄をヒーローより上に出し、
+        ヒーローは題名と memberLead の一文だけにする（札・ボタン・注記は出さない。packages/ui/src/mobile.css の 7章。2026-12-06）
       */}
-      <HomeRecordPanel mocks={mocks.map((m) => ({ id: m.id, title: m.title }))} />
+      <div className="home-top">
+        <PageHeader
+          variant="hero"
+          art="bio"
+          memberLead="共通テスト「生物基礎」の対策を、続けていきましょう。"
+          title={
+            <>
+              <span className="block text-sm font-normal text-sub">共通テスト「生物基礎」の無料の模擬試験・問題集</span>
+              {APP_NAME}
+            </>
+          }
+          description="高校生物（生物基礎）の問題を、共通テストの形の模擬試験と、授業の章ごとの練習で解けます。登録なしで、すべて無料です。"
+        >
+          {/*
+            主なボタンは、模擬試験の第1回のページへ直接つなぐ（2026-12-01 の UI の点検。fe のトップが見本）。
+            一覧のページを1つ通らずに解き始められるようにするためです。一覧へは2番めのリンクにする。
+            スマホ幅では縦に並べ（flex-col）、640px 以上で横に並べる（sm:flex-row）。
+          */}
+          <div className="mb-3 flex flex-col gap-3 sm:flex-row">
+            <LinkButton href={mocks[0] ? `/sets/${mocks[0].id}` : "/mock"} size="lg" data-testid="home-first-mock">
+              模擬試験 第1回を解く（登録なし）
+            </LinkButton>
+            <LinkButton href="/mock" variant="secondary" size="lg">
+              模擬試験の一覧を見る
+            </LinkButton>
+          </div>
+          <p className="text-sm text-sub">
+            解いた結果は、この端末（ブラウザ）の中にだけ記録されます。名前やメールアドレスの登録は要りません。
+          </p>
+        </PageHeader>
+
+        {/*
+          あなたの欄（記録があれば「続きから」と最近の結果、なければはじめての人向けの案内）。
+          記録はこの端末のブラウザの中にしかないので、ブラウザで読む部品（src/components/HomeRecordPanel.tsx）。
+          渡すのは、だれが見ても同じ回の ID と名前だけ。
+        */}
+        <HomeRecordPanel mocks={mocks.map((m) => ({ id: m.id, title: m.title }))} />
+      </div>
 
       {/* 出題の入口（タブ）。ファイルの先頭の説明を参照 */}
       <section aria-labelledby="home-start" className="mb-10" data-testid="home-entry">
