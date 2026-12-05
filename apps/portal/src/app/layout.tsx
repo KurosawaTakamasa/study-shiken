@@ -79,8 +79,8 @@ const NAV = [{ href: "/about", label: "運営者について" }];
  */
 const TAB_ITEMS: TabBarItem[] = [
   { href: "/", label: "ホーム", icon: "home" },
-  { href: "/#home-goal", label: "試験", icon: "grid", match: [] },
-  { href: "/#home-news", label: "お知らせ", icon: "bell", match: [] },
+  { href: "/#home-goal", label: "試験", icon: "grid" },
+  { href: "/#home-news", label: "お知らせ", icon: "bell" },
   { href: "/mypage", label: "マイページ", icon: "user" },
 ];
 

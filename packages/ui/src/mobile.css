@@ -119,9 +119,13 @@ html.is-dark:not(:has([data-focus-screen])) .chip {
 .bottom-tabbar ul {
   border: 1px solid rgb(31 58 104 / 0.1);
   /* すりガラス：うしろの文字をぼかして、上に乗った帯だと分かるようにする */
-  background: rgb(255 255 255 / 0.86);
-  -webkit-backdrop-filter: saturate(1.6) blur(14px);
-  backdrop-filter: saturate(1.6) blur(14px);
+  /*
+    2026-12-06 開発者「半透明のメニュー」に。前は白 86% で、ほとんど透けて見えなかったので、
+    うすく（60%）して、ぼかしを強くした（うしろの文字は、ぼけて読めないので、タブの文字とは重ならない）
+  */
+  background: rgb(255 255 255 / 0.6);
+  -webkit-backdrop-filter: saturate(1.8) blur(20px);
+  backdrop-filter: saturate(1.8) blur(20px);
   box-shadow:
     0 1px 2px rgb(16 24 40 / 0.06),
     0 10px 30px -8px rgb(16 24 40 / 0.28);
@@ -134,6 +138,21 @@ html.is-dark:not(:has([data-focus-screen])) .chip {
 }
 .tabbar-item {
   color: var(--color-sub);
+  /* iPhone が押したときに出す灰色の四角を消し、下の :active の形で知らせる */
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    transform 0.1s;
+}
+/*
+  押している間：少し小さくし、うすく色を敷く（押したことが指の下でも分かるように）。
+  iPhone の Safari は、ページに touchstart の受け取り手がないと :active を出さないので、
+  BottomTabBar.tsx の <nav> に何もしない onTouchStart を付けている。
+*/
+.tabbar-item:active {
+  transform: scale(0.92);
+  background: color-mix(in srgb, var(--color-brand-accent) 22%, transparent);
 }
 /* 選ばれているタブ：文字を濃くし、うしろにアクセントの色をうすく敷く（色だけでなく aria-current でも伝えている） */
 .tabbar-item.is-active {
@@ -141,8 +160,8 @@ html.is-dark:not(:has([data-focus-screen])) .chip {
   background: color-mix(in srgb, var(--color-brand-accent) 14%, transparent);
 }
 html.is-dark:not(:has([data-focus-screen])) .bottom-tabbar ul {
-  border-color: rgb(255 255 255 / 0.08);
-  background: rgb(25 29 37 / 0.82);
+  border-color: rgb(255 255 255 / 0.1);
+  background: rgb(25 29 37 / 0.55);
   box-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.7);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
