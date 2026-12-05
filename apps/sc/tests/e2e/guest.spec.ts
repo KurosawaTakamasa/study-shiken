@@ -27,7 +27,8 @@ test("トップ：見出し・特長・出題モード・分野が出て、検�
   const res = await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(APP_NAME);
   await expect(page.getByTestId("home-highlights")).toContainText(`模擬試験 全${MOCK_SETS}回`);
-  await expect(page.getByTestId("home-domains").getByRole("listitem")).toHaveCount(4);
+  // 科目A-2 の分野は7つ（packages/cert-core の SC の設定。AIB の4分野から写したまま 4 になっていたのを直した）
+  await expect(page.getByTestId("home-domains").getByRole("listitem")).toHaveCount(7);
   if (INDEXABLE) {
     // 公開したあと：ページの中の印はない（dev でも同じ。dev はヘッダーで止める）
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);

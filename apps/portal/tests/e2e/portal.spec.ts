@@ -36,7 +36,8 @@ test("トップ：基本情報のカードは fe.study-shiken.com へ、AWS AI �
   await expect(page.getByTestId("category-kyotsu").getByTestId("exam-joho1")).toBeVisible();
   await expect(page.getByTestId("category-kyotsu").getByTestId("exam-bio")).toBeVisible();
 
-  await expect(page.getByTestId("news")).toContainText("2026年11月29日");
+  // お知らせは新しいものから決まった数だけ出るので、いちばん新しいお知らせ（支援士の公開）の日付で確かめる
+  await expect(page.getByTestId("news")).toContainText("2026年12月5日");
   // 非公式の表記
   await expect(page.locator("footer")).toContainText("関係のない非公式の学習サイト");
 });
