@@ -310,7 +310,11 @@ describe("置いてある本物の問題（apps/sc/content）", () => {
     expect(all.length).toBeGreaterThan(0);
     for (const q of all) {
       expect(q.error, q.id).toBeUndefined();
-      expect(checkQuestion(q.body, q.key, TODAY).errors, q.id).toEqual([]);
+      // 本物の問題は、確かめた日（checkedOn）が作った日になるので、決まった日（TODAY）ではなく、今日の日付で調べる
+      // （TODAY のままだと、2026-12-03 より後に確かめた問題が「未来の日付」で止まる。2026-12-05 に直した）。
+      // 日本の日付にするのは、夜9時より前（UTC では前の日）に動かしたときに、今日の問題が「未来」にならないようにするため
+      const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
+      expect(checkQuestion(q.body, q.key, today).errors, q.id).toEqual([]);
     }
   });
 });

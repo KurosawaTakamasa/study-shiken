@@ -227,6 +227,8 @@ export const OUT_OF_SCOPE: Readonly<Record<ExamId, readonly OutOfScopeEntry[]>> 
     { name: "Amazon VPC（AIB は対象外）", pattern: /\bVPC\b/ },
     { name: "AWS Lambda（AIB は対象外）", pattern: /\bLambda\b/ },
   ],
+  // 情報処理安全確保支援士（2026-12-05 に試験の設定へ足した）は AWS の試験ではないので、範囲外のサービスはない（型を満たすための空の一覧）
+  sc: [],
 };
 
 /** 文の中に見つかった名前 */

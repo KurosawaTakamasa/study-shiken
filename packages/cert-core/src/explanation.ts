@@ -20,7 +20,7 @@ import {
   type ExplBlock,
 } from "@study-shiken/aif-core/explanation";
 
-import { checkCode, type CodeLang } from "./types";
+import { checkCode, CODE_LANGS, type CodeLang } from "./types";
 
 export { splitBold } from "@study-shiken/aif-core/explanation";
 export type { ExplBlock } from "@study-shiken/aif-core/explanation";
@@ -40,15 +40,16 @@ export type CertExplBlock = ExplBlock | CodeExplBlock;
  * エラーの文の番号が、もとの並びの番号と合うようにするためです。
  *
  * @param expl key の expl（JSON から読んだ値なので、型は分からない前提で調べる）
+ * @param langs コードの部品に使ってよい言語（試験の設定の codeLangs。省略すると AWS 認定の言語。SC は Java なども使える）
  * @returns 決まりに合わないところの説明の並び（空なら問題なし）
  */
-export function checkExpl(expl: unknown): string[] {
+export function checkExpl(expl: unknown, langs: readonly string[] = CODE_LANGS): string[] {
   if (!Array.isArray(expl) || expl.length === 0) return ["expl は1つ以上の部品の並びにしてください"];
   const errors: string[] = [];
   const stand = expl.map((b: unknown, i) => {
     if (b && typeof b === "object" && (b as { t?: unknown }).t === "code") {
       const { t: _t, ...code } = b as Record<string, unknown>;
-      errors.push(...checkCode(code).map((e) => `expl[${i}]（code）：${e.replace(/^code：/, "")}`));
+      errors.push(...checkCode(code, langs).map((e) => `expl[${i}]（code）：${e.replace(/^code：/, "")}`));
       return { t: "p", text: "（コード）" };
     }
     return b;

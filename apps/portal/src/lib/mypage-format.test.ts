@@ -4,7 +4,7 @@
 */
 import { describe, expect, it } from "vitest";
 
-import { AIF_PASS_NOTE, examEntry, examMyPageUrl, formatStudyDate, passView } from "./mypage-format";
+import { AIF_PASS_NOTE, examEntry, examMyPageUrl, formatStudyDate, passView, SC_PASS_NOTE } from "./mypage-format";
 
 describe("passView", () => {
   it("基本情報：得点と合格ライン 600点の差を「あと○点」で出し、注記はない", () => {
@@ -24,6 +24,12 @@ describe("passView", () => {
     expect(v?.targetText).toBe("このサイトの目安 70%");
     expect(v?.distanceText).toBe("あと8%");
     expect(v?.note).toBe(AIF_PASS_NOTE);
+  });
+
+  it("情報処理安全確保支援士：目安 60% との差を出し、スケールスコアではなく基準点（100点満点で60点）の注記を付ける", () => {
+    const v = passView("sc", { unit: "%", value: 52, target: 60 });
+    expect(v?.distanceText).toBe("あと8%");
+    expect(v?.note).toBe(SC_PASS_NOTE);
   });
 
   it("目安を上回れば「目安を超えています」、同じなら「目安に届いています」", () => {

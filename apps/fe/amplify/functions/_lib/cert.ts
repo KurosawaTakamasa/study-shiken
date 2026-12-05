@@ -51,6 +51,8 @@ const POOLS: Readonly<Record<ExamId, PoolFile>> = {
     型（Record<ExamId, …>）を満たすためだけに、回も問題もない空の中身を置く（どの回の ID も「見つからない」になる）。
   */
   aib: { exam: "aib", sets: [], questions: {} } as unknown as PoolFile,
+  // 情報処理安全確保支援士 科目A-2（2026-12-05）。AIB と同じく Cloudflare の API だけで動かすので、型を満たすための空の中身
+  sc: { exam: "sc", sets: [], questions: {} } as unknown as PoolFile,
 };
 
 /**

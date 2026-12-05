@@ -266,6 +266,7 @@ describe("portalOverview（まとめ）", () => {
       clf: "https://clf.study-shiken.com",
       saa: "https://saa.study-shiken.com",
       aib: "https://aib.study-shiken.com",
+      sc: "https://sc.study-shiken.com",
     });
   });
 });

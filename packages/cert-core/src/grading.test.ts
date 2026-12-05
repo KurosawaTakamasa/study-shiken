@@ -3,7 +3,7 @@
 */
 import { describe, expect, it } from "vitest";
 
-import { CLF, SAA } from "./exam-spec";
+import { CLF, SAA, SC } from "./exam-spec";
 import { checkExpl, explBlocksOf, explPlainText } from "./explanation";
 import { chosenText, gradeSet, isCorrect, isPassing, parseAnswerMap, sanitizeSelection, summarize } from "./grading";
 import { checkCode, CODE_MAX_LINES } from "./types";
@@ -52,6 +52,26 @@ describe("届いた解答の確かめ", () => {
   it("chosenText：並びをそろえた文字にする", () => {
     expect(chosenText(["C", "A"])).toBe("A,C");
     expect(chosenText([])).toBeNull();
+    // SC の記号（ア〜エ）も、文字の順にそろう
+    expect(chosenText(["エ", "イ"])).toBe("イ,エ");
+  });
+
+  it("SC（記号 ア〜エ）：試験の記号だけを受け付け、AWS の記号・選択肢の外は捨てる", () => {
+    expect(sanitizeSelection(["ウ"], 4, SC.labels)).toEqual(["ウ"]);
+    expect(sanitizeSelection(["A"], 4, SC.labels)).toEqual([]);
+    expect(sanitizeSelection(["オ"], 4, SC.labels)).toEqual([]);
+    // 記号を省いた（AWS の）呼び方では、ア〜エ は選択肢の外になる（試験の記号を必ず渡すこと）
+    expect(sanitizeSelection(["ア"], 4)).toEqual([]);
+    const qs = [{ id: "sc-a2-0001", choiceCount: 4 }];
+    expect(parseAnswerMap({ "sc-a2-0001": ["エ"] }, qs, SC.labels)).toEqual({ "sc-a2-0001": ["エ"] });
+    expect(parseAnswerMap({ "sc-a2-0001": ["D"] }, qs, SC.labels)).toEqual({});
+  });
+
+  it("SC：ア〜エ の答えで採点できる（正解は ウ）", () => {
+    const r = gradeSet(SC, [{ id: "sc-a2-0001", domain: 1, answer: ["ウ"], explanation: "解説" }], { "sc-a2-0001": ["ウ"] });
+    expect(r.correct).toBe(1);
+    expect(r.items[0]).toMatchObject({ correct: true, selected: ["ウ"], answer: ["ウ"] });
+    expect(r.passed).toBe(true);
   });
 });
 

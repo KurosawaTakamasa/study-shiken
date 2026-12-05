@@ -37,7 +37,7 @@
 import { domainName, getExamSpec, type DomainId, type ExamId, type ExamSpec } from "@study-shiken/cert-core/exam-spec";
 import type { GradedItem } from "@study-shiken/cert-core/grading";
 import { SINGLE_ORDERS, summarizeSingle, type SingleOrder } from "@study-shiken/cert-core/single";
-import { LABELS, type Label } from "@study-shiken/cert-core/types";
+import type { Label } from "@study-shiken/cert-core/types";
 import { CheckTiles } from "@study-shiken/ui/CheckTiles";
 import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
 import { useSearchParams } from "next/navigation";
@@ -47,6 +47,7 @@ import { fetchSingle, submitSingle, type SingleBatch } from "../../lib/backend";
 import { parseOrderQuery, type SingleLogItem } from "../../lib/single-ui";
 import { useAuthStatus } from "../../lib/use-auth-status";
 import { CodeBlockView } from "../CodeBlockView";
+import { PastSourceNote, QuestionBlocksView } from "../ExplanationView";
 import { AnswerSections } from "../ExplanationView";
 import { Button, LinkButton } from "../ui/Button";
 import { Card, Notice } from "../ui/Card";
@@ -501,9 +502,13 @@ export function SingleView({ exam }: { exam: ExamId }) {
           <h2 id="single-q" className="sr-only">
             問題
           </h2>
+          {/* 過去問の出典（SC の過去問だけ。IPA の利用条件で、問題の上に必ず出す） */}
+          {q.source && <PastSourceNote source={q.source} />}
           <p className="mb-4 whitespace-pre-wrap">{q.question}</p>
           {/* コードのかたまり（SAA の JSON のポリシーなど）。ある問題だけ */}
           {q.code && <CodeBlockView code={q.code} className="mb-4" />}
+          {/* 表・コード（SC の問題文の部品。2026-12-05）。ある問題だけ */}
+          {q.blocks && q.blocks.length > 0 && <QuestionBlocksView blocks={q.blocks} className="mb-4" />}
           {q.answerCount > 1 && (
             <p className="mb-3 text-sm font-bold text-navy" data-testid="multi-note">
               （{q.answerCount}つ選択）
@@ -511,7 +516,8 @@ export function SingleView({ exam }: { exam: ExamId }) {
           )}
           <ul className="space-y-2">
             {q.choices.map((c, i) => {
-              const label = LABELS[i];
+              // 記号は試験ごとに違う（AWS は A〜E、SC は ア〜エ。試験の設定の labels。2026-12-05）
+              const label = spec.labels[i];
               const on = selected.includes(label);
               const isAns = graded?.answer.includes(label) ?? false;
               return (

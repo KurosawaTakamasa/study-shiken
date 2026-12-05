@@ -35,14 +35,18 @@ export function isCorrect(selected: readonly Label[], answer: readonly Label[]):
  * 画面から届いた解答を確かめる（記号以外・重なり・選択肢の外の記号を落とす）。
  * 画面から届く値は、開発者ツールで自由に書き換えられるので、信用せずにここで形を確かめる。
  *
+ * 使ってよい記号は試験ごとに違う（AWS は A〜E、SC は ア〜エ）ので、試験の設定の labels を受け取ります。
+ * ほかの試験の記号（SC に "A" など）が届いたら、選択肢の外の記号として捨てます。
+ *
  * @param value 届いた値
  * @param choiceCount その問題の選択肢の数
+ * @param labels その試験の記号（試験の設定の labels。省略すると AWS の A〜E）
  * @returns 正しい形の記号の並び。形が違えば空の並び（＝未解答として不正解）
  */
-export function sanitizeSelection(value: unknown, choiceCount: number): Label[] {
+export function sanitizeSelection(value: unknown, choiceCount: number, labels: readonly Label[] = LABELS): Label[] {
   if (!Array.isArray(value)) return [];
   if (value.length > choiceCount) return []; // 選択肢の数より長い並びは、それだけでおかしいので読まない
-  const allowed = LABELS.slice(0, choiceCount) as readonly string[];
+  const allowed = labels.slice(0, choiceCount) as readonly string[];
   const picked = value.filter((v): v is Label => typeof v === "string" && allowed.includes(v));
   return new Set(picked).size === picked.length ? picked : [];
 }
@@ -99,11 +103,16 @@ export type AnswerMap = Record<string, Label[]>;
  * 画面から届いた「解答のまとまり」を確かめて、出題した問題の分だけの、正しい形の解答にする。
  * 出題していない問題の ID や、形の違う値は捨てる（届いた値は信用しない。sanitizeSelection と同じ理由）。
  *
- * @param value 届いた値（{ "clf-0001": ["A"], … } の形のはず）
+ * @param value 届いた値（{ "clf-0001": ["A"], … } の形のはず。SC は { "sc-a2-0001": ["ウ"] }）
  * @param questions 出題した問題の ID と、選択肢の数
+ * @param labels その試験の記号（試験の設定の labels。省略すると AWS の A〜E。SC では必ず渡す）
  * @returns 出題した問題の分だけの解答（選んでいない問題は入れない）
  */
-export function parseAnswerMap(value: unknown, questions: readonly { id: string; choiceCount: number }[]): AnswerMap {
+export function parseAnswerMap(
+  value: unknown,
+  questions: readonly { id: string; choiceCount: number }[],
+  labels: readonly Label[] = LABELS,
+): AnswerMap {
   /*
     API（AppSync）の JSON の引数は、JSON の文字列のまま Lambda に届くことがあるので、文字列なら読み直す。
     読めない文字列は「解答なし」とする
@@ -121,7 +130,7 @@ export function parseAnswerMap(value: unknown, questions: readonly { id: string;
   for (const q of questions) {
     // hasOwn ＝ そのオブジェクト自身が持つ項目か（"__proto__" など、もとから見える項目を読まないため）
     if (!Object.hasOwn(raw, q.id)) continue;
-    const picked = sanitizeSelection(raw[q.id], q.choiceCount);
+    const picked = sanitizeSelection(raw[q.id], q.choiceCount, labels);
     if (picked.length > 0) out[q.id] = picked;
   }
   return out;
@@ -130,6 +139,7 @@ export function parseAnswerMap(value: unknown, questions: readonly { id: string;
 /**
  * 選んだ記号の並びを、記録（解答の履歴の chosen）に入れる文字列にする。
  * 並び順をそろえる（A,C と C,A を同じ記録にする）。選んでいなければ null。
+ * ア〜エ も文字の順（ア→イ→ウ→エ）に並ぶので、同じ関数で SC の答えも保存できます。
  *
  * @param selected 選んだ記号
  * @returns "A" や "A,C" の形。選んでいなければ null

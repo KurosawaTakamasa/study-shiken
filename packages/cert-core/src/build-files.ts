@@ -26,14 +26,17 @@
     （前に解いた人の記録と合わなくなるので、開発者が決める）。
 */
 
-import { LEVELS, type ExamSpec } from "./exam-spec";
+import { LEVELS, questionIdRegex, type ExamSpec } from "./exam-spec";
 import { checkExpl } from "./explanation";
 import { overlapMap } from "./exam-plan";
 import { buildSets, validateSets, type CertSet } from "./sets";
-import { checkCode, LABELS, USABLE_STATUSES, type QuestionBody, type QuestionKey } from "./types";
+import { checkCode, checkQuestionBlocks, USABLE_STATUSES, type QuestionBody, type QuestionKey } from "./types";
 
-/** Lambda に同梱する1問分（画面に出す部分と、正解・解説） */
-export type PoolQuestion = Pick<QuestionBody, "id" | "domain" | "topic" | "question" | "code" | "choices" | "answerCount"> &
+/**
+ * Lambda に同梱する1問分（画面に出す部分と、正解・解説）。
+ * blocks（問題文の表・コード）と source（過去問の出典）は SC の問題だけにある（2026-12-05）。
+ */
+export type PoolQuestion = Pick<QuestionBody, "id" | "domain" | "topic" | "question" | "code" | "blocks" | "source" | "choices" | "answerCount"> &
   Pick<QuestionKey, "answer" | "explanation" | "expl"> & { choiceNotes: NonNullable<QuestionKey["choiceNotes"]> };
 
 /** Lambda に同梱するファイルの中身 */
@@ -75,24 +78,33 @@ const toJson = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
 export function checkQuestionPair(spec: ExamSpec, body: QuestionBody, key: QuestionKey): string[] {
   const at = body.id;
   const errors: string[] = [];
-  if (!new RegExp(`^${spec.idPrefix}-\\d{4}$`).test(body.id)) errors.push(`${at}：ID は ${spec.idPrefix}-0001 の形にしてください`);
+  if (!questionIdRegex(spec).test(body.id))
+    errors.push(spec.questionIdPattern ? `${at}：ID の形が違います（${spec.questionIdPattern}）` : `${at}：ID は ${spec.idPrefix}-0001 の形にしてください`);
   if (body.exam !== spec.id) errors.push(`${at}：exam が ${body.exam} です（${spec.id} のはず）`);
   if (key.id !== body.id) errors.push(`${at}：key の ID が ${key.id} です`);
   if (!spec.domains.some((d) => d.id === body.domain)) errors.push(`${at}：分野 ${body.domain} はありません`);
   if (!(LEVELS as readonly unknown[]).includes(body.level)) errors.push(`${at}：level は basic か advanced にしてください`);
-  if (!Array.isArray(body.choices) || body.choices.length < 2 || body.choices.length > LABELS.length)
-    errors.push(`${at}：選択肢は 2〜${LABELS.length} 個にしてください`);
+  // 選択肢の記号は試験ごとに違う（AWS は A〜E、SC は ア〜エ）。選択肢の数の上限は、その試験の記号の数
+  const labels = spec.labels;
+  if (!Array.isArray(body.choices) || body.choices.length < 2 || body.choices.length > labels.length)
+    errors.push(`${at}：選択肢は 2〜${labels.length} 個にしてください`);
   const choiceCount = Array.isArray(body.choices) ? body.choices.length : 0;
   if (!Number.isInteger(body.answerCount) || body.answerCount < 1 || body.answerCount > spec.maxAnswerCount)
     errors.push(`${at}：answerCount は 1〜${spec.maxAnswerCount} にしてください`);
   const answer = Array.isArray(key.answer) ? key.answer : [];
-  const allowed = LABELS.slice(0, choiceCount) as readonly string[];
+  const allowed = labels.slice(0, choiceCount) as readonly string[];
   if (answer.length !== body.answerCount) errors.push(`${at}：正解の数（${answer.length}）が answerCount（${body.answerCount}）と合いません`);
   if (new Set(answer).size !== answer.length) errors.push(`${at}：正解に同じ記号が2回あります`);
   if (!answer.every((a) => allowed.includes(a))) errors.push(`${at}：正解の記号が選択肢の外です`);
   if (body.answerCount >= choiceCount) errors.push(`${at}：選択肢が正解の数より多くありません`);
-  if (body.code !== undefined) errors.push(...checkCode(body.code).map((e) => `${at}：${e}`));
-  if (key.expl !== undefined) errors.push(...checkExpl(key.expl).map((e) => `${at}：${e}`));
+  if (body.code !== undefined) errors.push(...checkCode(body.code, spec.codeLangs).map((e) => `${at}：${e}`));
+  if (body.blocks !== undefined) errors.push(...checkQuestionBlocks(body.blocks, spec.codeLangs).map((e) => `${at}：${e}`));
+  if (body.source !== undefined && (typeof body.source?.label !== "string" || body.source.label.trim() === ""))
+    errors.push(`${at}：source の label（出典の文）が空です`);
+  // 選択肢ごとの解説の記号も、その試験の記号でなければならない（画面の「選択肢ごとの説明」の記号が合わなくなるため）
+  if (key.choiceNotes !== undefined && !key.choiceNotes.every((n) => Array.isArray(n) && allowed.includes(n[0])))
+    errors.push(`${at}：choiceNotes の記号が選択肢の外です`);
+  if (key.expl !== undefined) errors.push(...checkExpl(key.expl, spec.codeLangs).map((e) => `${at}：${e}`));
   return errors;
 }
 
@@ -170,6 +182,9 @@ export function buildSetFiles(spec: ExamSpec, input: BuildInput): BuildResult {
       topic: b.topic,
       question: b.question,
       ...(b.code ? { code: b.code } : {}),
+      // SC の問題文の表・コードと、過去問の出典（ある問題だけ。AWS の問題には付かないので、AWS の同梱のファイルは変わらない）
+      ...(b.blocks ? { blocks: b.blocks } : {}),
+      ...(b.source ? { source: b.source } : {}),
       choices: b.choices,
       answerCount: b.answerCount,
       answer: k.answer,

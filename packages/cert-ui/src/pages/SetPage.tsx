@@ -30,7 +30,7 @@ import type { DomainLinks } from "../components/ResultView";
 import { PageHeader } from "../components/ui/Card";
 import { findPoolSet } from "../lib/guest.server";
 import { pageMetadata } from "../lib/seo";
-import { specOf, type CertSite } from "../site";
+import { mockBasisWord, specOf, weightWord, type CertSite } from "../site";
 
 /**
  * 回の説明の文（画面の見出しの下と、検索結果の説明に使う）。回ごとに違う文にする
@@ -44,7 +44,7 @@ export function describeSet(site: CertSite, set: CertSet): string {
   const spec = specOf(site);
   const exam = `${site.examLabel}（${spec.code}）`;
   return set.mode === "mock"
-    ? `${exam}の${set.title}。本番と同じ${set.questionIds.length}問・${set.minutes}分で、${spec.domains.length}つの分野から配点どおりに出題します。全問に解説つき。`
+    ? `${exam}の${set.title}。${mockBasisWord(site)}と同じ${set.questionIds.length}問・${set.minutes}分で、${spec.domains.length}つの分野から${weightWord(site)}どおりに出題します。全問に解説つき。`
     : `${exam}の分野${set.domain}「${domainName(spec, set.domain ?? 0)}」の練習 第${set.number}回。${set.questionIds.length}問を時間の制限なしで解けます。全問に解説つき。`;
 }
 

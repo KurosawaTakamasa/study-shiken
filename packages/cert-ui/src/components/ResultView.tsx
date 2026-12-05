@@ -20,6 +20,10 @@
     - 試験の ID（exam）を受け取り、分野の名前と合格の目安を、試験の設定（packages/cert-core/src/exam-spec.ts）から出す。
     - 合格の目安は「このサイトの目安：CLF 70%・SAA 72%」と出す（開発者の決定 Q8。本番の換算スコアの計算方法は公開されていないため）。
     - 解説の中の問題文の下にも、コードのかたまり（q.code）を出す。
+  ■ 情報処理安全確保支援士（SC）のための変更（2026-12-05）
+    - 選択肢の記号は、試験の設定の labels（SC は ア〜エ）から出す。問題文の表・コード（q.blocks）と過去問の出典（q.source）も出す
+    - 合格の目安の後ろの「本番の合格点」の説明は、試験の設定の passNote があればそれを出す（SC は「100点満点で60点が基準点」。
+      AWS の「1,000点中◯点・換算の方法は非公開」の説明は、SC には当てはまらないため）
 */
 
 import Link from "next/link";
@@ -27,10 +31,10 @@ import { useState } from "react";
 
 import { domainName, getExamSpec, PASS_RATE_NOTE, type ExamId } from "@study-shiken/cert-core/exam-spec";
 import type { GradedSet } from "@study-shiken/cert-core/grading";
-import { LABELS, type PublicQuestion } from "@study-shiken/cert-core/types";
+import type { PublicQuestion } from "@study-shiken/cert-core/types";
 
 import { CodeBlockView } from "./CodeBlockView";
-import { AnswerSections } from "./ExplanationView";
+import { AnswerSections, PastSourceNote, QuestionBlocksView } from "./ExplanationView";
 import { Button, LinkButton } from "./ui/Button";
 import { Card } from "./ui/Card";
 
@@ -118,7 +122,10 @@ export function ResultView({
           </span>
         </p>
         <p className="mt-2 text-sm text-sub">
-          {PASS_RATE_NOTE}：正答率 {spec.passRate}%（本番の合格点は 1,000 点中 {spec.passRate * 10} 点ですが、スコアの計算方法は公開されていないので、ここでは正答率で示しています）。
+          {PASS_RATE_NOTE}：正答率 {spec.passRate}%
+          {spec.passNote
+            ? `（${spec.passNote}）。`
+            : `（本番の合格点は 1,000 点中 ${spec.passRate * 10} 点ですが、スコアの計算方法は公開されていないので、ここでは正答率で示しています）。`}
         </p>
       </Card>
 
@@ -244,11 +251,13 @@ export function ResultView({
                     </Button>
                   </div>
                   <div id={`expl-${item.id}`} hidden={!isOpen} className="mt-3 space-y-3 text-sm">
+                    {q.source && <PastSourceNote source={q.source} />}
                     <p className="whitespace-pre-wrap">{q.question}</p>
                     {q.code && <CodeBlockView code={q.code} />}
+                    {q.blocks && q.blocks.length > 0 && <QuestionBlocksView blocks={q.blocks} />}
                     <ul className="space-y-1">
                       {q.choices.map((c, i) => {
-                        const label = LABELS[i];
+                        const label = spec.labels[i];
                         const isAns = item.answer.includes(label);
                         const picked = item.selected.includes(label);
                         return (

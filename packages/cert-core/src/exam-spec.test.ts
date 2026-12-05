@@ -4,7 +4,8 @@
 */
 import { describe, expect, it } from "vitest";
 
-import { CLF, checkExamSpec, domainName, EXAM_SPECS, getExamSpec, parseDomain, parseExamId, SAA } from "./exam-spec";
+import { AIB, CLF, checkExamSpec, domainName, EXAM_SPECS, getExamSpec, parseDomain, parseExamId, questionIdRegex, SAA, SC } from "./exam-spec";
+import { LABELS } from "./types";
 
 describe("試験の設定", () => {
   it("CLF・SAA の設定に、おかしなところがない（配点の合計 100%・分野の番号・難易度の割合）", () => {
@@ -29,11 +30,33 @@ describe("試験の設定", () => {
     expect(SAA.levelMix).toEqual({ basic: 35, advanced: 65 });
   });
 
-  it("ゲストは模擬試験・各分野の練習とも第1回だけ、複数選択は2つまで", () => {
-    for (const spec of Object.values(EXAM_SPECS)) {
-      expect(spec.guestSetLimit).toEqual({ mock: 1, practice: 1 });
+  it("ゲストは模擬試験・各分野の練習とも第1回だけ、複数選択は2つまで（AWS 認定）", () => {
+    for (const spec of Object.values(EXAM_SPECS)) expect(spec.guestSetLimit).toEqual({ mock: 1, practice: 1 });
+    // AWS 認定の3つは、記号 A〜E・複数選択は2つまで（2026-12-05 に SC を足しても変わらない）
+    for (const spec of [CLF, SAA, AIB]) {
       expect(spec.maxAnswerCount).toBe(2);
+      expect(spec.labels).toEqual(LABELS);
+      expect(spec.contentFormat).toBeUndefined();
+      expect(questionIdRegex(spec).test(`${spec.id}-0001`)).toBe(true);
     }
+  });
+
+  it("SC（科目A-2）：7分野 22/14/13/8/12/11/20%、25問・35分、模擬試験は4回まで、目安 60%、難易度 40:60、記号 ア〜エ", () => {
+    expect(checkExamSpec(SC)).toEqual([]);
+    expect(SC.domains.map((d) => d.weight)).toEqual([22, 14, 13, 8, 12, 11, 20]);
+    expect(SC.mock).toEqual({ total: 25, minutes: 35, maxSets: 4 });
+    expect(SC.practice.total).toBe(10);
+    expect(SC.passRate).toBe(60);
+    expect(SC.levelMix).toEqual({ basic: 40, advanced: 60 });
+    expect(SC.labels).toEqual(["ア", "イ", "ウ", "エ"]);
+    expect(SC.maxAnswerCount).toBe(1);
+    expect(SC.contentFormat).toBe("sc");
+  });
+
+  it("SC の問題の ID：自作 sc-a2-0001・過去問 sc-r07a-01 を受け付け、科目B・形の違うものは断る", () => {
+    const re = questionIdRegex(SC);
+    for (const ok of ["sc-a2-0001", "sc-a2-0305", "sc-r07a-01", "sc-h31h-25"]) expect(re.test(ok)).toBe(true);
+    for (const ng of ["sc-0001", "sc-b-0001", "sc-a2-001", "clf-0001", "sc-r07a-1"]) expect(re.test(ng)).toBe(false);
   });
 
   it("設定の誤りを見つける（配点の合計・番号の飛び・難易度の割合）", () => {
@@ -46,9 +69,11 @@ describe("試験の設定", () => {
 });
 
 describe("届いた値の読み取り", () => {
-  it("試験の ID は clf と saa だけを受け付ける（aif・大文字・ほかの型は断る）", () => {
+  it("試験の ID は clf・saa・aib・sc だけを受け付ける（aif・大文字・ほかの型は断る）", () => {
     expect(parseExamId("clf")).toBe("clf");
     expect(parseExamId("saa")).toBe("saa");
+    expect(parseExamId("sc")).toBe("sc");
+    expect(parseExamId("SC")).toBeNull();
     for (const v of ["aif", "CLF", "", null, undefined, 1, ["clf"]]) expect(parseExamId(v)).toBeNull();
     expect(getExamSpec("saa")).toBe(SAA);
   });

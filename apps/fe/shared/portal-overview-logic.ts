@@ -58,6 +58,8 @@ export const DEFAULT_ORIGINS = {
   saa: "https://saa.study-shiken.com",
   // AWS 認定 AI Business Strategist（2026-12-03。docs/spec/16-aws-aib.md）
   aib: "https://aib.study-shiken.com",
+  // 情報処理安全確保支援士 科目A-2（2026-12-05。docs/spec/15-sc.md）
+  sc: "https://sc.study-shiken.com",
 } as const;
 
 /** 「最近の正答率」に使う受験の数（新しいほうから） */

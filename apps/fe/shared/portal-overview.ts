@@ -12,7 +12,7 @@
 */
 
 /** 試験の ID（入口の apps/portal/src/lib/exams.ts の id と同じ） */
-export type PortalExamId = "fe" | "aif" | "clf" | "saa" | "aib"; // clf・saa・aib は AWS 認定（AWS-7。aib は 2026-12-03 に足した）
+export type PortalExamId = "fe" | "aif" | "clf" | "saa" | "aib" | "sc"; // clf・saa・aib は AWS 認定（AWS-7。aib は 2026-12-03 に足した）。sc は情報処理安全確保支援士 科目A-2（2026-12-05）
 
 /** 試験1つ分の状況 */
 export type PortalExamOverview = {

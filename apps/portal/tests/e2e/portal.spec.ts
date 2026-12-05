@@ -21,6 +21,8 @@ test("トップ：基本情報のカードは fe.study-shiken.com へ、AWS AI �
   }
   // 試験は分野ごとにまとまる：基本情報は情報処理技術者試験、AWS AI はクラウド・AI、情報Ⅰ・生物は共通テスト
   await expect(page.getByTestId("category-ipa").getByTestId("exam-fe")).toBeVisible();
+  // 情報処理安全確保支援士（科目A-2）は、基本情報の横（2026-12-05）
+  await expect(page.getByTestId("category-ipa").getByTestId("exam-sc")).toBeVisible();
   await expect(page.getByTestId("category-cloud-ai").getByTestId("exam-aif")).toBeVisible();
   // AWS 認定は4つ。おすすめの順番（CLF → AIF → SAA）が出て、押すとそのカードへ移る（2026-12-03 の組み直し）。
   // AI Business Strategist（aib）は順番には入れず、カードだけ同じ分野に並ぶ（2026-12-03）
@@ -100,6 +102,8 @@ test("SEO（2026-11-29）：トップに分野・試験を比べる・特長・�
   await page.getByTestId("articles-ipa").locator("summary").click();
   await expect(feArticle).toBeVisible();
   await expect(page.locator('a[href="https://aif.study-shiken.com/articles/aif-overview"]')).toHaveCount(1);
+  // 情報処理安全確保支援士の記事も、情報処理技術者試験の分野の中に並ぶ（2026-12-05）
+  await expect(page.locator('a[href="https://sc.study-shiken.com/articles/sc-overview"]')).toHaveCount(1);
   // CLF・SAA の記事も、AWS 認定の分野の中に並ぶ（2026-12-03）
   await expect(page.locator('a[href="https://clf.study-shiken.com/articles/clf-overview"]')).toHaveCount(1);
   await expect(page.locator('a[href="https://saa.study-shiken.com/articles/saa-overview"]')).toHaveCount(1);

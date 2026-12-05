@@ -27,6 +27,14 @@ describe("試験の一覧（EXAMS）", () => {
     expect(examHref(aib)).toBe("https://aib.study-shiken.com");
   });
 
+  it("情報処理安全確保支援士（科目A-2）は公開中で、分野は情報処理技術者試験（基本情報の横）。リンク先は sc.study-shiken.com（2026-12-05）", () => {
+    const sc = EXAMS.find((e) => e.id === "sc")!;
+    expect(sc.status).toBe("open");
+    expect(sc.category).toBe("ipa");
+    expect(examHref(sc)).toBe("https://sc.study-shiken.com");
+    expect(groupExamsByCategory().find((g) => g.category.id === "ipa")!.exams.map((e) => e.id)).toEqual(["fe", "sc"]);
+  });
+
   it("準備中にすると、リンクが出なくなる（公開の切り替えは status の1か所）", () => {
     const aif = EXAMS.find((e) => e.id === "aif")!;
     expect(examHref({ ...aif, status: "preparing" })).toBeNull();

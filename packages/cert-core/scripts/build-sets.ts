@@ -7,6 +7,8 @@
     npm run sets:build -w @study-shiken/cert-core -- --exam clf --check    … 書かずに、2つのファイルが今の問題と合っているかだけ確かめる
   AIB（2026-12-03）は、出してよい問題（reviewed）がまだないので、回が0の「空のファイル」ができます（エラーにはしない）。
   そのままでもサイトはビルドでき、回の一覧が空になるだけです。問題が reviewed になったら、もう一度動かして作り直します。
+  情報処理安全確保支援士（--exam sc。2026-12-05）も同じです。問題のファイルは apps/sc/content の sc-content の形で、
+  科目A-2 の問題だけを使います（scripts/question-files.ts・src/sc-format.ts）。
   ほかの指定（問題の置き場所が決まるまでの、差し替え用）：
     --content <フォルダ>   問題のフォルダ（既定は apps/<試験>/content。scripts/question-files.ts）
     --pool-out <ファイル>  Lambda に同梱するファイル（既定は apps/api/src/content/<試験>-pool.json）
@@ -77,7 +79,7 @@ export function parseArgs(argv: readonly string[]): RunOptions | string {
     return i >= 0 ? argv[i + 1] : undefined;
   };
   const exam = parseExamId(value("--exam"));
-  if (!exam) return "--exam clf・saa・aib のどれかを指定してください";
+  if (!exam) return "--exam clf・saa・aib・sc のどれかを指定してください";
   const spec = getExamSpec(exam);
   const defaults = defaultPaths(spec);
   const content = value("--content");

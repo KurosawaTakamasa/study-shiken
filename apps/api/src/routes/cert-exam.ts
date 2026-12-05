@@ -17,8 +17,9 @@
     submitCertSingle  … 1問ずつのモードの採点（記録を残し、正解・解説を返す）   ← Lambda cert-submit-single
     getCertMyStats    … マイページの成績（受験の履歴・分野別・1問ずつの記録）   ← Lambda cert-get-my-stats
 
-  どの操作も、引数に試験の ID（exam："clf" | "saa" | "aib"）を受け取り、lib/cert.ts の requireExam で確かめます。
-  問題・正解・解説は DB ではなく Worker に同梱したファイル（src/content/clf-pool.json・saa-pool.json・aib-pool.json）から読みます。
+  どの操作も、引数に試験の ID（exam："clf" | "saa" | "aib" | "sc"）を受け取り、lib/cert.ts の requireExam で確かめます。
+  問題・正解・解説は DB ではなく Worker に同梱したファイル（src/content/clf-pool.json・saa-pool.json・aib-pool.json・sc-pool.json）から読みます。
+  解答の記号は試験ごとに違う（AWS は A〜E、情報処理安全確保支援士 sc は ア〜エ）ので、parseAnswerMap には試験の設定の labels を渡します。
 
   ■ 今の Lambda との違い
     - saveCertSession・submitCertAttempt も exam を受け取ります（今の Lambda はセッションの ID だけ）。
@@ -218,7 +219,7 @@ certRoutes.post("/saveCertSession", async (c) => {
     throw new ApiError(400, "解答の指定が正しくありません");
   }
   // 解答の形を、出題した問題と選択肢の数に照らして確かめる（出題していない問題の解答・形の違う値は捨てる）
-  const answers = parseAnswerMap(body.answers, shapeOf(certQuestionsOf(exam, set)));
+  const answers = parseAnswerMap(body.answers, shapeOf(certQuestionsOf(exam, set)), getExamSpec(exam).labels);
 
   /*
     WHERE に「本人のもので、まだ解答中」を付けて書き換えます（今の UpdateCommand の ConditionExpression と同じ考え）。
@@ -286,10 +287,12 @@ certRoutes.post("/submitCertAttempt", async (c) => {
 
   const questions = certQuestionsOf(exam, set);
   const shape = shapeOf(questions);
+  // 試験の記号（AWS は A〜E、SC は ア〜エ）。それ以外の記号が届いたら、未解答として捨てる（2026-12-05）
+  const labels = getExamSpec(exam).labels;
   // 送られてきた解答も、途中保存の解答も、形を確かめてから使う（DB の値も、古い形が残っているかもしれないため）
-  const sent = body.answers === null || body.answers === undefined ? undefined : parseAnswerMap(body.answers, shape);
+  const sent = body.answers === null || body.answers === undefined ? undefined : parseAnswerMap(body.answers, shape, labels);
   const decision = decideSubmission(
-    { status: session.status, deadline: session.deadline, answers: parseAnswerMap(session.answers, shape) },
+    { status: session.status, deadline: session.deadline, answers: parseAnswerMap(session.answers, shape, labels) },
     sent,
     now,
   );
@@ -434,7 +437,7 @@ certRoutes.post("/getCertResume", async (c) => {
     minutes: latest.minutes ?? null,
     deadline: latest.deadline ?? null,
     // 保存してある解答も、形を確かめてから返す
-    answers: parseAnswerMap(parseJson(latest.answers), shapeOf(questions)),
+    answers: parseAnswerMap(parseJson(latest.answers), shapeOf(questions), getExamSpec(exam).labels),
     questions: questions.map(toPublicQuestion),
   });
 });
@@ -483,7 +486,7 @@ certRoutes.post("/getCertReview", async (c) => {
   }
 
   const questions = certQuestionsOf(exam, set);
-  const answers = parseAnswerMap(chosen, shapeOf(questions));
+  const answers = parseAnswerMap(chosen, shapeOf(questions), getExamSpec(exam).labels);
   return c.json({
     attemptId: attempt.id,
     exam,
@@ -579,7 +582,7 @@ certRoutes.post("/submitCertSingle", async (c) => {
       raw = [];
     }
   }
-  const answers = parseAnswerMap({ [q.id]: raw }, shapeOf([q]));
+  const answers = parseAnswerMap({ [q.id]: raw }, shapeOf([q]), getExamSpec(exam).labels);
   if (!answers[q.id] || answers[q.id].length !== q.answerCount) {
     throw new ApiError(400, `選択肢を${q.answerCount}つ選んでください`);
   }

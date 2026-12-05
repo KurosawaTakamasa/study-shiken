@@ -18,6 +18,9 @@
       この部品は CLF・SAA・AIB の3つのサイトで共有する（packages/cert-ui）ので、どのサイトのものかを外から教えてもらう形にした。
       サーバーアクションは、サーバーの部品（回のページ）からブラウザの部品へ props で渡せる（Next.js のしくみ）。
     - 問題文の下に、コードのかたまり（q.code。SAA の JSON のポリシーなど）を等幅で出す（CodeBlockView）。
+  ■ 情報処理安全確保支援士（SC）のための変更（2026-12-05）
+    - 選択肢の記号は、試験の設定の labels（AWS は A〜E、SC は ア〜エ）から出す。押したときに保存・送信する記号も同じ
+    - 問題文の下に、表・コード（q.blocks）を出す（QuestionBlocksView）。過去問なら問題の上に出典（q.source）を出す
 
   ■ 正解はブラウザに先に来ない
     始めるときは「問題文だけ」が返ります。正解と解説は、提出したときの結果で初めて届きます（CLAUDE.md のルール1）。
@@ -38,7 +41,7 @@
 import { domainName, getExamSpec, type ExamId } from "@study-shiken/cert-core/exam-spec";
 import type { AnswerMap, GradedSet } from "@study-shiken/cert-core/grading";
 import { nextSetFor, type SetRef } from "@study-shiken/cert-core/next-set";
-import { LABELS, type Label, type PublicQuestion } from "@study-shiken/cert-core/types";
+import type { Label, PublicQuestion } from "@study-shiken/cert-core/types";
 import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
@@ -47,6 +50,7 @@ import type { GradedExam, StartedExam } from "../lib/guest.server";
 import { formatClock, remainingSeconds } from "../lib/timer";
 import { useAuthStatus } from "../lib/use-auth-status";
 import { CodeBlockView } from "./CodeBlockView";
+import { PastSourceNote, QuestionBlocksView } from "./ExplanationView";
 import { ResultView, type DomainLinks } from "./ResultView";
 import { Button, LinkButton } from "./ui/Button";
 import { Card, Notice } from "./ui/Card";
@@ -457,10 +461,14 @@ export function ExamRunner({
           <h2 id="q-title" className="sr-only">
             問{index + 1}
           </h2>
+          {/* 過去問の出典（SC の過去問だけ。IPA の利用条件で、問題の上に必ず出す） */}
+          {q.source && <PastSourceNote source={q.source} />}
           {/* whitespace-pre-wrap ＝ 問題文の改行をそのまま出す */}
           <p className="mb-4 whitespace-pre-wrap">{q.question}</p>
           {/* コードのかたまり（SAA の JSON のポリシーなど）。ある問題だけ */}
           {q.code && <CodeBlockView code={q.code} className="mb-4" />}
+          {/* 表・コード（SC の問題文の部品）。ある問題だけ */}
+          {q.blocks && q.blocks.length > 0 && <QuestionBlocksView blocks={q.blocks} className="mb-4" />}
           {q.answerCount > 1 && (
             <p className="mb-3 text-sm font-bold text-navy" data-testid="multi-note">
               （{q.answerCount}つ選択）あと {Math.max(0, q.answerCount - selected.length)} つ選んでください
@@ -468,7 +476,8 @@ export function ExamRunner({
           )}
           <ul className="space-y-2">
             {q.choices.map((c, i) => {
-              const label = LABELS[i];
+              // 記号は試験ごとに違う（AWS は A〜E、SC は ア〜エ。試験の設定の labels）
+              const label = spec.labels[i];
               const on = selected.includes(label);
               return (
                 <li key={label}>

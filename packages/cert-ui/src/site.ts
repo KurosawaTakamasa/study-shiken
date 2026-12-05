@@ -1,12 +1,17 @@
 /*
   ================================================================
-  サイトの設定（CertSite）：AWS 認定 CLF・SAA・AIB のサイトごとに違う「名前・URL・説明」をまとめたもの
+  サイトの設定（CertSite）：AWS 認定 CLF・SAA・AIB と情報処理安全確保支援士（SC）のサイトごとに違う「名前・URL・説明」をまとめたもの
   ================================================================
   packages/cert-ui の部品（解答画面・結果・マイページなど）は、CLF・SAA・AIB の3つのサイトで同じものを使います
   （docs/spec/13-aws-clf-saa.md 3-2 の案B）。サイトごとに違うのは、試験（分野・時間など）と、名前・URL・説明の文だけです。
     - 試験の値 … packages/cert-core の試験の設定（ExamSpec。exam-spec.ts）。この設定では試験の ID（exam）だけを持ち、
                   中身は getExamSpec(exam) で読みます（同じ値を2か所に書かないため）
     - 名前・URL・説明 … この CertSite。各アプリの src/lib/site.ts で1つ作ります
+
+  ■ 情報処理安全確保支援士（SC。2026-12-05）
+    SC は AWS の試験ではないので、AWS のことを書いた文（関係のないことの表記・トップの「試験のかたち」・SNS の画像の「AWS 認定」）を、
+    このサイトの設定で差しかえられるようにしました（disclaimer・examFormat・ogBrand。省略すると今までどおりの AWS の文）。
+    CLF・SAA・AIB の設定には何も足していないので、3つのサイトの画面は変わりません。
 
   ■ ブラウザに渡してよい値だけを入れる
     この設定は、ブラウザで動く部品（"use client"）にも props（部品に渡す値）として渡します。
@@ -34,7 +39,7 @@ export const DISCLAIMER =
 
 /** 1つのサイトの設定 */
 export type CertSite = {
-  /** 試験の ID（"clf" | "saa" | "aib"）。API にも毎回この値を渡す（apps/api/src/routes/cert-exam.ts の requireExam） */
+  /** 試験の ID（"clf" | "saa" | "aib" | "sc"）。API にも毎回この値を渡す（apps/api/src/routes/cert-exam.ts の requireExam） */
   exam: ExamId;
   /** このサイトの正規の URL（例：https://clf.study-shiken.com。canonical・sitemap に使う） */
   siteOrigin: string;
@@ -64,6 +69,29 @@ export type CertSite = {
    * （CLF・SAA の画面を変えずに、AIB だけ正しい事実を出すため）。
    */
   examFormatNote?: string;
+  /**
+   * フッターの「関係のないことの表記」（省略すると AWS の DISCLAIMER）。
+   * SC は「IPA とは関係のない非公式の学習サイト」と書く（公式のものと誤解されないようにするため。15-sc.md 9-2）。
+   */
+  disclaimer?: string;
+  /**
+   * トップの「試験のかたち」の欄を、まるごと差しかえるとき指定する（省略すると AWS の試験ガイドの説明。SC は IPA の試験の説明）。
+   *   heading … 欄の見出し、items … 箇条書き、note … このサイトの模擬試験の説明、officialLinkLabel … 公式のページへのリンクの文字
+   */
+  examFormat?: { heading: string; items: readonly string[]; note: string; officialLinkLabel: string };
+  /**
+   * 分野の割合が「公式の配点」でないときの言い方（省略すると、AWS の試験ガイドの配点として「本番の配点どおり」「分野と配点」と書く）。
+   * SC の分野の割合は、IPA の公式の配点ではなく、過去問の分析をもとにこのサイトが決めたもの（15-sc.md 3-2）なので、言い方を変える。
+   *   heading … トップの分野の欄の見出し、mockText … 模擬試験のタブの説明の文、note … 分野の欄の下の説明
+   */
+  domainWeights?: { heading: string; mockText: string; note: string };
+  /**
+   * 模擬試験の問題数・時間を「何と同じ」と書くか（省略すると「本番」）。
+   * SC の 25問・35分は、2027年度からの新しい制度の値で、今の制度（40分）とは違うので「新しい制度」と書く（事実と違う文を出さないため）。
+   */
+  mockBasis?: string;
+  /** SNS のカードの画像で、試験の名前の上に出す小さな見出し（省略すると「AWS 認定」） */
+  ogBrand?: string;
 };
 
 /**
@@ -74,6 +102,26 @@ export type CertSite = {
  */
 export function specOf(site: Pick<CertSite, "exam">): ExamSpec {
   return getExamSpec(site.exam);
+}
+
+/**
+ * 分野の割合を呼ぶ言葉（画面の文に使う）。公式の配点がある試験（AWS）は「配点」、ない試験（SC）は「出題の割合」。
+ *
+ * @param site サイトの設定
+ * @returns 「配点」か「出題の割合」
+ */
+export function weightWord(site: Pick<CertSite, "domainWeights">): string {
+  return site.domainWeights ? "出題の割合" : "配点";
+}
+
+/**
+ * 模擬試験の問題数・時間を「何と同じ」と書くかの言葉（「本番」か、サイトの設定の mockBasis）。
+ *
+ * @param site サイトの設定
+ * @returns 「本番」など
+ */
+export function mockBasisWord(site: Pick<CertSite, "mockBasis">): string {
+  return site.mockBasis ?? "本番";
 }
 
 /**

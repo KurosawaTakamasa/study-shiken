@@ -1,11 +1,11 @@
 /*
   ================================================================
-  ゲスト（ログインしない人）の出題と採点の中身（サーバー専用。AWS 認定 CLF・SAA・AIB で共通）
+  ゲスト（ログインしない人）の出題と採点の中身（サーバー専用。AWS 認定 CLF・SAA・AIB と情報処理安全確保支援士 SC で共通）
   ================================================================
   各アプリの src/app/actions.ts（サーバーアクション）から呼びます。中身は AWS AI（apps/aif/src/app/actions.ts）と同じ考え方です。
 
   ■ なぜ「問題のファイル」を引数で受け取るのか
-    問題のファイル（apps/api/src/content/clf-pool.json・saa-pool.json・aib-pool.json）は、試験ごとに違うファイルです。
+    問題のファイル（apps/api/src/content/clf-pool.json・saa-pool.json・aib-pool.json・sc-pool.json）は、試験ごとに違うファイルです。
     JSON の import は「ビルドのときにプログラムへ取り込む」書き方なので、どのファイルを取り込むかは、
     各アプリの src/lib/pool.server.ts に、決まった道（パス）で書く必要があります（Workers にはディスクがなく、動いている最中には読めないため。
     apps/aif/src/lib/questions.server.ts の説明）。そこで、取り込んだ中身を引数で受け取り、ここでは「どう使うか」だけを書きます。
@@ -82,6 +82,9 @@ export function toPublic(q: PoolQuestion): PublicQuestion {
     topic: q.topic,
     question: q.question,
     ...(q.code ? { code: q.code } : {}),
+    // SC の問題文の表・コードと、過去問の出典（問題文の一部なので送ってよい。ある問題だけ。2026-12-05）
+    ...(q.blocks ? { blocks: q.blocks } : {}),
+    ...(q.source ? { source: q.source } : {}),
     choices: q.choices,
     answerCount: q.answerCount,
   };
@@ -117,10 +120,11 @@ export function submitGuest(spec: ExamSpec, pool: PoolFile, setId: unknown, answ
   if (!canGuestTake(spec, set)) return { ok: false, message: GUEST_LOGIN_REQUIRED_MESSAGE, needsLogin: true };
 
   const questions = set.questionIds.map((id) => findQuestion(pool, id));
-  // 解答の形を確かめる（知らない問題の ID・選択肢の数を超える記号は捨てる）
+  // 解答の形を確かめる（知らない問題の ID・選択肢の数を超える記号・その試験の記号でないもの〈SC に "A" など〉は捨てる）
   const parsed = parseAnswerMap(
     answers,
     questions.map((q) => ({ id: q.id, choiceCount: q.choices.length })),
+    spec.labels,
   );
   return { ok: true, ...gradeSet(spec, questions, parsed) };
 }

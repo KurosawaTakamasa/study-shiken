@@ -15,7 +15,7 @@ import { Breadcrumbs } from "../components/Breadcrumbs";
 import { SetList } from "../components/sets/SetList";
 import { PageHeader } from "../components/ui/Card";
 import { pageMetadata } from "../lib/seo";
-import { specOf, type CertSite } from "../site";
+import { mockBasisWord, specOf, weightWord, type CertSite } from "../site";
 
 /**
  * 試験の名前の小さい行（h1 の中の上の行）。
@@ -40,7 +40,7 @@ export function mockMetadata(site: CertSite, shortName: string) {
   const spec = specOf(site);
   return pageMetadata(site, {
     title: `${shortName}模擬試験（${spec.mock.total}問・${spec.mock.minutes}分）`,
-    description: `${site.examLabel}（${spec.code}）の無料の模擬試験。本番と同じ${spec.mock.total}問・${spec.mock.minutes}分で、分野の配点どおりに出題します。全問に解説つきで、第1回は登録なしで解けます。`,
+    description: `${site.examLabel}（${spec.code}）の無料の模擬試験。${mockBasisWord(site)}と同じ${spec.mock.total}問・${spec.mock.minutes}分で、分野の${weightWord(site)}どおりに出題します。全問に解説つきで、第1回は登録なしで解けます。`,
     path: "/mock",
   });
 }
@@ -64,7 +64,7 @@ export function MockListPage({ site, sets }: { site: CertSite; sets: readonly Ce
             模擬試験（全{mocks.length}回）
           </>
         }
-        description={`本番と同じ${spec.mock.total}問・${spec.mock.minutes}分です。分野の配点どおりに出題します。回ごとに問題が違います（同じ問題は、ほかの回には出ません）。第1回は登録なしで解けます。`}
+        description={`${mockBasisWord(site)}と同じ${spec.mock.total}問・${spec.mock.minutes}分です。分野の${weightWord(site)}どおりに出題します。回ごとに問題が違います（同じ問題は、ほかの回には出ません）。第1回は登録なしで解けます。`}
       />
       <SetList exam={site.exam} sets={mocks} testId="mock-sets" />
     </main>
@@ -113,7 +113,7 @@ export function PracticeListPage({ site, sets }: { site: CertSite; sets: readonl
             <h2 id={`domain-${d.id}`} className="mb-1 text-lg font-bold text-navy">
               分野{d.id}：{d.name}
             </h2>
-            <p className="mb-3 text-sm text-sub">配点 {d.weight}%</p>
+            <p className="mb-3 text-sm text-sub">{weightWord(site)} {d.weight}%</p>
             <SetList exam={site.exam} sets={practices.filter((s) => s.domain === d.id)} testId={`practice-sets-${d.id}`} />
           </section>
         ))}

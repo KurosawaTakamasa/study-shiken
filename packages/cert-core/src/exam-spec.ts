@@ -25,12 +25,22 @@
     - 難易度は2段（basic・advanced）。CLF は 60:40、SAA は 35:65（5-3）
     - ゲストが解けるのは、模擬試験の第1回と、分野別の練習の各分野の第1回（AWS AI と同じ。3-2）
 
+  ■ 情報処理安全確保支援士（SC。2026-12-05 に足した。docs/spec/15-sc.md 9章）
+    AWS 以外で初めての試験です。AWS と違うところを、設定の項目で持つようにしました（AWS の3つの試験の値は今までと同じ）。
+      - labels        … 選択肢の記号（AWS は A〜E、SC は ア〜エ）。画面の表示・採点の答えの記号・保存する答えに使う
+      - codeLangs     … 問題・解説のコードに使ってよい言語（SC は Java・ログ・設定なども読ませる）
+      - questionIdPattern … 問題の ID の形（SC は sc-a2-0001・過去問の sc-r07a-01 の形）
+      - contentFormat … 問題のファイルの形（SC は packages/sc-content の形。回を組むときに sc-format.ts で直す）
+      - passNote      … 結果の画面に出す「本番の合格点」の説明（AWS は 1,000点中の換算スコアの説明）
+
   画面にも DB にも触れない純粋なデータと関数なので、ブラウザ・Lambda・スクリプトのどこからでも読めます。
 */
 
+import { CODE_LANGS, KANA_LABELS, LABELS, SC_CODE_LANGS, type CodeLang, type Label } from "./types";
+
 /** 試験の ID（URL・DB の exam の項目・問題の ID の頭に使う） */
-export const EXAM_IDS = ["clf", "saa", "aib"] as const;
-/** 試験の ID の型（"clf" | "saa" | "aib"） */
+export const EXAM_IDS = ["clf", "saa", "aib", "sc"] as const;
+/** 試験の ID の型（"clf" | "saa" | "aib" | "sc"。sc ＝ 情報処理安全確保支援士。2026-12-05 に足した） */
 export type ExamId = (typeof EXAM_IDS)[number];
 
 /** 分野の番号（1 から。試験ごとに数が違うので、ただの数にして、設定で確かめる） */
@@ -77,8 +87,24 @@ export type ExamSpec = {
   levelMix: Record<Level, number>;
   /** ゲスト（ログインしない人）が解ける回の数（種類ごと。練習は分野ごとにこの数） */
   guestSetLimit: Record<SetMode, number>;
-  /** 複数選択で選ぶ数の上限（このサイトは「2つ選ぶ」まで。2-2） */
+  /** 複数選択で選ぶ数の上限（このサイトは「2つ選ぶ」まで。2-2）。複数選択のない試験（SC）は 1 */
   maxAnswerCount: number;
+  /** 選択肢の記号（並び順に付ける。AWS は A〜E、SC は ア〜エ）。選択肢の数の上限もこの長さ */
+  labels: readonly Label[];
+  /** 問題文・解説のコードに使ってよい言語 */
+  codeLangs: readonly CodeLang[];
+  /**
+   * 問題の ID の形（正規表現の文字。省略すると「<idPrefix>-0001」の形）。
+   * 文字で持つのは、この設定をブラウザの部品にも読ませるため（ただのデータにしておく）。
+   */
+  questionIdPattern?: string;
+  /** 問題のファイルの形。省略すると AWS 認定の形。"sc" は packages/sc-content の形（sc-format.ts で直して読む） */
+  contentFormat?: "sc";
+  /**
+   * 結果の画面の「合格の目安」の後ろに出す、本番の合格点の説明（省略すると AWS の換算スコアの説明）。
+   * 本番の合格点と、このサイトの目安を取りちがえないように出す文。
+   */
+  passNote?: string;
 };
 
 /** 合格の目安に添える言葉（本番の合格点と取りちがえないように、必ず一緒に出す） */
@@ -103,6 +129,8 @@ export const CLF: ExamSpec = {
   levelMix: { basic: 60, advanced: 40 },
   guestSetLimit: { mock: 1, practice: 1 },
   maxAnswerCount: 2,
+  labels: LABELS,
+  codeLangs: CODE_LANGS,
 };
 
 /** AWS 認定 ソリューションアーキテクト アソシエイト（SAA-C03） */
@@ -124,6 +152,8 @@ export const SAA: ExamSpec = {
   levelMix: { basic: 35, advanced: 65 },
   guestSetLimit: { mock: 1, practice: 1 },
   maxAnswerCount: 2,
+  labels: LABELS,
+  codeLangs: CODE_LANGS,
 };
 
 /**
@@ -156,10 +186,54 @@ export const AIB: ExamSpec = {
   levelMix: { basic: 30, advanced: 70 },
   guestSetLimit: { mock: 1, practice: 1 },
   maxAnswerCount: 2,
+  labels: LABELS,
+  codeLangs: CODE_LANGS,
+};
+
+/**
+ * 情報処理安全確保支援士試験 科目A-2（SC。2026-12-05 に追加。docs/spec/15-sc.md）
+ *
+ * 値の出どころ
+ *   - 分野と重み … packages/sc-content/src/spec.ts の科目A-2 の7分野（過去問 13回・325問の分類の割合を丸めたもの。15-sc.md 3-2）。
+ *                  cert-core から sc-content は読めない（sc-content が cert-core を読んでいるので、読み合いになる）ため写しを置き、
+ *                  同じ値かどうかは sc-content の単体テスト（spec.test.ts）で確かめる
+ *   - 問題数・時間 … 新制度（2027年度〜）の科目A-2：25問・35分（IPA 2026-03-31 公表。docs/research/sc/official-facts.md 1章）
+ *   - 合格の目安 … 本番の科目A群（A-1・A-2）は、100点満点で60点以上が基準点（試験要綱 Ver.5.6。official-facts.md 2章）。
+ *                  このサイトは正答率 60% を目安にする（開発者の指示 2026-12-05）
+ *   - 模擬試験は最大4回・難易度は basic 40%・advanced 60%・ゲストは第1回（開発者の指示 2026-12-05。15-sc.md 5-1・9-1）
+ *   - 選択肢の記号は ア〜エ（四肢択一。複数選択はない）
+ */
+export const SC: ExamSpec = {
+  id: "sc",
+  code: "科目A-2",
+  name: "情報処理安全確保支援士試験",
+  siteName: "情報処理安全確保支援士 模試",
+  idPrefix: "sc",
+  domains: [
+    { id: 1, name: "暗号・認証・PKI", weight: 22 },
+    { id: 2, name: "攻撃手法・マルウェア", weight: 14 },
+    { id: 3, name: "ネットワークセキュリティ", weight: 13 },
+    { id: 4, name: "Web・セキュア開発", weight: 8 },
+    { id: 5, name: "セキュリティ管理・規格・法規・インシデント対応", weight: 12 },
+    { id: 6, name: "ネットワーク", weight: 11 },
+    { id: 7, name: "データベース・開発・サービスマネジメント・システム監査", weight: 20 },
+  ],
+  mock: { total: 25, minutes: 35, maxSets: 4 },
+  practice: { total: 10 },
+  passRate: 60,
+  levelMix: { basic: 40, advanced: 60 },
+  guestSetLimit: { mock: 1, practice: 1 },
+  maxAnswerCount: 1,
+  labels: KANA_LABELS.slice(0, 4),
+  codeLangs: SC_CODE_LANGS,
+  // 自作の問題 sc-a2-0001、IPA の過去問 sc-r07a-01（年度・期の記号＋問番号2けた。15-sc.md 5-4）
+  questionIdPattern: "^sc-(a2-\\d{4}|[hr]\\d{2}[a-z]-\\d{2})$",
+  contentFormat: "sc",
+  passNote: "本番の科目A-2 は、100点満点で60点以上が基準点です。",
 };
 
 /** 試験の ID → 設定 */
-export const EXAM_SPECS: Readonly<Record<ExamId, ExamSpec>> = { clf: CLF, saa: SAA, aib: AIB };
+export const EXAM_SPECS: Readonly<Record<ExamId, ExamSpec>> = { clf: CLF, saa: SAA, aib: AIB, sc: SC };
 
 /**
  * 届いた値を試験の ID として読む。
@@ -181,6 +255,16 @@ export function parseExamId(value: unknown): ExamId | null {
  */
 export function getExamSpec(id: ExamId): ExamSpec {
   return EXAM_SPECS[id];
+}
+
+/**
+ * 問題の ID の形の正規表現を返す（回を組むときに、ID が決まりどおりかを確かめるのに使う）。
+ *
+ * @param spec 試験の設定
+ * @returns 正規表現（questionIdPattern があればそれ、なければ「<idPrefix>-0001」の形）
+ */
+export function questionIdRegex(spec: ExamSpec): RegExp {
+  return new RegExp(spec.questionIdPattern ?? `^${spec.idPrefix}-\\d{4}$`);
 }
 
 /**
@@ -228,5 +312,8 @@ export function checkExamSpec(spec: ExamSpec): string[] {
   if (spec.idPrefix !== spec.id) errors.push(`${spec.id}：ID の頭（${spec.idPrefix}）が試験の ID と違います`);
   if (spec.mock.maxSets < 1) errors.push(`${spec.id}：模擬試験の回数の上限は 1 以上にしてください`);
   if (spec.passRate <= 0 || spec.passRate > 100) errors.push(`${spec.id}：合格の目安は 1〜100% にしてください`);
+  // 記号が2つ未満・重なりがあると、採点で選択肢を区別できないため
+  if (spec.labels.length < 2 || new Set(spec.labels).size !== spec.labels.length) errors.push(`${spec.id}：記号は重ならない2つ以上にしてください`);
+  if (spec.maxAnswerCount < 1 || spec.maxAnswerCount >= spec.labels.length) errors.push(`${spec.id}：maxAnswerCount は 1〜記号の数より少ない数にしてください`);
   return errors;
 }

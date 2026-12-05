@@ -123,7 +123,8 @@ export function CertShell({ site, children }: { site: CertSite; children: ReactN
                 {SITE_NAME}のトップ（ほかの試験を選ぶ）
               </a>
             </p>
-            <p>{DISCLAIMER}</p>
+            {/* 関係のないことの表記（サイトの設定に差しかえの文があればそれ。SC は IPA について書く。site.ts の disclaimer） */}
+            <p>{site.disclaimer ?? DISCLAIMER}</p>
             {/* 規約とポリシーは、すべてのサイトで共通の文書（入口のサイトに置いている） */}
             <p className="mt-2 flex flex-wrap gap-x-4">
               <a href={termsUrl(site)} className="underline underline-offset-4 hover:no-underline">

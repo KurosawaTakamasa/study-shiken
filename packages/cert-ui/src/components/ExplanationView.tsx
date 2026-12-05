@@ -28,6 +28,12 @@
     PC（640px 以上）では、今までどおりの表です。どちらか片方だけを CSS で出す（もう片方は display: none）ので、
     読み上げソフトにも、見えている方だけが読まれます。
 
+  ■ 問題文の表・コード（2026-12-05。情報処理安全確保支援士 SC）
+    SC の問題は、問題文と選択肢の間に表・コードを置くことがあります（packages/cert-core/src/types.ts の QuestionBlock）。
+    部品の形が解説と同じなので、同じ描き方（Block）を使う QuestionBlocksView をここに置きました。
+    表は解説と同じく、共通のルール（packages/ui/src/table-layout.ts）で列を並べ、スマホでは行ごとのカードにします。
+    過去問の出典（PastSourceNote）も、問題の上に出す部品としてここに置きます（IPA の利用条件で、出典を必ず出すため）。
+
   ■ 表の列の並べ方（2026-12-03）
     PC の表で、「選択肢」「判定」の見出しが「選択／肢」「判／定」と1文字ずつ折れ、「A」「×」がマスの左に寄っていたため、
     共通のルール（packages/ui/src/table-layout.ts）で列ごとに並べ方を決めます。
@@ -35,6 +41,7 @@
 */
 
 import { splitBold, type CertExplBlock } from "@study-shiken/cert-core/explanation";
+import type { PastSource, QuestionBlock } from "@study-shiken/cert-core/types";
 import { analyzeTable, bodyCellClass, headCellClass } from "@study-shiken/ui/table-layout";
 
 import { CodeBlockView } from "./CodeBlockView";
@@ -256,6 +263,37 @@ export function ExplanationView({ expl }: { expl: CertExplBlock[] }) {
         <Block key={i} block={block} />
       ))}
     </div>
+  );
+}
+
+/**
+ * 問題文と選択肢の間の部品（SC の表・コード・段落）を表示する。問題文の一部なので、提出の前から出してよい。
+ *
+ * @param props.blocks 問題文の部品の並び（ない問題では、この部品を使わない）
+ * @param props.className 外側に足す class（余白など）
+ */
+export function QuestionBlocksView({ blocks, className = "" }: { blocks: readonly QuestionBlock[]; className?: string }) {
+  return (
+    <div className={`space-y-3 ${className}`} data-testid="question-blocks">
+      {blocks.map((block, i) => (
+        <Block key={i} block={block} />
+      ))}
+    </div>
+  );
+}
+
+/**
+ * 過去問の出典を、問題の上に出す（IPA の過去問を使うときの条件。docs/spec/15-sc.md 5-4）。
+ * 2026-12-05 の時点では過去問はまだ入れていないので、出典のある問題はありません（入れたときに、そのまま出るようにしておく）。
+ *
+ * @param props.source 出典（文と、改変したときの説明）
+ */
+export function PastSourceNote({ source }: { source: PastSource }) {
+  return (
+    <p className="mb-2 text-xs text-sub" data-testid="question-source">
+      出典：{source.label}
+      {source.modified && `（${source.modified}）`}
+    </p>
   );
 }
 

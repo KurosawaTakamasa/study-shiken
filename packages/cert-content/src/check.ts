@@ -93,8 +93,10 @@ export function checkQuestion(bodyRaw: unknown, keyRaw: unknown, today: string):
 
   // ---- 試験（ここが分からないと、ほかの決まりが選べない）----
   const spec: ExamSpec | undefined = EXAM_SPECS[body.exam as keyof typeof EXAM_SPECS];
-  if (!spec) return { errors: [`body.exam は "clf"・"saa"・"aib" のどれかにしてください：${String(body.exam)}`], warnings };
-  const limits = LENGTH_LIMITS[spec.id];
+  // 情報処理安全確保支援士（sc。2026-12-05 に試験の設定へ足した）の問題は、別の道具（packages/sc-content の形式チェック）で確かめる
+  if (!spec || !Object.hasOwn(LENGTH_LIMITS, spec.id))
+    return { errors: [`body.exam は "clf"・"saa"・"aib" のどれかにしてください：${String(body.exam)}`], warnings };
+  const limits = LENGTH_LIMITS[spec.id as keyof typeof LENGTH_LIMITS];
 
   // ---- body の形 ----
   const idPattern = new RegExp(`^${spec.idPrefix}-\\d{4}$`);
@@ -161,7 +163,7 @@ export function checkQuestion(bodyRaw: unknown, keyRaw: unknown, today: string):
   const bodyText = [questionText, ...choices].join("\n");
   for (const h of findLifecycle(bodyText, ["never"])) errors.push(`出題しないサービス「${h.name}」が問題文か選択肢にあります（${h.detail}。2-8）`);
   for (const label of answer) {
-    const text = choices[LABELS.indexOf(label)];
+    const text = choices[(LABELS as readonly string[]).indexOf(label)];
     if (typeof text !== "string") continue;
     for (const h of findLifecycle(text, ["notAnswer"])) errors.push(`正解 ${label} に、正解にしないサービス「${h.name}」があります（${h.detail}。2-8）`);
     for (const h of findLifecycle(text, ["confirm"])) warnings.push(`正解 ${label} に「${h.name}」があります（${h.detail}）。factCheck に確かめた URL を残してください`);
@@ -178,7 +180,7 @@ export function checkQuestion(bodyRaw: unknown, keyRaw: unknown, today: string):
   });
   // 正解だけが長いと、読まずに当てられてしまう（SAA 第11節「長さをそろえる」）
   if (answer.length === 1 && choices.length >= 4) {
-    const idx = LABELS.indexOf(answer[0]);
+    const idx = (LABELS as readonly string[]).indexOf(answer[0]);
     const others = choices.filter((_, i) => i !== idx).map((c) => c.length);
     const longestOther = Math.max(...others);
     if (choices[idx] && choices[idx].length > longestOther * 1.3 && choices[idx].length - longestOther >= 10) {

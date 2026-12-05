@@ -10,6 +10,10 @@
     <content>/sets/sets.json                … 組んだ回の一覧（すでにある回）
     <content> の既定は apps/<試験>/content（例：apps/clf/content）
 
+  情報処理安全確保支援士（SC。2026-12-05）は、問題のファイルの形が違います（packages/sc-content の形。ID は sc-a2-0001）。
+  試験の設定の contentFormat が "sc" のときは、sc-*.json をすべて読み、src/sc-format.ts で回を組む形に直します
+  （科目A-2 だけを使い、科目B は読み飛ばす）。
+
   置き場所や形が変わったら、このファイル（と既定の場所 defaultPaths）だけを直します。
   回の組み方（src/build-files.ts）は「読み終わった問題」を受け取るだけなので、直さなくてよいようにしています。
   ファイルを読むので Node.js の中でだけ使います（ブラウザ・Lambda からは読み込まない）。
@@ -20,6 +24,7 @@ import path from "node:path";
 
 import type { BuildInput, SetsFile } from "../src/build-files";
 import type { ExamSpec } from "../src/exam-spec";
+import { fromScFiles } from "../src/sc-format";
 import type { CertSet } from "../src/sets";
 import type { QuestionBody, QuestionKey } from "../src/types";
 
@@ -48,10 +53,10 @@ export const setsFileOf = (contentDir: string) => path.join(contentDir, "sets", 
  *
  * @param dir フォルダ
  * @param prefix ID の頭（clf など）
+ * @param pattern ファイル名の形（省略すると <頭>-XXXX.json。SC は sc- で始まるすべての .json）
  */
-function readAll<T>(dir: string, prefix: string): T[] {
+function readAll<T>(dir: string, prefix: string, pattern: RegExp = new RegExp(`^${prefix}-\\d{4}\\.json$`)): T[] {
   if (!fs.existsSync(dir)) return [];
-  const pattern = new RegExp(`^${prefix}-\\d{4}\\.json$`);
   return fs
     .readdirSync(dir)
     .filter((f) => pattern.test(f))
@@ -70,6 +75,12 @@ export function readQuestionFiles(spec: ExamSpec, contentDir: string): BuildInpu
   const questions = path.join(contentDir, "questions");
   const setsFile = setsFileOf(contentDir);
   const existing: CertSet[] = fs.existsSync(setsFile) ? (JSON.parse(fs.readFileSync(setsFile, "utf8")) as SetsFile).sets : [];
+  if (spec.contentFormat === "sc") {
+    // SC：sc-a2-0001.json・sc-b-0001.json・（過去問の）sc-r07a-01.json をすべて読み、科目A-2 だけを回を組む形に直す
+    const scFile = /^sc-[a-z0-9-]+\.json$/;
+    const sc = fromScFiles(readAll<unknown>(path.join(questions, "body"), "sc", scFile), readAll<unknown>(path.join(questions, "key"), "sc", scFile));
+    return { ...sc, existing };
+  }
   return {
     bodies: readAll<QuestionBody>(path.join(questions, "body"), spec.idPrefix),
     keys: readAll<QuestionKey>(path.join(questions, "key"), spec.idPrefix),

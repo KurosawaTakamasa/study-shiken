@@ -11,6 +11,8 @@
     AWS AI  … 最近の模擬試験の正答率と、このサイトの目安 70% の差。「あと○%」。
                本番の 700/1000 はスケールスコア（問題の難しさなどで点を調整した点数）で、計算方法が公開されていないため、
                正答率での「このサイトの目安」として示し、そのことを注記します。
+    情報処理安全確保支援士（SC。2026-12-05）… 最近の模擬試験の正答率と、このサイトの目安 60% の差。
+               本番の科目A-2 は100点満点で60点が基準点なので、AWS の「スケールスコア」の注記ではなく、SC の注記を出します。
     目安を上回っていれば「目安を超えています」、ちょうど同じなら「目安に届いています」。
 */
 
@@ -34,6 +36,9 @@ export type PassView = {
   note: string | null;
 };
 
+/** 情報処理安全確保支援士（SC）の目安についての注記（docs/research/sc/official-facts.md 2章の合格基準） */
+export const SC_PASS_NOTE = "本番の科目A-2 は100点満点で60点以上が基準点です。このサイトでは、正答率 60% を目安にしています。";
+
 /** AWS AI の目安についての注記（開発者の決定どおりの文） */
 export const AIF_PASS_NOTE =
   "本番の 700/1000 はスケールスコアで、計算方法が公開されていないため、このサイトでは正答率の目安で示しています。";
@@ -55,7 +60,7 @@ export function passView(exam: PortalExamId, pass: PortalExamOverview["pass"]): 
     targetText: isFe ? `合格ライン ${pass.target}${pass.unit}` : `このサイトの目安 ${pass.target}${pass.unit}`,
     distanceText: diff > 0 ? `あと${diff}${pass.unit}` : diff === 0 ? "目安に届いています" : "目安を超えています",
     reached: diff <= 0,
-    note: isFe ? null : AIF_PASS_NOTE,
+    note: isFe ? null : exam === "sc" ? SC_PASS_NOTE : AIF_PASS_NOTE,
   };
 }
 

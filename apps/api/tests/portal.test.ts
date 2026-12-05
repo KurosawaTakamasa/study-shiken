@@ -104,10 +104,10 @@ async function insertAifAttempt(
   );
 }
 
-/** AWS 認定（CLF・SAA・AIB）の受験を1回分入れる。どの行にも試験の ID（exam）を入れる */
+/** AWS 認定（CLF・SAA・AIB）と情報処理安全確保支援士（SC）の受験を1回分入れる。どの行にも試験の ID（exam）を入れる */
 async function insertCertAttempt(
   userId: string,
-  exam: "clf" | "saa" | "aib",
+  exam: "clf" | "saa" | "aib" | "sc",
   setId: string,
   mode: "mock" | "practice",
   domain: number,
@@ -182,6 +182,12 @@ beforeAll(async () => {
     2026-12-03 の時点で AIB の回のファイルは空（問題が reviewed になる前）なので、記録はあっても「次の練習・模擬試験」の回は勧めない。
   */
   await insertCertAttempt("p-aib", "aib", "aib-p2-01", "practice", 2, 7, 10);
+
+  /*
+    情報処理安全確保支援士 科目A-2 だけ（分野3の練習 第1回を10問・6問正解。2026-12-05）。
+    回のファイルは問題がそろうまで空なので、「次にやること」は勧めない（回がない）。
+  */
+  await insertCertAttempt("p-sc", "sc", "sc-p3-01", "practice", 3, 6, 10);
 
   // 全部（4つの試験を少しずつ。連続学習日数は1つ）
   await insertFeSingle("p-all", FE_QUESTION, false);
@@ -322,6 +328,18 @@ describe("AWS 認定 AI Business Strategist（AIB）", () => {
     expect(aib.weak).toEqual({ label: "AI 戦略とビジネス価値の創造", rate: 70 });
     expect(aib.next.length).toBeGreaterThan(0);
     expect(aib.next.every((n) => n.href.startsWith("http://localhost:3007/") && !n.href.includes("clf-") && !n.href.includes("saa-"))).toBe(true);
+  });
+});
+
+describe("情報処理安全確保支援士（SC。2026-12-05）", () => {
+  it("SC だけ解いた人は、SC の1枚だけ。分野の名前は SC の7分野のもの", async () => {
+    const o = await overviewOf("p-sc");
+    expect(o.exams.map((e) => e.exam)).toEqual(["sc"]);
+    const sc = card(o, "sc");
+    expect(sc).toMatchObject({ answeredCount: 10, attemptCount: 1, recentRate: 60, pass: null });
+    expect(sc.weak).toEqual({ label: "ネットワークセキュリティ", rate: 60 });
+    // リンクがあるなら SC のサイトだけ（回のファイルが空の間は、勧める回がない）
+    expect(sc.next.every((n) => n.href.startsWith("http://localhost:3008/"))).toBe(true);
   });
 });
 

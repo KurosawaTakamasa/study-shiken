@@ -15,7 +15,7 @@
 
   ■ AWS AI（apps/aif/src/lib/aif-backend.ts）との違い：試験の ID（exam）を毎回渡す
     CLF・SAA・AIB は、同じ表・同じ操作を使います（13-aws-clf-saa.md 4章の案2）。どちらの試験の操作かを、
-    引数の exam（"clf" | "saa" | "aib"）で伝えます。API は exam を確かめ、その試験の問題・記録だけを使います
+    引数の exam（"clf" | "saa" | "aib" | "sc"）で伝えます。API は exam を確かめ、その試験の問題・記録だけを使います
     （CLF のマイページに SAA の記録が混ざらない）。
     exam は、ここではサイトの設定（site.ts の CertSite）の値をそのまま渡します。画面で書き換えられても、
     API は自分の持つ試験の一覧と記録の exam の項目で確かめるので、別の人の記録が見えることはありません。
@@ -155,7 +155,7 @@ export async function fetchSingle(exam: ExamId, domains: readonly DomainId[] | n
  *
  * @param exam 試験の ID
  * @param questionId 問題の ID
- * @param answer 選んだ記号（ちょうど決められた数）
+ * @param answer 選んだ記号（ちょうど決められた数。AWS は A〜E、SC は ア〜エ）
  * @returns 正誤・あなたの解答・正解・解説
  */
 export async function submitSingle(exam: ExamId, questionId: string, answer: Label[]): Promise<GradedItem> {

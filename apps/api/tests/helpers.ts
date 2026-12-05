@@ -96,6 +96,7 @@ export async function setupApi(options: { testUsers?: boolean; legacy?: LegacyVe
     CLF_ORIGIN: "http://localhost:3005",
     SAA_ORIGIN: "http://localhost:3006",
     AIB_ORIGIN: "http://localhost:3007",
+    SC_ORIGIN: "http://localhost:3008",
   };
   await applyMigrations(env.DB);
   const mails: Mail[] = [];

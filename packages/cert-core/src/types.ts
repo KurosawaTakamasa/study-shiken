@@ -15,6 +15,10 @@
     - exam が "clf" | "saa"（試験の設定 exam-spec.ts と対応）。分野の番号は試験ごとに 1〜4
     - body に code（コードのかたまり）を持てる（開発者の決定 Q9。SAA の JSON のポリシー・CloudFormation の一部）
     - key に factCheck（数値・提供状況を公式の文書で確かめた日と URL）を持てる（5-1・5-4 の6）
+  ■ 情報処理安全確保支援士（SC。2026-12-05 に足した）
+    SC の問題のファイルは別の形（packages/sc-content の形。apps/sc/content）ですが、回を組むときに
+    sc-format.ts がこの形（QuestionBody・QuestionKey）に直します。そのため、採点・回の組み方・画面は AWS 認定と同じものを使えます。
+    SC のために足したのは、記号「ア〜エ」（KANA_LABELS）・問題文の表とコード（blocks）・過去問の出典（source）です。
   ※ 問題の置き場所とファイルの形の細かい決まりは、問題を作る準備（AWS-1）で決めている最中です。
     この型は cert-core に置き、AWS-1 で項目が増えたら、ここに足します。
 */
@@ -22,10 +26,21 @@
 import type { DomainId, ExamId, Level } from "./exam-spec";
 import type { CertExplBlock } from "./explanation";
 
-/** 選択肢の記号（本番の AWS の試験と同じ A〜E。choices の並び順） */
+/** 選択肢の記号（本番の AWS の試験と同じ A〜E。choices の並び順）。AWS 認定（CLF・SAA・AIB）の記号 */
 export const LABELS = ["A", "B", "C", "D", "E"] as const;
-/** 選択肢の記号の型 */
-export type Label = (typeof LABELS)[number];
+
+/**
+ * 選択肢の記号（IPA の試験と同じ「ア イ ウ エ オ カ キ ク」。2026-12-05 に情報処理安全確保支援士〈SC〉のために足した）。
+ * どの試験がどちらの記号を使うかは、試験の設定（exam-spec.ts の ExamSpec の labels）で決めます。
+ * 採点・保存する答えも、この記号のまま扱います（["ウ"] の形。docs/spec/15-sc.md 5-4）。
+ */
+export const KANA_LABELS = ["ア", "イ", "ウ", "エ", "オ", "カ", "キ", "ク"] as const;
+
+/**
+ * 選択肢の記号の型（"A"〜"E" か "ア"〜"ク"）。
+ * 1つの試験の中で使ってよい記号は、試験の設定の labels だけです（採点の sanitizeSelection がそれ以外を捨てる）。
+ */
+export type Label = (typeof LABELS)[number] | (typeof KANA_LABELS)[number];
 
 /** 問題の状態（draft ＝ 下書き、reviewed ＝ 確認済み、published ＝ 公開済み） */
 export type QuestionStatus = "draft" | "reviewed" | "published";
@@ -33,10 +48,18 @@ export type QuestionStatus = "draft" | "reviewed" | "published";
 /** 回に入れてよい（＝本番に出してよい）状態。CLAUDE.md のルール6 */
 export const USABLE_STATUSES: readonly QuestionStatus[] = ["reviewed", "published"];
 
-/** コードのかたまりの言語（等幅で出すだけで、色分けはしない） */
+/** コードのかたまりの言語（等幅で出すだけで、色分けはしない）。AWS 認定（CLF・SAA・AIB）で使ってよい言語 */
 export const CODE_LANGS = ["json", "yaml", "text"] as const;
-/** コードの言語の型 */
-export type CodeLang = (typeof CODE_LANGS)[number];
+
+/**
+ * 情報処理安全確保支援士（SC）の問題・解説で使ってよい言語（packages/sc-content の SC_CODE_LANGS と同じ並び）。
+ * SC は、プログラム（Java・JavaScript）・設定・ログを読ませる問題があるので、AWS より多い（docs/spec/15-sc.md 5-4）。
+ * どの試験がどの言語を使えるかは、試験の設定（exam-spec.ts の codeLangs）で決めます。
+ */
+export const SC_CODE_LANGS = ["text", "html", "javascript", "java", "python", "sql", "json", "yaml", "http", "log", "config"] as const;
+
+/** コードの言語の型（すべての試験の言語を合わせたもの。試験ごとの決まりは checkCode の langs で確かめる） */
+export type CodeLang = (typeof CODE_LANGS)[number] | (typeof SC_CODE_LANGS)[number];
 
 /**
  * コードのかたまり（問題文と選択肢の間に、等幅・折り返さない形で出す。13-aws-clf-saa.md 5-5）。
@@ -53,6 +76,32 @@ export type CodeBlock = {
 /** コードのかたまりの行の数の上限（傾向メモ：読み取りの資料は15行前後まで。長すぎるとスマホで読めないので余裕をみて） */
 export const CODE_MAX_LINES = 40;
 
+/**
+ * 問題文と選択肢の間に置く部品（段落・小見出し・箇条書き・表・コード）。2026-12-05 に SC のために足した。
+ * SC の問題（packages/sc-content の Block）と同じ形です。解説の部品（explanation.ts）と形がそろっているので、
+ * 画面では解説と同じ部品（cert-ui の ExplanationView の QuestionBlocksView）で描きます。
+ * 問題文の一部で正解ではないので、ブラウザに送ってよいものです。
+ */
+export type QuestionBlock =
+  | { t: "p" | "h"; text: string }
+  | { t: "ul"; items: string[] }
+  | { t: "table"; head: string[]; rows: string[][]; caption?: string }
+  | ({ t: "code" } & CodeBlock);
+
+/** 問題文の表の列の数の範囲（SC の事例の表は 2〜8列。packages/sc-content の TABLE_COLS と同じ） */
+export const QUESTION_TABLE_COLS = { min: 2, max: 8 } as const;
+
+/**
+ * 過去問の出典（IPA の過去問を出すときに、問題の上に必ず出す文。IPA の利用条件。docs/spec/15-sc.md 5-4）。
+ * 2026-12-05 の時点では、過去問はまだ入れていません。あとで入れたときに、そのまま画面に出せるよう、型だけ通しておきます。
+ */
+export type PastSource = {
+  /** 出典の文（例「令和7年度 秋期 情報処理安全確保支援士試験 午前Ⅱ 問1」） */
+  label: string;
+  /** 改変したときだけ、その内容（IPA の条件で、改変したらその旨を書く） */
+  modified?: string;
+};
+
 /** 問題文のファイル（body）の中身 */
 export type QuestionBody = {
   id: string; //            clf-0001 の形
@@ -63,7 +112,11 @@ export type QuestionBody = {
   status: QuestionStatus;
   question: string;
   code?: CodeBlock;
-  choices: string[]; //     択一は4つ（A〜D）、複数選択は5つ（A〜E）
+  /** 問題文と選択肢の間の部品（SC の表・コード。ある問題だけ） */
+  blocks?: QuestionBlock[];
+  /** 過去問の出典（過去問だけ。問題の上に出す） */
+  source?: PastSource;
+  choices: string[]; //     択一は4つ（A〜D・ア〜エ）、複数選択は5つ（A〜E）
   answerCount: number; //   正解の数。2なら「（2つ選択）」と出す（本番でも出る情報なので、画面に送ってよい）
 };
 
@@ -92,22 +145,23 @@ export type QuestionKey = {
  * 画面に送る問題（body から、画面に要らない項目〈状態・難易度〉を除いたもの）。
  * サーバーから返す値は、画面が必要なものだけにする。
  */
-export type PublicQuestion = Pick<QuestionBody, "id" | "domain" | "topic" | "question" | "code" | "choices" | "answerCount">;
+export type PublicQuestion = Pick<QuestionBody, "id" | "domain" | "topic" | "question" | "code" | "blocks" | "source" | "choices" | "answerCount">;
 
 /**
  * コードのかたまりが決まりどおりかを確かめる（回を組むときと形式チェックで使う）。
  * 崩れたもの（読めない JSON・長すぎるもの）が本番の画面に出ないよう、ファイルを作る時点で止めるため。
  *
  * @param code body の code（JSON から読んだ値なので、型は分からない前提で調べる）
+ * @param langs 使ってよい言語（試験の設定の codeLangs。省略すると AWS 認定の言語 CODE_LANGS）
  * @returns 決まりに合わないところの説明の並び（空なら問題なし）
  */
-export function checkCode(code: unknown): string[] {
+export function checkCode(code: unknown, langs: readonly string[] = CODE_LANGS): string[] {
   if (code === null || typeof code !== "object" || Array.isArray(code)) return ["code は { lang, text } の形にしてください"];
   const c = code as Record<string, unknown>;
   const errors: string[] = [];
   const extra = Object.keys(c).filter((k) => !["lang", "text", "caption"].includes(k));
   if (extra.length > 0) errors.push(`code：使えない項目 ${extra.join("・")}`);
-  if (!(CODE_LANGS as readonly unknown[]).includes(c.lang)) errors.push(`code：lang は ${CODE_LANGS.join("・")} のどれかにしてください`);
+  if (!(langs as readonly unknown[]).includes(c.lang)) errors.push(`code：lang は ${langs.join("・")} のどれかにしてください`);
   if (typeof c.text !== "string" || c.text.trim() === "") {
     errors.push("code：text が空です");
     return errors;
@@ -122,5 +176,53 @@ export function checkCode(code: unknown): string[] {
     }
   }
   if (c.caption !== undefined && (typeof c.caption !== "string" || c.caption.trim() === "")) errors.push("code：caption が空です");
+  return errors;
+}
+
+/**
+ * 問題文と選択肢の間の部品（blocks）が決まりどおりかを確かめる（回を組むときに使う。SC）。
+ * 細かい作り方の決まり（文の長さ・句読点など）は packages/sc-content の形式チェックが見ます。
+ * ここで止めるのは「画面に出すと崩れるもの」（知らない部品・列の数の合わない表・読めないコード）だけです。
+ *
+ * @param blocks body の blocks（JSON から読んだ値なので、型は分からない前提で調べる）
+ * @param langs コードに使ってよい言語（試験の設定の codeLangs）
+ * @returns 決まりに合わないところの説明の並び（空なら問題なし）
+ */
+export function checkQuestionBlocks(blocks: unknown, langs: readonly string[]): string[] {
+  if (!Array.isArray(blocks) || blocks.length === 0) return ["blocks は1つ以上の部品の並びにしてください"];
+  const errors: string[] = [];
+  const isText = (v: unknown): v is string => typeof v === "string" && v.trim() !== "";
+  blocks.forEach((raw: unknown, i) => {
+    const at = `blocks[${i}]`;
+    const b = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+    switch (b.t) {
+      case "p":
+      case "h":
+        if (!isText(b.text)) errors.push(`${at}：text が空です`);
+        break;
+      case "ul":
+        if (!Array.isArray(b.items) || b.items.length === 0 || !b.items.every(isText)) errors.push(`${at}：items は空でない文の並びにしてください`);
+        break;
+      case "table": {
+        const head = Array.isArray(b.head) ? b.head : [];
+        if (head.length < QUESTION_TABLE_COLS.min || head.length > QUESTION_TABLE_COLS.max || !head.every(isText)) {
+          errors.push(`${at}：head は ${QUESTION_TABLE_COLS.min}〜${QUESTION_TABLE_COLS.max} 列の見出しにしてください`);
+        }
+        const rows = Array.isArray(b.rows) ? b.rows : [];
+        if (rows.length === 0) errors.push(`${at}：rows がありません`);
+        rows.forEach((r: unknown, j) => {
+          if (!Array.isArray(r) || r.length !== head.length || !r.every((c) => typeof c === "string")) errors.push(`${at}：rows[${j}] の列の数が見出しと違います`);
+        });
+        break;
+      }
+      case "code": {
+        const { t: _t, ...code } = b;
+        errors.push(...checkCode(code, langs).map((e) => `${at}（code）：${e.replace(/^code：/, "")}`));
+        break;
+      }
+      default:
+        errors.push(`${at}：知らない部品です（p・h・ul・table・code のどれか）`);
+    }
+  });
   return errors;
 }

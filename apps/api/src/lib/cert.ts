@@ -4,10 +4,11 @@
   （Cloudflare 移行の CF-5）
   ================================================================
   今の Lambda の部品 apps/fe/amplify/functions/_lib/cert.ts・cert-attempts.ts を、API の Worker に移したものです。
-  関数はどれも、最初に「どの試験か」（ExamId："clf" | "saa" | "aib"）を受け取ります。
+  関数はどれも、最初に「どの試験か」（ExamId："clf" | "saa" | "aib" | "sc"）を受け取ります。
+  情報処理安全確保支援士（sc ＝ 科目A-2。2026-12-05）も、同じ関数・同じ表で扱います（記号が ア〜エ なのは試験の設定の labels で決まる）。
 
   ■ 問題は Worker に同梱している
-    問題（問題文・正解・解説）と回の組は、DB ではなく src/content/clf-pool.json・saa-pool.json・aib-pool.json から読みます（AI Business Strategist の aib は 2026-12-03 に足した）。
+    問題（問題文・正解・解説）と回の組は、DB ではなく src/content/clf-pool.json・saa-pool.json・aib-pool.json・sc-pool.json から読みます（AI Business Strategist の aib は 2026-12-03、情報処理安全確保支援士の sc は 2026-12-05 に足した）。
     これらは packages/cert-core の回を組むスクリプト（npm run sets:build -w @study-shiken/cert-core -- --exam clf）が作るファイルで、
     出してよい問題（reviewed・published）だけが入っています（CLAUDE.md のルール6）。
 
@@ -32,6 +33,7 @@ import type { PublicQuestion } from "@study-shiken/cert-core/types";
 import clfPoolJson from "../content/clf-pool.json";
 import saaPoolJson from "../content/saa-pool.json";
 import aibPoolJson from "../content/aib-pool.json";
+import scPoolJson from "../content/sc-pool.json";
 import { parseJson, toBool } from "./db";
 import { ApiError } from "./errors";
 
@@ -47,13 +49,15 @@ const POOLS: Readonly<Record<ExamId, PoolFile>> = {
   saa: saaPoolJson as unknown as PoolFile,
   // AI Business Strategist（2026-12-03）。問題が reviewed になるまでは、回も問題も空のファイル（どの回の ID も「見つからない」になる）
   aib: aibPoolJson as unknown as PoolFile,
+  // 情報処理安全確保支援士 科目A-2（2026-12-05）。問題がそろって回を組むまでは、回も問題も空のファイル（AIB の最初と同じ）
+  sc: scPoolJson as unknown as PoolFile,
 };
 
 /**
  * 画面から届いた試験の ID を確かめる。知らない値なら例外にする（その先の処理をさせない）。
  *
  * @param value 画面から届いた値
- * @returns 試験の ID（"clf" | "saa" | "aib"）
+ * @returns 試験の ID（"clf" | "saa" | "aib" | "sc"）
  */
 export function requireExam(value: unknown): ExamId {
   const exam = parseExamId(value);
@@ -129,9 +133,10 @@ export function allCertQuestions(exam: ExamId): CertPoolQuestion[] {
 /**
  * 画面に送ってよい項目だけを取り出す（正解・解説を入れない）。
  * code（ポリシーの JSON などのコードのかたまり）は問題文の一部なので、ある問題だけ入れます。
+ * SC の問題文の表・コード（blocks）と過去問の出典（source）も、問題文の一部なので、ある問題だけ入れます（2026-12-05）。
  *
  * @param q 同梱した1問分
- * @returns 問題文・コード・選択肢・分野・テーマ・正解の数
+ * @returns 問題文・コード・表・出典・選択肢・分野・テーマ・正解の数
  */
 export function toPublicQuestion(q: CertPoolQuestion): PublicQuestion {
   const base: PublicQuestion = {
@@ -142,7 +147,12 @@ export function toPublicQuestion(q: CertPoolQuestion): PublicQuestion {
     choices: q.choices,
     answerCount: q.answerCount,
   };
-  return q.code ? { ...base, code: q.code } : base;
+  return {
+    ...base,
+    ...(q.code ? { code: q.code } : {}),
+    ...(q.blocks ? { blocks: q.blocks } : {}),
+    ...(q.source ? { source: q.source } : {}),
+  };
 }
 
 /**

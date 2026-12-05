@@ -203,7 +203,7 @@ function ExamMock({ total, minutes }: { total: number; minutes: number }) {
  *                   収まるよう、行ごとに字の大きさを決める（長い行ほど小さく）
  * @returns ImageResponse（opengraph-image.tsx・twitter-image.tsx の default export がそのまま返す）
  */
-export async function renderOgImage(site: Pick<CertSite, "exam">, titleLines: readonly string[]): Promise<ImageResponse> {
+export async function renderOgImage(site: Pick<CertSite, "exam" | "ogBrand" | "mockBasis">, titleLines: readonly string[]): Promise<ImageResponse> {
   const spec = getExamSpec(site.exam);
   /*
     1行の字の大きさ：欄の幅（640 ピクセル）÷ 字の数。ただし 64 ピクセルより大きくしない。
@@ -246,7 +246,7 @@ export async function renderOgImage(site: Pick<CertSite, "exam">, titleLines: re
         </div>
         <div style={{ display: "flex", flex: 1, alignItems: "center", padding: "0 64px" }}>
           <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-            <div style={{ display: "flex", fontSize: 46, fontWeight: 700, color: COLOR.navy }}>AWS 認定</div>
+            <div style={{ display: "flex", fontSize: 46, fontWeight: 700, color: COLOR.navy }}>{site.ogBrand ?? "AWS 認定"}</div>
             {/* 試験の名前（行ごとに、1行に収まる大きさ。lineSize の説明） */}
             {titleLines.map((line) => (
               <div key={line} style={{ display: "flex", fontSize: lineSize(line), fontWeight: 700, color: COLOR.navy, lineHeight: 1.2 }}>
@@ -254,7 +254,7 @@ export async function renderOgImage(site: Pick<CertSite, "exam">, titleLines: re
               </div>
             ))}
             <div style={{ display: "flex", marginTop: 22, fontSize: 32, color: COLOR.ink }}>
-              本番と同じ{spec.mock.total}問・{spec.mock.minutes}分／分野別の練習
+              {site.mockBasis ?? "本番"}と同じ{spec.mock.total}問・{spec.mock.minutes}分／分野別の練習
             </div>
             <div style={{ display: "flex", marginTop: 26 }}>
               <div

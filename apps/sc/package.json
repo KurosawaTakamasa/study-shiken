@@ -1,0 +1,38 @@
+{
+  "name": "sc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "情報処理安全確保支援士 科目A-2 の演習アプリ（sc.study-shiken.com「情報処理安全確保支援士 模試」。docs/spec/15-sc.md）。画面の部品は AWS 認定（CLF・SAA・AIB）と共有（packages/cert-ui）。選択肢の記号は ア〜エ",
+  "scripts": {
+    "dev": "next dev -p 3008",
+    "build": "next build",
+    "start": "next start -p 3008",
+    "lint": "eslint",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "deploy:dev": "test -n \"$DEV_WORKERS_DEV\" && NEXT_PUBLIC_SITE_ENV=dev NEXT_PUBLIC_PORTAL_ORIGIN=https://study-shiken-portal-dev.$DEV_WORKERS_DEV opennextjs-cloudflare build && opennextjs-cloudflare deploy --env dev",
+    "content:build-sets": "npm run sets:build -w @study-shiken/cert-core -- --exam sc",
+    "content:check": "npm run content:check -w @study-shiken/sc-content"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "@study-shiken/ui": "*",
+    "@study-shiken/cert-core": "*",
+    "@study-shiken/cert-ui": "*"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^5.1.0",
+    "@opennextjs/cloudflare": "^1.20.19"
+  }
+}

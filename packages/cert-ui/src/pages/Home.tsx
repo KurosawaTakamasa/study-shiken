@@ -1,6 +1,6 @@
 /*
   ================================================================
-  トップページ（/）の中身：試験の説明と、出題モードへの入口（AWS 認定 CLF・SAA・AIB で共通）
+  トップページ（/）の中身：試験の説明と、出題モードへの入口（AWS 認定 CLF・SAA・AIB と情報処理安全確保支援士 SC で共通）
   ================================================================
   AWS AI のトップ（apps/aif/src/app/page.tsx）と同じ並びです（docs/spec/13-aws-clf-saa.md 3-2）。
     1. 見出しと特長（無料・登録なしで解ける・全問解説つき・模擬試験 全◯回）、第1回へのボタン
@@ -25,7 +25,7 @@ import { GuestOnly } from "../components/GuestOnly";
 import { LinkButton } from "../components/ui/Button";
 import { Card, PageHeader } from "../components/ui/Card";
 import { pageMetadata } from "../lib/seo";
-import { specOf, type CertSite } from "../site";
+import { mockBasisWord, specOf, type CertSite } from "../site";
 
 /** よくある質問の1つ（答えは文字だけ） */
 export type FaqItem = { q: string; a: string };
@@ -111,7 +111,9 @@ function modeTabs(site: CertSite, sets: readonly CertSet[]): TabItem[] {
       content: panel(
         "mock",
         "模擬試験",
-        `本番と同じ${spec.mock.total}問・${spec.mock.minutes}分で、${spec.domains.length}つの分野から本番の配点どおりに出題します。第1回はログインしなくても解けます。`,
+        // 分野の割合が公式の配点でない試験（SC）は、サイトの設定の言い方にする（site.ts の domainWeights）
+        site.domainWeights?.mockText ??
+          `本番と同じ${spec.mock.total}問・${spec.mock.minutes}分で、${spec.domains.length}つの分野から本番の配点どおりに出題します。第1回はログインしなくても解けます。`,
         linkList(mocks.slice(0, PREVIEW_COUNT).map((s) => ({ href: `/sets/${s.id}`, label: s.title })), "模擬試験の回"),
         "/mock",
         `模擬試験の一覧へ（全${mocks.length}回）`,
@@ -206,7 +208,7 @@ export function HomePage({ site, sets, faq }: { site: CertSite; sets: readonly C
     <main className="mx-auto w-full max-w-4xl px-4 py-10">
       <PageHeader
         title={site.appName}
-        description={`${site.examLabel}（${spec.code}）の対策を、本番と同じ問題数・時間の模擬試験と、分野別の練習でできます。`}
+        description={`${site.examLabel}（${spec.code}）の対策を、${mockBasisWord(site)}と同じ問題数・時間の模擬試験と、分野別の練習でできます。`}
       >
         <ul aria-label="このサイトの特長" className="mb-4 flex flex-wrap gap-2" data-testid="home-highlights">
           {highlights.map((h) => (
@@ -238,30 +240,47 @@ export function HomePage({ site, sets, faq }: { site: CertSite; sets: readonly C
 
       <section aria-labelledby="home-exam" className="mb-10">
         <h2 id="home-exam" className="mb-3 text-lg font-bold text-navy">
-          試験のかたち（AWS の試験ガイドより）
+          {site.examFormat?.heading ?? "試験のかたち（AWS の試験ガイドより）"}
         </h2>
-        <Card>
-          <ul className="list-disc space-y-1 pl-6">
-            {/* 1行目は、サイトの設定に差しかえの文があればそれを出す（AIB はベータ試験の値。site.ts の examFormatNote） */}
-            <li>{site.examFormatNote ?? `問題数は65問（うち15問は採点されない問題。どれかは分からない）、時間は${spec.mock.minutes}分。`}</li>
-            <li>択一選択（4つから1つ）と、複数選択（5つ以上から2つ以上）の2つの形です。</li>
-            <li>100〜1,000 のスコアで、{spec.passRate * 10} 以上が合格。分野ごとの合格点はありません。</li>
-          </ul>
-          <p className="mt-3 text-sm text-sub">
-            このサイトの模擬試験は{spec.mock.total}問・{spec.mock.minutes}分で、すべての問題を採点し、正答率で示します
-            （本番のスコアの計算方法は公開されていないため、スコアへの換算はしません。{PASS_RATE_NOTE}は正答率 {spec.passRate}%）。
-          </p>
-          <p className="mt-2 text-sm">
-            <a href={site.officialUrl} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
-              AWS の公式サイトの試験のページ（新しいタブで開きます）
-            </a>
-          </p>
-        </Card>
+        {/* サイトの設定に差しかえの中身があればそれを出す（SC は IPA の試験の説明。site.ts の examFormat）。なければ AWS の説明 */}
+        {site.examFormat ? (
+          <Card>
+            <ul className="list-disc space-y-1 pl-6">
+              {site.examFormat.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p className="mt-3 text-sm text-sub">{site.examFormat.note}</p>
+            <p className="mt-2 text-sm">
+              <a href={site.officialUrl} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+                {site.examFormat.officialLinkLabel}
+              </a>
+            </p>
+          </Card>
+        ) : (
+          <Card>
+            <ul className="list-disc space-y-1 pl-6">
+              {/* 1行目は、サイトの設定に差しかえの文があればそれを出す（AIB はベータ試験の値。site.ts の examFormatNote） */}
+              <li>{site.examFormatNote ?? `問題数は65問（うち15問は採点されない問題。どれかは分からない）、時間は${spec.mock.minutes}分。`}</li>
+              <li>択一選択（4つから1つ）と、複数選択（5つ以上から2つ以上）の2つの形です。</li>
+              <li>100〜1,000 のスコアで、{spec.passRate * 10} 以上が合格。分野ごとの合格点はありません。</li>
+            </ul>
+            <p className="mt-3 text-sm text-sub">
+              このサイトの模擬試験は{spec.mock.total}問・{spec.mock.minutes}分で、すべての問題を採点し、正答率で示します
+              （本番のスコアの計算方法は公開されていないため、スコアへの換算はしません。{PASS_RATE_NOTE}は正答率 {spec.passRate}%）。
+            </p>
+            <p className="mt-2 text-sm">
+              <a href={site.officialUrl} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+                AWS の公式サイトの試験のページ（新しいタブで開きます）
+              </a>
+            </p>
+          </Card>
+        )}
       </section>
 
       <section aria-labelledby="home-domains" className="mb-10">
         <h2 id="home-domains" className="mb-3 text-lg font-bold text-navy">
-          {spec.domains.length}つの分野と配点
+          {site.domainWeights?.heading ?? `${spec.domains.length}つの分野と配点`}
         </h2>
         <Card>
           <ul className="space-y-3" data-testid="home-domains">
@@ -286,6 +305,7 @@ export function HomePage({ site, sets, faq }: { site: CertSite; sets: readonly C
               );
             })}
           </ul>
+          {site.domainWeights && <p className="mt-3 text-sm text-sub">{site.domainWeights.note}</p>}
           <p className="mt-3 text-sm text-sub">
             分野の名前を押すと、その分野の練習の第1回（登録なしで解ける）が開きます。分野別の練習では、1つの分野から{spec.practice.total}問を、時間の制限なしで解けます。
           </p>
