@@ -1,0 +1,92 @@
+[
+  {
+    "id": "sc-a2-0046",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "SAML では SP は IdP が署名したアサーションを検証して受け入れ，パスワードは SP に渡らない。ア パスワードは渡らない。イ Kerberos ではない。エ アクセストークンは OAuth の概念で，公開鍵で「復号」するのでもない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0047",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "OAuth 2.0 ではクライアントは認可サーバが発行した scope 付きのアクセストークンを受け取り，リソースサーバへのアクセスに使う。イ パスワードを渡さないのが OAuth の目的。ウ・エ は無関係・不正。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0048",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "アクセストークンは誰向けに発行されたか（audience）を示さないので，別アプリ向けに得たトークンを送られるとその持ち主になりすまされる（トークン置換。認証には OIDC の ID トークンの aud 検証を使う）。ア 必ず盗まれるは誤り。イ 有効期限は付けられる。ウ パスワードは送られない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0049",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "PKCE（RFC 7636）は同じ端末の悪意あるアプリによる認可コードの横取り（authorization code interception）に対する対策。code_verifier を知らないとトークンを得られない。ア・ウ・エ は PKCE では防げない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0050",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "state は認可レスポンスを利用者のセッションに結び付け，攻撃者の認可コードを受け取らされる CSRF を防ぐ（RFC 6749 10.12）。イ 暗号化しない。ウ 証明書の失効確認とは無関係。エ は scope の役割。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0051",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "OIDC Core の nonce はクライアントのセッションと ID トークンを結び付け，リプレイ攻撃を防ぐ。ア 鍵共有ではない。イ は scope。エ 有効期限とは無関係。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0052",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "RFC 6750：ベアラートークンは持っている者なら誰でも使えるので，TLS で送り，漏えいしないように保管する必要がある。ア は送信者制約付きトークン（DPoP・mTLS）の性質。イ パスワードは入らない。ウ 一度で無効にはならない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0053",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "RFC 9700 はインプリシットフローを使わず（SHOULD NOT），認可コードフローと PKCE を推奨する。ROPC は MUST NOT。SPA は公開クライアントでシークレットを保てないのでクライアントクレデンシャルは不適。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0054",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "利用者がいなく，クライアント自身の権限で API を呼ぶのはクライアントクレデンシャルグラント（RFC 6749 4.4）。ア・エ は利用者の認可が要る。イ は利用者のブラウザが要り，非推奨。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0055",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "主体・資源・環境（時間帯・端末の状態）の属性を組み合わせて要求ごとに判断するのは ABAC（NIST SP 800-162）。RBAC は役割だけ，DAC は所有者の裁量，MAC はラベルによる強制で，環境の条件の組合せには向かない。",
+    "concerns": []
+  }
+]

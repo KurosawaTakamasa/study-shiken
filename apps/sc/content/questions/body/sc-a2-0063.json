@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0063",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 1,
+  "topic": "RADIUS で隠される属性",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "RFC 2865 の RADIUS で，NAS から RADIUS サーバへ送る Access-Request のうち，共有シークレットを使って値が隠されるものはどれか。",
+  "choices": [
+    "User-Name 属性の値",
+    "NAS-IP-Address 属性の値",
+    "User-Password 属性の値",
+    "パケットのすべての属性の値"
+  ]
+}

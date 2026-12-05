@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0207",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 5,
+  "topic": "CVSS v3.1 の攻撃元区分",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある無線 LAN 機器の脆弱性は，その機器と同じ無線 LAN のセグメントにいる攻撃者だけが悪用でき，ルータを越えた遠隔からは悪用できない。CVSS v3.1 の攻撃元区分（Attack Vector）の値として，適切なものはどれか。",
+  "choices": [
+    "ネットワーク（N）",
+    "隣接（A）",
+    "ローカル（L）",
+    "物理（P）"
+  ]
+}

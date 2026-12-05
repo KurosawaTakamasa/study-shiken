@@ -1,0 +1,74 @@
+{
+  "id": "sc-a2-0044",
+  "answer": [
+    "エ"
+  ],
+  "explanation": "RFC 9525（RFC 6125 を置き換えた規格）では，サービスの名前は subjectAltName の dNSName などで照合し，CN は使ってはならない。ワイルドカードは，1文字の * が左端のラベル全体である場合だけ有効で，ちょうど1つのラベルに一致する。よって *.example.com は shop.example.com に一致するが，*.shop.example.com は一致せず，shop.*.com は無効である。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "RFC 9525 では，サーバの名前は **subjectAltName** で照合し，**CN は使わない**。ワイルドカード（*）は **左端のラベル全体** だけに使え，**1つのラベル** に一致する。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "ア",
+          "×",
+          "RFC 9525 では CN（共通名）でサービスを識別してはならず，subjectAltName で照合する。"
+        ],
+        [
+          "イ",
+          "×",
+          "ワイルドカードは1つのラベルに一致するので，shop.example.com そのものには一致しない。"
+        ],
+        [
+          "ウ",
+          "×",
+          "ワイルドカードは左端のラベルにしか使えず，この記載は無効として扱われる。"
+        ],
+        [
+          "エ",
+          "◯",
+          "ワイルドカードは左端のラベル全体だけに使え，ちょうど1つのラベルに一致する。*.example.com は shop.example.com に一致する。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "*.example.com は shop.example.com に一致するが，example.com や a.shop.example.com には一致しない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "ア",
+      "誤り。RFC 9525 では CN（共通名）でサービスを識別してはならず，subjectAltName で照合する。"
+    ],
+    [
+      "イ",
+      "誤り。ワイルドカードは1つのラベルに一致するので，shop.example.com そのものには一致しない。"
+    ],
+    [
+      "ウ",
+      "誤り。ワイルドカードは左端のラベルにしか使えず，この記載は無効として扱われる。"
+    ],
+    [
+      "エ",
+      "正しい。ワイルドカードは左端のラベル全体だけに使え，ちょうど1つのラベルに一致する。*.example.com は shop.example.com に一致する。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-05",
+    "sources": [
+      "https://www.rfc-editor.org/rfc/rfc9525"
+    ]
+  },
+  "topicIds": [
+    "A1-21"
+  ]
+}

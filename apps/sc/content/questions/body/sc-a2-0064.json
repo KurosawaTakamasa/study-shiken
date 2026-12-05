@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0064",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 1,
+  "topic": "生体認証のしきい値と FAR・FRR",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "生体認証の照合のしきい値を厳しくし，他人を受け入れにくくした。このときの他人受入率（FAR）と本人拒否率（FRR）の変化として，適切なものはどれか。",
+  "choices": [
+    "FAR も FRR も下がる。",
+    "FAR は下がり，FRR は上がる。",
+    "FAR は上がり，FRR は下がる。",
+    "FAR も FRR も上がる。"
+  ]
+}

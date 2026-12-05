@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0155",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 4,
+  "topic": "外部スクリプトの改ざんを防ぐ SRI",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Web ページが外部の CDN から JavaScript のファイルを読み込んでいる。CDN 上のファイルが書き換えられた場合に，Web ブラウザがそのファイルを実行しないようにするしくみはどれか。",
+  "choices": [
+    "Cookie の HttpOnly 属性",
+    "HTTP Strict Transport Security",
+    "X-Frame-Options ヘッダ",
+    "サブリソース完全性（SRI）"
+  ]
+}

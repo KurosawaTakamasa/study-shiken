@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0124",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 3,
+  "topic": "WAF の役割",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "WAF（Web Application Firewall）の説明として，適切なものはどれか。",
+  "choices": [
+    "Web サーバの手前で HTTP の中身を調べ，Web アプリケーションへの攻撃を遮断する。",
+    "社内の利用者が閲覧する外部の Web サイトを，URL の分類に基づいて制限する。",
+    "ネットワーク層で，IP アドレスとポート番号だけを見て通信の可否を判定する。",
+    "社内の端末で動くプログラムの振る舞いを監視し，マルウェアの動作を検知する。"
+  ]
+}

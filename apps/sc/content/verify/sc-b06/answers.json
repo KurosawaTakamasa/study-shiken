@@ -1,0 +1,94 @@
+[
+  {
+    "id": "sc-a2-0056",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "WebAuthn の登録では，認証器が RP ごとに作った鍵ペアの公開鍵（とクレデンシャル ID）がサーバに保存される。秘密鍵は認証器から出ない。生体情報・PIN は認証器の中で扱い，サーバには送られない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0057",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "パスキーは RP ID（ドメイン）に結び付いており，ブラウザ（クライアント）が別のオリジンで使わせない（WebAuthn の RP ID の検証）。ア 公開鍵は端末にない・端末が判定するのではない。イ 生体情報は含まれない。エ 偽サイトにも DV 証明書は発行されうる。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0058",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "medium",
+    "reasoning": "NIST SP 800-63B-4（2025年8月確定版）は，同期できる認証器を要件を満たせば AAL2 で使えるとし，AAL3 は鍵がエクスポートできない認証器を求めるので使えない。記憶にもとづく判断で，本文の該当箇所は開いて確かめていない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0059",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "パスワード（知識）と IC カード（所有）で2つの要素。ア は知識と知識。イ は生体と生体。ウ は所有と所有。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0060",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "リアルタイムの中継型フィッシングには，オリジンに結び付いた FIDO2 の認証（フィッシング耐性のある認証）が有効。偽サイトのドメインでは署名が作られない。ア・ウ・エ は中継されれば効果がない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0061",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "TGT は最初の認証（AS 交換）で得て，各サーバ用のサービスチケットを TGS に要求するときに示す。ア はサービスチケットの役割に近く，パスワードは入らない。イ サーバの秘密鍵は配らない。ウ は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0062",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "Kerberos のサーバ（と KDC）は認証子のタイムスタンプを確かめ，許容範囲（既定5分）を超えるずれはリプレイの疑いとして拒否する（KRB_AP_ERR_SKEW。RFC 4120）。イ 鍵は時刻から作らない。ウ・エ は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0063",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "RFC 2865 5.2：User-Password は共有シークレットと Request Authenticator の MD5 で隠される。User-Name・NAS-IP-Address は平文。パケット全体は暗号化されない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0064",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "しきい値を厳しくすると他人受入率（FAR）は下がり，本人拒否率（FRR）は上がる（トレードオフ）。",
+    "concerns": [
+      "しきい値と FAR・FRR の関係は IPA の過去問によくある定番の題材。選択肢の並び（下がる・上がるの4通り）が過去問に似すぎていないか確認してほしい（軽微）。"
+    ]
+  },
+  {
+    "id": "sc-a2-0065",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "NIST SP 800-63-4 で IAL は身元確認，AAL は認証，FAL は IdP から RP へのアサーションを伝えるフェデレーションの強さ。ア は IAL，イ は AAL，ウ は対象外。",
+    "concerns": []
+  }
+]

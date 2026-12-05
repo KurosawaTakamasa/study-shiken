@@ -5,7 +5,7 @@
   "domain": 4,
   "topic": "Cookie の SameSite=Lax と CSRF",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "Web アプリケーションのセッション ID を格納する Cookie に SameSite=Lax 属性を付けた。利用者が別のサイトのページを開いたとき，そのページからこの Web アプリケーションへ送られるリクエストのうち，ブラウザがこの Cookie を付けて送るものはどれか。",
   "choices": [
     "別のサイトのページ上のリンクをクリックして，GET メソッドでこの Web アプリケーションのページに移動するリクエスト",
@@ -14,4 +14,3 @@
     "別のサイトのページの JavaScript が，fetch でこの Web アプリケーションの API を呼び出すリクエスト"
   ]
 }
-

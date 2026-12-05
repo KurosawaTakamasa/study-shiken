@@ -1,0 +1,23 @@
+{
+  "id": "sc-a2-0160",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 4,
+  "topic": "DOM 型 XSS と textContent",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次の JavaScript は，Web ページの中で URL のフラグメント（# 以降）の文字列を画面に表示する処理である。この処理の脆弱性と，その対策の組合せとして，適切なものはどれか。",
+  "blocks": [
+    {
+      "t": "code",
+      "lang": "javascript",
+      "text": "// 検索ページ：URL の # 以降の語を画面に表示する\nconst word = decodeURIComponent(location.hash.slice(1));\ndocument.getElementById(\"msg\").innerHTML =\n  \"「\" + word + \"」の検索結果\";"
+    }
+  ],
+  "choices": [
+    "反射型 XSS であり，サーバ側で HTML を出力するときに特殊文字をエスケープすれば防げる。",
+    "格納型 XSS であり，データベースに保存する前にサーバ側で入力値を検査すれば防げる。",
+    "DOM 型 XSS であり，innerHTML の代わりに textContent で文字列として設定すれば防げる。",
+    "SQL インジェクションであり，検索の処理で SQL 文にプレースホルダを使えば防げる。"
+  ]
+}

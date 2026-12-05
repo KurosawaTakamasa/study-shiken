@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0051",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 1,
+  "topic": "OpenID Connect の nonce の目的",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "OpenID Connect で，RP（クライアント）が認証リクエストに nonce を付け，受け取った ID トークンに含まれる nonce と照合する。この目的として，適切なものはどれか。",
+  "choices": [
+    "ID トークンを暗号化するための共通鍵を，OP と RP の間で共有する。",
+    "利用者の同意画面に表示する権限の範囲を，OP に知らせる。",
+    "以前に発行された ID トークンを再び送り込むリプレイ攻撃を防ぐ。",
+    "ID トークンの有効期限を延ばし，利用者の再認証の回数を減らす。"
+  ]
+}

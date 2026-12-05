@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0130",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 3,
+  "topic": "MTA-STS による STARTTLS の強制",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "メールサーバ間の SMTP の通信では，STARTTLS を使っていても，攻撃者が途中で STARTTLS の応答を取り除くと，暗号化されずに送られるおそれがある。受信側のドメインがこの対策として MTA-STS を導入するときに行うこととして，適切なものはどれか。",
+  "choices": [
+    "送信側のメールサーバで，DKIM の署名に STARTTLS を使ったかどうかの情報を含める。",
+    "TLS を必須とする方針を HTTPS で公開し，方針があることを DNS の TXT レコードで示す。",
+    "MX レコードに DNSSEC の署名を付け，TLS を使わない SMTP の接続を DNS で拒否する。",
+    "メールの受信のポートを 25 番から 465 番に変え，暗号化しない接続を受け付けない。"
+  ]
+}

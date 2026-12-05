@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0154",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 4,
+  "topic": "資格情報つきの CORS の応答ヘッダ",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Web API（https://api.example.com）を，別のオリジン（https://app.example.com）のページの JavaScript から Cookie 付きで呼び出す。ブラウザがそのスクリプトに応答を読ませるための，API の応答ヘッダとして適切なものはどれか。",
+  "choices": [
+    "Access-Control-Allow-Origin: * と Access-Control-Allow-Credentials: true",
+    "Access-Control-Allow-Origin: https://api.example.com だけ",
+    "Access-Control-Allow-Origin: https://app.example.com と Access-Control-Allow-Credentials: true",
+    "Access-Control-Allow-Origin: null と Access-Control-Allow-Credentials: true"
+  ]
+}

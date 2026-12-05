@@ -1,0 +1,23 @@
+{
+  "id": "sc-a2-0166",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 4,
+  "topic": "ディレクトリトラバーサルの根本的な対策",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のプログラムは，利用者が指定したファイル名の文書をサーバから読み出して返す処理である。このプログラムの脆弱性への根本的な対策として，最も適切なものはどれか。",
+  "blocks": [
+    {
+      "t": "code",
+      "lang": "java",
+      "text": "// 画面から受け取ったファイル名の文書を返す\nString name = request.getParameter(\"file\");\nFile f = new File(\"/var/app/docs/\" + name);\nreturn Files.readAllBytes(f.toPath());"
+    }
+  ],
+  "choices": [
+    "ファイルを読み込む前に，そのファイルの大きさが上限を超えていないかを確かめる。",
+    "返すファイルの中身について，HTML の特殊文字をエスケープしてから利用者に返す。",
+    "ファイル名をパラメータで受け取る代わりに，Cookie に入れて受け取るようにする。",
+    "受け取った値からディレクトリ名を取り除き，ファイル名だけを固定のディレクトリと組み合わせる。"
+  ]
+}

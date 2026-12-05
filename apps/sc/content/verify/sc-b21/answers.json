@@ -1,0 +1,92 @@
+[
+  {
+    "id": "sc-a2-0206",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "利用者の組織が自組織の環境に合わせて評価するのは環境評価基準。基本は脆弱性そのもの，現状は攻撃コードの状況など時間で変わる特性。補足評価基準は v4.0 のもので v3.1 にない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0207",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "同じセグメント（ルータを越えない）からだけ悪用できるのは Adjacent（隣接）。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0208",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "脆弱なコンポーネント（ゲスト側の権限の範囲）を越えてホストに影響するのでスコープ変更あり。ほかの項目は問題文の特徴から決まらない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0209",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "CVSS v4.0 は Base・Threat・Environmental・Supplemental の4つで，Supplemental はスコアを変えない。ア は v3.1 の構成，イ は誤り，エ は逆（スコープは v3.0 で加わり v4.0 で廃止され，後続システムへの影響として表す）。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0210",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "EPSS は今後30日以内に悪用される確率を 0〜1 で示す。KEV は悪用が確認された脆弱性の一覧，SSVC は決定木による対応の判断，CVSS 基本値は深刻度。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0211",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "CWE は脆弱性の原因となる弱点の種類の分類（ソフトウェアとハードウェア）。ア は CVE，ウ は CVSS，エ は CPE。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0212",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "早期警戒パートナーシップでは，ソフトウェア製品の脆弱性は IPA が届出を受け付け，JPCERT/CC が製品開発者との調整を行う。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0213",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "基準の時計（stratum 0）に直結するサーバが stratum 1 で，下へ行くほど値が増える。同期していない状態は stratum 16。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0214",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "InformRequest は受信側が Response を返すので，受け取ったことを確かめられる。Trap は応答がない。Get・Set は管理側から機器への要求。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0215",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "RFC 5424 の Severity は 0 Emergency，1 Alert，2 Critical，3 Error，4 Warning，5 Notice，6 Informational，7 Debug。Warning 以上に重大なのは 0〜4。",
+    "concerns": []
+  }
+]

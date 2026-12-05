@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0196",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 5,
+  "topic": "SP 800-61 Rev.3 のインシデント対応と CSF 2.0",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "NIST SP 800-61 Rev.3 は，インシデント対応を CSF 2.0 の6つの機能（Function）に沿って整理している。インシデント対応そのものに当たるとされる機能の組合せはどれか。",
+  "choices": [
+    "Govern・Identify・Protect",
+    "Identify・Protect・Detect",
+    "Protect・Respond・Recover",
+    "Detect・Respond・Recover"
+  ]
+}

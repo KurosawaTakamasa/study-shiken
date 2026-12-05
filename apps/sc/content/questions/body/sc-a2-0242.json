@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0242",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 6,
+  "topic": "CNAME と MX のレコードの決まり",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "DNS のゾーン example.jp に，次のレコードを設定しようとしている。RFC の規定に沿っているものはどれか。",
+  "choices": [
+    "www.example.jp に CNAME レコードを置き，同じ名前に A レコードも置く。",
+    "ゾーンの頂点 example.jp に，SOA・NS レコードと並べて CNAME レコードを置く。",
+    "MX レコードの値に，A レコードを持つホスト名 mail.example.jp を書く。",
+    "MX レコードの値に，CNAME レコードで定めた別名 smtp.example.jp を書く。"
+  ]
+}

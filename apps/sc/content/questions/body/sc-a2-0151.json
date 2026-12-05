@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0151",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 3,
+  "topic": "サブミッションの Implicit TLS のポート",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "メールソフトからメールサーバへの送信（サブミッション）を，接続の最初から TLS で暗号化する方式（Implicit TLS）で行う。RFC 8314 でこの方式に使うとされている TCP のポート番号はどれか。",
+  "choices": [
+    "25",
+    "110",
+    "587",
+    "465"
+  ]
+}

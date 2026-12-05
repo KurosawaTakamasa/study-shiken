@@ -1,0 +1,92 @@
+[
+  {
+    "id": "sc-a2-0126",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "SPF は SMTP のエンベロープの MAIL FROM（または HELO）のドメインの SPF レコードを引き，接続してきた SMTP クライアントの IP アドレスと照合する（RFC 7208 の check_host(ip, domain, sender)）。ア・エ の本文のハッシュは DKIM の考え方。イ の From のドメインは DMARC のアラインメントで使うもので SPF の照合対象ではない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0127",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "DKIM の公開鍵は <s タグ>._domainkey.<d タグ> の TXT レコードで公開される（RFC 6376 3.6.2）。イ DKIM は証明書・認証局を使わない。ウ STARTTLS の証明書は経路の暗号化のもの。エ MX に問い合わせるしくみはない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0128",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "SPF で認証されたのは mail.example.net（組織は example.net），DKIM の d= も example.net。From は example.com で別組織なので relaxed でもどちらもアラインしない → DMARC は fail。ア・イ は認証の pass だけでは不十分（アラインメントが必要）。ウ relaxed は同じ組織ドメインなら一致とみなすもので，別組織は一致しない（RFC 7489 3.1／後継の RFC 9989 でも同じ）。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0129",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "rua は集約レポート（aggregate report）の送り先の URI。ア は p タグ。ウ は SPF レコード。エ は DKIM の公開鍵レコード（p=・k=）。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0130",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "MTA-STS（RFC 8461）は，受信側ドメインが https://mta-sts.<domain>/.well-known/mta-sts.txt で方針を公開し，_mta-sts.<domain> の TXT レコードで方針の存在と id を示す。ア DKIM にそのような情報はない。ウ は DANE に近いが DNS で接続を拒否することはできない。エ 465 はサブミッションの Implicit TLS で，MTA 間の配送は 25 番。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0131",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "KSK を替えると子ゾーンの DNSKEY（KSK）のハッシュが変わるので，親ゾーンの DS レコードを新しい KSK から作ったものに差し替える（RFC 6781 の KSK ロールオーバー）。ア 親の署名を消すと連鎖が切れる。イ 秘密鍵は渡さない。ウ NS を DNSKEY に置き換えることはない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0132",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "DoT（RFC 7858）は端末とフルリゾルバの間の DNS 通信を TLS で暗号化し，問い合わせた名前の盗聴を防ぐ。イ DNSSEC は完全性・出自の確認で暗号化しない。ウ はキャッシュポイズニング対策。エ はゾーン情報の流出対策。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0133",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "NAPT が送信元ポートを連番に付け替えると，外から見えるポートが推測しやすくなり，ソースポートのランダム化（キャッシュポイズニング対策）の効果が弱まる。ア DNSSEC の検証はポートに依存しない。イ 応答は NAPT が戻すので名前解決は通常できる。エ NAPT は DNS の ID を変えない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0134",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "オープンリゾルバは送信元を偽った問合せで大きな応答を第三者に送らせる DNS リフレクション（アンプ）攻撃に悪用される。対策は再帰問合せを受け付ける送信元を自組織に限ること。ア はゾーン転送，イ は DNS トンネリング，ウ はドメインのハイジャックの対策で，オープンリゾルバの問題ではない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0135",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "NSEC は存在する名前どうしをつないで示すので，たどるとゾーン内の名前を列挙できる（ゾーンウォーキング）。NSEC3 は名前のハッシュ値でつなぐので列挙されにくい（RFC 5155）。ア 署名は付く。ウ 暗号化は DoT など。エ DS の話で無関係。",
+    "concerns": []
+  }
+]

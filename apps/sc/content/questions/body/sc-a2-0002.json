@@ -5,7 +5,7 @@
   "domain": 2,
   "topic": "DNS リフレクション攻撃（DNS amplification）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "DNS リフレクション攻撃（DNS amplification 攻撃）の説明として，適切なものはどれか。",
   "choices": [
     "権威 DNS サーバの応答よりも先に偽の応答をキャッシュ DNS サーバに届け，偽の情報をキャッシュさせる。",

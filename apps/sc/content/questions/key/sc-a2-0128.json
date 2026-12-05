@@ -1,0 +1,74 @@
+{
+  "id": "sc-a2-0128",
+  "answer": [
+    "エ"
+  ],
+  "explanation": "DMARC（RFC 9989。RFC 7489 の後継）は，SPF または DKIM の認証が成功し，その認証されたドメインがヘッダの From のドメイン（Author Domain）とそろっている（アラインメント）ときに成功となる。relaxed は組織のドメインが同じなら一致とみなすが，example.net と example.com は別の組織なので一致しない。SPF も DKIM も example.net で成功しているだけなので，DMARC の評価は失敗となる。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "DMARC は，SPF か DKIM のどちらかが成功し，しかもその認証に使ったドメインが **ヘッダの From のドメインとそろっている（アラインメント）** ときに成功となる。この表では，SPF も DKIM も example.net で成功しており，From の example.com とそろっていない。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "ア",
+          "×",
+          "SPF は成功しているが，そのドメイン（mail.example.net）がヘッダの From の example.com とそろっていないので，DMARC の成功にはならない。"
+        ],
+        [
+          "イ",
+          "×",
+          "DKIM は成功しているが，d タグの example.net がヘッダの From の example.com とそろっていないので，DMARC の成功にはならない。"
+        ],
+        [
+          "ウ",
+          "×",
+          "relaxed は同じ組織のドメイン（例：mail.example.com と example.com）を一致とみなすもので，別の組織のドメインは一致とみなさない。"
+        ],
+        [
+          "エ",
+          "◯",
+          "成功した SPF と DKIM のドメインがどちらもヘッダの From のドメインとそろわないので，DMARC の評価は失敗となる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "DMARC ＝（SPF か DKIM が成功）かつ（そのドメインがヘッダの From とそろう）。委託先から送るなら，From のドメインで DKIM の署名をしてもらう。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "ア",
+      "誤り。SPF は成功しているが，そのドメイン（mail.example.net）がヘッダの From の example.com とそろっていないので，DMARC の成功にはならない。"
+    ],
+    [
+      "イ",
+      "誤り。DKIM は成功しているが，d タグの example.net がヘッダの From の example.com とそろっていないので，DMARC の成功にはならない。"
+    ],
+    [
+      "ウ",
+      "誤り。relaxed は同じ組織のドメイン（例：mail.example.com と example.com）を一致とみなすもので，別の組織のドメインは一致とみなさない。"
+    ],
+    [
+      "エ",
+      "正しい。成功した SPF と DKIM のドメインがどちらもヘッダの From のドメインとそろわないので，DMARC の評価は失敗となる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-05",
+    "sources": [
+      "https://www.rfc-editor.org/rfc/rfc9989"
+    ]
+  },
+  "topicIds": [
+    "A3-08"
+  ]
+}

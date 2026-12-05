@@ -1,0 +1,75 @@
+{
+  "id": "sc-a2-0157",
+  "answer": [
+    "ア"
+  ],
+  "explanation": "HttpOnly 属性を付けた Cookie は，HTTP の要求には付けて送られるが，JavaScript（document.cookie）などからは読み取れなくなる。XSS の脆弱性があってもセッション ID を盗まれにくくする保険的な対策である。ただし，XSS そのものを防ぐわけではない。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Cookie の主な属性の役割を区別しておく。**HttpOnly** はスクリプトから読ませない，**Secure** は HTTPS のときだけ送る，**SameSite** は別のサイトから始まった要求に付けるかを決める。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "ア",
+          "◯",
+          "HttpOnly は，Cookie を HTTP の要求だけで使わせ，スクリプトなどの HTTP 以外の API からは見えなくする。"
+        ],
+        [
+          "イ",
+          "×",
+          "HTTPS のときだけ送らせるのは Secure 属性である。"
+        ],
+        [
+          "ウ",
+          "×",
+          "別のサイトから始まった要求に Cookie を付けるかどうかを決めるのは SameSite 属性である。"
+        ],
+        [
+          "エ",
+          "×",
+          "有効期限（Expires・Max-Age）を付けない Cookie の扱いの説明で，HttpOnly 属性とは関係がない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "HttpOnly＝JavaScript から読めない（XSS による Cookie の盗み出しの対策）。Secure＝HTTPS のときだけ送る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "ア",
+      "正しい。HttpOnly は，Cookie を HTTP の要求だけで使わせ，スクリプトなどの HTTP 以外の API からは見えなくする。"
+    ],
+    [
+      "イ",
+      "誤り。HTTPS のときだけ送らせるのは Secure 属性である。"
+    ],
+    [
+      "ウ",
+      "誤り。別のサイトから始まった要求に Cookie を付けるかどうかを決めるのは SameSite 属性である。"
+    ],
+    [
+      "エ",
+      "誤り。有効期限（Expires・Max-Age）を付けない Cookie の扱いの説明で，HttpOnly 属性とは関係がない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-05",
+    "sources": [
+      "https://www.rfc-editor.org/rfc/rfc6265",
+      "https://www.ipa.go.jp/security/vuln/websecurity/cross-site-scripting.html"
+    ]
+  },
+  "topicIds": [
+    "A4-02"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "sc-a2-0165",
+  "answer": [
+    "イ"
+  ],
+  "explanation": "CORS で Cookie などの資格情報を付けた要求に応答を渡してもらうには，Access-Control-Allow-Origin に要求元のオリジン（https://app.example.com）を明示し，Access-Control-Allow-Credentials: true を返す必要がある。資格情報を伴う場合，Allow-Origin に「*」は使えない。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**オリジン** はスキーム・ホスト・ポートの組で，ブラウザは別のオリジンの応答を原則として JavaScript に渡さない（同一オリジンポリシー）。CORS は，サーバが応答ヘッダで「このオリジンには渡してよい」と示すしくみである。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "ア",
+          "×",
+          "資格情報を付けた要求では，Access-Control-Allow-Origin に「*」は使えず，ブラウザは応答を渡さない。"
+        ],
+        [
+          "イ",
+          "◯",
+          "要求元のオリジンをそのまま示し，資格情報の利用を true で許しているので，ブラウザは応答を渡す。"
+        ],
+        [
+          "ウ",
+          "×",
+          "Allow-Origin には要求元（呼び出したページ）のオリジンを書く。API 自身のオリジンでは一致しない。"
+        ],
+        [
+          "エ",
+          "×",
+          "資格情報を付けた要求では，Access-Control-Allow-Credentials: true も必要である。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "資格情報を付けた CORS は「Allow-Origin に要求元を明示」＋「Allow-Credentials: true」。「*」は使えない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "ア",
+      "誤り。資格情報を付けた要求では，Access-Control-Allow-Origin に「*」は使えず，ブラウザは応答を渡さない。"
+    ],
+    [
+      "イ",
+      "正しい。要求元のオリジンをそのまま示し，資格情報の利用を true で許しているので，ブラウザは応答を渡す。"
+    ],
+    [
+      "ウ",
+      "誤り。Allow-Origin には要求元（呼び出したページ）のオリジンを書く。API 自身のオリジンでは一致しない。"
+    ],
+    [
+      "エ",
+      "誤り。資格情報を付けた要求では，Access-Control-Allow-Credentials: true も必要である。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-05",
+    "sources": [
+      "https://fetch.spec.whatwg.org/"
+    ]
+  },
+  "topicIds": [
+    "A4-11"
+  ]
+}

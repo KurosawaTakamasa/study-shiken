@@ -1,0 +1,75 @@
+{
+  "id": "sc-a2-0130",
+  "answer": [
+    "イ"
+  ],
+  "explanation": "MTA-STS（RFC 8461）は，受信側のドメインが TLS を必須とする方針を HTTPS（mta-sts.ドメイン の /.well-known/mta-sts.txt）で公開し，方針があることを _mta-sts の TXT レコードで示すしくみである。方針の取得に HTTPS のサーバ証明書の検証を使うので，攻撃者が STARTTLS を取り除いても，送信側は暗号化しないまま送ることを避けられる。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "MTA-STS（RFC 8461）では，受信側のドメインが「TLS を必須とする」という **方針を HTTPS で公開** し，方針があることを **DNS の TXT レコード（_mta-sts）** で知らせる。送信側はこの方針に従い，TLS が使えない相手には送らない。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "ア",
+          "×",
+          "DKIM の署名はメールの内容の完全性を確かめるもので，経路の TLS を強制するしくみではない。"
+        ],
+        [
+          "イ",
+          "◯",
+          "方針のファイルを https://mta-sts.ドメイン/.well-known/mta-sts.txt で公開し，_mta-sts の TXT レコードで方針があることを示す。"
+        ],
+        [
+          "ウ",
+          "×",
+          "DNSSEC は DNS の応答の改ざんを見つけるもので，DNS で SMTP の接続を拒否することはできない。"
+        ],
+        [
+          "エ",
+          "×",
+          "サーバ間の配送は 25 番を使う。465 番はメールソフトから送信するとき（サブミッション）の Implicit TLS のポートである。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "MTA-STS ＝ 方針は HTTPS で公開，存在は DNS の TXT（_mta-sts）で通知。STARTTLS のダウングレードを防ぐ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "ア",
+      "誤り。DKIM の署名はメールの内容の完全性を確かめるもので，経路の TLS を強制するしくみではない。"
+    ],
+    [
+      "イ",
+      "正しい。方針のファイルを https://mta-sts.ドメイン/.well-known/mta-sts.txt で公開し，_mta-sts の TXT レコードで方針があることを示す。"
+    ],
+    [
+      "ウ",
+      "誤り。DNSSEC は DNS の応答の改ざんを見つけるもので，DNS で SMTP の接続を拒否することはできない。"
+    ],
+    [
+      "エ",
+      "誤り。サーバ間の配送は 25 番を使う。465 番はメールソフトから送信するとき（サブミッション）の Implicit TLS のポートである。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-05",
+    "sources": [
+      "https://www.rfc-editor.org/rfc/rfc8461",
+      "https://www.rfc-editor.org/rfc/rfc8314"
+    ]
+  },
+  "topicIds": [
+    "A3-11"
+  ]
+}

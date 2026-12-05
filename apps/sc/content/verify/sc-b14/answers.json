@@ -1,0 +1,92 @@
+[
+  {
+    "id": "sc-a2-0136",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "AH（RFC 4302）は完全性と送信元の認証（とリプレイ防止）を提供し，暗号化はしない。ア は ESP。ウ は IKE。エ は NAT トラバーサル（UDP カプセル化，RFC 3948）。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0137",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "拠点の VPN 装置どうしで使い，拠点内の送信元・宛先のアドレスも隠すには ESP のトンネルモード：元の IP パケット全体を暗号化し，装置どうしの新しい IP ヘッダを付ける。ア はトランスポートモードの説明として正しいがアドレスが見える。イ・ウ はモードと特徴の組合せが逆。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0138",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "IKEv2（RFC 7296）は相互認証と鍵共有を行い，IKE SA と IPsec の SA（CHILD_SA）を確立する。イ 再送は IPsec の機能ではない。ウ はルーティングプロトコル。エ は PKI（CA）の役割。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0139",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "ESP はポート番号を持たないので NAPT が変換できない。NAT トラバーサルで ESP を UDP（4500 番）でカプセル化する（RFC 3948）。ア AH は IP ヘッダも完全性の対象なので NAT で必ず検証に失敗する。イ モードを変えても ESP にポートはない。エ 鍵交換を省いても解決しない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0140",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "TLS 1.3 の 0-RTT データはリプレイに対する保護がない（RFC 8446 8章・E.5）ので，冪等で繰り返されても害のない要求に限る。ア 再開に使う PSK は以前の認証済みセッションから得たもの。イ 0-RTT のデータも early_traffic_secret で暗号化される。ウ TLS 1.3 に静的 RSA の鍵交換はない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0141",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "証明書の SAN に接続先のホスト名が含まれることの確認（RFC 6125／RFC 9525）が欠かせない。これがないと，正規の CA が別のドメインに出した証明書でなりすませる。イ 発行者は CA の名前。ウ 鍵長の一致は無関係。エ シリアル番号は CA が付ける番号。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0142",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "SAE（Dragonfly）は通信を盗聴されてもオフラインの辞書攻撃（総当たり）でパスフレーズを割り出されにくくする（前方秘匿性も持つ）。ア は WPA3-Enterprise（802.1X）。イ はパスフレーズを使う。エ SAE は証明書を使わない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0143",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "OWE（RFC 8110）は認証なしで端末ごとに Diffie-Hellman で鍵を作り通信を暗号化するが，AP を認証しないので偽 AP（中間者）は防げない。ア 証明書は使わない。ウ はパスフレーズ共有の WPA2-Personal の性質で OWE には当たらない。エ 暗号化はされ，証明書による AP の確認はない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0144",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "EAP-TLS（RFC 5216）は端末（クライアント証明書）と認証サーバ（サーバ証明書）が証明書で相互に認証する。ア はパスワード方式。イ は MAC アドレス認証。ウ は PEAP／EAP-TTLS。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0145",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "IEEE 802.1X では，端末＝サプリカント，AP＝オーセンティケータ（認証が済むまで制御ポートを閉じる），RADIUS サーバ＝認証サーバ。イ・ウ・エ は役割の取り違え（端末は AP と EAPOL で通信し，RADIUS で直接は話さない）。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0065",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 1,
+  "topic": "NIST SP 800-63-4 の FAL",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "NIST SP 800-63-4 の保証レベルのうち，FAL（Federation Assurance Level）が対象とするものはどれか。",
+  "choices": [
+    "申請者が実在する本人であることを確かめる身元確認の強さ",
+    "利用者が登録した認証器を持っていることを確かめる認証の強さ",
+    "システムが保存する個人のデータを暗号化する方式の強さ",
+    "IdP から RP へ認証の結果や属性を伝えるフェデレーションの強さ"
+  ]
+}

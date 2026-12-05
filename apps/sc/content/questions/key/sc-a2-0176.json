@@ -1,0 +1,75 @@
+{
+  "id": "sc-a2-0176",
+  "answer": [
+    "イ"
+  ],
+  "explanation": "VEX（Vulnerability Exploitability eXchange）は，製品が特定の脆弱性の影響を受けるかどうかを機械で読める形で伝える文書で，SBOM と組み合わせて使う。状態は not_affected・affected・fixed・under_investigation の4つで，not_affected のときは理由（コンポーネントがない・脆弱なコードがない・脆弱なコードが実行の経路にない など）を示す。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "SBOM だけでは「部品が入っている」ことしか分からず，**実際に影響を受けるか** は分からない。それを伝えるのが **VEX** である。利用者は，影響のない脆弱性への対応を省ける。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "ア",
+          "×",
+          "脆弱な関数を呼び出していないので，影響を受ける（affected）とはいえない。また，affected には対処の方法（action statement）を示す必要がある。"
+        ],
+        [
+          "イ",
+          "◯",
+          "脆弱なコードは含まれるが呼び出されないので，not_affected とし，その理由（脆弱なコードが実行の経路にない）を示す。"
+        ],
+        [
+          "ウ",
+          "×",
+          "ライブラリを入れ替えていないので，fixed（修正を含む）ではない。"
+        ],
+        [
+          "エ",
+          "×",
+          "調査は終わって結論が出ているので，調査中（under_investigation）ではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "VEX の状態は not_affected・affected・fixed・under_investigation。not_affected には理由を付ける。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "ア",
+      "誤り。脆弱な関数を呼び出していないので，影響を受ける（affected）とはいえない。また，affected には対処の方法（action statement）を示す必要がある。"
+    ],
+    [
+      "イ",
+      "正しい。脆弱なコードは含まれるが呼び出されないので，not_affected とし，その理由（脆弱なコードが実行の経路にない）を示す。"
+    ],
+    [
+      "ウ",
+      "誤り。ライブラリを入れ替えていないので，fixed（修正を含む）ではない。"
+    ],
+    [
+      "エ",
+      "誤り。調査は終わって結論が出ているので，調査中（under_investigation）ではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-05",
+    "sources": [
+      "https://www.cisa.gov/sites/default/files/2023-04/minimum-requirements-for-vex-508c.pdf",
+      "https://www.cisa.gov/sbom"
+    ]
+  },
+  "topicIds": [
+    "A4-21"
+  ]
+}

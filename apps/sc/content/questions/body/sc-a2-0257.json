@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0257",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 7,
+  "topic": "ファントムリードと隔離性水準",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "トランザクション T1 が部署 D1 の社員の数を数えたあと，T2 が D1 の社員の行を追加してコミットした。T1 が同じ条件で再び数えると，数が変わっていた。この現象と，SQL の規格でこの現象が起こらないとされる最も低い隔離性水準の組合せとして，適切なものはどれか。",
+  "choices": [
+    "ダーティリード。READ COMMITTED で起こらない。",
+    "ノンリピータブルリード。REPEATABLE READ で起こらない。",
+    "ファントムリード。REPEATABLE READ で起こらない。",
+    "ファントムリード。SERIALIZABLE で起こらない。"
+  ]
+}

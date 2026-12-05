@@ -1,0 +1,92 @@
+[
+  {
+    "id": "sc-a2-0026",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "CRYPTREC LS-0001-2022R2（令和8年3月30日更新）で運用監視暗号リストは「推奨すべき状態ではなくなった…暗号技術のうち，互換性維持のために継続利用を容認するもの…互換性維持以外の目的での利用は推奨しない」とされ，互換性維持は「既に稼働中のシステム…との間での相互運用を継続すること」。ア は電子政府推奨暗号リスト，イ は推奨候補暗号リスト，ウ は PQC リストの説明に近い。https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2022r2.pdf で確認。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0027",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "同 PDF（令和8年3月30日更新）で CLEFIA は推奨候補暗号リストの 128 ビットブロック暗号に載っている（電子政府推奨暗号リストの 128 ビットブロック暗号は AES と Camellia）。ウ の位置付けの文も推奨候補暗号リストの定義と合う。ア・イ・エ の各リストの説明文自体は定義どおりだが，CLEFIA は載っていない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0028",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "同 PDF の表2（PQC リスト）：公開鍵暗号の鍵共有は ML-KEM（ML-KEM-768 Category 3，ML-KEM-1024 Category 5），署名は「－」（未掲載，追加を検討中）。共通鍵暗号は AES-192・AES-256（AES-128 は載っていない）で ウ は誤り。イ ML-DSA・SLH-DSA は載っておらず ECDH は表1（現行暗号リスト）。エ QKD は載っていない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0029",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "FIPS 205 は Stateless Hash-Based Digital Signature Standard（SLH-DSA）。ア は ML-KEM（FIPS 203），ウ は ECDH，エ は量子鍵配送。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0030",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "Shor のアルゴリズムで RSA・楕円曲線暗号は解読される。Grover のアルゴリズムは共通鍵の総当たりを平方根程度に速めるだけで，十分な鍵長の AES は引き続き使える（CRYPTREC の PQC リストにも AES-192/256 が載る）。ア・イ は過大，エ は RSA も影響を受ける。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0031",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "Harvest Now, Decrypt Later（今記録して後で復号する）攻撃への備え。ア「必ず」は誤り。イ 常に速いわけではない。ウ 暗号文が消えることはない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0032",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "ハイブリッド鍵確立は，ECDH と ML-KEM の共有秘密を組み合わせて鍵を導出し，どちらか一方が安全なら安全性が保たれることをねらう。イ 証明書の検証は省略できない。ウ データの暗号化は共通鍵暗号で行う。エ そのような規格上の要求はない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0033",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "PQC は格子・ハッシュなどの数学的問題の困難性にもとづき従来の計算機で動く。量子暗号（QKD など）は量子力学の性質を利用する。ア は逆，ウ・エ は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0034",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "(3,5) しきい値なので任意の3つで復元できる。2つ失われても残り3つで復元可能。ア 2つでは復元できない。イ 4つあれば復元できる。エ 5つすべては不要。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0035",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "完全準同型暗号は暗号化したまま任意の演算（加算と乗算の任意の組合せ）を行え，復号すると平文で演算した結果になる。イ は決定的暗号の性質で FHE は通常確率的。ウ は認証付き暗号の性質（準同型暗号はむしろ展性をもつ）。エ は暗号として成り立たない。",
+    "concerns": []
+  }
+]

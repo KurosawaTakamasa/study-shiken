@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0213",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 6,
+  "topic": "NTP の階層（stratum）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "NTP の階層（stratum）の説明として，適切なものはどれか。",
+  "choices": [
+    "stratum の値が大きいサーバほど，基準の時計に近いので精度が高い。",
+    "stratum はサーバ間の通信の暗号の強さを表し，値が大きいほど強い。",
+    "基準の時計に直結するサーバが stratum 1 で，下の階層ほど値が増える。",
+    "同期していないサーバは stratum 1 として扱われ，問合せに応答しない。"
+  ]
+}

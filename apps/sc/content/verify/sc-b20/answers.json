@@ -1,0 +1,92 @@
+[
+  {
+    "id": "sc-a2-0196",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "SP 800-61 Rev.3 は Govern・Identify・Protect をインシデント対応の準備（preparation）に，Detect・Respond・Recover をインシデント対応そのものに位置付けている。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0197",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "感染の拡大を止めるための隔離は封じ込め。根絶はマルウェアの除去，復旧は業務の再開。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0198",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "トリアージは受け付けた事象の判断と優先順位付け。イ はマルウェアの動的解析，ウ は事後の振り返り，エ は復旧。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0199",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "PSIRT は自社製品の脆弱性に対応するチーム。ア は CSIRT，ウ は SOC（MSS），エ は ISAC。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0200",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "RFC 3227 の揮発性の順序は，レジスタ・キャッシュ → ルーティング表・ARP キャッシュ・プロセス表・カーネル統計・メモリ → 一時ファイル → ディスク → リモートのログ・監視データ → 物理的な構成・ネットワーク構成 → 保存媒体。最も揮発性が高いのは ウ。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0201",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "Chain of Custody は証拠の収集・取扱い・引渡しの記録を途切れなく残すこと。ア は揮発性の順序，イ は書込み防止装置による保全，ウ はサイバーキルチェーン。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0202",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "イメージのハッシュ値を記録し，解析は複製に対して行い，あとでハッシュ値を比べて同一性を示す。ア は原本を変えるおそれ，イ の大きさでは同一性を示せない，エ は原本に触れ同一性の証明にならない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0203",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "端末の挙動の記録・検知・隔離などの対応支援は EDR。DLP は情報の持ち出し防止，MDM はモバイル端末の管理，WAF は Web アプリの防御。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0204",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "ネットワークから隔離して拡大を止め，電源を入れたままメモリなどの揮発性の証拠を保全する。イ はメモリの証拠を失い翌日まで遅れる，ウ は証拠を消す，エ は拡大を放置する。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0205",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "FIRST の TLP 2.0 で AMBER+STRICT は自組織の中だけ（need-to-know）に限り，顧客には共有しない。イ は TLP:AMBER，エ は TLP:GREEN，ア は TLP:RED に近い（RED は参加者本人だけ）。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "id": "sc-a2-0160",
+  "answer": [
+    "ウ"
+  ],
+  "explanation": "URL のフラグメント（# 以降）はブラウザからサーバに送られない。この処理はその値を innerHTML に入れて HTML として解釈させているので，フラグメントに script 相当の要素を書いた URL を踏ませるとスクリプトが実行される。これはブラウザの中の処理で起きる DOM 型 XSS である。textContent で文字列として設定すれば HTML として解釈されない。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "DOM 型 XSS は，**ブラウザの中の JavaScript** が外部からの値を危険な方法（innerHTML・document.write など）で DOM に書き込むことで起きる。サーバを通らないことがあるので，サーバ側の対策だけでは防げない。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "ア",
+          "×",
+          "フラグメントはブラウザからサーバに送られないので，サーバ側のエスケープでは防げない。"
+        ],
+        [
+          "イ",
+          "×",
+          "値はデータベースに保存されず，ブラウザの中の処理だけで完結している。"
+        ],
+        [
+          "ウ",
+          "◯",
+          "ブラウザの中の JavaScript が外部からの値を innerHTML で HTML として解釈させている。textContent なら文字列として扱われる。"
+        ],
+        [
+          "エ",
+          "×",
+          "このコードはデータベースを使っておらず，SQL 文も組み立てていない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "DOM 型 XSS は JavaScript の書き方で防ぐ。信頼できない値は textContent で文字列として入れる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "ア",
+      "誤り。フラグメントはブラウザからサーバに送られないので，サーバ側のエスケープでは防げない。"
+    ],
+    [
+      "イ",
+      "誤り。値はデータベースに保存されず，ブラウザの中の処理だけで完結している。"
+    ],
+    [
+      "ウ",
+      "正しい。ブラウザの中の JavaScript が外部からの値を innerHTML で HTML として解釈させている。textContent なら文字列として扱われる。"
+    ],
+    [
+      "エ",
+      "誤り。このコードはデータベースを使っておらず，SQL 文も組み立てていない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-05",
+    "sources": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html",
+      "https://community.owasp.org/attacks/DOM_Based_XSS"
+    ]
+  },
+  "topicIds": [
+    "A4-06"
+  ]
+}

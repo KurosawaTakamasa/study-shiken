@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0226",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 6,
+  "topic": "TCP の3ウェイハンドシェイク",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "TCP で，クライアントがサーバとのコネクションを確立するときにやり取りするセグメントの順序として，適切なものはどれか。",
+  "choices": [
+    "クライアントが ACK，サーバが SYN，クライアントが SYN＋ACK を送る。",
+    "クライアントが SYN，サーバが ACK，クライアントが FIN を送る。",
+    "クライアントが SYN，サーバが SYN＋ACK，クライアントが ACK を送る。",
+    "クライアントが SYN＋ACK，サーバが SYN，クライアントが ACK を送る。"
+  ]
+}

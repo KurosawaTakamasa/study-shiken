@@ -1,0 +1,74 @@
+{
+  "id": "sc-a2-0203",
+  "answer": [
+    "イ"
+  ],
+  "explanation": "EDR（Endpoint Detection and Response）は，端末（エンドポイント）のプロセスや通信などの挙動を記録・監視し，攻撃の検知と調査，対応を支援する。CISA は，EDR などを使って端末をネットワークから隔離すると，攻撃者の侵入の足がかり・横展開・C2 との通信を断てるとしている。 正解はイである。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**EDR**（Endpoint Detection and Response）は，端末（エンドポイント）のプロセスや通信などの挙動を記録・監視し，攻撃の検知と調査，対応を支援する。CISA は，EDR などを使って端末をネットワークから隔離すると，攻撃者の侵入の足がかり・横展開・C2 との通信を断てるとしている。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "ア",
+          "×",
+          "DLP（Data Loss Prevention）は，機密情報の持ち出しや送信を検知して止める仕組みである。"
+        ],
+        [
+          "イ",
+          "◯",
+          "EDR（Endpoint Detection and Response）は，端末の挙動を記録・監視して攻撃を検知し，端末の隔離などの対応を支援する。"
+        ],
+        [
+          "ウ",
+          "×",
+          "MDM（Mobile Device Management）は，スマートフォンなどの設定や紛失時の遠隔ロックを一元管理する仕組みである。"
+        ],
+        [
+          "エ",
+          "×",
+          "WAF（Web Application Firewall）は，Web アプリケーションへの通信を検査して攻撃を防ぐ仕組みである。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "EDR＝端末の挙動の記録・検知・対応（隔離など）。侵入された後の検知と対応に強い。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "ア",
+      "誤り。DLP（Data Loss Prevention）は，機密情報の持ち出しや送信を検知して止める仕組みである。"
+    ],
+    [
+      "イ",
+      "正しい。EDR（Endpoint Detection and Response）は，端末の挙動を記録・監視して攻撃を検知し，端末の隔離などの対応を支援する。"
+    ],
+    [
+      "ウ",
+      "誤り。MDM（Mobile Device Management）は，スマートフォンなどの設定や紛失時の遠隔ロックを一元管理する仕組みである。"
+    ],
+    [
+      "エ",
+      "誤り。WAF（Web Application Firewall）は，Web アプリケーションへの通信を検査して攻撃を防ぐ仕組みである。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-05",
+    "sources": [
+      "https://www.cisa.gov/eviction-strategies-tool/info-countermeasures/CM0065"
+    ]
+  },
+  "topicIds": [
+    "A5-27"
+  ]
+}

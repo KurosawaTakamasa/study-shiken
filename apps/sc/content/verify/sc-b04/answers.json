@@ -1,0 +1,94 @@
+[
+  {
+    "id": "sc-a2-0036",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "RA は申請者の本人確認と申請の承認を担い，CA に発行を依頼する。イ は CA（発行局）の業務。ウ は VA（OCSP など）の業務。エ は鍵の預託（キーエスクロー）で RA の役割ではない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0037",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "RFC 5280 5.1.2.6 の revokedCertificates の各項目は userCertificate（シリアル番号）と revocationDate。ア 秘密鍵は載せない。イ 有効な証明書は載らない。ウ パスワードのハッシュは載らない。",
+    "concerns": [
+      "CRL に記載される項目（シリアル番号と失効日時）は IPA の過去の午前問題でもよく出る定番の題材。問題文・選択肢の並びが過去問に似すぎていないか作成側で確認してほしい（軽微）。"
+    ]
+  },
+  {
+    "id": "sc-a2-0038",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "OCSP ステープリングでは CA の OCSP レスポンダが署名した応答をサーバが取得し，TLS ハンドシェイクで渡す（RFC 6066 status_request）。ア サーバの鍵では署名しない・レスポンダは必要。ウ 中間 CA 証明書とは無関係。エ 自動差替えはしない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0039",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "中間 CA 証明書をサーバが送らないと，キャッシュや AIA 取得を持たないクライアントはルートまでのパスを組めない。ア 証明書に秘密鍵は含まれない。イ ルート CA は自己署名で正常。エ そのような拒否はない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0040",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "RFC 8659 の CAA は，CA が発行前に自局の発行が許可されているかを確かめるために参照する。ア ブラウザは CAA を確かめない。イ は SPF。ウ は DNSSEC。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0041",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "CT ログの監視で，自ドメインに対する不正・誤発行の証明書を発行後に検知できる。イ 事前には止められない。ウ ログに秘密鍵はない。エ ログは追記のみで削除できず，失効の通知の仕組みでもない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0042",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "RFC 3647：CP は証明書の適用範囲・要件の方針，CPS は CA がそれをどう実施するかの運用規程。ア は逆。イ 申請書ではない。エ 証明書には CP の OID や CPS の URI が入るだけで全文は入らず，ブラウザは照合しない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0043",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "RFC 8555 8.3：HTTP-01 はトークンとアカウント鍵の拇印から作った値を http://<domain>/.well-known/acme-challenge/<token> に置かせ，CA が HTTP で取得して照合する。ア は DNS-01。ウ は ACME にないメール確認。エ はドメイン管理の確認にならない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0044",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "RFC 9525 では CN は照合に使わない（6.2.1 の CN-ID は廃止）。ワイルドカードは最左ラベルの全体だけで，*.example.com は shop.example.com に一致する。イ は1つ下のラベルにしか一致しない。ウ は最左以外のワイルドカードで不可。ア は SAN がなく CN だけなので不成立。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0045",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "秘密鍵が漏えいしたおそれがあれば，新しい鍵ペアで再発行し，元の証明書は keyCompromise を理由に失効させる。イ 同じ鍵では漏えいが続く。ウ パスワード変更では漏えいした鍵は無効にならない。エ 元の証明書を残すとなりすましに使われる。",
+    "concerns": []
+  }
+]

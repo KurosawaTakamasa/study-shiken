@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0157",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 4,
+  "topic": "Cookie の HttpOnly 属性の効果",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Web アプリケーションが発行するセッション管理用の Cookie に，HttpOnly 属性を付けることにした。この属性を付けたときの効果として，適切なものはどれか。",
+  "choices": [
+    "ページ上の JavaScript から，document.cookie でその Cookie を読み取れなくなる。",
+    "HTTPS で通信するときだけ，ブラウザがその Cookie をサーバに送るようになる。",
+    "別のサイトから始まった要求には，ブラウザがその Cookie を付けて送らなくなる。",
+    "ブラウザを閉じたときに，その Cookie がブラウザから必ず削除されるようになる。"
+  ]
+}

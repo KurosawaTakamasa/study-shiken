@@ -1,0 +1,92 @@
+[
+  {
+    "id": "sc-a2-0006",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "FIPS 197 の AES はブロック長 128 ビット固定，鍵長 128/192/256 ビット。ア は逆。イ は Triple DES の説明に近い。エ は Rijndael の原案の可変長で，AES としては規定されていない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0007",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "ECB は各ブロックを独立に同じ鍵で暗号化するので同じ平文ブロックは同じ暗号文ブロックになる。イ は CBC，ウ は CTR，エ は GCM・CCM などの認証付き暗号の説明。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0008",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "CTR は鍵ストリームと平文の XOR。同じ鍵・カウンタなら鍵ストリームが同じで C1⊕C2＝P1⊕P2 となる。ア の誤りの伝搬は CTR では起きない。イ の長さは平文と同じ。ウ 鍵が現れることはない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0009",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "GCM の AAD は暗号化せずに認証タグの計算に含められる。ア は中継装置が読めない・鍵の配布が不適切。ウ IV の使い回しは GCM で致命的。エ ECB は改ざん検知にならない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0010",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "CBC の復号は Pi＝D(Ci)⊕C(i-1)。C2 の1ビット反転で D(C2) が全体的に壊れ P2 が壊れる。P3＝D(C3)⊕C2 なので同じ位置の1ビットだけ反転。P4 は C3・C4 だけで決まり影響なし。ア・イ・エ は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0011",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "第二原像困難性は，与えられた M1 と同じハッシュ値の別の M2 を見つけにくいこと。イ は原像困難性（一方向性），ウ は衝突困難性，エ はハッシュ関数の要件ではない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0012",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "誕生日のパラドックスにより，n ビット出力の衝突探索はおよそ 2^(n/2)＝2^128 回。2^256 は原像探索の目安。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0013",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "FIPS 202 で SHAKE128/256 は出力長を任意に指定できる XOF。ア は Keccak（スポンジ構造）で SHA-2 とは別構造・出力可変。イ 鍵付きは KMAC（SP 800-185）。ウ 入出力長の制約はない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0014",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "HMAC は共通鍵なので，鍵を共有する B 社も同じ値を作れ，A 社が作った証拠にならない（否認防止にはデジタル署名が必要）。ア HMAC-SHA256 の実用的な衝突・偽造は知られていない。イ 改ざん検知は B 社自身はできる。エ 同じ鍵・同じ電文なら同じ値。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0015",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "RFC 8439 の ChaCha20-Poly1305 はストリーム暗号 ChaCha20 と認証子 Poly1305 を組み合わせた AEAD。イ 署名方式ではない。ウ ブロック暗号ではない（64 ビットブロックは 3DES など）。エ 改ざん検知を含む。",
+    "concerns": []
+  }
+]

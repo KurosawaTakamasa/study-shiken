@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0136",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 3,
+  "topic": "IPsec の AH の機能",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "IPsec のプロトコルである AH（Authentication Header）の説明として，適切なものはどれか。",
+  "choices": [
+    "IP パケットのペイロードを暗号化し，完全性の保護も同時に行う。",
+    "パケットの完全性と送信元の認証を提供するが，暗号化は行わない。",
+    "通信の前に鍵を交換し，セキュリティアソシエーションを確立する。",
+    "パケットを UDP でカプセル化し，NAPT を越えて届けられるようにする。"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0142",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 3,
+  "topic": "WPA3-Personal の SAE の効果",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "無線 LAN の WPA3-Personal で採用された SAE（Simultaneous Authentication of Equals）による効果として，適切なものはどれか。",
+  "choices": [
+    "利用者ごとに RADIUS サーバで認証し，個別の鍵を配れるようになる。",
+    "パスフレーズなしで接続でき，アクセスポイントも認証できるようになる。",
+    "通信を盗聴されても，パスフレーズを総当たりで割り出されにくくなる。",
+    "アクセスポイントの MAC アドレスを，証明書で確かめられるようになる。"
+  ]
+}

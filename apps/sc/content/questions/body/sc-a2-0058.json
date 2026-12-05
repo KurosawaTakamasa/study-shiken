@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0058",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 1,
+  "topic": "同期できるパスキーと AAL",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "NIST SP 800-63B-4 における，同期できる認証器（syncable authenticator。複数の端末で同期されるパスキーなど）の扱いとして，適切なものはどれか。",
+  "choices": [
+    "AAL2 では要件を満たせば使えるが，AAL3 では使えない。",
+    "AAL1 だけで使え，AAL2 と AAL3 では使えない。",
+    "AAL3 では使えるが，AAL2 では使えない。",
+    "どの AAL でも使えず，端末に結び付いた鍵だけが認められる。"
+  ]
+}

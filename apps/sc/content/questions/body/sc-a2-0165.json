@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0165",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 4,
+  "topic": "資格情報を付けた CORS の応答ヘッダ",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "https://app.example.com のページの JavaScript が，Cookie を付けて（credentials を include にして）https://api.example.jp の API を呼び出す。API が返す応答ヘッダの組合せのうち，ブラウザが応答の内容を JavaScript に渡すものはどれか。",
+  "choices": [
+    "Access-Control-Allow-Origin: * と，Access-Control-Allow-Credentials: true",
+    "Access-Control-Allow-Origin: https://app.example.com と，Access-Control-Allow-Credentials: true",
+    "Access-Control-Allow-Origin: https://api.example.jp と，Access-Control-Allow-Credentials: true",
+    "Access-Control-Allow-Origin: https://app.example.com だけで，Allow-Credentials は付けない"
+  ]
+}

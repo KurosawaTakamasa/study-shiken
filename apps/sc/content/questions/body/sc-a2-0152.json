@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0152",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 3,
+  "topic": "QUIC と TLS 1.3",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "HTTP/3 で使われる QUIC の説明として，適切なものはどれか。",
+  "choices": [
+    "TCP の上で動き，TLS 1.2 を使って HTTP の通信を暗号化する。",
+    "UDP の上で動き，TLS 1.3 の鍵交換を組み込んで通信を暗号化する。",
+    "UDP の上で動くが，暗号化は IPsec に任せて独自には行わない。",
+    "IP の上で直接動き，暗号化を省くことで遅延を小さくしている。"
+  ]
+}

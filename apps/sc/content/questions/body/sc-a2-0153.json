@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0153",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 4,
+  "topic": "HSTS の初回アクセスの課題と preload",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Web サイトに HSTS を導入し，応答に Strict-Transport-Security ヘッダを付けた。利用者がこのサイトに初めてアクセスするときに http:// の URL を使うと，最初の通信が守られないという課題がある。この課題への対策として，適切なものはどれか。",
+  "choices": [
+    "サイトのドメインを，Web ブラウザに組み込まれた HSTS の事前登録の一覧に載せる。",
+    "Strict-Transport-Security の max-age を長くし，ブラウザが記憶する期間を延ばす。",
+    "includeSubDomains を指定し，サブドメインにも HTTPS を使わせるようにする。",
+    "http:// へのアクセスに，HTTPS の URL へ転送するリダイレクトを返すようにする。"
+  ]
+}

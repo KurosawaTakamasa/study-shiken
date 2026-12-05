@@ -1,0 +1,92 @@
+[
+  {
+    "id": "sc-a2-0156",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "CSRF の罠ページは利用者のブラウザから要求を送らせるが，正規のページに埋め込まれた秘密のトークンを読めないので正しい値を付けられない。ア は暗号化ではない（盗聴対策は HTTPS）。イ は XSS 対策の話。エ はセッション固定化対策。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0157",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "HttpOnly は document.cookie などスクリプトからの参照を禁止する。イ は Secure 属性，ウ は SameSite 属性，エ は Expires/Max-Age を付けないセッション Cookie の動き。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0158",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "IPA「安全なウェブサイトの作り方」：静的プレースホルダはプレースホルダ付きの SQL 文を DB エンジン側でコンパイルしてから値を割り当てる。ア は動的プレースホルダ（ライブラリ側でエスケープして組み立て）。イ・ウ は根本的対策ではない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0159",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "shell=True で文字列を連結しているためシェルのメタ文字で任意コマンドを実行される。根本的対策はシェルを経由せず引数を分けて渡す（subprocess.run([\"ping\",\"-c\",\"1\",host])）。ア は記号の除去漏れがありうる保険的対策，ウ は被害の一部を減らすだけ，エ は保険的対策。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0160",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "location.hash の値をブラウザ側の JavaScript が innerHTML に入れるので DOM 型 XSS。フラグメントはサーバに送られないのでサーバ側の対策（ア・イ）では防げない。textContent なら文字列として扱われる。エ は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0161",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "エスケープしても javascript: スキームの URL は href で実行されうる。IPA は URL を http:// か https:// で始まるものに限ることを求めている。イ はすでにエスケープ済みで効果なし，ウ は短い javascript: で突破される，エ は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0162",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "script-src に nonce だけを指定すると，一致する nonce 属性を持つインラインスクリプトだけが実行される（'unsafe-inline' は nonce があると無視）。nonce は応答ごとに推測困難なので攻撃者は付けられない。ア・ウ は誤り，イ はハッシュ（'sha256-…'）を指定した場合の話で，自動では行われない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0163",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "SSRF 対策は取得先の許可リスト化と，名前解決後のアドレスが内部（リンクローカル・プライベート）でないことの確認（DNS リバインディング対策も含む）。ア は XSS 対策，ウ は内部アドレスへの要求を止めない，エ は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0164",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "frame-ancestors 'none' は他サイトのフレームへの埋め込みを禁止し，クリックジャッキングを防ぐ（X-Frame-Options: DENY 相当）。イ・ウ・エ は別の対策が必要。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0165",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "Fetch 標準：credentials を include にした要求では，Access-Control-Allow-Origin がワイルドカード * だと拒否され，要求元のオリジン（https://app.example.com）を明示し，かつ Access-Control-Allow-Credentials: true が必要。ア は * のため不可，ウ はオリジンが一致しない，エ は Allow-Credentials がないため不可。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0255",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 7,
+  "topic": "WITH GRANT OPTION の効果",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "SQL 文 GRANT SELECT ON 売上 TO 利用者A WITH GRANT OPTION を実行した。WITH GRANT OPTION を付けた効果として，適切なものはどれか。",
+  "choices": [
+    "利用者A は，表“売上”の行の参照に加えて，更新もできるようになる。",
+    "利用者A は，表“売上”の定義を変更したり，表を削除したりできるようになる。",
+    "利用者A は，ほかの利用者が持つ表“売上”の権限を取り消せるようになる。",
+    "利用者A は，表“売上”の参照の権限を，ほかの利用者にも付与できるようになる。"
+  ]
+}

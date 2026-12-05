@@ -1,0 +1,94 @@
+[
+  {
+    "id": "sc-a2-0226",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "3ウェイハンドシェイクは SYN → SYN+ACK → ACK。ほかは順序や種類が違う（FIN は切断）。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0227",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "UDP はコネクションレスで再送・順序制御・フロー制御なし。イ・ウ は TCP。エ はポート番号だけではホストを特定できず誤り。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0228",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "50,000 バイト×8＝400,000 ビットを 0.02 秒ごとに送れるので 400,000/0.02＝20,000,000 ビット/秒＝20 Mbit/s。ア はビット換算忘れ（2.5 MB/s），ウ・エ は計算違い。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0229",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "RFC 6335：System 0〜1023，User 1024〜49151，Dynamic/Private 49152〜65535。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0230",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "traceroute は TTL を1から増やし，TTL が0になったルータが返す ICMP Time Exceeded で各ホップを知る。ア は経路のルータを特定できない。ウ・エ は誤り（ARP は他リンクに届かない）。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0231",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "PMTUD（RFC 1191）は ICMP Destination Unreachable（Fragmentation Needed，DF 付き）で MTU を知る。これを遮断すると PMTU ブラックホールになり，大きなパケットだけ届かない。イ はエコーは許可されている，ウ は TCP の ACK は TCP で運ぶ，エ は ARP は ICMP ではない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0232",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "RIP はホップ数が少ない経路 P（2），OSPF はコストの合計が小さい経路 Q（40）。",
+    "concerns": [
+      "表の列名は「通るルータの数（ホップ数）」だが，問題文は「RIP では各ネットワークのメトリックを1とし」と書いており，ルータの数とネットワークの数の関係が一言では分かりにくい。答えには影響しない（どちらで数えても P が少ない）。"
+    ]
+  },
+  {
+    "id": "sc-a2-0233",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "BGP は AS 間の経路制御で AS_PATH 属性を運ぶパスベクタ型。ア は OSPF，イ は RIP，エ は VRRP。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0234",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "RFC 2131：リレーエージェントは giaddr に受信インタフェースのアドレスを入れ，サーバはそれでサブネット（アドレスプール）を選ぶ。イ はリレー後には残らない，ウ・エ はサブネットの判断材料ではない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0235",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "61002 は 192.168.0.12:50001 に対応。戻りではアドレスとポートの両方を戻すので ウ。イ はポートを戻していない。",
+    "concerns": []
+  }
+]

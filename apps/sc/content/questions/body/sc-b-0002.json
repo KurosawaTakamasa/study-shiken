@@ -6,7 +6,7 @@
   "domain": 6,
   "topic": "アクセスログから SQL インジェクションを調べる",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "passage": [
     {
       "t": "h",

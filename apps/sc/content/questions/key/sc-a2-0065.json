@@ -1,0 +1,75 @@
+{
+  "id": "sc-a2-0065",
+  "answer": [
+    "エ"
+  ],
+  "explanation": "NIST SP 800-63-4（SP 800-63-3 を置き換えた版）は，身元確認の強さを IAL，認証の強さを AAL，IdP から RP へ認証と属性の情報を伝えるフェデレーションの強さを FAL で示す。保存データの暗号化の方式は，これらの保証レベルの対象ではない。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "SP 800-63-4 の保証レベルは3つ。**IAL**＝身元確認，**AAL**＝認証，**FAL**＝フェデレーション。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "ア",
+          "×",
+          "身元確認の強さは IAL（Identity Assurance Level）が対象とする。"
+        ],
+        [
+          "イ",
+          "×",
+          "認証の強さは AAL（Authentication Assurance Level）が対象とする。"
+        ],
+        [
+          "ウ",
+          "×",
+          "保存データの暗号化の強さは SP 800-63-4 の保証レベルの対象ではない。"
+        ],
+        [
+          "エ",
+          "◯",
+          "FAL は，IdP から RP へ認証と属性の情報を伝えるフェデレーションの処理の強さを示す。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "I＝Identity（身元確認），A＝Authentication（認証），F＝Federation（連携）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "ア",
+      "誤り。身元確認の強さは IAL（Identity Assurance Level）が対象とする。"
+    ],
+    [
+      "イ",
+      "誤り。認証の強さは AAL（Authentication Assurance Level）が対象とする。"
+    ],
+    [
+      "ウ",
+      "誤り。保存データの暗号化の強さは SP 800-63-4 の保証レベルの対象ではない。"
+    ],
+    [
+      "エ",
+      "正しい。FAL は，IdP から RP へ認証と属性の情報を伝えるフェデレーションの処理の強さを示す。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-05",
+    "sources": [
+      "https://pages.nist.gov/800-63-4/sp800-63.html",
+      "https://pages.nist.gov/800-63-4/sp800-63c.html"
+    ]
+  },
+  "topicIds": [
+    "A1-37"
+  ]
+}

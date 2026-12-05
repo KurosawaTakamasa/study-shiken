@@ -1,0 +1,92 @@
+[
+  {
+    "id": "sc-a2-0236",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "IPv6 基本ヘッダは 40 バイト固定でチェックサムなし（RFC 8200）。ア は IPv4，イ は拡張ヘッダで運ぶので誤り，ウ はルータでは分割しない（送信元だけ）。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0237",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "RFC 5952：先頭の0を省略・小文字・最長の0の連続を :: にし，同じ長さなら最初のものを圧縮。0:0 が2か所で同じ長さなので最初を圧縮して 2001:db8::1:0:0:1。イ は後ろを圧縮，ウ は :: を2回で不正，エ は :: を使っていない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0238",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "IPv6 は ARP を使わず，ICMPv6 の近隣要請（NS）を要請ノードマルチキャストへ送り，近隣広告（NA）を受け取る（RFC 4861）。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0239",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "リンクローカルは fe80::/10 で，ルータはこれを送信元・宛先とするパケットを他リンクへ転送しない（RFC 4291）。ア は DHCPv6 なしでも自動生成，ウ はグローバルユニキャスト，エ は IPv6 にブロードキャストはない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0240",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "DNS64（RFC 6147）が A から AAAA を合成し，NAT64（RFC 6146）が変換する。ア は IPv6 のみの端末の設定変更が要る，イ はサーバが IPv4 しかなく IPv6 を受けられない，ウ は変換の仕組みではない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0241",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "スタブリゾルバから再帰問合せを受け，ルートから反復問合せするのはフルリゾルバ。ア・ウ は権威サーバ，エ はスタブリゾルバ。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0242",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "MX の値は A（AAAA）を持つホスト名でなければならず別名は不可（RFC 2181 10.3）。ア は CNAME と他レコードの同居不可（RFC 1034 3.6.2），イ も頂点に CNAME 不可。エ は RFC 2181 違反。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0243",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "RFC 5936 で AXFR は TCP のみ（UDP での AXFR は定めていない）。ウ は IXFR の説明にも当たらない。エ は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0244",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "QUIC はストリームごとに順序と再送を扱うので，1つのストリームの損失がほかを止めない。ア は HTTP/3 は QPACK で，しかも HOL の理由ではない。イ は QUIC は UDP 上の1コネクション。ウ は QUIC も再送する。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0245",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "QUIC はコネクション ID で識別するので，送信元アドレスが変わってもコネクションを続けられる（RFC 9000 9章）。ア・イ・エ は誤り（QUIC は UDP 上で常に暗号化）。",
+    "concerns": []
+  }
+]

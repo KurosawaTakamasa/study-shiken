@@ -1,0 +1,92 @@
+[
+  {
+    "id": "sc-a2-0146",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "NIST SP 800-207 3.1：PEP は主体と企業の資源の間の接続を有効にし，監視し，最終的に終了させる。ア は PE（ポリシーエンジン）。イ はデータソース（CDM，脅威インテリジェンスなど）。ウ はセッション固有の認証情報・トークンを生成する PA（ポリシー管理者）の役割。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0147",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "SP 800-207 2.1 の原則（資源へのアクセスはセッションごとに許可，アクセスは動的な方針で決め端末の状態なども使う）に合うのは ウ。ア・イ・エ は一度の認証やネットワークの位置で暗黙に信頼する境界型の考え。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0148",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "SP 800-207 2章：PEP をできるだけ資源の近くに置き，暗黙の信頼ゾーンをできるだけ小さくする。イ は境界型。ウ ゾーン内でも通信の保護は必要（原則：場所によらず通信を保護）。エ ゾーンを広げるのは逆。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0149",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "SASE（Gartner の提唱）は SD-WAN などのネットワーク機能と SWG・CASB・ZTNA・FWaaS などのセキュリティ機能をまとめてクラウドから提供する考え。ア はバックホール型の従来構成。ウ は EDR。エ は SAST の CI への組込み。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0150",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "SP 800-207 3.2.3 のリソースポータル型は端末にソフトウェアを入れなくてよく，BYOD や協力会社の端末に向く（ただし端末の状態の情報は限られる）。ア・イ は端末のエージェントが必要。エ も端末に承認したアプリ（サンドボックス）を入れる必要がある。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0151",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "RFC 8314 3.3 で，メールのサブミッションの Implicit TLS には 465 番を使う。25 は MTA 間の SMTP，110 は POP3，587 は STARTTLS を使うサブミッション。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0152",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "QUIC（RFC 9000／9001）は UDP の上で動き，TLS 1.3 のハンドシェイクを組み込んで鍵を決め，通信を暗号化する。ア は HTTP/2 以前（TCP）。ウ IPsec は使わない。エ IP の上で直接ではなく，暗号化は必須。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0153",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "HSTS preload リスト（ブラウザに組み込まれた事前登録の一覧）に載せると，初回から HTTPS だけで接続する。イ・ウ は一度 HSTS ヘッダを受け取った後の話で初回は守れない。エ のリダイレクトは最初の http の通信が平文で中間者に介入される余地が残る。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0154",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "資格情報付きのリクエストでは，Access-Control-Allow-Origin にワイルドカード * は使えず，要求元のオリジン（https://app.example.com）を明示し，Access-Control-Allow-Credentials: true を付ける（Fetch Standard の CORS check）。イ は API 自身のオリジンで一致しない。エ null は別のオリジンとして一致しない（かつ危険）。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0155",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "SRI（W3C Subresource Integrity）は script の integrity 属性にハッシュ値を書き，取得したファイルのハッシュが一致しなければ実行しない。ア は Cookie を JavaScript から読ませない。イ は HTTPS を強制。ウ はクリックジャッキング対策。",
+    "concerns": []
+  }
+]

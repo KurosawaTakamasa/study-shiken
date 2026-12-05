@@ -1,0 +1,76 @@
+{
+  "id": "sc-a2-0210",
+  "answer": [
+    "エ"
+  ],
+  "explanation": "EPSS（Exploit Prediction Scoring System。FIRST）は，公開された CVE が今後30日以内に悪用される確率を 0〜1 で推定する。KEV（CISA）は実際に悪用された脆弱性の一覧，SSVC は判断点をたどって対応の区分を決める決定木，CVSS は深刻度である。組み合わせて優先順位を決める。 正解はエである。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**EPSS**（Exploit Prediction Scoring System。FIRST）は，公開された CVE が**今後30日以内に悪用される確率**を 0〜1 で推定する。**KEV**（CISA）は実際に悪用された脆弱性の一覧，**SSVC** は判断点をたどって対応の区分を決める決定木，CVSS は深刻度である。組み合わせて優先順位を決める。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "ア",
+          "×",
+          "CVSS の基本値は，脆弱性の技術的な深刻度を 0.0〜10.0 で表すもので，悪用される確率ではない。"
+        ],
+        [
+          "イ",
+          "×",
+          "KEV カタログは，実際に悪用されたことが分かっている脆弱性の一覧で，確率は示さない。"
+        ],
+        [
+          "ウ",
+          "×",
+          "SSVC は，悪用の状況や影響などの判断点をたどる決定木で，Track・Track*・Attend・Act のような対応の区分を出す。確率は示さない。"
+        ],
+        [
+          "エ",
+          "◯",
+          "EPSS（FIRST）は，公開された CVE が今後30日以内に実際に悪用される確率を 0〜1 で推定し，毎日更新する。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "深刻さ＝CVSS，悪用される確率＝EPSS，悪用された実績＝KEV，対応の区分を決める決定木＝SSVC。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "ア",
+      "誤り。CVSS の基本値は，脆弱性の技術的な深刻度を 0.0〜10.0 で表すもので，悪用される確率ではない。"
+    ],
+    [
+      "イ",
+      "誤り。KEV カタログは，実際に悪用されたことが分かっている脆弱性の一覧で，確率は示さない。"
+    ],
+    [
+      "ウ",
+      "誤り。SSVC は，悪用の状況や影響などの判断点をたどる決定木で，Track・Track*・Attend・Act のような対応の区分を出す。確率は示さない。"
+    ],
+    [
+      "エ",
+      "正しい。EPSS（FIRST）は，公開された CVE が今後30日以内に実際に悪用される確率を 0〜1 で推定し，毎日更新する。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-05",
+    "sources": [
+      "https://www.first.org/epss/",
+      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc"
+    ]
+  },
+  "topicIds": [
+    "A5-13"
+  ]
+}

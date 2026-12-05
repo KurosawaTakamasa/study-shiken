@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0210",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 5,
+  "topic": "EPSS・KEV・SSVC の違い",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "脆弱性の対応の優先順位付けに使う情報のうち，公開された CVE が今後30日以内に実際の攻撃で悪用される確率を 0〜1 の値で示すものはどれか。",
+  "choices": [
+    "CVSS の基本値",
+    "CISA の KEV カタログ",
+    "SSVC の判断結果",
+    "EPSS のスコア"
+  ]
+}

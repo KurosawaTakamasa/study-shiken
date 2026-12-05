@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0044",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 1,
+  "topic": "サーバ証明書のホスト名の照合",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "TLS クライアントが shop.example.com に接続し，サーバ証明書に記載された名前を RFC 9525 に従って照合する。証明書の記載のうち，照合に成功するものはどれか。",
+  "choices": [
+    "subject の CN に shop.example.com が記載され，subjectAltName はない。",
+    "subjectAltName の dNSName に *.shop.example.com だけが記載されている。",
+    "subjectAltName の dNSName に shop.*.com だけが記載されている。",
+    "subjectAltName の dNSName に *.example.com だけが記載されている。"
+  ]
+}

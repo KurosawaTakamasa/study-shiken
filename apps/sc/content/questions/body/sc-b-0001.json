@@ -6,7 +6,7 @@
   "domain": 1,
   "topic": "DOM ベースの XSS と安全な表示",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "passage": [
     {
       "t": "p",

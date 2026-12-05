@@ -5,7 +5,7 @@
   "domain": 3,
   "topic": "DNSSEC で得られる効果",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "DNSSEC を導入して得られる効果として，適切なものはどれか。",
   "choices": [
     "DNS の問合せと応答を暗号化して，問い合わせたドメイン名を通信経路上で盗み見られないようにできる。",

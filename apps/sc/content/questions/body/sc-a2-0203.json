@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0203",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 5,
+  "topic": "EDR の機能",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "PC やサーバ上のプロセスや通信などの挙動を記録して監視し，不審な挙動を検知したときに，その端末をネットワークから隔離するなどの対応を支援する仕組みはどれか。",
+  "choices": [
+    "DLP",
+    "EDR",
+    "MDM",
+    "WAF"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sc-a2-0215",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 6,
+  "topic": "syslog の重要度の数値",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "RFC 5424 の syslog で，重要度（Severity）が Warning 以上に重大なメッセージだけをログサーバに転送したい。転送の対象とする重要度の数値の範囲として，適切なものはどれか。",
+  "choices": [
+    "0〜4",
+    "4〜7",
+    "0〜3",
+    "5〜7"
+  ]
+}

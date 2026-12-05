@@ -1,0 +1,74 @@
+{
+  "id": "sc-a2-0154",
+  "answer": [
+    "ウ"
+  ],
+  "explanation": "Fetch Standard の CORS の確認では，資格情報を付けた要求（credentials mode が include）の場合，Access-Control-Allow-Origin が * なら失敗とし，値が要求元のオリジンと一致し，かつ Access-Control-Allow-Credentials が true であることを求める。だれにでも資格情報つきで読ませてしまう設定を防ぐためである。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Cookie などの資格情報を付けた CORS の要求では，**Access-Control-Allow-Origin に * は使えず**，要求元の **オリジンをそのまま** 書き，**Access-Control-Allow-Credentials: true** も返す必要がある。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "ア",
+          "×",
+          "資格情報つきの要求では，Access-Control-Allow-Origin が * だとブラウザは応答を読ませない。"
+        ],
+        [
+          "イ",
+          "×",
+          "書くのは要求元（app.example.com）のオリジンで，API 自身のオリジンではない。資格情報の許可もない。"
+        ],
+        [
+          "ウ",
+          "◯",
+          "要求元のオリジンを書き，資格情報の許可も返しているので，ブラウザは応答を読ませる。"
+        ],
+        [
+          "エ",
+          "×",
+          "null は要求元のオリジン（https://app.example.com）と一致しないので，応答は読ませない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Cookie 付きの CORS ＝ 要求元のオリジンをそのまま＋Allow-Credentials: true。* は使えない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "ア",
+      "誤り。資格情報つきの要求では，Access-Control-Allow-Origin が * だとブラウザは応答を読ませない。"
+    ],
+    [
+      "イ",
+      "誤り。書くのは要求元（app.example.com）のオリジンで，API 自身のオリジンではない。資格情報の許可もない。"
+    ],
+    [
+      "ウ",
+      "正しい。要求元のオリジンを書き，資格情報の許可も返しているので，ブラウザは応答を読ませる。"
+    ],
+    [
+      "エ",
+      "誤り。null は要求元のオリジン（https://app.example.com）と一致しないので，応答は読ませない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-05",
+    "sources": [
+      "https://fetch.spec.whatwg.org/"
+    ]
+  },
+  "topicIds": [
+    "A4-11"
+  ]
+}

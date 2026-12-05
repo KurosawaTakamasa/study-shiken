@@ -1,0 +1,92 @@
+[
+  {
+    "id": "sc-a2-0066",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "タイムスタンプは時刻と文書のハッシュ値を TSA が署名で結び付けるので，その時刻に文書が存在し以後改ざんされていないことを示せる（イ）。ア は作成者の本人性で電子署名の役割。ウ の法令適合は示せない。エ の閲覧の有無は示せない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0067",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "RFC 3161 の TimeStampReq の messageImprint は hashAlgorithm と hashedMessage で，文書そのものは送らない（エ）。ア の文書と署名値は送らない。イ の暗号化は仕組みにない。ウ の端末の時刻は使わず TSA が時刻を付ける。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0068",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "長期署名（CAdES-A 等）は検証情報（証明書・失効情報）を含めた全体にアーカイブタイムスタンプを付け，アルゴリズムが危殆化する前に重ねて延長する（ア）。イ は古い署名の削除で証拠を失う。ウ は CRL の用途と無関係。エ は証明書の期間を後から変えられず失効確認の省略も不可。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0069",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "電子署名法 第3条は，本人による一定の電子署名が行われているときは真正に成立したものと推定すると定める（ウ）。ア・イ・エ はいずれも条文にない効果。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0070",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "署名値に対する TSA のタイムスタンプ（署名タイムスタンプ）が失効日時より前なら，失効前に署名が存在したことを第三者に示せる（イ）。ア の signing-time は署名者の自己申告で証明力がない。ウ の有効期間の開始は署名時刻を示さない。エ の CRL の次回更新予定は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0071",
+    "answer": [
+      "エ"
+    ],
+    "confidence": "high",
+    "reasoning": "RFC 3161 の nonce は，ローカル時計がないときでも応答の新しさ（リプレイでないこと）を確かめるためのもの（エ）。ア は TSA 証明書の検証の話。イ は確かめられない。ウ は時刻の精度（accuracy）の話で nonce ではない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0072",
+    "answer": [
+      "ア"
+    ],
+    "confidence": "high",
+    "reasoning": "IPA の分類で「やり取り型」は，無害な問合せで返信を引き出し，やり取りで警戒を解いてからマルウェア付きのメールを送る手口（ア）。イ はばらまき型。ウ はビジネスメール詐欺。エ は水飲み場型攻撃。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0073",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "標的がよく訪れるサイトを改ざんして待ち伏せるのは水飲み場型攻撃（ウ）。ア は検索結果の上位に悪性サイトを出す手口。イ は透明なフレームでクリックを誘導。エ は特定の相手を狙うメール。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0074",
+    "answer": [
+      "イ"
+    ],
+    "confidence": "high",
+    "reasoning": "プロキシを通らない直接通信を止めるには，ファイアウォールで PC から外部への直接通信を拒否し，プロキシからの通信だけ許可する（イ）。ア は入口対策。ウ は外部から内部への向きで出口対策にならない。エ は検知の強化で直接通信を止めない。",
+    "concerns": []
+  },
+  {
+    "id": "sc-a2-0075",
+    "answer": [
+      "ウ"
+    ],
+    "confidence": "high",
+    "reasoning": "ATT&CK の Initial Access には Phishing: Spearphishing Attachment（T1566.001）がある（ウ）。ア は Lateral Movement（Remote Services）。イ は Impact（Data Encrypted for Impact）。エ は Exfiltration（Exfiltration Over C2 Channel）。",
+    "concerns": []
+  }
+]

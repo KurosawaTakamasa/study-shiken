@@ -1,0 +1,44 @@
+{
+  "id": "sc-a2-0128",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 3,
+  "topic": "外部の配信事業者と DMARC のアラインメント",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "A 社は，メールマガジンの配信を外部の配信事業者に委託した。受信したメールの情報は表のとおりであった。DMARC のアラインメントは relaxed とし，example.com と example.net は別の組織のドメインとする。受信側での DMARC の評価の結果として，適切なものはどれか。",
+  "blocks": [
+    {
+      "t": "table",
+      "caption": "表 受信したメールの情報",
+      "head": [
+        "項目",
+        "値",
+        "認証の結果"
+      ],
+      "rows": [
+        [
+          "ヘッダの From",
+          "news@example.com",
+          "－"
+        ],
+        [
+          "エンベロープの MAIL FROM",
+          "bounce@mail.example.net",
+          "SPF：pass"
+        ],
+        [
+          "DKIM の署名の d タグ",
+          "example.net",
+          "DKIM：pass"
+        ]
+      ]
+    }
+  ],
+  "choices": [
+    "SPF の検証に成功しているので，DMARC の評価も成功となる。",
+    "DKIM の署名の検証に成功しているので，DMARC の評価も成功となる。",
+    "relaxed では組織が違っても一致とみなすので，DMARC の評価は成功となる。",
+    "どちらの認証もヘッダの From のドメインとそろわないので，失敗となる。"
+  ]
+}

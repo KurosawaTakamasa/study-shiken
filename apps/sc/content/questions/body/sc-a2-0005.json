@@ -5,7 +5,7 @@
   "domain": 1,
   "topic": "耐量子計算機暗号（ML-KEM と ML-DSA）",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "米国 NIST が FIPS 203 として標準化した耐量子計算機暗号 ML-KEM の用途として，適切なものはどれか。",
   "choices": [
     "文書の作成者を確かめ，改ざんを検知するためのデジタル署名",

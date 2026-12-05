@@ -1,0 +1,23 @@
+{
+  "id": "sc-a2-0162",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 4,
+  "topic": "CSP の nonce によるインラインスクリプトの制限",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Web サイトが次の CSP ヘッダを返している。nonce の値は応答ごとに推測困難な値を新しく生成している。攻撃者が XSS の脆弱性を突いてページに挿入したインラインスクリプトの扱いとして，適切なものはどれか。",
+  "blocks": [
+    {
+      "t": "code",
+      "lang": "http",
+      "text": "Content-Security-Policy: script-src 'nonce-r4nd0mV4lue'"
+    }
+  ],
+  "choices": [
+    "インラインスクリプトはすべて許可されるので，挿入されたスクリプトも実行される。",
+    "スクリプトのハッシュ値が自動で計算され，登録済みの値と同じであれば実行される。",
+    "挿入された位置が body 要素の中であれば，nonce 属性がなくても実行される。",
+    "一致する nonce 属性を攻撃者が付けられないので，挿入されたスクリプトは実行されない。"
+  ]
+}
