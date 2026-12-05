@@ -32,7 +32,7 @@ export function SetList({ sets, testId, scroll = false }: { sets: BioSet[]; test
             className="flex h-full min-h-11 flex-col gap-1 rounded-lg border border-line bg-paper p-4 shadow-sm hover:border-navy focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
           >
             {/* スマホの見た目のときだけ出すサムネイル（飾り。読み上げでは読まないので、リンクの名前は変わらない） */}
-            {scroll && <Thumb mark={(s.mode === "mock" ? (s.number === 0 ? "見本" : String(s.number).padStart(2, "0")) : `第${s.chapter ?? s.number}章`)} caption={(s.mode === "mock" ? "模擬試験" : "章別の練習")} className="mb-2 hidden aspect-[16/10] w-full mob:flex" />}
+            {scroll && <Thumb mark={(s.mode === "mock" ? (s.number === 0 ? "見本" : String(s.number).padStart(2, "0")) : `第${s.chapter ?? s.number}章`)} caption={(s.mode === "mock" ? "模擬試験" : "章別の練習")} art="bio" kind={s.mode === "mock" ? "mock" : "practice"} seed={s.number} className="mb-2 hidden aspect-[16/10] w-full mob:flex" />}
             <span className="font-bold text-navy">{s.title}</span>
             <span className="text-sm text-sub">
               解答番号 {s.markCount}個・{s.maxPoints}点満点・{s.minutes === null ? "時間の制限なし" : `${s.minutes}分が目安`}

@@ -41,6 +41,7 @@ import { DOMAINS } from "@study-shiken/aif-core/domains";
 import { MOCK_MINUTES, MOCK_TOTAL, PRACTICE_COUNT } from "@study-shiken/aif-core/exam-plan";
 
 import { GuestOnly } from "@/components/GuestOnly";
+import { HomePanel } from "@/components/HomePanel";
 import { JsonLd } from "@/components/JsonLd";
 import { ARTICLES, articlesForSet, getArticle } from "@/lib/articles";
 import { FAQ } from "@/lib/faq";
@@ -97,7 +98,10 @@ function modeTabs(): TabItem[] {
    * カードを別に作らず、同じリンクの見た目だけを変えるので、リンクの数・名前（読み上げ・テスト）は変わらない。
    * サムネイルは飾り（aria-hidden）なので、リンクの名前には入らない。
    */
-  const linkList = (items: { href: string; label: string; badge?: ReactNode; mark?: string; caption?: string }[], label: string) => {
+  const linkList = (
+    items: { href: string; label: string; badge?: ReactNode; mark?: string; caption?: string; kind?: "mock" | "practice"; seed?: number }[],
+    label: string,
+  ) => {
     const thumbs = items.every((it) => it.mark);
     return (
       <ul aria-label={label} className={`mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2 ${thumbs ? HSCROLL : ""}`}>
@@ -109,7 +113,17 @@ function modeTabs(): TabItem[] {
             </span>
             <span className="min-w-0 py-1 mob:w-full">
               <Link href={it.href} className={`${linkClass} jp-phrase ${thumbs ? "mob:block mob:font-bold mob:text-ink mob:no-underline" : ""}`}>
-                {thumbs && <Thumb mark={it.mark} caption={it.caption} className="mb-2 hidden aspect-[16/10] w-full mob:flex" />}
+                {/* 絵柄（ExamArt.tsx）：AWS AI のモチーフ（ニューラルネットの点と線）に、模擬試験は点・練習は斜めの線の模様を重ねる */}
+                {thumbs && (
+                  <Thumb
+                    mark={it.mark}
+                    caption={it.caption}
+                    art="aif"
+                    kind={it.kind}
+                    seed={it.seed}
+                    className="mb-2 hidden aspect-[16/10] w-full mob:flex"
+                  />
+                )}
                 {it.label}
               </Link>
               {it.badge}
@@ -153,7 +167,14 @@ function modeTabs(): TabItem[] {
         "模擬試験",
         `本番と同じ${MOCK_TOTAL}問・${MOCK_MINUTES}分で、5つの分野から本番の配点どおりに出題します。第1回はログインしなくても解けます。`,
         linkList(
-          mocks.slice(0, PREVIEW_COUNT).map((s) => ({ href: `/sets/${s.id}`, label: s.title, mark: String(s.number).padStart(2, "0"), caption: "模擬試験" })),
+          mocks.slice(0, PREVIEW_COUNT).map((s) => ({
+            href: `/sets/${s.id}`,
+            label: s.title,
+            mark: String(s.number).padStart(2, "0"),
+            caption: "模擬試験",
+            kind: "mock" as const,
+            seed: s.number,
+          })),
           "模擬試験の回",
         ),
         "/mock",
@@ -173,6 +194,8 @@ function modeTabs(): TabItem[] {
             label: `${s.title}（${DOMAINS.find((d) => d.id === s.domain)?.name ?? ""}）`,
             mark: `分野${s.domain}`,
             caption: "分野別の練習",
+            kind: "practice" as const,
+            seed: s.domain ?? 0,
           })),
           "各分野の第1回",
         ),
@@ -251,6 +274,8 @@ export default function Home() {
       {/* トップのいちばん上の枠（ヒーロー）。白からごく薄い紺へ変わる枠に、大きめの見出し（packages/ui/src/Card.tsx の PageHeader。2026-12-05 docs/design/brand.md） */}
       <PageHeader
         variant="hero"
+        // 右に、AWS AI のモチーフ（ニューラルネットの点と線）をうすく敷く（packages/ui/src/ExamArt.tsx の HeroArt）
+        art="aif"
         title={APP_NAME}
         description="AWS 認定 AI プラクティショナー（AIF-C01）の対策を、本番と同じ問題数・時間の模擬試験と、分野別の練習でできます。"
       >
@@ -274,6 +299,13 @@ export default function Home() {
           模擬試験の第1回と、各分野の練習の第1回は、ログインしなくても解けます（結果は保存されません）。ログインすると、すべての回を解けて、結果が記録に残ります（登録は無料。基本情報 科目B と同じアカウントです）。
         </p>
       </PageHeader>
+
+      {/*
+        あなたの欄（2026-12-06）：ログインしていれば、続きから・最近の結果・次にやること。していなければ、登録とログインの案内。
+        人ごとのデータはブラウザで読む（src/components/HomePanel.tsx の説明）。このページの HTML は、だれが見ても同じまま。
+        回の一覧は、ID・種類・分野・番号・名前だけを渡す（問題の ID の並びは要らない）
+      */}
+      <HomePanel sets={sets.map(({ id, mode, domain, number, title }) => ({ id, mode, domain, number, title }))} />
 
       {/* 出題モード（2026-12-01 からタブで切り替える。上の modeTabs） */}
       <section aria-labelledby="home-modes" className="mb-10">
@@ -360,14 +392,22 @@ export default function Home() {
           解説記事
         </h2>
         <Card>
-          <ul className="list-disc space-y-2 pl-6" data-testid="home-articles">
-            {HOME_ARTICLE_SLUGS.map((slug) => {
+          {/*
+            スマホの見た目では、点の付いた並びをやめ、右に小さなサムネイル（AWS AI のモチーフと波の模様）のある行にする（2026-12-06）。
+            リンクは同じものの見た目を変えるだけなので、数・名前・testid は変わらない。サムネイルは飾り（aria-hidden）
+          */}
+          <ul className="list-disc space-y-2 pl-6 mob:list-none mob:space-y-0 mob:divide-y mob:divide-line mob:pl-0" data-testid="home-articles">
+            {HOME_ARTICLE_SLUGS.map((slug, i) => {
               const a = getArticle(slug);
               return (
-                <li key={a.slug}>
-                  <Link href={`/articles/${a.slug}`} className="text-navy underline underline-offset-4 hover:no-underline">
+                <li key={a.slug} className="mob:flex mob:items-center mob:gap-4 mob:py-3">
+                  <Link
+                    href={`/articles/${a.slug}`}
+                    className="text-navy underline underline-offset-4 hover:no-underline mob:line-clamp-2 mob:flex-1 mob:font-bold mob:text-ink mob:no-underline"
+                  >
                     {a.title}
                   </Link>
+                  <Thumb mark={String(i + 1).padStart(2, "0")} art="aif" kind="article" seed={i} small className="hidden size-16 shrink-0 !p-2 mob:flex" />
                 </li>
               );
             })}

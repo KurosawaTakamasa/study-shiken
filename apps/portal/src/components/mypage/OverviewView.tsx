@@ -54,6 +54,7 @@ import type { ReactNode } from "react";
 
 import type { PortalExamOverview, PortalOverview } from "../../../../fe/shared/portal-overview";
 
+import type { ArtMotif } from "@study-shiken/ui/ExamArt";
 import { HSCROLL, HSCROLL_ITEM, LinkList, PillLinks, ProfileHeader, SectionHead, StatRow, ThumbCard } from "@study-shiken/ui/MobileParts";
 
 import { buttonClass } from "@/components/ui/Button";
@@ -191,7 +192,7 @@ function MobileOverview({ overview, rows, notStarted, now }: { overview: PortalO
           <section aria-labelledby="m-exams-title">
             <SectionHead id="m-exams-title" title="試験ごとの状況" />
             <ul className={HSCROLL}>
-              {rows.map(({ item, entry }) => {
+              {rows.map(({ item, entry }, i) => {
                 const resume = item.next[0] ?? { label: `${entry.name}を開く`, href: entry.url };
                 return (
                   <li key={item.exam} className={`${HSCROLL_ITEM} flex flex-col gap-2`}>
@@ -203,6 +204,10 @@ function MobileOverview({ overview, rows, notStarted, now }: { overview: PortalO
                       mark={entry.id.toUpperCase()}
                       caption="の記録"
                       color={`var(--color-exam-${entry.id})`}
+                      // 絵柄：その試験のモチーフと、記録の模様（輪）。ExamArt.tsx（2026-12-06）
+                      art={item.exam}
+                      kind="record"
+                      seed={i}
                     />
                     <a
                       href={resume.href}
@@ -221,7 +226,7 @@ function MobileOverview({ overview, rows, notStarted, now }: { overview: PortalO
             <section aria-labelledby="m-next-title">
               <SectionHead id="m-next-title" title="次にやること" />
               <ul className={HSCROLL}>
-                {nexts.map(({ n, entry }) => (
+                {nexts.map(({ n, entry }, i) => (
                   <li key={n.href + n.label} className={HSCROLL_ITEM}>
                     <ThumbCard
                       href={n.href}
@@ -232,6 +237,10 @@ function MobileOverview({ overview, rows, notStarted, now }: { overview: PortalO
                       color={`var(--color-exam-${entry.id})`}
                       // 低いサムネイル：おすすめは数が多いので、1枚が画面の大半を占めないようにする
                       compact
+                      // entry は記録のある試験（rows）から作るので、id はかならずモチーフのある試験の ID
+                      art={entry.id as ArtMotif}
+                      kind="next"
+                      seed={i}
                     />
                   </li>
                 ))}

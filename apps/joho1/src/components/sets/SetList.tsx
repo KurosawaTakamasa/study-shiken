@@ -41,7 +41,7 @@ export function SetList({ sets, testId, scroll = false }: { sets: Joho1Set[]; te
             className="flex h-full min-h-11 flex-col gap-1 rounded-lg border border-line bg-paper p-4 shadow-sm hover:border-navy focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
           >
             {/* スマホの見た目のときだけ出すサムネイル（飾り。読み上げでは読まないので、リンクの名前は変わらない） */}
-            {scroll && <Thumb mark={(s.mode === "mock" ? String(s.number).padStart(2, "0") : (s.topic ?? String(s.number)))} caption={(s.mode === "mock" ? "模擬試験" : "論点の練習")} className="mb-2 hidden aspect-[16/10] w-full mob:flex" />}
+            {scroll && <Thumb mark={(s.mode === "mock" ? String(s.number).padStart(2, "0") : (s.topic ?? String(s.number)))} caption={(s.mode === "mock" ? "模擬試験" : "論点の練習")} art="joho1" kind={s.mode === "mock" ? "mock" : "practice"} seed={s.number} className="mb-2 hidden aspect-[16/10] w-full mob:flex" />}
             <span className="font-bold text-navy">{s.title}</span>
             <span className="text-sm text-sub">{setSummary(s)}</span>
             {s.draft && <span className="text-xs font-bold text-ink">⚠︎ 見本（確認の済んでいない問題です）</span>}

@@ -121,9 +121,9 @@ html.is-dark:not(:has([data-focus-screen])) .chip {
   /* すりガラス：うしろの文字をぼかして、上に乗った帯だと分かるようにする */
   /*
     2026-12-06 開発者「半透明のメニュー」に。前は白 86% で、ほとんど透けて見えなかったので、
-    うすく（60%）して、ぼかしを強くした（うしろの文字は、ぼけて読めないので、タブの文字とは重ならない）
+    うすく（72%。60% では、ぼかしが効かない環境でうしろの文字がタブの文字と重なって読みにくかった）して、ぼかしを強くした（うしろの文字は、ぼけて読めないので、タブの文字とは重ならない）
   */
-  background: rgb(255 255 255 / 0.6);
+  background: rgb(255 255 255 / 0.72);
   -webkit-backdrop-filter: saturate(1.8) blur(20px);
   backdrop-filter: saturate(1.8) blur(20px);
   box-shadow:
@@ -161,7 +161,7 @@ html.is-dark:not(:has([data-focus-screen])) .chip {
 }
 html.is-dark:not(:has([data-focus-screen])) .bottom-tabbar ul {
   border-color: rgb(255 255 255 / 0.1);
-  background: rgb(25 29 37 / 0.55);
+  background: rgb(25 29 37 / 0.72);
   box-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.7);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -207,29 +207,36 @@ html.is-dark:not(:has([data-focus-screen])) .ui-card {
   --thumb-color ＝ サムネイルの色（省略するとこのサイトのアクセントの色）。入口では試験ごとの色を渡す。
   上の文字（記号・数字）は飾りで、同じ内容を必ずとなりの文字でも書いている（読み上げでは読まない）。
 */
-.thumb {
-  --thumb: var(--thumb-color, var(--color-brand-accent));
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  overflow: hidden;
-  border-radius: 0.875rem;
-  background:
-    radial-gradient(120% 90% at 100% 0%, rgb(255 255 255 / 0.22) 0%, transparent 60%),
-    linear-gradient(140deg, var(--thumb) 0%, color-mix(in srgb, var(--thumb) 55%, #1f3a68) 100%);
-  color: #fff;
-}
-/* 紺の、ロゴの丸と同じ形の小さな丸（ブランドの印） */
-.thumb::after {
-  content: "";
-  position: absolute;
-  top: 0.6rem;
-  right: 0.6rem;
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 9999px;
-  background: rgb(255 255 255 / 0.85);
+/*
+  .thumb は @layer components に入れる（このファイルのほかの決まりと違い、層の中）。
+  層の外に書くと display: flex が、画面の側の hidden（utilities の層）より強くなり、
+  「スマホの見た目のときだけ出す」（hidden mob:flex）サムネイルが、PC でも出てしまうため（2026-12-06 に見つけた）。
+*/
+@layer components {
+  .thumb {
+    --thumb: var(--thumb-color, var(--color-brand-accent));
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    border-radius: 0.875rem;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgb(255 255 255 / 0.22) 0%, transparent 60%),
+      linear-gradient(140deg, var(--thumb) 0%, color-mix(in srgb, var(--thumb) 55%, #1f3a68) 100%);
+    color: #fff;
+  }
+  /* 紺の、ロゴの丸と同じ形の小さな丸（ブランドの印） */
+  .thumb::after {
+    content: "";
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.85);
+  }
 }
 
 /*

@@ -35,7 +35,9 @@
     "./DisplaySwitcher": "./src/DisplaySwitcher.tsx",
     "./DisplayPrefsScript": "./src/DisplayPrefsScript.tsx",
     "./display-prefs": "./src/display-prefs.ts",
-    "./MobileParts": "./src/MobileParts.tsx"
+    "./MobileParts": "./src/MobileParts.tsx",
+    "./ExamArt": "./src/ExamArt.tsx",
+    "./HomeWelcome": "./src/HomeWelcome.tsx"
   },
   "peerDependencies": {
     "next": "*",

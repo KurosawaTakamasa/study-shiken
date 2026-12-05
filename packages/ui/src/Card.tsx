@@ -14,6 +14,8 @@
 
 import type { ReactNode } from "react";
 
+import { HeroArt, type ArtMotif } from "./ExamArt";
+
 /**
  * カード（白い枠）。
  *
@@ -104,6 +106,7 @@ export function Notice({
  * @param props.children 見出しの下に置くもの（リンクなど）
  * @param props.variant 形（page ＝ ふつうの画面、hero ＝ トップのいちばん上の枠。省略時は page）
  * @param props.eyebrow 見出しの上に出す小さなラベル（例：「IT の国家試験の対策」。省略できる）
+ * @param props.art hero のとき、右に重ねる試験のモチーフ（ExamArt.tsx の HeroArt。2026-12-06。省略すると絵なし）
  */
 export function PageHeader({
   title,
@@ -111,21 +114,25 @@ export function PageHeader({
   children,
   variant = "page",
   eyebrow,
+  art,
 }: {
   title: ReactNode;
   description?: ReactNode;
   children?: ReactNode;
   variant?: "page" | "hero";
   eyebrow?: ReactNode;
+  art?: ArtMotif;
 }) {
   if (variant === "hero") {
     return (
       <header className="hero-panel mb-10">
-        {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
+        {/* 絵柄はうしろに敷き、文字・ボタンは relative で上に重ねる（位置を決めた要素は、あとに書いたものが上に描かれる） */}
+        {art && <HeroArt motif={art} />}
+        {eyebrow && <p className="eyebrow relative mb-3">{eyebrow}</p>}
         {/* トップの見出しは、PC ではほかの画面より一段大きくする（36px）。スマホは言葉の途中で折れないよう、ほかの画面と同じ 24px */}
-        <h1 className="text-2xl leading-snug font-bold tracking-[0.01em] text-navy sm:text-4xl sm:leading-tight">{title}</h1>
-        {description && <p className="mt-3 max-w-2xl leading-relaxed text-sub sm:text-[17px]">{description}</p>}
-        {children && <div className="mt-5">{children}</div>}
+        <h1 className="relative text-2xl leading-snug font-bold tracking-[0.01em] text-navy sm:text-4xl sm:leading-tight">{title}</h1>
+        {description && <p className="relative mt-3 max-w-2xl leading-relaxed text-sub sm:text-[17px]">{description}</p>}
+        {children && <div className="relative mt-5">{children}</div>}
       </header>
     );
   }

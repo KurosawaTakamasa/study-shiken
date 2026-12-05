@@ -24,6 +24,7 @@ import { TERMS, termsOfField } from "@study-shiken/bio-core/terms";
 import { MOCK_MINUTES, MOCK_TOTAL_POINTS } from "@study-shiken/bio-core/sets";
 import { Tabs } from "@study-shiken/ui/Tabs";
 
+import { HomeRecordPanel } from "@/components/HomeRecordPanel";
 import { JsonLd } from "@/components/JsonLd";
 import { SetList } from "@/components/sets/SetList";
 import { LinkButton } from "@/components/ui/Button";
@@ -87,6 +88,7 @@ export default function Home() {
       {/* トップのいちばん上の枠（ヒーロー）。白からごく薄い紺へ変わる枠に、大きめの見出し（packages/ui/src/Card.tsx の PageHeader。2026-12-05 docs/design/brand.md） */}
       <PageHeader
         variant="hero"
+        art="bio"
         title={
           <>
             <span className="block text-sm font-normal text-sub">共通テスト「生物基礎」の無料の模擬試験・問題集</span>
@@ -112,6 +114,13 @@ export default function Home() {
           解いた結果は、この端末（ブラウザ）の中にだけ記録されます。名前やメールアドレスの登録は要りません。
         </p>
       </PageHeader>
+
+      {/*
+        あなたの欄（記録があれば「続きから」と最近の結果、なければはじめての人向けの案内）。
+        記録はこの端末のブラウザの中にしかないので、ブラウザで読む部品（src/components/HomeRecordPanel.tsx）。
+        渡すのは、だれが見ても同じ回の ID と名前だけ。
+      */}
+      <HomeRecordPanel mocks={mocks.map((m) => ({ id: m.id, title: m.title }))} />
 
       {/* 出題の入口（タブ）。ファイルの先頭の説明を参照 */}
       <section aria-labelledby="home-start" className="mb-10" data-testid="home-entry">

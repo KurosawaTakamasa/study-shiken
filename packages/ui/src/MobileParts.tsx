@@ -16,6 +16,7 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 
+import { ArtPatternSvg, ExamMotif, PATTERN_OF_KIND, type ArtKind, type ArtMotif } from "./ExamArt";
 import { Icon, type IconName } from "./icons";
 
 /*
@@ -69,16 +70,49 @@ const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visi
  * @param props.caption 小さく添える文字（例 "模擬試験"）。省略できる
  * @param props.color 色（CSS の値。例 "var(--color-exam-fe)"）。省略するとこのサイトのアクセントの色
  * @param props.className 大きさなど（例 "aspect-[16/10] w-full"）
+ * @param props.art 重ねる試験のモチーフ（ExamArt.tsx。2026-12-06「カードが単調なので絵柄を」）。省略すると絵なし
+ * @param props.kind カードの種類（模擬試験・練習・記事など）。模様（点・線・波・輪）を決める
+ * @param props.seed 番号（回の番号など）。模様の位置とモチーフの傾きを少しずつ変える
+ * @param props.small 小さなサムネイル（記事の行など）。記号・数字の文字を小さくする
  */
-export function Thumb({ mark, caption, color, className = "" }: { mark: ReactNode; caption?: ReactNode; color?: string; className?: string }) {
+export function Thumb({
+  mark,
+  caption,
+  color,
+  className = "",
+  art,
+  kind = "exam",
+  seed,
+  small = false,
+}: {
+  mark: ReactNode;
+  caption?: ReactNode;
+  color?: string;
+  className?: string;
+  art?: ArtMotif;
+  kind?: ArtKind;
+  seed?: number;
+  small?: boolean;
+}) {
   return (
     <span
       aria-hidden="true"
       className={`thumb p-3 ${className}`}
       style={color ? ({ "--thumb-color": color } as CSSProperties) : undefined}
     >
-      <span className="text-[1.75rem] leading-none font-bold tracking-tight">{mark}</span>
-      {caption && <span className="mt-1 text-[11px] font-bold opacity-90">{caption}</span>}
+      {/*
+        絵柄：うしろに模様、右上にモチーフ（どちらも白をうすく重ねる）。
+        文字（番号など）は左下にあり、模様は 16%・モチーフは 34% の濃さなので、白い文字の読みやすさは変わらない。
+        文字の span に relative を付けて、絵より上に重ねる（位置を決めた要素は、決めていない要素より上に描かれるため）。
+      */}
+      {art && (
+        <>
+          <ArtPatternSvg pattern={PATTERN_OF_KIND[kind]} seed={seed} className="absolute inset-0 size-full opacity-[0.16]" />
+          <ExamMotif motif={art} seed={seed} className="absolute top-[12%] right-[8%] h-[58%] w-auto opacity-[0.34]" />
+        </>
+      )}
+      <span className={`relative ${small ? "text-xl" : "text-[1.75rem]"} leading-none font-bold tracking-tight`}>{mark}</span>
+      {caption && <span className="relative mt-1 text-[11px] font-bold opacity-90">{caption}</span>}
     </span>
   );
 }
@@ -119,6 +153,7 @@ export function SectionHead({ title, href, linkLabel = "すべて見る", id }: 
  * @param props.className 外側に足すクラス（HSCROLL_ITEM など）
  * @param props.testId テストの目印
  * @param props.compact サムネイルを低く（横長 3:1）する。カードがたくさん並ぶ所で、画面の大半を占めないように
+ * @param props.art・kind・seed サムネイルの絵柄（Thumb と同じ）
  */
 export function ThumbCard({
   href,
@@ -130,6 +165,9 @@ export function ThumbCard({
   className = "",
   testId,
   compact = false,
+  art,
+  kind,
+  seed,
 }: {
   href: string;
   title: ReactNode;
@@ -140,10 +178,21 @@ export function ThumbCard({
   className?: string;
   testId?: string;
   compact?: boolean;
+  art?: ArtMotif;
+  kind?: ArtKind;
+  seed?: number;
 }) {
   return (
     <SmartLink href={href} testId={testId} className={`group block rounded-2xl ${FOCUS} ${className}`}>
-      <Thumb mark={mark} caption={caption} color={color} className={`${compact ? "aspect-[3/1]" : "aspect-[16/10]"} w-full`} />
+      <Thumb
+        mark={mark}
+        caption={caption}
+        color={color}
+        art={art}
+        kind={kind}
+        seed={seed}
+        className={`${compact ? "aspect-[3/1]" : "aspect-[16/10]"} w-full`}
+      />
       <span className="mt-2 line-clamp-2 block leading-snug font-bold text-ink group-hover:underline">{title}</span>
       {meta && <span className="mt-1 block text-xs text-sub">{meta}</span>}
     </SmartLink>
@@ -158,15 +207,32 @@ export function ThumbCard({
  * @param props.meta 小さな補足の行
  * @param props.mark サムネイルの記号
  * @param props.color サムネイルの色
+ * @param props.art・seed サムネイルの絵柄（模様は記事の波）
  */
-export function ThumbRow({ href, title, meta, mark, color }: { href: string; title: ReactNode; meta?: ReactNode; mark: ReactNode; color?: string }) {
+export function ThumbRow({
+  href,
+  title,
+  meta,
+  mark,
+  color,
+  art,
+  seed,
+}: {
+  href: string;
+  title: ReactNode;
+  meta?: ReactNode;
+  mark: ReactNode;
+  color?: string;
+  art?: ArtMotif;
+  seed?: number;
+}) {
   return (
     <SmartLink href={href} className={`group flex items-center gap-4 rounded-xl py-3 ${FOCUS}`}>
       <span className="min-w-0 flex-1">
         <span className="line-clamp-2 block leading-snug font-bold text-ink group-hover:underline">{title}</span>
         {meta && <span className="mt-1 block text-xs text-sub">{meta}</span>}
       </span>
-      <Thumb mark={mark} color={color} className="size-[4.5rem] shrink-0 !p-2 [&>span:first-child]:text-xl" />
+      <Thumb mark={mark} color={color} art={art} kind="article" seed={seed} small className="size-[4.5rem] shrink-0 !p-2" />
     </SmartLink>
   );
 }

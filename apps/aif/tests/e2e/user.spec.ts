@@ -34,6 +34,8 @@ test.beforeAll(() => {
 
 /** 今の問題に、決められた数だけ選択肢を選ぶ（guest.spec.ts と同じ） */
 async function answerCurrent(page: Page) {
+  // 問題が出るのを待ってから「◯つ選択」を数える（count() は待たないので、読み込みの途中だと 0 になり、1つしか選ばないことがあった）
+  await expect(page.getByTestId("question").getByRole("button").first()).toBeVisible();
   const note = page.getByTestId("multi-note");
   const need = (await note.count()) > 0 ? Number((await note.textContent())?.match(/（(\d)つ選択）/)?.[1] ?? 1) : 1;
   const choices = page.getByTestId("question").getByRole("button", { pressed: false });
@@ -94,7 +96,8 @@ test("ログインして、ゲストでは解けない回を解いて提出す�
 
   // ログアウトすると、マイページはログインの案内になる
   await page.getByRole("button", { name: "ログアウト" }).click();
-  await expect(page.getByRole("link", { name: "ログイン", exact: true })).toBeVisible();
+  // ヘッダー（banner）の中で探す（ログアウト後のトップには、「あなたの欄」の「ログイン」のボタンもあるため。2026-12-06）
+  await expect(page.getByRole("banner").getByRole("link", { name: "ログイン", exact: true })).toBeVisible();
   await page.goto("/mypage");
   await expect(page.getByTestId("mypage-login")).toBeVisible();
 });
@@ -266,6 +269,6 @@ test("ログインのあとの戻り先に外のサイト（//・タブ入り）
     expect(new URL(page.url()).origin).toBe(new URL(baseURL!).origin);
     await expect(page.getByTestId("mypage")).toBeVisible();
     await page.getByRole("button", { name: "ログアウト" }).click();
-    await expect(page.getByRole("link", { name: "ログイン", exact: true })).toBeVisible();
+    await expect(page.getByRole("banner").getByRole("link", { name: "ログイン", exact: true })).toBeVisible();
   }
 });

@@ -46,7 +46,10 @@ const DEFAULT_NEXT = "/mock";
 export function LoginScreen() {
   const router = useRouter();
   // useSearchParams ＝ 今の URL の ? のあと（検索部分）を読むフック
-  const next = safeNextPath(useSearchParams().get("next"), DEFAULT_NEXT);
+  const params = useSearchParams();
+  const next = safeNextPath(params.get("next"), DEFAULT_NEXT);
+  // ?tab=signup のときは、はじめから「新規登録」のタブを出す（トップの「無料で登録」のボタンから来たとき。2026-12-06）
+  const initialTab = params.get("tab") === "signup" ? "signUp" : "signIn";
   const authStatus = useAuthStatus();
 
   /*
@@ -58,5 +61,5 @@ export function LoginScreen() {
     if (authStatus === "authenticated") router.replace(next);
   }, [authStatus, next, router]);
 
-  return <AuthScreen termsHref={TERMS_URL} privacyHref={PRIVACY_URL} />;
+  return <AuthScreen termsHref={TERMS_URL} privacyHref={PRIVACY_URL} initialTab={initialTab} />;
 }

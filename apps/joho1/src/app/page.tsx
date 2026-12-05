@@ -22,6 +22,7 @@ import { WORDS } from "@study-shiken/joho1-core/words";
 import { analyzeTable, bodyCellClass, headCellClass } from "@study-shiken/ui/table-layout";
 import { Tabs, type TabItem } from "@study-shiken/ui/Tabs";
 
+import { HomeRecordPanel } from "@/components/HomeRecordPanel";
 import { JsonLd } from "@/components/JsonLd";
 import { SetList } from "@/components/sets/SetList";
 import { LinkButton } from "@/components/ui/Button";
@@ -164,6 +165,7 @@ export default function Home() {
       {/* トップのいちばん上の枠（ヒーロー）。白からごく薄い紺へ変わる枠に、大きめの見出し（packages/ui/src/Card.tsx の PageHeader。2026-12-05 docs/design/brand.md） */}
       <PageHeader
         variant="hero"
+        art="joho1"
         title={APP_NAME}
         description="大学入学共通テスト「情報Ⅰ」の対策を、本番と同じ60分・100点の模擬試験と、論点ごとの短い練習でできます。"
       >
@@ -187,6 +189,13 @@ export default function Home() {
           すべて無料で、登録しなくても解けます。答えはマークシートと同じく、空欄（ア・イ…）ごとに番号や数字を選びます。解いた結果は、この端末のブラウザの中だけに残ります。
         </p>
       </PageHeader>
+
+      {/*
+        あなたの欄（記録があれば「続きから」と最近の結果、なければはじめての人向けの案内）。
+        記録はこの端末のブラウザの中にしかないので、ブラウザで読む部品（src/components/HomeRecordPanel.tsx）。
+        渡すのは、だれが見ても同じ回の ID と名前だけ。
+      */}
+      <HomeRecordPanel mocks={mocks.map((m) => ({ id: m.id, title: m.title }))} />
 
       {/* 出題の入口（タブ）。用語はタブにせず、下の「用語を覚える」の欄から入る */}
       <Card className="mb-10" data-testid="home-entry">

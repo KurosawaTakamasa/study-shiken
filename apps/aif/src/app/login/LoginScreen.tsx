@@ -37,10 +37,13 @@ import { useAuthStatus } from "@/lib/use-auth-status";
  * ログイン・新規登録・パスワード再設定の画面。
  * ログインが終わると、?next= の画面（なければ /mypage）へ移動します。
  * 受け取る値はありません（戻り先は URL の ?next= から読む）。
+ * URL に ?tab=signup があれば、はじめから「新規登録」のタブを出します（トップの「無料で登録」のボタンから来たとき。2026-12-06）。
  */
 export function LoginScreen() {
   const router = useRouter();
-  const next = safeNextPath(useSearchParams().get("next"), "/mypage");
+  const params = useSearchParams();
+  const next = safeNextPath(params.get("next"), "/mypage");
+  const initialTab = params.get("tab") === "signup" ? "signUp" : "signIn";
   // ログイン状態（use-auth-status.ts）。この画面を開いた時点でログイン中なら、すぐに戻り先へ移動する
   const authStatus = useAuthStatus();
 
@@ -54,5 +57,5 @@ export function LoginScreen() {
     if (authStatus === "authenticated") router.replace(next);
   }, [authStatus, next, router]);
 
-  return <AuthScreen termsHref={TERMS_URL} privacyHref={PRIVACY_URL} />;
+  return <AuthScreen termsHref={TERMS_URL} privacyHref={PRIVACY_URL} initialTab={initialTab} />;
 }

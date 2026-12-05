@@ -4,9 +4,14 @@
   ================================================================
   記事の題名と説明は src/lib/articles.ts の ARTICLES から読みます（記事のページと食い違わないように）。
   だれが見ても同じ内容なので、サーバーコンポーネントです。
+
+  2026-12-06（開発者の依頼「カードが単調なので絵柄を」）：各記事のカードの右に、小さなサムネイル
+  （AWS AI のモチーフと、記事の印の波の模様。packages/ui/src/ExamArt.tsx）を置きました。飾りなので読み上げません。
 */
 
 import Link from "next/link";
+
+import { Thumb } from "@study-shiken/ui/MobileParts";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Card, PageHeader } from "@/components/ui/Card";
@@ -39,21 +44,24 @@ export default function ArticlesPage() {
         }
         description="AWS 認定 AI プラクティショナー（AIF-C01）の試験と勉強のしかたを解説します。" />
       <ul className="space-y-3" data-testid="article-list">
-        {ARTICLES.map((a) => (
+        {ARTICLES.map((a, i) => (
           <li key={a.slug}>
-            <Card>
-              <h2 className="text-lg font-bold">
-                <Link
-                  href={`/articles/${a.slug}`}
-                  className="text-navy underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
-                >
-                  {a.title}
-                </Link>
-              </h2>
-              <p className="mt-1 text-sm">{a.description}</p>
-              <p className="mt-1 text-xs text-sub">
-                更新日：<time dateTime={a.updated}>{formatArticleDate(a.updated)}</time>
-              </p>
+            <Card className="flex items-start gap-4">
+              <div className="min-w-0 flex-1">
+                <h2 className="text-lg font-bold">
+                  <Link
+                    href={`/articles/${a.slug}`}
+                    className="text-navy underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
+                  >
+                    {a.title}
+                  </Link>
+                </h2>
+                <p className="mt-1 text-sm">{a.description}</p>
+                <p className="mt-1 text-xs text-sub">
+                  更新日：<time dateTime={a.updated}>{formatArticleDate(a.updated)}</time>
+                </p>
+              </div>
+              <Thumb mark={String(i + 1).padStart(2, "0")} art="aif" kind="article" seed={i} small className="size-16 shrink-0 !p-2 sm:size-20" />
             </Card>
           </li>
         ))}

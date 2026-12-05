@@ -226,6 +226,32 @@ test("1問ずつ（ログインした利用者）：出し方（ランダム・�
   }
 });
 
+/*
+  トップの「あなたの欄」（2026-12-06。src/components/home/HomeWelcome.tsx）。
+  ログインしていなければ登録・ログイン・登録せずに解くの3つのボタン、ログインしていればあいさつと次にやること。
+*/
+test("トップ：ゲストには登録・ログイン・登録せずに解くの案内、ログインした人にはあいさつと次にやることが出る", async ({ page }) => {
+  await page.goto("/");
+  const guest = page.getByTestId("home-guest");
+  await expect(guest).toBeVisible();
+  await expect(page.getByTestId("home-member")).toHaveCount(0);
+  await expect(guest.getByRole("link", { name: "無料で登録" })).toHaveAttribute("href", "/login?tab=signup");
+  await expect(guest.getByRole("link", { name: "ログイン", exact: true })).toHaveAttribute("href", "/login");
+  await expect(guest.getByRole("link", { name: /登録せずに解く/ })).toHaveAttribute("href", "/sets/mock-01");
+  // 「無料で登録」からは、はじめから新規登録のタブが出る
+  await guest.getByRole("link", { name: "無料で登録" }).click();
+  await expect(page).toHaveURL(/\/login\?tab=signup/);
+  await expect(page.getByLabel("パスワード（確認）")).toBeVisible(); // 新規登録のタブにだけある欄
+
+  await login(page, member, "/");
+  const panel = page.getByTestId("home-member");
+  await expect(panel).toBeVisible();
+  await expect(panel.getByRole("heading", { name: "おかえりなさい" })).toBeVisible();
+  await expect(panel.getByTestId("home-member-streak")).toContainText("連続学習");
+  await expect(panel.getByTestId("home-member-next").getByRole("link", { name: "マイページで記録を見る" })).toBeVisible();
+  await expect(page.getByTestId("home-guest")).toHaveCount(0);
+});
+
 test.describe("スマホ幅（375px）", () => {
   test.use({ viewport: { width: 375, height: 740 } });
 

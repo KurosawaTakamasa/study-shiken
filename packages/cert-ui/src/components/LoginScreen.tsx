@@ -20,13 +20,16 @@ import { useAuthStatus } from "../lib/use-auth-status";
  * ログイン・新規登録・パスワード再設定の画面。
  * ログインが終わると、?next= の画面（なければ /mypage）へ移動します。
  * ?next= の値は safeNextPath で「このサイトの中のパス」だけにします（よそのサイトへ飛ばされないように）。
+ * ?tab=signup のときは、はじめから「新規登録」のタブを開きます（トップの「無料で登録」のボタンから来たとき。2026-12-06）。
  *
  * @param props.termsHref 利用規約のページの URL
  * @param props.privacyHref プライバシーポリシーのページの URL
  */
 export function LoginScreen({ termsHref, privacyHref }: { termsHref: string; privacyHref: string }) {
   const router = useRouter();
-  const next = safeNextPath(useSearchParams().get("next"), "/mypage");
+  const params = useSearchParams();
+  const next = safeNextPath(params.get("next"), "/mypage");
+  const initialTab = params.get("tab") === "signup" ? "signUp" : "signIn";
   const authStatus = useAuthStatus();
   /*
     ログインが終わったら（authStatus が authenticated になったら）、戻り先へ移動する。
@@ -35,5 +38,5 @@ export function LoginScreen({ termsHref, privacyHref }: { termsHref: string; pri
   useEffect(() => {
     if (authStatus === "authenticated") router.replace(next);
   }, [authStatus, next, router]);
-  return <AuthScreen termsHref={termsHref} privacyHref={privacyHref} />;
+  return <AuthScreen termsHref={termsHref} privacyHref={privacyHref} initialTab={initialTab} />;
 }

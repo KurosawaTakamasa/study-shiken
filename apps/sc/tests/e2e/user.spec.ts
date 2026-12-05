@@ -94,7 +94,7 @@ test("1問ずつ：分野を選んで解くと正解と解説が出て、終了�
 test("ログアウトすると、マイページはログインの案内になる", async ({ page }) => {
   await login(page, "/mypage");
   await page.getByRole("button", { name: "ログアウト" }).click();
-  await expect(page.getByRole("link", { name: "ログイン", exact: true })).toBeVisible();
+  await expect(page.getByRole("banner").getByRole("link", { name: "ログイン", exact: true })).toBeVisible();
   await page.goto("/mypage");
   await expect(page.getByTestId("mypage-login")).toBeVisible();
 });

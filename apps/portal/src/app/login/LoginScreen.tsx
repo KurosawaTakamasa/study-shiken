@@ -38,7 +38,13 @@ import { useAuthStatus } from "@/lib/use-auth-status";
  */
 export function LoginScreen() {
   const router = useRouter();
-  const next = safeNext(useSearchParams().get("next"));
+  const params = useSearchParams();
+  const next = safeNext(params.get("next"));
+  /*
+    ?tab=signup で開いたときは、はじめから「新規登録」のタブを出す（2026-12-06。トップの「無料で登録」のボタンから来たとき）。
+    それ以外の値や、指定がないときは、今までどおりログインのタブ。
+  */
+  const initialTab = params.get("tab") === "signup" ? "signUp" : "signIn";
   // ログイン状態（use-auth-status.ts）
   const authStatus = useAuthStatus();
 
@@ -52,5 +58,5 @@ export function LoginScreen() {
     if (authStatus === "authenticated") router.replace(next);
   }, [authStatus, next, router]);
 
-  return <AuthScreen termsHref={TERMS_URL} privacyHref={PRIVACY_URL} />;
+  return <AuthScreen termsHref={TERMS_URL} privacyHref={PRIVACY_URL} initialTab={initialTab} />;
 }

@@ -13,6 +13,12 @@
     - 解説記事の節はまだない（記事は AWS-9 で書く）
     - 構造化データ（JSON-LD）は出さない（../lib/seo.ts の説明。公開の前で検索に載せないため）
   だれが見ても同じ内容なので、サーバーで HTML を作る部品（サーバーコンポーネント）です。
+  ただし、ヒーローのすぐ下の「あなたの欄」（../components/HomeWelcome.tsx。2026-12-06）だけは、
+  ログインの状態と本人の成績をブラウザで読む部品です（サーバーの HTML には、骨組みだけが入る）。
+
+  ■ 絵柄（2026-12-06 開発者の依頼「カードが単色で単調なので、イラストや模様を」）
+    ヒーローとサムネイルに、この試験のモチーフ（packages/ui/src/ExamArt.tsx。CLF は雲、SAA はつながった箱、
+    AIB はグラフと電球、SC は盾と鍵）を重ねる。模擬試験のカードは点、練習のカードは斜めの線の模様。
 */
 
 import { PASS_RATE_NOTE } from "@study-shiken/cert-core/exam-spec";
@@ -23,6 +29,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { GuestOnly } from "../components/GuestOnly";
+import { HomeWelcome } from "../components/HomeWelcome";
 import { LinkButton } from "../components/ui/Button";
 import { Card, PageHeader } from "../components/ui/Card";
 import { pageMetadata } from "../lib/seo";
@@ -77,7 +84,10 @@ function modeTabs(site: CertSite, sets: readonly CertSet[]): TabItem[] {
    * カードを別に作らず、同じリンクの見た目だけを変えるので、リンクの数・名前（読み上げ・テスト）は変わらない。
    * サムネイルは飾り（aria-hidden）なので、リンクの名前には入らない。
    */
-  const linkList = (items: { href: string; label: string; badge?: ReactNode; mark?: string; caption?: string }[], label: string) => {
+  const linkList = (
+    items: { href: string; label: string; badge?: ReactNode; mark?: string; caption?: string; kind?: "mock" | "practice"; seed?: number }[],
+    label: string,
+  ) => {
     const thumbs = items.every((it) => it.mark);
     return (
       <ul aria-label={label} className={`mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2 ${thumbs ? HSCROLL : ""}`}>
@@ -89,7 +99,16 @@ function modeTabs(site: CertSite, sets: readonly CertSet[]): TabItem[] {
             </span>
             <span className="min-w-0 py-1 mob:w-full">
               <Link href={it.href} className={`${LINK_CLASS} jp-phrase ${thumbs ? "mob:block mob:font-bold mob:text-ink mob:no-underline" : ""}`}>
-                {thumbs && <Thumb mark={it.mark} caption={it.caption} className="mb-2 hidden aspect-[16/10] w-full mob:flex" />}
+                {thumbs && (
+                  <Thumb
+                    mark={it.mark}
+                    caption={it.caption}
+                    art={site.exam}
+                    kind={it.kind}
+                    seed={it.seed}
+                    className="mb-2 hidden aspect-[16/10] w-full mob:flex"
+                  />
+                )}
                 {it.label}
               </Link>
               {it.badge}
@@ -126,7 +145,7 @@ function modeTabs(site: CertSite, sets: readonly CertSet[]): TabItem[] {
         site.domainWeights?.mockText ??
           `本番と同じ${spec.mock.total}問・${spec.mock.minutes}分で、${spec.domains.length}つの分野から本番の配点どおりに出題します。第1回はログインしなくても解けます。`,
         linkList(
-          mocks.slice(0, PREVIEW_COUNT).map((s) => ({ href: `/sets/${s.id}`, label: s.title, mark: String(s.number).padStart(2, "0"), caption: "模擬試験" })),
+          mocks.slice(0, PREVIEW_COUNT).map((s) => ({ href: `/sets/${s.id}`, label: s.title, mark: String(s.number).padStart(2, "0"), caption: "模擬試験", kind: "mock" as const, seed: s.number })),
           "模擬試験の回",
         ),
         "/mock",
@@ -146,6 +165,8 @@ function modeTabs(site: CertSite, sets: readonly CertSet[]): TabItem[] {
             label: `${s.title}（${spec.domains.find((d) => d.id === s.domain)?.name ?? ""}）`,
             mark: `分野${s.domain}`,
             caption: "分野別の練習",
+            kind: "practice" as const,
+            seed: s.domain ?? 0,
           })),
           "各分野の第1回",
         ),
@@ -228,6 +249,7 @@ export function HomePage({ site, sets, faq }: { site: CertSite; sets: readonly C
       {/* トップのいちばん上の枠（ヒーロー）。白からごく薄い紺へ変わる枠に、大きめの見出し（packages/ui/src/Card.tsx の PageHeader。2026-12-05 docs/design/brand.md） */}
       <PageHeader
         variant="hero"
+        art={site.exam}
         title={site.appName}
         description={`${site.examLabel}（${spec.code}）の対策を、${mockBasisWord(site)}と同じ問題数・時間の模擬試験と、分野別の練習でできます。`}
       >
@@ -251,6 +273,9 @@ export function HomePage({ site, sets, faq }: { site: CertSite; sets: readonly C
           模擬試験の第1回と、各分野の練習の第1回は、ログインしなくても解けます（結果は保存されません）。ログインすると、すべての回を解けて、結果が記録に残ります（登録は無料。基本情報 科目B・AWS AI プラクティショナーと同じアカウントです）。
         </p>
       </PageHeader>
+
+      {/* あなたの欄（ログインしていれば続きから・最近の結果、していなければ登録のおすすめ。ブラウザで読む） */}
+      <HomeWelcome site={site} sets={sets.map(({ id, mode, domain, number, title }) => ({ id, mode, domain, number, title }))} />
 
       <section aria-labelledby="home-modes" className="mb-10">
         <h2 id="home-modes" className="section-title mb-3">

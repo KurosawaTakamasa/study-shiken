@@ -27,9 +27,11 @@
 
 import type { ReactNode } from "react";
 
+import type { ArtMotif } from "@study-shiken/ui/ExamArt";
 import { HSCROLL, HSCROLL_ITEM, Thumb } from "@study-shiken/ui/MobileParts";
 import { analyzeTable, bodyCellClass, headCellClass } from "@study-shiken/ui/table-layout";
 
+import { PortalHomePanel } from "@/components/home/PortalHomePanel";
 import { JsonLd } from "@/components/JsonLd";
 import { buttonClass } from "@/components/ui/Button";
 import { Card, PageHeader } from "@/components/ui/Card";
@@ -160,6 +162,10 @@ function ExamCard({ exam, category }: { exam: ExamEntry; category: ExamCategory 
           mark={exam.id.toUpperCase()}
           caption={category.title}
           color={`var(--color-exam-${exam.id})`}
+          // 絵柄：その試験のモチーフと、試験のカードの模様（輪）。ExamArt.tsx（2026-12-06「カードが単調なので絵柄を」）。
+          // EXAM_CARD_TOP にある試験だけがここに来るので、id はかならずモチーフのある試験の ID
+          art={exam.id as ArtMotif}
+          kind="exam"
           className="mb-3 hidden aspect-[16/9] w-full mob:flex"
         />
       )}
@@ -413,7 +419,14 @@ export default function Home() {
       <JsonLd data={EXAM_LIST_JSON_LD} />
       <JsonLd data={faqJsonLd(FAQ)} />
       {/* トップのいちばん上の枠（ヒーロー）。白からごく薄い紺へ変わる枠に、大きめの見出し（packages/ui/src/Card.tsx の PageHeader。2026-12-05 docs/design/brand.md） */}
-      <PageHeader variant="hero" title={SITE_NAME} description={TAGLINE} />
+      <PageHeader variant="hero" title={SITE_NAME} description={TAGLINE} art="portal" />
+
+      {/*
+        ホームの「あなたの欄」（2026-12-06 開発者の依頼「ログインしていれば いま取り組んでいる試験、
+        ログアウトであればログインや登録を促す」）。人ごとの中身なので、ブラウザで読む部品（HomeWelcome.tsx の説明）。
+        このページの HTML はだれが見ても同じで、ここにはいつも骨組みだけが入る。
+      */}
+      <PortalHomePanel />
 
       <GoalNav groups={groups} />
 

@@ -32,11 +32,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import type { ArtKind } from "@study-shiken/ui/ExamArt";
 import { HSCROLL, HSCROLL_ITEM, Thumb } from "@study-shiken/ui/MobileParts";
 import { Tabs, type TabItem } from "@study-shiken/ui/Tabs";
 
 import { DailyQuestionCard } from "@/components/daily/DailyQuestionCard";
 import { GuestOnly } from "@/components/GuestOnly";
+import { HomeWelcome } from "@/components/home/HomeWelcome";
 import { JsonLd } from "@/components/JsonLd";
 import { ExamCountdown } from "@/components/mypage/ExamCountdown";
 import { StudyStreak } from "@/components/mypage/StudyStreak";
@@ -257,7 +259,10 @@ function modeTabs(): TabItem[] {
    * docs/design/brand.md の 10章）。カードを別に作らず、同じリンクの見た目だけを変えるので、
    * リンクの数・名前（読み上げソフトやテストが見るもの）は変わらない。サムネイルは飾り（aria-hidden）で、リンクの名前に入らない。
    */
-  const linkList = (items: { href: string; label: string; needsLogin?: boolean; mark?: string; caption?: string }[], label: string) => {
+  const linkList = (
+    items: { href: string; label: string; needsLogin?: boolean; mark?: string; caption?: string; kind?: ArtKind; seed?: number }[],
+    label: string,
+  ) => {
     const thumbs = items.length > 0 && items.every((it) => it.mark);
     return (
       <ul aria-label={label} className={`mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2 ${thumbs ? HSCROLL : ""}`}>
@@ -268,7 +273,10 @@ function modeTabs(): TabItem[] {
               ›
             </span>
             <Link href={it.href} className={`${linkClass} py-1 ${thumbs ? "mob:block mob:font-bold mob:text-ink mob:no-underline" : ""}`}>
-              {thumbs && <Thumb mark={it.mark} caption={it.caption} className="mb-2 hidden aspect-[16/10] w-full mob:flex" />}
+              {/* 絵柄：基本情報のモチーフ（流れ図）と、種類ごとの模様（模擬試験は点、練習は斜めの線。packages/ui/src/ExamArt.tsx） */}
+              {thumbs && (
+                <Thumb mark={it.mark} caption={it.caption} art="fe" kind={it.kind} seed={it.seed} className="mb-2 hidden aspect-[16/10] w-full mob:flex" />
+              )}
               {it.label}
             </Link>
             {it.needsLogin && loginMark}
@@ -305,7 +313,14 @@ function modeTabs(): TabItem[] {
       content: panel(
         mock,
         linkList(
-          mocks.slice(0, PREVIEW_COUNT).map((s, i) => ({ href: `/sets/${s.id}`, label: s.title, mark: String(i + 1).padStart(2, "0"), caption: "模擬試験" })),
+          mocks.slice(0, PREVIEW_COUNT).map((s, i) => ({
+            href: `/sets/${s.id}`,
+            label: s.title,
+            mark: String(i + 1).padStart(2, "0"),
+            caption: "模擬試験",
+            kind: "mock" as const,
+            seed: i + 1,
+          })),
           "模擬試験の回",
         ),
         `模擬試験の一覧へ（全${mocks.length}回）`,
@@ -317,7 +332,14 @@ function modeTabs(): TabItem[] {
       content: panel(
         practice,
         linkList(
-          practices.slice(0, PREVIEW_COUNT).map((s, i) => ({ href: `/sets/${s.id}`, label: s.title, mark: String(i + 1).padStart(2, "0"), caption: "練習" })),
+          practices.slice(0, PREVIEW_COUNT).map((s, i) => ({
+            href: `/sets/${s.id}`,
+            label: s.title,
+            mark: String(i + 1).padStart(2, "0"),
+            caption: "練習",
+            kind: "practice" as const,
+            seed: i + 1,
+          })),
           "練習の回",
         ),
         `練習の一覧へ（全${practices.length}回）`,
@@ -388,6 +410,8 @@ export default function Home() {
       {/* トップのいちばん上の枠（ヒーロー）。白からごく薄い紺へ変わる枠に、大きめの見出し（packages/ui/src/Card.tsx の PageHeader。2026-12-05 docs/design/brand.md） */}
       <PageHeader
         variant="hero"
+        // 右に、基本情報のモチーフ（流れ図と擬似言語の行）をうすく重ねる（2026-12-06 開発者の依頼「イラストや模様を」）
+        art="fe"
         title={
           <>
             {/*
@@ -432,6 +456,14 @@ export default function Home() {
           <p className="mt-3 text-sm text-sub">会員登録をしなくても、すぐに解き始められます。</p>
         </GuestOnly>
       </PageHeader>
+
+      {/*
+        1-2. あなたの欄（2026-12-06 開発者の依頼「ホームらしく」。src/components/home/HomeWelcome.tsx）。
+        ログインしていれば「続きから・最近の結果・次にやること」、していなければ登録とログインの案内。
+        人ごとの中身はブラウザで API から読むので、このページの HTML（キャッシュされる）には骨組みしか入らない。
+        模擬試験の回は、ID と名前だけを渡す（使わない項目をブラウザに送らないため）
+      */}
+      <HomeWelcome mocks={getSetsByMode("mock").map((s) => ({ id: s.id, title: s.title }))} />
 
       {/*
         2. 連続学習日数（03-features.md 6章）・今日のおすすめ問題（6章。M11）・受験日のカウントダウン（4-3）。
@@ -515,7 +547,7 @@ export default function Home() {
                   className="text-navy underline underline-offset-4 hover:no-underline mob:flex mob:items-center mob:gap-4 mob:py-3 mob:font-bold mob:text-ink mob:no-underline"
                 >
                   <span className="mob:line-clamp-2 mob:min-w-0 mob:flex-1 mob:leading-snug">{a.title}</span>
-                  <Thumb mark={String(i + 1).padStart(2, "0")} caption="記事" className="hidden size-16 shrink-0 !p-2 mob:flex [&>span:first-child]:text-xl" />
+                  <Thumb mark={String(i + 1).padStart(2, "0")} caption="記事" art="fe" kind="article" seed={i} small className="hidden size-16 shrink-0 !p-2 mob:flex" />
                 </Link>
               </li>
             ))}
