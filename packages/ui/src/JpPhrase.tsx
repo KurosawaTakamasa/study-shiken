@@ -96,18 +96,42 @@ export function JpPhrase() {
       const parser = new Parser(jaModel);
       const parse = (s: string) => parser.parse(s);
 
-      /** テキストノード1つに印を入れる（短い文字のときだけ） */
+      /*
+        テキストノード1つに印を入れる（短い文字のときだけ）。
+
+        ■ 印（data-jp）を付ける場所（2026-12-05 に直した）
+          data-jp を付けたところは word-break: keep-all になり、ZWSP（と句読点）の位置でしか折り返さなくなります。
+          そのため、ZWSP を入れていない長い文に data-jp が付くと、「，」「。」のところでしか折り返せず、
+          iPhone で問題文が読点ごとに不自然に改行されました（開発者の報告。AIB の1問ずつの画面）。
+          原因は2つありました。
+            1. 見出し・リンクなど（ALWAYS）の短い文字が、長い段落の「中の一部」（インライン）のとき、
+               その外側の長い段落そのものに data-jp を付けていた
+            2. 1問ずつの画面のように、同じ段落の文字が「短い文 → 長い文」に入れ替わったとき、前に付けた data-jp が残っていた
+          そこで、
+            ・ALWAYS の中の文字は、段落ではなく ALWAYS の要素そのものに data-jp を付ける
+            ・段落の文字が長くなったら、その段落の data-jp を外し、前に入れた ZWSP も取り除く
+      */
       const fix = (t: Text) => {
         const el = t.parentElement;
         if (!el || done.get(t) === t.data || el.closest(SKIP)) return;
         done.set(t, t.data);
+        const always = el.closest(ALWAYS);
         const block = blockOf(el);
-        const short = !!el.closest(ALWAYS) || (block.textContent ?? "").replaceAll(ZWSP, "").length <= SHORT_LIMIT;
-        if (!short) return;
+        const short = !!always || (block.textContent ?? "").replaceAll(ZWSP, "").length <= SHORT_LIMIT;
+        if (!short) {
+          // 長い文：ふつうの折り返しに戻す（前に短かったときの印が残らないように）
+          block.removeAttribute("data-jp");
+          const plain = stripPhraseBreaks(t.data);
+          if (plain !== t.data) t.data = plain;
+          done.set(t, t.data);
+          return;
+        }
         const next = insertPhraseBreaks(t.data, parse);
         if (next !== t.data) t.data = next;
         done.set(t, t.data);
-        if (!block.hasAttribute("data-jp")) block.setAttribute("data-jp", "");
+        // 印は、ALWAYS の要素か（長い段落の中のリンクなどでも、段落全体には付けない）、短い段落そのものに付ける
+        const target = always ?? block;
+        if (!target.hasAttribute("data-jp")) target.setAttribute("data-jp", "");
       };
       /** ある場所より下の、すべてのテキストノードに印を入れる */
       const fixAll = (root: Node) => {
