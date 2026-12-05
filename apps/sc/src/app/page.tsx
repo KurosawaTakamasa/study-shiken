@@ -39,7 +39,7 @@ export default function Home() {
           aria-labelledby="home-articles"
           className="mx-auto w-full max-w-4xl px-4 pb-10"
         >
-          <h2 id="home-articles" className="mb-3 text-lg font-bold text-navy">
+          <h2 id="home-articles" className="section-title mb-3">
             解説記事
           </h2>
           <Card>

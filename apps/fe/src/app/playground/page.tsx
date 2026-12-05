@@ -81,7 +81,7 @@ const SYNTAX_ROWS: { what: string; example: string }[] = [
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className="mb-8">
-      <h2 id={id} className="mb-2 text-lg font-bold text-navy">
+      <h2 id={id} className="section-title mb-2">
         {title}
       </h2>
       {children}

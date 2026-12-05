@@ -39,13 +39,13 @@ export default function RecordPage() {
         {LOCAL_NOTE}
       </p>
       <section aria-labelledby="single-record-title" className="mb-10">
-        <h2 id="single-record-title" className="mb-2 text-lg font-bold text-navy">
+        <h2 id="single-record-title" className="section-title mb-2">
           1問ずつの記録
         </h2>
         <SingleRecordSection catalog={loadSingleCatalog()} />
       </section>
       <section aria-labelledby="set-record-title">
-        <h2 id="set-record-title" className="mb-2 text-lg font-bold text-navy">
+        <h2 id="set-record-title" className="section-title mb-2">
           模擬試験・論点の練習の記録
         </h2>
         <p className="mb-2 text-sm text-sub">これまでに解いた回と得点です（新しい順）。</p>

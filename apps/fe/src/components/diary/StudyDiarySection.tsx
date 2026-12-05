@@ -68,7 +68,7 @@ function DiaryCard({ children }: { children: ReactNode }) {
   return (
     <div id={STUDY_DIARY_ANCHOR} className="scroll-mt-4">
       <Card as="section" aria-labelledby={HEADING_ID} data-testid="study-diary">
-        <h2 id={HEADING_ID} className="mb-3 text-lg font-bold text-navy">
+        <h2 id={HEADING_ID} className="section-title mb-3">
           学習日記
         </h2>
         {children}

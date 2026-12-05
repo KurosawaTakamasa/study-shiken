@@ -3,7 +3,7 @@
   入口のマイページの表示用の文を作る関数（2026-11-29 docs/spec/10-multi-exam.md 9-11）
   ================================================================
   API の操作 getPortalOverview が返す数（PortalOverview）を、画面に出す文に直します。
-  画面の部品（src/components/mypage/ExamOverviewCard.tsx）から分けて「純粋な関数」（同じ値を渡せば、いつも同じ答えを返す関数）
+  画面の部品（src/components/mypage/OverviewView.tsx）から分けて「純粋な関数」（同じ値を渡せば、いつも同じ答えを返す関数）
   にしているのは、単体テスト（mypage-format.test.ts）で、文の作り方を確かめやすくするためです。
 
   ■ 合格の目安までの距離（開発者の決定 2026-11-29）
@@ -14,6 +14,11 @@
     情報処理安全確保支援士（SC。2026-12-05）… 最近の模擬試験の正答率と、このサイトの目安 60% の差。
                本番の科目A-2 は100点満点で60点が基準点なので、AWS の「スケールスコア」の注記ではなく、SC の注記を出します。
     目安を上回っていれば「目安を超えています」、ちょうど同じなら「目安に届いています」。
+
+  ■ 2026-12-05 のマイページの組み直し（開発者の依頼「長くて見にくいので、デザインを再構成して」）で足した関数
+    試験が増えても1画面に複数の試験が見えるよう、試験ごとの大きなカードを「1〜2行の行」の一覧にしました。
+    そのための並べ替え（最近解いた順）・短い日付（「今日」「3日前」）・合格の目安までの進み（バーの長さ）・
+    まだ解いていない試験の一覧を、ここで作ります（画面の部品は src/components/mypage/OverviewView.tsx）。
 */
 
 import type { PortalExamId, PortalExamOverview } from "../../../fe/shared/portal-overview";
@@ -95,4 +100,116 @@ export function examEntry(exam: PortalExamId): ExamEntry | undefined {
  */
 export function examMyPageUrl(entry: ExamEntry): string {
   return `${entry.url}/mypage`;
+}
+
+/*
+  ================================================================
+  ここから下は 2026-12-05 のマイページの組み直しで足した関数
+  ================================================================
+*/
+
+/**
+ * 記録がアカウントに残る試験（API の getPortalOverview が返しうる試験）。
+ * Record<PortalExamId, true> にしているのは、API の型（PortalExamId）に試験が足されたとき、ここに書き忘れると
+ * 型チェック（npm run build）がエラーで知らせてくれるようにするためです（配列だと、書き忘れても気づけない）。
+ * 共通テスト（情報Ⅰ・生物基礎）は登録なしで使うサイトで、記録はその端末の中だけなので、ここには入りません。
+ */
+const RECORDED: Record<PortalExamId, true> = { fe: true, sc: true, clf: true, aif: true, saa: true, aib: true };
+
+/**
+ * その試験の記録がアカウントに残るか（＝入口のマイページに出せる試験か）。
+ *
+ * @param id 試験の ID（exams.ts の id）
+ * @returns 記録が残る試験なら true
+ */
+export function isRecordedExam(id: string): id is PortalExamId {
+  return Object.hasOwn(RECORDED, id);
+}
+
+/**
+ * 試験の状況を「最近解いた順」に並べる。最後に解いた日がない試験は、いちばん後ろ。
+ * 同じ日時どうしは、もとの並び（exams.ts の順）のまま（Array の sort は、同じ順位のものの並びを変えない＝安定）。
+ * 元の配列は変えず、並べた新しい配列を返します（React の画面のデータを、うっかり書き換えないため）。
+ *
+ * @param exams API が返した試験の状況
+ * @returns 最近解いた順に並べた新しい配列
+ */
+export function sortByRecent(exams: PortalExamOverview[]): PortalExamOverview[] {
+  const time = (e: PortalExamOverview) => (e.lastStudiedAt ? new Date(e.lastStudiedAt).getTime() : -Infinity);
+  return [...exams].sort((a, b) => time(b) - time(a));
+}
+
+/**
+ * 日時を、日本の時刻での「年・月・日」の数にする（日の数の差を出すため）。
+ *
+ * @param d 日時
+ * @returns 日本の時刻での、その日の 0 時を UTC の数（ミリ秒）で表したもの
+ */
+function tokyoDay(d: Date): number {
+  // en-CA の形式は「2026-11-29」なので、そのまま年・月・日に分けられる
+  const [y, m, day] = d.toLocaleDateString("en-CA", { timeZone: "Asia/Tokyo" }).split("-").map(Number);
+  return Date.UTC(y, m - 1, day);
+}
+
+/**
+ * 最後に解いた日を、一覧の行に出す短い文にする。
+ *   今日 → 「今日」、1日前 → 「きのう」、6日前まで → 「3日前」、それより前 → 「11月28日」（年が違えば「2025年11月28日」）。
+ * 一覧では、正確な日付より「どのくらい前か」のほうが、続けているかどうかを一目で分かりやすいためです
+ * （正確な日付は、行を開いた中に formatStudyDate で出します）。
+ * 日の区切りは日本の時刻（Asia/Tokyo）で数えます（formatStudyDate と同じ理由）。
+ *
+ * @param iso ISO 形式の日時（なければ null）
+ * @param now 今の日時（テストで決まった日を渡せるよう、引数で受け取る）
+ * @returns 短い日付の文。null なら「まだありません」
+ */
+export function formatRecentDay(iso: string | null, now: Date): string {
+  if (!iso) return "まだありません";
+  const date = new Date(iso);
+  const days = Math.round((tokyoDay(now) - tokyoDay(date)) / 86_400_000);
+  if (days <= 0) return "今日";
+  if (days === 1) return "きのう";
+  if (days <= 6) return `${days}日前`;
+  const sameYear = date.toLocaleDateString("en-CA", { timeZone: "Asia/Tokyo" }).slice(0, 4) === now.toLocaleDateString("en-CA", { timeZone: "Asia/Tokyo" }).slice(0, 4);
+  return date.toLocaleDateString("ja-JP", {
+    timeZone: "Asia/Tokyo",
+    ...(sameYear ? {} : { year: "numeric" }),
+    month: "long",
+    day: "numeric",
+  });
+}
+
+/**
+ * 合格の目安までの進み（バーの長さ。0〜100 の整数）。目安に届いていれば 100。
+ *
+ * @param pass API が返した値（模擬試験をまだ受けていなければ null）
+ * @returns 進みの割合。模擬試験をまだ受けていなければ null
+ */
+export function passProgress(pass: PortalExamOverview["pass"]): number | null {
+  if (!pass) return null;
+  if (pass.target <= 0) return 100; // 目安が 0 以下になることはないはずだが、0 で割らないように
+  return Math.max(0, Math.min(100, Math.round((pass.value / pass.target) * 100)));
+}
+
+/**
+ * まだ解いていない試験（記録が残る試験のうち、公開中で、API の結果に入っていないもの。exams.ts の順）。
+ * マイページの下に「ほかの試験も始めてみる」の小さなリンクとして出します。
+ *
+ * @param studying API が返した、勉強している試験の状況
+ * @param exams 試験の一覧（ふつうは EXAMS。テストでは別の配列を渡せる）
+ * @returns まだ解いていない試験の情報
+ */
+export function notStartedExams(studying: PortalExamOverview[], exams: ExamEntry[] = EXAMS): ExamEntry[] {
+  const started = new Set<string>(studying.map((e) => e.exam));
+  return exams.filter((e) => e.status === "open" && isRecordedExam(e.id) && !started.has(e.id));
+}
+
+/**
+ * 登録なしで使う試験（記録がアカウントに残らないので、マイページに出ない試験。共通テストなど）。
+ * 「どうしてここに出ないのか」を一文で伝えるために使います。
+ *
+ * @param exams 試験の一覧（ふつうは EXAMS）
+ * @returns 公開中で、記録がアカウントに残らない試験の情報
+ */
+export function guestOnlyExams(exams: ExamEntry[] = EXAMS): ExamEntry[] {
+  return exams.filter((e) => e.status === "open" && !isRecordedExam(e.id));
 }

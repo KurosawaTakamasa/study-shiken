@@ -32,6 +32,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
+import { HEADER_MENU_PANEL } from "@study-shiken/ui/header-styles";
 import { InstallAppButton } from "@study-shiken/ui/InstallAppButton";
 
 /** メニューに並べるリンク（Header.tsx の MODE_LINKS と同じ形） */
@@ -116,7 +117,8 @@ export function MobileMenu({
         aria-controls={menuId}
         onClick={() => setOpen(!open)}
         data-testid="mobile-menu-button"
-        className="inline-flex min-h-11 min-w-11 items-center gap-1 rounded-md border border-white/60 px-2.5 text-[15px] font-bold whitespace-nowrap focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
+        // 色と角は共通の決まり（header-styles.ts）に合わせ、横幅だけ詰める（アプリ名が長く、ロゴと1段に並べるため）
+        className="inline-flex min-h-11 min-w-11 items-center gap-1 rounded-lg border border-white/35 bg-white/5 px-2.5 text-[15px] font-bold whitespace-nowrap transition-colors hover:bg-white/10 aria-expanded:bg-white/15 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         {/* 三本線の印（開いているときは ×）。飾りなので読み上げない。ボタンの名前は「メニュー」 */}
         <span aria-hidden="true" className="w-4 text-center text-lg leading-none">
@@ -133,7 +135,7 @@ export function MobileMenu({
         id={menuId}
         aria-label="メニュー"
         hidden={!open}
-        className="absolute inset-x-0 top-full z-40 border-t border-white/20 bg-navy px-4 pb-4 shadow-lg"
+        className={HEADER_MENU_PANEL}
         data-testid="mobile-menu"
       >
         <ul>

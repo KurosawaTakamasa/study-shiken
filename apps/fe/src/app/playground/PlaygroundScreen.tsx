@@ -387,7 +387,7 @@ export function PlaygroundScreen() {
       >
         {/* ---- プログラムを書く ---- */}
         <Card as="section" aria-labelledby={`${id}-editor-heading`}>
-          <h2 id={`${id}-editor-heading`} className="mb-3 text-lg font-bold text-navy">
+          <h2 id={`${id}-editor-heading`} className="section-title mb-3">
             プログラムを書く
           </h2>
 
@@ -457,7 +457,7 @@ export function PlaygroundScreen() {
 
         {/* ---- 設定と実行 ---- */}
         <Card as="section" aria-labelledby={`${id}-run-heading`}>
-          <h2 id={`${id}-run-heading`} className="mb-3 text-lg font-bold text-navy">
+          <h2 id={`${id}-run-heading`} className="section-title mb-3">
             実行する
           </h2>
 
@@ -557,7 +557,7 @@ export function PlaygroundScreen() {
 
         {/* ---- 結果 ---- */}
         <section aria-labelledby={`${id}-result-heading`}>
-          <h2 id={`${id}-result-heading`} className="mb-3 text-lg font-bold text-navy">
+          <h2 id={`${id}-result-heading`} className="section-title mb-3">
             実行の結果
           </h2>
           {/* 実行のたびに中の文が変わるので、読み上げソフトに「終わった」ことが伝わる（枠は、実行の前から置いておく） */}

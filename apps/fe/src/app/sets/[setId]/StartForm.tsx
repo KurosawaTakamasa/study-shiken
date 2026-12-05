@@ -176,7 +176,7 @@ export function StartForm({
       ラベルと重なり、読み上げソフトやテスト（getByLabel("試験時間")）で区別しにくくなるためです。
     */
     <Card as="section" aria-labelledby="start-heading">
-      <h2 id="start-heading" className="mb-4 text-lg font-bold text-navy">
+      <h2 id="start-heading" className="section-title mb-4">
         時間を選んで始める
       </h2>
 

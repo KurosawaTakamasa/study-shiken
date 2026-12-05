@@ -131,7 +131,7 @@ export function SnsAnswerPanel({ questionId, optionCount }: { questionId: string
 
           {/* ほかの問題への案内（どれも無料。2026-11-16 から） */}
           <section aria-labelledby="sns-next-heading">
-            <h2 id="sns-next-heading" className="mb-2 text-lg font-bold text-navy">
+            <h2 id="sns-next-heading" className="section-title mb-2">
               ほかの問題も解いてみませんか
             </h2>
             <p className="mb-4">

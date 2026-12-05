@@ -21,8 +21,11 @@ import Link from "next/link";
 
 import { PWA_THEME_COLOR } from "@study-shiken/ui/pwa";
 import { PullToRefresh } from "@study-shiken/ui/PullToRefresh";
+import { HEADER_BRAND_LINK, HEADER_INNER, HEADER_NAV_LINK } from "@study-shiken/ui/header-styles";
 import { JpPhrase } from "@study-shiken/ui/JpPhrase";
+import { Logo } from "@study-shiken/ui/Logo";
 import { ServiceWorkerRegister } from "@study-shiken/ui/ServiceWorkerRegister";
+import { SiteFooter } from "@study-shiken/ui/SiteFooter";
 
 import { HeaderAuth } from "@/components/HeaderAuth";
 import { MobileMenu } from "@/components/MobileMenu";
@@ -101,18 +104,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           relative ＝ メニュー（absolute）を、ヘッダーのすぐ下に重ねる基準にするため。
           pt-[env(safe-area-inset-top)] ＝ iPhone の画面の上の切り欠き（時計の帯）の高さだけ空ける（PWA でホーム画面から開いたときのため。
           切り欠きのない画面や PC では 0 なので、見た目は変わらない）。
+          site-header ＝ 紺から少し深い紺へ変わる帯（packages/ui/src/brand.css）。中の部品の見た目は packages/ui/src/header-styles.ts で、
+          すべてのサイトとそろえている（2026-12-05 docs/design/brand.md）。
         */}
-        <header className="relative bg-navy pt-[env(safe-area-inset-top)] text-white">
+        <header className="site-header relative pt-[env(safe-area-inset-top)]">
           {/* flex-wrap ＝ 入りきらないときは折り返す（スマホ幅で横にはみ出さないように） */}
-          <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-x-5 gap-y-1 px-4 py-2 max-sm:flex-nowrap max-sm:gap-x-3">
-            <Link href="/" className="flex min-w-0 flex-col py-1 leading-tight focus-visible:outline-3 focus-visible:outline-white">
-              <span className="text-xs">{SITE_NAME}</span>
-              {/* スマホ幅では少し小さく（15px）して、右の「メニュー」ボタンと並んでも、名前が言葉の途中で折れないようにする（2026-11-30） */}
-              <span className="font-bold max-sm:text-[15px]">{APP_NAME}</span>
+          <div className={`${HEADER_INNER} max-w-5xl max-sm:flex-nowrap max-sm:gap-x-3`}>
+            {/*
+              ロゴ（シンボル＋「スタディしけん」＋試験の名前。packages/ui/src/Logo.tsx）。トップへのリンク。
+              スマホ幅では名前を少し小さく（15px）して、右の「メニュー」ボタンと並んでも、名前が言葉の途中で折れないようにする（2026-11-30）
+            */}
+            <Link href="/" className={HEADER_BRAND_LINK}>
+              <Logo tone="onDark" siteName={SITE_NAME} examName={APP_NAME} />
             </Link>
-            <nav aria-label="出題モード" className="flex gap-4 text-[15px] font-bold max-sm:hidden">
+            <nav aria-label="出題モード" className="flex gap-1 text-[15px] font-bold max-sm:hidden">
               {NAV.map((n) => (
-                <Link key={n.href} href={n.href} className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-3 focus-visible:outline-white">
+                <Link key={n.href} href={n.href} className={HEADER_NAV_LINK}>
                   {n.label}
                 </Link>
               ))}
@@ -126,31 +133,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </header>
         {children}
-        <footer className="mt-auto border-t border-line bg-white">
-          <div className="mx-auto w-full max-w-5xl px-4 py-6 text-xs text-sub">
-            {/* 入口のサイトへ（試験を選ぶページ。2026-11-29）。ほかの試験の対策サイトも見られるように、いちばん上に目立たせて置く */}
-            <p className="mb-3">
-              <a
-                href={PORTAL_ORIGIN}
-                className="inline-flex min-h-11 items-center text-sm font-bold text-navy underline underline-offset-4 hover:no-underline"
-                data-testid="portal-link"
-              >
-                {SITE_NAME}のトップ（ほかの試験を選ぶ）
-              </a>
-            </p>
-            <p>{DISCLAIMER}</p>
-            {/* 規約とポリシーは、すべてのサイトで共通の文書（入口のサイトに置いている。src/lib/brand.ts） */}
-            <p className="mt-2 flex flex-wrap gap-x-4">
-              <a href={TERMS_URL} className="underline underline-offset-4 hover:no-underline">
-                利用規約
-              </a>
-              <a href={PRIVACY_URL} className="underline underline-offset-4 hover:no-underline">
-                プライバシーポリシー
-              </a>
-            </p>
-            <p className="mt-2">© 2026 {SITE_NAME}</p>
-          </div>
-        </footer>
+        {/* フッター（packages/ui/src/SiteFooter.tsx。すべてのサイトで同じ形）。規約とポリシーは、入口のサイトにある共通の文書（src/lib/brand.ts） */}
+        <SiteFooter
+          siteName={SITE_NAME}
+          examName={APP_NAME}
+          portalHref={PORTAL_ORIGIN}
+          links={[
+            { href: TERMS_URL, label: "利用規約", external: true },
+            { href: PRIVACY_URL, label: "プライバシーポリシー", external: true },
+          ]}
+          disclaimer={DISCLAIMER}
+        />
       </body>
     </html>
   );

@@ -200,7 +200,7 @@ export function SingleView({
   if (phase === "setup") {
     return (
       <Card as="section" aria-labelledby="single-setup-title" className="max-w-3xl" data-testid="single-setup">
-        <h2 id="single-setup-title" className="mb-4 text-lg font-bold text-navy">
+        <h2 id="single-setup-title" className="section-title mb-4">
           条件を選んでください
         </h2>
         {/* form にして onSubmit で始めると、Enter キーでも始められる。preventDefault ＝ ページの読み直し（フォームの送信）を止める */}
@@ -284,7 +284,7 @@ export function SingleView({
     return (
       <div className="max-w-3xl space-y-4" data-testid="single-summary">
         <Card as="section" aria-labelledby="single-summary-title">
-          <h2 id="single-summary-title" className="mb-1 text-lg font-bold text-navy">
+          <h2 id="single-summary-title" className="section-title mb-1">
             この回の結果
           </h2>
           <p className="mb-4 text-sm text-sub">
@@ -459,7 +459,7 @@ export function SingleView({
           {/* grid-cols-1 ＝ 1列の幅を画面の幅までにする（プログラムのような横に長い中身で、列が広がってはみ出さないように） */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
             <Card as="section" aria-labelledby="single-q" data-testid="question" data-qid={q.id}>
-              <h2 id="single-q" className="mb-1 text-lg font-bold text-navy">
+              <h2 id="single-q" className="section-title mb-1">
                 {q.title}
                 <span className="ml-2 text-sm font-normal text-sub">（{q.kind === "daimon" ? "大問" : "小問"}・配点 {q.points}）</span>
               </h2>
@@ -502,7 +502,7 @@ export function SingleView({
 
           {graded && (
             <Card as="section" aria-labelledby="single-expl-title" data-testid="single-explanation">
-              <h2 id="single-expl-title" className="mb-3 text-lg font-bold text-navy">
+              <h2 id="single-expl-title" className="section-title mb-3">
                 答え合わせと解説
               </h2>
               <div className="space-y-4 text-sm">

@@ -334,7 +334,7 @@ export function ExamRunner({
         )}
 
         <Card as="section" aria-labelledby="q-title" data-testid="question">
-          <h2 id="q-title" className="mb-1 text-lg font-bold text-navy">
+          <h2 id="q-title" className="section-title mb-1">
             {labels[index]?.label}
           </h2>
           <p className="mb-3 text-xs text-sub">

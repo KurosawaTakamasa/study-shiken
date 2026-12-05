@@ -15,6 +15,8 @@
 
 import { ImageResponse } from "next/og";
 
+import { LogoMark } from "@study-shiken/ui/Logo";
+
 import { APP_NAME, SITE_NAME } from "@/lib/brand";
 import { covers, fontCodePoints } from "@/lib/font-coverage";
 import { loadOgFonts } from "@/lib/og-fonts";
@@ -77,7 +79,11 @@ export async function renderWordOgImage({ name, sub, note }: { name: string; sub
             fontWeight: 700,
           }}
         >
-          <span>{SITE_NAME}</span>
+          {/* ロゴのシンボル（packages/ui/src/Logo.tsx。2026-12-05 docs/design/brand.md） */}
+          <span style={{ display: "flex", alignItems: "center" }}>
+            <LogoMark size={52} tone="onDark" style={{ marginRight: 18 }} />
+            {SITE_NAME}
+          </span>
           <span style={{ fontSize: 30 }}>{APP_NAME}</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "center", padding: "0 72px" }}>

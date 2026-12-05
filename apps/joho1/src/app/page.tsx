@@ -161,7 +161,9 @@ export default function Home() {
   ];
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10">
+      {/* トップのいちばん上の枠（ヒーロー）。白からごく薄い紺へ変わる枠に、大きめの見出し（packages/ui/src/Card.tsx の PageHeader。2026-12-05 docs/design/brand.md） */}
       <PageHeader
+        variant="hero"
         title={APP_NAME}
         description="大学入学共通テスト「情報Ⅰ」の対策を、本番と同じ60分・100点の模擬試験と、論点ごとの短い練習でできます。"
       >
@@ -192,7 +194,7 @@ export default function Home() {
       </Card>
 
       <section aria-labelledby="home-exam" className="mb-10">
-        <h2 id="home-exam" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-exam" className="section-title mb-3">
           2027年（令和9年度）の試験の概要
         </h2>
         <Card>
@@ -218,7 +220,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="home-form" className="mb-10">
-        <h2 id="home-form" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-form" className="section-title mb-3">
           これまでの試験の形と、このサイトの模擬試験
         </h2>
         <Card>
@@ -256,7 +258,7 @@ export default function Home() {
         用語・論点・記事への入口（内部リンク。検索から来た人が、ほかのページにも進めるように。2026-11-29 の SEO の対策）
       */}
       <section aria-labelledby="home-words" className="mb-10">
-        <h2 id="home-words" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-words" className="section-title mb-3">
           用語を覚える
         </h2>
         <Card>
@@ -276,7 +278,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="home-topics" className="mb-10">
-        <h2 id="home-topics" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-topics" className="section-title mb-3">
           よく出る論点
         </h2>
         <Card>
@@ -301,7 +303,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="home-articles" className="mb-10">
-        <h2 id="home-articles" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-articles" className="section-title mb-3">
           解説記事
         </h2>
         <Card>
@@ -318,7 +320,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="home-faq" className="mb-10">
-        <h2 id="home-faq" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-faq" className="section-title mb-3">
           よくある質問
         </h2>
         <div className="space-y-3">

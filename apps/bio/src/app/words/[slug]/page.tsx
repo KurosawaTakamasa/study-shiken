@@ -167,7 +167,7 @@ function TermBody({ slug }: { slug: string }) {
 
         {t.examples.length > 0 && (
           <section aria-labelledby="examples">
-            <h2 id="examples" className="mb-2 text-lg font-bold text-navy">
+            <h2 id="examples" className="section-title mb-2">
               例
             </h2>
             <ul className="list-disc space-y-1 pl-6">
@@ -180,7 +180,7 @@ function TermBody({ slug }: { slug: string }) {
 
         {t.confusables.length > 0 && (
           <section aria-labelledby="confusables">
-            <h2 id="confusables" className="mb-2 text-lg font-bold text-navy">
+            <h2 id="confusables" className="section-title mb-2">
               まちがえやすい用語
             </h2>
             <ul className="space-y-2">
@@ -206,14 +206,14 @@ function TermBody({ slug }: { slug: string }) {
         )}
 
         <section aria-labelledby="related">
-          <h2 id="related" className="mb-2 text-lg font-bold text-navy">
+          <h2 id="related" className="section-title mb-2">
             関係する用語
           </h2>
           <TermChips terms={relatedTerms(t)} label="関係する用語" />
         </section>
 
         <section aria-labelledby="lecture" className="text-sm">
-          <h2 id="lecture" className="mb-1 text-lg font-bold text-navy">
+          <h2 id="lecture" className="section-title mb-1">
             授業のどこで学ぶか
           </h2>
           <p>
@@ -229,7 +229,7 @@ function TermBody({ slug }: { slug: string }) {
         <StudyLinks field={t.field} />
 
         <section aria-labelledby="faq">
-          <h2 id="faq" className="mb-2 text-lg font-bold text-navy">
+          <h2 id="faq" className="section-title mb-2">
             よくある質問
           </h2>
           <div className="space-y-3">

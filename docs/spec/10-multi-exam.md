@@ -364,7 +364,7 @@ study-shiken.com            ← 入口（apps/portal）。試験を選ぶ・お�
 
 - 対象：3つのアプリ（portal・fe・aif）すべて。同じ決まり・同じ部品で作る。プッシュ通知は作らない。
 - manifest：各アプリの `src/app/manifest.ts`（/manifest.webmanifest）。中身は `packages/ui/src/pwa.ts` の `buildPwaManifest` で共通に作り、名前と説明だけアプリごと（短い名前は brand.ts の `SHORT_NAME`：「科目B模試」「AWS AI 模試」、入口は「スタディしけん」）。`display: standalone`、`start_url`・`scope` は `/`、色は紺（#1f3a68）と背景（#eef1f5）。
-- アイコン：`public/pwa-icon-192.png`・`pwa-icon-512.png`・`pwa-icon-maskable-512.png`。もとの絵（`apps/fe/src/assets/logo/logo.svg`）から `apps/fe/scripts/make-pwa-icons.mjs` で3つのアプリにまとめて作る。iPhone は `apple-icon.png` と `metadata.appleWebApp`、上の帯の色は `viewport.themeColor`。
+- アイコン：`public/pwa-icon-192.png`・`pwa-icon-512.png`・`pwa-icon-maskable-512.png`。ロゴのシンボルマーク（`packages/ui/src/logo-shape.ts`）から `apps/fe/scripts/make-icons.mjs` ですべてのアプリにまとめて作る（2026-12-05。`docs/design/brand.md`）。iPhone は `apple-icon.png` と `metadata.appleWebApp`、上の帯の色は `viewport.themeColor`。
 - Service Worker（`public/sw.js`。3つのアプリで同じファイル。同じかどうかは portal の単体テストで確かめる）。登録は `packages/ui/src/ServiceWorkerRegister.tsx`（本番のビルドのときだけ。開発サーバーでは登録せず、残っている登録を消す）。
   - **キャッシュするもの**：オフラインの案内（`/offline`）とその CSS・JavaScript、`/_next/static/`（名前にハッシュがあり中身が変わらないので、キャッシュ優先）、public の画像・フォント（キャッシュを返しつつ裏で取り直す）。
   - **キャッシュしないもの**：HTML のページ（ログイン状態・利用者ごとの記録・解説を見てよいかが入るので、古い画面や別の人の画面を出さないため。ネットワーク優先で、つながらないときだけ `/offline` を返す）、RSC（ページの中の移動のデータ。同じ理由）、他のドメイン（AppSync・Cognito・Lambda。正解・解説は採点のあとに見てよい人にだけ返す決まりのため）、GET 以外（POST・サーバーアクション）。

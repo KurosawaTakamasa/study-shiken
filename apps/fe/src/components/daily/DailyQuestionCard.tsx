@@ -61,7 +61,7 @@ export function DailyQuestionCard() {
 
   return (
     <Card as="section" aria-labelledby="daily-card-heading" data-testid="daily-card">
-      <h2 id="daily-card-heading" className="mb-1 text-lg font-bold text-navy">
+      <h2 id="daily-card-heading" className="section-title mb-1">
         今日のおすすめ問題
       </h2>
 

@@ -196,7 +196,7 @@ export function ArticlePage({
 
           {/* 出典。制度や数字の根拠を、読んだ人が自分で確かめられるようにする */}
           <section aria-labelledby="article-sources">
-            <h2 id="article-sources" className="mb-2 text-lg font-bold text-navy">
+            <h2 id="article-sources" className="section-title mb-2">
               出典
             </h2>
             <p className="mb-2 text-sm text-sub">
@@ -218,7 +218,7 @@ export function ArticlePage({
       */}
       {related.length > 0 && (
         <section aria-labelledby="article-related" className="mt-8">
-          <h2 id="article-related" className="mb-2 text-lg font-bold text-navy">
+          <h2 id="article-related" className="section-title mb-2">
             関連する記事
           </h2>
           <ul className="list-disc space-y-1 pl-6">
@@ -236,7 +236,7 @@ export function ArticlePage({
       {/* ほかの記事への案内（関連する記事に入らなかった残り。ARTICLES の順） */}
       {others.length > 0 && (
         <section aria-labelledby="article-others" className="mt-8">
-          <h2 id="article-others" className="mb-2 text-lg font-bold text-navy">
+          <h2 id="article-others" className="section-title mb-2">
             ほかの記事
           </h2>
           <ul className="list-disc space-y-1 pl-6">

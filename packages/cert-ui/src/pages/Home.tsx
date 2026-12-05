@@ -206,13 +206,15 @@ export function HomePage({ site, sets, faq }: { site: CertSite; sets: readonly C
 
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10">
+      {/* トップのいちばん上の枠（ヒーロー）。白からごく薄い紺へ変わる枠に、大きめの見出し（packages/ui/src/Card.tsx の PageHeader。2026-12-05 docs/design/brand.md） */}
       <PageHeader
+        variant="hero"
         title={site.appName}
         description={`${site.examLabel}（${spec.code}）の対策を、${mockBasisWord(site)}と同じ問題数・時間の模擬試験と、分野別の練習でできます。`}
       >
         <ul aria-label="このサイトの特長" className="mb-4 flex flex-wrap gap-2" data-testid="home-highlights">
           {highlights.map((h) => (
-            <li key={h} className="rounded-full border border-navy/30 bg-paper px-3 py-1 text-sm font-bold text-navy">
+            <li key={h} className="chip">
               {h}
             </li>
           ))}
@@ -232,14 +234,14 @@ export function HomePage({ site, sets, faq }: { site: CertSite; sets: readonly C
       </PageHeader>
 
       <section aria-labelledby="home-modes" className="mb-10">
-        <h2 id="home-modes" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-modes" className="section-title mb-3">
           出題モード
         </h2>
         <Tabs items={modeTabs(site, sets)} label="出題の入口" />
       </section>
 
       <section aria-labelledby="home-exam" className="mb-10">
-        <h2 id="home-exam" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-exam" className="section-title mb-3">
           {site.examFormat?.heading ?? "試験のかたち（AWS の試験ガイドより）"}
         </h2>
         {/* サイトの設定に差しかえの中身があればそれを出す（SC は IPA の試験の説明。site.ts の examFormat）。なければ AWS の説明 */}
@@ -279,7 +281,7 @@ export function HomePage({ site, sets, faq }: { site: CertSite; sets: readonly C
       </section>
 
       <section aria-labelledby="home-domains" className="mb-10">
-        <h2 id="home-domains" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-domains" className="section-title mb-3">
           {site.domainWeights?.heading ?? `${spec.domains.length}つの分野と配点`}
         </h2>
         <Card>
@@ -313,7 +315,7 @@ export function HomePage({ site, sets, faq }: { site: CertSite; sets: readonly C
       </section>
 
       <section aria-labelledby="home-faq" className="mb-10">
-        <h2 id="home-faq" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-faq" className="section-title mb-3">
           よくある質問
         </h2>
         <div className="space-y-3">

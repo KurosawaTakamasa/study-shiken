@@ -49,7 +49,7 @@ export default function PracticePage() {
           const topicIds = [...new Set(inArea.map((s) => s.topic as string))];
           return (
             <section key={a.id} aria-labelledby={`area-${a.id}`}>
-              <h2 id={`area-${a.id}`} className="mb-3 text-lg font-bold text-navy">
+              <h2 id={`area-${a.id}`} className="section-title mb-3">
                 ({a.id}) {a.name}
               </h2>
               {topicIds.length === 0 ? (

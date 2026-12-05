@@ -84,7 +84,9 @@ export default function Home() {
         検索エンジンは h1 を「このページが何のページか」の手がかりにするので、アプリの名前だけでなく
         「共通テスト 生物基礎」「無料の模擬試験・問題」の言葉を入れる。見た目を短く保つため、試験名の行だけ小さくする。
       */}
+      {/* トップのいちばん上の枠（ヒーロー）。白からごく薄い紺へ変わる枠に、大きめの見出し（packages/ui/src/Card.tsx の PageHeader。2026-12-05 docs/design/brand.md） */}
       <PageHeader
+        variant="hero"
         title={
           <>
             <span className="block text-sm font-normal text-sub">共通テスト「生物基礎」の無料の模擬試験・問題集</span>
@@ -113,7 +115,7 @@ export default function Home() {
 
       {/* 出題の入口（タブ）。ファイルの先頭の説明を参照 */}
       <section aria-labelledby="home-start" className="mb-10" data-testid="home-entry">
-        <h2 id="home-start" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-start" className="section-title mb-3">
           問題を解く
         </h2>
         <Card>
@@ -178,7 +180,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="home-exam" className="mb-10">
-        <h2 id="home-exam" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-exam" className="section-title mb-3">
           共通テスト「生物基礎」のしくみ
         </h2>
         <Card>
@@ -203,7 +205,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="home-mock" className="mb-10">
-        <h2 id="home-mock" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-mock" className="section-title mb-3">
           このサイトの模擬試験
         </h2>
         <Card>
@@ -226,7 +228,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="home-sets" className="mb-10">
-        <h2 id="home-sets" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-sets" className="section-title mb-3">
           回の一覧
         </h2>
         <SetList sets={sets} testId="home-sets" />
@@ -236,7 +238,7 @@ export default function Home() {
         用語と記事への入口（2026-11-29）。章ごとの用語の一覧へのリンクは、検索エンジンが用語のページをたどれるようにするためでもある（内部リンク）。
       */}
       <section aria-labelledby="home-words" className="mb-10">
-        <h2 id="home-words" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-words" className="section-title mb-3">
           用語を覚える（{TERMS.length}語）
         </h2>
         <Card>
@@ -260,7 +262,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="home-articles" className="mb-10">
-        <h2 id="home-articles" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-articles" className="section-title mb-3">
           解説記事
         </h2>
         <Card>
@@ -277,7 +279,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="home-faq" className="mb-10">
-        <h2 id="home-faq" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-faq" className="section-title mb-3">
           よくある質問
         </h2>
         <div className="space-y-3">

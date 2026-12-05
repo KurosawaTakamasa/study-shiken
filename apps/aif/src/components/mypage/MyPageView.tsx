@@ -140,7 +140,7 @@ export function MyPageView({ sets }: { sets: SetRef[] }) {
   return (
     <div className="space-y-6" data-testid="mypage">
       <Card as="section" aria-labelledby="summary-title">
-        <h2 id="summary-title" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="summary-title" className="section-title mb-3">
           概要
         </h2>
         <dl className="grid grid-cols-2 gap-4">
@@ -159,7 +159,7 @@ export function MyPageView({ sets }: { sets: SetRef[] }) {
       </Card>
 
       <Card as="section" aria-labelledby="next-title">
-        <h2 id="next-title" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="next-title" className="section-title mb-3">
           次にやること
         </h2>
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
@@ -184,7 +184,7 @@ export function MyPageView({ sets }: { sets: SetRef[] }) {
       <SingleRecordSection single={stats.single} />
 
       <Card as="section" aria-labelledby="domain-title">
-        <h2 id="domain-title" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="domain-title" className="section-title mb-3">
           分野別の正答率
         </h2>
         {stats.byDomain.length === 0 ? (
@@ -216,7 +216,7 @@ export function MyPageView({ sets }: { sets: SetRef[] }) {
       </Card>
 
       <Card as="section" aria-labelledby="history-title">
-        <h2 id="history-title" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="history-title" className="section-title mb-3">
           受験の履歴
         </h2>
         {stats.history.length === 0 ? (

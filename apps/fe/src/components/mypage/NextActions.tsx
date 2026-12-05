@@ -86,7 +86,7 @@ export function NextActions({ stats, mockSets }: { stats: MyStats; mockSets: { i
 
   return (
     <Card as="section" aria-labelledby="mypage-next" data-testid="mypage-next">
-      <h2 id="mypage-next" className="mb-3 text-lg font-bold text-navy">
+      <h2 id="mypage-next" className="section-title mb-3">
         次にやること
       </h2>
       {/* スマホ幅では縦に並べて幅いっぱいに（押しやすいように）、広い画面では横に並べる */}

@@ -176,7 +176,7 @@ function ExamCard({ exam, category }: { exam: ExamEntry; category: ExamCategory 
 function GoalNav({ groups }: { groups: { category: ExamCategory; exams: ExamEntry[] }[] }) {
   return (
     <nav aria-labelledby="home-goal" className="mb-10">
-      <h2 id="home-goal" className="mb-3 text-lg font-bold text-navy">
+      <h2 id="home-goal" className="section-title mb-3">
         目的から選ぶ
       </h2>
       <ul className="grid gap-3 sm:grid-cols-2">
@@ -372,7 +372,8 @@ export default function Home() {
       <JsonLd data={ORGANIZATION_JSON_LD} />
       <JsonLd data={EXAM_LIST_JSON_LD} />
       <JsonLd data={faqJsonLd(FAQ)} />
-      <PageHeader title={SITE_NAME} description={TAGLINE} />
+      {/* トップのいちばん上の枠（ヒーロー）。白からごく薄い紺へ変わる枠に、大きめの見出し（packages/ui/src/Card.tsx の PageHeader。2026-12-05 docs/design/brand.md） */}
+      <PageHeader variant="hero" title={SITE_NAME} description={TAGLINE} />
 
       <GoalNav groups={groups} />
 
@@ -382,7 +383,7 @@ export default function Home() {
 
       {COMPARES.length > 0 && (
         <section aria-labelledby="home-compare" className="mb-10">
-          <h2 id="home-compare" className="mb-3 text-lg font-bold text-navy">
+          <h2 id="home-compare" className="section-title mb-3">
             試験を比べる
           </h2>
           <div className="space-y-3">
@@ -396,7 +397,7 @@ export default function Home() {
       )}
 
       <section aria-labelledby="home-features" className="mb-10">
-        <h2 id="home-features" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-features" className="section-title mb-3">
           {SITE_NAME}の特長
         </h2>
         <ul className="grid gap-3 sm:grid-cols-2">
@@ -413,7 +414,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="home-faq" className="mb-10">
-        <h2 id="home-faq" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-faq" className="section-title mb-3">
           よくある質問
         </h2>
         {/* 質問だけを並べ、押すと答えが開く。答えも HTML に入っているので、構造化データ（FAQPage）と中身はそろっている */}
@@ -427,7 +428,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="home-news">
-        <h2 id="home-news" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-news" className="section-title mb-3">
           お知らせ
         </h2>
         <Card>

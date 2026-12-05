@@ -21,6 +21,8 @@
 
 import { ImageResponse } from "next/og";
 
+import { LogoMark } from "@study-shiken/ui/Logo";
+
 import { SITE_NAME } from "@/lib/brand";
 import { glyphChecker, missingGlyphs } from "@/lib/font-glyphs";
 import { loadOgFonts, ogFontOptions } from "@/lib/og-fonts";
@@ -88,6 +90,8 @@ export async function renderLabelOgImage({
     (
       <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", background: COLOR.bg, fontFamily: "Noto Sans JP", color: COLOR.ink }}>
         <div style={{ display: "flex", alignItems: "center", height: 96, padding: "0 64px", background: COLOR.navy, color: COLOR.paper, fontSize: 40, fontWeight: 700, letterSpacing: 2 }}>
+          {/* ロゴのシンボル（packages/ui/src/Logo.tsx。2026-12-05 docs/design/brand.md） */}
+          <LogoMark size={56} tone="onDark" style={{ marginRight: 20 }} />
           {SITE_NAME}
         </div>
         <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "center", padding: "0 64px" }}>

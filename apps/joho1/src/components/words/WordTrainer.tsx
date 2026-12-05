@@ -198,7 +198,7 @@ export function WordTrainer({ words, mode }: { words: StudyWord[]; mode: "cards"
     return (
       <div className="space-y-5" data-testid="trainer-setup">
         <Card>
-          <h2 className="text-lg font-bold text-navy">範囲を選ぶ</h2>
+          <h2 className="section-title">範囲を選ぶ</h2>
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="範囲">
             {[{ kind: "all" } as Scope, ...AREAS.map((a) => ({ kind: "area", area: a.id }) as Scope)].map((s) => {
               const on = JSON.stringify(s) === JSON.stringify(scope);
@@ -231,7 +231,7 @@ export function WordTrainer({ words, mode }: { words: StudyWord[]; mode: "cards"
 
         {mode === "quiz" && (
           <Card>
-            <h2 className="text-lg font-bold text-navy">4択の形</h2>
+            <h2 className="section-title">4択の形</h2>
             <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="4択の形">
               {(
                 [
@@ -274,7 +274,7 @@ export function WordTrainer({ words, mode }: { words: StudyWord[]; mode: "cards"
   if (session.queue.length === 0) {
     return (
       <Card data-testid="trainer-done">
-        <h2 className="text-lg font-bold text-navy">おつかれさまでした</h2>
+        <h2 className="section-title">おつかれさまでした</h2>
         <p className="mt-2">
           {session.done}回答えました。覚えた <span className="font-bold tabular-nums">{session.know}</span>、まだ{" "}
           <span className="font-bold tabular-nums">{session.again}</span>。

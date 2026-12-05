@@ -116,7 +116,7 @@ async function DeliveredList() {
         if (inCategory.length === 0) return null;
         return (
           <section key={category} aria-labelledby={`q-${category}`}>
-            <h2 id={`q-${category}`} className="mb-3 text-lg font-bold text-navy">
+            <h2 id={`q-${category}`} className="section-title mb-3">
               {CATEGORY_LABELS[category]}
             </h2>
             <div className="space-y-4">

@@ -219,7 +219,7 @@ export function SingleView() {
   if (phase === "setup") {
     return (
       <Card as="section" aria-labelledby="single-setup-title" data-testid="single-setup">
-        <h2 id="single-setup-title" className="mb-4 text-lg font-bold text-navy">
+        <h2 id="single-setup-title" className="section-title mb-4">
           条件を選んでください
         </h2>
         {/*
@@ -314,7 +314,7 @@ export function SingleView() {
     return (
       <div className="space-y-4" data-testid="single-summary">
         <Card as="section" aria-labelledby="single-summary-title">
-          <h2 id="single-summary-title" className="mb-1 text-lg font-bold text-navy">
+          <h2 id="single-summary-title" className="section-title mb-1">
             この回の結果
           </h2>
           <p className="mb-4 text-sm text-sub">

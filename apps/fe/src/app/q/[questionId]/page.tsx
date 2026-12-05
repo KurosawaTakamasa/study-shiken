@@ -254,7 +254,7 @@ async function PastExplanation({ questionId }: { questionId: string }) {
 
   return (
     <Card as="section" aria-labelledby="sns-past-heading" className="mt-6" data-testid="sns-past-explanation">
-      <h2 id="sns-past-heading" className="mb-2 text-lg font-bold text-navy">
+      <h2 id="sns-past-heading" className="section-title mb-2">
         正解と解説
       </h2>
       <p className="mb-3 text-sm text-sub">
@@ -306,7 +306,7 @@ async function RelatedQuestions({ body }: { body: QuestionBody }) {
   return (
     <Card className="mt-6" data-testid="sns-related">
       <nav aria-labelledby="sns-related-heading">
-        <h2 id="sns-related-heading" className="mb-2 text-lg font-bold text-navy">
+        <h2 id="sns-related-heading" className="section-title mb-2">
           ほかの問題も解く
         </h2>
         {(prev || next) && (

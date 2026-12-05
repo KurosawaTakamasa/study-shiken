@@ -230,7 +230,7 @@ export function SingleView({ catalog }: { catalog: CatalogItem<FieldId>[] }) {
   if (phase === "setup") {
     return (
       <Card as="section" aria-labelledby="single-setup-title" data-testid="single-setup">
-        <h2 id="single-setup-title" className="mb-4 text-lg font-bold text-navy">
+        <h2 id="single-setup-title" className="section-title mb-4">
           条件を選んでください
         </h2>
         {/* form にして onSubmit で始めると、Enter キーでも始められる。preventDefault ＝ ページの読み直し（フォームの送信）を止める */}
@@ -315,7 +315,7 @@ export function SingleView({ catalog }: { catalog: CatalogItem<FieldId>[] }) {
     return (
       <div className="space-y-4" data-testid="single-summary">
         <Card as="section" aria-labelledby="single-summary-title">
-          <h2 id="single-summary-title" className="mb-1 text-lg font-bold text-navy">
+          <h2 id="single-summary-title" className="section-title mb-1">
             この回の結果
           </h2>
           <p className="mb-4 text-sm text-sub">
@@ -503,7 +503,7 @@ export function SingleView({ catalog }: { catalog: CatalogItem<FieldId>[] }) {
 
       {q && (
         <Card as="section" aria-labelledby="single-q" data-testid="question" data-qid={q.id}>
-          <h2 id="single-q" className="mb-1 text-lg font-bold text-navy">
+          <h2 id="single-q" className="section-title mb-1">
             {q.topic}
           </h2>
           <p className="mb-3 text-xs text-sub">

@@ -31,13 +31,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
+import { HEADER_MENU_BUTTON, HEADER_MENU_PANEL } from "@study-shiken/ui/header-styles";
 import { InstallAppButton } from "@study-shiken/ui/InstallAppButton";
 
 import { signOutUser, useAuthStatus } from "../lib/use-auth-status";
 
 /** メニューの1行の見た目（指で押しやすい高さ 48px。行全体が押せる） */
 const ITEM =
-  "flex min-h-12 w-full items-center border-b border-white/15 px-1 text-base font-bold hover:underline focus-visible:outline-3 focus-visible:outline-white";
+  "flex min-h-12 w-full items-center border-b border-white/10 px-1 text-base font-bold hover:underline focus-visible:outline-3 focus-visible:outline-white";
 
 /**
  * スマホのメニュー。
@@ -80,7 +81,8 @@ export function MobileMenu({ nav }: { nav: { href: string; label: string }[] }) 
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen(!open)}
-        className="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-md border border-white/50 px-3 text-[15px] font-bold whitespace-nowrap focus-visible:outline-3 focus-visible:outline-white"
+        // 見た目はすべてのサイトで共通（packages/ui/src/header-styles.ts。2026-12-05）
+        className={HEADER_MENU_BUTTON}
       >
         {/* 三本線の印（飾りなので読み上げない）。ボタンの名前は「メニュー」 */}
         <span aria-hidden="true" className="text-lg leading-none">
@@ -96,7 +98,7 @@ export function MobileMenu({ nav }: { nav: { href: string; label: string }[] }) 
         id={menuId}
         aria-label="メニュー"
         hidden={!open}
-        className="absolute inset-x-0 top-full z-40 border-t border-white/20 bg-navy px-4 pb-4 shadow-lg"
+        className={HEADER_MENU_PANEL}
         data-testid="mobile-menu"
       >
         <ul>

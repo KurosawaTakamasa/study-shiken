@@ -497,7 +497,7 @@ export function AuthScreen({ termsHref, privacyHref, onDone, initialTab = "signI
     return (
       <form onSubmit={onConfirm} noValidate>
         <fieldset disabled={busy} className="space-y-4">
-          <h2 className="text-lg font-bold text-navy">メールアドレスの確認</h2>
+          <h2 className="section-title">メールアドレスの確認</h2>
           <Field
             label="確認コード"
             autoComplete="one-time-code"
@@ -527,7 +527,7 @@ export function AuthScreen({ termsHref, privacyHref, onDone, initialTab = "signI
     return (
       <form onSubmit={onForgot} noValidate>
         <fieldset disabled={busy} className="space-y-4">
-          <h2 className="text-lg font-bold text-navy">パスワードの再設定</h2>
+          <h2 className="section-title">パスワードの再設定</h2>
           <Field
             label="メールアドレス"
             type="email"
@@ -553,7 +553,7 @@ export function AuthScreen({ termsHref, privacyHref, onDone, initialTab = "signI
     return (
       <form onSubmit={onReset} noValidate>
         <fieldset disabled={busy} className="space-y-4">
-          <h2 className="text-lg font-bold text-navy">新しいパスワードを決める</h2>
+          <h2 className="section-title">新しいパスワードを決める</h2>
           <Field
             label="確認コード"
             autoComplete="one-time-code"

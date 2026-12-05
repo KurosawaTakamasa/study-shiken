@@ -192,7 +192,7 @@ export function WordStudy({ mode, terms, chapters }: { mode: StudyMode; terms: S
     <div className="mx-auto w-full max-w-xl" data-testid="word-study">
       {phase === "setup" && (
         <section aria-labelledby="study-setup" className="space-y-5 rounded-md border border-line bg-paper p-4 sm:p-6">
-          <h2 id="study-setup" className="text-lg font-bold text-navy">
+          <h2 id="study-setup" className="section-title">
             覚える章を選ぶ
           </h2>
           {/* 章を選ぶボタン（今選んでいる章には aria-pressed ＝ 「押されている」印を付ける） */}
@@ -368,7 +368,7 @@ export function WordStudy({ mode, terms, chapters }: { mode: StudyMode; terms: S
 
       {phase === "done" && (
         <section aria-labelledby="study-done" className="space-y-4 rounded-md border border-line bg-paper p-4 sm:p-6" data-testid="study-done">
-          <h2 id="study-done" className="text-lg font-bold text-navy">
+          <h2 id="study-done" className="section-title">
             {stats.knew + stats.notYet > 0 ? "おつかれさまでした" : "今日の分はありません"}
           </h2>
           {stats.knew + stats.notYet > 0 && (

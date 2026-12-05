@@ -100,7 +100,7 @@ async function ShareCardView({ shareId }: { shareId: string }) {
         data-testid="share-card-image"
       />
       <section className="rounded-lg border border-line bg-paper p-4 sm:p-6" aria-labelledby="share-cta-title">
-        <h2 id="share-cta-title" className="mb-2 text-lg font-bold text-navy">
+        <h2 id="share-cta-title" className="section-title mb-2">
           あなたも科目Bを解いてみませんか
         </h2>
         <p className="mb-4 text-sm">

@@ -337,7 +337,7 @@ export function ExamCountdown({ variant = "card" }: { variant?: "card" | "compac
     if (variant === "card") {
       return (
         <Card as="section" aria-label="受験日のカウントダウン" data-testid="exam-countdown">
-          <h2 className="mb-3 text-lg font-bold text-navy">受験日</h2>
+          <h2 className="section-title mb-3">受験日</h2>
           {text}
         </Card>
       );
@@ -402,7 +402,7 @@ export function ExamCountdown({ variant = "card" }: { variant?: "card" | "compac
   return (
     // 白いカード（Card）にして、マイページのほかのまとまりと見た目をそろえる
     <Card as="section" aria-labelledby="exam-countdown-title" data-testid="exam-countdown">
-      <h2 id="exam-countdown-title" className="mb-3 text-lg font-bold text-navy">
+      <h2 id="exam-countdown-title" className="section-title mb-3">
         受験日
       </h2>
       <p aria-live="polite" className="text-lg">

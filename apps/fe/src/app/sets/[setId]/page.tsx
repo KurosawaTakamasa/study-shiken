@@ -176,7 +176,7 @@ async function SetDetail({ setId }: { setId: string }) {
       />
 
       <section aria-labelledby="notes-heading" className="my-8">
-        <h2 id="notes-heading" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="notes-heading" className="section-title mb-3">
           解く前に知っておきたいこと
         </h2>
         {/* 今の解答画面の動き（src/app/exam/[sessionId]/ExamScreen.tsx）を、そのまま説明しています */}
@@ -198,7 +198,7 @@ async function SetDetail({ setId }: { setId: string }) {
 
       {/* section には見出しを付け、aria-labelledby で結ぶ（読み上げソフトで「どのまとまりか」が伝わるように） */}
       <Card as="section" aria-labelledby="set-info-heading" className="mb-8">
-        <h2 id="set-info-heading" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="set-info-heading" className="section-title mb-3">
           セットの内容
         </h2>
         {/*
@@ -246,7 +246,7 @@ async function SetDetail({ setId }: { setId: string }) {
 function SetBreakdown({ summary }: { summary: SetSummary }) {
   return (
     <Card as="section" aria-labelledby="breakdown-heading" className="mb-8">
-      <h2 id="breakdown-heading" className="mb-1 text-lg font-bold text-navy">
+      <h2 id="breakdown-heading" className="section-title mb-1">
         分野と難易度の内訳
       </h2>
       <p className="mb-4 text-sm text-sub">この回に出る問題の数を、分野ごと・難易度ごとにまとめました。問題の中身は、始めると表示されます。</p>

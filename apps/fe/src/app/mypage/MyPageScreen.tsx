@@ -66,7 +66,7 @@ import { useMounted } from "@/lib/use-mounted";
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <Card as="section" aria-labelledby={id}>
-      <h2 id={id} className="mb-3 text-lg font-bold text-navy">
+      <h2 id={id} className="section-title mb-3">
         {title}
       </h2>
       {children}
@@ -122,7 +122,7 @@ function Overview({ stats }: { stats: MyStats }) {
 
   return (
     <Card as="section" aria-labelledby="mypage-summary">
-      <h2 id="mypage-summary" className="text-lg font-bold text-navy">
+      <h2 id="mypage-summary" className="section-title">
         こんにちは
       </h2>
       <p className="mt-1 mb-4 text-sm text-sub">

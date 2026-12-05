@@ -1110,3 +1110,14 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] 誤ってコミットした組み立ての結果（apps/fe/.open-next 2/）を外し、.gitignore に「.open-next */」を足した（秘密情報は入っていないことを確かめた）
 - [ ] 残り：入口の5列の比べる表の見出しで、カタカナの試験名が言葉の途中で折れる（「クラウドプラクテ／ィショナー」）。直すには見出しの文言か区切りの位置を変える必要がある（開発者に確認）
 - [ ] 残り：dev に対する E2E のうち、本番の URL や検索の設定を前提にしたもの（aif・fe・joho1・bio の数件）を、dev でも通る形にするか
+
+## ブランドとデザインの見直し（2026-12-05。開発者の依頼「プロが作ったようなアプリに。ロゴを入れるなど」。docs/design/brand.md）
+
+- [x] 本番の主な画面を PC（1280px）とスマホ（iPhone 13）で撮って、問題点を洗い出した
+- [x] 方針書 docs/design/brand.md（ブランド・ロゴ・色とコントラスト・文字と余白の段階・部品・サブブランドの出し方）
+- [x] ロゴ：packages/ui/src/Logo.tsx（シンボル＋ロゴタイプ＋試験の名前）・logo-shape.ts（形の数値）。全サイトのヘッダー・フッター・SNS の画像の帯に入れた
+- [x] アイコン：apps/fe/scripts/make-icons.mjs（sharp）で、全9アプリの favicon・icon・apple-icon・PWA のアイコンを作り直した（古い make-icons.sh・make-pwa-icons.mjs は消した）
+- [x] 共通の見た目：brand.css（ヘッダーの帯・まとまりの見出し .section-title・ヒーロー・札・大きな数字）、header-styles.ts、SiteFooter.tsx。各サイトのトップを PageHeader variant="hero" に
+- [x] 全アプリの型チェック・lint・単体テスト・next build。E2E（fe の主な5本・portal・aif・clf ほか）
+- [ ] 開発者の確認：ロゴの形（案A を整えたもの）・試験ごとにアクセントの色を変えるか（brand.md 8章）
+- [ ] 入口のマイページの作り直し（別の担当）が終わったら、マイページの見出しも .section-title にそろえるか確かめる

@@ -54,7 +54,7 @@ export function RelatedArticles({
   return (
     // section には見出しを付け、aria-labelledby で結ぶ（読み上げソフトで「どのまとまりか」が伝わるように）
     <section aria-labelledby={id} className="mt-10">
-      <h2 id={id} className="mb-3 text-lg font-bold text-navy">
+      <h2 id={id} className="section-title mb-3">
         {heading}
       </h2>
       {lead && <p className="mb-3 text-sm text-sub">{lead}</p>}

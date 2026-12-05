@@ -53,7 +53,7 @@ export default function AboutPage() {
       <PageHeader title="運営者について" />
       <div className="space-y-8 rounded-md border border-line bg-paper p-5 leading-relaxed sm:p-8">
         <section aria-labelledby="about-who">
-          <h2 id="about-who" className="mb-2 text-lg font-bold text-navy">
+          <h2 id="about-who" className="section-title mb-2">
             運営者
           </h2>
           <p>
@@ -63,7 +63,7 @@ export default function AboutPage() {
         </section>
 
         <section aria-labelledby="about-exams">
-          <h2 id="about-exams" className="mb-2 text-lg font-bold text-navy">
+          <h2 id="about-exams" className="section-title mb-2">
             扱っている試験
           </h2>
           <ul className="list-disc space-y-1 pl-6">
@@ -92,7 +92,7 @@ export default function AboutPage() {
         </section>
 
         <section aria-labelledby="about-contact">
-          <h2 id="about-contact" className="mb-2 text-lg font-bold text-navy">
+          <h2 id="about-contact" className="section-title mb-2">
             お問い合わせ
           </h2>
           <p>

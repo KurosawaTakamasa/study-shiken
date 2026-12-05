@@ -267,7 +267,7 @@ function SetBody({ setId }: { setId: string }) {
       */}
       {articles.length > 0 && (
         <section aria-labelledby="set-articles" className="mt-8" data-testid="set-articles">
-          <h2 id="set-articles" className="mb-2 text-lg font-bold text-navy">
+          <h2 id="set-articles" className="section-title mb-2">
             関連する解説記事
           </h2>
           <ul className="list-disc space-y-1 pl-6">
@@ -283,7 +283,7 @@ function SetBody({ setId }: { setId: string }) {
       )}
 
       <section aria-labelledby="set-records" className="mt-8">
-        <h2 id="set-records" className="mb-2 text-lg font-bold text-navy">
+        <h2 id="set-records" className="section-title mb-2">
           この回の記録
         </h2>
         <GuestRecordList setId={set.id} />

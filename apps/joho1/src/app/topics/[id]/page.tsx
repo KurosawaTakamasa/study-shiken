@@ -104,7 +104,7 @@ function TopicBody({ id }: { id: string }) {
       <div className="space-y-6">
         {main.length + also.length > 0 && (
           <Card as="section" aria-labelledby="t-words">
-            <h2 id="t-words" className="mb-3 text-lg font-bold text-navy">
+            <h2 id="t-words" className="section-title mb-3">
               この論点の用語
             </h2>
             <dl className="space-y-3" data-testid="topic-words">
@@ -132,7 +132,7 @@ function TopicBody({ id }: { id: string }) {
         )}
 
         <section aria-labelledby="t-sets">
-          <h2 id="t-sets" className="mb-3 text-lg font-bold text-navy">
+          <h2 id="t-sets" className="section-title mb-3">
             この論点の練習問題
           </h2>
           {sets.length > 0 ? (

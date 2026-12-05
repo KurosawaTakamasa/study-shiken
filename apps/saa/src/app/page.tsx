@@ -36,7 +36,7 @@ export default function Home() {
         同じ幅（max-w-4xl）と左右の余白にそろえ、上の余白は <main> の下の余白（py-10）があるので付けない
       */}
       <section aria-labelledby="home-articles" className="mx-auto mb-10 w-full max-w-4xl px-4">
-        <h2 id="home-articles" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-articles" className="section-title mb-3">
           解説記事
         </h2>
         <Card>

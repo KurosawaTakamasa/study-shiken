@@ -142,7 +142,7 @@ function WordBody({ slug }: { slug: string }) {
 
         <div className="space-y-6">
           <Card as="section" aria-labelledby="w-meaning">
-            <h2 id="w-meaning" className="mb-2 text-lg font-bold text-navy">
+            <h2 id="w-meaning" className="section-title mb-2">
               意味
             </h2>
             <p className="text-lg" data-testid="word-meaning">
@@ -161,7 +161,7 @@ function WordBody({ slug }: { slug: string }) {
 
           {confusables.length > 0 && (
             <Card as="section" aria-labelledby="w-conf">
-              <h2 id="w-conf" className="mb-2 text-lg font-bold text-navy">
+              <h2 id="w-conf" className="section-title mb-2">
                 まちがえやすい用語との違い
               </h2>
               <dl className="space-y-3">
@@ -180,7 +180,7 @@ function WordBody({ slug }: { slug: string }) {
           )}
 
           <Card as="section" aria-labelledby="w-topic">
-            <h2 id="w-topic" className="mb-2 text-lg font-bold text-navy">
+            <h2 id="w-topic" className="section-title mb-2">
               関係する論点と練習
             </h2>
             <ul className="mb-3 list-disc space-y-1 pl-5">
@@ -214,7 +214,7 @@ function WordBody({ slug }: { slug: string }) {
 
           {related.length > 0 && (
             <section aria-labelledby="w-related">
-              <h2 id="w-related" className="mb-2 text-lg font-bold text-navy">
+              <h2 id="w-related" className="section-title mb-2">
                 関係する用語
               </h2>
               <ul className="flex flex-wrap gap-2" data-testid="related-words">
@@ -230,7 +230,7 @@ function WordBody({ slug }: { slug: string }) {
           )}
 
           <section aria-labelledby="w-faq">
-            <h2 id="w-faq" className="mb-2 text-lg font-bold text-navy">
+            <h2 id="w-faq" className="section-title mb-2">
               よくある質問
             </h2>
             <div className="space-y-3">

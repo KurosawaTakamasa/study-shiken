@@ -21,10 +21,13 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { HEADER_BRAND_LINK, HEADER_INNER, HEADER_NAV_LINK } from "@study-shiken/ui/header-styles";
 import { JpPhrase } from "@study-shiken/ui/JpPhrase";
+import { Logo } from "@study-shiken/ui/Logo";
 import { PullToRefresh } from "@study-shiken/ui/PullToRefresh";
 import { PWA_THEME_COLOR } from "@study-shiken/ui/pwa";
 import { ServiceWorkerRegister } from "@study-shiken/ui/ServiceWorkerRegister";
+import { SiteFooter } from "@study-shiken/ui/SiteFooter";
 
 import { HeaderAuth } from "../components/HeaderAuth";
 import { MobileMenu } from "../components/MobileMenu";
@@ -89,16 +92,22 @@ export function CertShell({ site, children }: { site: CertSite; children: ReactN
           pt-[env(safe-area-inset-top)] ＝ iPhone の画面の上の切り欠き（時計の帯）の高さだけ空ける（PWA でホーム画面から開いたときのため）。
           relative ＝ メニュー（absolute）を、ヘッダーのすぐ下に重ねる基準にするため。
         */}
-        <header className="relative bg-navy pt-[env(safe-area-inset-top)] text-white">
-          <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-x-5 gap-y-1 px-4 py-2 max-sm:flex-nowrap max-sm:gap-x-3">
-            <Link href="/" className="flex min-w-0 flex-col py-1 leading-tight focus-visible:outline-3 focus-visible:outline-white">
-              <span className="text-xs">{SITE_NAME}</span>
-              {/* スマホ幅では少し小さく（15px）して、右の「メニュー」ボタンと並んでも、名前が言葉の途中で折れにくくする */}
-              <span className="jp-phrase font-bold max-sm:text-[15px]">{site.appName}</span>
+        {/*
+          site-header ＝ 紺から少し深い紺へ変わる帯（packages/ui/src/brand.css。2026-12-05 docs/design/brand.md）。
+          中の部品の見た目は packages/ui/src/header-styles.ts で、すべてのサイトとそろえている。
+        */}
+        <header className="site-header relative pt-[env(safe-area-inset-top)]">
+          <div className={`${HEADER_INNER} max-w-5xl max-sm:flex-nowrap max-sm:gap-x-3`}>
+            {/*
+              ロゴ（シンボル＋「スタディしけん」＋試験の名前。packages/ui/src/Logo.tsx）。トップへのリンク。
+              スマホ幅では名前を少し小さく（15px）して、右の「メニュー」ボタンと並んでも、言葉の途中で折れにくくする。
+            */}
+            <Link href="/" className={HEADER_BRAND_LINK}>
+              <Logo tone="onDark" siteName={SITE_NAME} examName={<span className="jp-phrase">{site.appName}</span>} />
             </Link>
-            <nav aria-label="出題モード" className="flex gap-4 text-[15px] font-bold max-sm:hidden">
+            <nav aria-label="出題モード" className="flex gap-1 text-[15px] font-bold max-sm:hidden">
               {NAV.map((n) => (
-                <Link key={n.href} href={n.href} className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-3 focus-visible:outline-white">
+                <Link key={n.href} href={n.href} className={HEADER_NAV_LINK}>
                   {n.label}
                 </Link>
               ))}
@@ -111,32 +120,21 @@ export function CertShell({ site, children }: { site: CertSite; children: ReactN
           </div>
         </header>
         {children}
-        <footer className="mt-auto border-t border-line bg-white">
-          <div className="mx-auto w-full max-w-5xl px-4 py-6 text-xs text-sub">
-            {/* 入口のサイトへ（試験を選ぶページ）。ほかの試験の対策サイトも見られるように、いちばん上に目立たせて置く */}
-            <p className="mb-3">
-              <a
-                href={site.portalOrigin}
-                className="inline-flex min-h-11 items-center text-sm font-bold text-navy underline underline-offset-4 hover:no-underline"
-                data-testid="portal-link"
-              >
-                {SITE_NAME}のトップ（ほかの試験を選ぶ）
-              </a>
-            </p>
-            {/* 関係のないことの表記（サイトの設定に差しかえの文があればそれ。SC は IPA について書く。site.ts の disclaimer） */}
-            <p>{site.disclaimer ?? DISCLAIMER}</p>
-            {/* 規約とポリシーは、すべてのサイトで共通の文書（入口のサイトに置いている） */}
-            <p className="mt-2 flex flex-wrap gap-x-4">
-              <a href={termsUrl(site)} className="underline underline-offset-4 hover:no-underline">
-                利用規約
-              </a>
-              <a href={privacyUrl(site)} className="underline underline-offset-4 hover:no-underline">
-                プライバシーポリシー
-              </a>
-            </p>
-            <p className="mt-2">© 2026 {SITE_NAME}</p>
-          </div>
-        </footer>
+        {/*
+          フッター（packages/ui/src/SiteFooter.tsx。すべてのサイトで同じ形）。
+          関係のないことの表記は、サイトの設定に差しかえの文があればそれ（SC は IPA について書く。site.ts の disclaimer）。
+          規約とポリシーは、すべてのサイトで共通の文書（入口のサイトに置いている）。
+        */}
+        <SiteFooter
+          siteName={SITE_NAME}
+          examName={site.appName}
+          portalHref={site.portalOrigin}
+          links={[
+            { href: termsUrl(site), label: "利用規約", external: true },
+            { href: privacyUrl(site), label: "プライバシーポリシー", external: true },
+          ]}
+          disclaimer={site.disclaimer ?? DISCLAIMER}
+        />
       </body>
     </html>
   );

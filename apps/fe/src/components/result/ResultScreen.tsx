@@ -323,7 +323,7 @@ function ResultView({ data, sets }: { data: ResultData; sets: readonly SetRef[] 
 
       {/* 分野別 */}
       <section className="mb-8" aria-labelledby="stat-title">
-        <h2 id="stat-title" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="stat-title" className="section-title mb-3">
           分野別の正答率
         </h2>
         <div className="grid gap-4 md:grid-cols-2">
@@ -334,7 +334,7 @@ function ResultView({ data, sets }: { data: ResultData; sets: readonly SetRef[] 
 
       {/* 正誤一覧 */}
       <section className="mb-8" aria-labelledby="list-title">
-        <h2 id="list-title" className="mb-1 text-lg font-bold text-navy">
+        <h2 id="list-title" className="section-title mb-1">
           正誤一覧
         </h2>
         <p className="mb-3 text-sm text-sub">番号を押すと、その問題の解説へ移動します。</p>
@@ -367,7 +367,7 @@ function ResultView({ data, sets }: { data: ResultData; sets: readonly SetRef[] 
       {/* 全問の解説 */}
       <section aria-labelledby="expl-title">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <h2 id="expl-title" className="text-lg font-bold text-navy">
+          <h2 id="expl-title" className="section-title">
             解説
           </h2>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -550,7 +550,7 @@ function NextSteps({
   const listLabel = mode === "practice" ? "練習" : "模擬試験";
   return (
     <Card as="section" className="mb-8" aria-labelledby="next-steps-title" data-testid="next-steps">
-      <h2 id="next-steps-title" className="mb-3 text-lg font-bold text-navy">
+      <h2 id="next-steps-title" className="section-title mb-3">
         次にやること
       </h2>
       <p className="mb-4 text-sm text-sub">
@@ -608,16 +608,17 @@ function ScoreCard({ result, durationSec }: { result: ResultData["result"]; dura
 
   return (
     <Card as="section" className="mb-8" aria-labelledby="score-title" data-testid="score">
-      <h2 id="score-title" className="mb-2 text-lg font-bold text-navy">
+      <h2 id="score-title" className="section-title mb-2">
         得点
       </h2>
+      {/* num-display ＝ 大きな数字の決まり（字の幅をそろえ、字の間を少し詰める。packages/ui/src/brand.css。2026-12-05） */}
 
       {points ? (
         <>
           <div className="flex flex-wrap items-end gap-x-6 gap-y-2">
-            <p className="text-5xl font-bold text-ink tabular-nums">
+            <p className="num-display text-5xl text-navy">
               {points.score}
-              <span className="text-xl font-normal"> / {points.max}点</span>
+              <span className="text-xl font-normal tracking-normal text-sub"> / {points.max}点</span>
             </p>
             {/* 合否は色だけでなく、◯／▲ の記号と文字で示す */}
             <p
@@ -657,9 +658,9 @@ function ScoreCard({ result, durationSec }: { result: ResultData["result"]; dura
           </div>
         </>
       ) : (
-        <p className="text-5xl font-bold text-ink tabular-nums">
+        <p className="num-display text-5xl text-navy">
           {result.correctCount}
-          <span className="text-xl font-normal"> / {result.total}問 正解</span>
+          <span className="text-xl font-normal tracking-normal text-sub"> / {result.total}問 正解</span>
         </p>
       )}
 

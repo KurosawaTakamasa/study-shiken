@@ -258,11 +258,11 @@ export function ResultView({
   return (
     <div className="space-y-6" data-testid="result">
       <Card as="section" aria-labelledby="score-title">
-        <h2 id="score-title" className="text-lg font-bold text-navy">
+        <h2 id="score-title" className="section-title">
           結果
         </h2>
         <p className="mt-2 flex flex-wrap items-baseline gap-x-3">
-          <span className="text-4xl font-bold tabular-nums text-navy" data-testid="score">
+          <span className="num-display text-5xl text-navy" data-testid="score">
             {result.earned} / {result.max}点
           </span>
           <span className="text-sub" data-testid="score-rate">
@@ -275,7 +275,7 @@ export function ResultView({
       </Card>
 
       <Card as="section" aria-labelledby="next-title">
-        <h2 id="next-title" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="next-title" className="section-title mb-3">
           次にやること
         </h2>
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
@@ -338,21 +338,21 @@ export function ResultView({
       </Card>
 
       <Card as="section" aria-labelledby="field-title">
-        <h2 id="field-title" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="field-title" className="section-title mb-3">
           分野別の正答率
         </h2>
         <ScoreBars rows={result.byField} name={(k) => `分野${k}：${fieldName(k)}`} />
       </Card>
 
       <Card as="section" aria-labelledby="skill-title">
-        <h2 id="skill-title" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="skill-title" className="section-title mb-3">
           問う力ごとの正答率
         </h2>
         <ScoreBars rows={result.bySkill} name={(k) => SKILLS[k]} />
       </Card>
 
       <section aria-labelledby="expl-title">
-        <h2 id="expl-title" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="expl-title" className="section-title mb-3">
           解説
         </h2>
         <ol className="space-y-3">

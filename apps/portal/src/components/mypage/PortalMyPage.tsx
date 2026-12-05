@@ -6,7 +6,8 @@
   ログイン状態（src/lib/use-auth-status.ts）で出し分けます。
     確かめている途中 … 「読み込んでいます…」
     ゲスト           … ログインの案内
-    ログイン中       … API の操作 getPortalOverview から本人の状況を読み、OverviewView で表示する。
+    ログイン中       … API の操作 getPortalOverview から本人の状況を読み、OverviewView で表示する
+                       （今日のまとめ・試験ごとの状況の一覧。2026-12-05 に組み直した。OverviewView.tsx の説明）。
                        その下に「アカウントの設定」（/mypage/account）へのリンク
 
   "use client" にしているのは、ログイン状態を読み、本人の記録をブラウザから API に問い合わせるためです。
@@ -34,7 +35,13 @@ import { OverviewView } from "./OverviewView";
  */
 export function PortalMyPage() {
   const status = useAuthStatus();
-  const [overview, setOverview] = useState<PortalOverview | null>(null);
+  /*
+    読んだデータと、読んだときの日時（now）を組にして持つ。
+    now は「今日」「3日前」を数えるのに使う（OverviewView）。画面を描くたびに Date.now() を呼ぶと、
+    描くたびに値が変わる「純粋でない」描き方になる（React の決まりでは、描く処理は同じ入力なら同じ結果にする）ので、
+    データを受け取った時点の日時を、データといっしょに覚えておく。
+  */
+  const [loaded, setLoaded] = useState<{ overview: PortalOverview; now: Date } | null>(null);
   const [error, setError] = useState("");
 
   // ログインしていると分かったら、本人の状況を読む
@@ -42,7 +49,7 @@ export function PortalMyPage() {
     if (status !== "authenticated") return;
     let cancelled = false; // 読み終わる前に画面を離れたら、結果を使わない（離れたあとに状態を変えないため）
     fetchPortalOverview()
-      .then((o) => !cancelled && setOverview(o))
+      .then((o) => !cancelled && setLoaded({ overview: o, now: new Date() }))
       .catch((e) => !cancelled && setError(e instanceof Error ? e.message : "学習の状況を読み込めませんでした。"));
     return () => {
       cancelled = true;
@@ -54,7 +61,7 @@ export function PortalMyPage() {
     return (
       <Notice kind="info" title="ログインすると、マイページを使えます" data-testid="mypage-login">
         <p className="mb-3">
-          基本情報 科目B・AWS 認定の各サイトで共通のアカウントです。試験ごとの正答率や苦手な分野、合格の目安までの距離をまとめて見られます。登録は無料です。
+          基本情報・支援士・AWS 認定の各サイトで共通のアカウントです。試験ごとの正答率や苦手な分野、合格の目安までの距離をまとめて見られます。登録は無料です。
         </p>
         <LinkButton href="/login?next=%2Fmypage">ログイン・新規登録</LinkButton>
       </Notice>
@@ -62,7 +69,7 @@ export function PortalMyPage() {
   }
   /*
     ログイン中は、学習の状況の下に「アカウントの設定」へのリンクを置く。
-    学習の状況が読めなかったときもパスワードなどは変えられるように、overview の有無にかかわらず出す。
+    学習の状況が読めなかったときもパスワードなどは変えられるように、データの有無にかかわらず出す。
   */
   let body;
   if (error) {
@@ -71,10 +78,10 @@ export function PortalMyPage() {
         <p>{error}</p>
       </Notice>
     );
-  } else if (!overview) {
+  } else if (!loaded) {
     body = <p className="text-sub">学習の状況を読み込んでいます…</p>;
   } else {
-    body = <OverviewView overview={overview} />;
+    body = <OverviewView overview={loaded.overview} now={loaded.now} />;
   }
   return (
     <div className="space-y-8">
@@ -95,7 +102,7 @@ function AccountLink() {
       <h2 id="mypage-account" className="mb-1 font-bold text-sub">
         アカウントの設定
       </h2>
-      <p className="mb-1 text-sub">パスワードと登録メールアドレスを変えられます（基本情報 科目B・AWS 認定の各サイトと共通）。</p>
+      <p className="mb-1 text-sub">パスワードと登録メールアドレスを変えられます（基本情報・支援士・AWS 認定の各サイトと共通）。</p>
       <Link
         href="/mypage/account"
         className="inline-flex min-h-11 items-center text-navy underline underline-offset-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"

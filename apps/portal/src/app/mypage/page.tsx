@@ -6,6 +6,11 @@
   （CLAUDE.md の Next.js 16 の注意：利用者ごとのデータは "use cache" の中で読まない）。
   ここ（サーバー側）では、だれが見ても同じ見出しと説明だけを出します。
 
+  幅は max-w-5xl（ヘッダーと同じ幅）。2026-12-05 の組み直しで、PC では試験の行を2列に並べるようにしたので、
+  以前の max-w-3xl（本文を読むページの幅）から広げました（src/components/mypage/OverviewView.tsx の説明）。
+  見出しの下の説明文も、同じ組み直しで外しました。中の見出し（今日のまとめ・試験ごとの状況）で何のページか分かるので、
+  スマホで最初の画面に試験の行を多く入れることを優先したためです。
+
   検索から来ても本人の記録は見えず役に立たないので、検索に出さず（noindex）、sitemap.xml にも載せません。
 */
 
@@ -23,8 +28,8 @@ export const metadata = privatePage("マイページ", "スタディしけんの
  */
 export default function MyPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-8">
-      <PageHeader title="マイページ" description="勉強している試験ごとの状況です。くわしい成績や受験の履歴は、各試験のマイページで見られます。" />
+    <main className="mx-auto w-full max-w-5xl px-4 py-8">
+      <PageHeader title="マイページ" />
       <PortalMyPage />
     </main>
   );

@@ -40,7 +40,7 @@ export default function TopicsPage() {
       <div className="space-y-8" data-testid="topic-list">
         {AREAS.map((a) => (
           <section key={a.id} aria-labelledby={`ta-${a.id}`}>
-            <h2 id={`ta-${a.id}`} className="mb-3 text-lg font-bold text-navy">
+            <h2 id={`ta-${a.id}`} className="section-title mb-3">
               ({a.id}) {a.name}
             </h2>
             <Card>

@@ -212,7 +212,7 @@ export function StudyStreak({ variant = "card" }: { variant?: "card" | "compact"
   // ---- マイページ用（カード） ----
   return (
     <Card as="section" aria-labelledby="study-streak-title" data-testid="study-streak">
-      <h2 id="study-streak-title" className="mb-3 text-lg font-bold text-navy">
+      <h2 id="study-streak-title" className="section-title mb-3">
         連続学習日数
       </h2>
       <div className="text-lg">

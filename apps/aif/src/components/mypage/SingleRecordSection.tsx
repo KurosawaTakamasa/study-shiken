@@ -54,7 +54,7 @@ export function SingleRecordSection({ single }: { single: AifSingleStats }) {
 
   return (
     <Card as="section" aria-labelledby="single-record-title" data-testid="single-record">
-      <h2 id="single-record-title" className="mb-3 text-lg font-bold text-navy">
+      <h2 id="single-record-title" className="section-title mb-3">
         1問ずつの記録
       </h2>
 

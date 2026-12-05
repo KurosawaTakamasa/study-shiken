@@ -33,8 +33,9 @@ export function Card({
 } & Record<`data-${string}` | `aria-${string}`, string | undefined>) {
   return (
     // 2026-12-01（UI の見直し）：角を大きめに丸め、枠を薄く、影をやわらかくして、紙が少し浮いて見えるようにした
+    // 2026-12-05：影の値は brand.css のトークン shadow-card（--shadow-card）に移した（値は同じ。ほかの部品と影をそろえるため）
     <Tag
-      className={`rounded-xl border border-line/70 bg-paper p-4 shadow-[0_1px_2px_rgb(16_24_40/0.04),0_2px_8px_rgb(16_24_40/0.04)] sm:p-5 ${className}`}
+      className={`rounded-xl border border-line/70 bg-paper p-4 shadow-card sm:p-5 ${className}`}
       {...rest}
     >
       {children}
@@ -94,21 +95,43 @@ export function Notice({
 /**
  * 画面の一番上の見出し（h1）と説明。どの画面も、これで始める。
  *
+ * 2026-12-05（docs/design/brand.md の 6章）：各サイトのトップでは variant="hero" にして、
+ * 白からごく薄い紺へ変わる枠（.hero-panel。packages/ui/src/brand.css）の中に、大きめの見出しを出す。
+ * ほかの画面（一覧・記事・結果など）は、今までどおりの枠のない見出し（variant="page"）。
+ *
  * @param props.title 見出し
  * @param props.description 説明（省略できる）
  * @param props.children 見出しの下に置くもの（リンクなど）
+ * @param props.variant 形（page ＝ ふつうの画面、hero ＝ トップのいちばん上の枠。省略時は page）
+ * @param props.eyebrow 見出しの上に出す小さなラベル（例：「IT の国家試験の対策」。省略できる）
  */
 export function PageHeader({
   title,
   description,
   children,
+  variant = "page",
+  eyebrow,
 }: {
   title: ReactNode;
   description?: ReactNode;
   children?: ReactNode;
+  variant?: "page" | "hero";
+  eyebrow?: ReactNode;
 }) {
+  if (variant === "hero") {
+    return (
+      <header className="hero-panel mb-10">
+        {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
+        {/* トップの見出しは、PC ではほかの画面より一段大きくする（36px）。スマホは言葉の途中で折れないよう、ほかの画面と同じ 24px */}
+        <h1 className="text-2xl leading-snug font-bold tracking-[0.01em] text-navy sm:text-4xl sm:leading-tight">{title}</h1>
+        {description && <p className="mt-3 max-w-2xl leading-relaxed text-sub sm:text-[17px]">{description}</p>}
+        {children && <div className="mt-5">{children}</div>}
+      </header>
+    );
+  }
   return (
     <header className="mb-6">
+      {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
       <h1 className="text-2xl leading-snug font-bold text-navy sm:text-3xl">{title}</h1>
       {description && <p className="mt-2 leading-relaxed text-sub">{description}</p>}
       {children && <div className="mt-3">{children}</div>}

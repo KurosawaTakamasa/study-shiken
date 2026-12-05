@@ -64,7 +64,7 @@ export function LegalPage({
 export function LegalSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="mb-2 text-lg font-bold text-navy">{title}</h2>
+      <h2 className="section-title mb-2">{title}</h2>
       <div className="space-y-2">{children}</div>
     </section>
   );

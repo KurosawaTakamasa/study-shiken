@@ -19,8 +19,10 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
+import { HEADER_BRAND_LINK, HEADER_CTA, HEADER_GHOST, HEADER_INNER, HEADER_NAV_LINK } from "@study-shiken/ui/header-styles";
+import { Logo } from "@study-shiken/ui/Logo";
+
 import { MobileMenu } from "@/components/MobileMenu";
-import { buttonClass } from "@/components/ui/Button";
 import { APP_NAME, SITE_NAME } from "@/lib/brand";
 import { signOutUser, useAuthStatus } from "@/lib/use-auth-status";
 import { useMounted } from "@/lib/use-mounted";
@@ -95,22 +97,19 @@ const MODE_LINKS = [
 ];
 
 /*
-  ヘッダーの中の文字リンクに付けるクラス。
+  ヘッダーの中の文字リンクに付けるクラス（2026-12-05 から、すべてのサイトで共通の packages/ui/src/header-styles.ts）。
   ・min-h-11 … 押せる場所の高さを 44px 以上にする（指で押しやすくするため。docs/design/guidelines.md）
-  ・aria-[current=page]: … aria-current="page" が付いたリンク（今いるページ）を、太字と下線で示す
+  ・aria-[current=page]: … aria-current="page" が付いたリンク（今いるページ）を、うすい白の面で示す
   ・focus-visible: … キーボードで選んだときの枠。ヘッダーの背景は紺色なので、見えやすい白にしている
 */
-const NAV_LINK_CLASS =
-  "inline-flex min-h-11 items-center rounded-sm underline-offset-4 hover:underline aria-[current=page]:font-bold aria-[current=page]:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white";
+const NAV_LINK_CLASS = HEADER_NAV_LINK;
 
 /*
-  ヘッダーのボタン（ログアウト・ログイン）のクラス。見た目は共通の buttonClass（secondary：白地に紺の文字）を使う。
-  buttonClass のフォーカスの枠は青（sel）で、紺色の背景の上では見えにくいので、白に変えている。
-  末尾の「!」は Tailwind の「このクラスを優先する」（CSS の !important）という印で、
-  buttonClass の中の青い枠の指定より、こちらを確実に優先させるために付けている。
+  ヘッダーのボタン（ログイン・ログアウト）の見た目（2026-12-05 から、すべてのサイトで共通の packages/ui/src/header-styles.ts）。
+    ログイン・新規登録 … 白い面に紺の文字（HEADER_CTA。ヘッダーの中で、いちばん押してほしいもの）
+    ログアウト        … 白い細い枠（HEADER_GHOST。控えめにする）
   スマホ幅（640px 未満）では、このボタンは出さず、「メニュー」の中に置く（2026-11-29。MobileMenu.tsx）。
 */
-const HEADER_BUTTON_CLASS = buttonClass("secondary", "md", "text-sm focus-visible:outline-white!");
 
 /*
   アプリ名を「基本情報技術者試験」と「科目B模試」に分ける位置（2026-11-27 の使いやすさの改善 B。2026-11-29 に見直し）。
@@ -156,37 +155,39 @@ export function Header() {
       iPhone の画面の上の切り欠き（時計や電池の帯）に重ならないよう、その分だけ上を空ける。
       env(safe-area-inset-top) は、切り欠きのない画面やふつうのブラウザでは 0 なので、見た目は変わらない。
       data-auth ＝ ログイン状態（テストが、画面の幅に関係なくログインできたかを確かめるための印）。
+      site-header ＝ 紺から少し深い紺へ変わる帯（packages/ui/src/brand.css。2026-12-05 docs/design/brand.md）。
     */
-    <header className="relative bg-navy text-white max-sm:pt-[env(safe-area-inset-top)]" data-auth={authStatus}>
+    <header className="site-header relative max-sm:pt-[env(safe-area-inset-top)]" data-auth={authStatus}>
       {/*
         flex-wrap ＝ 横に入りきらないときは折り返す（640px〜1023px で、リンクを2行目に並べるため）。
         スマホ（640px 未満）では「ロゴ」と「メニュー」ボタンの1段にするので、折り返さない（max-sm:flex-nowrap）。
       */}
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-0 px-4 py-2 max-sm:flex-nowrap max-sm:gap-x-3">
+      <div className={`${HEADER_INNER} max-w-5xl gap-x-4 gap-y-0 max-sm:flex-nowrap max-sm:gap-x-3`}>
         {/*
-          ロゴ（トップページへのリンク）。サイト名を小さく・アプリ名を大きく、2段で出す。
+          ロゴ（トップページへのリンク）。シンボルの横に、サイト名を小さく・アプリ名を大きく、2段で出す。
           読み上げソフトでは「スタディしけん 基本情報技術者試験科目B模試」と続けて読まれる。
         */}
-        <Link
-          href="/"
-          className="flex min-w-0 flex-col py-1 leading-tight focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
-        >
-          <span className="text-xs">{SITE_NAME}</span>
+        <Link href="/" className={HEADER_BRAND_LINK}>
+          {/* ロゴ（シンボル＋「スタディしけん」＋アプリ名。packages/ui/src/Logo.tsx。2026-12-05） */}
           {/*
             アプリ名は長い（「基本情報技術者試験科目B模試」）ので、スマホ幅では少し小さく（15px）して1行に収め、
             入りきらないときだけ「科目B」の前で折り返す（上の APP_NAME_BREAK の説明）。
             max-sm:inline-block ＝ 640px 未満のときだけ、それぞれを折り返さないかたまりにする（PC では今までどおり）。
           */}
-          <span className="text-base font-bold max-sm:text-[15px] sm:text-lg">
-            {APP_NAME_BREAK > 0 ? (
-              <>
-                <span className="max-sm:inline-block">{APP_NAME.slice(0, APP_NAME_BREAK)}</span>
-                <span className="max-sm:inline-block">{APP_NAME.slice(APP_NAME_BREAK)}</span>
-              </>
-            ) : (
-              APP_NAME
-            )}
-          </span>
+          <Logo
+            tone="onDark"
+            siteName={SITE_NAME}
+            examName={
+              APP_NAME_BREAK > 0 ? (
+                <>
+                  <span className="max-sm:inline-block">{APP_NAME.slice(0, APP_NAME_BREAK)}</span>
+                  <span className="max-sm:inline-block">{APP_NAME.slice(APP_NAME_BREAK)}</span>
+                </>
+              ) : (
+                APP_NAME
+              )
+            }
+          />
         </Link>
         {/* 出題モードは、このサイトのいちばん大事な入口なので、ほかのリンク（text-sm）より大きく太くし、アイコンも付ける */}
         {/*
@@ -199,10 +200,12 @@ export function Header() {
             ・640px より狭いとき（スマホ）は、このリンクの行を出さず（max-sm:hidden）、「メニュー」ボタンの中に並べる
               （2026-11-29。MobileMenu.tsx。ヘッダーを1段にして、問題文や解説を読む場所を広く取るため）。
           whitespace-nowrap ＝ 1つのリンクの文字の途中では折り返さない指定（「擬似言語を／動かす」と割れないように）。
+          2026-12-05：リンクは「うすい白の面」の形になり、左右に内側の余白（px-2.5）があるので、リンクどうしの間は gap-x-1 に詰める。
+          2行目に並べるときは -ml-2.5 で左へずらし、最初のリンクの文字の位置をロゴの左の端にそろえる（1行に並べる 1024px 以上では戻す）。
         */}
         <nav
           aria-label="出題モード"
-          className="order-last flex w-full flex-wrap gap-x-4 gap-y-0 text-[15px] font-bold max-sm:hidden sm:gap-x-5 sm:text-base lg:order-none lg:w-auto"
+          className="order-last -ml-2.5 flex w-[calc(100%+0.625rem)] flex-wrap gap-x-1 gap-y-0 text-[15px] font-bold max-sm:hidden sm:text-base lg:order-none lg:ml-0 lg:w-auto"
         >
           {MODE_LINKS.map((m) => (
             <Link
@@ -238,13 +241,13 @@ export function Header() {
               >
                 マイページ
               </Link>
-              <button type="button" onClick={onSignOut} className={HEADER_BUTTON_CLASS}>
+              <button type="button" onClick={onSignOut} className={HEADER_GHOST}>
                 ログアウト
               </button>
             </>
           )}
           {authStatus === "unauthenticated" && (
-            <Link href="/login" className={HEADER_BUTTON_CLASS}>
+            <Link href="/login" className={HEADER_CTA}>
               ログイン・新規登録
             </Link>
           )}

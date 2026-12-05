@@ -162,7 +162,7 @@ export function DeleteAccountScreen() {
   return (
     <div className="space-y-6">
       <Card as="section" aria-labelledby="delete-caution">
-        <h2 id="delete-caution" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="delete-caution" className="section-title mb-3">
           退会の前に、確かめておきたいこと
         </h2>
         <ul className="space-y-2">
@@ -178,7 +178,7 @@ export function DeleteAccountScreen() {
       </Card>
 
       <Card as="section" aria-labelledby="delete-confirm">
-        <h2 id="delete-confirm" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="delete-confirm" className="section-title mb-3">
           最後の確認
         </h2>
         {/*

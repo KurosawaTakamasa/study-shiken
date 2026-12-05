@@ -20,6 +20,8 @@
 
 import { ImageResponse } from "next/og";
 
+import { LogoMark } from "@study-shiken/ui/Logo";
+
 import { SITE_NAME, SITE_ORIGIN } from "../../shared/brand";
 import {
   correctRate,
@@ -114,7 +116,11 @@ export async function renderShareImage(card: ShareCardContent): Promise<ImageRes
             color: COLOR.paper,
           }}
         >
-          <div style={{ display: "flex", fontSize: 38, fontWeight: 700, letterSpacing: 2 }}>{SITE_NAME}</div>
+          {/* ロゴのシンボル（packages/ui/src/Logo.tsx。2026-12-05 docs/design/brand.md） */}
+          <div style={{ display: "flex", alignItems: "center", fontSize: 38, fontWeight: 700, letterSpacing: 2 }}>
+            <LogoMark size={52} tone="onDark" style={{ marginRight: 18 }} />
+            {SITE_NAME}
+          </div>
           <div style={{ display: "flex", fontSize: 28 }}>基本情報技術者試験 科目B</div>
         </div>
 

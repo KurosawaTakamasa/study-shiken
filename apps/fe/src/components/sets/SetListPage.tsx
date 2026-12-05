@@ -110,7 +110,7 @@ export function SetListPage({ mode }: { mode: ExamMode }) {
 
       {/* section には見出しを付け、aria-labelledby で結ぶ（読み上げソフトで「どのまとまりか」が伝わるように） */}
       <section aria-labelledby="set-list-heading">
-        <h2 id="set-list-heading" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="set-list-heading" className="section-title mb-3">
           セットを選ぶ
         </h2>
         <SetList sets={sets} />
@@ -188,7 +188,7 @@ function SetGuide({ mode }: { mode: ExamMode }) {
 
   return (
     <Card as="section" aria-labelledby="set-guide-heading" className="mt-8" data-testid="set-guide">
-      <h2 id="set-guide-heading" className="mb-3 text-lg font-bold text-navy">
+      <h2 id="set-guide-heading" className="section-title mb-3">
         選び方
       </h2>
 

@@ -373,14 +373,21 @@ export default function Home() {
       {/*
         見出しは「スタディしけん｜基本情報技術者試験科目B模試」。
         スマホ幅では1行に入らず、「基本情報技術／者試験…」のように言葉の途中で折り返してしまうので、
-        サイト名（小さく）とアプリ名を2行に分ける。広い画面では「｜」でつないで1行にする。
+        サイト名（小さく）とアプリ名を2行に分ける。
       */}
+      {/* トップのいちばん上の枠（ヒーロー）。白からごく薄い紺へ変わる枠に、大きめの見出し（packages/ui/src/Card.tsx の PageHeader。2026-12-05 docs/design/brand.md） */}
       <PageHeader
+        variant="hero"
         title={
           <>
-            <span className="block text-base sm:inline sm:text-3xl">
+            {/*
+              2026-12-05（ヒーローの形にしたとき）：広い画面でも2行に分け、サイト名は小さく・薄い色にする。
+              ヘッダーのロゴにサイト名があるので、ここではアプリ名を主役にするため。
+              「｜」は画面には出さず（sr-only ＝ 見えないが、読み上げソフトと検索エンジンには読まれる）、見出しの文は今までと同じにしている。
+            */}
+            <span className="block text-base text-sub sm:text-lg">
               {SITE_NAME}
-              <span className="hidden sm:inline">｜</span>
+              <span className="sr-only">｜</span>
             </span>
             <span className="block sm:inline">{APP_NAME}</span>
           </>
@@ -394,7 +401,7 @@ export default function Home() {
         */}
         <ul aria-label="このサイトの要点" className="mb-3 flex flex-wrap gap-2 text-sm" data-testid="home-facts">
           {["無料", "登録なしで解ける", "全問解説つき", `模擬試験 全${getSetsByMode("mock").length}回`].map((f) => (
-            <li key={f} className="rounded-full border border-navy/30 bg-white px-3 py-1 font-bold text-navy">
+            <li key={f} className="chip">
               {f}
             </li>
           ))}
@@ -430,7 +437,7 @@ export default function Home() {
 
       {/* 3. 3つの出題モード（03-features.md 3章）。2026-12-01 からタブで切り替える */}
       <section aria-labelledby="home-modes" className="mb-10">
-        <h2 id="home-modes" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-modes" className="section-title mb-3">
           3つの出題モード
         </h2>
         {/* タブ（packages/ui/src/Tabs.tsx）。中身は上の modeTabs で作る */}
@@ -439,7 +446,7 @@ export default function Home() {
 
       {/* 4. このサイトの特長 */}
       <section aria-labelledby="home-features" className="mb-10">
-        <h2 id="home-features" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-features" className="section-title mb-3">
           このサイトの特長
         </h2>
         <ul className="grid gap-4 sm:grid-cols-2">
@@ -465,7 +472,7 @@ export default function Home() {
         フッターのリンクだけでは見つけにくく、検索エンジンにも「大事なページ」と伝わりにくいので、トップページからもリンクする。
       */}
       <section aria-labelledby="home-playground" className="mb-10">
-        <h2 id="home-playground" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-playground" className="section-title mb-3">
           擬似言語を動かしてみる
         </h2>
         <Card>
@@ -482,7 +489,7 @@ export default function Home() {
 
       {/* 6. 解説記事への案内（題名は src/lib/articles.ts から。記事を足すと、ここにも並ぶ） */}
       <section aria-labelledby="home-articles" className="mb-10">
-        <h2 id="home-articles" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-articles" className="section-title mb-3">
           科目Bの解説記事
         </h2>
         <Card>
@@ -504,7 +511,7 @@ export default function Home() {
         質問は構造化データ（FAQPage）と同じ配列から出す（src/lib/faq.ts の説明）
       */}
       <section aria-labelledby="home-exam" className="mb-10">
-        <h2 id="home-exam" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-exam" className="section-title mb-3">
           科目Bの試験の概要
         </h2>
         <Card>
@@ -537,7 +544,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="home-faq" className="mb-10">
-        <h2 id="home-faq" className="mb-3 text-lg font-bold text-navy">
+        <h2 id="home-faq" className="section-title mb-3">
           よくある質問
         </h2>
         <div className="space-y-3">

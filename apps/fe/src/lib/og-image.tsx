@@ -27,6 +27,8 @@
 
 import { ImageResponse } from "next/og";
 
+import { LogoMark } from "@study-shiken/ui/Logo";
+
 import { OG_TITLE, SITE_NAME } from "../../shared/brand";
 import { loadOgFonts } from "./og-fonts";
 
@@ -182,6 +184,8 @@ export async function renderOgImage(): Promise<ImageResponse> {
             letterSpacing: 2,
           }}
         >
+          {/* ロゴのシンボル（packages/ui/src/Logo.tsx。紺の帯の上なので白い四角の形。2026-12-05 docs/design/brand.md） */}
+          <LogoMark size={56} tone="onDark" style={{ marginRight: 20 }} />
           {SITE_NAME}
         </div>
 

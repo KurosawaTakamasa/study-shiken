@@ -16,8 +16,11 @@ import Link from "next/link";
 
 import { PWA_THEME_COLOR } from "@study-shiken/ui/pwa";
 import { PullToRefresh } from "@study-shiken/ui/PullToRefresh";
+import { HEADER_BRAND_LINK, HEADER_INNER, HEADER_NAV_LINK } from "@study-shiken/ui/header-styles";
 import { JpPhrase } from "@study-shiken/ui/JpPhrase";
+import { Logo } from "@study-shiken/ui/Logo";
 import { ServiceWorkerRegister } from "@study-shiken/ui/ServiceWorkerRegister";
+import { SiteFooter } from "@study-shiken/ui/SiteFooter";
 
 import { APP_DESCRIPTION, APP_NAME, DISCLAIMER, INDEXABLE, PORTAL_ORIGIN, PRIVACY_URL, SHORT_NAME, SITE_NAME, SITE_ORIGIN, TERMS_URL } from "@/lib/brand";
 
@@ -74,27 +77,34 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           ホーム画面に追加したアプリやアプリ内ブラウザには、ブラウザの「引っぱって更新」がないためです。解いている途中なら、先に確認します。
         */}
         <PullToRefresh />
-        <header className="bg-navy text-white">
+        {/*
+          site-header ＝ 紺から少し深い紺へ変わる帯（packages/ui/src/brand.css）。中の部品の見た目は packages/ui/src/header-styles.ts で、
+          すべてのサイトとそろえている（2026-12-05 docs/design/brand.md）。
+        */}
+        <header className="site-header">
           {/* flex-wrap ＝ 入りきらないときは折り返す（スマホ幅で横にはみ出さないように） */}
-          <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-x-5 gap-y-1 px-4 py-2">
-            <Link href="/" className="flex flex-col py-1 leading-tight focus-visible:outline-3 focus-visible:outline-white">
-              <span className="text-xs">{SITE_NAME}</span>
-              <span className="font-bold">{APP_NAME}</span>
+          <div className={`${HEADER_INNER} max-w-5xl`}>
+            {/*
+              ロゴ（シンボル＋「スタディしけん」＋試験の名前。packages/ui/src/Logo.tsx）。トップへのリンク。
+              このサイトのヘッダーには「メニュー」ボタンがなく、横に余裕があるので、スマホでも「スタディしけん」の文字を出す（compactOnMobile={false}）
+            */}
+            <Link href="/" className={HEADER_BRAND_LINK}>
+              <Logo tone="onDark" siteName={SITE_NAME} examName={APP_NAME} compactOnMobile={false} />
             </Link>
             {/*
               スマホの幅では、メニューを1行にして、入りきらない分は横に動かして見る（2026-12-01 UI の見直し）。
               折り返すと「記録」だけが2行めに残り、ヘッダーが高くなって落ち着かないため。
-              -mx-4 と px-4 ＝ 画面の端までスクロールできるようにしつつ、最初の文字の位置は見出しとそろえる。
+              -mx-4 と px-1.5 ＝ 画面の端までスクロールできるようにしつつ、最初の文字の位置をロゴとそろえる（リンクの内側の余白 px-2.5 と足して 16px）。
               mask-image ＝ 右の端を少しずつ透明にして、「まだ右に続きがある」ことを伝える（pr-10 で、最後の項目は透明の外まで動かせる）。
               [scrollbar-width:none] ＝ スクロールバーを隠す（指で横に動かせば分かるので、帯が出ないほうがすっきりする）。
               PC の幅（sm 以上）では、今までどおり横に並べる。
             */}
             <nav
               aria-label="出題モード"
-              className="-mx-4 flex w-[calc(100%+2rem)] gap-x-5 overflow-x-auto px-4 pr-10 text-[15px] font-bold whitespace-nowrap [mask-image:linear-gradient(to_right,black_85%,transparent)] [scrollbar-width:none] sm:mx-0 sm:[mask-image:none] sm:w-auto sm:flex-wrap sm:gap-x-4 sm:overflow-visible sm:px-0 sm:pr-0"
+              className="-mx-4 flex w-[calc(100%+2rem)] gap-x-1 overflow-x-auto px-1.5 pr-10 text-[15px] font-bold whitespace-nowrap [mask-image:linear-gradient(to_right,black_85%,transparent)] [scrollbar-width:none] sm:mx-0 sm:[mask-image:none] sm:w-auto sm:flex-wrap sm:gap-x-1 sm:overflow-visible sm:px-0 sm:pr-0"
             >
               {NAV.map((n) => (
-                <Link key={n.href} href={n.href} className="inline-flex min-h-11 shrink-0 items-center opacity-90 hover:underline hover:opacity-100 focus-visible:outline-3 focus-visible:outline-white">
+                <Link key={n.href} href={n.href} className={`${HEADER_NAV_LINK} shrink-0`}>
                   {n.label}
                 </Link>
               ))}
@@ -102,31 +112,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </header>
         {children}
-        <footer className="mt-auto border-t border-line bg-white">
-          <div className="mx-auto w-full max-w-5xl px-4 py-6 text-xs text-sub">
-            {/* 入口のサイトへ（試験を選ぶページ）。ほかの試験の対策サイトも見られるように、いちばん上に目立たせて置く */}
-            <p className="mb-3">
-              <a
-                href={PORTAL_ORIGIN}
-                className="inline-flex min-h-11 items-center text-sm font-bold text-navy underline underline-offset-4 hover:no-underline"
-                data-testid="portal-link"
-              >
-                {SITE_NAME}のトップ（ほかの試験を選ぶ）
-              </a>
-            </p>
-            <p>{DISCLAIMER}</p>
-            {/* 規約とポリシーは、すべてのサイトで共通の文書（入口のサイトに置いている。src/lib/brand.ts） */}
-            <p className="mt-2 flex flex-wrap gap-x-4">
-              <a href={TERMS_URL} className="underline underline-offset-4 hover:no-underline">
-                利用規約
-              </a>
-              <a href={PRIVACY_URL} className="underline underline-offset-4 hover:no-underline">
-                プライバシーポリシー
-              </a>
-            </p>
-            <p className="mt-2">© 2026 {SITE_NAME}</p>
-          </div>
-        </footer>
+        {/* フッター（packages/ui/src/SiteFooter.tsx。すべてのサイトで同じ形）。規約とポリシーは、入口のサイトにある共通の文書（src/lib/brand.ts） */}
+        <SiteFooter
+          siteName={SITE_NAME}
+          examName={APP_NAME}
+          portalHref={PORTAL_ORIGIN}
+          links={[
+            { href: TERMS_URL, label: "利用規約", external: true },
+            { href: PRIVACY_URL, label: "プライバシーポリシー", external: true },
+          ]}
+          disclaimer={DISCLAIMER}
+          widthClass="max-w-5xl"
+        />
       </body>
     </html>
   );

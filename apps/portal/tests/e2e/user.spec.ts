@@ -3,9 +3,14 @@
   ログインした人の通し確認（入口のマイページ。2026-11-29 docs/spec/10-multi-exam.md 9-11。CF-6 から手元の API で）
   ================================================================
     1. ログインすると、戻り先（/mypage）へ移り、ヘッダーが「マイページ・ログアウト」になる
-    2. /mypage に、連続学習日数と、勉強している試験のカード（基本情報）が出る（手元の API の getPortalOverview の本物の結果）
-    3. 表示の確かめ：API の結果をサンプルのデータに差しかえて、2つの試験のカードの中身
+    2. /mypage に、今日のまとめ（連続学習日数）と、勉強している試験の行（基本情報）が出る（手元の API の getPortalOverview の本物の結果）
+    3. 表示の確かめ：API の結果をサンプルのデータに差しかえて、2つの試験の行の並び（最近解いた順）と、行を開いた中身
        （合格の目安までの距離・AWS AI の注記・苦手な分野・次にやることのリンク・各試験のマイページへのリンク）を確かめる
+
+  2026-12-05 にマイページを組み直した（開発者の依頼「長くて見にくいので、デザインを再構成して」。src/components/mypage/OverviewView.tsx）。
+  試験ごとの大きなカードが「1〜2行の行」になり、くわしい数字・次にやること・各試験のマイページへのリンクは、
+  行の2行め（details の summary）を押して開いた中に移りました。閉じた details の中は画面に出ていない（ロールで探せない）ので、
+  テストでは先に行を開いてから確かめます（openRow）。連続学習日数の「最長 9日」は、タイル（streak-longest）に分かれました。
     4. どの試験も勉強していなければ、試験を選ぶ案内が出る（これもサンプルのデータで）
     5. ログアウトすると、ヘッダーが「ログイン」に戻る
 
@@ -72,6 +77,16 @@ async function fakeOverview(page: Page, overview: PortalOverview) {
   await page.route("**/api/v1/getPortalOverview", (route) => route.fulfill({ json: overview }));
 }
 
+/**
+ * 試験の行を開く（2行め＝ details の summary を押す）。
+ *
+ * @param row 試験の行（exam-card-<id>）
+ */
+async function openRow(row: ReturnType<Page["getByTestId"]>) {
+  await row.locator("summary").click();
+  await expect(row.locator("details")).toHaveAttribute("open", "");
+}
+
 /** テスト用の利用者でログインして、マイページに移るまで待つ */
 async function login(page: Page) {
   await page.goto("/login?next=%2Fmypage");
@@ -100,7 +115,7 @@ async function solveOneFeQuestion(page: Page) {
   expect(submitted.ok(), await submitted.text()).toBe(true);
 }
 
-test("ログインすると、マイページに連続学習日数と、勉強している試験（基本情報）のカードが出る。ログアウトで戻る", async ({ page }) => {
+test("ログインすると、マイページに連続学習日数と、勉強している試験（基本情報）の行が出る。ログアウトで戻る", async ({ page }) => {
   await login(page);
   await solveOneFeQuestion(page);
   await page.reload();
@@ -109,6 +124,7 @@ test("ログインすると、マイページに連続学習日数と、勉強�
   const fe = page.getByTestId("exam-card-fe");
   await expect(fe).toBeVisible();
   await expect(fe).toContainText("基本情報技術者試験 科目B");
+  await openRow(fe);
   /*
     リンク先は、基本情報のサイトのマイページ。サイトの URL は API の env の FE_ORIGIN で決まり、手元では http://localhost:3000 のはずですが、
     2026-12-02 の時点の cf dev では FE_ORIGIN が空で届き、API が既定の本番の URL（https://fe.study-shiken.com）を使っています
@@ -124,23 +140,37 @@ test("ログインすると、マイページに連続学習日数と、勉強�
   await expect(page.locator("header").getByRole("link", { name: "ログイン", exact: true })).toBeVisible();
 });
 
-test("試験のカードの中身（サンプルのデータ）：合格の目安までの距離・注記・苦手な分野・次にやること（最大3つ）", async ({ page }) => {
+test("試験の行の並びと中身（サンプルのデータ）：合格の目安までの距離・注記・苦手な分野・次にやること（最大3つ）", async ({ page }) => {
   await fakeOverview(page, SAMPLE);
   await login(page);
-  await expect(page.getByTestId("streak")).toContainText("4日");
-  await expect(page.getByTestId("streak")).toContainText("最長 9日");
+  await expect(page.getByTestId("streak-current")).toContainText("4日");
+  await expect(page.getByTestId("streak-longest")).toContainText("9日");
+
+  // 最近解いた順：AWS AI（11/29）が、基本情報（11/28）より上
+  const rows = page.locator('[data-testid^="exam-card-"]');
+  await expect(rows.first()).toHaveAttribute("data-testid", "exam-card-aif");
+  // まだ解いていない試験は、下の「ほかの試験も始めてみる」に出る
+  await expect(page.getByTestId("not-started").getByRole("link", { name: "情報処理安全確保支援士 科目A-2" })).toBeVisible();
 
   const fe = page.getByTestId("exam-card-fe");
   await expect(fe).toContainText("基本情報技術者試験 科目B");
-  await expect(fe).toContainText("最後に解いた日：2026年11月28日");
+  // 「続きを解く」は、次にやることの1つめへ（読み上げでは、何を解くのかまで伝える）
+  await expect(fe.getByRole("link", { name: "続きを解く：苦手な「整列（ソート）」を1問ずつ解く" })).toHaveAttribute(
+    "href",
+    "https://fe.study-shiken.com/single?sub=sort",
+  );
+  await openRow(fe);
+  await expect(fe).toContainText("2026年11月28日");
   await expect(fe.getByTestId("pass")).toContainText("最近の模擬試験の得点 550点／合格ライン 600点");
   await expect(fe.getByTestId("pass")).toContainText("あと50点");
   await expect(fe.getByTestId("weak")).toContainText("整列（ソート）（正答率 33%）");
   await expect(fe.getByRole("listitem").filter({ hasText: /解く|解き直す|出さない/ })).toHaveCount(3);
-  await expect(fe.getByRole("link", { name: "模擬試験 第3回を解く" })).toHaveAttribute("href", "https://fe.study-shiken.com/mock/3");
+  // 「続きを解く：…」のリンクと区別するため exact で探す
+  await expect(fe.getByRole("link", { name: "模擬試験 第3回を解く", exact: true })).toHaveAttribute("href", "https://fe.study-shiken.com/mock/3");
   await expect(fe.getByRole("link", { name: /のマイページを見る$/ })).toHaveAttribute("href", "https://fe.study-shiken.com/mypage");
 
   const aif = page.getByTestId("exam-card-aif");
+  await openRow(aif);
   await expect(aif.getByTestId("pass")).toContainText("最近の模擬試験の正答率 75%／このサイトの目安 70%");
   await expect(aif.getByTestId("pass")).toContainText("目安を超えています");
   await expect(aif.getByTestId("pass")).toContainText("本番の 700/1000 はスケールスコアで");

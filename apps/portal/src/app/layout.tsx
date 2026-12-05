@@ -19,8 +19,11 @@ import Link from "next/link";
 
 import { PWA_THEME_COLOR } from "@study-shiken/ui/pwa";
 import { PullToRefresh } from "@study-shiken/ui/PullToRefresh";
+import { HEADER_BRAND_LINK, HEADER_INNER, HEADER_NAV_LINK } from "@study-shiken/ui/header-styles";
 import { JpPhrase } from "@study-shiken/ui/JpPhrase";
+import { Logo } from "@study-shiken/ui/Logo";
 import { ServiceWorkerRegister } from "@study-shiken/ui/ServiceWorkerRegister";
+import { SiteFooter } from "@study-shiken/ui/SiteFooter";
 
 import { HeaderAuth } from "@/components/HeaderAuth";
 import { MobileMenu } from "@/components/MobileMenu";
@@ -65,9 +68,6 @@ export const viewport: Viewport = {
  */
 const NAV = [{ href: "/about", label: "運営者について" }];
 
-/** フッターのリンクの見た目（押せる高さを 44px 以上にする。docs/design/guidelines.md） */
-const FOOTER_LINK = "inline-flex min-h-11 items-center text-navy underline underline-offset-4 hover:no-underline";
-
 /**
  * ルートレイアウト。
  * LayoutProps<"/"> は Next.js 16 が自動で用意する型で、children（中に入る画面）を含みます。
@@ -93,17 +93,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           PC の見た目は変わらない。
           safe-x ＝ ホーム画面から開いたときに、iPhone を横にしたときの切り欠き（ノッチ）とヘッダーの文字が重ならないようにする（globals.css）。
         */}
-        <header className="safe-x relative bg-navy text-white">
-          <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-5 gap-y-1 px-4 py-2">
-            <Link href="/" className="inline-flex min-h-11 items-center text-lg font-bold focus-visible:outline-3 focus-visible:outline-white">
-              {SITE_NAME}
+        {/*
+          site-header ＝ 紺から少し深い紺へ変わる帯（packages/ui/src/brand.css）。中の部品の見た目は packages/ui/src/header-styles.ts で、
+          すべてのサイトとそろえている（2026-12-05 docs/design/brand.md）。
+        */}
+        <header className="site-header safe-x relative">
+          <div className={`${HEADER_INNER} max-w-5xl justify-between`}>
+            {/* ロゴ（シンボル＋「スタディしけん」。packages/ui/src/Logo.tsx）。入口のサイトなので、試験の名前は添えない */}
+            <Link href="/" className={HEADER_BRAND_LINK}>
+              <Logo tone="onDark" size="lg" siteName={SITE_NAME} />
             </Link>
             {/*
               PC（640px 以上）のリンクの並び。スマホでは隠して（max-sm:hidden）、かわりに MobileMenu を出す
               （スマホでは、ログインしているとヘッダーが2段になっていたため。2026-11-29）。
             */}
-            <nav aria-label="サイトの案内" className="flex flex-wrap items-center gap-x-4 text-sm font-bold max-sm:hidden">
-              <Link href="/about" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-3 focus-visible:outline-white">
+            <nav aria-label="サイトの案内" className="flex flex-wrap items-center gap-x-2 text-sm font-bold max-sm:hidden">
+              <Link href="/about" className={HEADER_NAV_LINK}>
                 運営者について
               </Link>
               <HeaderAuth />
@@ -113,32 +118,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </header>
         {children}
-        {/* safe-bottom ＝ ホーム画面から開いたときに、iPhone の画面の下の帯（ホームバー）と重ならないようにする（globals.css） */}
-        <footer className="safe-bottom mt-auto border-t border-line bg-white">
-          <div className="mx-auto w-full max-w-5xl px-4 py-6 text-sm">
-            {/*
-              flex-wrap ＝ 入りきらないときは折り返す。
-              スマホ（max-sm）では、折り返すと「プライバシーポリシー」だけが2行めに落ちて不ぞろいに見えたので、
-              1行に1つずつ縦に並べる（2026-11-29）
-            */}
-            <ul className="flex flex-wrap gap-x-5 max-sm:flex-col">
-              <li>
-                <Link href="/about" className={FOOTER_LINK}>
-                  運営者について
-                </Link>
-              </li>
-              {LEGAL_LINKS.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className={FOOTER_LINK}>
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-3 text-xs text-sub">{DISCLAIMER}</p>
-            <p className="mt-2 text-xs text-sub">© 2026 {SITE_NAME}</p>
-          </div>
-        </footer>
+        {/*
+          フッター（packages/ui/src/SiteFooter.tsx。すべてのサイトで同じ形）。入口のサイト自身なので「トップ（ほかの試験を選ぶ）」のリンクは出さない。
+          safe-bottom ＝ ホーム画面から開いたときに、iPhone の画面の下の帯（ホームバー）と重ならないようにする（globals.css）
+        */}
+        <SiteFooter
+          siteName={SITE_NAME}
+          className="safe-bottom"
+          links={[{ href: "/about", label: "運営者について" }, ...LEGAL_LINKS.map((l) => ({ ...l, external: true }))]}
+          disclaimer={DISCLAIMER}
+        />
       </body>
     </html>
   );

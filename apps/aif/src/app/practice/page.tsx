@@ -45,7 +45,7 @@ export default function PracticeIndexPage() {
       <div className="space-y-8">
         {DOMAINS.map((d) => (
           <section key={d.id} aria-labelledby={`domain-${d.id}`}>
-            <h2 id={`domain-${d.id}`} className="mb-1 text-lg font-bold text-navy">
+            <h2 id={`domain-${d.id}`} className="section-title mb-1">
               分野{d.id}：{d.name}
             </h2>
             <p className="mb-3 text-sm text-sub">配点 {d.weight}%</p>

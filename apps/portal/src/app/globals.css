@@ -20,6 +20,8 @@
 @import "../../../../packages/ui/src/jp-wrap.css";
 /* 5つのアプリで共通の、文字の描き方・見出しの字間などの仕上げ（packages/ui/src/polish.css。2026-12-01） */
 @import "../../../../packages/ui/src/polish.css";
+/* スタディしけん のブランドの見た目（ヘッダーの帯・まとまりの見出し・ヒーロー・札・大きな数字。packages/ui/src/brand.css・docs/design/brand.md。2026-12-05） */
+@import "../../../../packages/ui/src/brand.css";
 /*
   共通の部品（packages/ui）の中のクラス名も、Tailwind に探させる（MX-4）。
   Tailwind はこのアプリのフォルダの中を自動で探すが、アプリの外（リポジトリの packages/）は探さないため。

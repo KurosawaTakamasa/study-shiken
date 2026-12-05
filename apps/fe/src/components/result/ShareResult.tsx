@@ -73,7 +73,7 @@ export function ShareResult({ attemptId, shareToken }: { attemptId?: string; sha
 
   return (
     <section className="mb-8 rounded-lg border border-line bg-paper p-4 sm:p-6" aria-labelledby="share-title">
-      <h2 id="share-title" className="mb-2 text-lg font-bold text-navy">
+      <h2 id="share-title" className="section-title mb-2">
         結果をシェアする
       </h2>
       {state.kind !== "ready" && (

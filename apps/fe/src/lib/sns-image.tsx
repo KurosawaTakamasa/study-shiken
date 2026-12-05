@@ -27,6 +27,8 @@
 
 import { ImageResponse } from "next/og";
 
+import { LogoMark } from "@study-shiken/ui/Logo";
+
 import { SITE_NAME, SITE_ORIGIN } from "../../shared/brand";
 import { CATEGORY_LABELS, CHOICES, type Block, type QuestionBody } from "@/types/question";
 
@@ -236,7 +238,11 @@ export async function renderSnsImage(body: QuestionBody): Promise<ImageResponse>
             borderTop: `4px solid ${COLOR.accent}`,
           }}
         >
-          <div style={{ display: "flex", fontSize: 30, fontWeight: 700, color: COLOR.navy }}>{SITE_NAME}</div>
+          {/* ロゴのシンボル（packages/ui/src/Logo.tsx。2026-12-05 docs/design/brand.md） */}
+          <div style={{ display: "flex", alignItems: "center", fontSize: 30, fontWeight: 700, color: COLOR.navy }}>
+            <LogoMark size={44} tone="onLight" style={{ marginRight: 14 }} />
+            {SITE_NAME}
+          </div>
           <div style={{ display: "flex", fontSize: 24 }}>{`本番CBTに近い画面で練習　${SITE_ORIGIN.replace("https://", "")}`}</div>
         </div>
       </div>

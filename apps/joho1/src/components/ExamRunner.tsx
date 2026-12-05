@@ -251,7 +251,7 @@ export function ExamRunner({
       {/* grid-cols-1 ＝ 1列の幅を画面の幅までにする（プログラムのような横に長い中身で、列が広がってはみ出さないように） */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <Card as="section" aria-labelledby="q-title" data-testid="question">
-          <h2 id="q-title" className="mb-1 text-lg font-bold text-navy">
+          <h2 id="q-title" className="section-title mb-1">
             {labels.get(q.id)}
             <span className="ml-2 text-sm font-normal text-sub">（配点 {q.points}）</span>
           </h2>

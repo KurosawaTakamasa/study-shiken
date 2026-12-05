@@ -171,7 +171,7 @@ export function PythonTranslator({
       <div className="grid gap-6 md:grid-cols-2">
         {/* ---- 左：Python を書く ---- */}
         <Card as="section" aria-labelledby={`${id}-py-heading`} className="min-w-0">
-          <h2 id={`${id}-py-heading`} className="mb-3 text-lg font-bold text-navy">
+          <h2 id={`${id}-py-heading`} className="section-title mb-3">
             Python を書く
           </h2>
 
@@ -237,7 +237,7 @@ export function PythonTranslator({
 
         {/* ---- 右：訳した擬似言語 ---- */}
         <section aria-labelledby={`${id}-out-heading`} className="min-w-0">
-          <h2 id={`${id}-out-heading`} className="mb-3 text-lg font-bold text-navy">
+          <h2 id={`${id}-out-heading`} className="section-title mb-3">
             訳した擬似言語
           </h2>
           {/* role="status" ＝ 訳し終わって中の文が変わったら、読み上げソフトが読む（枠は、訳す前から置いておく） */}

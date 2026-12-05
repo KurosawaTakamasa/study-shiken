@@ -1,0 +1,180 @@
+/*
+  ================================================================
+  スタディしけん のブランドの見た目（すべてのアプリで共通。各アプリの globals.css が polish.css のあとに読み込む）
+  ================================================================
+  2026-12-05 開発者の依頼「プロが作ったようなアプリにしたい」。決まりの全体は docs/design/brand.md にあります。
+  ここには、その決まりを CSS にしたものを置きます。
+    1. 足した色・影の「トークン」（@theme。Tailwind のクラス bg-tint・shadow-raised などとして使える）
+    2. 何度も使う見た目のまとまり（@layer components。.section-title・.hero-panel・.chip・.num-display など）
+
+  ■ トークンとは
+    色や影などの値に名前を付けたもの。画面ごとに #1f3a68 のような値を書かず、名前（navy）で書いておくと、
+    あとで値を変えるときに1か所で済み、どの画面も同じ値になる。
+    今までの色（navy・ink・sub・line など）は、各アプリの globals.css の @theme にそのまま置いている（値も変えていない）。
+
+  ■ @layer components にする理由
+    Tailwind の決まりで、components の層は utilities（mb-3・text-sm など、画面ごとに付けるクラス）より弱い。
+    そのため、画面の側で「この見出しだけ余白を変えたい」ときは、ふつうにクラスを足せば上書きできる。
+*/
+
+@theme {
+  /* 紺の、少し深い色。ヘッダーの帯を、上から下へ少しずつ深くする（平らな色より、奥行きが出る） */
+  --color-navy-deep: #172d52;
+  /*
+    紺のごく薄い色。ヒーロー（トップのいちばん上の枠）・札（.chip）・数字のタイルの背景に使う。
+    この上に紺の文字（navy）を置いたときの明るさの差は 10.1:1（WCAG AA の 4.5:1 を大きく超える）。
+  */
+  --color-tint: #eef3fa;
+  /*
+    オレンジ（accent）を「文字」に使うときの濃い色。accent（#e8833a）は白の背景で 2.7:1 しかなく、文字には使えないため、
+    文字にするときはこちら（白で 4.8:1）。accent は線・丸・付箋など、文字でないものに使う。
+  */
+  --color-accent-ink: #b25a12;
+
+  /*
+    影の段階（3つだけ。強い影は使わない）。
+      card   … ふつうのカード。紙が少し浮いて見える程度
+      raised … ヒーロー・メニューなど、ひとつ上に重なっているもの
+      focus  … キーボードで選んだときの枠のまわり（ボタンの focus-visible の枠に足す）
+  */
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 2px 8px rgb(16 24 40 / 0.04);
+  --shadow-raised: 0 1px 2px rgb(16 24 40 / 0.05), 0 12px 32px -12px rgb(31 58 104 / 0.22);
+}
+
+@layer components {
+  /*
+    サイトのヘッダーの帯（すべてのサイト）。
+    紺から、少し深い紺へ、上から下に少しずつ変える。下のふちに、ごく薄い白の線を1本引いて、本文との境目をはっきりさせる。
+    上のほうの色は navy のままなので、スマホのブラウザの上の帯（theme-color ＝ navy）と、つながって見える。
+  */
+  .site-header {
+    background: linear-gradient(180deg, var(--color-navy) 0%, var(--color-navy-deep) 100%);
+    box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.08);
+    color: #fff;
+  }
+
+  /*
+    まとまり（section）の見出し h2。左に、ロゴの丸と同じオレンジの短い縦線を付ける。
+    文字の大きさ・太さだけでなく、形でも「ここから新しいまとまり」と分かるようにするため（brand.md の 5章）。
+    縦線は中身が空の飾り（content: ""）なので、読み上げソフトには何も読まれない。
+  */
+  .section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    font-size: 1.1875rem; /* 19px。本文（16px）と カードの中の見出し（16px 太字）の間をはっきり分ける */
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--color-navy);
+  }
+  .section-title::before {
+    content: "";
+    flex-shrink: 0;
+    align-self: center;
+    width: 4px;
+    height: 1.05em;
+    border-radius: 2px;
+    background: var(--color-accent);
+  }
+
+  /*
+    トップのいちばん上の枠（ヒーロー）。白から、ごく薄い紺へ変わる背景に、右上にだけ、ロゴの丸と同じオレンジをごく薄く広げる。
+    ほかのカードより角を大きく丸め、影を少し強くして、「このページの入口」だと分かるようにする。
+  */
+  .hero-panel {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgb(31 58 104 / 0.1);
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(90% 120% at 100% 0%, rgb(232 131 58 / 0.1) 0%, transparent 55%),
+      linear-gradient(180deg, #ffffff 0%, var(--color-tint) 100%);
+    box-shadow: var(--shadow-raised);
+    padding: 1.75rem 1.25rem;
+  }
+  @media (width >= 40rem) {
+    .hero-panel {
+      padding: 2.5rem 2.5rem 2.25rem;
+    }
+  }
+  /*
+    スマホの幅では、枠を画面の端まで広げる（左右の余白 1rem の外まで出し、角の丸みと左右の線をなくす）。
+    枠の内側の余白の分だけ文字の幅が狭くなり、見出しが言葉の途中で折れやすくなったため（2026-12-05 に iPhone 13 で確かめた）。
+    端まで広げると、文字の幅は枠のないときと同じになる。
+  */
+  @media (width < 40rem) {
+    .hero-panel {
+      margin-inline: -1rem;
+      /* 上は、画面の本文の上の余白（py-10 ＝ 2.5rem）の分だけ引き上げて、ヘッダーのすぐ下に付ける（間に灰色の帯が残らないように） */
+      margin-top: -2.5rem;
+      border-radius: 0;
+      border-inline: 0;
+      padding: 1.75rem 1rem 1.5rem;
+    }
+  }
+
+  /*
+    ヒーローの見出しの上に出す小さなラベル（例：「基本情報技術者試験 対策」）。
+    字の間を広く取り、オレンジの丸を頭に付ける（ロゴの丸と同じ印で、ブランドのつながりを出す）。
+  */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-navy);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: var(--color-accent);
+  }
+
+  /*
+    札（このサイトの要点「無料」「登録なしで解ける」など）。
+    枠線の札は、ボタン（secondary）と形が似ていて「押せる」と思われやすかったので、薄い紺の面に変え、
+    頭に ✓ を付けて「押すものではなく、約束ごとの一覧」だと分かるようにする。
+    ✓ は CSS で付ける飾り（テストや読み上げが読む文字には入らない）。
+  */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 9999px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgb(31 58 104 / 0.14);
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--color-navy);
+  }
+  .chip::before {
+    content: "✓" / "";
+    color: var(--color-ok);
+    font-weight: 800;
+  }
+
+  /*
+    大きな数字（結果の正答率・得点など）。
+    字の幅をそろえ（tabular-nums ＝ 1 と 8 が同じ幅。数字が変わっても並びが動かない）、字の間を少し詰め、行の高さを 1 にする。
+    単位（% や 点）は、数字のとなりに .num-unit で小さく添える（数字のほうが先に目に入るように）。
+  */
+  .num-display {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum", "palt";
+    letter-spacing: -0.02em;
+    line-height: 1;
+    font-weight: 800;
+  }
+  .num-unit {
+    margin-left: 0.15em;
+    font-size: 0.5em;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+}
