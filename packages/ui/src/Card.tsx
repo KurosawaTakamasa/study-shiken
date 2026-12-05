@@ -35,7 +35,7 @@ export function Card({
     // 2026-12-01（UI の見直し）：角を大きめに丸め、枠を薄く、影をやわらかくして、紙が少し浮いて見えるようにした
     // 2026-12-05：影の値は brand.css のトークン shadow-card（--shadow-card）に移した（値は同じ。ほかの部品と影をそろえるため）
     <Tag
-      className={`rounded-xl border border-line/70 bg-paper p-4 shadow-card sm:p-5 ${className}`}
+      className={`ui-card rounded-xl border border-line/70 bg-paper p-4 shadow-card sm:p-5 ${className}`}
       {...rest}
     >
       {children}

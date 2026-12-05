@@ -22,10 +22,18 @@
     どの利用者の設定を変えるかは、API がログインの印（cookie）で決めます。この画面から利用者の ID は送りません。
     ゲストの案内は表示を分けているだけで、守っているのは API です（ログインの印がなければ、変更の要求は 401 で断られる）。
 
+  ■ スマホ・タブレットの見た目（2026-12-06 開発者の依頼「note のアプリの設定の画面のような形に」。docs/design/brand.md の 10章）
+    いちばん上に「設定の行」（SettingsGroup・SettingsRow）を出す：左に項目、右に今の値と「＞」。押すと、このページの中の
+    変更のフォーム（#password・#email）へ移る。今の登録メールアドレスの枠と「マイページに戻る」は、行と上の帯（「＜」）に
+    同じものがあるので、スマホの見た目では隠す（mob:hidden）。フォームとその動きは、PC と同じものをそのまま使う。
+    アカウントの削除（退会）の行は置かない：入口のサイトには退会の手続きの画面がなく（基本情報のサイトの /mypage/delete だけ）、
+    新しい行き先を作らない決まりのため。
+
   "use client" にしているのは、ログイン状態や本人の属性がブラウザで読むものだからです。
 */
 
 import { getSessionUser } from "@study-shiken/ui/api/auth-client";
+import { SettingsGroup, SettingsRow } from "@study-shiken/ui/MobileParts";
 import { useCallback, useEffect, useState } from "react";
 
 import { LinkButton } from "@/components/ui/Button";
@@ -104,7 +112,17 @@ export function AccountSettings() {
 
   return (
     <div className="space-y-6" data-testid="account-settings">
-      <Card as="section" aria-labelledby="current-title">
+      {/* スマホ・タブレットの見た目のときだけの、設定の行（押すと下のフォームへ移る） */}
+      <div className="hidden mob:block">
+        <SettingsGroup title="アカウント">
+          {/* メールアドレスは本人の画面なので出してよい。長いときは「…」で切る（行の中の truncate） */}
+          <SettingsRow label="メールアドレス" value={email} href="#email" />
+          <SettingsRow label="パスワード" value="変更する" href="#password" />
+          {/* ログインの方法は、今はメールアドレスとパスワードだけ（変える画面はないので、押せない行） */}
+          <SettingsRow label="ログインの方法" value="メールアドレスとパスワード" />
+        </SettingsGroup>
+      </div>
+      <Card as="section" aria-labelledby="current-title" className="mob:hidden">
         <h2 id="current-title" className="mb-2 text-lg font-bold text-navy">
           今の登録メールアドレス
         </h2>
@@ -116,9 +134,14 @@ export function AccountSettings() {
           ログインに使うアドレスです。基本情報 科目B・AWS 認定の各サイトと共通のアカウントなので、ここで変えると、すべてのサイトで変わります。
         </p>
       </Card>
-      <PasswordForm email={email} policy={PASSWORD_POLICY} />
-      <EmailForm currentEmail={email} onChanged={() => void loadEmail()} />
-      <p>
+      {/* id ＝ スマホの設定の行（#password・#email）からの移動先。scroll-mt-16 で、上に残る題の帯に見出しが隠れないようにする */}
+      <div id="password" className="scroll-mt-16">
+        <PasswordForm email={email} policy={PASSWORD_POLICY} />
+      </div>
+      <div id="email" className="scroll-mt-16">
+        <EmailForm currentEmail={email} onChanged={() => void loadEmail()} />
+      </div>
+      <p className="mob:hidden">
         <LinkButton href="/mypage" variant="secondary">
           マイページに戻る
         </LinkButton>

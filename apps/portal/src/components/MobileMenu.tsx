@@ -5,7 +5,7 @@
   ================================================================
   スマホでは、ヘッダーのリンク（運営者について・マイページ・ログアウト）が入りきらず、
   ログインしているときにヘッダーが2段になっていました。そこでスマホでは、ヘッダーを「サイトの名前」と「メニュー」ボタンの1段にまとめ、
-  リンクはボタンを押すと開くメニューの中に並べます。PC（640px 以上）では、この部品は出しません（sm:hidden）。
+  リンクはボタンを押すと開くメニューの中に並べます。PC の見た目（幅 1024px 以上か「PC」を選んだとき）では、この部品は出しません（desk:hidden。2026-12-06 からタブレットもスマホと同じ形）。
   PC のヘッダーは今までどおり（layout.tsx のリンクの並びと HeaderAuth）です。
 
   ■ AWS AI のアプリ（apps/aif/src/components/MobileMenu.tsx）と同じ形にしている理由
@@ -82,7 +82,7 @@ export function MobileMenu({ nav }: { nav: { href: string; label: string }[] }) 
   }, [open]);
 
   return (
-    <div ref={wrapRef} className="ml-auto shrink-0 sm:hidden">
+    <div ref={wrapRef} className="ml-auto shrink-0 desk:hidden">
       <button
         ref={buttonRef}
         type="button"

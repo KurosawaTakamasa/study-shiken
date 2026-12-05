@@ -1,0 +1,119 @@
+/*
+  ================================================================
+  表示の切り替え（スマートフォン｜PC）と、画面の幅の決まり（2026-12-06 開発者の依頼。docs/design/brand.md の 10章）
+  ================================================================
+  各アプリの globals.css が、tailwindcss のあとで読み込みます。
+
+  ■ 何をするファイルか
+    利用者はフッターで「表示：スマートフォン｜PC」を選べます（既定は「画面の幅に合わせる」）。
+    選んだものは、ページの読み込みの最初に動く小さなスクリプト（display-prefs.ts）が、<html> のクラスにします。
+      html.view-sp … 「スマートフォン」を選んだ（PC の広い画面でも、スマホの見た目にする）
+      html.view-pc … 「PC」を選んだ（スマホでも、PC の見た目にする）
+      どちらもない … 画面の幅に合わせる（今までどおり）
+
+    Tailwind の sm:・md:・lg:（画面の幅が〜以上のときだけ効く書き方）は、ふつうは画面の幅だけで決まります。
+    ここで、その決まりを「画面の幅、または <html> のクラス」で決まるように書きかえます（@custom-variant ＝ Tailwind の
+    「〜のときだけ効く」書き方を、自分で決めるしくみ。同じ名前で書くと、もとの決まりを置きかえる）。
+    こうすると、どのページのクラスも書きかえずに、全サイトで切り替えが効きます。
+
+  ■ 新しく足す書き方
+    mob:  … スマホ・タブレットの見た目のときだけ効く（幅 1024px 未満、または「スマートフォン」を選んだとき。「PC」を選んだときは効かない）
+    desk: … PC の見た目のときだけ効く（mob: の反対）
+    note のアプリのような見せ方（下のタブバー・横に流れるカード・暗い背景など）は、mob: で書きます。
+
+  ■ なぜ各アプリの globals.css に「写し」を置くのか
+    @custom-variant は、Tailwind を読み込んだファイル（各アプリの globals.css）に直接書かないと効きませんでした
+    （Next.js の Turbopack は、@import したファイルを別々に組み立てるため。2026-12-06 に試して分かった）。
+    そこで、このファイルの「写しの始まり」から「写しの終わり」までを、各アプリの globals.css にそのまま写しています。
+    ここを直したら、node packages/ui/scripts/sync-view-mode.mjs で全アプリの写しを作り直します
+    （写しが同じかどうかは、テスト view-mode.test.ts が確かめます）。
+
+  ■ &:where(html.view-sp *) の意味
+    「view-sp のクラスが付いた <html> の中にある要素」。:where() で包むと、セレクタの強さ（詳細度）が増えないので、
+    今までの sm: と同じ強さのまま、ほかのクラスとの勝ち負けが変わりません。
+*/
+
+/* ==== view-mode.css の写しの始まり（packages/ui/src/view-mode.css。直すときはそちらを直して sync-view-mode.mjs を動かす） ==== */
+/* 640px 以上（「スマートフォン」を選んだときは効かない。「PC」を選んだときは、幅にかかわらず効く） */
+@custom-variant sm {
+  @media (width >= 40rem) {
+    &:where(html:not(.view-sp) *) {
+      @slot;
+    }
+  }
+  &:where(html.view-pc *) {
+    @slot;
+  }
+}
+
+/* 768px 以上 */
+@custom-variant md {
+  @media (width >= 48rem) {
+    &:where(html:not(.view-sp) *) {
+      @slot;
+    }
+  }
+  &:where(html.view-pc *) {
+    @slot;
+  }
+}
+
+/* 1024px 以上 */
+@custom-variant lg {
+  @media (width >= 64rem) {
+    &:where(html:not(.view-sp) *) {
+      @slot;
+    }
+  }
+  &:where(html.view-pc *) {
+    @slot;
+  }
+}
+
+/* 640px 未満（「スマートフォン」を選んだときは、幅にかかわらず効く。「PC」を選んだときは効かない） */
+@custom-variant max-sm {
+  @media (width < 40rem) {
+    &:where(html:not(.view-pc) *) {
+      @slot;
+    }
+  }
+  &:where(html.view-sp *) {
+    @slot;
+  }
+}
+
+/* スマホ・タブレットの見た目（1024px 未満。「スマートフォン」を選んだときは幅にかかわらず。「PC」を選んだときは効かない） */
+@custom-variant mob {
+  @media (width < 64rem) {
+    &:where(html:not(.view-pc) *) {
+      @slot;
+    }
+  }
+  &:where(html.view-sp *) {
+    @slot;
+  }
+}
+
+/* PC の見た目（mob: の反対） */
+@custom-variant desk {
+  @media (width >= 64rem) {
+    &:where(html:not(.view-sp) *) {
+      @slot;
+    }
+  }
+  &:where(html.view-pc *) {
+    @slot;
+  }
+}
+
+/*
+  暗い表示のとき（<html> の is-dark。付けるかどうかは display-prefs.ts のスクリプトが決める）。
+  問題を解く画面・結果の画面（data-focus-screen の印がある画面）では、暗い表示にしない（本番の CBT に近い白い画面のまま。
+  開発者の決定 2026-12-06）。:has() ＝「中に〜を含む要素」を選ぶ CSS の書き方。
+*/
+@custom-variant dark {
+  &:where(html.is-dark:not(:has([data-focus-screen])) *) {
+    @slot;
+  }
+}
+/* ==== view-mode.css の写しの終わり ==== */

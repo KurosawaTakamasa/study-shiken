@@ -29,7 +29,13 @@
     "./api/auth-client": "./src/api/auth-client.ts",
     "./api/use-auth-status": "./src/api/use-auth-status.ts",
     "./api/server": "./src/api/server.ts",
-    "./testing/local-user": "./src/testing/local-user.ts"
+    "./testing/local-user": "./src/testing/local-user.ts",
+    "./icons": "./src/icons.tsx",
+    "./BottomTabBar": "./src/BottomTabBar.tsx",
+    "./DisplaySwitcher": "./src/DisplaySwitcher.tsx",
+    "./DisplayPrefsScript": "./src/DisplayPrefsScript.tsx",
+    "./display-prefs": "./src/display-prefs.ts",
+    "./MobileParts": "./src/MobileParts.tsx"
   },
   "peerDependencies": {
     "next": "*",

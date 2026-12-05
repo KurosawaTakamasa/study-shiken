@@ -14,6 +14,9 @@
 
 import type { Metadata } from "next";
 
+import { DisplaySwitcher } from "@study-shiken/ui/DisplaySwitcher";
+import { TitleBar } from "@study-shiken/ui/MobileParts";
+
 import { AccountSettings } from "@/components/account/AccountSettings";
 import { PageHeader } from "@/components/ui/Card";
 import { privatePage } from "@/lib/seo";
@@ -31,12 +34,30 @@ export const metadata: Metadata = privatePage(
  */
 export default function AccountPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-8">
-      <PageHeader
-        title="アカウントの設定"
-        description="パスワードと登録メールアドレスを変えられます。基本情報 科目B・AWS 認定の各サイトと共通のアカウントです。"
-      />
+    <main className="mx-auto w-full max-w-3xl px-4 py-8 mob:pt-2">
+      {/* スマホ・タブレットの見た目のときだけの、上に残る題の帯（左の「＜」でマイページへ。packages/ui/src/MobileParts.tsx の TitleBar） */}
+      <TitleBar title="アカウントの設定" backHref="/mypage" backLabel="マイページに戻る" />
+      {/* 見出し（h1）。スマホ・タブレットの見た目では、上の帯に題を出すので、見た目は隠して読み上げだけに残す */}
+      <div className="mob:sr-only">
+        <PageHeader
+          title="アカウントの設定"
+          description="パスワードと登録メールアドレスを変えられます。基本情報 科目B・AWS 認定の各サイトと共通のアカウントです。"
+        />
+      </div>
       <AccountSettings />
+      {/*
+        表示の設定（「表示：スマートフォン｜PC」と色。フッターの切り替えと同じ値を、その端末に覚える。2026-12-06）。
+        ログインしていなくても使えるので、AccountSettings の外に置く。
+        id="display" ＝ マイページや各試験のマイページの「表示の設定」から、ここへ移るための目印。
+      */}
+      <section id="display" aria-labelledby="display-title" className="mt-6 scroll-mt-16 overflow-hidden rounded-2xl border border-line/70 bg-paper">
+        <h2 id="display-title" className="bg-bg px-4 py-2 text-xs font-bold tracking-wide text-sub">
+          表示の設定
+        </h2>
+        <div className="p-4">
+          <DisplaySwitcher variant="settings" />
+        </div>
+      </section>
     </main>
   );
 }

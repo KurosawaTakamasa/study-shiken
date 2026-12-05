@@ -10,10 +10,13 @@
 
 import type { Metadata } from "next";
 
+import { LinkList, TitleBar } from "@study-shiken/ui/MobileParts";
+
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HistoryView } from "@/components/HistoryView";
 import { SingleRecordSection } from "@/components/single/SingleRecordSection";
 import { PageHeader } from "@/components/ui/Card";
+import { PORTAL_ORIGIN, PRIVACY_URL, TERMS_URL } from "@/lib/brand";
 import { loadSingleCatalog } from "@/lib/questions.server";
 import { noindexMetadata } from "@/lib/seo";
 
@@ -29,8 +32,15 @@ export const metadata: Metadata = noindexMetadata({
 /** この端末の記録のページ */
 export default function HistoryPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-8">
-      <Breadcrumbs items={[{ name: "トップ", href: "/" }, { name: "記録", href: "/history" }]} />
+    <main className="mx-auto w-full max-w-3xl px-4 py-8 mob:pt-0">
+      {/*
+        スマホ・タブレットの見た目のときだけ、上に残るすりガラスの題の帯（左に「＜」でトップへ。packages/ui/src/MobileParts.tsx の TitleBar）。
+        帯の題は見た目だけ（読み上げでは下の h1 を読む）。パンくずは、帯の「＜」と役割が重なるので、スマホの見た目では隠す。
+      */}
+      <TitleBar title="記録" backHref="/" backLabel="トップへ戻る" />
+      <div className="mob:hidden">
+        <Breadcrumbs items={[{ name: "トップ", href: "/" }, { name: "記録", href: "/history" }]} />
+      </div>
       <PageHeader
         title="この端末の記録"
         description="解いた結果は、この端末（ブラウザ）の中にだけ保存しています。サーバーには送っていないので、ほかの端末やブラウザからは見えません。ブラウザのサイトのデータを消すと、記録も消えます。"
@@ -47,6 +57,30 @@ export default function HistoryPage() {
         </h2>
         <HistoryView />
       </section>
+      {/*
+        スマホ・タブレットの見た目のときだけ出す、文字と「＞」の行の一覧（note のマイページの下の一覧の形。LinkList）。
+        このサイトはログインがないので、この記録のページを「マイページ」の代わりにして、よく使うページへの入口をまとめる。
+        今あるページへのリンクだけ（新しい機能は作らない）。PC の見た目では、ヘッダーとフッターに同じリンクがあるので出さない。
+      */}
+      <div className="mt-10 hidden mob:block">
+        <LinkList
+          label="ほかのページ"
+          groups={[
+            [
+              { href: "/mock", label: "模擬試験の一覧", icon: "exam" },
+              { href: "/practice", label: "章別の練習の一覧", icon: "practice" },
+              { href: "/single", label: "1問ずつ解く", icon: "single" },
+              { href: "/words", label: "用語を覚える", icon: "words" },
+            ],
+            [
+              { href: "/articles", label: "解説記事", icon: "article" },
+              { href: PORTAL_ORIGIN, label: "スタディしけんのトップ（ほかの試験）", icon: "grid" },
+              { href: TERMS_URL, label: "利用規約", icon: "doc" },
+              { href: PRIVACY_URL, label: "プライバシーポリシー", icon: "doc" },
+            ],
+          ]}
+        />
+      </div>
     </main>
   );
 }

@@ -15,15 +15,25 @@
     3. 分野別の正答率（これまでのすべての受験の合計）
     4. 受験の履歴（新しい順。最初は5回だけ、「すべて表示」で残り）。回の名前を押すと見直し（/result/[attemptId]）
     5. アカウントの設定（入口のサイトの /mypage/account へのリンク。パスワードと登録メールアドレスの変更。2026-11-29）
+
+  ■ スマホ・タブレットの見た目のとき（2026-12-06 開発者の依頼「note のマイページの雰囲気に」。docs/design/brand.md の 10章）
+    上に、すりガラスの題の帯（右上に歯車＝アカウントの設定）、丸い印の行、丸い枠のボタン2つ（アカウントの設定・表示の設定）、
+    連続学習日数の行を出し、いちばん下に、行き先の一覧（文字と「＞」の行）を出す（MobileTop・MobileLinks）。
+    PC の見た目では、これらは出さず、今までどおりの形のまま（hidden mob:block ＝ スマホの見た目のときだけ出す）。
+    PC の「概要」と「アカウントの設定」のまとまりは、スマホの見た目では上と下の形に置きかわるので隠す（mob:hidden）。
+    どれも、今あるデータ（成績の API の値）とページへのリンクだけで組み、新しい情報は足していない。
 */
 
 import { domainName, getExamSpec, type ExamId } from "@study-shiken/cert-core/exam-spec";
 import type { SetRef } from "@study-shiken/cert-core/next-set";
+import { LINK_ROW, LinkList, PillLinks, ProfileHeader, RoundIconLink, StatRow, TitleBar } from "@study-shiken/ui/MobileParts";
+import { Icon } from "@study-shiken/ui/icons";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { fetchMyStats, type MyStatsWithStreak } from "../../lib/backend";
-import { useAuthStatus } from "../../lib/use-auth-status";
+import { signOutUser, useAuthStatus } from "../../lib/use-auth-status";
 import { Button, LinkButton } from "../ui/Button";
 import { Card, Notice } from "../ui/Card";
 import { SingleRecordSection } from "./SingleRecordSection";
@@ -62,7 +72,8 @@ function shortDate(iso: string): string {
  */
 function AccountSettings({ portalOrigin }: { portalOrigin: string }) {
   return (
-    <section aria-labelledby="mypage-account" className="border-t border-line pt-6 text-sm">
+    // スマホの見た目では、下の行き先の一覧（MobileLinks）の「アカウントの設定」に置きかわるので隠す
+    <section aria-labelledby="mypage-account" className="border-t border-line pt-6 text-sm mob:hidden">
       <h2 id="mypage-account" className="mb-1 font-bold text-sub">
         アカウントの設定
       </h2>
@@ -74,6 +85,85 @@ function AccountSettings({ portalOrigin }: { portalOrigin: string }) {
         アカウントの設定へ
       </a>
     </section>
+  );
+}
+
+/**
+ * スマホの見た目のときの、マイページの上の部分（題の帯・丸い印の行・丸い枠のボタン・連続学習日数の行）。
+ *
+ * @param props.portalOrigin 入口のサイトの URL（アカウントの設定・表示の設定）
+ * @param props.streak 連続学習日数（読み込み前は null。そのときは数字の行を出さない）
+ */
+function MobileTop({ portalOrigin, streak }: { portalOrigin: string; streak: MyStatsWithStreak["streak"] | null }) {
+  return (
+    <div className="hidden space-y-4 mob:block">
+      <TitleBar title="マイページ" action={<RoundIconLink href={`${portalOrigin}/mypage/account`} icon="gear" label="アカウントの設定" />} />
+      {/* 丸い印：このサイトではメールアドレスなどを読まないので、人のアイコンにする（今の画面に出していない情報は足さない） */}
+      <ProfileHeader name="マイページ" sub="ログインしています" />
+      <PillLinks
+        items={[
+          { href: `${portalOrigin}/mypage/account`, label: "アカウントの設定", icon: "gear" },
+          { href: `${portalOrigin}/mypage/account#display`, label: "表示の設定", icon: "display" },
+        ]}
+      />
+      {streak && (
+        <StatRow
+          icon="flame"
+          label="連続学習"
+          value={`${streak.current}日`}
+          badge={streak.studiedToday ? "今日は済み" : "今日はまだ"}
+          badgeTone={streak.studiedToday ? "done" : "todo"}
+        />
+      )}
+    </div>
+  );
+}
+
+/**
+ * スマホの見た目のときの、マイページのいちばん下の行き先の一覧（文字と「＞」の行）。
+ * 1つめのまとまりはこのサイトの学習のページ、2つめはアカウントとサイトの案内（今メニューやフッターにあるもの）。
+ *
+ * @param props.portalOrigin 入口のサイトの URL
+ */
+function MobileLinks({ portalOrigin }: { portalOrigin: string }) {
+  const router = useRouter();
+  return (
+    <div className="hidden mob:block">
+      <LinkList
+        label="マイページの行き先"
+        groups={[
+          [
+            { href: "/single?order=wrong", label: "間違えた問題を解き直す", icon: "retry" },
+            { href: "/mock", label: "模擬試験の一覧", icon: "exam" },
+            { href: "/practice", label: "分野別の練習の一覧", icon: "practice" },
+          ],
+          [
+            { href: `${portalOrigin}/mypage/account`, label: "アカウントの設定", icon: "gear" },
+            { href: `${portalOrigin}/mypage/account#display`, label: "表示の設定", icon: "display" },
+            { href: `${portalOrigin}/mypage`, label: "スタディしけんのマイページ（ほかの試験）", icon: "grid" },
+            { href: `${portalOrigin}/about`, label: "運営者について", icon: "info" },
+            { href: `${portalOrigin}/legal/terms`, label: "利用規約", icon: "doc" },
+            { href: `${portalOrigin}/legal/privacy`, label: "プライバシーポリシー", icon: "doc" },
+            {
+              label: "ログアウト",
+              action: (
+                <button
+                  type="button"
+                  className={`${LINK_ROW} focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel`}
+                  onClick={async () => {
+                    await signOutUser();
+                    router.push("/");
+                  }}
+                >
+                  <Icon name="logout" size={22} className="text-sub" />
+                  <span className="flex-1">ログアウト</span>
+                </button>
+              ),
+            },
+          ],
+        ]}
+      />
+    </div>
   );
 }
 
@@ -116,18 +206,22 @@ export function MyPageView({ exam, sets, portalOrigin }: { exam: ExamId; sets: S
   if (error) {
     return (
       <div className="space-y-6">
+        <MobileTop portalOrigin={portalOrigin} streak={null} />
         <Notice kind="error" title="読み込めませんでした">
           <p>{error}</p>
         </Notice>
         <AccountSettings portalOrigin={portalOrigin} />
+        <MobileLinks portalOrigin={portalOrigin} />
       </div>
     );
   }
   if (!stats) {
     return (
       <div className="space-y-6">
+        <MobileTop portalOrigin={portalOrigin} streak={null} />
         <p className="text-sub">成績を読み込んでいます…</p>
         <AccountSettings portalOrigin={portalOrigin} />
+        <MobileLinks portalOrigin={portalOrigin} />
       </div>
     );
   }
@@ -140,7 +234,9 @@ export function MyPageView({ exam, sets, portalOrigin }: { exam: ExamId; sets: S
 
   return (
     <div className="space-y-6" data-testid="mypage">
-      <Card as="section" aria-labelledby="summary-title">
+      <MobileTop portalOrigin={portalOrigin} streak={stats.streak} />
+      {/* 概要：スマホの見た目では、上の連続学習日数の行に置きかわるので隠す（受けた回数は、下の受験の履歴で分かる） */}
+      <Card as="section" aria-labelledby="summary-title" className="mob:hidden">
         <h2 id="summary-title" className="section-title mb-3">
           概要
         </h2>
@@ -253,6 +349,7 @@ export function MyPageView({ exam, sets, portalOrigin }: { exam: ExamId; sets: S
       </Card>
 
       <AccountSettings portalOrigin={portalOrigin} />
+      <MobileLinks portalOrigin={portalOrigin} />
     </div>
   );
 }

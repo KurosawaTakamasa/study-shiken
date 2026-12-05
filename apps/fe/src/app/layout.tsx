@@ -21,6 +21,8 @@ import { PWA_THEME_COLOR } from "@study-shiken/ui/pwa";
 import { PullToRefresh } from "@study-shiken/ui/PullToRefresh";
 import { JpPhrase } from "@study-shiken/ui/JpPhrase";
 import { ServiceWorkerRegister } from "@study-shiken/ui/ServiceWorkerRegister";
+import { BottomTabBar, type TabBarItem } from "@study-shiken/ui/BottomTabBar";
+import { DisplayPrefsScript } from "@study-shiken/ui/DisplayPrefsScript";
 
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -28,6 +30,15 @@ import { HeaderPlaceholder } from "@/components/HeaderPlaceholder";
 import { OG_TITLE, SEO_HOME_DESCRIPTION, SEO_HOME_TITLE, SEO_TITLE_SUFFIX, SHORT_NAME, SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
 
 import "./globals.css";
+
+/** 下のタブバーの中身（スマホ・タブレットの見た目のとき。docs/design/brand.md の 10-5 の表） */
+const TAB_ITEMS: TabBarItem[] = [
+  { href: "/", label: "ホーム", icon: "home" },
+  { href: "/mock", label: "模擬試験", icon: "exam" },
+  { href: "/practice", label: "練習", icon: "practice" },
+  { href: "/single", label: "1問ずつ", icon: "single" },
+  { href: "/mypage", label: "マイページ", icon: "user" },
+];
 
 /*
   metadata ＝ ページの題名（ブラウザのタブや検索結果に出る）や説明。
@@ -101,7 +112,13 @@ export const viewport: Viewport = {
  */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ja" className="h-full">
+    // suppressHydrationWarning ＝ <html> のクラス（表示の設定）は、読み込みの最初にスクリプトが付けるので、
+    // サーバーで作った HTML と違っても React に警告させない（Next.js の説明 preventing-flash-before-hydration の「Themes」）
+    <html lang="ja" className="h-full" suppressHydrationWarning>
+      <head>
+        {/* 表示の設定（スマートフォン｜PC・色）を、画面が描かれる前に <html> のクラスにする（packages/ui/src/display-prefs.ts） */}
+        <DisplayPrefsScript />
+      </head>
       {/*
         body を「縦に並べる flex」（flex flex-col）にし、高さを画面いっぱい以上（min-h-full）にしています。
         フッターの側に mt-auto（上の余白を、余っている分だけ取る）を付けているので、
@@ -136,6 +153,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={null}>
           <Footer />
         </Suspense>
+        {/*
+          下の浮いたタブバー（スマホ・タブレットの見た目のときだけ。packages/ui/src/BottomTabBar.tsx。2026-12-06 docs/design/brand.md の 10章）。
+          中身はヘッダーの出題モードのうち、よく使う3つ（模擬試験・練習・1問ずつ）と、ホーム・マイページ。
+          「擬似言語を動かす」・ログイン・ログアウトは、今までどおり「メニュー」の中（タブは5つまでにするため）。
+          解答画面・結果の画面では出さない（その画面に付けた data-focus-screen の印を見て、CSS で隠す。packages/ui/src/mobile.css）。
+          今の場所（usePathname）は BottomTabBar の中の <Suspense> で読むので、ここで囲む必要はない。
+        */}
+        <BottomTabBar items={TAB_ITEMS} />
       </body>
     </html>
   );

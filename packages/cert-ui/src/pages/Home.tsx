@@ -17,6 +17,7 @@
 
 import { PASS_RATE_NOTE } from "@study-shiken/cert-core/exam-spec";
 import type { CertSet } from "@study-shiken/cert-core/sets";
+import { HSCROLL, HSCROLL_ITEM, Thumb } from "@study-shiken/ui/MobileParts";
 import { Tabs, type TabItem } from "@study-shiken/ui/Tabs";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -69,25 +70,35 @@ function modeTabs(site: CertSite, sets: readonly CertSet[]): TabItem[] {
   const practiceFirsts = sets.filter((s) => s.mode === "practice" && s.number === 1);
   const practiceCount = sets.filter((s) => s.mode === "practice").length;
 
-  /** 回のリンクの並び（スマホでは1列、広い画面では2列） */
-  const linkList = (items: { href: string; label: string; badge?: ReactNode }[], label: string) => (
-    <ul aria-label={label} className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
-      {items.map((it) => (
-        <li key={it.href} className="flex items-start gap-2">
-          {/* 飾りの記号なので、読み上げソフトには読ませない（aria-hidden） */}
-          <span aria-hidden="true" className="py-1 text-sub">
-            ›
-          </span>
-          <span className="min-w-0 py-1">
-            <Link href={it.href} className={`${LINK_CLASS} jp-phrase`}>
-              {it.label}
-            </Link>
-            {it.badge}
-          </span>
-        </li>
-      ))}
-    </ul>
-  );
+  /**
+   * 回のリンクの並び（PC の見た目では2列の文字のリンク）。
+   * スマホ・タブレットの見た目では、サムネイル（mark）のある回は、サムネイルつきのカードが横に流れる形にする
+   * （HSCROLL。2026-12-06 開発者の依頼「note のアプリのような雰囲気に」）。
+   * カードを別に作らず、同じリンクの見た目だけを変えるので、リンクの数・名前（読み上げ・テスト）は変わらない。
+   * サムネイルは飾り（aria-hidden）なので、リンクの名前には入らない。
+   */
+  const linkList = (items: { href: string; label: string; badge?: ReactNode; mark?: string; caption?: string }[], label: string) => {
+    const thumbs = items.every((it) => it.mark);
+    return (
+      <ul aria-label={label} className={`mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2 ${thumbs ? HSCROLL : ""}`}>
+        {items.map((it) => (
+          <li key={it.href} className={`flex items-start gap-2 ${thumbs ? `${HSCROLL_ITEM} mob:flex-col` : ""}`}>
+            {/* 飾りの記号なので、読み上げソフトには読ませない（aria-hidden） */}
+            <span aria-hidden="true" className={`py-1 text-sub ${thumbs ? "mob:hidden" : ""}`}>
+              ›
+            </span>
+            <span className="min-w-0 py-1 mob:w-full">
+              <Link href={it.href} className={`${LINK_CLASS} jp-phrase ${thumbs ? "mob:block mob:font-bold mob:text-ink mob:no-underline" : ""}`}>
+                {thumbs && <Thumb mark={it.mark} caption={it.caption} className="mb-2 hidden aspect-[16/10] w-full mob:flex" />}
+                {it.label}
+              </Link>
+              {it.badge}
+            </span>
+          </li>
+        ))}
+      </ul>
+    );
+  };
 
   /** パネル1つ分の中身（名前・説明・リンクの並び・大きなボタン） */
   const panel = (id: string, title: string, text: ReactNode, links: ReactNode, href: string, button: string, extra?: { top?: ReactNode; buttonNote?: ReactNode }) => (
@@ -114,7 +125,10 @@ function modeTabs(site: CertSite, sets: readonly CertSet[]): TabItem[] {
         // 分野の割合が公式の配点でない試験（SC）は、サイトの設定の言い方にする（site.ts の domainWeights）
         site.domainWeights?.mockText ??
           `本番と同じ${spec.mock.total}問・${spec.mock.minutes}分で、${spec.domains.length}つの分野から本番の配点どおりに出題します。第1回はログインしなくても解けます。`,
-        linkList(mocks.slice(0, PREVIEW_COUNT).map((s) => ({ href: `/sets/${s.id}`, label: s.title })), "模擬試験の回"),
+        linkList(
+          mocks.slice(0, PREVIEW_COUNT).map((s) => ({ href: `/sets/${s.id}`, label: s.title, mark: String(s.number).padStart(2, "0"), caption: "模擬試験" })),
+          "模擬試験の回",
+        ),
         "/mock",
         `模擬試験の一覧へ（全${mocks.length}回）`,
       ),
@@ -127,7 +141,12 @@ function modeTabs(site: CertSite, sets: readonly CertSet[]): TabItem[] {
         "分野別の練習",
         `1つの分野から${spec.practice.total}問を、時間の制限なしで解きます。各分野の第1回はログインしなくても解けます。`,
         linkList(
-          practiceFirsts.map((s) => ({ href: `/sets/${s.id}`, label: `${s.title}（${spec.domains.find((d) => d.id === s.domain)?.name ?? ""}）` })),
+          practiceFirsts.map((s) => ({
+            href: `/sets/${s.id}`,
+            label: `${s.title}（${spec.domains.find((d) => d.id === s.domain)?.name ?? ""}）`,
+            mark: `分野${s.domain}`,
+            caption: "分野別の練習",
+          })),
           "各分野の第1回",
         ),
         "/practice",

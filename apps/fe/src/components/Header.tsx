@@ -153,12 +153,12 @@ export function Header() {
       data-auth ＝ ログイン状態（テストが、画面の幅に関係なくログインできたかを確かめるための印）。
       site-header ＝ 紺から少し深い紺へ変わる帯（packages/ui/src/brand.css。2026-12-05 docs/design/brand.md）。
     */
-    <header className="site-header relative max-sm:pt-[env(safe-area-inset-top)]" data-auth={authStatus}>
+    <header className="site-header relative mob:pt-[env(safe-area-inset-top)]" data-auth={authStatus}>
       {/*
         flex-wrap ＝ 横に入りきらないときは折り返す（640px〜1023px で、リンクを2行目に並べるため）。
         スマホ（640px 未満）では「ロゴ」と「メニュー」ボタンの1段にするので、折り返さない（max-sm:flex-nowrap）。
       */}
-      <div className={`${HEADER_INNER} max-w-5xl gap-x-4 gap-y-0 max-sm:flex-nowrap max-sm:gap-x-3`}>
+      <div className={`${HEADER_INNER} max-w-5xl gap-x-4 gap-y-0 mob:flex-nowrap mob:gap-x-3`}>
         {/*
           ロゴ（トップページへのリンク）。シンボルの横に、サイト名を小さく・アプリ名を大きく、2段で出す。
           読み上げソフトでは「スタディしけん 基本情報技術者試験科目B模試」と続けて読まれる。
@@ -175,15 +175,17 @@ export function Header() {
               1行に全部を詰めると、ログイン中のボタン（マイページ・ログアウト）が中途半端に折り返してしまうため、
               はじめから「2行目はリンクの行」と決めて、きれいにそろえる。
             ・幅 1024px 以上（lg:）：全部を1行に並べる。
-            ・640px より狭いとき（スマホ）は、このリンクの行を出さず（max-sm:hidden）、「メニュー」ボタンの中に並べる
-              （2026-11-29。MobileMenu.tsx。ヘッダーを1段にして、問題文や解説を読む場所を広く取るため）。
+            ・スマホ・タブレットの見た目（幅 1024px 未満か「スマートフォン」を選んだとき）は、このリンクの行を出さず（mob:hidden）、
+              「メニュー」ボタンの中と、下の浮いたタブバー（BottomTabBar）に並べる
+              （2026-11-29 にスマホで始め、2026-12-06 からタブレットも同じ形。ヘッダーを1段にして、本文を読む場所を広く取るため）。
+              そのため「2行目に並べる」形は、今は「PC」を選んだ 1024px 未満の画面でだけ使われる。
           whitespace-nowrap ＝ 1つのリンクの文字の途中では折り返さない指定（「擬似言語を／動かす」と割れないように）。
           2026-12-05：リンクは「うすい白の面」の形になり、左右に内側の余白（px-2.5）があるので、リンクどうしの間は gap-x-1 に詰める。
           2行目に並べるときは -ml-2.5 で左へずらし、最初のリンクの文字の位置をロゴの左の端にそろえる（1行に並べる 1024px 以上では戻す）。
         */}
         <nav
           aria-label="出題モード"
-          className="order-last -ml-2.5 flex w-[calc(100%+0.625rem)] flex-wrap gap-x-1 gap-y-0 text-[15px] font-bold max-sm:hidden sm:text-base lg:order-none lg:ml-0 lg:w-auto"
+          className="order-last -ml-2.5 flex w-[calc(100%+0.625rem)] flex-wrap gap-x-1 gap-y-0 text-[15px] font-bold mob:hidden sm:text-base lg:order-none lg:ml-0 lg:w-auto"
         >
           {MODE_LINKS.map((m) => (
             <Link
@@ -202,9 +204,9 @@ export function Header() {
         </nav>
         {/*
           whitespace-nowrap：ボタンの文字（「ログイン・新規登録」など）を途中で折り返さない。
-          スマホ（640px 未満）では、マイページ・ログアウト・ログインも「メニュー」の中に入れるので、ここは出さない（max-sm:hidden）。
+          スマホ・タブレットの見た目では、マイページ・ログアウト・ログインも「メニュー」の中に入れるので、ここは出さない（mob:hidden）。
         */}
-        <div className="ml-auto flex items-center gap-2 text-sm whitespace-nowrap max-sm:hidden sm:gap-3">
+        <div className="ml-auto flex items-center gap-2 text-sm whitespace-nowrap mob:hidden sm:gap-3">
           {authStatus === "authenticated" && (
             <>
               {/*
@@ -230,7 +232,7 @@ export function Header() {
             </Link>
           )}
         </div>
-        {/* スマホ（640px 未満）だけの「メニュー」ボタンと、開け閉めするメニュー（MobileMenu.tsx。PC では出ない） */}
+        {/* スマホ・タブレットの見た目だけの「メニュー」ボタンと、開け閉めするメニュー（MobileMenu.tsx。PC の見た目では出ない） */}
         <MobileMenu links={MODE_LINKS} authStatus={authStatus} onSignOut={onSignOut} />
       </div>
     </header>

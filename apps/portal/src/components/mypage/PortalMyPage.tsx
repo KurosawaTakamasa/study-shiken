@@ -17,14 +17,19 @@
 */
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+
+import { Icon } from "@study-shiken/ui/icons";
+import { LINK_ROW, LinkList } from "@study-shiken/ui/MobileParts";
 
 import type { PortalOverview } from "../../../../fe/shared/portal-overview";
 
 import { LinkButton } from "@/components/ui/Button";
 import { Notice } from "@/components/ui/Card";
+import { LEGAL_LINKS } from "@/lib/brand";
 import { fetchPortalOverview } from "@/lib/portal-backend";
-import { useAuthStatus } from "@/lib/use-auth-status";
+import { signOutUser, useAuthStatus } from "@/lib/use-auth-status";
 
 import { OverviewView } from "./OverviewView";
 
@@ -86,7 +91,58 @@ export function PortalMyPage() {
   return (
     <div className="space-y-8">
       {body}
-      <AccountLink />
+      {/* PC の見た目：小さな見出しとリンク。スマホ・タブレットの見た目では、かわりに下の行の一覧（MobileLinks）を出す */}
+      <div className="mob:hidden">
+        <AccountLink />
+      </div>
+      <MobileLinks />
+    </div>
+  );
+}
+
+/**
+ * スマホ・タブレットの見た目のときの、行の一覧（note のマイページの下の「文字と ＞ の行」の形。2026-12-06）。
+ * 今メニューやフッターにある行き先だけを並べる（新しいページは作らない）。学習の状況が読めなかったときも出す
+ * （パスワードの変更やログアウトは、いつでもできるように）。
+ */
+function MobileLinks() {
+  const router = useRouter();
+  return (
+    <div className="hidden mob:block">
+      <LinkList
+        label="設定とサイトの案内"
+        groups={[
+          [
+            { href: "/mypage/account", label: "アカウントの設定", icon: "gear" },
+            { href: "/mypage/account#display", label: "表示の設定", icon: "display" },
+          ],
+          [
+            { href: "/#home-news", label: "お知らせ", icon: "bell" },
+            { href: "/about", label: "運営者について", icon: "info" },
+            ...LEGAL_LINKS.map((l) => ({ href: l.href, label: l.label, icon: "doc" as const })),
+          ],
+          [
+            {
+              label: "ログアウト",
+              // ログアウトは移動ではなく操作なので、リンクではなくボタンにする（見た目は行と同じ LINK_ROW）
+              action: (
+                <button
+                  type="button"
+                  className={`${LINK_ROW} focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel`}
+                  onClick={async () => {
+                    await signOutUser();
+                    // ログアウトしたら、トップへ戻る（ヘッダーのログアウトと同じ。HeaderAuth.tsx）
+                    router.push("/");
+                  }}
+                >
+                  <Icon name="logout" size={22} className="text-sub" />
+                  <span className="flex-1">ログアウト</span>
+                </button>
+              ),
+            },
+          ],
+        ]}
+      />
     </div>
   );
 }

@@ -61,7 +61,8 @@ export async function generateMetadata({ params }: PageProps<"/share/[shareId]">
 /** シェアのページ。URL の値は Promise なので <Suspense> の中で読む */
 export default function SharePage({ params }: PageProps<"/share/[shareId]">) {
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-8">
+    // data-focus-screen ＝ 問題を解く画面・結果の画面の印（暗い表示と下のタブバーを使わない。2026-12-06。packages/ui/src/mobile.css）
+    <main className="mx-auto w-full max-w-3xl px-4 py-8" data-focus-screen>
       <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
         {params.then(({ shareId }) => (
           <ShareCardView shareId={shareId} />

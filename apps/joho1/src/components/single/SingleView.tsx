@@ -282,7 +282,8 @@ export function SingleView({
   if (phase === "summary") {
     const sum = summarizeSession(log);
     return (
-      <div className="max-w-3xl space-y-4" data-testid="single-summary">
+      // data-focus-screen ＝ 結果の画面の印（暗い表示と下のタブバーを使わない。packages/ui/src/mobile.css）
+      <div className="max-w-3xl space-y-4" data-testid="single-summary" data-focus-screen>
         <Card as="section" aria-labelledby="single-summary-title">
           <h2 id="single-summary-title" className="section-title mb-1">
             この回の結果
@@ -387,7 +388,8 @@ export function SingleView({
   }
 
   return (
-    <div className="space-y-4" data-testid="single">
+    // data-focus-screen ＝ 問題を解いている画面の印。この画面では、暗い表示と下のタブバーを使わない（本番に近い白い画面で集中できるように。packages/ui/src/mobile.css）
+    <div className="space-y-4" data-testid="single" data-focus-screen>
       {/* 上の帯：今の条件と、この回の数。「終了する」はいつでも押せる（採点の途中だけ、記録の取りこぼしを防ぐため待つ） */}
       <div className="rounded-lg border border-line bg-paper p-3 sm:p-4" data-testid="single-bar">
         <div className="flex flex-wrap items-center justify-between gap-3">

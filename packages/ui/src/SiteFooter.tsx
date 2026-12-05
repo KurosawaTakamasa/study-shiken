@@ -19,6 +19,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { DisplaySwitcher } from "./DisplaySwitcher";
 import { Logo } from "./Logo";
 
 /** フッターのリンク1つ分 */
@@ -68,7 +69,7 @@ export function SiteFooter({
 }) {
   return (
     // mt-auto ＝ 上の余白を、余っている分だけ取る（本文が短い画面でも、フッターがいちばん下に来る）
-    <footer className={`mt-auto border-t border-line/80 bg-white text-sm ${className}`}>
+    <footer className={`mt-auto border-t border-line/80 bg-paper text-sm ${className}`}>
       <div className={`mx-auto w-full ${widthClass} px-4 pt-8 pb-4`}>
         {/* 1024px 以上（lg）で、ロゴの列とリンクの列を左右に並べる。それより狭いと、リンクの列が右にはみ出すので、縦に並べる */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
@@ -120,7 +121,12 @@ export function SiteFooter({
             </ul>
           </nav>
         </div>
-        <div className="mt-6 border-t border-line/60 pt-4 text-xs leading-relaxed text-sub">
+        {/*
+          表示の切り替え（「表示：スマートフォン｜PC」と色。2026-12-06 開発者の依頼。DisplaySwitcher.tsx）。
+          すべてのサイトで、フッターの同じ場所に置く。
+        */}
+        <DisplaySwitcher className="mt-6 space-y-0.5" />
+        <div className="mt-4 border-t border-line/60 pt-4 text-xs leading-relaxed text-sub">
           <p>{disclaimer}</p>
           {/* © のあとの年は、サイトを公開した年（2026年）に固定（new Date() にすると、作った HTML とブラウザの表示がずれることがある） */}
           <p className="mt-1">© 2026 {siteName}</p>

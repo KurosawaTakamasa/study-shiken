@@ -108,7 +108,8 @@ export function ResultView({
   }
 
   return (
-    <div className="space-y-6" data-testid="result">
+    // data-focus-screen ＝ 結果の画面の印（暗い表示と下のタブバーを使わない。packages/ui/src/mobile.css）
+    <div className="space-y-6" data-testid="result" data-focus-screen>
       <Card as="section" aria-labelledby="score-title">
         <h2 id="score-title" className="section-title">
           結果

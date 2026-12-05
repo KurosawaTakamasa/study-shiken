@@ -21,6 +21,8 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { BottomTabBar, type TabBarItem } from "@study-shiken/ui/BottomTabBar";
+import { DisplayPrefsScript } from "@study-shiken/ui/DisplayPrefsScript";
 import { HEADER_BRAND_LINK, HEADER_INNER, HEADER_NAV_LINK } from "@study-shiken/ui/header-styles";
 import { JpPhrase } from "@study-shiken/ui/JpPhrase";
 import { Logo } from "@study-shiken/ui/Logo";
@@ -72,6 +74,15 @@ const NAV = [
   { href: "/articles", label: "解説記事" },
 ];
 
+/** 下のタブバーの中身（スマホ・タブレットの見た目のとき。docs/design/brand.md の 10章の表） */
+const TAB_ITEMS: TabBarItem[] = [
+  { href: "/", label: "ホーム", icon: "home" },
+  { href: "/mock", label: "模擬試験", icon: "exam" },
+  { href: "/practice", label: "練習", icon: "practice" },
+  { href: "/articles", label: "記事", icon: "article" },
+  { href: "/mypage", label: "マイページ", icon: "user" },
+];
+
 /**
  * 画面の外枠（<html> と <body>、ヘッダー・フッター）。
  *
@@ -80,7 +91,13 @@ const NAV = [
  */
 export function CertShell({ site, children }: { site: CertSite; children: ReactNode }) {
   return (
-    <html lang="ja" className="h-full">
+    // suppressHydrationWarning ＝ <html> のクラス（表示の設定）は、読み込みの最初にスクリプトが付けるので、
+    // サーバーで作った HTML と違っても React に警告させない（Next.js の説明 preventing-flash-before-hydration の「Themes」）
+    <html lang="ja" className="h-full" suppressHydrationWarning>
+      <head>
+        {/* 表示の設定（スマートフォン｜PC・色）を、画面が描かれる前に <html> のクラスにする（packages/ui/src/display-prefs.ts） */}
+        <DisplayPrefsScript />
+      </head>
       <body className="flex min-h-full flex-col">
         {/* Service Worker を登録する部品（本番のビルドのときだけ。オフラインの案内のページ /offline を出せるようにする） */}
         <ServiceWorkerRegister />
@@ -111,17 +128,18 @@ export function CertShell({ site, children }: { site: CertSite; children: ReactN
                 examNameShort={site.headerShortName}
               />
             </Link>
-            <nav aria-label="出題モード" className="flex gap-1 text-[15px] font-bold max-sm:hidden">
+            {/* mob:hidden ＝ スマホ・タブレットの見た目では隠す（リンクは下のタブバーとメニューの中。2026-12-06） */}
+            <nav aria-label="出題モード" className="flex gap-1 text-[15px] font-bold mob:hidden">
               {NAV.map((n) => (
                 <Link key={n.href} href={n.href} className={HEADER_NAV_LINK}>
                   {n.label}
                 </Link>
               ))}
             </nav>
-            <div className="ml-auto text-[15px] font-bold max-sm:hidden">
+            <div className="ml-auto text-[15px] font-bold mob:hidden">
               <HeaderAuth />
             </div>
-            {/* スマホだけの「メニュー」ボタン（PC では出ない） */}
+            {/* スマホ・タブレットの見た目だけの「メニュー」ボタン（PC の見た目では出ない） */}
             <MobileMenu nav={NAV} />
           </div>
         </header>
@@ -131,6 +149,11 @@ export function CertShell({ site, children }: { site: CertSite; children: ReactN
           関係のないことの表記は、サイトの設定に差しかえの文があればそれ（SC は IPA について書く。site.ts の disclaimer）。
           規約とポリシーは、すべてのサイトで共通の文書（入口のサイトに置いている）。
         */}
+        {/*
+          下の浮いたタブバー（スマホ・タブレットの見た目のときだけ。packages/ui/src/BottomTabBar.tsx。2026-12-06）。
+          中身は、ヘッダーのリンクのうち、よく使う4つ＋マイページ。「1問ずつ」はメニューの中に残す（タブは5つまでにするため）。
+        */}
+        <BottomTabBar items={TAB_ITEMS} />
         <SiteFooter
           siteName={SITE_NAME}
           examName={site.appName}

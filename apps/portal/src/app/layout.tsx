@@ -19,6 +19,8 @@ import Link from "next/link";
 
 import { PWA_THEME_COLOR } from "@study-shiken/ui/pwa";
 import { PullToRefresh } from "@study-shiken/ui/PullToRefresh";
+import { BottomTabBar, type TabBarItem } from "@study-shiken/ui/BottomTabBar";
+import { DisplayPrefsScript } from "@study-shiken/ui/DisplayPrefsScript";
 import { HEADER_BRAND_LINK, HEADER_INNER, HEADER_NAV_LINK } from "@study-shiken/ui/header-styles";
 import { JpPhrase } from "@study-shiken/ui/JpPhrase";
 import { Logo } from "@study-shiken/ui/Logo";
@@ -69,12 +71,32 @@ export const viewport: Viewport = {
 const NAV = [{ href: "/about", label: "運営者について" }];
 
 /**
+ * 下のタブバーの中身（docs/design/brand.md の 10章の表）。
+ *   試験 … トップの「目的から選ぶ」（#home-goal。分野ごとの試験の一覧への入口）
+ *   お知らせ … トップのいちばん下のお知らせ（#home-news）。入口のサイトには記事の一覧のページがないので、
+ *             記事のかわりに、新しい試験や機能の公開を知らせるお知らせを近道にする
+ *   match: [] ＝ ページの中の場所へのリンクなので、「選ばれている」形にはしない（いつもホームが選ばれた形になる）
+ */
+const TAB_ITEMS: TabBarItem[] = [
+  { href: "/", label: "ホーム", icon: "home" },
+  { href: "/#home-goal", label: "試験", icon: "grid", match: [] },
+  { href: "/#home-news", label: "お知らせ", icon: "bell", match: [] },
+  { href: "/mypage", label: "マイページ", icon: "user" },
+];
+
+/**
  * ルートレイアウト。
  * LayoutProps<"/"> は Next.js 16 が自動で用意する型で、children（中に入る画面）を含みます。
  */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ja" className="h-full">
+    // suppressHydrationWarning ＝ <html> のクラス（表示の設定）は、読み込みの最初にスクリプトが付けるので、
+    // サーバーで作った HTML と違っても React に警告させない（Next.js の説明 preventing-flash-before-hydration の「Themes」）
+    <html lang="ja" className="h-full" suppressHydrationWarning>
+      <head>
+        {/* 表示の設定（スマートフォン｜PC・色）を、画面が描かれる前に <html> のクラスにする（packages/ui/src/display-prefs.ts） */}
+        <DisplayPrefsScript />
+      </head>
       <body className="flex min-h-full flex-col">
         {/*
           Service Worker を登録する部品（画面には何も出さない。本番のビルドのときだけ登録する。packages/ui/src/ServiceWorkerRegister.tsx）。
@@ -104,20 +126,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Logo tone="onDark" size="lg" siteName={SITE_NAME} />
             </Link>
             {/*
-              PC（640px 以上）のリンクの並び。スマホでは隠して（max-sm:hidden）、かわりに MobileMenu を出す
-              （スマホでは、ログインしているとヘッダーが2段になっていたため。2026-11-29）。
+              PC の見た目のときのリンクの並び。スマホ・タブレットの見た目では隠して（mob:hidden）、かわりに MobileMenu と下のタブバーを出す
+              （スマホでは、ログインしているとヘッダーが2段になっていたため。2026-11-29。タブレットも 2026-12-06 からスマホと同じ形）。
             */}
-            <nav aria-label="サイトの案内" className="flex flex-wrap items-center gap-x-2 text-sm font-bold max-sm:hidden">
+            <nav aria-label="サイトの案内" className="flex flex-wrap items-center gap-x-2 text-sm font-bold mob:hidden">
               <Link href="/about" className={HEADER_NAV_LINK}>
                 運営者について
               </Link>
               <HeaderAuth />
             </nav>
-            {/* スマホ（640px 未満）だけのメニューボタンとメニュー。「ホーム画面に追加」のボタンもこの中 */}
+            {/* スマホ・タブレットの見た目だけのメニューボタンとメニュー。「ホーム画面に追加」のボタンもこの中 */}
             <MobileMenu nav={NAV} />
           </div>
         </header>
         {children}
+        {/*
+          下の浮いたタブバー（スマホ・タブレットの見た目のときだけ。packages/ui/src/BottomTabBar.tsx。2026-12-06）。
+          ハンバーガーメニューは残す（ログイン・ログアウト・ホーム画面に追加など、タブに入りきらない項目があるため）。
+        */}
+        <BottomTabBar items={TAB_ITEMS} />
         {/*
           フッター（packages/ui/src/SiteFooter.tsx。すべてのサイトで同じ形）。入口のサイト自身なので「トップ（ほかの試験を選ぶ）」のリンクは出さない。
           safe-bottom ＝ ホーム画面から開いたときに、iPhone の画面の下の帯（ホームバー）と重ならないようにする（globals.css）

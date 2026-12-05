@@ -32,6 +32,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { HSCROLL, HSCROLL_ITEM, Thumb } from "@study-shiken/ui/MobileParts";
 import { Tabs, type TabItem } from "@study-shiken/ui/Tabs";
 
 import { DailyQuestionCard } from "@/components/daily/DailyQuestionCard";
@@ -248,25 +249,34 @@ function modeTabs(): TabItem[] {
   );
 
   /**
-   * 回・分野のリンクの並び（スマホでは1列、広い画面では2列）。
-   * needsLogin が true の項目には、上の「無料登録で使えます」の印を付ける
+   * 回・分野のリンクの並び（PC の見た目では、広い画面で2列の文字のリンク）。
+   * needsLogin が true の項目には、上の「無料登録で使えます」の印を付ける。
+   *
+   * スマホ・タブレットの見た目のときは、サムネイル（mark）のある並び（模擬試験・練習の回）を、
+   * サムネイルつきのカードが横に流れる形にする（HSCROLL・Thumb。2026-12-06 開発者の依頼「note のアプリのような雰囲気に」。
+   * docs/design/brand.md の 10章）。カードを別に作らず、同じリンクの見た目だけを変えるので、
+   * リンクの数・名前（読み上げソフトやテストが見るもの）は変わらない。サムネイルは飾り（aria-hidden）で、リンクの名前に入らない。
    */
-  const linkList = (items: { href: string; label: string; needsLogin?: boolean }[], label: string) => (
-    <ul aria-label={label} className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
-      {items.map((it) => (
-        <li key={it.href} className="flex items-center gap-2">
-          {/* 飾りの記号なので、読み上げソフトには読ませない（aria-hidden） */}
-          <span aria-hidden="true" className="text-sub">
-            ›
-          </span>
-          <Link href={it.href} className={`${linkClass} py-1`}>
-            {it.label}
-          </Link>
-          {it.needsLogin && loginMark}
-        </li>
-      ))}
-    </ul>
-  );
+  const linkList = (items: { href: string; label: string; needsLogin?: boolean; mark?: string; caption?: string }[], label: string) => {
+    const thumbs = items.length > 0 && items.every((it) => it.mark);
+    return (
+      <ul aria-label={label} className={`mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2 ${thumbs ? HSCROLL : ""}`}>
+        {items.map((it) => (
+          <li key={it.href} className={`flex items-center gap-2 ${thumbs ? `${HSCROLL_ITEM} mob:flex-col mob:items-stretch` : ""}`}>
+            {/* 飾りの記号なので、読み上げソフトには読ませない（aria-hidden） */}
+            <span aria-hidden="true" className={`text-sub ${thumbs ? "mob:hidden" : ""}`}>
+              ›
+            </span>
+            <Link href={it.href} className={`${linkClass} py-1 ${thumbs ? "mob:block mob:font-bold mob:text-ink mob:no-underline" : ""}`}>
+              {thumbs && <Thumb mark={it.mark} caption={it.caption} className="mb-2 hidden aspect-[16/10] w-full mob:flex" />}
+              {it.label}
+            </Link>
+            {it.needsLogin && loginMark}
+          </li>
+        ))}
+      </ul>
+    );
+  };
 
   /**
    * パネル1つ分の中身（説明・リンクの並び・大きなボタン）。
@@ -295,7 +305,7 @@ function modeTabs(): TabItem[] {
       content: panel(
         mock,
         linkList(
-          mocks.slice(0, PREVIEW_COUNT).map((s) => ({ href: `/sets/${s.id}`, label: s.title })),
+          mocks.slice(0, PREVIEW_COUNT).map((s, i) => ({ href: `/sets/${s.id}`, label: s.title, mark: String(i + 1).padStart(2, "0"), caption: "模擬試験" })),
           "模擬試験の回",
         ),
         `模擬試験の一覧へ（全${mocks.length}回）`,
@@ -307,7 +317,7 @@ function modeTabs(): TabItem[] {
       content: panel(
         practice,
         linkList(
-          practices.slice(0, PREVIEW_COUNT).map((s) => ({ href: `/sets/${s.id}`, label: s.title })),
+          practices.slice(0, PREVIEW_COUNT).map((s, i) => ({ href: `/sets/${s.id}`, label: s.title, mark: String(i + 1).padStart(2, "0"), caption: "練習" })),
           "練習の回",
         ),
         `練習の一覧へ（全${practices.length}回）`,
@@ -493,11 +503,19 @@ export default function Home() {
           科目Bの解説記事
         </h2>
         <Card>
-          <ul className="list-disc space-y-2 pl-6">
-            {ARTICLES.map((a) => (
+          {/*
+            スマホ・タブレットの見た目のときは、左に題名（2行まで）、右に小さなサムネイルの行にする
+            （note のアプリの「今日のあなたに」の行の形。2026-12-06）。同じリンクの見た目だけを変える（リンクを2つ作らない）。
+          */}
+          <ul className="list-disc space-y-2 pl-6 mob:list-none mob:space-y-0 mob:divide-y mob:divide-line/70 mob:pl-0">
+            {ARTICLES.map((a, i) => (
               <li key={a.slug}>
-                <Link href={`/articles/${a.slug}`} className="text-navy underline underline-offset-4 hover:no-underline">
-                  {a.title}
+                <Link
+                  href={`/articles/${a.slug}`}
+                  className="text-navy underline underline-offset-4 hover:no-underline mob:flex mob:items-center mob:gap-4 mob:py-3 mob:font-bold mob:text-ink mob:no-underline"
+                >
+                  <span className="mob:line-clamp-2 mob:min-w-0 mob:flex-1 mob:leading-snug">{a.title}</span>
+                  <Thumb mark={String(i + 1).padStart(2, "0")} caption="記事" className="hidden size-16 shrink-0 !p-2 mob:flex [&>span:first-child]:text-xl" />
                 </Link>
               </li>
             ))}

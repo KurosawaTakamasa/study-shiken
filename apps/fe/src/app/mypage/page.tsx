@@ -16,8 +16,11 @@
     利用者ごとのデータはブラウザ側で、本人のログイン情報を使って読みます（CLAUDE.md の注意）。
 */
 
+import { RoundIconLink, TitleBar } from "@study-shiken/ui/MobileParts";
+
 import { MyPageScreen } from "./MyPageScreen";
 import { PageHeader } from "@/components/ui/Card";
+import { PORTAL_ORIGIN } from "@/lib/brand";
 import { privatePage } from "@/lib/seo";
 import { getSetsByMode } from "@/lib/sets";
 
@@ -30,7 +33,15 @@ export default function MyPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
       {/* 画面の一番上の見出し（h1）と説明は、どの画面も共通の部品 PageHeader で出す（docs/design/guidelines.md） */}
-      <PageHeader title="マイページ" description="受験日までの日数や、これまでの成績を確かめられます。" />
+      {/*
+        スマホ・タブレットの見た目のときは、上に残るすりガラスの題の帯（TitleBar）を出し、右上に歯車（アカウントの設定）を置く
+        （note のマイページの形。2026-12-06 docs/design/brand.md の 10章）。そのときは下の大きな見出しを、目には見えない形にする
+        （mob:sr-only。h1 と説明は読み上げソフトと検索のために残す。帯の題は飾りなので読み上げない）。
+      */}
+      <TitleBar title="マイページ" action={<RoundIconLink href={`${PORTAL_ORIGIN}/mypage/account`} icon="gear" label="アカウントの設定" />} />
+      <div className="mob:sr-only">
+        <PageHeader title="マイページ" description="受験日までの日数や、これまでの成績を確かめられます。" />
+      </div>
       {/*
         模擬試験の回の ID と名前（だれが見ても同じ）だけを渡す。「次にやること」で、まだ受けていない回を選ぶのに使う。
         成績（人ごとに違うもの）は、MyPageScreen がブラウザで本人の分だけを読む

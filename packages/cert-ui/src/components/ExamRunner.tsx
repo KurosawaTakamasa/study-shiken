@@ -436,7 +436,8 @@ export function ExamRunner({
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[1fr_14rem]">
+    // data-focus-screen ＝ 問題を解く画面の印。この画面では、暗い表示と下のタブバーを使わない（本番の CBT に近い見た目のまま。packages/ui/src/mobile.css）
+    <div className="grid gap-4 lg:grid-cols-[1fr_14rem]" data-focus-screen>
       <div>
         {/*
           上の帯：何問目か・残り時間・解答済みの数。

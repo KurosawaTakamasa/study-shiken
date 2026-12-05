@@ -170,7 +170,8 @@ export async function generateMetadata({ params }: PageProps<"/q/[questionId]">)
  */
 export default function SnsQuestionPage({ params }: PageProps<"/q/[questionId]">) {
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-8">
+    // data-focus-screen ＝ 問題を解く画面・結果の画面の印（暗い表示と下のタブバーを使わない。2026-12-06。packages/ui/src/mobile.css）
+    <main className="mx-auto w-full max-w-3xl px-4 py-8" data-focus-screen>
       <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
         {params.then(({ questionId }) => (
           <SnsQuestion questionId={questionId} />

@@ -310,7 +310,8 @@ export function ExamRunner({
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[1fr_13rem]">
+    // data-focus-screen ＝ 問題を解いている画面の印。この画面では、暗い表示と下のタブバーを使わない（本番に近い白い画面で集中できるように。packages/ui/src/mobile.css）
+    <div className="grid gap-4 lg:grid-cols-[1fr_13rem]" data-focus-screen>
       <div className="min-w-0">
         {/* 上の帯：今の中問・解答済みの数・残り時間 */}
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">

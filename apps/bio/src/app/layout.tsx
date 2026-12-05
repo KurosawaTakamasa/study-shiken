@@ -21,6 +21,8 @@ import { JpPhrase } from "@study-shiken/ui/JpPhrase";
 import { Logo } from "@study-shiken/ui/Logo";
 import { ServiceWorkerRegister } from "@study-shiken/ui/ServiceWorkerRegister";
 import { SiteFooter } from "@study-shiken/ui/SiteFooter";
+import { BottomTabBar, type TabBarItem } from "@study-shiken/ui/BottomTabBar";
+import { DisplayPrefsScript } from "@study-shiken/ui/DisplayPrefsScript";
 
 import { APP_DESCRIPTION, APP_NAME, DISCLAIMER, INDEXABLE, PORTAL_ORIGIN, PRIVACY_URL, SHORT_NAME, SITE_NAME, SITE_ORIGIN, TERMS_URL } from "@/lib/brand";
 
@@ -50,14 +52,30 @@ export const viewport: Viewport = {
   themeColor: PWA_THEME_COLOR,
 };
 
-/** ヘッダーのリンク */
-const NAV = [
-  { href: "/mock", label: "模擬試験" },
-  { href: "/practice", label: "章別の練習" },
+/**
+ * ヘッダーのリンク。
+ * inTabBar: true の項目は、スマホ・タブレットの見た目では、下のタブバー（TAB_ITEMS）にもあるので、ヘッダーでは隠す
+ * （同じ行き先が上と下に2つ並ぶと、かえって迷うため）。
+ */
+const NAV: { href: string; label: string; inTabBar?: boolean }[] = [
+  { href: "/mock", label: "模擬試験", inTabBar: true },
+  { href: "/practice", label: "章別の練習", inTabBar: true },
   { href: "/single", label: "1問ずつ" }, // 1問ずつ解いて、すぐに正解と解説を見る（2026-11-30）
-  { href: "/words", label: "用語" }, // 用語を覚える（カード・4択クイズ。2026-11-29）
+  { href: "/words", label: "用語", inTabBar: true }, // 用語を覚える（カード・4択クイズ。2026-11-29）
   { href: "/articles", label: "記事" }, // 解説記事（2026-11-29）
-  { href: "/history", label: "記録" }, // この端末の中の記録（localStorage）
+  { href: "/history", label: "記録", inTabBar: true }, // この端末の中の記録（localStorage）
+];
+
+/**
+ * 下のタブバーの中身（スマホ・タブレットの見た目のときだけ。packages/ui/src/BottomTabBar.tsx。docs/design/brand.md の 10章の表）。
+ * このサイトはログインがないので、マイページの代わりに、この端末の中の「記録」を右はしに置く。
+ */
+const TAB_ITEMS: TabBarItem[] = [
+  { href: "/", label: "ホーム", icon: "home" },
+  { href: "/mock", label: "模擬試験", icon: "exam" },
+  { href: "/practice", label: "練習", icon: "practice" },
+  { href: "/words", label: "用語", icon: "words" },
+  { href: "/history", label: "記録", icon: "history" },
 ];
 
 /**
@@ -66,7 +84,13 @@ const NAV = [
  */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ja" className="h-full">
+    // suppressHydrationWarning ＝ <html> のクラス（表示の設定）は、読み込みの最初にスクリプトが付けるので、
+    // サーバーで作った HTML と違っても React に警告させない（Next.js の説明 preventing-flash-before-hydration の「Themes」）
+    <html lang="ja" className="h-full" suppressHydrationWarning>
+      <head>
+        {/* 表示の設定（スマートフォン｜PC・色）を、画面が描かれる前に <html> のクラスにする（packages/ui/src/display-prefs.ts） */}
+        <DisplayPrefsScript />
+      </head>
       <body className="flex min-h-full flex-col">
         {/* Service Worker を登録する部品（画面には何も出さない。本番のビルドのときだけ。PWA のオフラインの案内のため） */}
         <ServiceWorkerRegister />
@@ -98,13 +122,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               mask-image ＝ 右の端を少しずつ透明にして、「まだ右に続きがある」ことを伝える（pr-10 で、最後の項目は透明の外まで動かせる）。
               [scrollbar-width:none] ＝ スクロールバーを隠す（指で横に動かせば分かるので、帯が出ないほうがすっきりする）。
               PC の幅（sm 以上）では、今までどおり横に並べる。
+
+              スマホ・タブレットの見た目（mob:。2026-12-06）では、タブバーにある項目（inTabBar）を隠し、残りの
+              「1問ずつ」「記事」の2つだけを、ロゴの右の同じ段に並べる（ml-auto で右に寄せる）。
+              ハンバーガーメニューにしなかった理由：残りが2つだけで、ロゴの横に入りきるため。メニューにすると、
+              ボタンを押さないと見えず、ひと手間増える。リンクの名前と行き先は PC と同じなので、テストにも影響しない。
             */}
             <nav
               aria-label="出題モード"
-              className="-mx-4 flex w-[calc(100%+2rem)] gap-x-1 overflow-x-auto px-1.5 pr-10 text-[15px] font-bold whitespace-nowrap [mask-image:linear-gradient(to_right,black_85%,transparent)] [scrollbar-width:none] sm:mx-0 sm:[mask-image:none] sm:w-auto sm:flex-wrap sm:gap-x-1 sm:overflow-visible sm:px-0 sm:pr-0"
+              className="-mx-4 flex w-[calc(100%+2rem)] gap-x-1 overflow-x-auto px-1.5 pr-10 text-[15px] font-bold whitespace-nowrap [mask-image:linear-gradient(to_right,black_85%,transparent)] [scrollbar-width:none] sm:mx-0 sm:[mask-image:none] sm:w-auto sm:flex-wrap sm:gap-x-1 sm:overflow-visible sm:px-0 sm:pr-0 mob:mx-0 mob:ml-auto mob:w-auto mob:overflow-visible mob:px-0 mob:pr-0 mob:[mask-image:none]"
             >
               {NAV.map((n) => (
-                <Link key={n.href} href={n.href} className={`${HEADER_NAV_LINK} shrink-0`}>
+                <Link key={n.href} href={n.href} className={`${HEADER_NAV_LINK} shrink-0 ${n.inTabBar ? "mob:hidden" : ""}`}>
                   {n.label}
                 </Link>
               ))}
@@ -112,6 +141,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </header>
         {children}
+        {/* 下の浮いたタブバー（スマホ・タブレットの見た目のときだけ。解いている画面では出ない） */}
+        <BottomTabBar items={TAB_ITEMS} />
         {/* フッター（packages/ui/src/SiteFooter.tsx。すべてのサイトで同じ形）。規約とポリシーは、入口のサイトにある共通の文書（src/lib/brand.ts） */}
         <SiteFooter
           siteName={SITE_NAME}

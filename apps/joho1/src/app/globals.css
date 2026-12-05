@@ -13,6 +13,91 @@
 */
 
 @import "tailwindcss";
+
+/* ==== view-mode.css の写しの始まり（packages/ui/src/view-mode.css。直すときはそちらを直して sync-view-mode.mjs を動かす） ==== */
+/* 640px 以上（「スマートフォン」を選んだときは効かない。「PC」を選んだときは、幅にかかわらず効く） */
+@custom-variant sm {
+  @media (width >= 40rem) {
+    &:where(html:not(.view-sp) *) {
+      @slot;
+    }
+  }
+  &:where(html.view-pc *) {
+    @slot;
+  }
+}
+
+/* 768px 以上 */
+@custom-variant md {
+  @media (width >= 48rem) {
+    &:where(html:not(.view-sp) *) {
+      @slot;
+    }
+  }
+  &:where(html.view-pc *) {
+    @slot;
+  }
+}
+
+/* 1024px 以上 */
+@custom-variant lg {
+  @media (width >= 64rem) {
+    &:where(html:not(.view-sp) *) {
+      @slot;
+    }
+  }
+  &:where(html.view-pc *) {
+    @slot;
+  }
+}
+
+/* 640px 未満（「スマートフォン」を選んだときは、幅にかかわらず効く。「PC」を選んだときは効かない） */
+@custom-variant max-sm {
+  @media (width < 40rem) {
+    &:where(html:not(.view-pc) *) {
+      @slot;
+    }
+  }
+  &:where(html.view-sp *) {
+    @slot;
+  }
+}
+
+/* スマホ・タブレットの見た目（1024px 未満。「スマートフォン」を選んだときは幅にかかわらず。「PC」を選んだときは効かない） */
+@custom-variant mob {
+  @media (width < 64rem) {
+    &:where(html:not(.view-pc) *) {
+      @slot;
+    }
+  }
+  &:where(html.view-sp *) {
+    @slot;
+  }
+}
+
+/* PC の見た目（mob: の反対） */
+@custom-variant desk {
+  @media (width >= 64rem) {
+    &:where(html:not(.view-sp) *) {
+      @slot;
+    }
+  }
+  &:where(html.view-pc *) {
+    @slot;
+  }
+}
+
+/*
+  暗い表示のとき（<html> の is-dark。付けるかどうかは display-prefs.ts のスクリプトが決める）。
+  問題を解く画面・結果の画面（data-focus-screen の印がある画面）では、暗い表示にしない（本番の CBT に近い白い画面のまま。
+  開発者の決定 2026-12-06）。:has() ＝「中に〜を含む要素」を選ぶ CSS の書き方。
+*/
+@custom-variant dark {
+  &:where(html.is-dark:not(:has([data-focus-screen])) *) {
+    @slot;
+  }
+}
+/* ==== view-mode.css の写しの終わり ==== */
 /*
   スマホの日本語の折り返し（見出し・ボタンが言葉の途中で折れないように。5つのアプリで共通）。
   中身と理由は packages/ui/src/jp-wrap.css に書いています（2026-11-30。iPhone の Safari でも効くように作り直した）。
@@ -22,6 +107,8 @@
 @import "../../../../packages/ui/src/polish.css";
 /* スタディしけん のブランドの見た目（ヘッダーの帯・まとまりの見出し・ヒーロー・札・大きな数字。packages/ui/src/brand.css・docs/design/brand.md。2026-12-05） */
 @import "../../../../packages/ui/src/brand.css";
+/* スマホ・タブレットの見せ方（下のタブバー・サムネイル・題の帯）と、暗い表示の色（packages/ui/src/mobile.css。2026-12-06） */
+@import "../../../../packages/ui/src/mobile.css";
 /*
   共通の部品（packages/ui）の中のクラス名も、Tailwind に探させる（MX-4）。
   Tailwind はこのアプリのフォルダの中を自動で探すが、アプリの外（リポジトリの packages/）は探さないため。

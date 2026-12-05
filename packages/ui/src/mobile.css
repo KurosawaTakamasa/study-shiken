@@ -1,0 +1,255 @@
+/*
+  ================================================================
+  スマホ・タブレットの見せ方と、暗い表示（2026-12-06 開発者の依頼。docs/design/brand.md の 10章）
+  ================================================================
+  各アプリの globals.css が、brand.css のあとに読み込みます。
+
+  ■ このファイルで使う <html> のクラス（付けるのは display-prefs.ts のスクリプト）
+    is-mob  … スマホ・タブレットの見た目（下のタブバーの分の余白など）
+    is-dark … 暗い表示（色のトークンを、暗い背景用の値に入れかえる）
+
+  ■ 問題を解く画面・結果の画面は、今のまま
+    その画面のいちばん外の要素に data-focus-screen の印を付けています。
+    html:has([data-focus-screen]) ＝「その印を中に含む <html>」。そのときは暗い表示にも、タブバーにもしない
+    （本番の CBT に近い白い画面で、集中して解けるように。開発者の決定）。
+
+  ■ @layer に入れない理由
+    暗い表示では、画面ごとの Tailwind のクラス（text-navy・bg-white など。utilities の層）の色も入れかえる必要がある。
+    層の外に書いた決まりは、どの層の決まりよりも強いので、クラスを書きかえずに色を入れかえられる。
+*/
+
+/*
+  ----------------------------------------------------------------
+  1. 暗い表示の色（トークン）
+  ----------------------------------------------------------------
+  文字と背景の明るさの差は、どれも WCAG AA（ふつうの文字 4.5:1 以上）を満たす値にしている（brand.md の 10章の表）。
+    ink  #e8eaed … 背景 bg #0f1218 で 15.6:1、paper #191d25 で 14.1:1
+    sub  #a7b0bd … bg で 8.6:1、paper で 7.8:1
+    navy の文字（text-navy）は #a9c3f2（paper で 9.6:1）
+    navy の面（bg-navy の上に白い文字）は #2f5aa8（白で 6.6:1）
+*/
+html.is-dark:not(:has([data-focus-screen])) {
+  --color-bg: #0f1218;
+  --color-paper: #191d25;
+  --color-line: #343b47;
+  --color-ink: #e8eaed;
+  --color-sub: #a7b0bd;
+  --color-navy: #2f5aa8;
+  --color-navy2: #3b6cc4;
+  --color-navy-deep: #121822;
+  --color-tint: #1f2838;
+  --color-ok: #5cc98d;
+  --color-ng: #ff8a80;
+  --color-sel: #7cb0ff;
+  --color-accent-ink: #f0a868;
+  /*
+    試験のアクセントの文字用の色は、暗い背景では、線・面用の色に白を 4 割まぜた明るい色にする
+    （線・面用の色のままだと、支援士の紫などは紙の色の上で 3.3:1 しかなく、文字の基準 4.5:1 に届かないため。まぜると 6:1 以上）
+  */
+  --color-brand-accent-ink: color-mix(in srgb, var(--color-brand-accent) 60%, #fff);
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.04);
+  --shadow-raised: 0 0 0 1px rgb(255 255 255 / 0.06), 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+/*
+  紺の文字・枠は、暗い背景で読める明るい青に（ヘッダーの中の白いボタンの文字は、紺のまま）。
+  mob:text-ink などで、スマホの見た目のときに文字の色を付け直した要素（class に text-ink を含むもの）には効かせない
+  （この決まりは層の外なので、付け直した色より強くなってしまうため）。
+*/
+html.is-dark:not(:has([data-focus-screen])) :is(.text-navy, .section-title):not(.site-header *):not([class*="text-ink"]) {
+  color: #a9c3f2;
+}
+html.is-dark:not(:has([data-focus-screen])) .border-navy:not(.site-header *) {
+  border-color: #6f8fd0;
+}
+html.is-dark:not(:has([data-focus-screen])) .site-header .text-navy {
+  color: #1f3a68;
+}
+/* 白い面（bg-white）は、紙の色に（ヘッダーの中の白いボタンは白のまま） */
+html.is-dark:not(:has([data-focus-screen])) .bg-white:not(.site-header *) {
+  background-color: var(--color-paper);
+}
+/* お知らせの枠などの、うすい色の面は、暗い背景になじむ半透明の色に */
+html.is-dark:not(:has([data-focus-screen])) .bg-green-50 {
+  background-color: rgb(92 201 141 / 0.1);
+}
+html.is-dark:not(:has([data-focus-screen])) .bg-red-50 {
+  background-color: rgb(255 138 128 / 0.1);
+}
+html.is-dark:not(:has([data-focus-screen])) .bg-blue-50,
+html.is-dark:not(:has([data-focus-screen])) .bg-\[\#f3f6fb\] {
+  background-color: rgb(124 176 255 / 0.1);
+}
+html.is-dark:not(:has([data-focus-screen])) .bg-orange-50 {
+  background-color: rgb(240 168 104 / 0.1);
+}
+/* 正解・不正解・選んだ色の面の上には白い文字が乗るので、面は暗めの元の色のまま */
+html.is-dark:not(:has([data-focus-screen])) .bg-ok {
+  background-color: #177a42;
+}
+html.is-dark:not(:has([data-focus-screen])) .bg-ng {
+  background-color: #c8312b;
+}
+html.is-dark:not(:has([data-focus-screen])) .bg-sel {
+  background-color: #2c6bd6;
+}
+/* ヘッダーの帯は、紺ではなく、ほとんど黒に近い深い紺に（本文との境目は、試験のアクセントの線で分かる） */
+html.is-dark:not(:has([data-focus-screen])) .site-header {
+  background: linear-gradient(180deg, #1a2231 0%, #121822 100%);
+}
+/* ヒーロー：暗い紙の色に、試験のアクセントをうすくにじませる */
+html.is-dark:not(:has([data-focus-screen])) .hero-panel {
+  border-color: rgb(255 255 255 / 0.06);
+  background:
+    radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--color-brand-accent) 18%, transparent) 0%, transparent 55%),
+    linear-gradient(180deg, #1b2029 0%, #151920 100%);
+}
+html.is-dark:not(:has([data-focus-screen])) .chip {
+  border-color: var(--color-line);
+  background: #1f2633;
+  color: var(--color-ink);
+}
+
+/*
+  ----------------------------------------------------------------
+  2. 下の浮いたタブバー（BottomTabBar.tsx）
+  ----------------------------------------------------------------
+*/
+.bottom-tabbar ul {
+  border: 1px solid rgb(31 58 104 / 0.1);
+  /* すりガラス：うしろの文字をぼかして、上に乗った帯だと分かるようにする */
+  background: rgb(255 255 255 / 0.86);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  backdrop-filter: saturate(1.6) blur(14px);
+  box-shadow:
+    0 1px 2px rgb(16 24 40 / 0.06),
+    0 10px 30px -8px rgb(16 24 40 / 0.28);
+}
+/* すりガラスに対応していないブラウザでは、透けない白にする（うしろの文字と重なって読みにくくならないように） */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bottom-tabbar ul {
+    background: var(--color-paper);
+  }
+}
+.tabbar-item {
+  color: var(--color-sub);
+}
+/* 選ばれているタブ：文字を濃くし、うしろにアクセントの色をうすく敷く（色だけでなく aria-current でも伝えている） */
+.tabbar-item.is-active {
+  color: var(--color-navy);
+  background: color-mix(in srgb, var(--color-brand-accent) 14%, transparent);
+}
+html.is-dark:not(:has([data-focus-screen])) .bottom-tabbar ul {
+  border-color: rgb(255 255 255 / 0.08);
+  background: rgb(25 29 37 / 0.82);
+  box-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.7);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html.is-dark:not(:has([data-focus-screen])) .bottom-tabbar ul {
+    background: var(--color-paper);
+  }
+}
+html.is-dark:not(:has([data-focus-screen])) .tabbar-item.is-active {
+  color: #fff;
+}
+/* 問題を解く画面・結果の画面では、タブバーを出さない */
+html:has([data-focus-screen]) .bottom-tabbar {
+  display: none !important;
+}
+/*
+  タブバーが出ているときは、ページのいちばん下（フッター）がタブバーに隠れないよう、下に余白を取る。
+  タブバーの高さ（約 66px）＋ 浮かせた分（10px）＋ iPhone の下の帯（safe-area）。
+*/
+html.is-mob:not(:has([data-focus-screen])) body:has(.bottom-tabbar) {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+/*
+  ----------------------------------------------------------------
+  3. スマホ・タブレットの見た目の仕上げ（文字を大きく太く、余白を広く、角を丸く）
+  ----------------------------------------------------------------
+*/
+html.is-mob:not(:has([data-focus-screen])) .section-title {
+  font-size: 1.3125rem; /* 21px。note のアプリのように、まとまりの見出しを大きく太く */
+  letter-spacing: 0.01em;
+}
+html.is-mob:not(:has([data-focus-screen])) .ui-card {
+  border-radius: 1.125rem;
+}
+html.is-dark:not(:has([data-focus-screen])) .ui-card {
+  border-color: rgb(255 255 255 / 0.06);
+}
+
+/*
+  ----------------------------------------------------------------
+  4. サムネイル（Thumb。画像を作らず、試験のアクセントの色と記号・数字で組む）
+  ----------------------------------------------------------------
+  --thumb-color ＝ サムネイルの色（省略するとこのサイトのアクセントの色）。入口では試験ごとの色を渡す。
+  上の文字（記号・数字）は飾りで、同じ内容を必ずとなりの文字でも書いている（読み上げでは読まない）。
+*/
+.thumb {
+  --thumb: var(--thumb-color, var(--color-brand-accent));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(255 255 255 / 0.22) 0%, transparent 60%),
+    linear-gradient(140deg, var(--thumb) 0%, color-mix(in srgb, var(--thumb) 55%, #1f3a68) 100%);
+  color: #fff;
+}
+/* 紺の、ロゴの丸と同じ形の小さな丸（ブランドの印） */
+.thumb::after {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.85);
+}
+
+/*
+  ----------------------------------------------------------------
+  5. 上に残る題の帯（TitleBar。スマホの見た目のときだけ出る）
+  ----------------------------------------------------------------
+  すりガラス：うしろの文字をぼかして、半透明の紙の色を敷く。対応していないブラウザでは、透けない紙の色にする。
+*/
+.title-bar {
+  background: color-mix(in srgb, var(--color-bg) 78%, transparent);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  backdrop-filter: saturate(1.6) blur(14px);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .title-bar {
+    background: var(--color-bg);
+  }
+}
+
+/*
+  ----------------------------------------------------------------
+  6. PC で「スマートフォン」を選んだとき：画面の真ん中に、スマホの幅（480px）の列で出す
+  ----------------------------------------------------------------
+  広い画面いっぱいにスマホの並びを伸ばすと、行が長すぎて読みにくいため。列の外は、少し暗い色にして、列を浮かせる。
+  タブバーなど画面に固定した部品も、列の幅に合わせる。
+*/
+@media (width >= 30rem) {
+  html.view-sp {
+    background: #d9dee6;
+  }
+  html.view-sp.is-dark {
+    background: #05070a;
+  }
+  html.view-sp body {
+    max-width: 30rem;
+    margin-inline: auto;
+    box-shadow: 0 0 0 1px rgb(16 24 40 / 0.08), 0 20px 60px -20px rgb(16 24 40 / 0.35);
+  }
+  html.view-sp .bottom-tabbar {
+    max-width: 28.5rem;
+  }
+}

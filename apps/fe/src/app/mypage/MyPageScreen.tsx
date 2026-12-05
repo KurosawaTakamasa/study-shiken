@@ -34,9 +34,14 @@
 */
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 
+import { Icon } from "@study-shiken/ui/icons";
+import { LINK_ROW, LinkList, PillLinks, ProfileHeader } from "@study-shiken/ui/MobileParts";
+
 import { SCORING_RULES } from "../../../shared/grading";
+import { singleHref } from "../../../shared/single-query";
 import type { MyStats } from "../../../shared/types/mypage";
 import { AttemptHistory } from "@/components/mypage/AttemptHistory";
 import { NextActions } from "@/components/mypage/NextActions";
@@ -50,8 +55,8 @@ import { WrongList } from "@/components/mypage/WrongList";
 import { LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
 import { fetchMyStats } from "@/lib/api";
-import { PORTAL_ORIGIN } from "@/lib/brand";
-import { useAuthStatus } from "@/lib/use-auth-status";
+import { PORTAL_ORIGIN, PRIVACY_URL, TERMS_URL } from "@/lib/brand";
+import { signOutUser, useAuthStatus } from "@/lib/use-auth-status";
 import { useMounted } from "@/lib/use-mounted";
 
 /**
@@ -165,6 +170,13 @@ export function MyPageScreen({ mockSets }: { mockSets: { id: string; title: stri
   const rawStatus = useAuthStatus();
   const authStatus = mounted ? rawStatus : "configuring";
   const signedIn = authStatus === "authenticated";
+  const router = useRouter();
+
+  /** ログアウト（スマホの見た目の行き先の一覧の行。ヘッダー・メニューのログアウトと同じ動き：終わるのを待たずにトップへ） */
+  const onSignOut = () => {
+    void signOutUser();
+    router.push("/");
+  };
 
   /*
     useState ＝ 部品の中で「変わる値」を覚えておくしくみ。値を変えると、画面が描き直されます。
@@ -224,6 +236,23 @@ export function MyPageScreen({ mockSets }: { mockSets: { id: string; title: stri
 
   return (
     <div className="space-y-6">
+      {/*
+        スマホ・タブレットの見た目のときだけの、いちばん上のまとまり（2026-12-06 開発者の依頼「note のマイページの雰囲気に」。
+        docs/design/brand.md の 10章）。丸い印の行・丸い枠のボタン2つ・連続学習日数の数字の行。
+        hidden mob:block ＝ PC の見た目では出さない（PC は今の形のまま）。
+        丸い印には、人のアイコンを出す（このページは、メールアドレスや表示名を読んでいないので、新しく読みには行かない）。
+      */}
+      <div className="hidden space-y-4 mob:block" data-testid="mypage-mobile-top">
+        <ProfileHeader name="マイページ" sub="ログインしています" />
+        <PillLinks
+          items={[
+            { href: `${PORTAL_ORIGIN}/mypage/account`, label: "アカウントの設定", icon: "gear" },
+            { href: `${PORTAL_ORIGIN}/mypage/account#display`, label: "表示の設定", icon: "display" },
+          ]}
+        />
+        <StudyStreak variant="row" />
+      </div>
+
       {/* 0) あいさつと概要。成績が届くまでは、読み込み中の文を出す */}
       {stats ? <Overview stats={stats} /> : stats === undefined && <p className="text-sub">成績を読み込んでいます…</p>}
 
@@ -238,8 +267,13 @@ export function MyPageScreen({ mockSets }: { mockSets: { id: string; title: stri
         </Notice>
       )}
 
-      {/* 連続学習日数（M11）。成績とは別に読むので、成績が読めなかったときも出す */}
-      <StudyStreak variant="card" />
+      {/*
+        連続学習日数（M11）。成績とは別に読むので、成績が読めなかったときも出す。
+        スマホ・タブレットの見た目では、上の数字の行（variant="row"）で出すので、カードは隠す（mob:hidden）。
+      */}
+      <div className="mob:hidden">
+        <StudyStreak variant="card" />
+      </div>
 
       {countdown}
 
@@ -286,7 +320,42 @@ export function MyPageScreen({ mockSets }: { mockSets: { id: string; title: stri
         ログインの記録（cookie）は *.study-shiken.com で共有しているので、移った先でもログインしたままになる。
         成績が読めなかったときも変えられるように、退会と同じく stats の中には入れない。
       */}
-      <section aria-labelledby="mypage-account" className="border-t border-line pt-6 text-sm">
+      {/*
+        スマホ・タブレットの見た目のときだけの、行き先の一覧（note のマイページの下の「＞」の行の形。2026-12-06）。
+        今あるページ・場所へのリンクだけを並べる（新しい機能は作らない）。1つめは学習、2つめはアカウントとサイトの案内。
+        ページのいちばん下がタブバーに隠れないよう、body の下の余白は packages/ui/src/mobile.css で取っている。
+      */}
+      <div className="hidden mob:block" data-testid="mypage-mobile-links">
+        <LinkList
+          label="マイページの行き先"
+          groups={[
+            [
+              { href: singleHref({ tab: "retry" }), label: "間違えた問題を解き直す", icon: "retry" },
+              { href: "#mypage-history", label: "受験の履歴", icon: "history" },
+              { href: "#study-diary-title", label: "学習日記", icon: "doc" }, // 日記の欄の見出しの id（StudyDiarySection.tsx の HEADING_ID）
+            ],
+            [
+              { href: `${PORTAL_ORIGIN}/mypage/account`, label: "アカウントの設定", icon: "gear" },
+              { href: `${PORTAL_ORIGIN}/mypage/account#display`, label: "表示の設定", icon: "display" },
+              { href: "/about", label: "運営者について", icon: "info" },
+              { href: TERMS_URL, label: "利用規約", icon: "doc" },
+              { href: PRIVACY_URL, label: "プライバシーポリシー", icon: "lock" },
+              {
+                label: "ログアウト",
+                action: (
+                  <button type="button" onClick={onSignOut} className={`${LINK_ROW} focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel`}>
+                    <Icon name="logout" size={22} className="text-sub" />
+                    <span className="min-w-0 flex-1">ログアウト</span>
+                  </button>
+                ),
+              },
+            ],
+          ]}
+        />
+      </div>
+
+      {/* mob:hidden ＝ スマホ・タブレットの見た目では、上の行き先の一覧に「アカウントの設定」があるので隠す（見出しは PC のまま） */}
+      <section aria-labelledby="mypage-account" className="border-t border-line pt-6 text-sm mob:hidden">
         <h2 id="mypage-account" className="mb-1 font-bold text-sub">
           アカウントの設定
         </h2>

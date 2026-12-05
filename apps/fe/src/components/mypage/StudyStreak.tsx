@@ -26,6 +26,8 @@ import { useEffect, useState } from "react";
 
 import { jstDate } from "../../../shared/date";
 import { displayStreak, type StreakState, type StreakView } from "../../../shared/streak";
+import { StatRow } from "@study-shiken/ui/MobileParts";
+
 import { Card } from "@/components/ui/Card";
 import { fetchMyStreak } from "@/lib/api";
 import { useAuthStatus } from "@/lib/use-auth-status";
@@ -97,9 +99,10 @@ function StreakText({ view, large }: { view: StreakView; large: boolean }) {
 /**
  * 連続学習日数の表示。
  *
- * @param props.variant "card"（マイページ用。初期値）か "compact"（トップページ用）
+ * @param props.variant "card"（マイページ用。初期値）か "compact"（トップページ用）か
+ *                      "row"（マイページのスマホ・タブレットの見た目用。数字の行＋右の「今日は済み／まだ」の札。2026-12-06）
  */
-export function StudyStreak({ variant = "card" }: { variant?: "card" | "compact" }) {
+export function StudyStreak({ variant = "card" }: { variant?: "card" | "compact" | "row" }) {
   // ログイン状態は、ブラウザで表示が始まってから読む（ExamCountdown.tsx と同じ書き方）
   const mounted = useMounted();
   const rawStatus = useAuthStatus();
@@ -135,6 +138,22 @@ export function StudyStreak({ variant = "card" }: { variant?: "card" | "compact"
       setError(false);
     };
   }, [signedIn]);
+
+  // ---- 数字の行（スマホの見た目のマイページ用）。読み込み中・失敗・ゲストのときは、何も出さない（下のカードの代わりではなく、上の要約なので） ----
+  if (variant === "row") {
+    if (!signedIn || error || state === undefined) return null;
+    const row = streakNow(state);
+    return (
+      <StatRow
+        icon="flame"
+        label={`連続学習（最長 ${row.longest}日）`}
+        value={`${row.current}日`}
+        badge={row.studiedToday ? "今日は済み" : "今日はまだ"}
+        badgeTone={row.studiedToday ? "done" : "todo"}
+        testId="study-streak-row"
+      />
+    );
+  }
 
   // ---- ゲスト ----
   if (authStatus === "unauthenticated") {

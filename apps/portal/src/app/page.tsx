@@ -27,6 +27,7 @@
 
 import type { ReactNode } from "react";
 
+import { HSCROLL, HSCROLL_ITEM, Thumb } from "@study-shiken/ui/MobileParts";
 import { analyzeTable, bodyCellClass, headCellClass } from "@study-shiken/ui/table-layout";
 
 import { JsonLd } from "@/components/JsonLd";
@@ -149,6 +150,19 @@ function ExamCard({ exam, category }: { exam: ExamEntry; category: ExamCategory 
       className={`flex h-full flex-col border-t-4 ${EXAM_CARD_TOP[exam.id] ?? category.accent.cardTop}`}
       data-testid={`exam-${exam.id}`}
     >
+      {/*
+        サムネイル（スマホ・タブレットの見た目のときだけ。2026-12-06 開発者の依頼「note のアプリのような雰囲気に」）。
+        画像は作らず、その試験のサイトのアクセントの色（--color-exam-<id>）に、試験の略号を大きく出す。
+        飾りなので読み上げない（Thumb の中で aria-hidden）。カードの名前・リンクは変わらない。
+      */}
+      {EXAM_CARD_TOP[exam.id] && (
+        <Thumb
+          mark={exam.id.toUpperCase()}
+          caption={category.title}
+          color={`var(--color-exam-${exam.id})`}
+          className="mb-3 hidden aspect-[16/9] w-full mob:flex"
+        />
+      )}
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h3 className="text-lg font-bold text-navy">{exam.name}</h3>
         {href === null && (
@@ -278,10 +292,14 @@ function CategorySection({ category, exams }: { category: ExamCategory; exams: E
         <p className="mt-1 text-sm text-sub">{category.lead}</p>
       </div>
       {category.path && <PathGuide path={category.path} category={category} />}
-      <ul className="grid gap-4 sm:grid-cols-2">
+      {/*
+        PC の見た目では2列のます目。スマホ・タブレットの見た目では、カードが横に流れる1列（HSCROLL。2026-12-06）。
+        カードは同じものの見た目を変えるだけなので、リンクの数・名前・data-testid は変わらない。
+      */}
+      <ul className={`grid gap-4 sm:grid-cols-2 ${HSCROLL}`}>
         {exams.map((e) => (
           // id ＝ おすすめの順番からのページの中の移動先。scroll-mt-20 で、固定したヘッダーにカードの上が隠れないようにする
-          <li key={e.id} id={`exam-card-${e.id}`} className="scroll-mt-20">
+          <li key={e.id} id={`exam-card-${e.id}`} className={`scroll-mt-20 ${HSCROLL_ITEM}`}>
             <ExamCard exam={e} category={category} />
           </li>
         ))}

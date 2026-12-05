@@ -280,7 +280,8 @@ function ResultView({ data, sets }: { data: ResultData; sets: readonly SetRef[] 
     });
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-8">
+    // data-focus-screen ＝ 結果の画面の印（暗い表示と下のタブバーを使わない。2026-12-06。packages/ui/src/mobile.css）
+    <main className="mx-auto w-full max-w-5xl px-4 py-8" data-focus-screen>
       <PageHeader
         title={`結果：${data.title}`}
         description={`提出：${new Date(data.submittedAt).toLocaleString("ja-JP")}`}

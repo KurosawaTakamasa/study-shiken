@@ -8,6 +8,7 @@
 */
 
 import { setQuestionIds, type Joho1Set } from "@study-shiken/joho1-core/sets";
+import { HSCROLL, HSCROLL_ITEM, Thumb } from "@study-shiken/ui/MobileParts";
 import Link from "next/link";
 
 /**
@@ -25,18 +26,22 @@ export function setSummary(s: Joho1Set): string {
  * 回の一覧。
  *
  * @param props.sets 並べる回（番号の順）
+ * @param props.scroll true にすると、スマホ・タブレットの見た目のときだけ、サムネイルつきのカードが横に流れる形にする
+ *                     （トップのタブのパネル用。2026-12-06。packages/ui/src/MobileParts.tsx の HSCROLL。一覧のページは縦のまま）
  * @param props.testId テストで一覧を見つけるための印
  */
-export function SetList({ sets, testId }: { sets: Joho1Set[]; testId?: string }) {
+export function SetList({ sets, testId, scroll = false }: { sets: Joho1Set[]; testId?: string; scroll?: boolean }) {
   if (sets.length === 0) return <p className="text-sm text-sub">準備中です。</p>;
   return (
-    <ul className="grid gap-3 sm:grid-cols-2" data-testid={testId}>
+    <ul className={`grid gap-3 sm:grid-cols-2 ${scroll ? HSCROLL : ""}`} data-testid={testId}>
       {sets.map((s) => (
-        <li key={s.id}>
+        <li key={s.id} className={scroll ? HSCROLL_ITEM : ""}>
           <Link
             href={`/sets/${s.id}`}
             className="flex h-full min-h-11 flex-col gap-1 rounded-lg border border-line bg-paper p-4 shadow-sm hover:border-navy focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
           >
+            {/* スマホの見た目のときだけ出すサムネイル（飾り。読み上げでは読まないので、リンクの名前は変わらない） */}
+            {scroll && <Thumb mark={(s.mode === "mock" ? String(s.number).padStart(2, "0") : (s.topic ?? String(s.number)))} caption={(s.mode === "mock" ? "模擬試験" : "論点の練習")} className="mb-2 hidden aspect-[16/10] w-full mob:flex" />}
             <span className="font-bold text-navy">{s.title}</span>
             <span className="text-sm text-sub">{setSummary(s)}</span>
             {s.draft && <span className="text-xs font-bold text-ink">⚠︎ 見本（確認の済んでいない問題です）</span>}

@@ -6,7 +6,7 @@
   スマホでは、ヘッダーが「ロゴ（3行）とログインのボタン」「出題モードの4つのリンク」の2段（高さ 約130px）になり、
   画面の上の6分の1ほどをヘッダーが占めていました。そこでスマホでは、ヘッダーを「ロゴ」と「メニュー」ボタンの1段にまとめ、
   出題モードのリンク・マイページ・ログイン／ログアウトは、ボタンを押すと開くメニューの中に並べます。
-  PC（640px 以上）では、この部品は出しません（sm:hidden）。PC のヘッダーは今までどおりです（Header.tsx）。
+  PC の見た目（幅 1024px 以上か「PC」を選んだとき）では、この部品は出しません（desk:hidden。2026-12-06 からタブレットもスマホと同じ形）。PC のヘッダーは今までどおりです（Header.tsx）。
 
   ■ 画面の下に固定するタブにしなかった理由
     ・解答画面には、画面の下に「問題一覧・前へ・次へ」の帯がすでにあります（ExamScreen.tsx）。
@@ -109,7 +109,7 @@ export function MobileMenu({
   }, [open]);
 
   return (
-    <div ref={wrapRef} className="ml-auto shrink-0 sm:hidden">
+    <div ref={wrapRef} className="ml-auto shrink-0 desk:hidden">
       <button
         ref={buttonRef}
         type="button"

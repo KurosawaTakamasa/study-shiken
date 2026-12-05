@@ -213,7 +213,8 @@ export function ExamRunner({
   const open = countOpen(questions, answers);
 
   return (
-    <div>
+    // data-focus-screen ＝ 問題を解いている画面の印。この画面では、暗い表示と下のタブバーを使わない（本番に近い白い画面で集中できるように。packages/ui/src/mobile.css）
+    <div data-focus-screen>
       {/* 上の帯：残り時間・まだマークしていない空欄の数 */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
         <span data-testid="open-count">まだマークしていない空欄 {open}</span>

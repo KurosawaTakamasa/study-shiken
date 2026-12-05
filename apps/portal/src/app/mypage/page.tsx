@@ -15,6 +15,8 @@
 */
 
 import { PortalMyPage } from "@/components/mypage/PortalMyPage";
+import { RoundIconLink, TitleBar } from "@study-shiken/ui/MobileParts";
+
 import { PageHeader } from "@/components/ui/Card";
 import { privatePage } from "@/lib/seo";
 
@@ -28,8 +30,16 @@ export const metadata = privatePage("マイページ", "スタディしけんの
  */
 export default function MyPage() {
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-8">
-      <PageHeader title="マイページ" />
+    <main className="mx-auto w-full max-w-5xl px-4 py-8 mob:pt-2">
+      {/*
+        スマホ・タブレットの見た目のときだけ出る、上に残るすりガラスの題の帯と、右上の歯車（アカウントの設定へ）。
+        note のアプリのマイページの形（2026-12-06。packages/ui/src/MobileParts.tsx の TitleBar）。
+      */}
+      <TitleBar title="マイページ" action={<RoundIconLink href="/mypage/account" icon="gear" label="アカウントの設定" />} />
+      {/* 見出し（h1）。スマホ・タブレットの見た目では、上の帯に題を出すので、見た目は隠して読み上げだけに残す（mob:sr-only） */}
+      <div className="mob:sr-only">
+        <PageHeader title="マイページ" />
+      </div>
       <PortalMyPage />
     </main>
   );

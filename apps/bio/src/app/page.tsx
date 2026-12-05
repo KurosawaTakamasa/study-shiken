@@ -131,7 +131,7 @@ export default function Home() {
                     href="/mock"
                     button="模擬試験の一覧へ"
                   >
-                    <SetList sets={mocks.slice(0, PREVIEW_SETS)} testId="home-tab-mock-sets" />
+                    <SetList sets={mocks.slice(0, PREVIEW_SETS)} testId="home-tab-mock-sets" scroll />
                   </EntryPanel>
                 ),
               },
@@ -148,7 +148,7 @@ export default function Home() {
                       各章の第1回を1件ずつ（6章なら6件）。回の名前は「第1章 生物の特徴 練習 第1回」の形なので、どの章の回かが分かる。
                       前は並びの最初の4件を出していたが、それだとすべて第1章の回になり、ほかの章があることが伝わらないため（2026-12-01 開発者の決定）。
                     */}
-                    <SetList sets={firstOfChapters} testId="home-tab-practice-sets" />
+                    <SetList sets={firstOfChapters} testId="home-tab-practice-sets" scroll />
                   </EntryPanel>
                 ),
               },

@@ -31,6 +31,17 @@
     スマホ（iPhone 13 の表示の高さ 664px）でも、最初の画面に試験の行が2つ以上入るよう、
     見出しは text-base（本文と同じ大きさの太字）、タイルの余白は小さめ、ページの説明文はなし、にしています。
 
+  ■ スマホ・タブレットの見た目（2026-12-06 開発者の依頼「note のアプリのマイページのような雰囲気に」。docs/design/brand.md の 10章）
+    PC の見た目では、上の 1〜4 の一覧の形のまま（mob:hidden ＝ スマホ・タブレットの見た目のときだけ隠す）。
+    スマホ・タブレットの見た目では、かわりに MobileOverview（下）を出す（hidden mob:block）：
+      ・丸い印の行（ProfileHeader）と、丸い枠のボタン2つ（アカウントの設定・表示の設定）
+      ・連続学習日数の行（StatRow）と、右に「今日は済み／まだ」の札
+      ・「試験ごとの状況 ＞」… 試験ごとのカードを横に流す（試験のアクセントの色のサムネイル・正答率・続きを解く）
+      ・「次にやること ＞」… API の next のおすすめを、カードで横に流す
+      ・各試験の記録（マイページ）への行の一覧（LinkList）
+    中身のデータは同じもの（overview）を使い、新しく読むものや、今の画面に出していない情報（メールアドレスなど）は足さない。
+    data-testid は PC の形の側にだけ付けて、二重にしない（通し確認〈E2E〉は PC の幅で動かしている）。
+
   ■ 色の意味（ページの中でそろえる）
     緑（ok）＋「◯」… 合格の目安に届いた・今日勉強した（できていること）
     紺（navy）    … まだ届いていない進み・ふつうの数字
@@ -42,6 +53,8 @@
 import type { ReactNode } from "react";
 
 import type { PortalExamOverview, PortalOverview } from "../../../../fe/shared/portal-overview";
+
+import { HSCROLL, HSCROLL_ITEM, LinkList, PillLinks, ProfileHeader, SectionHead, StatRow, ThumbCard } from "@study-shiken/ui/MobileParts";
 
 import { buttonClass } from "@/components/ui/Button";
 import { Notice } from "@/components/ui/Card";
@@ -87,33 +100,168 @@ export function OverviewView({ overview, now }: { overview: PortalOverview; now:
   const notStarted = notStartedExams(overview.exams);
 
   return (
-    <div className="space-y-6" data-testid="portal-mypage">
-      <TodaySummary streak={overview.streak} />
+    <>
+      {/* スマホ・タブレットの見た目のときだけ出す、note のマイページの形（MobileOverview） */}
+      <MobileOverview overview={overview} rows={rows} notStarted={notStarted} now={now} />
+      {/* PC の見た目のときの形（今までの一覧）。スマホ・タブレットの見た目では隠す */}
+      <div className="space-y-6 mob:hidden" data-testid="portal-mypage">
+        <TodaySummary streak={overview.streak} />
+
+        {rows.length === 0 ? (
+          <NoExams exams={notStarted} />
+        ) : (
+          <section aria-labelledby="exams-title">
+            <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h2 id="exams-title" className="section-title">
+                試験ごとの状況
+              </h2>
+              <p className="text-xs text-sub">最近解いた順です。2行めを押すと、くわしく出ます。</p>
+            </div>
+            {/*
+              items-start ＝ 2列のとき、片方の行を開いても、となりの行が同じ高さまで伸びないようにする
+              （伸びると、となりの行に大きな空白ができるため）
+            */}
+            <ul className="grid items-start gap-3 lg:grid-cols-2">
+              {rows.map(({ item, entry }, i) => (
+                // いちばん最近の試験のボタンだけを濃い色にする（濃いボタンは1画面に1つが目安。packages/ui の Button の説明）
+                <ExamRow key={item.exam} item={item} entry={entry} now={now} primary={i === 0} />
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {rows.length > 0 && notStarted.length > 0 && <NotStarted exams={notStarted} />}
+        <GuestOnlyNote />
+      </div>
+    </>
+  );
+}
+
+/** 試験の行（データと、入口の一覧の情報の組） */
+type Row = { item: PortalExamOverview; entry: ExamEntry };
+
+/** 「次にやること」のカードの数の上限（横に流すので、多すぎると最後まで見ない。試験をまたいで6つまで） */
+const MOBILE_NEXT_MAX = 6;
+
+/**
+ * スマホ・タブレットの見た目のときのマイページ（note のマイページの形。PC の見た目では出ない）。
+ *
+ * @param props.overview API の返り値
+ * @param props.rows 記録のある試験の行（最近解いた順）
+ * @param props.notStarted まだ解いていない試験
+ * @param props.now 今の日時
+ */
+function MobileOverview({ overview, rows, notStarted, now }: { overview: PortalOverview; rows: Row[]; notStarted: ExamEntry[]; now: Date }) {
+  const streak = overview.streak;
+  // 次にやること：試験ごとのおすすめを、最近解いた試験から順に並べる（試験の名前を補足に添える）
+  const nexts = rows.flatMap(({ item, entry }) => item.next.slice(0, NEXT_MAX).map((n) => ({ n, entry }))).slice(0, MOBILE_NEXT_MAX);
+  return (
+    <div className="hidden space-y-7 mob:block" data-testid="portal-mypage-mobile">
+      <div className="space-y-4">
+        {/* 丸い印の行。印は人のアイコン（今の画面に出していない名前・メールアドレスは出さない） */}
+        <ProfileHeader name="マイページ" sub="基本情報・支援士・AWS 認定の各サイトで共通のアカウント" href="/mypage/account" />
+        <PillLinks
+          items={[
+            { href: "/mypage/account", label: "アカウントの設定", icon: "gear" },
+            { href: "/mypage/account#display", label: "表示の設定", icon: "display" },
+          ]}
+        />
+        <StatRow
+          icon="flame"
+          label="連続学習"
+          value={
+            <>
+              {streak?.current ?? 0}
+              <span className="num-unit">日</span>
+            </>
+          }
+          badge={streak?.studiedToday ? "◯ 今日は済み" : "今日はまだ"}
+          badgeTone={streak?.studiedToday ? "done" : "todo"}
+        />
+      </div>
 
       {rows.length === 0 ? (
-        <NoExams exams={notStarted} />
-      ) : (
-        <section aria-labelledby="exams-title">
-          <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h2 id="exams-title" className="section-title">
-              試験ごとの状況
-            </h2>
-            <p className="text-xs text-sub">最近解いた順です。2行めを押すと、くわしく出ます。</p>
-          </div>
-          {/*
-            items-start ＝ 2列のとき、片方の行を開いても、となりの行が同じ高さまで伸びないようにする
-            （伸びると、となりの行に大きな空白ができるため）
-          */}
-          <ul className="grid items-start gap-3 lg:grid-cols-2">
-            {rows.map(({ item, entry }, i) => (
-              // いちばん最近の試験のボタンだけを濃い色にする（濃いボタンは1画面に1つが目安。packages/ui の Button の説明）
-              <ExamRow key={item.exam} item={item} entry={entry} now={now} primary={i === 0} />
-            ))}
-          </ul>
+        <section aria-labelledby="m-start-title">
+          <SectionHead id="m-start-title" title="試験を選んで始める" />
+          <p className="mb-3 text-sm text-sub">解き始めると、ここに試験ごとの状況が出ます。</p>
+          <ExamChips exams={notStarted} />
         </section>
-      )}
+      ) : (
+        <>
+          <section aria-labelledby="m-exams-title">
+            <SectionHead id="m-exams-title" title="試験ごとの状況" />
+            <ul className={HSCROLL}>
+              {rows.map(({ item, entry }) => {
+                const resume = item.next[0] ?? { label: `${entry.name}を開く`, href: entry.url };
+                return (
+                  <li key={item.exam} className={`${HSCROLL_ITEM} flex flex-col gap-2`}>
+                    {/* カードを押すと、その試験のマイページ（くわしい記録）へ */}
+                    <ThumbCard
+                      href={examMyPageUrl(entry)}
+                      title={entry.name}
+                      meta={`正答率 ${item.recentRate === null ? "まだ" : `${item.recentRate}%`}・${formatRecentDay(item.lastStudiedAt, now)}`}
+                      mark={entry.id.toUpperCase()}
+                      caption="の記録"
+                      color={`var(--color-exam-${entry.id})`}
+                    />
+                    <a
+                      href={resume.href}
+                      aria-label={`続きを解く：${resume.label}`}
+                      className={buttonClass("secondary", "md", "w-full text-sm")}
+                    >
+                      続きを解く
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
 
-      {rows.length > 0 && notStarted.length > 0 && <NotStarted exams={notStarted} />}
+          {nexts.length > 0 && (
+            <section aria-labelledby="m-next-title">
+              <SectionHead id="m-next-title" title="次にやること" />
+              <ul className={HSCROLL}>
+                {nexts.map(({ n, entry }) => (
+                  <li key={n.href + n.label} className={HSCROLL_ITEM}>
+                    <ThumbCard
+                      href={n.href}
+                      title={n.label}
+                      meta={entry.name}
+                      mark="次"
+                      caption={entry.id.toUpperCase()}
+                      color={`var(--color-exam-${entry.id})`}
+                      // 低いサムネイル：おすすめは数が多いので、1枚が画面の大半を占めないようにする
+                      compact
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {/* 各試験の記録（各サイトのマイページ）への行。文字と「＞」だけの行（LinkList） */}
+          <LinkList
+            label="試験ごとの記録"
+            groups={[
+              rows.flatMap(({ item, entry }) => {
+                // 解き直し：おすすめ（next）の中に「間違えた問題」の解き直しがあれば、記録の行のすぐ下に並べる（新しい行き先は作らない）
+                const retry = item.next.find((n) => n.href.includes("order=wrong"));
+                return [
+                  { href: examMyPageUrl(entry), label: `${entry.name}の記録`, icon: "history" as const },
+                  ...(retry ? [{ href: retry.href, label: `${entry.name}：${retry.label}`, icon: "retry" as const }] : []),
+                ];
+              }),
+            ]}
+          />
+
+          {notStarted.length > 0 && (
+            <section aria-labelledby="m-more-title">
+              <SectionHead id="m-more-title" title="ほかの試験も始めてみる" />
+              <ExamChips exams={notStarted} />
+            </section>
+          )}
+        </>
+      )}
       <GuestOnlyNote />
     </div>
   );

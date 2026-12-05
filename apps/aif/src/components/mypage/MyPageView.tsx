@@ -14,20 +14,31 @@
     3. 分野別の正答率（これまでのすべての受験の合計）
     4. 受験の履歴（新しい順。最初は5回だけ、「すべて表示」で残り）。回の名前を押すと見直し（/result/[attemptId]）
     5. アカウントの設定（入口のサイトの /mypage/account へのリンク。パスワードと登録メールアドレスの変更。2026-11-29）
+
+  ■ スマホ・タブレットの見た目のとき（2026-12-06 開発者の依頼「note のマイページの雰囲気に」。docs/design/brand.md の 10章）
+    上に、すりガラスの題の帯（右上に歯車＝アカウントの設定）、丸い印の行、丸い枠のボタン2つ（アカウントの設定・表示の設定）、
+    連続学習日数の行を出し、いちばん下に、行き先の一覧（文字と「＞」の行）を出す（MobileTop・MobileLinks）。
+    PC の見た目では、これらは出さず、今までどおりの形のまま（hidden mob:block ＝ スマホの見た目のときだけ出す）。
+    PC の「概要」と「アカウントの設定」のまとまりは、スマホの見た目では上と下の形に置きかわるので隠す（mob:hidden）。
+    どれも、今あるデータ（成績の API の値）とページへのリンクだけで組み、新しい情報は足していない
+    （packages/cert-ui の MyPageView と同じ形）。
 */
 
 import { domainName } from "@study-shiken/aif-core/domains";
 import type { AifSetMode } from "@study-shiken/aif-core/sets";
 import type { DomainId } from "@study-shiken/aif-core/types";
+import { Icon } from "@study-shiken/ui/icons";
+import { LINK_ROW, LinkList, PillLinks, ProfileHeader, RoundIconLink, StatRow, TitleBar } from "@study-shiken/ui/MobileParts";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { SingleRecordSection } from "@/components/mypage/SingleRecordSection";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
 import { fetchMyStats, type MyStatsWithStreak } from "@/lib/aif-backend";
-import { PORTAL_ORIGIN } from "@/lib/brand";
-import { useAuthStatus } from "@/lib/use-auth-status";
+import { PORTAL_ORIGIN, PRIVACY_URL, TERMS_URL } from "@/lib/brand";
+import { signOutUser, useAuthStatus } from "@/lib/use-auth-status";
 
 /** 画面に渡す回の情報（名前を出すためだけ） */
 export type SetRef = { id: string; mode: AifSetMode; domain: DomainId | null; number: number; title: string };
@@ -64,7 +75,8 @@ function shortDate(iso: string): string {
  */
 function AccountSettings() {
   return (
-    <section aria-labelledby="mypage-account" className="border-t border-line pt-6 text-sm">
+    // スマホの見た目では、下の行き先の一覧（MobileLinks）の「アカウントの設定」に置きかわるので隠す
+    <section aria-labelledby="mypage-account" className="border-t border-line pt-6 text-sm mob:hidden">
       <h2 id="mypage-account" className="mb-1 font-bold text-sub">
         アカウントの設定
       </h2>
@@ -76,6 +88,85 @@ function AccountSettings() {
         アカウントの設定へ
       </a>
     </section>
+  );
+}
+
+/**
+ * スマホの見た目のときの、マイページの上の部分（題の帯・丸い印の行・丸い枠のボタン・連続学習日数の行）。
+ * 表示の設定は、入口のサイトのアカウントの設定の中の「表示の設定」（#display）へ移る。
+ *
+ * @param props.streak 連続学習日数（読み込み前は null。そのときは数字の行を出さない）
+ */
+function MobileTop({ streak }: { streak: MyStatsWithStreak["streak"] | null }) {
+  return (
+    <div className="hidden space-y-4 mob:block">
+      <TitleBar title="マイページ" action={<RoundIconLink href={`${PORTAL_ORIGIN}/mypage/account`} icon="gear" label="アカウントの設定" />} />
+      {/* 丸い印：このサイトではメールアドレスなどを読まないので、人のアイコンにする（今の画面に出していない情報は足さない） */}
+      <ProfileHeader name="マイページ" sub="ログインしています" />
+      <PillLinks
+        items={[
+          { href: `${PORTAL_ORIGIN}/mypage/account`, label: "アカウントの設定", icon: "gear" },
+          { href: `${PORTAL_ORIGIN}/mypage/account#display`, label: "表示の設定", icon: "display" },
+        ]}
+      />
+      {streak && (
+        <StatRow
+          icon="flame"
+          label="連続学習"
+          value={`${streak.current}日`}
+          badge={streak.studiedToday ? "今日は済み" : "今日はまだ"}
+          badgeTone={streak.studiedToday ? "done" : "todo"}
+        />
+      )}
+    </div>
+  );
+}
+
+/**
+ * スマホの見た目のときの、マイページのいちばん下の行き先の一覧（文字と「＞」の行）。
+ * 1つめのまとまりはこのサイトの学習のページ、2つめはアカウントとサイトの案内（今メニューやフッターにあるもの）。
+ */
+function MobileLinks() {
+  const router = useRouter();
+  return (
+    <div className="hidden mob:block">
+      <LinkList
+        label="マイページの行き先"
+        groups={[
+          [
+            { href: "/single?order=wrong", label: "間違えた問題を解き直す", icon: "retry" },
+            { href: "/mock", label: "模擬試験の一覧", icon: "exam" },
+            { href: "/practice", label: "分野別の練習の一覧", icon: "practice" },
+            { href: "/articles", label: "解説記事", icon: "article" },
+          ],
+          [
+            { href: `${PORTAL_ORIGIN}/mypage/account`, label: "アカウントの設定", icon: "gear" },
+            { href: `${PORTAL_ORIGIN}/mypage/account#display`, label: "表示の設定", icon: "display" },
+            { href: `${PORTAL_ORIGIN}/mypage`, label: "スタディしけんのマイページ（ほかの試験）", icon: "grid" },
+            { href: `${PORTAL_ORIGIN}/#home-news`, label: "お知らせ", icon: "bell" },
+            { href: `${PORTAL_ORIGIN}/about`, label: "運営者について", icon: "info" },
+            { href: TERMS_URL, label: "利用規約", icon: "doc" },
+            { href: PRIVACY_URL, label: "プライバシーポリシー", icon: "doc" },
+            {
+              label: "ログアウト",
+              action: (
+                <button
+                  type="button"
+                  className={`${LINK_ROW} focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel`}
+                  onClick={async () => {
+                    await signOutUser();
+                    router.push("/");
+                  }}
+                >
+                  <Icon name="logout" size={22} className="text-sub" />
+                  <span className="flex-1">ログアウト</span>
+                </button>
+              ),
+            },
+          ],
+        ]}
+      />
+    </div>
   );
 }
 
@@ -115,18 +206,22 @@ export function MyPageView({ sets }: { sets: SetRef[] }) {
   if (error) {
     return (
       <div className="space-y-6">
+        <MobileTop streak={null} />
         <Notice kind="error" title="読み込めませんでした">
           <p>{error}</p>
         </Notice>
         <AccountSettings />
+        <MobileLinks />
       </div>
     );
   }
   if (!stats) {
     return (
       <div className="space-y-6">
+        <MobileTop streak={null} />
         <p className="text-sub">成績を読み込んでいます…</p>
         <AccountSettings />
+        <MobileLinks />
       </div>
     );
   }
@@ -139,7 +234,9 @@ export function MyPageView({ sets }: { sets: SetRef[] }) {
 
   return (
     <div className="space-y-6" data-testid="mypage">
-      <Card as="section" aria-labelledby="summary-title">
+      <MobileTop streak={stats.streak} />
+      {/* 概要：スマホの見た目では、上の連続学習日数の行に置きかわるので隠す（受けた回数は、下の受験の履歴で分かる） */}
+      <Card as="section" aria-labelledby="summary-title" className="mob:hidden">
         <h2 id="summary-title" className="section-title mb-3">
           概要
         </h2>
@@ -252,6 +349,7 @@ export function MyPageView({ sets }: { sets: SetRef[] }) {
       </Card>
 
       <AccountSettings />
+      <MobileLinks />
     </div>
   );
 }

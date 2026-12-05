@@ -189,7 +189,9 @@ export function WordStudy({ mode, terms, chapters }: { mode: StudyMode; terms: S
   const chapterLabel = chapter === "all" ? "すべての章" : `第${chapter}章 ${chapters.find((c) => c.id === chapter)?.name ?? ""}`;
 
   return (
-    <div className="mx-auto w-full max-w-xl" data-testid="word-study">
+    // data-focus-screen ＝ 用語を覚えている途中と、その結果の画面の印（章を選ぶ画面では付けない）。
+    // 付けている間は、暗い表示と下のタブバーを使わない（packages/ui/src/mobile.css）
+    <div className="mx-auto w-full max-w-xl" data-testid="word-study" data-focus-screen={phase === "setup" ? undefined : ""}>
       {phase === "setup" && (
         <section aria-labelledby="study-setup" className="space-y-5 rounded-md border border-line bg-paper p-4 sm:p-6">
           <h2 id="study-setup" className="section-title">

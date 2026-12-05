@@ -429,7 +429,12 @@ export function SingleScreen() {
   const summary = summarizeSingle(records);
 
   return (
-    <div>
+    /*
+      data-focus-screen ＝ 問題を解いている間と、解き終えたまとめの間だけ付ける印（暗い表示と下のタブバーを使わない。2026-12-06。
+      packages/ui/src/mobile.css）。条件を選んでいる間は、ふつうの画面と同じ見た目にする。
+      値が undefined のときは、React は属性そのものを出さない。
+    */
+    <div data-focus-screen={phase === "solving" || phase === "summary" ? "" : undefined}>
       {/* タブ。role="tablist"・"tab"・"tabpanel" は、読み上げソフトに「タブの切り替え」だと伝えるための属性 */}
       <div role="tablist" aria-label="解き方" className="mb-4 flex gap-1 border-b-2 border-line">
         {TABS.map(([t, label]) => (

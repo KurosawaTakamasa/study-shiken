@@ -430,7 +430,8 @@ export function SingleView({ exam }: { exam: ExamId }) {
   }
 
   return (
-    <div className="space-y-4" data-testid="single">
+    // data-focus-screen ＝ 問題を解く画面の印（暗い表示と下のタブバーを使わない。packages/ui/src/mobile.css）
+    <div className="space-y-4" data-testid="single" data-focus-screen>
       {/* 上の帯：今の条件と、この回の数。「終了する」はいつでも押せる（採点の途中だけ、記録の取りこぼしを防ぐため待つ） */}
       <div className="rounded-lg border border-line bg-paper p-3 sm:p-4" data-testid="single-bar">
         <div className="flex flex-wrap items-center justify-between gap-3">

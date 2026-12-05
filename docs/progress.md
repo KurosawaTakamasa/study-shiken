@@ -1130,3 +1130,18 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] 基本情報などのトップで、スマホのヘッダーとヒーローの間にすき間が出ないように（main:has(> .hero-panel) の上の余白を 0 に。本文の余白の値に頼らない形）
 - [x] 全アプリの型チェック・lint・単体テスト・next build・E2E。スクリーンショットは scratchpad の design/after2
 
+
+## スマホ・タブレットの見せ方と、表示の切り替え（2026-12-06。開発者の依頼「note のアプリの雰囲気に」。brand.md 10章）
+
+- [x] スマホ・タブレット（1024px 未満）の見た目だけを変え、PC は今のまま。問題を解く画面・結果の画面（data-focus-screen の印）は、暗い表示にもタブバーにもしない
+- [x] 下の浮いたタブバー（packages/ui/src/BottomTabBar.tsx。すりガラス、対応していないブラウザでは不透明。safe-area をよける）。ハンバーガーメニューは残す
+- [x] 暗い表示（端末の設定に合わせる。トークンは packages/ui/src/mobile.css、文字はすべて AA 以上）
+- [x] フッターの「表示：スマートフォン｜PC」「色：端末に合わせる・明るい・暗い」（packages/ui/src/DisplaySwitcher.tsx）。選んだものは localStorage だけに覚え、head のスクリプト（display-prefs.ts）で <html> のクラスにする（キャッシュされる HTML は利用者ごとに変えない）
+- [x] Tailwind の sm・md・lg を「画面の幅」と「<html> のクラス」の両方で切り替わるようにし、mob・desk・dark を足した（packages/ui/src/view-mode.css の写しを各 globals.css に。sync-view-mode.mjs とテストで同じに保つ）
+- [x] 共通の部品（MobileParts.tsx・icons.tsx）。サムネイルは画像を使わず、試験の色と記号・数字で作る
+- [x] 全サイトのトップの回の一覧を横に流れるカードに。fe の記事は右に小さなサムネイルの行
+- [x] マイページ（入口・fe・aif・cert の4サイト）：題の帯と歯車・丸い印・丸い枠のボタン・連続学習の行・行き先の一覧。入口は「試験ごとの状況」「次にやること」も横に流す。joho1・bio の記録のページも同じ形に
+- [x] 入口のアカウントの設定：設定の行の形と「表示の設定」（id="display"）。スイッチは作らない
+- [x] E2E：apps/clf/tests/e2e/display.spec.ts（切り替えると見た目が変わり、読み込み直しても覚えている）
+- [x] 全アプリの型チェック・lint・単体テスト・next build・E2E。スクリーンショットは scratchpad の design/after3
+- [ ] 要確認（開発者）：マイページなどに「続きから（◯問目から）」を出すか（解答中の回を一覧で返す API が新しく必要）、サイトをまたいで表示の設定を共有するか

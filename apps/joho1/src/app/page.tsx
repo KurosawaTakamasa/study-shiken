@@ -100,7 +100,7 @@ export default function Home() {
           <p className="mb-3 text-sm">
             本番と同じ{MOCK_MINUTES}分・{MOCK_POINTS}点で、第1問〜第4問を解きます。時間になると、それまでの解答で自動的に提出されます。
           </p>
-          <SetList sets={mocks.slice(0, TAB_SETS)} testId="home-sets" />
+          <SetList sets={mocks.slice(0, TAB_SETS)} testId="home-sets" scroll />
           <LinkButton href="/mock" size="lg" className={TAB_BUTTON}>
             模擬試験の一覧を見る（{mocks.length}回）
           </LinkButton>
@@ -116,7 +116,7 @@ export default function Home() {
             論点ごとの練習
           </h2>
           <p className="mb-3 text-sm">1つの論点の短い問題を、時間の制限なしで解きます。苦手な論点をくり返し練習できます。</p>
-          <SetList sets={topicSets.slice(0, TAB_SETS)} testId="home-practice-sets" />
+          <SetList sets={topicSets.slice(0, TAB_SETS)} testId="home-practice-sets" scroll />
           <LinkButton href="/practice" size="lg" className={TAB_BUTTON}>
             論点の練習の一覧を見る（{topicSets.length}回）
           </LinkButton>

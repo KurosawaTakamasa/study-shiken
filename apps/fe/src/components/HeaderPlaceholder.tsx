@@ -15,10 +15,10 @@
   ヘッダーが届くと帯と入れ替わるので、本文は動きません。届いたあとの見た目は、今までと同じです。
 
   ■ 高さ（ヘッダーを手元のビルドで測った値。Header.tsx の中身を変えて高さが変わったら、ここも合わせる）
-    画面の幅が 640px より狭い（スマホ）  … 65px（＋ iPhone の画面の切り欠きの分。Header と同じ pt-[env(safe-area-inset-top)]）
-    640px 以上 1024px より狭い          … 112px（メニューが2段に折り返す）
-    1024px 以上                         … 64px
-    （2026-12-05 にロゴを入れてヘッダーの形を変えたとき、測り直した。それまでは 62.5px・112px・68px）
+    スマホ・タブレットの見た目（mob:）… 65px（＋ iPhone の画面の切り欠きの分。Header と同じ pt-[env(safe-area-inset-top)]）
+    PC の見た目（desk:）              … 64px
+    （2026-12-05 にロゴを入れてヘッダーの形を変えたとき、測り直した。それまでは 62.5px・112px・68px。
+      2026-12-06 からタブレット〈640〜1023px〉もスマホと同じ1段の形になったので、112px の段はなくなった）
     box-content ＝ 高さ（h-…）に、上の余白（pt-…）を足した分を、帯の高さにする指定（Header と同じ足し方にするため）。
 
   ■ 解答画面（/exam/…）では出さない
@@ -34,7 +34,7 @@ export function HeaderPlaceholder() {
     <div
       aria-hidden="true"
       data-header-placeholder
-      className="site-header box-content h-[65px] max-sm:pt-[env(safe-area-inset-top)] sm:h-28 lg:h-16"
+      className="site-header box-content h-[65px] mob:pt-[env(safe-area-inset-top)] desk:h-16"
     />
   );
 }

@@ -273,7 +273,8 @@ export function WordTrainer({ words, mode }: { words: StudyWord[]; mode: "cards"
   // ---------- まとめ ----------
   if (session.queue.length === 0) {
     return (
-      <Card data-testid="trainer-done">
+      // data-focus-screen ＝ 結果の画面の印（暗い表示と下のタブバーを使わない。packages/ui/src/mobile.css）
+      <Card data-testid="trainer-done" data-focus-screen>
         <h2 className="section-title">おつかれさまでした</h2>
         <p className="mt-2">
           {session.done}回答えました。覚えた <span className="font-bold tabular-nums">{session.know}</span>、まだ{" "}
@@ -299,7 +300,8 @@ export function WordTrainer({ words, mode }: { words: StudyWord[]; mode: "cards"
   const level = progress[current.slug]?.level;
 
   return (
-    <div className="space-y-4" data-testid="trainer-session">
+    // data-focus-screen ＝ 問題を解いている画面の印。この画面では、暗い表示と下のタブバーを使わない（本番に近い白い画面で集中できるように。packages/ui/src/mobile.css）
+    <div className="space-y-4" data-testid="trainer-session" data-focus-screen>
       <div className="flex items-center justify-between text-sm text-sub">
         <span data-testid="trainer-count">
           答えた数 {session.done}・残り {remaining}

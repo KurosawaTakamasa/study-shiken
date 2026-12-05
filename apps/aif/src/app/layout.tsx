@@ -26,6 +26,8 @@ import { JpPhrase } from "@study-shiken/ui/JpPhrase";
 import { Logo } from "@study-shiken/ui/Logo";
 import { ServiceWorkerRegister } from "@study-shiken/ui/ServiceWorkerRegister";
 import { SiteFooter } from "@study-shiken/ui/SiteFooter";
+import { BottomTabBar, type TabBarItem } from "@study-shiken/ui/BottomTabBar";
+import { DisplayPrefsScript } from "@study-shiken/ui/DisplayPrefsScript";
 
 import { HeaderAuth } from "@/components/HeaderAuth";
 import { MobileMenu } from "@/components/MobileMenu";
@@ -75,13 +77,28 @@ const NAV = [
   { href: "/articles", label: "解説記事" }, // 2026-11-29 の SEO の対策 C
 ];
 
+/** 下のタブバーの中身（スマホ・タブレットの見た目のとき。docs/design/brand.md の 10章の表） */
+const TAB_ITEMS: TabBarItem[] = [
+  { href: "/", label: "ホーム", icon: "home" },
+  { href: "/mock", label: "模擬試験", icon: "exam" },
+  { href: "/practice", label: "練習", icon: "practice" },
+  { href: "/articles", label: "記事", icon: "article" },
+  { href: "/mypage", label: "マイページ", icon: "user" },
+];
+
 /**
  * ルートレイアウト。
  * LayoutProps<"/"> は Next.js 16 が自動で用意する型で、children（中に入る画面）を含みます。
  */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ja" className="h-full">
+    // suppressHydrationWarning ＝ <html> のクラス（表示の設定）は、読み込みの最初にスクリプトが付けるので、
+    // サーバーで作った HTML と違っても React に警告させない（Next.js の説明 preventing-flash-before-hydration の「Themes」）
+    <html lang="ja" className="h-full" suppressHydrationWarning>
+      <head>
+        {/* 表示の設定（スマートフォン｜PC・色）を、画面が描かれる前に <html> のクラスにする（packages/ui/src/display-prefs.ts） */}
+        <DisplayPrefsScript />
+      </head>
       <body className="flex min-h-full flex-col">
         {/*
           Service Worker を登録する部品（画面には何も出さない。本番のビルドのときだけ登録する。packages/ui/src/ServiceWorkerRegister.tsx）。
@@ -117,7 +134,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/" className={HEADER_BRAND_LINK}>
               <Logo tone="onDark" siteName={SITE_NAME} examName={APP_NAME} examNameShort={HEADER_SHORT_NAME} />
             </Link>
-            <nav aria-label="出題モード" className="flex gap-1 text-[15px] font-bold max-sm:hidden">
+            {/* mob:hidden ＝ スマホ・タブレットの見た目では隠す（リンクは下のタブバーとメニューの中。2026-12-06 docs/design/brand.md の 10章） */}
+            <nav aria-label="出題モード" className="flex gap-1 text-[15px] font-bold mob:hidden">
               {NAV.map((n) => (
                 <Link key={n.href} href={n.href} className={HEADER_NAV_LINK}>
                   {n.label}
@@ -125,14 +143,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               ))}
             </nav>
             {/* ml-auto ＝ 右に寄せる。スマホ幅で入りきらないときは、折り返して次の行に出る */}
-            <div className="ml-auto text-[15px] font-bold max-sm:hidden">
+            <div className="ml-auto text-[15px] font-bold mob:hidden">
               <HeaderAuth />
             </div>
-            {/* スマホだけの「メニュー」ボタン（PC では出ない） */}
+            {/* スマホ・タブレットの見た目だけの「メニュー」ボタン（PC の見た目では出ない） */}
             <MobileMenu nav={NAV} />
           </div>
         </header>
         {children}
+        {/*
+          下の浮いたタブバー（スマホ・タブレットの見た目のときだけ。packages/ui/src/BottomTabBar.tsx。2026-12-06）。
+          中身は、ヘッダーのリンクのうち、よく使うもの＋マイページ。「1問ずつ」とログインまわりはメニューの中に残す（タブは5つまでにするため）。
+        */}
+        <BottomTabBar items={TAB_ITEMS} />
         {/* フッター（packages/ui/src/SiteFooter.tsx。すべてのサイトで同じ形）。規約とポリシーは、入口のサイトにある共通の文書（src/lib/brand.ts） */}
         <SiteFooter
           siteName={SITE_NAME}
