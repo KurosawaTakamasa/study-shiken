@@ -98,6 +98,12 @@ export type CertSite = {
   mockBasis?: string;
   /** SNS のカードの画像で、試験の名前の上に出す小さな見出し（省略すると「AWS 認定」） */
   ogBrand?: string;
+  /**
+   * フッターの、利用規約の前に足すこのサイトの中のリンク（省略すると足さない）。
+   * SC の用語集（/glossary。2026-12-06）のように、そのサイトにだけあるページへの入口に使う。
+   * ヘッダーのリンクは全サイト共通で、スマホのタブバーも5つまでと決めているので、サイトごとのページはフッターに置く。
+   */
+  footerLinks?: readonly { href: string; label: string }[];
 };
 
 /**

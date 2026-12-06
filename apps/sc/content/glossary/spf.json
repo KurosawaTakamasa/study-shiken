@@ -1,0 +1,69 @@
+{
+  "slug": "spf",
+  "term": "SPF",
+  "reading": "えすぴーえふ",
+  "en": "Sender Policy Framework",
+  "aliases": ["SPF レコード", "Sender Policy Framework"],
+  "category": "DNS とメール",
+  "summary": "ドメインの持ち主が「このドメインのメールを送ってよいサーバ」を DNS に公開し，受信側が送信元のサーバの IP アドレスと照らし合わせる送信ドメイン認証。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        { "term": "エンベロープの送信者（MAIL FROM）", "desc": "メールを運ぶ SMTP のやりとりで示す送信者。エラーメールの返し先になる。利用者の画面には出ないことが多い。" },
+        { "term": "ヘッダの From", "desc": "メールソフトの画面に「差出人」として表示される送信者。MAIL FROM とは別に書ける。" },
+        { "term": "送信ドメイン認証", "desc": "メールが，名乗っているドメインから本当に送られたかを確かめるしくみ。SPF・DKIM・DMARC がある。" }
+      ]
+    },
+    { "t": "h", "text": "しくみ" },
+    {
+      "t": "seq",
+      "actors": ["送信サーバ", "受信サーバ", "DNS"],
+      "steps": [
+        { "from": 0, "to": 1, "text": "SMTP で MAIL FROM:<info@example.jp> を示して送る" },
+        { "from": 1, "to": 2, "text": "example.jp の TXT（v=spf1 …）を問い合わせる" },
+        { "from": 2, "to": 1, "text": "v=spf1 ip4:192.0.2.0/24 -all" },
+        { "from": 1, "to": 1, "text": "送信サーバの IP アドレスが一覧に入っているか照らし合わせる" },
+        { "from": 1, "to": 1, "text": "pass・fail などの結果をもとに受け取り方を決める" }
+      ],
+      "caption": "SPF が確かめるのは MAIL FROM（と HELO）のドメイン（RFC 7208）"
+    },
+    {
+      "t": "code",
+      "lang": "text",
+      "text": "example.jp. IN TXT \"v=spf1 ip4:192.0.2.0/24 include:_spf.mail.example.net -all\"",
+      "caption": "192.0.2.0/24 と，委託先の送信サーバ（include で指す一覧）から送る。それ以外は fail（-all）"
+    },
+    {
+      "t": "table",
+      "head": ["書き方（修飾子）", "一致したときの結果", "意味"],
+      "rows": [
+        ["+（省略時）", "pass", "許可されたサーバ"],
+        ["-", "fail", "許可されていない。受信側は拒否してよい"],
+        ["~", "softfail", "おそらく許可されていない。受け取るが疑わしいと扱う"],
+        ["?", "neutral", "何とも言わない"]
+      ],
+      "caption": "ほかに none（SPF がない），temperror（一時的な失敗），permerror（書き方の誤り）がある"
+    },
+    { "t": "h", "text": "取りちがえやすい点" },
+    {
+      "t": "ul",
+      "items": [
+        "SPF が確かめるのは **MAIL FROM（エンベロープ）**のドメインで，画面に出る**ヘッダの From ではない**。ヘッダの From を偽ったメールは SPF だけでは止められず，**DMARC** でヘッダの From と結び付けて確かめる。",
+        "SPF のレコードは専用のタイプではなく **TXT レコード**で公開する。1つのドメインに SPF のレコードを2つ置くと誤り（permerror）になる。",
+        "include などで DNS を引く回数は**10回まで**。超えると permerror になり，SPF が効かなくなる。委託先を足しすぎないよう注意する。",
+        "メールの**転送**では，転送するサーバの IP アドレスで確かめられるので，正しいメールでも fail になりうる。電子署名で確かめる DKIM は転送に強い。",
+        "SPF は送信元のサーバを確かめるだけで，メールの中身の改ざんは確かめない（それは DKIM の役目）。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "SPF ＝ 送ってよいサーバの IP アドレスを TXT で公開し，MAIL FROM のドメインで照らし合わせるしくみ。ヘッダの From のなりすましは DMARC と組み合わせて防ぐ。"
+    }
+  ],
+  "related": ["dkim", "dmarc", "dns-records", "dns", "phishing", "bec", "starttls"],
+  "sources": [
+    { "title": "RFC 7208 Sender Policy Framework (SPF) for Authorizing Use of Domains in Email, Version 1", "url": "https://www.rfc-editor.org/rfc/rfc7208", "checked": "2026-12-06" }
+  ]
+}

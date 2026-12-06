@@ -1,0 +1,123 @@
+{
+  "slug": "triple-des",
+  "term": "Triple DES",
+  "reading": "とりぷるです",
+  "en": "Triple Data Encryption Algorithm (TDEA)",
+  "aliases": [
+    "3DES",
+    "トリプルDES",
+    "DES"
+  ],
+  "category": "暗号",
+  "summary": "古いブロック暗号 DES を3回重ねて強くした方式。今は互換性のためだけに残され，新しく使う方式ではない。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "DES",
+          "desc": "1970年代に米国で標準になったブロック暗号。ブロック長 64 ビット，鍵長 56 ビット。鍵が短すぎ，総当たりで解けるため使えない。"
+        },
+        {
+          "term": "ブロック長",
+          "desc": "一度に暗号化する長さ。Triple DES も DES と同じ 64 ビットで，AES（128 ビット）の半分しかない。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "しくみ：暗号化・復号・暗号化（EDE）"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "平文ブロック（64 ビット）",
+        "鍵 K1 で DES 暗号化",
+        "鍵 K2 で DES 復号",
+        "鍵 K3 で DES 暗号化 → 暗号文"
+      ],
+      "caption": "真ん中を「復号」にするのは，K1＝K2＝K3 にすると1回の DES と同じ結果になり，古い DES と互換を保てるため"
+    },
+    {
+      "t": "table",
+      "head": [
+        "種類",
+        "鍵",
+        "今の扱い"
+      ],
+      "rows": [
+        [
+          "2-key Triple DES",
+          "K1・K2（K3＝K1）",
+          "NIST は暗号化への使用を認めていない（復号は過去のデータのためだけ）"
+        ],
+        [
+          "3-key Triple DES",
+          "K1・K2・K3 がすべて別",
+          "NIST は 2023年末までで暗号化への使用を終え（以後は使用不可），復号は過去のデータのためだけ。CRYPTREC は運用監視暗号リスト"
+        ]
+      ],
+      "caption": "NIST SP 800-131A Rev. 2，CRYPTREC LS-0001-2022R2 による。Triple DES を定めた NIST SP 800-67 Rev. 2 は取り下げられている"
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**鍵は 168 ビット分あるが，強さは 168 ビットではない。** 中間一致攻撃（meet-in-the-middle）があるため，3-key でもセキュリティ強度は 112 ビットとされる（CRYPTREC の設定基準）。",
+        "**問題は鍵の強さだけではない。** ブロック長が 64 ビットと短く，同じ鍵で大量のデータを暗号化すると同じ暗号文ブロックが出やすくなる（誕生日の問題）。CRYPTREC は同じ鍵で暗号化する量を 2²⁰ ブロックまでに制限している。",
+        "**運用監視暗号リストに載っている＝推奨，ではない。** 既にあるシステムとつなぐ互換性のためだけに認められている。新しく作るなら AES などに移る。",
+        "「3回暗号化」ではなく「暗号化・復号・暗号化」の順である。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "古いシステムに残る Triple DES を，どの方式に移すべきか，なぜ移すべきかを説明できるか。",
+        "鍵長とセキュリティ強度，ブロック長の3つを区別できるか。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Triple DES＝DES を EDE の順で3回重ねた 64 ビットブロック暗号。強さは 112 ビット相当で，今は互換性のためだけ。新しく使うなら AES。"
+    }
+  ],
+  "related": [
+    "block-cipher",
+    "aes",
+    "symmetric-key-cryptography",
+    "cryptrec",
+    "security-strength",
+    "compromise",
+    "block-cipher-mode"
+  ],
+  "sources": [
+    {
+      "title": "NIST SP 800-131A Rev. 2 Transitioning the Use of Cryptographic Algorithms and Key Lengths",
+      "url": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST SP 800-67 Rev. 2 Recommendation for the TDEA Block Cipher（取り下げ済み）",
+      "url": "https://csrc.nist.gov/pubs/sp/800/67/r2/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2022R2，最終更新 2026年3月30日）",
+      "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2022r2.pdf",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "CRYPTREC 暗号強度要件（アルゴリズム及び鍵長選択）に関する設定基準（LS-0003-2022R1）",
+      "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0003-2022r1.pdf",
+      "checked": "2026-12-06"
+    }
+  ]
+}

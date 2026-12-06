@@ -1,0 +1,66 @@
+{
+  "slug": "rto-rpo",
+  "term": "RTO と RPO",
+  "reading": "あーるてぃーおーとあーるぴーおー",
+  "en": "Recovery Time Objective / Recovery Point Objective",
+  "aliases": ["RTO", "RPO", "MTD", "目標復旧時間", "目標復旧時点", "最大許容停止時間"],
+  "category": "管理と法令",
+  "summary": "RTO は「止まってから何時間で戻すか」の目標，RPO は「どの時点のデータまで戻すか」の目標。RTO は MTD より短く決める。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        { "term": "BIA", "desc": "事業影響度分析。業務が止まったときの影響を時間の経過で調べ，復旧の目標を決める分析。RTO・RPO はここで検討する。" },
+        { "term": "バックアップ", "desc": "データの写しを別の場所に取っておくこと。最後に取った時点より後のデータは，ふつうは戻せない。" }
+      ]
+    },
+    { "t": "h", "text": "3つの目標の意味" },
+    {
+      "t": "table",
+      "head": ["略語", "名前", "意味", "時間の向き"],
+      "rows": [
+        ["RTO", "目標復旧時間", "止まってから，どれだけの時間で業務・システムを戻すかの目標", "障害の後ろ（未来）へ数える"],
+        ["RPO", "目標復旧時点", "失ったデータを，過去のどの時点まで戻すかの目標（例：1日前のデータまで）", "障害の前（過去）へ数える"],
+        ["MTD", "最大許容停止時間", "これ以上止まると事業に重大な害が出る，停止の限界の時間", "障害の後ろ（未来）へ数える"]
+      ],
+      "caption": "RTO は MTD（時間の許容限界）より短く設定する"
+    },
+    {
+      "t": "flow",
+      "steps": ["最後のバックアップを取る（データはここまで戻せる）", "障害が起きる（ここまでの間のデータは失われうる＝RPO で決める幅）", "復旧の作業をする（障害から復旧までが RTO で決める時間）", "業務が再開する（MTD を過ぎる前でなければならない）"],
+      "caption": "時間の流れで見た RPO と RTO。障害の時点をはさんで，RPO は過去側，RTO は未来側に数える"
+    },
+    { "t": "h", "text": "対策とのつながり" },
+    {
+      "t": "ul",
+      "items": [
+        "**RPO を短く**したい（失うデータを少なくしたい）なら，バックアップの間隔を短くする，別の場所へ常に複製する（レプリケーション）などが要る。",
+        "**RTO を短く**したい（早く戻したい）なら，予備の機器を動かしたまま待たせる（ホットスタンバイ），手順を決めて訓練する，などが要る。",
+        "どちらも短くするほど費用が大きくなる。BIA の結果をもとに，業務ごとに必要な長さを決める。",
+        "内閣府のガイドラインでは，どの水準まで戻すかの「目標復旧レベル（RLO）」も RTO と組で決めるとしている。"
+      ]
+    },
+    { "t": "h", "text": "取りちがえやすい点" },
+    {
+      "t": "ul",
+      "items": [
+        "RPO は「時間の長さ」で書かれることが多いが，意味は**データをさかのぼる時点**である。「RPO が24時間」は「最大24時間分のデータを失ってよい」ということ。",
+        "RTO と MTD を混同しない。MTD は事業が耐えられる**限界**，RTO はそれより手前に置く**目標**である。",
+        "ランサムウェアでは，最新のバックアップがすでに感染していることがある。安全なバックアップまでさかのぼると，実際に失うデータは RPO より大きくなるおそれがある。",
+        "目標は決めるだけでなく，訓練で本当にその時間・時点で戻せるかを確かめる。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "試験では，バックアップの間隔や復旧の手順から RPO・RTO を満たせるかを判断させる問われ方が多い。RPO はバックアップの間隔，RTO は復旧にかかる時間と結び付けて考える。"
+    }
+  ],
+  "related": ["bcp", "backup", "ransomware", "sla", "incident-response"],
+  "sources": [
+    { "title": "内閣府（防災担当）：事業継続ガイドライン（令和5年3月）", "url": "https://www.bousai.go.jp/kyoiku/kigyou/pdf/guideline202303.pdf", "checked": "2026-12-06" },
+    { "title": "NIST CSRC Glossary: recovery time objective", "url": "https://csrc.nist.gov/glossary/term/recovery_time_objective", "checked": "2026-12-06" },
+    { "title": "NIST CSRC Glossary: recovery point objective", "url": "https://csrc.nist.gov/glossary/term/recovery_point_objective", "checked": "2026-12-06" },
+    { "title": "NIST CSRC Glossary: maximum tolerable downtime", "url": "https://csrc.nist.gov/glossary/term/maximum_tolerable_downtime", "checked": "2026-12-06" }
+  ]
+}

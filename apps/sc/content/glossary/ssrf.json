@@ -1,0 +1,130 @@
+{
+  "slug": "ssrf",
+  "term": "SSRF",
+  "reading": "えすえすあーるえふ",
+  "en": "Server-Side Request Forgery",
+  "aliases": [
+    "サーバサイドリクエストフォージェリ"
+  ],
+  "category": "Web",
+  "summary": "利用者が指定した URL にサーバがアクセスする機能を悪用し，外からは届かない内部のサーバへサーバ自身にリクエストを送らせる攻撃。",
+  "body": [
+    {
+      "t": "p",
+      "text": "「URL を入れると，その画像を取り込む」「指定した URL にお知らせを送る（Webhook）」のように，サーバが**利用者の指定した先へ自分からアクセスする**機能がある。行き先を十分に確かめないと，攻撃者は社内のサーバや，クラウドの**メタデータサービス**（サーバの中からだけ使える，設定や一時的な認証情報を返すしくみ）にアクセスさせ，その結果を受け取れる（CWE-918）。"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "攻撃者",
+        "Webサーバ",
+        "内部の機器"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "取り込む URL として内部のアドレスを送る"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "text": "サーバ自身がその URL にアクセスする"
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "text": "内部向けの情報を返す"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "結果をそのまま攻撃者に見せる"
+        }
+      ],
+      "caption": "ファイアウォールは「Web サーバからの通信」として通してしまう"
+    },
+    {
+      "t": "h",
+      "text": "対策"
+    },
+    {
+      "t": "table",
+      "head": [
+        "対策",
+        "ポイント"
+      ],
+      "rows": [
+        [
+          "行き先を**許可リスト**で決める",
+          "ホスト名・IP アドレスを完全一致で比べる。部分一致・後ろの一致は使わない"
+        ],
+        [
+          "名前を引いた後の IP アドレスでも確かめる",
+          "DNS の答えを途中で変える攻撃（DNS リバインディング）を防ぐ。確かめた IP アドレスにだけ接続する"
+        ],
+        [
+          "転送（リダイレクト）をたどらない",
+          "許した先から内部へ転送されて，確認をすり抜けるのを防ぐ"
+        ],
+        [
+          "ネットワークで出口を絞る",
+          "Web サーバから内部やメタデータのアドレスへの通信をファイアウォールで止める"
+        ],
+        [
+          "メタデータサービスを守る設定にする",
+          "先に一時的なトークンを取らないと答えない方式にして，単純な GET だけでは情報を取れないようにする"
+        ]
+      ]
+    },
+    {
+      "t": "terms",
+      "title": "取りちがえやすい点",
+      "items": [
+        {
+          "term": "CSRF とのちがい",
+          "desc": "CSRF は**利用者のブラウザ**にリクエストを送らせる。SSRF は**サーバ**にリクエストを送らせる。名前は似ているが，だまされる側がちがう。"
+        },
+        {
+          "term": "拒否リストの弱さ",
+          "desc": "「127.0.0.1 を禁止」としても，16進数・8進数の表記や IPv6 の表記など，同じ相手を指す書き方が多く，すり抜けやすい。"
+        },
+        {
+          "term": "結果が見えない SSRF",
+          "desc": "結果が攻撃者に返らなくても，内部の機器に操作のリクエストを送らせたり，応答の時間のちがいで内部を調べたりできる。"
+        }
+      ]
+    },
+    {
+      "t": "point",
+      "text": "試験では，クラウド上の Web アプリで「なぜ外から届かないはずの情報が漏れたか」をたどらせ，入力の確認・ネットワークの制限・メタデータの設定のどれが効くかを問う形が多い。"
+    }
+  ],
+  "related": [
+    "csrf",
+    "firewall",
+    "dns",
+    "access-control",
+    "waf",
+    "os-command-injection",
+    "least-privilege",
+    "proxy-server"
+  ],
+  "sources": [
+    {
+      "title": "OWASP Server Side Request Forgery Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "MITRE CWE-918 Server-Side Request Forgery (SSRF)",
+      "url": "https://cwe.mitre.org/data/definitions/918.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "OWASP Top 10:2025 A01 Broken Access Control",
+      "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/",
+      "checked": "2026-12-06"
+    }
+  ]
+}

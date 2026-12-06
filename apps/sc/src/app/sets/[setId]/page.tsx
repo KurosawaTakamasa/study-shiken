@@ -19,11 +19,17 @@
     共有の部品は別の担当も使うので変えず、同じ並びの構造化データをここで出します（setCrumbs）。
     回の名前は、正解の入っていない回の一覧（src/lib/sets.ts）から読みます。
 
+  ■ 解説の中の用語のリンク（2026-12-06）
+    SetBody を GlossaryLinksProvider で囲み、結果の画面の解説の中の用語を、用語集（/glossary/<slug>）へのリンクにします。
+    渡すのは slug・term・aliases だけの小さな一覧です（src/lib/glossary-links.ts）。解説そのもの（正解・解説）は、
+    今までどおり採点の後に届くものだけを使います。
+
   ■ ゲストの出題・採点
     サーバーアクション（src/app/actions.ts）を、ブラウザの部品（ExamRunner）に props で渡します。
     Next.js では、"use server" の関数は、サーバーの部品からブラウザの部品へ渡せます（ブラウザからはサーバーの呼び出しになる）。
 */
 
+import { GlossaryLinksProvider } from "@study-shiken/cert-ui/components/GlossaryLinks";
 import { SetBody, setMetadata } from "@study-shiken/cert-ui/pages/SetPage";
 import { Suspense } from "react";
 
@@ -32,6 +38,7 @@ import { startGuestExam, submitGuestExam } from "@/app/actions";
 import { ARTICLES } from "@/lib/articles";
 import { breadcrumbJsonLd, type BreadcrumbItem } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { GLOSSARY_LINKS } from "@/lib/glossary-links";
 import { POOL } from "@/lib/pool.server";
 import { SETS } from "@/lib/sets";
 import { SHORT_EXAM_NAME, SITE } from "@/lib/site";
@@ -99,7 +106,13 @@ export default function SetPage({ params }: PageProps<"/sets/[setId]">) {
           const crumbs = setCrumbs(setId);
           return (
             <>
-              <SetBody site={SITE} pool={POOL} setId={setId} guest={GUEST} articles={ARTICLES} />
+              {/*
+                解説の中の用語を、用語集のページへのリンクにする（2026-12-06。packages/cert-ui の GlossaryLinks.tsx）。
+                newTab：結果はこの画面の中にだけあり、同じタブで移ると、戻ったときに結果が消えるので、新しいタブで開く
+              */}
+              <GlossaryLinksProvider links={GLOSSARY_LINKS} newTab>
+                <SetBody site={SITE} pool={POOL} setId={setId} guest={GUEST} articles={ARTICLES} />
+              </GlossaryLinksProvider>
               {crumbs && <JsonLd data={breadcrumbJsonLd(crumbs)} />}
             </>
           );

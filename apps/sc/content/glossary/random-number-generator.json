@@ -1,0 +1,106 @@
+{
+  "slug": "random-number-generator",
+  "term": "擬似乱数生成器",
+  "reading": "ぎじらんすうせいせいき",
+  "en": "Pseudorandom number generator（DRBG）",
+  "aliases": [
+    "DRBG",
+    "擬似乱数",
+    "エントロピー",
+    "乱数の種"
+  ],
+  "category": "暗号",
+  "summary": "短い種（シード）から，乱数と見分けのつかない長いビット列を決まった計算で作り出すしくみ。暗号では出力を予測できないことが欠かせない。",
+  "body": [
+    {
+      "t": "p",
+      "text": "鍵・ナンス・初期化ベクトル・ソルト・セッション ID など，暗号の多くは「予測できない値」に頼っている。その値を予測されると，アルゴリズムがどれほど強くても破られる。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "エントロピー源（物理的な雑音など）",
+        "種（シード）",
+        "決定的な乱数生成器（DRBG）",
+        "乱数の列（鍵・ナンスなど）"
+      ],
+      "caption": "種の元は NIST SP 800-90B，種から乱数を作る計算は SP 800-90A が定める"
+    },
+    {
+      "t": "table",
+      "head": [
+        "種類",
+        "作り方",
+        "使いどころ"
+      ],
+      "rows": [
+        [
+          "真性乱数（物理乱数）",
+          "物理的な現象を測って作る",
+          "種に使う。量をたくさん作るのは遅い"
+        ],
+        [
+          "暗号用の擬似乱数生成器",
+          "種から計算で作る。出力から，次の値や種を予測できないように作られている",
+          "鍵・トークン・ナンス"
+        ],
+        [
+          "一般の擬似乱数",
+          "速さと統計的なばらつきを重視。出力を見ると，その後の値を予測できるものがある",
+          "シミュレーションなど。暗号に使ってはいけない"
+        ]
+      ]
+    },
+    {
+      "t": "terms",
+      "title": "取りちがえやすい点",
+      "items": [
+        {
+          "term": "「擬似」でも安全な理由",
+          "desc": "種を知らなければ出力を予測できない，という性質に頼っている。だから，種のエントロピー（推測しにくさの量）が十分であることと，種を秘密にすることが大切。"
+        },
+        {
+          "term": "同じ種なら同じ列",
+          "desc": "決まった計算なので，起動の直後でエントロピーが足りない機器や，仮想マシンを同じ状態から複製した場合に，同じ乱数が出るおそれがある。"
+        },
+        {
+          "term": "時刻を種にしない",
+          "desc": "起動したおおよその時刻が分かれば，試す種の候補はわずかになる。複雑な計算を重ねても，この弱さは消えない（RFC 4086）。"
+        },
+        {
+          "term": "プログラムでは",
+          "desc": "プログラミング言語が用意する「暗号用」の乱数の関数（OS の乱数を使うもの）を使い，一般の乱数の関数でトークンやパスワードを作らない。"
+        }
+      ]
+    },
+    {
+      "t": "point",
+      "text": "試験では「その値は予測されると何が起きるか」「一般の乱数と暗号用の乱数のちがい」「種の作り方の誤り」という観点で問われやすい。"
+    }
+  ],
+  "related": [
+    "nonce",
+    "initialization-vector",
+    "key-management",
+    "salt-and-stretching",
+    "session-management",
+    "stream-cipher"
+  ],
+  "sources": [
+    {
+      "title": "NIST SP 800-90A Rev. 1 Recommendation for Random Number Generation Using Deterministic Random Bit Generators",
+      "url": "https://csrc.nist.gov/pubs/sp/800/90/a/r1/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST SP 800-90B Recommendation for the Entropy Sources Used for Random Bit Generation",
+      "url": "https://csrc.nist.gov/pubs/sp/800/90/b/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 4086 Randomness Requirements for Security",
+      "url": "https://www.rfc-editor.org/rfc/rfc4086",
+      "checked": "2026-12-06"
+    }
+  ]
+}

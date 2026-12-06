@@ -1,0 +1,172 @@
+{
+  "slug": "cve",
+  "term": "CVE",
+  "reading": "しーぶいいー",
+  "en": "Common Vulnerabilities and Exposures",
+  "aliases": [
+    "CWE",
+    "共通脆弱性識別子"
+  ],
+  "category": "開発と脆弱性管理",
+  "summary": "公開された1つ1つの脆弱性に付ける世界共通の識別番号。「CVE-年-連番」の形で，別々の情報が同じ脆弱性かを見分けられる。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "識別子",
+          "desc": "ものを1つに見分けるための名前や番号。"
+        },
+        {
+          "term": "CNA",
+          "desc": "CVE Numbering Authority。CVE 番号を割り当てる権限を持つ組織。製品の開発元や，JPCERT/CC のような調整機関などがなる。"
+        },
+        {
+          "term": "CWE",
+          "desc": "Common Weakness Enumeration。脆弱性を生む弱点の「種類」の一覧。CWE-79 は XSS，CWE-89 は SQL インジェクションのように番号が付く。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "番号の形"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "CVE",
+        "年（例：2026）",
+        "連番（4けた以上）"
+      ],
+      "caption": "例：CVE-2026-12345。年は番号を予約した年か，脆弱性を公開した年で，脆弱性が見つかった年を表すものではない"
+    },
+    {
+      "t": "h",
+      "text": "よく並べて出る3つのちがい"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "何に付けるか",
+        "答えてくれる問い"
+      ],
+      "rows": [
+        [
+          "CVE",
+          "公開された個々の脆弱性",
+          "「どの脆弱性の話か」"
+        ],
+        [
+          "CWE",
+          "脆弱性を生む弱点の種類",
+          "「どんな種類の作り方の誤りか」"
+        ],
+        [
+          "CVSS",
+          "脆弱性の深刻さの点数",
+          "「どのくらい危ないか」"
+        ]
+      ],
+      "caption": "1つの脆弱性に，CVE 番号・CWE の種類・CVSS の点数がそろって付くことが多い"
+    },
+    {
+      "t": "h",
+      "text": "番号が付いて広がるまで"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "発見者",
+        "CNA",
+        "CVE一覧",
+        "利用者"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "脆弱性を知らせる"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "内容を確かめ，CVE 番号を割り当てたことを伝える"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "text": "説明と参考情報つきで登録・公開する"
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "text": "同じ番号で各社の情報や修正版を探せる（脆弱性管理のツールも番号で照合する）"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "CVE 番号は「どの脆弱性か」を指すだけで，深刻さを表さない。深刻さは CVSS で見る。",
+        "CVE は個々の脆弱性，CWE は弱点の種類。「XSS」は CWE の側の話で，ある製品の XSS の脆弱性1件に付くのが CVE 番号である。",
+        "日本の製品の脆弱性情報は JVN でも公開され，JVN の番号と CVE 番号が並べて示されることが多い。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "CVE・CWE・CVSS のそれぞれが何を表すか。",
+        "脆弱性の情報を集めて，自組織の製品が該当するかを調べるときの手がかり。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "CVE は脆弱性の「背番号」。種類は CWE，深刻さは CVSS で表す。"
+    }
+  ],
+  "related": [
+    "vulnerability",
+    "cvss",
+    "jvn",
+    "sbom",
+    "xss",
+    "sql-injection"
+  ],
+  "sources": [
+    {
+      "title": "CVE Program Overview",
+      "url": "https://www.cve.org/About/Overview",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "CVE Program Process（CVE ID の形）",
+      "url": "https://www.cve.org/About/Process",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "IPA 共通脆弱性識別子 CVE 概説",
+      "url": "https://www.ipa.go.jp/security/vuln/scap/cve.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "IPA 共通脆弱性タイプ一覧 CWE 概説",
+      "url": "https://www.ipa.go.jp/security/vuln/scap/cwe.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "MITRE About CWE",
+      "url": "https://cwe.mitre.org/about/index.html",
+      "checked": "2026-12-06"
+    }
+  ]
+}

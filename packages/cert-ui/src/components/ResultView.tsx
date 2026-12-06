@@ -50,6 +50,7 @@ import { ReviewArticles } from "@study-shiken/ui/ReviewArticles";
 
 import { CodeBlockView } from "./CodeBlockView";
 import { AnswerSections, PastSourceNote, QuestionBlocksView } from "./ExplanationView";
+import { useGlossaryLinks } from "./GlossaryLinks";
 import { Button, LinkButton } from "./ui/Button";
 import { Card } from "./ui/Card";
 
@@ -100,6 +101,8 @@ export function ResultView({
   domainLinks?: DomainLinks;
 }) {
   const spec = getExamSpec(exam);
+  // 解説の中の用語を用語集へのリンクにする設定（SC の回のページ・見直しのページだけが GlossaryLinksProvider で囲む。ほかの試験では null）
+  const glossary = useGlossaryLinks();
   // 最初に開いておく解説：不正解の問題
   const [open, setOpen] = useState<Set<string>>(() => new Set(result.items.filter((i) => !i.correct).map((i) => i.id)));
   const byId = new Map(questions.map((q) => [q.id, q]));
@@ -312,6 +315,7 @@ export function ResultView({
                       correct={item.correct}
                       expl={item.expl}
                       choiceNotes={item.choiceNotes}
+                      glossary={glossary}
                     />
                   </div>
                 </Card>

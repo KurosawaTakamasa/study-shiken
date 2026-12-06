@@ -38,20 +38,82 @@
     PC の表で、「選択肢」「判定」の見出しが「選択／肢」「判／定」と1文字ずつ折れ、「A」「×」がマスの左に寄っていたため、
     共通のルール（packages/ui/src/table-layout.ts）で列ごとに並べ方を決めます。
     中身の短い列（選択肢・判定など）は折り返さず・中央にそろえ・幅は中身ぴったりに、長い文の列は左寄せ・上寄せのままです。
+
+  ■ 用語集へのリンク（2026-12-06。情報処理安全確保支援士 SC）
+    用語のリンクの設定（glossary。GlossaryLinks.tsx）を渡したときだけ、解説の中の用語集の語を、用語のページへのリンクにします。
+    どこをリンクにするかは、先に planExplLinks（packages/cert-ui/src/lib/glossary-link.ts）で解説全体を読んで決めておき、
+    ここではその結果（plan）を描くだけです。表はスマホのカードと PC の表の2回描くので、描きながら決めると
+    「最初の1回」がずれるためです。設定を渡さないとき（AWS 認定のサイト・記事のページ）は、今までとまったく同じ表示です。
+    リンクの文字も React に書き出してもらうので、HTML の文字列を流し込むことはありません。
 */
 
 import { splitBold, type CertExplBlock, type SeqExplBlock, type TermsExplBlock } from "@study-shiken/cert-core/explanation";
 import type { PastSource, QuestionBlock } from "@study-shiken/cert-core/types";
 import { analyzeTable, bodyCellClass, headCellClass } from "@study-shiken/ui/table-layout";
 
+import { planExplLinks, type ExplLinkPlan, type LinkedPiece } from "../lib/glossary-link";
 import { CodeBlockView } from "./CodeBlockView";
+import type { GlossaryLinkConfig } from "./GlossaryLinks";
+
+/** 用語のリンクを描くのに要るもの（設定と、解説全体で決めたリンクの場所）。渡さなければリンクにしない */
+type Links = { config: GlossaryLinkConfig; plan: ExplLinkPlan };
+
+/** 用語のリンクの見た目（下線を付けて、ほかの文字と見分けられるようにする。色だけに頼らない） */
+const TERM_LINK_CLASS =
+  "text-navy underline decoration-dotted underline-offset-4 hover:decoration-solid focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel";
+
+/**
+ * 用語のページへのリンク1つ。
+ * Next.js の Link ではなく、ふつうの <a> にしています。新しいタブで開くときは、どちらでも同じ動きで、
+ * この部品は Next.js のないところ（記事のページの写しなど）でも使えるようにしておきたいためです。
+ *
+ * @param props.piece リンクにする切れ（slug がある）
+ * @param props.config 用語のリンクの設定
+ */
+function TermLink({ piece, config }: { piece: LinkedPiece; config: GlossaryLinkConfig }) {
+  const text = piece.bold ? <strong className="font-bold">{piece.text}</strong> : piece.text;
+  return (
+    <a
+      href={`${config.basePath}/${piece.slug}`}
+      className={TERM_LINK_CLASS}
+      data-glossary-link={piece.slug}
+      // 新しいタブで開くとき：rel="noopener" で、開いたページから元のページを操作できないようにする（安全のための決まり文句）
+      {...(config.newTab ? { target: "_blank", rel: "noopener" } : {})}
+    >
+      {text}
+      {/* 新しいタブで開くことを、読み上げソフトにも伝える（画面には出さない） */}
+      {config.newTab && <span className="sr-only">（用語集を新しいタブで開く）</span>}
+    </a>
+  );
+}
 
 /**
  * 文の中の **太字** を太字にして表示する。
+ * 用語のリンクの場所（links と at）が渡され、その文の切れ方が決まっていれば、用語のところをリンクにする。
  *
- * @param text 文
+ * @param props.text 文
+ * @param props.links 用語のリンク（省略するとリンクにしない）
+ * @param props.at この文の場所のキー（planExplLinks のキー。例："3.p"）
  */
-function Inline({ text }: { text: string }) {
+function Inline({ text, links, at }: { text: string; links?: Links; at?: string }) {
+  const pieces = links && at !== undefined ? links.plan.get(at) : undefined;
+  if (links && pieces) {
+    return (
+      <>
+        {pieces.map((p, i) =>
+          p.slug ? (
+            <TermLink key={i} piece={p} config={links.config} />
+          ) : p.bold ? (
+            <strong key={i} className="font-bold text-navy">
+              {p.text}
+            </strong>
+          ) : (
+            <span key={i}>{p.text}</span>
+          ),
+        )}
+      </>
+    );
+  }
   return (
     <>
       {splitBold(text).map((part, i) =>
@@ -104,14 +166,16 @@ function NestBox({ items, depth }: { items: string[]; depth: number }) {
  *
  * @param head 表の見出し（列の名前）
  * @param rows 表の行（1行めのセルをカードの見出しにする）
+ * @param links 用語のリンク（省略するとリンクにしない）
+ * @param at この表の部品の番号（リンクの場所のキーの頭。PC の表と同じキーを使う）
  */
-function TableCards({ head, rows }: { head: string[]; rows: string[][] }) {
+function TableCards({ head, rows, links, at }: { head: string[]; rows: string[][]; links?: Links; at?: string }) {
   return (
     <ul className="space-y-2 sm:hidden">
       {rows.map((row, i) => (
         <li key={i} className="rounded-md border border-line bg-paper p-3 text-sm">
           <p className="mb-1 font-bold">
-            <Inline text={row[0]} />
+            <Inline text={row[0]} links={links} at={at && `${at}.rows.${i}.0`} />
           </p>
           {/*
             2列の表（「用語｜説明」など）は、列の名前を出さずに中身だけ（毎回同じ列の名前が出ても、読む手間が増えるだけのため）。
@@ -119,7 +183,7 @@ function TableCards({ head, rows }: { head: string[]; rows: string[][] }) {
           */}
           {row.length === 2 ? (
             <p className="leading-relaxed">
-              <Inline text={row[1]} />
+              <Inline text={row[1]} links={links} at={at && `${at}.rows.${i}.1`} />
             </p>
           ) : (
             <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
@@ -129,7 +193,7 @@ function TableCards({ head, rows }: { head: string[]; rows: string[][] }) {
                     <Inline text={head[j + 1] ?? ""} />
                   </dt>
                   <dd className="min-w-0 leading-relaxed">
-                    <Inline text={cell} />
+                    <Inline text={cell} links={links} at={at && `${at}.rows.${i}.${j + 1}`} />
                   </dd>
                 </div>
               ))}
@@ -147,8 +211,10 @@ function TableCards({ head, rows }: { head: string[]; rows: string[][] }) {
  * <dl>（言葉と説明の組の並び）にして、読み上げソフトにも組として伝える。
  *
  * @param props.block 前提知識の箱
+ * @param props.links 用語のリンク（用語集にある言葉を、用語のページへのリンクにする。省略するとリンクにしない）
+ * @param props.at この部品の番号（リンクの場所のキーの頭）
  */
-function TermsBox({ block }: { block: TermsExplBlock }) {
+function TermsBox({ block, links, at }: { block: TermsExplBlock; links?: Links; at?: string }) {
   return (
     <aside className="rounded-lg border border-sel/30 bg-sel/5 p-3" aria-label={block.title ?? "前提知識"}>
       <p className="mb-2 flex items-center gap-1.5 text-sm font-bold text-navy">
@@ -159,7 +225,7 @@ function TermsBox({ block }: { block: TermsExplBlock }) {
         {block.items.map((it, i) => (
           <div key={i}>
             <dt className="font-bold text-navy">
-              <Inline text={it.term} />
+              <Inline text={it.term} links={links} at={at && `${at}.terms.${i}`} />
             </dt>
             <dd className="mt-0.5 leading-relaxed">
               <Inline text={it.desc} />
@@ -252,12 +318,14 @@ function SeqDiagram({ block }: { block: SeqExplBlock }) {
 /**
  * 解説の部品1つを表示する。
  *
- * @param block 解説の部品
+ * @param props.block 解説の部品
+ * @param props.links 用語のリンク（省略するとリンクにしない。問題文の部品 QuestionBlocksView では渡さない）
+ * @param props.at この部品の番号（リンクの場所のキーの頭。links を渡すときだけ）
  */
-function Block({ block }: { block: CertExplBlock }) {
+function Block({ block, links, at }: { block: CertExplBlock; links?: Links; at?: string }) {
   switch (block.t) {
     case "terms":
-      return <TermsBox block={block} />;
+      return <TermsBox block={block} links={links} at={at} />;
     case "seq":
       return <SeqDiagram block={block} />;
     case "code":
@@ -272,14 +340,14 @@ function Block({ block }: { block: CertExplBlock }) {
     case "p":
       return (
         <p className="leading-relaxed">
-          <Inline text={block.text} />
+          <Inline text={block.text} links={links} at={at && `${at}.p`} />
         </p>
       );
     case "point":
       return (
         <p className="rounded-md border border-accent/60 bg-accent/10 p-3 leading-relaxed">
           <span className="mr-1 font-bold text-navy">ポイント</span>
-          <Inline text={block.text} />
+          <Inline text={block.text} links={links} at={at && `${at}.p`} />
         </p>
       );
     case "ul":
@@ -287,7 +355,7 @@ function Block({ block }: { block: CertExplBlock }) {
         <ul className="list-disc space-y-1 pl-5 leading-relaxed">
           {block.items.map((item, i) => (
             <li key={i}>
-              <Inline text={item} />
+              <Inline text={item} links={links} at={at && `${at}.items.${i}`} />
             </li>
           ))}
         </ul>
@@ -298,7 +366,7 @@ function Block({ block }: { block: CertExplBlock }) {
       return (
         <figure>
           {/* スマホ（640px 未満）は、行ごとのカード */}
-          <TableCards head={block.head} rows={block.rows} />
+          <TableCards head={block.head} rows={block.rows} links={links} at={at} />
           {/*
             PC は表。表が画面の幅より広いときは、表の中だけ横に動かせるようにする（ページ全体ははみ出さない）。
             max-sm:hidden ＝ スマホでは隠す（上のカードを出すため）
@@ -319,7 +387,7 @@ function Block({ block }: { block: CertExplBlock }) {
                   <tr key={i}>
                     {row.map((cell, j) => (
                       <td key={j} className={`border border-line px-2 py-1 ${bodyCellClass(layout, j, cell)}`}>
-                        <Inline text={cell} />
+                        <Inline text={cell} links={links} at={at && `${at}.rows.${i}.${j}`} />
                       </td>
                     ))}
                   </tr>
@@ -366,13 +434,20 @@ function Block({ block }: { block: CertExplBlock }) {
 /**
  * 解説の部品の並びを表示する。
  *
- * @param expl 解説の部品の並び（採点の結果の expl。gradeSet が、ない問題も段落1つにしてくれる）
+ * @param props.expl 解説の部品の並び（採点の結果の expl。gradeSet が、ない問題も段落1つにしてくれる）
+ * @param props.glossary 用語のリンクの設定（GlossaryLinks.tsx。渡したときだけ、用語集の語をリンクにする。省略すると今までどおり）
  */
-export function ExplanationView({ expl }: { expl: CertExplBlock[] }) {
+export function ExplanationView({ expl, glossary }: { expl: CertExplBlock[]; glossary?: GlossaryLinkConfig | null }) {
+  /*
+    リンクの場所を、描く前に解説全体で決める（設定がないときは決めない＝今までどおりの表示）。
+    フック（useMemo など）は使わない。この部品は記事のページ（サーバーの部品）からも使われ、
+    サーバーの部品ではフックを使えないことがあるためです。決める処理は、1つの解説の文を1回読むだけなので軽い。
+  */
+  const links: Links | undefined = glossary ? { config: glossary, plan: planExplLinks(expl, glossary.matcher) } : undefined;
   return (
     <div className="space-y-3" data-testid="explanation">
       {expl.map((block, i) => (
-        <Block key={i} block={block} />
+        <Block key={i} block={block} links={links} at={links ? String(i) : undefined} />
       ))}
     </div>
   );
@@ -427,6 +502,7 @@ export function PastSourceNote({ source }: { source: PastSource }) {
  * @param props.correct 正解だったか
  * @param props.expl 解説の部品の並び
  * @param props.choiceNotes 選択肢ごとの説明（ない問題は空）
+ * @param props.glossary 用語のリンクの設定（SC のページだけが渡す。GlossaryLinks.tsx。省略すると、リンクにしない）
  */
 export function AnswerSections({
   domainLabel,
@@ -436,6 +512,7 @@ export function AnswerSections({
   correct,
   expl,
   choiceNotes,
+  glossary,
 }: {
   domainLabel: string;
   topic: string;
@@ -444,6 +521,7 @@ export function AnswerSections({
   correct: boolean;
   expl: CertExplBlock[];
   choiceNotes: readonly (readonly [string, string])[];
+  glossary?: GlossaryLinkConfig | null;
 }) {
   // 3つの見出しの見た目（下に線を引いて区切る。中の見出し h4 より一段大きな区切り）
   const sectionHead = "mb-2 border-b border-line pb-1 font-bold text-navy";
@@ -479,7 +557,7 @@ export function AnswerSections({
         <h3 className={sectionHead}>解説</h3>
         {/* 薄い色の付いた枠（背景と左の線）。rounded-r ＝ 右側の角だけ丸める（左は線なので角を立てる） */}
         <div className="space-y-3 rounded-r-md border-l-4 border-navy/45 bg-[#f6f8fb] px-3 py-3 sm:px-4">
-          <ExplanationView expl={expl} />
+          <ExplanationView expl={expl} glossary={glossary} />
           {choiceNotes.length > 0 && (
             <>
               <h4 className="border-l-4 border-navy pl-2 text-sm font-bold text-navy">選択肢ごとの説明</h4>

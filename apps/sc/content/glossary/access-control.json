@@ -1,0 +1,130 @@
+{
+  "slug": "access-control",
+  "term": "アクセス制御",
+  "reading": "あくせすせいぎょ",
+  "en": "Access Control",
+  "aliases": [
+    "RBAC",
+    "ABAC",
+    "DAC",
+    "MAC（強制アクセス制御）",
+    "ロールベースアクセス制御"
+  ],
+  "category": "認証と認可",
+  "summary": "認証された主体が，どの資源にどんな操作をしてよいかを決めて強制するしくみ。DAC・MAC・RBAC・ABAC などの方式がある。",
+  "body": [
+    {
+      "t": "p",
+      "text": "**アクセス制御**は，「だれ（主体）が」「何に（客体）」「どんな操作を」してよいかを判定し，許されないものを止めるしくみである。方式は，主に「だれが権限を決めるか」「何をもとに判定するか」でちがう。"
+    },
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "主体（subject）",
+          "desc": "操作をしようとする利用者やプロセス。"
+        },
+        {
+          "term": "客体（object）",
+          "desc": "ファイル，データベースの表，API など，守る対象。"
+        },
+        {
+          "term": "アクセス制御リスト（ACL）",
+          "desc": "客体ごとに「だれに何を許すか」を並べた表。"
+        }
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "方式",
+        "だれが権限を決めるか",
+        "特徴"
+      ],
+      "rows": [
+        [
+          "DAC（任意アクセス制御）",
+          "資源の所有者",
+          "柔軟。所有者が他人に権限を渡せるので，広がりすぎを管理しにくい"
+        ],
+        [
+          "MAC（強制アクセス制御）",
+          "中央の管理者（ポリシー）",
+          "機密のラベルと主体の資格を比べて判定する。所有者でも変えられない"
+        ],
+        [
+          "RBAC（ロールベース）",
+          "管理者がロールに権限を付ける",
+          "利用者をロールに割り当てる。異動のときはロールを付け替えるだけで済む"
+        ],
+        [
+          "ABAC（属性ベース）",
+          "管理者がポリシーで条件を書く",
+          "主体・客体・操作・環境（時刻・場所など）の属性で判定する。細かい条件を書ける"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "RBAC の考え方"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "利用者（例：A さん）",
+        "ロール（例：経理担当）",
+        "権限（例：支払いデータの更新）",
+        "資源（支払いデータ）"
+      ],
+      "caption": "利用者に直接権限を付けず，ロールを間にはさむ"
+    },
+    {
+      "t": "h",
+      "text": "よくある取りちがえ"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "MAC の「強制」は，所有者でも権限を変えられないという意味。所有者が決められるのは DAC である。",
+        "ロールを細かく作りすぎると，だれが何をできるのか分からなくなる。定期的に棚卸しをする。",
+        "申請と承認のように，同じ人に持たせてはいけないロールの組み合わせ（職務の分離）を決めておく。",
+        "判定は要求のたびにサーバ側で行い，最小権限の原則に従って，決まりにないものは拒否する（デフォルト拒否）。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "DAC は所有者，MAC は中央のポリシー（ラベル），RBAC はロール，ABAC は属性で判定する。どの方式でも判定はサーバ側で，初期値は拒否にする。"
+    }
+  ],
+  "related": [
+    "authentication-authorization",
+    "least-privilege",
+    "idor",
+    "zero-trust",
+    "oauth-2-0",
+    "internal-control"
+  ],
+  "sources": [
+    {
+      "title": "NIST SP 800-162 Guide to Attribute Based Access Control (ABAC) Definition and Considerations",
+      "url": "https://csrc.nist.gov/pubs/sp/800/162/upd2/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST CSRC Role Based Access Control (RBAC)",
+      "url": "https://csrc.nist.gov/projects/role-based-access-control",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST CSRC Glossary: mandatory access control",
+      "url": "https://csrc.nist.gov/glossary/term/mandatory_access_control",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST CSRC Glossary: discretionary access control",
+      "url": "https://csrc.nist.gov/glossary/term/discretionary_access_control",
+      "checked": "2026-12-06"
+    }
+  ]
+}

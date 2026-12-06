@@ -1,0 +1,150 @@
+{
+  "slug": "crl",
+  "term": "CRL",
+  "reading": "シーアールエル",
+  "en": "Certificate Revocation List",
+  "aliases": [
+    "証明書失効リスト",
+    "証明書の失効"
+  ],
+  "category": "PKI と証明書",
+  "summary": "有効期間の途中で使えなくなった（失効した）証明書のシリアル番号を，認証局が署名付きの一覧にして定期的に公開するもの。",
+  "body": [
+    {
+      "t": "p",
+      "text": "証明書には有効期間があるが，期間の途中でも，秘密鍵が漏れた，持ち主の情報が変わった，といった理由で使えなくする必要がある。これを**失効**という。CRL は，失効した証明書を CA が一覧にして公開するしくみである。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "内容"
+      ],
+      "rows": [
+        [
+          "発行者",
+          "CRL を出した CA"
+        ],
+        [
+          "今回の更新日時（thisUpdate）",
+          "この CRL を作った日時"
+        ],
+        [
+          "次回の更新予定（nextUpdate）",
+          "次の CRL を出す予定の日時"
+        ],
+        [
+          "失効した証明書",
+          "シリアル番号・失効した日時・理由（鍵の危殆化・CA の危殆化・ほかの証明書への置き換え・業務の終了など）"
+        ],
+        [
+          "CA の署名",
+          "一覧が改ざんされていないことを示す"
+        ]
+      ],
+      "caption": "RFC 5280 5章の CRL の形をもとに整理"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "CA",
+        "配布点",
+        "利用者"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "署名した CRL を定期的に置く"
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "text": "証明書に書かれた CRL の配布点から取りに行く"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "text": "CRL を渡す"
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "text": "CRL の署名を確かめ，相手の証明書のシリアル番号が載っていないか調べる"
+        }
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "観点",
+        "CRL",
+        "OCSP"
+      ],
+      "rows": [
+        [
+          "確かめ方",
+          "一覧を取ってきて，自分で探す",
+          "1枚ずつ問い合わせる"
+        ],
+        [
+          "情報の新しさ",
+          "次の更新までは前の一覧のまま",
+          "問い合わせた時点の応答（応答の作り方による）"
+        ],
+        [
+          "データの量",
+          "失効が多いと大きくなる",
+          "小さい"
+        ],
+        [
+          "見たサイトが伝わるか",
+          "伝わらない",
+          "問い合わせ先に伝わる（ステープリングで避けられる）"
+        ]
+      ]
+    },
+    {
+      "t": "terms",
+      "title": "取りちがえやすい点",
+      "items": [
+        {
+          "term": "載るのは「期間の途中の失効」",
+          "desc": "有効期間が切れた証明書は，期間を見れば使えないと分かるので，ふつう CRL からは外れていく。"
+        },
+        {
+          "term": "「載っていない＝安全」ではない",
+          "desc": "失効してから次の CRL が出るまでの間は，一覧に反映されない。また CRL を取れなかったときに接続を止めるか続けるかも決めておく必要がある。"
+        },
+        {
+          "term": "最近の動き",
+          "desc": "公開の TLS サーバ証明書の業界の基準（CA/Browser Forum）では，2023年の投票で CRL の公開を必須とし，OCSP の提供を任意にした。"
+        }
+      ]
+    },
+    {
+      "t": "point",
+      "text": "試験では「CRL に何が載るか（シリアル番号）」「OCSP とのちがい」「更新の間の時間差の危険」という観点で問われやすい。"
+    }
+  ],
+  "related": [
+    "ocsp",
+    "digital-certificate",
+    "certificate-authority",
+    "compromise",
+    "pki",
+    "certificate-chain"
+  ],
+  "sources": [
+    {
+      "title": "RFC 5280 Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile",
+      "url": "https://www.rfc-editor.org/rfc/rfc5280",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "CA/Browser Forum Ballot SC063v4: Make OCSP Optional, Require CRLs, and Incentivize Automation",
+      "url": "https://cabforum.org/2023/07/14/ballot-sc063v4-make-ocsp-optional-require-crls-and-incentivize-automation/",
+      "checked": "2026-12-06"
+    }
+  ]
+}

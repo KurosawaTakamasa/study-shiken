@@ -1,0 +1,178 @@
+{
+  "slug": "pqc",
+  "term": "耐量子計算機暗号",
+  "reading": "たいりょうしけいさんきあんごう",
+  "en": "Post-quantum cryptography (PQC)",
+  "aliases": [
+    "PQC",
+    "耐量子暗号",
+    "ポスト量子暗号"
+  ],
+  "category": "暗号",
+  "summary": "量子計算機でも解読が難しいと考えられる問題を土台にした，ふつうの計算機で動く公開鍵暗号。ML-KEM や ML-DSA などがある。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "はじめに押さえる言葉",
+      "items": [
+        {
+          "term": "鍵カプセル化（KEM）",
+          "desc": "相手の公開鍵を使って，共有したい秘密の値を「包んで」送るしくみ。受け手は秘密鍵で取り出す。ML-KEM がこの形である。"
+        },
+        {
+          "term": "格子の問題",
+          "desc": "たくさんの点が規則正しく並んだ空間（格子）で，誤差の入った計算から元の値を求める問題。量子計算機でも難しいとされる。"
+        },
+        {
+          "term": "セキュリティカテゴリ",
+          "desc": "PQC の強さの目安。カテゴリ1は AES-128 の鍵の総当たりと同じくらい，3 は AES-192，5 は AES-256 と同じくらいの計算が必要という意味。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "標準になった主な方式"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "用途",
+        "土台",
+        "標準"
+      ],
+      "rows": [
+        [
+          "ML-KEM",
+          "鍵カプセル化（鍵の共有）",
+          "格子",
+          "FIPS 203（2024年8月）"
+        ],
+        [
+          "ML-DSA",
+          "デジタル署名",
+          "格子",
+          "FIPS 204（2024年8月）"
+        ],
+        [
+          "SLH-DSA",
+          "デジタル署名",
+          "ハッシュ関数",
+          "FIPS 205（2024年8月）"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "NIST IR 8547 は，鍵の共有には ML-KEM-768 を基本にすることを勧めている。CRYPTREC 暗号リスト（令和8年3月30日更新の版）の「耐量子計算機暗号（PQC）リスト」には，鍵共有として ML-KEM-768・ML-KEM-1024 が載り，署名の欄はまだ空（「－」）である。"
+    },
+    {
+      "t": "h",
+      "text": "移行の進め方の例"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "どこでどの暗号を使っているかを洗い出す（暗号の棚卸し）",
+        "長く秘密にしたいデータ・通信から優先順位を付ける",
+        "今の方式と PQC を組み合わせる（ハイブリッド）",
+        "PQC だけに切り替え，古い方式を止める"
+      ],
+      "caption": "「今集めて，あとで解読」に備えて，鍵の共有から先に移すことが多い"
+    },
+    {
+      "t": "h",
+      "text": "今の公開鍵暗号とのちがい"
+    },
+    {
+      "t": "table",
+      "head": [
+        "くらべる点",
+        "RSA・楕円曲線暗号",
+        "PQC（ML-KEM・ML-DSA など）"
+      ],
+      "rows": [
+        [
+          "量子計算機への強さ",
+          "ショアのアルゴリズムで破られる",
+          "知られている量子アルゴリズムでは破られにくい"
+        ],
+        [
+          "鍵・署名の大きさ",
+          "小さい（とくに楕円曲線）",
+          "大きい（数KB になるものもある）"
+        ],
+        [
+          "実績",
+          "長い",
+          "これから積み上げる段階"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "PQC は**量子計算機を使う暗号ではない**。今のふつうの計算機で動く。量子の性質を使う「量子鍵配送」とは別物である。",
+        "共通鍵暗号やハッシュ関数を PQC に置き換える必要はない。AES・SHA-2 は鍵長・出力長を十分に取れば使い続けられる。",
+        "鍵や署名が大きくなるので，通信量や保存の容量，機器の性能への影響を事前に確かめる。",
+        "将来の見直しに備えて，暗号の方式を簡単に入れ替えられる作り（クリプトアジリティ）にしておくことが大切である。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "PQC はふつうの計算機で動く，量子計算機に強い公開鍵暗号。鍵の共有は ML-KEM，署名は ML-DSA・SLH-DSA が標準になった。"
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "PQC に置き換える対象（公開鍵暗号）と，置き換えなくてよいもの（共通鍵暗号・ハッシュ関数）の区別。",
+        "鍵カプセル化と署名で，それぞれどの方式を使うか。",
+        "移行の優先順位の付け方と，ハイブリッドにする理由。"
+      ]
+    }
+  ],
+  "related": [
+    "quantum-computer",
+    "ml-kem",
+    "public-key-cryptography",
+    "digital-signature",
+    "cryptrec",
+    "security-strength",
+    "key-management"
+  ],
+  "sources": [
+    {
+      "title": "NIST FIPS 203 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST FIPS 204 Module-Lattice-Based Digital Signature Standard",
+      "url": "https://csrc.nist.gov/pubs/fips/204/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST FIPS 205 Stateless Hash-Based Digital Signature Standard",
+      "url": "https://csrc.nist.gov/pubs/fips/205/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST IR 8547 Transition to Post-Quantum Cryptography Standards（2026年10月）",
+      "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2022R2，令和8年3月30日更新）",
+      "url": "https://www.cryptrec.go.jp/list.html",
+      "checked": "2026-12-06"
+    }
+  ]
+}

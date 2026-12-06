@@ -1,0 +1,92 @@
+{
+  "slug": "certificate-policy",
+  "term": "証明書ポリシー",
+  "reading": "しょうめいしょぽりしー",
+  "en": "Certificate Policy",
+  "aliases": [
+    "CPS",
+    "認証局運用規程"
+  ],
+  "category": "PKI と証明書",
+  "summary": "証明書をどんな目的に使えるかと，認証局などが満たすべき要件を定めた決まり（CP）。実際にどう運用するかは認証局運用規程（CPS）に書く。",
+  "body": [
+    {
+      "t": "p",
+      "text": "証明書を信じてよいかは，発行した CA が「どんな確認をして発行したか」「鍵をどう守っているか」で決まる。それを文書にしたものが**証明書ポリシー（CP）** と**認証局運用規程（CPS）** で，利用者が CA を信頼してよいか判断する材料になる。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "CP（証明書ポリシー）",
+        "CPS（認証局運用規程）"
+      ],
+      "rows": [
+        [
+          "答える問い",
+          "何を満たさなければならないか（要件）",
+          "それを実際にどう行っているか（やり方）"
+        ],
+        [
+          "範囲",
+          "複数の CA や組織にまたがって共通にできる",
+          "1つの CA に属し，ふつう CP より詳しい"
+        ],
+        [
+          "証明書との関係",
+          "OID（番号）で表し，証明書の certificatePolicies 拡張に入れる",
+          "証明書の中に，CPS の置き場所（URI）を示すことがある"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "CP・CPS の章立て（RFC 3647 の枠組み）"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "1 はじめに／2 公開とリポジトリ／3 識別と認証（申請者の確認のしかた）",
+        "4 証明書のライフサイクルの運用（申請・発行・失効・更新）",
+        "5 施設・管理・運用の管理策／6 技術的なセキュリティ管理策（鍵の生成と保護など）",
+        "7 証明書・CRL・OCSP のプロファイル／8 準拠性の監査／9 そのほかの業務と法律の事項"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "よくある取りちがえ"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "CP と CPS を逆にしない。CP は「要件」，CPS は「実際のやり方」である。",
+        "CPS は社内の秘密の手順書ではなく，公開して，利用者が CA を信頼できるか判断するために読むものである。",
+        "サーバ証明書の種類（DV・OV・EV）は，証明書に入るポリシーの OID でも見分けられる。",
+        "文書があるだけでは信頼の根拠にならない。CPS のとおりに運用しているかを，監査（準拠性の監査）で確かめる。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "CP は「満たすべき要件（OID で証明書に示す）」，CPS は「その CA の実際の運用」。どちらも公開し，監査で守られているかを確かめる。"
+    }
+  ],
+  "related": [
+    "certificate-authority",
+    "pki",
+    "digital-certificate",
+    "system-audit",
+    "acme"
+  ],
+  "sources": [
+    {
+      "title": "RFC 3647 Internet X.509 PKI Certificate Policy and Certification Practices Framework",
+      "url": "https://www.rfc-editor.org/rfc/rfc3647.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 5280 Internet X.509 Public Key Infrastructure Certificate and CRL Profile",
+      "url": "https://www.rfc-editor.org/rfc/rfc5280.html",
+      "checked": "2026-12-06"
+    }
+  ]
+}

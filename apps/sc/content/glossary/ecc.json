@@ -1,0 +1,173 @@
+{
+  "slug": "ecc",
+  "term": "楕円曲線暗号",
+  "reading": "だえんきょくせんあんごう",
+  "en": "Elliptic Curve Cryptography (ECC)",
+  "aliases": [
+    "ECC",
+    "ECDSA",
+    "EdDSA"
+  ],
+  "category": "暗号",
+  "summary": "楕円曲線上の点の計算が「逆向きには非常に難しい」ことを使う公開鍵暗号の方式。RSA より短い鍵で同じ強さが出せる。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "公開鍵暗号",
+          "desc": "**公開鍵**と**秘密鍵**の組を使う暗号。公開鍵はだれに配ってもよく，秘密鍵は本人だけが持つ。"
+        },
+        {
+          "term": "楕円曲線",
+          "desc": "y² = x³ + ax + b のような式で決まる曲線。暗号では，有限の数の世界（有限体）の上で，曲線上の点どうしの「足し算」を決めて使う。"
+        },
+        {
+          "term": "スカラー倍",
+          "desc": "点 G を d 回足して点 Q = dG を求める計算。d から Q は速く求まるが，Q と G から d を求めるのは非常に難しい（**楕円曲線離散対数問題**）。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "しくみ：秘密鍵は数，公開鍵は点"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "曲線と基準点 G を決める（P-256 や Curve25519 など，公開の決まり）",
+        "秘密鍵 d を乱数で選ぶ（ただの大きな数）",
+        "公開鍵 Q = dG を計算して公開する",
+        "Q から d を逆算するのは現実的に不可能"
+      ],
+      "caption": "「掛けるのは簡単，割り戻すのは困難」という一方向の性質が安全性の土台になる"
+    },
+    {
+      "t": "p",
+      "text": "楕円曲線暗号は1つの方式の名前ではなく，この数学を使う方式の**総称**である。何に使うかで名前が変わる。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "方式",
+        "用途",
+        "主な規格"
+      ],
+      "rows": [
+        [
+          "ECDH（X25519 など）",
+          "鍵共有（共通鍵の材料を2人で作る）",
+          "NIST SP 800-56A，RFC 7748"
+        ],
+        [
+          "ECDSA",
+          "デジタル署名",
+          "FIPS 186-5"
+        ],
+        [
+          "EdDSA（Ed25519 など）",
+          "デジタル署名",
+          "FIPS 186-5，RFC 8032"
+        ]
+      ],
+      "caption": "ECDSA・EdDSA・ECDH は CRYPTREC の電子政府推奨暗号リスト（現行暗号リスト）に載っている"
+    },
+    {
+      "t": "h",
+      "text": "RSA とくらべた鍵の長さ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "セキュリティ強度",
+        "RSA の鍵長",
+        "楕円曲線の例"
+      ],
+      "rows": [
+        [
+          "112 ビット",
+          "2048 ビット",
+          "P-224"
+        ],
+        [
+          "128 ビット",
+          "3072 ビット",
+          "P-256，Curve25519"
+        ]
+      ],
+      "caption": "CRYPTREC「暗号強度要件に関する設定基準」の表から抜粋。同じ強さなら楕円曲線のほうが鍵も署名も短く，計算も軽い"
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**楕円曲線暗号は量子計算機に強いわけではない。** RSA と同じく，量子計算機のショアのアルゴリズムで解かれるおそれがある。NIST IR 8547 は，量子計算機に弱い公開鍵暗号（ECDSA・EdDSA・ECDH を含む）を2030年より後に非推奨，2035年より後に使用不可とする方針を示している。",
+        "**ECDSA は署名ごとに使う秘密の乱数（k）を使い回してはならない。** 同じ k で2つの署名を作ると，秘密鍵が計算できてしまう。EdDSA は k をメッセージと秘密鍵から決定的に作るので，乱数の品質に頼らない。",
+        "「鍵が短い＝弱い」ではない。RSA の 3072 ビットと 256 ビットの楕円曲線がほぼ同じ強さで，鍵長の数字だけで方式をまたいでくらべない。",
+        "ECDH は「暗号化」の方式ではなく鍵共有の方式。データそのものは，共有した鍵を使う共通鍵暗号（AES-GCM など）で暗号化する。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "署名・鍵共有のどちらに使う方式かを名前から見分けられるか。",
+        "同じ強さの RSA とくらべて鍵が短いことと，その利点（通信量・処理量）。",
+        "量子計算機への耐性がないこと，耐量子計算機暗号（ML-KEM など）への移行が必要になること。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "楕円曲線暗号＝「点のスカラー倍は簡単，逆は困難」を使う公開鍵暗号の総称。ECDH は鍵共有，ECDSA・EdDSA は署名。短い鍵で強いが，量子計算機には弱い。"
+    }
+  ],
+  "related": [
+    "public-key-cryptography",
+    "rsa",
+    "diffie-hellman",
+    "digital-signature",
+    "security-strength",
+    "pqc",
+    "ml-kem",
+    "quantum-computer"
+  ],
+  "sources": [
+    {
+      "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2022R2，最終更新 2026年3月30日）",
+      "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2022r2.pdf",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "CRYPTREC 暗号強度要件（アルゴリズム及び鍵長選択）に関する設定基準（LS-0003-2022R1）",
+      "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0003-2022r1.pdf",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST FIPS 186-5 Digital Signature Standard (DSS)",
+      "url": "https://csrc.nist.gov/pubs/fips/186-5/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 7748 Elliptic Curves for Security",
+      "url": "https://www.rfc-editor.org/rfc/rfc7748",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 8032 Edwards-Curve Digital Signature Algorithm (EdDSA)",
+      "url": "https://www.rfc-editor.org/rfc/rfc8032",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST IR 8547 Transition to Post-Quantum Cryptography Standards（最終版）",
+      "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "checked": "2026-12-06"
+    }
+  ]
+}

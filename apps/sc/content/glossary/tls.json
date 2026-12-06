@@ -1,0 +1,153 @@
+{
+  "slug": "tls",
+  "term": "TLS",
+  "reading": "てぃーえるえす",
+  "en": "Transport Layer Security",
+  "aliases": [
+    "SSL",
+    "TLS ハンドシェイク"
+  ],
+  "category": "ネットワーク",
+  "summary": "通信相手が本物かを証明書で確かめ，やりとりを暗号化して盗聴と改ざんを防ぐ通信の決まり。HTTPS は HTTP を TLS で守ったもの。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "TLS が守る3つ",
+          "desc": "**機密性**（盗み見されない），**完全性**（書き換えに気づける），**真正性**（相手が本物のサーバである）。"
+        },
+        {
+          "term": "SSL との関係",
+          "desc": "SSL は TLS の前身の名前。SSL 3.0 までは脆弱性のため使わない。今でも「SSL」と呼ばれることがあるが，中身は TLS である。"
+        },
+        {
+          "term": "今使う版",
+          "desc": "TLS 1.2 と TLS 1.3。TLS 1.0・1.1 は RFC 8996 で使ってはならないとされた。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "ハンドシェイク（TLS 1.3 の場合）"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "クライアント",
+        "サーバ"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "ClientHello：使える暗号と，鍵交換の公開の値を送る"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "ServerHello：暗号を選び，鍵交換の公開の値を返す"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "証明書・その秘密鍵による署名・Finished を送る（ここから暗号化）"
+        },
+        {
+          "from": 0,
+          "to": 0,
+          "text": "証明書の検証（発行者・有効期限・ホスト名）と署名の確認"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "text": "自分の Finished を送り，暗号化したデータの通信を始める"
+        }
+      ],
+      "caption": "鍵交換で共通鍵を作り，証明書と署名で相手を確かめる（RFC 8446）"
+    },
+    {
+      "t": "table",
+      "head": [
+        "しくみ",
+        "使う技術",
+        "役わり"
+      ],
+      "rows": [
+        [
+          "鍵交換",
+          "(EC)DHE（使い捨ての Diffie-Hellman）",
+          "盗聴されても共通鍵が分からないように，共通鍵を2人で作る"
+        ],
+        [
+          "サーバの認証",
+          "デジタル証明書と署名",
+          "相手が本物のサーバかを確かめる"
+        ],
+        [
+          "データの保護",
+          "AEAD（AES-GCM・ChaCha20-Poly1305 など）",
+          "暗号化と改ざんの検出を同時に行う"
+        ]
+      ]
+    },
+    {
+      "t": "terms",
+      "title": "取りちがえやすい点",
+      "items": [
+        {
+          "term": "守られる範囲",
+          "desc": "TLS が守るのは**通信路**だけ。サーバに着いた後のデータや，端末の中のデータは守らない。"
+        },
+        {
+          "term": "証明書の検証",
+          "desc": "検証をしない設定のクライアントは，中間者の偽の証明書でもつながってしまい，暗号化していても盗聴される。"
+        },
+        {
+          "term": "見えてしまう情報",
+          "desc": "通信先の IP アドレスや，ClientHello の中の接続先の名前（SNI）は，そのままでは暗号化されない。"
+        },
+        {
+          "term": "HTTPS は自動ではない",
+          "desc": "最初に HTTP でアクセスすると，HTTPS に移る前に乗っ取られうる。HSTS で補う。"
+        }
+      ]
+    },
+    {
+      "t": "point",
+      "text": "試験では，ハンドシェイクのどの段階で何を確かめるか，証明書の検証を省いたときの危険，古い版や弱い暗号を無効にする設定，前方秘匿性の有無などの観点で問われやすい。"
+    }
+  ],
+  "related": [
+    "tls-1-3",
+    "digital-certificate",
+    "certificate-authority",
+    "forward-secrecy",
+    "diffie-hellman",
+    "aead",
+    "hsts",
+    "mitm",
+    "tcp",
+    "quic",
+    "starttls",
+    "public-key-cryptography"
+  ],
+  "sources": [
+    {
+      "title": "RFC 8446 The Transport Layer Security (TLS) Protocol Version 1.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 8996 Deprecating TLS 1.0 and TLS 1.1",
+      "url": "https://www.rfc-editor.org/rfc/rfc8996",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "IPA TLS暗号設定ガイドライン",
+      "url": "https://www.ipa.go.jp/security/crypto/guideline/ssl_crypt_config.html",
+      "checked": "2026-12-06"
+    }
+  ]
+}

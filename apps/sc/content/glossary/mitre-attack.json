@@ -1,0 +1,82 @@
+{
+  "slug": "mitre-attack",
+  "term": "MITRE ATT&CK",
+  "reading": "まいたーあたっく",
+  "en": "MITRE ATT&CK",
+  "aliases": ["ATT&CK"],
+  "category": "検知と対応",
+  "summary": "実際の攻撃の観察をもとに，攻撃者の目的（戦術）と手段（技術）を整理した知識ベース。検知や対策を考える共通の言葉として使う。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        { "term": "戦術（Tactic）", "desc": "攻撃者が「何のために」その行動をするかという目的。例：初期アクセス，横展開。" },
+        { "term": "技術（Technique）", "desc": "目的を果たすための「どうやって」。ID が付いている（例：T1059）。さらに細かいものはサブ技術（例：T1059.001）。" },
+        { "term": "手順（Procedure）", "desc": "特定の攻撃者グループが実際に使った具体的なやり方。" }
+      ]
+    },
+    { "t": "h", "text": "どんなものか" },
+    {
+      "t": "p",
+      "text": "米国の非営利組織 MITRE が公開している，**実際の観察にもとづく攻撃手法の知識ベース**である。攻撃者が侵入の途中で「システムとどう関わるか」に注目し，戦術を列，技術を行とする**マトリックス**（表）の形で整理している。対象ごとに Enterprise（企業の IT）・Mobile・ICS（制御システム）のマトリックスがある。"
+    },
+    {
+      "t": "nest",
+      "items": ["戦術（なぜ）例：Credential Access（認証情報の取得）", "技術（どうやって）例：T1110 Brute Force", "サブ技術 例：T1110.004 Credential Stuffing", "手順（だれが実際にどう使ったか）"],
+      "caption": "外側ほど抽象的，内側ほど具体的"
+    },
+    { "t": "h", "text": "Enterprise の戦術（2026-12 時点の版）" },
+    {
+      "t": "table",
+      "head": ["ID", "戦術", "目的"],
+      "rows": [
+        ["TA0043", "Reconnaissance", "偵察。標的の情報を集める"],
+        ["TA0042", "Resource Development", "攻撃の準備（基盤・アカウント・道具）"],
+        ["TA0001", "Initial Access", "最初に入り込む"],
+        ["TA0002", "Execution", "不正なコードを実行する"],
+        ["TA0003", "Persistence", "居座り続ける"],
+        ["TA0004", "Privilege Escalation", "より強い権限を得る"],
+        ["TA0005", "Stealth", "見つからないように隠れる"],
+        ["TA0112", "Defense Impairment", "防御のしくみやツールを損なう"],
+        ["TA0006", "Credential Access", "認証情報を盗む"],
+        ["TA0007", "Discovery", "内部を調べる"],
+        ["TA0008", "Lateral Movement", "ほかの機器へ広がる（横展開）"],
+        ["TA0009", "Collection", "ねらうデータを集める"],
+        ["TA0011", "Command and Control", "外の指令サーバとやりとりする"],
+        ["TA0010", "Exfiltration", "データを持ち出す"],
+        ["TA0040", "Impact", "破壊・暗号化・停止などの被害を与える"]
+      ],
+      "caption": "古い資料では TA0005 が「Defense Evasion（防御回避）」という名前で，TA0112 は2026年に加わった戦術である。版によって変わるので，最新はサイトで確かめる"
+    },
+    { "t": "h", "text": "使い道" },
+    {
+      "t": "ul",
+      "items": [
+        "**検知と分析**：どの技術を検知できているか・できていないかを洗い出し，ログや検知ルールを足す。",
+        "**脅威インテリジェンス**：攻撃者グループの手口を同じ言葉で整理し，比べる。",
+        "**攻撃の再現（レッドチーム）**：特定の攻撃者の手口をまねた演習を計画する。",
+        "**評価と設計**：自組織の守りの抜けを評価し，どのツールやログを入れるかを決める。"
+      ]
+    },
+    { "t": "h", "text": "取りちがえやすい点" },
+    {
+      "t": "ul",
+      "items": [
+        "ATT&CK は**脆弱性の一覧ではない**。個々のソフトの欠陥には CVE，その深刻度には CVSS を使う。ATT&CK は「攻撃者のふるまい」を整理したもの。",
+        "**サイバーキルチェーン**は攻撃を少数の段階の流れとして示すモデル。ATT&CK は段階（戦術）の中の具体的な技術まで細かく並べた**知識ベース**で，順番どおりに進むとは限らない。",
+        "マトリックスを全部埋めることが目的ではない。自組織が受けやすい攻撃から優先して備える。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ATT&CK は「戦術（なぜ）×技術（どうやって）」で攻撃者のふるまいを整理した知識ベース。検知の抜けを調べる共通の言葉として使う。脆弱性の一覧（CVE）とは別物。"
+    }
+  ],
+  "related": ["targeted-attack", "lateral-movement", "c2-server", "siem", "edr", "cve", "incident-response"],
+  "sources": [
+    { "title": "MITRE ATT&CK", "url": "https://attack.mitre.org/", "checked": "2026-12-06" },
+    { "title": "MITRE ATT&CK Enterprise Tactics", "url": "https://attack.mitre.org/tactics/enterprise/", "checked": "2026-12-06" },
+    { "title": "MITRE ATT&CK Resources（Getting Started）", "url": "https://attack.mitre.org/resources/", "checked": "2026-12-06" }
+  ]
+}

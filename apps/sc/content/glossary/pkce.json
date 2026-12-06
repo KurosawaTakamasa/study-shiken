@@ -1,0 +1,71 @@
+{
+  "slug": "pkce",
+  "term": "PKCE",
+  "reading": "ぴくしー",
+  "en": "Proof Key for Code Exchange",
+  "aliases": ["ピクシー", "code_verifier", "code_challenge"],
+  "category": "認証と認可",
+  "summary": "OAuth 2.0 の認可コードを横取りされても使えないように，最初にリクエストした本人だけが知る値で受け取り手を確かめるしくみ。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        { "term": "認可コード", "desc": "OAuth 2.0 で，認可サーバがブラウザ経由でクライアントに渡す一時的な引換券。これをトークンエンドポイントに出すと，アクセストークンがもらえる。" },
+        { "term": "パブリッククライアント", "desc": "スマホアプリやブラウザだけで動くアプリのように，クライアントの秘密（client_secret）を安全に持てないクライアント。" },
+        { "term": "ハッシュ関数", "desc": "入力から決まった長さの値を作る関数。出力から入力を逆算するのは事実上できない。PKCE では SHA-256 を使う。" }
+      ]
+    },
+    { "t": "h", "text": "どんな攻撃を防ぐのか" },
+    {
+      "t": "p",
+      "text": "認可コードはブラウザのリダイレクトで運ばれるため，途中で盗まれることがある。たとえばスマホで，攻撃者のアプリが同じ独自 URL スキームを登録していると，認可コードがそちらに渡ってしまう（**認可コード横取り攻撃**）。client_secret のないパブリッククライアントでは，盗んだ認可コードだけでトークンを取られてしまう。"
+    },
+    { "t": "h", "text": "しくみ" },
+    {
+      "t": "seq",
+      "actors": ["アプリ", "認可サーバ"],
+      "steps": [
+        { "from": 0, "to": 0, "text": "ランダムな **code_verifier** を作り，SHA-256 をとって **code_challenge** を作る" },
+        { "from": 0, "to": 1, "text": "認可リクエスト（code_challenge，method=S256）" },
+        { "from": 1, "to": 1, "text": "code_challenge を認可コードと結び付けて覚える" },
+        { "from": 1, "to": 0, "text": "認可コード（ブラウザ経由）" },
+        { "from": 0, "to": 1, "text": "トークン要求（認可コード＋**code_verifier**）" },
+        { "from": 1, "to": 1, "text": "verifier のハッシュが覚えた challenge と一致するか確かめる" },
+        { "from": 1, "to": 0, "text": "一致すればアクセストークンを返す" }
+      ],
+      "caption": "RFC 7636 の流れ。code_verifier は最後のトークン要求で初めて送る"
+    },
+    {
+      "t": "p",
+      "text": "最初のリクエストに乗るのはハッシュ値（code_challenge）だけなので，それを見られても code_verifier は分からない。認可コードを横取りした攻撃者は code_verifier を持っていないため，トークンに引き換えられない。"
+    },
+    {
+      "t": "table",
+      "head": ["方式（method）", "code_challenge の作り方", "扱い"],
+      "rows": [
+        ["S256", "BASE64URL(SHA256(code_verifier))", "使えるなら必ずこちら（RFC 7636）。今の推奨"],
+        ["plain", "code_verifier そのまま", "最初のリクエストで値が見えてしまう。新しい実装では使わない"]
+      ]
+    },
+    { "t": "h", "text": "取りちがえやすい点" },
+    {
+      "t": "ul",
+      "items": [
+        "PKCE は「アプリが本物か」を証明する**クライアント認証ではない**。証明するのは「認可を求めたのと，コードを引き換えるのが同じ相手か」である。",
+        "スマホアプリ専用ではない。RFC 9700（OAuth 2.0 セキュリティの現行のベストプラクティス）は，パブリッククライアントには PKCE を**必須**，秘密を持てるクライアントにも**推奨**としている。",
+        "code_verifier は 43〜128 文字の，推測できない乱数にする。毎回作り直す。",
+        "PKCE はアクセストークンそのものが盗まれる問題は防がない。トークンの漏えいは別の対策（TLS，保存場所，期限など）で守る。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "PKCE ＝「最初にハッシュを預け，最後に元の値を見せる」。試験では，どの値をどのタイミングで送るか，盗まれた認可コードがなぜ使えないかを説明できるようにする。"
+    }
+  ],
+  "related": ["oauth-2-0", "openid-connect", "hash-function", "jwt"],
+  "sources": [
+    { "title": "RFC 7636 Proof Key for Code Exchange by OAuth Public Clients", "url": "https://www.rfc-editor.org/rfc/rfc7636", "checked": "2026-12-06" },
+    { "title": "RFC 9700 Best Current Practice for OAuth 2.0 Security", "url": "https://www.rfc-editor.org/rfc/rfc9700", "checked": "2026-12-06" }
+  ]
+}

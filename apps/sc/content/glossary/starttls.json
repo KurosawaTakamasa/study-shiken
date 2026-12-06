@@ -1,0 +1,189 @@
+{
+  "slug": "starttls",
+  "term": "STARTTLS",
+  "reading": "スタートティーエルエス",
+  "en": "STARTTLS",
+  "aliases": [
+    "Implicit TLS",
+    "MTA-STS",
+    "SMTPS"
+  ],
+  "category": "DNS とメール",
+  "summary": "平文で始めた SMTP などの接続の途中で，コマンドによって TLS の暗号化に切り替えるしくみ。最初から TLS で接続する Implicit TLS と対になる。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "SMTP",
+          "desc": "メールを送るための手順。送信サーバどうし（MTA 間）や，メールソフトから送信サーバへの投稿（サブミッション）で使う。"
+        },
+        {
+          "term": "EHLO",
+          "desc": "SMTP の接続の最初に送るあいさつ。サーバは対応している拡張（STARTTLS など）を一覧で返す。"
+        },
+        {
+          "term": "ダウングレード攻撃",
+          "desc": "安全な方式に切り替える手順を邪魔して，弱い方式（ここでは平文）のまま通信させる攻撃。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "切り替えの流れ"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "クライアント",
+        "サーバ"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "TCP で接続し，EHLO を送る（ここまで平文）"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "対応する拡張の一覧に「STARTTLS」を含めて返す"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "text": "STARTTLS コマンドを送る"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "準備ができたと返す"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "text": "TLS のハンドシェイクを行い，以後は暗号化"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "text": "もう一度 EHLO から始め直す"
+        }
+      ],
+      "caption": "TLS の前に受け取った情報は信用せず，TLS の後でやり直す（RFC 3207）"
+    },
+    {
+      "t": "h",
+      "text": "STARTTLS と Implicit TLS"
+    },
+    {
+      "t": "table",
+      "head": [
+        "方式",
+        "始まり方",
+        "おもなポート"
+      ],
+      "rows": [
+        [
+          "STARTTLS",
+          "平文で接続し，途中で TLS に切り替える",
+          "25 番（MTA 間），587 番（投稿）"
+        ],
+        [
+          "Implicit TLS",
+          "接続した直後から TLS",
+          "465 番（投稿），993 番（IMAP），995 番（POP3）"
+        ]
+      ],
+      "caption": "RFC 8314 は，メールの投稿と受信では Implicit TLS を優先するよう勧めている"
+    },
+    {
+      "t": "h",
+      "text": "弱点と MTA-STS"
+    },
+    {
+      "t": "p",
+      "text": "STARTTLS は，通信の途中にいる攻撃者がサーバの返す一覧から「STARTTLS」を消すと，クライアントは TLS を試みずに平文で送ってしまう（RFC 3207 の注意）。また，MTA 間では相手のサーバ証明書を確かめない運用も多く，偽のサーバに TLS で接続してしまうおそれがある。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "対策",
+        "しくみ"
+      ],
+      "rows": [
+        [
+          "TLS を必須にする設定",
+          "相手が TLS に応じなければ送らない（特定の相手との間で設定する）"
+        ],
+        [
+          "MTA-STS（RFC 8461）",
+          "受信側のドメインが「TLS と正しい証明書が必須」と HTTPS で公開し，送信側がそれに従う"
+        ],
+        [
+          "Implicit TLS を使う",
+          "平文の段階がないので，切り替えを邪魔されない（投稿・受信の区間）"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "MTA-STS では，DNS の _mta-sts.ドメイン の TXT レコードでポリシーがあることを示し，本体を https://mta-sts.ドメイン/.well-known/mta-sts.txt に置く。mode には enforce（守らせる）・testing（報告だけ）・none がある。"
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "STARTTLS や TLS で守れるのは**サーバ間などの1区間の通信**だけ。中継したサーバや保存された受信箱では平文に戻るので，メールの中身を端から端まで守るには S/MIME などが別に必要。",
+        "STARTTLS の暗号化は，送信ドメイン認証（SPF・DKIM・DMARC）の代わりにならない。なりすましの判定とは目的がちがう。",
+        "「SMTPS」は 465 番で最初から TLS を使う形を指す呼び名で，STARTTLS とは別の方式。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "SMTP のやりとりの記録から，どこまでが平文でどこから暗号化されるか。",
+        "STARTTLS を消すダウングレード攻撃と，その対策（TLS の必須化，MTA-STS）。",
+        "メールの経路のうち，どの区間が守られ，どこで中身が読めるか。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "STARTTLS は「平文で始めて途中で TLS」。途中で邪魔されると平文のままになるので，必須化や MTA-STS で補う。"
+    }
+  ],
+  "related": [
+    "tls",
+    "port-number",
+    "mitm",
+    "dkim",
+    "dmarc",
+    "spf",
+    "hsts"
+  ],
+  "sources": [
+    {
+      "title": "RFC 3207 SMTP Service Extension for Secure SMTP over Transport Layer Security",
+      "url": "https://www.rfc-editor.org/rfc/rfc3207.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 8314 Cleartext Considered Obsolete: Use of TLS for Email Submission and Access",
+      "url": "https://www.rfc-editor.org/rfc/rfc8314.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 8461 SMTP MTA Strict Transport Security (MTA-STS)",
+      "url": "https://www.rfc-editor.org/rfc/rfc8461.html",
+      "checked": "2026-12-06"
+    }
+  ]
+}

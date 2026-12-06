@@ -1,0 +1,198 @@
+{
+  "slug": "ipsec",
+  "term": "IPsec",
+  "reading": "アイピーセック",
+  "en": "IP Security",
+  "aliases": [
+    "ESP",
+    "IKE",
+    "IKEv2",
+    "トンネルモード",
+    "トランスポートモード",
+    "セキュリティアソシエーション"
+  ],
+  "category": "ネットワーク",
+  "summary": "IP の層でパケットを暗号化・認証する仕組み。鍵の取り決めを IKE，データの保護を ESP が受け持ち，拠点間 VPN などに使われる。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "SA（セキュリティアソシエーション）",
+          "desc": "「この相手との通信は，この暗号とこの鍵で守る」という取り決め。**片方向**ごとに1つ作る。"
+        },
+        {
+          "term": "SPI",
+          "desc": "受け取った側が，どの SA で処理すればよいかを見分けるための番号。ESP のヘッダに入る。"
+        },
+        {
+          "term": "IKE",
+          "desc": "相手を認証し，鍵を取り決めて SA を作るためのプロトコル。今の版は IKEv2。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "部品と役割"
+    },
+    {
+      "t": "table",
+      "head": [
+        "部品",
+        "役割"
+      ],
+      "rows": [
+        [
+          "IKE（IKEv2）",
+          "相手の認証と鍵の取り決めを行い，SA を作る。UDP 500 番を使い，NAT を越えるときは UDP 4500 番を使う"
+        ],
+        [
+          "ESP",
+          "データの暗号化，完全性と送信元の確認，リプレイ（再送）への対策"
+        ],
+        [
+          "AH",
+          "完全性と送信元の確認だけ（暗号化しない）。NAT を通りにくく，今は ESP（認証だけの使い方を含む）が勧められる"
+        ],
+        [
+          "SPD と SAD",
+          "どの通信を守る・捨てる・そのまま通すかの決まり（SPD）と，できあがった SA の値の表（SAD）"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "2つのモード"
+    },
+    {
+      "t": "table",
+      "head": [
+        "モード",
+        "守る範囲",
+        "主な使い方"
+      ],
+      "rows": [
+        [
+          "トランスポートモード",
+          "IP パケットの中身（IP ヘッダはそのまま）",
+          "端末と端末の間"
+        ],
+        [
+          "トンネルモード",
+          "元の IP パケット全体を，新しい IP ヘッダで包む",
+          "拠点間 VPN（VPN 装置が出入口になる）"
+        ]
+      ]
+    },
+    {
+      "t": "nest",
+      "items": [
+        "新しい IP ヘッダ（VPN 装置どうしのアドレス）",
+        "ESP ヘッダ（SPI・順序番号）",
+        "元の IP ヘッダ（端末どうしのアドレス）",
+        "データ"
+      ],
+      "caption": "トンネルモードの ESP。元の IP ヘッダから内側が暗号化される"
+    },
+    {
+      "t": "h",
+      "text": "IKEv2 の最初のやりとり"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "開始する側",
+        "応答する側"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "IKE_SA_INIT 要求（暗号の候補・DH の値・ナンス）"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "IKE_SA_INIT 応答（選んだ暗号・DH の値・ナンス）"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "text": "IKE_AUTH 要求（ID・認証の値・最初の Child SA の提案。暗号化済み）"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "IKE_AUTH 応答（ID・認証の値・Child SA の決定。暗号化済み）"
+        }
+      ],
+      "caption": "ふつう4つのメッセージで，IKE SA と，データを守る最初の Child SA ができる（RFC 7296）"
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "SA は片方向。行きと帰りで2つ要る。",
+        "AH は暗号化しない。中身を隠すには ESP を使う。",
+        "AH は IP ヘッダのアドレスも守る範囲に入れるので，アドレスを書き換える NAT と合わない。ESP も NAT を越えるときは UDP に包む（NAT トラバーサル。UDP 4500 番）。",
+        "IKEv1 や DES のような古い方式を今の推奨としない。ESP の暗号は AES-GCM などが勧められ，DES は実装してはならないとされている（RFC 8221）。",
+        "IPsec は IP の層で動くので，アプリケーションを作り直さずに守れる。TLS はアプリケーションごとに使う仕組みである。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "トンネルモードとトランスポートモードのどちらか，どこが暗号化されるか。",
+        "NAPT のある環境で IPsec の通信を通すための設定（ポート・NAT トラバーサル）。",
+        "ESP と AH が提供するもののちがい。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "IKE で鍵を取り決め，ESP で守る。SA は片方向。拠点間 VPN はトンネルモード。"
+    }
+  ],
+  "related": [
+    "vpn",
+    "nat-napt",
+    "diffie-hellman",
+    "aead",
+    "tls",
+    "replay-attack"
+  ],
+  "sources": [
+    {
+      "title": "RFC 4301 Security Architecture for the Internet Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc4301",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 7296 Internet Key Exchange Protocol Version 2 (IKEv2)",
+      "url": "https://www.rfc-editor.org/rfc/rfc7296",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 8221 Cryptographic Algorithm Implementation Requirements and Usage Guidance for ESP and AH",
+      "url": "https://www.rfc-editor.org/rfc/rfc8221",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 3948 UDP Encapsulation of IPsec ESP Packets",
+      "url": "https://www.rfc-editor.org/rfc/rfc3948",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST SP 800-77 Rev. 1 Guide to IPsec VPNs",
+      "url": "https://csrc.nist.gov/pubs/sp/800/77/r1/final",
+      "checked": "2026-12-06"
+    }
+  ]
+}

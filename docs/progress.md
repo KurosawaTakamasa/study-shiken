@@ -1309,3 +1309,12 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] URL：`?order=unanswered&shuffle=1` などでランダムを選んでおける。`shuffle` は "1" のときだけランダム、ほかの値・なしは順番どおり（`parseShuffle`・`parseShuffleQuery`・fe の `parseSingleQuery`）。値は今の出し方と同じく画面の状態だけに持つ（どのサイトも出し方を端末に覚えていないため）
 - [x] 確かめ：test（single-core 35・aif-core 76・cert-core 104・cert-ui 15・ui 96・fe 1000・aif 194・joho1 153・bio 124・clf 40・sc 40・api 405。新しいテストは、順番どおり・ランダム〈乱数を差し替え〉・おすすめ順でも間違えた／正解したの順は変わらない・ほかの出し方では効かない・URL と API の知らない値）・型（fe・aif・joho1・bio・sc・clf・saa・aib・api・cert-core）・lint（fe・aif・joho1・bio・clf・api）・`npx next build`（fe・aif・joho1・sc）。E2E（手元の開発サーバー）：joho1 の single.spec.ts に1件（選択が出る・出ない、?shuffle=1、ランダムで開始）。5件すべて通過
 - [ ] 本番への反映（開発者）。ログインが要るサイト（fe・aif・cert-ui）の画面は、手元の E2E では見ていない（単体テストと API のテストで確かめた）
+
+## 支援士（SC）の用語集と、解説から用語へのリンク（2026-12-06。開発者の依頼「解説で出てくる用語の詳細な解説ページを別で作成してリンクで見られるようにして下さい。用語集的な使い方ができるように。問題解説ではその用語にリンクを貼る」。docs/spec/15-sc.md 10章）
+
+- [x] データのまとめ：`apps/sc/scripts/build-glossary.ts`（`npm run content:build-glossary`）→ `content/glossary-build/glossary.json`・`links.json`。決まり `src/lib/glossary-check.ts`、まとめ方 `src/lib/glossary-build.ts`。読みはカタカナも可にした（外来語の読みがカタカナで書かれていたため）
+- [x] `/glossary`（分類ごとの一覧・ブラウザの中だけの絞り込み `src/components/glossary/GlossaryIndex.tsx`）と `/glossary/[slug]`（静的・DefinedTerm・BreadcrumbList・関係する用語・練習・出典）。proxy で知らない slug は 404。sitemap・フッター（cert-ui の `CertSite.footerLinks`）・記事の一覧から用語集へ
+- [x] 解説のリンク：cert-ui に `lib/glossary-link.ts`（純粋な関数）・`components/GlossaryLinks.tsx`（コンテキスト）。`ExplanationView`・`AnswerSections`・`ResultView`・`SingleView` は、設定があるときだけリンク。sc の回のページ・1問ずつ（新しいタブ）・見直し（同じタブ）を囲む。cert-ui の exports に `./glossary-link`・`./components/GlossaryLinks`・`./components/ExplanationView`
+- [x] 確かめ：test（sc 58〈新しく glossary.test.ts 10・cert-ui の glossary-link.test.ts 8〉・clf 48）・型（sc・clf・saa・aib）・lint（sc・cert-ui。前からの警告1件のみ）・`npx next build`（sc 243ページ・clf）。E2E（手元の開発サーバー）：`tests/e2e/glossary.spec.ts` 4件と guest・articles の 21件、すべて通過
+- [x] 解説の写しの確かめ：用語の説明と問題の解説が60字以上続けて同じでないか（単体テスト）。20字で比べると77語が当たったが、略語の元の名前・法令の引用・URL などで、最長50字だった
+- [ ] 本番への反映（開発者）。ログインが要る1問ずつ・見直しのページは、手元の E2E では見ていない（ゲストの結果の画面と同じ部品）

@@ -1,0 +1,171 @@
+{
+  "slug": "session-management",
+  "term": "セッション管理",
+  "reading": "セッションかんり",
+  "en": "Session management",
+  "aliases": [
+    "セッション ID"
+  ],
+  "category": "Web",
+  "summary": "ログインした利用者を，その後のリクエストでも見分け続ける仕組み。多くはセッション ID を Cookie で受け渡して実現する。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "セッション",
+          "desc": "ログインからログアウトまでの，ひと続きのやりとり。"
+        },
+        {
+          "term": "セッション ID",
+          "desc": "サーバが利用者ごとに発行する，推測できない番号。持っている人を「ログインした本人」とみなすので，鍵と同じくらい大切。"
+        },
+        {
+          "term": "セッションハイジャック",
+          "desc": "他人のセッション ID を盗んだり推測したりして，その人になりすますこと。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "しくみ"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "ブラウザ",
+        "サーバ"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "ID とパスワードを送る"
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "text": "本人と確かめ，新しいセッション ID を作って記録する"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "Set-Cookie でセッション ID を渡す"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "text": "以後のリクエストに Cookie でセッション ID を付ける"
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "text": "記録と照らして利用者を見分ける"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "text": "ログアウトする"
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "text": "サーバ側でセッションを無効にする"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "脅威と対策"
+    },
+    {
+      "t": "table",
+      "head": [
+        "脅威",
+        "対策"
+      ],
+      "rows": [
+        [
+          "セッション ID を推測される",
+          "暗号論的に安全な乱数で，十分に長く作る（自作せず，実績のある仕組みを使う）"
+        ],
+        [
+          "通信を盗聴される",
+          "HTTPS を使い，Cookie に Secure 属性を付ける"
+        ],
+        [
+          "URL に入れた ID が Referer やログから漏れる",
+          "セッション ID を URL に入れず，Cookie で受け渡す"
+        ],
+        [
+          "攻撃者が用意した ID を使わされる（セッション固定化）",
+          "ログインに成功したら新しいセッション ID を発行し，前の ID は無効にする"
+        ],
+        [
+          "XSS でスクリプトに読まれる",
+          "Cookie に HttpOnly 属性を付ける（被害を減らす補助）"
+        ],
+        [
+          "放置された画面を使われる",
+          "操作のない時間の上限と，ログインからの時間の上限を決め，サーバ側で切る"
+        ]
+      ],
+      "caption": "IPA「安全なウェブサイトの作り方」1.4 と OWASP の考え方による"
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "ログアウトでブラウザの Cookie を消すだけでは足りない。サーバ側でもセッションを無効にしないと，盗まれた ID が使えてしまう。",
+        "ログインの前から使っている ID をそのまま使い続けると，セッション固定化の攻撃を受ける。",
+        "権限が変わるとき（一般の利用者から管理者になるときなど）も ID を作り直す。",
+        "署名付きのトークン（JWT など）にログイン状態を持たせる方式は，サーバに記録がない分，期限前に取り消すのが難しい。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "セッション ID の作り方・渡し方・作り直すタイミングのどこに不備があるか。",
+        "ある攻撃（固定化・ハイジャック）に効く対策はどれか。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "セッション ID は推測できない乱数で作り，Cookie（Secure・HttpOnly）で渡し，ログイン成功時に作り直し，ログアウトでサーバ側でも無効にする。"
+    }
+  ],
+  "related": [
+    "cookie",
+    "session-fixation",
+    "csrf",
+    "xss",
+    "random-number-generator",
+    "jwt",
+    "tls"
+  ],
+  "sources": [
+    {
+      "title": "IPA 安全なウェブサイトの作り方 1.4 セッション管理の不備",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/session-management.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "OWASP Session Management Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 6265 HTTP State Management Mechanism",
+      "url": "https://www.rfc-editor.org/rfc/rfc6265",
+      "checked": "2026-12-06"
+    }
+  ]
+}

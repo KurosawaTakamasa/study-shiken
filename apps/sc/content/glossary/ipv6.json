@@ -1,0 +1,196 @@
+{
+  "slug": "ipv6",
+  "term": "IPv6",
+  "reading": "アイピーブイろく",
+  "en": "Internet Protocol Version 6",
+  "aliases": [
+    "NDP",
+    "近隣探索",
+    "IPv6 アドレス"
+  ],
+  "category": "ネットワーク",
+  "summary": "アドレスを 128 ビットに広げた IP の新しい版。ヘッダを簡単にし，ARP の代わりに ICMPv6 による近隣探索（NDP）を使う。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "16 進数の表記",
+          "desc": "IPv6 のアドレスは 16 ビットずつ8つに区切り，16 進数で書いて「:」でつなぐ。"
+        },
+        {
+          "term": "プレフィックス",
+          "desc": "アドレスの前半のネットワークを表す部分。2001:db8::/32 のように「/ビット数」で書く。"
+        },
+        {
+          "term": "ICMPv6",
+          "desc": "IPv6 用の ICMP。エラーの通知に加え，近隣探索にも使われる。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "書き方の省略"
+    },
+    {
+      "t": "table",
+      "head": [
+        "書き方",
+        "例"
+      ],
+      "rows": [
+        [
+          "省略しない",
+          "2001:0db8:0000:0000:0000:0000:0000:0001"
+        ],
+        [
+          "各区切りの先頭の 0 を省く",
+          "2001:db8:0:0:0:0:0:1"
+        ],
+        [
+          "0 の続きを「::」にまとめる（1つのアドレスで1回だけ）",
+          "2001:db8::1"
+        ]
+      ],
+      "caption": "2001:db8::/32 は説明や文書の例のための範囲"
+    },
+    {
+      "t": "h",
+      "text": "IPv4 との比べ合わせ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "IPv4",
+        "IPv6"
+      ],
+      "rows": [
+        [
+          "アドレスの長さ",
+          "32 ビット",
+          "128 ビット"
+        ],
+        [
+          "ヘッダのチェックサム",
+          "ある",
+          "ない"
+        ],
+        [
+          "パケットの分割（フラグメント）",
+          "途中のルータも行う",
+          "送信元だけが行う"
+        ],
+        [
+          "相手の MAC アドレスを調べる",
+          "ARP",
+          "近隣探索（NDP。ICMPv6）"
+        ],
+        [
+          "ブロードキャスト",
+          "ある",
+          "ない（マルチキャストで代わりをする）"
+        ],
+        [
+          "パケットの寿命",
+          "TTL",
+          "Hop Limit"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "主なアドレスと近隣探索"
+    },
+    {
+      "t": "table",
+      "head": [
+        "アドレス",
+        "意味"
+      ],
+      "rows": [
+        [
+          "::1",
+          "ループバック（自分自身）"
+        ],
+        [
+          "fe80::/10",
+          "リンクローカル（同じリンクの中だけで使う）"
+        ],
+        [
+          "ff00::/8",
+          "マルチキャスト"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "近隣探索（NDP）は5つのメッセージ（ルータ要請・**ルータ広告**・近隣要請・近隣広告・リダイレクト）で，MAC アドレスの解決，ルータやプレフィックスの発見などを行う。"
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "NDP にも ARP と同じく偽装の危険がある。偽のルータ広告を流されると，端末の通信が攻撃者のほうへ向かう。スイッチで決まったポート以外からのルータ広告を捨てる（RA ガード。RFC 6105）などの対策がある。",
+        "IPv4 の規則しか書いていないファイアウォールや監視では，IPv6 の通信が見落とされうる。使っていないつもりでも，既定で IPv6 が有効な OS は多い。",
+        "ICMPv6 をすべて止めると，近隣探索や Packet Too Big（経路の MTU を知らせる通知）が働かず，通信ができなくなる。",
+        "IPv6 は NAT を前提にしない。端末がグローバルなアドレスを持つので，外からの通信の制御はファイアウォールで行う。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "IPv4 との仕組みのちがい（アドレス解決，分割，ブロードキャストの有無）。",
+        "IPv6 を考えに入れていない機器・規則によって生じる抜け道。",
+        "ICMPv6 のどれを通す必要があるか。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "IPv6 は 128 ビット。ARP の代わりは ICMPv6 の近隣探索で，こちらも偽装の対策が要る。"
+    }
+  ],
+  "related": [
+    "ip-address-subnet",
+    "icmp",
+    "arp",
+    "firewall",
+    "nat-napt",
+    "dhcp"
+  ],
+  "sources": [
+    {
+      "title": "RFC 8200 Internet Protocol, Version 6 (IPv6) Specification",
+      "url": "https://www.rfc-editor.org/rfc/rfc8200",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 4291 IP Version 6 Addressing Architecture",
+      "url": "https://www.rfc-editor.org/rfc/rfc4291",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 4861 Neighbor Discovery for IP version 6 (IPv6)",
+      "url": "https://www.rfc-editor.org/rfc/rfc4861",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 4443 Internet Control Message Protocol (ICMPv6) for the Internet Protocol Version 6 (IPv6) Specification",
+      "url": "https://www.rfc-editor.org/rfc/rfc4443",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 6105 IPv6 Router Advertisement Guard",
+      "url": "https://www.rfc-editor.org/rfc/rfc6105",
+      "checked": "2026-12-06"
+    }
+  ]
+}

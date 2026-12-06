@@ -1,0 +1,169 @@
+{
+  "slug": "dnssec",
+  "term": "DNSSEC",
+  "reading": "でぃーえぬえすせっく",
+  "en": "DNS Security Extensions",
+  "aliases": [
+    "DS レコード",
+    "KSK",
+    "ZSK",
+    "NSEC",
+    "RRSIG",
+    "DNSKEY"
+  ],
+  "category": "DNS とメール",
+  "summary": "DNS の答えに電子署名を付け，受け取った側が「本当にそのゾーンの持ち主が出した，書き換えられていない答えか」を確かめられるようにする拡張。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "電子署名",
+          "desc": "秘密鍵で作り，公開鍵で確かめる印。出した人が本物か，途中で書き換えられていないかが分かる。"
+        },
+        {
+          "term": "信頼の連鎖",
+          "desc": "「親が子の鍵を保証する」をつないで，信頼できる起点から順に確かめること。"
+        },
+        {
+          "term": "トラストアンカー",
+          "desc": "検証の起点として前もって設定し，信頼しておく鍵。インターネットの名前を検証するリゾルバでは，ルートゾーンの鍵を設定するのが一般的。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "使うレコード"
+    },
+    {
+      "t": "table",
+      "head": [
+        "レコード",
+        "置き場所",
+        "役割"
+      ],
+      "rows": [
+        [
+          "DNSKEY",
+          "そのゾーン",
+          "ゾーンの公開鍵。ふつうは **KSK**（鍵に署名する鍵）と **ZSK**（ゾーンのデータに署名する鍵）に分ける"
+        ],
+        [
+          "RRSIG",
+          "そのゾーン",
+          "レコードの組（同じ名前・同じタイプ）ごとの署名"
+        ],
+        [
+          "DS",
+          "**親のゾーン**",
+          "子のゾーンの KSK のハッシュ値。親が子の鍵を保証する"
+        ],
+        [
+          "NSEC・NSEC3",
+          "そのゾーン",
+          "「その名前・そのタイプは存在しない」ことを署名付きで示す（不在の証明）"
+        ]
+      ]
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "ルートの鍵（トラストアンカー）",
+        "ルートが署名した jp の DS",
+        "jp の DNSKEY が署名した example.jp の DS",
+        "example.jp の DNSKEY",
+        "www.example.jp の A レコードの RRSIG"
+      ],
+      "caption": "フルリゾルバ（検証するリゾルバ）は，この連鎖を上から順に確かめる"
+    },
+    {
+      "t": "h",
+      "text": "できること・できないこと"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "DNSSEC で",
+        "補足"
+      ],
+      "rows": [
+        [
+          "答えの出どころの確認・改ざんの検知",
+          "できる",
+          "キャッシュポイズニングで入れられた偽の答えは，署名が合わず捨てられる"
+        ],
+        [
+          "通信の暗号化（秘密にすること）",
+          "できない",
+          "DNS over TLS・DNS over HTTPS の役目"
+        ],
+        [
+          "DoS 攻撃を防ぐこと",
+          "できない",
+          "署名で応答が大きくなり，反射型の攻撃に使われやすくなる面もある"
+        ],
+        [
+          "PC とフルリゾルバの間の守り",
+          "そのままでは守られない",
+          "PC 側で検証しないなら，フルリゾルバとの通信の経路を別の方法で守る"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**署名するのは権威 DNS サーバ側（ゾーンの持ち主）**，**確かめるのはフルリゾルバ側**。どちらか一方だけでは効果がない。",
+        "DS レコードは子のゾーンではなく**親のゾーン**に登録する。KSK を替えたら，親の DS も替える必要がある。",
+        "KSK と ZSK を分けるのは運用のため。ZSK の交換は親とのやりとり（DS の出し直し）なしに自分のゾーンの中で済むので，よく替えたい鍵を ZSK にし，KSK はより厳重に保管する。",
+        "NSEC はゾーンの名前を順にたどれてしまう（ゾーンの列挙）。NSEC3 は名前をハッシュにして，列挙をしにくくする。",
+        "署名には有効期限がある。期限内に署名し直さないと，正しいゾーンでも検証に失敗し，名前が引けなくなる。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "DNSSEC ＝ DNS の答えに署名し，DS で親から子へ信頼をつなぐしくみ。正しさは守るが，暗号化はしない。"
+    }
+  ],
+  "related": [
+    "dns",
+    "dns-records",
+    "dns-cache-poisoning",
+    "digital-signature",
+    "hash-function",
+    "doh-dot",
+    "key-management"
+  ],
+  "sources": [
+    {
+      "title": "RFC 4033 DNS Security Introduction and Requirements",
+      "url": "https://www.rfc-editor.org/rfc/rfc4033",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 4034 Resource Records for the DNS Security Extensions",
+      "url": "https://www.rfc-editor.org/rfc/rfc4034",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 5155 DNS Security (DNSSEC) Hashed Authenticated Denial of Existence",
+      "url": "https://www.rfc-editor.org/rfc/rfc5155",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 9364 DNS Security Extensions (DNSSEC)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9364",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 6781 DNSSEC Operational Practices, Version 2",
+      "url": "https://www.rfc-editor.org/rfc/rfc6781",
+      "checked": "2026-12-06"
+    }
+  ]
+}

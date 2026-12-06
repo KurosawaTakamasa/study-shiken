@@ -39,6 +39,12 @@ import { SETS } from "./lib/sets";
   答えのページ（/q/<ID>）で、出せない ID を 404 にし、配信の当日までは noindex を付けるのに使う（packages/cert-ui/src/lib/sns-proxy.ts）。
 */
 import { SNS } from "./lib/sns";
+/*
+  用語集の slug の一覧（2026-12-06）。用語のページ（/glossary/<slug>）も、回のページと同じく丸ごと前もって作るページ
+  （ensureStatic = "navigation"）なので、一覧にない slug は、ページを作らせる前に 404 の画面へ回す。
+  slug・term・aliases だけの小さなファイルを使う（用語の中身の入った大きなファイルを、Proxy のプログラムに入れないため）。
+*/
+import { GLOSSARY_SLUGS } from "./lib/glossary-links";
 
 /** 回の ID の集まり（Set ＝ 「中にあるか」をすばやく調べられる入れ物） */
 const SET_IDS = new Set(SETS.map((s) => s.id));
@@ -66,6 +72,14 @@ export function proxy(request: NextRequest): NextResponse {
   const sns = snsProxyResponse(request, SNS, NOT_FOUND_PATH);
   if (sns) return sns;
   /*
+    用語のページ（/glossary/<slug>）。"/glossary/aes" を "/" で分けると ["", "glossary", "aes"]。
+    一覧にある slug ならそのまま、ない slug なら 404 の画面（下の回のページと同じ考え方）
+  */
+  const [, top, id = ""] = request.nextUrl.pathname.split("/");
+  if (top === "glossary") {
+    return GLOSSARY_SLUGS.has(id) ? NextResponse.next() : NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url));
+  }
+  /*
     "/sets/sc-mock-01" を "/" で分けると ["", "sets", "sc-mock-01"]。3つ目が回の ID。
     回の ID は英数字とハイフンだけなので、%XX の形（URL の中の特別な字の書き方）を元に戻さずに、そのまま比べます
     （戻すと、壊れた %XX でエラーになるため）。
@@ -78,5 +92,6 @@ export function proxy(request: NextRequest): NextResponse {
 /** Proxy を動かす URL（/sets/<ID> と /q/<ID> だけ。値は、ビルドのときに読めるよう、決まった文字で書く） */
 export const config = {
   // /q/<ID> は答えのページ（S-2）。画像の /q/<ID>/x-image には合わない（:questionId は「/ を含まない1つの区切り」に合うため）
-  matcher: ["/sets/:setId", "/q/:questionId"],
+  // /glossary/:slug は用語のページ（2026-12-06）。一覧のページ /glossary には合わない（:slug の区切りがないため）
+  matcher: ["/sets/:setId", "/q/:questionId", "/glossary/:slug"],
 };

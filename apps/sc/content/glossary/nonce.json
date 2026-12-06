@@ -1,0 +1,191 @@
+{
+  "slug": "nonce",
+  "term": "ナンス",
+  "reading": "なんす",
+  "en": "Nonce (number used once)",
+  "aliases": [
+    "nonce",
+    "ノンス"
+  ],
+  "category": "暗号",
+  "summary": "一度だけ使う値（number used once）。同じ鍵のもとで同じ値をくり返さないことで，再送攻撃の防止や暗号の安全性を保つ。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "はじめに押さえる言葉",
+      "items": [
+        {
+          "term": "ナンス",
+          "desc": "number used once の略。くり返し使わないことだけが大切な値で，秘密にする必要はないことが多い。"
+        },
+        {
+          "term": "再送攻撃（リプレイ攻撃）",
+          "desc": "盗み見た正しい通信を，あとでそのまま送り直してなりすます攻撃。"
+        },
+        {
+          "term": "認証付き暗号（AEAD）",
+          "desc": "暗号化と改ざんの検知を同時に行う暗号。AES-GCM や ChaCha20-Poly1305 など。暗号化のたびにナンスを使う。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "使い方1：チャレンジレスポンス認証で再送を防ぐ"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "利用者",
+        "サーバ"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "ログインしたいと伝える"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "毎回ちがう**ナンス**（チャレンジ）を送る"
+        },
+        {
+          "from": 0,
+          "to": 0,
+          "text": "ナンスと秘密の情報から応答を計算する"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "text": "応答（レスポンス）を送る"
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "text": "同じ計算をして一致するかを確かめる"
+        }
+      ],
+      "caption": "ナンスが毎回変わるので，盗み見た応答を送り直しても通らない"
+    },
+    {
+      "t": "h",
+      "text": "使い方2：認証付き暗号のナンス"
+    },
+    {
+      "t": "p",
+      "text": "AES-GCM などの認証付き暗号は，暗号化のたびにナンスを入力する。ナンスは**同じ鍵のもとで決して重ならない**ようにしなければならない（RFC 5116）。AES-GCM では 96 ビット（12バイト）が推奨の長さである。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "同じ鍵で同じナンスを使うと",
+        "起きること"
+      ],
+      "rows": [
+        [
+          "機密性",
+          "2つの暗号文から，2つの平文の排他的論理和が分かってしまう"
+        ],
+        [
+          "完全性",
+          "AES-GCM では内部の認証用の鍵が求められ，改ざんした暗号文を「正しい」と通されてしまう"
+        ]
+      ],
+      "caption": "RFC 5116 5.1.1 による"
+    },
+    {
+      "t": "h",
+      "text": "似た値とのちがい"
+    },
+    {
+      "t": "table",
+      "head": [
+        "値",
+        "求められること",
+        "秘密にするか"
+      ],
+      "rows": [
+        [
+          "ナンス",
+          "同じ鍵（同じ場面）で重ならない。カウンタでもよい",
+          "しないことが多い"
+        ],
+        [
+          "初期化ベクトル（IV）",
+          "モードによる。CBC では予測できない乱数が必要",
+          "しない"
+        ],
+        [
+          "ソルト",
+          "利用者ごとにちがう。パスワードのハッシュ値をそろわなくする",
+          "しない"
+        ],
+        [
+          "鍵",
+          "推測できない",
+          "する"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "ナンスは「秘密の値」ではない。大切なのは**重ならないこと**である。",
+        "乱数で作るときは，十分に長くしないと偶然に重なる。数を数えるカウンタで作るときは，機器の再起動などで数え直しにならないようにする。",
+        "TLS 1.3 の ClientHello・ServerHello に入る 32 バイトの random も，毎回新しく作る値で，ハンドシェイクの再送を防ぐ役目をもつ。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ナンスの決まりは「同じ鍵で二度使わない」。重なると再送攻撃が通ったり，認証付き暗号の機密性と完全性が崩れたりする。"
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "チャレンジレスポンス認証で，ナンスが再送攻撃を防ぐ理由。",
+        "認証付き暗号でナンスを使い回したときの影響。",
+        "ナンス・初期化ベクトル・ソルトの役割のちがい。"
+      ]
+    }
+  ],
+  "related": [
+    "replay-attack",
+    "aead",
+    "initialization-vector",
+    "block-cipher-mode",
+    "salt-and-stretching",
+    "random-number-generator",
+    "otp",
+    "tls-1-3"
+  ],
+  "sources": [
+    {
+      "title": "RFC 5116 An Interface and Algorithms for Authenticated Encryption",
+      "url": "https://www.rfc-editor.org/rfc/rfc5116",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST SP 800-38D Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+      "url": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 8446 The Transport Layer Security (TLS) Protocol Version 1.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2022R2，令和8年3月30日更新）",
+      "url": "https://www.cryptrec.go.jp/list.html",
+      "checked": "2026-12-06"
+    }
+  ]
+}

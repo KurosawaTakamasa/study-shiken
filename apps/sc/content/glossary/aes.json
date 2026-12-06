@@ -1,0 +1,170 @@
+{
+  "slug": "aes",
+  "term": "AES",
+  "reading": "えーいーえす",
+  "en": "Advanced Encryption Standard",
+  "aliases": [
+    "Rijndael",
+    "ラインダール"
+  ],
+  "category": "暗号",
+  "summary": "米国の標準として公募で選ばれた共通鍵のブロック暗号。ブロック長は128ビット，鍵長は128・192・256ビットから選ぶ。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "はじめに押さえる言葉",
+      "items": [
+        {
+          "term": "共通鍵暗号",
+          "desc": "暗号化と復号に同じ鍵を使う暗号。速いので，データそのものの暗号化に使う。"
+        },
+        {
+          "term": "ブロック暗号",
+          "desc": "データを決まった長さ（AES なら 128 ビット＝16バイト）のかたまりに区切り，かたまりごとに暗号化する方式。"
+        },
+        {
+          "term": "ラウンド",
+          "desc": "同じ手順のかき混ぜを何度もくり返す，その1回分。くり返すほど，入力と出力の関係が読みにくくなる。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "鍵長とラウンド数"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "鍵長",
+        "ブロック長",
+        "ラウンド数"
+      ],
+      "rows": [
+        [
+          "AES-128",
+          "128 ビット",
+          "128 ビット",
+          "10"
+        ],
+        [
+          "AES-192",
+          "192 ビット",
+          "128 ビット",
+          "12"
+        ],
+        [
+          "AES-256",
+          "256 ビット",
+          "128 ビット",
+          "14"
+        ]
+      ],
+      "caption": "FIPS 197。鍵長が変わっても，ブロック長はいつも 128 ビット"
+    },
+    {
+      "t": "h",
+      "text": "1ラウンドの中身"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "SubBytes：1バイトずつ，表（S-box）で別の値に置き換える",
+        "ShiftRows：4×4 に並べたバイトの行を，ずらす",
+        "MixColumns：列ごとに，4バイトを混ぜ合わせる",
+        "AddRoundKey：鍵から作ったラウンド鍵と排他的論理和を取る"
+      ],
+      "caption": "最初のラウンドの前に AddRoundKey を1回行う。最後のラウンドだけは MixColumns を行わない"
+    },
+    {
+      "t": "h",
+      "text": "使うときに必要なもの"
+    },
+    {
+      "t": "p",
+      "text": "AES そのものは「16バイトを1つ暗号化する」部品にすぎない。長いデータを暗号化するには，**暗号利用モード**（GCM・CTR・CBC など）と組み合わせる。今は，暗号化と改ざんの検知を同時に行う**認証付き暗号**（AES-GCM など）がよく使われる。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "組み合わせ",
+        "特徴"
+      ],
+      "rows": [
+        [
+          "AES-GCM",
+          "認証付き暗号。TLS 1.3 でも使う。同じ鍵でナンスを2回使ってはいけない"
+        ],
+        [
+          "AES-CBC",
+          "暗号化だけ。改ざんの検知は別に MAC を付ける"
+        ],
+        [
+          "AES-ECB",
+          "同じ平文のブロックが同じ暗号文になり，模様が残る。データの暗号化には使わない"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "AES-256 の「256」は**鍵長**。ブロック長は 256 ビットにならず，いつも 128 ビット。",
+        "AES は共通鍵暗号で，公開鍵暗号ではない。鍵の受け渡しには，鍵交換（ECDHE など）や鍵カプセル化を別に使う。",
+        "「AES を使っているから安全」とは限らない。モードの選び方（ECB を使わない），ナンスの使い回し，鍵の管理で安全性が決まる。",
+        "量子計算機（グローバーのアルゴリズム）の影響は限られ，NIST は AES-128 も長く安全とみている。CRYPTREC の耐量子計算機暗号リストには AES-192・AES-256 が載っている。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "AES はブロック長 128 ビットの共通鍵暗号で，鍵長は 128・192・256 ビット。暗号利用モード（今は GCM など）と組み合わせて使う。"
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "ブロック長と鍵長の区別。",
+        "AES と組み合わせる暗号利用モードの選び方（ECB の問題点，GCM の利点）。",
+        "共通鍵暗号と公開鍵暗号の役割分担（ハイブリッド暗号）の中での AES の位置。"
+      ]
+    }
+  ],
+  "related": [
+    "symmetric-key-cryptography",
+    "block-cipher",
+    "block-cipher-mode",
+    "aead",
+    "nonce",
+    "triple-des",
+    "cryptrec",
+    "quantum-computer"
+  ],
+  "sources": [
+    {
+      "title": "NIST FIPS 197 Advanced Encryption Standard (AES)",
+      "url": "https://csrc.nist.gov/pubs/fips/197/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2022R2，令和8年3月30日更新）",
+      "url": "https://www.cryptrec.go.jp/list.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST Post-Quantum Cryptography FAQs",
+      "url": "https://csrc.nist.gov/Projects/post-quantum-cryptography/faqs",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST SP 800-38D Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+      "url": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
+      "checked": "2026-12-06"
+    }
+  ]
+}

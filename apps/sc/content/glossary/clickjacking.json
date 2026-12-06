@@ -1,0 +1,121 @@
+{
+  "slug": "clickjacking",
+  "term": "クリックジャッキング",
+  "reading": "くりっくじゃっきんぐ",
+  "en": "Clickjacking",
+  "aliases": [
+    "X-Frame-Options",
+    "frame-ancestors"
+  ],
+  "category": "Web",
+  "summary": "見えない枠（iframe）で正規のページを重ね，利用者に気づかれないままボタンを押させる攻撃。",
+  "body": [
+    {
+      "t": "p",
+      "text": "攻撃者のページの上に，正規のサイトのページを iframe で**透明にして重ねる**。利用者は攻撃者のページのボタン（「景品を受け取る」など）を押したつもりでも，実際には重なった正規のページのボタン（「設定を変える」「公開する」など）を押している。利用者がそのサイトにログインしたままなら，その権限で操作されてしまう。"
+    },
+    {
+      "t": "nest",
+      "items": [
+        "攻撃者のページ（見えている）",
+        "透明な iframe（正規のサイトのページ）",
+        "正規のページの「公開する」ボタン ＝ 見えているボタンと同じ位置"
+      ],
+      "caption": "見た目と，実際に押されるものがずれている"
+    },
+    {
+      "t": "h",
+      "text": "対策：枠に入れてよいかをサーバが宣言する"
+    },
+    {
+      "t": "table",
+      "head": [
+        "しくみ",
+        "書き方の例",
+        "特徴"
+      ],
+      "rows": [
+        [
+          "CSP の frame-ancestors",
+          "Content-Security-Policy: frame-ancestors 'none'（または 'self'・許すオリジン）",
+          "今の標準。許すオリジンを複数書ける。meta 要素では効かず，HTTP ヘッダで送る"
+        ],
+        [
+          "X-Frame-Options",
+          "X-Frame-Options: DENY または SAMEORIGIN",
+          "古くからある方法。許す相手を細かく書けない。ALLOW-FROM は今のブラウザで効かず，使わない"
+        ],
+        [
+          "重要な操作の前に，パスワードの入れ直しを求める",
+          "―",
+          "枠の中で押させても，操作が終わらない。画面の設計を変える対策"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "CSP の仕様では，frame-ancestors が効いているときは X-Frame-Options を無視することになっている。古いブラウザのために両方を送ることもある。"
+    },
+    {
+      "t": "terms",
+      "title": "取りちがえやすい点",
+      "items": [
+        {
+          "term": "守る側はどちらか",
+          "desc": "ヘッダを出すのは**重ねられる側**（正規のサイト）である。攻撃者のページ側では何もできない。"
+        },
+        {
+          "term": "CSRF とのちがい",
+          "desc": "CSRF は利用者に知られずに**リクエストを送らせる**攻撃。クリックジャッキングは利用者に**自分で押させる**ので，CSRF のトークンでは防げない。"
+        },
+        {
+          "term": "フレームを壊すスクリプト",
+          "desc": "JavaScript で「枠に入れられたら抜け出す」方法は，二重の枠や sandbox 属性で無効にされやすく，ヘッダの対策の代わりにはならない。"
+        },
+        {
+          "term": "SameSite 属性の Cookie",
+          "desc": "他のサイトの枠の中では Cookie が送られにくくなり，ログイン状態を使った攻撃は難しくなるが，枠に入れること自体は止めない。補助の対策である。"
+        }
+      ]
+    },
+    {
+      "t": "point",
+      "text": "試験では，「どのレスポンスヘッダで，だれが防ぐか」と，「CSRF の対策とどうちがうか」という観点で問われやすい。"
+    }
+  ],
+  "related": [
+    "csp",
+    "csrf",
+    "same-origin-policy",
+    "cookie",
+    "xss",
+    "session-management"
+  ],
+  "sources": [
+    {
+      "title": "IPA 安全なウェブサイトの作り方（改訂第7版）",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/about.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "IPA 安全なウェブサイトの作り方 1.9 クリックジャッキング",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/clickjacking.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "W3C Content Security Policy Level 3（6.4.2 frame-ancestors）",
+      "url": "https://www.w3.org/TR/CSP3/",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 7034 HTTP Header Field X-Frame-Options",
+      "url": "https://www.rfc-editor.org/rfc/rfc7034",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "OWASP Clickjacking Defense Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html",
+      "checked": "2026-12-06"
+    }
+  ]
+}

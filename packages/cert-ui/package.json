@@ -21,7 +21,10 @@
     "./sns": "./src/lib/sns.ts",
     "./sns-proxy": "./src/lib/sns-proxy.ts",
     "./sns-image": "./src/lib/sns-image.tsx",
-    "./pages/SnsQuestion": "./src/pages/SnsQuestion.tsx"
+    "./pages/SnsQuestion": "./src/pages/SnsQuestion.tsx",
+    "./components/GlossaryLinks": "./src/components/GlossaryLinks.tsx",
+    "./glossary-link": "./src/lib/glossary-link.ts",
+    "./components/ExplanationView": "./src/components/ExplanationView.tsx"
   },
   "peerDependencies": {
     "next": "*",

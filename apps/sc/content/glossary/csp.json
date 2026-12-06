@@ -1,0 +1,177 @@
+{
+  "slug": "csp",
+  "term": "CSP",
+  "reading": "シーエスピー",
+  "en": "Content Security Policy",
+  "aliases": [
+    "Content Security Policy",
+    "コンテンツセキュリティポリシー"
+  ],
+  "category": "Web",
+  "summary": "ページが読み込んで実行してよいスクリプトなどの出どころを，応答ヘッダでブラウザに指示する仕組み。XSS の被害を減らす。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "ディレクティブ",
+          "desc": "CSP の1つ1つの指示。script-src（スクリプト），img-src（画像）のように，種類ごとに許す出どころを書く。"
+        },
+        {
+          "term": "nonce",
+          "desc": "応答ごとに作る使い捨ての乱数。ヘッダと script 要素の両方に同じ値を書き，一致するものだけを実行させる。"
+        },
+        {
+          "term": "インラインスクリプト",
+          "desc": "HTML の中に直接書いたスクリプト（script 要素の中身や onclick 属性など）。XSS で差し込まれるのは多くがこれ。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "ヘッダの例"
+    },
+    {
+      "t": "code",
+      "lang": "http",
+      "text": "Content-Security-Policy: default-src 'self'; script-src 'nonce-r4nd0m'; object-src 'none'; frame-ancestors 'none'",
+      "caption": "nonce の値は応答ごとに作り直す（例の値は説明のためのもの）"
+    },
+    {
+      "t": "h",
+      "text": "主なディレクティブ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "ディレクティブ",
+        "決めること"
+      ],
+      "rows": [
+        [
+          "default-src",
+          "個別の指定がない種類の既定"
+        ],
+        [
+          "script-src",
+          "実行してよいスクリプトの出どころ"
+        ],
+        [
+          "connect-src",
+          "スクリプトから通信してよい先"
+        ],
+        [
+          "frame-ancestors",
+          "このページを枠（iframe など）に入れてよいページ。クリックジャッキングの対策"
+        ],
+        [
+          "report-to",
+          "違反があったときの報告先"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "スクリプトの許し方"
+    },
+    {
+      "t": "table",
+      "head": [
+        "書き方",
+        "意味",
+        "評価"
+      ],
+      "rows": [
+        [
+          "'self'",
+          "同じオリジンのファイル",
+          "基本"
+        ],
+        [
+          "'nonce-…'",
+          "nonce が一致する script 要素",
+          "インラインも安全に許せる"
+        ],
+        [
+          "'sha256-…'",
+          "中身のハッシュが一致するスクリプト",
+          "中身が変わらないものに向く"
+        ],
+        [
+          "'strict-dynamic'",
+          "許したスクリプトが読み込むスクリプトも許す",
+          "nonce・ハッシュと組み合わせる"
+        ],
+        [
+          "'unsafe-inline'",
+          "インラインスクリプトをすべて許す",
+          "XSS を防げなくなるので避ける"
+        ]
+      ]
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "サーバが応答ごとに nonce を作る",
+        "ヘッダと正しい script 要素に同じ nonce を書く",
+        "ブラウザは nonce が一致するスクリプトだけ実行する",
+        "差し込まれたスクリプトは nonce を知らないので動かない"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "CSP は被害を減らす多層防御で，出力のエスケープの代わりにはならない。",
+        "'unsafe-inline' を許すと，インラインに差し込まれたスクリプトも動くので，XSS への効き目がほとんどなくなる。",
+        "nonce を固定の値にすると，攻撃者に知られて意味がなくなる。",
+        "Content-Security-Policy-Report-Only ヘッダは，違反を報告するだけで止めない。入れる前の試しに使う。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "あるポリシーのもとで，どのスクリプトが実行されるか。",
+        "ポリシーの弱いところ（unsafe-inline・広すぎる出どころ）。",
+        "クリックジャッキングの対策としての frame-ancestors。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "CSP は「実行してよいスクリプト」をブラウザに伝える補助の守り。nonce やハッシュで許し，unsafe-inline は使わない。"
+    }
+  ],
+  "related": [
+    "xss",
+    "clickjacking",
+    "sri",
+    "escape",
+    "same-origin-policy",
+    "hsts"
+  ],
+  "sources": [
+    {
+      "title": "W3C Content Security Policy Level 3",
+      "url": "https://www.w3.org/TR/CSP3/",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "OWASP Cross Site Scripting Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "IPA 安全なウェブサイトの作り方 1.5 クロスサイト・スクリプティング",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/cross-site-scripting.html",
+      "checked": "2026-12-06"
+    }
+  ]
+}

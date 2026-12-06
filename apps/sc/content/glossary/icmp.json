@@ -1,0 +1,163 @@
+{
+  "slug": "icmp",
+  "term": "ICMP",
+  "reading": "アイシーエムピー",
+  "en": "Internet Control Message Protocol",
+  "aliases": [
+    "ping",
+    "traceroute",
+    "Time Exceeded"
+  ],
+  "category": "ネットワーク",
+  "summary": "IP の通信でおきたエラーや状態を知らせるための仕組み。届くかを確かめる ping や，経路を調べる traceroute もこれを使う。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "TTL",
+          "desc": "IP ヘッダに入っている「あと何台のルータを通れるか」の数。ルータを通るたびに 1 減り，0 になると捨てられる。"
+        },
+        {
+          "term": "ping",
+          "desc": "相手にエコー要求を送り，エコー応答が返るかで，届くかどうかを確かめるコマンド。"
+        },
+        {
+          "term": "traceroute",
+          "desc": "宛先までに通るルータを順に調べるコマンド。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "主なメッセージ（IPv4）"
+    },
+    {
+      "t": "table",
+      "head": [
+        "タイプ",
+        "名前",
+        "使われる場面"
+      ],
+      "rows": [
+        [
+          "8 と 0",
+          "エコー要求とエコー応答",
+          "ping"
+        ],
+        [
+          "3",
+          "宛先到達不能",
+          "宛先やポートに届かない。コード 4 は「分割が必要だが分割禁止の印がある」で，経路の MTU を知るのに使う"
+        ],
+        [
+          "11",
+          "時間超過",
+          "TTL が 0 になった。traceroute が利用する"
+        ],
+        [
+          "5",
+          "リダイレクト",
+          "ルータが，もっとよい経路を端末に教える"
+        ]
+      ],
+      "caption": "IPv6 の ICMPv6 では，エコー要求 128・応答 129，宛先到達不能 1，Packet Too Big 2，時間超過 3 と番号が変わる"
+    },
+    {
+      "t": "h",
+      "text": "traceroute のしくみ"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "送信元",
+        "ルータ 1",
+        "ルータ 2",
+        "宛先"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "TTL＝1 のパケット"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "時間超過（TTL が 0 になった）"
+        },
+        {
+          "from": 0,
+          "to": 2,
+          "text": "TTL＝2 のパケット（ルータ 1 を通る）"
+        },
+        {
+          "from": 2,
+          "to": 0,
+          "text": "時間超過"
+        },
+        {
+          "from": 0,
+          "to": 3,
+          "text": "TTL＝3 のパケット"
+        },
+        {
+          "from": 3,
+          "to": 0,
+          "text": "応答（エコー応答，または宛先到達不能）"
+        }
+      ],
+      "caption": "TTL を 1 ずつ増やし，時間超過を返したルータを順に記録する"
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "ICMP にはポート番号がない。TCP・UDP とは別の，IP と同じ層の仲間のプロトコルである。",
+        "ping が返らなくても，相手が止まっているとは限らない。途中や相手のファイアウォールで ICMP を止めていることがある。",
+        "ICMP をすべて止めると，経路の MTU を知らせる通知も届かず，大きなパケットだけが届かない障害になることがある。IPv6 では特に注意が要る。",
+        "攻撃にも使われる。ping による機器の洗い出し，ICMP の中にデータを隠して持ち出す通信，ブロードキャストあての ping を使う反射型の DoS など。",
+        "ICMP のエラーメッセージに対して，ICMP のエラーメッセージは返さない決まりになっている（やりとりが続かないようにするため）。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "ping・traceroute の結果から，どこで通信が止まっているかを読み取る。",
+        "ファイアウォールで ICMP のどれを通し，どれを止めるか。",
+        "ICMP を悪用した偵察や攻撃と，その対策。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ICMP は IP の通知役。traceroute は TTL と時間超過を使う。全部止めると必要な通知まで消える。"
+    }
+  ],
+  "related": [
+    "ipv6",
+    "routing",
+    "ddos",
+    "reflection-attack",
+    "firewall"
+  ],
+  "sources": [
+    {
+      "title": "RFC 792 Internet Control Message Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc792",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 4443 Internet Control Message Protocol (ICMPv6) for the Internet Protocol Version 6 (IPv6) Specification",
+      "url": "https://www.rfc-editor.org/rfc/rfc4443",
+      "checked": "2026-12-06"
+    }
+  ]
+}

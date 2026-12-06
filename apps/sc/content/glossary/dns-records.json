@@ -1,0 +1,137 @@
+{
+  "slug": "dns-records",
+  "term": "DNS のレコード",
+  "reading": "でぃーえぬえすのれこーど",
+  "en": "DNS Resource Records",
+  "aliases": [
+    "A レコード",
+    "AAAA レコード",
+    "MX レコード",
+    "TXT レコード",
+    "CNAME レコード",
+    "NS レコード",
+    "SOA レコード"
+  ],
+  "category": "DNS とメール",
+  "summary": "DNS のゾーンに登録する1件1件の情報。名前・種類（タイプ）・TTL・値の組で，種類ごとに意味が決まっている。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "リソースレコード",
+          "desc": "「名前，TTL，クラス，タイプ，値」の組。例：www.example.jp. 3600 IN A 192.0.2.10。"
+        },
+        {
+          "term": "ゾーンファイル",
+          "desc": "権威 DNS サーバが持つ，ゾーンのレコードの一覧。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "よく出るレコードの種類"
+    },
+    {
+      "t": "table",
+      "head": [
+        "タイプ",
+        "意味",
+        "値の例"
+      ],
+      "rows": [
+        [
+          "A",
+          "名前に対応する IPv4 アドレス",
+          "192.0.2.10"
+        ],
+        [
+          "AAAA",
+          "名前に対応する IPv6 アドレス",
+          "2001:db8::10"
+        ],
+        [
+          "CNAME",
+          "別名。この名前の本当の名前（正規名）を示す",
+          "shop → www.example.jp."
+        ],
+        [
+          "MX",
+          "そのドメイン宛てのメールを受け取るサーバと優先度（小さいほど優先）",
+          "10 mail.example.jp."
+        ],
+        [
+          "NS",
+          "そのゾーンの権威 DNS サーバ（委任先）",
+          "ns1.example.jp."
+        ],
+        [
+          "SOA",
+          "ゾーンの管理の情報（主サーバ・管理者・シリアル番号・更新の間隔など）",
+          "シリアル 2026120601 など"
+        ],
+        [
+          "TXT",
+          "自由な文字列。SPF・DMARC・ドメインの所有の確認などに使う",
+          "\"v=spf1 ip4:192.0.2.0/24 -all\""
+        ],
+        [
+          "PTR",
+          "IP アドレスから名前を引く（逆引き）",
+          "10.2.0.192.in-addr.arpa. → www.example.jp."
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "lang": "text",
+      "text": "example.jp.      3600 IN SOA   ns1.example.jp. admin.example.jp. 2026120601 3600 900 604800 300\nexample.jp.      3600 IN NS    ns1.example.jp.\nexample.jp.      3600 IN MX    10 mail.example.jp.\nexample.jp.      3600 IN TXT   \"v=spf1 ip4:192.0.2.0/24 -all\"\nwww.example.jp.  3600 IN A     192.0.2.10\nshop.example.jp. 3600 IN CNAME www.example.jp.",
+      "caption": "ゾーンファイルの例（アドレスは説明用の値）"
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "CNAME を置いた名前には，**ほかのレコードを置けない**（DNSSEC の署名などを除く）。このため，ゾーンの頂点（example.jp そのもの）には，SOA や NS があるので CNAME を置けない。",
+        "MX と NS の値には，CNAME の別名ではなく，**A・AAAA レコードを持つ名前**を書く。",
+        "SPF・DMARC は専用のタイプではなく **TXT レコード**で公開する。DKIM の公開鍵も TXT で公開する。",
+        "MX の数字は**小さいほど優先**される。",
+        "使わなくなった CNAME（外部のサービスを指したまま）を残すと，その先を第三者に取られ，自分のドメインの名前で偽のページを出されるおそれがある（サブドメインの乗っ取り）。不要なレコードは消す。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "A・AAAA はアドレス，CNAME は別名，MX はメールの受け口，NS は委任先，SOA はゾーンの管理情報，TXT は SPF などの文字列。"
+    }
+  ],
+  "related": [
+    "dns",
+    "spf",
+    "dkim",
+    "dmarc",
+    "dnssec",
+    "zone-transfer",
+    "ipv6"
+  ],
+  "sources": [
+    {
+      "title": "RFC 1035 Domain Names - Implementation and Specification",
+      "url": "https://www.rfc-editor.org/rfc/rfc1035",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 2181 Clarifications to the DNS Specification",
+      "url": "https://www.rfc-editor.org/rfc/rfc2181",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 3596 DNS Extensions to Support IP Version 6",
+      "url": "https://www.rfc-editor.org/rfc/rfc3596",
+      "checked": "2026-12-06"
+    }
+  ]
+}

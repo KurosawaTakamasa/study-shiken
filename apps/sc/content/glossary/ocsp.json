@@ -1,0 +1,162 @@
+{
+  "slug": "ocsp",
+  "term": "OCSP",
+  "reading": "オーシーエスピー",
+  "en": "Online Certificate Status Protocol",
+  "aliases": [
+    "OCSP ステープリング",
+    "OCSP レスポンダ"
+  ],
+  "category": "PKI と証明書",
+  "summary": "証明書が失効していないかを，OCSP レスポンダに1枚ずつ問い合わせ，署名の付いた応答で確かめるためのプロトコル。",
+  "body": [
+    {
+      "t": "p",
+      "text": "CRL は一覧をまるごと取ってくる必要がある。OCSP は，確かめたい証明書だけについて「いま有効か」を問い合わせる。答える側を **OCSP レスポンダ**という。"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "ブラウザ",
+        "サーバ",
+        "レスポンダ"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "TLS で接続する"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "サーバ証明書を送る"
+        },
+        {
+          "from": 0,
+          "to": 2,
+          "text": "その証明書（発行者とシリアル番号）の状態を問い合わせる"
+        },
+        {
+          "from": 2,
+          "to": 0,
+          "text": "状態を署名付きで返す"
+        }
+      ],
+      "caption": "ふつうの OCSP。レスポンダは OCSP レスポンダのこと。ブラウザが自分で問い合わせ先に接続する"
+    },
+    {
+      "t": "table",
+      "head": [
+        "応答の状態",
+        "意味"
+      ],
+      "rows": [
+        [
+          "good",
+          "問い合わせたシリアル番号の証明書は失効していない"
+        ],
+        [
+          "revoked",
+          "失効している（一時的な停止を含む）"
+        ],
+        [
+          "unknown",
+          "レスポンダがその証明書を知らない（担当外など）"
+        ]
+      ],
+      "caption": "RFC 6960 2.2"
+    },
+    {
+      "t": "h",
+      "text": "OCSP ステープリング"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "ブラウザ",
+        "サーバ",
+        "レスポンダ"
+      ],
+      "steps": [
+        {
+          "from": 1,
+          "to": 2,
+          "text": "前もって自分の証明書の状態を問い合わせる"
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "text": "署名付きの応答（有効期限つき）を返す"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "text": "接続し，証明書の状態も求める"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "証明書と一緒に，受け取っておいた OCSP 応答を渡す"
+        }
+      ],
+      "caption": "TLS の拡張（RFC 6066 8章の status_request）。ブラウザは問い合わせ先に接続しなくてすむ"
+    },
+    {
+      "t": "terms",
+      "title": "取りちがえやすい点",
+      "items": [
+        {
+          "term": "応答はレスポンダの署名で守られる",
+          "desc": "ステープリングでサーバが応答を渡しても，応答にはレスポンダの署名があるので，サーバが中身を書き換えることはできない。応答の有効期限も確かめる。"
+        },
+        {
+          "term": "古い応答の使い回し",
+          "desc": "以前の「good」の応答を使い回すリプレイ攻撃に対しては，ナンスや応答の作成時刻で新しさを確かめる（RFC 6960 4.4.1）。"
+        },
+        {
+          "term": "応答が来ないとき",
+          "desc": "問い合わせに失敗したら接続を続ける設定だと，攻撃者が応答を妨げるだけで失効を見逃させられる。"
+        },
+        {
+          "term": "見たサイトが伝わる",
+          "desc": "ブラウザが直接問い合わせると，レスポンダに「どの証明書（サイト）を確かめたか」が伝わる。ステープリングはこれも避けられる。"
+        },
+        {
+          "term": "最近の動き",
+          "desc": "公開の TLS サーバ証明書では，業界の基準（CA/Browser Forum）で OCSP の提供が任意になり，CRL が必須になった。有効期間のごく短い証明書を使う動きもある。"
+        }
+      ]
+    },
+    {
+      "t": "point",
+      "text": "試験では「CRL とのちがい」「ステープリングで何が良くなるか」「応答の正しさと新しさをどう確かめるか」という観点で問われやすい。"
+    }
+  ],
+  "related": [
+    "crl",
+    "digital-certificate",
+    "certificate-authority",
+    "tls",
+    "replay-attack",
+    "nonce",
+    "pki"
+  ],
+  "sources": [
+    {
+      "title": "RFC 6960 X.509 Internet Public Key Infrastructure Online Certificate Status Protocol - OCSP",
+      "url": "https://www.rfc-editor.org/rfc/rfc6960",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 6066 Transport Layer Security (TLS) Extensions: Extension Definitions（8. Certificate Status Request）",
+      "url": "https://www.rfc-editor.org/rfc/rfc6066",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "CA/Browser Forum Ballot SC063v4: Make OCSP Optional, Require CRLs, and Incentivize Automation",
+      "url": "https://cabforum.org/2023/07/14/ballot-sc063v4-make-ocsp-optional-require-crls-and-incentivize-automation/",
+      "checked": "2026-12-06"
+    }
+  ]
+}

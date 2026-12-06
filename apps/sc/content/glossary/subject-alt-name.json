@@ -1,0 +1,133 @@
+{
+  "slug": "subject-alt-name",
+  "term": "サブジェクト代替名",
+  "reading": "さぶじぇくとだいたいめい",
+  "en": "Subject Alternative Name",
+  "aliases": [
+    "SAN",
+    "subjectAltName",
+    "dNSName"
+  ],
+  "category": "PKI と証明書",
+  "summary": "証明書の拡張の1つで，その証明書を使えるドメイン名や IP アドレスを並べる欄。接続先の名前がここにあるかで，正しい相手かを確かめる。",
+  "body": [
+    {
+      "t": "p",
+      "text": "TLS で接続するとき，クライアントは「受け取った証明書が，今つなごうとしている名前のものか」を確かめる。その名前を照合する欄が**サブジェクト代替名（SAN）** である。1枚の証明書に複数の名前を入れられる。"
+    },
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "コモンネーム（CN）",
+          "desc": "証明書の主体者名の中の項目。昔はここにサーバ名を入れて照合していた。"
+        },
+        {
+          "term": "dNSName",
+          "desc": "SAN の中で，ドメイン名を入れる種類。IP アドレスは iPAddress に入れる。"
+        },
+        {
+          "term": "ワイルドカード",
+          "desc": "*.example.jp のように，左端のラベルを * にして，その位置の名前1つ分に合わせる書き方。"
+        }
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "欄",
+        "中身の例",
+        "今の扱い"
+      ],
+      "rows": [
+        [
+          "SAN の dNSName",
+          "www.example.jp，example.jp（複数入れられる）",
+          "接続先のドメイン名と照合するのはここ"
+        ],
+        [
+          "SAN の iPAddress",
+          "192.0.2.10",
+          "IP アドレスで接続するときに照合する"
+        ],
+        [
+          "主体者名の CN",
+          "www.example.jp（1つだけ）",
+          "サービスの名前の照合には使わない（RFC 9525）"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "ワイルドカードが合う範囲"
+    },
+    {
+      "t": "table",
+      "head": [
+        "証明書の名前",
+        "接続先",
+        "合うか"
+      ],
+      "rows": [
+        [
+          "*.example.jp",
+          "www.example.jp",
+          "合う"
+        ],
+        [
+          "*.example.jp",
+          "example.jp",
+          "合わない（ラベルが1つ足りない）"
+        ],
+        [
+          "*.example.jp",
+          "a.b.example.jp",
+          "合わない（* が合うのはラベル1つだけ）"
+        ],
+        [
+          "www.*.example.jp",
+          "www.a.example.jp",
+          "使えない（* は左端のラベルまるごとに限る）"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "よくある取りちがえ"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "「CN に名前があれば足りる」は昔の話。今のクライアントは SAN を見るので，SAN に名前がないと「名前が合わない」と判断される。",
+        "SAN に並べた名前は公開される（Certificate Transparency のログにも載る）。社内だけで使う名前を入れると，内部の名前が外に知られる。",
+        "名前が合うことが示すのは「接続先の名前に対して発行された証明書である」ことだけ。そのサイトが安全かどうかは別の話である。",
+        "1枚に多くの名前を入れると管理は楽だが，その秘密鍵が1台で漏れると，すべての名前のなりすましに使われる。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "接続先の名前は SAN（dNSName・iPAddress）と照合する。CN は照合に使わず，ワイルドカードは左端のラベル1つだけに合う。"
+    }
+  ],
+  "related": [
+    "digital-certificate",
+    "certificate-chain",
+    "tls",
+    "dns",
+    "certificate-transparency",
+    "acme"
+  ],
+  "sources": [
+    {
+      "title": "RFC 5280 Internet X.509 Public Key Infrastructure Certificate and CRL Profile",
+      "url": "https://www.rfc-editor.org/rfc/rfc5280.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 9525 Service Identity in TLS",
+      "url": "https://www.rfc-editor.org/rfc/rfc9525.html",
+      "checked": "2026-12-06"
+    }
+  ]
+}

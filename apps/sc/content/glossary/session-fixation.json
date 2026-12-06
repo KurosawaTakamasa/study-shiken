@@ -1,0 +1,140 @@
+{
+  "slug": "session-fixation",
+  "term": "セッション固定化攻撃",
+  "reading": "せっしょんこていかこうげき",
+  "en": "Session fixation",
+  "aliases": [
+    "セッション固定化",
+    "セッションフィクセーション"
+  ],
+  "category": "Web",
+  "summary": "攻撃者が用意したセッション ID を利用者に使わせ，ログインした後のセッションを攻撃者も同じ ID で使う攻撃。",
+  "body": [
+    {
+      "t": "p",
+      "text": "ウェブアプリは，ログインした人を**セッション ID**（Cookie などで行き来する，その人を表す番号）で見分ける。ログインの前後で同じセッション ID を使い続けると，攻撃者が**前もって知っている ID** を利用者に使わせるだけで，利用者のログイン後の状態に入り込める。セッション ID を盗むのではなく，**先に決めておく**のがこの攻撃の特徴である（CWE-384）。"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "攻撃者",
+        "利用者",
+        "サーバ"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 2,
+          "text": "アクセスしてセッション ID「X」を受け取る"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "text": "ID「X」を使わせるよう仕向ける（URL に付けるなど）"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "text": "ID「X」のままログインする"
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "text": "ID を変えずに「X ＝ 利用者」と記録する"
+        },
+        {
+          "from": 0,
+          "to": 2,
+          "text": "ID「X」でアクセスし，利用者になりすます"
+        }
+      ],
+      "caption": "ログインの時に ID を新しくしないことが原因"
+    },
+    {
+      "t": "h",
+      "text": "対策"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**ログインに成功したら，新しいセッション ID を発行し，古い ID は無効にする**。これが根本的な対策である。",
+        "セッション ID を URL に入れず，Cookie で受け渡す（URL に付けた ID は，ほかの人に使わせやすい）。",
+        "ログインの前のセッションの情報を引き継ぐ必要があるときも，古いセッションは捨て，必要な値だけを新しいセッションに移す。",
+        "パスワードの変更など，権限が変わる時にも ID を新しくする。"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "攻撃",
+        "攻撃者がすること"
+      ],
+      "rows": [
+        [
+          "セッション固定化",
+          "自分の知っている ID を，ログイン**前**に相手に使わせる"
+        ],
+        [
+          "セッションハイジャック（ID の盗聴・盗用）",
+          "ログイン**後**の相手の ID を盗む（盗聴・XSS など）"
+        ],
+        [
+          "CSRF",
+          "ID は知らないまま，相手のブラウザにリクエストを送らせる"
+        ]
+      ]
+    },
+    {
+      "t": "terms",
+      "title": "取りちがえやすい点",
+      "items": [
+        {
+          "term": "ID を推測しにくくするだけでは防げない",
+          "desc": "攻撃者は推測するのではなく，自分で手に入れた正しい ID を使わせる。ID の乱数の強さとは別の問題である。"
+        },
+        {
+          "term": "HttpOnly 属性",
+          "desc": "HttpOnly は JavaScript から Cookie を読ませないための属性で，XSS による盗み出しへの対策。固定化そのものは，ログイン時の ID の作り直しで防ぐ。"
+        },
+        {
+          "term": "サブドメインからの Cookie",
+          "desc": "同じドメインのほかのサブドメインが Cookie を設定できる作りだと，URL でなくても ID を送り込まれることがある。"
+        }
+      ]
+    },
+    {
+      "t": "point",
+      "text": "試験では，ログインの処理の流れを読んで「どの時点でセッション ID を作り直すべきか」を答えさせる形で問われやすい。"
+    }
+  ],
+  "related": [
+    "session-management",
+    "cookie",
+    "xss",
+    "csrf",
+    "authentication-authorization",
+    "same-origin-policy"
+  ],
+  "sources": [
+    {
+      "title": "IPA 安全なウェブサイトの作り方（改訂第7版）",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/about.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "IPA 安全なウェブサイトの作り方 1.4 セッション管理の不備",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/session-management.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "MITRE CWE-384 Session Fixation",
+      "url": "https://cwe.mitre.org/data/definitions/384.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "OWASP Session Management Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+      "checked": "2026-12-06"
+    }
+  ]
+}

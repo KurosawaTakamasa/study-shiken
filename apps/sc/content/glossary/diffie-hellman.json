@@ -1,0 +1,185 @@
+{
+  "slug": "diffie-hellman",
+  "term": "Diffie-Hellman 鍵交換",
+  "reading": "でぃふぃーへるまんかぎこうかん",
+  "en": "Diffie-Hellman key exchange",
+  "aliases": [
+    "DH 鍵交換",
+    "ECDH",
+    "DHE",
+    "ECDHE",
+    "(EC)DHE",
+    "鍵交換",
+    "鍵共有"
+  ],
+  "category": "暗号",
+  "summary": "盗み聞きされる通信路で値をやりとりするだけで，2人が同じ秘密の値を共有できる方法。秘密そのものは通信路に流れない。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "はじめに押さえる言葉",
+      "items": [
+        {
+          "term": "鍵共有（鍵交換）",
+          "desc": "通信する2人が，共通鍵暗号に使う鍵を安全に持ち合うこと。"
+        },
+        {
+          "term": "離散対数問題",
+          "desc": "g・p・(g^a mod p) が分かっても，a を求めるのがとても難しいという問題。DH の安全性の土台である。"
+        },
+        {
+          "term": "エフェメラル（一時的）",
+          "desc": "通信のたびに新しい秘密の値を作り，使い終わったら捨てること。DHE・ECDHE の「E」。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "しくみ（小さな数での例）"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "A さん",
+        "B さん"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "公開の値 p＝23，g＝5 を決める（だれに知られてもよい）"
+        },
+        {
+          "from": 0,
+          "to": 0,
+          "text": "秘密の a＝6 を選び，5^6 mod 23＝**8** を計算"
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "text": "秘密の b＝15 を選び，5^15 mod 23＝**19** を計算"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "text": "8 を送る"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "19 を送る"
+        },
+        {
+          "from": 0,
+          "to": 0,
+          "text": "19^6 mod 23＝**2**"
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "text": "8^15 mod 23＝**2**"
+        }
+      ],
+      "caption": "2人とも同じ値 2 にたどり着く。通信路に流れた 23・5・8・19 からは，a・b を求めにくい（実際は数百けた以上の数を使う）"
+    },
+    {
+      "t": "h",
+      "text": "種類"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "土台にする問題",
+        "特徴"
+      ],
+      "rows": [
+        [
+          "DH（有限体）",
+          "整数の離散対数問題",
+          "安全のために大きな p が要る"
+        ],
+        [
+          "ECDH（楕円曲線）",
+          "楕円曲線上の離散対数問題",
+          "短い鍵で同じ強さ。X25519 など（RFC 7748）"
+        ],
+        [
+          "DHE・ECDHE",
+          "上と同じ",
+          "通信ごとに使い捨ての値を使う。**前方秘匿性**が得られる"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "TLS 1.3 では，固定の鍵を使う静的な RSA・DH の鍵交換がなくなり，残った公開鍵による鍵交換は，どれも前方秘匿性を備える（RFC 8446 1.2）。あとでサーバの秘密鍵が漏れても，過去の通信は読まれない。"
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "DH は**鍵を共有する**方法で，データを暗号化する方式ではない。共有した値から鍵を導き，AES などで暗号化する。",
+        "DH だけでは，相手が本物かを確かめられない。**中間者**が両方と別々に鍵交換すると，すべて読まれる。署名や証明書で相手を認証して防ぐ。",
+        "「公開鍵暗号で鍵を暗号化して送る」方法（鍵輸送）とはちがう。DH では秘密の値そのものは送らない。",
+        "DH・ECDH は量子計算機（ショアのアルゴリズム）に弱い。NIST IR 8547 では 2030年より後は非推奨，2035年より後は使用不可の予定で，ML-KEM との組み合わせ（ハイブリッド）や置き換えが進められている。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "DH は「秘密を送らずに秘密を共有する」方法。相手の認証は別に必要で，使い捨ての値（DHE・ECDHE）にすると前方秘匿性が得られる。"
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "通信路に流れる値と，流れない値の区別。",
+        "認証のない DH が中間者攻撃に弱い理由と，その対策。",
+        "エフェメラルな鍵交換と前方秘匿性の関係。"
+      ]
+    }
+  ],
+  "related": [
+    "public-key-cryptography",
+    "forward-secrecy",
+    "ecc",
+    "tls-1-3",
+    "mitm",
+    "ml-kem",
+    "kdf",
+    "quantum-computer"
+  ],
+  "sources": [
+    {
+      "title": "NIST SP 800-56A Rev. 3 Pair-Wise Key-Establishment Schemes Using Discrete Logarithm Cryptography",
+      "url": "https://csrc.nist.gov/pubs/sp/800/56/a/r3/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 8446 The Transport Layer Security (TLS) Protocol Version 1.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 7748 Elliptic Curves for Security",
+      "url": "https://www.rfc-editor.org/rfc/rfc7748",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST IR 8547 Transition to Post-Quantum Cryptography Standards（2026年10月）",
+      "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2022R2，令和8年3月30日更新）",
+      "url": "https://www.cryptrec.go.jp/list.html",
+      "checked": "2026-12-06"
+    }
+  ]
+}

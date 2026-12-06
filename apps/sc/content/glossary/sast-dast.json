@@ -1,0 +1,145 @@
+{
+  "slug": "sast-dast",
+  "term": "SAST と DAST",
+  "reading": "さすと と だすと",
+  "en": "Static / Dynamic Application Security Testing",
+  "aliases": [
+    "SAST",
+    "DAST",
+    "IAST"
+  ],
+  "category": "開発と脆弱性管理",
+  "summary": "SAST はソースコードを動かさずに調べ，DAST は動いているアプリケーションに外から試しのリクエストを送って脆弱性を探す検査。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "静的（Static）",
+          "desc": "プログラムを動かさずに，ソースコードなどを読んで調べること。"
+        },
+        {
+          "term": "動的（Dynamic）",
+          "desc": "プログラムを実際に動かして，そのふるまいを見て調べること。"
+        },
+        {
+          "term": "SCA",
+          "desc": "Software Composition Analysis。使っている外部の部品（ライブラリ）に既知の脆弱性がないかを調べること。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "検査の位置"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "コードを書く",
+        "SAST・SCA（ビルドの前後）",
+        "テスト環境で動かす",
+        "DAST・IAST",
+        "本番へ出す"
+      ],
+      "caption": "SAST は早い段階から，DAST は動く形になってから使える"
+    },
+    {
+      "t": "h",
+      "text": "比べ合わせ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "検査",
+        "調べるもの",
+        "得意なこと",
+        "苦手なこと"
+      ],
+      "rows": [
+        [
+          "SAST",
+          "ソースコード・バイナリ（動かさない）",
+          "早い段階で使える。問題の行まで示せる",
+          "実行時の設定や環境による問題は見えにくい。誤検知が出やすい"
+        ],
+        [
+          "DAST",
+          "動いているアプリケーション（外から）",
+          "実際に攻撃が通るかを確かめられる。言語によらない",
+          "動く形になるまで使えない。原因の行は示せない。画面のたどり残しは調べられない"
+        ],
+        [
+          "IAST",
+          "動いているアプリケーション（中に計測を仕込む）",
+          "外からの試しと中の動きを結び付けて示せる",
+          "対応する言語・実行環境が限られる"
+        ],
+        [
+          "SCA",
+          "使っている外部の部品の一覧と版",
+          "既知の脆弱性がある部品を見つけられる",
+          "自分で書いたコードの誤りは見つけない"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "SAST と DAST はどちらかを選ぶものではなく，見えるものがちがうので組み合わせて使う。",
+        "ツールで見つからないことは「脆弱性がない」ことを意味しない。認可の誤りのような仕様に関わる問題は，ツールだけでは見つけにくい。",
+        "DAST を本番環境に向けると，データを書き換えたりサービスを止めたりするおそれがある。検査用の環境で行うか，範囲を決めて許可を取る。",
+        "ツールの結果には誤検知が混じる。結果を人が確かめ，直す優先順位を付ける。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "開発のどの段階でどの検査が使えるか。",
+        "静的・動的の検査のそれぞれで見つけやすい脆弱性と見つけにくい脆弱性。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "SAST は「動かさずに中を読む」，DAST は「動かして外から試す」。弱いところを補い合うように組み合わせる。"
+    }
+  ],
+  "related": [
+    "devsecops",
+    "fuzzing",
+    "penetration-test",
+    "sbom",
+    "vulnerability",
+    "false-positive-negative"
+  ],
+  "sources": [
+    {
+      "title": "OWASP Source Code Analysis Tools",
+      "url": "https://owasp.org/www-community/Source_Code_Analysis_Tools",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "OWASP Vulnerability Scanning Tools",
+      "url": "https://owasp.org/www-community/Vulnerability_Scanning_Tools",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "OWASP DevSecOps Guideline",
+      "url": "https://owasp.org/www-project-devsecops-guideline/",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "OWASP Web Security Testing Guide",
+      "url": "https://owasp.org/www-project-web-security-testing-guide/",
+      "checked": "2026-12-06"
+    }
+  ]
+}

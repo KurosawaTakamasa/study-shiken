@@ -1,0 +1,110 @@
+{
+  "slug": "idor",
+  "term": "IDOR",
+  "reading": "あいどあ",
+  "en": "Insecure Direct Object Reference",
+  "aliases": [
+    "安全でない直接オブジェクト参照"
+  ],
+  "category": "Web",
+  "summary": "URL や送信する値の中の番号を書き換えるだけで，他人のデータを見たり変えたりできてしまう，アクセス制御の不備。",
+  "body": [
+    {
+      "t": "p",
+      "text": "たとえば「/orders/1001」で自分の注文が見えるとき，番号を「1002」に変えると他人の注文が見える。サーバが「この人は，この注文を見てよいか」を**データごとに確かめていない**ことが原因である。OWASP Top 10（2021・2025）でいちばん上に置かれた「アクセス制御の不備」の代表例である。"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "利用者 A がログインする",
+        "A が GET /orders/1001（自分の注文）を求める",
+        "A が番号を 1002 に書き換えて送る",
+        "サーバはログインしているかだけを確かめる",
+        "利用者 B の注文が A に返る"
+      ],
+      "caption": "ログインの確認（認証）はあっても，データごとの許可の確認（認可）がない"
+    },
+    {
+      "t": "table",
+      "head": [
+        "対策",
+        "効き方"
+      ],
+      "rows": [
+        [
+          "データを取り出すたびに，持ち主や権限をサーバで確かめる",
+          "根本的な対策。読み取り・変更・削除・書き出しのすべてで行う"
+        ],
+        [
+          "検索の条件に「今ログインしている人」を入れる（自分のデータの中からだけ探す）",
+          "他人のデータがそもそも検索に出てこない"
+        ],
+        [
+          "利用者の ID は，送られてきた値ではなくセッションから取る",
+          "画面から送られる user_id などを信じない"
+        ],
+        [
+          "番号を推測しにくい値（UUID など）にする",
+          "補助の対策。URL が漏れれば見られるので，確認の代わりにはならない"
+        ]
+      ]
+    },
+    {
+      "t": "terms",
+      "title": "取りちがえやすい点",
+      "items": [
+        {
+          "term": "認証と認可",
+          "desc": "ログインしているか（認証）を確かめても，そのデータを見てよいか（認可）を確かめなければ IDOR になる。"
+        },
+        {
+          "term": "隠すことは守ることではない",
+          "desc": "画面にリンクやボタンを出さないだけでは，URL を直接打てば届く（強制ブラウジング）。判定は必ずサーバ側で行う。"
+        },
+        {
+          "term": "水平と垂直",
+          "desc": "同じ立場の他人のデータに届くのが水平方向の権限の問題，一般の利用者が管理者の機能に届くのが垂直方向の問題。IDOR は主に水平方向である。"
+        },
+        {
+          "term": "BOLA",
+          "desc": "API の場合は「Broken Object Level Authorization（オブジェクト単位の認可の不備）」とも呼ぶ。中身はほぼ同じ考え方である。"
+        }
+      ]
+    },
+    {
+      "t": "point",
+      "text": "試験では，URL やリクエストの例から「何を書き換えると他人のデータに届くか」を見抜き，サーバ側でどの確認を足すべきかを答えさせる形で問われやすい。"
+    }
+  ],
+  "related": [
+    "access-control",
+    "authentication-authorization",
+    "least-privilege",
+    "session-management",
+    "directory-traversal",
+    "jwt",
+    "oauth-2-0"
+  ],
+  "sources": [
+    {
+      "title": "OWASP Top 10:2025 A01 Broken Access Control",
+      "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "OWASP Insecure Direct Object Reference Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "MITRE CWE-639 Authorization Bypass Through User-Controlled Key",
+      "url": "https://cwe.mitre.org/data/definitions/639.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "IPA 安全なウェブサイトの作り方（改訂第7版）",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/about.html",
+      "checked": "2026-12-06"
+    }
+  ]
+}

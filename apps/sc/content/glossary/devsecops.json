@@ -1,0 +1,133 @@
+{
+  "slug": "devsecops",
+  "term": "DevSecOps",
+  "reading": "でぶせくおぷす",
+  "en": "DevSecOps",
+  "aliases": [
+    "シフトレフト",
+    "SSDF",
+    "NIST SP 800-218",
+    "CI/CD"
+  ],
+  "category": "開発と脆弱性管理",
+  "summary": "開発（Dev）と運用（Ops）を素早く回す流れの中に，セキュリティ（Sec）の確認を最初から組み込む考え方とやり方。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "DevOps",
+          "desc": "開発と運用が協力し，小さな変更を素早く何度も本番へ出せるようにする考え方。"
+        },
+        {
+          "term": "CI/CD",
+          "desc": "コードの変更のたびに，ビルドとテストを自動で行い（CI），本番へ出す作業も自動にする（CD）仕組み。"
+        },
+        {
+          "term": "シフトレフト",
+          "desc": "工程を左から右へ並べた図で，セキュリティの確認を左（早い段階）へ移すこと。後で見つかるほど直す手間が大きいため。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "流れの中に組み込む確認の例"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "設計（脅威の洗い出し）",
+        "コード（SAST・秘密情報の混入の検査）",
+        "ビルド（SCA・SBOM の作成）",
+        "テスト（DAST）",
+        "出荷（署名・設定の検査）",
+        "運用（監視・脆弱性への対応）"
+      ],
+      "caption": "確認を自動にして CI/CD の中で毎回動かすのが要点"
+    },
+    {
+      "t": "h",
+      "text": "NIST SSDF（SP 800-218）の4つの実践の組"
+    },
+    {
+      "t": "table",
+      "head": [
+        "組",
+        "ねらい"
+      ],
+      "rows": [
+        [
+          "PO：組織の準備",
+          "人・手順・道具を，安全な開発ができるように整える"
+        ],
+        [
+          "PS：ソフトウェアの保護",
+          "ソースコードや作ったものを改ざんや不正なアクセスから守る"
+        ],
+        [
+          "PW：安全に作る",
+          "脆弱性の少ないソフトウェアを作る（設計・レビュー・テストなど）"
+        ],
+        [
+          "RV：脆弱性への対応",
+          "出したあとに見つかった脆弱性を受け付け，直し，同じ誤りをくり返さない"
+        ]
+      ],
+      "caption": "SSDF は「何をするか」をまとめた枠組みで，特定の開発の進め方を決めるものではない"
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "DevSecOps は道具を入れるだけのことではない。開発・運用・セキュリティの担当が責任を分け合う文化と手順が要る。",
+        "シフトレフトは「早い段階だけ確認すればよい」という意味ではない。運用中の監視と脆弱性への対応も続ける。",
+        "CI/CD の仕組み自体が攻撃の入口になりうる。そこに置く秘密情報や権限も守る必要がある（サプライチェーン攻撃の対象になる）。",
+        "自動の検査で止めすぎると開発が回らなくなる。重大なものは止め，軽いものは記録して後で直すなどの決めごとをする。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "開発の各段階に，どのセキュリティの確認を入れるか。",
+        "CI/CD の仕組みそのものを守るための対策。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "DevSecOps は「速さ」と「安全」を両立させるため，確認を早い段階から自動で何度も回す。"
+    }
+  ],
+  "related": [
+    "sast-dast",
+    "sbom",
+    "supply-chain-attack",
+    "vulnerability",
+    "change-management",
+    "configuration-management"
+  ],
+  "sources": [
+    {
+      "title": "NIST SP 800-218 Secure Software Development Framework (SSDF) Version 1.1",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST CSRC Secure Software Development Framework プロジェクト",
+      "url": "https://csrc.nist.gov/projects/ssdf",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "OWASP DevSecOps Guideline",
+      "url": "https://owasp.org/www-project-devsecops-guideline/",
+      "checked": "2026-12-06"
+    }
+  ]
+}

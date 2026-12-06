@@ -1,0 +1,107 @@
+{
+  "slug": "sri",
+  "term": "サブリソース完全性",
+  "reading": "さぶりそーすかんぜんせい",
+  "en": "Subresource Integrity",
+  "aliases": [
+    "SRI",
+    "integrity 属性"
+  ],
+  "category": "Web",
+  "summary": "外部から読み込むスクリプトや CSS のハッシュ値をページに書いておき，中身が書き換えられていたらブラウザに使わせないしくみ。",
+  "body": [
+    {
+      "t": "p",
+      "text": "ウェブページは，JavaScript のライブラリや CSS を外部の配信サーバ（CDN）から読み込むことが多い。その配信サーバが乗っ取られてファイルが書き換えられると，そのファイルを読み込むすべてのサイトで攻撃者のスクリプトが動いてしまう。SRI は，読み込むファイルの**ハッシュ値**を前もってページに書いておき，ブラウザに中身を照合させる（W3C Subresource Integrity）。"
+    },
+    {
+      "t": "code",
+      "lang": "html",
+      "text": "<script src=\"https://cdn.example/lib.js\"\n        integrity=\"sha384-（ファイルのハッシュ値を Base64 にしたもの）\"\n        crossorigin=\"anonymous\"></script>",
+      "caption": "integrity 属性に「ハッシュの方式-値」を書く"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "ブラウザがファイルを受け取る",
+        "受け取った中身のハッシュ値を計算する",
+        "integrity 属性の値と比べる",
+        "一致すれば実行・適用し，ちがえば使わずにエラーにする"
+      ],
+      "caption": "1文字でも書き換わればハッシュ値が変わるので，使われない"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "内容"
+      ],
+      "rows": [
+        [
+          "使えるハッシュ",
+          "SHA-256・SHA-384・SHA-512。複数書くと，いちばん強いものが使われる"
+        ],
+        [
+          "対象の要素",
+          "script 要素と link 要素（スタイルシートなど）"
+        ],
+        [
+          "ほかのオリジンのファイル",
+          "CORS で取りに行く必要がある（crossorigin 属性を付ける）"
+        ],
+        [
+          "一致しないとき",
+          "ネットワークのエラーとして扱い，実行しない。error イベントで別の読み込み先に切り替えられる"
+        ]
+      ]
+    },
+    {
+      "t": "terms",
+      "title": "取りちがえやすい点",
+      "items": [
+        {
+          "term": "守るのは「中身が変わっていないこと」",
+          "desc": "SRI は改ざんの検出で，暗号化ではない。通信の盗み見は TLS で守る。"
+        },
+        {
+          "term": "ページ自体が書き換えられたら",
+          "desc": "integrity の値はページの HTML に書くので，HTML そのものを書き換えられると意味がない。HTML は自分のサーバから HTTPS で配る前提である。"
+        },
+        {
+          "term": "中身が毎回変わるファイル",
+          "desc": "「いつも最新版」を返す URL は，更新のたびにハッシュ値が合わなくなって読み込めなくなる。版を固定した URL に使う。"
+        },
+        {
+          "term": "CSP とのちがい",
+          "desc": "CSP は「どこから読み込んでよいか」を決める。SRI は「読み込んだものが期待どおりか」を確かめる。組み合わせて使う。"
+        }
+      ]
+    },
+    {
+      "t": "point",
+      "text": "試験では，外部の配信サーバが改ざんされた場面で「どの属性で，何を比べて防ぐか」や，SRI が防げないこと（HTML 自体の改ざん・盗聴）を見分ける観点で問われやすい。"
+    }
+  ],
+  "related": [
+    "hash-function",
+    "csp",
+    "supply-chain-attack",
+    "cors",
+    "same-origin-policy",
+    "xss",
+    "hsts",
+    "sha-2-sha-3"
+  ],
+  "sources": [
+    {
+      "title": "W3C Subresource Integrity",
+      "url": "https://www.w3.org/TR/SRI/",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "WHATWG HTML Standard 4.12.1 The script element（integrity 属性）",
+      "url": "https://html.spec.whatwg.org/multipage/scripting.html",
+      "checked": "2026-12-06"
+    }
+  ]
+}

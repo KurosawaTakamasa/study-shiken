@@ -1,0 +1,71 @@
+{
+  "slug": "radius",
+  "term": "RADIUS",
+  "reading": "らでぃうす",
+  "en": "Remote Authentication Dial In User Service",
+  "aliases": ["共有シークレット"],
+  "category": "認証と認可",
+  "summary": "無線 LAN のアクセスポイントや VPN 装置などが，利用者の認証を1台の認証サーバにまとめて問い合わせるためのプロトコル。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        { "term": "RADIUS クライアント", "desc": "利用者の接続を受ける装置（アクセスポイント，スイッチ，VPN 装置など）。利用者のパソコンのことではない点に注意。" },
+        { "term": "RADIUS サーバ", "desc": "利用者の ID と認証の情報をまとめて持ち，接続を許すかどうかを答えるサーバ。" },
+        { "term": "共有シークレット", "desc": "RADIUS クライアントとサーバの組ごとに，前もって両方に設定しておく秘密の文字列。通信路には流さない。" },
+        { "term": "AAA", "desc": "Authentication（認証），Authorization（認可），Accounting（課金・利用記録）。RADIUS はこの3つを扱う。" }
+      ]
+    },
+    { "t": "h", "text": "しくみ" },
+    {
+      "t": "p",
+      "text": "装置ごとに利用者の一覧を持たせると，追加や削除のたびに全部の装置を直すことになる。RADIUS を使うと，装置は利用者から受け取った情報を**RADIUS サーバに問い合わせる**だけになり，利用者の管理を1か所にまとめられる。通信は UDP（認証は 1812 番ポート）で行う。"
+    },
+    {
+      "t": "seq",
+      "actors": ["利用者", "装置", "RADIUS"],
+      "steps": [
+        { "from": 0, "to": 1, "text": "接続したい（ID と認証の情報）" },
+        { "from": 1, "to": 2, "text": "**Access-Request**" },
+        { "from": 2, "to": 1, "text": "追加の情報が要るときは Access-Challenge" },
+        { "from": 2, "to": 1, "text": "**Access-Accept**（許可）か Access-Reject（拒否）" },
+        { "from": 1, "to": 0, "text": "結果に従って接続を許す・断る" }
+      ],
+      "caption": "装置（アクセスポイントなど）が RADIUS クライアントになる（RFC 2865）"
+    },
+    { "t": "h", "text": "共有シークレットで守られるもの・守られないもの" },
+    {
+      "t": "table",
+      "head": ["対象", "守り方（UDP の RADIUS）", "注意"],
+      "rows": [
+        ["パスワード属性（User-Password）", "共有シークレットなどから作った MD5 の値と XOR して隠す", "隠されるのはこの属性だけ"],
+        ["応答が本物か", "Response Authenticator（共有シークレットを含めた MD5）で確かめる", "MD5 を使う古い作りで，攻撃の研究も進んでいる"],
+        ["そのほかの属性（ユーザー名など）", "暗号化されない", "経路上で読める"]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "このため，信頼できないネットワークを通すときは，RADIUS の通信を **TLS** などで包む方式（RADIUS over TLS）が使われる。共有シークレットは装置の組ごとに長く推測できないものにし，使い回さない。"
+    },
+    { "t": "h", "text": "取りちがえやすい点" },
+    {
+      "t": "ul",
+      "items": [
+        "「RADIUS クライアント」は利用者の端末ではなく，**アクセスポイントや VPN 装置**。利用者の端末は IEEE 802.1X ではサプリカントと呼ぶ。",
+        "RADIUS は**通信全体を暗号化しない**。共有シークレットがあるから安全，とは言えない。",
+        "IEEE 802.1X（ネットワークにつなぐ前の認証）と組み合わせて使うことが多い。802.1X の EAP のやりとりを，装置が RADIUS に載せてサーバへ運ぶ。",
+        "利用者の認証方式（パスワード，証明書など）は RADIUS そのものではなく，その中で運ぶ方式（EAP の方式など）で決まる。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "RADIUS ＝ 接続装置が認証サーバに問い合わせるためのプロトコル。だれがクライアントか，共有シークレットがどこに置かれ何を守るか，を区別して覚える。"
+    }
+  ],
+  "related": ["ieee-802-1x", "wpa3", "vpn", "authentication-authorization", "tls"],
+  "sources": [
+    { "title": "RFC 2865 Remote Authentication Dial In User Service (RADIUS)", "url": "https://www.rfc-editor.org/rfc/rfc2865", "checked": "2026-12-06" },
+    { "title": "RFC 9765 RADIUS/1.1: Leveraging ALPN to Remove MD5", "url": "https://www.rfc-editor.org/rfc/rfc9765", "checked": "2026-12-06" }
+  ]
+}

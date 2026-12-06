@@ -1,0 +1,178 @@
+{
+  "slug": "zone-transfer",
+  "term": "ゾーン転送",
+  "reading": "ゾーンてんそう",
+  "en": "DNS Zone Transfer",
+  "aliases": [
+    "AXFR",
+    "IXFR"
+  ],
+  "category": "DNS とメール",
+  "summary": "権威 DNS サーバのプライマリが持つゾーンの情報を，セカンダリへ写すしくみ。全体を送る AXFR と差分だけを送る IXFR がある。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "ゾーン",
+          "desc": "ある DNS サーバが責任を持って答える名前の範囲（example.jp とその下の名前など）と，そのレコードのまとまり。"
+        },
+        {
+          "term": "プライマリとセカンダリ",
+          "desc": "ゾーンの元のデータを持つのがプライマリ。同じ内容を写して持ち，片方が止まっても答えられるようにするのがセカンダリ。"
+        },
+        {
+          "term": "SOA のシリアル番号",
+          "desc": "ゾーンを書き換えるたびに増やす番号。セカンダリはこれを比べて，更新があったかを知る。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "転送の流れ"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "プライマリ",
+        "セカンダリ"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "ゾーンが変わったことを知らせる（NOTIFY）"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "SOA を問い合わせ，シリアル番号を比べる"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "番号が新しければ転送を求める（AXFR または IXFR）"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "text": "ゾーンのレコードを TCP で送る"
+        }
+      ],
+      "caption": "NOTIFY がなくても，セカンダリは SOA の refresh の間隔で定期的に確かめる"
+    },
+    {
+      "t": "h",
+      "text": "AXFR と IXFR"
+    },
+    {
+      "t": "table",
+      "head": [
+        "方式",
+        "送るもの",
+        "通信"
+      ],
+      "rows": [
+        [
+          "AXFR",
+          "ゾーン全体のレコード",
+          "TCP だけ（RFC 5936）"
+        ],
+        [
+          "IXFR",
+          "手元のシリアル番号から最新までの差分（削除と追加）",
+          "UDP でも求められるが，応答が入りきらなければ TCP で求め直す（RFC 1995）"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "なぜ守る必要があるか"
+    },
+    {
+      "t": "p",
+      "text": "ゾーン転送を求める相手を限っていないと，だれでもゾーンの全レコードを取り出せる。外からは推測しにくいホスト名（管理用のサーバや試験用の機器など）とその IP アドレスの一覧が手に入り，攻撃の下調べに使われる。RFC 5936 も，転送できる相手を限る手段を持つべきで，既定で「だれにでも開く」設定にすべきでないとしている。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "対策",
+        "ねらい"
+      ],
+      "rows": [
+        [
+          "転送を許す相手をセカンダリの IP アドレスに限る",
+          "それ以外からの AXFR・IXFR を断る"
+        ],
+        [
+          "TSIG（共有鍵による署名）で要求と応答を認証する",
+          "IP アドレスを詐称した要求や，途中での書き換えを見抜く"
+        ],
+        [
+          "外向けと内向けでサーバやゾーンを分ける",
+          "内部の名前を外向けのゾーンに載せない"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "ゾーン転送は**権威 DNS サーバどうし**のしくみで，利用者の PC が名前を引く通常の問い合わせ（キャッシュ DNS サーバへの再帰問い合わせ）とは別のもの。",
+        "AXFR は TCP の 53 番を使う。「DNS は UDP だけ」と覚えると，TCP 53 番を止めて転送が失敗する。",
+        "DNSSEC はレコードの改ざんを検知するしくみで，ゾーン転送を求める相手を限るものではない。転送の制限は別に設定する。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "DNS サーバの設定例から，転送を許す相手が広すぎないかを見つける。",
+        "シリアル番号の更新忘れでセカンダリに反映されない，といった運用の誤り。",
+        "ファイアウォールで許可すべき通信（プライマリとセカンダリの間の TCP 53 番）。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ゾーン転送はプライマリからセカンダリへの写し。許す相手を限らないと，内部のホスト名の一覧を外に渡すことになる。"
+    }
+  ],
+  "related": [
+    "dns",
+    "dns-records",
+    "dnssec",
+    "tcp",
+    "udp",
+    "firewall",
+    "dns-cache-poisoning"
+  ],
+  "sources": [
+    {
+      "title": "RFC 5936 DNS Zone Transfer Protocol (AXFR)",
+      "url": "https://www.rfc-editor.org/rfc/rfc5936.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 1995 Incremental Zone Transfer in DNS",
+      "url": "https://www.rfc-editor.org/rfc/rfc1995.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 1996 A Mechanism for Prompt Notification of Zone Changes (DNS NOTIFY)",
+      "url": "https://www.rfc-editor.org/rfc/rfc1996.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 8945 Secret Key Transaction Authentication for DNS (TSIG)",
+      "url": "https://www.rfc-editor.org/rfc/rfc8945.html",
+      "checked": "2026-12-06"
+    }
+  ]
+}

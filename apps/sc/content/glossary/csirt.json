@@ -1,0 +1,168 @@
+{
+  "slug": "csirt",
+  "term": "CSIRT",
+  "reading": "しーさーと",
+  "en": "Computer Security Incident Response Team",
+  "aliases": [
+    "PSIRT",
+    "SOC"
+  ],
+  "category": "検知と対応",
+  "summary": "組織の情報セキュリティのインシデントに対応する専門のチーム。連絡の受け付け，対応の指揮，外部との連携を受け持つ。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "インシデント対応",
+          "desc": "インシデントが起きたあと，被害を小さくし，元に戻し，再発を防ぐための活動。"
+        },
+        {
+          "term": "窓口（POC）",
+          "desc": "Point of Contact。外部から「あなたの組織が攻撃に使われている」などの連絡を受ける決まった連絡先。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "似た名前のチームのちがい"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "主に守るもの",
+        "主な仕事"
+      ],
+      "rows": [
+        [
+          "CSIRT",
+          "自組織（社内のシステム・情報）",
+          "インシデントの受け付け，トリアージ，対応の指揮，社内外との連絡"
+        ],
+        [
+          "PSIRT",
+          "自組織が作って出す製品・サービス",
+          "製品の脆弱性の報告を受け付け，修正版や情報を利用者へ出す"
+        ],
+        [
+          "SOC",
+          "監視の対象となるネットワーク・機器",
+          "ログや警告を常時監視し，攻撃の兆しを見つけて知らせる"
+        ]
+      ],
+      "caption": "SOC が見つけた事象を CSIRT が受け取って対応を進める，という分担がよくある"
+    },
+    {
+      "t": "h",
+      "text": "連絡と連携の流れ"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "社員・SOC",
+        "CSIRT",
+        "経営層",
+        "外部組織"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "不審な事象を連絡する"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "text": "トリアージの結果と状況を共有し，判断を仰ぐ"
+        },
+        {
+          "from": 1,
+          "to": 3,
+          "text": "必要に応じて JPCERT/CC などと連携する"
+        },
+        {
+          "from": 3,
+          "to": 1,
+          "text": "他組織の情報や助言を返す"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "対応の指示・注意喚起を出す"
+        }
+      ],
+      "caption": "CSIRT は社内（経営層・関係部署）と社外をつなぐ窓口の役目を持つ"
+    },
+    {
+      "t": "h",
+      "text": "作るときに決めておくこと"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "対応の範囲（どの組織・どのシステムのインシデントを受け持つか）。",
+        "権限（システムを止める，ネットワークから切り離すなどを，だれの判断で行えるか）。",
+        "連絡先と連絡の手段（夜間や休日も含めて）。",
+        "外部の組織（JPCERT/CC，ほかの CSIRT，警察，所管の官庁など）とのつながり。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "CSIRT は「起きたあとの対応」が中心だが，平時の準備（手順の整備，訓練，注意喚起）も大きな仕事である。",
+        "CSIRT は部署として専任で置く形もあれば，各部署の担当者を集めたバーチャルな形もある。必ず専任の部署が要るわけではない。",
+        "PSIRT は自社製品の利用者を守るためのもので，社内のシステムのインシデントを受け持つ CSIRT とは対象がちがう。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "CSIRT・PSIRT・SOC のどれの役割か。",
+        "インシデントのとき，CSIRT がだれと何を連絡し合うか。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "CSIRT はインシデント対応の司令塔と窓口。製品の脆弱性は PSIRT，常時の監視は SOC が受け持つことが多い。"
+    }
+  ],
+  "related": [
+    "incident-response",
+    "triage",
+    "siem",
+    "vulnerability",
+    "jvn"
+  ],
+  "sources": [
+    {
+      "title": "JPCERT/CC CSIRT マテリアル",
+      "url": "https://www.jpcert.or.jp/csirt_material/",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "FIRST CSIRT Services Framework v2.1",
+      "url": "https://www.first.org/standards/frameworks/csirts/csirt_services_framework_v2.1",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "FIRST PSIRT Services Framework v1.1",
+      "url": "https://www.first.org/standards/frameworks/psirts/psirt_services_framework_v1.1",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "日本シーサート協議会（NCA）",
+      "url": "https://www.nca.gr.jp/",
+      "checked": "2026-12-06"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "slug": "ml-kem",
+  "term": "ML-KEM",
+  "reading": "えむえるけむ",
+  "en": "Module-Lattice-Based Key-Encapsulation Mechanism",
+  "aliases": [
+    "鍵カプセル化",
+    "KEM"
+  ],
+  "category": "暗号",
+  "summary": "格子の問題の難しさにもとづく，量子計算機にも強いとされる鍵カプセル化の方式。NIST が FIPS 203 として標準化した。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "鍵カプセル化（KEM）",
+          "desc": "相手の公開鍵を使って「共有する秘密（共有鍵）」を作り，それを相手だけが取り出せる形（暗号文）に包んで送るしくみ。包む側が共有鍵を決め，受け取る側が秘密鍵で取り出す。"
+        },
+        {
+          "term": "耐量子計算機暗号（PQC）",
+          "desc": "大きな量子計算機ができても解かれにくいと考えられている暗号。RSA や楕円曲線暗号は量子計算機に弱いため，置き換えが進んでいる。"
+        },
+        {
+          "term": "格子の問題",
+          "desc": "ML-KEM の安全性は，Module Learning with Errors（MLWE）という「誤差を含んだ連立方程式を解く」問題の難しさにもとづく。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "しくみ：3つの手順"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "受信者",
+        "送信者"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "**KeyGen** で作った鍵の組のうち，カプセル化鍵（公開）を渡す"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "**Encaps** で共有鍵 K（32バイト）と暗号文 c を作り，c だけを送る"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "text": "**Decaps** で脱カプセル化鍵（秘密）を使い c から同じ K を取り出す。以後は K から作った鍵で暗号化して通信する"
+        }
+      ],
+      "caption": "FIPS 203 の3つのアルゴリズム。K はそのあと，鍵導出や AES-GCM などの共通鍵暗号の鍵に使う"
+    },
+    {
+      "t": "table",
+      "head": [
+        "パラメータセット",
+        "カプセル化鍵",
+        "暗号文",
+        "CRYPTREC の PQC リスト"
+      ],
+      "rows": [
+        [
+          "ML-KEM-512",
+          "800 バイト",
+          "768 バイト",
+          "載っていない"
+        ],
+        [
+          "ML-KEM-768",
+          "1184 バイト",
+          "1088 バイト",
+          "載っている（Category 3）"
+        ],
+        [
+          "ML-KEM-1024",
+          "1568 バイト",
+          "1568 バイト",
+          "載っている（Category 5）"
+        ]
+      ],
+      "caption": "大きさは FIPS 203 の Table 3，リストは CRYPTREC LS-0001-2022R2（2026年3月30日）の表２による。共有鍵はどれも32バイト"
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**ML-KEM は鍵を共有するための方式で，署名には使えない。** 量子計算機に強い署名は **ML-DSA**（FIPS 204）など別の方式である。",
+        "**データそのものを暗号化する方式でもない。** ML-KEM で共有した鍵を使い，データは AES などの共通鍵暗号で暗号化する（ハイブリッド暗号の形）。",
+        "Diffie-Hellman 型の鍵共有は2人が対等に値を出し合うが，KEM は送信者が共有鍵を作って包む「片側から」の形である。",
+        "鍵や暗号文は楕円曲線暗号よりずっと大きい（数百〜千数百バイト）。通信のサイズの見積もりで差が出る。",
+        "移行期には，楕円曲線の鍵共有と ML-KEM を組み合わせ，どちらかが破られても安全が保てるようにする方法（ハイブリッド鍵交換）も使われる。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "ML-KEM が鍵共有（鍵カプセル化），ML-DSA が署名という役割の区別。",
+        "量子計算機の脅威に対して，共通鍵暗号やハッシュ関数よりも公開鍵暗号の置き換えが急がれる理由。",
+        "「今の通信を保存しておき，将来の量子計算機で解読する」攻撃への備えとして，早めの移行が求められること。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ML-KEM＝量子計算機に強い鍵カプセル化（KeyGen・Encaps・Decaps）。共有鍵を作るだけで，署名は ML-DSA，データの暗号化は共通鍵暗号が受け持つ。"
+    }
+  ],
+  "related": [
+    "pqc",
+    "quantum-computer",
+    "public-key-cryptography",
+    "hybrid-encryption",
+    "diffie-hellman",
+    "ecc",
+    "cryptrec",
+    "security-strength"
+  ],
+  "sources": [
+    {
+      "title": "NIST FIPS 203 Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST SP 800-227 Recommendations for Key-Encapsulation Mechanisms",
+      "url": "https://csrc.nist.gov/pubs/sp/800/227/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2022R2，最終更新 2026年3月30日）",
+      "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2022r2.pdf",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST IR 8547 Transition to Post-Quantum Cryptography Standards（最終版）",
+      "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "checked": "2026-12-06"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "slug": "dmarc",
+  "term": "DMARC",
+  "reading": "ディーマーク",
+  "en": "Domain-based Message Authentication, Reporting, and Conformance",
+  "aliases": [
+    "DMARC レコード",
+    "アラインメント"
+  ],
+  "category": "DNS とメール",
+  "summary": "SPF・DKIM の結果と From のドメインの一致（アラインメント）を確かめ，失敗したメールの扱いと報告先をドメインの持ち主が宣言するしくみ。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "ヘッダの From",
+          "desc": "メールソフトの画面に差出人として出るアドレス。利用者が目で見て信じるのはここ。"
+        },
+        {
+          "term": "エンベロープの送信者",
+          "desc": "SMTP の MAIL FROM で渡すアドレス。画面には出ないことが多く，SPF はこちらのドメインを確かめる。"
+        },
+        {
+          "term": "組織ドメイン",
+          "desc": "mail.example.jp と example.jp のように，同じ組織に属するとみなすドメインのまとまり。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "判定の流れ"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "SPF と DKIM の結果を得る",
+        "認証に通ったドメインがヘッダの From と一致するか（アラインメント）を確かめる",
+        "どちらか一方でも一致して通れば DMARC は合格",
+        "不合格なら，From のドメインの DMARC レコードの p= に従って扱う",
+        "結果を集計レポートで rua= の宛先へ送る"
+      ],
+      "caption": "DMARC レコードは _dmarc.ドメイン の TXT レコードに置く"
+    },
+    {
+      "t": "h",
+      "text": "ポリシー（p=）"
+    },
+    {
+      "t": "table",
+      "head": [
+        "値",
+        "受信側に求める扱い",
+        "使いどころ"
+      ],
+      "rows": [
+        [
+          "none",
+          "特に指定しない（配送はそのまま，報告だけ受ける）",
+          "導入したばかりで，正規のメールが合格するかを観察するとき"
+        ],
+        [
+          "quarantine",
+          "疑わしいメールとして扱う（迷惑メールのフォルダへなど）",
+          "観察を終えて段階的に強めるとき"
+        ],
+        [
+          "reject",
+          "受け取りを拒否する",
+          "正規のメールが合格すると確かめた後"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "アラインメント"
+    },
+    {
+      "t": "table",
+      "head": [
+        "指定",
+        "一致の条件",
+        "例（From が example.jp のとき）"
+      ],
+      "rows": [
+        [
+          "relaxed（既定）",
+          "組織ドメインが同じならよい",
+          "d=mail.example.jp の署名でも一致とみなす"
+        ],
+        [
+          "strict",
+          "ドメイン名が完全に同じでなければならない",
+          "d=mail.example.jp では一致しない"
+        ]
+      ],
+      "caption": "DKIM は adkim=，SPF は aspf= で別々に指定する"
+    },
+    {
+      "t": "h",
+      "text": "おもなタグ"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "v=DMARC1：DMARC のレコードであることを示す。",
+        "p=：組織ドメインそのもののポリシー。sp=：サブドメインのポリシー。np=：存在しないサブドメインのポリシー。",
+        "rua=：集計レポートの送り先。ruf=：個々の失敗のレポートの送り先。",
+        "t=：テストのモード。y にすると，指定したポリシーを1段弱めて扱ってもらう。"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "DMARC の仕様は 2026年5月に RFC 9989 として標準化の段階に進み，古い RFC 7489 を置き換えた。このとき，一部のメールだけにポリシーを当てる pct= は廃止され，段階的な導入には t= を使う形になった。集計レポートは RFC 9990，失敗レポートは RFC 9991 に分けられた。"
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "SPF と DKIM の**両方**が合格する必要はない。どちらか一方が，From と一致したドメインで合格すればよい。",
+        "SPF や DKIM が合格しても，そのドメインが From と一致しなければ DMARC は不合格になる。攻撃者が自分のドメインで SPF・DKIM を通すなりすましを，ここで止める。",
+        "p=none は受信側の扱いを変えない。導入しただけでなりすましが止まるわけではない。",
+        "DMARC は送信側のドメインの持ち主が宣言し，実際にどう扱うかは受信側が決める。",
+        "似たドメイン（文字を1つ変えたものなど）を取得したなりすましは，そのドメインで正しく認証されるので DMARC では止まらない。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "ヘッダの From・エンベロープの送信者・DKIM の d= を見比べて，DMARC の結果を判断する。",
+        "p= の値の選び方と，導入の順序（none で観察してから強める）。",
+        "集計レポートを使って，正規の送信元の設定漏れを見つける運用。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "DMARC の要は「From のドメインとのアラインメント」。SPF か DKIM のどちらかが一致して通れば合格，不合格の扱いは p= で宣言する。"
+    }
+  ],
+  "related": [
+    "spf",
+    "dkim",
+    "dns-records",
+    "phishing",
+    "bec",
+    "social-engineering"
+  ],
+  "sources": [
+    {
+      "title": "RFC 9989 Domain-Based Message Authentication, Reporting, and Conformance (DMARC)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9989.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC Editor RFC 7489 の情報（RFC 9989・9990・9991 により置き換え）",
+      "url": "https://www.rfc-editor.org/info/rfc7489",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 7489 Domain-based Message Authentication, Reporting, and Conformance (DMARC)（廃止。RFC 9989 に置き換え。変更点の確認用）",
+      "url": "https://www.rfc-editor.org/rfc/rfc7489.html",
+      "checked": "2026-12-06"
+    }
+  ]
+}

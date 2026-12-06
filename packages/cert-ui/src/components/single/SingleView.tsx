@@ -53,6 +53,7 @@ import { useAuthStatus } from "../../lib/use-auth-status";
 import { CodeBlockView } from "../CodeBlockView";
 import { PastSourceNote, QuestionBlocksView } from "../ExplanationView";
 import { AnswerSections } from "../ExplanationView";
+import { useGlossaryLinks } from "../GlossaryLinks";
 import { Button, LinkButton } from "../ui/Button";
 import { Card, Notice } from "../ui/Card";
 
@@ -99,6 +100,8 @@ function orderText(order: SingleOrder, shuffle: boolean): string {
  */
 export function SingleView({ exam }: { exam: ExamId }) {
   const status = useAuthStatus();
+  // 解説の中の用語を用語集へのリンクにする設定（SC の /single だけが GlossaryLinksProvider で囲む。ほかの試験では null でリンクなし）
+  const glossary = useGlossaryLinks();
   const spec = getExamSpec(exam);
   const [phase, setPhase] = useState<Phase>("setup");
   // 絞り込む分野の一覧（2026-12-01。チェックの枠でいくつでも選べる。はじめは全部）
@@ -587,6 +590,7 @@ export function SingleView({ exam }: { exam: ExamId }) {
                 correct={graded.correct}
                 expl={graded.expl}
                 choiceNotes={graded.choiceNotes}
+                glossary={glossary}
               />
               <Button onClick={next} disabled={busy !== null} size="lg" className="max-sm:w-full">
                 次の問題へ

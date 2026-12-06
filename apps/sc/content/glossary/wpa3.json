@@ -1,0 +1,156 @@
+{
+  "slug": "wpa3",
+  "term": "WPA3",
+  "reading": "ダブリューピーエースリー",
+  "en": "Wi-Fi Protected Access 3",
+  "aliases": [
+    "SAE",
+    "WPA2",
+    "Enhanced Open",
+    "OWE",
+    "無線 LAN の暗号化"
+  ],
+  "category": "認証と認可",
+  "summary": "無線 LAN の接続の認証と通信の暗号化の規格で，WPA2 の後継。合言葉の推測に強い鍵交換 SAE などを取り入れている。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "無線 LAN のセキュリティ方式",
+          "desc": "アクセスポイント（AP）につないでよい端末かを確かめる**認証**と，電波で流れる通信を読まれないようにする**暗号化**の決まり。電波はだれでも受信できるので欠かせない。"
+        },
+        {
+          "term": "Personal と Enterprise",
+          "desc": "**Personal** は家庭や小さな職場向けで，みんなが同じ合言葉（パスフレーズ）を使う。**Enterprise** は組織向けで，IEEE 802.1X と認証サーバ（RADIUS など）で1人ずつ認証する。"
+        },
+        {
+          "term": "SAE",
+          "desc": "Simultaneous Authentication of Equals。合言葉そのものを流さずに，端末と AP が互いに合言葉を知っていることを確かめ，鍵を作る方式。WPA3-Personal で使う。"
+        },
+        {
+          "term": "PMF",
+          "desc": "Protected Management Frames。接続の切断などの「管理フレーム」を保護し，偽の切断の通知で接続を切られる攻撃を防ぐ。WPA3 では必須。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "方式の移り変わり"
+    },
+    {
+      "t": "table",
+      "head": [
+        "方式",
+        "認証のしかた",
+        "今の扱い"
+      ],
+      "rows": [
+        [
+          "WEP",
+          "共通の鍵",
+          "弱さが知られており，使わない。"
+        ],
+        [
+          "WPA2-Personal",
+          "事前共有鍵（PSK）から鍵を作る",
+          "互換のために残る。やりとりを記録されると，合言葉をオフラインで総当たりされるおそれがある。"
+        ],
+        [
+          "WPA3-Personal",
+          "**SAE**",
+          "推奨。記録したやりとりから合言葉を推測しにくい。"
+        ],
+        [
+          "WPA3-Enterprise",
+          "IEEE 802.1X ＋ 認証サーバ",
+          "組織向け。192 ビット相当の強さのモードもある。"
+        ],
+        [
+          "Enhanced Open（OWE）",
+          "合言葉なしで，接続ごとに鍵を作る",
+          "公衆の無線 LAN 向け。通信は暗号化されるが，AP の正しさは確かめない。"
+        ]
+      ],
+      "caption": "総務省の家庭向けの手引きは「WPA2 または WPA3」を選ぶよう案内している"
+    },
+    {
+      "t": "h",
+      "text": "WPA3-Personal の接続の流れ（概要）"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "端末と AP が SAE で互いに合言葉を知っていることを確かめる",
+        "SAE の結果から共通の鍵のもとを作る",
+        "4ウェイハンドシェイクで通信用の鍵を作る",
+        "通信を暗号化する（管理フレームも PMF で保護）"
+      ],
+      "caption": "WPA2 と同じく合言葉そのものは電波に流れないが，WPA3 では記録したやりとりから手元で合言葉を試せない"
+    },
+    {
+      "t": "p",
+      "text": "WPA2-Personal では，接続のやりとりを1回記録すれば，あとは手元で合言葉の候補を次々に試せる（オフライン攻撃）。SAE では，合言葉を当てるにはそのたびに AP と実際にやりとりする必要があるため，**総当たりが現実的でなくなる**。"
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "WPA3-Personal でも，合言葉を知っている人はだれでも接続できる。利用者を1人ずつ区別したり，退職者だけを締め出したりするには Enterprise（IEEE 802.1X）を使う。",
+        "Enhanced Open は「暗号化」はするが「認証」はしない。偽の AP（同じ名前の AP）に接続してしまう危険は残る。",
+        "WPA2 と WPA3 を両方受け付ける移行用の設定では，WPA2 でつなぐ端末には WPA2 の弱さが残る。",
+        "無線区間の暗号化は AP までの区間だけを守る。その先の通信を守るには TLS や VPN が要る。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "WPA2-Personal と WPA3-Personal で，合言葉の推測（辞書攻撃）への強さがどう違うか。",
+        "Personal と Enterprise の使い分け（共通の合言葉か，1人ずつの認証か）。",
+        "公衆の無線 LAN で，暗号化されていても残る危険（偽の AP など）。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "WPA3-Personal の要は SAE。合言葉を流さずに鍵を作るので，記録したやりとりからの総当たりに強い。1人ずつの認証は Enterprise。"
+    }
+  ],
+  "related": [
+    "ieee-802-1x",
+    "radius",
+    "brute-force",
+    "forward-secrecy",
+    "mitm",
+    "aes"
+  ],
+  "sources": [
+    {
+      "title": "Wi-Fi Alliance Security",
+      "url": "https://www.wi-fi.org/discover-wi-fi/security",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "Wi-Fi Alliance introduces Wi-Fi CERTIFIED WPA3 security",
+      "url": "https://www.wi-fi.org/news-events/newsroom/wi-fi-alliance-introduces-wi-fi-certified-wpa3-security",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "総務省 無線LAN（Wi-Fi）の安全な利用（セキュリティ対策）について",
+      "url": "https://www.soumu.go.jp/main_sosiki/cybersecurity/wi-fi/",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 7664 Dragonfly Key Exchange",
+      "url": "https://www.rfc-editor.org/rfc/rfc7664",
+      "checked": "2026-12-06"
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "slug": "cors",
+  "term": "CORS",
+  "reading": "コルス",
+  "en": "Cross-Origin Resource Sharing",
+  "aliases": [
+    "オリジン間リソース共有",
+    "Access-Control-Allow-Origin"
+  ],
+  "category": "Web",
+  "summary": "同一オリジンポリシーで制限される別オリジンの応答の読み取りを，サーバが応答ヘッダで許したときだけ認める仕組み。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "同一オリジンポリシー",
+          "desc": "スクリプトが別オリジンの応答を読むことを，ブラウザが制限する決まり。CORS はこれを「必要な分だけ緩める」ためのもの。"
+        },
+        {
+          "term": "プリフライト",
+          "desc": "本番のリクエストの前に，ブラウザが OPTIONS メソッドで「このメソッド・ヘッダで送ってよいか」をサーバに問い合わせること。"
+        },
+        {
+          "term": "資格情報",
+          "desc": "Cookie や HTTP 認証の情報。これを付けて送るかどうかで，サーバに求められる応答が変わる。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "やりとりの流れ（プリフライトあり）"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "スクリプト",
+        "ブラウザ",
+        "別のAPI"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "別オリジンへ PUT を送りたい"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "text": "OPTIONS（Origin・Access-Control-Request-Method）"
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "text": "許すオリジン・メソッド・ヘッダを返す"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "text": "本番のリクエスト（Origin 付き）"
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "text": "応答＋Access-Control-Allow-Origin"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "許されていれば応答を渡す（だめなら渡さない）"
+        }
+      ],
+      "caption": "許すかどうかはサーバが決め，守らせるのはブラウザ（WHATWG Fetch Standard）"
+    },
+    {
+      "t": "h",
+      "text": "主な応答ヘッダ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "ヘッダ",
+        "意味"
+      ],
+      "rows": [
+        [
+          "Access-Control-Allow-Origin",
+          "応答を読んでよいオリジン（1つのオリジン，または *）"
+        ],
+        [
+          "Access-Control-Allow-Credentials",
+          "資格情報付きのリクエストの応答を読ませてよいか（true）"
+        ],
+        [
+          "Access-Control-Allow-Methods",
+          "プリフライトで許すメソッド"
+        ],
+        [
+          "Access-Control-Allow-Headers",
+          "プリフライトで許すリクエストヘッダ"
+        ],
+        [
+          "Access-Control-Max-Age",
+          "プリフライトの結果を覚えておいてよい秒数"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "プリフライトが要らないリクエスト"
+    },
+    {
+      "t": "p",
+      "text": "メソッドが GET・HEAD・POST で，Content-Type が application/x-www-form-urlencoded・multipart/form-data・text/plain のどれかなど，フォームでも送れる形のリクエストは，プリフライトなしで送られる。この場合，**リクエストはサーバに届いて処理され**，ブラウザは応答をスクリプトに渡さないだけである。"
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "CORS はサーバを守る仕組みではなく，同一オリジンポリシーを緩める仕組み。ブラウザ以外（コマンドやプログラム）からのアクセスは止めない。",
+        "CORS で読み取りを断っても，プリフライトのないリクエストは処理されてしまう。CSRF の対策は別に要る。",
+        "資格情報付きのリクエストには Access-Control-Allow-Origin: * は使えない。オリジンを1つ書き，Access-Control-Allow-Credentials: true も返す。",
+        "送られてきた Origin をそのまま Allow-Origin に返す設定や，null を許す設定は，どのサイトにも読ませることになり危ない。許すオリジンは一覧で決める。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "ある応答ヘッダの設定で，どのオリジンのスクリプトが応答を読めるか。",
+        "設定の誤り（なんでも許す・資格情報との組み合わせ）による危険。",
+        "CORS と CSRF 対策の関係。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "CORS は別オリジンの応答を「読ませる」許可。リクエストが届くこと自体は止めないので，CSRF 対策の代わりにはならない。"
+    }
+  ],
+  "related": [
+    "same-origin-policy",
+    "csrf",
+    "cookie",
+    "xss",
+    "csp"
+  ],
+  "sources": [
+    {
+      "title": "WHATWG Fetch Standard（CORS protocol）",
+      "url": "https://fetch.spec.whatwg.org/",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 6454 The Web Origin Concept",
+      "url": "https://www.rfc-editor.org/rfc/rfc6454",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "OWASP Cross-Site Request Forgery Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "checked": "2026-12-06"
+    }
+  ]
+}

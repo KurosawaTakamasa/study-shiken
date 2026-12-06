@@ -1,0 +1,78 @@
+{
+  "slug": "saml",
+  "term": "SAML",
+  "reading": "さむる",
+  "en": "Security Assertion Markup Language",
+  "aliases": ["SAML アサーション", "アサーション"],
+  "category": "認証と認可",
+  "summary": "IdP が利用者の認証結果などを XML の署名付きアサーションにして SP に渡し，組織をまたいだシングルサインオンを実現する標準。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        { "term": "IdP と SP", "desc": "IdP（アイデンティティプロバイダ）は利用者を認証してアサーションを発行する側，SP（サービスプロバイダ）はそれを信頼してサービスを提供する側。" },
+        { "term": "アサーション", "desc": "IdP が発行する「この利用者について，こう言える」という主張。SAML では XML で書き，XML 署名を付ける。" },
+        { "term": "XML 署名", "desc": "XML 文書の一部または全体にデジタル署名を付けるしくみ。IdP の秘密鍵で署名し，SP は IdP の公開鍵（証明書）で確かめる。" }
+      ]
+    },
+    { "t": "h", "text": "しくみ（SP から始まるシングルサインオン）" },
+    {
+      "t": "seq",
+      "actors": ["利用者", "SP", "IdP"],
+      "steps": [
+        { "from": 0, "to": 1, "text": "サービスを使いたい" },
+        { "from": 1, "to": 0, "text": "認証リクエスト（AuthnRequest）を持たせて IdP へ転送" },
+        { "from": 0, "to": 2, "text": "IdP で認証する" },
+        { "from": 2, "to": 0, "text": "署名付きアサーションを含む応答（自動で送信するフォーム）" },
+        { "from": 0, "to": 1, "text": "応答を SP に POST する" },
+        { "from": 1, "to": 1, "text": "署名・あて先・期限・発行者を確かめてログインさせる" }
+      ],
+      "caption": "アサーションはブラウザを経由して SP に届く。SP は利用者のパスワードを受け取らない"
+    },
+    { "t": "h", "text": "アサーションの中身" },
+    {
+      "t": "table",
+      "head": ["要素", "意味"],
+      "rows": [
+        ["Issuer", "発行した IdP"],
+        ["Subject", "だれについてのアサーションか（利用者の識別子）"],
+        ["Conditions", "有効な期間（NotBefore・NotOnOrAfter）と，使ってよいあて先（AudienceRestriction）"],
+        ["AuthnStatement", "いつ，どんな方法で認証したか"],
+        ["AttributeStatement", "所属・メールアドレスなどの属性"],
+        ["Signature", "IdP の XML 署名"]
+      ],
+      "caption": "SAML 2.0 Core（OASIS，2005年）の構成"
+    },
+    { "t": "h", "text": "OpenID Connect との比べ方" },
+    {
+      "t": "table",
+      "head": ["観点", "SAML 2.0", "OpenID Connect"],
+      "rows": [
+        ["証明の形", "XML のアサーション（XML 署名）", "JSON の ID トークン（JWT・JWS）"],
+        ["土台", "独自のプロトコルとバインディング", "OAuth 2.0"],
+        ["よく使われる場面", "企業の Web アプリの SSO", "Web・スマホアプリのログイン，API と組み合わせる場面"]
+      ]
+    },
+    { "t": "h", "text": "取りちがえやすい点" },
+    {
+      "t": "ul",
+      "items": [
+        "SP は，署名が正しいかだけでなく，**自分あてか（Audience）**，**期限内か**，**信頼する IdP か（Issuer）**も確かめる。どれかを省くと，別の SP あてのアサーションや古いアサーションを受け入れてしまう。",
+        "署名を確かめるとき，**署名された部分と，実際に読み取る部分が同じか**に注意する。署名のない要素を差し込んで中身をすり替える攻撃（XML 署名ラッピング）がある。",
+        "アサーションは利用者のブラウザを通るので，通信は TLS で守る。",
+        "SAML は認証結果を伝えるしくみで，SP の中での細かい権限（認可）は SP の側で決める。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "SAML ＝ IdP が XML 署名付きのアサーションを発行し，SP が信頼してログインさせる。SP が確かめる項目（署名・発行者・あて先・期限）を押さえる。"
+    }
+  ],
+  "related": ["sso", "openid-connect", "digital-signature", "digital-certificate", "jwt"],
+  "sources": [
+    { "title": "OASIS Assertions and Protocols for the OASIS Security Assertion Markup Language (SAML) V2.0", "url": "https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf", "checked": "2026-12-06" },
+    { "title": "OASIS Bindings for the OASIS Security Assertion Markup Language (SAML) V2.0", "url": "https://docs.oasis-open.org/security/saml/v2.0/saml-bindings-2.0-os.pdf", "checked": "2026-12-06" },
+    { "title": "NIST SP 800-63C-4 Federation and Assertions", "url": "https://pages.nist.gov/800-63-4/sp800-63c.html", "checked": "2026-12-06" }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "slug": "hsts",
+  "term": "HSTS",
+  "reading": "えいちえすてぃーえす",
+  "en": "HTTP Strict Transport Security",
+  "aliases": [
+    "HSTS プリロード",
+    "Strict-Transport-Security"
+  ],
+  "category": "Web",
+  "summary": "「このサイトには今後 HTTPS でしか接続しない」とブラウザに覚えさせ，HTTP への格下げや証明書の警告の無視を防ぐしくみ。",
+  "body": [
+    {
+      "t": "p",
+      "text": "利用者がアドレス欄に「example.jp」とだけ入れると，ブラウザは最初に HTTP（暗号化なし）で接続し，サーバに HTTPS へ転送してもらうことが多い。この**最初の HTTP の通信**を中間者に乗っ取られると，HTTPS に移らないまま偽のページを見せられる（SSL ストリッピング）。HSTS は，HTTPS の応答に次のヘッダを付けて，この危ない一歩をなくす（RFC 6797）。"
+    },
+    {
+      "t": "code",
+      "lang": "http",
+      "text": "Strict-Transport-Security: max-age=31536000; includeSubDomains",
+      "caption": "1年間（秒で指定），サブドメインも含めて HTTPS だけで接続させる"
+    },
+    {
+      "t": "table",
+      "head": [
+        "指定",
+        "意味"
+      ],
+      "rows": [
+        [
+          "max-age（必須）",
+          "HTTPS だけで接続する期間（秒）。0 にすると覚えた設定を消す"
+        ],
+        [
+          "includeSubDomains",
+          "サブドメインにも同じ決まりを当てはめる。HTTPS に対応していないサブドメインがあると，そこに入れなくなる"
+        ],
+        [
+          "preload（仕様の外の慣習）",
+          "ブラウザに最初から組み込まれた一覧（プリロードリスト）に載せてもらうための印"
+        ]
+      ]
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "HTTPS で一度アクセスし，ヘッダを受け取る",
+        "ブラウザが「このホストは HTTPS のみ」と覚える",
+        "次から http:// と入れても，ブラウザの中で https:// に書き換える",
+        "証明書に問題があれば，警告を無視して進む道を出さずに接続を止める"
+      ],
+      "caption": "書き換えはサーバに届く前に，ブラウザの中で行われる"
+    },
+    {
+      "t": "terms",
+      "title": "取りちがえやすい点",
+      "items": [
+        {
+          "term": "最初の1回は守れない",
+          "desc": "ブラウザがヘッダを受け取る前の最初の接続は守れない。これを補うのがプリロードリストである。"
+        },
+        {
+          "term": "HTTP で送ったヘッダは無視される",
+          "desc": "暗号化されていない応答のヘッダは書き換えられるおそれがあるので，ブラウザは HTTP で届いた HSTS のヘッダを無視する。"
+        },
+        {
+          "term": "サーバの転送（リダイレクト）とのちがい",
+          "desc": "HTTP から HTTPS への転送は，最初の HTTP の通信が起きるので途中で乗っ取られうる。HSTS はブラウザが HTTP の通信そのものを出さない。"
+        },
+        {
+          "term": "暗号の強さとは別",
+          "desc": "HSTS は「必ず HTTPS を使わせる」しくみで，TLS のバージョンや暗号スイートの設定は別に正しくする必要がある。"
+        }
+      ]
+    },
+    {
+      "t": "point",
+      "text": "試験では，「最初の HTTP のアクセスで何が起きうるか」「HSTS で防げること・防げないこと（初回・includeSubDomains の影響）」という観点で問われやすい。"
+    }
+  ],
+  "related": [
+    "tls",
+    "tls-1-3",
+    "mitm",
+    "digital-certificate",
+    "cookie",
+    "csp",
+    "sri"
+  ],
+  "sources": [
+    {
+      "title": "RFC 6797 HTTP Strict Transport Security (HSTS)",
+      "url": "https://www.rfc-editor.org/rfc/rfc6797",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "IPA TLS暗号設定ガイドライン",
+      "url": "https://www.ipa.go.jp/security/crypto/guideline/ssl_crypt_config.html",
+      "checked": "2026-12-06"
+    }
+  ]
+}

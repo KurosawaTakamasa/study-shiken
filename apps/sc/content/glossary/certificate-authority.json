@@ -1,0 +1,135 @@
+{
+  "slug": "certificate-authority",
+  "term": "認証局",
+  "reading": "にんしょうきょく",
+  "en": "Certification Authority（CA）",
+  "aliases": [
+    "CA",
+    "RA",
+    "VA",
+    "登録局",
+    "検証局",
+    "ルート CA",
+    "中間 CA",
+    "トラストアンカー"
+  ],
+  "category": "PKI と証明書",
+  "summary": "公開鍵とその持ち主の結び付きを確かめ，デジタル署名をしたデジタル証明書を発行し，必要なときは失効させる，信頼される第三者。",
+  "body": [
+    {
+      "t": "p",
+      "text": "公開鍵暗号では「この公開鍵は本当に相手のものか」が問題になる。攻撃者が自分の公開鍵を相手のものと偽って渡せれば，中間者攻撃ができてしまう。認証局（CA）は，確かめた結果を，証明書へのデジタル署名で保証する。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "役割",
+        "すること"
+      ],
+      "rows": [
+        [
+          "CA（認証局）",
+          "証明書に署名して発行し，必要なときは失効させる。CA の秘密鍵が信頼の土台になる"
+        ],
+        [
+          "RA（登録局）",
+          "申請者の本人確認と審査をして，発行や失効を認めるかを決める。証明書への署名はしない（RFC 3647）"
+        ],
+        [
+          "VA（検証局）",
+          "証明書がいま有効か（失効していないか）を答える。OCSP レスポンダなど"
+        ]
+      ]
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "申請者",
+        "RA",
+        "CA"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 0,
+          "text": "自分で鍵ペアを作る（秘密鍵は手元に残す）"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "text": "公開鍵と身元の情報を付けて申請する"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "text": "確かめた申請について発行を依頼する"
+        },
+        {
+          "from": 2,
+          "to": 0,
+          "text": "CA の秘密鍵で署名した証明書を発行する"
+        }
+      ],
+      "caption": "CA が署名するのは「公開鍵と持ち主の情報」をまとめた証明書の中身"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "ルート CA（トラストアンカー）",
+        "中間 CA",
+        "サーバなどの証明書"
+      ],
+      "caption": "ルート CA の証明書は自分で自分に署名したもの。端末やブラウザの信頼の一覧に最初から登録されている。利用者はここから署名をたどって確かめる"
+    },
+    {
+      "t": "terms",
+      "title": "取りちがえやすい点",
+      "items": [
+        {
+          "term": "申請者の秘密鍵は CA に渡さない",
+          "desc": "証明書の発行に要るのは公開鍵だけ。秘密鍵を他人に渡すと，その人も署名や復号ができてしまう。"
+        },
+        {
+          "term": "ルート CA の秘密鍵",
+          "desc": "漏れると，どんな証明書でも偽造できてしまう。HSM で守り，ふだんはネットワークから切り離しておき，日々の発行は中間 CA に任せる。"
+        },
+        {
+          "term": "「発行者」の欄だけでは信頼できない",
+          "desc": "証明書の発行者の名前はだれでも書ける。署名を発行者の公開鍵で確かめ，信頼できるルート CA までたどれたときに，はじめて信頼する。"
+        },
+        {
+          "term": "CP と CPS",
+          "desc": "証明書ポリシー（CP）は証明書をどんな目的・条件で使えるかの方針。認証局運用規程（CPS）は CA が発行・失効などをどう運用しているかの説明（RFC 3647）。"
+        }
+      ]
+    },
+    {
+      "t": "point",
+      "text": "試験では「CA・RA・VA のどの役割か」「どの秘密鍵が漏れると何が偽造されるか」「証明書の検証で何をたどるか」が問われやすい。"
+    }
+  ],
+  "related": [
+    "pki",
+    "digital-certificate",
+    "certificate-chain",
+    "crl",
+    "ocsp",
+    "certificate-policy",
+    "hsm",
+    "certificate-transparency",
+    "acme",
+    "mitm"
+  ],
+  "sources": [
+    {
+      "title": "RFC 5280 Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile",
+      "url": "https://www.rfc-editor.org/rfc/rfc5280",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 3647 Internet X.509 Public Key Infrastructure Certificate Policy and Certification Practices Framework",
+      "url": "https://www.rfc-editor.org/rfc/rfc3647",
+      "checked": "2026-12-06"
+    }
+  ]
+}

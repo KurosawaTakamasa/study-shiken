@@ -41,6 +41,20 @@ export default function ArticlesPage() {
         }
         description="情報処理安全確保支援士試験の科目A-2（午前Ⅱ）の頻出論点と勉強のしかた、2027年度からの新しい制度を解説します。"
       />
+      {/*
+        用語集への案内（2026-12-06）。記事を読んでいて分からない用語があったときに、すぐ調べられるようにする。
+        検索エンジンも、ページの中のリンクをたどって用語集を見つける
+      */}
+      <p className="mb-4 rounded-md border border-line bg-paper p-3 text-sm" data-testid="article-list-glossary">
+        用語の意味を調べるなら：
+        <Link
+          href="/glossary"
+          className="font-bold text-navy underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
+        >
+          情報処理安全確保支援士の用語集
+        </Link>
+        （暗号・認証・ネットワークなど、図と表で解説）
+      </p>
       {ARTICLES.length === 0 && (
         <Card>
           <p data-testid="article-list-empty">解説記事は準備中です。公開したら、このページに並びます。</p>

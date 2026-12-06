@@ -1,0 +1,125 @@
+{
+  "slug": "directory-traversal",
+  "term": "ディレクトリトラバーサル",
+  "reading": "でぃれくとりとらばーさる",
+  "en": "Directory traversal (Path traversal)",
+  "aliases": [
+    "パストラバーサル"
+  ],
+  "category": "Web",
+  "summary": "ファイル名を受け取る処理に「../」などを入れて，公開するつもりのないフォルダのファイルを読み書きさせる攻撃。",
+  "body": [
+    {
+      "t": "p",
+      "text": "ウェブアプリが，利用者から受け取った文字をファイル名にして，サーバの中のファイルを開くことがある。このとき「../」（一つ上のフォルダ）のような**パスの特別な部分**を取り除かずに使うと，決めたフォルダの外まで上っていけてしまう。これがディレクトリトラバーサルである（CWE-22）。"
+    },
+    {
+      "t": "nest",
+      "items": [
+        "サーバのルート（/）",
+        "/var/www/app（アプリ）",
+        "/var/www/app/files（公開してよいフォルダ）",
+        "files/../../../../etc/passwd → 4回上って / に戻り，/etc/passwd に着く"
+      ],
+      "caption": "「../」を重ねると，公開用のフォルダから外に出てしまう"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "利用者が file=report.pdf を送る",
+        "アプリが「/var/www/app/files/」＋入力 でパスを作る",
+        "攻撃者は file=../../../../etc/passwd を送る",
+        "OS が「../」を解釈して上のフォルダへ移る",
+        "公開するつもりのないファイルが返る"
+      ],
+      "caption": "固定のフォルダを前に付けるだけでは防げない"
+    },
+    {
+      "t": "h",
+      "text": "対策"
+    },
+    {
+      "t": "table",
+      "head": [
+        "対策",
+        "ねらい"
+      ],
+      "rows": [
+        [
+          "外部から受け取った値でファイル名を直接指定しない（番号などで選ばせる）",
+          "そもそもパスを組み立てさせない。根本的な対策"
+        ],
+        [
+          "固定のフォルダを決め，入力からはファイル名の部分だけ（basename など）を取り出して結合する",
+          "「../」などのフォルダの部分を捨てる"
+        ],
+        [
+          "パスを正規化（realpath など）してから，決めたフォルダの中かを確かめる",
+          "「..」やシンボリックリンクを解決した後の本当の場所で判定する"
+        ],
+        [
+          "ファイルのアクセス権限を必要なものだけにする",
+          "すり抜けたときの被害を小さくする（保険的な対策）"
+        ]
+      ]
+    },
+    {
+      "t": "terms",
+      "title": "取りちがえやすい点",
+      "items": [
+        {
+          "term": "「../」を消すだけの対策",
+          "desc": "「....//」のように，一度消すと「../」が残る形や，「%2e%2e%2f」「%252f」（二重エンコード）のような形ですり抜けられる。どの時点の文字で調べるかが大事である。"
+        },
+        {
+          "term": "Windows の区切り文字",
+          "desc": "「..\\」も上のフォルダを指す。区切り文字が「/」だけとは限らない。"
+        },
+        {
+          "term": "絶対パス",
+          "desc": "入力そのものが「/etc/passwd」のような絶対パスだと，「../」がなくても外に出られることがある。"
+        },
+        {
+          "term": "IDOR とのちがい",
+          "desc": "ディレクトリトラバーサルはファイルの**パス**を操作する。IDOR はデータの**番号（識別子）**を書き換えて，他人のデータに届く。"
+        }
+      ]
+    },
+    {
+      "t": "point",
+      "text": "試験では，ログやリクエストの中の「../」や「%2e%2e」から攻撃に気づけるか，また「固定フォルダの指定だけでは足りない理由」と「ファイル名だけを取り出す・正規化して確かめる」対策が問われやすい。"
+    }
+  ],
+  "related": [
+    "os-command-injection",
+    "idor",
+    "access-control",
+    "waf",
+    "escape",
+    "least-privilege",
+    "sast-dast",
+    "vulnerability"
+  ],
+  "sources": [
+    {
+      "title": "IPA 安全なウェブサイトの作り方（改訂第7版）",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/about.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "IPA 安全なウェブサイトの作り方 1.3 パス名パラメータの未チェック／ディレクトリ・トラバーサル",
+      "url": "https://www.ipa.go.jp/security/vuln/websecurity/parameter.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "MITRE CWE-22 Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+      "url": "https://cwe.mitre.org/data/definitions/22.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "OWASP Path Traversal",
+      "url": "https://owasp.org/www-community/attacks/Path_Traversal",
+      "checked": "2026-12-06"
+    }
+  ]
+}

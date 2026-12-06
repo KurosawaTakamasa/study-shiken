@@ -1,0 +1,71 @@
+{
+  "slug": "openid-connect",
+  "term": "OpenID Connect",
+  "reading": "おーぷんあいでぃーこねくと",
+  "en": "OpenID Connect",
+  "aliases": ["OIDC", "ID トークン"],
+  "category": "認証と認可",
+  "summary": "OAuth 2.0 の上に「利用者がだれで，いつどう認証されたか」を伝える ID トークンを足した，認証の連携のしくみ。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        { "term": "OAuth 2.0", "desc": "利用者の許可にもとづいて，アプリに「範囲を限ったアクセストークン」を渡す**認可**のしくみ。それだけでは「利用者がだれか」は決まらない。" },
+        { "term": "OP（OpenID プロバイダ）", "desc": "利用者を認証して，ID トークンを発行する側。OAuth 2.0 の認可サーバの役も兼ねる。" },
+        { "term": "RP（リライングパーティ）", "desc": "OP の認証結果を信頼して，利用者をログインさせるアプリ。OAuth 2.0 のクライアントにあたる。" },
+        { "term": "JWT", "desc": "JSON で書いた情報に署名を付けた，持ち運べるトークンの形式。ID トークンはこの形で作る。" }
+      ]
+    },
+    { "t": "h", "text": "OAuth 2.0 に何を足したのか" },
+    {
+      "t": "p",
+      "text": "OAuth 2.0 のアクセストークンは「この API を使ってよい」という許可証であり，**だれがログインしたかの証明ではない**。そこで OpenID Connect は，認可リクエストの scope に **openid** を入れると，アクセストークンとは別に **ID トークン**が返るようにした。ID トークンは「どの OP が（iss），どの RP あてに（aud），どの利用者について（sub），いつ認証したか」を書いた，OP の署名付きの JWT である。"
+    },
+    {
+      "t": "seq",
+      "actors": ["利用者", "RP", "OP"],
+      "steps": [
+        { "from": 0, "to": 1, "text": "ログインしたい" },
+        { "from": 1, "to": 0, "text": "OP へ転送（scope=openid，state，nonce）" },
+        { "from": 0, "to": 2, "text": "OP で認証する（パスワード・パスキーなど）" },
+        { "from": 2, "to": 1, "text": "認可コードを渡す（ブラウザ経由）" },
+        { "from": 1, "to": 2, "text": "認可コードでトークンを求める" },
+        { "from": 2, "to": 1, "text": "**ID トークン**とアクセストークンを返す" },
+        { "from": 1, "to": 1, "text": "ID トークンの署名・iss・aud・exp・nonce を確かめる" }
+      ],
+      "caption": "認可コードフロー。ID トークンはブラウザを通らずに RP へ届く"
+    },
+    { "t": "h", "text": "ID トークンのおもな項目（クレーム）" },
+    {
+      "t": "table",
+      "head": ["クレーム", "意味", "RP が確かめること"],
+      "rows": [
+        ["iss", "発行した OP", "信頼している OP と完全に一致するか"],
+        ["sub", "OP の中での利用者の識別子", "この値で利用者を見分ける（メールアドレスは変わりうる）"],
+        ["aud", "あて先の RP（client_id）", "自分の client_id が入っているか"],
+        ["exp・iat", "有効期限・発行時刻", "期限切れや古すぎるものでないか"],
+        ["nonce", "RP がリクエストに入れた使い捨ての値", "送った値と一致するか（使い回しを防ぐ）"]
+      ]
+    },
+    { "t": "h", "text": "取りちがえやすい点" },
+    {
+      "t": "ul",
+      "items": [
+        "**アクセストークンでログインさせない**。アクセストークンは API に示すもので，RP あての証明ではない。別のアプリあてのトークンを持ち込まれると，なりすましにつながる。ログインの判断は ID トークン（aud の確認を含む）で行う。",
+        "ID トークンは署名されているが，ふつうは**暗号化されていない**。中身はだれでも読めるので，秘密の情報を入れない。",
+        "**state** は認可の応答が自分の出したリクエストへの返事かを確かめる値（CSRF 対策），**nonce** は ID トークンの使い回しを防ぐ値。役割がちがう。",
+        "OIDC は「ID 連携（フェデレーション）」の方式の1つ。同じ目的の古くからの方式に SAML がある。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "OAuth 2.0 は認可，OpenID Connect は OAuth 2.0 に ID トークンを足した認証。試験では，RP が ID トークンのどの項目を何のために確かめるかが問われやすい。"
+    }
+  ],
+  "related": ["oauth-2-0", "jwt", "pkce", "sso", "saml", "authentication-authorization"],
+  "sources": [
+    { "title": "OpenID Connect Core 1.0", "url": "https://openid.net/specs/openid-connect-core-1_0.html", "checked": "2026-12-06" },
+    { "title": "RFC 9700 Best Current Practice for OAuth 2.0 Security", "url": "https://www.rfc-editor.org/rfc/rfc9700", "checked": "2026-12-06" }
+  ]
+}

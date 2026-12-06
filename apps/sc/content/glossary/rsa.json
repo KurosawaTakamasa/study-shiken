@@ -1,0 +1,191 @@
+{
+  "slug": "rsa",
+  "term": "RSA",
+  "reading": "あーるえすえー",
+  "en": "RSA (Rivest–Shamir–Adleman)",
+  "aliases": [
+    "RSA 暗号",
+    "IFC"
+  ],
+  "category": "暗号",
+  "summary": "大きな数の素因数分解が難しいことを土台にした公開鍵暗号。暗号化と署名の両方に使える。今は 2048 ビット以上の鍵を使う。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "はじめに押さえる言葉",
+      "items": [
+        {
+          "term": "素因数分解",
+          "desc": "33＝3×11 のように，数を素数のかけ算に分けること。何百けたもの数になると，今の計算機では現実的な時間で分けられない。"
+        },
+        {
+          "term": "mod（剰余）",
+          "desc": "割り算の余り。64 mod 33＝31。RSA の計算はすべて「n で割った余り」で行う。"
+        },
+        {
+          "term": "IFC",
+          "desc": "Integer Factorization Cryptography（素因数分解にもとづく暗号）。NIST の文書で RSA をまとめて呼ぶ名前。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "しくみ（小さな数での例）"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "2つの素数 p＝3，q＝11 を選ぶ",
+        "n＝p×q＝33。(p−1)(q−1)＝20",
+        "公開の指数 e＝3，秘密の指数 d＝7（3×7＝21 は 20 で割ると 1 余る）",
+        "公開鍵は (n, e)＝(33, 3)，秘密鍵は d＝7",
+        "暗号化：4^3 mod 33＝31",
+        "復号：31^7 mod 33＝4（元に戻る）"
+      ],
+      "caption": "n は公開しても，p と q が分からなければ d を求めにくい。実際は n を 2048 ビット以上にする"
+    },
+    {
+      "t": "h",
+      "text": "鍵長とセキュリティ強度"
+    },
+    {
+      "t": "table",
+      "head": [
+        "RSA の鍵長（n のビット数）",
+        "セキュリティ強度",
+        "くらべる共通鍵暗号"
+      ],
+      "rows": [
+        [
+          "1024 ビット",
+          "80 ビット以下",
+          "使わない"
+        ],
+        [
+          "2048 ビット",
+          "112 ビット",
+          "—"
+        ],
+        [
+          "3072 ビット",
+          "128 ビット",
+          "AES-128"
+        ],
+        [
+          "7680 ビット",
+          "192 ビット",
+          "AES-192"
+        ],
+        [
+          "15360 ビット",
+          "256 ビット",
+          "AES-256"
+        ]
+      ],
+      "caption": "NIST SP 800-57 Part 1 Rev. 5 の表2"
+    },
+    {
+      "t": "h",
+      "text": "実際に使うときの形"
+    },
+    {
+      "t": "table",
+      "head": [
+        "用途",
+        "方式",
+        "CRYPTREC 暗号リストでの扱い"
+      ],
+      "rows": [
+        [
+          "暗号化（守秘）",
+          "RSA-OAEP",
+          "電子政府推奨暗号リスト"
+        ],
+        [
+          "暗号化（守秘）",
+          "RSAES-PKCS1-v1_5",
+          "運用監視暗号リスト（互換性のためだけ）"
+        ],
+        [
+          "署名",
+          "RSA-PSS，RSASSA-PKCS1-v1_5",
+          "電子政府推奨暗号リスト"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "例のように数をそのまま累乗する「教科書どおりの RSA」は，同じ平文がいつも同じ暗号文になるなどの弱点がある。実際は OAEP や PSS という決まった手順（パディング）を加えて使う（RFC 8017）。"
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "RSA の 2048 ビットは，共通鍵暗号の 2048 ビット分の強さという意味ではない。セキュリティ強度は 112 ビットで，AES-128 より弱い。",
+        "TLS 1.3 では，RSA で鍵を暗号化して送る鍵交換（静的 RSA）はなくなった。前方秘匿性がないためである。RSA は署名（証明書）に使われる。",
+        "量子計算機（ショアのアルゴリズム）で素因数分解が速く解けるので，鍵を長くしても根本的な対策にならない。NIST IR 8547 では 2030年より後は非推奨，2035年より後は使用不可の予定である。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "RSA の安全性は素因数分解の難しさにある。鍵長 2048 ビットで強度は 112 ビット。実際は OAEP・PSS の形で使う。"
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "公開鍵・秘密鍵の中身と，何が公開されて何が秘密か。",
+        "鍵長とセキュリティ強度の対応。",
+        "RSA の鍵交換に前方秘匿性がない理由と，量子計算機の影響。"
+      ]
+    }
+  ],
+  "related": [
+    "public-key-cryptography",
+    "digital-signature",
+    "security-strength",
+    "forward-secrecy",
+    "tls-1-3",
+    "quantum-computer",
+    "pqc",
+    "ecc"
+  ],
+  "sources": [
+    {
+      "title": "RFC 8017 PKCS #1: RSA Cryptography Specifications Version 2.2",
+      "url": "https://www.rfc-editor.org/rfc/rfc8017",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST SP 800-56B Rev. 2 Pair-Wise Key-Establishment Using Integer Factorization Cryptography",
+      "url": "https://csrc.nist.gov/pubs/sp/800/56/b/r2/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST SP 800-57 Part 1 Rev. 5 Recommendation for Key Management",
+      "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2022R2，令和8年3月30日更新）",
+      "url": "https://www.cryptrec.go.jp/list.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 8446 The Transport Layer Security (TLS) Protocol Version 1.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST IR 8547 Transition to Post-Quantum Cryptography Standards（2026年10月）",
+      "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "checked": "2026-12-06"
+    }
+  ]
+}

@@ -77,6 +77,12 @@ export const SITE: CertSite = {
   mockBasis: "新しい制度",
   // SNS のカードの画像の、試験の名前の上の小さな見出し（AWS 認定のサイトは「AWS 認定」）
   ogBrand: "情報処理技術者試験",
+  /*
+    フッターの用語集へのリンク（2026-12-06。開発者の依頼「用語集的な使い方ができるように」）。
+    ヘッダーとスマホのタブバーは全サイト共通の並びなので、このサイトだけのページはフッターに置く（cert-ui の site.ts の footerLinks）。
+    記事の一覧（/articles）からもリンクする。
+  */
+  footerLinks: [{ href: "/glossary", label: "用語集" }],
 };
 
 /**

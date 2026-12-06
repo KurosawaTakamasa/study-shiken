@@ -1,0 +1,151 @@
+{
+  "slug": "xor",
+  "term": "排他的論理和",
+  "reading": "はいたてきろんりわ",
+  "en": "Exclusive OR (XOR)",
+  "aliases": [
+    "XOR",
+    "⊕"
+  ],
+  "category": "暗号",
+  "summary": "2つのビットが異なれば1，同じなら0になる演算。同じ値を2回 XOR すると元に戻るため，暗号の部品として広く使われる。",
+  "body": [
+    {
+      "t": "table",
+      "head": [
+        "A",
+        "B",
+        "A ⊕ B"
+      ],
+      "rows": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0"
+        ]
+      ],
+      "caption": "真理値表。「どちらか一方だけが1」のときに1になる"
+    },
+    {
+      "t": "h",
+      "text": "暗号で使われる性質"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "A ⊕ 0 = A（0 と XOR しても変わらない）",
+        "A ⊕ A = 0（同じ値どうしは打ち消し合う）",
+        "(P ⊕ K) ⊕ K = P（**同じ鍵で2回 XOR すると元に戻る**。暗号化と復号が同じ操作になる）",
+        "順番を入れ替えても結果は同じ（A ⊕ B = B ⊕ A，(A ⊕ B) ⊕ C = A ⊕ (B ⊕ C)）"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "計算の例（8ビット）"
+    },
+    {
+      "t": "code",
+      "lang": "text",
+      "text": "平文     P = 1011 0010\n鍵ストリーム K = 0110 1100\n暗号文 C = P ⊕ K = 1101 1110\n復号     C ⊕ K = 1011 0010（= P に戻る）",
+      "caption": "ビットごとに XOR する。ストリーム暗号や CTR モードの基本の形"
+    },
+    {
+      "t": "h",
+      "text": "XOR が出てくる場面"
+    },
+    {
+      "t": "table",
+      "head": [
+        "場面",
+        "使われ方"
+      ],
+      "rows": [
+        [
+          "ストリーム暗号・CTR モード",
+          "鍵から作った乱数列（鍵ストリーム）と平文を XOR する"
+        ],
+        [
+          "CBC モード",
+          "平文ブロックを，1つ前の暗号文ブロック（最初は初期化ベクトル）と XOR してから暗号化する"
+        ],
+        [
+          "HMAC",
+          "鍵を ipad（0x36 の並び）・opad（0x5C の並び）と XOR して内側・外側のハッシュに使う"
+        ],
+        [
+          "RAID 5 のパリティ",
+          "データの XOR を保存し，1台が壊れても残りとの XOR で復元する"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**XOR そのものは暗号ではない。** 安全かどうかは鍵（鍵ストリーム）の作り方で決まる。短い鍵をくり返し使う XOR は簡単に解読される。",
+        "**同じ鍵ストリームを2回使うと危ない。** C1 ⊕ C2 = P1 ⊕ P2 となり，鍵が消えて平文どうしの関係が漏れる。CTR モードや GCM でナンスの使い回しが禁じられるのはこのため。",
+        "XOR で暗号化しただけでは改ざんに気づけない。暗号文のビットを反転すると，復号後の平文の同じ位置のビットがそのまま反転する。改ざん検知には MAC や認証付き暗号を使う。",
+        "論理和（OR）とはちがう。OR は「1と1」で 1，XOR は「1と1」で 0。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "XOR の計算を手で行い，暗号文や平文を求められるか。",
+        "鍵ストリームの使い回しで何が漏れるかを，XOR の性質から説明できるか。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "XOR＝異なれば1。同じ値で2回 XOR すると元に戻る。安全さは鍵ストリームしだいで，使い回すと平文の関係が漏れ，改ざんも防げない。"
+    }
+  ],
+  "related": [
+    "stream-cipher",
+    "block-cipher-mode",
+    "initialization-vector",
+    "nonce",
+    "hmac",
+    "aead",
+    "block-cipher"
+  ],
+  "sources": [
+    {
+      "title": "NIST SP 800-38A Recommendation for Block Cipher Modes of Operation",
+      "url": "https://csrc.nist.gov/pubs/sp/800/38/a/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 2104 HMAC: Keyed-Hashing for Message Authentication",
+      "url": "https://www.rfc-editor.org/rfc/rfc2104",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST FIPS 198-1 The Keyed-Hash Message Authentication Code (HMAC)",
+      "url": "https://csrc.nist.gov/pubs/fips/198-1/final",
+      "checked": "2026-12-06"
+    }
+  ]
+}

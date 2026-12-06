@@ -1,0 +1,148 @@
+{
+  "slug": "aead",
+  "term": "認証付き暗号",
+  "reading": "にんしょうつきあんごう",
+  "en": "Authenticated Encryption with Associated Data (AEAD)",
+  "aliases": [
+    "AEAD",
+    "AES-GCM",
+    "GCM",
+    "認証タグ",
+    "追加認証データ",
+    "ChaCha20-Poly1305",
+    "Poly1305"
+  ],
+  "category": "暗号",
+  "summary": "暗号化（秘密を守る）と改ざんの検知（完全性・真正性）を1回の処理でまとめて行う共通鍵暗号の使い方。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "機密性と完全性",
+          "desc": "**機密性**は中身を読まれないこと，**完全性**は中身を書き換えられていないこと。ふつうの暗号化だけでは，書き換えを見つけられない。"
+        },
+        {
+          "term": "認証タグ",
+          "desc": "暗号文に付ける短い値（GCM では多くの場合 128 ビット）。鍵を知らない人には正しいタグを作れないので，書き換えると検証で分かる。"
+        },
+        {
+          "term": "追加認証データ（AD）",
+          "desc": "**暗号化はしないが改ざんは検知したい**データ。通信のヘッダや連番など，中継のために読める必要がある部分に使う。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "しくみ：入力と出力"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "入力：鍵 K・ナンス N・平文 P・追加認証データ A",
+        "暗号化：P を暗号文にし，P と A のどちらの書き換えも見つけられるタグを作る",
+        "送る：N・A・暗号文・タグ",
+        "復号：まずタグを検証し，合わなければ何も出さずに失敗とする"
+      ],
+      "caption": "RFC 5116 が定める AEAD の形。A は暗号化されないが，タグで守られる"
+    },
+    {
+      "t": "table",
+      "head": [
+        "方式",
+        "中身",
+        "主な規格"
+      ],
+      "rows": [
+        [
+          "AES-GCM",
+          "AES の CTR モードで暗号化し，GHASH でタグを作る",
+          "NIST SP 800-38D"
+        ],
+        [
+          "AES-CCM",
+          "AES の CTR モードと CBC-MAC を組み合わせる",
+          "NIST SP 800-38C"
+        ],
+        [
+          "ChaCha20-Poly1305",
+          "ストリーム暗号 ChaCha20 と MAC の Poly1305 を組み合わせる",
+          "RFC 8439"
+        ]
+      ],
+      "caption": "どれも CRYPTREC 暗号リスト（電子政府推奨暗号リスト）に載っている。TLS 1.3 は AEAD の暗号スイートだけを使う"
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**同じ鍵でナンスを使い回してはならない。** GCM で使い回すと，2つの暗号文から平文の関係が漏れるうえ，タグの偽造もできるようになる。ナンスは秘密でなくてよいが，鍵ごとに**一意**であることが必要。",
+        "**追加認証データは暗号化されない。** 「認証される＝隠される」ではない。隠したい情報は平文の側に入れる。",
+        "タグの検証に失敗したら，復号した中身を一部でも使ってはならない。途中まで処理すると，攻撃の手がかりになる。",
+        "AEAD は「だれが送ったか」を第三者に証明するものではない。鍵を共有している人ならだれでもタグを作れるので，否認防止にはデジタル署名を使う。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "暗号化だけの方式（CBC など）とくらべて，改ざんを検知できる点。",
+        "ナンス（初期化ベクトル）の一意性が守られないときに起きること。",
+        "追加認証データに何を入れるか（読める必要があるが書き換えられては困る部分）。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "AEAD＝暗号化と改ざん検知をまとめて行う。ナンスは鍵ごとに一意，追加認証データは隠れないが守られる，タグが合わなければ何も使わない。"
+    }
+  ],
+  "related": [
+    "block-cipher-mode",
+    "aes",
+    "nonce",
+    "initialization-vector",
+    "hmac",
+    "stream-cipher",
+    "tls-1-3",
+    "symmetric-key-cryptography"
+  ],
+  "sources": [
+    {
+      "title": "RFC 5116 An Interface and Algorithms for Authenticated Encryption",
+      "url": "https://www.rfc-editor.org/rfc/rfc5116",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST SP 800-38D Galois/Counter Mode (GCM) and GMAC",
+      "url": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST SP 800-38C The CCM Mode for Authentication and Confidentiality",
+      "url": "https://csrc.nist.gov/pubs/sp/800/38/c/upd1/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 8439 ChaCha20 and Poly1305 for IETF Protocols",
+      "url": "https://www.rfc-editor.org/rfc/rfc8439",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 8446 The Transport Layer Security (TLS) Protocol Version 1.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "CRYPTREC 暗号リスト（CRYPTREC LS-0001-2022R2，最終更新 2026年3月30日）",
+      "url": "https://www.cryptrec.go.jp/list/cryptrec-ls-0001-2022r2.pdf",
+      "checked": "2026-12-06"
+    }
+  ]
+}

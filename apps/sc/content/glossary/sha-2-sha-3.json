@@ -1,0 +1,172 @@
+{
+  "slug": "sha-2-sha-3",
+  "term": "SHA-2 と SHA-3",
+  "reading": "しゃつーとしゃすりー",
+  "en": "SHA-2 and SHA-3",
+  "aliases": [
+    "SHA-256",
+    "SHA-2",
+    "SHA-3",
+    "SHA-1",
+    "MD5"
+  ],
+  "category": "暗号",
+  "summary": "NIST が定めた暗号学的ハッシュ関数の系列。今は SHA-256 などの SHA-2 と，しくみのちがう SHA-3 を使う。SHA-1・MD5 は新しく使わない。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "はじめに押さえる言葉",
+      "items": [
+        {
+          "term": "SHA",
+          "desc": "Secure Hash Algorithm の略。米国の標準（FIPS）として定められたハッシュ関数の名前。"
+        },
+        {
+          "term": "出力長",
+          "desc": "ハッシュ値のビット数。SHA-256 なら 256 ビット。衝突を探す手間は，およそ出力長の半分のビット数（2^128 回など）になる。"
+        },
+        {
+          "term": "スポンジ構造",
+          "desc": "SHA-3 のしくみ。入力を大きな内部状態に「吸い込み」，かき混ぜてから出力を「しぼり出す」。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "主なハッシュ関数の一覧"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "出力長（ビット）",
+        "今の扱い"
+      ],
+      "rows": [
+        [
+          "MD5",
+          "128",
+          "衝突が簡単に作れる。安全のためには使わない"
+        ],
+        [
+          "SHA-1",
+          "160",
+          "衝突が見つかっている。CRYPTREC では運用監視暗号リスト（互換性のためだけ）"
+        ],
+        [
+          "SHA-256・SHA-384・SHA-512（SHA-2）",
+          "256・384・512",
+          "電子政府推奨暗号リストに載っている。広く使われる"
+        ],
+        [
+          "SHA3-256・SHA3-384・SHA3-512（SHA-3）",
+          "256・384・512",
+          "電子政府推奨暗号リストに載っている"
+        ]
+      ],
+      "caption": "CRYPTREC 暗号リスト（令和8年3月30日更新の版）による"
+    },
+    {
+      "t": "h",
+      "text": "SHA-2 と SHA-3 のしくみのちがい"
+    },
+    {
+      "t": "table",
+      "head": [
+        "くらべる点",
+        "SHA-2",
+        "SHA-3"
+      ],
+      "rows": [
+        [
+          "定めた文書",
+          "FIPS 180-4",
+          "FIPS 202"
+        ],
+        [
+          "しくみ",
+          "ブロックごとに状態を更新していく反復型（マークル・ダンガード構造）",
+          "スポンジ構造（もとは Keccak という方式）"
+        ],
+        [
+          "長さ拡張攻撃",
+          "SHA-256・SHA-512 は受ける（出力を切り詰めた SHA-384 などは受けにくい）。「鍵‖データ」のハッシュ値を MAC 代わりにすると危ない",
+          "受けない"
+        ],
+        [
+          "出力長を自由に選べる関数",
+          "なし",
+          "SHAKE128・SHAKE256 がある"
+        ]
+      ]
+    },
+    {
+      "t": "p",
+      "text": "**長さ拡張攻撃**とは，H(秘密‖データ) の値とデータの長さが分かると，秘密を知らなくても，データの後ろに付け足した文のハッシュ値を計算できてしまう攻撃である。鍵つきで改ざんを確かめたいときは，SHA-2 をそのまま使わず HMAC を使う。"
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "SHA-3 は「SHA-2 が破られたので作られた後継」ではない。SHA-2 は今も安全とされ，SHA-3 はしくみのちがう**もう1つの選択肢**として用意された。",
+        "SHA-256 の「256」は出力長で，入力の長さの上限ではない。",
+        "SHA-1 は「原像はまだ求められない」が，「衝突は作れる」。署名など衝突が問題になる用途では使えない。",
+        "NIST IR 8547（2026年10月）では，SHA-1 は FIPS の検証を受けた暗号モジュールでは **2030年より後は使えない** 予定とされている。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "新しく使うのは SHA-2（SHA-256 以上）か SHA-3。MD5・SHA-1 は衝突が見つかっているので，安全のための用途には選ばない。"
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "推奨されるハッシュ関数と，使ってはいけないハッシュ関数の見分け。",
+        "出力長と，衝突・原像に対する強さ（セキュリティ強度）の関係。",
+        "MAC を作るときに，ハッシュ関数をそのままつなげて使わず HMAC を使う理由。"
+      ]
+    }
+  ],
+  "related": [
+    "hash-function",
+    "hmac",
+    "cryptrec",
+    "security-strength",
+    "digital-signature",
+    "compromise"
+  ],
+  "sources": [
+    {
+      "title": "NIST FIPS 180-4 Secure Hash Standard (SHS)",
+      "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST FIPS 202 SHA-3 Standard",
+      "url": "https://csrc.nist.gov/pubs/fips/202/final",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "CRYPTREC 暗号リスト（電子政府推奨暗号リスト。CRYPTREC LS-0001-2022R2，令和8年3月30日更新）",
+      "url": "https://www.cryptrec.go.jp/list.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 6151 Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms",
+      "url": "https://www.rfc-editor.org/rfc/rfc6151",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "NIST IR 8547 Transition to Post-Quantum Cryptography Standards（2026年10月）",
+      "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+      "checked": "2026-12-06"
+    }
+  ]
+}

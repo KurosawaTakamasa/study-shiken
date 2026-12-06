@@ -1,0 +1,160 @@
+{
+  "slug": "doh-dot",
+  "term": "DoH と DoT",
+  "reading": "ドー と ドット",
+  "en": "DNS over HTTPS / DNS over TLS",
+  "aliases": [
+    "DoH",
+    "DoT",
+    "DNS over HTTPS",
+    "DNS over TLS"
+  ],
+  "category": "DNS とメール",
+  "summary": "利用者の端末とキャッシュ DNS サーバの間の DNS の問い合わせを，TLS で暗号化して盗聴や改ざんを防ぐ方式。DoT は専用のポート，DoH は HTTPS を使う。",
+  "body": [
+    {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "スタブリゾルバ",
+          "desc": "PC やスマホの中で名前解決を頼む部分。ふつうは平文の UDP 53 番でキャッシュ DNS サーバに問い合わせる。"
+        },
+        {
+          "term": "キャッシュ DNS サーバ",
+          "desc": "利用者に代わって権威 DNS サーバへ問い合わせ，答えを一時的に覚えておくサーバ（フルリゾルバ）。"
+        },
+        {
+          "term": "TLS",
+          "desc": "通信を暗号化し，相手のサーバを証明書で確かめるしくみ。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "どこを守るか"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "端末（スタブリゾルバ）",
+        "キャッシュ DNS サーバ",
+        "権威 DNS サーバ"
+      ],
+      "caption": "DoH・DoT が暗号化するのは，おもに左の区間（端末とキャッシュ DNS サーバの間）"
+    },
+    {
+      "t": "h",
+      "text": "DoT と DoH のちがい"
+    },
+    {
+      "t": "table",
+      "head": [
+        "観点",
+        "DoT",
+        "DoH"
+      ],
+      "rows": [
+        [
+          "仕様",
+          "RFC 7858",
+          "RFC 8484"
+        ],
+        [
+          "運ぶ方法",
+          "TLS の上で DNS のメッセージをそのまま送る",
+          "HTTPS の要求・応答として送る（形式は application/dns-message）"
+        ],
+        [
+          "ポート",
+          "TCP 853 番（専用）",
+          "TCP 443 番（ふつうの HTTPS と同じ）"
+        ],
+        [
+          "ネットワークの管理者から",
+          "ポート番号で DoT だと分かり，許可や遮断を決めやすい",
+          "ほかの HTTPS の通信と見分けにくい"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "守れるもの・守れないもの"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "DoH・DoT で"
+      ],
+      "rows": [
+        [
+          "途中の盗聴（どの名前を引いたか）",
+          "守れる"
+        ],
+        [
+          "途中での応答の書き換え",
+          "守れる（TLS の改ざん検知とサーバの認証による）"
+        ],
+        [
+          "キャッシュ DNS サーバ自身による記録",
+          "守れない（サーバは問い合わせの中身を見る）"
+        ],
+        [
+          "権威 DNS サーバが返すデータの正しさ",
+          "守れない（これは DNSSEC の役目）"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "取りちがえやすい点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "DoH・DoT は**通信路**を守るしくみで，DNSSEC は**データ**に署名して正しさを示すしくみ。互いの代わりにはならない。",
+        "暗号化しても，接続先の IP アドレスや TLS の通信の量などから，何をしているかの一部は推測されうる。",
+        "組織の中で端末やブラウザが外部の DoH サーバを直接使うと，組織の DNS でのフィルタリングや記録を通らなくなる。組織として使うキャッシュ DNS サーバを決め，端末の設定を管理する必要がある。",
+        "マルウェアが DoH を使って C&C サーバの名前を引いたり，通信を DNS に隠したりする例もある。"
+      ]
+    },
+    {
+      "t": "h",
+      "text": "試験での問われ方の観点"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "DNS の盗聴や改ざんへの対策として，DoH・DoT・DNSSEC のどれが何を守るか。",
+        "ファイアウォールやプロキシでの扱い（853 番と 443 番のちがい）。",
+        "組織の DNS の監視をすり抜ける通信への対処。"
+      ]
+    },
+    {
+      "t": "point",
+      "text": "DoT は 853 番の専用ポート，DoH は 443 番の HTTPS。どちらも端末とキャッシュ DNS サーバの間を暗号化し，データの正しさは DNSSEC が受け持つ。"
+    }
+  ],
+  "related": [
+    "dns",
+    "tls",
+    "dnssec",
+    "dns-cache-poisoning",
+    "port-number",
+    "proxy-server",
+    "c2-server"
+  ],
+  "sources": [
+    {
+      "title": "RFC 8484 DNS Queries over HTTPS (DoH)",
+      "url": "https://www.rfc-editor.org/rfc/rfc8484.html",
+      "checked": "2026-12-06"
+    },
+    {
+      "title": "RFC 7858 Specification for DNS over Transport Layer Security (TLS)",
+      "url": "https://www.rfc-editor.org/rfc/rfc7858.html",
+      "checked": "2026-12-06"
+    }
+  ]
+}
