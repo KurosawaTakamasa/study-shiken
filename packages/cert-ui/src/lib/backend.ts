@@ -158,9 +158,15 @@ export type SingleBatch = {
  * @param exam 試験の ID
  * @param domains 分野の番号の一覧（1〜4）。null ならすべての分野
  * @param order 出し方（おすすめ順・ランダム・未解答だけ・間違えた問題だけ。packages/cert-core/src/single.ts）
+ * @param shuffle 未解答の問題をランダムにするか（2026-12-06。省略は順番どおり。おすすめ順・未解答だけのときだけ効く）
  */
-export async function fetchSingle(exam: ExamId, domains: readonly DomainId[] | null, order: SingleOrder = "recommended"): Promise<SingleBatch> {
-  return callApi<SingleBatch>("getCertSingle", { exam, domains: domains ? [...domains] : null, order });
+export async function fetchSingle(
+  exam: ExamId,
+  domains: readonly DomainId[] | null,
+  order: SingleOrder = "recommended",
+  shuffle = false,
+): Promise<SingleBatch> {
+  return callApi<SingleBatch>("getCertSingle", { exam, domains: domains ? [...domains] : null, order, shuffle });
 }
 
 /**

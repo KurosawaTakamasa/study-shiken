@@ -16,6 +16,12 @@
       間違えた問題だけ … 最後に解いたときに間違えた問題だけ
   「最後に解いたとき」は、模擬試験・練習・1問ずつのどこで解いた記録も使います（AifAnswerHistory）。
 
+  ■ 未解答の問題の順番（2026-12-06 開発者の依頼）
+    おすすめ順・未解答だけでは、未解答の問題を「順番どおり（ID の順。既定）」か「ランダム」かを選べます。
+    ランダムにしても、でたらめにするのは未解答の問題のまとまりの中だけで、おすすめ順の「→ 間違えた → 正解した」は今のままです。
+    問題は10問ずつ受け取るので、ランダムの並びは受け取るたびに、残っている未解答の問題から選び直します
+    （解いた問題は未解答から外れるので、同じ問題が2回出ることはない）。
+
   DB に触れない純粋な関数なので、single.test.ts で単体テストしています。
 */
 
@@ -50,6 +56,30 @@ export function parseOrder(raw: unknown): SingleOrder | null {
 }
 
 /**
+ * その出し方で「未解答の問題の順番」（順番どおり／ランダム）を選べるか（2026-12-06）。
+ * 未解答の問題を並べるのは、おすすめ順（先頭が未解答）と未解答だけの2つだけなので、この2つで true。
+ * 画面ではこの2つのときだけ選択を出し、サーバーもこの2つのときだけ値を使います。
+ *
+ * @param order 出し方
+ * @returns 選べるなら true
+ */
+export function canShuffleUnanswered(order: SingleOrder): boolean {
+  return order === "recommended" || order === "unanswered";
+}
+
+/**
+ * 画面から届いた「未解答の問題をランダムにするか」を確かめる（2026-12-06）。
+ * 画面から届く値は書き換えられるので、true・false（と省略）だけを受け付けます。
+ *
+ * @param raw 届いた値（省略なら null や undefined）
+ * @returns ランダムにするなら true。省略なら false（順番どおり＝今までの動き）。それ以外の値なら null（API はエラーにする）
+ */
+export function parseShuffle(raw: unknown): boolean | null {
+  if (raw === null || raw === undefined) return false;
+  return typeof raw === "boolean" ? raw : null;
+}
+
+/**
  * URL のクエリ（"?order=wrong" など）から、1問ずつのモードで最初に選んでおく出し方を読む（2026-11-30）。
  *
  * マイページの「1問ずつの記録」のボタン（「間違えた問題を解き直す」→ /single?order=wrong、
@@ -64,6 +94,18 @@ export function parseOrderQuery(search: string): SingleOrder {
   // URLSearchParams ＝ ブラウザにも Node.js にもある、クエリを読むための道具
   const raw = new URLSearchParams(search).get("order");
   return SINGLE_ORDERS.find((o) => o.id === raw)?.id ?? "recommended";
+}
+
+/**
+ * URL のクエリ（"?order=unanswered&shuffle=1" など）から、未解答の問題をランダムにするかを読む（2026-12-06）。
+ * クエリはだれでも書き換えられるので、決めた値 "1" のときだけランダムにし、ほかの値・なしは「順番どおり」にします。
+ * （選んでおくだけで、どの問題を返すかは、サーバーが parseShuffle で確かめてから決める）
+ *
+ * @param search URL のクエリの文字列
+ * @returns ランダムにするなら true
+ */
+export function parseShuffleQuery(search: string): boolean {
+  return new URLSearchParams(search).get("shuffle") === "1";
 }
 
 /**
@@ -159,6 +201,8 @@ export type SingleCounts = { total: number; unanswered: number; wrong: number; c
  * @param domain 分野で絞るなら分野の番号か、その一覧（2026-12-01。一覧のどれかに入る問題。空の一覧なら0問）。null ならすべての分野
  * @param limit 返す数（ふつうは SINGLE_BATCH）
  * @param order 出し方（省略ならおすすめ順）
+ * @param shuffleUnanswered 未解答の問題を、でたらめな順にするか（2026-12-06。おすすめ順・未解答だけのときだけ効く。
+ *   ほかの出し方では、渡されても使わない）
  * @param random ランダムのときに使う、0 以上 1 未満の数を返す関数（テストでは決まった数を返す関数を渡す）
  * @returns 出す問題の ID の並びと、絞り込んだ範囲の問題の数の内訳
  */
@@ -168,13 +212,17 @@ export function pickSingle(
   domain: DomainId | readonly DomainId[] | null,
   limit: number = SINGLE_BATCH,
   order: SingleOrder = "recommended",
+  shuffleUnanswered = false,
   random: () => number = Math.random,
 ): { ids: string[]; counts: SingleCounts } {
   const last = lastResults(history);
   // 1つの番号も一覧にそろえてから絞る（Array.isArray ＝ 一覧（配列）かどうかを調べる）
   const domains: readonly DomainId[] | null = domain === null ? null : Array.isArray(domain) ? domain : [domain as DomainId];
   const inScope = pool.filter((q) => domains === null || domains.includes(q.domain)).map((q) => q.id).sort();
-  const unanswered = inScope.filter((id) => !last.has(id));
+  const unansweredById = inScope.filter((id) => !last.has(id));
+  // 未解答の問題のまとまりの中だけを、でたらめな順にする（選べる出し方で、ランダムを選んだときだけ）
+  const unanswered =
+    shuffleUnanswered && canShuffleUnanswered(order) ? shuffle(unansweredById, random) : unansweredById;
   const wrong = inScope.filter((id) => last.get(id)?.correct === false);
   // 正解した問題は、古く解いたものから（しばらく解いていない問題を先に復習する）
   const correct = inScope

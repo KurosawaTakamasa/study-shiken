@@ -59,7 +59,7 @@ import { chosenText, gradeSet, parseAnswerMap } from "@study-shiken/cert-core/gr
 import { summarizeMyStats, summarizeSingleStats } from "@study-shiken/cert-core/my-stats";
 import { canSave, decideSubmission, durationSec } from "@study-shiken/cert-core/session";
 import type { CertSet } from "@study-shiken/cert-core/sets";
-import { countByDomain, parseDomainList, parseOrder, pickSingle, SINGLE_BATCH } from "@study-shiken/cert-core/single";
+import { countByDomain, parseDomainList, parseOrder, parseShuffle, pickSingle, SINGLE_BATCH } from "@study-shiken/cert-core/single";
 import { Hono } from "hono";
 
 import { jstDate } from "../../../fe/shared/date";
@@ -529,10 +529,12 @@ certRoutes.post("/getCertReview", async (c) => {
 // ---------------------------------------------------------------
 
 /**
- * 受け取る値：{ exam, domains?, order? }
+ * 受け取る値：{ exam, domains?, order?, shuffle? }
  *   domains … 分野の一覧（例 [1, 3]）。省略したらすべての分野
  *   order … 出し方。recommended（未解答 → 間違えた → 正解した）・random・unanswered（未解答だけ）・wrong（間違えた問題だけ）。
  *           省略したらおすすめ順
+ *   shuffle … 未解答の問題をランダムにするか（true・false。2026-12-06）。省略したら順番どおり。
+ *             おすすめ順・未解答だけのときだけ使い、ほかの出し方では使わない（pickSingle の中で決める）
  * 返す値：{ counts, domainCounts, questions }
  *   counts … 範囲の問題の数の内訳（まだ解いていない・前に間違えた・前に正解した）
  *   domainCounts … 分野ごとの問題の数（画面のチェックの枠の横に出す）
@@ -558,10 +560,13 @@ certRoutes.post("/getCertSingle", async (c) => {
   // 出し方も、知っている値だけを受け付ける（画面から届く値は書き換えられるため）
   const order = parseOrder(body.order);
   if (order === null) throw new ApiError(400, "出し方の指定が正しくありません");
+  // 未解答の問題の順番も、true・false（と省略）だけを受け付ける（2026-12-06）
+  const shuffle = parseShuffle(body.shuffle);
+  if (shuffle === null) throw new ApiError(400, "未解答の問題の順番の指定が正しくありません");
 
   const history = await listOwnCertHistory(c.env.DB, userId, exam);
   const pool = allCertQuestions(exam).map((q) => ({ id: q.id, domain: q.domain }));
-  const { ids, counts } = pickSingle(pool, history, domains, SINGLE_BATCH, order);
+  const { ids, counts } = pickSingle(pool, history, domains, SINGLE_BATCH, order, shuffle);
   return c.json({
     counts,
     domainCounts: countByDomain(spec, pool),

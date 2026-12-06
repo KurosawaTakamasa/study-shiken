@@ -541,6 +541,13 @@ describe.each(["clf", "saa"] as const)("%s", (exam: ExamId) => {
       const badOrder = await api.call<{ error: string }>("getCertSingle", { exam, order: "hard" }, other);
       expect(badOrder.status).toBe(400);
       expect(badOrder.json.error).toMatch(/出し方/);
+      // 未解答の問題の順番（2026-12-06）：true・false・省略だけ
+      const shuffled = await api.call<{ questions: Q[] }>("getCertSingle", { exam, order: "unanswered", shuffle: true }, other);
+      expect(shuffled.status).toBe(200);
+      expect(JSON.stringify(shuffled.json)).not.toMatch(KEY_FIELDS);
+      const badShuffle = await api.call<{ error: string }>("getCertSingle", { exam, shuffle: "1" }, other);
+      expect(badShuffle.status).toBe(400);
+      expect(badShuffle.json.error).toMatch(/順番/);
     });
 
     it("存在しない問題は 404", async () => {

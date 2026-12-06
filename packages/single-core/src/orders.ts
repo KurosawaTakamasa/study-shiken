@@ -12,6 +12,12 @@
 
   同じグループの中は、問題の ID の順にします（毎回同じ順になり、テストで確かめやすいため）。
 
+  ■ 未解答の問題の順番（2026-12-06 開発者の依頼）
+    出し方が「おすすめ順」か「未解答だけ」のときは、未解答の問題を「順番どおり（ID の順）」か「ランダム」かを選べます。
+    ランダムにしても、でたらめにするのは未解答の問題のまとまりの中だけです。
+    おすすめ順の「→ 間違えた → 正解した」の部分は、今までどおりの順にします（復習の順番を崩さないため）。
+    ほかの出し方（ランダム・間違えただけ）では、未解答の問題を順に並べる場面がないので、この選択は使いません。
+
   ■ 範囲（グループ）
     範囲の区切りは試験ごとに違います（情報Ⅰは指導要領の分野 (1)〜(4)、生物は分野＝授業資料の章 1〜6）。
     そこで、問題ごとの「グループ」（group）を数でも文字でも受け取れるようにしています（ジェネリクス。下の <G>）。
@@ -56,12 +62,36 @@ export function parseOrder(raw: unknown): SingleOrder {
 }
 
 /**
+ * その出し方で「未解答の問題の順番」を選べるか（画面に選択を出すか・値を使うか）。
+ * 未解答の問題を並べるのは、おすすめ順（先頭が未解答）と未解答だけの2つだけなので、この2つで true。
+ *
+ * @param order 出し方
+ * @returns 選べるなら true
+ */
+export function canShuffleUnanswered(order: SingleOrder): boolean {
+  return order === "recommended" || order === "unanswered";
+}
+
+/**
+ * URL の ?shuffle= から、未解答の問題をランダムにするかを読む（2026-12-06）。
+ * URL はだれでも書き換えられるので、決めた値 "1" のときだけランダムにし、ほかの値・なしは「順番どおり」（今までの動き）にします。
+ *
+ * @param raw 届いた値（なければ null）
+ * @returns ランダムにするなら true
+ */
+export function parseShuffle(raw: string | null | undefined): boolean {
+  return raw === "1";
+}
+
+/**
  * 出し方の名前（画面に出す文字）。
  *
  * @param order 出し方
+ * @param shuffle 未解答の問題をランダムにしたか（2026-12-06。選べる出し方でランダムなら、名前のうしろに「・未解答の問題はランダム」を足す）
  */
-export function orderLabel(order: SingleOrder): string {
-  return SINGLE_ORDERS.find((o) => o.id === order)?.label ?? order;
+export function orderLabel(order: SingleOrder, shuffle = false): string {
+  const label = SINGLE_ORDERS.find((o) => o.id === order)?.label ?? order;
+  return shuffle && canShuffleUnanswered(order) ? `${label}・未解答の問題はランダム` : label;
 }
 
 /**
@@ -110,6 +140,8 @@ export function inGroups<G extends string | number>(g: G, group: G | readonly G[
  *   配列を渡すと、その中のどれかのグループの問題を出す（2026-12-01。分野をチェックの枠で複数選べるようにした。
  *   参考：過去問道場の「分野を指定して出題」）。空の配列は「1つも選んでいない」なので、問題は0問になる
  * @param order 出し方
+ * @param shuffleUnanswered 未解答の問題を、でたらめな順にするか（2026-12-06。おすすめ順・未解答だけのときだけ効く。
+ *   ほかの出し方では、渡されても使わない）
  * @param random ランダムのときに使う、0 以上 1 未満の数を返す関数（テストでは決まった数を返す関数を渡す）
  * @returns 出す問題の ID の並びと、範囲の問題の数の内訳（内訳は、どの出し方でも範囲全体のもの）
  */
@@ -118,6 +150,7 @@ export function pickSingle<G extends string | number>(
   attempts: readonly SingleAttempt[],
   group: G | readonly G[] | null,
   order: SingleOrder = "recommended",
+  shuffleUnanswered = false,
   random: () => number = Math.random,
 ): { ids: string[]; counts: SingleCounts } {
   const last = lastResults(attempts);
@@ -125,7 +158,10 @@ export function pickSingle<G extends string | number>(
     .filter((q) => inGroups(q.group, group))
     .map((q) => q.id)
     .sort();
-  const unanswered = inScope.filter((id) => !last.has(id));
+  const unansweredById = inScope.filter((id) => !last.has(id));
+  // 未解答の問題のまとまりの中だけを、でたらめな順にする（選べる出し方で、ランダムを選んだときだけ）
+  const unanswered =
+    shuffleUnanswered && canShuffleUnanswered(order) ? shuffle(unansweredById, random) : unansweredById;
   const wrong = inScope.filter((id) => last.get(id)?.correct === false);
   // 正解した問題は、古く解いたものから（しばらく解いていない問題を先に復習する）
   const correct = inScope

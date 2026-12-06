@@ -12,6 +12,8 @@
          出題範囲（分野(1)〜(4)をチェックの枠でいくつでも）と、出し方（おすすめ順・ランダム・未解答だけ・間違えた問題だけ）を選び、
          「開始する」を押す。開いただけでは問題を読み込まない（選ぶ前に読み込んでも、むだになるため）。
          URL の ?order=wrong などで来たときは、その出し方を選んだ状態で始まる（記録のページの「間違えた問題を解き直す」）。
+         出し方が「おすすめ順」か「未解答だけ」のときは、そのすぐ下で「未解答の問題の順番」（順番どおり／ランダム）も選べる
+         （2026-12-06。URL の ?shuffle=1 でランダムを選んでおける。packages/ui の UnansweredOrderChoice）。
          分野は ?area=3（1つ。今までの形）や ?area=1,3（複数。2026-12-01 から）でも選べる。
     2. 解いている（solving）
          「開始する」で、端末の中の記録から出す順番をすべて決め（packages/single-core の pickSingle）、
@@ -32,15 +34,26 @@
 */
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 
 import type { GradedQuestion } from "@study-shiken/joho1-core/grading";
 import { AREAS, type AreaId } from "@study-shiken/joho1-core/topics";
 import type { BlankAnswers, PublicQuestion } from "@study-shiken/joho1-core/types";
-import { ORDER_NOTES, orderLabel, parseOrder, pickSingle, SINGLE_BATCH, SINGLE_ORDERS, type SingleOrder } from "@study-shiken/single-core/orders";
+import {
+  canShuffleUnanswered,
+  ORDER_NOTES,
+  orderLabel,
+  parseOrder,
+  parseShuffle,
+  pickSingle,
+  SINGLE_BATCH,
+  SINGLE_ORDERS,
+  type SingleOrder,
+} from "@study-shiken/single-core/orders";
 import { summarizeSession, type CatalogItem } from "@study-shiken/single-core/stats";
 import { CheckTiles } from "@study-shiken/ui/CheckTiles";
 import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
+import { UnansweredOrderChoice } from "@study-shiken/ui/UnansweredOrderChoice";
 
 import { getSingleQuestions, gradeSingle } from "@/app/actions";
 import { AnswerSheet } from "@/components/exam/AnswerSheet";
@@ -75,6 +88,8 @@ export function SingleView({
   // 範囲：選んだ分野の番号の配列（AREAS の順。すべて選んでいれば「すべての分野」。空なら開始できない）
   const [areas, setAreas] = useState<AreaId[]>(() => parseAreas(params.get("area")));
   const [order, setOrder] = useState<SingleOrder>(() => parseOrder(params.get("order"))); // 出し方
+  // 未解答の問題の順番（2026-12-06。false ＝ 順番どおり〈既定〉、true ＝ ランダム）。URL の ?shuffle=1 でランダムを選んでおける
+  const [shuffle, setShuffle] = useState(() => parseShuffle(params.get("shuffle")));
   const [queue, setQueue] = useState<string[]>([]); //             この回で出す問題の ID（出す順。「開始する」で決める）
   const [loaded, setLoaded] = useState<PublicQuestion[]>([]); //   サーバーから受け取った問題文（queue の先頭から順に）
   const [index, setIndex] = useState(0); //                        今の問題の位置（queue の中の番号）
@@ -111,19 +126,21 @@ export function SingleView({
     ここで URL を読み直して条件を選び直します（URL に条件のないメニューの「1問ずつ」から来たときは、前の状態のまま続けられる）。
   */
   const orderParam = params.get("order");
+  const shuffleParam = params.get("shuffle");
   const areaParam = params.get("area");
   useEffect(() => {
-    if (orderParam === null && areaParam === null) return;
+    if (orderParam === null && shuffleParam === null && areaParam === null) return;
     loadSeq.current++; // 読み込みの途中なら、その結果を使わない
     // URL（React の外の値）に合わせて状態を選び直す（上の説明の理由で、effect の中で行う）
     /* eslint-disable react-hooks/set-state-in-effect */
     setOrder(parseOrder(orderParam));
+    setShuffle(parseShuffle(shuffleParam));
     setAreas(parseAreas(areaParam));
     setBusy(null);
     setError("");
     setPhase("setup");
     /* eslint-enable react-hooks/set-state-in-effect */
-  }, [orderParam, areaParam]);
+  }, [orderParam, shuffleParam, areaParam]);
 
   /*
     はじめの画面に出す、範囲の問題の数の内訳（端末の記録から数える）。
@@ -167,7 +184,9 @@ export function SingleView({
 
   /** この回を始める（「開始する」「同じ条件で続ける」）。出す順番は、今の端末の記録から決める */
   function start() {
-    const ids = pickSingle(catalog, singleStore.read(), areas, order).ids;
+    // 未解答の問題の順番は、選べる出し方（おすすめ順・未解答だけ）のときだけ効く（pickSingle の中で確かめる）。
+    // ランダムの並びは、ここで1回だけ決める（解いている途中で並びを変えない）
+    const ids = pickSingle(catalog, singleStore.read(), areas, order, shuffle).ids;
     setQueue(ids);
     setLoaded([]);
     setIndex(0);
@@ -222,25 +241,34 @@ export function SingleView({
             <legend className="mb-2 font-bold">出し方</legend>
             <div className="space-y-2">
               {SINGLE_ORDERS.map((o) => (
-                <label
-                  key={o.id}
-                  className={`flex cursor-pointer items-start gap-3 rounded-md border-2 px-3 py-2 ${
-                    order === o.id ? "border-sel bg-blue-50" : "border-line bg-white hover:border-navy"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="single-order"
-                    value={o.id}
-                    checked={order === o.id}
-                    onChange={() => setOrder(o.id)}
-                    className="mt-1 size-4 shrink-0 accent-sel"
-                  />
-                  <span className="min-w-0">
-                    <span className="block font-bold break-words">{o.label}</span>
-                    <span className="block text-sm text-sub">{ORDER_NOTES[o.id]}</span>
-                  </span>
-                </label>
+                // Fragment（<>…</>）＝ 外側に余分な要素を作らずに、ラジオボタンと「未解答の問題の順番」をまとめる入れ物
+                <Fragment key={o.id}>
+                  <label
+                    className={`flex cursor-pointer items-start gap-3 rounded-md border-2 px-3 py-2 ${
+                      order === o.id ? "border-sel bg-blue-50" : "border-line bg-white hover:border-navy"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="single-order"
+                      value={o.id}
+                      checked={order === o.id}
+                      onChange={() => setOrder(o.id)}
+                      className="mt-1 size-4 shrink-0 accent-sel"
+                    />
+                    <span className="min-w-0">
+                      <span className="block font-bold break-words">{o.label}</span>
+                      <span className="block text-sm text-sub">{ORDER_NOTES[o.id]}</span>
+                    </span>
+                  </label>
+                  {/*
+                    選んだ出し方が「おすすめ順」か「未解答だけ」のときだけ、そのすぐ下に「未解答の問題の順番」を出す（2026-12-06）。
+                    ml-7 ＝ 少し字下げして、上の出し方についての設定だと分かるようにする
+                  */}
+                  {order === o.id && canShuffleUnanswered(o.id) && (
+                    <UnansweredOrderChoice shuffle={shuffle} onChange={setShuffle} className="ml-7" />
+                  )}
+                </Fragment>
               ))}
             </div>
           </fieldset>
@@ -289,7 +317,7 @@ export function SingleView({
             この回の結果
           </h2>
           <p className="mb-4 text-sm text-sub">
-            出題範囲：{areasLabel(areas)}／出し方：{orderLabel(order)}
+            出題範囲：{areasLabel(areas)}／出し方：{orderLabel(order, shuffle)}
           </p>
           {sum.answered === 0 ? (
             <p data-testid="single-summary-empty">この回は、まだ1問も解いていません。</p>
@@ -400,7 +428,7 @@ export function SingleView({
             </p>
             <p className="break-words">
               <span className="text-sub">出し方：</span>
-              {orderLabel(order)}
+              {orderLabel(order, shuffle)}
             </p>
             <p className="mt-1 font-bold" data-testid="single-counts">
               この回で解いた数 {sum.answered}問・正解 {sum.correct}問

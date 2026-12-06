@@ -9,6 +9,8 @@
     終了ボタンを押したら解いた問題や正答率などを表示する」で、次の3つの段階に整理した）
     ゲスト              … ログインの案内だけを出す（API は呼ばない）
     ① 選ぶ（setup）     … 細かい分野・難易度（チェックでいくつでも）と出し方を選ぶ。「開始する」を押すまで、問題は出さない
+                          出し方が「おすすめ順」か「未解答だけ」のときは、「未解答の問題の順番」（順番どおり／ランダム）も選べる
+                          （2026-12-06。URL の ?shuffle=1 でランダムを選んでおける。packages/ui の UnansweredOrderChoice）
     ② 解く（solving）   … 1問解く → 正誤と解説 → 次の問題 …。上の帯の「終了する」で、いつでもやめられる
     ③ 結果（summary）   … この回で解いた数・正解数・正答率と、解いた問題の一覧。
                           「同じ条件で続ける」「条件を変える」「マイページへ」を選べる
@@ -54,8 +56,10 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type KeyboardEvent, type Ref } from "react";
 
 import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
+import { UnansweredOrderChoice } from "@study-shiken/ui/UnansweredOrderChoice";
 
 import {
+  canShuffleUnanswered,
   SINGLE_ORDERS,
   summarizeSingle,
   type PoolCounts,
@@ -150,6 +154,7 @@ type FilterChoice = {
   subCategories: SubCategory[];
   difficulties: Difficulty[];
   order: SingleOrder;
+  shuffle: boolean; // 未解答の問題をランダムにするか（2026-12-06。おすすめ順・未解答だけのときだけ使う）
 };
 
 /** 1問ずつモード・解き直しの画面 */
@@ -186,6 +191,8 @@ export function SingleScreen() {
     // 出し方も URL（?order=wrong など）から選んでおく（2026-11-30。マイページの「1問ずつの記録」のボタンから来たとき）。
     // 選んでおくだけで、読み込みは「開始する」を押してから（開いただけで読み込まない、今の流れのまま）
     order: start.order,
+    // 未解答の問題の順番も URL（?shuffle=1）から選んでおく（2026-12-06）。ふつうは順番どおり
+    shuffle: start.shuffle,
   });
   const [queue, setQueue] = useState<QueueItem[]>([]); // 受け取った問題（出す順）
   const [index, setIndex] = useState(0); //               今解いている問題の位置
@@ -246,7 +253,13 @@ export function SingleScreen() {
    */
   async function load(source: Tab, choice: FilterChoice, continuing = false) {
     // サーバーに送る条件。選んだ一覧をそのまま送る（中身が決まった値かどうかは、API があらためて確かめる）
-    const f: SingleFilter = { subCategories: choice.subCategories, difficulties: choice.difficulties, order: choice.order };
+    // 未解答の問題の順番は、選べる出し方（おすすめ順・未解答だけ）のときだけ送る（ほかの出し方では値を使わない）
+    const f: SingleFilter = {
+      subCategories: choice.subCategories,
+      difficulties: choice.difficulties,
+      order: choice.order,
+      shuffle: choice.shuffle && canShuffleUnanswered(choice.order),
+    };
     setPhase("loading");
     if (!continuing) setRecords([]); // 新しい回：前の回の控えを消す
     try {
@@ -880,6 +893,13 @@ function FilterForm({
               </label>
             ))}
           </div>
+          {/*
+            出し方が「おすすめ順」か「未解答だけ」のときだけ、ラジオボタンの下に「未解答の問題の順番」を出す（2026-12-06）。
+            出し方は PC では2列に並ぶので、選んだ出し方のすぐ下ではなく、並びの下にまとめて置く（並びの形を崩さないため）
+          */}
+          {canShuffleUnanswered(value.order) && (
+            <UnansweredOrderChoice className="mt-3" shuffle={value.shuffle} onChange={(shuffle) => onChange({ ...value, shuffle })} />
+          )}
         </fieldset>
 
         <div>

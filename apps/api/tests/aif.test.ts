@@ -538,6 +538,11 @@ describe("1問ずつのモード", () => {
     const badOrder = await api.call("getAifSingle", { order: "hardest" }, "aif-s");
     expect(badOrder.status).toBe(400);
     expect(JSON.stringify(badOrder.json)).toContain("出し方");
+    // 未解答の問題の順番（2026-12-06）：true・false・省略だけ
+    expect((await api.call("getAifSingle", { order: "recommended", shuffle: true }, "aif-s")).status).toBe(200);
+    const badShuffle = await api.call("getAifSingle", { shuffle: "yes" }, "aif-s");
+    expect(badShuffle.status).toBe(400);
+    expect(JSON.stringify(badShuffle.json)).toContain("順番");
   });
 
   it("分野の一覧で絞れ、分野ごとの問題の数（domainCounts）も返る。domain と domains の両方なら「かつ」", async () => {

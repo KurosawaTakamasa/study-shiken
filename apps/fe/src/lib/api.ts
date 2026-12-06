@@ -247,6 +247,8 @@ export type SingleFilter = {
   subCategories: SubCategory[] | null;
   difficulties: Difficulty[] | null;
   order: SingleOrder;
+  // 未解答の問題をランダムにするか（2026-12-06。省略は順番どおり。おすすめ順・未解答だけのときだけ効く。API でも確かめる）
+  shuffle?: boolean;
 };
 
 /** getQuestions の返り値 */

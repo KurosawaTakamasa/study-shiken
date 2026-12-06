@@ -219,6 +219,33 @@ describe("getQuestions（1問ずつモードの問題）", () => {
     expect(JSON.stringify(random.json)).not.toMatch(KEY_FIELDS);
   });
 
+  it("未解答の問題の順番（2026-12-06）：shuffle は true・false・省略だけ。ランダムでも未解答が先頭のまま", async () => {
+    const user = "shuffle-user";
+    const filter = { subCategories: ["crypto"] };
+    const ids = METAS.filter((m) => m.subCategory === "crypto").map((m) => m.id);
+    expect((await api.call<Graded>("submitSingle", { questionId: ids[0], chosen: wrongOf(ids[0]) }, user)).json.correct).toBe(false);
+
+    // おすすめ順＋ランダム：未解答 → まちがえた の順は変わらない（10問より多い未解答があれば、10問すべてが未解答）
+    const rec = await api.call<Questions>("getQuestions", { ...filter, order: "recommended", shuffle: true }, user);
+    expect(rec.status).toBe(200);
+    const progress = rec.json.questions.map((q) => q.progress);
+    const firstWrong = progress.indexOf("wrong");
+    if (firstWrong >= 0) expect(progress.slice(firstWrong).every((p) => p !== "unanswered")).toBe(true);
+    expect(progress[0]).toBe("unanswered");
+
+    const un = await api.call<Questions>("getQuestions", { ...filter, order: "unanswered", shuffle: true }, user);
+    expect(un.json.questions.every((q) => q.progress === "unanswered")).toBe(true);
+    // 間違えただけでは使わない（渡してもエラーにはせず、いつもどおり）
+    const wrong = await api.call<Questions>("getQuestions", { ...filter, order: "wrong", shuffle: true }, user);
+    expect(wrong.json.questions.map((q) => q.body.id)).toEqual([ids[0]]);
+
+    for (const shuffle of ["1", 1, "true", {}]) {
+      const r = await api.call<{ error: string }>("getQuestions", { ...filter, shuffle }, user);
+      expect(r.status, JSON.stringify(shuffle)).toBe(400);
+      expect(r.json.error).toMatch(/順番/);
+    }
+  });
+
   it("他人の記録は使われない（ほかの人の状況は、すべて未解答のまま）", async () => {
     const r = await api.call<Questions>("getQuestions", { subCategories: ["crypto"] }, "order-user-2");
     expect(r.json.counts.wrong + r.json.counts.correct).toBe(0);

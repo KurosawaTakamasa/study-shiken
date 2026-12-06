@@ -7,10 +7,12 @@ import { describe, expect, it } from "vitest";
 
 import {
   applySingleOrder,
+  canShuffleUnanswered,
   countPool,
   matchesFilter,
   orderForSingle,
   parseFilter,
+  parseShuffle,
   parseSingleOrder,
   retryQuestionIds,
   rowsToOvercome,
@@ -218,9 +220,55 @@ describe("出し方（parseSingleOrder・applySingleOrder・shuffle）", () => {
 
   it("ランダムは同じ問題を並べかえ、元の並びは書き換えない", () => {
     // random がいつも 0 を返すと [b, c, d, a]（手で追える決まった並び）
-    expect(applySingleOrder(ordered, "random", () => 0).map((x) => x.id)).toEqual(["b", "c", "d", "a"]);
+    expect(applySingleOrder(ordered, "random", false, () => 0).map((x) => x.id)).toEqual(["b", "c", "d", "a"]);
     expect(ordered.map((x) => x.id)).toEqual(["a", "b", "c", "d"]);
     expect(shuffle([1, 2, 3], () => 0.99).sort()).toEqual([1, 2, 3]);
+  });
+});
+
+// ---------------------------------------------------------------
+// 未解答の問題の順番（2026-12-06。順番どおり／ランダム）
+// ---------------------------------------------------------------
+describe("未解答の問題の順番（canShuffleUnanswered・parseShuffle・applySingleOrder）", () => {
+  // orderForSingle の結果と同じ形（未解答 → 前回まちがえた → 前回正解した）
+  const ordered = [
+    { id: "u1", progress: "unanswered" as const },
+    { id: "u2", progress: "unanswered" as const },
+    { id: "u3", progress: "unanswered" as const },
+    { id: "u4", progress: "unanswered" as const },
+    { id: "w1", progress: "wrong" as const },
+    { id: "c1", progress: "correct" as const },
+  ];
+  const ids = (xs: readonly { id: string }[]) => xs.map((x) => x.id);
+  const shuffled = shuffle(["u1", "u2", "u3", "u4"], () => 0);
+
+  it("順番どおり（既定）は今までと同じ並び", () => {
+    expect(ids(applySingleOrder(ordered, "recommended"))).toEqual(["u1", "u2", "u3", "u4", "w1", "c1"]);
+    expect(ids(applySingleOrder(ordered, "unanswered", false))).toEqual(["u1", "u2", "u3", "u4"]);
+  });
+
+  it("ランダムは未解答のまとまりの中だけを並べかえ、まちがえた → 正解した は変わらない", () => {
+    expect(shuffled).not.toEqual(["u1", "u2", "u3", "u4"]);
+    expect(ids(applySingleOrder(ordered, "unanswered", true, () => 0))).toEqual(shuffled);
+    expect(ids(applySingleOrder(ordered, "recommended", true, () => 0))).toEqual([...shuffled, "w1", "c1"]);
+  });
+
+  it("ほかの出し方（ランダム・前回間違えただけ）では使わない", () => {
+    expect(ids(applySingleOrder(ordered, "wrong", true, () => 0))).toEqual(["w1"]);
+    expect(ids(applySingleOrder(ordered, "random", true, () => 0))).toEqual(ids(applySingleOrder(ordered, "random", false, () => 0)));
+    expect(canShuffleUnanswered("recommended")).toBe(true);
+    expect(canShuffleUnanswered("unanswered")).toBe(true);
+    expect(canShuffleUnanswered("random")).toBe(false);
+    expect(canShuffleUnanswered("wrong")).toBe(false);
+  });
+
+  it("API に届く値は true・false・省略だけを受け付ける", () => {
+    expect(parseShuffle(undefined)).toBe(false);
+    expect(parseShuffle(null)).toBe(false);
+    expect(parseShuffle(true)).toBe(true);
+    expect(parseShuffle(false)).toBe(false);
+    expect(parseShuffle("1")).toBeNull();
+    expect(parseShuffle(0)).toBeNull();
   });
 });
 

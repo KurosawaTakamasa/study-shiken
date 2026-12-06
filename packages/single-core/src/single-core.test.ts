@@ -4,7 +4,7 @@
 */
 import { describe, expect, test } from "vitest";
 
-import { parseOrder, pickSingle, shuffle } from "./orders";
+import { canShuffleUnanswered, orderLabel, parseOrder, parseShuffle, pickSingle, shuffle } from "./orders";
 import { addAttempt, lastResults, MAX_ATTEMPTS, parseAttempts, type SingleAttempt } from "./record";
 import { rateOf, recordStats, summarizeSession } from "./stats";
 
@@ -86,9 +86,51 @@ describe("出し方（orders.ts）", () => {
   });
 
   test("ランダム：範囲の問題がすべて1回ずつ入る（決まった乱数なら、決まった並び）", () => {
-    const r = pickSingle(pool, attempts, null, "random", () => 0);
+    const r = pickSingle(pool, attempts, null, "random", false, () => 0);
     expect([...r.ids].sort()).toEqual(["q1", "q2", "q3", "q4", "q5"]);
     expect(r.ids).toEqual(shuffle(["q1", "q2", "q3", "q4", "q5"], () => 0));
+  });
+
+  // 未解答の問題の順番（2026-12-06）。() => 0 を渡すと、shuffle は決まった並びになる（手で追える）
+  test("未解答の問題の順番：順番どおり（既定）は ID の順のまま", () => {
+    expect(pickSingle(pool, attempts, null, "unanswered", false).ids).toEqual(["q4", "q5"]);
+    expect(pickSingle(pool, attempts, null, "recommended").ids).toEqual(["q4", "q5", "q2", "q3", "q1"]);
+  });
+
+  test("未解答の問題の順番：ランダムは、未解答のまとまりの中だけを並べかえる", () => {
+    const many = ["u1", "u2", "u3", "u4"].map((id) => ({ id, group: 1 }));
+    const pool2 = [...pool, ...many];
+    const unansweredIds = ["q4", "q5", "u1", "u2", "u3", "u4"];
+    const shuffled = shuffle(unansweredIds, () => 0);
+    expect(shuffled).not.toEqual(unansweredIds); // 並べかえが起きていることを先に確かめる
+    expect(pickSingle(pool2, attempts, null, "unanswered", true, () => 0).ids).toEqual(shuffled);
+    // おすすめ順：先頭の未解答だけが並べかわり、そのあとの「間違えた → 正解した（古い順）」は変わらない
+    expect(pickSingle(pool2, attempts, null, "recommended", true, () => 0).ids).toEqual([...shuffled, "q2", "q3", "q1"]);
+    // 内訳の数は変わらない
+    expect(pickSingle(pool2, attempts, null, "recommended", true, () => 0).counts).toEqual(pickSingle(pool2, attempts, null).counts);
+  });
+
+  test("未解答の問題の順番は、ほかの出し方（ランダム・間違えただけ）では使わない", () => {
+    expect(pickSingle(pool, attempts, null, "wrong", true, () => 0).ids).toEqual(["q2"]);
+    expect(pickSingle(pool, attempts, null, "random", true, () => 0).ids).toEqual(pickSingle(pool, attempts, null, "random", false, () => 0).ids);
+    expect(canShuffleUnanswered("recommended")).toBe(true);
+    expect(canShuffleUnanswered("unanswered")).toBe(true);
+    expect(canShuffleUnanswered("random")).toBe(false);
+    expect(canShuffleUnanswered("wrong")).toBe(false);
+  });
+
+  test("URL の ?shuffle= は \"1\" のときだけランダム。知らない値・なしは順番どおり", () => {
+    expect(parseShuffle("1")).toBe(true);
+    expect(parseShuffle("0")).toBe(false);
+    expect(parseShuffle("true")).toBe(false);
+    expect(parseShuffle("")).toBe(false);
+    expect(parseShuffle(null)).toBe(false);
+  });
+
+  test("出し方の名前：ランダムにしたときだけ、選べる出し方の名前に「未解答の問題はランダム」を足す", () => {
+    expect(orderLabel("unanswered")).toBe("未解答の問題だけ");
+    expect(orderLabel("unanswered", true)).toBe("未解答の問題だけ・未解答の問題はランダム");
+    expect(orderLabel("wrong", true)).toBe("間違えた問題だけ");
   });
 
   test("グループが文字でも使える", () => {

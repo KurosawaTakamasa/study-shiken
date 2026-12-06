@@ -47,7 +47,7 @@ import { chosenText, gradeSet, parseAnswerMap } from "@study-shiken/aif-core/gra
 import { summarizeMyStats, summarizeSingleStats } from "@study-shiken/aif-core/my-stats";
 import { canSave, decideSubmission, durationSec } from "@study-shiken/aif-core/session";
 import type { AifSet } from "@study-shiken/aif-core/sets";
-import { countByDomain, parseDomainList, parseOrder, pickSingle, SINGLE_BATCH } from "@study-shiken/aif-core/single";
+import { countByDomain, parseDomainList, parseOrder, parseShuffle, pickSingle, SINGLE_BATCH } from "@study-shiken/aif-core/single";
 import { Hono } from "hono";
 
 import { jstDate } from "../../../fe/shared/date";
@@ -471,12 +471,14 @@ aifRoutes.post("/getAifReview", async (c) => {
 // ---------------------------------------------------------------
 
 /**
- * 受け取る値：{ domain?, domains?, order? }
+ * 受け取る値：{ domain?, domains?, order?, shuffle? }
  *   domain  … 分野の番号（1〜5）。古い画面のために残している。省略ならすべての分野
  *   domains … 分野の番号の一覧（例 [1, 3]。2026-12-01。チェックの枠で分野をいくつでも選べるようにしたため）
  *             domain と両方が来たら、両方に入る分野だけにする（「かつ」）
  *   order   … 出し方：recommended（未解答 → 間違えた → 正解した）・random・unanswered（未解答だけ）・wrong（間違えた問題だけ）。
  *             省略ならおすすめ順
+ *   shuffle … 未解答の問題をランダムにするか（true・false。2026-12-06）。省略なら順番どおり。
+ *             おすすめ順・未解答だけのときだけ使う（pickSingle の中で決める）
  * 返す値：{ counts, domainCounts, questions }
  *   counts       … 範囲の問題の数の内訳（まだ解いていない・前に間違えた・前に正解した）
  *   domainCounts … 分野ごとの問題の数（画面のチェックの枠の横に出す。数だけで、正解・解説には関係しない）
@@ -510,11 +512,14 @@ aifRoutes.post("/getAifSingle", async (c) => {
   // 出し方も、知っている値だけを受け付ける
   const order = parseOrder(body.order);
   if (order === null) throw new ApiError(400, "出し方の指定が正しくありません");
+  // 未解答の問題の順番（true・false。省略は順番どおり。2026-12-06）も、知っている値だけを受け付ける
+  const shuffle = parseShuffle(body.shuffle);
+  if (shuffle === null) throw new ApiError(400, "未解答の問題の順番の指定が正しくありません");
 
   const history = await listOwnAifHistory(c.env.DB, userId);
   // 出す問題を決めるのに要る項目（ID・分野）だけを渡す
   const pool = allAifQuestions().map((q) => ({ id: q.id, domain: q.domain }));
-  const { ids, counts } = pickSingle(pool, history, scope, SINGLE_BATCH, order);
+  const { ids, counts } = pickSingle(pool, history, scope, SINGLE_BATCH, order, shuffle);
   return c.json({
     counts,
     domainCounts: countByDomain(pool),

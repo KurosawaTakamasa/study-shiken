@@ -1298,3 +1298,14 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] 確かめ：test（cert-core 99・api 404・sc 39・clf 38・saa 41・aib 38・aif 188。新しく cert-core `sns.test.ts`・`build-sns.test.ts`、cert-ui `sns.test.ts`、api `scheduled.test.ts` に夜の枠の8件）・型・lint・`npx next build`（5アプリ）・`cf build`（api。夜の時刻が設定に入り、正解のファイルは入っていない）。E2E（手元の開発サーバー）：sc・aif に `sns-question.spec.ts`（配信の問題が開き、解く前の HTML に解説がない・解答で採点・練習の問題の ID はページも画像も 404・画像は PNG）。ブラウザ用のファイルに正解の文が入っていないことも確かめた
 - [ ] 本番への反映（開発者）。S-1 の問題が reviewed になったら `sns:build` で作り直す。S-3 で予定を入れる
 
+## 1問ずつの「未解答の問題の順番」（順番どおり／ランダム）（2026-12-06。開発者の依頼「おすすめ順や未解答の問題だけで、未解答の問題は順番通りかランダムかを選べるように」）
+
+- [x] 出し方が「おすすめ順」か「未解答の問題だけ」のときだけ、選んだ出し方のすぐ下に「未解答の問題の順番：順番どおり（既定）／ランダム」を出す（共通の部品 `packages/ui/src/UnansweredOrderChoice.tsx`。exports に `./UnansweredOrderChoice`）。基本情報は出し方が PC で2列に並ぶので、並びの下に置く
+- [x] ランダムでも並べかえるのは未解答のまとまりの中だけ（おすすめ順の「→ 間違えた → 正解した」は今のまま）。ほかの出し方では値を使わない（`canShuffleUnanswered`）。シャッフルは各パッケージに今ある `shuffle` を使う
+  - 情報Ⅰ・生物：`packages/single-core/src/orders.ts` の `pickSingle(…, order, shuffleUnanswered, random)`・`parseShuffle`・`orderLabel(order, shuffle)`。並びは「開始する」で1回だけ決める
+  - 支援士・CLF・SAA・AIB：`packages/cert-core/src/single.ts`、AWS AI：`packages/aif-core/src/single.ts`（`pickSingle(…, order, shuffleUnanswered, random)`・API 用の `parseShuffle`）。API（`apps/api` の getCertSingle・getAifSingle）は `shuffle`（true・false・省略）だけを受け付け、ほかは 400
+  - 基本情報：`apps/fe/shared/single-mode.ts` の `applySingleOrder(…, order, shuffleUnanswered, random)`・`parseShuffle`、API の getQuestions も同じ確かめ
+  - API から10問ずつ受け取るサイト（基本情報・AWS AI・cert-ui）は、受け取るたびに残りの未解答から選び直す（解いた問題は未解答から外れるので、同じ問題は出ない。今の「ランダム」と同じ考え方）
+- [x] URL：`?order=unanswered&shuffle=1` などでランダムを選んでおける。`shuffle` は "1" のときだけランダム、ほかの値・なしは順番どおり（`parseShuffle`・`parseShuffleQuery`・fe の `parseSingleQuery`）。値は今の出し方と同じく画面の状態だけに持つ（どのサイトも出し方を端末に覚えていないため）
+- [x] 確かめ：test（single-core 35・aif-core 76・cert-core 104・cert-ui 15・ui 96・fe 1000・aif 194・joho1 153・bio 124・clf 40・sc 40・api 405。新しいテストは、順番どおり・ランダム〈乱数を差し替え〉・おすすめ順でも間違えた／正解したの順は変わらない・ほかの出し方では効かない・URL と API の知らない値）・型（fe・aif・joho1・bio・sc・clf・saa・aib・api・cert-core）・lint（fe・aif・joho1・bio・clf・api）・`npx next build`（fe・aif・joho1・sc）。E2E（手元の開発サーバー）：joho1 の single.spec.ts に1件（選択が出る・出ない、?shuffle=1、ランダムで開始）。5件すべて通過
+- [ ] 本番への反映（開発者）。ログインが要るサイト（fe・aif・cert-ui）の画面は、手元の E2E では見ていない（単体テストと API のテストで確かめた）

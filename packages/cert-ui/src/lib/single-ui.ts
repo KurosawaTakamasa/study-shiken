@@ -26,3 +26,15 @@ export function parseOrderQuery(search: string): SingleOrder {
   const raw = new URLSearchParams(search).get("order");
   return SINGLE_ORDERS.find((o) => o.id === raw)?.id ?? "recommended";
 }
+
+/**
+ * URL のクエリ（"?order=unanswered&shuffle=1" など）から、未解答の問題をランダムにするかを読む（2026-12-06）。
+ * クエリはだれでも書き換えられるので、決めた値 "1" のときだけランダムにし、ほかの値・なしは「順番どおり」にします。
+ * （選んでおくだけで、どの問題を返すかは、サーバーが parseShuffle で確かめてから決める）
+ *
+ * @param search URL のクエリの文字列
+ * @returns ランダムにするなら true
+ */
+export function parseShuffleQuery(search: string): boolean {
+  return new URLSearchParams(search).get("shuffle") === "1";
+}

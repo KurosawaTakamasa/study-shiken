@@ -254,6 +254,30 @@ export function parseSingleOrder(raw: unknown): SingleOrder | null {
 }
 
 /**
+ * その出し方で「未解答の問題の順番」（順番どおり／ランダム）を選べるか（2026-12-06 開発者の依頼）。
+ * 未解答の問題を並べるのは、おすすめ順（先頭が未解答）と未解答だけの2つだけなので、この2つで true。
+ * 画面ではこの2つのときだけ選択を出し、サーバーもこの2つのときだけ値を使います。
+ *
+ * @param order 出し方
+ * @returns 選べるなら true
+ */
+export function canShuffleUnanswered(order: SingleOrder): boolean {
+  return order === "recommended" || order === "unanswered";
+}
+
+/**
+ * 画面から届いた「未解答の問題をランダムにするか」を確かめる（2026-12-06）。
+ * 画面から届く値は書き換えられるので、true・false（と省略）だけを受け付けます。
+ *
+ * @param raw 届いた値
+ * @returns ランダムにするなら true。省略なら false（順番どおり＝今までの動き）。それ以外の値なら null（API はエラーにする）
+ */
+export function parseShuffle(raw: unknown): boolean | null {
+  if (raw === null || raw === undefined) return false;
+  return typeof raw === "boolean" ? raw : null;
+}
+
+/**
  * 並びを、でたらめな順に並べかえた新しい並びを返す（フィッシャー–イェーツのシャッフル）。
  * 後ろから1つずつ「まだ決まっていない部分のどれか」と入れかえる方法で、どの並びも同じ確率で出ます。
  *
@@ -273,25 +297,36 @@ export function shuffle<T>(list: readonly T[], random: () => number): T[] {
 /**
  * おすすめ順の並び（orderForSingle の結果）を、選んだ出し方に合わせて並べかえる・絞る。
  *
+ * 未解答の問題の順番（2026-12-06）：shuffleUnanswered が true なら、おすすめ順・未解答だけのとき、
+ * 未解答の問題のまとまりの中だけを、でたらめな順にします。おすすめ順の「→ 間違えた → 正解した」の部分は今のままです
+ * （復習の順番は崩さないため）。ほかの出し方（ランダム・間違えただけ）では使いません。
+ *
  * @param ordered orderForSingle の結果
  * @param order 出し方
+ * @param shuffleUnanswered 未解答の問題を、でたらめな順にするか（省略なら順番どおり）
  * @param random ランダムのときに使う関数
  * @returns 出す順の並び（未解答だけ・間違えただけのときは、当てはまるものだけ）
  */
 export function applySingleOrder<T extends { progress: QuestionProgress }>(
   ordered: readonly T[],
   order: SingleOrder,
+  shuffleUnanswered = false,
   random: () => number = Math.random,
 ): T[] {
+  const unanswered = ordered.filter((x) => x.progress === "unanswered");
+  // 未解答のまとまりを並べかえるか（選べる出し方で、ランダムを選んだときだけ）
+  const shuffling = shuffleUnanswered && canShuffleUnanswered(order);
   switch (order) {
     case "random":
       return shuffle(ordered, random);
     case "unanswered":
-      return ordered.filter((x) => x.progress === "unanswered");
+      return shuffling ? shuffle(unanswered, random) : unanswered;
     case "wrong":
       return ordered.filter((x) => x.progress === "wrong");
     default:
-      return [...ordered];
+      // 順番どおりなら、今までどおり受け取った並びのまま。
+      // ランダムなら、未解答のまとまりを並べかえて先頭に置き、そのあとは受け取った順（間違えた → 正解した）のまま
+      return shuffling ? [...shuffle(unanswered, random), ...ordered.filter((x) => x.progress !== "unanswered")] : [...ordered];
   }
 }
 

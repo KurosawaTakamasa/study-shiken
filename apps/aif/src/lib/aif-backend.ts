@@ -151,9 +151,14 @@ export type SingleBatch = {
  *
  * @param domains 分野の番号の一覧（1〜5）。null ならすべての分野
  * @param order 出し方（おすすめ順・ランダム・未解答だけ・間違えた問題だけ。packages/aif-core/src/single.ts）
+ * @param shuffle 未解答の問題をランダムにするか（2026-12-06。省略は順番どおり。おすすめ順・未解答だけのときだけ効く）
  */
-export async function fetchSingle(domains: readonly DomainId[] | null, order: SingleOrder = "recommended"): Promise<SingleBatch> {
-  return callApi<SingleBatch>("getAifSingle", { domains: domains ? [...domains] : null, order });
+export async function fetchSingle(
+  domains: readonly DomainId[] | null,
+  order: SingleOrder = "recommended",
+  shuffle = false,
+): Promise<SingleBatch> {
+  return callApi<SingleBatch>("getAifSingle", { domains: domains ? [...domains] : null, order, shuffle });
 }
 
 /**

@@ -14,6 +14,9 @@
          どの分野も選んでいないときは開始できない（理由を文で出す）。
          URL のクエリ ?order=wrong・?order=unanswered などで、最初に選んでおく出し方を指定できる（2026-11-30。
          マイページの「1問ずつの記録」のボタンから来たとき。packages/aif-core/src/single.ts の parseOrderQuery）。
+         出し方が「おすすめ順」か「未解答だけ」のときは、そのすぐ下で「未解答の問題の順番」（順番どおり／ランダム）も選べる
+         （2026-12-06。?shuffle=1 でランダムを選んでおける。packages/ui の UnansweredOrderChoice）。
+         ランダムにしても、並べかえるのは未解答の問題の中だけ。10問ずつ受け取るので、受け取るたびに残りの未解答から選び直す。
     2. 解いている（solving）
          サーバー（getAifSingle）から最大10問の問題文を受け取り、1問ずつ解く。
          「解答する」→ サーバー（submitAifSingle）が採点して記録を残し、正解と解説を返す → 「次の問題へ」。
@@ -34,7 +37,9 @@
 
 import { DOMAINS, domainName } from "@study-shiken/aif-core/domains";
 import {
+  canShuffleUnanswered,
   parseOrderQuery,
+  parseShuffleQuery,
   SINGLE_ORDERS,
   summarizeSingle,
   type SingleLogItem,
@@ -44,8 +49,9 @@ import type { GradedItem } from "@study-shiken/aif-core/grading";
 import { LABELS, type DomainId, type Label } from "@study-shiken/aif-core/types";
 import { CheckTiles } from "@study-shiken/ui/CheckTiles";
 import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
+import { UnansweredOrderChoice } from "@study-shiken/ui/UnansweredOrderChoice";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
@@ -83,10 +89,12 @@ function scopeText(domains: readonly DomainId[]): string {
  * 出し方を、画面に出す文字にする。
  *
  * @param order 出し方
+ * @param shuffle 未解答の問題をランダムにしたか（2026-12-06。選べる出し方でランダムなら「・未解答の問題はランダム」を足す）
  * @returns 出し方の名前（SINGLE_ORDERS の label）
  */
-function orderText(order: SingleOrder): string {
-  return SINGLE_ORDERS.find((o) => o.id === order)?.label ?? order;
+function orderText(order: SingleOrder, shuffle: boolean): string {
+  const label = SINGLE_ORDERS.find((o) => o.id === order)?.label ?? order;
+  return shuffle && canShuffleUnanswered(order) ? `${label}・未解答の問題はランダム` : label;
 }
 
 /** 1問ずつのモードの中身 */
@@ -105,6 +113,8 @@ export function SingleView() {
   */
   const searchParams = useSearchParams();
   const [order, setOrder] = useState<SingleOrder>(() => parseOrderQuery(searchParams.toString())); // 出し方
+  // 未解答の問題の順番（2026-12-06。false ＝ 順番どおり〈既定〉、true ＝ ランダム）。URL の ?shuffle=1 でランダムを選んでおける
+  const [shuffle, setShuffle] = useState(() => parseShuffleQuery(searchParams.toString()));
   const [batch, setBatch] = useState<SingleBatch | null>(null); // サーバーから受け取った、今のまとまり（最大10問）
   const [index, setIndex] = useState(0); // まとまりの中の、今の問題の位置
   const [selected, setSelected] = useState<Label[]>([]);
@@ -154,13 +164,14 @@ export function SingleView() {
    *
    * @param d 分野の番号の一覧
    * @param o 出し方
+   * @param sh 未解答の問題をランダムにするか（選べる出し方のときだけ API に true を送る。サーバーでも確かめる）
    */
-  async function load(d: readonly DomainId[], o: SingleOrder) {
+  async function load(d: readonly DomainId[], o: SingleOrder, sh: boolean) {
     const seq = ++loadSeq.current;
     setBusy("load");
     setError("");
     try {
-      const b = await fetchSingle(d, o);
+      const b = await fetchSingle(d, o, sh && canShuffleUnanswered(o));
       if (seq !== loadSeq.current) return; // 古い読み込みの結果は使わない
       setBatch(b);
       setIndex(0);
@@ -180,12 +191,13 @@ export function SingleView() {
    *
    * @param d 分野の番号の一覧
    * @param o 出し方
+   * @param sh 未解答の問題をランダムにするか
    */
-  function start(d: readonly DomainId[], o: SingleOrder) {
+  function start(d: readonly DomainId[], o: SingleOrder, sh: boolean) {
     setLog([]);
     setBatch(null);
     setPhase("solving");
-    void load(d, o);
+    void load(d, o, sh);
   }
 
   /** この回を終えて、結果の画面へ */
@@ -230,7 +242,7 @@ export function SingleView() {
           className="space-y-6"
           onSubmit={(e) => {
             e.preventDefault();
-            if (domains.length > 0) start(domains, order);
+            if (domains.length > 0) start(domains, order, shuffle);
           }}
         >
           {/*
@@ -258,26 +270,35 @@ export function SingleView() {
             <legend className="mb-2 font-bold">出し方</legend>
             <div className="space-y-2">
               {SINGLE_ORDERS.map((o) => (
-                <label
-                  key={o.id}
-                  className={`flex cursor-pointer items-start gap-3 rounded-md border-2 px-3 py-2 ${
-                    order === o.id ? "border-sel bg-blue-50" : "border-line bg-white hover:border-navy"
-                  }`}
-                >
-                  {/* 選べる値は SINGLE_ORDERS の id だけ（サーバーでも parseOrder で確かめる） */}
-                  <input
-                    type="radio"
-                    name="single-order"
-                    value={o.id}
-                    checked={order === o.id}
-                    onChange={() => setOrder(o.id)}
-                    className="mt-1 size-4 shrink-0 accent-sel"
-                  />
-                  <span className="min-w-0">
-                    <span className="block font-bold break-words">{o.label}</span>
-                    <span className="block text-sm text-sub">{ORDER_NOTES[o.id]}</span>
-                  </span>
-                </label>
+                // Fragment（<>…</>）＝ 外側に余分な要素を作らずに、ラジオボタンと「未解答の問題の順番」をまとめる入れ物
+                <Fragment key={o.id}>
+                  <label
+                    className={`flex cursor-pointer items-start gap-3 rounded-md border-2 px-3 py-2 ${
+                      order === o.id ? "border-sel bg-blue-50" : "border-line bg-white hover:border-navy"
+                    }`}
+                  >
+                    {/* 選べる値は SINGLE_ORDERS の id だけ（サーバーでも parseOrder で確かめる） */}
+                    <input
+                      type="radio"
+                      name="single-order"
+                      value={o.id}
+                      checked={order === o.id}
+                      onChange={() => setOrder(o.id)}
+                      className="mt-1 size-4 shrink-0 accent-sel"
+                    />
+                    <span className="min-w-0">
+                      <span className="block font-bold break-words">{o.label}</span>
+                      <span className="block text-sm text-sub">{ORDER_NOTES[o.id]}</span>
+                    </span>
+                  </label>
+                  {/*
+                    選んだ出し方が「おすすめ順」か「未解答だけ」のときだけ、そのすぐ下に「未解答の問題の順番」を出す（2026-12-06）。
+                    ml-7 ＝ 少し字下げして、上の出し方についての設定だと分かるようにする
+                  */}
+                  {order === o.id && canShuffleUnanswered(o.id) && (
+                    <UnansweredOrderChoice shuffle={shuffle} onChange={setShuffle} className="ml-7" />
+                  )}
+                </Fragment>
               ))}
             </div>
           </fieldset>
@@ -318,7 +339,7 @@ export function SingleView() {
             この回の結果
           </h2>
           <p className="mb-4 text-sm text-sub">
-            出題範囲：{scopeText(domains)}／出し方：{orderText(order)}
+            出題範囲：{scopeText(domains)}／出し方：{orderText(order, shuffle)}
           </p>
           {sum.answered === 0 ? (
             <p data-testid="single-summary-empty">この回は、まだ1問も解いていません。</p>
@@ -343,7 +364,7 @@ export function SingleView() {
             <p className="mt-4 text-sm text-sub">解いた記録は、1問ごとに保存しています。マイページの記録にも入っています。</p>
           )}
           <div className="mt-4 flex flex-wrap gap-3">
-            <Button onClick={() => start(domains, order)}>同じ条件で続ける</Button>
+            <Button onClick={() => start(domains, order, shuffle)}>同じ条件で続ける</Button>
             <Button variant="secondary" onClick={backToSetup}>
               条件を変える
             </Button>
@@ -423,7 +444,7 @@ export function SingleView() {
       setGraded(null);
       window.scrollTo({ top: 0 });
     } else {
-      void load(domains, order);
+      void load(domains, order, shuffle);
     }
   }
 
@@ -440,7 +461,7 @@ export function SingleView() {
             </p>
             <p className="break-words">
               <span className="text-sub">出し方：</span>
-              {orderText(order)}
+              {orderText(order, shuffle)}
             </p>
             <p className="mt-1 font-bold" data-testid="single-counts">
               この回で解いた数 {sum.answered}問・正解 {sum.correct}問
@@ -463,7 +484,7 @@ export function SingleView() {
           <div className="mt-3 flex flex-wrap gap-3">
             {/* 読み込みに失敗したときは、もう一度読み込めるようにする */}
             {!q && (
-              <Button onClick={() => void load(domains, order)} disabled={busy !== null}>
+              <Button onClick={() => void load(domains, order, shuffle)} disabled={busy !== null}>
                 もう一度読み込む
               </Button>
             )}

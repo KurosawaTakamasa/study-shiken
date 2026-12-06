@@ -1,7 +1,19 @@
 /* 1問ずつのモードの出す順番（single.ts）の単体テスト */
 import { describe, expect, it } from "vitest";
 
-import { countByDomain, lastResults, parseDomainList, parseOrder, parseOrderQuery, pickSingle, shuffle, summarizeSingle } from "./single";
+import {
+  canShuffleUnanswered,
+  countByDomain,
+  lastResults,
+  parseDomainList,
+  parseOrder,
+  parseOrderQuery,
+  parseShuffle,
+  parseShuffleQuery,
+  pickSingle,
+  shuffle,
+  summarizeSingle,
+} from "./single";
 
 const pool = [
   { id: "q1", domain: 1 as const },
@@ -45,7 +57,7 @@ describe("1問ずつのモード（pickSingle・lastResults）", () => {
 
   it("出し方：ランダムは、範囲の問題を解いたかどうかに関係なく並べかえる", () => {
     // random がいつも 0 を返すと、フィッシャー–イェーツでは [q2, q3, q4, q1] になる（手で追える決まった並び）
-    const r = pickSingle(pool, history, 1, 10, "random", () => 0);
+    const r = pickSingle(pool, history, 1, 10, "random", false, () => 0);
     expect(r.ids).toEqual(["q2", "q3", "q4", "q1"]);
     expect([...r.ids].sort()).toEqual(["q1", "q2", "q3", "q4"]);
   });
@@ -119,5 +131,49 @@ describe("分野をいくつか選ぶ（parseDomainList・pickSingle に一覧�
 describe("分野ごとの問題の数（countByDomain。2026-12-01）", () => {
   it("分野ごとに数え、1問もない分野は 0", () => {
     expect(countByDomain(pool)).toEqual({ 1: 4, 2: 1, 3: 0, 4: 0, 5: 0 });
+  });
+});
+
+describe("未解答の問題の順番（2026-12-06。順番どおり／ランダム）", () => {
+  // 分野1：u1〜u4 は未解答、w1 は最後に間違えた、c1・c2 は正解（c2 のほうが古い）
+  const pool = ["u1", "u2", "u3", "u4", "w1", "c1", "c2"].map((id) => ({ id, domain: 1 as const }));
+  const history = [
+    { questionId: "w1", correct: false, answeredAt: "2026-12-01T00:00:00Z" },
+    { questionId: "c1", correct: true, answeredAt: "2026-12-03T00:00:00Z" },
+    { questionId: "c2", correct: true, answeredAt: "2026-12-02T00:00:00Z" },
+  ];
+  const shuffled = shuffle(["u1", "u2", "u3", "u4"], () => 0);
+
+  it("順番どおり（既定）は ID の順のまま", () => {
+    expect(pickSingle(pool, history, null, 10, "unanswered").ids).toEqual(["u1", "u2", "u3", "u4"]);
+    expect(pickSingle(pool, history, null, 10, "recommended", false).ids).toEqual(["u1", "u2", "u3", "u4", "w1", "c2", "c1"]);
+  });
+
+  it("ランダムは未解答のまとまりの中だけを並べかえ、間違えた → 正解した（古い順）は変わらない", () => {
+    expect(shuffled).not.toEqual(["u1", "u2", "u3", "u4"]);
+    expect(pickSingle(pool, history, null, 10, "unanswered", true, () => 0).ids).toEqual(shuffled);
+    expect(pickSingle(pool, history, null, 10, "recommended", true, () => 0).ids).toEqual([...shuffled, "w1", "c2", "c1"]);
+  });
+
+  it("ほかの出し方（ランダム・間違えただけ）では使わない", () => {
+    expect(pickSingle(pool, history, null, 10, "wrong", true, () => 0).ids).toEqual(["w1"]);
+    expect(pickSingle(pool, history, null, 10, "random", true, () => 0).ids).toEqual(pickSingle(pool, history, null, 10, "random", false, () => 0).ids);
+    expect(canShuffleUnanswered("random")).toBe(false);
+    expect(canShuffleUnanswered("wrong")).toBe(false);
+  });
+
+  it("API に届く値は true・false・省略だけを受け付ける", () => {
+    expect(parseShuffle(undefined)).toBe(false);
+    expect(parseShuffle(null)).toBe(false);
+    expect(parseShuffle(true)).toBe(true);
+    expect(parseShuffle(false)).toBe(false);
+    expect(parseShuffle("1")).toBeNull();
+    expect(parseShuffle(1)).toBeNull();
+  });
+
+  it("URL の ?shuffle= は \"1\" のときだけランダム。知らない値・なしは順番どおり", () => {
+    expect(parseShuffleQuery("?order=unanswered&shuffle=1")).toBe(true);
+    expect(parseShuffleQuery("shuffle=yes")).toBe(false);
+    expect(parseShuffleQuery("")).toBe(false);
   });
 });

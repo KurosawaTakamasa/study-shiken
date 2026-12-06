@@ -50,6 +50,7 @@ import {
   matchesFilter,
   orderForSingle,
   parseFilter,
+  parseShuffle,
   parseSingleOrder,
   retryQuestionIds,
   rowsToOvercome,
@@ -139,6 +140,8 @@ function findQuestion(raw: unknown): { questionId: string; body: QuestionBody } 
 /*
   受け取るもの：絞り込みの条件（category・subCategory・difficulty・subCategories・difficulties。どれも省略できる）と、
     出し方（order。recommended＝おすすめ順・random＝ランダム・unanswered＝未解答だけ・wrong＝前回まちがえた問題だけ。省略はおすすめ順）
+    未解答の問題の順番（shuffle。true＝ランダム・false＝順番どおり。省略は順番どおり。2026-12-06。
+    おすすめ順・未解答だけのときだけ使い、ほかの出し方では使わない〈shared/single-mode.ts の applySingleOrder〉）
   返すもの：
     total     … 条件に合う問題の数
     counts    … そのうち、未解答・前回まちがえた・前回正解した の数
@@ -171,6 +174,9 @@ feSingleRoutes.post("/getQuestions", async (c) => {
   );
   const howToOrder = parseSingleOrder(body.order);
   if (howToOrder === null) throw new ApiError(400, "出し方の指定が正しくありません");
+  // 未解答の問題の順番も、true・false（と省略）だけを受け付ける（画面から届く値は書き換えられるため）
+  const shuffleUnanswered = parseShuffle(body.shuffle);
+  if (shuffleUnanswered === null) throw new ApiError(400, "未解答の問題の順番の指定が正しくありません");
 
   // 問題の分類は同梱のファイルから（すぐ返る）、本人の記録は D1 から読む
   const metas = listQuestionMetas();
@@ -181,7 +187,7 @@ feSingleRoutes.post("/getQuestions", async (c) => {
   );
 
   // 数（total・counts）は条件に合う問題全体のまま、出す問題だけを出し方に合わせる
-  const first = applySingleOrder(order, howToOrder).slice(0, SINGLE_BATCH_SIZE);
+  const first = applySingleOrder(order, howToOrder, shuffleUnanswered).slice(0, SINGLE_BATCH_SIZE);
   const bodies = getBodies(first.map((x) => x.id));
 
   return c.json({

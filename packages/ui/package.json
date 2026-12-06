@@ -21,6 +21,7 @@
     "./Tabs": "./src/Tabs.tsx",
     "./table-layout": "./src/table-layout.ts",
     "./CheckTiles": "./src/CheckTiles.tsx",
+    "./UnansweredOrderChoice": "./src/UnansweredOrderChoice.tsx",
     "./ErrorView": "./src/ErrorView.tsx",
     "./AuthScreen": "./src/AuthScreen.tsx",
     "./auth-screen-logic": "./src/auth-screen-logic.ts",

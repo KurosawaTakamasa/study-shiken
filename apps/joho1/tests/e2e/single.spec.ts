@@ -8,6 +8,8 @@
     6. 分野をチェックの枠で選ぶ（2026-12-01）：何も選ばないと開始できない（理由の文が出る）、?area=3（今までの形）・?area=1,3（複数）で開ける、
        結果の画面の「出題範囲：…」に選んだ分野が出る
     7. 答えたあとの解説が「分類」「正解」「解説」の見出しで区切られている（2026-12-01）
+    8. 未解答の問題の順番（2026-12-06）：おすすめ順・未解答だけのときだけ選択が出る、?shuffle=1 で選んでおける（知らない値は順番どおり）、
+       ランダムで開始すると、未解答の問題がでたらめな順に出る（乱数を決まった値に差し替えて確かめる）
   記録は、このテストのブラウザの localStorage にだけ残ります（テストごとに新しいブラウザなので、前のテストの記録は残らない）。
 */
 import fs from "node:fs";
@@ -164,6 +166,62 @@ test("分野をチェックの枠で選ぶ：何も選ばないと開始でき�
   await expect(page.getByTestId("single-bar")).toContainText("2つの分野（分野(1) 情報社会の問題解決、分野(3) コンピュータとプログラミング）");
   await page.getByRole("button", { name: "終了する" }).click();
   await expect(page.getByTestId("single-summary")).toContainText("出題範囲：2つの分野（分野(1)");
+});
+
+test("未解答の問題の順番：おすすめ順・未解答だけのときだけ選べ、?shuffle=1 で選んでおけて、ランダムで開始できる", async ({ page }) => {
+  const choice = page.getByTestId("single-shuffle");
+  const inOrder = choice.getByRole("radio", { name: "順番どおり", exact: true });
+  const random = choice.getByRole("radio", { name: "ランダム", exact: true });
+  // 出し方のラジオボタン（「ランダム」は未解答の順番の選択にもあるので、名前ではなく値で探す）
+  const order = (id: string) => page.locator(`input[name="single-order"][value="${id}"]`);
+
+  // 既定：おすすめ順で、選択が出て「順番どおり」
+  await page.goto("/single");
+  await expect(order("recommended")).toBeChecked();
+  await expect(choice).toBeVisible();
+  await expect(inOrder).toBeChecked();
+  // ランダム・間違えただけでは出さない。未解答だけでは出す
+  await order("random").check();
+  await expect(choice).toHaveCount(0);
+  await order("wrong").check();
+  await expect(choice).toHaveCount(0);
+  await order("unanswered").check();
+  await expect(choice).toBeVisible();
+
+  // 順番どおりで始めたときの1問め（記録がないので、ID のいちばん小さい問題）
+  await page.getByRole("button", { name: "開始する" }).click();
+  const card = page.getByTestId("question");
+  await expect(card).toBeVisible();
+  const firstInOrder = await card.getAttribute("data-qid");
+  await page.getByRole("button", { name: "終了する" }).click();
+
+  // URL の ?shuffle=1 でランダムを選んでおける
+  await page.goto("/single?order=unanswered&shuffle=1");
+  await expect(order("unanswered")).toBeChecked();
+  await expect(random).toBeChecked();
+  // 選び直せる（画面が操作できる状態になったことも、ここで確かめる）
+  await inOrder.check();
+  await expect(inOrder).toBeChecked();
+  await random.check();
+  await expect(random).toBeChecked();
+  /*
+    乱数（Math.random）を、いつも 0 を返す関数に差し替えて、並びを決まったものにする
+    （フィッシャー–イェーツは、乱数が 0 なら ID の2番めの問題が先頭に来る）。
+    ページの読み込みの前に差し替えると、画面の準備（React が使う乱数）まで変わって動かなくなるので、開始の直前に差し替える
+  */
+  await page.evaluate(() => {
+    Math.random = () => 0;
+  });
+  await page.getByRole("button", { name: "開始する" }).click();
+  await expect(card).toBeVisible();
+  await expect(page.getByTestId("single-bar")).toContainText("未解答の問題だけ・未解答の問題はランダム");
+  expect(await card.getAttribute("data-qid")).not.toBe(firstInOrder);
+
+  // 知らない値は「順番どおり」。選べない出し方（間違えただけ）なら、?shuffle=1 でも選択は出ない
+  await page.goto("/single?order=unanswered&shuffle=yes");
+  await expect(inOrder).toBeChecked();
+  await page.goto("/single?order=wrong&shuffle=1");
+  await expect(choice).toHaveCount(0);
 });
 
 test("記録がなければ、記録のページに案内と1問ずつへのリンクが出る", async ({ page }) => {

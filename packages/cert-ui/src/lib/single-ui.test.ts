@@ -3,7 +3,7 @@
 */
 import { describe, expect, it } from "vitest";
 
-import { parseOrderQuery } from "./single-ui";
+import { parseOrderQuery, parseShuffleQuery } from "./single-ui";
 
 describe("parseOrderQuery", () => {
   it("知っている出し方を読む", () => {
@@ -13,5 +13,16 @@ describe("parseOrderQuery", () => {
   it("ない・知らない値は、おすすめ順にする", () => {
     expect(parseOrderQuery("")).toBe("recommended");
     expect(parseOrderQuery("order=all")).toBe("recommended");
+  });
+});
+
+describe("parseShuffleQuery（未解答の問題の順番。2026-12-06）", () => {
+  it("shuffle=1 のときだけランダム", () => {
+    expect(parseShuffleQuery("?order=unanswered&shuffle=1")).toBe(true);
+  });
+  it("ない・知らない値は、順番どおり", () => {
+    expect(parseShuffleQuery("")).toBe(false);
+    expect(parseShuffleQuery("shuffle=true")).toBe(false);
+    expect(parseShuffleQuery("shuffle=0")).toBe(false);
   });
 });

@@ -11,6 +11,8 @@
     /single?order=unanswered … 同じく、出し方「未解答の問題だけ」を選んだ状態にする（2026-11-30）
       マイページの「1問ずつの記録」のボタン（「間違えた問題を解き直す」「まだ解いていない問題を解く」）から使う。
       出し方の値は shared/single-mode.ts の SINGLE_ORDERS（recommended・random・unanswered・wrong）。sub と一緒に指定してもよい
+    /single?order=unanswered&shuffle=1 … 出し方に加えて「未解答の問題の順番：ランダム」を選んだ状態にする（2026-12-06）。
+      shuffle は "1" のときだけランダム。ほかの値・なしは「順番どおり」。出し方がおすすめ順・未解答だけでないときは使わない
 
   以前は /single を開くと、毎回「分野・難易度を選ぶ」のタブで、分野は「すべて」でした。
   そのため、マイページで苦手な分野が分かっても、1問ずつモードで選び直す手間がありました。
@@ -31,6 +33,7 @@ export type SingleStart = {
   category: Category | null; // 選んでおく分野（null は「すべて」）
   subCategory: SubCategory | null; // 選んでおく細かい分野（null は「すべて」）
   order: SingleOrder; // 選んでおく出し方（ふつうは "recommended" ＝ おすすめ順。2026-11-30）
+  shuffle: boolean; // 未解答の問題をランダムにするか（ふつうは false ＝ 順番どおり。2026-12-06）
 };
 
 /**
@@ -56,17 +59,19 @@ function categoryOf(sub: string): Category | null {
 export function parseSingleQuery(search: string): SingleStart {
   // URLSearchParams ＝ ブラウザにも Node.js にもある、クエリを読むための道具
   const params = new URLSearchParams(search);
-  if (params.get("tab") === "retry") return { tab: "retry", category: null, subCategory: null, order: "recommended" };
+  if (params.get("tab") === "retry") return { tab: "retry", category: null, subCategory: null, order: "recommended", shuffle: false };
 
   // 出し方は、知っている値（SINGLE_ORDERS の id）のときだけ使う。知らない値・指定なしは、おすすめ順
   const rawOrder = params.get("order");
   const order: SingleOrder = SINGLE_ORDERS.find((o) => o.id === rawOrder)?.id ?? "recommended";
+  // 未解答の問題の順番は、"1" のときだけランダム（2026-12-06）。知らない値・指定なしは、順番どおり
+  const shuffle = params.get("shuffle") === "1";
 
   const sub = params.get("sub");
   const category = sub ? categoryOf(sub) : null;
-  if (sub && category) return { tab: "filter", category, subCategory: sub as SubCategory, order };
+  if (sub && category) return { tab: "filter", category, subCategory: sub as SubCategory, order, shuffle };
 
-  return { tab: "filter", category: null, subCategory: null, order };
+  return { tab: "filter", category: null, subCategory: null, order, shuffle };
 }
 
 /**
