@@ -8,6 +8,10 @@
 
   cron の時刻は UTC（協定世界時）で書きます。日本の時刻は UTC の9時間あとです。
     "30 22 * * *" … 毎日 UTC 22:30 ＝ 日本の 7:30。X に「今日の1問」を投稿する（今の Lambda と同じ時刻）
+    "0 12 * * *"  … 毎日 UTC 12:00 ＝ 日本の 21:00。X に、ほかの試験の1問を投稿する（夜の枠。2026-12-06 の S-2）。
+                    UTC 12:00 と日本の 21:00 は同じ日付なので、曜日もそのまま同じです。どの曜日にどの試験を出すか
+                    （土日は投稿しない）は、cron の曜日の欄ではなく、プログラムの中（packages/cert-core/src/sns.ts の
+                    EVENING_EXAM_BY_WEEKDAY）で決めます。割りふりを1か所にまとめ、単体テストで確かめられるようにするためです
     "0 18 * * *"  … 毎日 UTC 18:00 ＝ 日本の 3:00。期限を過ぎたシェアのカードを消す（使う人の少ない時間）
     "0 19 * * SUN" … 日曜 UTC 19:00 ＝ 日本の月曜 4:00。D1 の中身を R2 に控える（backup.ts）
 
@@ -19,10 +23,12 @@
 import type { Bindings } from "../env";
 import type { Mailer } from "../lib/mail";
 import { backupD1 } from "./backup";
-import { snsDailyPost, type SnsPostDeps } from "./sns-daily-post";
+import { snsDailyPost, snsEveningPost, type SnsPostDeps } from "./sns-daily-post";
 
 /** X への投稿の時刻（UTC 22:30 ＝ 日本の 7:30） */
 export const CRON_SNS_DAILY_POST = "30 22 * * *";
+/** X への夜の枠の投稿の時刻（UTC 12:00 ＝ 日本の 21:00。ほかの試験を曜日で順番に。S-2） */
+export const CRON_SNS_EVENING_POST = "0 12 * * *";
 /** シェアのカードの片付けの時刻（UTC 18:00 ＝ 日本の 3:00） */
 export const CRON_SHARE_CARD_CLEANUP = "0 18 * * *";
 /** D1 の控えの時刻（日曜の UTC 19:00 ＝ 日本の月曜 4:00） */
@@ -54,6 +60,10 @@ export async function runScheduled(
 ): Promise<void> {
   if (cron === CRON_SNS_DAILY_POST) {
     await snsDailyPost(env, deps);
+    return;
+  }
+  if (cron === CRON_SNS_EVENING_POST) {
+    await snsEveningPost(env, deps);
     return;
   }
   if (cron === CRON_SHARE_CARD_CLEANUP) {

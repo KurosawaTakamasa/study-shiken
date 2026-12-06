@@ -6,13 +6,16 @@
     - 同時に2つ動いても、投稿は1回だけ
     - 画像を取れずに失敗したら、記録を消し（次の朝にやり直せる）、開発者にメールで知らせる
     - 予定のない日は投稿せず、開発者に知らせる
+    - 夜 21:00 の枠（S-2）：曜日の割りふり・承認していない／確認済みでない問題は投稿しない・2回投稿しない・
+      予定がない日はメールを送らない・朝の枠の記録とぶつからない
     - 期限を過ぎたシェアのカードだけを消す。知らない時刻の定期実行はエラー
 */
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { cleanupShareCards, CRON_SHARE_CARD_CLEANUP, runScheduled } from "../src/scheduled";
-import { snsDailyPost, type SnsPostDeps } from "../src/scheduled/sns-daily-post";
+import { cleanupShareCards, CRON_SHARE_CARD_CLEANUP, CRON_SNS_EVENING_POST, runScheduled } from "../src/scheduled";
+import { snsDailyPost, snsEveningPost, type SnsPostDeps } from "../src/scheduled/sns-daily-post";
+import type { SnsQueueItem } from "@study-shiken/cert-core/sns";
 import type { Mail } from "../src/lib/mail";
 import { setupApi } from "./helpers";
 
@@ -113,6 +116,101 @@ describe("X への今日の1問の投稿", () => {
     expect(r).toEqual({ outcome: "no-item" });
     expect(f.posts).toHaveLength(0);
     expect(f.mails[0].subject).toMatch(/予定がありません/);
+  });
+});
+
+/** 夜の枠の時刻（UTC 12:00 ＝ 日本の 21:00）。2026-12-07 は月曜日（支援士の日） */
+const MONDAY_EVENING = new Date("2026-12-07T12:00:00Z");
+
+/** 夜の枠のテスト用の予定1件（月曜の支援士） */
+const scItem = (extra: Partial<SnsQueueItem> = {}): SnsQueueItem => ({
+  date: "2026-12-07",
+  questionId: "sc-sns-0001",
+  xText: "【今日の1問】テスト #情報処理安全確保支援士 #情報セキュリティ",
+  altText: "テストの画像の説明",
+  approved: true,
+  ...extra,
+});
+
+/** テスト用の問題の状態（sc-sns-0001 は確認済み、sc-sns-0002 は下書き） */
+const scStatus = (id: string) => ({ "sc-sns-0001": "reviewed", "sc-sns-0002": "draft" })[id];
+
+describe("X の夜 21:00 の枠（ほかの試験）", () => {
+  it("土日は投稿しない", async () => {
+    const f = fakeDeps();
+    const saturday = new Date("2026-12-12T12:00:00Z");
+    const r = await snsEveningPost(envWith("true"), f.deps, { now: saturday, queue: [scItem({ date: "2026-12-12" })], statusOf: scStatus });
+    expect(r).toEqual({ outcome: "no-slot" });
+    expect(f.posts).toHaveLength(0);
+  });
+
+  it("SNS_POST_ENABLED が true でなければ、force なしでは投稿しない", async () => {
+    const f = fakeDeps();
+    const r = await snsEveningPost(envWith("false"), f.deps, { now: MONDAY_EVENING, queue: [scItem()], statusOf: scStatus });
+    expect(r).toEqual({ outcome: "disabled" });
+    expect(f.posts).toHaveLength(0);
+  });
+
+  it("月曜は支援士の予定を、支援士のサイトの画像とリンクで投稿する。2回めは投稿しない", async () => {
+    const f = fakeDeps();
+    const origins: string[] = [];
+    f.deps.fetchImage = async (origin) => {
+      origins.push(origin);
+      return new Uint8Array([137, 80, 78, 71]);
+    };
+    const options = { now: MONDAY_EVENING, queue: [scItem(), scItem({ date: "2026-12-14", questionId: "sc-sns-0003" })], statusOf: scStatus };
+    const r = await snsEveningPost(envWith("true"), f.deps, options);
+    expect(r).toEqual({ outcome: "posted", exam: "sc", questionId: "sc-sns-0001", postId: "post-1" });
+    expect(origins).toEqual([api.env.SC_ORIGIN]);
+    expect(f.posts[0]).toContain(`${api.env.SC_ORIGIN}/q/sc-sns-0001`);
+    // 記録の ID は試験の名前から始まる問題の ID なので、朝の基本情報（x#sns-0001 など）とぶつからない
+    const row = await api.db.prepare("SELECT questionId, postId FROM SnsPostLog WHERE id = ?").bind("x#sc-sns-0001").first();
+    expect(row).toEqual({ questionId: "sc-sns-0001", postId: "post-1" });
+
+    const again = await snsEveningPost(envWith("true"), f.deps, options);
+    expect(again).toEqual({ outcome: "already", exam: "sc", questionId: "sc-sns-0001" });
+    expect(f.posts).toHaveLength(1);
+    expect(f.mails).toHaveLength(0);
+  });
+
+  it("火曜は CLF の予定を見る（本物の CLF の予定は今は空なので、投稿しない）", async () => {
+    const f = fakeDeps();
+    const r = await snsEveningPost(envWith("true"), f.deps, { now: new Date("2026-12-08T12:00:00Z") });
+    expect(r).toEqual({ outcome: "no-item", exam: "clf" });
+    expect(f.posts).toHaveLength(0);
+  });
+
+  it("承認していない予定は投稿せず、開発者に知らせる", async () => {
+    const f = fakeDeps();
+    const day = new Date("2026-12-14T12:00:00Z");
+    const r = await snsEveningPost(envWith("true"), f.deps, { now: day, queue: [scItem({ date: "2026-12-14", questionId: "sc-sns-0004", approved: false })], statusOf: scStatus });
+    expect(r).toEqual({ outcome: "not-approved", exam: "sc", questionId: "sc-sns-0004" });
+    expect(f.posts).toHaveLength(0);
+    expect(f.mails[0].subject).toMatch(/承認されていません/);
+  });
+
+  it("問題が確認済みでなければ投稿せず、開発者に知らせる", async () => {
+    const f = fakeDeps();
+    const day = new Date("2026-12-21T12:00:00Z");
+    const r = await snsEveningPost(envWith("true"), f.deps, { now: day, queue: [scItem({ date: "2026-12-21", questionId: "sc-sns-0002" })], statusOf: scStatus });
+    expect(r).toEqual({ outcome: "not-reviewed", exam: "sc", questionId: "sc-sns-0002" });
+    expect(f.posts).toHaveLength(0);
+    expect(f.mails[0].subject).toMatch(/確認済みではありません/);
+  });
+
+  it("予定がない日は投稿せず、メールも送らない（予定がまだ空のうちに、毎晩メールが届かないように）", async () => {
+    const f = fakeDeps();
+    const r = await snsEveningPost(envWith("true"), f.deps, { now: new Date("2026-12-28T12:00:00Z"), queue: [scItem()], statusOf: scStatus });
+    expect(r).toEqual({ outcome: "no-item", exam: "sc" });
+    expect(f.posts).toHaveLength(0);
+    expect(f.mails).toHaveLength(0);
+  });
+
+  it("本物の予定（今は5つとも空）で定期実行の時刻から動かしても、投稿もメールもしない", async () => {
+    const f = fakeDeps();
+    await expect(runScheduled(CRON_SNS_EVENING_POST, envWith("true"), f.deps)).resolves.toBeUndefined();
+    expect(f.posts).toHaveLength(0);
+    expect(f.mails).toHaveLength(0);
   });
 });
 

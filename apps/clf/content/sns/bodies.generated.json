@@ -115,15 +115,15 @@
     "id": "clf-sns-0008",
     "exam": "clf",
     "domain": 2,
-    "topic": "AWS Config のルール（暗号化されていない EBS ボリュームを続けて見つける）",
+    "topic": "AWS Config のルールで確かめられること（設定が規則に合っているか）",
     "level": "basic",
     "status": "draft",
-    "question": "ある会社は，社内の規則として「EC2 インスタンスにつないだ EBS ボリュームは，すべて暗号化する」と決めた。規則に合わないボリュームを続けて見つけ，一覧で確かめたい。使うサービスとして最も適切なものはどれか。",
+    "question": "ある会社のセキュリティ担当者は，AWS Config のルールを使い始めることにした。Config のルールで続けて確かめられることとして最も適切なものはどれか。",
     "choices": [
-      "AWS CloudTrail",
-      "Amazon CloudWatch",
-      "AWS Config",
-      "Amazon GuardDuty"
+      "EC2 インスタンスの CPU 使用率が 80% を超えたら知らせる",
+      "だれがいつどの API を呼び出したかを記録する",
+      "S3 バケットが公開の設定になっていないかを評価する",
+      "EC2 上のソフトウェアに既知の脆弱性がないかを調べる"
     ],
     "answerCount": 1
   },
@@ -147,15 +147,15 @@
     "id": "clf-sns-0010",
     "exam": "clf",
     "domain": 2,
-    "topic": "AWS Artifact（監査人に出す AWS の第三者の監査報告書を入手する）",
+    "topic": "AWS Artifact（AWS 自身の認証の文書と，自社のアカウントの点検結果を区別する）",
     "level": "basic",
     "status": "draft",
-    "question": "ある会社は，監査人から「AWS のインフラについての第三者の監査報告書（SOC レポート）」を出すよう求められた。この報告書を入手するのに使うものとして最も適切なものはどれか。",
+    "question": "ある会社は，取引先から「利用しているクラウドの事業者が ISO/IEC 27001 の認証を受けていることを示す資料」を出すよう求められた。この資料を用意する方法として最も適切なものはどれか。",
     "choices": [
-      "AWS Trusted Advisor",
-      "AWS Artifact",
-      "AWS Security Hub",
-      "AWS Config"
+      "AWS Config で，自社のリソースの設定の評価結果を出力する",
+      "AWS Artifact で，AWS の認証の文書をダウンロードする",
+      "AWS Trusted Advisor で，自社のアカウントの点検結果を出力する",
+      "AWS Security Hub で，自社のアカウントの検出結果を出力する"
     ],
     "answerCount": 1
   },

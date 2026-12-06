@@ -1288,3 +1288,13 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] 確かめ：test（roadmap 42・cert-core 86・portal 88・fe 995・aif 187・clf 28・api 396）・型（portal・fe・aif・clf・api・roadmap・cert-core）・lint・`npx next build`（portal・fe・aif・clf）。E2E（手元の開発サーバー）：入口 全部（42件。札のテスト1件を足し、user.spec.ts のゲージの文を直した）、fe smoke・aif guest・clf guest/home（札のテストを足した。aif の「特長の札は3つ」のテストは4つめに札）。スクリーンショット（iPhone 13・PC 1280、明るい・暗い。横のはみ出し 0px）は作業用のフォルダに
 - [ ] 本番への反映（開発者）。2027-03-08 ごろまでに札の出典を開き直す（92日のテスト）
 
+## S-2 X の「今日の1問」の投稿のしくみを、ほかの試験に広げる（2026-12-06。docs/spec/18-sns-multi-exam.md の 4章。開発者の承認）
+
+- [x] 21:00 の枠：API の定期実行に `"0 12 * * *"`（日本の 21:00）。曜日の割りふり（月 sc・火 clf・水 aif・木 saa・金 aib・土日なし）は `packages/cert-core/src/sns.ts`。`snsEveningPost`（`apps/api/src/scheduled/sns-daily-post.ts`）。朝 7:30 の基本情報は動きを変えていない（既存のテストがそのまま通る。DB の記録・X の部品は `postParts` に切り出して朝と夜で共有）
+- [x] 予定がない日（no-item）は、夜の枠ではメールを送らない（予定は S-3 まで空のため。理由は計画書 4-1）。承認していない・確認済みでない・失敗は知らせる
+- [x] 予定 `apps/{sc,clf,saa,aib,aif}/content/sns/queue.json`（空の配列）と、本文だけ・正解だけの生成ファイル（`npm run sns:build -w @study-shiken/cert-core`。新しいスクリプト `packages/cert-core/scripts/build-sns.ts`）。body・key の中身は変えていない
+- [x] 答えのページ `/q/<ID>` と画像 `/q/<ID>/x-image` を5つのサイトに（共通の部品は `packages/cert-ui`。aif は cert-ui・cert-core を足した。Tailwind に探させるのは答えのページのファイルだけ）。練習・模擬試験の問題の ID は 404（Proxy・ページ・画像・採点）。採点はサーバー（Server Action）、配信の翌日から解説を載せる
+- [x] ハッシュタグの決まり（計画書 4-4）。`sns:build` が予定の xText に入っているかを確かめる
+- [x] 確かめ：test（cert-core 99・api 404・sc 39・clf 38・saa 41・aib 38・aif 188。新しく cert-core `sns.test.ts`・`build-sns.test.ts`、cert-ui `sns.test.ts`、api `scheduled.test.ts` に夜の枠の8件）・型・lint・`npx next build`（5アプリ）・`cf build`（api。夜の時刻が設定に入り、正解のファイルは入っていない）。E2E（手元の開発サーバー）：sc・aif に `sns-question.spec.ts`（配信の問題が開き、解く前の HTML に解説がない・解答で採点・練習の問題の ID はページも画像も 404・画像は PNG）。ブラウザ用のファイルに正解の文が入っていないことも確かめた
+- [ ] 本番への反映（開発者）。S-1 の問題が reviewed になったら `sns:build` で作り直す。S-3 で予定を入れる
+

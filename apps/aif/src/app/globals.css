@@ -124,6 +124,15 @@
   Tailwind はこのアプリのフォルダの中を自動で探すが、アプリの外（リポジトリの packages/）は探さないため。
 */
 @source "../../../../packages/ui/src";
+/*
+  X の「今日の1問」の答えのページ（/q/<ID>。2026-12-06 の S-2）は、AWS 認定のサイトと共通の部品（packages/cert-ui）を使う。
+  cert-ui の全部を探させると、このサイトで使わないクラスの CSS まで作られる（HTML に入れる CSS が大きくなる）ので、
+  答えのページで使うファイルだけを探させる。
+*/
+@source "../../../../packages/cert-ui/src/pages/SnsQuestion.tsx";
+@source "../../../../packages/cert-ui/src/components/sns";
+@source "../../../../packages/cert-ui/src/components/ExplanationView.tsx";
+@source "../../../../packages/cert-ui/src/components/CodeBlockView.tsx";
 
 @theme {
   /*

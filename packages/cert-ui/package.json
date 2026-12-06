@@ -17,7 +17,11 @@
     "./pages/SetPage": "./src/pages/SetPage.tsx",
     "./pages/Simple": "./src/pages/Simple.tsx",
     "./components/ExamRunner": "./src/components/ExamRunner.tsx",
-    "./components/CodeBlockView": "./src/components/CodeBlockView.tsx"
+    "./components/CodeBlockView": "./src/components/CodeBlockView.tsx",
+    "./sns": "./src/lib/sns.ts",
+    "./sns-proxy": "./src/lib/sns-proxy.ts",
+    "./sns-image": "./src/lib/sns-image.tsx",
+    "./pages/SnsQuestion": "./src/pages/SnsQuestion.tsx"
   },
   "peerDependencies": {
     "next": "*",

@@ -18,7 +18,8 @@
     "./my-stats": "./src/my-stats.ts",
     "./next-set": "./src/next-set.ts",
     "./build-files": "./src/build-files.ts",
-    "./sc-format": "./src/sc-format.ts"
+    "./sc-format": "./src/sc-format.ts",
+    "./sns": "./src/sns.ts"
   },
   "dependencies": {
     "@study-shiken/aif-core": "*"
@@ -26,6 +27,7 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
-    "sets:build": "tsx scripts/build-sets.ts"
+    "sets:build": "tsx scripts/build-sets.ts",
+    "sns:build": "tsx scripts/build-sns.ts"
   }
 }

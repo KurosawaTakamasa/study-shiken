@@ -85,10 +85,12 @@ function isOnWorkers(): boolean {
  *   2. 同じ Worker の中で、2回目からは読み直さずに済みます。
  * cacheLife("max") ＝ 取っておく長さを最長にする指定。フォントはビルドしない限り変わらないので。
  *
+ * X の「今日の1問」の画像（sns-image.tsx。2026-12-06 の S-2）からも使うので、export しています。
+ *
  * @param fileName ファイルの名前（例："NotoSansJP-Bold-og.ttf"）
  * @returns フォントのバイト列
  */
-async function loadFont(fileName: string): Promise<ArrayBuffer> {
+export async function loadFont(fileName: string): Promise<ArrayBuffer> {
   "use cache";
   cacheLife("max");
   if (isOnWorkers()) {

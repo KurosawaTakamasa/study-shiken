@@ -117,11 +117,14 @@ export default defineConfig(({ mode }) => {
       /*
         定期実行（Cron Trigger）。時刻は UTC で書く（日本の時刻の9時間前）。何をするかは src/scheduled/index.ts
           "30 22 * * *" … 日本の 7:30。X に「今日の1問」を投稿する（SNS_POST_ENABLED が true のときだけ）
+          "0 12 * * *"  … 日本の 21:00。X に、ほかの試験の1問を投稿する（夜の枠。曜日の割りふりはプログラムの中。2026-12-06 の S-2）
           "0 18 * * *"  … 日本の 3:00。期限を過ぎたシェアのカードを消す
           "0 19 * * SUN" … 日本の月曜 4:00。D1 の中身を R2 に控える
       */
       triggers: [
         triggers.scheduled({ schedule: "30 22 * * *" }),
+        // 日本の 21:00。月 支援士・火 CLF・水 AWS AI・木 SAA・金 AIB（土日は投稿しない。src/scheduled/index.ts）
+        triggers.scheduled({ schedule: "0 12 * * *" }),
         triggers.scheduled({ schedule: "0 18 * * *" }),
         // 日曜の UTC 19:00 ＝ 日本の月曜 4:00。D1 の中身を R2 に控える（src/scheduled/backup.ts）
         triggers.scheduled({ schedule: "0 19 * * SUN" }),

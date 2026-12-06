@@ -12,7 +12,8 @@
     "e2e": "playwright test",
     "deploy:dev": "test -n \"$DEV_WORKERS_DEV\" && NEXT_PUBLIC_SITE_ENV=dev NEXT_PUBLIC_PORTAL_ORIGIN=https://study-shiken-portal-dev.$DEV_WORKERS_DEV opennextjs-cloudflare build && opennextjs-cloudflare deploy --env dev",
     "content:build-sets": "npm run sets:build -w @study-shiken/cert-core -- --exam sc",
-    "content:check": "npm run content:check -w @study-shiken/sc-content"
+    "content:check": "npm run content:check -w @study-shiken/sc-content",
+    "content:build-sns": "npm run sns:build -w @study-shiken/cert-core -- --exam sc"
   },
   "dependencies": {
     "next": "16.4.6",

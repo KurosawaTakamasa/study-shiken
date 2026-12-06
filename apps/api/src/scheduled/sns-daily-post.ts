@@ -24,6 +24,15 @@
 
   ■ ログ・メールに出さないもの
     X の鍵と署名（x-client.ts）、メールアドレス。
+
+  ■ 夜 21:00 の枠（ほかの試験。2026-12-06 の S-2。docs/spec/18-sns-multi-exam.md）
+    snsEveningPost が、曜日で決まった試験（月 支援士・火 CLF・水 AWS AI・木 SAA・金 AIB。土日は投稿しない。
+    packages/cert-core/src/sns.ts の EVENING_EXAM_BY_WEEKDAY）の予定（apps/<試験>/content/sns/queue.json）から、
+    今日の分を探して投稿します。流れ（runDailyPost）・2回投稿しないための記録・X の部品は、朝の枠と同じものを使います。
+    - 投稿の記録の ID は「x#<問題の ID>」です。配信の問題の ID は試験の名前から始まる（sc-sns-0001・clf-sns-0001 など。
+      基本情報は sns-0001）ので、試験をまたいで重なることはありません（2回投稿しないための記録がぶつからない）。
+    - 画像は、その試験のサイト（SC_ORIGIN など）の /q/<問題の ID>/x-image から取ってきます。
+    - 予定がない日は、開発者にメールを送りません（朝の枠とは違う）。理由は noticeForEvening の説明。
 */
 
 import queueJson from "../../../fe/content/sns/queue.json";
@@ -31,6 +40,18 @@ import { SITE_NAME } from "../../../fe/shared/brand";
 import { jstDate } from "../../../fe/shared/date";
 import { runDailyPost, snsQueueSchema, type DailyPostDeps, type DailyPostResult, type SnsQueueItem } from "../../../fe/shared/sns";
 import { snsStatusOf } from "../../../fe/shared/sns-bodies";
+import { eveningExamOn, isSnsQuestionId, parseSnsQueue, SNS_EXAM_LABELS, type SnsExamId } from "@study-shiken/cert-core/sns";
+
+import aibBodies from "../../../aib/content/sns/bodies.generated.json";
+import aibQueue from "../../../aib/content/sns/queue.json";
+import aifBodies from "../../../aif/content/sns/bodies.generated.json";
+import aifQueue from "../../../aif/content/sns/queue.json";
+import clfBodies from "../../../clf/content/sns/bodies.generated.json";
+import clfQueue from "../../../clf/content/sns/queue.json";
+import saaBodies from "../../../saa/content/sns/bodies.generated.json";
+import saaQueue from "../../../saa/content/sns/queue.json";
+import scBodies from "../../../sc/content/sns/bodies.generated.json";
+import scQueue from "../../../sc/content/sns/queue.json";
 import type { Bindings } from "../env";
 import { nowIso } from "../lib/db";
 import type { Mailer } from "../lib/mail";
@@ -100,6 +121,50 @@ function noticeFor(result: DailyPostResult, today: string): { subject: string; b
 }
 
 /**
+ * 投稿の流れ（runDailyPost）に渡す部品のうち、朝の枠と夜の枠で同じもの（DB の記録・画像の取得・X の API）をそろえる。
+ *
+ * @param env Worker の env
+ * @param deps メール・X・画像の部品（テストでは偽物）
+ * @param origin 画像を取ってくるサイトの URL の頭
+ * @returns runDailyPost の claim・release・markPosted・fetchImage・x
+ */
+function postParts(env: Bindings, deps: SnsPostDeps, origin: string): Pick<DailyPostDeps, "claim" | "release" | "markPosted" | "fetchImage" | "x"> {
+  const db = env.DB;
+  const x =
+    deps.x ??
+    createXClient({
+      apiKey: requireSecret(env, "X_API_KEY"),
+      apiSecret: requireSecret(env, "X_API_SECRET"),
+      accessToken: requireSecret(env, "X_ACCESS_TOKEN"),
+      accessTokenSecret: requireSecret(env, "X_ACCESS_TOKEN_SECRET"),
+    });
+  return {
+    // 「これから投稿する」の記録。もうあれば何もしない（DO NOTHING）ので、足された行が 0 なら投稿済み
+    claim: async (logId: string, item: SnsQueueItem) => {
+      const at = nowIso();
+      const r = await db
+        .prepare(
+          `INSERT INTO SnsPostLog (id, platform, questionId, type, postedAt, createdAt, updatedAt)
+           VALUES (?, 'x', ?, 'question', ?, ?, ?) ON CONFLICT (id) DO NOTHING`,
+        )
+        .bind(logId, item.questionId, at, at, at)
+        .run();
+      return r.meta.changes === 1;
+    },
+    // 投稿できなかったときに記録を消す（次に動かしたとき、やり直せるように）
+    release: async (logId: string) => {
+      await db.prepare("DELETE FROM SnsPostLog WHERE id = ?").bind(logId).run();
+    },
+    markPosted: async (logId: string, postId: string) => {
+      const at = nowIso();
+      await db.prepare("UPDATE SnsPostLog SET postId = ?, postedAt = ?, updatedAt = ? WHERE id = ?").bind(postId, at, at, logId).run();
+    },
+    fetchImage: (questionId) => (deps.fetchImage ?? fetchQuestionImage)(origin, questionId),
+    x,
+  };
+}
+
+/**
  * 開発者にメールで知らせる。宛先（ADMIN_NOTICE_EMAIL）がなければ送らない。送れなくても例外は投げない。
  */
 async function notifyAdmin(env: Bindings, mailer: Mailer, subject: string, body: string): Promise<void> {
@@ -136,48 +201,11 @@ export async function snsDailyPost(
     return { outcome: "disabled" };
   }
   const origin = options.origin ?? env.FE_ORIGIN;
-  const db = env.DB;
 
   try {
     // 取り込んだ queue.json を、決まった形かどうか確かめてから使う
     const queue = snsQueueSchema.parse(queueJson);
-    const x =
-      deps.x ??
-      createXClient({
-        apiKey: requireSecret(env, "X_API_KEY"),
-        apiSecret: requireSecret(env, "X_API_SECRET"),
-        accessToken: requireSecret(env, "X_ACCESS_TOKEN"),
-        accessTokenSecret: requireSecret(env, "X_ACCESS_TOKEN_SECRET"),
-      });
-
-    const result = await runDailyPost({
-      today,
-      queue,
-      origin,
-      statusOf: snsStatusOf,
-      // 「これから投稿する」の記録。もうあれば何もしない（DO NOTHING）ので、足された行が 0 なら投稿済み
-      claim: async (logId: string, item: SnsQueueItem) => {
-        const at = nowIso();
-        const r = await db
-          .prepare(
-            `INSERT INTO SnsPostLog (id, platform, questionId, type, postedAt, createdAt, updatedAt)
-             VALUES (?, 'x', ?, 'question', ?, ?, ?) ON CONFLICT (id) DO NOTHING`,
-          )
-          .bind(logId, item.questionId, at, at, at)
-          .run();
-        return r.meta.changes === 1;
-      },
-      // 投稿できなかったときに記録を消す（次に動かしたとき、やり直せるように）
-      release: async (logId: string) => {
-        await db.prepare("DELETE FROM SnsPostLog WHERE id = ?").bind(logId).run();
-      },
-      markPosted: async (logId: string, postId: string) => {
-        const at = nowIso();
-        await db.prepare("UPDATE SnsPostLog SET postId = ?, postedAt = ?, updatedAt = ? WHERE id = ?").bind(postId, at, at, logId).run();
-      },
-      fetchImage: (questionId) => (deps.fetchImage ?? fetchQuestionImage)(origin, questionId),
-      x,
-    });
+    const result = await runDailyPost({ today, queue, origin, statusOf: snsStatusOf, ...postParts(env, deps, origin) });
 
     console.log(`結果：${JSON.stringify(result)}`);
     const notice = noticeFor(result, today);
@@ -192,6 +220,153 @@ export async function snsDailyPost(
       deps.mailer,
       `X の今日の1問：${today} の投稿に失敗しました`,
       `${today} の投稿に失敗しました。\n\n理由：${message}\n\n次の朝に、もう一度試します。`,
+    );
+    throw e;
+  }
+}
+
+// ---------------------------------------------------------------
+// 夜 21:00 の枠（ほかの試験。S-2）
+// ---------------------------------------------------------------
+
+/** 試験ごとの配信の予定（queue.json）。ビルドのときに取り込む（Workers にはディスクがないため。朝の枠と同じ） */
+const EVENING_QUEUES: Record<SnsExamId, unknown> = { sc: scQueue, clf: clfQueue, aif: aifQueue, saa: saaQueue, aib: aibQueue };
+
+/**
+ * 試験ごとの、配信の問題の本文（packages/cert-core/scripts/build-sns.ts が作る bodies.generated.json）。
+ * ここで使うのは問題の状態（status）だけです。正解・解説のファイル（keys.generated.json）は、この Worker には取り込みません。
+ */
+const EVENING_BODIES: Record<SnsExamId, readonly { id: string; status: string }[]> = {
+  sc: scBodies,
+  clf: clfBodies,
+  aif: aifBodies,
+  saa: saaBodies,
+  aib: aibBodies,
+};
+
+/**
+ * 試験ごとの、答えのページのサイトの URL の頭（画像を取ってくる所と、投稿に付けるリンク）。
+ *
+ * @param env Worker の env（cloudflare.config.ts の SC_ORIGIN など）
+ * @param exam 試験の ID
+ */
+function eveningOrigin(env: Bindings, exam: SnsExamId): string {
+  const origins: Record<SnsExamId, string> = {
+    sc: env.SC_ORIGIN,
+    clf: env.CLF_ORIGIN,
+    aif: env.AIF_ORIGIN,
+    saa: env.SAA_ORIGIN,
+    aib: env.AIB_ORIGIN,
+  };
+  return origins[exam];
+}
+
+/**
+ * 問題の状態を返す（予定の問題が「確認済み」かを、投稿の前に確かめるため）。
+ * 配信の問題の ID の形でないもの（練習・模擬試験の問題）は、状態が分からないもの（undefined）として扱い、投稿しません。
+ *
+ * @param exam 試験の ID
+ * @param id 問題の ID
+ */
+function eveningStatusOf(exam: SnsExamId, id: string): string | undefined {
+  if (!isSnsQuestionId(exam, id)) return undefined;
+  return EVENING_BODIES[exam].find((b) => b.id === id)?.status;
+}
+
+/** 夜の枠を手で動かすときの指定（テスト用に、予定と問題の状態を差しかえられる） */
+export type SnsEveningOptions = SnsPostOptions & {
+  queue?: SnsQueueItem[];
+  statusOf?: (questionId: string) => string | undefined;
+};
+
+/**
+ * 夜の枠の結果。
+ *   no-slot  … 投稿しない曜日（土日）
+ *   disabled … この環境では自動で投稿しない
+ *   それ以外 … 朝の枠と同じ結果に、試験の ID を付けたもの
+ */
+export type EveningPostResult = { outcome: "no-slot" } | { outcome: "disabled" } | (DailyPostResult & { exam: SnsExamId });
+
+/**
+ * 夜の枠で、投稿しなかったときの開発者への知らせの文。
+ *
+ * ■ 予定がない日（no-item）は知らせない
+ *   5つの試験の予定は、問題の確認と開発者の承認（計画書の S-3）が済むまで空です。朝の枠と同じく「予定がない」と
+ *   メールを送ると、それまで平日は毎晩メールが届き、本当に見てほしい知らせ（失敗など）が埋もれてしまいます。
+ *   予定を入れ忘れても、困るのは「その夜に投稿されない」ことだけ（2回投稿のような迷惑はない）なので、ログに残すだけにします。
+ *   一方、予定はあるのに承認されていない・問題が確認済みでない、は開発者が手を動かせば直るので、朝の枠と同じく知らせます。
+ *
+ * @param result 投稿の流れの結果
+ * @param exam 試験の ID
+ * @param today 今日の日付
+ */
+function noticeForEvening(result: DailyPostResult, exam: SnsExamId, today: string): { subject: string; body: string } | null {
+  const name = SNS_EXAM_LABELS[exam];
+  const queuePath = `apps/${exam}/content/sns/queue.json`;
+  switch (result.outcome) {
+    case "not-approved":
+      return {
+        subject: `X の夜の1問（${name}）：${today} の予定が承認されていません`,
+        body: `${today} の予定（${result.questionId}）は approved が false のため、投稿しませんでした。\n${queuePath} を確かめて、approved を true にしてから push してください。`,
+      };
+    case "not-reviewed":
+      return {
+        subject: `X の夜の1問（${name}）：${result.questionId} が確認済みではありません`,
+        body: `${today} の予定（${result.questionId}）は、問題の status が reviewed ではないため、投稿しませんでした。\n問題を確かめて reviewed にし、npm run sns:build -w @study-shiken/cert-core で生成ファイルを作り直してから push してください。`,
+      };
+    default:
+      return null;
+  }
+}
+
+/**
+ * 夜 21:00 の1問を投稿する（その日の曜日の試験）。
+ *
+ * @param env Worker の env
+ * @param deps メール・X・画像の部品
+ * @param options 手で動かすときの指定（now・force・origin と、テスト用の queue・statusOf）
+ * @returns 投稿の結果
+ * @throws X の API などが失敗したとき（開発者に知らせてから投げる）
+ */
+export async function snsEveningPost(env: Bindings, deps: SnsPostDeps, options: SnsEveningOptions = {}): Promise<EveningPostResult> {
+  const now = options.now ?? new Date();
+  const today = jstDate(now);
+  const exam = eveningExamOn(today);
+  if (!exam) {
+    console.log(`${today} は夜の枠で投稿しない曜日です（土日。計画書 18 の 3章）`);
+    return { outcome: "no-slot" };
+  }
+  if (env.SNS_POST_ENABLED !== "true" && options.force !== true) {
+    console.log("この環境では自動で投稿しません（SNS_POST_ENABLED が true のときだけ。cloudflare.config.ts の説明）");
+    return { outcome: "disabled" };
+  }
+  const origin = options.origin ?? eveningOrigin(env, exam);
+
+  try {
+    // 取り込んだ queue.json を、決まった形（その試験の配信の問題の ID だけ）かどうか確かめてから使う
+    const queue = options.queue ?? parseSnsQueue(EVENING_QUEUES[exam], exam);
+    const statusOf = options.statusOf ?? ((id: string) => eveningStatusOf(exam, id));
+    const result = await runDailyPost({
+      today,
+      queue,
+      origin,
+      // runDailyPost は基本情報の状態の型で受け取るが、比べるのは reviewed・published かどうかだけ（isPostableStatus）
+      statusOf: statusOf as DailyPostDeps["statusOf"],
+      ...postParts(env, deps, origin),
+    });
+
+    console.log(`夜の枠（${exam}）の結果：${JSON.stringify(result)}`);
+    const notice = noticeForEvening(result, exam, today);
+    if (notice) await notifyAdmin(env, deps.mailer, notice.subject, notice.body);
+    return { ...result, exam };
+  } catch (e) {
+    const message = (e as Error).message;
+    console.error(`夜の枠（${exam}）の投稿に失敗しました：${message}`);
+    await notifyAdmin(
+      env,
+      deps.mailer,
+      `X の夜の1問（${SNS_EXAM_LABELS[exam]}）：${today} の投稿に失敗しました`,
+      `${today} の夜の枠（${exam}）の投稿に失敗しました。\n\n理由：${message}\n\n次のこの試験の曜日に、次の予定を投稿します（この日の分は、手で動かさない限り投稿されません）。`,
     );
     throw e;
   }

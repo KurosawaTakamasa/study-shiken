@@ -14,7 +14,8 @@ const nextConfig: NextConfig = {
     npm workspaces のパッケージは node_modules からリンクされるので、指定しないと Next.js が変換しない。
   */
   // @study-shiken/roadmap（試験の地図）も同じく変換する（G-4。2026-12-06。共通の部品の「次のステップ」〈NextSteps〉が読むため）
-  transpilePackages: ["@study-shiken/ui", "@study-shiken/aif-core", "@study-shiken/roadmap"],
+  // @study-shiken/cert-ui・cert-core（AWS 認定と共通の部品）は、X の「今日の1問」の答えのページ（/q/<ID>。2026-12-06 の S-2）のため
+  transpilePackages: ["@study-shiken/ui", "@study-shiken/aif-core", "@study-shiken/roadmap", "@study-shiken/cert-ui", "@study-shiken/cert-core"],
   /*
     ■ Service Worker（public/sw.js）の配り方（PWA。2026-11-29。Next.js の公式の手順〈progressive-web-apps.md〉に合わせた）
     Content-Type … JavaScript のファイルとして読ませる（違う種類と判断されると、Service Worker として登録できない）
