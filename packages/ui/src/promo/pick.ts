@@ -15,7 +15,7 @@
 import type { ExamId } from "@study-shiken/roadmap/nodes";
 import type { Tag } from "@study-shiken/roadmap/topics";
 
-import type { Promo, PromoPlacement } from "./config";
+import { NO_PROMO_EXAMS, type Promo, type PromoPlacement } from "./config";
 
 /** 候補を集めるときに知りたい、ページのこと */
 export type PromoContext = {
@@ -42,6 +42,8 @@ export type PromoContext = {
  * @returns 候補の配列（なければ空）
  */
 export function promoCandidates(promos: readonly Promo[], ctx: PromoContext): Promo[] {
+  // 情報Ⅰ・生物（高校生が多い）には、設定に何があっても紹介を出さない（config.ts の NO_PROMO_EXAMS）
+  if (NO_PROMO_EXAMS.includes(ctx.exam)) return [];
   const forExam = promos.filter((p) => p.placement.includes(ctx.placement) && p.exams.includes(ctx.exam));
   const pageTags = new Set(ctx.tags ?? []);
   const onTopic = forExam.filter((p) => (p.tags ?? []).some((t) => pageTags.has(t)));

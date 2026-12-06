@@ -64,16 +64,20 @@ describe("promoCandidates", () => {
       "nw-tool",
       "charger",
     ]);
-    expect(ids(promoCandidates(SAMPLE, { placement: "article-end", exam: "joho1" }))).toEqual(["prog-book", "charger"]);
+    expect(ids(promoCandidates(SAMPLE, { placement: "article-end", exam: "clf" }))).toEqual(["charger"]);
   });
 
   it("本番の設定：支援士のネットワークの記事ではネスペ・かしめペンチ、CLF の記事では CLF の本、話題が合わなければ試験に合う候補全部", () => {
-    expect(ids(promoCandidates(PROMOS, { placement: "article-end", exam: "sc", tags: ["network", "security"] }))).toEqual([
-      "book-nespe-r4",
-      "goods-crimp-tool",
-    ]);
+    // 支援士の教科書（話題 security。2026-12-06 に足した）も、ネットワークの記事の話題（security）に合うので候補に入る
+    expect(ids(promoCandidates(PROMOS, { placement: "article-end", exam: "sc", tags: ["network", "security"] })).sort()).toEqual(
+      ["book-nespe-r4", "book-sc-kyokasho-2027", "goods-crimp-tool"],
+    );
     // CLF の本（2026-12-06 に足した）は話題 cloud なので、cloud の記事ではこの本だけが候補
     expect(ids(promoCandidates(PROMOS, { placement: "article-end", exam: "clf", tags: ["cloud"] }))).toEqual(["book-clf-sbcr"]);
+    // SAA の記事（話題 cloud）では、SAA の本2冊
+    expect(ids(promoCandidates(PROMOS, { placement: "article-end", exam: "saa", tags: ["cloud"] })).sort()).toEqual(
+      ["book-saa-impress", "book-saa-sbcr"],
+    );
     // AIF の記事（話題 ai）では、AIF の本4冊だけが候補（開くたびにこの中から1冊）
     expect(ids(promoCandidates(PROMOS, { placement: "article-end", exam: "aif", tags: ["ai"] })).sort()).toEqual(
       ["book-aif-dokugaku", "book-aif-ric", "book-aif-saitan", "book-aif-sbcr"],
@@ -82,6 +86,19 @@ describe("promoCandidates", () => {
     expect(ids(promoCandidates(PROMOS, { placement: "article-end", exam: "clf", tags: ["security"] })).sort()).toEqual(
       ["book-clf-sbcr", "goods-anker-charger", "goods-logicool-keyboard"],
     );
+  });
+});
+
+describe("紹介を出さない試験（情報Ⅰ・生物。2026-12-06 の開発者の決定）", () => {
+  it("情報Ⅰ・生物では、話題が合っても候補がない", () => {
+    expect(promoCandidates(PROMOS, { placement: "article-end", exam: "joho1", tags: ["programming"] })).toEqual([]);
+    expect(promoCandidates(PROMOS, { placement: "article-end", exam: "bio" })).toEqual([]);
+  });
+  it("設定のどの紹介にも、情報Ⅰ・生物は入っていない", () => {
+    for (const p of PROMOS) {
+      expect(p.exams).not.toContain("joho1");
+      expect(p.exams).not.toContain("bio");
+    }
   });
 });
 

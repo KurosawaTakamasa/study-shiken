@@ -91,7 +91,8 @@ test("差し込む枠（G-5）：ネットワークの記事の最後に PR の�
   const shown = slot.locator('[data-promo-shown="true"] [data-testid="promo-slot-item"]');
   await expect(shown).toHaveCount(1);
   await expect(shown).toBeVisible();
-  expect(["book-nespe-r4", "goods-crimp-tool"]).toContain(await shown.getAttribute("data-promo-id"));
+  // 支援士の教科書（話題 security。2026-12-06 に足した）も、この記事の話題に合うので候補に入る
+  expect(["book-nespe-r4", "book-sc-kyokasho-2027", "goods-crimp-tool"]).toContain(await shown.getAttribute("data-promo-id"));
   // 話題に合わない候補（どの試験にも合う充電器・キーボード）は、候補にも入らない
   await expect(slot.locator('[data-promo-id="goods-anker-charger"], [data-promo-id="goods-logicool-keyboard"]')).toHaveCount(0);
   // PR の札・Amazon の決まりの表示・リンクの印（sponsored・新しいタブ）

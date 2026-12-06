@@ -56,10 +56,20 @@ export type Promo = {
 };
 
 /**
- * 公開中のすべての試験（勉強の道具は、どの試験の記事にも合うため）。
- * packages/roadmap の試験の一覧から作るので、試験を足すと自動で入ります。
+ * 紹介（PR）を出さない試験。
+ * 共通テストの情報Ⅰ・生物は、使う人に高校生（未成年）が多いため、紹介のリンクを置きません
+ * （開発者の決定。2026-12-06「情報Ⅰ・生物 ここにはなしで」）。
+ * 設定にまちがって入れても出ないように、候補を集める pick.ts の promoCandidates でも、この一覧で外します。
  */
-const ALL_LIVE_EXAMS: readonly ExamId[] = NODES.filter(isLive).map((n) => n.id);
+export const NO_PROMO_EXAMS: readonly ExamId[] = ["joho1", "bio"];
+
+/**
+ * 紹介を出してよい、公開中のすべての試験（勉強の道具は、どの試験の記事にも合うため）。
+ * packages/roadmap の試験の一覧から作るので、試験を足すと自動で入ります（NO_PROMO_EXAMS は除く）。
+ */
+const ALL_LIVE_EXAMS: readonly ExamId[] = NODES.filter(isLive)
+  .map((n) => n.id)
+  .filter((id) => !NO_PROMO_EXAMS.includes(id));
 
 /**
  * 紹介の一覧（2026-12-06 に開発者から届いた Amazon アソシエイトのリンク）。
@@ -82,8 +92,9 @@ export const PROMOS: readonly Promo[] = [
     id: "book-html-css-js-kihon",
     kind: "book",
     placement: ["article-end"],
-    // プログラミング・Web の入門：基本情報（科目B はプログラムを読む試験）・情報Ⅰ（プログラミングと Web の単元）
-    exams: ["fe", "joho1"],
+    // プログラミング・Web の入門：基本情報（科目B はプログラムを読む試験）。
+    // 情報Ⅰにも合うが、情報Ⅰには紹介を出さない決まり（NO_PROMO_EXAMS）なので入れない
+    exams: ["fe"],
     tags: ["programming"],
     title: "これからWebをはじめる人のHTML&CSS、JavaScriptのきほんのきほん",
     note: "HTML・CSS・JavaScript の入門書です。Web ページを作りながら、プログラムにふれてみたい人に。",
@@ -165,6 +176,66 @@ export const PROMOS: readonly Promo[] = [
     title: "AWS認定ソリューションアーキテクト〈アソシエイト〉",
     note: "AWS 認定ソリューションアーキテクト アソシエイトの対策の本です。試験の範囲を本で整理したい人に。",
     href: "https://www.amazon.co.jp/dp/4815617945?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-saa-impress",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["saa"],
+    tags: ["cloud"],
+    // 書名は openBD・国立国会図書館サーチで確かめました（2026-12-06。インプレス・2023年3月）。開発者から届いたリンク https://link.amazon/B089RVXLm
+    title: "AWS認定ソリューションアーキテクト-アソシエイト教科書（SAA-C03）",
+    note: "AWS 認定ソリューションアーキテクト アソシエイトの対策の本です。試験の範囲を本で整理したい人に。",
+    href: "https://www.amazon.co.jp/dp/4295016098?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-fe-derutoko-text",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["fe"],
+    tags: ["algorithm", "programming"],
+    // 書名は openBD・国立国会図書館サーチで確かめました（2026-12-06。翔泳社）。開発者から届いたリンク https://link.amazon/B08gjkS28
+    title: "出るとこだけ！基本情報技術者［科目B］テキスト 第5版",
+    note: "基本情報技術者試験の科目B の対策の本です。説明を読んで解き方を整理したい人に。",
+    href: "https://www.amazon.co.jp/dp/4798195685?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-fe-derutoko-mondai",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["fe"],
+    tags: ["algorithm", "programming"],
+    // 書名は openBD・国立国会図書館サーチで確かめました（2026-12-06。翔泳社）。開発者から届いたリンク https://link.amazon/B0atsLSgt
+    title: "出るとこだけ！基本情報技術者［科目B］予想＋過去問題集 第2版",
+    note: "基本情報技術者試験の科目B の問題集です。問題をたくさん解いて慣れたい人に。",
+    href: "https://www.amazon.co.jp/dp/4798195707?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-fe-algo-training",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["fe"],
+    tags: ["algorithm", "programming"],
+    // 書名は openBD・国立国会図書館サーチで確かめました（2026-12-06。技術評論社・2024年9月）。開発者から届いたリンク https://link.amazon/B0bK6QmLZ
+    title: "基本情報技術者〈科目B〉アルゴリズム×擬似言語トレーニングブック",
+    note: "基本情報技術者試験の科目B の、アルゴリズムと擬似言語の練習の本です。プログラムを読む力をつけたい人に。",
+    href: "https://www.amazon.co.jp/dp/4297142716?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-sc-kyokasho-2027",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["sc"],
+    tags: ["security"],
+    // 書名は openBD・国立国会図書館サーチで確かめました（2026-12-06。翔泳社・2026年11月）。開発者から届いたリンク https://link.amazon/B0gVAp2Qt
+    title: "情報処理教科書 情報処理安全確保支援士 2027年版",
+    note: "情報処理安全確保支援士試験の対策の本です。2027年度からの新しい試験に向けて準備したい人に。",
+    href: "https://www.amazon.co.jp/dp/4798199737?tag=kurosawataka0-22",
     affiliate: "amazon",
   },
   {
