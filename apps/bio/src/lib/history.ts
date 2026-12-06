@@ -26,6 +26,11 @@ import type { FieldId } from "@study-shiken/bio-core/fields";
 
 /** localStorage の項目の名前 */
 export const HISTORY_KEY = "study-shiken-bio-history-v1";
+/**
+ * 記録が変わったことを、同じタブの中の部品に知らせるための出来事（Event）の名前。
+ * 記録の書き出し・読み込み（src/lib/backup.ts。G-1）で記録を入れたときに、開いている一覧（HistoryView）に読み直してもらうため。
+ */
+export const HISTORY_CHANGED = "study-shiken-bio-history-changed";
 /** 残す記録の数の上限（古いものから消す。保存できる量には限りがあるため） */
 export const HISTORY_LIMIT = 100;
 

@@ -19,7 +19,7 @@ test.describe("ログインしていないとき", () => {
     await expect(page.getByTestId("home-member")).toHaveCount(0);
     await expect(panel.getByRole("link", { name: "無料で登録" })).toHaveAttribute("href", "/login?tab=signup");
     await expect(panel.getByRole("link", { name: "ログイン", exact: true })).toHaveAttribute("href", "/login");
-    // 「登録せずに解く」は、ログインなしで解ける模擬試験の第1回へ
+    // 「先に…を解いてみる」は、ログインなしで解ける模擬試験の第1回へ
     await expect(panel.getByTestId("home-guest-start")).toHaveAttribute("href", /^\/sets\//);
 
     await panel.getByRole("link", { name: "無料で登録" }).click();
@@ -45,5 +45,39 @@ test.describe("ログインしているとき", () => {
     await expect(panel.getByTestId("home-streak")).toContainText("連続学習");
     await expect(panel.getByRole("link", { name: "マイページで成績を見る" })).toHaveAttribute("href", "/mypage");
     await expect(page.getByTestId("home-guest")).toHaveCount(0);
+  });
+
+  test("解いている途中の回（listAifInProgress）が、ホームの「続きから」とマイページに出る（2026-12-06）", async ({ page }) => {
+    // 一覧の中身は差しかえる（本人の分だけ・数だけを返すことは、API の単体テスト apps/api/tests/in-progress.test.ts で確かめている）
+    const item = (setId: string, title: string, answered: number, total: number, at: string, i: number) => ({
+      exam: "aif",
+      sessionId: `e2e-aif-${i}`,
+      setId,
+      title,
+      mode: setId.includes("mock") ? "mock" : "practice",
+      answered,
+      total,
+      lastTouchedAt: at,
+      deadline: null,
+      href: `/sets/${setId}`,
+    });
+    await page.route("**/api/v1/listAifInProgress", (route) =>
+      route.fulfill({
+        json: [
+          item("aif-p2-01", "分野2の練習 第1回", 4, 10, "2026-12-05T10:00:00.000Z", 0),
+          item("aif-mock-03", "模擬試験 第3回", 20, 65, "2026-12-04T10:00:00.000Z", 1),
+        ],
+      }),
+    );
+    await page.goto("/");
+    const resume = page.getByTestId("home-resume");
+    await expect(resume).toContainText("分野2の練習 第1回");
+    await expect(resume).toContainText("4 / 10 問 解答済み");
+    await expect(resume.getByRole("link", { name: "続きから解く" })).toHaveAttribute("href", "/sets/aif-p2-01");
+    await expect(page.getByTestId("home-resume-row")).toHaveCount(1);
+    await expect(page.getByTestId("home-resume-row")).toHaveAttribute("href", "/sets/aif-mock-03");
+
+    await page.goto("/mypage");
+    await expect(page.getByTestId("mypage-in-progress-row")).toHaveCount(2);
   });
 });

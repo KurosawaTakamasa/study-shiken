@@ -8,6 +8,9 @@
   ■ 2026-12-05 の時点
     記事の担当の下書き（docs/research/sc/articles/ の sc-overview.md・sc-new-system-2027.md・sc-a2-topics.md）を、
     3本の記事にしました（開発者の指示「記事については公開まで進めてね」2026-12-05）。
+  ■ 2026-12-06 に6本を足した（開発者の依頼「情報処理安全確保支援士の SEO も」）
+    検索語の調査（docs/research/sc/seo-keywords-2026-12-06.md）で選んだ、小さなサイトでも1ページめに入れそうな語をねらう記事です。
+    新制度の科目B（選択式）の解き方・科目A-2 の1か月の計画・分野ごとの頻出論点（4本）。
     記事が0本になったときは、記事の一覧のページに「準備中」と出し、トップの解説記事の欄は出しません（src/app/page.tsx）。
 
   記事の本文は、1記事につき1つのファイル（src/app/articles/<名前>/page.tsx）に書きます。
@@ -61,7 +64,7 @@ export const ARTICLE_DESCRIPTION_MAX_LENGTH = 120;
  */
 export const ARTICLES: ArticleMeta[] = [
   /*
-    3本とも、試験の全体の話（制度・新制度・科目A-2 全体の傾向）で、7つの分野のどれか1つの記事ではないので、
+    最初の5本は、試験の全体の話（制度・新制度・科目B・科目A-2 全体の傾向・勉強の計画）で、7つの分野のどれか1つの記事ではないので、
     relatedDomains は空にする（空どうしは、たがいに「関連する記事」になる）。
   */
   {
@@ -82,7 +85,17 @@ export const ARTICLES: ArticleMeta[] = [
     description:
       "2027年度の夏〜秋から、情報処理安全確保支援士試験は新しい制度に変わる予定です。科目B が記述式から選択式12問になる点、時間の短縮、いつから変わるか、今の受験者が気をつけることを、IPA の発表をもとに整理します。",
     published: "2026-12-05",
-    updated: "2026-12-05",
+    updated: "2026-12-06",
+  },
+  {
+    slug: "sc-kamoku-b-multiple-choice",
+    title: "支援士 新制度の科目B（選択式12問）の解き方の見通し",
+    // ねらう語：「支援士 科目B 選択式 解き方」「支援士 新制度 科目B 1問3答」（seo-keywords-2026-12-06.md 2章の1・2）
+    seoTitle: "支援士 新制度の科目B 選択式12問の解き方",
+    description:
+      "2027年度からの情報処理安全確保支援士の科目B は、記述式から選択式12問（1問1答8問・1問3答4問）に変わる予定です。IPA のサンプル問題の形から、解き方と準備の見通しを整理します。",
+    published: "2026-12-06",
+    updated: "2026-12-06",
   },
   {
     slug: "sc-a2-topics",
@@ -91,7 +104,65 @@ export const ARTICLES: ArticleMeta[] = [
     description:
       "情報処理安全確保支援士の科目A-2（旧 午前Ⅱ）について、過去13回・325問を分野と論点に分けて数えた結果から、出題の割合、くり返し出る論点、新シラバス案で増える論点、勉強のしかたをまとめます。",
     published: "2026-12-05",
-    updated: "2026-12-05",
+    updated: "2026-12-06",
+  },
+  {
+    slug: "sc-a2-study-plan",
+    title: "支援士 科目A-2（午前Ⅱ）の勉強の進め方と1か月の計画",
+    // ねらう語：「支援士 科目A-2 1か月 計画」「支援士 午前2 勉強法」（seo-keywords-2026-12-06.md 2章の3）
+    seoTitle: "支援士 午前2（科目A-2）の勉強法と1か月の計画",
+    description:
+      "情報処理安全確保支援士の科目A-2（旧 午前Ⅱ）を、4週間で仕上げる計画の例です。分野ごとの出題の割合から優先順位を決め、令和8年度後期（科目A群 2027年2月20日〜）から逆算します。",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+  },
+  /*
+    ここから下の4本は、7つの分野の頻出論点の記事。relatedDomains に扱う分野を入れる（記事の最後の「関連する記事」と、
+    練習の一覧〈src/app/practice/page.tsx〉の「分野ごとの解説記事」に使う）。
+  */
+  {
+    slug: "sc-a2-crypto-auth",
+    title: "支援士 午前Ⅱ 暗号・認証・PKI の頻出論点：SAML・OAuth・CRL と OCSP・CRYPTREC",
+    // ねらう語：「支援士 午前2 SAML OAuth 違い」「支援士 午前2 CRL OCSP」（2章の4・5）
+    seoTitle: "支援士 午前2 暗号・認証・PKI の頻出論点",
+    description:
+      "情報処理安全確保支援士の科目A-2（午前Ⅱ）でいちばん出る暗号・認証・PKI の論点を、SAML と OAuth の違い、CRL と OCSP、CRYPTREC 暗号リスト、ハッシュと MAC の順に、取り違えやすい点と例題で整理します。",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+    relatedDomains: [1],
+  },
+  {
+    slug: "sc-a2-network",
+    title: "支援士 午前Ⅱ ネットワークの頻出論点：OP25B・DNSSEC・IEEE 802.1X・ファイアウォール",
+    // ねらう語：「支援士 午前2 DNSSEC OP25B」（2章の6）
+    seoTitle: "支援士 午前2 ネットワークの頻出論点：OP25B・DNSSEC",
+    description:
+      "情報処理安全確保支援士の科目A-2（午前Ⅱ）のネットワークとネットワークセキュリティから、OP25B とサブミッションポート、DNSSEC、IEEE 802.1X、ステートフルインスペクションなどを、取り違えやすい点と例題で整理します。",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+    relatedDomains: [3, 6],
+  },
+  {
+    slug: "sc-a2-attacks-web",
+    title: "支援士 午前Ⅱ 攻撃手法と Web の頻出論点：サイドチャネル・DDoS・MITB・HSTS・CSRF",
+    // ねらう語：「支援士 午前2 サイドチャネル MITB」「支援士 午前2 HSTS CSRF」（2章の7）
+    seoTitle: "支援士 午前2 攻撃手法・Web の頻出論点",
+    description:
+      "情報処理安全確保支援士の科目A-2（午前Ⅱ）の攻撃手法と Web セキュリティから、サイドチャネル攻撃、反射型の DDoS、MITB、Pass the Hash、HSTS、CSRF、Cookie の属性を、攻撃と対策の組で整理します。",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+    relatedDomains: [2, 4],
+  },
+  {
+    slug: "sc-a2-management-law",
+    title: "支援士 午前Ⅱ 管理・制度・インシデント対応の頻出論点：ISMAP・NOTICE・フォレンジック・不正アクセス禁止法",
+    // ねらう語：「支援士 午前2 不正アクセス禁止法」「フォレンジック 順序 支援士」（2章の8）
+    seoTitle: "支援士 午前2 管理・制度・法規・インシデント対応",
+    description:
+      "情報処理安全確保支援士の科目A-2（午前Ⅱ）の管理・制度・インシデント対応から、CRYPTREC・ISMAP・NOTICE などの国の制度、証拠保全の順序、不正アクセス禁止法を、一次資料で確かめて整理します。",
+    published: "2026-12-06",
+    updated: "2026-12-06",
+    relatedDomains: [5],
   },
 ];
 

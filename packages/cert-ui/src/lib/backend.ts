@@ -33,6 +33,8 @@ import type { SingleOrder } from "@study-shiken/cert-core/single";
 import type { Label, PublicQuestion } from "@study-shiken/cert-core/types";
 import { callApi } from "@study-shiken/ui/api/client";
 
+import type { InProgressItem } from "../../../../apps/fe/shared/in-progress";
+
 /** 回を始めたときに返るもの */
 export type StartedSession = {
   sessionId: string;
@@ -106,6 +108,17 @@ export type ResumableSession = StartedSession & { answers: AnswerMap };
 export async function fetchResume(exam: ExamId, setId: string): Promise<ResumableSession | null> {
   // 再開できるセッションがないときは、API が null（JSON の null）を返す
   return (await callApi<ResumableSession | null>("getCertResume", { exam, setId })) ?? null;
+}
+
+/**
+ * 本人の、この試験の「解いている途中の回」の一覧を読む（2026-12-06）。
+ * 返るのは答えた数と全部の数だけで、選んだ答えの中身・正解・解説は入りません（API の listCertInProgress）。
+ *
+ * @param exam 試験の ID
+ * @returns 途中の回（最後に触った日時の新しい順）。なければ空の配列
+ */
+export async function fetchInProgress(exam: ExamId): Promise<InProgressItem[]> {
+  return (await callApi<InProgressItem[] | null>("listCertInProgress", { exam })) ?? [];
 }
 
 /** 過去の受験の見直し（採点の結果に、回と受験の情報・問題文が付く） */

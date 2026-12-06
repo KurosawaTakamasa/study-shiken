@@ -92,6 +92,25 @@ export function examEntry(exam: PortalExamId): ExamEntry | undefined {
   return EXAMS.find((e) => e.id === exam);
 }
 
+/** 試験の短い名前（「解いている途中」のカードに小さく添える。長い正式名だと、カードの中で何行にもなるため） */
+const SHORT_LABELS: Record<PortalExamId, string> = {
+  fe: "基本情報",
+  sc: "支援士",
+  aif: "AWS AI",
+  clf: "CLF",
+  saa: "SAA",
+  aib: "AIB",
+};
+
+/**
+ * 試験の短い名前（例："基本情報"・"CLF"）。
+ *
+ * @param exam 試験の ID
+ */
+export function examShortLabel(exam: PortalExamId): string {
+  return SHORT_LABELS[exam];
+}
+
 /**
  * その試験のサイトの、マイページの URL。
  *

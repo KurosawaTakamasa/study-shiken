@@ -169,12 +169,17 @@ test("スマホ幅（375px）のヘッダーで、メニューのボタンがロ
 /*
   2026-11-27 の使いやすさの改善 C：トップのいちばん上のボタンは「まだ解いていない最初の模擬試験の回」。
   ゲストの前回の結果（localStorage）に第1回を入れて開き直すと、「模擬試験 第2回を解く」に変わる。
-  「会員登録をしなくても…」の文は、ゲストには出る（ログイン中に隠すのは GuestOnly の部品）。
+  「登録なしで解ける」の案内は、ボタンのすぐ上の札の1か所だけ（2026-12-06 に、ボタンの下の「会員登録をしなくても…」の文は消した）。
 */
 test("トップのいちばん上のボタンが、まだ解いていない最初の模擬試験の回になる", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByTestId("next-mock-button")).toHaveText("模擬試験 第1回を解く");
-  await expect(page.getByText("会員登録をしなくても、すぐに解き始められます。")).toBeVisible();
+  await expect(page.getByTestId("home-facts")).toContainText("登録なしで解ける");
+  await expect(page.getByText("会員登録をしなくても、すぐに解き始められます。")).toHaveCount(0);
+  // あなたの欄（ゲストの形）でも、「登録しなくても」の案内はくり返さない
+  await expect(page.getByTestId("home-guest")).toBeVisible();
+  await expect(page.getByTestId("home-guest")).not.toContainText("登録しなくても");
+  await expect(page.getByTestId("home-guest")).not.toContainText("登録せず");
 
   await page.evaluate(() => {
     const r = JSON.stringify({ correctCount: 12, total: 20, score: 640, date: new Date().toISOString() });

@@ -228,16 +228,16 @@ test("1問ずつ（ログインした利用者）：出し方（ランダム・�
 
 /*
   トップの「あなたの欄」（2026-12-06。src/components/home/HomeWelcome.tsx）。
-  ログインしていなければ登録・ログイン・登録せずに解くの3つのボタン、ログインしていればあいさつと次にやること。
+  ログインしていなければ登録・ログイン・先に問題を解いてみるの3つのボタン、ログインしていればあいさつと次にやること。
 */
-test("トップ：ゲストには登録・ログイン・登録せずに解くの案内、ログインした人にはあいさつと次にやることが出る", async ({ page }) => {
+test("トップ：ゲストには登録・ログイン・先に問題を解いてみるの案内、ログインした人にはあいさつと次にやることが出る", async ({ page }) => {
   await page.goto("/");
   const guest = page.getByTestId("home-guest");
   await expect(guest).toBeVisible();
   await expect(page.getByTestId("home-member")).toHaveCount(0);
   await expect(guest.getByRole("link", { name: "無料で登録" })).toHaveAttribute("href", "/login?tab=signup");
   await expect(guest.getByRole("link", { name: "ログイン", exact: true })).toHaveAttribute("href", "/login");
-  await expect(guest.getByRole("link", { name: /登録せずに解く/ })).toHaveAttribute("href", "/sets/mock-01");
+  await expect(guest.getByRole("link", { name: /先に問題を解いてみる/ })).toHaveAttribute("href", "/sets/mock-01");
   // 「無料で登録」からは、はじめから新規登録のタブが出る
   await guest.getByRole("link", { name: "無料で登録" }).click();
   await expect(page).toHaveURL(/\/login\?tab=signup/);
@@ -255,6 +255,46 @@ test("トップ：ゲストには登録・ログイン・登録せずに解く�
   await expect(panel.getByTestId("home-member-streak")).toContainText("連続学習");
   await expect(panel.getByTestId("home-member-next").getByRole("link", { name: "マイページで記録を見る" })).toBeVisible();
   await expect(page.getByTestId("home-guest")).toHaveCount(0);
+});
+
+/*
+  解いている途中の回（2026-12-06。API の listInProgressSessions）。ホームの「続きから」は、1つめを大きく・2つめから3つを小さな行で、
+  マイページの「解いている途中」には全部を出す。一覧の中身は page.route で差しかえる
+  （本人の分だけ・数だけを返すことは、API の単体テスト apps/api/tests/in-progress.test.ts で確かめている）。
+*/
+test("トップの「続きから」とマイページに、解いている途中の回が出る", async ({ page }) => {
+  const item = (setId: string, title: string, answered: number, total: number, at: string, i: number) => ({
+    exam: "fe",
+    sessionId: `e2e-fe-${i}`,
+    setId,
+    title,
+    mode: setId.startsWith("mock") ? "mock" : "practice",
+    answered,
+    total,
+    lastTouchedAt: at,
+    deadline: null,
+    href: `/sets/${setId}`,
+  });
+  await page.route("**/api/v1/listInProgressSessions", (route) =>
+    route.fulfill({
+      json: [
+        item("mock-02", "模擬試験 第2回", 8, 20, "2026-12-05T10:00:00.000Z", 0),
+        item("practice-03", "練習 第3回", 2, 5, "2026-12-04T10:00:00.000Z", 1),
+        item("practice-04", "練習 第4回", 1, 5, "2026-12-03T10:00:00.000Z", 2),
+        item("practice-05", "練習 第5回", 4, 5, "2026-12-02T10:00:00.000Z", 3),
+        item("practice-06", "練習 第6回", 3, 5, "2026-12-01T10:00:00.000Z", 4),
+      ],
+    }),
+  );
+  await login(page, member, "/");
+  const resume = page.getByTestId("home-resume");
+  await expect(resume).toContainText("模擬試験 第2回");
+  await expect(resume).toContainText("8 / 20 問 解答済み");
+  await expect(resume.getByRole("link", { name: "続きから解く" })).toHaveAttribute("href", "/sets/mock-02");
+  await expect(page.getByTestId("home-resume-row")).toHaveCount(3);
+
+  await page.goto("/mypage");
+  await expect(page.getByTestId("mypage-in-progress-row")).toHaveCount(5);
 });
 
 test.describe("スマホ幅（375px）", () => {

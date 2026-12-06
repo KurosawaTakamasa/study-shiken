@@ -12,6 +12,7 @@
     saveCertSession   … 解答中のセッションを途中保存する（本人のものだけ）      ← Lambda cert-save-session
     submitCertAttempt … 採点して結果を保存し、正解・解説を返す（本人のものだけ）← Lambda cert-submit-attempt
     getCertResume     … 「続きから再開」。その回の、本人の解答中のセッション     ← Lambda cert-get-resume
+    listCertInProgress … 本人の、その試験の解いている途中の回の一覧（数だけを返す。2026-12-06）
     getCertReview     … 過去の受験の見直し（本人の受験だけ）                    ← Lambda cert-get-review
     getCertSingle     … 1問ずつのモードの問題を選ぶ（問題文だけ）               ← Lambda cert-get-single
     submitCertSingle  … 1問ずつのモードの採点（記録を残し、正解・解説を返す）   ← Lambda cert-submit-single
@@ -80,6 +81,7 @@ import {
 } from "../lib/cert";
 import { insertRow, nowIso, parseJson, toBool, toSql } from "../lib/db";
 import { ApiError } from "../lib/errors";
+import { listCertInProgress } from "../lib/in-progress";
 import { readBody } from "../lib/request";
 import { readStreak, recordStudyDaySafely } from "../lib/streak";
 
@@ -440,6 +442,27 @@ certRoutes.post("/getCertResume", async (c) => {
     answers: parseAnswerMap(parseJson(latest.answers), shapeOf(questions), getExamSpec(exam).labels),
     questions: questions.map(toPublicQuestion),
   });
+});
+
+// ---------------------------------------------------------------
+// listCertInProgress：本人の、その試験の解いている途中の回の一覧
+// ---------------------------------------------------------------
+
+/**
+ * ホームの「あなたの欄」の「続きから」と、マイページの「解いている途中」に使います（2026-12-06）。
+ * 前は画面が「次の模擬試験」1回だけに getCertResume を聞いていたので、ほかの回の途中は出せませんでした。
+ *
+ * 受け取る値：{ exam }（"clf"・"saa"・"aib"・"sc"）
+ * 返す値：InProgressItem の配列（apps/fe/shared/in-progress.ts。最後に触った日時の新しい順）
+ *         選んだ答えの中身・正解・解説は返さず、答えた数と全部の数だけ（lib/in-progress.ts の説明）
+ *
+ * 4つの試験のセッションは同じ表にあるので、受け取った試験の行だけを読みます（WHERE exam = ?）。
+ */
+certRoutes.post("/listCertInProgress", async (c) => {
+  const userId = userIdOf(c); // ゲストはここで 401
+  const body = await readBody(c);
+  const exam = requireExam(body.exam);
+  return c.json(await listCertInProgress(c.env.DB, userId, exam));
 });
 
 // ---------------------------------------------------------------

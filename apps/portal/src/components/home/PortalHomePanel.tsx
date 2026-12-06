@@ -17,8 +17,10 @@
     （マイページの PortalMyPage.tsx と同じしくみ。API・認可は変えていない）。
 
   ■ 出す値
-    getPortalOverview が返す値だけを使います（試験名・最後に解いた日・最近の正答率・合格の目安・次にやること・連続学習日数）。
-    新しい値は作りません。
+    getPortalOverview が返す値だけを使います（試験名・最後に解いた日・最近の正答率・合格の目安・次にやること・連続学習日数、
+    2026-12-06 からは解いている途中の回 inProgress も）。新しい値は作りません。
+    「解いている途中」は、いちばん上に横に流れるカードで出します（packages/ui の InProgressCards）。
+    返るのは答えた数と全部の数だけで、選んだ答えの中身・正解・解説は入りません。
 */
 
 import Link from "next/link";
@@ -26,12 +28,13 @@ import { useEffect, useState } from "react";
 
 import { setHomeMember } from "@study-shiken/ui/display-prefs";
 import { HomeGuestPanel, HomeMemberPanel, HomeSkeleton } from "@study-shiken/ui/HomeWelcome";
+import { InProgressCards } from "@study-shiken/ui/InProgress";
 import { HSCROLL, HSCROLL_ITEM, Thumb } from "@study-shiken/ui/MobileParts";
 
 import type { PortalExamOverview, PortalOverview } from "../../../../fe/shared/portal-overview";
 
 import { buttonClass } from "@/components/ui/Button";
-import { examEntry, examMyPageUrl, formatRecentDay, passView, sortByRecent } from "@/lib/mypage-format";
+import { examEntry, examMyPageUrl, examShortLabel, formatRecentDay, passView, sortByRecent } from "@/lib/mypage-format";
 import { fetchPortalOverview } from "@/lib/portal-backend";
 import { useAuthStatus } from "@/lib/use-auth-status";
 
@@ -74,7 +77,7 @@ export function PortalHomePanel() {
   }, [status]);
 
   if (status === "unauthenticated") {
-    // 「登録せずに解く」は、このページの試験を選ぶ場所（#home-goal）へ。入口には問題がないので、まず試験を選んでもらう
+    // 「先に問題を解いてみる」は、このページの試験を選ぶ場所（#home-goal）へ。入口には問題がないので、まず試験を選んでもらう
     return <HomeGuestPanel registerHref="/login?tab=signup" loginHref="/login" startHref="#home-goal" />;
   }
   if (status === "configuring") return <HomeSkeleton />;
@@ -108,9 +111,22 @@ function MemberBody({ overview, now }: { overview: PortalOverview; now: Date }) 
       連続学習 <strong className="text-ink">{streak.current}日</strong>・{streak.studiedToday ? "今日は済み" : "今日はまだ"}
     </span>
   ) : undefined;
+  const inProgress = overview.inProgress ?? [];
   return (
     <HomeMemberPanel sub={sub}>
-      {shown.length === 0 ? (
+      {/* 解いている途中の回（全部の試験をまとめて、最後に触った順）。押すと、その試験のサイトの「続きから再開」へ */}
+      {inProgress.length > 0 && (
+        <div className="mb-6" data-testid="home-in-progress">
+          <h3 className="mb-3 text-sm font-bold text-sub">解いている途中</h3>
+          <InProgressCards
+            items={inProgress}
+            labelOf={(i) => examShortLabel(i.exam)}
+            artOf={(i) => i.exam}
+            colorOf={(i) => `var(--color-exam-${i.exam})`}
+          />
+        </div>
+      )}
+      {shown.length === 0 && inProgress.length > 0 ? null : shown.length === 0 ? (
         // まだどの試験も解いていない：試験を選ぶ場所へ案内する
         <div data-testid="home-member-empty">
           <p className="leading-relaxed">まだ解いた試験がありません。まずは、受ける試験を選んでみましょう。</p>

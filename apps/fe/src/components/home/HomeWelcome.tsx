@@ -8,7 +8,7 @@
   （形そのものは共通の部品 packages/ui/src/HomeWelcome.tsx。docs/design/brand.md の 11章）。
 
     確かめている間 … HomeSkeleton（どちらの形ともつかない灰色の骨組み）
-    ログインなし   … HomeGuestPanel（登録するとできること・「無料で登録」「ログイン」「登録せずに解く」）。
+    ログインなし   … HomeGuestPanel（登録するとできること・「無料で登録」「ログイン」「先に問題を解いてみる」）。
                      このブラウザに解答中の回（ゲストの途中保存。localStorage）があれば、その上に「続きから」も出す
     ログイン中     … HomeMemberPanel（あいさつ・連続学習・続きから・最近の結果・次にやること）
 
@@ -18,26 +18,29 @@
     この部品（"use client"）がページを開いたあとに API に聞きます。API は、ログインの印の本人の分だけを返します
     （画面から人の ID は送らない。CLAUDE.md のルール2）。そのため、ほかの人の記録がキャッシュに入ることはありません。
 
-  ■ 使う API（どれも今あるもの。新しく作っていない）
-    fetchMyStats         … 受験の履歴（新しい順）・分野別の正答率（苦手な順）・間違えた問題
-    fetchMyStreak        … 連続学習日数
-    findInProgressSession … 指定した回で解答中のセッション。
-      「解答中の回の一覧」を返す API はないので、まだ解いていない最初の模擬試験の回（次に解く回）だけを聞く。
-      ほかの回の途中は、その回の開始画面で「続きから再開する」が出る（今までどおり）。
+  ■ 使う API
+    fetchMyStats           … 受験の履歴（新しい順）・分野別の正答率（苦手な順）・間違えた問題
+    fetchMyStreak          … 連続学習日数
+    listInProgressSessions … 本人の「解いている途中の回」の一覧（2026-12-06 に足した API）。
+      前は「まだ解いていない最初の模擬試験」1回だけに findInProgressSession で聞いていたので、
+      練習やほかの回の途中は出せませんでした。今は一覧を1回で読み、1つめを大きく、2つめから3つまでを小さな行で出します
+      （packages/ui の InProgressResume）。API が返すのは答えた数と全部の数だけで、選んだ答えの中身・正解・解説は入りません。
 */
 
 import { setHomeMember } from "@study-shiken/ui/display-prefs";
 import { HomeGuestPanel, HomeMemberPanel, HomeSkeleton } from "@study-shiken/ui/HomeWelcome";
 import { Icon } from "@study-shiken/ui/icons";
+import { InProgressResume } from "@study-shiken/ui/InProgress";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 
-import { fetchMyStats, fetchMyStreak, findInProgressSession } from "@/lib/api";
+import { fetchMyStats, fetchMyStreak, listInProgressSessions } from "@/lib/api";
 import { loadSession } from "@/lib/guest-storage";
 import { useAuthStatus } from "@/lib/use-auth-status";
 import { useMounted } from "@/lib/use-mounted";
 import { SUB_CATEGORY_LABELS } from "@/types/question";
 import { jstDate } from "../../../shared/date";
+import type { InProgressItem } from "../../../shared/in-progress";
 import { firstUntakenSet } from "../../../shared/next-set";
 import { singleHref } from "../../../shared/single-query";
 import { displayStreak, type StreakView } from "../../../shared/streak";
@@ -50,8 +53,8 @@ type SetRef = { id: string; title: string };
 type MemberData = {
   stats: MyStats;
   streak: StreakView;
-  /** 次に解く模擬試験の回で、解答中のセッションがあればその回（なければ null） */
-  resume: SetRef | null;
+  /** 解いている途中の回（最後に触った順。なければ空） */
+  inProgress: InProgressItem[];
   /** 次に解く模擬試験の回（すべて解いていれば null） */
   nextMock: SetRef | null;
 };
@@ -125,21 +128,21 @@ export function HomeWelcome({ mocks }: { mocks: SetRef[] }) {
     setGuestResume(s ? (set ?? { id: s.setId, title: "解答中の回" }) : null);
   }, [authStatus, mocks]);
 
-  // ログイン中のとき：成績・連続日数・次の回の途中保存を API から読む
+  // ログイン中のとき：成績・連続日数・解いている途中の回を API から読む
   useEffect(() => {
     if (authStatus !== "authenticated") return;
     let alive = true; // 画面を離れたあとに答えが届いても、値を入れない（古い答えで上書きしないため）
     (async () => {
       try {
-        const [stats, streak] = await Promise.all([fetchMyStats(), fetchMyStreak()]);
+        // 途中の回が読めなくても欄全体が出なくならないよう、失敗したら「途中なし」として扱う
+        const [stats, streak, inProgress] = await Promise.all([fetchMyStats(), fetchMyStreak(), listInProgressSessions().catch(() => [])]);
         const nextId = firstUntakenSet(
           mocks.map((m) => m.id),
           stats.attempts.map((a) => a.setId),
         );
         const nextMock = mocks.find((m) => m.id === nextId) ?? null;
-        const inProgress = nextMock ? await findInProgressSession(nextMock.id) : null;
         if (!alive) return;
-        setMember({ stats, streak: displayStreak(streak, jstDate(new Date())), resume: inProgress && nextMock ? nextMock : null, nextMock });
+        setMember({ stats, streak: displayStreak(streak, jstDate(new Date())), inProgress, nextMock });
       } catch {
         if (alive) setFailed(true);
       }
@@ -179,7 +182,9 @@ export function HomeWelcome({ mocks }: { mocks: SetRef[] }) {
   }
   if (!member) return <HomeSkeleton />;
 
-  const { stats, streak, resume, nextMock } = member;
+  const { stats, streak, inProgress, nextMock } = member;
+  // 次の模擬試験が、もう途中の回に入っていれば、「続きから」と重ねて出さない
+  const showNextMock = nextMock !== null && !inProgress.some((i) => i.setId === nextMock.id);
   const latest = stats.attempts[0];
   // 苦手な分野：解いた数がある分野のうち、いちばん正答率の低いもの（bySubCategory は苦手な順）
   const weak = stats.bySubCategory.find((c) => c.total > 0 && c.rate < 1);
@@ -194,8 +199,13 @@ export function HomeWelcome({ mocks }: { mocks: SetRef[] }) {
         </span>
       }
     >
+      {/* 続きから：解いている途中の回（1つめは大きなボタン、2つめから3つまでは小さな行） */}
+      {inProgress.length > 0 && (
+        <div className="mb-3">
+          <InProgressResume items={inProgress} />
+        </div>
+      )}
       <div className="grid gap-3 sm:grid-cols-2">
-        {resume && <RowLink href={`/sets/${resume.id}`} icon="retry" label={`続きから：${resume.title}`} meta="解答の途中が保存されています" testId="home-member-resume" />}
         {latest ? (
           <RowLink
             href={`/result/${latest.attemptId}`}
@@ -210,7 +220,7 @@ export function HomeWelcome({ mocks }: { mocks: SetRef[] }) {
       </div>
       <h3 className="mt-5 text-sm font-bold text-sub">次にやること</h3>
       <div className="mt-2 grid gap-3 sm:grid-cols-2" data-testid="home-member-next">
-        {nextMock && !resume && <RowLink href={`/sets/${nextMock.id}`} icon="exam" label={`${nextMock.title}を解く`} meta="まだ解いていない回" />}
+        {nextMock && showNextMock && <RowLink href={`/sets/${nextMock.id}`} icon="exam" label={`${nextMock.title}を解く`} meta="まだ解いていない回" />}
         {weak && (
           <RowLink
             href={singleHref({ sub: weak.key })}

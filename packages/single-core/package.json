@@ -6,6 +6,7 @@
   "//": "type: module は、ほかの core のパッケージと同じく、ESM のスクリプト（tsx）からも読めるようにするため",
   "type": "module",
   "exports": {
+    "./backup": "./src/backup.ts",
     "./orders": "./src/orders.ts",
     "./record": "./src/record.ts",
     "./stats": "./src/stats.ts",

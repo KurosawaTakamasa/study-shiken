@@ -14,6 +14,11 @@
     ただし Cloudflare Workers の上では、知らない ID でこのページを作ろうとすると止まってしまうので、
     知らない ID は src/proxy.ts が、ページを作る前に 404 へ回しています（AWS AI と同じ）。
 
+  ■ パンくずの構造化データ（2026-12-06 の SEO の確かめで足した）
+    画面のパンくず（トップ ＞ 模擬試験 ＞ 第1回）は共有の部品 SetBody が出しますが、構造化データ（BreadcrumbList）は出しません。
+    共有の部品は別の担当も使うので変えず、同じ並びの構造化データをここで出します（setCrumbs）。
+    回の名前は、正解の入っていない回の一覧（src/lib/sets.ts）から読みます。
+
   ■ ゲストの出題・採点
     サーバーアクション（src/app/actions.ts）を、ブラウザの部品（ExamRunner）に props で渡します。
     Next.js では、"use server" の関数は、サーバーの部品からブラウザの部品へ渡せます（ブラウザからはサーバーの呼び出しになる）。
@@ -23,7 +28,10 @@ import { SetBody, setMetadata } from "@study-shiken/cert-ui/pages/SetPage";
 import { Suspense } from "react";
 
 import { startGuestExam, submitGuestExam } from "@/app/actions";
+import { breadcrumbJsonLd, type BreadcrumbItem } from "@/components/Breadcrumbs";
+import { JsonLd } from "@/components/JsonLd";
 import { POOL } from "@/lib/pool.server";
+import { SETS } from "@/lib/sets";
 import { SHORT_EXAM_NAME, SITE } from "@/lib/site";
 
 /**
@@ -33,7 +41,12 @@ import { SHORT_EXAM_NAME, SITE } from "@/lib/site";
  */
 export async function generateMetadata({ params }: PageProps<"/sets/[setId]">) {
   const { setId } = await params;
-  return setMetadata(SITE, POOL, setId, SHORT_EXAM_NAME);
+  /*
+    共有の部品の setMetadata は「短い名前＋半角の空白＋回の名前」の形で題名を作る。
+    このサイトの SHORT_EXAM_NAME は、一覧の題名（「支援士 模擬試験」）のために後ろに空白を持っているので、
+    そのまま渡すと「支援士  模擬試験 第1回」と空白が2つになる。後ろの空白を取ってから渡す（2026-12-06 の SEO の確かめで直した）。
+  */
+  return setMetadata(SITE, POOL, setId, SHORT_EXAM_NAME.trimEnd());
 }
 
 /** 上の説明の ensureStatic */
@@ -55,6 +68,19 @@ export function generateStaticParams() {
   return params.length > 0 ? params : [{ setId: NO_SETS_YET }];
 }
 
+/**
+ * 回のページのパンくずの並び（共有の部品 SetBody の画面のパンくずと同じ並び）。
+ *
+ * @param setId URL の [setId] の値
+ * @returns パンくずの並び。知らない ID なら null（そのページは 404 になるので、構造化データも出さない）
+ */
+function setCrumbs(setId: string): BreadcrumbItem[] | null {
+  const set = SETS.find((s) => s.id === setId);
+  if (!set) return null;
+  const list = set.mode === "mock" ? { name: "模擬試験", href: "/mock" } : { name: "分野別の練習", href: "/practice" };
+  return [{ name: "トップ", href: "/" }, list, { name: set.title, href: `/sets/${set.id}` }];
+}
+
 /** ゲストの出題・採点のサーバーアクションの組 */
 const GUEST = { start: startGuestExam, submit: submitGuestExam };
 
@@ -67,9 +93,15 @@ export default function SetPage({ params }: PageProps<"/sets/[setId]">) {
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-8">
       <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
-        {params.then(({ setId }) => (
-          <SetBody site={SITE} pool={POOL} setId={setId} guest={GUEST} />
-        ))}
+        {params.then(({ setId }) => {
+          const crumbs = setCrumbs(setId);
+          return (
+            <>
+              <SetBody site={SITE} pool={POOL} setId={setId} guest={GUEST} />
+              {crumbs && <JsonLd data={breadcrumbJsonLd(crumbs)} />}
+            </>
+          );
+        })}
       </Suspense>
     </main>
   );

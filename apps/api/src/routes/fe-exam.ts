@@ -14,6 +14,7 @@
     submitGuestAttempt    … ゲストの解答を採点する（保存しない。ゲストも可）    ← Lambda submit-guest-attempt
     getUserSession        … 本人のセッションを1件読む（ログイン）              ← 画面の ExamSession.get の置きかえ
     findInProgressSession … このセットで解答中の本人のセッションを探す（ログイン）← 画面の ExamSession.list の置きかえ
+    listInProgressSessions … 本人の、解いている途中の回の一覧（ログイン。数だけを返す。2026-12-06）
 
   ■ 正解・解説を先に送らない（CLAUDE.md の「絶対に守るルール」1）
     getSet・startSession は問題本文（getBodies）だけを返します。正解・解説（getKeys）を読むのは、
@@ -48,6 +49,7 @@ import { insertRow, nowIso, toSql } from "../lib/db";
 import { ApiError, userInput } from "../lib/errors";
 import { getBodies, getExamSet, getKeys, type ExamSetItem } from "../lib/fe-content";
 import { getOwnSession } from "../lib/fe-records";
+import { listFeInProgress } from "../lib/in-progress";
 import { readBody } from "../lib/request";
 import { shareSecret, signShareToken } from "../lib/share-token";
 import { recordStudyDaySafely } from "../lib/streak";
@@ -520,4 +522,25 @@ feExamRoutes.post("/findInProgressSession", async (c) => {
     .bind(userId, body.setId)
     .first<{ id: string }>();
   return c.json(row ? { id: row.id } : null);
+});
+
+// ---------------------------------------------------------------
+// listInProgressSessions：本人の、解いている途中の回の一覧（ログイン）
+// ---------------------------------------------------------------
+
+/**
+ * ホームの「あなたの欄」の「続きから」と、マイページの「解いている途中」に使います（2026-12-06）。
+ * 前は画面が「次の模擬試験」など決めた回だけを findInProgressSession で聞いていたので、
+ * ほかの回を途中まで解いていても出せませんでした。この操作は、本人の途中の回を全部まとめて返します。
+ *
+ * 受け取る値：なし（だれの分かは、ログインの印で決める。本文は読まない）
+ * 返す値：InProgressItem の配列（apps/fe/shared/in-progress.ts。最後に触った日時の新しい順）
+ *
+ * ■ 返すのは数だけ
+ *   答えた問題の数と全部の問題の数だけで、選んだ答えの中身・正解・解説は返しません（lib/in-progress.ts の説明）。
+ */
+feExamRoutes.post("/listInProgressSessions", async (c) => {
+  // ゲストはここで 401（userIdOf がログインの印を確かめる）
+  const userId = userIdOf(c);
+  return c.json(await listFeInProgress(c.env.DB, userId));
 });

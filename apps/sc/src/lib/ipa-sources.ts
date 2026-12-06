@@ -6,7 +6,12 @@
   記事ごとに URL を書くと、IPA がページを移したときに直し忘れるためです（AWS 認定のアプリの aws-sources.ts と同じ考え方）。
 
   ■ 出典にしてよいもの
-    IPA の公式のページ（ipa.go.jp）と、法律の本文（e-Gov 法令検索。国が出している法令のデータベース）だけです。
+    IPA の公式のページ（ipa.go.jp）と、法律の本文（e-Gov 法令検索。国が出している法令のデータベース）が基本です。
+    分野ごとの記事（2026-12-06 に足した）では、技術のしくみの説明のために、その技術を決めた機関の一次資料も使います。
+      ・RFC（インターネットの技術の標準の文書。rfc-editor.org）
+      ・NIST（米国の国立標準技術研究所。暗号の標準 FIPS を出している）
+      ・CRYPTREC（日本の電子政府の暗号の評価の事業）、デジタル庁（ISMAP の制度の所管）、NOTICE の公式サイト（総務省などの取組み）
+    どれも「その技術・制度を決めた所が出している原本」なので、まとめ記事より確かだからです。
     まとめ記事や他社の問題集は出典にしません。
     下のページは、記事の担当が開いて、試験の時間・問題数・合格基準・新しい制度などを確かめたものです
     （docs/research/sc/official-facts.md と、docs/research/sc/articles/ の下書きの「出典」）。
@@ -158,5 +163,86 @@ export const SRC = {
     label: "情報処理安全確保支援士試験 シラバス案 Ver.0.1（IPA。PDF、2026-08-31）",
     url: "https://www.ipa.go.jp/shiken/syllabus/minaoshi/rcu1hd000001g5rk-att/syllabus_sc_ver0_1.pdf",
     checked: "2026-12-03",
+  },
+
+  // ── 分野ごとの記事（2026-12-06）：IPA の資料 ──
+  securityAction: {
+    label: "SECURITY ACTION セキュリティ対策自己宣言（IPA）",
+    url: "https://www.ipa.go.jp/security/security-action/index.html",
+    checked: "2026-12-06",
+  },
+  webSecurity: {
+    label: "安全なウェブサイトの作り方 改訂第7版（IPA）",
+    url: "https://www.ipa.go.jp/security/vuln/websecurity/about.html",
+    checked: "2026-12-06",
+  },
+
+  // ── 分野ごとの記事（2026-12-06）：法律の本文 ──
+  lawUnauthorizedAccess: {
+    label: "不正アクセス行為の禁止等に関する法律（e-Gov 法令検索）",
+    url: "https://laws.e-gov.go.jp/law/411AC0000000128",
+    checked: "2026-12-06",
+  },
+
+  // ── 分野ごとの記事（2026-12-06）：技術・制度の一次資料（RFC・NIST・CRYPTREC・デジタル庁） ──
+  cryptrecList: {
+    label: "CRYPTREC 暗号リスト（電子政府推奨暗号リスト）（CRYPTREC）",
+    url: "https://www.cryptrec.go.jp/list.html",
+    checked: "2026-12-06",
+  },
+  fips203: {
+    label: "FIPS 203 Module-Lattice-Based Key-Encapsulation Mechanism Standard（NIST。2024-08-13）",
+    url: "https://csrc.nist.gov/pubs/fips/203/final",
+    checked: "2026-12-06",
+  },
+  rfc6749: {
+    label: "RFC 6749 The OAuth 2.0 Authorization Framework",
+    url: "https://www.rfc-editor.org/rfc/rfc6749.html",
+    checked: "2026-12-06",
+  },
+  rfc5280: {
+    label: "RFC 5280 Internet X.509 Public Key Infrastructure Certificate and CRL Profile",
+    url: "https://www.rfc-editor.org/rfc/rfc5280.html",
+    checked: "2026-12-06",
+  },
+  rfc8446: {
+    label: "RFC 8446 The Transport Layer Security (TLS) Protocol Version 1.3",
+    url: "https://www.rfc-editor.org/rfc/rfc8446.html",
+    checked: "2026-12-06",
+  },
+  rfc4033: {
+    label: "RFC 4033 DNS Security Introduction and Requirements（DNSSEC）",
+    url: "https://www.rfc-editor.org/rfc/rfc4033.html",
+    checked: "2026-12-06",
+  },
+  rfc6409: {
+    label: "RFC 6409 Message Submission for Mail（サブミッションポート）",
+    url: "https://www.rfc-editor.org/rfc/rfc6409.html",
+    checked: "2026-12-06",
+  },
+  rfc6797: {
+    label: "RFC 6797 HTTP Strict Transport Security (HSTS)",
+    url: "https://www.rfc-editor.org/rfc/rfc6797.html",
+    checked: "2026-12-06",
+  },
+  rfc6265: {
+    label: "RFC 6265 HTTP State Management Mechanism（Cookie）",
+    url: "https://www.rfc-editor.org/rfc/rfc6265.html",
+    checked: "2026-12-06",
+  },
+  rfc3227: {
+    label: "RFC 3227 Guidelines for Evidence Collection and Archiving（証拠の収集の順序）",
+    url: "https://www.rfc-editor.org/rfc/rfc3227.html",
+    checked: "2026-12-06",
+  },
+  notice: {
+    label: "NOTICE（総務省・NICT などの IoT 機器の調査と注意喚起の取組み）",
+    url: "https://notice.go.jp/",
+    checked: "2026-12-06",
+  },
+  ismapLiu: {
+    label: "ISMAP-LIU 登録促進のための取組み（デジタル庁。ISMAP と ISMAP-LIU の説明）",
+    url: "https://www.digital.go.jp/policies/security/ismap-liu",
+    checked: "2026-12-06",
   },
 } as const satisfies Record<string, Source>;

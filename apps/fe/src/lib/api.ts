@@ -34,6 +34,7 @@ import type { SessionUser } from "@study-shiken/ui/api/auth-client";
 
 import { getAuthStatusSnapshot, getCurrentSessionUser, subscribeAuthStatus } from "@/lib/use-auth-status";
 
+import type { InProgressItem } from "../../shared/in-progress";
 import type { SingleOrder } from "../../shared/single-mode";
 import type { DailyQuestionResponse } from "../../shared/daily-question";
 import type { ReportCategory, ReportRow, ReportStatus } from "../../shared/feedback";
@@ -180,6 +181,16 @@ export async function getUserSession(sessionId: string): Promise<ServerSession |
 /** このセットで解答中の、本人のセッションを探す（開始画面の「続きから再開」に使う）。なければ null */
 export async function findInProgressSession(setId: string): Promise<{ id: string } | null> {
   return callApi<{ id: string } | null>("findInProgressSession", { setId });
+}
+
+/**
+ * 本人の「解いている途中の回」の一覧を読む（2026-12-06。ホームの「続きから」とマイページの「解いている途中」）。
+ * 返るのは答えた数と全部の数だけで、選んだ答えの中身・正解・解説は入りません（API の listInProgressSessions）。
+ *
+ * @returns 途中の回（最後に触った日時の新しい順）。なければ空の配列
+ */
+export async function listInProgressSessions(): Promise<InProgressItem[]> {
+  return (await callApi<InProgressItem[] | null>("listInProgressSessions")) ?? [];
 }
 
 /** 途中保存 */

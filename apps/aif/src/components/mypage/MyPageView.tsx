@@ -8,7 +8,8 @@
 
   ■ 並び（基本情報のマイページにならう）
     1. 概要（受けた回数・連続学習日数。連続学習日数は基本情報とあわせて1つ）
-    2. 次にやること（いちばん苦手な分野の練習・まだ受けていない最初の模擬試験）
+    2. 解いている途中の回（2026-12-06。API の listAifInProgress。答えた数だけで、選んだ答えの中身は返らない）
+       次にやること（いちばん苦手な分野の練習・まだ受けていない最初の模擬試験）
     2.5 1問ずつの記録（1問ずつのモードの解答だけの集計と、解き直しのボタン。2026-11-30。SingleRecordSection。
         4つのサイトで同じ形。docs/spec/10-multi-exam.md 9-17）
     3. 分野別の正答率（これまでのすべての受験の合計）
@@ -28,6 +29,7 @@ import { domainName } from "@study-shiken/aif-core/domains";
 import type { AifSetMode } from "@study-shiken/aif-core/sets";
 import type { DomainId } from "@study-shiken/aif-core/types";
 import { Icon } from "@study-shiken/ui/icons";
+import { InProgressList } from "@study-shiken/ui/InProgress";
 import { LINK_ROW, LinkList, PillLinks, ProfileHeader, RoundIconLink, StatRow, TitleBar } from "@study-shiken/ui/MobileParts";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -36,9 +38,11 @@ import { useEffect, useState } from "react";
 import { SingleRecordSection } from "@/components/mypage/SingleRecordSection";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
-import { fetchMyStats, type MyStatsWithStreak } from "@/lib/aif-backend";
+import { fetchInProgress, fetchMyStats, type MyStatsWithStreak } from "@/lib/aif-backend";
 import { PORTAL_ORIGIN, PRIVACY_URL, TERMS_URL } from "@/lib/brand";
 import { signOutUser, useAuthStatus } from "@/lib/use-auth-status";
+
+import type { InProgressItem } from "../../../../fe/shared/in-progress";
 
 /** 画面に渡す回の情報（名前を出すためだけ） */
 export type SetRef = { id: string; mode: AifSetMode; domain: DomainId | null; number: number; title: string };
@@ -180,6 +184,8 @@ export function MyPageView({ sets }: { sets: SetRef[] }) {
   const [stats, setStats] = useState<MyStatsWithStreak | null>(null);
   const [error, setError] = useState("");
   const [showAll, setShowAll] = useState(false);
+  // 解いている途中の回（2026-12-06）。読めなかったときは空のまま（成績の表示は止めない）
+  const [inProgress, setInProgress] = useState<InProgressItem[]>([]);
 
   // ログインしていると分かったら、成績を読む
   useEffect(() => {
@@ -188,6 +194,9 @@ export function MyPageView({ sets }: { sets: SetRef[] }) {
     fetchMyStats()
       .then((s) => !cancelled && setStats(s))
       .catch((e) => !cancelled && setError(e instanceof Error ? e.message : "成績を読み込めませんでした。"));
+    fetchInProgress()
+      .then((items) => !cancelled && setInProgress(items))
+      .catch(() => undefined);
     return () => {
       cancelled = true;
     };
@@ -254,6 +263,16 @@ export function MyPageView({ sets }: { sets: SetRef[] }) {
           </div>
         </dl>
       </Card>
+
+      {/* 解いている途中の回（答えた数だけ。押すと、その回の「続きから再開」の画面へ） */}
+      {inProgress.length > 0 && (
+        <Card as="section" aria-labelledby="in-progress-title">
+          <h2 id="in-progress-title" className="section-title mb-1">
+            解いている途中
+          </h2>
+          <InProgressList items={inProgress} />
+        </Card>
+      )}
 
       <Card as="section" aria-labelledby="next-title">
         <h2 id="next-title" className="section-title mb-3">

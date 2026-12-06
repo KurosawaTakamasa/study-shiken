@@ -34,6 +34,8 @@ import type { DomainId, Label, PublicQuestion } from "@study-shiken/aif-core/typ
 import type { SingleOrder } from "@study-shiken/aif-core/single";
 import { callApi } from "@study-shiken/ui/api/client";
 
+import type { InProgressItem } from "../../../fe/shared/in-progress";
+
 /** 回を始めたときに返るもの */
 export type StartedSession = {
   sessionId: string;
@@ -99,6 +101,16 @@ export type ResumableSession = StartedSession & { answers: AnswerMap };
 export async function fetchResume(setId: string): Promise<ResumableSession | null> {
   // 再開できるセッションがないときは、API が null（JSON の null）を返す
   return (await callApi<ResumableSession | null>("getAifResume", { setId })) ?? null;
+}
+
+/**
+ * 本人の、AWS AI の「解いている途中の回」の一覧を読む（2026-12-06）。
+ * 返るのは答えた数と全部の数だけで、選んだ答えの中身・正解・解説は入りません（API の listAifInProgress）。
+ *
+ * @returns 途中の回（最後に触った日時の新しい順）。なければ空の配列
+ */
+export async function fetchInProgress(): Promise<InProgressItem[]> {
+  return (await callApi<InProgressItem[] | null>("listAifInProgress")) ?? [];
 }
 
 /** 過去の受験の見直し（採点の結果に、回と受験の情報・問題文が付く） */

@@ -17,7 +17,7 @@ import { useMemo, useSyncExternalStore } from "react";
 import { addRecord, parseRecords, RECORDS_KEY, type GuestRecord } from "@/lib/guest-records";
 
 /** 記録が変わったことを、同じタブの中の部品に知らせるための出来事の名前 */
-const CHANGED = "joho1-records-changed";
+export const RECORDS_CHANGED = "joho1-records-changed";
 
 /**
  * 記録が変わったら呼んでほしい関数を登録する。
@@ -28,10 +28,10 @@ const CHANGED = "joho1-records-changed";
  */
 function subscribe(onChange: () => void): () => void {
   window.addEventListener("storage", onChange);
-  window.addEventListener(CHANGED, onChange);
+  window.addEventListener(RECORDS_CHANGED, onChange);
   return () => {
     window.removeEventListener("storage", onChange);
-    window.removeEventListener(CHANGED, onChange);
+    window.removeEventListener(RECORDS_CHANGED, onChange);
   };
 }
 
@@ -65,7 +65,7 @@ export function saveGuestRecord(rec: GuestRecord): boolean {
   try {
     const list = parseRecords(window.localStorage.getItem(RECORDS_KEY));
     window.localStorage.setItem(RECORDS_KEY, JSON.stringify(addRecord(list, rec)));
-    window.dispatchEvent(new Event(CHANGED));
+    window.dispatchEvent(new Event(RECORDS_CHANGED));
     return true;
   } catch {
     return false;
@@ -80,7 +80,7 @@ export function saveGuestRecord(rec: GuestRecord): boolean {
 export function clearGuestRecords(): boolean {
   try {
     window.localStorage.removeItem(RECORDS_KEY);
-    window.dispatchEvent(new Event(CHANGED));
+    window.dispatchEvent(new Event(RECORDS_CHANGED));
     return true;
   } catch {
     return false;

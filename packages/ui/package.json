@@ -37,7 +37,9 @@
     "./display-prefs": "./src/display-prefs.ts",
     "./MobileParts": "./src/MobileParts.tsx",
     "./ExamArt": "./src/ExamArt.tsx",
-    "./HomeWelcome": "./src/HomeWelcome.tsx"
+    "./HomeWelcome": "./src/HomeWelcome.tsx",
+    "./InProgress": "./src/InProgress.tsx",
+    "./BackupPanel": "./src/BackupPanel.tsx"
   },
   "peerDependencies": {
     "next": "*",

@@ -7,7 +7,7 @@
     5. スマホ幅（375px）で、トップ・解答・結果の画面が横にはみ出さない
     6. 公開の前なので、どのページも noindex（検索に載せない）。robots.txt と sitemap.xml（公開の前はトップだけ）は出る
     7. フッターに入口のサイトと、利用規約・プライバシーポリシーへのリンクがある
-    8. トップのあなたの欄：記録がないとはじめての人向けの案内、1回解くと「続きから」と最近の結果（2026-12-06）
+    8. トップのあなたの欄：記録がないとはじめての人向けの案内、1回解くと「次の回を解く」と最近の結果（2026-12-06。ボタンの名前は「続きから」から変えた）
   見本の問題（content/questions/ の j1-0001〜j1-0005）で組んだ見本の回を使います。
   バックエンドは要りません（採点はサーバーアクション）。
 */
@@ -214,7 +214,7 @@ test("フッターに、入口のサイトと、入口の利用規約・プラ�
   await expect(footer).toContainText("大学入試センターとは関係のない非公式の学習サイト");
 });
 
-test("トップのあなたの欄：記録がないと、はじめての人向けの案内。1回解いて戻ると、続きからと最近の結果が出る（2026-12-06）", async ({ page }) => {
+test("トップのあなたの欄：記録がないと、はじめての人向けの案内。1回解いて戻ると、次の回を解くボタンと最近の結果が出る（2026-12-06）", async ({ page }) => {
   // 記録がない形（Playwright はテストごとに新しいブラウザなので、localStorage は空）
   await page.goto("/");
   await expect(page.getByTestId("home-first")).toBeVisible();
@@ -233,7 +233,10 @@ test("トップのあなたの欄：記録がないと、はじめての人向�
   await expect(page.locator(".hero-panel .hero-guest-only").first()).toBeHidden();
   expect((await member.boundingBox())!.y).toBeLessThan((await page.locator(".hero-panel").boundingBox())!.y);
   await expect(member.getByRole("heading", { name: "おかえりなさい" })).toBeVisible();
+  // 途中の解答の再開ではなく、次の回を始めるボタンなので「次の回を解く」（「続きから」は使わない）
   await expect(page.getByTestId("home-continue")).toBeVisible();
+  await expect(page.getByTestId("home-continue")).toContainText("次の回を解く");
+  await expect(page.getByTestId("home-continue")).not.toContainText("続きから");
   await expect(page.getByTestId("home-recent")).toContainText("模擬試験");
   await expect(page.getByTestId("home-first")).toHaveCount(0);
 });

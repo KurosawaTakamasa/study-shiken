@@ -28,11 +28,13 @@ import { domainName, getExamSpec, type ExamId } from "@study-shiken/cert-core/ex
 import type { SetRef } from "@study-shiken/cert-core/next-set";
 import { LINK_ROW, LinkList, PillLinks, ProfileHeader, RoundIconLink, StatRow, TitleBar } from "@study-shiken/ui/MobileParts";
 import { Icon } from "@study-shiken/ui/icons";
+import { InProgressList } from "@study-shiken/ui/InProgress";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { fetchMyStats, type MyStatsWithStreak } from "../../lib/backend";
+import type { InProgressItem } from "../../../../../apps/fe/shared/in-progress";
+import { fetchInProgress, fetchMyStats, type MyStatsWithStreak } from "../../lib/backend";
 import { signOutUser, useAuthStatus } from "../../lib/use-auth-status";
 import { Button, LinkButton } from "../ui/Button";
 import { Card, Notice } from "../ui/Card";
@@ -180,6 +182,8 @@ export function MyPageView({ exam, sets, portalOrigin }: { exam: ExamId; sets: S
   const [stats, setStats] = useState<MyStatsWithStreak | null>(null);
   const [error, setError] = useState("");
   const [showAll, setShowAll] = useState(false);
+  // 解いている途中の回（2026-12-06）。読めなかったときは空のまま（成績の表示は止めない）
+  const [inProgress, setInProgress] = useState<InProgressItem[]>([]);
 
   // ログインしていると分かったら、成績を読む
   useEffect(() => {
@@ -188,6 +192,9 @@ export function MyPageView({ exam, sets, portalOrigin }: { exam: ExamId; sets: S
     fetchMyStats(exam)
       .then((s) => !cancelled && setStats(s))
       .catch((e) => !cancelled && setError(e instanceof Error ? e.message : "成績を読み込めませんでした。"));
+    fetchInProgress(exam)
+      .then((items) => !cancelled && setInProgress(items))
+      .catch(() => undefined);
     return () => {
       cancelled = true;
     };
@@ -254,6 +261,16 @@ export function MyPageView({ exam, sets, portalOrigin }: { exam: ExamId; sets: S
           </div>
         </dl>
       </Card>
+
+      {/* 解いている途中の回（答えた数だけ。押すと、その回の「続きから再開」の画面へ） */}
+      {inProgress.length > 0 && (
+        <Card as="section" aria-labelledby="in-progress-title">
+          <h2 id="in-progress-title" className="section-title mb-1">
+            解いている途中
+          </h2>
+          <InProgressList items={inProgress} />
+        </Card>
+      )}
 
       <Card as="section" aria-labelledby="next-title">
         <h2 id="next-title" className="section-title mb-3">

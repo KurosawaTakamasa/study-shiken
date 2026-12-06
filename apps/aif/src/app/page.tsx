@@ -266,9 +266,11 @@ export default function Home() {
   const practiceFirstOf = (domain: number) => sets.find((s) => s.mode === "practice" && s.domain === domain && s.number === 1);
   /*
     最初の画面に並べる「このサイトで解ける条件」。回の数はデータ（sets.json）から数えるので、回を足すと自動で変わる。
-    「無料」「登録なし」は、模擬試験の第1回と各分野の練習の第1回がログインなしで解けること（guest-access.ts）に合わせた文
+    「登録なしで解ける」は札に入れない（2026-12-06 開発者の決定「登録しなくても解ける の案内は1か所に」）。
+    このサイトで登録なしで解けるのは第1回だけなので、案内は、その第1回を開く主なボタンの「（登録なし）」の1か所にした
+    （札だと「全部の回が登録なしで解ける」と読めてしまい、ボタンの文字なら「このボタンの先は登録なしで解ける」と正しく伝わるため）。
   */
-  const highlights = ["無料", "登録なしで解ける", "全問解説つき", `模擬試験 全${mocks.length}回`];
+  const highlights = ["無料", "全問解説つき", `模擬試験 全${mocks.length}回`];
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10">
       {/* トップのいちばん上の枠（ヒーロー）。白からごく薄い紺へ変わる枠に、大きめの見出し（packages/ui/src/Card.tsx の PageHeader。2026-12-05 docs/design/brand.md） */}
@@ -301,9 +303,10 @@ export default function Home() {
               模擬試験の一覧へ
             </LinkButton>
           </div>
-          <p className="mt-3 text-sm text-sub">
-            模擬試験の第1回と、各分野の練習の第1回は、ログインしなくても解けます（結果は保存されません）。ログインすると、すべての回を解けて、結果が記録に残ります（登録は無料。基本情報 科目B と同じアカウントです）。
-          </p>
+          {/*
+            ここにあった「第1回は、ログインしなくても解けます…」の文は 2026-12-06 に消した（上の highlights の説明と同じ理由）。
+            登録するとできること（記録が残る・1つのアカウントで全部の試験）は、すぐ下のあなたの欄（ゲストの形）が伝える。
+          */}
         </PageHeader>
 
         {/*

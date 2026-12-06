@@ -1153,5 +1153,42 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] 入口・fe・aif・cert（CLF・SAA・AIB・SC）：ログインしていれば続きから・最近の結果・次にやること（入口はいま取り組んでいる試験）、していなければ「無料で登録」（/login?tab=signup）・「ログイン」・「登録せずに解く」
 - [x] 情報Ⅰ・生物：アカウントがないので、ブラウザの記録で「続きから」と最近の結果、記録がなければはじめての人向けの案内
 - [x] E2E：clf の home.spec.ts ほか、各サイトにゲストの形（とログインした形）のテスト
-- [ ] 要確認（開発者）：解答中の回を一覧で返す API を作るか（今は「まだ解いていない最初の模擬試験」1回分だけ途中を聞いている）。fe のゲストに「登録しなくても解ける」の案内が3か所あるのを減らすか
+- [x] 要確認だった2点（解答中の回を一覧で返す API・fe の「登録しなくても解ける」の案内の重なり）は、開発者が「全て OK」（2026-12-06）。下の節で実装した
 - [x] ログインしている人（情報Ⅰ・生物は記録のある人）には、あなたの欄をヒーローより上に出し、ヒーローを題名と一文だけに（`<html>` の home-member。brand.md 11-3）
+
+## 解いている途中の回の一覧・ボタンの名前・登録なしの案内（2026-12-06。開発者の決定「全て OK。その通りに実装して」。brand.md 11-4）
+
+- [x] API：本人の解答中の回を数だけで返す操作（apps/api/src/lib/in-progress.ts）。listInProgressSessions（基本情報）・listAifInProgress（AWS AI）・listCertInProgress（CLF・SAA・AIB・SC。exam を受け取る）
+  - 返すもの：試験・セッションの id・回の id と名前・種類・答えた数／全部の数・最後に触った日時（updatedAt）・終了時刻・続きのリンク。新しい順・最大20件。選んだ答えの中身・正解・解説は返さない
+  - 再開の API と同じ決まり：締め切りを過ぎたもの・提出したものは出さない。同じ回は、いちばん新しく始めた1つだけ。回がもうないものは出さない
+  - 本人の分だけ（userIdOf からだけ。本文の userId・sessionId は使わない）。ゲストは 401
+- [x] 入口：別の操作にせず getPortalOverview に inProgress を足した（ホームとマイページがもう1回ずつ呼んでいるので、問い合わせを増やさずに出せる。数え方は試験ごとの操作と同じ部品。リンクは各試験のサイトの絶対 URL）
+- [x] 型：apps/fe/shared/in-progress.ts（InProgressItem・mergeInProgress）。画面の部品：packages/ui/src/InProgress.tsx（InProgressResume・InProgressCards・InProgressList）
+- [x] 画面：各サイトのホームの「続きから」（1つめは大きく、2つめから3つは小さな行）、各試験のマイページの「解いている途中」、入口のホームとマイページの「解いている途中」（横に流れるカード）。「決めた回だけに聞く」しくみ（fetchResume・findInProgressSession をホームで使うこと）は置きかえた（回の開始画面の再開は今までどおり）
+- [x] 単体テスト：apps/api/tests/in-progress.test.ts（401・本人だけ・本文に他人の id を書いても読めない・数だけ・締め切りと提出・同じ回・試験の取り違えなし・入口のまとめ）。tests/portal.test.ts の期待値に inProgress を足した
+- [x] 情報Ⅰ・生物：「続きから：◯◯」を「次の回を解く：◯◯」に（途中の再開ではなく、次の回を最初から始めるボタンのため）。E2E の文言も
+- [x] 「登録しなくても解ける」の案内を1か所に：基本情報はボタンのすぐ上の札（「登録なしで解ける」）だけ。AWS 認定・支援士・AWS AI・情報Ⅰ・生物は主なボタンの「（登録なし）」だけ（第1回だけが登録なしなので、札よりボタンの文字のほうが正しく伝わる）。あなたの欄（ゲストの形）の文は消し、リンクは「先に問題を解いてみる」に
+- [x] E2E：clf・aif・fe・入口に、途中の回の表示のテスト（一覧の中身は page.route で差しかえ）。fe の smoke・aif の guest の文言を直した
+
+## 支援士（SC）の SEO（2026-12-06。開発者の依頼「情報処理安全確保支援士の SEO も」）
+
+- [x] 検索語の調査：docs/research/sc/seo-keywords-2026-12-06.md（ねらう語の表・上位のサイトの形）。外部記事の案と下書き：docs/research/sc/external-drafts-2026-12-06.md（投稿は開発者）
+- [x] 記事を6本足した（apps/sc/src/app/articles）：sc-kamoku-b-multiple-choice・sc-a2-study-plan・sc-a2-crypto-auth・sc-a2-network・sc-a2-attacks-web・sc-a2-management-law。出典は src/lib/ipa-sources.ts（IPA・e-Gov に加えて RFC・NIST・CRYPTREC・デジタル庁・NOTICE）。既存の sc-a2-topics・sc-new-system-2027 から新しい記事へリンク
+- [x] サイト内の基本：/mock・/practice・/sets/[id] にパンくずの構造化データ（BreadcrumbList）。/practice に分野ごとの解説記事、/mock に記事の案内。回の題名の空白が2つになっていたのを直した。記事の一覧の題名と説明を広げた。sitemap の一覧の更新日
+- [x] リンク：入口の ARTICLE_LINKS に6本、基本情報の kamoku-b-security から支援士の記事へ
+- [x] 確かめ：apps/sc の test・lint・型・next build、E2E（dev のサーバー。新しく tests/e2e/articles.spec.ts）、ビルドした HTML の JSON-LD がすべて読めること。入口の test・SEO の E2E、fe の lint・型
+- [ ] 本番への反映と IndexNow（開発者）
+
+## G-1 共通テスト（情報Ⅰ・生物）の記録の書き出し・読み込み（2026-12-06。docs/spec/17-growth.md の 4章）
+
+- [x] 共通のしくみ：packages/single-core/src/backup.ts（buildBackup・parseBackup・mergeBackup・applyBackup・createBackupController、合わせ方の道具 mergeNewestFirst・mergeByNewer・singleAttemptsKey）。単体テスト backup.test.ts
+  - ファイル：{ format: "study-shiken-backup", version: 1, site, exportedAt（日本の時刻）, data: { キー: 中身（JSON の値） } }。名前は study-shiken-<site>-記録-YYYY-MM-DD.json
+  - 読み込み：1MB まで・JSON.parse は try・format／version／site・知らないキーは捨てる・中身は今の parse の関数で1件ずつ。入れられるものが0なら断る
+- [x] サイトの設定：apps/joho1/src/lib/backup.ts・apps/bio/src/lib/backup.ts（3つのキー・合わせ方・入れたあとに起こす出来事）。単体テストも
+  - 回の記録：回の id＋日時で重なりを除き、新しい順に100件まで。用語：語ごとに last が新しいほう（同じならファイル）。1問ずつ：解いた記録を足し合わせ、id＋日時＋正誤で重なりを除いて上限2000件（問題ごとに1件だけにすると正答率の元の記録が減るため）
+  - 置きかえる：ファイルにあるキーだけを置きかえる（ファイルにないキーは今のまま）
+- [x] 画面：packages/ui/src/BackupPanel.tsx（説明・保存するボタン・ファイルを選ぶ〈label＋input〉・中身の数と入れ方の選択・aria-live の知らせ）。情報Ⅰの /record・生物の /history のいちばん下（id="backup"）。ホームの「あなたの欄」に /record#backup・/history#backup への小さなリンク
+- [x] 生物の回の記録に「変わった」の出来事（HISTORY_CHANGED）を足し、HistoryView が読み直すように。情報Ⅰの出来事の名前を export（RECORDS_CHANGED・WORD_PROGRESS_CHANGED）
+- [x] 確かめ：joho1・bio の test・型・lint・next build、E2E（tests/e2e/backup.spec.ts：保存→消す→入れる・合わせても重ならない・置きかえる・壊れたファイルとほかのサイトのファイル・ホームのリンク）と既存の E2E
+- [ ] 本番への反映（開発者）
+

@@ -5,7 +5,7 @@
     3. 解く前の画面のデータに、正解・解説が入っていない（正解は提出のあとにだけ届く）
     4. スマホ幅（375px）で、トップ・解答画面（グラフ・図・表）・結果の画面が横にはみ出さない
     5. 公開のあと（2026-11-29〜）：主なページは noindex がなく、robots.txt が sitemap を知らせる
-    6. トップのあなたの欄：記録がないとはじめての人向けの案内、1回解くと「続きから」と最近の結果（2026-12-06）
+    6. トップのあなたの欄：記録がないとはじめての人向けの案内、1回解くと「次の回を解く」と最近の結果（2026-12-06。ボタンの名前は「続きから」から変えた）
   バックエンドは使わない（採点はサーバーアクション）。開発サーバー（npm run dev。3004番）で動かす。
 */
 import { expect, test, type Page } from "@playwright/test";
@@ -195,7 +195,7 @@ test("公開のあと（2026-11-29〜）：主なページは noindex がなく�
   expect(robots).toContain("Sitemap: https://bio.study-shiken.com/sitemap.xml");
 });
 
-test("トップのあなたの欄：記録がないと、はじめての人向けの案内。1回解いて戻ると、続きからと最近の結果が出る（2026-12-06）", async ({ page }) => {
+test("トップのあなたの欄：記録がないと、はじめての人向けの案内。1回解いて戻ると、次の回を解くボタンと最近の結果が出る（2026-12-06）", async ({ page }) => {
   // 記録がない形（Playwright はテストごとに新しいブラウザなので、localStorage は空）
   await page.goto("/");
   await expect(page.getByTestId("home-first")).toBeVisible();
@@ -214,7 +214,10 @@ test("トップのあなたの欄：記録がないと、はじめての人向�
   await expect(page.locator(".hero-panel .hero-guest-only").first()).toBeHidden();
   expect((await member.boundingBox())!.y).toBeLessThan((await page.locator(".hero-panel").boundingBox())!.y);
   await expect(member.getByRole("heading", { name: "おかえりなさい" })).toBeVisible();
+  // 途中の解答の再開ではなく、次の回を始めるボタンなので「次の回を解く」（「続きから」は使わない）
   await expect(page.getByTestId("home-continue")).toBeVisible();
+  await expect(page.getByTestId("home-continue")).toContainText("次の回を解く");
+  await expect(page.getByTestId("home-continue")).not.toContainText("続きから");
   await expect(page.getByTestId("home-recent")).toContainText("模擬試験");
   await expect(page.getByTestId("home-first")).toHaveCount(0);
 });

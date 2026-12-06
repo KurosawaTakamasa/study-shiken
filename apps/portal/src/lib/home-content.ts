@@ -126,11 +126,21 @@ export const ARTICLE_LINKS: readonly { examId: string; items: readonly { slug: s
   },
   {
     // 情報処理安全確保支援士 科目A-2（2026-12-05。開発者の指示「記事については公開まで進めてね」）。題名は apps/sc/src/lib/articles.ts と同じ
+    // 2026-12-06：SEO の担当が6本を足した（新制度の科目B・1か月の計画・分野ごとの頻出論点4本。docs/research/sc/seo-keywords-2026-12-06.md）
     examId: "sc",
     items: [
       { slug: "sc-overview", title: "情報処理安全確保支援士試験とは？科目・合格基準・合格率と難易度" },
       { slug: "sc-new-system-2027", title: "情報処理安全確保支援士の新制度：2027年度から何が変わるか" },
+      { slug: "sc-kamoku-b-multiple-choice", title: "支援士 新制度の科目B（選択式12問）の解き方の見通し" },
       { slug: "sc-a2-topics", title: "支援士 科目A-2（午前Ⅱ）の頻出論点と勉強のしかた" },
+      { slug: "sc-a2-study-plan", title: "支援士 科目A-2（午前Ⅱ）の勉強の進め方と1か月の計画" },
+      { slug: "sc-a2-crypto-auth", title: "支援士 午前Ⅱ 暗号・認証・PKI の頻出論点：SAML・OAuth・CRL と OCSP・CRYPTREC" },
+      { slug: "sc-a2-network", title: "支援士 午前Ⅱ ネットワークの頻出論点：OP25B・DNSSEC・IEEE 802.1X・ファイアウォール" },
+      { slug: "sc-a2-attacks-web", title: "支援士 午前Ⅱ 攻撃手法と Web の頻出論点：サイドチャネル・DDoS・MITB・HSTS・CSRF" },
+      {
+        slug: "sc-a2-management-law",
+        title: "支援士 午前Ⅱ 管理・制度・インシデント対応の頻出論点：ISMAP・NOTICE・フォレンジック・不正アクセス禁止法",
+      },
     ],
   },
   {

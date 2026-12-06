@@ -35,12 +35,17 @@ const LINK_CLASS =
   "text-navy underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel";
 
 /**
- * パンくずの案内と、その構造化データ。
+ * パンくずの構造化データ（BreadcrumbList）だけを作る。
  *
- * @param props.items トップから今いるページまでの並び（最後が今いるページ）
+ * 画面のパンくずは共通の部品（packages/cert-ui）が出しているページ（模擬試験の一覧・練習の一覧・回のページ）で、
+ * 構造化データだけを足すために使います（2026-12-06 の SEO の確かめで足した。共通の部品は別の担当も使うので変えない）。
+ * そのページでは、共通の部品のパンくずと同じ並びを渡すこと（画面と構造化データが食い違わないように）。
+ *
+ * @param items トップから今いるページまでの並び（最後が今いるページ）
+ * @returns JSON-LD の中身
  */
-export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
-  const jsonLd = {
+export function breadcrumbJsonLd(items: readonly BreadcrumbItem[]) {
+  return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: items.map((item, i) => ({
@@ -50,6 +55,15 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
       item: `${SITE.siteOrigin}${item.href}`,
     })),
   };
+}
+
+/**
+ * パンくずの案内と、その構造化データ。
+ *
+ * @param props.items トップから今いるページまでの並び（最後が今いるページ）
+ */
+export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
+  const jsonLd = breadcrumbJsonLd(items);
 
   return (
     <>

@@ -13,6 +13,8 @@
     そこで、次のように「まず全体が一目で分かり、くわしくは開いて見る」形にしました。
 
     1. 今日のまとめ … 連続学習日数・最長・今日勉強したか を、小さなタイル3つで横に並べる（試験をまたいで1つ）
+    1.5 解いている途中（2026-12-06）… API の inProgress を、横に流れるカード（PC の見た目ではます目）で出す。
+         答えた数と全部の数だけ（選んだ答えの中身・正解・解説は API が返さない）。押すと、その試験のサイトの続きへ
     2. 試験ごとの状況 … 1つの試験を2〜3行の「行」にする。最近解いた順。PC（1024px 以上）では2列
          1行め：試験の名前と「続きを解く」ボタン（いちばんのおすすめ＝ API の next の1つめへ）
          2行め：最後に解いた日（「今日」「3日前」）・最近の正答率・合格の目安までの小さなバー
@@ -55,6 +57,7 @@ import type { ReactNode } from "react";
 import type { PortalExamOverview, PortalOverview } from "../../../../fe/shared/portal-overview";
 
 import type { ArtMotif } from "@study-shiken/ui/ExamArt";
+import { InProgressCards } from "@study-shiken/ui/InProgress";
 import { HSCROLL, HSCROLL_ITEM, LinkList, PillLinks, ProfileHeader, SectionHead, StatRow, ThumbCard } from "@study-shiken/ui/MobileParts";
 
 import { buttonClass } from "@/components/ui/Button";
@@ -63,6 +66,7 @@ import { examHref, type ExamEntry } from "@/lib/exams";
 import {
   examEntry,
   examMyPageUrl,
+  examShortLabel,
   formatRecentDay,
   formatStudyDate,
   guestOnlyExams,
@@ -107,6 +111,7 @@ export function OverviewView({ overview, now }: { overview: PortalOverview; now:
       {/* PC の見た目のときの形（今までの一覧）。スマホ・タブレットの見た目では隠す */}
       <div className="space-y-6 mob:hidden" data-testid="portal-mypage">
         <TodaySummary streak={overview.streak} />
+        <InProgressSection overview={overview} titleId="in-progress-title" testId="portal-in-progress" />
 
         {rows.length === 0 ? (
           <NoExams exams={notStarted} />
@@ -135,6 +140,37 @@ export function OverviewView({ overview, now }: { overview: PortalOverview; now:
         <GuestOnlyNote />
       </div>
     </>
+  );
+}
+
+/**
+ * 「解いている途中」の段（全部の試験をまとめて、最後に触った順）。途中の回がなければ何も出さない。
+ *
+ * @param props.overview API の返り値（inProgress を使う。前の API で無いときは「途中なし」）
+ * @param props.titleId 見出しの id
+ * @param props.testId 並びの目印
+ * @param props.mobile スマホ・タブレットの見た目の形か（見出しの形を、まわりの段にそろえる）
+ */
+function InProgressSection({ overview, titleId, testId, mobile = false }: { overview: PortalOverview; titleId: string; testId: string; mobile?: boolean }) {
+  const items = overview.inProgress ?? [];
+  if (items.length === 0) return null;
+  return (
+    <section aria-labelledby={titleId}>
+      {mobile ? (
+        <SectionHead id={titleId} title="解いている途中" />
+      ) : (
+        <h2 id={titleId} className="section-title mb-2">
+          解いている途中
+        </h2>
+      )}
+      <InProgressCards
+        items={items}
+        testId={testId}
+        labelOf={(i) => examShortLabel(i.exam)}
+        artOf={(i) => i.exam}
+        colorOf={(i) => `var(--color-exam-${i.exam})`}
+      />
+    </section>
   );
 }
 
@@ -180,6 +216,9 @@ function MobileOverview({ overview, rows, notStarted, now }: { overview: PortalO
           badgeTone={streak?.studiedToday ? "done" : "todo"}
         />
       </div>
+
+      {/* 解いている途中（目印は PC の側と分ける。同じ目印が2つあると、通し確認でどちらか分からなくなるため） */}
+      <InProgressSection overview={overview} titleId="m-in-progress-title" testId="portal-in-progress-m" mobile />
 
       {rows.length === 0 ? (
         <section aria-labelledby="m-start-title">

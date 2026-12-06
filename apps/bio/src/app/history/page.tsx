@@ -4,7 +4,7 @@
   ================================================================
   解いた結果は、サーバーではなく、この端末（ブラウザ）の localStorage にだけ残しています（src/lib/history.ts）。
   中身は利用者ごとに違うので、検索には載せません（noindex）。一覧の部品はブラウザで動く HistoryView（回の記録）と、
-  SingleRecordSection（1問ずつの記録。2026-11-30）です。1問ずつの記録の欄には、出してよい問題の一覧（ID・分野・テーマ。正解は入らない）を、
+  SingleRecordSection（1問ずつの記録。2026-11-30）、いちばん下の BackupSection（記録をファイルに保存し、入れ直す欄。G-1。2026-12-06）です。1問ずつの記録の欄には、出してよい問題の一覧（ID・分野・テーマ。正解は入らない）を、
   このページ（サーバー）が作って渡します（「◯問中 ◯問を解いた」の総数と、間違えた問題のテーマ・分野を出すため）。
 */
 
@@ -12,6 +12,7 @@ import type { Metadata } from "next";
 
 import { LinkList, TitleBar } from "@study-shiken/ui/MobileParts";
 
+import { BackupSection } from "@/components/BackupSection";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HistoryView } from "@/components/HistoryView";
 import { SingleRecordSection } from "@/components/single/SingleRecordSection";
@@ -57,6 +58,13 @@ export default function HistoryPage() {
         </h2>
         <HistoryView />
       </section>
+      {/*
+        記録の引っ越し・バックアップ（G-1。docs/spec/17-growth.md）。記録の一覧を見たあとに使うものなので、下のほうに置く。
+        id="backup" があるので、ホームの「あなたの欄」から /history#backup でここへ来られる。
+      */}
+      <div className="mt-10">
+        <BackupSection />
+      </div>
       {/*
         スマホ・タブレットの見た目のときだけ出す、文字と「＞」の行の一覧（note のマイページの下の一覧の形。LinkList）。
         このサイトはログインがないので、この記録のページを「マイページ」の代わりにして、よく使うページへの入口をまとめる。

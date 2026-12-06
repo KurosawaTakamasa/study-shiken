@@ -7,7 +7,7 @@
   ログアウトであればログインや登録を促す」に合わせた欄です。形の部品は packages/ui/src/HomeWelcome.tsx。
 
     確かめている間     … 骨組み（HomeSkeleton）
-    ログインしていない … 登録・ログイン・登録せずに解く（HomeGuestPanel）
+    ログインしていない … 登録・ログイン・先に問題を解いてみる（HomeGuestPanel）
     ログインしている   … おかえりなさい・連続学習・続きから・最近の結果・次にやること（HomeMemberPanel）
 
   ■ "use client" にして、ブラウザで読む理由
@@ -15,21 +15,24 @@
     キャッシュを通して別の人に見えてしまうおそれがあるため、成績はページを開いたあとにブラウザから API に聞きます。
     API は、ログインしている本人の分だけを返します（認可は API の側。ここでは変えていない）。
 
-  ■ 「続きから」
-    今ある再開のしくみ（fetchResume ＝ 回ごとに、解答中のセッションがあれば途中の解答を返す）だけを使います。
-    すべての回を聞くと呼び出しが多くなるので、「まだ解いていない、いちばん前の模擬試験」1回分だけを聞きます
-    （途中でやめた回は、まだ提出していない＝最高の正答率がない回なので、多くの場合これに当たる）。
+  ■ 「続きから」（2026-12-06 に、決めた回だけに聞くしくみから置きかえた）
+    本人の「解いている途中の回」の一覧（fetchInProgress ＝ API の listCertInProgress）を1回だけ読みます。
+    前は「まだ解いていない、いちばん前の模擬試験」1回分だけに聞いていたので、練習や別の回を途中でやめると出せませんでした。
+    一覧は最後に触った順なので、1つめを大きく、2つめから3つまでを小さな行で出します（packages/ui の InProgressResume）。
+    API が返すのは答えた数と全部の数だけで、選んだ答えの中身・正解・解説は入りません。
 */
 
 import type { SetRef } from "@study-shiken/cert-core/next-set";
 import { buttonClass } from "@study-shiken/ui/Button";
 import { setHomeMember } from "@study-shiken/ui/display-prefs";
 import { HomeGuestPanel, HomeMemberPanel, HomeSkeleton } from "@study-shiken/ui/HomeWelcome";
+import { InProgressResume } from "@study-shiken/ui/InProgress";
 import { Icon } from "@study-shiken/ui/icons";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { fetchMyStats, fetchResume, type MyStatsWithStreak, type ResumableSession } from "../lib/backend";
+import type { InProgressItem } from "../../../../apps/fe/shared/in-progress";
+import { fetchInProgress, fetchMyStats, type MyStatsWithStreak } from "../lib/backend";
 import { useAuthStatus } from "../lib/use-auth-status";
 import { specOf, type CertSite } from "../site";
 
@@ -39,7 +42,7 @@ function shortDay(iso: string): string {
 }
 
 /** 読み込みの結果（読み込み中・成功・失敗） */
-type Loaded = { state: "loading" } | { state: "ok"; stats: MyStatsWithStreak; resume: { set: SetRef; session: ResumableSession } | null } | { state: "error" };
+type Loaded = { state: "loading" } | { state: "ok"; stats: MyStatsWithStreak; inProgress: InProgressItem[] } | { state: "error" };
 
 /**
  * トップの「あなたの欄」。
@@ -67,10 +70,9 @@ export function HomeWelcome({ site, sets }: { site: Pick<CertSite, "exam">; sets
     let alive = true;
     (async () => {
       try {
-        const stats = await fetchMyStats(site.exam);
-        const nextMock = sets.find((s) => s.mode === "mock" && stats.bestRateBySet[s.id] === undefined);
-        const session = nextMock ? await fetchResume(site.exam, nextMock.id).catch(() => null) : null;
-        if (alive) setLoaded({ state: "ok", stats, resume: nextMock && session ? { set: nextMock, session } : null });
+        // 成績と途中の回を、同時に読む（途中の回が読めなくても、成績は出す）
+        const [stats, inProgress] = await Promise.all([fetchMyStats(site.exam), fetchInProgress(site.exam).catch(() => [])]);
+        if (alive) setLoaded({ state: "ok", stats, inProgress });
       } catch {
         if (alive) setLoaded({ state: "error" });
       }
@@ -87,7 +89,7 @@ export function HomeWelcome({ site, sets }: { site: Pick<CertSite, "exam">; sets
         registerHref="/login?tab=signup"
         loginHref="/login"
         startHref={firstMock ? `/sets/${firstMock.id}` : "/mock"}
-        startLabel={firstMock ? `登録せずに${firstMock.title}を解く` : "登録せずに解く"}
+        startLabel={firstMock ? `先に${firstMock.title}を解いてみる` : undefined}
       />
     );
   }
@@ -102,7 +104,7 @@ export function HomeWelcome({ site, sets }: { site: Pick<CertSite, "exam">; sets
       </HomeMemberPanel>
     );
   }
-  return <MemberBody site={site} sets={sets} stats={loaded.stats} resume={loaded.resume} />;
+  return <MemberBody site={site} sets={sets} stats={loaded.stats} inProgress={loaded.inProgress} />;
 }
 
 /**
@@ -111,23 +113,26 @@ export function HomeWelcome({ site, sets }: { site: Pick<CertSite, "exam">; sets
  * @param props.site サイトの設定
  * @param props.sets 回の一覧
  * @param props.stats 本人の成績（API の答え）
- * @param props.resume 続きから解ける回（なければ null）
+ * @param props.inProgress 解いている途中の回（新しい順。なければ空）
  */
 function MemberBody({
   site,
   sets,
   stats,
-  resume,
+  inProgress,
 }: {
   site: Pick<CertSite, "exam">;
   sets: SetRef[];
   stats: MyStatsWithStreak;
-  resume: { set: SetRef; session: ResumableSession } | null;
+  inProgress: InProgressItem[];
 }) {
+  const resume = inProgress.length > 0;
   const spec = specOf(site);
   const titleOf = new Map(sets.map((s) => [s.id, s.title]));
   const last = stats.history[0];
   const nextMock = sets.find((s) => s.mode === "mock" && stats.bestRateBySet[s.id] === undefined);
+  // 次の模擬試験が、もう途中の回に入っていれば、「続きから」と重ねて出さない
+  const showNextMock = nextMock !== undefined && !inProgress.some((i) => i.setId === nextMock.id);
   const weakPractice = stats.weakestDomain === null ? undefined : sets.find((s) => s.mode === "practice" && s.domain === stats.weakestDomain);
   const weakName = spec.domains.find((d) => d.id === stats.weakestDomain)?.name;
   const { streak } = stats;
@@ -142,20 +147,8 @@ function MemberBody({
       }
     >
       <div className="space-y-4">
-        {/* 続きから：途中の解答がある回（いちばん大事な操作なので、いちばん上に、大きなボタンで） */}
-        {resume && (
-          <div className="rounded-xl border border-line bg-bg p-4" data-testid="home-resume">
-            <p className="text-sm font-bold text-sub">続きから</p>
-            <p className="mt-1 font-bold">{resume.set.title}</p>
-            {/* 何問まで答えたか（別の行にして、数字の途中で折り返さないようにする） */}
-            <p className="text-sm text-sub">
-              {Object.keys(resume.session.answers).length} / {resume.session.questions.length} 問 解答済み
-            </p>
-            <Link href={`/sets/${resume.set.id}`} className={`${buttonClass("primary", "md")} mt-3`}>
-              続きから解く
-            </Link>
-          </div>
-        )}
+        {/* 続きから：途中の回（いちばん大事な操作なので、いちばん上に。1つめは大きなボタン、2つめからは小さな行） */}
+        <InProgressResume items={inProgress} />
 
         {/* 最近の結果：最後に提出した回の正答率と、合格の目安に届いたか */}
         {last ? (
@@ -178,8 +171,8 @@ function MemberBody({
               苦手な「{weakName}」を練習する
             </Link>
           )}
-          {nextMock && !resume && (
-            <Link href={`/sets/${nextMock.id}`} className={buttonClass(weakPractice ? "secondary" : "primary", "md")}>
+          {nextMock && showNextMock && (
+            <Link href={`/sets/${nextMock.id}`} className={buttonClass(weakPractice || resume ? "secondary" : "primary", "md")}>
               {nextMock.title}を解く
             </Link>
           )}

@@ -11,6 +11,8 @@
     - 連続学習日数は試験をまたいで1つ（2026-11-28 の決定）。
 */
 
+import type { InProgressItem } from "./in-progress";
+
 /** 試験の ID（入口の apps/portal/src/lib/exams.ts の id と同じ） */
 export type PortalExamId = "fe" | "aif" | "clf" | "saa" | "aib" | "sc"; // clf・saa・aib は AWS 認定（AWS-7。aib は 2026-12-03 に足した）。sc は情報処理安全確保支援士 科目A-2（2026-12-05）
 
@@ -44,4 +46,10 @@ export type PortalOverview = {
   streak: { current: number; longest: number; studiedToday: boolean } | null;
   /** 勉強している試験だけ（並びは exams.ts と同じ：基本情報 → AWS AI → クラウドプラクティショナー → ソリューションアーキテクト アソシエイト） */
   exams: PortalExamOverview[];
+  /**
+   * 解いている途中の回（全部の試験をまとめて、最後に触った日時の新しい順。href は各試験のサイトの絶対 URL）。2026-12-06 に足した。
+   * 選んだ答えの中身・正解・解説は入れず、答えた数と全部の数だけ（shared/in-progress.ts）。
+   * 前の Lambda（apps/fe/amplify）は返さないので、ない（undefined）ときは「途中の回はない」とみなす。
+   */
+  inProgress?: InProgressItem[];
 };

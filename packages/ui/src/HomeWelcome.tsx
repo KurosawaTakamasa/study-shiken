@@ -5,7 +5,7 @@
   ================================================================
   各サイトのトップのヒーローのすぐ下に置く、3つの形の部品です（docs/design/brand.md の 11章）。
     HomeSkeleton    … ログインの状態を確かめている間の、控えめな骨組み（どちらの形ともつかない灰色の帯）
-    HomeGuestPanel  … ログインしていないとき：登録すると何ができるかと、「無料で登録」「ログイン」「登録せずに解く」
+    HomeGuestPanel  … ログインしていないとき：登録すると何ができるかと、「無料で登録」「ログイン」「先に問題を解いてみる」
     HomeMemberPanel … ログインしているとき：あいさつと、中身（いま取り組んでいる試験・続きから・次にやること。中身は各サイトが作る）
 
   ■ 人ごとの中身は、ブラウザで読む（キャッシュに入れない）
@@ -65,14 +65,19 @@ const BENEFITS: Benefit[] = [
  *
  * @param props.registerHref 「無料で登録」の移動先（このサイトの /signup など）
  * @param props.loginHref 「ログイン」の移動先
- * @param props.startHref 「登録せずに解く」の移動先（ログインなしで解ける回など）
- * @param props.startLabel 「登録せずに解く」の文字（省略すると「登録せずに解く」）
+ * @param props.startHref 「先に問題を解いてみる」の移動先（ログインなしで解ける回など）
+ * @param props.startLabel そのリンクの文字（省略すると「先に問題を解いてみる」）
+ *
+ * ■ 「登録しなくても解ける」の案内は、この欄では言わない（2026-12-06 開発者の決定）
+ *   前は、この欄にも「登録しなくても、すぐに解き始められます」の文と「登録せずに解く」のリンクがあり、
+ *   ヒーローの札・ボタンの下の文とあわせて、同じ案内が3か所に出ていました。案内は、いちばん目立つヒーローの
+ *   札かボタン（各サイトのトップ）の1か所だけにし、ここでは「登録」の言葉を使わずに、すぐ解ける所へのリンクだけを置きます。
  */
 export function HomeGuestPanel({
   registerHref,
   loginHref,
   startHref,
-  startLabel = "登録せずに解く",
+  startLabel = "先に問題を解いてみる",
 }: {
   registerHref: string;
   loginHref: string;
@@ -92,7 +97,6 @@ export function HomeGuestPanel({
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-sm text-sub">登録しなくても、すぐに解き始められます（記録は残りません）。</p>
       <div className="mt-5 flex flex-wrap items-center gap-3">
         {/* next/link の Link は、https:// で始まるほかのサイトの URL（入口の登録の画面など）も、ふつうのリンクとして開ける */}
         <Link href={registerHref} className={buttonClass("primary", "md")} data-testid="home-guest-register">

@@ -9,13 +9,15 @@
   3つの形のどれかを出します（部品は packages/ui/src/HomeWelcome.tsx）。
     読み込みの間 … HomeSkeleton（控えめな骨組み）
     記録がない   … はじめての人向けの欄（まず模擬試験の第1回から）
-    記録がある   … 「おかえりなさい」と、続きから（まだ解いていない次の模擬試験）・最近の結果
+    記録がある   … 「おかえりなさい」と、次の回を解く（まだ解いていない次の模擬試験）・最近の結果
 
   ■ ブラウザで読む理由
     トップのページは、だれが見ても同じ HTML をサーバーで作っています。記録は人ごとに違い、しかもブラウザの中にしかないので、
     サーバーで作る HTML には入れず、ページを開いたあとにブラウザで読みます（サーバーで作る最初の表示は、いつも骨組み）。
 
-  ■ 「続きから」
+  ■ 「次の回を解く」（2026-12-06 に「続きから」から名前を変えた。開発者の決定）
+    このボタンは途中の解答を開くのではなく、次の回を最初から始めるものなので、「続きから」だと
+    「途中まで解いた所から再開できる」と受け取られてしまうためです（ほかのサイトの「続きから」は、途中の解答の再開）。
     このサイトは、解いている途中の解答を保存していません（今あるしくみは、解き終えた結果の記録だけ）。
     そこで「続き」は、「まだ記録のない、いちばん番号の小さい模擬試験の回」にします。全部解いていれば、章別の練習をすすめます。
 */
@@ -91,6 +93,10 @@ export function HomeRecordPanel({ mocks }: { mocks: HomeSetRef[] }) {
           <Link href="/practice" className={LINK}>
             章別の練習から始める
           </Link>
+          {/* 端末を買いかえた人が、前の端末で保存した記録を入れられるように（G-1） */}
+          <Link href="/history#backup" className={LINK}>
+            前の端末の記録を入れる
+          </Link>
         </div>
       </HomeMemberPanel>
     );
@@ -105,15 +111,19 @@ export function HomeRecordPanel({ mocks }: { mocks: HomeSetRef[] }) {
       <div className="flex flex-wrap items-center gap-3">
         {next ? (
           <Link href={`/sets/${next.id}`} className={buttonClass("primary", "md")} data-testid="home-continue">
-            続きから：{next.title.replace("【見本】", "")}
+            次の回を解く：{next.title.replace("【見本】", "")}
           </Link>
         ) : (
           <Link href="/practice" className={buttonClass("primary", "md")} data-testid="home-continue">
-            続きから：章別の練習
+            章別の練習を解く
           </Link>
         )}
         <Link href="/history" className={LINK}>
           記録をすべて見る
+        </Link>
+        {/* 記録をファイルに保存する欄（G-1）への小さな入口。記録のページのいちばん下（#backup）へ飛ぶ */}
+        <Link href="/history#backup" className={LINK} data-testid="home-backup-link">
+          記録の引っ越し・バックアップ
         </Link>
       </div>
       <h3 className="mt-5 text-sm font-bold text-sub">最近の結果</h3>

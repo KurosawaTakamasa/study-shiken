@@ -5,6 +5,7 @@
   ================================================================
   上から次の順に並べます（docs/spec/03-features.md 4-2）。
     0) あいさつと、主な数字の概要（Overview）… M5 で追加。ひと目で今の様子が分かるように
+    0.2) 解いている途中（InProgressList）     … 2026-12-06 で追加。API の listInProgressSessions（答えた数だけ。答えの中身は返らない）
     0.3) 次にやること（NextActions）         … 2026-11-27 で追加。成績から決めた、次に解くもののボタン
     0.5) 連続学習日数（StudyStreak）         … M11 で追加。ログインした人だけ（記録はサーバーの UserStats）
     1) 受験日（ExamCountdown）              … ゲストも使える（ゲストはブラウザの localStorage に保存）
@@ -38,9 +39,11 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { Icon } from "@study-shiken/ui/icons";
+import { InProgressList } from "@study-shiken/ui/InProgress";
 import { LINK_ROW, LinkList, PillLinks, ProfileHeader } from "@study-shiken/ui/MobileParts";
 
 import { SCORING_RULES } from "../../../shared/grading";
+import type { InProgressItem } from "../../../shared/in-progress";
 import { singleHref } from "../../../shared/single-query";
 import type { MyStats } from "../../../shared/types/mypage";
 import { AttemptHistory } from "@/components/mypage/AttemptHistory";
@@ -54,7 +57,7 @@ import { WeaknessTable } from "@/components/mypage/WeaknessTable";
 import { WrongList } from "@/components/mypage/WrongList";
 import { LinkButton } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
-import { fetchMyStats } from "@/lib/api";
+import { fetchMyStats, listInProgressSessions } from "@/lib/api";
 import { PORTAL_ORIGIN, PRIVACY_URL, TERMS_URL } from "@/lib/brand";
 import { signOutUser, useAuthStatus } from "@/lib/use-auth-status";
 import { useMounted } from "@/lib/use-mounted";
@@ -184,6 +187,8 @@ export function MyPageScreen({ mockSets }: { mockSets: { id: string; title: stri
   */
   const [stats, setStats] = useState<MyStats | null | undefined>(undefined);
   const [error, setError] = useState("");
+  // 解いている途中の回（2026-12-06）。読めなかったときは空のまま（成績の表示は止めない）
+  const [inProgress, setInProgress] = useState<InProgressItem[]>([]);
 
   /*
     ログインしていれば、成績を読む。
@@ -203,6 +208,11 @@ export function MyPageScreen({ mockSets }: { mockSets: { id: string; title: stri
         setStats(null);
         setError((e as Error).message);
       });
+    listInProgressSessions()
+      .then((items) => {
+        if (!cancelled) setInProgress(items);
+      })
+      .catch(() => undefined);
     return () => {
       cancelled = true;
     };
@@ -255,6 +265,13 @@ export function MyPageScreen({ mockSets }: { mockSets: { id: string; title: stri
 
       {/* 0) あいさつと概要。成績が届くまでは、読み込み中の文を出す */}
       {stats ? <Overview stats={stats} /> : stats === undefined && <p className="text-sub">成績を読み込んでいます…</p>}
+
+      {/* 0.2) 解いている途中の回（2026-12-06）。押すと、その回の「続きから再開」の画面へ */}
+      {inProgress.length > 0 && (
+        <Section id="mypage-in-progress-title" title="解いている途中">
+          <InProgressList items={inProgress} />
+        </Section>
+      )}
 
       {/* 0.3) 次にやること（2026-11-27）。成績から決めるので、成績が読めたときだけ */}
       {stats && <NextActions stats={stats} mockSets={mockSets} />}

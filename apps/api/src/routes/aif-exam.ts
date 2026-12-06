@@ -11,6 +11,7 @@
     saveAifSession   … 解答中のセッションを途中保存する（本人のみ）    ← Lambda aif-save-session
     submitAifAttempt … 採点して結果を保存し、正解・解説を返す（本人のみ）← Lambda aif-submit-attempt
     getAifResume     … 「続きから再開」できるセッションを返す（本人のみ）← Lambda aif-get-resume
+    listAifInProgress … 本人の、解いている途中の回の一覧（数だけを返す。2026-12-06）
     getAifReview     … 過去の受験の見直し（本人の受験のみ）            ← Lambda aif-get-review
     getAifSingle     … 1問ずつのモードの問題を選ぶ（問題文だけ）        ← Lambda aif-get-single
     submitAifSingle  … 1問ずつのモードの採点（記録を残す）              ← Lambda aif-submit-single
@@ -67,6 +68,7 @@ import {
 import { userIdOf } from "../lib/auth";
 import { insertRow, nowIso, parseJson, toBool, toSql } from "../lib/db";
 import { ApiError } from "../lib/errors";
+import { listAifInProgress } from "../lib/in-progress";
 import { readBody } from "../lib/request";
 import { readStreak, recordStudyDaySafely } from "../lib/streak";
 
@@ -389,6 +391,24 @@ aifRoutes.post("/getAifResume", async (c) => {
     answers: parseAnswerMap(parseJson(latest.answers), shapeOf(questions)),
     questions: questions.map(toPublicQuestion),
   });
+});
+
+// ---------------------------------------------------------------
+// listAifInProgress：本人の、解いている途中の回の一覧
+// ---------------------------------------------------------------
+
+/**
+ * ホームの「あなたの欄」の「続きから」と、マイページの「解いている途中」に使います（2026-12-06）。
+ * 前は画面が、模擬試験6回と苦手な分野の1回に getAifResume を1回ずつ聞いていました。
+ * この操作は、本人の途中の回を1回でまとめて返します（どの回でも出せて、問い合わせも1回で済む）。
+ *
+ * 受け取る値：なし（だれの分かは、ログインの印で決める）
+ * 返す値：InProgressItem の配列（apps/fe/shared/in-progress.ts。最後に触った日時の新しい順）
+ *         選んだ答えの中身・正解・解説は返さず、答えた数と全部の数だけ（lib/in-progress.ts の説明）
+ */
+aifRoutes.post("/listAifInProgress", async (c) => {
+  const userId = userIdOf(c); // ゲストはここで 401
+  return c.json(await listAifInProgress(c.env.DB, userId));
 });
 
 // ---------------------------------------------------------------

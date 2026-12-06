@@ -235,15 +235,17 @@ test("トップの出題モードは、模擬試験・分野別の練習・1問�
   await expect(page.getByRole("tabpanel").getByText("無料登録で使えます").first()).toBeVisible();
 });
 
-test("トップの最初の画面：無料・登録なし・全問解説つき・回の数と、第1回へ直接つなぐボタン（2026-12-01）", async ({ page }) => {
+test("トップの最初の画面：無料・全問解説つき・回の数と、第1回へ直接つなぐボタン（「登録なし」の案内はボタンの1か所だけ。2026-12-06）", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByTestId("home-highlights").getByRole("listitem")).toHaveText([
     "無料",
-    "登録なしで解ける",
     "全問解説つき",
     /^模擬試験 全\d+回$/,
   ]);
   await expect(page.getByTestId("home-start-mock")).toHaveText("模擬試験 第1回を解く（登録なし）");
+  // ほかの場所（ヒーローの注記・あなたの欄）では「ログインしなくても」「登録しなくても」をくり返さない
+  await expect(page.getByText(/ログインしなくても解けます（結果は保存されません）/)).toHaveCount(0);
+  await expect(page.getByTestId("home-guest")).not.toContainText("登録せず");
   await expect(page.getByTestId("home-start-mock")).toHaveAttribute("href", "/sets/aif-mock-01");
   // 5つの分野の行は、その分野の練習の第1回と、解説記事へのリンク
   await expect(page.getByTestId("home-domains").getByRole("link", { name: /^分野3：/ })).toHaveAttribute("href", "/sets/aif-p3-01");

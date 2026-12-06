@@ -18,7 +18,7 @@ import { applyReview, localToday, type ReviewResult } from "@study-shiken/joho1-
 import { parseProgress, setProgress, WORD_PROGRESS_KEY, type ProgressMap } from "@/lib/word-progress";
 
 /** 覚え具合が変わったことを、同じタブの中の部品に知らせるための出来事の名前 */
-const CHANGED = "joho1-word-progress-changed";
+export const WORD_PROGRESS_CHANGED = "joho1-word-progress-changed";
 
 /*
   ここでは用語のデータ（WORDS）を読み込みません。読み込むと、このフックを使うすべてのページに、
@@ -34,10 +34,10 @@ const CHANGED = "joho1-word-progress-changed";
  */
 function subscribe(onChange: () => void): () => void {
   window.addEventListener("storage", onChange);
-  window.addEventListener(CHANGED, onChange);
+  window.addEventListener(WORD_PROGRESS_CHANGED, onChange);
   return () => {
     window.removeEventListener("storage", onChange);
-    window.removeEventListener(CHANGED, onChange);
+    window.removeEventListener(WORD_PROGRESS_CHANGED, onChange);
   };
 }
 
@@ -73,7 +73,7 @@ export function recordWordReview(slug: string, result: ReviewResult): boolean {
     const now = parseProgress(window.localStorage.getItem(WORD_PROGRESS_KEY));
     const next = setProgress(now, slug, applyReview(now[slug], result, localToday()));
     window.localStorage.setItem(WORD_PROGRESS_KEY, JSON.stringify(next));
-    window.dispatchEvent(new Event(CHANGED));
+    window.dispatchEvent(new Event(WORD_PROGRESS_CHANGED));
     return true;
   } catch {
     return false; // 使えない・いっぱい（容量の上限）のときは、残さずに続ける
@@ -88,7 +88,7 @@ export function recordWordReview(slug: string, result: ReviewResult): boolean {
 export function clearWordProgress(): boolean {
   try {
     window.localStorage.removeItem(WORD_PROGRESS_KEY);
-    window.dispatchEvent(new Event(CHANGED));
+    window.dispatchEvent(new Event(WORD_PROGRESS_CHANGED));
     return true;
   } catch {
     return false;

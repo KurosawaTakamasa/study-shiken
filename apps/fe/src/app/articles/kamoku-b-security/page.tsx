@@ -354,6 +354,17 @@ export default function KamokuBSecurityArticle() {
             </>,
           ]}
         />
+        {/*
+          セキュリティをもっと深く学びたい人への案内（2026-12-06。支援士のサイトの SEO の作業で足した）。
+          同じスタディしけんの別のサイト（サブドメイン）の記事なので、next/link ではなく、ふつうの <a> で書く。
+        */}
+        <p className="text-sm text-sub">
+          基本情報のあとに、セキュリティの専門の試験（情報処理安全確保支援士）をめざす人は、
+          <a href="https://sc.study-shiken.com/articles/sc-a2-topics" className={LINK}>
+            支援士 科目A-2（午前Ⅱ）の頻出論点と勉強のしかた
+          </a>
+          の記事も参考にしてください（スタディしけんの支援士のサイトです）。
+        </p>
       </ArticleSection>
 
       <ArticleSection id="balance" title="アルゴリズムとの勉強時間の分け方">

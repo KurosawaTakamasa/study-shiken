@@ -197,6 +197,14 @@ export default function Page() {
           本試験と同じ作成・点検の工程を経たものではない、と注記しています。
         </p>
         <p>科目A-1・A-2 の新制度のサンプル問題は、2026年12月5日の時点で、このページには載っていません。</p>
+        {/* 2026-12-06：選択式の解き方の記事へのリンクを足した（SEO の作業。記事どうしをつなぐ） */}
+        <p>
+          選択式の科目B の時間の使い方・解き方・準備の見通しは、
+          <Link href="/articles/sc-kamoku-b-multiple-choice" className="text-navy underline underline-offset-4 hover:no-underline">
+            新制度の科目B（選択式12問）の解き方の見通し
+          </Link>
+          の記事にまとめています。
+        </p>
       </ArticleSection>
 
       <ArticleSection id="syllabus" title="シラバス案で見える新しい論点">

@@ -1,0 +1,87 @@
+/*
+  ================================================================
+  解説記事と SEO の通し確認（情報処理安全確保支援士。2026-12-06 の SEO の作業で足した）
+  ================================================================
+    1. どの記事も開けて、見出し（h1）が1つ、正規の URL（canonical）があり、構造化データ（JSON-LD）がすべて JSON として読めて、
+       Article・BreadcrumbList が入っている
+    2. 分野ごとの記事から、その分野の練習の回へのリンクがある（記事 → 練習の導線）
+    3. 練習の一覧に「分野ごとの解説記事」が出て、模擬試験の一覧にも記事の案内が出る。どちらもパンくずの構造化データがある
+    4. スマホの幅（375px）で、どの記事も横にはみ出さない
+    5. sitemap.xml に、すべての記事が載っている
+  記事の一覧は src/lib/articles.ts の ARTICLES から読む（記事を足すと、このテストも自動でその記事を確かめる）。
+*/
+import { expect, test, type Page } from "@playwright/test";
+
+import { ARTICLES } from "../../src/lib/articles";
+
+/**
+ * ページの中の構造化データ（<script type="application/ld+json">）を、すべて JSON として読んで返す。
+ * 読めないものがあれば、JSON.parse がエラーを出してテストが落ちる。
+ *
+ * @param page 開いているページ
+ * @returns 構造化データの並び
+ */
+async function jsonLds(page: Page): Promise<Record<string, unknown>[]> {
+  const texts = await page.locator('script[type="application/ld+json"]').allTextContents();
+  return texts.map((t) => JSON.parse(t) as Record<string, unknown>);
+}
+
+/** 分野ごとの記事と、その記事から行ける練習の回（記事の中の ArticleCta の行き先と同じ） */
+const DOMAIN_ARTICLE_PRACTICE: Record<string, string[]> = {
+  "sc-a2-crypto-auth": ["/sets/sc-p1-01"],
+  "sc-a2-network": ["/sets/sc-p3-01", "/sets/sc-p6-01"],
+  "sc-a2-attacks-web": ["/sets/sc-p2-01", "/sets/sc-p4-01"],
+  "sc-a2-management-law": ["/sets/sc-p5-01"],
+};
+
+for (const a of ARTICLES) {
+  test(`記事 ${a.slug}：h1・canonical・構造化データ`, async ({ page }) => {
+    const res = await page.goto(`/articles/${a.slug}`);
+    expect(res?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(a.title);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`/articles/${a.slug}$`));
+    const types = (await jsonLds(page)).map((j) => j["@type"]);
+    expect(types).toContain("Article");
+    expect(types).toContain("BreadcrumbList");
+    // 分野ごとの記事は、その分野の練習の回へリンクしている
+    for (const href of DOMAIN_ARTICLE_PRACTICE[a.slug] ?? []) {
+      await expect(page.locator(`main a[href="${href}"]`).first()).toBeVisible();
+    }
+  });
+}
+
+test("練習の一覧に分野ごとの解説記事、模擬試験の一覧に記事の案内が出て、パンくずの構造化データがある", async ({ page }) => {
+  await page.goto("/practice");
+  const practice = page.getByTestId("practice-articles");
+  await expect(practice.locator('a[href="/articles/sc-a2-crypto-auth"]')).toBeVisible();
+  expect((await jsonLds(page)).map((j) => j["@type"])).toContain("BreadcrumbList");
+
+  await page.goto("/mock");
+  await expect(page.getByTestId("mock-articles").locator('a[href="/articles/sc-a2-study-plan"]')).toBeVisible();
+  expect((await jsonLds(page)).map((j) => j["@type"])).toContain("BreadcrumbList");
+});
+
+test("回のページにパンくずの構造化データがあり、題名の空白が1つ", async ({ page }) => {
+  await page.goto("/sets/sc-mock-01");
+  expect((await jsonLds(page)).map((j) => j["@type"])).toContain("BreadcrumbList");
+  await expect(page).toHaveTitle(/^支援士 模擬試験 第1回｜/);
+});
+
+test.describe("スマホの幅（375px）", () => {
+  test.use({ viewport: { width: 375, height: 812 } });
+
+  // 記事には表（例題の解答群など）が多いので、スマホの幅で横にはみ出さないかを、記事ごとに確かめる（mobile.spec.ts と同じ確かめ方）
+  test("どの記事も横にはみ出さない", async ({ page }) => {
+    for (const a of ARTICLES) {
+      await page.goto(`/articles/${a.slug}`);
+      const [scroll, client] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+      expect(scroll, a.slug).toBeLessThanOrEqual(client);
+    }
+  });
+});
+
+test("sitemap.xml に、すべての記事が載っている", async ({ request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const a of ARTICLES) expect(sitemap, a.slug).toContain(`/articles/${a.slug}<`);
+});

@@ -9,6 +9,13 @@
     POST /v1/getPortalOverview  {} … 入口のマイページの中身（apps/fe/shared/portal-overview.ts の PortalOverview）
       streak … 連続学習日数（試験をまたいで1つ。どの試験を解いても UserStats が更新される）
       exams  … 勉強している試験ごとの状況（基本情報 → AWS AI → CLF → SAA → AIB → 情報処理安全確保支援士 SC。1問も解いていない試験は入れない）
+      inProgress … 解いている途中の回（全部の試験をまとめて新しい順。答えた数と全部の数だけ。2026-12-06）
+
+  ■ 「解いている途中」を別の操作にせず、ここに入れた理由（2026-12-06）
+    入口のホームとマイページは、どちらも開いたときに getPortalOverview を1回呼んでいます。
+    ここに入れると、問い合わせを増やさずに、同じ骨組み（読み込み中の表示）のまま出せます。
+    だれの分かの決め方（ログインの印）とサイトの URL の決め方（originsOf）も、ここにあるものをそのまま使えます。
+    試験ごとの数え方は、各試験の一覧の操作と同じ部品（lib/in-progress.ts）を使うので、入口と各サイトで数がずれません。
 
   ■ このファイルは「DB から読む」だけ
     集計は apps/fe/shared/portal-overview-logic.ts（純粋な関数 ＝ 同じ入力なら必ず同じ結果を返し、外の世界を変えない関数。
@@ -44,6 +51,7 @@ import { Hono } from "hono";
 import { getExamSpec, type ExamId } from "@study-shiken/cert-core/exam-spec";
 
 import { jstDate } from "../../../fe/shared/date";
+import { mergeInProgress, type InProgressItem } from "../../../fe/shared/in-progress";
 import type { PortalExamOverview, PortalOverview } from "../../../fe/shared/portal-overview";
 import { aifOverview, certOverview, DEFAULT_ORIGINS, feOverview, portalOverview } from "../../../fe/shared/portal-overview-logic";
 import { displayStreak } from "../../../fe/shared/streak";
@@ -51,6 +59,7 @@ import type { AppEnv, Bindings } from "../env";
 import { allAifSetRefs, listOwnAifAttempts, listOwnAifHistory } from "../lib/aif";
 import { userIdOf } from "../lib/auth";
 import { allCertSetRefs, listOwnCertAttempts, listOwnCertHistory } from "../lib/cert";
+import { listAifInProgress, listCertInProgress, listFeInProgress } from "../lib/in-progress";
 import { listMockSetRefs, listQuestionMetas } from "../lib/fe-content";
 import { listHistory, listOwnAttempts } from "../lib/fe-records";
 import { readStreak } from "../lib/streak";
@@ -76,7 +85,7 @@ portalRoutes.post("/getPortalOverview", async (c) => {
     だれも解いていない試験があっても、解いたかどうかは記録を読むまで分からないので、ここでは全部を読みます
     （どれも「本人の行だけ」を索引で読むので、待ち時間はほとんど増えません）。
   */
-  const [feAttempts, feHistory, aifAttempts, aifHistory, clf, saa, aib, sc, streakState] = await Promise.all([
+  const [feAttempts, feHistory, aifAttempts, aifHistory, clf, saa, aib, sc, streakState, inProgressLists] = await Promise.all([
     listOwnAttempts(db, userId),
     listHistory(db, userId),
     listOwnAifAttempts(db, userId),
@@ -87,6 +96,15 @@ portalRoutes.post("/getPortalOverview", async (c) => {
     readCertRecords(db, userId, "aib"),
     readCertRecords(db, userId, "sc"), // 情報処理安全確保支援士 科目A-2（2026-12-05）
     readStreak(db, userId),
+    // 解いている途中の回（試験ごと。どれも WHERE userId = 本人 で読む）
+    Promise.all([
+      listFeInProgress(db, userId),
+      listAifInProgress(db, userId),
+      listCertInProgress(db, userId, "clf"),
+      listCertInProgress(db, userId, "saa"),
+      listCertInProgress(db, userId, "aib"),
+      listCertInProgress(db, userId, "sc"),
+    ]),
   ]);
 
   const origins = originsOf(c.env);
@@ -114,6 +132,8 @@ portalRoutes.post("/getPortalOverview", async (c) => {
     certCard("aib", aib, origins.aib),
     certCard("sc", sc, origins.sc),
   ]);
+  // 途中の回のリンクは、入口ではなく各試験のサイトで開くので、そのサイトの絶対 URL にする
+  overview.inProgress = mergeInProgress(inProgressLists).map((item) => withOrigin(item, origins));
   return c.json(overview);
 });
 
@@ -146,6 +166,17 @@ function certCard(exam: ExamId, records: Awaited<ReturnType<typeof readCertRecor
     sets: allCertSetRefs(exam),
     origin,
   });
+}
+
+/**
+ * 途中の回のリンク（"/sets/…"）を、その試験のサイトの絶対 URL にする。
+ *
+ * @param item 各試験の一覧の1つ（href はサイトの中の道）
+ * @param origins 試験ごとのサイトの URL（originsOf の結果）
+ * @returns href を絶対 URL にしたもの
+ */
+function withOrigin(item: InProgressItem, origins: Record<keyof typeof DEFAULT_ORIGINS, string>): InProgressItem {
+  return { ...item, href: `${origins[item.exam]}${item.href}` };
 }
 
 /**

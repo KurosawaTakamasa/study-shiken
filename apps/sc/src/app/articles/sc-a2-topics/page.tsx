@@ -14,6 +14,8 @@
     - 問題プールの問題の正解・解説（記事はだれでも読めるため。CLAUDE.md の「絶対に守るルール」1）
 */
 
+import Link from "next/link";
+
 import { ArticleCta, ArticleFaq, ArticlePage, ArticleSection, ArticleTable, Bullets, Ext, type FaqItem } from "@/components/article/ArticlePage";
 import { articleMetadata } from "@/lib/articles";
 import { SRC } from "@/lib/ipa-sources";
@@ -172,6 +174,30 @@ export default function Page() {
         <p>
           科目A-2 では、前の回とほぼ同じ問題がもう一度出ることがあります。たとえば令和3年度春期では、平成31年度春期とほぼ同じ問題が7問ありました。
           令和6〜7年度の間でも、RA の役割、バックスキャッタ、CSRF の対策の3つで、同じような問題がくり返されています。過去問を解く価値が高い科目だといえます。
+        </p>
+        {/* 2026-12-06：分野ごとの記事へのリンクを足した（SEO の作業。この記事から、論点をくわしく書いた記事へつなぐ） */}
+        <p>
+          分野ごとの論点を、取り違えやすい点と例題でくわしく整理した記事もあります：
+          <Link href="/articles/sc-a2-crypto-auth" className="text-navy underline underline-offset-4 hover:no-underline">
+            暗号・認証・PKI
+          </Link>
+          ／
+          <Link href="/articles/sc-a2-network" className="text-navy underline underline-offset-4 hover:no-underline">
+            ネットワーク
+          </Link>
+          ／
+          <Link href="/articles/sc-a2-attacks-web" className="text-navy underline underline-offset-4 hover:no-underline">
+            攻撃手法と Web
+          </Link>
+          ／
+          <Link href="/articles/sc-a2-management-law" className="text-navy underline underline-offset-4 hover:no-underline">
+            管理・制度・インシデント対応
+          </Link>
+          。4週間で仕上げる計画の例は
+          <Link href="/articles/sc-a2-study-plan" className="text-navy underline underline-offset-4 hover:no-underline">
+            勉強の進め方と1か月の計画
+          </Link>
+          にあります。
         </p>
 
         <h3 className="font-bold">最近（令和6〜7年度）に出てきた論点</h3>

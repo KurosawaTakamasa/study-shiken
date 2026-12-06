@@ -17,7 +17,7 @@ import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { clearHistory, readHistory, type HistoryEntry } from "@/lib/history";
+import { clearHistory, HISTORY_CHANGED, readHistory, type HistoryEntry } from "@/lib/history";
 
 /** 日時を「2026/11/29 18:05」の形にする（日本の時刻） */
 function formatDate(iso: string): string {
@@ -36,6 +36,17 @@ export function HistoryView() {
     // localStorage は React の外の保存場所なので、読んだ結果を状態に入れて表示を入れ替える
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setList(readHistory());
+    /*
+      記録の読み込み（「記録の引っ越し・バックアップ」の欄。G-1）で記録が入ったら、読み直す。
+      storage ＝ ほかのタブで localStorage が変わったときに、ブラウザが起こす出来事。返す関数で、待つのをやめる（部品が消えるとき）。
+    */
+    const reload = () => setList(readHistory());
+    window.addEventListener(HISTORY_CHANGED, reload);
+    window.addEventListener("storage", reload);
+    return () => {
+      window.removeEventListener(HISTORY_CHANGED, reload);
+      window.removeEventListener("storage", reload);
+    };
   }, []);
 
   if (list === null) return <p className="text-sub">読み込んでいます…</p>;

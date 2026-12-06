@@ -4,7 +4,7 @@
   ログアウトであればログインや登録を促す」。src/components/home/PortalHomePanel.tsx）
   ================================================================
     1. ログインしていないとき：ヒーローの下に、登録とログインをすすめる欄が出る。
-       「無料で登録」は新規登録のタブで開き、「登録せずに解く」は試験を選ぶ場所（#home-goal）へ移る
+       「無料で登録」は新規登録のタブで開き、「先に問題を解いてみる」は試験を選ぶ場所（#home-goal）へ移る
     2. ログインしているとき：「おかえりなさい」と連続学習日数、いま取り組んでいる試験のカード（最近解いた順）が出る。
        getPortalOverview の結果を、サンプルのデータに差しかえて確かめる（user.spec.ts と同じやり方）
     3. どの試験も解いていなければ、「まずは試験を選ぶ」の案内が出る
@@ -71,7 +71,7 @@ test.describe("ログインしていないとき", () => {
     await expect(page.getByRole("tab", { name: "新規登録" })).toHaveAttribute("aria-selected", "true");
   });
 
-  test("「登録せずに解く」で、試験を選ぶ場所へ移る", async ({ page }) => {
+  test("「先に問題を解いてみる」で、試験を選ぶ場所へ移る", async ({ page }) => {
     await page.goto("/");
     await page.getByTestId("home-guest-start").click();
     await expect(page).toHaveURL(/#home-goal$/);
@@ -127,5 +127,52 @@ test.describe("ログインしているとき", () => {
     const empty = page.getByTestId("home-member-empty");
     await expect(empty).toBeVisible();
     await expect(empty.getByRole("link", { name: "まずは試験を選ぶ" })).toHaveAttribute("href", "#home-goal");
+  });
+
+  /*
+    解いている途中の回（2026-12-06。getPortalOverview の inProgress）。全部の試験をまとめて、最後に触った順に、
+    横に流れるカード（PC の幅ではます目）で出す。リンクは各試験のサイトの絶対 URL。マイページにも同じ段を出す。
+    本人の分だけ・数だけを返すことは、API の単体テスト apps/api/tests/in-progress.test.ts で確かめている。
+  */
+  test("解いている途中の回が、試験をまたいで最後に触った順のカードで、ホームとマイページに出る", async ({ page }) => {
+    const item = (exam: "fe" | "clf", setId: string, title: string, answered: number, total: number, at: string, i: number) => ({
+      exam,
+      sessionId: `e2e-portal-${i}`,
+      setId,
+      title,
+      mode: "mock" as const,
+      answered,
+      total,
+      lastTouchedAt: at,
+      deadline: null,
+      href: `https://${exam}.study-shiken.com/sets/${setId}`,
+    });
+    await fakeOverview(page, {
+      ...SAMPLE,
+      inProgress: [
+        item("clf", "clf-mock-02", "模擬試験 第2回", 30, 65, "2026-12-05T10:00:00.000Z", 0),
+        item("fe", "mock-04", "模擬試験 第4回", 5, 20, "2026-12-04T10:00:00.000Z", 1),
+      ],
+    });
+    await login(page);
+    const strip = page.getByTestId("home-in-progress");
+    await expect(strip).toBeVisible();
+    await expect(strip.getByRole("heading", { name: "解いている途中" })).toBeVisible();
+    const cards = strip.getByTestId("in-progress-card");
+    await expect(cards).toHaveCount(2);
+    await expect(cards.nth(0)).toContainText("CLF");
+    await expect(cards.nth(0)).toContainText("30 / 65 問 解答済み");
+    await expect(cards.nth(0)).toHaveAttribute("href", "https://clf.study-shiken.com/sets/clf-mock-02");
+    await expect(cards.nth(1)).toContainText("基本情報");
+
+    await page.goto("/mypage");
+    await expect(page.getByTestId("portal-in-progress").getByTestId("portal-in-progress-card")).toHaveCount(2);
+  });
+
+  test("解いている途中の回がなければ（前の API の形で inProgress がなくても）、その段は出ない", async ({ page }) => {
+    await fakeOverview(page, SAMPLE);
+    await login(page);
+    await expect(page.getByTestId("home-member")).toBeVisible();
+    await expect(page.getByTestId("home-in-progress")).toHaveCount(0);
   });
 });

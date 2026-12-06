@@ -16,9 +16,10 @@ import { sitePageMetadata } from "@/lib/seo";
 
 // 題名・説明・正規の URL・SNS のカード（src/lib/seo.ts の sitePageMetadata）
 export const metadata = sitePageMetadata({
-  title: "情報処理安全確保支援士 科目A-2 解説記事",
+  // 2026-12-06：新制度の科目B と、分野ごとの頻出論点の記事を足したので、題名と説明を広げた
+  title: "情報処理安全確保支援士 科目A-2・新制度の解説記事",
   description:
-    "情報処理安全確保支援士試験の科目A-2 の形式・2027年度からの新しい制度・出題のテーマを、IPA の公式の資料をもとに解説します。",
+    "情報処理安全確保支援士試験の科目A-2（午前Ⅱ）の分野ごとの頻出論点・勉強の計画と、2027年度からの新しい制度・選択式の科目B を、IPA の公式の資料をもとに解説します。",
   path: "/articles",
 });
 
@@ -38,7 +39,7 @@ export default function ArticlesPage() {
             解説記事
           </>
         }
-        description="情報処理安全確保支援士試験の科目A-2 の試験と勉強のしかたを解説します。"
+        description="情報処理安全確保支援士試験の科目A-2（午前Ⅱ）の頻出論点と勉強のしかた、2027年度からの新しい制度を解説します。"
       />
       {ARTICLES.length === 0 && (
         <Card>

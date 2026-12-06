@@ -239,6 +239,7 @@
 | 2回目の提出を断る | DynamoDB の TransactWrite ＋ 条件の置きかえ。D1 の batch（1つのトランザクション）の中に「セッションが本人のもので解答中なら受験の結果を足す」→「その結果があれば問題ごとの記録を足す」→「提出済みにする」の順に並べ、足されたかを `meta.changes` で確かめる。「読んだあと、書く前に別の提出が済んだ」状態をわざと作るテストで、条件が効いていることを確かめた |
 | 移した操作（26） | 解答：getSet・startSession・saveSession・submitAttempt・submitGuestAttempt。1問ずつ：getQuestions・submitSingle・getRetryQuestions・getDailyQuestion・submitDailyQuestion。マイページ：getReview・getMyStats。学習日記：getMyStudyDiary・saveStudyDiary。報告と評価：createReport・rateQuestion。シェア：createShareCard |
 | 新しく足した操作 | 画面が今 AppSync のモデルを直接読み書きしているものの置きかえ：getUserSession・findInProgressSession・listMyAttempts・getMyStreak・listMyRatings・getShareCard（だれでも。表示の項目だけ・期限切れは null）、管理者だけの listReports・updateReportStatus・listRatings |
+| 足した操作（2026-12-06） | 解いている途中の回の一覧（数だけ）：listInProgressSessions（基本情報）・listAifInProgress・listCertInProgress。入口は getPortalOverview の inProgress（apps/api/src/lib/in-progress.ts） |
 | 今の Lambda との違い | エラーに状態番号を付けた（文言は同じ。見つからない 404・提出済み 409・入力の誤り 400・ゲストが使えない回や今日の問題でないもの 403・回数の制限 429）。JSON の項目は文字列ではなく JSON の値で受け取り・返す（文字列で届いても受け付ける。CF-6 までの互換）。1問ずつの「記録を足す」と「克服済みにする」を1つの batch にした |
 | 新しい設定の値 | 秘密：`SHARE_TOKEN_SECRET`（今の Amplify と同じ値を入れる）・`ADMIN_NOTICE_EMAIL`（誤り報告のお知らせ先）。設定：`FE_ORIGIN`。管理者へのメールは、応答のあとに送る（`c.var.sendMailSafely`。送れなくても報告は成功） |
 | テスト | 結合テスト **258件**（基本情報の操作ごとの6つのファイル。今の `apps/fe/tests/integration` の確かめを移し、正解が採点前に返らない・他人の記録を読めない／変えられない・同時の提出を足した）。6組に分け、組ごとに書く人と確かめる人を別にした |
