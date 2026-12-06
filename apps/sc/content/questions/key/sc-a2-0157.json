@@ -3,11 +3,103 @@
   "answer": [
     "ア"
   ],
-  "explanation": "HttpOnly 属性を付けた Cookie は，HTTP の要求には付けて送られるが，JavaScript（document.cookie）などからは読み取れなくなる。XSS の脆弱性があってもセッション ID を盗まれにくくする保険的な対策である。ただし，XSS そのものを防ぐわけではない。",
+  "explanation": "HttpOnly 属性を付けた Cookie は，HTTP の要求には付けて送られるが，JavaScript の document.cookie など HTTP 以外の方法からは読み取れなくなる（RFC 6265 4.1.2.6）。XSS の脆弱性があってもセッション ID を盗み出されにくくする保険的な対策である（IPA「安全なウェブサイトの作り方」5-(ix)）。ただし XSS そのものは防げない。HTTPS のときだけ送らせるのは Secure 属性，別のサイトから始まった要求に付けるかを決めるのは SameSite 属性である。",
   "expl": [
     {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "Cookie",
+          "desc": "サーバがブラウザに保存させる小さなデータ。ブラウザは同じサイトへの要求のたびに自動で付けて送る。"
+        },
+        {
+          "term": "セッション ID",
+          "desc": "ログインした人を見分ける番号。Cookie に入れて保存することが多く，盗まれるとその人になりすまされる。"
+        },
+        {
+          "term": "XSS（クロスサイトスクリプティング）",
+          "desc": "攻撃者のスクリプトを，ほかの人のブラウザの中で正規のページの一部として動かす攻撃。"
+        },
+        {
+          "term": "document.cookie",
+          "desc": "ページの JavaScript から，そのページの Cookie を読み書きする方法。XSS で動いたスクリプトもこれで Cookie を読もうとする。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "Cookie の主な属性"
+    },
+    {
+      "t": "table",
+      "head": [
+        "属性",
+        "効果",
+        "主にねらう対策"
+      ],
+      "rows": [
+        [
+          "**HttpOnly**",
+          "スクリプト（document.cookie など）から読めなくする",
+          "XSS でのセッション ID の盗み出し"
+        ],
+        [
+          "Secure",
+          "HTTPS のときだけ送る",
+          "平文の通信での盗聴"
+        ],
+        [
+          "SameSite",
+          "別のサイトから始まった要求に付けるかを決める（Strict・Lax・None）",
+          "CSRF"
+        ],
+        [
+          "Expires・Max-Age",
+          "有効期限を決める。付けなければ，ブラウザが決めるセッションの終わり（ふつうはブラウザを閉じたとき）に消える",
+          "（期限の管理）"
+        ]
+      ],
+      "caption": "RFC 6265 4.1.2・5.3，draft-ietf-httpbis-rfc6265bis 4.1.2.7"
+    },
+    {
+      "t": "h",
+      "text": "XSS があったときの HttpOnly の効き方"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "攻撃者",
+        "ブラウザ",
+        "サイト"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "XSS で埋め込んだスクリプトが動く"
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "text": "document.cookie を読んでも HttpOnly の Cookie は見えない"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "セッション ID は攻撃者に送られない"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "text": "ふつうの HTTP の要求には Cookie が付く"
+        }
+      ],
+      "caption": "盗み出しは防げるが，スクリプトがその場で要求を送ることは防げない（XSS そのものの対策も要る）"
+    },
+    {
       "t": "p",
-      "text": "Cookie の主な属性の役割を区別しておく。**HttpOnly** はスクリプトから読ませない，**Secure** は HTTPS のときだけ送る，**SameSite** は別のサイトから始まった要求に付けるかを決める。"
+      "text": "HttpOnly は「Cookie を HTTP の通信だけで使わせる」属性である。ブラウザは要求には Cookie を付けるが，スクリプトには見せない。そのため XSS で動いたスクリプトが**セッション ID を読んで外に送る**ことを防げる。"
     },
     {
       "t": "table",
@@ -20,28 +112,28 @@
         [
           "ア",
           "◯",
-          "HttpOnly は，Cookie を HTTP の要求だけで使わせ，スクリプトなどの HTTP 以外の API からは見えなくする。"
+          "HttpOnly を付けると，ブラウザはスクリプトに対してその Cookie を見せない。document.cookie で読んでも出てこない。"
         ],
         [
           "イ",
           "×",
-          "HTTPS のときだけ送らせるのは Secure 属性である。"
+          "HTTPS のときだけ送らせるのは **Secure 属性**である。HttpOnly は送る通信の種類を変えない。"
         ],
         [
           "ウ",
           "×",
-          "別のサイトから始まった要求に Cookie を付けるかどうかを決めるのは SameSite 属性である。"
+          "別のサイトから始まった要求に Cookie を付けるかを決めるのは **SameSite 属性**で，主に CSRF の対策である。"
         ],
         [
           "エ",
           "×",
-          "有効期限（Expires・Max-Age）を付けない Cookie の扱いの説明で，HttpOnly 属性とは関係がない。"
+          "ブラウザを閉じると消えるのは，有効期限（Expires・Max-Age）を付けない Cookie の扱いである。HttpOnly とは関係がない。"
         ]
       ]
     },
     {
       "t": "point",
-      "text": "HttpOnly＝JavaScript から読めない（XSS による Cookie の盗み出しの対策）。Secure＝HTTPS のときだけ送る。"
+      "text": "HttpOnly ＝ スクリプトから読めない（XSS の盗み出し対策）。Secure ＝ HTTPS だけ。SameSite ＝ 別サイトからの要求。"
     }
   ],
   "choiceNotes": [
@@ -63,10 +155,11 @@
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-05",
+    "checkedOn": "2026-12-06",
     "sources": [
       "https://www.rfc-editor.org/rfc/rfc6265",
-      "https://www.ipa.go.jp/security/vuln/websecurity/cross-site-scripting.html"
+      "https://www.ipa.go.jp/security/vuln/websecurity/cross-site-scripting.html",
+      "https://datatracker.ietf.org/doc/draft-ietf-httpbis-rfc6265bis/"
     ]
   },
   "topicIds": [

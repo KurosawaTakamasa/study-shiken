@@ -3,11 +3,89 @@
   "answer": [
     "エ"
   ],
-  "explanation": "NIST SP 800-61 Rev.3（2025年4月）は Rev.2 を置き換え，インシデント対応を CSF 2.0 の6つの機能で整理した。Detect・Respond・Recover がインシデント対応そのもので，Govern・Identify・Protect は対応を支える準備の活動である。教訓は Identify の Improvement（ID.IM）に集め，すべての機能に生かす。 正解はエである。",
+  "explanation": "NIST SP 800-61 Rev.3（2025年4月）は，インシデント対応を CSF 2.0 の6つの機能（Govern・Identify・Protect・Detect・Respond・Recover）に沿って整理した。6つの機能はどれもインシデント対応に関わるが，Govern・Identify・Protect の準備の活動は，インシデント対応そのものではなく，それを支えるより広いリスク管理の活動とされる。インシデント対応そのものは Detect・Respond・Recover である。教訓は Identify の Improvement（ID.IM）に集め，すべての機能に生かす。正解はエである。",
   "expl": [
     {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "NIST SP 800-61",
+          "desc": "米国の NIST（国立標準技術研究所）が出す，インシデント対応の手引き。Rev.3（2025年4月）で，以前の「準備→検知と分析→封じ込め・根絶・復旧→事後対応」の形から，CSF 2.0 に沿った形に変わった。"
+        },
+        {
+          "term": "CSF 2.0",
+          "desc": "NIST のサイバーセキュリティフレームワーク（2024年）。組織の対策を6つの機能（Function）に分けて整理する。"
+        },
+        {
+          "term": "6つの機能",
+          "desc": "**Govern**（統治：方針・役割を決める），**Identify**（識別：リスクを知る），**Protect**（防御），**Detect**（検知），**Respond**（対応），**Recover**（復旧）。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "SP 800-61 Rev.3 のライフサイクルの3つの段"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Fig. 2 の段",
+        "機能",
+        "意味"
+      ],
+      "rows": [
+        [
+          "上の段（インシデント対応そのもの）",
+          "Detect・Respond・Recover",
+          "インシデントを見つけ，対処し，元に戻す"
+        ],
+        [
+          "中の段（改善）",
+          "Identify の Improvement（ID.IM）",
+          "すべての活動の教訓を集め，すべての機能に生かす"
+        ],
+        [
+          "下の段（準備）",
+          "Govern・Identify・Protect",
+          "インシデント対応を支える，より広いリスク管理の活動"
+        ]
+      ],
+      "caption": "NIST SP 800-61r3 2章 Fig. 2 の説明（下の段は「インシデント対応そのものではない」とされる）"
+    },
+    {
+      "t": "table",
+      "head": [
+        "機能",
+        "役割（SP 800-61r3 の説明）",
+        "区分"
+      ],
+      "rows": [
+        [
+          "Detect",
+          "攻撃や侵害の可能性を見つけて分析する",
+          "対応そのもの"
+        ],
+        [
+          "Respond",
+          "検知したインシデントに対して行動する（封じ込め・根絶など）",
+          "対応そのもの"
+        ],
+        [
+          "Recover",
+          "影響を受けた資産と業務を元に戻す",
+          "対応そのもの"
+        ],
+        [
+          "Govern・Identify・Protect",
+          "インシデントを防ぎ，起きたときに備え，影響を減らす",
+          "準備"
+        ]
+      ]
+    },
+    {
       "t": "p",
-      "text": "NIST SP 800-61 Rev.3（2025年4月）は Rev.2 を置き換え，インシデント対応を CSF 2.0 の6つの機能で整理した。**Detect・Respond・Recover** がインシデント対応そのもので，Govern・Identify・Protect は対応を支える準備の活動である。教訓は Identify の Improvement（ID.IM）に集め，すべての機能に生かす。"
+      "text": "Rev.3 は「6つの機能はどれもインシデント対応に大切な役割がある」としたうえで，**Govern・Identify・Protect は準備の活動であって，インシデント対応そのものではない**と書いている。インシデントを見つけ（Detect），対処し（Respond），元に戻す（Recover）の3つが対応そのものである。"
     },
     {
       "t": "table",
@@ -20,52 +98,53 @@
         [
           "ア",
           "×",
-          "Govern・Identify・Protect は，インシデントへの準備を含む，より広いリスク管理の活動とされ，インシデント対応そのものではない。"
+          "Govern・Identify・Protect は準備の活動で，インシデント対応を支えるより広いリスク管理の活動とされる。"
         ],
         [
           "イ",
           "×",
-          "Identify と Protect は準備の活動である。Detect だけでは対応と復旧を含まない。"
+          "Identify・Protect は準備の側で，対応そのものの Respond・Recover が入っていない。"
         ],
         [
           "ウ",
           "×",
-          "Protect は準備の活動である。発見と分析を担う Detect が欠けている。"
+          "Protect は準備の側である。対応そのものに入るのは，Protect ではなく Detect である。"
         ],
         [
           "エ",
           "◯",
-          "Rev.3 は，Detect・Respond・Recover をインシデント対応そのものとし，Govern・Identify・Protect を準備の活動としている。"
+          "SP 800-61r3 は，インシデント対応そのものを Detect・Respond・Recover としている。"
         ]
       ]
     },
     {
       "t": "point",
-      "text": "SP 800-61r3：準備＝GV・ID・PR，インシデント対応＝DE・RS・RC，改善＝ID.IM。"
+      "text": "SP 800-61 Rev.3：準備は Govern・Identify・Protect，対応そのものは Detect・Respond・Recover，教訓は ID.IM に集める。"
     }
   ],
   "choiceNotes": [
     [
       "ア",
-      "誤り。Govern・Identify・Protect は，インシデントへの準備を含む，より広いリスク管理の活動とされ，インシデント対応そのものではない。"
+      "誤り。Govern・Identify・Protect は，インシデント対応を支える準備の活動とされる。"
     ],
     [
       "イ",
-      "誤り。Identify と Protect は準備の活動である。Detect だけでは対応と復旧を含まない。"
+      "誤り。Identify・Protect は準備の活動で，インシデント対応そのものではない。"
     ],
     [
       "ウ",
-      "誤り。Protect は準備の活動である。発見と分析を担う Detect が欠けている。"
+      "誤り。Protect は準備の活動に当たる。対応そのものは Detect・Respond・Recover である。"
     ],
     [
       "エ",
-      "正しい。Rev.3 は，Detect・Respond・Recover をインシデント対応そのものとし，Govern・Identify・Protect を準備の活動としている。"
+      "正しい。SP 800-61 Rev.3 は，Detect・Respond・Recover をインシデント対応そのものとしている。"
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-05",
+    "checkedOn": "2026-12-06",
     "sources": [
-      "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+      "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf"
     ]
   },
   "topicIds": [

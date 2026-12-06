@@ -3,11 +3,104 @@
   "answer": [
     "ウ"
   ],
-  "explanation": "URL のフラグメント（# 以降）はブラウザからサーバに送られない。この処理はその値を innerHTML に入れて HTML として解釈させているので，フラグメントに script 相当の要素を書いた URL を踏ませるとスクリプトが実行される。これはブラウザの中の処理で起きる DOM 型 XSS である。textContent で文字列として設定すれば HTML として解釈されない。",
+  "explanation": "URL のフラグメント（# 以降）は，ブラウザからサーバに送られない。この処理は，その値を decodeURIComponent で元の文字に戻してから innerHTML に入れ，HTML として解釈させている。そのため，フラグメントにスクリプトを動かす HTML を書いた URL を踏ませると，利用者のブラウザでスクリプトが実行される。これはブラウザの中の JavaScript の処理で起きる DOM 型 XSS である。innerHTML の代わりに textContent で設定すれば，値はただの文字として扱われ，HTML として解釈されない。",
   "expl": [
     {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "XSS（クロスサイトスクリプティング）",
+          "desc": "攻撃者のスクリプトを，ほかの人のブラウザの中で正規のページの一部として動かす攻撃。"
+        },
+        {
+          "term": "DOM",
+          "desc": "ブラウザがページの中身を部品の木として持つしくみ。JavaScript はこの DOM を書き換えて画面を変える。"
+        },
+        {
+          "term": "URL のフラグメント",
+          "desc": "URL の # より後ろの部分。ページの中の場所を示すもので，ブラウザはサーバに送らない。JavaScript からは location.hash で読める。"
+        },
+        {
+          "term": "innerHTML と textContent",
+          "desc": "どちらも要素の中身を書き換える方法。**innerHTML** は値を HTML として解釈し，**textContent** はただの文字として入れる。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "この処理で起きること"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "攻撃者",
+        "利用者",
+        "ブラウザ",
+        "サーバ"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "# 以降に HTML を仕込んだ URL を踏ませる"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "text": "リンクを開く"
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "text": "ページを要求する（# 以降は送られない）"
+        },
+        {
+          "from": 3,
+          "to": 2,
+          "text": "いつもの検索ページを返す"
+        },
+        {
+          "from": 2,
+          "to": 2,
+          "text": "JavaScript が # 以降を innerHTML に入れ，HTML として解釈して実行する"
+        }
+      ],
+      "caption": "サーバは攻撃の文字列を一度も見ないので，サーバ側の対策では防げない"
+    },
+    {
+      "t": "h",
+      "text": "XSS の3つの型"
+    },
+    {
+      "t": "table",
+      "head": [
+        "型",
+        "スクリプトが入りこむところ",
+        "主な対策"
+      ],
+      "rows": [
+        [
+          "反射型",
+          "サーバが要求の値をそのまま HTML に出力する",
+          "サーバ側で出力時にエスケープする"
+        ],
+        [
+          "格納型（持続型）",
+          "データベースなどに保存した値をサーバが出力する",
+          "サーバ側で出力時にエスケープする"
+        ],
+        [
+          "**DOM 型**",
+          "ブラウザの JavaScript が外部の値を DOM に書き込む",
+          "textContent など，HTML として解釈させない書き方にする"
+        ]
+      ],
+      "caption": "OWASP DOM based XSS Prevention Cheat Sheet"
+    },
+    {
       "t": "p",
-      "text": "DOM 型 XSS は，**ブラウザの中の JavaScript** が外部からの値を危険な方法（innerHTML・document.write など）で DOM に書き込むことで起きる。サーバを通らないことがあるので，サーバ側の対策だけでは防げない。"
+      "text": "値の出どころは URL のフラグメントで，サーバに送られず，データベースにも入らない。値を HTML として解釈させているのは，ブラウザの中の **innerHTML** である。だから DOM 型 XSS であり，対策もブラウザの中の書き方（**textContent** を使う）で行う。"
     },
     {
       "t": "table",
@@ -20,28 +113,28 @@
         [
           "ア",
           "×",
-          "フラグメントはブラウザからサーバに送られないので，サーバ側のエスケープでは防げない。"
+          "反射型はサーバが要求の値を HTML に出力する型である。フラグメントはサーバに送られないので，サーバ側でエスケープしても防げない。"
         ],
         [
           "イ",
           "×",
-          "値はデータベースに保存されず，ブラウザの中の処理だけで完結している。"
+          "格納型は，保存された値をサーバが出力する型である。このコードは値をどこにも保存せず，ブラウザの中だけで完結している。"
         ],
         [
           "ウ",
           "◯",
-          "ブラウザの中の JavaScript が外部からの値を innerHTML で HTML として解釈させている。textContent なら文字列として扱われる。"
+          "ブラウザの JavaScript が外部の値を innerHTML で HTML として解釈させているので DOM 型 XSS である。textContent ならただの文字として入る。"
         ],
         [
           "エ",
           "×",
-          "このコードはデータベースを使っておらず，SQL 文も組み立てていない。"
+          "SQL インジェクションは，データベースに送る SQL 文の構造を変える攻撃である。このコードはデータベースを使っておらず，SQL 文も組み立てていない。"
         ]
       ]
     },
     {
       "t": "point",
-      "text": "DOM 型 XSS は JavaScript の書き方で防ぐ。信頼できない値は textContent で文字列として入れる。"
+      "text": "# 以降などブラウザの中の値を innerHTML に入れるのは DOM 型 XSS。textContent で文字として入れる。"
     }
   ],
   "choiceNotes": [
@@ -63,10 +156,11 @@
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-05",
+    "checkedOn": "2026-12-06",
     "sources": [
       "https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html",
-      "https://community.owasp.org/attacks/DOM_Based_XSS"
+      "https://community.owasp.org/attacks/DOM_Based_XSS",
+      "https://www.rfc-editor.org/rfc/rfc3986"
     ]
   },
   "topicIds": [

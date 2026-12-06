@@ -3,11 +3,113 @@
   "answer": [
     "イ"
   ],
-  "explanation": "FIRST の PSIRT Services Framework は，PSIRT を，組織の製品のセキュリティ脆弱性に伴うリスクを特定・評価・処置する組織と説明し，製品に焦点を当てることがほかのインシデント対応チーム（CSIRT など）との違いだとしている。 正解はイである。",
+  "explanation": "PSIRT（Product Security Incident Response Team）は，組織が作ったり売ったりしている製品・サービスの脆弱性について，報告の受付・調査・評価・対応（修正版や情報の公開）を行うチームである。FIRST の PSIRT Services Framework は，製品に焦点を当てることが，組織の情報システムやネットワークを守る CSIRT などとの違いだとしている。社内のインシデント対応は CSIRT，顧客のネットワークの24時間監視は SOC（監視サービス），業界での脅威情報の共有は ISAC の説明である。正解はイである。",
   "expl": [
     {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "脆弱性",
+          "desc": "ソフトウェアや製品の，セキュリティ上の弱点（欠陥）。攻撃者に悪用されるおそれがある。"
+        },
+        {
+          "term": "CSIRT",
+          "desc": "Computer Security Incident Response Team。組織の情報システムやネットワークで起きたインシデントに対応するチーム。"
+        },
+        {
+          "term": "PSIRT",
+          "desc": "Product Security Incident Response Team。自社の**製品**の脆弱性に対応するチーム。外部の研究者などからの報告を受け，修正版を出し，利用者に知らせる。"
+        },
+        {
+          "term": "FIRST",
+          "desc": "世界のインシデント対応チームが集まる国際的な団体。CSIRT と PSIRT の活動の枠組み（Services Framework）を公開している。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "製品の脆弱性が報告されたときの PSIRT の動き"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "発見者",
+        "PSIRT",
+        "開発部門",
+        "利用者"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "製品の脆弱性を報告する"
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "text": "再現を確かめ，深刻さを評価する"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "text": "修正を依頼する"
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "text": "修正版を渡す"
+        },
+        {
+          "from": 1,
+          "to": 3,
+          "text": "修正版と**セキュリティ情報**を公開する"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "対応の結果を知らせる（謝辞など）"
+        }
+      ],
+      "caption": "FIRST PSIRT Services Framework v1.1 の受付・評価・修正・公開の流れを簡単にしたもの"
+    },
+    {
+      "t": "h",
+      "text": "似た名前の組織のちがい"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "守る・扱うもの",
+        "主な仕事"
+      ],
+      "rows": [
+        [
+          "CSIRT",
+          "自組織の情報システム・ネットワーク",
+          "社内のインシデントに対応する"
+        ],
+        [
+          "PSIRT",
+          "自組織が提供する製品・サービス",
+          "製品の脆弱性を受け付け，評価し，修正・公開する"
+        ],
+        [
+          "SOC",
+          "監視の対象のネットワーク",
+          "ログや通信を監視して攻撃を検知し，知らせる"
+        ],
+        [
+          "ISAC",
+          "業界全体",
+          "同じ業界の組織の間で脅威の情報を共有する"
+        ]
+      ]
+    },
+    {
       "t": "p",
-      "text": "FIRST の PSIRT Services Framework は，PSIRT を，組織の**製品**のセキュリティ脆弱性に伴うリスクを特定・評価・処置する組織と説明し，**製品に焦点を当てること**がほかのインシデント対応チーム（CSIRT など）との違いだとしている。"
+      "text": "PSIRT の P は **Product（製品）** である。社内のシステムを守る CSIRT とちがい，PSIRT は自社が世の中に出した製品の脆弱性を扱う。外部からの報告の窓口になり，評価して，修正版とセキュリティ情報を利用者に届ける。"
     },
     {
       "t": "table",
@@ -20,50 +122,50 @@
         [
           "ア",
           "×",
-          "これは CSIRT の説明である。CSIRT は組織のコンピュータシステムやネットワークのセキュリティに焦点を当てる。"
+          "組織の社内ネットワークや情報システムで起きたインシデントに対応するのは，CSIRT（組織内 CSIRT）である。"
         ],
         [
           "イ",
           "◯",
-          "PSIRT（Product Security Incident Response Team）は，自組織の製品の脆弱性に関するリスクの特定・評価・対処を行う。製品に焦点を当てることが CSIRT との違いである。"
+          "PSIRT は，自組織が提供する製品の脆弱性について，受付・評価・対応を行うチームである。"
         ],
         [
           "ウ",
           "×",
-          "これは SOC（Security Operation Center）や，監視を請け負うサービスの説明である。"
+          "契約した顧客のネットワークを監視して攻撃を検知・通知するのは，SOC（セキュリティオペレーションセンター）や監視サービスである。"
         ],
         [
           "エ",
           "×",
-          "これは ISAC（Information Sharing and Analysis Center）のような情報共有の組織の説明である。"
+          "業界の複数の組織が脅威の情報を共有する組織は，ISAC（Information Sharing and Analysis Center）である。"
         ]
       ]
     },
     {
       "t": "point",
-      "text": "PSIRT＝自社の製品の脆弱性。CSIRT＝自組織のシステム・ネットワークのインシデント。"
+      "text": "PSIRT の P は Product：自社製品の脆弱性の受付・評価・修正・公開を担う。社内のインシデントは CSIRT。"
     }
   ],
   "choiceNotes": [
     [
       "ア",
-      "誤り。これは CSIRT の説明である。CSIRT は組織のコンピュータシステムやネットワークのセキュリティに焦点を当てる。"
+      "誤り。組織内のネットワークや情報システムのインシデントに対応するのは，CSIRT である。"
     ],
     [
       "イ",
-      "正しい。PSIRT（Product Security Incident Response Team）は，自組織の製品の脆弱性に関するリスクの特定・評価・対処を行う。製品に焦点を当てることが CSIRT との違いである。"
+      "正しい。PSIRT は，自組織の製品の脆弱性について，受付・評価・対応を行うチームである。"
     ],
     [
       "ウ",
-      "誤り。これは SOC（Security Operation Center）や，監視を請け負うサービスの説明である。"
+      "誤り。顧客のネットワークを24時間監視して攻撃を検知・通知するのは，SOC などの監視サービスである。"
     ],
     [
       "エ",
-      "誤り。これは ISAC（Information Sharing and Analysis Center）のような情報共有の組織の説明である。"
+      "誤り。業界の組織が集まって脅威の情報を共有するのは，ISAC である。"
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-05",
+    "checkedOn": "2026-12-06",
     "sources": [
       "https://www.first.org/standards/frameworks/psirts/psirt_services_framework_v1.1"
     ]

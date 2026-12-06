@@ -3,11 +3,111 @@
   "answer": [
     "イ"
   ],
-  "explanation": "RFC 3416 では，障害などの通知に SNMPv2-Trap（確認なし）と InformRequest（確認あり）がある。InformRequest を受け取った側は Response を返すので，送った側は届いたことを確かめられ，届かなければ再送できる。ただし，それでも配送が保証されるわけではない。 正解はイである。",
+  "explanation": "SNMP は，管理サーバ（マネージャ）がネットワーク機器（エージェント）の状態を集めたり設定したりするためのプロトコルである。機器から障害を知らせる通知には，RFC 3416 で **SNMPv2-Trap**（確認なし）と **InformRequest**（確認つき）がある。InformRequest を受け取った側は **Response** を返すので，機器は届いたことを確かめられ，Response が来なければ送り直せる。GetRequest と SetRequest は管理サーバから機器へ値を読み書きする要求で，通知には使わない。正解はイである。",
   "expl": [
     {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "SNMP",
+          "desc": "Simple Network Management Protocol。ネットワーク機器の状態（インタフェースの通信量やエラーなど）を集めたり，設定を変えたりするためのプロトコル。"
+        },
+        {
+          "term": "マネージャとエージェント",
+          "desc": "**マネージャ**は管理サーバで動く管理する側。**エージェント**は機器の中で動き，問合せに答えたり，障害を知らせたりする側。"
+        },
+        {
+          "term": "PDU",
+          "desc": "Protocol Data Unit。プロトコルでやりとりするメッセージの1つ1つ。SNMP には GetRequest・SetRequest・SNMPv2-Trap・InformRequest・Response などの種類がある。"
+        },
+        {
+          "term": "確認つきの通知",
+          "desc": "受け取った側が「受け取った」と返事（Response）をする通知。返事が来なければ，送った側は届かなかったと分かり，送り直せる。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "Trap と Inform のやりとりのちがい"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "機器",
+        "管理サーバ"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "SNMPv2-Trap（障害の通知）"
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "text": "受け取っても返事はしない"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "text": "InformRequest（障害の通知）"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "**Response**（受け取った）"
+        },
+        {
+          "from": 0,
+          "to": 0,
+          "text": "Response が来なければ送り直す"
+        }
+      ],
+      "caption": "Trap は送りっぱなし，Inform は確認つき（RFC 3416 4.2.6・4.2.7）"
+    },
+    {
+      "t": "h",
+      "text": "SNMP のおもな PDU"
+    },
+    {
+      "t": "table",
+      "head": [
+        "PDU",
+        "送る向き",
+        "使いみち",
+        "Response"
+      ],
+      "rows": [
+        [
+          "GetRequest",
+          "管理サーバ→機器",
+          "機器の値を読む",
+          "あり"
+        ],
+        [
+          "SetRequest",
+          "管理サーバ→機器",
+          "機器の値を書き換える",
+          "あり"
+        ],
+        [
+          "SNMPv2-Trap",
+          "機器→管理サーバ",
+          "障害などを知らせる",
+          "なし"
+        ],
+        [
+          "InformRequest",
+          "通知する側→受け取る側",
+          "障害などを知らせる",
+          "あり"
+        ]
+      ]
+    },
+    {
       "t": "p",
-      "text": "RFC 3416 では，障害などの通知に **SNMPv2-Trap**（確認なし）と **InformRequest**（確認あり）がある。InformRequest を受け取った側は **Response** を返すので，送った側は届いたことを確かめられ，届かなければ再送できる。ただし，それでも配送が保証されるわけではない。"
+      "text": "「機器から知らせる」通知は Trap と Inform の2つで，そのうち受け取った側が Response を返すのは InformRequest だけである。Response が返るので，機器は管理サーバが受け取ったことを確かめられる。ただし SNMP はふつう UDP（相手に届いたかを確かめずに送る通信方式）で送るので，送り直しても必ず届くとまでは言えない。"
     },
     {
       "t": "table",
@@ -20,28 +120,28 @@
         [
           "ア",
           "×",
-          "RFC 3416 では，SNMPv2-Trap の通知には確認（応答）がない。受け取ったことを機器は確かめられない。"
+          "SNMPv2-Trap は確認のない通知で，管理サーバは Response を返さない。届いたかどうかを機器は確かめられない。"
         ],
         [
           "イ",
           "◯",
-          "InformRequest は確認つきの通知で，受け取った側は Response を返すので，送った側は受信を確かめられる。"
+          "InformRequest は確認つきの通知で，受け取った側は Response を返す。機器は受け取られたことを確かめられ，返事がなければ送り直せる。"
         ],
         [
           "ウ",
           "×",
-          "GetRequest は，管理する側がエージェントに値を問い合わせるもので，障害の通知に使うものではない。"
+          "GetRequest は管理サーバが機器の値を読み出すための要求である。機器から障害を知らせるものではない。"
         ],
         [
           "エ",
           "×",
-          "SetRequest は，管理する側がエージェントの値を設定するもので，障害の通知に使うものではない。"
+          "SetRequest は管理サーバが機器の設定値を書き換えるための要求である。機器から管理サーバの設定を書き換えるものでも，通知に使うものでもない。"
         ]
       ]
     },
     {
       "t": "point",
-      "text": "Trap＝送りっぱなし，Inform＝Response が返る確認つきの通知。"
+      "text": "Trap＝送りっぱなし，InformRequest＝Response が返る確認つきの通知。"
     }
   ],
   "choiceNotes": [
@@ -63,9 +163,10 @@
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-05",
+    "checkedOn": "2026-12-06",
     "sources": [
-      "https://www.rfc-editor.org/rfc/rfc3416"
+      "https://www.rfc-editor.org/rfc/rfc3416",
+      "https://www.rfc-editor.org/rfc/rfc3417"
     ]
   },
   "topicIds": [

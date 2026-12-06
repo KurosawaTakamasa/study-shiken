@@ -3,11 +3,63 @@
   "answer": [
     "エ"
   ],
-  "explanation": "RFC 9525（RFC 6125 を置き換えた規格）では，サービスの名前は subjectAltName の dNSName などで照合し，CN は使ってはならない。ワイルドカードは，1文字の * が左端のラベル全体である場合だけ有効で，ちょうど1つのラベルに一致する。よって *.example.com は shop.example.com に一致するが，*.shop.example.com は一致せず，shop.*.com は無効である。",
+  "explanation": "RFC 9525（RFC 6125 を置き換えた規格）では，接続先の名前はサーバ証明書の subjectAltName（dNSName など）と照合し，subject の CN（共通名）を使ってはならない。ワイルドカードは，1文字の * が左端のラベル全体である場合だけ有効で，ちょうど1つのラベルに一致する。よって *.example.com は shop.example.com に一致する。*.shop.example.com は shop.example.com には一致せず，shop.*.com は無効として無視される。",
   "expl": [
     {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "サーバ証明書の名前の照合",
+          "desc": "TLS で接続するとき，クライアントは「接続しようとした名前」と「証明書に書かれた名前」が一致するかを確かめる。一致しなければ，別のサーバ（偽物かもしれない）とみなして接続を止める。"
+        },
+        {
+          "term": "subjectAltName（SAN）と dNSName",
+          "desc": "証明書の拡張の1つで，その証明書が使える名前を並べる欄。ドメイン名は **dNSName** として書く。1枚の証明書に複数の名前を書ける。"
+        },
+        {
+          "term": "CN（共通名）",
+          "desc": "証明書の subject（持ち主の情報）にある自由な文字の欄。昔はここにドメイン名を書いて照合していたが，RFC 9525 では**照合に使ってはならない**。"
+        },
+        {
+          "term": "ラベル",
+          "desc": "ドメイン名をドット（.）で区切った1つ1つの部分。shop.example.com は shop・example・com の3つのラベルでできている。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "ワイルドカード（*）の照合の例"
+    },
+    {
+      "t": "table",
+      "head": [
+        "証明書の dNSName",
+        "一致する名前",
+        "一致しない名前"
+      ],
+      "rows": [
+        [
+          "*.example.com",
+          "shop.example.com，www.example.com",
+          "example.com（ラベルが足りない），a.shop.example.com（ラベルが多い）"
+        ],
+        [
+          "*.shop.example.com",
+          "a.shop.example.com",
+          "shop.example.com（* に当たるラベルがない）"
+        ],
+        [
+          "shop.*.com",
+          "なし（左端以外の * は**無効**）",
+          "shop.example.com を含むすべて"
+        ]
+      ],
+      "caption": "RFC 9525 6.3：* は左端のラベル全体だけに使え，ちょうど1つのラベルに一致する"
+    },
+    {
       "t": "p",
-      "text": "RFC 9525 では，サーバの名前は **subjectAltName** で照合し，**CN は使わない**。ワイルドカード（*）は **左端のラベル全体** だけに使え，**1つのラベル** に一致する。"
+      "text": "まず，照合に使うのは subjectAltName の dNSName で，CN は見ない。次に，ワイルドカードは左端のラベル全体の * だけが有効で，* は1つのラベルの代わりになる。shop.example.com の左端のラベル shop を * に置き換えた *.example.com だけが一致する。"
     },
     {
       "t": "table",
@@ -20,50 +72,50 @@
         [
           "ア",
           "×",
-          "RFC 9525 では CN（共通名）でサービスを識別してはならず，subjectAltName で照合する。"
+          "RFC 9525 では，subject の CN（共通名）をサービスの名前として使ってはならない（古い RFC 6125 では認めていたが廃止された）。名前は subjectAltName で照合するので，subjectAltName がないこの証明書は照合に成功しない。"
         ],
         [
           "イ",
           "×",
-          "ワイルドカードは1つのラベルに一致するので，shop.example.com そのものには一致しない。"
+          "ワイルドカードはちょうど1つのラベルに一致する。*.shop.example.com は a.shop.example.com のような名前には一致するが，shop.example.com そのもの（* に当たるラベルがない）には一致しない。"
         ],
         [
           "ウ",
           "×",
-          "ワイルドカードは左端のラベルにしか使えず，この記載は無効として扱われる。"
+          "ワイルドカードは左端のラベル全体にしか使えない。shop.*.com のように真ん中にある記載は無効として無視され，どの名前にも一致しない。"
         ],
         [
           "エ",
           "◯",
-          "ワイルドカードは左端のラベル全体だけに使え，ちょうど1つのラベルに一致する。*.example.com は shop.example.com に一致する。"
+          "* が左端のラベル全体で，ちょうど1つのラベルに一致する。*.example.com の * が shop に当たるので，shop.example.com に一致する。"
         ]
       ]
     },
     {
       "t": "point",
-      "text": "*.example.com は shop.example.com に一致するが，example.com や a.shop.example.com には一致しない。"
+      "text": "名前は subjectAltName で照合し CN は使わない。*.example.com は shop.example.com に一致するが，example.com や a.shop.example.com には一致しない。"
     }
   ],
   "choiceNotes": [
     [
       "ア",
-      "誤り。RFC 9525 では CN（共通名）でサービスを識別してはならず，subjectAltName で照合する。"
+      "誤り。RFC 9525 では，subject の CN（共通名）をサービスの名前として使ってはならない（古い RFC 6125 では認めていたが廃止された）。名前は subjectAltName で照合するので，subjectAltName がないこの証明書は照合に成功しない。"
     ],
     [
       "イ",
-      "誤り。ワイルドカードは1つのラベルに一致するので，shop.example.com そのものには一致しない。"
+      "誤り。ワイルドカードはちょうど1つのラベルに一致する。*.shop.example.com は a.shop.example.com のような名前には一致するが，shop.example.com そのもの（* に当たるラベルがない）には一致しない。"
     ],
     [
       "ウ",
-      "誤り。ワイルドカードは左端のラベルにしか使えず，この記載は無効として扱われる。"
+      "誤り。ワイルドカードは左端のラベル全体にしか使えない。shop.*.com のように真ん中にある記載は無効として無視され，どの名前にも一致しない。"
     ],
     [
       "エ",
-      "正しい。ワイルドカードは左端のラベル全体だけに使え，ちょうど1つのラベルに一致する。*.example.com は shop.example.com に一致する。"
+      "正しい。* が左端のラベル全体で，ちょうど1つのラベルに一致する。*.example.com の * が shop に当たるので，shop.example.com に一致する。"
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-05",
+    "checkedOn": "2026-12-06",
     "sources": [
       "https://www.rfc-editor.org/rfc/rfc9525"
     ]

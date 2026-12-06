@@ -3,11 +3,64 @@
   "answer": [
     "イ"
   ],
-  "explanation": "MITRE の CWE の FAQ は，弱点（CWE）を「さまざまな製品の脆弱性につながりうる根本の条件」，脆弱性（CVE に載るもの）を「特定の製品にある，悪用できる1つ以上の弱点の具体的な事例」と説明している。たとえば，SQL インジェクションという弱点の種類が CWE で，ある製品の SQL インジェクションの脆弱性が CVE である。 正解はイである。",
+  "explanation": "**CWE**（Common Weakness Enumeration）は，脆弱性の原因になる弱点の**種類**を分類した一覧である。MITRE は，弱点を「脆弱性につながりうる，ソフトウェアやハードウェアなどの状態」，脆弱性（CVE に載るもの）を「特定の製品にある，悪用できる1つ以上の弱点の具体的な事例」と説明している。たとえば SQL インジェクションという弱点の種類が CWE-89 で，ある製品にある SQL インジェクションの脆弱性に付く番号が CVE である。深刻度は CVSS，製品名の表し方は CPE である。",
   "expl": [
     {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "弱点（weakness）",
+          "desc": "作りの誤りなど，脆弱性の原因になりうる状態の**種類**。例：入力を確かめずに SQL 文に入れる。"
+        },
+        {
+          "term": "脆弱性（vulnerability）",
+          "desc": "特定の製品の中にある，実際に悪用できる弱点の**具体的な事例**。例：ある製品のある版の検索画面に SQL インジェクションがある。"
+        },
+        {
+          "term": "MITRE",
+          "desc": "米国の非営利団体。CWE と CVE の運営に関わり，攻撃の手口の一覧（CAPEC）なども公開している。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "脆弱性に関わる4つの共通の仕組み"
+    },
+    {
+      "t": "table",
+      "head": [
+        "略語",
+        "何を表すか",
+        "例"
+      ],
+      "rows": [
+        [
+          "**CWE**",
+          "**弱点の種類**（原因の分類）",
+          "CWE-89（SQL インジェクション）"
+        ],
+        [
+          "CVE",
+          "個々の製品の具体的な脆弱性の識別番号",
+          "CVE-年-連番"
+        ],
+        [
+          "CVSS",
+          "脆弱性の深刻さ（0.0〜10.0）",
+          "7.0〜8.9 なら重要（High）"
+        ],
+        [
+          "CPE",
+          "製品・プラットフォームの名前と版の表し方",
+          "OS・ハードウェア・アプリの名前を共通の形式で書く"
+        ]
+      ],
+      "caption": "MITRE CWE FAQ，CWE-89，FIRST CVSS v3.1 仕様書 5，NIST 用語集（CPE）"
+    },
+    {
       "t": "p",
-      "text": "MITRE の CWE の FAQ は，**弱点**（CWE）を「さまざまな製品の脆弱性につながりうる根本の条件」，**脆弱性**（CVE に載るもの）を「特定の製品にある，悪用できる1つ以上の弱点の具体的な事例」と説明している。たとえば，SQL インジェクションという弱点の種類が CWE で，ある製品の SQL インジェクションの脆弱性が CVE である。"
+      "text": "CWE と CVE は名前が似ているが，CWE は「**どんな種類の作りの誤りか**」，CVE は「**どの製品のどの脆弱性か**」を表す。1つの CWE（例：SQL インジェクション）が，たくさんの製品の CVE の原因になる。問題は CWE を聞いているので，弱点の種類の分類であるイが正しい。"
     },
     {
       "t": "table",
@@ -20,52 +73,55 @@
         [
           "ア",
           "×",
-          "これは CVE の説明である。CVE の脆弱性は，特定の製品にある，悪用できる弱点の具体的な事例である。"
+          "個々の製品の具体的な脆弱性に一意の番号を付けたものは **CVE**（Common Vulnerabilities and Exposures）である。CVE の脆弱性は，特定の製品にある，悪用できる弱点の具体的な事例である。"
         ],
         [
           "イ",
           "◯",
-          "CWE は，さまざまな製品の脆弱性の原因となりうる弱点（weakness）の種類の一覧である。"
+          "**CWE**（Common Weakness Enumeration）は，さまざまな製品の脆弱性の原因になりうる弱点（weakness）の**種類**を分類した一覧である。たとえば CWE-89 は SQL インジェクションの弱点である。"
         ],
         [
           "ウ",
           "×",
-          "これは CVSS の説明である。"
+          "脆弱性の深刻さを，製品の開発者によらない共通の方法で数値にするのは **CVSS**（Common Vulnerability Scoring System）である。"
         ],
         [
           "エ",
           "×",
-          "これは CPE（Common Platform Enumeration）の説明である。"
+          "製品やプラットフォームの名前と版を決まった形式で表すのは **CPE**（Common Platform Enumeration）である。OS・ハードウェア・アプリケーションの名前の付け方を共通にする。"
         ]
       ]
     },
     {
       "t": "point",
-      "text": "CWE＝弱点の種類（原因の分類），CVE＝個々の製品の具体的な脆弱性，CVSS＝深刻度。"
+      "text": "CWE＝弱点の種類（原因の分類），CVE＝個々の製品の具体的な脆弱性，CVSS＝深刻度，CPE＝製品名の表し方。"
     }
   ],
   "choiceNotes": [
     [
       "ア",
-      "誤り。これは CVE の説明である。CVE の脆弱性は，特定の製品にある，悪用できる弱点の具体的な事例である。"
+      "誤り。個々の製品の具体的な脆弱性に一意の番号を付けたものは CVE（Common Vulnerabilities and Exposures）である。CVE の脆弱性は，特定の製品にある，悪用できる弱点の具体的な事例である。"
     ],
     [
       "イ",
-      "正しい。CWE は，さまざまな製品の脆弱性の原因となりうる弱点（weakness）の種類の一覧である。"
+      "正しい。CWE（Common Weakness Enumeration）は，さまざまな製品の脆弱性の原因になりうる弱点（weakness）の種類を分類した一覧である。たとえば CWE-89 は SQL インジェクションの弱点である。"
     ],
     [
       "ウ",
-      "誤り。これは CVSS の説明である。"
+      "誤り。脆弱性の深刻さを，製品の開発者によらない共通の方法で数値にするのは CVSS（Common Vulnerability Scoring System）である。"
     ],
     [
       "エ",
-      "誤り。これは CPE（Common Platform Enumeration）の説明である。"
+      "誤り。製品やプラットフォームの名前と版を決まった形式で表すのは CPE（Common Platform Enumeration）である。OS・ハードウェア・アプリケーションの名前の付け方を共通にする。"
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-05",
+    "checkedOn": "2026-12-06",
     "sources": [
-      "https://cwe.mitre.org/about/faq.html"
+      "https://cwe.mitre.org/about/faq.html",
+      "https://cwe.mitre.org/data/definitions/89.html",
+      "https://csrc.nist.gov/glossary/term/common_platform_enumeration",
+      "https://www.first.org/cvss/v3.1/specification-document"
     ]
   },
   "topicIds": [

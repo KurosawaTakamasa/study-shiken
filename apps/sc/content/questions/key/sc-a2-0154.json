@@ -3,11 +3,88 @@
   "answer": [
     "ウ"
   ],
-  "explanation": "Fetch Standard の CORS の確認では，資格情報を付けた要求（credentials mode が include）の場合，Access-Control-Allow-Origin が * なら失敗とし，値が要求元のオリジンと一致し，かつ Access-Control-Allow-Credentials が true であることを求める。だれにでも資格情報つきで読ませてしまう設定を防ぐためである。",
+  "explanation": "ブラウザは同一オリジンポリシーにより，別のオリジンからの応答をスクリプトに読ませない。CORS はサーバが応答ヘッダで読んでよい相手を示すしくみで，Fetch Standard の CORS check（4.10）では，Cookie などの資格情報を付けた要求（credentials mode が include）の場合，Access-Control-Allow-Origin が要求元のオリジンと一致し，かつ Access-Control-Allow-Credentials が true でなければ失敗とする。そのため * や null，API 自身のオリジンでは読ませない。だれにでも資格情報つきの応答を読ませてしまう設定を防ぐためである。",
   "expl": [
     {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "オリジン",
+          "desc": "「スキーム（https）＋ホスト名＋ポート番号」の組。https://app.example.com と https://api.example.com はホスト名がちがうので**別のオリジン**である。"
+        },
+        {
+          "term": "同一オリジンポリシー",
+          "desc": "ブラウザの基本のルール。あるオリジンのページのスクリプトは，別のオリジンからの応答を勝手に読めない。"
+        },
+        {
+          "term": "CORS",
+          "desc": "サーバが応答ヘッダ（Access-Control-Allow-Origin など）で「このオリジンのスクリプトには読ませてよい」とブラウザに伝え，同一オリジンポリシーを部分的にゆるめるしくみ。"
+        },
+        {
+          "term": "資格情報（credentials）",
+          "desc": "Cookie や HTTP 認証の情報のこと。fetch で credentials: \"include\" を指定すると，別のオリジンへの要求にも Cookie が付く。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "Cookie 付きで別のオリジンの API を呼ぶ流れ"
+    },
+    {
+      "t": "seq",
+      "actors": [
+        "ページのJS",
+        "ブラウザ",
+        "API"
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "text": "Cookie 付きで API を呼ぶ（credentials: include）"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "text": "Origin: https://app.example.com と Cookie を付けて送る"
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "text": "Allow-Origin: https://app.example.com と Allow-Credentials: true を返す"
+        },
+        {
+          "from": 1,
+          "to": 1,
+          "text": "CORS の確認をする"
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "text": "合格したときだけ，応答をスクリプトに渡す"
+        }
+      ],
+      "caption": "要求の種類によっては，先に OPTIONS による事前確認（プリフライト）が入る（Fetch Standard）"
+    },
+    {
+      "t": "h",
+      "text": "ブラウザの CORS の確認の手順"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "Access-Control-Allow-Origin がなければ失敗",
+        "資格情報なしの要求で，値が * なら合格",
+        "値が要求元のオリジンと一致しなければ失敗（資格情報つきでは * も null もここで失敗）",
+        "資格情報なしの要求なら合格",
+        "Access-Control-Allow-Credentials が true なら合格，そうでなければ失敗"
+      ],
+      "caption": "Fetch Standard 4.10 CORS check"
+    },
+    {
       "t": "p",
-      "text": "Cookie などの資格情報を付けた CORS の要求では，**Access-Control-Allow-Origin に * は使えず**，要求元の **オリジンをそのまま** 書き，**Access-Control-Allow-Credentials: true** も返す必要がある。"
+      "text": "この問題は Cookie 付き（資格情報つき）の要求なので，Allow-Origin に**要求元のオリジンそのもの**（https://app.example.com）を書き，さらに **Allow-Credentials: true** を返す必要がある。* を許すと，どのサイトのスクリプトでも利用者の Cookie を使った応答を読めてしまうので，資格情報つきでは * を認めないことになっている。"
     },
     {
       "t": "table",
@@ -20,28 +97,28 @@
         [
           "ア",
           "×",
-          "資格情報つきの要求では，Access-Control-Allow-Origin が * だとブラウザは応答を読ませない。"
+          "資格情報つきの要求では，Allow-Origin が * だと確認の手順で失敗になり，ブラウザは応答を読ませない。どのサイトにも利用者の個人の情報を読ませてしまうのを防ぐためのルールである。"
         ],
         [
           "イ",
           "×",
-          "書くのは要求元（app.example.com）のオリジンで，API 自身のオリジンではない。資格情報の許可もない。"
+          "Allow-Origin に書くのは，呼び出し元（app.example.com）のオリジンである。API 自身のオリジンを書いても一致しない。また Allow-Credentials もないので，資格情報つきでは失敗する。"
         ],
         [
           "ウ",
           "◯",
-          "要求元のオリジンを書き，資格情報の許可も返しているので，ブラウザは応答を読ませる。"
+          "要求元のオリジンと一致する値を書き，Allow-Credentials: true も返しているので，確認の手順をすべて通る。ブラウザはスクリプトに応答を読ませる。"
         ],
         [
           "エ",
           "×",
-          "null は要求元のオリジン（https://app.example.com）と一致しないので，応答は読ませない。"
+          "null は，ファイルを直接開いたページなど，オリジンを持たない場合に使われる値である。https://app.example.com とは一致しないので失敗する。"
         ]
       ]
     },
     {
       "t": "point",
-      "text": "Cookie 付きの CORS ＝ 要求元のオリジンをそのまま＋Allow-Credentials: true。* は使えない。"
+      "text": "Cookie 付きの CORS は「Allow-Origin に要求元のオリジンそのもの」＋「Allow-Credentials: true」。* は使えない。"
     }
   ],
   "choiceNotes": [
@@ -63,7 +140,7 @@
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-05",
+    "checkedOn": "2026-12-06",
     "sources": [
       "https://fetch.spec.whatwg.org/"
     ]

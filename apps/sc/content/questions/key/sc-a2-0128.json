@@ -3,11 +3,79 @@
   "answer": [
     "エ"
   ],
-  "explanation": "DMARC（RFC 9989。RFC 7489 の後継）は，SPF または DKIM の認証が成功し，その認証されたドメインがヘッダの From のドメイン（Author Domain）とそろっている（アラインメント）ときに成功となる。relaxed は組織のドメインが同じなら一致とみなすが，example.net と example.com は別の組織なので一致しない。SPF も DKIM も example.net で成功しているだけなので，DMARC の評価は失敗となる。",
+  "explanation": "DMARC（RFC 9989。RFC 7489 の後継）は，SPF か DKIM の認証が成功し，しかもその認証されたドメインがヘッダの From のドメイン（Author Domain）とそろっている（アラインメント）ときに成功となる。relaxed は組織のドメインが同じなら一致とみなすが，example.net と example.com は別の組織なので一致しない。この表では SPF も DKIM も example.net 側で成功しているだけなので，DMARC の評価は失敗となる。外部に配信を委託するときは，委託先に example.com のドメインで DKIM の署名をしてもらうなどして，From とそろえる必要がある。",
   "expl": [
     {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "DMARC",
+          "desc": "SPF と DKIM の結果を，利用者が目にする**ヘッダの From のドメイン**に結び付けて判定する仕組み。失敗したメールの扱い（受け取る・隔離・拒否）と，結果の報告先をドメインの管理者が DNS で示す。"
+        },
+        {
+          "term": "アラインメント（そろっていること）",
+          "desc": "SPF や DKIM で認証されたドメインが，ヘッダの From のドメインと一致すること。SPF・DKIM だけでは，From に別のドメインを書いたなりすましを防げないため，DMARC はこれを確かめる。"
+        },
+        {
+          "term": "strict と relaxed",
+          "desc": "**strict** はドメインが完全に同じときだけ一致とみなす。**relaxed** は組織のドメインが同じなら一致とみなす（例：mail.example.com と example.com）。既定は relaxed である。"
+        },
+        {
+          "term": "組織のドメイン",
+          "desc": "そのドメインを登録して管理している単位のドメイン。mail.example.com や news.example.com の組織のドメインは example.com である。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "DMARC の判定の手順"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "SPF と DKIM を検証する",
+        "成功した認証のドメインを取り出す（mail.example.net・example.net）",
+        "ヘッダの From のドメイン（example.com）と比べる",
+        "relaxed：組織のドメインが同じか → どちらも違う",
+        "DMARC：fail"
+      ],
+      "caption": "認証されたドメインのどれかが From のドメインとそろえば pass，1つもそろわなければ fail（RFC 9989 3.2.10・5.3.5）"
+    },
+    {
+      "t": "h",
+      "text": "この問題のメールの判定"
+    },
+    {
+      "t": "table",
+      "head": [
+        "認証",
+        "認証されたドメイン",
+        "その組織のドメイン",
+        "From（example.com）とそろうか"
+      ],
+      "rows": [
+        [
+          "SPF：pass",
+          "mail.example.net",
+          "example.net",
+          "そろわない"
+        ],
+        [
+          "DKIM：pass",
+          "example.net",
+          "example.net",
+          "そろわない"
+        ]
+      ]
+    },
+    {
       "t": "p",
-      "text": "DMARC は，SPF か DKIM のどちらかが成功し，しかもその認証に使ったドメインが **ヘッダの From のドメインとそろっている（アラインメント）** ときに成功となる。この表では，SPF も DKIM も example.net で成功しており，From の example.com とそろっていない。"
+      "text": "SPF や DKIM が成功しても，それは「example.net の管理者が認めた送信だ」と分かるだけで，「From に書かれた example.com の送信だ」とは言えない。DMARC はそのすき間を埋めるため，認証されたドメインと From のドメインがそろうことを求める。この表ではどちらも example.net なので，失敗となる。"
+    },
+    {
+      "t": "p",
+      "text": "このような委託では，委託先に **d=example.com** の DKIM の署名を付けてもらう（その公開鍵は A 社が example.com の DNS に置く）か，エンベロープの MAIL FROM を example.com の下のドメイン（例：bounce.example.com）にして，そのドメインの SPF レコードに委託先のサーバを書くと，From とそろえられる。"
     },
     {
       "t": "table",
@@ -20,50 +88,50 @@
         [
           "ア",
           "×",
-          "SPF は成功しているが，そのドメイン（mail.example.net）がヘッダの From の example.com とそろっていないので，DMARC の成功にはならない。"
+          "SPF は成功しているが，成功したドメイン（mail.example.net）はヘッダの From の example.com とそろっていない（組織が違う）。そろっていない認証の成功は，DMARC の成功にならない。"
         ],
         [
           "イ",
           "×",
-          "DKIM は成功しているが，d タグの example.net がヘッダの From の example.com とそろっていないので，DMARC の成功にはならない。"
+          "DKIM は成功しているが，署名した d タグのドメイン（example.net）はヘッダの From の example.com とそろっていない。これも DMARC の成功にならない。"
         ],
         [
           "ウ",
           "×",
-          "relaxed は同じ組織のドメイン（例：mail.example.com と example.com）を一致とみなすもので，別の組織のドメインは一致とみなさない。"
+          "relaxed は「組織のドメインが同じなら一致とみなす」もので，mail.example.com と example.com のような関係を一致とみなす。組織が違う example.net と example.com は，relaxed でも一致しない。"
         ],
         [
           "エ",
           "◯",
-          "成功した SPF と DKIM のドメインがどちらもヘッダの From のドメインとそろわないので，DMARC の評価は失敗となる。"
+          "成功した SPF と DKIM のドメインが，どちらもヘッダの From のドメインとそろわないので，DMARC の評価は失敗（fail）となる。"
         ]
       ]
     },
     {
       "t": "point",
-      "text": "DMARC ＝（SPF か DKIM が成功）かつ（そのドメインがヘッダの From とそろう）。委託先から送るなら，From のドメインで DKIM の署名をしてもらう。"
+      "text": "DMARC は「SPF か DKIM の成功」＋「そのドメインがヘッダの From とそろう」で成功。委託先のドメインでの成功だけでは失敗。"
     }
   ],
   "choiceNotes": [
     [
       "ア",
-      "誤り。SPF は成功しているが，そのドメイン（mail.example.net）がヘッダの From の example.com とそろっていないので，DMARC の成功にはならない。"
+      "誤り。SPF は成功しているが，成功したドメイン（mail.example.net）はヘッダの From の example.com とそろっていない（組織が違う）。そろっていない認証の成功は，DMARC の成功にならない。"
     ],
     [
       "イ",
-      "誤り。DKIM は成功しているが，d タグの example.net がヘッダの From の example.com とそろっていないので，DMARC の成功にはならない。"
+      "誤り。DKIM は成功しているが，署名した d タグのドメイン（example.net）はヘッダの From の example.com とそろっていない。これも DMARC の成功にならない。"
     ],
     [
       "ウ",
-      "誤り。relaxed は同じ組織のドメイン（例：mail.example.com と example.com）を一致とみなすもので，別の組織のドメインは一致とみなさない。"
+      "誤り。relaxed は「組織のドメインが同じなら一致とみなす」もので，mail.example.com と example.com のような関係を一致とみなす。組織が違う example.net と example.com は，relaxed でも一致しない。"
     ],
     [
       "エ",
-      "正しい。成功した SPF と DKIM のドメインがどちらもヘッダの From のドメインとそろわないので，DMARC の評価は失敗となる。"
+      "正しい。成功した SPF と DKIM のドメインが，どちらもヘッダの From のドメインとそろわないので，DMARC の評価は失敗（fail）となる。"
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-05",
+    "checkedOn": "2026-12-06",
     "sources": [
       "https://www.rfc-editor.org/rfc/rfc9989"
     ]

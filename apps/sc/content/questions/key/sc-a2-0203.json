@@ -3,11 +3,43 @@
   "answer": [
     "イ"
   ],
-  "explanation": "EDR（Endpoint Detection and Response）は，端末（エンドポイント）のプロセスや通信などの挙動を記録・監視し，攻撃の検知と調査，対応を支援する。CISA は，EDR などを使って端末をネットワークから隔離すると，攻撃者の侵入の足がかり・横展開・C2 との通信を断てるとしている。 正解はイである。",
+  "explanation": "**EDR**（Endpoint Detection and Response）は，PC やサーバ（エンドポイント）のプロセスや通信などの挙動を記録・監視し，不審な挙動を検知したときに，調査や端末の隔離などの対応を支援する。CISA は，EDR などで端末をネットワークから隔離すると，攻撃者の侵入・横展開・C2 との通信を断てるとしている。DLP は情報の持ち出しの防止，MDM はモバイル端末の管理，WAF は Web アプリケーションへの攻撃の防御である。",
   "expl": [
     {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "エンドポイント",
+          "desc": "ネットワークの端につながる PC・サーバ・スマートフォンなどの端末のこと。"
+        },
+        {
+          "term": "横展開（ラテラルムーブメント）",
+          "desc": "攻撃者が最初に乗っ取った1台を足がかりに，同じネットワークのほかの PC やサーバへ侵入を広げていくこと。"
+        },
+        {
+          "term": "C2（コマンド＆コントロール）",
+          "desc": "攻撃者が，乗っ取った端末に命令を出したり，盗んだデータを受け取ったりするための通信や，そのためのサーバ。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "EDR の働き（記録 → 検知 → 調査 → 対応）"
+    },
+    {
+      "t": "flow",
+      "steps": [
+        "端末の挙動を記録する（プロセス・通信・ファイル）",
+        "不審な挙動を検知して知らせる",
+        "記録をさかのぼって侵入の経路と範囲を調べる",
+        "端末をネットワークから隔離するなどの対応をする"
+      ],
+      "caption": "CISA CM0065：EDR などで端末を隔離すると，侵入・横展開・C2 との通信を断てる"
+    },
+    {
       "t": "p",
-      "text": "**EDR**（Endpoint Detection and Response）は，端末（エンドポイント）のプロセスや通信などの挙動を記録・監視し，攻撃の検知と調査，対応を支援する。CISA は，EDR などを使って端末をネットワークから隔離すると，攻撃者の侵入の足がかり・横展開・C2 との通信を断てるとしている。"
+      "text": "問題文の「プロセスや通信などの挙動を記録して監視」「不審な挙動を検知」「端末をネットワークから隔離」は，どれも**端末の中の動き**を見て対応する働きである。これは EDR の名前のとおり，エンドポイントでの検知（Detection）と対応（Response）にあたる。ほかの3つは，守る場所や目的が違う。"
     },
     {
       "t": "table",
@@ -20,52 +52,55 @@
         [
           "ア",
           "×",
-          "DLP（Data Loss Prevention）は，機密情報の持ち出しや送信を検知して止める仕組みである。"
+          "**DLP**（Data Loss Prevention：情報漏えい防止）は，機密情報が保存・利用・送信される場面を監視し，許されない持ち出しや送信を見つけて止める仕組みである。端末の不審な挙動の検知と隔離が目的ではない。"
         ],
         [
           "イ",
           "◯",
-          "EDR（Endpoint Detection and Response）は，端末の挙動を記録・監視して攻撃を検知し，端末の隔離などの対応を支援する。"
+          "**EDR**（Endpoint Detection and Response）は，端末のプロセス・通信・ファイルの操作などの挙動を記録・監視して不審な動きを検知し，調査や端末の隔離などの対応を支援する。"
         ],
         [
           "ウ",
           "×",
-          "MDM（Mobile Device Management）は，スマートフォンなどの設定や紛失時の遠隔ロックを一元管理する仕組みである。"
+          "**MDM**（Mobile Device Management）は，スマートフォンやノート PC などの端末の設定・アプリ・紛失時の遠隔ロックや消去などをまとめて管理する仕組みである。攻撃の挙動を検知する仕組みではない。"
         ],
         [
           "エ",
           "×",
-          "WAF（Web Application Firewall）は，Web アプリケーションへの通信を検査して攻撃を防ぐ仕組みである。"
+          "**WAF**（Web Application Firewall）は，Web アプリケーションへの HTTP の通信を検査し，SQL インジェクションなどの攻撃を防ぐ仕組みである。PC やサーバの中の挙動は見ない。"
         ]
       ]
     },
     {
       "t": "point",
-      "text": "EDR＝端末の挙動の記録・検知・対応（隔離など）。侵入された後の検知と対応に強い。"
+      "text": "EDR＝端末の挙動を記録・検知し，隔離などで対応する。侵入された後に気付いて広がりを止めるための仕組みである。"
     }
   ],
   "choiceNotes": [
     [
       "ア",
-      "誤り。DLP（Data Loss Prevention）は，機密情報の持ち出しや送信を検知して止める仕組みである。"
+      "誤り。DLP（Data Loss Prevention：情報漏えい防止）は，機密情報が保存・利用・送信される場面を監視し，許されない持ち出しや送信を見つけて止める仕組みである。端末の不審な挙動の検知と隔離が目的ではない。"
     ],
     [
       "イ",
-      "正しい。EDR（Endpoint Detection and Response）は，端末の挙動を記録・監視して攻撃を検知し，端末の隔離などの対応を支援する。"
+      "正しい。EDR（Endpoint Detection and Response）は，端末のプロセス・通信・ファイルの操作などの挙動を記録・監視して不審な動きを検知し，調査や端末の隔離などの対応を支援する。"
     ],
     [
       "ウ",
-      "誤り。MDM（Mobile Device Management）は，スマートフォンなどの設定や紛失時の遠隔ロックを一元管理する仕組みである。"
+      "誤り。MDM（Mobile Device Management）は，スマートフォンやノート PC などの端末の設定・アプリ・紛失時の遠隔ロックや消去などをまとめて管理する仕組みである。攻撃の挙動を検知する仕組みではない。"
     ],
     [
       "エ",
-      "誤り。WAF（Web Application Firewall）は，Web アプリケーションへの通信を検査して攻撃を防ぐ仕組みである。"
+      "誤り。WAF（Web Application Firewall）は，Web アプリケーションへの HTTP の通信を検査し，SQL インジェクションなどの攻撃を防ぐ仕組みである。PC やサーバの中の挙動は見ない。"
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-05",
+    "checkedOn": "2026-12-06",
     "sources": [
-      "https://www.cisa.gov/eviction-strategies-tool/info-countermeasures/CM0065"
+      "https://www.cisa.gov/eviction-strategies-tool/info-countermeasures/CM0065",
+      "https://csrc.nist.gov/glossary/term/data_loss_prevention",
+      "https://csrc.nist.gov/glossary/term/mobile_device_management",
+      "https://community.owasp.org/Web_Application_Firewall"
     ]
   },
   "topicIds": [

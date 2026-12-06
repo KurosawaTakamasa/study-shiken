@@ -3,11 +3,84 @@
   "answer": [
     "ア"
   ],
-  "explanation": "RFC 5424 の syslog の重要度は，数値が小さいほど重大である。0 Emergency・1 Alert・2 Critical・3 Error・4 Warning・5 Notice・6 Informational・7 Debug の8段階で，Warning 以上に重大なものは 0〜4 になる。 正解はアである。",
+  "explanation": "syslog は，機器やサーバのログをネットワークでログサーバに送るための仕組みで，RFC 5424 では各メッセージに重要度（Severity）を 0〜7 の数で付ける。**数が小さいほど重大**で，0 Emergency・1 Alert・2 Critical・3 Error・4 **Warning**・5 Notice・6 Informational・7 Debug の8段階である。Warning 以上に重大なものは，Warning（4）とそれより小さい数なので **0〜4** になる。正解はアである。",
   "expl": [
     {
+      "t": "terms",
+      "title": "前提知識",
+      "items": [
+        {
+          "term": "syslog",
+          "desc": "機器やサーバが出すログを，決まった形でログサーバに送るための仕組み。RFC 5424 で形が定められている。"
+        },
+        {
+          "term": "Facility（ファシリティ）",
+          "desc": "ログを出したものの種類（カーネル・メール・認証など）を表す数。"
+        },
+        {
+          "term": "Severity（重要度）",
+          "desc": "ログがどれだけ重大かを表す 0〜7 の数。**0 がいちばん重大**で，数が大きいほど軽い。転送や通知の対象をしぼる設定に使う。"
+        }
+      ]
+    },
+    {
+      "t": "h",
+      "text": "syslog の重要度（Severity）の一覧"
+    },
+    {
+      "t": "table",
+      "head": [
+        "数値",
+        "名前",
+        "意味"
+      ],
+      "rows": [
+        [
+          "0",
+          "Emergency",
+          "システムが使えない"
+        ],
+        [
+          "1",
+          "Alert",
+          "すぐに対処が必要"
+        ],
+        [
+          "2",
+          "Critical",
+          "致命的な状態"
+        ],
+        [
+          "3",
+          "Error",
+          "エラーの状態"
+        ],
+        [
+          "4",
+          "**Warning**",
+          "警告の状態"
+        ],
+        [
+          "5",
+          "Notice",
+          "正常だが重要なできごと"
+        ],
+        [
+          "6",
+          "Informational",
+          "情報"
+        ],
+        [
+          "7",
+          "Debug",
+          "デバッグ用の情報"
+        ]
+      ],
+      "caption": "RFC 5424 6.2.1節 Table 2。太字の Warning から上（0〜4）が転送の対象"
+    },
+    {
       "t": "p",
-      "text": "RFC 5424 の syslog の重要度は，**数値が小さいほど重大**である。0 Emergency・1 Alert・2 Critical・3 Error・4 **Warning**・5 Notice・6 Informational・7 Debug の8段階で，Warning 以上に重大なものは **0〜4** になる。"
+      "text": "重要度は数が小さいほど重大なので，「Warning 以上に重大」とは「Warning（4）と，それより数の小さいもの」である。だから対象は 0〜4 になる。数が大きいほうを「重大」と思い込むと，4〜7 を選んでしまうので注意する。"
     },
     {
       "t": "table",
@@ -20,17 +93,17 @@
         [
           "ア",
           "◯",
-          "重要度は 0（Emergency）が最も重大で，Warning は 4 である。Warning 以上に重大なものは 0〜4 になる。"
+          "Warning は 4 で，それより重大なものは 0（Emergency）〜3（Error）である。合わせて 0〜4 になる。"
         ],
         [
           "イ",
           "×",
-          "4〜7 は Warning から Debug までで，Warning より軽いものを含み，Warning より重大な 0〜3 を含まない。"
+          "4〜7 は Warning から Debug までで，Warning より軽いもの（Notice・Informational・Debug）を含み，Warning より重大な 0〜3 を含まない。大小を逆にとらえた範囲である。"
         ],
         [
           "ウ",
           "×",
-          "0〜3 は Emergency から Error までで，Warning（4）を含まない。"
+          "0〜3 は Emergency から Error までで，Warning（4）そのものが入っていない。「Warning 以上」なので 4 も対象にする。"
         ],
         [
           "エ",
@@ -41,7 +114,7 @@
     },
     {
       "t": "point",
-      "text": "syslog の重要度は 0 が最も重大。Warning＝4，Debug＝7。"
+      "text": "syslog の重要度は 0 がいちばん重大。Warning＝4，Debug＝7。"
     }
   ],
   "choiceNotes": [
@@ -63,7 +136,7 @@
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-05",
+    "checkedOn": "2026-12-06",
     "sources": [
       "https://www.rfc-editor.org/rfc/rfc5424"
     ]
