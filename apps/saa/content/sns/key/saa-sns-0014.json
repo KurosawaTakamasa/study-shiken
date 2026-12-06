@@ -1,0 +1,72 @@
+{
+  "id": "saa-sns-0014",
+  "answer": [
+    "A"
+  ],
+  "explanation": "シングル AZ の RDS は，その AZ が止まると DB も止まり，アプリ全体が使えなくなります。これが単一障害点です。ALB と Auto Scaling グループは2つの AZ にまたがっているので，1つの AZ が止まっても残りの AZ で動き続けます。Route 53 は AZ に依存しないグローバルなサービスです。直すには RDS をマルチ AZ にします。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**単一障害点** は「そこが止まると全体が止まる」部分です。この構成で **1つの AZ にしかない** のは，シングル AZ の RDS だけです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（RDS）",
+          "◯",
+          "1つの AZ にしかない単一障害点です。"
+        ],
+        [
+          "B（ALB）",
+          "×",
+          "2つの AZ にまたがっています。"
+        ],
+        [
+          "C（Auto Scaling グループ）",
+          "×",
+          "2つの AZ にまたがっています。"
+        ],
+        [
+          "D（Route 53）",
+          "×",
+          "AZ に依存しません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「1つの AZ にしかないもの」を探すと単一障害点が見つかる。DB はマルチ AZ にする。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "1つの AZ にしかないので，その AZ が止まると DB が止まり，サービス全体が止まるので正しい。"
+    ],
+    [
+      "B",
+      "2つの AZ にまたがっているので，1つの AZ が止まっても残りの AZ で動き続ける。"
+    ],
+    [
+      "C",
+      "2つの AZ にまたがり，止まった AZ の分は残りの AZ で起動し直せる。"
+    ],
+    [
+      "D",
+      "Route 53 は AZ に依存しないグローバルなサービスで，1つの AZ の障害では止まらない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-06",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html"
+    ]
+  }
+}

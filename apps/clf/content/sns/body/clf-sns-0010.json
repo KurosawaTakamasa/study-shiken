@@ -1,0 +1,16 @@
+{
+  "id": "clf-sns-0010",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "AWS Artifact（AWS 自身の認証の文書と，自社のアカウントの点検結果を区別する）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，取引先から「利用しているクラウドの事業者が ISO/IEC 27001 の認証を受けていることを示す資料」を出すよう求められた。この資料を用意する方法として最も適切なものはどれか。",
+  "choices": [
+    "AWS Config で，自社のリソースの設定の評価結果を出力する",
+    "AWS Artifact で，AWS の認証の文書をダウンロードする",
+    "AWS Trusted Advisor で，自社のアカウントの点検結果を出力する",
+    "AWS Security Hub で，自社のアカウントの検出結果を出力する"
+  ],
+  "answerCount": 1
+}

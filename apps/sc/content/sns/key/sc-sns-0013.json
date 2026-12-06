@@ -1,0 +1,76 @@
+{
+  "id": "sc-sns-0013",
+  "answer": [
+    "ウ"
+  ],
+  "explanation": "「//」で始まる値は，スキームを省いた URL（network-path reference）として扱われ，「//」の後ろがホスト名になる（RFC 3986 4.2節）。Location ヘッダの値は今のページの URL を基準に解決されるので，//attacker.example/login は https://attacker.example/login になり，外部のサイトへ移動してしまう（オープンリダイレクト）。対策は，移動先を決まった一覧から選ばせるか，「/ で始まり，2 文字めが / や \\ ではない」ことまで確かめることである（ブラウザは \\ を / と同じに扱うことがある。WHATWG URL Standard）。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "「//」で始まる値は，スキームを省いた URL（network-path reference）として扱われ，「//」の後ろがホスト名になる（RFC 3986 4.2節）。Location ヘッダの値は今のページの URL を基準に解決されるので，//attacker.example/login は https://attacker.example/login になり，外部のサイトへ移動してしまう（オープンリダイレクト）。対策は，移動先を決まった一覧から選ばせるか，「/ で始まり，2 文字めが / や \\ ではない」ことまで確かめることである（ブラウザは \\ を / と同じに扱うことがある。WHATWG URL Standard）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "ア",
+          "×",
+          "? の後ろはクエリなので，移動先は www.example.jp の /mypage のままである。"
+        ],
+        [
+          "イ",
+          "×",
+          ".. はパスの階層を1つ上がるだけで，ホストは変わらない。移動先は https://www.example.jp/attacker.example/ になる。"
+        ],
+        [
+          "ウ",
+          "◯",
+          "// で始まる値はスキームを省いた URL として解決され，ホストが attacker.example に変わる。"
+        ],
+        [
+          "エ",
+          "×",
+          "# の後ろはフラグメントなので，移動先は www.example.jp の /login のままである。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「/ で始まる」だけの確認は「//ホスト名」ですり抜けられる。移動先は一覧から選ばせるのが確実。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "ア",
+      "誤り。? の後ろはクエリなので，移動先は www.example.jp の /mypage のままである。"
+    ],
+    [
+      "イ",
+      "誤り。.. はパスの階層を1つ上がるだけで，ホストは変わらない。移動先は https://www.example.jp/attacker.example/ になる。"
+    ],
+    [
+      "ウ",
+      "正しい。// で始まる値はスキームを省いた URL として解決され，ホストが attacker.example に変わる。"
+    ],
+    [
+      "エ",
+      "誤り。# の後ろはフラグメントなので，移動先は www.example.jp の /login のままである。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-06",
+    "sources": [
+      "https://www.rfc-editor.org/rfc/rfc3986",
+      "https://www.rfc-editor.org/rfc/rfc9110",
+      "https://url.spec.whatwg.org/"
+    ]
+  },
+  "topicIds": [
+    "A4-13"
+  ]
+}

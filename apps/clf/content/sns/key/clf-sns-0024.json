@@ -1,0 +1,73 @@
+{
+  "id": "clf-sns-0024",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon Transcribe は音声を文字に起こすサービス，Amazon Translate は文章を別の言語に翻訳するサービスです。Translate は文章を受け取って翻訳するので，先に Transcribe で日本語の音声を文字にしてから，Translate で英語にします。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**音声 → 文字** は Transcribe，**文字 → 別の言語** は Translate。翻訳するには先に文字が必要なので，Transcribe が先です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon Transcribe → Amazon Translate）",
+          "◯",
+          "Transcribe で音声を日本語の文字にし，その文章を Translate で英語にする正しい順番である。"
+        ],
+        [
+          "B（Amazon Translate → Amazon Transcribe）",
+          "×",
+          "Translate は文章を翻訳するサービスなので，文字にする前の音声は翻訳できない。"
+        ],
+        [
+          "C（Amazon Polly → Amazon Comprehend）",
+          "×",
+          "Polly は文章を音声にするサービスで，Comprehend は文章を分析するサービスである。"
+        ],
+        [
+          "D（Amazon Rekognition → Amazon Polly）",
+          "×",
+          "Rekognition は画像・動画の物体などを分析し，Polly は文章を音声にするサービスである。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Transcribe（聞く）→ Translate（訳す）→ Polly（話す）。入力と出力が何かで見分ける。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Transcribe で音声を日本語の文字にし，その文章を Translate で英語にする正しい順番である。"
+    ],
+    [
+      "B",
+      "Translate は文章を翻訳するサービスなので，文字にする前の音声は翻訳できない。"
+    ],
+    [
+      "C",
+      "Polly は文章を音声にするサービスで，Comprehend は文章を分析するサービスである。"
+    ],
+    [
+      "D",
+      "Rekognition は画像・動画の物体などを分析し，Polly は文章を音声にするサービスである。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-06",
+    "sources": [
+      "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html",
+      "https://docs.aws.amazon.com/translate/latest/dg/what-is.html",
+      "https://docs.aws.amazon.com/polly/latest/dg/what-is.html"
+    ]
+  }
+}

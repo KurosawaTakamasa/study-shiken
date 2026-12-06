@@ -1,0 +1,72 @@
+{
+  "id": "clf-sns-0011",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Amazon GuardDuty は，DNS のログや VPC フローログ，CloudTrail のログなどを分析して，不審な動きを自動で見つけ，検出結果として知らせるサービスです。EC2 インスタンスが暗号通貨に関係するドメインへ問い合わせたことも，検出結果の種類の1つとして用意されています。Inspector は脆弱性を，WAF と Shield は攻撃を防ぐもので，動きの検知とは役割が違います。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**ログを分析して不審な動きを見つける** のは GuardDuty です。暗号通貨に関係するドメインへの問い合わせも，検出結果の種類として用意されています。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS WAF）",
+          "×",
+          "Web への攻撃を止める役割です。"
+        ],
+        [
+          "B（Amazon Inspector）",
+          "×",
+          "脆弱性を調べる役割です。"
+        ],
+        [
+          "C（AWS Shield Standard）",
+          "×",
+          "DDoS から守る役割です。"
+        ],
+        [
+          "D（Amazon GuardDuty）",
+          "◯",
+          "ログから不審な動きを見つけます。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「ログから不審な動きを見つける」→ GuardDuty。「脆弱性」→ Inspector。「止める」→ WAF・Shield。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Web アプリへの攻撃を，ルールで止めるサービスである。"
+    ],
+    [
+      "B",
+      "EC2 やコンテナイメージの脆弱性を調べるサービスである。"
+    ],
+    [
+      "C",
+      "DDoS 攻撃から守るサービスで，インスタンスの不審な動きは見つけない。"
+    ],
+    [
+      "D",
+      "ログを分析して不審な動きを見つけ，検出結果で知らせるので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-06",
+    "sources": [
+      "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+      "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types-ec2.html"
+    ]
+  }
+}

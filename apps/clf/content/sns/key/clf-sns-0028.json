@@ -1,0 +1,71 @@
+{
+  "id": "clf-sns-0028",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS Health Dashboard は，AWS のサービスの状態や，自分のアカウントのリソースに影響する障害・予定された保守などのイベントを知らせる画面です。すべての利用者が追加の料金なしで，設定せずに使えます。AWS 側の問題か自分の設定の問題かを見分ける最初の手がかりになります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**AWS 側のイベントが自分のリソースに影響しているか** を見るのは AWS Health Dashboard です。すべての利用者が無料で使えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Health Dashboard）",
+          "◯",
+          "AWS 側の障害や予定された保守のうち，自分のアカウントに関係するものを確かめられる。"
+        ],
+        [
+          "B（AWS CloudTrail）",
+          "×",
+          "CloudTrail はだれがいつどの API を呼んだかの記録で，AWS 側の障害は分からない。"
+        ],
+        [
+          "C（AWS Trusted Advisor）",
+          "×",
+          "Trusted Advisor はベストプラクティスに沿っているかを調べて助言するもので，障害の状況を知らせるものではない。"
+        ],
+        [
+          "D（AWS Budgets）",
+          "×",
+          "Budgets は費用が予算を超えそうなときに知らせるもので，障害とは関係がない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「AWS 側の障害・保守が自分に影響？」→ AWS Health Dashboard。仕組みに組み込むなら AWS Health API（上位のサポートプランで使える）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "AWS 側の障害や予定された保守のうち，自分のアカウントに関係するものを確かめられる。"
+    ],
+    [
+      "B",
+      "CloudTrail はだれがいつどの API を呼んだかの記録で，AWS 側の障害は分からない。"
+    ],
+    [
+      "C",
+      "Trusted Advisor はベストプラクティスに沿っているかを調べて助言するもので，障害の状況を知らせるものではない。"
+    ],
+    [
+      "D",
+      "Budgets は費用が予算を超えそうなときに知らせるもので，障害とは関係がない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-06",
+    "sources": [
+      "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html"
+    ]
+  }
+}

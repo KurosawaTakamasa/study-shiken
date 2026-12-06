@@ -1,0 +1,51 @@
+[
+  {
+    "id": "saa-sns-0015",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "1 WCU は 1 KB までの項目の書き込み1回/秒。3.5 KB は 1 KB 単位に切り上げて 4 WCU。4×40＝160 で C。A は大きさを無視、B は 3.5×40 で切り上げ忘れ、D はトランザクション書き込み（2倍）の値。根拠：https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html",
+    "concerns": []
+  },
+  {
+    "id": "saa-sns-0016",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "同時実行数＝1秒あたりのリクエスト数×平均の処理時間（秒）＝300×0.4＝120 で A。B はリクエスト数をそのまま、C は 300÷0.4、D は 300×4 の誤り。根拠：https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+    "concerns": []
+  },
+  {
+    "id": "saa-sns-0017",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "S3 はプレフィックスごとに PUT 等が少なくとも 3,500 件/秒。1万件/秒を1つのプレフィックスに集めると 503 Slow Down が出る。公式もキーの先頭にハッシュの文字を付けて複数のプレフィックスに分けることを勧める（B）。A は距離の遠い転送の高速化でリクエスト数の上限は変わらない。C はかえってリクエスト数が増える。D は書き込みの集中に効かない。根拠：https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html",
+    "concerns": []
+  },
+  {
+    "id": "saa-sns-0018",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "遅延読み込みは、キャッシュにないときだけ DB から読むため、更新後も TTL が切れるまで古い値が残る。DB への書き込みと同時にキャッシュも更新するライトスルーで最新に保てる（D）。A は古いデータが残る時間が長くなる。B は容量の問題でない。C はリードレプリカの非同期の遅れもあり、キャッシュの古さは直らない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-sns-0019",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "「応答の遅延が最も小さいリージョンへ」はレイテンシーに基づくルーティング（C）。A は割合で分ける、B は正常なときは片方だけ、D は利用者の場所（国・大陸）で決め遅延の測定に基づかない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-sns-0020",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "リードレプリカを作り、集計の接続先だけをレプリカのエンドポイントに変えれば、注文の処理（プライマリ）に影響しない（D）。A のマルチ AZ の DB インスタンスのデプロイのスタンバイは読み取りに使えない（公式の注記）。B のスナップショットだけでは集計の負荷は移らない。C は同じ DB で動かし続けるので影響が残る。根拠：https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+    "concerns": []
+  },
+  {
+    "id": "saa-sns-0021",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "10 TB＝10×10¹² バイト＝8×10¹³ ビット。1 Gbps＝10⁹ ビット/秒なので 8×10⁴ 秒＝80,000 秒≒22.2 時間（B）。A はビットとバイトを取り違えた値（80,000÷8≒2.8時間）。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,94 @@
+{
+  "id": "aif-sns-0016",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Amazon Bedrock Prompt Management では、プロンプトをある時点で固定した「バージョン」（スナップショット）として保存でき、アプリが使うバージョンを切り替えたり、バージョンどうしを比べたりできます。前のバージョンに戻せばすぐに元の質に戻り、比べればどの変更が原因かも分かります。temperature を上げるのは出力のばらつきを増やすだけで、元には戻りません。ファインチューニングは時間と費用がかかり、プロンプトの問題の対処として過剰です。記憶から書き直すと元と同じになる保証がありません。ポイント：プロンプトもバージョンで管理し、戻せる・比べられるようにする。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Amazon Bedrock Prompt Management** では、プロンプトをある時点で固定した**バージョン**（スナップショット）として保存できます。アプリが使うバージョンを切り替えたり、バージョンどうしを比べたりできます。"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**戻す**：本番で使うバージョンを前のものに切り替える。",
+        "**比べる**：2つのバージョンの違いを見て、質が下がった原因の変更を探す。"
+      ]
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（temperature を上げて、…）",
+          "×",
+          "ばらつきが増えるだけで、前のプロンプトの状態には戻りません。"
+        ],
+        [
+          "B（ファインチューニングで、前の書き方…）",
+          "×",
+          "時間と費用がかかり、プロンプトを書き換えたことが原因の問題には過剰です。"
+        ],
+        [
+          "C（前のプロンプトを担当者の記憶から書…）",
+          "×",
+          "記憶からでは元と同じになる保証がなく、原因の比較もできません。"
+        ],
+        [
+          "D（本番のプロンプトを前のバージョンに…）",
+          "◯",
+          "保存したバージョンに戻せばすぐ元の質に戻り、比べれば原因の変更も分かります。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "プロンプトもバージョンで管理し、戻せる・比べられるようにする。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ばらつきが増えるだけで、前のプロンプトの状態には戻りません。"
+    ],
+    [
+      "B",
+      "時間と費用がかかり、プロンプトを書き換えたことが原因の問題には過剰です。"
+    ],
+    [
+      "C",
+      "記憶からでは元と同じになる保証がなく、原因の比較もできません。"
+    ],
+    [
+      "D",
+      "正解。保存したバージョンに戻せばすぐ元の質に戻り、比べれば原因の変更も分かります。"
+    ]
+  ],
+  "origin": {
+    "stock": "sns-2026-12-06",
+    "originalId": ""
+  },
+  "factCheck": {
+    "checked": "2026-12-06",
+    "sources": [
+      {
+        "label": "AWS Certified AI Practitioner (AIF-C01) Content Domain 3",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      },
+      {
+        "label": "Construct and store reusable prompts with Prompt management in Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html"
+      },
+      {
+        "label": "Deploy a prompt to your application using versions in Prompt management",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-deploy.html"
+      }
+    ],
+    "changes": ""
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "saa-sns-0015",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "計算：DynamoDB の書き込みキャパシティユニット（項目の大きさを 1 KB 単位に切り上げる）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，センサーの測定値を Amazon DynamoDB のプロビジョンドモードのテーブルに保存する。1件の項目の大きさは 3.5 KB で，1秒に40件を通常の書き込み（PutItem）で保存する。このテーブルに必要な書き込みキャパシティユニット（WCU）はいくつか。",
+  "choices": [
+    "40",
+    "140",
+    "160",
+    "320"
+  ],
+  "answerCount": 1
+}

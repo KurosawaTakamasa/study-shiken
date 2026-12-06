@@ -1,0 +1,79 @@
+{
+  "id": "aif-sns-0027",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon Bedrock のモデル呼び出しのログ記録（model invocation logging）を有効にすると、モデルへの入力（プロンプト）と出力（応答）の本文、呼び出した人などの情報を、Amazon CloudWatch Logs や Amazon S3 に残せます。この機能は最初は無効になっているので、記録したいときは自分で有効にします。AWS Config はリソースの設定とその変化を記録するサービスで、プロンプトや応答の中身は記録しません。AWS Artifact は AWS の監査報告書などを入手するサービスで、自社のアプリのやり取りは記録しません。Amazon Inspector は脆弱性などを調べるサービスで、やり取りの記録には使いません。ポイント：プロンプトと応答の中身を残す＝Bedrock のモデル呼び出しのログ記録（既定は無効）。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Amazon Bedrock の**モデル呼び出しのログ記録**（model invocation logging）を有効にすると、モデルへの入力（プロンプト）と出力（応答）の本文、呼び出した人などの情報を、Amazon CloudWatch Logs や Amazon S3 に残せます。"
+    },
+    {
+      "t": "p",
+      "text": "この機能は**最初は無効**になっているので、記録したいときは自分で有効にします。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Config）",
+          "×",
+          "AWS のリソースの設定とその変化を記録するサービスで、プロンプトや応答の中身は記録しない"
+        ],
+        [
+          "B（モデル呼び出しのログ記録）",
+          "◯",
+          "入力と出力の本文を CloudWatch Logs や S3 に残せる"
+        ],
+        [
+          "C（AWS Artifact）",
+          "×",
+          "AWS の監査報告書や契約を入手するサービスで、自社のアプリのやり取りは記録しない"
+        ],
+        [
+          "D（Amazon Inspector）",
+          "×",
+          "ソフトウェアの脆弱性などを調べるサービスで、やり取りの記録には使わない"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "プロンプトと応答の中身を残す＝Bedrock のモデル呼び出しのログ記録（既定は無効）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "AWS Config はリソースの設定とその変化を記録するサービスで、プロンプトや応答の中身は記録しません。"
+    ],
+    [
+      "B",
+      "正解。モデル呼び出しのログ記録を有効にすると、入力と出力の本文を CloudWatch Logs や S3 に残せます。"
+    ],
+    [
+      "C",
+      "AWS Artifact は AWS の監査報告書などを入手するサービスで、自社のアプリのやり取りは記録しません。"
+    ],
+    [
+      "D",
+      "Amazon Inspector は脆弱性などを調べるサービスで、やり取りの記録には使いません。"
+    ]
+  ],
+  "factCheck": {
+    "checked": "2026-12-06",
+    "sources": [
+      {
+        "label": "Monitor model invocation using CloudWatch Logs and Amazon S3（Amazon Bedrock ユーザーガイド）",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+      }
+    ],
+    "changes": ""
+  }
+}

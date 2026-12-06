@@ -1,0 +1,16 @@
+{
+  "id": "aif-sns-0016",
+  "exam": "aif",
+  "domain": 3,
+  "topic": "プロンプトのバージョン（Amazon Bedrock Prompt Management）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は Amazon Bedrock Prompt Management で、返信文を作るプロンプトを管理している。昨日プロンプトを書き換えて本番に出したところ、回答の質が下がった。すぐに前の状態に戻し、どの変更で質が下がったかも確かめたい。最も適切な方法はどれか。",
+  "choices": [
+    "temperature を上げて、回答のばらつきを増やす",
+    "ファインチューニングで、前の書き方をモデルに覚えさせる",
+    "前のプロンプトを担当者の記憶から書き直して上書きする",
+    "本番のプロンプトを前のバージョンに戻し、2つのバージョンを比べる"
+  ],
+  "answerCount": 1
+}

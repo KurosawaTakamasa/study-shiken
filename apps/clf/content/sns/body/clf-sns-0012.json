@@ -1,0 +1,16 @@
+{
+  "id": "clf-sns-0012",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "AWS WAF のレートベースのルール（同じ IP からの要求の多すぎを止める）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社の Web サイトに，同じ IP アドレスから短い間に大量の HTTP の要求が届いている。決めた回数を超えた IP アドレスからの要求を，自動で止めたい。使うサービスとして最も適切なものはどれか。",
+  "choices": [
+    "AWS Shield Standard",
+    "AWS WAF",
+    "Amazon GuardDuty",
+    "Amazon Inspector"
+  ],
+  "answerCount": 1
+}

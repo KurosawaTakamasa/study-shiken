@@ -1,0 +1,16 @@
+{
+  "id": "sc-sns-0020",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 6,
+  "topic": "自動で再送してよい HTTP のメソッド",
+  "level": "advanced",
+  "status": "draft",
+  "question": "Web API のクライアントで，応答を受け取る前に通信が切れたときに，同じリクエストを自動で送り直す仕組みを作る。RFC 9110 で冪等（同じリクエストを何回送っても，1回送ったときと同じ効果になる）と定義されているメソッドだけを並べたものはどれか。",
+  "choices": [
+    "GET，PUT，DELETE",
+    "GET，POST，PUT",
+    "POST，PUT，PATCH",
+    "GET，POST，DELETE"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clf-sns-0004",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "責任共有モデル：ゲスト OS のパッチが利用者の責任になるサービスを比べる",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，AWS でアプリケーションとデータベースを動かす方法を比べている。責任共有モデルで，OS の管理（セキュリティパッチの適用を含む）が利用者の責任になるものはどれか。",
+  "choices": [
+    "Amazon EC2 上の自前の MySQL",
+    "Amazon RDS for MySQL",
+    "Amazon DynamoDB",
+    "AWS Lambda の関数"
+  ],
+  "answerCount": 1
+}

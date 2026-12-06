@@ -1,0 +1,72 @@
+{
+  "id": "clf-sns-0008",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS Config は，リソースの設定を記録し，ルールに合っているかを続けて評価するサービスです。マネージドルールの s3-bucket-level-public-access-prohibited を使うと，公開の設定になっている S3 バケットが「準拠していない」と判定されます。CPU 使用率の通知は CloudWatch のアラーム，API の呼び出しの記録は CloudTrail，ソフトウェアの脆弱性の検査は Amazon Inspector の役割です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**リソースの設定が規則に合っているか** を続けて評価するのが AWS Config のルールです。S3 バケットの公開の設定には，マネージドルールの s3-bucket-level-public-access-prohibited があります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（CPU 使用率の通知）",
+          "×",
+          "CloudWatch のアラームの役割です。"
+        ],
+        [
+          "B（API の呼び出しの記録）",
+          "×",
+          "CloudTrail の役割です。"
+        ],
+        [
+          "C（S3 バケットの公開の設定の評価）",
+          "◯",
+          "設定がルールに合うかの評価です。"
+        ],
+        [
+          "D（ソフトウェアの脆弱性の検査）",
+          "×",
+          "Amazon Inspector の役割です。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「設定が規則に合っているか」「設定の変化」→ Config。「性能の数値」→ CloudWatch。「だれが操作したか」→ CloudTrail。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "メトリクスを見て知らせるのは CloudWatch のアラームで，Config のルールではない。"
+    ],
+    [
+      "B",
+      "API の呼び出しを記録するのは CloudTrail で，Config のルールではない。"
+    ],
+    [
+      "C",
+      "Config のマネージドルールで，公開の設定のバケットを「準拠していない」と判定できるので正しい。"
+    ],
+    [
+      "D",
+      "ソフトウェアの既知の脆弱性を調べるのは Amazon Inspector で，Config のルールではない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-06",
+    "sources": [
+      "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+      "https://docs.aws.amazon.com/config/latest/developerguide/s3-bucket-level-public-access-prohibited.html"
+    ]
+  }
+}

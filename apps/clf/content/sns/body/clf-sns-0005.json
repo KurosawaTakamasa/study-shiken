@@ -1,0 +1,16 @@
+{
+  "id": "clf-sns-0005",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "最小権限の原則（書き込むだけのプログラムに付ける許可を選ぶ）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社の集計プログラムは，Amazon S3 のバケット logs に新しいファイルを書き込むだけでよい。最小権限の原則に最も合う IAM の許可はどれか。",
+  "choices": [
+    "s3:* を logs/* に許可",
+    "s3:PutObject を全バケット（*）に許可",
+    "s3:GetObject と s3:PutObject を logs/* に許可",
+    "s3:PutObject を logs/* に許可"
+  ],
+  "answerCount": 1
+}

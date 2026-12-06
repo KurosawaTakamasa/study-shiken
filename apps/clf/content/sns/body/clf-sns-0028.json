@@ -1,0 +1,16 @@
+{
+  "id": "clf-sns-0028",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "AWS Health Dashboard（AWS 側の障害や保守が自分のリソースに影響しているかを確かめる）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，東京リージョンの EC2 インスタンスに急につながらなくなった。AWS 側の障害や予定された保守が，自分のアカウントのリソースに影響していないかを確かめたい。最初に見るものとして最も適したものはどれか。",
+  "choices": [
+    "AWS Health Dashboard",
+    "AWS CloudTrail",
+    "AWS Trusted Advisor",
+    "AWS Budgets"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sc-sns-0012",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 4,
+  "topic": "Cookie の Domain 属性と送られる範囲",
+  "level": "advanced",
+  "status": "draft",
+  "question": "A 社は，shop.example.jp で発行するセッション ID の Cookie に，今は Domain=example.jp を付けている。同じ example.jp の下には，委託先が運用する blog.example.jp もある。このセッション ID を blog.example.jp へ送らせないための変更として，適切なものはどれか。",
+  "choices": [
+    "Domain 属性を外して発行する。",
+    "Secure 属性を付け加える。",
+    "HttpOnly 属性を付け加える。",
+    "SameSite=Strict を付け加える。"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "aif-sns-0025",
+  "exam": "aif",
+  "domain": 5,
+  "topic": "Generative AI Security Scoping Matrix（RAG で作った自社アプリはスコープ3）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は、社内の手順書を Amazon Bedrock のナレッジベースに入れ、既存の基盤モデルを API で呼び出して答える社内向けチャットを自社で作った。モデルの重みは変えていない。Generative AI Security Scoping Matrix では、どのスコープに当たるか。",
+  "choices": [
+    "スコープ1（消費者向けアプリ）",
+    "スコープ2（エンタープライズアプリ）",
+    "スコープ3（事前学習済みモデル）",
+    "スコープ4（ファインチューニング済みモデル）"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,73 @@
+{
+  "id": "clf-sns-0004",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon EC2 は IaaS で，インスタンスのゲスト OS の管理（更新とセキュリティパッチを含む）は利用者の責任です。Amazon RDS・DynamoDB・Lambda では，OS やその下の基盤は AWS が管理します。同じ MySQL でも，EC2 に自分で入れるか RDS を使うかで責任の分け方が変わります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "責任の分け方は **使うサービスの種類** で変わります。EC2（IaaS）ではゲスト OS から上が利用者の責任です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon EC2 上の自前の MySQL）",
+          "◯",
+          "EC2 のゲスト OS の更新とパッチの適用は利用者が行います。"
+        ],
+        [
+          "B（Amazon RDS for MySQL）",
+          "×",
+          "OS の更新は AWS が用意して適用します。利用者は適用する時間帯を選べます。"
+        ],
+        [
+          "C（Amazon DynamoDB）",
+          "×",
+          "OS や基盤を AWS が運用する抽象化されたサービスで，利用者は OS を管理しません。"
+        ],
+        [
+          "D（AWS Lambda の関数）",
+          "×",
+          "関数が動く基盤とマネージドランタイムの更新は AWS が行います。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "EC2（IaaS）→ OS は利用者。RDS・DynamoDB・Lambda（マネージド）→ OS は AWS。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "EC2 はゲスト OS の管理が利用者の責任なので正しい。"
+    ],
+    [
+      "B",
+      "RDS では OS の更新を AWS が用意して適用する。"
+    ],
+    [
+      "C",
+      "DynamoDB では OS や基盤を AWS が運用する。"
+    ],
+    [
+      "D",
+      "Lambda では基盤とマネージドランタイムの更新を AWS が行う。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-06",
+    "sources": [
+      "https://aws.amazon.com/compliance/shared-responsibility-model/",
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html",
+      "https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html"
+    ]
+  }
+}

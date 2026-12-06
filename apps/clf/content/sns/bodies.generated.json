@@ -1,0 +1,450 @@
+[
+  {
+    "id": "clf-sns-0001",
+    "exam": "clf",
+    "domain": 1,
+    "topic": "固定費を変動費に変える（需要に合わせた台数で1日の料金を計算）",
+    "level": "basic",
+    "status": "draft",
+    "question": "ある会社の Web サービスは，1日のうち8時間はサーバーが10台，残りの16時間は2台あれば足りる。サーバー1台の料金を1時間100円とする。AWS で需要に合わせて台数を変えるとき，1日の料金はいくらか。",
+    "choices": [
+      "4,800円",
+      "8,000円",
+      "11,200円",
+      "24,000円"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0002",
+    "exam": "clf",
+    "domain": 1,
+    "topic": "Well-Architected の柱（取り組みから信頼性の柱を選ぶ）",
+    "level": "basic",
+    "status": "draft",
+    "question": "ある会社は，AWS Well-Architected フレームワークでワークロードを見直している。次の取り組みのうち，信頼性の柱に最も関係が深いものはどれか。",
+    "choices": [
+      "使われていない EBS ボリュームを見つけて削除する。",
+      "複数の AZ に置き，障害時は自動で置き換える。",
+      "デプロイの手順をコードにして自動で実行する。",
+      "負荷を測り，速いインスタンスタイプに切り替える。"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0003",
+    "exam": "clf",
+    "domain": 1,
+    "topic": "高可用性：AZ が1つ止まっても足りる台数（その場で計算）",
+    "level": "advanced",
+    "status": "draft",
+    "question": "ある Web アプリケーションは，Amazon EC2 インスタンスが4台動いていれば処理が間に合う。3つの AZ に同じ台数ずつ置き，1つの AZ が丸ごと止まっても，新しいインスタンスの起動を待たずに4台以上が動き続けるようにしたい。最も少ない合計の台数はどれか。",
+    "choices": [
+      "4台",
+      "6台",
+      "8台",
+      "12台"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0004",
+    "exam": "clf",
+    "domain": 2,
+    "topic": "責任共有モデル：ゲスト OS のパッチが利用者の責任になるサービスを比べる",
+    "level": "basic",
+    "status": "draft",
+    "question": "ある会社は，AWS でアプリケーションとデータベースを動かす方法を比べている。責任共有モデルで，OS の管理（セキュリティパッチの適用を含む）が利用者の責任になるものはどれか。",
+    "choices": [
+      "Amazon EC2 上の自前の MySQL",
+      "Amazon RDS for MySQL",
+      "Amazon DynamoDB",
+      "AWS Lambda の関数"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0005",
+    "exam": "clf",
+    "domain": 2,
+    "topic": "最小権限の原則（書き込むだけのプログラムに付ける許可を選ぶ）",
+    "level": "basic",
+    "status": "draft",
+    "question": "ある会社の集計プログラムは，Amazon S3 のバケット logs に新しいファイルを書き込むだけでよい。最小権限の原則に最も合う IAM の許可はどれか。",
+    "choices": [
+      "s3:* を logs/* に許可",
+      "s3:PutObject を全バケット（*）に許可",
+      "s3:GetObject と s3:PutObject を logs/* に許可",
+      "s3:PutObject を logs/* に許可"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0006",
+    "exam": "clf",
+    "domain": 2,
+    "topic": "保管中の暗号化と転送中の暗号化を見分ける",
+    "level": "basic",
+    "status": "draft",
+    "question": "ある会社は，顧客の個人情報を守る対策を整理している。次のうち，保管中のデータの暗号化に当たるものはどれか。",
+    "choices": [
+      "Web サイトを HTTPS（TLS）で公開する。",
+      "社内と VPC を AWS Site-to-Site VPN でつなぐ。",
+      "Amazon EBS ボリュームを AWS KMS のキーで暗号化する。",
+      "アプリから Amazon RDS への接続に TLS を使う。"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0007",
+    "exam": "clf",
+    "domain": 2,
+    "topic": "MFA（パスワードが漏れても不正なサインインを防ぐ）",
+    "level": "basic",
+    "status": "draft",
+    "question": "ある会社で，IAM ユーザーのパスワードが外部に漏れていたことが分かった。パスワードは変えたが，今後また漏れても，他人がそのパスワードだけでサインインできないようにしたい。最も効果がある対策はどれか。",
+    "choices": [
+      "IAM ユーザーに MFA を設定する。",
+      "パスワードポリシーで最低の文字数を長くする。",
+      "アクセスキーを定期的にローテーションする。",
+      "AWS CloudTrail でサインインを記録する。"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0008",
+    "exam": "clf",
+    "domain": 2,
+    "topic": "AWS Config のルール（暗号化されていない EBS ボリュームを続けて見つける）",
+    "level": "basic",
+    "status": "draft",
+    "question": "ある会社は，社内の規則として「EC2 インスタンスにつないだ EBS ボリュームは，すべて暗号化する」と決めた。規則に合わないボリュームを続けて見つけ，一覧で確かめたい。使うサービスとして最も適切なものはどれか。",
+    "choices": [
+      "AWS CloudTrail",
+      "Amazon CloudWatch",
+      "AWS Config",
+      "Amazon GuardDuty"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0009",
+    "exam": "clf",
+    "domain": 2,
+    "topic": "SCP は管理者の IAM ポリシーより優先して操作の上限を決める",
+    "level": "advanced",
+    "status": "draft",
+    "question": "AWS Organizations のあるメンバーアカウントに，Amazon EC2 の操作をすべて拒否する SCP が付いている。このアカウントで AdministratorAccess ポリシーを付けた IAM ユーザーが，EC2 インスタンスを起動しようとしたときの結果はどれか。",
+    "choices": [
+      "SCP で拒否されているので，起動できない。",
+      "AdministratorAccess があるので，起動できる。",
+      "IAM ユーザーには SCP が効かないので，起動できる。",
+      "起動はできるが，CloudTrail に警告が残る。"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0010",
+    "exam": "clf",
+    "domain": 2,
+    "topic": "AWS Artifact（監査人に出す AWS の第三者の監査報告書を入手する）",
+    "level": "basic",
+    "status": "draft",
+    "question": "ある会社は，監査人から「AWS のインフラについての第三者の監査報告書（SOC レポート）」を出すよう求められた。この報告書を入手するのに使うものとして最も適切なものはどれか。",
+    "choices": [
+      "AWS Trusted Advisor",
+      "AWS Artifact",
+      "AWS Security Hub",
+      "AWS Config"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0011",
+    "exam": "clf",
+    "domain": 2,
+    "topic": "GuardDuty（EC2 の不審な通信をログから見つける）",
+    "level": "basic",
+    "status": "draft",
+    "question": "ある会社の EC2 インスタンスが，暗号通貨のマイニングに関係するドメインに問い合わせをしていた。このような不審な動きを，ログをもとに自動で見つけて知らせるサービスはどれか。",
+    "choices": [
+      "AWS WAF",
+      "Amazon Inspector",
+      "AWS Shield Standard",
+      "Amazon GuardDuty"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0012",
+    "exam": "clf",
+    "domain": 2,
+    "topic": "AWS WAF のレートベースのルール（同じ IP からの要求の多すぎを止める）",
+    "level": "basic",
+    "status": "draft",
+    "question": "ある会社の Web サイトに，同じ IP アドレスから短い間に大量の HTTP の要求が届いている。決めた回数を超えた IP アドレスからの要求を，自動で止めたい。使うサービスとして最も適切なものはどれか。",
+    "choices": [
+      "AWS Shield Standard",
+      "AWS WAF",
+      "Amazon GuardDuty",
+      "Amazon Inspector"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0013",
+    "exam": "clf",
+    "domain": 2,
+    "topic": "漏れたアクセスキーへの対応（無効にして新しいキーに替える）",
+    "level": "basic",
+    "status": "draft",
+    "question": "ある開発者が，IAM ユーザーのアクセスキーを書いた設定ファイルを，誤って公開のリポジトリに載せてしまった。まず行う対応として最も適切なものはどれか。",
+    "choices": [
+      "そのアクセスキーを無効にし，新しいキーに替える",
+      "AWS アカウントのルートユーザーのパスワードを変える",
+      "リポジトリを非公開にし，キーはそのまま使い続ける",
+      "AWS Shield Advanced に申し込む"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0014",
+    "exam": "clf",
+    "domain": 2,
+    "topic": "セキュリティグループはステートフル（送信ルールなしでも応答は返る）",
+    "level": "advanced",
+    "status": "draft",
+    "question": "Web サーバーの EC2 インスタンスのセキュリティグループで，受信は HTTPS（443）だけを許可し，送信のルールはすべて削除した。ネットワーク ACL は既定のままである。インターネットからの HTTPS の要求への応答はどうなるか。",
+    "choices": [
+      "送信のルールがないので，応答は返らない",
+      "応答を返すには，送信で 443 を許可する必要がある",
+      "セキュリティグループはステートフルなので，応答は返る",
+      "送信のルールがないと，受信の 443 も無効になる"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0015",
+    "exam": "clf",
+    "domain": 3,
+    "topic": "CloudFront のキャッシュ（S3 の画像を差し替えても古い画像が出る理由）",
+    "level": "basic",
+    "status": "draft",
+    "question": "ある会社は，Amazon S3 に置いた商品画像を Amazon CloudFront で配信している。S3 の画像を新しいものに差し替えたが，しばらくの間，利用者には古い画像が表示された。最も考えられる原因はどれか。",
+    "choices": [
+      "S3 のバージョニングで古い画像が優先されている",
+      "差し替えが別のリージョンに複製されるのを待っている",
+      "エッジロケーションにキャッシュされた古い画像が返されている",
+      "Route 53 の DNS の情報が古いまま残っている"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0016",
+    "exam": "clf",
+    "domain": 3,
+    "topic": "RDS のリードレプリカ（月末の集計の読み取りを本番の DB から逃がす）",
+    "level": "basic",
+    "status": "draft",
+    "question": "ある会社の受注システムは，Amazon RDS for MySQL を使っている。月末に集計のための重い読み取りの SQL を流すと，注文の画面まで遅くなる。障害への備えは，すでにマルチ AZ 配置で済んでいる。最も適した対策はどれか。",
+    "choices": [
+      "DB のスナップショットを毎時間取る",
+      "リードレプリカを作り，集計をそちらで実行する",
+      "バックアップを別のリージョンにコピーする",
+      "集計の前に DB インスタンスを再起動する"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0017",
+    "exam": "clf",
+    "domain": 3,
+    "topic": "Auto Scaling の最大の台数（スケールアウトしても上限を超えない）",
+    "level": "advanced",
+    "status": "draft",
+    "question": "ある Auto Scaling グループは，最小2台・最大6台で，今は3台が動いている。アクセスが急に増え，スケーリングポリシーが「4台増やす」と判断した。このあと動くインスタンスは何台になるか。",
+    "choices": [
+      "2台",
+      "3台",
+      "6台",
+      "7台"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0018",
+    "exam": "clf",
+    "domain": 3,
+    "topic": "DB エンジンを変えずにマネージドへ移す（RDS for Oracle と Aurora の対応エンジン）",
+    "level": "basic",
+    "status": "draft",
+    "question": "ある会社は，オンプレミスの Oracle Database を AWS に移したい。DB エンジンは変えずにアプリをそのまま使い，ハードウェアの用意やパッチ当ての手間を減らしたい。最も適したものはどれか。",
+    "choices": [
+      "Amazon RDS for Oracle",
+      "Amazon Aurora",
+      "Amazon DynamoDB",
+      "Amazon EC2 に Oracle Database を入れる"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0019",
+    "exam": "clf",
+    "domain": 3,
+    "topic": "パブリックサブネットの EC2 がインターネットとつながるのに要るもの（パブリック IP）",
+    "level": "advanced",
+    "status": "draft",
+    "question": "ある会社は，インターネットゲートウェイへのルートがあるパブリックサブネットに，Web サーバーの EC2 インスタンスを置いた。セキュリティグループは HTTPS を許可しているが，インターネットからつながらない。インスタンスにはプライベート IP アドレスしかない。必要な対応はどれか。",
+    "choices": [
+      "NAT ゲートウェイを置く",
+      "AWS Direct Connect で接続する",
+      "インスタンスをプライベートサブネットに移す",
+      "Elastic IP アドレスを割り当てる"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0020",
+    "exam": "clf",
+    "domain": 3,
+    "topic": "ELB のヘルスチェック（異常な1台を外して正常な台に振り分ける）",
+    "level": "basic",
+    "status": "draft",
+    "question": "ある会社は，Application Load Balancer の後ろで EC2 インスタンス4台を動かしている。そのうち1台のアプリが止まり，ヘルスチェックに失敗し続けている。ロードバランサーは新しいリクエストをどう扱うか。",
+    "choices": [
+      "正常な3台にだけ振り分ける",
+      "4台に均等に振り分け続ける",
+      "すべてのリクエストを止める",
+      "止まった1台を自動で再起動する"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0021",
+    "exam": "clf",
+    "domain": 3,
+    "topic": "Route 53 の加重ルーティング（新しい版に1割だけ流して試す）",
+    "level": "advanced",
+    "status": "draft",
+    "question": "ある会社は，Web サイトの新しい版を作った。まず利用者の約1割だけを新しい版に，残りの約9割を今の版に向けて，問題がないか確かめたい。Amazon Route 53 のルーティングポリシーで最も適したものはどれか。",
+    "choices": [
+      "シンプルルーティング",
+      "フェイルオーバールーティング",
+      "位置情報ルーティング",
+      "加重ルーティング"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0022",
+    "exam": "clf",
+    "domain": 3,
+    "topic": "インスタンスストアは停止で消える（停止・開始のあとにファイルがなくなった理由）",
+    "level": "basic",
+    "status": "draft",
+    "question": "ある会社は，EC2 インスタンスのインスタンスストアに処理の途中のファイルを置いていた。夜にインスタンスを停止し，朝に開始したところ，そのファイルが消えていた。最も考えられる理由はどれか。",
+    "choices": [
+      "S3 のライフサイクル設定で自動的に削除されたため",
+      "停止中に EBS のスナップショットが削除されたため",
+      "開始するたびに AMI から OS が入れ直されるため",
+      "インスタンスストアのデータは停止すると消えるため"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0023",
+    "exam": "clf",
+    "domain": 3,
+    "topic": "SNS と SQS のファンアウト（1つの注文を3つの処理に届け，止まっていても失わない）",
+    "level": "advanced",
+    "status": "draft",
+    "question": "ある会社の通販サイトでは，注文が1件入るたびに，在庫の更新・確認メールの送信・売上の集計の3つの処理を行う。どれかの処理が一時的に止まっていても注文を失わず，あとで処理できるようにしたい。最も適した構成はどれか。",
+    "choices": [
+      "1つの SQS キューに送り，3つの処理が同じキューから取り出す",
+      "SNS トピックに送り，処理ごとの SQS キューで受け取る",
+      "3つの処理を1つの Lambda 関数にまとめて順に実行する",
+      "注文をログに書き，3つの処理がログを検索して探す"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0024",
+    "exam": "clf",
+    "domain": 3,
+    "topic": "Transcribe と Translate の組み合わせと順番（日本語の講義動画に英語の字幕）",
+    "level": "basic",
+    "status": "draft",
+    "question": "ある学校は，日本語で話している講義の動画に，英語の字幕を付けたい。人の手をなるべく使わずに字幕の文を作るとき，使うサービスとその順番（→ の順に使う）として最も適したものはどれか。",
+    "choices": [
+      "Amazon Transcribe → Amazon Translate",
+      "Amazon Translate → Amazon Transcribe",
+      "Amazon Polly → Amazon Comprehend",
+      "Amazon Rekognition → Amazon Polly"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0025",
+    "exam": "clf",
+    "domain": 4,
+    "topic": "使い方に合わせた購入方法の組み合わせ（常時は Savings Plans・一時的はオンデマンド・中断してよいはスポット）",
+    "level": "advanced",
+    "status": "draft",
+    "question": "ある会社は，EC2 を次の3つの使い方で動かしている。①Web サーバー2台を3年間ずっと動かす。②時期が未定のキャンペーンの数日だけ台数を増やす（止まると困る）。③夜間の画像変換で，止まってもやり直せばよい。費用を最も抑える組み合わせはどれか。",
+    "choices": [
+      "①オンデマンド　②スポット　③Savings Plans",
+      "①スポット　②Savings Plans　③オンデマンド",
+      "①Savings Plans　②オンデマンド　③スポット",
+      "①Savings Plans　②スポット　③オンデマンド"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0026",
+    "exam": "clf",
+    "domain": 4,
+    "topic": "コスト配分タグの有効化（タグを付けたのに部門ごとに費用を分けて見られない）",
+    "level": "advanced",
+    "status": "draft",
+    "question": "ある会社は，部門ごとの AWS の費用を分けて見るために，リソースに「部門」というタグを付けた。しかし，Cost Explorer でこのタグごとに費用を分けて表示できない。まず行うべきことはどれか。",
+    "choices": [
+      "Budgets で部門ごとの予算を作成する",
+      "部門ごとにリソースを別のリージョンへ移す",
+      "Trusted Advisor のコストのチェックを実行する",
+      "そのタグをコスト配分タグとして有効にする"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0027",
+    "exam": "clf",
+    "domain": 4,
+    "topic": "一括請求で使用量が合算され，段階料金の安い単価に早く届く（その場で計算）",
+    "level": "advanced",
+    "status": "draft",
+    "question": "ある会社は，3つの AWS アカウントで，それぞれ S3 に 30TB を保存している。料金は仮に，月 50TB までは高い単価，50TB を超えた分は安い単価とする。AWS Organizations の一括請求にまとめたとき，安い単価になる量は何 TB か。",
+    "choices": [
+      "0TB",
+      "40TB",
+      "60TB",
+      "90TB"
+    ],
+    "answerCount": 1
+  },
+  {
+    "id": "clf-sns-0028",
+    "exam": "clf",
+    "domain": 4,
+    "topic": "AWS Health Dashboard（AWS 側の障害や保守が自分のリソースに影響しているかを確かめる）",
+    "level": "basic",
+    "status": "draft",
+    "question": "ある会社は，東京リージョンの EC2 インスタンスに急につながらなくなった。AWS 側の障害や予定された保守が，自分のアカウントのリソースに影響していないかを確かめたい。最初に見るものとして最も適したものはどれか。",
+    "choices": [
+      "AWS Health Dashboard",
+      "AWS CloudTrail",
+      "AWS Trusted Advisor",
+      "AWS Budgets"
+    ],
+    "answerCount": 1
+  }
+]

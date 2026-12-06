@@ -1,0 +1,16 @@
+{
+  "id": "aif-sns-0023",
+  "exam": "aif",
+  "domain": 4,
+  "topic": "Guardrails のフィルターの選び分け（話題ごと断る：拒否トピック）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は、Amazon Bedrock を使った社内の経費精算の問い合わせ用チャットを作った。利用者が「どの株を買えばもうかるか」などの投資の助言を求めても、答えないようにしたい。モデルの再学習はしない。Amazon Bedrock Guardrails の機能として最も適切なものはどれか。",
+  "choices": [
+    "機密情報フィルター",
+    "コンテンツフィルター",
+    "コンテキストグラウンディングチェック",
+    "拒否トピック"
+  ],
+  "answerCount": 1
+}

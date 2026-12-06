@@ -1,0 +1,16 @@
+{
+  "id": "clf-sns-0024",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Transcribe と Translate の組み合わせと順番（日本語の講義動画に英語の字幕）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある学校は，日本語で話している講義の動画に，英語の字幕を付けたい。人の手をなるべく使わずに字幕の文を作るとき，使うサービスとその順番（→ の順に使う）として最も適したものはどれか。",
+  "choices": [
+    "Amazon Transcribe → Amazon Translate",
+    "Amazon Translate → Amazon Transcribe",
+    "Amazon Polly → Amazon Comprehend",
+    "Amazon Rekognition → Amazon Polly"
+  ],
+  "answerCount": 1
+}

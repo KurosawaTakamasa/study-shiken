@@ -1,0 +1,16 @@
+{
+  "id": "saa-sns-0004",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "SQS のデッドレターキュー：maxReceiveCount の回数だけ受信されたあとに移される",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，Amazon SQS の標準キューにデッドレターキューを設定し，maxReceiveCount を3にした。あるメッセージは，受信した処理が毎回失敗して削除されない。このメッセージがデッドレターキューへ移されるまでに，処理する側がこのメッセージを受信できる回数は何回か。",
+  "choices": [
+    "1回",
+    "2回",
+    "3回",
+    "4回"
+  ],
+  "answerCount": 1
+}

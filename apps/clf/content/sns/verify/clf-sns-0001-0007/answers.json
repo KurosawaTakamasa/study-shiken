@@ -1,0 +1,53 @@
+[
+  {
+    "id": "clf-sns-0001",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "8時間×10台×100円＝8,000円，16時間×2台×100円＝3,200円で，合計11,200円。A は2台×24時間の誤り，B は8時間分だけ，D は10台×24時間（ピークに合わせて固定）。",
+    "concerns": []
+  },
+  {
+    "id": "clf-sns-0002",
+    "answer": ["B"],
+    "confidence": "medium",
+    "reasoning": "複数 AZ への配置と障害時の自動の置き換えは，信頼性の柱の「障害から自動で復旧する」「水平に広げる」に当たる。A はコスト最適化，D はパフォーマンス効率。C はふつう運用上の優秀性（運用をコードとして行う）に当てはめる。",
+    "concerns": [
+      "選択肢ウ「デプロイの手順をコードにして自動で実行する」は，信頼性の柱の設計原則「Manage change through automation」（https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html）にも当たる。アプリの練習問題 clf-0075 でも「インフラの変更を，自動化したしくみで行う」を信頼性の柱の正解にしているため，ウを選んだ人が誤りとされると割れる。ウを運用上の優秀性にしかない取り組み（例：作業のあとに振り返りをして手順を改善する）に替えるのがよい。"
+    ]
+  },
+  {
+    "id": "clf-sns-0003",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "1つの AZ に n 台ずつ置くと，1つの AZ が止まっても残り2つの AZ で 2n 台。2n≧4 から n＝2，合計6台。A は1台ずつの偏りで割り切れず，止まると2〜3台になる。C・D は足りるが最少ではない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-sns-0004",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "EC2 は IaaS なので，ゲスト OS のパッチは利用者の責任。RDS は OS と DB エンジンのパッチを AWS が行う。DynamoDB と Lambda はサーバーレスで OS の管理は AWS。",
+    "concerns": []
+  },
+  {
+    "id": "clf-sns-0005",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "書き込むだけなので操作は s3:PutObject，対象は logs のオブジェクトだけ。A は操作が広すぎ，B は対象が全バケットで広すぎ，C は要らない読み取りまで許す。",
+    "concerns": []
+  },
+  {
+    "id": "clf-sns-0006",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "EBS ボリュームを KMS のキーで暗号化するのは，保存しているデータの暗号化（保管中）。HTTPS・Site-to-Site VPN（IPsec）・RDS への TLS 接続は，どれも通信の途中（転送中）の暗号化。",
+    "concerns": []
+  },
+  {
+    "id": "clf-sns-0007",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "MFA を設定すると，パスワードのほかに MFA デバイスのコードが要るため，パスワードだけではサインインできない。B は漏れたパスワードには効かない。C はアクセスキー（プログラム用）の対策で，コンソールのパスワードとは別。D は記録するだけで防げない。",
+    "concerns": []
+  }
+]

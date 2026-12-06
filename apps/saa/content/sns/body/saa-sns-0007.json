@@ -1,0 +1,16 @@
+{
+  "id": "saa-sns-0007",
+  "exam": "saa",
+  "domain": 4,
+  "topic": "S3 Standard-IA の最低保存期間（30日）：早く消しても30日分の料金がかかる",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，大きさ1 MB のログのオブジェクトを S3 Standard-IA に保存し，10日後に削除した。このオブジェクトのストレージの料金は，何日分かかるか。",
+  "choices": [
+    "10日分",
+    "20日分",
+    "30日分",
+    "40日分"
+  ],
+  "answerCount": 1
+}

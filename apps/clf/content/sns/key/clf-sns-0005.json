@@ -1,0 +1,72 @@
+{
+  "id": "clf-sns-0005",
+  "answer": [
+    "D"
+  ],
+  "explanation": "最小権限の原則では，必要な操作だけを，必要な対象にだけ許可します。ファイルの書き込みに必要な操作は s3:PutObject で，対象は logs の中のオブジェクト（logs/*）です。操作か対象のどちらかが広すぎる許可は，誤りや乗っ取りのときの被害を大きくします。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "許可は **操作（Action）** と **対象（Resource）** の両方をしぼります。書き込みだけなら s3:PutObject，対象は logs/* です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（s3:* を logs/* に許可）",
+          "×",
+          "対象はしぼれていますが，削除など S3 のすべての操作を許していて広すぎます。"
+        ],
+        [
+          "B（s3:PutObject を全バケット（*）に許可）",
+          "×",
+          "操作はしぼれていますが，ほかのすべてのバケットにも書き込めてしまいます。"
+        ],
+        [
+          "C（s3:GetObject と s3:PutObject を logs/* に許可）",
+          "×",
+          "読み取り（GetObject）は必要がなく，操作が広すぎます。"
+        ],
+        [
+          "D（s3:PutObject を logs/* に許可）",
+          "◯",
+          "必要な操作だけを，必要なバケットにだけ許可しています。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「〜するだけ」→ その操作だけ ×「そのバケットだけ」→ その対象だけ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "S3 のすべての操作を許していて広すぎる。"
+    ],
+    [
+      "B",
+      "ほかのすべてのバケットにも書き込めて広すぎる。"
+    ],
+    [
+      "C",
+      "必要のない読み取りまで許している。"
+    ],
+    [
+      "D",
+      "必要な操作と対象だけを許可しているので正しい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-06",
+    "sources": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-policy-actions.html"
+    ]
+  }
+}

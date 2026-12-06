@@ -1,0 +1,16 @@
+{
+  "id": "aif-sns-0027",
+  "exam": "aif",
+  "domain": 5,
+  "topic": "プロンプトと応答の本文を記録する（Bedrock のモデル呼び出しのログ記録）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は、Amazon Bedrock を使った問い合わせ窓口の AI について、あとで「どんな質問が来て、モデルがどう答えたか」を本文ごと確かめられるように記録したい。最も適切な方法はどれか。",
+  "choices": [
+    "AWS Config でリソースの設定の変化を記録する",
+    "Amazon Bedrock のモデル呼び出しのログ記録を有効にする",
+    "AWS Artifact から監査の報告書を入手する",
+    "Amazon Inspector で脆弱性を調べる"
+  ],
+  "answerCount": 1
+}

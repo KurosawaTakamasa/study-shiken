@@ -1,0 +1,16 @@
+{
+  "id": "saa-sns-0001",
+  "exam": "saa",
+  "domain": 1,
+  "topic": "SCP と IAM ポリシーの両方が許可する操作だけができる（許可の重なりをその場で求める）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "AWS Organizations のメンバーアカウントに，許可する操作を Amazon EC2 と AWS Lambda だけに絞る SCP が適用されている。このアカウントの IAM ユーザーには，AWS Lambda と Amazon SQS のすべての操作を許可する IAM ポリシーだけが付いている。このユーザーが実行できる操作はどれか。",
+  "choices": [
+    "AWS Lambda の操作だけ",
+    "Amazon EC2 と AWS Lambda の操作",
+    "AWS Lambda と Amazon SQS の操作",
+    "Amazon EC2・AWS Lambda・Amazon SQS の操作"
+  ],
+  "answerCount": 1
+}

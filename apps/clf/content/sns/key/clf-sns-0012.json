@@ -1,0 +1,72 @@
+{
+  "id": "clf-sns-0012",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS WAF は，Web の要求をルールで調べて，許可したり止めたりするサービスです。レートベースのルールを使うと，同じ IP アドレスなどからの要求の数を数え，決めた上限を超えたものを止められます。Shield Standard はネットワークの層の一般的な DDoS 攻撃を自動で防ぐもので，要求の回数の上限を自分で決めて止めるものではありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Web の要求を **回数の上限を決めて止める** のは，AWS WAF の **レートベースのルール** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Shield Standard）",
+          "×",
+          "回数の上限は自分で決められません。"
+        ],
+        [
+          "B（AWS WAF）",
+          "◯",
+          "レートベースのルールで止められます。"
+        ],
+        [
+          "C（Amazon GuardDuty）",
+          "×",
+          "見つけて知らせるだけです。"
+        ],
+        [
+          "D（Amazon Inspector）",
+          "×",
+          "脆弱性を調べるものです。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Web の要求をルールで止める → WAF（回数の上限はレートベースのルール）。ネットワークの層の DDoS → Shield。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ネットワークの層の一般的な DDoS 攻撃を自動で防ぐもので，回数の上限は自分で決められない。"
+    ],
+    [
+      "B",
+      "レートベースのルールで，上限を超えた IP アドレスからの要求を止められるので正しい。"
+    ],
+    [
+      "C",
+      "不審な動きを見つけて知らせるもので，要求を止めはしない。"
+    ],
+    [
+      "D",
+      "脆弱性を調べるもので，要求を止めはしない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-06",
+    "sources": [
+      "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based.html",
+      "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-standard-summary.html"
+    ]
+  }
+}

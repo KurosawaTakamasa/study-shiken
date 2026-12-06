@@ -1,0 +1,51 @@
+[
+  {
+    "id": "clf-sns-0022",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "インスタンスストアは一時的なブロックストレージで，インスタンスを停止・休止・終了するとデータが消える（停止・開始で別のホストに移るため）。A の S3 ライフサイクルはインスタンスストアと関係がない。B の EBS スナップショットはインスタンスストアのデータを持たない。C の「開始のたびに AMI から OS を入れ直す」という動きはない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-sns-0023",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "SNS トピックに送り，処理ごとの SQS キューが購読するファンアウトの形なら，1件の注文が3つのキューにそれぞれ届き，止まっている処理の分はキューにたまって後で取り出せる。A は1つのキューを3つの処理で取り合うため，1件のメッセージは1つの処理にしか渡らない。C は1か所が止まると全体が止まり，ためる場所もない。D はログを検索して探す設計で，確実に1回ずつ処理するしくみにならない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-sns-0024",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "まず Amazon Transcribe で日本語の音声を文字に起こし，その文を Amazon Translate で英語に訳す。B は順番が逆（音声を先に翻訳できない）。C の Polly は文字→音声，Comprehend は文の分析。D の Rekognition は画像・動画の解析，Polly は音声の合成で字幕は作れない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-sns-0025",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "①3年間ずっと動かす決まった使用量は，利用の約束と引き換えに安くなる Savings Plans。②時期が未定で数日だけ，止まると困るので約束不要・中断されないオンデマンド。③中断されてもやり直せる処理は最も安いスポット。A・B・D は②や③にスポット・Savings Plans・オンデマンドを取り違えている（D は②にスポットで止まると困る条件に反し，③がオンデマンドで高い）。",
+    "concerns": []
+  },
+  {
+    "id": "clf-sns-0026",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "利用者が作ったタグは，Billing のコンソールでコスト配分タグとして有効にしないと Cost Explorer やコストのレポートで分けて表示できない（有効にしたあとの使用分から反映）。A の Budgets は予算の通知でタグ別表示の前提にならない。B のリージョンを分けるのは目的と関係なく手間が大きい。C の Trusted Advisor は節約の提案でタグ別の集計はできない。",
+    "concerns": []
+  },
+  {
+    "id": "clf-sns-0027",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "一括請求では，S3 などの使用量が組織全体で合算されて段階料金が当てはまる。30TB×3＝90TB，そのうち 50TB を超えた 40TB が安い単価。A の 0TB は合算しない（各アカウント 30TB で 50TB に届かない）場合。C の 60TB は 30TB×2 の取り違え，D の 90TB は全部が安くなるという誤り。",
+    "concerns": []
+  },
+  {
+    "id": "clf-sns-0028",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "AWS Health Dashboard は，AWS 側の障害や予定された保守のうち，自分のアカウントのリソースに影響するものを表示する。B の CloudTrail は API 操作の記録，C の Trusted Advisor はベストプラクティスとの比較の提案，D の Budgets は費用の予算の通知で，AWS 側の障害の影響は分からない。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "id": "aif-sns-0003",
+  "exam": "aif",
+  "domain": 1,
+  "topic": "推論の方式の選択（夜間にまとめて予測：バッチ変換）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある通販の会社は、Amazon SageMaker AI で作った需要予測モデルで、毎晩1回、前日の注文データ数十万件にまとめて予測を付けたい。結果は翌朝までに Amazon S3 にあればよく、常に起動しているエンドポイントは持ちたくない。最も適切な推論の方法はどれか。",
+  "choices": [
+    "SageMaker AI のバッチ変換",
+    "SageMaker AI のリアルタイム推論",
+    "SageMaker AI の非同期推論",
+    "Amazon Bedrock のプロビジョンドスループット"
+  ],
+  "answerCount": 1
+}

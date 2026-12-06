@@ -1,0 +1,74 @@
+{
+  "id": "clf-sns-0006",
+  "answer": [
+    "C"
+  ],
+  "explanation": "保管中のデータとは，ディスクやデータベースなどに保存されているデータのことです。EBS ボリュームを KMS のキーで暗号化すると，ボリュームに保存されたデータが暗号化されるので，保管中の暗号化に当たります。HTTPS・VPN・TLS での接続は，通信の途中のデータを守る転送中の暗号化です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**保管中**＝保存されているデータ（ディスク・DB・S3 など），**転送中**＝ネットワークを流れているデータ。どちらを守る対策かで分けます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Web サイトを HTTPS（TLS）で公開する）",
+          "×",
+          "ブラウザとサイトの間の通信を守る，転送中の暗号化です。"
+        ],
+        [
+          "B（社内と VPC を AWS Site-to-Site VPN でつなぐ）",
+          "×",
+          "社内と VPC の間の通信を守る，転送中の暗号化です。"
+        ],
+        [
+          "C（Amazon EBS ボリュームを AWS KMS のキーで暗号化する）",
+          "◯",
+          "ボリュームに保存されたデータを守る，保管中の暗号化です。"
+        ],
+        [
+          "D（アプリから Amazon RDS への接続に TLS を使う）",
+          "×",
+          "アプリと DB の間の通信を守る，転送中の暗号化です。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "「保存」「ディスク」「ボリューム」→ 保管中。「通信」「接続」「HTTPS・TLS・VPN」→ 転送中。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "通信を守る転送中の暗号化である。"
+    ],
+    [
+      "B",
+      "社内と VPC の間の通信を守る転送中の暗号化である。"
+    ],
+    [
+      "C",
+      "保存されたデータを暗号化するので，保管中の暗号化に当たり正しい。"
+    ],
+    [
+      "D",
+      "接続の通信を守る転送中の暗号化である。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-06",
+    "sources": [
+      "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/protecting-data-at-rest.html",
+      "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html",
+      "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html"
+    ]
+  }
+}

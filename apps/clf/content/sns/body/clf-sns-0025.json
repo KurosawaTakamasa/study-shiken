@@ -1,0 +1,16 @@
+{
+  "id": "clf-sns-0025",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "使い方に合わせた購入方法の組み合わせ（常時は Savings Plans・一時的はオンデマンド・中断してよいはスポット）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，EC2 を次の3つの使い方で動かしている。①Web サーバー2台を3年間ずっと動かす。②時期が未定のキャンペーンの数日だけ台数を増やす（止まると困る）。③夜間の画像変換で，止まってもやり直せばよい。費用を最も抑える組み合わせはどれか。",
+  "choices": [
+    "①オンデマンド　②スポット　③Savings Plans",
+    "①スポット　②Savings Plans　③オンデマンド",
+    "①Savings Plans　②オンデマンド　③スポット",
+    "①Savings Plans　②スポット　③オンデマンド"
+  ],
+  "answerCount": 1
+}

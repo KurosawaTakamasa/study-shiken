@@ -1,0 +1,72 @@
+{
+  "id": "clf-sns-0018",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Amazon RDS は Oracle Database のエンジンに対応しており，DB エンジンを変えずにマネージドな DB に移せます。Aurora は MySQL と PostgreSQL に互換の DB なので，Oracle からはエンジンを変えることになります。EC2 に自分で入れると，OS や DB のパッチ当ては利用者の仕事のまま残ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "エンジンを **変えない** ＋ 管理の手間を **減らす** → **RDS for Oracle**。Aurora は MySQL・PostgreSQL 互換です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon RDS for Oracle）",
+          "◯",
+          "Oracle のエンジンのまま，管理を AWS に任せられるので正しい。"
+        ],
+        [
+          "B（Amazon Aurora）",
+          "×",
+          "Aurora は MySQL と PostgreSQL に互換で，Oracle からはエンジンを変える必要がある。"
+        ],
+        [
+          "C（Amazon DynamoDB）",
+          "×",
+          "DynamoDB は NoSQL で，SQL のアプリをそのままでは使えない。"
+        ],
+        [
+          "D（Amazon EC2 に Oracle Database を入れる）",
+          "×",
+          "EC2 に自分で入れると，OS や DB のパッチ当ての手間は減らない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Aurora → MySQL・PostgreSQL 互換。Oracle・SQL Server などのエンジンのまま移す → それぞれの RDS。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Oracle のエンジンのまま，管理を AWS に任せられるので正しい。"
+    ],
+    [
+      "B",
+      "Aurora は MySQL と PostgreSQL に互換で，Oracle からはエンジンを変える必要がある。"
+    ],
+    [
+      "C",
+      "DynamoDB は NoSQL で，SQL のアプリをそのままでは使えない。"
+    ],
+    [
+      "D",
+      "EC2 に自分で入れると，OS や DB のパッチ当ての手間は減らない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-06",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Oracle.html",
+      "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"
+    ]
+  }
+}

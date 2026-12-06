@@ -1,0 +1,16 @@
+{
+  "id": "saa-sns-0023",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "計算：Amazon Data Firehose のバッファサイズとバッファ間隔の，先に満たされた条件で S3 に書かれる",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，Amazon Data Firehose の Firehose ストリーム（ソースは Direct PUT，圧縮なし）でログを Amazon S3 に保存している。バッファサイズは 64 MiB，バッファ間隔は 300秒にしている。ログは一定の速さで毎秒 0.1 MiB 届く。S3 にオブジェクトが書かれる間隔と，1つのオブジェクトの大きさの組み合わせとして，最も近いものはどれか。",
+  "choices": [
+    "約300秒ごとに，約64 MiB",
+    "約640秒ごとに，約64 MiB",
+    "約900秒ごとに，約90 MiB",
+    "約300秒ごとに，約30 MiB"
+  ],
+  "answerCount": 1
+}

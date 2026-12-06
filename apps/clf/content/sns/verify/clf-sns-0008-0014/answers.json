@@ -1,0 +1,9 @@
+[
+  {"id":"clf-sns-0008","answer":["C"],"confidence":"high","reasoning":"「規則に合わないリソースを続けて見つけ一覧で確かめる」は AWS Config のルール（マネージドルール encrypted-volumes）。CloudTrail は API の記録，CloudWatch はメトリクスとアラーム，GuardDuty は脅威の検知。","concerns":["練習問題 clf-0110 とほぼ同じ（社内規則で EBS を暗号化・継続して評価・選択肢も Config／CloudTrail／CloudWatch が共通）。場面と問い方を変える必要がある。"]},
+  {"id":"clf-sns-0009","answer":["A"],"confidence":"high","reasoning":"SCP はメンバーアカウントの権限の上限。SCP の明示的な拒否は IAM の許可（AdministratorAccess）より優先されるので起動できない。B は上限の考えを無視。C：SCP はメンバーアカウントの IAM ユーザー・ロールにも効く（効かないのは管理アカウント）。D は造った動き。","concerns":[]},
+  {"id":"clf-sns-0010","answer":["B"],"confidence":"high","reasoning":"AWS の SOC レポートなど第三者の監査報告書をセルフサービスで入手するのは AWS Artifact。Trusted Advisor はベストプラクティスの照合，Security Hub は検出結果の集約，Config は自社リソースの設定評価。","concerns":["練習問題 clf-0136 とほぼ同じ（監査人から SOC 報告書を求められる・選択肢に Artifact／Trusted Advisor／Config が共通）。場面と問い方を変える必要がある。"]},
+  {"id":"clf-sns-0011","answer":["D"],"confidence":"high","reasoning":"GuardDuty は DNS ログ・VPC フローログ・CloudTrail を分析して脅威を検知（CryptoCurrency:EC2/BitcoinTool.B!DNS などの検出結果がある）。WAF は Web 要求の遮断，Inspector は脆弱性の検査，Shield Standard は DDoS の防御。","concerns":[]},
+  {"id":"clf-sns-0012","answer":["B"],"confidence":"high","reasoning":"同じ IP からの要求が決めた回数を超えたら止めるのは AWS WAF のレートベースのルール。Shield Standard は L3/L4 の DDoS を自動で守るが，自分で回数を決めて止める機能ではない。GuardDuty は検知，Inspector は脆弱性。","concerns":[]},
+  {"id":"clf-sns-0013","answer":["A"],"confidence":"high","reasoning":"漏れたアクセスキーはまず無効化（または削除）し，新しいキーに替える。B はルートユーザーとは関係ない。C は漏れたキーが使われ続ける（公開の履歴から取られている可能性）。D は DDoS 対策で無関係。","concerns":[]},
+  {"id":"clf-sns-0014","answer":["C"],"confidence":"high","reasoning":"セキュリティグループはステートフルで，許可した受信の通信への応答は送信ルールに関係なく返る。既定のネットワーク ACL はすべて許可なので妨げない。A・B はステートレスの NACL の考え方，D は誤り。","concerns":[]}
+]

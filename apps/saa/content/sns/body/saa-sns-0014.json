@@ -1,0 +1,16 @@
+{
+  "id": "saa-sns-0014",
+  "exam": "saa",
+  "domain": 2,
+  "topic": "AZ の障害でサービス全体が止まる単一障害点を見つける（シングル AZ の RDS）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社の Web アプリは，Amazon Route 53，2つの AZ にまたがる Application Load Balancer，2つの AZ にまたがる Auto Scaling グループの EC2 インスタンス，シングル AZ の Amazon RDS for PostgreSQL で動いている。1つの AZ が止まったときに，サービス全体が止まる原因になりうるものとして最も適切なものはどれか。",
+  "choices": [
+    "Amazon RDS for PostgreSQL の DB インスタンス",
+    "Application Load Balancer",
+    "Auto Scaling グループの EC2 インスタンス",
+    "Amazon Route 53 のホストゾーン"
+  ],
+  "answerCount": 1
+}

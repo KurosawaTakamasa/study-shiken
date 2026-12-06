@@ -1,0 +1,51 @@
+[
+  {
+    "id": "aif-sns-0022",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "学習データ98%・検証データ62%と差が大きいので過学習。対策はデータを増やす・正則化を強める B。A・C は診断が過少学習で誤り（C の早期打ち切りは過学習の対策なので診断と合わない）。D は同じデータで回数を増やすと過学習が進む。",
+    "concerns": ["練習問題 aif-0005（分類モデル・学習99%／テスト65%・説明と対策を選ぶ）と場面・問い方がほぼ同じ。aif-0202 も同じ場面。数値と場面を変えたい"]
+  },
+  {
+    "id": "aif-sns-0023",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "話題ごと（投資の助言）断るのは拒否トピック D。公式文書の例そのもの（https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html）。A は個人情報などを伏せる、B は憎悪・暴力などの有害表現とプロンプト攻撃、C は参照元に基づかない応答（ハルシネーション）を検出するもので、投資の助言という話題は止められない。",
+    "concerns": []
+  },
+  {
+    "id": "aif-sns-0024",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "AWS の責任ある AI の観点で、真実性と堅牢性は『予期しない入力でも正しい出力を出す』こと（https://aws.amazon.com/ai/responsible-ai/）。言い回しを少し変えただけで答えが逆になるのはこれに当たる A。B は利用者の集団ごとの影響、C は出力の理由の理解、D は AI のサプライチェーンへのベストプラクティスの組み込みで、合わない。",
+    "concerns": []
+  },
+  {
+    "id": "aif-sns-0025",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "既存の基盤モデルを使って自社のアプリを作るのはスコープ3（https://aws.amazon.com/ai/generative-ai/security/scoping-matrix/）。RAG・ナレッジベースは重みを変えないのでスコープ3のまま。A は一般向けサービスの利用、B は他社の業務アプリに組み込まれた機能の利用、D は重みを変えるファインチューニング。",
+    "concerns": ["練習問題 aif-0370 の (c)（Bedrock の基盤モデルを変えずに API で呼び、RAG で社内文書を参照する自社アプリ→スコープ3）と場面がほぼ同じ。aif-0246 も同じ問い方（スコープを1つ選ぶ）。場面を変えたい（例：RAG なしで商品説明を作る自社アプリ など）"]
+  },
+  {
+    "id": "aif-sns-0026",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "責任共有モデルでは、IAM の権限など『クラウドの中』のアクセス管理は利用者の責任なので A。B・C・D は建物・機器・マネージドサービスの基盤の保護で、AWS の責任（クラウドそのもののセキュリティ）。",
+    "concerns": []
+  },
+  {
+    "id": "aif-sns-0027",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "プロンプトと応答の本文を残すのは Bedrock のモデル呼び出しのログ記録 B（既定は無効。CloudWatch Logs・S3 に入出力の本文を送る。https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html）。A は設定の変化、C は AWS 自身の監査報告書、D は脆弱性の調査で、本文は残らない。",
+    "concerns": ["練習問題 aif-0412（プロンプトと応答の中身を監査のために保存→モデル呼び出しのログ記録。誤りの選択肢に AWS Artifact）と場面・問い方・選択肢までほぼ同じ。場面か問い方を変えたい"]
+  },
+  {
+    "id": "aif-sns-0028",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "乗っ取られてもできることを減らすのは最小権限 D（読み取りだけに絞れば書き込み・削除の被害が起きない）。A の温度・B のモデルの大きさ・C の最大トークン数は、出力の多様さや長さの設定で、権限による被害の大きさは変わらない。",
+    "concerns": ["練習問題 aif-0340（注文データベースを操作できるエージェント・プロンプトインジェクション・誤りの選択肢が temperature／大きなモデル／最大トークン長・正解が Lambda の権限を最小に）と場面と選択肢の並びがほぼ同じ。aif-0232 も同じ誤りの選択肢。場面と誤りの選択肢を変えたい"]
+  }
+]

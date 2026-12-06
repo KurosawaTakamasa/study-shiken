@@ -1,0 +1,75 @@
+{
+  "id": "sc-sns-0012",
+  "answer": [
+    "ア"
+  ],
+  "explanation": "Cookie に Domain=example.jp を付けると，example.jp とその下のすべてのホスト（blog.example.jp など）へも送られる。Domain 属性を付けなければ，その Cookie は発行したホスト（shop.example.jp）だけに送られる host-only の Cookie になる（RFC 6265 4.1.2.3節・5.3節）。Secure・HttpOnly・SameSite は送る条件や読み出しを制限する属性で，送り先のホストの範囲は変えない。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Cookie に Domain=example.jp を付けると，example.jp とその下のすべてのホスト（blog.example.jp など）へも送られる。Domain 属性を付けなければ，その Cookie は発行したホスト（shop.example.jp）だけに送られる host-only の Cookie になる（RFC 6265 4.1.2.3節・5.3節）。Secure・HttpOnly・SameSite は送る条件や読み出しを制限する属性で，送り先のホストの範囲は変えない。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "ア",
+          "◯",
+          "Domain 属性がなければ host-only の Cookie になり，shop.example.jp だけに送られる。"
+        ],
+        [
+          "イ",
+          "×",
+          "Secure は HTTPS のときだけ送る指定で，blog.example.jp が HTTPS なら送られてしまう。"
+        ],
+        [
+          "ウ",
+          "×",
+          "HttpOnly は JavaScript から読めなくする指定で，blog.example.jp へのリクエストには付いて送られる。"
+        ],
+        [
+          "エ",
+          "×",
+          "blog.example.jp と shop.example.jp は同じサイト（example.jp）なので，SameSite=Strict でも送られる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Domain を付けると下のホストすべてへ送られる。送り先を発行元だけにするなら Domain を付けない（host-only）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "ア",
+      "正しい。Domain 属性がなければ host-only の Cookie になり，shop.example.jp だけに送られる。"
+    ],
+    [
+      "イ",
+      "誤り。Secure は HTTPS のときだけ送る指定で，blog.example.jp が HTTPS なら送られてしまう。"
+    ],
+    [
+      "ウ",
+      "誤り。HttpOnly は JavaScript から読めなくする指定で，blog.example.jp へのリクエストには付いて送られる。"
+    ],
+    [
+      "エ",
+      "誤り。blog.example.jp と shop.example.jp は同じサイト（example.jp）なので，SameSite=Strict でも送られる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-06",
+    "sources": [
+      "https://www.rfc-editor.org/rfc/rfc6265",
+      "https://datatracker.ietf.org/doc/draft-ietf-httpbis-rfc6265bis/"
+    ]
+  },
+  "topicIds": [
+    "A4-02"
+  ]
+}

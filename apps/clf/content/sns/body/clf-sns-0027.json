@@ -1,0 +1,16 @@
+{
+  "id": "clf-sns-0027",
+  "exam": "clf",
+  "domain": 4,
+  "topic": "一括請求で使用量が合算され，段階料金の安い単価に早く届く（その場で計算）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，3つの AWS アカウントで，それぞれ S3 に 30TB を保存している。料金は仮に，月 50TB までは高い単価，50TB を超えた分は安い単価とする。AWS Organizations の一括請求にまとめたとき，安い単価になる量は何 TB か。",
+  "choices": [
+    "0TB",
+    "40TB",
+    "60TB",
+    "90TB"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sc-sns-0013",
+  "exam": "sc",
+  "subject": "a2",
+  "domain": 4,
+  "topic": "「/ で始まるか」だけで確かめるリダイレクト先",
+  "level": "advanced",
+  "status": "draft",
+  "question": "https://www.example.jp のログイン画面は，ログイン後に，パラメータ next で指定されたパスへ移動する。開発者は「next の値が / で始まっていれば，自サイト内のパスとして許可する」という確認を入れた。この確認をすり抜けて，利用者を外部のサイトへ移動させられる next の値はどれか。",
+  "choices": [
+    "/mypage?ref=https://attacker.example/",
+    "/../attacker.example/",
+    "//attacker.example/login",
+    "/login#https://attacker.example/"
+  ]
+}

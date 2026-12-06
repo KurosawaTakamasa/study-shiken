@@ -1,0 +1,51 @@
+[
+  {
+    "id": "saa-sns-0022",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "ヘルスチェックが異常になったレコードは加重ルーティングの選択から外れる。残る重みは B=2・C=1 の合計3なので，C は 1/3＝約33%。A（約17%）は異常の A を除かずに 1/6 で計算した誤り。C（50%）は残る2つを均等に分けた誤り。D は重みの最小のものが外されると取り違えた誤り（重み0でない限り選ばれる）。",
+    "concerns": []
+  },
+  {
+    "id": "saa-sns-0023",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "毎秒 0.1 MiB で 64 MiB に達するには 640秒かかるが，バッファ間隔 300秒が先に満たされるため，約300秒ごとに 0.1×300＝約30 MiB のオブジェクトが書かれる（バッファサイズとバッファ間隔は，先に満たされたほうで配信される）。A は大きさと間隔の両方を満たす前提の誤り。B は間隔の条件を無視した誤り。C は最大の900秒と取り違えた誤り。BufferingHints（https://docs.aws.amazon.com/firehose/latest/APIReference/API_BufferingHints.html）で 64 MiB（1〜128）・300秒（0〜900）が有効な値であることを確かめた。",
+    "concerns": []
+  },
+  {
+    "id": "saa-sns-0024",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "ALBRequestCountPerTarget の目標値は，1台が1分間に受けるリクエスト数の目安（EC2 Auto Scaling のユーザーガイド「Define target value」：throughput の目標値は1台あたり・1分間の平均）。6,000÷500＝12台で，最小1・最大30の範囲に入る。A は 6,000÷500÷4 など根拠のない数，B は2倍の目標値で割った誤り，D は半分の目標値で割った誤り。",
+    "concerns": []
+  },
+  {
+    "id": "saa-sns-0025",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "EBS スナップショットは増分で，2回目には1回目から変わったブロック（5 GiB）だけが新たに保存される。B は変わっていない部分と取り違え，C は毎回すべてを保存すると考えた誤り，D は合計と取り違えた誤り。",
+    "concerns": []
+  },
+  {
+    "id": "saa-sns-0026",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "ロググループは既定で無期限に保存される（CloudWatch Logs ユーザーガイド「By default, log data is stored in CloudWatch Logs indefinitely」）。保持期間を30日にすれば古いログが自動で消え，手間なく費用が下がる。A は手作業で手間が多い。B はロググループを残すので費用が減らず，S3 の費用も増える。D は暗号化で費用は下がらない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-sns-0027",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "変更前は 0.5 GB×2.0秒＝1.0 GB 秒，変更後は 1 GB×0.8秒＝0.8 GB 秒なので，実行時間の料金は約2割減る（アーキテクチャが同じなので GB 秒あたりの単価も同じ）。B はメモリと時間の比が打ち消し合うと考えた誤り，C は増減の向きの取り違え，D はメモリが2倍になった分だけを見た誤り。",
+    "concerns": []
+  },
+  {
+    "id": "saa-sns-0028",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "Savings Plans の約束は1時間ごとで，その時間に使わなかった分は繰り越されない。約束を超えた使用量はオンデマンドの料金になる（Savings Plans ユーザーガイド sp-applying：「Each hour's commitment can only be used within that hour and cannot be carried over」「Any remaining usage is charged at On-Demand rates」）。A は繰り越しの誤り，C は約束の分まで外す誤り，D は存在しないしくみ。",
+    "concerns": []
+  }
+]

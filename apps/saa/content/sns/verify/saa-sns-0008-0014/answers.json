@@ -1,0 +1,51 @@
+[
+  {
+    "id": "saa-sns-0008",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "バックアップは6:00と18:00の12時間おき。直前のバックアップの直後に障害が起きると最大12時間分のデータを失うので最悪の RPO は12時間。検知の時間は考えないとあるので RTO は復元の2時間。A は RPO と RTO の取り違え。C は6時間を RPO と誤読。D は RTO に12時間を足している。",
+    "concerns": []
+  },
+  {
+    "id": "saa-sns-0009",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "AWS の文書の『許容できる1台あたりの滞留数＝許容できる待ち時間÷1件の平均処理時間』で 60÷4＝15件。900÷15＝60台。A の15台は1台あたりの許容滞留数との取り違え。B の225台は 900÷4。C の30台は半分。根拠：https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html",
+    "concerns": []
+  },
+  {
+    "id": "saa-sns-0010",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "マルチ AZ のフェイルオーバーでは DB インスタンスの DNS レコードがスタンバイを指すように変わり，既存の接続は張り直しが要る（https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html）。IP アドレスを直書きしていると古いホストに向いたままになるので，エンドポイント（DNS 名）で接続する A。B はリードレプリカは書き込めず IP 直書きの問題も残る。C は障害の原因が性能でなくても起きる。D は可用性を下げ，本番の要件に反する。",
+    "concerns": []
+  },
+  {
+    "id": "saa-sns-0011",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "予約された同時実行は関数の同時実行の上限（と確保）を決め，下流の資源を守る用途が文書に書かれている（https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html）。A のプロビジョニングされた同時実行は前もって用意する数で上限にはならない。B はメモリを減らしても同時実行の上限にならず，かえって同時に動く数が増えうる。D のタイムアウトは1回の実行時間の上限で，同時実行数は抑えられない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-sns-0012",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "スロットリングには指数バックオフとジッターで再試行するのが AWS の推奨（SDK の再試行の既定の動きもこの方式）。A は間を空けない再試行で負荷を増やす。C は全プロセスがそろって再試行し，同時に集中する（ジッターがない）。D は処理を失い，エラーを減らすことにならない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-sns-0013",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "S3 は上書きの PUT にも強い読み取り後の整合性があり，成功の応答を受け取ったあとに始めた GET は新しいデータを返す（https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#ConsistencyModel）。A は2020年12月より前の結果整合性の説明。B は1つのキーの更新は不可分で，まざったデータは返らない。C はバージョニングとは関係しない。",
+    "concerns": []
+  },
+  {
+    "id": "saa-sns-0014",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "シングル AZ の RDS は，その AZ が止まると DB が使えずサービス全体が止まる単一障害点。B の ALB と C の Auto Scaling グループは2つの AZ にまたがるので残りの AZ で動き続ける。D の Route 53 はグローバルなサービスで AZ の障害の影響を受けない。",
+    "concerns": []
+  }
+]

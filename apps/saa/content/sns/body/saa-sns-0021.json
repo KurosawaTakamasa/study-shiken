@@ -1,0 +1,16 @@
+{
+  "id": "saa-sns-0021",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "計算：回線の帯域から転送にかかる時間を見積もる（バイトとビットの換算）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，オンプレミスの NAS にある 10 TB のデータを，AWS DataSync で 1 Gbps の AWS Direct Connect を通して Amazon S3 へ移す。回線の帯域をすべて使えるとすると，転送にかかる時間はおよそどれくらいか。1 TB は 10¹² バイトとする。",
+  "choices": [
+    "約3時間",
+    "約22時間",
+    "約2日",
+    "約9日"
+  ],
+  "answerCount": 1
+}

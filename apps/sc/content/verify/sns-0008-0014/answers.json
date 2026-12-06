@@ -1,0 +1,9 @@
+[
+  {"id":"sc-sns-0008","answer":["イ"],"confidence":"high","reasoning":"OP25B の趣旨では，利用者の送信はサブミッションポート（587，RFC 6409）で SMTP-AUTH を受けて行う。ア は ISP 側の遮断が残るうえ SPF は無関係。ウ は 25 番のままで遮断され，趣旨にも反する。エ は POP before SMTP でも送信が 25 番なので遮断される。","concerns":[]},
+  {"id":"sc-sns-0009","answer":["エ"],"confidence":"high","reasoning":"端末どうしの通信を AP が中継しない機能（プライバシーセパレータ）が直接の対策。ア は接続の可否で，来店客の端末どうしの通信は防げない。イ は SSID の隠ぺいで効果が薄い。ウ はアドレスを変えても同じセグメント内の通信は防げない。","concerns":[]},
+  {"id":"sc-sns-0010","answer":["ア"],"confidence":"high","reasoning":"ID 2^16 とポート 2^16 の両方に一致する確率は 1/2^32 ≈ 1/43億。イ は 2^17，ウ は 2^16（ID だけ），エ は 2^15。","concerns":[]},
+  {"id":"sc-sns-0011","answer":["ウ"],"confidence":"high","reasoning":"初回接続でホスト鍵のフィンガープリントを別経路の値と照合するのは，接続先サーバの真正性（中間者・なりすましでないこと）を確かめるため（RFC 4251 4.1）。ア はクライアント認証の話。イ のセッション鍵は鍵交換で毎回作る。エ の通常のホスト鍵は証明書ではなく有効期限もない。","concerns":[]},
+  {"id":"sc-sns-0012","answer":["ア"],"confidence":"high","reasoning":"Domain 属性がないと host-only になり，発行したホスト shop.example.jp にだけ送られる（RFC 6265 5.3 step 6）。Secure は HTTPS 限定，HttpOnly はスクリプトからの読み取り禁止で，送り先のホストは変わらない。blog.example.jp と shop.example.jp は同一サイト（登録可能ドメイン example.jp）なので SameSite=Strict でも送られる。","concerns":[]},
+  {"id":"sc-sns-0013","answer":["ウ"],"confidence":"high","reasoning":"//attacker.example/login はスキーム相対 URL で，/ で始まるが外部ホストへ移動する。ア はクエリ文字列，エ はフラグメントで自サイト内のまま。イ は /attacker.example/ に正規化され自サイト内のパス。","concerns":[]},
+  {"id":"sc-sns-0014","answer":["イ"],"confidence":"high","reasoning":"no-store はキャッシュに保存させない（RFC 9111 5.2.2.5）ので，共有キャッシュから別人に返る事故を防げる。ア の public は共有キャッシュへの保存を明示的に許し悪化する。ウ の ETag は再検証用で保存は止めない。エ は圧縮方式ごとに分けるだけで利用者ごとには分けない。","concerns":[]}
+]

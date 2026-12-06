@@ -1,0 +1,16 @@
+{
+  "id": "saa-sns-0016",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "計算：Lambda に必要な同時実行数（1秒あたりのリクエスト数×平均の処理時間）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社の API は，Amazon API Gateway から AWS Lambda 関数を呼び出す。ピーク時のリクエストは1秒に平均300件で，1回の処理には平均0.4秒かかる。ピーク時に必要な Lambda の同時実行数はおよそいくつか。",
+  "choices": [
+    "120",
+    "300",
+    "750",
+    "1,200"
+  ],
+  "answerCount": 1
+}

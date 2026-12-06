@@ -1,0 +1,72 @@
+{
+  "id": "saa-sns-0008",
+  "answer": [
+    "B"
+  ],
+  "explanation": "RPO は「どの時点までのデータを失ってよいか」で，バックアップの間隔で決まります。バックアップは12時間ごとなので，次のバックアップの直前に障害が起きると，約12時間分のデータを失います。RTO は「止まってから再開までの時間」で，この問題では復元にかかる最大2時間です。復元の時間とデータを失う範囲は別のものなので，足し合わせません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**RPO**（目標復旧時点）は失ってよいデータの範囲で，**バックアップの間隔** で決まります。**RTO**（目標復旧時間）は止まってから再開までの時間で，ここでは **復元にかかる時間** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（RPO 2時間・RTO 12時間）",
+          "×",
+          "RPO と RTO が逆です。"
+        ],
+        [
+          "B（RPO 12時間・RTO 2時間）",
+          "◯",
+          "間隔12時間が RPO，復元2時間が RTO です。"
+        ],
+        [
+          "C（RPO 6時間・RTO 2時間）",
+          "×",
+          "最悪は平均ではなく約12時間です。"
+        ],
+        [
+          "D（RPO 12時間・RTO 14時間）",
+          "×",
+          "RTO に RPO の時間を足しています。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "バックアップの間隔 → RPO，復元にかかる時間 → RTO。RPO を縮めるなら間隔を短く（RDS なら自動バックアップの特定時点への復元など），RTO を縮めるなら待機系を用意する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "RPO と RTO を逆にしている。バックアップの間隔が RPO，復元の時間が RTO になる。"
+    ],
+    [
+      "B",
+      "12時間ごとのバックアップでは最悪で約12時間分を失い，再開までは復元の2時間なので正しい。"
+    ],
+    [
+      "C",
+      "6時間は平均的な値で，最悪の場合は次のバックアップの直前の障害で約12時間分を失う。"
+    ],
+    [
+      "D",
+      "データを失う範囲と再開までの時間は別のもので，12時間と2時間を足し合わせない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-06",
+    "sources": [
+      "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+      "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_objective_defined_recovery.html"
+    ]
+  }
+}

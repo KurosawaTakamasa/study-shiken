@@ -1,0 +1,16 @@
+{
+  "id": "saa-sns-0024",
+  "exam": "saa",
+  "domain": 3,
+  "topic": "計算：ターゲット追跡スケーリングで ALBRequestCountPerTarget の目標値から台数を見積もる",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある会社は，Application Load Balancer（ALB）の後ろの EC2 Auto Scaling グループ（最小1台・最大30台）で API を動かしている。ターゲット追跡スケーリングポリシーで，指標を ALBRequestCountPerTarget，目標値を 500 にした。ALB が受けるリクエストは1分あたり 6,000件で一定である。インスタンスは何台前後に落ち着くと考えられるか。",
+  "choices": [
+    "3台",
+    "6台",
+    "12台",
+    "24台"
+  ],
+  "answerCount": 1
+}

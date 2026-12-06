@@ -1,0 +1,86 @@
+{
+  "id": "aif-sns-0012",
+  "answer": [
+    "B"
+  ],
+  "explanation": "ファインチューニングは、入力と望ましい出力の組（ラベル付きのデータ）でモデルを学習させ、モデルのパラメータ（重み）を調整する方法です。検索した文書をプロンプトに加える方法（RAG）、例をプロンプトに書く方法（フューショットプロンプト）、temperature の変更は、どれも呼び出すときの入力や設定を変えるだけで、モデルそのものは変わりません。そのため、パラメータを変えない方法は手軽に試せ、ファインチューニングは学習の費用と時間がかかります。ポイント：モデルの中身を変える＝ファインチューニング。入力や設定を変える＝RAG・プロンプト・推論パラメータ。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**ファインチューニング** は、入力と望ましい出力の組（ラベル付きのデータ）でモデルを学習させ、**モデルのパラメータ（重み）を調整する** 方法です。"
+    },
+    {
+      "t": "p",
+      "text": "ほかの3つは、呼び出すときの **入力や設定** を変えるだけで、モデルそのものは変わりません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（RAG）",
+          "×",
+          "検索した内容を入力に加えるだけで、モデルは変わりません。"
+        ],
+        [
+          "B（ファインチューニング）",
+          "◯",
+          "学習によってモデルのパラメータを調整します。"
+        ],
+        [
+          "C（フューショットプロンプト）",
+          "×",
+          "例を入力に書くだけで、モデルは変わりません。"
+        ],
+        [
+          "D（temperature を下げる）",
+          "×",
+          "呼び出すときの設定で、モデルは変わりません。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "モデルの中身を変える＝ファインチューニング。入力や設定を変える＝RAG・プロンプト・推論パラメータ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "RAG は検索した内容をプロンプトに加える方法で、モデルのパラメータは変えない。"
+    ],
+    [
+      "B",
+      "ファインチューニングで、ラベル付きのデータによりモデルのパラメータを調整するので正しい。"
+    ],
+    [
+      "C",
+      "フューショットプロンプトは例を入力に書く方法で、モデルのパラメータは変えない。"
+    ],
+    [
+      "D",
+      "temperature は呼び出すときの推論パラメータで、モデルのパラメータは変えない。"
+    ]
+  ],
+  "factCheck": {
+    "checked": "2026-12-06",
+    "sources": [
+      {
+        "label": "Customize your model to improve its performance for your use case",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html"
+      },
+      {
+        "label": "Key terminology - Amazon Bedrock",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html"
+      },
+      {
+        "label": "Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+      }
+    ]
+  }
+}

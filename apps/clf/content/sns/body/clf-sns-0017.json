@@ -1,0 +1,16 @@
+{
+  "id": "clf-sns-0017",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "Auto Scaling の最大の台数（スケールアウトしても上限を超えない）",
+  "level": "advanced",
+  "status": "draft",
+  "question": "ある Auto Scaling グループは，最小2台・最大6台で，今は3台が動いている。アクセスが急に増え，スケーリングポリシーが「4台増やす」と判断した。このあと動くインスタンスは何台になるか。",
+  "choices": [
+    "2台",
+    "3台",
+    "6台",
+    "7台"
+  ],
+  "answerCount": 1
+}

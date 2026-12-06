@@ -1,0 +1,16 @@
+{
+  "id": "aif-sns-0026",
+  "exam": "aif",
+  "domain": 5,
+  "topic": "責任共有モデル（Amazon Bedrock で利用者が受け持つこと）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は、Amazon Bedrock を使って社内向けの生成AIアプリを動かしている。AWS の責任共有モデルにもとづくと、次のうち、この会社（利用者）が責任を持つものはどれか。",
+  "choices": [
+    "モデルを呼び出せる人を決める IAM の権限の設定",
+    "データセンターの建物への入退室の管理",
+    "基盤モデルを動かすサーバーの機器の交換",
+    "Amazon Bedrock のサービスそのものの基盤の保護"
+  ],
+  "answerCount": 1
+}

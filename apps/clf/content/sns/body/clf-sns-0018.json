@@ -1,0 +1,16 @@
+{
+  "id": "clf-sns-0018",
+  "exam": "clf",
+  "domain": 3,
+  "topic": "DB エンジンを変えずにマネージドへ移す（RDS for Oracle と Aurora の対応エンジン）",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，オンプレミスの Oracle Database を AWS に移したい。DB エンジンは変えずにアプリをそのまま使い，ハードウェアの用意やパッチ当ての手間を減らしたい。最も適したものはどれか。",
+  "choices": [
+    "Amazon RDS for Oracle",
+    "Amazon Aurora",
+    "Amazon DynamoDB",
+    "Amazon EC2 に Oracle Database を入れる"
+  ],
+  "answerCount": 1
+}

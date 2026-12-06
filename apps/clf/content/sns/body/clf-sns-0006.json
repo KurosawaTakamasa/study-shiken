@@ -1,0 +1,16 @@
+{
+  "id": "clf-sns-0006",
+  "exam": "clf",
+  "domain": 2,
+  "topic": "保管中の暗号化と転送中の暗号化を見分ける",
+  "level": "basic",
+  "status": "draft",
+  "question": "ある会社は，顧客の個人情報を守る対策を整理している。次のうち，保管中のデータの暗号化に当たるものはどれか。",
+  "choices": [
+    "Web サイトを HTTPS（TLS）で公開する。",
+    "社内と VPC を AWS Site-to-Site VPN でつなぐ。",
+    "Amazon EBS ボリュームを AWS KMS のキーで暗号化する。",
+    "アプリから Amazon RDS への接続に TLS を使う。"
+  ],
+  "answerCount": 1
+}
