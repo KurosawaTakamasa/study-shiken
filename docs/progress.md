@@ -1228,7 +1228,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] 各アプリの package.json・next.config.ts（transpilePackages）・cert-ui の依存に roadmap を足した。Tailwind は各アプリの `@source "../../../../packages/ui/src"` で読める
 - [x] 確かめ：test（roadmap・aif〈packages/ui の next-steps.test.ts を含む〉・portal〈OverviewView.test に2件〉・fe・sc・clf・saa・aib・joho1・bio）・型・lint・next build（9アプリ）・E2E（入口 40件、CLF・SAA の guest に「結果の画面」「記事」の2件ずつ。ほかのアプリの関係する E2E）
 - [ ] 本番への反映（開発者）
-- [ ] 要相談：共通テスト（情報Ⅰ・生物）の結果の画面は「目安に届いたか」がないので、ほかの試験（情報Ⅰ → 基本情報）をすすめない。すすめるなら目安を決める必要がある
+- [x] 決定（2026-12-06）：共通テスト（情報Ⅰ・生物）の結果の画面で、ほかの試験をすすめる「次のステップ」は作らない（開発者「不要」）。同じ試験の練習だけのまま
 
 ## G-5 差し込む枠（PromoSlot）と、最初の紹介（Amazon アソシエイト）（2026-12-06。docs/spec/17-growth.md の 6章）
 
@@ -1243,4 +1243,4 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] docs：brand.md 12章「差し込む枠」、17-growth.md の G-5 の行と 6-2「最初の1件」
 - [x] 確かめ：単体テスト（packages/ui/src/promo-slot.test.ts 11件。aif の vitest から流す）・9アプリの test・型・lint・next build、E2E（sc の articles.spec.ts・clf の guest.spec.ts に1件ずつ）
 - [ ] 本番への反映（開発者）
-- [ ] 要相談：A8.net（お名前.com のバナー）は入れていない。結果の画面・マイページに置くか。共通テスト（情報Ⅰ・生物）は高校生が多いので、そのサイトにも道具の紹介を出すか
+- [x] 決定（2026-12-06）：A8.net（お名前.com のバナー）は使わない（開発者「お名前.comはなし」）。情報Ⅰ・生物には紹介を出さない（開発者「ここにはなしで」。NO_PROMO_EXAMS）
