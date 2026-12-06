@@ -15,7 +15,8 @@
     同意のチェックボックスも AuthScreen の中にあり、考え方（チェックを入れないと登録できない。docs/spec/07-legal.md 4章）は以前と同じです。
     パスワードは AuthScreen から API へそのまま送られるだけで、このアプリでは保存もログへの書き出しもしません。
 
-  ■ 戻り先（?next=）は、このサイトの中の画面だけ（オープンリダイレクトを防ぐ）
+  ■ 戻り先（?next=）は、このサイトの中の画面と、決めたサイトだけ（オープンリダイレクトを防ぐ）
+    決めたサイト ＝ 情報Ⅰ・生物のサイト（G-6。ログインの画面がないので、ここでログインして戻る。src/lib/safe-next.ts の CROSS_SITE_ORIGINS）
     外のサイトの URL を受け付けると、「study-shiken.com のログイン画面」のリンクを使って、
     ログインのあとに偽のサイトへ連れて行く悪用（オープンリダイレクト）ができてしまいます。
     そこで src/lib/safe-next.ts の safeNext で確かめます（中身は共通の safeNextPath。"/" で始まり "//" で始まらず、
@@ -55,7 +56,13 @@ export function LoginScreen() {
     router.replace ＝ 今の画面（ログイン）を履歴に残さずに移動する。「戻る」でログイン画面に戻らないようにするため。
   */
   useEffect(() => {
-    if (authStatus === "authenticated") router.replace(next);
+    if (authStatus !== "authenticated") return;
+    /*
+      情報Ⅰ・生物のサイトへ戻るとき（G-6。safeNext が決めたサイトの URL だけを通す）は、別のサイトなので、
+      Next.js の router ではなく、ブラウザの移動（location.replace）を使う。replace なので、ここでも履歴にログイン画面を残さない
+    */
+    if (/^https?:\/\//.test(next)) window.location.replace(next);
+    else router.replace(next);
   }, [authStatus, next, router]);
 
   return <AuthScreen termsHref={TERMS_URL} privacyHref={PRIVACY_URL} initialTab={initialTab} />;

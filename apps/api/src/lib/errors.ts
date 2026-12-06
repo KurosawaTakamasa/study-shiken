@@ -14,11 +14,12 @@
 /** 画面に文言をそのまま見せてよいエラー */
 export class ApiError extends Error {
   /**
-   * @param status HTTP の状態番号（400＝入力の誤り、401＝ログインが必要、403＝使えない、404＝見つからない など）
+   * @param status HTTP の状態番号（400＝入力の誤り、401＝ログインが必要、403＝使えない、404＝見つからない、
+   *   413＝送られてきたデータが大きすぎる〈共通テストの記録の保存。G-6〉 など）
    * @param message 画面に出す文言（やさしい日本語で）
    */
   constructor(
-    readonly status: 400 | 401 | 403 | 404 | 409 | 429,
+    readonly status: 400 | 401 | 403 | 404 | 409 | 413 | 429,
     message: string,
   ) {
     super(message);

@@ -18,25 +18,12 @@
     保存の形を変えるときは、名前の版（-v1）を上げます。古い形を新しい形として読んで、画面が壊れないようにするためです。
 */
 
-import { sanitizeProgress, type Progress } from "@study-shiken/bio-core/spaced";
+import type { Progress } from "@study-shiken/bio-core/spaced";
 
-/** localStorage の項目の名前 */
-export const WORDS_KEY = "study-shiken-bio-words-v1";
+import { parseProgress, WORDS_KEY } from "./word-progress-data";
 
-/**
- * 保存されていた文字を、記録として読む（純粋な関数。localStorage がなくても単体テストできる）。
- *
- * @param raw localStorage から読んだ文字（なければ null）
- * @param known 今のデータにある用語の slug（ない用語の記録は捨てる）
- */
-export function parseProgress(raw: string | null, known?: ReadonlySet<string>): Progress {
-  if (!raw) return {};
-  try {
-    return sanitizeProgress(JSON.parse(raw), known);
-  } catch {
-    return {};
-  }
-}
+// 項目の名前と parseProgress は word-progress-data.ts に分けた（G-6）。今までどおり "@/lib/word-progress" から読めるよう、そのまま出す
+export * from "./word-progress-data";
 
 /**
  * この端末の記録を読む（ブラウザの中だけで呼ぶ）。

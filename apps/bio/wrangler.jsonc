@@ -7,9 +7,10 @@
     compatibility_flags の nodejs_compat … Node.js の標準の機能を Workers の中で使えるようにする指定。Next.js に必要
     r2_buckets … "use cache" やページの作り置きの置き場所（R2）
     services の WORKER_SELF_REFERENCE … Worker が自分自身を呼ぶための口（OpenNext のキャッシュの再検証で使う）
-  このアプリはログインも記録の API も使わない（ゲストだけのアプリ。docs/spec/11-biology.md 0章）ので、
-  入口・AWS AI にある API の Worker への口（services の API）は付けていません。使わない口を付けると、
-  API の Worker がない環境では出せなくなり、つながりも分かりにくくなるためです。
+    services の API … API の Worker（apps/api）を呼ぶ口（Service Binding）。画面の /api/… をここへ取り次ぐ（packages/ui/src/api/proxy.ts）
+  2026-12-06（G-6。docs/spec/17-growth.md 4-5）に、API の口を足しました。それまでは、このアプリはゲストだけで API を使わないので
+  付けていませんでした。ログインしている人だけが使える「アカウントに保存（任意）」（記録のページの欄）で、記録を API に保存・読み込むためです。
+  採点（サーバーアクション）と、ふだんの記録（端末の中の localStorage）は、今までどおり API を使いません。
 */
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
@@ -20,7 +21,10 @@
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   // "use cache" の結果をしまう R2 の入れ物（手元では wrangler が自動で仮のものを作る）
   "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "study-shiken-bio-cache" }],
-  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "study-shiken-bio" }],
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "study-shiken-bio" },
+    { "binding": "API", "service": "study-shiken-api" }
+  ],
   "observability": { "enabled": true },
   /*
     本番の URL（独自ドメイン ＝ Custom Domain）。Cloudflare が DNS の記録と証明書を自動で作り、この Worker につなぐ。
@@ -31,7 +35,7 @@
   "workers_dev": false,
   /*
     env.dev … dev（確かめ用）の Worker。npx opennextjs-cloudflare deploy --env dev で出す（package.json の deploy:dev）。
-    名前・作り置きの置き場所（R2）を、dev のものにする（本番の Worker・R2 には触らない）。
+    名前・作り置きの置き場所（R2）・API のつなぎ先を、dev のものにする（本番の Worker・R2・API には触らない）。
     URL は https://study-shiken-bio-dev.<アカウントの workers.dev の名前>
   */
   "env": {
@@ -45,7 +49,10 @@
       */
       "routes": [],
       "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "study-shiken-bio-cache-dev" }],
-      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "study-shiken-bio-dev" }]
+      "services": [
+        { "binding": "WORKER_SELF_REFERENCE", "service": "study-shiken-bio-dev" },
+        { "binding": "API", "service": "study-shiken-api-dev" }
+      ]
     }
   }
 }

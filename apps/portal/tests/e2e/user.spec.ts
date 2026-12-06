@@ -14,6 +14,7 @@
     3.5 次のステップ（G-4。2026-12-06）：いちばん最近解いた試験（サンプルでは AWS AI）から先の試験のカードが出る
     4. どの試験も勉強していなければ、試験を選ぶ案内が出る（これもサンプルのデータで）
     5. ログアウトすると、ヘッダーが「ログイン」に戻る
+    6. 情報Ⅰのサイトから来たとき（?next= がそのサイトの URL）は、ログインのあとそこへ戻る。一覧にないサイトへは戻らない（G-6）
 
   使うもの（Cloudflare 移行の CF-6 から）：
     - 手元の API（apps/api の cf dev。playwright.config.ts が動かす。動いていればそれを使う）
@@ -201,4 +202,22 @@ test("どの試験もまだ勉強していなければ、試験を選ぶ案内�
   await expect(page.getByTestId("exam-card-fe")).toHaveCount(0);
   // 勉強している試験がないので、次のステップも出ない
   await expect(page.getByTestId("portal-roadmap")).toHaveCount(0);
+});
+
+/*
+  情報Ⅰ・生物のサイトの「アカウントに保存（任意）」から来たとき（G-6。2026-12-06）：
+  ログインのあと、?next= の情報Ⅰのサイトの記録のページ（#account）へ戻る。一覧にないサイトの URL なら、マイページへ。
+  情報Ⅰのサイトの開発サーバーは動かさず、そこへの移動を page.route で受け止めて、行き先の URL だけを確かめる。
+*/
+test("情報Ⅰのサイトから来たときは、ログインのあと、そのサイトの記録のページへ戻る（一覧にないサイトへは戻らない）", async ({ page }) => {
+  await page.route("http://localhost:3003/**", (route) => route.fulfill({ contentType: "text/html", body: "<!doctype html><title>joho1</title><p>情報Ⅰの記録のページ（テスト用）</p>" }));
+  await page.goto(`/login?next=${encodeURIComponent("http://localhost:3003/record#account")}`);
+  await page.getByLabel("メールアドレス").fill(user.email);
+  await page.getByLabel("パスワード", { exact: true }).fill(user.password);
+  await page.getByRole("button", { name: "ログイン", exact: true }).click();
+  await expect(page).toHaveURL("http://localhost:3003/record#account");
+
+  // ログインしたまま、一覧にないサイトを戻り先にして開くと、マイページへ移る（オープンリダイレクトを防ぐ）
+  await page.goto(`/login?next=${encodeURIComponent("https://evil.example/record")}`);
+  await expect(page).toHaveURL(/localhost:3002\/mypage$/);
 });

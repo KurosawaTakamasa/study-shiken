@@ -64,7 +64,7 @@
 | G-3 | 施策1：入口のトップ | すべての人が見る。G-2 のデータで作る | 中 | 済み（2026-12-06。上に貼りつく分野の札・まず読む3本・比べる表を分野の中へ。本番への反映は開発者。docs/progress.md） |
 | G-4 | 施策3の後半：「次のステップ」を置く | 記事8つと結果の画面5つに置く | 中 | 済み（2026-12-06。部品 `packages/ui/src/NextSteps.tsx`。記事8つ・結果の画面5つ・入口のマイページに置いた。本番への反映は開発者。docs/progress.md） |
 | G-5 | 施策4：PromoSlot（中身は空） | G-3・G-4 で触る画面に、いっしょに置ける | 小 | 済み（2026-12-06。部品 `packages/ui/src/PromoSlot.tsx`。記事8サイトの最後だけに置き、Amazon アソシエイトの本2冊・道具3つを入れた。プライバシーポリシーを書き直した。本番への反映は開発者。docs/progress.md） |
-| G-6 | 施策2の第2段：アカウントへの引き継ぎ | DB・API・規約が変わるので、使われ方を見てから。始める前に開発者と相談する | 中 | |
+| G-6 | 施策2の第2段：アカウントへの引き継ぎ | DB・API・規約が変わるので、使われ方を見てから。始める前に開発者と相談する | 中 | 済み（2026-12-06。開発者の承認「G-6は進めて」。表 KyotsuRecord・API・記録のページの「アカウントに保存（任意）」・プライバシーポリシー。表の変更は CI が流す。本番への反映は開発者。docs/progress.md） |
 
 G-3・G-4 は、ほかの作業（「続きから」の一覧・支援士の SEO）と同じファイルを触る。そのため、それらが終わってから始める。
 
@@ -163,6 +163,22 @@ G-3・G-4 は、ほかの作業（「続きから」の一覧・支援士の SEO
   - プライバシーポリシーの書き足し
 - 情報Ⅰ・生物には、ログインの画面がない。「登録なしで使える」形を崩さないよう、「アカウントに保存（任意）」から入口のログインへ移る形にする。
 - 書き出し・読み込みだけでも、端末の変更とキャッシュの削除には備えられる。なので、使われ方を見てから作る。始める前に開発者と相談する。
+  → 2026-12-06 に開発者が「G-6は進めて」と承認し、次のとおり作った。
+
+#### 4-5-1. 作ったもの（2026-12-06）
+
+| 部分 | 中身 |
+| --- | --- |
+| 表 | `apps/api/migrations/0003_kyotsu_record.sql`：`KyotsuRecord`（userId・site〈'joho1'／'bio' の CHECK〉・"key"・payload〈json_valid の CHECK〉・updatedAt。主キー userId＋site＋key）。新しい表を足すだけ。本番・dev の D1 には、main・dev へ push したときに CI（`.github/workflows/deploy.yml` の「D1 の表を変える」＝ `cf d1 migrations apply`）が流す |
+| API | `POST /v1/getKyotsuRecords { site }` → `{ site, savedAt, records, counts }`、`POST /v1/saveKyotsuRecords { site, records }` → `{ site, savedAt, counts }`（今の API の「POST /v1/<操作の名前>」の形。`apps/api/src/routes/kyotsu.ts`・`src/lib/kyotsu.ts`）。ログインしていなければ 401。userId はログインの印からだけ。site は2つだけ・キーは各サイトの `src/lib/backup-spec.ts` の3つだけ（知らないキーが1つでもあれば 400）・1キー 256KB・合計 1MB（超えたら 413）・中身は画面と同じ parse で整えてから保存。**保存も「合わせる」**（2台の端末から交互に保存しても、前の記録が消えない） |
+| 退会 | `apps/api/src/routes/account.ts` の USER_TABLES に `KyotsuRecord` を足した（ほかの記録と同じ batch で消える） |
+| 決まりを1つに | どのキーを・どう確かめ・どう合わせるかは、G-1 のものを画面と API で共有する。そのため、純粋な部分を分けた：`apps/joho1/src/lib/backup-spec.ts`・`apps/bio/src/lib/backup-spec.ts`（新）、`apps/bio/src/lib/history-data.ts`・`word-progress-data.ts`（新。history.ts・word-progress.ts は今までどおり全部を出す）、`packages/single-core/src/backup-browser.ts`（新。createBackupController を backup.ts から移した。API の Worker には window がないため） |
+| 画面 | `packages/ui/src/AccountSyncPanel.tsx`（新）。情報Ⅰの /record・生物の /history の「記録の引っ越し・バックアップ」の下（id="account"）。ログインしていないとき：小さな案内と「ログイン・新規登録へ」（入口の /login?next=<このページ#account>）。ログインしているとき：「アカウントに保存」「アカウントから読み込む」（中身の数を見せ、合わせる〈既定〉／置きかえる）と最後に保存した日時。自動では同期しない |
+| つなぎ | 情報Ⅰ・生物に `src/app/api/[...path]/route.ts`（ほかの試験のサイトと同じ取り次ぎ）と、wrangler.jsonc の Service Binding `API`（本番 study-shiken-api・dev study-shiken-api-dev）を足した。Cookie は本番で .study-shiken.com を共有するので、入口でログインすればそのまま使える。同じサイトへの通信なので CORS は要らない |
+| 入口のログイン | 戻り先（?next=）に、情報Ⅰ・生物のサイトの URL だけを足した（`apps/portal/src/lib/safe-next.ts` の CROSS_SITE_ORIGINS。オリジンがぴったり同じものだけ。手元の開発では localhost:3003・3004 も） |
+| 規約 | プライバシーポリシーの1章・5章・7章に書き足した（入口の /legal/privacy）。利用規約は変えていない（第7条「退会すると、すべてのサイトの学習の記録などのデータが削除」に入っているため） |
+
+- dev（workers.dev）では、サイトどうしで Cookie を共有できないので、入口でログインしても情報Ⅰ・生物ではゲストのまま（本番と手元で確かめる）。
 
 ---
 

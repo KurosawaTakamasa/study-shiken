@@ -86,7 +86,8 @@ jobs:
           #   全部のアプリ … いちばん上の package.json・package-lock.json・.node-version（パッケージや Node の版が変わる）、
           #                   .github/（このワークフロー自身）、packages/（共通の部品。どのアプリも使う）、
           #                   apps/api/src/content/（問題のまとめのファイル。API と画面の両方が読む）
-          #   API          … apps/api/、apps/fe/（API は基本情報の shared/ と content/ を読みこんでいるため）
+          #   API          … apps/api/、apps/fe/（API は基本情報の shared/ と content/ を読みこんでいるため）、
+          #                   apps/joho1/src/lib/・apps/bio/src/lib/（API は共通テストの記録の扱い方 backup-spec.ts とその読み先を読みこんでいるため。G-6）
           #   各画面       … apps/<アプリ>/
           #   それ以外（docs/ など）だけの変更なら、何も流さない
           ALL_APPS='["portal","fe","aif","joho1","bio","clf","saa","aib","sc"]'
@@ -126,6 +127,9 @@ jobs:
               apps/fe/*) API=true; add fe ;;
               apps/portal/*) add portal ;;
               apps/aif/*) add aif ;;
+              # 共通テストの記録の扱い方（backup-spec.ts など）は API も読むので、API も流す（G-6）。上から順に見るので、apps/joho1/* より先に書く
+              apps/joho1/src/lib/*) API=true; add joho1 ;;
+              apps/bio/src/lib/*) API=true; add bio ;;
               apps/joho1/*) add joho1 ;;
               apps/bio/*) add bio ;;
               apps/clf/*) add clf ;;

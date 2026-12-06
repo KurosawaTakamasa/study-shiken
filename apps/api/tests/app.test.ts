@@ -16,7 +16,7 @@ afterAll(async () => {
 });
 
 describe("表（migrations）", () => {
-  it("16の記録の表（0001）と、5つのログインの表（0002）がすべてできる", async () => {
+  it("16の記録の表（0001）と、5つのログインの表（0002）と、共通テストの記録の表（0003。G-6）がすべてできる", async () => {
     const { results } = await api.db
       .prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' ORDER BY name")
       .all<{ name: string }>();
@@ -31,6 +31,7 @@ describe("表（migrations）", () => {
         "CertAttempt",
         "CertSession",
         "ExamSession",
+        "KyotsuRecord",
         "Rating",
         "Report",
         "ShareCard",

@@ -40,6 +40,7 @@
     "./HomeWelcome": "./src/HomeWelcome.tsx",
     "./InProgress": "./src/InProgress.tsx",
     "./BackupPanel": "./src/BackupPanel.tsx",
+    "./AccountSyncPanel": "./src/AccountSyncPanel.tsx",
     "./use-section-spy": "./src/use-section-spy.ts",
     "./NextSteps": "./src/NextSteps.tsx",
     "./PromoSlot": "./src/PromoSlot.tsx",

@@ -179,6 +179,10 @@ describe("退会", () => {
       api.db.prepare(
         "INSERT INTO AifAnswerHistory (id, userId, questionId, mode, correct, answeredAt, createdAt, updatedAt) VALUES ('h2', 'other', 'q', 'single', 1, 't', 't', 't')",
       ),
+      // 共通テストの記録をアカウントに保存したもの（G-6）。本人の分は消え、ほかの人の分は残る
+      api.db.prepare(`INSERT INTO KyotsuRecord (userId, site, "key", payload, updatedAt) VALUES (?, 'joho1', 'joho1.guest-records.v1', '[]', 't')`).bind(id),
+      api.db.prepare(`INSERT INTO KyotsuRecord (userId, site, "key", payload, updatedAt) VALUES (?, 'bio', 'study-shiken-bio-words-v1', '{}', 't')`).bind(id),
+      api.db.prepare(`INSERT INTO KyotsuRecord (userId, site, "key", payload, updatedAt) VALUES ('other', 'joho1', 'joho1.guest-records.v1', '[]', 't')`),
     ]);
 
     const r = await api.call<{ deleted: boolean; deletedCounts: Record<string, number>; anonymizedReports: number }>(
@@ -188,6 +192,7 @@ describe("退会", () => {
     );
     expect(r.status).toBe(200);
     expect(r.json.deletedCounts.AifAnswerHistory).toBe(1);
+    expect(r.json.deletedCounts.KyotsuRecord).toBe(2);
     expect(r.json.anonymizedReports).toBe(1);
 
     const count = async (sql: string) => (await api.db.prepare(sql).bind(id).first<{ n: number }>())?.n;
@@ -197,6 +202,8 @@ describe("退会", () => {
     expect(await count("SELECT count(*) AS n FROM UserSettings WHERE userId = ?")).toBe(0);
     expect((await api.db.prepare("SELECT userId FROM Report WHERE id = 'r1'").first())?.userId).toBe("deleted");
     expect(await api.db.prepare("SELECT id FROM AifAnswerHistory WHERE id = 'h2'").first()).not.toBeNull();
+    expect(await count("SELECT count(*) AS n FROM KyotsuRecord WHERE userId = ?")).toBe(0);
+    expect(await api.db.prepare("SELECT userId FROM KyotsuRecord WHERE userId = 'other'").first()).not.toBeNull();
     // もうその印では呼べず、そのパスワードでも入れない
     expect((await api.call("getMySettings", {}, { cookie: login.cookie })).status).toBe(401);
     expect((await api.auth("/sign-in/email", { email: "jiro@example.com", password: "Another1$" })).status).toBe(401);

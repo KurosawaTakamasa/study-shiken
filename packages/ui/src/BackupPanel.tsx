@@ -8,7 +8,7 @@
 
   ■ この部品は「画面」だけ
     どのキーを扱うか・ファイルをどう確かめるか・どう合わせるかは、この部品は知りません。
-    それは各アプリが controller（packages/single-core/src/backup.ts の createBackupController で作ったもの）として渡します。
+    それは各アプリが controller（packages/single-core/src/backup-browser.ts の createBackupController で作ったもの）として渡します。
     こうしておくと、同じ画面の部品を、どのサイトでも使えます。
 
   ■ 流れ
@@ -45,7 +45,7 @@ export type BackupInspectResult =
   | { ok: true; exportedAt: string | null; values: ReadonlyMap<string, unknown>; counts: BackupCount[] }
   | { ok: false; error: string };
 
-/** この部品が使う操作（packages/single-core/src/backup.ts の BackupController と同じ形） */
+/** この部品が使う操作（packages/single-core/src/backup-browser.ts の BackupController と同じ形） */
 export type BackupPanelController = {
   exportFile: () => { fileName: string; text: string } | null;
   inspect: (text: string) => BackupInspectResult;

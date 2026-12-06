@@ -19,12 +19,15 @@ const MAX_BODY_LENGTH = 100_000;
  * 本文の JSON を読む。本文が空なら {}（引数のない操作のため）。
  *
  * @param c Hono のリクエストの情報
+ * @param maxLength 本文の大きさの上限（文字数）。省略なら 10 万文字。
+ *   共通テストの記録をアカウントに保存する操作（routes/kyotsu.ts。G-6）だけは、記録をまとめて送るので大きくする
  * @returns 引数のまとまり。中の値の形は、操作ごとに確かめる（ここでは「まとまりであること」だけを確かめる）
  * @throws ApiError(400) JSON として読めない・まとまりでない・大きすぎる
  */
-export async function readBody(c: Context<AppEnv>): Promise<Record<string, unknown>> {
+export async function readBody(c: Context<AppEnv>, maxLength: number = MAX_BODY_LENGTH): Promise<Record<string, unknown>> {
   const text = await c.req.text();
-  if (text.length > MAX_BODY_LENGTH) throw new ApiError(400, "送られてきたデータが大きすぎます");
+  // 上限を大きくした操作では「大きすぎる」ことがふつうに起こりうるので、413（大きすぎる）で返して画面が見分けられるようにする
+  if (text.length > maxLength) throw new ApiError(maxLength === MAX_BODY_LENGTH ? 400 : 413, "送られてきたデータが大きすぎます");
   if (text.trim() === "") return {};
   let value: unknown;
   try {

@@ -29,6 +29,9 @@
     ここにあるのは、ブラウザに触れない「純粋な関数」だけです（単体テスト backup.test.ts）。
     ただし applyBackup だけは、localStorage の代わりになるもの（BackupStorage）を受け取って書き込みます
     （テストでは、ただの Map を渡せるようにするため）。
+    ブラウザの localStorage につなぐ道具一式（createBackupController）は backup-browser.ts に分けてあります。
+    このファイルは、API の Worker（apps/api。ブラウザの window がない場所）も、アカウントに保存した記録（G-6）を
+    確かめるために読むので、window に触れるものを置かないためです。
 */
 
 import { MAX_ATTEMPTS, parseAttempts, type SingleAttempt } from "./record";
@@ -336,62 +339,27 @@ export function singleAttemptsKey(key: string): BackupKeySpec<SingleAttempt[]> {
 }
 
 /* ----------------------------------------------------------------
-   ブラウザで使う道具一式（画面の部品 packages/ui/src/BackupPanel.tsx に渡す）
+   アカウントに保存した記録（G-6）を、ファイルと同じ道で確かめる
    ---------------------------------------------------------------- */
 
-/** createBackupController が返すもの（BackupPanel が使う3つの操作） */
-export type BackupController = {
-  /** 書き出すファイルの名前と中身を作る（localStorage が使えないときは null） */
-  exportFile: () => { fileName: string; text: string } | null;
-  /** 読み込んだファイルの文字を確かめる（まだ書き込まない） */
-  inspect: (text: string) => ParsedBackup;
-  /** 確かめた中身を入れる。入れたあとの数を返す（書き込めないときは null） */
-  apply: (values: ReadonlyMap<string, unknown>, mode: ImportMode) => BackupCount[] | null;
-};
-
 /**
- * ブラウザの localStorage を使う、書き出し・読み込みの道具一式を作る。
- * window は、関数を呼んだときにだけ触ります（サーバーで読み込まれても、エラーにならないように）。
+ * アカウント（サーバー）から読んだ記録（キー → 中身。ファイルの data と同じ形）を、ファイルを読み込んだときと同じ道で確かめる。
  *
- * ■ 入れたあとに画面を新しくする
- *   記録を読む部品は、それぞれ「記録が変わった」という出来事（Event）を待っています
- *   （例：情報Ⅰの use-guest-records.ts は "joho1-records-changed"、1問ずつの store.ts は "<キー>:changed"）。
- *   入れたあとに、その出来事を起こして、開いている画面の数や一覧を読み直してもらいます。
+ * ■ なぜファイルの形に直してから確かめるのか
+ *   サーバーの記録も、保存したときにサーバーで確かめてはいますが、画面の側でも「信じない」で確かめます
+ *   （サーバーの古い版が保存した形かもしれない・通信の途中で壊れたかもしれないため）。
+ *   ファイルの形に直して parseBackup に通せば、知らないキーを捨てる・キーごとに parse で確かめる・数を数える、を
+ *   書き足さずに同じ決まりで行えます。そのあとの「合わせる／置きかえる」も、ファイルのときと同じ mergeBackup を使えます。
  *
  * @param spec サイトの扱い方
- * @param changedEvents 入れたあとに起こす出来事の名前（サイトの部品が待っているもの）
- * @returns 道具一式
+ * @param records キー → 記録の中身（API の getKyotsuRecords が返すもの）
+ * @param savedAt 最後に保存した日時（ISO 8601。なければ null）
+ * @returns parseBackup と同じ結果。保存した記録がないときは { ok: false, error: "empty" }
  */
-export function createBackupController(spec: BackupSpec, changedEvents: readonly string[]): BackupController {
-  /** localStorage を読む（使えないブラウザでは null。プライベートブラウズなど） */
-  const read = (key: string): string | null => {
-    try {
-      return window.localStorage.getItem(key);
-    } catch {
-      return null;
-    }
-  };
-  return {
-    exportFile() {
-      try {
-        // localStorage が使えるかを、先に1回確かめる（使えないのに空のファイルを渡すと、記録が入っていると思わせてしまう）
-        void window.localStorage.length;
-      } catch {
-        return null;
-      }
-      const now = new Date();
-      // null, 2 ＝ 2字ずつ字下げして書く（人がファイルを開いても読めるように）
-      return { fileName: backupFileName(spec.site, now), text: JSON.stringify(buildBackup(spec, read, now), null, 2) };
-    },
-    inspect: (text) => parseBackup(spec, text),
-    apply(values, mode) {
-      try {
-        const counts = applyBackup(spec, window.localStorage, mergeBackup(spec, read, values, mode));
-        for (const name of changedEvents) window.dispatchEvent(new Event(name));
-        return counts;
-      } catch {
-        return null; // 書き込めない（容量がいっぱい・プライベートブラウズなど）
-      }
-    },
-  };
+export function parseAccountRecords(spec: BackupSpec, records: Readonly<Record<string, unknown>>, savedAt: string | null): ParsedBackup {
+  const data: Record<string, unknown> = {};
+  // 知っているキーだけを写す（知らないキーは、ここで読まないので捨てられる）
+  for (const k of spec.keys) if (Object.hasOwn(records, k.key)) data[k.key] = records[k.key];
+  const file: BackupFile = { format: BACKUP_FORMAT, version: BACKUP_VERSION, site: spec.site, exportedAt: savedAt ?? "", data };
+  return parseBackup(spec, JSON.stringify(file));
 }

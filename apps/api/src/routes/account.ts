@@ -11,7 +11,7 @@
     消す相手は、ログインの印から取り出した ID だけで決めます（画面から userId は受け取らない）。
 
   ■ 消すもの・残すもの（今と同じ）
-    - 記録の表（基本情報・AWS AI・CLF と SAA・学習日記・評価・設定・連続日数）の本人の行は、すべて消す
+    - 記録の表（基本情報・AWS AI・CLF と SAA・学習日記・評価・設定・連続日数・アカウントに保存した共通テストの記録）の本人の行は、すべて消す
     - 誤り報告（Report）は消さずに、userId を "deleted" にして、本人と結びつかないようにする（内容は問題の修正に使う）
     - 最後に、ログインのしくみの利用者（user）を消す。session（ログインの印）と account（パスワードの記録）は、
       表の決まり（on delete cascade ＝ 元の行を消すと、それを指している行も消える）で一緒に消える。
@@ -52,6 +52,8 @@ export const USER_TABLES = [
   "CertSession",
   "CertAttempt",
   "CertAnswerHistory",
+  // 共通テスト（情報Ⅰ・生物）の記録のうち、本人が「アカウントに保存」したもの（G-6。routes/kyotsu.ts）
+  "KyotsuRecord",
 ] as const;
 
 accountRoutes.post("/deleteAccount", async (c) => {

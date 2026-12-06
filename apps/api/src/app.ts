@@ -35,6 +35,7 @@ import { feFeedbackRoutes } from "./routes/fe-feedback";
 import { feMypageRoutes } from "./routes/fe-mypage";
 import { feShareRoutes } from "./routes/fe-share";
 import { feSingleRoutes } from "./routes/fe-single";
+import { kyotsuRoutes } from "./routes/kyotsu";
 import { portalRoutes } from "./routes/portal";
 import { settingsRoutes } from "./routes/settings";
 import { studyDiaryRoutes } from "./routes/study-diary";
@@ -116,6 +117,8 @@ export function createApp(deps: AppDeps) {
   app.route("/v1", aifRoutes);
   app.route("/v1", certRoutes);
   app.route("/v1", portalRoutes);
+  // 共通テスト（情報Ⅰ・生物）の記録をアカウントに保存する・読み込む（G-6）
+  app.route("/v1", kyotsuRoutes);
 
   // 知らない操作の名前は 404
   app.notFound((c) => c.json({ error: "その操作はありません" }, 404));

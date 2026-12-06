@@ -14,6 +14,7 @@ import {
   mergeBackup,
   mergeByNewer,
   mergeNewestFirst,
+  parseAccountRecords,
   parseBackup,
   singleAttemptsKey,
   toJstIso,
@@ -168,5 +169,28 @@ describe("合わせ方の道具", () => {
     expect(capped).toHaveLength(MAX_ATTEMPTS);
     expect(capped.at(-1)).toEqual(newer);
     expect(capped[0].id).toBe("q1"); // いちばん古い q0 が消える
+  });
+});
+
+describe("アカウントに保存した記録（parseAccountRecords。G-6）", () => {
+  test("キーごとの中身を、ファイルと同じ決まりで確かめる（知らないキーは捨て、壊れた要素・形の違う中身は parse で除く）", () => {
+    const r = parseAccountRecords(
+      SPEC,
+      { "t.numbers.v1": [2, "x", 1], "t.single.v1": "形の違う中身", "ss-display": "dark" },
+      "2026-12-06T03:00:00.000Z",
+    );
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      // 知らないキー（ss-display）は捨てる。形の違うキーは、parse で空にする（ファイルを読むときと同じ）
+      expect([...r.values.keys()]).toEqual(["t.numbers.v1", "t.single.v1"]);
+      expect(r.values.get("t.numbers.v1")).toEqual([2, 1]);
+      expect(r.values.get("t.single.v1")).toEqual([]);
+      expect(r.exportedAt).toBe("2026-12-06T03:00:00.000Z");
+    }
+  });
+
+  test("保存した記録がない・空なら empty", () => {
+    expect(parseAccountRecords(SPEC, {}, null)).toEqual({ ok: false, error: "empty" });
+    expect(parseAccountRecords(SPEC, { "t.numbers.v1": [] }, null)).toEqual({ ok: false, error: "empty" });
   });
 });

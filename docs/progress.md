@@ -1244,3 +1244,26 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] 確かめ：単体テスト（packages/ui/src/promo-slot.test.ts 11件。aif の vitest から流す）・9アプリの test・型・lint・next build、E2E（sc の articles.spec.ts・clf の guest.spec.ts に1件ずつ）
 - [ ] 本番への反映（開発者）
 - [x] 決定（2026-12-06）：A8.net（お名前.com のバナー）は使わない（開発者「お名前.comはなし」）。情報Ⅰ・生物には紹介を出さない（開発者「ここにはなしで」。NO_PROMO_EXAMS）
+
+## G-6 共通テスト（情報Ⅰ・生物）の記録を、アカウントにも保存できるようにする（2026-12-06。開発者の承認「G-6は進めて」。docs/spec/17-growth.md の 4-5）
+
+- [x] D1 の表：`apps/api/migrations/0003_kyotsu_record.sql`（KyotsuRecord：userId・site〈joho1／bio の CHECK〉・"key"・payload〈json_valid〉・updatedAt。主キー userId＋site＋key）。手元の D1 だけに流した（npm run db:migrate:local）。本番・dev には流していない → main・dev へ push すると CI（deploy.yml の「D1 の表を変える」）が API を出す前に流す
+- [x] API：`POST /v1/getKyotsuRecords`・`POST /v1/saveKyotsuRecords`（`apps/api/src/routes/kyotsu.ts`・`src/lib/kyotsu.ts`）
+  - ログインしていなければ 401。userId はログインの印からだけ（本文の userId は読まない）
+  - site は joho1・bio だけ。キーは各サイトの backup-spec.ts の3つだけ（知らないキーが1つでもあれば 400 で何も保存しない）。1キー 256KB・合計 1MB（413）。本文の上限は、この操作だけ約 1.06M 文字（readBody に上限の引数を足した。ApiError に 413 を足した）
+  - 中身は画面と同じ parse で整えてから保存。保存は「合わせる」（アカウントの記録と、届いた記録を、G-1 の合わせ方で合わせる。2台の端末から交互に保存しても消えない）。batch の upsert
+- [x] 退会：USER_TABLES に KyotsuRecord を足した（tests/auth.test.ts の「退会」で、本人の分が消え、ほかの人の分が残ることを確かめる）
+- [x] 決まりを画面と API で1つに：純粋な部分を分けた
+  - `apps/joho1/src/lib/backup-spec.ts`・`apps/bio/src/lib/backup-spec.ts`（新。キーと合わせ方。import は "./"）。backup.ts は道具一式だけ（JOHO1_BACKUP・BIO_BACKUP・SINGLE_KEY は今までどおり出す）
+  - `apps/bio/src/lib/history-data.ts`・`word-progress-data.ts`（新。localStorage に触らない部分。history.ts・word-progress.ts は export * でそのまま出す）
+  - `packages/single-core/src/backup-browser.ts`（新。createBackupController を backup.ts から移し、exportRecords・inspectAccount を足した）。backup.ts に parseAccountRecords（アカウントの記録をファイルと同じ parseBackup で確かめる）を足した。exports に `./backup-browser`
+- [x] 画面：`packages/ui/src/AccountSyncPanel.tsx`（新。exports に `./AccountSyncPanel`）。情報Ⅰの /record・生物の /history の BackupPanel の下（id="account"）
+  - ゲスト：「アカウントに保存（任意）」の小さな案内と「ログイン・新規登録へ」（入口の /login?next=<このページ>#account）だけ。保存・読み込みのボタンは出ない
+  - ログイン中：「アカウントに保存」「アカウントから読み込む」（中身の数を見せ、合わせる〈既定〉／置きかえる）・最後に保存した日時。自動では同期しない
+  - 記録はブラウザで API から読む（HTML に入れない）。ログイン状態を確かめるまでは何も出さない
+- [x] つなぎ：情報Ⅰ・生物に `src/app/api/[...path]/route.ts`（共通の proxyToApi）と、wrangler.jsonc の Service Binding `API`（本番 study-shiken-api・dev study-shiken-api-dev）を足した
+- [x] CI（`.github/workflows/test.yml`）：`apps/joho1/src/lib/`・`apps/bio/src/lib/` が変わったら API もテストして出す（API がそこの backup-spec.ts を読むため）。API は手元で `cf build` できることも確かめた
+- [x] 入口のログインの戻り先：`apps/portal/src/lib/safe-next.ts` に CROSS_SITE_ORIGINS（https://joho1.study-shiken.com・https://bio.study-shiken.com。オリジンがぴったり同じものだけ。手元の開発では localhost:3003・3004 も）。LoginScreen は別のサイトなら location.replace で移る
+- [x] プライバシーポリシー（入口の /legal/privacy）：1章（取得する情報）・5章（localStorage の段落）・7章（退会で消す）に書き足した。改定日は 2026年12月6日のまま（同じ日の改定）。利用規約は変えていない
+- [x] 確かめ：API の test（24ファイル・396件。kyotsu.test.ts 14件を足した）・型・lint、single-core の test（parseAccountRecords 2件）、joho1・bio・portal の test・型・lint・next build、E2E（joho1・bio の account-sync.spec.ts：ゲストは案内だけ／ログインして保存→消す→読み込む→元に戻る。入口の user.spec.ts：情報Ⅰのサイトへ戻る・一覧にないサイトへは戻らない。joho1・bio の E2E は全部流した）
+- [ ] 本番への反映（開発者）。dev（workers.dev）ではサイトどうしで Cookie を共有できないので、入口でログインしても情報Ⅰ・生物ではゲストのまま（手元と本番で確かめる）
