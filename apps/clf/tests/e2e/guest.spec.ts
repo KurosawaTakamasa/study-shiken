@@ -13,7 +13,7 @@
     6. 知らない回の URL は 404
     7. 次のステップ（G-4。2026-12-06）：3 の結果の画面のいちばん下と、「〜とは？」の記事の最後（「関連する記事」の上）に、
        カード（packages/ui/src/NextSteps.tsx）が出る。中身は答え方（目安に届いたか）で変わるので、数は「1つ以上」だけ確かめる
-    8. 差し込む枠（G-5。2026-12-06）：「〜とは？」の記事の最後に「PR」の枠が1つ出て、中身は、この試験に合う候補（充電器・キーボード）のどれか。
+    8. 差し込む枠（G-5。2026-12-06）：「〜とは？」の記事の最後に「PR」の枠が1つ出て、中身は、この記事の話題（cloud）に合う CLF の本（2026-12-06 に足した）。話題に合う候補があれば、それだけから選ぶ決まりのため。
        支援士・基本情報向けの本（ネスペ）や道具（かしめペンチ）は出ない
 */
 import { expect, test } from "@playwright/test";
@@ -107,11 +107,11 @@ test("差し込む枠（G-5）：記事の最後に PR の枠が1つ出て、中
   const shown = slot.locator('[data-promo-shown="true"] [data-testid="promo-slot-item"]');
   await expect(shown).toHaveCount(1);
   await expect(shown).toBeVisible();
-  expect(["goods-anker-charger", "goods-logicool-keyboard"]).toContain(await shown.getAttribute("data-promo-id"));
+  expect(["book-clf-sbcr"]).toContain(await shown.getAttribute("data-promo-id"));
   await expect(shown.getByTestId("promo-pr")).toHaveText("PR");
   await expect(shown.getByTestId("promo-slot-card")).toHaveAttribute("rel", "sponsored noopener");
   // ほかの試験の本・道具は、候補にも入らない
-  await expect(slot.locator('[data-promo-id="book-nespe-r4"], [data-promo-id="goods-crimp-tool"]')).toHaveCount(0);
+  await expect(slot.locator('[data-promo-id="book-nespe-r4"], [data-promo-id="goods-crimp-tool"], [data-promo-id="goods-anker-charger"]')).toHaveCount(0);
 });
 
 test("模擬試験の第1回は、残り時間が出る", async ({ page }) => {

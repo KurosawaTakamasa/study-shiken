@@ -67,15 +67,21 @@ describe("promoCandidates", () => {
     expect(ids(promoCandidates(SAMPLE, { placement: "article-end", exam: "joho1" }))).toEqual(["prog-book", "charger"]);
   });
 
-  it("本番の設定：支援士のネットワークの記事ではネスペ・かしめペンチ、CLF の記事では充電器・キーボード", () => {
+  it("本番の設定：支援士のネットワークの記事ではネスペ・かしめペンチ、CLF の記事では CLF の本、話題が合わなければ試験に合う候補全部", () => {
     expect(ids(promoCandidates(PROMOS, { placement: "article-end", exam: "sc", tags: ["network", "security"] }))).toEqual([
       "book-nespe-r4",
       "goods-crimp-tool",
     ]);
-    expect(ids(promoCandidates(PROMOS, { placement: "article-end", exam: "clf", tags: ["cloud"] }))).toEqual([
-      "goods-anker-charger",
-      "goods-logicool-keyboard",
-    ]);
+    // CLF の本（2026-12-06 に足した）は話題 cloud なので、cloud の記事ではこの本だけが候補
+    expect(ids(promoCandidates(PROMOS, { placement: "article-end", exam: "clf", tags: ["cloud"] }))).toEqual(["book-clf-sbcr"]);
+    // AIF の記事（話題 ai）では、AIF の本4冊だけが候補（開くたびにこの中から1冊）
+    expect(ids(promoCandidates(PROMOS, { placement: "article-end", exam: "aif", tags: ["ai"] })).sort()).toEqual(
+      ["book-aif-dokugaku", "book-aif-ric", "book-aif-saitan", "book-aif-sbcr"],
+    );
+    // 話題が合う候補がない記事では、その試験に合う候補全部（CLF の本と、全試験向けの道具）
+    expect(ids(promoCandidates(PROMOS, { placement: "article-end", exam: "clf", tags: ["security"] })).sort()).toEqual(
+      ["book-clf-sbcr", "goods-anker-charger", "goods-logicool-keyboard"],
+    );
   });
 });
 
