@@ -214,7 +214,7 @@
     "topic": "AZ の障害でサービス全体が止まる単一障害点を見つける（シングル AZ の RDS）",
     "level": "basic",
     "status": "draft",
-    "question": "ある会社の Web アプリは，Amazon Route 53，2つの AZ にまたがる Application Load Balancer，2つの AZ にまたがる Auto Scaling グループの EC2 インスタンス，シングル AZ の Amazon RDS for PostgreSQL で動いている。1つの AZ が止まったときに，サービス全体が止まる原因になりうるものとして最も適切なものはどれか。",
+    "question": "ある会社の Web アプリは，Amazon Route 53，2つの AZ にまたがる Application Load Balancer と Auto Scaling グループの EC2 インスタンス，シングル AZ の Amazon RDS for PostgreSQL で動いている。1つの AZ が止まったとき，サービス全体が止まる原因になりうるものはどれか。",
     "choices": [
       "Amazon RDS for PostgreSQL の DB インスタンス",
       "Application Load Balancer",
@@ -243,15 +243,15 @@
     "id": "saa-sns-0016",
     "exam": "saa",
     "domain": 3,
-    "topic": "計算：Lambda に必要な同時実行数（1秒あたりのリクエスト数×平均の処理時間）",
+    "topic": "ゲームのランキングをすぐに反映して速く返す（ElastiCache のソート済みセット）",
     "level": "advanced",
     "status": "draft",
-    "question": "ある会社の API は，Amazon API Gateway から AWS Lambda 関数を呼び出す。ピーク時のリクエストは1秒に平均300件で，1回の処理には平均0.4秒かかる。ピーク時に必要な Lambda の同時実行数はおよそいくつか。",
+    "question": "ある会社のオンラインゲームは，プレイヤーのスコアを Amazon RDS for MySQL に保存し，ランキング画面を開くたびにスコアの大きい順に並べ替える SQL を実行している。同時に遊ぶ人が増え，DB の負荷が高くなった。スコアの更新をすぐに順位に反映したまま，上位の取得を最も速くしたい。最も適切な方法はどれか。",
     "choices": [
-      "120",
-      "300",
-      "750",
-      "1,200"
+      "RDS for MySQL のリードレプリカを作り，ランキングの SQL をリードレプリカで実行する。",
+      "ランキングの SQL の結果を Amazon CloudFront で5分間キャッシュして返す。",
+      "スコアを Amazon S3 に書き出し，Amazon Athena でスコアの大きい順に問い合わせる。",
+      "Amazon ElastiCache（Valkey）のソート済みセットにスコアを書き，上位を取り出す。"
     ],
     "answerCount": 1
   },
@@ -259,15 +259,15 @@
     "id": "saa-sns-0017",
     "exam": "saa",
     "domain": 3,
-    "topic": "S3 の1つのプレフィックスに書き込みが集中して 503 Slow Down が出る（キーを複数のプレフィックスに分ける）",
+    "topic": "月初めだけ同時の問い合わせが集中して Redshift のクエリが待たされる（同時実行スケーリング）",
     "level": "advanced",
     "status": "draft",
-    "question": "ある会社のアプリは，ログを Amazon S3 バケットのプレフィックス logs/ の下に，1秒に約1万件の PUT で書き込む。最近，503 Slow Down の応答が多く返るようになった。書き込む量は変えずに，この応答を減らす方法として最も適切なものはどれか。",
+    "question": "ある会社は，Amazon Redshift のプロビジョニングされたクラスターで売上を分析している。毎月の初めの数日だけ，数百人がダッシュボードから同時に問い合わせ，クエリがキューで待たされる。ほかの日の性能は今のままでよい。最もコスト効率よく待ち時間を減らす方法はどれか。",
     "choices": [
-      "S3 Transfer Acceleration を有効にし，エッジロケーションを経由して書き込む。",
-      "キーの先頭にハッシュから作った文字を付け，書き込みを複数のプレフィックスに分ける。",
-      "1件ずつの PUT をやめ，すべてのオブジェクトをマルチパートアップロードで書き込む。",
-      "バケットのバージョニングを有効にし，同じキーへの上書きを別のバージョンとして残す。"
+      "WLM のキューで同時実行スケーリング（Concurrency Scaling）を有効にする。",
+      "クラスターのノードを増やし，月の初めが過ぎても増やした数のまま使い続ける。",
+      "よく使う表を S3 に移し，Amazon Redshift Spectrum で問い合わせるように変える。",
+      "同じデータを持つ2つめのクラスターを常に動かし，利用者を半分ずつ振り分ける。"
     ],
     "answerCount": 1
   },

@@ -2,15 +2,15 @@
   "id": "saa-sns-0016",
   "exam": "saa",
   "domain": 3,
-  "topic": "計算：Lambda に必要な同時実行数（1秒あたりのリクエスト数×平均の処理時間）",
+  "topic": "ゲームのランキングをすぐに反映して速く返す（ElastiCache のソート済みセット）",
   "level": "advanced",
   "status": "draft",
-  "question": "ある会社の API は，Amazon API Gateway から AWS Lambda 関数を呼び出す。ピーク時のリクエストは1秒に平均300件で，1回の処理には平均0.4秒かかる。ピーク時に必要な Lambda の同時実行数はおよそいくつか。",
+  "question": "ある会社のオンラインゲームは，プレイヤーのスコアを Amazon RDS for MySQL に保存し，ランキング画面を開くたびにスコアの大きい順に並べ替える SQL を実行している。同時に遊ぶ人が増え，DB の負荷が高くなった。スコアの更新をすぐに順位に反映したまま，上位の取得を最も速くしたい。最も適切な方法はどれか。",
   "choices": [
-    "120",
-    "300",
-    "750",
-    "1,200"
+    "RDS for MySQL のリードレプリカを作り，ランキングの SQL をリードレプリカで実行する。",
+    "ランキングの SQL の結果を Amazon CloudFront で5分間キャッシュして返す。",
+    "スコアを Amazon S3 に書き出し，Amazon Athena でスコアの大きい順に問い合わせる。",
+    "Amazon ElastiCache（Valkey）のソート済みセットにスコアを書き，上位を取り出す。"
   ],
   "answerCount": 1
 }

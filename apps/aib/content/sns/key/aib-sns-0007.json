@@ -3,11 +3,11 @@
   "answer": [
     "A"
   ],
-  "explanation": "毎日変わる情報に答えさせるには，質問のたびに最新のデータから関係する部分を探し，プロンプトに足してモデルに渡す RAG（検索拡張生成）が向いています。モデルを学習し直さないので専門の人員も要りません。Amazon Bedrock では Knowledge Bases がこのしくみを提供します。",
+  "explanation": "ファインチューニングは，学習データでモデルの中身（パラメーター）を調整するしくみで，学習した後に変わった情報は知りません。月に1回の学習では，毎日変わる在庫や届く日に追いつけず，古い情報で答えてしまいます。よく変わる情報は，質問のたびに最新の表から関係する部分を探して渡す RAG（Amazon Bedrock では Knowledge Bases）が向いています。",
   "expl": [
     {
       "t": "p",
-      "text": "毎日変わる情報に答えさせるには，質問のたびに最新のデータから関係する部分を探し，プロンプトに足してモデルに渡す RAG（検索拡張生成）が向いています。モデルを学習し直さないので専門の人員も要りません。Amazon Bedrock では Knowledge Bases がこのしくみを提供します。"
+      "text": "ファインチューニングは，学習データでモデルの中身（パラメーター）を調整するしくみで，学習した後に変わった情報は知りません。月に1回の学習では，毎日変わる在庫や届く日に追いつけず，古い情報で答えてしまいます。よく変わる情報は，質問のたびに最新の表から関係する部分を探して渡す RAG（Amazon Bedrock では Knowledge Bases）が向いています。"
     },
     {
       "t": "table",
@@ -20,54 +20,55 @@
         [
           "A",
           "◯",
-          "質問のたびに最新の表から探して渡す RAG なので，その日の情報で答えられ，学習し直しも要らない。"
+          "学習した時点の内容しか知らないので，毎日変わる在庫や届く日には追いつけない。"
         ],
         [
           "B",
           "×",
-          "月1回の学習では毎日の変化に追いつかず，学習し直す人員もいない。"
+          "口調や形式を身につけさせるのは，ファインチューニングが得意なこと（逆の説明）。"
         ],
         [
           "C",
           "×",
-          "モデルは最新の在庫を知らないので，指示を書き加えても正しく答えられない（別の観点の対策）。"
+          "Amazon Bedrock の教師ありのファインチューニングは，正解の付いた例を学習に使う（逆の説明）。"
         ],
         [
           "D",
           "×",
-          "大きなモデルでも，学習した後に変わった在庫は知らない（技術から入る）。"
+          "Amazon Bedrock では，ファインチューニングしたモデルで推論を行える（誤った説明）。"
         ]
       ]
     },
     {
       "t": "point",
-      "text": "よく変わる情報・最新の情報 → RAG。書き方や言い回しを身につけさせる → ファインチューニング。"
+      "text": "よく変わる情報・最新の情報 → RAG で質問のたびに渡す。書き方や言い回しを身につけさせる → ファインチューニング。"
     }
   ],
   "choiceNotes": [
     [
       "A",
-      "質問のたびに最新の表から探して渡す RAG なので，その日の情報で答えられ，学習し直しも要らない。"
+      "学習した時点の内容しか知らないので，毎日変わる在庫や届く日には追いつけない。"
     ],
     [
       "B",
-      "月1回の学習では毎日の変化に追いつかず，学習し直す人員もいない。"
+      "口調や形式を身につけさせるのは，ファインチューニングが得意なこと（逆の説明）。"
     ],
     [
       "C",
-      "モデルは最新の在庫を知らないので，指示を書き加えても正しく答えられない（別の観点の対策）。"
+      "Amazon Bedrock の教師ありのファインチューニングは，正解の付いた例を学習に使う（逆の説明）。"
     ],
     [
       "D",
-      "大きなモデルでも，学習した後に変わった在庫は知らない（技術から入る）。"
+      "Amazon Bedrock では，ファインチューニングしたモデルで推論を行える（誤った説明）。"
     ]
   ],
   "factCheck": {
     "checkedOn": "2026-12-06",
     "sources": [
       "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain1.html",
-      "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
-      "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html"
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html"
     ]
   }
 }
