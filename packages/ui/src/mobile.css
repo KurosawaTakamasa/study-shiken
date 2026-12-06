@@ -84,6 +84,15 @@ html.is-dark:not(:has([data-focus-screen])) .bg-\[\#f3f6fb\] {
 html.is-dark:not(:has([data-focus-screen])) .bg-orange-50 {
   background-color: rgb(240 168 104 / 0.1);
 }
+/*
+  解説の枠（bg-[#f6f8fb]。cert-ui・AWS AI の ExplanationView、支援士の用語のページ）と、プログラムの枠（bg-slate-50。CodeBlockView）。
+  白に近い固定の色なので、入れかえないと、暗い表示で文字（明るい色に変わる）が白い面の上に乗って読めなくなる
+  （2026-12-07。支援士の用語のページの「くわしい解説」で見つかった）。紙より少し明るい面の色（--color-tint）にする。
+*/
+html.is-dark:not(:has([data-focus-screen])) .bg-\[\#f6f8fb\],
+html.is-dark:not(:has([data-focus-screen])) .bg-slate-50 {
+  background-color: var(--color-tint);
+}
 /* 正解・不正解・選んだ色の面の上には白い文字が乗るので、面は暗めの元の色のまま */
 html.is-dark:not(:has([data-focus-screen])) .bg-ok {
   background-color: #177a42;
