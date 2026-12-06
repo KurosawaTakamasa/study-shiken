@@ -72,7 +72,7 @@ const NAV = [{ href: "/about", label: "運営者について" }];
 
 /**
  * 下のタブバーの中身（docs/design/brand.md の 10章の表）。
- *   試験 … トップの「目的から選ぶ」（#home-goal。分野ごとの試験の一覧への入口）
+ *   試験 … トップの「目的から選ぶ」（#home-goal。分野の説明と、上に貼りつく分野の札の列の上の見出し。2026-12-06 G-3 でも行き先は同じ）
  *   お知らせ … トップのいちばん下のお知らせ（#home-news）。入口のサイトには記事の一覧のページがないので、
  *             記事のかわりに、新しい試験や機能の公開を知らせるお知らせを近道にする
  *   match: [] ＝ ページの中の場所へのリンクなので、「選ばれている」形にはしない（いつもホームが選ばれた形になる）
@@ -92,7 +92,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // suppressHydrationWarning ＝ <html> のクラス（表示の設定）は、読み込みの最初にスクリプトが付けるので、
     // サーバーで作った HTML と違っても React に警告させない（Next.js の説明 preventing-flash-before-hydration の「Themes」）
-    <html lang="ja" className="h-full" suppressHydrationWarning>
+    // data-scroll-behavior="smooth" ＝ トップのページの中の移動はなめらかにする（globals.css）が、ページを移るときは
+    // Next.js にいったん止めてもらい、すぐに移るようにする印（Next.js 16 の説明 upgrading/version-16 の Scroll Behavior Override。2026-12-06 G-3）
+    <html lang="ja" className="h-full" suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
         {/* 表示の設定（スマートフォン｜PC・色）を、画面が描かれる前に <html> のクラスにする（packages/ui/src/display-prefs.ts） */}
         <DisplayPrefsScript />

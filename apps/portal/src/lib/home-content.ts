@@ -27,12 +27,24 @@
     どの試験の記事かは examId（src/lib/exams.ts の EXAMS の id）で書き、リンク先の URL と試験の名前は EXAMS から作ります
     （2026-11-29。試験が増えても、トップで「その試験の分野」の中に自動で並ぶように）。
 
+  ■ まず読む3本（featured。2026-12-06 G-3。docs/spec/17-growth.md 3章）
+    トップでは、試験ごとに featured: true の記事（3本まで）を、絵柄つきのサムネイルで開いた形で出し、
+    残りは「◯◯の記事をすべて見る（n本）」のリンクと、たたんだ「ほかの記事」に入れます（どの記事のリンクも HTML には残す）。
+    選び方：
+      1本め … 入門の記事（「〜とは？」「概要」）。初めての人が最初に知りたい「どんな試験か」に答えるため
+      2・3本め … 検索でよく探されそうな話題（合格点・勉強法・新制度・Bedrock など、試験の名前と一緒に検索されやすい言葉の記事）
+    記事が3本より少ない試験（AI Business Strategist）は、ある分だけ出します。featured を付けすぎないよう、単体テスト（home-content.test.ts）で3本までを確かめます。
+
   ■ 比べる表
-    「どちらから受けるか」迷いやすい試験の組は、COMPARES に表を1つ足すと、トップの「試験を比べる」に出ます
-    （分野をまたぐ組もあるので、分野の中ではなく、分野の外にまとめて置きます）。
+    「どちらから受けるか」迷いやすい試験の組は、COMPARES に表を1つ足すと、トップのその分野（category）の中に出ます。
+    2026-12-06（G-3）までは、分野の外の「試験を比べる」にまとめていましたが、ページが縦に長くなり、
+    自分に関係のある表を探しにくかったため、関係する分野の中へ移しました。
+    2つの分野にまたがる表（基本情報と AWS AI）は、ページの上にある方の分野（情報処理技術者試験）の中に出します。
     2026-11-29 の SEO の点検で、公開した情報Ⅰのアプリ（SITE_PUBLIC が true）と、
     高校生物のアプリ（apps/bio/src/lib/brand.ts の INDEXABLE が true）の記事も足しました。
 */
+
+import type { CategoryId } from "@study-shiken/roadmap/nodes";
 
 /** このサイトの特長（見出しと説明） */
 export const FEATURES: readonly { title: string; text: string }[] = [
@@ -64,6 +76,8 @@ export type CompareTable = {
   rows: readonly (readonly string[])[];
   /** 表の下の注記（出典など） */
   note: string;
+  /** どの分野の中に出すか（2つの分野にまたがる表は、ページの上にある方の分野） */
+  category: CategoryId;
 };
 
 /**
@@ -88,6 +102,7 @@ export const COMPARE_ROWS: readonly [string, string, string][] = [
  */
 export const AWS_COMPARE: CompareTable = {
   title: "AWS 認定の4つの比べ方",
+  category: "cloud-ai",
   head: ["", "クラウドプラクティショナー", "AI プラクティショナー", "ソリューションアーキテクト アソシエイト", "AI Business Strategist"],
   rows: [
     ["試験コード・レベル", "CLF-C02（基礎レベル）", "AIF-C01（基礎レベル）", "SAA-C03（アソシエイト）", "AIB-C01（Business）"],
@@ -100,25 +115,37 @@ export const AWS_COMPARE: CompareTable = {
   note: "試験の数字は AWS の公式の試験ガイドと認定のページで確かめた内容です。65問の3つは、65問のうち15問が採点されない問題です。AI Business Strategist は2026年12月3日の時点でベータ試験中で、問題数・時間はベータ試験の値です。試験の決まりは変わることがあるので、受ける前に公式のページもご確認ください。",
 };
 
-/** 比べる表（トップの「試験を比べる」に、この順に出す） */
+/** 比べる表（トップの、それぞれの分野の中に、この順に出す） */
 export const COMPARES: readonly CompareTable[] = [
   AWS_COMPARE,
   {
     title: COMPARE_TITLE,
+    // 基本情報（情報処理技術者試験）と AWS AI（AWS 認定）にまたがるので、ページの上にある方の分野の中に出す
+    category: "ipa",
     head: COMPARE_HEAD,
     rows: COMPARE_ROWS,
     note: "基本情報は IPA、AWS AI は AWS の公式の資料で確かめた内容です。試験の決まりは変わることがあるので、受ける前に公式のページもご確認ください。",
   },
 ];
 
-/** 解説記事へのリンク（試験ごと。読む順に。題名は各アプリの articles.ts と同じ。examId は EXAMS の id） */
-export const ARTICLE_LINKS: readonly { examId: string; items: readonly { slug: string; title: string }[] }[] = [
+/** 解説記事1本（題名は各アプリの articles.ts と同じ） */
+export type ArticleLink = {
+  /** 記事の URL の最後の部分（https://<試験>.study-shiken.com/articles/<slug>） */
+  slug: string;
+  /** 記事の題名 */
+  title: string;
+  /** トップで「まず読む」として開いた形で出すか（試験ごとに3本まで。選び方は、このファイルの先頭の説明） */
+  featured?: true;
+};
+
+/** 解説記事へのリンク（試験ごと。読む順に。examId は EXAMS の id） */
+export const ARTICLE_LINKS: readonly { examId: string; items: readonly ArticleLink[] }[] = [
   {
     examId: "fe",
     items: [
-      { slug: "kamoku-b-overview", title: "基本情報 科目Bとは？ 試験の形式・出題範囲・合格の条件" },
-      { slug: "kamoku-b-passing-score", title: "基本情報 科目Bの合格点は何問正解？ 600点の意味とIRTのしくみ" },
-      { slug: "kamoku-b-study-method", title: "基本情報 科目B対策の勉強法｜読めない・追えない・間に合わない別" },
+      { slug: "kamoku-b-overview", title: "基本情報 科目Bとは？ 試験の形式・出題範囲・合格の条件", featured: true },
+      { slug: "kamoku-b-passing-score", title: "基本情報 科目Bの合格点は何問正解？ 600点の意味とIRTのしくみ", featured: true },
+      { slug: "kamoku-b-study-method", title: "基本情報 科目B対策の勉強法｜読めない・追えない・間に合わない別", featured: true },
       { slug: "kamoku-b-pseudocode", title: "基本情報 科目Bの擬似言語の読み方｜記号の早見表と間違えやすい点" },
       { slug: "kamoku-b-trace", title: "基本情報 科目Bのトレースのやり方｜トレース表の書き方を1問で解説" },
       { slug: "kamoku-b-past-questions", title: "基本情報 科目Bの過去問はどこにある？ 公開問題・サンプル問題の一覧と使い方" },
@@ -129,10 +156,10 @@ export const ARTICLE_LINKS: readonly { examId: string; items: readonly { slug: s
     // 2026-12-06：SEO の担当が6本を足した（新制度の科目B・1か月の計画・分野ごとの頻出論点4本。docs/research/sc/seo-keywords-2026-12-06.md）
     examId: "sc",
     items: [
-      { slug: "sc-overview", title: "情報処理安全確保支援士試験とは？科目・合格基準・合格率と難易度" },
-      { slug: "sc-new-system-2027", title: "情報処理安全確保支援士の新制度：2027年度から何が変わるか" },
+      { slug: "sc-overview", title: "情報処理安全確保支援士試験とは？科目・合格基準・合格率と難易度", featured: true },
+      { slug: "sc-new-system-2027", title: "情報処理安全確保支援士の新制度：2027年度から何が変わるか", featured: true },
       { slug: "sc-kamoku-b-multiple-choice", title: "支援士 新制度の科目B（選択式12問）の解き方の見通し" },
-      { slug: "sc-a2-topics", title: "支援士 科目A-2（午前Ⅱ）の頻出論点と勉強のしかた" },
+      { slug: "sc-a2-topics", title: "支援士 科目A-2（午前Ⅱ）の頻出論点と勉強のしかた", featured: true },
       { slug: "sc-a2-study-plan", title: "支援士 科目A-2（午前Ⅱ）の勉強の進め方と1か月の計画" },
       { slug: "sc-a2-crypto-auth", title: "支援士 午前Ⅱ 暗号・認証・PKI の頻出論点：SAML・OAuth・CRL と OCSP・CRYPTREC" },
       { slug: "sc-a2-network", title: "支援士 午前Ⅱ ネットワークの頻出論点：OP25B・DNSSEC・IEEE 802.1X・ファイアウォール" },
@@ -146,12 +173,13 @@ export const ARTICLE_LINKS: readonly { examId: string; items: readonly { slug: s
   {
     examId: "aif",
     items: [
-      { slug: "aif-overview", title: "AWS 認定 AI プラクティショナー（AIF-C01）とは？ 試験の形式・出題範囲・合格点" },
+      { slug: "aif-overview", title: "AWS 認定 AI プラクティショナー（AIF-C01）とは？ 試験の形式・出題範囲・合格点", featured: true },
       { slug: "aif-domains", title: "AIF-C01 の出題範囲：5つの分野で問われること" },
-      { slug: "aif-study-method", title: "AWS 認定 AI プラクティショナーの勉強の進め方：前提の知識と範囲外のこと" },
+      { slug: "aif-study-method", title: "AWS 認定 AI プラクティショナーの勉強の進め方：前提の知識と範囲外のこと", featured: true },
       {
         slug: "aif-bedrock",
         title: "Amazon Bedrock とは？ 基盤モデルの選び方・ナレッジベース・エージェント・ガードレール・料金【AIF-C01】",
+        featured: true,
       },
       { slug: "aif-rag", title: "RAG（検索拡張生成）とは？ しくみとファインチューニング・継続的な事前トレーニングとの違い" },
       {
@@ -163,10 +191,10 @@ export const ARTICLE_LINKS: readonly { examId: string; items: readonly { slug: s
   {
     examId: "clf",
     items: [
-      { slug: "clf-overview", title: "AWS 認定 クラウドプラクティショナー（CLF-C02）とは？ 試験の形式・4つの分野・合格点・受け方" },
+      { slug: "clf-overview", title: "AWS 認定 クラウドプラクティショナー（CLF-C02）とは？ 試験の形式・4つの分野・合格点・受け方", featured: true },
       { slug: "clf-domains", title: "CLF-C02 の出題範囲：4つの分野と配点で問われること" },
-      { slug: "clf-passing-score", title: "CLF-C02 の合格点 700 の意味：スケールスコアと採点のしくみ" },
-      { slug: "clf-study-method", title: "AWS 認定 クラウドプラクティショナーの勉強の進め方：対象の人・範囲外のこと・演習の使い方" },
+      { slug: "clf-passing-score", title: "CLF-C02 の合格点 700 の意味：スケールスコアと採点のしくみ", featured: true },
+      { slug: "clf-study-method", title: "AWS 認定 クラウドプラクティショナーの勉強の進め方：対象の人・範囲外のこと・演習の使い方", featured: true },
       { slug: "clf-shared-responsibility", title: "CLF の責任共有モデル：AWS とお客様の分担と、EC2・RDS・Lambda・S3 での違い" },
       { slug: "clf-pricing-support", title: "CLF の料金とサポートプラン：オンデマンド・Savings Plans・スポットと、コスト管理の道具" },
     ],
@@ -177,13 +205,14 @@ export const ARTICLE_LINKS: readonly { examId: string; items: readonly { slug: s
       {
         slug: "saa-overview",
         title: "AWS 認定 ソリューションアーキテクト アソシエイト（SAA-C03）とは？ 試験の形式・4つの分野・合格点・受け方",
+        featured: true,
       },
       {
         slug: "saa-domains",
         title: "SAA-C03 の出題範囲：4つの分野（セキュア・レジリエント・高パフォーマンス・コスト最適化）で問われること",
       },
-      { slug: "saa-passing-score", title: "SAA-C03 の合格点 720 の意味：スケールスコアと採点のしくみ" },
-      { slug: "saa-study-method", title: "AWS SAA の勉強の進め方：要件と「最優先の制約」の読み方と、練習から模擬試験への順番" },
+      { slug: "saa-passing-score", title: "SAA-C03 の合格点 720 の意味：スケールスコアと採点のしくみ", featured: true },
+      { slug: "saa-study-method", title: "AWS SAA の勉強の進め方：要件と「最優先の制約」の読み方と、練習から模擬試験への順番", featured: true },
       { slug: "saa-iam-policy", title: "SAA の IAM ポリシーの読み方：JSON の要素・評価の順序（明示的な Deny → Allow → 暗黙的な拒否）・SCP と境界" },
     ],
   },
@@ -191,14 +220,14 @@ export const ARTICLE_LINKS: readonly { examId: string; items: readonly { slug: s
     // AI Business Strategist（2026-12-03）。記事はまず1本。ほかの記事は別の担当があとで足す（足したら、ここにも足す）
     examId: "aib",
     items: [
-      { slug: "aib-overview", title: "AWS 認定 AI Business Strategist（AIB-C01）とは？ 対象の人・試験の形式・4つの分野・合格点" },
+      { slug: "aib-overview", title: "AWS 認定 AI Business Strategist（AIB-C01）とは？ 対象の人・試験の形式・4つの分野・合格点", featured: true },
     ],
   },
   {
     examId: "joho1",
     items: [
-      { slug: "joho1-overview", title: "共通テスト「情報Ⅰ」とは？ 試験の日程・時間・配点と大問の形" },
-      { slug: "joho1-program-notation", title: "共通テスト「情報Ⅰ」のプログラム表記の読み方：添字は0から？ ÷と％、繰り返しの｜と⎿" },
+      { slug: "joho1-overview", title: "共通テスト「情報Ⅰ」とは？ 試験の日程・時間・配点と大問の形", featured: true },
+      { slug: "joho1-program-notation", title: "共通テスト「情報Ⅰ」のプログラム表記の読み方：添字は0から？ ÷と％、繰り返しの｜と⎿", featured: true },
       {
         slug: "joho1-data-analysis",
         title: "情報Ⅰ データの活用（第4問型）の頻出テーマ：箱ひげ図・四分位数・散布図と相関係数・回帰直線と残差",
@@ -207,17 +236,17 @@ export const ARTICLE_LINKS: readonly { examId: string; items: readonly { slug: s
         slug: "joho1-design-network",
         title: "情報Ⅰ 情報デザインとネットワークの頻出テーマ：データ量の計算・圧縮・ユニバーサルデザイン・IPアドレスとDNS・セキュリティ",
       },
-      { slug: "joho1-study-plan", title: "共通テスト「情報Ⅰ」の勉強法：試験までの時期ごとの進め方と分野の配分" },
+      { slug: "joho1-study-plan", title: "共通テスト「情報Ⅰ」の勉強法：試験までの時期ごとの進め方と分野の配分", featured: true },
     ],
   },
   {
     examId: "bio",
     items: [
-      { slug: "kyotsu-kiso-overview", title: "共通テスト「生物基礎」とは？ 試験時間・配点・出題の形と分野" },
+      { slug: "kyotsu-kiso-overview", title: "共通テスト「生物基礎」とは？ 試験時間・配点・出題の形と分野", featured: true },
       { slug: "kiso-ch1-points", title: "生物基礎 第1章「生物の特徴」の要点：細胞・代謝とATP・酵素・光合成と呼吸" },
-      { slug: "graph-experiment-reading", title: "生物基礎のグラフ・実験の問題の読み取り方：軸・対照実験・条件の比べ方" },
+      { slug: "graph-experiment-reading", title: "生物基礎のグラフ・実験の問題の読み取り方：軸・対照実験・条件の比べ方", featured: true },
       { slug: "kiso-word-memorize", title: "生物基礎の用語の覚え方：カード・4択・間をあけたくり返し" },
-      { slug: "kiso-study-plan", title: "共通テスト 生物基礎の勉強の進め方：用語 → 章別の練習 → 模擬試験" },
+      { slug: "kiso-study-plan", title: "共通テスト 生物基礎の勉強の進め方：用語 → 章別の練習 → 模擬試験", featured: true },
     ],
   },
 ];
@@ -256,3 +285,27 @@ export const FAQ: readonly FaqItem[] = [
     a: "専門学校で情報処理技術者試験の授業を担当する教員が、個人で運営しています。くわしくは「運営者について」のページをご覧ください。",
   },
 ];
+
+/**
+ * 試験1つ分の記事の段（トップの ArticleShelf に渡す形）に分ける。
+ *
+ * @param examId 試験の id（EXAMS の id）
+ * @returns featured ＝ まず読む記事（3本まで。ARTICLE_LINKS の順）、rest ＝ 残りの記事、total ＝ 全部の本数。記事がなければ total は 0
+ */
+export function articleShelf(examId: string): { featured: ArticleLink[]; rest: ArticleLink[]; total: number } {
+  const items = ARTICLE_LINKS.find((a) => a.examId === examId)?.items ?? [];
+  // 3本までにしぼる（featured を付けすぎても、トップが長くならないように。付けすぎはテストでも見つける）
+  const featured = items.filter((a) => a.featured).slice(0, 3);
+  const rest = items.filter((a) => !featured.includes(a));
+  return { featured, rest, total: items.length };
+}
+
+/**
+ * その分野の中に出す比べる表（COMPARES の順）。
+ *
+ * @param categoryId 分野の id
+ * @returns 比べる表の配列（なければ空）
+ */
+export function comparesOf(categoryId: string): CompareTable[] {
+  return COMPARES.filter((t) => t.category === categoryId);
+}

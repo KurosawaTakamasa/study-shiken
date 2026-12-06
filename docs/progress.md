@@ -1203,3 +1203,17 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] 入口：`apps/portal/src/lib/exams.ts` を roadmap から読む形に（export の名前と型はそのまま。分野の色〈Tailwind のクラス〉は入口に残す）。package.json の依存と next.config.ts の transpilePackages に足した。置きかえの前後で EXAMS・EXAM_CATEGORIES の中身が同じことを JSON で比べて確かめた
 - [x] 確かめ：roadmap の test（21件：データの抜け・入口の並びと名前・recommendNext の決まり）と型チェック、入口の test・型・lint・next build・E2E（35件）
 - [ ] 画面に「次のステップ」を置く（G-4）
+
+## G-3 入口のトップの作り直し（2026-12-06。docs/spec/17-growth.md の 3章）
+
+- [x] 「目的から選ぶ」の4枚のカードを、上に貼りつく分野の札の列に（`apps/portal/src/components/home/CategoryChips.tsx`）
+  - 札は分野の短い名前（exams.ts の `short`。IT 国家試験｜AWS｜共通テスト。ビジネスは公開中の試験がまだないので出ない）。testid は前と同じ `goal-<id>`
+  - 見出し「目的から選ぶ」（#home-goal。タブバーの「試験」の行き先のまま）と、分野ごとの目的・試験の名前は、札の上に1回だけ
+  - ヘッダーは貼りつかないので、札の列は top: 0（＋iPhone の上の帯の分）。見出しは scroll-mt-20 で札に隠れない。特長まで来ると、札の列も上へ流れる
+  - なめらかな移動は globals.css（トップのときだけ・prefers-reduced-motion のときは動かさない）。ページを移るときは `<html data-scroll-behavior="smooth">` で止める（Next.js 16）
+  - 見えている分野の札に aria-current="location"。追いかけ方は `packages/ui/src/use-section-spy.ts`（新。BottomTabBar から取り出し、両方で使う。純粋な関数 pickSection に単体テスト5件）
+- [x] 記事：試験ごとに「まず読む3本」（home-content.ts の `featured`。入門の記事＋検索されやすい話題）をサムネイルのカードで開いて出し、見出しの右に「すべて見る（n本）」（読み上げでは「◯◯の記事をすべて見る（n本）」）。残りは分野ごとの「ほかの記事」にたたむ（HTML には全部の記事のリンクが1つずつある）
+- [x] 比べる表に `category` を足し、分野の中へ（基本情報と AWS AI → 情報処理技術者試験、AWS の4つ → AWS 認定）。そのため h2「試験を比べる」はなくなり、表の題名は分野の中の h3
+- [x] page.tsx を部品に分けた（530行 → 237行。CategoryChips・CategorySection・ArticleShelf・ExamCard・CompareView・Fold）
+- [x] 確かめ：入口の test（78件。home-content.test.ts を足した）・aif の test（packages/ui を含む 171件）・lint・型・next build（/ は静的のまま）・入口の E2E（39件。札・選ばれる札・なめらかな移動・まず読む3本・すべて見る・分野の中の比べる表・全記事のリンクを足した）・CLF の display.spec
+- [x] スマホ（iPhone 13）のページの高さ：6302px → 8246px（まず読む記事を開いて出したため。比べる表・ほかの記事はたたんだまま）

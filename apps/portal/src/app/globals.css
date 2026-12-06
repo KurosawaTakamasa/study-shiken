@@ -195,3 +195,20 @@ body {
 .safe-bottom {
   padding-bottom: env(safe-area-inset-bottom);
 }
+
+/*
+  ================================================================
+  トップのページの中の移動を、なめらかにする（2026-12-06 G-3。src/components/home/CategoryChips.tsx）
+  ================================================================
+  分野の札・おすすめの順番・下のタブバーの「試験」「お知らせ」を押したとき、ページがすっと動いて、どこへ移ったか分かるようにします。
+  html:has(.home-smooth-scroll) ＝ トップのページ（その印の付いた箱がある）を開いているときだけ。ほかのページは今のまま。
+  prefers-reduced-motion: no-preference ＝ 端末で「視差効果を減らす（動きを減らす）」を選んでいない人だけ。
+  選んでいる人には動きを出さず、すぐに移ります（動きで気分が悪くなる人がいるため）。
+  ページを移るとき（別のページからトップへ戻ったときなど）は、なめらかにせず、すぐにいちばん上へ移ります
+  （src/app/layout.tsx の <html data-scroll-behavior="smooth"> ＝ Next.js 16 に「ページを移るときだけ、なめらかな動きを止めて」と頼む印）。
+*/
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.home-smooth-scroll) {
+    scroll-behavior: smooth;
+  }
+}

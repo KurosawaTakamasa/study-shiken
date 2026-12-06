@@ -39,7 +39,8 @@
     "./ExamArt": "./src/ExamArt.tsx",
     "./HomeWelcome": "./src/HomeWelcome.tsx",
     "./InProgress": "./src/InProgress.tsx",
-    "./BackupPanel": "./src/BackupPanel.tsx"
+    "./BackupPanel": "./src/BackupPanel.tsx",
+    "./use-section-spy": "./src/use-section-spy.ts"
   },
   "peerDependencies": {
     "next": "*",

@@ -5,6 +5,8 @@
     3. 運営者のページに肩書きが出て、名前は出ない
     4. スマホ幅（375px）で横にはみ出さない
 */
+import { EXAMS } from "../../src/lib/exams";
+import { ARTICLE_LINKS } from "../../src/lib/home-content";
 // test・expect は、テストごとに別の送り元の IP を名乗る準備をしたもの（./fixtures.ts。手元の API の回数の制限のため）
 import { expect, test } from "./fixtures";
 
@@ -85,23 +87,84 @@ test("利用規約とプライバシーポリシーは入口のサイトにあ�
   await expect(page.locator("footer").getByRole("link", { name: "利用規約" })).toHaveAttribute("href", "/legal/terms");
 });
 
-test("目的から選ぶ：押すと、その分野の見出しへ移る", async ({ page }) => {
+test("目的から選ぶ：分野の札を押すと、その分野の見出しへ移り、その札が選ばれた形になる（2026-12-06 G-3 で4枚のカードから札の列に）", async ({ page }) => {
   await page.goto("/");
+  // 札の testid は、前の4枚のカードと同じ goal-<id> のまま（押す先も同じ #cat-<id>）
   await page.getByTestId("goal-kyotsu").click();
   await expect(page).toHaveURL(/#cat-kyotsu$/);
   await expect(page.getByRole("heading", { level: 2, name: "大学入学共通テスト" })).toBeInViewport();
+  await expect(page.getByTestId("goal-kyotsu")).toHaveAttribute("aria-current", "location");
+  await expect(page.getByTestId("goal-ipa")).not.toHaveAttribute("aria-current", /.*/);
 });
 
-test("SEO（2026-11-29）：トップに分野・試験を比べる・特長・よくある質問と、構造化データ（ItemList・FAQPage）がある", async ({ page }) => {
+test.describe("分野の札の列（2026-12-06 G-3）", () => {
+  test("札は分野の数だけあり、上に貼りついて、見出しは札に隠れない", async ({ page }) => {
+    await page.goto("/");
+    const chips = page.getByTestId("category-chips");
+    await expect(chips.getByRole("link")).toHaveText(["IT 国家試験", "AWS", "共通テスト"]);
+    // 札の上に、見出し「目的から選ぶ」と分野ごとの説明が1回だけある
+    await expect(page.getByTestId("goal-intro").getByRole("listitem")).toHaveCount(3);
+    await page.getByTestId("goal-cloud-ai").click();
+    await expect(page.getByTestId("goal-cloud-ai")).toHaveAttribute("aria-current", "location");
+    // 札の列は画面のいちばん上に貼りつき、移った先の見出しは、札の列より下に見える
+    await expect.poll(async () => (await chips.boundingBox())?.y).toBeLessThanOrEqual(1);
+    const bar = (await chips.boundingBox())!;
+    const head = (await page.getByRole("heading", { level: 2, name: "AWS 認定（クラウド・AI）" }).boundingBox())!;
+    expect(head.y).toBeGreaterThanOrEqual(bar.y + bar.height - 1);
+  });
+
+  test("トップではページの中の移動がなめらか。動きを減らす設定の人と、ほかのページではなめらかにしない", async ({ page }) => {
+    const behavior = () => page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior);
+    await page.goto("/");
+    expect(await behavior()).toBe("smooth");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    expect(await behavior()).toBe("auto");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/about");
+    expect(await behavior()).toBe("auto");
+  });
+
+  test("指で動かしても、見えている分野の札が選ばれ、特長まで来るとどれも選ばれない", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("heading", { level: 2, name: "情報処理技術者試験（国家試験）" }).evaluate((e) => e.scrollIntoView({ behavior: "instant" }));
+    await expect(page.getByTestId("goal-ipa")).toHaveAttribute("aria-current", "location");
+    await page.locator("#home-features").evaluate((e) => e.scrollIntoView({ behavior: "instant" }));
+    await expect(page.locator('[data-testid^="goal-"][aria-current]')).toHaveCount(0);
+  });
+
+  test("まず読む3本が開いて見え、すべて見るのリンクがあり、比べる表は分野の中にある", async ({ page }) => {
+    await page.goto("/");
+    const fe = page.getByTestId("shelf-fe");
+    await expect(fe.locator('[data-testid^="featured-"]')).toHaveCount(3);
+    await expect(fe.getByTestId("featured-kamoku-b-overview")).toBeVisible();
+    await expect(fe.getByTestId("featured-kamoku-b-overview")).toHaveAttribute("href", "https://fe.study-shiken.com/articles/kamoku-b-overview");
+    // 「すべて見る」は、見た目は短く、読み上げでは「◯◯の記事をすべて見る（n本）」
+    // （読み上げの名前は、隠した文字と見える文字の間に空白が入ることがあるので、\s* で許す）
+    const all = fe.getByTestId("all-articles-fe");
+    await expect(all).toHaveAccessibleName(/^基本情報技術者試験 科目Bの記事を\s*すべて見る（6本）$/);
+    await expect(all).toHaveAttribute("href", "https://fe.study-shiken.com/articles");
+    // 比べる表は、下にまとめず、関係する分野の中（たたんだ欄）
+    await expect(page.getByTestId("category-ipa").getByTestId("compares-ipa")).toContainText("基本情報と AWS AI の比べ方");
+    await expect(page.getByTestId("category-cloud-ai").getByTestId("compares-cloud-ai")).toContainText("AWS 認定の4つの比べ方");
+  });
+});
+
+test("SEO（2026-11-29）：トップに分野（比べる表は 2026-12-06 G-3 から分野の中）・特長・よくある質問と、構造化データ（ItemList・FAQPage）がある", async ({ page }) => {
   await page.goto("/");
-  for (const name of ["目的から選ぶ", "情報処理技術者試験（国家試験）", "AWS 認定（クラウド・AI）", "大学入学共通テスト", "試験を比べる", "スタディしけんの特長", "よくある質問"]) {
+  // 2026-12-06 G-3：比べる表を分野の中へ移したので、h2「試験を比べる」はなくなった（表の題名は、分野の中の h3）
+  for (const name of ["目的から選ぶ", "情報処理技術者試験（国家試験）", "AWS 認定（クラウド・AI）", "大学入学共通テスト", "スタディしけんの特長", "よくある質問"]) {
     await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
   }
-  // 解説記事のリンクは、分野の中にたたんである。たたんでいても HTML にあり、開くと見える
+  await expect(page.getByRole("heading", { name: "基本情報と AWS AI の比べ方", level: 3 })).toBeVisible();
+  // まず読む記事は開いた形で見える（2026-12-06 G-3）
   const feArticle = page.locator('a[href="https://fe.study-shiken.com/articles/kamoku-b-overview"]');
   await expect(feArticle).toHaveCount(1);
-  await page.getByTestId("articles-ipa").locator("summary").click();
   await expect(feArticle).toBeVisible();
+  // まず読む3本に入らない記事は、分野の「ほかの記事」にたたんである。たたんでいても HTML にあり、開くと見える
+  const feRest = page.locator('a[href="https://fe.study-shiken.com/articles/kamoku-b-trace"]');
+  await expect(feRest).toHaveCount(1);
+  await page.getByTestId("articles-ipa").locator("summary").click();
+  await expect(feRest).toBeVisible();
   await expect(page.locator('a[href="https://aif.study-shiken.com/articles/aif-overview"]')).toHaveCount(1);
   // 情報処理安全確保支援士の記事も、情報処理技術者試験の分野の中に並ぶ（2026-12-05）
   await expect(page.locator('a[href="https://sc.study-shiken.com/articles/sc-overview"]')).toHaveCount(1);
@@ -110,6 +173,11 @@ test("SEO（2026-11-29）：トップに分野・試験を比べる・特長・�
   await expect(page.locator('a[href="https://saa.study-shiken.com/articles/saa-overview"]')).toHaveCount(1);
   await expect(page.locator('a[href="https://aib.study-shiken.com/articles/aib-overview"]')).toHaveCount(1);
   await expect(page.locator('a[href="https://bio.study-shiken.com/articles/kiso-study-plan"]')).toHaveCount(1);
+  // SEO を落とさない（2026-12-06 G-3）：どの試験の、どの記事へのリンクも、トップの HTML にちょうど1つある
+  for (const { examId, items } of ARTICLE_LINKS) {
+    const url = EXAMS.find((e) => e.id === examId)!.url;
+    for (const a of items) await expect(page.locator(`a[href="${url}/articles/${a.slug}"]`), a.slug).toHaveCount(1);
+  }
   // 構造化データ：画面の質問の数と、FAQPage の質問の数が同じ
   const types = await page.locator('script[type="application/ld+json"]').allTextContents();
   const data = types.map((t) => JSON.parse(t));

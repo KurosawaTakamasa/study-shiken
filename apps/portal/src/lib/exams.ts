@@ -36,6 +36,8 @@ export type ExamCategory = {
   id: string;
   /** 分野の見出し（例：IT の資格試験） */
   title: string;
+  /** 上に貼りつく分野の札に出す、短い名前（例：IT 国家試験）。スマホの細い画面でも札が並ぶように、6文字くらいまで */
+  short: string;
   /** 「目的から選ぶ」の入口に出す、目的の言い方（例：IT の資格をとりたい） */
   goal: string;
   /** だれ向けか・使い方の違い（登録の要る・要らない）を1〜2文で */
@@ -61,12 +63,25 @@ const CATEGORY_ACCENTS: Record<CategoryId, ExamCategory["accent"]> = {
 };
 
 /**
- * 分野（トップに出す順）。roadmap の CATEGORIES に、色を足したもの。
+ * 分野の札（トップの、上に貼りつく札の列。2026-12-06 G-3）に出す短い名前。
+ * 見出しの名前（「情報処理技術者試験（国家試験）」など）は、札にすると長すぎて、スマホで1枚が画面の半分を占めるため、
+ * 札だけ短い名前にする。色と同じく画面の言い方なので、roadmap ではなく入口に置く（分野を足して書き忘れると型チェックで見つかる）。
+ */
+const CATEGORY_SHORT: Record<CategoryId, string> = {
+  ipa: "IT 国家試験",
+  "cloud-ai": "AWS",
+  business: "ビジネス",
+  kyotsu: "共通テスト",
+};
+
+/**
+ * 分野（トップに出す順）。roadmap の CATEGORIES に、色と札の短い名前を足したもの。
  * 試験がまだない分野は、トップに出ません（groupExamsByCategory が外す）。
  */
 export const EXAM_CATEGORIES: ExamCategory[] = CATEGORIES.map((c) => ({
   id: c.id,
   title: c.title,
+  short: CATEGORY_SHORT[c.id],
   goal: c.goal,
   lead: c.lead,
   accent: CATEGORY_ACCENTS[c.id],

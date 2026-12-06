@@ -23,9 +23,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useMemo } from "react";
 
 import { Icon, type IconName } from "./icons";
+import { useSectionSpy } from "./use-section-spy";
 
 /** タブ1つ分 */
 export type TabBarItem = {
@@ -94,37 +95,17 @@ export function BottomTabBar({ items }: { items: TabBarItem[] }) {
  */
 function ActiveTabBar({ items }: { items: TabBarItem[] }) {
   const pathname = usePathname() ?? "/";
-  const [section, setSection] = useState<string | null>(null);
-
-  useEffect(() => {
-    // このページの中の場所へのタブだけを調べる
-    const ids = items.flatMap((it) => {
-      const t = hashTarget(it.href);
-      return t && t.path === pathname ? [t.id] : [];
-    });
-    if (ids.length === 0) {
-      setSection(null);
-      return;
-    }
-    /** 今見えている場所を決める（いちばん下まで来た、いちばん後ろの見出し） */
-    const update = () => {
-      const line = window.innerHeight * 0.4;
-      let current: string | null = null;
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= line) current = id;
-      }
-      setSection(current);
-    };
-    update();
-    // passive ＝ スクロールを止めない受け取り手だとブラウザに伝え、動きをなめらかにする
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("hashchange", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("hashchange", update);
-    };
-  }, [items, pathname]);
+  // このページの中の場所へのタブだけを調べる（ほかのページの # は、このページにはないので見ない）
+  const ids = useMemo(
+    () =>
+      items.flatMap((it) => {
+        const t = hashTarget(it.href);
+        return t && t.path === pathname ? [t.id] : [];
+      }),
+    [items, pathname],
+  );
+  // 見出しが画面の上の 4割より上に来たかを見る決まりは、入口のトップの分野の札と共通（use-section-spy.ts。2026-12-06 G-3 で取り出した）
+  const section = useSectionSpy(ids);
 
   return <TabBarView items={items} pathname={pathname} section={section} />;
 }
