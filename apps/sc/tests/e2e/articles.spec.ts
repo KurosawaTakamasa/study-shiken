@@ -91,8 +91,9 @@ test("差し込む枠（G-5）：ネットワークの記事の最後に PR の�
   const shown = slot.locator('[data-promo-shown="true"] [data-testid="promo-slot-item"]');
   await expect(shown).toHaveCount(1);
   await expect(shown).toBeVisible();
-  // 支援士の教科書（話題 security。2026-12-06 に足した）も、この記事の話題に合うので候補に入る
-  expect(["book-nespe-r4", "book-sc-kyokasho-2027", "goods-crimp-tool"]).toContain(await shown.getAttribute("data-promo-id"));
+  // 支援士の本2冊（話題 security）も、この記事の話題に合うので候補に入る。
+  // 『ネスペR4』は別の試験の本なので、2026-12-06 の開発者の決定で外した（候補はこの3つ）
+  expect(["book-sc-kyokasho-2027", "book-sc-security-gijutsu", "goods-crimp-tool"]).toContain(await shown.getAttribute("data-promo-id"));
   // 話題に合わない候補（どの試験にも合う充電器・キーボード）は、候補にも入らない
   await expect(slot.locator('[data-promo-id="goods-anker-charger"], [data-promo-id="goods-logicool-keyboard"]')).toHaveCount(0);
   // PR の札・Amazon の決まりの表示・リンクの印（sponsored・新しいタブ）
@@ -101,7 +102,8 @@ test("差し込む枠（G-5）：ネットワークの記事の最後に PR の�
   const link = shown.getByTestId("promo-slot-card");
   await expect(link).toHaveAttribute("rel", "sponsored noopener");
   await expect(link).toHaveAttribute("target", "_blank");
-  await expect(link).toHaveAttribute("href", /^https:\/\/amzn\.to\//);
+  // Amazon の短い URL（amzn.to。かしめペンチ）と、商品ページに tag を付けた URL（www.amazon.co.jp/dp/…。本）の2つの形がある
+  await expect(link).toHaveAttribute("href", /^https:\/\/(amzn\.to\/|www\.amazon\.co\.jp\/dp\/)/);
   // 外の画像を読み込まない（枠の中に img がない）
   await expect(slot.locator("img")).toHaveCount(0);
   // 「次のステップ」の後、記事の案内（「関連する記事」、それがない記事では「ほかの記事」）の前

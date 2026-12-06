@@ -31,6 +31,15 @@ test("トップ：見出し・特長・出題モード・分野が出て、検�
   const res = await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(APP_NAME);
   await expect(page.getByTestId("home-highlights")).toContainText("模擬試験 全3回");
+  // 「対応」の札（2026-12-06 H-2。cert-ui のトップ）：ヒーローの札と、「試験のかたち」の節の注・確認日・出典
+  await expect(page.getByTestId("coverage-chip")).toHaveText("試験 CLF-C02 に対応");
+  await expect(page.getByTestId("coverage-note")).toContainText("試験ガイドの4分野と配点に合わせています。");
+  await expect(page.getByTestId("coverage-note").getByRole("link", { name: "AWS 認定の公式ページ" })).toHaveAttribute(
+    "href",
+    "https://aws.amazon.com/jp/certification/certified-cloud-practitioner/",
+  );
+  // 本番の合格スコアは試験の設定の値（2026-12-06 H-1。CLF は 700）
+  await expect(page.getByText("100〜1,000 のスコアで、700 以上が合格。")).toBeVisible();
   await expect(page.getByTestId("home-domains").getByRole("listitem")).toHaveCount(4);
   if (INDEXABLE) {
     // 公開したあと：ページの中の印はない（dev でも同じ。dev はヘッダーで止める）
@@ -107,11 +116,13 @@ test("差し込む枠（G-5）：記事の最後に PR の枠が1つ出て、中
   const shown = slot.locator('[data-promo-shown="true"] [data-testid="promo-slot-item"]');
   await expect(shown).toHaveCount(1);
   await expect(shown).toBeVisible();
-  expect(["book-clf-sbcr"]).toContain(await shown.getAttribute("data-promo-id"));
+  // CLF の本は 2026-12-06 に調査の「新規」6冊を足して7冊になった。どれが出るかは開くたびに変わるので、「CLF の本のどれか」を確かめる
+  expect(await shown.getAttribute("data-promo-id")).toMatch(/^book-clf-/);
   await expect(shown.getByTestId("promo-pr")).toHaveText("PR");
   await expect(shown.getByTestId("promo-slot-card")).toHaveAttribute("rel", "sponsored noopener");
   // ほかの試験の本・道具は、候補にも入らない
-  await expect(slot.locator('[data-promo-id="book-nespe-r4"], [data-promo-id="goods-crimp-tool"], [data-promo-id="goods-anker-charger"]')).toHaveCount(0);
+  // （以前は支援士向けの『ネスペR4』も見ていたが、2026-12-06 に外したので、支援士の本に置きかえた）
+  await expect(slot.locator('[data-promo-id="book-sc-kyokasho-2027"], [data-promo-id="goods-crimp-tool"], [data-promo-id="goods-anker-charger"]')).toHaveCount(0);
 });
 
 test("模擬試験の第1回は、残り時間が出る", async ({ page }) => {

@@ -74,33 +74,15 @@ const ALL_LIVE_EXAMS: readonly ExamId[] = NODES.filter(isLive)
 /**
  * 紹介の一覧（2026-12-06 に開発者から届いた Amazon アソシエイトのリンク）。
  * 書名・商品名は、それぞれの短い URL の行き先（Amazon の商品ページの名前）で確かめました（2026-12-06）。
+ *
+ * 2026-12-06 の開発者の決定（「足して、『ネスペR4』と HTML の本は削除」）：
+ *   - 調査 docs/research/promo/amazon-books-2026-12-06.md の「新規」の本（19冊）を足した。
+ *     href は、日本の紙の本の ASIN（Amazon の商品番号）が ISBN-10 と同じことを使って、
+ *     https://www.amazon.co.jp/dp/<ISBN-10>?tag=kurosawataka0-22 の形で作った（ISBN-10 のチェック数字は確かめた）。
+ *   - 『ネスペR4』（別の試験〈ネットワークスペシャリスト〉の、令和4年度の過去問の本）と、
+ *     『HTML&CSS、JavaScriptのきほんのきほん』（2017年の Web 入門の本で、試験対策の本ではない）は外した。
  */
 export const PROMOS: readonly Promo[] = [
-  {
-    id: "book-nespe-r4",
-    kind: "book",
-    placement: ["article-end"],
-    // ネットワークの分野が出る試験：支援士（科目A-2 にネットワークの分野）・基本情報（ネットワークの知識が前提）
-    exams: ["sc", "fe"],
-    tags: ["network"],
-    title: "ネスペR4 本物のネットワークスペシャリストになるための最も詳しい過去問解説",
-    note: "ネットワークスペシャリスト試験の過去問を解説した本です。ネットワークの問題を深く学びたい人に。",
-    href: "https://amzn.to/499wwsz",
-    affiliate: "amazon",
-  },
-  {
-    id: "book-html-css-js-kihon",
-    kind: "book",
-    placement: ["article-end"],
-    // プログラミング・Web の入門：基本情報（科目B はプログラムを読む試験）。
-    // 情報Ⅰにも合うが、情報Ⅰには紹介を出さない決まり（NO_PROMO_EXAMS）なので入れない
-    exams: ["fe"],
-    tags: ["programming"],
-    title: "これからWebをはじめる人のHTML&CSS、JavaScriptのきほんのきほん",
-    note: "HTML・CSS・JavaScript の入門書です。Web ページを作りながら、プログラムにふれてみたい人に。",
-    href: "https://amzn.to/4AtTyXf",
-    affiliate: "amazon",
-  },
   {
     id: "book-aif-dokugaku",
     kind: "book",
@@ -155,6 +137,18 @@ export const PROMOS: readonly Promo[] = [
     affiliate: "amazon",
   },
   {
+    id: "book-aif-ichiyazuke",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["aif"],
+    tags: ["ai"],
+    // 出典：国立国会図書館サーチ（2026-12-06 に確認。秀和システム新社・2025年9月）
+    title: "一夜漬け AWS認定 AIプラクティショナー 直前対策テキスト",
+    note: "AWS 認定 AI プラクティショナーの対策の本です。試験の前に要点を見直したい人に。",
+    href: "https://www.amazon.co.jp/dp/4798076171?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
     id: "book-clf-sbcr",
     kind: "book",
     placement: ["article-end"],
@@ -164,6 +158,78 @@ export const PROMOS: readonly Promo[] = [
     title: "AWS認定クラウドプラクティショナー",
     note: "AWS 認定クラウドプラクティショナーの対策の本です。試験の範囲を本で整理したい人に。",
     href: "https://www.amazon.co.jp/dp/4815625387?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-clf-shoeisha",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["clf"],
+    tags: ["cloud"],
+    // 出典：国立国会図書館サーチ（2026-12-06 に確認。翔泳社・2026年2月）
+    title: "AWS教科書 AWS認定クラウドプラクティショナー テキスト&問題集 第2版",
+    note: "AWS 認定クラウドプラクティショナーの対策の本です。説明と問題の両方で準備したい人に。",
+    href: "https://www.amazon.co.jp/dp/4798194913?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-clf-socius",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["clf"],
+    tags: ["cloud"],
+    // 出典：国立国会図書館サーチ（2026-12-06 に確認。ソキウス・ジャパン・2026年1月）
+    title: "AWS認定クラウドプラクティショナー教本［CLF-C02］対応 改訂新版",
+    note: "AWS 認定クラウドプラクティショナーの対策の本です。試験ガイドの分野の順に学びたい人に。",
+    href: "https://www.amazon.co.jp/dp/4902787024?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-clf-mynavi",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["clf"],
+    tags: ["cloud"],
+    // 出典：国立国会図書館サーチ（2026-12-06 に確認。マイナビ出版・2025年7月）
+    title: "要点整理から攻略する『AWS認定 クラウドプラクティショナー』",
+    note: "AWS 認定クラウドプラクティショナーの対策の本です。AWS を使ったことがなく、要点から学びたい人に。",
+    href: "https://www.amazon.co.jp/dp/4839984263?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-clf-saitan",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["clf"],
+    tags: ["cloud"],
+    // 出典：国立国会図書館サーチ（2026-12-06 に確認。技術評論社・2024年7月）
+    title: "最短突破 AWS認定クラウドプラクティショナー 合格対策テキスト+問題集",
+    note: "AWS 認定クラウドプラクティショナーの対策の本です。説明と問題の両方で準備したい人に。",
+    href: "https://www.amazon.co.jp/dp/4297142775?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-clf-impress",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["clf"],
+    tags: ["cloud"],
+    // 出典：国立国会図書館サーチ（2026-12-06 に確認。インプレス・2024年7月）
+    title: "徹底攻略 AWS認定クラウドプラクティショナー教科書",
+    note: "AWS 認定クラウドプラクティショナーの対策の本です。教科書の形で通して学びたい人に。",
+    href: "https://www.amazon.co.jp/dp/4295019801?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-clf-dokugaku",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["clf"],
+    tags: ["cloud"],
+    // 出典：国立国会図書館サーチ（2026-12-06 に確認。KADOKAWA・2024年1月）
+    title: "独学合格 AWS認定クラウドプラクティショナー テキスト&問題集",
+    note: "AWS 認定クラウドプラクティショナーの対策の本です。説明と問題の両方で準備したい人に。",
+    href: "https://www.amazon.co.jp/dp/4046047119?tag=kurosawataka0-22",
     affiliate: "amazon",
   },
   {
@@ -188,6 +254,42 @@ export const PROMOS: readonly Promo[] = [
     title: "AWS認定ソリューションアーキテクト-アソシエイト教科書（SAA-C03）",
     note: "AWS 認定ソリューションアーキテクト アソシエイトの対策の本です。試験の範囲を本で整理したい人に。",
     href: "https://www.amazon.co.jp/dp/4295016098?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-saa-shoeisha",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["saa"],
+    tags: ["cloud"],
+    // 出典：国立国会図書館サーチ（2026-12-06 に確認。翔泳社・2026年1月）
+    title: "AWS教科書 AWS認定ソリューションアーキテクト アソシエイト テキスト&問題集 第2版",
+    note: "AWS 認定ソリューションアーキテクト アソシエイトの対策の本です。説明と問題の両方で準備したい人に。",
+    href: "https://www.amazon.co.jp/dp/4798194921?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-saa-ric",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["saa"],
+    tags: ["cloud"],
+    // 出典：国立国会図書館サーチ（2026-12-06 に確認。リックテレコム・2023年9月）
+    title: "AWS認定ソリューションアーキテクト-アソシエイト問題集",
+    note: "AWS 認定ソリューションアーキテクト アソシエイトの問題集です。問題演習を中心に準備したい人に。",
+    href: "https://www.amazon.co.jp/dp/4865943471?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-saa-mynavi",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["saa"],
+    tags: ["cloud"],
+    // 出典：国立国会図書館サーチ（2026-12-06 に確認。マイナビ出版・2023年1月）
+    title: "要点整理から攻略する『AWS認定 ソリューションアーキテクト-アソシエイト』",
+    note: "AWS 認定ソリューションアーキテクト アソシエイトの対策の本です。要点を整理しながら学びたい人に。",
+    href: "https://www.amazon.co.jp/dp/4839979448?tag=kurosawataka0-22",
     affiliate: "amazon",
   },
   {
@@ -227,6 +329,104 @@ export const PROMOS: readonly Promo[] = [
     affiliate: "amazon",
   },
   {
+    id: "book-fe-jutentaisaku",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["fe"],
+    tags: ["algorithm", "programming"],
+    // 出典：国立国会図書館サーチ（2026-12-06 に確認。アイテック・2026年12月）
+    title: "2027-2028 基本情報技術者 科目Bの重点対策",
+    note: "基本情報技術者試験の科目B の問題演習の本です。2027〜2028年に受ける予定の人に。",
+    href: "https://www.amazon.co.jp/dp/4865753583?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-fe-shoshinsha-b",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["fe"],
+    tags: ["algorithm", "programming"],
+    // 出典：国立国会図書館サーチ（2026-12-06 に確認。SBクリエイティブ・2026年8月）
+    title: "初心者が合格できる知識と実力がしっかり身につく 基本情報技術者［科目B］テキスト&問題集 第2版",
+    note: "基本情報技術者試験の科目B のテキストと問題集です。初めて科目B を学ぶ人に。",
+    href: "https://www.amazon.co.jp/dp/481563663X?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-fe-tettei-b",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["fe"],
+    tags: ["algorithm", "programming"],
+    // 出典：国立国会図書館サーチ（2026-12-06 に確認。インプレス・2026年6月）
+    title: "徹底攻略 基本情報技術者 科目Bの実践対策",
+    note: "基本情報技術者試験の科目B の対策の本です。問題演習を重ねたい人に。",
+    href: "https://www.amazon.co.jp/dp/4295024481?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-fe-kayanoki-algo",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["fe"],
+    tags: ["algorithm", "programming"],
+    // 出典：国立国会図書館サーチ（2026-12-06 に確認。技術評論社・2026年5月）
+    title: "かやのき先生の基本情報技術者 科目B アルゴリズム教室",
+    note: "基本情報技術者試験の科目B の、アルゴリズムの本です。アルゴリズムを基礎から順に学びたい人に。",
+    href: "https://www.amazon.co.jp/dp/4297155753?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-fe-saitan-b",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["fe"],
+    tags: ["algorithm", "programming"],
+    // 出典：国立国会図書館サーチ（2026-12-06 に確認。技術評論社・2025年9月）
+    title: "最短合格 基本情報技術者 学べる【科目B】問題集",
+    note: "基本情報技術者試験の科目B の問題集です。問題を解きながら考え方を学びたい人に。",
+    href: "https://www.amazon.co.jp/dp/4297151286?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-fe-zero-algo",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["fe"],
+    tags: ["algorithm", "programming"],
+    // 出典：国立国会図書館サーチ（2026-12-06 に確認。技術評論社・2025年2月）
+    title: "［改訂新版］基本情報技術者【科目B】ゼロからわかるアルゴリズムと擬似言語",
+    note: "基本情報技術者試験の科目B の、アルゴリズムと擬似言語の本です。擬似言語の読み方をゼロから学びたい人に。",
+    href: "https://www.amazon.co.jp/dp/4297147548?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-fe-derutoko-ab-2027",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["fe"],
+    // 科目A・B の両方の本なので、科目A の話題（security）の記事にも合う
+    tags: ["security", "algorithm", "programming"],
+    // 出典：国立国会図書館サーチ（2026-12-06 に確認。翔泳社・2026年11月）
+    title: "出るとこだけ！基本情報技術者［科目A］［科目B］2027年版",
+    note: "基本情報技術者試験の科目A・科目B の対策の本です。両方を1冊で学びたい人に。",
+    href: "https://www.amazon.co.jp/dp/4798199427?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-fe-imozuru-a",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["fe"],
+    // 科目A の本。科目A の範囲はセキュリティ・アルゴリズム・プログラミングも含むので、科目A／A＋B の本と同じ話題にする
+    tags: ["security", "algorithm", "programming"],
+    // 出典：国立国会図書館サーチ（2026-12-06 に確認。インプレス・2026年4月）
+    title: "イモヅル式 基本情報技術者 科目A コンパクト演習",
+    note: "基本情報技術者試験の科目A の問題演習の本です。科目A の問題に慣れたい人に。",
+    href: "https://www.amazon.co.jp/dp/4295024244?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
     id: "book-sc-kyokasho-2027",
     kind: "book",
     placement: ["article-end"],
@@ -236,6 +436,18 @@ export const PROMOS: readonly Promo[] = [
     title: "情報処理教科書 情報処理安全確保支援士 2027年版",
     note: "情報処理安全確保支援士試験の対策の本です。2027年度からの新しい試験に向けて準備したい人に。",
     href: "https://www.amazon.co.jp/dp/4798199737?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-sc-security-gijutsu",
+    kind: "book",
+    placement: ["article-end"],
+    exams: ["sc"],
+    tags: ["security"],
+    // 出典：国立国会図書館サーチ（2026-12-06 に確認。アイテック・2026年4月）
+    title: "セキュリティ技術の教科書 第4版",
+    note: "情報処理安全確保支援士試験の範囲の、セキュリティ技術の本です。技術を深く学びたい人に。",
+    href: "https://www.amazon.co.jp/dp/4865753516?tag=kurosawataka0-22",
     affiliate: "amazon",
   },
   {

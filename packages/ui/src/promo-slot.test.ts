@@ -67,25 +67,44 @@ describe("promoCandidates", () => {
     expect(ids(promoCandidates(SAMPLE, { placement: "article-end", exam: "clf" }))).toEqual(["charger"]);
   });
 
-  it("本番の設定：支援士のネットワークの記事ではネスペ・かしめペンチ、CLF の記事では CLF の本、話題が合わなければ試験に合う候補全部", () => {
-    // 支援士の教科書（話題 security。2026-12-06 に足した）も、ネットワークの記事の話題（security）に合うので候補に入る
+  it("本番の設定：支援士のネットワークの記事では支援士の本・かしめペンチ、CLF の記事では CLF の本、話題が合わなければ試験に合う候補全部", () => {
+    // 2026-12-06 の開発者の決定で『ネスペR4』（別の試験の本）を外し、支援士の本（話題 security）を1冊足した。
+    // ネットワークの記事の話題（network・security）には、支援士の本2冊（security）とかしめペンチ（network）が合う
     expect(ids(promoCandidates(PROMOS, { placement: "article-end", exam: "sc", tags: ["network", "security"] })).sort()).toEqual(
-      ["book-nespe-r4", "book-sc-kyokasho-2027", "goods-crimp-tool"],
+      ["book-sc-kyokasho-2027", "book-sc-security-gijutsu", "goods-crimp-tool"],
     );
-    // CLF の本（2026-12-06 に足した）は話題 cloud なので、cloud の記事ではこの本だけが候補
-    expect(ids(promoCandidates(PROMOS, { placement: "article-end", exam: "clf", tags: ["cloud"] }))).toEqual(["book-clf-sbcr"]);
-    // SAA の記事（話題 cloud）では、SAA の本2冊
+    // CLF の本（話題 cloud。2026-12-06 に調査の「新規」6冊を足して7冊）は、cloud の記事ではこの7冊だけが候補
+    expect(ids(promoCandidates(PROMOS, { placement: "article-end", exam: "clf", tags: ["cloud"] })).sort()).toEqual([
+      "book-clf-dokugaku",
+      "book-clf-impress",
+      "book-clf-mynavi",
+      "book-clf-saitan",
+      "book-clf-sbcr",
+      "book-clf-shoeisha",
+      "book-clf-socius",
+    ]);
+    // SAA の記事（話題 cloud）では、SAA の本5冊（2026-12-06 に3冊を足した）
     expect(ids(promoCandidates(PROMOS, { placement: "article-end", exam: "saa", tags: ["cloud"] })).sort()).toEqual(
-      ["book-saa-impress", "book-saa-sbcr"],
+      ["book-saa-impress", "book-saa-mynavi", "book-saa-ric", "book-saa-sbcr", "book-saa-shoeisha"],
     );
-    // AIF の記事（話題 ai）では、AIF の本4冊だけが候補（開くたびにこの中から1冊）
+    // AIF の記事（話題 ai）では、AIF の本5冊だけが候補（開くたびにこの中から1冊。2026-12-06 に1冊を足した）
     expect(ids(promoCandidates(PROMOS, { placement: "article-end", exam: "aif", tags: ["ai"] })).sort()).toEqual(
-      ["book-aif-dokugaku", "book-aif-ric", "book-aif-saitan", "book-aif-sbcr"],
+      ["book-aif-dokugaku", "book-aif-ichiyazuke", "book-aif-ric", "book-aif-saitan", "book-aif-sbcr"],
     );
-    // 話題が合う候補がない記事では、その試験に合う候補全部（CLF の本と、全試験向けの道具）
-    expect(ids(promoCandidates(PROMOS, { placement: "article-end", exam: "clf", tags: ["security"] })).sort()).toEqual(
-      ["book-clf-sbcr", "goods-anker-charger", "goods-logicool-keyboard"],
+    // 基本情報の科目A の話題（security だけ）の記事では、科目A／A＋B の本2冊だけが候補（科目B だけの本は出ない）
+    expect(ids(promoCandidates(PROMOS, { placement: "article-end", exam: "fe", tags: ["security"] })).sort()).toEqual(
+      ["book-fe-derutoko-ab-2027", "book-fe-imozuru-a"],
     );
+    // 話題が合う候補がない記事では、その試験に合う候補全部（CLF の本7冊と、全試験向けの道具）
+    const clfAll = ids(promoCandidates(PROMOS, { placement: "article-end", exam: "clf", tags: ["ai"] }));
+    expect(clfAll).toHaveLength(9);
+    expect(clfAll).toEqual(expect.arrayContaining(["goods-anker-charger", "goods-logicool-keyboard"]));
+  });
+
+  it("外した本（ネスペR4・HTML の本。2026-12-06 の開発者の決定）は、設定に残っていない", () => {
+    const all = ids(PROMOS);
+    expect(all).not.toContain("book-nespe-r4");
+    expect(all).not.toContain("book-html-css-js-kihon");
   });
 });
 
