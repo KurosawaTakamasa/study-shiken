@@ -91,6 +91,23 @@ export const PROMOS: readonly Promo[] = [
     affiliate: "amazon",
   },
   {
+    id: "book-aif-dokugaku",
+    kind: "book",
+    placement: ["article-end"],
+    // AWS 認定 AI プラクティショナー（AIF）の対策の本なので、AIF の記事だけ。
+    // AIF の記事はどれも話題に "ai" があるため、AIF の記事ではこの本が（道具より先に）出ます。
+    exams: ["aif"],
+    tags: ["ai"],
+    // 書名は国立国会図書館サーチ（ISBN 9784046073136）で確かめました（2026-12-06。KADOKAWA・2025年7月）
+    title: "独学合格 AWS認定 AIプラクティショナー テキスト&問題集",
+    note: "AWS 認定 AI プラクティショナーの対策の本です。説明と問題の両方で準備したい人に。",
+    // 開発者から届いたのは https://link.amazon/B06guLC6B（Amazon のアプリの共有のリンク）。
+    // これは amzlinks.in という別の名前のドメインを通ってから Amazon へ移るので、
+    // 押した人が通る先を Amazon だけにするため、行き先の商品ページにアソシエイトの tag を付けた URL を直接使います。
+    href: "https://www.amazon.co.jp/dp/4046073136?tag=kurosawataka0-22",
+    affiliate: "amazon",
+  },
+  {
     id: "goods-crimp-tool",
     kind: "goods",
     placement: ["article-end"],

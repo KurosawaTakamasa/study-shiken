@@ -132,9 +132,12 @@ describe("PromoSlot", () => {
     expect(renderToStaticMarkup(createElement(PromoSlot, { placement: "article-end", exam: "fe", promos: own }))).toContain('src="/promo/cover.png"');
   });
 
-  it("本番の設定：どの Amazon のリンクも amzn.to の短い URL で、外の画像を持たない", () => {
+  it("本番の設定：どの Amazon のリンクも amzn.to の短い URL か、アソシエイトの tag 付きの amazon.co.jp の商品ページで、外の画像を持たない", () => {
     for (const p of PROMOS) {
-      expect(p.href).toMatch(/^https:\/\/amzn\.to\/[A-Za-z0-9]+$/);
+      // 押した人が Amazon 以外のドメインを通らないように、行き先を2つの形に限る
+      expect(p.href).toMatch(
+        /^(https:\/\/amzn\.to\/[A-Za-z0-9]+|https:\/\/www\.amazon\.co\.jp\/dp\/[A-Z0-9]{10}\?tag=kurosawataka0-22)$/,
+      );
       expect(p.image).toBeUndefined();
     }
   });
