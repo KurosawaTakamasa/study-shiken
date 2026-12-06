@@ -20,7 +20,8 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "@study-shiken/ui": "*",
-    "@study-shiken/aif-core": "*"
+    "@study-shiken/aif-core": "*",
+    "@study-shiken/roadmap": "*"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.0",

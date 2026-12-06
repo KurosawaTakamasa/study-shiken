@@ -23,6 +23,7 @@
        解く前に正解が見えてしまう。CLAUDE.md の「絶対に守るルール」1）
 */
 
+import type { Tag } from "@study-shiken/roadmap/topics";
 import type { Metadata } from "next";
 
 import { articlePageMetadata } from "./seo";
@@ -50,6 +51,12 @@ export type ArticleMeta = {
    * 試験の全体の話（概要・合格点・勉強法）は空にする（空どうしは、たがいに関連する記事にする）。
    */
   relatedDomains?: readonly number[];
+  /**
+   * 記事の話題（packages/roadmap の Tag。G-4。2026-12-06）。記事の最後の「次のステップ」で、
+   * 話題に合う練習の回と、範囲の重なるほかの試験を選ぶのに使う（packages/roadmap の recommendNext）。
+   * 書かないときは、この試験の話題（roadmap の nodes.ts の tags）を使う。
+   */
+  tags?: readonly Tag[];
 };
 
 /** 説明（description）の長さの上限。検索結果では、長いと後ろが「…」で切れるため */
@@ -67,6 +74,7 @@ export const ARTICLES: ArticleMeta[] = [
       "AWS 認定 AI Business Strategist（AIB-C01）は、AI の戦略・価値・ガバナンスをビジネスの立場で判断する力を問う認定です。ベータ試験の形式・4つの分野・合格点を公式資料でまとめました。",
     published: "2026-12-03",
     updated: "2026-12-03",
+    tags: ["ai", "business"],
   },
   // ---- ここから下の6本は 2026-12-03 に足した（下書き：docs/research/aws-aib/articles/<slug>.md）----
   {
@@ -77,6 +85,7 @@ export const ARTICLES: ArticleMeta[] = [
       "AWS 認定 AI Business Strategist（AIB-C01）の4つの分野（AI の基礎・AI 戦略と価値・ガバナンスと責任ある AI・準備とトランスフォーメーション）で問われることを、配点とあわせて整理します。",
     published: "2026-12-03",
     updated: "2026-12-03",
+    tags: ["ai", "business"],
     relatedDomains: [1, 2, 3, 4],
   },
   {
@@ -87,6 +96,7 @@ export const ARTICLES: ArticleMeta[] = [
       "AWS 認定 AI Business Strategist（AIB-C01）は 700 点以上で合格です。採点のしくみ、ベータ試験（85問・170分・50 USD）と標準版の違い、受験料・言語・有効期間を公式の情報でまとめました。",
     published: "2026-12-03",
     updated: "2026-12-03",
+    tags: ["ai", "business"],
   },
   {
     slug: "aib-study-method",
@@ -96,6 +106,7 @@ export const ARTICLES: ArticleMeta[] = [
       "AWS 認定 AI Business Strategist（AIB-C01）の勉強方法を、おすすめの順番・公式の教材（試験ガイド・Skill Builder）・場面の問題の解き方のコツ・このサイトの使い方に分けて説明します。",
     published: "2026-12-03",
     updated: "2026-12-03",
+    tags: ["ai", "business"],
   },
   {
     slug: "aib-vs-aif",
@@ -106,6 +117,7 @@ export const ARTICLES: ArticleMeta[] = [
       "AWS 認定 AI Business Strategist（AIB-C01）と AI プラクティショナー（AIF-C01）の違いを、問われる力・分野・問題数・受験料で比べます。どちらから受けるとよいかの考え方もまとめました。",
     published: "2026-12-03",
     updated: "2026-12-03",
+    tags: ["ai", "business"],
   },
   {
     slug: "aib-responsible-ai",
@@ -115,6 +127,7 @@ export const ARTICLES: ArticleMeta[] = [
       "AWS 認定 AI Business Strategist（AIB-C01）の分野3で問われる、責任ある AI の観点（AWS が示す8つ）、ガバナンスの体制、リスクの分類、人の監督の考え方を、試験で使える判断の型としてまとめます。",
     published: "2026-12-03",
     updated: "2026-12-03",
+    tags: ["ai", "business"],
     relatedDomains: [3],
   },
   {
@@ -125,6 +138,7 @@ export const ARTICLES: ArticleMeta[] = [
       "AWS 認定 AI Business Strategist（AIB-C01）の分野2で問われる、AI の価値の測り方を整理します。KPI・ベースライン・ROI・先行指標と、コストの道具の使い分けまで。",
     published: "2026-12-03",
     updated: "2026-12-03",
+    tags: ["business", "ai"],
     relatedDomains: [2],
   },
 ];

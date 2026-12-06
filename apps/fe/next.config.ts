@@ -13,7 +13,8 @@ const nextConfig: NextConfig = {
     共通の部品のパッケージ（packages/ui。中身は TypeScript のまま）を、このアプリのビルドで変換する指定（MX-4）。
     npm workspaces のパッケージは node_modules からリンクされるので、指定しないと Next.js が変換しない。
   */
-  transpilePackages: ["@study-shiken/ui"],
+  // @study-shiken/roadmap（試験の地図）も同じく変換する（G-4。2026-12-06。共通の部品の「次のステップ」〈NextSteps〉が読むため）
+  transpilePackages: ["@study-shiken/ui", "@study-shiken/roadmap"],
   /*
     ■ 正解・解説のファイルを、組み立ての結果に入れない（Cloudflare 移行の CF-8。CLAUDE.md のルール1）
     開発用の /preview（本番では 404）が正解・解説（content/questions/key）を読むので、Next.js の「使うファイルの追跡」

@@ -18,6 +18,7 @@
        CLAUDE.md の「絶対に守るルール」1）。共通テストの過去問の文・図も写さない（11-biology.md 2-3）
 */
 
+import type { Tag } from "@study-shiken/roadmap/topics";
 import type { Metadata } from "next";
 
 import { SITE_NAME } from "./brand";
@@ -46,6 +47,12 @@ export type ArticleMeta = {
    * 試験の全体の話（概要・勉強法など）は空にする（空どうしは、たがいに関連する記事にする）。
    */
   relatedDomains?: readonly number[];
+  /**
+   * 記事の話題（packages/roadmap の Tag。G-4。2026-12-06）。記事の最後の「次のステップ」で、
+   * 話題に合う練習の回と、範囲の重なるほかの試験を選ぶのに使う（packages/roadmap の recommendNext）。
+   * 書かないときは、この試験の話題（roadmap の nodes.ts の tags）を使う。
+   */
+  tags?: readonly Tag[];
 };
 
 /** 説明（description）の長さの上限。検索結果では、長いと後ろが「…」で切れるため */
@@ -62,6 +69,7 @@ export const ARTICLES: ArticleMeta[] = [
       "共通テストの「生物基礎」は、理科の基礎の4つから2つを選んで60分・各50点で解きます。大学入試センターの実施要項で確かめた事実と、これまでの出題の形（3大問・A・B）をまとめました。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["biology"],
   },
   {
     slug: "kiso-ch1-points",
@@ -71,6 +79,7 @@ export const ARTICLES: ArticleMeta[] = [
       "生物基礎の第1章「生物の特徴」の要点を、生物の共通性、原核細胞と真核細胞、細胞小器官、代謝とATP、酵素、光合成と呼吸の順にまとめました。まちがえやすい点つき。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["biology"],
     relatedDomains: [1],
   },
   {
@@ -81,6 +90,7 @@ export const ARTICLES: ArticleMeta[] = [
       "共通テストの生物基礎で出るグラフや実験の問題を読むときの考え方。軸と単位の確かめ方、対照実験、変える条件は1つ、の3つを、授業資料の例と架空の例で説明します。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["biology"],
     relatedDomains: [1, 3, 5, 6],
   },
   {
@@ -91,6 +101,7 @@ export const ARTICLES: ArticleMeta[] = [
       "生物基礎の用語は、意味を自分のことばで言えること、まちがえやすい用語と比べることが大切です。カード・4択クイズ・間をあけたくり返しで覚える方法を説明します。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["biology"],
   },
   {
     slug: "kiso-study-plan",
@@ -100,6 +111,7 @@ export const ARTICLES: ArticleMeta[] = [
       "生物基礎を共通テストに向けて勉強する進め方を、用語を覚える、章ごとに練習する、模擬試験で時間をはかって解く、苦手な章に戻る、の4段階で提案します。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["biology"],
   },
 ];
 

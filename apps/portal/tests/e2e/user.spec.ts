@@ -11,6 +11,7 @@
   試験ごとの大きなカードが「1〜2行の行」になり、くわしい数字・次にやること・各試験のマイページへのリンクは、
   行の2行め（details の summary）を押して開いた中に移りました。閉じた details の中は画面に出ていない（ロールで探せない）ので、
   テストでは先に行を開いてから確かめます（openRow）。連続学習日数の「最長 9日」は、タイル（streak-longest）に分かれました。
+    3.5 次のステップ（G-4。2026-12-06）：いちばん最近解いた試験（サンプルでは AWS AI）から先の試験のカードが出る
     4. どの試験も勉強していなければ、試験を選ぶ案内が出る（これもサンプルのデータで）
     5. ログアウトすると、ヘッダーが「ログイン」に戻る
 
@@ -176,6 +177,20 @@ test("試験の行の並びと中身（サンプルのデータ）：合格の�
   await expect(aif.getByTestId("pass")).toContainText("本番の 700/1000 はスケールスコアで");
 });
 
+test("次のステップ（G-4。サンプルのデータ）：いちばん最近解いた AWS AI から、SAA などの先の試験のカードが出る", async ({ page }) => {
+  await fakeOverview(page, SAMPLE);
+  await login(page);
+  // PC の幅で動かしているので、PC の形の側（portal-roadmap）を見る（スマホの形の側は portal-roadmap-m）
+  const roadmap = page.getByTestId("portal-roadmap");
+  await expect(roadmap).toBeVisible();
+  await expect(roadmap.getByRole("heading", { name: "次のステップ" })).toBeVisible();
+  const cards = roadmap.getByTestId("portal-roadmap-card");
+  await expect(cards).toHaveCount(3);
+  // AWS AI の次は SAA（一段上の認定）。入口は試験のサイトではないので、リンクは本番の URL のまま
+  await expect(cards.first()).toHaveAttribute("href", "https://saa.study-shiken.com");
+  await expect(cards.first()).toContainText("ほかの試験");
+});
+
 test("どの試験もまだ勉強していなければ、試験を選ぶ案内が出る（サンプルのデータ）", async ({ page }) => {
   await fakeOverview(page, { streak: null, exams: [] });
   await login(page);
@@ -184,4 +199,6 @@ test("どの試験もまだ勉強していなければ、試験を選ぶ案内�
   await expect(none.getByRole("link", { name: "基本情報技術者試験 科目B" })).toHaveAttribute("href", "https://fe.study-shiken.com");
   await expect(none.getByRole("link", { name: "AWS 認定 AI プラクティショナー" })).toHaveAttribute("href", "https://aif.study-shiken.com");
   await expect(page.getByTestId("exam-card-fe")).toHaveCount(0);
+  // 勉強している試験がないので、次のステップも出ない
+  await expect(page.getByTestId("portal-roadmap")).toHaveCount(0);
 });

@@ -20,7 +20,8 @@
     "react-dom": "19.3.0",
     "@study-shiken/ui": "*",
     "@study-shiken/cert-core": "*",
-    "@study-shiken/cert-ui": "*"
+    "@study-shiken/cert-ui": "*",
+    "@study-shiken/roadmap": "*"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.0",

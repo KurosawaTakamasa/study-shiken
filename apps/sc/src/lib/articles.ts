@@ -27,6 +27,7 @@
     6. 入口のサイトのトップの記事のリンク（apps/portal/src/lib/home-content.ts の ARTICLE_LINKS）にも足す
 */
 
+import type { Tag } from "@study-shiken/roadmap/topics";
 import type { Metadata } from "next";
 
 import { articlePageMetadata } from "./seo";
@@ -54,6 +55,12 @@ export type ArticleMeta = {
    * 試験の全体の話（概要・合格点・勉強法）は空にする（空どうしは、たがいに関連する記事にする）。
    */
   relatedDomains?: readonly number[];
+  /**
+   * 記事の話題（packages/roadmap の Tag。G-4。2026-12-06）。記事の最後の「次のステップ」で、
+   * 話題に合う練習の回と、範囲の重なるほかの試験を選ぶのに使う（packages/roadmap の recommendNext）。
+   * 書かないときは、この試験の話題（roadmap の nodes.ts の tags）を使う。
+   */
+  tags?: readonly Tag[];
 };
 
 /** 説明（description）の長さの上限。検索結果では、長いと後ろが「…」で切れるため */
@@ -76,6 +83,7 @@ export const ARTICLES: ArticleMeta[] = [
       "情報処理安全確保支援士試験（SC）の対象の人、科目A-1・A-2・Bの時間と形式、合格基準、受験者数と合格率、合格後の登録と3年ごとの更新を、IPA の公式の情報をもとにまとめます。",
     published: "2026-12-05",
     updated: "2026-12-05",
+    tags: ["security", "network", "database"],
   },
   {
     slug: "sc-new-system-2027",
@@ -86,6 +94,7 @@ export const ARTICLES: ArticleMeta[] = [
       "2027年度の夏〜秋から、情報処理安全確保支援士試験は新しい制度に変わる予定です。科目B が記述式から選択式12問になる点、時間の短縮、いつから変わるか、今の受験者が気をつけることを、IPA の発表をもとに整理します。",
     published: "2026-12-05",
     updated: "2026-12-06",
+    tags: ["security", "network", "database"],
   },
   {
     slug: "sc-kamoku-b-multiple-choice",
@@ -96,6 +105,7 @@ export const ARTICLES: ArticleMeta[] = [
       "2027年度からの情報処理安全確保支援士の科目B は、記述式から選択式12問（1問1答8問・1問3答4問）に変わる予定です。IPA のサンプル問題の形から、解き方と準備の見通しを整理します。",
     published: "2026-12-06",
     updated: "2026-12-06",
+    tags: ["security", "network", "database"],
   },
   {
     slug: "sc-a2-topics",
@@ -105,6 +115,7 @@ export const ARTICLES: ArticleMeta[] = [
       "情報処理安全確保支援士の科目A-2（旧 午前Ⅱ）について、過去13回・325問を分野と論点に分けて数えた結果から、出題の割合、くり返し出る論点、新シラバス案で増える論点、勉強のしかたをまとめます。",
     published: "2026-12-05",
     updated: "2026-12-06",
+    tags: ["security", "network", "database"],
   },
   {
     slug: "sc-a2-study-plan",
@@ -115,6 +126,7 @@ export const ARTICLES: ArticleMeta[] = [
       "情報処理安全確保支援士の科目A-2（旧 午前Ⅱ）を、4週間で仕上げる計画の例です。分野ごとの出題の割合から優先順位を決め、令和8年度後期（科目A群 2027年2月20日〜）から逆算します。",
     published: "2026-12-06",
     updated: "2026-12-06",
+    tags: ["security", "network", "database"],
   },
   /*
     ここから下の4本は、7つの分野の頻出論点の記事。relatedDomains に扱う分野を入れる（記事の最後の「関連する記事」と、
@@ -129,6 +141,7 @@ export const ARTICLES: ArticleMeta[] = [
       "情報処理安全確保支援士の科目A-2（午前Ⅱ）でいちばん出る暗号・認証・PKI の論点を、SAML と OAuth の違い、CRL と OCSP、CRYPTREC 暗号リスト、ハッシュと MAC の順に、取り違えやすい点と例題で整理します。",
     published: "2026-12-06",
     updated: "2026-12-06",
+    tags: ["security"],
     relatedDomains: [1],
   },
   {
@@ -140,6 +153,7 @@ export const ARTICLES: ArticleMeta[] = [
       "情報処理安全確保支援士の科目A-2（午前Ⅱ）のネットワークとネットワークセキュリティから、OP25B とサブミッションポート、DNSSEC、IEEE 802.1X、ステートフルインスペクションなどを、取り違えやすい点と例題で整理します。",
     published: "2026-12-06",
     updated: "2026-12-06",
+    tags: ["network", "security"],
     relatedDomains: [3, 6],
   },
   {
@@ -151,6 +165,7 @@ export const ARTICLES: ArticleMeta[] = [
       "情報処理安全確保支援士の科目A-2（午前Ⅱ）の攻撃手法と Web セキュリティから、サイドチャネル攻撃、反射型の DDoS、MITB、Pass the Hash、HSTS、CSRF、Cookie の属性を、攻撃と対策の組で整理します。",
     published: "2026-12-06",
     updated: "2026-12-06",
+    tags: ["security"],
     relatedDomains: [2, 4],
   },
   {
@@ -162,6 +177,7 @@ export const ARTICLES: ArticleMeta[] = [
       "情報処理安全確保支援士の科目A-2（午前Ⅱ）の管理・制度・インシデント対応から、CRYPTREC・ISMAP・NOTICE などの国の制度、証拠保全の順序、不正アクセス禁止法を、一次資料で確かめて整理します。",
     published: "2026-12-06",
     updated: "2026-12-06",
+    tags: ["security"],
     relatedDomains: [5],
   },
 ];

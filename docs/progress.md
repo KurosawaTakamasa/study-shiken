@@ -1202,7 +1202,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - recommend.ts：recommendNext（最大3つ。結果で目安に届いた → 次の試験・その記事・練習、届いていない → 同じ試験の練習と記事、記事 → タグに合う練習2つまで＋関係する試験、マイページ → 次の試験＋練習。planned は出さない・同じ href は1度・studied は後ろへ）
 - [x] 入口：`apps/portal/src/lib/exams.ts` を roadmap から読む形に（export の名前と型はそのまま。分野の色〈Tailwind のクラス〉は入口に残す）。package.json の依存と next.config.ts の transpilePackages に足した。置きかえの前後で EXAMS・EXAM_CATEGORIES の中身が同じことを JSON で比べて確かめた
 - [x] 確かめ：roadmap の test（21件：データの抜け・入口の並びと名前・recommendNext の決まり）と型チェック、入口の test・型・lint・next build・E2E（35件）
-- [ ] 画面に「次のステップ」を置く（G-4）
+- [x] 画面に「次のステップ」を置く（G-4。下の G-4 の節）
 
 ## G-3 入口のトップの作り直し（2026-12-06。docs/spec/17-growth.md の 3章）
 
@@ -1217,3 +1217,15 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] page.tsx を部品に分けた（530行 → 237行。CategoryChips・CategorySection・ArticleShelf・ExamCard・CompareView・Fold）
 - [x] 確かめ：入口の test（78件。home-content.test.ts を足した）・aif の test（packages/ui を含む 171件）・lint・型・next build（/ は静的のまま）・入口の E2E（39件。札・選ばれる札・なめらかな移動・まず読む3本・すべて見る・分野の中の比べる表・全記事のリンクを足した）・CLF の display.spec
 - [x] スマホ（iPhone 13）のページの高さ：6302px → 8246px（まず読む記事を開いて出したため。比べる表・ほかの記事はたたんだまま）
+
+## G-4 試験をまたぐ「次のステップ」を置く（2026-12-06。docs/spec/17-growth.md の 5-3・5-4）
+
+- [x] 部品 `packages/ui/src/NextSteps.tsx`（新。exports に `./NextSteps`、依存に `@study-shiken/roadmap`）：見出し「次のステップ」、ExamArt のサムネイルつきのカード（PC は 2〜3列、スマホ・タブレットの見た目は横に流れる1列。InProgressCards と同じ形）。種類（ほかの試験・練習・記事）の札と理由。空なら何も出さない。今いるサイトの中のリンクは道（/sets/…）に直して next/link
+- [x] roadmap：`recommendNext` に `exclude`（出さない href。null は無視）と `stepHref` を足した（画面にもう同じリンクがあるもの〈今の記事・今解いた回・次の回・苦手な分野の練習・API の次にやること〉を2度出さず、下の候補を繰り上げる）。tags・studied を readonly に。テスト 23件
+- [x] 記事：8つのアプリの ArticlePage の「関連する記事」の上。全66本の記事に `tags`（roadmap の Tag）を付けた（ArticleMeta の `tags?`。ないときは試験の tags）。studied は使わない（記事は静的のまま。next build で ○ を確かめた）
+- [x] 結果の画面（いちばん下）：fe ResultScreen（passed ＝ result.passed。練習は null で「届いていない」）・cert-ui ResultView（clf・saa・aib・sc。result.passed）・aif（正答率 70% 以上。得点の下の「1,000 点中 700 点」に合わせた AIF_PASS_RATE。採点の結果に合否の値がないため）・joho1・bio（合格の目安がないので passed は渡さない）。苦手な分野の案内はそのまま
+- [x] 入口のマイページ（OverviewView）：いちばん最近解いた試験から先の道（PC は portal-roadmap、スマホの見た目は portal-roadmap-m）。ログインしている人だけ・データはブラウザで読んだ overview だけ
+- [x] 各アプリの package.json・next.config.ts（transpilePackages）・cert-ui の依存に roadmap を足した。Tailwind は各アプリの `@source "../../../../packages/ui/src"` で読める
+- [x] 確かめ：test（roadmap・aif〈packages/ui の next-steps.test.ts を含む〉・portal〈OverviewView.test に2件〉・fe・sc・clf・saa・aib・joho1・bio）・型・lint・next build（9アプリ）・E2E（入口 40件、CLF・SAA の guest に「結果の画面」「記事」の2件ずつ。ほかのアプリの関係する E2E）
+- [ ] 本番への反映（開発者）
+- [ ] 要相談：共通テスト（情報Ⅰ・生物）の結果の画面は「目安に届いたか」がないので、ほかの試験（情報Ⅰ → 基本情報）をすすめない。すすめるなら目安を決める必要がある

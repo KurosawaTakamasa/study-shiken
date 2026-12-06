@@ -16,6 +16,10 @@
     - （ログインした人の結果だけ）「日記に書く」のリンク。マイページの学習日記（M15）で、提出した日を開く
     - 「結果をシェアする」の欄（M12。ShareResult.tsx）。X への投稿と、Instagram 用の画像の保存。
       2026-11-26 から「次にやること」の下に置く（復習の流れをさえぎらないように）
+    - 「次のステップ」（G-4。2026-12-06。packages/ui/src/NextSteps.tsx）：解説のあと、いちばん下のボタンの上に置く。
+      模擬試験で合格ラインに届いた（result.passed）ら、次の試験（支援士）とその「〜とは？」の記事。
+      届いていない・練習（passed が null）なら、この試験の練習と「〜とは？」の記事（packages/roadmap の recommendNext）。
+      上の「次にやること」と同じ行き先（今解いた回・次の回）は、exclude で外して2度出さない。
 
   ゲストの結果（/result/guest）と、ログインユーザーの結果（/result/<受験ID>）の両方で使います。
   結果を手に入れる場所は、次の順です。
@@ -37,6 +41,10 @@
 */
 
 import { type ReactNode, useEffect, useMemo, useState } from "react";
+
+import { recommendNext, stepHref } from "@study-shiken/roadmap/recommend";
+// この画面には、同じ名前の部品 NextSteps（「次にやること」の欄）がもうあるので、共通の部品は別の名前で読む
+import { NextSteps as RoadmapNextSteps } from "@study-shiken/ui/NextSteps";
 
 import { jstDate } from "../../../shared/date";
 import { nextSet, type SetRef } from "../../../shared/next-set";
@@ -238,6 +246,16 @@ function ResultView({ data, sets }: { data: ResultData; sets: readonly SetRef[] 
   const shown = result.questions.filter((q) => !onlyWrong || !q.correct);
   const wrongCount = result.questions.filter((q) => !q.correct).length;
   const next = nextSet(data.setId, sets);
+  /*
+    次のステップ（G-4）。passed は得点のカードと同じ値（模擬試験で合格ラインに届いたか。練習は null なので「届いていない」と同じ扱い）。
+    今解いた回と「次の回を解く」の回は、上の「次にやること」にもうあるので外す。
+  */
+  const roadmapSteps = recommendNext({
+    where: "result",
+    exam: "fe",
+    passed: result.passed === true,
+    exclude: [stepHref("fe", `/sets/${data.setId}`), next ? stepHref("fe", `/sets/${next.id}`) : null],
+  });
 
   /*
     解説を開いている問題の番号。最初は「不正解の問題」だけを開いておきます。
@@ -491,6 +509,9 @@ function ResultView({ data, sets }: { data: ResultData; sets: readonly SetRef[] 
           );
         })}
       </section>
+
+      {/* 次のステップ（解説のあと、いちばん下のボタンの上。すすめるものがなければ何も出ない） */}
+      <RoadmapNextSteps steps={roadmapSteps} currentExam="fe" className="mt-8" />
 
       <div className="mt-8 flex flex-wrap gap-3">
         <LinkButton href={`/sets/${data.setId}`}>もう一度解く</LinkButton>

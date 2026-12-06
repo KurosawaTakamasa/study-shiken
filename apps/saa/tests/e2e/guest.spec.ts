@@ -11,6 +11,8 @@
     4. 模擬試験の第1回は時間（残り時間）が出る
     5. ゲストが解けない回（第2回）・1問ずつ・マイページは、ログインの案内になる
     6. 知らない回の URL は 404
+    7. 次のステップ（G-4。2026-12-06）：3 の結果の画面のいちばん下と、「〜とは？」の記事の最後（「関連する記事」の上）に、
+       カード（packages/ui/src/NextSteps.tsx）が出る。中身は答え方（目安に届いたか）で変わるので、数は「1つ以上」だけ確かめる
 */
 import { expect, test } from "@playwright/test";
 
@@ -76,6 +78,24 @@ test("ゲストで分野1の練習 第1回を解くと、採点されて解説�
   await expect(page.getByText("このサイトの目安").first()).toBeVisible();
   // 解説の欄（分類・正解・解説）が、問題の数だけある
   await expect(page.getByTestId("answer-sections")).toHaveCount(10);
+  // 次のステップ（G-4）：画面のいちばん下に、1つ以上のカード
+  const roadmap = page.getByTestId("roadmap-next");
+  await expect(roadmap.getByRole("heading", { name: "次のステップ" })).toBeVisible();
+  expect(await roadmap.getByTestId("roadmap-next-card").count()).toBeGreaterThan(0);
+});
+
+test("次のステップ（G-4）：「〜とは？」の記事の最後、「関連する記事」の上にカードが出て、その記事そのものはすすめない", async ({ page }) => {
+  await page.goto(`/articles/${EXAM}-overview`);
+  const roadmap = page.getByTestId("roadmap-next");
+  await expect(roadmap.getByRole("heading", { name: "次のステップ" })).toBeVisible();
+  const cards = roadmap.getByTestId("roadmap-next-card");
+  expect(await cards.count()).toBeGreaterThan(0);
+  // 今読んでいる記事へのリンクはない（exclude で外す）
+  await expect(roadmap.locator(`a[href$="/articles/${EXAM}-overview"]`)).toHaveCount(0);
+  // 「関連する記事」より上にある（ページの中の縦の位置で比べる）
+  const roadmapBox = await roadmap.boundingBox();
+  const relatedBox = await page.getByRole("heading", { name: "関連する記事" }).boundingBox();
+  expect(roadmapBox && relatedBox && roadmapBox.y < relatedBox.y).toBe(true);
 });
 
 test("模擬試験の第1回は、残り時間が出る", async ({ page }) => {

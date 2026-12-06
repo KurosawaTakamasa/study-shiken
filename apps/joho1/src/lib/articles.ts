@@ -23,6 +23,7 @@
        例のプログラムやデータは自分で作り、計算を確かめてから載せる
 */
 
+import type { Tag } from "@study-shiken/roadmap/topics";
 import type { Metadata } from "next";
 
 import { SITE_NAME } from "./brand";
@@ -55,6 +56,12 @@ export type ArticleMeta = {
    * 試験の全体の話（試験の形・勉強法）は空にする（空どうしは、たがいに関連する記事にする）。
    */
   relatedAreas?: readonly number[];
+  /**
+   * 記事の話題（packages/roadmap の Tag。G-4。2026-12-06）。記事の最後の「次のステップ」で、
+   * 話題に合う練習の回と、範囲の重なるほかの試験を選ぶのに使う（packages/roadmap の recommendNext）。
+   * 書かないときは、この試験の話題（roadmap の nodes.ts の tags）を使う。
+   */
+  tags?: readonly Tag[];
 };
 
 /** 説明（description）の長さの上限。検索結果では、長いと後ろが「…」で切れるため */
@@ -71,6 +78,7 @@ export const ARTICLES: ArticleMeta[] = [
       "共通テスト「情報Ⅰ」は60分・100点。2027年の試験の日程と時間割、出題の方針、これまでの試験の大問の形（第1問〜第4問）を、大学入試センターの資料をもとにまとめました。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["programming", "algorithm", "data", "network", "security"],
   },
   {
     slug: "joho1-program-notation",
@@ -80,6 +88,7 @@ export const ARTICLES: ArticleMeta[] = [
       "情報Ⅰのプログラム表記（共通テスト用プログラム表記）の読み方。配列の添字の始まり、÷と％の違い、条件分岐と繰り返しの｜と⎿、表示するの使い方を、自作の例でたどります。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["programming", "algorithm"],
     relatedAreas: [3],
   },
   {
@@ -90,6 +99,7 @@ export const ARTICLES: ArticleMeta[] = [
       "情報Ⅰのデータの活用でよく問われる、箱ひげ図と四分位数、散布図と相関係数、回帰直線と残差、相関と因果の違いを、自作の例と計算で説明します。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["data"],
     relatedAreas: [4],
   },
   {
@@ -100,6 +110,7 @@ export const ARTICLES: ArticleMeta[] = [
       "情報Ⅰの画像・音のデータ量の計算、可逆圧縮と非可逆圧縮、ユニバーサルデザイン、IPアドレスとDNS、情報セキュリティの3要素と認証を、計算の例つきでまとめました。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["network", "security"],
     relatedAreas: [1, 2, 4],
   },
   {
@@ -110,6 +121,7 @@ export const ARTICLES: ArticleMeta[] = [
       "共通テスト「情報Ⅰ」の勉強の進め方。試験までの時期ごとにやること、配点から考える分野の配分、模擬試験・論点の練習・用語の使い分けを提案します。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["programming", "algorithm", "data", "network", "security"],
   },
 ];
 

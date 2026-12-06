@@ -31,6 +31,8 @@
     ・studied（もう勉強している試験）は、「次の試験」としては後ろへ回す（出さないのではなく、ほかが足りないときに出す）。
     ・tags を渡さないときは、その試験の tags（nodes.ts）を使う。
     ・今の試験が公開中でない（予定・知らない id）ときは、何も返さない。
+    ・exclude に渡した href は出さない（G-4。2026-12-06）。画面にもう同じリンクがあるもの（今読んでいる記事・今解いた回・
+      「次の回を解く」・苦手な分野の練習）を2度出さないためです。外したぶんは、下の候補から繰り上げて3つまで埋めます。
 */
 
 import { EDGES, type Edge } from "./edges";
@@ -49,12 +51,30 @@ export type RecommendContext = {
   /** 今いる試験（記事・結果の試験。マイページでは、いちばん最近解いた試験） */
   exam: ExamId;
   /** 話題（記事のタグ・結果で苦手だった分野の話題）。なければ試験の tags を使う */
-  tags?: Tag[];
+  tags?: readonly Tag[];
   /** 結果の画面で、合格の目安に届いたか */
   passed?: boolean;
   /** もう勉強している試験（ログイン中は API の overview、共通テストは localStorage から） */
-  studied?: ExamId[];
+  studied?: readonly ExamId[];
+  /**
+   * 出さないリンク（完全な URL。stepHref で作る）。画面の中に同じ行き先のリンクがもうあるときに渡す
+   * （例：記事のページでは、その記事そのもの。結果の画面では、今解いた回と「次の回を解く」の回）。
+   * null は無視する（stepHref の返り値や「次の回がないとき」を、そのまま並べて渡せるように）。
+   */
+  exclude?: readonly (string | null | undefined)[];
 };
+
+/**
+ * 試験のアプリの中のページの、完全な URL を作る（exclude に渡す値を、recommendNext の href と同じ形にするため）。
+ *
+ * @param exam 試験
+ * @param path アプリの中の道（"/sets/clf-p1-01" のように / から）
+ * @returns 完全な URL。公開中でない試験なら null
+ */
+export function stepHref(exam: ExamId, path: string): string | null {
+  const node = getNode(exam);
+  return node && isLive(node) ? `${node.url}${path}` : null;
+}
 
 /** すすめるもの1つ */
 export type NextStep = {
@@ -171,13 +191,14 @@ function overviewStep(node: LiveExamNode, isNextExam: boolean): NextStep | null 
 }
 
 /**
- * 候補を上から順に見て、同じ href を外し、最大 MAX_STEPS 個にする。
+ * 候補を上から順に見て、同じ href と exclude の href を外し、最大 MAX_STEPS 個にする。
  *
  * @param candidates すすめる順に並べた候補（null は「その候補はない」）
+ * @param exclude 出さない href（はじめから「もう出した」ことにして外す）
  * @returns 画面に出すもの
  */
-function takeUnique(candidates: (NextStep | null)[]): NextStep[] {
-  const seen = new Set<string>();
+function takeUnique(candidates: (NextStep | null)[], exclude: readonly string[] = []): NextStep[] {
+  const seen = new Set<string>(exclude);
   const result: NextStep[] = [];
   for (const step of candidates) {
     if (!step || seen.has(step.href)) continue;
@@ -201,20 +222,25 @@ export function recommendNext(ctx: RecommendContext): NextStep[] {
   if (!current || !isLive(current)) return [];
 
   const tags = ctx.tags && ctx.tags.length > 0 ? ctx.tags : current.tags;
-  const practices = practicesFor(current.id, tags).map((link) => practiceStep(current, link, ctx.where));
+  // null・undefined を除いた、出さない href の並び（型ガード〈h is string〉で、ここから下は string の配列として扱える）
+  const exclude = (ctx.exclude ?? []).filter((h): h is string => typeof h === "string");
+  // 練習は、exclude を先に外しておく（記事では「練習は2つまで」と数えるので、外す前に数えると1つ足りなくなるため）
+  const practices = practicesFor(current.id, tags)
+    .map((link) => practiceStep(current, link, ctx.where))
+    .filter((step) => !exclude.includes(step.href));
   const exams = nextExams(current.id, ctx.studied);
 
   switch (ctx.where) {
     case "result": {
       if (!ctx.passed) {
-        return takeUnique([...practices, overviewStep(current, false)]);
+        return takeUnique([...practices, overviewStep(current, false)], exclude);
       }
       const first = exams[0];
       return takeUnique([
         ...exams.map(({ node, edge }) => examStep(node, edge)),
         first ? overviewStep(first.node, true) : null,
         ...practices,
-      ]);
+      ], exclude);
     }
     case "article": {
       // 記事のタグと範囲が重なる試験を先に（studied を後ろへ回した並びは、重なりが同じものの中で保つ）
@@ -228,9 +254,9 @@ export function recommendNext(ctx: RecommendContext): NextStep[] {
         ...ordered.map(({ node, edge }) => examStep(node, edge)),
         overviewStep(current, false),
         ...practices.slice(2),
-      ]);
+      ], exclude);
     }
     case "mypage":
-      return takeUnique([...exams.map(({ node, edge }) => examStep(node, edge)), ...practices]);
+      return takeUnique([...exams.map(({ node, edge }) => examStep(node, edge)), ...practices], exclude);
   }
 }

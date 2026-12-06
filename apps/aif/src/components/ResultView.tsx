@@ -15,6 +15,14 @@
       ゲストには、ログインなしで解ける回だけを勧める（解けない回を勧めても、開いた先でログインを求められるだけのため）。
     - 「苦手な分野を復習する」… いちばん正答率が低かった分野の、練習の第1回と解説記事へのリンク。
       回と記事の一覧はサーバー側（回のページ）で作って、名前と URL だけを受け取る（正解などは含まない）。
+
+  ■ 次のステップ（G-4。2026-12-06。docs/spec/17-growth.md 5-3。packages/ui/src/NextSteps.tsx）
+    解説のあと（画面のいちばん下）に、試験をまたぐ「次のステップ」を最大3つ出す（packages/roadmap の recommendNext）。
+    - 目安に届いた … 次の試験（SAA・CLF・AIB）と、その「〜とは？」の記事
+    - 届いていない … 同じ試験の、話題の練習と「〜とは？」の記事。上の「苦手な分野を復習する」はそのまま残し、
+      そこに出した練習・今解いた回・「次の回を解く」の回は exclude で外す（同じリンクを2度出さず、ほかの分野の練習を出すため）
+    「目安に届いたか」は、得点の下に書いている「本番の合格の目安は 1,000 点中 700 点」を正答率にした 70% で決める（AIF_PASS_RATE）。
+    採点の結果（GradedSet）には合否の値がないため。AWS の4試験（cert-core）の「このサイトの目安」も、同じく正答率で決めている。
 */
 
 import Link from "next/link";
@@ -23,10 +31,15 @@ import { useState } from "react";
 import { domainName } from "@study-shiken/aif-core/domains";
 import type { GradedSet } from "@study-shiken/aif-core/grading";
 import { LABELS, type PublicQuestion } from "@study-shiken/aif-core/types";
+import { recommendNext, stepHref } from "@study-shiken/roadmap/recommend";
+import { NextSteps } from "@study-shiken/ui/NextSteps";
 
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { AnswerSections } from "@/components/ExplanationView";
+
+/** 合格の目安の正答率（%）。得点の下の「1,000 点中 700 点」に合わせる。次のステップで「目安に届いたか」に使う */
+const AIF_PASS_RATE = 70;
 
 /** 結果の画面に出す「次の回」（ID と名前だけ） */
 export type NextSetLink = { id: string; title: string };
@@ -84,6 +97,13 @@ export function ResultView({
     .reduce<(typeof result.byDomain)[number] | null>((min, d) => (min === null || d.rate < min.rate ? d : min), null);
   const weakLinks = weakest && domainLinks ? domainLinks[weakest.domain] : undefined;
   const weakPractice = weakLinks?.practice && weakLinks.practice.id !== setId ? weakLinks.practice : null;
+  // 次のステップ（G-4。決め方はファイルの先頭の説明）
+  const roadmapSteps = recommendNext({
+    where: "result",
+    exam: "aif",
+    passed: result.rate >= AIF_PASS_RATE,
+    exclude: [setId, next?.id, weakPractice?.id].map((id) => (id ? stepHref("aif", `/sets/${id}`) : null)),
+  });
 
   /** 1問の解説を開く・閉じる */
   function toggle(id: string) {
@@ -269,6 +289,9 @@ export function ResultView({
           })}
         </ol>
       </section>
+
+      {/* 次のステップ（いちばん下。すすめるものがなければ何も出ない） */}
+      <NextSteps steps={roadmapSteps} currentExam="aif" />
     </div>
   );
 }

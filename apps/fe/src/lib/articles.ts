@@ -20,6 +20,7 @@
     4. 説明（description）は 120 文字以内にする（下の ARTICLE_DESCRIPTION_MAX_LENGTH。articles.test.ts で確かめる）
 */
 
+import type { Tag } from "@study-shiken/roadmap/topics";
 import type { Metadata } from "next";
 
 // "./brand" と相対パス（このファイルから見た場所）で書いているのは、単体テスト（articles.test.ts）からも読めるようにするためです。
@@ -49,6 +50,12 @@ export type ArticleMeta = {
    * readonly ＝ 「この配列は書き換えない」という印
    */
   relatedSubCategories?: readonly SubCategory[];
+  /**
+   * 記事の話題（packages/roadmap の Tag。G-4。2026-12-06）。記事の最後の「次のステップ」で、
+   * 話題に合う練習の回と、範囲の重なるほかの試験を選ぶのに使う（packages/roadmap の recommendNext）。
+   * 書かないときは、この試験の話題（roadmap の nodes.ts の tags）を使う。
+   */
+  tags?: readonly Tag[];
 };
 
 /**
@@ -81,6 +88,7 @@ export const ARTICLES: ArticleMeta[] = [
     // 2026-11-23：CBT の段落から時間配分の記事へのリンクを足した（「基本情報 科目b」はこの記事が受け持つ。docs/spec/03-features.md 9-1）
     // 2026-11-28：CBT 休止の記事へのリンクを足した
     updated: "2026-11-28",
+    tags: ["algorithm", "programming", "security"],
   },
   {
     slug: "kamoku-b-passing-score",
@@ -89,6 +97,7 @@ export const ARTICLES: ArticleMeta[] = [
       "基本情報技術者試験の科目Bは1,000点満点で600点以上が合格の基準です。採点は IRT（項目応答理論）で「配点割合はない」ため、何問正解で合格とは言い切れません。その理由と練習での目標の考え方を、IPA の公式資料をもとに説明します。",
     published: "2026-11-18",
     updated: "2026-11-18",
+    tags: ["algorithm", "programming", "security"],
   },
   {
     slug: "kamoku-b-past-questions",
@@ -97,6 +106,7 @@ export const ARTICLES: ArticleMeta[] = [
       "科目Bの過去問として IPA が公開しているのは、サンプル問題、その20問セット、令和5〜8年度の公開問題（各6問）です。公開日・問題数・解説の有無の一覧と、解く順番、足りない分の練習の選び方をまとめました。",
     published: "2026-11-21",
     updated: "2026-11-21",
+    tags: ["algorithm", "programming", "security"],
     // relatedSubCategories は書かない（試験の全体の話なので、「今日の1問」は分野を問わず新しいものを並べる）
   },
   {
@@ -108,6 +118,7 @@ export const ARTICLES: ArticleMeta[] = [
     // 2026-11-21：「全体の流れ」に勉強時間の記事、「教材の選び方」に過去問の記事へのリンクを足した
     // 2026-11-24：「処理の型を知る」の終わりに、探索・整列の記事へのリンクを足した
     updated: "2026-11-24",
+    tags: ["algorithm", "programming", "security"],
     relatedSubCategories: ["basic", "control", "array"],
   },
   {
@@ -119,6 +130,7 @@ export const ARTICLES: ArticleMeta[] = [
     // 2026-11-23：「進み具合の確かめ方」に、連続学習日数・学習日記・結果のシェアの段落を足した
     // 2026-11-28：CBT 休止のお知らせから休止期間の記事へのリンクを足した
     updated: "2026-11-28",
+    tags: ["algorithm", "programming", "security"],
     // 計画の最初の段階（読める・追える）で解く、基本・制御・配列の問題を並べる（勉強法の記事と同じ）
     relatedSubCategories: ["basic", "control", "array"],
   },
@@ -130,6 +142,7 @@ export const ARTICLES: ArticleMeta[] = [
     published: "2026-11-18",
     // 2026-11-21：「普段のプログラム言語と違うところ」に、クラスの記事と二分木・グラフの記事へのリンク（7.「.」の説明を含む）を足した
     updated: "2026-11-25",
+    tags: ["algorithm", "programming"],
     relatedSubCategories: ["basic", "control", "array"],
   },
   {
@@ -141,6 +154,7 @@ export const ARTICLES: ArticleMeta[] = [
     // 2026-11-21：「繰返し・配列・関数の呼出しでの書き方」の再帰のところに、再帰の記事へのリンクを足した
     // 2026-11-22：「自分の表を、実行結果と見比べる」に、問題の解説に付いたトレース表で答え合わせする方法を足した
     updated: "2026-11-25",
+    tags: ["algorithm", "programming"],
     relatedSubCategories: ["control", "array", "recursion"],
   },
   {
@@ -153,6 +167,7 @@ export const ARTICLES: ArticleMeta[] = [
     // 2026-11-21：同じ表の木・グラフに二分木・グラフの記事へのリンクを付け、クラス・オブジェクトの行（クラスの記事へのリンク）を足した
     // 2026-11-24：同じ表の探索・整列に、探索・整列の記事へのリンクを付けた
     updated: "2026-11-24",
+    tags: ["algorithm", "programming"],
     relatedSubCategories: ["search", "sort", "recursion"], // 記事の「処理の型」の章で取り上げる探索・整列・再帰
   },
   {
@@ -162,6 +177,7 @@ export const ARTICLES: ArticleMeta[] = [
       "科目Bの探索のプログラムを、記事専用の例題2問で説明します。二分探索の low・high・mid の動きを表で追う方法、「÷ 2 の商」や繰返しの条件などのよくある間違い、比べる回数の違いもまとめました。",
     published: "2026-11-24",
     updated: "2026-11-24",
+    tags: ["algorithm", "programming"],
     relatedSubCategories: ["search"],
   },
   {
@@ -171,6 +187,7 @@ export const ARTICLES: ArticleMeta[] = [
       "科目Bの整列のプログラムを、外側の繰返しの1周ごとに配列を書く表で説明します。3つの整列で1周ごとに決まることの違い、2つの配列をそろえて並べかえる例題、よくある間違いもまとめました。",
     published: "2026-11-24",
     updated: "2026-11-24",
+    tags: ["algorithm", "programming"],
     relatedSubCategories: ["sort"],
   },
   {
@@ -180,6 +197,7 @@ export const ARTICLES: ArticleMeta[] = [
       "科目Bの再帰のプログラムを、呼出しを1行ずつ表に書き、字下げで深さを表して追う方法を説明します。出力の順を問う例題を最後まで追い、終わる条件の見落としなどのよくある間違いと、全部を追わずに済ませる工夫も紹介します。",
     published: "2026-11-21",
     updated: "2026-11-21",
+    tags: ["algorithm", "programming"],
     relatedSubCategories: ["recursion"],
   },
   {
@@ -189,6 +207,7 @@ export const ARTICLES: ArticleMeta[] = [
       "スタックとキューの違い、配列で作るときに見る先頭・末尾の位置と空の条件、連結リストの参照のたどり方を、記事専用の例題2問で説明します。参照の付け替えの順や、空のときの扱いなど、よくある間違いもまとめました。",
     published: "2026-11-21",
     updated: "2026-11-21",
+    tags: ["algorithm", "programming"],
     relatedSubCategories: ["stack-queue", "list"],
   },
   {
@@ -199,6 +218,7 @@ export const ARTICLES: ArticleMeta[] = [
       "科目Bのクラスやメンバ変数・メソッド・コンストラクタの意味を、インスタンスごとに箱を書く表で説明します。2つのインスタンスを作る例題を追い、同じインスタンスを指す変数や未定義の参照など、よくある間違いもまとめました。",
     published: "2026-11-21",
     updated: "2026-11-21",
+    tags: ["algorithm", "programming"],
     relatedSubCategories: ["oop"],
   },
   {
@@ -208,6 +228,7 @@ export const ARTICLES: ArticleMeta[] = [
       "二分木を配列で表すときの要素番号と左右の子の対応、グラフを表す隣接行列（二次元配列）の読み方を、記事専用の例題2問で説明します。再帰で木をたどる出力の順、行と列の取り違えなど、よくある間違いもまとめました。",
     published: "2026-11-21",
     updated: "2026-11-21",
+    tags: ["algorithm", "programming"],
     relatedSubCategories: ["tree-graph"],
   },
   {
@@ -217,6 +238,7 @@ export const ARTICLES: ArticleMeta[] = [
       "基本情報技術者試験の科目Bでは、20問のうち4問が情報セキュリティの問題です。公開されている問題に出た場面の整理、問題文の読み方（何を守るか・どこがルールと食い違うか）、科目Aとの重なりを、例題つきで説明します。",
     published: "2026-11-18",
     updated: "2026-11-18",
+    tags: ["security"],
     relatedSubCategories: ["management", "auth", "incident", "threat"],
   },
   {
@@ -230,6 +252,7 @@ export const ARTICLES: ArticleMeta[] = [
     //   （Search Console で 10.8位。docs/research/seo-gsc-2026-11-23.md の提案1）
     // 2026-11-28：CBT 休止のお知らせから休止期間の記事へのリンクを足した
     updated: "2026-11-28",
+    tags: ["algorithm", "programming", "security"],
   },
   {
     slug: "kamoku-b-cbt-suspension",
@@ -239,6 +262,7 @@ export const ARTICLES: ArticleMeta[] = [
       "基本情報技術者試験のCBTは2026年12月28日〜2027年1月下旬に一時休止します。12月27日までの年内受験やバウチャー、再受験の30日ルール、再開までの科目Bの勉強計画をIPA公式資料をもとにまとめました。",
     published: "2026-11-28",
     updated: "2026-11-28",
+    tags: ["algorithm", "programming", "security"],
   },
 ];
 

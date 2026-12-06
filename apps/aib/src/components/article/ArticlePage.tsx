@@ -30,6 +30,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { recommendNext, stepHref } from "@study-shiken/roadmap/recommend";
+import { NextSteps } from "@study-shiken/ui/NextSteps";
 import { analyzeTable, bodyCellClass, headCellClass, nodeText } from "@study-shiken/ui/table-layout";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -93,6 +95,18 @@ export function ArticlePage({
   const url = `${SITE.siteOrigin}/articles/${article.slug}`;
   // この記事以外の記事を、関係の深い「関連する記事」と、それ以外の「ほかの記事」に分ける（決め方は splitRelatedArticles の説明）
   const { related, others } = splitRelatedArticles(slug);
+  /*
+    次のステップ（G-4。2026-12-06。docs/spec/17-growth.md 5-3）：記事の話題（tags）に合う練習の回・範囲の重なるほかの試験・
+    この試験の「〜とは？」の記事から、最大3つ（packages/roadmap の recommendNext）。
+    studied（もう勉強している試験）は渡さない。記事は、だれが見ても同じ HTML（静的・キャッシュ）にするので、人ごとのデータを使わないためです。
+    今読んでいる記事そのもの（「〜とは？」の記事を読んでいるとき）は、exclude で外す。
+  */
+  const nextSteps = recommendNext({
+    where: "article",
+    exam: "aib",
+    tags: article.tags,
+    exclude: [stepHref("aib", `/articles/${article.slug}`)],
+  });
 
   /*
     構造化データ（src/components/JsonLd.tsx の説明を参照）。
@@ -202,6 +216,9 @@ export function ArticlePage({
           </section>
         </div>
       </article>
+
+      {/* 次のステップ（「関連する記事」の上。すすめるものがなければ何も出ない。packages/ui/src/NextSteps.tsx） */}
+      <NextSteps steps={nextSteps} currentExam="aib" className="mt-8" />
 
       {/*
         関連する記事への案内（2026-11-25 の SEO の更新）。関係の深い記事を先に出し、次に読む記事を見つけやすくする。

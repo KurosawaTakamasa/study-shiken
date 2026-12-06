@@ -15,6 +15,14 @@
   ここに届く正解・解説は、提出のあとにサーバー（サーバーアクション submitExam）が返したものです。
   結果はサーバーには残らず、この端末の localStorage にだけ残ります（ExamRunner が保存する）。
   "use client" にしているのは、解説の開け閉め（状態）を持つためです。
+
+  ■ 次のステップ（G-4。2026-12-06。docs/spec/17-growth.md 5-3。packages/ui/src/NextSteps.tsx）
+    解説のあと（画面のいちばん下）に「次のステップ」を最大3つ出す（packages/roadmap の recommendNext）。
+    共通テストには合格の目安がなく、この画面も「目安に届いたか」の値を持たない（得点を本番に換算していない）ので、
+    passed は渡さない ＝「届いたか分からない」として、この試験の話題の練習と「〜とは？」の記事を出す
+    （ほかの試験〈基本情報〉へのすすめは、入口や記事の「次のステップ」に任せる）。
+    今解いた回と「次の回を解く」の回は exclude で外す。上の「得点の割合が低かったところを練習する」は今のまま
+    （論点のページと分野の練習の一覧へのリンクで、回への直接のリンクではないので、行き先は重ならない）。
 */
 
 import Link from "next/link";
@@ -24,6 +32,8 @@ import type { GradedSet } from "@study-shiken/joho1-core/grading";
 import { questionLabels, type SetSection } from "@study-shiken/joho1-core/sets";
 import { areaName, type AreaId } from "@study-shiken/joho1-core/topics";
 import type { PublicQuestion } from "@study-shiken/joho1-core/types";
+import { recommendNext, stepHref } from "@study-shiken/roadmap/recommend";
+import { NextSteps } from "@study-shiken/ui/NextSteps";
 
 import { GradedDetail } from "@/components/GradedDetail";
 import { LOCAL_NOTE } from "@/components/GuestRecordList";
@@ -90,6 +100,7 @@ function weakest<T extends { points: number; earned: number }>(items: T[]): T | 
  * @param props.relatedWords 問題ごとの関係する用語（解説の下に、用語のページへのリンクとして出す）
  * @param props.nextSet 次に解く回（最後の回なら null。「次の回を解く」を出さない）
  * @param props.studyLinks 分野の記事と論点のページ（省略すると、苦手な分野・論点の案内を出さない）
+ * @param props.setId 今解いた回の ID（次のステップで、今の回を2度すすめないため。省略できる）
  */
 export function ResultView({
   result,
@@ -100,6 +111,7 @@ export function ResultView({
   relatedWords = {},
   nextSet = null,
   studyLinks,
+  setId,
 }: {
   result: GradedSet;
   questions: PublicQuestion[];
@@ -109,6 +121,7 @@ export function ResultView({
   relatedWords?: RelatedWordMap;
   nextSet?: NextSetRef | null;
   studyLinks?: StudyLinks;
+  setId?: string;
 }) {
   const [open, setOpen] = useState<Set<string>>(() => new Set(result.questions.filter((q) => q.earned < q.points).map((q) => q.id)));
   const byId = new Map(questions.map((q) => [q.id, q]));
@@ -129,6 +142,12 @@ export function ResultView({
     topicScores.set(t, { id: t, points: cur.points + g.points, earned: cur.earned + g.earned });
   }
   const weakTopic = weakest([...topicScores.values()]);
+  // 次のステップ（G-4。決め方はファイルの先頭の説明。passed は渡さない）
+  const roadmapSteps = recommendNext({
+    where: "result",
+    exam: "joho1",
+    exclude: [setId, nextSet?.id].map((id) => (id ? stepHref("joho1", `/sets/${id}`) : null)),
+  });
 
   /** 1問の解説を開く・閉じる */
   function toggle(id: string) {
@@ -269,6 +288,9 @@ export function ResultView({
           })}
         </ol>
       </section>
+
+      {/* 次のステップ（いちばん下。すすめるものがなければ何も出ない） */}
+      <NextSteps steps={roadmapSteps} currentExam="joho1" />
     </div>
   );
 }

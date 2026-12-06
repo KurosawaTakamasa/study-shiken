@@ -33,7 +33,8 @@
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "@study-shiken/roadmap": "*"
   },
   "devDependencies": {
     "@aws-amplify/backend": "^1.25.1",

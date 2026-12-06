@@ -21,7 +21,8 @@ const nextConfig: NextConfig = {
       packages/cert-core … AWS 認定の試験の設定・採点・回の組み方（AWS-6）
       packages/aif-core  … cert-core が解説の部品の形を借りている（packages/cert-core/src/explanation.ts）
   */
-  transpilePackages: ["@study-shiken/ui", "@study-shiken/cert-ui", "@study-shiken/cert-core", "@study-shiken/aif-core"],
+  // @study-shiken/roadmap（試験の地図）も同じく変換する（G-4。2026-12-06。共通の部品の「次のステップ」〈NextSteps〉が読むため）
+  transpilePackages: ["@study-shiken/ui", "@study-shiken/cert-ui", "@study-shiken/cert-core", "@study-shiken/aif-core", "@study-shiken/roadmap"],
   /*
     ■ Service Worker（public/sw.js）の配り方（PWA。2026-11-29。Next.js の公式の手順〈progressive-web-apps.md〉に合わせた）
     Content-Type … JavaScript のファイルとして読ませる（違う種類と判断されると、Service Worker として登録できない）

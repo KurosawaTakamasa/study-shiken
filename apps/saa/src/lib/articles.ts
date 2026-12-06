@@ -19,6 +19,7 @@
        解く前に正解が見えてしまう。CLAUDE.md の「絶対に守るルール」1）
 */
 
+import type { Tag } from "@study-shiken/roadmap/topics";
 import type { Metadata } from "next";
 
 import { articlePageMetadata } from "./seo";
@@ -46,6 +47,12 @@ export type ArticleMeta = {
    * 試験の全体の話（概要・合格点・勉強法）は空にする（空どうしは、たがいに関連する記事にする）。
    */
   relatedDomains?: readonly number[];
+  /**
+   * 記事の話題（packages/roadmap の Tag。G-4。2026-12-06）。記事の最後の「次のステップ」で、
+   * 話題に合う練習の回と、範囲の重なるほかの試験を選ぶのに使う（packages/roadmap の recommendNext）。
+   * 書かないときは、この試験の話題（roadmap の nodes.ts の tags）を使う。
+   */
+  tags?: readonly Tag[];
 };
 
 /** 説明（description）の長さの上限。検索結果では、長いと後ろが「…」で切れるため */
@@ -61,6 +68,7 @@ export const ARTICLES: ArticleMeta[] = [
       "AWS 認定 ソリューションアーキテクト アソシエイト（SAA-C03）は、65問・130分で、720点以上が合格の試験です。試験の形式・4つの分野・合格の条件・受験料・受け方を、AWS の公式資料をもとにまとめました。",
     published: "2026-12-03",
     updated: "2026-12-03",
+    tags: ["cloud", "security", "network"],
   },
   {
     slug: "saa-domains",
@@ -70,6 +78,7 @@ export const ARTICLES: ArticleMeta[] = [
       "SAA-C03 の4つの分野（セキュア 30%・レジリエント 26%・高パフォーマンス 24%・コスト最適化 20%）のタスクと、学ぶときの要点を、AWS の試験ガイドをもとに表でまとめました。",
     published: "2026-12-03",
     updated: "2026-12-03",
+    tags: ["cloud", "security", "network"],
     relatedDomains: [1, 2, 3, 4],
   },
   {
@@ -80,6 +89,7 @@ export const ARTICLES: ArticleMeta[] = [
       "SAA-C03 は 100〜1,000 のスコアで 720 以上が合格です。換算スコア・分野ごとの足切りがない補整型の採点・採点されない15問のしくみと、練習での目標の立て方を説明します。",
     published: "2026-12-03",
     updated: "2026-12-03",
+    tags: ["cloud", "security", "network"],
   },
   {
     slug: "saa-study-method",
@@ -89,6 +99,7 @@ export const ARTICLES: ArticleMeta[] = [
       "SAA-C03 の問題は、どの選択肢も動きそうに見えるのが特徴です。要件と「最優先の制約」の読み方と、分野別の練習・1問ずつ・模擬試験を使う勉強の進め方を提案します。",
     published: "2026-12-03",
     updated: "2026-12-03",
+    tags: ["cloud", "security", "network"],
   },
   {
     slug: "saa-iam-policy",
@@ -98,6 +109,7 @@ export const ARTICLES: ArticleMeta[] = [
       "IAM ポリシーの JSON（Effect・Action・Resource・Condition・Principal）の読み方と、明示的な Deny が優先される評価の順序、SCP・アクセス許可の境界の効き方を、例を読みながら説明します。",
     published: "2026-12-03",
     updated: "2026-12-03",
+    tags: ["security"],
     relatedDomains: [1],
   },
 ];

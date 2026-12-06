@@ -17,6 +17,7 @@
        CLAUDE.md の「絶対に守るルール」1）
 */
 
+import type { Tag } from "@study-shiken/roadmap/topics";
 import type { Metadata } from "next";
 
 import { pageMetadata } from "./seo";
@@ -44,6 +45,12 @@ export type ArticleMeta = {
    * 試験の全体の話（概要・合格点・勉強法）は空にする（空どうしは、たがいに関連する記事にする）。
    */
   relatedDomains?: readonly number[];
+  /**
+   * 記事の話題（packages/roadmap の Tag。G-4。2026-12-06）。記事の最後の「次のステップ」で、
+   * 話題に合う練習の回と、範囲の重なるほかの試験を選ぶのに使う（packages/roadmap の recommendNext）。
+   * 書かないときは、この試験の話題（roadmap の nodes.ts の tags）を使う。
+   */
+  tags?: readonly Tag[];
 };
 
 /** 説明（description）の長さの上限。検索結果では、長いと後ろが「…」で切れるため */
@@ -60,6 +67,7 @@ export const ARTICLES: ArticleMeta[] = [
       "AWS 認定 AI プラクティショナー（AIF-C01）は、65問・90分で、700点以上が合格の入門の認定です。試験の形式・5つの分野・合格の条件・受け方を、AWS の公式資料をもとにまとめました。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["ai", "cloud", "security"],
   },
   {
     slug: "aif-domains",
@@ -69,6 +77,7 @@ export const ARTICLES: ArticleMeta[] = [
       "AWS 認定 AI プラクティショナーの5つの分野（AI と ML の基礎・GenAI の基礎・基盤モデルの応用・責任ある AI・セキュリティとガバナンス）の課題と、学ぶときの要点をまとめました。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["ai", "cloud", "security"],
     relatedDomains: [1, 2, 3, 4, 5],
   },
   {
@@ -79,6 +88,7 @@ export const ARTICLES: ArticleMeta[] = [
       "AWS 認定 AI プラクティショナーは 1,000点中 700点以上で合格です。スケールスコア・分野ごとの足切りがない採点・採点されない15問のしくみと、練習での目標の立て方を説明します。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["ai", "cloud", "security"],
   },
   {
     slug: "aif-study-method",
@@ -88,6 +98,7 @@ export const ARTICLES: ArticleMeta[] = [
       "AIF-C01 の対象者と前提の知識、勉強しなくてよい範囲外の作業を試験ガイドで確かめ、分野別の練習から模擬試験へ進む勉強の進め方を提案します。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["ai", "cloud", "security"],
   },
   // 2026-11-29 に足した、分野ごとの記事（分野の順）
   {
@@ -98,6 +109,7 @@ export const ARTICLES: ArticleMeta[] = [
       "AIF-C01 で問われる AWS の AI サービス（Comprehend・Rekognition・Textract・Transcribe・Translate・Polly・Lex など）の役割を、入力と出力の早見表で整理します。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["ai", "cloud"],
     relatedDomains: [1],
   },
   {
@@ -108,6 +120,7 @@ export const ARTICLES: ArticleMeta[] = [
       "機械学習の開発の流れ（データの準備・学習・評価・デプロイ・監視）と、教師あり・教師なし・強化学習の違い、リアルタイム・バッチなど4つの推論の種類を、AIF-C01 の分野1に沿って表でまとめました。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["ai"],
     relatedDomains: [1],
   },
   {
@@ -118,6 +131,7 @@ export const ARTICLES: ArticleMeta[] = [
       "正解率・適合率・再現率・F1・AUC、回帰の MAE・RMSE、生成 AI の ROUGE・BLEU・BERTScore、人による評価と LLM-as-a-judge の意味と使い分けを、AIF-C01 の出題範囲に沿ってまとめました。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["ai", "data"],
     relatedDomains: [1,  3],
   },
   {
@@ -128,6 +142,7 @@ export const ARTICLES: ArticleMeta[] = [
       "Amazon Bedrock の基本を、AWS 認定 AI プラクティショナー（AIF-C01）向けにまとめました。基盤モデルの選び方、ナレッジベース（RAG）、エージェント、ガードレール、料金の考え方を表で説明します。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["ai", "cloud"],
     relatedDomains: [2,  3],
   },
   {
@@ -138,6 +153,7 @@ export const ARTICLES: ArticleMeta[] = [
       "RAG（検索拡張生成）のしくみを、埋め込み・ベクトルデータベース・検索・生成の順に図で説明し、ファインチューニング・継続的な事前トレーニングとの使い分けを AWS の公式資料をもとにまとめました。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["ai", "cloud"],
     relatedDomains: [3],
   },
   {
@@ -148,6 +164,7 @@ export const ARTICLES: ArticleMeta[] = [
       "AIF-C01 の分野3で問われるプロンプトエンジニアリングを、ゼロショット・フューショット・思考の連鎖・プロンプトテンプレート、temperature などの推論パラメータ、インジェクションとジェイルブレイクの順にまとめました。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["ai"],
     relatedDomains: [3],
   },
   {
@@ -158,6 +175,7 @@ export const ARTICLES: ArticleMeta[] = [
       "AIF-C01 の分野4「責任ある AI」の要点。公平性・バイアス・説明可能性・ハルシネーションの考え方と、Bedrock のガードレール・SageMaker Clarify・Amazon A2I・モデルカードの使い分けを表で説明します。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["ai"],
     relatedDomains: [4],
   },
   {
@@ -168,6 +186,7 @@ export const ARTICLES: ArticleMeta[] = [
       "AIF-C01 の分野5で問われる、責任共有モデル・IAM・暗号化・PrivateLink・Amazon Macie・AWS Config・CloudTrail など、AI システムを守り管理するしくみとサービスをまとめました。",
     published: "2026-11-29",
     updated: "2026-11-29",
+    tags: ["security", "ai"],
     relatedDomains: [5],
   },
 ];

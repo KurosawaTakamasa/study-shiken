@@ -7,6 +7,7 @@
     2. 試験の行が「最近解いた順」に並び、開いた中（details）に、くわしい数字・苦手な分野・次にやること（最大3つ）がある
     3. まだ解いていない試験が「ほかの試験も始めてみる」に出る
     4. 何も解いていなければ、試験を選ぶ案内が出る
+    5. 次のステップ（G-4）：いちばん最近解いた試験から先の道（AWS AI → SAA など）が出る。何も解いていなければ出ない
 */
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -83,11 +84,21 @@ describe("OverviewView", () => {
     expect(html).toContain("登録なしで使うサイト");
   });
 
+  it("次のステップ：いちばん最近解いた試験（AWS AI）から先の試験を、PC とスマホの両方の形に出す", () => {
+    expect(html).toContain('data-testid="portal-roadmap"');
+    expect(html).toContain('data-testid="portal-roadmap-m"');
+    expect(html).toContain("いちばん最近解いたAWS AIから、次に進む道です。");
+    // AWS AI の次は SAA（step-up の道）。入口は試験のサイトではないので、リンクは完全な URL のまま
+    expect(html).toContain('href="https://saa.study-shiken.com"');
+    expect(html).toContain("ほかの試験");
+  });
+
   it("何も解いていなければ、試験を選ぶ案内を出し、試験の行は出さない", () => {
     const empty = renderToStaticMarkup(<OverviewView overview={{ streak: null, exams: [] }} now={NOW} />);
     expect(empty).toContain('data-testid="no-exams"');
     expect(empty).toContain("まだ記録がありません");
     expect(empty).not.toContain("exam-card-");
     expect(empty).not.toContain("ほかの試験も始めてみる");
+    expect(empty).not.toContain("portal-roadmap");
   });
 });

@@ -40,13 +40,15 @@
     "./HomeWelcome": "./src/HomeWelcome.tsx",
     "./InProgress": "./src/InProgress.tsx",
     "./BackupPanel": "./src/BackupPanel.tsx",
-    "./use-section-spy": "./src/use-section-spy.ts"
+    "./use-section-spy": "./src/use-section-spy.ts",
+    "./NextSteps": "./src/NextSteps.tsx"
   },
   "peerDependencies": {
     "next": "*",
     "react": "*"
   },
   "dependencies": {
-    "budoux": "0.10.3"
+    "budoux": "0.10.3",
+    "@study-shiken/roadmap": "*"
   }
 }

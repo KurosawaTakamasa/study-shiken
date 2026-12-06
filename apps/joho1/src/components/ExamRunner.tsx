@@ -183,6 +183,7 @@ export function ExamRunner({
         relatedWords={relatedWords}
         nextSet={nextSet}
         studyLinks={studyLinks}
+        setId={setId}
         onRestart={() => {
           setResult(null);
           setPhase("ready");

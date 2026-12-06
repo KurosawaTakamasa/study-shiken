@@ -26,11 +26,19 @@
 
   ■ 本番の点への換算はしない
     共通テストの平均点は年によって大きく動くので、「本番なら何点」とは言えません（docs/spec/11-biology.md 2-2）。
+
+  ■ 次のステップ（G-4。2026-12-06。docs/spec/17-growth.md 5-3。packages/ui/src/NextSteps.tsx）
+    解説のあと（画面のいちばん下）に「次のステップ」を出す（packages/roadmap の recommendNext）。
+    共通テストには合格の目安がなく、この画面も「目安に届いたか」の値を持たない（本番の点に換算していない）ので、passed は渡さない。
+    生物はほかの試験への道がないので、出るのはこの試験の練習と「〜とは？」の記事だけ。
+    今解いた回・「次の回を解く」の回・苦手な章の練習（上の案内にあるもの）は exclude で外す（同じリンクを2度出さないため）。
 */
 
 import Link from "next/link";
 import { useState } from "react";
 
+import { recommendNext, stepHref } from "@study-shiken/roadmap/recommend";
+import { NextSteps } from "@study-shiken/ui/NextSteps";
 import { fieldName, LECTURES, SKILLS, type FieldId } from "@study-shiken/bio-core/fields";
 import type { GradedPart, GradedSet, ScoreRow } from "@study-shiken/bio-core/grading";
 import { markNumbers } from "@study-shiken/bio-core/sets";
@@ -246,6 +254,12 @@ export function ResultView({
   const weak = weakestField(result.byField);
   const weakPractice = weak === null ? undefined : practiceByField[weak];
   const weakArticle = weak === null ? undefined : ARTICLES.find((a) => a.relatedDomains?.includes(weak));
+  // 次のステップ（G-4。決め方はファイルの先頭の説明。passed は渡さない）
+  const roadmapSteps = recommendNext({
+    where: "result",
+    exam: "bio",
+    exclude: [set.id, next?.id, weakPractice?.id].map((id) => (id ? stepHref("bio", `/sets/${id}`) : null)),
+  });
 
   /** 中問1つの解説を開く・閉じる */
   function toggle(id: string) {
@@ -400,6 +414,9 @@ export function ResultView({
           })}
         </ol>
       </section>
+
+      {/* 次のステップ（いちばん下。すすめるものがなければ何も出ない） */}
+      <NextSteps steps={roadmapSteps} currentExam="bio" />
     </div>
   );
 }

@@ -20,6 +20,8 @@
          2行め：最後に解いた日（「今日」「3日前」）・最近の正答率・合格の目安までの小さなバー
          2行めを押すと開き（details/summary）、受験の数・解いた問題の数・合格の目安の説明・苦手な分野・
          次にやること（最大3つ）・各試験のマイページへのリンクが出る
+    2.5 次のステップ（G-4。2026-12-06。docs/spec/17-growth.md 5-3）… いちばん最近解いた試験から先の道
+         （「CLF の次は SAA」など）を、試験の絵柄つきのカードで最大3つ（packages/roadmap の recommendNext・packages/ui の NextSteps）
     3. まだ解いていない試験 … 下にまとめて、小さなリンク（「ほかの試験も始めてみる」）にする
     4. 注記 … 連続学習日数の数え方と、ここに出ない試験（登録なしで使う共通テストなど）
        どの試験もまだ解いていなければ、2 の代わりに「試験を選ぶ」案内を出す
@@ -56,9 +58,11 @@ import type { ReactNode } from "react";
 
 import type { PortalExamOverview, PortalOverview } from "../../../../fe/shared/portal-overview";
 
+import { recommendNext, type NextStep } from "@study-shiken/roadmap/recommend";
 import type { ArtMotif } from "@study-shiken/ui/ExamArt";
 import { InProgressCards } from "@study-shiken/ui/InProgress";
 import { HSCROLL, HSCROLL_ITEM, LinkList, PillLinks, ProfileHeader, SectionHead, StatRow, ThumbCard } from "@study-shiken/ui/MobileParts";
+import { NextSteps } from "@study-shiken/ui/NextSteps";
 
 import { buttonClass } from "@/components/ui/Button";
 import { Notice } from "@/components/ui/Card";
@@ -103,11 +107,12 @@ export function OverviewView({ overview, now }: { overview: PortalOverview; now:
     return entry ? [{ item, entry }] : [];
   });
   const notStarted = notStartedExams(overview.exams);
+  const roadmap = roadmapSteps(rows);
 
   return (
     <>
       {/* スマホ・タブレットの見た目のときだけ出す、note のマイページの形（MobileOverview） */}
-      <MobileOverview overview={overview} rows={rows} notStarted={notStarted} now={now} />
+      <MobileOverview overview={overview} rows={rows} notStarted={notStarted} now={now} roadmap={roadmap} />
       {/* PC の見た目のときの形（今までの一覧）。スマホ・タブレットの見た目では隠す */}
       <div className="space-y-6 mob:hidden" data-testid="portal-mypage">
         <TodaySummary streak={overview.streak} />
@@ -135,6 +140,9 @@ export function OverviewView({ overview, now }: { overview: PortalOverview; now:
             </ul>
           </section>
         )}
+
+        {/* 次のステップ（G-4）。目印は PC の側を "portal-roadmap"、スマホの側を "portal-roadmap-m" に分ける（同じ目印を2つ作らないため） */}
+        <NextSteps steps={roadmap.steps} lead={roadmap.lead} testId="portal-roadmap" />
 
         {rows.length > 0 && notStarted.length > 0 && <NotStarted exams={notStarted} />}
         <GuestOnlyNote />
@@ -177,6 +185,30 @@ function InProgressSection({ overview, titleId, testId, mobile = false }: { over
 /** 試験の行（データと、入口の一覧の情報の組） */
 type Row = { item: PortalExamOverview; entry: ExamEntry };
 
+/**
+ * 次のステップ（G-4）：いちばん最近解いた試験から先の道を選ぶ（packages/roadmap の recommendNext。最大3つ）。
+ *   exam    … いちばん最近解いた試験（rows の先頭。最近解いた順に並んでいる）
+ *   studied … 記録のあるすべての試験（もう勉強している試験は「次の試験」の後ろへ回す）
+ *   exclude … API の「次にやること」（next）と同じ行き先は外す（同じリンクを2度出さないため）
+ * データは、この画面がもう持っている overview だけを使う（新しく読むものはない）。
+ * この部品はログインしている人のマイページ（PortalMyPage がログインを確かめてから出す）にだけ出るので、
+ * ログインしていない人には出ない。データはブラウザで API から読んだもので、ページの HTML には入らない。
+ *
+ * @param rows 記録のある試験の行（最近解いた順）
+ * @returns 出すもの（steps）と、見出しの下の説明（lead）。記録がなければ steps は空
+ */
+function roadmapSteps(rows: Row[]): { steps: NextStep[]; lead?: string } {
+  const latest = rows[0];
+  if (!latest) return { steps: [] };
+  const steps = recommendNext({
+    where: "mypage",
+    exam: latest.item.exam,
+    studied: rows.map((r) => r.item.exam),
+    exclude: rows.flatMap((r) => r.item.next.map((n) => n.href)),
+  });
+  return { steps, lead: `いちばん最近解いた${examShortLabel(latest.item.exam)}から、次に進む道です。` };
+}
+
 /** 「次にやること」のカードの数の上限（横に流すので、多すぎると最後まで見ない。試験をまたいで6つまで） */
 const MOBILE_NEXT_MAX = 6;
 
@@ -187,8 +219,21 @@ const MOBILE_NEXT_MAX = 6;
  * @param props.rows 記録のある試験の行（最近解いた順）
  * @param props.notStarted まだ解いていない試験
  * @param props.now 今の日時
+ * @param props.roadmap 次のステップ（roadmapSteps の結果。PC の側と同じもの）
  */
-function MobileOverview({ overview, rows, notStarted, now }: { overview: PortalOverview; rows: Row[]; notStarted: ExamEntry[]; now: Date }) {
+function MobileOverview({
+  overview,
+  rows,
+  notStarted,
+  now,
+  roadmap,
+}: {
+  overview: PortalOverview;
+  rows: Row[];
+  notStarted: ExamEntry[];
+  now: Date;
+  roadmap: { steps: NextStep[]; lead?: string };
+}) {
   const streak = overview.streak;
   // 次にやること：試験ごとのおすすめを、最近解いた試験から順に並べる（試験の名前を補足に添える）
   const nexts = rows.flatMap(({ item, entry }) => item.next.slice(0, NEXT_MAX).map((n) => ({ n, entry }))).slice(0, MOBILE_NEXT_MAX);
@@ -286,6 +331,9 @@ function MobileOverview({ overview, rows, notStarted, now }: { overview: PortalO
               </ul>
             </section>
           )}
+
+          {/* 次のステップ（G-4。PC の側と同じ中身。目印だけ分ける） */}
+          <NextSteps steps={roadmap.steps} lead={roadmap.lead} testId="portal-roadmap-m" />
 
           {/* 各試験の記録（各サイトのマイページ）への行。文字と「＞」だけの行（LinkList） */}
           <LinkList

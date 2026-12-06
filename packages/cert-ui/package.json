@@ -25,7 +25,8 @@
   },
   "dependencies": {
     "@study-shiken/cert-core": "*",
-    "@study-shiken/ui": "*"
+    "@study-shiken/ui": "*",
+    "@study-shiken/roadmap": "*"
   },
   "scripts": {
     "lint": "eslint src"

@@ -18,6 +18,7 @@
        解く前に正解が見えてしまう。CLAUDE.md の「絶対に守るルール」1）
 */
 
+import type { Tag } from "@study-shiken/roadmap/topics";
 import type { Metadata } from "next";
 
 import { articlePageMetadata } from "./seo";
@@ -45,6 +46,12 @@ export type ArticleMeta = {
    * 試験の全体の話（概要・合格点・勉強法）は空にする（空どうしは、たがいに関連する記事にする）。
    */
   relatedDomains?: readonly number[];
+  /**
+   * 記事の話題（packages/roadmap の Tag。G-4。2026-12-06）。記事の最後の「次のステップ」で、
+   * 話題に合う練習の回と、範囲の重なるほかの試験を選ぶのに使う（packages/roadmap の recommendNext）。
+   * 書かないときは、この試験の話題（roadmap の nodes.ts の tags）を使う。
+   */
+  tags?: readonly Tag[];
 };
 
 /** 説明（description）の長さの上限。検索結果では、長いと後ろが「…」で切れるため */
@@ -63,6 +70,7 @@ export const ARTICLES: ArticleMeta[] = [
       "AWS 認定 クラウドプラクティショナー（CLF-C02）は、65問・90分で、700点以上が合格の入門の認定です。試験の形式・4つの分野・合格の条件・受け方を、AWS の公式資料をもとにまとめました。",
     published: "2026-12-03",
     updated: "2026-12-03",
+    tags: ["cloud", "security"],
   },
   {
     slug: "clf-domains",
@@ -72,6 +80,7 @@ export const ARTICLES: ArticleMeta[] = [
       "AWS 認定 クラウドプラクティショナーの4つの分野（クラウドのコンセプト・セキュリティとコンプライアンス・クラウドテクノロジーとサービス・請求、料金、サポート）で問われることを、配点とあわせて整理します。",
     published: "2026-12-03",
     updated: "2026-12-03",
+    tags: ["cloud", "security"],
     relatedDomains: [1, 2, 3, 4],
   },
   {
@@ -82,6 +91,7 @@ export const ARTICLES: ArticleMeta[] = [
       "AWS 認定 クラウドプラクティショナーは 1,000点中 700点以上で合格です。スケールスコア・分野ごとの足切りがない採点・採点されない15問のしくみと、練習での目標の立て方を説明します。",
     published: "2026-12-03",
     updated: "2026-12-03",
+    tags: ["cloud", "security"],
   },
   {
     slug: "clf-study-method",
@@ -91,6 +101,7 @@ export const ARTICLES: ArticleMeta[] = [
       "CLF-C02 の対象の人と、試験の範囲外の作業を試験ガイドで確かめ、分野別の練習・1問ずつ・模擬試験を組み合わせた勉強の進め方を提案します。",
     published: "2026-12-03",
     updated: "2026-12-03",
+    tags: ["cloud", "security"],
   },
   // ここから下はテーマ別の記事（1つの分野の大事な論点を深く説明する）
   {
@@ -101,6 +112,7 @@ export const ARTICLES: ArticleMeta[] = [
       "AWS 認定 クラウドプラクティショナー（CLF-C02）の分野2で問われる責任共有モデルを、AWS の公式資料をもとに整理します。EC2・RDS・Lambda・S3 で分担がどう変わるかを表で比べます。",
     published: "2026-12-03",
     updated: "2026-12-03",
+    tags: ["security", "cloud"],
     relatedDomains: [2],
   },
   {
@@ -111,6 +123,7 @@ export const ARTICLES: ArticleMeta[] = [
       "クラウドプラクティショナー（CLF-C02）の分野4で問われる料金の買い方、無料利用枠、料金見積りツール・Cost Explorer・Budgets の使い分け、今のサポートプランの違いを公式資料で整理します。",
     published: "2026-12-03",
     updated: "2026-12-03",
+    tags: ["cloud"],
     relatedDomains: [4],
   },
 ];

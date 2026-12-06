@@ -13,7 +13,8 @@ const nextConfig: NextConfig = {
     共通の部品のパッケージ（packages/ui・packages/bio-core・packages/single-core〈1問ずつの記録。2026-11-30〉。中身は TypeScript のまま）を、このアプリのビルドで変換する指定。
     npm workspaces のパッケージは node_modules からリンクされるので、指定しないと Next.js が変換しない。
   */
-  transpilePackages: ["@study-shiken/ui", "@study-shiken/bio-core", "@study-shiken/single-core"],
+  // @study-shiken/roadmap（試験の地図）も同じく変換する（G-4。2026-12-06。共通の部品の「次のステップ」〈NextSteps〉が読むため）
+  transpilePackages: ["@study-shiken/ui", "@study-shiken/bio-core", "@study-shiken/single-core", "@study-shiken/roadmap"],
   /*
     ■ Service Worker（public/sw.js）の配り方（PWA。apps/aif と同じ。Next.js の公式の手順〈progressive-web-apps.md〉）
     Content-Type … JavaScript のファイルとして読ませる（違う種類と判断されると、Service Worker として登録できない）

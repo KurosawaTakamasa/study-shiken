@@ -12,7 +12,7 @@ import { describe, expect, it } from "vitest";
 
 import { EDGES } from "./edges";
 import { CATEGORIES, getNode, isLive, liveNodes, NODES, type ExamId } from "./nodes";
-import { MAX_STEPS, nextExams, practicesFor, recommendNext } from "./recommend";
+import { MAX_STEPS, nextExams, practicesFor, recommendNext, stepHref } from "./recommend";
 import { OVERVIEW_ARTICLES, TAGS, TOPIC_LINKS } from "./topics";
 
 /** リポジトリのいちばん上のフォルダ（このファイルは packages/roadmap/src/ にある） */
@@ -206,6 +206,29 @@ describe("recommendNext の決まり", () => {
   it("予定の試験や知らない id を今の試験にすると、何も返さない", () => {
     expect(recommendNext({ where: "mypage", exam: "ap" })).toEqual([]);
     expect(recommendNext({ where: "mypage", exam: "zzz" as ExamId })).toEqual([]);
+  });
+
+  it("exclude に渡したリンクは出さず、下の候補から繰り上げる（G-4）", () => {
+    // CLF の記事（タグ cloud）：ふつうは練習 p1・p3 が先。p1 を外すと、p3 と次の候補が繰り上がる
+    const all = recommendNext({ where: "article", exam: "clf", tags: ["cloud"] }).map((s) => s.href);
+    expect(all[0]).toBe("https://clf.study-shiken.com/sets/clf-p1-01");
+    const without = recommendNext({
+      where: "article",
+      exam: "clf",
+      tags: ["cloud"],
+      exclude: [stepHref("clf", "/sets/clf-p1-01")!],
+    }).map((s) => s.href);
+    expect(without).not.toContain("https://clf.study-shiken.com/sets/clf-p1-01");
+    expect(without[0]).toBe("https://clf.study-shiken.com/sets/clf-p3-01");
+    expect(without).toHaveLength(3);
+    // 「〜とは？」の記事そのものを読んでいるときは、その記事を出さない
+    const onOverview = recommendNext({ where: "article", exam: "clf", exclude: [stepHref("clf", "/articles/clf-overview")!] });
+    expect(onOverview.map((s) => s.href)).not.toContain("https://clf.study-shiken.com/articles/clf-overview");
+  });
+
+  it("stepHref は公開中の試験だけ URL を作る", () => {
+    expect(stepHref("fe", "/sets/practice-01")).toBe("https://fe.study-shiken.com/sets/practice-01");
+    expect(stepHref("ap", "/sets/x")).toBeNull();
   });
 
   it("話題の練習は、tags の順に、同じ回を2度入れない", () => {
