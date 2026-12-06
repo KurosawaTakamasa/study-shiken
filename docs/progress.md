@@ -1317,7 +1317,7 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] 解説のリンク：cert-ui に `lib/glossary-link.ts`（純粋な関数）・`components/GlossaryLinks.tsx`（コンテキスト）。`ExplanationView`・`AnswerSections`・`ResultView`・`SingleView` は、設定があるときだけリンク。sc の回のページ・1問ずつ（新しいタブ）・見直し（同じタブ）を囲む。cert-ui の exports に `./glossary-link`・`./components/GlossaryLinks`・`./components/ExplanationView`
 - [x] 確かめ：test（sc 58〈新しく glossary.test.ts 10・cert-ui の glossary-link.test.ts 8〉・clf 48）・型（sc・clf・saa・aib）・lint（sc・cert-ui。前からの警告1件のみ）・`npx next build`（sc 243ページ・clf）。E2E（手元の開発サーバー）：`tests/e2e/glossary.spec.ts` 4件と guest・articles の 21件、すべて通過
 - [x] 解説の写しの確かめ：用語の説明と問題の解説が60字以上続けて同じでないか（単体テスト）。20字で比べると77語が当たったが、略語の元の名前・法令の引用・URL などで、最長50字だった
-- [ ] 本番への反映（開発者）。ログインが要る1問ずつ・見直しのページは、手元の E2E では見ていない（ゲストの結果の画面と同じ部品）
+- [x] 本番への反映：main の d00d222 で、2026-12-06 に CI（出す）が成功していた。2026-12-07 に開発者の「本番ok」を受けて本番を確かめた：/glossary は 200 で用語のリンク 177、知らない用語は 404、sitemap に /glossary が 178 件、用語のページに DefinedTerm。本番に対してゲストの E2E（glossary・guest・articles の25本）がすべて通過。IndexNow（--all。9サイトとも 200、sc は 223 件）。ログインが要る1問ずつ・見直しのページは、E2E では見ていない（ゲストの結果の画面と同じ部品）
 
 ## S-1 の続き：検証の指摘で配信問題を直す（2026-12-06〜07。docs/spec/18-sns-multi-exam.md。開発者の承認「全部おすすめで進めて」）
 
