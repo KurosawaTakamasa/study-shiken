@@ -1,0 +1,18 @@
+{
+  "name": "@study-shiken/roadmap",
+  "version": "0.1.0",
+  "private": true,
+  "description": "スタディしけんの試験の地図（ロードマップ）：試験（nodes）・試験から試験への道（edges）・話題のタグと練習の回（topics）と、次にすすめるものを選ぶ recommendNext（recommend）。React・Next.js に頼らない純粋なデータとロジック。入口（apps/portal）の試験の一覧もここから読む。docs/spec/17-growth.md 5-2（G-2）",
+  "//": "type: module は、ほかの core のパッケージと同じく、ESM のスクリプト（tsx）からも読めるようにするため",
+  "type": "module",
+  "exports": {
+    "./nodes": "./src/nodes.ts",
+    "./edges": "./src/edges.ts",
+    "./topics": "./src/topics.ts",
+    "./recommend": "./src/recommend.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

@@ -13,6 +13,7 @@
     "deploy:dev": "test -n \"$DEV_WORKERS_DEV\" && NEXT_PUBLIC_SITE_ENV=dev NEXT_PUBLIC_PORTAL_ORIGIN=https://study-shiken-portal-dev.$DEV_WORKERS_DEV opennextjs-cloudflare build && opennextjs-cloudflare deploy --env dev"
   },
   "dependencies": {
+    "@study-shiken/roadmap": "*",
     "@study-shiken/ui": "*",
     "next": "16.4.6",
     "react": "19.3.0",

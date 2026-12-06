@@ -5,10 +5,11 @@ const IS_DEV_SITE = process.env.NEXT_PUBLIC_SITE_ENV === "dev";
 
 const nextConfig: NextConfig = {
   /*
-    共通の部品のパッケージ（packages/ui。中身は TypeScript のまま）を、このアプリのビルドで変換する指定（MX-4）。
+    共通の部品のパッケージ（packages/ui）と、試験の地図のパッケージ（packages/roadmap。2026-12-06。中身はどちらも TypeScript のまま）を、
+    このアプリのビルドで変換する指定（MX-4）。
     npm workspaces のパッケージは node_modules からリンクされるので、指定しないと Next.js が変換しない。
   */
-  transpilePackages: ["@study-shiken/ui"],
+  transpilePackages: ["@study-shiken/ui", "@study-shiken/roadmap"],
   /*
     ■ www.study-shiken.com → study-shiken.com への転送（2026-11-29）
     同じページが2つの URL で見えると、検索エンジンが別のページと数えてしまうので、www のほうを転送します。

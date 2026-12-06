@@ -1,0 +1,222 @@
+/*
+  packages/roadmap の単体テスト（docs/spec/17-growth.md 5-2）。
+    1. データの抜け：道や話題に出てくる試験の id がすべて NODES にあるか、URL の形、練習の回（setId）と記事が実在するか
+    2. 入口の今の表示と同じか：試験の並び・名前、分野の並び・見出し、おすすめの順番
+    3. recommendNext の決まり（recommend.ts の先頭の説明のとおりか）
+  setId と記事は、各アプリのファイル（content/sets/sets.json・src/app/articles/<slug>）を実際に読んで確かめます。
+  回の id を変えたり記事を消したりしたときに、ここで気づけるようにするためです。
+*/
+import { existsSync, readFileSync } from "node:fs";
+
+import { describe, expect, it } from "vitest";
+
+import { EDGES } from "./edges";
+import { CATEGORIES, getNode, isLive, liveNodes, NODES, type ExamId } from "./nodes";
+import { MAX_STEPS, nextExams, practicesFor, recommendNext } from "./recommend";
+import { OVERVIEW_ARTICLES, TAGS, TOPIC_LINKS } from "./topics";
+
+/** リポジトリのいちばん上のフォルダ（このファイルは packages/roadmap/src/ にある） */
+const ROOT = new URL("../../../", import.meta.url);
+
+/**
+ * あるアプリの回の id の一覧を、content/sets/sets.json から読む。
+ *
+ * @param exam 試験の id（アプリのフォルダの名前と同じ）
+ * @returns 回の id の集合
+ */
+function setIdsOf(exam: ExamId): Set<string> {
+  const file = new URL(`apps/${exam}/content/sets/sets.json`, ROOT);
+  const json = JSON.parse(readFileSync(file, "utf8")) as { sets: { id: string }[] };
+  return new Set(json.sets.map((s) => s.id));
+}
+
+const nodeIds = new Set(NODES.map((n) => n.id));
+const tagSet = new Set(TAGS.map((t) => t.tag));
+
+describe("データの抜け", () => {
+  it("試験の id は重ならず、分野はすべて CATEGORIES にある", () => {
+    expect(nodeIds.size).toBe(NODES.length);
+    const categoryIds = new Set(CATEGORIES.map((c) => c.id));
+    for (const n of NODES) expect(categoryIds.has(n.category), n.id).toBe(true);
+  });
+
+  it("公開中の試験の URL は https://<id>.study-shiken.com。予定の試験は URL を持たない", () => {
+    for (const n of NODES) {
+      if (isLive(n)) {
+        expect(n.url.startsWith("https://"), n.id).toBe(true);
+        expect(n.url).toBe(`https://${n.id}.study-shiken.com`);
+        expect(n.features).toHaveLength(3);
+        expect(n.badges.length).toBeLessThanOrEqual(2);
+      } else {
+        expect("url" in n, n.id).toBe(false);
+      }
+    }
+  });
+
+  it("試験のタグは、すべて TAGS にある", () => {
+    for (const n of NODES) for (const t of n.tags) expect(tagSet.has(t), `${n.id}:${t}`).toBe(true);
+  });
+
+  it("道（EDGES）の両端は NODES にあり、自分への道や同じ組の重なりがない。理由は1文", () => {
+    const pairs = new Set<string>();
+    for (const e of EDGES) {
+      expect(nodeIds.has(e.from), e.from).toBe(true);
+      expect(nodeIds.has(e.to), e.to).toBe(true);
+      expect(e.from).not.toBe(e.to);
+      // related は向きがないので、並びをそろえてから重なりを見る
+      const key = e.kind === "related" ? [e.from, e.to].sort().join("~") : `${e.from}>${e.to}`;
+      expect(pairs.has(key), key).toBe(false);
+      pairs.add(key);
+      expect(e.reason.endsWith("。"), e.reason).toBe(true);
+      expect(e.reason.slice(0, -1)).not.toContain("。");
+    }
+  });
+
+  it("話題（TOPIC_LINKS）の試験は公開中で、タグは TAGS にあり、練習の回（setId）がそのアプリに実在する", () => {
+    for (const link of TOPIC_LINKS) {
+      const node = getNode(link.exam);
+      expect(node && isLive(node), link.exam).toBe(true);
+      expect(tagSet.has(link.tag), link.tag).toBe(true);
+      expect(setIdsOf(link.exam).has(link.practice.setId), `${link.exam}:${link.practice.setId}`).toBe(true);
+    }
+  });
+
+  it("「〜とは？」の記事は、公開中の試験のアプリに実在する", () => {
+    for (const [exam, article] of Object.entries(OVERVIEW_ARTICLES)) {
+      const node = getNode(exam);
+      expect(node && isLive(node), exam).toBe(true);
+      expect(existsSync(new URL(`apps/${exam}/src/app/articles/${article!.slug}`, ROOT)), article!.slug).toBe(true);
+    }
+  });
+
+  it("おすすめの順番（path）の試験は公開中で、同じ分野に入っている", () => {
+    for (const c of CATEGORIES) {
+      for (const step of c.path?.steps ?? []) {
+        const node = getNode(step.examId);
+        expect(node && isLive(node), step.examId).toBe(true);
+        expect(node!.category).toBe(c.id);
+      }
+    }
+  });
+
+  it("予定の試験（応用情報・G検定・中小企業診断士）は planned で入っている", () => {
+    for (const id of ["ap", "g-kentei", "sme"] as const) expect(getNode(id)?.status, id).toBe("planned");
+  });
+});
+
+describe("入口の今の表示と同じ（2026-12-06 に apps/portal/src/lib/exams.ts から移した中身）", () => {
+  it("公開中の試験の並びと名前", () => {
+    expect(liveNodes().map((n) => [n.id, n.name])).toEqual([
+      ["fe", "基本情報技術者試験 科目B"],
+      ["sc", "情報処理安全確保支援士 科目A-2"],
+      ["clf", "AWS 認定 クラウドプラクティショナー"],
+      ["aif", "AWS 認定 AI プラクティショナー"],
+      ["saa", "AWS 認定 ソリューションアーキテクト アソシエイト"],
+      ["aib", "AWS 認定 AI Business Strategist"],
+      ["joho1", "共通テスト 情報Ⅰ"],
+      ["bio", "高校生物（生物基礎）"],
+    ]);
+  });
+
+  it("分野の並びと見出し、AWS 認定のおすすめの順番", () => {
+    expect(CATEGORIES.map((c) => [c.id, c.title])).toEqual([
+      ["ipa", "情報処理技術者試験（国家試験）"],
+      ["cloud-ai", "AWS 認定（クラウド・AI）"],
+      ["business", "ビジネス・経営の資格"],
+      ["kyotsu", "大学入学共通テスト"],
+    ]);
+    expect(CATEGORIES.find((c) => c.id === "cloud-ai")!.path!.steps.map((s) => s.examId)).toEqual(["clf", "aif", "saa"]);
+  });
+});
+
+describe("recommendNext の決まり", () => {
+  it("結果で目安に届いた → step-up の次の試験が先（CLF → SAA、基本情報 → 支援士）", () => {
+    const clf = recommendNext({ where: "result", exam: "clf", passed: true });
+    expect(clf[0]).toMatchObject({ kind: "exam", examId: "saa", href: "https://saa.study-shiken.com" });
+    expect(clf[1]).toMatchObject({ kind: "exam", examId: "aif" }); // related はそのあと
+
+    const fe = recommendNext({ where: "result", exam: "fe", passed: true });
+    expect(fe[0]).toMatchObject({ kind: "exam", examId: "sc" });
+  });
+
+  it("結果で目安に届いた → 次の試験の「〜とは？」の記事も出す", () => {
+    const fe = recommendNext({ where: "result", exam: "fe", passed: true });
+    expect(fe.map((s) => s.kind)).toEqual(["exam", "article", "practice"]);
+    expect(fe[1].href).toBe("https://sc.study-shiken.com/articles/sc-overview");
+  });
+
+  it("結果で届いていない → 同じ試験の話題の練習だけ（ほかの試験は出さない）", () => {
+    const steps = recommendNext({ where: "result", exam: "sc", passed: false, tags: ["network"] });
+    expect(steps.every((s) => s.examId === "sc")).toBe(true);
+    expect(steps.map((s) => s.href)).toEqual([
+      "https://sc.study-shiken.com/sets/sc-p3-01",
+      "https://sc.study-shiken.com/sets/sc-p6-01",
+      "https://sc.study-shiken.com/articles/sc-overview",
+    ]);
+  });
+
+  it("記事 → タグに合う練習（2つまで）と、関係する試験", () => {
+    const steps = recommendNext({ where: "article", exam: "aif", tags: ["ai"] });
+    expect(steps.map((s) => [s.kind, s.examId])).toEqual([
+      ["practice", "aif"],
+      ["practice", "aif"],
+      ["exam", "aib"], // AI のタグが重なる試験を先に（step-up の SAA より前）
+    ]);
+  });
+
+  it("studied にある試験は、次の試験としては後ろへ回す", () => {
+    const steps = recommendNext({ where: "mypage", exam: "clf", studied: ["saa"] });
+    expect(steps.map((s) => s.examId)).toEqual(["aif", "saa", "clf"]);
+  });
+
+  it("予定の試験（応用情報・G検定）は出さない", () => {
+    for (const exam of ["fe", "aif"] as const) {
+      for (const where of ["article", "result", "mypage"] as const) {
+        const ids = recommendNext({ where, exam, passed: true }).map((s) => s.examId);
+        expect(ids).not.toContain("ap");
+        expect(ids).not.toContain("g-kentei");
+      }
+    }
+    expect(nextExams("fe").map((x) => x.node.id)).toEqual(["sc"]);
+  });
+
+  it("同じものを2度出さず、最大3つ。今の試験そのものは次の試験に出さない", () => {
+    for (const node of liveNodes()) {
+      for (const where of ["article", "result", "mypage"] as const) {
+        for (const passed of [true, false]) {
+          const steps = recommendNext({ where, exam: node.id, passed });
+          expect(steps.length).toBeLessThanOrEqual(MAX_STEPS);
+          expect(new Set(steps.map((s) => s.href)).size).toBe(steps.length);
+          expect(steps.filter((s) => s.kind === "exam").map((s) => s.examId)).not.toContain(node.id);
+          for (const s of steps) expect(s.href.startsWith("https://"), s.href).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("道のない試験（生物）でも、同じ試験の練習を出す", () => {
+    const steps = recommendNext({ where: "result", exam: "bio", passed: true });
+    expect(steps.map((s) => s.href)).toEqual(["https://bio.study-shiken.com/sets/bio-kiso-c1-01"]);
+  });
+
+  it("情報Ⅰの次は基本情報（高校の情報Ⅰから国家試験へ）", () => {
+    expect(recommendNext({ where: "mypage", exam: "joho1" })[0]).toMatchObject({ kind: "exam", examId: "fe" });
+  });
+
+  it("予定の試験や知らない id を今の試験にすると、何も返さない", () => {
+    expect(recommendNext({ where: "mypage", exam: "ap" })).toEqual([]);
+    expect(recommendNext({ where: "mypage", exam: "zzz" as ExamId })).toEqual([]);
+  });
+
+  it("話題の練習は、tags の順に、同じ回を2度入れない", () => {
+    // 基本情報はどの話題も練習 第1回なので、3つのタグでも1つ
+    expect(practicesFor("fe", ["algorithm", "programming", "security"])).toHaveLength(1);
+    expect(practicesFor("sc", ["network", "security"]).map((l) => l.practice.setId)).toEqual([
+      "sc-p3-01",
+      "sc-p6-01",
+      "sc-p1-01",
+      "sc-p2-01",
+      "sc-p5-01",
+    ]);
+  });
+});

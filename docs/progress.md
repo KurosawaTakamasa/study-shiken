@@ -1192,3 +1192,14 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] 確かめ：joho1・bio の test・型・lint・next build、E2E（tests/e2e/backup.spec.ts：保存→消す→入れる・合わせても重ならない・置きかえる・壊れたファイルとほかのサイトのファイル・ホームのリンク）と既存の E2E
 - [ ] 本番への反映（開発者）
 
+
+## G-2 試験の地図のパッケージ packages/roadmap（試験・道・話題と recommendNext）（2026-12-06。docs/spec/17-growth.md の 5-2）
+
+- [x] 新しいパッケージ `@study-shiken/roadmap`（純粋な TypeScript。React・Next.js に頼らない）
+  - nodes.ts：分野 CATEGORIES（4つ。おすすめの順番 path も）と試験 NODES（公開中 8・予定 3〈応用情報・G検定・中小企業診断士。URL なし〉）。level（やさしい順の目安 1〜4）・status（live／planned）・tags（話題）。入口のカードの文言は badges・features・sub
+  - edges.ts：道 10本（step-up 6・related 4）。例：情報Ⅰ→基本情報、基本情報→支援士・応用情報、CLF→SAA、AIF→SAA、CLF～AIF、AIF～AIB、AIF～G検定、支援士～SAA。理由は範囲の重なり・公式の区分だけで書いた
+  - topics.ts：タグ 10個・話題の練習の回 TOPIC_LINKS 27本（setId は各アプリの sets.json に実在するもの。なるべくゲストでも解ける第1回）・試験の「〜とは？」の記事 OVERVIEW_ARTICLES 8本
+  - recommend.ts：recommendNext（最大3つ。結果で目安に届いた → 次の試験・その記事・練習、届いていない → 同じ試験の練習と記事、記事 → タグに合う練習2つまで＋関係する試験、マイページ → 次の試験＋練習。planned は出さない・同じ href は1度・studied は後ろへ）
+- [x] 入口：`apps/portal/src/lib/exams.ts` を roadmap から読む形に（export の名前と型はそのまま。分野の色〈Tailwind のクラス〉は入口に残す）。package.json の依存と next.config.ts の transpilePackages に足した。置きかえの前後で EXAMS・EXAM_CATEGORIES の中身が同じことを JSON で比べて確かめた
+- [x] 確かめ：roadmap の test（21件：データの抜け・入口の並びと名前・recommendNext の決まり）と型チェック、入口の test・型・lint・next build・E2E（35件）
+- [ ] 画面に「次のステップ」を置く（G-4）
