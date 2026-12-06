@@ -3,11 +3,12 @@
 */
 import { describe, expect, it } from "vitest";
 
+import { shuffle } from "./exam-plan";
 import { CLF, SAA } from "./exam-spec";
 import { summarizeMyStats, summarizeSingleStats, type AttemptRecord } from "./my-stats";
 import { nextSetFor, type SetRef } from "./next-set";
 import { canSave, deadlineFor, decideSubmission, durationSec, isPastCutoff } from "./session";
-import { countByDomain, parseDomainList, parseOrder, pickSingle, summarizeSingle } from "./single";
+import { canShuffleUnanswered, countByDomain, parseDomainList, parseOrder, parseShuffle, pickSingle, summarizeSingle } from "./single";
 
 describe("セッションの締め切り", () => {
   const start = new Date("2026-12-01T00:00:00.000Z");
@@ -59,7 +60,7 @@ describe("1問ずつ", () => {
     expect(pickSingle(pool, history, null).counts).toEqual({ total: 4, unanswered: 2, wrong: 1, correct: 1 });
     expect(pickSingle(pool, history, [1], 10, "wrong").ids).toEqual(["clf-0002"]);
     expect(pickSingle(pool, history, [1, 4], 10, "unanswered").ids).toEqual(["clf-0004"]);
-    expect(pickSingle(pool, history, null, 2, "random", () => 0).ids).toHaveLength(2);
+    expect(pickSingle(pool, history, null, 2, "random", false, () => 0).ids).toHaveLength(2);
   });
 
   it("分野の一覧は、その試験の分野（1〜4）だけ。空・長すぎ・文字は断る", () => {
@@ -116,6 +117,18 @@ describe("マイページの集計", () => {
     expect(stats.bestRateBySet).toEqual({ "clf-mock-01": 71 });
   });
 
+  it("全部の分野が全問正解なら、いちばん苦手な分野はない（100% の分野には印を付けない。2026-12-06 の不具合）", () => {
+    const stats = summarizeMyStats(CLF, [
+      attempt({ byDomain: [{ domain: 1, correct: 25, total: 25 }, { domain: 2, correct: 9, total: 9 }] }),
+    ]);
+    expect(stats.weakestDomain).toBeNull();
+    const mixed = summarizeMyStats(CLF, [
+      attempt({ byDomain: [{ domain: 1, correct: 25, total: 25 }, { domain: 2, correct: 199, total: 200 }] }),
+    ]);
+    // 199/200 は四捨五入で 100% になるが、間違えた問題があるので苦手の候補に残る
+    expect(mixed.weakestDomain).toBe(2);
+  });
+
   it("ほかの試験の記録が混ざっても数えない", () => {
     const stats = summarizeMyStats(CLF, [attempt({}), attempt({ id: "s1", exam: "saa", setId: "saa-mock-01", rate: 10 })]);
     expect(stats.attemptCount).toBe(1);
@@ -168,5 +181,45 @@ describe("次の回", () => {
   it("ゲストは解ける回だけ（模擬試験の第2回は勧めない。練習は次の分野の第1回）", () => {
     expect(nextSetFor(CLF, "clf-mock-01", sets, true)).toBeNull();
     expect(nextSetFor(CLF, "clf-p1-01", sets, true)?.id).toBe("clf-p2-01");
+  });
+});
+
+describe("1問ずつ：未解答の問題の順番（2026-12-06。順番どおり／ランダム）", () => {
+  // 分野1：u1〜u4 は未解答、w1 は最後に間違えた、c1・c2 は正解（c2 のほうが古い）
+  const pool = ["sc-u1", "sc-u2", "sc-u3", "sc-u4", "sc-w1", "sc-c1", "sc-c2"].map((id) => ({ id, domain: 1 }));
+  const history = [
+    { questionId: "sc-w1", correct: false, answeredAt: "2026-12-01T00:00:00Z" },
+    { questionId: "sc-c1", correct: true, answeredAt: "2026-12-03T00:00:00Z" },
+    { questionId: "sc-c2", correct: true, answeredAt: "2026-12-02T00:00:00Z" },
+  ];
+  const byId = ["sc-u1", "sc-u2", "sc-u3", "sc-u4"];
+  const shuffled = shuffle(byId, () => 0);
+
+  it("順番どおり（既定）は ID の順のまま", () => {
+    expect(pickSingle(pool, history, null, 10, "unanswered").ids).toEqual(byId);
+    expect(pickSingle(pool, history, null, 10, "recommended", false).ids).toEqual([...byId, "sc-w1", "sc-c2", "sc-c1"]);
+  });
+
+  it("ランダムは未解答のまとまりの中だけを並べかえ、間違えた → 正解した（古い順）は変わらない", () => {
+    expect(shuffled).not.toEqual(byId);
+    expect(pickSingle(pool, history, null, 10, "unanswered", true, () => 0).ids).toEqual(shuffled);
+    expect(pickSingle(pool, history, null, 10, "recommended", true, () => 0).ids).toEqual([...shuffled, "sc-w1", "sc-c2", "sc-c1"]);
+  });
+
+  it("ほかの出し方（ランダム・間違えただけ）では使わない", () => {
+    expect(pickSingle(pool, history, null, 10, "wrong", true, () => 0).ids).toEqual(["sc-w1"]);
+    expect(pickSingle(pool, history, null, 10, "random", true, () => 0).ids).toEqual(pickSingle(pool, history, null, 10, "random", false, () => 0).ids);
+    expect(canShuffleUnanswered("recommended")).toBe(true);
+    expect(canShuffleUnanswered("unanswered")).toBe(true);
+    expect(canShuffleUnanswered("random")).toBe(false);
+    expect(canShuffleUnanswered("wrong")).toBe(false);
+  });
+
+  it("API に届く値は true・false・省略だけを受け付ける", () => {
+    expect(parseShuffle(undefined)).toBe(false);
+    expect(parseShuffle(true)).toBe(true);
+    expect(parseShuffle(false)).toBe(false);
+    expect(parseShuffle("1")).toBeNull();
+    expect(parseShuffle({})).toBeNull();
   });
 });

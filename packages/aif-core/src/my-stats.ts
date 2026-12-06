@@ -62,7 +62,10 @@ export function summarizeMyStats(attempts: readonly AttemptRecord[]): AifMyStats
     if (!s || s.total === 0) return [];
     return [{ domain: d.id, correct: s.correct, total: s.total, rate: Math.round((s.correct / s.total) * 100) }];
   });
-  const weakest = [...byDomain].sort((a, b) => a.rate - b.rate || a.domain - b.domain)[0];
+  // 全問正解の分野は「苦手」ではないので、候補から外す（2026-12-06 の不具合の修正：
+  // 全部の分野が 100% のときに、番号のいちばん小さい分野に「いちばん苦手」と出ていた）。
+  // 正答率（四捨五入した %）ではなく正解の数で比べるのは、199/200 のような分野が 100% に丸められても候補に残すため
+  const weakest = byDomain.filter((d) => d.correct < d.total).sort((a, b) => a.rate - b.rate || a.domain - b.domain)[0];
 
   const bestRateBySet: Record<string, number> = {};
   for (const a of attempts) bestRateBySet[a.setId] = Math.max(bestRateBySet[a.setId] ?? 0, a.rate);
@@ -134,7 +137,10 @@ export function summarizeSingleStats(
     if (!s) return [];
     return [{ domain: d.id, correct: s.correct, total: s.total, rate: Math.round((s.correct / s.total) * 100) }];
   });
-  const weakest = [...byDomain].sort((a, b) => a.rate - b.rate || a.domain - b.domain)[0];
+  // 全問正解の分野は「苦手」ではないので、候補から外す（2026-12-06 の不具合の修正：
+  // 全部の分野が 100% のときに、番号のいちばん小さい分野に「いちばん苦手」と出ていた）。
+  // 正答率（四捨五入した %）ではなく正解の数で比べるのは、199/200 のような分野が 100% に丸められても候補に残すため
+  const weakest = byDomain.filter((d) => d.correct < d.total).sort((a, b) => a.rate - b.rate || a.domain - b.domain)[0];
 
   // 間違えた問題：1問ずつで最後に解いたときに不正解だった問題（single.ts の lastResults。出す順番と同じ「最後」の決め方）
   const last = lastResults(rows);

@@ -59,7 +59,10 @@ function domainSummary(spec: ExamSpec, sum: ReadonlyMap<DomainId, { correct: num
     if (!s || s.total === 0) return [];
     return [{ domain: d.id, correct: s.correct, total: s.total, rate: rateOf(s.correct, s.total) }];
   });
-  const weakest = [...byDomain].sort((a, b) => a.rate - b.rate || a.domain - b.domain)[0];
+  // 全問正解の分野は「苦手」ではないので、候補から外す（2026-12-06 の不具合の修正：
+  // 全部の分野が 100% のときに、番号のいちばん小さい分野に「いちばん苦手」と出ていた）。
+  // 正答率（四捨五入した %）ではなく正解の数で比べるのは、199/200 のような分野が 100% に丸められても候補に残すため
+  const weakest = byDomain.filter((d) => d.correct < d.total).sort((a, b) => a.rate - b.rate || a.domain - b.domain)[0];
   return { byDomain, weakestDomain: weakest?.domain ?? null };
 }
 

@@ -28,6 +28,11 @@ describe("マイページの集計（summarizeMyStats）", () => {
     expect(s.weakestDomain).toBe(1);
   });
 
+  it("全部の分野が全問正解なら、いちばん苦手な分野はない（2026-12-06 の不具合）", () => {
+    const perfect = attempts.map((a) => ({ ...a, byDomain: (a.byDomain ?? []).map((d) => ({ ...d, correct: d.total })) }));
+    expect(summarizeMyStats(perfect).weakestDomain).toBeNull();
+  });
+
   it("回ごとの最高の正答率", () => {
     expect(summarizeMyStats(attempts).bestRateBySet).toEqual({ "aif-mock-01": 70 });
   });

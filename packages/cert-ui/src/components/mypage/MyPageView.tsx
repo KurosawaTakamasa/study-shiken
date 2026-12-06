@@ -8,7 +8,8 @@
   だれの成績を返すかは API がログインの印（cookie）から決めるので、画面から他人の成績を読むことはできません。
 
   ■ 並び（基本情報のマイページにならう）
-    1. 概要（受けた回数・連続学習日数。連続学習日数は基本情報とあわせて1つ）
+    1. 概要（受けた回数・連続学習日数。連続学習日数は、ログインして解く全部の試験〈基本情報・支援士・AWS の4試験〉をあわせて1つ。
+       API の UserStats は前から試験をまたいで1つだった。表示の文だけが「基本情報とあわせて」と誤っていたので 2026-12-06 に直した）
     2. 次にやること（いちばん苦手な分野の練習・まだ受けていない最初の模擬試験）
     2.5 1問ずつの記録（1問ずつのモードの解答だけの集計と、解き直しのボタン。2026-11-30。SingleRecordSection。
         4つのサイトで同じ形。docs/spec/10-multi-exam.md 9-17）
@@ -257,7 +258,7 @@ export function MyPageView({ exam, sets, portalOrigin }: { exam: ExamId; sets: S
           <div>
             <dt className="text-sm text-sub">連続学習日数</dt>
             <dd className="text-2xl font-bold tabular-nums text-navy">{stats.streak.current}日</dd>
-            <dd className="text-xs text-sub">最長 {stats.streak.longest}日（基本情報とあわせて数えます）</dd>
+            <dd className="text-xs text-sub">最長 {stats.streak.longest}日（ほかの試験とあわせて数えます）</dd>
           </div>
         </dl>
       </Card>
