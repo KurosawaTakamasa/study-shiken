@@ -61,8 +61,9 @@ export const LEGAL_REVISED = "2026年11月29日";
 /**
  * プライバシーポリシーだけの改定日（利用規約は変えていないので、LEGAL_REVISED とは分ける）。
  * 2026-12-02：サービスを動かす場所を AWS から Cloudflare に移したので、委託先を書き直した（Cloudflare 移行の CF-10）
+ * 2026-12-06：記事に Amazon アソシエイトのリンク（PR）を置いたので、5章の「広告の配信は行っていません」を書き直した（G-5）
  */
-export const PRIVACY_REVISED = "2026年12月2日";
+export const PRIVACY_REVISED = "2026年12月6日";
 
 /** 規約・ポリシーが対象にするサイトの範囲（文書の中の「本サービス」） */
 export const LEGAL_SCOPE =

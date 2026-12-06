@@ -1,0 +1,125 @@
+/*
+  ================================================================
+  差し込む枠（PromoSlot）の中身の設定（G-5。docs/spec/17-growth.md 6章・docs/design/brand.md 12章）
+  ================================================================
+  記事の最後などに出す「本・勉強の道具の紹介」や「新しい機能の予告」を、ここに1件ずつ書きます。
+  部品（packages/ui/src/PromoSlot.tsx）は、この配列から、そのページに合うものを1件だけ選んで出します。
+  配列が空なら、部品は何も出さず、場所も取りません。
+
+  ■ 足すとき・外すときの決まり（6-2）
+    - href は、紹介する相手のページの URL。アフィリエイト（紹介した商品が買われると、紹介した側に収入が入るしくみ）の
+      リンクには affiliate を書く。部品が「PR」の札と、決まりの表示（Amazon なら「Amazonのアソシエイトとして…」）を付ける。
+    - Amazon のリンクは、Amazon が作る短い URL（https://amzn.to/...）のまま書いてよい（アソシエイトの決まりで、amzn.to の短縮 URL は使える）。
+    - title は商品の名前を短く、正確に。売り場の名前にある売り文句（「〇〇監修」「最強」など）は、事実として書かない。
+    - note は、だれに向くかを1文で。効果を約束しない・「おすすめNo.1」「最安」などと書かない・値段は書かない（変わるため）。
+    - image は、自分のサイトに置いた画像（"/" で始まる道）だけ。Amazon などの外の画像は読み込まない
+      （外の画像を読むと、ページを開いただけで外のサーバーに通知が行き、「人を追いかけない」という約束が守れなくなるため）。
+    - 登録・リンク作り（アソシエイトの管理画面での作業）は、開発者の手作業。
+
+  ■ どれを出すか（promo/pick.ts の promoCandidates・開発者の指示 2026-12-06）
+    exams と placement が合うものの中で、記事の話題（tags）に合うものがあれば、それだけが候補。なければ、試験に合うもの全部が候補。
+    候補の中から、ページを開くたびに、ブラウザで乱数で1つを選びます（PromoRotator.tsx）。
+*/
+
+import { isLive, NODES, type ExamId } from "@study-shiken/roadmap/nodes";
+import type { Tag } from "@study-shiken/roadmap/topics";
+
+/** 枠を置ける場所（6-2。今、部品を置いているのは記事の最後だけ） */
+export type PromoPlacement = "article-end" | "result-below" | "mypage-bottom";
+
+/** 紹介するものの種類：本・勉強の道具（2026-12-06 に足した）・このサイトの機能（予告など） */
+export type PromoKind = "book" | "goods" | "feature";
+
+/** 紹介1件 */
+export type Promo = {
+  /** 目印（英小文字とハイフン。テストの目印や、選び方の並びに使う） */
+  id: string;
+  kind: PromoKind;
+  /** 出してよい場所 */
+  placement: PromoPlacement[];
+  /** どの試験のページに出すか */
+  exams: readonly ExamId[];
+  /** 話題（記事のタグ〈G-4〉と合うものを先に出す）。書かなければ、話題では選ばない */
+  tags?: readonly Tag[];
+  /** 商品・機能の名前（短く正確に） */
+  title: string;
+  /** だれに向くかの1文（誇張しない） */
+  note: string;
+  /** 行き先 */
+  href: string;
+  /** アフィリエイトのリンクなら、そのプログラム（PR の札と決まりの表示を出す） */
+  affiliate?: "amazon";
+  /** 自分のサイトに置いた画像（"/" で始まる道）だけ。なければ文字のカード */
+  image?: string;
+  /** 「AI 弱点分析（準備中）」のような予告 */
+  status?: "coming-soon";
+};
+
+/**
+ * 公開中のすべての試験（勉強の道具は、どの試験の記事にも合うため）。
+ * packages/roadmap の試験の一覧から作るので、試験を足すと自動で入ります。
+ */
+const ALL_LIVE_EXAMS: readonly ExamId[] = NODES.filter(isLive).map((n) => n.id);
+
+/**
+ * 紹介の一覧（2026-12-06 に開発者から届いた Amazon アソシエイトのリンク）。
+ * 書名・商品名は、それぞれの短い URL の行き先（Amazon の商品ページの名前）で確かめました（2026-12-06）。
+ */
+export const PROMOS: readonly Promo[] = [
+  {
+    id: "book-nespe-r4",
+    kind: "book",
+    placement: ["article-end"],
+    // ネットワークの分野が出る試験：支援士（科目A-2 にネットワークの分野）・基本情報（ネットワークの知識が前提）
+    exams: ["sc", "fe"],
+    tags: ["network"],
+    title: "ネスペR4 本物のネットワークスペシャリストになるための最も詳しい過去問解説",
+    note: "ネットワークスペシャリスト試験の過去問を解説した本です。ネットワークの問題を深く学びたい人に。",
+    href: "https://amzn.to/499wwsz",
+    affiliate: "amazon",
+  },
+  {
+    id: "book-html-css-js-kihon",
+    kind: "book",
+    placement: ["article-end"],
+    // プログラミング・Web の入門：基本情報（科目B はプログラムを読む試験）・情報Ⅰ（プログラミングと Web の単元）
+    exams: ["fe", "joho1"],
+    tags: ["programming"],
+    title: "これからWebをはじめる人のHTML&CSS、JavaScriptのきほんのきほん",
+    note: "HTML・CSS・JavaScript の入門書です。Web ページを作りながら、プログラムにふれてみたい人に。",
+    href: "https://amzn.to/4AtTyXf",
+    affiliate: "amazon",
+  },
+  {
+    id: "goods-crimp-tool",
+    kind: "goods",
+    placement: ["article-end"],
+    exams: ["sc", "fe"],
+    tags: ["network"],
+    // 売り場の名前の「現役工事担任者監修」は売り文句なので書かない（中立の名前にする）
+    title: "LAN ケーブル用 かしめペンチ（RJ45 コネクター付き）",
+    note: "LAN ケーブルを自分で作る道具です。ケーブルの中の線の並びを、手を動かして確かめたい人に。",
+    href: "https://amzn.to/3XTj3Tf",
+    affiliate: "amazon",
+  },
+  {
+    id: "goods-anker-charger",
+    kind: "goods",
+    placement: ["article-end"],
+    exams: ALL_LIVE_EXAMS,
+    title: "Anker USB 急速充電器（USB PD 対応・折りたたみ式プラグ）",
+    note: "ノートPC やスマホを充電する充電器です。外で勉強するときの持ち物に。",
+    href: "https://amzn.to/49DYHQr",
+    affiliate: "amazon",
+  },
+  {
+    id: "goods-logicool-keyboard",
+    kind: "goods",
+    placement: ["article-end"],
+    exams: ALL_LIVE_EXAMS,
+    title: "ロジクール ワイヤレスキーボード iK1043（Easy-Switch）",
+    note: "パソコンやタブレットを切りかえて使える、ワイヤレスのキーボードです。ノートPC での勉強に。",
+    href: "https://amzn.to/4Ap75ix",
+    affiliate: "amazon",
+  },
+];

@@ -41,7 +41,10 @@
     "./InProgress": "./src/InProgress.tsx",
     "./BackupPanel": "./src/BackupPanel.tsx",
     "./use-section-spy": "./src/use-section-spy.ts",
-    "./NextSteps": "./src/NextSteps.tsx"
+    "./NextSteps": "./src/NextSteps.tsx",
+    "./PromoSlot": "./src/PromoSlot.tsx",
+    "./promo/config": "./src/promo/config.ts",
+    "./promo/pick": "./src/promo/pick.ts"
   },
   "peerDependencies": {
     "next": "*",

@@ -29,6 +29,7 @@ import { Suspense, type ReactNode } from "react";
 
 import { recommendNext, stepHref } from "@study-shiken/roadmap/recommend";
 import { NextSteps } from "@study-shiken/ui/NextSteps";
+import { PromoSlot } from "@study-shiken/ui/PromoSlot";
 import { analyzeTable, bodyCellClass, headCellClass, nodeText } from "@study-shiken/ui/table-layout";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -224,6 +225,14 @@ export function ArticlePage({
 
       {/* 次のステップ（「関連する記事」の上。すすめるものがなければ何も出ない。packages/ui/src/NextSteps.tsx） */}
       <NextSteps steps={nextSteps} currentExam="fe" className="mt-8" />
+
+      {/*
+        差し込む枠（G-5。2026-12-06。docs/spec/17-growth.md 6章・packages/ui/src/PromoSlot.tsx）：本・勉強の道具の紹介（PR）を1つだけ。
+        「次のステップ」の後・「関連する記事」の前に置く（記事を読み終えて、次の勉強を考えるところ。本文や目次のじゃまをしない）。
+        候補は、この試験に合うもの（記事のタグ〈tags〉に合うものがあれば、それだけ）。どれを出すかは、開くたびにブラウザで決まる。
+        記事にタグがなければ、試験に合う候補の全部から選ぶ。候補がなければ、何も出さず場所も取らない。
+      */}
+      <PromoSlot placement="article-end" exam="fe" tags={article.tags} className="mt-8" />
 
       {/*
         関連する記事への案内（2026-11-25 の SEO の更新）。関係の深い記事を先に出し、次に読む記事を見つけやすくする。

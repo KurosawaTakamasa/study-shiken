@@ -8,6 +8,8 @@
     3. 練習の一覧に「分野ごとの解説記事」が出て、模擬試験の一覧にも記事の案内が出る。どちらもパンくずの構造化データがある
     4. スマホの幅（375px）で、どの記事も横にはみ出さない
     5. sitemap.xml に、すべての記事が載っている
+    6. 差し込む枠（G-5。2026-12-06）：ネットワークの記事の最後に「PR」の枠が1つ出て、中身は話題に合う候補（ネスペの本・かしめペンチ）のどれか。
+       どれが出るかは開くたびにブラウザで決まる（packages/ui/src/PromoRotator.tsx）ので、「候補のどれか」だけを確かめる
   記事の一覧は src/lib/articles.ts の ARTICLES から読む（記事を足すと、このテストも自動でその記事を確かめる）。
 */
 import { expect, test, type Page } from "@playwright/test";
@@ -79,6 +81,33 @@ test.describe("スマホの幅（375px）", () => {
       expect(scroll, a.slug).toBeLessThanOrEqual(client);
     }
   });
+});
+
+test("差し込む枠（G-5）：ネットワークの記事の最後に PR の枠が1つ出て、中身は話題に合う候補のどれか", async ({ page }) => {
+  await page.goto("/articles/sc-a2-network");
+  const slot = page.getByTestId("promo-slot");
+  await expect(slot).toHaveCount(1);
+  // 見えている候補は1つだけ（ほかの候補は、場所だけ取って見えない）
+  const shown = slot.locator('[data-promo-shown="true"] [data-testid="promo-slot-item"]');
+  await expect(shown).toHaveCount(1);
+  await expect(shown).toBeVisible();
+  expect(["book-nespe-r4", "goods-crimp-tool"]).toContain(await shown.getAttribute("data-promo-id"));
+  // 話題に合わない候補（どの試験にも合う充電器・キーボード）は、候補にも入らない
+  await expect(slot.locator('[data-promo-id="goods-anker-charger"], [data-promo-id="goods-logicool-keyboard"]')).toHaveCount(0);
+  // PR の札・Amazon の決まりの表示・リンクの印（sponsored・新しいタブ）
+  await expect(shown.getByTestId("promo-pr")).toHaveText("PR");
+  await expect(shown.getByTestId("promo-notice")).toContainText("Amazonのアソシエイトとして、スタディしけんは適格販売により収入を得ています。");
+  const link = shown.getByTestId("promo-slot-card");
+  await expect(link).toHaveAttribute("rel", "sponsored noopener");
+  await expect(link).toHaveAttribute("target", "_blank");
+  await expect(link).toHaveAttribute("href", /^https:\/\/amzn\.to\//);
+  // 外の画像を読み込まない（枠の中に img がない）
+  await expect(slot.locator("img")).toHaveCount(0);
+  // 「次のステップ」の後、記事の案内（「関連する記事」、それがない記事では「ほかの記事」）の前
+  const slotBox = await slot.boundingBox();
+  const nextBox = await page.getByTestId("roadmap-next").boundingBox();
+  const relatedBox = await page.getByRole("heading", { name: /^(関連する記事|ほかの記事)$/ }).first().boundingBox();
+  expect(slotBox && nextBox && relatedBox && nextBox.y < slotBox.y && slotBox.y < relatedBox.y).toBe(true);
 });
 
 test("sitemap.xml に、すべての記事が載っている", async ({ request }) => {

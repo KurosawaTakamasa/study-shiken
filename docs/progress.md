@@ -1229,3 +1229,18 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] 確かめ：test（roadmap・aif〈packages/ui の next-steps.test.ts を含む〉・portal〈OverviewView.test に2件〉・fe・sc・clf・saa・aib・joho1・bio）・型・lint・next build（9アプリ）・E2E（入口 40件、CLF・SAA の guest に「結果の画面」「記事」の2件ずつ。ほかのアプリの関係する E2E）
 - [ ] 本番への反映（開発者）
 - [ ] 要相談：共通テスト（情報Ⅰ・生物）の結果の画面は「目安に届いたか」がないので、ほかの試験（情報Ⅰ → 基本情報）をすすめない。すすめるなら目安を決める必要がある
+
+## G-5 差し込む枠（PromoSlot）と、最初の紹介（Amazon アソシエイト）（2026-12-06。docs/spec/17-growth.md の 6章）
+
+- [x] 部品 `packages/ui/src/PromoSlot.tsx`（サーバー。候補のカードを全部作る）・`PromoRotator.tsx`（"use client"。開くたびに1つを選んで見せる）・`promo/pick.ts`（候補を集める promoCandidates・乱数で選ぶ pickIndex）・`promo/config.ts`（設定）。exports に `./PromoSlot`・`./promo/config`・`./promo/pick`
+  - 6-1 の型に `goods`（勉強の道具）・`tags`（話題）・`affiliate`（"amazon"）を足した。placement は配列（1件を複数の場所に出せるように）
+  - 選び方（開発者の指示）：試験に合うもの → 記事の話題（tags）に合うものがあれば、それだけ → ブラウザで乱数で1つ（開くたびに変わる）。HTML は静的のまま（記事は ○ のまま）
+  - 画面のずれ（CLS）を出さない：候補を同じマスに重ね、見せないものは invisible・inert。JavaScript が動かないときは候補の先頭
+  - 「PR」の札・`rel="sponsored noopener"`・新しいタブ（「（新しいタブで開きます）」）・カードの下に「Amazonのアソシエイトとして、スタディしけんは適格販売により収入を得ています。」。外の画像・スクリプトは読まない（表紙の代わりは Thumb の絵柄）
+- [x] 置いた場所：8サイトの ArticlePage の「次のステップ」の後・「関連する記事」の前だけ。結果の画面・マイページには置いていない（場所の質問に開発者がまだ答えていないため）
+- [x] 設定：本2冊（ネスペR4〈sc・fe、network〉・HTML&CSS、JavaScript のきほんのきほん〈fe・joho1、programming〉）、道具3つ（かしめペンチ〈sc・fe、network〉・Anker 充電器・ロジクール キーボード〈公開中の全試験〉）。リンクは amzn.to のまま。名前は短縮 URL の行き先（Amazon の商品ページ）で確かめた
+- [x] プライバシーポリシー（入口。全サイト共通）：5章を「Cookie などの利用と、紹介のリンク（広告）」にし、「現在、広告の配信は行っていません。」を書き直した。改定日を 2026年12月6日に
+- [x] docs：brand.md 12章「差し込む枠」、17-growth.md の G-5 の行と 6-2「最初の1件」
+- [x] 確かめ：単体テスト（packages/ui/src/promo-slot.test.ts 11件。aif の vitest から流す）・9アプリの test・型・lint・next build、E2E（sc の articles.spec.ts・clf の guest.spec.ts に1件ずつ）
+- [ ] 本番への反映（開発者）
+- [ ] 要相談：A8.net（お名前.com のバナー）は入れていない。結果の画面・マイページに置くか。共通テスト（情報Ⅰ・生物）は高校生が多いので、そのサイトにも道具の紹介を出すか
