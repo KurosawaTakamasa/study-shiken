@@ -28,8 +28,90 @@ export type { ExplBlock } from "@study-shiken/aif-core/explanation";
 /** コードのかたまりの部品（中身の決まりは問題文の code と同じ。types.ts の checkCode） */
 export type CodeExplBlock = { t: "code"; lang: CodeLang; text: string; caption?: string };
 
-/** CLF・SAA の解説の部品1つ（AWS AI の部品 ＋ コード） */
-export type CertExplBlock = ExplBlock | CodeExplBlock;
+/*
+  ■ 前提知識の箱（terms）と、やりとりの図（seq）（2026-12-06。情報処理安全確保支援士 SC）
+    開発者の依頼「解説をより詳しく。初学者でもわかるように前提となる知識も解説。図解や表を使ってみやすく」。
+    ・terms … 解説の初めに置く「この問題を解くのに要る言葉」の箱。言葉（term）と、ひとことの説明（desc）の組を並べる。
+    ・seq   … シーケンス図（だれが、だれに、何を送るかを、上から時間の順に並べた図）。
+              TLS のハンドシェイク・OAuth・Kerberos のように、登場する人（actors）の間でやりとりする仕組みを見せる。
+              steps の from・to は actors の何番め（0 から数える）か。from と to が同じなら「自分の中の処理」。
+              actors の名前は短く（6文字まで）する。4人並ぶとスマホでは1人の幅が 80px ほどしかなく、長い名前は言葉の途中で折れるため。
+    どちらも AWS 認定の解説では使っていないが、同じ画面の部品（packages/cert-ui の ExplanationView）で描けるように、ここに置く。
+*/
+
+/** 前提知識の箱（言葉とひとことの説明の組） */
+export type TermsExplBlock = { t: "terms"; title?: string; items: { term: string; desc: string }[] };
+
+/** やりとりの図（シーケンス図）の1つのやりとり */
+export type SeqStep = { from: number; to: number; text: string };
+
+/** やりとりの図（シーケンス図） */
+export type SeqExplBlock = { t: "seq"; actors: string[]; steps: SeqStep[]; caption?: string };
+
+/** 前提知識の箱の言葉の数・やりとりの図の人の数・やりとりの数の範囲（多すぎると、スマホで読みにくくなるため） */
+export const TERMS_ITEMS = { min: 1, max: 6 } as const;
+export const SEQ_ACTORS = { min: 2, max: 4 } as const;
+export const SEQ_STEPS = { min: 2, max: 10 } as const;
+
+/** CLF・SAA・SC の解説の部品1つ（AWS AI の部品 ＋ コード ＋ 前提知識の箱 ＋ やりとりの図） */
+export type CertExplBlock = ExplBlock | CodeExplBlock | TermsExplBlock | SeqExplBlock;
+
+/** 空でない文字か */
+const isText = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
+
+/**
+ * 前提知識の箱（terms）を確かめる。
+ * @param b 部品（JSON から読んだ値）
+ * @param at エラーの文の頭（"expl[0]（terms）" など）
+ * @returns 決まりに合わないところの説明の並び
+ */
+function checkTerms(b: Record<string, unknown>, at: string): string[] {
+  const errors: string[] = [];
+  const extra = Object.keys(b).filter((k) => !["t", "title", "items"].includes(k));
+  if (extra.length > 0) errors.push(`${at}：知らない項目 ${extra.join("・")} があります`);
+  if (b.title !== undefined && !isText(b.title)) errors.push(`${at}：title が空です`);
+  const items = b.items;
+  if (!Array.isArray(items) || items.length < TERMS_ITEMS.min || items.length > TERMS_ITEMS.max) {
+    errors.push(`${at}：items は ${TERMS_ITEMS.min}〜${TERMS_ITEMS.max} 個にしてください`);
+    return errors;
+  }
+  items.forEach((it: unknown, j) => {
+    const o = it as Record<string, unknown> | null;
+    if (!o || typeof o !== "object" || !isText(o.term) || !isText(o.desc))
+      errors.push(`${at}：items[${j}] は { term, desc }（どちらも空でない文字）にしてください`);
+  });
+  return errors;
+}
+
+/**
+ * やりとりの図（seq）を確かめる。
+ * @param b 部品（JSON から読んだ値）
+ * @param at エラーの文の頭
+ * @returns 決まりに合わないところの説明の並び
+ */
+function checkSeq(b: Record<string, unknown>, at: string): string[] {
+  const errors: string[] = [];
+  const extra = Object.keys(b).filter((k) => !["t", "actors", "steps", "caption"].includes(k));
+  if (extra.length > 0) errors.push(`${at}：知らない項目 ${extra.join("・")} があります`);
+  const actors = b.actors;
+  if (!Array.isArray(actors) || actors.length < SEQ_ACTORS.min || actors.length > SEQ_ACTORS.max || !actors.every(isText)) {
+    errors.push(`${at}：actors は ${SEQ_ACTORS.min}〜${SEQ_ACTORS.max} 個の空でない文字にしてください`);
+    return errors;
+  }
+  const steps = b.steps;
+  if (!Array.isArray(steps) || steps.length < SEQ_STEPS.min || steps.length > SEQ_STEPS.max) {
+    errors.push(`${at}：steps は ${SEQ_STEPS.min}〜${SEQ_STEPS.max} 個にしてください`);
+    return errors;
+  }
+  const okIndex = (v: unknown) => Number.isInteger(v) && (v as number) >= 0 && (v as number) < actors.length;
+  steps.forEach((st: unknown, j) => {
+    const o = st as Record<string, unknown> | null;
+    if (!o || typeof o !== "object" || !okIndex(o.from) || !okIndex(o.to) || !isText(o.text))
+      errors.push(`${at}：steps[${j}] は { from, to（actors の番号 0〜${actors.length - 1}）, text } にしてください`);
+  });
+  if (b.caption !== undefined && !isText(b.caption)) errors.push(`${at}：caption が空です`);
+  return errors;
+}
 
 /**
  * 解説の部品の並びが、決まりどおりかを確かめる。
@@ -47,10 +129,20 @@ export function checkExpl(expl: unknown, langs: readonly string[] = CODE_LANGS):
   if (!Array.isArray(expl) || expl.length === 0) return ["expl は1つ以上の部品の並びにしてください"];
   const errors: string[] = [];
   const stand = expl.map((b: unknown, i) => {
-    if (b && typeof b === "object" && (b as { t?: unknown }).t === "code") {
+    const t = b && typeof b === "object" ? (b as { t?: unknown }).t : undefined;
+    if (t === "code") {
       const { t: _t, ...code } = b as Record<string, unknown>;
       errors.push(...checkCode(code, langs).map((e) => `expl[${i}]（code）：${e.replace(/^code：/, "")}`));
       return { t: "p", text: "（コード）" };
+    }
+    // 前提知識の箱・やりとりの図も、コードと同じく、ここで確かめてから「正しい段落」を仮に置いて渡す
+    if (t === "terms") {
+      errors.push(...checkTerms(b as Record<string, unknown>, `expl[${i}]（terms）`));
+      return { t: "p", text: "（前提知識）" };
+    }
+    if (t === "seq") {
+      errors.push(...checkSeq(b as Record<string, unknown>, `expl[${i}]（seq）`));
+      return { t: "p", text: "（やりとりの図）" };
     }
     return b;
   });
@@ -75,6 +167,12 @@ export function explBlocksOf(key: { explanation: string; expl?: CertExplBlock[] 
  */
 export function explPlainText(expl: CertExplBlock[]): string {
   return expl
-    .map((b) => (b.t === "code" ? [b.caption ?? "", b.text].filter(Boolean).join("\n") : aifExplPlainText([b])))
+    .map((b) => {
+      if (b.t === "code") return [b.caption ?? "", b.text].filter(Boolean).join("\n");
+      if (b.t === "terms") return [b.title ?? "", ...b.items.map((it) => `${it.term}：${it.desc}`)].filter(Boolean).join("\n").replaceAll("**", "");
+      if (b.t === "seq")
+        return [...b.actors, ...b.steps.map((st) => st.text), b.caption ?? ""].filter(Boolean).join("\n").replaceAll("**", "");
+      return aifExplPlainText([b]);
+    })
     .join("\n");
 }

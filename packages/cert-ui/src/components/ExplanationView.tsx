@@ -40,7 +40,7 @@
     中身の短い列（選択肢・判定など）は折り返さず・中央にそろえ・幅は中身ぴったりに、長い文の列は左寄せ・上寄せのままです。
 */
 
-import { splitBold, type CertExplBlock } from "@study-shiken/cert-core/explanation";
+import { splitBold, type CertExplBlock, type SeqExplBlock, type TermsExplBlock } from "@study-shiken/cert-core/explanation";
 import type { PastSource, QuestionBlock } from "@study-shiken/cert-core/types";
 import { analyzeTable, bodyCellClass, headCellClass } from "@study-shiken/ui/table-layout";
 
@@ -142,12 +142,124 @@ function TableCards({ head, rows }: { head: string[]; rows: string[][] }) {
 }
 
 /**
+ * 前提知識の箱（terms。2026-12-06）。解説の初めに、問題を解くのに要る言葉を、ひとことの説明つきで並べる。
+ * 初めて学ぶ人が、知らない言葉のところで止まらないようにするため。
+ * <dl>（言葉と説明の組の並び）にして、読み上げソフトにも組として伝える。
+ *
+ * @param props.block 前提知識の箱
+ */
+function TermsBox({ block }: { block: TermsExplBlock }) {
+  return (
+    <aside className="rounded-lg border border-sel/30 bg-sel/5 p-3" aria-label={block.title ?? "前提知識"}>
+      <p className="mb-2 flex items-center gap-1.5 text-sm font-bold text-navy">
+        <span aria-hidden="true">📘</span>
+        {block.title ?? "前提知識"}
+      </p>
+      <dl className="space-y-2 text-sm">
+        {block.items.map((it, i) => (
+          <div key={i}>
+            <dt className="font-bold text-navy">
+              <Inline text={it.term} />
+            </dt>
+            <dd className="mt-0.5 leading-relaxed">
+              <Inline text={it.desc} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </aside>
+  );
+}
+
+/**
+ * やりとりの図（シーケンス図。seq。2026-12-06）。
+ * 上に登場する人（actors）を横に並べ、その下に、やりとりを時間の順に1行ずつ、矢印で描く。
+ *
+ * ■ 描き方
+ *   SVG ではなく、列の数をそろえた格子（CSS grid）で描く。文字が長くても矢印の上で折り返すので、スマホでもはみ出さない。
+ *   矢印は「送る人の列の真ん中」から「受け取る人の列の真ん中」まで。k 列にまたがるとき、両はしの列の真ん中は、
+ *   またいだ幅の 1/(2k) の位置なので、線の左右を 50/k % だけ空ける。from と to が同じなら、その人の中の処理として枠で描く。
+ *   人の列の真ん中には、上から下へ点線（ライフライン）を引く（シーケンス図のきまりの形）。
+ * ■ 読み上げ
+ *   線と矢印の形は aria-hidden で読ませず、代わりに「A から B へ：…」の文を読ませる（sr-only）。
+ *
+ * @param props.block やりとりの図
+ */
+function SeqDiagram({ block }: { block: SeqExplBlock }) {
+  const n = block.actors.length;
+  const cols = { gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` };
+  return (
+    <figure>
+      <div className="relative overflow-hidden rounded-lg border border-line bg-paper px-1 py-2">
+        {/* ライフライン（人の列の真ん中の点線）。下の中身より後ろに置く */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-1 top-2 bottom-2 grid" style={cols}>
+          {block.actors.map((_, i) => (
+            <div key={i} className="mx-auto h-full w-0 border-l-2 border-dashed border-navy/25" />
+          ))}
+        </div>
+        <div className="relative grid gap-1" style={cols}>
+          {block.actors.map((a, i) => (
+            <div key={i} className="z-10 mx-0.5 rounded-md border-2 border-navy/50 bg-paper px-0.5 py-1.5 text-center text-[11px] font-bold break-keep text-navy [overflow-wrap:anywhere] sm:text-sm">
+              <Inline text={a} />
+            </div>
+          ))}
+        </div>
+        <ol className="relative mt-2 space-y-2">
+          {block.steps.map((st, i) => {
+            const lo = Math.min(st.from, st.to);
+            const hi = Math.max(st.from, st.to);
+            const span = hi - lo + 1;
+            const self = st.from === st.to;
+            const pad = `${50 / span}%`;
+            return (
+              <li key={i} className="grid" style={cols}>
+                <span className="sr-only">
+                  {self ? `${block.actors[st.from]} の中で：` : `${block.actors[st.from]} から ${block.actors[st.to]} へ：`}
+                </span>
+                <div style={{ gridColumn: `${lo + 1} / span ${span}` }} className="px-0.5">
+                  {self ? (
+                    <div className="mx-auto w-fit max-w-full rounded-md border border-navy/40 bg-bg px-2 py-1 text-center text-xs leading-snug sm:text-sm">
+                      <span aria-hidden="true" className="mr-1 text-sub">{i + 1}.</span>
+                      <Inline text={st.text} />
+                    </div>
+                  ) : (
+                    <div style={{ paddingLeft: pad, paddingRight: pad }}>
+                      <p className="px-1 text-center text-xs leading-snug sm:text-sm">
+                        <span aria-hidden="true" className="mr-1 text-sub">{i + 1}.</span>
+                        <Inline text={st.text} />
+                      </p>
+                      {/* 矢印：線と、向きに合わせた先の三角（CSS の枠線で作る） */}
+                      <div aria-hidden="true" className="relative mt-0.5 h-0.5 bg-navy">
+                        <span
+                          className={`absolute top-1/2 h-0 w-0 -translate-y-1/2 border-y-[5px] border-y-transparent ${
+                            st.to > st.from ? "-right-0.5 border-l-[8px] border-l-navy" : "-left-0.5 border-r-[8px] border-r-navy"
+                          }`}
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+      <Caption text={block.caption} />
+    </figure>
+  );
+}
+
+/**
  * 解説の部品1つを表示する。
  *
  * @param block 解説の部品
  */
 function Block({ block }: { block: CertExplBlock }) {
   switch (block.t) {
+    case "terms":
+      return <TermsBox block={block} />;
+    case "seq":
+      return <SeqDiagram block={block} />;
     case "code":
       // コードのかたまり（等幅・折り返さない・横にスクロール）。中身は文字として出すだけ（CodeBlockView の説明）
       return <CodeBlockView code={{ lang: block.lang, text: block.text, caption: block.caption }} />;

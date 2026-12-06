@@ -206,6 +206,13 @@ function blockText(blocks: unknown): string {
       if (b.t === "p" || b.t === "h") return String(b.text ?? "");
       if (b.t === "ul" && Array.isArray(b.items)) return b.items.join("\n");
       if (b.t === "table") return [b.caption ?? "", ...(Array.isArray(b.head) ? b.head : []), ...(Array.isArray(b.rows) ? b.rows.flat() : [])].join("\n");
+      // 前提知識の箱・やりとりの図（2026-12-06）も、句読点（「，」「。」）の決まりを確かめる
+      if (b.t === "point") return String(b.text ?? "");
+      if (b.t === "terms" && Array.isArray(b.items))
+        return [String(b.title ?? ""), ...b.items.map((it: { term?: unknown; desc?: unknown }) => `${String(it?.term ?? "")}\n${String(it?.desc ?? "")}`)].join("\n");
+      if (b.t === "seq")
+        return [...(Array.isArray(b.actors) ? b.actors : []), ...(Array.isArray(b.steps) ? b.steps.map((st: { text?: unknown }) => String(st?.text ?? "")) : []), String(b.caption ?? "")].join("\n");
+      if ((b.t === "flow" || b.t === "nest") && Array.isArray(b.steps ?? b.items)) return [...((b.steps ?? b.items) as unknown[]), String(b.caption ?? "")].join("\n");
       return "";
     })
     .join("\n");
