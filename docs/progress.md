@@ -1267,3 +1267,15 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] プライバシーポリシー（入口の /legal/privacy）：1章（取得する情報）・5章（localStorage の段落）・7章（退会で消す）に書き足した。改定日は 2026年12月6日のまま（同じ日の改定）。利用規約は変えていない
 - [x] 確かめ：API の test（24ファイル・396件。kyotsu.test.ts 14件を足した）・型・lint、single-core の test（parseAccountRecords 2件）、joho1・bio・portal の test・型・lint・next build、E2E（joho1・bio の account-sync.spec.ts：ゲストは案内だけ／ログインして保存→消す→読み込む→元に戻る。入口の user.spec.ts：情報Ⅰのサイトへ戻る・一覧にないサイトへは戻らない。joho1・bio の E2E は全部流した）
 - [ ] 本番への反映（開発者）。dev（workers.dev）ではサイトどうしで Cookie を共有できないので、入口でログインしても情報Ⅰ・生物ではゲストのまま（手元と本番で確かめる）
+
+## M-1 結果の画面からの逆引き「この分野を記事で復習する」（2026-12-06。docs/spec/19-mini-quiz-backlinks.md の 2章。開発者の承認「全部おすすめで進めて」）
+
+- [x] 選び方 `packages/roadmap/src/review.ts`（新。exports に `./review`）：`pickReviewGroups`（正答率 60%未満〈`WEAK_RATE_THRESHOLD`〉の分野を低い順に最大3つ。なければ満点でない分野のうちいちばん低い1つ。残りの枠はまちがえた問題の分野・論点。1分野2本まで・同じ記事は1回だけ・記事のない分野は出さない・exclude）、`tallyByKey`、`articlesForDomain`（relatedDomains に合う記事を、分野の数が少ない順に）。単体テスト `review.test.ts` 14件
+- [x] 部品 `packages/ui/src/ReviewArticles.tsx`（新。exports に `./ReviewArticles`）：見出し「この分野を記事で復習する」、分野名・正答率（○/○問・点）・理由の札（正答率60%未満／いちばん低い分野／まちがえた問題がある分野）。正解・解説は受け取らない。空なら何も出さない
+- [x] fe：`ResultScreen.tsx` の「次にやること」のすぐ下（細かい分野 subCategory ＋ `pickArticlesForSubCategory`）
+- [x] sc・clf・saa・aib：`packages/cert-ui/src/pages/SetPage.tsx` の `SetBody` に `articles`（各アプリの ARTICLES）を足し、`articles: []` を `articlesForDomain` で埋めた。`ResultView.tsx` の「次にやること」の中に出す。「苦手な分野を復習する」は練習のリンクだけに
+- [x] aif：`ResultView.tsx` に同じ欄。回のページの記事の選び方を `articlesForDomain` に（どの分野でも「出題範囲」の記事が先頭に来ていたため）
+- [x] joho1：分野の記事 ＋ まちがえた問題の論点のページ（/topics/<ID>）。「得点の割合が低かったところを練習する」は分野の練習の一覧のリンクだけに。bio：章の記事。いちばん低い章の案内は練習・用語のリンク（記事が1本もないときだけ記事の一覧へ）
+- [x] G-4 の「次のステップ」と同じ記事は、次のステップの側を外す（recommendNext の exclude）
+- [x] 確かめ：roadmap の test（42件）、fe・sc・clf・saa・aib・aif・joho1・bio の test・型・lint・`npx next build`（8アプリ）。E2E（手元の開発サーバー・ゲスト）：新しく `review-articles.spec.ts` を fe・clf・aif に（PC 1280 と iPhone 13 の幅。記事のリンク・次のステップと重ならない・横にはみ出さない）。joho1・bio の結果の画面の E2E（weak-spots・result-weak-field）も通過。fe の test は1回めに `shared/portal-overview-logic.test.ts` が4件落ち、もう一度流すと全部通った（今回の変更とは関係のないファイル）
+- [ ] 本番への反映（開発者）

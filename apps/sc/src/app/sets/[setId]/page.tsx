@@ -28,6 +28,8 @@ import { SetBody, setMetadata } from "@study-shiken/cert-ui/pages/SetPage";
 import { Suspense } from "react";
 
 import { startGuestExam, submitGuestExam } from "@/app/actions";
+// 記事の一覧（結果の画面の「この分野を記事で復習する」で、分野に合う記事を選ぶ。M-1。docs/spec/19-mini-quiz-backlinks.md）
+import { ARTICLES } from "@/lib/articles";
 import { breadcrumbJsonLd, type BreadcrumbItem } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { POOL } from "@/lib/pool.server";
@@ -97,7 +99,7 @@ export default function SetPage({ params }: PageProps<"/sets/[setId]">) {
           const crumbs = setCrumbs(setId);
           return (
             <>
-              <SetBody site={SITE} pool={POOL} setId={setId} guest={GUEST} />
+              <SetBody site={SITE} pool={POOL} setId={setId} guest={GUEST} articles={ARTICLES} />
               {crumbs && <JsonLd data={breadcrumbJsonLd(crumbs)} />}
             </>
           );

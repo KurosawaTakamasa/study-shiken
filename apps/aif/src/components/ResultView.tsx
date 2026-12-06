@@ -13,14 +13,21 @@
   ■ 次の回と、苦手な分野への案内（2026-12-01 の UI の点検で足した。基本情報の ResultScreen.tsx の「次にやること」が見本）
     - 「次の回を解く」… 一覧に戻らずに続けられるようにする。どの回を勧めるかは packages/aif-core/src/next-set.ts で決める。
       ゲストには、ログインなしで解ける回だけを勧める（解けない回を勧めても、開いた先でログインを求められるだけのため）。
-    - 「苦手な分野を復習する」… いちばん正答率が低かった分野の、練習の第1回と解説記事へのリンク。
+    - 「苦手な分野を復習する」… いちばん正答率が低かった分野の、練習の第1回へのリンク。
       回と記事の一覧はサーバー側（回のページ）で作って、名前と URL だけを受け取る（正解などは含まない）。
+  ■ この分野を記事で復習する（M-1。2026-12-06。docs/spec/19-mini-quiz-backlinks.md。packages/ui/src/ReviewArticles.tsx）
+    正答率 60%未満の分野をすべて（最大3つ。なければいちばん低い分野1つ）と、まちがえた問題の分野について、
+    その分野の解説記事（記事の一覧 src/lib/articles.ts の relatedDomains で選んだもの）を並べる。選び方は packages/roadmap の pickReviewGroups。
+    2026-12-05 までは上の「苦手な分野を復習する」に、いちばん低い分野の記事だけを並べていた。記事はこちらにまとめた
+    （低い分野が2つ以上あるときに、2つめからの記事が出なかったため。同じ記事を2度出さないため）。
 
   ■ 次のステップ（G-4。2026-12-06。docs/spec/17-growth.md 5-3。packages/ui/src/NextSteps.tsx）
     解説のあと（画面のいちばん下）に、試験をまたぐ「次のステップ」を最大3つ出す（packages/roadmap の recommendNext）。
     - 目安に届いた … 次の試験（SAA・CLF・AIB）と、その「〜とは？」の記事
     - 届いていない … 同じ試験の、話題の練習と「〜とは？」の記事。上の「苦手な分野を復習する」はそのまま残し、
       そこに出した練習・今解いた回・「次の回を解く」の回は exclude で外す（同じリンクを2度出さず、ほかの分野の練習を出すため）
+    - 「この分野を記事で復習する」に出した記事も exclude で外す（M-1）。同じ記事が重なったときは、次のステップの側を外す。
+      分野と正答率を添えた上の欄のほうが「なぜその記事か」が分かり、画面の上のほうで先に目に入るため。
     「目安に届いたか」は、得点の下に書いている「本番の合格の目安は 1,000 点中 700 点」を正答率にした 70% で決める（AIF_PASS_RATE）。
     採点の結果（GradedSet）には合否の値がないため。AWS の4試験（cert-core）の「このサイトの目安」も、同じく正答率で決めている。
 */
@@ -32,7 +39,9 @@ import { domainName } from "@study-shiken/aif-core/domains";
 import type { GradedSet } from "@study-shiken/aif-core/grading";
 import { LABELS, type PublicQuestion } from "@study-shiken/aif-core/types";
 import { recommendNext, stepHref } from "@study-shiken/roadmap/recommend";
+import { pickReviewGroups, type ReviewArea } from "@study-shiken/roadmap/review";
 import { NextSteps } from "@study-shiken/ui/NextSteps";
+import { ReviewArticles } from "@study-shiken/ui/ReviewArticles";
 
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -97,12 +106,28 @@ export function ResultView({
     .reduce<(typeof result.byDomain)[number] | null>((min, d) => (min === null || d.rate < min.rate ? d : min), null);
   const weakLinks = weakest && domainLinks ? domainLinks[weakest.domain] : undefined;
   const weakPractice = weakLinks?.practice && weakLinks.practice.id !== setId ? weakLinks.practice : null;
+  /*
+    この分野を記事で復習する（M-1。決め方はファイルの先頭の説明）。
+    AWS AI は「分野」と「まちがえた問題の論点」のくくり方が同じ（分野の番号）なので、missed にも同じ並びを渡す
+    （pickReviewGroups が、もう出した分野を外し、まちがえた問題のある残りの分野で枠を埋める）。
+  */
+  const reviewAreas: ReviewArea[] = domainLinks
+    ? result.byDomain.map((d) => ({
+        key: String(d.domain),
+        label: `分野${d.domain}：${domainName(d.domain)}`,
+        correct: d.correct,
+        total: d.total,
+        links: (domainLinks[d.domain]?.articles ?? []).map((a) => ({ href: `/articles/${a.slug}`, title: a.title })),
+      }))
+    : [];
+  const reviewGroups = pickReviewGroups({ areas: reviewAreas, missed: reviewAreas });
+  const reviewHrefs = reviewGroups.flatMap((g) => g.links.map((l) => stepHref("aif", l.href)));
   // 次のステップ（G-4。決め方はファイルの先頭の説明）
   const roadmapSteps = recommendNext({
     where: "result",
     exam: "aif",
     passed: result.rate >= AIF_PASS_RATE,
-    exclude: [setId, next?.id, weakPractice?.id].map((id) => (id ? stepHref("aif", `/sets/${id}`) : null)),
+    exclude: [...[setId, next?.id, weakPractice?.id].map((id) => (id ? stepHref("aif", `/sets/${id}`) : null)), ...reviewHrefs],
   });
 
   /** 1問の解説を開く・閉じる */
@@ -182,29 +207,22 @@ export function ResultView({
             時間を過ぎてから届いたので、時間内に保存されていた解答で採点しました。
           </p>
         )}
-        {weakest && weakLinks && (weakPractice || weakLinks.articles.length > 0) && (
+        {weakest && weakPractice && (
           <div className="mt-4 border-t border-line pt-4" data-testid="weak-domain">
             <h3 className="font-bold">
               苦手な分野を復習する：<span className="jp-phrase">分野{weakest.domain}：{domainName(weakest.domain)}</span>（{weakest.rate}%）
             </h3>
             <ul className="mt-2 list-disc space-y-1 pl-6 text-sm">
-              {weakPractice && (
-                <li>
-                  <Link href={`/sets/${weakPractice.id}`} className="text-navy underline underline-offset-4 hover:no-underline">
-                    この分野の練習（{weakPractice.title}）を解く
-                  </Link>
-                </li>
-              )}
-              {weakLinks.articles.map((a) => (
-                <li key={a.slug}>
-                  <Link href={`/articles/${a.slug}`} className="text-navy underline underline-offset-4 hover:no-underline">
-                    {a.title}
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link href={`/sets/${weakPractice.id}`} className="text-navy underline underline-offset-4 hover:no-underline">
+                  この分野の練習（{weakPractice.title}）を解く
+                </Link>
+              </li>
             </ul>
           </div>
         )}
+        {/* この分野を記事で復習する（M-1。出す記事がなければ何も出ない） */}
+        <ReviewArticles groups={reviewGroups} className="mt-4" />
       </Card>
 
       <Card as="section" aria-labelledby="domain-title">

@@ -22,7 +22,16 @@
     passed は渡さない ＝「届いたか分からない」として、この試験の話題の練習と「〜とは？」の記事を出す
     （ほかの試験〈基本情報〉へのすすめは、入口や記事の「次のステップ」に任せる）。
     今解いた回と「次の回を解く」の回は exclude で外す。上の「得点の割合が低かったところを練習する」は今のまま
-    （論点のページと分野の練習の一覧へのリンクで、回への直接のリンクではないので、行き先は重ならない）。
+    （分野の練習の一覧へのリンクで、回への直接のリンクではないので、行き先は重ならない）。
+    「この分野を記事で復習する」に出した記事・論点のページも exclude で外す（M-1）。同じリンクが重なったときは、次のステップの側を外す。
+    分野と得点の割合を添えた上の欄のほうが「なぜそのリンクか」が分かり、画面の上のほうで先に目に入るため。
+
+  ■ この分野を記事で復習する（M-1。2026-12-06。docs/spec/19-mini-quiz-backlinks.md。packages/ui/src/ReviewArticles.tsx）
+    得点の割合が 60%未満の分野をすべて（最大3つ。なければいちばん低い分野1つ）について、その分野の解説記事を並べ、
+    残りの枠に、満点でなかった問題の論点（問題の主な論点 ＝ topics の先頭）の論点のページ（/topics/<ID>。論点の解説と練習の回）を並べる。
+    選び方は packages/roadmap の pickReviewGroups。記事と論点の名前は、回のページ（サーバー）が studyLinks で渡す。
+    以前（2026-12-01〜）は「得点の割合が低かったところを練習する」に、いちばん低い分野の記事と、いちばん低い論点のページを1つずつ
+    並べていた。それをこちらへまとめ、上の欄には分野の練習の一覧へのリンクだけを残した（同じリンクを2度出さないため）。
 */
 
 import Link from "next/link";
@@ -33,7 +42,9 @@ import { questionLabels, type SetSection } from "@study-shiken/joho1-core/sets";
 import { areaName, type AreaId } from "@study-shiken/joho1-core/topics";
 import type { PublicQuestion } from "@study-shiken/joho1-core/types";
 import { recommendNext, stepHref } from "@study-shiken/roadmap/recommend";
+import { pickReviewGroups, tallyByKey, type ReviewArea } from "@study-shiken/roadmap/review";
 import { NextSteps } from "@study-shiken/ui/NextSteps";
+import { ReviewArticles } from "@study-shiken/ui/ReviewArticles";
 
 import { GradedDetail } from "@/components/GradedDetail";
 import { LOCAL_NOTE } from "@/components/GuestRecordList";
@@ -128,25 +139,44 @@ export function ResultView({
   const labels = questionLabels(sections);
   const missed = result.questions.filter((q) => q.earned < q.points).length;
 
-  /*
-    いちばん得点の割合が低かった分野と論点（満点のものは除く）。
-    論点は、問題の主な論点（topics の先頭）ごとに得点を足して比べます。論点のページがある論点だけを候補にします
-    （ページのない論点へリンクすると、リンク切れになるため）。
-  */
+  // いちばん得点の割合が低かった分野（満点のものは除く）。「得点の割合が低かったところを練習する」の分野の練習へのリンクに使う
   const weakArea = weakest(result.byArea);
-  const topicScores = new Map<string, { id: string; points: number; earned: number }>();
-  for (const g of result.questions) {
-    const t = byId.get(g.id)?.topics[0];
-    if (!t || !studyLinks?.topicPages[t]) continue;
-    const cur = topicScores.get(t) ?? { id: t, points: 0, earned: 0 };
-    topicScores.set(t, { id: t, points: cur.points + g.points, earned: cur.earned + g.earned });
-  }
-  const weakTopic = weakest([...topicScores.values()]);
+
+  /*
+    この分野を記事で復習する（M-1。決め方はファイルの先頭の説明）。
+    areas  … 分野（1〜4）ごとの得点と、その分野の解説記事
+    missed … 問題の主な論点（topics の先頭）ごとの得点と、その論点のページ。論点のページがある論点だけを候補にする
+             （ページのない論点へリンクすると、リンク切れになるため）。分野のキーと重ならないよう、分野は "area-" を付ける
+  */
+  const reviewAreas: ReviewArea[] = studyLinks
+    ? result.byArea.map((a) => ({
+        key: `area-${a.area}`,
+        label: `(${a.area}) ${areaName(a.area)}`,
+        correct: a.earned,
+        total: a.points,
+        links: (studyLinks.areaArticles[a.area] ?? []).map((x) => ({ href: `/articles/${x.slug}`, title: x.title })),
+      }))
+    : [];
+  const topicScores = tallyByKey(
+    result.questions.flatMap((g) => {
+      const t = byId.get(g.id)?.topics[0];
+      return t && studyLinks?.topicPages[t] ? [{ key: t, correct: g.earned, total: g.points }] : [];
+    }),
+  );
+  const reviewMissed: ReviewArea[] = [...topicScores].map(([t, sc]) => ({
+    key: t,
+    label: `論点 ${t} ${studyLinks?.topicPages[t] ?? ""}`,
+    correct: sc.correct,
+    total: sc.total,
+    links: [{ href: `/topics/${t}`, title: `論点 ${t} の解説と練習の回` }],
+  }));
+  const reviewGroups = pickReviewGroups({ areas: reviewAreas, missed: reviewMissed });
+  const reviewHrefs = reviewGroups.flatMap((g) => g.links.map((l) => stepHref("joho1", l.href)));
   // 次のステップ（G-4。決め方はファイルの先頭の説明。passed は渡さない）
   const roadmapSteps = recommendNext({
     where: "result",
     exam: "joho1",
-    exclude: [setId, nextSet?.id].map((id) => (id ? stepHref("joho1", `/sets/${id}`) : null)),
+    exclude: [...[setId, nextSet?.id].map((id) => (id ? stepHref("joho1", `/sets/${id}`) : null)), ...reviewHrefs],
   });
 
   /** 1問の解説を開く・閉じる */
@@ -204,10 +234,10 @@ export function ResultView({
             これまでの記録を見る
           </LinkButton>
         </div>
-        {/* 苦手な分野・論点の練習と記事（どちらも満点なら出さない） */}
-        {studyLinks && (weakArea || weakTopic) && (
-          <WeakSpots area={weakArea?.area} topic={weakTopic?.id} studyLinks={studyLinks} />
-        )}
+        {/* 苦手な分野の練習（全部の分野が満点なら出さない） */}
+        {studyLinks && weakArea && <WeakSpots area={weakArea.area} />}
+        {/* この分野を記事で復習する（M-1。出すものがなければ何も出ない）。得点で数えるので、単位は「点」 */}
+        <ReviewArticles groups={reviewGroups} unit="点" className="mt-4" />
         <p className="mt-3 text-sm text-sub" data-testid="save-note">
           {saved ? LOCAL_NOTE : "このブラウザでは記録を保存できませんでした（プライベートブラウズなど）。結果はこの画面でだけ見られます。"}
         </p>
@@ -296,46 +326,25 @@ export function ResultView({
 }
 
 /**
- * 「苦手な分野・論点から練習する」の案内（2026-12-01）。得点の割合がいちばん低かった分野と論点について、
- * 練習（論点の練習の一覧の、その分野の場所・論点のページ）と、その分野の解説記事へのリンクを並べます。
+ * 「得点の割合が低かったところを練習する」の案内（2026-12-01）。得点の割合がいちばん低かった分野の、論点の練習の一覧へのリンク。
+ * 2026-12-06（M-1）から、記事と論点のページへのリンクは「この分野を記事で復習する」（ReviewArticles）に移した
+ * （60%未満の分野をすべて出す決まりにしたため。同じリンクを2度出さないため）。
  *
- * @param props.area いちばん低かった分野（なければ undefined）
- * @param props.topic いちばん低かった論点の ID（論点のページがあるものだけ。なければ undefined）
- * @param props.studyLinks 分野の記事と論点の名前
+ * @param props.area いちばん低かった分野
  */
-function WeakSpots({ area, topic, studyLinks }: { area?: AreaId; topic?: string; studyLinks: StudyLinks }) {
+function WeakSpots({ area }: { area: AreaId }) {
   const linkClass = "text-navy underline underline-offset-4 hover:no-underline";
-  const articles = area ? (studyLinks.areaArticles[area] ?? []) : [];
   return (
     <div className="mt-4 rounded-md border border-line p-3 text-sm" data-testid="weak-spots">
       <h3 className="font-bold text-navy">得点の割合が低かったところを練習する</h3>
       <ul className="mt-2 list-disc space-y-1 pl-5">
-        {topic && (
-          <li>
-            論点{" "}
-            <Link href={`/topics/${topic}`} className={linkClass}>
-              {topic} {studyLinks.topicPages[topic]}
-            </Link>{" "}
-            の解説と練習の回
-          </li>
-        )}
-        {area && (
-          <li>
-            分野 ({area}) {areaName(area)} の{" "}
-            {/* 論点の練習の一覧の、その分野の見出し（id="area-<番号>"）へ飛ぶ */}
-            <Link href={`/practice#area-${area}`} className={linkClass}>
-              論点の練習
-            </Link>
-          </li>
-        )}
-        {articles.map((a) => (
-          <li key={a.slug}>
-            解説記事：
-            <Link href={`/articles/${a.slug}`} className={linkClass}>
-              {a.title}
-            </Link>
-          </li>
-        ))}
+        <li>
+          分野 ({area}) {areaName(area)} の{" "}
+          {/* 論点の練習の一覧の、その分野の見出し（id="area-<番号>"）へ飛ぶ */}
+          <Link href={`/practice#area-${area}`} className={linkClass}>
+            論点の練習
+          </Link>
+        </li>
       </ul>
     </div>
   );

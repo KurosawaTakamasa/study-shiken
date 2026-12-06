@@ -23,6 +23,8 @@ import { SetBody, setMetadata } from "@study-shiken/cert-ui/pages/SetPage";
 import { Suspense } from "react";
 
 import { startGuestExam, submitGuestExam } from "@/app/actions";
+// 記事の一覧（結果の画面の「この分野を記事で復習する」で、分野に合う記事を選ぶ。M-1。docs/spec/19-mini-quiz-backlinks.md）
+import { ARTICLES } from "@/lib/articles";
 import { POOL } from "@/lib/pool.server";
 import { SHORT_EXAM_NAME, SITE } from "@/lib/site";
 
@@ -68,7 +70,7 @@ export default function SetPage({ params }: PageProps<"/sets/[setId]">) {
     <main className="mx-auto w-full max-w-5xl px-4 py-8">
       <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
         {params.then(({ setId }) => (
-          <SetBody site={SITE} pool={POOL} setId={setId} guest={GUEST} />
+          <SetBody site={SITE} pool={POOL} setId={setId} guest={GUEST} articles={ARTICLES} />
         ))}
       </Suspense>
     </main>

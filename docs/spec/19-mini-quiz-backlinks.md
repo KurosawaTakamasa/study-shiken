@@ -44,6 +44,15 @@ type TopicMapping = {
 | M-3 | ミニクイズ：aif・fe（採点してよい ID の一覧と、本文だけの JSON） | サーバーアクション `gradeMiniQuiz` |
 | M-4 | ミニクイズ：sc・clf・saa・aib（cert-ui を1か所直す） | 同じ |
 
+### 状況（2026-12-06）
+
+- **M-1 済み**（開発者の承認「全部おすすめで進めて」2026-12-06）。本番への反映は開発者。
+  - 選び方は1か所：`packages/roadmap/src/review.ts` の `pickReviewGroups`（しきい値 `WEAK_RATE_THRESHOLD = 0.6`・分野は `MAX_REVIEW_GROUPS = 3` まで・1分野の記事は2本まで・同じ記事は1回だけ・記事のない分野は出さず次の分野に枠を回す）。60%未満がなければ、満点でない分野のうちいちばん低い1つ。残りの枠は、まちがえた問題の分野・論点で埋める。単体テスト 14件（`review.test.ts`）。
+  - 表示は共通の部品 `packages/ui/src/ReviewArticles.tsx`（見出し「この分野を記事で復習する」、分野名・正答率・「正答率60%未満」などの札）。
+  - 試験ごとの手がかり：fe は subCategory ＋ `pickArticlesForSubCategory`（「次にやること」のすぐ下）。sc・clf・saa・aib は各アプリの `ARTICLES` を `SetBody` に渡し、`relatedDomains` で選ぶ（`articlesForDomain`。分野の数が少ない記事が先）。aif も `articlesForDomain` に。joho1 は分野の記事 ＋ まちがえた問題の論点のページ（`/topics/<ID>`。studyLinks）。bio は章の `relatedDomains`。
+  - 前からあった「苦手な分野を復習する」（aif・cert-ui）・「得点の割合が低かったところを練習する」（joho1）・いちばん低い章の案内（bio）は、練習（・用語）へのリンクだけを残し、記事はこちらにまとめた。
+  - G-4 の「次のステップ」と同じ記事は、次のステップの側を外す（`exclude`。上の欄のほうが分野と正答率つきで理由が分かり、先に目に入るため）。
+
 ## 3. テスト
 
 - マッピング：ID があるか・reviewed か・ゲストが見られる問題か・3〜5問か・記事があるか・1つの ID が複数の記事に入っていないか。

@@ -20,6 +20,12 @@
       模擬試験で合格ラインに届いた（result.passed）ら、次の試験（支援士）とその「〜とは？」の記事。
       届いていない・練習（passed が null）なら、この試験の練習と「〜とは？」の記事（packages/roadmap の recommendNext）。
       上の「次にやること」と同じ行き先（今解いた回・次の回）は、exclude で外して2度出さない。
+    - 「この分野を記事で復習する」（M-1。2026-12-06。docs/spec/19-mini-quiz-backlinks.md。packages/ui/src/ReviewArticles.tsx）：
+      「次にやること」のすぐ下に置く。正答率 60%未満の細かい分野（subCategory）をすべて（最大3つ。なければいちばん低い分野1つ）と、
+      まちがえた問題の細かい分野について、その分野の解説記事（src/lib/articles.ts の pickArticlesForSubCategory。問題のページの
+      「この分野の解説記事」と同じ選び方）を並べる。選び方は packages/roadmap の pickReviewGroups。
+      ここに出した記事は「次のステップ」の exclude にも入れる。同じ記事が重なったときは、次のステップの側を外す
+      （分野と正答率を添えたこちらのほうが「なぜその記事か」が分かり、画面の上のほうで先に目に入るため）。
 
   ゲストの結果（/result/guest）と、ログインユーザーの結果（/result/<受験ID>）の両方で使います。
   結果を手に入れる場所は、次の順です。
@@ -43,8 +49,10 @@
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 
 import { recommendNext, stepHref } from "@study-shiken/roadmap/recommend";
+import { pickReviewGroups, type ReviewArea } from "@study-shiken/roadmap/review";
 // この画面には、同じ名前の部品 NextSteps（「次にやること」の欄）がもうあるので、共通の部品は別の名前で読む
 import { NextSteps as RoadmapNextSteps } from "@study-shiken/ui/NextSteps";
+import { ReviewArticles } from "@study-shiken/ui/ReviewArticles";
 
 import { jstDate } from "../../../shared/date";
 import { nextSet, type SetRef } from "../../../shared/next-set";
@@ -58,13 +66,14 @@ import { ShareResult } from "@/components/result/ShareResult";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card, Notice, PageHeader } from "@/components/ui/Card";
 import { fetchReview } from "@/lib/api";
+import { pickArticlesForSubCategory } from "@/lib/articles";
 import { useFontScale } from "@/lib/font-scale";
 import { loadAttemptResult, loadGuestResult } from "@/lib/guest-storage";
 import { useAuthStatus } from "@/lib/use-auth-status";
 import { useFeedback } from "@/lib/use-feedback";
 import { useMounted } from "@/lib/use-mounted";
 import type { AttemptResult, GuestResult } from "@/types/exam";
-import { CATEGORY_LABELS, SUB_CATEGORY_LABELS } from "@/types/question";
+import { CATEGORY_LABELS, SUB_CATEGORY_LABELS, type Category, type SubCategory } from "@/types/question";
 
 /**
  * 結果画面に表示するデータ。
@@ -246,15 +255,21 @@ function ResultView({ data, sets }: { data: ResultData; sets: readonly SetRef[] 
   const shown = result.questions.filter((q) => !onlyWrong || !q.correct);
   const wrongCount = result.questions.filter((q) => !q.correct).length;
   const next = nextSet(data.setId, sets);
+  const reviewGroups = reviewGroupsOf(result.bySubCategory, bodies);
   /*
     次のステップ（G-4）。passed は得点のカードと同じ値（模擬試験で合格ラインに届いたか。練習は null なので「届いていない」と同じ扱い）。
     今解いた回と「次の回を解く」の回は、上の「次にやること」にもうあるので外す。
+    「この分野を記事で復習する」に出した記事も外す（ファイルの先頭の説明）。
   */
   const roadmapSteps = recommendNext({
     where: "result",
     exam: "fe",
     passed: result.passed === true,
-    exclude: [stepHref("fe", `/sets/${data.setId}`), next ? stepHref("fe", `/sets/${next.id}`) : null],
+    exclude: [
+      stepHref("fe", `/sets/${data.setId}`),
+      next ? stepHref("fe", `/sets/${next.id}`) : null,
+      ...reviewGroups.flatMap((g) => g.links.map((l) => stepHref("fe", l.href))),
+    ],
   });
 
   /*
@@ -333,6 +348,9 @@ function ResultView({ data, sets }: { data: ResultData; sets: readonly SetRef[] 
         mode={result.mode}
         next={next}
       />
+
+      {/* この分野を記事で復習する（M-1。出す記事がなければ何も出ない。全問正解のときなど） */}
+      <ReviewArticles groups={reviewGroups} className="mb-8" />
 
       {/*
         SNS シェア（M12）。ログインした人は受験ID、ゲストは採点のときに受け取ったトークンでカードを作る。
@@ -541,6 +559,37 @@ function ResultView({ data, sets }: { data: ResultData; sets: readonly SetRef[] 
       </div>
     </main>
   );
+}
+
+/**
+ * 「この分野を記事で復習する」に出す分野と記事を選ぶ（M-1。決め方はファイルの先頭の説明と packages/roadmap/src/review.ts）。
+ *
+ * 分野は細かい分野（subCategory。18個）で数えます。大きな分野（アルゴリズム・セキュリティの2つ）では粗すぎて、
+ * どの記事を読めばよいかが決まらないためです。記事は問題のページと同じ pickArticlesForSubCategory で選びます
+ * （合う記事のない分野〈文字列処理など〉は、大きな分野の代わりの記事になる）。代わりの記事を決めるのに大きな分野が要るので、
+ * 問題の本文（bodies）から「細かい分野 → 大きな分野」を引きます（本文には正解・解説は入っていない）。
+ * まちがえた問題の論点も細かい分野で数えるので、missed にも同じ並びを渡します（もう出した分野は pickReviewGroups が外す）。
+ *
+ * @param stats 細かい分野ごとの正答数（採点の結果の bySubCategory）
+ * @param bodies 出題した問題の本文（category と subCategory だけを使う）
+ * @returns 出す分野と記事（0〜3個）
+ */
+function reviewGroupsOf(
+  stats: readonly CategoryStat<SubCategory>[],
+  bodies: readonly { category: Category; subCategory: SubCategory }[],
+) {
+  const categoryOf = new Map(bodies.map((b) => [b.subCategory, b.category]));
+  const areas: ReviewArea[] = stats.map((s) => ({
+    key: s.key,
+    label: SUB_CATEGORY_LABELS[s.key],
+    correct: s.correct,
+    total: s.total,
+    links: pickArticlesForSubCategory(s.key, categoryOf.get(s.key) ?? "algorithm").map((a) => ({
+      href: `/articles/${a.slug}`,
+      title: a.title,
+    })),
+  }));
+  return pickReviewGroups({ areas, missed: areas });
 }
 
 /**

@@ -32,13 +32,23 @@
     共通テストには合格の目安がなく、この画面も「目安に届いたか」の値を持たない（本番の点に換算していない）ので、passed は渡さない。
     生物はほかの試験への道がないので、出るのはこの試験の練習と「〜とは？」の記事だけ。
     今解いた回・「次の回を解く」の回・苦手な章の練習（上の案内にあるもの）は exclude で外す（同じリンクを2度出さないため）。
+    「この分野を記事で復習する」に出した記事も exclude で外す（M-1）。同じ記事が重なったときは、次のステップの側を外す。
+    章と正答率を添えた上の欄のほうが「なぜその記事か」が分かり、画面の上のほうで先に目に入るため。
+
+  ■ この分野を記事で復習する（M-1。2026-12-06。docs/spec/19-mini-quiz-backlinks.md。packages/ui/src/ReviewArticles.tsx）
+    正答率 60%未満の章をすべて（最大3つ。なければいちばん低い章1つ）と、まちがえた問題の章について、
+    その章の解説記事（記事の一覧 src/lib/articles.ts の relatedDomains で選んだもの）を並べる。選び方は packages/roadmap の pickReviewGroups。
+    以前（2026-12-01〜）は、いちばん低い章の案内の中に記事を1本だけ出していた。記事はこちらにまとめ、
+    いちばん低い章の案内には練習と用語へのリンクを残す（出せる記事が1本もないときだけ、記事の一覧へのリンクを残す）。
 */
 
 import Link from "next/link";
 import { useState } from "react";
 
 import { recommendNext, stepHref } from "@study-shiken/roadmap/recommend";
+import { articlesForDomain, pickReviewGroups, type ReviewArea } from "@study-shiken/roadmap/review";
 import { NextSteps } from "@study-shiken/ui/NextSteps";
+import { ReviewArticles } from "@study-shiken/ui/ReviewArticles";
 import { fieldName, LECTURES, SKILLS, type FieldId } from "@study-shiken/bio-core/fields";
 import type { GradedPart, GradedSet, ScoreRow } from "@study-shiken/bio-core/grading";
 import { markNumbers } from "@study-shiken/bio-core/sets";
@@ -250,15 +260,28 @@ export function ResultView({
   const labels = new Map(entryLabels(set).map((e) => [e.questionId, e.label]));
   const numbers = markNumbers(questions);
   const wrong = result.items.filter((i) => i.earned < i.max).length;
-  // いちばん正答率が低かった章と、その章の練習・記事（記事は relatedDomains にその章を含むもの。なければ記事の一覧へ）
+  // いちばん正答率が低かった章と、その章の練習
   const weak = weakestField(result.byField);
   const weakPractice = weak === null ? undefined : practiceByField[weak];
-  const weakArticle = weak === null ? undefined : ARTICLES.find((a) => a.relatedDomains?.includes(weak));
+  /*
+    この分野を記事で復習する（M-1。決め方はファイルの先頭の説明）。
+    章ごとの点（byField）と、その章の記事（relatedDomains にその章を含む記事。packages/roadmap の articlesForDomain）。
+    まちがえた問題の論点も章で数えるので、missed にも同じ並びを渡す（もう出した章は pickReviewGroups が外す）。
+  */
+  const reviewAreas: ReviewArea[] = result.byField.map((r) => ({
+    key: String(r.key),
+    label: `第${r.key}章 ${fieldName(r.key)}`,
+    correct: r.earned,
+    total: r.max,
+    links: articlesForDomain(ARTICLES, r.key).map((a) => ({ href: `/articles/${a.slug}`, title: a.title })),
+  }));
+  const reviewGroups = pickReviewGroups({ areas: reviewAreas, missed: reviewAreas });
+  const reviewHrefs = reviewGroups.flatMap((g) => g.links.map((l) => stepHref("bio", l.href)));
   // 次のステップ（G-4。決め方はファイルの先頭の説明。passed は渡さない）
   const roadmapSteps = recommendNext({
     where: "result",
     exam: "bio",
-    exclude: [set.id, next?.id, weakPractice?.id].map((id) => (id ? stepHref("bio", `/sets/${id}`) : null)),
+    exclude: [...[set.id, next?.id, weakPractice?.id].map((id) => (id ? stepHref("bio", `/sets/${id}`) : null)), ...reviewHrefs],
   });
 
   /** 中問1つの解説を開く・閉じる */
@@ -329,14 +352,14 @@ export function ResultView({
                   </Link>
                 </li>
               )}
-              <li>
-                <Link
-                  href={weakArticle ? `/articles/${weakArticle.slug}` : "/articles"}
-                  className="text-navy underline underline-offset-4 hover:no-underline"
-                >
-                  {weakArticle ? `記事「${weakArticle.title}」を読む` : "解説記事の一覧を見る"}
-                </Link>
-              </li>
+              {/* 記事は下の「この分野を記事で復習する」に出す。出せる記事が1本もないときだけ、記事の一覧へ案内する */}
+              {reviewGroups.length === 0 && (
+                <li>
+                  <Link href="/articles" className="text-navy underline underline-offset-4 hover:no-underline">
+                    解説記事の一覧を見る
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link href={`/words/chapter/${weak}`} className="text-navy underline underline-offset-4 hover:no-underline">
                   第{weak}章の用語を見る
@@ -345,6 +368,8 @@ export function ResultView({
             </ul>
           </div>
         )}
+        {/* この分野を記事で復習する（M-1。出す記事がなければ何も出ない）。点で数えるので、単位は「点」 */}
+        <ReviewArticles groups={reviewGroups} unit="点" className="mt-4" />
         <p className="mt-3 text-sm text-sub" data-testid="save-note">
           {saved
             ? "この結果は、この端末（ブラウザ）の中にだけ記録しました。サーバーには送っていません。"

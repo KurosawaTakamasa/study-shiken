@@ -22,12 +22,13 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import type { AifSet } from "@study-shiken/aif-core/sets";
+import { articlesForDomain } from "@study-shiken/roadmap/review";
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ExamRunner } from "@/components/ExamRunner";
 import type { DomainLinks } from "@/components/ResultView";
 import { PageHeader } from "@/components/ui/Card";
-import { articlesForSet } from "@/lib/articles";
+import { ARTICLES, articlesForSet } from "@/lib/articles";
 import { findSet, loadBody, loadSets } from "@/lib/questions.server";
 import { pageMetadata } from "@/lib/seo";
 
@@ -45,7 +46,9 @@ function describe(set: AifSet): string {
 }
 
 /**
- * 結果の画面の「苦手な分野を復習する」に出すリンク（分野ごとの練習の第1回と、解説記事）を作る（2026-12-01）。
+ * 結果の画面の「苦手な分野を復習する」「この分野を記事で復習する」に出すリンク（分野ごとの練習の第1回と、解説記事）を作る（2026-12-01）。
+ * 記事は packages/roadmap の articlesForDomain で選ぶ（M-1。2026-12-06）。その分野だけを説明する記事を先にし、
+ * 「出題範囲」のように全部の分野を持つ記事を後ろに回すため（記事の一覧の順のままだと、どの分野でも「出題範囲」が先頭に来ていた）。
  * 回と記事の一覧はサーバー側にあるので、ここで名前と URL だけにまとめて、ブラウザ側の部品（ExamRunner）に渡す。
  * 練習の第1回は、ゲストも解ける回（packages/aif-core/src/guest-access.ts）。
  *
@@ -58,7 +61,7 @@ function domainLinks(sets: AifSet[]): DomainLinks {
     const first = sets.find((s) => s.mode === "practice" && s.domain === d.id && s.number === 1);
     links[d.id] = {
       practice: first ? { id: first.id, title: first.title } : null,
-      articles: articlesForSet(d.id).map((a) => ({ slug: a.slug, title: a.title })),
+      articles: articlesForDomain(ARTICLES, d.id),
     };
   }
   return links;

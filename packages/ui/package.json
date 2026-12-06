@@ -43,6 +43,7 @@
     "./AccountSyncPanel": "./src/AccountSyncPanel.tsx",
     "./use-section-spy": "./src/use-section-spy.ts",
     "./NextSteps": "./src/NextSteps.tsx",
+    "./ReviewArticles": "./src/ReviewArticles.tsx",
     "./PromoSlot": "./src/PromoSlot.tsx",
     "./promo/config": "./src/promo/config.ts",
     "./promo/pick": "./src/promo/pick.ts"

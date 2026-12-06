@@ -21,6 +21,7 @@ import type { PoolFile } from "@study-shiken/cert-core/build-files";
 import { domainName, type ExamSpec } from "@study-shiken/cert-core/exam-spec";
 import { canGuestTake } from "@study-shiken/cert-core/guest-access";
 import type { CertSet } from "@study-shiken/cert-core/sets";
+import { articlesForDomain } from "@study-shiken/roadmap/review";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -64,22 +65,29 @@ export function setMetadata(site: CertSite, pool: PoolFile, setId: string, short
 }
 
 /**
- * 結果の画面の「苦手な分野を復習する」に出すリンク（分野ごとの練習の第1回）を作る。
- * 回の一覧はサーバー側にあるので、ここで名前と URL だけにまとめて、ブラウザ側の部品（ExamRunner）に渡す。
- * 解説記事はまだないので、記事のリンクは空（AWS-9 で記事を書いたら足す）。
+ * 結果の画面の「苦手な分野を復習する」「この分野を記事で復習する」に出すリンク（分野ごとの練習の第1回と、解説記事）を作る。
+ * 回の一覧と記事の一覧はサーバー側にあるので、ここで名前と URL だけにまとめて、ブラウザ側の部品（ExamRunner）に渡す。
+ *
+ * 記事は、各アプリの記事の一覧（src/lib/articles.ts の ARTICLES）を受け取り、relatedDomains にその分野を含む記事を選ぶ
+ * （M-1。docs/spec/19-mini-quiz-backlinks.md。2026-12-06 までは記事の一覧を受け取らず、いつも空だった）。
+ * 記事の題名と URL は記事の一覧から引くので、ここに書き写さない（同じことを2か所に書くと、片方だけ直し忘れるため）。
  *
  * @param spec 試験の設定
  * @param sets すべての回
+ * @param articles 記事の一覧（slug・題名・relatedDomains だけを使う）
  * @returns 分野の番号ごとのリンク
  */
-function domainLinks(spec: ExamSpec, sets: readonly CertSet[]): DomainLinks {
+function domainLinks(spec: ExamSpec, sets: readonly CertSet[], articles: readonly ArticleRef[]): DomainLinks {
   const links: DomainLinks = {};
   for (const d of spec.domains) {
     const first = sets.find((s) => s.mode === "practice" && s.domain === d.id && s.number === 1);
-    links[d.id] = { practice: first ? { id: first.id, title: first.title } : null, articles: [] };
+    links[d.id] = { practice: first ? { id: first.id, title: first.title } : null, articles: articlesForDomain(articles, d.id) };
   }
   return links;
 }
+
+/** 記事の一覧の1件のうち、ここで使うところ（各アプリの ArticleMeta は、この形を含んでいる） */
+export type ArticleRef = { slug: string; title: string; relatedDomains?: readonly number[] };
 
 /**
  * この回で出るテーマ（問題のテーマの名前）を、分野ごとにまとめる。問題のファイルの topic と domain だけを読む。
@@ -106,8 +114,21 @@ function topicsByDomain(pool: PoolFile, set: CertSet): { domain: number; topics:
  * @param props.pool 問題のファイル（サーバーの中でだけ使う）
  * @param props.setId URL の [setId] の文字（知らない ID なら 404）
  * @param props.guest ゲストの出題・採点のサーバーアクション（各アプリの src/app/actions.ts）
+ * @param props.articles 記事の一覧（各アプリの src/lib/articles.ts の ARTICLES。結果の画面の「この分野を記事で復習する」に使う）
  */
-export function SetBody({ site, pool, setId, guest }: { site: CertSite; pool: PoolFile; setId: string; guest: GuestActions }) {
+export function SetBody({
+  site,
+  pool,
+  setId,
+  guest,
+  articles,
+}: {
+  site: CertSite;
+  pool: PoolFile;
+  setId: string;
+  guest: GuestActions;
+  articles: readonly ArticleRef[];
+}) {
   const spec = specOf(site);
   const set = findPoolSet(pool, setId);
   if (!set) notFound();
@@ -141,7 +162,7 @@ export function SetBody({ site, pool, setId, guest }: { site: CertSite; pool: Po
         startLabel={set.mode === "mock" ? "模擬試験を始める" : "練習を始める"}
         // 結果の画面の「次の回を解く」に使う（ID・種類・分野・番号・名前だけ。問題の ID は送らない）
         sets={pool.sets.map((s) => ({ id: s.id, mode: s.mode, domain: s.domain, number: s.number, title: s.title }))}
-        domainLinks={domainLinks(spec, pool.sets)}
+        domainLinks={domainLinks(spec, pool.sets, articles)}
       />
       {/*
         この回で出るテーマ。解く前に範囲を知りたい人のためと、ページごとに違う中身を検索エンジンに伝えるため（AWS AI と同じ）。
