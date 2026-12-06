@@ -107,6 +107,11 @@ export type ExamEntry = {
   status: ExamStatus;
   /** できることの短い説明（箇条書き。カードをそろえるため3つにする） */
   features: string[];
+  /**
+   * 「対応」の札の文（任意。2026-12-06。docs/spec/20-glossary-badge-gauge.md の H-2）。
+   * カードには札の文だけを出し、注・確認日・出典は各試験のサイトのトップに出す（カードを短く保つため）。
+   */
+  coverageLabel?: string;
 };
 
 /**
@@ -126,6 +131,8 @@ function toEntry(node: LiveExamNode): ExamEntry {
     category: node.category,
     tags: [...node.badges],
     features: [...node.features],
+    // 札のない試験（共通テスト）では、項目そのものを作らない
+    ...(node.coverage ? { coverageLabel: node.coverage.label } : {}),
   };
 }
 

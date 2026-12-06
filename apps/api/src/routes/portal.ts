@@ -44,6 +44,9 @@
     - 返す形は同じです（AppSync では AWSJSON の文字列でしたが、ここでは JSON の値のまま返します）。
     - 基本情報の問題の分類と模擬試験の回は、DynamoDB の表を端から読む（Scan）代わりに、同梱のファイルから引きます。
     - サイトの URL の終わりの「/」を取ってからリンクを作ります（設定に「/」付きで書いても「//」にならないように。originsOf）。
+    - 合格の目安（pass）に、省ける項目 basis・mockCount・min・max・scaledPassScore を足しました（2026-12-06。
+      docs/spec/20-glossary-badge-gauge.md の H-1・H-4）。値は「最近の模擬試験3回の平均と幅」になり、AWS 認定は本番の合格スコア
+      （SAA は 720）も返します。計算は portal-overview-logic.ts の mockGauge。前の Lambda はこれらを返さないので、画面はなくても動きます。
 */
 
 import { Hono } from "hono";

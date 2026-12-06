@@ -105,6 +105,14 @@ export type ExamSpec = {
    * 本番の合格点と、このサイトの目安を取りちがえないように出す文。
    */
   passNote?: string;
+  /**
+   * 本番の合格スコア（100〜1,000 の換算スコア。AWS 認定だけ。SC のように換算スコアでない試験は持たない）。
+   * 2026-12-06 に足した（docs/spec/20-glossary-badge-gauge.md の H-1）。
+   * それまでは画面で「目安の正答率 × 10」（70% → 700）と計算していたが、合格スコアと目安の正答率は別のもので、
+   * たまたま数字が合っていただけだった。値を別に持って、試験ガイドの数字をそのまま出す。
+   * ※ 換算スコア ＝ 問題の難しさの違いをならすために、正解の数から換算した点数。換算の方法は公開されていない。
+   */
+  scaledPassScore?: number;
 };
 
 /** 合格の目安に添える言葉（本番の合格点と取りちがえないように、必ず一緒に出す） */
@@ -126,6 +134,8 @@ export const CLF: ExamSpec = {
   mock: { total: 65, minutes: 90, maxSets: 3 },
   practice: { total: 10 },
   passRate: 70,
+  // 試験ガイドの「試験の結果」：100〜1,000 の換算スコアで、合格スコアは 700（2026-12-06 に確かめた）
+  scaledPassScore: 700,
   levelMix: { basic: 60, advanced: 40 },
   guestSetLimit: { mock: 1, practice: 1 },
   maxAnswerCount: 2,
@@ -149,6 +159,8 @@ export const SAA: ExamSpec = {
   mock: { total: 65, minutes: 130, maxSets: 3 },
   practice: { total: 10 },
   passRate: 72,
+  // 試験ガイドの「試験の結果」：合格スコアは 720（基礎レベルの CLF・AIF の 700 と違う。2026-12-06 に確かめた）
+  scaledPassScore: 720,
   levelMix: { basic: 35, advanced: 65 },
   guestSetLimit: { mock: 1, practice: 1 },
   maxAnswerCount: 2,
@@ -183,6 +195,8 @@ export const AIB: ExamSpec = {
   mock: { total: 85, minutes: 170, maxSets: 2 },
   practice: { total: 10 },
   passRate: 70,
+  // 試験ガイドの「試験の結果」：合格スコアは 700（2026-12-06 に確かめた）
+  scaledPassScore: 700,
   levelMix: { basic: 30, advanced: 70 },
   guestSetLimit: { mock: 1, practice: 1 },
   maxAnswerCount: 2,
@@ -312,6 +326,10 @@ export function checkExamSpec(spec: ExamSpec): string[] {
   if (spec.idPrefix !== spec.id) errors.push(`${spec.id}：ID の頭（${spec.idPrefix}）が試験の ID と違います`);
   if (spec.mock.maxSets < 1) errors.push(`${spec.id}：模擬試験の回数の上限は 1 以上にしてください`);
   if (spec.passRate <= 0 || spec.passRate > 100) errors.push(`${spec.id}：合格の目安は 1〜100% にしてください`);
+  // AWS 認定の形の試験（contentFormat なし）は、本番の合格スコアを必ず持つ（画面の「本番の合格点」の説明に使うため）
+  if (spec.contentFormat === undefined && (spec.scaledPassScore === undefined || spec.scaledPassScore < 100 || spec.scaledPassScore > 1000)) {
+    errors.push(`${spec.id}：本番の合格スコア（scaledPassScore）を 100〜1,000 で書いてください`);
+  }
   // 記号が2つ未満・重なりがあると、採点で選択肢を区別できないため
   if (spec.labels.length < 2 || new Set(spec.labels).size !== spec.labels.length) errors.push(`${spec.id}：記号は重ならない2つ以上にしてください`);
   if (spec.maxAnswerCount < 1 || spec.maxAnswerCount >= spec.labels.length) errors.push(`${spec.id}：maxAnswerCount は 1〜記号の数より少ない数にしてください`);

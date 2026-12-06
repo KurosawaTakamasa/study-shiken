@@ -46,7 +46,8 @@ const SAMPLE: PortalOverview = {
       attemptCount: 6,
       lastStudiedAt: "2026-11-28T12:00:00.000Z",
       recentRate: 58,
-      pass: { unit: "点", value: 550, target: 600 },
+      // 最近の模擬試験3回の平均と幅（2026-12-06 H-4 の新しい API の形）
+      pass: { unit: "点", value: 550, target: 600, basis: "recent-mocks", mockCount: 3, min: 500, max: 600 },
       weak: { label: "整列（ソート）", rate: 33 },
       next: [
         { label: "苦手な「整列（ソート）」を1問ずつ解く", href: "https://fe.study-shiken.com/single?sub=sort" },
@@ -163,7 +164,10 @@ test("試験の行の並びと中身（サンプルのデータ）：合格の�
   );
   await openRow(fe);
   await expect(fe).toContainText("2026年11月28日");
-  await expect(fe.getByTestId("pass")).toContainText("最近の模擬試験の得点 550点／合格ライン 600点");
+  // 2026-12-06 H-1・H-4：平均と幅・このサイトの目安、基本情報にも IRT の注記
+  await expect(fe.getByTestId("pass")).toContainText("合格ラインまでの目安（このサイトでの目安）");
+  await expect(fe.getByTestId("pass")).toContainText("最近の模擬試験3回の平均 550点（500〜600点）／このサイトの目安 600点");
+  await expect(fe.getByTestId("pass")).toContainText("本番の点数に換えたものではありません。本番の試験は IRT");
   await expect(fe.getByTestId("pass")).toContainText("あと50点");
   await expect(fe.getByTestId("weak")).toContainText("整列（ソート）（正答率 33%）");
   await expect(fe.getByRole("listitem").filter({ hasText: /解く|解き直す|出さない/ })).toHaveCount(3);
@@ -173,9 +177,11 @@ test("試験の行の並びと中身（サンプルのデータ）：合格の�
 
   const aif = page.getByTestId("exam-card-aif");
   await openRow(aif);
-  await expect(aif.getByTestId("pass")).toContainText("最近の模擬試験の正答率 75%／このサイトの目安 70%");
+  // AWS AI のサンプルは前の版の API の形（basis などがない）なので、1回分の「参考」として出る
+  await expect(aif.getByTestId("pass")).toContainText("参考（1回分）：最近の模擬試験 75%／このサイトの目安 70%");
   await expect(aif.getByTestId("pass")).toContainText("目安を超えています");
-  await expect(aif.getByTestId("pass")).toContainText("本番の 700/1000 はスケールスコアで");
+  await expect(aif.getByTestId("pass")).toContainText("本番の点数に換えたものではありません。本番の合格点は");
+  await expect(aif.getByTestId("pass")).toContainText("換算スコアで");
 });
 
 test("次のステップ（G-4。サンプルのデータ）：いちばん最近解いた AWS AI から、SAA などの先の試験のカードが出る", async ({ page }) => {

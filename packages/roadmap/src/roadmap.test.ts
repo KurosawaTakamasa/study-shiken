@@ -3,6 +3,7 @@
     1. データの抜け：道や話題に出てくる試験の id がすべて NODES にあるか、URL の形、練習の回（setId）と記事が実在するか
     2. 入口の今の表示と同じか：試験の並び・名前、分野の並び・見出し、おすすめの順番
     3. recommendNext の決まり（recommend.ts の先頭の説明のとおりか）
+    4. 「対応」の札（2026-12-06。docs/spec/20-glossary-badge-gauge.md の H-2）：出典と確認日があり、確認日から 92日以内か
   setId と記事は、各アプリのファイル（content/sets/sets.json・src/app/articles/<slug>）を実際に読んで確かめます。
   回の id を変えたり記事を消したりしたときに、ここで気づけるようにするためです。
 */
@@ -11,7 +12,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { EDGES } from "./edges";
-import { CATEGORIES, getNode, isLive, liveNodes, NODES, type ExamId } from "./nodes";
+import { CATEGORIES, formatCheckedOn, getNode, isLive, liveNodes, NODES, type ExamId } from "./nodes";
 import { MAX_STEPS, nextExams, practicesFor, recommendNext, stepHref } from "./recommend";
 import { OVERVIEW_ARTICLES, TAGS, TOPIC_LINKS } from "./topics";
 
@@ -241,5 +242,68 @@ describe("recommendNext の決まり", () => {
       "sc-p2-01",
       "sc-p5-01",
     ]);
+  });
+});
+
+/*
+  「対応」の札（coverage）の決まり（nodes.ts の Coverage の説明。計画書 20 の D4・D5）。
+  「確認日から 92日以内」のテストは、日がたつと（コードを変えなくても）失敗します。
+  失敗したら、出典のページを開き直して、試験の版・問題数・時間が変わっていないかを確かめ、checkedOn を書きかえてください。
+  変わっていたら、札の文と問題・試験の設定を直します（確かめられない札は、外します）。
+*/
+describe("「対応」の札", () => {
+  /** 確認日を過ぎてよい日数（約3か月） */
+  const MAX_AGE_DAYS = 92;
+  const ONE_DAY = 86_400_000;
+
+  it("資格の6つの試験に札があり、共通テスト（情報Ⅰ・生物）には付けない", () => {
+    const withBadge = liveNodes()
+      .filter((n) => n.coverage)
+      .map((n) => n.id);
+    expect(withBadge).toEqual(["fe", "sc", "clf", "aif", "saa", "aib"]);
+    for (const id of ["joho1", "bio"] as const) {
+      const n = getNode(id);
+      expect(n && isLive(n) && n.coverage, id).toBeFalsy();
+    }
+  });
+
+  it("どの札にも、出典（公式のページの https の URL）と確認日（YYYY-MM-DD）がある", () => {
+    for (const n of liveNodes()) {
+      if (!n.coverage) continue;
+      const c = n.coverage;
+      expect(c.label.length, n.id).toBeGreaterThan(0);
+      expect(c.note.length, n.id).toBeGreaterThan(0);
+      expect(c.checkedOn, n.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(c.sources.length, n.id).toBeGreaterThan(0);
+      for (const src of c.sources) {
+        expect(src.title.length, n.id).toBeGreaterThan(0);
+        // 一次資料だけ（試験を行う団体のページ）。まとめサイトなどを出典にしない
+        expect(src.url, n.id).toMatch(/^https:\/\/(www\.ipa\.go\.jp|aws\.amazon\.com|docs\.aws\.amazon\.com)\//);
+      }
+    }
+  });
+
+  it("確認日は、今日から 92日以内（未来の日付でもない）", () => {
+    const now = Date.now();
+    for (const n of liveNodes()) {
+      if (!n.coverage) continue;
+      const checked = Date.parse(`${n.coverage.checkedOn}T00:00:00+09:00`); // 日本の日付の 0 時
+      expect(checked, `${n.id}：確認日が未来です`).toBeLessThanOrEqual(now);
+      const days = (now - checked) / ONE_DAY;
+      expect(days, `${n.id}：確認日から ${Math.floor(days)}日たちました。出典を開き直して確かめてください`).toBeLessThanOrEqual(MAX_AGE_DAYS);
+    }
+  });
+
+  it("「最新」「完全対応」、支援士の「新制度に対応」は使わない", () => {
+    for (const n of liveNodes()) {
+      if (!n.coverage) continue;
+      const text = `${n.coverage.label}${n.coverage.note}`;
+      for (const word of ["最新", "完全対応", "新制度に対応"]) expect(text, n.id).not.toContain(word);
+    }
+  });
+
+  it("確認日を「2026年12月6日」の形にする（時差で前の日にずれない）", () => {
+    expect(formatCheckedOn("2026-12-06")).toBe("2026年12月6日");
+    expect(formatCheckedOn("2027-01-31")).toBe("2027年1月31日");
   });
 });

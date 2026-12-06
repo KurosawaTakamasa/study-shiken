@@ -6,7 +6,7 @@
   画面の部品（src/components/mypage/OverviewView.tsx）から分けて「純粋な関数」（同じ値を渡せば、いつも同じ答えを返す関数）
   にしているのは、単体テスト（mypage-format.test.ts）で、文の作り方を確かめやすくするためです。
 
-  ■ 合格の目安までの距離（開発者の決定 2026-11-29）
+  ■ 合格の目安までの距離（開発者の決定 2026-11-29。2026-12-06 に見直し：下の「2026-12-06」の節）
     基本情報 … 最近の模擬試験の得点（1問50点・1000点満点）と、合格ライン 600点の差。「あと○点」。
     AWS AI  … 最近の模擬試験の正答率と、このサイトの目安 70% の差。「あと○%」。
                本番の 700/1000 はスケールスコア（問題の難しさなどで点を調整した点数）で、計算方法が公開されていないため、
@@ -14,6 +14,13 @@
     情報処理安全確保支援士（SC。2026-12-05）… 最近の模擬試験の正答率と、このサイトの目安 60% の差。
                本番の科目A-2 は100点満点で60点が基準点なので、AWS の「スケールスコア」の注記ではなく、SC の注記を出します。
     目安を上回っていれば「目安を超えています」、ちょうど同じなら「目安に届いています」。
+
+  ■ 2026-12-06 の見直し（docs/spec/20-glossary-badge-gauge.md の H-1・H-4）
+    - 誤りを直した：AWS の試験すべてに「本番の 700/1000」と出していたが、SAA の本番の合格スコアは 720。
+      値を試験ごとに持ち（cert-core の ExamSpec の scaledPassScore・AWS AI の定数）、API から受け取って注記に入れる。
+    - 基本情報の行にも、結果の画面と同じ IRT の注記を出す（それまでは注記がなかった）。
+    - 値を「いちばん新しい模擬試験1回」から「最近の模擬試験3回の平均と幅」にした（計算は apps/fe/shared/portal-overview-logic.ts の mockGauge）。
+    - どの試験にも「本番の点数に換えたものではありません。」をいつも出す。
 
   ■ 2026-12-05 のマイページの組み直し（開発者の依頼「長くて見にくいので、デザインを再構成して」）で足した関数
     試験が増えても1画面に複数の試験が見えるよう、試験ごとの大きなカードを「1〜2行の行」の一覧にしました。
@@ -27,29 +34,79 @@ import { EXAMS, type ExamEntry } from "./exams";
 
 /** 合格の目安の、画面に出す文 */
 export type PassView = {
-  /** 今の値の名前（例：「最近の模擬試験の得点」） */
+  /** 見出し（「合格ラインまでの目安（このサイトでの目安）」。2026-12-06 H-4） */
+  heading: string;
+  /** 今の値の名前（例：「最近の模擬試験3回の平均」「参考（1回分）：最近の模擬試験」） */
   valueLabel: string;
-  /** 今の値（例：「540点」） */
+  /** 今の値（例：「64%」「540点」） */
   valueText: string;
-  /** 目安の名前と値（例：「合格ライン 600点」） */
+  /** 幅（例：「（58〜70%）」）。1回分だけのとき・前の版の API のときは null */
+  rangeText: string | null;
+  /** 目安の名前と値（例：「このサイトの目安 70%」） */
   targetText: string;
-  /** 距離（例：「あと60点」「目安を超えています」） */
+  /** 距離（例：「あと6%」「目安を超えています」） */
   distanceText: string;
+  /** 短い1行（入口のホームのカード用。例：「最近3回の平均 64%・あと6%」「64%（参考・1回分）・あと6%」） */
+  summaryText: string;
+  /** 1回分だけの値か（画面で「参考」と添える。1回の値は回のむずかしさでぶれるため） */
+  provisional: boolean;
   /** 目安に届いているか（届いていれば、色と記号を変える） */
   reached: boolean;
-  /** 注記（AWS AI だけ。なければ null） */
-  note: string | null;
+  /** 注記（いつも出す。「本番の点数に換えたものではありません。」＋試験ごとの文） */
+  note: string;
 };
+
+/** ゲージの見出し（計画書 20 の 5章の文。「このサイトでの目安」であることを、見出しでも言う） */
+export const PASS_HEADING = "合格ラインまでの目安（このサイトでの目安）";
+
+/** どの試験にも、いつも出す注記の最初の文（計画書 20 の 5章） */
+export const PASS_NOT_OFFICIAL = "本番の点数に換えたものではありません。";
+
+/**
+ * 基本情報の注記（結果の画面 apps/fe/src/components/result/ResultScreen.tsx と同じ文。2026-12-06 H-1 で足した）。
+ * IRT ＝ 項目応答理論。問題ごとの難しさなどから点数を出す方法で、正解の数から本番の点数を計算できない。
+ * 出典：IPA の試験要綱 Ver.5.6 の「採点方式・配点・合格基準」（基本情報は IRT による評価点で、科目B は 1,000点満点で600点が基準点）。
+ */
+export const FE_PASS_NOTE =
+  "本番の試験は IRT（項目応答理論。問題ごとの難しさなどをもとに点数を出す方法）で採点されるため、この点数は目安です。";
 
 /** 情報処理安全確保支援士（SC）の目安についての注記（docs/research/sc/official-facts.md 2章の合格基準） */
 export const SC_PASS_NOTE = "本番の科目A-2 は100点満点で60点以上が基準点です。このサイトでは、正答率 60% を目安にしています。";
 
-/** AWS AI の目安についての注記（開発者の決定どおりの文） */
-export const AIF_PASS_NOTE =
-  "本番の 700/1000 はスケールスコアで、計算方法が公開されていないため、このサイトでは正答率の目安で示しています。";
+/**
+ * AWS 認定（AWS AI・CLF・SAA・AIB）の目安についての注記。
+ * 2026-12-06 までは「本番の 700/1000」と全部の AWS の試験で同じ数字を出していたが、SAA の本番の合格スコアは 720 なので、
+ * 試験ごとの値（API が返す scaledPassScore。値は試験の設定 ExamSpec と AWS AI の定数に持つ）を入れるようにした（H-1）。
+ * 前の版の API（scaledPassScore を返さない）のときは、数字を出さない文にする（まちがった数字を出さないため）。
+ *
+ * @param scaledPassScore 本番の合格スコア（なければ undefined）
+ * @returns 注記の文
+ */
+export function awsPassNote(scaledPassScore: number | undefined): string {
+  const score = scaledPassScore === undefined ? "" : ` 1,000点中 ${scaledPassScore.toLocaleString("ja-JP")}点`;
+  return `本番の合格点は${score}の換算スコアで、計算方法が公開されていないため、このサイトでは正答率の目安で示しています。`;
+}
+
+/**
+ * 試験ごとの注記（いつも「本番の点数に換えたものではありません。」から始める）。
+ *
+ * @param exam 試験の ID
+ * @param pass API が返した値
+ * @returns 注記の文
+ */
+function passNote(exam: PortalExamId, pass: NonNullable<PortalExamOverview["pass"]>): string {
+  const specific = exam === "fe" ? FE_PASS_NOTE : exam === "sc" ? SC_PASS_NOTE : awsPassNote(pass.scaledPassScore);
+  return `${PASS_NOT_OFFICIAL}${specific}`;
+}
 
 /**
  * 合格の目安までの距離を、画面に出す文にする。
+ *
+ * ■ 2026-12-06 の見直し（docs/spec/20-glossary-badge-gauge.md の H-1・H-4・5章）
+ *   値は「最近の模擬試験（最大3回）の平均」。2回以上なら幅も出し、1回だけなら「参考（1回分）」と添える。
+ *   前の版の API（basis などを返さない＝いちばん新しい1回の値）も、1回分として扱う。
+ *   「合格率」「合格できます」「推定◯点」のような、本番の結果を言い当てるような言い方はしない。
+ *   このサイトの問題の正答率と、本番の点数の関係は分からないため（本番は IRT や換算スコアで、計算方法も公開されていない）。
  *
  * @param exam 試験の ID
  * @param pass API が返した値（模擬試験をまだ受けていなければ null）
@@ -57,15 +114,25 @@ export const AIF_PASS_NOTE =
  */
 export function passView(exam: PortalExamId, pass: PortalExamOverview["pass"]): PassView | null {
   if (!pass) return null;
-  const isFe = exam === "fe";
+  const count = pass.basis === "recent-mocks" && pass.mockCount ? pass.mockCount : 1;
+  const provisional = count <= 1;
+  const u = pass.unit;
   const diff = pass.target - pass.value;
+  const distanceText = diff > 0 ? `あと${diff}${u}` : diff === 0 ? "目安に届いています" : "目安を超えています";
+  const hasRange = !provisional && pass.min !== undefined && pass.max !== undefined;
   return {
-    valueLabel: isFe ? "最近の模擬試験の得点" : "最近の模擬試験の正答率",
-    valueText: `${pass.value}${pass.unit}`,
-    targetText: isFe ? `合格ライン ${pass.target}${pass.unit}` : `このサイトの目安 ${pass.target}${pass.unit}`,
-    distanceText: diff > 0 ? `あと${diff}${pass.unit}` : diff === 0 ? "目安に届いています" : "目安を超えています",
+    heading: PASS_HEADING,
+    valueLabel: provisional ? "参考（1回分）：最近の模擬試験" : `最近の模擬試験${count}回の平均`,
+    valueText: `${pass.value}${u}`,
+    rangeText: hasRange ? `（${pass.min}〜${pass.max}${u}）` : null,
+    targetText: `このサイトの目安 ${pass.target}${u}`,
+    distanceText,
+    summaryText: provisional
+      ? `${pass.value}${u}（参考・1回分）・${distanceText}`
+      : `最近${count}回の平均 ${pass.value}${u}・${distanceText}`,
+    provisional,
     reached: diff <= 0,
-    note: isFe ? null : exam === "sc" ? SC_PASS_NOTE : AIF_PASS_NOTE,
+    note: passNote(exam, pass),
   };
 }
 

@@ -296,7 +296,8 @@ describe("AWS 認定（CLF・SAA）", () => {
     expect(o.exams.map((e) => e.exam)).toEqual(["saa"]);
     const saa = card(o, "saa");
     expect(saa).toMatchObject({ answeredCount: 20, attemptCount: 1, recentRate: 75 });
-    expect(saa.pass).toEqual({ unit: "%", value: 75, target: 72 });
+    // 2026-12-06 H-1・H-4：最近の模擬試験の平均（ここは1回）と幅・回数、SAA の本番の合格スコア 720 も返す
+    expect(saa.pass).toEqual({ unit: "%", value: 75, target: 72, basis: "recent-mocks", mockCount: 1, min: 75, max: 75, scaledPassScore: 720 });
     expect(saa.weak).toEqual({ label: "高パフォーマンスなアーキテクチャの設計", rate: 75 });
     expect(saa.next.every((n) => n.href.startsWith("http://localhost:3006/"))).toBe(true);
     // 第1回は受けたので、次の模擬試験は第2回
@@ -351,16 +352,17 @@ describe("全部解いた人", () => {
 
     // 基本情報：1問ずつ1問 ＋ 模擬試験1回（解答の記録は1問ずつの1行だけ入れたので、answeredCount は 1）
     expect(card(o, "fe")).toMatchObject({ answeredCount: 1, attemptCount: 1, recentRate: 70 });
-    expect(card(o, "fe").pass).toEqual({ unit: "点", value: 700, target: 600 });
+    // 基本情報は換算スコアの試験ではないので、scaledPassScore は付かない
+    expect(card(o, "fe").pass).toEqual({ unit: "点", value: 700, target: 600, basis: "recent-mocks", mockCount: 1, min: 700, max: 700 });
     expect(card(o, "fe").next.map((n) => n.href)).toContain("http://localhost:3000/sets/mock-02");
 
     // AWS AI：模擬試験 13/20 = 65%、目安 70%
     expect(card(o, "aif")).toMatchObject({ answeredCount: 20, attemptCount: 1, recentRate: 65 });
-    expect(card(o, "aif").pass).toEqual({ unit: "%", value: 65, target: 70 });
+    expect(card(o, "aif").pass).toEqual({ unit: "%", value: 65, target: 70, basis: "recent-mocks", mockCount: 1, min: 65, max: 65, scaledPassScore: 700 });
 
     // CLF：模擬試験 13/20 = 65%、目安 70%
     expect(card(o, "clf")).toMatchObject({ answeredCount: 20, attemptCount: 1, recentRate: 65 });
-    expect(card(o, "clf").pass).toEqual({ unit: "%", value: 65, target: 70 });
+    expect(card(o, "clf").pass).toEqual({ unit: "%", value: 65, target: 70, basis: "recent-mocks", mockCount: 1, min: 65, max: 65, scaledPassScore: 700 });
 
     // SAA：練習だけなので合格の目安はない
     expect(card(o, "saa")).toMatchObject({ answeredCount: 5, attemptCount: 1, recentRate: 60, pass: null });

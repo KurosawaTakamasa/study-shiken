@@ -86,6 +86,18 @@ export function ExamCard({ exam, category }: { exam: ExamEntry; category: ExamCa
         )}
       </div>
       <p className="mt-0.5 text-sm text-sub">{exam.sub}</p>
+      {/*
+        「対応」の札（2026-12-06 H-2）。どの版・どの形式に合わせてあるかを1つだけ出す（注・確認日・出典は、その試験のサイトのトップ）。
+        各サイトのトップと同じ形（.chip。頭に ✓）にして、カードの中では少し小さくする（text-xs は .chip の字の大きさより強い）。
+        長い札（支援士）はスマホで折り返すので、文節の途中で折れないよう break-keep にし、入りきらない語だけ折る。
+      */}
+      {exam.coverageLabel && (
+        <p className="mt-2">
+          <span className="chip text-xs break-keep [overflow-wrap:anywhere]" data-testid="exam-coverage">
+            {exam.coverageLabel}
+          </span>
+        </p>
+      )}
       <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="使い方の目安">
         {exam.tags.map((t) => (
           <li key={t} className={`rounded border px-1.5 py-0.5 text-xs font-bold ${category.accent.chip}`}>

@@ -241,7 +241,15 @@ test("トップの最初の画面：無料・全問解説つき・回の数と�
     "無料",
     "全問解説つき",
     /^模擬試験 全\d+回$/,
+    // 「対応」の札（2026-12-06 H-2。文は packages/roadmap/src/nodes.ts の coverage）
+    "試験 AIF-C01 に対応",
   ]);
+  // 札の注・確認日・出典（「試験のかたち」の節。出典は AWS の公式のページで、新しいタブで開く）
+  const note = page.getByTestId("coverage-note");
+  await expect(note).toContainText("試験ガイドの5分野と配点に合わせています。");
+  await expect(note).toContainText(/\d{4}年\d{1,2}月\d{1,2}日に確認/);
+  await expect(note.getByRole("link", { name: "AWS の試験ガイド" })).toHaveAttribute("href", /docs\.aws\.amazon\.com\/ja_jp\/aws-certification\/latest\/ai-practitioner-01\//);
+  await expect(note.getByRole("link").first()).toHaveAttribute("target", "_blank");
   await expect(page.getByTestId("home-start-mock")).toHaveText("模擬試験 第1回を解く（登録なし）");
   // ほかの場所（ヒーローの注記・あなたの欄）では「ログインしなくても」「登録しなくても」をくり返さない
   await expect(page.getByText(/ログインしなくても解けます（結果は保存されません）/)).toHaveCount(0);

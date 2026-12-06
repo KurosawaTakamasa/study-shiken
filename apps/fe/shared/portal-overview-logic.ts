@@ -11,6 +11,12 @@
     aifOverview     … AWS AI の1枚分（同じ項目。苦手は5つの分野）
     certOverview    … AWS 認定 CLF・SAA の1枚分（AWS AI と同じ決まり。試験の設定 ExamSpec を受け取る。AWS-7）
     portalOverview  … 2枚と連続学習日数をまとめる（勉強していない試験は入れない）
+    mockGauge       … 合格の目安のゲージの値（最近の模擬試験3回の平均と幅。2026-12-06 H-4）
+
+  ■ 合格の目安のゲージ（2026-12-06。docs/spec/20-glossary-badge-gauge.md の H-4・5章）
+    それまでは「いちばん新しい模擬試験1回」の値で計っていました。1回の値は、回のむずかしさや、その日の調子でぶれるので、
+    最近の模擬試験（新しいほうから最大3回）の平均と、その幅（いちばん低い回〜高い回）にしました。
+    練習の回は入れません（練習は1つの分野だけで、問題数も本番と違い、合格の目安と比べられないため）。
 
   ■ 各試験のマイページと同じ考え方にする
     「苦手」「次にやること」の決め方は、それぞれのサイトのマイページと同じにします。
@@ -65,6 +71,16 @@ export const DEFAULT_ORIGINS = {
 /** 「最近の正答率」に使う受験の数（新しいほうから） */
 export const RECENT_ATTEMPTS = 5;
 
+/** 合格の目安のゲージに使う模擬試験の数（新しいほうから。2026-12-06 H-4） */
+export const RECENT_MOCKS = 3;
+
+/**
+ * AWS AI の本番の合格スコア（100〜1,000 の換算スコア）。
+ * AWS AI の値は aif-core に試験の設定がないので、ここに置きます（CLF・SAA・AIB は cert-core の ExamSpec の scaledPassScore）。
+ * 出典：AWS Certified AI Practitioner (AIF-C01) の試験ガイドの「試験の結果」（合格スコアは 700。2026-12-06 に確かめた）
+ */
+export const AIF_SCALED_PASS_SCORE = 700;
+
 /** 「次にやること」の最大の数（各試験のマイページと同じ） */
 export const MAX_NEXT = 3;
 
@@ -112,6 +128,40 @@ function recentAverage(rates: readonly number[]): number | null {
   return Math.round(recent.reduce((sum, r) => sum + r, 0) / recent.length);
 }
 
+/**
+ * 合格の目安のゲージの値を作る（最近の模擬試験の平均と幅）。
+ *
+ *   0回（練習だけ・1問ずつだけを含む）… null（画面は「模擬試験を解くと出ます」）
+ *   1〜3回 … その回の平均（整数に丸める）・いちばん低い値・高い値・回数
+ *   4回以上 … 新しいほうから3回だけを使う（古い回は入れない。今の力に近い値にするため）
+ *
+ * @param mockValues 模擬試験の値（得点か正答率）。新しい順に並べたもの
+ * @param unit 値の単位（基本情報は "点"、ほかは "%"）
+ * @param target このサイトの目安（基本情報 600点、AWS AI 70% など）
+ * @param scaledPassScore 本番の合格スコア（AWS 認定だけ。ほかは渡さない）
+ * @returns ゲージの値。模擬試験がなければ null
+ */
+export function mockGauge(
+  mockValues: readonly number[],
+  unit: "点" | "%",
+  target: number,
+  scaledPassScore?: number,
+): PortalExamOverview["pass"] {
+  const recent = mockValues.slice(0, RECENT_MOCKS);
+  if (recent.length === 0) return null;
+  return {
+    unit,
+    value: Math.round(recent.reduce((sum, v) => sum + v, 0) / recent.length),
+    target,
+    basis: "recent-mocks",
+    mockCount: recent.length,
+    min: Math.min(...recent),
+    max: Math.max(...recent),
+    // 換算スコアのない試験（基本情報・SC）では、項目そのものを作らない（返す JSON を小さく、意味をはっきりさせるため）
+    ...(scaledPassScore !== undefined ? { scaledPassScore } : {}),
+  };
+}
+
 // ---------------------------------------------------------------
 // 基本情報
 // ---------------------------------------------------------------
@@ -146,7 +196,8 @@ export function feOverview(input: FeInput): PortalExamOverview | null {
   if (attempts.length === 0 && history.length === 0) return null;
 
   const sorted = [...attempts].sort((a, b) => b.submittedAt.localeCompare(a.submittedAt)); // 新しい順
-  const latestMock = sorted.find((a) => a.mode === "mock" && typeof a.score === "number");
+  // 模擬試験の得点（新しい順）。得点の入っていない古い記録は使わない
+  const mockScores = sorted.filter((a) => a.mode === "mock" && typeof a.score === "number").map((a) => a.score as number);
 
   /*
     苦手な分野：細かい分野別の正答率（苦手な順。tallyAnswers）のうち、5問以上解いた最初のもの。
@@ -162,7 +213,7 @@ export function feOverview(input: FeInput): PortalExamOverview | null {
     attemptCount: attempts.length,
     lastStudiedAt: latest([...attempts.map((a) => a.submittedAt), ...history.map((h) => h.answeredAt)]),
     recentRate: recentAverage(sorted.map((a) => (a.total === 0 ? 0 : (a.correctCount / a.total) * 100))),
-    pass: latestMock ? { unit: "点", value: latestMock.score as number, target: FE_PASS_LINE } : null,
+    pass: mockGauge(mockScores, "点", FE_PASS_LINE),
     weak: weakest ? { label: SUB_CATEGORY_LABELS[weakest.key], rate: Math.round(weakest.rate * 100) } : null,
     next: feNext(input, sorted, weakest && isWeak(weakest) ? weakest.key : null),
   };
@@ -245,7 +296,7 @@ export function aifOverview(input: AifInput): PortalExamOverview | null {
   // 分野別の正答率と、いちばん苦手な分野は、AWS AI のマイページと同じ集計（summarizeMyStats）を使う
   const stats = summarizeMyStats(attempts);
   const sorted = stats.history; // 新しい順
-  const latestMock = sorted.find((a) => a.mode === "mock");
+  const mockRates = sorted.filter((a) => a.mode === "mock").map((a) => a.rate); // 模擬試験の正答率（新しい順）
   const weakDomain = stats.weakestDomain;
   const weakScore = stats.byDomain.find((d) => d.domain === weakDomain);
 
@@ -290,7 +341,7 @@ export function aifOverview(input: AifInput): PortalExamOverview | null {
     attemptCount: attempts.length,
     lastStudiedAt: latest([...attempts.map((a) => a.submittedAt), ...history.map((h) => h.answeredAt)]),
     recentRate: recentAverage(sorted.map((a) => a.rate)),
-    pass: latestMock ? { unit: "%", value: latestMock.rate, target: AIF_PASS_RATE } : null,
+    pass: mockGauge(mockRates, "%", AIF_PASS_RATE, AIF_SCALED_PASS_SCORE),
     weak: weakDomain !== null && weakScore ? { label: domainName(weakDomain), rate: weakScore.rate } : null,
     next: next.slice(0, MAX_NEXT),
   };
@@ -323,7 +374,7 @@ export function certOverview(input: CertInput): PortalExamOverview | null {
 
   const stats = summarizeCertStats(spec, attempts);
   const sorted = stats.history; // 新しい順
-  const latestMock = sorted.find((a) => a.mode === "mock");
+  const mockRates = sorted.filter((a) => a.mode === "mock").map((a) => a.rate); // 模擬試験の正答率（新しい順）
   const weakDomain = stats.weakestDomain;
   const weakScore = stats.byDomain.find((d) => d.domain === weakDomain);
 
@@ -364,7 +415,8 @@ export function certOverview(input: CertInput): PortalExamOverview | null {
     attemptCount: attempts.length,
     lastStudiedAt: latest([...attempts.map((a) => a.submittedAt), ...history.map((h) => h.answeredAt)]),
     recentRate: recentAverage(sorted.map((a) => a.rate)),
-    pass: latestMock ? { unit: "%", value: latestMock.rate, target: spec.passRate } : null,
+    // 本番の合格スコアは試験の設定から（SAA は 720。SC は換算スコアでないので undefined）
+    pass: mockGauge(mockRates, "%", spec.passRate, spec.scaledPassScore),
     weak: weakDomain !== null && weakScore ? { label: certDomainName(spec, weakDomain), rate: weakScore.rate } : null,
     next: next.slice(0, MAX_NEXT),
   };

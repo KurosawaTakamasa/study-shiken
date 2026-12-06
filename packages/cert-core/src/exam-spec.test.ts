@@ -30,6 +30,16 @@ describe("試験の設定", () => {
     expect(SAA.levelMix).toEqual({ basic: 35, advanced: 65 });
   });
 
+  it("本番の合格スコア（換算スコア）は試験ガイドのとおり CLF 700・SAA 720・AIB 700。SC は換算スコアでないので持たない（2026-12-06 H-1）", () => {
+    // SAA だけ 720。以前は「目安の正答率 × 10」で出していて、別の値だと気づきにくかったので、値で確かめる
+    expect(CLF.scaledPassScore).toBe(700);
+    expect(SAA.scaledPassScore).toBe(720);
+    expect(AIB.scaledPassScore).toBe(700);
+    expect(SC.scaledPassScore).toBeUndefined();
+    for (const spec of [CLF, SAA, AIB]) expect(checkExamSpec(spec)).toEqual([]);
+    expect(checkExamSpec({ ...CLF, scaledPassScore: undefined })).toHaveLength(1);
+  });
+
   it("ゲストは模擬試験・各分野の練習とも第1回だけ、複数選択は2つまで（AWS 認定）", () => {
     for (const spec of Object.values(EXAM_SPECS)) expect(spec.guestSetLimit).toEqual({ mock: 1, practice: 1 });
     // AWS 認定の3つは、記号 A〜E・複数選択は2つまで（2026-12-05 に SC を足しても変わらない）

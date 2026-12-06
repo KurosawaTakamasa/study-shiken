@@ -4,7 +4,8 @@
   DB に触れない「まとめ方」だけを、場合分けで確かめます。
     - 勉強していない試験は null（入口のマイページにカードを出さない）
     - 受験の数・解いた数・最後に解いた日時・最近（新しい5回）の正答率
-    - 合格の目安：基本情報は最近の模擬試験の得点と 600、AWS AI は最近の模擬試験の正答率と 70。模擬試験がなければ null
+    - 合格の目安：基本情報は最近の模擬試験（最大3回）の得点の平均と 600、AWS AI は正答率の平均と 70。模擬試験がなければ null
+      （2026-12-06 H-4 で「いちばん新しい1回」から「最近3回の平均と幅」に変えた。mockGauge のテスト：0・1・3・4回以上・練習だけ）
     - 苦手な分野：基本情報は5問以上解いた細かい分野のうち最も低いもの、AWS AI は5つの分野のうち最も低いもの
     - 次にやること：各試験のマイページと同じ考え方で、試験のサイトの絶対 URL を最大3つ
     - まとめ：連続学習日数（試験をまたいで1つ）と、勉強している試験だけの並び
@@ -16,10 +17,12 @@ import { describe, expect, it } from "vitest";
 
 import {
   AIF_PASS_RATE,
+  AIF_SCALED_PASS_SCORE,
   aifOverview,
   certOverview,
   DEFAULT_ORIGINS,
   feOverview,
+  mockGauge,
   portalOverview,
   type AifInput,
   type CertInput,
@@ -91,7 +94,7 @@ describe("feOverview（基本情報）", () => {
     expect(o?.next).toEqual([{ label: "模擬試験 第1回を解く", href: `${FE}/sets/mock-01` }]);
   });
 
-  it("最近の正答率は新しい5回の平均。合格の目安は最も新しい模擬試験の得点と 600", () => {
+  it("最近の正答率は新しい5回の平均。合格の目安は最近の模擬試験3回の得点の平均と幅、目安は 600", () => {
     const attempts = [
       feAttempt("mock-01", 1, 0, 20, 0), //     6回目（古いので数えない）
       feAttempt("practice-01", 2, 5, 5, null), // 100%
@@ -103,7 +106,8 @@ describe("feOverview（基本情報）", () => {
     const o = feOverview({ ...feBase, attempts });
     expect(o?.attemptCount).toBe(6);
     expect(o?.recentRate).toBe(Math.round((100 + 50 + 75 + 80 + 60) / 5)); // 73
-    expect(o?.pass).toEqual({ unit: "点", value: 750, target: 600 });
+    // 模擬試験は新しい順に 750・500・0 の3回（練習は入れない）。平均 417、幅 0〜750。換算スコアの項目は付けない
+    expect(o?.pass).toEqual({ unit: "点", value: 417, target: 600, basis: "recent-mocks", mockCount: 3, min: 0, max: 750 });
     expect(o?.lastStudiedAt).toBe("2026-11-06T02:00:00.000Z");
     // 第1回・第2回は受けたので、第3回を勧める
     expect(o?.next).toContainEqual({ label: "模擬試験 第3回を解く", href: `${FE}/sets/mock-03` });
@@ -209,7 +213,7 @@ describe("aifOverview（AWS AI）", () => {
     ]);
   });
 
-  it("合格の目安は最も新しい模擬試験の正答率と 70。苦手は5つの分野で最も低いもの。間違いをあとで正解した問題は数えない", () => {
+  it("合格の目安は模擬試験の正答率の平均（ここでは2回）と 70・本番の合格スコア 700。苦手は5つの分野で最も低いもの。間違いをあとで正解した問題は数えない", () => {
     const attempts = [
       aifAttempt("aif-mock-01", 1, 60, [8, 10], [4, 10]), // 分野2 が苦手
       aifAttempt("aif-p2-01", 2, 50, [0, 0], [5, 10]),
@@ -219,7 +223,17 @@ describe("aifOverview（AWS AI）", () => {
     const o = aifOverview({ ...aifBase, attempts, history });
     expect(o?.attemptCount).toBe(3);
     expect(o?.recentRate).toBe(Math.round((60 + 50 + 72) / 3));
-    expect(o?.pass).toEqual({ unit: "%", value: 72, target: AIF_PASS_RATE });
+    // 模擬試験は 72%（新しい）と 60% の2回。練習（50%）は入れない
+    expect(o?.pass).toEqual({
+      unit: "%",
+      value: 66,
+      target: AIF_PASS_RATE,
+      basis: "recent-mocks",
+      mockCount: 2,
+      min: 60,
+      max: 72,
+      scaledPassScore: AIF_SCALED_PASS_SCORE,
+    });
     expect(o?.weak).toEqual({ label: "GenAI の基礎", rate: 50 }); // 分野2：15/30
     // 解き直しはない（aif-0001 は最後に正解）。苦手な分野2はまだ受けていない第2回、模擬試験は第2回
     expect(o?.next).toEqual([
@@ -311,7 +325,7 @@ describe("certOverview（AWS 認定 CLF・SAA）", () => {
     const attempts = [clfAttempt("clf-mock-01", 1, 60, [8, 10], [3, 10])]; // 分野3 が苦手
     const o = certOverview({ ...clfBase, attempts, history: [{ questionId: "clf-0001", correct: true, answeredAt: "2026-12-02T00:00:00.000Z" }] });
     expect(o?.exam).toBe("clf");
-    expect(o?.pass).toEqual({ unit: "%", value: 60, target: CLF.passRate });
+    expect(o?.pass).toEqual({ unit: "%", value: 60, target: CLF.passRate, basis: "recent-mocks", mockCount: 1, min: 60, max: 60, scaledPassScore: 700 });
     expect(o?.weak).toEqual({ label: CLF.domains[2].name, rate: 30 });
     expect(o?.next).toEqual([
       { label: `苦手な「${CLF.domains[2].name}」を練習する`, href: `${CLF_ORIGIN}/sets/clf-p3-01` },
@@ -332,10 +346,51 @@ describe("certOverview（AWS 認定 CLF・SAA）", () => {
     expect(o?.pass).toBeNull(); // 模擬試験をまだ受けていない
   });
 
-  it("SAA は合格の目安が 72%", () => {
+  it("SAA は合格の目安が 72%、本番の合格スコアは 720（CLF の 700 と違う）", () => {
     const attempt = { ...clfAttempt("saa-mock-01", 1, 75, [9, 10], [6, 10]), exam: "saa" as const };
     const o = certOverview({ spec: SAA, attempts: [attempt], history: [], sets: [], origin: "https://saa.example.test" });
     expect(o?.exam).toBe("saa");
-    expect(o?.pass).toEqual({ unit: "%", value: 75, target: 72 });
+    expect(o?.pass).toMatchObject({ unit: "%", value: 75, target: 72, scaledPassScore: SAA.scaledPassScore });
+    expect(SAA.scaledPassScore).toBe(720);
+  });
+});
+
+describe("mockGauge（合格の目安のゲージ。2026-12-06 H-4）", () => {
+  it("模擬試験が0回（練習だけ・1問ずつだけ）なら null", () => {
+    expect(mockGauge([], "%", 70)).toBeNull();
+    expect(mockGauge([], "点", 600)).toBeNull();
+  });
+
+  it("1回だけなら、その回の値。幅は同じ値どうし、回数は 1", () => {
+    expect(mockGauge([64], "%", 70, 700)).toEqual({
+      unit: "%",
+      value: 64,
+      target: 70,
+      basis: "recent-mocks",
+      mockCount: 1,
+      min: 64,
+      max: 64,
+      scaledPassScore: 700,
+    });
+  });
+
+  it("3回なら3回の平均（整数に丸める）と幅", () => {
+    // (58 + 70 + 65) / 3 = 64.33… → 64
+    expect(mockGauge([58, 70, 65], "%", 70)).toEqual({ unit: "%", value: 64, target: 70, basis: "recent-mocks", mockCount: 3, min: 58, max: 70 });
+  });
+
+  it("4回以上なら新しいほうから3回だけ（古い回は入れない）", () => {
+    const g = mockGauge([800, 650, 700, 100, 0], "点", 600);
+    expect(g).toMatchObject({ value: 717, mockCount: 3, min: 650, max: 800 });
+  });
+
+  it("練習だけ解いた人は、どの試験でも合格の目安が出ない（練習は平均に入れない）", () => {
+    const o = aifOverview({
+      ...aifBase,
+      attempts: [aifAttempt("aif-p2-01", 1, 90, [0, 0], [9, 10])],
+    });
+    expect(o?.pass).toBeNull();
+    const fe = feOverview({ ...feBase, attempts: [feAttempt("practice-01", 1, 5, 5, null)] });
+    expect(fe?.pass).toBeNull();
   });
 });

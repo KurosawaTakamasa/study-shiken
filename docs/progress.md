@@ -1279,3 +1279,12 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] G-4 の「次のステップ」と同じ記事は、次のステップの側を外す（recommendNext の exclude）
 - [x] 確かめ：roadmap の test（42件）、fe・sc・clf・saa・aib・aif・joho1・bio の test・型・lint・`npx next build`（8アプリ）。E2E（手元の開発サーバー・ゲスト）：新しく `review-articles.spec.ts` を fe・clf・aif に（PC 1280 と iPhone 13 の幅。記事のリンク・次のステップと重ならない・横にはみ出さない）。joho1・bio の結果の画面の E2E（weak-spots・result-weak-field）も通過。fe の test は1回めに `shared/portal-overview-logic.test.ts` が4件落ち、もう一度流すと全部通った（今回の変更とは関係のないファイル）
 - [ ] 本番への反映（開発者）
+
+## H-1・H-2・H-4 ゲージの注記の誤り・「対応」の札・ゲージの改良（2026-12-06。docs/spec/20-glossary-badge-gauge.md。開発者の承認「全部おすすめで進めて」）
+
+- [x] H-1：入口のマイページの注記を試験ごとに正しく（SAA は「1,000点中 720点」。それまでは AWS の全試験に 700）。値は cert-core の ExamSpec の `scaledPassScore`（CLF 700・SAA 720・AIB 700）と `AIF_SCALED_PASS_SCORE`（700）。基本情報の行に IRT の注記。cert-ui のトップの合格スコアも `scaledPassScore` から。一次資料：AWS の試験ガイド4つ（2026-12-06）・IPA 試験要綱 Ver.5.6
+- [x] H-2：`roadmap` の `coverage`（label・note・checkedOn・sources）を6試験に。`packages/ui/src/CoverageBadge.tsx`（exports に `./CoverageBadge`）。入口のカード（ExamCard）・fe・aif・cert-ui のトップ。roadmap.test.ts に5件（確認日から 92日を過ぎると失敗する → 出典を開き直して checkedOn を書きかえる）
+- [x] H-4：ゲージを「模擬試験の最近3回の平均と幅」に（`apps/fe/shared/portal-overview-logic.ts` の `mockGauge`。API〈apps/api の getPortalOverview〉はそのまま新しい項目を返す）。入口のマイページ（PC の行）とホームの「あなたの欄」のカード（summaryText）
+- [x] 確かめ：test（roadmap 42・cert-core 86・portal 88・fe 995・aif 187・clf 28・api 396）・型（portal・fe・aif・clf・api・roadmap・cert-core）・lint・`npx next build`（portal・fe・aif・clf）。E2E（手元の開発サーバー）：入口 全部（42件。札のテスト1件を足し、user.spec.ts のゲージの文を直した）、fe smoke・aif guest・clf guest/home（札のテストを足した。aif の「特長の札は3つ」のテストは4つめに札）。スクリーンショット（iPhone 13・PC 1280、明るい・暗い。横のはみ出し 0px）は作業用のフォルダに
+- [ ] 本番への反映（開発者）。2027-03-08 ごろまでに札の出典を開き直す（92日のテスト）
+

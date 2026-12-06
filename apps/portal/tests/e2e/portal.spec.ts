@@ -4,6 +4,7 @@
     2. AWS AI プラクティショナーのカードも「公開中」で、aif.study-shiken.com を指す（2026-11-29 に公開）
     3. 運営者のページに肩書きが出て、名前は出ない
     4. スマホ幅（375px）で横にはみ出さない
+    5. 「対応」の札（2026-12-06 H-2）：資格の6つのカードに札が1つずつ出て、共通テスト（情報Ⅰ・生物）には出ない
 */
 import { EXAMS } from "../../src/lib/exams";
 import { ARTICLE_LINKS } from "../../src/lib/home-content";
@@ -185,4 +186,21 @@ test("SEO（2026-11-29）：トップに分野（比べる表は 2026-12-06 G-3 
   const faq = data.find((d) => d["@type"] === "FAQPage");
   const shown = await page.locator("#home-faq").locator("..").locator("summary h3").count();
   expect(faq.mainEntity).toHaveLength(shown);
+});
+
+test("「対応」の札：資格のカードに1つずつ（文は roadmap の coverage）。共通テストのカードには出さない", async ({ page }) => {
+  await page.goto("/");
+  for (const exam of EXAMS) {
+    const badge = page.getByTestId(`exam-${exam.id}`).getByTestId("exam-coverage");
+    if (exam.coverageLabel) {
+      await expect(badge).toHaveText(exam.coverageLabel);
+    } else {
+      await expect(badge).toHaveCount(0);
+    }
+  }
+  // 文の例：CLF は試験コード、SAA は SAA-C03、AIB はベータ試験の問題数・時間
+  await expect(page.getByTestId("exam-clf").getByTestId("exam-coverage")).toHaveText("試験 CLF-C02 に対応");
+  await expect(page.getByTestId("exam-aib").getByTestId("exam-coverage")).toHaveText("ベータ試験（AIB-C01）と同じ85問・170分");
+  await expect(page.getByTestId("exam-joho1").getByTestId("exam-coverage")).toHaveCount(0);
+  await expect(page.getByTestId("exam-bio").getByTestId("exam-coverage")).toHaveCount(0);
 });

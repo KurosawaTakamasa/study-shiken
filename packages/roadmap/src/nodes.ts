@@ -142,6 +142,28 @@ type ExamNodeBase = {
   tags: Tag[];
 };
 
+/**
+ * 「対応」の札（2026-12-06。docs/spec/20-glossary-badge-gauge.md の H-2・3章）。
+ * このサイトの問題が、どの版・どの形式の試験に合わせて作ってあるかを、入口のカードと各サイトのトップに出します。
+ *
+ * ■ 決まり（計画書 20 の D4・D5）
+ *   - 「最新」「完全対応」とは書かない（いつまで正しいか言えないため）。
+ *   - 札ごとに、確かめた日（checkedOn）と出典（一次資料＝試験を行う団体の公式のページ）を必ず持つ。
+ *   - 確かめた日から 92日（約3か月）を過ぎると、単体テスト（roadmap.test.ts）が失敗する。
+ *     試験の版が変わったのに札だけ古いまま、ということを防ぐため、3か月ごとに出典を開き直して日付を書きかえる。
+ *   - 一次資料で確かめられない札は付けない（共通テストの情報Ⅰ・生物は、札を付けない）。
+ */
+export type Coverage = {
+  /** 札の文（短く。例：「試験 CLF-C02 に対応」） */
+  label: string;
+  /** 札の下に小さく出す注（何に合わせているか、どこが決まっていないか） */
+  note: string;
+  /** 出典を開いて確かめた日（"2026-12-06" の形。日本の日付） */
+  checkedOn: string;
+  /** 出典（公式のページの名前と URL。1つ以上） */
+  sources: { title: string; url: string }[];
+};
+
 /** 公開中の試験。アプリの URL と、入口のカードの文言を持つ */
 export type LiveExamNode = ExamNodeBase & {
   status: "live";
@@ -153,6 +175,8 @@ export type LiveExamNode = ExamNodeBase & {
   badges: string[];
   /** できることの短い説明（箇条書き。カードをそろえるため3つにする） */
   features: string[];
+  /** 「対応」の札（任意。上の Coverage の決まり。付けない試験は書かない） */
+  coverage?: Coverage;
 };
 
 /** 予定の試験。名前と分野と目安だけ持ち、URL は持たない（画面に出さないため） */
@@ -164,6 +188,36 @@ export type PlannedExamNode = ExamNodeBase & { status: "planned" };
  * if (node.status === "live") と確かめたあとは、node.url を使ってよい、と型チェックが分かってくれます。
  */
 export type ExamNode = LiveExamNode | PlannedExamNode;
+
+/** 札を確かめた日（2026-12-06 に、下の出典をすべて開き直して確かめた） */
+const CHECKED_ON = "2026-12-06";
+
+/*
+  出典の URL（どれも試験を行う団体の公式のページ）。
+  AWS は「認定のページ」（問題数・時間・ベータかどうか）と「試験ガイド」（試験コード・分野と配点・合格スコア）の2つ。
+  IPA は試験区分のページ・試験要綱・新制度の検討状況のページ。
+*/
+const IPA_FE_PAGE = { title: "IPA 基本情報技術者試験（試験区分のページ）", url: "https://www.ipa.go.jp/shiken/kubun/fe.html" };
+const IPA_YOUKOU = { title: "IPA 試験要綱 Ver.5.6（PDF）", url: "https://www.ipa.go.jp/shiken/syllabus/rcu1hd00000141gq-att/youkou_ver5_6.pdf" };
+const IPA_SYLLABUS = { title: "IPA 試験要綱・シラバスについて", url: "https://www.ipa.go.jp/shiken/syllabus/gaiyou.html" };
+const IPA_NEW_SYSTEM = {
+  title: "IPA 情報処理技術者試験及び情報処理安全確保支援士試験の見直しの検討状況について",
+  url: "https://www.ipa.go.jp/shiken/syllabus/henkou/2025/20260331.html",
+};
+
+/**
+ * AWS 認定の札の出典（認定のページと試験ガイドの2つ）を作る。
+ *
+ * @param certSlug 認定のページの URL の最後（例："certified-cloud-practitioner"）
+ * @param guideSlug 試験ガイドの URL の中の名前（例："cloud-practitioner-02"）
+ * @returns 出典の並び
+ */
+function awsSources(certSlug: string, guideSlug: string): Coverage["sources"] {
+  return [
+    { title: "AWS 認定の公式ページ", url: `https://aws.amazon.com/jp/certification/${certSlug}/` },
+    { title: "AWS の試験ガイド", url: `https://docs.aws.amazon.com/ja_jp/aws-certification/latest/${guideSlug}/${guideSlug}.html` },
+  ];
+}
 
 /**
  * 試験の一覧。公開中の試験は、入口のトップのカードの並び順（分野の中での順）でもある。
@@ -185,6 +239,13 @@ export const NODES: readonly ExamNode[] = [
       "分野と難易度を選んで1問ずつ解ける",
       "擬似言語をブラウザで動かして、トレース表を確かめられる",
     ],
+    // 試験区分のページで「科目B：20問・100分・多肢選択式」、試験要綱 Ver.5.6 で「1,000点満点で600点・IRT」を確かめた
+    coverage: {
+      label: "科目B（20問・100分）の今の形式",
+      note: "IPA の試験要綱 Ver.5.6 の科目B に合わせています。",
+      checkedOn: CHECKED_ON,
+      sources: [IPA_FE_PAGE, IPA_YOUKOU],
+    },
   },
   /*
     情報処理安全確保支援士 科目A-2（2026-12-05）。新制度（2027年度〜）の科目A-2 と同じ 25問・35分。
@@ -205,6 +266,17 @@ export const NODES: readonly ExamNode[] = [
       "7つの分野ごとの練習と、1問ずつ解けるモード",
       "全問に解説。表やコードを読む問題も",
     ],
+    /*
+      新制度の科目A-2 は「25問・35分」（検討状況のページ）。ただし新制度は「予定」で、ページにも「現時点での検討状況」とあるので、
+      「新制度に対応」とは書かない（計画書 20 の D4）。範囲は、今の科目A-2 のシラバス追補版 Ver.4.0（試験要綱・シラバスのページ）に合わせている。
+      新制度の支援士のシラバス案 Ver.0.1（2026-08-31 掲載。新試験制度のシラバス案のページ）は、まだ「案」なので、注は「IPA が検討中」とする。
+    */
+    coverage: {
+      label: "新制度（2027年度〜・予定）の科目A-2 と同じ25問・35分",
+      note: "範囲は、今の科目A-2（シラバス追補版 Ver.4.0）に合わせています。新制度の内容は、IPA が検討中です。",
+      checkedOn: CHECKED_ON,
+      sources: [IPA_NEW_SYSTEM, IPA_SYLLABUS],
+    },
   },
   {
     id: "clf",
@@ -221,6 +293,12 @@ export const NODES: readonly ExamNode[] = [
       "4つの分野ごとの練習と、1問ずつ解けるモード",
       "全問に解説。マイページで苦手な分野が分かる",
     ],
+    coverage: {
+      label: "試験 CLF-C02 に対応",
+      note: "試験ガイドの4分野と配点に合わせています。",
+      checkedOn: CHECKED_ON,
+      sources: awsSources("certified-cloud-practitioner", "cloud-practitioner-02"),
+    },
   },
   {
     id: "aif",
@@ -237,6 +315,12 @@ export const NODES: readonly ExamNode[] = [
       "5つの分野ごとの練習と、1問ずつ解けるモード",
       "全問に解説。マイページで苦手な分野が分かる",
     ],
+    coverage: {
+      label: "試験 AIF-C01 に対応",
+      note: "試験ガイドの5分野と配点に合わせています。",
+      checkedOn: CHECKED_ON,
+      sources: awsSources("certified-ai-practitioner", "ai-practitioner-01"),
+    },
   },
   {
     id: "saa",
@@ -253,6 +337,12 @@ export const NODES: readonly ExamNode[] = [
       "4つの分野ごとの練習と、1問ずつ解けるモード",
       "全問に解説。構成を選ぶ問題やポリシーの読み取りも",
     ],
+    coverage: {
+      label: "試験 SAA-C03 に対応",
+      note: "試験ガイドの4分野と配点に合わせています。",
+      checkedOn: CHECKED_ON,
+      sources: awsSources("certified-solutions-architect-associate", "solutions-architect-associate-03"),
+    },
   },
   /*
     AI Business Strategist（2026-12-03）。ベータ試験の最中なので、問題数・時間はベータ試験の値（85問・170分）。
@@ -274,6 +364,13 @@ export const NODES: readonly ExamNode[] = [
       "ベータ試験と同じ85問・170分の模擬試験",
       "4つの分野ごとの練習と、1問ずつ。全問に解説",
     ],
+    // 認定のページは「ベータ試験・85問・170分」。試験ガイドの時間（130分）は標準版のもの（AIB の決定 2026-12-03）
+    coverage: {
+      label: "ベータ試験（AIB-C01）と同じ85問・170分",
+      note: "標準版の問題数・時間は、発表があってから合わせます。",
+      checkedOn: CHECKED_ON,
+      sources: awsSources("certified-ai-business-strategist", "ai-business-strategist-01"),
+    },
   },
   /*
     共通テスト（2026-11-29 に公開）。高校生（16歳未満を含む）が使うため、「ゲストだけ」で公開している
@@ -343,6 +440,18 @@ export const NODES: readonly ExamNode[] = [
 ];
 
 /* ---------------------------------------------------------------- 読み出しの関数 */
+
+/**
+ * 札を確かめた日を、画面に出す形にする（"2026-12-06" → "2026年12月6日"）。
+ * Date を通さずに文字を分けるのは、時差で前の日にずれないようにするため（"2026-12-06" を Date にすると UTC の 0 時になる）。
+ *
+ * @param checkedOn 確かめた日（"YYYY-MM-DD"）
+ * @returns 「2026年12月6日」の形の文字
+ */
+export function formatCheckedOn(checkedOn: string): string {
+  const [y, m, d] = checkedOn.split("-").map(Number);
+  return `${y}年${m}月${d}日`;
+}
 
 /**
  * 公開中の試験か（型の絞り込みつき）。

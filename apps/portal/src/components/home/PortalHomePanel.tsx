@@ -185,7 +185,8 @@ function ExamNowCard({ item, now, seed }: { item: PortalExamOverview; now: Date;
         <dt className="text-sub">最近の正答率</dt>
         <dd>{item.recentRate === null ? "まだありません" : `${item.recentRate}%`}</dd>
         <dt className="text-sub">合格の目安</dt>
-        <dd>{pass ? `${pass.valueText}・${pass.distanceText}` : "模擬試験を受けると出ます"}</dd>
+        {/* 最近の模擬試験（最大3回）の平均。1回だけなら「参考・1回分」と添える（2026-12-06 H-4。くわしい文と注記はマイページ） */}
+        <dd>{pass ? pass.summaryText : "模擬試験を受けると出ます"}</dd>
       </dl>
       <a
         href={resume.href}

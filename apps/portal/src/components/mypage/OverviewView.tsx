@@ -75,6 +75,7 @@ import {
   formatStudyDate,
   guestOnlyExams,
   notStartedExams,
+  PASS_HEADING,
   passProgress,
   passView,
   sortByRecent,
@@ -522,6 +523,8 @@ function ExamRow({ item, entry, now, primary }: { item: PortalExamOverview; entr
 /**
  * 合格の目安までの小さなバー（行の2行め）。
  * バーの長さは「今の値 ÷ 目安」（届いていれば満タン）。数字はバーの右に短く出す（くわしい文は開いた中）。
+ * 今の値は、最近の模擬試験（最大3回）の平均（2026-12-06 H-4）。1回分だけのときは、ラベルに「参考」と添える
+ * （1回の値は、回のむずかしさでぶれるため。くわしい文と注記は、開いた中に出す）。
  * 模擬試験をまだ解いていなければ、空のバーではなく「模擬試験を解くと出ます」と文字で出す
  * （0% のバーは「0点だった」とも読めてしまい、まだ受けていないことが伝わらないため）。
  *
@@ -540,8 +543,11 @@ function PassMeter({ item }: { item: PortalExamOverview }) {
   }
   const diff = item.pass!.target - item.pass!.value;
   return (
-    <p className="flex items-center gap-2 text-sm">
-      <span className="shrink-0 text-sub">合格の目安</span>
+    <p className="flex items-center gap-2 text-sm" data-testid="pass-meter">
+      <span className="shrink-0 text-sub">
+        合格の目安
+        {pass.provisional && <span className="ml-1 text-xs">（参考）</span>}
+      </span>
       {/* バーは見た目だけ（aria-hidden）。同じことを右の文字で伝えるので、読み上げではそちらを読む */}
       <span aria-hidden="true" className="relative h-2 min-w-12 flex-1 overflow-hidden rounded-full bg-line/50">
         <span
@@ -610,19 +616,27 @@ function ExamDetails({ item, entry, next }: { item: PortalExamOverview; entry: E
         </div>
       </dl>
 
+      {/*
+        合格ラインまでの目安（2026-12-06 H-4。文は docs/spec/20-glossary-badge-gauge.md の 5章）。
+        「最近の模擬試験3回の平均 64%（58〜70%）／このサイトの目安 70% → あと6%」の形。1回だけなら「参考（1回分）」。
+        注記（本番の点数に換えたものではない・試験ごとの本番の合格点の説明）は、いつも出す。
+      */}
       <div data-testid="pass">
-        <h4 className="text-xs font-bold text-sub">合格の目安まで</h4>
+        <h4 className="text-xs font-bold text-sub">{PASS_HEADING}</h4>
         {pass ? (
           <>
             <p className="mt-0.5">
-              {pass.valueLabel} <span className="font-bold tabular-nums">{pass.valueText}</span>／{pass.targetText}
+              {pass.valueLabel} <span className="font-bold tabular-nums">{pass.valueText}</span>
+              {pass.rangeText && <span className="tabular-nums text-sub">{pass.rangeText}</span>}／{pass.targetText}
             </p>
             {/* 届いたかどうかは、色だけでなく記号（◯）と文字でも示す */}
             <p className={`font-bold ${pass.reached ? "text-ok" : "text-navy"}`}>
-              {pass.reached && <span aria-hidden="true">◯ </span>}
+              {pass.reached ? <span aria-hidden="true">◯ </span> : <span aria-hidden="true">→ </span>}
               {pass.distanceText}
             </p>
-            {pass.note && <p className="mt-0.5 text-xs text-sub">{pass.note}</p>}
+            <p className="mt-0.5 text-xs text-sub" data-testid="pass-note">
+              {pass.note}
+            </p>
           </>
         ) : (
           <p className="mt-0.5 text-sub">まだ模擬試験を解いていません。模擬試験を受けると、合格の目安までの距離が出ます。</p>

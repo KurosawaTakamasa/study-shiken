@@ -8,6 +8,9 @@
     3. 試験のかたち（問題数・時間・合格点。試験の設定 ExamSpec から出す）
     4. 4つの分野と配点（各行は、その分野の練習の第1回へのリンク）
     5. よくある質問（各アプリの src/lib/faq.ts）
+  「対応」の札（2026-12-06。docs/spec/20-glossary-badge-gauge.md の H-2）：
+    札の文・注・確認日・出典は packages/roadmap/src/nodes.ts の coverage から読む（入口のカードと同じ文にするため）。
+    ヒーローの札の並びに札を1つ足し、「試験のかたち」の節に、注・確認日・出典のリンクを出す。
   AWS AI との違い：
     - 試験の数字は、すべて試験の設定（packages/cert-core/src/exam-spec.ts）から読む（CLF と SAA で同じ部品を使うため）
     - 解説記事の節はまだない（記事は AWS-9 で書く）
@@ -23,6 +26,8 @@
 
 import { PASS_RATE_NOTE } from "@study-shiken/cert-core/exam-spec";
 import type { CertSet } from "@study-shiken/cert-core/sets";
+import { getNode, isLive } from "@study-shiken/roadmap/nodes";
+import { CoverageChip, CoverageNote } from "@study-shiken/ui/CoverageBadge";
 import { HSCROLL, HSCROLL_ITEM, Thumb } from "@study-shiken/ui/MobileParts";
 import { Tabs, type TabItem } from "@study-shiken/ui/Tabs";
 import Link from "next/link";
@@ -245,6 +250,9 @@ export function HomePage({ site, sets, faq }: { site: CertSite; sets: readonly C
     （札だと「全部の回が登録なしで解ける」と読めてしまい、ボタンの文字なら「このボタンの先は登録なしで解ける」と正しく伝わるため）。
   */
   const highlights = ["無料", "全問解説つき", `模擬試験 全${mocks.length}回`];
+  // この試験の「対応」の札（roadmap にない・公開中でない・札がない試験は undefined で、何も出さない）
+  const node = getNode(site.exam);
+  const coverage = node && isLive(node) ? node.coverage : undefined;
 
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10">
@@ -267,6 +275,7 @@ export function HomePage({ site, sets, faq }: { site: CertSite; sets: readonly C
                 {h}
               </li>
             ))}
+            {coverage && <CoverageChip coverage={coverage} />}
           </ul>
           <div className="mt-2 flex flex-col gap-3 sm:flex-row">
             {/* 主なボタンは、第1回の回のページへ直接つなぐ（一覧をはさまずに解き始められるように） */}
@@ -319,7 +328,11 @@ export function HomePage({ site, sets, faq }: { site: CertSite; sets: readonly C
               {/* 1行目は、サイトの設定に差しかえの文があればそれを出す（AIB はベータ試験の値。site.ts の examFormatNote） */}
               <li>{site.examFormatNote ?? `問題数は65問（うち15問は採点されない問題。どれかは分からない）、時間は${spec.mock.minutes}分。`}</li>
               <li>択一選択（4つから1つ）と、複数選択（5つ以上から2つ以上）の2つの形です。</li>
-              <li>100〜1,000 のスコアで、{spec.passRate * 10} 以上が合格。分野ごとの合格点はありません。</li>
+              {/*
+                合格スコアは試験の設定の scaledPassScore（試験ガイドの値。SAA は 720）。
+                2026-12-06 までは「目安の正答率 × 10」で出していた（数字は合っていたが、別のものなので値を分けた。H-1）
+              */}
+              <li>100〜1,000 のスコアで、{spec.scaledPassScore} 以上が合格。分野ごとの合格点はありません。</li>
             </ul>
             <p className="mt-3 text-sm text-sub">
               このサイトの模擬試験は{spec.mock.total}問・{spec.mock.minutes}分で、すべての問題を採点し、正答率で示します
@@ -332,6 +345,8 @@ export function HomePage({ site, sets, faq }: { site: CertSite; sets: readonly C
             </p>
           </Card>
         )}
+        {/* 「対応」の札の注・確認日・出典（ログインしていてもいなくても見える場所に置く。ヒーローの札は、ログイン中は隠れるため） */}
+        {coverage && <CoverageNote coverage={coverage} className="mt-3" />}
       </section>
 
       <section aria-labelledby="home-domains" className="mb-10">

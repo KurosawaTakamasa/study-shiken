@@ -32,6 +32,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { getNode, isLive } from "@study-shiken/roadmap/nodes";
+import { CoverageChip, CoverageNote } from "@study-shiken/ui/CoverageBadge";
 import type { ArtKind } from "@study-shiken/ui/ExamArt";
 import { HSCROLL, HSCROLL_ITEM, Thumb } from "@study-shiken/ui/MobileParts";
 import { Tabs, type TabItem } from "@study-shiken/ui/Tabs";
@@ -52,6 +54,13 @@ import { OG_IMAGE_ALT, OG_IMAGE_SIZE, ORGANIZATION, SITE_OG_IMAGE_PATH, SITE_TWI
 import { getSetsByMode } from "@/lib/sets";
 import { SUB_CATEGORY_LABELS, type SubCategory } from "@/types/question";
 import { singleHref } from "../../shared/single-query";
+
+/**
+ * 基本情報の「対応」の札（2026-12-06。docs/spec/20-glossary-badge-gauge.md の H-2）。
+ * 札の文・注・確認日・出典は、入口のカードと同じ1か所（packages/roadmap/src/nodes.ts の coverage）から読む。
+ */
+const FE_NODE = getNode("fe");
+const FE_COVERAGE = FE_NODE && isLive(FE_NODE) ? FE_NODE.coverage : undefined;
 
 // ---------------------------------------------------------------
 // ページに出す内容（データ）
@@ -445,6 +454,8 @@ export default function Home() {
                 {f}
               </li>
             ))}
+            {/* 「対応」の札（2026-12-06 H-2。文は packages/roadmap/src/nodes.ts の coverage。注・出典は「科目Bの試験の概要」の節） */}
+            {FE_COVERAGE && <CoverageChip coverage={FE_COVERAGE} />}
           </ul>
           {/* スマホ幅では2つのボタンを縦に並べ（flex-col）、640px 以上で横に並べる（sm:flex-row）。横にはみ出さないようにするため */}
           <div className="mt-2 flex flex-col gap-3 sm:flex-row">
@@ -599,6 +610,8 @@ export default function Home() {
             で説明しています。
           </p>
         </Card>
+        {/* 「対応」の札の注・確認日・出典（ログインしていても見える場所。ヒーローの札は、ログイン中は隠れるため） */}
+        {FE_COVERAGE && <CoverageNote coverage={FE_COVERAGE} className="mt-3" />}
       </section>
 
       <section aria-labelledby="home-faq" className="mb-10">

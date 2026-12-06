@@ -175,6 +175,10 @@ test("トップのいちばん上のボタンが、まだ解いていない最�
   await page.goto("/");
   await expect(page.getByTestId("next-mock-button")).toHaveText("模擬試験 第1回を解く");
   await expect(page.getByTestId("home-facts")).toContainText("登録なしで解ける");
+  // 「対応」の札（2026-12-06 H-2）：ヒーローの札と、「科目Bの試験の概要」の節の注・確認日・出典（IPA の公式のページ）
+  await expect(page.getByTestId("coverage-chip")).toHaveText("科目B（20問・100分）の今の形式");
+  await expect(page.getByTestId("coverage-note")).toContainText("試験要綱 Ver.5.6");
+  await expect(page.getByTestId("coverage-note").getByRole("link").first()).toHaveAttribute("href", /^https:\/\/www\.ipa\.go\.jp\//);
   await expect(page.getByText("会員登録をしなくても、すぐに解き始められます。")).toHaveCount(0);
   // あなたの欄（ゲストの形）でも、「登録しなくても」の案内はくり返さない
   await expect(page.getByTestId("home-guest")).toBeVisible();

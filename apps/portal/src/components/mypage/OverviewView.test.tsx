@@ -8,6 +8,8 @@
     3. まだ解いていない試験が「ほかの試験も始めてみる」に出る
     4. 何も解いていなければ、試験を選ぶ案内が出る
     5. 次のステップ（G-4）：いちばん最近解いた試験から先の道（AWS AI → SAA など）が出る。何も解いていなければ出ない
+    6. 合格ラインまでの目安（2026-12-06 H-1・H-4）：最近3回の平均と幅、1回なら「参考（1回分）」、いつも注記、
+       試験ごとに正しい本番の合格点（SAA は 720）、言ってはいけない言葉（合格率・合格できます・推定）を使わない
 */
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -27,7 +29,8 @@ const SAMPLE: PortalOverview = {
       attemptCount: 6,
       lastStudiedAt: "2026-11-28T12:00:00.000Z",
       recentRate: 58,
-      pass: { unit: "点", value: 550, target: 600 },
+      // 最近の模擬試験3回の平均 550点（500〜600点）
+      pass: { unit: "点", value: 550, target: 600, basis: "recent-mocks", mockCount: 3, min: 500, max: 600 },
       weak: { label: "整列（ソート）", rate: 33 },
       next: [
         { label: "模擬試験 第3回を解く", href: "https://fe.study-shiken.com/mock/3" },
@@ -42,7 +45,8 @@ const SAMPLE: PortalOverview = {
       attemptCount: 3,
       lastStudiedAt: "2026-12-05T00:00:00.000Z",
       recentRate: 74,
-      pass: { unit: "%", value: 75, target: 70 },
+      // 模擬試験は1回だけ（参考）
+      pass: { unit: "%", value: 75, target: 70, basis: "recent-mocks", mockCount: 1, min: 75, max: 75, scaledPassScore: 700 },
       weak: null,
       next: [],
     },
@@ -100,5 +104,47 @@ describe("OverviewView", () => {
     expect(empty).not.toContain("exam-card-");
     expect(empty).not.toContain("ほかの試験も始めてみる");
     expect(empty).not.toContain("portal-roadmap");
+  });
+
+  it("合格ラインまでの目安：3回なら平均と幅、1回なら「参考（1回分）」。見出しと注記をいつも出す", () => {
+    expect(html).toContain("合格ラインまでの目安（このサイトでの目安）");
+    // 基本情報（3回）：平均と幅・このサイトの目安・距離・IRT の注記
+    expect(html).toContain("最近の模擬試験3回の平均");
+    expect(html).toContain("（500〜600点）");
+    expect(html).toContain("このサイトの目安 600点");
+    expect(html).toContain("IRT");
+    // AWS AI（1回）：参考の印と、1,000点中 700点の注記
+    expect(html).toContain("参考（1回分）：最近の模擬試験");
+    expect(html).toContain("（参考）");
+    expect(html).toContain("1,000点中 700点の換算スコア");
+    expect(html.match(/本番の点数に換えたものではありません。/g)).toHaveLength(2);
+    for (const word of ["合格率", "合格できます", "推定"]) expect(html).not.toContain(word);
+  });
+
+  it("SAA の行の注記は 1,000点中 720点（2026-12-06 までは、どの AWS の試験も 700 と出ていた）", () => {
+    const saa = renderToStaticMarkup(
+      <OverviewView
+        overview={{
+          streak: null,
+          exams: [
+            {
+              exam: "saa",
+              answeredCount: 130,
+              attemptCount: 2,
+              lastStudiedAt: "2026-12-04T00:00:00.000Z",
+              recentRate: 68,
+              pass: { unit: "%", value: 68, target: 72, basis: "recent-mocks", mockCount: 2, min: 64, max: 72, scaledPassScore: 720 },
+              weak: null,
+              next: [],
+            },
+          ],
+        }}
+        now={NOW}
+      />,
+    );
+    expect(saa).toContain("1,000点中 720点の換算スコア");
+    expect(saa).not.toContain("700");
+    expect(saa).toContain("最近の模擬試験2回の平均");
+    expect(saa).toContain("あと4%");
   });
 });

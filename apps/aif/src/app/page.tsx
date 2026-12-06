@@ -31,6 +31,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { getNode, isLive } from "@study-shiken/roadmap/nodes";
+import { CoverageChip, CoverageNote } from "@study-shiken/ui/CoverageBadge";
 import { HSCROLL, HSCROLL_ITEM, Thumb } from "@study-shiken/ui/MobileParts";
 import { Tabs, type TabItem } from "@study-shiken/ui/Tabs";
 
@@ -47,6 +49,13 @@ import { ARTICLES, articlesForSet, getArticle } from "@/lib/articles";
 import { FAQ } from "@/lib/faq";
 import { loadSets } from "@/lib/questions.server";
 import { faqJsonLd, pageMetadata, WEBSITE } from "@/lib/seo";
+
+/**
+ * AWS AI の「対応」の札（2026-12-06。docs/spec/20-glossary-badge-gauge.md の H-2）。
+ * 札の文・注・確認日・出典は、入口のカードと同じ1か所（packages/roadmap/src/nodes.ts の coverage）から読む。
+ */
+const AIF_NODE = getNode("aif");
+const AIF_COVERAGE = AIF_NODE && isLive(AIF_NODE) ? AIF_NODE.coverage : undefined;
 
 /*
   題名・説明・正規の URL（canonical）・SNS のカード（src/lib/seo.ts の pageMetadata）。
@@ -293,6 +302,8 @@ export default function Home() {
                 {h}
               </li>
             ))}
+            {/* 「対応」の札（注・出典は「試験のかたち」の節） */}
+            {AIF_COVERAGE && <CoverageChip coverage={AIF_COVERAGE} />}
           </ul>
           <div className="mt-2 flex flex-col gap-3 sm:flex-row">
             {/* 主なボタンは、第1回の回のページへ直接つなぐ（一覧をはさまずに解き始められるように） */}
@@ -342,6 +353,8 @@ export default function Home() {
             （本番のスコアの計算方法は公開されていないため、スコアへの換算はしません）。
           </p>
         </Card>
+        {/* 「対応」の札の注・確認日・出典（ログインしていても見える場所。ヒーローの札は、ログイン中は隠れるため） */}
+        {AIF_COVERAGE && <CoverageNote coverage={AIF_COVERAGE} className="mt-3" />}
       </section>
 
       <section aria-labelledby="home-domains" className="mb-10">

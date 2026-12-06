@@ -28,12 +28,31 @@ export type PortalExamOverview = {
   /** 最近（新しいほうから最大5回）の受験の正答率の平均（0〜100 の整数）。受験がなければ null */
   recentRate: number | null;
   /**
-   * 合格の目安までの距離。模擬試験をまだ受けていなければ null。
-   *   基本情報 … unit "点"：value＝最近の模擬試験の得点（1000点満点）、target＝600
-   *   AWS AI  … unit "%"：value＝最近の模擬試験の正答率、target＝70（このサイトの目安）
+   * 合格の目安までの距離。模擬試験をまだ受けていなければ null（練習だけ解いた人も null）。
+   *   基本情報 … unit "点"：value＝模擬試験の得点（1000点満点）、target＝600
+   *   AWS AI  … unit "%"：value＝模擬試験の正答率、target＝70（このサイトの目安）
    *   CLF・SAA … unit "%"：AWS AI と同じ。target＝CLF 70・SAA 72・AIB 70（このサイトの目安。packages/cert-core の試験の設定）
+   *   SC      … unit "%"：target＝60
+   *
+   * ■ 2026-12-06 に足した項目（docs/spec/20-glossary-badge-gauge.md の H-1・H-4）。どれも「省ける」（? 付き）項目です。
+   *   前の版の API（Amplify の Lambda）はこれらを返さないので、画面は「ない」ときも動くように作ります。
+   *   basis           … value の出し方。"recent-mocks" ＝ 最近の模擬試験（新しいほうから最大3回）の平均。
+   *                     ないときは、前の版の「いちばん新しい模擬試験1回」の値。
+   *   mockCount       … 平均に使った模擬試験の回数（1〜3）。1回だけなら、画面は「参考（1回分）」と出す
+   *   min・max        … 平均に使った回の、いちばん低い値と高い値（幅。value と同じ単位）
+   *   scaledPassScore … 本番の合格スコア（100〜1,000 の換算スコア。AWS 認定だけ。AWS AI・CLF 700、SAA 720、AIB 700）。
+   *                     画面の注記「本番の合格点は 1,000点中◯点」に使う（試験ごとに違うので、試験の設定から渡す）
    */
-  pass: { unit: "点" | "%"; value: number; target: number } | null;
+  pass: {
+    unit: "点" | "%";
+    value: number;
+    target: number;
+    basis?: "recent-mocks";
+    mockCount?: number;
+    min?: number;
+    max?: number;
+    scaledPassScore?: number;
+  } | null;
   /** いちばん正答率の低い分野（基本情報は細かい分野、AWS AI は5つの分野）。記録が少なくて決められなければ null */
   weak: { label: string; rate: number } | null;
   /** 次にやることのリンク（最大3つ。href は、その試験のサイトの絶対 URL） */
