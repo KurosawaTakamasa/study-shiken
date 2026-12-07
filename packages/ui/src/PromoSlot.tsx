@@ -253,7 +253,7 @@ function Shelf({ groups, exam, ctx }: { groups: PromoGroup[]; exam: ExamId; ctx:
       <p className="mt-1 text-sm text-sub">{shelfIntro(ctx)}</p>
       <ul className="mt-3 grid grid-cols-1 gap-4">
         {groups.map((g, gi) => {
-          // single は棚の形には来ない（promoGroups が本・講座のときだけ種類のまとまりを作る）。念のため種類の札に戻す
+          // single は棚の形には来ない（promoGroups が本・講座のときだけ種類のまとまりを作る）。念のため空にしておく
           const label = g.key === "single" ? "" : GROUP_LABEL[g.key];
           const hint = g.key === "single" ? "" : GROUP_HINT[g.key];
           return (
@@ -266,7 +266,8 @@ function Shelf({ groups, exam, ctx }: { groups: PromoGroup[]; exam: ExamId; ctx:
                       promo={promo}
                       exam={exam}
                       index={gi * 10 + i}
-                      label={label || KIND_LABEL[promo.kind]}
+                      // 使い方（テキストなど）はカードの上の一行に出すので、札は種類（本・講座）にする（同じ言葉を2度出さない）
+                      label={KIND_LABEL[promo.kind]}
                       withPr
                       describedBy={promo.affiliate === "amazon" ? noticeId : undefined}
                     />

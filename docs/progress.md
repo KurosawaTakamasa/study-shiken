@@ -1348,3 +1348,22 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 ## 確認：Bing の「レビューが必要なメタ robots タグ」（2026-12-07。fe.study-shiken.com/mypage）
 
 - [x] /mypage の noindex は、わざと付けている（人ごとの記録のページで、検索から来た人の役に立たないため。src/lib/seo.ts の NOINDEX。ほかの8つのアプリのマイページも同じ）。sitemap.xml には載せていない。直さない
+
+## 記事3本（SAA 2本・CLF 1本）と、記事のはみ出しの直し（2026-12-07。開発者の依頼「記事を3本書いて」→ サイトは「SAA と CLF」）
+
+- [x] SAA：`saa-s3-storage-classes`（S3 のストレージクラスの選び方。分野4）・`saa-rds-multi-az-read-replica`（RDS のマルチ AZ とリードレプリカ・Aurora・Aurora Global Database。分野2・3）
+- [x] CLF：`clf-cloudwatch-cloudtrail-config`（CloudWatch・CloudTrail・Config の違い。分野2 タスク 2.2）
+- [x] 出典は 2026-12-07 に AWS の公式の文書（英語版）で確かめたことだけ（`aws-sources.ts` の SOURCES_CHECKED_1207）。確かめられなかった数字（フェイルオーバーの時間・エンジンごとのレプリカの上限など）は書いていない
+- [x] 入口の記事の一覧（home-content.ts）に足した。articles.test・型・lint・dev で 200・sitemap・FAQ の構造化データを確かめた
+- [x] 直し：記事の最後の本の紹介の枠が、スマホの幅で右へ 36〜79px はみ出していた（PromoRotator のグリッドを grid-cols-1 に。基本情報の記事も同じだった）。dev で全部 390px に収まった
+- [ ] 本番に出す（開発者の「本番ok」のあと）
+
+## 広告の見直し：棚の形と、結果の画面（2026-12-07。開発者の依頼「より効果的なアフィリエイト広告の出し方を考えて実装して。書籍や講座の」）
+
+- [x] 中身は docs/spec/17-growth.md の 6-4。本 30冊に種類（テキスト・問題集・直前対策）と結果の画面の場所を付けた
+- [x] 結果の画面：cert-ui の ResultView（CLF・SAA・AIB・支援士）・AWS AI の ResultView・基本情報の ResultScreen のいちばん下
+- [x] 講座を入れる口（course・partner）を作った。講座のリンクはまだない
+- [x] プライバシーポリシー 5章の書き足し（改定日 2026-12-07）。**本番の前に開発者に文を見せる**
+- [x] テスト：promo-slot.test（22件）・portal の test・型・lint。dev の CI（全アプリの E2E）成功。dev で SAA の記事（テキスト・問題集）と、SAA の練習の結果の画面（目安に届かない → テキスト・問題集）を撮って確かめた
+- [ ] 本番に出す（開発者の「本番ok」のあと）
+- [ ] 講座のリンク（開発者の登録が要る）
