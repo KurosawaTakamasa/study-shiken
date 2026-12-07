@@ -46,6 +46,7 @@ import type { PublicQuestion } from "@study-shiken/cert-core/types";
 import { recommendNext, stepHref } from "@study-shiken/roadmap/recommend";
 import { pickReviewGroups, type ReviewArea } from "@study-shiken/roadmap/review";
 import { NextSteps } from "@study-shiken/ui/NextSteps";
+import { PromoSlot } from "@study-shiken/ui/PromoSlot";
 import { ReviewArticles } from "@study-shiken/ui/ReviewArticles";
 
 import { CodeBlockView } from "./CodeBlockView";
@@ -327,6 +328,12 @@ export function ResultView({
 
       {/* 次のステップ（いちばん下。すすめるものがなければ何も出ない） */}
       <NextSteps steps={roadmapSteps} currentExam={exam} />
+
+      {/*
+        差し込む枠（G-5。2026-12-07 から結果の画面にも）：対策の本の紹介（PR）。点数・解説・次のステップより下の、いちばん下に置く
+        （勉強のじゃまをせず、広告を答えと見まちがえないため）。目安に届いていなければテキスト、届いていれば問題集から出す（packages/ui/src/PromoSlot.tsx）
+      */}
+      <PromoSlot placement="result-below" exam={exam} passed={result.passed} />
     </div>
   );
 }

@@ -52,6 +52,7 @@ import { recommendNext, stepHref } from "@study-shiken/roadmap/recommend";
 import { pickReviewGroups, type ReviewArea } from "@study-shiken/roadmap/review";
 // この画面には、同じ名前の部品 NextSteps（「次にやること」の欄）がもうあるので、共通の部品は別の名前で読む
 import { NextSteps as RoadmapNextSteps } from "@study-shiken/ui/NextSteps";
+import { PromoSlot } from "@study-shiken/ui/PromoSlot";
 import { ReviewArticles } from "@study-shiken/ui/ReviewArticles";
 
 import { jstDate } from "../../../shared/date";
@@ -557,6 +558,12 @@ function ResultView({ data, sets }: { data: ResultData; sets: readonly SetRef[] 
           </LinkButton>
         )}
       </div>
+
+      {/*
+        差し込む枠（G-5。2026-12-07 から結果の画面にも）：対策の本の紹介（PR）。点数・解説・次のステップより下の、いちばん下に置く
+        （勉強のじゃまをせず、広告を答えと見まちがえないため）。目安に届いていなければテキスト、届いていれば問題集から出す（packages/ui/src/PromoSlot.tsx）
+      */}
+      <PromoSlot placement="result-below" exam="fe" passed={data.result.passed === true} className="mt-10" />
     </main>
   );
 }

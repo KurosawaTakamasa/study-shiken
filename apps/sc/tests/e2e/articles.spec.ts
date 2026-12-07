@@ -83,26 +83,30 @@ test.describe("スマホの幅（375px）", () => {
   });
 });
 
-test("差し込む枠（G-5）：ネットワークの記事の最後に PR の枠が1つ出て、中身は話題に合う候補のどれか", async ({ page }) => {
+test("差し込む枠（G-5）：ネットワークの記事の最後に PR の枠が1つ出て、本（テキスト）と話題に合う道具が1件ずつ並ぶ", async ({ page }) => {
   await page.goto("/articles/sc-a2-network");
   const slot = page.getByTestId("promo-slot");
   await expect(slot).toHaveCount(1);
-  // 見えている候補は1つだけ（ほかの候補は、場所だけ取って見えない）
+  // 2026-12-07 から棚の形：まとまり（テキスト・勉強の道具）ごとに1件ずつ見せる（ほかの候補は、場所だけ取って見えない）
+  await expect(slot.locator("[data-promo-group]")).toHaveCount(2);
   const shown = slot.locator('[data-promo-shown="true"] [data-testid="promo-slot-item"]');
-  await expect(shown).toHaveCount(1);
-  await expect(shown).toBeVisible();
-  // 支援士の本2冊（話題 security）も、この記事の話題に合うので候補に入る。
-  // 『ネスペR4』は別の試験の本なので、2026-12-06 の開発者の決定で外した（候補はこの3つ）
-  expect(["book-sc-kyokasho-2027", "book-sc-security-gijutsu", "goods-crimp-tool"]).toContain(await shown.getAttribute("data-promo-id"));
+  await expect(shown).toHaveCount(2);
+  // テキストのまとまりは支援士の本2冊のどれか、道具のまとまりはかしめペンチ（話題 network）
+  const textItem = slot.locator('[data-promo-group="text"] [data-promo-shown="true"] [data-testid="promo-slot-item"]');
+  expect(["book-sc-kyokasho-2027", "book-sc-security-gijutsu"]).toContain(await textItem.getAttribute("data-promo-id"));
+  await expect(slot.locator('[data-promo-group="goods"] [data-promo-shown="true"] [data-testid="promo-slot-item"]')).toHaveAttribute(
+    "data-promo-id",
+    "goods-crimp-tool",
+  );
   // 話題に合わない候補（どの試験にも合う充電器・キーボード）は、候補にも入らない
   await expect(slot.locator('[data-promo-id="goods-anker-charger"], [data-promo-id="goods-logicool-keyboard"]')).toHaveCount(0);
-  // PR の札・Amazon の決まりの表示・リンクの印（sponsored・新しいタブ）
-  await expect(shown.getByTestId("promo-pr")).toHaveText("PR");
-  await expect(shown.getByTestId("promo-notice")).toContainText("Amazonのアソシエイトとして、スタディしけんは適格販売により収入を得ています。");
-  const link = shown.getByTestId("promo-slot-card");
+  // PR の札（カードごと）・Amazon の決まりの表示（枠に1つ）・リンクの印（sponsored・新しいタブ）
+  await expect(textItem.getByTestId("promo-pr")).toHaveText("PR");
+  await expect(slot.getByTestId("promo-notice")).toContainText("Amazonのアソシエイトとして、スタディしけんは適格販売により収入を得ています。");
+  const link = textItem.getByTestId("promo-slot-card");
   await expect(link).toHaveAttribute("rel", "sponsored noopener");
   await expect(link).toHaveAttribute("target", "_blank");
-  // Amazon の短い URL（amzn.to。かしめペンチ）と、商品ページに tag を付けた URL（www.amazon.co.jp/dp/…。本）の2つの形がある
+  // 本は、商品ページに tag を付けた URL（www.amazon.co.jp/dp/…）か、Amazon の短い URL（amzn.to）
   await expect(link).toHaveAttribute("href", /^https:\/\/(amzn\.to\/|www\.amazon\.co\.jp\/dp\/)/);
   // 外の画像を読み込まない（枠の中に img がない）
   await expect(slot.locator("img")).toHaveCount(0);

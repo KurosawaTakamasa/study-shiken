@@ -24,17 +24,32 @@
 import { isLive, NODES, type ExamId } from "@study-shiken/roadmap/nodes";
 import type { Tag } from "@study-shiken/roadmap/topics";
 
-/** 枠を置ける場所（6-2。今、部品を置いているのは記事の最後だけ） */
+/**
+ * 枠を置ける場所（6-2）。
+ * 2026-12-07 から、記事の最後（article-end）に加えて、結果の画面のいちばん下（result-below。点数・解説・次のステップより下）にも置く。
+ */
 export type PromoPlacement = "article-end" | "result-below" | "mypage-bottom";
 
-/** 紹介するものの種類：本・勉強の道具（2026-12-06 に足した）・このサイトの機能（予告など） */
-export type PromoKind = "book" | "goods" | "feature";
+/** 紹介するものの種類：本・勉強の道具（2026-12-06 に足した）・講座（2026-12-07 に足した）・このサイトの機能（予告など） */
+export type PromoKind = "book" | "course" | "goods" | "feature";
+
+/**
+ * 本の使い方の種類（2026-12-07。開発者の依頼「より効果的なアフィリエイト広告の出し方」）。
+ *   text  … テキスト・教科書（説明を読んで範囲を整理する。「テキスト&問題集」もここ）
+ *   drill … 問題集・演習の本（問題をたくさん解いて慣れる）
+ *   cram  … 直前対策（試験の前に要点を見直す）
+ * 記事の最後では種類ごとに1冊ずつ並べ、結果の画面では点数に合う種類を先に出す（promo/pick.ts の promoGroups）。
+ * 書名に「問題集」「演習」「直前」などがあるかで決めた（売り場の説明の言葉は使わない）。
+ */
+export type PromoRole = "text" | "drill" | "cram";
 
 /** 紹介1件 */
 export type Promo = {
   /** 目印（英小文字とハイフン。テストの目印や、選び方の並びに使う） */
   id: string;
   kind: PromoKind;
+  /** 本の使い方の種類（本と講座だけ。書かなければ text として扱う） */
+  role?: PromoRole;
   /** 出してよい場所 */
   placement: PromoPlacement[];
   /** どの試験のページに出すか */
@@ -47,8 +62,12 @@ export type Promo = {
   note: string;
   /** 行き先 */
   href: string;
-  /** アフィリエイトのリンクなら、そのプログラム（PR の札と決まりの表示を出す） */
-  affiliate?: "amazon";
+  /**
+   * アフィリエイトのリンクなら、そのプログラム（PR の札を出す）。
+   *   amazon  … Amazon アソシエイト（決まりの表示も出す）
+   *   partner … そのほかの紹介のプログラム（講座のサイトなど。2026-12-07 に足した。リンクが届いたら使う）
+   */
+  affiliate?: "amazon" | "partner";
   /** 自分のサイトに置いた画像（"/" で始まる道）だけ。なければ文字のカード */
   image?: string;
   /** 「AI 弱点分析（準備中）」のような予告 */
@@ -86,7 +105,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-aif-dokugaku",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     // AWS 認定 AI プラクティショナー（AIF）の対策の本なので、AIF の記事だけ。
     // AIF の記事はどれも話題に "ai" があるため、AIF の記事ではこの本が（道具より先に）出ます。
     exams: ["aif"],
@@ -103,7 +123,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-aif-saitan",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     exams: ["aif"],
     tags: ["ai"],
     // 書名は国立国会図書館サーチ・openBD で確かめました（2026-12-06。技術評論社・2025年4月）。開発者から届いたリンク https://link.amazon/B0dJg39w4
@@ -115,7 +136,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-aif-sbcr",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     exams: ["aif"],
     tags: ["ai"],
     // 書名は国立国会図書館サーチ・openBD で確かめました（2026-12-06。SBクリエイティブ・2025年9月）。開発者から届いたリンク https://link.amazon/B0hdWqu0H
@@ -127,7 +149,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-aif-ric",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     exams: ["aif"],
     tags: ["ai"],
     // 書名は国立国会図書館サーチ・openBD で確かめました（2026-12-06。リックテレコム・2026年4月）。開発者から届いたリンク https://link.amazon/B0dKOmQ0Y
@@ -139,7 +162,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-aif-ichiyazuke",
     kind: "book",
-    placement: ["article-end"],
+    role: "cram",
+    placement: ["article-end", "result-below"],
     exams: ["aif"],
     tags: ["ai"],
     // 出典：国立国会図書館サーチ（2026-12-06 に確認。秀和システム新社・2025年9月）
@@ -151,7 +175,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-clf-sbcr",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     exams: ["clf"],
     tags: ["cloud"],
     // 書名は国立国会図書館サーチ・openBD で確かめました（2026-12-06。SBクリエイティブ・2024年4月）。開発者から届いたリンク https://link.amazon/B01PPTnuG
@@ -163,7 +188,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-clf-shoeisha",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     exams: ["clf"],
     tags: ["cloud"],
     // 出典：国立国会図書館サーチ（2026-12-06 に確認。翔泳社・2026年2月）
@@ -175,7 +201,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-clf-socius",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     exams: ["clf"],
     tags: ["cloud"],
     // 出典：国立国会図書館サーチ（2026-12-06 に確認。ソキウス・ジャパン・2026年1月）
@@ -187,7 +214,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-clf-mynavi",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     exams: ["clf"],
     tags: ["cloud"],
     // 出典：国立国会図書館サーチ（2026-12-06 に確認。マイナビ出版・2025年7月）
@@ -199,7 +227,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-clf-saitan",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     exams: ["clf"],
     tags: ["cloud"],
     // 出典：国立国会図書館サーチ（2026-12-06 に確認。技術評論社・2024年7月）
@@ -211,7 +240,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-clf-impress",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     exams: ["clf"],
     tags: ["cloud"],
     // 出典：国立国会図書館サーチ（2026-12-06 に確認。インプレス・2024年7月）
@@ -223,7 +253,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-clf-dokugaku",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     exams: ["clf"],
     tags: ["cloud"],
     // 出典：国立国会図書館サーチ（2026-12-06 に確認。KADOKAWA・2024年1月）
@@ -235,7 +266,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-saa-sbcr",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     exams: ["saa"],
     tags: ["cloud"],
     // 書名は国立国会図書館サーチ・openBD で確かめました（2026-12-06。SBクリエイティブ・2023年10月）。開発者から届いたリンク https://link.amazon/B0fQqua8t
@@ -247,7 +279,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-saa-impress",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     exams: ["saa"],
     tags: ["cloud"],
     // 書名は openBD・国立国会図書館サーチで確かめました（2026-12-06。インプレス・2023年3月）。開発者から届いたリンク https://link.amazon/B089RVXLm
@@ -259,7 +292,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-saa-shoeisha",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     exams: ["saa"],
     tags: ["cloud"],
     // 出典：国立国会図書館サーチ（2026-12-06 に確認。翔泳社・2026年1月）
@@ -271,7 +305,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-saa-ric",
     kind: "book",
-    placement: ["article-end"],
+    role: "drill",
+    placement: ["article-end", "result-below"],
     exams: ["saa"],
     tags: ["cloud"],
     // 出典：国立国会図書館サーチ（2026-12-06 に確認。リックテレコム・2023年9月）
@@ -283,7 +318,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-saa-mynavi",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     exams: ["saa"],
     tags: ["cloud"],
     // 出典：国立国会図書館サーチ（2026-12-06 に確認。マイナビ出版・2023年1月）
@@ -295,7 +331,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-fe-derutoko-text",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     exams: ["fe"],
     tags: ["algorithm", "programming"],
     // 書名は openBD・国立国会図書館サーチで確かめました（2026-12-06。翔泳社）。開発者から届いたリンク https://link.amazon/B08gjkS28
@@ -307,7 +344,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-fe-derutoko-mondai",
     kind: "book",
-    placement: ["article-end"],
+    role: "drill",
+    placement: ["article-end", "result-below"],
     exams: ["fe"],
     tags: ["algorithm", "programming"],
     // 書名は openBD・国立国会図書館サーチで確かめました（2026-12-06。翔泳社）。開発者から届いたリンク https://link.amazon/B0atsLSgt
@@ -319,7 +357,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-fe-algo-training",
     kind: "book",
-    placement: ["article-end"],
+    role: "drill",
+    placement: ["article-end", "result-below"],
     exams: ["fe"],
     tags: ["algorithm", "programming"],
     // 書名は openBD・国立国会図書館サーチで確かめました（2026-12-06。技術評論社・2024年9月）。開発者から届いたリンク https://link.amazon/B0bK6QmLZ
@@ -331,7 +370,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-fe-jutentaisaku",
     kind: "book",
-    placement: ["article-end"],
+    role: "drill",
+    placement: ["article-end", "result-below"],
     exams: ["fe"],
     tags: ["algorithm", "programming"],
     // 出典：国立国会図書館サーチ（2026-12-06 に確認。アイテック・2026年12月）
@@ -343,7 +383,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-fe-shoshinsha-b",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     exams: ["fe"],
     tags: ["algorithm", "programming"],
     // 出典：国立国会図書館サーチ（2026-12-06 に確認。SBクリエイティブ・2026年8月）
@@ -355,7 +396,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-fe-tettei-b",
     kind: "book",
-    placement: ["article-end"],
+    role: "drill",
+    placement: ["article-end", "result-below"],
     exams: ["fe"],
     tags: ["algorithm", "programming"],
     // 出典：国立国会図書館サーチ（2026-12-06 に確認。インプレス・2026年6月）
@@ -367,7 +409,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-fe-kayanoki-algo",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     exams: ["fe"],
     tags: ["algorithm", "programming"],
     // 出典：国立国会図書館サーチ（2026-12-06 に確認。技術評論社・2026年5月）
@@ -379,7 +422,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-fe-saitan-b",
     kind: "book",
-    placement: ["article-end"],
+    role: "drill",
+    placement: ["article-end", "result-below"],
     exams: ["fe"],
     tags: ["algorithm", "programming"],
     // 出典：国立国会図書館サーチ（2026-12-06 に確認。技術評論社・2025年9月）
@@ -391,7 +435,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-fe-zero-algo",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     exams: ["fe"],
     tags: ["algorithm", "programming"],
     // 出典：国立国会図書館サーチ（2026-12-06 に確認。技術評論社・2025年2月）
@@ -403,7 +448,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-fe-derutoko-ab-2027",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     exams: ["fe"],
     // 科目A・B の両方の本なので、科目A の話題（security）の記事にも合う
     tags: ["security", "algorithm", "programming"],
@@ -416,7 +462,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-fe-imozuru-a",
     kind: "book",
-    placement: ["article-end"],
+    role: "drill",
+    placement: ["article-end", "result-below"],
     exams: ["fe"],
     // 科目A の本。科目A の範囲はセキュリティ・アルゴリズム・プログラミングも含むので、科目A／A＋B の本と同じ話題にする
     tags: ["security", "algorithm", "programming"],
@@ -429,7 +476,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-sc-kyokasho-2027",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     exams: ["sc"],
     tags: ["security"],
     // 書名は openBD・国立国会図書館サーチで確かめました（2026-12-06。翔泳社・2026年11月）。開発者から届いたリンク https://link.amazon/B0gVAp2Qt
@@ -441,7 +489,8 @@ export const PROMOS: readonly Promo[] = [
   {
     id: "book-sc-security-gijutsu",
     kind: "book",
-    placement: ["article-end"],
+    role: "text",
+    placement: ["article-end", "result-below"],
     exams: ["sc"],
     tags: ["security"],
     // 出典：国立国会図書館サーチ（2026-12-06 に確認。アイテック・2026年4月）

@@ -5,8 +5,9 @@
     3. 記事の話題（tags）に合う候補があれば、それ以外は候補に入らない。なければ、試験に合う候補から
     4. 乱数で選ぶのは、候補の中からだけ（乱数の関数を差し替えて確かめる）
     5. PR の札・rel="sponsored noopener"・新しいタブ・Amazon の決まりの表示が出る
-    6. 1枠まで：見せるのは1つだけ（ほかの候補は、場所だけ取って見えない）
+    6. 1枠まで：本も講座もないときは、見せるのは1つだけ（ほかの候補は、場所だけ取って見えない）
     7. 外の画像を読み込まない（設定の image は自分のサイトの道だけ）
+    8. 本は種類ごとのまとまり（棚の形）にする。記事の最後は3つまで、結果の画面は2つまでで、点数で順番が変わる（2026-12-07）
   部品は react-dom/server の renderToStaticMarkup（部品を、ブラウザなしで HTML の文字に変える関数）で HTML にします。
   このとき useEffect は動かないので、見えるのは候補の先頭（JavaScript が動かないときと同じ）です。
   JSX を使わず createElement で組むのは、このファイルを .ts のままにして、
@@ -18,7 +19,7 @@ import { describe, expect, it } from "vitest";
 
 import { AMAZON_ASSOCIATE_NOTICE, PromoSlot } from "./PromoSlot";
 import { PROMOS, type Promo } from "./promo/config";
-import { pickIndex, promoCandidates } from "./promo/pick";
+import { pickIndex, promoCandidates, promoGroups } from "./promo/pick";
 
 /** テスト用の設定を1件作る */
 function promo(over: Partial<Promo> & Pick<Promo, "id">): Promo {
@@ -155,14 +156,43 @@ describe("PromoSlot", () => {
     expect(html).toContain('href="https://amzn.to/charger"');
   });
 
-  it("1枠まで：候補が複数でも、見せるのは1つだけ（ほかは場所だけ取って見えない）", () => {
-    const html = renderToStaticMarkup(
-      createElement(PromoSlot, { placement: "article-end", exam: "sc", tags: ["security"], promos: SAMPLE }),
-    );
+  it("1枠まで：本も講座もないときは、候補が複数でも見せるのは1つだけ（ほかは場所だけ取って見えない）", () => {
+    const goodsOnly = [promo({ id: "g1" }), promo({ id: "g2" }), promo({ id: "g3" })];
+    const html = renderToStaticMarkup(createElement(PromoSlot, { placement: "article-end", exam: "fe", promos: goodsOnly }));
     expect(html.match(/data-testid="promo-slot"/g)).toHaveLength(1);
+    expect(html).not.toContain('data-promo-layout="shelf"');
     expect(html.match(/data-promo-shown="true"/g)).toHaveLength(1);
     expect(html.match(/data-promo-shown="false"/g)).toHaveLength(2);
     expect(html.match(/class="col-start-1 row-start-1 invisible"/g)).toHaveLength(2);
+  });
+
+  it("棚の形：まとまりごとに1件だけ見せ、どのカードにも PR の札、Amazon の決まりの表示は枠に1つ", () => {
+    const books = [
+      promo({ id: "t1", kind: "book", role: "text" }),
+      promo({ id: "t2", kind: "book", role: "text" }),
+      promo({ id: "d1", kind: "book", role: "drill" }),
+    ];
+    const html = renderToStaticMarkup(createElement(PromoSlot, { placement: "article-end", exam: "fe", promos: books }));
+    expect(html.match(/data-testid="promo-slot"/g)).toHaveLength(1);
+    expect(html).toContain('data-promo-layout="shelf"');
+    expect(html).toContain(">対策の本</h2>");
+    // まとまり2つ（テキスト・問題集）。それぞれで見せるのは1件
+    expect(html.match(/data-promo-group="/g)).toHaveLength(2);
+    expect(html.match(/data-promo-shown="true"/g)).toHaveLength(2);
+    expect(html.match(/data-promo-shown="false"/g)).toHaveLength(1);
+    // PR の札はカードごと（3件）、決まりの表示は1つ
+    expect(html.match(/data-testid="promo-pr"/g)).toHaveLength(3);
+    expect(html.match(/data-testid="promo-notice"/g)).toHaveLength(1);
+    expect(html).toContain("テキスト：説明を読んで範囲を整理したいときに");
+    expect(html).toContain('rel="sponsored noopener"');
+  });
+
+  it("結果の画面の一文は、目安に届いたかで変わる", () => {
+    const books = [promo({ id: "t1", kind: "book", role: "text", placement: ["result-below"] })];
+    const no = renderToStaticMarkup(createElement(PromoSlot, { placement: "result-below", exam: "fe", passed: false, promos: books }));
+    const yes = renderToStaticMarkup(createElement(PromoSlot, { placement: "result-below", exam: "fe", passed: true, promos: books }));
+    expect(no).toContain("基礎を固めたいときの本です");
+    expect(yes).toContain("問題演習を増やしたいときの本です");
   });
 
   it("外の画像は読み込まない（自分のサイトの道だけ使う）", () => {
@@ -182,5 +212,59 @@ describe("PromoSlot", () => {
       );
       expect(p.image).toBeUndefined();
     }
+  });
+});
+
+describe("promoGroups（本を種類ごとに並べる。2026-12-07）", () => {
+  const keys = (groups: ReturnType<typeof promoGroups>) => groups.map((g) => g.key);
+  const BOOKS: Promo[] = [
+    promo({ id: "t", kind: "book", role: "text", placement: ["article-end", "result-below"] }),
+    promo({ id: "d", kind: "book", role: "drill", placement: ["article-end", "result-below"] }),
+    promo({ id: "c", kind: "book", role: "cram", placement: ["article-end", "result-below"] }),
+    promo({ id: "charger", placement: ["article-end", "result-below"] }),
+  ];
+
+  it("記事の最後：テキスト → 問題集 → 直前対策の3つ。話題に合わない道具は出さない", () => {
+    expect(keys(promoGroups(BOOKS, { placement: "article-end", exam: "fe" }))).toEqual(["text", "drill", "cram"]);
+  });
+
+  it("結果の画面：2つまで。目安に届いていなければテキストから、届いていれば問題集から", () => {
+    expect(keys(promoGroups(BOOKS, { placement: "result-below", exam: "fe", passed: false }))).toEqual(["text", "drill"]);
+    expect(keys(promoGroups(BOOKS, { placement: "result-below", exam: "fe", passed: true }))).toEqual(["drill", "cram"]);
+  });
+
+  it("講座があれば、最後に講座のまとまり（数の上限は変わらない）", () => {
+    const withCourse = [...BOOKS, promo({ id: "u", kind: "course", affiliate: "partner", placement: ["article-end", "result-below"] })];
+    expect(keys(promoGroups(withCourse, { placement: "article-end", exam: "fe" }))).toEqual(["text", "drill", "course"]);
+    expect(keys(promoGroups(withCourse, { placement: "result-below", exam: "fe", passed: true }))).toEqual(["drill", "course"]);
+  });
+
+  it("話題に合う道具は、枠が余っていれば最後に足す", () => {
+    const list = [
+      promo({ id: "t", kind: "book", role: "text", tags: ["network"] }),
+      promo({ id: "crimp", tags: ["network"] }),
+    ];
+    expect(keys(promoGroups(list, { placement: "article-end", exam: "fe", tags: ["network"] }))).toEqual(["text", "goods"]);
+  });
+
+  it("本も講座もなければ、今までどおり1件だけのまとまり。情報Ⅰ・生物は空", () => {
+    expect(keys(promoGroups([promo({ id: "g" })], { placement: "article-end", exam: "fe" }))).toEqual(["single"]);
+    expect(promoGroups(BOOKS, { placement: "result-below", exam: "joho1", passed: false })).toEqual([]);
+  });
+
+  it("本番の設定：どの本にも種類があり、結果の画面にも出せる。SAA の記事はテキストと問題集、AIF は テキストと直前対策", () => {
+    for (const p of PROMOS.filter((x) => x.kind === "book")) {
+      expect(p.role, p.id).toBeDefined();
+      expect(p.placement, p.id).toContain("result-below");
+    }
+    expect(keys(promoGroups(PROMOS, { placement: "article-end", exam: "saa", tags: ["cloud"] }))).toEqual(["text", "drill"]);
+    expect(keys(promoGroups(PROMOS, { placement: "article-end", exam: "aif", tags: ["ai"] }))).toEqual(["text", "cram"]);
+    expect(keys(promoGroups(PROMOS, { placement: "result-below", exam: "fe", passed: true }))).toEqual(["drill", "text"]);
+    // 支援士のネットワークの記事：支援士の本（テキスト）と、話題に合うかしめペンチ
+    expect(keys(promoGroups(PROMOS, { placement: "article-end", exam: "sc", tags: ["network", "security"] }))).toEqual(["text", "goods"]);
+    // 本のない試験（AIB）は、今までどおり道具を1件
+    expect(keys(promoGroups(PROMOS, { placement: "article-end", exam: "aib" }))).toEqual(["single"]);
+    // 結果の画面には、道具は出さない（AIB の結果の画面は何も出ない）
+    expect(promoGroups(PROMOS, { placement: "result-below", exam: "aib", passed: false })).toEqual([]);
   });
 });
