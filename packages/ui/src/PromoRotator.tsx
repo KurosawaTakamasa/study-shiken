@@ -43,7 +43,12 @@ export function PromoRotator({ children }: { children: ReactNode }) {
   }, [count]);
 
   return (
-    <div className="grid" data-testid="promo-slot">
+    /*
+      grid-cols-1 ＝ 列を「minmax(0, 1fr)」の1本にする（幅は親の幅まで。中身に合わせて広がらない）。
+      grid だけだと、列の幅が「中身のいちばん長い1行」に合わせて広がり、スマホの幅で画面の右へはみ出していた
+      （2026-12-07 に見つけた。記事のページが 36〜79px ほど横に動いた）。
+    */
+    <div className="grid grid-cols-1" data-testid="promo-slot">
       {cards.map((card, i) => (
         <div
           key={i}
