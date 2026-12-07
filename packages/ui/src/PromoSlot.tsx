@@ -32,19 +32,21 @@
     - Amazon のリンクのすぐ下に、アソシエイト・プログラム運営規約（第5条）の決まりの文
       「Amazonのアソシエイトとして、スタディしけんは適格販売により収入を得ています。」を出す。
 
-  ■ 外のスクリプトも、外の画像も読み込まない
-    Amazon の商品の画像や、広告の会社のスクリプトを読むと、ページを開いただけで外のサーバーに「だれがどのページを見たか」が届きます。
-    スタディしけんは「人を追いかけない」と約束している（プライバシーポリシーの5章）ので、文字のカードにして、
-    表紙の代わりには、試験の色と絵柄（ExamArt.tsx。MobileParts.tsx の Thumb）を使います。
-    外へ何かが送られるのは、利用者がリンクを押して Amazon のサイトへ移ったときだけです。
+  ■ 外のスクリプトは読み込まない。外の画像は、決まった置き場所の商品の画像だけ（2026-12-07 から）
+    広告の会社のスクリプトを読むと、ページを開いただけで外のサーバーに「だれがどのページを見たか」が届きます。
+    スタディしけんは「人を追いかけない」と約束している（プライバシーポリシーの5章）ので、スクリプトは読みません。
+    商品の画像は、開発者の決定（2026-12-07「Amazon の画像を出す」）で、設定に remoteImage があるときだけ出します。
+    そのときも、見せているカードの分だけ・画面に近づいてから・どのページかを伝えずに読みます（PromoImage.tsx）。
+    画像がないときは、表紙の代わりに試験の色と絵柄（ExamArt.tsx。MobileParts.tsx の Thumb）を使います。
 */
 
 import type { ExamId } from "@study-shiken/roadmap/nodes";
 
 import type { ArtMotif } from "./ExamArt";
 import { Thumb } from "./MobileParts";
-import { PROMOS, type Promo, type PromoKind, type PromoRole } from "./promo/config";
+import { isAllowedRemoteImage, PROMOS, type Promo, type PromoKind, type PromoRole } from "./promo/config";
 import { promoGroups, type PromoContext, type PromoGroup } from "./promo/pick";
+import { PromoImage } from "./PromoImage";
 import { PromoRotator } from "./PromoRotator";
 
 /** Amazon アソシエイト・プログラム運営規約（第5条）が求める表示。［乙の名称］にサイトの名前を入れたもの */
@@ -133,8 +135,20 @@ function CardLink({
   // 外のサイトへのリンク（http で始まる）だけ、新しいタブで開く。このサイトの中の機能の案内は、同じタブで
   const external = /^https?:\/\//.test(promo.href);
   const motif = (MOTIF_EXAMS as readonly string[]).includes(exam) ? (exam as ArtMotif) : undefined;
-  // 画像は、自分のサイトに置いたもの（"/" で始まる道。"//" で始まる外の URL は除く）だけ使う。外の画像は読み込まない
+  // image は、自分のサイトに置いたもの（"/" で始まる道。"//" で始まる外の URL は除く）だけ使う。外の画像は remoteImage で、決まった置き場所のものだけ
   const ownImage = promo.image && /^\/(?!\/)/.test(promo.image) ? promo.image : undefined;
+  // 画像がないときの表紙の代わり：試験の色と絵柄。種類を大きな文字で
+  const thumb = (
+    <Thumb
+      mark={THUMB_MARK[promo.kind]}
+      color={`var(--color-exam-${exam})`}
+      art={motif}
+      kind="next"
+      seed={index + 1}
+      small
+      className="aspect-[3/4] w-20 shrink-0 self-start sm:w-24"
+    />
+  );
 
   return (
     <a
@@ -148,17 +162,11 @@ function CardLink({
         // 自分のサイトの画像だけ。飾りなので alt="" で読み上げない（名前はとなりの文字にある）
         // eslint-disable-next-line @next/next/no-img-element -- 小さな画像1枚。next/image の設定を、共通の部品に持ちこまないため
         <img src={ownImage} alt="" className="aspect-[3/4] w-20 shrink-0 rounded-xl object-cover sm:w-24" />
+      ) : isAllowedRemoteImage(promo.remoteImage) ? (
+        // 商品の画像（Amazon などの画像のサーバーから。見せているときだけ・読めなければ絵柄に戻る。PromoImage.tsx）
+        <PromoImage src={promo.remoteImage} fallback={thumb} className="aspect-[3/4] w-20 shrink-0 self-start rounded-xl sm:w-24" />
       ) : (
-        // 表紙の代わり：試験の色と絵柄（Amazon の画像は使わない）。種類を大きな文字で
-        <Thumb
-          mark={THUMB_MARK[promo.kind]}
-          color={`var(--color-exam-${exam})`}
-          art={motif}
-          kind="next"
-          seed={index + 1}
-          small
-          className="aspect-[3/4] w-20 shrink-0 self-start sm:w-24"
-        />
+        thumb
       )}
       <span className="flex min-w-0 flex-col">
         <span className="flex flex-wrap items-center gap-1.5">

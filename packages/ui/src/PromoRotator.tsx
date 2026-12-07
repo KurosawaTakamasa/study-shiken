@@ -22,9 +22,17 @@
     念のため inert（中のリンクを押せなくする HTML の印）も付けます。
 */
 
-import { Children, useEffect, useState, type ReactNode } from "react";
+import { Children, createContext, useEffect, useState, type ReactNode } from "react";
 
 import { pickIndex } from "./promo/pick";
+
+/**
+ * 「このカードは今、見せているか」を、カードの中の部品に伝えるしくみ（2026-12-07）。
+ * createContext ＝ 親から、間の部品を通さずに、奥の部品へ値を渡すしくみ。
+ * 商品の画像（PromoImage.tsx）は、見せているカードのときだけ読み込みます（見えない候補の画像まで、Amazon から読まないように）。
+ * この部品の外（1件だけを出すとき）では、既定の true（見せている）になります。
+ */
+export const PromoShownContext = createContext(true);
 
 /**
  * 候補のカードを重ねて置き、1つだけ見せる。
@@ -57,7 +65,7 @@ export function PromoRotator({ children }: { children: ReactNode }) {
           inert={i === chosen ? undefined : true}
           data-promo-shown={i === chosen ? "true" : "false"}
         >
-          {card}
+          <PromoShownContext.Provider value={i === chosen}>{card}</PromoShownContext.Provider>
         </div>
       ))}
     </div>

@@ -18,7 +18,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import { AMAZON_ASSOCIATE_NOTICE, PromoSlot } from "./PromoSlot";
-import { PROMOS, type Promo } from "./promo/config";
+import { isAllowedRemoteImage, PROMO_USES_REMOTE_IMAGES, PROMOS, type Promo } from "./promo/config";
 import { pickIndex, promoCandidates, promoGroups } from "./promo/pick";
 
 /** テスト用の設定を1件作る */
@@ -266,5 +266,39 @@ describe("promoGroups（本を種類ごとに並べる。2026-12-07）", () => {
     expect(keys(promoGroups(PROMOS, { placement: "article-end", exam: "aib" }))).toEqual(["single"]);
     // 結果の画面には、道具は出さない（AIB の結果の画面は何も出ない）
     expect(promoGroups(PROMOS, { placement: "result-below", exam: "aib", passed: false })).toEqual([]);
+  });
+});
+
+describe("商品の画像（外の画像のサーバー。2026-12-07）", () => {
+  it("読み込んでよいのは、Amazon・楽天の商品の画像の置き場所だけ", () => {
+    expect(isAllowedRemoteImage("https://m.media-amazon.com/images/I/51abcDEF12L._SL500_.jpg")).toBe(true);
+    expect(isAllowedRemoteImage("https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1234/9784000000000.jpg?_ex=200x200")).toBe(true);
+    expect(isAllowedRemoteImage("http://m.media-amazon.com/images/I/51abc.jpg")).toBe(false);
+    expect(isAllowedRemoteImage("https://ws-fe.amazon-adsystem.com/widgets/q?ASIN=1")).toBe(false);
+    expect(isAllowedRemoteImage("https://evil.example.com/images/I/a.jpg")).toBe(false);
+    expect(isAllowedRemoteImage(undefined)).toBe(false);
+  });
+
+  it("見せているカードは画像を出し、見せていない候補は絵柄のまま（見えない候補の画像は読まない）。どのページかは送らない", () => {
+    const list = [
+      promo({ id: "a", kind: "book", role: "text", remoteImage: "https://m.media-amazon.com/images/I/aaa.jpg" }),
+      promo({ id: "b", kind: "book", role: "text", remoteImage: "https://m.media-amazon.com/images/I/bbb.jpg" }),
+    ];
+    const html = renderToStaticMarkup(createElement(PromoSlot, { placement: "article-end", exam: "fe", promos: list }));
+    expect(html.match(/data-testid="promo-image"/g)).toHaveLength(1);
+    expect(html).toContain('src="https://m.media-amazon.com/images/I/aaa.jpg"');
+    expect(html).not.toContain("bbb.jpg");
+    expect(html).toMatch(/referrerpolicy="no-referrer"/i);
+    expect(html).toContain('loading="lazy"');
+  });
+
+  it("決まった置き場所でない画像は、設定に書いても出さない", () => {
+    const list = [promo({ id: "a", kind: "book", role: "text", remoteImage: "https://example.com/x.jpg" })];
+    expect(renderToStaticMarkup(createElement(PromoSlot, { placement: "article-end", exam: "fe", promos: list }))).not.toContain("<img");
+  });
+
+  it("本番の設定の画像は、どれも読み込んでよい置き場所のもの。画像の有無とプライバシーポリシーの切りかえの印が合っている", () => {
+    for (const p of PROMOS) if (p.remoteImage !== undefined) expect(isAllowedRemoteImage(p.remoteImage), p.id).toBe(true);
+    expect(PROMO_USES_REMOTE_IMAGES).toBe(PROMOS.some((p) => p.remoteImage !== undefined));
   });
 });

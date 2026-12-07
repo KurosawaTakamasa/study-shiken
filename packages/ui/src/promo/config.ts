@@ -70,9 +70,36 @@ export type Promo = {
   affiliate?: "amazon" | "partner";
   /** 自分のサイトに置いた画像（"/" で始まる道）だけ。なければ文字のカード */
   image?: string;
+  /**
+   * 商品の画像の URL（外の画像のサーバー。2026-12-07 の開発者の決定「Amazon の画像を出す」）。
+   * Amazon の Creators API などで取った、決まった置き場所の画像だけ（isAllowedRemoteImage で確かめる）。
+   * 書けば、見せているカードのときだけ、画面に近づいてから読み込む（PromoImage.tsx）。
+   */
+  remoteImage?: string;
   /** 「AI 弱点分析（準備中）」のような予告 */
   status?: "coming-soon";
 };
+
+/**
+ * 読み込んでよい、外の画像の置き場所（2026-12-07）。
+ *   Amazon … m.media-amazon.com/images/I/〜（Creators API が返す商品の画像）
+ *   楽天   … thumbnail.image.rakuten.co.jp/〜（楽天ウェブサービスの API が返す商品の画像。楽天アフィリエイトを使うとき）
+ * ほかの場所の画像は、設定に書いても出しません（知らないサーバーへ、ページを見た人の情報が行かないように）。
+ */
+const REMOTE_IMAGE_PATTERNS: readonly RegExp[] = [
+  /^https:\/\/m\.media-amazon\.com\/images\/I\/[A-Za-z0-9._%+-]+\.(jpg|png)$/,
+  /^https:\/\/thumbnail\.image\.rakuten\.co\.jp\/[A-Za-z0-9._%/?=&@-]+$/,
+];
+
+/**
+ * 外の画像の URL が、読み込んでよい置き場所のものかを調べる。
+ *
+ * @param url 画像の URL
+ * @returns 読み込んでよければ true
+ */
+export function isAllowedRemoteImage(url: string | undefined): url is string {
+  return url !== undefined && REMOTE_IMAGE_PATTERNS.some((re) => re.test(url));
+}
 
 /**
  * 紹介（PR）を出さない試験。
@@ -532,3 +559,10 @@ export const PROMOS: readonly Promo[] = [
     affiliate: "amazon",
   },
 ];
+
+/**
+ * 外の画像（商品の画像）を1つでも使っているか（2026-12-07）。
+ * プライバシーポリシーの5章は、これが true のときだけ「商品の画像を Amazon などのサーバーから読み込む」と書く文に変わる
+ * （画像を使っていないのに書いたり、使っているのに「送られることはありません」と書いたりして、事実と食い違わないように）。
+ */
+export const PROMO_USES_REMOTE_IMAGES: boolean = PROMOS.some((p) => isAllowedRemoteImage(p.remoteImage));

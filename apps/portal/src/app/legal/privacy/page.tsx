@@ -30,6 +30,8 @@
   運営者の氏名・問い合わせ先・制定日は src/lib/brand.ts（2026-11-10 開発者が決定）。文面は必要に応じて専門家に確認してもらいます。
 */
 
+import { PROMO_USES_REMOTE_IMAGES } from "@study-shiken/ui/promo/config";
+
 import { LegalPage, LegalSection, NumberedList } from "@/components/legal/LegalPage";
 import { CONTACT_EMAIL, LEGAL_ESTABLISHED, LEGAL_SCOPE, OPERATOR_NAME, PRIVACY_REVISED, SITE_NAME } from "@/lib/brand";
 import { publicPage } from "@/lib/seo";
@@ -121,6 +123,9 @@ export default function PrivacyPage() {
           紹介のリンク（アフィリエイト）について（G-5。2026-12-06。docs/spec/17-growth.md 6-2）。
           以前は「現在、広告の配信は行っていません。」と書いていたが、記事の最後に Amazon アソシエイトのリンクを置いたので、事実どおりに書き直した。
           2026-12-07：結果の画面のいちばん下にも置き、点数で本の種類を変えるようにしたので、そのことと「点数は外に送らない」ことを足した。
+          2026-12-07：開発者の決定「Amazon の画像を出す」で、商品の画像を外の画像のサーバーから読めるようにした。画像を1つでも使っているとき
+          （packages/ui の PROMO_USES_REMOTE_IMAGES）だけ、そのことを書く文に変わる（使っていないのに書いたり、その逆になったりしないように）。
+          画像を使い始める日は、改定日（src/lib/brand.ts の PRIVACY_REVISED）もその日に直す。
           「Amazonのアソシエイトとして…」の文は、Amazon アソシエイト・プログラム運営規約（第5条）が、サイトに出すよう求めている決まりの文。
           ページは Amazon の画像やスクリプトを読み込まない（packages/ui/src/PromoSlot.tsx）ので、外へ情報が行くのはリンクを押したときだけ。
         */}
@@ -133,7 +138,9 @@ export default function PrivacyPage() {
         <p>
           このリンクを押して Amazon のサイトへ移ると、Amazon が、自社の Cookie などを使って、どのサイトから来たかなどの情報を取得することがあります。
           その情報は、Amazon のプライバシー規約に従って扱われます。
-          本サービスのページは、商品の画像や Amazon のスクリプトを読み込まないため、ページを開いただけで、Amazon に情報が送られることはありません。
+          {PROMO_USES_REMOTE_IMAGES
+            ? "本サービスのページは、Amazon などのスクリプトを読み込みません。ただし、紹介する商品の画像を、Amazon など商品を扱う会社の画像のサーバーから読み込むことがあります。このとき、その会社に、お使いの端末の IP アドレスやブラウザの種類などが伝わります。画像は紹介の枠が画面に近づいてから読み込み、どのページを見ているか（リファラー）は送りません。"
+            : "本サービスのページは、商品の画像や Amazon のスクリプトを読み込まないため、ページを開いただけで、Amazon に情報が送られることはありません。"}
         </p>
       </LegalSection>
 
