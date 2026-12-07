@@ -28,6 +28,16 @@
       メンバーアカウントのルートユーザーにも効く・サービスにリンクされたロールには効かない）
     - S3 … s3:ListBucket はバケットの ARN、オブジェクトの操作はオブジェクトの ARN を Resource にする、
       aws:SecureTransport で HTTP の要求を拒否するバケットポリシーの例、aws:SourceIp は VPC エンドポイント経由の要求では含まれない
+
+  ■ 2026-12-07 に足した記事の出典（saa-s3-storage-classes・saa-rds-multi-az-read-replica。英語版を開いて確かめた）
+    - S3 … 耐久性 99.999999999%・各クラスの AZ の数・最小保存期間（30日・90日・180日）・最小課金サイズ 128 KB・
+      Glacier のメタデータ 40 KB・取り出しの時間（迅速 1〜5分・標準 3〜5時間／12時間以内・一括 5〜12時間／48時間以内）・
+      Intelligent-Tiering の層と日数（30日・90日・任意の 90日・180日）と 128 KB 未満は監視しないこと・
+      ライフサイクルの移せる向き（ウォーターフォール）・128 KB 未満は既定で移さない（2024年9月から）・最小保存期間前の料金
+    - RDS・Aurora … マルチ AZ の DB インスタンス配置（同期・スタンバイは読めない・読み取りを増やすしくみではない）、
+      DB クラスター配置（書き込み1・読み取り2・3つの AZ・半同期）、リードレプリカ（非同期・別リージョンも・昇格・自動スケーリングなし）、
+      Aurora レプリカ（最大15・遅れはふつう 100 ミリ秒よりずっと小さい・切り替え先）、Aurora Global Database（セカンダリ最大10・ふつう1秒未満・
+      スイッチオーバーとフェイルオーバー・書き込みの転送）。フェイルオーバーの時間・エンジンごとのレプリカの上限は書かれていなかったので記事に書かない
 */
 
 /** 出典1件（資料の名前と URL。src/components/article/ArticlePage.tsx の Source と同じ形） */
@@ -35,6 +45,9 @@ type Src = { label: string; url: string };
 
 /** 記事の出典を確かめた日（記事の末尾に出す） */
 export const SOURCES_CHECKED = "2026年12月3日";
+
+/** 2026-12-07 に足した記事（S3 のストレージクラス・RDS の可用性）の出典を確かめた日 */
+export const SOURCES_CHECKED_1207 = "2026年12月7日";
 
 /** 試験ガイドの置き場所（日本語）。分野ごとのページは、この後ろにファイルの名前を付ける */
 const GUIDE_JA = "https://docs.aws.amazon.com/ja_jp/aws-certification/latest/solutions-architect-associate-03";
@@ -107,5 +120,47 @@ export const SRC = {
   iamConditionKeys: {
     label: "AWS global condition context keys（IAM ユーザーガイド：グローバル条件キー・英語）",
     url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html",
+  },
+  // ↓ S3 のストレージクラスの記事（saa-s3-storage-classes）の出典。2026-12-07 に英語版を開いて確かめた
+  s3StorageClasses: {
+    label: "Understanding and managing Amazon S3 storage classes（Amazon S3 ユーザーガイド：ストレージクラスの比べ方・英語）",
+    url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+  },
+  s3IntelligentTiering: {
+    label: "How S3 Intelligent-Tiering works（Amazon S3 ユーザーガイド：Intelligent-Tiering のしくみ・英語）",
+    url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html",
+  },
+  s3LifecycleTransitions: {
+    label: "Transitioning objects using Amazon S3 Lifecycle（Amazon S3 ユーザーガイド：ライフサイクルでの移し方・英語）",
+    url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html",
+  },
+  s3RetrievalOptions: {
+    label: "Understanding archive retrieval options（Amazon S3 ユーザーガイド：アーカイブの取り出しの種類・英語）",
+    url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html",
+  },
+  // ↓ RDS の可用性の記事（saa-rds-multi-az-read-replica）の出典。2026-12-07 に英語版を開いて確かめた
+  rdsMultiAz: {
+    label: "Configuring and managing a Multi-AZ deployment for Amazon RDS（Amazon RDS ユーザーガイド・英語）",
+    url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+  },
+  rdsMultiAzInstance: {
+    label: "Multi-AZ DB instance deployments for Amazon RDS（Amazon RDS ユーザーガイド・英語）",
+    url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+  },
+  rdsMultiAzCluster: {
+    label: "Multi-AZ DB cluster deployments for Amazon RDS（Amazon RDS ユーザーガイド・英語）",
+    url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html",
+  },
+  rdsReadReplicas: {
+    label: "Working with DB instance read replicas（Amazon RDS ユーザーガイド：リードレプリカ・英語）",
+    url: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+  },
+  auroraReplication: {
+    label: "Replication with Amazon Aurora（Amazon Aurora ユーザーガイド：レプリケーション・英語）",
+    url: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html",
+  },
+  auroraGlobal: {
+    label: "Using Amazon Aurora Global Database（Amazon Aurora ユーザーガイド・英語）",
+    url: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
   },
 } satisfies Record<string, Src>;

@@ -197,6 +197,7 @@ export const ARTICLE_LINKS: readonly { examId: string; items: readonly ArticleLi
       { slug: "clf-study-method", title: "AWS 認定 クラウドプラクティショナーの勉強の進め方：対象の人・範囲外のこと・演習の使い方", featured: true },
       { slug: "clf-shared-responsibility", title: "CLF の責任共有モデル：AWS とお客様の分担と、EC2・RDS・Lambda・S3 での違い" },
       { slug: "clf-pricing-support", title: "CLF の料金とサポートプラン：オンデマンド・Savings Plans・スポットと、コスト管理の道具" },
+      { slug: "clf-cloudwatch-cloudtrail-config", title: "CLF の CloudWatch・CloudTrail・Config の違い：状態の監視・操作の記録・設定の記録" },
     ],
   },
   {
@@ -214,6 +215,8 @@ export const ARTICLE_LINKS: readonly { examId: string; items: readonly ArticleLi
       { slug: "saa-passing-score", title: "SAA-C03 の合格点 720 の意味：スケールスコアと採点のしくみ", featured: true },
       { slug: "saa-study-method", title: "AWS SAA の勉強の進め方：要件と「最優先の制約」の読み方と、練習から模擬試験への順番", featured: true },
       { slug: "saa-iam-policy", title: "SAA の IAM ポリシーの読み方：JSON の要素・評価の順序（明示的な Deny → Allow → 暗黙的な拒否）・SCP と境界" },
+      { slug: "saa-s3-storage-classes", title: "SAA の S3 ストレージクラスの選び方：取り出しの速さ・最小保存期間・Intelligent-Tiering・ライフサイクル" },
+      { slug: "saa-rds-multi-az-read-replica", title: "SAA の RDS マルチ AZ とリードレプリカの違い：可用性と読み取りの性能、Aurora レプリカと Aurora Global Database" },
     ],
   },
   {

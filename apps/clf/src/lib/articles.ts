@@ -126,6 +126,17 @@ export const ARTICLES: ArticleMeta[] = [
     tags: ["cloud"],
     relatedDomains: [4],
   },
+  {
+    slug: "clf-cloudwatch-cloudtrail-config",
+    title: "CLF の CloudWatch・CloudTrail・Config の違い：状態の監視・操作の記録・設定の記録",
+    seoTitle: "CloudWatch・CloudTrail・Config の違い（CLF）",
+    description:
+      "名前の似た Amazon CloudWatch（状態の監視）・AWS CloudTrail（だれが何をしたか）・AWS Config（設定の変化と準拠）を、記録するものの違いで見分ける方法を、表と練習でまとめました。",
+    published: "2026-12-07",
+    updated: "2026-12-07",
+    tags: ["security", "cloud"],
+    relatedDomains: [2],
+  },
 ];
 
 /**

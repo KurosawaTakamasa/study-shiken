@@ -112,6 +112,28 @@ export const ARTICLES: ArticleMeta[] = [
     tags: ["security"],
     relatedDomains: [1],
   },
+  {
+    slug: "saa-s3-storage-classes",
+    title: "SAA の S3 ストレージクラスの選び方：取り出しの速さ・最小保存期間・Intelligent-Tiering・ライフサイクル",
+    seoTitle: "SAA の S3 ストレージクラスの違いと選び方",
+    description:
+      "S3 Standard・Standard-IA・One Zone-IA・Intelligent-Tiering・Glacier を、取り出しの速さ・AZ の数・最小保存期間で比べ、ライフサイクルの決まりと問題の読み方をまとめました。",
+    published: "2026-12-07",
+    updated: "2026-12-07",
+    tags: ["cloud"],
+    relatedDomains: [4],
+  },
+  {
+    slug: "saa-rds-multi-az-read-replica",
+    title: "SAA の RDS マルチ AZ とリードレプリカの違い：可用性と読み取りの性能、Aurora レプリカと Aurora Global Database",
+    seoTitle: "SAA の RDS マルチ AZ とリードレプリカの違い",
+    description:
+      "RDS のマルチ AZ（同期・スタンバイは読めない）とリードレプリカ（非同期・読み取り用）の違いと、Aurora レプリカ・Aurora Global Database の使い分けを、要件の合図の言葉とあわせて表でまとめました。",
+    published: "2026-12-07",
+    updated: "2026-12-07",
+    tags: ["database", "cloud"],
+    relatedDomains: [2, 3],
+  },
 ];
 
 /**

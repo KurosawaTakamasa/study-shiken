@@ -15,6 +15,11 @@
     無料利用枠のしくみ・道具の役割・サポートプランの応答時間と料金の下限・旧プランの終了日）を確かめました。
     サポートプランの中身はよく変わるので、記事には「今のプラン」（ベーシック・Business Support+・Enterprise Support・
     Unified Operations）だけを書いています（docs/spec/13-aws-clf-saa.md の 2-8 の決定）。
+
+  ■ 2026-12-07 に足した出典（記事「CloudWatch・CloudTrail・Config の違い」。英語版を開いて確かめた）
+    CloudWatch の機能（メトリクス・アラームの3つの状態と動作・Logs の保存期間・ダッシュボード）、CloudTrail（イベント履歴は
+    リージョンごとの過去90日の管理イベントで無料・証跡は S3 へ・管理イベントの1つめのコピーは無料・データイベントと Insights は既定で記録しない）、
+    Config（設定の履歴・ルール・適合パック・修復・アグリゲーター）、CLF-C02 の試験ガイドのタスク 2.2 の書き方
 */
 
 /** 出典1件（資料の名前と URL。src/components/article/ArticlePage.tsx の Source と同じ形） */
@@ -22,6 +27,9 @@ type Src = { label: string; url: string };
 
 /** 記事の出典を確かめた日（記事の末尾に出す） */
 export const SOURCES_CHECKED = "2026年12月3日";
+
+/** 2026-12-07 に足した記事（CloudWatch・CloudTrail・Config の違い）の出典を確かめた日 */
+export const SOURCES_CHECKED_1207 = "2026年12月7日";
 
 /** 出典の一覧（記事から SRC.guideJa のように選んで使う） */
 export const SRC = {
@@ -142,5 +150,38 @@ export const SRC = {
   supportPricing: {
     label: "AWS Support Pricing（サポートプランの料金。AWS のサポートのページ・英語）",
     url: "https://aws.amazon.com/premiumsupport/pricing/",
+  },
+  // ↓ 監視と記録の記事（clf-cloudwatch-cloudtrail-config）の出典。2026-12-07 に英語版を開いて確かめた
+  cloudwatch: {
+    label: "What is Amazon CloudWatch?（Amazon CloudWatch ユーザーガイド・英語）",
+    url: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+  },
+  cloudwatchAlarms: {
+    label: "Using Amazon CloudWatch alarms（Amazon CloudWatch ユーザーガイド：アラーム・英語）",
+    url: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html",
+  },
+  cloudwatchLogs: {
+    label: "What is Amazon CloudWatch Logs?（Amazon CloudWatch Logs ユーザーガイド・英語）",
+    url: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html",
+  },
+  cloudtrail: {
+    label: "What is AWS CloudTrail?（AWS CloudTrail ユーザーガイド・英語）",
+    url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+  },
+  cloudtrailEventHistory: {
+    label: "Working with CloudTrail event history（AWS CloudTrail ユーザーガイド：イベント履歴・英語）",
+    url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html",
+  },
+  cloudtrailManagementEvents: {
+    label: "Logging management events（AWS CloudTrail ユーザーガイド：管理イベント・英語）",
+    url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-events-with-cloudtrail.html",
+  },
+  config: {
+    label: "What Is AWS Config?（AWS Config デベロッパーガイド・英語）",
+    url: "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+  },
+  configRules: {
+    label: "Evaluating Resources with AWS Config Rules（AWS Config デベロッパーガイド：ルール・英語）",
+    url: "https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config.html",
   },
 } satisfies Record<string, Src>;
