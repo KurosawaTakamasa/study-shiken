@@ -191,7 +191,8 @@ export function WordStudy({ mode, terms, chapters }: { mode: StudyMode; terms: S
   return (
     // data-focus-screen ＝ 用語を覚えている途中と、その結果の画面の印（章を選ぶ画面では付けない）。
     // 付けている間は、暗い表示と下のタブバーを使わない（packages/ui/src/mobile.css）
-    <div className="mx-auto w-full max-w-xl" data-testid="word-study" data-focus-screen={phase === "setup" ? undefined : ""}>
+    // data-dark-ok ＝ 模試ではない練習の画面なので、暗い表示は選べる印（タブバーは出さないまま。2026-12-07 開発者の依頼）
+    <div className="mx-auto w-full max-w-xl" data-testid="word-study" data-focus-screen={phase === "setup" ? undefined : ""} data-dark-ok>
       {phase === "setup" && (
         <section aria-labelledby="study-setup" className="space-y-5 rounded-md border border-line bg-paper p-4 sm:p-6">
           <h2 id="study-setup" className="section-title">

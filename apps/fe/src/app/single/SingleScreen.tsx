@@ -447,7 +447,8 @@ export function SingleScreen() {
       packages/ui/src/mobile.css）。条件を選んでいる間は、ふつうの画面と同じ見た目にする。
       値が undefined のときは、React は属性そのものを出さない。
     */
-    <div data-focus-screen={phase === "solving" || phase === "summary" ? "" : undefined}>
+    // data-dark-ok ＝ 模試ではない練習の画面なので、暗い表示は選べる印（タブバーは出さないまま。2026-12-07 開発者の依頼）
+    <div data-focus-screen={phase === "solving" || phase === "summary" ? "" : undefined} data-dark-ok>
       {/* タブ。role="tablist"・"tab"・"tabpanel" は、読み上げソフトに「タブの切り替え」だと伝えるための属性 */}
       <div role="tablist" aria-label="解き方" className="mb-4 flex gap-1 border-b-2 border-line">
         {TABS.map(([t, label]) => (

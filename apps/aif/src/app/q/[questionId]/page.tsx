@@ -47,7 +47,8 @@ export function generateStaticParams() {
 export default function SnsQuestionPage({ params }: PageProps<"/q/[questionId]">) {
   return (
     // data-focus-screen ＝ 問題を解く画面の印（暗い表示と下のタブバーを使わない。packages/ui/src/mobile.css）
-    <main className="mx-auto w-full max-w-3xl px-4 py-8" data-focus-screen>
+    // data-dark-ok ＝ 模試ではない練習の画面なので、暗い表示は選べる印（タブバーは出さないまま。2026-12-07 開発者の依頼）
+    <main className="mx-auto w-full max-w-3xl px-4 py-8" data-focus-screen data-dark-ok>
       <Suspense fallback={<p className="text-sub">読み込んでいます…</p>}>
         {params.then(({ questionId }) => (
           <SnsQuestionBody content={SNS} questionId={questionId} grade={gradeSnsQuestion} getKey={getSnsKey} />

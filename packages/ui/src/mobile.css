@@ -12,6 +12,11 @@
     その画面のいちばん外の要素に data-focus-screen の印を付けています。
     html:has([data-focus-screen]) ＝「その印を中に含む <html>」。そのときは暗い表示にも、タブバーにもしない
     （本番の CBT に近い白い画面で、集中して解けるように。開発者の決定）。
+  ■ ただし、1問ずつ解く画面・1問のページなど（模試ではない練習の画面）は、暗い表示を選べる
+    （2026-12-07 開発者の依頼「ここもダークを選べるように」）。その画面には data-dark-ok の印も付けている。
+    暗い表示の決まりは :has([data-focus-screen]:not([data-dark-ok]))（＝ data-dark-ok の付いていない印）だけを見る。
+    タブバーを出さないのは、今までどおり data-focus-screen の印だけで決める（解いている間は画面を広く使うため）。
+    時間を計る模試と、その結果の画面は、今までどおり白いまま。
 
   ■ @layer に入れない理由
     暗い表示では、画面ごとの Tailwind のクラス（text-navy・bg-white など。utilities の層）の色も入れかえる必要がある。
@@ -28,7 +33,7 @@
     navy の文字（text-navy）は #a9c3f2（paper で 9.6:1）
     navy の面（bg-navy の上に白い文字）は #2f5aa8（白で 6.6:1）
 */
-html.is-dark:not(:has([data-focus-screen])) {
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) {
   --color-bg: #0f1218;
   --color-paper: #191d25;
   --color-line: #343b47;
@@ -57,31 +62,31 @@ html.is-dark:not(:has([data-focus-screen])) {
   mob:text-ink などで、スマホの見た目のときに文字の色を付け直した要素（class に text-ink を含むもの）には効かせない
   （この決まりは層の外なので、付け直した色より強くなってしまうため）。
 */
-html.is-dark:not(:has([data-focus-screen])) :is(.text-navy, .section-title):not(.site-header *):not([class*="text-ink"]) {
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) :is(.text-navy, .section-title):not(.site-header *):not([class*="text-ink"]) {
   color: #a9c3f2;
 }
-html.is-dark:not(:has([data-focus-screen])) .border-navy:not(.site-header *) {
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) .border-navy:not(.site-header *) {
   border-color: #6f8fd0;
 }
-html.is-dark:not(:has([data-focus-screen])) .site-header .text-navy {
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) .site-header .text-navy {
   color: #1f3a68;
 }
 /* 白い面（bg-white）は、紙の色に（ヘッダーの中の白いボタンは白のまま） */
-html.is-dark:not(:has([data-focus-screen])) .bg-white:not(.site-header *) {
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) .bg-white:not(.site-header *) {
   background-color: var(--color-paper);
 }
 /* お知らせの枠などの、うすい色の面は、暗い背景になじむ半透明の色に */
-html.is-dark:not(:has([data-focus-screen])) .bg-green-50 {
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) .bg-green-50 {
   background-color: rgb(92 201 141 / 0.1);
 }
-html.is-dark:not(:has([data-focus-screen])) .bg-red-50 {
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) .bg-red-50 {
   background-color: rgb(255 138 128 / 0.1);
 }
-html.is-dark:not(:has([data-focus-screen])) .bg-blue-50,
-html.is-dark:not(:has([data-focus-screen])) .bg-\[\#f3f6fb\] {
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) .bg-blue-50,
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) .bg-\[\#f3f6fb\] {
   background-color: rgb(124 176 255 / 0.1);
 }
-html.is-dark:not(:has([data-focus-screen])) .bg-orange-50 {
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) .bg-orange-50 {
   background-color: rgb(240 168 104 / 0.1);
 }
 /*
@@ -89,32 +94,32 @@ html.is-dark:not(:has([data-focus-screen])) .bg-orange-50 {
   白に近い固定の色なので、入れかえないと、暗い表示で文字（明るい色に変わる）が白い面の上に乗って読めなくなる
   （2026-12-07。支援士の用語のページの「くわしい解説」で見つかった）。紙より少し明るい面の色（--color-tint）にする。
 */
-html.is-dark:not(:has([data-focus-screen])) .bg-\[\#f6f8fb\],
-html.is-dark:not(:has([data-focus-screen])) .bg-slate-50 {
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) .bg-\[\#f6f8fb\],
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) .bg-slate-50 {
   background-color: var(--color-tint);
 }
 /* 正解・不正解・選んだ色の面の上には白い文字が乗るので、面は暗めの元の色のまま */
-html.is-dark:not(:has([data-focus-screen])) .bg-ok {
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) .bg-ok {
   background-color: #177a42;
 }
-html.is-dark:not(:has([data-focus-screen])) .bg-ng {
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) .bg-ng {
   background-color: #c8312b;
 }
-html.is-dark:not(:has([data-focus-screen])) .bg-sel {
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) .bg-sel {
   background-color: #2c6bd6;
 }
 /* ヘッダーの帯は、紺ではなく、ほとんど黒に近い深い紺に（本文との境目は、試験のアクセントの線で分かる） */
-html.is-dark:not(:has([data-focus-screen])) .site-header {
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) .site-header {
   background: linear-gradient(180deg, #1a2231 0%, #121822 100%);
 }
 /* ヒーロー：暗い紙の色に、試験のアクセントをうすくにじませる */
-html.is-dark:not(:has([data-focus-screen])) .hero-panel {
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) .hero-panel {
   border-color: rgb(255 255 255 / 0.06);
   background:
     radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--color-brand-accent) 18%, transparent) 0%, transparent 55%),
     linear-gradient(180deg, #1b2029 0%, #151920 100%);
 }
-html.is-dark:not(:has([data-focus-screen])) .chip {
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) .chip {
   border-color: var(--color-line);
   background: #1f2633;
   color: var(--color-ink);
@@ -168,17 +173,17 @@ html.is-dark:not(:has([data-focus-screen])) .chip {
   color: var(--color-navy);
   background: color-mix(in srgb, var(--color-brand-accent) 14%, transparent);
 }
-html.is-dark:not(:has([data-focus-screen])) .bottom-tabbar ul {
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) .bottom-tabbar ul {
   border-color: rgb(255 255 255 / 0.1);
   background: rgb(25 29 37 / 0.72);
   box-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.7);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  html.is-dark:not(:has([data-focus-screen])) .bottom-tabbar ul {
+  html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) .bottom-tabbar ul {
     background: var(--color-paper);
   }
 }
-html.is-dark:not(:has([data-focus-screen])) .tabbar-item.is-active {
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) .tabbar-item.is-active {
   color: #fff;
 }
 /* 問題を解く画面・結果の画面では、タブバーを出さない */
@@ -205,7 +210,7 @@ html.is-mob:not(:has([data-focus-screen])) .section-title {
 html.is-mob:not(:has([data-focus-screen])) .ui-card {
   border-radius: 1.125rem;
 }
-html.is-dark:not(:has([data-focus-screen])) .ui-card {
+html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) .ui-card {
   border-color: rgb(255 255 255 / 0.06);
 }
 

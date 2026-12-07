@@ -89,11 +89,12 @@
 
 /*
   暗い表示のとき（<html> の is-dark。付けるかどうかは display-prefs.ts のスクリプトが決める）。
-  問題を解く画面・結果の画面（data-focus-screen の印がある画面）では、暗い表示にしない（本番の CBT に近い白い画面のまま。
+  模試を解く画面・模試の結果の画面（data-focus-screen の印だけがある画面）では、暗い表示にしない（本番の CBT に近い白い画面のまま。
   開発者の決定 2026-12-06）。:has() ＝「中に〜を含む要素」を選ぶ CSS の書き方。
+  1問ずつ解く画面など、data-dark-ok の印も付けた画面は、暗い表示を選べる（2026-12-07 開発者の依頼）。
 */
 @custom-variant dark {
-  &:where(html.is-dark:not(:has([data-focus-screen])) *) {
+  &:where(html.is-dark:not(:has([data-focus-screen]:not([data-dark-ok]))) *) {
     @slot;
   }
 }
