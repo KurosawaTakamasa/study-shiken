@@ -35,8 +35,9 @@ import { checkCode, checkQuestionBlocks, USABLE_STATUSES, type QuestionBody, typ
 /**
  * Lambda に同梱する1問分（画面に出す部分と、正解・解説）。
  * blocks（問題文の表・コード）と source（過去問の出典）は SC の問題だけにある（2026-12-05）。
+ * applied（応用問題の印）は応用問題だけにある（2026-12-09。1問ずつのモードで「応用問題だけ」に絞るのに API が使う）。
  */
-export type PoolQuestion = Pick<QuestionBody, "id" | "domain" | "topic" | "question" | "code" | "blocks" | "source" | "choices" | "answerCount"> &
+export type PoolQuestion = Pick<QuestionBody, "id" | "domain" | "topic" | "question" | "applied" | "code" | "blocks" | "source" | "choices" | "answerCount"> &
   Pick<QuestionKey, "answer" | "explanation" | "expl"> & { choiceNotes: NonNullable<QuestionKey["choiceNotes"]> };
 
 /** Lambda に同梱するファイルの中身 */
@@ -117,7 +118,9 @@ export function checkQuestionPair(spec: ExamSpec, body: QuestionBody, key: Quest
 export function setsSummary(spec: ExamSpec, sets: readonly CertSet[]): string {
   return (
     `${spec.code}：模擬試験 ${sets.filter((s) => s.mode === "mock").length}回（上限 ${spec.mock.maxSets}回）、練習 ` +
-    spec.domains.map((d) => `分野${d.id}：${sets.filter((s) => s.mode === "practice" && s.domain === d.id).length}回`).join("・")
+    spec.domains.map((d) => `分野${d.id}：${sets.filter((s) => s.mode === "practice" && s.domain === d.id).length}回`).join("・") +
+    // 応用問題の回は、設定のある試験だけ書く（ほかの試験の出力は今までと同じ）
+    (spec.applied ? `、応用問題 ${sets.filter((s) => s.mode === "applied").length}回` : "")
   );
 }
 
@@ -147,6 +150,8 @@ export function buildSetFiles(spec: ExamSpec, input: BuildInput): BuildResult {
     if (USABLE_STATUSES.includes(b.status) && !keys.has(b.id)) errors.push(`${b.id}：key のファイルがありません`);
   }
   const usableMap = new Map(usable.map((b) => [b.id, b.domain]));
+  // 応用問題（body の applied が true）の ID。応用問題の回だけに入っているかを確かめるのに使う
+  const appliedIds = new Set(usable.filter((b) => b.applied === true).map((b) => b.id));
 
   const fail = (sets: CertSet[]): BuildResult => ({
     sets,
@@ -158,7 +163,7 @@ export function buildSetFiles(spec: ExamSpec, input: BuildInput): BuildResult {
   });
   if (errors.length > 0) return fail([...input.existing]);
 
-  const existingErrors = validateSets(spec, input.existing, usableMap);
+  const existingErrors = validateSets(spec, input.existing, usableMap, appliedIds);
   if (existingErrors.length > 0) {
     errors.push(...existingErrors.map((e) => `すでにある回：${e}`));
     return fail([...input.existing]);
@@ -166,11 +171,11 @@ export function buildSetFiles(spec: ExamSpec, input: BuildInput): BuildResult {
 
   const sets = buildSets(
     spec,
-    usable.map((b) => ({ id: b.id, domain: b.domain, level: b.level })),
+    usable.map((b) => ({ id: b.id, domain: b.domain, level: b.level, applied: b.applied === true })),
     overlapMap(usable.map((b) => ({ id: b.id, overlapWith: keys.get(b.id)!.overlapWith }))),
     input.existing,
   );
-  errors.push(...validateSets(spec, sets, usableMap));
+  errors.push(...validateSets(spec, sets, usableMap, appliedIds));
 
   const questions: Record<string, PoolQuestion> = {};
   for (const b of usable) {
@@ -181,6 +186,8 @@ export function buildSetFiles(spec: ExamSpec, input: BuildInput): BuildResult {
       domain: b.domain,
       topic: b.topic,
       question: b.question,
+      // 応用問題の印（応用問題だけに付く。ほかの問題・ほかの試験の同梱のファイルは変わらない）
+      ...(b.applied === true ? { applied: true as const } : {}),
       ...(b.code ? { code: b.code } : {}),
       // SC の問題文の表・コードと、過去問の出典（ある問題だけ。AWS の問題には付かないので、AWS の同梱のファイルは変わらない）
       ...(b.blocks ? { blocks: b.blocks } : {}),

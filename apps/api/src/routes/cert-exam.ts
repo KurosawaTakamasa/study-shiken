@@ -58,8 +58,8 @@ import { getExamSpec, type ExamId } from "@study-shiken/cert-core/exam-spec";
 import { chosenText, gradeSet, parseAnswerMap } from "@study-shiken/cert-core/grading";
 import { summarizeMyStats, summarizeSingleStats } from "@study-shiken/cert-core/my-stats";
 import { canSave, decideSubmission, durationSec } from "@study-shiken/cert-core/session";
-import type { CertSet } from "@study-shiken/cert-core/sets";
-import { countByDomain, parseDomainList, parseOrder, parseShuffle, pickSingle, SINGLE_BATCH } from "@study-shiken/cert-core/single";
+import { storedMode, type CertSet } from "@study-shiken/cert-core/sets";
+import { countByDomain, parseAppliedOnly, parseDomainList, parseOrder, parseShuffle, pickSingle, SINGLE_BATCH } from "@study-shiken/cert-core/single";
 import { Hono } from "hono";
 
 import { jstDate } from "../../../fe/shared/date";
@@ -331,7 +331,8 @@ certRoutes.post("/submitCertAttempt", async (c) => {
         exam,
         userId,
         setId: set.id,
-        mode: set.mode,
+        // 表の mode には 'mock'・'practice' しか入らない（CHECK）ので、応用問題の回は 'practice' で書く（cert-core の storedMode の説明）
+        mode: storedMode(set.mode),
         correctCount: result.correct,
         total: result.total,
         rate: result.rate,
@@ -529,12 +530,14 @@ certRoutes.post("/getCertReview", async (c) => {
 // ---------------------------------------------------------------
 
 /**
- * 受け取る値：{ exam, domains?, order?, shuffle? }
+ * 受け取る値：{ exam, domains?, order?, shuffle?, applied? }
  *   domains … 分野の一覧（例 [1, 3]）。省略したらすべての分野
  *   order … 出し方。recommended（未解答 → 間違えた → 正解した）・random・unanswered（未解答だけ）・wrong（間違えた問題だけ）。
  *           省略したらおすすめ順
  *   shuffle … 未解答の問題をランダムにするか（true・false。2026-12-06）。省略したら順番どおり。
  *             おすすめ順・未解答だけのときだけ使い、ほかの出し方では使わない（pickSingle の中で決める）
+ *   applied … 応用問題（本番レベルの長文の事例問題）だけにするか（true・false。2026-12-09）。省略したらすべての問題。
+ *             応用問題のない試験に true が届いたら断る。true のときは、counts・domainCounts も応用問題だけの数になる
  * 返す値：{ counts, domainCounts, questions }
  *   counts … 範囲の問題の数の内訳（まだ解いていない・前に間違えた・前に正解した）
  *   domainCounts … 分野ごとの問題の数（画面のチェックの枠の横に出す）
@@ -564,8 +567,15 @@ certRoutes.post("/getCertSingle", async (c) => {
   const shuffle = parseShuffle(body.shuffle);
   if (shuffle === null) throw new ApiError(400, "未解答の問題の順番の指定が正しくありません");
 
+  // 応用問題だけにするかも、true・false（と省略）だけを受け付ける（2026-12-09）
+  const appliedOnly = parseAppliedOnly(spec, body.applied);
+  if (appliedOnly === null) throw new ApiError(400, "応用問題の指定が正しくありません");
+
   const history = await listOwnCertHistory(c.env.DB, userId, exam);
-  const pool = allCertQuestions(exam).map((q) => ({ id: q.id, domain: q.domain }));
+  // 範囲の問題。応用問題だけのときは、ここで先に絞る（出し方・分野の絞り込みは、そのあとで今までどおりに行う）
+  const pool = allCertQuestions(exam)
+    .filter((q) => !appliedOnly || q.applied === true)
+    .map((q) => ({ id: q.id, domain: q.domain }));
   const { ids, counts } = pickSingle(pool, history, domains, SINGLE_BATCH, order, shuffle);
   return c.json({
     counts,

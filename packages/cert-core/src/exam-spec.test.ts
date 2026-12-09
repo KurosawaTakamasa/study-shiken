@@ -41,7 +41,7 @@ describe("試験の設定", () => {
   });
 
   it("ゲストは模擬試験・各分野の練習とも第1回だけ、複数選択は2つまで（AWS 認定）", () => {
-    for (const spec of Object.values(EXAM_SPECS)) expect(spec.guestSetLimit).toEqual({ mock: 1, practice: 1 });
+    for (const spec of Object.values(EXAM_SPECS)) expect(spec.guestSetLimit).toEqual({ mock: 1, practice: 1, applied: 1 });
     // AWS 認定の3つは、記号 A〜E・複数選択は2つまで（2026-12-05 に SC を足しても変わらない）
     for (const spec of [CLF, SAA, AIB]) {
       expect(spec.maxAnswerCount).toBe(2);

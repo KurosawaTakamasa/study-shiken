@@ -19,6 +19,11 @@
     問題は10問ずつ受け取るので、ランダムの並びは受け取るたびに、残っている未解答の問題から選び直します
     （解いた問題は未解答から外れるので、同じ問題が2回出ることはない）。
 
+  ■ 応用問題だけ（2026-12-09 開発者の依頼「1問ずつ解くモードで応用だけも選べるようにして」）
+    応用問題（本番レベルの長文の事例問題。docs/spec/16-aws-aib.md 6章）がある試験では、範囲を「応用問題だけ」に絞れます。
+    絞るのは「どの問題を範囲にするか」だけで、出し方（おすすめ順など）は今のまま使えます。
+    API は、届いた値を parseAppliedOnly で確かめ、範囲の問題を先に応用問題だけにしてから pickSingle に渡します。
+
   DB に触れない純粋な関数なので、single.test.ts で単体テストしています。
 */
 
@@ -72,6 +77,22 @@ export function canShuffleUnanswered(order: SingleOrder): boolean {
 export function parseShuffle(raw: unknown): boolean | null {
   if (raw === null || raw === undefined) return false;
   return typeof raw === "boolean" ? raw : null;
+}
+
+/**
+ * 画面から届いた「応用問題だけにするか」を確かめる（2026-12-09）。
+ * 画面から届く値は書き換えられるので、true・false（と省略）だけを受け付けます。
+ * 応用問題のない試験（設定に applied がない試験）に true が届いたら断ります
+ * （そのまま通すと、範囲の問題が 0問になり、画面の不具合に気づけないため）。
+ *
+ * @param spec 試験の設定
+ * @param raw 届いた値（省略なら null や undefined）
+ * @returns 応用問題だけにするなら true。省略なら false（すべての問題＝今までの動き）。正しくなければ null（API はエラーにする）
+ */
+export function parseAppliedOnly(spec: ExamSpec, raw: unknown): boolean | null {
+  if (raw === null || raw === undefined) return false;
+  if (typeof raw !== "boolean") return null;
+  return raw && !spec.applied ? null : raw;
 }
 
 /**

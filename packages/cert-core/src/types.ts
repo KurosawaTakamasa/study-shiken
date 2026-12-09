@@ -111,6 +111,12 @@ export type QuestionBody = {
   level: Level;
   status: QuestionStatus;
   question: string;
+  /**
+   * 応用問題の印（2026-12-09。docs/spec/16-aws-aib.md 6章）。true なら、本番に近い長文の事例問題。
+   * ふつうの回（模擬試験・分野別の練習）には入れず、「応用問題」の回（sets.ts の applied）だけに入れる。
+   * ふつうの問題には、この項目を書かない。
+   */
+  applied?: true;
   code?: CodeBlock;
   /** 問題文と選択肢の間の部品（SC の表・コード。ある問題だけ） */
   blocks?: QuestionBlock[];

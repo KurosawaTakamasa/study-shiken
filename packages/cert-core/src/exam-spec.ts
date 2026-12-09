@@ -51,8 +51,12 @@ export const LEVELS = ["basic", "advanced"] as const;
 /** 難易度の型（basic ＝ 基本：名前と役割・頻出の対比、advanced ＝ 本番：状況と制約から選ぶ・読み取り） */
 export type Level = (typeof LEVELS)[number];
 
-/** 回の種類（模擬試験・分野別の練習） */
-export type SetMode = "mock" | "practice";
+/**
+ * 回の種類（模擬試験・分野別の練習・応用問題）。
+ * applied（応用問題）は 2026-12-09 に足した。本番に近い長文の事例問題だけを、分野ごとに少ない数で出す回
+ * （docs/spec/16-aws-aib.md 6章）。試験の設定に applied がある試験（今は AIB だけ）にだけ作られる。
+ */
+export type SetMode = "mock" | "practice" | "applied";
 
 /** 分野1つ分の情報 */
 export type Domain = {
@@ -81,11 +85,16 @@ export type ExamSpec = {
   mock: { total: number; minutes: number; maxSets: number };
   /** 分野別の練習：1回の問題数（時間の制限なし） */
   practice: { total: number };
+  /**
+   * 応用問題：1回の問題数（時間の制限なし）。この項目がない試験には、応用問題の回を作らない。
+   * 長文なので、分野別の練習（10問）より少ない数にする。
+   */
+  applied?: { total: number };
   /** 合格の目安（正答率 %。「このサイトの目安」として出す。本番の合格点ではない） */
   passRate: number;
   /** 難易度の割合（%。合計 100）。模擬試験・練習の各回をこの割合に近づけて組む */
   levelMix: Record<Level, number>;
-  /** ゲスト（ログインしない人）が解ける回の数（種類ごと。練習は分野ごとにこの数） */
+  /** ゲスト（ログインしない人）が解ける回の数（種類ごと。練習と応用問題は分野ごとにこの数） */
   guestSetLimit: Record<SetMode, number>;
   /** 複数選択で選ぶ数の上限（このサイトは「2つ選ぶ」まで。2-2）。複数選択のない試験（SC）は 1 */
   maxAnswerCount: number;
@@ -137,7 +146,7 @@ export const CLF: ExamSpec = {
   // 試験ガイドの「試験の結果」：100〜1,000 の換算スコアで、合格スコアは 700（2026-12-06 に確かめた）
   scaledPassScore: 700,
   levelMix: { basic: 60, advanced: 40 },
-  guestSetLimit: { mock: 1, practice: 1 },
+  guestSetLimit: { mock: 1, practice: 1, applied: 1 },
   maxAnswerCount: 2,
   labels: LABELS,
   codeLangs: CODE_LANGS,
@@ -162,7 +171,7 @@ export const SAA: ExamSpec = {
   // 試験ガイドの「試験の結果」：合格スコアは 720（基礎レベルの CLF・AIF の 700 と違う。2026-12-06 に確かめた）
   scaledPassScore: 720,
   levelMix: { basic: 35, advanced: 65 },
-  guestSetLimit: { mock: 1, practice: 1 },
+  guestSetLimit: { mock: 1, practice: 1, applied: 1 },
   maxAnswerCount: 2,
   labels: LABELS,
   codeLangs: CODE_LANGS,
@@ -179,6 +188,7 @@ export const SAA: ExamSpec = {
  * 開発者の判断を待たずに決めたこと（16-aws-aib.md の要確認事項に書いた）
  *   - 模擬試験は2回（85問×2 ＝ 170問を重ねずに使うため。問題が増えたら3回に）
  *   - 難易度は basic 30%・advanced 70%（公式のサンプル問題は、ほぼすべて場面から判断する形のため）
+ *   - 応用問題は1回5問（2026-12-09。長文の事例問題なので、1回を短くする。16-aws-aib.md 6-1）
  */
 export const AIB: ExamSpec = {
   id: "aib",
@@ -194,11 +204,12 @@ export const AIB: ExamSpec = {
   ],
   mock: { total: 85, minutes: 170, maxSets: 2 },
   practice: { total: 10 },
+  applied: { total: 5 },
   passRate: 70,
   // 試験ガイドの「試験の結果」：合格スコアは 700（2026-12-06 に確かめた）
   scaledPassScore: 700,
   levelMix: { basic: 30, advanced: 70 },
-  guestSetLimit: { mock: 1, practice: 1 },
+  guestSetLimit: { mock: 1, practice: 1, applied: 1 },
   maxAnswerCount: 2,
   labels: LABELS,
   codeLangs: CODE_LANGS,
@@ -236,7 +247,7 @@ export const SC: ExamSpec = {
   practice: { total: 10 },
   passRate: 60,
   levelMix: { basic: 40, advanced: 60 },
-  guestSetLimit: { mock: 1, practice: 1 },
+  guestSetLimit: { mock: 1, practice: 1, applied: 1 },
   maxAnswerCount: 1,
   labels: KANA_LABELS.slice(0, 4),
   codeLangs: SC_CODE_LANGS,

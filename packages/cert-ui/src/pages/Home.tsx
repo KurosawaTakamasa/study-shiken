@@ -39,6 +39,7 @@ import { LinkButton } from "../components/ui/Button";
 import { Card, PageHeader } from "../components/ui/Card";
 import { pageMetadata } from "../lib/seo";
 import { mockBasisWord, specOf, type CertSite } from "../site";
+import { APPLIED_SECTION_ID } from "./SetLists";
 
 /** よくある質問の1つ（答えは文字だけ） */
 export type FaqItem = { q: string; a: string };
@@ -81,6 +82,9 @@ function modeTabs(site: CertSite, sets: readonly CertSet[]): TabItem[] {
   // 分野別の練習は、各分野の第1回を先に見せる（どの分野からでも始められるように。第1回は登録なしで解ける）
   const practiceFirsts = sets.filter((s) => s.mode === "practice" && s.number === 1);
   const practiceCount = sets.filter((s) => s.mode === "practice").length;
+  // 応用問題の回（ある試験だけ。今は AIB。docs/spec/16-aws-aib.md 6章）。なければ、タブを出さない
+  const applieds = sets.filter((s) => s.mode === "applied");
+  const appliedFirsts = applieds.filter((s) => s.number === 1);
 
   /**
    * 回のリンクの並び（PC の見た目では2列の文字のリンク）。
@@ -179,6 +183,34 @@ function modeTabs(site: CertSite, sets: readonly CertSet[]): TabItem[] {
         `分野別の練習の一覧へ（全${practiceCount}回）`,
       ),
     },
+    // 応用問題のタブは、応用問題の回がある試験にだけ足す（ない試験の画面は今までと同じ）
+    ...(applieds.length > 0
+      ? [
+          {
+            id: "applied",
+            label: "応用問題",
+            content: panel(
+              "applied",
+              "応用問題（本番レベルの長文）",
+              `本番の試験に近い、長い文章の事例問題です。1つの分野から${spec.applied?.total ?? applieds[0].questionIds.length}問を、時間の制限なしで解きます。各分野の第1回はログインしなくても解けます。`,
+              linkList(
+                appliedFirsts.map((s) => ({
+                  href: `/sets/${s.id}`,
+                  label: `${s.title}（${spec.domains.find((d) => d.id === s.domain)?.name ?? ""}）`,
+                  mark: `分野${s.domain}`,
+                  caption: "応用問題",
+                  // サムネイルの絵柄は、分野別の練習と同じものを使う（絵柄の種類は mock と practice の2つ）
+                  kind: "practice" as const,
+                  seed: (s.domain ?? 0) + 10,
+                })),
+                "応用問題の各分野の第1回",
+              ),
+              `/practice#${APPLIED_SECTION_ID}`,
+              `応用問題の一覧へ（全${applieds.length}回）`,
+            ),
+          },
+        ]
+      : []),
     {
       id: "single",
       label: "1問ずつ",

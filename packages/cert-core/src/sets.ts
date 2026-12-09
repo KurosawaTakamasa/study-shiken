@@ -14,6 +14,10 @@
     分野別の練習 … 1つの分野の全部の問題から10問ずつ。同じ分野のほかの練習の回には入れない。回の数に上限はない。
                 （模擬試験と練習は別々に組むので、練習で解いた問題が模擬試験にも出ることがある。AWS AI と同じ）
     どちらも、難易度の割合をそろえ（exam-plan.ts）、よく似た問題は同じ回に入れない。
+    応用問題 … 応用問題の印（body の applied）が付いた問題だけを、分野ごとに ID の順で少ない数（設定の applied.total）ずつ。
+                2026-12-09 に足した（docs/spec/16-aws-aib.md 6章）。応用問題は、模擬試験・分野別の練習には入れない
+                （長文の事例問題は時間がかかるので、ふつうの回とは分けて出す）。設定に applied がない試験には作らない。
+                乱数を使わず ID の順に切るのは、作る人が「第1回と第2回にタスクが偏らない並び」を ID で決められるようにするため。
 
   ■ 決まった種（たね）から作る乱数
     Math.random ではなく、決まった数（種）から作る乱数（seededRng）を使います。
@@ -75,10 +79,12 @@ const two = (n: number) => String(n).padStart(2, "0");
  * @param mode 回の種類
  * @param domain 分野（練習だけ）
  * @param number 第◯回
- * @returns clf-mock-01 や clf-p3-02 の形の ID
+ * @returns clf-mock-01 や clf-p3-02（応用問題は aib-a3-02）の形の ID
  */
 export function setId(spec: ExamSpec, mode: SetMode, domain: DomainId | null, number: number): string {
-  return mode === "mock" ? `${spec.idPrefix}-mock-${two(number)}` : `${spec.idPrefix}-p${domain}-${two(number)}`;
+  if (mode === "mock") return `${spec.idPrefix}-mock-${two(number)}`;
+  // 練習は p（practice）、応用問題は a（applied）＋分野の番号
+  return `${spec.idPrefix}-${mode === "applied" ? "a" : "p"}${domain}-${two(number)}`;
 }
 
 /**
@@ -87,10 +93,26 @@ export function setId(spec: ExamSpec, mode: SetMode, domain: DomainId | null, nu
  * @param mode 回の種類
  * @param domain 分野（練習だけ）
  * @param number 第◯回
- * @returns 「模擬試験 第1回」「分野3の練習 第2回」の形
+ * @returns 「模擬試験 第1回」「分野3の練習 第2回」「分野3の応用問題 第2回」の形
  */
 export function setTitle(mode: SetMode, domain: DomainId | null, number: number): string {
-  return mode === "mock" ? `模擬試験 第${number}回` : `分野${domain}の練習 第${number}回`;
+  if (mode === "mock") return `模擬試験 第${number}回`;
+  return mode === "applied" ? `分野${domain}の応用問題 第${number}回` : `分野${domain}の練習 第${number}回`;
+}
+
+/**
+ * DB の「受験の結果」の表（CertAttempt）に書く、回の種類の値。
+ *
+ * 表の mode の列は、決まった値（'mock'・'practice'）しか入らないようにしてあります（CHECK。apps/api/migrations/0001_init.sql）。
+ * 応用問題（applied）を足したときに、この決まりを変えるには本番の表を作り直すことになるので、
+ * 応用問題は「時間の制限のない練習」の仲間として 'practice' で書きます（docs/spec/16-aws-aib.md 6-1 の4）。
+ * どの回の記録かは setId（aib-a1-01 など）で分かるので、種類を区別したいときは setId から回を引きます。
+ *
+ * @param mode 回の種類
+ * @returns DB に書く値（"mock" か "practice"）
+ */
+export function storedMode(mode: SetMode): "mock" | "practice" {
+  return mode === "mock" ? "mock" : "practice";
 }
 
 /**
@@ -139,9 +161,11 @@ export function buildSets(
   };
 
   const byNumber = (a: CertSet, b: CertSet) => a.number - b.number;
+  // 応用問題は、ふつうの回（模擬試験・分野別の練習）には入れない
+  const normal = pool.filter((q) => !q.applied);
   const mocks = extend(
     existing.filter((s) => s.mode === "mock").sort(byNumber),
-    pool,
+    normal,
     domainCounts(spec, spec.mock.total),
     spec.mock.maxSets,
     (number, ids) => ({
@@ -158,7 +182,7 @@ export function buildSets(
   const practices = spec.domains.flatMap((d) =>
     extend(
       existing.filter((s) => s.mode === "practice" && s.domain === d.id).sort(byNumber),
-      pool.filter((q) => q.domain === d.id),
+      normal.filter((q) => q.domain === d.id),
       { [d.id]: spec.practice.total },
       Number.POSITIVE_INFINITY,
       (number, ids) => ({
@@ -173,7 +197,38 @@ export function buildSets(
       }),
     ),
   );
-  return [...mocks, ...practices];
+  /*
+    応用問題の回（設定に applied がある試験だけ）。分野ごとに、まだ回に入っていない応用問題を ID の順に並べ、
+    決まった数ずつ切って回にする。数に足りない余りは、回にしない（問題が増えたときに、次の回になる）。
+  */
+  const appliedTotal = spec.applied?.total;
+  const applieds =
+    appliedTotal === undefined
+      ? []
+      : spec.domains.flatMap((d) => {
+          const kept = existing.filter((s) => s.mode === "applied" && s.domain === d.id).sort(byNumber);
+          const used = new Set(kept.flatMap((s) => s.questionIds));
+          const rest = pool
+            .filter((q) => q.applied && q.domain === d.id && !used.has(q.id))
+            .map((q) => q.id)
+            .sort((a, b) => a.localeCompare(b));
+          const out = [...kept];
+          for (let i = 0; i + appliedTotal <= rest.length; i += appliedTotal) {
+            const number = out.length + 1;
+            out.push({
+              id: setId(spec, "applied", d.id, number),
+              exam: spec.id,
+              mode: "applied",
+              domain: d.id,
+              number,
+              title: setTitle("applied", d.id, number),
+              minutes: null,
+              questionIds: rest.slice(i, i + appliedTotal),
+            });
+          }
+          return out;
+        });
+  return [...mocks, ...practices, ...applieds];
 }
 
 /**
@@ -183,9 +238,15 @@ export function buildSets(
  * @param spec 試験の設定
  * @param sets 回の一覧
  * @param usable 出してよい問題の ID → 分野
+ * @param appliedIds 応用問題の ID（応用問題がない試験は、渡さなくてよい）
  * @returns 見つかった問題点の文の並び（なければ空）
  */
-export function validateSets(spec: ExamSpec, sets: readonly CertSet[], usable: ReadonlyMap<string, DomainId>): string[] {
+export function validateSets(
+  spec: ExamSpec,
+  sets: readonly CertSet[],
+  usable: ReadonlyMap<string, DomainId>,
+  appliedIds: ReadonlySet<string> = new Set(),
+): string[] {
   const errors: string[] = [];
   const ids = new Set<string>();
   const mockUsed = new Map<string, string>(); // 問題の ID → 入っている模擬試験の回
@@ -194,8 +255,9 @@ export function validateSets(spec: ExamSpec, sets: readonly CertSet[], usable: R
     ids.add(s.id);
     if (s.exam !== spec.id) errors.push(`${s.id}：試験が ${s.exam} です（${spec.id} のはず）`);
     if (s.id !== setId(spec, s.mode, s.domain, s.number)) errors.push(`${s.id}：ID と種類・番号が合いません`);
-    if (s.mode === "practice" && !spec.domains.some((d) => d.id === s.domain)) errors.push(`${s.id}：分野 ${s.domain} はありません`);
-    const need = s.mode === "mock" ? spec.mock.total : spec.practice.total;
+    if (s.mode !== "mock" && !spec.domains.some((d) => d.id === s.domain)) errors.push(`${s.id}：分野 ${s.domain} はありません`);
+    if (s.mode === "applied" && !spec.applied) errors.push(`${s.id}：この試験には応用問題の回がありません`);
+    const need = s.mode === "mock" ? spec.mock.total : s.mode === "applied" ? (spec.applied?.total ?? 0) : spec.practice.total;
     if (s.questionIds.length !== need) errors.push(`${s.id}：問題が ${s.questionIds.length} 問です（${need} 問のはず）`);
     const minutes = s.mode === "mock" ? spec.mock.minutes : null;
     if (s.minutes !== minutes) errors.push(`${s.id}：時間が ${s.minutes} 分です（${minutes} のはず）`);
@@ -203,7 +265,11 @@ export function validateSets(spec: ExamSpec, sets: readonly CertSet[], usable: R
     for (const q of s.questionIds) {
       const domain = usable.get(q);
       if (domain === undefined) errors.push(`${s.id}：${q} は出してよい問題ではありません`);
-      else if (s.mode === "practice" && domain !== s.domain) errors.push(`${s.id}：${q} は分野${domain}の問題です`);
+      else if (s.mode !== "mock" && domain !== s.domain) errors.push(`${s.id}：${q} は分野${domain}の問題です`);
+      // 応用問題は応用問題の回だけに、ふつうの問題はふつうの回だけに入れる
+      if (domain !== undefined && appliedIds.has(q) !== (s.mode === "applied")) {
+        errors.push(s.mode === "applied" ? `${s.id}：${q} は応用問題ではありません` : `${s.id}：${q} は応用問題です（ふつうの回には入れません）`);
+      }
       if (s.mode === "mock") {
         const other = mockUsed.get(q);
         if (other && other !== s.id) errors.push(`${s.id}：${q} は ${other} にも入っています`);

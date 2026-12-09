@@ -5,10 +5,11 @@
 */
 import { describe, expect, it } from "vitest";
 
-import { CLF, SAA, type ExamSpec } from "./exam-spec";
+import { AIB, CLF, SAA, type ExamSpec } from "./exam-spec";
 import { domainCounts, largestRemainder, levelCounts, overlapMap, pickQuestions, type PlanQuestion } from "./exam-plan";
 import { canGuestTake } from "./guest-access";
-import { buildSets, seededRng, setId, setTitle, validateSets, type CertSet } from "./sets";
+import { nextSetFor } from "./next-set";
+import { buildSets, seededRng, setId, setTitle, storedMode, validateSets, type CertSet } from "./sets";
 import { makeQuestions, PLAN_300 } from "./test-fixtures";
 
 /** テストの問題を、回の組み方に渡す形（ID・分野・難易度）にする */
@@ -200,5 +201,76 @@ describe("回の ID・名前とゲストの範囲", () => {
     expect(canGuestTake(SAA, { mode: "practice", number: 1 })).toBe(true);
     expect(canGuestTake(SAA, { mode: "practice", number: 2 })).toBe(false);
     expect(canGuestTake(SAA, { mode: "practice", number: 0 })).toBe(false);
+  });
+});
+
+/*
+  応用問題の回（2026-12-09。docs/spec/16-aws-aib.md 6章）。
+  応用問題の印（applied）が付いた問題は、応用問題の回だけに入り、ふつうの回（模擬試験・分野別の練習）には入らないことを確かめます。
+*/
+describe("応用問題の回（applied）", () => {
+  // ふつうの問題：各分野 30問。応用問題：各分野 12問（ID はふつうの問題の続きの番号）
+  const normal = planPool(AIB, { 1: 30, 2: 30, 3: 30, 4: 30 });
+  const applied: PlanQuestion[] = AIB.domains.flatMap((d) =>
+    Array.from({ length: 12 }, (_, i) => ({
+      id: `aib-${String(1000 + d.id * 100 + i).padStart(4, "0")}`,
+      domain: d.id,
+      level: "advanced" as const,
+      applied: true,
+    })),
+  );
+  const pool = [...normal, ...applied];
+  const appliedIds = new Set(applied.map((q) => q.id));
+  const sets = buildSets(AIB, pool);
+  const appliedSets = sets.filter((s) => s.mode === "applied");
+
+  it("分野ごとに、ID の順で5問ずつの回になる（12問なら2回。余りの2問は回にしない）", () => {
+    expect(appliedSets.map((s) => s.id)).toEqual(["aib-a1-01", "aib-a1-02", "aib-a2-01", "aib-a2-02", "aib-a3-01", "aib-a3-02", "aib-a4-01", "aib-a4-02"]);
+    expect(appliedSets[0]).toMatchObject({ mode: "applied", domain: 1, number: 1, title: "分野1の応用問題 第1回", minutes: null });
+    expect(appliedSets[0].questionIds).toEqual(["aib-1100", "aib-1101", "aib-1102", "aib-1103", "aib-1104"]);
+    expect(appliedSets[1].questionIds).toEqual(["aib-1105", "aib-1106", "aib-1107", "aib-1108", "aib-1109"]);
+  });
+
+  it("応用問題は、模擬試験・分野別の練習には入らない", () => {
+    const inNormalSets = sets.filter((s) => s.mode !== "applied").flatMap((s) => s.questionIds);
+    expect(inNormalSets.some((id) => appliedIds.has(id))).toBe(false);
+    expect(validateSets(AIB, sets, usableOf(pool), appliedIds)).toEqual([]);
+  });
+
+  it("すでにある回は変えず、問題が増えたら次の回を足す", () => {
+    const more: PlanQuestion[] = [1100 + 12, 1100 + 13, 1100 + 14].map((n) => ({ id: `aib-${n}`, domain: 1, level: "advanced" as const, applied: true }));
+    const again = buildSets(AIB, [...pool, ...more], new Map(), sets).filter((s) => s.mode === "applied" && s.domain === 1);
+    expect(again.slice(0, 2)).toEqual(appliedSets.slice(0, 2));
+    // 余っていた2問（1110・1111）と、足した3問で、第3回ができる
+    expect(again[2]).toMatchObject({ id: "aib-a1-03", questionIds: ["aib-1110", "aib-1111", "aib-1112", "aib-1113", "aib-1114"] });
+  });
+
+  it("設定に applied がない試験には、応用問題の回を作らない", () => {
+    const clfPool = [...planPool(CLF, PLAN_300.clf), { id: "clf-9001", domain: 1, level: "advanced" as const, applied: true }];
+    expect(buildSets(CLF, clfPool).some((s) => s.mode === "applied")).toBe(false);
+  });
+
+  it("応用問題の回にふつうの問題が入っていたら・ふつうの回に応用問題が入っていたら、見つける", () => {
+    const wrongApplied: CertSet = { ...appliedSets[0], questionIds: [...appliedSets[0].questionIds.slice(1), "aib-0001"] };
+    expect(validateSets(AIB, [wrongApplied], usableOf(pool), appliedIds)).toContain("aib-a1-01：aib-0001 は応用問題ではありません");
+    const practice = sets.find((s) => s.mode === "practice" && s.domain === 1)!;
+    const wrongPractice: CertSet = { ...practice, questionIds: [...practice.questionIds.slice(1), "aib-1100"] };
+    expect(validateSets(AIB, [wrongPractice], usableOf(pool), appliedIds)).toContain(`${practice.id}：aib-1100 は応用問題です（ふつうの回には入れません）`);
+  });
+
+  it("ID・名前・ゲストの範囲・DB に書く値・次の回", () => {
+    expect(setId(AIB, "applied", 3, 2)).toBe("aib-a3-02");
+    expect(setTitle("applied", 3, 2)).toBe("分野3の応用問題 第2回");
+    expect(canGuestTake(AIB, { mode: "applied", number: 1 })).toBe(true);
+    expect(canGuestTake(AIB, { mode: "applied", number: 2 })).toBe(false);
+    // DB の表の mode には mock・practice しか入らないので、応用問題は practice で書く
+    expect(storedMode("applied")).toBe("practice");
+    expect(storedMode("practice")).toBe("practice");
+    expect(storedMode("mock")).toBe("mock");
+    // 次の回は、応用問題の中で進む（分野別の練習の回には進まない）
+    expect(nextSetFor(AIB, "aib-a1-01", sets, false)?.id).toBe("aib-a1-02");
+    expect(nextSetFor(AIB, "aib-a1-02", sets, false)?.id).toBe("aib-a2-01");
+    expect(nextSetFor(AIB, "aib-a1-01", sets, true)?.id).toBe("aib-a2-01");
+    expect(nextSetFor(AIB, "aib-a4-02", sets, false)).toBeNull();
   });
 });

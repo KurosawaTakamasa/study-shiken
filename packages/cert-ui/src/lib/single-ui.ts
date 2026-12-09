@@ -38,3 +38,16 @@ export function parseOrderQuery(search: string): SingleOrder {
 export function parseShuffleQuery(search: string): boolean {
   return new URLSearchParams(search).get("shuffle") === "1";
 }
+
+/**
+ * URL のクエリ（"?applied=1"）から、応用問題だけにするかを読む（2026-12-09）。
+ * 分野別の練習の一覧の「応用問題」の欄から「1問ずつ解く」で来たときに、はじめから選んでおくために使います。
+ * クエリはだれでも書き換えられるので、決めた値 "1" のときだけ true にします
+ * （選んでおくだけで、どの問題を返すかは、サーバーが parseAppliedOnly で確かめてから決める）。
+ *
+ * @param search URL のクエリの文字列
+ * @returns 応用問題だけにするなら true
+ */
+export function parseAppliedQuery(search: string): boolean {
+  return new URLSearchParams(search).get("applied") === "1";
+}

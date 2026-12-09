@@ -29,6 +29,7 @@
 import { canSave as canSaveAif } from "@study-shiken/aif-core/session";
 import type { ExamId } from "@study-shiken/cert-core/exam-spec";
 import { canSave as canSaveCert } from "@study-shiken/cert-core/session";
+import { storedMode } from "@study-shiken/cert-core/sets";
 
 import { IN_PROGRESS_LIMIT, type InProgressExamId, type InProgressItem } from "../../../fe/shared/in-progress";
 import { canSave as canSaveFe } from "../../../fe/shared/session-time";
@@ -191,7 +192,20 @@ export async function listCertInProgress(db: D1Database, userId: string, exam: E
     .all<SessionRow>();
   return toInProgressItems(
     results,
-    { exam, findSet: (id) => getCertSet(exam, id), canSave: canSaveCert, countAnswered: countMapAnswers },
+    {
+      exam,
+      /*
+        AWS 認定の回には、応用問題（applied。2026-12-09）の種類もある。この一覧（3つの試験で共通の形）は
+        「模擬試験か、時間の制限のない練習か」しか区別しないので、応用問題は練習として渡す（cert-core の storedMode）。
+        回の名前（「分野1の応用問題 第1回」）は title でそのまま出るので、利用者には応用問題だと分かる。
+      */
+      findSet: (id) => {
+        const set = getCertSet(exam, id);
+        return set ? { id: set.id, title: set.title, mode: storedMode(set.mode), questionIds: set.questionIds } : null;
+      },
+      canSave: canSaveCert,
+      countAnswered: countMapAnswers,
+    },
     now,
   );
 }

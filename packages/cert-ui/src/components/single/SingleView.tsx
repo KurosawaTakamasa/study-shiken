@@ -48,7 +48,7 @@ import { useSearchParams } from "next/navigation";
 import { Fragment, useEffect, useRef, useState } from "react";
 
 import { fetchSingle, submitSingle, type SingleBatch } from "../../lib/backend";
-import { parseOrderQuery, parseShuffleQuery, type SingleLogItem } from "../../lib/single-ui";
+import { parseAppliedQuery, parseOrderQuery, parseShuffleQuery, type SingleLogItem } from "../../lib/single-ui";
 import { useAuthStatus } from "../../lib/use-auth-status";
 import { CodeBlockView } from "../CodeBlockView";
 import { PastSourceNote, QuestionBlocksView } from "../ExplanationView";
@@ -118,6 +118,13 @@ export function SingleView({ exam }: { exam: ExamId }) {
   const [order, setOrder] = useState<SingleOrder>(() => parseOrderQuery(searchParams.toString())); // 出し方
   // 未解答の問題の順番（2026-12-06。false ＝ 順番どおり〈既定〉、true ＝ ランダム）。URL の ?shuffle=1 でランダムを選んでおける
   const [shuffle, setShuffle] = useState(() => parseShuffleQuery(searchParams.toString()));
+  /*
+    応用問題だけにするか（2026-12-09 開発者の依頼）。応用問題（本番レベルの長文の事例問題）のある試験（設定に applied がある。今は AIB）
+    でだけ選べる。URL の ?applied=1 で、はじめから選んでおける。応用問題のない試験では、クエリがあっても false のまま
+    （サーバーも、応用問題のない試験の true は断る。cert-core の parseAppliedOnly）。
+  */
+  const hasApplied = spec.applied !== undefined;
+  const [appliedOnly, setAppliedOnly] = useState(() => hasApplied && parseAppliedQuery(searchParams.toString()));
   const [batch, setBatch] = useState<SingleBatch | null>(null); // サーバーから受け取った、今のまとまり（最大10問）
   const [index, setIndex] = useState(0); // まとまりの中の、今の問題の位置
   const [selected, setSelected] = useState<Label[]>([]);
@@ -152,7 +159,8 @@ export function SingleView({ exam }: { exam: ExamId }) {
   useEffect(() => {
     if (status !== "authenticated") return;
     let cancelled = false;
-    fetchSingle(exam, null)
+    // 応用問題だけを選んでいるときは、応用問題だけの数を受け取る（選び直すたびに、この処理がもう一度動く）
+    fetchSingle(exam, null, "recommended", false, appliedOnly)
       .then((b) => {
         if (!cancelled && b.domainCounts) setDomainCounts(b.domainCounts);
       })
@@ -160,7 +168,7 @@ export function SingleView({ exam }: { exam: ExamId }) {
     return () => {
       cancelled = true;
     };
-  }, [status, exam]);
+  }, [status, exam, appliedOnly]);
 
   /**
    * サーバーから、問題のまとまりを受け取って画面に出す（開始したとき・まとまりを解き終えたとき）。
@@ -168,13 +176,14 @@ export function SingleView({ exam }: { exam: ExamId }) {
    * @param d 分野の番号の一覧
    * @param o 出し方
    * @param sh 未解答の問題をランダムにするか（選べる出し方のときだけ API に true を送る。サーバーでも確かめる）
+   * @param ap 応用問題だけにするか
    */
-  async function load(d: readonly DomainId[], o: SingleOrder, sh: boolean) {
+  async function load(d: readonly DomainId[], o: SingleOrder, sh: boolean, ap: boolean) {
     const seq = ++loadSeq.current;
     setBusy("load");
     setError("");
     try {
-      const b = await fetchSingle(exam, d, o, sh && canShuffleUnanswered(o));
+      const b = await fetchSingle(exam, d, o, sh && canShuffleUnanswered(o), ap);
       if (seq !== loadSeq.current) return; // 古い読み込みの結果は使わない
       setBatch(b);
       setIndex(0);
@@ -195,12 +204,13 @@ export function SingleView({ exam }: { exam: ExamId }) {
    * @param d 分野の番号の一覧
    * @param o 出し方
    * @param sh 未解答の問題をランダムにするか
+   * @param ap 応用問題だけにするか
    */
-  function start(d: readonly DomainId[], o: SingleOrder, sh: boolean) {
+  function start(d: readonly DomainId[], o: SingleOrder, sh: boolean, ap: boolean) {
     setLog([]);
     setBatch(null);
     setPhase("solving");
-    void load(d, o, sh);
+    void load(d, o, sh, ap);
   }
 
   /** この回を終えて、結果の画面へ */
@@ -245,7 +255,7 @@ export function SingleView({ exam }: { exam: ExamId }) {
           className="space-y-6"
           onSubmit={(e) => {
             e.preventDefault();
-            if (domains.length > 0) start(domains, order, shuffle);
+            if (domains.length > 0) start(domains, order, shuffle, appliedOnly);
           }}
         >
           {/*
@@ -267,6 +277,42 @@ export function SingleView({ exam }: { exam: ExamId }) {
             selected={domains}
             onChange={setDomains}
           />
+
+          {/*
+            問題の種類（2026-12-09 開発者の依頼「1問ずつ解くモードで応用だけも選べるようにして」）。
+            応用問題のある試験にだけ出す。選ぶと、上の分野の問題の数も、応用問題だけの数に変わる。
+            選んだ値は、サーバー（getCertSingle）でも確かめる（parseAppliedOnly）。
+          */}
+          {hasApplied && (
+            <fieldset data-testid="single-kind">
+              <legend className="mb-2 font-bold">問題の種類</legend>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {[
+                  { value: false, label: "すべての問題", note: "ふつうの問題と応用問題の両方から出します。" },
+                  { value: true, label: "応用問題だけ", note: "本番に近い、長い文章の事例問題だけを出します。" },
+                ].map((k) => (
+                  <label
+                    key={String(k.value)}
+                    className={`flex cursor-pointer items-start gap-3 rounded-md border-2 px-3 py-2 ${
+                      appliedOnly === k.value ? "border-sel bg-blue-50" : "border-line bg-white hover:border-navy"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="single-kind"
+                      checked={appliedOnly === k.value}
+                      onChange={() => setAppliedOnly(k.value)}
+                      className="mt-1 size-4 shrink-0 accent-sel"
+                    />
+                    <span className="min-w-0">
+                      <span className="block font-bold break-words">{k.label}</span>
+                      <span className="block text-sm text-sub">{k.note}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
 
           {/* fieldset と legend ＝ ラジオボタンのまとまりと、その見出し（読み上げソフトが「出し方」のまとまりだと分かる） */}
           <fieldset>
@@ -342,7 +388,8 @@ export function SingleView({ exam }: { exam: ExamId }) {
             この回の結果
           </h2>
           <p className="mb-4 text-sm text-sub">
-            出題範囲：{scopeText(spec, domains)}／出し方：{orderText(order, shuffle)}
+            出題範囲：{scopeText(spec, domains)}
+            {appliedOnly && "（応用問題だけ）"}／出し方：{orderText(order, shuffle)}
           </p>
           {sum.answered === 0 ? (
             <p data-testid="single-summary-empty">この回は、まだ1問も解いていません。</p>
@@ -367,7 +414,7 @@ export function SingleView({ exam }: { exam: ExamId }) {
             <p className="mt-4 text-sm text-sub">解いた記録は、1問ごとに保存しています。マイページの記録にも入っています。</p>
           )}
           <div className="mt-4 flex flex-wrap gap-3">
-            <Button onClick={() => start(domains, order, shuffle)}>同じ条件で続ける</Button>
+            <Button onClick={() => start(domains, order, shuffle, appliedOnly)}>同じ条件で続ける</Button>
             <Button variant="secondary" onClick={backToSetup}>
               条件を変える
             </Button>
@@ -447,7 +494,7 @@ export function SingleView({ exam }: { exam: ExamId }) {
       setGraded(null);
       window.scrollTo({ top: 0 });
     } else {
-      void load(domains, order, shuffle);
+      void load(domains, order, shuffle, appliedOnly);
     }
   }
 
@@ -462,6 +509,7 @@ export function SingleView({ exam }: { exam: ExamId }) {
             <p className="break-words">
               <span className="text-sub">出題範囲：</span>
               {scopeText(spec, domains)}
+              {appliedOnly && "（応用問題だけ）"}
             </p>
             <p className="break-words">
               <span className="text-sub">出し方：</span>
@@ -488,7 +536,7 @@ export function SingleView({ exam }: { exam: ExamId }) {
           <div className="mt-3 flex flex-wrap gap-3">
             {/* 読み込みに失敗したときは、もう一度読み込めるようにする */}
             {!q && (
-              <Button onClick={() => void load(domains, order, shuffle)} disabled={busy !== null}>
+              <Button onClick={() => void load(domains, order, shuffle, appliedOnly)} disabled={busy !== null}>
                 もう一度読み込む
               </Button>
             )}

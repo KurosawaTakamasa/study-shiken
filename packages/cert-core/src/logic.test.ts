@@ -4,11 +4,11 @@
 import { describe, expect, it } from "vitest";
 
 import { shuffle } from "./exam-plan";
-import { CLF, SAA } from "./exam-spec";
+import { AIB, CLF, SAA } from "./exam-spec";
 import { summarizeMyStats, summarizeSingleStats, type AttemptRecord } from "./my-stats";
 import { nextSetFor, type SetRef } from "./next-set";
 import { canSave, deadlineFor, decideSubmission, durationSec, isPastCutoff } from "./session";
-import { canShuffleUnanswered, countByDomain, parseDomainList, parseOrder, parseShuffle, pickSingle, summarizeSingle } from "./single";
+import { canShuffleUnanswered, countByDomain, parseAppliedOnly, parseDomainList, parseOrder, parseShuffle, pickSingle, summarizeSingle } from "./single";
 
 describe("セッションの締め切り", () => {
   const start = new Date("2026-12-01T00:00:00.000Z");
@@ -221,5 +221,22 @@ describe("1問ずつ：未解答の問題の順番（2026-12-06。順番どお�
     expect(parseShuffle(false)).toBe(false);
     expect(parseShuffle("1")).toBeNull();
     expect(parseShuffle({})).toBeNull();
+  });
+});
+
+describe("1問ずつのモード：応用問題だけ（2026-12-09）", () => {
+  it("API に届く値は true・false・省略だけを受け付ける", () => {
+    expect(parseAppliedOnly(AIB, undefined)).toBe(false);
+    expect(parseAppliedOnly(AIB, null)).toBe(false);
+    expect(parseAppliedOnly(AIB, false)).toBe(false);
+    expect(parseAppliedOnly(AIB, true)).toBe(true);
+    expect(parseAppliedOnly(AIB, "1")).toBeNull();
+    expect(parseAppliedOnly(AIB, 1)).toBeNull();
+  });
+
+  it("応用問題のない試験（設定に applied がない）では、true を断る。false・省略は通す", () => {
+    expect(parseAppliedOnly(CLF, true)).toBeNull();
+    expect(parseAppliedOnly(CLF, false)).toBe(false);
+    expect(parseAppliedOnly(CLF, undefined)).toBe(false);
   });
 });

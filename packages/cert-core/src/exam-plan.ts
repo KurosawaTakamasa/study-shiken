@@ -20,7 +20,13 @@
 import type { DomainId, ExamSpec, Level } from "./exam-spec";
 
 /** 回を組むときに使う、問題の項目（ID・分野・難易度だけ） */
-export type PlanQuestion = { id: string; domain: DomainId; level: Level };
+export type PlanQuestion = {
+  id: string;
+  domain: DomainId;
+  level: Level;
+  /** 応用問題なら true（body の applied）。応用問題は、応用問題の回だけに入れる（sets.ts） */
+  applied?: boolean;
+};
 
 /**
  * 「最大剰余法」で、合計 total を割合どおりに整数で分ける

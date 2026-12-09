@@ -32,6 +32,7 @@ import { PageHeader } from "../components/ui/Card";
 import { findPoolSet } from "../lib/guest.server";
 import { pageMetadata } from "../lib/seo";
 import { mockBasisWord, specOf, weightWord, type CertSite } from "../site";
+import { APPLIED_SECTION_ID } from "./SetLists";
 
 /**
  * 回の説明の文（画面の見出しの下と、検索結果の説明に使う）。回ごとに違う文にする
@@ -44,6 +45,10 @@ import { mockBasisWord, specOf, weightWord, type CertSite } from "../site";
 export function describeSet(site: CertSite, set: CertSet): string {
   const spec = specOf(site);
   const exam = `${site.examLabel}（${spec.code}）`;
+  // 応用問題の回（2026-12-09。本番に近い長文の事例問題。docs/spec/16-aws-aib.md 6章）
+  if (set.mode === "applied") {
+    return `${exam}の分野${set.domain}「${domainName(spec, set.domain ?? 0)}」の応用問題 第${set.number}回。本番に近い長文の事例問題 ${set.questionIds.length}問を、時間の制限なしで解けます。全問に解説つき。`;
+  }
   return set.mode === "mock"
     ? `${exam}の${set.title}。${mockBasisWord(site)}と同じ${set.questionIds.length}問・${set.minutes}分で、${spec.domains.length}つの分野から${weightWord(site)}どおりに出題します。全問に解説つき。`
     : `${exam}の分野${set.domain}「${domainName(spec, set.domain ?? 0)}」の練習 第${set.number}回。${set.questionIds.length}問を時間の制限なしで解けます。全問に解説つき。`;
@@ -132,7 +137,13 @@ export function SetBody({
   const spec = specOf(site);
   const set = findPoolSet(pool, setId);
   if (!set) notFound();
-  const list = set.mode === "mock" ? { name: "模擬試験", href: "/mock" } : { name: "分野別の練習", href: "/practice" };
+  // パンくずの「1つ上」。応用問題の回は、分野別の練習の一覧のページの中の「応用問題」の欄（#applied）に並んでいる
+  const list =
+    set.mode === "mock"
+      ? { name: "模擬試験", href: "/mock" }
+      : set.mode === "applied"
+        ? { name: "応用問題", href: `/practice#${APPLIED_SECTION_ID}` }
+        : { name: "分野別の練習", href: "/practice" };
   const groups = topicsByDomain(pool, set);
   return (
     <>
@@ -145,7 +156,7 @@ export function SetBody({
               {site.examLabel}（{spec.code}）
             </span>
             {set.title}
-            {set.mode === "practice" && set.domain !== null && (
+            {set.mode !== "mock" && set.domain !== null && (
               <span className="block text-base sm:text-lg">
                 分野{set.domain}：{domainName(spec, set.domain)}
               </span>
@@ -159,7 +170,7 @@ export function SetBody({
         guest={guest}
         setId={set.id}
         guestAllowed={canGuestTake(spec, set)}
-        startLabel={set.mode === "mock" ? "模擬試験を始める" : "練習を始める"}
+        startLabel={set.mode === "mock" ? "模擬試験を始める" : set.mode === "applied" ? "応用問題を始める" : "練習を始める"}
         // 結果の画面の「次の回を解く」に使う（ID・種類・分野・番号・名前だけ。問題の ID は送らない）
         sets={pool.sets.map((s) => ({ id: s.id, mode: s.mode, domain: s.domain, number: s.number, title: s.title }))}
         domainLinks={domainLinks(spec, pool.sets, articles)}

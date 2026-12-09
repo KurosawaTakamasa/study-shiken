@@ -42,6 +42,16 @@ export const LENGTH_LIMITS = {
   aib: { question: 350, choice: 90 },
 } as const;
 
+/*
+  応用問題（body の applied が true の問題。2026-12-09。docs/spec/16-aws-aib.md 6章）の長さの目安。
+  本番の試験は、ふつうの練習問題より問題文が長く、状況が込み入った事例で出る（開発者からの情報。2026-12-09）ので、
+  応用問題は「長いこと」が決まりです。ふつうの問題と逆に、短すぎるときにも警告を出します。
+    question    … 問題文の上の目安（超えたら警告）
+    questionMin … 問題文の下の目安（短ければ警告。短い問題は、ふつうの問題として作る）
+    choice      … 選択肢の上の目安
+*/
+export const APPLIED_LENGTH_LIMITS = { question: 900, questionMin: 400, choice: 150 } as const;
+
 /** コードのかたまりの行の目安（SAA 第11節「15行前後まで」）。少し余裕をみて、これを超えたら警告 */
 export const CODE_SOFT_MAX_LINES = 18;
 
@@ -96,7 +106,8 @@ export function checkQuestion(bodyRaw: unknown, keyRaw: unknown, today: string):
   // 情報処理安全確保支援士（sc。2026-12-05 に試験の設定へ足した）の問題は、別の道具（packages/sc-content の形式チェック）で確かめる
   if (!spec || !Object.hasOwn(LENGTH_LIMITS, spec.id))
     return { errors: [`body.exam は "clf"・"saa"・"aib" のどれかにしてください：${String(body.exam)}`], warnings };
-  const limits = LENGTH_LIMITS[spec.id as keyof typeof LENGTH_LIMITS];
+  // 応用問題は長文の事例なので、長さの目安を別に持つ（APPLIED_LENGTH_LIMITS）
+  const limits = body.applied === true ? APPLIED_LENGTH_LIMITS : LENGTH_LIMITS[spec.id as keyof typeof LENGTH_LIMITS];
 
   // ---- body の形 ----
   const idPattern = new RegExp(`^${spec.idPrefix}-\\d{4}$`);
@@ -106,10 +117,14 @@ export function checkQuestion(bodyRaw: unknown, keyRaw: unknown, today: string):
   if (!STATUSES.includes(body.status)) errors.push(`body.status は ${STATUSES.join("・")} のどれかにしてください：${String(body.status)}`);
   if (!isText(body.topic)) errors.push("body.topic（テーマ）が空です");
   if (!isText(body.question)) errors.push("body.question（問題文）が空です");
-  const known = ["id", "exam", "domain", "topic", "level", "status", "question", "code", "choices", "answerCount"];
+  const known = ["id", "exam", "domain", "topic", "level", "status", "question", "code", "choices", "answerCount", "applied"];
   const extra = Object.keys(body).filter((k) => !known.includes(k));
   // 知らない項目は、正解のヒント（メモなど）がうっかりブラウザに送られるおそれがあるので止める（CLAUDE.md のルール1）
   if (extra.length > 0) errors.push(`body に使えない項目があります：${extra.join("・")}（正解や作り方のメモは key に書く）`);
+
+  // 応用問題の印は、書くなら true だけ。難易度は advanced にそろえる（長文の事例問題に、基本の問題はないため）
+  if (body.applied !== undefined && body.applied !== true) errors.push("body.applied は，書くなら true にしてください（応用問題でなければ項目ごと消す）");
+  if (body.applied === true && body.level !== "advanced") errors.push("応用問題（applied）の level は advanced にしてください");
 
   const choices = Array.isArray(body.choices) ? body.choices : [];
   if (!Array.isArray(body.choices) || !choices.every(isText)) errors.push("body.choices は空でない文の並びにしてください");
@@ -174,6 +189,9 @@ export function checkQuestion(bodyRaw: unknown, keyRaw: unknown, today: string):
   // ---- 書き方の目安（警告）----
   if (isText(body.question) && body.question.length > limits.question) {
     warnings.push(`問題文が ${body.question.length} 字あります（目安は ${limits.question} 字まで）`);
+  }
+  if (body.applied === true && isText(body.question) && body.question.length < APPLIED_LENGTH_LIMITS.questionMin) {
+    warnings.push(`応用問題の問題文が ${body.question.length} 字しかありません（目安は ${APPLIED_LENGTH_LIMITS.questionMin} 字から）`);
   }
   choices.forEach((c, i) => {
     if (isText(c) && c.length > limits.choice) warnings.push(`選択肢 ${LABELS[i]} が ${c.length} 字あります（目安は ${limits.choice} 字まで）`);

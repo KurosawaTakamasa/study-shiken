@@ -260,3 +260,55 @@ describe("置いてある問題（apps/clf・apps/saa の content）", () => {
     }
   });
 });
+
+/*
+  応用問題（body の applied。2026-12-09。docs/spec/16-aws-aib.md 6章）。
+  長文の事例問題なので、長さの目安がふつうの問題と違う（上は 900字・選択肢 150字、下は 400字）ことを確かめます。
+*/
+describe("応用問題（applied）の形式チェック", () => {
+  /** 決まりどおりの AIB の応用問題（問題文は 500字ほど） */
+  function validApplied() {
+    const { body, key } = validClf();
+    const choices = ["A", "B", "C", "D"].map((l) => `方針${l}：まず対象の業務を1つに絞って成果の指標を決め，その結果を見てから次の部門へ広げる進め方にする（案${l}）`);
+    return {
+      body: {
+        ...body,
+        id: "aib-9001",
+        exam: "aib",
+        domain: 2,
+        level: "advanced",
+        applied: true,
+        question: `${"ある製造業の企業は，問い合わせ対応に生成 AI を使う計画を立てている。".repeat(14)}最も適切なものはどれですか。`,
+        choices,
+      },
+      key: { ...key, id: "aib-9001", choiceNotes: key.choiceNotes },
+    };
+  }
+
+  it("長い問題文（350字より長い）でも、警告にならない", () => {
+    const { body, key } = validApplied();
+    expect(body.question.length).toBeGreaterThan(450);
+    const r = checkQuestion(body, key, TODAY);
+    expect(r.errors).toEqual([]);
+    expect(r.warnings.filter((w) => w.includes("字"))).toEqual([]);
+  });
+
+  it("印がなければ、同じ問題文は「長い」と警告される", () => {
+    const { body, key } = validApplied();
+    // applied を undefined にすると、JSON にその項目がないのと同じ扱いになる
+    const plain = { ...body, applied: undefined };
+    expect(checkQuestion(plain, key, TODAY).warnings.some((w) => w.includes("目安は 350 字まで"))).toBe(true);
+  });
+
+  it("短すぎる応用問題・900字を超える応用問題は警告", () => {
+    const { body, key } = validApplied();
+    expect(checkQuestion({ ...body, question: "短い問題文。最も適切なものはどれですか。" }, key, TODAY).warnings.some((w) => w.includes("字しかありません"))).toBe(true);
+    expect(checkQuestion({ ...body, question: "あ".repeat(901) }, key, TODAY).warnings.some((w) => w.includes("目安は 900 字まで"))).toBe(true);
+  });
+
+  it("applied は true だけ。level は advanced だけ", () => {
+    const { body, key } = validApplied();
+    expect(checkQuestion({ ...body, applied: false }, key, TODAY).errors.some((e) => e.includes("body.applied"))).toBe(true);
+    expect(checkQuestion({ ...body, level: "basic" }, key, TODAY).errors.some((e) => e.includes("level は advanced"))).toBe(true);
+  });
+});

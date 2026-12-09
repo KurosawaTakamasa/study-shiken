@@ -634,6 +634,134 @@
         "aib-0197",
         "aib-0166"
       ]
+    },
+    {
+      "id": "aib-a1-01",
+      "exam": "aib",
+      "mode": "applied",
+      "domain": 1,
+      "number": 1,
+      "title": "分野1の応用問題 第1回",
+      "minutes": null,
+      "questionIds": [
+        "aib-0211",
+        "aib-0212",
+        "aib-0213",
+        "aib-0214",
+        "aib-0215"
+      ]
+    },
+    {
+      "id": "aib-a1-02",
+      "exam": "aib",
+      "mode": "applied",
+      "domain": 1,
+      "number": 2,
+      "title": "分野1の応用問題 第2回",
+      "minutes": null,
+      "questionIds": [
+        "aib-0216",
+        "aib-0217",
+        "aib-0218",
+        "aib-0219",
+        "aib-0220"
+      ]
+    },
+    {
+      "id": "aib-a2-01",
+      "exam": "aib",
+      "mode": "applied",
+      "domain": 2,
+      "number": 1,
+      "title": "分野2の応用問題 第1回",
+      "minutes": null,
+      "questionIds": [
+        "aib-0221",
+        "aib-0222",
+        "aib-0223",
+        "aib-0224",
+        "aib-0225"
+      ]
+    },
+    {
+      "id": "aib-a2-02",
+      "exam": "aib",
+      "mode": "applied",
+      "domain": 2,
+      "number": 2,
+      "title": "分野2の応用問題 第2回",
+      "minutes": null,
+      "questionIds": [
+        "aib-0226",
+        "aib-0227",
+        "aib-0228",
+        "aib-0229",
+        "aib-0230"
+      ]
+    },
+    {
+      "id": "aib-a3-01",
+      "exam": "aib",
+      "mode": "applied",
+      "domain": 3,
+      "number": 1,
+      "title": "分野3の応用問題 第1回",
+      "minutes": null,
+      "questionIds": [
+        "aib-0231",
+        "aib-0232",
+        "aib-0233",
+        "aib-0234",
+        "aib-0235"
+      ]
+    },
+    {
+      "id": "aib-a3-02",
+      "exam": "aib",
+      "mode": "applied",
+      "domain": 3,
+      "number": 2,
+      "title": "分野3の応用問題 第2回",
+      "minutes": null,
+      "questionIds": [
+        "aib-0236",
+        "aib-0237",
+        "aib-0238",
+        "aib-0239",
+        "aib-0240"
+      ]
+    },
+    {
+      "id": "aib-a4-01",
+      "exam": "aib",
+      "mode": "applied",
+      "domain": 4,
+      "number": 1,
+      "title": "分野4の応用問題 第1回",
+      "minutes": null,
+      "questionIds": [
+        "aib-0241",
+        "aib-0242",
+        "aib-0243",
+        "aib-0244",
+        "aib-0245"
+      ]
+    },
+    {
+      "id": "aib-a4-02",
+      "exam": "aib",
+      "mode": "applied",
+      "domain": 4,
+      "number": 2,
+      "title": "分野4の応用問題 第2回",
+      "minutes": null,
+      "questionIds": [
+        "aib-0246",
+        "aib-0247",
+        "aib-0248",
+        "aib-0249",
+        "aib-0250"
+      ]
     }
   ]
 }

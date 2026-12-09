@@ -3,7 +3,7 @@
 */
 import { describe, expect, it } from "vitest";
 
-import { parseOrderQuery, parseShuffleQuery } from "./single-ui";
+import { parseAppliedQuery, parseOrderQuery, parseShuffleQuery } from "./single-ui";
 
 describe("parseOrderQuery", () => {
   it("知っている出し方を読む", () => {
@@ -24,5 +24,17 @@ describe("parseShuffleQuery（未解答の問題の順番。2026-12-06）", () =
     expect(parseShuffleQuery("")).toBe(false);
     expect(parseShuffleQuery("shuffle=true")).toBe(false);
     expect(parseShuffleQuery("shuffle=0")).toBe(false);
+  });
+});
+
+describe("parseAppliedQuery（応用問題だけ。2026-12-09）", () => {
+  it("applied=1 のときだけ、応用問題だけ", () => {
+    expect(parseAppliedQuery("?applied=1")).toBe(true);
+    expect(parseAppliedQuery("order=wrong&applied=1")).toBe(true);
+  });
+  it("ない・知らない値は、すべての問題", () => {
+    expect(parseAppliedQuery("")).toBe(false);
+    expect(parseAppliedQuery("applied=true")).toBe(false);
+    expect(parseAppliedQuery("applied=0")).toBe(false);
   });
 });

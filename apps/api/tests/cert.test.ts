@@ -683,6 +683,44 @@ describe("AIB（試験の取り違え）", () => {
     expect(await count("CertAnswerHistory WHERE userId = ?", user)).toBe(0);
   });
 
+  /*
+    1問ずつのモードの「応用問題だけ」（2026-12-09）。応用問題（本番レベルの長文の事例問題）があるのは AIB だけ。
+    正解のファイル（getCertQuestion）で、返ってきた問題がどれも応用問題であることを確かめる。
+  */
+  it("AIB の1問ずつ：applied で応用問題だけに絞れる。数も応用問題だけの数になり、正解・解説は混ざらない", async () => {
+    type Single = { questions: Q[]; counts: { total: number }; domainCounts: Record<string, number> };
+    const all = await api.call<Single>("getCertSingle", { exam: "aib" }, user);
+    const applied = await api.call<Single>("getCertSingle", { exam: "aib", applied: true }, user);
+    expect(applied.status).toBe(200);
+    expect(applied.json.questions.length).toBeGreaterThan(0);
+    expect(applied.json.questions.every((q) => getCertQuestion("aib", q.id)?.applied === true)).toBe(true);
+    // 範囲の数・分野ごとの数も、応用問題だけの数（各分野 10問・計 40問）。すべての問題より少ない
+    expect(applied.json.counts.total).toBe(40);
+    expect(applied.json.domainCounts).toEqual({ "1": 10, "2": 10, "3": 10, "4": 10 });
+    expect(all.json.counts.total).toBeGreaterThan(applied.json.counts.total);
+    expect(JSON.stringify(applied.json)).not.toMatch(KEY_FIELDS);
+
+    // 分野・出し方と組み合わせられる
+    const d3 = await api.call<Single>("getCertSingle", { exam: "aib", applied: true, domains: [3], order: "random" }, user);
+    expect(d3.json.counts.total).toBe(10);
+    expect(d3.json.questions.every((q) => q.domain === 3 && getCertQuestion("aib", q.id)?.applied === true)).toBe(true);
+
+    // false・省略は、すべての問題
+    const off = await api.call<Single>("getCertSingle", { exam: "aib", applied: false }, user);
+    expect(off.json.counts.total).toBe(all.json.counts.total);
+  });
+
+  it("applied は true・false だけ。応用問題のない試験（CLF）の true は断る", async () => {
+    const bad = await api.call<{ error: string }>("getCertSingle", { exam: "aib", applied: "1" }, user);
+    expect(bad.status).toBe(400);
+    expect(bad.json.error).toMatch(/応用問題/);
+    const clf = await api.call<{ error: string }>("getCertSingle", { exam: "clf", applied: true }, user);
+    expect(clf.status).toBe(400);
+    expect(clf.json.error).toMatch(/応用問題/);
+    const clfOff = await api.call<{ questions: Q[] }>("getCertSingle", { exam: "clf", applied: false }, user);
+    expect(clfOff.status).toBe(200);
+  });
+
   it("AIB のマイページは、記録がなければ空（ほかの試験の記録は混ざらない）", async () => {
     const r = await api.call<MyStats>("getCertMyStats", { exam: "aib" }, user);
     expect(r.status).toBe(200);

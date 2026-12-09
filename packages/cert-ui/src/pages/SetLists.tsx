@@ -10,12 +10,20 @@
 */
 
 import type { CertSet } from "@study-shiken/cert-core/sets";
+import Link from "next/link";
 
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { SetList } from "../components/sets/SetList";
 import { PageHeader } from "../components/ui/Card";
 import { pageMetadata } from "../lib/seo";
 import { mockBasisWord, specOf, weightWord, type CertSite } from "../site";
+
+/**
+ * 分野別の練習の一覧のページ（/practice）の中の、「応用問題」の欄の id。
+ * トップと回のページから「/practice#applied」のリンクでこの欄まで飛ぶので、同じ値を1か所に置いて使い回す
+ * （※ URL の # の後ろ ＝ ページの中の場所の目印。その id の付いた部品のところまで、ブラウザが画面を送る）。
+ */
+export const APPLIED_SECTION_ID = "applied";
 
 /**
  * 試験の名前の小さい行（h1 の中の上の行）。
@@ -95,6 +103,8 @@ export function practiceMetadata(site: CertSite, shortName: string) {
 export function PracticeListPage({ site, sets }: { site: CertSite; sets: readonly CertSet[] }) {
   const spec = specOf(site);
   const practices = sets.filter((s) => s.mode === "practice");
+  // 応用問題の回（ある試験だけ。今は AIB）。なければ、下の「応用問題」の欄は出さない
+  const applieds = sets.filter((s) => s.mode === "applied");
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
       <Breadcrumbs items={[{ name: "トップ", href: "/" }, { name: "分野別の練習", href: "/practice" }]} />
@@ -117,6 +127,30 @@ export function PracticeListPage({ site, sets }: { site: CertSite; sets: readonl
             <SetList exam={site.exam} sets={practices.filter((s) => s.domain === d.id)} testId={`practice-sets-${d.id}`} />
           </section>
         ))}
+        {/*
+          応用問題（2026-12-09。docs/spec/16-aws-aib.md 6章）。本番に近い長文の事例問題だけを集めた回。
+          別のページにせず、この一覧のいちばん下に欄を足す（同じ「時間の制限なしで、分野ごとに解く」回なので）。
+          id は、トップと回のページから「/practice#applied」で、この欄まで飛べるようにするための目印。
+        */}
+        {applieds.length > 0 && (
+          <section id={APPLIED_SECTION_ID} aria-labelledby="applied-title" className="scroll-mt-20">
+            <h2 id="applied-title" className="section-title mb-1">
+              応用問題（本番レベルの長文）
+            </h2>
+            <p className="mb-3 text-sm text-sub">
+              本番の試験に近い、長い文章の事例問題です。関係者の意見や数値、守る条件を読み取って判断します。1回{spec.applied?.total ?? applieds[0].questionIds.length}
+              問で、時間の制限はありません。分野別の練習に慣れてから解くのがおすすめです。各分野の第1回は登録なしで解けます。
+            </p>
+            <SetList exam={site.exam} sets={applieds} testId="applied-sets" />
+            {/* 1問ずつのモードで、応用問題だけを解く入口（?applied=1 で、はじめから「応用問題だけ」を選んでおく。ログインして使う） */}
+            <p className="mt-3 text-sm">
+              <Link href="/single?applied=1" className="font-bold text-navy underline" data-testid="applied-single-link">
+                1問ずつ解いて、すぐに解説を読む（応用問題だけ）
+              </Link>
+              <span className="text-sub">　※ ログインして使います（登録は無料）</span>
+            </p>
+          </section>
+        )}
       </div>
     </main>
   );
