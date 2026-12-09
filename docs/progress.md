@@ -1396,4 +1396,6 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] 確かめ：test（cert-core 110・cert-content 29・api 405・aib 47・clf 48・saa 51・sc 58・portal 88）・型（cert-core・cert-content・api・aib・clf・sc・portal）・lint。E2E は `apps/aib/tests/e2e/applied.spec.ts`（タブ・一覧8回・ゲストで第1回を解く・第2回はログインの案内）
 - [x] 1問ずつのモードで「応用問題だけ」を選べる（開発者の依頼「1問ずつ解くモードで応用だけも選べるようにして」）：条件の画面に「問題の種類」（すべての問題／応用問題だけ。AIB だけに出る）、API `getCertSingle` の `applied`（サーバーでも確かめる。応用問題のない試験の true は 400）、同梱のファイルの応用問題に `applied` の印、`/practice#applied` から `/single?applied=1` のリンク。test：cert-core 112・cert-ui 25・api 407（AIB で応用問題だけ 40問・分野と出し方の組み合わせ・CLF は断る）。`npx next build`（aib）
 - 手元の E2E は、開発サーバーが立ち上がらず流せなかった（25分待って止めた）。dev の CI の E2E で確かめる
+- [x] dev：CI 成功（run 48300365290）。dev のサイトに E2E（applied.spec・guest.spec の11件）すべて通過。API の結合テストに「応用問題の回を提出すると記録が残る（表の mode は practice・見直し・解答中の一覧・マイページ）」を足した（api 408）
+- [x] 本番：main の 8bc7540 で CI 成功（run 48302340330。開発者「そのまま本番まで進めて」）。本番で確かめた：/practice に応用問題の欄と8回・/sets/aib-a1-01 と aib-a4-02 が 200・解く前の HTML に正解と解説なし・sitemap に応用問題の回 8件・トップに応用問題のタブ。IndexNow（--all。9サイトとも 200、aib は 42件）。本番では E2E を流していない（テスト用の利用者がいないため。dev と同じビルド）。ログインして使う1問ずつの「応用問題だけ」の画面は、E2E では見ていない（API の結合テストと単体テストで確かめた）
 - 要確認（16-aws-aib.md 6-4）：C 応用問題を模擬試験にも入れるか（今は入れない）／D 問題数（今は 40問）。2回めの検証役の感想は「本番の中くらい〜やや上（分野3・4）」「やや易〜標準（分野1）」。受験した人の感想で、長さ・難しさを見直す
