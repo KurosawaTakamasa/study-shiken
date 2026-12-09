@@ -2,15 +2,15 @@
   "id": "aib-0191",
   "exam": "aib",
   "domain": 4,
-  "topic": "変革の4つの段階の順番",
+  "topic": "構想の次は小さく試す",
   "level": "basic",
   "status": "reviewed",
-  "question": "試験ガイドは，AI の取り組みを繰り返しながら段階を踏んで進める方法の例として，launch・scale・envision・experiment の4つの段階を挙げている。試験ガイドに例として挙げられているこれらの段階の名前を，進む順に並べたものとして，正しいものはどれですか。",
+  "question": "ある旅館のグループは，AI の活用を「構想（envision）→ 試行（experiment）→ 本番への投入（launch）→ 拡大（scale）」の段階を踏んで進めている。これまでに，経営の目標に合う使い道として「予約の問い合わせへの返信文の下書き」を選び，測る成果も決めた。AI はまだ一度も動かしていない。次に行うこととして，最も適切なものはどれですか。",
   "choices": [
-    "experiment → envision → launch → scale",
-    "envision → launch → experiment → scale",
-    "envision → experiment → launch → scale",
-    "envision → experiment → scale → launch"
+    "グループのすべての旅館で同時に使い始め，問題が出た旅館から順に直していくことにする。",
+    "1つの旅館の一部の問い合わせで小さく試し，実現できるかと成果の見込みを確かめる。",
+    "使い道の候補をもう一度すべて挙げ直し，優先順位と測る成果を最初から決め直すことにする。",
+    "ほかの業務にも同じ AI を広げる計画を作り，全社で使うための運用の体制を先に整える。"
   ],
   "answerCount": 1
 }
