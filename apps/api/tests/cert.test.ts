@@ -710,6 +710,46 @@ describe("AIB（試験の取り違え）", () => {
     expect(off.json.counts.total).toBe(all.json.counts.total);
   });
 
+  /*
+    応用問題の回（aib-a1-01）を、ログインした人が解いて提出する（2026-12-09）。
+    受験の結果の表（CertAttempt）の mode には 'mock'・'practice' しか入らない決まり（CHECK）があるので、
+    応用問題の回は 'practice' で書く（cert-core の storedMode）。ここで 'applied' のまま書くと、提出が DB のエラーで失敗する。
+    記録を書けること・見直しとマイページが読めることを、本物の表の決まりに対して確かめる。
+    ほかのテスト（記録がなければ空、など）に響かないよう、別の利用者で行う。
+  */
+  it("AIB の応用問題の回を提出すると、記録が残る（表の mode は practice。見直し・解答中の一覧・マイページも読める）", async () => {
+    const who = "aib-applied-user";
+    const started = await api.call<Started & { set: { mode: string; title: string } }>("startCertSession", { exam: "aib", setId: "aib-a1-01" }, who);
+    expect(started.status).toBe(200);
+    expect(started.json.set).toMatchObject({ mode: "applied", title: "分野1の応用問題 第1回" });
+    expect(started.json.questions).toHaveLength(5);
+    expect(started.json.minutes).toBeNull();
+    expect(JSON.stringify(started.json)).not.toMatch(KEY_FIELDS);
+
+    // 解答中の一覧（3つの試験で共通の形）では、時間の制限のない練習として出る
+    const progress = await api.call<{ setId: string; mode: string; title: string }[]>("listCertInProgress", { exam: "aib" }, who);
+    expect(progress.status).toBe(200);
+    expect(progress.json[0]).toMatchObject({ setId: "aib-a1-01", mode: "practice", title: "分野1の応用問題 第1回" });
+
+    const submitted = await api.call<Submitted>(
+      "submitCertAttempt",
+      { exam: "aib", sessionId: started.json.sessionId, answers: firstChoices(started.json.questions) },
+      who,
+    );
+    expect(submitted.status).toBe(200);
+    expect(submitted.json.total).toBe(5);
+    const row = await api.db.prepare("SELECT setId, mode, total FROM CertAttempt WHERE userId = ?").bind(who).first();
+    expect(row).toEqual({ setId: "aib-a1-01", mode: "practice", total: 5 });
+    expect(await count("CertAnswerHistory WHERE userId = ?", who)).toBe(5);
+
+    const review = await api.call<{ setId: string; title: string; questions: Q[] }>("getCertReview", { exam: "aib", attemptId: submitted.json.attemptId }, who);
+    expect(review.status).toBe(200);
+    expect(review.json).toMatchObject({ setId: "aib-a1-01", title: "分野1の応用問題 第1回" });
+    const stats = await api.call<MyStats>("getCertMyStats", { exam: "aib" }, who);
+    expect(stats.status).toBe(200);
+    expect(stats.json.attemptCount).toBe(1);
+  });
+
   it("applied は true・false だけ。応用問題のない試験（CLF）の true は断る", async () => {
     const bad = await api.call<{ error: string }>("getCertSingle", { exam: "aib", applied: "1" }, user);
     expect(bad.status).toBe(400);
