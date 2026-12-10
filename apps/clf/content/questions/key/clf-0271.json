@@ -18,7 +18,7 @@
       ],
       "rows": [
         [
-          "A（Amazon EC2 Dedic…）",
+          "A（Amazon EC2 Dedicated Instances）",
           "×",
           "専用の物理サーバーで動きますが，置くサーバーを指定できません。"
         ],
@@ -33,7 +33,7 @@
           "中断されることがあり，物理サーバーも指定できません。"
         ],
         [
-          "D（Amazon EC2 Dedic…）",
+          "D（Amazon EC2 Dedicated Hosts）",
           "◯",
           "置くサーバーを指定でき，起動し直しても同じサーバーで動かせます。"
         ]

@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "FSx for NetApp ONTAP は，NetApp の ONTAP を使うフルマネージドのファイルストレージで，NFS・SMB・iSCSI などの複数のプロトコルで同じデータにアクセスできます。Linux と Windows や macOS の両方から使えるので，データを複製せずに同じボリュームを NFS と SMB で共有できます。オンプレミスのファイルサーバーから，使い方を変えずに移す用途にも向いています。",
+  "explanation": "FSx for NetApp ONTAP は，NetApp の ONTAP を使うフルマネージドのファイルストレージで，NFS・SMB・iSCSI などの複数のプロトコルで同じデータにアクセスできます。Linux・Windows・macOS のどれからも使えるので，データを複製せずに同じボリュームを NFS と SMB で共有できます。オンプレミスのファイルサーバーから，使い方を変えずに移す用途にも向いています。",
   "expl": [
     {
       "t": "p",

@@ -88,7 +88,7 @@
         [
           "ア",
           "×",
-          "SPF は成功しているが，成功したドメイン（mail.example.net）はヘッダの From の example.com とそろっていない（組織が違う）。そろっていない認証の成功は，DMARC の成功にならない。"
+          "SPF は成功しているが，成功したドメイン（mail.example.net）はヘッダの From の example.com とそろっていない（組織が違う）。From とそろっていない認証が成功しても，DMARC は成功にならない。"
         ],
         [
           "イ",
@@ -115,7 +115,7 @@
   "choiceNotes": [
     [
       "ア",
-      "誤り。SPF は成功しているが，成功したドメイン（mail.example.net）はヘッダの From の example.com とそろっていない（組織が違う）。そろっていない認証の成功は，DMARC の成功にならない。"
+      "誤り。SPF は成功しているが，成功したドメイン（mail.example.net）はヘッダの From の example.com とそろっていない（組織が違う）。From とそろっていない認証が成功しても，DMARC は成功にならない。"
     ],
     [
       "イ",

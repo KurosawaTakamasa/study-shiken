@@ -3,7 +3,7 @@
   "answer": [
     "ウ"
   ],
-  "explanation": "ブラウザは同一オリジンポリシーにより，別のオリジンからの応答をスクリプトに読ませない。CORS はサーバが応答ヘッダで読んでよい相手を示すしくみで，Fetch Standard の CORS check（4.10）では，Cookie などの資格情報を付けた要求（credentials mode が include）の場合，Access-Control-Allow-Origin が要求元のオリジンと一致し，かつ Access-Control-Allow-Credentials が true でなければ失敗とする。そのため * や null，API 自身のオリジンでは読ませない。だれにでも資格情報つきの応答を読ませてしまう設定を防ぐためである。",
+  "explanation": "ブラウザは同一オリジンポリシーにより，別のオリジンからの応答をスクリプトに読ませない。CORS はサーバが応答ヘッダで読んでよい相手を示すしくみで，Fetch Standard の CORS check（4.10）では，Cookie などの資格情報を付けた要求（credentials mode が include）の場合，Access-Control-Allow-Origin が要求元のオリジンと一致し，かつ Access-Control-Allow-Credentials が true でなければ失敗とする。そのため，値が * や null，API 自身のオリジンでは，ブラウザは応答を読ませない。資格情報つきで * を認めないのは，だれにでも資格情報つきの応答を読ませてしまう設定を防ぐためである。",
   "expl": [
     {
       "t": "terms",

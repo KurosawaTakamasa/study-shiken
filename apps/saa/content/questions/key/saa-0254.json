@@ -55,7 +55,7 @@
     },
     {
       "t": "point",
-      "text": "ライフサイクルの移行は「滝」の形で下へだけ。S3 Standard-IA・One Zone-IA へは作成から30日たってから。"
+      "text": "ライフサイクルの移行は，滝のように上から下（安いクラス）への一方向だけ。S3 Standard-IA・One Zone-IA へは作成から30日たってから。"
     }
   ],
   "choiceNotes": [

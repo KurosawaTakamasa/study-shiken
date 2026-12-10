@@ -51,7 +51,7 @@
     ],
     [
       "B",
-      "遮断は WAF，DDoS 攻撃は Shield，脅威の検知は GuardDuty で，役割が正しく対応している。"
+      "遮断は WAF，DDoS 攻撃からの保護は Shield，脅威の検知は GuardDuty で，役割が正しく対応している。"
     ],
     [
       "C",

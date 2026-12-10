@@ -3,7 +3,7 @@
   "answer": [
     "D"
   ],
-  "explanation": "AWS Quick（2026年11月に Amazon Quick から改称）は、Amazon QuickSight から発展したサービスで、QuickSight は Quick の中のBI（ビジネスインテリジェンス：データを可視化・分析して意思決定に役立てること）の機能 Quick Sight として続いています。既存の QuickSight の API・SDK・連携は変更なしで動くため、ダッシュボードを作り直す必要はありません。Quick Sight は対話型のダッシュボードやレポート、自然な文章でのデータの質問などを提供します。QuickSight が提供を終了したわけではなく、Bedrock は基盤モデルを使うためのサービスでBIツールではありません。Kiro は開発者向けのAIの開発環境で、QuickSight の移行先ではありません。Quick Index は社内の文書やデータをつないでAIの回答の根拠にする機能で、QuickSight の新しい名前ではありません。ポイント：Amazon QuickSight → AWS Quick の Quick Sight（BIの部分）。Quick にはほかに Flows・Automate・Index・Research などの機能がある。",
+  "explanation": "AWS Quick（2026年11月に Amazon Quick から改称）は、Amazon QuickSight から発展したサービスで、QuickSight は Quick の中のBI（ビジネスインテリジェンス：データを可視化・分析して意思決定に役立てること）の機能 Quick Sight として続いています。既存の QuickSight の API・SDK・連携は変更なしで動くため、ダッシュボードを作り直す必要はありません。Quick Sight は対話型のダッシュボードやレポート、自然な文章でのデータの質問などを提供します。QuickSight は提供を終了していません。また、Bedrock は基盤モデルを使うためのサービスで、BIツールではありません。Kiro は開発者向けのAIの開発環境で、QuickSight の移行先ではありません。Quick Index は社内の文書やデータをつないでAIの回答の根拠にする機能で、QuickSight の新しい名前ではありません。ポイント：Amazon QuickSight → AWS Quick の Quick Sight（BIの部分）。Quick にはほかに Flows・Automate・Index・Research などの機能がある。",
   "expl": [
     {
       "t": "p",

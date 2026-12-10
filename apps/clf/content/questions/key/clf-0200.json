@@ -41,7 +41,7 @@
     },
     {
       "t": "point",
-      "text": "コンテナ＋サーバーを管理しない → AWS Fargate（ECS・EKS の起動タイプ）。"
+      "text": "コンテナ＋サーバーを管理しない → AWS Fargate（ECS・EKS で使えるコンピューティングエンジン）。"
     }
   ],
   "choiceNotes": [

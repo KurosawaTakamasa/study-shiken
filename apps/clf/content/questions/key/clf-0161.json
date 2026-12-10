@@ -3,7 +3,7 @@
   "answer": [
     "A"
   ],
-  "explanation": "AWS Trusted Advisor は，AWS の環境を調べ，費用の節約・可用性や性能の向上・セキュリティの穴をふさぐ機会があるときに推奨を出すサービスです。Amazon Inspector は EC2 や Lambda などのソフトウェアの脆弱性を調べるもので，費用などアカウント全体の観点は扱いません。",
+  "explanation": "AWS Trusted Advisor は，AWS の環境を調べ，費用の節約・可用性や性能の向上・セキュリティの穴をふさぐことにつながる点を見つけ，推奨を出すサービスです。Amazon Inspector は EC2 や Lambda などのソフトウェアの脆弱性を調べるもので，費用などアカウント全体の観点は扱いません。",
   "expl": [
     {
       "t": "p",

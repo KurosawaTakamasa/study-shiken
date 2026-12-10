@@ -20,7 +20,7 @@
         [
           "A（Amazon EventBridge）",
           "◯",
-          "ルールでイベントを条件に合わせて振り分けられ，EventBridge の機能の一つの Scheduler で決まった時刻の実行もできます。"
+          "ルールでイベントを条件に合わせて振り分けられ，EventBridge の機能の一つである Scheduler で決まった時刻の実行もできます。"
         ],
         [
           "B（Amazon SQS）",

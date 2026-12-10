@@ -3,7 +3,7 @@
   "answer": [
     "D"
   ],
-  "explanation": "Amazon SageMaker JumpStart は、事前学習済みの基盤モデルなどを集めた ML ハブで、モデルを選んで自分のアカウント内のエンドポイントにデプロイしたり、ファインチューニングしたりできます。インスタンスの種類などのインフラ設定を細かく制御できるのが特徴です。PartyRock はノーコードで生成AIアプリを試す場、Amazon Q Business は社内向けの生成AIアシスタント、Bedrock のプレイグラウンドはモデルを試す画面で、細かいインフラ制御には向きません。なお、Amazon Q Business は2026年7月30日から新しい利用者の受け付けを終えており、AWS は後継として Amazon Quick を案内しています。ポイント：「自分のアカウントにデプロイして細かく制御」は JumpStart。",
+  "explanation": "Amazon SageMaker JumpStart は、事前学習済みの基盤モデルなどを集めた ML ハブで、モデルを選んで自分のアカウント内のエンドポイントにデプロイしたり、ファインチューニングしたりできます。インスタンスの種類などのインフラ設定を細かく制御できるのが特徴です。PartyRock はノーコードで生成AIアプリを試す場、Amazon Q Business は社内向けの生成AIアシスタント、Bedrock のプレイグラウンドはモデルを試す画面で、細かいインフラ制御には向きません。なお、Amazon Q Business は2026年7月30日から新しい利用者の受け付けを終えており、AWS は後継として AWS Quick（Amazon Quick から改称）を案内しています。ポイント：「自分のアカウントにデプロイして細かく制御」は JumpStart。",
   "expl": [
     {
       "t": "p",
@@ -46,7 +46,7 @@
     },
     {
       "t": "p",
-      "text": "なお、Amazon Q Business は2026年7月30日から新しい利用者の受け付けを終えており、AWS は後継として Amazon Quick を案内しています。"
+      "text": "なお、Amazon Q Business は2026年7月30日から新しい利用者の受け付けを終えており、AWS は後継として AWS Quick（Amazon Quick から改称）を案内しています。"
     },
     {
       "t": "point",

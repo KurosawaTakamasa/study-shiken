@@ -3,7 +3,7 @@
   "answer": [
     "B"
   ],
-  "explanation": "Amazon Nova Micro はテキストだけを扱う、Nova のなかで最も速く低コストのモデルで、大量のテキスト分類に向きます。Amazon Nova 2 Sonic は音声を聞いて音声で答える speech-to-speech（音声から音声へ）のモデルで、リアルタイムの音声会話のアプリケーションを作れます。Amazon Nova Multimodal Embeddings は、テキスト・画像・動画などを同じ空間の埋め込み（意味を表す数値の並び）に変えるモデルで、種類の違うデータをまとめて意味で検索できます。1つめの選択肢はモデルの用途が入れ替わっています。Amazon Titan Text Embeddings V2 はテキストの埋め込みを作るモデルで分類の答えは出さず、Amazon Translate は翻訳、Amazon Polly はテキストの読み上げで、音声の会話や画像・動画の埋め込みはできません。Amazon Comprehend はテキストの分析、Amazon Rekognition は画像・動画の分析のサービスで、音声の会話や横断的な埋め込みには使えません。なお、画像生成の Nova Canvas と動画生成の Nova Reel は2026年9月30日で提供を終了しています。ポイント：テキストを安く速く処理するなら Nova Micro、音声の会話は Nova Sonic、画像・動画も含めた意味検索は Nova Multimodal Embeddings。",
+  "explanation": "Amazon Nova Micro はテキストだけを扱う、Nova のなかで最も速く低コストのモデルで、大量のテキスト分類に向きます。Amazon Nova 2 Sonic は音声を聞いて音声で答える speech-to-speech（音声から音声へ）のモデルで、リアルタイムの音声会話のアプリケーションを作れます。Amazon Nova Multimodal Embeddings は、テキスト・画像・動画などを同じ空間の埋め込み（意味を表す数値の並び）に変えるモデルで、種類の違うデータをまとめて意味で検索できます。1つめの選択肢はモデルの用途が入れ替わっています。Amazon Titan Text Embeddings V2 はテキストの埋め込みを作るモデルで分類の答えは出さず、Amazon Translate は翻訳、Amazon Polly はテキストの読み上げで、音声の会話や画像・動画の埋め込みはできません。Amazon Comprehend はテキストの分析、Amazon Rekognition は画像・動画の分析のサービスで、音声の会話や、種類の違うデータをまとめた埋め込みには使えません。なお、画像生成の Nova Canvas と動画生成の Nova Reel は2026年9月30日で提供を終了しています。ポイント：テキストを安く速く処理するなら Nova Micro、音声の会話は Nova 2 Sonic、画像・動画も含めた意味検索は Nova Multimodal Embeddings。",
   "expl": [
     {
       "t": "p",
@@ -70,7 +70,7 @@
     },
     {
       "t": "point",
-      "text": "テキストを安く速く処理するなら **Nova Micro**、音声の会話は **Nova Sonic**、画像・動画も含めた意味検索は **Nova Multimodal Embeddings**。"
+      "text": "テキストを安く速く処理するなら **Nova Micro**、音声の会話は **Nova 2 Sonic**、画像・動画も含めた意味検索は **Nova Multimodal Embeddings**。"
     }
   ],
   "choiceNotes": [

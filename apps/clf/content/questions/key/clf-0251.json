@@ -3,7 +3,7 @@
   "answer": [
     "A"
   ],
-  "explanation": "AWS Quick Sight は，データからグラフやダッシュボード，レポートを作って共有できるビジネスインテリジェンス（BI）のサービスです。AWS が提供するサービスなので，BI のサーバーを自分たちで管理する必要はありません。試験ガイドでは Amazon Quick Sight の名前で出てきますが，2026年11月に AWS Quick Sight（AWS Quick の BI の機能）へ名前が変わりました。",
+  "explanation": "AWS Quick Sight は，データからグラフやダッシュボード，レポートを作って共有できるビジネスインテリジェンス（BI）のサービスです。サーバーの運用を AWS が行うフルマネージドのサービスなので，BI のサーバーを自分たちで管理する必要はありません。試験ガイドでは Amazon Quick Sight の名前で出てきますが，2026年11月に AWS Quick Sight（AWS Quick の BI の機能）へ名前が変わりました。",
   "expl": [
     {
       "t": "p",

@@ -3,7 +3,7 @@
   "answer": [
     "A"
   ],
-  "explanation": "AWS Schema Conversion Tool（SCT）は，データベースのスキーマを別の種類のデータベースエンジンの形に変換するツールです。Oracle から Aurora PostgreSQL のように種類が違う移行では，まずスキーマを変換し，その後にデータを AWS DMS などで移します。自動で変換できない部分は，手で直すための情報が示されます。なお，同じ変換は AWS DMS の機能の DMS Schema Conversion（SCT の変換のしくみをもとにした，マネージドの機能）でも行えます。",
+  "explanation": "AWS Schema Conversion Tool（SCT）は，データベースのスキーマを別の種類のデータベースエンジンの形に変換するツールです。Oracle から Aurora PostgreSQL のように種類が違う移行では，まずスキーマを変換し，その後にデータを AWS DMS などで移します。自動で変換できない部分は，手で直すための情報が示されます。なお，同じ変換は，AWS DMS の機能である DMS Schema Conversion（SCT の変換のしくみをもとにしたマネージドの機能）でも行えます。",
   "expl": [
     {
       "t": "p",

@@ -4,7 +4,7 @@
     "B",
     "D"
   ],
-  "explanation": "(1) の不審なAPI呼び出しや認証情報の悪用は、CloudTrail のログなどを機械学習で分析して脅威を検出する GuardDuty が担当します。(2) の検出結果の集約とセキュリティ基準（ベストプラクティスの管理策の集まり）に照らした評価は Security Hub の役割です。Macie は S3 内の機密データ（個人情報など）の発見が目的で、API呼び出しの異常は見ません。Inspector はEC2やコンテナイメージ、Lambda の脆弱性スキャンが目的です。Trusted Advisor は推奨事項のチェックはしますが、他サービスの検出結果を全アカウント分集約する仕組みではありません。なお、2025年に従来の Security Hub は AWS Security Hub CSPM に改称され、基準に照らした評価はその機能として提供されています（試験では Security Hub として出題される想定）。ポイント：脅威検出＝GuardDuty、機密データ＝Macie、脆弱性＝Inspector、集約と基準評価＝Security Hub。",
+  "explanation": "(1) の不審なAPI呼び出しや認証情報の悪用は、CloudTrail のログなどを機械学習で分析して脅威を検出する GuardDuty が担当します。(2) の検出結果の集約とセキュリティ基準（ベストプラクティスの管理策の集まり）に照らした評価は Security Hub の役割です。Macie は S3 内の機密データ（個人情報など）の発見が目的で、API呼び出しの異常は見ません。Inspector はEC2やコンテナイメージ、Lambda の脆弱性スキャンが目的です。Trusted Advisor は推奨事項のチェックはしますが、他サービスの検出結果を全アカウント分集約する仕組みではありません。なお、2025年に従来の Security Hub は AWS Security Hub CSPM に改称され、基準に照らした評価はその機能として提供されています（この問題では、従来の名前の Security Hub で表しています）。ポイント：脅威検出＝GuardDuty、機密データ＝Macie、脆弱性＝Inspector、集約と基準評価＝Security Hub。",
   "expl": [
     {
       "t": "p",
@@ -47,7 +47,7 @@
     },
     {
       "t": "p",
-      "text": "なお、2025年に従来の Security Hub は **AWS Security Hub CSPM** に改称され、基準に照らした評価はその機能として提供されています（試験では Security Hub として出題される想定）。"
+      "text": "なお、2025年に従来の Security Hub は **AWS Security Hub CSPM** に改称され、基準に照らした評価はその機能として提供されています（この問題では、従来の名前の Security Hub で表しています）。"
     },
     {
       "t": "point",

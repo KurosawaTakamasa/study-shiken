@@ -3,7 +3,7 @@
   "answer": [
     "A"
   ],
-  "explanation": "Amazon Bedrock にはモデル呼び出しログ記録（Model invocation logging）の機能があり、有効にするとリクエストとレスポンスの内容を Amazon CloudWatch Logs や Amazon S3 に保存できます。これにより、不適切な利用の調査や品質の確認が可能になります。CloudTrail も API 呼び出しの記録はしますが、プロンプトや応答の本文を確認する目的にはこちらの機能を使います。Artifact、Trusted Advisor、Inspector には入出力を記録する機能はありません。ポイント：「プロンプトと応答の中身を残す」→Bedrock の呼び出しログ記録。",
+  "explanation": "Amazon Bedrock にはモデル呼び出しログ記録（Model invocation logging）の機能があり、有効にするとリクエストとレスポンスの内容を Amazon CloudWatch Logs や Amazon S3 に保存できます。これにより、不適切な利用の調査や品質の確認が可能になります。CloudTrail も API 呼び出しの記録はしますが、プロンプトや応答の本文を確認するにはモデル呼び出しログ記録を使います。Artifact、Trusted Advisor、Inspector には入出力を記録する機能はありません。ポイント：「プロンプトと応答の中身を残す」→Bedrock の呼び出しログ記録。",
   "expl": [
     {
       "t": "p",
@@ -11,7 +11,7 @@
     },
     {
       "t": "p",
-      "text": "これにより、不適切な利用の調査や品質の確認が可能になります。CloudTrail も API 呼び出しの記録はしますが、プロンプトや応答の本文を確認する目的にはこちらの機能を使います。"
+      "text": "これにより、不適切な利用の調査や品質の確認が可能になります。CloudTrail も API 呼び出しの記録はしますが、プロンプトや応答の本文を確認するにはモデル呼び出しログ記録を使います。"
     },
     {
       "t": "table",

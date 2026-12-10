@@ -3,7 +3,7 @@
   "answer": [
     "D"
   ],
-  "explanation": "バージョニングを有効にしたバケットでは，ライフサイクルのルールの NoncurrentVersionExpiration で，古く（最新でなく）なってから指定の日数を過ぎたバージョンを完全に削除できます。AbortIncompleteMultipartUpload では，開始から指定の日数のうちに完了しないマルチパートアップロードを中止し，残った部品を削除できます。公式は，費用を下げるために AbortIncompleteMultipartUpload のルールを設定することを勧めています。どちらもルールを1度作れば S3 が自動で行うので，運用の手間が最も少なくなります。",
+  "explanation": "バージョニングを有効にしたバケットでは，ライフサイクルのルールの NoncurrentVersionExpiration で，古く（最新でなく）なってから指定の日数を過ぎたバージョンを完全に削除できます。AbortIncompleteMultipartUpload では，開始から指定の日数のうちに完了しないマルチパートアップロードを中止し，残った部品を削除できます。AWS は，費用を下げるために AbortIncompleteMultipartUpload のルールを設定することを勧めています。どちらもルールを1度作れば S3 が自動で行うので，運用の手間が最も少なくなります。",
   "expl": [
     {
       "t": "p",

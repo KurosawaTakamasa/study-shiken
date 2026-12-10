@@ -7,7 +7,7 @@
   "expl": [
     {
       "t": "p",
-      "text": "ライセンスの **使用数の追跡と上限** は **AWS License Manager**（ハードリミットで超える起動を止める）。コア単位のライセンスを持ち込む土台は **Dedicated Hosts**。"
+      "text": "ライセンスの **使用数の追跡と上限** は **AWS License Manager** で管理します（ハードリミットで超える起動を止めます）。コア単位のライセンスを持ち込む土台は **Dedicated Hosts** です。"
     },
     {
       "t": "table",

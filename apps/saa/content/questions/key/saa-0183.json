@@ -7,7 +7,7 @@
   "expl": [
     {
       "t": "p",
-      "text": "**FSx for Windows File Server** は，SMB と Active Directory の連携をそのまま使える，フルマネージドの Windows のファイルサーバーです。今のコードやツール，使い方を変えずに移せます。"
+      "text": "**FSx for Windows File Server** は，SMB と Active Directory の連携をそのまま使える，フルマネージドの Windows のファイルサーバーです。社員の使い方を変えずに移せます。"
     },
     {
       "t": "table",
