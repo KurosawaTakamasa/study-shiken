@@ -3,7 +3,7 @@
   "answer": [
     "A"
   ],
-  "explanation": "Amazon SageMaker JumpStart は、基盤モデルを含む多数の事前学習済みモデルや、よくあるユースケース向けのソリューションテンプレートを提供する機能です。モデルを選んで数回の操作でデプロイしたり、自社データでファインチューニング（微調整：既存モデルを追加学習させて用途に合わせること）したりできます。Ground Truth はラベル付け、Data Wrangler はデータの前処理、Model Monitor は本番モデルの監視の機能です。なお、Amazon SageMaker の Ground Truth と Model Monitor は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。ポイント：「Jump Start＝一気に始める」ための学習済みモデル集。",
+  "explanation": "Amazon SageMaker JumpStart は、基盤モデルを含む多数の事前学習済みモデルや、よくあるユースケース向けのソリューションテンプレートを提供する機能です。モデルを選んで数回の操作でデプロイしたり、自社データでファインチューニング（微調整：既存モデルを追加学習させて用途に合わせること）したりできます。Ground Truth はラベル付け、Data Wrangler はデータの前処理、Model Monitor は本番モデルの監視の機能です。なお、Amazon SageMaker の Ground Truth と Model Monitor は、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。ポイント：「Jump Start＝一気に始める」ための学習済みモデル集。",
   "expl": [
     {
       "t": "p",
@@ -48,7 +48,7 @@
     },
     {
       "t": "p",
-      "text": "なお、Amazon SageMaker の Ground Truth と Model Monitor は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。"
+      "text": "なお、Amazon SageMaker の Ground Truth と Model Monitor は、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。"
     },
     {
       "t": "point",

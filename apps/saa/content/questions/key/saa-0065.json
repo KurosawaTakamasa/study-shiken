@@ -8,7 +8,7 @@
   "expl": [
     {
       "t": "p",
-      "text": "転送中の暗号化は **経路ごとに HTTPS を強制** します。S3 は **aws:SecureTransport が false を Deny**，ALB は **ACM の証明書で HTTPS リスナー**。保存データの暗号化（SSE-KMS・EBS）とは別のものです。"
+      "text": "転送中の暗号化は **経路ごとに HTTPS を強制** します。S3 では **aws:SecureTransport が false のリクエストを Deny** し，ALB では **ACM の証明書で HTTPS リスナー** を作ります。保存データの暗号化（SSE-KMS・EBS）とは別のものです。"
     },
     {
       "t": "code",

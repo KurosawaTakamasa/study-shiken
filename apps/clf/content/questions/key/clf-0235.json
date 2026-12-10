@@ -4,7 +4,7 @@
     "B",
     "C"
   ],
-  "explanation": "S3 Standard-IA と S3 Glacier Instant Retrieval は，アクセスが少ないデータ向けで，S3 Standard より保存の費用が安く，ミリ秒で取り出せます。そのかわり，取り出しの料金と最小保存期間（Standard-IA は30日，Glacier Instant Retrieval は90日）があります。Glacier Flexible Retrieval と Deep Archive はアーカイブされ，読む前に復元が必要なのでミリ秒では取り出せません。",
+  "explanation": "S3 Standard-IA と S3 Glacier Instant Retrieval は，アクセスが少ないデータ向けで，S3 Standard より保存の費用が安く，ミリ秒で取り出せます。そのかわり，取り出しの料金と最小保存期間（Standard-IA は30日，Glacier Instant Retrieval は90日）があります。Glacier Flexible Retrieval と Deep Archive はデータがアーカイブされ，読む前に復元が必要なのでミリ秒では取り出せません。",
   "expl": [
     {
       "t": "p",
@@ -21,7 +21,7 @@
         [
           "A（S3 Glacier Deep Archive）",
           "×",
-          "アーカイブされ，読む前に復元が必要なので，ミリ秒では取り出せない。"
+          "データがアーカイブされ，読む前に復元が必要なので，ミリ秒では取り出せない。"
         ],
         [
           "B（S3 Standard-IA）",
@@ -41,7 +41,7 @@
         [
           "E（S3 Glacier Flexible Retrieval）",
           "×",
-          "アーカイブされ，取り出しに数分から数時間かかる。"
+          "データがアーカイブされ，取り出しに数分から数時間かかる。"
         ]
       ]
     },
@@ -53,7 +53,7 @@
   "choiceNotes": [
     [
       "A",
-      "アーカイブされ，読む前に復元が必要なので，ミリ秒では取り出せない。"
+      "データがアーカイブされ，読む前に復元が必要なので，ミリ秒では取り出せない。"
     ],
     [
       "B",
@@ -69,7 +69,7 @@
     ],
     [
       "E",
-      "アーカイブされ，取り出しに数分から数時間かかる。"
+      "データがアーカイブされ，取り出しに数分から数時間かかる。"
     ]
   ],
   "factCheck": {

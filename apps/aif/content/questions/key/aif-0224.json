@@ -3,7 +3,7 @@
   "answer": [
     "B"
   ],
-  "explanation": "Amazon SageMaker Model Cards は、モデルの用途、学習の詳細、評価結果、リスク評価などを記録・共有するための文書化機能で、ガバナンスや監査に役立ちます。Model Monitor は本番モデルのデータ品質やドリフト（データの傾向変化）を監視する機能、JumpStart は事前学習済みモデルやソリューションを使い始めるための機能、Ground Truth はデータのラベル付けを行う機能です。なお、Amazon SageMaker の Model Monitor と Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。ポイント：「モデルの説明書・カルテ」→Model Cards。",
+  "explanation": "Amazon SageMaker Model Cards は、モデルの用途、学習の詳細、評価結果、リスク評価などを記録・共有するための文書化機能で、ガバナンスや監査に役立ちます。Model Monitor は本番モデルのデータ品質やドリフト（データの傾向変化）を監視する機能、JumpStart は事前学習済みモデルやソリューションを使い始めるための機能、Ground Truth はデータのラベル付けを行う機能です。なお、Amazon SageMaker の Model Monitor と Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。ポイント：「モデルの説明書・カルテ」→Model Cards。",
   "expl": [
     {
       "t": "p",
@@ -41,7 +41,7 @@
     },
     {
       "t": "p",
-      "text": "なお、Amazon SageMaker の Model Monitor と Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。"
+      "text": "なお、Amazon SageMaker の Model Monitor と Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。"
     },
     {
       "t": "point",

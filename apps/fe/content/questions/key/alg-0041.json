@@ -75,7 +75,7 @@
     ]
   ],
   "traceTable": {
-    "caption": "n ＝ 30 のとき，isP[i] が true の i のうち 7 までだけ（7 以降は i × i ＞ 30 なので取り除く数はない）",
+    "caption": "n ＝ 30 のとき，isP[i] が true の i のうち 7 までを示す（7 以降は i × i ＞ 30 なので取り除く数はない）",
     "head": [
       "i",
       "i × i",

@@ -9,7 +9,7 @@
     },
     {
       "t": "p",
-      "text": "待ち回数は1ずつ増え，limit に達したら 0 に戻すので，「達したら」は wait ≧ limit（wait が limit と等しい，と同じ）で表せます。wait > limit では，limit より1回多く待ったときに移すことになります。したがって，a は **q[j].peek().wait ≧ limit** です。"
+      "text": "待ち回数は1ずつ増え，limit に達したら 0 に戻すので，「達したら」は wait ≧ limit（ここでは「wait が limit と等しい」と同じ意味）で表せます。wait > limit では，limit より1回多く待ったときに移すことになります。したがって，a は **q[j].peek().wait ≧ limit** です。"
     },
     {
       "t": "p",

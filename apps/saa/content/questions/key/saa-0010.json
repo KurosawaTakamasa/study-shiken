@@ -51,7 +51,7 @@
     },
     {
       "t": "point",
-      "text": "大事な操作だけ MFA を求める → その操作を Deny にし，条件に BoolIfExists と aws:MultiFactorAuthPresent が false を書く。"
+      "text": "大事な操作だけ MFA を求める → その操作を Deny にし，条件に BoolIfExists で「aws:MultiFactorAuthPresent が false」と書く。"
     }
   ],
   "choiceNotes": [

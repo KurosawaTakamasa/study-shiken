@@ -40,7 +40,7 @@
         [
           "C（FSx for Windows File Server）",
           "×",
-          "Windows の SMB の共有向けで，Linux の HPC や S3 との連携の役割ではありません。"
+          "Windows の SMB の共有向けで，Linux の HPC や S3 との連携に使うものではありません。"
         ],
         [
           "D（台ごとに取り込む）",
@@ -65,7 +65,7 @@
     ],
     [
       "C",
-      "Windows の SMB の共有向けで，HPC と S3 の連携の役割ではない。"
+      "Windows の SMB の共有向けで，HPC や S3 との連携に使うものではない。"
     ],
     [
       "D",

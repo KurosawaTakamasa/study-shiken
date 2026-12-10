@@ -12,7 +12,7 @@
       "items": [
         "canMake(1, 16) は w[1] ＝ 2 を選んで canMake(2, 14) を呼び出します。",
         "canMake(2, 14) は w[2] ＝ 4 を選んで canMake(3, 10) を調べますが，残りの 5，7，9 からは 10 を作れず false です（途中の canMake(4, 5) などは，7 ＞ 5 なので枝刈りで false）。",
-        "そこで canMake(2, 14) は 4 を選ばない canMake(3, 14) を調べます。5 を選んで canMake(4, 9)，7 を選んだ canMake(5, 2) は 9 ＞ 2 で false，7 を選ばない canMake(5, 9) で 9 を選ぶと canMake(6, 0) が true になります。"
+        "そこで canMake(2, 14) は 4 を選ばない canMake(3, 14) を調べます。5 を選ぶと canMake(4, 9) になります。7 を選んだ canMake(5, 2) は 9 ＞ 2 で false ですが，7 を選ばない canMake(5, 9) で 9 を選ぶと canMake(6, 0) が true になります。"
       ]
     },
     {

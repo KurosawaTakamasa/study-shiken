@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "AWS AI Service Cards は、AWS が提供するAIサービスごとに、想定ユースケースと制限事項、責任あるAIの設計上の考慮事項、デプロイや性能最適化のベストプラクティスをまとめて公開している資料です。Amazon Rekognition の顔照合などについても提供されています。SageMaker Model Cards は利用者が自分のモデルを記録するもの、AWS Artifact はコンプライアンス関連のレポートを入手するサービス、Clarify はバイアス検出と説明の機能です。なお、Amazon SageMaker の Clarify は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。ポイント：AWSのAIサービスの「取扱説明書」は AI Service Cards。",
+  "explanation": "AWS AI Service Cards は、AWS が提供するAIサービスごとに、想定ユースケースと制限事項、責任あるAIの設計上の考慮事項、デプロイや性能最適化のベストプラクティスをまとめて公開している資料です。Amazon Rekognition の顔照合などについても提供されています。SageMaker Model Cards は利用者が自分のモデルを記録するもの、AWS Artifact はコンプライアンス関連のレポートを入手するサービス、Clarify はバイアス検出と説明の機能です。なお、Amazon SageMaker の Clarify は、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。ポイント：AWSのAIサービスの「取扱説明書」は AI Service Cards。",
   "expl": [
     {
       "t": "p",
@@ -49,7 +49,7 @@
     },
     {
       "t": "p",
-      "text": "なお、Amazon SageMaker の Clarify は、2026年7月30日から新しい利用者の受け付けを終えています（保守。すでに使っている利用者は引き続き使えます）。"
+      "text": "なお、Amazon SageMaker の Clarify は、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。"
     },
     {
       "t": "point",
