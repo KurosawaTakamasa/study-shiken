@@ -30,7 +30,7 @@
         [
           "ウ",
           "×",
-          "HttpOnly は JavaScript から読めなくする指定で，blog.example.jp へのリクエストには付いて送られる。"
+          "HttpOnly は JavaScript から読めなくする指定で，Cookie は blog.example.jp へのリクエストにも付いて送られる。"
         ],
         [
           "エ",
@@ -55,7 +55,7 @@
     ],
     [
       "ウ",
-      "誤り。HttpOnly は JavaScript から読めなくする指定で，blog.example.jp へのリクエストには付いて送られる。"
+      "誤り。HttpOnly は JavaScript から読めなくする指定で，Cookie は blog.example.jp へのリクエストにも付いて送られる。"
     ],
     [
       "エ",
