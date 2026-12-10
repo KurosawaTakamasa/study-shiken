@@ -116,7 +116,7 @@
     ]
   ],
   "traceTable": {
-    "caption": "rle(\"AAABCCDDDD\") の，繰返しの1回ごとの値（繰返しの後の行の実行後を最後に載せた）",
+    "caption": "rle(\"AAABCCDDDD\") の，繰返しの1回ごとの値（最後の行は，繰返しの後の行を実行した後の値）",
     "head": [
       "i",
       "i 文字目",

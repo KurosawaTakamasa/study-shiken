@@ -9,7 +9,7 @@
     },
     {
       "t": "p",
-      "text": "rem[i] には，total × ratio[i] を rsum で割ったときの余りを入れます。したがって a は **(total × ratio[i]) mod rsum** です。余りが大きいほど，切り捨てた端数（割った結果の小数部分）が大きいので，そのメンバーから先に1を足します。ratio[i] mod rsum は ratio[i] そのもの（ratio[i] は rsum より小さい）になり，比率の大きい順に配ることになります。"
+      "text": "rem[i] には，total × ratio[i] を rsum で割ったときの余りを入れます。したがって a は **(total × ratio[i]) mod rsum** です。余りが大きいほど，切り捨てた端数（割った結果の小数部分）が大きいので，そのメンバーから先に1を足します。ratio[i] mod rsum は，ratio[i] が rsum より小さいので ratio[i] そのものになり，余りではなく比率の大きい順に配ることになります。"
     },
     {
       "t": "h",
