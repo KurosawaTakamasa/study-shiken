@@ -205,14 +205,17 @@ export function PartResult({
       {/*
         解説の枠。薄い青灰色（#f6f8fb）の地と左の線で、問題文・選択肢と見分けやすくする。
         min-w-0 ＝ 中の表や図が広くても、枠が画面の外へ広がらないようにする（375px の画面のため）。
+        スマホ（640px 未満）では左右の余白を 8px に詰める（max-sm:px-2）。カード・この枠・下の「ほかの選択肢」の枠と、
+        枠が3重に入れ子になり、390px の画面で「ほかの選択肢」の文の幅が 250px まで細くなっていたため（2026-12-12）
       */}
-      <div className="min-w-0 rounded-md border-l-4 border-navy/50 bg-[#f6f8fb] p-3" data-testid="part-explanation">
+      <div className="min-w-0 rounded-md border-l-4 border-navy/50 bg-[#f6f8fb] p-3 max-sm:px-2" data-testid="part-explanation">
         <h4 className={SUBHEAD}>解説</h4>
-        <BlockView blocks={graded.expl} testId="explanation" />
+        {/* tableCards ＝ 解説の表は、スマホでは行ごとのカードにする（BlockView.tsx の説明） */}
+        <BlockView blocks={graded.expl} testId="explanation" tableCards />
         {(wrongPicked.length > 0 || others.length > 0) && (
-          <div className="mt-3 rounded-md border border-line bg-white p-3 text-sm">
+          <div className="mt-3 rounded-md border border-line bg-white p-3 text-sm max-sm:p-2.5">
             <h5 className="mb-1 font-bold text-navy">ほかの選択肢</h5>
-            <ul className="list-disc space-y-1 pl-5">
+            <ul className="list-disc space-y-1 pl-5 max-sm:pl-4">
               {[...wrongPicked, ...others].map((n) => (
                 <li key={n.choice}>
                   {choiceSymbol(n.choice)}
@@ -402,7 +405,8 @@ export function ResultView({
             const isOpen = open.has(item.id);
             return (
               <li key={item.id}>
-                <Card>
+                {/* max-sm:p-3 ＝ スマホでは内側の余白を 12px に詰める（このカードの中に解説の枠が入れ子になり、文の幅が狭くなるため。2026-12-12） */}
+                <Card className="max-sm:p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-bold">
                       {labels.get(item.id)}{" "}

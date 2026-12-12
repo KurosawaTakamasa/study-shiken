@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "Amazon Bedrock AgentCore は、AIエージェント（依頼を自分で手順に分け、ツールを呼び出しながらタスクを進めるしくみ）を、インフラを管理せずに安全に構築・デプロイ・運用するための基盤です。エージェントを動かす実行環境（AgentCore Runtime）や、APIをツールとして接続する機能（AgentCore Gateway）などを組み合わせて使え、Strands Agents などのフレームワークで作ったエージェントも動かせます。ナレッジベースは文書を検索して回答に使うRAG（検索拡張生成）の機能で、予約APIの実行は行いません。ガードレールは有害な入出力や話題を制御する安全対策の機能です。評価（Evaluations）はモデルやRAGの出力の品質を測る機能で、エージェントを動かす場所ではありません。なお、以前のAmazon Bedrock Agents（今のAgents Classic）は保守モードで、新しい利用者は受け付けていません。ポイント：「複数ステップ＋API呼び出しのエージェントを本番で動かす」はAgentCore。",
+  "explanation": "Amazon Bedrock AgentCore は、AIエージェント（依頼を自分で手順に分け、ツールを呼び出しながらタスクを進めるしくみ）を、インフラを管理せずに安全に構築・デプロイ・運用するための基盤です。エージェントを動かす実行環境（AgentCore Runtime）や、APIをツールとして接続する機能（AgentCore Gateway）などを組み合わせて使え、Strands Agents などのフレームワークで作ったエージェントも動かせます。ナレッジベースは文書を検索して回答に使うRAG（検索拡張生成）の機能で、予約APIの実行は行いません。ガードレールは有害な入出力や話題を制御する安全対策の機能です。評価（Evaluations）はモデルやRAGの出力の品質を測る機能で、エージェントを動かす場所ではありません。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：「複数ステップ＋API呼び出しのエージェントを本番で動かす」はAgentCore。",
   "expl": [
     {
       "t": "p",
@@ -62,7 +62,7 @@
     },
     {
       "t": "p",
-      "text": "なお、以前の Amazon Bedrock Agents（今の Agents Classic）は保守モードで、新しい利用者は受け付けていません。"
+      "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
     },
     {
       "t": "point",
@@ -103,14 +103,14 @@
     ],
     "changes": "保守モードのAmazon Bedrock Agents（Agents Classic）を正解にした問題を、Amazon Bedrock AgentCoreを正解にする問題に書き直し。問題文を「作ったエージェントをインフラを管理せずに本番で動かす」に変更し、選択肢から旧Agentsを外した。",
     "availability": {
-      "checked": "2026-12-01",
+      "checked": "2026-12-12",
       "sources": [
         {
           "label": "Amazon Bedrock Agents Classic maintenance mode",
           "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
         }
       ],
-      "changes": "解説の注記が公式の提供状況と合っていることを確かめた（直したところはない）。"
+      "changes": "解説の注記が公式の提供状況と合っていることを確かめた（直したところはない）。（2026-12-12）Agents Classic の注記を、公式の保守モードのページに合わせた共通の文（今後は保守のみ・後継は AgentCore）にそろえた。"
     }
   },
   "choiceNotes": [

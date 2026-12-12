@@ -43,8 +43,11 @@ export type CertPoolQuestion = PoolQuestion;
 /*
   試験の ID → 同梱したファイルの中身。
   JSON の読み込みは配列の中の文字を string としか見ないので、型を付け直します（as unknown as ＝ 型を言い直す書き方）。
+  Partial（＝ すべての試験の分がそろっていなくてよい型）にしているのは、試験の設定（cert-core）に先に足して、
+  API で出すのはあとにする試験があるためです。G検定（gk。2026-12-12）は、問題作りのために設定だけ先に足しました。
+  API で出すのは画面を作るとき（docs/spec/21-g-kentei.md の GK-4）で、それまではここに書かず、requireExam が断ります。
 */
-const POOLS: Readonly<Record<ExamId, PoolFile>> = {
+const POOLS: Readonly<Partial<Record<ExamId, PoolFile>>> = {
   clf: clfPoolJson as unknown as PoolFile,
   saa: saaPoolJson as unknown as PoolFile,
   // AI Business Strategist（2026-12-03）。問題が reviewed になるまでは、回も問題も空のファイル（どの回の ID も「見つからない」になる）
@@ -54,15 +57,27 @@ const POOLS: Readonly<Record<ExamId, PoolFile>> = {
 };
 
 /**
- * 画面から届いた試験の ID を確かめる。知らない値なら例外にする（その先の処理をさせない）。
+ * 画面から届いた試験の ID を確かめる。知らない値・まだ API で出していない試験なら例外にする（その先の処理をさせない）。
  *
  * @param value 画面から届いた値
- * @returns 試験の ID（"clf" | "saa" | "aib" | "sc"）
+ * @returns 試験の ID（"clf" | "saa" | "aib" | "sc"。同梱したファイルがある試験だけ）
  */
 export function requireExam(value: unknown): ExamId {
   const exam = parseExamId(value);
-  if (!exam) throw new ApiError(400, "試験の指定が正しくありません");
+  if (!exam || !POOLS[exam]) throw new ApiError(400, "試験の指定が正しくありません");
   return exam;
+}
+
+/**
+ * 試験の同梱したファイルを返す。
+ *
+ * @param exam 試験の ID（requireExam で確かめたもの）
+ * @returns 同梱したファイルの中身。まだ API で出していない試験なら例外（requireExam を通っていれば来ない）
+ */
+function poolOf(exam: ExamId): PoolFile {
+  const pool = POOLS[exam];
+  if (!pool) throw new ApiError(400, "試験の指定が正しくありません");
+  return pool;
 }
 
 /**
@@ -74,7 +89,7 @@ export function requireExam(value: unknown): ExamId {
  */
 export function getCertSet(exam: ExamId, setId: unknown): CertSet | null {
   if (typeof setId !== "string") return null;
-  const set = POOLS[exam].sets.find((s) => s.id === setId);
+  const set = poolOf(exam).sets.find((s) => s.id === setId);
   // 回のデータに入っている試験の ID も確かめる（ファイルの取り違えがあっても、別の試験の回を出さないため）
   return set && set.exam === exam ? set : null;
 }
@@ -87,7 +102,7 @@ export function getCertSet(exam: ExamId, setId: unknown): CertSet | null {
  * @returns 回の一覧（同梱したファイルの順）
  */
 export function allCertSetRefs(exam: ExamId): Pick<CertSet, "id" | "mode" | "domain" | "number" | "title">[] {
-  return POOLS[exam].sets.map((s) => ({ id: s.id, mode: s.mode, domain: s.domain, number: s.number, title: s.title }));
+  return poolOf(exam).sets.map((s) => ({ id: s.id, mode: s.mode, domain: s.domain, number: s.number, title: s.title }));
 }
 
 /**
@@ -98,7 +113,7 @@ export function allCertSetRefs(exam: ExamId): Pick<CertSet, "id" | "mode" | "dom
  * @returns 問題の並び
  */
 export function certQuestionsOf(exam: ExamId, set: CertSet): CertPoolQuestion[] {
-  const questions = POOLS[exam].questions;
+  const questions = poolOf(exam).questions;
   return set.questionIds.map((id) => {
     // 回の組を作るときに確かめているので、ここに来ることはないはず（来たら、同梱のファイルが壊れている）
     if (!Object.hasOwn(questions, id)) throw new Error(`問題 ${id} が見つかりません`);
@@ -114,7 +129,7 @@ export function certQuestionsOf(exam: ExamId, set: CertSet): CertPoolQuestion[] 
  * @returns 問題。なければ null
  */
 export function getCertQuestion(exam: ExamId, id: unknown): CertPoolQuestion | null {
-  const questions = POOLS[exam].questions;
+  const questions = poolOf(exam).questions;
   // Object.hasOwn ＝ そのオブジェクト自身が持つ項目か。"constructor" のような、元から付いている名前を問題と取り違えないため
   if (typeof id !== "string" || !Object.hasOwn(questions, id)) return null;
   return questions[id];
@@ -127,7 +142,7 @@ export function getCertQuestion(exam: ExamId, id: unknown): CertPoolQuestion | n
  * @returns 問題の並び
  */
 export function allCertQuestions(exam: ExamId): CertPoolQuestion[] {
-  return Object.values(POOLS[exam].questions).sort((a, b) => a.id.localeCompare(b.id));
+  return Object.values(poolOf(exam).questions).sort((a, b) => a.id.localeCompare(b.id));
 }
 
 /**

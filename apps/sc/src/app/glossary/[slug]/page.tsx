@@ -121,7 +121,8 @@ export default async function GlossaryTermPage({ params }: PageProps<"/glossary/
           </p>
         </header>
 
-        <section aria-labelledby="summary" className="rounded-lg border-2 border-navy/30 bg-paper p-5">
+        {/* max-sm:p-3 ＝ スマホでは内側の余白を 12px に詰め、大きな字の要約の文を1行に多く入れる（2026-12-12） */}
+        <section aria-labelledby="summary" className="rounded-lg border-2 border-navy/30 bg-paper p-5 max-sm:p-3">
           <h2 id="summary" className="text-sm font-bold text-sub">
             ひとことで言うと
           </h2>

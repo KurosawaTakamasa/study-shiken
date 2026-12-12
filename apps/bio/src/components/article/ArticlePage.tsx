@@ -161,9 +161,10 @@ export function ArticlePage({
           </p>
         </PageHeader>
 
-        <div className="space-y-8 rounded-md border border-line bg-paper p-5 leading-relaxed max-sm:p-4 sm:p-8">
+        {/* max-sm:p-3 ＝ スマホでは本文の枠の内側の余白を 12px にする（画面の端の余白と重なって、1行に入る文字が少なくなるため。2026-12-12 に 16px から詰めた） */}
+        <div className="space-y-8 rounded-md border border-line bg-paper p-5 leading-relaxed max-sm:p-3 sm:p-8">
           {/* 目次。章の見出しへ、ページの中で移動できる（href="#id" ＝ 同じページの中の、その id の場所へ飛ぶ） */}
-          <nav aria-labelledby="article-toc" className="rounded-md border border-line p-4">
+          <nav aria-labelledby="article-toc" className="rounded-md border border-line p-4 max-sm:p-3">
             <h2 id="article-toc" className="mb-2 font-bold">
               目次
             </h2>
@@ -197,7 +198,7 @@ export function ArticlePage({
             この記事を書いた人。名前は出さず、肩書きだけ（2026-11-23 開発者の決定）。肩書きは生物用の文（2026-11-29 開発者の決定）。
             くわしくは入口のサイトの運営者のページへ。構造化データの著者（AUTHOR）と同じ内容にする。
           */}
-          <section aria-labelledby="article-author" className="rounded-md border border-line p-4">
+          <section aria-labelledby="article-author" className="rounded-md border border-line p-4 max-sm:p-3">
             <h2 id="article-author" className="mb-1 font-bold">
               この記事を書いた人
             </h2>
@@ -343,20 +344,22 @@ export function ArticleTable({ caption, head, rows }: { caption: string; head: s
         <p className="mb-1 text-sm font-bold">{caption}</p>
         <ul className="space-y-2">
           {rows.map((row, i) => (
-            <li key={i} className="rounded-md border border-line p-3 text-sm">
+            <li key={i} className="rounded-md border border-line p-2.5 text-sm">
               <p className="mb-1 font-bold">{row[0]}</p>
               {/*
                 2列の表（「項目｜内容」など）は、列の名前を出さずに中身だけ（毎回「内容」と出ても読む手間が増えるだけのため）。
-                3列以上は dl ＝ 「項目名（dt）と中身（dd）」の組の一覧にする
+                3列以上は dl ＝ 「項目名（dt）と中身（dd）」の組の一覧にする。
+                項目名は中身の文の頭に小さく添える（dt も dd もインライン）。2026-12-12 までは「項目名の列｜中身の列」の2列の格子で、
+                項目名の列の幅だけ中身が細くなり、項目名が長い表では、390px の画面で中身の幅が 77px しかなかった（AIB の記事）
               */}
               {row.length === 2 ? (
                 <p>{row[1]}</p>
               ) : (
-                <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+                <dl className="space-y-1">
                   {row.slice(1).map((cell, j) => (
-                    <div key={j} className="contents">
-                      <dt className="text-xs leading-6 whitespace-nowrap text-sub">{head[j + 1]}</dt>
-                      <dd className="min-w-0">{cell}</dd>
+                    <div key={j}>
+                      <dt className="mr-1.5 inline text-xs text-sub">{head[j + 1]}</dt>
+                      <dd className="inline">{cell}</dd>
                     </div>
                   ))}
                 </dl>
@@ -423,7 +426,8 @@ export function ArticleCta({
   label: string;
 }) {
   return (
-    <aside className="rounded-lg border-2 border-navy/40 bg-[#f3f6fb] p-4">
+    // max-sm:p-3 ＝ スマホでは内側の余白を詰める（本文の枠の中の枠なので、余白が重なって文の幅が狭くなるため。2026-12-12）
+    <aside className="rounded-lg border-2 border-navy/40 bg-[#f3f6fb] p-4 max-sm:p-3">
       <p className="font-bold text-navy">{title}</p>
       <div className="mt-1 text-sm">{children}</div>
       <LinkButton href={href} variant="primary" className="mt-3 w-full sm:w-auto">

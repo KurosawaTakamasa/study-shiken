@@ -124,7 +124,8 @@ export function SnsAnswerPanel({ questionId, optionCount }: { questionId: string
             </p>
           </div>
 
-          <Card as="section" className="mb-6" aria-label="解説">
+          {/* max-sm:p-3 ＝ スマホでは内側の余白を 12px に詰める（このカードの中に解説の枠が入れ子になり、文の幅が狭くなるため。2026-12-12） */}
+          <Card as="section" className="mb-6 max-sm:p-3" aria-label="解説">
             {/* このページの見出しは h1 → h2（解答）なので、解説の中の見出しは h3（ExplanationView の説明） */}
             <ExplanationView questionKey={result.questionKey} headingLevel={3} />
           </Card>

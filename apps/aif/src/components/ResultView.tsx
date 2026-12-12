@@ -264,7 +264,8 @@ export function ResultView({
             const isOpen = open.has(item.id);
             return (
               <li key={item.id}>
-                <Card>
+                {/* max-sm:p-3 ＝ スマホでは内側の余白を 12px に詰める（このカードの中に解説の枠が入れ子になり、文の幅が狭くなるため。2026-12-12） */}
+                <Card className="max-sm:p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     {/* 正誤は色だけでなく「◯」「×」と文字でも示す */}
                     <p className="font-bold">

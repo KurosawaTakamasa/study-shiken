@@ -17,7 +17,7 @@
     ■ 短い文字だけにする理由
       問題文・解説のような長い文まで文節で折り返すと、「動き方を、」だけの行ができるなど、行の右端が大きくでこぼこになり、
       かえって読みにくくなりました（2026-11-30 に iPhone と同じエンジンで確かめた）。長い文は、ふつうの日本語の本と同じく
-      どの文字の間でも折り返し、最後の行に1〜2文字だけ落ちるのは CSS の text-wrap: pretty で防ぎます。
+      どの文字の間でも折り返します（行の右端まで詰める。text-wrap: pretty は Safari で行が短くなるのでやめた。jp-wrap.css の 3）。
       「短い」＝ 見出し・ボタン・リンク・項目名など（ALWAYS）か、かたまりの文字が SHORT_LIMIT 文字以下のもの。
       3. あとから画面が変わったとき（ページの移動・問題の切り替えなど）も、MutationObserver
          （ページの中身が変わったことを知らせてくれるブラウザのしくみ）で知り、新しい文字にも同じことをする
@@ -32,8 +32,18 @@
       React が文字を書き換えたときは、ZWSP が消えるので、3.の監視で入れ直す。
     ・入力欄・プログラムやコードの欄（pre・code）・問題の選択肢など（クラス jp-text）は触らない。
     ・コピーしたときは、ZWSP を取り除いてから貼り付けの文字にする（見えない文字が、貼り付けた先に入らないように）。
-    ・React が画面を組み立て終わる（hydration ＝ サーバーで作った HTML に、ブラウザ側の動きをつなぐこと）前に文字を変えると、
-      「サーバーの HTML と違う」とエラーになるので、ページの読み込みが終わってから始める。
+    ・React が hydration（サーバーで作った HTML に、ブラウザ側の動きをつなぐこと）を済ませていない文字は触らない。
+      下の isHydrated と「■ hydration を待つ理由」を参照。
+
+  ■ hydration を待つ理由（2026-12-13 に直した）
+    hydration のとき、React は「サーバーの HTML の文字」と「自分が作るはずの文字」を比べます。その前に ZWSP を入れると、
+    文字が合わないので React はエラー（Hydration failed）を出し、その部分を作り直します。作り直しのあいだ、
+    ボタンを押しても効かないことがありました（WebKit の開発用サーバーで、生物の1問ずつの「開始する」・情報Ⅰのマーク）。
+    以前は「ページの読み込み（load）が終わってから始める」だけにしていましたが、これでは足りません。
+    <Suspense> で囲まれた部分は、ページ全体とは別に、あとから hydration されるため、load のあとでもまだ済んでいないことがあるからです。
+    そこで、文字1つごとに「React がもう hydration を済ませたか」を確かめ（isHydrated）、済んでいない文字は飛ばして、
+    少しあとにもう一度見に行きます（RETRY_MS ごと、RETRY_MAX 回まで）。
+    hydration は画面の中身を変えないので MutationObserver では気づけず、こうして見に行くしかありません。
 */
 
 import { useEffect } from "react";
@@ -46,8 +56,12 @@ const SKIP = "pre,code,kbd,samp,script,style,noscript,textarea,input,select,opti
 /** 長さに関係なく、いつも文節で折り返すもの（短い文字が入るところ） */
 const ALWAYS = "h1,h2,h3,h4,h5,h6,summary,legend,button,a,label,dt,th,[role=tab]";
 
-/** これ以下の文字数のかたまりは「短い文字」として、文節で折り返す（スマホの1行は15〜20文字ほど。4行くらいまで） */
-const SHORT_LIMIT = 60;
+/**
+ * これ以下の文字数のかたまりは「短い文字」として、文節で折り返す（スマホの1行は20文字ほど。ほぼ1行に収まる長さまで）。
+ * 2026-12-12 に 60 から 24 に下げた。60 だと、解説の「選択肢ごとの理由」のような2〜3行の文まで文節で折り返し、
+ * どの行も右端の数文字ぶん手前で折れていた（開発者の指摘「折り返しが早い」）。2行以上になる文は、行の右端まで詰める。
+ */
+const SHORT_LIMIT = 24;
 
 /**
  * 文字の入っている「かたまり」（段落・見出し・項目など、行を作る要素）を探す。
@@ -65,6 +79,44 @@ function blockOf(el: Element): Element {
 /** 文節の切れ目に印を入れる、と決める画面の幅（jp-wrap.css と同じ 640px 未満） */
 const NARROW = "(width < 40rem)";
 
+/** hydration が済んでいない文字があったとき、もう一度見に行くまでの時間（ミリ秒）と、見に行く回数の上限（合わせて約30秒） */
+const RETRY_MS = 500;
+const RETRY_MAX = 60;
+
+/**
+ * React が、この要素・文字の hydration を済ませたか（＝もう ZWSP を入れても、React の「文字の比べ合わせ」と食い違わないか）。
+ *
+ * React は hydration を済ませた要素と文字に、名前が「__reactFiber$」で始まる印のプロパティを付けます
+ * （React の中の決まりで、公開された機能ではありません。もし将来この名前が変わったら、ここは false を返すだけになり、
+ * iPhone で文節の折り返しが効かなくなる（ふつうの折り返しに戻る）だけで、画面が壊れることはありません）。
+ *
+ * @param node 調べる要素か文字
+ * @returns 印が付いていれば true
+ */
+function hasReactMark(node: Node): boolean {
+  return Object.keys(node).some((k) => k.startsWith("__reactFiber$"));
+}
+
+/**
+ * この文字（テキストノード）は、React の hydration が済んでいるか。
+ *
+ * 次のどちらかなら「済んでいる」とします。
+ *   ・文字そのものに印がある（<p>あ<b>い</b></p> の「あ」のように、ほかの要素と並んだ文字は、文字ごとに印が付く）
+ *   ・すぐ外の要素に印があり、その要素の中身がこの文字だけ（<h2>見出し</h2> のように中身が文字だけのときは、
+ *     React は文字には印を付けず、要素の印を付ける前に中身の文字を比べ終えている）
+ * 「外の要素に印があれば済み」とだけにしないのは、<p> の中に直接 <Suspense> があると、<p> は済んでいても、
+ * <Suspense> の中の文字はまだ済んでいないことがあるからです。
+ * React が作っていない文字（ほかのスクリプトが入れたものなど）は、いつまでも false になり、触りません。
+ *
+ * @param t 調べる文字
+ * @returns 済んでいれば true
+ */
+function isHydrated(t: Text): boolean {
+  if (hasReactMark(t)) return true;
+  const el = t.parentElement;
+  return !!el && el.childNodes.length === 1 && hasReactMark(el);
+}
+
 /**
  * 印を入れる部品。各アプリの layout.tsx に1つ置く。画面には何も出さない。
  *
@@ -78,6 +130,8 @@ export function JpPhrase() {
 
     let stopped = false;
     let observer: MutationObserver | null = null;
+    /** もう一度見に行く予約を取り消す（start の中で中身を入れる。部品が消えるときに呼ぶ） */
+    let clearRetry = () => {};
     /** 自分で入れた後の文字（これと同じなら、もう一度は処理しない。監視が自分の書き換えにも反応するため） */
     const done = new WeakMap<Text, string>();
 
@@ -110,10 +164,15 @@ export function JpPhrase() {
           そこで、
             ・ALWAYS の中の文字は、段落ではなく ALWAYS の要素そのものに data-jp を付ける
             ・段落の文字が長くなったら、その段落の data-jp を外し、前に入れた ZWSP も取り除く
+
+        受け取る値：t 調べる文字
+        返す値：React の hydration がまだで、今回は飛ばしたときだけ true（あとでもう一度見に行く目印）
       */
-      const fix = (t: Text) => {
+      const fix = (t: Text): boolean => {
         const el = t.parentElement;
-        if (!el || done.get(t) === t.data || el.closest(SKIP)) return;
+        if (!el || done.get(t) === t.data || el.closest(SKIP)) return false;
+        // hydration が済むまでは触らない（ファイルの先頭の「■ hydration を待つ理由」）。done にも入れず、次に見に来たときに処理する
+        if (!isHydrated(t)) return true;
         done.set(t, t.data);
         const always = el.closest(ALWAYS);
         const block = blockOf(el);
@@ -124,7 +183,7 @@ export function JpPhrase() {
           const plain = stripPhraseBreaks(t.data);
           if (plain !== t.data) t.data = plain;
           done.set(t, t.data);
-          return;
+          return false;
         }
         const next = insertPhraseBreaks(t.data, parse);
         if (next !== t.data) t.data = next;
@@ -132,12 +191,35 @@ export function JpPhrase() {
         // 印は、ALWAYS の要素か（長い段落の中のリンクなどでも、段落全体には付けない）、短い段落そのものに付ける
         const target = always ?? block;
         if (!target.hasAttribute("data-jp")) target.setAttribute("data-jp", "");
+        return false;
       };
-      /** ある場所より下の、すべてのテキストノードに印を入れる */
+
+      /*
+        hydration がまだで飛ばした文字があったら、RETRY_MS あとにページ全体をもう一度見る（RETRY_MAX 回まで）。
+        済んだ文字は done に入っているので、2回目からは、まだの文字だけが実際に処理されます。
+        上限を決めているのは、React が作っていない文字（ずっと「まだ」のまま）があっても、見に行き続けないようにするためです。
+      */
+      let retries = 0;
+      let retryTimer: number | undefined;
+      const retryLater = () => {
+        if (retryTimer !== undefined || retries >= RETRY_MAX) return;
+        retryTimer = window.setTimeout(() => {
+          retryTimer = undefined;
+          retries += 1;
+          if (!stopped) fixAll(document.body);
+        }, RETRY_MS);
+      };
+      clearRetry = () => window.clearTimeout(retryTimer);
+
+      /** ある場所より下の、すべてのテキストノードに印を入れる（hydration がまだの文字があれば、あとでもう一度） */
       const fixAll = (root: Node) => {
-        if (root.nodeType === Node.TEXT_NODE) return fix(root as Text);
-        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-        for (let n = walker.nextNode(); n; n = walker.nextNode()) fix(n as Text);
+        let waiting = false;
+        if (root.nodeType === Node.TEXT_NODE) waiting = fix(root as Text);
+        else {
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          for (let n = walker.nextNode(); n; n = walker.nextNode()) if (fix(n as Text)) waiting = true;
+        }
+        if (waiting) retryLater();
       };
 
       fixAll(document.body);
@@ -161,7 +243,10 @@ export function JpPhrase() {
       document.addEventListener("copy", onCopy);
     };
 
-    // ページの読み込みが終わってから始める（上の「安全のための決まり」の hydration のため）
+    /*
+      ページの読み込み（load）が終わってから始める。BudouX の読み込みと最初の処理で、ページの表示を遅らせないため。
+      hydration が済んだかどうかは、これでは保証されないので、文字ごとに isHydrated で確かめる。
+    */
     const begin = () => window.setTimeout(() => void start(), 0);
     if (document.readyState === "complete") begin();
     else window.addEventListener("load", begin, { once: true });
@@ -169,6 +254,7 @@ export function JpPhrase() {
     return () => {
       stopped = true;
       observer?.disconnect();
+      clearRetry();
       document.removeEventListener("copy", onCopy);
       window.removeEventListener("load", begin);
     };

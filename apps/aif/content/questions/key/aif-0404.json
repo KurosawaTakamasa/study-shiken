@@ -3,7 +3,7 @@
   "answer": [
     "D"
   ],
-  "explanation": "Amazon Bedrock Flows は、プロンプト、基盤モデル、Knowledge Bases、条件分岐、Lambda 関数などをノード（処理の部品）として線でつなぎ、決まった順番で動くワークフローを画面上で組み立てて実行できる機能です。入力の種類によって使うモデルを分ける処理も、条件分岐のノードで表せます。Amazon Bedrock Agents は、基盤モデルが自分で手順を考えてツールを呼び出すしくみで（現在の名前は Amazon Bedrock Agents Classic で、2026年7月30日から新規の受付を終えています）、あらかじめ決めた手順どおりに動かしたい今回の要件とは考え方が異なります。Amazon Bedrock Prompt Management はプロンプトを作成・保存し、バージョンを管理する機能で、Flows の中で部品として使えますが、処理の流れ全体は組み立てられません。Amazon Bedrock Guardrails は、有害な内容や個人情報などを入出力から防ぐ機能です。ポイント：決めた手順を画面でつなぐなら Bedrock Flows、手順をモデルに考えさせるなら Bedrock Agents。",
+  "explanation": "Amazon Bedrock Flows は、プロンプト、基盤モデル、Knowledge Bases、条件分岐、Lambda 関数などをノード（処理の部品）として線でつなぎ、決まった順番で動くワークフローを画面上で組み立てて実行できる機能です。入力の種類によって使うモデルを分ける処理も、条件分岐のノードで表せます。Amazon Bedrock Agents は、基盤モデルが自分で手順を考えてツールを呼び出すしくみで、あらかじめ決めた手順どおりに動かしたい今回の要件とは考え方が異なります。Amazon Bedrock Prompt Management はプロンプトを作成・保存し、バージョンを管理する機能で、Flows の中で部品として使えますが、処理の流れ全体は組み立てられません。Amazon Bedrock Guardrails は、有害な内容や個人情報などを入出力から防ぐ機能です。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：決めた手順を画面でつなぐなら Bedrock Flows、手順をモデルに考えさせるなら Bedrock Agents。",
   "expl": [
     {
       "t": "p",
@@ -45,7 +45,7 @@
     },
     {
       "t": "p",
-      "text": "Amazon Bedrock Agents の現在の名前は Amazon Bedrock Agents Classic で、2026年7月30日から新規の受付を終えています。"
+      "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
     },
     {
       "t": "point",
@@ -96,14 +96,14 @@
     ],
     "changes": "解説に、Amazon Bedrock Agents が今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新規の受付を終えていることを補足した（選択肢の名前は試験で使われる名前のまま）。",
     "availability": {
-      "checked": "2026-12-01",
+      "checked": "2026-12-12",
       "sources": [
         {
           "label": "Amazon Bedrock Agents Classic maintenance mode",
           "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
         }
       ],
-      "changes": "解説の注記が公式の提供状況と合っていることを確かめた（直したところはない）。"
+      "changes": "解説の注記が公式の提供状況と合っていることを確かめた（直したところはない）。（2026-12-12）Agents Classic の注記を、公式の保守モードのページに合わせた共通の文（今後は保守のみ・後継は AgentCore）にそろえた。"
     }
   }
 }

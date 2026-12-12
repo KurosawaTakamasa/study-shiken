@@ -567,7 +567,8 @@ export function SingleView({ exam }: { exam: ExamId }) {
       )}
 
       {q && busy !== "load" && (
-        <Card as="section" aria-labelledby="single-q" data-testid="question">
+        // max-sm:p-3 ＝ スマホでは内側の余白を 12px に詰める（このカードの中に解説の枠が入れ子になり、文の幅が狭くなるため。2026-12-12）
+        <Card as="section" aria-labelledby="single-q" className="max-sm:p-3" data-testid="question">
           <p className="mb-1 text-xs text-sub">
             分野{q.domain}：{domainName(spec, q.domain)}（{q.topic}）
           </p>
@@ -594,12 +595,13 @@ export function SingleView({ exam }: { exam: ExamId }) {
               const isAns = graded?.answer.includes(label) ?? false;
               return (
                 <li key={label}>
+                  {/* max-sm:gap-2 max-sm:px-2.5 ＝ スマホでは、記号の後ろのすき間と左右の余白を少し詰め、選択肢の文の幅を広く取る（2026-12-12） */}
                   <button
                     type="button"
                     aria-pressed={on}
                     disabled={!!graded}
                     onClick={() => toggle(label)}
-                    className={`flex min-h-11 w-full items-start gap-3 rounded-md border-2 px-3 py-2 text-left focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel ${
+                    className={`flex min-h-11 w-full items-start gap-3 rounded-md border-2 px-3 py-2 text-left max-sm:gap-2 max-sm:px-2.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel ${
                       graded && isAns ? "border-ok bg-green-50" : on ? "border-sel bg-blue-50" : "border-line bg-white hover:border-navy"
                     }`}
                   >

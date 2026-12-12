@@ -48,8 +48,8 @@ export function LegalPage({
         ]}
       />
       <PageHeader title={title} />
-      {/* 法律の文章は長いので、行の間を広めにして読みやすくする */}
-      <div className="space-y-6 rounded-md border border-line bg-paper p-5 leading-relaxed sm:p-8">{children}</div>
+      {/* 法律の文章は長いので、行の間を広めにして読みやすくする。スマホでは左右の余白を 12px に詰めて、1行に入る文字を増やす（max-sm:p-3。2026-12-12） */}
+      <div className="space-y-6 rounded-md border border-line bg-paper p-5 leading-relaxed max-sm:p-3 sm:p-8">{children}</div>
       <p className="mt-4 text-right text-sm text-sub">{updated}</p>
     </main>
   );

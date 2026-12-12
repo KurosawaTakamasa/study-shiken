@@ -3,15 +3,15 @@
   "answer": [
     "D"
   ],
-  "explanation": "Amazon Q in QuickSight は、BI サービスである Amazon QuickSight に組み込まれた生成AI機能で、自然な文章で質問するとデータに基づく回答やグラフ、ダッシュボード、データの要約（ストーリー）を作成できます。SQL などの専門知識がない業務担当者でもデータ分析ができるようになります。なお、Amazon QuickSight は現在、AWS Quick の機能の1つである AWS Quick Sight として提供されています。Amazon Athena は SQL で S3 のデータを分析するサービス、Amazon Q Developer は開発者向け、Bedrock Agents はタスクを自動実行するエージェントを作る機能です。なお、Amazon Q Developer の IDE プラグインは2027年4月30日に提供を終える予定で、AWS は後継として Kiro を案内しています。また、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：「自然な文章でグラフ・ダッシュボード」は Q in QuickSight。",
+  "explanation": "AWS Quick Sight の生成BI は、AWS Quick の BI（データを集計・可視化して意思決定に役立てること）の機能である AWS Quick Sight に組み込まれた生成AIの機能で、自然な文章で質問するとデータに基づく回答やグラフ、ダッシュボード、データの要約（エグゼクティブサマリーやデータストーリー）を作成できます。SQL などの専門知識がない業務担当者でもデータ分析ができるようになります。なお、AWS Quick Sight は以前の Amazon QuickSight で、2026年11月に Amazon Quick Sight から今の名前に変わりました（AWS の資料では、この生成AIの機能を Amazon Q in Quick とも呼んでいます。試験の出題範囲の一覧では Amazon Quick の名前で出てきます）。Amazon Athena は SQL で S3 のデータを分析するサービス、Amazon Q Developer は開発者向け、Bedrock Agents はタスクを自動実行するエージェントを作る機能です。なお、Amazon Q Developer の IDE プラグインは2027年4月30日に提供を終える予定で、AWS は後継として Kiro を案内しています。また、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：「自然な文章でグラフ・ダッシュボード」は AWS Quick Sight の生成BI。",
   "expl": [
     {
       "t": "p",
-      "text": "**Amazon Q in QuickSight** は、BI サービスである Amazon QuickSight に組み込まれた **生成AI機能** です。自然な文章で質問すると、データに基づく回答やグラフ、ダッシュボード、データの要約（ストーリー）を作成できます。"
+      "text": "**AWS Quick Sight の生成BI** は、AWS Quick の BI の機能である AWS Quick Sight に組み込まれた **生成AIの機能** です。自然な文章で質問すると、データに基づく回答やグラフ、ダッシュボード、データの要約（エグゼクティブサマリーやデータストーリー）を作成できます。"
     },
     {
       "t": "p",
-      "text": "SQL などの専門知識がない業務担当者でも、データ分析ができるようになります。なお、Amazon QuickSight は現在、AWS Quick の機能の1つである **AWS Quick Sight** として提供されています。"
+      "text": "SQL などの専門知識がない業務担当者でも、データ分析ができるようになります。なお、**AWS Quick Sight** は以前の Amazon QuickSight で、2026年11月に Amazon Quick Sight から今の名前に変わりました（AWS の資料では、この生成AIの機能を Amazon Q in Quick とも呼んでいます。試験の出題範囲の一覧では Amazon Quick の名前で出てきます）。"
     },
     {
       "t": "table",
@@ -37,7 +37,7 @@
           "タスクを自動実行するエージェントを作る機能です。"
         ],
         [
-          "D（Q in QuickSight）",
+          "D（Quick Sight の生成BI）",
           "◯",
           "自然な文章の質問から、グラフ・ダッシュボード・要約を作成できます。"
         ]
@@ -49,11 +49,11 @@
     },
     {
       "t": "p",
-      "text": "また、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
+      "text": "また、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
     },
     {
       "t": "point",
-      "text": "「自然な文章でグラフ・ダッシュボード」は Q in QuickSight。"
+      "text": "「自然な文章でグラフ・ダッシュボード」は AWS Quick Sight の生成BI。"
     }
   ],
   "origin": {
@@ -61,7 +61,7 @@
     "originalId": "D2-051"
   },
   "factCheck": {
-    "checked": "2026-11-28",
+    "checked": "2026-12-12",
     "sources": [
       {
         "label": "Generative BI with Quick Sight",
@@ -70,11 +70,23 @@
       {
         "label": "What is AWS Quick?",
         "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
+      },
+      {
+        "label": "Amazon Quick is now AWS Quick（2026年11月）",
+        "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/"
+      },
+      {
+        "label": "AWS Regions and related information（Amazon Q in Quick）",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/regions.html"
+      },
+      {
+        "label": "AWS Certified AI Practitioner：In-Scope AWS Services",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/aif-01-in-scope-services.html"
       }
     ],
-    "changes": "QuickSight が AWS Quick の機能（AWS Quick Sight）になったことを解説に補足した。",
+    "changes": "QuickSight が AWS Quick の機能（AWS Quick Sight）になったことを解説に補足した。（2026-12-12）選択肢と解説の古い名前 Amazon Q in QuickSight を、今の名前の AWS Quick Sight の生成BI に直した（正解の記号と問題の意味は変えていない）。",
     "availability": {
-      "checked": "2026-12-01",
+      "checked": "2026-12-12",
       "sources": [
         {
           "label": "Services in Sunset - AWS General Reference（Amazon Q Developer IDE plugins）",
@@ -85,7 +97,7 @@
           "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
         }
       ],
-      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。"
+      "changes": "誤りの選択肢などに出てくるサービスが新しい利用者の受け付けを終えていることを、解説に注記した（答えと理由は変わらない）。（2026-12-12）Agents Classic の注記を、公式の保守モードのページに合わせた共通の文（今後は保守のみ・後継は AgentCore）にそろえた。"
     }
   }
 }

@@ -9,6 +9,7 @@ import { CLF, SAA } from "@study-shiken/cert-core/exam-spec";
 
 import { checkQuestion, tallyTable } from "./check";
 import { loadQuestions } from "./content";
+import { findGkSyllabusItem, GK_SYLLABUS } from "./gk-syllabus";
 import { findLifecycle, findOutOfScope } from "./services";
 import { compareAnswers, reportMarkdown } from "./verify";
 
@@ -249,8 +250,8 @@ describe("compareAnswers：検証の照合", () => {
   });
 });
 
-describe("置いてある問題（apps/clf・apps/saa の content）", () => {
-  it.each(["clf", "saa"] as const)("%s：すべての問題がエラーなし", (exam) => {
+describe("置いてある問題（apps/clf・apps/saa・apps/gk の content）", () => {
+  it.each(["clf", "saa", "gk"] as const)("%s：すべての問題がエラーなし", (exam) => {
     const questions = loadQuestions(exam);
     expect(questions.length).toBeGreaterThan(0);
     for (const q of questions) {
@@ -310,5 +311,87 @@ describe("応用問題（applied）の形式チェック", () => {
     const { body, key } = validApplied();
     expect(checkQuestion({ ...body, applied: false }, key, TODAY).errors.some((e) => e.includes("body.applied"))).toBe(true);
     expect(checkQuestion({ ...body, level: "basic" }, key, TODAY).errors.some((e) => e.includes("level は advanced"))).toBe(true);
+  });
+});
+
+/*
+  G検定（gk。2026-12-12。docs/spec/21-g-kentei.md 3-3）の形式チェック。
+  AWS のサービス名のチェックをしないこと、シラバスの中項目（key.syllabus）、法律・倫理の分野の factCheck を確かめます。
+*/
+describe("G検定（gk）の形式チェック", () => {
+  /** 決まりどおりの G検定の問題（分野9 ＝ 法律と契約。factCheck が必ず要る分野） */
+  function validGk() {
+    const body = {
+      id: "gk-9001",
+      exam: "gk",
+      domain: 9,
+      topic: "テスト",
+      level: "basic",
+      status: "draft",
+      question: "ある法律の説明として，最も適切なものはどれですか。",
+      choices: ["説明の一", "説明の二", "説明の三", "説明の四"],
+      answerCount: 1,
+    };
+    const key = {
+      id: "gk-9001",
+      answer: ["B"],
+      explanation: "理由。",
+      expl: [{ t: "p", text: "理由。" }],
+      choiceNotes: ["A", "B", "C", "D"].map((l) => [l, "理由。"]),
+      factCheck: { checkedOn: "2026-12-01", sources: ["https://laws.e-gov.go.jp/law/415AC0000000057"] },
+      syllabus: "gk-9-1",
+    };
+    return { body, key };
+  }
+
+  it("決まりどおりなら、エラーも警告もない", () => {
+    const { body, key } = validGk();
+    expect(checkQuestion(body, key, TODAY)).toEqual({ errors: [], warnings: [] });
+  });
+
+  it("シラバスの中項目：ない・知らない ID・分野と合わない ID はエラー。ほかの試験に書くのもエラー", () => {
+    const { body, key } = validGk();
+    expect(checkQuestion(body, { ...key, syllabus: undefined }, TODAY).errors.join("\n")).toMatch(/key.syllabus（シラバスの中項目の ID/);
+    expect(checkQuestion(body, { ...key, syllabus: "gk-9-8" }, TODAY).errors.join("\n")).toMatch(/中項目の ID ではありません/);
+    expect(checkQuestion(body, { ...key, syllabus: "gk-5-3" }, TODAY).errors.join("\n")).toMatch(/body.domain（9）の中項目ではありません/);
+    const clf = validClf();
+    expect(checkQuestion(clf.body, { ...clf.key, syllabus: "gk-1-1" }, TODAY).errors.join("\n")).toMatch(/G検定の問題だけ/);
+  });
+
+  it("factCheck：分野9・10は必ず要る。技術の分野（1〜8）はなくてよいが、書いたら一次資料の URL だけ", () => {
+    const { body, key } = validGk();
+    expect(checkQuestion(body, { ...key, factCheck: undefined }, TODAY).errors.join("\n")).toMatch(/分野9・10は必ず書く/);
+    expect(checkQuestion({ ...body, domain: 10 }, { ...key, syllabus: "gk-10-1", factCheck: undefined }, TODAY).errors).toHaveLength(1);
+    expect(checkQuestion({ ...body, domain: 3 }, { ...key, syllabus: "gk-3-1", factCheck: undefined }, TODAY).errors).toEqual([]);
+    const blog = { checkedOn: "2026-12-01", sources: ["https://example.com/g-kentei-matome"] };
+    expect(checkQuestion(body, { ...key, factCheck: blog }, TODAY).errors.join("\n")).toMatch(/一次資料/);
+    // AWS の文書は G検定の出どころにしない。原論文（arXiv）・省庁（go.jp）・JDLA はよい
+    const aws = { checkedOn: "2026-12-01", sources: ["https://docs.aws.amazon.com/x/"] };
+    expect(checkQuestion(body, { ...key, factCheck: aws }, TODAY).errors).toHaveLength(1);
+    for (const url of ["https://arxiv.org/abs/1706.03762", "https://www.meti.go.jp/x", "https://www.ppc.go.jp/x", "https://www.jdla.org/x"]) {
+      expect(checkQuestion(body, { ...key, factCheck: { checkedOn: "2026-12-01", sources: [url] } }, TODAY).errors, url).toEqual([]);
+    }
+  });
+
+  it("AWS のサービス名のチェックをしない（G検定の選択肢に EC2 などがあっても止めない）", () => {
+    const { body, key } = validGk();
+    const r = checkQuestion({ ...body, choices: ["EC2 の説明", "S3 の説明", "Amazon QLDB の説明", "説明の四"] }, key, TODAY);
+    expect(r.errors).toEqual([]);
+  });
+
+  it("択一の4つだけ（複数選択はない）", () => {
+    const { body, key } = validGk();
+    const r = checkQuestion({ ...body, answerCount: 2, question: "どれですか。（2つ選択）", choices: [...body.choices, "説明の五"] }, { ...key, answer: ["A", "B"] }, TODAY);
+    expect(r.errors.join("\n")).toMatch(/body.answerCount は 1 か 1/);
+  });
+
+  it("中項目の一覧：10の大項目に 55 の中項目（技術 37・法律と倫理 18）、ID は重ならない", () => {
+    expect(GK_SYLLABUS).toHaveLength(55);
+    expect(new Set(GK_SYLLABUS.map((s) => s.id)).size).toBe(55);
+    expect(GK_SYLLABUS.filter((s) => s.domain <= 8).map((s) => s.no).at(-1)).toBe(37);
+    expect(GK_SYLLABUS.filter((s) => s.domain >= 9).map((s) => s.no).at(-1)).toBe(18);
+    expect(findGkSyllabusItem("gk-5-3")?.name).toBe("正規化層");
+    expect(findGkSyllabusItem("gk-10-11")?.name).toBe("AIガバナンス");
+    expect(findGkSyllabusItem(53)).toBeUndefined();
   });
 });

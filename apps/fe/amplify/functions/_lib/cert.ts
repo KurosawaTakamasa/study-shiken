@@ -53,6 +53,8 @@ const POOLS: Readonly<Record<ExamId, PoolFile>> = {
   aib: { exam: "aib", sets: [], questions: {} } as unknown as PoolFile,
   // 情報処理安全確保支援士 科目A-2（2026-12-05）。AIB と同じく Cloudflare の API だけで動かすので、型を満たすための空の中身
   sc: { exam: "sc", sets: [], questions: {} } as unknown as PoolFile,
+  // G検定（2026-12-12 に試験の設定へ足した）。AIB・SC と同じく、この Lambda では出さないので、型を満たすための空の中身
+  gk: { exam: "gk", sets: [], questions: {} } as unknown as PoolFile,
 };
 
 /**

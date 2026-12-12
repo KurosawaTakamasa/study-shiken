@@ -186,6 +186,8 @@ export async function listAifInProgress(db: D1Database, userId: string, now = ne
  * @param now 今の時刻
  */
 export async function listCertInProgress(db: D1Database, userId: string, exam: ExamId, now = new Date()): Promise<InProgressItem[]> {
+  // G検定（gk）は、試験の設定だけ先に足した（2026-12-12）。API で出すのはサイトを作るとき（docs/spec/21-g-kentei.md の GK-4）
+  if (exam === "gk") return [];
   const { results } = await db
     .prepare(`SELECT ${COLUMNS} FROM CertSession WHERE userId = ? AND exam = ? AND status = 'in_progress' ORDER BY startedAt DESC`)
     .bind(userId, exam)

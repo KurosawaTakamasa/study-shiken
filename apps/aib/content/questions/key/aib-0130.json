@@ -73,11 +73,12 @@
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-03",
+    "checkedOn": "2026-12-12",
     "sources": [
       "https://aws.amazon.com/ai/responsible-ai/",
       "https://aws.amazon.com/jp/ai/responsible-ai/",
-      "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01.html"
+      "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01.html",
+      "https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01-bp02.html"
     ]
   }
 }

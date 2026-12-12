@@ -128,7 +128,7 @@ function Block({ block }: { block: ExplBlock }) {
       );
     case "point":
       return (
-        <p className="rounded-md border border-accent/60 bg-accent/10 p-3 leading-relaxed">
+        <p className="rounded-md border border-accent/60 bg-accent/10 p-3 leading-relaxed max-sm:p-2.5">
           <span className="mr-1 font-bold text-navy">ポイント</span>
           <InlineText text={block.text} />
         </p>

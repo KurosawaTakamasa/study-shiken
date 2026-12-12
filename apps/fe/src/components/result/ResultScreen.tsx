@@ -455,7 +455,8 @@ function ResultView({ data, sets }: { data: ResultData; sets: readonly SetRef[] 
               scroll-mt-4 ＝ 移動したとき、画面の上の端に少し余白を空ける。
             */
             <div key={q.no} id={`q-${q.no}`} className="mb-6 scroll-mt-4">
-              <Card as="article" aria-labelledby={`q-${q.no}-title`} data-testid={`expl-${q.no}`}>
+              {/* max-sm:p-3 ＝ スマホでは内側の余白を 12px に詰める（このカードの中に解説の枠が入れ子になり、文の幅が狭くなるため。2026-12-12） */}
+              <Card as="article" aria-labelledby={`q-${q.no}-title`} className="max-sm:p-3" data-testid={`expl-${q.no}`}>
                 <header
                   className={`flex flex-wrap items-center gap-x-4 gap-y-2 ${explOpen ? "mb-3 border-b border-line pb-3" : ""}`}
                 >

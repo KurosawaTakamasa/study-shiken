@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "文体や言い回し、回答の構成といった『振る舞い・スタイル』を一貫させたい場合、模範回答をラベル付きデータとして使うファインチューニングが適しています。RAG は最新の事実情報を回答に取り込むのに適していますが、文体を安定させる手段としては弱いです。temperature を最大にすると出力がばらつきます。エージェントはタスクの実行やAPI呼び出しのための仕組みで、文体を整えるものではありません。なお、Amazon Bedrock Agents は2026年6月30日の発表で Amazon Bedrock Agents Classic という名前になり（2026年7月30日から新しい利用者は受け付けていません）、新しい利用者には Amazon Bedrock AgentCore がすすめられています。ポイント：『知識の追加は RAG、振る舞いの調整はファインチューニング』。",
+  "explanation": "文体や言い回し、回答の構成といった『振る舞い・スタイル』を一貫させたい場合、模範回答をラベル付きデータとして使うファインチューニングが適しています。RAG は最新の事実情報を回答に取り込むのに適していますが、文体を安定させる手段としては弱いです。temperature を最大にすると出力がばらつきます。エージェントはタスクの実行やAPI呼び出しのための仕組みで、文体を整えるものではありません。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：『知識の追加は RAG、振る舞いの調整はファインチューニング』。",
   "expl": [
     {
       "t": "p",
@@ -41,7 +41,7 @@
     },
     {
       "t": "p",
-      "text": "なお、Amazon Bedrock Agents は2026年6月30日の発表で **Amazon Bedrock Agents Classic** という名前になり（2026年7月30日から新しい利用者は受け付けていません）、新しい利用者には **Amazon Bedrock AgentCore** がすすめられています。"
+      "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
     },
     {
       "t": "point",
@@ -66,7 +66,7 @@
     ],
     "changes": "選択肢Dを「Amazon Bedrock AgentCore でエージェントにAPIを呼び出させる」に変更し、Agents Classic への改名を解説に追記",
     "availability": {
-      "checked": "2026-12-01",
+      "checked": "2026-12-12",
       "sources": [
         {
           "label": "Amazon Bedrock Agents Classic maintenance mode",
@@ -77,7 +77,7 @@
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-service-availability/"
         }
       ],
-      "changes": "Agents Classic への名前の変更の日付を、公式の発表日（2026-06-30）に直した。"
+      "changes": "Agents Classic への名前の変更の日付を、公式の発表日（2026-06-30）に直した。（2026-12-12）Agents Classic の注記を、公式の保守モードのページに合わせた共通の文（今後は保守のみ・後継は AgentCore）にそろえた。"
     }
   }
 }

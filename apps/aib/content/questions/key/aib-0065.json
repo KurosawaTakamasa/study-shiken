@@ -3,11 +3,11 @@
   "answer": [
     "B"
   ],
-  "explanation": "試行で KPI を達成し，データと手順も整ったので，この取り組みは「広げる」段階にあります。ただし，業務を止めずに進めるという条件があるため，一度に全部へ広げるのではなく，対象を段階的に増やすのが適切です。各段階で KPI と運用の課題を確かめれば，問題が起きても影響を一部にとどめ，直してから次へ進めます。",
+  "explanation": "経営陣はすでに80ホテルへ広げると決めているので，問われているのは広げ方です。各ホテルの業務を止めないという条件があるため，一度に全部へ広げるのではなく，対象を段階的に増やすのが適切です。各段階で KPI と運用の課題を確かめれば，問題が起きても影響を一部にとどめ，直してから次へ進めます。",
   "expl": [
     {
       "t": "p",
-      "text": "試行で KPI を達成し，データと手順も整ったので，この取り組みは「広げる」段階にあります。ただし，業務を止めずに進めるという条件があるため，一度に全部へ広げるのではなく，対象を段階的に増やすのが適切です。各段階で KPI と運用の課題を確かめれば，問題が起きても影響を一部にとどめ，直してから次へ進めます。"
+      "text": "経営陣はすでに80ホテルへ広げると決めているので，問われているのは広げ方です。各ホテルの業務を止めないという条件があるため，一度に全部へ広げるのではなく，対象を段階的に増やすのが適切です。各段階で KPI と運用の課題を確かめれば，問題が起きても影響を一部にとどめ，直してから次へ進めます。"
     },
     {
       "t": "table",
@@ -41,7 +41,7 @@
     },
     {
       "t": "point",
-      "text": "試行が成功したら「広げる」。ただし一度に全部ではなく，段階的に広げて確かめる。"
+      "text": "広げると決めたら，一度に全部ではなく，段階的に広げて各段階で確かめる。"
     }
   ],
   "choiceNotes": [
@@ -63,9 +63,10 @@
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-03",
+    "checkedOn": "2026-12-12",
     "sources": [
-      "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain2.html"
+      "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain4.html",
+      "https://docs.aws.amazon.com/ja_jp/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain4.html"
     ]
   }
 }

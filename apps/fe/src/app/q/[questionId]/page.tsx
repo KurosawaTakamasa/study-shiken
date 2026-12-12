@@ -214,7 +214,7 @@ function SnsQuestion({ questionId }: { questionId: string }) {
       />
       <article
         aria-label="問題"
-        className="mb-4 rounded-lg border border-line bg-paper p-4 shadow-sm sm:p-6"
+        className="mb-4 rounded-lg border border-line bg-paper p-4 shadow-sm max-sm:p-3 sm:p-6"
         data-testid="sns-question"
       >
         <QuestionView question={body} />

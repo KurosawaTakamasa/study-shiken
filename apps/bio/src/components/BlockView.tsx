@@ -22,6 +22,13 @@
   ■ 表の列の並べ方（2026-12-03）
     中身の短い列（「+」「−」「〇」や短い言葉）は折り返さず・中央に、長い文の列は左寄せ・上寄せにします。
     どのサイトの表とも同じ共通のルール（packages/ui/src/table-layout.ts）で決めます。
+
+  ■ スマホでの解説の表（2026-12-12）
+    解説の表（「読むところ｜実験1と比べた実験2｜何で決まるか」のような、文の入った表）は、390px の画面に3列を並べると、
+    1列めが折り返さない分だけ、ほかの列が細くなり、「ほぼ同／じ（最／初の1」のように1行に3文字ほどしか入りませんでした。
+    そこで、解説（tableCards を渡したとき）だけ、640px 未満では表の代わりに「1行を1枚のカード」にします（AWS の解説と同じ形）。
+    カードの見出しが1列めの文字、その下に、列の名前を小さく添えた中身を並べます。
+    問題文の表（実験の結果の数字など）は、行と列を見比べて読むものなので、スマホでも表のままにします。
 */
 
 import Image from "next/image";
@@ -246,11 +253,54 @@ function FigureView({ block }: { block: FigureBlock }) {
 }
 
 /**
+ * スマホ用：表の1行を1枚のカードにして並べる（640px 未満でだけ出す。sm:hidden）。解説の表だけで使う（ファイル先頭の説明）。
+ * dl ＝ 「項目名（dt）と中身（dd）」の組の一覧。列の名前と中身が組であることが、読み上げソフトにも伝わる。
+ * 列の名前は、中身の文の頭に小さく添える（dt も dd もインライン）。2行めからは列の名前の下にも文が回り込むので、
+ * カードの幅いっぱいに文が並ぶ。
+ *
+ * @param props.head 表の見出し（列の名前）
+ * @param props.rows 表の行（1行めのセルをカードの見出しにする）
+ */
+function TableCards({ head, rows }: { head: readonly string[]; rows: readonly (readonly string[])[] }) {
+  return (
+    <ul className="space-y-2 sm:hidden">
+      {rows.map((row, i) => (
+        <li key={i} className="rounded-md border border-line bg-paper p-2.5 text-sm">
+          <p className="mb-1 font-bold">
+            <Inline text={row[0]} />
+          </p>
+          {/* 2列の表は、列の名前を出さずに中身だけ（毎回同じ列の名前が出ても、読む手間が増えるだけのため） */}
+          {row.length === 2 ? (
+            <p className="leading-relaxed">
+              <Inline text={row[1]} />
+            </p>
+          ) : (
+            <dl className="space-y-1">
+              {row.slice(1).map((cell, j) => (
+                <div key={j} className="leading-relaxed">
+                  <dt className="mr-1.5 inline text-xs text-sub">
+                    <Inline text={head[j + 1] ?? ""} />
+                  </dt>
+                  <dd className="inline">
+                    <Inline text={cell} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
  * 部品1つを表示する。
  *
  * @param block 部品
+ * @param tableCards 表を、スマホでは行ごとのカードにするか（解説だけ true。ファイル先頭の説明）
  */
-function BlockItem({ block }: { block: Block }) {
+function BlockItem({ block, tableCards }: { block: Block; tableCards: boolean }) {
   switch (block.t) {
     case "h":
       return (
@@ -266,14 +316,14 @@ function BlockItem({ block }: { block: Block }) {
       );
     case "point":
       return (
-        <p className="rounded-md border border-accent/60 bg-accent/10 p-3 leading-relaxed">
+        <p className="rounded-md border border-accent/60 bg-accent/10 p-3 leading-relaxed max-sm:p-2.5">
           <span className="mr-1 font-bold text-navy">ポイント</span>
           <Inline text={block.text} />
         </p>
       );
     case "ul":
       return (
-        <ul className="list-disc space-y-1 pl-5 leading-relaxed">
+        <ul className="list-disc space-y-1 pl-5 leading-relaxed max-sm:pl-4">
           {block.items.map((item, i) => (
             <li key={i}>
               <Inline text={item} />
@@ -286,8 +336,13 @@ function BlockItem({ block }: { block: Block }) {
       const layout = analyzeTable(block.head, block.rows);
       return (
         <figure>
-          {/* 表が画面の幅より広いときは、表の中だけ横に動かせるようにする（ページ全体ははみ出さない） */}
-          <div className="overflow-x-auto">
+          {/* 解説の表は、スマホ（640px 未満）では行ごとのカード */}
+          {tableCards && <TableCards head={block.head} rows={block.rows} />}
+          {/*
+            表が画面の幅より広いときは、表の中だけ横に動かせるようにする（ページ全体ははみ出さない）。
+            カードを出すときは、スマホでは表を隠す（max-sm:hidden。どちらか片方だけを出すので、読み上げソフトにも片方だけが読まれる）
+          */}
+          <div className={`overflow-x-auto ${tableCards ? "max-sm:hidden" : ""}`}>
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr>
@@ -370,12 +425,13 @@ function BlockItem({ block }: { block: Block }) {
  *
  * @param props.blocks 部品の並び
  * @param props.testId テストで見つけるための印（解説なら "explanation"）
+ * @param props.tableCards 表を、スマホでは行ごとのカードにするか（解説だけ true。問題文の表は表のまま。ファイル先頭の説明）
  */
-export function BlockView({ blocks, testId }: { blocks: readonly Block[]; testId?: string }) {
+export function BlockView({ blocks, testId, tableCards = false }: { blocks: readonly Block[]; testId?: string; tableCards?: boolean }) {
   return (
     <div className="space-y-3" data-testid={testId}>
       {blocks.map((block, i) => (
-        <BlockItem key={i} block={block} />
+        <BlockItem key={i} block={block} tableCards={tableCards} />
       ))}
     </div>
   );

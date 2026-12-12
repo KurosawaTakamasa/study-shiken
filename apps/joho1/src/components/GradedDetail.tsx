@@ -159,8 +159,10 @@ export function GradedDetail({
         {/*
           解説は薄い青みの灰色の枠に入れ、左に紺の線を引く（ノートの「解説の欄」のように、問題文と見分けやすくする）。
           中の表・図・プログラムは白い地のまま（ExplanationView）なので、枠の色の上でも読みやすい。
+          スマホ（640px 未満）では左右の余白を 8px に詰める（max-sm:px-2）。この枠はカードの中にあり、
+          画面の端・カード・この枠の余白が重なって、文の幅が狭くなっていたため（2026-12-12）
         */}
-        <div className="space-y-3 rounded-md border-l-4 border-navy/40 bg-[#f6f8fb] p-3 sm:p-4" data-testid="explanation-box">
+        <div className="space-y-3 rounded-md border-l-4 border-navy/40 bg-[#f6f8fb] p-3 max-sm:px-2 sm:p-4" data-testid="explanation-box">
           {Object.keys(graded.blankNotes).length > 0 && (
             <ul className="space-y-1 leading-relaxed">
               {Object.entries(graded.blankNotes).map(([b, note]) => (

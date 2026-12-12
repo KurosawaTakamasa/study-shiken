@@ -289,7 +289,8 @@ export function ResultView({
             const isOpen = open.has(g.id);
             return (
               <li key={g.id}>
-                <Card data-testid="result-question">
+                {/* max-sm:p-3 ＝ スマホでは内側の余白を 12px に詰める（このカードの中に解説の枠が入れ子になり、文の幅が狭くなるため。2026-12-12） */}
+                <Card className="max-sm:p-3" data-testid="result-question">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-bold">
                       {labels.get(g.id)}：{q.title}

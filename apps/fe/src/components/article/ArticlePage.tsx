@@ -8,7 +8,7 @@
     ArticlePage    … 記事の外枠（パンくず・題名・公開日・目次・本文・出典・ほかの記事・構造化データ）
     ArticleSection … 記事の中の1つの章（h2 の見出しと本文）
     Bullets        … 箇条書き
-    ArticleTable   … 表（スマホ幅では、表だけを横にスクロールできる）
+    ArticleTable   … 表（スマホ幅では、行ごとのカード。2026-12-12 から）
     ArticleCta     … このサイトの模擬試験などへの案内の枠
     ArticleDailyQuestions … 本文の最後の「今日の1問」（配信した問題へのリンク。ArticlePage が出す）
     Ext            … 外のサイト（IPA など）へのリンク
@@ -158,9 +158,10 @@ export function ArticlePage({
           </p>
         </PageHeader>
 
-        <div className="space-y-8 rounded-md border border-line bg-paper p-5 leading-relaxed sm:p-8">
+        {/* max-sm:p-3 ＝ スマホでは本文の枠の内側の余白を 12px にする（画面の端の余白と重なって、1行に入る文字が少なくなるため。2026-12-12 に 20px から詰めた） */}
+        <div className="space-y-8 rounded-md border border-line bg-paper p-5 leading-relaxed max-sm:p-3 sm:p-8">
           {/* 目次。章の見出しへ、ページの中で移動できる（href="#id" ＝ 同じページの中の、その id の場所へ飛ぶ） */}
-          <nav aria-labelledby="article-toc" className="rounded-md border border-line p-4">
+          <nav aria-labelledby="article-toc" className="rounded-md border border-line p-4 max-sm:p-3">
             <h2 id="article-toc" className="mb-2 font-bold">
               目次
             </h2>
@@ -191,7 +192,7 @@ export function ArticlePage({
             この記事を書いた人（2026-11-23 の SEO の更新）。名前は出さず、肩書きだけ（開発者の決定）。
             くわしくは運営者のページ（/about）へ。構造化データの著者（AUTHOR）と同じ内容にする。
           */}
-          <section aria-labelledby="article-author" className="rounded-md border border-line p-4">
+          <section aria-labelledby="article-author" className="rounded-md border border-line p-4 max-sm:p-3">
             <h2 id="article-author" className="mb-1 font-bold">
               この記事を書いた人
             </h2>
@@ -322,46 +323,85 @@ export function Bullets({ items }: { items: ReactNode[] }) {
  * 列の並べ方は、どのサイトの表とも同じ共通のルール（packages/ui/src/table-layout.ts。2026-12-03）で決めます。
  * 「100分」のような短い列は折り返さず・中央に、「試験時間」のような行の名前の列は折り返さず・左寄せにして、
  * 短い言葉が途中で折れたり、短い値がマスの左に寄ったりしないようにします。
+ *
+ * スマホの幅（640px 未満）では、表の代わりに「1行を1枚のカード」にして出します（2026-12-12。ほかの試験のサイトの記事と同じ形）。
+ * 横にスクロールする表のままだと、列が細く（390px の画面で 66〜216px）、文を読むたびに横へ動かす手間もあったためです。
+ * カードの見出しが行の見出し（1列め）、その下に、列の名前を小さく添えた中身を並べます。
+ * PC では今までどおりの表です。どちらか片方だけを CSS で出すので、読み上げソフトにも見えている方だけが読まれます。
  */
 export function ArticleTable({ caption, head, rows }: { caption: string; head: string[]; rows: ReactNode[][] }) {
   // マスには <Link> なども入るので、字数を数えるために、まず文字だけを取り出す（nodeText）
   const textRows = rows.map((row) => row.map(nodeText));
   const layout = analyzeTable(head, textRows);
   return (
-    // tabIndex={0} ＝ キーボードでもこの枠を選べるようにする（選んでから矢印キーで横にスクロールできる）
-    <div className="overflow-x-auto" tabIndex={0} role="group" aria-label={caption}>
-      <table className="w-full min-w-[28rem] border-collapse text-sm">
-        <caption className="mb-1 text-left font-bold">{caption}</caption>
-        <thead>
-          <tr>
-            {head.map((h, i) => (
-              // scope="col" ＝ 「この見出しは、下の列の見出しです」という印
-              <th key={h} scope="col" className={`border border-line bg-[#f3f6fb] px-3 py-2 ${headCellClass(layout, i, h)}`}>
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
+    <>
+      {/* スマホ：行ごとのカード（sm:hidden ＝ 640px 以上では隠す） */}
+      <div className="sm:hidden" role="group" aria-label={caption}>
+        <p className="mb-1 text-sm font-bold">{caption}</p>
+        <ul className="space-y-2">
           {rows.map((row, i) => (
-            <tr key={i}>
-              {row.map((cell, j) =>
-                j === 0 ? (
-                  // scope="row" ＝ 「この見出しは、右の行の見出しです」という印
-                  <th key={j} scope="row" className={`border border-line px-3 py-2 font-bold ${bodyCellClass(layout, j, textRows[i][j])}`}>
-                    {cell}
-                  </th>
-                ) : (
-                  <td key={j} className={`border border-line px-3 py-2 ${bodyCellClass(layout, j, textRows[i][j])}`}>
-                    {cell}
-                  </td>
-                ),
+            <li key={i} className="rounded-md border border-line p-2.5 text-sm">
+              <p className="mb-1 font-bold">{row[0]}</p>
+              {/*
+                2列の表（「項目｜内容」など）は、列の名前を出さずに中身だけ（毎回「内容」と出ても読む手間が増えるだけのため）。
+                3列以上は dl ＝ 「項目名（dt）と中身（dd）」の組の一覧にする。
+                項目名は中身の文の頭に小さく添える（dt も dd もインライン＝文の中の一部として並べる）。
+                2行めからは項目名の下にも文が回り込むので、カードの幅いっぱいに文が並ぶ
+              */}
+              {row.length === 2 ? (
+                <p>{row[1]}</p>
+              ) : (
+                <dl className="space-y-1">
+                  {row.slice(1).map((cell, j) => (
+                    <div key={j}>
+                      <dt className="mr-1.5 inline text-xs text-sub">{head[j + 1]}</dt>
+                      <dd className="inline">{cell}</dd>
+                    </div>
+                  ))}
+                </dl>
               )}
-            </tr>
+            </li>
           ))}
-        </tbody>
-      </table>
-    </div>
+        </ul>
+      </div>
+      {/*
+        PC：表。tabIndex={0} ＝ キーボードでもこの枠を選べるようにする（選んでから矢印キーで横にスクロールできる）。
+        max-sm:hidden ＝ スマホでは隠す（上のカードを出すため）
+      */}
+      <div className="overflow-x-auto max-sm:hidden" tabIndex={0} role="group" aria-label={caption}>
+        <table className="w-full min-w-[28rem] border-collapse text-sm">
+          <caption className="mb-1 text-left font-bold">{caption}</caption>
+          <thead>
+            <tr>
+              {head.map((h, i) => (
+                // scope="col" ＝ 「この見出しは、下の列の見出しです」という印
+                <th key={h} scope="col" className={`border border-line bg-[#f3f6fb] px-3 py-2 ${headCellClass(layout, i, h)}`}>
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, i) => (
+              <tr key={i}>
+                {row.map((cell, j) =>
+                  j === 0 ? (
+                    // scope="row" ＝ 「この見出しは、右の行の見出しです」という印
+                    <th key={j} scope="row" className={`border border-line px-3 py-2 font-bold ${bodyCellClass(layout, j, textRows[i][j])}`}>
+                      {cell}
+                    </th>
+                  ) : (
+                    <td key={j} className={`border border-line px-3 py-2 ${bodyCellClass(layout, j, textRows[i][j])}`}>
+                      {cell}
+                    </td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }
 
@@ -385,7 +425,8 @@ export function ArticleCta({
   label: string;
 }) {
   return (
-    <aside className="rounded-lg border-2 border-navy/40 bg-[#f3f6fb] p-4">
+    // max-sm:p-3 ＝ スマホでは内側の余白を詰める（本文の枠の中の枠なので、余白が重なって文の幅が狭くなるため。2026-12-12）
+    <aside className="rounded-lg border-2 border-navy/40 bg-[#f3f6fb] p-4 max-sm:p-3">
       <p className="font-bold text-navy">{title}</p>
       <div className="mt-1 text-sm">{children}</div>
       <LinkButton href={href} variant="primary" className="mt-3 w-full sm:w-auto">

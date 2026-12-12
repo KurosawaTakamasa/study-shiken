@@ -7606,7 +7606,7 @@
       "answer": [
         "C"
       ],
-      "explanation": "Amazon Bedrock のプレイグラウンドは、コンソール上でモデルを選んでプロンプトを入力し、応答を確認できる機能です。コードを書かずに、モデルや推論パラメータを変えながら試せるため、モデル選定の初期検討に便利です。Guardrails は不適切な入出力を制御する機能、Agents は複数の手順のタスクを自動実行する機能、Knowledge Bases は RAG を構築する機能で、手軽な試行とは目的が異なります。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：コードなしで「とりあえず試す」はプレイグラウンド。",
+      "explanation": "Amazon Bedrock のプレイグラウンドは、コンソール上でモデルを選んでプロンプトを入力し、応答を確認できる機能です。コードを書かずに、モデルや推論パラメータを変えながら試せるため、モデル選定の初期検討に便利です。Guardrails は不適切な入出力を制御する機能、Agents は複数の手順のタスクを自動実行する機能、Knowledge Bases は RAG を構築する機能で、手軽な試行とは目的が異なります。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：コードなしで「とりあえず試す」はプレイグラウンド。",
       "expl": [
         {
           "t": "p",
@@ -7645,7 +7645,7 @@
         },
         {
           "t": "p",
-          "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
+          "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
         },
         {
           "t": "point",
@@ -8184,27 +8184,27 @@
     "aif-0101": {
       "id": "aif-0101",
       "domain": 2,
-      "topic": "Amazon Q in QuickSight",
+      "topic": "AWS Quick Sight の生成BI",
       "question": "ある企業の営業マネージャーが、「先月の地域別売上を前年と比べて」のように自然な文章で質問するだけで、グラフやダッシュボード、データの要約を作成したいと考えている。最も適切なものはどれか。",
       "choices": [
         "Amazon Athena",
         "Amazon Q Developer",
         "Amazon Bedrock Agents",
-        "Amazon Q in QuickSight"
+        "AWS Quick Sight の生成BI"
       ],
       "answerCount": 1,
       "answer": [
         "D"
       ],
-      "explanation": "Amazon Q in QuickSight は、BI サービスである Amazon QuickSight に組み込まれた生成AI機能で、自然な文章で質問するとデータに基づく回答やグラフ、ダッシュボード、データの要約（ストーリー）を作成できます。SQL などの専門知識がない業務担当者でもデータ分析ができるようになります。なお、Amazon QuickSight は現在、AWS Quick の機能の1つである AWS Quick Sight として提供されています。Amazon Athena は SQL で S3 のデータを分析するサービス、Amazon Q Developer は開発者向け、Bedrock Agents はタスクを自動実行するエージェントを作る機能です。なお、Amazon Q Developer の IDE プラグインは2027年4月30日に提供を終える予定で、AWS は後継として Kiro を案内しています。また、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：「自然な文章でグラフ・ダッシュボード」は Q in QuickSight。",
+      "explanation": "AWS Quick Sight の生成BI は、AWS Quick の BI（データを集計・可視化して意思決定に役立てること）の機能である AWS Quick Sight に組み込まれた生成AIの機能で、自然な文章で質問するとデータに基づく回答やグラフ、ダッシュボード、データの要約（エグゼクティブサマリーやデータストーリー）を作成できます。SQL などの専門知識がない業務担当者でもデータ分析ができるようになります。なお、AWS Quick Sight は以前の Amazon QuickSight で、2026年11月に Amazon Quick Sight から今の名前に変わりました（AWS の資料では、この生成AIの機能を Amazon Q in Quick とも呼んでいます。試験の出題範囲の一覧では Amazon Quick の名前で出てきます）。Amazon Athena は SQL で S3 のデータを分析するサービス、Amazon Q Developer は開発者向け、Bedrock Agents はタスクを自動実行するエージェントを作る機能です。なお、Amazon Q Developer の IDE プラグインは2027年4月30日に提供を終える予定で、AWS は後継として Kiro を案内しています。また、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：「自然な文章でグラフ・ダッシュボード」は AWS Quick Sight の生成BI。",
       "expl": [
         {
           "t": "p",
-          "text": "**Amazon Q in QuickSight** は、BI サービスである Amazon QuickSight に組み込まれた **生成AI機能** です。自然な文章で質問すると、データに基づく回答やグラフ、ダッシュボード、データの要約（ストーリー）を作成できます。"
+          "text": "**AWS Quick Sight の生成BI** は、AWS Quick の BI の機能である AWS Quick Sight に組み込まれた **生成AIの機能** です。自然な文章で質問すると、データに基づく回答やグラフ、ダッシュボード、データの要約（エグゼクティブサマリーやデータストーリー）を作成できます。"
         },
         {
           "t": "p",
-          "text": "SQL などの専門知識がない業務担当者でも、データ分析ができるようになります。なお、Amazon QuickSight は現在、AWS Quick の機能の1つである **AWS Quick Sight** として提供されています。"
+          "text": "SQL などの専門知識がない業務担当者でも、データ分析ができるようになります。なお、**AWS Quick Sight** は以前の Amazon QuickSight で、2026年11月に Amazon Quick Sight から今の名前に変わりました（AWS の資料では、この生成AIの機能を Amazon Q in Quick とも呼んでいます。試験の出題範囲の一覧では Amazon Quick の名前で出てきます）。"
         },
         {
           "t": "table",
@@ -8230,7 +8230,7 @@
               "タスクを自動実行するエージェントを作る機能です。"
             ],
             [
-              "D（Q in QuickSight）",
+              "D（Quick Sight の生成BI）",
               "◯",
               "自然な文章の質問から、グラフ・ダッシュボード・要約を作成できます。"
             ]
@@ -8242,11 +8242,11 @@
         },
         {
           "t": "p",
-          "text": "また、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
+          "text": "また、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
         },
         {
           "t": "point",
-          "text": "「自然な文章でグラフ・ダッシュボード」は Q in QuickSight。"
+          "text": "「自然な文章でグラフ・ダッシュボード」は AWS Quick Sight の生成BI。"
         }
       ],
       "choiceNotes": []
@@ -10326,7 +10326,7 @@
       "answer": [
         "C"
       ],
-      "explanation": "Amazon Bedrock AgentCore は、AIエージェント（依頼を自分で手順に分け、ツールを呼び出しながらタスクを進めるしくみ）を、インフラを管理せずに安全に構築・デプロイ・運用するための基盤です。エージェントを動かす実行環境（AgentCore Runtime）や、APIをツールとして接続する機能（AgentCore Gateway）などを組み合わせて使え、Strands Agents などのフレームワークで作ったエージェントも動かせます。ナレッジベースは文書を検索して回答に使うRAG（検索拡張生成）の機能で、予約APIの実行は行いません。ガードレールは有害な入出力や話題を制御する安全対策の機能です。評価（Evaluations）はモデルやRAGの出力の品質を測る機能で、エージェントを動かす場所ではありません。なお、以前のAmazon Bedrock Agents（今のAgents Classic）は保守モードで、新しい利用者は受け付けていません。ポイント：「複数ステップ＋API呼び出しのエージェントを本番で動かす」はAgentCore。",
+      "explanation": "Amazon Bedrock AgentCore は、AIエージェント（依頼を自分で手順に分け、ツールを呼び出しながらタスクを進めるしくみ）を、インフラを管理せずに安全に構築・デプロイ・運用するための基盤です。エージェントを動かす実行環境（AgentCore Runtime）や、APIをツールとして接続する機能（AgentCore Gateway）などを組み合わせて使え、Strands Agents などのフレームワークで作ったエージェントも動かせます。ナレッジベースは文書を検索して回答に使うRAG（検索拡張生成）の機能で、予約APIの実行は行いません。ガードレールは有害な入出力や話題を制御する安全対策の機能です。評価（Evaluations）はモデルやRAGの出力の品質を測る機能で、エージェントを動かす場所ではありません。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：「複数ステップ＋API呼び出しのエージェントを本番で動かす」はAgentCore。",
       "expl": [
         {
           "t": "p",
@@ -10385,7 +10385,7 @@
         },
         {
           "t": "p",
-          "text": "なお、以前の Amazon Bedrock Agents（今の Agents Classic）は保守モードで、新しい利用者は受け付けていません。"
+          "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
         },
         {
           "t": "point",
@@ -12667,7 +12667,7 @@
       "answer": [
         "C"
       ],
-      "explanation": "文体や言い回し、回答の構成といった『振る舞い・スタイル』を一貫させたい場合、模範回答をラベル付きデータとして使うファインチューニングが適しています。RAG は最新の事実情報を回答に取り込むのに適していますが、文体を安定させる手段としては弱いです。temperature を最大にすると出力がばらつきます。エージェントはタスクの実行やAPI呼び出しのための仕組みで、文体を整えるものではありません。なお、Amazon Bedrock Agents は2026年6月30日の発表で Amazon Bedrock Agents Classic という名前になり（2026年7月30日から新しい利用者は受け付けていません）、新しい利用者には Amazon Bedrock AgentCore がすすめられています。ポイント：『知識の追加は RAG、振る舞いの調整はファインチューニング』。",
+      "explanation": "文体や言い回し、回答の構成といった『振る舞い・スタイル』を一貫させたい場合、模範回答をラベル付きデータとして使うファインチューニングが適しています。RAG は最新の事実情報を回答に取り込むのに適していますが、文体を安定させる手段としては弱いです。temperature を最大にすると出力がばらつきます。エージェントはタスクの実行やAPI呼び出しのための仕組みで、文体を整えるものではありません。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：『知識の追加は RAG、振る舞いの調整はファインチューニング』。",
       "expl": [
         {
           "t": "p",
@@ -12705,7 +12705,7 @@
         },
         {
           "t": "p",
-          "text": "なお、Amazon Bedrock Agents は2026年6月30日の発表で **Amazon Bedrock Agents Classic** という名前になり（2026年7月30日から新しい利用者は受け付けていません）、新しい利用者には **Amazon Bedrock AgentCore** がすすめられています。"
+          "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
         },
         {
           "t": "point",
@@ -13117,7 +13117,7 @@
       "answer": [
         "D"
       ],
-      "explanation": "Amazon Bedrock Model Evaluation の自動評価では、組み込みのデータセットや独自のプロンプトデータセットを使い、正確性・毒性・堅牢性などの指標でモデルを評価・比較できます。人手をかけずに多数のモデルを同条件で比べられるのが利点です。Bedrock Agents のアクショングループはエージェントが実行する操作を定義する機能、Knowledge Bases は RAG の機能です。SageMaker Ground Truth はデータのラベル付けが主な用途です。なお、Bedrock Agents は現在 Agents Classic という名前になり、2026年7月30日から新しい利用者の受け付けを終えています。また、Amazon SageMaker の Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。ポイント：Bedrock でモデル比較＝Model Evaluation。",
+      "explanation": "Amazon Bedrock Model Evaluation の自動評価では、組み込みのデータセットや独自のプロンプトデータセットを使い、正確性・毒性・堅牢性などの指標でモデルを評価・比較できます。人手をかけずに多数のモデルを同条件で比べられるのが利点です。Bedrock Agents のアクショングループはエージェントが実行する操作を定義する機能、Knowledge Bases は RAG の機能です。SageMaker Ground Truth はデータのラベル付けが主な用途です。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。また、Amazon SageMaker の Ground Truth は、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。ポイント：Bedrock でモデル比較＝Model Evaluation。",
       "expl": [
         {
           "t": "p",
@@ -13159,7 +13159,7 @@
         },
         {
           "t": "p",
-          "text": "なお、Bedrock Agents は現在 **Agents Classic** という名前になり、2026年7月30日から新しい利用者の受け付けを終えています。"
+          "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
         },
         {
           "t": "p",
@@ -24277,7 +24277,7 @@
       "answer": [
         "D"
       ],
-      "explanation": "外部システムの操作がなく、文書に基づいて答えるだけなら、Knowledge Bases の RetrieveAndGenerate API（検索と回答生成を1回の呼び出しで行うAPI）だけで実現でき、構成が最も単純です。Agents のアクショングループは API 呼び出しや複数ステップの処理が必要な場合の仕組みで、今回は Lambda 関数などの開発・運用が余計に増えます。Agents と Knowledge Bases の組み合わせも、操作が不要な用途には過剰な構成です。ファインチューニングは学習コストがかかり、規程の改定にも追従しにくいため不適切です。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：『文書から答えるだけ＝Knowledge Bases』『システムを操作する・手順を踏む＝Agents』。",
+      "explanation": "外部システムの操作がなく、文書に基づいて答えるだけなら、Knowledge Bases の RetrieveAndGenerate API（検索と回答生成を1回の呼び出しで行うAPI）だけで実現でき、構成が最も単純です。Agents のアクショングループは API 呼び出しや複数ステップの処理が必要な場合の仕組みで、今回は Lambda 関数などの開発・運用が余計に増えます。Agents と Knowledge Bases の組み合わせも、操作が不要な用途には過剰な構成です。ファインチューニングは学習コストがかかり、規程の改定にも追従しにくいため不適切です。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：『文書から答えるだけ＝Knowledge Bases』『システムを操作する・手順を踏む＝Agents』。",
       "expl": [
         {
           "t": "p",
@@ -24332,7 +24332,7 @@
         },
         {
           "t": "p",
-          "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
+          "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
         },
         {
           "t": "point",
@@ -24356,7 +24356,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "Agents は、アクショングループに定義された OpenAPI スキーマ（または関数の定義）の説明文をもとに、どの API をどの引数で呼ぶかを基盤モデルが判断します。そのため、「注文番号から配送予定日を返す」のように、各 API の用途と引数を具体的に書き分けることが最も直接的な改善になります。temperature を上げると判断のぶれが増え、誤った API 呼び出しがかえって増える可能性があります。API の仕様書を Knowledge Bases で検索させても、呼び出し先の判断に使われるのはアクショングループの定義です。最大トークン長は出力の長さの上限で、API の選択精度とは関係しません。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：エージェントの API 選択は『スキーマの説明文の質』で決まる。",
+      "explanation": "Agents は、アクショングループに定義された OpenAPI スキーマ（または関数の定義）の説明文をもとに、どの API をどの引数で呼ぶかを基盤モデルが判断します。そのため、「注文番号から配送予定日を返す」のように、各 API の用途と引数を具体的に書き分けることが最も直接的な改善になります。temperature を上げると判断のぶれが増え、誤った API 呼び出しがかえって増える可能性があります。API の仕様書を Knowledge Bases で検索させても、呼び出し先の判断に使われるのはアクショングループの定義です。最大トークン長は出力の長さの上限で、API の選択精度とは関係しません。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：エージェントの API 選択は『スキーマの説明文の質』で決まる。",
       "expl": [
         {
           "t": "p",
@@ -24398,7 +24398,7 @@
         },
         {
           "t": "p",
-          "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
+          "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
         },
         {
           "t": "point",
@@ -24424,7 +24424,7 @@
         "B",
         "C"
       ],
-      "explanation": "Agents は、基盤モデルの推論能力を使ってユーザーの依頼を複数のステップに分解し、必要な処理を順に計画・実行（オーケストレーション）します。また、アクショングループに定義した API を Lambda 関数などを通じて呼び出し、内見予約の登録のような外部システムの操作を行えます。Agents は実行のたびにモデルの重みを再学習することはなく、モデルのカスタマイズは別の機能です。個人情報（PII）のマスクは Amazon Bedrock Guardrails の機密情報フィルターの役割で、Agents に Guardrails を関連付けて初めて適用されます。文書を継続事前学習用データに自動変換する機能は Agents にはありません。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：Agents＝『計画（タスク分解）＋行動（API呼び出し）』。",
+      "explanation": "Agents は、基盤モデルの推論能力を使ってユーザーの依頼を複数のステップに分解し、必要な処理を順に計画・実行（オーケストレーション）します。また、アクショングループに定義した API を Lambda 関数などを通じて呼び出し、内見予約の登録のような外部システムの操作を行えます。Agents は実行のたびにモデルの重みを再学習することはなく、モデルのカスタマイズは別の機能です。個人情報（PII）のマスクは Amazon Bedrock Guardrails の機密情報フィルターの役割で、Agents に Guardrails を関連付けて初めて適用されます。文書を継続事前学習用データに自動変換する機能は Agents にはありません。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：Agents＝『計画（タスク分解）＋行動（API呼び出し）』。",
       "expl": [
         {
           "t": "p",
@@ -24476,7 +24476,7 @@
         },
         {
           "t": "p",
-          "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
+          "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
         },
         {
           "t": "point",
@@ -24832,7 +24832,7 @@
         "A",
         "E"
       ],
-      "explanation": "Guardrails のプロンプト攻撃フィルターは、システムの指示を上書きしようとする入力を検出して遮断でき、入口での防御になります。さらに、Lambda 関数（エージェントが呼び出す処理）の IAM 権限やロジックを、対象の1件だけを扱える最小権限にしておけば、万一モデルがだまされても全注文の返金のような大きな被害を防げます。temperature を上げると応答のぶれが増えるだけで、攻撃への耐性は上がりません。モデルを大きくしても攻撃を確実に見抜ける保証はなく、根本的な対策になりません。最大トークン長は出力の長さの上限で、防御とは無関係です。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：『入口で検知（Guardrails）』と『突破されても被害を限定（最小権限）』の多層防御。",
+      "explanation": "Guardrails のプロンプト攻撃フィルターは、システムの指示を上書きしようとする入力を検出して遮断でき、入口での防御になります。さらに、Lambda 関数（エージェントが呼び出す処理）の IAM 権限やロジックを、対象の1件だけを扱える最小権限にしておけば、万一モデルがだまされても全注文の返金のような大きな被害を防げます。temperature を上げると応答のぶれが増えるだけで、攻撃への耐性は上がりません。モデルを大きくしても攻撃を確実に見抜ける保証はなく、根本的な対策になりません。最大トークン長は出力の長さの上限で、防御とは無関係です。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：『入口で検知（Guardrails）』と『突破されても被害を限定（最小権限）』の多層防御。",
       "expl": [
         {
           "t": "p",
@@ -24884,7 +24884,7 @@
         },
         {
           "t": "p",
-          "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
+          "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
         },
         {
           "t": "point",
@@ -27484,7 +27484,7 @@
         "C",
         "E"
       ],
-      "explanation": "外部文書に仕込まれた命令でモデルを操る攻撃（間接プロンプトインジェクション）には、被害の範囲を最小権限と人の承認で抑える対策と、取得元の限定や文書をデータとして扱う指示で入口を狭める対策を重ねるのが有効です。temperature を 0 にしても出力のばらつきが減るだけで、仕込まれた指示に従ってしまう点は変わりません。大きなモデルに替えても、攻撃に従わない保証にはなりません。暗号化は保存データの機密性を守るもので、エージェントが正規の権限で送信してしまう操作は防げません。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：プロンプトインジェクションは「入口を狭める」と「できることを絞る」の多層で守る。",
+      "explanation": "外部文書に仕込まれた命令でモデルを操る攻撃（間接プロンプトインジェクション）には、被害の範囲を最小権限と人の承認で抑える対策と、取得元の限定や文書をデータとして扱う指示で入口を狭める対策を重ねるのが有効です。temperature を 0 にしても出力のばらつきが減るだけで、仕込まれた指示に従ってしまう点は変わりません。大きなモデルに替えても、攻撃に従わない保証にはなりません。暗号化は保存データの機密性を守るもので、エージェントが正規の権限で送信してしまう操作は防げません。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：プロンプトインジェクションは「入口を狭める」と「できることを絞る」の多層で守る。",
       "expl": [
         {
           "t": "p",
@@ -27545,7 +27545,7 @@
         },
         {
           "t": "p",
-          "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
+          "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
         },
         {
           "t": "point",
@@ -30154,7 +30154,7 @@
       "answer": [
         "D"
       ],
-      "explanation": "Amazon Bedrock Flows は、プロンプト、基盤モデル、Knowledge Bases、条件分岐、Lambda 関数などをノード（処理の部品）として線でつなぎ、決まった順番で動くワークフローを画面上で組み立てて実行できる機能です。入力の種類によって使うモデルを分ける処理も、条件分岐のノードで表せます。Amazon Bedrock Agents は、基盤モデルが自分で手順を考えてツールを呼び出すしくみで（現在の名前は Amazon Bedrock Agents Classic で、2026年7月30日から新規の受付を終えています）、あらかじめ決めた手順どおりに動かしたい今回の要件とは考え方が異なります。Amazon Bedrock Prompt Management はプロンプトを作成・保存し、バージョンを管理する機能で、Flows の中で部品として使えますが、処理の流れ全体は組み立てられません。Amazon Bedrock Guardrails は、有害な内容や個人情報などを入出力から防ぐ機能です。ポイント：決めた手順を画面でつなぐなら Bedrock Flows、手順をモデルに考えさせるなら Bedrock Agents。",
+      "explanation": "Amazon Bedrock Flows は、プロンプト、基盤モデル、Knowledge Bases、条件分岐、Lambda 関数などをノード（処理の部品）として線でつなぎ、決まった順番で動くワークフローを画面上で組み立てて実行できる機能です。入力の種類によって使うモデルを分ける処理も、条件分岐のノードで表せます。Amazon Bedrock Agents は、基盤モデルが自分で手順を考えてツールを呼び出すしくみで、あらかじめ決めた手順どおりに動かしたい今回の要件とは考え方が異なります。Amazon Bedrock Prompt Management はプロンプトを作成・保存し、バージョンを管理する機能で、Flows の中で部品として使えますが、処理の流れ全体は組み立てられません。Amazon Bedrock Guardrails は、有害な内容や個人情報などを入出力から防ぐ機能です。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：決めた手順を画面でつなぐなら Bedrock Flows、手順をモデルに考えさせるなら Bedrock Agents。",
       "expl": [
         {
           "t": "p",
@@ -30196,7 +30196,7 @@
         },
         {
           "t": "p",
-          "text": "Amazon Bedrock Agents の現在の名前は Amazon Bedrock Agents Classic で、2026年7月30日から新規の受付を終えています。"
+          "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
         },
         {
           "t": "point",
@@ -30237,7 +30237,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "ReAct（Reasoning and Acting）は、推論とツールの実行を交互に繰り返し、実行結果を観察して次の推論に生かす、エージェントの代表的な設計パターンです。また、役割の異なる複数のエージェントを統括役（スーパーバイザー）が調整する構成はマルチエージェント協調と呼ばれます。Amazon Bedrock Agents（現在は Amazon Bedrock Agents Classic で、新規の受付は終了）にもマルチエージェント協調の機能があり、その代表的な動き方も ReAct です。Chain-of-Thought（CoT）プロンプティング（考えの手順を書かせる手法）は推論を順に書かせるだけで、ツールを実行して結果を観察するループは含みません。専門家混合（MoE：Mixture of Experts）は、1つのモデルの内部で入力ごとに使う部分を切り替える構造で、複数のエージェントの連携ではありません。RAG は外部の情報を検索して回答に使うしくみ、モデルの蒸留（大きなモデルの知識を小さなモデルに移す手法）は軽量化の手法で、どちらも要件に合いません。ポイント：推論→行動→観察のループは ReAct、統括役が専門のエージェントをまとめるのはマルチエージェント協調。",
+      "explanation": "ReAct（Reasoning and Acting）は、推論とツールの実行を交互に繰り返し、実行結果を観察して次の推論に生かす、エージェントの代表的な設計パターンです。また、役割の異なる複数のエージェントを統括役（スーパーバイザー）が調整する構成はマルチエージェント協調と呼ばれます。Amazon Bedrock Agents にもマルチエージェント協調の機能があり、その代表的な動き方も ReAct です。Chain-of-Thought（CoT）プロンプティング（考えの手順を書かせる手法）は推論を順に書かせるだけで、ツールを実行して結果を観察するループは含みません。専門家混合（MoE：Mixture of Experts）は、1つのモデルの内部で入力ごとに使う部分を切り替える構造で、複数のエージェントの連携ではありません。RAG は外部の情報を検索して回答に使うしくみ、モデルの蒸留（大きなモデルの知識を小さなモデルに移す手法）は軽量化の手法で、どちらも要件に合いません。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：推論→行動→観察のループは ReAct、統括役が専門のエージェントをまとめるのはマルチエージェント協調。",
       "expl": [
         {
           "t": "p",
@@ -30258,7 +30258,7 @@
           "items": [
             "**ReAct** は、推論とツールの実行を交互に繰り返し、実行結果を観察して次の推論に生かす、エージェントの代表的な設計パターンです。",
             "役割の異なる複数のエージェントを統括役（スーパーバイザー）が調整する構成は、**マルチエージェント協調**と呼ばれます。",
-            "Amazon Bedrock Agents（現在は Amazon Bedrock Agents Classic で、新規の受付は終了）にもマルチエージェント協調の機能があり、代表的な動き方も ReAct です。"
+            "Amazon Bedrock Agents にもマルチエージェント協調の機能があり、代表的な動き方も ReAct です。"
           ]
         },
         {
@@ -30290,6 +30290,10 @@
               "RAG は外部の情報を検索して回答に使うしくみ、蒸留は大きなモデルの知識を小さなモデルに移す軽量化の手法で、どちらも要件に合わない"
             ]
           ]
+        },
+        {
+          "t": "p",
+          "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
         },
         {
           "t": "point",
@@ -32180,7 +32184,7 @@
       "answer": [
         "D"
       ],
-      "explanation": "Strands Agents はエージェントを「作る」ためのオープンソースの SDK（開発用のライブラリ）で、Amazon Bedrock AgentCore はエージェントを本番で「動かし、運用する」ための AWS のサービスです。AgentCore Runtime はサーバーレス（サーバーの管理が不要）の実行環境で、セッションの分離や自動の拡張を提供し、Strands Agents や LangGraph などのフレームワークを問わずに使えるため、既存のコードに入口の処理を少し加えるだけでデプロイできます。Strands Agents は AgentCore Runtime などで AWS 上で動かせるので、「AWS 上では動かせない」という前提が誤りです。作ったコードを生かせるため、別のしくみで作り直す必要もありません。SageMaker AI のトレーニングジョブはモデルを学習させるためのもので、エージェントを常時提供する仕組みではありません。AgentCore は特定のフレームワークに限定されないため、LangGraph への書き直しも不要です。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：Strands Agents＝エージェントを作る SDK、AgentCore Runtime＝フレームワークを問わず本番で動かす場所。",
+      "explanation": "Strands Agents はエージェントを「作る」ためのオープンソースの SDK（開発用のライブラリ）で、Amazon Bedrock AgentCore はエージェントを本番で「動かし、運用する」ための AWS のサービスです。AgentCore Runtime はサーバーレス（サーバーの管理が不要）の実行環境で、セッションの分離や自動の拡張を提供し、Strands Agents や LangGraph などのフレームワークを問わずに使えるため、既存のコードに入口の処理を少し加えるだけでデプロイできます。Strands Agents は AgentCore Runtime などで AWS 上で動かせるので、「AWS 上では動かせない」という前提が誤りです。作ったコードを生かせるため、別のしくみで作り直す必要もありません。SageMaker AI のトレーニングジョブはモデルを学習させるためのもので、エージェントを常時提供する仕組みではありません。AgentCore は特定のフレームワークに限定されないため、LangGraph への書き直しも不要です。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：Strands Agents＝エージェントを作る SDK、AgentCore Runtime＝フレームワークを問わず本番で動かす場所。",
       "expl": [
         {
           "t": "p",
@@ -32252,7 +32256,7 @@
         },
         {
           "t": "p",
-          "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
+          "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
         },
         {
           "t": "point",

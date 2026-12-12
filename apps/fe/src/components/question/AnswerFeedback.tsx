@@ -67,7 +67,8 @@ export function AnswerFeedback({
         </div>
       </div>
 
-      <Card as="section" className="mb-4" aria-label="解説">
+      {/* max-sm:p-3 ＝ スマホでは内側の余白を 12px に詰める（このカードの中に解説の枠が入れ子になり、文の幅が狭くなるため。2026-12-12） */}
+      <Card as="section" className="mb-4 max-sm:p-3" aria-label="解説">
         {/* 「分類」「正解」（あなたの答えの ◯×）「解説」の見出しで区切って出す（2026-12-01） */}
         <ExplanationView
           questionKey={result.key}

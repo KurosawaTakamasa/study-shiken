@@ -33,14 +33,18 @@
       - contentFormat … 問題のファイルの形（SC は packages/sc-content の形。回を組むときに sc-format.ts で直す）
       - passNote      … 結果の画面に出す「本番の合格点」の説明（AWS は 1,000点中の換算スコアの説明）
 
+  ■ G検定（gk。2026-12-12 に足した。docs/spec/21-g-kentei.md）
+    問題のファイルの形・記号（A〜D）は AWS 認定と同じです。違うのは「本番の合格点が公開されていない」ことで、
+    換算スコア（scaledPassScore）を持たず、passNote でそのことを出します。
+
   画面にも DB にも触れない純粋なデータと関数なので、ブラウザ・Lambda・スクリプトのどこからでも読めます。
 */
 
 import { CODE_LANGS, KANA_LABELS, LABELS, SC_CODE_LANGS, type CodeLang, type Label } from "./types";
 
 /** 試験の ID（URL・DB の exam の項目・問題の ID の頭に使う） */
-export const EXAM_IDS = ["clf", "saa", "aib", "sc"] as const;
-/** 試験の ID の型（"clf" | "saa" | "aib" | "sc"。sc ＝ 情報処理安全確保支援士。2026-12-05 に足した） */
+export const EXAM_IDS = ["clf", "saa", "aib", "sc", "gk"] as const;
+/** 試験の ID の型（"clf" | "saa" | "aib" | "sc" | "gk"。sc ＝ 情報処理安全確保支援士〈2026-12-05〉、gk ＝ G検定〈2026-12-12〉） */
 export type ExamId = (typeof EXAM_IDS)[number];
 
 /** 分野の番号（1 から。試験ごとに数が違うので、ただの数にして、設定で確かめる） */
@@ -257,8 +261,52 @@ export const SC: ExamSpec = {
   passNote: "本番の科目A-2 は、100点満点で60点以上が基準点です。",
 };
 
+/**
+ * G検定（JDLA Deep Learning for GENERAL。2026-12-12 に追加。docs/spec/21-g-kentei.md）
+ *
+ * 値の出どころ（2026-12-12 に JDLA の公式のページとシラバスで確かめた。21-g-kentei.md 1章・docs/research/g-kentei/syllabus.md）
+ *   - 分野 … シラバス（G2024#6～）の10の大項目。名前は公式のまま
+ *   - 重み … **公式の配点・出題の割合は公開されていない**。このサイトの判断で、例題の分け方と、
+ *            シラバスの中項目の数・キーワードの数から決めた（21-g-kentei.md 3-1）。画面・記事で公式の割合のように書かない
+ *   - 問題数・時間 … オンライン試験の 145問程度・100分（開発者の決定 Q4。会場の試験は 120分）
+ *   - 合格の目安 … **本番の合格基準は公開されていない**。このサイトの目安として正答率 70% を出し、
+ *                  passNote で「本番の合格基準は公開されていない」と必ず添える。換算スコアの試験ではないので scaledPassScore は持たない
+ * 開発者の決定（2026-12-12、8章 Q1〜Q8 は「すべておすすめ」）
+ *   - 模擬試験は2回（145問×2 ＝ 290問を重ねずに使う）・難易度は basic 50%・advanced 50%
+ *   - 選択肢は A〜D の4つから1つ（公式の例題がすべてこの形。複数選択はない）
+ */
+export const GK: ExamSpec = {
+  id: "gk",
+  code: "G検定",
+  name: "JDLA Deep Learning for GENERAL",
+  siteName: "G検定 模試",
+  idPrefix: "gk",
+  domains: [
+    { id: 1, name: "人工知能とは", weight: 6 },
+    { id: 2, name: "人工知能をめぐる動向", weight: 8 },
+    { id: 3, name: "機械学習の概要", weight: 11 },
+    { id: 4, name: "ディープラーニングの概要", weight: 10 },
+    { id: 5, name: "ディープラーニングの要素技術", weight: 15 },
+    { id: 6, name: "ディープラーニングの応用例", weight: 17 },
+    { id: 7, name: "AIの社会実装に向けて", weight: 5 },
+    { id: 8, name: "AIに必要な数理・統計知識", weight: 7 },
+    { id: 9, name: "AIに関する法律と契約", weight: 10 },
+    { id: 10, name: "AI倫理・AIガバナンス", weight: 11 },
+  ],
+  mock: { total: 145, minutes: 100, maxSets: 2 },
+  practice: { total: 10 },
+  passRate: 70,
+  levelMix: { basic: 50, advanced: 50 },
+  guestSetLimit: { mock: 1, practice: 1, applied: 1 },
+  maxAnswerCount: 1,
+  // 4択（A〜D）だけ。LABELS の5つめ（E）は複数選択のときだけ使う記号なので外す
+  labels: LABELS.slice(0, 4),
+  codeLangs: CODE_LANGS,
+  passNote: "G検定の本番の合格基準は公開されていません",
+};
+
 /** 試験の ID → 設定 */
-export const EXAM_SPECS: Readonly<Record<ExamId, ExamSpec>> = { clf: CLF, saa: SAA, aib: AIB, sc: SC };
+export const EXAM_SPECS: Readonly<Record<ExamId, ExamSpec>> = { clf: CLF, saa: SAA, aib: AIB, sc: SC, gk: GK };
 
 /**
  * 届いた値を試験の ID として読む。
@@ -337,9 +385,17 @@ export function checkExamSpec(spec: ExamSpec): string[] {
   if (spec.idPrefix !== spec.id) errors.push(`${spec.id}：ID の頭（${spec.idPrefix}）が試験の ID と違います`);
   if (spec.mock.maxSets < 1) errors.push(`${spec.id}：模擬試験の回数の上限は 1 以上にしてください`);
   if (spec.passRate <= 0 || spec.passRate > 100) errors.push(`${spec.id}：合格の目安は 1〜100% にしてください`);
-  // AWS 認定の形の試験（contentFormat なし）は、本番の合格スコアを必ず持つ（画面の「本番の合格点」の説明に使うため）
-  if (spec.contentFormat === undefined && (spec.scaledPassScore === undefined || spec.scaledPassScore < 100 || spec.scaledPassScore > 1000)) {
-    errors.push(`${spec.id}：本番の合格スコア（scaledPassScore）を 100〜1,000 で書いてください`);
+  /*
+    本番の合格点の説明は、どの試験にも必ず要る（結果の画面で、このサイトの目安と取りちがえないように出すため）。
+    passNote（説明の文）がない試験は、AWS の換算スコアの説明を出すので、合格スコア（scaledPassScore）を必ず持つ。
+    G検定（2026-12-12）は AWS と同じファイルの形でも換算スコアの試験ではないので、passNote を持ち、scaledPassScore は持たない。
+  */
+  const score = spec.scaledPassScore;
+  const scoreOk = score !== undefined && score >= 100 && score <= 1000;
+  if (spec.passNote === undefined && !scoreOk) {
+    errors.push(`${spec.id}：本番の合格スコア（scaledPassScore）を 100〜1,000 で書くか、合格点の説明（passNote）を書いてください`);
+  } else if (score !== undefined && !scoreOk) {
+    errors.push(`${spec.id}：本番の合格スコア（scaledPassScore）は 100〜1,000 で書いてください`);
   }
   // 記号が2つ未満・重なりがあると、採点で選択肢を区別できないため
   if (spec.labels.length < 2 || new Set(spec.labels).size !== spec.labels.length) errors.push(`${spec.id}：記号は重ならない2つ以上にしてください`);

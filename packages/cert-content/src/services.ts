@@ -229,6 +229,8 @@ export const OUT_OF_SCOPE: Readonly<Record<ExamId, readonly OutOfScopeEntry[]>> 
   ],
   // 情報処理安全確保支援士（2026-12-05 に試験の設定へ足した）は AWS の試験ではないので、範囲外のサービスはない（型を満たすための空の一覧）
   sc: [],
+  // G検定（2026-12-12）も AWS の試験ではないので空の一覧。形式チェック（check.ts）は G検定ではサービスの名前を見ない
+  gk: [],
 };
 
 /** 文の中に見つかった名前 */

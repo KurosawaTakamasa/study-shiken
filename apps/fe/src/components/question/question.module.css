@@ -273,6 +273,18 @@
   padding: 4px 16px 8px;
 }
 
+/*
+  スマホ（640px 未満）では、枠の左右の余白を 8px に詰める。
+  この枠はカードの中にあり、画面の端・カード・この枠の余白が重なって、390px の画面で解説の文の幅が 288px まで
+  細くなっていたため（2026-12-12 開発者の指摘「折り返しが早い」）。PC は今までどおり 16px。
+*/
+@media (width < 40rem) {
+  .explBox {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+}
+
 /* 枠の中の最初の見出し（■ 出題のねらい）の上は少しだけ空ける */
 .explBox > h4:first-child,
 .explBox > h5:first-child {
@@ -343,4 +355,50 @@
 .notes tr.right td {
   background: #e3f4ea;
   font-weight: bold;
+}
+
+/*
+  スマホ（640px 未満）：表の形をやめて、1行を1つの枠にし、記号（「ア」「イ（正解）」）の後ろに解説の文を続ける（2026-12-12）。
+  表のままだと、記号の列の幅の分だけ文の列が細くなり、390px の画面で文の幅が 153px しかなかった。
+  今は、文の2行めからは記号の下にも回り込むので、枠の幅いっぱいに文が並ぶ。
+    display: block … 表・行を、ふつうの箱として縦に並べる
+    display: inline … マスを、文の中の一部として横につなげる（記号のすぐ後ろから文が始まる）
+  表であることは、ExplanationView.tsx で書いた role（table・row・cell）で、読み上げソフトに伝わる。
+*/
+@media (width < 40rem) {
+  .notes,
+  .notes tbody,
+  .notes tr {
+    display: block;
+  }
+
+  .notes tr {
+    border: 1px solid var(--color-line);
+    padding: 0.3em 0.6em;
+  }
+
+  /* 2つめからの枠は上の線を消して、表と同じように線が1本だけになるようにする */
+  .notes tr + tr {
+    border-top: 0;
+  }
+
+  .notes td {
+    display: inline;
+    border: 0;
+    padding: 0;
+  }
+
+  /* 記号は太字にして、後ろの文と見分けられるようにする */
+  .notes td:first-child {
+    margin-right: 0.6em;
+    font-weight: bold;
+  }
+
+  .explBox .notes tr {
+    background: #fff;
+  }
+
+  .explBox .notes tr.right {
+    background: #e3f4ea;
+  }
 }

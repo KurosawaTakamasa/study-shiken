@@ -7,6 +7,7 @@
   "type": "module",
   "exports": {
     "./check": "./src/check.ts",
+    "./gk-syllabus": "./src/gk-syllabus.ts",
     "./services": "./src/services.ts",
     "./verify": "./src/verify.ts"
   },

@@ -54,6 +54,7 @@ import { AnswerSections, PastSourceNote, QuestionBlocksView } from "./Explanatio
 import { useGlossaryLinks } from "./GlossaryLinks";
 import { Button, LinkButton } from "./ui/Button";
 import { Card } from "./ui/Card";
+import { roadmapExamOf } from "../lib/exam-ids";
 
 /** 結果の画面に出す「次の回」（ID と名前だけ） */
 export type NextSetLink = { id: string; title: string };
@@ -132,13 +133,15 @@ export function ResultView({
       }))
     : [];
   const reviewGroups = pickReviewGroups({ areas: reviewAreas, missed: reviewAreas });
-  const reviewHrefs = reviewGroups.flatMap((g) => g.links.map((l) => stepHref(exam, l.href)));
+  // 道（roadmap）の試験の ID（G検定は cert-core の "gk" と違う "g-kentei"。lib/exam-ids.ts）
+  const roadmapExam = roadmapExamOf(exam);
+  const reviewHrefs = reviewGroups.flatMap((g) => g.links.map((l) => stepHref(roadmapExam, l.href)));
   // 次のステップ（G-4。決め方はファイルの先頭の説明）
   const roadmapSteps = recommendNext({
     where: "result",
-    exam,
+    exam: roadmapExam,
     passed: result.passed,
-    exclude: [...[setId, next?.id, weakPractice?.id].map((id) => (id ? stepHref(exam, `/sets/${id}`) : null)), ...reviewHrefs],
+    exclude: [...[setId, next?.id, weakPractice?.id].map((id) => (id ? stepHref(roadmapExam, `/sets/${id}`) : null)), ...reviewHrefs],
   });
 
   /** 1問の解説を開く・閉じる */
@@ -277,7 +280,8 @@ export function ResultView({
             const isOpen = open.has(item.id);
             return (
               <li key={item.id}>
-                <Card>
+                {/* max-sm:p-3 ＝ スマホでは内側の余白を 12px に詰める（このカードの中に解説の枠が入れ子になり、文の幅が狭くなるため。2026-12-12） */}
+                <Card className="max-sm:p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     {/* 正誤は色だけでなく「◯」「×」と文字でも示す */}
                     <p className="font-bold">
@@ -327,13 +331,13 @@ export function ResultView({
       </section>
 
       {/* 次のステップ（いちばん下。すすめるものがなければ何も出ない） */}
-      <NextSteps steps={roadmapSteps} currentExam={exam} />
+      <NextSteps steps={roadmapSteps} currentExam={roadmapExam} />
 
       {/*
         差し込む枠（G-5。2026-12-07 から結果の画面にも）：対策の本の紹介（PR）。点数・解説・次のステップより下の、いちばん下に置く
         （勉強のじゃまをせず、広告を答えと見まちがえないため）。目安に届いていなければテキスト、届いていれば問題集から出す（packages/ui/src/PromoSlot.tsx）
       */}
-      <PromoSlot placement="result-below" exam={exam} passed={result.passed} />
+      <PromoSlot placement="result-below" exam={roadmapExam} passed={result.passed} />
     </div>
   );
 }

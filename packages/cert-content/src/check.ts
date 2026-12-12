@@ -21,6 +21,14 @@
                句読点（問題文・選択肢は「，」「。」。CLAUDE.md）、SAA の「最優先の制約」の言葉、
                「すべて選ぶ」を使っていないか、正解の選択肢だけが長くないか
 
+  ■ G検定（gk。2026-12-12 に足した。docs/spec/21-g-kentei.md 3-3）
+    AWS の試験ではないので、次の3つを G検定用に変えています。
+      - サービスの名前のチェック（./services.ts）をしない
+      - key の syllabus（シラバスの中項目の ID。./gk-syllabus.ts）を必ず書き、分野と合っているかを見る
+      - factCheck の出どころは、法令（e-Gov）・所管の省庁などの公の機関・JDLA・原論文の置き場所（GK_SOURCE_HOSTS）。
+        法律・倫理（分野9・10）は、法律やガイドラインの改正で正解が変わるので、factCheck（確かめた日と出どころ）を必ず書く。
+        技術の分野（1〜8）は、人名・年・モデルの名前・数値を使ったときに書く（書いたら同じように確かめる）
+
   ここで見るのは「形」と「機械で分かること」だけです。内容が正しいか・正解が1つに決まるか・
   他者の問題に似すぎていないかは、別の文脈で解いて確かめる検証の段階（スキル kamokub-cert-question-verify）で見ます。
 */
@@ -29,6 +37,7 @@ import { checkExpl } from "@study-shiken/cert-core/explanation";
 import { EXAM_SPECS, LEVELS, type ExamSpec } from "@study-shiken/cert-core/exam-spec";
 import { checkCode, LABELS, type QuestionBody, type QuestionKey } from "@study-shiken/cert-core/types";
 
+import { findGkSyllabusItem } from "./gk-syllabus";
 import { findLifecycle, findOutOfScope } from "./services";
 
 /** 状態として書いてよい値（types.ts の QuestionStatus と同じ） */
@@ -40,6 +49,9 @@ export const LENGTH_LIMITS = {
   saa: { question: 400, choice: 90 },
   // AIB：公式のサンプル問題は 3〜6文の場面と、30〜80字の方針の文の選択肢（docs/research/aws-aib/sample-trends-2026-12-03.md 1章）
   aib: { question: 350, choice: 90 },
+  // G検定：145問・100分（1問あたり約40秒）なので，問題文は1〜3文が中心。法律・倫理の「最も不適切」は選択肢が長めの文になる
+  // （公式の例題の形。docs/research/g-kentei/example-forms.md）
+  gk: { question: 200, choice: 100 },
 } as const;
 
 /*
@@ -60,6 +72,21 @@ export const FACT_CHECK_MAX_AGE_DAYS = 92;
 
 /** 事実の確認の出どころとして認める場所（AWS の公式の文書だけ。他社のまとめ記事や問題集は出典にしない） */
 const OFFICIAL_HOSTS = /^https:\/\/(docs\.aws\.amazon\.com|aws\.amazon\.com|repost\.aws|d1\.awsstatic\.com)\//;
+
+/**
+ * G検定の事実の確認の出どころとして認める場所（21-g-kentei.md 2章「正解の決め手」）。
+ *   - 法令 … e-Gov 法令検索（laws.e-gov.go.jp・elaws.e-gov.go.jp）
+ *   - ガイドライン … 所管の省庁など日本の公の機関（○○.go.jp。経済産業省・個人情報保護委員会・文化庁・総務省・特許庁・公正取引委員会など）、
+ *                     海外の公の機関（EU の europa.eu、OECD、UNESCO、米国の NIST など）
+ *   - 試験・シラバス … JDLA（jdla.org）
+ *   - 技術 … 原論文の置き場所（arXiv・DOI・学会の論文集）
+ * まとめ記事・問題集・他社の対策サイトは出典にしない（AWS と同じ考え）。
+ */
+const GK_SOURCE_HOSTS =
+  /^https:\/\/([a-z0-9-]+\.)*(go\.jp|jdla\.org|europa\.eu|oecd\.org|unesco\.org|nist\.gov|arxiv\.org|doi\.org|aclanthology\.org|openaccess\.thecvf\.com|proceedings\.neurips\.cc|papers\.nips\.cc|proceedings\.mlr\.press|openreview\.net|nature\.com|science\.org|iso\.org)\//;
+
+/** G検定で factCheck を必ず書く分野（9 ＝ AIに関する法律と契約、10 ＝ AI倫理・AIガバナンス。法律・ガイドラインの改正で正解が変わるため） */
+export const GK_FACT_CHECK_DOMAINS: readonly number[] = [9, 10];
 
 /**
  * SAA の問題文に「最優先の制約」が書かれているかを見るための言葉（SAA 第11節の定石4）。
@@ -105,7 +132,7 @@ export function checkQuestion(bodyRaw: unknown, keyRaw: unknown, today: string):
   const spec: ExamSpec | undefined = EXAM_SPECS[body.exam as keyof typeof EXAM_SPECS];
   // 情報処理安全確保支援士（sc。2026-12-05 に試験の設定へ足した）の問題は、別の道具（packages/sc-content の形式チェック）で確かめる
   if (!spec || !Object.hasOwn(LENGTH_LIMITS, spec.id))
-    return { errors: [`body.exam は "clf"・"saa"・"aib" のどれかにしてください：${String(body.exam)}`], warnings };
+    return { errors: [`body.exam は "clf"・"saa"・"aib"・"gk" のどれかにしてください：${String(body.exam)}`], warnings };
   // 応用問題は長文の事例なので、長さの目安を別に持つ（APPLIED_LENGTH_LIMITS）
   const limits = body.applied === true ? APPLIED_LENGTH_LIMITS : LENGTH_LIMITS[spec.id as keyof typeof LENGTH_LIMITS];
 
@@ -160,31 +187,48 @@ export function checkQuestion(bodyRaw: unknown, keyRaw: unknown, today: string):
   if (notes.some((n) => !Array.isArray(n) || n.length !== 2 || !isText(n[1]))) errors.push("key.choiceNotes は [記号, 解説の文] の並びにしてください");
   if (noted.length !== new Set(noted).size || noted.some((l) => !usable.includes(String(l)))) errors.push("key.choiceNotes の記号が重なっているか、選択肢の範囲の外です");
 
+  // ---- シラバスの中項目（G検定だけ。./gk-syllabus.ts）----
+  const isGk = spec.id === "gk";
+  if (isGk) {
+    const item = findGkSyllabusItem(key.syllabus);
+    if (key.syllabus === undefined) errors.push("key.syllabus（シラバスの中項目の ID。gk-5-3 の形）がありません");
+    else if (!item) errors.push(`key.syllabus がシラバスの中項目の ID ではありません（docs/research/g-kentei/syllabus.md）：${String(key.syllabus)}`);
+    else if (item.domain !== body.domain) errors.push(`key.syllabus（${item.id} ${item.name}）が body.domain（${String(body.domain)}）の中項目ではありません`);
+  } else if (key.syllabus !== undefined) {
+    errors.push("key.syllabus は G検定の問題だけに書きます");
+  }
+
   // ---- 事実を確かめた記録（5-1。数値・提供状況・既定の動きは作るたびに公式で確かめる）----
   const fc = key.factCheck;
+  // G検定の技術の分野（1〜8）は、人名・年・数値などを使ったときだけ書く（書いたら、下で同じように確かめる）
+  const factCheckRequired = !isGk || GK_FACT_CHECK_DOMAINS.includes(body.domain);
   if (!fc) {
-    errors.push("key.factCheck（確かめた日と公式の URL）がありません");
+    if (factCheckRequired) errors.push(isGk ? "key.factCheck（確かめた日と，法令・所管の省庁などの一次資料の URL）がありません（分野9・10は必ず書く）" : "key.factCheck（確かめた日と公式の URL）がありません");
   } else {
     if (!isDate(fc.checkedOn)) errors.push(`key.factCheck.checkedOn は YYYY-MM-DD の日付にしてください：${String(fc.checkedOn)}`);
     else if (fc.checkedOn > today) errors.push(`key.factCheck.checkedOn が未来の日付です：${fc.checkedOn}`);
     else if (daysBetween(fc.checkedOn, today) > FACT_CHECK_MAX_AGE_DAYS) warnings.push(`事実の確認が ${daysBetween(fc.checkedOn, today)} 日前です。公式で確かめ直してください`);
     const sources = Array.isArray(fc.sources) ? fc.sources : [];
     if (sources.length === 0) errors.push("key.factCheck.sources に公式の文書の URL を1つ以上書いてください");
-    for (const s of sources) if (typeof s !== "string" || !OFFICIAL_HOSTS.test(s)) errors.push(`key.factCheck.sources は AWS の公式の文書（https）だけにしてください：${String(s)}`);
+    for (const s of sources) {
+      if (isGk) {
+        if (typeof s !== "string" || !GK_SOURCE_HOSTS.test(s)) errors.push(`key.factCheck.sources は一次資料（e-Gov・省庁などの公の機関・JDLA・原論文。https）だけにしてください：${String(s)}`);
+      } else if (typeof s !== "string" || !OFFICIAL_HOSTS.test(s)) errors.push(`key.factCheck.sources は AWS の公式の文書（https）だけにしてください：${String(s)}`);
+    }
   }
 
-  // ---- サービスの名前（./services.ts）----
+  // ---- サービスの名前（./services.ts）。G検定は AWS の試験ではないので見ない ----
   const questionText = [body.question, body.code?.text ?? ""].join("\n");
   const bodyText = [questionText, ...choices].join("\n");
-  for (const h of findLifecycle(bodyText, ["never"])) errors.push(`出題しないサービス「${h.name}」が問題文か選択肢にあります（${h.detail}。2-8）`);
-  for (const label of answer) {
+  if (!isGk) for (const h of findLifecycle(bodyText, ["never"])) errors.push(`出題しないサービス「${h.name}」が問題文か選択肢にあります（${h.detail}。2-8）`);
+  for (const label of isGk ? [] : answer) {
     const text = choices[(LABELS as readonly string[]).indexOf(label)];
     if (typeof text !== "string") continue;
     for (const h of findLifecycle(text, ["notAnswer"])) errors.push(`正解 ${label} に、正解にしないサービス「${h.name}」があります（${h.detail}。2-8）`);
     for (const h of findLifecycle(text, ["confirm"])) warnings.push(`正解 ${label} に「${h.name}」があります（${h.detail}）。factCheck に確かめた URL を残してください`);
     for (const h of findOutOfScope(spec.id, text)) errors.push(`正解 ${label} に、範囲外のサービス「${h.name}」があります（2-4・2-6・2-7）`);
   }
-  for (const h of findOutOfScope(spec.id, questionText)) warnings.push(`問題文に範囲外のサービス「${h.name}」があります。範囲内の知識だけで解けるか確かめてください`);
+  if (!isGk) for (const h of findOutOfScope(spec.id, questionText)) warnings.push(`問題文に範囲外のサービス「${h.name}」があります。範囲内の知識だけで解けるか確かめてください`);
 
   // ---- 書き方の目安（警告）----
   if (isText(body.question) && body.question.length > limits.question) {

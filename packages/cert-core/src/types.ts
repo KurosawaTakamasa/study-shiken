@@ -145,6 +145,12 @@ export type QuestionKey = {
   /** 出題から外す印と理由（提供状況が変わって正解が古くなった問題など） */
   exclude?: { reason: string };
   factCheck?: FactCheck;
+  /**
+   * シラバスの中項目の ID（G検定だけ。2026-12-12。"gk-5-3" ＝ 大項目5の3つめの中項目。docs/research/g-kentei/syllabus.md）。
+   * 問題がシラバスの範囲の中にあることと、どの中項目の問題が足りないかを数えるために書く（21-g-kentei.md 3-2）。
+   * 作業の記録なので key に置き、画面には送らない。
+   */
+  syllabus?: string;
 };
 
 /**

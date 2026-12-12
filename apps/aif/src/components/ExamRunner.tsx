@@ -428,7 +428,8 @@ export function ExamRunner({
           )}
         </div>
 
-        <Card as="section" aria-labelledby="q-title" data-testid="question">
+        {/* max-sm:p-3 ＝ スマホでは内側の余白を 12px に詰める（画面の端とカードの余白が重なり、問題文の幅が狭くなるため。2026-12-12） */}
+        <Card as="section" aria-labelledby="q-title" className="max-sm:p-3" data-testid="question">
           <p className="mb-1 text-xs text-sub">
             分野{q.domain}：{domainName(q.domain)}
           </p>
@@ -450,13 +451,14 @@ export function ExamRunner({
                 <li key={label}>
                   {/*
                     aria-pressed ＝ 押された状態かどうかを読み上げソフトに伝える属性（選んだかどうか）。
-                    色だけでなく「✓」の印でも選んだことを示す
+                    色だけでなく「✓」の印でも選んだことを示す。
+                    max-sm:gap-2 max-sm:px-2.5 ＝ スマホでは、記号の後ろのすき間と左右の余白を少し詰め、選択肢の文の幅を広く取る（2026-12-12）
                   */}
                   <button
                     type="button"
                     aria-pressed={on}
                     onClick={() => toggle(label)}
-                    className={`flex min-h-11 w-full items-start gap-3 rounded-md border-2 px-3 py-2 text-left focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel ${
+                    className={`flex min-h-11 w-full items-start gap-3 rounded-md border-2 px-3 py-2 text-left max-sm:gap-2 max-sm:px-2.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel ${
                       on ? "border-sel bg-blue-50" : "border-line bg-white hover:border-navy"
                     }`}
                   >

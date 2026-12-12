@@ -37,6 +37,7 @@ import { GuestOnly } from "../components/GuestOnly";
 import { HomeWelcome } from "../components/HomeWelcome";
 import { LinkButton } from "../components/ui/Button";
 import { Card, PageHeader } from "../components/ui/Card";
+import { artMotifOf } from "../lib/exam-ids";
 import { pageMetadata } from "../lib/seo";
 import { mockBasisWord, specOf, type CertSite } from "../site";
 import { APPLIED_SECTION_ID } from "./SetLists";
@@ -112,7 +113,7 @@ function modeTabs(site: CertSite, sets: readonly CertSet[]): TabItem[] {
                   <Thumb
                     mark={it.mark}
                     caption={it.caption}
-                    art={site.exam}
+                    art={artMotifOf(site.exam)}
                     kind={it.kind}
                     seed={it.seed}
                     className="mb-2 hidden aspect-[16/10] w-full mob:flex"
@@ -296,7 +297,7 @@ export function HomePage({ site, sets, faq }: { site: CertSite; sets: readonly C
       <div className="home-top">
         <PageHeader
           variant="hero"
-          art={site.exam}
+          art={artMotifOf(site.exam)}
           memberLead={`${site.examLabel}（${spec.code}）の対策を、続けていきましょう。`}
           title={site.appName}
           description={`${site.examLabel}（${spec.code}）の対策を、${mockBasisWord(site)}と同じ問題数・時間の模擬試験と、分野別の練習でできます。`}

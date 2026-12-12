@@ -3,7 +3,7 @@
   "answer": [
     "D"
   ],
-  "explanation": "Strands Agents はエージェントを「作る」ためのオープンソースの SDK（開発用のライブラリ）で、Amazon Bedrock AgentCore はエージェントを本番で「動かし、運用する」ための AWS のサービスです。AgentCore Runtime はサーバーレス（サーバーの管理が不要）の実行環境で、セッションの分離や自動の拡張を提供し、Strands Agents や LangGraph などのフレームワークを問わずに使えるため、既存のコードに入口の処理を少し加えるだけでデプロイできます。Strands Agents は AgentCore Runtime などで AWS 上で動かせるので、「AWS 上では動かせない」という前提が誤りです。作ったコードを生かせるため、別のしくみで作り直す必要もありません。SageMaker AI のトレーニングジョブはモデルを学習させるためのもので、エージェントを常時提供する仕組みではありません。AgentCore は特定のフレームワークに限定されないため、LangGraph への書き直しも不要です。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：Strands Agents＝エージェントを作る SDK、AgentCore Runtime＝フレームワークを問わず本番で動かす場所。",
+  "explanation": "Strands Agents はエージェントを「作る」ためのオープンソースの SDK（開発用のライブラリ）で、Amazon Bedrock AgentCore はエージェントを本番で「動かし、運用する」ための AWS のサービスです。AgentCore Runtime はサーバーレス（サーバーの管理が不要）の実行環境で、セッションの分離や自動の拡張を提供し、Strands Agents や LangGraph などのフレームワークを問わずに使えるため、既存のコードに入口の処理を少し加えるだけでデプロイできます。Strands Agents は AgentCore Runtime などで AWS 上で動かせるので、「AWS 上では動かせない」という前提が誤りです。作ったコードを生かせるため、別のしくみで作り直す必要もありません。SageMaker AI のトレーニングジョブはモデルを学習させるためのもので、エージェントを常時提供する仕組みではありません。AgentCore は特定のフレームワークに限定されないため、LangGraph への書き直しも不要です。なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。ポイント：Strands Agents＝エージェントを作る SDK、AgentCore Runtime＝フレームワークを問わず本番で動かす場所。",
   "expl": [
     {
       "t": "p",
@@ -75,7 +75,7 @@
     },
     {
       "t": "p",
-      "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
+      "text": "なお、Amazon Bedrock Agents は今は Amazon Bedrock Agents Classic という名前で、2026年7月30日から新しい利用者の受け付けを終えています（今後は保守のみで、すでに使っている利用者は引き続き使えます）。AWS は、新しく作るエージェントには Amazon Bedrock AgentCore を案内しています。"
     },
     {
       "t": "point",
@@ -118,14 +118,14 @@
     ],
     "changes": "",
     "availability": {
-      "checked": "2026-12-01",
+      "checked": "2026-12-12",
       "sources": [
         {
           "label": "Amazon Bedrock Agents Classic maintenance mode",
           "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html"
         }
       ],
-      "changes": "誤りの選択肢 A の理由が「保守モードだから」に寄っていたのを、前提の誤りと役割の違いで説明するようにした。"
+      "changes": "誤りの選択肢 A の理由が「保守モードだから」に寄っていたのを、前提の誤りと役割の違いで説明するようにした。（2026-12-12）Agents Classic の注記を、公式の保守モードのページに合わせた共通の文（今後は保守のみ・後継は AgentCore）にそろえた。"
     }
   }
 }

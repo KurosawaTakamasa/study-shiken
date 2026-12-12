@@ -252,7 +252,8 @@ export function ExamRunner({
 
       {/* grid-cols-1 ＝ 1列の幅を画面の幅までにする（プログラムのような横に長い中身で、列が広がってはみ出さないように） */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <Card as="section" aria-labelledby="q-title" data-testid="question">
+        {/* max-sm:p-3 ＝ スマホでは内側の余白を 12px に詰める（画面の端とカードの余白が重なり、問題文の幅が狭くなるため。2026-12-12） */}
+        <Card as="section" aria-labelledby="q-title" className="max-sm:p-3" data-testid="question">
           <h2 id="q-title" className="section-title mb-1">
             {labels.get(q.id)}
             <span className="ml-2 text-sm font-normal text-sub">（配点 {q.points}）</span>

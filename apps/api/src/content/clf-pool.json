@@ -4840,7 +4840,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "AWS Application Migration Service は，物理・仮想・ほかのクラウドのサーバーを，ブロックレベルで継続的に複製して AWS 上で起動できるようにするサービスです。複製し続けるので，切り替えの停止時間を短くできます。なお，AWS の今の文書では AWS Transform MGN という名前でも書かれています。",
+      "explanation": "AWS Application Migration Service は，物理・仮想・ほかのクラウドのサーバーを，ブロックレベルで継続的に複製して AWS 上で起動できるようにするサービスです。複製し続けるので，切り替えの停止時間を短くできます。なお，AWS Application Migration Service は2026年6月8日に AWS Transform MGN という名前に変わりました。",
       "expl": [
         {
           "t": "p",

@@ -75,7 +75,8 @@ export function SnsAnswerPanel({
   }
 
   return (
-    <Card as="section" aria-labelledby="sns-answer-heading" className="mb-4" data-testid="sns-answer">
+    // max-sm:p-3 ＝ スマホでは内側の余白を 12px に詰める（このカードの中に解説の枠が入れ子になり、文の幅が狭くなるため。2026-12-12）
+    <Card as="section" aria-labelledby="sns-answer-heading" className="mb-4 max-sm:p-3" data-testid="sns-answer">
       <h2 id="sns-answer-heading" className="section-title mb-3">
         答えを選ぶ
       </h2>
@@ -86,13 +87,13 @@ export function SnsAnswerPanel({
           const on = selected.includes(label);
           return (
             <li key={label}>
-              {/* aria-pressed ＝ 押された状態か（選んだか）を読み上げソフトに伝える。色だけでなく「✓」でも示す */}
+              {/* aria-pressed ＝ 押された状態か（選んだか）を読み上げソフトに伝える。色だけでなく「✓」でも示す。スマホでは左右の余白とすき間を少し詰める（max-sm:。2026-12-12） */}
               <button
                 type="button"
                 aria-pressed={on}
                 disabled={answered}
                 onClick={() => toggle(label)}
-                className={`flex min-h-11 w-full items-start gap-3 rounded-md border-2 px-3 py-2 text-left focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel ${
+                className={`flex min-h-11 w-full items-start gap-3 rounded-md border-2 px-3 py-2 text-left max-sm:gap-2 max-sm:px-2.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel ${
                   on ? "border-sel bg-blue-50" : "border-line bg-white hover:border-navy"
                 }`}
               >

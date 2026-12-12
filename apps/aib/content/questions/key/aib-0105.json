@@ -63,10 +63,11 @@
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-03",
+    "checkedOn": "2026-12-12",
     "sources": [
       "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
-      "https://aws.amazon.com/sagemaker/ai/pricing/"
+      "https://aws.amazon.com/sagemaker/ai/pricing/",
+      "https://docs.aws.amazon.com/ja_jp/savingsplans/latest/userguide/what-is-savings-plans.html"
     ]
   }
 }

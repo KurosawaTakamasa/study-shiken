@@ -51,7 +51,8 @@ export default function AboutPage() {
         ]}
       />
       <PageHeader title="運営者について" />
-      <div className="space-y-8 rounded-md border border-line bg-paper p-5 leading-relaxed sm:p-8">
+      {/* max-sm:p-3 ＝ スマホでは本文の枠の内側の余白を 12px にする（画面の端の余白と重なって、1行に入る文字が少なくなるため。2026-12-12 に 20px から詰めた） */}
+      <div className="space-y-8 rounded-md border border-line bg-paper p-5 leading-relaxed max-sm:p-3 sm:p-8">
         <section aria-labelledby="about-who">
           <h2 id="about-who" className="section-title mb-2">
             運営者

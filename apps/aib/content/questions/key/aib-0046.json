@@ -4,7 +4,7 @@
     "A",
     "D"
   ],
-  "explanation": "責任共有モデルでは，AWS がクラウドそのもの（サービスを動かす基盤）のセキュリティに責任を負い，利用者はクラウドの中での使い方に責任を負います。Bedrock の利用者は，自分のデータの扱いとアクセス，自社の要件や法令に合わせた設定に責任をもちます。どの顧客のデータを渡すか，応答が業務に合っているかを評価してガードレールをどう設定するかは，会社が決めることです。",
+  "explanation": "責任共有モデルでは，AWS がクラウドそのもの（サービスを動かす基盤）のセキュリティに責任を負い，利用者はクラウドの中での使い方に責任を負います。Bedrock の利用者は，自分のデータの扱いとアクセス，自社の要件や法令に合わせた設定に責任をもちます。どの顧客のデータを渡すか，応答が業務に合っているかを評価してガードレールをどう設定するかは，会社が決めることです。このように，AI システムへのアクセスの制御とデータの保護は，サービスを使っても会社の責任として残ります。",
   "expl": [
     {
       "t": "p",
@@ -73,11 +73,13 @@
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-03",
+    "checkedOn": "2026-12-12",
     "sources": [
       "https://docs.aws.amazon.com/bedrock/latest/userguide/security.html",
       "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html",
-      "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/aib-01-technologies-concepts.html"
+      "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/aib-01-technologies-concepts.html",
+      "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain3.html",
+      "https://docs.aws.amazon.com/ja_jp/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain3.html"
     ]
   }
 }

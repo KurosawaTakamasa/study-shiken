@@ -534,7 +534,8 @@ export function SingleView({ catalog }: { catalog: CatalogItem<FieldId>[] }) {
       )}
 
       {q && (
-        <Card as="section" aria-labelledby="single-q" data-testid="question" data-qid={q.id}>
+        // max-sm:p-3 ＝ スマホでは内側の余白を 12px に詰める（このカードの中に解説の枠が入れ子になり、文の幅が狭くなるため。2026-12-12）
+        <Card as="section" aria-labelledby="single-q" className="max-sm:p-3" data-testid="question" data-qid={q.id}>
           <h2 id="single-q" className="section-title mb-1">
             {q.topic}
           </h2>

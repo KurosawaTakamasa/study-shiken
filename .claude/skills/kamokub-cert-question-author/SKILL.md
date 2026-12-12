@@ -1,6 +1,6 @@
 ---
 name: kamokub-cert-question-author
-description: AWS 認定 クラウドプラクティショナー（CLF-C02）・ソリューションアーキテクト アソシエイト（SAA-C03）の問題（apps/clf・apps/saa の content、ID は clf-0001〜・saa-0001〜）を作る・直すときに使う。10問ずつのバッチで draft を作り、形式チェックを通すまで。作った問題を解いて確かめる作業には使わない（kamokub-cert-question-verify を別のセッションで使う）。基本情報（kamokub-question-author）と AWS AI（apps/aif）の問題には使わない。
+description: AWS 認定 クラウドプラクティショナー（CLF-C02）・ソリューションアーキテクト アソシエイト（SAA-C03）の問題（apps/clf・apps/saa の content、ID は clf-0001〜・saa-0001〜）と、G検定の問題（apps/gk の content、ID は gk-0001〜。いちばん下の「G検定」の節）を作る・直すときに使う。10問ずつのバッチで draft を作り、形式チェックを通すまで。作った問題を解いて確かめる作業には使わない（kamokub-cert-question-verify を別のセッションで使う）。基本情報（kamokub-question-author）と AWS AI（apps/aif）の問題には使わない。
 ---
 
 # kamokub-cert-question-author：AWS 認定（CLF・SAA）の問題を作る手順
@@ -84,3 +84,29 @@ apps/clf/content/batches/clf-b01.json           … バッチ { "name": "clf-b01
 
 - `apps/<試験>/content/verify/<バッチ名>/report.md` と `answers.json` の指摘を読み、原因（条件不足で正解が2つ／正解の誤り／範囲外・提供終了／似すぎ／誤字）を直す。事実を確かめ直したら `factCheck.checkedOn` を更新する。
 - 直した問題は `status` を `"draft"` のままにし、新しいバッチ（例：`clf-b01r`）として再度検証に回す。直せないものは開発者に報告する（勝手に消さない）。
+
+## G検定（gk。2026-12-12 に足した）
+
+G検定（JDLA Deep Learning for GENERAL）の問題も、この手順（10問ずつのバッチ・draft・形式チェック・別のセッションで検証）で作る。上の AWS の決まりのうち、**2-8 の表・範囲外のサービス・サービス名の表記・CLF/SAA の定石は使わない**。かわりに次を使う。
+
+- **計画**：`docs/spec/21-g-kentei.md`（1章の決定、**3-1 の分野ごとの数、3-2 の守ること**、3-3 の形式、3-4 の分担）。作る前に必ず読む。
+- **範囲**：`docs/research/g-kentei/syllabus.md`（シラバス 2024 第1.4版の 10大項目・55中項目・キーワード）。**シラバスの範囲内だけ**で作り、key に中項目の ID を `"syllabus": "gk-5-3"` の形で必ず書く（形式チェックが分野と照らす）。削除されたキーワード（syllabus.md 0章）を正解の決め手にしない。
+- **形**：`docs/research/g-kentei/example-forms.md`（公式の例題の形だけの分析）。**例題の問題文・選択肢を写さない・似せない**。公式の例題・市販の問題集・他社のサイトを開いて問題を借りない。
+  - 4択・1つ選ぶだけ（A〜D。`answerCount: 1`。複数選択は作らない）。
+  - 問題文は 1〜3文・200字まで。問いは「最も適切なものはどれですか。」「最も不適切なものはどれですか。」。
+  - 穴埋めは「次の文の空欄（　）に入る用語として，最も適切なものはどれですか。」＋改行＋空欄が1つの文。組み合わせは（あ）〜（え）。
+  - 「最も不適切」は全体の 15% ほど，法律・倫理（分野9・10）を中心に。計算は分野8 を中心に，**式は本文の文字だけ**で書く（「x の2乗」「1/6」など。図・画像の要る問題は作らない）。
+  - 正解の位置（A〜D）はバッチの中で均等に近くする。
+- **事実の確かめ方**（21-g-kentei.md 2章・3-2）：
+  - 分野9・10（法律・倫理）は **factCheck が必ず要る**。法令は e-Gov 法令検索（`https://laws.e-gov.go.jp/law/<法令ID>`。syllabus.md 11章の表），ガイドラインは所管の省庁など（`*.go.jp`）で，作る直前に最新の版を確かめる。施行前の改正は出題しないか，施行日を問題文に書く。
+  - 技術の分野（1〜8）は，人名・年・モデルの名前・数値を使ったら factCheck を書く（原論文の arXiv・DOI・学会の論文集，JDLA）。形式チェックが認める出どころは `packages/cert-content/src/check.ts` の `GK_SOURCE_HOSTS`。
+  - 定義・しくみ・リスクの考え方を問い，**モデルの性能の数字や最新の製品名は問わない**（7章）。
+- 実在の会社名・個人名を事例の当事者にしない（技術史の人物名は使ってよい）。
+- **ファイルの場所**：
+  ```
+  apps/gk/content/questions/body/gk-0001.json   … 問題文（exam は "gk"・domain は 1〜10）
+  apps/gk/content/questions/key/gk-0001.json    … 正解・解説・syllabus・factCheck
+  apps/gk/content/batches/gk-b01.json           … バッチ
+  ```
+  見本は `gk-0001`〜`gk-0005`（バッチ `gk-b00`。穴埋め・場面・用語の見分け・計算・最も不適切の形を1つずつ）。
+- 形式チェック：`npm run content:check -w @study-shiken/cert-content -- gk gk-b01`。中項目ごとの数も出るので，問題のない中項目から作る。

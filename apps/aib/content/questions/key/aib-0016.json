@@ -3,11 +3,11 @@
   "answer": [
     "D"
   ],
-  "explanation": "エージェントの自律性（どこまで自分で判断して実行させるか）は，作業のリスクの大きさに合わせて決めます。少額の返金は自動で処理して顧客を待たせず，高額の返金は人の承認に回せば，誤った高額の返金を防げます。すべてを人が承認したり，一切任せなかったりすると，統制が強すぎて効率を失います。すべてを任せて後で見直すやり方では，誤りを前もって防げません。",
+  "explanation": "AI に任せた処理のうち，誤ったときの影響が大きいものは，人が確かめてから確定させる必要があります。どこから人に回すか（エスカレーションの基準）は，作業のリスクの大きさに合わせて決めます。少額の返金は自動で処理して顧客を待たせず，一定額を超える返金は人の承認に回せば，誤った高額の返金を防げます。すべてを人が承認したり，一切任せなかったりすると，統制が強すぎて効率を失います。すべてを任せて後で見直すやり方では，誤りを前もって防げません。",
   "expl": [
     {
       "t": "p",
-      "text": "**リスクに合わせて自律の範囲を決め**，高いリスクの作業だけ人が確かめます。"
+      "text": "**リスクに合わせて人に回す基準を決め**，高いリスクの作業だけ人が確かめます。"
     },
     {
       "t": "table",
@@ -41,7 +41,7 @@
     },
     {
       "t": "point",
-      "text": "すべて自動，すべて人の承認のどちらでもなく，リスクの大きさに合わせて決める。"
+      "text": "すべて自動，すべて人の承認のどちらでもなく，リスクの大きさに合わせて人に回す基準を決める。"
     }
   ],
   "choiceNotes": [
@@ -63,11 +63,11 @@
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-03",
+    "checkedOn": "2026-12-12",
     "sources": [
-      "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain1.html",
       "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain3.html",
-      "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html"
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html",
+      "https://docs.aws.amazon.com/ja_jp/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain3.html"
     ]
   }
 }

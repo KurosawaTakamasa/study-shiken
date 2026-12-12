@@ -370,6 +370,9 @@ export type CertInput = {
  */
 export function certOverview(input: CertInput): PortalExamOverview | null {
   const { spec, attempts, history, sets, origin } = input;
+  // G検定（gk）は、試験の設定だけ先に足した（2026-12-12）。入口のマイページに出すのはサイトを作るとき（docs/spec/21-g-kentei.md の GK-4）
+  const exam = spec.id;
+  if (exam === "gk") return null;
   if (attempts.length === 0 && history.length === 0) return null;
 
   const stats = summarizeCertStats(spec, attempts);
@@ -410,7 +413,7 @@ export function certOverview(input: CertInput): PortalExamOverview | null {
   if (mock) next.push({ label: `${mock.title}を解く`, href: `${origin}/sets/${encodeURIComponent(mock.id)}` });
 
   return {
-    exam: spec.id,
+    exam,
     answeredCount: history.length,
     attemptCount: attempts.length,
     lastStudiedAt: latest([...attempts.map((a) => a.submittedAt), ...history.map((h) => h.answeredAt)]),

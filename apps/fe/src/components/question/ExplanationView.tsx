@@ -134,16 +134,23 @@ export function ExplanationView({
           )}
 
           <SubHeading>選択肢ごとの解説</SubHeading>
-          <table className={styles.notes}>
-            <tbody>
+          {/*
+            スマホ（640px 未満）では、CSS で表の形をやめ、1行を1つの枠にして「ア　解説の文…」と、記号の後ろに文を続ける
+            （question.module.css の .notes。2026-12-12）。表のままだと、記号の列（「イ（正解）」の幅）の分だけ文の列が細くなり、
+            390px の画面で文の幅が 153px（1行に約11文字）しかなかったため。
+            role="table" などをはっきり書いておくのは、CSS で display を変えると、ブラウザによっては
+            「表である」ことが読み上げソフトに伝わらなくなるためです（role を書いておけば、表のまま伝わる）。
+          */}
+          <table className={styles.notes} role="table">
+            <tbody role="rowgroup">
               {choiceNotes.map(([choice, note]) => (
                 // 正解の行は、背景色に加えて「（正解）」の文字でも区別する（色が見分けにくい人のため）
-                <tr key={choice} className={choice === answer ? styles.right : undefined}>
-                  <td>
+                <tr key={choice} role="row" className={choice === answer ? styles.right : undefined}>
+                  <td role="cell">
                     {choice}
                     {choice === answer && "（正解）"}
                   </td>
-                  <td>
+                  <td role="cell">
                     <InlineText text={note} />
                   </td>
                 </tr>

@@ -3,7 +3,7 @@
   "answer": [
     "A"
   ],
-  "explanation": "AWS Quick は，社員が，つながったデータやアプリについて自然な言葉で質問し，分析や調べものを進める AI のワークスペースで，インフラやモデルの管理も ML の専門知識も要りません。Amazon Bedrock は，基盤モデルを使って自社の生成 AI アプリケーションを作るためのサービスです。開発をしない社員には Quick，自社の製品に組み込む開発チームには Bedrock が合います。なお，試験ガイドでは AWS Quick は Amazon Quick の名前で出てきます（2026-11 に改名）。",
+  "explanation": "取り組みごとに，だれが使うか・開発をするか・どこに組み込むかという技術の条件を確かめると，合うサービスが分かります。AWS Quick は，社員が，つながったデータやアプリについて自然な言葉で質問し，分析や調べものを進める AI のワークスペースで，インフラやモデルの管理も ML の専門知識も要りません。Amazon Bedrock は，基盤モデルを使って自社の生成 AI アプリケーションを作るためのサービスです。開発をしない社員には Quick，自社の製品に組み込む開発チームには Bedrock が合います。なお，試験ガイドでは AWS Quick は Amazon Quick の名前で出てきます（2026-11 に改名）。",
   "expl": [
     {
       "t": "p",
@@ -63,11 +63,13 @@
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-03",
+    "checkedOn": "2026-12-12",
     "sources": [
       "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
       "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-quick-aws-quick/",
-      "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html"
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
+      "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain4.html",
+      "https://docs.aws.amazon.com/ja_jp/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain4.html"
     ]
   }
 }

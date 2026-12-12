@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "AWS Application Migration Service は，元のサーバーに入れたエージェントがディスクをブロックの単位で継続的に AWS に複製するので，切り替えの直前まで元のサーバーを動かし続けられます。複製が済むと，本番を止めずにテストのインスタンスを起動して動作を確かめられます。確かめた後に切り替えのインスタンスを起動すれば，停止時間は最後の差分を反映して接続先を変える間だけで済みます。テストを省くと，「切り替えの前に動作を確かめる」という要件を満たせません。",
+  "explanation": "AWS Application Migration Service は，元のサーバーに入れたエージェントがディスクをブロックの単位で継続的に AWS に複製するので，切り替えの直前まで元のサーバーを動かし続けられます。複製が済むと，本番を止めずにテストのインスタンスを起動して動作を確かめられます。確かめた後に切り替えのインスタンスを起動すれば，停止時間は最後の差分を反映して接続先を変える間だけで済みます。テストを省くと，「切り替えの前に動作を確かめる」という要件を満たせません。なお，AWS Application Migration Service は2026年6月8日に AWS Transform MGN という名前に変わりました（試験の出題範囲の一覧では，今も AWS Application Migration Service の名前で出てきます）。",
   "expl": [
     {
       "t": "p",
@@ -19,7 +19,7 @@
     },
     {
       "t": "p",
-      "text": "複製が済むと，本番を止めずに **テストのインスタンス** を起動して確かめられます。確かめた後に **切り替え（カットオーバー）** のインスタンスを起動するので，停止時間を最小にできます。なお，このサービスは2026年6月に AWS Transform MGN という名前に変わったと発表されています。"
+      "text": "複製が済むと，本番を止めずに **テストのインスタンス** を起動して確かめられます。確かめた後に **切り替え（カットオーバー）** のインスタンスを起動するので，停止時間を最小にできます。なお，AWS Application Migration Service は2026年6月8日に AWS Transform MGN という名前に変わりました（試験の出題範囲の一覧では，今も AWS Application Migration Service の名前で出てきます）。"
     },
     {
       "t": "table",
@@ -75,10 +75,11 @@
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-01",
+    "checkedOn": "2026-12-12",
     "sources": [
       "https://aws.amazon.com/blogs/aws/how-to-use-the-new-aws-application-migration-service-for-lift-and-shift-migrations/",
-      "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-transform-mgn-rebrand/"
+      "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-transform-mgn-rebrand/",
+      "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-in-scope-services.html"
     ]
   }
 }

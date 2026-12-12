@@ -31,7 +31,7 @@ def ranking(score):
             if score[j] > score[i]:  # 空欄 a（正解イ）
                 rank[i] = rank[i] + 1
                 hits.append(f"{j}（{score[j]}）")
-        emit([i, score[i], "、".join(hits) if hits else "なし", rank[i]])
+        emit([i, score[i], "，".join(hits) if hits else "なし", rank[i]])
     return rank
 
 

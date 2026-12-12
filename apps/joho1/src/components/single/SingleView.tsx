@@ -488,7 +488,8 @@ export function SingleView({
         <>
           {/* grid-cols-1 ＝ 1列の幅を画面の幅までにする（プログラムのような横に長い中身で、列が広がってはみ出さないように） */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
-            <Card as="section" aria-labelledby="single-q" data-testid="question" data-qid={q.id}>
+            {/* max-sm:p-3 ＝ スマホでは内側の余白を 12px に詰める（画面の端とカードの余白が重なり、問題文の幅が狭くなるため。2026-12-12） */}
+            <Card as="section" aria-labelledby="single-q" className="max-sm:p-3" data-testid="question" data-qid={q.id}>
               <h2 id="single-q" className="section-title mb-1">
                 {q.title}
                 <span className="ml-2 text-sm font-normal text-sub">（{q.kind === "daimon" ? "大問" : "小問"}・配点 {q.points}）</span>
@@ -531,7 +532,8 @@ export function SingleView({
           </div>
 
           {graded && (
-            <Card as="section" aria-labelledby="single-expl-title" data-testid="single-explanation">
+            // max-sm:p-3 ＝ スマホでは内側の余白を 12px に詰める（このカードの中に解説の枠が入れ子になり、文の幅が狭くなるため。2026-12-12）
+            <Card as="section" aria-labelledby="single-expl-title" className="max-sm:p-3" data-testid="single-explanation">
               <h2 id="single-expl-title" className="section-title mb-3">
                 答え合わせと解説
               </h2>

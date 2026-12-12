@@ -173,7 +173,8 @@ function TableCards({ head, rows, links, at }: { head: string[]; rows: string[][
   return (
     <ul className="space-y-2 sm:hidden">
       {rows.map((row, i) => (
-        <li key={i} className="rounded-md border border-line bg-paper p-3 text-sm">
+        // p-2.5：スマホだけで出すカードなので、内側の余白を少し詰めて、文の幅を広く取る（2026-12-12）
+        <li key={i} className="rounded-md border border-line bg-paper p-2.5 text-sm">
           <p className="mb-1 font-bold">
             <Inline text={row[0]} links={links} at={at && `${at}.rows.${i}.0`} />
           </p>
@@ -186,13 +187,20 @@ function TableCards({ head, rows, links, at }: { head: string[]; rows: string[][
               <Inline text={row[1]} links={links} at={at && `${at}.rows.${i}.1`} />
             </p>
           ) : (
-            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+            /*
+              列の名前は、中身の文の頭に小さく添える（dt も dd もインライン＝文の中の一部として並べる）。
+              2026-12-12 までは「列の名前（左の列）｜中身（右の列）」の2列の格子にしていたが、左の列の幅（約3文字）の分だけ
+              中身の文がずっと細くなり、390px の画面で文の幅が 234px（1行に約16文字）しかなかった（開発者の指摘「折り返しが早い」）。
+              今は、2行めからは列の名前の下にも文が回り込むので、カードの幅いっぱい（約 290px）に文が並ぶ。
+              列の名前は小さい灰色の字のままなので、中身の文と見分けられる。
+            */
+            <dl className="space-y-1">
               {row.slice(1).map((cell, j) => (
-                <div key={j} className="contents">
-                  <dt className="text-xs leading-6 whitespace-nowrap text-sub">
+                <div key={j} className="leading-relaxed">
+                  <dt className="mr-1.5 inline text-xs text-sub">
                     <Inline text={head[j + 1] ?? ""} />
                   </dt>
-                  <dd className="min-w-0 leading-relaxed">
+                  <dd className="inline">
                     <Inline text={cell} links={links} at={at && `${at}.rows.${i}.${j + 1}`} />
                   </dd>
                 </div>
@@ -216,7 +224,7 @@ function TableCards({ head, rows, links, at }: { head: string[]; rows: string[][
  */
 function TermsBox({ block, links, at }: { block: TermsExplBlock; links?: Links; at?: string }) {
   return (
-    <aside className="rounded-lg border border-sel/30 bg-sel/5 p-3" aria-label={block.title ?? "前提知識"}>
+    <aside className="rounded-lg border border-sel/30 bg-sel/5 p-3 max-sm:p-2.5" aria-label={block.title ?? "前提知識"}>
       <p className="mb-2 flex items-center gap-1.5 text-sm font-bold text-navy">
         <span aria-hidden="true">📘</span>
         {block.title ?? "前提知識"}
@@ -345,14 +353,14 @@ function Block({ block, links, at }: { block: CertExplBlock; links?: Links; at?:
       );
     case "point":
       return (
-        <p className="rounded-md border border-accent/60 bg-accent/10 p-3 leading-relaxed">
+        <p className="rounded-md border border-accent/60 bg-accent/10 p-3 leading-relaxed max-sm:p-2.5">
           <span className="mr-1 font-bold text-navy">ポイント</span>
           <Inline text={block.text} links={links} at={at && `${at}.p`} />
         </p>
       );
     case "ul":
       return (
-        <ul className="list-disc space-y-1 pl-5 leading-relaxed">
+        <ul className="list-disc space-y-1 pl-5 leading-relaxed max-sm:pl-4">
           {block.items.map((item, i) => (
             <li key={i}>
               <Inline text={item} links={links} at={at && `${at}.items.${i}`} />
@@ -555,13 +563,17 @@ export function AnswerSections({
 
       <section data-expl-section="explanation">
         <h3 className={sectionHead}>解説</h3>
-        {/* 薄い色の付いた枠（背景と左の線）。rounded-r ＝ 右側の角だけ丸める（左は線なので角を立てる） */}
-        <div className="space-y-3 rounded-r-md border-l-4 border-navy/45 bg-[#f6f8fb] px-3 py-3 sm:px-4">
+        {/*
+          薄い色の付いた枠（背景と左の線）。rounded-r ＝ 右側の角だけ丸める（左は線なので角を立てる）。
+          スマホ（640px 未満）では左右の余白を 8px に詰める（max-sm:px-2）。この枠はカードの中にあり、
+          画面の端・カード・この枠の余白が重なって、390px の画面で文の幅が 296px まで細くなっていたため（2026-12-12）
+        */}
+        <div className="space-y-3 rounded-r-md border-l-4 border-navy/45 bg-[#f6f8fb] px-3 py-3 max-sm:px-2 sm:px-4">
           <ExplanationView expl={expl} glossary={glossary} />
           {choiceNotes.length > 0 && (
             <>
               <h4 className="border-l-4 border-navy pl-2 text-sm font-bold text-navy">選択肢ごとの説明</h4>
-              <ul className="list-disc space-y-1 pl-5 leading-relaxed">
+              <ul className="list-disc space-y-1 pl-5 leading-relaxed max-sm:pl-4">
                 {choiceNotes.map(([label, note]) => (
                   <li key={label}>
                     {label}：{note}

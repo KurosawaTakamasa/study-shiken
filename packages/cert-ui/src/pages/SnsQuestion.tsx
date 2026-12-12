@@ -123,7 +123,7 @@ export function SnsQuestionBody({
         title={snsTitle(body)}
         description={`${SNS_EXAM_LABELS[body.exam]}の練習問題です。答えを選んで「解答する」を押すと、正解と解説が見られます。`}
       />
-      <article aria-label="問題" className="mb-4 rounded-lg border border-line bg-paper p-4 shadow-sm sm:p-6" data-testid="sns-question">
+      <article aria-label="問題" className="mb-4 rounded-lg border border-line bg-paper p-4 shadow-sm max-sm:p-3 sm:p-6" data-testid="sns-question">
         <p className="mb-1 text-xs text-sub">{domainLabel}</p>
         {/* whitespace-pre-wrap ＝ 問題文の改行をそのまま出す */}
         <p className="jp-text mb-4 whitespace-pre-wrap">{body.question}</p>

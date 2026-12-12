@@ -4,7 +4,7 @@
 */
 import { describe, expect, it } from "vitest";
 
-import { AIB, CLF, checkExamSpec, domainName, EXAM_SPECS, getExamSpec, parseDomain, parseExamId, questionIdRegex, SAA, SC } from "./exam-spec";
+import { AIB, CLF, checkExamSpec, domainName, EXAM_SPECS, getExamSpec, GK, parseDomain, parseExamId, questionIdRegex, SAA, SC } from "./exam-spec";
 import { LABELS } from "./types";
 
 describe("試験の設定", () => {
@@ -63,6 +63,41 @@ describe("試験の設定", () => {
     expect(SC.contentFormat).toBe("sc");
   });
 
+  it("G検定：10分野（公式の大項目の名前）、145問・100分、模擬試験は2回まで、目安 70%、難易度 50:50、記号 A〜D・択一だけ（21-g-kentei.md）", () => {
+    expect(checkExamSpec(GK)).toEqual([]);
+    expect(GK.domains.map((d) => d.name)).toEqual([
+      "人工知能とは",
+      "人工知能をめぐる動向",
+      "機械学習の概要",
+      "ディープラーニングの概要",
+      "ディープラーニングの要素技術",
+      "ディープラーニングの応用例",
+      "AIの社会実装に向けて",
+      "AIに必要な数理・統計知識",
+      "AIに関する法律と契約",
+      "AI倫理・AIガバナンス",
+    ]);
+    // 公式の割合はないので、このサイトの判断の値（21-g-kentei.md 3-1）。変えたら計画書の表も直す
+    expect(GK.domains.map((d) => d.weight)).toEqual([6, 8, 11, 10, 15, 17, 5, 7, 10, 11]);
+    expect(GK.mock).toEqual({ total: 145, minutes: 100, maxSets: 2 });
+    expect(GK.practice.total).toBe(10);
+    expect(GK.passRate).toBe(70);
+    expect(GK.levelMix).toEqual({ basic: 50, advanced: 50 });
+    expect(GK.labels).toEqual(["A", "B", "C", "D"]);
+    expect(GK.maxAnswerCount).toBe(1);
+    expect(GK.contentFormat).toBeUndefined();
+    // 本番の合格基準は公開されていないので、換算スコアを持たず、その旨の説明を持つ
+    expect(GK.scaledPassScore).toBeUndefined();
+    expect(GK.passNote).toContain("公開されていません");
+    expect(questionIdRegex(GK).test("gk-0001")).toBe(true);
+    expect(questionIdRegex(GK).test("gk-1")).toBe(false);
+  });
+
+  it("合格点の説明（passNote）も合格スコアもない設定は誤り。passNote があれば合格スコアはなくてよい", () => {
+    expect(checkExamSpec({ ...GK, passNote: undefined })).toHaveLength(1);
+    expect(checkExamSpec({ ...GK, scaledPassScore: 50 })).toHaveLength(1);
+  });
+
   it("SC の問題の ID：自作 sc-a2-0001・過去問 sc-r07a-01 を受け付け、科目B・形の違うものは断る", () => {
     const re = questionIdRegex(SC);
     for (const ok of ["sc-a2-0001", "sc-a2-0305", "sc-r07a-01", "sc-h31h-25"]) expect(re.test(ok)).toBe(true);
@@ -79,8 +114,10 @@ describe("試験の設定", () => {
 });
 
 describe("届いた値の読み取り", () => {
-  it("試験の ID は clf・saa・aib・sc だけを受け付ける（aif・大文字・ほかの型は断る）", () => {
+  it("試験の ID は clf・saa・aib・sc・gk だけを受け付ける（aif・大文字・ほかの型は断る）", () => {
     expect(parseExamId("clf")).toBe("clf");
+    expect(parseExamId("gk")).toBe("gk");
+    expect(parseExamId("GK")).toBeNull();
     expect(parseExamId("saa")).toBe("saa");
     expect(parseExamId("sc")).toBe("sc");
     expect(parseExamId("SC")).toBeNull();

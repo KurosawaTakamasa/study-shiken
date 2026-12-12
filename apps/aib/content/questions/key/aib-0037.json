@@ -4,7 +4,7 @@
     "B",
     "E"
   ],
-  "explanation": "Amazon Bedrock は，主要な AI 企業の基盤モデルを選んで使えるフルマネージドのサービスで，モデルを動かす基盤を自社で管理する必要がありません。ML の専門家がおらず，独自の学習もしない会社に合います。学習のしかたを細かく選べるのは SageMaker AI の特徴です。どちらを使っても，ハルシネーションへの備えや自社のデータの管理は会社の責任として残ります。",
+  "explanation": "ML の専門家がおらず，モデルを一から作る予定もない会社では，自社でモデルを作るより，提供されている基盤モデルを使うほうが，社内の能力に合います。Amazon Bedrock は，主要な AI 企業の基盤モデルを選んで使えるフルマネージドのサービスで，モデルを動かす基盤を自社で管理する必要がありません。学習のしかたを細かく選べるのは SageMaker AI の特徴です。どちらを使っても，ハルシネーションへの備えや自社のデータの管理は会社の責任として残ります。",
   "expl": [
     {
       "t": "p",
@@ -73,11 +73,13 @@
     ]
   ],
   "factCheck": {
-    "checkedOn": "2026-12-03",
+    "checkedOn": "2026-12-12",
     "sources": [
       "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
       "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
-      "https://docs.aws.amazon.com/bedrock/latest/userguide/security.html"
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/security.html",
+      "https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain2.html",
+      "https://docs.aws.amazon.com/ja_jp/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01-domain2.html"
     ]
   }
 }

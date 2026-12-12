@@ -1,8 +1,8 @@
 {
   "id": "aib-0031",
   "exam": "aib",
-  "domain": 1,
-  "topic": "Amazon Bedrock の位置付け",
+  "domain": 4,
+  "topic": "基盤の条件に合うサービス（Bedrock）",
   "level": "basic",
   "status": "reviewed",
   "question": "ある企業は，複数の AI 企業が提供する基盤モデルを比べながら，自社の生成 AI アプリケーションを作りたいと考えている。モデルを動かす基盤は自社で管理せず，フルマネージドのサービスとして利用したい。この要件に最も合う AWS のサービスはどれですか。",
