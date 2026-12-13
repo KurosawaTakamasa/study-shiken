@@ -268,6 +268,37 @@ test.describe("ログインしているとき", () => {
     expect(sent).toEqual([{ exam: "aib", date: day(60) }]);
   });
 
+  /*
+    学習日記（2026-12-14 開発者の決定「入口にも出す」）。基本情報のサイトと同じ日記を、入口のマイページにも出す。
+    日記の API（getMyStudyDiary・saveStudyDiary）は偽のもの。全部の試験を合わせて数えることは apps/api/tests/study-diary.test.ts。
+  */
+  test("マイページに学習日記が出て、今日の解いた数が出る。日記を保存できる", async ({ page }) => {
+    const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Tokyo" });
+    await fakeOverview(page, SAMPLE);
+    await page.route("**/api/v1/getMyStudyDiary", (route) =>
+      route.fulfill({ json: { month: today.slice(0, 7), entries: [], daily: [{ date: today, answered: 12, correct: 9 }] } }),
+    );
+    const saved: unknown[] = [];
+    await page.route("**/api/v1/saveStudyDiary", async (route) => {
+      const body = route.request().postDataJSON() as Record<string, unknown>;
+      saved.push(body);
+      await route.fulfill({ json: { date: body.date, minutes: body.minutes, mood: body.mood, memo: body.memo, updatedAt: new Date().toISOString() } });
+    });
+    await login(page);
+    await page.goto("/mypage");
+    const diary = page.getByTestId("study-diary");
+    await expect(diary).toBeVisible();
+    await expect(diary.getByTestId("diary-auto-record")).toContainText("12");
+    await expect(diary.getByTestId("diary-auto-record")).toContainText("75");
+    // 日記を書く（入力欄の名前は基本情報のサイトの日記と同じ）
+    const write = diary.getByRole("button", { name: /日記を書く|書く/ }).first();
+    if (await write.isVisible()) await write.click();
+    await diary.getByLabel(/メモ/).fill("G検定の分野5を復習");
+    await diary.getByRole("button", { name: "保存する" }).click();
+    await expect.poll(() => saved.length).toBe(1);
+    expect(saved[0]).toMatchObject({ date: today, memo: "G検定の分野5を復習" });
+  });
+
   test("保存した並べ方があれば、その順で出す", async ({ page }) => {
     await fakeOverview(page, { ...SAMPLE, homeLayout: { order: ["fe", "aif"], hidden: [] } });
     await login(page);

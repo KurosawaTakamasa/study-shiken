@@ -12,7 +12,7 @@
     3. 時間・気分・メモを全部空にして保存すると、その日の日記が消える
     4. ほかの人の日記は読めない。同じ日付で保存しても、ほかの人の日記は書き換わらない。本文の userId・id は使われない
     5. ゲストは2つの操作を呼べない（401）
-    6. その日に解いた問題の数は AnswerHistory から数える（本人の分だけ・その月の日本の日付で）
+    6. その日に解いた問題の数は 全部の試験の解答の記録（AnswerHistory・AifAnswerHistory・CertAnswerHistory。2026-12-14 から）から数える（本人の分だけ・その月の日本の日付で）
 
   今のテストにあった「StudyDiary を画面から直接読み書きする API（client.models.StudyDiary）がない・読めない」の確かめは、
   新しい API では表を直接読み書きする入口そのものがない（操作は POST /v1/<操作> だけ）ので、
@@ -392,6 +392,31 @@ describe("6. その日に解いた問題の数", () => {
     const aBefore = (await fetchMonth(m, A)).json.daily;
     await addAnswer(B, new Date().toISOString(), true);
     expect((await fetchMonth(m, A)).json.daily).toEqual(aBefore);
+  });
+
+  it("AWS AI・AWS 認定・支援士・G検定の答えも合わせて数える（2026-12-14 開発者の決定「解いた数は全部の試験を合わせて」）", async () => {
+    const C = "diary-all-exams";
+    const at = new Date().toISOString();
+    await api.db
+      .prepare(
+        `INSERT INTO AifAnswerHistory (id, userId, questionId, attemptId, mode, chosen, correct, answeredAt, createdAt, updatedAt)
+         VALUES ('aif-h-1', ?1, 'aif-0001', NULL, 'single', 'A', 1, ?2, ?2, ?2)`,
+      )
+      .bind(C, at)
+      .run();
+    for (const [i, exam] of ["gk", "sc"].entries()) {
+      await api.db
+        .prepare(
+          `INSERT INTO CertAnswerHistory (id, exam, userId, questionId, attemptId, mode, chosen, correct, answeredAt, createdAt, updatedAt)
+           VALUES (?1, ?2, ?3, 'q-0001', NULL, 'single', 'A', 0, ?4, ?4, ?4)`,
+        )
+        .bind(`cert-h-${i}`, exam, C, at)
+        .run();
+    }
+    await addAnswer(C, at, true);
+    const day = (await fetchMonth(today().slice(0, 7), C)).json.daily.find((d) => d.date === today());
+    // 基本情報1（正解）＋ AWS AI 1（正解）＋ G検定1・支援士1（不正解）
+    expect(day).toEqual({ date: today(), answered: 4, correct: 2 });
   });
 
   it("日記を書いていない人でも、解いた日の記録は返る（日記と解答の記録は別々に読む）", async () => {

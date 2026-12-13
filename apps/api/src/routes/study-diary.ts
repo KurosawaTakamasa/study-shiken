@@ -21,7 +21,8 @@
     名前を変えていた。data/resource.ts の説明）。
 
   ■ 「その日に解いた問題」は表示のたびに求める
-    日記の表には写さず、AnswerHistory（1問ごとの解答の記録）を、索引 (userId, answeredAt) を使って
+    日記の表には写さず、全部の試験の解答の記録（AnswerHistory・AifAnswerHistory・CertAnswerHistory。2026-12-14 から。
+    日記は入口のマイページにも出すので、どの試験を解いた日も数える）を、索引 (userId, answeredAt) を使って
     「その月の日本の 0:00 から、次の月の日本の 0:00 の前まで」の範囲で読んで数えます。
     日記を書いたあとに解いた分も反映され、日記と解答の記録で数字がずれたり、二重に持ったりしないためです。
     索引（インデックス）＝ 表の行を、ある項目の順に並べた目次。目次があると、全部の行を読まずに範囲だけを探せます。
@@ -150,10 +151,22 @@ async function listAnswerTimes(
   fromIso: string,
   toIso: string,
 ): Promise<{ answeredAt: string; correct: boolean }[]> {
+  /*
+    2026-12-14 から、全部の試験の解答の記録を合わせて数える（開発者の決定「入口にも出す。解いた数は全部の試験を合わせて」）。
+      AnswerHistory     … 基本情報
+      AifAnswerHistory  … AWS AI
+      CertAnswerHistory … CLF・SAA・AIB・支援士・G検定（exam の列で分かれている）
+    UNION ALL ＝ いくつかの SELECT の結果を、重なりを取りのぞかずに1つにつなげる書き方（同じ時刻の答えも別々に数えるため）。
+    3つとも userId と answeredAt の索引があるので、本人のその月の行だけを探して読めます。
+    ? は3回分あるので、?1・?2・?3 の番号で同じ値を使い回します。
+  */
   const { results } = await db
     .prepare(
-      `SELECT answeredAt, correct FROM AnswerHistory
-       WHERE userId = ? AND answeredAt >= ? AND answeredAt < ?`,
+      `SELECT answeredAt, correct FROM AnswerHistory WHERE userId = ?1 AND answeredAt >= ?2 AND answeredAt < ?3
+       UNION ALL
+       SELECT answeredAt, correct FROM AifAnswerHistory WHERE userId = ?1 AND answeredAt >= ?2 AND answeredAt < ?3
+       UNION ALL
+       SELECT answeredAt, correct FROM CertAnswerHistory WHERE userId = ?1 AND answeredAt >= ?2 AND answeredAt < ?3`,
     )
     .bind(userId, fromIso, toIso)
     .all<{ answeredAt: string; correct: number }>();

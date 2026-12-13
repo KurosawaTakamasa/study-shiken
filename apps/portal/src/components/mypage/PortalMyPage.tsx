@@ -26,6 +26,7 @@ import { LINK_ROW, LinkList } from "@study-shiken/ui/MobileParts";
 import { jstDate } from "../../../../fe/shared/date";
 import type { PortalOverview } from "../../../../fe/shared/portal-overview";
 
+import { StudyDiarySection } from "@/components/diary/StudyDiarySection";
 import { LinkButton } from "@/components/ui/Button";
 import { Notice } from "@/components/ui/Card";
 import { LEGAL_LINKS } from "@/lib/brand";
@@ -93,6 +94,8 @@ export function PortalMyPage() {
         <OverviewView overview={loaded.overview} now={loaded.now} />
         {/* 試験ごとの受験日（2026-12-14。ExamDatesSection.tsx） */}
         <ExamDatesSection initial={loaded.overview.examDates ?? []} today={jstDate(loaded.now)} />
+        {/* 学習日記（2026-12-14。基本情報のサイトと同じ日記。src/components/diary/StudyDiarySection.tsx） */}
+        <StudyDiarySection />
       </>
     );
   }
