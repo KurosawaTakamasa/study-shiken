@@ -140,6 +140,100 @@ describe("問題で使われる日本語の文（2026-11-21 に追加）", () =>
   });
 });
 
+describe("クラスの継承の書き方（2026-12-13 に追加）", () => {
+  /** 親クラス（どのテストでも同じもの） */
+  const ANIMAL = ["クラス: Animal", "  文字列型: name", "  ○文字列型: voice()", '    return "？"', ""].join("\n");
+
+  it("全角のかっこ・半角のかっこ・「継承する」のどれでも読める", () => {
+    expect(parsePseudo(`${ANIMAL}クラス: Dog（Animal を継承）\n  整数型: tricks`).ok).toBe(true);
+    expect(parsePseudo(`${ANIMAL}クラス: Dog(Animal を継承)\n  整数型: tricks`).ok).toBe(true);
+    expect(parsePseudo(`${ANIMAL}クラス: Dog（Animalを継承する）\n  整数型: tricks`).ok).toBe(true);
+  });
+
+  it("継承したクラスは、中身がなくてもよい（親から引き継いだものだけで成り立つ）", () => {
+    expect(parsePseudo(`${ANIMAL}クラス: Dog（Animal を継承）`).ok).toBe(true);
+  });
+
+  it("継承しないクラスの中身がないのは、今までどおり誤り", () => {
+    expect(syntaxErrorOf("クラス: Empty").message).toContain("中身がありません");
+  });
+
+  it("「を継承」を書き忘れると、書き方を示すエラーになる", () => {
+    const error = syntaxErrorOf(`${ANIMAL}クラス: Dog（Animal）\n  整数型: tricks`);
+    expect(error.line).toBe(5); // ANIMAL が 1〜4 行目なので、「クラス: Dog」は 5 行目
+    expect(error.message).toContain("クラス: Dog（Animal を継承）");
+  });
+
+  it("かっこを閉じ忘れると、その行のエラーになる", () => {
+    const error = syntaxErrorOf(`${ANIMAL}クラス: Dog（Animal を継承\n  整数型: tricks`);
+    expect(error.kind).toBe("syntax");
+    expect(error.line).toBe(5);
+  });
+
+  it("自分自身は継承できない", () => {
+    const error = syntaxErrorOf("クラス: A（A を継承）\n  整数型: x");
+    expect(error.line).toBe(1);
+    expect(error.message).toContain("自分自身を継承できません");
+  });
+
+  it("super のあとが「(」でも「.名前(」でもなければ、使い方を示すエラーになる", () => {
+    const source = `${ANIMAL}クラス: Dog（Animal を継承）\n  ○文字列型: voice()\n    return super`;
+    const error = syntaxErrorOf(source);
+    expect(error.line).toBe(7); // 5 行目がクラス、6 行目が ○、7 行目が return
+    expect(error.message).toContain("super.名前(引数)");
+  });
+
+  it("「super.name」（かっこなし）は、メンバ変数は名前だけで使えることを知らせる", () => {
+    const source = `${ANIMAL}クラス: Dog（Animal を継承）\n  ○文字列型: who()\n    return super.name`;
+    const error = syntaxErrorOf(source);
+    expect(error.line).toBe(7); // 5 行目がクラス、6 行目が ○、7 行目が return
+    expect(error.message).toContain("名前だけで使えます");
+  });
+});
+
+describe("問題プールで使われている書き方（2026-12-13 に追加）", () => {
+  it("クラスの名前に「型」を付けた宣言（Visitor型: v、Visitor型の配列: roster）が読める", () => {
+    expect(parsePseudo("大域: Visitor型の配列: roster ← {}").ok).toBe(true);
+    expect(parsePseudo("○show(Visitor型: v)\n  v.name を出力する").ok).toBe(true);
+  });
+
+  it("「a の n 乗」が読める（指数がかっこの式でもよい）", () => {
+    expect(parsePseudo("整数型: w ← 2 の (32 − 8) 乗").ok).toBe(true);
+    expect(parsePseudo("整数型: n ← 3\n整数型: w ← 2 の n 乗 + 1").ok).toBe(true);
+  });
+
+  it("「s の i 文字目の文字」は、今までどおり読める（「の … 乗」と取り違えない）", () => {
+    expect(parsePseudo('文字列型: s ← "abc"\ns の 2 文字目の文字 を出力する').ok).toBe(true);
+  });
+
+  it("「a の 全ての要素 … を出力する」が読める", () => {
+    expect(parsePseudo("整数型の配列: a ← {1, 2}\na の全ての要素を出力する").ok).toBe(true);
+    expect(parsePseudo("整数型の配列: a ← {1, 2}\n整数型: m ← 0\na のすべての要素と m をこの順に出力する").ok).toBe(true);
+  });
+
+  it("「r の末尾に w と \" \" をこの順に連結した文字列」が読める。配列に追加する文は、今までどおり読める", () => {
+    expect(parsePseudo('文字列型: r ← "", w ← "a"\nr ← r の末尾に w と " " をこの順に連結した文字列').ok).toBe(true);
+    expect(parsePseudo("整数型の配列: st ← {}\nstの末尾 に 1 を追加する").ok).toBe(true);
+  });
+
+  it("「連結した」のあとに「文字列」がなければ、追加の文として読み直して、その誤りを知らせる", () => {
+    const error = syntaxErrorOf('文字列型: r ← ""\nr ← r の末尾に "a" を連結した');
+    expect(error.kind).toBe("syntax");
+    expect(error.line).toBe(2);
+  });
+
+  it("「a と b が同じインスタンスを参照している」が読める", () => {
+    expect(parsePseudo("○論理型: same(Seat: a, Seat: b)\n  return a と b が同じインスタンスを参照している").ok).toBe(true);
+  });
+
+  it("呼出しの戻り値のメンバ変数には代入できる（q.peek().wait ← 1）。戻り値の配列の要素には、今までどおり代入できない", () => {
+    expect(parsePseudo("○f(Queue: q)\n  q.peek().wait ← q.peek().wait + 1").ok).toBe(true);
+    const error = syntaxErrorOf("○f()\n  g()[1] ← 0");
+    expect(error.line).toBe(2);
+    expect(error.message).toContain("「←」の左には");
+  });
+});
+
 describe("問題プールのプログラム（回帰テスト）", () => {
   /*
     読めなくてよいもの（プログラムではない、または実行できない書き方）。
@@ -180,5 +274,39 @@ describe("問題プールのプログラム（回帰テスト）", () => {
     expect(failures).toEqual([]);
     // 空欄のないプログラムは 55 本ある（2026-11-15）。読んだ数が極端に少なければ、フォルダーの場所や絞り込みを間違えている（1本も確かめずに通るのを防ぐ）
     expect(parsed).toBeGreaterThanOrEqual(50);
+  });
+
+  it("空欄はないが、二次元配列の中身（{{1, 2}, {3}}）を書いているプログラムも、すべて読める（2026-12-13 に追加）", () => {
+    /*
+      上のテストは、「{{」を含むプログラムを「空欄がある」とみなして、まとめて除いています。
+      そのため、空欄はないのに、二次元配列の中身「{{1, 2}, {3}}」が「{{」で始まるプログラムは、確かめられていませんでした。
+      ここでは、空欄（{{a}} や {{}} のように、{{ と }} の間が英数字2文字までのもの）がなく、「{{」を含むプログラムを確かめます。
+
+      空欄があるプログラムは、ここでも確かめません。空欄を正解で埋めれば読めますが、正解（content/questions/key）を
+      テストで読むと、失敗したときの文に正解の一部が出てしまうおそれがあるためです（正解は、採点する側だけが扱う決まり）。
+    */
+    const BLANK = /\{\{[A-Za-z0-9]{0,2}\}\}/;
+    const failures: string[] = [];
+    let parsed = 0;
+
+    for (const fileName of readdirSync(bodyDir)) {
+      const question = JSON.parse(readFileSync(join(bodyDir, fileName), "utf8")) as {
+        id: string;
+        blocks: { t: string; text?: string }[];
+      };
+      if (NOT_PROGRAMS.includes(question.id)) continue;
+
+      for (const block of question.blocks) {
+        if (block.t !== "code" || block.text === undefined) continue;
+        if (!block.text.includes("{{") || BLANK.test(block.text)) continue;
+        const result = parsePseudo(block.text);
+        if (result.ok) parsed += 1;
+        else failures.push(`${question.id}：${result.error.message}`);
+      }
+    }
+
+    expect(failures).toEqual([]);
+    // このようなプログラムは 4 本ある（2026-12-13）。1本も確かめずに通るのを防ぐ
+    expect(parsed).toBeGreaterThanOrEqual(3);
   });
 });

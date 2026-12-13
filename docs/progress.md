@@ -1437,3 +1437,15 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - CI：test.yml の changes に gk（テストは流す）。deploy.yml の画面の job に HOLD_APPS（["gk"]）を足し、公開の判断と R2 の入れ物ができるまで出さない（公開のときに消す。deploy.yml のこの変更は、同じ作業ツリーで作業していた別のコミット 175475d3〈IndexNow の job〉に一緒に入った）。package-lock.json に apps/gk のワークスペースを登録（新しいライブラリはなし）
   - テスト：API の cert.test.ts に「G検定（gk）」の節（ゲストは 401・採点の前に正解と解説を返さない・4択・145問 100分・1問ずつ・試験の取り違え）、portal.test.ts に G検定だけ解いた人の1枚。apps/gk の Vitest（ゲストの出題と採点・ブラウザ用のファイルに解説がない・PWA）と E2E（ゲスト・非公式の表示・ログインして解く・マイページ・スマホ幅）
   - 開発者の手作業（公開〈GK-6〉の前）：Cloudflare で R2 の入れ物 study-shiken-gk-cache・study-shiken-gk-cache-dev を作る、gkentei.study-shiken.com の割り当て（wrangler.jsonc の routes。最初の本番の deploy で付く）、山吹の色の確認、deploy.yml の HOLD_APPS から gk を消す、site.ts の indexable を true に
+
+## 2026-12-13 基本情報 科目B 第18〜20回の問題（60問）と、擬似言語・Python の拡充（開発者の依頼「基本情報科目Bの問題を3セット追加して」「難易度は標準から応用で」「擬似言語とpythonの機能を拡充したい」）
+
+- [x] 問題60問（alg-0273〜0320・sec-0069〜0080）を、6人の作成役でバッチ batch-20261213-01〜06 に作った（status は draft）。難易度は 2 と 3 だけ（各回 12 / 8、平均 2.4）。分類・正解の記号は作る前に割り当てた。セキュリティは長文の事例。配分と申し送りは docs/spec/06-question-pool.md 1-5。`content:check` エラーなし（400問）、`content:build-summaries` で分類の一覧を作り直した
+  - 作業中の事故：作成役どうしで scratchpad の同じ名前のスクリプト（common.py など）を上書きし合い、sec-0069・0070 の key が一度壊れて書かれた（作成役が作り直した）。全員が自分の10問を読み直して、中身が割り当てどおりであることを確かめた。alg-0299・0300 を書き出したスクリプトは残っていない（直すときは JSON を直接）
+  - **残り**：別の新しいセッションで `kamokub-question-verify` で6バッチを検証 → verified になったら `SET_RULES.mock.maxSets` を 17 → 20 にして `npm run content:build-sets` で第18〜20回を足す → 記事の「全17回」を「全20回」に → 開発者の目視で reviewed → seed・本番（開発者の指示を待つ）
+- [x] 擬似言語のエンジン（shared/pseudo）：クラスの継承（`クラス: Dog（Animal を継承）`・`super(…)`・`super.名前(…)`・多態）と、問題で使われていたのに読めなかった書き方（「2 の n 乗」「a の全ての要素を出力する」「末尾に…を連結した文字列」「同じインスタンスを参照している」「Visitor型の配列」・全角かっこ・呼出しの戻り値のメンバへの代入・toInt / isDigit / substr）を足した。今までの書き方の結果は変えていない。テスト 76本を追加。継承の見本 class-inherit（食堂のメニュー）
+  - 足さなかったもの：「空白を出力する」「改行を出力する」（出力の持ち方を変える話。alg-0252）、1つの code ブロックに別のクラスのメソッドが並ぶ alg-0249、問題ごとに意味が違う補助関数
+- [x] 擬似言語 → Python（新規 shared/pseudo2py の translatePseudo、画面は src/app/playground/PseudoToPython.tsx）。訳した Python を python3 で動かした出力と runPseudo の出力を比べる往復テスト（python3 がない環境では飛ばす）。見本13件すべて訳せる
+- [x] Python → 擬似言語で訳せる書き方を増やした（class と継承・内包表記・sum / max / min・in・条件式・enumerate など。shared/py2pseudo）。Python の見本 py-class、画面の「訳せる Python・訳せない Python」の一覧を更新
+- [x] 問題のプログラムを動かす：解説のトレース表の下に「このプログラムを『擬似言語を動かす』で実行する」のリンク（RunProgramLink。結果・1問ずつ・今日のおすすめ）。localStorage で1回だけ受け渡す（src/lib/playground-import.ts）。空欄は「［a］」のまま。仕様は docs/spec/03-features.md 10章
+  - 残り：docs/note/qiita_py2pseudo.md（外部の記事の下書き）の「class・内包表記は訳せません」は古い。E2E は今回流していない

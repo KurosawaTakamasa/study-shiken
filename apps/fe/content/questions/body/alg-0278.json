@@ -1,0 +1,69 @@
+{
+  "id": "alg-0278",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 2,
+  "theme": "二つの文字列が，同じ文字を並べ替えたものかどうかの判定（文字ごとの個数の表）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 isAnagram は，英小文字だけから成る二つの文字列を，それぞれ1文字ずつ格納した文字型の配列 s と t で受け取り，t が s の文字を並べ替えたもの（s と同じ並びのものを含む）であれば true を，そうでなければ false を返す。s と t の要素数は 0 以上で，互いに異なることもある。"
+    },
+    {
+      "t": "p",
+      "text": "例えば，s が \"stale\"，t が \"least\" のときは true を返す。s が \"ab\"，t が \"abb\" のときは，t のほうが \"b\" が1個多いので false を返す。"
+    },
+    {
+      "t": "p",
+      "text": "関数 code は，英小文字を引数として受け取り，\"a\" なら 1，\"b\" なら 2，…，\"z\" なら 26 を返す。配列 cnt は，code の戻り値を要素番号として，文字の種類ごとの個数を数えるために使う。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○論理型: isAnagram(文字型の配列: s, 文字型の配列: t)\n  整数型の配列: cnt ← {26個の 0}\n  整数型: i\n  for (i を 1 から sの要素数 まで 1 ずつ増やす)\n    cnt[code(s[i])] ← cnt[code(s[i])] + 1\n  endfor\n  for (i を 1 から tの要素数 まで 1 ずつ増やす)\n    {{a}}\n  endfor\n  for (i を 1 から 26 まで 1 ずつ増やす)\n    if ({{b}})\n      return false\n    endif\n  endfor\n  return true"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "cnt[code(t[i])] ← cnt[code(t[i])] − 1",
+          "cnt[i] ≠ 0"
+        ],
+        [
+          "cnt[code(t[i])] ← cnt[code(t[i])] − 1",
+          "cnt[i] > 0"
+        ],
+        [
+          "cnt[code(t[i])] ← cnt[code(t[i])] − 1",
+          "cnt[i] < 0"
+        ],
+        [
+          "cnt[code(t[i])] ← cnt[code(t[i])] + 1",
+          "cnt[i] ≠ 0"
+        ],
+        [
+          "cnt[code(t[i])] ← cnt[code(t[i])] + 1",
+          "cnt[i] > 0"
+        ],
+        [
+          "cnt[code(t[i])] ← cnt[code(t[i])] + 1",
+          "cnt[i] < 0"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 6,
+  "status": "draft"
+}

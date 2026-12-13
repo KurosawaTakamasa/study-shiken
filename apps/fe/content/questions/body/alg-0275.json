@@ -1,0 +1,57 @@
+{
+  "id": "alg-0275",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "basic",
+  "difficulty": 2,
+  "theme": "税込み価格の端数処理（品目ごとに切り捨てる場合と，合計してから切り捨てる場合の差）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラムの手続 taxDiff を，prices を {198, 298, 95, 150}，rate を 8 として呼び出したときの出力として，正しいものを解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "ある店では，税抜きの価格に消費税を加えた税込みの金額を求めるとき，1円未満の端数を切り捨てる。税込みの合計金額の求め方には，品目ごとに税込みの価格を求めて端数を切り捨ててから合計する方法と，税抜きの価格を合計してから税込みの金額を求めて端数を切り捨てる方法とがある。"
+    },
+    {
+      "t": "p",
+      "text": "手続 taxDiff は，税抜きの価格（円）を格納した配列 prices と，消費税の税率（％）rate を受け取り，二つの方法で求めた金額を比べるための値を出力する。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○taxDiff(整数型の配列: prices, 整数型: rate)\n  整数型: i, byItem ← 0, total ← 0, byTotal\n  for (i を 1 から pricesの要素数 まで 1 ずつ増やす)\n    byItem ← byItem + (prices[i] × (100 + rate) ÷ 100 の商)\n    total ← total + prices[i]\n  endfor\n  byTotal ← total × (100 + rate) ÷ 100 の商\n  byItem と byTotal − byItem をこの順にコンマ区切りで出力する"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "1番目の出力",
+        "2番目の出力"
+      ],
+      "rows": [
+        [
+          "798",
+          "2"
+        ],
+        [
+          "798",
+          "3"
+        ],
+        [
+          "800",
+          "−2"
+        ],
+        [
+          "801",
+          "−1"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "draft"
+}

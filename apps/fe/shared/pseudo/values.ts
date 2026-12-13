@@ -195,15 +195,22 @@ export function describeValue(value: PseudoValue): string {
 }
 
 /**
+ * クラスの継承を調べる関数の型：className のクラスが、base のクラスを継承しているか（子・孫…なら true）。
+ * このファイルはクラスの宣言を知らないので、知っている側（interpreter.ts の inherits）から関数で受け取ります。
+ */
+export type IsA = (className: string, base: string) => boolean;
+
+/**
  * 値が、型（1つの値の型。配列ではないもの）に合うかを確かめる。
  *
  * @param base 型の名前（"整数型" など。それ以外はクラスの名前で、そのクラスのインスタンスだけが合う）
  * @param value 確かめる値
+ * @param isA クラスの継承を調べる関数（checkType の説明を参照）。省略時は、クラスの名前が同じときだけ合う
  * @returns 合っていれば null、合っていなければ理由（例：「整数でない値 2.5 は入れられません…」）
  *
  * 未定義は、どの型にも入れられます（IPA の記述形式：「未定義の値」を代入すると未定義になる）。
  */
-function checkScalar(base: string, value: PseudoValue): string | null {
+function checkScalar(base: string, value: PseudoValue, isA?: IsA): string | null {
   if (value === null) return null;
   switch (base) {
     case "整数型":
@@ -220,9 +227,13 @@ function checkScalar(base: string, value: PseudoValue): string | null {
     case "文字列型":
       return typeof value === "string" ? null : `${describeValue(value)} は入れられません（文字だけです）`;
     default:
-      // クラスの型：そのクラスのインスタンスだけを入れられる（継承はないので、クラスの名前が同じかどうかで決まる）
+      // クラスの型：そのクラスのインスタンスと、そのクラスを継承したクラス（子クラス・孫クラス…）のインスタンスを入れられる。
+      // 「Animal: a ← Dog("ポチ")」のように、親クラスの型の変数に子クラスのインスタンスを入れられるのが、継承の決まり
+      // （Dog は Animal の一種だから）。反対に、Dog の変数に Animal のインスタンスは入れられない
       if (!isInstance(value)) return `${describeValue(value)} は入れられません（クラス ${base} のインスタンスだけです）`;
-      if (value.className !== base) return `${describeValue(value)} は入れられません（クラス ${base} の変数です）`;
+      if (value.className !== base && !(isA && isA(value.className, base))) {
+        return `${describeValue(value)} は入れられません（クラス ${base} の変数です）`;
+      }
       return null;
   }
 }
@@ -232,16 +243,18 @@ function checkScalar(base: string, value: PseudoValue): string | null {
  *
  * @param type 宣言された型（例：整数型の配列）
  * @param value 入れようとしている値
+ * @param isA クラスの継承を調べる関数（2026-12-13 に追加）。渡すと、親クラスの型に子クラスのインスタンスも合うとみなす。
+ *            省略時は、今までどおり、クラスの名前が同じときだけ合う
  * @returns 合っていれば null、合っていなければ理由
  *
  * 型を確かめるのは、「整数型の変数に 2.5 が入っていた」のような、試験の擬似言語では起こらない状態を
  * 早めに知らせるためです（特に「÷」と「÷ … の商」の取り違えに気づけます）。
  */
-export function checkType(type: TypeRef, value: PseudoValue): string | null {
+export function checkType(type: TypeRef, value: PseudoValue, isA?: IsA): string | null {
   if (value === null) return null;
   if (type.shape === "scalar") {
     if (Array.isArray(value)) return `配列は入れられません（${type.text}の変数です）`;
-    return checkScalar(type.base, value);
+    return checkScalar(type.base, value, isA);
   }
   if (!Array.isArray(value)) return `${describeValue(value)} は入れられません（配列だけです）`;
   for (const element of value) {
@@ -249,7 +262,7 @@ export function checkType(type: TypeRef, value: PseudoValue): string | null {
       type.shape === "array2"
         ? { base: type.base, shape: "array", text: `${type.base}の配列` }
         : { base: type.base, shape: "scalar", text: type.base };
-    const problem = checkType(inner, element);
+    const problem = checkType(inner, element, isA);
     if (problem) return problem;
   }
   return null;

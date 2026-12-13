@@ -1,0 +1,96 @@
+{
+  "id": "alg-0306",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "oop",
+  "difficulty": 3,
+  "theme": "自分に値がなければ，参照している既定の設定をたどって値を探す設定のクラス（個別の上書きと，共有する既定値の変更の影響）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "ある文書作成ソフトでは，文字の大きさなどの設定をクラス Setting で表す。設定は，項目の名前（文字列）と値（0 以上の整数）の組を幾つかもつ。設定には，既定の設定を一つ指定できる。設定から項目の値を調べるときに，その設定が項目をもっていなければ，既定の設定から値を探す。既定の設定にも，更に既定の設定を指定できる。Setting 型の変数には，インスタンスの参照が格納される。クラス Setting の説明を表に示す。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "種類",
+        "説明"
+      ],
+      "rows": [
+        [
+          "Setting(Setting: b)",
+          "コンストラクタ",
+          "keys と vals が要素数 0 の配列，base が b のインスタンスを生成する。"
+        ],
+        [
+          "keys",
+          "メンバ変数（文字列型の配列）",
+          "この設定がもつ項目の名前"
+        ],
+        [
+          "vals",
+          "メンバ変数（整数型の配列）",
+          "この設定がもつ項目の値。vals[i] は，keys[i] の項目の値"
+        ],
+        [
+          "base",
+          "メンバ変数（Setting）",
+          "既定の設定の参照。既定の設定がないときは未定義"
+        ],
+        [
+          "find(文字列型: key)",
+          "メソッド（整数型）",
+          "この設定が項目 key をもっていれば，keys の中でのその要素番号を返す。もっていなければ 0 を返す。プログラム1に示す。"
+        ],
+        [
+          "set(文字列型: key, 整数型: v)",
+          "メソッド",
+          "項目 key の値を v にする。プログラム1に示す。"
+        ],
+        [
+          "get(文字列型: key)",
+          "メソッド（整数型）",
+          "項目 key の値を返す。値が見つからないときは −1 を返す。プログラム1に示す。"
+        ]
+      ],
+      "caption": "表　クラス Setting の説明"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム1〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: find(文字列型: key)   // クラス Setting のメソッド\n  整数型: i\n  for (i を 1 から keysの要素数 まで 1 ずつ増やす)\n    if (keys[i] = key)\n      return i\n    endif\n  endfor\n  return 0\n\n○set(文字列型: key, 整数型: v)   // クラス Setting のメソッド\n  整数型: i ← find(key)\n  if (i > 0)\n    vals[i] ← v\n  else\n    keysの末尾 に key を追加する\n    valsの末尾 に v を追加する\n  endif\n\n○整数型: get(文字列型: key)   // クラス Setting のメソッド\n  整数型: i ← find(key)\n  if (i > 0)\n    return vals[i]\n  endif\n  if (base が 未定義でない)\n    return base.get(key)\n  endif\n  return −1"
+    },
+    {
+      "t": "p",
+      "text": "プログラム2の手続 main を呼び出すと，{{}} の順に出力される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム2〕"
+    },
+    {
+      "t": "code",
+      "text": "○main()\n  Setting: std ← Setting(未定義)\n  std.set(\"size\", 10)\n  std.set(\"wait\", 30)\n  Setting: a ← Setting(std)\n  Setting: b ← Setting(std)\n  Setting: c ← Setting(a)\n  a.set(\"size\", 12)\n  c.set(\"wait\", c.get(\"wait\") + 5)\n  std.set(\"wait\", 40)\n  b.set(\"size\", c.get(\"size\") + 1)\n  std.set(\"size\", 20)\n  a.set(\"wait\", b.get(\"wait\") − 15)\n  c.get(\"size\")，b.get(\"size\")，a.get(\"wait\")，c.get(\"wait\") をこの順に出力する"
+    },
+    {
+      "t": "list",
+      "items": [
+        "10，11，15，35",
+        "12，13，25，35",
+        "20，11，25，35",
+        "20，20，25，25",
+        "20，20，40，40"
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "draft"
+}

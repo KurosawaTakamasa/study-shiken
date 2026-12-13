@@ -3,7 +3,8 @@
   Python → 擬似言語の翻訳：構文解析（parser）
   ================================================================
   字句解析（lexer.ts）で分けたトークンの並びを読んで、Python のプログラムの構造（AST。ast.ts）を組み立てます。
-  訳せない書き方（class・import・try・内包表記・スライスなど）は、ここで見つけて、行番号つきのエラーにします。
+  訳せない書き方（import・try・スライス・辞書など）は、ここで見つけて、行番号つきのエラーにします。
+  内包表記・条件式（x if c else y）・in は、ここでは木の形にするだけで、次の書き直し（desugar.ts）が for 文や if 文に開きます。
 
   ■ 方法：再帰下降構文解析
     文法の規則1つにつき関数を1つ作り、関数が関数を呼ぶ形で読み進める方法です
@@ -28,10 +29,10 @@
     JavaScript 自体が止まってしまいます（スタックあふれ）。そうなる前に、MAX_DEPTH で止めて、エラーにします。
 */
 
-import type { PyBinOp, PyCmpOp, PyExpr, PyIfBranch, PyStmt } from "./ast";
+import type { PyBinOp, PyCmpOp, PyDef, PyExpr, PyIfBranch, PyStmt } from "./ast";
 import { fail, TranslateFailure } from "./errors";
 import { type PyToken, tokenizePython } from "./lexer";
-import { mentions } from "./util";
+import { containsCall, lenOf, makeInt, mentions, negativeLiteral } from "./util";
 
 /** 入れ子（かっこ・ブロック）の深さの上限 */
 const MAX_DEPTH = 100;
@@ -80,7 +81,6 @@ const KEYWORDS = new Set([
  * 何が訳せないのかと、できればどう書き直せばよいかを、利用者に伝えるための表です。
  */
 const UNSUPPORTED_STATEMENTS: Record<string, string> = {
-  class: "class（クラス）は訳せません",
   import: "import（ほかのモジュールを読み込む書き方）は訳せません",
   from: "from 〜 import（ほかのモジュールを読み込む書き方）は訳せません",
   try: "例外の処理（try・except）は訳せません",
@@ -261,6 +261,8 @@ class Parser {
           return this.parseFor();
         case "def":
           return this.parseDef();
+        case "class":
+          return this.parseClass();
         case "return":
           return this.parseReturn();
         case "break":
@@ -368,32 +370,125 @@ class Parser {
   private parseFor(): PyStmt {
     const forToken = this.next();
     const target = this.expectName("for のあとに、繰返しに使う変数の名前");
-    if (this.isOp(",")) fail(forToken.line, "for a, b in … のように、変数を2つ以上並べる形は訳せません");
-    if (!this.isName("in")) fail(this.peek().line, `for の変数 ${target.text} のあとに「in」が必要です`);
+    // for i, x in enumerate(a) の x（2つ目の変数）。なければ null
+    let second: PyToken | null = null;
+    if (this.isOp(",")) {
+      this.next();
+      second = this.expectName("「,」のあとに、2つ目の変数の名前");
+      if (this.isOp(",")) fail(forToken.line, "for a, b, c in … のように、変数を3つ以上並べる形は訳せません");
+      if (second.text === target.text) fail(forToken.line, `for の2つの変数に、同じ名前 ${target.text} は使えません`);
+    }
+    if (!this.isName("in")) fail(this.peek().line, `for の変数 ${(second ?? target).text} のあとに「in」が必要です`);
     this.next();
     const iter = this.parseExpr();
     this.loopDepth += 1;
     const body = this.parseSuite(forToken);
     this.loopDepth -= 1;
     this.rejectLoopElse("for");
+    if (second) return this.enumerateFor(forToken, target.text, second.text, iter, body);
     return { kind: "for", target: target.text, iter, body, line: forToken.line };
+  }
+
+  /**
+   * for i, x in enumerate(a): を、要素番号で数える for に読み替える。
+   *
+   *   for i, x in enumerate(a):        for i in range(len(a)):
+   *       中身                    →        x = a[i]
+   *                                        中身
+   *
+   * ■ なぜここ（構文解析）で読み替えるのか
+   *   擬似言語の for は「数を数える形」だけで、「番号と要素を同時に取り出す」書き方がありません。
+   *   Python でも上の2つは同じ動きなので、すでに訳せる形（range の for と代入）にしてしまえば、
+   *   型の推測や書き出しに新しいしくみを足さずに済みます（要素番号を 1 からに直す処理も、そのまま効きます）。
+   *
+   * enumerate(a, 1)・enumerate(a, start=1) のように数え始めを決めたときは、
+   *   for i in range(1, len(a) + 1):  x = a[i - 1]
+   * にします。数え始めは、整数をそのまま書いた形（1、0、-1 など）だけ訳せます。
+   *
+   * @param index 1つ目の変数（番号）
+   * @param element 2つ目の変数（要素）
+   * @param iter in のあとの式（enumerate(…) のはず）
+   */
+  private enumerateFor(forToken: PyToken, index: string, element: string, iter: PyExpr, body: PyStmt[]): PyStmt {
+    const line = forToken.line;
+    const onlyEnumerate = "for a, b in … のように変数を2つ並べる形は、for i, x in enumerate(リスト) だけ訳せます";
+    if (iter.kind !== "call" || iter.func !== "enumerate") return fail(line, onlyEnumerate);
+    const startArg = iter.args[1] ?? iter.keywords.find((k) => k.name === "start")?.value;
+    const extraKeyword = iter.keywords.some((k) => k.name !== "start");
+    if (iter.args.length < 1 || iter.args.length + iter.keywords.length > 2 || extraKeyword) {
+      fail(line, "enumerate には、リストを1つ（と、数え始めの整数）を渡します（例：enumerate(a)、enumerate(a, 1)）");
+    }
+    const list = iter.args[0];
+    if (!["name", "attr", "index"].includes(list.kind) || containsCall(list)) {
+      fail(line, "enumerate( ) の中には、リストか文字列の変数を書いてください（enumerate([1, 2, 3]) のような形は、先にリストを変数に入れてください）");
+    }
+    let start = 0;
+    if (startArg) {
+      const negative = negativeLiteral(startArg);
+      if (startArg.kind === "num" && !startArg.isFloat) start = startArg.value;
+      else if (negative !== null) start = -negative;
+      else fail(line, "enumerate の数え始め（2つ目の値）には、整数をそのまま書きます（例：enumerate(a, 1)）");
+    }
+    const name: PyExpr = { kind: "name", id: index, line };
+    const length = lenOf(list);
+    // 数え始めが 0 なら range(len(a))、そうでなければ range(start, len(a) + start)
+    const range: PyExpr =
+      start === 0
+        ? { kind: "call", func: "range", args: [length], keywords: [], line }
+        : {
+            kind: "call",
+            func: "range",
+            args: [makeInt(start, line), { kind: "binop", op: start > 0 ? "+" : "-", left: length, right: makeInt(Math.abs(start), line), line }],
+            keywords: [],
+            line,
+          };
+    // 要素を取り出す添字：a[i]、数え始めが 1 なら a[i - 1]
+    const position: PyExpr =
+      start === 0 ? name : { kind: "binop", op: start > 0 ? "-" : "+", left: name, right: makeInt(Math.abs(start), line), line };
+    const pick: PyStmt = {
+      kind: "assign",
+      targets: [{ kind: "name", id: element, line }],
+      values: [{ kind: "index", target: list, index: position, line }],
+      line,
+    };
+    const note: PyStmt = {
+      kind: "note",
+      key: "enumerate",
+      text: "for i, x in enumerate(a) は，要素番号 i で数える for と，要素を取り出す代入（x ← a[i]）に直しました",
+      line,
+    };
+    return { kind: "for", target: index, iter: range, body: [note, pick, ...body], line };
   }
 
   /**
    * 関数の定義：def 名前(引数, …): 中身
    * 引数や戻り値の型の注釈（def f(n: int) -> int:）は、読み飛ばします（型は使われ方から推測するため）。
    */
-  private parseDef(): PyStmt {
+  private parseDef(owner?: string): PyDef {
     const defToken = this.next();
     if (this.inFunction) fail(defToken.line, "関数の中に書いた関数（入れ子の def）は訳せません");
     if (this.blockDepth > 0) fail(defToken.line, "関数の定義（def）は、字下げせずに、いちばん外側に書いてください");
     const name = this.expectName("def のあとに、関数の名前");
     this.expectOp("(", `関数 ${name.text} の名前のあとに`);
+    if (owner !== undefined) {
+      // メソッド：最初の引数は self（そのインスタンス自身）。擬似言語のメソッドには self にあたる引数がないので、
+      // ここで読み飛ばして、params には入れません（self.x は、書き出しのときにメンバ変数 x にします）。
+      if (!this.isName("self")) {
+        fail(name.line, `メソッド ${name.text} の最初の引数は self にします（@staticmethod などの self のないメソッドは訳せません）`);
+      }
+      this.next();
+      if (this.isOp(",")) this.next();
+      // __init__（コンストラクタ）以外の、__ で囲まれた特別なメソッド（__str__・__eq__ など）は、擬似言語に対応する書き方がない
+      if (name.text.startsWith("__") && name.text.endsWith("__") && name.text !== "__init__") {
+        fail(name.line, `特別なメソッド ${name.text} は訳せません（__ で囲まれたメソッドで訳せるのは、__init__ だけです）`);
+      }
+    }
     const params: string[] = [];
     while (!this.isOp(")")) {
       if (this.isOp("*") || this.isOp("**")) fail(this.peek().line, "*args・**kwargs のような引数は訳せません");
       const param = this.expectName("引数の名前");
       if (params.includes(param.text)) fail(param.line, `引数 ${param.text} が2回書かれています`);
+      if (owner !== undefined && param.text === "self") fail(param.line, "self は、メソッドの最初の引数にだけ書きます");
       params.push(param.text);
       if (this.isOp(":")) {
         this.next();
@@ -414,7 +509,94 @@ class Parser {
     const body = this.parseSuite(defToken);
     this.loopDepth = outerLoop;
     this.inFunction = false;
-    return { kind: "def", name: name.text, params, body, line: defToken.line };
+    return { kind: "def", name: name.text, params, body, line: defToken.line, ...(owner !== undefined ? { cls: owner } : {}) };
+  }
+
+  /**
+   * クラスの定義を読む。
+   *
+   *   class Counter:
+   *       def __init__(self, start):     ← コンストラクタ（インスタンスを作るときに呼ばれる）
+   *           self.value = start         ← メンバ変数は、self.名前 に代入して作る
+   *       def add(self, n):              ← メソッド
+   *           self.value += n
+   *
+   * 擬似言語（このアプリの決まり。shared/pseudo/parser.ts の先頭）では「クラス: Counter」の下に、
+   * メンバ変数の宣言・コンストラクタ・メソッドを字下げして並べます。
+   *
+   * 継承（class Dog(Animal):）は、親クラスの名前を parent に入れます（擬似言語の「クラス: Dog（Animal を継承）」）。
+   * 子クラスは、親から引き継いだものだけで成り立つので、中身が pass だけでもかまいません。
+   *
+   * 訳せるのは、メソッド（def）だけが並んだクラスです。次のものはエラーにします。
+   *   ・親クラスを2つ以上並べた継承（多重継承。class C(A, B):）… 擬似言語（実行エンジン）の親クラスは1つだけのため
+   *   ・クラス変数（class の直下の x = 0）… インスタンスごとではなくクラスに1つの変数で、擬似言語のメンバ変数と意味が違うため
+   *   ・デコレータ（@staticmethod・@property など）
+   */
+  private parseClass(): PyStmt {
+    const classToken = this.next();
+    if (this.inFunction || this.blockDepth > 0) {
+      fail(classToken.line, "クラスの定義（class）は、字下げせずに、いちばん外側に書いてください");
+    }
+    const name = this.expectName("class のあとに、クラスの名前");
+    let parent: string | null = null;
+    if (this.isOp("(")) {
+      this.next();
+      // class A(): と class A(object): は、class A: と同じ意味（親クラスなし）
+      if (this.isName("object")) this.next();
+      else if (!this.isOp(")")) {
+        parent = this.expectName("class のかっこの中に、親クラスの名前").text;
+        if (parent === name.text) fail(classToken.line, `クラス ${name.text} は、自分自身を継承できません`);
+        if (this.isOp(",")) {
+          fail(classToken.line, "親クラスを2つ以上並べる継承（多重継承。class C(A, B): の形）は訳せません（擬似言語の親クラスは1つだけです）");
+        }
+        if (this.isOp("=") || this.isOp(".")) fail(classToken.line, "class のかっこの中には、親クラスの名前だけを書いてください");
+      }
+      this.expectOp(")", `class ${name.text} の親クラスの名前のあとに`);
+    }
+    this.expectOp(":", `class ${name.text} の行の終わりに`);
+    const noMethods = `メソッド（def）のないクラスは訳せません（class ${name.text} の中に、def __init__(self): などを字下げして書いてください）`;
+    const methods: PyDef[] = [];
+    // class Dog(Animal): pass（1行に書いた、中身のない子クラス）
+    if (parent !== null && this.isName("pass")) {
+      this.next();
+      this.endStatement();
+      return { kind: "class", name: name.text, parent, methods, line: classToken.line };
+    }
+    if (this.peek().kind !== "newline") fail(classToken.line, noMethods);
+    this.next();
+    if (this.peek().kind !== "indent") fail(classToken.line, noMethods);
+    this.next();
+    this.enter(classToken.line);
+    while (this.peek().kind !== "dedent" && this.peek().kind !== "eof") {
+      const t = this.peek();
+      if (t.kind === "newline") {
+        this.next();
+      } else if (t.kind === "str") {
+        // クラスの説明の文字列（docstring）は、何もしないので読み飛ばす
+        this.parseSimple();
+      } else if (this.isName("pass")) {
+        this.next();
+        this.endStatement();
+      } else if (this.isName("def")) {
+        const method = this.parseDef(name.text);
+        if (methods.some((m) => m.name === method.name)) {
+          fail(method.line, `クラス ${name.text} の中で、メソッド ${method.name} が2回定義されています`);
+        }
+        methods.push(method);
+      } else if (this.isOp("@")) {
+        fail(t.line, "デコレータ（@ で始まる行。@staticmethod・@property など）は訳せません");
+      } else {
+        fail(
+          t.line,
+          "クラスの中には、メソッド（def）だけを書いてください（クラス変数は訳せません。メンバ変数は、__init__ の中で self.x = … と書いて作ります）",
+        );
+      }
+    }
+    if (this.peek().kind === "dedent") this.next();
+    this.leave();
+    // 親のないクラスは、メソッドがなければ、擬似言語の「クラス:」に書く中身がない
+    if (methods.length === 0 && parent === null) fail(classToken.line, noMethods);
+    return { kind: "class", name: name.text, parent, methods, line: classToken.line };
   }
 
   /** return 文：return 式、または値を返さない return */
@@ -456,9 +638,7 @@ class Parser {
     if (this.isOp("=")) {
       this.next();
       const values = this.parseExprList();
-      if (this.isOp("=")) {
-        fail(first.line, "a = b = 0 のように「=」を続ける代入は訳せません（1つずつ代入してください）");
-      }
+      if (this.isOp("=")) return this.parseChainAssign(first, [exprs, values]);
       exprs.forEach((target) => this.requireTarget(target));
       this.endStatement();
       return { kind: "assign", targets: exprs, values, line: first.line };
@@ -493,10 +673,40 @@ class Parser {
     return { kind: "expr", expr: exprs[0], line: first.line };
   }
 
-  /** 代入の左に書けるもの（変数か、リストの要素）かを確かめる */
+  /**
+   * a = b = 0 のように「=」を続けた代入を読む（2つ目の「=」の手前まで読んだあと）。
+   * 「a ← 0」「b ← 0」と、同じ値を1つずつ代入する形（targets と values を同じ数だけ並べた代入）にします。
+   *
+   * 右の値は、数・文字列・True・False・None をそのまま書いた形だけ訳せます。
+   * a = b = [] のようなリストは、Python では a と b が「同じ1つのリスト」を指しますが、
+   * 1つずつ代入する形にすると別々のリストになって、動きが変わってしまうためです（関数の呼出しも、2回呼ぶことになる）。
+   *
+   * @param groups これまでに読んだ「=」で区切られた部分（最後の1つが、いまのところの右の値）
+   */
+  private parseChainAssign(first: PyToken, groups: PyExpr[][]): PyStmt {
+    while (this.isOp("=")) {
+      this.next();
+      groups.push(this.parseExprList());
+    }
+    const value = groups[groups.length - 1];
+    const targets = groups.slice(0, -1);
+    const isLiteral = (e: PyExpr) => ["num", "str", "bool", "none"].includes(e.kind) || negativeLiteral(e) !== null;
+    if (value.length !== 1 || !isLiteral(value[0]) || targets.some((group) => group.length !== 1)) {
+      fail(
+        first.line,
+        "a = b = 0 のように「=」を続ける代入は、右が数・文字列・True・False・None のときだけ訳せます（それ以外は、1つずつ代入してください）",
+      );
+    }
+    const flat = targets.map((group) => group[0]);
+    flat.forEach((target) => this.requireTarget(target));
+    this.endStatement();
+    return { kind: "assign", targets: flat, values: flat.map(() => value[0]), line: first.line };
+  }
+
+  /** 代入の左に書けるもの（変数・リストの要素・メンバ変数）かを確かめる */
   private requireTarget(target: PyExpr): void {
-    if (target.kind === "name" || target.kind === "index") return;
-    fail(target.line, "「=」の左には、変数かリストの要素（例：x、a[i]）を書きます");
+    if (target.kind === "name" || target.kind === "index" || target.kind === "attr") return;
+    fail(target.line, "「=」の左には、変数・リストの要素・メンバ変数（例：x、a[i]、self.x）を書きます");
   }
 
   // ---------------------------------------------------------------
@@ -517,9 +727,32 @@ class Parser {
   private parseExpr(): PyExpr {
     const start = this.peek();
     this.enter(start.line);
-    const expr = this.parseOr();
-    if (this.isName("if")) fail(start.line, "「x if 条件 else y」の形（条件式）は訳せません（if 文で書いてください）");
+    let expr = this.parseOr();
+    if (this.isName("if")) {
+      // 条件式（三項演算子）：値 if 条件 else 別の値。ここでは木の形にするだけで、desugar.ts が if 文に開く
+      this.next();
+      const cond = this.parseOr();
+      if (!this.isName("else")) {
+        fail(start.line, "「x if 条件 else y」の形（条件式）には、else が必要です");
+      }
+      this.next();
+      const otherwise = this.parseExpr();
+      expr = { kind: "ifexp", cond, then: expr, otherwise, line: start.line };
+    }
     if (this.isOp(":=")) fail(start.line, "「:=」（セイウチ演算子）は訳せません");
+    this.leave();
+    return expr;
+  }
+
+  /**
+   * 条件式（x if c else y）を含まない式を1つ読む（入れ子の深さも数える）。
+   * 内包表記の「for x in リスト if 条件」のリストと条件を読むのに使います。
+   * ここで parseExpr を使うと、「リスト if 条件」を条件式の始まりと読んでしまい、else がないというエラーになるためです
+   * （Python の文法でも、この場所には条件式をそのまま書けません）。
+   */
+  private parseNoIf(): PyExpr {
+    this.enter(this.peek().line);
+    const expr = this.parseOr();
     this.leave();
     return expr;
   }
@@ -567,9 +800,33 @@ class Parser {
         fail(t.line, `ビットの演算「${t.text}」は訳せません`);
       }
       if (this.isName("in") || (this.isName("not") && this.isName("in", 1))) {
-        fail(t.line, "in（含まれているかを調べる演算子）は訳せません（for で1つずつ調べる形に書き直してください）");
+        // x in a ／ x not in a：木の形（contains）にするだけで、desugar.ts が「for で1つずつ調べる」形に開く
+        const mixed = "in を、ほかの比較と続けて書く形（a < b in c など）は訳せません（かっこで分けて、and でつないでください）";
+        if (ops.length > 0) fail(t.line, mixed);
+        const negated = this.isName("not");
+        if (negated) this.next();
+        this.next();
+        const list = this.parseArith();
+        const after = this.peek();
+        const more =
+          this.isName("in") || this.isName("is") || this.isName("not") || (after.kind === "op" && CMP_OPS.includes(after.text as PyCmpOp));
+        if (more) fail(t.line, mixed);
+        return { kind: "contains", item: left, list, negated, line: left.line };
       }
-      if (this.isName("is")) fail(t.line, "is（同じものかを調べる演算子）は訳せません（== で比べてください）");
+      if (this.isName("is")) {
+        // x is None ／ x is not None だけ訳せる（擬似言語の「x = 未定義」「x ≠ 未定義」にあたる）。
+        // それ以外の is（同じものを指しているか）は、擬似言語に対応する書き方がない
+        this.next();
+        const negated = this.isName("not");
+        if (negated) this.next();
+        if (!this.isName("None")) {
+          fail(t.line, "is は、x is None・x is not None の形だけ訳せます（値を比べるときは == を使ってください）");
+        }
+        this.next();
+        ops.push(negated ? "!=" : "==");
+        rights.push({ kind: "none", line: t.line });
+        continue;
+      }
       if (t.kind === "op" && CMP_OPS.includes(t.text as PyCmpOp)) {
         this.next();
         ops.push(t.text as PyCmpOp);
@@ -655,7 +912,11 @@ class Parser {
       if (this.isOp(".")) {
         this.next();
         const name = this.expectName("「.」のあとに、メソッドの名前");
-        if (!this.isOp("(")) fail(t.line, `「.${name.text}」のような属性は訳せません`);
+        if (!this.isOp("(")) {
+          // かっこの付かない「.名前」は、インスタンスのメンバ変数（p.name、self.count）
+          expr = { kind: "attr", target: expr, name: name.text, line: t.line };
+          continue;
+        }
         this.next();
         const { args, keywords } = this.parseArguments();
         if (keywords.length > 0) fail(t.line, `メソッド ${name.text} に「名前=値」の引数は渡せません`);
@@ -680,7 +941,7 @@ class Parser {
       } else {
         if (keywords.length > 0) fail(t.line, "「名前=値」の引数のあとに、ふつうの引数は書けません");
         args.push(this.parseExpr());
-        if (this.isName("for")) fail(t.line, "内包表記（… for … in …）は訳せません（for 文で書いてください）");
+        if (this.isName("for")) fail(t.line, "かっこの中に書く … for … in …（ジェネレータ式）は訳せません（[ ] で囲んだ内包表記を先に変数に入れるか、for 文で書いてください）");
       }
       if (!this.isOp(",")) break;
       this.next();
@@ -709,7 +970,7 @@ class Parser {
           if (this.isOp(")")) fail(t.line, "空のタプル「()」は訳せません");
           const inner = this.parseExpr();
           if (this.isOp(",")) fail(t.line, "タプル（(1, 2) のような値の組）は訳せません（リスト [1, 2] を使ってください）");
-          if (this.isName("for")) fail(t.line, "内包表記（… for … in …）は訳せません（for 文で書いてください）");
+          if (this.isName("for")) fail(t.line, "かっこの中に書く … for … in …（ジェネレータ式）は訳せません（[ ] で囲んだ内包表記を先に変数に入れるか、for 文で書いてください）");
           this.expectOp(")", "かっこの終わりに");
           return inner;
         }
@@ -785,8 +1046,7 @@ class Parser {
 
   /**
    * リスト [1, 2, 3] を読む（開きの [ は読んだあと）。
-   * 内包表記は、二次元のリストを作る [[0] * m for _ in range(n)] の形だけを、例外として受け付けます。
-   * 擬似言語の {n行m列の 0} にそのまま対応し、Python で二次元のリストを作るいちばんふつうの書き方だからです。
+   * 最初の要素のあとに for が続いていたら、内包表記として読みます（parseComprehension）。
    */
   private parseList(open: PyToken): PyExpr {
     if (this.isOp("]")) {
@@ -794,7 +1054,7 @@ class Parser {
       return { kind: "list", elements: [], line: open.line };
     }
     const first = this.parseExpr();
-    if (this.isName("for")) return this.parseGrid(open, first);
+    if (this.isName("for")) return this.parseComprehension(open, first);
     const elements = [first];
     while (this.isOp(",")) {
       this.next();
@@ -805,29 +1065,46 @@ class Parser {
     return { kind: "list", elements, line: open.line };
   }
 
-  /** [[値] * m for 変数 in range(n)] を読む（for の手前まで読んだあと） */
-  private parseGrid(open: PyToken, element: PyExpr): PyExpr {
-    const unsupported = "内包表記は訳せません（例外として、二次元のリストを作る [[0] * m for _ in range(n)] の形だけ訳せます）";
+  /**
+   * リスト内包表記 [式 for 変数 in 繰り返すもの if 条件] を読む（for の手前まで読んだあと）。
+   *
+   * 2とおりの形にします。
+   *   ・[[0] * m for _ in range(n)]（二次元のリストを作る、いちばんふつうの書き方）
+   *       → grid。擬似言語の {n行m列の 0} にそのまま対応する
+   *   ・それ以外（[x * 2 for x in a]、[x for x in a if x > 0] など）
+   *       → listcomp。desugar.ts が「空の配列に、for で1つずつ追加する」形に開く
+   *
+   * for を2つ重ねた形（[x for row in m for x in row]）や、変数を2つ並べる形は、読みにくくなるので訳しません。
+   */
+  private parseComprehension(open: PyToken, element: PyExpr): PyExpr {
     this.next(); // for
     const variable = this.expectName("for のあとに、変数の名前");
-    if (!this.isName("in")) fail(open.line, unsupported);
+    if (this.isOp(",")) fail(open.line, "内包表記の for に、変数を2つ以上並べる形は訳せません（for 文で書いてください）");
+    if (!this.isName("in")) fail(open.line, `内包表記の変数 ${variable.text} のあとに「in」が必要です`);
     this.next();
-    const iter = this.parseExpr();
-    if (!this.isOp("]")) fail(open.line, unsupported);
-    this.next();
-    const isFill =
+    const iter = this.parseNoIf();
+    let cond: PyExpr | null = null;
+    if (this.isName("if")) {
+      this.next();
+      cond = this.parseNoIf();
+    }
+    if (this.isName("for") || this.isName("if")) {
+      fail(open.line, "for や if を2つ以上重ねた内包表記は訳せません（for 文で書いてください）");
+    }
+    this.expectOp("]", "内包表記の終わりに");
+    const isRange = iter.kind === "call" && iter.func === "range" && iter.args.length === 1 && iter.keywords.length === 0;
+    if (
+      cond === null &&
+      isRange &&
+      iter.kind === "call" &&
       element.kind === "binop" &&
       element.op === "*" &&
       element.left.kind === "list" &&
-      element.left.elements.length === 1;
-    const isRange = iter.kind === "call" && iter.func === "range" && iter.args.length === 1 && iter.keywords.length === 0;
-    if (!isFill || !isRange || element.kind !== "binop" || element.left.kind !== "list" || iter.kind !== "call") {
-      return fail(open.line, unsupported);
+      element.left.elements.length === 1 &&
+      !mentions(element, variable.text)
+    ) {
+      return { kind: "grid", value: element.left.elements[0], cols: element.right, rows: iter.args[0], line: open.line };
     }
-    if (mentions(element, variable.text)) {
-      fail(open.line, `内包表記の中で、変数 ${variable.text} を使う形は訳せません（[[0] * m for _ in range(n)] の形だけ訳せます）`);
-    }
-    return { kind: "grid", value: element.left.elements[0], cols: element.right, rows: iter.args[0], line: open.line };
+    return { kind: "listcomp", element, variable: variable.text, iter, cond, line: open.line };
   }
 }
-

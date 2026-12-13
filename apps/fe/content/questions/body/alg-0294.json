@@ -1,0 +1,57 @@
+{
+  "id": "alg-0294",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "string",
+  "difficulty": 2,
+  "theme": "複数の単語に共通する書き出しの部分のうち，最も長いものの長さ（それまでの長さを上限にして，1語ずつ比べて縮める）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 prefixLen は，英小文字だけから成る1文字以上の単語を格納した文字列型の配列 w（要素数は1以上）を受け取り，全ての単語に共通する書き出しの部分（先頭から連続して一致する部分）のうち，最も長いものの文字数を返す。共通する書き出しの部分がないときは，0 を返す。例えば，w が {\"station\", \"stay\", \"status\"} のとき，全ての単語に共通する書き出しの部分のうち最も長いものは \"sta\" なので，3 を返す。"
+    },
+    {
+      "t": "p",
+      "text": "関数 length(s) は文字列 s の文字数を返し，関数 charAt(s, k) は文字列 s の先頭から k 文字目（先頭の文字が 1 文字目）の文字を返す。演算子 and は，左側の条件が偽のとき，右側の条件を評価しない。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: prefixLen(文字列型の配列: w)\n  整数型: m ← length(w[1])\n  整数型: i, j\n  for (i を 2 から wの要素数 まで 1 ずつ増やす)\n    j ← 1\n    while ((j ≦ {{a}}) and (j ≦ length(w[i])) and (charAt(w[1], j) = charAt(w[i], j)))\n      j ← j + 1\n    endwhile\n    m ← {{b}}\n  endfor\n  return m"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "m",
+          "j"
+        ],
+        [
+          "m",
+          "j − 1"
+        ],
+        [
+          "length(w[1])",
+          "j"
+        ],
+        [
+          "length(w[1])",
+          "j − 1"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 4,
+  "status": "draft"
+}

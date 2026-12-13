@@ -9,6 +9,7 @@
       Python の文字列
         → 字句解析（lexer.ts）   … 単語（トークン）に分ける。字下げを indent・dedent の目印にする
         → 構文解析（parser.ts）  … 木（AST）に組み立てる。訳せない書き方は、ここでエラーにする
+        → 書き直し（desugar.ts） … 内包表記・sum( )・in・条件式などを、for 文や if 文に開く
         → 型の推測（infer.ts）   … 変数ごとの型（整数型・文字列型の配列 など）を決める
         → 書き出し（emitter.ts） … 擬似言語の文字列にする
         → 確認                   … 書き出した擬似言語を、実行エンジンの構文解析（parsePseudo）にかけて、
@@ -24,6 +25,7 @@
 */
 
 import { parsePseudo } from "../pseudo/index";
+import { desugar } from "./desugar";
 import { emitPseudo } from "./emitter";
 import { TranslateFailure } from "./errors";
 import { Analyzer } from "./infer";
@@ -73,7 +75,18 @@ export function translatePython(source: string, options: { arrayBase?: 0 | 1 } =
   try {
     if (typeof source !== "string") return failure(1, "訳す Python のプログラムが、文字列ではありません");
     const arrayBase = options?.arrayBase === 0 ? 0 : 1;
-    const program = parsePython(tokenizePython(source));
+    const tokens = tokenizePython(source);
+    const parsed = parsePython(tokens);
+    if (parsed.length === 0) return failure(1, "訳す Python のプログラムがありません");
+    // 書き直しで新しく作る変数（total・found など）が、もとの名前と重ならないように、出てくる名前をすべて渡す
+    const usedNames = new Set(tokens.filter((t) => t.kind === "name").map((t) => t.text));
+    // f 文字列の { } の中の名前は、まだ文字列のまま（トークンに分かれていない）なので、名前らしい並びを拾って足す
+    for (const token of tokens) {
+      for (const part of token.parts ?? []) {
+        if (part.kind !== "text") for (const word of part.source.match(/[A-Za-z_]\w*/g) ?? []) usedNames.add(word);
+      }
+    }
+    const program = desugar(parsed, usedNames);
     if (program.length === 0) return failure(1, "訳す Python のプログラムがありません");
     const analyzer = new Analyzer(program);
     const result = emitPseudo(program, analyzer, arrayBase);

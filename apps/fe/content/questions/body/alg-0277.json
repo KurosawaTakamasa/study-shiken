@@ -1,0 +1,69 @@
+{
+  "id": "alg-0277",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 3,
+  "theme": "区間への一括の加算を，両端の印だけ付けて最後に累積する（差分の配列）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "n 日間（1日目〜n 日目）のイベントに，手伝いのスタッフの申込みが何件か届いている。k 番目の申込みは，「l[k] 日目から r[k] 日目まで（両端の日を含む）の毎日，v[k] 人が参加する」という内容である。ここで，1 ≦ l[k] ≦ r[k] ≦ n であり，v[k] は 1 以上である。"
+    },
+    {
+      "t": "p",
+      "text": "関数 staff は，全ての申込みを合わせたときの，各日のスタッフの人数を格納した要素数 n の配列を返す。例えば，n が 6 で，申込みが「2〜4日目に3人」，「1〜2日目に5人」，「4〜6日目に2人」の3件のとき，{5, 8, 3, 5, 2, 2} を返す。"
+    },
+    {
+      "t": "p",
+      "text": "関数 staff は，申込みごとに期間の全ての日に人数を足すことはしない。代わりに，要素数 n ＋ 1 の配列 diff を使い，diff[i] に「i 日目の人数が，その前の日の人数から何人増えるか（減るときは負の数）」を記録する。ここで，1日目の前の日の人数は 0 人とする。全ての申込みを記録した後，diff を基に各日の人数を先頭から順に求める。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型の配列: staff(整数型: n, 整数型の配列: l, 整数型の配列: r, 整数型の配列: v)\n  整数型の配列: diff ← {(n + 1)個の 0}\n  整数型の配列: result ← {n個の 0}\n  整数型: i, k\n  for (k を 1 から lの要素数 まで 1 ずつ増やす)\n    diff[l[k]] ← diff[l[k]] + v[k]\n    {{a}}\n  endfor\n  result[1] ← diff[1]\n  for (i を 2 から n まで 1 ずつ増やす)\n    result[i] ← {{b}}\n  endfor\n  return result"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "diff[r[k]] ← diff[r[k]] − v[k]",
+          "result[i − 1] + diff[i]"
+        ],
+        [
+          "diff[r[k]] ← diff[r[k]] − v[k]",
+          "diff[i − 1] + diff[i]"
+        ],
+        [
+          "diff[r[k] + 1] ← diff[r[k] + 1] − v[k]",
+          "result[i − 1] + diff[i]"
+        ],
+        [
+          "diff[r[k] + 1] ← diff[r[k] + 1] − v[k]",
+          "diff[i − 1] + diff[i]"
+        ],
+        [
+          "diff[r[k] + 1] ← diff[r[k] + 1] + v[k]",
+          "result[i − 1] + diff[i]"
+        ],
+        [
+          "diff[r[k] + 1] ← diff[r[k] + 1] + v[k]",
+          "diff[i − 1] + diff[i]"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 6,
+  "status": "draft"
+}

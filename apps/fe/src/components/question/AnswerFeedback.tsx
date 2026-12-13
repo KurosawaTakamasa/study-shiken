@@ -28,7 +28,8 @@ import type { QuestionBody } from "@/types/question";
  * @param props.fontScale 文字の大きさ（%）
  * @param props.actions 解説の下に置くボタンなど（ReactNode ＝ 画面に置ける部品や文字なら何でも入る型）
  * @param props.question 解いた問題の分類（分野・細かい分野・難易度。問題本文にある情報）。
- *   渡すと、解説の上に「分類」の見出しで出す（2026-12-01。ExplanationView の「見出しで3つに区切る」）
+ *   渡すと、解説の上に「分類」の見出しで出す（2026-12-01。ExplanationView の「見出しで3つに区切る」）。
+ *   問題文の部品（blocks）も入っていれば、プログラムのある問題で「このプログラムを実行する」のリンクも出す（2026-12-13）
  */
 export function AnswerFeedback({
   result,
@@ -39,7 +40,7 @@ export function AnswerFeedback({
   result: SingleResult;
   fontScale: number;
   actions?: ReactNode;
-  question?: Pick<QuestionBody, "category" | "subCategory" | "difficulty">;
+  question?: Pick<QuestionBody, "category" | "subCategory" | "difficulty"> & Partial<Pick<QuestionBody, "id" | "blocks">>;
 }) {
   // 誤り報告・評価の欄（M10）に使う「ログインしているか」と「前につけた星」
   const feedback = useFeedback();
@@ -75,6 +76,8 @@ export function AnswerFeedback({
           fontScale={fontScale}
           classification={question}
           yourAnswer={{ chosen: result.chosen, correct: result.correct }}
+          // 問題文の部品も渡されたときだけ、「このプログラムを実行する」のリンクを出す（RunProgramLink）
+          program={question?.blocks ? { id: question.id ?? result.questionId, blocks: question.blocks } : undefined}
         />
         <QuestionFeedback
           questionId={result.questionId}

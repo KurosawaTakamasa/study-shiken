@@ -8,6 +8,8 @@
        arrayBase が 1 のときと 0 のときの両方で確かめます（訳すときと実行するときで、同じ arrayBase を使う）。
        期待する出力は、テストを書くときに python3 で実際に実行して求め、その結果の文字列をここに書いています。
     3. 訳せない書き方は、行番号つきのエラーになること
+       （2026-12-13 に class・内包表記・in などを訳せるようにしたので、その3つを「訳せない」としていた行は、
+         今も訳せない形のエラーに置き換えた。置き換えた行に理由を書いてある）
     4. どんな文字列を渡しても、例外を投げないこと
 
   ■ 往復のテストで、出力を「空白で区切った並び」にして比べる理由
@@ -387,6 +389,358 @@ describe("1つ1つの書き方の訳し方", () => {
   it("lineMap の長さは、擬似言語の行数と同じ", () => {
     const result = translateOk(["a = [5, 3]", "for x in a:", "    if x > 4:", "        print(x)"]);
     expect(result.lineMap).toHaveLength(result.pseudo.split("\n").length);
+  });
+});
+
+/*
+  2026-12-13 に足した書き方（専門学校の Python の授業でよく書くもの）。
+  内包表記・sum・max・min・in・条件式は、構文解析のあとの書き直し（desugar.ts）で for 文・if 文に開きます。
+  class は「クラス: 名前」（このアプリの決まり。shared/pseudo/parser.ts の先頭）に訳します。
+  期待する擬似言語は、訳した結果を目で読んで確かめ、往復のテスト（下の ROUND_TRIPS）で python3 と同じ出力になることも確かめたものです。
+*/
+describe("足した書き方の訳し方（内包表記・sum・in・条件式・enumerate・class など）", () => {
+  it("リスト内包表記は、空の配列に for で1つずつ追加する形にする", () => {
+    const result = translateOk([
+      "a = [1, 2, 3]",
+      "b = [x * 2 for x in a if x > 1]",
+      "print(b)",
+    ]);
+    expect(result.pseudo).toBe(
+      [
+        "整数型の配列: a, b",
+        "整数型: x, i",
+        "",
+        "a ← {1, 2, 3}",
+        "b ← {}",
+        "for (i を 1 から aの要素数 まで 1 ずつ増やす)",
+        "  x ← a[i]",
+        "  if (x > 1)",
+        "    bの末尾に x × 2 を追加する",
+        "  endif",
+        "endfor",
+        "b を出力する",
+      ].join("\n"),
+    );
+    expect(result.notes.some((n) => n.includes("内包表記は，空の配列に for で1つずつ追加する形にしました"))).toBe(true);
+  });
+
+  it("sum(a) は、代入先の変数に for で足していく形にする（新しい変数を増やさない）", () => {
+    const result = translateOk([
+      "a = [1, 2, 3]",
+      "total = sum(a)",
+      "print(total)",
+    ]);
+    expect(result.pseudo).toBe(
+      [
+        "整数型の配列: a",
+        "整数型: total, item, i",
+        "",
+        "a ← {1, 2, 3}",
+        "total ← 0",
+        "for (i を 1 から aの要素数 まで 1 ずつ増やす)",
+        "  item ← a[i]",
+        "  total ← total + item",
+        "endfor",
+        "total を出力する",
+      ].join("\n"),
+    );
+    expect(result.notes).toContain("sum(a) は，for で1つずつ足していく形にしました");
+  });
+
+  it("max(a) は、最初の要素を仮の最大値にして for で比べる形にする", () => {
+    const result = translateOk([
+      "a = [4, 9, 2]",
+      "print(max(a))",
+    ]);
+    expect(result.pseudo).toBe(
+      [
+        "整数型の配列: a",
+        "整数型: largest, item, i",
+        "",
+        "a ← {4, 9, 2}",
+        "largest ← a[1]",
+        "for (i を 1 から aの要素数 まで 1 ずつ増やす)",
+        "  item ← a[i]",
+        "  if (item > largest)",
+        "    largest ← item",
+        "  endif",
+        "endfor",
+        "largest を出力する",
+      ].join("\n"),
+    );
+    expect(result.notes.some((n) => n.includes("max(a) は，最初の要素を仮の最大値にして"))).toBe(true);
+  });
+
+  it("x in a は、for で1つずつ比べて論理型の変数に入れ、if の直前に置く", () => {
+    const result = translateOk([
+      "a = [3, 5]",
+      "x = 5",
+      "if x not in a:",
+      "    print(\"ない\")",
+    ]);
+    expect(result.pseudo).toBe(
+      [
+        "整数型の配列: a",
+        "整数型: x, item, i",
+        "論理型: found",
+        "",
+        "a ← {3, 5}",
+        "x ← 5",
+        "found ← false",
+        "for (i を 1 から aの要素数 まで 1 ずつ増やす)",
+        "  item ← a[i]",
+        "  if (item = x)",
+        "    found ← true",
+        "  endif",
+        "endfor",
+        "if (not found)",
+        "  \"ない\" を出力する",
+        "endif",
+      ].join("\n"),
+    );
+    expect(result.notes).toContain("x in a（含まれているか）は，for で1つずつ比べて，結果を論理型の変数に入れる形にしました");
+  });
+
+  it("条件式（a if 条件 else b）は、if 〜 else 〜 endif にする", () => {
+    const result = translateOk([
+      "x = 5",
+      "s = \"大\" if x > 3 else \"小\"",
+      "print(s)",
+    ]);
+    expect(result.pseudo).toBe(
+      [
+        "整数型: x",
+        "文字列型: s",
+        "",
+        "x ← 5",
+        "if (x > 3)",
+        "  s ← \"大\"",
+        "else",
+        "  s ← \"小\"",
+        "endif",
+        "s を出力する",
+      ].join("\n"),
+    );
+    expect(result.notes).toContain("「a if 条件 else b」（条件式）は，if 〜 else 〜 endif の形にしました");
+    // 開いてできた if・代入の行は、もとの条件式の行（2行目）に対応させる（else・endif は対応なし）
+    expect(result.lineMap).toEqual([0, 0, 0, 1, 2, 2, 0, 2, 0, 3]);
+  });
+
+  it("for i, x in enumerate(a) は、要素番号で数える for と代入にする", () => {
+    const result = translateOk([
+      "a = [\"x\", \"y\"]",
+      "for i, v in enumerate(a):",
+      "    print(i, v)",
+    ]);
+    expect(result.pseudo).toBe(
+      [
+        "文字列型の配列: a",
+        "整数型: i",
+        "文字列型: v",
+        "",
+        "a ← {\"x\", \"y\"}",
+        "for (i を 0 から aの要素数 − 1 まで 1 ずつ増やす)",
+        "  v ← a[i + 1]",
+        "  i と \" \" と v をこの順に続けて出力する",
+        "endfor",
+      ].join("\n"),
+    );
+    expect(result.notes.some((n) => n.includes("for i, x in enumerate(a) は，要素番号 i で数える for と"))).toBe(true);
+  });
+
+  it("a = b = 0 は1つずつの代入に、is None は「= 未定義」に、insert(0, x) は「先頭に追加する」にする", () => {
+    const result = translateOk([
+      "a = b = 0",
+      "q = [1]",
+      "q.insert(0, a)",
+      "r = None",
+      "if r is None:",
+      "    print(b)",
+      "if r is not None:",
+      "    print(a)",
+    ]);
+    expect(result.pseudo).toBe(
+      [
+        "整数型: a, b, r",
+        "整数型の配列: q",
+        "",
+        "a ← 0",
+        "b ← 0",
+        "q ← {1}",
+        "qの先頭に a を追加する",
+        "r ← 未定義",
+        "if (r = 未定義)",
+        "  b を出力する",
+        "endif",
+        "if (r ≠ 未定義)",
+        "  a を出力する",
+        "endif",
+      ].join("\n"),
+    );
+    // どれも擬似言語にそのままの書き方があるので、補ったことの知らせ（notes）は足さない（型の知らせだけ）
+    expect(result.notes.every((n) => n.includes("型"))).toBe(true);
+  });
+
+  it("class は「クラス: 名前」にして、メンバ変数を先頭に宣言し、self.x は x と書く", () => {
+    const result = translateOk([
+      "class Counter:",
+      "    def __init__(self, start):",
+      "        self.value = start",
+      "    def add(self, n):",
+      "        self.value += n",
+      "    def get(self):",
+      "        return self.value",
+      "c = Counter(10)",
+      "c.add(5)",
+      "print(c.get(), c.value)",
+    ]);
+    expect(result.pseudo).toBe(
+      [
+        "クラス: Counter",
+        "  整数型: value",
+        "",
+        "  ○Counter(整数型: start)",
+        "    value ← start",
+        "",
+        "  ○add(整数型: n)",
+        "    value ← value + n",
+        "",
+        "  ○整数型: get()",
+        "    return value",
+        "",
+        "Counter: c",
+        "",
+        "c ← Counter(10)",
+        "c.add(5)",
+        "c.get() と \" \" と c.value をこの順に続けて出力する",
+      ].join("\n"),
+    );
+    expect(result.notes.some((n) => n.startsWith("class は，「クラス: 名前」の形にしました"))).toBe(true);
+    expect(result.notes).toContain("クラス Counter のメンバ変数の型は，値と使われ方から推測しました（value：整数型）");
+  });
+
+  it("メンバ変数と同じ名前の引数は、後ろに 0 を付けた名前に変える", () => {
+    const result = translateOk([
+      "class Person:",
+      "    def __init__(self, name):",
+      "        self.name = name",
+      "        self.next = None",
+      "p = Person(\"a\")",
+      "q = Person(\"b\")",
+      "p.next = q",
+      "print(p.next.name)",
+    ]);
+    expect(result.pseudo).toBe(
+      [
+        "クラス: Person",
+        "  文字列型: name",
+        "  Person: next",
+        "",
+        "  ○Person(文字列型: name0)",
+        "    name ← name0",
+        "    next ← 未定義",
+        "",
+        "Person: p, q",
+        "",
+        "p ← Person(\"a\")",
+        "q ← Person(\"b\")",
+        "p.next ← q",
+        "p.next.name を出力する",
+      ].join("\n"),
+    );
+    expect(result.notes.some((n) => n.startsWith("メソッドの引数・変数 name は，メンバ変数 name と同じ名前なので，name0 に変えました"))).toBe(true);
+  });
+
+  it("継承は「クラス: 子（親 を継承）」に、super().__init__(…) は super(…) に、super().名前(…) は super.名前(…) にする", () => {
+    const result = translateOk([
+      "class Animal:",
+      "    def __init__(self, name):",
+      "        self.name = name",
+      "    def show(self):",
+      "        print(self.name)",
+      "class Dog(Animal):",
+      "    def __init__(self, name, age):",
+      "        super().__init__(name)",
+      "        self.age = age",
+      "    def show(self):",
+      "        super().show()",
+      "        print(self.age)",
+      "class Puppy(Dog):",
+      "    pass",
+      'd = Puppy("ポチ", 1)',
+      "d.show()",
+    ]);
+    expect(result.pseudo).toBe(
+      [
+        "クラス: Animal",
+        "  文字列型: name",
+        "",
+        "  ○Animal(文字列型: name0)",
+        "    name ← name0",
+        "",
+        "  ○show()",
+        "    name を出力する",
+        "",
+        // 親から引き継いだ name は、子クラスでは宣言しない（もう一度宣言すると、実行エンジンでエラーになる）
+        "クラス: Dog（Animal を継承）",
+        "  整数型: age",
+        "",
+        "  ○Dog(文字列型: name0, 整数型: age0)",
+        "    super(name0)",
+        "    age ← age0",
+        "",
+        "  ○show()",
+        "    super.show()",
+        "    age を出力する",
+        "",
+        // 中身が pass だけの子クラスは、「クラス:」の1行だけ（コンストラクタは、いちばん近い親の Dog のものが使われる）
+        "クラス: Puppy（Dog を継承）",
+        "",
+        "Puppy: d",
+        "",
+        'd ← Puppy("ポチ", 1)',
+        "d.show()",
+      ].join("\n"),
+    );
+    expect(result.notes.some((n) => n.startsWith("継承（class 子(親):）は，「クラス: 子（親 を継承）」の形にしました"))).toBe(true);
+  });
+
+  it("種類のちがう子クラスのインスタンスを入れる変数・リストは、共通の親クラスの型にする", () => {
+    const result = translateOk([
+      "class A:",
+      "    def f(self):",
+      "        return 1",
+      "class B(A):",
+      "    def f(self):",
+      "        return 2",
+      "class C(A):",
+      "    pass",
+      "items = [B(), C()]",
+      "x = B()",
+      "x = C()",
+      "print(items[0].f(), x.f())",
+    ]);
+    expect(result.pseudo).toContain("Aの配列: items");
+    expect(result.pseudo).toContain("A: x");
+  });
+
+  it("arrayBase 0 でも、クラスの中のリストの添字はそのまま（1 を足さない）", () => {
+    const lines = ["class Box:", "    def __init__(self):", "        self.items = [5, 6]", "    def first(self):", "        return self.items[0]", "b = Box()", "print(b.first())"];
+    expect(translateOk(lines, 0).pseudo).toContain("return items[0]");
+    expect(translateOk(lines, 1).pseudo).toContain("return items[1]");
+  });
+
+  it("書き直しで作る変数の名前は、もとのプログラムの名前（f 文字列の中も含む）と重ならない", () => {
+    // total・item・found は、もとのプログラムで使われているので、total2・item2・found2 になる
+    const result = translateOk(["a = [1, 2]", "item = 5", "found = 0", 'print(f"{sum(a)}")', "total = 1", "if item in a:", "    print(total, found)"]);
+    expect(result.pseudo).toContain("total2 ← 0");
+    expect(result.pseudo).toContain("item2 ← a[i]");
+    expect(result.pseudo).toContain("found2 ← false");
+  });
+
+  it("if __name__ == \"__main__\": は、中身をそのまま外に出す", () => {
+    const result = translateOk(["def main():", '    print("hi")', 'if __name__ == "__main__":', "    main()"]);
+    expect(result.pseudo).toBe(["○main()", '  "hi" を出力する', "", "main()"].join("\n"));
   });
 });
 
@@ -987,6 +1341,716 @@ const ROUND_TRIPS: { title: string; python: string[]; expected: string; lines?: 
     ],
     expected: "2 14\n",
   },
+  // ---- ここから下は、2026-12-13 に足した書き方（内包表記・sum・max・min・in・条件式・enumerate・class など）。
+  // どれも、空白と行の区切りまで Python と同じになることを確かめる（lines: true）。
+  // expected は、python の行をファイルに保存して python3（3.13）で実行した出力そのもの。
+  {
+    title: "内包表記：[i * 2 for i in range(5)] を、空の配列に for で追加する形にする",
+    lines: true,
+    python: [
+      "a = [i * 2 for i in range(5)]",
+      "print(a[0], a[4], len(a))",
+    ],
+    expected: "0 8 5\n",
+  },
+  {
+    title: "内包表記：if の付いた [x for x in a if x > 2]",
+    lines: true,
+    python: [
+      "a = [3, 8, 1, 9]",
+      "b = [x for x in a if x > 2]",
+      "print(len(b), b[0], b[2])",
+    ],
+    expected: "3 3 9\n",
+  },
+  {
+    title: "内包表記：代入先が中にも出てくる a = [x * x for x in a] は、別の配列に作ってから代入する",
+    lines: true,
+    python: [
+      "a = [1, 2, 3]",
+      "a = [x * x for x in a]",
+      "print(a[0], a[1], a[2])",
+    ],
+    expected: "1 4 9\n",
+  },
+  {
+    title: "内包表記：[0 for _ in range(n)]",
+    lines: true,
+    python: [
+      "n = 4",
+      "z = [0 for _ in range(n)]",
+      "z[2] = 7",
+      "print(z[0], z[2], len(z))",
+    ],
+    expected: "0 7 4\n",
+  },
+  {
+    title: "内包表記：return [x * 2 for x in a]",
+    lines: true,
+    python: [
+      "def doubled(a):",
+      "    return [x * 2 for x in a]",
+      "b = doubled([1, 2, 3])",
+      "print(b[2])",
+    ],
+    expected: "6\n",
+  },
+  {
+    title: "内包表記：for の中で作る row = [i * j for j in range(3)]",
+    lines: true,
+    python: [
+      "m = [[0] * 3 for _ in range(2)]",
+      "for i in range(2):",
+      "    row = [i * j for j in range(3)]",
+      "    for j in range(3):",
+      "        m[i][j] = row[j]",
+      "print(m[1][2])",
+    ],
+    expected: "2\n",
+  },
+  {
+    title: "sum(a)：for で1つずつ足す（代入の右・式の途中）",
+    lines: true,
+    python: [
+      "a = [1, 2, 3, 4]",
+      "total = sum(a)",
+      "print(total)",
+      "print(sum(a) / len(a))",
+    ],
+    expected: "10\n2.5\n",
+  },
+  {
+    title: "sum(a)：実数のリスト",
+    lines: true,
+    python: [
+      "a = [1.5, 2.5]",
+      "s = sum(a)",
+      "if s > 3.9:",
+      "    print(\"4 くらい\")",
+    ],
+    expected: "4 くらい\n",
+  },
+  {
+    title: "max(a)・min(a)：最初の要素を仮の値にして、for で比べる",
+    lines: true,
+    python: [
+      "a = [5, 2, 9, 4]",
+      "m = max(a)",
+      "print(m, min(a))",
+      "print(max(a) - min(a))",
+    ],
+    expected: "9 2\n7\n",
+  },
+  {
+    title: "sum・max・min・in を、if の条件や式の途中で使う",
+    lines: true,
+    python: [
+      "a = [1, 2, 3]",
+      "b = [4, 5]",
+      "if sum(a) > 5:",
+      "    print(\"big\")",
+      "print(sum(a) + sum(b), max(a) + min(b))",
+      "x = 2",
+      "if x in a and x not in b:",
+      "    print(\"ok\")",
+    ],
+    expected: "big\n15 7\nok\n",
+  },
+  {
+    title: "in・not in：for で1つずつ比べて、論理型の変数に入れる",
+    lines: true,
+    python: [
+      "a = [3, 5, 7]",
+      "x = 5",
+      "if x in a:",
+      "    print(\"ある\")",
+      "if 4 not in a:",
+      "    print(\"ない\")",
+      "found = 7 in a",
+      "if found:",
+      "    print(\"7 がある\")",
+    ],
+    expected: "ある\nない\n7 がある\n",
+  },
+  {
+    title: "in の右や for の in に、リスト・文字列を直接書く（先に変数に入れる）",
+    lines: true,
+    python: [
+      "c = \"b\"",
+      "if c in [\"a\", \"b\"]:",
+      "    print(\"yes\")",
+      "for v in [10, 20]:",
+      "    print(v)",
+      "for ch in \"ab\":",
+      "    print(ch)",
+    ],
+    expected: "yes\n10\n20\na\nb\n",
+  },
+  {
+    title: "in：関数の中（return x in a、for の中の if v in b）",
+    lines: true,
+    python: [
+      "def has(a, x):",
+      "    return x in a",
+      "def count_in(a, b):",
+      "    n = 0",
+      "    for v in a:",
+      "        if v in b:",
+      "            n += 1",
+      "    return n",
+      "print(count_in([1, 2, 3], [2, 3, 4]))",
+      "if has([1, 2], 2):",
+      "    print(\"y\")",
+    ],
+    expected: "2\ny\n",
+  },
+  {
+    title: "条件式：s = a if 条件 else b、return a if 条件 else b",
+    lines: true,
+    python: [
+      "x = 5",
+      "s = \"大\" if x > 3 else \"小\"",
+      "print(s)",
+      "def sign(n):",
+      "    return 1 if n >= 0 else -1",
+      "print(sign(-4), sign(4))",
+    ],
+    expected: "大\n-1 1\n",
+  },
+  {
+    title: "条件式：2つ続けた形、+= の右、print の引数",
+    lines: true,
+    python: [
+      "x = 7",
+      "kind = \"a\" if x < 5 else \"b\" if x < 10 else \"c\"",
+      "print(kind)",
+      "y = 0",
+      "y += 1 if x > 5 else 2",
+      "print(y)",
+      "n = 7",
+      "print(\"偶数\" if n % 2 == 0 else \"奇数\")",
+      "print(\"n は\", \"大きい\" if n > 5 else \"小さい\")",
+    ],
+    expected: "b\n1\n奇数\nn は 大きい\n",
+  },
+  {
+    title: "enumerate：for i, x in enumerate(a)、数え始めを 1 にした形",
+    lines: true,
+    python: [
+      "names = [\"a\", \"b\", \"c\"]",
+      "for i, name in enumerate(names):",
+      "    print(i, name)",
+      "for i, name in enumerate(names, 1):",
+      "    print(i, name)",
+      "for k, name in enumerate(names, start=1):",
+      "    print(f\"{k}番: {name}\")",
+    ],
+    expected: "0 a\n1 b\n2 c\n1 a\n2 b\n3 c\n1番: a\n2番: b\n3番: c\n",
+  },
+  {
+    title: "enumerate：番号を添字に使う（b[i] = v * 2）",
+    lines: true,
+    python: [
+      "a = [4, 5, 6]",
+      "b = [0, 0, 0]",
+      "for i, v in enumerate(a):",
+      "    b[i] = v * 2",
+      "print(b[0], b[2])",
+    ],
+    expected: "8 12\n",
+  },
+  {
+    title: "続けた代入：a = b = 0",
+    lines: true,
+    python: [
+      "a = b = 0",
+      "a += 1",
+      "print(a, b)",
+    ],
+    expected: "1 0\n",
+  },
+  {
+    title: "続けた代入：負の数・文字列・None",
+    lines: true,
+    python: [
+      "a = b = c = -1",
+      "s = t = \"x\"",
+      "f = g = None",
+      "f = 3",
+      "print(a + b + c, s + t, f)",
+    ],
+    expected: "-3 xx 3\n",
+  },
+  {
+    title: "is None・is not None",
+    lines: true,
+    python: [
+      "x = None",
+      "if x is None:",
+      "    x = 3",
+      "if x is not None:",
+      "    print(x)",
+    ],
+    expected: "3\n",
+  },
+  {
+    title: "insert(0, x)：先頭に追加する",
+    lines: true,
+    python: [
+      "q = [1, 2]",
+      "q.insert(0, 9)",
+      "print(q[0], q[1], q[2])",
+    ],
+    expected: "9 1 2\n",
+  },
+  {
+    title: "if __name__ == \"__main__\": の中身を、そのまま実行する",
+    lines: true,
+    python: [
+      "def main():",
+      "    print(\"hi\")",
+      "if __name__ == \"__main__\":",
+      "    main()",
+    ],
+    expected: "hi\n",
+  },
+  {
+    title: "while True と break",
+    lines: true,
+    python: [
+      "n = 0",
+      "while True:",
+      "    n += 1",
+      "    if n >= 3:",
+      "        break",
+      "print(n)",
+    ],
+    expected: "3\n",
+  },
+  {
+    title: "クラス：メンバ変数・コンストラクタ・メソッド（Counter）",
+    lines: true,
+    python: [
+      "class Counter:",
+      "    def __init__(self, start):",
+      "        self.value = start",
+      "    def add(self, n):",
+      "        self.value += n",
+      "    def get(self):",
+      "        return self.value",
+      "c = Counter(10)",
+      "c.add(5)",
+      "print(c.get())",
+      "print(c.value)",
+    ],
+    expected: "15\n15\n",
+  },
+  {
+    title: "クラス：引数とメンバ変数が同じ名前（self.name = name）、インスタンスのリスト",
+    lines: true,
+    python: [
+      "class Person:",
+      "    def __init__(self, name, age):",
+      "        self.name = name",
+      "        self.age = age",
+      "    def greet(self):",
+      "        print(f\"{self.name}です。{self.age}歳です。\")",
+      "    def birthday(self):",
+      "        self.age += 1",
+      "p = Person(\"太郎\", 20)",
+      "p.greet()",
+      "p.birthday()",
+      "print(p.name, p.age)",
+      "people = [Person(\"A\", 1), Person(\"B\", 2)]",
+      "for q in people:",
+      "    q.greet()",
+      "people.append(p)",
+      "print(len(people), people[2].name)",
+    ],
+    expected: "太郎です。20歳です。\n太郎 21\nAです。1歳です。\nBです。2歳です。\n3 太郎\n",
+  },
+  {
+    title: "クラス：リストをメンバ変数に持つスタック（push・pop という名前のメソッド）",
+    lines: true,
+    python: [
+      "class Stack:",
+      "    def __init__(self):",
+      "        self.items = []",
+      "    def push(self, x):",
+      "        self.items.append(x)",
+      "    def pop(self):",
+      "        return self.items.pop()",
+      "    def is_empty(self):",
+      "        return len(self.items) == 0",
+      "    def size(self):",
+      "        return len(self.items)",
+      "s = Stack()",
+      "s.push(1)",
+      "s.push(2)",
+      "s.push(3)",
+      "print(s.pop())",
+      "print(s.size())",
+      "while not s.is_empty():",
+      "    print(s.pop())",
+    ],
+    expected: "3\n2\n2\n1\n",
+  },
+  {
+    title: "クラス：連結リスト（self.next = None、while cur is not None、while cur:）",
+    lines: true,
+    python: [
+      "class Node:",
+      "    def __init__(self, value):",
+      "        self.value = value",
+      "        self.next = None",
+      "class LinkedList:",
+      "    def __init__(self):",
+      "        self.head = None",
+      "    def add(self, value):",
+      "        node = Node(value)",
+      "        node.next = self.head",
+      "        self.head = node",
+      "    def show(self):",
+      "        cur = self.head",
+      "        while cur is not None:",
+      "            print(cur.value)",
+      "            cur = cur.next",
+      "    def count(self):",
+      "        n = 0",
+      "        cur = self.head",
+      "        while cur:",
+      "            n += 1",
+      "            cur = cur.next",
+      "        return n",
+      "lst = LinkedList()",
+      "lst.add(1)",
+      "lst.add(2)",
+      "lst.add(3)",
+      "lst.show()",
+      "print(lst.count())",
+    ],
+    expected: "3\n2\n1\n3\n",
+  },
+  {
+    title: "クラス：インスタンスを関数に渡す・メソッドがインスタンスを返す・外からメンバ変数を書き換える",
+    lines: true,
+    python: [
+      "class Point:",
+      "    def __init__(self, x, y):",
+      "        self.x = x",
+      "        self.y = y",
+      "    def moved(self, dx):",
+      "        return Point(self.x + dx, self.y)",
+      "    def dist2(self):",
+      "        return self.x ** 2 + self.y ** 2",
+      "def show(p):",
+      "    print(p.x, p.y)",
+      "a = Point(1, 2)",
+      "b = a.moved(3)",
+      "show(a)",
+      "show(b)",
+      "print(b.dist2())",
+      "b.x = 10",
+      "show(b)",
+    ],
+    expected: "1 2\n4 2\n20\n10 2\n",
+  },
+  {
+    title: "クラス：メソッドの中から自分のメソッドを呼ぶ（self.total()）、メンバ変数のリストを for で回す",
+    lines: true,
+    python: [
+      "class Score:",
+      "    def __init__(self):",
+      "        self.points = []",
+      "        self.count = 0",
+      "    def add(self, p):",
+      "        self.points.append(p)",
+      "        self.count += 1",
+      "    def total(self):",
+      "        t = 0",
+      "        for p in self.points:",
+      "            t += p",
+      "        return t",
+      "    def average(self):",
+      "        return self.total() / self.count",
+      "    def best(self):",
+      "        return max(self.points)",
+      "    def first(self):",
+      "        return self.points[0]",
+      "s = Score()",
+      "s.add(70)",
+      "s.add(90)",
+      "print(s.total(), s.best(), s.first())",
+      "if s.average() > 75:",
+      "    print(\"平均は 75 より高い\")",
+    ],
+    expected: "160 90 70\n平均は 75 より高い\n",
+  },
+  {
+    title: "クラス：メンバ変数どうしの入れ替え（self.a, self.b = self.b, self.a）",
+    lines: true,
+    python: [
+      "class Pair:",
+      "    def __init__(self, a, b):",
+      "        self.a = a",
+      "        self.b = b",
+      "    def swap(self):",
+      "        self.a, self.b = self.b, self.a",
+      "p = Pair(1, 2)",
+      "p.swap()",
+      "print(p.a, p.b)",
+      "q = Pair(5, 6)",
+      "p.a, q.a = q.a, p.a",
+      "print(p.a, q.a)",
+    ],
+    expected: "2 1\n5 2\n",
+  },
+  {
+    title: "クラス：内包表記でインスタンスのリストを作る・メンバ変数を集める",
+    lines: true,
+    python: [
+      "class Point:",
+      "    def __init__(self, x, y):",
+      "        self.x = x",
+      "        self.y = y",
+      "ps = [Point(i, i * 2) for i in range(3)]",
+      "print(ps[2].x, ps[2].y)",
+      "xs = [p.x for p in ps]",
+      "print(xs[1], len(xs))",
+      "total = 0",
+      "for p in ps:",
+      "    total += p.y",
+      "print(total)",
+    ],
+    expected: "2 4\n1 3\n6\n",
+  },
+  {
+    title: "クラス：メソッドの中の変数が、メンバ変数と同じ名前（total）",
+    lines: true,
+    python: [
+      "class Acc:",
+      "    def __init__(self):",
+      "        self.total = 0",
+      "    def add_all(self, a):",
+      "        total = 0",
+      "        for v in a:",
+      "            total += v",
+      "        self.total = self.total + total",
+      "acc = Acc()",
+      "acc.add_all([1, 2, 3])",
+      "acc.add_all([10])",
+      "print(acc.total)",
+    ],
+    expected: "16\n",
+  },
+  {
+    title: "クラス：メンバ変数のリストの要素を読み書きする（self.cells[i] += 1、self.cells[-1]）",
+    lines: true,
+    python: [
+      "class Grid:",
+      "    def __init__(self, n):",
+      "        self.cells = [0] * n",
+      "        self.n = n",
+      "    def set(self, i, v):",
+      "        self.cells[i] = v",
+      "    def bump(self, i):",
+      "        self.cells[i] += 1",
+      "    def show(self):",
+      "        for i in range(self.n):",
+      "            print(self.cells[i])",
+      "    def last(self):",
+      "        return self.cells[-1]",
+      "g = Grid(3)",
+      "g.set(1, 5)",
+      "g.bump(1)",
+      "g.bump(2)",
+      "g.show()",
+      "print(g.last())",
+    ],
+    expected: "0\n6\n1\n1\n",
+  },
+  {
+    title: "クラス：キュー（append・pop(0)・insert(0, x)）",
+    lines: true,
+    python: [
+      "class Queue:",
+      "    def __init__(self):",
+      "        self.data = []",
+      "    def enqueue(self, x):",
+      "        self.data.append(x)",
+      "    def dequeue(self):",
+      "        return self.data.pop(0)",
+      "    def push_front(self, x):",
+      "        self.data.insert(0, x)",
+      "    def empty(self):",
+      "        return len(self.data) == 0",
+      "q = Queue()",
+      "q.enqueue(\"a\")",
+      "q.enqueue(\"b\")",
+      "q.push_front(\"z\")",
+      "while not q.empty():",
+      "    print(q.dequeue())",
+    ],
+    expected: "z\na\nb\n",
+  },
+  {
+    title: "クラス：インスタンスか None を返す関数（見つからなければ None）",
+    lines: true,
+    python: [
+      "class Item:",
+      "    def __init__(self, name, price):",
+      "        self.name = name",
+      "        self.price = price",
+      "def find(items, name):",
+      "    for it in items:",
+      "        if it.name == name:",
+      "            return it",
+      "    return None",
+      "items = [Item(\"pen\", 100), Item(\"ink\", 300)]",
+      "r = find(items, \"ink\")",
+      "if r is not None:",
+      "    print(r.price)",
+      "r2 = find(items, \"no\")",
+      "if r2 is None:",
+      "    print(\"none\")",
+      "if not r2:",
+      "    print(\"none2\")",
+    ],
+    expected: "300\nnone\nnone2\n",
+  },
+  {
+    title: "クラス：__init__ のないクラス",
+    lines: true,
+    python: [
+      "class Greeter:",
+      "    def hello(self):",
+      "        print(\"hello\")",
+      "    def twice(self):",
+      "        self.hello()",
+      "        self.hello()",
+      "g = Greeter()",
+      "g.twice()",
+    ],
+    expected: "hello\nhello\n",
+  },
+  {
+    title: "クラス：説明の文字列と、中身が pass だけの __init__",
+    lines: true,
+    python: [
+      "class A:",
+      "    \"\"\"説明\"\"\"",
+      "    def __init__(self):",
+      "        pass",
+      "    def f(self):",
+      "        return 3",
+      "a = A()",
+      "print(a.f())",
+    ],
+    expected: "3\n",
+  },
+  // ---- 継承（class 子(親):）。書き方は、実行エンジンの「クラス: 子（親 を継承）」・super(…)・super.名前(…)
+  {
+    title: "継承：super().__init__・メソッドの上書き・super().メソッド・多態（親の show から子の voice が呼ばれる）",
+    lines: true,
+    python: [
+      "class Animal:",
+      "    def __init__(self, name):",
+      "        self.name = name",
+      "    def voice(self):",
+      "        return \"…\"",
+      "    def show(self):",
+      "        print(self.name + \"：\" + self.voice())",
+      "class Dog(Animal):",
+      "    def __init__(self, name, tricks):",
+      "        super().__init__(name)",
+      "        self.tricks = tricks",
+      "    def voice(self):",
+      "        return \"ワン\"",
+      "    def show(self):",
+      "        super().show()",
+      "        print(self.tricks)",
+      "class Cat(Animal):",
+      "    def voice(self):",
+      "        return \"ニャー\"",
+      "a = Animal(\"どうぶつ\")",
+      "d = Dog(\"ポチ\", 3)",
+      "c = Cat(\"タマ\")",
+      "a.show()",
+      "d.show()",
+      "c.show()",
+      "print(d.name, d.tricks)",
+    ],
+    expected: "どうぶつ：…\nポチ：ワン\n3\nタマ：ニャー\nポチ 3\n",
+  },
+  {
+    title: "継承：親クラスの型のリストに子クラスのインスタンスを入れて、for で回す（多態）",
+    lines: true,
+    python: [
+      "class Shape:",
+      "    def __init__(self, name):",
+      "        self.name = name",
+      "    def area(self):",
+      "        return 0",
+      "    def describe(self):",
+      "        print(f\"{self.name} の面積は {self.area()}\")",
+      "class Rect(Shape):",
+      "    def __init__(self, w, h):",
+      "        super().__init__(\"長方形\")",
+      "        self.w = w",
+      "        self.h = h",
+      "    def area(self):",
+      "        return self.w * self.h",
+      "class Square(Rect):",
+      "    def __init__(self, side):",
+      "        super().__init__(side, side)",
+      "        self.name = \"正方形\"",
+      "shapes = [Rect(2, 3), Square(4), Shape(\"点\")]",
+      "total = 0",
+      "for s in shapes:",
+      "    s.describe()",
+      "    total += s.area()",
+      "print(total)",
+      "def biggest(items):",
+      "    best = items[0]",
+      "    for it in items:",
+      "        if it.area() > best.area():",
+      "            best = it",
+      "    return best",
+      "print(biggest(shapes).name)",
+    ],
+    expected: "長方形 の面積は 6\n正方形 の面積は 16\n点 の面積は 0\n22\n正方形\n",
+  },
+  {
+    title: "継承：中身が pass だけの子クラス・pass だけのメソッドを子クラスで上書きする・引数つきのメソッドの上書き",
+    lines: true,
+    python: [
+      "class Base:",
+      "    def __init__(self):",
+      "        self.log = []",
+      "    def run(self, n):",
+      "        pass",
+      "    def record(self, v):",
+      "        self.log.append(v)",
+      "class Twice(Base):",
+      "    def run(self, n):",
+      "        self.record(n * 2)",
+      "class Same(Twice):",
+      "    pass",
+      "class Plus(Base):",
+      "    def __init__(self, add):",
+      "        super().__init__()",
+      "        self.add = add",
+      "    def run(self, n):",
+      "        self.record(n + self.add)",
+      "        super().run(n)",
+      "workers = [Twice(), Plus(10), Same(), Base()]",
+      "for i, w in enumerate(workers):",
+      "    w.run(i + 1)",
+      "    print(i, len(w.log))",
+      "print(workers[0].log[0], workers[1].log[0], workers[2].log[0])",
+    ],
+    expected: "0 1\n1 1\n2 1\n3 0\n2 12 6\n",
+  },
 ];
 
 describe("往復のテスト：訳した擬似言語を runPseudo で動かすと、Python と同じ出力になる", () => {
@@ -1012,10 +2076,14 @@ describe("往復のテスト：訳した擬似言語を runPseudo で動かす�
 describe("訳せない書き方は、行番号つきのエラーにする", () => {
   /** [Python のプログラム, エラーの行, メッセージに含まれる語] */
   const cases: [string[], number, string][] = [
-    [["class A:", "    pass"], 1, "class（クラス）は訳せません"],
+    // 2026-12-13：class を訳せるようにしたので、「class は訳せません」から、訳せない形ごとのエラーに変えた。
+    // メソッドのないクラスは、擬似言語の「クラス:」に書く中身がないので訳せない
+    [["class A:", "    pass"], 1, "メソッド（def）のないクラスは訳せません"],
     [["import math"], 1, "import"],
     [["for i in range(3):", "    if i == 1:", "        continue", "    print(i)"], 3, "continue は訳せません"],
-    [["a = [x * 2 for x in range(3)]"], 1, "内包表記は訳せません"],
+    // 2026-12-13：a = [x * 2 for x in range(3)] は訳せるようになった（空の配列に for で追加する形）。
+    // 代入の右・return 以外の場所に書いた内包表記は、今も訳せない
+    [["a = [1]", "print([x * 2 for x in a])"], 2, "内包表記は、x = [式 for 変数 in …]"],
     [["f = lambda x: x + 1"], 1, "lambda"],
     [["try:", "    x = 1", "except:", "    x = 2"], 1, "例外の処理"],
     [["d = {}"], 1, "辞書・集合"],
@@ -1035,12 +2103,59 @@ describe("訳せない書き方は、行番号つきのエラーにする", () =
     [["n = 1", "", 'print(f"{m}")'], 3, "変数 m が見つかりません"],
     [["x = 1", "y = 2", "x = input()"], 3, "input()"],
     [["x = 1", 'x = "a"'], 2, "種類のちがう値"],
-    [["a = [1]", "if 1 in a:", "    print(1)"], 2, "in（含まれているかを調べる演算子）"],
+    // 2026-12-13：if 1 in a: は訳せるようになった（for で1つずつ比べる形）。
+    // while の条件は繰り返すたびに計算し直すので、直前に for を置く形にできず、今も訳せない
+    [["a = [1]", "while 1 in a:", "    a.pop()"], 2, "in（含まれているかを調べる演算子）は、while・elif の条件"],
     [["a = [[0] * 3] * 2"], 1, "すべての行が同じリスト"],
     [["for i in range(3):", "    for i in range(2):", "        print(i)"], 2, "外側の for と同じ変数 i"],
     [["print(undefined_name)"], 1, "変数 undefined_name が見つかりません"],
     [['s = \'say "hi"\''], 1, "「\"」を含む文字列"],
     [["x = 1", 'mark = "-"', "print(x, x, sep=mark)"], 3, "sep= には、文字列"],
+    // ---- 2026-12-13 に足した書き方の、訳せない形
+    // クラス
+    // 継承（class B(A):）は訳せる。訳せないのは、親クラスを2つ以上並べる形・親が上にない形・super の使い方のちがい
+    [["class A:", "    def f(self):", "        return 1", "class B:", "    def g(self):", "        return 1", "class C(A, B):", "    pass"], 7, "多重継承"],
+    [["class B(A):", "    def g(self):", "        return 1"], 1, "親クラス A が見つかりません"],
+    [["class A:", "    def f(self):", "        super().f()"], 3, "super() は、親クラスのあるクラス"],
+    [["class A:", "    def __init__(self, x):", "        self.x = x", "class B(A):", "    def reset(self):", "        super().__init__(0)"], 6, "super().__init__(…) は、__init__ の中でだけ訳せます"],
+    [["class A:", "    def __init__(self, x):", "        self.x = x", "class B(A):", "    def __init__(self):", "        A.__init__(self, 1)"], 6, "クラスの名前からメソッドを呼ぶ形は訳せません"],
+    [["class A:", "    def f(self):", "        return 1", "class B(A):", "    def f(self):", "        return super(B, self).f()"], 6, "かっこの中に何か書く形は訳せません"],
+    [["class A:", "    def f(self):", "        return 1", "class B:", "    def f(self):", "        return 2", "x = A()", "x = B()"], 8, "種類のちがう値（クラス A のインスタンスとクラス B のインスタンス）"],
+    [["class A:", "    def __init__(self, x):", "        self.x = x", "class B(A):", "    def __init__(self):", "        super().__init__()"], 6, "引数（self を除く）は 1 個ですが、0 個"],
+    [["class A:", "    count = 0", "    def f(self):", "        return 1"], 2, "クラス変数は訳せません"],
+    [["class A:", "    def f():", "        return 1"], 2, "最初の引数は self"],
+    [["class A:", "    def __str__(self):", '        return "a"'], 2, "特別なメソッド __str__ は訳せません"],
+    [["class A:", "    @staticmethod", "    def f():", "        return 1"], 2, "デコレータ"],
+    [["class A:", "    def f(self):", "        return 1", "a = A()", "print(a)"], 5, "インスタンスを、そのまま print する形は訳せません"],
+    [["class A:", "    def f(self):", "        return self.x", "a = A()", "print(a.f())"], 3, "クラス A に、メンバ変数 x がありません"],
+    [["class A:", "    def __init__(self, x):", "        self.x = x", "a = A()"], 4, "__init__ の引数（self を除く）は 1 個ですが、0 個"],
+    [["class A:", "    def f(self, x):", "        return x", "a = A()", "print(a.f())"], 5, "メソッド f の引数（self を除く）は 1 個ですが、0 個"],
+    [["class A:", "    def f(self):", "        return self", "a = A()", "b = a.f()"], 3, "self を、そのまま値として使う形は訳せません"],
+    [["class A:", "    def __init__(self):", "        self.v = 1", "    def f(self):", '        self.v = "a"'], 5, "クラス A のメンバ変数 v に、種類のちがう値"],
+    [["class A:", "    def __init__(self):", "        return 1"], 2, "__init__ は、値を返せません"],
+    [["limit = 3", "class A:", "    def __init__(self):", "        self.limit = 1", "    def f(self):", "        return limit", "a = A()", "print(a.f())"], 6, "メンバ変数と同じ名前の外側の変数 limit"],
+    [["class A:", "    def f(self):", "        return 1", "a = [1]", "print(a.f())"], 5, "メソッド f() は、そのメソッドを定義したクラスのインスタンスにだけ使えます"],
+    [["x = 1", "print(x.real)"], 2, "「.real」は、クラスのインスタンスのメンバ変数にだけ使えます"],
+    [["print(self.x)"], 1, "self は、クラスのメソッドの中でだけ使えます"],
+    [["a = [1]", "a.sort()"], 2, "メソッド sort() は訳せません"],
+    // 内包表記・sum・in・条件式
+    [["a = [1]", "print(sum(x for x in a))"], 2, "ジェネレータ式"],
+    [["a = [[1]]", "b = [x for row in a for x in row]"], 2, "for や if を2つ以上重ねた内包表記"],
+    [["a = [1]", "x = 2", "if x == 1:", "    print(1)", "elif x in a:", "    print(2)"], 5, "in（含まれているかを調べる演算子）は、while・elif の条件"],
+    [['s = "hello"', 'if "ll" in s:', "    print(1)"], 2, "文字列の中に文字列があるかを調べる in は訳せません"],
+    [["a = [1]", "print(sum(a, 10))"], 2, "sum() は、sum(リスト) の形だけ訳せます"],
+    [["a = [1]", "n = 0", "while n < sum(a):", "    n += 1"], 3, "sum(リスト) は、while・elif の条件"],
+    [["x = 1", 'y = 1 + (2 if x else 3)'], 2, "条件式）は、代入の右・return の値・print の引数にそのまま書いた形でだけ訳せます"],
+    [["x = 1", 'y = 2 if x'], 2, "else が必要です"],
+    // enumerate・is・続けた代入・insert・__name__
+    [["a = [1]", "b = [2]", "for x, y in zip(a, b):", "    print(x)"], 3, "for i, x in enumerate(リスト) だけ訳せます"],
+    [["for i, x in enumerate([1, 2]):", "    print(i)"], 1, "enumerate( ) の中には、リストか文字列の変数"],
+    [["a = [1]", "n = 1", "for i, x in enumerate(a, n):", "    print(i)"], 3, "enumerate の数え始め"],
+    [["a = [1]", "e = enumerate(a)"], 2, "enumerate() は、for i, x in enumerate(リスト): の形でだけ訳せます"],
+    [["a = 1", "b = 1", "if a is b:", "    print(1)"], 3, "is は、x is None・x is not None の形だけ訳せます"],
+    [["a = b = []"], 1, "「=」を続ける代入は、右が数・文字列・True・False・None のときだけ訳せます"],
+    [["a = [1]", "a.insert(1, 5)"], 2, "insert は、insert(0, x)（先頭に追加する）の形だけ訳せます"],
+    [["print(__name__)"], 1, "__name__ は、if __name__"],
   ];
   for (const [lines, line, text] of cases) {
     it(`${lines.join(" / ")} → ${line}行目「${text}」`, () => {
@@ -1094,6 +2209,49 @@ describe("どんな文字列を渡しても、例外を投げない", () => {
       'x = 1\ns = f"{if}"',
       'x = 1\ns = f"{x if x else x}"',
       `x = 1\ns = f"{${"(".repeat(3000)}x${")".repeat(3000)}}"`,
+    ];
+    for (const source of sources) expect(expectNoThrow(source).ok).toBe(false);
+  });
+
+  it("書きかけ・でたらめな class・内包表記・条件式・in", () => {
+    const sources = [
+      "class",
+      "class A",
+      "class A:",
+      "class A:\n    def",
+      "class A:\n    def f(self",
+      "class A:\n    def __init__(self):\n        self.",
+      "class A:\n    def f(self):\n        self.x.y.z = 1",
+      "class A:\n    def f(self):\n        return 1\nclass A:\n    def f(self):\n        return 1",
+      "class A:\n    def f(self):\n        return A\na = A()\nb = a.f()",
+      "class A:\n    def f(self):\n        self = 1",
+      "class A(",
+      "class A(B",
+      "class A(A):\n    pass",
+      "class B(A):\n    pass\nclass A(B):\n    pass",
+      "class A:\n    def f(self):\n        return 1\nclass B(A):\n    def f(self):\n        return super",
+      "class A:\n    def f(self):\n        return 1\nclass B(A):\n    def f(self):\n        return super()",
+      "class A:\n    def f(self):\n        return 1\nclass B(A):\n    def f(self):\n        return super().",
+      "class A:\n    def f(self):\n        return 1\nclass B(A):\n    def f(self):\n        return super().f",
+      "class A:\n    def f(self):\n        return 1\nclass B(A):\n    def f(self):\n        return super().f().f()",
+      "x = super().f()",
+      "self.x = 1",
+      "a = [x for]",
+      "a = [x for x]",
+      "a = [x for x in]",
+      "a = [x for x in a",
+      "a = [1]\nb = [x for x in a if]",
+      "x = 1 if",
+      "x = 1 if 2 else",
+      "x = in",
+      "a = [1]\nif 1 not a:\n    x = 1",
+      "x = 1\nif x is:\n    x = 2",
+      "a = b = ",
+      "for i, in a:\n    x = 1",
+      "a = [1]\nfor i, x in enumerate(a:\n    x = 1",
+      // 内包表記を何重にも入れ子にしても、深さの上限のエラーで止まる
+      `a = ${"[x for x in ".repeat(3000)}b${"]".repeat(3000)}`,
+      `x = ${"1 if 1 else ".repeat(5000)}1`,
     ];
     for (const source of sources) expect(expectNoThrow(source).ok).toBe(false);
   });

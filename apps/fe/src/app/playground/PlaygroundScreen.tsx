@@ -46,6 +46,7 @@
 import { Suspense, useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 
 import { ProgramEditor } from "./ProgramEditor";
+import { PseudoToPython } from "./PseudoToPython";
 import { PythonTranslator } from "./PythonTranslator";
 import { PAGE_SIZE, ShowMore } from "./ShowMore";
 import { TabFromQuery } from "./TabFromQuery";
@@ -65,6 +66,7 @@ import { Button } from "@/components/ui/Button";
 import { Card, Notice } from "@/components/ui/Card";
 import { ARGS_MAX_LENGTH, parseArgs } from "@/lib/playground-args";
 import { groupSamplesByCategory, PLAYGROUND_SAMPLES } from "@/lib/playground-samples";
+import { clearImport, peekImport } from "@/lib/playground-import";
 import { loadSource, saveSource } from "@/lib/playground-storage";
 import { useMounted } from "@/lib/use-mounted";
 
@@ -135,7 +137,25 @@ export function PlaygroundScreen() {
   */
   const [edited, setEdited] = useState<string | null>(null);
   const stored = useMemo(() => (mounted ? loadSource() : null), [mounted]);
-  const source = edited ?? stored ?? PLAYGROUND_SAMPLES[0].source;
+  /*
+    解説の「このプログラムを実行する」のリンクから来たとき（2026-12-13）は、その問題のプログラムを最初に出します
+    （src/lib/playground-import.ts）。読むのは保存してあったプログラムと同じく、表示が始まったときの1回だけです。
+  */
+  const imported = useMemo(() => (mounted ? peekImport() : null), [mounted]);
+  // 問題のプログラムを読み込んだことを知らせる枠を、閉じたかどうか（「元のプログラムに戻す」「閉じる」で true）
+  const [importClosed, setImportClosed] = useState(false);
+  const source = edited ?? imported?.source ?? stored ?? PLAYGROUND_SAMPLES[0].source;
+
+  /*
+    読み込んだら、置き場所から消して（再読み込みで何度も入れ替わらないように）、いつものプログラムとして保存する
+    （次に開いたときも、続きから書けるように）。前に書いていたプログラムは stored に残っているので、
+    「元のプログラムに戻す」で戻せます。
+  */
+  useEffect(() => {
+    if (imported === null) return;
+    clearImport();
+    saveSource(imported.source);
+  }, [imported]);
 
   const [arrayBase, setArrayBase] = useState<0 | 1>(1); //      配列の要素番号の始まり
   const [choice, setChoice] = useState<string>(TOP_LEVEL); //   選んだ「どれを実行するか」
@@ -346,6 +366,33 @@ export function PlaygroundScreen() {
       <Suspense fallback={null}>
         <TabFromQuery onPython={openPythonTab} />
       </Suspense>
+      {/* 解説のリンクから来たときの知らせ（閉じるまで出す）。問題の ID は playground-import.ts で形を確かめてある */}
+      {imported !== null && !importClosed && (
+        <Notice kind="info" title="問題のプログラムを読み込みました" data-testid="playground-imported">
+          <p>
+            {imported.questionId !== "" && `問題 ${imported.questionId} の`}プログラムを、下の欄に入れました。
+            {imported.hasBlanks && "空欄は［a］のように残してあるので、選んだ答えに書き換えてから実行してください。"}
+            問題文の表で説明されているクラス・関数・初めの値などは入っていないので、必要なら書き足してください。
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {stored !== null && (
+              <Button
+                variant="secondary"
+                className="text-sm"
+                onClick={() => {
+                  updateSource(stored);
+                  setImportClosed(true);
+                }}
+              >
+                前に書いていたプログラムに戻す
+              </Button>
+            )}
+            <Button variant="secondary" className="text-sm" onClick={() => setImportClosed(true)}>
+              閉じる
+            </Button>
+          </div>
+        </Notice>
+      )}
       {/* タブ。role="tablist"・"tab"・"tabpanel" は、読み上げソフトに「タブの切り替え」だと伝えるための属性 */}
       <div role="tablist" aria-label="使い方の切り替え" className="mb-4 flex gap-1 border-b-2 border-line">
         {TABS.map(([t, label]) => (
@@ -577,6 +624,9 @@ export function PlaygroundScreen() {
             />
           )}
         </section>
+
+        {/* ---- Python に訳す（2026-12-13。PseudoToPython.tsx） ---- */}
+        <PseudoToPython source={source} arrayBase={arrayBase} headingId={`${id}-py-heading`} />
       </div>
     </div>
   );

@@ -1,0 +1,79 @@
+{
+  "id": "alg-0287",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "tree-graph",
+  "difficulty": 3,
+  "theme": "親の番号の配列で表した木で，二つの節に最も近い共通の祖先を求める（深さをそろえてから一緒に上る）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} に入れる正しい答えと，記述中の {{b}} と {{c}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "ある会社の組織を，1〜n の番号を付けた n 個の節からなる木で表す。大域の整数型の配列 parent の要素 parent[k] には，節 k の親の節の番号を格納する。根の節には親がないので，0 を格納する。"
+    },
+    {
+      "t": "p",
+      "text": "ある節から親を順にたどって根に至るまでに通る節を，その節の祖先と呼ぶ。ここでは，節自身も自分の祖先に含める。関数 lca は，節 u と節 v の両方の祖先になっている節のうち，根から最も遠い節の番号を返す。例えば，u が v の祖先であるときは，u を返す。"
+    },
+    {
+      "t": "p",
+      "text": "関数 depth は，節 v から根までにたどる枝の数（以下，深さという）を返す。lca は，まず，深い方の節を親へ進めて，二つの節の深さをそろえる。その後，二つの節を同時に一つずつ親へ進めて，求める節を見つける。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型の配列: parent\n\n○整数型: depth(整数型: v)\n  整数型: d ← 0\n  while (parent[v] ≠ 0)\n    v ← parent[v]\n    d ← d + 1\n  endwhile\n  return d\n\n○整数型: lca(整数型: u, 整数型: v)\n  整数型: du ← depth(u)\n  整数型: dv ← depth(v)\n  while (du > dv)\n    u ← parent[u]   /*** ★ ***/\n    du ← du − 1\n  endwhile\n  while (dv > du)\n    v ← parent[v]\n    dv ← dv − 1\n  endwhile\n  while ({{a}})\n    u ← parent[u]   /*** ★ ***/\n    v ← parent[v]\n  endwhile\n  return u"
+    },
+    {
+      "t": "p",
+      "text": "parent を {8, 12, 1, 10, 2, 12, 5, 6, 8, 6, 5, 0} として lca(3, 4) を呼び出すと，戻り値は {{b}} であり，★を付けた2か所の行は，合わせて {{c}} 回実行される。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c"
+      ],
+      "center": [
+        1,
+        2
+      ],
+      "rows": [
+        [
+          "parent[u] ≠ parent[v]",
+          "6",
+          "3"
+        ],
+        [
+          "parent[u] ≠ parent[v]",
+          "8",
+          "2"
+        ],
+        [
+          "u ≠ v",
+          "6",
+          "3"
+        ],
+        [
+          "u ≠ v",
+          "6",
+          "5"
+        ],
+        [
+          "u ≠ v",
+          "12",
+          "4"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "draft"
+}

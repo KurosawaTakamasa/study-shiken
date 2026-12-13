@@ -29,6 +29,8 @@
  *   base  … もとになる型の名前。"整数型" "実数型" "文字型" "文字列型" "論理型" か、クラスの名前（例："ListElement"）
  *   shape … "scalar"＝1つの値、"array"＝配列、"array2"＝二次元配列（「〜の二次元配列」「〜配列の配列」）
  *   text  … プログラムに書かれた形（例："整数型の配列"）。メッセージの表示に使う
+ * クラスの名前に「型」を付けた書き方（「Visitor型の配列」。2026-12-13 に追加）では、base は "Visitor"（「型」なし）、
+ * text は "Visitor型の配列"（書かれたまま）になります。
  */
 export type TypeRef = {
   base: string;
@@ -44,6 +46,7 @@ export type BinaryOp =
   | "÷" // 割り算（割り切れなければ小数になる）
   | "quot" // 「a ÷ b の商」＝整数の商（小数点以下は切り捨て）
   | "mod" // 余り
+  | "pow" // 累乗「a の b 乗」（2026-12-13 に追加）
   | "∧" // ビットごとの論理積
   | "∨" // ビットごとの論理和
   | "<<" // 左シフト
@@ -77,6 +80,14 @@ export type Expr =
   | { kind: "call"; name: string; args: Expr[]; line: number }
   /** メソッドの呼出し（例：s.add(a)）。target はインスタンスを表す式、name はメソッドの名前 */
   | { kind: "methodCall"; target: Expr; name: string; args: Expr[]; line: number }
+  /**
+   * 親クラスのコンストラクタ・メソッドの呼出し（2026-12-13 に追加。クラスの継承）。
+   *   super(a, b)      … 親クラスのコンストラクタを呼ぶ。method は null
+   *   super.name(a, b) … 親クラスのメソッド name を呼ぶ（子クラスで上書きしていても、親のほうが動く）。method は "name"
+   * 構文解析がこの節を作るのは、親のあるクラス（「クラス: Dog（Animal を継承）」）の、メソッド・コンストラクタの中だけです。
+   * それ以外の場所の super は、今までどおり、ふつうの名前（変数・手続の名前）として読みます。
+   */
+  | { kind: "superCall"; method: string | null; args: Expr[]; line: number }
   /** 単項演算（値1つに付ける演算）：not、＋、－ */
   | { kind: "unary"; op: "not" | "+" | "-"; operand: Expr; line: number }
   /** 二項演算（例：a + b、a ≦ b、a and b） */
@@ -91,6 +102,12 @@ export type Expr =
   | { kind: "arrayLit"; elements: Expr[]; line: number }
   /** 同じ値を並べた配列（例：{n個の 0}） */
   | { kind: "arrayFill"; count: Expr; value: Expr; line: number }
+  /**
+   * 「tmp の全ての要素」（2026-12-13 に追加）。配列の要素を、1つずつ別々の値として並べたもの。
+   * 出力の文（Stmt の output）の items の中にだけ現れます（「tmp の全ての要素と moves をこの順に出力する」）。
+   * target は配列を表す式
+   */
+  | { kind: "spread"; target: Expr; line: number }
   /** 同じ値を並べた二次元配列（例：{n行m列の 0}） */
   | { kind: "arrayFill2"; rows: Expr; cols: Expr; value: Expr; line: number };
 
@@ -172,6 +189,14 @@ export type Procedure = {
 export type ClassDecl = {
   /** クラスの名前（例："ListElement"） */
   name: string;
+  /**
+   * 親クラスの名前（2026-12-13 に追加。「クラス: Dog（Animal を継承）」の Animal）。
+   * 継承していないクラスでは、この項目そのものがありません（今までの ClassDecl と同じ形のまま）。
+   * 親クラスは、プログラムの中のクラスでも、設定で外から渡されたクラスでもかまいません。
+   * fields・methods・ctor に入るのは「このクラスに書かれたもの」だけで、親から引き継いだものは入りません
+   * （引き継いだ分は、実行する側が親をたどって探します。interpreter.ts の「クラスの継承」）。
+   */
+  parent?: string;
   /** メンバ変数。書かれた順。init は最初の値の式（なければ null＝未定義）。インスタンスを作るたびに計算する */
   fields: { name: string; type: TypeRef; init: Expr | null; line: number }[];
   /**

@@ -23,6 +23,7 @@
       1. ( )  .（メンバ）  [ ]（配列の要素）  手続・関数の呼出し
       2. not  ＋  －（単項：値1つに付ける）
       3. ×  ÷  mod
+         （累乗「a の b 乗」は記述形式の表にない。このアプリでは 1 と同じ「後ろに付くもの」として、× より先に計算する）
       4. ＋  －
       5. ≠  ≦  ≧  ＜  ＝  ＞
       6. and
@@ -55,6 +56,44 @@
       ・コンストラクタは、問題プールの表の書き方（Point(整数型: x0, 整数型: y0)）に合わせて、クラスと同じ名前にした
     メソッドとコンストラクタの中では、自分のメンバ変数を名前だけ（value）で読み書きできます
     （問題プールの説明「value に n を加える」と同じ言い方になるように）。
+
+  ■ クラスの継承（このアプリで決めた書き方。2026-12-13 に追加）
+    継承＝すでにあるクラス（親クラス）のメンバ変数・メソッドを引き継いで、新しいクラス（子クラス）を作ること。
+    IPA の記述形式には、継承の書き方の決まりもありません。そこで、クラスの名前のあとに、かっこで親を書く形に決めました。
+
+        クラス: Animal
+          文字列型: name
+          ○Animal(文字列型: n)
+            name ← n
+          ○文字列型: voice()
+            return "…"
+          ○show()
+            name + "：" + voice() を出力する
+
+        クラス: Dog（Animal を継承）      ← Dog は Animal の子クラス（半角のかっこ (Animal を継承) でも、「継承する」でもよい）
+          整数型: tricks ← 0             ← 子クラスで足すメンバ変数
+          ○Dog(文字列型: n, 整数型: t)
+            super(n)                     ← 親クラスのコンストラクタを呼ぶ
+            tricks ← t
+          ○文字列型: voice()             ← 親と同じ名前のメソッドを書くと、上書き（オーバーライド）になる
+            return "ワン"
+          ○show()
+            super.show()                 ← 親クラスのメソッドを呼ぶ（上書きする前の show）
+            tricks を出力する
+
+    決めた理由：
+      ・「クラス: 名前」の1行に、かっこの説明を足すだけにした。継承しないクラスの書き方は、何も変わらない
+        （「クラス: 名前」のあとは行の終わり、という今までの文法と食い違わない。かっこがあるときだけ親を読む）
+      ・「（Animal を継承）」は、問題文や教科書の言い方「クラス Dog は，クラス Animal を継承する」を、そのまま
+        かっこに入れた形。記号（: や < や extends）を新しく覚えなくても、読めば意味が分かる
+      ・かっこは、日本語の文の中で自然に打てる全角「（ ）」と、半角「( )」のどちらでもよい（lexer.ts が同じ記号にそろえる）
+      ・親クラスの呼出しは super にした。Java・Python など、授業で習う言語がどれも super を使っていて、
+        Python との相互の変換（super().__init__(n) ⇔ super(n)、super().show() ⇔ super.show()）でも1対1に対応する。
+        「親クラス名(n)」という書き方にしなかったのは、それがすでに「親クラスのインスタンスを新しく作る」
+        という意味で使われているため（ListElement(5) と同じ形）
+      ・super を特別に読むのは、親のあるクラスのメソッド・コンストラクタの中だけ。それ以外の場所では、
+        今までどおり、ふつうの名前として読む（今まで動いていたプログラムの意味を変えないため）
+    実行のときの決まり（引き継ぎ・上書き・多態）は、interpreter.ts の先頭の「クラスの継承」に書いてあります。
 */
 
 import type { BinaryOp, ClassDecl, Expr, IfBranch, Procedure, Program, Stmt, TypeRef } from "./ast";
@@ -89,6 +128,17 @@ export function parseProgram(tokens: Token[]): Program {
 }
 
 /**
+ * 親のあるクラスのメソッドを書いた文字列（設定の classes の methods）を読む。
+ * parseProgram との違いは、どの手続・関数の中でも「super(…)」「super.名前(…)」を、親クラスの呼出しとして読むことです
+ * （プログラムの中の「クラス: Dog（Animal を継承）」の中身を読むときと同じ扱い。classes.ts から使います）。
+ *
+ * @param tokens メソッドを書いた文字列を tokenize() した結果
+ */
+export function parseSubclassMethods(tokens: Token[]): Program {
+  return new Parser(tokens, true).parseProgram();
+}
+
+/**
  * 型だけが書かれた文字列（例：「整数型」「ListElement」「Alarmの配列」）を読む。
  * 設定で外から渡されたクラスの定義（classes.ts）で、メンバ変数や引数の型を読むのに使います。
  *
@@ -109,9 +159,20 @@ class Parser {
   private pos = 0;
   /** いま読んでいる場所が、繰返し（while・do・for）の何重目の中か。「繰返し処理を終了する」が使えるかの確認用 */
   private loopDepth = 0;
+  /**
+   * いま読んでいる場所で、super を「親クラスの呼出し」として読むか。
+   * 親のあるクラスの中身を読んでいる間だけ true にします（parseClass）。それ以外では false のままなので、
+   * super という名前の変数や手続を使っているプログラムがあっても、今までどおりに読めます。
+   */
+  private superAllowed: boolean;
 
-  constructor(tokens: Token[]) {
+  /**
+   * @param tokens tokenize() の結果
+   * @param superAllowed はじめから super を親クラスの呼出しとして読むか（parseSubclassMethods だけが true にする）
+   */
+  constructor(tokens: Token[], superAllowed = false) {
     this.tokens = tokens;
+    this.superAllowed = superAllowed;
   }
 
   // ---------------------------------------------------------------
@@ -264,8 +325,8 @@ class Parser {
   }
 
   /**
-   * クラスの宣言を読む（書き方と、そう決めた理由は、ファイルの先頭の「クラスの宣言」を参照）。
-   *   クラス: 名前
+   * クラスの宣言を読む（書き方と、そう決めた理由は、ファイルの先頭の「クラスの宣言」「クラスの継承」を参照）。
+   *   クラス: 名前                       … 継承するときは「クラス: 名前（親の名前 を継承）」
    *     型: メンバ変数 [← 初期値]        … 何行でも
    *     ○名前(型: 引数, …)              … コンストラクタ（クラスと同じ名前。1つまで）
    *     ○[戻り値の型:] メソッド名(…)     … 何個でも
@@ -275,6 +336,24 @@ class Parser {
     const mark = this.next(); // クラス
     this.expectSym(":", "クラスの宣言は「クラス: ListElement」のように書きます。「クラス」のあとに");
     const name = this.expectIdent("クラスの名前");
+
+    // 継承：「（親の名前 を継承）」。かっこがなければ、継承しないクラス（今までどおり）
+    let parent: Token | null = null;
+    if (this.isSym("(")) {
+      const open = this.next();
+      const hint = "継承は「クラス: Dog（Animal を継承）」のように書きます。";
+      parent = this.expectIdent(`${hint}親クラスの名前`);
+      if (parent.text === name.text) {
+        this.error(parent, `クラス ${name.text} は、自分自身を継承できません（かっこの中には、親クラスの名前を書きます）`);
+      }
+      this.expectJp("を", `${hint}親クラスの名前のあとに`);
+      if (!this.isJp("継承") && !this.isJp("継承する")) {
+        const token = this.peek();
+        this.error(token, `${hint}「を」のあとに「継承」が必要ですが、${this.describe(token)}があります`);
+      }
+      this.next();
+      this.expectClose(open, ")");
+    }
     this.endOfStatement();
 
     const declared: ClassDecl = {
@@ -286,6 +365,11 @@ class Parser {
       external: false,
       line: mark.line,
     };
+    // parent は、継承するときだけ置く（継承しないクラスの ClassDecl を、今までとまったく同じ形にしておくため）
+    if (parent) declared.parent = parent.text;
+    // 親のあるクラスの中身を読む間だけ、super を親クラスの呼出しとして読む（読み終わったら、もとに戻す）
+    const outerSuperAllowed = this.superAllowed;
+    this.superAllowed = parent !== null;
     /**
      * メンバ変数とメソッドで、同じ名前が2回出てきたらエラーにする（p.x がどちらを指すか分からなくなるため）。
      * __proto__ という名前も使えないようにする（セキュリティ）。JavaScript のオブジェクトで特別な意味をもつ名前で、
@@ -336,7 +420,11 @@ class Parser {
       );
     }
 
-    if (declared.fields.length === 0 && declared.methods.length === 0 && !declared.ctor) {
+    this.superAllowed = outerSuperAllowed;
+
+    // 中身が空のクラスは、字下げの忘れのことが多いので知らせる。
+    // ただし、継承したクラスは、親から引き継いだものだけで成り立つので、中身がなくてもよい
+    if (declared.fields.length === 0 && declared.methods.length === 0 && !declared.ctor && !parent) {
       fail(
         "syntax",
         mark.line,
@@ -439,13 +527,16 @@ class Parser {
    *   整数型 … のような基本の型で始まる
    *   Name: …         クラスの型（例：ListElement: p）
    *   Nameの配列: …    クラスの配列（例：Orderの配列: orders。alg-0141）
+   *   Name型: … ／ Name型の配列: …   クラスの名前に「型」を付けた形（alg-0226「Visitor型の配列: roster」。2026-12-13 に追加）
    */
   private isTypeStart(): boolean {
     const token = this.peek();
     if (token.kind === "jp" && BASE_TYPES.includes(token.text)) return true;
     if (token.kind !== "ident") return false;
-    if (this.isSym(":", 1)) return true;
-    return this.isJp("の", 1) && (this.isJp("配列", 2) || this.isJp("二次元配列", 2)) && this.isSym(":", 3);
+    // クラスの名前のあとの「型」は、あってもなくてもよい。あるときは、そのぶん1つ先から「:」や「の配列」を探す
+    const at = this.isJp("型", 1) ? 2 : 1;
+    if (this.isSym(":", at)) return true;
+    return this.isJp("の", at) && (this.isJp("配列", at + 1) || this.isJp("二次元配列", at + 1)) && this.isSym(":", at + 2);
   }
 
   /**
@@ -459,6 +550,12 @@ class Parser {
     const base = first.text;
     let shape: TypeRef["shape"] = "scalar";
     let text = base;
+    // クラスの名前のあとの「型」（Visitor型）：「整数型」「文字列型」にそろえた書き方。意味は「Visitor」と同じなので、
+    // base（クラスの名前）には入れず、表示用の text にだけ残す（問題プールに実例：alg-0226、alg-0228）
+    if (first.kind === "ident" && this.isJp("型")) {
+      this.next();
+      text += "型";
+    }
     if (this.isJp("配列") && this.isJp("の", 1) && this.isJp("配列", 2)) {
       // 整数型配列の配列
       this.next();
@@ -756,6 +853,8 @@ class Parser {
    *   式 と 式 をこの順に出力する            出力（alg-0143）。区切りは「と」「，」「,」
    *   … をこの順にコンマ区切りで出力する     1つにまとめて出力（alg-0029）
    *   … をこの順に続けて出力する／連結して出力する   つなげて出力（alg-0057）
+   *   式 の全ての要素 … を出力する          配列の要素を1つずつ出力（alg-0187「tmp の全ての要素と moves をこの順に出力する」。
+   *                                         2026-12-13 に追加。outputItem を参照）
    *   手続名(引数)                          手続の呼出し
    */
   private parseSimpleStatement(): Stmt {
@@ -818,13 +917,11 @@ class Parser {
     if (swap) return swap;
 
     // 出力
-    if (this.isJp("を") || this.isJp("と") || this.isSym(",") || this.isValueSuffix()) {
-      const items: Expr[] = [expr];
-      this.skipValueSuffix();
+    if (this.isJp("を") || this.isJp("と") || this.isSym(",") || this.isValueSuffix() || this.isAllElements()) {
+      const items: Expr[] = [this.outputItem(expr)];
       while (this.isJp("と") || this.isSym(",")) {
         this.next();
-        items.push(this.parseExpr());
-        this.skipValueSuffix();
+        items.push(this.outputItem(this.parseExpr()));
       }
       this.expectJp("を", "出力する値のあとに");
       if (this.isJp("この順に")) this.next();
@@ -841,8 +938,8 @@ class Parser {
       return { kind: "output", items, mode, line: first.line };
     }
 
-    // 手続の呼出し
-    if (expr.kind === "call" || expr.kind === "methodCall") {
+    // 手続の呼出し（superCall は、親クラスのコンストラクタ・メソッドの呼出し：「super(n)」「super.show()」）
+    if (expr.kind === "call" || expr.kind === "methodCall" || expr.kind === "superCall") {
       this.endOfStatement();
       return { kind: "call", expr, line: first.line };
     }
@@ -907,11 +1004,31 @@ class Parser {
    * requireAssignable と同じく、さかのぼったもとが変数でなければいけません（1 と 2 は入れ替えられない）。
    */
   private requireSwappable(expr: Expr, token: Token): void {
-    let root = expr;
-    while (root.kind === "index" || root.kind === "member") root = root.target;
-    if (root.kind !== "var") {
+    if (!this.isPlace(expr)) {
       this.error(token, "入れ替えられるのは、変数・配列の要素・メンバ変数（例：x、data[i]、p.next）だけです");
     }
+  }
+
+  /** いまの位置が「の全ての要素」（「のすべての要素」）か（出力の文で、配列のあとに付く言い回し） */
+  private isAllElements(): boolean {
+    return this.isJp("の") && (this.isJp("全て", 1) || this.isJp("すべて", 1)) && this.isJp("の", 2) && this.isJp("要素", 3);
+  }
+
+  /**
+   * 出力する値1つ分の、式のあとの言い回しを読む（式は読んだあと）。
+   *   式 の値 ／ 式 の戻り値 … 式そのものと同じ意味なので、読み飛ばすだけ
+   *   式 の全ての要素        … 配列の要素を1つずつ出力する、という意味なので、式を spread の節で包む
+   *
+   * @param expr 読み終わっている式
+   * @returns 出力の文の items に入れる式
+   */
+  private outputItem(expr: Expr): Expr {
+    if (this.isAllElements()) {
+      for (let i = 0; i < 4; i += 1) this.next(); // の・全て・の・要素
+      return { kind: "spread", target: expr, line: expr.line };
+    }
+    this.skipValueSuffix();
+    return expr;
   }
 
   /** いまの位置が「の値」か「の戻り値」か（出力の文で、式のあとに付く言い回し） */
@@ -928,15 +1045,37 @@ class Parser {
   }
 
   /**
+   * 式が、値を入れられる「場所」（変数・配列の要素・メンバ変数）を表しているか。
+   *
+   * 式をさかのぼって（data[i] → data、p.next.val → p.next → p）、もとが変数なら場所です。
+   * もとが呼出し（関数・メソッドの戻り値）のときは、途中に「メンバ変数」があれば場所とみなします
+   * （2026-12-13 に追加。問題プールの alg-0228「q[j].peek().wait ← q[j].peek().wait + 1」の形）。
+   * インスタンスは参照で扱うので、戻り値のインスタンスのメンバ変数を書き換えると、同じインスタンスを指している
+   * ほかの変数・配列からも見え、意味があるためです。戻り値の配列にそのまま代入する「g()[1] ← 0」は、
+   * 今までどおり書けません（途中にメンバ変数がない）。
+   *
+   * @param expr 確かめる式
+   */
+  private isPlace(expr: Expr): boolean {
+    let root = expr;
+    let throughMember = false; // さかのぼる途中に、メンバ変数（.名前）があったか
+    while (root.kind === "index" || root.kind === "member") {
+      if (root.kind === "member") throughMember = true;
+      root = root.target;
+    }
+    if (root.kind === "var") return true;
+    return throughMember && (root.kind === "call" || root.kind === "methodCall" || root.kind === "superCall");
+  }
+
+  /**
    * 代入の左側に書けるもの（変数・配列の要素・メンバ変数）かを確かめる。
    * 配列の要素・メンバ変数は、さかのぼったもとが変数でなければいけません（data[i]、p.next.val は書けるが、
    * g()[1] は書けない）。関数の戻り値の配列に代入しても、どの変数にも残らず意味がないうえ、
    * もとの変数が分からないと、入れる値が配列の型に合うかを確かめられないためです。
+   * ただし、呼出しの戻り値の「メンバ変数」には代入できます（isPlace を参照）。
    */
   private requireAssignable(expr: Expr, token: Token): void {
-    let root = expr;
-    while (root.kind === "index" || root.kind === "member") root = root.target;
-    if (root.kind !== "var") {
+    if (!this.isPlace(expr)) {
       this.error(token, "「←」の左には、変数・配列の要素・メンバ変数（例：x、data[i]、p.next）を書きます");
     }
   }
@@ -977,6 +1116,7 @@ class Parser {
    *   a が b より大きい（alg-0134）。対になる「より小さい」「以上」「以下」も読む
    *   a が 未定義 ／ a が 未定義でない                     alg-0028、alg-0113 など
    *   a と b が同じ要素を参照している ／ 異なる要素を参照している   alg-0115
+   *   a と b が同じインスタンスを参照している ／ 異なるインスタンスを参照している   alg-0194（2026-12-13 に追加。意味は上と同じ）
    */
   private parseRelational(): Expr {
     const left = this.parseAdditive();
@@ -1032,12 +1172,12 @@ class Parser {
       try {
         this.next();
         const right = this.parseAdditive();
-        if (this.isJp("が") && this.isJp("同じ要素を参照している", 1)) {
+        if (this.isJp("が") && (this.isJp("同じ要素を参照している", 1) || this.isJp("同じインスタンスを参照している", 1))) {
           this.next();
           this.next();
           return { kind: "binary", op: "=", left, right, line: token.line };
         }
-        if (this.isJp("が") && this.isJp("異なる要素を参照している", 1)) {
+        if (this.isJp("が") && (this.isJp("異なる要素を参照している", 1) || this.isJp("異なるインスタンスを参照している", 1))) {
           this.next();
           this.next();
           return { kind: "binary", op: "≠", left, right, line: token.line };
@@ -1123,6 +1263,13 @@ class Parser {
    *   p.next、s.add(a)                     メンバ変数・メソッド（alg-0023、alg-0044 など）
    *   dataの要素数、mの行数、mの列数、sの文字数   長さ（問題プールの実例）
    *   s の i 文字目の文字                   文字列の i 番目の文字（alg-0042 など）
+   *   2 の n 乗、2 の (32 − p) 乗            累乗（alg-0232。2026-12-13 に追加）
+   *   r の末尾に w と " " をこの順に連結した文字列   文字列をつなげた値（alg-0262。2026-12-13 に追加。tryParseJoined）
+   *
+   * ■ 累乗の優先順位
+   *   「の … 乗」は、すぐ左の値だけにかかります（掛け算より先）。数学の書き方と同じです。
+   *     3 × 2 の 4 乗 → 3 × (2 の 4 乗) ＝ 48、  −2 の 2 乗 → −(2 の 2 乗) ＝ −4
+   *   指数（乗の左の数）に式を書くときは、かっこで囲みます（「2 の (n − 1) 乗」）。
    *
    * @param allowNo 「の」で始まる言い回しを読むか。「s の i 文字目の文字」の i を読むときは false にする
    *                （i のあとの「文字目」を、i にかかる言い回しと取り違えないため）
@@ -1170,7 +1317,7 @@ class Parser {
           };
           continue;
         }
-        // 「s の i 文字目の文字」：「の」の次に値（数・名前・かっこ）が来るのはこの形だけなので、試しに読む
+        // 「s の i 文字目の文字」と「a の n 乗」：「の」の次に値（数・名前・かっこ）が来るのはこの2つの形だけなので、試しに読む
         if (after.kind === "num" || after.kind === "ident" || (after.kind === "sym" && after.text === "(")) {
           const saved = this.pos;
           this.next();
@@ -1182,11 +1329,75 @@ class Parser {
             expr = { kind: "charAt", target: expr, position, line: token.line };
             continue;
           }
+          if (this.isJp("乗")) {
+            // 「2 の n 乗」：左の値（expr）を、いま読んだ値（position）の回数だけ掛け合わせる
+            this.next();
+            expr = { kind: "binary", op: "pow", left: expr, right: position, line: token.line };
+            continue;
+          }
           this.pos = saved;
+        }
+        // 「r の末尾に w と " " をこの順に連結した文字列」
+        if (after.kind === "jp" && after.text === "末尾" && this.isJp("に", 2)) {
+          const joined = this.tryParseJoined(expr, token);
+          if (joined) {
+            expr = joined;
+            continue;
+          }
         }
       }
       return expr;
     }
+  }
+
+  /**
+   * 「r の末尾に w と " " をこの順に連結した文字列」を試しに読む（r は読んだあと。いまの位置は「の」）。
+   * 問題プールの alg-0262 で、文字列の後ろに別の文字列をつなげた値を表すのに使われている形です。
+   * つなげる値は「と」「，」「,」で区切っていくつでも並べられ、「この順に」は省いてもかまいません。
+   *
+   * 配列に追加する文「st の末尾 に x を追加する」も「の末尾に」で始まるので、最後が「連結した文字列」で
+   * なかったときは、読んだ位置を元に戻して null を返します（tryParseSwap と同じバックトラック）。
+   *
+   * できあがる木は、新しい種類の節ではなく、すでにある「+」（文字列の連結）の組合せにします：
+   *     "" + r + w + " "
+   * 先頭に空の文字列 "" を置くのは、どの値も必ず文字列としてつなげるためです（「+」は、どちらかが文字列なら
+   * つなげる決まり。"" がないと、数どうしのときに足し算になってしまいます）。
+   *
+   * @param head つなげる先の式（r）
+   * @param token 「の」のトークン（行番号に使う）
+   * @returns つなげた文字列を表す式。この形でなければ null
+   */
+  private tryParseJoined(head: Expr, token: Token): Expr | null {
+    const saved = this.pos;
+    try {
+      this.next(); // の
+      this.next(); // 末尾
+      this.next(); // に
+      const parts: Expr[] = [this.parseExpr()];
+      while (this.isJp("と") || this.isSym(",")) {
+        this.next();
+        parts.push(this.parseExpr());
+      }
+      if (this.isJp("を")) {
+        this.next();
+        if (this.isJp("この順に")) this.next();
+        if (this.isJp("連結した") && this.isJp("文字列", 1)) {
+          this.next();
+          this.next();
+          let joined: Expr = { kind: "str", value: "", line: token.line };
+          for (const part of [head, ...parts]) {
+            joined = { kind: "binary", op: "+", left: joined, right: part, line: token.line };
+          }
+          return joined;
+        }
+      }
+    } catch (e) {
+      // 文法の誤り以外（プログラムの不具合など）は、そのまま上に伝える。
+      // 文法の誤りなら、追加の文として読み直したときに、あらためて分かりやすい文で知らせる
+      if (!(e instanceof PseudoFailure)) throw e;
+    }
+    this.pos = saved;
+    return null;
   }
 
   /** 呼出しの引数「式, 式, …)」を読む（開きかっこは読んだあと）。引数がなければ空の配列 */
@@ -1212,6 +1423,8 @@ class Parser {
       case "str":
         return { kind: "str", value: token.text, line: token.line };
       case "ident":
+        // 親のあるクラスの中の super：親クラスのコンストラクタ・メソッドの呼出し
+        if (this.superAllowed && token.text === "super") return this.parseSuper(token);
         if (this.isSym("(")) {
           const open = this.next();
           return { kind: "call", name: token.text, args: this.parseArguments(open), line: token.line };
@@ -1237,6 +1450,37 @@ class Parser {
         break;
     }
     return this.error(token, `ここには値（数・変数・式など）が必要ですが、${this.describe(token)}があります`);
+  }
+
+  /**
+   * 親クラスの呼出しを読む（super は読んだあと）。
+   *   super(引数)        … 親クラスのコンストラクタ
+   *   super.名前(引数)    … 親クラスのメソッド
+   * メンバ変数は、親から引き継いだものも名前だけで読み書きできるので、「super.name」（かっこなし）の形はありません。
+   *
+   * @param token super のトークン（行番号と、エラーの場所に使う）
+   */
+  private parseSuper(token: Token): Expr {
+    if (this.isSym("(")) {
+      const open = this.next();
+      return { kind: "superCall", method: null, args: this.parseArguments(open), line: token.line };
+    }
+    if (this.isSym(".")) {
+      this.next();
+      const name = this.expectIdent("「super.」のあとの、親クラスのメソッドの名前");
+      if (this.isSym("(")) {
+        const open = this.next();
+        return { kind: "superCall", method: name.text, args: this.parseArguments(open), line: token.line };
+      }
+      this.error(
+        name,
+        `「super.${name.text}」のあとに「(」が必要です。super で呼べるのは親クラスのメソッドだけです（引き継いだメンバ変数は、「${name.text}」と名前だけで使えます）`,
+      );
+    }
+    return this.error(
+      token,
+      "super は、「super(引数)」（親クラスのコンストラクタ）か「super.名前(引数)」（親クラスのメソッド）の形で使います",
+    );
   }
 
   /**

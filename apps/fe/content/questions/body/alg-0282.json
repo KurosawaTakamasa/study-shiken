@@ -1,0 +1,53 @@
+{
+  "id": "alg-0282",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "basic",
+  "difficulty": 2,
+  "theme": "時差のある都市の間の到着時刻（24時間の繰上がりと日付のずれ）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラムの手続 arrival を，depH を 23，depM を 45，flight を 640，diff を −8 として呼び出したときの出力として，正しいものを解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "都市 P を出発して都市 Q に到着する飛行機の，都市 Q の現地の時刻での到着時刻を求める。都市 P と都市 Q の間には時差があり，都市 Q の時刻は，都市 P の時刻より diff 時間進んでいる（遅れているときは，diff は負の数）。"
+    },
+    {
+      "t": "p",
+      "text": "手続 arrival は，都市 P の現地の時刻での出発時刻（depH 時 depM 分。0 ≦ depH ≦ 23，0 ≦ depM ≦ 59），飛行時間 flight（分。0 以上），時差 diff（時間）を受け取り，次の三つの値を出力する。"
+    },
+    {
+      "t": "box",
+      "lines": [
+        "・1番目：到着した日が，出発した日から見て何日後か。都市 Q の現地の日付が，出発したときの都市 P の現地の日付と同じなら 0，次の日なら 1，前の日なら −1",
+        "・2番目，3番目：都市 Q の現地の時刻での到着時刻の，時（0〜23）と分（0〜59）"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "例えば，都市 P を1時30分に出発し，飛行時間が120分，diff が −5 のときは，\"−1，22，30\" と出力する（到着は，都市 Q の現地の時刻で，前の日の22時30分）。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○arrival(整数型: depH, 整数型: depM, 整数型: flight, 整数型: diff)\n  整数型: total ← depH × 60 + depM + flight + diff × 60\n  整数型: day ← 0\n  while (total ≧ 1440)\n    total ← total − 1440\n    day ← day + 1\n  endwhile\n  while (total < 0)\n    total ← total + 1440\n    day ← day − 1\n  endwhile\n  day，total ÷ 60 の商，total mod 60 をこの順にコンマ区切りで出力する"
+    },
+    {
+      "t": "list",
+      "items": [
+        "0，2，25",
+        "1，1，25",
+        "1，2，25",
+        "1，10，25",
+        "1，18，25"
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "draft"
+}

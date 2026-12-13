@@ -187,3 +187,47 @@ describe("tokenize（分けられないとき）", () => {
     expect(error.message).toContain("省く書き方は実行できません");
   });
 });
+
+describe("書き方を広げた分（2026-12-13 に追加）", () => {
+  it("全角のかっこ（ ）は、半角のかっこ ( ) と同じ記号になる", () => {
+    expect(summarize(tokenize("if （x > 0）"))).toEqual(["kw:if", "sym:(", "ident:x", "sym:>", "num:0", "sym:)", "newline", "eof"]);
+  });
+
+  it("全角のかっこの中の改行も、文の終わりにしない（半角と同じ扱い）", () => {
+    expect(summarize(tokenize("f（1,\n2）")).filter((t) => t === "newline")).toHaveLength(1);
+  });
+
+  it("クラスの継承の行：クラス: Dog（Animal を継承）", () => {
+    expect(summarize(tokenize("クラス: Dog（Animal を継承）"))).toEqual([
+      "jp:クラス",
+      "sym::",
+      "ident:Dog",
+      "sym:(",
+      "ident:Animal",
+      "jp:を",
+      "jp:継承",
+      "sym:)",
+      "newline",
+      "eof",
+    ]);
+  });
+
+  it("「文字列型」「文字列」「文字」は、いちばん長く一致するものを選ぶ（足した語で、今までの語が切れない）", () => {
+    expect(summarize(tokenize("文字列型: s"))[0]).toBe("jp:文字列型");
+    expect(summarize(tokenize("連結した文字列"))).toEqual(["jp:連結した", "jp:文字列", "newline", "eof"]);
+    expect(summarize(tokenize("s の 1 文字目の文字"))).toContain("jp:文字");
+  });
+
+  it("クラスの名前のあとの「型」は、別のトークンになる（Visitor型の配列）", () => {
+    expect(summarize(tokenize("Visitor型の配列: r"))).toEqual([
+      "ident:Visitor",
+      "jp:型",
+      "jp:の",
+      "jp:配列",
+      "sym::",
+      "ident:r",
+      "newline",
+      "eof",
+    ]);
+  });
+});

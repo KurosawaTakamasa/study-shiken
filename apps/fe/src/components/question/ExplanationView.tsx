@@ -29,12 +29,14 @@ import {
   type Category,
   type Choice,
   type Difficulty,
+  type QuestionBody,
   type QuestionKey,
   type SubCategory,
 } from "@/types/question";
 
 import { BlockView } from "./BlockView";
 import { InlineText } from "./InlineText";
+import { RunProgramLink } from "./RunProgramLink";
 import styles from "./question.module.css";
 
 /**
@@ -51,6 +53,8 @@ import styles from "./question.module.css";
  * @param props.hideAim true なら「出題のねらい」を出さない。省略したら出す。
  *   今日の1問のページ（/q/<問題ID>）は、ねらいを「この問題のポイント」として閉じずに上に出すので、
  *   開いた中でもう一度同じ文が出ないようにするため（2026-12-13 の SEO の直し）
+ * @param props.program 問題の ID と問題文の部品。渡すと、プログラムのある問題では、トレース表の下に
+ *   「このプログラムを実行する」のリンク（RunProgramLink）を出す（2026-12-13。省略したら出さない）
  *
  * ■ headingLevel を選べるようにした理由（2026-11-29 SEO の点検）
  *   見出し（h1〜h6）は、本の章・節のように、1段ずつ下がるのが正しい形です（h2 の次にいきなり h4 にしない）。
@@ -65,6 +69,7 @@ export function ExplanationView({
   classification,
   yourAnswer,
   hideAim = false,
+  program,
 }: {
   questionKey: QuestionKey;
   fontScale?: number;
@@ -72,6 +77,7 @@ export function ExplanationView({
   classification?: { category: Category; subCategory: SubCategory; difficulty: Difficulty };
   yourAnswer?: { chosen: Choice | null; correct: boolean };
   hideAim?: boolean;
+  program?: Pick<QuestionBody, "id" | "blocks">;
 }) {
   const { answer, aim, expl, choiceNotes, traceTable } = questionKey; // 分割代入＝オブジェクトの項目を、同じ名前の変数に取り出す書き方
   // Heading は "h3" か "h4" という文字。<Heading> と書くと、そのタグになる（BlockView と同じ）
@@ -141,6 +147,9 @@ export function ExplanationView({
               <BlockView block={traceTableToBlock(traceTable)} />
             </section>
           )}
+
+          {/* 問題のプログラムを /playground で動かすリンク（プログラムのない問題では、部品が何も出さない） */}
+          {program && <RunProgramLink questionId={program.id} blocks={program.blocks} />}
 
           <SubHeading>選択肢ごとの解説</SubHeading>
           {/*

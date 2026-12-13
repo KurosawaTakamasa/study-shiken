@@ -448,9 +448,35 @@ function PythonSyntaxHelp() {
           <h3 className="font-bold">訳せる書き方</h3>
           <ul className="mt-1 list-disc space-y-1 pl-6">
             <li>代入（+= なども）、計算（+ - * / // % **）、比べる（== != &lt; &lt;= &gt; &gt;=）、and・or・not</li>
-            <li>if・elif・else、while、for（range を使う形・リストの要素を順に取り出す形）、break</li>
-            <li>def で作った関数と return、global</li>
-            <li>リスト（[1, 2, 3]、a[i]、二次元の a[i][j]、len・append・pop）、print、abs・max・min・int・str など</li>
+            <li>
+              if・elif・else、while、for（range を使う形・リストの要素を順に取り出す形・
+              <code className="font-mono">for i, x in enumerate(a)</code>）、break
+            </li>
+            <li>
+              def で作った関数と return、global、<code className="font-mono">{'if __name__ == "__main__":'}</code>
+            </li>
+            <li>
+              リスト（[1, 2, 3]、a[i]、二次元の a[i][j]、len・append・pop・insert(0, x)）、print、abs・max・min・int・str など
+            </li>
+            {/*
+              ここから下の4つは、2026-12-13 に訳せるようにした書き方（shared/py2pseudo/desugar.ts と emitter.ts の emitClass）。
+              内包表記・sum・in・条件式は、擬似言語に同じ書き方がないので、for 文や if 文に開いて訳す。
+            */}
+            <li>
+              class（<code className="font-mono">__init__</code>・<code className="font-mono">self.x</code>
+              ・メソッド。「クラス: 名前」の形に訳します）と、継承（<code className="font-mono">class 子(親):</code>・
+              <code className="font-mono">super().__init__(…)</code>・<code className="font-mono">super().名前(…)</code>
+              。クラス変数は除く）
+            </li>
+            <li>
+              リスト内包表記（<code className="font-mono">b = [x * 2 for x in a if x &gt; 0]</code>。for に開きます）、
+              sum(a)・max(a)・min(a)、<code className="font-mono">x in a</code>・<code className="font-mono">x not in a</code>
+              （リストだけ）
+            </li>
+            <li>
+              <code className="font-mono">a if 条件 else b</code>（代入の右・return・print の引数）、
+              <code className="font-mono">a = b = 0</code>、<code className="font-mono">x is None</code>
+            </li>
             {/* f 文字列は「文字列を + でつなぐ形」に訳す（shared/py2pseudo/emitter.ts の exFString）。書式の指定は訳せない */}
             <li>
               f 文字列（<code className="font-mono">{'f"x={x}"'}</code>。<code className="font-mono">{"{x:.2f}"}</code>{" "}
@@ -462,8 +488,9 @@ function PythonSyntaxHelp() {
           <h3 className="font-bold">訳せない書き方</h3>
           <ul className="mt-1 list-disc space-y-1 pl-6">
             <li>
-              class、import、内包表記（[x * 2 for x in a] など）、辞書（<code className="font-mono">{'{"a": 1}'}</code>）、
-              スライス（a[1:3]）、continue、try、タプル、in・is、lambda など
+              import、辞書（<code className="font-mono">{'{"a": 1}'}</code>）、スライス（a[1:3]）、continue、try、タプル、
+              lambda、親クラスを2つ並べる継承、while の条件に書いた in、f 文字列の書式（
+              <code className="font-mono">{"{x:.2f}"}</code>）など
             </li>
           </ul>
           <p className="mt-1">訳せない書き方があると、その行の番号と理由をお知らせします。</p>

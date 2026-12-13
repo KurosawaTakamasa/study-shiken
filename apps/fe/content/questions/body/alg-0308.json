@@ -1,0 +1,43 @@
+{
+  "id": "alg-0308",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "stack-queue",
+  "difficulty": 3,
+  "theme": "隣り合う同じ文字が3個そろうたびに消すことを，消えた後に隣り合ったものも含めて繰り返す処理（文字と個数のスタック）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 crush は，英小文字だけから成る文字列 s を受け取り，s の文字を先頭から1文字ずつ調べて処理した結果の文字列を返す。配列 ch と配列 num は，スタックとして使う。ch には文字を積み，num には，ch の同じ要素番号の文字が続いている個数を積む。ここで，演算子 + は文字列の連結を表し，文字型の値は1文字の文字列として連結できる。また，演算子 and の左側の条件が偽のときは，右側の条件を評価しない。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○文字列型: crush(文字列型: s)\n  文字型の配列: ch ← {}\n  整数型の配列: num ← {}\n  文字列型: r ← \"\"\n  文字型: c\n  整数型: i, j, top\n  for (i を 1 から sの文字数 まで 1 ずつ増やす)\n    c ← s の i 文字目の文字\n    top ← chの要素数\n    if ((top > 0) and (ch[top] = c))\n      num[top] ← num[top] + 1\n      if (num[top] = 3)\n        chの末尾の要素を削除する\n        numの末尾の要素を削除する\n      endif\n    else\n      chの末尾 に c を追加する\n      numの末尾 に 1 を追加する\n    endif\n  endfor\n  for (i を 1 から chの要素数 まで 1 ずつ増やす)\n    for (j を 1 から num[i] まで 1 ずつ増やす)\n      r ← r + ch[i]\n    endfor\n  endfor\n  return r"
+    },
+    {
+      "t": "p",
+      "text": "crush(\"bccaabbbacaaaa\") の戻り値は，{{}} である。"
+    },
+    {
+      "t": "grid",
+      "items": [
+        "\"b\"",
+        "\"ac\"",
+        "\"ba\"",
+        "\"bccca\"",
+        "\"bccaaaca\""
+      ],
+      "cols": 5
+    }
+  ],
+  "optionCount": 5,
+  "status": "draft"
+}

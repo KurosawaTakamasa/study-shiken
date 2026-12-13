@@ -1,0 +1,71 @@
+{
+  "id": "alg-0315",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "stack-queue",
+  "difficulty": 2,
+  "theme": "満杯のときは最も古い記録を捨てて書き込む，輪のように使う配列での記録の保存と取出し",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えと，記述中の {{c}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "ある機器は，動作の記録を，新しい方から N 件だけ残す。記録は，大域の整数型の配列 buf（要素数 N）を輪のように使って保存する。すなわち，buf[N] の次は buf[1] に続くものとして扱う。大域の整数型の変数 head は，保存している記録のうち最も古いものが入っている要素の要素番号であり，cnt は，保存している記録の件数である。保存している記録は，buf[head] から，輪の順に古いものから並ぶ。"
+    },
+    {
+      "t": "p",
+      "text": "手続 put は，記録 x を保存する。保存している記録が N 件より少ないときは，最も新しい記録の次の要素に書き込む。既に N 件を保存しているときは，最も古い記録を捨てて，その要素に書き込む。このとき，捨てた記録の次に古かった記録が，最も古い記録になる。関数 take は，最も古い記録を取り出して返す。take は，保存している記録が1件以上あるときにだけ呼び出される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型: N ← 3\n大域: 整数型の配列: buf ← {N個の 0}\n大域: 整数型: head ← 1\n大域: 整数型: cnt ← 0\n\n○put(整数型: x)\n  整数型: pos\n  if (cnt < N)\n    pos ← {{a}}\n    cnt ← cnt + 1\n  else\n    pos ← head\n    head ← {{b}}\n  endif\n  buf[pos] ← x\n\n○整数型: take()\n  整数型: x ← buf[head]\n  head ← head + 1\n  if (head > N)\n    head ← 1\n  endif\n  cnt ← cnt − 1\n  return x"
+    },
+    {
+      "t": "p",
+      "text": "プログラムの実行を始めてから，put(10)，put(20)，put(30)，put(40)，put(50)，put(60)，take()，put(70)，put(80) の順に呼び出した。このとき，buf の内容は {{c}} になる。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": [
+        [
+          "(head + cnt) mod N + 1",
+          "head mod N + 1",
+          "{40, 80, 60}"
+        ],
+        [
+          "(head + cnt − 1) mod N + 1",
+          "(head + 1) mod N",
+          "{70, 80, 60}"
+        ],
+        [
+          "(head + cnt − 1) mod N + 1",
+          "head + 1",
+          "{70, 80, 60}"
+        ],
+        [
+          "(head + cnt − 1) mod N + 1",
+          "head mod N + 1",
+          "{70, 80, 60}"
+        ],
+        [
+          "(head + cnt − 1) mod N + 1",
+          "head mod N + 1",
+          "{60, 70, 80}"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "draft"
+}

@@ -515,6 +515,7 @@ function ResultView({ data, sets }: { data: ResultData; sets: readonly SetRef[] 
                       fontScale={fontScale}
                       classification={bodies[i]}
                       yourAnswer={{ chosen: q.chosen, correct: q.correct }}
+                      program={bodies[i]}
                     />
                     <QuestionFeedback
                       questionId={bodies[i].id}

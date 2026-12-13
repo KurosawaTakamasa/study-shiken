@@ -1475,3 +1475,484 @@ describe("問題で使われる日本語の文（入れ替える・先頭に追�
     expect(error.message).toContain("0 で割った余り");
   });
 });
+
+describe("クラスの継承（クラス: 子（親 を継承）。2026-12-13 に追加）", () => {
+  /*
+    どのテストでも使う、動物のクラス（1〜20 行目。21 行目は空行なので、テストごとの文は 22 行目から始まる）。
+      Animal … 親クラス。name と、コンストラクタ、voice()（鳴き声）、show()（名前と鳴き声を出力）
+      Dog    … Animal を継承。tricks を足し、コンストラクタで super(n) を呼び、voice() を上書き
+      Cat    … Animal を継承（半角のかっこと「継承する」で書いた形）。コンストラクタは書かず、voice() だけ上書き
+  */
+  const ZOO = [
+    "クラス: Animal", // 1
+    "  文字列型: name", // 2
+    "  ○Animal(文字列型: n)", // 3
+    "    name ← n", // 4
+    "  ○文字列型: voice()", // 5
+    '    return "？"', // 6
+    "  ○show()", // 7
+    '    name + "：" + voice() を出力する', // 8
+    "", // 9
+    "クラス: Dog（Animal を継承）", // 10
+    "  整数型: tricks ← 0", // 11
+    "  ○Dog(文字列型: n, 整数型: t)", // 12
+    "    super(n)", // 13
+    "    tricks ← t", // 14
+    "  ○文字列型: voice()", // 15
+    '    return "ワン"', // 16
+    "", // 17
+    "クラス: Cat(Animal を継承する)", // 18
+    "  ○文字列型: voice()", // 19
+    '    return "ニャー"', // 20
+    "", // 21
+    "",
+  ].join("\n");
+
+  it("親のメンバ変数とメソッドを引き継ぐ。インスタンスには、親のメンバ変数（先）と子のメンバ変数（後）が並ぶ", () => {
+    const source = `${ZOO}Dog: d ← Dog("ポチ", 3)\nd.show()\nd.name を出力する\nd.tricks を出力する\nd を出力する`;
+    // show は Animal に書かれたメソッド。その中の voice() は、Dog で上書きしたものが動く
+    expect(runOk(source).output).toEqual(["ポチ：ワン", "ポチ", "3", 'Dog{name: "ポチ", tricks: 3}']);
+  });
+
+  it("子クラスにコンストラクタがなければ、親のコンストラクタをそのまま使う", () => {
+    expect(runOk(`${ZOO}Cat: c ← Cat("タマ")\nc.show()`).output).toEqual(["タマ：ニャー"]);
+  });
+
+  it("引き継いだコンストラクタの引数の数が合わなければ、呼び出した行のエラー", () => {
+    const error = runError(`${ZOO}Cat: c ← Cat("タマ", 1)`);
+    expect(error).toMatchObject({ kind: "runtime", line: 22 });
+    expect(error.message).toContain("引数は 1 個ですが、2 個で呼び出しています");
+  });
+
+  it("多態：親クラスの型の配列に子のインスタンスを入れて呼ぶと、それぞれのクラスのメソッドが動く", () => {
+    const source = [
+      `${ZOO}Animalの配列: zoo ← {Dog("ポチ", 1), Cat("タマ"), Animal("ナゾ")}`,
+      "整数型: i",
+      "for (i を 1 から zooの要素数 まで 1 ずつ増やす)",
+      "  zoo[i].show()",
+      "endfor",
+    ].join("\n");
+    expect(runOk(source).output).toEqual(["ポチ：ワン", "タマ：ニャー", "ナゾ：？"]);
+  });
+
+  it("親クラスの型の引数・変数に、子のインスタンスを渡せる", () => {
+    const source = `${ZOO}○talk(Animal: a)\n  a.voice() を出力する\n\nAnimal: x ← Cat("タマ")\ntalk(x)\ntalk(Dog("ポチ", 0))`;
+    expect(runOk(source).output).toEqual(["ニャー", "ワン"]);
+  });
+
+  it("子クラスの型の変数には、親のインスタンスも、きょうだいのクラスのインスタンスも入れられない", () => {
+    const parent = runError(`${ZOO}Dog: d ← Animal("ナゾ")`);
+    expect(parent).toMatchObject({ kind: "runtime", line: 22 });
+    expect(parent.message).toContain("クラス Dog の変数です");
+    expect(runError(`${ZOO}Dog: d ← Cat("タマ")`).message).toContain("クラス Dog の変数です");
+  });
+
+  it("親クラスの型の配列を通しても、もとの配列の型（Dog の配列）に合わないインスタンスは追加できない", () => {
+    const source = `${ZOO}Dogの配列: dogs ← {Dog("ポチ", 1)}\nAnimalの配列: all ← dogs\nallの末尾 に Cat("タマ") を追加する`;
+    const error = runError(source);
+    expect(error).toMatchObject({ kind: "runtime", line: 24 });
+    expect(error.message).toContain("同じ配列を指している");
+  });
+
+  it("super.名前(…) は、上書きする前の、親クラスのメソッドを呼ぶ（戻り値も使える）", () => {
+    const source = [
+      `${ZOO}クラス: Puppy（Dog を継承）`,
+      "  ○文字列型: voice()",
+      '    return super.voice() + "！"',
+      "",
+      'Puppy: p ← Puppy("コロ", 0)',
+      "p.show()",
+    ].join("\n");
+    // Puppy にコンストラクタはないので、Dog のコンストラクタ（その中の super(n) で Animal のコンストラクタ）が動く
+    expect(runOk(source).output).toEqual(["コロ：ワン！"]);
+  });
+
+  it("3段の継承：途中のクラスに書いた super は、インスタンスが孫でも、そのクラスの親を指す（自分を呼び続けない）", () => {
+    const source = [
+      "クラス: Base",
+      "  ○show()",
+      '    "base" を出力する',
+      "クラス: Mid（Base を継承）",
+      "  ○show()",
+      "    super.show()",
+      '    "mid" を出力する',
+      "クラス: Leaf（Mid を継承）",
+      "",
+      "Leaf: x ← Leaf()",
+      "x.show()",
+    ].join("\n");
+    expect(runOk(source).output).toEqual(["base", "mid"]);
+  });
+
+  it("子クラスのコンストラクタで super(…) を呼ばなければ、親のコンストラクタは動かない（メンバ変数は最初の値のまま）", () => {
+    const source = ["クラス: P", "  整数型: a ← 1", "  ○P()", "    a ← 10", "クラス: C（P を継承）", "  ○C()", "    a ← a + 1", "", "C: c ← C()", "c.a を出力する"].join("\n");
+    expect(runOk(source).output).toEqual(["2"]);
+  });
+
+  it("トレースの proc は、メソッドが書かれているクラスの名前になる（引き継いだ show は Animal.show）", () => {
+    const result = runOk(`${ZOO}Dog: d ← Dog("ポチ", 3)\nd.show()`, { traceDetail: true });
+    expect(result.trace.map((step) => [step.line, step.proc, step.depth])).toEqual([
+      [4, "Animal.Animal", 2], // super(n) で呼ばれた、親のコンストラクタ
+      [13, "Dog.Dog", 1],
+      [14, "Dog.Dog", 1],
+      [22, null, 0],
+      [16, "Dog.voice", 2], // Animal.show の中の voice() は、Dog のもの
+      [8, "Animal.show", 1],
+      [23, null, 0],
+    ]);
+  });
+
+  it("画面側から渡すインスタンスにも、親から引き継いだメンバ変数を書ける", () => {
+    const source = `${ZOO}○文字列型: who(Animal: a)\n  return a.name + a.voice()`;
+    const dog: PseudoValue = { kind: "instance", className: "Dog", fields: { name: "ポチ", tricks: 2 } };
+    expect(callOf(source, "who", [dog])).toBe("ポチワン");
+  });
+
+  it("親のない場所では、super は今までどおり、ふつうの名前（手続の名前）として使える", () => {
+    const source = [
+      "○整数型: super(整数型: x)",
+      "  return x + 1",
+      "",
+      "クラス: Plain",
+      "  ○整数型: twice(整数型: x)",
+      "    return super(x) × 2",
+      "",
+      "Plain: p ← Plain()",
+      "super(1) を出力する",
+      "p.twice(1) を出力する",
+    ].join("\n");
+    expect(runOk(source).output).toEqual(["2", "4"]);
+  });
+
+  describe("誤り（実行する前に見つかるもの。kind は syntax で、1文も実行しない）", () => {
+    it("親クラスが見つからない", () => {
+      const result = runPseudo('"a" を出力する\nクラス: Dog（Animal を継承）\n  整数型: tricks');
+      expect(result.ok).toBe(false);
+      if (result.ok) return;
+      expect(result.error).toMatchObject({ kind: "syntax", line: 2 });
+      expect(result.error.message).toContain("親クラス Animal が見つかりません");
+      expect(result.output).toEqual([]);
+      expect(result.steps).toBe(0);
+    });
+
+    it("継承が輪になっている（A が B を、B が A を継承）", () => {
+      const error = runError("クラス: A（B を継承）\n  整数型: x\nクラス: B（A を継承）\n  整数型: y");
+      expect(error.kind).toBe("syntax");
+      expect(error.message).toContain("継承が輪になっています");
+    });
+
+    it("親から引き継いだメンバ変数を、子クラスでもう一度宣言した", () => {
+      const error = runError(`${ZOO}クラス: Bird（Animal を継承）\n  文字列型: name`);
+      expect(error).toMatchObject({ kind: "syntax", line: 23 });
+      expect(error.message).toContain("親クラス Animal から引き継いでいます");
+    });
+
+    it("親のメンバ変数と同じ名前のメソッドを、子クラスに書いた", () => {
+      const error = runError(`${ZOO}クラス: Bird（Animal を継承）\n  ○文字列型: name()\n    return "x"`);
+      expect(error).toMatchObject({ kind: "syntax", line: 23 });
+      expect(error.message).toContain("メンバ変数と、クラス Bird のメソッドの両方に使われています");
+    });
+  });
+
+  describe("誤り（実行中に見つかるもの。行番号つき）", () => {
+    it("コンストラクタでないメソッドの中で super(…) を呼んだ", () => {
+      const error = runError(`${ZOO}クラス: Bird（Animal を継承）\n  ○rename(文字列型: n)\n    super(n)\n\nBird: b ← Bird("ピー")\nb.rename("ポー")`);
+      expect(error).toMatchObject({ kind: "runtime", line: 24 });
+      expect(error.message).toContain("コンストラクタ（○Bird(…)）の中でだけ使えます");
+    });
+
+    it("親クラスにないメソッドを super で呼んだ（あるメソッドの名前を並べて知らせる）", () => {
+      const error = runError(`${ZOO}クラス: Bird（Animal を継承）\n  ○fly()\n    super.fly()\n\nBird: b ← Bird("ピー")\nb.fly()`);
+      expect(error).toMatchObject({ kind: "runtime", line: 24 });
+      expect(error.message).toContain("親クラス Animal に、メソッド fly はありません（あるのは voice、show）");
+    });
+
+    it("値を返さない super.show() を、式の中で使った", () => {
+      const error = runError(`${ZOO}クラス: Bird（Animal を継承）\n  ○文字列型: twice()\n    return super.show()\n\nBird: b ← Bird("ピー")\nb.twice() を出力する`);
+      expect(error).toMatchObject({ kind: "runtime", line: 24 });
+      expect(error.message).toContain("値を返さないので、式の中では使えません");
+    });
+
+    it("メンバ変数の初期値の式には super を書けない", () => {
+      const error = runError(`${ZOO}クラス: Bird（Animal を継承）\n  文字列型: cry ← super.voice()\n\nBird: b ← Bird("ピー")`);
+      expect(error).toMatchObject({ kind: "runtime", line: 23 });
+      expect(error.message).toContain("メソッド・コンストラクタの中でだけ使えます");
+    });
+
+    it("インスタンスのクラスにも親にもないメソッドは、引き継いだ分も含めた名前を並べて知らせる", () => {
+      const error = runError(`${ZOO}Dog: d ← Dog("ポチ", 1)\nd.fly()`);
+      expect(error).toMatchObject({ kind: "runtime", line: 23 });
+      expect(error.message).toContain("クラス Dog に、メソッド fly はありません（あるのは voice、show）");
+    });
+
+    it("上書きしたメソッドが自分を呼び続けても、呼出しの深さの上限で止まる（kind が limit）", () => {
+      const error = runError(`${ZOO}クラス: Echo（Animal を継承）\n  ○文字列型: voice()\n    return voice()\n\nEcho: e ← Echo("やまびこ")\ne.show()`);
+      expect(error.kind).toBe("limit");
+      expect(error.line).toBe(24);
+    });
+  });
+
+  describe("設定（classes）で渡すクラスの継承（parent）", () => {
+    /** 図形のクラス。Shape が親、Rect が子、Square が孫（どれも設定で渡す） */
+    const SHAPES: PseudoClassDef[] = [
+      {
+        name: "Shape",
+        fields: [{ name: "label", type: "文字列型" }],
+        constructorParams: [{ name: "l", type: "文字列型", field: "label" }],
+        methods: '○整数型: area()\n  return 0\n○show()\n  label + " " + str(area()) を出力する',
+      },
+      {
+        name: "Rect",
+        parent: "Shape",
+        fields: [
+          { name: "w", type: "整数型" },
+          { name: "h", type: "整数型" },
+        ],
+        methods: "○Rect(文字列型: l, 整数型: a, 整数型: b)\n  super(l)\n  w ← a\n  h ← b\n○整数型: area()\n  return w × h",
+      },
+      { name: "Square", parent: "Rect", fields: [], methods: "○Square(文字列型: l, 整数型: a)\n  super(l, a, a)" },
+    ];
+
+    it("親・子・孫を設定で渡して、親の型の配列から呼ぶと、それぞれの area が動く", () => {
+      const source = [
+        'Shapeの配列: s ← {Shape("点"), Rect("長方形", 2, 3), Square("正方形", 4)}',
+        "整数型: i",
+        "for (i を 1 から sの要素数 まで 1 ずつ増やす)",
+        "  s[i].show()",
+        "endfor",
+      ].join("\n");
+      expect(runOk(source, { classes: SHAPES }).output).toEqual(["点 0", "長方形 6", "正方形 16"]);
+    });
+
+    it("設定で渡したクラスを、プログラムの中のクラスが継承できる", () => {
+      const source = [
+        "クラス: Circle（Shape を継承）",
+        "  整数型: r",
+        "  ○Circle(整数型: x)",
+        '    super("円")',
+        "    r ← x",
+        "  ○整数型: area()",
+        "    return 3 × r × r",
+        "",
+        "Circle: c ← Circle(2)",
+        "c.show()",
+      ].join("\n");
+      expect(runOk(source, { classes: SHAPES }).output).toEqual(["円 12"]);
+    });
+
+    it("constructorParams の入れ先に、親から引き継いだメンバ変数を書ける", () => {
+      const classes: PseudoClassDef[] = [
+        ...SHAPES,
+        { name: "Tag", parent: "Shape", fields: [], constructorParams: [{ name: "l", type: "文字列型", field: "label" }] },
+      ];
+      expect(runOk('Tag: t ← Tag("札")\nt.label を出力する', { classes }).output).toEqual(["札"]);
+    });
+
+    it("constructorParams の入れ先が、自分にも親にもなければ、設定の誤りとして知らせる", () => {
+      const classes: PseudoClassDef[] = [
+        ...SHAPES,
+        { name: "Tag", parent: "Shape", fields: [], constructorParams: [{ name: "l", type: "文字列型", field: "nope" }] },
+      ];
+      const error = runError("1 を出力する", { classes });
+      expect(error.kind).toBe("syntax");
+      expect(error.message).toContain("このクラスにも親クラスにも、メンバ変数としてありません");
+    });
+
+    it("parent のクラスがなければ、実行する前のエラーになる", () => {
+      const error = runError("1 を出力する", { classes: [{ name: "X", parent: "Nope", fields: [] }] });
+      expect(error.kind).toBe("syntax");
+      expect(error.message).toContain("クラス X の親クラス Nope が見つかりません");
+    });
+
+    it("parent がクラスの名前の形でなければ、設定の誤りとして知らせる", () => {
+      const error = runError("1 を出力する", { classes: [{ name: "X", parent: "1a", fields: [] }] });
+      expect(error.kind).toBe("syntax");
+      expect(error.message).toContain("親クラス（parent）は、クラスの名前で書きます");
+    });
+
+    it("設定で渡した子クラスのメソッドの中のエラーは、呼び出した行のエラーになる", () => {
+      const classes: PseudoClassDef[] = [...SHAPES, { name: "Bad", parent: "Shape", fields: [], methods: "○整数型: area()\n  return 1 ÷ 0 の商" }];
+      const error = runError('Bad: b ← Bad("x")\nb.show()', { classes });
+      expect(error).toMatchObject({ kind: "runtime", line: 2 });
+      expect(error.message).toContain("0 で割ることはできません");
+    });
+  });
+});
+
+describe("問題プールで使われている書き方（2026-12-13 に追加）", () => {
+  it("全角のかっこ（ ）は、半角のかっこと同じに働く", () => {
+    expect(runOk("整数型: x ← （1 + 2） × 3\nif （x > 5）\n  x を出力する\nendif").output).toEqual(["9"]);
+  });
+
+  describe("クラスの名前に「型」を付けた宣言（Counter型、Counter型の配列）", () => {
+    const COUNTER = "クラス: Counter\n  整数型: value ← 0\n\n";
+
+    it("「Counter型」は「Counter」と同じ型として使える", () => {
+      const source = `${COUNTER}Counter型の配列: cs ← {Counter(), Counter()}\nCounter型: c ← cs[2]\nc.value ← 5\ncs[2].value を出力する`;
+      expect(runOk(source).output).toEqual(["5"]);
+    });
+
+    it("型に合わない値を入れたときのエラーには、書かれたままの型の名前（Counter型）が出る", () => {
+      const error = runError(`${COUNTER}Counter型: c ← 1`);
+      expect(error).toMatchObject({ kind: "runtime", line: 4 });
+      expect(error.message).toContain("Counter型の変数 c に");
+    });
+  });
+
+  describe("同じインスタンスを参照している", () => {
+    const source = [
+      "クラス: Seat",
+      "  整数型: no",
+      "",
+      "Seat: a ← Seat()",
+      "Seat: b ← a",
+      "Seat: c ← Seat()",
+      "(a と b が同じインスタンスを参照している) を出力する",
+      "(a と c が同じインスタンスを参照している) を出力する",
+      "(a と c が異なるインスタンスを参照している) を出力する",
+    ].join("\n");
+
+    it("同じインスタンスなら true、中身が同じでも別のインスタンスなら false", () => {
+      expect(runOk(source).output).toEqual(["true", "false", "true"]);
+    });
+  });
+
+  describe("累乗（a の n 乗）", () => {
+    it("2 の 10 乗 は 1024。× より先に計算し、単項の − よりも先に計算する", () => {
+      const source = ["2 の 10 乗 を出力する", "3 × 2 の 4 乗 を出力する", "整数型: p ← 29", "2 の (32 − p) 乗 を出力する", "−2 の 2 乗 を出力する"].join("\n");
+      expect(runOk(source).output).toEqual(["1024", "48", "8", "-4"]);
+    });
+
+    it("指数が負の数なら実数になる（整数型の変数には入れられない）", () => {
+      expect(runOk("実数型: r ← 2 の (0 − 1) 乗\nr を出力する").output).toEqual(["0.5"]);
+      const error = runError("整数型: n ← 2 の (0 − 1) 乗");
+      expect(error).toMatchObject({ kind: "runtime", line: 1 });
+      expect(error.message).toContain("整数でない値 0.5 は入れられません");
+    });
+
+    it("0 の負の数乗は、行番号つきのエラー", () => {
+      const error = runError("整数型: z ← 0\nz の (0 − 1) 乗 を出力する");
+      expect(error).toMatchObject({ kind: "runtime", line: 2 });
+      expect(error.message).toContain("計算できないか、大きすぎます");
+    });
+
+    it("数でないものの累乗は、行番号つきのエラー", () => {
+      const error = runError('文字列型: s ← "a"\ns の 2 乗 を出力する');
+      expect(error).toMatchObject({ kind: "runtime", line: 2 });
+      expect(error.message).toContain("「の … 乗」の計算には数が必要");
+    });
+
+    it("繰返しの中で累乗を重ねても、止まる（結果が大きすぎればエラー、そうでなければ文の数の上限）", () => {
+      const error = runError("実数型: x ← 10\nwhile (true)\n  x ← x の 10 乗\nendwhile");
+      expect(error).toMatchObject({ kind: "runtime", line: 3 });
+    });
+  });
+
+  describe("配列の全ての要素を出力する", () => {
+    const head = "整数型の配列: tmp ← {10, 20}\n整数型: moves ← 3\n";
+
+    it("要素を1つずつ出力してから、続く値を出力する", () => {
+      expect(runOk(`${head}tmp の全ての要素と moves をこの順に出力する`).output).toEqual(["10", "20", "3"]);
+    });
+
+    it("「すべて」とひらがなで書いてもよい。コンマ区切りにもできる", () => {
+      expect(runOk(`${head}tmp のすべての要素をこの順にコンマ区切りで出力する`).output).toEqual(["10,20"]);
+    });
+
+    it("空の配列なら、何も出力しない", () => {
+      expect(runOk("整数型の配列: e ← {}\ne の全ての要素を出力する\n1 を出力する").output).toEqual(["1"]);
+    });
+
+    it("配列そのものを出力する書き方は、今までどおり1つにまとめて出力する", () => {
+      expect(runOk(`${head}tmp を出力する`).output).toEqual(["{10, 20}"]);
+    });
+
+    it("配列でないものの「全ての要素」は、行番号つきのエラー", () => {
+      const error = runError(`${head}moves の全ての要素を出力する`);
+      expect(error).toMatchObject({ kind: "runtime", line: 3 });
+      expect(error.message).toContain("配列ではありません");
+    });
+  });
+
+  describe("文字列の末尾に連結した文字列", () => {
+    it("r の後ろに、並べた値を順につなげた文字列になる（r そのものは、代入するまで変わらない）", () => {
+      const source = [
+        '文字列型: r ← "x", w ← "ab"',
+        '文字列型: t ← r の末尾に w と "-" をこの順に連結した文字列',
+        "r を出力する",
+        "t を出力する",
+        "r ← r の末尾に 1 と 2 を連結した文字列",
+        "r を出力する",
+      ].join("\n");
+      // 数も、足し算にはならず、文字としてつながる
+      expect(runOk(source).output).toEqual(["x", "xab-", "x12"]);
+    });
+
+    it("配列の末尾に追加する文は、今までどおり動く", () => {
+      expect(runOk("整数型の配列: st ← {1}\nstの末尾 に 2 を追加する\nst を出力する").output).toEqual(["{1, 2}"]);
+    });
+
+    it("つなげる値が未定義なら、行番号つきのエラー", () => {
+      const error = runError('文字列型: r ← "x", u\nr ← r の末尾に u を連結した文字列');
+      expect(error).toMatchObject({ kind: "runtime", line: 2 });
+      expect(error.message).toContain("未定義");
+    });
+  });
+
+  describe("呼出しの戻り値のメンバ変数に代入する（q.peek().wait ← …）", () => {
+    const BOX = [
+      "クラス: Item", // 1
+      "  整数型: wait ← 0", // 2
+      "クラス: Box", // 3
+      "  Item: top", // 4
+      "  ○Box()", // 5
+      "    top ← Item()", // 6
+      "  ○Item: peek()", // 7
+      "    return top", // 8
+      "", // 9
+      "Box: q ← Box()", // 10
+      "",
+    ].join("\n");
+
+    it("戻り値のインスタンスのメンバ変数を書き換えると、同じインスタンスを指す q.top からも見える", () => {
+      const source = `${BOX}q.peek().wait ← q.peek().wait + 1\nq.peek().wait ← q.peek().wait + 1\nq.top.wait を出力する`;
+      expect(runOk(source).output).toEqual(["2"]);
+    });
+
+    it("型に合わない値は入れられない（どの呼出しのメンバ変数かが分かる文で知らせる）", () => {
+      const error = runError(`${BOX}q.peek().wait ← "a"`);
+      expect(error).toMatchObject({ kind: "runtime", line: 11 });
+      expect(error.message).toContain("q.peek(…).wait に");
+    });
+  });
+
+  describe("はじめから用意してある、文字列の関数（toInt・isDigit・substr）", () => {
+    it("toInt は数字の文字列を整数に、isDigit は数字かどうかを、substr は i 文字目から k 文字を返す", () => {
+      const source = ['toInt("7") + 1 を出力する', 'isDigit("7") を出力する', 'isDigit("a") を出力する', 'substr("abcde", 2, 3) を出力する', 'substr("abc", 4, 0) を出力する'].join("\n");
+      expect(runOk(source).output).toEqual(["8", "true", "false", "bcd", ""]);
+    });
+
+    it("substr で文字列の外にはみ出すと、行番号つきのエラー", () => {
+      const error = runError('文字列型: s ← "abc"\nsubstr(s, 3, 2) を出力する');
+      expect(error).toMatchObject({ kind: "runtime", line: 2 });
+      expect(error.message).toContain("3 文字の文字列の 3 文字目から 2 文字は取り出せません");
+    });
+
+    it("isDigit に文字でないものを渡すと、行番号つきのエラー", () => {
+      const error = runError("isDigit(5) を出力する");
+      expect(error).toMatchObject({ kind: "runtime", line: 1 });
+      expect(error.message).toContain("isDigit には文字");
+    });
+
+    it("toInt に数字でない文字列を渡すと、行番号つきのエラー", () => {
+      const error = runError('toInt("x") を出力する');
+      expect(error).toMatchObject({ kind: "runtime", line: 1 });
+      expect(error.message).toContain("toInt には数字だけの文字列");
+    });
+
+    it("同じ名前を ○ で宣言すれば、そちらが優先される（問題ごとに意味を決められる）", () => {
+      const source = '○文字列型: substr(文字列型: s, 整数型: i, 整数型: k)\n  return "自分の"\n\nsubstr("abc", 1, 1) を出力する';
+      expect(runOk(source).output).toEqual(["自分の"]);
+    });
+  });
+});

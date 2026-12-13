@@ -1,0 +1,47 @@
+{
+  "id": "alg-0299",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "stack-queue",
+  "difficulty": 2,
+  "theme": "奥行きのある細長い車庫（スタック）から目的の車を出すために，手前の車をいったん道路（キュー）へ出す回数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次の記述中の {{}} に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "ある車庫は，奥に向かって細長く，車を縦に1列に並べて止める。出入口は手前の1か所だけなので，ある車（以下，目的の車という）を出すには，目的の車よりも出入口側に止まっている車を，出入口に近い車から順に，いったん道路へ出さなければならない。道路へ出した車は，出した順に1列に並べておく。目的の車を車庫から出した後，道路に並べた車を，先に道路へ出した車から順に車庫へ戻す。"
+    },
+    {
+      "t": "p",
+      "text": "関数 countMoves は，車庫に止まっている車の番号を奥から順に格納した配列 garage と，出す車の番号を依頼の順に格納した配列 orders を受け取り，全ての依頼を順に処理したときに，目的の車以外の車を車庫から道路へ出した回数の合計を返す。変数 top は車庫に止まっている車の台数であり，garage[top] が最も出入口側に止まっている車の番号である。車の番号は全て異なる。orders に格納された番号の車は全て車庫に止まっていて，同じ番号が2回現れることはない。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: countMoves(整数型の配列: garage, 整数型の配列: orders)\n  整数型の配列: road\n  整数型: top ← garageの要素数\n  整数型: moves ← 0\n  整数型: i, k\n  for (i を 1 から ordersの要素数 まで 1 ずつ増やす)\n    road ← {}\n    while (garage[top] ≠ orders[i])\n      roadの末尾に garage[top] を追加する\n      top ← top − 1\n      moves ← moves + 1\n    endwhile\n    top ← top − 1  /* 目的の車を車庫から出す */\n    for (k を 1 から roadの要素数 まで 1 ずつ増やす)\n      top ← top + 1\n      garage[top] ← road[k]\n    endfor\n  endfor\n  return moves"
+    },
+    {
+      "t": "p",
+      "text": "countMoves({2, 5, 1, 4, 3, 7, 6}, {4, 3, 5}) を呼び出すと，戻り値は {{}} になる。"
+    },
+    {
+      "t": "grid",
+      "items": [
+        "6",
+        "8",
+        "9",
+        "10",
+        "12"
+      ],
+      "cols": 5
+    }
+  ],
+  "optionCount": 5,
+  "status": "draft"
+}

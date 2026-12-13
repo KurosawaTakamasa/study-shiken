@@ -1,0 +1,75 @@
+{
+  "id": "alg-0284",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 2,
+  "theme": "比べる間隔を縮めながら離れた要素を交換する整列（コムソート）の，繰返しを続ける条件と走査・交換の回数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} に入れる正しい答えと，記述中の {{b}} と {{c}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "手続 combSort は，整数型の配列 data の要素を昇順に整列する。隣り合う要素ではなく，間隔 gap だけ離れた二つの要素を比べ，前の要素の方が大きければ交換する。これを配列の先頭から順に行うことを，1回の走査と呼ぶ。"
+    },
+    {
+      "t": "p",
+      "text": "gap の初期値は data の要素数であり，走査の前に毎回，gap を 10/13 倍（小数点以下は切捨て）に縮める。縮めた結果が 1 未満になるときは，gap を 1 とする。走査は，「gap が 1 であり，かつ，その走査で交換が1回も行われなかった」という状態になるまで繰り返す。変数 swapped には，直前の走査で交換が行われたかどうかを格納する。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○combSort(整数型の配列: data)\n  整数型: n ← dataの要素数\n  整数型: gap ← n\n  整数型: i, tmp\n  論理型: swapped ← true\n  while ({{a}})\n    gap ← (gap × 10) ÷ 13 の商\n    if (gap < 1)\n      gap ← 1\n    endif\n    swapped ← false\n    for (i を 1 から n − gap まで 1 ずつ増やす)\n      if (data[i] > data[i + gap])\n        tmp ← data[i]\n        data[i] ← data[i + gap]\n        data[i + gap] ← tmp   /*** ★ ***/\n        swapped ← true\n      endif\n    endfor\n  endwhile"
+    },
+    {
+      "t": "p",
+      "text": "data を {35, 58, 41, 62, 23, 14} として combSort(data) を呼び出すと，while の繰返し（走査）は {{b}} 回行われ，★の行は合計で {{c}} 回実行される。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c"
+      ],
+      "center": [
+        1,
+        2
+      ],
+      "rows": [
+        [
+          "(gap > 1) or (swapped = true)",
+          "5",
+          "6"
+        ],
+        [
+          "(gap > 1) or (swapped = true)",
+          "6",
+          "6"
+        ],
+        [
+          "(gap > 1) and (swapped = true)",
+          "2",
+          "2"
+        ],
+        [
+          "(gap > 1) and (swapped = true)",
+          "4",
+          "6"
+        ],
+        [
+          "gap > 1",
+          "4",
+          "6"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "draft"
+}

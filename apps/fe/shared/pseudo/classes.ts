@@ -19,7 +19,7 @@
 import type { ClassDecl, Expr, Procedure, TypeRef } from "./ast";
 import { fail, PseudoFailure } from "./errors";
 import { tokenize } from "./lexer";
-import { parseProgram, parseTypeText } from "./parser";
+import { parseProgram, parseSubclassMethods, parseTypeText } from "./parser";
 import type { PseudoClassDef, PseudoValue } from "./types";
 
 /**
@@ -85,10 +85,12 @@ function toExpr(value: PseudoValue, where: string): Expr {
  *
  * @param className クラスの名前（エラーの文に出す）
  * @param source メソッドを書いた文字列
+ * @param hasParent 親のあるクラスか。true なら、中の「super(…)」「super.名前(…)」を親クラスの呼出しとして読む
  */
-function parseMethods(className: string, source: string): Procedure[] {
+function parseMethods(className: string, source: string, hasParent: boolean): Procedure[] {
   try {
-    const program = parseProgram(tokenize(source));
+    const tokens = tokenize(source);
+    const program = hasParent ? parseSubclassMethods(tokens) : parseProgram(tokens);
     if (program.topLevel.length > 0 || program.classes.length > 0) {
       const line = program.topLevel[0]?.line ?? program.classes[0].line;
       fail("syntax", line, "メソッドの外に文があります。methods には「○add(整数型: n)」のような手続・関数だけを書きます");
@@ -125,6 +127,20 @@ function toClassDecl(def: PseudoClassDef): ClassDecl {
     line: 1,
   };
 
+  // 親クラス（継承するときだけ。2026-12-13 に追加）。
+  // ここでは名前の形だけを確かめる。その名前のクラスが本当にあるか・たどると輪にならないかは、プログラムの中の
+  // クラスも合わせて見ないと分からないので、実行の準備のとき（interpreter.ts の checkInheritance）に確かめる
+  if (def.parent !== undefined) {
+    if (!isName(def.parent)) {
+      return configError(`クラス ${className} の親クラス（parent）は、クラスの名前で書きます（${JSON.stringify(def.parent)} になっています）`);
+    }
+    if (def.parent === className) {
+      return configError(`クラス ${className} の親クラス（parent）が、自分自身になっています`);
+    }
+    declared.parent = def.parent;
+  }
+  const hasParent = declared.parent !== undefined;
+
   // メンバ変数
   for (const field of def.fields) {
     if (!isName(field.name)) {
@@ -147,7 +163,7 @@ function toClassDecl(def: PseudoClassDef): ClassDecl {
     if (typeof def.methods !== "string") {
       return configError(`クラス ${className} のメソッド（methods）は、擬似言語のプログラムを文字列で書きます`);
     }
-    for (const procedure of parseMethods(className, def.methods)) {
+    for (const procedure of parseMethods(className, def.methods, hasParent)) {
       if (procedure.name === className) {
         if (procedure.returnType) {
           return configError(`クラス ${className} のコンストラクタ（○${className}(…)）には、戻り値の型を書きません`);
@@ -175,7 +191,9 @@ function toClassDecl(def: PseudoClassDef): ClassDecl {
       if (!isName(param.name)) {
         return configError(`クラス ${className} のコンストラクタの引数の名前（name）は、半角の英字で始まる名前にします`);
       }
-      if (!declared.fields.some((f) => f.name === param.field)) {
+      // 親のあるクラスでは、入れる先が「親から引き継いだメンバ変数」のこともある。親の中身はここでは分からないので、
+      // そのときの確かめは、実行の準備のとき（interpreter.ts の checkInheritance）に回す
+      if (!hasParent && !declared.fields.some((f) => f.name === param.field)) {
         return configError(
           `クラス ${className} のコンストラクタの引数 ${param.name} を入れる先（field）の ${JSON.stringify(param.field)} は、このクラスのメンバ変数にありません`,
         );

@@ -33,6 +33,14 @@ export function childExprs(expr: PyExpr): PyExpr[] {
       return [expr.target, ...expr.args];
     case "index":
       return [expr.target, expr.index];
+    case "attr":
+      return [expr.target];
+    case "listcomp":
+      return [expr.element, expr.iter, ...(expr.cond ? [expr.cond] : [])];
+    case "ifexp":
+      return [expr.cond, expr.then, expr.otherwise];
+    case "contains":
+      return [expr.item, expr.list];
     case "fstring":
       // 文字の部分（string）は式ではないので除き、{ } の中の式だけを子にする。
       // filter の (p): p is PyExpr は「型の述語」。この条件を満たしたものは PyExpr だと TypeScript に教える書き方
@@ -94,7 +102,10 @@ export function stmtExprs(stmt: PyStmt): PyExpr[] {
   }
 }
 
-/** 文の中にある、文の並び（if の各枝、while・for・def の中身）を並べる */
+/**
+ * 文の中にある、文の並び（if の各枝、while・for・def の中身）を並べる。
+ * class の中のメソッドは、def と同じく別の「変数の世界」なので、ここでは並べない（forEachStmt が中に入らないように）。
+ */
 export function childBodies(stmt: PyStmt): PyStmt[][] {
   switch (stmt.kind) {
     case "if":
@@ -109,12 +120,12 @@ export function childBodies(stmt: PyStmt): PyStmt[][] {
 }
 
 /**
- * 文の並びの中のすべての文に、順に fn を呼ぶ（中身の文の中まで。def の中には入らない）。
- * def の中に入らないのは、関数の中は別の「変数の世界（スコープ）」なので、別に調べるためです。
+ * 文の並びの中のすべての文に、順に fn を呼ぶ（中身の文の中まで。def・class の中には入らない）。
+ * def の中に入らないのは、関数の中は別の「変数の世界（スコープ）」なので、別に調べるためです（class の中のメソッドも同じ）。
  */
 export function forEachStmt(stmts: PyStmt[], fn: (stmt: PyStmt) => void): void {
   for (const stmt of stmts) {
-    if (stmt.kind === "def") continue;
+    if (stmt.kind === "def" || stmt.kind === "class") continue;
     fn(stmt);
     for (const body of childBodies(stmt)) forEachStmt(body, fn);
   }
@@ -202,4 +213,44 @@ export function asFill(expr: PyExpr): { value: PyExpr; count: PyExpr } | null {
 /** len(式) の呼出しの形を作る（負の添字 a[-1] を、a の要素数を使った形に直すときに使う） */
 export function lenOf(expr: PyExpr): PyExpr {
   return { kind: "call", func: "len", args: [expr], keywords: [], line: expr.line };
+}
+
+/**
+ * 式のすぐ下にある式（子）を、fn で作り変えた新しい式を返す（もとの式は書き換えない）。
+ * childExprs の「作り変える版」です。desugar.ts が、式の中の sum(a) や x in a を変数に置き換えるのに使います。
+ *
+ * 内包表記（listcomp）と条件式（ifexp）の中には入りません。
+ * その中の式は「繰返しのたび」「条件が合ったときだけ」計算されるものなので、外へ取り出すと意味が変わってしまうためです。
+ *
+ * @param expr もとの式
+ * @param fn 子の式を受け取って、置き換える式を返す関数
+ */
+export function mapChildren(expr: PyExpr, fn: (child: PyExpr) => PyExpr): PyExpr {
+  switch (expr.kind) {
+    case "list":
+      return { ...expr, elements: expr.elements.map(fn) };
+    case "grid":
+      return { ...expr, value: fn(expr.value), cols: fn(expr.cols), rows: fn(expr.rows) };
+    case "binop":
+    case "boolop":
+      return { ...expr, left: fn(expr.left), right: fn(expr.right) };
+    case "unary":
+      return { ...expr, operand: fn(expr.operand) };
+    case "compare":
+      return { ...expr, left: fn(expr.left), rights: expr.rights.map(fn) };
+    case "call":
+      return { ...expr, args: expr.args.map(fn), keywords: expr.keywords.map((k) => ({ name: k.name, value: fn(k.value) })) };
+    case "method":
+      return { ...expr, target: fn(expr.target), args: expr.args.map(fn) };
+    case "index":
+      return { ...expr, target: fn(expr.target), index: fn(expr.index) };
+    case "attr":
+      return { ...expr, target: fn(expr.target) };
+    case "contains":
+      return { ...expr, item: fn(expr.item), list: fn(expr.list) };
+    case "fstring":
+      return { ...expr, parts: expr.parts.map((p) => (typeof p === "string" ? p : fn(p))) };
+    default:
+      return expr;
+  }
 }

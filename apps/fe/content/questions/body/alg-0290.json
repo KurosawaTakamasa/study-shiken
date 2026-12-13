@@ -1,0 +1,189 @@
+{
+  "id": "alg-0290",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "oop",
+  "difficulty": 3,
+  "theme": "状態を表すインスタンスを差し替えて振る舞いを変える自動改札（閉・開・停止の状態ごとのクラスと，通過できる残りの人数）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "ある施設の入口の自動改札は，閉・開・停止の三つの状態をもち，次のように動く。"
+    },
+    {
+      "t": "box",
+      "lines": [
+        "・閉の状態でカードをタッチすると，1人が通過できる開の状態になる。閉の状態で人が通過しようとすると，不正な通過とみなして停止の状態になる。",
+        "・開の状態は，通過できる残りの人数をもつ。開の状態でカードをタッチすると，残りの人数が 1 増える。開の状態で人が通過すると，残りの人数が 1 減り，残りの人数が 0 になったときは閉の状態になる。",
+        "・停止の状態では，カードをタッチしても，人が通過しようとしても，停止の状態のままである。",
+        "・係員がリセットの操作をすると，停止の状態のときは閉の状態になる。閉の状態と開の状態のときは，状態も残りの人数も変わらない。",
+        "・通過した人数は，開の状態で人が通過したときにだけ 1 増える。"
+      ],
+      "caption": "図　自動改札の動き"
+    },
+    {
+      "t": "p",
+      "text": "クラス Closed，Open，Halt は，それぞれ閉・開・停止の状態を表し，いずれもクラス State を継承する。State 型の変数には，これら三つのクラスのインスタンスの参照を格納でき，その変数に対してメソッドを呼び出すと，参照しているインスタンスのクラスのメソッドが実行される。三つのクラスに共通するメソッドの説明を表1に示す。コンストラクタ Closed() と Halt() に引数はない。クラス Open は整数型のメンバ変数 remain（通過できる残りの人数）をもち，コンストラクタ Open(整数型: r) は，remain が r のインスタンスを生成する。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "メソッド",
+        "戻り値の型",
+        "説明"
+      ],
+      "rows": [
+        [
+          "onTouch()",
+          "State",
+          "カードをタッチされた後の状態を表すインスタンスの参照を返す。"
+        ],
+        [
+          "onPass()",
+          "State",
+          "人が通過しようとした後の状態を表すインスタンスの参照を返す。"
+        ],
+        [
+          "onReset()",
+          "State",
+          "係員がリセットの操作をした後の状態を表すインスタンスの参照を返す。"
+        ],
+        [
+          "canPass()",
+          "論理型",
+          "人が通過できる状態かどうかを返す。クラス Open では true を，クラス Closed と Halt では false を返す。"
+        ],
+        [
+          "label()",
+          "文字列型",
+          "状態の名前を返す。クラス Closed では \"閉\" を，クラス Open では \"開\" を，クラス Halt では \"停止\" を返す。"
+        ]
+      ],
+      "caption": "表1　クラス Closed，Open，Halt に共通するメソッドの説明"
+    },
+    {
+      "t": "p",
+      "text": "クラス Gate は自動改札を表す。クラス Gate の説明を表2に示す。メソッド onTouch，onPass，onReset をプログラム1〜3に，クラス Gate のメソッドをプログラム4に示す。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "種類",
+        "説明"
+      ],
+      "rows": [
+        [
+          "Gate()",
+          "コンストラクタ",
+          "state がクラス Closed の新しいインスタンスの参照，count が 0 のインスタンスを生成する。"
+        ],
+        [
+          "state",
+          "メンバ変数（State 型）",
+          "現在の状態を表すインスタンスの参照"
+        ],
+        [
+          "count",
+          "メンバ変数（整数型）",
+          "通過した人数"
+        ],
+        [
+          "touch()",
+          "メソッド",
+          "カードをタッチされたときに呼び出される。"
+        ],
+        [
+          "pass()",
+          "メソッド",
+          "人が通過しようとしたときに呼び出される。"
+        ],
+        [
+          "reset()",
+          "メソッド",
+          "係員がリセットの操作をしたときに呼び出される。"
+        ]
+      ],
+      "caption": "表2　クラス Gate の説明"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム1〕"
+    },
+    {
+      "t": "code",
+      "text": "○State: onTouch()   // クラス Closed のメソッド\n  return Open(1)\n\n○State: onPass()   // クラス Closed のメソッド\n  return Halt()\n\n○State: onReset()   // クラス Closed のメソッド\n  return Closed()"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム2〕"
+    },
+    {
+      "t": "code",
+      "text": "○State: onTouch()   // クラス Open のメソッド\n  return Open(remain + 1)\n\n○State: onPass()   // クラス Open のメソッド\n  if (remain > 1)\n    return Open(remain − 1)\n  endif\n  return Closed()\n\n○State: onReset()   // クラス Open のメソッド\n  return Open(remain)"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム3〕"
+    },
+    {
+      "t": "code",
+      "text": "○State: onTouch()   // クラス Halt のメソッド\n  return {{a}}\n\n○State: onPass()   // クラス Halt のメソッド\n  return Halt()\n\n○State: onReset()   // クラス Halt のメソッド\n  return Closed()"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム4〕"
+    },
+    {
+      "t": "code",
+      "text": "○touch()   // クラス Gate のメソッド\n  state ← state.onTouch()\n\n○pass()   // クラス Gate のメソッド\n  if (state.canPass())\n    count ← count + 1\n  endif\n  state ← state.onPass()\n\n○reset()   // クラス Gate のメソッド\n  state ← state.onReset()"
+    },
+    {
+      "t": "p",
+      "text": "プログラム5の手続 main を呼び出すと，g.count の値と g.state.label() の戻り値が，この順に {{b}} と出力される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム5〕"
+    },
+    {
+      "t": "code",
+      "text": "○main()\n  Gate: g ← Gate()\n  g.touch()\n  g.touch()\n  g.pass()\n  g.reset()\n  g.pass()\n  g.pass()\n  g.touch()\n  g.pass()\n  g.reset()\n  g.touch()\n  g.pass()\n  g.pass()\n  g.count と g.state.label() をこの順に出力する"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "Halt()",
+          "3，停止"
+        ],
+        [
+          "Halt()",
+          "4，閉"
+        ],
+        [
+          "Halt()",
+          "4，停止"
+        ],
+        [
+          "Open(1)",
+          "3，停止"
+        ],
+        [
+          "Open(1)",
+          "4，停止"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "draft"
+}

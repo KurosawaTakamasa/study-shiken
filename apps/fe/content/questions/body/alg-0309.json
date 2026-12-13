@@ -1,0 +1,65 @@
+{
+  "id": "alg-0309",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "array",
+  "difficulty": 3,
+  "theme": "配列の末尾の k 個を先頭に回す並べ替えを，二つの部分と全体の，3回の逆順の操作で行う",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "手続 reverse は，整数型の配列 data の，要素番号 from から to までの要素の並びを逆順にする。from が to 以上のときは，何もしない。"
+    },
+    {
+      "t": "p",
+      "text": "手続 rotate は，要素数が n の配列 data と，整数 k（1 ≦ k < n）を受け取り，data の末尾の k 個の要素を，その順序を保ったまま先頭に移し，残りの要素を，順序を保ったまま k 個分だけ末尾の方向にずらす。例えば，data が {1, 2, 3, 4, 5, 6, 7} で k が 3 のとき，rotate を呼び出した後の data は {5, 6, 7, 1, 2, 3, 4} である。rotate は，data の二つの部分をそれぞれ逆順にしてから，全体を逆順にすることで，この並べ替えを行う。配列を引数にしたときは，配列の参照が渡されるので，手続の中での要素の変更は，呼び出した側の配列に反映される。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○reverse(整数型の配列: data, 整数型: from, 整数型: to)\n  整数型: i ← from\n  整数型: j ← to\n  整数型: tmp\n  while (i < j)\n    tmp ← data[i]\n    data[i] ← data[j]\n    data[j] ← tmp\n    i ← i + 1\n    j ← j − 1\n  endwhile\n\n○rotate(整数型の配列: data, 整数型: k)\n  整数型: n ← dataの要素数\n  reverse(data, 1, {{a}})\n  reverse(data, {{b}}, n)\n  reverse(data, 1, n)"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "k",
+          "k + 1"
+        ],
+        [
+          "k",
+          "n − k + 1"
+        ],
+        [
+          "n − k",
+          "n − k"
+        ],
+        [
+          "n − k",
+          "k + 1"
+        ],
+        [
+          "n − k",
+          "n − k + 1"
+        ],
+        [
+          "n − k + 1",
+          "n − k + 2"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 6,
+  "status": "draft"
+}

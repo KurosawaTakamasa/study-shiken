@@ -1,0 +1,71 @@
+{
+  "id": "alg-0304",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "tree-graph",
+  "difficulty": 2,
+  "theme": "行き先の一覧（配列）で表した有向グラフで，各節に入ってくる辺の数を数え，どこからも指されていない節を求める",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えと，記述中の {{c}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "ある事務所では，申請書を受け取った担当者が，確認を終えると，決められた次の担当者1人に申請書を回す。担当者には 1 から順に番号を付けてあり，担当者 i が申請書を回す相手の番号を，整数型の配列 next の next[i] に格納する。担当者 i が誰にも回さないときは，next[i] は 0 である。自分自身に回すことはない。これは，担当者を節，申請書を回す向きを辺とする有向グラフとみなせる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 sources は，配列 next を受け取り，誰からも申請書が回ってこない担当者（どの担当者の回す相手にもなっていない担当者）の番号を，小さい順に格納した配列を返す。配列 indeg の indeg[v] には，担当者 v に申請書を回す担当者の人数（節 v に入ってくる辺の数）を求めて格納する。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型の配列: sources(整数型の配列: next)\n  整数型: n ← nextの要素数\n  整数型の配列: indeg ← {n個の 0}\n  整数型の配列: result ← {}\n  整数型: i\n  for (i を 1 から n まで 1 ずつ増やす)\n    if (next[i] ≠ 0)\n      {{a}}\n    endif\n  endfor\n  for (i を 1 から n まで 1 ずつ増やす)\n    if ({{b}})\n      resultの末尾に i を追加する\n    endif\n  endfor\n  return result"
+    },
+    {
+      "t": "p",
+      "text": "next が {4, 6, 4, 6, 0, 5, 3, 0} のとき，sources(next) の戻り値は {{c}} である。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": [
+        [
+          "indeg[next[i]] ← indeg[next[i]] + 1",
+          "indeg[i] = 0",
+          "{1, 2, 7, 8}"
+        ],
+        [
+          "indeg[next[i]] ← indeg[next[i]] + 1",
+          "indeg[i] = 0",
+          "{1, 2, 7}"
+        ],
+        [
+          "indeg[next[i]] ← indeg[next[i]] + 1",
+          "next[i] = 0",
+          "{5, 8}"
+        ],
+        [
+          "indeg[i] ← indeg[i] + 1",
+          "indeg[i] = 0",
+          "{1, 2, 7, 8}"
+        ],
+        [
+          "indeg[i] ← indeg[i] + 1",
+          "next[i] = 0",
+          "{5, 8}"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "draft"
+}

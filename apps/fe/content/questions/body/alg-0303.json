@@ -1,0 +1,153 @@
+{
+  "id": "alg-0303",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "tree-graph",
+  "difficulty": 3,
+  "theme": "木の中で最も離れた二つの節の距離（任意の節から最も遠い節を求め，そこからもう一度最も遠い節を求める）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えと，記述中の {{c}} と {{d}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "節に 1 から順に番号を付けた木がある。二つの節の距離を，一方の節から他方の節まで枝をたどるときに通る枝の数とする。関数 diameter は，木の中で最も離れた二つの節の距離を返す。"
+    },
+    {
+      "t": "p",
+      "text": "木は，整数型配列の配列 adj で表す。adj[v] は，節 v と枝でつながっている節の番号を，小さい順に格納した配列である。図1の木を表す adj の各要素を，表1に示す。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "v",
+        "adj[v]"
+      ],
+      "rows": [
+        [
+          "1",
+          "{2, 3}"
+        ],
+        [
+          "2",
+          "{1, 4, 5}"
+        ],
+        [
+          "3",
+          "{1, 6}"
+        ],
+        [
+          "4",
+          "{2, 7, 8}"
+        ],
+        [
+          "5",
+          "{2, 9}"
+        ],
+        [
+          "6",
+          "{3}"
+        ],
+        [
+          "7",
+          "{4, 10}"
+        ],
+        [
+          "8",
+          "{4}"
+        ],
+        [
+          "9",
+          "{5, 11}"
+        ],
+        [
+          "10",
+          "{7}"
+        ],
+        [
+          "11",
+          "{9}"
+        ]
+      ],
+      "center": [
+        0
+      ],
+      "caption": "表1　図1の木を表す adj"
+    },
+    {
+      "t": "svg",
+      "svg": "<svg viewBox=\"0 0 450 280\" width=\"450\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"235.5\" y1=\"38.9\" x2=\"174.5\" y2=\"76.1\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"265.2\" y1=\"37.6\" x2=\"344.8\" y2=\"77.4\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"147.5\" y1=\"96.5\" x2=\"112.5\" y2=\"128.5\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"172.5\" y1=\"96.5\" x2=\"207.5\" y2=\"128.5\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"360.0\" y1=\"102.0\" x2=\"360.0\" y2=\"123.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"90.0\" y1=\"153.7\" x2=\"70.0\" y2=\"181.3\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"110.0\" y1=\"153.7\" x2=\"130.0\" y2=\"181.3\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"220.0\" y1=\"157.0\" x2=\"220.0\" y2=\"178.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"60.0\" y1=\"212.0\" x2=\"60.0\" y2=\"233.0\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"220.0\" y1=\"212.0\" x2=\"220.0\" y2=\"233.0\" stroke=\"#333\" stroke-width=\"1.5\"/><circle cx=\"250\" cy=\"30\" r=\"17\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"250\" y=\"30\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"13\" fill=\"#111\">1</text><circle cx=\"160\" cy=\"85\" r=\"17\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"160\" y=\"85\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"13\" fill=\"#111\">2</text><circle cx=\"360\" cy=\"85\" r=\"17\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"360\" y=\"85\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"13\" fill=\"#111\">3</text><circle cx=\"100\" cy=\"140\" r=\"17\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"100\" y=\"140\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"13\" fill=\"#111\">4</text><circle cx=\"220\" cy=\"140\" r=\"17\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"220\" y=\"140\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"13\" fill=\"#111\">5</text><circle cx=\"360\" cy=\"140\" r=\"17\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"360\" y=\"140\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"13\" fill=\"#111\">6</text><circle cx=\"60\" cy=\"195\" r=\"17\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"60\" y=\"195\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"13\" fill=\"#111\">7</text><circle cx=\"140\" cy=\"195\" r=\"17\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"140\" y=\"195\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"13\" fill=\"#111\">8</text><circle cx=\"220\" cy=\"195\" r=\"17\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"220\" y=\"195\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"13\" fill=\"#111\">9</text><circle cx=\"60\" cy=\"250\" r=\"17\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"60\" y=\"250\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"13\" fill=\"#111\">10</text><circle cx=\"220\" cy=\"250\" r=\"17\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"220\" y=\"250\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"13\" fill=\"#111\">11</text></svg>",
+      "alt": "11個の節からなる木の図。節1は節2，節3とつながっている。節2は節4，節5と，節3は節6と，節4は節7，節8と，節5は節9と，節7は節10と，節9は節11とつながっている。",
+      "caption": "図1　木の例（円の中は節の番号）"
+    },
+    {
+      "t": "p",
+      "text": "関数 far は，節 s に近い節から順に調べて，大域の配列 dist の dist[v] に節 s から節 v までの距離を格納し，節 s から最も遠い節の番号を返す。最も遠い節が複数あるときにどの節を返すかは，プログラムのとおりである。配列 dist の要素数は，木の節の数と同じである。"
+    },
+    {
+      "t": "p",
+      "text": "関数 diameter は，「木のどの節から始めても，そこから最も遠い節は，最も離れた二つの節のどちらかになる」という性質を使う。まず，節 1 から最も遠い節 p を求め，次に，関数 far をもう一度呼び出して，求める距離を得る。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型の配列: dist\n\n○整数型: far(整数型配列の配列: adj, 整数型: s)\n  整数型の配列: queue ← {s}\n  整数型: head ← 1\n  整数型: best ← s\n  整数型: u, v, k\n  dist ← {adjの要素数 個の −1}\n  dist[s] ← 0\n  while (head ≦ queueの要素数)\n    u ← queue[head]\n    head ← head + 1\n    if (dist[u] > dist[best])\n      best ← u\n    endif\n    for (k を 1 から adj[u]の要素数 まで 1 ずつ増やす)\n      v ← adj[u][k]\n      if (dist[v] = −1)\n        dist[v] ← dist[u] + 1\n        queueの末尾に v を追加する\n      endif\n    endfor\n  endwhile\n  return best\n\n○整数型: diameter(整数型配列の配列: adj)\n  整数型: p ← far(adj, 1)\n  整数型: q ← far(adj, {{a}})\n  return {{b}}"
+    },
+    {
+      "t": "p",
+      "text": "図1の木を表す adj を引数にして diameter を呼び出すと，変数 q の値は {{c}} になり，戻り値は {{d}} になる。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "rows": [
+        [
+          "1",
+          "dist[q]",
+          "10",
+          "4"
+        ],
+        [
+          "p",
+          "dist[q]",
+          "11",
+          "6"
+        ],
+        [
+          "p",
+          "dist[q]",
+          "6",
+          "6"
+        ],
+        [
+          "p",
+          "dist[q] + 1",
+          "6",
+          "7"
+        ],
+        [
+          "p",
+          "dist[q] + 1",
+          "11",
+          "7"
+        ]
+      ],
+      "center": [
+        0,
+        2,
+        3
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "draft"
+}

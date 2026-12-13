@@ -44,7 +44,24 @@
       リストの終わりを越えてたどる誤りは、リストの問題でいちばん多い誤りだからです。
     ・メソッドとコンストラクタの中では、自分のメンバ変数を名前だけで読み書きできます。
       名前を探す順は「その中で宣言した変数・引数 → 自分のメンバ変数 → 大域変数」です。
-    ・クラスの継承（別のクラスを引き継いで新しいクラスを作ること）は扱いません（問題プールに実例がないため）。
+
+  ■ クラスの継承の決まり（2026-12-13 に追加。書き方は parser.ts の先頭の「クラスの継承」）
+    継承＝すでにあるクラス（親クラス）を引き継いで、新しいクラス（子クラス）を作ること。「クラス: Dog（Animal を継承）」。
+    ・メンバ変数の引き継ぎ：子クラスのインスタンスは、親クラスのメンバ変数（先）と、子クラスで足したメンバ変数（後）を
+      両方もちます。親と同じ名前のメンバ変数を、子クラスでもう一度宣言することはできません（どちらを指すか分からなくなるため）。
+    ・メソッドの引き継ぎと上書き：メソッドは「インスタンスを作ったクラス → その親 → そのまた親 …」の順に探し、
+      最初に見つかったものを実行します。子クラスに同じ名前のメソッドがあれば、そちらが動きます（上書き。オーバーライド）。
+    ・多態（ポリモーフィズム）：どのメソッドが動くかは、変数の型ではなく、入っているインスタンスのクラスで決まります。
+      「Animal: a ← Dog("ポチ")」の a.voice() は、Dog の voice です。メソッドの中から名前だけで呼ぶとき
+      （親の show() の中の voice()）も同じで、自分（インスタンス）のクラスから探します。
+    ・型：親クラスの型の変数・引数・配列の要素には、子クラスのインスタンスを入れられます（Dog は Animal の一種）。
+      反対（Dog の変数に Animal のインスタンス）は入れられません。
+    ・コンストラクタ：子クラスにコンストラクタがあれば、それを実行します。親のコンストラクタは自動では呼ばないので、
+      必要なら、中で「super(引数)」と書いて呼びます。子クラスにコンストラクタがなければ、いちばん近い親の
+      コンストラクタを、そのまま使います（Python と同じ決まり。Dog("ポチ") で Animal のコンストラクタが動く）。
+    ・「super.名前(引数)」は、親クラス（から上）のメソッドを呼びます。上書きしたメソッドの中から、もとの処理を使うためです。
+    ・親クラスは、プログラムの中のクラスでも、設定（classes）で渡したクラスでもかまいません。
+      親が見つからない・たどると自分に戻る（輪になる）ときは、実行する前にエラーにします（checkInheritance）。
 
   ■ 止まらないプログラムへの備え
     文を1つ実行するたび・繰返しの条件を1回確かめるたびに数を数え、上限（maxSteps）を超えたら止めます。
@@ -100,8 +117,34 @@ type Variables = Map<string, Variable>;
  *   call … この入れ物が「何回目の呼出し」のものか（呼出しの通し番号。主プログラムは 0、最初の呼出しが 1 …）。
  *          同じ手続を同じ深さで続けて呼んだとき（fib(n − 1) + fib(n − 2) の2つの fib など）は、
  *          proc と深さが同じなので、この番号でしか見分けられません（トレース表の「値が変わった」印に使う）
+ *   owner … メソッド・コンストラクタの中なら、そのメソッドが「書かれているクラス」の宣言（それ以外は null）。
+ *          継承では、self のクラス（Dog）と、実行中のメソッドが書かれたクラス（Animal）が違うことがあります。
+ *          「super」がどのクラスの親を指すかは、self ではなく owner で決まるので、分けて覚えておきます
+ *   inCtor … コンストラクタの中なら true（「super(引数)」が使えるのは、コンストラクタの中だけなので、その確認用）
  */
-type Frame = { vars: Variables; self: PseudoInstance | null; proc: string | null; call: number };
+type Frame = {
+  vars: Variables;
+  self: PseudoInstance | null;
+  proc: string | null;
+  call: number;
+  owner: ClassDecl | null;
+  inCtor: boolean;
+};
+
+/** メンバ変数の宣言1つ（ClassDecl の fields の要素） */
+type FieldDecl = ClassDecl["fields"][number];
+
+/**
+ * クラス1つについて、継承をたどった結果をまとめたもの（実行の準備のときに1回だけ作る。checkInheritance）。
+ *   chain  … 自分 → 親 → そのまた親 … の順に並べたクラスの宣言（継承しないクラスは、自分だけ）。
+ *            メソッドを探す順であり、「このクラスは Animal の一種か」を調べる表でもあります
+ *   fields … インスタンスがもつメンバ変数のすべて。いちばん上の親のものから順（トレース表・出力に並ぶ順）。
+ *            owner は、そのメンバ変数が書かれているクラス（初期値のエラーの行番号を決めるのに使う）
+ */
+type ClassInfo = {
+  chain: ClassDecl[];
+  fields: { field: FieldDecl; owner: ClassDecl }[];
+};
 
 /**
  * 文を実行した結果の「合図」。
@@ -209,11 +252,13 @@ export class Interpreter {
   /** 大域変数の一覧 */
   private readonly globals: Variables = new Map();
   /** 手続・関数の外に書かれた文のための入れ物（「大域:」を付けずに外で宣言した変数が入る） */
-  private readonly topFrame: Frame = { vars: new Map(), self: null, proc: null, call: 0 };
+  private readonly topFrame: Frame = { vars: new Map(), self: null, proc: null, call: 0, owner: null, inCtor: false };
   /** 手続・関数の名前 → 宣言 */
   private readonly procedures = new Map<string, Procedure>();
   /** クラスの名前 → 宣言（プログラムの中で宣言されたものと、設定で外から渡されたものの両方） */
   private readonly classes = new Map<string, ClassDecl>();
+  /** クラスの名前 → 継承をたどった結果（親の並びと、引き継いだ分も含めたメンバ変数。checkInheritance で作る） */
+  private readonly classInfo = new Map<string, ClassInfo>();
   /** いまの呼出しの深さ（手続・関数の中から、さらに呼んだ回数） */
   private callDepth = 0;
   /** これまでに作った呼出しの入れ物の数（Frame の call に付ける通し番号のもと。主プログラムの 0 の次から数える） */
@@ -286,6 +331,137 @@ export class Interpreter {
       }
       this.classes.set(declared.name, declared);
     }
+    this.checkInheritance();
+  }
+
+  /**
+   * クラスの継承を確かめて、クラスごとの「親の並び」と「メンバ変数のすべて」を作る（classInfo）。
+   * 実行の準備のとき（まだ1文も実行していないとき）に1回だけ呼びます。ここで先にまとめておくと、
+   * 実行中は表を引くだけで済み、メンバ変数を読むたびに親をたどり直さなくてよくなります。
+   *
+   * 確かめること（どれも、実行する前に分かる誤り）：
+   *   ・親クラスが定義されているか
+   *   ・親をたどると自分に戻ってこないか（A が B を継承し、B が A を継承する、など。たどり続けると終わらなくなる）
+   *   ・親から引き継いだメンバ変数・メソッドと、名前がぶつかっていないか
+   *   ・設定の constructorParams の入れ先（field）が、引き継いだ分も含めたメンバ変数にあるか
+   */
+  private checkInheritance(): void {
+    for (const declared of this.classes.values()) {
+      // 1. 親の並び：自分から、親がなくなるまでたどる
+      const chain: ClassDecl[] = [declared];
+      for (let current = declared; current.parent !== undefined; ) {
+        const parent = this.classes.get(current.parent);
+        if (!parent) {
+          return fail(
+            "runtime",
+            current.line,
+            `クラス ${current.name} の親クラス ${current.parent} が見つかりません。「クラス: ${current.parent}」の宣言があるか、名前の打ちまちがいがないか、確かめてください`,
+          );
+        }
+        if (chain.includes(parent)) {
+          return fail(
+            "runtime",
+            declared.line,
+            `クラス ${declared.name} の継承をたどると、クラス ${parent.name} に戻ってきます（継承が輪になっています）。親クラスの指定を確かめてください`,
+          );
+        }
+        chain.push(parent);
+        current = parent;
+      }
+
+      // 2. メンバ変数のすべて：いちばん上の親から順に並べる（親の分が先、自分で足した分が後）
+      const fields: ClassInfo["fields"] = [];
+      for (const owner of [...chain].reverse()) {
+        for (const field of owner.fields) {
+          const same = fields.find((f) => f.field.name === field.name);
+          if (same) {
+            const at = owner.external ? declared.line : field.line;
+            fail(
+              "runtime",
+              at,
+              `クラス ${owner.name} のメンバ変数 ${field.name} は、親クラス ${same.owner.name} から引き継いでいます。同じ名前をもう一度宣言することはできません（宣言しなくても、そのまま使えます）`,
+            );
+          }
+          fields.push({ field, owner });
+        }
+      }
+
+      // 3. メンバ変数とメソッドの名前のぶつかり（p.x がどちらを指すか分からなくなる）。
+      //    同じクラスの中のぶつかりは、読むとき（parser.ts・classes.ts）に確かめてあるので、ここで見つかるのは親との間のもの
+      for (const owner of chain) {
+        for (const method of owner.methods) {
+          const clash = fields.find((f) => f.field.name === method.name);
+          if (clash) {
+            const at = declared.external ? declared.line : owner.external ? declared.line : method.line;
+            fail(
+              "runtime",
+              at,
+              `${method.name} という名前が、クラス ${clash.owner.name} のメンバ変数と、クラス ${owner.name} のメソッドの両方に使われています（継承したクラスの間でも、同じ名前は使えません）`,
+            );
+          }
+        }
+      }
+
+      // 4. 設定の constructorParams の入れ先（親のあるクラスの分は、classes.ts では確かめられないので、ここで）
+      for (const param of declared.autoCtor ?? []) {
+        if (!fields.some((f) => f.field.name === param.field)) {
+          fail(
+            "runtime",
+            declared.line,
+            `設定で渡したクラスの定義（classes）に誤りがあります。クラス ${declared.name} のコンストラクタの引数 ${param.name} を入れる先（field）の ${JSON.stringify(param.field)} は、このクラスにも親クラスにも、メンバ変数としてありません`,
+          );
+        }
+      }
+
+      this.classInfo.set(declared.name, { chain, fields });
+    }
+  }
+
+  /**
+   * クラスの、継承をたどった結果を返す（classInfo の表を引く）。
+   * 表は実行の準備のときに全部のクラスについて作ってあるので、必ず見つかります。
+   */
+  private infoOf(declared: ClassDecl): ClassInfo {
+    const info = this.classInfo.get(declared.name);
+    if (!info) return fail("runtime", this.currentLine, `クラス ${declared.name} の定義がありません`);
+    return info;
+  }
+
+  /**
+   * className のクラスが、base のクラスを継承しているか（子・孫…なら true。同じクラスのときも true）。
+   * 型の確かめ（values.ts の checkType）に渡して、親クラスの型に子クラスのインスタンスを入れられるようにします。
+   * アロー関数（= (…) => …）で書いているのは、関数だけを取り出して渡しても、this がこの Interpreter を指すようにするためです。
+   */
+  private readonly inherits = (className: string, base: string): boolean => {
+    const info = this.classInfo.get(className);
+    return info !== undefined && info.chain.some((c) => c.name === base);
+  };
+
+  /**
+   * メソッドを、クラスの親の並びから探す（start → 親 → そのまた親 … の順。最初に見つかったもの）。
+   * 子クラスに同じ名前のメソッドがあれば、そちらが先に見つかります（これが「上書き」のしくみです）。
+   *
+   * @param start 探し始めるクラス（ふつうはインスタンスのクラス。super のときは、親クラス）
+   * @param name メソッドの名前
+   * @returns method は見つかったメソッド、owner はそれが書かれているクラス。見つからなければ undefined
+   */
+  private findMethod(start: ClassDecl, name: string): { method: Procedure; owner: ClassDecl } | undefined {
+    for (const owner of this.infoOf(start).chain) {
+      const method = owner.methods.find((m) => m.name === name);
+      if (method) return { method, owner };
+    }
+    return undefined;
+  }
+
+  /** クラスで使えるメソッドの名前を、引き継いだ分も含めて並べる（エラーの文に出す。同じ名前は1回だけ） */
+  private methodNamesOf(start: ClassDecl): string[] {
+    const names: string[] = [];
+    for (const owner of this.infoOf(start).chain) {
+      for (const method of owner.methods) {
+        if (!names.includes(method.name)) names.push(method.name);
+      }
+    }
+    return names;
   }
 
   /**
@@ -360,12 +536,14 @@ export class Interpreter {
     }
     const instance: PseudoInstance = { kind: "instance", className: declared.name, fields: emptyFields() };
     this.imported.set(value, instance); // 中身を作る前に登録しておく（メンバ変数が自分を指していても、ここで止まるように）
+    // メンバ変数は、親クラスから引き継いだ分も含める（infoOf を参照）
+    const allFields = this.infoOf(declared).fields.map((f) => f.field);
     for (const name of Object.keys(value.fields)) {
-      if (!declared.fields.some((f) => f.name === name)) {
+      if (!allFields.some((f) => f.name === name)) {
         fail("runtime", 1, `設定で渡したインスタンスの ${name} は、クラス ${declared.name} のメンバ変数にありません`);
       }
     }
-    for (const field of declared.fields) {
+    for (const field of allFields) {
       const given = Object.prototype.hasOwnProperty.call(value.fields, field.name) ? value.fields[field.name] : null;
       const fieldValue = this.importValue(given);
       const problem = this.admit(field.type, fieldValue, 1);
@@ -516,7 +694,8 @@ export class Interpreter {
    * @returns 合っていれば null、合っていなければ理由
    */
   private admit(type: TypeRef, value: PseudoValue, line: number): string | null {
-    if (type.shape === "scalar" || !Array.isArray(value)) return checkType(type, value); // 配列でなければ、すぐに確かめられる
+    // 配列でなければ、すぐに確かめられる（inherits を渡して、親クラスの型に子クラスのインスタンスを入れられるようにする）
+    if (type.shape === "scalar" || !Array.isArray(value)) return checkType(type, value, this.inherits);
     const known = this.arrayTypes.get(value);
     // 「整数型の二次元配列」と「整数型配列の配列」は、書き方が違うだけで同じ型なので、text ではなく形と名前で比べる
     if (known && known.some((t) => t.shape === type.shape && t.base === type.base)) return null;
@@ -613,6 +792,8 @@ export class Interpreter {
           this.callProcedure(stmt.expr.name, args, stmt.line, frame.self);
         } else if (stmt.expr.kind === "methodCall") {
           this.callMethod(stmt.expr, frame);
+        } else if (stmt.expr.kind === "superCall") {
+          this.callSuper(stmt.expr, frame);
         } else {
           this.evaluate(stmt.expr, frame);
         }
@@ -669,7 +850,12 @@ export class Interpreter {
         return "break";
 
       case "output": {
-        const values = stmt.items.map((item) => this.evaluate(item, frame));
+        // 「tmp の全ての要素」（spread）は、配列の要素を1つずつ別々の値として並べる。それ以外は、式の値が1つ
+        const values: PseudoValue[] = [];
+        for (const item of stmt.items) {
+          if (item.kind === "spread") values.push(...this.evaluateArray(item.target, frame, "「の全ての要素」で出力する"));
+          else values.push(this.evaluate(item, frame));
+        }
         const texts = values.map(formatOutput);
         // 出力の合計の長さを確かめる（MAX_OUTPUT_LENGTH を参照。画面に並べきれない量の出力で、ブラウザが固まらないように）
         for (const text of texts) this.outputLength += text.length;
@@ -913,8 +1099,9 @@ export class Interpreter {
     if (expr.kind === "member") {
       const type = this.staticType(expr.target, frame);
       if (!type || type.shape !== "scalar") return null;
-      const field = this.classes.get(type.base)?.fields.find((f) => f.name === expr.name);
-      return field ? field.type : null;
+      // メンバ変数は、親クラスから引き継いだ分も含めて探す
+      const field = this.classInfo.get(type.base)?.fields.find((f) => f.field.name === expr.name);
+      return field ? field.field.type : null;
     }
     return null;
   }
@@ -923,11 +1110,18 @@ export class Interpreter {
   // 配列
   // ---------------------------------------------------------------
 
-  /** 式を、メッセージに出す名前にする（例：data、graph[…]、p.next） */
+  /** 式を、メッセージに出す名前にする（例：data、graph[…]、p.next、q.peek(…).wait） */
   private nameOf(expr: Expr): string {
     if (expr.kind === "var") return expr.name;
     if (expr.kind === "index") return `${this.nameOf(expr.target)}[…]`;
-    if (expr.kind === "member") return `${this.nameOf(expr.target)}.${expr.name}`;
+    if (expr.kind === "member") {
+      // 呼出しの戻り値のメンバ変数（q.peek().wait。2026-12-13 から代入できる）は、どの呼出しかが分かるように書く。
+      // それ以外の式は、今までどおり「（式）」
+      const target = expr.target;
+      if (target.kind === "methodCall") return `${this.nameOf(target.target)}.${target.name}(…).${expr.name}`;
+      if (target.kind === "call") return `${target.name}(…).${expr.name}`;
+      return `${this.nameOf(target)}.${expr.name}`;
+    }
     return "（式）";
   }
 
@@ -1083,6 +1277,19 @@ export class Interpreter {
         return value;
       }
 
+      case "superCall": {
+        const value = this.callSuper(expr, frame);
+        if (value === undefined) {
+          const written = expr.method === null ? "super(…)" : `super.${expr.method}(…)`;
+          return fail(
+            "runtime",
+            expr.line,
+            `${written} は値を返さないので、式の中では使えません（「${written}」だけを1行に書くと、呼び出せます）`,
+          );
+        }
+        return value;
+      }
+
       case "call": {
         const args = expr.args.map((arg) => this.evaluate(arg, frame));
         const value = this.callProcedure(expr.name, args, expr.line, frame.self);
@@ -1137,6 +1344,11 @@ export class Interpreter {
         }
         return chars[position - 1]; // 「1 文字目」は先頭の文字。配列の要素番号の設定（arrayBase）とは関係なく 1 から
       }
+
+      case "spread":
+        // 構文解析は、この節を出力の文の中にしか作らない（出力の文は、上の execute で先に要素を取り出す）。
+        // ここに来るのはエンジンの外で木を組み立てたときだけなので、分かる文で止める
+        return fail("runtime", expr.line, "「の全ての要素」は、「〜 の全ての要素を出力する」の形でだけ使えます");
 
       case "arrayLit":
         return expr.elements.map((element) => this.evaluate(element, frame));
@@ -1321,6 +1533,19 @@ export class Interpreter {
         // a = b × 商 + 余り（商は 0 に近いほうへ切り捨て）が成り立つ値。JavaScript の % と同じで、符号は a に合わせる
         // （−7 ÷ 2 の余り は −1）
         return a % b;
+      case "pow": {
+        // 累乗「a の b 乗」。** は「a を b 回掛ける」演算子。b が負の数や小数なら、結果は実数になる（2 の −1 乗 → 0.5）
+        const result = a ** b;
+        // 結果が数として表せないとき（大きすぎる・0 の負の数乗・負の数の小数乗）は、無限大や NaN（数でない値）になるので、止める
+        if (!Number.isFinite(result)) {
+          fail(
+            "runtime",
+            expr.line,
+            `${formatNumber(a)} の ${formatNumber(b)} 乗は、計算できないか、大きすぎます（0 の負の数乗や、負の数の小数乗になっていないか、確かめてください）`,
+          );
+        }
+        return roundReal(result);
+      }
       default: {
         // ビットごとの演算は、整数どうしで行う
         const x = this.requireInteger(a, expr.left, label);
@@ -1337,6 +1562,7 @@ export class Interpreter {
   private symbolOf(op: BinaryOp): string {
     if (op === "-") return "−";
     if (op === "quot") return "÷ … の商";
+    if (op === "pow") return "の … 乗";
     return op;
   }
 
@@ -1427,7 +1653,8 @@ export class Interpreter {
    * for の変数の処理を、メンバ変数にもそのまま使えます。
    */
   private fieldVariable(instance: PseudoInstance, name: string): Variable | undefined {
-    const field = this.classOf(instance).fields.find((f) => f.name === name);
+    // 親クラスから引き継いだメンバ変数も含めて探す（infoOf を参照）
+    const field = this.infoOf(this.classOf(instance)).fields.find((f) => f.field.name === name)?.field;
     if (!field) return undefined;
     const fields = instance.fields;
     return {
@@ -1446,10 +1673,10 @@ export class Interpreter {
     const found = this.fieldVariable(instance, name);
     if (found) return found;
     const declared = this.classOf(instance);
-    if (declared.methods.some((m) => m.name === name)) {
+    if (this.findMethod(declared, name)) {
       return fail("runtime", line, `クラス ${declared.name} の ${name} はメソッドです。呼び出すときは「${name}(…)」のように、かっこを付けます`);
     }
-    const names = declared.fields.map((f) => f.name).join("、");
+    const names = this.infoOf(declared).fields.map((f) => f.field.name).join("、");
     return fail(
       "runtime",
       line,
@@ -1464,6 +1691,7 @@ export class Interpreter {
    *        擬似言語で書かれたコンストラクタ（○ListElement(整数型: v)）があれば、それを呼ぶ。
    *        設定の constructorParams だけなら、引数の値を、決められたメンバ変数に入れる。
    *        どちらもなければ、引数なし（Counter()）で呼べる
+   *        （継承したクラスでは、メンバ変数は親の分も用意し、コンストラクタは親までたどって探す。construct を参照）
    *
    * @param declared クラスの宣言
    * @param args コンストラクタの引数の値（計算済み）
@@ -1480,33 +1708,95 @@ export class Interpreter {
     // 1. メンバ変数の最初の値。初期値の式からは、大域変数だけが見える（作っている途中のメンバ変数は見えない）
     this.callDepth += 1;
     // この入れ物の中では行を記録しない（式を求めるだけ）ので、call は通し番号を使わず 0 にしておく
-    const emptyFrame: Frame = { vars: new Map(), self: null, proc: null, call: 0 };
-    for (const field of declared.fields) {
+    const emptyFrame: Frame = { vars: new Map(), self: null, proc: null, call: 0, owner: null, inCtor: false };
+    // 親クラスから引き継いだメンバ変数（先）と、このクラスで足したメンバ変数（後）を、順に用意する。
+    // owner は、そのメンバ変数が書かれているクラス（エラーの文と行番号に使う）
+    for (const { field, owner } of this.infoOf(declared).fields) {
       const value = field.init ? this.evaluate(field.init, emptyFrame) : null;
       const problem = this.admit(field.type, value, line);
       if (problem) {
-        const at = declared.external ? line : field.line;
-        fail("runtime", at, `クラス ${declared.name} のメンバ変数 ${field.name}（${field.type.text}）の初期値に、${problem}`);
+        const at = owner.external ? line : field.line;
+        fail("runtime", at, `クラス ${owner.name} のメンバ変数 ${field.name}（${field.type.text}）の初期値に、${problem}`);
       }
       instance.fields[field.name] = value;
     }
     this.callDepth -= 1;
 
     // 2. コンストラクタ
-    if (declared.ctor) {
-      this.invoke(declared.ctor, `${declared.name}（コンストラクタ）`, args, line, instance, declared.external);
-      return instance;
+    this.construct(declared, instance, args, line);
+    return instance;
+  }
+
+  /**
+   * コンストラクタを実行する（instantiate の 2。「super(引数)」で親クラスのコンストラクタを呼ぶときにも使う）。
+   *
+   * start のクラスにコンストラクタがなければ、親 → そのまた親 … とたどって、最初に見つかったものを使います
+   * （子クラスにコンストラクタを書かなければ、親のコンストラクタをそのまま引き継ぐ、という決まり）。
+   * どこにもなければ、引数なしで呼べます（何もしない）。
+   *
+   * @param start コンストラクタを探し始めるクラス（インスタンスを作るクラス。super のときは、親クラス）
+   * @param instance 作っている途中のインスタンス（メンバ変数は、最初の値で用意済み）
+   * @param args コンストラクタの引数の値（計算済み）
+   * @param line 呼び出した行
+   */
+  private construct(start: ClassDecl, instance: PseudoInstance, args: PseudoValue[], line: number): void {
+    // いちばん近い「コンストラクタのあるクラス」を探す（擬似言語で書いたもの ctor か、設定の constructorParams）
+    const owner = this.infoOf(start).chain.find((c) => c.ctor !== null || c.autoCtor !== null);
+    if (owner?.ctor) {
+      this.invoke(owner.ctor, `${owner.name}（コンストラクタ）`, args, line, instance, owner.external, owner, true);
+      return;
     }
-    const params = declared.autoCtor ?? [];
+    const params = owner?.autoCtor ?? [];
     if (args.length !== params.length) {
-      fail("runtime", line, `${declared.name}(…) の引数は ${params.length} 個ですが、${args.length} 個で呼び出しています`);
+      fail("runtime", line, `${start.name}(…) の引数は ${params.length} 個ですが、${args.length} 個で呼び出しています`);
     }
     params.forEach((param, i) => {
       const problem = this.admit(param.type, args[i], line);
-      if (problem) fail("runtime", line, `${declared.name}(…) の引数 ${param.name}（${param.type.text}）に、${problem}`);
-      this.store(this.requireField(instance, param.field, line), `${declared.name} のメンバ変数 ${param.field}`, args[i], line);
+      if (problem) fail("runtime", line, `${start.name}(…) の引数 ${param.name}（${param.type.text}）に、${problem}`);
+      this.store(this.requireField(instance, param.field, line), `${start.name} のメンバ変数 ${param.field}`, args[i], line);
     });
-    return instance;
+  }
+
+  /**
+   * 親クラスの呼出しを実行する：「super(引数)」（親のコンストラクタ）と「super.名前(引数)」（親のメソッド）。
+   *
+   * 「親」は、いま実行しているメソッドが書かれているクラス（frame.owner）の親です。インスタンスのクラスの親ではありません。
+   * 3段の継承（Puppy → Dog → Animal）で、Dog に書かれたメソッドの中の super は、インスタンスが Puppy でも
+   * Animal を指します（インスタンスのクラスの親 Dog を指すと、Dog のメソッドが自分自身を呼び続けて終わらなくなります）。
+   *
+   * @returns 戻り値。値を返さないメソッドや、コンストラクタなら undefined
+   */
+  private callSuper(expr: Extract<Expr, { kind: "superCall" }>, frame: Frame): PseudoValue | undefined {
+    const owner = frame.owner;
+    const self = frame.self;
+    const parent = owner?.parent !== undefined ? this.classes.get(owner.parent) : undefined;
+    if (!owner || !self || !parent) {
+      // メンバ変数の初期値の式に書いたときなど（構文解析は、親のあるクラスの中ならどこでも super を読むため）
+      return fail("runtime", expr.line, "super は、親のあるクラスの、メソッド・コンストラクタの中でだけ使えます");
+    }
+    if (expr.method === null) {
+      if (!frame.inCtor) {
+        fail(
+          "runtime",
+          expr.line,
+          `「super(…)」（親クラスのコンストラクタの呼出し）は、コンストラクタ（○${owner.name}(…)）の中でだけ使えます。親クラスのメソッドは「super.名前(…)」で呼びます`,
+        );
+      }
+      const args = expr.args.map((arg) => this.evaluate(arg, frame));
+      this.construct(parent, self, args, expr.line);
+      return undefined;
+    }
+    const found = this.findMethod(parent, expr.method);
+    if (!found) {
+      const names = this.methodNamesOf(parent).join("、");
+      return fail(
+        "runtime",
+        expr.line,
+        `親クラス ${parent.name} に、メソッド ${expr.method} はありません（${names ? `あるのは ${names}` : "メソッドのないクラスです"}）`,
+      );
+    }
+    const args = expr.args.map((arg) => this.evaluate(arg, frame));
+    return this.invoke(found.method, `${found.owner.name}.${expr.method}`, args, expr.line, self, found.owner.external, found.owner);
   }
 
   /**
@@ -1518,12 +1808,13 @@ export class Interpreter {
   private callMethod(expr: Extract<Expr, { kind: "methodCall" }>, frame: Frame): PseudoValue | undefined {
     const instance = this.evaluateInstance(expr.target, frame, `メソッド ${expr.name} `);
     const declared = this.classOf(instance);
-    const method = declared.methods.find((m) => m.name === expr.name);
-    if (!method) {
-      if (declared.fields.some((f) => f.name === expr.name)) {
+    // インスタンスのクラスから、親をたどって探す（変数の型ではなく、入っているインスタンスのクラスで決まる＝多態）
+    const found = this.findMethod(declared, expr.name);
+    if (!found) {
+      if (this.fieldVariable(instance, expr.name)) {
         return fail("runtime", expr.line, `クラス ${declared.name} の ${expr.name} はメンバ変数です。値を使うときは、かっこを付けずに書きます`);
       }
-      const names = declared.methods.map((m) => m.name).join("、");
+      const names = this.methodNamesOf(declared).join("、");
       return fail(
         "runtime",
         expr.line,
@@ -1531,7 +1822,9 @@ export class Interpreter {
       );
     }
     const args = expr.args.map((arg) => this.evaluate(arg, frame));
-    return this.invoke(method, `${declared.name}.${method.name}`, args, expr.line, instance, declared.external);
+    // 名前（エラーの文・トレース表）は、メソッドが書かれているクラスで付ける。引き継いだメソッドなら、親クラスの名前になる
+    const { method, owner } = found;
+    return this.invoke(method, `${owner.name}.${method.name}`, args, expr.line, instance, owner.external, owner);
   }
 
   // ---------------------------------------------------------------
@@ -1558,9 +1851,10 @@ export class Interpreter {
     self: PseudoInstance | null = null,
   ): PseudoValue | undefined {
     if (self) {
-      const declared = this.classOf(self);
-      const method = declared.methods.find((m) => m.name === name);
-      if (method) return this.invoke(method, `${declared.name}.${name}`, args, line, self, declared.external);
+      // 自分（インスタンス）のクラスから、親をたどって探す。親クラスに書かれたメソッドの中からでも、
+      // 子クラスで上書きしたメソッドが呼ばれる（多態。ファイルの先頭の「クラスの継承の決まり」）
+      const found = this.findMethod(this.classOf(self), name);
+      if (found) return this.invoke(found.method, `${found.owner.name}.${name}`, args, line, self, found.owner.external, found.owner);
     }
     const procedure = this.procedures.get(name);
     if (procedure) return this.invoke(procedure, name, args, line, null, false);
@@ -1588,6 +1882,9 @@ export class Interpreter {
    * @param line 呼び出した行（エラーの場所に使う）
    * @param self メソッド・コンストラクタなら、そのインスタンス。ふつうの手続・関数なら null
    * @param external 設定で外から渡されたクラスのメソッド・コンストラクタなら true
+   * @param owner メソッド・コンストラクタなら、それが書かれているクラス（引き継いだメソッドでは、self のクラスではなく親クラス）。
+   *              ふつうの手続・関数なら null
+   * @param inCtor コンストラクタとして呼ぶなら true
    * @returns 戻り値。値を返さない手続なら undefined
    */
   private invoke(
@@ -1597,6 +1894,8 @@ export class Interpreter {
     line: number,
     self: PseudoInstance | null,
     external: boolean,
+    owner: ClassDecl | null = null,
+    inCtor = false,
   ): PseudoValue | undefined {
     const name = label;
     if (args.length !== procedure.params.length) {
@@ -1616,10 +1915,12 @@ export class Interpreter {
 
     // proc：トレース表で「どの手続の中か」を見せるための名前。メソッドなら、どのクラスのものかも分かるように
     // 「クラス名.メソッド名」にする（label はエラーの文用で、コンストラクタは「Pack（コンストラクタ）」と書くので別に作る）
-    const proc = self ? `${self.className}.${procedure.name}` : procedure.name;
+    // クラス名は、メソッドが書かれているクラス（owner）にする。親から引き継いだメソッドを子のインスタンスで呼んだとき、
+    // 「Animal.show」と出れば、どのクラスに書かれた行を実行しているのかが分かる（継承しないクラスでは self のクラスと同じ）
+    const proc = self ? `${owner ? owner.name : self.className}.${procedure.name}` : procedure.name;
     // call：呼出しごとに新しい通し番号を付ける（同じ手続を同じ深さで続けて呼んでも、別の呼出しだと分かるように）
     this.callCount += 1;
-    const frame: Frame = { vars: new Map(), self, proc, call: this.callCount };
+    const frame: Frame = { vars: new Map(), self, proc, call: this.callCount, owner, inCtor };
     procedure.params.forEach((param, i) => {
       const problem = this.admit(param.type, args[i], line);
       if (problem) fail("runtime", line, `${name} の引数 ${param.name}（${param.type.text}）に、${problem}`);
@@ -1694,6 +1995,11 @@ export class Interpreter {
    *   abs(x)               … 絶対値（alg-0092）
    *   int(s)               … 数字の文字列を整数にする（alg-0020、alg-0047）
    *   str(n)               … 整数を文字列にする（alg-0042）
+   * 2026-12-13 に、文字列を扱う関数を3つ足しました（どれも、問題プールで同じ意味で説明されているもの）。
+   *   toInt(s)             … int と同じ（alg-0133・alg-0148・alg-0180「数字1文字を対応する整数に変換して返す」）
+   *   isDigit(c)           … 文字が数字（"0"〜"9"）なら true（alg-0047・alg-0166・alg-0180）
+   *   substr(s, i, k)      … 文字列 s の i 文字目から k 文字を取り出した文字列（alg-0214。i は 1 から数える）
+   * 問題ごとに意味が違う関数（code・kind など）は、用意していません。使うときは ○ で宣言します。
    */
   private callBuiltin(name: string, args: PseudoValue[], line: number): PseudoValue {
     const dummy: Expr = { kind: "undef", line };
@@ -1711,20 +2017,50 @@ export class Interpreter {
       case "abs":
         needArgs(1);
         return Math.abs(this.requireNumber(args[0], dummy, "abs の引数"));
-      case "int": {
+      case "int":
+      case "toInt": {
         needArgs(1);
         const text = args[0];
         // 数字だけ（先頭に − が付いてもよい）の文字列かを、1文字ずつ確かめる
         const digits = typeof text === "string" ? text.replace(/^[-−]/, "") : "";
         const allDigits = digits.length > 0 && Array.from(digits).every((ch) => ch >= "0" && ch <= "9");
         if (typeof text !== "string" || !allDigits) {
-          return fail("runtime", line, `int には数字だけの文字列（例："12"）を渡します（${describeValue(text)} を渡しています）`);
+          return fail("runtime", line, `${name} には数字だけの文字列（例："12"）を渡します（${describeValue(text)} を渡しています）`);
         }
         return Number(text.replace("−", "-"));
       }
       case "str":
         needArgs(1);
         return formatNumber(this.requireNumber(args[0], dummy, "str の引数"));
+      case "isDigit": {
+        needArgs(1);
+        const text = args[0];
+        if (typeof text !== "string") {
+          return fail("runtime", line, `isDigit には文字（例："7"）を渡します（${describeValue(text)} を渡しています）`);
+        }
+        // 1文字ずつ確かめる（2文字以上を渡されたときは、全部が数字のときだけ true。空の文字列は false）
+        const chars = this.charsOf(text, line);
+        return chars.length > 0 && chars.every((ch) => ch >= "0" && ch <= "9");
+      }
+      case "substr": {
+        needArgs(3);
+        const text = args[0];
+        if (typeof text !== "string") {
+          return fail("runtime", line, `substr の1つ目の引数には文字列を渡します（${describeValue(text)} を渡しています）`);
+        }
+        const start = this.requireInteger(args[1], dummy, "substr の2つ目の引数（何文字目から）");
+        const count = this.requireInteger(args[2], dummy, "substr の3つ目の引数（何文字）");
+        const chars = this.charsOf(text, line);
+        // 範囲の外を黙って切り詰めると、誤りに気づけないので、配列の要素番号と同じくエラーにする
+        if (start < 1 || count < 0 || start + count - 1 > chars.length) {
+          return fail(
+            "runtime",
+            line,
+            `substr で、${chars.length} 文字の文字列の ${start} 文字目から ${count} 文字は取り出せません（1 文字目から数えて、文字列の中に収まる範囲を指定します）`,
+          );
+        }
+        return chars.slice(start - 1, start - 1 + count).join("");
+      }
       default:
         break;
     }

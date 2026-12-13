@@ -1,0 +1,51 @@
+{
+  "id": "alg-0281",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "control",
+  "difficulty": 2,
+  "theme": "周期的に色が変わる信号機で，ある秒に点いている色（余りと区間の判定）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラムの関数 countBoth を countBoth(80, 200) として呼び出したときの戻り値として，正しいものを解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "ある道路に，二つの信号機 A，B がある。時刻は，ある基準の時点からの経過秒数（0 以上の整数）で表し，「時刻 t の色」とは，時刻 t から時刻 t ＋ 1 になる直前までの1秒間に点いている色をいう。"
+    },
+    {
+      "t": "box",
+      "lines": [
+        "・どちらの信号機も，青を25秒間，黄を5秒間，赤を30秒間の順に点け，これを60秒の周期で繰り返す。",
+        "・信号機 A は，時刻 0 に青に変わる。",
+        "・信号機 B は，信号機 A より15秒遅れて，時刻 15 に青に変わる。時刻 15 より前も，同じ周期で色が変わっていたものとする。"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "関数 color は，時刻 t と，信号機が青に変わる時刻の一つ start（0 以上 60 未満）を受け取り，その信号機の時刻 t の色を返す。関数 countBoth は，時刻 from から時刻 to までの整数の時刻 t のうち，二つの信号機の色がどちらも青であるものの個数を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○文字列型: color(整数型: t, 整数型: start)\n  整数型: r ← (t + 60 − start) mod 60\n  if (r < 25)\n    return \"青\"\n  elseif (r < 30)\n    return \"黄\"\n  endif\n  return \"赤\"\n\n○整数型: countBoth(整数型: from, 整数型: to)\n  整数型: t\n  整数型: cnt ← 0\n  for (t を from から to まで 1 ずつ増やす)\n    if ((color(t, 0) = \"青\") and (color(t, 15) = \"青\"))\n      cnt ← cnt + 1\n    endif\n  endfor\n  return cnt"
+    },
+    {
+      "t": "grid",
+      "items": [
+        "15",
+        "16",
+        "20",
+        "21",
+        "30"
+      ],
+      "cols": 5
+    }
+  ],
+  "optionCount": 5,
+  "status": "draft"
+}

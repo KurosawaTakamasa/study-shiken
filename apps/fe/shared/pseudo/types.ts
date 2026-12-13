@@ -35,6 +35,10 @@ export type PseudoValue = number | string | boolean | null | PseudoValue[] | Pse
  *   className … クラスの名前（例："ListElement"）
  *   fields    … メンバ変数の名前 → 値（例：{ val: 5, next: null }）
  *
+ * ■ 継承したクラスのインスタンス
+ *   className は、インスタンスを作ったクラス（子クラス）の名前です。fields には、親クラスから引き継いだ
+ *   メンバ変数（先）と、子クラスで足したメンバ変数（後）の両方が入ります。
+ *
  * ■ インスタンスは「参照」で扱います
  *   「b ← a」と代入しても複製はされず、a と b は同じインスタンスを指します（b のメンバ変数を書き換えると、
  *   a から見ても変わります）。問題プールに、この性質を問う問題があります（alg-0044、alg-0139、alg-0145）。
@@ -70,6 +74,12 @@ export type PseudoInstance = {
  *   }
  *
  *   name   … クラスの名前（半角の英字で始まる名前）
+ *   parent … 親クラスの名前（2026-12-13 に追加。省略時は、継承しないクラス）。
+ *            同じ classes の中のクラスでも、プログラムの中の「クラス:」で宣言したクラスでもかまいません。
+ *            親のメンバ変数・メソッド・コンストラクタを引き継ぎます。fields・methods には、このクラスで足す分だけを書きます。
+ *            methods の中では、「super(…)」で親のコンストラクタを、「super.名前(…)」で親のメソッドを呼べます
+ *            （プログラムの中の「クラス: Dog（Animal を継承）」と同じ。くわしくは interpreter.ts の「クラスの継承」）。
+ *            constructorParams の field には、親から引き継いだメンバ変数の名前も書けます
  *   fields … メンバ変数。上から順に、トレース表や出力に並びます
  *     name … メンバ変数の名前
  *     type … 型を、擬似言語の宣言と同じ書き方で（"整数型"、"文字列型"、"ListElement"、"Alarmの配列" など）
@@ -95,6 +105,7 @@ export type PseudoInstance = {
  */
 export type PseudoClassDef = {
   name: string;
+  parent?: string;
   fields: { name: string; type: string; init?: PseudoValue }[];
   constructorParams?: { name: string; type: string; field: string }[];
   methods?: string;

@@ -1,0 +1,69 @@
+{
+  "id": "alg-0280",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "numeric",
+  "difficulty": 2,
+  "theme": "完全数の判定（約数の和を，平方根まで調べて求める）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と，記述中の {{b}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "2 以上の整数 n について，n 自身を除く正の約数の和が n と等しいとき，n を完全数という。例えば，6 は，6 自身を除く正の約数が 1，2，3 で，その和が 6 なので，完全数である。"
+    },
+    {
+      "t": "p",
+      "text": "関数 divSum は，2 以上の整数 n を受け取り，n 自身を除く正の約数の和を返す。i が n の約数であれば，n を i で割った商も n の約数であることを使い，i × i が n 以下である i だけを調べる。関数 isPerfect は，divSum を使って，n が完全数であれば true を，そうでなければ false を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: divSum(整数型: n)\n  整数型: sum ← 1\n  整数型: i ← 2\n  while (i × i ≦ n)\n    if (n mod i = 0)\n      sum ← sum + i\n      if ({{a}})\n        sum ← sum + (n ÷ i の商)\n      endif\n    endif\n    i ← i + 1\n  endwhile\n  return sum\n\n○論理型: isPerfect(整数型: n)\n  if (divSum(n) = n)\n    return true\n  endif\n  return false"
+    },
+    {
+      "t": "p",
+      "text": "divSum が上の説明のとおりに動くとき，divSum(36) の戻り値は {{b}} である。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b"
+      ],
+      "rows": [
+        [
+          "i ≠ n ÷ i の商",
+          "49"
+        ],
+        [
+          "i ≠ n ÷ i の商",
+          "55"
+        ],
+        [
+          "i ≠ n ÷ i の商",
+          "61"
+        ],
+        [
+          "i ≠ n mod i",
+          "49"
+        ],
+        [
+          "i ≠ n mod i",
+          "55"
+        ],
+        [
+          "i ≠ n mod i",
+          "61"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 6,
+  "status": "draft"
+}

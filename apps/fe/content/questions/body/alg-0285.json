@@ -1,0 +1,80 @@
+{
+  "id": "alg-0285",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "search",
+  "difficulty": 3,
+  "theme": "整列済みの配列で「値以上になる最初の位置」と「値を超える最初の位置」を二分探索で求め，同じ値の個数を得る",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えと，記述中の {{c}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 countOf は，昇順に整列された整数型の配列 data の中に，値 x と等しい要素が幾つあるかを返す。data には，同じ値の要素が複数あってもよい。"
+    },
+    {
+      "t": "p",
+      "text": "countOf は，二分探索を2回行う。1回目は，x 以上の値をもつ要素のうち，要素番号が最も小さいものの要素番号を求め，変数 first に格納する。2回目は，x を超える値をもつ要素のうち，要素番号が最も小さいものの要素番号を求める。どちらの探索でも，該当する要素がないときは「data の要素数 + 1」が求まる。2回目に求めた要素番号から first を引いた値が，x と等しい要素の個数である。"
+    },
+    {
+      "t": "p",
+      "text": "探索の間，lo と hi は「求める要素番号は lo 以上 hi 以下である」という関係を保つ。2回目の探索は，1回目の探索を終えたときの lo の値から始める。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: countOf(整数型の配列: data, 整数型: x)\n  整数型: lo, hi, mid, first\n  lo ← 1\n  hi ← dataの要素数 + 1\n  while (lo < hi)\n    mid ← (lo + hi) ÷ 2 の商   /*** ★ ***/\n    if (data[mid] {{a}} x)\n      lo ← mid + 1\n    else\n      hi ← mid\n    endif\n  endwhile\n  first ← lo\n  hi ← dataの要素数 + 1\n  while (lo < hi)\n    mid ← (lo + hi) ÷ 2 の商   /*** ★ ***/\n    if (data[mid] {{b}} x)\n      lo ← mid + 1\n    else\n      hi ← mid\n    endif\n  endwhile\n  return lo − first"
+    },
+    {
+      "t": "p",
+      "text": "data を {1, 2, 4, 4, 4, 4, 4, 6, 7, 8, 9, 9} として countOf(data, 4) を呼び出すと，★を付けた2か所の行は，合わせて {{c}} 回実行される。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c"
+      ],
+      "center": [
+        0,
+        1,
+        2
+      ],
+      "rows": [
+        [
+          "<",
+          "<",
+          "8"
+        ],
+        [
+          "<",
+          "≦",
+          "7"
+        ],
+        [
+          "<",
+          "≦",
+          "8"
+        ],
+        [
+          "≦",
+          "<",
+          "7"
+        ],
+        [
+          "≦",
+          "≦",
+          "7"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "draft"
+}

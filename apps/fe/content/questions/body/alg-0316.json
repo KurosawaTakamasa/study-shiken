@@ -1,0 +1,78 @@
+{
+  "id": "alg-0316",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "sort",
+  "difficulty": 2,
+  "theme": "配列が昇順に並んでいるかどうかの検査と，二つの要素を1回入れ替えるだけで昇順にできるかどうかの判定",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えと，記述中の {{c}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 isSorted は，整数型の配列 data の要素が昇順に並んでいれば true を，そうでなければ false を返す。関数 canFix は，data の要素が昇順に並んでいるか，又は，data の要素のうちどれか二つを1回だけ入れ替えると昇順に並ぶときに true を，そうでないときに false を返す。ここで，data の要素数は2以上であり，要素の値は全て異なる。"
+    },
+    {
+      "t": "p",
+      "text": "canFix は，まず，data を先頭から順に調べて，隣り合う二つの要素が昇順になっていない最初の箇所を探し，その二つのうち左側の要素の要素番号を i とする。そのような箇所がなければ，data は昇順に並んでいる。次に，data を末尾から順に調べて，隣り合う二つの要素が昇順になっていない最初の箇所を探し，その二つのうち右側の要素の要素番号を j とする。二つの要素を1回入れ替えて昇順にできるとすれば，それは data[i] と data[j] を入れ替えたときだけなので，これらを入れ替えた後の data を isSorted で検査する。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○論理型: isSorted(整数型の配列: data)\n  整数型: k\n  for (k を 1 から dataの要素数 − 1 まで 1 ずつ増やす)\n    if (data[k] > data[k + 1])\n      return false\n    endif\n  endfor\n  return true\n\n○論理型: canFix(整数型の配列: data)\n  整数型: n ← dataの要素数\n  整数型: i ← 1\n  整数型: j ← n\n  while (i < n)\n    if ({{a}})\n      繰返し処理を終了する\n    endif\n    i ← i + 1\n  endwhile\n  if (i = n)\n    return true\n  endif\n  while ({{b}})\n    j ← j − 1\n  endwhile\n  data[i] と data[j] の値を入れ替える\n  return isSorted(data)"
+    },
+    {
+      "t": "p",
+      "text": "次の四つの配列をそれぞれ引数にして canFix を呼び出したとき，true を返す呼出しの数は {{c}} である。"
+    },
+    {
+      "t": "p",
+      "text": "{1, 6, 3, 4, 5, 2, 7}　　{1, 5, 3, 4, 2, 6, 8, 7}　　{3, 1, 2, 4}　　{1, 2, 4, 3}"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": [
+        [
+          "data[i] > data[i + 1]",
+          "data[j − 1] < data[j]",
+          "2"
+        ],
+        [
+          "data[i] > data[i + 1]",
+          "data[j − 1] < data[j]",
+          "3"
+        ],
+        [
+          "data[i] > data[i + 1]",
+          "data[j − 1] > data[j]",
+          "2"
+        ],
+        [
+          "data[i] < data[i + 1]",
+          "data[j − 1] < data[j]",
+          "2"
+        ],
+        [
+          "data[i] < data[i + 1]",
+          "data[j − 1] > data[j]",
+          "3"
+        ]
+      ],
+      "center": [
+        2
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "draft"
+}

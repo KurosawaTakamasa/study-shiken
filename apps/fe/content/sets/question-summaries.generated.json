@@ -1359,6 +1359,246 @@
     "subCategory": "tree-graph",
     "difficulty": 2
   },
+  "alg-0273": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 2
+  },
+  "alg-0274": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 3
+  },
+  "alg-0275": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 2
+  },
+  "alg-0276": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 3
+  },
+  "alg-0277": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 3
+  },
+  "alg-0278": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2
+  },
+  "alg-0279": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 3
+  },
+  "alg-0280": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2
+  },
+  "alg-0281": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 2
+  },
+  "alg-0282": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 2
+  },
+  "alg-0283": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2
+  },
+  "alg-0284": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2
+  },
+  "alg-0285": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 3
+  },
+  "alg-0286": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 3
+  },
+  "alg-0287": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 3
+  },
+  "alg-0288": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 2
+  },
+  "alg-0289": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 2
+  },
+  "alg-0290": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 3
+  },
+  "alg-0291": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 2
+  },
+  "alg-0292": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 3
+  },
+  "alg-0293": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 3
+  },
+  "alg-0294": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2
+  },
+  "alg-0295": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 3
+  },
+  "alg-0296": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2
+  },
+  "alg-0297": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 2
+  },
+  "alg-0298": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 2
+  },
+  "alg-0299": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2
+  },
+  "alg-0300": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2
+  },
+  "alg-0301": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 3
+  },
+  "alg-0302": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 3
+  },
+  "alg-0303": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 3
+  },
+  "alg-0304": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 2
+  },
+  "alg-0305": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 2
+  },
+  "alg-0306": {
+    "category": "algorithm",
+    "subCategory": "oop",
+    "difficulty": 3
+  },
+  "alg-0307": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 2
+  },
+  "alg-0308": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 3
+  },
+  "alg-0309": {
+    "category": "algorithm",
+    "subCategory": "array",
+    "difficulty": 3
+  },
+  "alg-0310": {
+    "category": "algorithm",
+    "subCategory": "string",
+    "difficulty": 2
+  },
+  "alg-0311": {
+    "category": "algorithm",
+    "subCategory": "list",
+    "difficulty": 3
+  },
+  "alg-0312": {
+    "category": "algorithm",
+    "subCategory": "numeric",
+    "difficulty": 2
+  },
+  "alg-0313": {
+    "category": "algorithm",
+    "subCategory": "control",
+    "difficulty": 2
+  },
+  "alg-0314": {
+    "category": "algorithm",
+    "subCategory": "basic",
+    "difficulty": 2
+  },
+  "alg-0315": {
+    "category": "algorithm",
+    "subCategory": "stack-queue",
+    "difficulty": 2
+  },
+  "alg-0316": {
+    "category": "algorithm",
+    "subCategory": "sort",
+    "difficulty": 2
+  },
+  "alg-0317": {
+    "category": "algorithm",
+    "subCategory": "search",
+    "difficulty": 3
+  },
+  "alg-0318": {
+    "category": "algorithm",
+    "subCategory": "recursion",
+    "difficulty": 3
+  },
+  "alg-0319": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 3
+  },
+  "alg-0320": {
+    "category": "algorithm",
+    "subCategory": "tree-graph",
+    "difficulty": 2
+  },
   "sec-0001": {
     "category": "security",
     "subCategory": "auth",
@@ -1698,5 +1938,65 @@
     "category": "security",
     "subCategory": "network",
     "difficulty": 3
+  },
+  "sec-0069": {
+    "category": "security",
+    "subCategory": "management",
+    "difficulty": 2
+  },
+  "sec-0070": {
+    "category": "security",
+    "subCategory": "auth",
+    "difficulty": 2
+  },
+  "sec-0071": {
+    "category": "security",
+    "subCategory": "crypto",
+    "difficulty": 3
+  },
+  "sec-0072": {
+    "category": "security",
+    "subCategory": "incident",
+    "difficulty": 2
+  },
+  "sec-0073": {
+    "category": "security",
+    "subCategory": "threat",
+    "difficulty": 2
+  },
+  "sec-0074": {
+    "category": "security",
+    "subCategory": "network",
+    "difficulty": 3
+  },
+  "sec-0075": {
+    "category": "security",
+    "subCategory": "auth",
+    "difficulty": 2
+  },
+  "sec-0076": {
+    "category": "security",
+    "subCategory": "management",
+    "difficulty": 2
+  },
+  "sec-0077": {
+    "category": "security",
+    "subCategory": "crypto",
+    "difficulty": 2
+  },
+  "sec-0078": {
+    "category": "security",
+    "subCategory": "incident",
+    "difficulty": 3
+  },
+  "sec-0079": {
+    "category": "security",
+    "subCategory": "threat",
+    "difficulty": 2
+  },
+  "sec-0080": {
+    "category": "security",
+    "subCategory": "network",
+    "difficulty": 2
   }
 }

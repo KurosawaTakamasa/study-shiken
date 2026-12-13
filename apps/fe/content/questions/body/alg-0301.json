@@ -1,0 +1,81 @@
+{
+  "id": "alg-0301",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "search",
+  "difficulty": 3,
+  "theme": "二つの整列済みの配列から一つずつ選んだ和が目標に最も近くなる組を，一方は先頭から・他方は末尾から動かして探す",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} と {{b}} に入れる正しい答えと，記述中の {{c}} と {{d}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "関数 closest は，それぞれ昇順に整列された整数型の配列 a と b，及び整数 target を受け取り，a の要素と b の要素を一つずつ選んで足した和のうち，target に最も近いものと target との差（0以上の値）を返す。a と b の要素数は，どちらも1以上である。"
+    },
+    {
+      "t": "p",
+      "text": "関数 closest は，a と b の要素の全ての組を調べる代わりに，次の方法で調べる組を減らす。変数 i は a の要素番号で，先頭から末尾に向かってだけ動かす。変数 j は b の要素番号で，末尾から先頭に向かってだけ動かす。a[i] と b[j] の和を求めるたびに，それまでに求めた差の最小値 best を更新し，和が target と等しければ 0 を返す。等しくなければ，和が target に近づく向きに，i と j のどちらか一方だけを一つ動かす。動かす先がなくなったら，best を返す。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○整数型: closest(整数型の配列: a, 整数型の配列: b, 整数型: target)\n  整数型: i ← 1\n  整数型: j ← bの要素数\n  整数型: best ← −1  /* −1 は，まだ差を求めていないことを表す */\n  整数型: sum, diff\n  while ({{b}})\n    sum ← a[i] + b[j]  /*** ★ ***/\n    diff ← sum − target\n    if (diff < 0)\n      diff ← −diff\n    endif\n    if ((best = −1) or (diff < best))\n      best ← diff\n    endif\n    if (sum = target)\n      return 0\n    elseif ({{a}})\n      i ← i + 1\n    else\n      j ← j − 1\n    endif\n  endwhile\n  return best"
+    },
+    {
+      "t": "p",
+      "text": "a が {4, 10, 14, 21, 24}，b が {3, 15, 23, 25, 29} のとき，closest(a, b, 30) を呼び出すと，★の行は {{c}} 回実行され，戻り値は {{d}} になる。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "rows": [
+        [
+          "sum > target",
+          "(i ≦ aの要素数) and (j ≧ 1)",
+          "9",
+          "1"
+        ],
+        [
+          "sum < target",
+          "(i ≦ aの要素数) or (j ≧ 1)",
+          "9",
+          "1"
+        ],
+        [
+          "sum < target",
+          "(i ≦ aの要素数) and (j ≧ 1)",
+          "8",
+          "1"
+        ],
+        [
+          "sum < target",
+          "(i ≦ aの要素数) and (j ≧ 1)",
+          "9",
+          "1"
+        ],
+        [
+          "sum < target",
+          "(i ≦ aの要素数) and (j ≧ 1)",
+          "9",
+          "3"
+        ]
+      ],
+      "center": [
+        2,
+        3
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "draft"
+}

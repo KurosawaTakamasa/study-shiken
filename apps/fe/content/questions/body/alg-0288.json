@@ -1,0 +1,80 @@
+{
+  "id": "alg-0288",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "tree-graph",
+  "difficulty": 2,
+  "theme": "2分探索木に値を順に挿入したときの木の形（同じ値は右へ）と，再帰で求める木の高さ・葉の数",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} に入れる正しい答えと，記述中の {{b}} と {{c}} に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。"
+    },
+    {
+      "t": "p",
+      "text": "2分探索木を，三つの大域の配列 val，left，right で表す。節には，追加した順に 1 から番号を付ける。val[k] は節 k の値，left[k] は節 k の左の子の節の番号，right[k] は節 k の右の子の節の番号であり，子がないときは 0 である。節1 が根である。"
+    },
+    {
+      "t": "p",
+      "text": "手続 insert は，値 x をもつ新しい節を木に追加する。根から順に，x と節の値を比べながら子へ進み，進む先の子がないところに新しい節をつなぐ。"
+    },
+    {
+      "t": "p",
+      "text": "関数 height は，節 p を根とする部分木の高さを返す。ここで，木の高さとは，根から最も遠い葉までの経路上にある節の数（根と葉を含む）である。例えば，根だけの木の高さは 1 である。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "大域: 整数型の配列: val ← {}     // 要素数0の配列。節の値\n大域: 整数型の配列: left ← {}    // 要素数0の配列。左の子の節の番号\n大域: 整数型の配列: right ← {}   // 要素数0の配列。右の子の節の番号\n\n○insert(整数型: x)\n  整数型: p, q, k\n  valの末尾 に x を追加する\n  leftの末尾 に 0 を追加する\n  rightの末尾 に 0 を追加する\n  k ← valの要素数\n  if (k > 1)\n    p ← 1\n    while (p ≠ 0)\n      q ← p\n      if (x < val[p])\n        p ← left[p]\n      else\n        p ← right[p]\n      endif\n    endwhile\n    if (x < val[q])\n      left[q] ← k\n    else\n      right[q] ← k\n    endif\n  endif\n\n○整数型: height(整数型: p)\n  整数型: hl, hr\n  if (p = 0)\n    return {{a}}\n  endif\n  hl ← height(left[p])\n  hr ← height(right[p])\n  if (hl > hr)\n    return hl + 1\n  else\n    return hr + 1\n  endif"
+    },
+    {
+      "t": "p",
+      "text": "三つの配列が空の状態から，insert を，引数を 40，20，60，10，30，50，30，35，70，37 の順にして10回呼び出す。その後，height(1) を呼び出すと，戻り値は {{b}} である。また，このときの木には，子を一つももたない節（葉）が {{c}} 個ある。"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c"
+      ],
+      "center": [
+        0,
+        1,
+        2
+      ],
+      "rows": [
+        [
+          "−1",
+          "5",
+          "4"
+        ],
+        [
+          "−1",
+          "6",
+          "4"
+        ],
+        [
+          "0",
+          "5",
+          "5"
+        ],
+        [
+          "0",
+          "6",
+          "3"
+        ],
+        [
+          "0",
+          "6",
+          "4"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "draft"
+}

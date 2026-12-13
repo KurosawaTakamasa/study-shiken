@@ -108,6 +108,12 @@ describe("見本のプログラム", () => {
     expect(result.error.kind).toBe("limit");
   });
 
+  it("クラスの継承（2026-12-13）：親のメソッドの中から呼んでも、子で上書きしたメソッドが動く", () => {
+    const result = runSample(sampleOf("class-inherit"));
+    expect(result.ok).toBe(true);
+    expect(result.output).toEqual(["カレー 520円", "からあげ定食 580円"]);
+  });
+
   it("線形探索：{14, 3, 27, 8, 19} の中の 8 は 4 番目", () => {
     const result = runSample(sampleOf("linear-search"));
     expect(result.ok && result.returnValue).toBe(4);

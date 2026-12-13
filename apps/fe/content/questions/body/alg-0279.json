@@ -1,0 +1,97 @@
+{
+  "id": "alg-0279",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "list",
+  "difficulty": 3,
+  "theme": "単方向リストを逆順にする（三つの変数による参照の付替えの順序）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム中の {{a}} 〜 {{c}} に入れる正しい答えの組合せを，解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "クラス ListElement は，整数を格納する単方向リストの要素を表す。ListElement 型の変数には，インスタンスの参照が格納される。ListElement のメンバ変数を表に示す。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "メンバ変数",
+        "型",
+        "説明"
+      ],
+      "rows": [
+        [
+          "val",
+          "整数型",
+          "要素の値"
+        ],
+        [
+          "next",
+          "ListElement",
+          "次の要素の参照。次の要素がないときは未定義"
+        ]
+      ],
+      "caption": "表　クラス ListElement のメンバ変数"
+    },
+    {
+      "t": "p",
+      "text": "関数 reverse は，単方向リストの先頭の要素の参照 head を受け取り，要素の並びを逆順にしたリストの先頭の要素の参照を返す。新しい要素は生成せず，各要素の next が，元のリストで一つ前にあった要素を参照するように付け替える。例えば，値が 1 → 2 → 3 → 4 の順に並んだリストは，4 → 3 → 2 → 1 の順に並んだリストになる。head が未定義のときは，未定義を返す。"
+    },
+    {
+      "t": "p",
+      "text": "reverse は，三つの変数を使う。cur はこれから付け替える要素を，prev は付替えの済んだ部分の先頭の要素（まだないときは未定義）を参照する。nxt は，付替えの間，参照を一時的に覚えておくために使う。"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム〕"
+    },
+    {
+      "t": "code",
+      "text": "○ListElement: reverse(ListElement: head)\n  ListElement: prev ← 未定義\n  ListElement: cur ← head\n  ListElement: nxt\n  while (cur が 未定義でない)\n    {{a}}\n    {{b}}\n    {{c}}\n    cur ← nxt\n  endwhile\n  return prev"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": [
+        [
+          "prev ← cur",
+          "cur.next ← prev",
+          "nxt ← cur.next"
+        ],
+        [
+          "prev ← cur",
+          "nxt ← cur.next",
+          "cur.next ← prev"
+        ],
+        [
+          "cur.next ← prev",
+          "prev ← cur",
+          "nxt ← cur.next"
+        ],
+        [
+          "cur.next ← prev",
+          "nxt ← cur.next",
+          "prev ← cur"
+        ],
+        [
+          "nxt ← cur.next",
+          "prev ← cur",
+          "cur.next ← prev"
+        ],
+        [
+          "nxt ← cur.next",
+          "cur.next ← prev",
+          "prev ← cur"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 6,
+  "status": "draft"
+}

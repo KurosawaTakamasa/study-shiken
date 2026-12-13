@@ -7,6 +7,11 @@
   そのまま動く書き方にします（エンジンが受け付ける書き方は shared/pseudo/parser.ts の先頭のコメントを参照）。
 
   ■ 書き出すプログラムの並び
+      クラス: Counter                ← クラス（Python の class。メンバ変数の宣言・コンストラクタ・メソッドを字下げして並べる）
+        整数型: value
+        ○Counter(整数型: start)
+          …
+                                     ← 空行
       大域: 整数型: count            ← 関数から使われる外側の変数（「大域:」付き）
       整数型: i, s                   ← 外側だけで使う変数
                                      ← 空行
@@ -34,7 +39,7 @@
 
 import type { PyExpr, PyFor, PyStmt } from "./ast";
 import { fail } from "./errors";
-import { type Analyzer, type PyType, type Scope, UNKNOWN } from "./infer";
+import { type Analyzer, type ClassInfo, LIST_METHODS, type PyType, type Scope, scopeLabel, UNKNOWN } from "./infer";
 import {
   addConst,
   asFill,
@@ -135,6 +140,8 @@ class Emitter {
   private readonly used: Set<string>;
   /** Python の名前 → 擬似言語の名前（予約語と重なる名前だけ変える） */
   private readonly renames = new Map<string, string>();
+  /** メソッドごとの、名前の付け替え（メンバ変数と同じ名前の引数・変数。vname を参照） */
+  private readonly scopedRenames = new Map<Scope, Map<string, string>>();
 
   constructor(program: PyStmt[], analyzer: Analyzer, arrayBase: 0 | 1) {
     this.program = program;
@@ -149,7 +156,9 @@ class Emitter {
     for (const text of this.analyzer.notes) this.note(text, text);
 
     const blocks: Line[][] = [];
-    const functionBlocks = [...this.analyzer.functions.values()].map((scope) => this.emitFunction(scope));
+    // クラスを先に書く（そのあとの宣言「Counter: c」で、型の名前として使うので、読む人にも先に見せる）
+    for (const info of this.analyzer.classes.values()) blocks.push(this.emitClass(info));
+    const functionBlocks = [...this.analyzer.functions.values()].map((scope) => this.emitFunction(scope, 0));
 
     // 関数の外の文
     const moduleState = this.newState();
@@ -224,6 +233,39 @@ class Emitter {
     return result;
   }
 
+  /**
+   * 変数（引数を含む）の名前を、擬似言語の名前にする。ふつうは pname と同じ。
+   *
+   * メソッドの中で、メンバ変数と同じ名前の引数・変数があるときだけ、後ろに 0 を付けた名前に変えます。
+   *   def __init__(self, name):        ○Person(文字列型: name0)
+   *       self.name = name        →      name ← name0
+   * 擬似言語（実行エンジン）のメソッドの中では、メンバ変数を名前だけ（name）で読み書きし、
+   * 名前を探す順は「引数・その中の変数 → メンバ変数」です。同じ名前の引数があると、メンバ変数に届かなくなるためです。
+   * （0 を付けるのは、試験の問題の表の書き方「Point(整数型: x0, 整数型: y0)」に合わせています）
+   *
+   * @param name Python の名前
+   * @param scope その名前が書かれているスコープ
+   */
+  private vname(name: string, scope: Scope): string {
+    const cls = scope.cls ? this.analyzer.classes.get(scope.cls) : undefined;
+    // 親から引き継いだメンバ変数も、名前だけで書くので、同じように調べる（findMember）
+    if (!cls || !this.analyzer.findMember(cls, name) || !this.analyzer.isLocal(name, scope)) return this.pname(name);
+    const renames = this.scopedRenames.get(scope) ?? new Map<string, string>();
+    this.scopedRenames.set(scope, renames);
+    const cached = renames.get(name);
+    if (cached) return cached;
+    // もとのプログラムの名前と重ならなければよい（別のメソッドの name0 とは、変数の世界が別なので、同じ名前でかまわない）
+    let result = `${name}0`;
+    for (let n = 2; this.analyzer.allNames.has(result); n += 1) result = `${name}0_${n}`;
+    this.used.add(result);
+    renames.set(name, result);
+    this.note(
+      `member-rename-${name}`,
+      `メソッドの引数・変数 ${name} は，メンバ変数 ${name} と同じ名前なので，${result} に変えました（擬似言語では，メンバ変数を名前だけで書くため）`,
+    );
+    return result;
+  }
+
   /** 式の型 */
   private t(expr: PyExpr, ctx: Ctx): PyType {
     return this.analyzer.typeOf(expr, ctx.scope);
@@ -236,7 +278,8 @@ class Emitter {
    */
   private typeText(type: PyType, line: number): string {
     const names = { int: "整数型", float: "実数型", str: "文字列型", bool: "論理型", unknown: "整数型" };
-    const base = names[type.base];
+    // インスタンスの型は、クラスの名前そのもの（例：「Counter: c」「Counterの配列: list」）
+    const base = type.base === "obj" ? (type.cls ?? "") : names[type.base];
     if (type.dims === 0) return base;
     if (type.dims === 1) return `${base}の配列`;
     if (type.dims === 2) return `${base}の二次元配列`;
@@ -278,13 +321,13 @@ class Emitter {
     const parts: string[] = [];
     const line = scope.def?.line ?? 1;
     if (scope.def) {
-      for (const p of scope.params) parts.push(`引数 ${this.pname(p)}：${this.typeText(scope.types.get(p) ?? UNKNOWN, line)}`);
+      for (const p of scope.params) parts.push(`引数 ${this.vname(p, scope)}：${this.typeText(scope.types.get(p) ?? UNKNOWN, line)}`);
       if (scope.returnType) parts.push(`戻り値：${this.typeText(scope.returnType, line)}`);
     }
     for (const e of entries) parts.push(`${e.name}：${this.typeText(e.type, line)}`);
     if (parts.length === 0) return;
-    const head = scope.def ? `関数 ${this.pname(scope.def.name)} の型は，` : "型は，";
-    this.note(`types-${scope.name ?? ""}`, `${head}値と使われ方から推測しました（${parts.join("，")}）`);
+    const head = !scope.def ? "型は，" : scope.cls ? `${scopeLabel(scope)} の型は，` : `関数 ${this.pname(scope.def.name)} の型は，`;
+    this.note(`types-${scope.cls ?? ""}-${scope.name ?? ""}`, `${head}値と使われ方から推測しました（${parts.join("，")}）`);
   }
 
   /** 関数の外の変数の宣言（関数から使うものは「大域:」を付ける） */
@@ -310,37 +353,163 @@ class Emitter {
   // 関数
   // ---------------------------------------------------------------
 
-  /** 関数1つを書き出す：「○戻り値の型: 名前(型: 引数, …)」、宣言、中身 */
-  private emitFunction(scope: Scope): Line[] {
+  /**
+   * 関数（またはメソッド）1つを書き出す：「○戻り値の型: 名前(型: 引数, …)」、宣言、中身。
+   *
+   * @param scope 関数・メソッドのスコープ
+   * @param indent 「○」の行の字下げの段数（関数は 0、クラスの中のメソッドは 1）
+   * @returns 書き出した行。中身も引数もない __init__ は、書くことがないので空の配列
+   */
+  private emitFunction(scope: Scope, indent: number): Line[] {
     const def = scope.def;
     if (!def) return [];
+    const isInit = scope.cls !== null && def.name === "__init__";
     const state = this.newState();
-    const ctx: Ctx = { scope, state, indent: 1, shifted: [], activeLoops: [] };
+    const ctx: Ctx = { scope, state, indent: indent + 1, shifted: [], activeLoops: [] };
     this.emitBlock(def.body, ctx);
+    if (state.lines.length === 0 && scope.cls !== null && !isInit && !scope.returnType) {
+      // 中身が pass だけのメソッド（親クラスで「形だけ」決めておき、子クラスで上書きするもの）は、
+      // 擬似言語の手続に中身が1行以上いるので、「何もせずに戻る」return を1行だけ書く
+      this.push(ctx, "return", def.line);
+    }
     if (state.lines.length === 0) {
-      fail(def.line, `関数 ${def.name} の中身が空なので、訳せません（擬似言語の関数には、中身が1行以上いります）`);
+      // 中身が pass だけで引数もない __init__ は、コンストラクタを書かない（擬似言語では、なくてもインスタンスを作れる）。
+      // ただし、親クラスにコンストラクタがあるときは、書かないと親のものが使われてしまうので、訳さない
+      const parent = this.analyzer.classes.get(scope.cls ?? "")?.parent;
+      const parentInfo = parent ? this.analyzer.classes.get(parent) : undefined;
+      const inherited = parentInfo ? this.analyzer.findMethod(parentInfo, "__init__") : null;
+      if (isInit && scope.params.length === 0 && !inherited) return [];
+      const label = scope.cls ? scopeLabel(scope) : `関数 ${def.name}`;
+      fail(def.line, `${label} の中身が空なので、訳せません（擬似言語の関数には、中身が1行以上いります）`);
     }
 
     const params = scope.params
-      .map((p) => `${this.typeText(scope.types.get(p) ?? UNKNOWN, def.line)}: ${this.pname(p)}`)
+      .map((p) => `${this.typeText(scope.types.get(p) ?? UNKNOWN, def.line)}: ${this.vname(p, scope)}`)
       .join(", ");
     const ret = scope.returnType ? `${this.typeText(scope.returnType, def.line)}: ` : "";
-    const header: Line = { text: `○${ret}${this.pname(def.name)}(${params})`, line: def.line };
+    // コンストラクタ（__init__）は、クラスと同じ名前の手続にする（実行エンジンの決まり）
+    const name = isInit ? (scope.cls ?? "") : this.pname(def.name);
+    const header: Line = { text: `${"  ".repeat(indent)}○${ret}${name}(${params})`, line: def.line };
 
-    const locals = this.declaredNames(scope).map((name) => ({ name: this.pname(name), type: scope.types.get(name) ?? UNKNOWN }));
+    const locals = this.declaredNames(scope).map((n) => ({ name: this.vname(n, scope), type: scope.types.get(n) ?? UNKNOWN }));
     const entries = [...locals, ...state.extra];
     this.typeNote(scope, entries);
-    return [header, ...this.declarationLines(entries, "", 1, def.line), ...state.lines];
+    return [header, ...this.declarationLines(entries, "", indent + 1, def.line), ...state.lines];
+  }
+
+  // ---------------------------------------------------------------
+  // クラス
+  // ---------------------------------------------------------------
+
+  /**
+   * クラス1つを書き出す（書き方は、このアプリの決まり。shared/pseudo/parser.ts の先頭「クラスの宣言」）。
+   *
+   *   class Counter:                         クラス: Counter
+   *       def __init__(self, start):           整数型: value            ← メンバ変数（self.value）の宣言を先頭にまとめる
+   *           self.value = start        →
+   *       def add(self, n):                    ○Counter(整数型: start)   ← __init__ は、クラスと同じ名前のコンストラクタ
+   *           self.value += n                    value ← start           ← self.value は、名前だけ（value）で書く
+   *
+   *                                            ○add(整数型: n)
+   *                                              value ← value + n
+   *
+   * Python ではメンバ変数を宣言せず、self.x = 値 と代入したときにできます。
+   * 擬似言語では型を書いて宣言するので、型の推測（infer.ts）で集めたメンバ変数を、クラスの先頭に並べます。
+   *
+   * ■ 継承（書き方は shared/pseudo/parser.ts の先頭「クラスの継承」）
+   *   class Dog(Animal):                →  クラス: Dog（Animal を継承）
+   *       super().__init__(name)        →    super(name)        ← 親クラスのコンストラクタ（コンストラクタの中だけ）
+   *       super().show()                →    super.show()       ← 親クラスのメソッド
+   *   親から引き継いだメンバ変数は、子クラスでは宣言しません（子クラスで足したものだけを並べる）。
+   */
+  private emitClass(info: ClassInfo): Line[] {
+    this.note(
+      "class",
+      "class は，「クラス: 名前」の形にしました（メンバ変数はクラスの先頭にまとめて宣言し，self.x は x と書きます。__init__ は，クラスと同じ名前のコンストラクタにしました）",
+    );
+    const parentInfo = info.parent ? this.analyzer.classes.get(info.parent) : undefined;
+    if (parentInfo) {
+      this.note("inherit", "継承（class 子(親):）は，「クラス: 子（親 を継承）」の形にしました（super().__init__(…) は super(…)，super().名前(…) は super.名前(…) と書きます）");
+    }
+    const lines: Line[] = [{ text: `クラス: ${info.name}${parentInfo ? `（${parentInfo.name} を継承）` : ""}`, line: info.line }];
+    const members = [...info.members].map(([name, type]) => ({ name, type }));
+    for (const member of members) {
+      // 親と同じ名前のメンバ変数を、子クラスでもう一度宣言すると、実行エンジンでエラーになる。
+      // ふつうは型の推測が親のメンバ変数にまとめるので起こらないが、クラスの外から親の変数に足したとき（a.x = 1）などに起こりうる
+      if (parentInfo && this.analyzer.findMember(parentInfo, member.name)) {
+        fail(info.line, `メンバ変数 ${member.name} が、クラス ${info.name} とその親クラスの両方にあるので、訳せません（親クラスの __init__ の中で self.${member.name} = … と書いてください）`);
+      }
+      if (PSEUDO_RESERVED.has(member.name)) {
+        fail(info.line, `メンバ変数の名前 ${member.name} は、擬似言語では決まった意味のある語なので、訳せません（別の名前にしてください）`);
+      }
+    }
+    lines.push(...this.declarationLines(members, "", 1, info.line));
+    if (members.length > 0) {
+      const parts = members.map((m) => `${m.name}：${this.typeText(m.type, info.line)}`);
+      this.note(`types-members-${info.name}`, `クラス ${info.name} のメンバ変数の型は，値と使われ方から推測しました（${parts.join("，")}）`);
+    }
+    for (const scope of info.methods.values()) {
+      const method = this.emitFunction(scope, 1);
+      if (method.length === 0) continue;
+      if (lines.length > 1) lines.push({ text: "", line: 0 }); // メンバ変数・メソッドのあいだは、1行あける
+      lines.push(...method);
+    }
+    // 子クラスは、親から引き継いだものだけで成り立つので、中身がなくてもよい
+    if (lines.length === 1 && !parentInfo) {
+      fail(info.line, `クラス ${info.name} には、メンバ変数もメソッドの中身もないので、訳せません`);
+    }
+    return lines;
+  }
+
+  /**
+   * 式が、クラスのインスタンスのメソッドの呼出し（p.add(3)、self.add(3)）なら、書き出した文字列と、メソッドのスコープを返す。
+   * リストのメソッド（a.append(x) など）なら null。
+   * クラスにないメソッド・引数の数のまちがいは、ここでエラーにします。
+   */
+  private userMethod(expr: Extract<PyExpr, { kind: "method" }>, ctx: Ctx): { text: string; scope: Scope } | null {
+    const cls = this.analyzer.classOf(this.t(expr.target, ctx));
+    if (!cls) return null;
+    // super().名前(…)：expr.target が super() のとき、cls は親クラス（型の推測で、super() を親クラスのインスタンスとしている）
+    const viaSuper = this.analyzer.isSuper(expr.target);
+    // メソッドは「自分 → 親」の順に探す（引き継いだメソッドも呼べる）
+    const scope = this.analyzer.findMethod(cls, expr.name);
+    if (!scope) fail(expr.line, `クラス ${cls.name} に、メソッド ${expr.name} がありません`);
+    if (expr.name === "__init__") {
+      if (!viaSuper) fail(expr.line, "__init__ を直接呼ぶ形は訳せません（インスタンスは、クラスの名前( ) で作ります）");
+      // 擬似言語の super(…) は、コンストラクタの中でだけ書ける（実行エンジンの決まり）
+      if (ctx.scope.name !== "__init__") fail(expr.line, "super().__init__(…) は、__init__ の中でだけ訳せます");
+    }
+    if (expr.args.length !== scope.params.length) {
+      fail(expr.line, `${scopeLabel(scope)} の引数（self を除く）は ${scope.params.length} 個ですが、${expr.args.length} 個で呼び出しています`);
+    }
+    const args = expr.args.map((a) => this.ex(a, ctx).text).join(", ");
+    if (viaSuper) {
+      // super().__init__(n) → super(n)、super().show() → super.show()
+      return { text: expr.name === "__init__" ? `super(${args})` : `super.${expr.name}(${args})`, scope };
+    }
+    // self.add(3) は、名前だけ（add(3)）で呼ぶ。p.add(3) は、そのまま
+    const owner = this.isSelf(expr.target, ctx) ? "" : `${this.wrap(this.ex(expr.target, ctx), PREC.atom)}.`;
+    return { text: `${owner}${expr.name}(${args})`, scope };
+  }
+
+  /** 式が、メソッドの中の self（そのインスタンス自身）か */
+  private isSelf(expr: PyExpr, ctx: Ctx): boolean {
+    return expr.kind === "name" && expr.id === "self" && ctx.scope.cls !== null && !this.analyzer.isLocal("self", ctx.scope);
+  }
+
+  /** 式が、リストの pop（a.pop()・a.pop(0)）か。pop という名前のメソッドを持つクラスのインスタンスなら false */
+  private isListPop(expr: PyExpr, ctx: Ctx): expr is Extract<PyExpr, { kind: "method" }> {
+    return expr.kind === "method" && expr.name === "pop" && !this.analyzer.classOf(this.t(expr.target, ctx));
   }
 
   // ---------------------------------------------------------------
   // 文
   // ---------------------------------------------------------------
 
-  /** 文の並びを書き出す（def は別に書き出すので飛ばす） */
+  /** 文の並びを書き出す（def と class は別に書き出すので飛ばす） */
   private emitBlock(stmts: PyStmt[], ctx: Ctx): void {
     for (const stmt of stmts) {
-      if (stmt.kind !== "def") this.emitStmt(stmt, ctx);
+      if (stmt.kind !== "def" && stmt.kind !== "class") this.emitStmt(stmt, ctx);
     }
   }
 
@@ -383,7 +552,7 @@ class Emitter {
       case "return":
         if (!stmt.value) {
           this.push(ctx, "return", stmt.line);
-        } else if (stmt.value.kind === "method" && stmt.value.name === "pop") {
+        } else if (this.isListPop(stmt.value, ctx)) {
           const temp = this.allocTemp(this.t(stmt.value, ctx), 0, ctx);
           this.emitPop(stmt.value, temp, ctx, stmt.line);
           this.push(ctx, `return ${temp}`, stmt.line);
@@ -394,15 +563,19 @@ class Emitter {
       case "break":
         this.push(ctx, "繰返し処理を終了する", stmt.line);
         return;
+      case "note":
+        // 書き直し（desugar.ts）や構文解析が入れた知らせ。擬似言語の行は書かず、notes に足すだけ
+        this.note(stmt.key, stmt.text);
+        return;
       default:
         // pass と global は、擬似言語では書くことがない（global は宣言の「大域:」で表す）
         return;
     }
   }
 
-  /** 代入先（x、a[i]）を書き出す */
+  /** 代入先（x、a[i]、self.x）を書き出す */
   private target(target: PyExpr, ctx: Ctx): string {
-    if (target.kind === "name") return this.pname(target.id);
+    if (target.kind === "name") return this.vname(target.id, ctx.scope);
     return this.ex(target, ctx).text;
   }
 
@@ -416,7 +589,7 @@ class Emitter {
     if (stmt.targets.length === 1) {
       const value = stmt.values[0];
       const target = this.target(stmt.targets[0], ctx);
-      if (value.kind === "method" && value.name === "pop") {
+      if (this.isListPop(value, ctx)) {
         this.emitPop(value, target, ctx, stmt.line);
         return;
       }
@@ -425,10 +598,17 @@ class Emitter {
     }
 
     // まとめた代入：k 番目の値が、それより前に代入する変数を使っていたら、先に一時変数に取っておく
-    const roots = stmt.targets.map((target) => targetRoot(target)?.root ?? "");
+    // 代入先のもとの変数（a[i] なら a、self.x や p.x なら self・p）。
+    // メンバ変数は「どのインスタンスの x か」まで見分けず、同じ変数から始まる式なら「使っている」とみなす（安全な側に倒す）。
+    // もとの変数が分からない代入先（"" になる）があったら、それよりあとの値は、いつも一時変数に取っておく
+    const roots = stmt.targets.map((target) => {
+      let current = target;
+      while (current.kind === "index" || current.kind === "attr") current = current.target;
+      return current.kind === "name" ? current.id : "";
+    });
     const temps: (string | null)[] = stmt.values.map((value, k) => {
-      if (value.kind === "method") fail(stmt.line, "まとめた代入の中の pop() は訳せません（1つずつ代入してください）");
-      return roots.slice(0, k).some((root) => mentions(value, root)) ? "" : null;
+      if (this.isListPop(value, ctx)) fail(stmt.line, "まとめた代入の中の pop() は訳せません（1つずつ代入してください）");
+      return roots.slice(0, k).some((root) => root === "" || mentions(value, root)) ? "" : null;
     });
     let slot = 0;
     stmt.values.forEach((value, k) => {
@@ -488,7 +668,7 @@ class Emitter {
     }
   }
 
-  /** 式だけの文（print・関数の呼出し・append・pop）を書き出す */
+  /** 式だけの文（print・関数の呼出し・インスタンスのメソッドの呼出し・リストの append・insert・pop）を書き出す */
   private emitExprStmt(expr: PyExpr, ctx: Ctx, line: number): void {
     // 文字列だけの行（関数の説明 docstring など）は、何もしないので訳さない
     if (expr.kind === "str") return;
@@ -501,11 +681,36 @@ class Emitter {
       this.push(ctx, `${this.pname(expr.func)}(${args})`, line);
       return;
     }
+    if (expr.kind === "method" && expr.name === "__init__" && this.analyzer.isSuper(expr.target) && expr.args.length === 0) {
+      // super().__init__() と書いてあるが、親クラス（から上）に __init__ がないとき：呼ぶものがないので、何も書かない
+      const parent = this.analyzer.classOf(this.t(expr.target, ctx));
+      if (parent && !this.analyzer.findMethod(parent, "__init__")) return;
+    }
+    if (expr.kind === "method") {
+      // クラスのインスタンスのメソッド（p.add(3)、self.add(3)、super().show()）。値を返すメソッドでも、文として呼べる
+      const called = this.userMethod(expr, ctx);
+      if (called) {
+        this.push(ctx, called.text, line);
+        return;
+      }
+    }
     if (expr.kind === "method" && expr.name === "append") {
       if (expr.args.length !== 1) fail(line, "append には、追加する値を1つ渡します");
       if (this.t(expr.target, ctx).dims === 0) fail(line, "append は、リストにだけ使えます");
       const list = this.wrap(this.ex(expr.target, ctx), PREC.atom);
       this.push(ctx, `${list}の末尾に ${this.ex(expr.args[0], ctx).text} を追加する`, line);
+      return;
+    }
+    if (expr.kind === "method" && expr.name === "insert") {
+      // a.insert(0, x)：先頭に追加する（擬似言語の「a の先頭に x を追加する」）。
+      // 途中に差し込む insert(2, x) は、擬似言語に対応する書き方がないので訳さない
+      const position = expr.args[0];
+      if (expr.args.length !== 2 || !isIntLiteral(position) || position.value !== 0) {
+        fail(line, "insert は、insert(0, x)（先頭に追加する）の形だけ訳せます（末尾に追加するときは append を使ってください）");
+      }
+      if (this.t(expr.target, ctx).dims === 0) fail(line, "insert は、リストにだけ使えます");
+      const list = this.wrap(this.ex(expr.target, ctx), PREC.atom);
+      this.push(ctx, `${list}の先頭に ${this.ex(expr.args[1], ctx).text} を追加する`, line);
       return;
     }
     if (expr.kind === "method" && expr.name === "pop") {
@@ -560,7 +765,7 @@ class Emitter {
       return;
     }
     const first = call.args[0];
-    if (call.args.length === 1 && first.kind === "method" && first.name === "pop") {
+    if (call.args.length === 1 && this.isListPop(first, ctx)) {
       const temp = this.allocTemp(this.t(first, ctx), 0, ctx);
       this.emitPop(first, temp, ctx, line);
       this.push(ctx, `${temp} を出力する`, line);
@@ -568,6 +773,9 @@ class Emitter {
     }
     const items = call.args.map((arg) => {
       const type = this.t(arg, ctx);
+      if (type.base === "obj") {
+        fail(line, "クラスのインスタンスを、そのまま print する形は訳せません（print(p.x) のように、メンバ変数を出力してください）");
+      }
       if (type.dims > 0) this.note("print-list", "リストは，擬似言語では {1, 2, 3} の形で出力されます（Python では [1, 2, 3]）");
       else if (type.base === "bool") this.note("print-bool", "True・False は，擬似言語では true・false と出力されます");
       else if (type.base === "float") {
@@ -686,7 +894,7 @@ class Emitter {
    */
   private emitForEach(stmt: PyFor, ctx: Ctx): void {
     const iter = stmt.iter;
-    if (containsCall(iter) || !(iter.kind === "name" || iter.kind === "index")) {
+    if (containsCall(iter) || !(iter.kind === "name" || iter.kind === "index" || iter.kind === "attr")) {
       fail(
         stmt.line,
         "for x in … の … には、リストか文字列の変数を書いてください（for x in [1, 2, 3] のような形は、先にリストを変数に入れてください）",
@@ -699,6 +907,10 @@ class Emitter {
     let header: string;
     let pick: string;
     if (type.dims === 0 && type.base === "str") {
+      // x in s を開いた for（desugar.ts）は、1文字ずつ比べる形。"ab" in "cab" のような「文字列の中の文字列」は正しく調べられない
+      if (stmt.search) {
+        fail(stmt.line, "文字列の中に文字列があるかを調べる in は訳せません（in は、リストにだけ使えます）");
+      }
       header = `for (${index} を 1 から ${listText}の文字数 まで 1 ずつ増やす)`;
       pick = `${listText} の ${index} 文字目の文字`;
     } else if (type.dims > 0) {
@@ -730,7 +942,7 @@ class Emitter {
    */
   private loopVariable(stmt: PyFor, ctx: Ctx): string {
     const name =
-      stmt.target === "_" && !this.analyzer.underscoreRead ? this.allocIndexVar(ctx) : this.pname(stmt.target);
+      stmt.target === "_" && !this.analyzer.underscoreRead ? this.allocIndexVar(ctx) : this.vname(stmt.target, ctx.scope);
     if (ctx.activeLoops.includes(name)) {
       fail(stmt.line, `外側の for と同じ変数 ${stmt.target} を、内側の for でも使っているので、訳せません（別の名前にしてください）`);
     }
@@ -864,6 +1076,7 @@ class Emitter {
    *   数 x       → x ≠ 0           （not x なら x = 0）
    *   リスト a   → aの要素数 > 0   （not a なら aの要素数 = 0）
    *   文字列 s   → sの文字数 > 0   （not s なら sの文字数 = 0）
+   *   インスタンス p → p ≠ 未定義   （not p なら p = 未定義。連結リストの while node: など）
    *
    * @param positive false なら「not 式」の意味（空・0 のとき true）にする
    */
@@ -874,6 +1087,7 @@ class Emitter {
     if (type.dims > 0) text = `${this.wrap(out, PREC.atom)}の要素数 ${positive ? ">" : "="} 0`;
     else if (type.base === "str") text = `${this.wrap(out, PREC.atom)}の文字数 ${positive ? ">" : "="} 0`;
     else if (type.base === "int" || type.base === "float") text = `${this.wrap(out, PREC.add)} ${positive ? "≠" : "="} 0`;
+    else if (type.base === "obj") text = `${this.wrap(out, PREC.add)} ${positive ? "≠" : "="} 未定義`;
     else return fail(expr.line, "この値は、条件には使えません（比較の式で書いてください）");
     this.note("truthy", `Python の「while stack:」「if n:」のような条件は，「stackの要素数 > 0」「n ≠ 0」のような比較の式に直しました`);
     return { text, prec: PREC.rel };
@@ -902,8 +1116,31 @@ class Emitter {
         return { text: expr.value ? "true" : "false", prec: PREC.atom };
       case "none":
         return { text: "未定義", prec: PREC.atom };
-      case "name":
-        return { text: this.pname(expr.id), prec: PREC.atom };
+      case "name": {
+        if (this.isSelf(expr, ctx)) {
+          return fail(expr.line, "self を、そのまま値として使う形は訳せません（擬似言語には、self にあたる書き方がありません。self.x・self.メソッド( ) の形で使ってください）");
+        }
+        // メソッドの中では、名前だけで書くとメンバ変数が先に見つかる。同じ名前の外側の変数は読めなくなるので、訳さない
+        const own = ctx.scope.cls ? this.analyzer.classes.get(ctx.scope.cls) : undefined;
+        if (own && this.analyzer.findMember(own, expr.id) && !this.analyzer.isLocal(expr.id, ctx.scope)) {
+          fail(expr.line, `メソッドの中で、メンバ変数と同じ名前の外側の変数 ${expr.id} を使う形は訳せません（どちらかの名前を変えてください）`);
+        }
+        return { text: this.vname(expr.id, ctx.scope), prec: PREC.atom };
+      }
+      case "attr": {
+        // p.x（メンバ変数）。メソッドの中の self.x は、名前だけ（x）で書く
+        const cls = this.analyzer.classOf(this.t(expr.target, ctx));
+        if (!cls) return fail(expr.line, `「.${expr.name}」は、クラスのインスタンスのメンバ変数にだけ使えます`);
+        if (this.analyzer.isSuper(expr.target)) {
+          return fail(expr.line, `super().${expr.name} のように、super() からメンバ変数を読む形は訳せません（self.${expr.name} と書いてください）`);
+        }
+        if (!this.analyzer.findMember(cls, expr.name)) {
+          const hint = this.analyzer.findMethod(cls, expr.name) ? `${expr.name} はメソッドなので、${expr.name}( ) とかっこを付けて呼びます` : `self.${expr.name} = … で値を入れてから使います`;
+          return fail(expr.line, `クラス ${cls.name} に、メンバ変数 ${expr.name} がありません（${hint}）`);
+        }
+        if (this.isSelf(expr.target, ctx)) return { text: expr.name, prec: PREC.atom };
+        return { text: `${this.wrap(this.ex(expr.target, ctx), PREC.atom)}.${expr.name}`, prec: PREC.atom };
+      }
       case "list":
         return { text: `{${expr.elements.map((e) => this.ex(e, ctx).text).join(", ")}}`, prec: PREC.atom };
       case "grid":
@@ -923,11 +1160,22 @@ class Emitter {
         return this.exCompare(expr, ctx);
       case "call":
         return this.exCall(expr, ctx);
-      case "method":
+      case "method": {
+        const called = this.userMethod(expr, ctx);
+        if (called) {
+          if (!called.scope.returnType) {
+            fail(expr.line, `${scopeLabel(called.scope)} は値を返さない（return で値を返していない）ので、式の中では使えません`);
+          }
+          return { text: called.text, prec: PREC.atom };
+        }
         if (expr.name === "pop") {
           return fail(expr.line, "pop() は、x = a.pop()、return a.pop()、print(a.pop()) の形か、a.pop() だけを1行に書く形でだけ訳せます");
         }
-        return fail(expr.line, "append は、a.append(x) だけを1行に書く形で訳せます");
+        if (!LIST_METHODS.includes(expr.name)) {
+          return fail(expr.line, `メソッド ${expr.name}() は、そのメソッドを定義したクラスのインスタンスにだけ使えます`);
+        }
+        return fail(expr.line, `${expr.name} は、a.${expr.name}(…) だけを1行に書く形で訳せます`);
+      }
       case "index":
         return this.exIndex(expr, ctx);
       case "fstring":
@@ -1020,6 +1268,14 @@ class Emitter {
       }
       const args = expr.args.map((a) => this.ex(a, ctx).text).join(", ");
       return { text: `${this.pname(expr.func)}(${args})`, prec: PREC.atom };
+    }
+    if (expr.func === "super") {
+      return fail(expr.line, "super() は、super().__init__(…)・super().メソッド(…) の形でだけ訳せます");
+    }
+    if (this.analyzer.classes.has(expr.func)) {
+      // クラスの名前( )：インスタンスを作る（引数の数は、型の推測の checkCall で確かめてある）
+      const args = expr.args.map((a) => this.ex(a, ctx).text).join(", ");
+      return { text: `${expr.func}(${args})`, prec: PREC.atom };
     }
     const arg = expr.args[0];
     const argType = arg ? this.t(arg, ctx) : UNKNOWN;

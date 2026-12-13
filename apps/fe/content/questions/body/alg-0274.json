@@ -1,0 +1,133 @@
+{
+  "id": "alg-0274",
+  "source": "original",
+  "category": "algorithm",
+  "subCategory": "oop",
+  "difficulty": 3,
+  "theme": "状態を保存して元に戻すクラス（保存したのが同じインスタンスの参照か，写しか）",
+  "blocks": [
+    {
+      "t": "lead",
+      "text": "次のプログラム2の手続 main を呼び出したときの出力として，正しいものを解答群の中から選べ。"
+    },
+    {
+      "t": "p",
+      "text": "クラス Point は，平面上の位置を表す。クラス Robot は，位置を覚えておいて後でその位置に戻ることができるロボットを表す。Point 型及び Robot 型の変数には，インスタンスの参照が格納される。クラス Point の説明を表1に，クラス Robot の説明を表2に示す。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "種類",
+        "説明"
+      ],
+      "rows": [
+        [
+          "Point(整数型: x0, 整数型: y0)",
+          "コンストラクタ",
+          "x が x0，y が y0 のインスタンスを生成する。"
+        ],
+        [
+          "x",
+          "メンバ変数（整数型）",
+          "x 座標"
+        ],
+        [
+          "y",
+          "メンバ変数（整数型）",
+          "y 座標"
+        ],
+        [
+          "move(整数型: dx, 整数型: dy)",
+          "メソッド",
+          "x に dx を，y に dy を加える。"
+        ]
+      ],
+      "caption": "表1　クラス Point の説明"
+    },
+    {
+      "t": "table",
+      "head": [
+        "名前",
+        "種類",
+        "説明"
+      ],
+      "rows": [
+        [
+          "Robot()",
+          "コンストラクタ",
+          "pos に Point(0, 0) で生成したインスタンスの参照を，saved に未定義を設定したインスタンスを生成する。"
+        ],
+        [
+          "pos",
+          "メンバ変数（Point）",
+          "今の位置"
+        ],
+        [
+          "saved",
+          "メンバ変数（Point）",
+          "覚えておいた位置"
+        ],
+        [
+          "go，jump，mark，markCopy，back",
+          "メソッド",
+          "プログラム1に示す。"
+        ]
+      ],
+      "caption": "表2　クラス Robot の説明"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム1〕"
+    },
+    {
+      "t": "code",
+      "text": "○go(整数型: dx, 整数型: dy)   // クラス Robot のメソッド\n  pos.move(dx, dy)\n\n○jump(整数型: x, 整数型: y)   // クラス Robot のメソッド\n  pos ← Point(x, y)\n\n○mark()   // クラス Robot のメソッド\n  saved ← pos\n\n○markCopy()   // クラス Robot のメソッド\n  saved ← Point(pos.x, pos.y)\n\n○back()   // クラス Robot のメソッド\n  pos ← saved"
+    },
+    {
+      "t": "label",
+      "text": "〔プログラム2〕"
+    },
+    {
+      "t": "code",
+      "text": "○main()\n  Robot: r ← Robot()\n  r.go(2, 3)\n  r.mark()\n  r.go(1, 1)\n  r.back()\n  r.pos.x と r.pos.y をこの順にコンマ区切りで出力する   // 1回目の出力\n  r.markCopy()\n  r.go(5, 0)\n  r.back()\n  r.pos.x と r.pos.y をこの順にコンマ区切りで出力する   // 2回目の出力\n  r.go(0, 2)\n  r.jump(10, 10)\n  r.back()\n  r.pos.x と r.pos.y をこの順にコンマ区切りで出力する   // 3回目の出力"
+    },
+    {
+      "t": "choices",
+      "head": [
+        "1回目の出力",
+        "2回目の出力",
+        "3回目の出力"
+      ],
+      "rows": [
+        [
+          "2，3",
+          "2，3",
+          "2，3"
+        ],
+        [
+          "2，3",
+          "7，3",
+          "7，5"
+        ],
+        [
+          "3，4",
+          "3，4",
+          "3，4"
+        ],
+        [
+          "3，4",
+          "3，4",
+          "3，6"
+        ],
+        [
+          "3，4",
+          "8，4",
+          "8，6"
+        ]
+      ]
+    }
+  ],
+  "optionCount": 5,
+  "status": "draft"
+}
