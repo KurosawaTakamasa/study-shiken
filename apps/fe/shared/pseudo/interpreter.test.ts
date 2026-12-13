@@ -1034,6 +1034,59 @@ describe("問題プールの、クラスを使う問題を動かす", () => {
     // X の失敗：2回目（開いているのに施錠）、7回目・11回目（Y が開いている）。Y の失敗：3回目、6回目
     expect(result.output).toEqual(["3", "2", "施錠", "開"]);
   });
+
+  it("alg-0249（別々のクラスの同じ名前のメソッドが、1つのプログラムに並ぶ形）：そのままでは止まり、クラスごとに分ける方法を知らせる。分ければ動く（2026-12-13）", () => {
+    /*
+      問題文のプログラム1は、Source の next と Filter の next を「// クラス … のメソッド」の注釈で区別して並べている。
+      注釈だけでどのクラスのメソッドかを決めるのは、注釈の書き方が問題ごとに違うので、エンジンではしない。
+      代わりに、エラーの文で「クラス: 名前」で分ける書き方を知らせる（/playground に貼った人が直せるように）
+    */
+    const twoNexts = ["○整数型: next()   // クラス Source のメソッド", "  return 1", "", "○整数型: next()   // クラス Filter のメソッド", "  return 2"].join("\n");
+    const error = runError(twoNexts);
+    expect(error.kind).toBe("syntax");
+    expect(error.line).toBe(4);
+    expect(error.message).toContain("next が2回宣言されています");
+    expect(error.message).toContain("「クラス: 名前」");
+
+    // 説明どおりにクラスごとに分けて書けば動く（Filter の条件は、問題文の説明「m の倍数でない値は、返さずに捨てる」から書いた）
+    const split = [
+      "クラス: Source",
+      "  整数型の配列: data",
+      "  整数型: pos ← 1",
+      "  ○Source(整数型の配列: d)",
+      "    data ← d",
+      "  ○整数型: next()",
+      "    if (pos > dataの要素数)",
+      "      return −1",
+      "    endif",
+      "    pos ← pos + 1",
+      "    return data[pos − 1]",
+      "",
+      "クラス: Filter",
+      "  Source: src",
+      "  整数型: m",
+      "  ○Filter(Source: s, 整数型: k)",
+      "    src ← s",
+      "    m ← k",
+      "  ○整数型: next()",
+      "    整数型: v ← src.next()",
+      "    while ((v ≠ −1) and (v mod m ≠ 0))",
+      "      v ← src.next()",
+      "    endwhile",
+      "    return v",
+      "",
+      "○main()",
+      "  Source: s ← Source({2, 3, 5, 4, 9})",
+      "  Filter: f2 ← Filter(s, 2)",
+      "  Filter: f3 ← Filter(s, 3)",
+      "  f2.next() の戻り値を出力する",
+      "  f3.next() の戻り値を出力する",
+      "  f2.next() の戻り値を出力する",
+      "  f3.next() の戻り値を出力する",
+    ].join("\n");
+    // 2つの Filter が同じ Source を共有するので、片方が捨てた値（5）は、もう片方には渡らない
+    expect(runOk(split, { entry: { name: "main", args: [] } }).output).toEqual(["2", "3", "4", "9"]);
+  });
 });
 
 /*

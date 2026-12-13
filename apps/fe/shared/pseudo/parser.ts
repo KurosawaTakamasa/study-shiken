@@ -306,7 +306,16 @@ class Parser {
       if (this.isSym("○")) {
         const procedure = this.parseProcedure();
         if (program.procedures.some((p) => p.name === procedure.name)) {
-          fail("syntax", procedure.line, `手続・関数 ${procedure.name} が2回宣言されています`);
+          /*
+            問題文では、別々のクラスの同じ名前のメソッドを、1つのプログラムに「// クラス Source のメソッド」のような
+            注釈を付けて並べることがある（alg-0249）。そのまま貼ると、ここで止まるので、クラスごとに分けて書く方法を添える
+            （2026-12-13 に追加）
+          */
+          fail(
+            "syntax",
+            procedure.line,
+            `手続・関数 ${procedure.name} が2回宣言されています。別々のクラスのメソッドなら、「クラス: 名前」の行の下に字下げして、クラスごとに分けて書きます`,
+          );
         }
         program.procedures.push(procedure);
         continue;
