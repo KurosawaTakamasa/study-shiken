@@ -4,11 +4,12 @@
   （Cloudflare 移行の CF-5）
   ================================================================
   今の Lambda の部品 apps/fe/amplify/functions/_lib/cert.ts・cert-attempts.ts を、API の Worker に移したものです。
-  関数はどれも、最初に「どの試験か」（ExamId："clf" | "saa" | "aib" | "sc"）を受け取ります。
+  関数はどれも、最初に「どの試験か」（ExamId："clf" | "saa" | "aib" | "sc" | "gk"）を受け取ります。
   情報処理安全確保支援士（sc ＝ 科目A-2。2026-12-05）も、同じ関数・同じ表で扱います（記号が ア〜エ なのは試験の設定の labels で決まる）。
+  G検定（gk。2026-12-13 の GK-4）も同じです（記号は A〜D の4つ。docs/spec/21-g-kentei.md）。
 
   ■ 問題は Worker に同梱している
-    問題（問題文・正解・解説）と回の組は、DB ではなく src/content/clf-pool.json・saa-pool.json・aib-pool.json・sc-pool.json から読みます（AI Business Strategist の aib は 2026-12-03、情報処理安全確保支援士の sc は 2026-12-05 に足した）。
+    問題（問題文・正解・解説）と回の組は、DB ではなく src/content/clf-pool.json・saa-pool.json・aib-pool.json・sc-pool.json・gk-pool.json から読みます（AI Business Strategist の aib は 2026-12-03、情報処理安全確保支援士の sc は 2026-12-05、G検定の gk は 2026-12-13 に足した）。
     これらは packages/cert-core の回を組むスクリプト（npm run sets:build -w @study-shiken/cert-core -- --exam clf）が作るファイルで、
     出してよい問題（reviewed・published）だけが入っています（CLAUDE.md のルール6）。
 
@@ -34,6 +35,7 @@ import clfPoolJson from "../content/clf-pool.json";
 import saaPoolJson from "../content/saa-pool.json";
 import aibPoolJson from "../content/aib-pool.json";
 import scPoolJson from "../content/sc-pool.json";
+import gkPoolJson from "../content/gk-pool.json";
 import { parseJson, toBool } from "./db";
 import { ApiError } from "./errors";
 
@@ -45,7 +47,8 @@ export type CertPoolQuestion = PoolQuestion;
   JSON の読み込みは配列の中の文字を string としか見ないので、型を付け直します（as unknown as ＝ 型を言い直す書き方）。
   Partial（＝ すべての試験の分がそろっていなくてよい型）にしているのは、試験の設定（cert-core）に先に足して、
   API で出すのはあとにする試験があるためです。G検定（gk。2026-12-12）は、問題作りのために設定だけ先に足しました。
-  API で出すのは画面を作るとき（docs/spec/21-g-kentei.md の GK-4）で、それまではここに書かず、requireExam が断ります。
+  画面を作る GK-4（2026-12-13。docs/spec/21-g-kentei.md）で、下の gk を足しました。
+  これからも、設定だけ先に足した試験は、ここに書くまで requireExam が断ります（出すつもりのない試験の記録が D1 に入らないように）。
 */
 const POOLS: Readonly<Partial<Record<ExamId, PoolFile>>> = {
   clf: clfPoolJson as unknown as PoolFile,
@@ -54,13 +57,15 @@ const POOLS: Readonly<Partial<Record<ExamId, PoolFile>>> = {
   aib: aibPoolJson as unknown as PoolFile,
   // 情報処理安全確保支援士 科目A-2（2026-12-05）。問題がそろって回を組むまでは、回も問題も空のファイル（AIB の最初と同じ）
   sc: scPoolJson as unknown as PoolFile,
+  // G検定（2026-12-13 の GK-4）。reviewed の 165問から、模擬試験 第1回（145問）と分野別の練習の回を組んだファイル
+  gk: gkPoolJson as unknown as PoolFile,
 };
 
 /**
  * 画面から届いた試験の ID を確かめる。知らない値・まだ API で出していない試験なら例外にする（その先の処理をさせない）。
  *
  * @param value 画面から届いた値
- * @returns 試験の ID（"clf" | "saa" | "aib" | "sc"。同梱したファイルがある試験だけ）
+ * @returns 試験の ID（"clf" | "saa" | "aib" | "sc" | "gk"。同梱したファイルがある試験だけ）
  */
 export function requireExam(value: unknown): ExamId {
   const exam = parseExamId(value);

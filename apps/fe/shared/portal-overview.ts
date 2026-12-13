@@ -14,7 +14,9 @@
 import type { InProgressItem } from "./in-progress";
 
 /** 試験の ID（入口の apps/portal/src/lib/exams.ts の id と同じ） */
-export type PortalExamId = "fe" | "aif" | "clf" | "saa" | "aib" | "sc"; // clf・saa・aib は AWS 認定（AWS-7。aib は 2026-12-03 に足した）。sc は情報処理安全確保支援士 科目A-2（2026-12-05）
+export type PortalExamId = "fe" | "aif" | "clf" | "saa" | "aib" | "sc" | "gk"; // clf・saa・aib は AWS 認定（AWS-7。aib は 2026-12-03 に足した）。sc は情報処理安全確保支援士 科目A-2（2026-12-05）
+// gk は G検定（2026-12-13 の GK-4）。入口の試験の一覧（packages/roadmap の nodes.ts）では id が "g-kentei" なので、gk だけは exams.ts の id と違う。
+// 公開の前（g-kentei が planned）の間は、入口に G検定のカードがないので、examEntry("gk") は undefined になり、入口の画面には出ない
 
 /** 試験1つ分の状況 */
 export type PortalExamOverview = {

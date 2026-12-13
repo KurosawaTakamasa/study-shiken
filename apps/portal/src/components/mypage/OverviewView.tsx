@@ -68,6 +68,7 @@ import { buttonClass } from "@/components/ui/Button";
 import { Notice } from "@/components/ui/Card";
 import { examHref, type ExamEntry } from "@/lib/exams";
 import {
+  artMotifOfExam,
   examEntry,
   examMyPageUrl,
   examShortLabel,
@@ -78,6 +79,7 @@ import {
   PASS_HEADING,
   passProgress,
   passView,
+  roadmapIdOfExam,
   sortByRecent,
 } from "@/lib/mypage-format";
 
@@ -176,7 +178,7 @@ function InProgressSection({ overview, titleId, testId, mobile = false }: { over
         items={items}
         testId={testId}
         labelOf={(i) => examShortLabel(i.exam)}
-        artOf={(i) => i.exam}
+        artOf={(i) => artMotifOfExam(i.exam)}
         colorOf={(i) => `var(--color-exam-${i.exam})`}
       />
     </section>
@@ -203,8 +205,9 @@ function roadmapSteps(rows: Row[]): { steps: NextStep[]; lead?: string } {
   if (!latest) return { steps: [] };
   const steps = recommendNext({
     where: "mypage",
-    exam: latest.item.exam,
-    studied: rows.map((r) => r.item.exam),
+    // 道の ID に読みかえる（G検定は記録では "gk"、道では "g-kentei"。mypage-format.ts の roadmapIdOfExam）
+    exam: roadmapIdOfExam(latest.item.exam),
+    studied: rows.map((r) => roadmapIdOfExam(r.item.exam)),
     exclude: rows.flatMap((r) => r.item.next.map((n) => n.href)),
   });
   return { steps, lead: `いちばん最近解いた${examShortLabel(latest.item.exam)}から、次に進む道です。` };
@@ -290,7 +293,7 @@ function MobileOverview({
                       caption="の記録"
                       color={`var(--color-exam-${entry.id})`}
                       // 絵柄：その試験のモチーフと、記録の模様（輪）。ExamArt.tsx（2026-12-06）
-                      art={item.exam}
+                      art={artMotifOfExam(item.exam)}
                       kind="record"
                       seed={i}
                     />

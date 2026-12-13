@@ -104,10 +104,10 @@ async function insertAifAttempt(
   );
 }
 
-/** AWS 認定（CLF・SAA・AIB）と情報処理安全確保支援士（SC）の受験を1回分入れる。どの行にも試験の ID（exam）を入れる */
+/** AWS 認定（CLF・SAA・AIB）と情報処理安全確保支援士（SC）・G検定（GK）の受験を1回分入れる。どの行にも試験の ID（exam）を入れる */
 async function insertCertAttempt(
   userId: string,
-  exam: "clf" | "saa" | "aib" | "sc",
+  exam: "clf" | "saa" | "aib" | "sc" | "gk",
   setId: string,
   mode: "mock" | "practice",
   domain: number,
@@ -188,6 +188,12 @@ beforeAll(async () => {
     回のファイルは問題がそろうまで空なので、「次にやること」は勧めない（回がない）。
   */
   await insertCertAttempt("p-sc", "sc", "sc-p3-01", "practice", 3, 6, 10);
+
+  /*
+    G検定だけ（分野3の練習 第1回を10問・6問正解。2026-12-13 の GK-4）。
+    G検定は回のファイルがある（模擬試験1回・練習14回）ので、「次にやること」に G検定の回が出る。
+  */
+  await insertCertAttempt("p-gk", "gk", "gk-p3-01", "practice", 3, 6, 10);
 
   // 全部（4つの試験を少しずつ。連続学習日数は1つ）
   await insertFeSingle("p-all", FE_QUESTION, false);
@@ -341,6 +347,24 @@ describe("情報処理安全確保支援士（SC。2026-12-05）", () => {
     expect(sc.weak).toEqual({ label: "ネットワークセキュリティ", rate: 60 });
     // リンクがあるなら SC のサイトだけ（回のファイルが空の間は、勧める回がない）
     expect(sc.next.every((n) => n.href.startsWith("http://localhost:3008/"))).toBe(true);
+  });
+});
+
+describe("G検定（GK。2026-12-13 の GK-4）", () => {
+  it("G検定だけ解いた人は、G検定の1枚だけ。分野の名前は G検定の10分野のもの。リンクは G検定のサイト（GK_ORIGIN）だけ", async () => {
+    const o = await overviewOf("p-gk");
+    expect(o.exams.map((e) => e.exam)).toEqual(["gk"]);
+    const gk = card(o, "gk");
+    expect(gk).toMatchObject({ answeredCount: 10, attemptCount: 1, recentRate: 60, pass: null });
+    expect(gk.weak).toEqual({ label: "機械学習の概要", rate: 60 });
+    // 次にやることは G検定の回だけ（ほかの試験の回が混ざらない。手元の G検定のサイトは 3009 番）
+    // （間違えた問題の解き直し → 苦手な分野3の練習の、まだ受けていない第2回 → 模擬試験の第1回）
+    expect(gk.next.map((n) => n.href)).toEqual([
+      "http://localhost:3009/single",
+      "http://localhost:3009/sets/gk-p3-02",
+      "http://localhost:3009/sets/gk-mock-01",
+    ]);
+    expect(JSON.stringify(o)).not.toMatch(KEY_FIELDS);
   });
 });
 

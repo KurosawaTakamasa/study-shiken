@@ -66,6 +66,8 @@ export const DEFAULT_ORIGINS = {
   aib: "https://aib.study-shiken.com",
   // 情報処理安全確保支援士 科目A-2（2026-12-05。docs/spec/15-sc.md）
   sc: "https://sc.study-shiken.com",
+  // G検定（2026-12-13 の GK-4。docs/spec/21-g-kentei.md 1章の決定 Q1）
+  gk: "https://gkentei.study-shiken.com",
 } as const;
 
 /** 「最近の正答率」に使う受験の数（新しいほうから） */
@@ -370,9 +372,12 @@ export type CertInput = {
  */
 export function certOverview(input: CertInput): PortalExamOverview | null {
   const { spec, attempts, history, sets, origin } = input;
-  // G検定（gk）は、試験の設定だけ先に足した（2026-12-12）。入口のマイページに出すのはサイトを作るとき（docs/spec/21-g-kentei.md の GK-4）
+  /*
+    G検定（gk）は、試験の設定だけ先に足したとき（2026-12-12）はここで null にしていた。
+    サイトと API を作った GK-4（2026-12-13）で、ほかの試験と同じく1枚を作るようにした（PortalExamId に gk を足した）。
+    入口の画面に出るのは、入口の試験の一覧（roadmap の g-kentei）が公開（GK-6）になってから（入口の examEntry が見つけられないうちは出さない）。
+  */
   const exam = spec.id;
-  if (exam === "gk") return null;
   if (attempts.length === 0 && history.length === 0) return null;
 
   const stats = summarizeCertStats(spec, attempts);

@@ -1,0 +1,38 @@
+{
+  "name": "gk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "G検定（JDLA Deep Learning for GENERAL）の演習アプリ（gkentei.study-shiken.com。docs/spec/21-g-kentei.md）。画面の部品は AWS 認定・支援士と共有（packages/cert-ui）。2026-12-13 の GK-4 で作った",
+  "scripts": {
+    "dev": "next dev -p 3009",
+    "build": "next build",
+    "start": "next start -p 3009",
+    "lint": "eslint",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "deploy:dev": "test -n \"$DEV_WORKERS_DEV\" && NEXT_PUBLIC_SITE_ENV=dev NEXT_PUBLIC_PORTAL_ORIGIN=https://study-shiken-portal-dev.$DEV_WORKERS_DEV opennextjs-cloudflare build && opennextjs-cloudflare deploy --env dev",
+    "content:build-sets": "npm run sets:build -w @study-shiken/cert-core -- --exam gk"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "@study-shiken/ui": "*",
+    "@study-shiken/cert-core": "*",
+    "@study-shiken/cert-ui": "*",
+    "@study-shiken/roadmap": "*"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^5.1.0",
+    "@opennextjs/cloudflare": "^1.20.19"
+  }
+}

@@ -74,6 +74,8 @@
   --color-exam-saa-ink: #3249b8;
   --color-exam-aib: #7fa11c; /*      AI ビジネスストラテジスト … 若草 */
   --color-exam-aib-ink: #546c0b;
+  --color-exam-gk: #d4a017; /*       G検定 … 山吹（2026-12-13 の GK-4。AWS の試験ではないので黄色の系統を使える。brand.md の 8章） */
+  --color-exam-gk-ink: #7d5c00;
   --color-exam-joho1: #e0607a; /*    共通テスト 情報Ⅰ … 珊瑚 */
   --color-exam-joho1-ink: #b23652;
   --color-exam-bio: #3fa156; /*      高校生物 … 緑 */

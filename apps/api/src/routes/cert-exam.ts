@@ -18,8 +18,8 @@
     submitCertSingle  … 1問ずつのモードの採点（記録を残し、正解・解説を返す）   ← Lambda cert-submit-single
     getCertMyStats    … マイページの成績（受験の履歴・分野別・1問ずつの記録）   ← Lambda cert-get-my-stats
 
-  どの操作も、引数に試験の ID（exam："clf" | "saa" | "aib" | "sc"）を受け取り、lib/cert.ts の requireExam で確かめます。
-  問題・正解・解説は DB ではなく Worker に同梱したファイル（src/content/clf-pool.json・saa-pool.json・aib-pool.json・sc-pool.json）から読みます。
+  どの操作も、引数に試験の ID（exam："clf" | "saa" | "aib" | "sc" | "gk"）を受け取り、lib/cert.ts の requireExam で確かめます。
+  問題・正解・解説は DB ではなく Worker に同梱したファイル（src/content/clf-pool.json・saa-pool.json・aib-pool.json・sc-pool.json・gk-pool.json）から読みます。
   解答の記号は試験ごとに違う（AWS は A〜E、情報処理安全確保支援士 sc は ア〜エ）ので、parseAnswerMap には試験の設定の labels を渡します。
 
   ■ 今の Lambda との違い
@@ -453,7 +453,7 @@ certRoutes.post("/getCertResume", async (c) => {
  * ホームの「あなたの欄」の「続きから」と、マイページの「解いている途中」に使います（2026-12-06）。
  * 前は画面が「次の模擬試験」1回だけに getCertResume を聞いていたので、ほかの回の途中は出せませんでした。
  *
- * 受け取る値：{ exam }（"clf"・"saa"・"aib"・"sc"）
+ * 受け取る値：{ exam }（"clf"・"saa"・"aib"・"sc"・"gk"）
  * 返す値：InProgressItem の配列（apps/fe/shared/in-progress.ts。最後に触った日時の新しい順）
  *         選んだ答えの中身・正解・解説は返さず、答えた数と全部の数だけ（lib/in-progress.ts の説明）
  *

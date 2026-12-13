@@ -17,7 +17,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 const START = "/* ==== view-mode.css の写しの始まり";
 const END = "/* ==== view-mode.css の写しの終わり ==== */";
 /** 写しを入れるアプリ（Tailwind を使うすべてのアプリ） */
-const APPS = ["portal", "fe", "aif", "clf", "saa", "aib", "sc", "joho1", "bio"];
+const APPS = ["portal", "fe", "aif", "clf", "saa", "aib", "sc", "gk", "joho1", "bio"];
 
 /**
  * 文字の中から、写しの始まりから終わりまで（終わりの行を含む）を取り出す。

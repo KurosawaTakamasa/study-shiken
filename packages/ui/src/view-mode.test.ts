@@ -20,7 +20,7 @@ function block(text: string): string | null {
 
 describe("view-mode.css の写し", () => {
   const source = block(readFileSync(join(ROOT, "packages/ui/src/view-mode.css"), "utf8"));
-  for (const app of ["portal", "fe", "aif", "clf", "saa", "aib", "sc", "joho1", "bio"]) {
+  for (const app of ["portal", "fe", "aif", "clf", "saa", "aib", "sc", "gk", "joho1", "bio"]) {
     it(`${app} の globals.css の写しが、もとと同じ`, () => {
       expect(source).not.toBeNull();
       expect(block(readFileSync(join(ROOT, "apps", app, "src/app/globals.css"), "utf8"))).toBe(source);

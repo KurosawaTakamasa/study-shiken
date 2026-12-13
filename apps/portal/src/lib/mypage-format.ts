@@ -30,6 +30,9 @@
 
 import type { PortalExamId, PortalExamOverview } from "../../../fe/shared/portal-overview";
 
+import type { ExamId as RoadmapExamId } from "@study-shiken/roadmap/nodes";
+import type { ArtMotif } from "@study-shiken/ui/ExamArt";
+
 import { EXAMS, type ExamEntry } from "./exams";
 
 /** 合格の目安の、画面に出す文 */
@@ -74,6 +77,12 @@ export const FE_PASS_NOTE =
 export const SC_PASS_NOTE = "本番の科目A-2 は100点満点で60点以上が基準点です。このサイトでは、正答率 60% を目安にしています。";
 
 /**
+ * G検定の目安についての注記（2026-12-13 の GK-4。docs/spec/21-g-kentei.md 2章）。
+ * G検定は、JDLA が合格基準を公開していないので、本番の点数の話はせず、「このサイトの目安」であることだけを書く。
+ */
+export const GK_PASS_NOTE = "G検定の本番の合格基準は公開されていません。このサイトでは、正答率 70% を目安にしています。";
+
+/**
  * AWS 認定（AWS AI・CLF・SAA・AIB）の目安についての注記。
  * 2026-12-06 までは「本番の 700/1000」と全部の AWS の試験で同じ数字を出していたが、SAA の本番の合格スコアは 720 なので、
  * 試験ごとの値（API が返す scaledPassScore。値は試験の設定 ExamSpec と AWS AI の定数に持つ）を入れるようにした（H-1）。
@@ -95,7 +104,8 @@ export function awsPassNote(scaledPassScore: number | undefined): string {
  * @returns 注記の文
  */
 function passNote(exam: PortalExamId, pass: NonNullable<PortalExamOverview["pass"]>): string {
-  const specific = exam === "fe" ? FE_PASS_NOTE : exam === "sc" ? SC_PASS_NOTE : awsPassNote(pass.scaledPassScore);
+  // G検定（gk）は AWS の「換算スコア」の文にしない（本番の合格基準が公開されていないため。GK_PASS_NOTE）
+  const specific = exam === "fe" ? FE_PASS_NOTE : exam === "sc" ? SC_PASS_NOTE : exam === "gk" ? GK_PASS_NOTE : awsPassNote(pass.scaledPassScore);
   return `${PASS_NOT_OFFICIAL}${specific}`;
 }
 
@@ -167,6 +177,7 @@ const SHORT_LABELS: Record<PortalExamId, string> = {
   clf: "CLF",
   saa: "SAA",
   aib: "AIB",
+  gk: "G検定", // 2026-12-13 の GK-4
 };
 
 /**
@@ -200,7 +211,8 @@ export function examMyPageUrl(entry: ExamEntry): string {
  * 型チェック（npm run build）がエラーで知らせてくれるようにするためです（配列だと、書き忘れても気づけない）。
  * 共通テスト（情報Ⅰ・生物基礎）は登録なしで使うサイトで、記録はその端末の中だけなので、ここには入りません。
  */
-const RECORDED: Record<PortalExamId, true> = { fe: true, sc: true, clf: true, aif: true, saa: true, aib: true };
+// gk（G検定。2026-12-13）は記録が残るが、入口の一覧の id は "g-kentei" なので、公開（GK-6）で id のつなぎ方を決めるまで、入口には出ない
+const RECORDED: Record<PortalExamId, true> = { fe: true, sc: true, clf: true, aif: true, saa: true, aib: true, gk: true };
 
 /**
  * その試験の記録がアカウントに残るか（＝入口のマイページに出せる試験か）。
@@ -298,4 +310,27 @@ export function notStartedExams(studying: PortalExamOverview[], exams: ExamEntry
  */
 export function guestOnlyExams(exams: ExamEntry[] = EXAMS): ExamEntry[] {
   return exams.filter((e) => e.status === "open" && !isRecordedExam(e.id));
+}
+
+/**
+ * 記録の試験の ID を、ページの絵柄（packages/ui の ExamArt）の模様の名前にする（2026-12-13 の GK-4）。
+ * G検定（gk）は、まだ絵柄の模様がない（packages/cert-ui の artMotifOf と同じ）ので undefined（模様なしで出す）。
+ * ほかの試験は、記録の ID と模様の名前が同じ文字。
+ *
+ * @param exam 記録の試験の ID
+ * @returns 模様の名前。ない試験は undefined
+ */
+export function artMotifOfExam(exam: PortalExamId): ArtMotif | undefined {
+  return exam === "gk" ? undefined : exam;
+}
+
+/**
+ * 記録の試験の ID を、道（packages/roadmap）の試験の ID にする（2026-12-13 の GK-4）。
+ * G検定だけは、記録では短い "gk"、道では先に予定として入っていた "g-kentei" なので読みかえる（packages/cert-ui の roadmapExamOf と同じ）。
+ *
+ * @param exam 記録の試験の ID
+ * @returns 道の試験の ID
+ */
+export function roadmapIdOfExam(exam: PortalExamId): RoadmapExamId {
+  return exam === "gk" ? "g-kentei" : exam;
 }

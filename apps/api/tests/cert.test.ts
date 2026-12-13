@@ -769,3 +769,111 @@ describe("AIB（試験の取り違え）", () => {
     expect(r.json.history).toEqual([]);
   });
 });
+
+/*
+  G検定（gk。2026-12-13 の GK-4 で API に足した。docs/spec/21-g-kentei.md）。
+  上の describe.each(["clf", "saa"]) は、模擬試験の第2回（65問）があることを前提にしているので、G検定（模擬試験は第1回だけ・145問・100分・
+  4択）は、ここで別に確かめます。確かめること：
+    1. ゲストは使えない（401）
+    2. 採点の前の結果（start・single）に、正解・解説が混ざらない（CLAUDE.md のルール1）。選択肢は A〜D の4つ
+    3. 提出するとサーバーで採点し、G検定の記録（exam = 'gk'）として残る。マイページは本人の分だけ
+    4. 模擬試験の第1回は 145問・100分（時間はサーバーが決める）
+    5. 試験の取り違え：G検定の操作にほかの試験の回・問題・受験を渡しても、ほかの試験の操作に G検定の回・問題を渡しても見つからない。
+       記録も試験ごとに分かれる
+*/
+describe("G検定（gk）", () => {
+  const exam = "gk";
+  const spec = getExamSpec(exam);
+  const member = "gk-member";
+  const other = "gk-other";
+
+  it("ゲストは G検定の操作も使えない（401）", async () => {
+    for (const [op, body] of OPS) {
+      const r = await api.call(op, { ...body, exam });
+      expect(r.status, op).toBe(401);
+    }
+  });
+
+  it("練習を始めると問題文だけ（4択）が返り、提出するとサーバーで採点して、G検定の記録として残る", async () => {
+    const r = await api.call<Started>("startCertSession", { exam, setId: "gk-p1-01" }, member);
+    expect(r.status).toBe(200);
+    const started = r.json;
+    expect(started.exam).toBe("gk");
+    expect(started.questions).toHaveLength(spec.practice.total);
+    expect(started.deadline).toBeNull();
+    // 正解・解説が入っていない。G検定は A〜D の4択・1つ選ぶ
+    expect(JSON.stringify(started)).not.toMatch(KEY_FIELDS);
+    expect(started.questions.every((q) => q.choices.length === 4 && q.answerCount === 1 && q.id.startsWith("gk-"))).toBe(true);
+
+    // 正解どおりに答えると 100%（正解は、テストの中で同梱のファイルから読む。画面には届かない値）
+    const answers = Object.fromEntries(started.questions.map((q) => [q.id, getCertQuestion("gk", q.id)!.answer]));
+    const s = await api.call<Submitted>("submitCertAttempt", { exam, sessionId: started.sessionId, answers }, member);
+    expect(s.status).toBe(200);
+    expect(s.json).toMatchObject({ exam: "gk", setId: "gk-p1-01", total: 10, correct: 10, rate: 100, passed: true });
+    // 採点のあとにだけ、正解・解説が返る
+    expect(s.json.items.every((i) => i.explanation.length > 0 && i.answer.length === 1)).toBe(true);
+    expect(await count("CertAttempt WHERE id = ? AND exam = 'gk' AND userId = ?", s.json.attemptId, member)).toBe(1);
+    expect(await count("CertAnswerHistory WHERE attemptId = ? AND exam = 'gk'", s.json.attemptId)).toBe(10);
+
+    // マイページ：本人の分だけ。他人には出ない
+    const mine = await api.call<MyStats>("getCertMyStats", { exam }, member);
+    expect(mine.json.exam).toBe("gk");
+    expect(mine.json.history.some((h) => h.id === s.json.attemptId)).toBe(true);
+    expect(JSON.stringify(mine.json)).not.toMatch(KEY_FIELDS);
+    const others = await api.call<MyStats>("getCertMyStats", { exam }, other);
+    expect(others.json.attemptCount).toBe(0);
+    // 他人の受験は見直せない（ないときと同じ 404）
+    expect((await api.call("getCertReview", { exam, attemptId: s.json.attemptId }, other)).status).toBe(404);
+  });
+
+  it("模擬試験の第1回は 145問・100分（本文の minutes・deadline は使わない）。第2回はまだない", async () => {
+    const r = await api.call<Started>("startCertSession", { exam, setId: "gk-mock-01", minutes: 9999, deadline: "2999-01-01T00:00:00.000Z" }, member);
+    expect(r.status).toBe(200);
+    expect(r.json.questions).toHaveLength(145);
+    expect(r.json.minutes).toBe(100);
+    expect(Date.parse(r.json.deadline!) - Date.parse(r.json.startedAt)).toBe(100 * 60_000);
+    expect(JSON.stringify(r.json)).not.toMatch(KEY_FIELDS);
+    expect((await api.call("startCertSession", { exam, setId: "gk-mock-02" }, member)).status).toBe(404);
+  });
+
+  it("1問ずつ：問題文だけが返り、採点すると正解・解説が返って記録に残る", async () => {
+    const single = await api.call<{ questions: Q[]; domainCounts: Record<string, number> }>("getCertSingle", { exam, domains: [9] }, member);
+    expect(single.status).toBe(200);
+    expect(single.json.questions.length).toBeGreaterThan(0);
+    expect(single.json.questions.every((q) => q.domain === 9 && q.choices.length === 4)).toBe(true);
+    expect(JSON.stringify(single.json)).not.toMatch(KEY_FIELDS);
+    // 分野は10（G検定の設定どおり）
+    expect(Object.keys(single.json.domainCounts)).toHaveLength(10);
+
+    const q = single.json.questions[0];
+    // A〜D 以外の記号（E）は、G検定では選べない
+    expect((await api.call("submitCertSingle", { exam, questionId: q.id, answer: ["E"] }, member)).status).toBe(400);
+    const graded = await api.call<Item>("submitCertSingle", { exam, questionId: q.id, answer: ["A"] }, member);
+    expect(graded.status).toBe(200);
+    expect(graded.json.explanation.length).toBeGreaterThan(0);
+    expect(await count("CertAnswerHistory WHERE userId = ? AND exam = 'gk' AND questionId = ?", member, q.id)).toBe(1);
+  });
+
+  it("試験の取り違え：G検定の操作にほかの試験の回・問題を渡しても、ほかの試験の操作に G検定の回・問題を渡しても見つからない", async () => {
+    const who = "gk-mixup";
+    for (const setId of ["clf-p1-01", "aib-p1-01", "sc-p1-01"]) {
+      expect((await api.call("startCertSession", { exam, setId }, who)).status, setId).toBe(404);
+    }
+    expect((await api.call("submitCertSingle", { exam, questionId: "aib-0001", answer: ["A"] }, who)).status).toBe(404);
+    for (const other of ["clf", "saa", "aib", "sc"] as const) {
+      expect((await api.call("startCertSession", { exam: other, setId: "gk-p1-01" }, who)).status, other).toBe(404);
+      expect((await api.call("submitCertSingle", { exam: other, questionId: "gk-0001", answer: ["A"] }, who)).status, other).toBe(404);
+    }
+    expect(await count("CertSession WHERE userId = ?", who)).toBe(0);
+    expect(await count("CertAnswerHistory WHERE userId = ?", who)).toBe(0);
+
+    // G検定のセッションを、AIB として提出しても見つからない（何も書かれない）
+    const started = await api.call<Started>("startCertSession", { exam, setId: "gk-p2-01" }, who);
+    const wrong = await api.call("submitCertAttempt", { exam: "aib", sessionId: started.json.sessionId, answers: {} }, who);
+    expect(wrong.status).toBe(404);
+    expect(await count("CertAttempt WHERE userId = ?", who)).toBe(0);
+    // AIB のマイページには、G検定の記録が出ない
+    const aib = await api.call<MyStats>("getCertMyStats", { exam: "aib" }, member);
+    expect(aib.json.attemptCount).toBe(0);
+  });
+});

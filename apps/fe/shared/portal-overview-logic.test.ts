@@ -281,6 +281,8 @@ describe("portalOverview（まとめ）", () => {
       saa: "https://saa.study-shiken.com",
       aib: "https://aib.study-shiken.com",
       sc: "https://sc.study-shiken.com",
+      // G検定（2026-12-13 の GK-4）。住所は試験の ID の gk ではなく gkentei
+      gk: "https://gkentei.study-shiken.com",
     });
   });
 });
