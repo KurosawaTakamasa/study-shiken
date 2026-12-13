@@ -39,6 +39,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 
+import { DisplaySettingsSection } from "@study-shiken/ui/DisplaySettingsSection";
 import { StudyDiarySection } from "@study-shiken/ui/diary/StudyDiarySection";
 import { Icon } from "@study-shiken/ui/icons";
 import { InProgressList } from "@study-shiken/ui/InProgress";
@@ -258,7 +259,7 @@ export function MyPageScreen({ mockSets }: { mockSets: { id: string; title: stri
         <PillLinks
           items={[
             { href: `${PORTAL_ORIGIN}/mypage/account`, label: "アカウントの設定", icon: "gear" },
-            { href: `${PORTAL_ORIGIN}/mypage/account#display`, label: "表示の設定", icon: "display" },
+            { href: "#display", label: "表示の設定", icon: "display" },
           ]}
         />
         <StudyStreak variant="row" />
@@ -331,6 +332,9 @@ export function MyPageScreen({ mockSets }: { mockSets: { id: string; title: stri
       */}
       <StudyDiarySection exam="fe" />
 
+      {/* 表示の設定（明るい／暗い・スマートフォン｜PC）。このサイトで選ぶ（packages/ui/src/DisplaySettingsSection.tsx） */}
+      <DisplaySettingsSection />
+
       {/*
         5.8) アカウントの設定（2026-11-29 docs/spec/10-multi-exam.md 9-11）。パスワードと登録メールアドレスの変更は、
         3つのサイトで共通のアカウント（同じ Cognito）なので、入口のサイトの1か所（/mypage/account）にだけ画面を置き、ここからリンクする。
@@ -354,7 +358,7 @@ export function MyPageScreen({ mockSets }: { mockSets: { id: string; title: stri
             ],
             [
               { href: `${PORTAL_ORIGIN}/mypage/account`, label: "アカウントの設定", icon: "gear" },
-              { href: `${PORTAL_ORIGIN}/mypage/account#display`, label: "表示の設定", icon: "display" },
+              { href: "#display", label: "表示の設定", icon: "display" },
               { href: "/about", label: "運営者について", icon: "info" },
               { href: TERMS_URL, label: "利用規約", icon: "doc" },
               { href: PRIVACY_URL, label: "プライバシーポリシー", icon: "lock" },

@@ -246,6 +246,19 @@ test("ログインした利用者：1問ずつで解くと「1問ずつの記録
   await expect(page.getByRole("button", { name: "解答する" })).toBeVisible();
 });
 
+test("ログインした利用者：マイページの「表示の設定」で「暗い」を選ぶと、このサイトが暗い表示になり、読み直しても続く", async ({ page }) => {
+  // 2026-12-14 開発者の依頼「基本情報もダークを選べるように」。前は入口のサイトに移っていて、基本情報には効かなかった
+  await login(page, member, "/mypage");
+  const section = page.getByTestId("mypage-display");
+  await expect(section.getByRole("heading", { name: "表示の設定" })).toBeVisible();
+  await section.getByRole("group", { name: "色" }).getByRole("button", { name: "暗い" }).click();
+  await expect(page.locator("html")).toHaveClass(/\bis-dark\b/);
+  await page.reload();
+  await expect(page.locator("html")).toHaveClass(/\bis-dark\b/);
+  await page.getByTestId("mypage-display").getByRole("group", { name: "色" }).getByRole("button", { name: "明るい" }).click();
+  await expect(page.locator("html")).not.toHaveClass(/\bis-dark\b/);
+});
+
 test.describe("スマホ幅（375px）", () => {
   test.use({ viewport: { width: 375, height: 740 } });
 

@@ -28,6 +28,7 @@
 
 import { domainName, getExamSpec, type ExamId } from "@study-shiken/cert-core/exam-spec";
 import type { SetRef } from "@study-shiken/cert-core/next-set";
+import { DisplaySettingsSection } from "@study-shiken/ui/DisplaySettingsSection";
 import { StudyDiarySection } from "@study-shiken/ui/diary/StudyDiarySection";
 import { LINK_ROW, LinkList, PillLinks, ProfileHeader, RoundIconLink, StatRow, TitleBar } from "@study-shiken/ui/MobileParts";
 import { Icon } from "@study-shiken/ui/icons";
@@ -108,7 +109,7 @@ function MobileTop({ portalOrigin, streak }: { portalOrigin: string; streak: MyS
       <PillLinks
         items={[
           { href: `${portalOrigin}/mypage/account`, label: "アカウントの設定", icon: "gear" },
-          { href: `${portalOrigin}/mypage/account#display`, label: "表示の設定", icon: "display" },
+          { href: "#display", label: "表示の設定", icon: "display" },
         ]}
       />
       {streak && (
@@ -144,7 +145,7 @@ function MobileLinks({ portalOrigin }: { portalOrigin: string }) {
           ],
           [
             { href: `${portalOrigin}/mypage/account`, label: "アカウントの設定", icon: "gear" },
-            { href: `${portalOrigin}/mypage/account#display`, label: "表示の設定", icon: "display" },
+            { href: "#display", label: "表示の設定", icon: "display" },
             { href: `${portalOrigin}/mypage`, label: "スタディしけんのマイページ（ほかの試験）", icon: "grid" },
             { href: `${portalOrigin}/about`, label: "運営者について", icon: "info" },
             { href: `${portalOrigin}/legal/terms`, label: "利用規約", icon: "doc" },
@@ -377,6 +378,9 @@ export function MyPageView({ exam, sets, portalOrigin }: { exam: ExamId; sets: S
         （API の CertAnswerHistory の exam の列と同じ文字なので、そのまま渡せる）。
       */}
       <StudyDiarySection exam={exam} />
+
+      {/* 表示の設定（明るい／暗い・スマートフォン｜PC）。このサイトで選ぶ（packages/ui/src/DisplaySettingsSection.tsx） */}
+      <DisplaySettingsSection />
 
       <AccountSettings portalOrigin={portalOrigin} />
       <MobileLinks portalOrigin={portalOrigin} />

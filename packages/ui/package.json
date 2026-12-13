@@ -34,6 +34,7 @@
     "./icons": "./src/icons.tsx",
     "./BottomTabBar": "./src/BottomTabBar.tsx",
     "./DisplaySwitcher": "./src/DisplaySwitcher.tsx",
+    "./DisplaySettingsSection": "./src/DisplaySettingsSection.tsx",
     "./DisplayPrefsScript": "./src/DisplayPrefsScript.tsx",
     "./display-prefs": "./src/display-prefs.ts",
     "./MobileParts": "./src/MobileParts.tsx",

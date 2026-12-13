@@ -30,6 +30,7 @@
 import { domainName } from "@study-shiken/aif-core/domains";
 import type { AifSetMode } from "@study-shiken/aif-core/sets";
 import type { DomainId } from "@study-shiken/aif-core/types";
+import { DisplaySettingsSection } from "@study-shiken/ui/DisplaySettingsSection";
 import { StudyDiarySection } from "@study-shiken/ui/diary/StudyDiarySection";
 import { Icon } from "@study-shiken/ui/icons";
 import { InProgressList } from "@study-shiken/ui/InProgress";
@@ -100,7 +101,7 @@ function AccountSettings() {
 
 /**
  * スマホの見た目のときの、マイページの上の部分（題の帯・丸い印の行・丸い枠のボタン・連続学習日数の行）。
- * 表示の設定は、入口のサイトのアカウントの設定の中の「表示の設定」（#display）へ移る。
+ * 表示の設定は、このページの下の「表示の設定」の欄（#display）へ移る（そのサイトで選ばないと効かないため。2026-12-14）。
  *
  * @param props.streak 連続学習日数（読み込み前は null。そのときは数字の行を出さない）
  */
@@ -113,7 +114,7 @@ function MobileTop({ streak }: { streak: MyStatsWithStreak["streak"] | null }) {
       <PillLinks
         items={[
           { href: `${PORTAL_ORIGIN}/mypage/account`, label: "アカウントの設定", icon: "gear" },
-          { href: `${PORTAL_ORIGIN}/mypage/account#display`, label: "表示の設定", icon: "display" },
+          { href: "#display", label: "表示の設定", icon: "display" },
         ]}
       />
       {streak && (
@@ -148,7 +149,7 @@ function MobileLinks() {
           ],
           [
             { href: `${PORTAL_ORIGIN}/mypage/account`, label: "アカウントの設定", icon: "gear" },
-            { href: `${PORTAL_ORIGIN}/mypage/account#display`, label: "表示の設定", icon: "display" },
+            { href: "#display", label: "表示の設定", icon: "display" },
             { href: `${PORTAL_ORIGIN}/mypage`, label: "スタディしけんのマイページ（ほかの試験）", icon: "grid" },
             { href: `${PORTAL_ORIGIN}/#home-news`, label: "お知らせ", icon: "bell" },
             { href: `${PORTAL_ORIGIN}/about`, label: "運営者について", icon: "info" },
@@ -378,6 +379,9 @@ export function MyPageView({ sets }: { sets: SetRef[] }) {
         「その日に解いた数」は、exam="aif" で AWS AI の分だけにする。
       */}
       <StudyDiarySection exam="aif" />
+
+      {/* 表示の設定（明るい／暗い・スマートフォン｜PC）。このサイトで選ぶ（packages/ui/src/DisplaySettingsSection.tsx） */}
+      <DisplaySettingsSection />
 
       <AccountSettings />
       <MobileLinks />
