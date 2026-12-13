@@ -75,7 +75,8 @@ test.describe("ログインしていないとき", () => {
     await page.goto("/");
     await page.getByTestId("home-guest-start").click();
     await expect(page).toHaveURL(/#home-goal$/);
-    await expect(page.getByRole("heading", { level: 2, name: "目的から選ぶ" })).toBeInViewport();
+    // 2026-12-13：移動先 #home-goal は「試験を選ぶ」の見出し（前は「目的から選ぶ」）
+    await expect(page.getByRole("heading", { level: 2, name: "試験を選ぶ" })).toBeInViewport();
   });
 });
 
@@ -97,21 +98,33 @@ test.describe("ログインしているとき", () => {
   }
 
   test("「おかえりなさい」と、いま取り組んでいる試験のカードが最近解いた順に出る", async ({ page }) => {
-    await fakeOverview(page, SAMPLE);
+    /*
+      入口の一覧にない試験（API だけ先に足したときなど）の記録も1つまぜる。
+      2026-12-13 から、一覧にない試験は数える前に外すので、カードもます目の枠（li）も2つだけになる（空のます目ができない）。
+      as never ＝ 型（PortalExamId）にない試験の ID を、テストのためにわざと入れる書き方
+    */
+    await fakeOverview(page, {
+      ...SAMPLE,
+      exams: [...SAMPLE.exams, { ...SAMPLE.exams[0], exam: "not-in-list" as never, lastStudiedAt: "2026-11-30T01:00:00.000Z" }],
+    });
     await login(page);
     const member = page.getByTestId("home-member");
     await expect(member).toBeVisible();
-    // 記録のある人（ログインしている人）には、欄がヒーローより上に出て、ヒーローは題名と短い一文だけになる（packages/ui/src/mobile.css の 7章）
+    // 記録のある人（ログインしている人）には、欄が「試験を選ぶ」の一覧より上に出る（2026-12-13。src/app/globals.css の portal-top）
     await expect(page.locator("html")).toHaveClass(/home-member/);
-    await expect(page.locator(".hero-panel .hero-member-only")).toBeVisible();
-    await expect(page.locator(".hero-panel .hero-guest-only").first()).toBeHidden();
-    expect((await member.boundingBox())!.y).toBeLessThan((await page.locator(".hero-panel").boundingBox())!.y);
+    expect((await member.boundingBox())!.y).toBeLessThan((await page.getByTestId("exam-picker").boundingBox())!.y);
+    // 見出しの下に、前はページの上（ヒーロー）にあった一文が出る
     await expect(member.getByRole("heading", { name: "おかえりなさい" })).toBeVisible();
+    await expect(member).toContainText("いま取り組んでいる試験の続きから、どうぞ。");
     await expect(page.getByTestId("home-streak")).toContainText("連続学習 4日・今日はまだ");
     await expect(page.getByTestId("home-guest")).toHaveCount(0);
-    // 最近解いた順：AWS AI（11/29）→ 基本情報（11/28）
+    // 最近解いた順：AWS AI（11/29）→ 基本情報（11/28）。一覧にない試験は出ず、空の枠も残らない
     const cards = member.locator("[data-testid^='home-exam-']");
     await expect(cards).toHaveCount(2);
+    await expect(member.locator("ul > li")).toHaveCount(2);
+    // 紺の面のボタンは1つだけ（いちばん最近の試験の「続きを解く」）。ほかは白い面
+    await expect(page.getByTestId("home-resume-aif")).toHaveClass(/bg-navy/);
+    await expect(page.getByTestId("home-resume-fe")).not.toHaveClass(/bg-navy/);
     await expect(cards.nth(0)).toHaveAttribute("data-testid", "home-exam-aif");
     await expect(cards.nth(1)).toHaveAttribute("data-testid", "home-exam-fe");
     const fe = page.getByTestId("home-exam-fe");

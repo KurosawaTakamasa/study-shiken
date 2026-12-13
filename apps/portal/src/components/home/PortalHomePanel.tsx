@@ -4,7 +4,8 @@
   PortalHomePanel：入口のトップの「あなたの欄」（2026-12-06 開発者の依頼「ホームがホームっぽくないので、
   ログインしていれば いま取り組んでいる試験、ログアウトであればログインや登録を促す」）
   ================================================================
-  トップのヒーローのすぐ下に置きます。ログインの状態（src/lib/use-auth-status.ts）で、3つの形を出し分けます。
+  トップの見出しのすぐ下に置きます（2026-12-13 から、ログインしていない人には「試験を選ぶ」の一覧の下に見せる。
+  並べかえは src/app/globals.css の portal-top）。ログインの状態（src/lib/use-auth-status.ts）で、3つの形を出し分けます。
     確かめている途中   … 骨組み（HomeSkeleton。packages/ui/src/HomeWelcome.tsx）
     ログインしていない … 登録とログインをすすめる欄（HomeGuestPanel）
     ログインしている   … 「おかえりなさい」と、いま取り組んでいる試験のカード（HomeMemberPanel の中身をここで作る）
@@ -103,14 +104,29 @@ export function PortalHomePanel() {
  */
 function MemberBody({ overview, now }: { overview: PortalOverview; now: Date }) {
   const streak = overview.streak;
-  const sorted = sortByRecent(overview.exams);
+  /*
+    入口の一覧（exams.ts）にある試験だけを、先にしぼってから数える（2026-12-13）。
+    前はカードの部品の中で「一覧にない試験なら何も出さない（return null）」としていたため、ます目の枠（<li>）だけが残り、
+    G検定の ID の読みかえが抜けていたときに、3列のます目の1つめが空いていました。しぼってから3つ選べば、空きは出ません。
+  */
+  const sorted = sortByRecent(overview.exams).filter((item) => examEntry(item.exam) !== undefined);
   const shown = sorted.slice(0, HOME_EXAMS_MAX);
-  // あいさつの下の行：連続学習日数（記録があるときだけ）。色だけでなく文字で「今日は済み／まだ」を伝える
-  const sub = streak ? (
-    <span data-testid="home-streak">
-      連続学習 <strong className="text-ink">{streak.current}日</strong>・{streak.studiedToday ? "今日は済み" : "今日はまだ"}
-    </span>
-  ) : undefined;
+  /*
+    あいさつの下の行（2026-12-13）：
+      1行め … 「いま取り組んでいる試験の続きから、どうぞ。」（前はページの上のヒーローに出していた一文。欄が先に出て、
+              案内の文が中身のあとに来ていたので、欄の見出しのすぐ下へ移した）
+      2行め … 連続学習日数（記録があるときだけ）。色だけでなく文字で「今日は済み／まだ」を伝える
+  */
+  const sub = (
+    <>
+      <span className="block">いま取り組んでいる試験の続きから、どうぞ。</span>
+      {streak && (
+        <span className="mt-1 block" data-testid="home-streak">
+          連続学習 <strong className="text-ink">{streak.current}日</strong>・{streak.studiedToday ? "今日は済み" : "今日はまだ"}
+        </span>
+      )}
+    </>
+  );
   const inProgress = overview.inProgress ?? [];
   return (
     <HomeMemberPanel sub={sub}>
@@ -137,11 +153,15 @@ function MemberBody({ overview, now }: { overview: PortalOverview; now: Date }) 
       ) : (
         <>
           <h3 className="mb-3 text-sm font-bold text-sub">いま取り組んでいる試験</h3>
-          {/* PC は3列のます目、スマホ・タブレットの見た目では横に流れる1列（HSCROLL） */}
-          <ul className={`grid gap-4 sm:grid-cols-3 ${HSCROLL}`}>
+          {/*
+            PC は3列のます目、スマホ・タブレットの見た目では横に流れる1列（HSCROLL）。
+            列の数は、すぐ上の「解いている途中」（packages/ui の InProgressCards）と同じ sm:2列・lg:3列にそろえる（2026-12-13。
+            前は上が2〜3列、下が3列で、カードの幅がそろっていなかった）
+          */}
+          <ul className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-3 ${HSCROLL}`}>
             {shown.map((item, i) => (
               <li key={item.exam} className={HSCROLL_ITEM}>
-                <ExamNowCard item={item} now={now} seed={i} />
+                <ExamNowCard item={item} now={now} seed={i} primary={i === 0} />
               </li>
             ))}
           </ul>
@@ -162,10 +182,13 @@ function MemberBody({ overview, now }: { overview: PortalOverview; now: Date }) 
  * @param props.item 試験1つ分の状況
  * @param props.now 読んだときの日時
  * @param props.seed 並びの番号（絵柄の模様の位置を少しずらす）
+ * @param props.primary 「続きを解く」を紺の面（primary）にするか。いちばん最近の試験（1枚め）だけ true
+ *   （紺の面は「1画面に1つ」の決まり。docs/design/brand.md の 7章。2026-12-13。ほかのカードは白い面の secondary）
  */
-function ExamNowCard({ item, now, seed }: { item: PortalExamOverview; now: Date; seed: number }) {
+function ExamNowCard({ item, now, seed, primary }: { item: PortalExamOverview; now: Date; seed: number; primary: boolean }) {
   const entry = examEntry(item.exam);
-  if (!entry) return null; // 一覧にない試験（API だけ先に足したときなど）は出さない
+  // 一覧にない試験は、呼ぶ前（MemberBody）でしぼってあるので、ここには来ない。型の上で entry を確かめるためだけに残す
+  if (!entry) return null;
   const pass = passView(item.exam, item.pass);
   // 「続きを解く」：その試験のおすすめの1つめ。なければ、その試験のサイトのトップ
   const resume = item.next[0] ?? { label: `${entry.name}を開く`, href: entry.url };
@@ -191,7 +214,7 @@ function ExamNowCard({ item, now, seed }: { item: PortalExamOverview; now: Date;
       <a
         href={resume.href}
         aria-label={`続きを解く：${resume.label}`}
-        className={buttonClass("primary", "md", "mt-auto w-full text-sm")}
+        className={buttonClass(primary ? "primary" : "secondary", "md", "mt-auto w-full text-sm")}
         data-testid={`home-resume-${item.exam}`}
       >
         続きを解く

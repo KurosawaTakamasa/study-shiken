@@ -38,7 +38,7 @@ export type ExamCategory = {
   title: string;
   /** 上に貼りつく分野の札に出す、短い名前（例：IT 国家試験）。スマホの細い画面でも札が並ぶように、6文字くらいまで */
   short: string;
-  /** 「目的から選ぶ」の入口に出す、目的の言い方（例：IT の資格をとりたい） */
+  /** 「試験を選ぶ」の一覧（ExamPicker.tsx）で、分野の名前の横に出す目的の言い方（例：IT の国家試験に合格したい） */
   goal: string;
   /** だれ向けか・使い方の違い（登録の要る・要らない）を1〜2文で */
   lead: string;
@@ -69,7 +69,8 @@ const CATEGORY_ACCENTS: Record<CategoryId, ExamCategory["accent"]> = {
  */
 const CATEGORY_SHORT: Record<CategoryId, string> = {
   ipa: "IT 国家試験",
-  "cloud-ai": "AWS",
+  // 2026-12-13：「AWS」から変えた。この分野に G検定（AWS ではない）が入ったため
+  "cloud-ai": "クラウド・AI",
   business: "ビジネス",
   kyotsu: "共通テスト",
 };

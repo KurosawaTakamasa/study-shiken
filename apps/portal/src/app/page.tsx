@@ -31,8 +31,23 @@
     ・比べる表は、下の「試験を比べる」から、関係する分野の中へ移した（CategorySection.tsx）。
     530行あったこのファイルは、部品（src/components/home/ の CategoryChips・CategorySection・ArticleShelf・ExamCard・CompareView・Fold）に分けました。
 
+  ■ 2026-12-13 の組み直し（開発者の依頼「入口のページが非常に見にくい」→ UI の見直しの「案B」に決定）
+    前は、最初の画面がヒーロー（試験の名前を7つ並べた長い文）・登録の案内・「目的から選ぶ」の説明でうまり、
+    試験のカードは PC でも最初の画面の外（上から 1010px）でした。記事の色の大きなサムネイル（約24枚）が試験のカードより目立ち、
+    ページも PC で約8画面分ありました。そこで上の方を、次の順に組み直しました。
+    1. 小さな見出し（サイトの名前と短い一文 HOME_LEAD。前の大きなヒーローの枠はやめた）
+    2. 試験を選ぶ … 全部の試験の小さなカード（ExamPicker.tsx）。PC は分野ごとに1段、スマホは横長の行
+    3. 登録の案内（ログインしていない人）… 一覧の下。ログインしている人の「おかえりなさい」の欄は、一覧の上
+       （同じ部品 PortalHomePanel を、CSS の order で並べかえる。src/app/globals.css の portal-top）
+    4. 分野ごとのまとまり（くわしいカード・比べる表・記事）… 記事はサムネイルをやめて文字のリストに（ArticleShelf.tsx）
+    5. 特長・よくある質問・お知らせ（変えていない）
+    「目的から選ぶ」の見出しと、分野ごとの試験の名前の一覧（GoalIntro）は、2. の一覧と同じことのくり返しになるのでやめました。
+    分野の札の列（CategoryChips）は、4. の分野のまとまりへ移るために残しています。
+    ページの幅は、ヘッダー・フッターと同じ max-w-5xl にしました（前は本文だけ 4xl で、左の端がずれていた）。
+
   ■ ページの中の移動先（下のタブバーの行き先。src/app/layout.tsx の TAB_ITEMS）
-    #home-goal ＝「目的から選ぶ」の見出し（タブの「試験」）、#home-news ＝「お知らせ」の見出し（タブの「お知らせ」）。G-3 でも変えていません。
+    #home-goal ＝「試験を選ぶ」の見出し（タブの「試験」。2026-12-13 までは「目的から選ぶ」の見出し）、
+    #home-news ＝「お知らせ」の見出し（タブの「お知らせ」）。
 
   だれが見ても同じ内容なので、ビルドのときに HTML を作る静的なページです。人ごとの部分は「あなたの欄」（PortalHomePanel）だけで、
   それもブラウザで読みます（このページの HTML には、骨組みだけが入る）。
@@ -40,12 +55,13 @@
 
 import { CategoryChips } from "@/components/home/CategoryChips";
 import { catAnchor, CategorySection } from "@/components/home/CategorySection";
+import { ExamPicker } from "@/components/home/ExamPicker";
 import { Fold } from "@/components/home/Fold";
 import { PortalHomePanel } from "@/components/home/PortalHomePanel";
 import { JsonLd } from "@/components/JsonLd";
-import { Card, PageHeader } from "@/components/ui/Card";
-import { SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
-import { examHref, groupExamsByCategory, type ExamCategory, type ExamEntry } from "@/lib/exams";
+import { Card } from "@/components/ui/Card";
+import { HOME_LEAD, SITE_NAME, SITE_ORIGIN, TAGLINE } from "@/lib/brand";
+import { examHref, groupExamsByCategory } from "@/lib/exams";
 import { formatNewsDate, NEWS } from "@/lib/news";
 import { FAQ, FEATURES } from "@/lib/home-content";
 import { faqJsonLd, ORGANIZATION, publicPage } from "@/lib/seo";
@@ -92,51 +108,33 @@ const EXAM_LIST_JSON_LD = {
 /** トップに出すお知らせの数（それより前のものは「以前のお知らせ」にたたむ） */
 const NEWS_SHOWN = 3;
 
-/**
- * 「目的から選ぶ」の見出しと、分野ごとの短い説明（札の上に1回だけ出す）。
- * 札（CategoryChips）は「IT 国家試験」のように短い名前なので、初めての人が「どの札が自分向けか」分かるよう、
- * 札の名前・目的・その分野の試験の名前を、ここに並べる（リンクにはしない。押す場所は、すぐ下の札にまとめる）。
- *
- * @param props.groups 分野と、その分野の試験の組
- */
-function GoalIntro({ groups }: { groups: { category: ExamCategory; exams: ExamEntry[] }[] }) {
-  return (
-    <section aria-labelledby="home-goal" className="mb-3">
-      {/* scroll-mt-4 ＝ 下のタブバーの「試験」（#home-goal）から移ってきたとき、見出しが画面の端にくっつかないように */}
-      <h2 id="home-goal" className="section-title mb-3 scroll-mt-4">
-        目的から選ぶ
-      </h2>
-      <ul className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2" data-testid="goal-intro">
-        {groups.map(({ category, exams }) => (
-          <li key={category.id} className={`border-l-4 pl-3 ${category.accent.headLeft}`}>
-            <span className="font-bold text-navy">{category.short}</span>
-            <span className="text-ink">：{category.goal}</span>
-            <span className="block text-sub">{exams.map((e) => e.name).join("・")}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 /** トップページ */
 export default function Home() {
   const groups = groupExamsByCategory();
   const recentNews = NEWS.slice(0, NEWS_SHOWN);
   const olderNews = NEWS.slice(NEWS_SHOWN);
   return (
-    <main className="mx-auto w-full max-w-4xl px-4 py-10">
+    // max-w-5xl ＝ ヘッダー・フッターと同じ幅（左の端をそろえる。docs/design/brand.md の 6章）
+    <main className="mx-auto w-full max-w-5xl px-4 py-8">
       <JsonLd data={WEBSITE_JSON_LD} />
       <JsonLd data={ORGANIZATION_JSON_LD} />
       <JsonLd data={EXAM_LIST_JSON_LD} />
       <JsonLd data={faqJsonLd(FAQ)} />
-      {/* トップのいちばん上の枠（ヒーロー）。白からごく薄い紺へ変わる枠に、大きめの見出し（packages/ui/src/Card.tsx の PageHeader。2026-12-05 docs/design/brand.md） */}
       {/*
-        home-top ＝ ヒーローと「あなたの欄」を包む箱。ログインしている人には、欄をヒーローより上に出し、
-        ヒーローは題名と memberLead の一文だけにする（packages/ui/src/mobile.css の 7章。2026-12-06）
+        portal-top ＝ 見出し・「あなたの欄」・「試験を選ぶ」を包む箱（縦に並べる flex。src/app/globals.css）。
+        HTML の順は「見出し → あなたの欄 → 試験を選ぶ」。ログインしていない人には、CSS の order で
+        「見出し → 試験を選ぶ → 登録の案内」の見た目の順にする（来た人がまずしたいのは、試験を選ぶことなので）。
+        ログインしている人（<html> の home-member）には HTML の順のまま、「おかえりなさい」の欄を一覧の上に出す。
       */}
-      <div className="home-top">
-        <PageHeader variant="hero" title={SITE_NAME} description={TAGLINE} art="portal" memberLead="いま取り組んでいる試験の続きから、どうぞ。" />
+      <div className="portal-top">
+        {/*
+          小さな見出し（2026-12-13）。前の大きなヒーローの枠（PageHeader の hero）はやめて、サイトの名前と短い一文だけにした。
+          検索結果の説明（TAGLINE。試験の名前を全部入れた長い文）は、metadata と構造化データに残している。
+        */}
+        <header className="portal-intro mb-6">
+          <h1 className="text-2xl leading-snug font-bold text-navy sm:text-3xl">{SITE_NAME}</h1>
+          <p className="mt-1 leading-relaxed text-sub">{HOME_LEAD}</p>
+        </header>
 
         {/*
           ホームの「あなたの欄」（2026-12-06 開発者の依頼「ログインしていれば いま取り組んでいる試験、
@@ -144,15 +142,19 @@ export default function Home() {
           このページの HTML はだれが見ても同じで、ここにはいつも骨組みだけが入る。
         */}
         <PortalHomePanel />
+
+        {/* 試験を選ぶ（全部の試験の小さなカード）。portal-picker は、上の並びの順番の印 */}
+        <ExamPicker groups={groups} className="portal-picker" />
       </div>
 
       {/*
-        home-categories ＝ 「目的から選ぶ」と分野のまとまり全部を包む箱。上に貼りつく札の列（position: sticky）は、
+        home-categories ＝ 分野のまとまり全部を包む箱。上に貼りつく札の列（position: sticky）は、
         包む箱の中でだけ貼りつくので、この箱の終わり（特長の手前）で、札の列も一緒に上へ流れていく。
         home-smooth-scroll ＝ このページがあるときだけ、ページの中の移動をなめらかにする印（src/app/globals.css）。
       */}
       <div className="home-categories home-smooth-scroll" data-testid="home-categories">
-        <GoalIntro groups={groups} />
+        {/* ここから下が「くわしく見る」場所だと分かるように、1行だけ説明を置く（見出しにはしない。分野の見出し h2 と並べるため） */}
+        <p className="mb-2 text-sm text-sub">分野ごとに、試験のくわしい説明・比べ方・記事をまとめています。</p>
         <CategoryChips
           chips={groups.map((g) => ({ id: g.category.id, label: g.category.short, anchor: catAnchor(g.category) }))}
           endId="home-features"

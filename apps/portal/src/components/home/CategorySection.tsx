@@ -7,8 +7,12 @@
     2. おすすめの順番（path があれば。今は AWS 認定だけ）
     3. 試験のカード（PC は2列、スマホ・タブレットは横に流れる1列）
     4. 比べる表（その分野の表があれば。押すと開く。G-3 で、トップの下の「試験を比べる」から、関係する分野の中へ移した）
-    5. 記事の段（試験ごとに「まず読む3本」を開いた形で。ArticleShelf.tsx）
-    6. ほかの記事（まず読む3本に入らなかった記事。押すと開く。HTML には入っているので、検索エンジンは読める）
+    5. 記事の段（試験ごとに「まず読む」記事を開いた形で。ArticleShelf.tsx。2026-12-13 から1本めだけを文字のリンクで、PC は2列）
+    6. ほかの記事（開いて見せた記事のほかの全部。押すと開く。HTML には入っているので、検索エンジンは読める）
+
+  2026-12-13（開発者の決定「案B」）：ページの上に「試験を選ぶ」の一覧（ExamPicker.tsx）ができたので、
+  ここは「くわしく見る」場所になりました。スマホで横に流れるカードには、右の端をうすくする印（hscroll-hint。globals.css）を付け、
+  横に続きがあると分かるようにしました。
 
   見出しの id（#cat-<id>）は、上に貼りつく分野の札（CategoryChips.tsx）の移動先です。
   札の列が上に貼りつくので、移ってきた見出しが札に隠れないよう、scroll-margin-top（scroll-mt-20 ＝ 80px）を付けています
@@ -75,12 +79,20 @@ function PathGuide({ path, category }: { path: NonNullable<ExamCategory["path"]>
  * @param props.exams その分野の試験（並びの順）
  */
 export function CategorySection({ category, exams }: { category: ExamCategory; exams: ExamEntry[] }) {
-  // 記事の段：公開中の試験のうち、記事のあるもの（試験の並びの順）
+  /*
+    記事の段：公開中の試験のうち、記事のあるもの（試験の並びの順）。
+    2026-12-13（案B）から、開いて見せるのは「まず読む」の1本めだけにし、2本め・3本めは「ほかの記事」の欄の先頭に入れる。
+    3本ずつ開いていたときは、記事の段だけでスマホで約 1,700px あり、ページが長くなる大きな原因だったため。
+    記事のリンクは、どれも HTML のどこかにちょうど1つずつある（検索エンジンがたどれる。E2E の SEO のテストで確かめている）。
+  */
   const shelves = exams
     .filter((exam) => examHref(exam) !== null)
-    .map((exam) => ({ exam, ...articleShelf(exam.id) }))
+    .map((exam) => {
+      const s = articleShelf(exam.id);
+      return { exam, featured: s.featured.slice(0, 1), rest: [...s.featured.slice(1), ...s.rest], total: s.total };
+    })
     .filter((s) => s.total > 0);
-  // まず読む3本に入らなかった記事（分野ごとに1つの欄にまとめる。試験ごとに欄を作ると、欄が8つ並んで長くなるため）
+  // 開いて見せなかった記事（分野ごとに1つの欄にまとめる。試験ごとに欄を作ると、欄が8つ並んで長くなるため）
   const restGroups = shelves.filter((s) => s.rest.length > 0);
   const restCount = restGroups.reduce((n, s) => n + s.rest.length, 0);
   const compares = comparesOf(category.id);
@@ -98,8 +110,9 @@ export function CategorySection({ category, exams }: { category: ExamCategory; e
       {/*
         PC の見た目では2列のます目。スマホ・タブレットの見た目では、カードが横に流れる1列（HSCROLL。2026-12-06）。
         カードは同じものの見た目を変えるだけなので、リンクの数・名前・data-testid は変わらない。
+        hscroll-hint ＝ スマホの見た目のときだけ、右の端をうすく消えていく形にして「横にずらすと続きがある」と分かるようにする（globals.css）
       */}
-      <ul className={`grid gap-4 sm:grid-cols-2 ${HSCROLL}`}>
+      <ul className={`hscroll-hint grid gap-4 sm:grid-cols-2 ${HSCROLL}`}>
         {exams.map((e) => (
           // id ＝ おすすめの順番からのページの中の移動先。scroll-mt-20 で、上に貼りついた札の列にカードの上が隠れないようにする
           <li key={e.id} id={`exam-card-${e.id}`} className={`scroll-mt-20 ${HSCROLL_ITEM}`}>
@@ -119,9 +132,18 @@ export function CategorySection({ category, exams }: { category: ExamCategory; e
         </div>
       )}
 
-      {shelves.map((s) => (
-        <ArticleShelf key={s.exam.id} exam={s.exam} featured={s.featured} total={s.total} />
-      ))}
+      {/*
+        記事の段。PC は2列（試験が2つの分野なら1段で収まる）、スマホは1列。
+        items-stretch（ます目の既定）で、同じ段の枠の高さをそろえる（題名の長さが違っても、枠の下の線がそろうように）。
+        サムネイルをやめて文字のリストにしたので、横に流す形（HSCROLL）にはしない（隠れた記事があると探しにくいため）
+      */}
+      {shelves.length > 0 && (
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          {shelves.map((s) => (
+            <ArticleShelf key={s.exam.id} exam={s.exam} featured={s.featured} total={s.total} />
+          ))}
+        </div>
+      )}
 
       {restCount > 0 && (
         <div className="mt-4">

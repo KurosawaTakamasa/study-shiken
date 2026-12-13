@@ -45,6 +45,31 @@ test("トップ：基本情報のカードは fe.study-shiken.com へ、AWS AI �
   await expect(page.locator("footer")).toContainText("関係のない非公式の学習サイト");
 });
 
+/*
+  2026-12-13（開発者の決定「案B」。入口が見にくい、の見直し）：
+  見出しのすぐ下に「試験を選ぶ」の一覧があり、全部の試験の小さなカードが、それぞれのサイトを指す。
+  PC の最初の画面（1280×800）に一覧が入り、ログインしていない人の登録の案内は、一覧より下に見える。
+*/
+test("試験を選ぶ：全部の試験の小さなカードが最初の画面にあり、登録の案内は一覧の下", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  const picker = page.getByTestId("exam-picker");
+  await expect(picker.getByRole("heading", { level: 2, name: "試験を選ぶ" })).toBeVisible();
+  for (const exam of EXAMS) {
+    await expect(picker.getByTestId(`pick-${exam.id}`)).toHaveAttribute("href", exam.url);
+  }
+  // 一覧の最初のカードは、最初の画面（下に動かさずに見える範囲）にある
+  await expect(picker.getByTestId(`pick-${EXAMS[0].id}`)).toBeInViewport();
+  // 登録の案内（ログインしていない人）は、一覧より下に出る（HTML の順は欄が先。CSS の order で並べかえている）
+  const guest = page.getByTestId("home-guest");
+  await expect(guest).toBeVisible();
+  expect((await guest.boundingBox())!.y).toBeGreaterThan((await picker.boundingBox())!.y);
+  // くわしいカードのボタンは短い文字で、読み上げの名前には試験の名前が入る
+  await expect(page.getByTestId("exam-fe").getByRole("link", { name: "基本情報技術者試験 科目Bの演習をはじめる" })).toHaveText("演習をはじめる");
+  // フッターの非公式の表記に、G検定の JDLA も入る
+  await expect(page.locator("footer")).toContainText("日本ディープラーニング協会");
+});
+
 test("運営者のページ：肩書きが出て、構造化データ（AboutPage）がある", async ({ page }) => {
   await page.goto("/about");
   await expect(page.getByRole("heading", { level: 1, name: "運営者について" })).toBeVisible();
@@ -104,9 +129,8 @@ test.describe("分野の札の列（2026-12-06 G-3）", () => {
   test("札は分野の数だけあり、上に貼りついて、見出しは札に隠れない", async ({ page }) => {
     await page.goto("/");
     const chips = page.getByTestId("category-chips");
-    await expect(chips.getByRole("link")).toHaveText(["IT 国家試験", "AWS", "共通テスト"]);
-    // 札の上に、見出し「目的から選ぶ」と分野ごとの説明が1回だけある
-    await expect(page.getByTestId("goal-intro").getByRole("listitem")).toHaveCount(3);
+    // 2026-12-13：「AWS」の札は「クラウド・AI」に（この分野に G検定が入ったため）
+    await expect(chips.getByRole("link")).toHaveText(["IT 国家試験", "クラウド・AI", "共通テスト"]);
     await page.getByTestId("goal-cloud-ai").click();
     await expect(page.getByTestId("goal-cloud-ai")).toHaveAttribute("aria-current", "location");
     // 札の列は画面のいちばん上に貼りつき、移った先の見出しは、札の列より下に見える
@@ -135,10 +159,11 @@ test.describe("分野の札の列（2026-12-06 G-3）", () => {
     await expect(page.locator('[data-testid^="goal-"][aria-current]')).toHaveCount(0);
   });
 
-  test("まず読む3本が開いて見え、すべて見るのリンクがあり、比べる表は分野の中にある", async ({ page }) => {
+  test("まず読む記事（2026-12-13 から1本め）が開いて見え、すべて見るのリンクがあり、比べる表は分野の中にある", async ({ page }) => {
     await page.goto("/");
     const fe = page.getByTestId("shelf-fe");
-    await expect(fe.locator('[data-testid^="featured-"]')).toHaveCount(3);
+    // 2026-12-13（案B）：開いて見せるのは1本だけ。2本め・3本めは「ほかの記事」の欄にたたむ（ページを短くするため）
+    await expect(fe.locator('[data-testid^="featured-"]')).toHaveCount(1);
     await expect(fe.getByTestId("featured-kamoku-b-overview")).toBeVisible();
     await expect(fe.getByTestId("featured-kamoku-b-overview")).toHaveAttribute("href", "https://fe.study-shiken.com/articles/kamoku-b-overview");
     // 「すべて見る」は、見た目は短く、読み上げでは「◯◯の記事をすべて見る（n本）」
@@ -155,7 +180,8 @@ test.describe("分野の札の列（2026-12-06 G-3）", () => {
 test("SEO（2026-11-29）：トップに分野（比べる表は 2026-12-06 G-3 から分野の中）・特長・よくある質問と、構造化データ（ItemList・FAQPage）がある", async ({ page }) => {
   await page.goto("/");
   // 2026-12-06 G-3：比べる表を分野の中へ移したので、h2「試験を比べる」はなくなった（表の題名は、分野の中の h3）
-  for (const name of ["目的から選ぶ", "情報処理技術者試験（国家試験）", "クラウド・AI の資格", "大学入学共通テスト", "スタディしけんの特長", "よくある質問"]) {
+  // 2026-12-13：「目的から選ぶ」は「試験を選ぶ」（全部の試験の小さなカードの一覧）に変わった
+  for (const name of ["試験を選ぶ", "情報処理技術者試験（国家試験）", "クラウド・AI の資格", "大学入学共通テスト", "スタディしけんの特長", "よくある質問"]) {
     await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
   }
   await expect(page.getByRole("heading", { name: "基本情報と AWS AI の比べ方", level: 3 })).toBeVisible();
