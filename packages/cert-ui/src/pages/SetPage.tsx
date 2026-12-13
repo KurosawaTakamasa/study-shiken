@@ -66,7 +66,19 @@ export function setMetadata(site: CertSite, pool: PoolFile, setId: string, short
   const set = findPoolSet(pool, setId);
   // 知らない ID は 404 の画面になる。念のため、検索に載せない印も付ける
   if (!set) return { title: "見つかりません", robots: { index: false, follow: false } };
-  return pageMetadata(site, { title: `${shortName} ${set.title}`, description: describeSet(site, set), path: `/sets/${set.id}` });
+  return {
+    ...pageMetadata(site, { title: `${shortName} ${set.title}`, description: describeSet(site, set), path: `/sets/${set.id}` }),
+    /*
+      ■ 回の開始画面は検索に出さない（noindex）が、ページの中のリンクはたどってよい（follow）。2026-12-13 の SEO の直し。
+      回ごとに違うのは「何回めか」と分野だけで、ページどうしがよく似ています。Search Console でも、
+      AWS の各サイトのトップまで「クロール済み - インデックス未登録」になっていました。sitemap の7〜8割がこのページだったため、
+      サイト全体が「中身のうすいページが多い」と見られたと考えられます（docs/research/seo-gsc-2026-12-13.md）。
+      基本情報（apps/fe の /sets/[setId]）で 2026-11-21 に決めたのと同じ扱いです。検索の受け皿は /mock・/practice の一覧です。
+      canonical（正規の URL）は自分自身のままにします（別のページに向けると noindex と食い違う合図になるため）。
+      各アプリの sitemap.xml からも外しています。
+    */
+    robots: { index: false, follow: true },
+  };
 }
 
 /**

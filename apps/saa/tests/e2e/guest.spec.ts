@@ -133,7 +133,9 @@ test("robots.txt・sitemap.xml・manifest が出る", async ({ request }) => {
     expect(robots).not.toContain("Sitemap");
   }
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap).toContain(`/sets/${EXAM}-mock-01`);
+  // 回の開始画面は検索に出さない（noindex, follow）ので、sitemap には載せない（2026-12-13 の SEO の直し）。一覧は載せる
+  expect(sitemap).toContain("/mock");
+  expect(sitemap).not.toContain("/sets/");
   const manifest = await (await request.get("/manifest.webmanifest")).json();
   expect(manifest.display).toBe("standalone");
 });

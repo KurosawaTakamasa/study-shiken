@@ -97,7 +97,16 @@ export async function generateMetadata({ params }: PageProps<"/sets/[setId]">) {
     検索結果の題名は「AWS AI プラクティショナー 模擬試験 第1回｜スタディしけん」の形。
     回の名前（set.title）だけだと、何の試験の回か検索結果で分からないので、試験の名前を前に付ける。
   */
-  return pageMetadata({ title: `AWS AI プラクティショナー ${set.title}`, description: describe(set), path: `/sets/${set.id}` });
+  return {
+    ...pageMetadata({ title: `AWS AI プラクティショナー ${set.title}`, description: describe(set), path: `/sets/${set.id}` }),
+    /*
+      回の開始画面は検索に出さない（noindex）が、ページの中のリンクはたどってよい（follow）。2026-12-13 の SEO の直し。
+      回どうしのページがよく似ていて、sitemap の7割以上がこのページだったため、サイト全体が「中身のうすいページが多い」と
+      見られたと考えられます（docs/research/seo-gsc-2026-12-13.md）。基本情報の /sets/[setId]（2026-11-21）と同じ扱いです。
+      検索の受け皿は /mock・/practice の一覧です。sitemap.xml（src/app/sitemap.ts）からも外しています。
+    */
+    robots: { index: false, follow: true },
+  };
 }
 
 /*

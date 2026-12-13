@@ -101,8 +101,19 @@ test("人ごとのページは noindex で、sitemap.xml に載っていない",
     const html = await (await request.get(path)).text();
     expect(meta(html.split("</head>")[0], "robots") ?? "", `${path} の robots`).toContain("noindex");
   }
-  // 回のページは sitemap に載せるが、見直し（/result/…）は1つも載せない
+  // 見直し（/result/…）は1つも載せない
   expect(paths.some((p) => p.startsWith("/result/"))).toBe(false);
+});
+
+test("回の開始画面は noindex, follow で、sitemap.xml に載っていない（2026-12-13 の SEO の直し）", async ({ request }) => {
+  const paths = await sitemapPaths(request);
+  expect(paths.some((p) => p.startsWith("/sets/")), "回の開始画面が sitemap.xml にある").toBe(false);
+  // 一覧（/mock）の最初の回のリンクを開き、robots を確かめる（回の ID をここに書き写さないため）
+  const mock = await (await request.get("/mock")).text();
+  const setPath = mock.match(/href="(\/sets\/[^"]+)"/)?.[1];
+  expect(setPath, "/mock に回へのリンクがある").toBeTruthy();
+  const head = (await (await request.get(setPath!)).text()).split("</head>")[0];
+  expect(meta(head, "robots") ?? "", `${setPath} の robots`).toBe("noindex, follow");
 });
 
 test("知らない URL・知らない回・知らない記事は、HTTP の番号が 404（ソフト 404 にしない）", async ({ request }) => {

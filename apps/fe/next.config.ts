@@ -55,6 +55,13 @@ const nextConfig: NextConfig = {
         ],
       },
       /*
+        ■ 「今日の1問」の画像（/q/[questionId]/x-image）は検索に載せない（2026-12-13 の SEO の直し）
+        この URL は X に送る画像と、リンクのカード（OGP）の画像のためのもので、読む人のためのページではありません。
+        Search Console で「クロール済み - インデックス未登録」に多く出ていたので、「載せなくてよい」とはっきり伝えます。
+        noindex は検索に載せないお願いだけなので、X やリンクのカードが画像を取ってくるのには影響しません。
+      */
+      { source: "/q/:questionId/x-image", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      /*
         ■ dev（確かめ用）の組み立てだけ、すべての応答に「X-Robots-Tag: noindex, nofollow」を付ける（2026-12-02 の SEO の確認で直した）
         X-Robots-Tag ＝ HTML の <meta name="robots"> と同じ意味を、HTTP の応答ヘッダーで伝える書き方。
         ヘッダーなら、HTML でないファイル（画像など）にも付きます。dev の Worker が検索に載らないようにするためです（理由は src/app/robots.ts）。

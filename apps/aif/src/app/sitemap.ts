@@ -1,6 +1,6 @@
 /*
   sitemap.xml（検索エンジンに「このサイトのページの一覧」を伝えるファイル）。2026-11-29 に公開したときに追加。
-  トップ・模擬試験の一覧・分野別の練習の一覧・解説記事と、すべての回の開始画面を載せます。
+  トップ・模擬試験の一覧・分野別の練習の一覧・解説記事を載せます（回の開始画面は載せない）。
   ログイン・マイページ・見直し・1問ずつは、利用者ごとの中身なので載せません。
 */
 
@@ -8,7 +8,6 @@ import type { MetadataRoute } from "next";
 
 import { SITE_ORIGIN } from "@/lib/brand";
 import { ARTICLES } from "@/lib/articles";
-import { loadSets } from "@/lib/questions.server";
 
 /** ページの中身を最後に大きく変えた日（回の組を作った日） */
 const UPDATED = "2026-11-29";
@@ -21,6 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_ORIGIN}/practice`, lastModified: UPDATED },
     { url: `${SITE_ORIGIN}/articles`, lastModified: ARTICLES.map((a) => a.updated).sort().at(-1) ?? UPDATED },
     ...ARTICLES.map((a) => ({ url: `${SITE_ORIGIN}/articles/${a.slug}`, lastModified: a.updated })),
-    ...loadSets().map((s) => ({ url: `${SITE_ORIGIN}/sets/${s.id}`, lastModified: UPDATED })),
+    // 回の開始画面（/sets/…）は載せない。よく似たページが多く、検索に出さない（noindex）ことにしたため（2026-12-13。docs/research/seo-gsc-2026-12-13.md）
   ];
 }
