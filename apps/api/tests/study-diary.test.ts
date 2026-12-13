@@ -359,7 +359,7 @@ describe("6. その日に解いた問題の数", () => {
     const before = (await fetchMonth(m)).json.daily.find((d) => d.date === today()) ?? { answered: 0, correct: 0 };
     await addAnswer(A, new Date().toISOString(), true);
     const after = (await fetchMonth(m)).json.daily.find((d) => d.date === today());
-    expect(after).toEqual({ date: today(), answered: before.answered + 1, correct: before.correct + 1 });
+    expect(after).toMatchObject({ date: today(), answered: before.answered + 1, correct: before.correct + 1 });
   });
 
   it("練習のセットの提出のように何件もまとめて増えると、その数だけ増える（不正解・未解答も「解いた」に数える）", async () => {
@@ -380,11 +380,13 @@ describe("6. その日に解いた問題の数", () => {
     await addAnswer(B, justBefore, true);
 
     const thisMonth = await fetchMonth(today().slice(0, 7), B);
-    expect(thisMonth.json.daily.find((d) => d.date === first)).toEqual({ date: first, answered: 1, correct: 1 });
+    expect(thisMonth.json.daily.find((d) => d.date === first)).toMatchObject({ date: first, answered: 1, correct: 1 });
 
     const prevDate = addDays(first, -1);
     const prevMonth = await fetchMonth(prevDate.slice(0, 7), B);
-    expect(prevMonth.json.daily).toEqual([{ date: prevDate, answered: 1, correct: 1 }]);
+    expect(prevMonth.json.daily).toEqual([
+      { date: prevDate, answered: 1, correct: 1, byExam: [{ exam: "fe", answered: 1, correct: 1 }] },
+    ]);
   });
 
   it("ほかの人の解答の記録は数えない", async () => {
@@ -394,7 +396,7 @@ describe("6. その日に解いた問題の数", () => {
     expect((await fetchMonth(m, A)).json.daily).toEqual(aBefore);
   });
 
-  it("AWS AI・AWS 認定・支援士・G検定の答えも合わせて数える（2026-12-14 開発者の決定「解いた数は全部の試験を合わせて」）", async () => {
+  it("AWS AI・AWS 認定・支援士・G検定の答えも合わせて数え、試験ごとの内わけ（byExam）も返す（2026-12-14）", async () => {
     const C = "diary-all-exams";
     const at = new Date().toISOString();
     await api.db
@@ -416,7 +418,14 @@ describe("6. その日に解いた問題の数", () => {
     await addAnswer(C, at, true);
     const day = (await fetchMonth(today().slice(0, 7), C)).json.daily.find((d) => d.date === today());
     // 基本情報1（正解）＋ AWS AI 1（正解）＋ G検定1・支援士1（不正解）
-    expect(day).toEqual({ date: today(), answered: 4, correct: 2 });
+    expect(day).toMatchObject({ date: today(), answered: 4, correct: 2 });
+    // 内わけ：4つとも1問ずつ（同じ数なので並びは問わない）
+    expect([...(day?.byExam ?? [])].sort((a, b) => a.exam.localeCompare(b.exam))).toEqual([
+      { exam: "aif", answered: 1, correct: 1 },
+      { exam: "fe", answered: 1, correct: 1 },
+      { exam: "gk", answered: 1, correct: 0 },
+      { exam: "sc", answered: 1, correct: 0 },
+    ]);
   });
 
   it("日記を書いていない人でも、解いた日の記録は返る（日記と解答の記録は別々に読む）", async () => {

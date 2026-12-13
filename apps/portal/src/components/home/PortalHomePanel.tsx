@@ -37,6 +37,7 @@ import { arrangeByLayout, type PortalHomeLayout } from "../../../../fe/shared/po
 import type { PortalExamOverview, PortalOverview } from "../../../../fe/shared/portal-overview";
 
 import { type EditorItem, HomeExamEditor } from "@/components/home/HomeExamEditor";
+import { UserAvatar, useMyAvatar } from "@/components/mypage/AvatarSection";
 import { buttonClass } from "@/components/ui/Button";
 import { examEntry, examMyPageUrl, examShortLabel, formatRecentDay, passView, sortByRecent } from "@/lib/mypage-format";
 import { fetchPortalOverview, savePortalHomeLayout } from "@/lib/portal-backend";
@@ -121,6 +122,8 @@ function MemberBody({ overview, now }: { overview: PortalOverview; now: Date }) 
     保存したら、読み直さずに、返ってきた並べ方をそのまま使う。
   */
   const [layout, setLayout] = useState<PortalHomeLayout | null>(overview.homeLayout ?? null);
+  // 自分のアイコン（API の getMyAvatar。読めなくても人の形の絵を出すだけで、ほかは止めない）
+  const [avatar] = useMyAvatar();
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -181,8 +184,18 @@ function MemberBody({ overview, now }: { overview: PortalOverview; now: Date }) 
     途中の回がなければ、いちばん最近の試験の「続きを解く」を紺にする。
   */
   const primaryRow = inProgress.length === 0;
+  /*
+    見出しの横に、自分のアイコン（2026-12-14 開発者の依頼「ホームにも」）。マイページで選んだ画像。なければ人の形の絵。
+    見出しの文（おかえりなさい）が読み上げで変わらないよう、ここでは飾り（decorative）として出す。
+  */
+  const greeting = (
+    <span className="inline-flex items-center gap-3">
+      <UserAvatar avatar={avatar} size={40} decorative />
+      おかえりなさい
+    </span>
+  );
   return (
-    <HomeMemberPanel sub={sub}>
+    <HomeMemberPanel sub={sub} greeting={greeting}>
       {/*
         解いている途中の回（全部の試験をまとめて、最後に触った順）。押すと、その試験のサイトの「続きから再開」へ。
         2026-12-14 開発者の依頼「ここも見にくい」：前は大きな絵のカードを並べていたが、絵が場所を取り、0% の大きな数字だけが目立っていた。

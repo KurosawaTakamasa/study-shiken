@@ -30,6 +30,7 @@ import { DELETED_USER_ID, type DeleteAccountResult } from "../../../fe/shared/ac
 import type { AppEnv } from "../env";
 import { userIdOf } from "../lib/auth";
 import { nowIso } from "../lib/db";
+import { avatarKey } from "./avatar";
 import type { OtpPurpose } from "../lib/mail";
 
 /** 確認コードの使いみち（Better Auth の emailOTP の type） */
@@ -85,6 +86,8 @@ accountRoutes.post("/deleteAccount", async (c) => {
     db.prepare('DELETE FROM "user" WHERE id = ?').bind(userId),
   ];
   const results = await db.batch([...deletes, anonymize, ...auth]);
+  // アイコンの画像は D1 ではなく R2 にあるので、別に消す（2026-12-14。src/routes/avatar.ts。なければ何もしない）
+  await c.env.AVATARS.delete(avatarKey(userId));
 
   const deletedCounts: Record<string, number> = {};
   USER_TABLES.forEach((table, i) => {

@@ -30,6 +30,7 @@ import {
   parseMonth,
   summarizeAnswersByDay,
   toDiaryEntry,
+  dailyForExam,
 } from "./study-diary";
 
 /** テストの「今」：日本の 2026-11-21（土）の 12:00（UTC では 03:00） */
@@ -227,6 +228,39 @@ describe("jstDayStartIso・monthRange（日本の日付の範囲を UTC の時�
     expect(dec.toIso).toBe("2026-12-31T15:00:00.000Z");
     expect(monthRange("2027-02").lastDate).toBe("2027-02-28");
     expect(monthRange("2028-02").lastDate).toBe("2028-02-29");
+  });
+});
+
+describe("試験ごとの内わけ（byExam・dailyForExam。2026-12-14）", () => {
+  const rows = [
+    { answeredAt: "2026-11-21T01:00:00.000Z", correct: true, exam: "fe" },
+    { answeredAt: "2026-11-21T02:00:00.000Z", correct: false, exam: "gk" },
+    { answeredAt: "2026-11-21T03:00:00.000Z", correct: true, exam: "gk" },
+    { answeredAt: "2026-11-22T01:00:00.000Z", correct: true, exam: "gk" },
+  ];
+
+  it("exam があれば、日ごとに試験ごとの数を、解いた数の多い順に作る", () => {
+    expect(summarizeAnswersByDay(rows)).toEqual([
+      {
+        date: "2026-11-21",
+        answered: 3,
+        correct: 2,
+        byExam: [
+          { exam: "gk", answered: 2, correct: 1 },
+          { exam: "fe", answered: 1, correct: 1 },
+        ],
+      },
+      { date: "2026-11-22", answered: 1, correct: 1, byExam: [{ exam: "gk", answered: 1, correct: 1 }] },
+    ]);
+  });
+
+  it("dailyForExam は、その試験の数だけにする（解いていない日は入れない）", () => {
+    expect(dailyForExam(summarizeAnswersByDay(rows), "fe")).toEqual([{ date: "2026-11-21", answered: 1, correct: 1 }]);
+  });
+
+  it("内わけのない記録（前の API）は、そのまま返す", () => {
+    const old = [{ date: "2026-11-21", answered: 2, correct: 1 }];
+    expect(dailyForExam(old, "fe")).toEqual(old);
   });
 });
 

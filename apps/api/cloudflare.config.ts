@@ -176,6 +176,8 @@ export default defineConfig(({ mode }) => {
         X_ACCESS_TOKEN_SECRET: bindings.secret(),
         // 週1回の D1 の控えの置き場所（2026-12-02 に作った。本番 study-shiken-backup・dev study-shiken-backup-dev）
         BACKUP: bindings.r2({ name: target === "dev" ? "study-shiken-backup-dev" : "study-shiken-backup" }),
+        // 自分のアイコンの画像の置き場所（2026-12-14 に作った。公開しない。src/routes/avatar.ts）
+        AVATARS: bindings.r2({ name: target === "dev" ? "study-shiken-avatar-dev" : "study-shiken-avatar" }),
         DB: bindings.d1({
           name: target === "dev" ? "study-shiken-dev" : "study-shiken",
           id: target === "local" ? LOCAL_D1_ID : target === "dev" ? DEV_D1_ID : PRODUCTION_D1_ID,

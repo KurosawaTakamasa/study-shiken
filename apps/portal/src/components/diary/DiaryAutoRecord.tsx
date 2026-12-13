@@ -12,6 +12,8 @@
 
 import { accuracyPercent, type DailyAnswers } from "../../../../fe/shared/study-diary";
 
+import { examShortLabel, isRecordedExam } from "@/lib/mypage-format";
+
 /**
  * その日の自動の記録。
  *
@@ -30,18 +32,38 @@ export function DiaryAutoRecord({ daily, isToday }: { daily: DailyAnswers | null
 
   const accuracy = accuracyPercent(daily);
   return (
-    <p className="text-sm" data-testid="diary-auto-record">
-      解いた問題
-      <span className="mx-1 text-lg font-bold text-navy tabular-nums">{daily.answered}</span>問
-      {accuracy !== null && (
-        <>
-          <span className="mx-2 text-sub" aria-hidden="true">
-            ・
-          </span>
-          正答率
-          <span className="mx-1 text-lg font-bold text-navy tabular-nums">{accuracy}</span>%
-        </>
+    <div data-testid="diary-auto-record">
+      <p className="text-sm">
+        解いた問題
+        <span className="mx-1 text-lg font-bold text-navy tabular-nums">{daily.answered}</span>問
+        {accuracy !== null && (
+          <>
+            <span className="mx-2 text-sub" aria-hidden="true">
+              ・
+            </span>
+            正答率
+            <span className="mx-1 text-lg font-bold text-navy tabular-nums">{accuracy}</span>%
+          </>
+        )}
+      </p>
+      {/*
+        試験ごとの内わけ（2026-12-14 開発者の依頼「解いた数は試験ごとに」）。解いた数の多い順。
+        入口は全部の試験の日記なので、合計の下に、どの試験を何問解いたかを1行ずつ出す。
+      */}
+      {daily.byExam && daily.byExam.length > 0 && (
+        <ul className="mt-2 space-y-1 text-sm" data-testid="diary-by-exam">
+          {daily.byExam.map((e) => (
+            <li key={e.exam} className="flex items-center gap-2" data-testid={`diary-exam-${e.exam}`}>
+              <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: `var(--color-exam-${e.exam})` }} />
+              <span className="min-w-0 flex-1 text-sub">{isRecordedExam(e.exam) ? examShortLabel(e.exam) : e.exam}</span>
+              <span className="tabular-nums">
+                <strong className="text-ink">{e.answered}</strong>問
+                {accuracyPercent(e) !== null && <span className="ml-2 text-sub">正答率 {accuracyPercent(e)}%</span>}
+              </span>
+            </li>
+          ))}
+        </ul>
       )}
-    </p>
+    </div>
   );
 }

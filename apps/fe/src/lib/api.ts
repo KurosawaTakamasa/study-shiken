@@ -41,7 +41,7 @@ import type { ReportCategory, ReportRow, ReportStatus } from "../../shared/feedb
 import type { ShareCardContent } from "../../shared/share-card";
 import type { PoolCounts, QuestionProgress } from "../../shared/single-mode";
 import type { StreakState } from "../../shared/streak";
-import type { DiaryEntry, StudyDiaryMonth } from "../../shared/study-diary";
+import { dailyForExam, type DiaryEntry, type StudyDiaryMonth } from "../../shared/study-diary";
 import type { MySettings, MyStats, ReviewResponse } from "../../shared/types/mypage";
 import type {
   Choice,
@@ -381,7 +381,12 @@ export async function saveFontScaleSetting(scale: number | null): Promise<MySett
  * @returns { month, entries（書いた日の日記）, daily（問題を解いた日ごとの数） }
  */
 export async function fetchStudyDiary(month: string): Promise<StudyDiaryMonth> {
-  return callApi<StudyDiaryMonth>("getMyStudyDiary", { month });
+  const r = await callApi<StudyDiaryMonth>("getMyStudyDiary", { month });
+  /*
+    API は全部の試験の数を返す（入口のマイページで、試験ごとの内わけを出すため。2026-12-14）。
+    基本情報のサイトの日記では、基本情報の数だけを出す（開発者の依頼「解いた数は試験ごとに」）。
+  */
+  return { ...r, daily: dailyForExam(r.daily, "fe") };
 }
 
 /** saveStudyDiary に渡す値。時間・気分・メモは、空でもいつも全部送る（その日の日記を丸ごと置き換えるため） */

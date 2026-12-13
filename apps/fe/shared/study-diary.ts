@@ -87,7 +87,15 @@ export type DailyAnswers = {
   answered: number;
   /** そのうち正解だった件数 */
   correct: number;
+  /**
+   * 試験ごとの内わけ（2026-12-14 開発者の依頼「解いた数は試験ごとに」）。解いた数の多い順。
+   * exam は "fe"・"aif"・"clf"・"saa"・"aib"・"sc"・"gk"。前の API は返さないので、ない（undefined）こともある。
+   */
+  byExam?: ExamAnswers[];
 };
+
+/** 1日のうち、試験1つ分の解いた数と正解の数 */
+export type ExamAnswers = { exam: string; answered: number; correct: number };
 
 /** getStudyDiary が返す、1か月分の日記と、日ごとの解いた問題の記録 */
 export type StudyDiaryMonth = {
@@ -355,23 +363,56 @@ export function monthRange(month: string): {
  * 同じ問題を何回解いても、解いた回数だけ数えます（マイページの tallyAnswers と同じ数え方）。
  * 模擬試験で未解答のまま提出した問題も、記録が1件あるので1件（不正解）として数えます（03-features.md 11-6 の D3）。
  *
- * @param rows 解答の記録（answeredAt と correct だけあればよい）
- * @returns 日ごとの { date, answered, correct }。日付の古い順。記録のない日は入れない
+ * 記録に exam（どの試験か）があれば、試験ごとの内わけ byExam も作ります（2026-12-14。解いた数の多い順）。
+ *
+ * @param rows 解答の記録（answeredAt と correct。exam はあれば使う）
+ * @returns 日ごとの { date, answered, correct, byExam? }。日付の古い順。記録のない日は入れない
  */
 export function summarizeAnswersByDay(
-  rows: readonly { answeredAt: string; correct: boolean }[],
+  rows: readonly { answeredAt: string; correct: boolean; exam?: string }[],
 ): DailyAnswers[] {
-  const byDate = new Map<string, DailyAnswers>();
+  const byDate = new Map<string, DailyAnswers & { exams: Map<string, ExamAnswers> }>();
   for (const row of rows) {
     const t = Date.parse(row.answeredAt);
     if (Number.isNaN(t)) continue; // 時刻の読めない記録は数えない（壊れた記録で全体が止まらないように）
     const date = jstDate(new Date(t));
-    const d = byDate.get(date) ?? { date, answered: 0, correct: 0 };
+    const d = byDate.get(date) ?? { date, answered: 0, correct: 0, exams: new Map<string, ExamAnswers>() };
     d.answered += 1;
     if (row.correct === true) d.correct += 1;
+    if (row.exam) {
+      const e = d.exams.get(row.exam) ?? { exam: row.exam, answered: 0, correct: 0 };
+      e.answered += 1;
+      if (row.correct === true) e.correct += 1;
+      d.exams.set(row.exam, e);
+    }
     byDate.set(date, d);
   }
-  return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
+  return [...byDate.values()]
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .map(({ exams, ...d }) =>
+      exams.size > 0 ? { ...d, byExam: [...exams.values()].sort((a, b) => b.answered - a.answered) } : d,
+    );
+}
+
+/**
+ * 日ごとの記録を、試験1つ分だけにしぼる（基本情報のサイトの日記で、基本情報の数だけを出すため。2026-12-14）。
+ * 内わけ（byExam）のない記録（前の API）は、そのまま返します。
+ *
+ * @param daily 日ごとの記録
+ * @param exam 試験の ID（例 "fe"）
+ * @returns その試験の数だけにした日ごとの記録（その試験を解いていない日は入れない）
+ */
+export function dailyForExam(daily: readonly DailyAnswers[], exam: string): DailyAnswers[] {
+  const out: DailyAnswers[] = [];
+  for (const d of daily) {
+    if (!d.byExam) {
+      out.push(d);
+      continue;
+    }
+    const e = d.byExam.find((x) => x.exam === exam);
+    if (e) out.push({ date: d.date, answered: e.answered, correct: e.correct });
+  }
+  return out;
 }
 
 /**

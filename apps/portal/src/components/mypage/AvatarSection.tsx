@@ -21,7 +21,7 @@ import { type AvatarData, avatarSrc, deleteMyAvatar, fetchMyAvatar, saveMyAvatar
  *
  * @returns [画像（なければ null）, 置きかえる関数]
  */
-function useMyAvatar(): [AvatarData | null | undefined, (a: AvatarData | null) => void] {
+export function useMyAvatar(): [AvatarData | null | undefined, (a: AvatarData | null) => void] {
   const [avatar, setAvatar] = useState<AvatarData | null | undefined>(undefined);
   useEffect(() => {
     let cancelled = false; // 読み終わる前に画面を離れたら、結果を使わない
@@ -40,12 +40,13 @@ function useMyAvatar(): [AvatarData | null | undefined, (a: AvatarData | null) =
  *
  * @param props.avatar 画像（なければ null・まだ読んでいなければ undefined）
  * @param props.size 一辺の大きさ（px）
+ * @param props.decorative 飾りとして出すか（見出しの横など、読み上げに入れないとき true。既定 false）
  */
-export function UserAvatar({ avatar, size }: { avatar: AvatarData | null | undefined; size: number }) {
+export function UserAvatar({ avatar, size, decorative = false }: { avatar: AvatarData | null | undefined; size: number; decorative?: boolean }) {
   if (avatar) {
-    // 飾りではなく本人の印なので、読み上げには「あなたのアイコン」と伝える
+    // ふだんは本人の印なので、読み上げには「あなたのアイコン」と伝える。見出しの横に置くときは、見出しの文がじゃまされないよう飾り（alt=""）にする
     // eslint-disable-next-line @next/next/no-img-element -- data: の URL なので、next/image の画像の最適化は使えない
-    return <img src={avatarSrc(avatar)} alt="あなたのアイコン" width={size} height={size} className="shrink-0 rounded-full object-cover" style={{ width: size, height: size }} data-testid="user-avatar" />;
+    return <img src={avatarSrc(avatar)} alt={decorative ? "" : "あなたのアイコン"} width={size} height={size} className="shrink-0 rounded-full object-cover" style={{ width: size, height: size }} data-testid="user-avatar" />;
   }
   return (
     <span

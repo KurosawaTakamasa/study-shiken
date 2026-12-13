@@ -25,9 +25,10 @@ import { jstDate } from "../../../fe/shared/date";
 /**
  * 控える表（記録の16の表と、利用者・パスワードの表）。
  * Cloudflare に移ったあとで足した表（TABLE_NAMES は AWS から移す表の一覧なので、そこには入らない）も、ここに足す
- * （2026-12-14：共通テストの記録 KyotsuRecord・試験ごとの受験日 ExamDate・アイコンの画像 UserAvatar）。
+ * （2026-12-14：共通テストの記録 KyotsuRecord・試験ごとの受験日 ExamDate）。
+ * アイコンの画像は R2 に置くので、ここ（D1 の控え）には入らない（なくなっても選び直せばすむ）。
  */
-export const BACKUP_TABLES: string[] = ["user", "account", ...TABLE_NAMES, "KyotsuRecord", "ExamDate", "UserAvatar"];
+export const BACKUP_TABLES: string[] = ["user", "account", ...TABLE_NAMES, "KyotsuRecord", "ExamDate"];
 
 /** 控えを残す日数（プライバシーポリシーの「最大35日」） */
 export const BACKUP_KEEP_DAYS = 35;

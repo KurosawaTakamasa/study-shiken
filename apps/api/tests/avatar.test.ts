@@ -67,4 +67,19 @@ describe("自分のアイコンの画像", () => {
     expect((await api.call<AvatarRes>("deleteAvatar", {}, "av-user")).json).toEqual({ avatar: null });
     expect((await api.call<AvatarRes>("getMyAvatar", {}, "av-user")).json).toEqual({ avatar: null });
   });
+
+  it("画像は R2 の avatar/<本人の ID> に置かれ、D1 の表には入らない（2026-12-14 から R2）", async () => {
+    await api.call("updateAvatar", { mime: "image/png", data: PNG }, "av-r2");
+    const obj = await api.env.AVATARS.get("avatar/av-r2");
+    expect(obj?.httpMetadata?.contentType).toBe("image/png");
+    const row = await api.db.prepare("SELECT COUNT(*) AS n FROM UserAvatar").first<{ n: number }>();
+    expect(row?.n).toBe(0);
+  });
+
+  it("退会すると、R2 の画像も消える", async () => {
+    await api.call("updateAvatar", { mime: "image/png", data: PNG }, "av-leave");
+    expect(await api.env.AVATARS.head("avatar/av-leave")).not.toBeNull();
+    expect((await api.call("deleteAccount", {}, "av-leave")).status).toBe(200);
+    expect(await api.env.AVATARS.head("avatar/av-leave")).toBeNull();
+  });
 });

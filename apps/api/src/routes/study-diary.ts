@@ -150,7 +150,7 @@ async function listAnswerTimes(
   userId: string,
   fromIso: string,
   toIso: string,
-): Promise<{ answeredAt: string; correct: boolean }[]> {
+): Promise<{ answeredAt: string; correct: boolean; exam: string }[]> {
   /*
     2026-12-14 から、全部の試験の解答の記録を合わせて数える（開発者の決定「入口にも出す。解いた数は全部の試験を合わせて」）。
       AnswerHistory     … 基本情報
@@ -159,19 +159,21 @@ async function listAnswerTimes(
     UNION ALL ＝ いくつかの SELECT の結果を、重なりを取りのぞかずに1つにつなげる書き方（同じ時刻の答えも別々に数えるため）。
     3つとも userId と answeredAt の索引があるので、本人のその月の行だけを探して読めます。
     ? は3回分あるので、?1・?2・?3 の番号で同じ値を使い回します。
+    exam の列（どの試験か）も一緒に読み、試験ごとの内わけを作ります（2026-12-14 開発者の依頼「解いた数は試験ごとに」）。
+    基本情報・AWS AI の表には exam の列がないので、'fe'・'aif' の決まった文字を入れます。
   */
   const { results } = await db
     .prepare(
-      `SELECT answeredAt, correct FROM AnswerHistory WHERE userId = ?1 AND answeredAt >= ?2 AND answeredAt < ?3
+      `SELECT answeredAt, correct, 'fe' AS exam FROM AnswerHistory WHERE userId = ?1 AND answeredAt >= ?2 AND answeredAt < ?3
        UNION ALL
-       SELECT answeredAt, correct FROM AifAnswerHistory WHERE userId = ?1 AND answeredAt >= ?2 AND answeredAt < ?3
+       SELECT answeredAt, correct, 'aif' AS exam FROM AifAnswerHistory WHERE userId = ?1 AND answeredAt >= ?2 AND answeredAt < ?3
        UNION ALL
-       SELECT answeredAt, correct FROM CertAnswerHistory WHERE userId = ?1 AND answeredAt >= ?2 AND answeredAt < ?3`,
+       SELECT answeredAt, correct, exam FROM CertAnswerHistory WHERE userId = ?1 AND answeredAt >= ?2 AND answeredAt < ?3`,
     )
     .bind(userId, fromIso, toIso)
-    .all<{ answeredAt: string; correct: number }>();
+    .all<{ answeredAt: string; correct: number; exam: string }>();
   // 表の correct は 0・1（SQLite には真偽の型がないため）なので、真偽値に直す
-  return results.map((r) => ({ answeredAt: r.answeredAt, correct: toBool(r.correct) === true }));
+  return results.map((r) => ({ answeredAt: r.answeredAt, correct: toBool(r.correct) === true, exam: r.exam }));
 }
 
 /**
