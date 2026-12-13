@@ -25,8 +25,8 @@
 # ■ 秘密の値（GitHub の Settings → Secrets and variables → Actions に、開発者が入れる。21章）
 #   secrets.CLOUDFLARE_API_TOKEN  … Cloudflare の API トークン（出すのに要る最小の権限だけ）
 #   secrets.CLOUDFLARE_ACCOUNT_ID … Cloudflare のアカウントの ID
-#   secrets.GSC_SERVICE_ACCOUNT_JSON … Search Console に sitemap を送る、Google Cloud のサービスアカウントの鍵（JSON の中身）。
-#                                      ないときは、その送信だけを飛ばす（scripts/seo-notify.mjs の先頭）
+#   secrets.GSC_OAUTH_JSON        … Search Console に sitemap を送るための、オーナー本人の OAuth の合い鍵（JSON）。
+#                                   scripts/gsc-oauth-setup.mjs が入れる。ないときは、その送信だけを飛ばす
 #   vars.DEV_WORKERS_DEV          … dev の URL の終わりの部分（<アカウントの workers.dev の名前>）。秘密ではないが、
 #                                   個人の名前が入るので、リポジトリのファイルには書かず、GitHub の Variables に入れる
 #   秘密の値は、それを使う手順（step）の env にだけ渡す。ほかの手順（パッケージを入れる、など）からは見えないようにして、
@@ -220,6 +220,6 @@ jobs:
       - name: IndexNow と Search Console に送る
         env:
           APPS: ${{ needs.test.outputs.apps }}
-          # サービスアカウントの鍵。ないときは Search Console の分だけ飛ばす
-          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          # オーナー本人の OAuth の合い鍵。ないときは Search Console の分だけ飛ばす
+          GSC_OAUTH_JSON: ${{ secrets.GSC_OAUTH_JSON }}
         run: node scripts/seo-notify.mjs "$APPS"

@@ -15,20 +15,23 @@
       一覧にあるアプリのサイトにだけ知らせる。変わっていないサイトまで毎回送ると、
       検索エンジンに「何度も同じものを送ってくる」と見られるおそれがあるため。
 
-  ■ 秘密の値（GitHub の Secrets に、開発者が入れる）
-    GSC_SERVICE_ACCOUNT_JSON … Google Cloud のサービスアカウント（人ではなくプログラム用のアカウント）の鍵の JSON の中身。
-      このアカウントを Search Console の「設定 → ユーザーと権限」でオーナーに足しておく必要がある
-      （sitemap を送るのはオーナーだけができるため）。
+  ■ 秘密の値（GitHub の Secrets。scripts/gsc-oauth-setup.mjs が入れる）
+    GSC_OAUTH_JSON … {"client_id", "client_secret", "refresh_token"} の JSON。
+      Search Console のオーナー（開発者本人の Google アカウント）が一度だけ「許可」を押して作った
+      「更新トークン（refresh token ＝ 何度でも通行証をもらえる合い鍵）」が入っている。
       この値がないときは、Search Console への送信だけを飛ばす（IndexNow は送る）。
-      鍵が漏れると、他人が Search Console を操作できてしまう。Git・ログには決して出さない。
+      漏れると、他人が Search Console を操作できてしまう。Git・ログには決して出さない。
+
+  ■ サービスアカウントを使わない理由
+    はじめは「サービスアカウント（人ではなくプログラム用のアカウント）」で送るつもりだったが、
+    2026-12-13 に2つのアカウントで試しても、Search Console の「ユーザーを追加」が
+    「メールアドレスが見つかりませんでした」で断られた。そこで、オーナー本人の許可で送る形（OAuth）にした。
 
   ■ 新しいライブラリを使わない理由
     Google の公式ライブラリ（googleapis）は大きく、CI で入れる時間がかかる。
-    ここで要るのは「鍵で署名して、通行証（アクセストークン）をもらい、1回 PUT する」だけなので、
-    Node に入っている crypto（署名）と fetch（通信）で書いている。
+    ここで要るのは「合い鍵で通行証（アクセストークン）をもらい、1回 PUT する」だけなので、
+    Node に入っている fetch（通信）で書いている。
 */
-
-import { createSign } from "node:crypto";
 
 /** アプリの名前 → サイトの頭の URL。ここにないアプリ（まだ公開していない gk など）には知らせない */
 const ORIGINS = {
@@ -78,45 +81,25 @@ async function sendIndexNow(origin) {
   return response.status === 200 || response.status === 202;
 }
 
-/** 文字やバイト列を、URL に使える形の base64（JWT の決まり）にする */
-function base64url(input) {
-  return Buffer.from(input).toString("base64url");
-}
-
 /**
- * サービスアカウントの鍵で、Google の通行証（アクセストークン。1時間使える）をもらう。
+ * 更新トークン（合い鍵）で、Google の通行証（アクセストークン。1時間使える）をもらう。
  *
- * しくみ（OAuth 2.0 の「JWT ベアラー」という方式）：
- *   1. 「だれが・何の権限を・いつまで」を書いた JSON（JWT ＝ 署名つきの小さな証明書）を作る
- *   2. それを鍵（秘密鍵）で署名する。Google は公開鍵で確かめるので、鍵そのものは送らない
- *   3. Google の窓口に送ると、通行証が返ってくる
+ * しくみ（OAuth 2.0 の「refresh_token」という方式）：
+ *   - 通行証は1時間で切れるので、CI では毎回、合い鍵を Google の窓口に見せて新しい通行証をもらう。
+ *   - 合い鍵を作ったときに許可した権限（webmasters ＝ Search Console の読み書き）だけが使える。
  *
- * @param account 鍵の JSON（client_email と private_key を使う）
+ * @param oauth GSC_OAUTH_JSON の中身（client_id・client_secret・refresh_token）
  * @returns アクセストークン
  */
-async function getAccessToken(account) {
-  const now = Math.floor(Date.now() / 1000);
-  const header = base64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
-  const claims = base64url(
-    JSON.stringify({
-      iss: account.client_email,
-      // webmasters ＝ Search Console の読み書きの権限（sitemap を送るには読むだけの権限では足りない）
-      scope: "https://www.googleapis.com/auth/webmasters",
-      aud: "https://oauth2.googleapis.com/token",
-      iat: now,
-      exp: now + 600, // 10分だけ有効（すぐ使うので短くする）
-    }),
-  );
-  const signer = createSign("RSA-SHA256");
-  signer.update(`${header}.${claims}`);
-  const signature = signer.sign(account.private_key, "base64url");
-
+async function getAccessToken(oauth) {
   const response = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
-      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-      assertion: `${header}.${claims}.${signature}`,
+      grant_type: "refresh_token",
+      client_id: oauth.client_id,
+      client_secret: oauth.client_secret,
+      refresh_token: oauth.refresh_token,
     }),
   });
   if (!response.ok) throw new Error(`通行証をもらえませんでした：${response.status} ${await response.text()}`);
@@ -156,9 +139,9 @@ async function main() {
   let ok = true;
   for (const origin of origins) ok = (await sendIndexNow(origin)) && ok;
 
-  const json = process.env.GSC_SERVICE_ACCOUNT_JSON;
+  const json = process.env.GSC_OAUTH_JSON;
   if (!json) {
-    console.log("GSC_SERVICE_ACCOUNT_JSON がないので、Search Console への送信は飛ばします");
+    console.log("GSC_OAUTH_JSON がないので、Search Console への送信は飛ばします");
   } else {
     const token = await getAccessToken(JSON.parse(json));
     for (const origin of origins) ok = (await sendSitemap(origin, token)) && ok;
