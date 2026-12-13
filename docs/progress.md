@@ -1437,6 +1437,16 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - CI：test.yml の changes に gk（テストは流す）。deploy.yml の画面の job に HOLD_APPS（["gk"]）を足し、公開の判断と R2 の入れ物ができるまで出さない（公開のときに消す。deploy.yml のこの変更は、同じ作業ツリーで作業していた別のコミット 175475d3〈IndexNow の job〉に一緒に入った）。package-lock.json に apps/gk のワークスペースを登録（新しいライブラリはなし）
   - テスト：API の cert.test.ts に「G検定（gk）」の節（ゲストは 401・採点の前に正解と解説を返さない・4択・145問 100分・1問ずつ・試験の取り違え）、portal.test.ts に G検定だけ解いた人の1枚。apps/gk の Vitest（ゲストの出題と採点・ブラウザ用のファイルに解説がない・PWA）と E2E（ゲスト・非公式の表示・ログインして解く・マイページ・スマホ幅）
   - 開発者の手作業（公開〈GK-6〉の前）：Cloudflare で R2 の入れ物 study-shiken-gk-cache・study-shiken-gk-cache-dev を作る、gkentei.study-shiken.com の割り当て（wrangler.jsonc の routes。最初の本番の deploy で付く）、山吹の色の確認、deploy.yml の HOLD_APPS から gk を消す、site.ts の indexable を true に
+- [x] GK-5（記事と SEO。2026-12-13。開発者の指示「記事を作成して下さい」）：apps/gk に解説記事6本と、AIB と同じ作りの SEO（記事の一覧・パンくず・構造化データ・sitemap）を足した。noindex のまま（site.ts の indexable は false）。本番・dev には出していない
+  - 記事（/articles/…）：gk-overview（G検定とは：形式・受験料と割引・2027年の日程と申込の締め切り・合否の発表・合格率）、gk-syllabus（シラバス 第1.4版の10の大項目・中項目・キーワードの例。このサイトの模擬試験の分野ごとの数は「このサイトの目安」と明記）、gk-study-method（勉強の順番・145問を100分で解く時間の配り方・このサイトの使い方。合格を約束しない）、gk-math（評価指標・MAE/MSE/RMSE・平均/分散・期待値・ベイズ・確率分布・相関と距離・パラメータ数。式は文字だけ〈決定 Q6〉、例の数は記事のために作り手計算で確かめた）、gk-law-ethics（個人情報保護法・著作権法 第30条の4と文化庁の考え方・特許法・不正競争防止法・AI事業者ガイドライン 第1.2版・AI推進法。条番号と e-Gov の版を明記）、gk-vs-aif（AIF-C01 との比べ。aif・aib のサイトへのつなぎ）
+  - 非公式の表示（決定 Q2）：記事の題名のすぐ下（ArticlePage）と記事の一覧の説明にも出す。JDLA のロゴは使っていない。公式の例題・市販の問題集・過去問の文は載せていない
+  - 2026-12-13 に一次資料で確かめたこと（src/lib/sources.ts）：JDLA の「G検定とは」・特設サイト・第5回/第6回の開催結果（オンライン 100分・会場 120分・145問程度・多肢選択式、一般 13,200円・学生 5,500円、再受験の半額・AI For Everyone 修了者 30%引き〈オンラインだけ〉、2027年の日程と申込期間・合否の発表の時期、第5回 76.97%・第6回 77.92%、合格基準と配点はどのページにも書かれていない）。「G検定概要」の欄には古い「120分・160問程度」が残っていることも記事に書いた。e-Gov 法令検索の API で条文と版（個人情報保護法 2026-11-02 施行、著作権法・特許法 2026-06-24、不正競争防止法 2026-05-21、AI推進法 2025-09-01）。総務省のページで AI事業者ガイドラインの最新が第1.2版（令和8年3月31日）であること、本編の PDF。文化庁「AIと著作権に関する考え方について」の概要の PDF。AWS の AIF-C01 の認定のページと試験ガイド
+  - 確かめられなかったので書かなかったもの：GDPR の条文、独占禁止法と AI の論点、経済産業省の「AI・データの利用に関する契約ガイドライン」の中身（機械では開けない）、G検定の合格の有効期限、試験中の電卓の可否、本番の画面で問題を見直せるか、個人識別符号の政令の中身
+  - SEO：src/lib/articles.ts・seo.ts・sources.ts、src/components/（JsonLd・Breadcrumbs・article/ArticlePage）を AIB から写して直した。構造化データ（WebSite・Organization・FAQPage・Article・BreadcrumbList）は中身を用意し、部品 JsonLd が site.ts の indexable が false の間は何も出さない（公開の前は出さない今までの作りに合わせた。GK-6 で indexable を true にすれば出る）。sitemap.xml に記事の一覧と6本（robots.txt は公開の前は sitemap を知らせないまま）。トップに解説記事の欄。IndexNow・Search Console の対象（scripts/seo-notify.mjs の ORIGINS）には gk を足していない（noindex の間は知らせない。GK-6 で足す）
+  - 「次のステップ」と PR の枠は道の図の ID "g-kentei"（planned）で呼んでいて、公開（GK-6）で live にするまでは何も出ない
+  - テスト：Vitest に articles.test.ts（6本・説明の長さ・題名の幅・分野 1〜10・出典の住所が JDLA・e-Gov・省庁・AWS だけ）と seo.test.ts。E2E に articles.spec.ts（一覧・各記事の題名/非公式の表示/目次/出典/canonical/og:type、noindex と構造化データが indexable どおり、sitemap、375px ではみ出さない）。guest.spec.ts の「準備中」の確かめを、トップの記事の欄の確かめに直した
+  - 確認：apps/gk の lint・test（52件）・build（記事6本が静的なページ）が通った。E2E は articles.spec.ts 10件・guest.spec.ts 8件・mobile.spec.ts 4件が通った（mobile の「はみ出さない」は1回目に /login の初回の組み立て待ちで時間切れ、2回目に通った）。user.spec.ts は今回流していない
+  - 開発者に確かめてほしいこと：記事の文（21-g-kentei.md 6章の2）。GK-6 では、seo-notify.mjs の ORIGINS に gk を足す・ArticlePage の ROADMAP_EXAM（g-kentei）と道の図のつなぎを確かめる
 
 ## 2026-12-13 基本情報 科目B 第18〜20回の問題（60問）と、擬似言語・Python の拡充（開発者の依頼「基本情報科目Bの問題を3セット追加して」「難易度は標準から応用で」「擬似言語とpythonの機能を拡充したい」）
 

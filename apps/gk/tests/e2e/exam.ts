@@ -24,6 +24,8 @@ export const DOMAIN_COUNT = 10;
 export const SECOND_PRACTICE = { a: { id: "gk-p3-02", title: "分野3の練習 第2回", domain: 3 }, b: { id: "gk-p5-02", title: "分野5の練習 第2回", domain: 5 } };
 /** アプリの名前（ヘッダー・トップの見出し） */
 export const APP_NAME = "G検定 模試";
+/** 解説記事の名前（src/lib/articles.ts の ARTICLES と同じ順。GK-5 の6本） */
+export const ARTICLE_SLUGS = ["gk-overview", "gk-syllabus", "gk-study-method", "gk-math", "gk-law-ethics", "gk-vs-aif"] as const;
 /** 非公式の表示（開発者の決定 Q2。src/lib/site.ts の UNOFFICIAL_NOTE と同じ文） */
 export const UNOFFICIAL_NOTE = "このサイトは JDLA とは関係のない、個人の非公式な演習サイトです。";
 /**

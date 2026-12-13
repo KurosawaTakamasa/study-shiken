@@ -7,8 +7,8 @@
   検索に載せるかどうかは site.ts の indexable で決まります（公開の前なので false。すべてのページに noindex が付く）。
   フッターの「JDLA とは関係のない、個人の非公式な演習サイト」の表示も、site.ts の disclaimer から共有の部品が出します。
 
-  解説記事へのリンクは、共有の部品のヘッダー（Shell.tsx の NAV）にあります。記事を書くまでは、/articles は「準備中」のページです
-  （src/app/articles/page.tsx）。
+  解説記事へのリンクは、共有の部品のヘッダー（Shell.tsx の NAV）にあります。記事の一覧は src/app/articles/page.tsx
+  （GK-4 では「準備中」のページだった。GK-5〈2026-12-13〉で記事を書き、一覧のページにした）。
 */
 
 import { certViewport, CertShell, layoutMetadata } from "@study-shiken/cert-ui/pages/Shell";

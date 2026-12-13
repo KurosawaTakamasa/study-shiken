@@ -1,39 +1,68 @@
 /*
-  解説記事の一覧（/articles）── 記事を書くまでの「準備中」のページ（2026-12-13 の GK-4）
+  ================================================================
+  /articles：解説記事の一覧（G検定。AIB のアプリの /articles と同じ形。2026-12-13 の GK-5）
+  ================================================================
+  記事の題名と説明は src/lib/articles.ts の ARTICLES から読みます（記事のページと食い違わないように）。
+  だれが見ても同じ内容なので、サーバーコンポーネントです。
 
-  ■ なぜ、記事がないのにこのページを置くのか
-    ヘッダーのリンクとスマホの下のタブバー（packages/cert-ui/src/pages/Shell.tsx の NAV・TAB_ITEMS）は全サイトで共通で、
-    「解説記事」（/articles）へのリンクが入っています。G検定の記事は GK-5 で書くので（docs/spec/21-g-kentei.md 5章）、
-    このページがないと、そのリンクを押した人が「ページが見つかりません」の画面で行き止まりになります。
-    そこで、記事を書くまでは「準備中」と、すぐに解ける回への案内だけを出します。共有の部品は変えません（ほかのサイトに響かないように）。
-  ■ 検索に載せない
-    中身のないページなので、公開のあとも検索に出さない（robots の index: false）。記事を書くとき（GK-5）に、AIB と同じ一覧のページに置きかえます。
+  GK-4 では、記事を書くまでの「準備中」のページ（noindex）でした。GK-5 で記事を書いたので、AIB と同じ一覧のページにしました。
+  検索に載せるかどうかは、ほかのページと同じく src/lib/site.ts の indexable で決まります（公開〈GK-6〉までは noindex）。
 */
 
-import { LinkButton } from "@study-shiken/ui/Button";
-import { Card } from "@study-shiken/ui/Card";
+import { Card, PageHeader } from "@study-shiken/ui/Card";
+import Link from "next/link";
 
-import { SETS } from "@/lib/sets";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ARTICLES, formatArticleDate } from "@/lib/articles";
+import { sitePageMetadata } from "@/lib/seo";
+import { UNOFFICIAL_NOTE } from "@/lib/site";
 
-/** タブの題名と、検索に載せない指定 */
-export const metadata = { title: "解説記事", robots: { index: false, follow: true } };
+// 題名・説明・正規の URL・SNS のカード（src/lib/seo.ts の sitePageMetadata）
+export const metadata = sitePageMetadata({
+  title: "G検定（JDLA Deep Learning for GENERAL）解説記事",
+  description:
+    "G検定の試験の形式・受験料・日程、シラバスの10分野、勉強のしかた、数理・統計の計算、法律と倫理を、JDLA の公式の情報と法令の条文をもとに解説します。",
+  path: "/articles",
+});
 
-/** 解説記事の一覧（準備中） */
+/** 記事の一覧のページ */
 export default function ArticlesPage() {
-  // 登録しなくても解ける回（模擬試験の第1回）へ案内する。回の一覧（sets.json）から探すので、回の ID を書き写さない
-  const firstMock = SETS.find((s) => s.mode === "mock" && s.number === 1);
   return (
-    <main className="mx-auto w-full max-w-4xl px-4 py-10">
-      <h1 className="mb-4 text-2xl font-bold text-navy">解説記事</h1>
-      <Card>
-        <p data-testid="articles-preparing">G検定の解説記事は、いま準備しています。先に、模擬試験と分野別の練習で問題を解いてみてください。</p>
-        <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-          <LinkButton href={firstMock ? `/sets/${firstMock.id}` : "/mock"}>模擬試験を解く</LinkButton>
-          <LinkButton href="/practice" variant="secondary">
-            分野別の練習の一覧へ
-          </LinkButton>
-        </div>
-      </Card>
+    <main className="mx-auto w-full max-w-3xl px-4 py-8">
+      <Breadcrumbs items={[{ name: "トップ", href: "/" }, { name: "解説記事", href: "/articles" }]} />
+      {/*
+        見出し（h1）に試験の名前を入れる（検索から来た人と検索エンジンに、何の試験のページかを伝えるため）。
+        見た目を短く保つため、試験の名前は h1 の中の小さい行にする（AIB と同じ）
+      */}
+      <PageHeader
+        title={
+          <>
+            <span className="block text-sm font-normal text-sub">G検定（JDLA Deep Learning for GENERAL）</span>
+            解説記事
+          </>
+        }
+        description={`G検定の試験と勉強のしかたを解説します。${UNOFFICIAL_NOTE}`}
+      />
+      <ul className="space-y-3" data-testid="article-list">
+        {ARTICLES.map((a) => (
+          <li key={a.slug}>
+            <Card>
+              <h2 className="text-lg font-bold">
+                <Link
+                  href={`/articles/${a.slug}`}
+                  className="text-navy underline underline-offset-4 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel"
+                >
+                  {a.title}
+                </Link>
+              </h2>
+              <p className="mt-1 text-sm">{a.description}</p>
+              <p className="mt-1 text-xs text-sub">
+                更新日：<time dateTime={a.updated}>{formatArticleDate(a.updated)}</time>
+              </p>
+            </Card>
+          </li>
+        ))}
+      </ul>
     </main>
   );
 }

@@ -3,7 +3,7 @@
   ゲスト（ログインしない人）の通し確認（G検定。AIB の tests/e2e/guest.spec.ts と同じ中身に、G検定だけの確かめを足した。試験の値は exam.ts）
   ================================================================
     0. 非公式の表示（「このサイトは JDLA とは関係のない…」。開発者の決定 Q2）が、トップとフッターに出る。
-       ヘッダーの「解説記事」は、記事を書く（GK-5）までは「準備中」のページになる（行き止まりにならない）
+       トップの「解説記事」の欄に記事が並ぶ（GK-5。記事と SEO の確かめは articles.spec.ts）
     1. トップ：見出し・特長・出題モードのタブ・分野の一覧が出る。検索に載せない印（noindex）は、
        公開の前（exam.ts の INDEXABLE が false）なら付き、公開したあとは付かない。dev のサイトは公開したあとも、
        ヘッダー（X-Robots-Tag）と robots.txt で検索に載せない
@@ -16,7 +16,7 @@
 */
 import { expect, test } from "@playwright/test";
 
-import { APP_NAME, DOMAIN_COUNT, EXAM, INDEXABLE, MOCK_MINUTES, MOCK_SETS, MOCK_TOTAL, SECOND_PRACTICE, SITE_HOST, UNOFFICIAL_NOTE } from "./exam";
+import { APP_NAME, ARTICLE_SLUGS, DOMAIN_COUNT, EXAM, INDEXABLE, MOCK_MINUTES, MOCK_SETS, MOCK_TOTAL, SECOND_PRACTICE, SITE_HOST, UNOFFICIAL_NOTE } from "./exam";
 
 /**
  * dev（確かめ用）のサイトに向けて流しているか。dev の URL は study-shiken-<アプリ>-dev.… の形
@@ -25,7 +25,7 @@ import { APP_NAME, DOMAIN_COUNT, EXAM, INDEXABLE, MOCK_MINUTES, MOCK_SETS, MOCK_
 const IS_DEV_SITE = /-dev\./.test(process.env.E2E_BASE_URL ?? "");
 import { answerAllAndSubmit } from "./helpers";
 
-test("非公式の表示が、トップの「試験のかたち」とフッターに出る。解説記事は準備中のページになる", async ({ page }) => {
+test("非公式の表示が、トップの「試験のかたち」とフッターに出る。トップから解説記事へ進める", async ({ page }) => {
   await page.goto("/");
   // トップの本文（main）の「試験のかたち」の欄と、フッター（contentinfo ＝ ページの下の情報の欄）の両方に出る
   // （よくある質問の答えにも同じ文があるので、欄〈見出しの id が home-exam の section〉で絞る）
@@ -33,10 +33,8 @@ test("非公式の表示が、トップの「試験のかたち」とフッタ�
   await expect(page.getByRole("contentinfo")).toContainText(UNOFFICIAL_NOTE);
   // 公式のページへのリンクは JDLA のサイト（別のタブで開く）
   await expect(page.getByRole("link", { name: "JDLA の公式ページ（G検定）" })).toHaveAttribute("href", "https://www.jdla.org/certificate/general/");
-  // ヘッダーの「解説記事」から行き止まりにならない（記事は GK-5 で書く）
-  const res = await page.goto("/articles");
-  expect(res?.status()).toBe(200);
-  await expect(page.getByTestId("articles-preparing")).toContainText("準備しています");
+  // トップの「解説記事」の欄に、記事（GK-5 の6本）が並ぶ。中身の確かめは articles.spec.ts
+  await expect(page.getByTestId("home-articles").getByRole("listitem")).toHaveCount(ARTICLE_SLUGS.length);
 });
 
 test("トップ：見出し・特長・出題モード・分野が出て、検索に載せるかの印が設定どおり", async ({ page }) => {

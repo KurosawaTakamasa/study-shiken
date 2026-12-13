@@ -7,9 +7,10 @@
     2026-12-12 に確かめたものです（docs/spec/21-g-kentei.md 1章。ここに書いたこと以外は書かない）。
     分野の割合と合格の目安 70% は、公式の値ではなく、このサイトが決めた目安です（21-g-kentei.md 2章・3-1）。
     そのことが分かる書き方にしています。
-  ■ 構造化データ（FAQPage）は、まだ出しません
-    公開の前（src/lib/site.ts の indexable が false）は検索に載せないので、出しても役に立たないためです。
-    公開と記事（GK-5・GK-6）のときに、AIB のアプリ（apps/aib/src/lib/seo.ts の faqJsonLd）と同じ形で足します。
+  ■ 構造化データ（FAQPage）
+    GK-5（2026-12-13）で、AIB のアプリと同じ形（src/lib/seo.ts の faqJsonLd）をトップに置きました。
+    ただし、公開の前（src/lib/site.ts の indexable が false）は検索に載せないので、部品 JsonLd が何も出しません。
+    公開（GK-6）で indexable を true にすると出るようになります。
 */
 
 import type { FaqItem } from "@study-shiken/cert-ui/pages/Home";
