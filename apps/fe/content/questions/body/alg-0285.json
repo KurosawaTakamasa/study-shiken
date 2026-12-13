@@ -41,11 +41,6 @@
         "b",
         "c"
       ],
-      "center": [
-        0,
-        1,
-        2
-      ],
       "rows": [
         [
           "<",
@@ -72,9 +67,14 @@
           "≦",
           "7"
         ]
+      ],
+      "center": [
+        0,
+        1,
+        2
       ]
     }
   ],
   "optionCount": 5,
-  "status": "verified"
+  "status": "reviewed"
 }

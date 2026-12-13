@@ -37,10 +37,6 @@
         "b",
         "c"
       ],
-      "center": [
-        1,
-        2
-      ],
       "rows": [
         [
           "(gap > 1) or (swapped = true)",
@@ -67,9 +63,13 @@
           "4",
           "6"
         ]
+      ],
+      "center": [
+        1,
+        2
       ]
     }
   ],
   "optionCount": 5,
-  "status": "verified"
+  "status": "reviewed"
 }

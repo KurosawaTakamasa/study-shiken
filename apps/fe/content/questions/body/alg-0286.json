@@ -32,7 +32,6 @@
     },
     {
       "t": "table",
-      "caption": "表1　grid の初期値",
       "head": [
         "",
         "1列目",
@@ -97,7 +96,8 @@
         4,
         5,
         6
-      ]
+      ],
+      "caption": "表1　grid の初期値"
     },
     {
       "t": "choices",
@@ -105,10 +105,6 @@
         "a",
         "b",
         "c"
-      ],
-      "center": [
-        1,
-        2
       ],
       "rows": [
         [
@@ -136,9 +132,13 @@
           "10",
           "2"
         ]
+      ],
+      "center": [
+        1,
+        2
       ]
     }
   ],
   "optionCount": 5,
-  "status": "verified"
+  "status": "reviewed"
 }
