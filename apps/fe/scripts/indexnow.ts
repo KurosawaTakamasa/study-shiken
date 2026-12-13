@@ -13,7 +13,9 @@
     npm run seo:indexnow -- --all とすると、入口（study-shiken.com）・AWS AI（aif）・情報Ⅰ（joho1）・生物（bio）・CLF・SAA・AIB・情報処理安全確保支援士（sc）にも、
     サイトごとに同じ手順で送ります（IndexNow は、1回に送る URL がすべて同じサイト〈host〉である必要があるため）。
     鍵のファイルは、9つのアプリの public/ に同じものを置いています（2026-12-03 に CLF・SAA・AIB を、2026-12-05 に SC を足した）。
-  本番に新しいページを入れたあと（記事を足した、問題を足した など）に、手で実行します。
+  2026-12-13 から、本番に出すと CI（.github/workflows/deploy.yml の seo）が、出したサイトの分を自動で送ります
+  （中身は scripts/seo-notify.mjs。Search Console への sitemap の送り直しも一緒）。
+  このスクリプトは、CI を通さずに送り直したいときに、手で実行します。
   毎日の「今日の1問」のページは、sitemap にはじめから載っているので、配信のたびに送る必要はありません。
 
   ■ 鍵（key）について

@@ -15,6 +15,7 @@
 #                （migrations は「列や表を足す」形で書き、古いプログラムが動いていても困らないようにしておく）
 #   4. screens … 画面のアプリ（Next.js ＋ OpenNext）を、matrix で並行に組み立てて出す。
 #                画面は API を呼ぶので、API を出し終えてから（API に変更がなければ、すぐに）出す
+#   5. seo     … 本番だけ。出した画面のサイトを、IndexNow と Search Console に知らせる（scripts/seo-notify.mjs）
 #
 # ■ 出すのは「変わったアプリ」だけ
 #   全部を毎回組み立てると、1回に数十分かかり、GitHub Actions の無料の時間（非公開のリポジトリは月 2,000 分）を早く使うため。
@@ -24,6 +25,8 @@
 # ■ 秘密の値（GitHub の Settings → Secrets and variables → Actions に、開発者が入れる。21章）
 #   secrets.CLOUDFLARE_API_TOKEN  … Cloudflare の API トークン（出すのに要る最小の権限だけ）
 #   secrets.CLOUDFLARE_ACCOUNT_ID … Cloudflare のアカウントの ID
+#   secrets.GSC_SERVICE_ACCOUNT_JSON … Search Console に sitemap を送る、Google Cloud のサービスアカウントの鍵（JSON の中身）。
+#                                      ないときは、その送信だけを飛ばす（scripts/seo-notify.mjs の先頭）
 #   vars.DEV_WORKERS_DEV          … dev の URL の終わりの部分（<アカウントの workers.dev の名前>）。秘密ではないが、
 #                                   個人の名前が入るので、リポジトリのファイルには書かず、GitHub の Variables に入れる
 #   秘密の値は、それを使う手順（step）の env にだけ渡す。ほかの手順（パッケージを入れる、など）からは見えないようにして、
@@ -144,9 +147,16 @@ jobs:
       fail-fast: false
       matrix:
         # test.yml の changes が決めた一覧（例 ["fe","aif"]）。
-        # 全部のときは ["portal","fe","aif","joho1","bio","clf","saa","aib","sc"]。アプリを足すときは、test.yml の changes に足す
+        # 全部のときは ["portal","fe","aif","joho1","bio","clf","saa","aib","sc","gk"]。アプリを足すときは、test.yml の changes に足す
         # （ここは一覧を受け取るだけなので、直さなくてよい）
         app: ${{ fromJSON(needs.test.outputs.apps) }}
+    env:
+      # まだ出さないアプリ（テストは test.yml で流すが、Cloudflare には出さない）。
+      # G検定（gk。2026-12-13 の GK-4）は、公開の判断（GK-6）と、開発者が Cloudflare で R2 の入れ物
+      # （study-shiken-gk-cache・study-shiken-gk-cache-dev）を作るまで出さない。入れ物がないと deploy が失敗し、
+      # main に出すと gkentei.study-shiken.com が公開の判断の前に開けてしまうため。公開するときに、ここから "gk" を消す。
+      # matrix の値は job の if では使えない（matrix に分かれる前に評価される）ので、下の各 step の if で見る
+      HOLD_APPS: '["gk"]'
     defaults:
       run:
         working-directory: apps/${{ matrix.app }}
@@ -157,15 +167,16 @@ jobs:
           node-version-file: .node-version
           # cache は付けない（API の job と同じ理由）
       - name: パッケージを入れる
+        if: ${{ !contains(fromJSON(env.HOLD_APPS), matrix.app) }}
         working-directory: .
         run: npm ci --no-audit --no-fund
       - name: 組み立てる（本番）
-        if: github.ref_name == 'main'
+        if: github.ref_name == 'main' && !contains(fromJSON(env.HOLD_APPS), matrix.app)
         # opennextjs-cloudflare build ＝ next build をしてから、その結果を Worker 1つで動く形（.open-next/）に変える。
         # 本番では NEXT_PUBLIC_SITE_ENV・NEXT_PUBLIC_PORTAL_ORIGIN を付けない（付けると dev 用の画面〈検索に載せない印など〉になる）
         run: npx opennextjs-cloudflare build
       - name: Cloudflare に出す（本番）
-        if: github.ref_name == 'main'
+        if: github.ref_name == 'main' && !contains(fromJSON(env.HOLD_APPS), matrix.app)
         # wrangler.jsonc のいちばん上の設定（本番の Worker。独自ドメイン〈routes〉つき）で出す。
         # deploy は、作り置きのページ（"use cache" の結果）を R2 に入れてから、Worker を出す
         env:
@@ -173,7 +184,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx opennextjs-cloudflare deploy
       - name: 組み立てて出す（dev）
-        if: github.ref_name == 'dev'
+        if: github.ref_name == 'dev' && !contains(fromJSON(env.HOLD_APPS), matrix.app)
         # 各アプリの package.json の deploy:dev を、そのまま使う（dev の入口へのリンク、検索に載せない印〈NEXT_PUBLIC_SITE_ENV=dev〉、
         # wrangler.jsonc の env.dev〈-dev の Worker・workers.dev の URL〉）。
         # 命令をここに書き写すと、アプリ側で deploy:dev を直したときに食い違うので、呼ぶだけにする。
@@ -183,3 +194,32 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           DEV_WORKERS_DEV: ${{ vars.DEV_WORKERS_DEV }}
         run: npm run deploy:dev
+
+  # ----------------------------------------------------------------
+  # 5. 検索エンジンに知らせる（本番だけ。2026-12-13 に、手の作業から自動にした）
+  # ----------------------------------------------------------------
+  # 出した画面のサイトについて、IndexNow（Bing など）に URL を送り、Search Console（Google）に sitemap を送り直す。
+  # 中身は scripts/seo-notify.mjs。dev は検索に載せない（noindex）ので、知らせない。
+  seo:
+    name: 検索エンジンに知らせる
+    needs: [test, screens]
+    # 画面を出す job が1つでも動いたとき（一部が失敗しても、出せたサイトの分は知らせる）。
+    # 失敗しても、もう出したあとなので本番には影響しない（この job が赤くなるだけ）
+    if: >-
+      always()
+      && github.ref_name == 'main'
+      && (needs.screens.result == 'success' || needs.screens.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      # パッケージは入れない（seo-notify.mjs は Node に入っている機能だけで動く）
+      - name: IndexNow と Search Console に送る
+        env:
+          APPS: ${{ needs.test.outputs.apps }}
+          # サービスアカウントの鍵。ないときは Search Console の分だけ飛ばす
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/seo-notify.mjs "$APPS"
