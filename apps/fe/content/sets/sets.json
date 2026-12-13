@@ -1,7 +1,7 @@
 {
   "generatedFrom": {
-    "algorithm": 272,
-    "security": 68
+    "algorithm": 320,
+    "security": 80
   },
   "sets": [
     {
@@ -511,6 +511,96 @@
         "sec-0066",
         "sec-0067",
         "sec-0068"
+      ],
+      "isFree": false
+    },
+    {
+      "id": "mock-18",
+      "mode": "mock",
+      "number": 18,
+      "title": "模擬試験 第18回",
+      "minutes": 100,
+      "questionIds": [
+        "alg-0273",
+        "alg-0274",
+        "alg-0275",
+        "alg-0276",
+        "alg-0277",
+        "alg-0278",
+        "alg-0279",
+        "alg-0280",
+        "alg-0281",
+        "alg-0282",
+        "alg-0283",
+        "alg-0284",
+        "alg-0285",
+        "alg-0286",
+        "alg-0287",
+        "alg-0288",
+        "sec-0069",
+        "sec-0070",
+        "sec-0071",
+        "sec-0072"
+      ],
+      "isFree": false
+    },
+    {
+      "id": "mock-19",
+      "mode": "mock",
+      "number": 19,
+      "title": "模擬試験 第19回",
+      "minutes": 100,
+      "questionIds": [
+        "alg-0289",
+        "alg-0290",
+        "alg-0291",
+        "alg-0292",
+        "alg-0293",
+        "alg-0294",
+        "alg-0295",
+        "alg-0296",
+        "alg-0297",
+        "alg-0298",
+        "alg-0299",
+        "alg-0300",
+        "alg-0301",
+        "alg-0302",
+        "alg-0303",
+        "alg-0304",
+        "sec-0073",
+        "sec-0074",
+        "sec-0075",
+        "sec-0076"
+      ],
+      "isFree": false
+    },
+    {
+      "id": "mock-20",
+      "mode": "mock",
+      "number": 20,
+      "title": "模擬試験 第20回",
+      "minutes": 100,
+      "questionIds": [
+        "alg-0305",
+        "alg-0306",
+        "alg-0307",
+        "alg-0308",
+        "alg-0309",
+        "alg-0310",
+        "alg-0311",
+        "alg-0312",
+        "alg-0313",
+        "alg-0314",
+        "alg-0315",
+        "alg-0316",
+        "alg-0317",
+        "alg-0318",
+        "alg-0319",
+        "alg-0320",
+        "sec-0077",
+        "sec-0078",
+        "sec-0079",
+        "sec-0080"
       ],
       "isFree": false
     },

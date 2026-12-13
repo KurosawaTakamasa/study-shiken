@@ -1442,7 +1442,9 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 
 - [x] 問題60問（alg-0273〜0320・sec-0069〜0080）を、6人の作成役でバッチ batch-20261213-01〜06 に作った（status は draft）。難易度は 2 と 3 だけ（各回 12 / 8、平均 2.4）。分類・正解の記号は作る前に割り当てた。セキュリティは長文の事例。配分と申し送りは docs/spec/06-question-pool.md 1-5。`content:check` エラーなし（400問）、`content:build-summaries` で分類の一覧を作り直した
   - 作業中の事故：作成役どうしで scratchpad の同じ名前のスクリプト（common.py など）を上書きし合い、sec-0069・0070 の key が一度壊れて書かれた（作成役が作り直した）。全員が自分の10問を読み直して、中身が割り当てどおりであることを確かめた。alg-0299・0300 を書き出したスクリプトは残っていない（直すときは JSON を直接）
-  - **残り**：別の新しいセッションで `kamokub-question-verify` で6バッチを検証 → verified になったら `SET_RULES.mock.maxSets` を 17 → 20 にして `npm run content:build-sets` で第18〜20回を足す → 記事の「全17回」を「全20回」に → 開発者の目視で reviewed → seed・本番（開発者の指示を待つ）
+- [x] 検証（開発者「検証OK」）：別の文脈の検証役6人が本文だけで解き、59問が合格。sec-0077 はあいまいさの指摘で問題文を2回直し、batch-20261213-07・08 で解き直して合格。60問とも verified
+- [x] 第18〜20回を組んだ：`SET_RULES.mock.maxSets` を 17 → 20、`npm run content:build-sets`（第1〜17回・練習は変わらない）。set-builder.test.ts に第18〜20回のテスト（ID の順・難易度 0 / 12 / 8・無料でない）。記事3本の「全17回」→「全20回」
+  - **残り**：開発者の目視で reviewed（`npm run content:review -- batch-20261213-01` 〜 `-06`、sec-0077 は `-08`）→ seed・本番（開発者の指示を待つ）
 - [x] 擬似言語のエンジン（shared/pseudo）：クラスの継承（`クラス: Dog（Animal を継承）`・`super(…)`・`super.名前(…)`・多態）と、問題で使われていたのに読めなかった書き方（「2 の n 乗」「a の全ての要素を出力する」「末尾に…を連結した文字列」「同じインスタンスを参照している」「Visitor型の配列」・全角かっこ・呼出しの戻り値のメンバへの代入・toInt / isDigit / substr）を足した。今までの書き方の結果は変えていない。テスト 76本を追加。継承の見本 class-inherit（食堂のメニュー）
   - 足さなかったもの：「空白を出力する」「改行を出力する」（出力の持ち方を変える話。alg-0252）、1つの code ブロックに別のクラスのメソッドが並ぶ alg-0249、問題ごとに意味が違う補助関数
 - [x] 擬似言語 → Python（新規 shared/pseudo2py の translatePseudo、画面は src/app/playground/PseudoToPython.tsx）。訳した Python を python3 で動かした出力と runPseudo の出力を比べる往復テスト（python3 がない環境では飛ばす）。見本13件すべて訳せる

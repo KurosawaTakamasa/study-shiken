@@ -1,0 +1,92 @@
+[
+  {
+    "id": "alg-0289",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "Item・Cart を Array で書き直して main を実行。ペンは要素を増やさず数量5、単価は最初の120円のまま。600＋600＋160＝1360、要素数3。ウだけが一致。エは同じ名前でも要素を増やした場合、ア・イは数量や単価の扱いを誤った値。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0290",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "空欄aは「停止の状態ではタッチしても停止のまま」なので Halt()。Open(1) だと停止でタッチ後に開になり仕様に反する。a=Halt() で main を実行すると count=3、最後の状態は停止（閉の状態で通過しようとして停止）。アだけが a・b とも一致。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0291",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "w=2〜99、k=1〜3w+1 の全組合せで、1席ずつ数えた期待値と比べた。(k+w−1)÷w の商 と (k−1) mod w + 1 の組（エ）だけが全件一致。k÷w の商+1 は k が w の倍数のとき列が1つ多く、k mod w は w 番目の席で 0 になる。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0292",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "a に x < mn[mp] を入れると、同じ最小値を2回積んで1回取り出したとき mn から最小値が消え、ランダム試験で誤った最小値を返す。x ≦ mn[mp] なら常に正しい最小値。このとき main の出力は 4，6，5。イだけが一致。アの 6，6，5 は a=x<mn[mp] のときの出力（よくある誤り）。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0293",
+    "answer": "オ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "Array2D で update を1回実行。更新後は [[1,1,0,0],[1,0,1,0],[0,1,1,1],[0,1,1,0]] で、値が1の要素は9個。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0294",
+    "answer": "イ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "例と境界（1語だけ・共通部分なし・短い語が途中にある・同じ語など10通り）で実行。a=m、b=j−1（イ）だけが全件で正しい長さを返す。a=length(w[1]) だと前の語で縮めた長さを超えて伸びる（例で4を返す）、b=j だと1多い。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0295",
+    "answer": "ア",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "k=1〜11 で buildSkip の結果を仕様（1, k+1, 2k+1 … 番目に k 個先）と比べ、p ← q だけが仕様どおり。p ← p.next では2番目・3番目の要素に skip が付いてしまう。p ← q で buildSkip(3) の後、search(27)=3（2→14→27）、search(33)=4（2→14→27→31）。アだけが一致。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0296",
+    "answer": "エ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "各選択肢の式で、例と境界（\"0\"、\"Z\"(36進)、2進・16進・36進）を Python の int(s, n) と比べた。v × n + d だけが全件一致し、例 {\"3\",\"A\",\"1\"}・12進の戻り値は 3×144＋10×12＋1＝553。エだけが一致。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0297",
+    "answer": "カ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "A が勝つとき r=1 になるのは (b[i] − a[i] + 3) mod 3（例：A=グー0、B=チョキ1 で 1）。3回分の全729通りで、定義どおりに数えた最大連勝と一致。例の配列では 4 を返す。カだけが一致。(a[i] − b[i] + 3) mod 3 は負けを勝ちと数え、例で 2 を返す。",
+    "ambiguities": [],
+    "typos": []
+  },
+  {
+    "id": "alg-0298",
+    "answer": "ウ",
+    "confidence": "high",
+    "method": "python",
+    "reasoning": "各選択肢の引数で kind と図の決め方を実行して比べた。kind(4, 9, 4) は二等辺の判定が先に当たって \"二等辺三角形\" を返すが、4＋4≦9 なので図の決め方では \"成り立たない\"。ほかの4つは同じ文字列。",
+    "ambiguities": [],
+    "typos": []
+  }
+]
