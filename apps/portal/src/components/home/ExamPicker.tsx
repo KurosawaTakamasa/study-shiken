@@ -54,16 +54,41 @@ function PickBody({ exam }: { exam: ExamEntry }) {
         className="aspect-[3/1] w-full rounded-none mob:aspect-auto mob:h-14 mob:w-20 mob:shrink-0 mob:rounded-lg mob:p-2"
       />
       <span className="flex flex-1 flex-col p-3 mob:p-0">
-        {/*
-          word-break: auto-phrase ＝ 文節の切れ目で折り返す（「ソリューションアーキ／テクト」のように語の途中で折れないように。Chrome・Edge）。
-          対応していないブラウザ（Safari）では、ふつうの折り返しになる。
-          空白の位置でだけ折る break-keep にしなかったのは、「G検定（ジェネラリスト検定）」の最後の「）」だけが1行に落ちたため。
-        */}
-        <span className="leading-snug font-bold text-navy group-hover:underline [word-break:auto-phrase]">{exam.name}</span>
+        {/* 試験名（折り返し方は下の ExamName の説明） */}
+        <ExamName name={exam.name} />
         {/* できることの1つめ（例：本番と同じ65問・90分の模擬試験）。どの試験かを見分ける手がかりになる */}
         <span className="mt-1 text-xs leading-relaxed text-sub">{exam.features[0]}</span>
       </span>
     </>
+  );
+}
+
+/**
+ * 小さなカードの試験名。名前に「（…）」の補足があるとき（例：「G検定（ジェネラリスト検定）」）は、
+ * 本体と補足を別のかたまりにして、補足を少し小さい文字で2行めに出す（2026-12-13 開発者の依頼「うまく2行にして」）。
+ *
+ * なぜ分けるのか：ふつうに折り返すと、PC の5列のカードでは「G検定（ジェネラ／リスト検定）」のように
+ * 語の途中で折れて3行になっていた。inline-block（中では折り返さない、ひとかたまりの箱）にすると、
+ * 折り返すのは「本体」と「補足」の間だけになる。補足を text-sm（14px）にしたのは、
+ * 「（ジェネラリスト検定）」の11文字が、いちばん狭いカードの幅（約160px）に1行で入るようにするため。
+ *
+ * @param props.name 試験名（入口の一覧の name）
+ */
+function ExamName({ name }: { name: string }) {
+  const cls = "leading-snug font-bold text-navy group-hover:underline";
+  const at = name.indexOf("（");
+  if (at <= 0) {
+    /*
+      word-break: auto-phrase ＝ 文節の切れ目で折り返す（「ソリューションアーキ／テクト」のように語の途中で折れないように。Chrome・Edge）。
+      対応していないブラウザ（Safari）では、ふつうの折り返しになる。
+    */
+    return <span className={`${cls} [word-break:auto-phrase]`}>{name}</span>;
+  }
+  return (
+    <span className={cls}>
+      <span className="inline-block">{name.slice(0, at)}</span>
+      <span className="inline-block text-sm">{name.slice(at)}</span>
+    </span>
   );
 }
 
