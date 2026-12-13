@@ -153,7 +153,7 @@ export default function Page() {
         <p>
           模擬試験の第1回と、各分野の練習の第1回は、登録しなくても解けます。無料の登録をすると、すべての回と1問ずつのモードが使え、結果が記録に残ります。
           問題はこのサイトのオリジナルで、実際の試験問題ではありません。試験の最新の案内は
-          <Ext href={SRC.jdlaGeneral.url}>JDLA の公式ページ</Ext>
+          <Ext href={SRC.jdlaGeneral.url}>JDLA の公式のページ</Ext>
           で確かめてください。
         </p>
         <ArticleCta title="まずは今の力を知る" href="/practice" label="分野別の練習の一覧へ">

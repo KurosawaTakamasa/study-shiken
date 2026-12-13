@@ -32,7 +32,7 @@ const FAQ: FaqItem[] = [
   {
     question: "G検定と AIF-C01 は、どちらから受けるとよいですか？",
     answerText:
-      "決まった順番はありません。AI のしくみや歴史、数理、法律まで広く学びたいならG検定、AWS のサービスを使って AI を活用する立場ならAIF-C01 から始めると、勉強したことを仕事にすぐ使えます。",
+      "決まった順番はありません。AI のしくみや歴史、数理、法律まで広く学びたいなら G検定から始めるとよいでしょう。AWS のサービスを使って AI を活用する立場なら、AIF-C01 から始めると、勉強したことを仕事にすぐ使えます。",
   },
   {
     question: "G検定の勉強は AIF-C01 に役立ちますか？",
@@ -167,7 +167,7 @@ export default function Page() {
           でできます。どのサイトの問題もオリジナルで、実際の試験問題ではありません。
         </p>
         <p>
-          試験の最新の案内は、<Ext href={SRC.jdlaGeneral.url}>JDLA の公式ページ（G検定）</Ext>と
+          試験の最新の案内は、<Ext href={SRC.jdlaGeneral.url}>JDLA の公式のページ（G検定）</Ext>と
           <Ext href={SRC.aifCertJa.url}>AWS の認定のページ（AIF-C01）</Ext>で確かめてください。
         </p>
         <ArticleCta title="G検定の分野別の練習から" href="/practice" label="分野別の練習の一覧へ">
