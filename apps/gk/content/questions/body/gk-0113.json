@@ -1,0 +1,16 @@
+{
+  "id": "gk-0113",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "アルファスター",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "リアルタイム戦略ゲームの StarCraft II を対象に，人のプレイの記録からの模倣学習と，多数のエージェントどうしを対戦させるリーグ形式のマルチエージェント強化学習を組み合わせて学習したモデルとして，最も適切なものはどれですか。",
+  "choices": [
+    "アルファスター（AlphaStar）",
+    "OpenAI Five",
+    "Agent57",
+    "アルファ碁（AlphaGo）"
+  ],
+  "answerCount": 1
+}

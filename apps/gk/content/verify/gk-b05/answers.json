@@ -1,0 +1,17 @@
+[
+  {"id":"gk-0049","answer":["C"],"confidence":"high","reasoning":"TPU はテンソル演算に特化した装置（C）。A は CPU と GPU の取り違え。B は GPU の説明が逆（並列の行列演算が得意）。D の GPU は自然言語処理の学習にも使える。","concerns":[]},
+  {"id":"gk-0050","answer":["A"],"confidence":"high","reasoning":"単純パーセプトロンは線形分離可能な問題しか解けず XOR は解けない。隠れ層＋非線形活性化で解ける（A）。B は線形関数の合成は線形なので増えない。C は単純パーセプトロンに隠れ層はない。D は深くするほどデータと計算は多く要る。","concerns":[]},
+  {"id":"gk-0051","answer":["B"],"confidence":"high","reasoning":"合計が1になる多クラスの出力はソフトマックス。シグモイドは各出力を独立に0〜1にするが合計1にならない。ReLU・tanh は範囲が違う。","concerns":[]},
+  {"id":"gk-0052","answer":["D"],"confidence":"high","reasoning":"σ'(x)=σ(1−σ) の最大は x=0 で0.25。掛け合わせで0に近づく（D）。A はシグモイドの出力は0〜1で負にならない。B は入力が大きいほど導関数は小さい。C は x=0 で最大。","concerns":[]},
+  {"id":"gk-0053","answer":["A"],"confidence":"high","reasoning":"負の入力に小さな傾き（例0.01x）を持たせたのが Leaky ReLU。","concerns":[]},
+  {"id":"gk-0054","answer":["C"],"confidence":"high","reasoning":"回帰は平均二乗誤差。交差エントロピーは分類、Triplet・Contrastive は距離学習。","concerns":[]},
+  {"id":"gk-0055","answer":["B"],"confidence":"high","reasoning":"KL は非負（ギブスの不等式）で、分布が一致するとき0（B）。A は非対称なので誤り。C は値域が違う。D は MAE の説明。","concerns":[]},
+  {"id":"gk-0056","answer":["D"],"confidence":"high","reasoning":"重みの絶対値の和の罰則でスパースになるのは L1 正則化（ラッソ）。L2・リッジは2乗和、ドロップアウトは別の手法。","concerns":[]},
+  {"id":"gk-0057","answer":["A"],"confidence":"high","reasoning":"「不適切」を選ぶ。A は L2 の説明に L1 の性質（重みをちょうど0にして特徴を選ぶ）を混ぜている。B・C・D は正しい。","concerns":[]},
+  {"id":"gk-0058","answer":["B"],"confidence":"high","reasoning":"合成関数の微分の規則は連鎖律。","concerns":[]},
+  {"id":"gk-0059","answer":["C"],"confidence":"high","reasoning":"誤差逆伝播法は誤差を逆向きに伝えて各重みの偏微分を求めることで、各重みの寄与を定量化する（C）。A は対称性の問題を生む。B は多層の学習にならない。D は摂動による探索で別物。","concerns":[]},
+  {"id":"gk-0060","answer":["A"],"confidence":"high","reasoning":"10,000÷100=100回/エポック。×3エポック=300回（2回計算して一致）。","concerns":[]},
+  {"id":"gk-0061","answer":["D"],"confidence":"high","reasoning":"Adam は勾配の1次モーメント（移動平均）と2次モーメント（2乗の移動平均）を使い、パラメータごとに更新幅を調整する（D。Kingma & Ba 2014 の要旨と一致）。A の AdaGrad は学習率が小さくなっていく。B は AdaGrad の説明でモーメンタムではない。C は AdaGrad の説明で、RMSprop は指数移動平均で古い勾配を忘れる。","concerns":[]},
+  {"id":"gk-0062","answer":["B"],"confidence":"high","reasoning":"下がって上がって再び下がるのは二重降下現象（double descent）。","concerns":[]},
+  {"id":"gk-0063","answer":["C"],"confidence":"high","reasoning":"候補のすべての組み合わせを試すのはグリッドサーチ。ランダムサーチは無作為に選ぶ。","concerns":[]}
+]

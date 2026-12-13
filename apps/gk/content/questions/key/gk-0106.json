@@ -1,0 +1,74 @@
+{
+  "id": "gk-0106",
+  "answer": [
+    "A"
+  ],
+  "explanation": "2018年に Devlin らが発表した BERT は，Transformer のエンコーダを重ねたモデルです。文の一部の単語を隠して前後の文脈から当てる Masked Language Model と，2つの文が続いているかを当てる Next Sentence Prediction で事前学習し，そのあと個々のタスクに合わせてファインチューニングします。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "2018年に Devlin らが発表した **BERT** は，Transformer のエンコーダを重ねたモデルです。文の一部の単語を隠して前後の文脈から当てる Masked Language Model と，2つの文が続いているかを当てる Next Sentence Prediction で事前学習し，そのあと個々のタスクに合わせてファインチューニングします。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "隠した単語を前後の文脈から当てる Masked Language Model で事前学習するのが BERT なので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "前の単語だけから次の単語を予測する一方向の学習は，デコーダ型の言語モデルの学習の方法である。"
+        ],
+        [
+          "C",
+          "×",
+          "2方向の LSTM で文脈に応じた単語の表現を作るのは ELMo の説明である。"
+        ],
+        [
+          "D",
+          "×",
+          "文字の n-gram の和で単語のベクトルを作るのは fastText の説明である。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "BERT → Transformer のエンコーダ・前後両方の文脈・Masked Language Model と Next Sentence Prediction。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "隠した単語を前後の文脈から当てる Masked Language Model で事前学習するのが BERT なので正しい。"
+    ],
+    [
+      "B",
+      "前の単語だけから次の単語を予測する一方向の学習は，デコーダ型の言語モデルの学習の方法である。"
+    ],
+    [
+      "C",
+      "2方向の LSTM で文脈に応じた単語の表現を作るのは ELMo の説明である。"
+    ],
+    [
+      "D",
+      "文字の n-gram の和で単語のベクトルを作るのは fastText の説明である。"
+    ]
+  ],
+  "syllabus": "gk-6-2",
+  "factCheck": {
+    "checkedOn": "2026-12-12",
+    "sources": [
+      "https://arxiv.org/abs/1810.04805",
+      "https://arxiv.org/abs/1802.05365",
+      "https://arxiv.org/abs/1607.04606"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "gk-0019",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "ELIZA",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "相手の発言を決まったパターンに当てはめて，用意した型の返事を返すだけで内容を理解していないにもかかわらず，人によっては人間と話しているように感じた初期の対話プログラムとして，最も適切なものはどれですか。",
+  "choices": [
+    "マイシン（MYCIN）",
+    "DENDRAL",
+    "Cyc プロジェクト",
+    "イライザ（ELIZA）"
+  ],
+  "answerCount": 1
+}

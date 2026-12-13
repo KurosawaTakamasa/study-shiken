@@ -1,0 +1,75 @@
+{
+  "id": "gk-0101",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Fast R-CNN では，領域の候補を選択的探索（Selective Search）というネットワークの外の方法で選んでおり，ここが時間のかかる部分でした。2015年に Ren らが発表した Faster R-CNN は，候補を選ぶ処理を Region Proposal Network（RPN）に置き換え，検出の部分と特徴マップを共有して全体を学習できるようにしました。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Fast R-CNN では，領域の候補を選択的探索（Selective Search）というネットワークの外の方法で選んでおり，ここが時間のかかる部分でした。2015年に Ren らが発表した **Faster R-CNN** は，候補を選ぶ処理を Region Proposal Network（RPN）に置き換え，検出の部分と特徴マップを共有して全体を学習できるようにしました。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "物体ごとに画素単位のマスクを出力する枝を加えたのは Mask R-CNN で，インスタンスセグメンテーションに使われる。"
+        ],
+        [
+          "B",
+          "×",
+          "解像度の違う特徴マップを上から下へつないで大きさの違う物体に対応するのは FPN（Feature Pyramid Network）の説明である。"
+        ],
+        [
+          "C",
+          "×",
+          "画像をパッチに分けて Transformer で処理するのは Vision Transformer の考え方で，Faster R-CNN は畳み込み層を使う。"
+        ],
+        [
+          "D",
+          "◯",
+          "領域の候補を RPN（Region Proposal Network）というネットワークで出すようにしたのが Faster R-CNN の変更点なので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "R-CNN → Fast R-CNN（特徴の計算を1回にまとめる）→ Faster R-CNN（候補もネットワークで出す）→ Mask R-CNN（マスクの枝を足す）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "物体ごとに画素単位のマスクを出力する枝を加えたのは Mask R-CNN で，インスタンスセグメンテーションに使われる。"
+    ],
+    [
+      "B",
+      "解像度の違う特徴マップを上から下へつないで大きさの違う物体に対応するのは FPN（Feature Pyramid Network）の説明である。"
+    ],
+    [
+      "C",
+      "画像をパッチに分けて Transformer で処理するのは Vision Transformer の考え方で，Faster R-CNN は畳み込み層を使う。"
+    ],
+    [
+      "D",
+      "領域の候補を RPN（Region Proposal Network）というネットワークで出すようにしたのが Faster R-CNN の変更点なので正しい。"
+    ]
+  ],
+  "syllabus": "gk-6-1",
+  "factCheck": {
+    "checkedOn": "2026-12-12",
+    "sources": [
+      "https://arxiv.org/abs/1506.01497",
+      "https://arxiv.org/abs/1504.08083",
+      "https://arxiv.org/abs/1703.06870",
+      "https://arxiv.org/abs/1612.03144"
+    ]
+  }
+}

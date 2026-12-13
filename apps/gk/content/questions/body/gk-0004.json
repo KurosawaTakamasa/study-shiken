@@ -4,7 +4,7 @@
   "domain": 8,
   "topic": "分散の計算",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "5つのデータ 2，4，4，6，9 の分散として，最も適切なものはどれですか。ここで分散は，各データと平均との差（偏差）を2乗した値の平均とする。",
   "choices": [
     "5.0",

@@ -30,7 +30,14 @@ if (!exam) {
   process.exit(2);
 }
 const spec = getExamSpec(exam);
-const today = new Date().toISOString().slice(0, 10);
+/*
+  今日の日付（factCheck の確認日が「未来の日付」でないかを見るのに使う）。
+  toISOString() は UTC（世界標準時）の日付になるため、日本時間の 0時〜9時は前の日になり、
+  その日の日付を書いた確認日が「未来」としてエラーになっていました（2026-12-13 に直した）。
+  確認日は日本時間で書くので、ここも日本時間（Asia/Tokyo）の日付にそろえます。
+  "sv-SE" の書式は「2026-12-13」の形（年-月-日）になるので、それを使っています。
+*/
+const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" });
 
 // 引数のバッチ名を、問題 ID の並びに広げる
 const only = rest.flatMap((a) => (/^[a-z]+-b\d+r?$/.test(a) ? loadBatch(exam, a).questionIds : [a]));

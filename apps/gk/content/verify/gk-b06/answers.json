@@ -1,0 +1,12 @@
+[
+  {"id":"gk-0064","answer":["A"],"confidence":"high","reasoning":"CRISP-DM はビジネスの理解→データの理解→データの準備→モデリング→評価→展開。最初はビジネスの理解。","concerns":[]},
+  {"id":"gk-0065","answer":["C"],"confidence":"high","reasoning":"PoC は限られた範囲で試し、事前の基準で本番に進むか判断する（C）。A は PoC の意味がない。B は運用費・業務も確かめるべき。D は期間・費用の上限を決めないと PoC 貧乏になる。","concerns":[]},
+  {"id":"gk-0066","answer":["B"],"confidence":"high","reasoning":"データドリフトには監視と再学習のしくみ（B）。A は MLOps に反する。C は原因の取り違えで同じデータでは直らない。D は入力の改ざんで不適切。","concerns":[]},
+  {"id":"gk-0067","answer":["D"],"confidence":"high","reasoning":"コンテナで環境をまとめるのは Docker。","concerns":[]},
+  {"id":"gk-0068","answer":["C"],"confidence":"high","reasoning":"AI は学習させるまで精度が分からないため、試作と評価を繰り返すアジャイルが向く（C）。A・D は逆、B は事実でない。","concerns":[]},
+  {"id":"gk-0069","answer":["A"],"confidence":"high","reasoning":"「不適切」を選ぶ。A はステークホルダーのニーズを無視しており不適切。B・C・D は正しい。","concerns":[]},
+  {"id":"gk-0070","answer":["B"],"confidence":"high","reasoning":"大量の文章を集めて検索・分析できるよう整理したものはコーパス。アノテーションはラベル付けの作業、データリーケージは別の問題。オープンデータセットは「公開されている」ことが要点で、問題文は公開を条件にしておらず、文章に限らないので、より当てはまるのはコーパス。","concerns":[]},
+  {"id":"gk-0071","answer":["D"],"confidence":"high","reasoning":"予測の時点で知りえない目的変数に近い情報が特徴量に入っているのでデータリーケージ。","concerns":[]},
+  {"id":"gk-0072","answer":["C"],"confidence":"high","reasoning":"ライセンスを確かめる（C）。A は誤り（商用不可もある）。B は偏り・誤ラベルはありうる。D は自社データでの評価が必要。","concerns":[]},
+  {"id":"gk-0073","answer":["A"],"confidence":"high","reasoning":"基準を作って共有し、作業者間の一致を確かめる（A）。B・C・D は品質を下げる。","concerns":[]}
+]

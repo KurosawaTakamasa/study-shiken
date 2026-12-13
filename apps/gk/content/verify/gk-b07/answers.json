@@ -1,0 +1,14 @@
+[
+  {"id":"gk-0074","answer":["C"],"confidence":"high","reasoning":"重み 100×50=5000，バイアス 50，合計 5050（2回計算）。A はバイアスを忘れた値，B は 100+50，D はバイアスを入力側に数えた誤り。","concerns":[]},
+  {"id":"gk-0075","answer":["B"],"confidence":"high","reasoning":"全結合層は全入力の重み付き和＋バイアス。A は畳み込み層，C は RNN，D はプーリング層。","concerns":[]},
+  {"id":"gk-0076","answer":["D"],"confidence":"high","reasoning":"(32+2×1−4)/2+1 = 30/2+1 = 16（2回計算）。14・15・31 は式の取り違え。","concerns":[]},
+  {"id":"gk-0077","answer":["A"],"confidence":"high","reasoning":"カーネルに間隔を空けて受容野を広げるのは Dilated Convolution。B は計算量削減，C は GAP，D は ResNet。","concerns":[]},
+  {"id":"gk-0078","answer":["B"],"confidence":"high","reasoning":"Depthwise（チャネルごと）＋Pointwise（1×1）。A は Dilated，C はバッチ正規化，D はパディング。","concerns":[]},
+  {"id":"gk-0079","answer":["C"],"confidence":"high","reasoning":"局所性と重み共有でパラメータが少ない。A・D は全結合層の性質，B は RNN。","concerns":[]},
+  {"id":"gk-0080","answer":["A"],"confidence":"high","reasoning":"バッチ正規化は層への入力分布を整え学習を安定・高速化。B はデータ拡張，C はオートエンコーダ，D は Attention。","concerns":[]},
+  {"id":"gk-0081","answer":["D"],"confidence":"high","reasoning":"推論時は学習中の移動平均の平均・分散を使う。A は1件依存で不安定，B は取り除かない（γ・β の変換は残る），C は推論で学習しない。","concerns":[]},
+  {"id":"gk-0082","answer":["B"],"confidence":"high","reasoning":"プーリングは最大値・平均値で縮小し，学習パラメータなし。A は畳み込み，C はバッチ正規化，D はスキップ結合。","concerns":[]},
+  {"id":"gk-0083","answer":["A"],"confidence":"high","reasoning":"GAP はチャネルごとに1値，512。25088=7×7×512（平坦化），49=7×7，3584=7×512。","concerns":[]},
+  {"id":"gk-0084","answer":["D"],"confidence":"high","reasoning":"入力を先の層の出力に足すのはスキップ結合。","concerns":[]},
+  {"id":"gk-0085","answer":["C"],"confidence":"high","reasoning":"LSTM はセルと入力・忘却・出力ゲート。A は GRU，B は双方向 RNN，D はジョルダンネットワーク。","concerns":[]}
+]

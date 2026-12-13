@@ -1,0 +1,16 @@
+{
+  "id": "gk-0067",
+  "exam": "gk",
+  "domain": 7,
+  "topic": "Docker",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "アプリケーションと，その実行に必要なライブラリなどをコンテナとしてまとめ，開発した環境と本番の環境で同じように動かせるようにするソフトウェアとして，最も適切なものはどれですか。",
+  "choices": [
+    "Jupyter Notebook",
+    "Python",
+    "Web API",
+    "Docker"
+  ],
+  "answerCount": 1
+}

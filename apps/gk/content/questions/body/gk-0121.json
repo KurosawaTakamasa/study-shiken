@@ -1,0 +1,16 @@
+{
+  "id": "gk-0121",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "LIME",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "説明可能 AI の手法のうち，ある1つの予測について，入力を少しずつ変えたデータを周りに作ってモデルの出力を調べ，その範囲だけで成り立つ単純なモデル（線形モデルなど）で近似して，予測に効いた特徴量を示すものとして，最も適切なものはどれですか。",
+  "choices": [
+    "Grad-CAM",
+    "Permutation Importance",
+    "CAM",
+    "LIME"
+  ],
+  "answerCount": 1
+}

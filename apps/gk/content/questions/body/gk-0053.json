@@ -1,0 +1,16 @@
+{
+  "id": "gk-0053",
+  "exam": "gk",
+  "domain": 4,
+  "topic": "Leaky ReLU 関数",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ReLU 関数は入力が0以下のとき出力が0になり，その範囲では勾配も0になる。これを改め，入力が負のときにもわずかな傾きを持つ値を出力するようにした活性化関数として，最も適切なものはどれですか。",
+  "choices": [
+    "Leaky ReLU 関数",
+    "tanh 関数",
+    "ソフトマックス関数",
+    "シグモイド関数"
+  ],
+  "answerCount": 1
+}

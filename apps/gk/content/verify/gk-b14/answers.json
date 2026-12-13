@@ -1,0 +1,12 @@
+[
+  {"id": "gk-0156", "answer": ["B"], "confidence": "high", "reasoning": "偽画像（米国防総省付近の爆発の偽画像など）で株価が一時下がった例があり，社会全体に影響した例はないとする B が不適切。", "concerns": []},
+  {"id": "gk-0157", "answer": ["D"], "confidence": "high", "reasoning": "ガイドラインは透明性の情報提供でアルゴリズム・ソースコードの開示までは想定せず，プライバシー・営業秘密を尊重し社会的に合理的な範囲で，としている。A・B は言い過ぎ，C は各主体に求められるので誤り。", "concerns": []},
+  {"id": "gk-0158", "answer": ["A"], "confidence": "high", "reasoning": "ログの記録・保存で事後に検証できるようにするのは検証可能性（透明性の項目）。", "concerns": []},
+  {"id": "gk-0159", "answer": ["C"], "confidence": "high", "reasoning": "似た考えの人とつながり，同じ意見が反響して強まり極端になる現象はエコーチェンバー。フィルターバブルはアルゴリズム（推薦・個別化）によって自分の好む情報だけに囲まれる状態で，問題文にアルゴリズムの話がないので区別できる。", "concerns": []},
+  {"id": "gk-0160", "answer": ["D"], "confidence": "high", "reasoning": "推論の段階でも電力を消費する（利用の広がりで増える）。D が不適切。", "concerns": []},
+  {"id": "gk-0161", "answer": ["B"], "confidence": "high", "reasoning": "AI と人間の分担の変化とリスキリングの検討。ほかは極端な言い切りで誤り。", "concerns": []},
+  {"id": "gk-0162", "answer": ["A"], "confidence": "high", "reasoning": "ガイドラインは無意識に意思決定・感情を不当に操作する AI の開発・提供・利用をしないとしている。A が不適切。", "concerns": []},
+  {"id": "gk-0163", "answer": ["C"], "confidence": "high", "reasoning": "AI マネジメントシステムの評価は，設計・運用から独立した専門性を持つ者（内部監査・外部）に。", "concerns": []},
+  {"id": "gk-0164", "answer": ["B"], "confidence": "high", "reasoning": "ガバナンス・ゴールは公表や見直しが推奨され，アジャイル・ガバナンスで継続的に見直す。B が不適切。", "concerns": []},
+  {"id": "gk-0165", "answer": ["D"], "confidence": "high", "reasoning": "承認の理由を自分で考えさせるのは自動化バイアスへの対策。A は効率化（むしろ時間は増える），B・C は別の目的。", "concerns": []}
+]

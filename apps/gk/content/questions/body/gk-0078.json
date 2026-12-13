@@ -1,0 +1,16 @@
+{
+  "id": "gk-0078",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "Depthwise Separable Convolution",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Depthwise Separable Convolution の説明として，最も適切なものはどれですか。",
+  "choices": [
+    "カーネルの要素の間に間隔を空けて入力に当て，パラメータ数を増やさずに受容野を広げる。",
+    "チャネルごとに空間方向の畳み込みをしたあと，1 × 1 の畳み込みでチャネルを混ぜ，計算量を減らす。",
+    "畳み込みのあとに値をミニバッチごとに正規化し，層に入る値の分布のばらつきを抑える。",
+    "入力の外側を 0 などの値で埋めて，畳み込みのあとも特徴マップの縦横の大きさを保つ。"
+  ],
+  "answerCount": 1
+}

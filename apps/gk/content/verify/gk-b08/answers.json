@@ -1,0 +1,14 @@
+[
+  {"id":"gk-0086","answer":["A"],"confidence":"high","reasoning":"勾配爆発には勾配クリッピング。B は教師強制で別目的，C は逆に不安定化，D は前後の文脈利用で勾配爆発の対策でない。","concerns":[]},
+  {"id":"gk-0087","answer":["C"],"confidence":"high","reasoning":"正解の値を次の時刻の入力にするのは教師強制。","concerns":[]},
+  {"id":"gk-0088","answer":["B"],"confidence":"high","reasoning":"エルマンネットワークは隠れ層の出力を次の時刻へ戻す。出力層を戻すのはジョルダンネットワークなので B が不適切。A・C・D は正しい。","concerns":[]},
+  {"id":"gk-0089","answer":["D"],"confidence":"high","reasoning":"Source-Target Attention はクエリがデコーダ側，キー・バリューがエンコーダ側。A は Self-Attention，B は位置エンコーディング，C は RNN。","concerns":[]},
+  {"id":"gk-0090","answer":["B"],"confidence":"high","reasoning":"Self-Attention は並び順に依存しない（置換について同変）ため位置情報を加える。A・C・D は無関係。","concerns":[]},
+  {"id":"gk-0091","answer":["A"],"confidence":"high","reasoning":"softmax(QK^T/√d_k)V。B は役割の入れかえ，C は掛ける・argmax で誤り，D は別物。","concerns":[]},
+  {"id":"gk-0092","answer":["C"],"confidence":"high","reasoning":"ヘッドごとに別の射影で並列計算し結合。A は同じ重み，B は系列を分けていない，D は RNN。","concerns":[]},
+  {"id":"gk-0093","answer":["A"],"confidence":"high","reasoning":"オートエンコーダは入力の再構成が目標。","concerns":[]},
+  {"id":"gk-0094","answer":["D"],"confidence":"high","reasoning":"VQ-VAE は潜在変数を離散のコードブック（ベクトル量子化）で表すので D が不適切。A・B（β>1 で KL 項を強める）・C は正しい。","concerns":[]},
+  {"id":"gk-0095","answer":["B"],"confidence":"high","reasoning":"画像全体を割合で重ね，ラベルも混ぜるのは Mixup。CutMix は一部を切り貼り，Cutout は一部を隠す，Random Flip は反転。","concerns":[]},
+  {"id":"gk-0096","answer":["C"],"confidence":"high","reasoning":"ラベルを変えない変換を選ぶ。A は 6/9 や反転で意味が変わる，B は使わない理由にならない，D は極端だと読めなくなる。","concerns":[]},
+  {"id":"gk-0097","answer":["D"],"confidence":"high","reasoning":"言い換えは paraphrasing。他は画像向け。","concerns":[]}
+]

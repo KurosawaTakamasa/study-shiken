@@ -1,0 +1,16 @@
+{
+  "id": "gk-0092",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "Multi-Head Attention",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Multi-Head Attention の説明として，最も適切なものはどれですか。",
+  "choices": [
+    "1つの Attention を，同じ重みのまま何回もくり返し計算して，その結果の平均をとって出力にする。",
+    "系列の前半と後半を別々のヘッドに分け，それぞれのヘッドの中だけで Attention を計算して結果をつなげる。",
+    "ヘッドごとに異なる重みで変換したクエリ・キー・バリューで並列に Attention を計算し，結果をつなげて使う。",
+    "RNN の隠れ状態を複数用意し，時刻ごとに前から順番に Attention を計算して結果を受け渡す。"
+  ],
+  "answerCount": 1
+}

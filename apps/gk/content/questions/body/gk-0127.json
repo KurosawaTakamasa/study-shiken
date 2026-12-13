@@ -1,0 +1,16 @@
+{
+  "id": "gk-0127",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "ユークリッド距離の計算",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "平面上の2点 P（1，2）と Q（4，6）のユークリッド距離として，最も適切なものはどれですか。",
+  "choices": [
+    "5",
+    "7",
+    "25",
+    "約 2.65"
+  ],
+  "answerCount": 1
+}

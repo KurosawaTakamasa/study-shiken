@@ -1,0 +1,16 @@
+{
+  "id": "gk-0097",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "文章のデータ拡張",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "文章を分類するモデルの学習データを増やすために，文の意味を変えないように別の言い回しに書きかえるデータ拡張の手法として，最も適切なものはどれですか。",
+  "choices": [
+    "Random Erasing",
+    "RandAugment",
+    "Crop",
+    "paraphrasing"
+  ],
+  "answerCount": 1
+}

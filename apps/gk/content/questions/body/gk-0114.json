@@ -1,0 +1,16 @@
+{
+  "id": "gk-0114",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "PPO",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "方策勾配法の一種で，方策を更新するときに，新しい方策と古い方策の確率の比が一定の範囲を超えないように切り詰め（クリップし）て，1回の更新が大きくなりすぎないようにする手法として，最も適切なものはどれですか。",
+  "choices": [
+    "Rainbow",
+    "A3C",
+    "PPO",
+    "ダブル DQN"
+  ],
+  "answerCount": 1
+}

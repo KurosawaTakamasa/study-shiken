@@ -1,0 +1,16 @@
+{
+  "id": "gk-0107",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "Seq2Seq",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次の文の空欄（　）に入る用語として，最も適切なものはどれですか。\n入力の単語の列をエンコーダで読み込んでベクトルにまとめ，デコーダがそのベクトルをもとに別の単語の列を出力する形のモデルを（　）といい，機械翻訳などに使われる。",
+  "choices": [
+    "fastText",
+    "GLUE",
+    "Seq2Seq",
+    "n-gram"
+  ],
+  "answerCount": 1
+}

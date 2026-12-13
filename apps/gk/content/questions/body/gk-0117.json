@@ -1,0 +1,16 @@
+{
+  "id": "gk-0117",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "CycleGAN",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "対になっていない2つの画像の集まり（例えば，昼の風景の写真の集まりと夜の風景の写真の集まり）から，一方の見た目を他方に変換するように学習し，変換した画像を元に戻すと元の画像に近くなるという制約を使うモデルとして，最も適切なものはどれですか。",
+  "choices": [
+    "CycleGAN",
+    "Pix2Pix",
+    "DCGAN",
+    "NeRF"
+  ],
+  "answerCount": 1
+}

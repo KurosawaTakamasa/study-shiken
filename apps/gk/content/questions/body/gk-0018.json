@@ -1,0 +1,16 @@
+{
+  "id": "gk-0018",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "STRIPS",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ロボットの行動計画（プランニング）で，行動を「前提条件」「行動」「結果」の組で記述し，目標の状態にたどり着く行動の並びを求める手法として，最も適切なものはどれですか。",
+  "choices": [
+    "SHRDLU",
+    "STRIPS",
+    "ELIZA（イライザ）",
+    "DENDRAL"
+  ],
+  "answerCount": 1
+}

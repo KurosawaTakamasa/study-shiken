@@ -1,0 +1,16 @@
+{
+  "id": "gk-0099",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "ResNet",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次の文の空欄（　）に入る用語として，最も適切なものはどれですか。\n層の入力を，いくつかの層を飛ばして出力に足し合わせるスキップ結合を使い，入力との差（残差）を学習させることで，非常に深いネットワークでも学習しやすくしたモデルを（　）という。",
+  "choices": [
+    "ResNet",
+    "VGG",
+    "GoogLeNet",
+    "AlexNet"
+  ],
+  "answerCount": 1
+}

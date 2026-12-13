@@ -1,0 +1,12 @@
+[
+  {"id":"gk-0030","answer":["C"],"confidence":"high","reasoning":"電力の使用量（kWh）は連続値なので回帰。A・B・D はいずれもクラスを決める分類問題。","concerns":[]},
+  {"id":"gk-0031","answer":["B"],"confidence":"high","reasoning":"写像を直接計算せずカーネル関数で内積を求める工夫はカーネルトリック。A は境界の決め方，C はバギングのデータの取り方，D は次元を減らす処理で別物。","concerns":[]},
+  {"id":"gk-0032","answer":["A"],"confidence":"high","reasoning":"前のモデルの誤りを重視して逐次学習するのがブースティング。B はバギング，C はランダムフォレスト，D は単一の深い決定木（過学習しやすい）。","concerns":[]},
+  {"id":"gk-0033","answer":["D"],"confidence":"high","reasoning":"重みつきの和をシグモイドで 0〜1 の確率にして分類するのがロジスティック回帰。A は線形回帰（最小二乗法），B は AR モデル，C は決定木。","concerns":[]},
+  {"id":"gk-0034","answer":["A"],"confidence":"high","reasoning":"k 個の中心への割り当てと中心の更新の繰り返しが k-means。B は階層的クラスタリング（ウォード法など）とデンドログラム，C は t-SNE など，D はトピックモデル（LDA）。","concerns":[]},
+  {"id":"gk-0035","answer":["C"],"confidence":"high","reasoning":"PCA はラベルを使わない教師なしの次元削減。ラベルを使ってクラスを分ける方向を求めるのは線形判別分析で，C が不適切。A・B・D は PCA の正しい性質（分散最大，直交，寄与率）。","concerns":[]},
+  {"id":"gk-0036","answer":["D"],"confidence":"high","reasoning":"履歴に頼る協調フィルタリングのコールドスタート問題には，作品の属性を使うコンテンツベースフィルタリングの併用が定番の対策。A は新規の利用者・作品をさらに除外し悪化，B・C は履歴がない点を解決しない。","concerns":[]},
+  {"id":"gk-0037","answer":["B"],"confidence":"high","reasoning":"割引率 γ は将来の報酬を割り引く係数で，0 に近いほど目先を重視。A は学習率，C は ε-greedy の ε，D は状態遷移確率（環境が決め，エージェントは決められない）。","concerns":[]},
+  {"id":"gk-0038","answer":["A"],"confidence":"high","reasoning":"SARSA は方策オンで，次の状態で実際に選んだ行動の Q 値で更新する。B は Q 学習（max を使う方策オフ），C は方策勾配法，D は Actor-Critic。","concerns":[]},
+  {"id":"gk-0039","answer":["B"],"confidence":"high","reasoning":"5つに分けて検証用を入れ替え5回評価し平均するのは k-分割交差検証（k=5）。A は1回だけ分ける方法，C は重複を許す抽出，D はアンサンブルの手法。","concerns":[]}
+]

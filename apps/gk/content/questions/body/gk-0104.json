@@ -1,0 +1,16 @@
+{
+  "id": "gk-0104",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "TF-IDF",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "文書の特徴を表すとき，その文書の中で多く出てくる単語ほど重みを大きくし，多くの文書に共通して出てくる単語ほど重みを小さくする指標として，最も適切なものはどれですか。",
+  "choices": [
+    "Bag-of-Words（BoW）",
+    "TF-IDF",
+    "n-gram",
+    "ワンホットベクトル"
+  ],
+  "answerCount": 1
+}

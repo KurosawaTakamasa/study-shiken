@@ -1,0 +1,16 @@
+{
+  "id": "gk-0095",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "Mixup",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "2枚の画像を一定の割合で重ね合わせて1枚の画像を作り，正解のラベルも同じ割合で混ぜ合わせるデータ拡張の手法として，最も適切なものはどれですか。",
+  "choices": [
+    "Cutout",
+    "Mixup",
+    "CutMix",
+    "Random Flip"
+  ],
+  "answerCount": 1
+}

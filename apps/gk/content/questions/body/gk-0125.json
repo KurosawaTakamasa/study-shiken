@@ -1,0 +1,16 @@
+{
+  "id": "gk-0125",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "中央値の計算と外れ値",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "6つのデータ 3，5，5，7，8，40 の中央値として，最も適切なものはどれですか。",
+  "choices": [
+    "5",
+    "約 11.3",
+    "6",
+    "7"
+  ],
+  "answerCount": 1
+}

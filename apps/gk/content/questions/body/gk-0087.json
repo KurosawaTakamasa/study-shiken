@@ -1,0 +1,16 @@
+{
+  "id": "gk-0087",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "教師強制",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次の文の空欄（　）に入る用語として，最も適切なものはどれですか。\n系列を1つずつ出力する RNN の学習で，前の時刻にモデルが出力した値ではなく，正解の値を次の時刻の入力として与える方法を（　）という。",
+  "choices": [
+    "BPTT",
+    "ゲート機構",
+    "教師強制",
+    "Self-Attention"
+  ],
+  "answerCount": 1
+}

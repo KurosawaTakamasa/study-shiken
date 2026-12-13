@@ -1,0 +1,16 @@
+{
+  "id": "gk-0054",
+  "exam": "gk",
+  "domain": 4,
+  "topic": "回帰の誤差関数",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "住宅の広さや築年数から販売価格（連続した数値）を予測するニューラルネットワークを学習させる。誤差関数として，最も適切なものはどれですか。",
+  "choices": [
+    "交差エントロピー",
+    "Triplet Loss",
+    "平均二乗誤差関数",
+    "Contrastive Loss"
+  ],
+  "answerCount": 1
+}

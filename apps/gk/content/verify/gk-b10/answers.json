@@ -1,0 +1,14 @@
+[
+  { "id": "gk-0111", "answer": ["B"], "confidence": "high", "reasoning": "シミュレーターの色・照明・摩擦などをランダムに変えて実世界との差（sim2real の差）に強くするのはドメインランダマイゼーション（Tobin ら，2017）。報酬成形は報酬の与え方を工夫する手法，オフライン強化学習は集めたデータだけで学ぶ，残差強化学習は既存の制御との差分を学ぶ。", "concerns": [] },
+  { "id": "gk-0112", "answer": ["D"], "confidence": "high", "reasoning": "RLHF は人が出力を比べて順位をつけたデータから報酬モデルを学び，その報酬で強化学習（PPO など）して調整する（Ouyang ら，2022 など）。A は自己教師ありの事前学習，B はオフライン強化学習，C は蒸留。", "concerns": [] },
+  { "id": "gk-0113", "answer": ["A"], "confidence": "high", "reasoning": "StarCraft II を対象に人のリプレイからの教師あり（模倣）学習とリーグ形式のマルチエージェント強化学習を組み合わせたのは AlphaStar（Vinyals ら，Nature 2019）。OpenAI Five は Dota 2，Agent57 は Atari の57本のゲーム，AlphaGo は囲碁。", "concerns": [] },
+  { "id": "gk-0114", "answer": ["C"], "confidence": "high", "reasoning": "新旧の方策の確率の比をクリップして更新の大きさを抑えるのは PPO（Schulman ら，2017）。Rainbow は DQN の改良を6つ組み合わせたもの，A3C は非同期に複数のエージェントで学ぶ Actor-Critic，ダブル DQN は Q の過大評価を抑える価値ベースの手法。", "concerns": [] },
+  { "id": "gk-0115", "answer": ["D"], "confidence": "high", "reasoning": "メル尺度で周波数を直したうえでケプストラム分析によりスペクトル包絡（声道の特徴）を表す係数は MFCC。PCM はアナログ信号をデジタルにする方式，FFT は周波数成分に分ける計算方法，フォルマントはスペクトル包絡の山（共振周波数）で係数ではない。", "concerns": ["軽微：選択肢 A の「パルス符号変調（PCM）」は，シラバスの表記は「パルス符号変調器 (PCM)」。誤りではないが，そろえるなら確認を。"] },
+  { "id": "gk-0116", "answer": ["B"], "confidence": "high", "reasoning": "ブランクの記号を加え，フレームと文字のあり得る対応をまとめて扱って学習するのは CTC（Graves ら，2006）。隠れマルコフモデルも時間の対応を扱うがブランク記号は使わない。WaveNet は音声生成のモデル，話者識別はタスクの名前。", "concerns": [] },
+  { "id": "gk-0117", "answer": ["A"], "confidence": "high", "reasoning": "対になっていない2つの画像の集まりの間の変換を，元に戻すと元に近くなるサイクル一貫性の損失で学ぶのは CycleGAN（Zhu ら，2017）。Pix2Pix は対になった画像が必要。DCGAN は畳み込みを使った GAN で領域の変換ではない。NeRF は多視点の画像から3次元の場面を表す手法。", "concerns": [] },
+  { "id": "gk-0118", "answer": ["C"], "confidence": "high", "reasoning": "ノイズを加える過程の逆（ノイズを取り除く過程）を学習して生成するのは拡散モデル（Ho ら，2020 の DDPM など）。GAN は生成器と識別器の競合，VAE は潜在変数の分布を学ぶエンコーダ・デコーダ，NeRF は3次元の場面の表現。", "concerns": [] },
+  { "id": "gk-0119", "answer": ["B"], "confidence": "high", "reasoning": "新しいタスクを学ぶと以前のタスクの性能が大きく下がる現象は破滅的忘却（1.4版でシラバスの表記が「破壊的忘却」から変わった。選択肢も新しい表記）。勾配消失は深い層で勾配が小さくなる問題，コールドスタートはデータの少ない新しい利用者・商品を推薦しにくい問題，次元の呪いは次元が高いと必要なデータが急に増える問題。", "concerns": [] },
+  { "id": "gk-0120", "answer": ["A"], "confidence": "high", "reasoning": "CLIP（Radford ら，2021）は大量の画像と文の対を対照学習し，Zero-shot の分類ができる。B は DALL-E などの Text-To-Image，C は Image Captioning のモデル，D は Unified-IO の説明。", "concerns": [] },
+  { "id": "gk-0121", "answer": ["D"], "confidence": "high", "reasoning": "1つの予測の周りに入力を少し変えたデータを作り，局所的に線形モデルなどで近似するのは LIME（Ribeiro ら，2016）。Grad-CAM・CAM は CNN の特徴マップから画像のどこに注目したかを示す。Permutation Importance は特徴量の値を並べ替えたときの精度の下がり方でモデル全体の重要度を測る。", "concerns": [] },
+  { "id": "gk-0122", "answer": ["C"], "confidence": "high", "reasoning": "宝くじ仮説（Frankle・Carbin，2019）は，学習済みの大きなネットワークの中に，最初の初期値に戻して（新しい乱数ではない）単独で学習しても同じくらいの精度になる小さな部分ネットワーク（当たりくじ）がある，という主張なので C は不適切（「すべて新しい乱数で」「必ず」も誤り）。A 量子化・B プルーニング・D 蒸留の説明は正しい。", "concerns": [] }
+]

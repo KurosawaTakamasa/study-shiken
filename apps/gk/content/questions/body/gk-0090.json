@@ -1,0 +1,16 @@
+{
+  "id": "gk-0090",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "位置エンコーディングが要る理由",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Transformer で，入力の単語の埋め込みベクトルに位置エンコーディングを加える理由として，最も適切なものはどれですか。",
+  "choices": [
+    "単語の埋め込みベクトルの次元を減らして，Attention の計算量を小さくするため。",
+    "Self-Attention だけでは，単語の並び順の違いを区別できないため。",
+    "時刻をさかのぼって勾配を求める BPTT を，Transformer でも使えるようにするため。",
+    "学習中にユニットをランダムに無効にして，過学習を抑えるため。"
+  ],
+  "answerCount": 1
+}

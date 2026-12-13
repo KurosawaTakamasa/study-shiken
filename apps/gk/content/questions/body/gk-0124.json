@@ -1,0 +1,16 @@
+{
+  "id": "gk-0124",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "コサイン類似度の計算",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "2つのベクトル a ＝（1，0，1）と b ＝（1，1，0）のコサイン類似度として，最も適切なものはどれですか。",
+  "choices": [
+    "0",
+    "0.5",
+    "1",
+    "約 0.71"
+  ],
+  "answerCount": 1
+}

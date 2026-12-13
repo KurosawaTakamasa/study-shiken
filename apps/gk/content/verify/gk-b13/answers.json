@@ -1,0 +1,12 @@
+[
+  {"id": "gk-0146", "answer": ["A"], "confidence": "high", "reasoning": "AI事業者ガイドラインは法的拘束力のないソフトローで，ゴールベース・リビングドキュメント。B は罰則なしで誤り，C はルールベースではない，D は更新される文書なので誤り。", "concerns": []},
+  {"id": "gk-0147", "answer": ["B"], "confidence": "high", "reasoning": "リスクベースアプローチは対策の程度をリスクの大きさに対応させる考え方。一律に最も厳しい対策を求める B は正反対で不適切。A・C・D はガイドラインの記述どおり。", "concerns": []},
+  {"id": "gk-0148", "answer": ["C"], "confidence": "high", "reasoning": "AI Act はリスクベースの規則で，社会的スコアリングなどを禁止し，高リスク AI に要件を課す。A は規則（拘束力あり）なので誤り，B は一律ではない，D は第50条の透明性義務があるので誤り。", "concerns": []},
+  {"id": "gk-0149", "answer": ["D"], "confidence": "high", "reasoning": "説明した利用目的の範囲を超えて利用してよいとする D が不適切（目的外の利用には改めて説明・同意などが要る）。A・B・C はガイドブックの配慮事項に沿う。", "concerns": []},
+  {"id": "gk-0150", "answer": ["A"], "confidence": "high", "reasoning": "設計段階から個人の権利利益の保護を組み込む考え方はプライバシー・バイ・デザイン。B はセキュリティの考え方，C・D は別の概念。", "concerns": []},
+  {"id": "gk-0151", "answer": ["C"], "confidence": "high", "reasoning": "センシティブ属性の代わりに働く特徴量は代理変数。", "concerns": []},
+  {"id": "gk-0152", "answer": ["B"], "confidence": "high", "reasoning": "過去の偏った実績を学んだ（学習データのバイアス）。A・D は性能全体の問題で性別の偏りの説明にならない，C は敵対的攻撃。", "concerns": []},
+  {"id": "gk-0153", "answer": ["D"], "confidence": "high", "reasoning": "ガイドラインはプロンプトや参照する外部情報からもバイアスが生じうるとしている。D が不適切。", "concerns": []},
+  {"id": "gk-0154", "answer": ["C"], "confidence": "high", "reasoning": "API への問い合わせで複製モデルを作るのはモデル窃取（モデル抽出攻撃）。", "concerns": []},
+  {"id": "gk-0155", "answer": ["A"], "confidence": "high", "reasoning": "セキュリティ・バイ・デザインは企画・設計の段階からセキュリティを組み込む考え方で，出荷直前の点検ではない。A が不適切。", "concerns": []}
+]

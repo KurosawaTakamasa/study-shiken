@@ -1,0 +1,16 @@
+{
+  "id": "gk-0064",
+  "exam": "gk",
+  "domain": 7,
+  "topic": "CRISP-DM の最初の段階",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "データ分析のプロジェクトの進め方を示した CRISP-DM で，最初に行う段階として，最も適切なものはどれですか。",
+  "choices": [
+    "ビジネスの理解",
+    "データの準備",
+    "モデリング",
+    "評価"
+  ],
+  "answerCount": 1
+}

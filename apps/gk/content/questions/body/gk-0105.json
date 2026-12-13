@@ -1,0 +1,16 @@
+{
+  "id": "gk-0105",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "CBOW とスキップグラム",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "word2vec の学習の方法のうち，文の中で周りにある単語（文脈）から，その間にある中心の単語を予測するように学習するものとして，最も適切なものはどれですか。",
+  "choices": [
+    "スキップグラム",
+    "ELMo",
+    "fastText",
+    "CBOW"
+  ],
+  "answerCount": 1
+}

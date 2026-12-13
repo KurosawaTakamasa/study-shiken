@@ -1,0 +1,15 @@
+[
+  { "id": "gk-0098", "answer": ["C"], "confidence": "high", "reasoning": "背景を含む全画素のクラス分け（セマンティック）と，数えられる物体の個体の区別（インスタンス）を合わせたものがパノプティックセグメンテーション。A は個体を区別しない。B は背景（stuff）を扱わない。D は人の関節の位置の推定。", "concerns": [] },
+  { "id": "gk-0099", "answer": ["A"], "confidence": "high", "reasoning": "スキップ結合と残差の学習は ResNet（He ら，2015）。VGG は 3×3 の畳み込みを重ねた深いモデル，GoogLeNet は Inception モジュール，AlexNet は ILSVRC2012 の優勝モデルで，どれも残差の学習ではない。", "concerns": [] },
+  { "id": "gk-0100", "answer": ["B"], "confidence": "high", "reasoning": "領域の候補の段階を設けず，1回で位置とクラスを同時に予測する1段階型は YOLO（Redmon ら，2016）。Faster R-CNN・Fast R-CNN は候補の領域を使う2段階型。U-Net はセグメンテーションのモデル。", "concerns": [] },
+  { "id": "gk-0101", "answer": ["D"], "confidence": "high", "reasoning": "Faster R-CNN（Ren ら，2015）は Selective Search の代わりに RPN（Region Proposal Network）で候補を出し，検出全体をネットワークで学習できるようにした。A は Mask R-CNN，B は FPN，C は Vision Transformer の説明。", "concerns": [] },
+  { "id": "gk-0102", "answer": ["A"], "confidence": "high", "reasoning": "EfficientNet（Tan・Le，2019）は深さ・幅・解像度を複合係数で同時に拡大する compound scaling。B は SENet（Hu ら）の説明で，EfficientNet は SE を使うが初めて提案したのではない。C は DenseNet，D は Wide ResNet。", "concerns": [] },
+  { "id": "gk-0103", "answer": ["C"], "confidence": "high", "reasoning": "ViT（Dosovitskiy ら，2020）は画像を 16×16 などのパッチに分け，各パッチを線形写像でベクトルにしてトークン列として入力する。A は画素単位（計算量が大きすぎる），B は CNN の分類の流れ，D は Image Captioning を経由する別の方式。", "concerns": [] },
+  { "id": "gk-0104", "answer": ["B"], "confidence": "high", "reasoning": "文書内の出現頻度（TF）と，多くの文書に出る語ほど小さくなる逆文書頻度（IDF）の積が TF-IDF。BoW は出現回数を数えるだけで共通語を下げない。n-gram は連続する n 個の並び。ワンホットは1つの要素だけが1のベクトル。", "concerns": [] },
+  { "id": "gk-0105", "answer": ["D"], "confidence": "high", "reasoning": "周りの単語から中心の単語を予測するのが CBOW（Mikolov ら，2013）。スキップグラムは逆に中心の単語から周りの単語を予測する。ELMo は双方向 LSTM の言語モデル，fastText は文字 n-gram を使う別のモデルで word2vec の学習方法ではない。", "concerns": [] },
+  { "id": "gk-0106", "answer": ["A"], "confidence": "high", "reasoning": "BERT（Devlin ら，2018）は Transformer のエンコーダで，Masked LM（と次文予測）により前後両方の文脈から隠した単語を予測する。B は GPT 型のデコーダの自己回帰の説明，C は ELMo，D は fastText。", "concerns": ["誤りの選択肢 B は GPT 型の説明だが，選択肢に GPT の名前は出ておらず，BERT がエンコーダ・双方向であることで決まるため，1.4版で削除された GPT-n を決め手にはしていない（念のため記録）。"] },
+  { "id": "gk-0107", "answer": ["C"], "confidence": "high", "reasoning": "エンコーダで入力列をベクトルにまとめ，デコーダで別の列を出力する形は Seq2Seq（Sutskever ら，2014）。fastText は単語ベクトル・文書分類，GLUE は自然言語理解の評価の集まり，n-gram は連続する n 個の並び。", "concerns": [] },
+  { "id": "gk-0108", "answer": ["B"], "confidence": "high", "reasoning": "B は感情分析の説明で，構文解析は文の単語どうしの係り受けなどの構造を調べる処理なので不適切。A 形態素解析・C 情報検索・D 文書要約の説明は正しい。", "concerns": [] },
+  { "id": "gk-0109", "answer": ["D"], "confidence": "high", "reasoning": "D は行動価値を推定せずに方策のパラメータを直接更新する方策勾配法の説明で，Q 値を推定する DQN（Mnih ら，2013・2015）とは違うので不適切。A の画素入力からの Q 値推定，B の経験再生，C のターゲットネットワークは DQN の特徴。", "concerns": [] },
+  { "id": "gk-0110", "answer": ["A"], "confidence": "high", "reasoning": "状態価値 V とアドバンテージ A の2つの流れに分けて Q を求めるのはデュエリングネットワーク（Wang ら，2016）。ダブル DQN は行動の選択と評価のネットワークを分けて過大評価を抑える。ノイジーネットワークは重みにノイズを入れて探索する。APE-X は多数のアクターで経験を集める分散型。", "concerns": [] }
+]

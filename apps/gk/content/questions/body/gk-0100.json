@@ -1,0 +1,16 @@
+{
+  "id": "gk-0100",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "YOLO",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "物体検出のモデルのうち，物体がありそうな領域の候補を先に選ぶ段階を設けず，画像全体を1回ネットワークに通すだけで，物体を囲む矩形（バウンディングボックス）の位置とクラスを同時に予測するものとして，最も適切なものはどれですか。",
+  "choices": [
+    "Faster R-CNN",
+    "YOLO",
+    "U-Net",
+    "Fast R-CNN"
+  ],
+  "answerCount": 1
+}

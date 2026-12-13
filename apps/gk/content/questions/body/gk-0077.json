@@ -1,0 +1,16 @@
+{
+  "id": "gk-0077",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "Dilated Convolution",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次の文の空欄（　）に入る用語として，最も適切なものはどれですか。\nカーネルの要素の間に一定の間隔を空けて畳み込むことで，パラメータ数を増やさずに，一度に見る範囲（受容野）を広げる手法を（　）という。",
+  "choices": [
+    "Dilated Convolution",
+    "Depthwise Separable Convolution",
+    "グローバルアベレージプーリング",
+    "スキップ結合"
+  ],
+  "answerCount": 1
+}
