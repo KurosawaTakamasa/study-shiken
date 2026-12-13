@@ -172,7 +172,7 @@ function ExamNowCard({ item, now, seed }: { item: PortalExamOverview; now: Date;
   return (
     <article className="flex h-full flex-col rounded-xl border border-line p-3" data-testid={`home-exam-${item.exam}`}>
       {/* 絵柄（飾り。読み上げない）。その試験のモチーフと、記録の模様（輪） */}
-      <Thumb mark={entry.id.toUpperCase()} caption="の記録" color={`var(--color-exam-${entry.id})`} art={artMotifOfExam(item.exam)} kind="record" seed={seed} className="aspect-[3/1] w-full" />
+      <Thumb mark={item.exam.toUpperCase()} caption="の記録" color={`var(--color-exam-${item.exam})`} art={artMotifOfExam(item.exam)} kind="record" seed={seed} className="aspect-[3/1] w-full" />
       <h4 className="mt-3 leading-snug font-bold">
         {/* 試験名を押すと、その試験のマイページ（くわしい記録）へ */}
         <a href={examMyPageUrl(entry)} className="text-navy underline-offset-4 hover:underline">

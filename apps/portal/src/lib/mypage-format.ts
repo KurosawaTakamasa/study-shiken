@@ -166,7 +166,10 @@ export function formatStudyDate(iso: string | null): string {
  * @returns 試験の情報。一覧にない ID なら undefined（新しい試験を API だけ先に足したときなど）
  */
 export function examEntry(exam: PortalExamId): ExamEntry | undefined {
-  return EXAMS.find((e) => e.id === exam);
+  // G検定は、記録では "gk"、入口の一覧では "g-kentei" なので読みかえてから探す（2026-12-13。
+  // 読みかえないと見つからず、ホームの「いま取り組んでいる試験」に空のます目ができていた）
+  const id = roadmapIdOfExam(exam);
+  return EXAMS.find((e) => e.id === id);
 }
 
 /** 試験の短い名前（「解いている途中」のカードに小さく添える。長い正式名だと、カードの中で何行にもなるため） */
@@ -322,6 +325,19 @@ export function guestOnlyExams(exams: ExamEntry[] = EXAMS): ExamEntry[] {
  */
 export function examIdOfRoadmap(id: string): string {
   return id === "g-kentei" ? "gk" : id;
+}
+
+/**
+ * 記録が残る試験の一覧の項目から、カードの見た目に使う値（絵柄の大きな文字・試験の色）を作る（2026-12-13）。
+ * 色の名前（--color-exam-◯◯）と大きな文字は、記録の ID（G検定は "gk"）で決まっているため、
+ * 一覧の ID（"g-kentei"）のまま使うと、色が付かず「G-KENTEI」と出てしまう。
+ *
+ * @param entry 試験の一覧の項目
+ * @returns mark（大きな文字。例 "GK"）・color（CSS の色の指定）・exam（記録の ID）
+ */
+export function examLook(entry: ExamEntry): { mark: string; color: string; exam: PortalExamId } {
+  const exam = examIdOfRoadmap(entry.id) as PortalExamId;
+  return { mark: exam.toUpperCase(), color: `var(--color-exam-${exam})`, exam };
 }
 
 /**

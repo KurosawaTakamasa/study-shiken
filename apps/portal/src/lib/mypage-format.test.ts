@@ -12,6 +12,7 @@ import type { PortalExamOverview } from "../../../fe/shared/portal-overview";
 import {
   awsPassNote,
   examEntry,
+  examLook,
   examMyPageUrl,
   formatRecentDay,
   FE_PASS_NOTE,
@@ -119,6 +120,10 @@ describe("examEntry・examMyPageUrl", () => {
     expect(fe.name).toBe("基本情報技術者試験 科目B");
     expect(examMyPageUrl(fe)).toBe("https://fe.study-shiken.com/mypage");
     expect(examMyPageUrl(examEntry("aif")!)).toBe("https://aif.study-shiken.com/mypage");
+    // G検定は記録の "gk" から一覧の "g-kentei" を探せる（見つからないと、ホームに空のます目ができていた。2026-12-13）
+    const gk = examEntry("gk")!;
+    expect(examMyPageUrl(gk)).toBe("https://gkentei.study-shiken.com/mypage");
+    expect(examLook(gk)).toEqual({ mark: "GK", color: "var(--color-exam-gk)", exam: "gk" });
   });
 });
 

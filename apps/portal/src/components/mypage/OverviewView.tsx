@@ -59,7 +59,6 @@ import type { ReactNode } from "react";
 import type { PortalExamOverview, PortalOverview } from "../../../../fe/shared/portal-overview";
 
 import { recommendNext, type NextStep } from "@study-shiken/roadmap/recommend";
-import type { ArtMotif } from "@study-shiken/ui/ExamArt";
 import { InProgressCards } from "@study-shiken/ui/InProgress";
 import { HSCROLL, HSCROLL_ITEM, LinkList, PillLinks, ProfileHeader, SectionHead, StatRow, ThumbCard } from "@study-shiken/ui/MobileParts";
 import { NextSteps } from "@study-shiken/ui/NextSteps";
@@ -70,6 +69,7 @@ import { examHref, type ExamEntry } from "@/lib/exams";
 import {
   artMotifOfExam,
   examEntry,
+  examLook,
   examMyPageUrl,
   examShortLabel,
   formatRecentDay,
@@ -289,9 +289,9 @@ function MobileOverview({
                       href={examMyPageUrl(entry)}
                       title={entry.name}
                       meta={`正答率 ${item.recentRate === null ? "まだ" : `${item.recentRate}%`}・${formatRecentDay(item.lastStudiedAt, now)}`}
-                      mark={entry.id.toUpperCase()}
+                      mark={item.exam.toUpperCase()}
                       caption="の記録"
-                      color={`var(--color-exam-${entry.id})`}
+                      color={`var(--color-exam-${item.exam})`}
                       // 絵柄：その試験のモチーフと、記録の模様（輪）。ExamArt.tsx（2026-12-06）
                       art={artMotifOfExam(item.exam)}
                       kind="record"
@@ -321,12 +321,12 @@ function MobileOverview({
                       title={n.label}
                       meta={entry.name}
                       mark="次"
-                      caption={entry.id.toUpperCase()}
-                      color={`var(--color-exam-${entry.id})`}
+                      caption={examLook(entry).mark}
+                      color={examLook(entry).color}
                       // 低いサムネイル：おすすめは数が多いので、1枚が画面の大半を占めないようにする
                       compact
-                      // entry は記録のある試験（rows）から作るので、id はかならずモチーフのある試験の ID
-                      art={entry.id as ArtMotif}
+                      // entry は記録のある試験（rows）から作る。G検定はまだ模様がないので、artMotifOfExam が undefined を返す
+                      art={artMotifOfExam(examLook(entry).exam)}
                       kind="next"
                       seed={i}
                     />
