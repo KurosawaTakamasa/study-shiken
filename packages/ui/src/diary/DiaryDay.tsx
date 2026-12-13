@@ -30,11 +30,11 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { DIARY_MOOD_LABELS, type DailyAnswers, type DiaryEntry } from "../../../../fe/shared/study-diary";
-import { DiaryAutoRecord } from "@/components/diary/DiaryAutoRecord";
-import { DiaryEditor } from "@/components/diary/DiaryEditor";
-import { Button } from "@/components/ui/Button";
-import { jaDateLabel, minutesLabel } from "@/lib/diary-format";
+import { DIARY_MOOD_LABELS, type DailyAnswers, type DiaryEntry } from "../../../../apps/fe/shared/study-diary";
+import { DiaryAutoRecord, type ExamLabelFn } from "./DiaryAutoRecord";
+import { DiaryEditor } from "./DiaryEditor";
+import { Button } from "../Button";
+import { jaDateLabel, minutesLabel } from "./diary-format";
 
 /**
  * 保存してある日記の中身（読むだけの表示）。
@@ -72,6 +72,7 @@ function DiaryView({ entry }: { entry: DiaryEntry }) {
  * @param props.onSaved 保存できたときに呼ぶ（親が持っている1か月分の日記を書きかえるため）
  * @param props.onDirtyChange 入力欄に保存していない書きかけがあるかが変わったときに呼ぶ（DiaryEditor へそのまま渡す）
  * @param props.focusHeadingOnMount true なら、表示したときに見出しまで画面を動かしてフォーカスを移す
+ * @param props.examLabel 試験の短い名前を返す関数（入口で、試験ごとの内わけに名前を出すため。DiaryAutoRecord へそのまま渡す）
  *   （カレンダーで日を選んだとき。ページを開いたときは false にして、勝手に動かさない）
  */
 export function DiaryDay({
@@ -82,6 +83,7 @@ export function DiaryDay({
   onSaved,
   onDirtyChange,
   focusHeadingOnMount = false,
+  examLabel,
 }: {
   date: string;
   isToday: boolean;
@@ -90,6 +92,7 @@ export function DiaryDay({
   onSaved: (date: string, saved: DiaryEntry | null) => void;
   onDirtyChange?: (dirty: boolean) => void;
   focusHeadingOnMount?: boolean;
+  examLabel?: ExamLabelFn;
 }) {
   // 書き直し中か。まだ書いていない日は、はじめから入力欄を出すので、ここは「書いてある日」でだけ使う
   const [editing, setEditing] = useState(false);
@@ -153,7 +156,7 @@ export function DiaryDay({
       {isToday && <p className="mb-2 text-xs text-sub">{jaDateLabel(date)}</p>}
 
       <div className="mb-4">
-        <DiaryAutoRecord daily={daily} isToday={isToday} />
+        <DiaryAutoRecord daily={daily} isToday={isToday} examLabel={examLabel} />
       </div>
 
       {showEditor ? (

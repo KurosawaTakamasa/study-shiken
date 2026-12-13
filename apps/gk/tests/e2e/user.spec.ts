@@ -3,7 +3,7 @@
   ログインした人の通し確認（G検定。AIB の tests/e2e/user.spec.ts と同じ中身。手元の API か dev の API が必要）
   ================================================================
     1. 画面からログイン → ゲストでは解けない回（分野3の練習 第2回。G検定は第2回がある分野が一部だけなので exam.ts の SECOND_PRACTICE）を解いて提出 → 「記録に残りました」
-       → マイページに受験の履歴・分野別の正答率が出る → 履歴から見直し（/result/…）を開ける
+       → マイページに受験の履歴・分野別の正答率・学習日記（G検定で解いた数だけ）が出る → 履歴から見直し（/result/…）を開ける
     2. 途中で読み込み直しても、「続きから再開する」で続けられる
     3. 1問ずつ：分野を選んで開始し、解くと正解と解説が出て、終了すると結果が出る。マイページの「1問ずつの記録」に入る
     4. ログアウトすると、マイページはログインの案内になる
@@ -51,6 +51,18 @@ test("画面からログインして、ゲストでは解けない回を解く�
   await expect(first).toContainText(SECOND_PRACTICE.a.title);
   await expect(first).toContainText(rate);
   await expect(page.getByText(new RegExp(`分野${SECOND_PRACTICE.a.domain}：`)).first()).toBeVisible();
+
+  /*
+    学習日記（2026-12-14。全部のサイトで共通の部品）。今日の日記が開き、今日解いた問題の数が出る。
+    G検定のサイトでは G検定の数だけを出すので、入口にある「試験ごとの内わけ」の一覧は出ない。
+    数は、今日ほかのテストで解いた分も入るので「10問以上」だけを確かめる。
+  */
+  await expect(page.getByTestId("study-diary")).toBeVisible();
+  const autoRecord = page.getByTestId("diary-auto-record");
+  await expect(autoRecord).toContainText("解いた問題");
+  const answered = Number((await autoRecord.textContent())!.match(/解いた問題\s*(\d+)\s*問/)![1]);
+  expect(answered).toBeGreaterThanOrEqual(10);
+  await expect(page.getByTestId("diary-by-exam")).toHaveCount(0);
 
   // 履歴から見直しを開ける（本人の受験だけ。API が確かめる）
   await page.getByTestId("history").getByRole("link").first().click();

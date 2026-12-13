@@ -34,8 +34,8 @@
 
 import { useRef } from "react";
 
-import { calendarWeeks, isDiaryDateSelectable, type StudyDiaryMonth } from "../../../../fe/shared/study-diary";
-import { addMonths, jaDateLabel, jaMonthLabel } from "@/lib/diary-format";
+import { calendarWeeks, isDiaryDateSelectable, type StudyDiaryMonth } from "../../../../apps/fe/shared/study-diary";
+import { addMonths, jaDateLabel, jaMonthLabel } from "./diary-format";
 
 /** 列の見出し（日曜はじまり） */
 const WEEKDAY_HEADERS = ["日", "月", "火", "水", "木", "金", "土"] as const;

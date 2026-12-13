@@ -5,6 +5,14 @@
   ================================================================
   その日の勉強を振り返って書く、自分だけの日記です（公開・共有はしません）。
 
+  ■ すべての試験のサイトで共通（2026-12-14 開発者の依頼「基本情報のサイトの日記、他の試験にも作って。マイページの日記と全て連動するように」）
+    この部品は packages/ui にあり、入口・基本情報・AWS AI・CLF・SAA・AIB・支援士・G検定のマイページで同じものを使います。
+    日記（時間・気分・メモ）は1日1つで、同じ表（StudyDiary）に入るので、どのサイトで書いても、ほかのサイトにも同じものが出ます。
+    サイトによって違うのは「その日に解いた数」の出し方だけです。
+      exam を渡す（試験のサイト）   … その試験の数だけ（例：基本情報のサイトなら基本情報で解いた数）
+      exam を渡さない（入口）       … 全部の試験の合計と、試験ごとの内わけ（名前は examLabel で受け取る）
+    ゲストに出す「ログインして学習日記を書く」の行き先（loginHref）も、サイトごとに受け取れます。
+
   ■ だれに何を出すか（2026-11-21 開発者の決定：ログインした人だけがサーバーに保存する）
     ログイン中の人 … 選んだ日の日記（はじめは今日。DiaryDay）と、1か月分のカレンダー（DiaryCalendar）
     ゲスト         … 「ログインすると、学習日記を書けます」という案内だけ
@@ -12,7 +20,7 @@
   「本人の分だけ」に限ります。画面でゲストに入力欄を出さないのは親切のためで、守りの本体はサーバー側です。
 
   ■ どこからデータを読むか
-    1か月分ずつ fetchStudyDiary（src/lib/api.ts）で読み、読んだ月は months に覚えておきます
+    1か月分ずつ fetchStudyDiary（同じフォルダの diary-api.ts）で読み、読んだ月は months に覚えておきます
     （前の月を見てから今月に戻ったとき、読み直さずにすむように）。
     日記は人ごとに違うので、"use cache"（だれが見ても同じデータを使い回すしくみ）は使いません。
     ブラウザで、本人のログイン情報を使って読みます（ある人の日記が別の人に出ることがないように）。
@@ -36,20 +44,21 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 
-import { jstDate } from "../../../shared/date";
+import { jstDate } from "../../../../apps/fe/shared/date";
 import {
   diaryMonthLimits,
   isDiaryDateSelectable,
   type DiaryEntry,
   type StudyDiaryMonth,
-} from "../../../shared/study-diary";
-import { DiaryCalendar } from "@/components/diary/DiaryCalendar";
-import { DiaryDay } from "@/components/diary/DiaryDay";
-import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { fetchStudyDiary } from "@/lib/api";
-import { useAuthStatus } from "@/lib/use-auth-status";
-import { useMounted } from "@/lib/use-mounted";
+} from "../../../../apps/fe/shared/study-diary";
+import { DiaryCalendar } from "./DiaryCalendar";
+import type { ExamLabelFn } from "./DiaryAutoRecord";
+import { DiaryDay } from "./DiaryDay";
+import { Button } from "../Button";
+import { Card } from "../Card";
+import { fetchStudyDiary } from "./diary-api";
+import { useAuthStatus } from "../api/use-auth-status";
+import { useMounted } from "./use-mounted";
 
 /** この欄の id。結果画面のリンクの「#study-diary」で、ここまで画面を動かすのに使う */
 export const STUDY_DIARY_ANCHOR = "study-diary";
@@ -117,11 +126,28 @@ function useRequestedDate(now: Date): string | null {
 /** ほかの日に切り替える前に、書きかけが消えることを確かめる文 */
 const CONFIRM_DISCARD = "保存していない書きかけがあります。ほかの日に切り替えると、書きかけは消えます。切り替えますか？";
 
+/** 学習日記の欄が受け取る値 */
+export type StudyDiarySectionProps = {
+  /**
+   * 試験の ID（例 "fe"・"aif"・"gk"）。渡すと、その日に解いた数をその試験の分だけにします（試験のサイト）。
+   * 渡さないと、全部の試験の合計と、試験ごとの内わけを出します（入口）。
+   */
+  exam?: string;
+  /** 試験ごとの内わけに出す、試験の短い名前を返す関数（入口で使う。渡さなければ ID のまま） */
+  examLabel?: ExamLabelFn;
+  /** ゲストに出す「ログインして学習日記を書く」の行き先。ログインのあと、このサイトのマイページに戻す */
+  loginHref?: string;
+};
+
 /**
- * 学習日記の欄。マイページ（MyPageScreen）に置きます。
+ * 学習日記の欄。各サイトのマイページに置きます。
  * ログイン状態によって、案内か日記を出し分けます。
+ *
+ * @param props.exam 試験の ID（試験のサイト）。入口では渡さない
+ * @param props.examLabel 試験の短い名前を返す関数（入口）
+ * @param props.loginHref ゲスト向けのログインの行き先（はじめの値は "/login?next=/mypage"）
  */
-export function StudyDiarySection() {
+export function StudyDiarySection({ exam, examLabel, loginHref = "/login?next=/mypage" }: StudyDiarySectionProps) {
   // ログイン状態は、ブラウザで表示が始まってから読む（StudyStreak.tsx と同じ書き方。ハイドレーションの食い違いを避けるため）
   const mounted = useMounted();
   const rawStatus = useAuthStatus();
@@ -141,7 +167,7 @@ export function StudyDiarySection() {
           <p className="text-sm">
             ログインすると、学習日記を書けます（登録は無料）。勉強した時間や手ごたえ、メモを1日ずつ残して、
             その日に解いた問題の数・正答率といっしょに振り返れます。日記は自分だけが見られます。
-            <Link href="/login?next=/mypage" className="ml-1 text-navy underline">
+            <Link href={loginHref} className="ml-1 text-navy underline">
               ログインして学習日記を書く
             </Link>
           </p>
@@ -152,7 +178,7 @@ export function StudyDiarySection() {
 
   return (
     <DiaryCard>
-      <SignedInDiary />
+      <SignedInDiary exam={exam} examLabel={examLabel} />
     </DiaryCard>
   );
 }
@@ -160,8 +186,11 @@ export function StudyDiarySection() {
 /**
  * ログイン中の人の日記（選んだ日の日記とカレンダー）。
  * ログインしたことが分かってから作られる（ブラウザでだけ作られる）ので、useState のはじめの値で時刻を読んでかまいません。
+ *
+ * @param props.exam 試験の ID（その試験の数だけにする）。入口では undefined
+ * @param props.examLabel 試験の短い名前を返す関数（入口の内わけ）
  */
-function SignedInDiary() {
+function SignedInDiary({ exam, examLabel }: { exam?: string; examLabel?: ExamLabelFn }) {
   /*
     useState に関数を渡すと、その関数は最初の1回だけ呼ばれ、戻り値がはじめの値になります。
     今の時刻は、この欄を開いたときの値を使います。開いたまま日付が変わったときは、
@@ -217,12 +246,13 @@ function SignedInDiary() {
     for (const month of new Set([selectedMonth, viewMonth])) {
       if (month in months || month in errors || loading.current.has(month)) continue;
       loading.current.add(month);
-      fetchStudyDiary(month)
+      // exam があれば、その試験の数だけにしぼって受け取る（しぼるのは diary-api.ts の1か所だけ）
+      fetchStudyDiary(month, exam)
         .then((data) => setMonths((prev) => ({ ...prev, [month]: data })))
         .catch((e: unknown) => setErrors((prev) => ({ ...prev, [month]: (e as Error)?.message ?? "" })))
         .finally(() => loading.current.delete(month));
     }
-  }, [selectedMonth, viewMonth, months, errors]);
+  }, [selectedMonth, viewMonth, months, errors, exam]);
 
   /*
     結果画面の「日記に書く」（#study-diary 付き）から来たときは、選んだ日の月を読み終えたら、この欄まで動かす。
@@ -327,6 +357,7 @@ function SignedInDiary() {
           onSaved={handleSaved}
           onDirtyChange={setDirty}
           focusHeadingOnMount={focusDay}
+          examLabel={examLabel}
         />
       ) : selectedError !== undefined ? (
         <LoadError message={selectedError} onRetry={() => retry(selectedMonth)} />

@@ -21,6 +21,7 @@
     次の勉強に直接役立つ正答率と間違えた問題が、ページのずっと下に押し出されていました。
     そこで、苦手と間違いを先に、記録（履歴・推移）をあとに並べ、いちばん上に「次にやること」を置きます。
     5.5) 学習日記（StudyDiarySection）       … M15 で追加。今日（または選んだ日）の日記とカレンダー。
+                                               部品は packages/ui/src/diary/（全部の試験のサイトで共通。exam="fe" で基本情報の数だけ出す）。
                                                ログインした人だけが書ける（記録はサーバーの StudyDiary）。
                                                2026-11-21 の開発者の決定で、成績の項目のいちばん下に置く
     5.8) アカウントの設定                   … 2026-11-29 追加。入口のサイトの /mypage/account へのリンク
@@ -38,6 +39,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 
+import { StudyDiarySection } from "@study-shiken/ui/diary/StudyDiarySection";
 import { Icon } from "@study-shiken/ui/icons";
 import { InProgressList } from "@study-shiken/ui/InProgress";
 import { LINK_ROW, LinkList, PillLinks, ProfileHeader } from "@study-shiken/ui/MobileParts";
@@ -50,7 +52,6 @@ import { AttemptHistory } from "@/components/mypage/AttemptHistory";
 import { NextActions } from "@/components/mypage/NextActions";
 import { ExamCountdown } from "@/components/mypage/ExamCountdown";
 import { StudyStreak } from "@/components/mypage/StudyStreak";
-import { StudyDiarySection } from "@/components/diary/StudyDiarySection";
 import { ScoreTrendChart } from "@/components/mypage/ScoreTrendChart";
 import { SingleRecordSection } from "@/components/mypage/SingleRecordSection";
 import { WeaknessTable } from "@/components/mypage/WeaknessTable";
@@ -239,7 +240,7 @@ export function MyPageScreen({ mockSets }: { mockSets: { id: string; title: stri
           <LinkButton href="/login?next=/mypage">ログイン・新規登録</LinkButton>
         </Notice>
         {/* 学習日記（M15）。ゲストには「ログインすると書けます」の案内だけが出る */}
-        <StudyDiarySection />
+        <StudyDiarySection exam="fe" />
       </div>
     );
   }
@@ -328,7 +329,7 @@ export function MyPageScreen({ mockSets }: { mockSets: { id: string; title: stri
         成績の項目のいちばん下に置く。結果画面の「日記に書く」からは #study-diary で、ここまで直接動く。
         連続学習日数と同じく成績とは別に読むので、成績が読めなかったときも出す（stats の中には入れない）。
       */}
-      <StudyDiarySection />
+      <StudyDiarySection exam="fe" />
 
       {/*
         5.8) アカウントの設定（2026-11-29 docs/spec/10-multi-exam.md 9-11）。パスワードと登録メールアドレスの変更は、

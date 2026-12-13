@@ -48,7 +48,8 @@
     "./ReviewArticles": "./src/ReviewArticles.tsx",
     "./PromoSlot": "./src/PromoSlot.tsx",
     "./promo/config": "./src/promo/config.ts",
-    "./promo/pick": "./src/promo/pick.ts"
+    "./promo/pick": "./src/promo/pick.ts",
+    "./diary/StudyDiarySection": "./src/diary/StudyDiarySection.tsx"
   },
   "peerDependencies": {
     "next": "*",

@@ -1,32 +1,40 @@
 /*
   ================================================================
-  入口のマイページの「学習日記」が呼ぶ API（2026-12-14 開発者の依頼「勉強日記的なものがつけられるようにして」）
+  学習日記（M15）の部品が呼ぶ API（すべての試験のサイトで共通）
   ================================================================
-  決めたこと（2026-12-14 開発者の回答）：「入口にも出す」。基本情報のサイトにある学習日記を、入口のマイページにも出します。
-  日記は1日1つで、どのサイトでも同じ（同じ表 StudyDiary を読み書きする）。
-  「その日に解いた数」は、全部の試験を合わせて数えます（API の getMyStudyDiary。apps/api/src/routes/study-diary.ts）。
+  ■ いきさつ
+    2026-12-14 開発者の依頼「勉強日記的なものがつけられるようにして」で、基本情報のサイトの日記を入口にも写しました。
+    同じ日の依頼「基本情報のサイトの日記、他の試験にも作って。マイページの日記と全て連動するように」で、
+    日記の部品をこのフォルダ（packages/ui/src/diary/）に1つにまとめ、どの試験のサイトからも同じものを使うようにしました。
+    もとは apps/fe/src/lib/api.ts と apps/portal/src/lib/diary-api.ts に、同じ中身が2つありました。
 
-  中身は基本情報のサイトの apps/fe/src/lib/api.ts の fetchStudyDiary・saveStudyDiary と同じです。
-  入口の画面の部品（src/components/diary/）は、基本情報のサイトの部品（apps/fe/src/components/diary/）を写したもので、
-  「@/lib/api」のかわりに、このファイルを読みます（入口と基本情報のサイトでは「@/」の指す場所が違うため）。
+  ■ どのサイトでも同じ日記
+    日記（時間・気分・メモ）は1日1つで、同じ表 StudyDiary を読み書きします。どのサイトで書いても、ほかのサイトにも同じものが出ます。
+    「その日に解いた数」は、API（getMyStudyDiary。apps/api/src/routes/study-diary.ts）が全部の試験の分を返します。
+    試験のサイトでは、fetchStudyDiary に試験の ID を渡して、その試験の数だけにします（dailyForExam）。
 
   ■ セキュリティ（CLAUDE.md のルール2）
     だれの日記かは、API がログインの印（cookie）で決めます。画面から利用者の ID は送らないので、他人の日記は読めません。
 */
 
-import { ApiCallError, callApi } from "@study-shiken/ui/api/client";
-
-import type { DiaryEntry, StudyDiaryMonth } from "../../../fe/shared/study-diary";
+import { dailyForExam, type DiaryEntry, type StudyDiaryMonth } from "../../../../apps/fe/shared/study-diary";
+import { ApiCallError, callApi } from "../api/client";
 
 /**
  * 本人の学習日記の1か月分と、その月の日ごとの「解いた問題の数・正解の数」を読む。
  *
+ * 試験の ID を渡すと、日ごとの数をその試験の分だけにします（試験のサイトの日記。例 "fe"・"aif"・"gk"）。
+ * 渡さないと、全部の試験の合計と、試験ごとの内わけ（byExam）のまま返します（入口のマイページ）。
+ * しぼるのはここ1か所だけです（二重にしぼらないように。画面の部品やサイトの api.ts ではしぼりません）。
+ *
  * @param month "YYYY-MM"（今月から、365日前を含む月まで。範囲の外ならサーバーがエラーにする）
+ * @param exam 試験の ID。入口のように全部の試験を出すときは渡さない
  * @returns その月の日記と、日ごとの解いた数
  * @throws ApiCallError API がエラーを返したとき
  */
-export async function fetchStudyDiary(month: string): Promise<StudyDiaryMonth> {
-  return callApi<StudyDiaryMonth>("getMyStudyDiary", { month });
+export async function fetchStudyDiary(month: string, exam?: string): Promise<StudyDiaryMonth> {
+  const r = await callApi<StudyDiaryMonth>("getMyStudyDiary", { month });
+  return exam ? { ...r, daily: dailyForExam(r.daily, exam) } : r;
 }
 
 /** saveStudyDiary に渡す値。時間・気分・メモは、空でもいつも全部送る（その日の日記を丸ごと置き換えるため） */

@@ -15,6 +15,7 @@
         4つのサイトで同じ形。docs/spec/10-multi-exam.md 9-17）
     3. 分野別の正答率（これまでのすべての受験の合計）
     4. 受験の履歴（新しい順。最初は5回だけ、「すべて表示」で残り）。回の名前を押すと見直し（/result/[attemptId]）
+    4.5 学習日記（2026-12-14。全部のサイトで共通の部品 packages/ui/src/diary/StudyDiarySection。解いた数は AWS AI の分だけ）
     5. アカウントの設定（入口のサイトの /mypage/account へのリンク。パスワードと登録メールアドレスの変更。2026-11-29）
 
   ■ スマホ・タブレットの見た目のとき（2026-12-06 開発者の依頼「note のマイページの雰囲気に」。docs/design/brand.md の 10章）
@@ -29,6 +30,7 @@
 import { domainName } from "@study-shiken/aif-core/domains";
 import type { AifSetMode } from "@study-shiken/aif-core/sets";
 import type { DomainId } from "@study-shiken/aif-core/types";
+import { StudyDiarySection } from "@study-shiken/ui/diary/StudyDiarySection";
 import { Icon } from "@study-shiken/ui/icons";
 import { InProgressList } from "@study-shiken/ui/InProgress";
 import { LINK_ROW, LinkList, PillLinks, ProfileHeader, RoundIconLink, StatRow, TitleBar } from "@study-shiken/ui/MobileParts";
@@ -220,6 +222,8 @@ export function MyPageView({ sets }: { sets: SetRef[] }) {
         <Notice kind="error" title="読み込めませんでした">
           <p>{error}</p>
         </Notice>
+        {/* 日記は成績とは別に読むので、成績が読めなかったときも出す（基本情報のサイトと同じ） */}
+        <StudyDiarySection exam="aif" />
         <AccountSettings />
         <MobileLinks />
       </div>
@@ -367,6 +371,13 @@ export function MyPageView({ sets }: { sets: SetRef[] }) {
           </>
         )}
       </Card>
+
+      {/*
+        学習日記（2026-12-14 開発者の依頼「基本情報のサイトの日記、他の試験にも作って。マイページの日記と全て連動するように」）。
+        部品は全部のサイトで共通（packages/ui/src/diary/）。日記は1日1つで、入口や基本情報のサイトで書いたものと同じ。
+        「その日に解いた数」は、exam="aif" で AWS AI の分だけにする。
+      */}
+      <StudyDiarySection exam="aif" />
 
       <AccountSettings />
       <MobileLinks />

@@ -41,7 +41,6 @@ import type { ReportCategory, ReportRow, ReportStatus } from "../../shared/feedb
 import type { ShareCardContent } from "../../shared/share-card";
 import type { PoolCounts, QuestionProgress } from "../../shared/single-mode";
 import type { StreakState } from "../../shared/streak";
-import { dailyForExam, type DiaryEntry, type StudyDiaryMonth } from "../../shared/study-diary";
 import type { MySettings, MyStats, ReviewResponse } from "../../shared/types/mypage";
 import type {
   Choice,
@@ -365,41 +364,14 @@ export async function saveFontScaleSetting(scale: number | null): Promise<MySett
 }
 
 // ---------------------------------------------------------------
-// 学習日記（M15。docs/spec/03-features.md 11章）
+// エラーの見分け（退会などで使う）
 // ---------------------------------------------------------------
 /*
-  日記はログインした人の本人の分だけを扱います。だれの日記かは API がログインの印だけで決めるので、
-  ここから userId は送りません（送れる形にすると、他人の ID を送る悪用ができてしまうため）。
-  入力の検査（時間・気分・メモの範囲）は、呼ぶ前に画面で shared/study-diary.ts の parseDiaryInput を通しますが、
-  サーバー（saveStudyDiary）でも同じ関数で必ず確かめます。
+  学習日記（M15）の fetchStudyDiary・saveStudyDiary は、ここにありましたが、2026-12-14 に
+  すべての試験のサイトで同じ日記の部品を使うことにしたので、packages/ui/src/diary/diary-api.ts に移しました
+  （開発者の依頼「基本情報のサイトの日記、他の試験にも作って。マイページの日記と全て連動するように」）。
+  基本情報の数だけにしぼる処理（dailyForExam）も、そちらの1か所だけで行います（二重にしぼらないように）。
 */
-
-/**
- * 本人の学習日記の1か月分と、その月の日ごとの「解いた問題の数・正解の数」を読む。
- *
- * @param month "YYYY-MM"（今月から、365日前を含む月まで。範囲の外ならサーバーがエラーにする）
- * @returns { month, entries（書いた日の日記）, daily（問題を解いた日ごとの数） }
- */
-export async function fetchStudyDiary(month: string): Promise<StudyDiaryMonth> {
-  const r = await callApi<StudyDiaryMonth>("getMyStudyDiary", { month });
-  /*
-    API は全部の試験の数を返す（入口のマイページで、試験ごとの内わけを出すため。2026-12-14）。
-    基本情報のサイトの日記では、基本情報の数だけを出す（開発者の依頼「解いた数は試験ごとに」）。
-  */
-  return { ...r, daily: dailyForExam(r.daily, "fe") };
-}
-
-/** saveStudyDiary に渡す値。時間・気分・メモは、空でもいつも全部送る（その日の日記を丸ごと置き換えるため） */
-export type StudyDiaryInput = {
-  /** 日本の日付 "YYYY-MM-DD" */
-  date: string;
-  /** 勉強した時間（分。0〜1440 の整数）。空なら null */
-  minutes: number | null;
-  /** 気分 "good" | "normal" | "hard"。空なら null */
-  mood: string | null;
-  /** メモ（1000文字まで）。空なら null */
-  memo: string | null;
-};
 
 /**
  * サーバーの不具合（状態番号 500 番台）や通信の失敗（状態番号 0）か。
@@ -410,35 +382,6 @@ export type StudyDiaryInput = {
  */
 function isServerOrNetworkError(e: unknown): boolean {
   return !(e instanceof ApiCallError) || e.status === 0 || e.status >= 500;
-}
-
-/**
- * 本人のその日の日記を保存する。時間・気分・メモが全部空なら、その日の日記を消す（そのときサーバーは null を返す）。
- *
- * 失敗したときの例外のメッセージは、画面の「保存できませんでした。」のあとにそのまま続けられる文にします。
- * 失敗の理由で、伝える文を2つに分けます。
- *   - API が理由を返して断ったとき（状態番号 400 番台。例：「日記を書けるのは、365日前までです」）… その文をそのまま。
- *     日付が変わって書けない日になったときなどに、「通信」のせいだと勘ちがいさせないため
- *   - それ以外（通信が切れた・サーバーの不具合）… 「通信の状態を確かめて、もう一度お試しください。」
- *
- * @param input 保存する値（parseDiaryInput で確かめたもの）
- * @returns 保存したあとの日記。消したときは null
- * @throws 上の2つのどちらかの文をメッセージに持つ Error
- */
-export async function saveStudyDiary(input: StudyDiaryInput): Promise<DiaryEntry | null> {
-  const networkMessage = "通信の状態を確かめて、もう一度お試しください。";
-  try {
-    return await callApi<DiaryEntry | null>("saveStudyDiary", {
-      date: input.date,
-      minutes: input.minutes,
-      mood: input.mood,
-      memo: input.memo,
-    });
-  } catch (e) {
-    if (isServerOrNetworkError(e)) throw new Error(networkMessage);
-    // 文の終わりの「。」を1つにそろえる（API の文に「。」があってもなくても、同じ見た目にする）
-    throw new Error(`${(e as Error).message.replace(/。$/, "")}。`);
-  }
 }
 
 // ---------------------------------------------------------------

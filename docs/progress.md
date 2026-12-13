@@ -1486,3 +1486,13 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - 仮の決定：R2 ではなく D1 に置いた（新しいバケットが要らない・退会でいっしょに消える）。見えるのは本人だけ
 - [x] 確認：api の型チェック・lint・Vitest（exam-dates・portal・settings・account 37件、study-diary 40件、avatar 11件）、fe の Vitest（exam-dates 4件）・lint、portal の型チェック・lint、E2E home.spec 11件が通過
   - **残り**：ExamDate・UserAvatar は週ごとのバックアップの表（scheduled/backup.ts の BACKUP_TABLES）に入れていない。push・本番への反映は開発者の指示を待つ
+
+## 2026-12-14 学習日記をすべての試験のサイトに（開発者の依頼「基本情報のサイトの日記、他の試験にも作って。マイページの日記と全て連動するように」）
+
+- [x] 日記の部品を packages/ui/src/diary/ に1つにまとめた（apps/fe/src/components/diary と apps/portal/src/components/diary の写しは消した。**直すのは packages/ui の1か所だけ**）。書き出しは `@study-shiken/ui/diary/StudyDiarySection`
+  - `exam` を渡すと、その日に解いた数をその試験の分だけにする（diary-api.ts の fetchStudyDiary で dailyForExam。しぼるのはここ1か所。apps/fe/src/lib/api.ts の fetchStudyDiary・saveStudyDiary は消した）
+  - `exam` を渡さない入口は、合計と試験ごとの内わけ。試験の名前は入口から `examLabel` で渡す（mypage-format.ts の examShortLabel）
+  - 置いた場所：基本情報（exam="fe"）・AWS AI（apps/aif の MyPageView。exam="aif"）・CLF・SAA・AIB・支援士・G検定（packages/cert-ui の MyPageView。exam はサイトの試験の ID。G検定は "gk"）
+  - 日記（時間・気分・メモ）は1日1つで、同じ表 StudyDiary。どのサイトで書いても同じものが出る。だれの日記かは API がログインの cookie で決める
+  - 各サイトの /api/[...path] は /api/v1/<操作> をそのまま取り次ぐので、足すものはなかった
+  - 仮の決定：基本情報以外のサイトでは、ゲストに日記の欄を出さない（すぐ上に「ログインすると、マイページを使えます」の案内があり、同じ案内が2つ並ぶため）。成績を読めなかったときも日記は出す

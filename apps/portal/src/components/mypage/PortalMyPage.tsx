@@ -20,22 +20,35 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { StudyDiarySection } from "@study-shiken/ui/diary/StudyDiarySection";
 import { Icon } from "@study-shiken/ui/icons";
 import { LINK_ROW, LinkList } from "@study-shiken/ui/MobileParts";
 
 import { jstDate } from "../../../../fe/shared/date";
 import type { PortalOverview } from "../../../../fe/shared/portal-overview";
 
-import { StudyDiarySection } from "@/components/diary/StudyDiarySection";
 import { LinkButton } from "@/components/ui/Button";
 import { Notice } from "@/components/ui/Card";
 import { LEGAL_LINKS } from "@/lib/brand";
+import { examShortLabel, isRecordedExam } from "@/lib/mypage-format";
 import { fetchPortalOverview } from "@/lib/portal-backend";
 import { signOutUser, useAuthStatus } from "@/lib/use-auth-status";
 
 import { AvatarSection } from "./AvatarSection";
 import { ExamDatesSection } from "./ExamDatesSection";
 import { OverviewView } from "./OverviewView";
+
+/**
+ * 学習日記の「試験ごとの内わけ」に出す、試験の短い名前（例 "fe" → 基本情報）。
+ * 入口の一覧にない ID（これから増える試験など）は、ID のまま出す（空にして行が分からなくならないように）。
+ * 部品の外に置くのは、描くたびに新しい関数を作らないためです。
+ *
+ * @param exam 試験の ID
+ * @returns 画面に出す短い名前
+ */
+function diaryExamLabel(exam: string): string {
+  return isRecordedExam(exam) ? examShortLabel(exam) : exam;
+}
 
 /**
  * マイページの中身（ログインの確認・データの読み込み・表示の出し分け）。
@@ -97,8 +110,12 @@ export function PortalMyPage() {
         <OverviewView overview={loaded.overview} now={loaded.now} />
         {/* 試験ごとの受験日（2026-12-14。ExamDatesSection.tsx） */}
         <ExamDatesSection initial={loaded.overview.examDates ?? []} today={jstDate(loaded.now)} />
-        {/* 学習日記（2026-12-14。基本情報のサイトと同じ日記。src/components/diary/StudyDiarySection.tsx） */}
-        <StudyDiarySection />
+        {/*
+          学習日記（2026-12-14。すべての試験のサイトと同じ日記。部品は packages/ui/src/diary/StudyDiarySection.tsx）。
+          入口では試験をしぼらず（exam を渡さない）、解いた数の合計と、試験ごとの内わけを出す。
+          内わけの試験の名前は、入口の短い表示名（mypage-format.ts の examShortLabel）を使う。
+        */}
+        <StudyDiarySection examLabel={diaryExamLabel} />
       </>
     );
   }

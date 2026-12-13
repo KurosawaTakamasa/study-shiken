@@ -10,9 +10,9 @@
   「その日に解いた問題の数・正答率」は自動の記録なので、ここでは入力しません（DiaryAutoRecord で出す）。
 
   ■ 保存のしかた
-    「保存する」を押すと、まず shared/study-diary.ts の parseDiaryInput で、サーバーと同じ決まりで確かめます。
+    「保存する」を押すと、まず apps/fe/shared/study-diary.ts の parseDiaryInput で、サーバーと同じ決まりで確かめます。
     範囲の外なら、送らずにその場でやさしい文でお知らせします（通信を待たずに直せるように）。
-    そのあと saveStudyDiary（src/lib/api.ts）でサーバーに送ります。サーバーでも同じ関数で必ず確かめるので、
+    そのあと saveStudyDiary（同じフォルダの diary-api.ts）でサーバーに送ります。サーバーでも同じ関数で必ず確かめるので、
     画面の確認は「親切のため」で、守りの本体はサーバー側です（API は画面を通さずにも呼べるため）。
     その日の日記は丸ごと置き換わります。3つとも空にして保存すると、その日の日記が消えます（11-6 の D2）。
 
@@ -33,7 +33,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 
-import { countChars } from "../../../shared/feedback";
+import { countChars } from "../../../../apps/fe/shared/feedback";
 import {
   DIARY_MEMO_MAX,
   DIARY_MINUTES_MAX,
@@ -42,9 +42,9 @@ import {
   parseDiaryInput,
   type DiaryEntry,
   type DiaryMood,
-} from "../../../shared/study-diary";
-import { Button } from "@/components/ui/Button";
-import { saveStudyDiary } from "@/lib/api";
+} from "../../../../apps/fe/shared/study-diary";
+import { Button } from "../Button";
+import { saveStudyDiary } from "./diary-api";
 
 /**
  * 今の時刻。new Date() は呼ぶたびに結果が変わるので、部品の外の関数にしています
@@ -160,7 +160,7 @@ export function DiaryEditor({
     } catch (err) {
       /*
         saveStudyDiary は、失敗の理由に合わせた文（サーバーの日本語の理由、または「通信の状態を確かめて…」）を
-        メッセージにして例外を投げる作りです（src/lib/api.ts）。ここでは、その前に「保存できませんでした。」を付けるだけにします。
+        メッセージにして例外を投げる作りです（diary-api.ts）。ここでは、その前に「保存できませんでした。」を付けるだけにします。
         理由を分けるのは、日付が変わって書けない日になったときなどに、「通信」のせいだと勘ちがいさせないためです。
       */
       const message = (err as Error)?.message || "時間をおいて、もう一度お試しください。";

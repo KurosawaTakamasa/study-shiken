@@ -15,6 +15,7 @@
         4つのサイトで同じ形。docs/spec/10-multi-exam.md 9-17）
     3. 分野別の正答率（これまでのすべての受験の合計）
     4. 受験の履歴（新しい順。最初は5回だけ、「すべて表示」で残り）。回の名前を押すと見直し（/result/[attemptId]）
+    4.5 学習日記（2026-12-14。全部のサイトで共通の部品 packages/ui/src/diary/StudyDiarySection。解いた数はこのサイトの試験の分だけ）
     5. アカウントの設定（入口のサイトの /mypage/account へのリンク。パスワードと登録メールアドレスの変更。2026-11-29）
 
   ■ スマホ・タブレットの見た目のとき（2026-12-06 開発者の依頼「note のマイページの雰囲気に」。docs/design/brand.md の 10章）
@@ -27,6 +28,7 @@
 
 import { domainName, getExamSpec, type ExamId } from "@study-shiken/cert-core/exam-spec";
 import type { SetRef } from "@study-shiken/cert-core/next-set";
+import { StudyDiarySection } from "@study-shiken/ui/diary/StudyDiarySection";
 import { LINK_ROW, LinkList, PillLinks, ProfileHeader, RoundIconLink, StatRow, TitleBar } from "@study-shiken/ui/MobileParts";
 import { Icon } from "@study-shiken/ui/icons";
 import { InProgressList } from "@study-shiken/ui/InProgress";
@@ -218,6 +220,8 @@ export function MyPageView({ exam, sets, portalOrigin }: { exam: ExamId; sets: S
         <Notice kind="error" title="読み込めませんでした">
           <p>{error}</p>
         </Notice>
+        {/* 日記は成績とは別に読むので、成績が読めなかったときも出す（基本情報のサイトと同じ） */}
+        <StudyDiarySection exam={exam} />
         <AccountSettings portalOrigin={portalOrigin} />
         <MobileLinks portalOrigin={portalOrigin} />
       </div>
@@ -365,6 +369,14 @@ export function MyPageView({ exam, sets, portalOrigin }: { exam: ExamId; sets: S
           </>
         )}
       </Card>
+
+      {/*
+        学習日記（2026-12-14 開発者の依頼「基本情報のサイトの日記、他の試験にも作って。マイページの日記と全て連動するように」）。
+        部品は全部のサイトで共通（packages/ui/src/diary/）。日記は1日1つで、入口やほかの試験のサイトで書いたものと同じ。
+        「その日に解いた数」は、exam にこのサイトの試験の ID（clf・saa・aib・sc・gk）を渡して、その試験の分だけにする
+        （API の CertAnswerHistory の exam の列と同じ文字なので、そのまま渡せる）。
+      */}
+      <StudyDiarySection exam={exam} />
 
       <AccountSettings portalOrigin={portalOrigin} />
       <MobileLinks portalOrigin={portalOrigin} />
