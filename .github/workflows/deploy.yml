@@ -152,11 +152,11 @@ jobs:
         app: ${{ fromJSON(needs.test.outputs.apps) }}
     env:
       # まだ出さないアプリ（テストは test.yml で流すが、Cloudflare には出さない）。
-      # G検定（gk。2026-12-13 の GK-4）は、公開の判断（GK-6）と、開発者が Cloudflare で R2 の入れ物
-      # （study-shiken-gk-cache・study-shiken-gk-cache-dev）を作るまで出さない。入れ物がないと deploy が失敗し、
-      # main に出すと gkentei.study-shiken.com が公開の判断の前に開けてしまうため。公開するときに、ここから "gk" を消す。
+      # G検定（gk）は 2026-12-13 に、R2 の入れ物（study-shiken-gk-cache・study-shiken-gk-cache-dev）を作り、
+      # 開発者の「本番へのデプロイも進めて」で出すことにしたので、ここから外した（noindex のまま。検索に載せるのは GK-6 の判断のあと）。
+      # 出したくないアプリができたら、ここに名前を足す（例 '["xx"]'）。
       # matrix の値は job の if では使えない（matrix に分かれる前に評価される）ので、下の各 step の if で見る
-      HOLD_APPS: '["gk"]'
+      HOLD_APPS: '[]'
     defaults:
       run:
         working-directory: apps/${{ matrix.app }}
