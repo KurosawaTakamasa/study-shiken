@@ -29,7 +29,7 @@ export const ARTICLE_SLUGS = ["gk-overview", "gk-syllabus", "gk-study-method", "
 /** 非公式の表示（開発者の決定 Q2。src/lib/site.ts の UNOFFICIAL_NOTE と同じ文） */
 export const UNOFFICIAL_NOTE = "このサイトは JDLA とは関係のない、個人の非公式な演習サイトです。";
 /**
- * 検索に載せる設定か（src/lib/site.ts の indexable と同じ値にする）。公開（GK-6）までは false。
+ * 検索に載せる設定か（src/lib/site.ts の indexable と同じ値にする）。2026-12-13 の公開（GK-6）で true にした。
  * 公開すると、ページの noindex の印と robots.txt の中身が変わるので、テストの確かめ方もこの値で変える。
  */
-export const INDEXABLE = false;
+export const INDEXABLE = true;

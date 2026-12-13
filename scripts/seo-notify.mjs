@@ -33,7 +33,7 @@
     Node に入っている fetch（通信）で書いている。
 */
 
-/** アプリの名前 → サイトの頭の URL。ここにないアプリ（まだ公開していない gk など）には知らせない */
+/** アプリの名前 → サイトの頭の URL。ここにないアプリ（まだ検索に載せていないもの）には知らせない */
 const ORIGINS = {
   portal: "https://study-shiken.com",
   fe: "https://fe.study-shiken.com",
@@ -44,6 +44,7 @@ const ORIGINS = {
   saa: "https://saa.study-shiken.com",
   aib: "https://aib.study-shiken.com",
   sc: "https://sc.study-shiken.com",
+  gk: "https://gkentei.study-shiken.com", // G検定（2026-12-13 に検索に載せた。GK-6）
 };
 
 /** IndexNow の鍵（apps/fe/scripts/indexnow.ts と、各アプリの public/<鍵>.txt と同じ。公開してよい値） */

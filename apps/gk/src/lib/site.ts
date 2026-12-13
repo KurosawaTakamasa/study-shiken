@@ -49,10 +49,10 @@ export const SITE: CertSite = {
   */
   portalOrigin: portalOriginFrom(process.env.NEXT_PUBLIC_PORTAL_ORIGIN),
   /*
-    検索に載せてよいか。公開（GK-6）は開発者が決めるので、それまでは false（すべてのページに noindex が付き、sitemap も知らせない）。
-    公開するときに true にする（21-g-kentei.md 5章の GK-6）。
+    検索に載せてよいか。2026-12-13 に開発者の「これを進めて」（検索よけを外す・入口にカードを出す）で true にした（GK-6）。
+    false にすると、すべてのページに noindex が付き、sitemap も知らせない。
   */
-  indexable: false,
+  indexable: true,
   /*
     フッターの表記（決定 Q2）。「本番の問題ではない」ことも、はっきり書く（SC と同じ考え）。
   */

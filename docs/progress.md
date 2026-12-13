@@ -1449,6 +1449,8 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - 開発者に確かめてほしいこと：記事の文（21-g-kentei.md 6章の2）。GK-6 では、seo-notify.mjs の ORIGINS に gk を足す・ArticlePage の ROADMAP_EXAM（g-kentei）と道の図のつなぎを確かめる
   - 記事の校閲（2026-12-13）：出版社の校閲担当の役で6本を読み、5本の言い回し・表記のゆれ・ねじれを直した（57743463）。計算の例は計算し直して全部合っていた。残った疑いのうち、gk-syllabus のよくある質問の「多い分野」と gk-math の行列の答えを直した（53e05c39）
 - [x] 本番に出した（2026-12-13。開発者の指示「本番へのデプロイも進めて」「本番に出して」）：R2 の入れ物 study-shiken-gk-cache・study-shiken-gk-cache-dev を `cf` で作り、deploy.yml の HOLD_APPS から gk を外した。dev（run 49108066993）→ 本番（run 49108761886）ともに成功。gkentei.study-shiken.com が開き（/・/articles・記事・/practice・/mock が 200）、noindex と非公式の表示が出ている。入口のカード・検索への公開（indexable・IndexNow）は GK-6 の判断のあと
+- [x] GK-6（検索に載せる・入口のカード。2026-12-13。開発者の「これを進めて」）：apps/gk の site.ts の indexable と E2E の INDEXABLE を true に（noindex を外し、構造化データ・sitemap を出す）。packages/roadmap の g-kentei を live にして入口のカード（145問・100分・10分野・非公式の表示つきの札〈出典は JDLA〉）を出し、分野 cloud-ai の見出しを「クラウド・AI の資格」に（決定 Q8）。マイページで G検定が「記録が残る試験」として扱われるよう、入口の ID（g-kentei）を記録の ID（gk）に読みかえる examIdOfRoadmap を足した。scripts/seo-notify.mjs の ORIGINS に gk を足した（本番に出すと IndexNow・Search Console に知らせる）
+  - テスト：roadmap 42件・portal 88件（型チェック・lint も）・gk 52件・cert-ui 25件・fe の portal-overview 22件・api の portal 19件が通った。入口の E2E の見出しの確かめを新しい見出しに直した
 
 ## 2026-12-13 基本情報 科目B 第18〜20回の問題（60問）と、擬似言語・Python の拡充（開発者の依頼「基本情報科目Bの問題を3セット追加して」「難易度は標準から応用で」「擬似言語とpythonの機能を拡充したい」）
 

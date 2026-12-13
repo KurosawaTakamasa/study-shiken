@@ -45,7 +45,9 @@ describe("データの抜け", () => {
     for (const n of NODES) {
       if (isLive(n)) {
         expect(n.url.startsWith("https://"), n.id).toBe(true);
-        expect(n.url).toBe(`https://${n.id}.study-shiken.com`);
+        // G検定だけは、道の ID（g-kentei）と住所（gkentei）が違う（住所は 2026-12-12 の決定 Q1）
+        const host = n.id === "g-kentei" ? "gkentei" : n.id;
+        expect(n.url).toBe(`https://${host}.study-shiken.com`);
         expect(n.features).toHaveLength(3);
         expect(n.badges.length).toBeLessThanOrEqual(2);
       } else {
@@ -100,8 +102,9 @@ describe("データの抜け", () => {
     }
   });
 
-  it("予定の試験（応用情報・G検定・中小企業診断士）は planned で入っている", () => {
-    for (const id of ["ap", "g-kentei", "sme"] as const) expect(getNode(id)?.status, id).toBe("planned");
+  it("予定の試験（応用情報・中小企業診断士）は planned で入っている。G検定は 2026-12-13 に公開した", () => {
+    for (const id of ["ap", "sme"] as const) expect(getNode(id)?.status, id).toBe("planned");
+    expect(getNode("g-kentei")?.status).toBe("live");
   });
 });
 
@@ -114,6 +117,7 @@ describe("入口の今の表示と同じ（2026-12-06 に apps/portal/src/lib/ex
       ["aif", "AWS 認定 AI プラクティショナー"],
       ["saa", "AWS 認定 ソリューションアーキテクト アソシエイト"],
       ["aib", "AWS 認定 AI Business Strategist"],
+      ["g-kentei", "G検定（ジェネラリスト検定）"],
       ["joho1", "共通テスト 情報Ⅰ"],
       ["bio", "高校生物（生物基礎）"],
     ]);
@@ -122,7 +126,7 @@ describe("入口の今の表示と同じ（2026-12-06 に apps/portal/src/lib/ex
   it("分野の並びと見出し、AWS 認定のおすすめの順番", () => {
     expect(CATEGORIES.map((c) => [c.id, c.title])).toEqual([
       ["ipa", "情報処理技術者試験（国家試験）"],
-      ["cloud-ai", "AWS 認定（クラウド・AI）"],
+      ["cloud-ai", "クラウド・AI の資格"],
       ["business", "ビジネス・経営の資格"],
       ["kyotsu", "大学入学共通テスト"],
     ]);
@@ -170,12 +174,11 @@ describe("recommendNext の決まり", () => {
     expect(steps.map((s) => s.examId)).toEqual(["aif", "saa", "clf"]);
   });
 
-  it("予定の試験（応用情報・G検定）は出さない", () => {
+  it("予定の試験（応用情報）は出さない（G検定は 2026-12-13 に公開したので、ここでは確かめない）", () => {
     for (const exam of ["fe", "aif"] as const) {
       for (const where of ["article", "result", "mypage"] as const) {
         const ids = recommendNext({ where, exam, passed: true }).map((s) => s.examId);
         expect(ids).not.toContain("ap");
-        expect(ids).not.toContain("g-kentei");
       }
     }
     expect(nextExams("fe").map((x) => x.node.id)).toEqual(["sc"]);
@@ -256,11 +259,11 @@ describe("「対応」の札", () => {
   const MAX_AGE_DAYS = 92;
   const ONE_DAY = 86_400_000;
 
-  it("資格の6つの試験に札があり、共通テスト（情報Ⅰ・生物）には付けない", () => {
+  it("資格の7つの試験に札があり、共通テスト（情報Ⅰ・生物）には付けない", () => {
     const withBadge = liveNodes()
       .filter((n) => n.coverage)
       .map((n) => n.id);
-    expect(withBadge).toEqual(["fe", "sc", "clf", "aif", "saa", "aib"]);
+    expect(withBadge).toEqual(["fe", "sc", "clf", "aif", "saa", "aib", "g-kentei"]);
     for (const id of ["joho1", "bio"] as const) {
       const n = getNode(id);
       expect(n && isLive(n) && n.coverage, id).toBeFalsy();
@@ -278,7 +281,8 @@ describe("「対応」の札", () => {
       for (const src of c.sources) {
         expect(src.title.length, n.id).toBeGreaterThan(0);
         // 一次資料だけ（試験を行う団体のページ）。まとめサイトなどを出典にしない
-        expect(src.url, n.id).toMatch(/^https:\/\/(www\.ipa\.go\.jp|aws\.amazon\.com|docs\.aws\.amazon\.com)\//);
+        // G検定は実施する JDLA のページ（2026-12-13 に足した）
+        expect(src.url, n.id).toMatch(/^https:\/\/(www\.ipa\.go\.jp|aws\.amazon\.com|docs\.aws\.amazon\.com|www\.jdla\.org)\//);
       }
     }
   });

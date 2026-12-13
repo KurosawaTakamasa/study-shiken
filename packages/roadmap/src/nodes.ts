@@ -67,9 +67,10 @@ export const CATEGORIES: readonly Category[] = [
   },
   {
     id: "cloud-ai",
-    title: "AWS 認定（クラウド・AI）",
-    goal: "AWS 認定をとりたい",
-    lead: "クラウドと AI の知識や、AI をビジネスで生かす判断力を確かめる AWS の資格です。どれも本番と同じ問題数の模擬試験があり、無料の登録をすると結果が記録に残ります（ほかの IT の資格と同じアカウント）。",
+    // 2026-12-13 に G検定（JDLA）を足したので、見出しを「AWS 認定」から「クラウド・AI の資格」にした（G検定の決定 Q8）
+    title: "クラウド・AI の資格",
+    goal: "クラウドや AI の資格をとりたい",
+    lead: "クラウドと AI の知識や、AI をビジネスで生かす判断力を確かめる資格です（AWS 認定と G検定）。どれも本番と同じ問題数の模擬試験があり、無料の登録をすると結果が記録に残ります（ほかの IT の資格と同じアカウント）。",
     /*
       AWS の認定は「基礎レベル（Foundational）→ アソシエイト → プロフェッショナル」の順に難しくなります（AWS の認定のページの区分）。
       クラウドプラクティショナーと AI プラクティショナーはどちらも基礎レベルで、受ける順の決まりはありません。
@@ -373,6 +374,40 @@ export const NODES: readonly ExamNode[] = [
     },
   },
   /*
+    G検定（2026-12-13 に公開。docs/spec/21-g-kentei.md の GK-6）。実施は JDLA（日本ディープラーニング協会）で、AWS 認定ではない。
+    このサイトは JDLA とは関係のない非公式の演習サイトなので、カードの文でも公式に見える言い方をしない。
+    道の ID は "g-kentei"、記録・API の ID は "gk"（読みかえは mypage-format.ts と packages/cert-ui の exam-ids.ts）。
+    第1弾は模擬試験1回（145問・100分）と分野別の練習。2回めは第2弾（GK-7）で足す。
+  */
+  {
+    id: "g-kentei",
+    name: "G検定（ジェネラリスト検定）",
+    sub: "JDLA の G検定（非公式の演習サイト）",
+    url: "https://gkentei.study-shiken.com",
+    status: "live",
+    category: "cloud-ai",
+    level: 2,
+    tags: ["ai", "data"],
+    badges: ["シラバス 第1.4版", "第1回は登録なしで解ける"],
+    features: [
+      "オンライン試験と同じ145問・100分の模擬試験",
+      "10の分野ごとの練習と、1問ずつ解けるモード",
+      "全問に解説。法律と倫理、数理・統計の計算も",
+    ],
+    coverage: {
+      label: "シラバス（G2024#6～ 第1.4版）に対応",
+      note: "このサイトは JDLA とは関係のない、個人の非公式な演習サイトです。合格基準と配点は公開されていません。",
+      checkedOn: "2026-12-13",
+      sources: [
+        { title: "JDLA G検定とは（公式のページ）", url: "https://www.jdla.org/certificate/general/" },
+        {
+          title: "JDLA G検定の試験出題範囲（シラバス）",
+          url: "https://www.jdla.org/download/g%e6%a4%9c%e5%ae%9a%e3%81%ae%e8%a9%a6%e9%a8%93%e5%87%ba%e9%a1%8c%e7%af%84%e5%9b%b2-%ef%bc%88%e3%82%b7%e3%83%a9%e3%83%90%e3%82%b9%ef%bc%89g20246%ef%bd%9ev1-4/",
+        },
+      ],
+    },
+  },
+  /*
     共通テスト（2026-11-29 に公開）。高校生（16歳未満を含む）が使うため、「ゲストだけ」で公開している
     （登録・ログインなし。記録はその端末の中だけ。docs/spec/11-biology.md・12-joho1.md）。
   */
@@ -411,7 +446,7 @@ export const NODES: readonly ExamNode[] = [
   /*
     ここから下は予定の試験（開発者が 2026-11-29 に「今後増やす予定」として挙げたものと、基本情報の次の段の応用情報）。
     名前と分野と目安だけ。画面にも「次のステップ」にも出しません。
-    G検定は AWS 認定ではない（実施は JDLA）ので、公開するときは分野の見出し（cloud-ai の「AWS 認定」）を見直す。
+    （G検定もここにあったが、2026-12-13 に公開したので上の公開中の試験に移した）
   */
   {
     id: "ap",
@@ -420,14 +455,6 @@ export const NODES: readonly ExamNode[] = [
     category: "ipa",
     level: 3,
     tags: ["algorithm", "security", "network", "database", "business"],
-  },
-  {
-    id: "g-kentei",
-    name: "G検定（ジェネラリスト検定）",
-    status: "planned",
-    category: "cloud-ai",
-    level: 2,
-    tags: ["ai", "data"],
   },
   {
     id: "sme",

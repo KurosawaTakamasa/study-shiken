@@ -112,7 +112,7 @@ test.describe("分野の札の列（2026-12-06 G-3）", () => {
     // 札の列は画面のいちばん上に貼りつき、移った先の見出しは、札の列より下に見える
     await expect.poll(async () => (await chips.boundingBox())?.y).toBeLessThanOrEqual(1);
     const bar = (await chips.boundingBox())!;
-    const head = (await page.getByRole("heading", { level: 2, name: "AWS 認定（クラウド・AI）" }).boundingBox())!;
+    const head = (await page.getByRole("heading", { level: 2, name: "クラウド・AI の資格" }).boundingBox())!;
     expect(head.y).toBeGreaterThanOrEqual(bar.y + bar.height - 1);
   });
 
@@ -155,7 +155,7 @@ test.describe("分野の札の列（2026-12-06 G-3）", () => {
 test("SEO（2026-11-29）：トップに分野（比べる表は 2026-12-06 G-3 から分野の中）・特長・よくある質問と、構造化データ（ItemList・FAQPage）がある", async ({ page }) => {
   await page.goto("/");
   // 2026-12-06 G-3：比べる表を分野の中へ移したので、h2「試験を比べる」はなくなった（表の題名は、分野の中の h3）
-  for (const name of ["目的から選ぶ", "情報処理技術者試験（国家試験）", "AWS 認定（クラウド・AI）", "大学入学共通テスト", "スタディしけんの特長", "よくある質問"]) {
+  for (const name of ["目的から選ぶ", "情報処理技術者試験（国家試験）", "クラウド・AI の資格", "大学入学共通テスト", "スタディしけんの特長", "よくある質問"]) {
     await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
   }
   await expect(page.getByRole("heading", { name: "基本情報と AWS AI の比べ方", level: 3 })).toBeVisible();

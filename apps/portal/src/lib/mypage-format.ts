@@ -211,7 +211,7 @@ export function examMyPageUrl(entry: ExamEntry): string {
  * 型チェック（npm run build）がエラーで知らせてくれるようにするためです（配列だと、書き忘れても気づけない）。
  * 共通テスト（情報Ⅰ・生物基礎）は登録なしで使うサイトで、記録はその端末の中だけなので、ここには入りません。
  */
-// gk（G検定。2026-12-13）は記録が残るが、入口の一覧の id は "g-kentei" なので、公開（GK-6）で id のつなぎ方を決めるまで、入口には出ない
+// gk（G検定。2026-12-13）は記録が残る。入口の一覧の id は "g-kentei" なので、examIdOfRoadmap で "gk" に読みかえてから調べる
 const RECORDED: Record<PortalExamId, true> = { fe: true, sc: true, clf: true, aif: true, saa: true, aib: true, gk: true };
 
 /**
@@ -298,7 +298,7 @@ export function passProgress(pass: PortalExamOverview["pass"]): number | null {
  */
 export function notStartedExams(studying: PortalExamOverview[], exams: ExamEntry[] = EXAMS): ExamEntry[] {
   const started = new Set<string>(studying.map((e) => e.exam));
-  return exams.filter((e) => e.status === "open" && isRecordedExam(e.id) && !started.has(e.id));
+  return exams.filter((e) => e.status === "open" && isRecordedExam(examIdOfRoadmap(e.id)) && !started.has(examIdOfRoadmap(e.id)));
 }
 
 /**
@@ -309,7 +309,19 @@ export function notStartedExams(studying: PortalExamOverview[], exams: ExamEntry
  * @returns 公開中で、記録がアカウントに残らない試験の情報
  */
 export function guestOnlyExams(exams: ExamEntry[] = EXAMS): ExamEntry[] {
-  return exams.filter((e) => e.status === "open" && !isRecordedExam(e.id));
+  return exams.filter((e) => e.status === "open" && !isRecordedExam(examIdOfRoadmap(e.id)));
+}
+
+/**
+ * 入口の一覧（道）の試験の ID を、記録・API の試験の ID にする（2026-12-13 の GK-6。roadmapIdOfExam の逆）。
+ * G検定だけは、道では "g-kentei"、記録では短い "gk" なので読みかえる。ほかの試験は同じ文字。
+ * これがないと、G検定が「記録が残らない試験」（共通テストと同じ）として扱われてしまう。
+ *
+ * @param id 入口の一覧の試験の ID（exams.ts の id）
+ * @returns 記録・API の試験の ID
+ */
+export function examIdOfRoadmap(id: string): string {
+  return id === "g-kentei" ? "gk" : id;
 }
 
 /**
