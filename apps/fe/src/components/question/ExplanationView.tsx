@@ -48,6 +48,9 @@ import styles from "./question.module.css";
  * @param props.classification 問題の分類（分野・細かい分野・難易度。問題本文にある情報）。省略したら「分類」の見出しを出さない
  * @param props.yourAnswer あなたの答えと正誤（採点の結果）。省略したら、正解の記号だけを出す
  *   （chosen が null なら「未解答」と出す。模擬試験で答えずに提出した問題のため）
+ * @param props.hideAim true なら「出題のねらい」を出さない。省略したら出す。
+ *   今日の1問のページ（/q/<問題ID>）は、ねらいを「この問題のポイント」として閉じずに上に出すので、
+ *   開いた中でもう一度同じ文が出ないようにするため（2026-12-13 の SEO の直し）
  *
  * ■ headingLevel を選べるようにした理由（2026-11-29 SEO の点検）
  *   見出し（h1〜h6）は、本の章・節のように、1段ずつ下がるのが正しい形です（h2 の次にいきなり h4 にしない）。
@@ -61,12 +64,14 @@ export function ExplanationView({
   headingLevel = 4,
   classification,
   yourAnswer,
+  hideAim = false,
 }: {
   questionKey: QuestionKey;
   fontScale?: number;
   headingLevel?: 3 | 4;
   classification?: { category: Category; subCategory: SubCategory; difficulty: Difficulty };
   yourAnswer?: { chosen: Choice | null; correct: boolean };
+  hideAim?: boolean;
 }) {
   const { answer, aim, expl, choiceNotes, traceTable } = questionKey; // 分割代入＝オブジェクトの項目を、同じ名前の変数に取り出す書き方
   // Heading は "h3" か "h4" という文字。<Heading> と書くと、そのタグになる（BlockView と同じ）
@@ -111,10 +116,14 @@ export function ExplanationView({
         <Heading className={styles.explSection}>解説</Heading>
         {/* 薄い色の付いた枠。問題文（白い紙）と見分けやすくし、長い解説を読みやすくする */}
         <div className={styles.explBox}>
-          <SubHeading>出題のねらい</SubHeading>
-          <p>
-            <InlineText text={aim} />
-          </p>
+          {!hideAim && (
+            <>
+              <SubHeading>出題のねらい</SubHeading>
+              <p>
+                <InlineText text={aim} />
+              </p>
+            </>
+          )}
 
           {expl.map((block, i) => (
             <BlockView key={i} block={block} headingLevel={subLevel} />

@@ -130,15 +130,20 @@ test.describe("配信専用の問題", () => {
     // 検索エンジンが読む HTML（サーバーが返す文字そのもの）に、解説まで入っている
     const html = await (await request.get(`/q/${pastId}`)).text();
     expect(html).toContain("正解と解説を見る");
-    expect(html).toContain("出題のねらい");
+    expect(html).toContain("この問題のポイント");
 
-    // 画面では、はじめは閉じていて、押すと開く（解く前にうっかり答えが目に入らないように）
+    // 画面では、正解と解説ははじめは閉じていて、押すと開く（解く前にうっかり答えが目に入らないように）
     await page.goto(`/q/${pastId}`);
     const past = page.getByTestId("sns-past-explanation");
     await expect(past).toContainText("に配信した問題です");
-    await expect(past.getByRole("heading", { name: "出題のねらい" })).toBeHidden();
+    // 出題のねらいは「この問題のポイント」として、閉じずに見える（2026-12-13 の SEO の直し）。正解の記号は入っていない
+    await expect(past.getByRole("heading", { name: "この問題のポイント" })).toBeVisible();
+    await expect(past.getByTestId("sns-point")).not.toBeEmpty();
+    await expect(past.getByRole("heading", { name: "正解", exact: true })).toBeHidden();
     await past.getByText("正解と解説を見る").click();
-    await expect(past.getByRole("heading", { name: "出題のねらい" })).toBeVisible();
+    await expect(past.getByRole("heading", { name: "正解", exact: true })).toBeVisible();
+    // 開いた中では、同じ文（出題のねらい）をくり返さない
+    await expect(past.getByRole("heading", { name: "出題のねらい" })).toHaveCount(0);
   });
 
   test("問題ページに、この分野の解説記事へのリンクがあり、押すと記事が開く", async ({ page }) => {

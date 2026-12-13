@@ -53,6 +53,7 @@ import { Suspense } from "react";
 import { RelatedArticles } from "@/components/article/RelatedArticles";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ExplanationView } from "@/components/question/ExplanationView";
+import { InlineText } from "@/components/question/InlineText";
 import { QuestionView } from "@/components/question/QuestionView";
 import { Card, PageHeader } from "@/components/ui/Card";
 import { pickArticlesForSubCategory } from "@/lib/articles";
@@ -262,13 +263,26 @@ async function PastExplanation({ questionId }: { questionId: string }) {
       <p className="mb-3 text-sm text-sub">
         {past.date.replaceAll("-", "/")} に配信した問題です。まず自分で解いてから開くと、力試しになります。
       </p>
+      {/*
+        ■ この問題のポイント（2026-12-13 の SEO の直し）
+          解説の中の「出題のねらい」を、閉じずに見える形で出します。何を確かめる問題かが1文で分かるので、
+          読む人は解く前に見通しを持てます。正解（記号）は書かれていないので、解く前に読んでも答えは分かりません。
+          Search Console で問題ページの多くが「クロール済み - インデックス未登録」でした。閉じた中の文は軽く見られやすく、
+          問題ページどうしは形がよく似ているので、ページごとに違う文を、開かなくても読める場所に置きます。
+          配信の翌日からだけ出します（配信の当日までは、正解・解説の側のデータを HTML に入れない決まりのため）。
+          開いた中の「出題のねらい」は、同じ文が2回出ないよう、出しません（hideAim）。
+      */}
+      <h3 className="mb-1 font-bold">この問題のポイント</h3>
+      <p className="mb-3" data-testid="sns-point">
+        <InlineText text={past.key.aim} />
+      </p>
       <details>
         <summary className="min-h-11 cursor-pointer py-2 font-bold text-navy underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel">
           正解と解説を見る
         </summary>
         <div className="mt-3">
           {/* 見出し「正解と解説」（h2）のすぐ下なので、解説の中の見出しは h3（ExplanationView の説明） */}
-          <ExplanationView questionKey={past.key} headingLevel={3} />
+          <ExplanationView questionKey={past.key} headingLevel={3} hideAim />
         </div>
       </details>
     </Card>
