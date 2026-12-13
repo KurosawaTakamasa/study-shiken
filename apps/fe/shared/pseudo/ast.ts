@@ -156,6 +156,11 @@ export type Stmt =
    *   "concat" … すき間なくつなげて1つにまとめて出力（「〜をこの順に続けて出力する」「〜連結して出力する」）
    */
   | { kind: "output"; items: Expr[]; mode: "each" | "comma" | "concat"; line: number }
+  /**
+   * 「空白を出力する」（what: "space"）と「改行を出力する」（what: "newline"）。2026-12-13 に追加（alg-0252）。
+   * 「改行を出力する」があるプログラムは、行ごとに出力する決まりになる（Program の lineOutput を参照）
+   */
+  | { kind: "outputSpecial"; what: "space" | "newline"; line: number }
   /** 「stの末尾 に x を追加する」 */
   | { kind: "append"; target: Expr; value: Expr; line: number }
   /** 「stの末尾の要素を削除する」 */
@@ -229,4 +234,11 @@ export type Program = {
   procedures: Procedure[];
   /** プログラムの中で宣言されたクラスの一覧。書かれた順 */
   classes: ClassDecl[];
+  /**
+   * 「改行を出力する」が1つでもあるか（2026-12-13 に追加。alg-0252）。
+   * true のときは、「〜を出力する」「空白を出力する」の値を同じ行につなげていき、「改行を出力する」で行を区切る。
+   * false（ふつうのプログラム）のときは、今までどおり「〜を出力する」1回ごとに1行。
+   * 「改行を出力する」を使わないプログラムの結果を変えないために、プログラムごとに切り替えている
+   */
+  lineOutput?: boolean;
 };

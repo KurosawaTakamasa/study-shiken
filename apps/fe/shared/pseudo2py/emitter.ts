@@ -172,7 +172,8 @@ const RESERVED = new Set([
 /** ClassDecl・Procedure・Program の、この翻訳が知っている項目。これ以外の項目に値が入っていたら「まだ訳せません」にする */
 const KNOWN_CLASS_KEYS = new Set(["name", "parent", "fields", "ctor", "autoCtor", "methods", "external", "line"]);
 const KNOWN_PROCEDURE_KEYS = new Set(["name", "params", "returnType", "body", "line"]);
-const KNOWN_PROGRAM_KEYS = new Set(["topLevel", "procedures", "classes"]);
+// lineOutput（「改行を出力する」があるプログラム）は 2026-12-13 に足して、print の end="" で訳せる項目
+const KNOWN_PROGRAM_KEYS = new Set(["topLevel", "procedures", "classes", "lineOutput"]);
 
 /**
  * 木の節に、この翻訳が知らない項目（値の入っているもの）がないかを確かめる。
@@ -1060,11 +1061,25 @@ class Emitter {
         // 値が複数のとき："each" は1つずつ別の行に、"comma" はコンマで、"concat" はすき間なくつなげて出力する。
         // print の sep（値のあいだに入れる文字）で書き分ける。1つの print にまとめるのは、エンジンと同じく、
         // 全部の値を計算し終えてから出力するため
-        const sep = stmt.mode === "each" ? '"\\n"' : stmt.mode === "comma" ? '","' : '""';
         const single = items.length === 1 && spreads.length === 0;
+        if (this.program.lineOutput) {
+          // 「改行を出力する」があるプログラムは、改行するまで同じ行につなげる（エンジンの pendingLine と同じ）。
+          // end="" は「print のあとに改行しない」、sep="" は「値のあいだに何も入れない」という指定
+          const lineSep = stmt.mode === "comma" ? '","' : '""';
+          this.line(indent, single ? `print(${items[0]}, end="")` : `print(${items.join(", ")}, sep=${lineSep}, end="")`, stmt.line);
+          return;
+        }
+        const sep = stmt.mode === "each" ? '"\\n"' : stmt.mode === "comma" ? '","' : '""';
         this.line(indent, single ? `print(${items[0]})` : `print(${items.join(", ")}, sep=${sep})`, stmt.line);
         return;
       }
+
+      case "outputSpecial":
+        // 「改行を出力する」は print()（改行だけ）。「空白を出力する」は、行ごとに出力するプログラムなら改行しない空白、
+        // そうでなければ、ほかの出力と同じく1回で1行（2026-12-13 に追加。alg-0252）
+        if (stmt.what === "newline") this.line(indent, "print()", stmt.line);
+        else this.line(indent, this.program.lineOutput ? 'print(" ", end="")' : 'print(" ")', stmt.line);
+        return;
 
       case "append":
       case "prepend": {

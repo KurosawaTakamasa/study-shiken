@@ -1172,6 +1172,43 @@ describe.skipIf(!hasPython)("往復のテスト：訳した Python を python3 �
   }
 });
 
+describe("「空白を出力する」「改行を出力する」（2026-12-13 に追加。alg-0252）", () => {
+  /** 字下げした右寄せの三角形（n 段）。段ごとに、空白を n − i 個、「*」を i 個出してから改行する */
+  const triangle = [
+    "整数型: n ← 3",
+    "整数型: i, j",
+    "for (i を 1 から n まで 1 ずつ増やす)",
+    "  for (j を 1 から n − i まで 1 ずつ増やす)",
+    "    空白を出力する",
+    "  endfor",
+    "  for (j を 1 から i まで 1 ずつ増やす)",
+    '    "*" を出力する',
+    "  endfor",
+    "  改行を出力する",
+    "endfor",
+  ];
+
+  it("改行するまで同じ行につなげる訳になる（print の end=\"\"）。改行は print()", () => {
+    const { python } = translateOk(triangle);
+    expect(python).toContain('print(" ", end="")');
+    expect(python).toContain('print("*", end="")');
+    expect(python).toContain("print()");
+  });
+
+  it("「改行を出力する」がないプログラムは、今までどおり1回で1行（空白も1行）", () => {
+    const { python } = translateOk(["空白を出力する", '"a" を出力する']);
+    expect(python).toContain('print(" ")');
+    expect(python).toContain('print("a")');
+    expect(python).not.toContain('end=""');
+  });
+
+  it.skipIf(!hasPython)("訳した Python を動かすと、エンジンと同じ形になる", () => {
+    expectSameOutput(triangle.join("\n"));
+    // 最後に改行しないで終わったプログラムも、残った行が同じになる
+    expectSameOutput(['"a" を出力する', "改行を出力する", '"b" と "c" をこの順に出力する'].join("\n"));
+  });
+});
+
 describe.skipIf(!hasPython)("画面の見本のプログラム（playground-samples.ts）は、全部訳せて、出力が同じになる", () => {
   for (const sample of PLAYGROUND_SAMPLES) {
     // 「終わらない繰返し」の見本は、わざと止まらないプログラム（エンジンでは上限のエラーになる）なので、

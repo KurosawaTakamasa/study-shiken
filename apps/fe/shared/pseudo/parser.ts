@@ -159,6 +159,8 @@ class Parser {
   private pos = 0;
   /** いま読んでいる場所が、繰返し（while・do・for）の何重目の中か。「繰返し処理を終了する」が使えるかの確認用 */
   private loopDepth = 0;
+  /** 「改行を出力する」を読んだか（Program の lineOutput になる。2026-12-13 に追加） */
+  private usesNewline = false;
   /**
    * いま読んでいる場所で、super を「親クラスの呼出し」として読むか。
    * 親のあるクラスの中身を読んでいる間だけ true にします（parseClass）。それ以外では false のままなので、
@@ -330,6 +332,8 @@ class Parser {
         fail("syntax", declared.line, `${declared.name} という名前が、クラスと手続・関数の両方に使われています`);
       }
     }
+    // 「改行を出力する」があるときだけ印を付ける（ないプログラムの Program の形は、今までと変えない）
+    if (this.usesNewline) program.lineOutput = true;
     return program;
   }
 
@@ -868,6 +872,22 @@ class Parser {
    */
   private parseSimpleStatement(): Stmt {
     const first = this.peek();
+
+    /*
+      「空白を出力する」「改行を出力する」（alg-0252。2026-12-13 に追加）。
+      「空白」「改行」は値（式）ではないので、式を読む前に、この3語の並びかどうかを見る。
+      「改行を出力する」があるプログラムは、出力を行ごとにまとめる（Program の lineOutput、interpreter.ts の output を参照）
+    */
+    if ((this.isJp("空白") || this.isJp("改行")) && this.isJp("を", 1) && this.isJp("出力する", 2)) {
+      const what = this.isJp("空白") ? "space" : "newline";
+      this.next();
+      this.next();
+      this.next();
+      this.endOfStatement();
+      if (what === "newline") this.usesNewline = true;
+      return { kind: "outputSpecial", what, line: first.line };
+    }
+
     const expr = this.parseExpr();
 
     // 代入

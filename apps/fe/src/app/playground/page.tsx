@@ -68,6 +68,8 @@ const SYNTAX_ROWS: { what: string; example: string }[] = [
   { what: "文字列", example: "sの文字数\ns の 2 文字目の文字" },
   { what: "未定義", example: "if (x が 未定義)\nif (x が 未定義でない)" },
   { what: "出力", example: "x を出力する\na と b をこの順にコンマ区切りで出力する" },
+  // 「改行を出力する」があるプログラムは、改行するまで同じ行につなげて出力する（2026-12-13 に追加。alg-0252）
+  { what: "空白と改行", example: '空白を出力する\n"*" を出力する\n改行を出力する' },
   { what: "注釈", example: "// 行の終わりまで\n/* 囲んだところ */" },
 ];
 

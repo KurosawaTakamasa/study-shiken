@@ -115,6 +115,8 @@ export function runPseudo(source: string, options: RunOptions = {}): RunResult {
   // 2. 実行（失敗しても、そこまでの出力とトレースは返す）
   try {
     const outcome = interpreter.run();
+    // 「改行を出力する」を使うプログラムで、改行しないまま残った行を出力に足す（interpreter.ts の flushOutput）
+    interpreter.flushOutput();
     const result: RunResult = {
       ok: true,
       output: interpreter.output,
@@ -125,6 +127,8 @@ export function runPseudo(source: string, options: RunOptions = {}): RunResult {
     if (outcome.returnValue !== undefined) result.returnValue = outcome.returnValue;
     return result;
   } catch (e) {
+    // 止まったときも、そこまでに出力した途中の行は見せる
+    interpreter.flushOutput();
     return {
       ok: false,
       error: toPseudoError(e, interpreter.currentLine),

@@ -280,6 +280,11 @@ export class Interpreter {
   /** 出力した文字数の合計（MAX_OUTPUT_LENGTH と比べる） */
   private outputLength = 0;
   /**
+   * 行ごとに出力するプログラム（「改行を出力する」があるもの。Program の lineOutput）で、まだ改行していない行の中身。
+   * ふつうのプログラムでは null のまま（今までどおり「〜を出力する」1回ごとに output に1行足す）。2026-12-13 に追加（alg-0252）
+   */
+  private pendingLine: string | null = null;
+  /**
    * 最後に1文字ずつに分けた文字列と、その結果（「〜 文字目の文字」「〜の文字数」で使う）。
    * for で s の 1 文字目、2 文字目…と順に読むとき、毎回 s 全体を分け直すと、文字数 × 回数の手間になるので、
    * 同じ文字列なら前の結果を使い回します
@@ -314,6 +319,7 @@ export class Interpreter {
     this.entry = options.entry;
     this.presetGlobals = options.globals ?? {};
     this.traceDetail = options.traceDetail ?? false;
+    if (program.lineOutput) this.pendingLine = "";
     for (const procedure of program.procedures) this.procedures.set(procedure.name, procedure);
 
     // クラス：プログラムの中の宣言と、設定で渡された定義を、1つの表にまとめる
@@ -462,6 +468,16 @@ export class Interpreter {
       }
     }
     return names;
+  }
+
+  /**
+   * 行ごとに出力するプログラムで、改行しないまま終わった（または止まった）行を output に足す。
+   * 実行が終わったあと、結果を返す前に1回だけ呼びます（index.ts の runPseudo）。
+   * 中身のない行は足しません（最後が「改行を出力する」で終わったときに、空の行が1つ増えないように）。2026-12-13 に追加
+   */
+  flushOutput(): void {
+    if (this.pendingLine !== null && this.pendingLine !== "") this.output.push(this.pendingLine);
+    if (this.pendingLine !== null) this.pendingLine = "";
   }
 
   /**
@@ -862,8 +878,28 @@ export class Interpreter {
         if (this.outputLength > MAX_OUTPUT_LENGTH) {
           fail("limit", stmt.line, `出力した文字の合計が上限（${MAX_OUTPUT_LENGTH} 文字）を超えたので、止めました`);
         }
-        if (stmt.mode === "each") this.output.push(...texts);
+        if (this.pendingLine !== null) {
+          // 行ごとに出力するプログラムでは、改行するまで同じ行につなげる（"comma" だけは値のあいだにコンマを入れる）
+          this.pendingLine += texts.join(stmt.mode === "comma" ? "," : "");
+        } else if (stmt.mode === "each") this.output.push(...texts);
         else this.output.push(texts.join(stmt.mode === "comma" ? "," : ""));
+        this.record(stmt.line, frame);
+        return null;
+      }
+
+      case "outputSpecial": {
+        // 「空白を出力する」「改行を出力する」（2026-12-13 に追加。alg-0252）
+        this.outputLength += 1;
+        if (this.outputLength > MAX_OUTPUT_LENGTH) {
+          fail("limit", stmt.line, `出力した文字の合計が上限（${MAX_OUTPUT_LENGTH} 文字）を超えたので、止めました`);
+        }
+        if (stmt.what === "newline") {
+          // 改行：ここまでの行を output に足して、新しい行を始める（「改行を出力する」があるので、pendingLine は null ではない）
+          this.output.push(this.pendingLine ?? "");
+          this.pendingLine = "";
+        } else if (this.pendingLine !== null) this.pendingLine += " ";
+        // 「改行を出力する」がないプログラムの空白は、ほかの「〜を出力する」と同じく1回で1行
+        else this.output.push(" ");
         this.record(stmt.line, frame);
         return null;
       }
