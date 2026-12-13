@@ -1447,6 +1447,8 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - テスト：Vitest に articles.test.ts（6本・説明の長さ・題名の幅・分野 1〜10・出典の住所が JDLA・e-Gov・省庁・AWS だけ）と seo.test.ts。E2E に articles.spec.ts（一覧・各記事の題名/非公式の表示/目次/出典/canonical/og:type、noindex と構造化データが indexable どおり、sitemap、375px ではみ出さない）。guest.spec.ts の「準備中」の確かめを、トップの記事の欄の確かめに直した
   - 確認：apps/gk の lint・test（52件）・build（記事6本が静的なページ）が通った。E2E は articles.spec.ts 10件・guest.spec.ts 8件・mobile.spec.ts 4件が通った（mobile の「はみ出さない」は1回目に /login の初回の組み立て待ちで時間切れ、2回目に通った）。user.spec.ts は今回流していない
   - 開発者に確かめてほしいこと：記事の文（21-g-kentei.md 6章の2）。GK-6 では、seo-notify.mjs の ORIGINS に gk を足す・ArticlePage の ROADMAP_EXAM（g-kentei）と道の図のつなぎを確かめる
+  - 記事の校閲（2026-12-13）：出版社の校閲担当の役で6本を読み、5本の言い回し・表記のゆれ・ねじれを直した（57743463）。計算の例は計算し直して全部合っていた。残った疑いのうち、gk-syllabus のよくある質問の「多い分野」と gk-math の行列の答えを直した（53e05c39）
+- [x] 本番に出した（2026-12-13。開発者の指示「本番へのデプロイも進めて」「本番に出して」）：R2 の入れ物 study-shiken-gk-cache・study-shiken-gk-cache-dev を `cf` で作り、deploy.yml の HOLD_APPS から gk を外した。dev（run 49108066993）→ 本番（run 49108761886）ともに成功。gkentei.study-shiken.com が開き（/・/articles・記事・/practice・/mock が 200）、noindex と非公式の表示が出ている。入口のカード・検索への公開（indexable・IndexNow）は GK-6 の判断のあと
 
 ## 2026-12-13 基本情報 科目B 第18〜20回の問題（60問）と、擬似言語・Python の拡充（開発者の依頼「基本情報科目Bの問題を3セット追加して」「難易度は標準から応用で」「擬似言語とpythonの機能を拡充したい」）
 
