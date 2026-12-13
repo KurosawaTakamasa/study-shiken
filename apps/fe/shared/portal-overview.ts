@@ -11,6 +11,7 @@
     - 連続学習日数は試験をまたいで1つ（2026-11-28 の決定）。
 */
 
+import type { ExamDateEntry } from "./exam-dates";
 import type { InProgressItem } from "./in-progress";
 import type { PortalHomeLayout } from "./portal-home";
 
@@ -82,4 +83,9 @@ export type PortalOverview = {
    * まだ選んでいなければ null。前の API は返さないので、ない（undefined）ときも「選んでいない」とみなす。
    */
   homeLayout?: PortalHomeLayout | null;
+  /**
+   * 試験ごとの受験日（近い順。今日より前の日も含む。shared/exam-dates.ts）。2026-12-14 に足した。
+   * 前の API は返さないので、ない（undefined）ときは「1つも入れていない」とみなす。
+   */
+  examDates?: ExamDateEntry[];
 };

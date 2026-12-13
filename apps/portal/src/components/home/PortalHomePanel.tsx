@@ -31,6 +31,8 @@ import { setHomeMember } from "@study-shiken/ui/display-prefs";
 import { HomeGuestPanel, HomeMemberPanel, HomeSkeleton } from "@study-shiken/ui/HomeWelcome";
 import { InProgressResume } from "@study-shiken/ui/InProgress";
 
+import { jstDate } from "../../../../fe/shared/date";
+import { countdownText, formatExamDate, upcomingExamDates } from "../../../../fe/shared/exam-dates";
 import { arrangeByLayout, type PortalHomeLayout } from "../../../../fe/shared/portal-home";
 import type { PortalExamOverview, PortalOverview } from "../../../../fe/shared/portal-overview";
 
@@ -153,12 +155,21 @@ function MemberBody({ overview, now }: { overview: PortalOverview; now: Date }) 
               案内の文が中身のあとに来ていたので、欄の見出しのすぐ下へ移した）
       2行め … 連続学習日数（記録があるときだけ）。色だけでなく文字で「今日は済み／まだ」を伝える
   */
+  const today = jstDate(now);
+  const nearest = upcomingExamDates(overview.examDates ?? [], today)[0];
   const sub = (
     <>
       <span className="block">いま取り組んでいる試験の続きから、どうぞ。</span>
       {streak && (
         <span className="mt-1 block" data-testid="home-streak">
           連続学習 <strong className="text-ink">{streak.current}日</strong>・{streak.studiedToday ? "今日は済み" : "今日はまだ"}
+        </span>
+      )}
+      {/* いちばん近い受験日（2026-12-14。マイページの「受験日」で入れたもの。入れていなければ出さない） */}
+      {nearest && (
+        <span className="mt-1 block" data-testid="home-exam-date">
+          {examShortLabel(nearest.exam)}の受験日まで <strong className="text-ink">{countdownText(nearest.date, today)}</strong>（
+          {formatExamDate(nearest.date, today)}）
         </span>
       )}
     </>

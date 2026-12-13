@@ -11,6 +11,7 @@
       exams  … 勉強している試験ごとの状況（基本情報 → AWS AI → CLF → SAA → AIB → 情報処理安全確保支援士 SC → G検定。1問も解いていない試験は入れない）
       inProgress … 解いている途中の回（全部の試験をまとめて新しい順。答えた数と全部の数だけ。2026-12-06）
       homeLayout … ホームの「いま取り組んでいる試験」の並べ方（本人が選んだもの。なければ null。2026-12-14）
+      examDates  … 試験ごとの受験日（近い順。2026-12-14。routes/exam-dates.ts）
     POST /v1/updatePortalHome  { layout } … ホームの並べ方を保存する（このファイルの下のほう）
 
   ■ 「解いている途中」を別の操作にせず、ここに入れた理由（2026-12-06）
@@ -68,6 +69,7 @@ import { nowIso } from "../lib/db";
 import { userInput } from "../lib/errors";
 import { readBody } from "../lib/request";
 import { allCertSetRefs, listOwnCertAttempts, listOwnCertHistory } from "../lib/cert";
+import { readExamDates } from "./exam-dates";
 import { listAifInProgress, listCertInProgress, listFeInProgress } from "../lib/in-progress";
 import { listMockSetRefs, listQuestionMetas } from "../lib/fe-content";
 import { listHistory, listOwnAttempts } from "../lib/fe-records";
@@ -94,7 +96,7 @@ portalRoutes.post("/getPortalOverview", async (c) => {
     だれも解いていない試験があっても、解いたかどうかは記録を読むまで分からないので、ここでは全部を読みます
     （どれも「本人の行だけ」を索引で読むので、待ち時間はほとんど増えません）。
   */
-  const [feAttempts, feHistory, aifAttempts, aifHistory, clf, saa, aib, sc, gk, streakState, homeLayout, inProgressLists] = await Promise.all([
+  const [feAttempts, feHistory, aifAttempts, aifHistory, clf, saa, aib, sc, gk, streakState, homeLayout, examDates, inProgressLists] = await Promise.all([
     listOwnAttempts(db, userId),
     listHistory(db, userId),
     listOwnAifAttempts(db, userId),
@@ -107,6 +109,7 @@ portalRoutes.post("/getPortalOverview", async (c) => {
     readCertRecords(db, userId, "gk"), // G検定（2026-12-13 の GK-4）
     readStreak(db, userId),
     readHomeLayout(db, userId), // ホームの並べ方（2026-12-14）
+    readExamDates(db, userId), // 試験ごとの受験日（2026-12-14。routes/exam-dates.ts）
     // 解いている途中の回（試験ごと。どれも WHERE userId = 本人 で読む）
     Promise.all([
       listFeInProgress(db, userId),
@@ -148,6 +151,7 @@ portalRoutes.post("/getPortalOverview", async (c) => {
   // 途中の回のリンクは、入口ではなく各試験のサイトで開くので、そのサイトの絶対 URL にする
   overview.inProgress = mergeInProgress(inProgressLists).map((item) => withOrigin(item, origins));
   overview.homeLayout = homeLayout;
+  overview.examDates = examDates;
   return c.json(overview);
 });
 

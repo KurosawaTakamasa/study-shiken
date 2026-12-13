@@ -24,8 +24,9 @@
 
 import { callApi } from "@study-shiken/ui/api/client";
 
+import type { ExamDateEntry } from "../../../fe/shared/exam-dates";
 import type { PortalHomeLayout } from "../../../fe/shared/portal-home";
-import type { PortalOverview } from "../../../fe/shared/portal-overview";
+import type { PortalExamId, PortalOverview } from "../../../fe/shared/portal-overview";
 
 /**
  * 本人の、試験ごとの学習の状況を読む。
@@ -35,6 +36,19 @@ import type { PortalOverview } from "../../../fe/shared/portal-overview";
  */
 export async function fetchPortalOverview(): Promise<PortalOverview> {
   return callApi<PortalOverview>("getPortalOverview");
+}
+
+/**
+ * 試験の受験日を、アカウントに保存する（2026-12-14。API の updateExamDate）。
+ *
+ * @param exam 試験の ID
+ * @param date 受験日（"YYYY-MM-DD"）。null なら消す
+ * @returns 保存したあとの、本人の受験日の全部（近い順）
+ * @throws ApiCallError API がエラーを返したとき（過去の日など。message は画面に出してよい日本語の文）
+ */
+export async function saveExamDate(exam: PortalExamId, date: string | null): Promise<ExamDateEntry[]> {
+  const r = await callApi<{ examDates: ExamDateEntry[] }>("updateExamDate", { exam, date });
+  return r.examDates;
 }
 
 /**

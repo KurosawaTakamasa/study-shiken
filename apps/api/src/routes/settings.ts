@@ -90,6 +90,14 @@ async function updateSettings(c: Context<AppEnv>) {
   )
     .bind(userId, hasExamDate ? 1 : 0, examDate, hasFontScale ? 1 : 0, fontScale, at)
     .run();
+  /*
+    基本情報のサイトで受験日を変えたら、入口の「試験ごとの受験日」の基本情報の行（ExamDate）を消す（2026-12-14）。
+    入口は、基本情報の行がないときに UserSettings.examDate を読むので（routes/exam-dates.ts の readExamDates）、
+    こうすると、どちらで変えても同じ受験日が見えます。
+  */
+  if (hasExamDate) {
+    await c.env.DB.prepare("DELETE FROM ExamDate WHERE userId = ? AND exam = 'fe'").bind(userId).run();
+  }
 
   // 3. 保存したあとの設定を返す（片方だけを送ったときも、もう片方の今の値を返す）
   return c.json(await readSettings(c.env.DB, userId));

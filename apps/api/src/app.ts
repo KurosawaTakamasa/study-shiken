@@ -30,6 +30,7 @@ import { ApiError } from "./lib/errors";
 import { accountRoutes } from "./routes/account";
 import { aifRoutes } from "./routes/aif-exam";
 import { certRoutes } from "./routes/cert-exam";
+import { examDateRoutes } from "./routes/exam-dates";
 import { feExamRoutes } from "./routes/fe-exam";
 import { feFeedbackRoutes } from "./routes/fe-feedback";
 import { feMypageRoutes } from "./routes/fe-mypage";
@@ -117,6 +118,8 @@ export function createApp(deps: AppDeps) {
   app.route("/v1", aifRoutes);
   app.route("/v1", certRoutes);
   app.route("/v1", portalRoutes);
+  // 入口のマイページの、試験ごとの受験日（2026-12-14）
+  app.route("/v1", examDateRoutes);
   // 共通テスト（情報Ⅰ・生物）の記録をアカウントに保存する・読み込む（G-6）
   app.route("/v1", kyotsuRoutes);
 

@@ -23,6 +23,7 @@ import { useEffect, useState } from "react";
 import { Icon } from "@study-shiken/ui/icons";
 import { LINK_ROW, LinkList } from "@study-shiken/ui/MobileParts";
 
+import { jstDate } from "../../../../fe/shared/date";
 import type { PortalOverview } from "../../../../fe/shared/portal-overview";
 
 import { LinkButton } from "@/components/ui/Button";
@@ -31,6 +32,7 @@ import { LEGAL_LINKS } from "@/lib/brand";
 import { fetchPortalOverview } from "@/lib/portal-backend";
 import { signOutUser, useAuthStatus } from "@/lib/use-auth-status";
 
+import { ExamDatesSection } from "./ExamDatesSection";
 import { OverviewView } from "./OverviewView";
 
 /**
@@ -86,7 +88,13 @@ export function PortalMyPage() {
   } else if (!loaded) {
     body = <p className="text-sub">学習の状況を読み込んでいます…</p>;
   } else {
-    body = <OverviewView overview={loaded.overview} now={loaded.now} />;
+    body = (
+      <>
+        <OverviewView overview={loaded.overview} now={loaded.now} />
+        {/* 試験ごとの受験日（2026-12-14。ExamDatesSection.tsx） */}
+        <ExamDatesSection initial={loaded.overview.examDates ?? []} today={jstDate(loaded.now)} />
+      </>
+    );
   }
   return (
     <div className="space-y-8">

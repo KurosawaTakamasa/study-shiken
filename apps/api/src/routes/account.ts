@@ -54,6 +54,8 @@ export const USER_TABLES = [
   "CertAnswerHistory",
   // 共通テスト（情報Ⅰ・生物）の記録のうち、本人が「アカウントに保存」したもの（G-6。routes/kyotsu.ts）
   "KyotsuRecord",
+  // 入口のマイページの、試験ごとの受験日（2026-12-14。routes/exam-dates.ts）
+  "ExamDate",
 ] as const;
 
 accountRoutes.post("/deleteAccount", async (c) => {

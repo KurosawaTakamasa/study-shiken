@@ -237,6 +237,37 @@ test.describe("ログインしているとき", () => {
     await expect(rows).toHaveCount(2);
   });
 
+  /*
+    試験ごとの受験日（2026-12-14 開発者の依頼「マイページで試験日の管理ができるようにして」）。
+    ホームには、いちばん近い受験日を1行出す。マイページでは、試験を選んで受験日を保存できる（保存の API は偽のもの）。
+    本人の分だけ書くこと・日付の確かめは apps/api/tests/exam-dates.test.ts。
+  */
+  test("いちばん近い受験日がホームに出て、マイページで受験日を保存できる", async ({ page }) => {
+    // 今日から 30 日後と 90 日後（テストを動かす日によらず、未来の日にする）
+    const day = (n: number) => new Date(Date.now() + n * 86_400_000).toLocaleDateString("en-CA", { timeZone: "Asia/Tokyo" });
+    await fakeOverview(page, { ...SAMPLE, examDates: [{ exam: "gk", date: day(90) }, { exam: "fe", date: day(30) }] });
+    const sent: unknown[] = [];
+    await page.route("**/api/v1/updateExamDate", async (route) => {
+      const body = route.request().postDataJSON() as { exam: "aib"; date: string };
+      sent.push(body);
+      await route.fulfill({ json: { examDates: [{ exam: "fe", date: day(30) }, { exam: body.exam, date: body.date }] } });
+    });
+    await login(page);
+    await expect(page.getByTestId("home-exam-date")).toContainText("基本情報の受験日まで あと30日");
+
+    await page.goto("/mypage");
+    const section = page.getByTestId("exam-dates");
+    await expect(section.getByTestId("exam-date-fe")).toContainText("あと30日");
+    await expect(section.getByTestId("exam-date-gk")).toContainText("あと90日");
+    // 近い順（基本情報 → G検定）
+    await expect(section.locator("[data-testid^='exam-date-']").first()).toHaveAttribute("data-testid", "exam-date-fe");
+    await section.getByTestId("exam-date-exam").selectOption("aib");
+    await section.getByTestId("exam-date-input").fill(day(60));
+    await section.getByRole("button", { name: "保存する" }).click();
+    await expect(section.getByTestId("exam-date-aib")).toContainText("あと60日");
+    expect(sent).toEqual([{ exam: "aib", date: day(60) }]);
+  });
+
   test("保存した並べ方があれば、その順で出す", async ({ page }) => {
     await fakeOverview(page, { ...SAMPLE, homeLayout: { order: ["fe", "aif"], hidden: [] } });
     await login(page);

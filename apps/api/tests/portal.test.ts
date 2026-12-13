@@ -227,11 +227,11 @@ describe("ゲスト", () => {
 
 describe("だれの記録か（ログインの印からだけ決める）", () => {
   it("何も解いていなければ、exams は空で、連続学習日数は null（ほかの人の記録は混ざらない）", async () => {
-    expect(await overviewOf("p-none")).toEqual({ streak: null, exams: [], inProgress: [], homeLayout: null });
+    expect(await overviewOf("p-none")).toEqual({ streak: null, exams: [], inProgress: [], homeLayout: null, examDates: [] });
   });
 
   it("本文に他人の userId を書いても、その人の記録は読めない（本文は使わない）", async () => {
-    expect(await overviewOf("p-none", { userId: "p-all", sub: "p-all", owner: "p-all" })).toEqual({ streak: null, exams: [], inProgress: [], homeLayout: null });
+    expect(await overviewOf("p-none", { userId: "p-all", sub: "p-all", owner: "p-all" })).toEqual({ streak: null, exams: [], inProgress: [], homeLayout: null, examDates: [] });
   });
 
   it("他人の記録が混ざらない（基本情報だけの人に、全部解いた人の数が足されていない）", async () => {
@@ -241,7 +241,7 @@ describe("だれの記録か（ログインの印からだけ決める）", () =
   });
 
   it("UserStats があっても、解いたことがなければ連続学習日数は null", async () => {
-    expect(await overviewOf("p-reporter")).toEqual({ streak: null, exams: [], inProgress: [], homeLayout: null });
+    expect(await overviewOf("p-reporter")).toEqual({ streak: null, exams: [], inProgress: [], homeLayout: null, examDates: [] });
   });
 });
 
@@ -440,7 +440,7 @@ describe("リンクの先の URL", () => {
 describe("連続学習日数（今日から見た値）", () => {
   it("最後に学習したのが3日前なら途切れていて 0 日（いちばん長い記録は残る）", async () => {
     const o = await overviewOf("p-broken");
-    expect(o).toEqual({ streak: { current: 0, longest: 8, studiedToday: false }, exams: [], inProgress: [], homeLayout: null });
+    expect(o).toEqual({ streak: { current: 0, longest: 8, studiedToday: false }, exams: [], inProgress: [], homeLayout: null, examDates: [] });
   });
 
   it("最後に学習したのが昨日なら、まだ続いている（今日はまだ解いていない）", async () => {
@@ -450,7 +450,7 @@ describe("連続学習日数（今日から見た値）", () => {
 
   it("誤り報告の制限の値など、UserStats のほかの項目は返さない", async () => {
     const o = await overviewOf("p-all");
-    expect(Object.keys(o).sort()).toEqual(["exams", "homeLayout", "inProgress", "streak"]); // inProgress は 2026-12-06（tests/in-progress.test.ts）、homeLayout は 2026-12-14（ホームの並べ方）に足した
+    expect(Object.keys(o).sort()).toEqual(["examDates", "exams", "homeLayout", "inProgress", "streak"]); // inProgress は 2026-12-06（tests/in-progress.test.ts）、homeLayout は 2026-12-14（ホームの並べ方）に足した
     expect(Object.keys(o.streak ?? {}).sort()).toEqual(["current", "longest", "studiedToday"]);
   });
 });
