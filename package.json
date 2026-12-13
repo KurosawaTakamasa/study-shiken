@@ -11,6 +11,7 @@
     "build": "npm run build -w fe",
     "lint": "npm run lint -w fe",
     "test": "npm run test -w fe",
-    "e2e": "npm run e2e -w fe"
+    "e2e": "npm run e2e -w fe",
+    "postinstall": "node scripts/patch-opennext-keep-names.mjs"
   }
 }
