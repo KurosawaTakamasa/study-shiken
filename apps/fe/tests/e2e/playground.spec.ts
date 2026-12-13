@@ -710,14 +710,53 @@ test("ヘッダー：リンク4つが1行に並び、横にはみ出さない。
   await expect(page.getByRole("navigation", { name: "出題モード" })).toBeHidden();
   expect((await measure()).overflow, "375px のはみ出し").toBe(0);
 
-  for (const width of [768, 1280]) {
-    await page.setViewportSize({ width, height: 800 });
-    await page.goto("/");
-    await expect(page.getByRole("navigation", { name: "出題モード" })).toBeVisible();
-    const m = await measure();
-    expect(m.rows, `${width}px のリンクの行数`).toBe(1);
-    expect(m.overflow, `${width}px のはみ出し`).toBe(0);
-    // 1024px 以上では、ボタン（ログイン・マイページなど）もロゴと同じ1行に並ぶ（2026-11-15 の修正）
-    if (width >= 1024) expect(m.sameRow, `${width}px でボタンがロゴと同じ行`).toBe(true);
-  }
+  /*
+    1024px 未満（タブレットの 768px も）は、スマホと同じタブバーとメニューの見た目（mob:hidden。2026-12 の変更）。
+    リンクの行は出ず、はみ出さないことだけを確かめる（2026-12-13 に今の画面に合わせた）。
+  */
+  await page.setViewportSize({ width: 768, height: 800 });
+  await page.goto("/");
+  await expect(page.getByRole("navigation", { name: "出題モード" })).toBeHidden();
+  expect((await measure()).overflow, "768px のはみ出し").toBe(0);
+
+  // PC 幅では、リンクが1行に並び、ボタン（ログイン・マイページなど）もロゴと同じ1行に並ぶ（2026-11-15 の修正）
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  await expect(page.getByRole("navigation", { name: "出題モード" })).toBeVisible();
+  const m = await measure();
+  expect(m.rows, "1280px のリンクの行数").toBe(1);
+  expect(m.overflow, "1280px のはみ出し").toBe(0);
+  expect(m.sameRow, "1280px でボタンがロゴと同じ行").toBe(true);
+});
+
+test("Python に訳す：擬似言語を Python に訳すと、行番号の対応つきで出る。書き換えると「古い訳」と知らせ、文法の誤りはエラーになる（2026-12-13）", async ({
+  page,
+}) => {
+  await openPlayground(page);
+  const panel = page.getByTestId("pseudo-to-python");
+  await expect(panel.getByRole("heading", { name: "Python に訳す" })).toBeVisible();
+
+  await editor(page).fill(["整数型: x", "x ← 3", "x を出力する"].join("\n"));
+  await panel.getByRole("button", { name: "Python に訳す" }).click();
+  const code = page.getByTestId("pseudo-to-python-code");
+  // 宣言の行（1行目）は Python では書かないので、x = 3 は擬似言語の 2 行目、print(x) は 3 行目から訳したもの
+  await expect(code).toContainText("x = 3");
+  await expect(code).toContainText("print(x)");
+  await expect(code).toContainText("←擬 2");
+  await expect(code).toContainText("←擬 3");
+  await expect(panel).toContainText("訳すときに補ったこと");
+
+  // 訳したあとにプログラムを書き換えると、「古い訳」だと知らせる
+  await editor(page).fill(["整数型: x", "x ← 4", "x を出力する"].join("\n"));
+  await expect(panel).toContainText("訳したあとに、プログラムか設定が変わりました");
+  // 押し直すと、知らせが消えて新しい訳になる
+  await panel.getByRole("button", { name: "Python に訳す" }).click();
+  await expect(panel).not.toContainText("訳したあとに、プログラムか設定が変わりました");
+  await expect(code).toContainText("x = 4");
+
+  // 文法の誤りは、行番号つきのエラーになり、Python は出ない
+  await editor(page).fill(["整数型: x", "x ← "].join("\n"));
+  await panel.getByRole("button", { name: "Python に訳す" }).click();
+  await expect(page.getByTestId("pseudo-to-python-error")).toContainText("2行目：");
+  await expect(code).toHaveCount(0);
 });

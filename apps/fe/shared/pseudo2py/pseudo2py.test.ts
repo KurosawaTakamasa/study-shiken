@@ -50,6 +50,15 @@ const hasPython = (() => {
   }
 })();
 
+/*
+  CI（GitHub Actions。環境変数 CI が "true"）では、python3 がないのを「飛ばす」で済ませない。
+  往復のテストはいちばん大事なテストなので、CI の環境が変わって python3 が消えたとき、
+  黙って飛ばされたまま気づかない、ということを防ぐ（2026-12-13 に、ubuntu-latest に python3 があることを確かめた）。
+*/
+it("CI では python3 が使える", () => {
+  if (process.env.CI === "true") expect(hasPython).toBe(true);
+});
+
 /** 訳して、成功したときの結果を返す（失敗したら、エラーの文を出してテストを失敗させる） */
 function translateOk(lines: string[], options: TranslatePseudoOptions = {}) {
   const result = translatePseudo(lines.join("\n"), options);

@@ -161,6 +161,51 @@ test("1問ずつ（ログインした利用者）：絞り込んで解答する�
   await expect(page.getByTestId("single-overview")).toContainText("解き直す問題");
 });
 
+test("1問ずつ（ログインした利用者）：解説の「擬似言語を動かす」で実行するリンクから、その問題のプログラムが入った画面が開く（2026-12-13）", async ({
+  page,
+}) => {
+  await login(page, member, "/single");
+  // アルゴリズムの問題だけにする（プログラムのある問題が出るように、情報セキュリティの枠をすべて外す）
+  await page.locator('[data-check-tiles="sub-security"]').getByRole("button", { name: "すべて外す" }).click();
+  await page.getByRole("button", { name: "開始する" }).click();
+  await expect(page.getByTestId("single-overview")).toContainText("条件に合う問題");
+
+  /*
+    アルゴリズムの問題にも、プログラムのない問題（表やグラフを読む問題）がまれにあるので、
+    リンクが出る問題に当たるまで、解答して次へ進む（10問まで）。
+  */
+  const link = page.getByRole("link", { name: /このプログラムを「擬似言語を動かす」で実行する/ });
+  let questionId = "";
+  for (let i = 0; i < 10; i++) {
+    questionId = (await page.locator("[data-question-id]").getAttribute("data-question-id")) ?? "";
+    await page.getByRole("button", { name: "ア", exact: true }).click();
+    await page.getByRole("button", { name: "解答する" }).click();
+    await expect(page.getByTestId("single-verdict")).toBeVisible();
+    if ((await link.count()) > 0) break;
+    await page.getByRole("button", { name: "次の問題へ" }).click();
+    await expect(page.getByRole("button", { name: "解答する" })).toBeVisible();
+  }
+  await expect(link).toBeVisible();
+  // 新しいタブで開く（解説の画面を閉じずに戻れるように）
+  await expect(link).toHaveAttribute("target", "_blank");
+
+  // 押すと新しいタブで /playground が開き、その問題のプログラムが入っている
+  const [playground] = await Promise.all([page.context().waitForEvent("page"), link.click()]);
+  await playground.waitForLoadState();
+  await expect(playground).toHaveURL(/\/playground$/);
+  const notice = playground.getByTestId("playground-imported");
+  await expect(notice).toContainText("問題のプログラムを読み込みました");
+  await expect(notice).toContainText(`問題 ${questionId} の`);
+  const program = playground.getByLabel("プログラム", { exact: true });
+  await expect(program).not.toHaveValue("");
+
+  // 「閉じる」で知らせは消え、読み直しても、もう一度は入れ替わらない（置き場所から消してある）
+  await notice.getByRole("button", { name: "閉じる" }).click();
+  await expect(notice).toHaveCount(0);
+  await playground.reload();
+  await expect(playground.getByTestId("playground-imported")).toHaveCount(0);
+});
+
 test("1問ずつ（ログインした利用者）：「終了する」で、この回の結果（正答率と解いた問題の一覧）が出る（2026-11-29）", async ({
   page,
 }) => {
@@ -207,13 +252,18 @@ test("1問ずつ（ログインした利用者）：出し方（ランダム・�
   await expect(page.getByTestId("single-overview")).toContainText("全部で");
   // 出し方は、文字が全部見えるよう、ラジオボタンで並べている
   const order = page.getByRole("group", { name: "出し方" });
-  await expect(order.getByRole("radio")).toHaveCount(4);
+  // 出し方は4つ。その下に「未解答の問題の順番」（順番どおり・ランダム）が入れ子で付く（2026-12-13 に今の画面に合わせた）
+  const nested = order.getByRole("group", { name: "未解答の問題の順番" });
+  await expect(order.getByRole("radio")).toHaveCount(6);
+  await expect(nested.getByRole("radio")).toHaveCount(2);
+  // 「ランダム」は入れ子の側にもあるので、出し方の側（先に並ぶほう）を指す
+  const top = (label: string) => order.getByRole("radio", { name: label, exact: true }).first();
   for (const label of ["おすすめ順（未解答 → 間違えた → 正解した）", "ランダム", "未解答の問題だけ", "前回間違えた問題だけ"]) {
-    await expect(order.getByRole("radio", { name: label, exact: true })).toBeVisible();
+    await expect(top(label)).toBeVisible();
   }
-  await expect(order.getByRole("radio", { name: "おすすめ順（未解答 → 間違えた → 正解した）" })).toBeChecked();
+  await expect(top("おすすめ順（未解答 → 間違えた → 正解した）")).toBeChecked();
   for (const label of ["ランダム", "未解答の問題だけ"]) {
-    await order.getByRole("radio", { name: label, exact: true }).check();
+    await top(label).check();
     await page.getByRole("button", { name: "開始する" }).click();
     await expect(page.getByTestId("single-overview")).toContainText("条件に合う問題");
     await expect(page.getByRole("button", { name: "解答する" })).toBeVisible();
@@ -222,7 +272,7 @@ test("1問ずつ（ログインした利用者）：出し方（ランダム・�
     await page.getByRole("button", { name: "条件を変える" }).click();
     await expect(page.getByTestId("single-overview")).toContainText("全部で");
     // 前に選んだ出し方は、そのまま残っている
-    await expect(order.getByRole("radio", { name: label, exact: true })).toBeChecked();
+    await expect(top(label)).toBeChecked();
   }
 });
 

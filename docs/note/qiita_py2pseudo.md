@@ -2,6 +2,7 @@
 
 - 作成日：2026-11-23（マーケティング担当）
 - 状態：公開済み（2026-11-23。https://qiita.com/akisawa_takashi_0002/items/ee680a6e972b6d178845 ）
+- 2026-12-13 更新：変換が class・内包表記・sum()・enumerate() に対応したので、規則1の線と例を今の動きに合わせた（例は 2026-12-13 に translatePython で動かした出力）。冒頭に「追記」を足した。**Qiita の記事への反映は開発者**（この本文を貼り直す）
 - 出す先：Qiita（開発者のアカウント）
 - ねらい：SEO の被リンクと話題づくり（docs/spec/03-features.md 9-1）。/playground?tab=python、/articles/kamoku-b-pseudocode、Zenn の記事へのリンク
 - Zenn の記事（実行エンジンが中心）と重ならないよう、shared/py2pseudo/ の変換の規則を詳しく書いた。例はすべて 2026-11-23 に translatePython と runPseudo で実際に動かした出力
@@ -29,6 +30,10 @@ TypeScript, Python, 基本情報技術者試験, コンパイラ, 構文解析
 - 実際に動かせるページ：https://fe.study-shiken.com/playground?tab=python
 
 :::note info
+**追記（2026-12-13）**：公開したあと、`class`（クラス）・リスト内包表記・`sum(リスト)`・`for i, x in enumerate(リスト)` も訳せるようにしました。下の「規則1」は、今の線引きに書き直しています。
+:::
+
+:::note info
 擬似言語を実行するエンジンの作り方（字句解析・構文解析・トレース表）は、Zenn の記事に書きました。この記事は、その続きとして「Python → 擬似言語」の変換だけを扱います。
 https://zenn.dev/akisawa_takashi/articles/6112cf17e7828b
 :::
@@ -41,6 +46,7 @@ https://zenn.dev/akisawa_takashi/articles/6112cf17e7828b
 Python の文字列
   → 字句解析（lexer.ts）   単語（トークン）に分ける。字下げを indent・dedent の目印にする
   → 構文解析（parser.ts）  木（AST）に組み立てる。訳せない書き方は、ここでエラーにする
+  → 書き直し（desugar.ts） 内包表記・sum()・enumerate() などを、for 文や if 文の形に開く
   → 型の推測（infer.ts）   変数ごとの型（整数型・文字列型の配列 など）を決める
   → 書き出し（emitter.ts） 擬似言語の文字列にする
   → 確認                   書き出した擬似言語を、実行エンジンの構文解析にかける
@@ -60,14 +66,14 @@ export type TranslateResult =
 
 線を引く基準は「**科目B の擬似言語に、自然に対応する書き方があるか**」にしました。
 
-- 訳す：代入、`if`/`elif`/`else`、`while`、`for ... in range(...)`、`for x in リスト`、`def` と `return`、リストの `append`・`pop`、`len`・`abs`・`max`・`min`・`str`・`int`、`print`
-- 訳さない：`class`、`import`、`try`、内包表記、スライス、辞書・集合、`continue`、`sum` や `sorted` などの組み込み関数
+- 訳す：代入、`if`/`elif`/`else`、`while`、`for ... in range(...)`、`for x in リスト`、`def` と `return`、リストの `append`・`pop`・`insert(0, x)`、`len`・`abs`・`max`・`min`・`str`・`int`、`print`、`class`（メンバ変数とメソッド）
+- 形を変えて訳す：リスト内包表記（`for` と `if` が1つずつまで）、`sum(リスト)`、`for i, x in enumerate(リスト)`
+- 訳さない：`import`、`try`、スライス、辞書・集合、`continue`、`sorted` などの組み込み関数
 
 訳さない書き方は、構文解析（parser.ts）の段階で見つけて、**どう書き直せばよいか**まで含めたエラーにしています。たとえば、文の先頭の語で判定する表はこうなっています（一部）。
 
 ```ts
 const UNSUPPORTED_STATEMENTS: Record<string, string> = {
-  class: "class（クラス）は訳せません",
   import: "import（ほかのモジュールを読み込む書き方）は訳せません",
   try: "例外の処理（try・except）は訳せません",
   del: "del は訳せません（リストの末尾を取り除くときは pop() を使ってください）",
@@ -76,18 +82,44 @@ const UNSUPPORTED_STATEMENTS: Record<string, string> = {
 };
 ```
 
-実際のエラーはこうなります。内包表記を書いた場合です。
+実際のエラーはこうなります。`continue` を書いた場合です。
 
 ```python
-nums = [x * 2 for x in range(5)]
+for i in range(3):
+    if i == 1:
+        continue
+    print(i)
+```
+
+```text
+3行目：continue は訳せません（擬似言語には、繰返しの残りを飛ばす書き方がありません。残りの処理を if で囲む形に書き直してください）
+```
+
+### 「形を変えて訳す」書き方
+
+擬似言語にそのままの書き方がなくても、**同じ動きの for 文や if 文に開ける**ものは訳します。構文解析のあとの書き直し（desugar.ts）が担当します。たとえば内包表記は、空の配列に末尾から追加していく形になります。
+
+```python
+nums = [x * 2 for x in range(5) if x % 2 == 0]
 print(nums)
 ```
 
 ```text
-1行目：内包表記は訳せません（例外として、二次元のリストを作る [[0] * m for _ in range(n)] の形だけ訳せます）
+整数型の配列: nums
+整数型: x
+
+nums ← {}
+for (x を 0 から 4 まで 1 ずつ増やす)
+  if (x mod 2 = 0)
+    numsの末尾に x × 2 を追加する
+  endif
+endfor
+nums を出力する
 ```
 
-二次元配列の初期化（`[[0] * m for _ in range(n)]`）だけは、科目B の問題によく出る形なので、例外として訳せるようにしました。「よく出る形だけ特別扱いする」というのも、線の引き方の1つです。
+`sum(a)` も同じで、合計を入れる変数を足し、配列を1つずつ足していく for 文に開きます。「Python の1行が、擬似言語では何行になるか」が見えるので、試験の問題を読む練習にもなります。
+
+`class` は、科目B の問題にクラスが出るので訳せるようにしました。`__init__` はコンストラクタ（`○Point(…)`）に、`self.x` はメンバ変数 `x` になります。
 
 ## 規則2：型は「値と使われ方」から推測する
 
