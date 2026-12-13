@@ -20,7 +20,7 @@
   ■ 出す値
     getPortalOverview が返す値だけを使います（試験名・最後に解いた日・最近の正答率・合格の目安・次にやること・連続学習日数、
     2026-12-06 からは解いている途中の回 inProgress も）。新しい値は作りません。
-    「解いている途中」は、いちばん上に横に流れるカードで出します（packages/ui の InProgressCards）。
+    「解いている途中」は、いちばん上に「続きから」の箱で出します（packages/ui の InProgressResume。2026-12-14 から）。
     返るのは答えた数と全部の数だけで、選んだ答えの中身・正解・解説は入りません。
 */
 
@@ -29,14 +29,15 @@ import { useEffect, useState } from "react";
 
 import { setHomeMember } from "@study-shiken/ui/display-prefs";
 import { HomeGuestPanel, HomeMemberPanel, HomeSkeleton } from "@study-shiken/ui/HomeWelcome";
-import { InProgressCards } from "@study-shiken/ui/InProgress";
-import { HSCROLL, HSCROLL_ITEM, Thumb } from "@study-shiken/ui/MobileParts";
+import { InProgressResume } from "@study-shiken/ui/InProgress";
 
+import { arrangeByLayout, type PortalHomeLayout } from "../../../../fe/shared/portal-home";
 import type { PortalExamOverview, PortalOverview } from "../../../../fe/shared/portal-overview";
 
+import { type EditorItem, HomeExamEditor } from "@/components/home/HomeExamEditor";
 import { buttonClass } from "@/components/ui/Button";
-import { artMotifOfExam, examEntry, examMyPageUrl, examShortLabel, formatRecentDay, passView, sortByRecent } from "@/lib/mypage-format";
-import { fetchPortalOverview } from "@/lib/portal-backend";
+import { examEntry, examMyPageUrl, examShortLabel, formatRecentDay, passView, sortByRecent } from "@/lib/mypage-format";
+import { fetchPortalOverview, savePortalHomeLayout } from "@/lib/portal-backend";
 import { useAuthStatus } from "@/lib/use-auth-status";
 
 /** トップに出す試験の数（多いときは、マイページで全部見られる） */
@@ -110,7 +111,42 @@ function MemberBody({ overview, now }: { overview: PortalOverview; now: Date }) 
     G検定の ID の読みかえが抜けていたときに、3列のます目の1つめが空いていました。しぼってから3つ選べば、空きは出ません。
   */
   const sorted = sortByRecent(overview.exams).filter((item) => examEntry(item.exam) !== undefined);
-  const shown = sorted.slice(0, HOME_EXAMS_MAX);
+
+  /*
+    本人が選んだ並べ方（2026-12-14。アカウントに覚えたもの。API の homeLayout）。
+      選んでいない（null） … 最近解いた順に、上から3つ
+      選んでいる           … 選んだ順に、出すと決めた試験を全部（数はしぼらない。本人が選んだものなので）
+    保存したら、読み直さずに、返ってきた並べ方をそのまま使う。
+  */
+  const [layout, setLayout] = useState<PortalHomeLayout | null>(overview.homeLayout ?? null);
+  const [editing, setEditing] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const shown = layout ? arrangeByLayout(sorted, layout) : sorted.slice(0, HOME_EXAMS_MAX);
+  // 選ぶ欄に並べる試験（出していない試験も含めた全部。並びは今の並べ方の順。出すかどうかは今の見え方と同じ）
+  const editorItems: EditorItem[] = arrangeByLayout(sorted, layout ? { ...layout, hidden: [] } : null).map((item) => ({
+    exam: item.exam,
+    name: examEntry(item.exam)?.name ?? item.exam,
+    shown: shown.some((s) => s.exam === item.exam),
+  }));
+
+  /**
+   * 並べ方をアカウントに保存する。うまくいけば欄を閉じ、だめなら欄を開いたまま文を出す（選んだ内容は消さない）。
+   *
+   * @param next 保存する並べ方（null なら、覚えた並べ方を消す）
+   */
+  const save = async (next: PortalHomeLayout | null) => {
+    setSaving(true);
+    setError(null);
+    try {
+      setLayout(await savePortalHomeLayout(next));
+      setEditing(false);
+    } catch {
+      setError("保存できませんでした。時間をおいて、もう一度お試しください。");
+    } finally {
+      setSaving(false);
+    }
+  };
   /*
     あいさつの下の行（2026-12-13）：
       1行め … 「いま取り組んでいる試験の続きから、どうぞ。」（前はページの上のヒーローに出していた一文。欄が先に出て、
@@ -128,21 +164,26 @@ function MemberBody({ overview, now }: { overview: PortalOverview; now: Date }) 
     </>
   );
   const inProgress = overview.inProgress ?? [];
+  /*
+    紺の面のボタンは、この欄に1つだけ（docs/design/brand.md の 7章）。
+    解いている途中の回があれば、その「続きから解く」を紺にし、試験の行のボタンは全部白い面にする。
+    途中の回がなければ、いちばん最近の試験の「続きを解く」を紺にする。
+  */
+  const primaryRow = inProgress.length === 0;
   return (
     <HomeMemberPanel sub={sub}>
-      {/* 解いている途中の回（全部の試験をまとめて、最後に触った順）。押すと、その試験のサイトの「続きから再開」へ */}
+      {/*
+        解いている途中の回（全部の試験をまとめて、最後に触った順）。押すと、その試験のサイトの「続きから再開」へ。
+        2026-12-14 開発者の依頼「ここも見にくい」：前は大きな絵のカードを並べていたが、絵が場所を取り、0% の大きな数字だけが目立っていた。
+        各サイトのホームと同じ InProgressResume（1つめを大きく、2つめからは小さな行）にして、押す場所を1つにした。
+      */}
       {inProgress.length > 0 && (
         <div className="mb-6" data-testid="home-in-progress">
           <h3 className="mb-3 text-sm font-bold text-sub">解いている途中</h3>
-          <InProgressCards
-            items={inProgress}
-            labelOf={(i) => examShortLabel(i.exam)}
-            artOf={(i) => artMotifOfExam(i.exam)}
-            colorOf={(i) => `var(--color-exam-${i.exam})`}
-          />
+          <InProgressResume items={inProgress} more={2} labelOf={(i) => examShortLabel(i.exam)} />
         </div>
       )}
-      {shown.length === 0 && inProgress.length > 0 ? null : shown.length === 0 ? (
+      {sorted.length === 0 && inProgress.length > 0 ? null : sorted.length === 0 ? (
         // まだどの試験も解いていない：試験を選ぶ場所へ案内する
         <div data-testid="home-member-empty">
           <p className="leading-relaxed">まだ解いた試験がありません。まずは、受ける試験を選んでみましょう。</p>
@@ -152,20 +193,51 @@ function MemberBody({ overview, now }: { overview: PortalOverview; now: Date }) 
         </div>
       ) : (
         <>
-          <h3 className="mb-3 text-sm font-bold text-sub">いま取り組んでいる試験</h3>
-          {/*
-            PC は3列のます目、スマホ・タブレットの見た目では横に流れる1列（HSCROLL）。
-            列の数は、すぐ上の「解いている途中」（packages/ui の InProgressCards）と同じ sm:2列・lg:3列にそろえる（2026-12-13。
-            前は上が2〜3列、下が3列で、カードの幅がそろっていなかった）
-          */}
-          <ul className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-3 ${HSCROLL}`}>
-            {shown.map((item, i) => (
-              <li key={item.exam} className={HSCROLL_ITEM}>
-                <ExamNowCard item={item} now={now} seed={i} primary={i === 0} />
-              </li>
-            ))}
-          </ul>
-          {sorted.length > HOME_EXAMS_MAX && (
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <h3 className="text-sm font-bold text-sub">いま取り組んでいる試験</h3>
+            {/* 選ぶ・並べかえる欄を開くボタン（2026-12-14）。開いている間は出さない */}
+            {!editing && (
+              <button
+                type="button"
+                onClick={() => {
+                  setError(null);
+                  setEditing(true);
+                }}
+                className="inline-flex min-h-11 items-center text-sm font-bold text-navy underline-offset-4 hover:underline"
+                data-testid="home-layout-edit"
+              >
+                選ぶ・並べかえる
+              </button>
+            )}
+          </div>
+          {editing ? (
+            <HomeExamEditor
+              initial={editorItems}
+              saving={saving}
+              error={error}
+              onSave={(order, hidden) => save({ order, hidden })}
+              onReset={() => save(null)}
+              onCancel={() => setEditing(false)}
+            />
+          ) : shown.length === 0 ? (
+            <p className="text-sm text-sub" data-testid="home-layout-none">
+              ホームに出す試験を選んでいません。「選ぶ・並べかえる」から選べます。
+            </p>
+          ) : (
+            /*
+              1つの試験を1行にした一覧（2026-12-14）。前は絵の大きなカードを3列に並べていて、
+              絵が場所を取り、「まだありません」などの短い値が2行に折れて読みにくかった。
+              行なら、試験名・様子・ボタンが横一列に並び、目で上から下へ比べられる。
+            */
+            <ul className="divide-y divide-line rounded-xl border border-line">
+              {shown.map((item, i) => (
+                <li key={item.exam}>
+                  <ExamNowRow item={item} now={now} primary={primaryRow && i === 0} />
+                </li>
+              ))}
+            </ul>
+          )}
+          {!editing && sorted.length > shown.length && (
             <Link href="/mypage" className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-navy underline-offset-4 hover:underline">
               ほかの試験もマイページで見る
             </Link>
@@ -177,44 +249,61 @@ function MemberBody({ overview, now }: { overview: PortalOverview; now: Date }) 
 }
 
 /**
- * いま取り組んでいる試験のカード1枚（絵柄・試験名・最後に解いた日・最近の正答率・合格の目安・「続きを解く」）。
+ * いま取り組んでいる試験の1行（色の札・試験名・様子の3つの値・「続きを解く」）。
+ *   PC の幅 … 札｜試験名と様子｜ボタン を横一列
+ *   スマホ … 札｜試験名と様子 の下に、ボタンを横いっぱいに
  *
  * @param props.item 試験1つ分の状況
  * @param props.now 読んだときの日時
- * @param props.seed 並びの番号（絵柄の模様の位置を少しずらす）
- * @param props.primary 「続きを解く」を紺の面（primary）にするか。いちばん最近の試験（1枚め）だけ true
- *   （紺の面は「1画面に1つ」の決まり。docs/design/brand.md の 7章。2026-12-13。ほかのカードは白い面の secondary）
+ * @param props.primary 「続きを解く」を紺の面（primary）にするか（紺の面は「1画面に1つ」。docs/design/brand.md の 7章）
  */
-function ExamNowCard({ item, now, seed, primary }: { item: PortalExamOverview; now: Date; seed: number; primary: boolean }) {
+function ExamNowRow({ item, now, primary }: { item: PortalExamOverview; now: Date; primary: boolean }) {
   const entry = examEntry(item.exam);
   // 一覧にない試験は、呼ぶ前（MemberBody）でしぼってあるので、ここには来ない。型の上で entry を確かめるためだけに残す
   if (!entry) return null;
   const pass = passView(item.exam, item.pass);
   // 「続きを解く」：その試験のおすすめの1つめ。なければ、その試験のサイトのトップ
   const resume = item.next[0] ?? { label: `${entry.name}を開く`, href: entry.url };
+  /*
+    様子の3つの値。値がまだないときは「—」ではなく短いことばにする（記号だけだと、読み上げで意味が伝わらないため）。
+    合格の目安は「あと50点」「目安に届いています」だけを出す（平均の点数などのくわしい文は、マイページにある）。
+  */
+  const facts = [
+    { label: "最後に解いた日", value: formatRecentDay(item.lastStudiedAt, now) },
+    { label: "正答率", value: item.recentRate === null ? "まだ" : `${item.recentRate}%` },
+    { label: "合格の目安", value: pass ? pass.distanceText : "模擬試験のあとで" },
+  ];
   return (
-    <article className="flex h-full flex-col rounded-xl border border-line p-3" data-testid={`home-exam-${item.exam}`}>
-      {/* 絵柄（飾り。読み上げない）。その試験のモチーフと、記録の模様（輪） */}
-      <Thumb mark={item.exam.toUpperCase()} caption="の記録" color={`var(--color-exam-${item.exam})`} art={artMotifOfExam(item.exam)} kind="record" seed={seed} className="aspect-[3/1] w-full" />
-      <h4 className="mt-3 leading-snug font-bold">
-        {/* 試験名を押すと、その試験のマイページ（くわしい記録）へ */}
-        <a href={examMyPageUrl(entry)} className="text-navy underline-offset-4 hover:underline">
-          {entry.name}
-        </a>
-      </h4>
-      <dl className="mt-2 mb-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-        <dt className="text-sub">最後に解いた日</dt>
-        <dd>{formatRecentDay(item.lastStudiedAt, now)}</dd>
-        <dt className="text-sub">最近の正答率</dt>
-        <dd>{item.recentRate === null ? "まだありません" : `${item.recentRate}%`}</dd>
-        <dt className="text-sub">合格の目安</dt>
-        {/* 最近の模擬試験（最大3回）の平均。1回だけなら「参考・1回分」と添える（2026-12-06 H-4。くわしい文と注記はマイページ） */}
-        <dd>{pass ? pass.summaryText : "模擬試験を受けると出ます"}</dd>
-      </dl>
+    <article className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-3 p-3 sm:grid-cols-[auto_1fr_auto]" data-testid={`home-exam-${item.exam}`}>
+      {/* 試験の色の札（飾り。試験名は右に文字であるので、読み上げない） */}
+      <span
+        aria-hidden="true"
+        className="grid size-11 place-items-center rounded-lg text-sm font-bold text-white"
+        style={{ backgroundColor: `var(--color-exam-${item.exam})` }}
+      >
+        {item.exam.toUpperCase()}
+      </span>
+      <div className="min-w-0">
+        <h4 className="leading-snug font-bold">
+          {/* 試験名を押すと、その試験のマイページ（くわしい記録）へ */}
+          <a href={examMyPageUrl(entry)} className="text-navy underline-offset-4 hover:underline">
+            {entry.name}
+          </a>
+        </h4>
+        {/* 3つの値は、それぞれひとまとまり（whitespace-nowrap）にして、値の途中で折れないようにする */}
+        <dl className="mt-0.5 flex flex-wrap gap-x-4 text-sm">
+          {facts.map((f) => (
+            <div key={f.label} className="whitespace-nowrap">
+              <dt className="inline text-sub">{f.label} </dt>
+              <dd className="inline font-bold text-ink">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
       <a
         href={resume.href}
         aria-label={`続きを解く：${resume.label}`}
-        className={buttonClass(primary ? "primary" : "secondary", "md", "mt-auto w-full text-sm")}
+        className={buttonClass(primary ? "primary" : "secondary", "md", "col-span-2 w-full text-sm sm:col-span-1 sm:w-auto")}
         data-testid={`home-resume-${item.exam}`}
       >
         続きを解く

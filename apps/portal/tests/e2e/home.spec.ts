@@ -144,7 +144,7 @@ test.describe("ログインしているとき", () => {
 
   /*
     解いている途中の回（2026-12-06。getPortalOverview の inProgress）。全部の試験をまとめて、最後に触った順に、
-    横に流れるカード（PC の幅ではます目）で出す。リンクは各試験のサイトの絶対 URL。マイページにも同じ段を出す。
+    ホームでは「続きから」の箱と小さな行で、マイページでは横に流れるカードで出す。リンクは各試験のサイトの絶対 URL。
     本人の分だけ・数だけを返すことは、API の単体テスト apps/api/tests/in-progress.test.ts で確かめている。
   */
   test("解いている途中の回が、試験をまたいで最後に触った順のカードで、ホームとマイページに出る", async ({ page }) => {
@@ -171,15 +171,78 @@ test.describe("ログインしているとき", () => {
     const strip = page.getByTestId("home-in-progress");
     await expect(strip).toBeVisible();
     await expect(strip.getByRole("heading", { name: "解いている途中" })).toBeVisible();
-    const cards = strip.getByTestId("in-progress-card");
-    await expect(cards).toHaveCount(2);
-    await expect(cards.nth(0)).toContainText("CLF");
-    await expect(cards.nth(0)).toContainText("30 / 65 問 解答済み");
-    await expect(cards.nth(0)).toHaveAttribute("href", "https://clf.study-shiken.com/sets/clf-mock-02");
-    await expect(cards.nth(1)).toContainText("基本情報");
+    // 2026-12-14 から：1つめは大きな「続きから」の箱（紺のボタン）、2つめからは小さな行（InProgressResume）
+    const box = strip.getByTestId("home-resume");
+    await expect(box).toContainText("CLF");
+    await expect(box).toContainText("30 / 65 問 解答済み");
+    await expect(box.getByRole("link", { name: "続きから解く：模擬試験 第2回" })).toHaveAttribute("href", "https://clf.study-shiken.com/sets/clf-mock-02");
+    const rows = strip.getByTestId("home-resume-row");
+    await expect(rows).toHaveCount(1);
+    await expect(rows.nth(0)).toContainText("基本情報");
+    // 紺のボタンは「続きから解く」の1つだけ。試験の行の「続きを解く」は白い面になる
+    await expect(page.getByTestId("home-resume-aif")).not.toHaveClass(/bg-navy/);
 
     await page.goto("/mypage");
     await expect(page.getByTestId("portal-in-progress").getByTestId("portal-in-progress-card")).toHaveCount(2);
+  });
+
+  /*
+    選ぶ・並べかえる（2026-12-14 開発者の依頼「表示するものを選べるように。カードを動かすように」）。
+    保存の API（updatePortalHome）は偽のものにして、送った本文を確かめる（本人の分だけ書くことは apps/api/tests/portal-home.test.ts）。
+  */
+  test("「選ぶ・並べかえる」で、出す試験と並びを変えて保存できる（つまみをつかんで動かせる）", async ({ page }) => {
+    await fakeOverview(page, SAMPLE);
+    const sent: unknown[] = [];
+    await page.route("**/api/v1/updatePortalHome", async (route) => {
+      const body = route.request().postDataJSON() as { layout: unknown };
+      sent.push(body.layout);
+      await route.fulfill({ json: { homeLayout: body.layout } });
+    });
+    await login(page);
+    const member = page.getByTestId("home-member");
+    // はじめは最近解いた順：AWS AI → 基本情報
+    await expect(member.locator("[data-testid^='home-exam-']").nth(0)).toHaveAttribute("data-testid", "home-exam-aif");
+
+    await page.getByTestId("home-layout-edit").click();
+    const editor = page.getByTestId("home-layout-editor");
+    await expect(editor).toBeVisible();
+    // つまみ（⠿）をつかんで、基本情報を AWS AI の上へ動かす
+    const grip = page.getByTestId("home-editor-grip-fe");
+    const target = (await page.getByTestId("home-editor-row-aif").boundingBox())!;
+    const g = (await grip.boundingBox())!;
+    await page.mouse.move(g.x + g.width / 2, g.y + g.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(g.x + g.width / 2, target.y + 4, { steps: 6 });
+    await page.mouse.up();
+    await expect(editor.locator("[data-testid^='home-editor-row-']").nth(0)).toHaveAttribute("data-testid", "home-editor-row-fe");
+    // AWS AI は出さない
+    await page.getByTestId("home-editor-row-aif").getByRole("checkbox").uncheck();
+    await editor.getByRole("button", { name: "保存する" }).click();
+
+    await expect(editor).toHaveCount(0);
+    expect(sent).toEqual([{ order: ["fe", "aif"], hidden: ["aif"] }]);
+    const rows = member.locator("[data-testid^='home-exam-']");
+    await expect(rows).toHaveCount(1);
+    await expect(rows.nth(0)).toHaveAttribute("data-testid", "home-exam-fe");
+    // 出していない試験があるので、マイページへの案内が出る
+    await expect(member.getByRole("link", { name: "ほかの試験もマイページで見る" })).toBeVisible();
+
+    // 「上へ」「下へ」のボタンでも動かせる。「最近解いた順に戻す」で、覚えた並べ方を消す（null を送る）
+    await page.getByTestId("home-layout-edit").click();
+    await page.getByRole("button", { name: "基本情報技術者試験 科目Bを下へ" }).click();
+    await expect(editor.locator("[data-testid^='home-editor-row-']").nth(0)).toHaveAttribute("data-testid", "home-editor-row-aif");
+    await editor.getByRole("button", { name: "最近解いた順に戻す" }).click();
+    await expect(editor).toHaveCount(0);
+    expect(sent[1]).toBeNull();
+    await expect(rows).toHaveCount(2);
+  });
+
+  test("保存した並べ方があれば、その順で出す", async ({ page }) => {
+    await fakeOverview(page, { ...SAMPLE, homeLayout: { order: ["fe", "aif"], hidden: [] } });
+    await login(page);
+    const rows = page.getByTestId("home-member").locator("[data-testid^='home-exam-']");
+    await expect(rows.nth(0)).toHaveAttribute("data-testid", "home-exam-fe");
+    await expect(rows.nth(1)).toHaveAttribute("data-testid", "home-exam-aif");
   });
 
   test("解いている途中の回がなければ（前の API の形で inProgress がなくても）、その段は出ない", async ({ page }) => {

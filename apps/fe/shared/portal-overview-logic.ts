@@ -70,8 +70,11 @@ export const DEFAULT_ORIGINS = {
   gk: "https://gkentei.study-shiken.com",
 } as const;
 
-/** 「最近の正答率」に使う受験の数（新しいほうから） */
-export const RECENT_ATTEMPTS = 5;
+/**
+ * 「最近の正答率」に使う解答の数（新しいほうから。2026-12-14 から。前は「受験5回」）。
+ * 50問は、模擬試験の半分ほど・1問ずつなら数日分。少なすぎると1問ごとに大きくゆれ、多すぎると今の力が見えにくいため。
+ */
+export const RECENT_ANSWERS = 50;
 
 /** 合格の目安のゲージに使う模擬試験の数（新しいほうから。2026-12-06 H-4） */
 export const RECENT_MOCKS = 3;
@@ -119,15 +122,22 @@ function latest(times: readonly string[]): string | null {
 }
 
 /**
- * 新しい順に並べた受験の、最初の数回の正答率（0〜100）の平均を、整数にして返す。
+ * 最近の正答率：解答の記録のうち、新しいほうから RECENT_ANSWERS 問の正答率（0〜100 の整数）。
  *
- * @param rates 受験ごとの正答率（0〜100。新しい順）
- * @returns 平均（整数）。受験がなければ null
+ * 2026-12-14 開発者の指摘「1問ずつを解いている場合は解いていないことになってしまう」で、数え方を変えました。
+ * 前は「最近5回の受験（模擬試験と練習）の平均」で、1問ずつだけ解いている人は、いつまでも「まだ」でした。
+ * 解答の記録（AnswerHistory など）には、模擬試験・練習・1問ずつのどの答えも入っているので、
+ * これを数えれば、どの解き方でも同じように正答率が出ます。
+ *
+ * @param history 解答の記録（並び順は問わない）
+ * @returns 正答率（整数）。1問も解いていなければ null
  */
-function recentAverage(rates: readonly number[]): number | null {
-  const recent = rates.slice(0, RECENT_ATTEMPTS);
-  if (recent.length === 0) return null;
-  return Math.round(recent.reduce((sum, r) => sum + r, 0) / recent.length);
+export function recentAnswerRate(history: readonly { correct: boolean; answeredAt: string }[]): number | null {
+  if (history.length === 0) return null;
+  // ISO 形式の日時は、文字の順が時刻の順なので、文字として比べて新しい順に並べる（元の配列は変えない）
+  const recent = [...history].sort((a, b) => b.answeredAt.localeCompare(a.answeredAt)).slice(0, RECENT_ANSWERS);
+  const correct = recent.filter((h) => h.correct).length;
+  return Math.round((correct / recent.length) * 100);
 }
 
 /**
@@ -214,7 +224,7 @@ export function feOverview(input: FeInput): PortalExamOverview | null {
     answeredCount: history.length,
     attemptCount: attempts.length,
     lastStudiedAt: latest([...attempts.map((a) => a.submittedAt), ...history.map((h) => h.answeredAt)]),
-    recentRate: recentAverage(sorted.map((a) => (a.total === 0 ? 0 : (a.correctCount / a.total) * 100))),
+    recentRate: recentAnswerRate(history),
     pass: mockGauge(mockScores, "点", FE_PASS_LINE),
     weak: weakest ? { label: SUB_CATEGORY_LABELS[weakest.key], rate: Math.round(weakest.rate * 100) } : null,
     next: feNext(input, sorted, weakest && isWeak(weakest) ? weakest.key : null),
@@ -342,7 +352,7 @@ export function aifOverview(input: AifInput): PortalExamOverview | null {
     answeredCount: history.length,
     attemptCount: attempts.length,
     lastStudiedAt: latest([...attempts.map((a) => a.submittedAt), ...history.map((h) => h.answeredAt)]),
-    recentRate: recentAverage(sorted.map((a) => a.rate)),
+    recentRate: recentAnswerRate(history),
     pass: mockGauge(mockRates, "%", AIF_PASS_RATE, AIF_SCALED_PASS_SCORE),
     weak: weakDomain !== null && weakScore ? { label: domainName(weakDomain), rate: weakScore.rate } : null,
     next: next.slice(0, MAX_NEXT),
@@ -422,7 +432,7 @@ export function certOverview(input: CertInput): PortalExamOverview | null {
     answeredCount: history.length,
     attemptCount: attempts.length,
     lastStudiedAt: latest([...attempts.map((a) => a.submittedAt), ...history.map((h) => h.answeredAt)]),
-    recentRate: recentAverage(sorted.map((a) => a.rate)),
+    recentRate: recentAnswerRate(history),
     // 本番の合格スコアは試験の設定から（SAA は 720。SC は換算スコアでないので undefined）
     pass: mockGauge(mockRates, "%", spec.passRate, spec.scaledPassScore),
     weak: weakDomain !== null && weakScore ? { label: certDomainName(spec, weakDomain), rate: weakScore.rate } : null,

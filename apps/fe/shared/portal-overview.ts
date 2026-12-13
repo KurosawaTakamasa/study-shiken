@@ -12,6 +12,7 @@
 */
 
 import type { InProgressItem } from "./in-progress";
+import type { PortalHomeLayout } from "./portal-home";
 
 /** 試験の ID（入口の apps/portal/src/lib/exams.ts の id と同じ） */
 export type PortalExamId = "fe" | "aif" | "clf" | "saa" | "aib" | "sc" | "gk"; // clf・saa・aib は AWS 認定（AWS-7。aib は 2026-12-03 に足した）。sc は情報処理安全確保支援士 科目A-2（2026-12-05）
@@ -27,7 +28,10 @@ export type PortalExamOverview = {
   attemptCount: number;
   /** 最後に解いた日時（ISO 形式）。なければ null */
   lastStudiedAt: string | null;
-  /** 最近（新しいほうから最大5回）の受験の正答率の平均（0〜100 の整数）。受験がなければ null */
+  /**
+   * 最近の正答率：新しいほうから最大50問の答えの正答率（0〜100 の整数）。模擬試験・練習・1問ずつのどれも数える。
+   * 1問も解いていなければ null。2026-12-14 から（前は「最近5回の受験の平均」で、1問ずつだけの人は null だった）
+   */
   recentRate: number | null;
   /**
    * 合格の目安までの距離。模擬試験をまだ受けていなければ null（練習だけ解いた人も null）。
@@ -73,4 +77,9 @@ export type PortalOverview = {
    * 前の Lambda（apps/fe/amplify）は返さないので、ない（undefined）ときは「途中の回はない」とみなす。
    */
   inProgress?: InProgressItem[];
+  /**
+   * 入口のホームの「いま取り組んでいる試験」の並べ方（本人が選んだもの。shared/portal-home.ts）。2026-12-14 に足した。
+   * まだ選んでいなければ null。前の API は返さないので、ない（undefined）ときも「選んでいない」とみなす。
+   */
+  homeLayout?: PortalHomeLayout | null;
 };

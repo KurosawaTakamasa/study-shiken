@@ -10,6 +10,8 @@
       streak … 連続学習日数（試験をまたいで1つ。どの試験を解いても UserStats が更新される）
       exams  … 勉強している試験ごとの状況（基本情報 → AWS AI → CLF → SAA → AIB → 情報処理安全確保支援士 SC → G検定。1問も解いていない試験は入れない）
       inProgress … 解いている途中の回（全部の試験をまとめて新しい順。答えた数と全部の数だけ。2026-12-06）
+      homeLayout … ホームの「いま取り組んでいる試験」の並べ方（本人が選んだもの。なければ null。2026-12-14）
+    POST /v1/updatePortalHome  { layout } … ホームの並べ方を保存する（このファイルの下のほう）
 
   ■ 「解いている途中」を別の操作にせず、ここに入れた理由（2026-12-06）
     入口のホームとマイページは、どちらも開いたときに getPortalOverview を1回呼んでいます。
@@ -55,12 +57,16 @@ import { getExamSpec, type ExamId } from "@study-shiken/cert-core/exam-spec";
 
 import { jstDate } from "../../../fe/shared/date";
 import { mergeInProgress, type InProgressItem } from "../../../fe/shared/in-progress";
+import { parsePortalHomeLayout, readPortalHomeLayout, type PortalHomeLayout } from "../../../fe/shared/portal-home";
 import type { PortalExamOverview, PortalOverview } from "../../../fe/shared/portal-overview";
 import { aifOverview, certOverview, DEFAULT_ORIGINS, feOverview, portalOverview } from "../../../fe/shared/portal-overview-logic";
 import { displayStreak } from "../../../fe/shared/streak";
 import type { AppEnv, Bindings } from "../env";
 import { allAifSetRefs, listOwnAifAttempts, listOwnAifHistory } from "../lib/aif";
 import { userIdOf } from "../lib/auth";
+import { nowIso } from "../lib/db";
+import { userInput } from "../lib/errors";
+import { readBody } from "../lib/request";
 import { allCertSetRefs, listOwnCertAttempts, listOwnCertHistory } from "../lib/cert";
 import { listAifInProgress, listCertInProgress, listFeInProgress } from "../lib/in-progress";
 import { listMockSetRefs, listQuestionMetas } from "../lib/fe-content";
@@ -88,7 +94,7 @@ portalRoutes.post("/getPortalOverview", async (c) => {
     だれも解いていない試験があっても、解いたかどうかは記録を読むまで分からないので、ここでは全部を読みます
     （どれも「本人の行だけ」を索引で読むので、待ち時間はほとんど増えません）。
   */
-  const [feAttempts, feHistory, aifAttempts, aifHistory, clf, saa, aib, sc, gk, streakState, inProgressLists] = await Promise.all([
+  const [feAttempts, feHistory, aifAttempts, aifHistory, clf, saa, aib, sc, gk, streakState, homeLayout, inProgressLists] = await Promise.all([
     listOwnAttempts(db, userId),
     listHistory(db, userId),
     listOwnAifAttempts(db, userId),
@@ -100,6 +106,7 @@ portalRoutes.post("/getPortalOverview", async (c) => {
     readCertRecords(db, userId, "sc"), // 情報処理安全確保支援士 科目A-2（2026-12-05）
     readCertRecords(db, userId, "gk"), // G検定（2026-12-13 の GK-4）
     readStreak(db, userId),
+    readHomeLayout(db, userId), // ホームの並べ方（2026-12-14）
     // 解いている途中の回（試験ごと。どれも WHERE userId = 本人 で読む）
     Promise.all([
       listFeInProgress(db, userId),
@@ -140,7 +147,47 @@ portalRoutes.post("/getPortalOverview", async (c) => {
   ]);
   // 途中の回のリンクは、入口ではなく各試験のサイトで開くので、そのサイトの絶対 URL にする
   overview.inProgress = mergeInProgress(inProgressLists).map((item) => withOrigin(item, origins));
+  overview.homeLayout = homeLayout;
   return c.json(overview);
+});
+
+/**
+ * 本人が選んだ、ホームの「いま取り組んでいる試験」の並べ方を読む。
+ *
+ * @param db D1 のデータベース
+ * @param userId 本人の ID（ログインの印から取り出したもの）
+ * @returns 並べ方。まだ選んでいない（または保存した文字が壊れている）なら null
+ */
+async function readHomeLayout(db: D1Database, userId: string): Promise<PortalHomeLayout | null> {
+  const row = await db.prepare("SELECT portalHome FROM UserSettings WHERE id = ?").bind(userId).first<{ portalHome: string | null }>();
+  return readPortalHomeLayout(row?.portalHome);
+}
+
+/**
+ * POST /v1/updatePortalHome … ホームの並べ方を保存する（2026-12-14）。
+ *   本文 { layout: { order: [...], hidden: [...] } } … その並べ方を覚える
+ *   本文 { layout: null }                          … 覚えた並べ方を消す（最近解いた順に戻す）
+ * 返すもの：{ homeLayout }（保存したあとの並べ方）
+ *
+ * ■ セキュリティ
+ *   だれの設定かは、ログインの印から取り出した ID だけで決めます（本文の userId などは読まない）。
+ *   並べ方の形（知らない試験の ID・重なり・数）は、保存する前にサーバーで必ず確かめます（parsePortalHomeLayout）。
+ *   確かめた値を JSON にし直してから書くので、本文の文字をそのまま表に入れることはありません。
+ */
+portalRoutes.post("/updatePortalHome", async (c) => {
+  const userId = userIdOf(c);
+  const body = await readBody(c);
+  const layout = body.layout === null ? null : userInput(() => parsePortalHomeLayout(body.layout));
+  const at = nowIso(new Date());
+  // 行がなければ作り、あれば portalHome だけを書き換える（受験日・文字の大きさは変えない。settings.ts と同じ書き方）
+  await c.env.DB.prepare(
+    `INSERT INTO UserSettings (id, userId, portalHome, createdAt, updatedAt)
+     VALUES (?1, ?1, ?2, ?3, ?3)
+     ON CONFLICT (id) DO UPDATE SET portalHome = ?2, updatedAt = ?3`,
+  )
+    .bind(userId, layout ? JSON.stringify(layout) : null, at)
+    .run();
+  return c.json({ homeLayout: await readHomeLayout(c.env.DB, userId) });
 });
 
 /**

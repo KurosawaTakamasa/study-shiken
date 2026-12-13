@@ -3,7 +3,7 @@
 
   DB に触れない「まとめ方」だけを、場合分けで確かめます。
     - 勉強していない試験は null（入口のマイページにカードを出さない）
-    - 受験の数・解いた数・最後に解いた日時・最近（新しい5回）の正答率
+    - 受験の数・解いた数・最後に解いた日時・最近（新しい50問の答え。2026-12-14 から）の正答率
     - 合格の目安：基本情報は最近の模擬試験（最大3回）の得点の平均と 600、AWS AI は正答率の平均と 70。模擬試験がなければ null
       （2026-12-06 H-4 で「いちばん新しい1回」から「最近3回の平均と幅」に変えた。mockGauge のテスト：0・1・3・4回以上・練習だけ）
     - 苦手な分野：基本情報は5問以上解いた細かい分野のうち最も低いもの、AWS AI は5つの分野のうち最も低いもの
@@ -80,13 +80,14 @@ describe("feOverview（基本情報）", () => {
     expect(feOverview(feBase)).toBeNull();
   });
 
-  it("1問ずつだけ解いた人：受験は0回・合格の目安は null・模擬試験の第1回を勧める", () => {
+  it("1問ずつだけ解いた人：受験は0回・合格の目安は null・模擬試験の第1回を勧める。正答率は1問ずつの答えから出る", () => {
     const o = feOverview({ ...feBase, history: [row("alg-0001", true, 3)] });
     expect(o).not.toBeNull();
     expect(o?.exam).toBe("fe");
     expect(o?.answeredCount).toBe(1);
     expect(o?.attemptCount).toBe(0);
-    expect(o?.recentRate).toBeNull();
+    // 2026-12-14 から：受験がなくても、1問ずつの答えで正答率を出す（前は null で「まだ」と出ていた）
+    expect(o?.recentRate).toBe(100);
     expect(o?.pass).toBeNull();
     expect(o?.lastStudiedAt).toBe("2026-11-03T01:00:00.000Z");
     // 1問だけでは苦手を決められない（5問以上の分野がない）
@@ -94,7 +95,16 @@ describe("feOverview（基本情報）", () => {
     expect(o?.next).toEqual([{ label: "模擬試験 第1回を解く", href: `${FE}/sets/mock-01` }]);
   });
 
-  it("最近の正答率は新しい5回の平均。合格の目安は最近の模擬試験3回の得点の平均と幅、目安は 600", () => {
+  it("最近の正答率は、新しいほうから50問の答えの正答率（古い答えは数えない）", () => {
+    // いちばん古い10問は全部不正解、そのあとの50問は40問正解 → 新しい50問だけを数えて 80%
+    const history = [
+      ...Array.from({ length: 10 }, (_, i) => ({ ...row("alg-0001", false, 1), answeredAt: `2026-11-01T00:${String(i).padStart(2, "0")}:00.000Z` })),
+      ...Array.from({ length: 50 }, (_, i) => ({ ...row("alg-0002", i < 40, 2), answeredAt: `2026-11-02T00:${String(i).padStart(2, "0")}:00.000Z` })),
+    ];
+    expect(feOverview({ ...feBase, history })?.recentRate).toBe(80);
+  });
+
+  it("合格の目安は最近の模擬試験3回の得点の平均と幅、目安は 600", () => {
     const attempts = [
       feAttempt("mock-01", 1, 0, 20, 0), //     6回目（古いので数えない）
       feAttempt("practice-01", 2, 5, 5, null), // 100%
@@ -105,7 +115,8 @@ describe("feOverview（基本情報）", () => {
     ];
     const o = feOverview({ ...feBase, attempts });
     expect(o?.attemptCount).toBe(6);
-    expect(o?.recentRate).toBe(Math.round((100 + 50 + 75 + 80 + 60) / 5)); // 73
+    // 解答の記録（history）がないので、正答率は null（受験の数からは出さない。2026-12-14 から）
+    expect(o?.recentRate).toBeNull();
     // 模擬試験は新しい順に 750・500・0 の3回（練習は入れない）。平均 417、幅 0〜750。換算スコアの項目は付けない
     expect(o?.pass).toEqual({ unit: "点", value: 417, target: 600, basis: "recent-mocks", mockCount: 3, min: 0, max: 750 });
     expect(o?.lastStudiedAt).toBe("2026-11-06T02:00:00.000Z");
@@ -222,7 +233,8 @@ describe("aifOverview（AWS AI）", () => {
     const history = [aifRow("aif-0001", false, 1), aifRow("aif-0001", true, 3)];
     const o = aifOverview({ ...aifBase, attempts, history });
     expect(o?.attemptCount).toBe(3);
-    expect(o?.recentRate).toBe(Math.round((60 + 50 + 72) / 3));
+    // 正答率は解答の記録（2問のうち1問正解）から出す（2026-12-14 から）
+    expect(o?.recentRate).toBe(50);
     // 模擬試験は 72%（新しい）と 60% の2回。練習（50%）は入れない
     expect(o?.pass).toEqual({
       unit: "%",

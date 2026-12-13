@@ -24,6 +24,7 @@
 
 import { callApi } from "@study-shiken/ui/api/client";
 
+import type { PortalHomeLayout } from "../../../fe/shared/portal-home";
 import type { PortalOverview } from "../../../fe/shared/portal-overview";
 
 /**
@@ -34,4 +35,16 @@ import type { PortalOverview } from "../../../fe/shared/portal-overview";
  */
 export async function fetchPortalOverview(): Promise<PortalOverview> {
   return callApi<PortalOverview>("getPortalOverview");
+}
+
+/**
+ * ホームの「いま取り組んでいる試験」の並べ方を、アカウントに保存する（2026-12-14。API の updatePortalHome）。
+ *
+ * @param layout 並べ方。null なら覚えた並べ方を消す（最近解いた順に戻す）
+ * @returns 保存したあとの並べ方
+ * @throws ApiCallError API がエラーを返したとき（message は画面に出してよい日本語の文）
+ */
+export async function savePortalHomeLayout(layout: PortalHomeLayout | null): Promise<PortalHomeLayout | null> {
+  const r = await callApi<{ homeLayout: PortalHomeLayout | null }>("updatePortalHome", { layout });
+  return r.homeLayout;
 }
