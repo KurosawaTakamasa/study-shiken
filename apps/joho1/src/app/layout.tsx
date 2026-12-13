@@ -155,6 +155,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           siteName={SITE_NAME}
           examName={APP_NAME}
           portalHref={PORTAL_ORIGIN}
+          examId="joho1"
           links={[
             { href: TERMS_URL, label: "利用規約", external: true },
             { href: PRIVACY_URL, label: "プライバシーポリシー", external: true },

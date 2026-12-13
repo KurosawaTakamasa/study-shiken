@@ -55,6 +55,7 @@ export function Footer() {
       siteName={SITE_NAME}
       examName={APP_NAME}
       portalHref={PORTAL_ORIGIN}
+      examId="fe"
       links={LINKS}
       disclaimer="本サイトは IPA（独立行政法人情報処理推進機構）とは関係ありません。"
       extra={

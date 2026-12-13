@@ -10,12 +10,20 @@
        1024px より狭い幅では、縦に並べる
     2. 細い線のあとに、関係のないことの表記（公式のサイトと誤解されないため）と、著作権の表示
 
+  ■ ほかの試験の模試へのリンク（2026-12-13。docs/research/seo-gsc-2026-12-13.md の 11章）
+    各試験のサイト（examId を渡したとき）では、ロゴとリンクの並びの下に、公開中のほかの試験のサイトへのリンクを並べる。
+    それまでは、各サイトから入口へのリンクはあっても、試験どうしのリンクがほとんどなかった。
+    Google は、リンクをたどってページを見つけ、リンクの多いページを大事なページと考える。
+    試験どうしをつなぐと、登録の進んでいるサイトから、まだのサイトへ評価が流れやすくなる。
+    一覧は packages/roadmap の NODES（入口のカードと同じ）から作るので、試験を足すと自動で増える。
+
   ■ 変えていないこと
     リンクの文字・行き先・data-testid="portal-link" は、今までと同じ（E2E のテストがこれで確かめているため）。
     <footer> は1つだけなので、読み上げソフトでは「contentinfo（サイトの情報）」として伝わる。
   "use client" を付けていないので、サーバー側の部品・ブラウザ側の部品のどちらからも使える。
 */
 
+import { liveNodes } from "@study-shiken/roadmap/nodes";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -42,6 +50,7 @@ const LINK =
  * @param props.siteName サイトの名前（「スタディしけん」。各アプリの brand.ts の SITE_NAME）
  * @param props.examName ロゴに添える試験の名前（入口のサイトでは省略）
  * @param props.portalHref 入口のサイトの URL。渡すと「スタディしけんのトップ（ほかの試験を選ぶ）」のリンクを出す（入口のサイト自身では省略）
+ * @param props.examId このサイトの試験の id（packages/roadmap の ExamId。"fe"・"clf" など）。渡すと、ほかの試験のサイトへのリンクを並べる（入口のサイトでは省略）
  * @param props.links リンクの並び
  * @param props.disclaimer 関係のないことの表記（例：「本サイトは IPA … とは関係ありません。」）
  * @param props.widthClass 中身の幅のクラス（ヘッダーと同じ幅にそろえる。省略時は max-w-5xl）
@@ -52,6 +61,7 @@ export function SiteFooter({
   siteName,
   examName,
   portalHref,
+  examId,
   links,
   disclaimer,
   widthClass = "max-w-5xl",
@@ -61,12 +71,15 @@ export function SiteFooter({
   siteName: string;
   examName?: ReactNode;
   portalHref?: string;
+  examId?: string;
   links: readonly FooterLink[];
   disclaimer: ReactNode;
   widthClass?: string;
   extra?: ReactNode;
   className?: string;
 }) {
+  // ほかの試験（公開中で、このサイト以外）。examId がないとき（入口のサイト）は出さない
+  const otherExams = examId ? liveNodes().filter((n) => n.id !== examId) : [];
   return (
     // mt-auto ＝ 上の余白を、余っている分だけ取る（本文が短い画面でも、フッターがいちばん下に来る）
     <footer className={`mt-auto border-t border-line/80 bg-paper text-sm ${className}`}>
@@ -121,6 +134,23 @@ export function SiteFooter({
             </ul>
           </nav>
         </div>
+        {otherExams.length > 0 && (
+          // 名前を「ほかの試験の模試」にして、上の「フッターの案内」と読み上げで聞き分けられるようにする
+          <nav aria-label="ほかの試験の模試" className="mt-6" data-testid="other-exams">
+            <p className="text-xs font-bold text-sub">ほかの試験の無料模試</p>
+            {/* 試験の名前は長いもの（AWS 認定 ソリューションアーキテクト アソシエイト）があるので、ます目ではなく、行で折り返して並べる */}
+            <ul className="mt-1 flex flex-wrap gap-x-6">
+              {otherExams.map((n) => (
+                <li key={n.id}>
+                  {/* ほかのサイトなので <a>（next/link はこのサイトの中の移動に使うもの） */}
+                  <a href={n.url} className={LINK}>
+                    {n.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
         {/*
           表示の切り替え（「表示：スマートフォン｜PC」と色。2026-12-06 開発者の依頼。DisplaySwitcher.tsx）。
           すべてのサイトで、フッターの同じ場所に置く。

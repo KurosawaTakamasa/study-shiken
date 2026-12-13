@@ -158,6 +158,7 @@ export function CertShell({ site, children }: { site: CertSite; children: ReactN
           siteName={SITE_NAME}
           examName={site.appName}
           portalHref={site.portalOrigin}
+          examId={site.exam}
           links={[
             // このサイトにだけあるページ（SC の用語集など。サイトの設定の footerLinks。ないサイトでは何も足さない）
             ...(site.footerLinks ?? []),
