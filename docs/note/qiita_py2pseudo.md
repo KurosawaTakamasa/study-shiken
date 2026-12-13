@@ -2,7 +2,7 @@
 
 - 作成日：2026-11-23（マーケティング担当）
 - 状態：公開済み（2026-11-23。https://qiita.com/akisawa_takashi_0002/items/ee680a6e972b6d178845 ）
-- 2026-12-13 更新：変換が class・内包表記・sum()・enumerate() に対応したので、規則1の線と例を今の動きに合わせた（例は 2026-12-13 に translatePython で動かした出力）。冒頭に「追記」を足した。**Qiita の記事への反映は開発者**（この本文を貼り直す）
+- 2026-12-13 更新：変換が class・内包表記・sum()・enumerate() に対応したので、規則1の線と例を今の動きに合わせた（例は 2026-12-13 に translatePython で動かした出力）。冒頭に「追記」を足した（逆向きの擬似言語 → Python の紹介も）。開発者の「Qiitaの記事の下書きも新しくして投稿して」で、Qiita の記事の本文を貼り直した
 - 出す先：Qiita（開発者のアカウント）
 - ねらい：SEO の被リンクと話題づくり（docs/spec/03-features.md 9-1）。/playground?tab=python、/articles/kamoku-b-pseudocode、Zenn の記事へのリンク
 - Zenn の記事（実行エンジンが中心）と重ならないよう、shared/py2pseudo/ の変換の規則を詳しく書いた。例はすべて 2026-11-23 に translatePython と runPseudo で実際に動かした出力
@@ -30,7 +30,7 @@ TypeScript, Python, 基本情報技術者試験, コンパイラ, 構文解析
 - 実際に動かせるページ：https://fe.study-shiken.com/playground?tab=python
 
 :::note info
-**追記（2026-12-13）**：公開したあと、`class`（クラス）・リスト内包表記・`sum(リスト)`・`for i, x in enumerate(リスト)` も訳せるようにしました。下の「規則1」は、今の線引きに書き直しています。
+**追記（2026-12-13）**：公開したあと、`class`（クラス）・リスト内包表記・`sum(リスト)`・`for i, x in enumerate(リスト)` も訳せるようにしました。下の「規則1」は、今の線引きに書き直しています。また、逆向きの「擬似言語 → Python」の変換も作りました。擬似言語を書いて実行するページ（https://fe.study-shiken.com/playground ）の「Python に訳す」で、どの行から訳したかの対応つきで Python が出ます。
 :::
 
 :::note info
