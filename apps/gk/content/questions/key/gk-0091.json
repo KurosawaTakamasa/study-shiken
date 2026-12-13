@@ -41,7 +41,7 @@
     },
     {
       "t": "point",
-      "text": "Attention(Q, K, V) ＝ softmax（Q と K の内積 ÷ キーの次元数の平方根）でバリューを重み付き和。"
+      "text": "Attention(Q, K, V) ＝ softmax（Q と K の内積 ÷ キーの次元数の平方根）で求めた重みで，バリューを足し合わせる。"
     }
   ],
   "choiceNotes": [

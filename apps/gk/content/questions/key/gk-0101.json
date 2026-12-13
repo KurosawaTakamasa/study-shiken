@@ -3,11 +3,11 @@
   "answer": [
     "D"
   ],
-  "explanation": "Fast R-CNN では，領域の候補を選択的探索（Selective Search）というネットワークの外の方法で選んでおり，ここが時間のかかる部分でした。2015年に Ren らが発表した Faster R-CNN は，候補を選ぶ処理を Region Proposal Network（RPN）に置き換え，検出の部分と特徴マップを共有して全体を学習できるようにしました。",
+  "explanation": "Fast R-CNN では，領域の候補を選択的探索（Selective Search）というネットワークの外の方法で選んでおり，ここが時間のかかる部分でした。2015年に Ren らが発表した Faster R-CNN は，候補を選ぶ処理を Region Proposal Network（RPN）に置きかえ，検出の部分と特徴マップを共有して全体を学習できるようにしました。",
   "expl": [
     {
       "t": "p",
-      "text": "Fast R-CNN では，領域の候補を選択的探索（Selective Search）というネットワークの外の方法で選んでおり，ここが時間のかかる部分でした。2015年に Ren らが発表した **Faster R-CNN** は，候補を選ぶ処理を Region Proposal Network（RPN）に置き換え，検出の部分と特徴マップを共有して全体を学習できるようにしました。"
+      "text": "Fast R-CNN では，領域の候補を選択的探索（Selective Search）というネットワークの外の方法で選んでおり，ここが時間のかかる部分でした。2015年に Ren らが発表した **Faster R-CNN** は，候補を選ぶ処理を Region Proposal Network（RPN）に置きかえ，検出の部分と特徴マップを共有して全体を学習できるようにしました。"
     },
     {
       "t": "table",
