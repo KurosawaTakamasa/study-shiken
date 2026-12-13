@@ -1477,3 +1477,12 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - [x] 確認：apps/portal の型チェック・lint・Vitest（88件）・build が通った。E2E は portal・mobile・home・seo・user・pwa・auth・account・dev-site を流し、43件が通過（2件は今までどおり飛ばし）。E2E の見出し・札・まず読むの本数の確かめを新しい形に直し、「試験を選ぶ」の一覧と、一覧にない試験で空のます目が出ないことの確かめを足した
   - packages/ui は変えていない（ほかのサイトのトップ〈ヒーロー・あなたの欄を上に出す決まり〉は今のまま）
   - **残り**：本番への反映（開発者の指示を待つ）。ログインした状態の見た目は E2E（位置・数）で確かめただけで、スクリーンショットは撮っていない
+
+## 2026-12-14 入口のマイページ：受験日・学習日記・アイコンの画像（開発者の依頼「マイページで試験日の管理ができるようにして また勉強日記的なものがつけられるようにして」「マイページで自分のアイコンの画像を変えられるようにして」→ 決定：受験日は「試験ごとに登録」・日記は「入口にも出す」・アイコンは「写真を上げる」）
+
+- [x] 受験日（2767470f）：表 ExamDate（migration 0005）・操作 updateExamDate・getPortalOverview の examDates。マイページで試験ごとに入れる・消す、「あと○日」を近い順に。ホームにいちばん近い受験日。基本情報の受験日は UserSettings.examDate と同じ値（どちらで変えても合う）
+- [x] 学習日記（fcba3ef6）：基本情報のサイトの日記の部品を apps/portal/src/components/diary へ写した（**写しなので、直すときは両方**）。その日に解いた数は AnswerHistory・AifAnswerHistory・CertAnswerHistory を合わせて数える（基本情報のサイトの日記も同じ数え方になった）
+- [x] アイコンの画像：表 UserAvatar（migration 0006。D1 に BLOB で保存）・操作 getMyAvatar・updateAvatar・deleteAvatar。ブラウザでまん中の正方形を 256×256 の WebP（だめなら JPEG）にして送る（撮影の場所などの情報は落ちる）。API は形式・150KB の上限・中身の先頭の印を確かめる。退会で消える（account.ts の USER_TABLES）
+  - 仮の決定：R2 ではなく D1 に置いた（新しいバケットが要らない・退会でいっしょに消える）。見えるのは本人だけ
+- [x] 確認：api の型チェック・lint・Vitest（exam-dates・portal・settings・account 37件、study-diary 40件、avatar 11件）、fe の Vitest（exam-dates 4件）・lint、portal の型チェック・lint、E2E home.spec 11件が通過
+  - **残り**：ExamDate・UserAvatar は週ごとのバックアップの表（scheduled/backup.ts の BACKUP_TABLES）に入れていない。push・本番への反映は開発者の指示を待つ

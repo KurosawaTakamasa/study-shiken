@@ -299,6 +299,41 @@ test.describe("ログインしているとき", () => {
     expect(saved[0]).toMatchObject({ date: today, memo: "G検定の分野5を復習" });
   });
 
+  /*
+    アイコンの画像（2026-12-14 開発者の決定「写真を上げる」）。API（getMyAvatar・updateAvatar・deleteAvatar）は偽のもの。
+    ブラウザで 256×256 に小さくして送ること・消せることを確かめる。API 側の確かめは apps/api/tests/avatar.test.ts。
+  */
+  test("マイページでアイコンの画像を選ぶと、小さくして保存し、消すこともできる", async ({ page }) => {
+    await fakeOverview(page, SAMPLE);
+    await page.route("**/api/v1/getMyAvatar", (route) => route.fulfill({ json: { avatar: null } }));
+    const sent: { mime: string; data: string }[] = [];
+    await page.route("**/api/v1/updateAvatar", async (route) => {
+      const body = route.request().postDataJSON() as { mime: string; data: string };
+      sent.push(body);
+      await route.fulfill({ json: { avatar: { ...body, updatedAt: new Date().toISOString() } } });
+    });
+    await page.route("**/api/v1/deleteAvatar", (route) => route.fulfill({ json: { avatar: null } }));
+    await login(page);
+    await page.goto("/mypage");
+    const section = page.getByTestId("avatar-section");
+    await expect(section.getByTestId("user-avatar-empty")).toBeVisible();
+    // 1x1 の PNG（小さな見本の画像）を選ぶ
+    const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64");
+    await section.getByTestId("avatar-input").setInputFiles({ name: "me.png", mimeType: "image/png", buffer: png });
+    await expect.poll(() => sent.length).toBe(1);
+    expect(["image/webp", "image/jpeg"]).toContain(sent[0].mime);
+    await expect(section.getByTestId("user-avatar")).toBeVisible();
+    // 送った画像は 256×256 になっている
+    const size = await section.getByTestId("user-avatar").evaluate(async (img: HTMLImageElement) => {
+      await img.decode();
+      return [img.naturalWidth, img.naturalHeight];
+    });
+    expect(size).toEqual([256, 256]);
+    page.once("dialog", (d) => void d.accept());
+    await section.getByRole("button", { name: "消す" }).click();
+    await expect(section.getByTestId("user-avatar-empty")).toBeVisible();
+  });
+
   test("保存した並べ方があれば、その順で出す", async ({ page }) => {
     await fakeOverview(page, { ...SAMPLE, homeLayout: { order: ["fe", "aif"], hidden: [] } });
     await login(page);

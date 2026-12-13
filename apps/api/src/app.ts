@@ -29,6 +29,7 @@ import { identify, sessionResolver, type UserResolver } from "./lib/auth";
 import { ApiError } from "./lib/errors";
 import { accountRoutes } from "./routes/account";
 import { aifRoutes } from "./routes/aif-exam";
+import { avatarRoutes } from "./routes/avatar";
 import { certRoutes } from "./routes/cert-exam";
 import { examDateRoutes } from "./routes/exam-dates";
 import { feExamRoutes } from "./routes/fe-exam";
@@ -120,6 +121,8 @@ export function createApp(deps: AppDeps) {
   app.route("/v1", portalRoutes);
   // 入口のマイページの、試験ごとの受験日（2026-12-14）
   app.route("/v1", examDateRoutes);
+  // 入口のマイページの、自分のアイコンの画像（2026-12-14）
+  app.route("/v1", avatarRoutes);
   // 共通テスト（情報Ⅰ・生物）の記録をアカウントに保存する・読み込む（G-6）
   app.route("/v1", kyotsuRoutes);
 

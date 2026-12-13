@@ -56,6 +56,8 @@ export const USER_TABLES = [
   "KyotsuRecord",
   // 入口のマイページの、試験ごとの受験日（2026-12-14。routes/exam-dates.ts）
   "ExamDate",
+  // 入口のマイページの、自分のアイコンの画像（2026-12-14。routes/avatar.ts）
+  "UserAvatar",
 ] as const;
 
 accountRoutes.post("/deleteAccount", async (c) => {
