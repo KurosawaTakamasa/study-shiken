@@ -329,7 +329,12 @@ export function StatRow({
       {badge && (
         <span
           className={`ml-auto rounded-full px-3 py-1 text-xs font-bold ${
-            badgeTone === "done" ? "bg-ok/15 text-ok" : "border border-line bg-paper text-sub"
+            /*
+              「今日は済み」の札は、緑の地に紙の色の文字（2026-12-14）。前の「うすい緑の地に緑の文字」は、
+              背景が灰色（--color-bg）の画面では文字との差が 4.5:1（読みやすさの目安）に届かなかった。
+              明るい表示：白の文字と緑 #177a42 で約 5.4:1。暗い表示：紙の色 #191d25 と緑 #5cc98d で約 8:1
+            */
+            badgeTone === "done" ? "bg-ok text-paper" : "border border-line bg-paper text-sub"
           }`}
         >
           {badge}
