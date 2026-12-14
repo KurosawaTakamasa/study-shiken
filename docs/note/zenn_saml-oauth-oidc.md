@@ -1,7 +1,7 @@
 # Zenn 記事：SAML・OAuth 2.0・OpenID Connect を「何を、だれが発行して、だれに渡すか」で比べる
 
 - 作成日：2026-12-08
-- 状態：Zenn の下書きに保存（2026-12-08。https://zenn.dev/articles/cdfe413ad627d2/edit 。Tech・トピック security/oauth/saml/oidc。公開は開発者）
+- 状態：公開済み（2026-12-14。https://zenn.dev/akisawa_takashi/articles/cdfe413ad627d2 。Tech・トピック security/oauth/saml/oidc。公開前のチェックは開発者が押した）
 - 出す先：Zenn（技術記事 tech）。題名は Zenn の上限70字以内
 - 書き手の表示：肩書き「専門学校の教員（個人開発）」だけ
 - 出典：RFC 6749（OAuth 2.0）・RFC 7636（PKCE）・OpenID Connect Core 1.0・OASIS SAML 2.0 の原本。まとめ記事は出典にしない
