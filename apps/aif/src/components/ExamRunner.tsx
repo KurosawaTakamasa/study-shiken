@@ -22,6 +22,9 @@
     残り時間は、サーバーが始めたときに決めた終了時刻（deadline）から数えます（再開しても時間は延びない）。
     ゲストの途中の解答は保存しないので、ゲストは再開できません。
 
+  ■ 本番の CBT の道具（2026-12-14 開発者の依頼）
+    画面の左上に「マーカー」（色を選べる）「打ち消し線」「メモ」、右上に「画面の色」のプルダウン（packages/ui/src/cbt/CbtTools.tsx）。
+    問題文・選択肢の文字をなぞって選び、ボタンを押すと引ける。選択肢は、選ぶボタン（記号）と文を分けて並べる
   ■ スマホの解答画面（2026-11-29。640px 未満の幅だけ。PC と 640〜1023px の見た目は今までどおり）
     - 上の帯（何問目か・解答済みの数・残り時間）を、画面の上に貼り付ける（sticky）。下へ読み進めても、残り時間が見える。
     - 問題番号の一覧は、ふだんは隠し、下の「一覧」ボタンで、画面の下から出てくる板（ボトムシート）に出す。
@@ -32,6 +35,7 @@
 import { domainName } from "@study-shiken/aif-core/domains";
 import type { AnswerMap, GradedSet } from "@study-shiken/aif-core/grading";
 import { LABELS, type Label, type PublicQuestion } from "@study-shiken/aif-core/types";
+import { AnnotatedChoice, AnnotatedText, CbtColorArea, CbtToolbar, useCbtTools } from "@study-shiken/ui/cbt/CbtTools";
 import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
@@ -115,6 +119,8 @@ export function ExamRunner({
   const [resumeCheckedAt, setResumeCheckedAt] = useState(0); // 上を読み込んだ時刻（残り時間の表示に使う）
   const [gridOpen, setGridOpen] = useState(false); //            スマホで問題番号の一覧（ボトムシート）を開いているか
   const gridButtonRef = useRef<HTMLButtonElement>(null); //      一覧を閉じたとき、フォーカスを戻す先（「一覧」ボタン）
+  // マーカー・打ち消し線・メモ・画面の色（本番の CBT の道具。packages/ui/src/cbt/CbtTools.tsx）
+  const tools = useCbtTools(questions[index]?.id);
 
   /*
     解いている途中（提出の採点を待っているあいだも含む）は、「途中です」の印を立てる（packages/ui/src/leave-guard.ts。2026-11-30）。
@@ -163,6 +169,7 @@ export function ExamRunner({
     setQuestions(qs);
     setAnswers(initial);
     setMarked(new Set());
+    tools.reset(); // マーカー・メモは、新しく解き始めるたびに空にする
     // 再開のときは、まだ解いていない最初の問題を開く（なければ最初の問題）
     const firstOpen = qs.findIndex((q) => !isAnswered(q, initial[q.id]));
     setIndex(firstOpen === -1 ? 0 : firstOpen);
@@ -428,6 +435,11 @@ export function ExamRunner({
           )}
         </div>
 
+        {/* 問題の画面の左上：マーカー・打ち消し線・メモ。右上：画面の色（本番の CBT に合わせた。2026-12-14） */}
+        <CbtToolbar tools={tools} />
+
+        {/* 画面の色を効かせる入れ物。マーカーを引ける範囲（問題文と選択肢）も、この中だけ */}
+        <CbtColorArea tools={tools}>
         {/* max-sm:p-3 ＝ スマホでは内側の余白を 12px に詰める（画面の端とカードの余白が重なり、問題文の幅が狭くなるため。2026-12-12） */}
         <Card as="section" aria-labelledby="q-title" className="max-sm:p-3" data-testid="question">
           <p className="mb-1 text-xs text-sub">
@@ -437,7 +449,9 @@ export function ExamRunner({
             問{index + 1}
           </h2>
           {/* whitespace-pre-wrap ＝ 問題文の改行をそのまま出す */}
-          <p className="mb-4 whitespace-pre-wrap">{q.question}</p>
+          <p className="mb-4 whitespace-pre-wrap">
+            <AnnotatedText text={q.question} field="q" list={tools.list} />
+          </p>
           {q.answerCount > 1 && (
             <p className="mb-3 text-sm font-bold text-navy" data-testid="multi-note">
               （{q.answerCount}つ選択）あと {Math.max(0, q.answerCount - selected.length)} つ選んでください
@@ -450,21 +464,10 @@ export function ExamRunner({
               return (
                 <li key={label}>
                   {/*
-                    aria-pressed ＝ 押された状態かどうかを読み上げソフトに伝える属性（選んだかどうか）。
-                    色だけでなく「✓」の印でも選んだことを示す。
-                    max-sm:gap-2 max-sm:px-2.5 ＝ スマホでは、記号の後ろのすき間と左右の余白を少し詰め、選択肢の文の幅を広く取る（2026-12-12）
+                    選択肢の文も、なぞって選んでマーカー・打ち消し線を引ける形（2026-12-14。packages/ui/src/cbt/CbtTools.tsx）。
+                    選ぶボタン（記号）と文を分けて並べ、文を押しても選べる
                   */}
-                  <button
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() => toggle(label)}
-                    className={`flex min-h-11 w-full items-start gap-3 rounded-md border-2 px-3 py-2 text-left max-sm:gap-2 max-sm:px-2.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-sel ${
-                      on ? "border-sel bg-blue-50" : "border-line bg-white hover:border-navy"
-                    }`}
-                  >
-                    <span className="font-bold">{on ? "✓" : ""}{label}</span>
-                    <span className="jp-text min-w-0 break-words">{c}</span>
-                  </button>
+                  <AnnotatedChoice label={label} text={c} field={`c${i}`} on={on} onToggle={() => toggle(label)} list={tools.list} />
                 </li>
               );
             })}
@@ -485,6 +488,7 @@ export function ExamRunner({
             あとで見直す
           </label>
         </Card>
+        </CbtColorArea>
 
         {/*
           前へ・次へ・提出する。スマホでは画面の下に貼り付け（max-sm:sticky bottom-0）、4つを同じ幅で並べる（grid-cols-4）。

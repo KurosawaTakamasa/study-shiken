@@ -18,6 +18,9 @@
       この部品は CLF・SAA・AIB の3つのサイトで共有する（packages/cert-ui）ので、どのサイトのものかを外から教えてもらう形にした。
       サーバーアクションは、サーバーの部品（回のページ）からブラウザの部品へ props で渡せる（Next.js のしくみ）。
     - 問題文の下に、コードのかたまり（q.code。SAA の JSON のポリシーなど）を等幅で出す（CodeBlockView）。
+  ■ 本番の CBT の道具（2026-12-14 開発者の依頼。AWS の試験だけ。CBT_TOOL_EXAMS）
+    - 画面の左上に「マーカー」（色を選べる）「打ち消し線」「メモ」、右上に「画面の色」のプルダウン（packages/ui/src/cbt/CbtTools.tsx）
+    - 問題文・選択肢の文字をなぞって選び、ボタンを押すと引ける。選択肢は、選ぶボタン（記号）と文を分けて並べる
   ■ 情報処理安全確保支援士（SC）のための変更（2026-12-05）
     - 選択肢の記号は、試験の設定の labels（AWS は A〜E、SC は ア〜エ）から出す。押したときに保存・送信する記号も同じ
     - 問題文の下に、表・コード（q.blocks）を出す（QuestionBlocksView）。過去問なら問題の上に出典（q.source）を出す
@@ -42,6 +45,8 @@ import { domainName, getExamSpec, type ExamId } from "@study-shiken/cert-core/ex
 import type { AnswerMap, GradedSet } from "@study-shiken/cert-core/grading";
 import { nextSetFor, type SetRef } from "@study-shiken/cert-core/next-set";
 import type { Label, PublicQuestion } from "@study-shiken/cert-core/types";
+import { AnnotatedChoice, AnnotatedText, CbtColorArea, CbtToolbar, useCbtTools } from "@study-shiken/ui/cbt/CbtTools";
+import { STANDARD_COLORS_STYLE } from "@study-shiken/ui/cbt/color-scheme";
 import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
@@ -63,6 +68,13 @@ export type GuestActions = {
   start: (setId: string) => Promise<StartedExam>;
   submit: (setId: string, answers: AnswerMap) => Promise<GradedExam>;
 };
+
+/**
+ * 解答画面に、マーカー・打ち消し線・メモ・画面の色の道具を出す試験（2026-12-14 開発者の依頼）。
+ * AWS の本番の試験（テストセンターの CBT）の画面に合わせたものなので、AWS の試験だけ。
+ * 支援士・G検定は本番の画面が違うので、出さない（packages/ui/src/cbt/CbtTools.tsx）。
+ */
+const CBT_TOOL_EXAMS: readonly ExamId[] = ["clf", "saa", "aib"];
 
 /** 途中保存までの待ち時間（ミリ秒）。選ぶたびにすぐ送ると通信が多すぎるので、選び終わって少し待ってから送る */
 const SAVE_DELAY_MS = 1500;
@@ -141,6 +153,12 @@ export function ExamRunner({
   const [resumeCheckedAt, setResumeCheckedAt] = useState(0); // 上を読み込んだ時刻（残り時間の表示に使う）
   const [gridOpen, setGridOpen] = useState(false); //            スマホで問題番号の一覧（ボトムシート）を開いているか
   const gridButtonRef = useRef<HTMLButtonElement>(null); //      一覧を閉じたとき、フォーカスを戻す先（「一覧」ボタン）
+  /*
+    マーカー・打ち消し線・メモ・画面の色（AWS の試験だけ画面に出す）。
+    フックは、出さない試験でも毎回同じ順で呼ぶ決まりなので、ここで必ず呼ぶ（React のフックの決まり）
+  */
+  const cbtEnabled = CBT_TOOL_EXAMS.includes(exam);
+  const tools = useCbtTools(questions[index]?.id);
 
   /*
     解いている途中（提出の採点を待っているあいだも含む）は、「途中です」の印を立てる（packages/ui/src/leave-guard.ts。2026-11-30）。
@@ -189,6 +207,7 @@ export function ExamRunner({
     setQuestions(qs);
     setAnswers(initial);
     setMarked(new Set());
+    tools.reset(); // マーカー・メモは、新しく解き始めるたびに空にする
     // 再開のときは、まだ解いていない最初の問題を開く（なければ最初の問題）
     const firstOpen = qs.findIndex((q) => !isAnswered(q, initial[q.id]));
     setIndex(firstOpen === -1 ? 0 : firstOpen);
@@ -455,6 +474,11 @@ export function ExamRunner({
           )}
         </div>
 
+        {/* 問題の画面の左上：マーカー・打ち消し線・メモ。右上：画面の色（AWS の試験だけ。2026-12-14） */}
+        {cbtEnabled && <CbtToolbar tools={tools} />}
+
+        {/* 画面の色を効かせる入れ物。マーカーを引ける範囲（問題文と選択肢）も、この中だけ */}
+        <CbtColorArea tools={tools}>
         {/* max-sm:p-3 ＝ スマホでは内側の余白を 12px に詰める（画面の端とカードの余白が重なり、問題文の幅が狭くなるため。2026-12-12） */}
         <Card as="section" aria-labelledby="q-title" className="max-sm:p-3" data-testid="question">
           <p className="mb-1 text-xs text-sub">
@@ -466,11 +490,19 @@ export function ExamRunner({
           {/* 過去問の出典（SC の過去問だけ。IPA の利用条件で、問題の上に必ず出す） */}
           {q.source && <PastSourceNote source={q.source} />}
           {/* whitespace-pre-wrap ＝ 問題文の改行をそのまま出す */}
-          <p className="mb-4 whitespace-pre-wrap">{q.question}</p>
-          {/* コードのかたまり（SAA の JSON のポリシーなど）。ある問題だけ */}
-          {q.code && <CodeBlockView code={q.code} className="mb-4" />}
-          {/* 表・コード（SC の問題文の部品）。ある問題だけ */}
-          {q.blocks && q.blocks.length > 0 && <QuestionBlocksView blocks={q.blocks} className="mb-4" />}
+          <p className="mb-4 whitespace-pre-wrap">
+            <AnnotatedText text={q.question} field="q" list={tools.list} />
+          </p>
+          {/*
+            コードのかたまり（SAA の JSON のポリシーなど）・表（SC）。ある問題だけ。
+            画面の色を変えても、この2つは白の地のまま見せる（中で決まった明るい地を使っていて、文字の色だけ変わると読めなくなるため）
+          */}
+          {(q.code || (q.blocks && q.blocks.length > 0)) && (
+            <div style={STANDARD_COLORS_STYLE}>
+              {q.code && <CodeBlockView code={q.code} className="mb-4" />}
+              {q.blocks && q.blocks.length > 0 && <QuestionBlocksView blocks={q.blocks} className="mb-4" />}
+            </div>
+          )}
           {q.answerCount > 1 && (
             <p className="mb-3 text-sm font-bold text-navy" data-testid="multi-note">
               （{q.answerCount}つ選択）あと {Math.max(0, q.answerCount - selected.length)} つ選んでください
@@ -481,6 +513,14 @@ export function ExamRunner({
               // 記号は試験ごとに違う（AWS は A〜E、SC は ア〜エ。試験の設定の labels）
               const label = spec.labels[i];
               const on = selected.includes(label);
+              if (cbtEnabled) {
+                // AWS の試験：選択肢の文も、なぞって選んでマーカー・打ち消し線を引ける形（packages/ui/src/cbt/CbtTools.tsx）
+                return (
+                  <li key={label}>
+                    <AnnotatedChoice label={label} text={c} field={`c${i}`} on={on} onToggle={() => toggle(label)} list={tools.list} />
+                  </li>
+                );
+              }
               return (
                 <li key={label}>
                   {/*
@@ -519,6 +559,7 @@ export function ExamRunner({
             あとで見直す
           </label>
         </Card>
+        </CbtColorArea>
 
         {/*
           前へ・次へ・提出する。スマホでは画面の下に貼り付け（max-sm:sticky bottom-0）、4つを同じ幅で並べる（grid-cols-4）。
