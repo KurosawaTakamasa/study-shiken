@@ -3,7 +3,7 @@
   "answer": [
     "D"
   ],
-  "explanation": "--system-site-packages を付けて作ると，ベースの Python の site-packages も仮想環境から使えます。--clear は既存のディレクトリの中身を消してから作る，--without-pip は pip を入れない，--upgrade-deps は pip を最新版に上げるオプションです。",
+  "explanation": "仮想環境は既定でベースの Python のパッケージから切り離されます。`--system-site-packages` を付けると，ベースの site-packages も使えるようになり，`pyvenv.cfg` の `include-system-site-packages` が `true` になります。",
   "expl": [
     {
       "t": "p",

@@ -3,11 +3,11 @@
   "answer": [
     "C"
   ],
-  "explanation": "仮想環境は python -m venv .venv のように，venv モジュールに作る場所を渡して作ります。source .venv/bin/activate は作ったあとに有効にするコマンドです。pip install はパッケージを入れるコマンドで，pip に venv というコマンドはありません。",
+  "explanation": "仮想環境は `python -m venv <ディレクトリ>` で作ります。作ったあと，POSIX のシェル（macOS や Linux の bash・zsh など）では `source <ディレクトリ>/bin/activate` で有効にできます。",
   "expl": [
     {
       "t": "p",
-      "text": "仮想環境は **`python -m venv <ディレクトリ>`** で作ります。作ったあと，POSIX のシェルでは `source <ディレクトリ>/bin/activate` で有効にできます。"
+      "text": "仮想環境は **`python -m venv <ディレクトリ>`** で作ります。作ったあと，POSIX のシェル（macOS や Linux の bash・zsh など）では `source <ディレクトリ>/bin/activate` で有効にできます。"
     },
     {
       "t": "table",

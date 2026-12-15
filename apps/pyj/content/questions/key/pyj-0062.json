@@ -3,7 +3,7 @@
   "answer": [
     "D"
   ],
-  "explanation": "tuple の型ヒントは，ふつう要素の数と位置ごとの型を書きます（tuple[int, str] は int と str の2つ）。同じ型の要素がいくつでも入るタプルは，型のあとに ... を書いて tuple[int, ...] とします。これは空のタプルも含みます。tuple[int] は int が1つだけのタプルです。",
+  "explanation": "tuple の型ヒントは，list と違って要素の数と位置ごとの型を書きます。`tuple[int, str]` は「int と str の2つ」，`tuple[int]` は「int が1つ」です。同じ型の要素がいくつでも入るときは，`tuple[int, ...]` のように型のあとに `...` を書きます（空のタプルも含む）。",
   "expl": [
     {
       "t": "p",

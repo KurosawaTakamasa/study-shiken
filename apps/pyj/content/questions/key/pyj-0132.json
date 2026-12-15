@@ -25,7 +25,7 @@
         [
           "B",
           "◯",
-          "HTTPError は URLError のサブクラスなので，先に書いた except URLError で捕まり正しい。"
+          "HTTPError は URLError のサブクラスなので，先に書いた except URLError で捕まるので正しい。"
         ],
         [
           "C",
@@ -51,7 +51,7 @@
     ],
     [
       "B",
-      "HTTPError は URLError のサブクラスなので，先に書いた except URLError で捕まり正しい。"
+      "HTTPError は URLError のサブクラスなので，先に書いた except URLError で捕まるので正しい。"
     ],
     [
       "C",

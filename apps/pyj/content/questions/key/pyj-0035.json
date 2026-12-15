@@ -3,7 +3,7 @@
   "answer": [
     "A"
   ],
-  "explanation": "uv run はコマンドを動かす前に，プロジェクトのロックと同期を行います。uv lock はロックファイルを作るだけで，環境に入れるのは uv sync です。uv sync は既定で余分なパッケージを消し，uv python pin は .python-version を作ります。",
+  "explanation": "`uv run` は，コマンドを動かす前にプロジェクトをロックして同期します。そのため，pyproject.toml を変えたあとでも，`uv run` だけで合った環境で動かせます。",
   "expl": [
     {
       "t": "p",

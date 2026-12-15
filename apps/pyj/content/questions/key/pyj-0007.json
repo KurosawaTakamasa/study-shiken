@@ -3,7 +3,7 @@
   "answer": [
     "D"
   ],
-  "explanation": "raise 新しい例外 from 元の例外 と書くと，元の例外が新しい例外の __cause__ 属性に入ります。int(\"x\") の ValueError が AppError の __cause__ になるので，型の名前は ValueError です。print(e) で出るのは，つかまえた AppError に渡した文字の \"bad\" です。",
+  "explanation": "`raise AppError(\"bad\") from e` と書くと，元の例外 e が新しい例外の `__cause__` 属性に入ります（例外の連鎖）。つかまえた e は AppError で，print で出る文字は作るときに渡した \"bad\" です。",
   "expl": [
     {
       "t": "p",

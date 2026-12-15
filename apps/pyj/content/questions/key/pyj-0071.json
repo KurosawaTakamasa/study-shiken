@@ -3,7 +3,7 @@
   "answer": [
     "A"
   ],
-  "explanation": "Template を for で回すと，文字列の部分は str，置き換える部分は Interpolation として順に出てきます。Interpolation の value には式を評価した値（ここでは \"Ann\"）が入っているので，<Ann> に置き換わります。 B は，式の文字 name が入っているのは expression のほう。value には評価した値 \"Ann\" が入る。 C は，Interpolation の部分は render の中で < > で囲んでいるので，Ann だけにはならない。 D は，t-string の {} の中は評価されて Interpolation になる。{name} の文字のまま残ることはない。",
+  "explanation": "Template を for で回すと，文字列の部分は str，置き換える部分は Interpolation として順に出てきます。Interpolation の `value` には式を評価した値（ここでは \"Ann\"）が入っているので，`<Ann>` に置き換わります。",
   "expl": [
     {
       "t": "p",

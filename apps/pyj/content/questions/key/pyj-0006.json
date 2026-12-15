@@ -3,7 +3,7 @@
   "answer": [
     "B"
   ],
-  "explanation": "10 // 0 で ZeroDivisionError が起き，except 節で \"zero\" を記録して -1 を返そうとします。return で関数を抜けるときも finally 節は必ず実行されるので \"end\" も記録されます。else 節は例外が起きなかったときだけ実行されるので，\"ok\" は記録されません。",
+  "explanation": "10 // 0 で ZeroDivisionError が起き，except 節に進みます。except 節の return で関数を抜けるときも，finally 節は必ず実行されます。else 節は例外が起きなかったときだけ実行されます。",
   "expl": [
     {
       "t": "p",

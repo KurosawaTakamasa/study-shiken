@@ -3,11 +3,11 @@
   "answer": [
     "D"
   ],
-  "explanation": "tzinfo のない naive な a と，tzinfo のある aware な b は，引き算や大小の比べ（< など）をすると TypeError になります。== だけはエラーにならず，naive と aware は常に等しくない（False）とされます。 A は，naive と aware の == はエラーにならず，False になる。 B は，aware な b を UTC+9 の時刻に直すので，2027-01-01 09:00:00+09:00 になる。エラーにならない。 C は，replace で a にも UTC を付けると両方 aware になるので，差の 9:00:00 が求まる。",
+  "explanation": "tzinfo のない naive な a と，tzinfo のある aware な b は，引き算や大小の比較（< など）をすると TypeError になります。== だけはエラーにならず，naive と aware は常に等しくない（False）とされます。",
   "expl": [
     {
       "t": "p",
-      "text": "tzinfo のない **naive** な a と，tzinfo のある **aware** な b は，**引き算や大小の比べ（< など）をすると TypeError** になります。== だけはエラーにならず，naive と aware は**常に等しくない（False）**とされます。"
+      "text": "tzinfo のない **naive** な a と，tzinfo のある **aware** な b は，**引き算や大小の比較（< など）をすると TypeError** になります。== だけはエラーにならず，naive と aware は**常に等しくない（False）**とされます。"
     },
     {
       "t": "table",

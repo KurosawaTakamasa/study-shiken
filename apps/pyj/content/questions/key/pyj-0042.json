@@ -3,7 +3,7 @@
   "answer": [
     "B"
   ],
-  "explanation": "ruff format は Ruff のフォーマッターを動かし，ファイルを整えて書きかえます。ruff check はリンターで違反を報告し，ruff format --check は整える必要があるかを調べるだけでファイルを書きかえません。ruff rule はルールの説明を表示するコマンドです。",
+  "explanation": "`ruff format` は Ruff のフォーマッターを動かし，ファイルを整えて書きかえます。`ruff check` はリンターで，ルールの違反を報告します。2つは組み合わせて使うように作られています。",
   "expl": [
     {
       "t": "p",

@@ -3,7 +3,7 @@
   "answer": [
     "A"
   ],
-  "explanation": "contextlib.contextmanager は，yield を1つ持つジェネレーター関数を，with 文で使えるコンテキストマネージャーに変えるデコレーターです。yield の前が with ブロックに入るとき，yield のあとが抜けるときに実行されるので，<b>hi</b> と出ます。closing・suppress・nullcontext は関数を変えるデコレーターではなく，tag がそのクラスのオブジェクトになって呼び出せないので TypeError になります。",
+  "explanation": "`@contextlib.contextmanager` を付けると，yield を1つ持つジェネレーター関数を with 文で使えます。yield の前が入るとき，yield のあとが抜けるときに実行されます。",
   "expl": [
     {
       "t": "p",

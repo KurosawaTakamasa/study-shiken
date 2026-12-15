@@ -3,7 +3,7 @@
   "answer": [
     "B"
   ],
-  "explanation": "isinstance() はサブクラスのインスタンスも True にします。type(s) は s を作ったクラス Sub を返すので，type(s) is Base は False です。issubclass の第2引数にはクラスのタプルを書け，どれか1つに当てはまれば True になります。",
+  "explanation": "`isinstance()` はサブクラスのインスタンスも True にします。`type(s)` は s を作ったクラスそのもの（Sub）を返すので，`type(s) is Base` は False です。isinstance・issubclass の第2引数にはクラスのタプルも書け，どれか1つに当てはまれば True です。",
   "expl": [
     {
       "t": "p",

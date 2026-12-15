@@ -3,7 +3,7 @@
   "answer": [
     "A"
   ],
-  "explanation": "pyproject.toml では，Ruff のリンターの設定を [tool.ruff.lint] に書きます。[tool.ruff.format] はフォーマッターの設定です。[lint] は ruff.toml・.ruff.toml での書き方で，pyproject.toml では tool.ruff を前に付けるので，[ruff.lint] も誤りです。",
+  "explanation": "pyproject.toml では，Ruff の設定は `[tool.ruff]`，リンターの設定は `[tool.ruff.lint]`，フォーマッターの設定は `[tool.ruff.format]` に書きます。ruff.toml・.ruff.toml では `tool.ruff` を省き，`[lint]`・`[format]` と書きます。`extend-select` は，今のルールの集まりにルールを足す設定です。",
   "expl": [
     {
       "t": "p",

@@ -3,7 +3,7 @@
   "answer": [
     "D"
   ],
-  "explanation": "Optional[X] は X | None（Union[X, None]）と同じ意味です。Optional[int] と int | None を比べると True になります。Union[int] と int or None は int そのもの，tuple[int, None] は2つの要素のタプルを表すので，どれも False です。",
+  "explanation": "`Optional[X]` は `X | None`（Union[X, None]）と同じです。int | None は「int か None」を表す型ヒントで，Optional[int] と比べると True になります。",
   "expl": [
     {
       "t": "p",

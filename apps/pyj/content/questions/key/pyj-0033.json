@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "uv add はプロジェクトに依存パッケージを足すコマンドで，pyproject.toml の project.dependencies に記録します。uv pip install は今の環境に入れるだけのコマンド，uv tool install はツールをユーザー全体に入れるコマンド，uv venv は仮想環境を作るコマンドです。",
+  "explanation": "`uv add` は，プロジェクトに依存パッケージを足すコマンドで，pyproject.toml の `project.dependencies` に書き足します。外すときは `uv remove` を使います。",
   "expl": [
     {
       "t": "p",

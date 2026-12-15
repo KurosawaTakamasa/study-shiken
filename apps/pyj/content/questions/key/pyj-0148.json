@@ -30,7 +30,7 @@
         [
           "C",
           "◯",
-          "PYTHONBREAKPOINT が \"0\" のとき，sys.breakpointhook() はすぐに戻るので，何もせずに次の行へ進むので正しい。"
+          "PYTHONBREAKPOINT が \"0\" のとき，sys.breakpointhook() はすぐに戻り，何もせずに次の行へ進むので正しい。"
         ],
         [
           "D",
@@ -55,7 +55,7 @@
     ],
     [
       "C",
-      "PYTHONBREAKPOINT が \"0\" のとき，sys.breakpointhook() はすぐに戻るので，何もせずに次の行へ進むので正しい。"
+      "PYTHONBREAKPOINT が \"0\" のとき，sys.breakpointhook() はすぐに戻り，何もせずに次の行へ進むので正しい。"
     ],
     [
       "D",

@@ -3,7 +3,7 @@
   "answer": [
     "D"
   ],
-  "explanation": "リストに copy.copy() を使うと，a[:] と同じく外側だけが新しくなり中の要素は共有されます。代入はコピーを作らず，deepcopy は memo の辞書で循環をあつかい，copy.copy() はクラスの __copy__() を使います。",
+  "explanation": "リストに copy.copy() を使うと，a[:] と同じく外側だけが新しくなり中の要素は共有されます。代入はコピーを作らず，deepcopy は memo の辞書で循環を扱い，copy.copy() はクラスの __copy__() を使います。",
   "expl": [
     {
       "t": "p",

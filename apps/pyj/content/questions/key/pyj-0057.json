@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "dict[K, V] はキーが K，値が V の辞書，list[T] は要素が T のリストを表します。dict[str, list[int]] は，キーが文字列，値が整数のリストの辞書です。",
+  "explanation": "`dict[K, V]` はキーが K，値が V の辞書，`list[T]` は要素が T のリストです。dict[str, list[int]] は，キーが str，値が list[int]（整数のリスト）の辞書です。例：{\"佐藤\": [80, 90]}。",
   "expl": [
     {
       "t": "p",

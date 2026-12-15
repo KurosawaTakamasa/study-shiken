@@ -41,7 +41,7 @@
     },
     {
       "t": "point",
-      "text": "assert_called_once_with は「1回だけ・同じ引数の渡し方」で呼ばれたかを確かめる。"
+      "text": "assert_called_with・assert_called_once_with は，引数の値だけでなく渡し方（位置かキーワードか）まで同じかを確かめる。"
     }
   ],
   "choiceNotes": [

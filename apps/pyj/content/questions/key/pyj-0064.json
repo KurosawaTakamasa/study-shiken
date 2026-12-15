@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "戻り値の型ヒント -> None は，その関数が意味のある値を返さない（None を返す）ことを表します。sort_names は list.sort() で渡されたリストそのものを並べかえ，return がないので None を返します。xs は ['a', 'b'] に変わり，r は None です。",
+  "explanation": "戻り値の型ヒント `-> None` は，その関数が値を返さない（return がないか return だけで，呼び出し側には None が返る）ことを表します。結果を返すかわりに，渡されたオブジェクトをその場で変える関数によく使います。`list.sort()` もリストそのものを並べかえて None を返します。",
   "expl": [
     {
       "t": "p",

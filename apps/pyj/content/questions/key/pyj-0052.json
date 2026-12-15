@@ -3,7 +3,7 @@
   "answer": [
     "A"
   ],
-  "explanation": "@dataclass は型ヒントを付けたクラス変数をフィールドとして，__init__・__repr__・__eq__ を自動で作ります。a は既定値で price=100 になり，__repr__ は Item(name='ペン', price=100) の形です。__eq__ はフィールドの値を比べるので a == b は True です。",
+  "explanation": "`@dataclass` は，型ヒントを付けたクラス変数をフィールドとして，__init__・__repr__・__eq__ を自動で作ります。__repr__ は `クラス名(フィールド名=値, …)` の形，__eq__ はフィールドの値を順に比べます。",
   "expl": [
     {
       "t": "p",

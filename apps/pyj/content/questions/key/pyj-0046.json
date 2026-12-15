@@ -3,7 +3,7 @@
   "answer": [
     "B"
   ],
-  "explanation": "items = [] はクラスの本体に書いたのでクラス変数で，すべてのインスタンスが同じリストを共有します。self.items.append(x) は新しい属性を作らずそのリストを変えるので，a.add(1) と b.add(2) の値が同じリストに入り，a.items は [1, 2]，Bag.items の長さは 2 になります。",
+  "explanation": "`items = []` はクラスの本体に書いたのでクラス変数です。`self.items.append(x)` は新しい属性を作らず，クラス変数の1つのリストそのものを変えます。そのため a.items・b.items・Bag.items は，どれも同じリストを指します。",
   "expl": [
     {
       "t": "p",

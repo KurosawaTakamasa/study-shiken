@@ -3,7 +3,7 @@
   "answer": [
     "A"
   ],
-  "explanation": "getattr の第3引数の既定値は，属性がないときに返されます。既定値を渡さないと AttributeError です。hasattr は属性があるかどうかを調べるので値が None でも True，setattr(obj, \"x\", 1) は obj.x = 1 と同じで，属性がなければ新しく作ります。",
+  "explanation": "`getattr(obj, 名前, 既定値)` は，属性がないとき既定値を返します。既定値を渡さなければ AttributeError です。`hasattr` は getattr を呼んで AttributeError が出るかどうかで決め，`setattr(obj, \"x\", 1)` は `obj.x = 1` と同じ働きです。",
   "expl": [
     {
       "t": "p",

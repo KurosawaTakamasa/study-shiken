@@ -3,7 +3,7 @@
   "answer": [
     "B"
   ],
-  "explanation": "super() は親クラスのメソッドを呼ぶための代理のオブジェクトを返し，super().__init__(name) では self が自動で渡されます。() のない super.__init__(name)，self を渡さない Animal.__init__(name)，self を余分に渡す super().__init__(self, name) は，どれも TypeError になります。",
+  "explanation": "`super()` は親クラスのメソッドを呼ぶための代理のオブジェクトを返します。`super().__init__(name)` と書くと，self は自動で渡され，Animal の __init__ で self.name が設定されます。",
   "expl": [
     {
       "t": "p",

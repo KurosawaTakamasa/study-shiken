@@ -1,7 +1,7 @@
 {
   "id": "pyj-0004",
   "answer": ["B"],
-  "explanation": "datetime や date は，ない日付を渡すと ValueError になります。2027年はうるう年ではないので2月29日はなく，datetime(2027, 2, 29) はエラーです。2028年はうるう年なので date(2028, 2, 29) は作れます。日時に timedelta を足すと月をまたいだ日時になり，日時どうしを引くと timedelta になります。",
+  "explanation": "`datetime` や `date` は，ない日付を渡すと ValueError になります。2027年はうるう年ではないので，2月29日はありません。",
   "expl": [
     {
       "t": "p",

@@ -3,7 +3,7 @@
   "answer": [
     "B"
   ],
-  "explanation": "仮想環境の中では，sys.prefix が仮想環境のディレクトリを，sys.base_prefix が仮想環境を作るのに使ったベースの Python のディレクトリを指します。sys.base_prefix は仮想環境の外にもあり，そのときは sys.prefix と同じ値です。",
+  "explanation": "仮想環境の中では，sys.prefix が仮想環境を，sys.base_prefix がベースの Python を指します。そのため，`sys.prefix != sys.base_prefix` で仮想環境の中かどうかを見分けられます。",
   "expl": [
     {
       "t": "p",

@@ -3,7 +3,7 @@
   "answer": [
     "B"
   ],
-  "explanation": "@repeat(2) は，関数を定義するときにまず repeat(2) を呼び，返ってきた deco で double を包みます。そのため「set 2」は定義のときに1回出ます。double(5) は wrapper(5) で，元の double(5) の 10 を n 回（2回）集めたリストを返すので [10, 10] です。",
+  "explanation": "`@repeat(2)` は，関数を定義するときに `repeat(2)` を呼び，戻り値の deco で関数を包みます（`double = repeat(2)(double)`）。repeat の中の print は定義のときに1回動きます。",
   "expl": [
     {
       "t": "p",
@@ -35,7 +35,7 @@
         [
           "D",
           "×",
-          "func(x) は元の double なので 5 * 2 の 10 になる。x の 5 がそのまま入るわけではない。"
+          "func(x) は元の double なので `5 * 2` の 10 になる。x の 5 がそのまま入るわけではない。"
         ]
       ]
     },
@@ -59,7 +59,7 @@
     ],
     [
       "D",
-      "func(x) は元の double なので 5 * 2 の 10 になる。x の 5 がそのまま入るわけではない。"
+      "func(x) は元の double なので `5 * 2` の 10 になる。x の 5 がそのまま入るわけではない。"
     ]
   ],
   "syllabus": "pyj-3.8",

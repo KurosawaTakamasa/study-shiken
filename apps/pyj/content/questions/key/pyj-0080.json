@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "weekday() は月曜日を 0，日曜日を 6 とした曜日を返します。isoweekday() は ISO 8601 の数え方で，月曜日を 1，日曜日を 7 とします。金曜日は weekday() が 4，isoweekday() が 5 です。 A は，weekday() は月曜日が 0 なので金曜日は 4 になる。isoweekday() も月曜日が 1 なので 6 にはならない。 B は，isoweekday() は月曜日を 1 から数えるので，金曜日は 5 になる。 D は，weekday() は月曜日を 0 から数えるので，金曜日は 4 になる。",
+  "explanation": "`weekday()` は月曜日を 0，日曜日を 6 とした曜日を返します。`isoweekday()` は ISO 8601 の数え方で，月曜日を 1，日曜日を 7 とします。金曜日は weekday() が 4，isoweekday() が 5 です。",
   "expl": [
     {
       "t": "p",

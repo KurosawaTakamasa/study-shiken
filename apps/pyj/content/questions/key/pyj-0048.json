@@ -3,7 +3,7 @@
   "answer": [
     "A"
   ],
-  "explanation": "@property を付けたメソッド c は property オブジェクトになり，代入の処理はその c の setter を使って @c.setter と書いたメソッドで決めます。t.c = -300 で setter が呼ばれ，max により -273 が入ります。@property.setter は TypeError，@setter は NameError，@c.getter では setter がないので代入で AttributeError になります。",
+  "explanation": "`@property` を付けたメソッド c は，property オブジェクト c になります。値を代入したときの処理は，その c の setter を使って `@c.setter` と書いたメソッドで決めます。t.c = -300 で setter が呼ばれ，-273 に直されます。",
   "expl": [
     {
       "t": "p",

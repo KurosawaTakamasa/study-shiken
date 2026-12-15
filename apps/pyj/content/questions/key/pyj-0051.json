@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "super() は MRO（メソッドを探す順番）で次にあるクラスのメソッドを呼びます。D の MRO は D → B → C → A → object なので，D の hello から B，C，A の順にたどられ，DBCA になります。B の中の super() は，D のインスタンスに対しては A ではなく C を指します。",
+  "explanation": "super() は「親クラス」ではなく，MRO（メソッドを探す順番）で次にあるクラスのメソッドを呼びます。D の MRO は D → B → C → A → object です。B の中の super() は，D のインスタンスに対しては C を指します。",
   "expl": [
     {
       "t": "p",

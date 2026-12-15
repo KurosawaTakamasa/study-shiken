@@ -3,7 +3,7 @@
   "answer": [
     "A"
   ],
-  "explanation": "timedelta は中で days・seconds・microseconds だけを持ち，seconds は 0 以上 86400 未満にそろえます。マイナス1時間は「−1日 ＋ 23時間（82800秒）」として持たれるので，表示も -1 day, 23:00:00 になります。 B は，seconds は負にならない。マイナスの分は days に回され，表示も -1 day, 23:00:00 になる。 C は，表示のとおり days は -1 で，seconds は 0 以上の 82800 になる。 D は，str() の表示も days と seconds の持ち方どおりで，-1:00:00 とは出ない。",
+  "explanation": "timedelta は中で days・seconds・microseconds だけを持ち，seconds は 0 以上 86400 未満にそろえます。マイナス1時間は「−1日 ＋ 23時間（82800秒）」として持たれるので，表示も `-1 day, 23:00:00` になります。",
   "expl": [
     {
       "t": "p",

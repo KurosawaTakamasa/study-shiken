@@ -3,7 +3,7 @@
   "answer": [
     "B"
   ],
-  "explanation": "time.gmtime(0) はエポック（1970年1月1日 0時 UTC）の struct_time を返します。tm_mon（月）は 1〜12，tm_mday（日）は 1〜31，tm_wday（曜日）は月曜日が 0，tm_yday（年の中の何日め）は 1 から数えます。木曜日は tm_wday が 3 です。 A は，tm_mon は 1 から数えるので 1月は 1。tm_wday は月曜日が 0 なので木曜日は 3 になる。 C は，tm_wday は月曜日が 0 なので木曜日は 3。tm_yday は 1 から数えるので1月1日は 1 になる。 D は，tm_mon と tm_mday は 1 から，tm_yday も 1 から数えるので，0 にはならない。",
+  "explanation": "`time.gmtime(0)` はエポック（1970年1月1日 0時 UTC）の struct_time を返します。tm_mon（月）は 1〜12，tm_mday（日）は 1〜31，tm_wday（曜日）は月曜日が 0，tm_yday（年の中の何日め）は 1 から数えます。木曜日は tm_wday が 3 です。",
   "expl": [
     {
       "t": "p",

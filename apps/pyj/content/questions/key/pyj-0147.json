@@ -41,7 +41,7 @@
     },
     {
       "t": "point",
-      "text": "breakpoint(*args, **kws) → sys.breakpointhook(*args, **kws) を呼ぶ。既定は pdb を始める。"
+      "text": "`breakpoint(*args, **kws)` → `sys.breakpointhook(*args, **kws)` を呼ぶ。既定は pdb を始める。"
     }
   ],
   "choiceNotes": [

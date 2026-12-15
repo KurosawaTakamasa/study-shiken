@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "datetime.strptime(文字列, 書式) は，1つめに日時の文字列，2つめに書式を渡し，書式どおりに読み取った datetime を返します。書式と文字列の形が合わないときは ValueError になります。 A は，datetime() には年・月・日などの整数を渡す。文字列を渡すと TypeError になる。 B は，引数の順番が逆で，書式の文字を日時として読もうとするので ValueError になる。 D は，文字列は - で区切られているのに書式は / なので，形が合わず ValueError になる。",
+  "explanation": "`datetime.strptime(文字列, 書式)` は，1つめに日時の文字列，2つめに書式を渡し，書式どおりに読み取った datetime を返します。書式と文字列の形が合わないときは ValueError になります。",
   "expl": [
     {
       "t": "p",

@@ -3,7 +3,7 @@
   "answer": [
     "A"
   ],
-  "explanation": "PEP 8 では，None のようなシングルトンとの比較は is か is not で行います。== は左右どちらに None を書いても使いません。if not x は 0 や空の文字列でも真になるので，None かどうかの判定にはなりません。",
+  "explanation": "PEP 8 では，None のようなシングルトンとの比較は `is` か `is not` で行い，`==` などの等値の演算子を使いません。",
   "expl": [
     {
       "t": "p",

@@ -3,7 +3,7 @@
   "answer": [
     "A"
   ],
-  "explanation": "デコレーターで返す wrapper に @functools.wraps(func) を付けると，元の関数 func の __name__ や __doc__ などが wrapper に写されます。add.__name__ は \"add\" になり，呼び出しも元の add に渡るので「add 3」です。wraps は包む元の関数を引数に取るので，wraps(func) の形で使います。",
+  "explanation": "`@functools.wraps(func)` を wrapper に付けると，元の関数の `__name__`・`__doc__` などが wrapper に写されます。付けないと，デコレーターを付けた関数の名前は wrapper になります。",
   "expl": [
     {
       "t": "p",
@@ -25,7 +25,7 @@
         [
           "B",
           "×",
-          "wraps には元の関数を渡す。引数なしの @functools.wraps では wrapper を元の関数とみなした部分適用のオブジェクトが返り，それには __name__ がないので AttributeError になる。"
+          "wraps には元の関数を渡す。引数なしの @functools.wraps と書くと，wrapper は functools.partial のオブジェクト（引数の一部を先に決めておく，呼び出し用のもの）に置きかわり，add もそれになる。partial には __name__ がないので AttributeError になる。"
         ],
         [
           "C",
@@ -51,7 +51,7 @@
     ],
     [
       "B",
-      "wraps には元の関数を渡す。引数なしの @functools.wraps では wrapper を元の関数とみなした部分適用のオブジェクトが返り，それには __name__ がないので AttributeError になる。"
+      "wraps には元の関数を渡す。引数なしの @functools.wraps と書くと，wrapper は functools.partial のオブジェクト（引数の一部を先に決めておく，呼び出し用のもの）に置きかわり，add もそれになる。partial には __name__ がないので AttributeError になる。"
     ],
     [
       "C",

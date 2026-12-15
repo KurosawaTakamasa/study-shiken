@@ -3,11 +3,11 @@
   "answer": [
     "D"
   ],
-  "explanation": "レベルは低い順に DEBUG（10）・INFO（20）・WARNING（30）・ERROR（40）・CRITICAL（50） です。basicConfig に level を渡していないので，ルートロガーのレベルは既定の WARNING のままで，WARNING 以上だけが出力されます。",
+  "explanation": "レベルは低い順に DEBUG（10）・INFO（20）・WARNING（30）・ERROR（40）・CRITICAL（50）です。basicConfig に level を渡していないので，ルートロガーのレベルは既定の WARNING のままで，WARNING 以上だけが出力されます。",
   "expl": [
     {
       "t": "p",
-      "text": "レベルは低い順に **DEBUG（10）・INFO（20）・WARNING（30）・ERROR（40）・CRITICAL（50）** です。basicConfig に level を渡していないので，ルートロガーのレベルは**既定の WARNING** のままで，WARNING 以上だけが出力されます。"
+      "text": "レベルは低い順に **DEBUG（10）・INFO（20）・WARNING（30）・ERROR（40）・CRITICAL（50）**です。basicConfig に level を渡していないので，ルートロガーのレベルは**既定の WARNING** のままで，WARNING 以上だけが出力されます。"
     },
     {
       "t": "table",

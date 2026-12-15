@@ -41,7 +41,7 @@
     },
     {
       "t": "point",
-      "text": "JSON として正しくない → json.JSONDecodeError（ValueError の仲間）。単引用符・末尾のカンマは JSON では使えない。"
+      "text": "JSON として正しくない → json.JSONDecodeError（ValueError のサブクラス）。単引用符・末尾のカンマは JSON では使えない。"
     }
   ],
   "choiceNotes": [

@@ -3,7 +3,7 @@
   "answer": [
     "D"
   ],
-  "explanation": "dataclass では，リストのような変更できる値を既定値に直接書くと ValueError になります。field(default_factory=list) と書くと，インスタンスを作るたびに list() が呼ばれて別のリストができるので，c2.items は空のままです。型ヒントのない items = [] はフィールドにならず，共有のクラス変数になります。",
+  "explanation": "dataclass では，リストのような変更できる値を既定値に直接書けません。インスタンスごとに新しいリストを作るには，`field(default_factory=list)` のように，呼ぶと値を作る関数（ここでは list）を渡します。",
   "expl": [
     {
       "t": "p",

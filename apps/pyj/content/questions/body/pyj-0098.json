@@ -5,7 +5,7 @@
   "topic": "os.listdir が返す名前",
   "level": "advanced",
   "status": "reviewed",
-  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "question": "空のフォルダの中で次のコードを実行したときの出力として，正しいものはどれですか。",
   "code": {
     "lang": "python",
     "text": "import os\n\nos.makedirs(\"pkg/sub\")\nopen(\"pkg/a.txt\", \"w\").close()\nopen(\"pkg/b.py\", \"w\").close()\nnames = sorted(os.listdir(\"pkg\"))\nprint(names, [n for n in names if os.path.isfile(n)])"

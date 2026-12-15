@@ -5,7 +5,7 @@
   "topic": "write_text の戻り値とファイルの大きさ",
   "level": "advanced",
   "status": "reviewed",
-  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "question": "空のフォルダの中で次のコードを実行したときの出力として，正しいものはどれですか。",
   "code": {
     "lang": "python",
     "text": "from pathlib import Path\n\np = Path(\"memo.txt\")\nn = p.write_text(\"あいう\", encoding=\"utf-8\")\nprint(n, p.stat().st_size, p.exists(), Path(\"none.txt\").exists())"

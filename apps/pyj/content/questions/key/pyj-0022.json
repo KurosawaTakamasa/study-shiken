@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "yield from は，サブジェネレーター inner() が出す値（1 と 2）をそのまま外に出します。inner() が return で終わると，その値 \"end\" が yield from の式の値になって result に入ります。最後に yield result で \"end\" を出すので [1, 2, 'end'] です。",
+  "explanation": "`yield from サブジェネレーター` は，サブジェネレーターの値をそのまま外に出し，サブジェネレーターが return した値が yield from の式の値になります。",
   "expl": [
     {
       "t": "p",

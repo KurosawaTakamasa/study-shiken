@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "PEP 8 では，真偽値を == で True や False と比べず，if greeting: のようにそのまま条件に書きます。is True で比べるのはさらによくない書き方とされ，bool() で変換して == で比べるのも同じく避けます。",
+  "explanation": "PEP 8 では，真偽値を `==` で True や False と比べません。`is True` で比べるのは，さらによくない書き方とされています。真偽値はそのまま条件に書きます。",
   "expl": [
     {
       "t": "p",

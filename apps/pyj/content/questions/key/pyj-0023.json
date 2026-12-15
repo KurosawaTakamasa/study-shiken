@@ -3,7 +3,7 @@
   "answer": [
     "D"
   ],
-  "explanation": "デコレーターを重ねると，関数に近い下のものから順に適用されます。@bold と @italic を重ねた hello は bold(italic(hello)) と同じです。italic で <i>hi</i> になり，それを bold が包むので <b><i>hi</i></b> です。",
+  "explanation": "デコレーターを重ねると，関数に近い下のものから順に適用されます。`@bold` `@italic` の順に書くと，`hello = bold(italic(hello))` と同じです。",
   "expl": [
     {
       "t": "p",

@@ -3,7 +3,7 @@
   "answer": [
     "C"
   ],
-  "explanation": "urlparse は URL を scheme・netloc・path・params・query・fragment に分けます。hostname はホスト名だけ，port はポート番号を int で返します。query は「?」と「#」の間で，「?」自体は入りません。「#」より後ろは fragment です。params の要らないときは urlsplit も使えます。",
+  "explanation": "urlparse は URL を scheme・netloc・path・params・query・fragment に分けます。hostname はホスト名だけ，port はポート番号を int で返します。query は「?」と「#」の間で，「?」自体は入りません。「#」より後ろは fragment です。params が要らないときは urlsplit も使えます。",
   "expl": [
     {
       "t": "p",

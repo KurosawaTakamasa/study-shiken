@@ -3,7 +3,7 @@
   "answer": [
     "B"
   ],
-  "explanation": "pip freeze は入っているパッケージを requirements の形式（名前==版）で出力するので，リダイレクトで requirements.txt に書き出せます。pip install -r はファイルから入れるコマンド，pip show は1つのパッケージの情報の表示，pip check は依存関係の確認です。",
+  "explanation": "`pip freeze` は，入っているパッケージをrequirements の形式（`名前==版` を1行に1つ）で出力します。`>` でファイルに書き出せば，あとで `pip install -r` で同じ版をそろえて入れられます。",
   "expl": [
     {
       "t": "p",

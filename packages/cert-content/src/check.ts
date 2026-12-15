@@ -125,6 +125,41 @@ export type CheckResult = { errors: string[]; warnings: string[] };
 /** 空でない文字かどうか */
 const isText = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
 
+/**
+ * 値の中の文字列をすべて集める（解説の部品は入れ子の並び・オブジェクトなので，奥まで見る）。
+ *
+ * @param v 調べる値
+ * @returns 中の文字列の並び
+ */
+function stringsIn(v: unknown): string[] {
+  if (typeof v === "string") return [v];
+  if (Array.isArray(v)) return v.flatMap(stringsIn);
+  if (v !== null && typeof v === "object") return Object.values(v).flatMap(stringsIn);
+  return [];
+}
+
+/**
+ * 太字の印 ** の書き方に問題がないかを見る（Python 3 実践試験の解説）。
+ * 決まり：Python の ** （**kwargs・{**d}・べき乗）は必ずバッククォートの中に書く。バッククォートの外の ** は太字の印だけ。
+ * 画面は，バッククォートの中を等幅のコードとして出し，その中の ** を太字の印として読まない（PY-4 で画面をそうする）。
+ *   - \* … 画面は \ を消さないので，そのまま出る
+ *   - バッククォートの外の ** の数が奇数 … Python の ** が外に出ているか，太字が閉じていない
+ *   - バッククォートの数が奇数 … コードの部分が閉じていない
+ *
+ * @param text 解説の文
+ * @returns 見つかった問題の説明の並び（なければ空）
+ */
+export function boldProblems(text: string): string[] {
+  const out: string[] = [];
+  if (text.includes("\\*")) out.push("\\* は画面でそのまま出ます（Python の * はバッククォートの中に書く）");
+  const parts = text.split("`");
+  if (parts.length % 2 === 0) out.push("バッククォートの数が奇数で，コードの部分が閉じません");
+  // バッククォートで分けると，偶数番めがバッククォートの外
+  const outside = parts.filter((_, i) => i % 2 === 0).join("");
+  if ((outside.match(/\*\*/g) ?? []).length % 2 === 1) out.push("バッククォートの外の ** の数が奇数です（Python の ** はバッククォートの中に書く）");
+  return out;
+}
+
 /** YYYY-MM-DD の形の、実在する日付かどうか */
 function isDate(v: unknown): v is string {
   if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
@@ -259,6 +294,10 @@ export function checkQuestion(bodyRaw: unknown, keyRaw: unknown, today: string):
   } else if (key.run !== undefined || key.noRun !== undefined) {
     errors.push("key.run・key.noRun は Python 3 実践試験の問題だけに書きます");
   }
+  // 太字の印 ** と，Python の ** （**kwargs・べき乗）がぶつからないか（Python 3 実践試験だけ）。
+  // 画面の splitBold は **…** を太字にするだけで，\* やバッククォートの中を特別に扱わない。
+  // そのため Python の ** を解説に書くと，太字がずれたり \ がそのまま出たりする（PY-3 の校閲で 5問見つかった。2026-12-15）
+  if (isPyj) for (const t of stringsIn(key.expl)) warnings.push(...boldProblems(t).map((p) => `key.expl：${p}：${t.slice(0, 40)}…`));
 
   // ---- 事実を確かめた記録（5-1。数値・提供状況・既定の動きは作るたびに公式で確かめる）----
   const fc = key.factCheck;

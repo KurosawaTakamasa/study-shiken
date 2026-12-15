@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 
 import { CLF, SAA } from "@study-shiken/cert-core/exam-spec";
 
-import { checkQuestion, tallyTable } from "./check";
+import { boldProblems, checkQuestion, tallyTable } from "./check";
 import { loadQuestions } from "./content";
 import { findGkSyllabusItem, GK_SYLLABUS } from "./gk-syllabus";
 import { findPyjSyllabusItem, PYJ_SYLLABUS } from "./pyj-syllabus";
@@ -490,5 +490,17 @@ describe("Python 3 実践試験（pyj）の形式チェック", () => {
       expect(findPyjSyllabusItem(id), id).toBeUndefined();
     }
     expect(findPyjSyllabusItem("pyj-8.3")).toMatchObject({ domain: 7, chapter: 8, name: "zoneinfo" });
+  });
+});
+
+describe("boldProblems：太字の印と Python の **（Python 3 実践試験）", () => {
+  it("Python の ** がバッククォートの中なら，問題なし", () => {
+    expect(boldProblems("呼び出しで `**辞書` と書くと，**キーワード引数**に展開されます。")).toEqual([]);
+  });
+
+  it("\\* ・外に出た ** ・閉じていないバッククォートを見つける", () => {
+    expect(boldProblems("あまった 5 は **\\*args** に入る")).toHaveLength(1);
+    expect(boldProblems("名前の合わない引数 → **kw（辞書）")).toHaveLength(1);
+    expect(boldProblems("`print(1) と書く")).toHaveLength(1);
   });
 });

@@ -133,6 +133,8 @@ Python 3 実践試験の問題も、この手順（10問ずつのバッチ・dra
   - 作ったら **`npm run content:run -w @study-shiken/cert-content -- pyj-b01`** を通す（前もって `uv python install 3.14`）。期待と違えば，問題と解説を直す（run の期待だけを書き換えて合わせない）。
 - **factCheck は全問に必ず書く**（docs.python.org/3.14 の該当の節の URL と確かめた日。PEP 8 は peps.python.org）。形式チェックが認める出どころは `check.ts` の `PYJ_SOURCE_HOSTS`。
 - 解説の expl にコードを入れるときは `{ "t": "code", "lang": "python", "text": "…" }`。
+- **解説の文の中の Python の `*`・`**`（`*args`・`**kw`・`{**d}`・`2 * 3`・`glob("*.py")`）は，必ずバッククォートの中に書く。** 画面の太字の印 `**…**` とぶつかり，表示がくずれるため（PY-3 で見つかった。2026-12-15）。バッククォートの外の `**` は太字の印だけ。`\*` は書かない。
+- フォルダの中身を並べるコード（listdir・iterdir・glob など）や，ファイルがないことを前提にするコードの問題は，問題文を「空のフォルダの中で次のコードを実行したとき…」にする（PY-2・3 で4問に足した）。
 - **ファイルの場所**：
   ```
   apps/pyj/content/questions/body/pyj-0001.json   … 問題文（exam は "pyj"・domain は 1〜15）

@@ -3,11 +3,11 @@
   "answer": [
     "A"
   ],
-  "explanation": "sys.exit(2) は SystemExit 例外を送り出します。ここでは except SystemExit で受け止めているのでプログラムは終わらず，e.code には sys.exit に渡した 2 が入ります。sys.exit のあとの行は実行されません。また，sys.stderr に書いた \"warn \" は標準エラー出力に出るので，標準出力には出ません。",
+  "explanation": "sys.exit(2) は SystemExit 例外を送出します。ここでは except SystemExit で受け止めているのでプログラムは終わらず，e.code には sys.exit に渡した 2 が入ります。sys.exit のあとの行は実行されません。また，sys.stderr に書いた \"warn \" は標準エラー出力に出るので，標準出力には出ません。",
   "expl": [
     {
       "t": "p",
-      "text": "`sys.exit(2)` は **SystemExit 例外**を送り出します。except で受け止めると終わらず，`e.code` に**渡した値（2）**が入ります。`sys.stderr` に書いたものは**標準エラー出力**に出ます。"
+      "text": "`sys.exit(2)` は **SystemExit 例外**を送出します。except で受け止めると終わらず，`e.code` に**渡した値（2）**が入ります。`sys.stderr` に書いたものは**標準エラー出力**に出ます。"
     },
     {
       "t": "table",
@@ -41,7 +41,7 @@
     },
     {
       "t": "point",
-      "text": "sys.exit(n) は SystemExit を送り出す（e.code が n）。stdout と stderr は別の出力先。"
+      "text": "sys.exit(n) は SystemExit を送出する（e.code が n）。stdout と stderr は別の出力先。"
     }
   ],
   "choiceNotes": [

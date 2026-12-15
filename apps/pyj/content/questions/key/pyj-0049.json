@@ -3,11 +3,11 @@
   "answer": [
     "D"
   ],
-  "explanation": "classmethod の最初の引数 cls には呼び出したクラスが入るので，Tri.make() は Tri のインスタンスを作り，表示は Tri(3) になります。staticmethod はインスタンスから呼んでも self を受け取らないので，Tri().area(2, 3) は 6 を返します。",
+  "explanation": "classmethod の最初の引数 cls には，呼び出したクラスが入ります。`Tri.make()` では cls が Tri なので Tri のインスタンスができ，sides は Tri のクラス変数 3 です。staticmethod はインスタンスから呼んでも self を受け取らないので，`Tri().area(2, 3)` は `2 * 3` で 6 です。",
   "expl": [
     {
       "t": "p",
-      "text": "classmethod の最初の引数 **cls には，呼び出したクラス**が入ります。`Tri.make()` では cls が Tri なので Tri のインスタンスができ，sides は Tri のクラス変数 3 です。staticmethod は**インスタンスから呼んでも self を受け取らない**ので，`Tri().area(2, 3)` は 2 * 3 = 6 です。"
+      "text": "classmethod の最初の引数 **cls には，呼び出したクラス**が入ります。`Tri.make()` では cls が Tri なので Tri のインスタンスができ，sides は Tri のクラス変数 3 です。staticmethod は**インスタンスから呼んでも self を受け取らない**ので，`Tri().area(2, 3)` は `2 * 3` で 6 です。"
     },
     {
       "t": "table",
