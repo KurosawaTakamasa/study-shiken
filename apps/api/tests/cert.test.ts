@@ -877,3 +877,123 @@ describe("G検定（gk）", () => {
     expect(aib.json.attemptCount).toBe(0);
   });
 });
+
+/*
+  Python 3 実践試験（pyj。2026-12-15 の PY-4 で API に足した。docs/spec/22-python-jissen.md）。
+  G検定と同じ形で、Python の試験だけを確かめます。確かめること：
+    1. ゲストは使えない（401）
+    2. 採点の前の結果（start・single・resume）に、正解・解説が混ざらない（CLAUDE.md のルール1）。選択肢は A〜D の4つ
+    3. 提出するとサーバーで採点し、Python 3 実践試験の記録（exam = 'pyj'）として残る。マイページは本人の分だけ
+    4. 模擬試験の第1回・第2回は 40問・75分（時間はサーバーが決める）。第3回はまだない
+    5. 選択肢がコードの問題には codeChoices: true が付いて届く（画面で等幅にするため）。ない問題には付かない
+    6. 試験の取り違え：Python の操作にほかの試験の回・問題・受験を渡しても、ほかの試験の操作に Python の回・問題を渡しても見つからない
+*/
+describe("Python 3 実践試験（pyj）", () => {
+  const exam = "pyj";
+  const spec = getExamSpec(exam);
+  const member = "pyj-member";
+  const other = "pyj-other";
+  type PyQ = Q & { codeChoices?: true };
+
+  it("ゲストは Python 3 実践試験の操作も使えない（401）", async () => {
+    for (const [op, body] of OPS) {
+      const r = await api.call(op, { ...body, exam });
+      expect(r.status, op).toBe(401);
+    }
+  });
+
+  it("練習を始めると問題文だけ（4択）が返り、提出するとサーバーで採点して、Python 3 実践試験の記録として残る", async () => {
+    const r = await api.call<Started>("startCertSession", { exam, setId: "pyj-p1-01" }, member);
+    expect(r.status).toBe(200);
+    const started = r.json;
+    expect(started.exam).toBe("pyj");
+    expect(started.questions).toHaveLength(spec.practice.total);
+    expect(started.deadline).toBeNull();
+    // 正解・解説が入っていない。A〜D の4択・1つ選ぶ
+    expect(JSON.stringify(started)).not.toMatch(KEY_FIELDS);
+    expect(started.questions.every((q) => q.choices.length === 4 && q.answerCount === 1 && q.id.startsWith("pyj-"))).toBe(true);
+
+    const answers = Object.fromEntries(started.questions.map((q) => [q.id, getCertQuestion("pyj", q.id)!.answer]));
+    const s = await api.call<Submitted>("submitCertAttempt", { exam, sessionId: started.sessionId, answers }, member);
+    expect(s.status).toBe(200);
+    expect(s.json).toMatchObject({ exam: "pyj", setId: "pyj-p1-01", total: 10, correct: 10, rate: 100, passed: true });
+    // 採点のあとにだけ、正解・解説が返る
+    expect(s.json.items.every((i) => i.explanation.length > 0 && i.answer.length === 1)).toBe(true);
+    expect(await count("CertAttempt WHERE id = ? AND exam = 'pyj' AND userId = ?", s.json.attemptId, member)).toBe(1);
+    expect(await count("CertAnswerHistory WHERE attemptId = ? AND exam = 'pyj'", s.json.attemptId)).toBe(10);
+
+    // マイページ：本人の分だけ。他人には出ない
+    const mine = await api.call<MyStats>("getCertMyStats", { exam }, member);
+    expect(mine.json.exam).toBe("pyj");
+    expect(mine.json.history.some((h) => h.id === s.json.attemptId)).toBe(true);
+    expect(JSON.stringify(mine.json)).not.toMatch(KEY_FIELDS);
+    const others = await api.call<MyStats>("getCertMyStats", { exam }, other);
+    expect(others.json.attemptCount).toBe(0);
+    expect((await api.call("getCertReview", { exam, attemptId: s.json.attemptId }, other)).status).toBe(404);
+  });
+
+  it("選択肢がコードの問題には codeChoices が付いて届き、ない問題には付かない", async () => {
+    const r = await api.call<{ questions: PyQ[] }>("startCertSession", { exam, setId: "pyj-p1-01" }, member);
+    expect(r.status).toBe(200);
+    for (const q of r.json.questions) {
+      // 同梱のファイルの印と同じ（付くのは true のときだけ。false は送らない）
+      const body = getCertQuestion("pyj", q.id)!;
+      expect(q.codeChoices, q.id).toBe(body.codeChoices === true ? true : undefined);
+    }
+    // 分野1の練習 第1回には、どちらの問題もある（10問のうち5問がコードの選択肢。2026-12-15 の回の組み立て）
+    expect(r.json.questions.filter((q) => q.codeChoices === true).length).toBeGreaterThan(0);
+    expect(r.json.questions.filter((q) => q.codeChoices === undefined).length).toBeGreaterThan(0);
+  });
+
+  it("模擬試験の第1回・第2回は 40問・75分（本文の minutes・deadline は使わない）。第3回はまだない", async () => {
+    for (const setId of ["pyj-mock-01", "pyj-mock-02"]) {
+      const r = await api.call<Started>("startCertSession", { exam, setId, minutes: 9999, deadline: "2999-01-01T00:00:00.000Z" }, member);
+      expect(r.status, setId).toBe(200);
+      expect(r.json.questions).toHaveLength(40);
+      expect(r.json.minutes).toBe(75);
+      expect(Date.parse(r.json.deadline!) - Date.parse(r.json.startedAt)).toBe(75 * 60_000);
+      expect(JSON.stringify(r.json)).not.toMatch(KEY_FIELDS);
+    }
+    expect((await api.call("startCertSession", { exam, setId: "pyj-mock-03" }, member)).status).toBe(404);
+  });
+
+  it("1問ずつ：問題文だけが返り（1問ずつ選べる）、採点すると正解・解説が返って記録に残る", async () => {
+    const single = await api.call<{ questions: PyQ[]; domainCounts: Record<string, number> }>("getCertSingle", { exam, domains: [3] }, member);
+    expect(single.status).toBe(200);
+    expect(single.json.questions.length).toBeGreaterThan(0);
+    expect(single.json.questions.every((q) => q.domain === 3 && q.choices.length === 4)).toBe(true);
+    expect(JSON.stringify(single.json)).not.toMatch(KEY_FIELDS);
+    // 分野は15（Python 3 実践試験の設定どおり）
+    expect(Object.keys(single.json.domainCounts)).toHaveLength(15);
+
+    const q = single.json.questions[0];
+    expect((await api.call("submitCertSingle", { exam, questionId: q.id, answer: ["E"] }, member)).status).toBe(400);
+    const graded = await api.call<Item>("submitCertSingle", { exam, questionId: q.id, answer: ["A"] }, member);
+    expect(graded.status).toBe(200);
+    expect(graded.json.explanation.length).toBeGreaterThan(0);
+    expect(await count("CertAnswerHistory WHERE userId = ? AND exam = 'pyj' AND questionId = ?", member, q.id)).toBe(1);
+  });
+
+  it("試験の取り違え：Python の操作にほかの試験の回・問題を渡しても、ほかの試験の操作に Python の回・問題を渡しても見つからない", async () => {
+    const who = "pyj-mixup";
+    for (const setId of ["clf-p1-01", "aib-p1-01", "sc-p1-01", "gk-p1-01"]) {
+      expect((await api.call("startCertSession", { exam, setId }, who)).status, setId).toBe(404);
+    }
+    expect((await api.call("submitCertSingle", { exam, questionId: "gk-0001", answer: ["A"] }, who)).status).toBe(404);
+    for (const other of ["clf", "saa", "aib", "sc", "gk"] as const) {
+      expect((await api.call("startCertSession", { exam: other, setId: "pyj-p1-01" }, who)).status, other).toBe(404);
+      expect((await api.call("submitCertSingle", { exam: other, questionId: "pyj-0027", answer: ["A"] }, who)).status, other).toBe(404);
+    }
+    expect(await count("CertSession WHERE userId = ?", who)).toBe(0);
+    expect(await count("CertAnswerHistory WHERE userId = ?", who)).toBe(0);
+
+    // Python のセッションを、G検定として提出しても見つからない（何も書かれない）
+    const started = await api.call<Started>("startCertSession", { exam, setId: "pyj-p2-01" }, who);
+    const wrong = await api.call("submitCertAttempt", { exam: "gk", sessionId: started.json.sessionId, answers: {} }, who);
+    expect(wrong.status).toBe(404);
+    expect(await count("CertAttempt WHERE userId = ?", who)).toBe(0);
+    // G検定のマイページには、Python の記録が出ない
+    const gk = await api.call<MyStats>("getCertMyStats", { exam: "gk" }, member);
+    expect(gk.json.attemptCount).toBe(0);
+  });
+});

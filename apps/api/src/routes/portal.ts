@@ -8,7 +8,7 @@
   操作（ログインが必要。ゲストは 401）：
     POST /v1/getPortalOverview  {} … 入口のマイページの中身（apps/fe/shared/portal-overview.ts の PortalOverview）
       streak … 連続学習日数（試験をまたいで1つ。どの試験を解いても UserStats が更新される）
-      exams  … 勉強している試験ごとの状況（基本情報 → AWS AI → CLF → SAA → AIB → 情報処理安全確保支援士 SC → G検定。1問も解いていない試験は入れない）
+      exams  … 勉強している試験ごとの状況（基本情報 → AWS AI → CLF → SAA → AIB → 情報処理安全確保支援士 SC → G検定 → Python 3 実践試験。1問も解いていない試験は入れない）
       inProgress … 解いている途中の回（全部の試験をまとめて新しい順。答えた数と全部の数だけ。2026-12-06）
       homeLayout … ホームの「いま取り組んでいる試験」の並べ方（本人が選んだもの。なければ null。2026-12-14）
       examDates  … 試験ごとの受験日（近い順。2026-12-14。routes/exam-dates.ts）
@@ -31,14 +31,14 @@
     本文に userId などが入っていても使いません（使うと、他人の ID を名乗って、その人の記録を読めてしまうため）。
     今の Lambda も、画面から何も受け取らずに、AppSync が入れた sub（ログインした人の ID）で読んでいました。
 
-  ■ CLF・SAA・AIB・SC・G検定（gk。2026-12-13）は、同じ表（CertAttempt・CertAnswerHistory）に入っているので、試験ごとに exam で絞って読む
+  ■ CLF・SAA・AIB・SC・G検定（gk。2026-12-13）・Python 3 実践試験（pyj。2026-12-15）は、同じ表（CertAttempt・CertAnswerHistory）に入っているので、試験ごとに exam で絞って読む
     絞らずに読むと、CLF の記録が SAA の1枚に数えられてしまうためです（lib/cert.ts の関数が WHERE exam = ? を付けます）。
 
   ■ 読まないもの（CLAUDE.md ルール1）
     正解・解説は一切読みません。集計には、解答の記録にある「正解したかどうか」だけで足ります。
     問題のファイル（同梱の JSON）からも、回の ID・名前・番号・分野だけを使います（allAifSetRefs・allCertSetRefs・listMockSetRefs）。
 
-  ■ リンクの先の URL（env の FE_ORIGIN・AIF_ORIGIN・CLF_ORIGIN・SAA_ORIGIN・AIB_ORIGIN・SC_ORIGIN・GK_ORIGIN）
+  ■ リンクの先の URL（env の FE_ORIGIN・AIF_ORIGIN・CLF_ORIGIN・SAA_ORIGIN・AIB_ORIGIN・SC_ORIGIN・GK_ORIGIN・PYJ_ORIGIN）
     「次にやること」のリンクは、入口ではなく各試験のサイトを開くので、絶対 URL（https://〜 から書いた URL）で返します。
     環境ごとに開くべきサイトが違う（手元は開発サーバー、dev は dev 用のサイト）ので、cloudflare.config.ts が env で渡します。
     値が空のときは本番の URL を使います（設定し忘れても、本番の利用者が壊れたリンクを押すことがないように、本番を既定にしています）。
@@ -96,7 +96,7 @@ portalRoutes.post("/getPortalOverview", async (c) => {
     だれも解いていない試験があっても、解いたかどうかは記録を読むまで分からないので、ここでは全部を読みます
     （どれも「本人の行だけ」を索引で読むので、待ち時間はほとんど増えません）。
   */
-  const [feAttempts, feHistory, aifAttempts, aifHistory, clf, saa, aib, sc, gk, streakState, homeLayout, examDates, inProgressLists] = await Promise.all([
+  const [feAttempts, feHistory, aifAttempts, aifHistory, clf, saa, aib, sc, gk, pyj, streakState, homeLayout, examDates, inProgressLists] = await Promise.all([
     listOwnAttempts(db, userId),
     listHistory(db, userId),
     listOwnAifAttempts(db, userId),
@@ -107,6 +107,7 @@ portalRoutes.post("/getPortalOverview", async (c) => {
     readCertRecords(db, userId, "aib"),
     readCertRecords(db, userId, "sc"), // 情報処理安全確保支援士 科目A-2（2026-12-05）
     readCertRecords(db, userId, "gk"), // G検定（2026-12-13 の GK-4）
+    readCertRecords(db, userId, "pyj"), // Python 3 実践試験（2026-12-15 の PY-4）
     readStreak(db, userId),
     readHomeLayout(db, userId), // ホームの並べ方（2026-12-14）
     readExamDates(db, userId), // 試験ごとの受験日（2026-12-14。routes/exam-dates.ts）
@@ -119,6 +120,7 @@ portalRoutes.post("/getPortalOverview", async (c) => {
       listCertInProgress(db, userId, "aib"),
       listCertInProgress(db, userId, "sc"),
       listCertInProgress(db, userId, "gk"),
+      listCertInProgress(db, userId, "pyj"),
     ]),
   ]);
 
@@ -147,6 +149,7 @@ portalRoutes.post("/getPortalOverview", async (c) => {
     certCard("aib", aib, origins.aib),
     certCard("sc", sc, origins.sc),
     certCard("gk", gk, origins.gk),
+    certCard("pyj", pyj, origins.pyj),
   ]);
   // 途中の回のリンクは、入口ではなく各試験のサイトで開くので、そのサイトの絶対 URL にする
   overview.inProgress = mergeInProgress(inProgressLists).map((item) => withOrigin(item, origins));
@@ -254,5 +257,6 @@ function originsOf(env: Bindings): Record<keyof typeof DEFAULT_ORIGINS, string> 
     aib: pick(env.AIB_ORIGIN, DEFAULT_ORIGINS.aib),
     sc: pick(env.SC_ORIGIN, DEFAULT_ORIGINS.sc),
     gk: pick(env.GK_ORIGIN, DEFAULT_ORIGINS.gk),
+    pyj: pick(env.PYJ_ORIGIN, DEFAULT_ORIGINS.pyj),
   };
 }

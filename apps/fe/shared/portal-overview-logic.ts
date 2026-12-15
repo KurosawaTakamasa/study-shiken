@@ -68,6 +68,8 @@ export const DEFAULT_ORIGINS = {
   sc: "https://sc.study-shiken.com",
   // G検定（2026-12-13 の GK-4。docs/spec/21-g-kentei.md 1章の決定 Q1）
   gk: "https://gkentei.study-shiken.com",
+  // Python 3 エンジニア認定実践試験（2026-12-15 の PY-4。docs/spec/22-python-jissen.md の冒頭の決定 Q1）
+  pyj: "https://python-jissen.study-shiken.com",
 } as const;
 
 /**
@@ -388,10 +390,10 @@ export function certOverview(input: CertInput): PortalExamOverview | null {
     入口の画面に出るのは、入口の試験の一覧（roadmap の g-kentei）が公開（GK-6）になってから（入口の examEntry が見つけられないうちは出さない）。
   */
   /*
-    Python 3 実践試験（pyj）は、試験の設定だけ先に足した（2026-12-15 の PY-1）。G検定のはじめと同じく、
-    サイトと API を作る PY-4 までは1枚を作らない（PortalExamId に pyj を足すのは PY-4）。
+    Python 3 実践試験（pyj）も、試験の設定だけ先に足したとき（2026-12-15 の PY-1）はここで null にしていた。
+    サイトと API を作った PY-4（2026-12-15）で、G検定と同じく1枚を作るようにした（PortalExamId に pyj を足した）。
+    入口の画面に出るのは、道の pyj が公開（PY-6）になってから。
   */
-  if (spec.id === "pyj") return null;
   const exam = spec.id;
   if (attempts.length === 0 && history.length === 0) return null;
 

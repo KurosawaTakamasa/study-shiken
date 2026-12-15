@@ -5,7 +5,7 @@
   API（apps/api）の次の操作が返し、各サイトのホームの「あなたの欄」・マイページ、入口のホーム・マイページが表示します。
     listInProgressSessions … 基本情報
     listAifInProgress      … AWS AI プラクティショナー
-    listCertInProgress     … CLF・SAA・AIB・SC・G検定（試験の ID を受け取る）
+    listCertInProgress     … CLF・SAA・AIB・SC・G検定・Python 3 実践試験（試験の ID を受け取る）
     getPortalOverview      … 入口。全部の試験をまとめたものを inProgress に入れる
   API と画面で同じ形を使うため、型をここ1か所に書きます（portal-overview.ts と同じやり方。画面は相対パスでこのファイルを読みます）。
 
@@ -19,7 +19,8 @@
 
 /** 試験の ID（入口の apps/portal/src/lib/exams.ts の id と同じ） */
 // gk ＝ G検定（2026-12-13 の GK-4）。入口の一覧（roadmap）の id は "g-kentei" なので、gk だけは exams.ts の id と違う
-export type InProgressExamId = "fe" | "aif" | "clf" | "saa" | "aib" | "sc" | "gk";
+// pyj ＝ Python 3 実践試験（2026-12-15 の PY-4）。道（roadmap）の id も "pyj" で同じ
+export type InProgressExamId = "fe" | "aif" | "clf" | "saa" | "aib" | "sc" | "gk" | "pyj";
 
 /** 解いている途中の回1つ分 */
 export type InProgressItem = {

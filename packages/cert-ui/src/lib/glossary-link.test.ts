@@ -22,6 +22,23 @@ const M = buildGlossaryMatcher([
 const show = (pieces: LinkedPiece[]) => pieces.map((p) => (p.slug ? `[${p.slug}:${p.text}]` : p.bold ? `**${p.text}**` : p.text)).join("");
 
 describe("linkText", () => {
+  it("コード（`…`）の切れはリンクにせず、code の印を付けてそのまま返す（PY-4）", () => {
+    const pieces = linkText("`DH` と書くと，**DH** の意味になる。", M, new Set());
+    expect(pieces).toEqual([
+      { text: "DH", bold: false, code: true },
+      { text: " と書くと，", bold: false },
+      { text: "DH", bold: true, slug: "dh" },
+      { text: " の意味になる。", bold: false },
+    ]);
+  });
+
+  it("コードの中の ** は太字の印にしない（PY-4）", () => {
+    expect(linkText("`**kw` に入る。", M, new Set())).toEqual([
+      { text: "**kw", bold: false, code: true },
+      { text: " に入る。", bold: false },
+    ]);
+  });
+
   it("長い語を先に合わせる（公開鍵暗号方式 の中の 公開鍵暗号 を別にしない）", () => {
     expect(show(linkText("公開鍵暗号方式を使う。", M, new Set()))).toBe("[public-key:公開鍵暗号方式]を使う。");
   });

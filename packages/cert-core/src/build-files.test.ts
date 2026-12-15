@@ -5,7 +5,7 @@
 import { describe, expect, it } from "vitest";
 
 import { buildSetFiles, checkQuestionPair, type PoolFile, type SetsFile } from "./build-files";
-import { CLF, SAA, SC } from "./exam-spec";
+import { CLF, PYJ, SAA, SC } from "./exam-spec";
 import type { Label } from "./types";
 import { makeQuestion, makeQuestions, PLAN_300 } from "./test-fixtures";
 
@@ -87,6 +87,18 @@ describe("コードのかたまりを持つ問題", () => {
 
     q.body.code = { lang: "json", text: "{ Effect: Deny }" };
     expect(buildSetFiles(SAA, { bodies: [q.body], keys: [q.key], existing: [] }).errors).toEqual(["saa-0001：code：JSON として読めません"]);
+  });
+
+  it("選択肢がコードの印（codeChoices。Python 3 実践試験）は同梱のファイルに入る。印のない問題には付かない（2026-12-15 の PY-4）", () => {
+    const withMark = makeQuestion(PYJ, 1, 3, "basic");
+    withMark.body.codeChoices = true;
+    withMark.body.choices = ["print(1)", "print(2)", "print(3)", "print(4)"];
+    const plain = makeQuestion(PYJ, 2, 3, "basic");
+    const r = buildSetFiles(PYJ, { bodies: [withMark.body, plain.body], keys: [withMark.key, plain.key], existing: [] });
+    expect(r.errors).toEqual([]);
+    const pool = JSON.parse(r.poolJson) as PoolFile;
+    expect(pool.questions["pyj-0001"].codeChoices).toBe(true);
+    expect(pool.questions["pyj-0002"]).not.toHaveProperty("codeChoices");
   });
 });
 

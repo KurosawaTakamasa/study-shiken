@@ -18,12 +18,14 @@
       この部品は CLF・SAA・AIB の3つのサイトで共有する（packages/cert-ui）ので、どのサイトのものかを外から教えてもらう形にした。
       サーバーアクションは、サーバーの部品（回のページ）からブラウザの部品へ props で渡せる（Next.js のしくみ）。
     - 問題文の下に、コードのかたまり（q.code。SAA の JSON のポリシーなど）を等幅で出す（CodeBlockView）。
-  ■ 本番の CBT の道具（2026-12-14 開発者の依頼。AWS の試験だけ。CBT_TOOL_EXAMS）
+  ■ 本番の CBT の道具（2026-12-14 開発者の依頼。AWS の試験と Python 3 実践試験。CBT_TOOL_EXAMS）
     - 画面の左上に「マーカー」（色を選べる）「打ち消し線」「メモ」、右上に「画面の色」のプルダウン（packages/ui/src/cbt/CbtTools.tsx）
     - 問題文・選択肢の文字をなぞって選び、ボタンを押すと引ける。選択肢は、選ぶボタン（記号）と文を分けて並べる
   ■ 情報処理安全確保支援士（SC）のための変更（2026-12-05）
     - 選択肢の記号は、試験の設定の labels（AWS は A〜E、SC は ア〜エ）から出す。押したときに保存・送信する記号も同じ
     - 問題文の下に、表・コード（q.blocks）を出す（QuestionBlocksView）。過去問なら問題の上に出典（q.source）を出す
+  ■ Python 3 実践試験のための変更（2026-12-15 の PY-4）
+    - 選択肢がコードの問題（q.codeChoices）は、選択肢を等幅・折り返さず・その中だけ横にスクロールで出す（ChoiceText・AnnotatedChoice の code）
 
   ■ 正解はブラウザに先に来ない
     始めるときは「問題文だけ」が返ります。正解と解説は、提出したときの結果で初めて届きます（CLAUDE.md のルール1）。
@@ -54,6 +56,7 @@ import { fetchResume, saveSession, startSession, submitAttempt, type ResumableSe
 import type { GradedExam, StartedExam } from "../lib/guest.server";
 import { formatClock, remainingSeconds } from "../lib/timer";
 import { useAuthStatus } from "../lib/use-auth-status";
+import { ChoiceText } from "./ChoiceText";
 import { CodeBlockView } from "./CodeBlockView";
 import { PastSourceNote, QuestionBlocksView } from "./ExplanationView";
 import { ResultView, type DomainLinks } from "./ResultView";
@@ -71,10 +74,12 @@ export type GuestActions = {
 
 /**
  * 解答画面に、マーカー・打ち消し線・メモ・画面の色の道具を出す試験（2026-12-14 開発者の依頼）。
- * AWS の本番の試験（テストセンターの CBT）の画面に合わせたものなので、AWS の試験だけ。
+ * AWS の本番の試験（テストセンターの CBT）の画面に合わせたもの。
+ * Python 3 実践試験（pyj）も、本番がテストセンターのパソコンで受ける CBT なので出す（2026-12-15 の PY-4。開発者の決定 Q6。
+ * docs/spec/22-python-jissen.md）。本番では筆記用具・メモ帳を持ち込めないので、画面の中のメモの道具が役に立つ。
  * 支援士・G検定は本番の画面が違うので、出さない（packages/ui/src/cbt/CbtTools.tsx）。
  */
-const CBT_TOOL_EXAMS: readonly ExamId[] = ["clf", "saa", "aib"];
+const CBT_TOOL_EXAMS: readonly ExamId[] = ["clf", "saa", "aib", "pyj"];
 
 /** 途中保存までの待ち時間（ミリ秒）。選ぶたびにすぐ送ると通信が多すぎるので、選び終わって少し待ってから送る */
 const SAVE_DELAY_MS = 1500;
@@ -457,7 +462,12 @@ export function ExamRunner({
   return (
     // data-focus-screen ＝ 問題を解く画面の印。この画面では、暗い表示と下のタブバーを使わない（本番の CBT に近い見た目のまま。packages/ui/src/mobile.css）
     <div className="grid gap-4 lg:grid-cols-[1fr_14rem]" data-focus-screen>
-      <div>
+      {/*
+        min-w-0：格子（grid）の中の箱は、ふつうは中身の幅より狭くならない（min-width: auto）。
+        横にスクロールさせたい長いコード（問題文のコード・コードの選択肢。Python 3 実践試験）があると、
+        箱がコードの幅まで広がって、スマホでページごと横にはみ出していたので、狭くなれるようにする（2026-12-15。PY-4）
+      */}
+      <div className="min-w-0">
         {/*
           上の帯：何問目か・残り時間・解答済みの数。
           スマホでは画面の上に貼り付ける（max-sm:sticky top-0）。-mx-4 と px-4 で、帯の背景を画面の端まで広げる
@@ -517,7 +527,16 @@ export function ExamRunner({
                 // AWS の試験：選択肢の文も、なぞって選んでマーカー・打ち消し線を引ける形（packages/ui/src/cbt/CbtTools.tsx）
                 return (
                   <li key={label}>
-                    <AnnotatedChoice label={label} text={c} field={`c${i}`} on={on} onToggle={() => toggle(label)} list={tools.list} />
+                    <AnnotatedChoice
+                      label={label}
+                      text={c}
+                      field={`c${i}`}
+                      on={on}
+                      onToggle={() => toggle(label)}
+                      list={tools.list}
+                      // 選択肢がコードの問題（Python 3 実践試験の codeChoices）は、等幅・折り返さず・横にスクロール
+                      code={q.codeChoices === true}
+                    />
                   </li>
                 );
               }
@@ -537,7 +556,8 @@ export function ExamRunner({
                     }`}
                   >
                     <span className="font-bold">{on ? "✓" : ""}{label}</span>
-                    <span className="jp-text min-w-0 break-words">{c}</span>
+                    {/* 選択肢がコードの問題（codeChoices）は等幅で出す（ChoiceText。いまは CBT の道具を出す試験だけにあるが、念のため） */}
+                    <ChoiceText text={c} code={q.codeChoices === true} />
                   </button>
                 </li>
               );

@@ -20,6 +20,7 @@
     "./leave-guard": "./src/leave-guard.ts",
     "./Tabs": "./src/Tabs.tsx",
     "./table-layout": "./src/table-layout.ts",
+    "./choice-text": "./src/choice-text.ts",
     "./CheckTiles": "./src/CheckTiles.tsx",
     "./UnansweredOrderChoice": "./src/UnansweredOrderChoice.tsx",
     "./ErrorView": "./src/ErrorView.tsx",

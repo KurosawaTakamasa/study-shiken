@@ -87,6 +87,8 @@ export function toPublic(q: PoolQuestion): PublicQuestion {
     ...(q.source ? { source: q.source } : {}),
     choices: q.choices,
     answerCount: q.answerCount,
+    // 選択肢がコードの印（Python 3 実践試験の一部の問題だけ。画面が選択肢を等幅で出すのに使う。2026-12-15 の PY-4）
+    ...(q.codeChoices ? { codeChoices: true as const } : {}),
   };
 }
 

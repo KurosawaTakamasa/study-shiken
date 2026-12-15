@@ -33,6 +33,8 @@ const EXAM_CARD_TOP: Record<string, string> = {
   saa: "border-t-exam-saa",
   aib: "border-t-exam-aib",
   "g-kentei": "border-t-exam-gk",
+  // Python 3 実践試験（2026-12-15 の PY-4。道の id も "pyj"）。公開（PY-6）までは準備中なので、カードは出ない
+  pyj: "border-t-exam-pyj",
   joho1: "border-t-exam-joho1",
   bio: "border-t-exam-bio",
 };

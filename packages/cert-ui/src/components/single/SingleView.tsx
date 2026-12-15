@@ -50,6 +50,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { fetchSingle, submitSingle, type SingleBatch } from "../../lib/backend";
 import { parseAppliedQuery, parseOrderQuery, parseShuffleQuery, type SingleLogItem } from "../../lib/single-ui";
 import { useAuthStatus } from "../../lib/use-auth-status";
+import { ChoiceText } from "../ChoiceText";
 import { CodeBlockView } from "../CodeBlockView";
 import { PastSourceNote, QuestionBlocksView } from "../ExplanationView";
 import { AnswerSections } from "../ExplanationView";
@@ -609,11 +610,11 @@ export function SingleView({ exam }: { exam: ExamId }) {
                       {on ? "✓" : ""}
                       {label}
                     </span>
-                    <span className="jp-text min-w-0 break-words">
-                      {c}
+                    {/* 選択肢がコードの問題（Python 3 実践試験の codeChoices）は、等幅・折り返さず・横にスクロール（ChoiceText） */}
+                    <ChoiceText text={c} code={q.codeChoices === true}>
                       {/* 正解は色だけでなく文字でも示す */}
                       {graded && isAns && <span className="ml-1 font-bold text-ok">（正解）</span>}
-                    </span>
+                    </ChoiceText>
                   </button>
                 </li>
               );

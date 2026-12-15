@@ -104,10 +104,10 @@ async function insertAifAttempt(
   );
 }
 
-/** AWS 認定（CLF・SAA・AIB）と情報処理安全確保支援士（SC）・G検定（GK）の受験を1回分入れる。どの行にも試験の ID（exam）を入れる */
+/** AWS 認定（CLF・SAA・AIB）と情報処理安全確保支援士（SC）・G検定（GK）・Python 3 実践試験（PYJ）の受験を1回分入れる。どの行にも試験の ID（exam）を入れる */
 async function insertCertAttempt(
   userId: string,
-  exam: "clf" | "saa" | "aib" | "sc" | "gk",
+  exam: "clf" | "saa" | "aib" | "sc" | "gk" | "pyj",
   setId: string,
   mode: "mock" | "practice",
   domain: number,
@@ -194,6 +194,12 @@ beforeAll(async () => {
     G検定は回のファイルがある（模擬試験1回・練習14回）ので、「次にやること」に G検定の回が出る。
   */
   await insertCertAttempt("p-gk", "gk", "gk-p3-01", "practice", 3, 6, 10);
+
+  /*
+    Python 3 実践試験だけ（分野3の練習 第1回を10問・6問正解。2026-12-15 の PY-4）。
+    回のファイルがある（模擬試験2回・練習16回）ので、「次にやること」に Python の回が出る。
+  */
+  await insertCertAttempt("p-pyj", "pyj", "pyj-p3-01", "practice", 3, 6, 10);
 
   // 全部（4つの試験を少しずつ。連続学習日数は1つ）
   await insertFeSingle("p-all", FE_QUESTION, false);
@@ -363,6 +369,24 @@ describe("G検定（GK。2026-12-13 の GK-4）", () => {
       "http://localhost:3009/single",
       "http://localhost:3009/sets/gk-p3-02",
       "http://localhost:3009/sets/gk-mock-01",
+    ]);
+    expect(JSON.stringify(o)).not.toMatch(KEY_FIELDS);
+  });
+});
+
+describe("Python 3 実践試験（PYJ。2026-12-15 の PY-4）", () => {
+  it("Python だけ解いた人は、Python の1枚だけ。分野の名前は15分野のもの。リンクは Python のサイト（PYJ_ORIGIN）だけ", async () => {
+    const o = await overviewOf("p-pyj");
+    expect(o.exams.map((e) => e.exam)).toEqual(["pyj"]);
+    const pyj = card(o, "pyj");
+    expect(pyj).toMatchObject({ answeredCount: 10, attemptCount: 1, recentRate: 60, pass: null });
+    expect(pyj.weak).toEqual({ label: "Pythonの言語仕様", rate: 60 });
+    // 次にやることは Python の回だけ（手元の Python のサイトは 3010 番）
+    // （間違えた問題の解き直し → 苦手な分野3の練習の、まだ受けていない第2回 → 模擬試験の第1回）
+    expect(pyj.next.map((n) => n.href)).toEqual([
+      "http://localhost:3010/single",
+      "http://localhost:3010/sets/pyj-p3-02",
+      "http://localhost:3010/sets/pyj-mock-01",
     ]);
     expect(JSON.stringify(o)).not.toMatch(KEY_FIELDS);
   });

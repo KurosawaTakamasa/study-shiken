@@ -178,7 +178,7 @@ export async function listAifInProgress(db: D1Database, userId: string, now = ne
 }
 
 /**
- * 本人の、AWS 認定（CLF・SAA・AIB）・支援士（SC）のうち1つの試験の、解いている途中の回。
+ * 本人の、AWS 認定（CLF・SAA・AIB）・支援士（SC）・G検定・Python 3 実践試験のうち1つの試験の、解いている途中の回。
  *
  * @param db D1 のデータベース
  * @param userId 本人の ID
@@ -186,9 +186,11 @@ export async function listAifInProgress(db: D1Database, userId: string, now = ne
  * @param now 今の時刻
  */
 export async function listCertInProgress(db: D1Database, userId: string, exam: ExamId, now = new Date()): Promise<InProgressItem[]> {
-  // G検定（gk）は、試験の設定だけ先に足した（2026-12-12）。API で出すのはサイトを作るとき（docs/spec/21-g-kentei.md の GK-4）
-  // Python 3 実践試験（pyj。2026-12-15）も同じく設定だけ先に足した。API で出すのは PY-4（docs/spec/22-python-jissen.md）
-  if (exam === "gk" || exam === "pyj") return [];
+  /*
+    G検定（gk）と Python 3 実践試験（pyj）は、試験の設定だけ先に足したとき（2026-12-12・2026-12-15 の PY-1）、ここで空にしていた。
+    サイトと API を作った PY-4（2026-12-15）で、この行を消した（ほかの試験と同じく、途中の回を返す）。
+    G検定の行は GK-4 で消し忘れていて、G検定の「解いている途中」が入口とサイトに出ていなかったので、一緒に消した。
+  */
   const { results } = await db
     .prepare(`SELECT ${COLUMNS} FROM CertSession WHERE userId = ? AND exam = ? AND status = 'in_progress' ORDER BY startedAt DESC`)
     .bind(userId, exam)

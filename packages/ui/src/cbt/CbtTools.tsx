@@ -8,6 +8,7 @@
     - メモが書ける
     - 画面の右上のプルダウンで、地の色と文字の色の組み合わせを選べる
   このファイルは、AWS の4つのサイト（AWS AI・CLF・SAA・AIB）の解答画面（ExamRunner）から使う。
+  Python 3 実践試験（2026-12-15 の PY-4）も、本番が CBT（テストセンターのパソコンで受ける試験）なので使う（開発者の決定 Q6）（packages/cert-ui の ExamRunner の CBT_TOOL_EXAMS）。
 
   ■ 覚えておく場所
     マーカー・打ち消し線・メモ … その回を解いているあいだだけ（画面の中の状態）。提出・読み込み直しで消える
@@ -15,6 +16,8 @@
     画面の色                   … その端末の localStorage（color-scheme.ts）。次に解くときも同じ色
 */
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+
+import { CODE_CHOICE_TEXT_CLASS } from "../choice-text";
 
 import {
   MARKER_COLORS,
@@ -191,21 +194,26 @@ function offsetIn(el: HTMLElement, node: Node, offset: number): number {
  * @param props.field フィールドの名前（問題文は "q"、選択肢は "c0"…）
  * @param props.list 印の一覧
  * @param props.className 文の要素に付けるクラス
+ * @param props.code 文がコードか（true なら、外側の要素を <code> にする。2026-12-15。Python 3 実践試験のコードの選択肢）
  */
 export function AnnotatedText({
   text,
   field,
   list,
   className = "",
+  code = false,
 }: {
   text: string;
   field: string;
   list: readonly Annotation[];
   className?: string;
+  code?: boolean;
 }) {
+  // コードの文は <code>（「これはコード」という意味の HTML の要素）で包む。data-code-choice は E2E のテストが探す印
+  const Tag = code ? "code" : "span";
   return (
     // select-text ＝ ボタンの中などでも、文字をなぞって選べるようにする
-    <span data-anno-field={field} className={`select-text ${className}`}>
+    <Tag data-anno-field={field} {...(code ? { "data-code-choice": "" } : {})} className={`select-text ${className}`}>
       {segmentsOf(text, field, list).map((s, i) => {
         if (!s.marker && !s.strike) return s.text;
         const style: CSSProperties | undefined = s.marker ? { backgroundColor: MARKER_BG[s.marker], color: "#111111" } : undefined;
@@ -221,7 +229,7 @@ export function AnnotatedText({
           </s>
         );
       })}
-    </span>
+    </Tag>
   );
 }
 
@@ -236,6 +244,7 @@ export function AnnotatedText({
  * @param props.on 選んでいるか
  * @param props.onToggle 押したときの処理
  * @param props.list 印の一覧
+ * @param props.code 選択肢がコードか（Python 3 実践試験の codeChoices。2026-12-15）。true なら等幅・折り返さず・横にスクロール（../choice-text.ts）
  */
 export function AnnotatedChoice({
   label,
@@ -244,6 +253,7 @@ export function AnnotatedChoice({
   on,
   onToggle,
   list,
+  code = false,
 }: {
   label: string;
   text: string;
@@ -251,6 +261,7 @@ export function AnnotatedChoice({
   on: boolean;
   onToggle: () => void;
   list: readonly Annotation[];
+  code?: boolean;
 }) {
   return (
     <div
@@ -273,14 +284,15 @@ export function AnnotatedChoice({
       {/* aria-hidden ＝ 文はボタンの名前で読むので、二重に読まないようにする */}
       <span
         aria-hidden="true"
-        className="jp-text min-w-0 flex-1 cursor-pointer break-words"
+        className={`${code ? "min-w-0" : "jp-text min-w-0 break-words"} flex-1 cursor-pointer`}
         onClick={() => {
           // なぞって文字を選んで手を離したときにも「押した」と届くので、そのときは選ばない
           if (window.getSelection()?.isCollapsed === false) return;
           onToggle();
         }}
       >
-        <AnnotatedText text={text} field={field} list={list} />
+        {/* コードの選択肢は、等幅・折り返さず・その中だけ横にスクロール（../choice-text.ts の説明） */}
+        <AnnotatedText text={text} field={field} list={list} className={code ? CODE_CHOICE_TEXT_CLASS : ""} code={code} />
       </span>
     </div>
   );

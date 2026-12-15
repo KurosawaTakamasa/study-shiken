@@ -58,6 +58,8 @@ export type Bindings = {
   SC_ORIGIN: string;
   /** G検定のサイトの URL（2026-12-13 の GK-4。本番は https://gkentei.study-shiken.com） */
   GK_ORIGIN: string;
+  /** Python 3 実践試験のサイトの URL（2026-12-15 の PY-4。本番は https://python-jissen.study-shiken.com） */
+  PYJ_ORIGIN: string;
   /** X に「今日の1問」を自動で投稿するか（"true" のときだけ。切り替え〈CF-10〉までは今の AWS が投稿するので "false"。CF-7） */
   SNS_POST_ENABLED?: string;
   /** 秘密：X の API の4つの鍵（自動で投稿するときだけ要る。CF-7） */

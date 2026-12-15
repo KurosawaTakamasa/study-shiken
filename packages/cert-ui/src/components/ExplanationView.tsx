@@ -13,6 +13,8 @@
     文字は、すべて React に書き出してもらいます（{text} のように書くと、< や > は自動で無害な文字になる）。
     HTML の文字列を流し込む dangerouslySetInnerHTML は使いません。太字（**…**）も、
     splitBold で「ふつう／太字」の部分に分けてから、<strong> で包んでいます。
+    2026-12-15（Python 3 実践試験 PY-4）から、コード（`…`）も分ける splitInline を使い、コードは等幅の <code> で包みます。
+    コードの中の ** は太字の印にしません（Python の `**kwargs` などをそのまま見せるため）。
 
   ■ 図の描き方
     流れの図（flow）と入れ子の図（nest）は、SVG ではなく、四角い枠（div）と矢印の文字（→・↓）で描きます。
@@ -47,7 +49,7 @@
     リンクの文字も React に書き出してもらうので、HTML の文字列を流し込むことはありません。
 */
 
-import { splitBold, type CertExplBlock, type SeqExplBlock, type TermsExplBlock } from "@study-shiken/cert-core/explanation";
+import { splitInline, type CertExplBlock, type SeqExplBlock, type TermsExplBlock } from "@study-shiken/cert-core/explanation";
 import type { PastSource, QuestionBlock } from "@study-shiken/cert-core/types";
 import { analyzeTable, bodyCellClass, headCellClass } from "@study-shiken/ui/table-layout";
 
@@ -73,6 +75,7 @@ const TERM_LINK_CLASS =
 function TermLink({ piece, config }: { piece: LinkedPiece; config: GlossaryLinkConfig }) {
   const text = piece.bold ? <strong className="font-bold">{piece.text}</strong> : piece.text;
   return (
+    // （コードの切れは planExplLinks でリンクにしないので、ここに来るのはふつうの字か太字だけ）
     <a
       href={`${config.basePath}/${piece.slug}`}
       className={TERM_LINK_CLASS}
@@ -88,7 +91,32 @@ function TermLink({ piece, config }: { piece: LinkedPiece; config: GlossaryLinkC
 }
 
 /**
- * 文の中の **太字** を太字にして表示する。
+ * 文の中のコード（`…`）の見た目。等幅の字にし、うすい地の色でほかの文字と見分けられるようにする。
+ * 長いコードでも、スマホの幅をはみ出さないように、どこでも折り返せるようにしている（overflow-wrap: anywhere）。
+ */
+const INLINE_CODE_CLASS = "rounded bg-slate-100 px-1 font-mono text-[0.92em] text-ink [overflow-wrap:anywhere]";
+
+/**
+ * 文の一切れ（ふつう・太字・コード）を描く。太字の中のコード（例：「**`__cause__` 属性**」）は、太字の <code> になる。
+ *
+ * @param props.text 切れの文字
+ * @param props.bold 太字か
+ * @param props.code コードか
+ */
+function PieceText({ text, bold, code }: { text: string; bold: boolean; code?: boolean }) {
+  const inner = code ? (
+    <code className={INLINE_CODE_CLASS} data-inline-code="">
+      {text}
+    </code>
+  ) : (
+    text
+  );
+  return bold ? <strong className="font-bold text-navy">{inner}</strong> : <span>{inner}</span>;
+}
+
+/**
+ * 文の中の **太字** を太字に、`コード` を等幅の <code> にして表示する（2026-12-15 から splitInline。PY-4）。
+ * バッククォートのない文（Python 以外の試験の解説）は、今までの splitBold と同じ切れ方・同じ見た目になる。
  * 用語のリンクの場所（links と at）が渡され、その文の切れ方が決まっていれば、用語のところをリンクにする。
  *
  * @param props.text 文
@@ -101,30 +129,16 @@ function Inline({ text, links, at }: { text: string; links?: Links; at?: string 
     return (
       <>
         {pieces.map((p, i) =>
-          p.slug ? (
-            <TermLink key={i} piece={p} config={links.config} />
-          ) : p.bold ? (
-            <strong key={i} className="font-bold text-navy">
-              {p.text}
-            </strong>
-          ) : (
-            <span key={i}>{p.text}</span>
-          ),
+          p.slug ? <TermLink key={i} piece={p} config={links.config} /> : <PieceText key={i} text={p.text} bold={p.bold} code={p.code} />,
         )}
       </>
     );
   }
   return (
     <>
-      {splitBold(text).map((part, i) =>
-        part.bold ? (
-          <strong key={i} className="font-bold text-navy">
-            {part.text}
-          </strong>
-        ) : (
-          <span key={i}>{part.text}</span>
-        ),
-      )}
+      {splitInline(text).map((part, i) => (
+        <PieceText key={i} text={part.text} bold={part.bold} code={part.code} />
+      ))}
     </>
   );
 }
@@ -576,7 +590,12 @@ export function AnswerSections({
               <ul className="list-disc space-y-1 pl-5 leading-relaxed max-sm:pl-4">
                 {choiceNotes.map(([label, note]) => (
                   <li key={label}>
-                    {label}：{note}
+                    {label}：
+                    {/*
+                      コード（`…`）を含む説明（Python 3 実践試験）だけ、コードを等幅にして出す（2026-12-15。PY-4）。
+                      ほかの試験の説明は、今までどおり文字のまま出す（SC の説明には ** の入った文があり、見た目を変えないため）
+                    */}
+                    {note.includes("`") ? <Inline text={note} /> : note}
                   </li>
                 ))}
               </ul>

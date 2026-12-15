@@ -295,6 +295,8 @@ describe("portalOverview（まとめ）", () => {
       sc: "https://sc.study-shiken.com",
       // G検定（2026-12-13 の GK-4）。住所は試験の ID の gk ではなく gkentei
       gk: "https://gkentei.study-shiken.com",
+      // Python 3 実践試験（2026-12-15 の PY-4）。住所は試験の ID の pyj ではなく python-jissen
+      pyj: "https://python-jissen.study-shiken.com",
     });
   });
 });

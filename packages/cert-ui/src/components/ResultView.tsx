@@ -49,6 +49,7 @@ import { NextSteps } from "@study-shiken/ui/NextSteps";
 import { PromoSlot } from "@study-shiken/ui/PromoSlot";
 import { ReviewArticles } from "@study-shiken/ui/ReviewArticles";
 
+import { ChoiceText } from "./ChoiceText";
 import { CodeBlockView } from "./CodeBlockView";
 import { AnswerSections, PastSourceNote, QuestionBlocksView } from "./ExplanationView";
 import { useGlossaryLinks } from "./GlossaryLinks";
@@ -304,9 +305,22 @@ export function ResultView({
                         const picked = item.selected.includes(label);
                         return (
                           <li key={label} className={isAns ? "font-bold text-ok" : ""}>
-                            {label}. {c}
-                            {isAns && "（正解）"}
-                            {picked && "（あなたの解答）"}
+                            {q.codeChoices ? (
+                              // 選択肢がコードの問題（Python 3 実践試験の codeChoices）：記号の右に、等幅・折り返さず・横にスクロールで出す（ChoiceText）
+                              <span className="flex gap-1">
+                                <span className="shrink-0">{label}.</span>
+                                <ChoiceText text={c} code>
+                                  {isAns && "（正解）"}
+                                  {picked && "（あなたの解答）"}
+                                </ChoiceText>
+                              </span>
+                            ) : (
+                              <>
+                                {label}. {c}
+                                {isAns && "（正解）"}
+                                {picked && "（あなたの解答）"}
+                              </>
+                            )}
                           </li>
                         );
                       })}

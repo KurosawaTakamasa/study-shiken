@@ -44,7 +44,19 @@ const PRODUCTION_D1_ID = "03a1a2d5-8f5b-495f-bb0f-541f3b11203f";
 const DEV_WORKERS_DEV = process.env.DEV_WORKERS_DEV ?? "";
 
 /** 3つの置き場所（手元・dev・本番）ごとの、画面のサイトの URL */
-type Sites = { portal: string; fe: string; aif: string; joho1: string; bio: string; clf: string; saa: string; aib: string; sc: string; gk: string };
+type Sites = {
+  portal: string;
+  fe: string;
+  aif: string;
+  joho1: string;
+  bio: string;
+  clf: string;
+  saa: string;
+  aib: string;
+  sc: string;
+  gk: string;
+  pyj: string;
+};
 
 const LOCAL_SITES: Sites = {
   portal: "http://localhost:3002",
@@ -58,6 +70,7 @@ const LOCAL_SITES: Sites = {
   aib: "http://localhost:3007", // AI Business Strategist（2026-12-03。docs/spec/16-aws-aib.md）
   sc: "http://localhost:3008", // 情報処理安全確保支援士 科目A-2（2026-12-05。docs/spec/15-sc.md）
   gk: "http://localhost:3009", // G検定（2026-12-13 の GK-4。docs/spec/21-g-kentei.md）
+  pyj: "http://localhost:3010", // Python 3 実践試験（2026-12-15 の PY-4。docs/spec/22-python-jissen.md）
 };
 const DEV_SITES: Sites = {
   portal: `https://study-shiken-portal-dev.${DEV_WORKERS_DEV}`,
@@ -70,6 +83,7 @@ const DEV_SITES: Sites = {
   aib: `https://study-shiken-aib-dev.${DEV_WORKERS_DEV}`,
   sc: `https://study-shiken-sc-dev.${DEV_WORKERS_DEV}`,
   gk: `https://study-shiken-gk-dev.${DEV_WORKERS_DEV}`,
+  pyj: `https://study-shiken-pyj-dev.${DEV_WORKERS_DEV}`,
 };
 const PRODUCTION_SITES: Sites = {
   portal: "https://study-shiken.com",
@@ -86,6 +100,11 @@ const PRODUCTION_SITES: Sites = {
     この住所を Worker に割り当てるのは開発者の手作業（GK-6 の公開のとき）。それまでは、この URL を開いても何も出ない
   */
   gk: "https://gkentei.study-shiken.com",
+  /*
+    Python 3 実践試験（2026-12-15 の PY-4）。住所は「python-jissen」（試験の ID の pyj ではない。22-python-jissen.md の冒頭の決定 Q1）。
+    この住所を Worker に割り当てるのは開発者の手作業（PY-6 の公開のとき）。それまでは、この URL を開いても何も出ない
+  */
+  pyj: "https://python-jissen.study-shiken.com",
 };
 
 /*
@@ -153,6 +172,7 @@ export default defineConfig(({ mode }) => {
         AIB_ORIGIN: bindings.text(sites.aib),
         SC_ORIGIN: bindings.text(sites.sc),
         GK_ORIGIN: bindings.text(sites.gk),
+        PYJ_ORIGIN: bindings.text(sites.pyj),
         /*
           X への自動の投稿（src/scheduled/sns-daily-post.ts）。切り替え（CF-10）までは今の AWS の Lambda が毎朝投稿しているので、
           ここも投稿すると同じ問題が2回投稿される。切り替えの日に、AWS の投稿を止めてから本番だけ "true" にする（dev はずっと "false"）

@@ -83,6 +83,13 @@ export const SC_PASS_NOTE = "本番の科目A-2 は100点満点で60点以上が
 export const GK_PASS_NOTE = "G検定の本番の合格基準は公開されていません。このサイトでは、正答率 70% を目安にしています。";
 
 /**
+ * Python 3 実践試験の目安についての注記（2026-12-15 の PY-4。docs/research/python-jissen/official-facts.md）。
+ * この試験は、合格ライン（正答率 70%・1000点中 700点）が公式に公開されているので、それと同じ値を目安にしていることを書く。
+ * AWS の「換算スコア」の文（awsPassNote）は、この試験には合わないので使わない。
+ */
+export const PYJ_PASS_NOTE = "本番の合格ラインは正答率 70%（1000点中 700点）と公開されています。このサイトでも、正答率 70% を目安にしています。";
+
+/**
  * AWS 認定（AWS AI・CLF・SAA・AIB）の目安についての注記。
  * 2026-12-06 までは「本番の 700/1000」と全部の AWS の試験で同じ数字を出していたが、SAA の本番の合格スコアは 720 なので、
  * 試験ごとの値（API が返す scaledPassScore。値は試験の設定 ExamSpec と AWS AI の定数に持つ）を入れるようにした（H-1）。
@@ -104,8 +111,17 @@ export function awsPassNote(scaledPassScore: number | undefined): string {
  * @returns 注記の文
  */
 function passNote(exam: PortalExamId, pass: NonNullable<PortalExamOverview["pass"]>): string {
-  // G検定（gk）は AWS の「換算スコア」の文にしない（本番の合格基準が公開されていないため。GK_PASS_NOTE）
-  const specific = exam === "fe" ? FE_PASS_NOTE : exam === "sc" ? SC_PASS_NOTE : exam === "gk" ? GK_PASS_NOTE : awsPassNote(pass.scaledPassScore);
+  // G検定（gk）・Python 3 実践試験（pyj）は AWS の「換算スコア」の文にしない（GK_PASS_NOTE・PYJ_PASS_NOTE）
+  const specific =
+    exam === "fe"
+      ? FE_PASS_NOTE
+      : exam === "sc"
+        ? SC_PASS_NOTE
+        : exam === "gk"
+          ? GK_PASS_NOTE
+          : exam === "pyj"
+            ? PYJ_PASS_NOTE
+            : awsPassNote(pass.scaledPassScore);
   return `${PASS_NOT_OFFICIAL}${specific}`;
 }
 
@@ -181,6 +197,7 @@ const SHORT_LABELS: Record<PortalExamId, string> = {
   saa: "SAA",
   aib: "AIB",
   gk: "G検定", // 2026-12-13 の GK-4
+  pyj: "Python 実践", // 2026-12-15 の PY-4
 };
 
 /**
@@ -215,7 +232,8 @@ export function examMyPageUrl(entry: ExamEntry): string {
  * 共通テスト（情報Ⅰ・生物基礎）は登録なしで使うサイトで、記録はその端末の中だけなので、ここには入りません。
  */
 // gk（G検定。2026-12-13）は記録が残る。入口の一覧の id は "g-kentei" なので、examIdOfRoadmap で "gk" に読みかえてから調べる
-const RECORDED: Record<PortalExamId, true> = { fe: true, sc: true, clf: true, aif: true, saa: true, aib: true, gk: true };
+// pyj（Python 3 実践試験。2026-12-15 の PY-4）も記録が残る。道の id も "pyj"。公開（PY-6）までは道で planned なので、入口には出ない
+const RECORDED: Record<PortalExamId, true> = { fe: true, sc: true, clf: true, aif: true, saa: true, aib: true, gk: true, pyj: true };
 
 /**
  * その試験の記録がアカウントに残るか（＝入口のマイページに出せる試験か）。
@@ -342,14 +360,14 @@ export function examLook(entry: ExamEntry): { mark: string; color: string; exam:
 
 /**
  * 記録の試験の ID を、ページの絵柄（packages/ui の ExamArt）の模様の名前にする（2026-12-13 の GK-4）。
- * G検定（gk）は、まだ絵柄の模様がない（packages/cert-ui の artMotifOf と同じ）ので undefined（模様なしで出す）。
+ * G検定（gk）・Python 3 実践試験（pyj。2026-12-15）は、まだ絵柄の模様がない（packages/cert-ui の artMotifOf と同じ）ので undefined（模様なしで出す）。
  * ほかの試験は、記録の ID と模様の名前が同じ文字。
  *
  * @param exam 記録の試験の ID
  * @returns 模様の名前。ない試験は undefined
  */
 export function artMotifOfExam(exam: PortalExamId): ArtMotif | undefined {
-  return exam === "gk" ? undefined : exam;
+  return exam === "gk" || exam === "pyj" ? undefined : exam;
 }
 
 /**

@@ -76,6 +76,9 @@
   --color-exam-aib-ink: #546c0b;
   --color-exam-gk: #d4a017; /*       G検定 … 山吹（2026-12-13 の GK-4。AWS の試験ではないので黄色の系統を使える。brand.md の 8章） */
   --color-exam-gk-ink: #7d5c00;
+  /* Python 3 実践試験 … 飴色（2026-12-15 の PY-4。仮の色。Python の公式のロゴの青と黄には寄せず、まだ使っていない茶の系統にした。brand.md の 8章） */
+  --color-exam-pyj: #b5762f;
+  --color-exam-pyj-ink: #8a5418;
   --color-exam-joho1: #e0607a; /*    共通テスト 情報Ⅰ … 珊瑚 */
   --color-exam-joho1-ink: #b23652;
   --color-exam-bio: #3fa156; /*      高校生物 … 緑 */

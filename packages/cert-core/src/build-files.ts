@@ -36,8 +36,12 @@ import { checkCode, checkQuestionBlocks, USABLE_STATUSES, type QuestionBody, typ
  * Lambda に同梱する1問分（画面に出す部分と、正解・解説）。
  * blocks（問題文の表・コード）と source（過去問の出典）は SC の問題だけにある（2026-12-05）。
  * applied（応用問題の印）は応用問題だけにある（2026-12-09。1問ずつのモードで「応用問題だけ」に絞るのに API が使う）。
+ * codeChoices（選択肢がコードの印）は Python 3 実践試験の一部の問題だけにある（2026-12-15 の PY-4。画面が選択肢を等幅の字で出すのに使う）。
  */
-export type PoolQuestion = Pick<QuestionBody, "id" | "domain" | "topic" | "question" | "applied" | "code" | "blocks" | "source" | "choices" | "answerCount"> &
+export type PoolQuestion = Pick<
+  QuestionBody,
+  "id" | "domain" | "topic" | "question" | "applied" | "code" | "blocks" | "source" | "choices" | "answerCount" | "codeChoices"
+> &
   Pick<QuestionKey, "answer" | "explanation" | "expl"> & { choiceNotes: NonNullable<QuestionKey["choiceNotes"]> };
 
 /** Lambda に同梱するファイルの中身 */
@@ -194,6 +198,8 @@ export function buildSetFiles(spec: ExamSpec, input: BuildInput): BuildResult {
       ...(b.source ? { source: b.source } : {}),
       choices: b.choices,
       answerCount: b.answerCount,
+      // 選択肢がコードの印（Python 3 実践試験の一部の問題だけ。ほかの試験の同梱のファイルは変わらない。2026-12-15 の PY-4）
+      ...(b.codeChoices === true ? { codeChoices: true as const } : {}),
       answer: k.answer,
       explanation: k.explanation,
       ...(k.expl ? { expl: k.expl } : {}),

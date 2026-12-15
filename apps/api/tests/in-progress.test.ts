@@ -171,6 +171,16 @@ describe("AWS 認定・支援士（listCertInProgress）", () => {
     expect(await list("listCertInProgress", me, { exam: "aib" })).toEqual([]);
   });
 
+  it("G検定・Python 3 実践試験の途中の回も返す（2026-12-15 の PY-4 で、空で返していた行を消した）", async () => {
+    const me = "ip-cert-gk-pyj";
+    const gk = await certStart(me, "gk", "gk-p1-01", 3);
+    const pyj = await certStart(me, "pyj", "pyj-p1-01", 4);
+    const gkItems = await list("listCertInProgress", me, { exam: "gk" });
+    expect(gkItems.map((i) => [i.exam, i.sessionId, i.answered, i.total])).toEqual([["gk", gk, 3, 10]]);
+    const pyjItems = await list("listCertInProgress", me, { exam: "pyj" });
+    expect(pyjItems.map((i) => [i.exam, i.sessionId, i.answered, i.total])).toEqual([["pyj", pyj, 4, 10]]);
+  });
+
   it("知らない試験は 400", async () => {
     expect((await api.call("listCertInProgress", { exam: "aif" }, "ip-cert-me")).status).toBe(400);
   });

@@ -176,3 +176,74 @@ export function explPlainText(expl: CertExplBlock[]): string {
     })
     .join("\n");
 }
+
+/*
+  ■ 文の中のコード（`…`）（2026-12-15。Python 3 実践試験の PY-4）
+    Python 3 実践試験の解説は、文の中のコードをバッククォート（`）で囲んで書きます（例：「`print(x)` は…」）。
+    今までの splitBold（aif-core。**…** だけを見る）では、
+      - バッククォートがそのまま画面に出る
+      - コードの中の `**kw`（Python の「キーワード引数をまとめて受け取る」書き方）の ** が、太字の印として読まれ、表示がくずれる
+    ため、文を「ふつう／太字／コード」に分ける splitInline を足しました。
+    splitBold は、AWS AI（apps/aif）などほかのアプリも使っているので変えずに残し、新しい関数として足しています。
+    バッククォートのない文では、splitInline は splitBold と同じ切り方になります（code はいつも false。単体テストで確かめる）。
+    2026-12-15 の時点で、Python 3 実践試験のほかの試験の解説には、バッククォートは1つもありません（見た目は変わらない）。
+
+  ■ 決まり
+    1. 先に、バッククォートで囲まれた部分（改行を含まない1文字以上）をコードとして取り出す。中の ** は太字の印にしない。
+       閉じていないバッククォートは、ふつうの文字のまま出す。
+    2. コードの外の ** を、左から2つずつ組にして、その間を太字にする（組にならない最後の1つは、ふつうの文字のまま）。
+       「**`__cause__` 属性**」のように、太字の中にコードがあってもよい（そのコードは太字のコードになる）。
+*/
+
+/** 文の一切れ（ふつう・太字・コード）。bold と code は両方 true になることがある（太字の中のコード） */
+export type InlinePart = { text: string; bold: boolean; code: boolean };
+
+/** バッククォートで囲まれた部分（改行を含まない1文字以上）。() 付きなので split で区切りの中身も残る */
+const CODE_SPAN = /`([^`\n]+)`/;
+
+/**
+ * 文を「ふつう／太字／コード」の切れに分ける（画面の部品 ExplanationView・用語のリンク glossary-link.ts が使う）。
+ *
+ * HTML の文字列を作らずに、切れの並びにして返すのは、React に1つずつ安全に書き出してもらうためです
+ * （dangerouslySetInnerHTML は使わない）。
+ *
+ * @param text 文（例："呼び出しで `**辞書` と書くと，**キーワード引数**に展開されます。"）
+ * @returns 切れの並び（例：[{ "呼び出しで ", ふつう }, { "**辞書", コード }, { " と書くと，", ふつう }, { "キーワード引数", 太字 }, { "に展開されます。", ふつう }]）
+ */
+export function splitInline(text: string): InlinePart[] {
+  // 1. コードとそれ以外に分ける。split に () 付きの正規表現を渡すと、奇数番めがバッククォートの中身になる
+  const pieces = text.split(new RegExp(CODE_SPAN.source, "g")).map((t, i) => ({ text: t, code: i % 2 === 1 }));
+
+  // 2. コードの外の ** の数を数える。奇数なら、最後の1つは組にならないので、ふつうの文字として残す
+  const markerCount = pieces.filter((p) => !p.code).reduce((n, p) => n + (p.text.match(/\*\*/g)?.length ?? 0), 0);
+  let usable = markerCount - (markerCount % 2);
+
+  const out: InlinePart[] = [];
+  /** 切れを1つ足す（空の切れは足さない。前と同じ種類なら、つなげる） */
+  const push = (t: string, bold: boolean, code: boolean) => {
+    if (t.length === 0) return;
+    const last = out.at(-1);
+    if (last && last.bold === bold && last.code === code) last.text += t;
+    else out.push({ text: t, bold, code });
+  };
+
+  let bold = false;
+  for (const p of pieces) {
+    if (p.code) {
+      push(p.text, bold, true);
+      continue;
+    }
+    // コードの外：** のところで太字を切りかえる（組にできる数だけ）
+    let rest = p.text;
+    let at = rest.indexOf("**");
+    while (at !== -1 && usable > 0) {
+      push(rest.slice(0, at), bold, false);
+      bold = !bold;
+      usable -= 1;
+      rest = rest.slice(at + 2);
+      at = rest.indexOf("**");
+    }
+    push(rest, bold, false);
+  }
+  return out;
+}

@@ -1,0 +1,38 @@
+{
+  "name": "pyj",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Python 3 エンジニア認定実践試験の演習アプリ（python-jissen.study-shiken.com。docs/spec/22-python-jissen.md）。画面の部品は AWS 認定・支援士・G検定と共有（packages/cert-ui）。2026-12-15 の PY-4 で作った",
+  "scripts": {
+    "dev": "next dev -p 3010",
+    "build": "next build",
+    "start": "next start -p 3010",
+    "lint": "eslint",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "deploy:dev": "test -n \"$DEV_WORKERS_DEV\" && NEXT_PUBLIC_SITE_ENV=dev NEXT_PUBLIC_PORTAL_ORIGIN=https://study-shiken-portal-dev.$DEV_WORKERS_DEV opennextjs-cloudflare build && opennextjs-cloudflare deploy --env dev",
+    "content:build-sets": "npm run sets:build -w @study-shiken/cert-core -- --exam pyj"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "@study-shiken/ui": "*",
+    "@study-shiken/cert-core": "*",
+    "@study-shiken/cert-ui": "*",
+    "@study-shiken/roadmap": "*"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^5.1.0",
+    "@opennextjs/cloudflare": "^1.20.19"
+  }
+}

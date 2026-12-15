@@ -31,9 +31,14 @@
   ■ 太字（**…**）との関係
     解説の文は **…** で太字を書きます（splitBold）。先に太字で分けてから、その中で語を探します。
     語が太字の境目をまたぐことはありません（またぐ語は、リンクにしない）。
+
+  ■ コード（`…`）との関係（2026-12-15。Python 3 実践試験 PY-4）
+    Python の試験の解説では、コードを `…` で書きます（例：`**辞書`）。今は太字とコードを一緒に分ける splitInline を使います。
+    バッククォートのない文では、splitInline は splitBold と同じ結果になります（ほかの試験の表示は変わりません）。
+    コードの切れの中は、用語のリンクにしません（コードの文字は、そのまま見せたいため）。
 */
 
-import { splitBold, type CertExplBlock } from "@study-shiken/cert-core/explanation";
+import { splitInline, type CertExplBlock } from "@study-shiken/cert-core/explanation";
 
 /** 用語集の1語（リンクに要るものだけ。意味や本文は入れない＝ブラウザに送る量を小さくするため） */
 export type GlossaryLink = {
@@ -59,8 +64,8 @@ export type GlossaryMatcher = {
   exact: ReadonlyMap<string, string>;
 };
 
-/** 文の一切れ（ふつうの文字・太字・リンク） */
-export type LinkedPiece = { text: string; bold: boolean; slug?: string };
+/** 文の一切れ（ふつうの文字・太字・コード・リンク）。code は `…` で書いたコードの切れのときだけ true */
+export type LinkedPiece = { text: string; bold: boolean; code?: boolean; slug?: string };
 
 /**
  * 語をそろえる（比べるときだけ使う）。NFKC（全角の英数字を半角に、などの Unicode の決まった直し方）・
@@ -174,7 +179,8 @@ function linkPlain(text: string, bold: boolean, matcher: GlossaryMatcher, used: 
 }
 
 /**
- * 1つの文（**太字** を含んでよい）を、ふつう・太字・リンクの切れに分ける。
+ * 1つの文（**太字**・`コード` を含んでよい）を、ふつう・太字・コード・リンクの切れに分ける。
+ * コードの切れは、リンクにせず、そのまま1切れで返す。
  *
  * @param text 文
  * @param matcher 下ごしらえ
@@ -182,7 +188,9 @@ function linkPlain(text: string, bold: boolean, matcher: GlossaryMatcher, used: 
  * @returns 切れの並び
  */
 export function linkText(text: string, matcher: GlossaryMatcher, used: Set<string>): LinkedPiece[] {
-  return splitBold(text).flatMap((part) => linkPlain(part.text, part.bold, matcher, used));
+  return splitInline(text).flatMap((part) =>
+    part.code ? [{ text: part.text, bold: part.bold, code: true }] : linkPlain(part.text, part.bold, matcher, used),
+  );
 }
 
 /**
