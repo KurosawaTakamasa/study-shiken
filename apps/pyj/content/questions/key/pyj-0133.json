@@ -1,0 +1,74 @@
+{
+  "id": "pyj-0133",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Request の get_method() は，method を指定していればその値を，指定していなければ data がないとき GET，data があるとき POST を返します。ヘッダーは headers 引数や add_header() で付けられます。このコードは Request を作るだけで，ネットにはつなぎません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`Request.get_method()` は，**method を指定していればその値**，なければ **data がないとき GET**，**data があるとき POST** を返します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "data を渡して method を指定しないときは，POST になる。"
+        ],
+        [
+          "B",
+          "×",
+          "data も method も指定しないときは，GET になる。"
+        ],
+        [
+          "C",
+          "×",
+          "method を指定すると，その値が使われる。"
+        ],
+        [
+          "D",
+          "◯",
+          "r1 は GET，data のある r2 は POST，method を指定した r3 は DELETE になるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "method 指定 → その値。data なし → GET，data あり → POST。ヘッダーは headers= か add_header()。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "data を渡して method を指定しないときは，POST になる。"
+    ],
+    [
+      "B",
+      "data も method も指定しないときは，GET になる。"
+    ],
+    [
+      "C",
+      "method を指定すると，その値が使われる。"
+    ],
+    [
+      "D",
+      "r1 は GET，data のある r2 は POST，method を指定した r3 は DELETE になるので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-14.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/urllib.request.html#urllib.request.Request",
+      "https://docs.python.org/3.14/library/urllib.request.html#urllib.request.Request.get_method"
+    ]
+  },
+  "noRun": "urlopen は呼ばないのでネットにはつながないが，照合の道具は urllib.request を含むコードを動かさないため対象外。手元の Python 3.14 で実行し，GET POST DELETE と出ることを確かめた。"
+}

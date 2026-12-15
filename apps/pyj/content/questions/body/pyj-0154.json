@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0154",
+  "exam": "pyj",
+  "domain": 14,
+  "topic": "basicConfig の format とメッセージの引数",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import logging, sys\n\nlogging.basicConfig(stream=sys.stdout,\n                    format=\"[%(levelname)s] %(name)s: %(message)s\")\nlog = logging.getLogger(\"shop.cart\")\nlog.warning(\"在庫 %d 個\", 3)"
+  },
+  "choices": [
+    "[WARNING] shop.cart: 在庫 3 個",
+    "[WARNING] root: 在庫 3 個",
+    "[WARNING] shop.cart: 在庫 %d 個 3",
+    "[WARNING] cart: 在庫 3 個"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

@@ -1,0 +1,81 @@
+{
+  "id": "pyj-0106",
+  "answer": [
+    "C"
+  ],
+  "explanation": "name はパスの最後の部分（ファイル名）全体，suffix は最後の「.」から後ろの拡張子，stem は name から最後の拡張子だけを除いた部分です。拡張子が2つ重なった report.tar.gz では，suffix は .gz，stem は report.tar になります。PurePosixPath はファイルを調べずにパスの文字列だけを扱うクラスで，OS によらず / で区切ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`name` は**ファイル名全体**，`suffix` は**最後の拡張子**，`stem` は name から**最後の拡張子だけ**を除いたものです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "suffix は最後の拡張子だけ（.gz）。すべての拡張子は suffixes で ['.tar', '.gz'] と得る。"
+        ],
+        [
+          "B",
+          "×",
+          "name は拡張子まで含めたファイル名全体になる。"
+        ],
+        [
+          "C",
+          "◯",
+          "name は report.tar.gz，stem は report.tar，suffix は .gz なので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "/srv/app は parent（親）の部分。name はパスの最後の部分になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "name はファイル名全体，stem は最後の拡張子を除いたもの，suffix は最後の拡張子，suffixes は拡張子のリスト。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "suffix は最後の拡張子だけ（.gz）。すべての拡張子は suffixes で ['.tar', '.gz'] と得る。"
+    ],
+    [
+      "B",
+      "name は拡張子まで含めたファイル名全体になる。"
+    ],
+    [
+      "C",
+      "name は report.tar.gz，stem は report.tar，suffix は .gz なので正しい。"
+    ],
+    [
+      "D",
+      "/srv/app は parent（親）の部分。name はパスの最後の部分になる。"
+    ]
+  ],
+  "syllabus": "pyj-11.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/pathlib.html#pathlib.PurePath.name",
+      "https://docs.python.org/3.14/library/pathlib.html#pathlib.PurePath.suffix",
+      "https://docs.python.org/3.14/library/pathlib.html#pathlib.PurePath.stem",
+      "https://docs.python.org/3.14/library/pathlib.html#pathlib.PurePath.suffixes"
+    ]
+  },
+  "run": [
+    {
+      "code": "from pathlib import PurePosixPath\n\np = PurePosixPath(\"/srv/app/report.tar.gz\")\nprint(p.name, p.stem, p.suffix)",
+      "stdout": "report.tar.gz report.tar .gz"
+    }
+  ]
+}

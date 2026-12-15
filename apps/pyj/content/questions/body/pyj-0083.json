@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0083",
+  "exam": "pyj",
+  "domain": 7,
+  "topic": "zoneinfo で別のタイムゾーンに直す",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from datetime import datetime\nfrom zoneinfo import ZoneInfo\n\ndt = datetime(2027, 1, 15, 12, 0, tzinfo=ZoneInfo(\"UTC\"))\nprint(dt.astimezone(ZoneInfo(\"Asia/Tokyo\")))"
+  },
+  "choices": [
+    "2027-01-15 21:00:00+09:00",
+    "2027-01-15 03:00:00+09:00",
+    "2027-01-15 12:00:00+09:00",
+    "2027-01-15 21:00:00+00:00"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

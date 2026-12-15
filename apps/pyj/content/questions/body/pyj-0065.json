@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0065",
+  "exam": "pyj",
+  "domain": 5,
+  "topic": "値のない変数の注釈",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "total: int = 0\ncount: int\n【1】"
+  },
+  "choices": [
+    "print(total + 1)",
+    "total = \"zero\"; print(total)",
+    "count = 5; print(count)",
+    "print(count)"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

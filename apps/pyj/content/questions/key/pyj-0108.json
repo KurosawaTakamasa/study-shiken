@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0108",
+  "answer": [
+    "D"
+  ],
+  "explanation": "glob(\"*.py\") は，そのフォルダの中だけでパターンに合うものを探します（* はフォルダの区切りをまたがない）。rglob(\"*.py\") は glob(\"**/*.py\") と同じで，サブフォルダの中まで探すので a.py・src/c.py・src/sub/d.py の3つが見つかります。Path(\".\") から探した結果には \"./\" が付きません。as_posix() は区切りを / にした文字列を返します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`glob(\"*.py\")` は**そのフォルダの中だけ**，`rglob(\"*.py\")` は**サブフォルダの中まで**探します（`glob(\"**/*.py\")` と同じ）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "glob(\"*.py\") はサブフォルダの中までは探さない。src/c.py も含めるなら \"**/*.py\" か rglob を使う。"
+        ],
+        [
+          "B",
+          "×",
+          "rglob はサブフォルダの中まで探すので，3つ見つかる。"
+        ],
+        [
+          "C",
+          "×",
+          "Path(\".\") の中から見つけたパスに \"./\" は付かない。"
+        ],
+        [
+          "D",
+          "◯",
+          "glob はいまのフォルダの a.py だけ，rglob はサブフォルダまでの3つを見つけるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "glob(\"*.py\") はそのフォルダだけ，rglob(\"*.py\") はサブフォルダまで。結果の順番は決まっていないので，並べるときは sorted を使う。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "glob(\"*.py\") はサブフォルダの中までは探さない。src/c.py も含めるなら \"**/*.py\" か rglob を使う。"
+    ],
+    [
+      "B",
+      "rglob はサブフォルダの中まで探すので，3つ見つかる。"
+    ],
+    [
+      "C",
+      "Path(\".\") の中から見つけたパスに \"./\" は付かない。"
+    ],
+    [
+      "D",
+      "glob はいまのフォルダの a.py だけ，rglob はサブフォルダまでの3つを見つけるので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-11.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/pathlib.html#pathlib.Path.glob",
+      "https://docs.python.org/3.14/library/pathlib.html#pathlib.Path.rglob",
+      "https://docs.python.org/3.14/library/pathlib.html#pathlib.PurePath.as_posix"
+    ]
+  },
+  "run": [
+    {
+      "code": "from pathlib import Path\n\nfor name in [\"a.py\", \"b.txt\", \"src/c.py\", \"src/sub/d.py\"]:\n    path = Path(name)\n    path.parent.mkdir(parents=True, exist_ok=True)\n    path.touch()\n\nprint([p.as_posix() for p in Path(\".\").glob(\"*.py\")], len(list(Path(\".\").rglob(\"*.py\"))))",
+      "stdout": "['a.py'] 3"
+    }
+  ]
+}

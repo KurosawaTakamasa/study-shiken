@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0020",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "リスト内包表記とジェネレーター式の違い",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "data = [3, 1, 2]\nsq = [x * x for x in data]\ngen = (x * x for x in data)\nprint(sum(sq), sum(sq), sum(gen), sum(gen))"
+  },
+  "choices": [
+    "14 14 14 14",
+    "14 14 14 0",
+    "14 0 14 0",
+    "14 14 0 0"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

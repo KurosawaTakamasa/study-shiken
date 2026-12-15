@@ -1,0 +1,94 @@
+{
+  "id": "pyj-0165",
+  "answer": [
+    "A"
+  ],
+  "explanation": "file_digest は，バイナリモードで開いたファイルのオブジェクトとアルゴリズムの名前を受け取り，ハッシュのオブジェクトを返します。ファイル名の文字列やファイルを sha256() に渡すとエラーになり，先に hexdigest() すると文字列になってしまいます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`hashlib.file_digest(fileobj, \"sha256\")` は，**バイナリモードで開いたファイルのオブジェクト**を読み込んでハッシュを求め，**ハッシュのオブジェクト**を返します。そのあと `hexdigest()` で16進数の文字列にします。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "開いたファイルのオブジェクトとアルゴリズムの名前を渡し，返ったハッシュのオブジェクトの hexdigest() を比べるので True と出て正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "sha256() はバイト列を受け取る。ファイルのオブジェクトを渡すと TypeError になる。"
+        ],
+        [
+          "C",
+          "×",
+          "これでは d が16進数の文字列になり，次の行の d.hexdigest() で AttributeError になる。"
+        ],
+        [
+          "D",
+          "×",
+          "file_digest にはファイル名ではなく，バイナリモードで開いたファイルのオブジェクトを渡す。文字列を渡すと ValueError になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "file_digest(開いたファイル, \"アルゴリズム名\") → ハッシュのオブジェクト。ファイルは \"rb\" で開く。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "開いたファイルのオブジェクトとアルゴリズムの名前を渡し，返ったハッシュのオブジェクトの hexdigest() を比べるので True と出て正しい。"
+    ],
+    [
+      "B",
+      "sha256() はバイト列を受け取る。ファイルのオブジェクトを渡すと TypeError になる。"
+    ],
+    [
+      "C",
+      "これでは d が16進数の文字列になり，次の行の d.hexdigest() で AttributeError になる。"
+    ],
+    [
+      "D",
+      "file_digest にはファイル名ではなく，バイナリモードで開いたファイルのオブジェクトを渡す。文字列を渡すと ValueError になる。"
+    ]
+  ],
+  "syllabus": "pyj-18.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/hashlib.html#file-hashing"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "import hashlib\n\nwith open(\"data.txt\", \"wb\") as f:\n    f.write(b\"hello\")\nwith open(\"data.txt\", \"rb\") as f:\n    d = hashlib.file_digest(f, \"sha256\")\nprint(d.hexdigest() == hashlib.sha256(b\"hello\").hexdigest())",
+      "stdout": "True"
+    },
+    {
+      "label": "B",
+      "code": "import hashlib\n\nwith open(\"data.txt\", \"wb\") as f:\n    f.write(b\"hello\")\nwith open(\"data.txt\", \"rb\") as f:\n    d = hashlib.sha256(f)\nprint(d.hexdigest() == hashlib.sha256(b\"hello\").hexdigest())",
+      "error": "TypeError"
+    },
+    {
+      "label": "C",
+      "code": "import hashlib\n\nwith open(\"data.txt\", \"wb\") as f:\n    f.write(b\"hello\")\nwith open(\"data.txt\", \"rb\") as f:\n    d = hashlib.file_digest(f, \"sha256\").hexdigest()\nprint(d.hexdigest() == hashlib.sha256(b\"hello\").hexdigest())",
+      "error": "AttributeError"
+    },
+    {
+      "label": "D",
+      "code": "import hashlib\n\nwith open(\"data.txt\", \"wb\") as f:\n    f.write(b\"hello\")\nwith open(\"data.txt\", \"rb\") as f:\n    d = hashlib.file_digest(\"data.txt\", \"sha256\")\nprint(d.hexdigest() == hashlib.sha256(b\"hello\").hexdigest())",
+      "error": "ValueError"
+    }
+  ]
+}

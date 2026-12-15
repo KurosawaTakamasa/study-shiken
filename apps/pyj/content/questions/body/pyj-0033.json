@@ -1,0 +1,17 @@
+{
+  "id": "pyj-0033",
+  "exam": "pyj",
+  "domain": 1,
+  "topic": "uv add で依存パッケージを足す",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "uv で管理しているプロジェクトに，requests を依存パッケージとして足し，pyproject.toml にも記録したい。正しいコマンドはどれですか。",
+  "choices": [
+    "uv pip install requests",
+    "uv tool install requests",
+    "uv add requests",
+    "uv venv requests"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

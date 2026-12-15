@@ -1,0 +1,7 @@
+[
+  {"id": "pyj-0001", "answer": ["A"], "confidence": "high", "reasoning": "a=1, b=4（位置で上書き）, 余った位置引数 5 は *args にタプル (5,)，c はキーワード専用で 6，d=7 は **kw へ。B は b に既定値が残る誤り，C はタプルでなくリスト，D は c が kw に入る誤り。3.14 で実行して A と一致。", "concerns": []},
+  {"id": "pyj-0002", "answer": ["D"], "confidence": "high", "reasoning": "(3, 0) は case (x, 0) で x=3 に束縛され「x軸の上 3」。A は (0, x) なので合わず「それ以外」。B の int は捕獲パターンで int=3 に束縛され，x が未定義で NameError。C はマッピングパターンのキーに名前は書けず SyntaxError。4つとも 3.14 で確かめた。", "concerns": []},
+  {"id": "pyj-0003", "answer": ["C"], "confidence": "high", "reasoning": "banana は a3・n2・b1。most_common(2) は多い順の (要素, 数) のタプルのリスト [('a', 3), ('n', 2)]。A は辞書，B・D は順が違う。3.14 で一致。", "concerns": []},
+  {"id": "pyj-0004", "answer": ["B"], "confidence": "high", "reasoning": "2027年はうるう年でないので datetime(2027, 2, 29) は ValueError。A は 2027-02-01，C は 2028 がうるう年で作れる，D は timedelta(30日)。4つとも 3.14 で確かめた。", "concerns": []},
+  {"id": "pyj-0005", "answer": ["C"], "confidence": "high", "reasoning": "PEP 8 はインデントをスペース4つとする。1行は最大79文字（A 誤り），関数名は小文字とアンダースコア（B 誤り），定数は大文字とアンダースコア MAX_SIZE（D 誤り）。", "concerns": []}
+]

@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0105",
+  "answer": [
+    "B"
+  ],
+  "explanation": "nargs=\"+\" の位置引数は1つ以上の値をリストで受け取り，1つもないとエラーです。choices を指定した --mode には，その中の値しか渡せません。parse_args は解析に失敗すると，使い方とエラーを標準エラー出力に出し，終了コード 2 の SystemExit を送り出します。3つめは slow が choices にないので，4つめは files が1つもないのでエラーになります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`nargs=\"+\"` は**1つ以上**の値をリストで受け取ります。`choices` にない値や，足りない引数は解析のエラーになり，**終了コード 2 の SystemExit** が送り出されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "choices にない slow は受け取られず，エラー（SystemExit）になる。"
+        ],
+        [
+          "B",
+          "◯",
+          "1・2つめは mode が safe・fast，3・4つめはエラーで終了コード 2 になるので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "nargs=\"+\" は1つ以上が必要なので，files が1つもない4つめはエラーになる（0個でよいのは nargs=\"*\"）。"
+        ],
+        [
+          "D",
+          "×",
+          "argparse は解析のエラーのとき，終了コード 2 で終わる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "nargs=\"+\" は1つ以上，\"*\" は0個以上，\"?\" は0か1つ。解析のエラーは SystemExit（終了コード 2）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "choices にない slow は受け取られず，エラー（SystemExit）になる。"
+    ],
+    [
+      "B",
+      "1・2つめは mode が safe・fast，3・4つめはエラーで終了コード 2 になるので正しい。"
+    ],
+    [
+      "C",
+      "nargs=\"+\" は1つ以上が必要なので，files が1つもない4つめはエラーになる（0個でよいのは nargs=\"*\"）。"
+    ],
+    [
+      "D",
+      "argparse は解析のエラーのとき，終了コード 2 で終わる。"
+    ]
+  ],
+  "syllabus": "pyj-10.4",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/argparse.html#nargs",
+      "https://docs.python.org/3.14/library/argparse.html#choices",
+      "https://docs.python.org/3.14/library/argparse.html#argparse.ArgumentParser.error"
+    ]
+  },
+  "run": [
+    {
+      "code": "import argparse\n\np = argparse.ArgumentParser(prog=\"tool\")\np.add_argument(\"files\", nargs=\"+\")\np.add_argument(\"--mode\", choices=[\"fast\", \"safe\"], default=\"safe\")\nresults = []\nfor argv in ([\"a.txt\", \"b.txt\"], [\"--mode\", \"fast\", \"a.txt\"],\n             [\"--mode\", \"slow\", \"a.txt\"], [\"--mode\", \"fast\"]):\n    try:\n        results.append(p.parse_args(argv).mode)\n    except SystemExit as e:\n        results.append(f\"exit {e.code}\")\nprint(results)",
+      "stdout": "['safe', 'fast', 'exit 2', 'exit 2']"
+    }
+  ]
+}

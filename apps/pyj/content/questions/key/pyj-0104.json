@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0104",
+  "answer": [
+    "A"
+  ],
+  "explanation": "action=\"store_true\" は，オプションが指定されると True，指定されないと False を入れます。-v を渡しているので verbose は True，--dry-run は渡していないので False です。属性の名前は長いほうのオプション名から作られ，--dry-run のハイフンはアンダースコアに変わって dry_run になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`action=\"store_true\"` は，**指定されると True，指定されないと False** を入れます。属性の名前は長いほうのオプション名から作られ，`--dry-run` は **dry_run** になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "-v を指定したので verbose は True，--dry-run はないので False になり，正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "store_false は指定されたときに False を入れる（指定がないときが True）。出力は False False。"
+        ],
+        [
+          "C",
+          "×",
+          "count は指定された回数を数えるので，verbose は 1 になる。出力は 1 False。"
+        ],
+        [
+          "D",
+          "×",
+          "append_const は指定されるたびに const の値をリストに足すので，verbose は [True] になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "値をとらないフラグは action=\"store_true\"。--dry-run の値は a.dry_run で読む。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "-v を指定したので verbose は True，--dry-run はないので False になり，正しい。"
+    ],
+    [
+      "B",
+      "store_false は指定されたときに False を入れる（指定がないときが True）。出力は False False。"
+    ],
+    [
+      "C",
+      "count は指定された回数を数えるので，verbose は 1 になる。出力は 1 False。"
+    ],
+    [
+      "D",
+      "append_const は指定されるたびに const の値をリストに足すので，verbose は [True] になる。"
+    ]
+  ],
+  "syllabus": "pyj-10.4",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/argparse.html#action",
+      "https://docs.python.org/3.14/library/argparse.html#dest"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "import argparse\n\np = argparse.ArgumentParser()\np.add_argument(\"-v\", \"--verbose\", action=\"store_true\")\np.add_argument(\"--dry-run\", action=\"store_true\")\na = p.parse_args([\"-v\"])\nprint(a.verbose, a.dry_run)",
+      "stdout": "True False"
+    },
+    {
+      "label": "B",
+      "code": "import argparse\n\np = argparse.ArgumentParser()\np.add_argument(\"-v\", \"--verbose\", action=\"store_false\")\np.add_argument(\"--dry-run\", action=\"store_true\")\na = p.parse_args([\"-v\"])\nprint(a.verbose, a.dry_run)",
+      "stdout": "False False"
+    },
+    {
+      "label": "C",
+      "code": "import argparse\n\np = argparse.ArgumentParser()\np.add_argument(\"-v\", \"--verbose\", action=\"count\")\np.add_argument(\"--dry-run\", action=\"store_true\")\na = p.parse_args([\"-v\"])\nprint(a.verbose, a.dry_run)",
+      "stdout": "1 False"
+    },
+    {
+      "label": "D",
+      "code": "import argparse\n\np = argparse.ArgumentParser()\np.add_argument(\"-v\", \"--verbose\", action=\"append_const\", const=True)\np.add_argument(\"--dry-run\", action=\"store_true\")\na = p.parse_args([\"-v\"])\nprint(a.verbose, a.dry_run)",
+      "stdout": "[True] False"
+    }
+  ]
+}

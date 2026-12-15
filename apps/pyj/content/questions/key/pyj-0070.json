@@ -1,0 +1,73 @@
+{
+  "id": "pyj-0070",
+  "answer": [
+    "B"
+  ],
+  "explanation": "t-string は文字列ではなく string.templatelib.Template のオブジェクトを作ります。固定の文字列の部分（strings）と，置き換える部分（Interpolation。値・式の文字・変換・書式指定を持つ）を別々に持ち，どうつなぐかは受け取ったコードが決めます。 A は，t-string の結果は str ではなく Template オブジェクトになる。そのまま文字列にはならない。 C は，{} の中の式は f-string と同じようにその場で評価され，値が Interpolation の value に入る。式の文字も expression に残る。 D は，Template には文字列にまとめる働きがなく，str() に渡しても Template(strings=…) の形の表示になる。つなぎ方は自分で書く。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "t-string は**文字列ではなく** `string.templatelib.Template` のオブジェクトを作ります。固定の文字列の部分（`strings`）と，置き換える部分（`Interpolation`。値・式の文字・変換・書式指定を持つ）を**別々に持ち**，どうつなぐかは受け取ったコードが決めます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "t-string の結果は str ではなく Template オブジェクトになる。そのまま文字列にはならない。"
+        ],
+        [
+          "B",
+          "◯",
+          "Template は strings と interpolations を別々に持つので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "{} の中の式は f-string と同じようにその場で評価され，値が Interpolation の value に入る。式の文字も expression に残る。"
+        ],
+        [
+          "D",
+          "×",
+          "Template には文字列にまとめる働きがなく，str() に渡しても Template(strings=…) の形の表示になる。つなぎ方は自分で書く。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "f-string → すぐに str。t-string → Template（strings と interpolations）。値を安全に処理してからつなぐために使う。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "t-string の結果は str ではなく Template オブジェクトになる。そのまま文字列にはならない。"
+    ],
+    [
+      "B",
+      "Template は strings と interpolations を別々に持つので正しい。"
+    ],
+    [
+      "C",
+      "{} の中の式は f-string と同じようにその場で評価され，値が Interpolation の value に入る。式の文字も expression に残る。"
+    ],
+    [
+      "D",
+      "Template には文字列にまとめる働きがなく，str() に渡しても Template(strings=…) の形の表示になる。つなぎ方は自分で書く。"
+    ]
+  ],
+  "syllabus": "pyj-6.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/string.templatelib.html",
+      "https://peps.python.org/pep-0750/"
+    ]
+  }
+}

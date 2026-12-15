@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0098",
+  "answer": [
+    "D"
+  ],
+  "explanation": "os.listdir は，指定したフォルダの中にあるファイルとフォルダの名前だけを返します（順番は決まっていないので sorted で並べています）。名前には pkg/ が付かないため，os.path.isfile(\"a.txt\") は今いるフォルダの a.txt を調べることになり，どれも False です。フォルダの中を調べるには os.path.join(\"pkg\", n) のようにつなぎます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`os.listdir` は，フォルダの中のファイルとフォルダの**名前だけ**を返します（`pkg/` は付かない）。そのため `os.path.isfile(n)` は**今いるフォルダ**を調べることになり，どれも False です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "名前の一覧は正しいが，isfile に渡しているのは名前だけ。今いるフォルダには a.txt も b.py もないので，すべて False になる。"
+        ],
+        [
+          "B",
+          "×",
+          "listdir はファイルだけでなく，フォルダ（sub）の名前も返す。"
+        ],
+        [
+          "C",
+          "×",
+          "listdir が返すのは名前だけで，pkg/ のようなパスは付かない。"
+        ],
+        [
+          "D",
+          "◯",
+          "名前は3つ，isfile は今いるフォルダを調べるのでどれも False になり，空のリストになる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "os.listdir は名前だけを返す（パスは付かない・フォルダも含む・順番は決まっていない）。中を調べるときは os.path.join(フォルダ, 名前) でつなぐ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "名前の一覧は正しいが，isfile に渡しているのは名前だけ。今いるフォルダには a.txt も b.py もないので，すべて False になる。"
+    ],
+    [
+      "B",
+      "listdir はファイルだけでなく，フォルダ（sub）の名前も返す。"
+    ],
+    [
+      "C",
+      "listdir が返すのは名前だけで，pkg/ のようなパスは付かない。"
+    ],
+    [
+      "D",
+      "名前は3つ，isfile は今いるフォルダを調べるのでどれも False になり，空のリストになる。"
+    ]
+  ],
+  "syllabus": "pyj-10.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/os.html#os.listdir",
+      "https://docs.python.org/3.14/library/os.path.html#os.path.isfile",
+      "https://docs.python.org/3.14/library/os.path.html#os.path.join"
+    ]
+  },
+  "run": [
+    {
+      "code": "import os\n\nos.makedirs(\"pkg/sub\")\nopen(\"pkg/a.txt\", \"w\").close()\nopen(\"pkg/b.py\", \"w\").close()\nnames = sorted(os.listdir(\"pkg\"))\nprint(names, [n for n in names if os.path.isfile(n)])",
+      "stdout": "['a.txt', 'b.py', 'sub'] []"
+    }
+  ]
+}

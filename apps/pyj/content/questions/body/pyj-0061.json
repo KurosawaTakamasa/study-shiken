@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0061",
+  "exam": "pyj",
+  "domain": 5,
+  "topic": "デフォルト値つきの引数と可変長引数の型ヒントの書き方",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，3.0 と出力されるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def total(【1】) -> float:\n    return sum(nums) * scale\n\nprint(total(1, 2, 3, scale=0.5))"
+  },
+  "choices": [
+    "*nums: int, scale=0.5: float",
+    "*nums: int, scale: float = 1.0",
+    "*nums: int, scale: float: 1.0",
+    "nums: list[int], scale: float = 1.0"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

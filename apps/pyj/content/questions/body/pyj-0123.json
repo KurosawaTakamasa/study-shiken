@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0123",
+  "exam": "pyj",
+  "domain": 11,
+  "topic": "json.dumps の default 引数",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの実行結果が {\"day\": \"2027-01-05\"} になるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import json\nfrom datetime import date\n\ndata = {\"day\": date(2027, 1, 5)}\nprint(json.dumps(data, 【1】))"
+  },
+  "choices": [
+    "default=str",
+    "default=repr",
+    "default=lambda d: d.year",
+    "default=lambda d: [d.year, d.month, d.day]"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

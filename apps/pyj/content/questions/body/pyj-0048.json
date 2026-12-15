@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0048",
+  "exam": "pyj",
+  "domain": 4,
+  "topic": "property の setter の書き方",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの実行結果が -273 になるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "class Temperature:\n    def __init__(self):\n        self._c = 0\n\n    @property\n    def c(self):\n        return self._c\n\n    【1】\n    def c(self, value):\n        self._c = max(value, -273)\n\nt = Temperature()\nt.c = -300\nprint(t.c)"
+  },
+  "choices": [
+    "@c.setter",
+    "@property.setter",
+    "@setter",
+    "@c.getter"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

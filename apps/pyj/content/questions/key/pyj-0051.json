@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0051",
+  "answer": [
+    "C"
+  ],
+  "explanation": "super() は MRO（メソッドを探す順番）で次にあるクラスのメソッドを呼びます。D の MRO は D → B → C → A → object なので，D の hello から B，C，A の順にたどられ，DBCA になります。B の中の super() は，D のインスタンスに対しては A ではなく C を指します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "super() は「親クラス」ではなく，**MRO（メソッドを探す順番）で次にあるクラス**のメソッドを呼びます。D の MRO は **D → B → C → A → object** です。B の中の super() は，D のインスタンスに対しては C を指します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "B の中の super() は A ではなく，MRO で B の次にある C を指す。C が飛ばされることはない。"
+        ],
+        [
+          "B",
+          "×",
+          "MRO の中で A は1回だけ，いちばん後に置かれる。A が2回呼ばれることはない。"
+        ],
+        [
+          "C",
+          "◯",
+          "MRO の D → B → C → A の順に super() がたどられるので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "MRO では，基底クラスの並び (B, C) のとおり B が C より先になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "super() は MRO の次のクラスへ進む。D.__mro__ で順番を確かめられる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "B の中の super() は A ではなく，MRO で B の次にある C を指す。C が飛ばされることはない。"
+    ],
+    [
+      "B",
+      "MRO の中で A は1回だけ，いちばん後に置かれる。A が2回呼ばれることはない。"
+    ],
+    [
+      "C",
+      "MRO の D → B → C → A の順に super() がたどられるので正しい。"
+    ],
+    [
+      "D",
+      "MRO では，基底クラスの並び (B, C) のとおり B が C より先になる。"
+    ]
+  ],
+  "syllabus": "pyj-4.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/functions.html#super",
+      "https://docs.python.org/3.14/tutorial/classes.html#multiple-inheritance",
+      "https://docs.python.org/3.14/howto/mro.html"
+    ]
+  },
+  "run": [
+    {
+      "code": "class A:\n    def hello(self):\n        return \"A\"\n\nclass B(A):\n    def hello(self):\n        return \"B\" + super().hello()\n\nclass C(A):\n    def hello(self):\n        return \"C\" + super().hello()\n\nclass D(B, C):\n    def hello(self):\n        return \"D\" + super().hello()\n\nprint(D().hello())",
+      "stdout": "DBCA"
+    }
+  ]
+}

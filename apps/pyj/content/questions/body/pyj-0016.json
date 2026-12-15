@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0016",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "* を使った代入のアンパック",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "first, *middle, last = (1, 2, 3, 4, 5)\nhead, *rest = \"ab\"\nprint(middle, rest)"
+  },
+  "choices": [
+    "(2, 3, 4) ('b',)",
+    "[2, 3, 4] ['b']",
+    "[2, 3, 4] b",
+    "(2, 3, 4) ['b']"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

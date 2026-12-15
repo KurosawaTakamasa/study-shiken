@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0112",
+  "exam": "pyj",
+  "domain": 10,
+  "topic": "mkstemp・mkdtemp・gettempdir の違い",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "tempfile モジュールの説明として，正しいものはどれですか。",
+  "choices": [
+    "mkstemp() は (ファイル記述子, パス) のタプルを返し，作ったファイルは自動では消えない。",
+    "mkdtemp() で作ったフォルダは，プログラムが終わると自動で消える。",
+    "NamedTemporaryFile() の既定のモードは \"w+\" で，そのまま str を書き込める。",
+    "gettempdir() は，呼ぶたびに新しい一時フォルダを作ってそのパスを返す。"
+  ],
+  "answerCount": 1
+}

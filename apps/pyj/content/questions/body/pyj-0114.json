@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0114",
+  "exam": "pyj",
+  "domain": 10,
+  "topic": "copytree と dirs_exist_ok",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import shutil\nfrom pathlib import Path\n\nPath(\"src/sub\").mkdir(parents=True)\nPath(\"src/sub/a.txt\").write_text(\"x\")\nPath(\"dst\").mkdir()\n【1】\nprint(\"ok\")"
+  },
+  "choices": [
+    "shutil.copytree(\"src\", \"dst\", dirs_exist_ok=True)",
+    "shutil.copytree(\"src\", \"backup\")",
+    "shutil.copytree(\"src\", \"dst\")",
+    "shutil.copy(\"src/sub/a.txt\", \"dst\")"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

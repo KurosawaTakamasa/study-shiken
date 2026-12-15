@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0103",
+  "answer": [
+    "D"
+  ],
+  "explanation": "parse_args に文字列のリストを渡すと，コマンドライン引数の代わりにそのリストを解析します。name は位置引数なので \"sato\" が入ります。--count には type=int があるので \"3\" が整数の 3 に変わり，* 2 で 6 になります。default=1 は --count を省いたときだけ使われます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "位置引数 `name` には順番どおり **\"sato\"** が入ります。`--count` は **type=int** で整数に変わり，**default** は省いたときだけ使われます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "type=int があるので，\"3\" は文字列のままではなく整数の 3 になる。"
+        ],
+        [
+          "B",
+          "×",
+          "default=1 は --count を省いたときの値。ここでは 3 が渡されている。"
+        ],
+        [
+          "C",
+          "×",
+          "\"3\" は --count の値として使われる。位置引数 name には \"sato\" が入る。"
+        ],
+        [
+          "D",
+          "◯",
+          "name は \"sato\"，count は整数の 3 で，3 * 2 は 6 になるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "位置引数は順番で，--option は名前で受け取る。type で変換し，default は省いたときの値。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "type=int があるので，\"3\" は文字列のままではなく整数の 3 になる。"
+    ],
+    [
+      "B",
+      "default=1 は --count を省いたときの値。ここでは 3 が渡されている。"
+    ],
+    [
+      "C",
+      "\"3\" は --count の値として使われる。位置引数 name には \"sato\" が入る。"
+    ],
+    [
+      "D",
+      "name は \"sato\"，count は整数の 3 で，3 * 2 は 6 になるので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-10.4",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/argparse.html#the-parse-args-method",
+      "https://docs.python.org/3.14/library/argparse.html#type",
+      "https://docs.python.org/3.14/library/argparse.html#default"
+    ]
+  },
+  "run": [
+    {
+      "code": "import argparse\n\np = argparse.ArgumentParser()\np.add_argument(\"name\")\np.add_argument(\"--count\", type=int, default=1)\na = p.parse_args([\"sato\", \"--count\", \"3\"])\nprint(a.name, a.count * 2)",
+      "stdout": "sato 6"
+    }
+  ]
+}

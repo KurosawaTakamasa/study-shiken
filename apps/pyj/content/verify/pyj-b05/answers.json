@@ -1,0 +1,72 @@
+[
+  {
+    "id": "pyj-0046",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "items はクラス変数で，self.items.append は代入ではなく同じリストを変えるので a・b・Bag で1つのリストを共有する。a.items は [1, 2]，len(Bag.items) は 2。3.14・3.15・3.13 で実行して '[1, 2] 2'。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0047",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "print(p) は __str__ を使い (1, 2)。リストの中の要素は repr で表示されるので [Point(1, 2)]。実行して '(1, 2) [Point(1, 2)]'。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0048",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "setter は 既にある property オブジェクト c の setter 属性で付ける（@c.setter）。B は property クラスの記述子を関数に当てて TypeError，C は NameError，D は getter を差し替えるだけで setter がなく代入で AttributeError。4つとも実行して確認。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0049",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "Tri.make() では cls が Tri なので Tri() ができ，sides は Tri のクラス変数 3。staticmethod はインスタンスからも呼べて 6。実行して 'Tri(3) 6'。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0050",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "super() は呼び出しが要り，束縛済みなので self は渡さない。A は super 型の記述子を直接呼んで TypeError，C は self を渡しておらず引数不足，D は self を二重に渡して引数過多。4つとも実行して確認。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0051",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "D の MRO は D→B→C→A→object。B の super() は MRO で次の C を指すので DBCA。A は1回だけ。実行して 'DBCA'。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0052",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "dataclass の __repr__ は Item(name='ペン', price=100) の形，__eq__ はフィールドを順に比べるので True。実行して確認。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0053",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "可変の既定値は default_factory に呼び出せるもの（list）を渡す。A は dataclass がクラス定義のときに ValueError，B は注釈がないのでフィールドにならずクラス変数として共有され ['りんご'] ['りんご']，C は [] を呼ぼうとしてインスタンス作成で TypeError。4つとも実行して確認。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0054",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "isinstance は親クラスも含めて True，type(s) は Sub なので is Base は False，issubclass はタプルのどれかの子なら True。実行して 'True False True'。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0055",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "getattr の第3引数は属性がないときの既定値で A が正しい。B：hasattr は値が None でも属性があれば True。C：setattr は属性がなければ作る。D：既定値なしで属性がないと AttributeError。work/q55.py で4つとも確認。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0049",
+  "answer": [
+    "D"
+  ],
+  "explanation": "classmethod の最初の引数 cls には呼び出したクラスが入るので，Tri.make() は Tri のインスタンスを作り，表示は Tri(3) になります。staticmethod はインスタンスから呼んでも self を受け取らないので，Tri().area(2, 3) は 6 を返します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "classmethod の最初の引数 **cls には，呼び出したクラス**が入ります。`Tri.make()` では cls が Tri なので Tri のインスタンスができ，sides は Tri のクラス変数 3 です。staticmethod は**インスタンスから呼んでも self を受け取らない**ので，`Tri().area(2, 3)` は 2 * 3 = 6 です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "make は Shape に定義されているが，Tri.make() と呼ぶと cls には Tri が入る。Shape のインスタンスにはならない。"
+        ],
+        [
+          "B",
+          "×",
+          "sides は Tri のインスタンスから探すので，Tri のクラス変数 3 が見つかる。"
+        ],
+        [
+          "C",
+          "×",
+          "cls が Tri なので type(self).__name__ は Shape ではなく Tri になる。"
+        ],
+        [
+          "D",
+          "◯",
+          "cls に Tri が入って Tri(3) になり，staticmethod は self を受け取らずに 6 を返すので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "classmethod → 第1引数に呼び出したクラス（サブクラスから呼べばサブクラス）。staticmethod → クラスもインスタンスも受け取らない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "make は Shape に定義されているが，Tri.make() と呼ぶと cls には Tri が入る。Shape のインスタンスにはならない。"
+    ],
+    [
+      "B",
+      "sides は Tri のインスタンスから探すので，Tri のクラス変数 3 が見つかる。"
+    ],
+    [
+      "C",
+      "cls が Tri なので type(self).__name__ は Shape ではなく Tri になる。"
+    ],
+    [
+      "D",
+      "cls に Tri が入って Tri(3) になり，staticmethod は self を受け取らずに 6 を返すので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-4.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/functions.html#classmethod",
+      "https://docs.python.org/3.14/library/functions.html#staticmethod"
+    ]
+  },
+  "run": [
+    {
+      "code": "class Shape:\n    sides = 0\n\n    @classmethod\n    def make(cls):\n        return cls()\n\n    @staticmethod\n    def area(w, h):\n        return w * h\n\n    def __repr__(self):\n        return f\"{type(self).__name__}({self.sides})\"\n\nclass Tri(Shape):\n    sides = 3\n\nprint(Tri.make(), Tri().area(2, 3))",
+      "stdout": "Tri(3) 6"
+    }
+  ]
+}

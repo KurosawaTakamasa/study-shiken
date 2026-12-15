@@ -1,0 +1,78 @@
+{
+  "id": "pyj-0052",
+  "answer": [
+    "A"
+  ],
+  "explanation": "@dataclass は型ヒントを付けたクラス変数をフィールドとして，__init__・__repr__・__eq__ を自動で作ります。a は既定値で price=100 になり，__repr__ は Item(name='ペン', price=100) の形です。__eq__ はフィールドの値を比べるので a == b は True です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`@dataclass` は，型ヒントを付けたクラス変数をフィールドとして，**__init__・__repr__・__eq__ を自動で作ります**。__repr__ は `クラス名(フィールド名=値, …)` の形，__eq__ は**フィールドの値を順に比べます**。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "既定値で price=100 になり，__repr__ はフィールド名つきで表し，値が同じなので == は True になり正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "dataclass の __eq__ はフィールドの値を比べるので，別のインスタンスでも値が同じなら True になる。"
+        ],
+        [
+          "C",
+          "×",
+          "自動で作られる __repr__ は，フィールド名=値 の形で表す。"
+        ],
+        [
+          "D",
+          "×",
+          "dataclass のインスタンスは辞書ではなく，print では __repr__ の形で表される。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "@dataclass → __init__・__repr__・__eq__ を自動で作る（eq=True が既定）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "既定値で price=100 になり，__repr__ はフィールド名つきで表し，値が同じなので == は True になり正しい。"
+    ],
+    [
+      "B",
+      "dataclass の __eq__ はフィールドの値を比べるので，別のインスタンスでも値が同じなら True になる。"
+    ],
+    [
+      "C",
+      "自動で作られる __repr__ は，フィールド名=値 の形で表す。"
+    ],
+    [
+      "D",
+      "dataclass のインスタンスは辞書ではなく，print では __repr__ の形で表される。"
+    ]
+  ],
+  "syllabus": "pyj-4.4",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/dataclasses.html#dataclasses.dataclass"
+    ]
+  },
+  "run": [
+    {
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Item:\n    name: str\n    price: int = 100\n\na = Item(\"ペン\")\nb = Item(\"ペン\", 100)\nprint(a, a == b)",
+      "stdout": "Item(name='ペン', price=100) True"
+    }
+  ]
+}

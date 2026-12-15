@@ -1,0 +1,96 @@
+{
+  "id": "pyj-0058",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Optional[X] は X | None（Union[X, None]）と同じ意味です。Optional[int] と int | None を比べると True になります。Union[int] と int or None は int そのもの，tuple[int, None] は2つの要素のタプルを表すので，どれも False です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`Optional[X]` は **`X | None`（Union[X, None]）と同じ**です。int | None は「int か None」を表す型ヒントで，Optional[int] と比べると True になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "引数が1つの Union[int] は，int そのものになる。None を含まないので False。"
+        ],
+        [
+          "B",
+          "×",
+          "or は型をつなぐのではなく，左の int が真とみなされるので，t は int そのものになる。False。"
+        ],
+        [
+          "C",
+          "×",
+          "tuple[int, None] は「int と None の2つを並べたタプル」で，「int か None」ではない。False。"
+        ],
+        [
+          "D",
+          "◯",
+          "Optional[int] は int | None と同じ意味なので True になり正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Optional[X] ＝ X | None ＝ Union[X, None]。Python 3.10 からは X | None と書ける。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "引数が1つの Union[int] は，int そのものになる。None を含まないので False。"
+    ],
+    [
+      "B",
+      "or は型をつなぐのではなく，左の int が真とみなされるので，t は int そのものになる。False。"
+    ],
+    [
+      "C",
+      "tuple[int, None] は「int と None の2つを並べたタプル」で，「int か None」ではない。False。"
+    ],
+    [
+      "D",
+      "Optional[int] は int | None と同じ意味なので True になり正しい。"
+    ]
+  ],
+  "syllabus": "pyj-5.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/typing.html#typing.Optional",
+      "https://docs.python.org/3.14/library/typing.html#typing.Union",
+      "https://docs.python.org/3.14/library/stdtypes.html#types-union"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "from typing import Optional, Union\n\nt = Union[int]\nprint(t == (int | None))",
+      "stdout": "False"
+    },
+    {
+      "label": "B",
+      "code": "from typing import Optional, Union\n\nt = int or None\nprint(t == (int | None))",
+      "stdout": "False"
+    },
+    {
+      "label": "C",
+      "code": "from typing import Optional, Union\n\nt = tuple[int, None]\nprint(t == (int | None))",
+      "stdout": "False"
+    },
+    {
+      "label": "D",
+      "code": "from typing import Optional, Union\n\nt = Optional[int]\nprint(t == (int | None))",
+      "stdout": "True"
+    }
+  ]
+}

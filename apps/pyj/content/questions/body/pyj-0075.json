@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0075",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "unicodedata の NFC と NFD",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import unicodedata\n\ns1 = \"が\"\ns2 = unicodedata.normalize(\"NFD\", s1)\nprint(len(s1), len(s2), s1 == s2, unicodedata.normalize(\"NFC\", s2) == s1)"
+  },
+  "choices": [
+    "1 1 True True",
+    "1 2 False True",
+    "1 2 False False",
+    "2 2 True True"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

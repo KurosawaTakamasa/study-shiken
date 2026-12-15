@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0099",
+  "exam": "pyj",
+  "domain": 9,
+  "topic": "StringIO の readline と read",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import io\n\nf = io.StringIO(\"red\\ngreen\\nblue\\n\")\nfirst = f.readline()\nrest = f.read().splitlines()\nprint(repr(first), rest)"
+  },
+  "choices": [
+    "'red\\n' ['green', 'blue']",
+    "'red' ['green', 'blue']",
+    "'red\\n' ['red', 'green', 'blue']",
+    "'red\\n' ['green\\n', 'blue\\n']"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

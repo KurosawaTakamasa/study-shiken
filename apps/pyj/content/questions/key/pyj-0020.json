@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0020",
+  "answer": [
+    "B"
+  ],
+  "explanation": "角かっこの内包表記はリストを作るので，何回でも先頭から読めます。丸かっこのジェネレーター式はイテレーターを作り，値を1回ずつ取り出すと使い切ります。2回めの sum(gen) では取り出す値が残っていないので 0 です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`[…]` の内包表記は**リスト**を作るので何回でも読めます。`(…)` の**ジェネレーター式**は値を**順に1回だけ**取り出すイテレーターで，**使い切ると空**になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "gen は1回めの sum で使い切るので，2回めの sum(gen) は 0 になる。"
+        ],
+        [
+          "B",
+          "◯",
+          "リストの sq は2回とも 14，ジェネレーターの gen は1回めが 14 で2回めは 0 になるので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "sq はリストなので，何回 sum を取っても 14 になる。"
+        ],
+        [
+          "D",
+          "×",
+          "gen は1回めの sum では，まだ値を取り出していないので 14 になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ジェネレーター式は1回かぎり。何回も使うならリストにする。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "gen は1回めの sum で使い切るので，2回めの sum(gen) は 0 になる。"
+    ],
+    [
+      "B",
+      "リストの sq は2回とも 14，ジェネレーターの gen は1回めが 14 で2回めは 0 になるので正しい。"
+    ],
+    [
+      "C",
+      "sq はリストなので，何回 sum を取っても 14 になる。"
+    ],
+    [
+      "D",
+      "gen は1回めの sum では，まだ値を取り出していないので 14 になる。"
+    ]
+  ],
+  "syllabus": "pyj-3.6",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/reference/expressions.html#generator-expressions",
+      "https://docs.python.org/3.14/tutorial/classes.html#generator-expressions"
+    ]
+  },
+  "run": [
+    {
+      "code": "data = [3, 1, 2]\nsq = [x * x for x in data]\ngen = (x * x for x in data)\nprint(sum(sq), sum(sq), sum(gen), sum(gen))",
+      "stdout": "14 14 14 0"
+    }
+  ]
+}

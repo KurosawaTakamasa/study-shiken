@@ -49,15 +49,23 @@ export type RunResult = {
 };
 
 /**
- * 止まったときの例外の名前を、標準エラー出力の最後の行から読む。
- * Python は例外で止まると、トレースバック（どこで止まったかの記録）の最後に「名前: 説明」を出す。
+ * 止まったときの例外の名前を、標準エラー出力から読む。
+ * Python は例外で止まると、トレースバック（どこで止まったかの記録。字下げした行が続く）のすぐ後に「名前: 説明」を出す。
+ * ふつうはそれが最後の行だが、例外に補足（ノート。3.11 から）が付くと、その後ろに補足の行が続く
+ * （例：Python 3.14 の json.dumps の TypeError の後ろの「when serializing dict item 'day'」。2026-12-15 に分かった）。
+ * また、説明が複数行で、2行め以降が字下げされることもある
+ * （例：mock の assert_called_once_with の AssertionError の「  Actual: …」。2026-12-15 に分かった）。
+ * そこで「最後の『  File "…"』の行（トレースバックの最後の場所）のあと、字下げした行（コードと ^）を飛ばした最初の行」を
+ * 例外の行として読む。File の行がないときは、最初の字下げしていない行を読む。
  *
  * @param stderr 標準エラー出力
  * @returns 例外の名前（json.decoder.JSONDecodeError のようにモジュール名つきのこともある）。読めなければ null
  */
 export function errorNameOf(stderr: string): string | null {
-  const last = stderr.trimEnd().split("\n").at(-1) ?? "";
-  const m = /^([A-Za-z_][\w.]*)(:|$)/.exec(last);
+  const lines = stderr.trimEnd().split("\n");
+  const lastFile = lines.findLastIndex((l) => /^\s+File "/.test(l));
+  const line = lines.slice(lastFile + 1).find((l) => !/^\s/.test(l)) ?? "";
+  const m = /^([A-Za-z_][\w.]*)(:|$)/.exec(line);
   return m ? m[1] : null;
 }
 

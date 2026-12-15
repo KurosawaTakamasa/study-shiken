@@ -1,0 +1,20 @@
+{
+  "id": "pyj-0155",
+  "exam": "pyj",
+  "domain": 14,
+  "topic": "ハンドラーのレベルとフォーマッター",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import logging, sys\n\nlogger = logging.getLogger(\"job\")\nlogger.setLevel(logging.DEBUG)\nh = logging.StreamHandler(sys.stdout)\nh.setLevel(logging.WARNING)\nh.setFormatter(logging.Formatter(\"%(levelname)s %(message)s\"))\nlogger.addHandler(h)\nlogger.info(\"i\")\nlogger.warning(\"w\")"
+  },
+  "choices": [
+    "「INFO i」「WARNING w」の2行",
+    "「WARNING w」の1行だけ",
+    "何も出力されない",
+    "「WARNING:job:w」の1行だけ"
+  ],
+  "answerCount": 1
+}

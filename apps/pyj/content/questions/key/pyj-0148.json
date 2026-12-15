@@ -1,0 +1,75 @@
+{
+  "id": "pyj-0148",
+  "answer": [
+    "C"
+  ],
+  "explanation": "breakpoint() は組み込み関数なので，import なしで書けます。既定では呼んだ場所で pdb を始めます。環境変数 PYTHONBREAKPOINT=0 にすると何もせずに戻るので，コードを書きかえずにデバッガを止められます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`breakpoint()` は組み込み関数なので，import なしで書けます。既定では呼んだ場所で **pdb を始めます**。環境変数 **PYTHONBREAKPOINT=0** にすると何もせずに戻るので，コードを書きかえずにデバッガを止められます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "breakpoint() は組み込み関数で，既定の動きの中で pdb を読み込む。自分で import pdb を書く必要はない。"
+        ],
+        [
+          "B",
+          "×",
+          "-O で取り除かれるのは assert 文や __debug__ を使った部分。breakpoint() の動きは変わらない。"
+        ],
+        [
+          "C",
+          "◯",
+          "PYTHONBREAKPOINT が \"0\" のとき，sys.breakpointhook() はすぐに戻るので，何もせずに次の行へ進むので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "q はデバッガを終えて，実行中のプログラムを止める。次のブレークポイントまで続けるのは c。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "breakpoint() は import 不要で pdb を始める。PYTHONBREAKPOINT=0 で無効にできる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "breakpoint() は組み込み関数で，既定の動きの中で pdb を読み込む。自分で import pdb を書く必要はない。"
+    ],
+    [
+      "B",
+      "-O で取り除かれるのは assert 文や __debug__ を使った部分。breakpoint() の動きは変わらない。"
+    ],
+    [
+      "C",
+      "PYTHONBREAKPOINT が \"0\" のとき，sys.breakpointhook() はすぐに戻るので，何もせずに次の行へ進むので正しい。"
+    ],
+    [
+      "D",
+      "q はデバッガを終えて，実行中のプログラムを止める。次のブレークポイントまで続けるのは c。"
+    ]
+  ],
+  "syllabus": "pyj-17.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/functions.html#breakpoint",
+      "https://docs.python.org/3.14/library/sys.html#sys.breakpointhook",
+      "https://docs.python.org/3.14/using/cmdline.html#envvar-PYTHONBREAKPOINT",
+      "https://docs.python.org/3.14/library/pdb.html#pdbcommand-quit"
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0129",
+  "answer": [
+    "B"
+  ],
+  "explanation": "parse_qs はクエリ文字列を，名前をキー，値のリストを値とする辞書にします。同じ名前が何度出ても上書きせずリストに足し，値が1つでもリストになります。値は文字列のままです。組のリストがほしいときは parse_qsl を使います。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`parse_qs` は**名前 → 値のリスト**の辞書を返します。同じ名前はリストにまとまり，**値が1つでもリスト**，値は**文字列のまま**です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "同じ名前の値は上書きされず，リストにまとめられる。"
+        ],
+        [
+          "B",
+          "◯",
+          "名前ごとに値のリストを持つ辞書になるので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "値が1つでもリストになり，数字も文字列のまま。"
+        ],
+        [
+          "D",
+          "×",
+          "（名前, 値）の組のリストを返すのは parse_qsl。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "parse_qs → dict[str, list[str]]。parse_qsl → list[tuple[str, str]]。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "同じ名前の値は上書きされず，リストにまとめられる。"
+    ],
+    [
+      "B",
+      "名前ごとに値のリストを持つ辞書になるので正しい。"
+    ],
+    [
+      "C",
+      "値が1つでもリストになり，数字も文字列のまま。"
+    ],
+    [
+      "D",
+      "（名前, 値）の組のリストを返すのは parse_qsl。"
+    ]
+  ],
+  "syllabus": "pyj-14.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/urllib.parse.html#urllib.parse.parse_qs",
+      "https://docs.python.org/3.14/library/urllib.parse.html#urllib.parse.parse_qsl"
+    ]
+  },
+  "run": [
+    {
+      "code": "from urllib.parse import parse_qs\n\nprint(parse_qs(\"tag=a&tag=b&page=1\"))",
+      "stdout": "{'tag': ['a', 'b'], 'page': ['1']}"
+    }
+  ]
+}

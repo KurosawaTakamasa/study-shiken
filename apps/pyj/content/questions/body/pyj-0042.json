@@ -1,0 +1,17 @@
+{
+  "id": "pyj-0042",
+  "exam": "pyj",
+  "domain": 2,
+  "topic": "ruff format でコードを整える",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Ruff を使って，今のディレクトリの Python ファイルの書き方を整えて（フォーマットして）書きかえたい。正しいコマンドはどれですか。",
+  "choices": [
+    "ruff check .",
+    "ruff format .",
+    "ruff format --check .",
+    "ruff rule F401"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0063",
+  "exam": "pyj",
+  "domain": 5,
+  "topic": "| で型をつなぐときのエラー",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "print(【1】)"
+  },
+  "choices": [
+    "\"int\" | None",
+    "int | None",
+    "None | int",
+    "list[int] | dict[str, int]"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

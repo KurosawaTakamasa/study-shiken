@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0060",
+  "exam": "pyj",
+  "domain": 5,
+  "topic": "関数の __annotations__ の中身",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def greet(name: str, n: int = 1) -> str:\n    return name * n\n\nprint(greet.__annotations__)"
+  },
+  "choices": [
+    "{'name': <class 'str'>, 'n': <class 'int'>}",
+    "{'name': 'str', 'n': 'int', 'return': 'str'}",
+    "{'name': <class 'str'>, 'n': <class 'int'>, 'return': <class 'str'>}",
+    "{'name': <class 'str'>, 'n': 1, 'return': <class 'str'>}"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

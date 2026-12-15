@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0084",
+  "exam": "pyj",
+  "domain": 7,
+  "topic": "zoneinfo と夏時間",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "アメリカ東部（America/New_York）では，冬は UTC より5時間遅れ，夏は夏時間で4時間遅れます。次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from datetime import datetime\nfrom zoneinfo import ZoneInfo\n\nny = ZoneInfo(\"America/New_York\")\nw = datetime(2027, 1, 15, 12, tzinfo=ny)\ns = datetime(2027, 7, 15, 12, tzinfo=ny)\nprint(w.isoformat(), s.isoformat())"
+  },
+  "choices": [
+    "2027-01-15T12:00:00-05:00 2027-07-15T12:00:00-05:00",
+    "2027-01-15T12:00:00-04:00 2027-07-15T12:00:00-05:00",
+    "2027-01-15T17:00:00+00:00 2027-07-15T16:00:00+00:00",
+    "2027-01-15T12:00:00-05:00 2027-07-15T12:00:00-04:00"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

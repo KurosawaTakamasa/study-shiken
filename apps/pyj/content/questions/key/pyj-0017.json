@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0017",
+  "answer": [
+    "A"
+  ],
+  "explanation": "* を付けない代入のアンパックでは，左辺の変数の数と右辺の要素の数が同じでなければならず，違うと ValueError になります。* を付けた変数は残りの要素を受け取り，残りが0個でも空のリストになります。入れ子のタプルも形が合えば展開できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "* のないアンパックは，**左辺の変数の数 ＝ 右辺の要素の数**でなければ **ValueError** になります。* を付けた変数は**残りの要素を0個以上**受け取ります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "変数は2つ，要素は3つで数が合わないので ValueError になる。"
+        ],
+        [
+          "B",
+          "×",
+          "a に 1 が入り，残りのない b は空のリスト [] になる。エラーにならない。"
+        ],
+        [
+          "C",
+          "×",
+          "(1, 2) が (a, b) に，3 が c に入る。形が合うのでエラーにならない。"
+        ],
+        [
+          "D",
+          "×",
+          "b に最後の 'z' が入り，a は ['x', 'y'] になる。エラーにならない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "* なし → 数が同じでないと ValueError。* あり → 残りを0個以上リストで受け取る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "変数は2つ，要素は3つで数が合わないので ValueError になる。"
+    ],
+    [
+      "B",
+      "a に 1 が入り，残りのない b は空のリスト [] になる。エラーにならない。"
+    ],
+    [
+      "C",
+      "(1, 2) が (a, b) に，3 が c に入る。形が合うのでエラーにならない。"
+    ],
+    [
+      "D",
+      "b に最後の 'z' が入り，a は ['x', 'y'] になる。エラーにならない。"
+    ]
+  ],
+  "syllabus": "pyj-3.5",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/reference/simple_stmts.html#assignment-statements",
+      "https://docs.python.org/3.14/tutorial/datastructures.html#tuples-and-sequences"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "a, b = [1, 2, 3]\nprint(\"ok\")",
+      "error": "ValueError"
+    },
+    {
+      "label": "B",
+      "code": "a, *b = [1]\nprint(\"ok\")",
+      "stdout": "ok"
+    },
+    {
+      "label": "C",
+      "code": "(a, b), c = (1, 2), 3\nprint(\"ok\")",
+      "stdout": "ok"
+    },
+    {
+      "label": "D",
+      "code": "*a, b = \"xyz\"\nprint(\"ok\")",
+      "stdout": "ok"
+    }
+  ]
+}

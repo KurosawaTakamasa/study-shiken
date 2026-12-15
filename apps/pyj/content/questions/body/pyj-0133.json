@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0133",
+  "exam": "pyj",
+  "domain": 12,
+  "topic": "Request の get_method",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from urllib.request import Request\n\nr1 = Request(\"https://example.com/items\")\nr2 = Request(\"https://example.com/items\", data=b\"name=pen\")\nr3 = Request(\"https://example.com/items/1\", method=\"DELETE\")\nprint(r1.get_method(), r2.get_method(), r3.get_method())"
+  },
+  "choices": [
+    "GET GET DELETE",
+    "POST POST DELETE",
+    "GET POST GET",
+    "GET POST DELETE"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

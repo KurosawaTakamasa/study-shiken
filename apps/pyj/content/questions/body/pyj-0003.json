@@ -4,7 +4,7 @@
   "domain": 8,
   "topic": "Counter の most_common",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
   "code": {
     "lang": "python",

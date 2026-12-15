@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0147",
+  "exam": "pyj",
+  "domain": 14,
+  "topic": "breakpoint() と sys.breakpointhook",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import sys\n\ndef hook(*args, **kws):\n    print(\"hook\", args, kws, end=\" \")\n\nsys.breakpointhook = hook\n\ndef f(x):\n    breakpoint(x, tag=\"a\")\n    return x * 2\n\nprint(f(3))"
+  },
+  "choices": [
+    "6",
+    "hook (3,) {'tag': 'a'} 6",
+    "hook () {} 6",
+    "hook (3, 'a') {} 6"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

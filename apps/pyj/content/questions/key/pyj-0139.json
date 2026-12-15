@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0139",
+  "answer": [
+    "D"
+  ],
+  "explanation": "setUpClass はクラスのテストを始める前に1回だけ，setUp と tearDown はテストメソッドごとに前後で呼ばれます。テストメソッドは定義した順ではなく，名前の順（test_a，test_b）で実行されます。なお，unittest.main() が出す実行の結果（. や OK）は標準エラー出力に出ます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`setUpClass` はクラスのテストを始める前に**1回だけ**，`setUp` と `tearDown` は**テストメソッドごとに前後で**呼ばれます。テストメソッドは定義した順ではなく，**名前の順**（test_a，test_b）で実行されます。なお，unittest.main() が出す実行の結果（. や OK）は標準エラー出力に出ます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "テストメソッドは定義した順ではなく，名前の順で実行される。test_b より test_a が先になる。"
+        ],
+        [
+          "B",
+          "×",
+          "setUp と tearDown はクラスに1回ではなく，テストメソッドごとに前後で呼ばれる。"
+        ],
+        [
+          "C",
+          "×",
+          "setUpClass はテストごとではなく，クラスのテストを始める前に1回だけ呼ばれる。"
+        ],
+        [
+          "D",
+          "◯",
+          "setUpClass が1回，そのあと test_a，test_b の順に「setUp → テスト → tearDown」となるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "setUpClass はクラスに1回。setUp・tearDown はテストごと。テストは名前の順。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "テストメソッドは定義した順ではなく，名前の順で実行される。test_b より test_a が先になる。"
+    ],
+    [
+      "B",
+      "setUp と tearDown はクラスに1回ではなく，テストメソッドごとに前後で呼ばれる。"
+    ],
+    [
+      "C",
+      "setUpClass はテストごとではなく，クラスのテストを始める前に1回だけ呼ばれる。"
+    ],
+    [
+      "D",
+      "setUpClass が1回，そのあと test_a，test_b の順に「setUp → テスト → tearDown」となるので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-16.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/unittest.html#unittest.TestCase.setUpClass",
+      "https://docs.python.org/3.14/library/unittest.html#unittest.TestCase.setUp",
+      "https://docs.python.org/3.14/library/unittest.html#unittest.TestLoader.sortTestMethodsUsing"
+    ]
+  },
+  "run": [
+    {
+      "code": "import unittest\n\nclass T(unittest.TestCase):\n    @classmethod\n    def setUpClass(cls):\n        print(\"C\", end=\"\")\n    def setUp(self):\n        print(\"s\", end=\"\")\n    def tearDown(self):\n        print(\"t\", end=\"\")\n    def test_b(self):\n        print(\"b\", end=\"\")\n    def test_a(self):\n        print(\"a\", end=\"\")\n\nunittest.main(argv=[\"x\"], exit=False)\nprint()",
+      "stdout": "Csatsbt"
+    }
+  ]
+}

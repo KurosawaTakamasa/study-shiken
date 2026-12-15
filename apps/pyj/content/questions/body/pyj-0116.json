@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0116",
+  "exam": "pyj",
+  "domain": 11,
+  "topic": "csv.reader とクォートされたフィールド",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import csv\nimport io\n\nf = io.StringIO('name,memo\\nSato,\"a,b\"\\n')\nrows = list(csv.reader(f))\nprint(rows[1])"
+  },
+  "choices": [
+    "['Sato', '\"a', 'b\"']",
+    "['Sato', 'a,b']",
+    "['Sato', 'a', 'b']",
+    "'Sato,\"a,b\"'"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

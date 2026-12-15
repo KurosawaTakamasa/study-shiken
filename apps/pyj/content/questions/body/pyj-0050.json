@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0050",
+  "exam": "pyj",
+  "domain": 4,
+  "topic": "super() で親クラスの __init__ を呼ぶ",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの実行結果が「ポチ:ワン」になるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def __init__(self, name):\n        【1】\n        self.sound = \"ワン\"\n\nd = Dog(\"ポチ\")\nprint(d.name + \":\" + d.sound)"
+  },
+  "choices": [
+    "super.__init__(name)",
+    "super().__init__(name)",
+    "Animal.__init__(name)",
+    "super().__init__(self, name)"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

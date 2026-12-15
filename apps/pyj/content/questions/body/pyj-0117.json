@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0117",
+  "exam": "pyj",
+  "domain": 11,
+  "topic": "csv.DictReader が返す行",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import csv\n\nwith open(\"items.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as f:\n    f.write(\"id,name\\n1,pen\\n2,cup\\n\")\n\nwith open(\"items.csv\", newline=\"\", encoding=\"utf-8\") as f:\n    rows = list(csv.DictReader(f))\nprint(rows[0])"
+  },
+  "choices": [
+    "['1', 'pen']",
+    "{'id': 1, 'name': 'pen'}",
+    "{'id': 'id', 'name': 'name'}",
+    "{'id': '1', 'name': 'pen'}"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

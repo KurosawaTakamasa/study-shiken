@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0083",
+  "answer": [
+    "A"
+  ],
+  "explanation": "astimezone() は，同じ瞬間を別のタイムゾーンの時刻に直します。日本時間は UTC より9時間進んでいる（+09:00）ので，UTC の12時は日本時間の21時です。 B は，日本時間は UTC より9時間進んでいるので，9時間を引くのではなく足す。 C は，astimezone() は時刻の数字を保ったままタイムゾーンを付けかえるのではなく，同じ瞬間の時刻に直す。 D は，日本時間に直した datetime の UTC からのずれは +09:00 と表示される。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`astimezone()` は，**同じ瞬間**を別のタイムゾーンの時刻に直します。日本時間は UTC より9時間進んでいる（+09:00）ので，UTC の12時は日本時間の21時です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "同じ瞬間を日本時間で表すと，12時に9時間を足した21時で，+09:00 が付くので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "日本時間は UTC より9時間進んでいるので，9時間を引くのではなく足す。"
+        ],
+        [
+          "C",
+          "×",
+          "astimezone() は時刻の数字を保ったままタイムゾーンを付けかえるのではなく，同じ瞬間の時刻に直す。"
+        ],
+        [
+          "D",
+          "×",
+          "日本時間に直した datetime の UTC からのずれは +09:00 と表示される。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "astimezone(tz)：同じ瞬間を tz の時刻に直す。replace(tzinfo=tz)：時刻の数字はそのままで tzinfo だけを付けかえる。Windows など，タイムゾーンのデータがない環境では tzdata のパッケージを入れて使う。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "同じ瞬間を日本時間で表すと，12時に9時間を足した21時で，+09:00 が付くので正しい。"
+    ],
+    [
+      "B",
+      "日本時間は UTC より9時間進んでいるので，9時間を引くのではなく足す。"
+    ],
+    [
+      "C",
+      "astimezone() は時刻の数字を保ったままタイムゾーンを付けかえるのではなく，同じ瞬間の時刻に直す。"
+    ],
+    [
+      "D",
+      "日本時間に直した datetime の UTC からのずれは +09:00 と表示される。"
+    ]
+  ],
+  "syllabus": "pyj-8.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/zoneinfo.html",
+      "https://docs.python.org/3.14/library/datetime.html#datetime.datetime.astimezone"
+    ]
+  },
+  "run": [
+    {
+      "code": "from datetime import datetime\nfrom zoneinfo import ZoneInfo\n\ndt = datetime(2027, 1, 15, 12, 0, tzinfo=ZoneInfo(\"UTC\"))\nprint(dt.astimezone(ZoneInfo(\"Asia/Tokyo\")))",
+      "stdout": "2027-01-15 21:00:00+09:00"
+    }
+  ]
+}

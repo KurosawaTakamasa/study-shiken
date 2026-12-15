@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0150",
+  "answer": [
+    "C"
+  ],
+  "explanation": "timeit は文を自分の名前空間の中で実行するので，そのままでは今のモジュールで定義した関数が見えません。globals=globals() を渡すと，今のモジュールのグローバルな名前空間で文が実行され，double を呼べます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "timeit は文を**自分の名前空間の中で**実行するので，そのままでは今のモジュールで定義した関数が見えません。**globals=globals()** を渡すと，今のモジュールのグローバルな名前空間で文が実行され，double を呼べます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "globals を渡さないと，文は timeit の名前空間で実行される。double が見えず NameError になる。"
+        ],
+        [
+          "B",
+          "×",
+          "setup で作られるのは変数 n だけで，double はやはり見えないので NameError になる。"
+        ],
+        [
+          "C",
+          "◯",
+          "今のモジュールのグローバルな名前空間で実行されるので double を呼べ，ok と表示されるので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "渡した辞書の中では double が整数の 3 なので，double(3) は呼び出せず TypeError になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "自分で定義した関数を計るときは globals=globals() を渡す。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "globals を渡さないと，文は timeit の名前空間で実行される。double が見えず NameError になる。"
+    ],
+    [
+      "B",
+      "setup で作られるのは変数 n だけで，double はやはり見えないので NameError になる。"
+    ],
+    [
+      "C",
+      "今のモジュールのグローバルな名前空間で実行されるので double を呼べ，ok と表示されるので正しい。"
+    ],
+    [
+      "D",
+      "渡した辞書の中では double が整数の 3 なので，double(3) は呼び出せず TypeError になる。"
+    ]
+  ],
+  "syllabus": "pyj-17.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/timeit.html#timeit.timeit",
+      "https://docs.python.org/3.14/library/timeit.html#examples"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "import timeit\n\ndef double(n):\n    return n * 2\n\nt = timeit.timeit(\"double(3)\", number=100)\nprint(\"ok\")",
+      "error": "NameError"
+    },
+    {
+      "label": "B",
+      "code": "import timeit\n\ndef double(n):\n    return n * 2\n\nt = timeit.timeit(\"double(3)\", setup=\"n = 3\", number=100)\nprint(\"ok\")",
+      "error": "NameError"
+    },
+    {
+      "label": "C",
+      "code": "import timeit\n\ndef double(n):\n    return n * 2\n\nt = timeit.timeit(\"double(3)\", globals=globals(), number=100)\nprint(\"ok\")",
+      "stdout": "ok"
+    },
+    {
+      "label": "D",
+      "code": "import timeit\n\ndef double(n):\n    return n * 2\n\nt = timeit.timeit(\"double(3)\", globals={\"double\": 3}, number=100)\nprint(\"ok\")",
+      "error": "TypeError"
+    }
+  ]
+}

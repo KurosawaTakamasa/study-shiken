@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0091",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "Enum のメンバーの比べ方",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from enum import Enum, auto\n\nclass Size(Enum):\n    S = auto()\n    M = auto()\n\nprint(【1】)"
+  },
+  "choices": [
+    "Size[\"M\"]",
+    "Size.S < Size.M",
+    "Size(2)",
+    "Size.S.value + 1"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

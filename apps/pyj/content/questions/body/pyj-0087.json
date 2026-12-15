@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0087",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "itemgetter で2つの値をキーにする",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの実行結果が「[('c', 1), ('a', 2), ('b', 2)]」になるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from operator import attrgetter, itemgetter\n\ndata = [(\"b\", 2), (\"a\", 2), (\"c\", 1)]\nprint(sorted(data, key=【1】))"
+  },
+  "choices": [
+    "itemgetter(0, 1)",
+    "itemgetter(1)",
+    "itemgetter(1, 0)",
+    "attrgetter(1, 0)"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

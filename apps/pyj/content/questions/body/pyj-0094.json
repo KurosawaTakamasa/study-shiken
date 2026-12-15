@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0094",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "浅いコピーと深いコピー",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import copy\n\na = [[1, 2], [3]]\nb = copy.copy(a)\nc = copy.deepcopy(a)\na[0].append(9)\na.append([4])\nprint(b, c)"
+  },
+  "choices": [
+    "[[1, 2, 9], [3]] [[1, 2], [3]]",
+    "[[1, 2], [3]] [[1, 2], [3]]",
+    "[[1, 2, 9], [3], [4]] [[1, 2], [3]]",
+    "[[1, 2, 9], [3]] [[1, 2, 9], [3]]"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

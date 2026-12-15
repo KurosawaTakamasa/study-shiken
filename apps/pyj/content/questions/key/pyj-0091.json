@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0091",
+  "answer": [
+    "B"
+  ],
+  "explanation": "ふつうの Enum のメンバーは大小を比べられないので，Size.S < Size.M は TypeError になります。auto() は 1 から値を振るので，Size(2) は Size.M，Size.S.value + 1 は 2 です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ふつうの `Enum` のメンバーは，`==` や `is` で比べられますが，**大小の比べ（< など）はできません**。`Size.S < Size.M` は TypeError になります。`auto()` は 1 から順に値を振るので，S の値は 1，M の値は 2 です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "Size[\"M\"] は名前でメンバーを取り出す書き方で，Size.M が出る。"
+        ],
+        [
+          "B",
+          "◯",
+          "Enum のメンバーどうしは大小を比べられないので TypeError になる。これが正解。"
+        ],
+        [
+          "C",
+          "×",
+          "auto() は 1 から値を振るので，M の値は 2。Size(2) は Size.M を返す。"
+        ],
+        [
+          "D",
+          "×",
+          "Size.S.value は整数の 1 なので，1 を足すと 2 が出る。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Enum のメンバーは == と is では比べられるが，< などの大小は TypeError。大小を比べたいときは IntEnum を使うか，value どうしを比べる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Size[\"M\"] は名前でメンバーを取り出す書き方で，Size.M が出る。"
+    ],
+    [
+      "B",
+      "Enum のメンバーどうしは大小を比べられないので TypeError になる。これが正解。"
+    ],
+    [
+      "C",
+      "auto() は 1 から値を振るので，M の値は 2。Size(2) は Size.M を返す。"
+    ],
+    [
+      "D",
+      "Size.S.value は整数の 1 なので，1 を足すと 2 が出る。"
+    ]
+  ],
+  "syllabus": "pyj-9.4",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/howto/enum.html#comparisons",
+      "https://docs.python.org/3.14/library/enum.html#enum.auto"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "from enum import Enum, auto\n\nclass Size(Enum):\n    S = auto()\n    M = auto()\n\nprint(Size[\"M\"])",
+      "stdout": "Size.M"
+    },
+    {
+      "label": "B",
+      "code": "from enum import Enum, auto\n\nclass Size(Enum):\n    S = auto()\n    M = auto()\n\nprint(Size.S < Size.M)",
+      "error": "TypeError"
+    },
+    {
+      "label": "C",
+      "code": "from enum import Enum, auto\n\nclass Size(Enum):\n    S = auto()\n    M = auto()\n\nprint(Size(2))",
+      "stdout": "Size.M"
+    },
+    {
+      "label": "D",
+      "code": "from enum import Enum, auto\n\nclass Size(Enum):\n    S = auto()\n    M = auto()\n\nprint(Size.S.value + 1)",
+      "stdout": "2"
+    }
+  ]
+}

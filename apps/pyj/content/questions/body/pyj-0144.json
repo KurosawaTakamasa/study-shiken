@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0144",
+  "exam": "pyj",
+  "domain": 13,
+  "topic": "assert_called_once_with と呼び出しの比べ方",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，出力が NG になるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from unittest.mock import Mock\n\nm = Mock()\nm.send(\"a\", n=1)\ntry:\n    【1】\n    print(\"OK\")\nexcept AssertionError:\n    print(\"NG\")"
+  },
+  "choices": [
+    "m.send.assert_called_once_with(\"a\", n=1)",
+    "m.send.assert_called_with(\"a\", 1)",
+    "m.send.assert_called()",
+    "m.assert_not_called()"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

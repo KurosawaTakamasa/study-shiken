@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0125",
+  "answer": [
+    "C"
+  ],
+  "explanation": "tomllib.load はバイナリモード（\"rb\"）で開いたファイルを受け取ります。テキストモードで開いたファイルを渡すと TypeError です。tomllib.loads は str を受け取るので，テキストモードで読んだ文字列や，bytes を decode() した文字列なら読めます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`tomllib.load` は**バイナリモード（\"rb\"）のファイル**だけを受け取り，テキストモードのファイルでは **TypeError** です。`tomllib.loads` は **str** を受け取ります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "バイナリモードで開いたファイルを load に渡す正しい使い方。conf[\"name\"] の app と出る。"
+        ],
+        [
+          "B",
+          "×",
+          "テキストモードで読んだ str を loads に渡すので，エラーにならない。"
+        ],
+        [
+          "C",
+          "◯",
+          "load はバイナリモードのファイルを受け取る。テキストモードで開いたファイルを渡すと TypeError になる。"
+        ],
+        [
+          "D",
+          "×",
+          "bytes を decode() で str にしてから loads に渡すので，エラーにならない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "load → open(..., \"rb\")。loads → str。取り違えると TypeError。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "バイナリモードで開いたファイルを load に渡す正しい使い方。conf[\"name\"] の app と出る。"
+    ],
+    [
+      "B",
+      "テキストモードで読んだ str を loads に渡すので，エラーにならない。"
+    ],
+    [
+      "C",
+      "load はバイナリモードのファイルを受け取る。テキストモードで開いたファイルを渡すと TypeError になる。"
+    ],
+    [
+      "D",
+      "bytes を decode() で str にしてから loads に渡すので，エラーにならない。"
+    ]
+  ],
+  "syllabus": "pyj-13.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/tomllib.html#tomllib.load",
+      "https://docs.python.org/3.14/library/tomllib.html#tomllib.loads"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "import tomllib\n\nwith open(\"conf.toml\", \"w\", encoding=\"utf-8\") as f:\n    f.write('name = \"app\"\\n')\n\nconf = tomllib.load(open(\"conf.toml\", \"rb\"))\nprint(conf[\"name\"])",
+      "stdout": "app"
+    },
+    {
+      "label": "B",
+      "code": "import tomllib\n\nwith open(\"conf.toml\", \"w\", encoding=\"utf-8\") as f:\n    f.write('name = \"app\"\\n')\n\nconf = tomllib.loads(open(\"conf.toml\", encoding=\"utf-8\").read())\nprint(conf[\"name\"])",
+      "stdout": "app"
+    },
+    {
+      "label": "C",
+      "code": "import tomllib\n\nwith open(\"conf.toml\", \"w\", encoding=\"utf-8\") as f:\n    f.write('name = \"app\"\\n')\n\nconf = tomllib.load(open(\"conf.toml\", encoding=\"utf-8\"))\nprint(conf[\"name\"])",
+      "error": "TypeError"
+    },
+    {
+      "label": "D",
+      "code": "import tomllib\n\nwith open(\"conf.toml\", \"w\", encoding=\"utf-8\") as f:\n    f.write('name = \"app\"\\n')\n\nconf = tomllib.loads(open(\"conf.toml\", \"rb\").read().decode())\nprint(conf[\"name\"])",
+      "stdout": "app"
+    }
+  ]
+}

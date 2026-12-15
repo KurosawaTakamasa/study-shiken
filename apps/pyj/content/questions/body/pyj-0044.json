@@ -1,0 +1,22 @@
+{
+  "id": "pyj-0044",
+  "exam": "pyj",
+  "domain": 2,
+  "topic": "pyproject.toml の Ruff の設定",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "pyproject.toml に次のように書き，Ruff のリンターで有効にするルールに I（import の並び）を足したい。【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "text",
+    "text": "[tool.ruff]\nline-length = 88\n\n【1】\nextend-select = [\"I\"]",
+    "caption": "pyproject.toml"
+  },
+  "choices": [
+    "[tool.ruff.lint]",
+    "[tool.ruff.format]",
+    "[lint]",
+    "[ruff.lint]"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0066",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "str の strip と split",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "s = \"  a,b,,c  \"\nprint(s.strip().split(\",\"))"
+  },
+  "choices": [
+    "['a', 'b', 'c']",
+    "['  a', 'b', '', 'c  ']",
+    "['a', 'b', '', 'c']",
+    "['a,b,,c']"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

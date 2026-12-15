@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0141",
+  "answer": [
+    "C"
+  ],
+  "explanation": "with self.subTest(...) の中で失敗しても，テストメソッドは止まらずに次の値へ進み，失敗は subTest ごとに別々に記録されます。一方，testsRun はテストメソッドの数で数えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`with self.subTest(...)` の中で失敗しても，テストメソッドは**止まらずに次の値へ進み**，失敗は **subTest ごとに別々に記録**されます。一方，`testsRun` は**テストメソッドの数**で数えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "testsRun は subTest の回数ではなく，テストメソッドの数で数えるので 1 になる。"
+        ],
+        [
+          "B",
+          "×",
+          "subTest の中で失敗しても止まらずに次の値へ進むので，n が 3 と 5 の2つの失敗が記録される。"
+        ],
+        [
+          "C",
+          "◯",
+          "テストメソッドは1つなので testsRun は 1。n が 3 と 5 のときの失敗が別々に記録され，failures は 2 になるので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "testsRun は 1。failures は失敗した subTest ごとに記録されるので 2 になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "subTest は失敗しても続ける。失敗は subTest ごと，testsRun はメソッドごとに数える。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "testsRun は subTest の回数ではなく，テストメソッドの数で数えるので 1 になる。"
+    ],
+    [
+      "B",
+      "subTest の中で失敗しても止まらずに次の値へ進むので，n が 3 と 5 の2つの失敗が記録される。"
+    ],
+    [
+      "C",
+      "テストメソッドは1つなので testsRun は 1。n が 3 と 5 のときの失敗が別々に記録され，failures は 2 になるので正しい。"
+    ],
+    [
+      "D",
+      "testsRun は 1。failures は失敗した subTest ごとに記録されるので 2 になる。"
+    ]
+  ],
+  "syllabus": "pyj-16.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/unittest.html#distinguishing-test-iterations-using-subtests",
+      "https://docs.python.org/3.14/library/unittest.html#unittest.TestResult.testsRun"
+    ]
+  },
+  "run": [
+    {
+      "code": "import io, unittest\n\nclass T(unittest.TestCase):\n    def test_even(self):\n        for n in [2, 3, 4, 5]:\n            with self.subTest(n=n):\n                self.assertEqual(n % 2, 0)\n\nr = unittest.TextTestRunner(stream=io.StringIO()).run(\n    unittest.TestLoader().loadTestsFromTestCase(T))\nprint(r.testsRun, len(r.failures))",
+      "stdout": "1 2"
+    }
+  ]
+}

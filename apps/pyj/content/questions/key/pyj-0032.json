@@ -1,0 +1,73 @@
+{
+  "id": "pyj-0032",
+  "answer": [
+    "B"
+  ],
+  "explanation": "仮想環境の中では，sys.prefix が仮想環境のディレクトリを，sys.base_prefix が仮想環境を作るのに使ったベースの Python のディレクトリを指します。sys.base_prefix は仮想環境の外にもあり，そのときは sys.prefix と同じ値です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "仮想環境の中では，**sys.prefix が仮想環境**を，**sys.base_prefix がベースの Python** を指します。そのため，`sys.prefix != sys.base_prefix` で仮想環境の中かどうかを見分けられます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "sys.base_prefix は，仮想環境ではなくベースの Python のディレクトリを指す。"
+        ],
+        [
+          "B",
+          "◯",
+          "仮想環境の中では sys.prefix が仮想環境を，sys.base_prefix がベースの Python を指すので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "向きが逆。仮想環境を指すのは sys.prefix のほう。"
+        ],
+        [
+          "D",
+          "×",
+          "sys.base_prefix は仮想環境の外にもあり，そのときは sys.prefix と同じ値になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "sys.prefix != sys.base_prefix → 仮想環境の中で動いている。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "sys.base_prefix は，仮想環境ではなくベースの Python のディレクトリを指す。"
+    ],
+    [
+      "B",
+      "仮想環境の中では sys.prefix が仮想環境を，sys.base_prefix がベースの Python を指すので正しい。"
+    ],
+    [
+      "C",
+      "向きが逆。仮想環境を指すのは sys.prefix のほう。"
+    ],
+    [
+      "D",
+      "sys.base_prefix は仮想環境の外にもあり，そのときは sys.prefix と同じ値になる。"
+    ]
+  ],
+  "syllabus": "pyj-1.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/venv.html",
+      "https://docs.python.org/3.14/library/sys.html#sys.base_prefix"
+    ]
+  }
+}

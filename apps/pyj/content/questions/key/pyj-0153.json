@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0153",
+  "answer": [
+    "A"
+  ],
+  "explanation": "ロガーの名前は「.」で階層になり，app.db は app の子です。レベルを設定していないロガーは，親をたどって最初に見つかったレベル（実効レベル）を使います。通ったメッセージは親へ伝わり，ルートロガーのハンドラーで出力されます。このときルートロガーのレベルでは止められません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ロガーの名前は「.」で**階層**になり，`app.db` は `app` の子です。レベルを設定していないロガーは，**親をたどって最初に見つかったレベル（実効レベル）**を使います。通ったメッセージは親へ伝わり，ルートロガーのハンドラーで出力されます。このときルートロガーのレベルでは止められません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "app.db の実効レベルは親の app の DEBUG なので a と b が出る。web の実効レベルはルートの WARNING なので c は出ず，d は出るので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "app.db はレベルを設定していないので，親の app に設定した DEBUG が使われ，a と b も出る。"
+        ],
+        [
+          "C",
+          "×",
+          "app.db の実効レベルは DEBUG なので，debug の a も出る。子から伝わってきたメッセージは，ルートロガーの WARNING では止められない。"
+        ],
+        [
+          "D",
+          "×",
+          "web は app の子ではないので，実効レベルはルートの WARNING。info の c は出ない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "getLogger(\"a.b\") は \"a\" の子。レベルが未設定なら親の実効レベルを使う。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "app.db の実効レベルは親の app の DEBUG なので a と b が出る。web の実効レベルはルートの WARNING なので c は出ず，d は出るので正しい。"
+    ],
+    [
+      "B",
+      "app.db はレベルを設定していないので，親の app に設定した DEBUG が使われ，a と b も出る。"
+    ],
+    [
+      "C",
+      "app.db の実効レベルは DEBUG なので，debug の a も出る。子から伝わってきたメッセージは，ルートロガーの WARNING では止められない。"
+    ],
+    [
+      "D",
+      "web は app の子ではないので，実効レベルはルートの WARNING。info の c は出ない。"
+    ]
+  ],
+  "syllabus": "pyj-17.4",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/logging.html#logging.Logger.getEffectiveLevel",
+      "https://docs.python.org/3.14/library/logging.html#logging.getLogger",
+      "https://docs.python.org/3.14/howto/logging.html#logging-flow"
+    ]
+  },
+  "run": [
+    {
+      "code": "import logging, sys\n\nlogging.basicConfig(stream=sys.stdout, level=logging.WARNING,\n                    format=\"%(message)s\")\napp = logging.getLogger(\"app\")\napp.setLevel(logging.DEBUG)\ndb = logging.getLogger(\"app.db\")\ndb.debug(\"a\")\ndb.info(\"b\")\nlogging.getLogger(\"web\").info(\"c\")\nlogging.getLogger(\"web\").warning(\"d\")",
+      "stdout": "a\nb\nd"
+    }
+  ]
+}

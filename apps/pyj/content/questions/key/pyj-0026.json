@@ -1,0 +1,76 @@
+{
+  "id": "pyj-0026",
+  "answer": [
+    "B"
+  ],
+  "explanation": "pip freeze は入っているパッケージを requirements の形式（名前==版）で出力するので，リダイレクトで requirements.txt に書き出せます。pip install -r はファイルから入れるコマンド，pip show は1つのパッケージの情報の表示，pip check は依存関係の確認です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`pip freeze` は，入っているパッケージを**requirements の形式**（`名前==版` を1行に1つ）で出力します。`>` でファイルに書き出せば，あとで `pip install -r` で同じ版をそろえて入れられます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "-r で渡した requirements.txt に書かれたパッケージを入れるコマンドで，書き出しはしない。"
+        ],
+        [
+          "B",
+          "◯",
+          "pip freeze は入っているパッケージを requirements の形式で出力するので，ファイルに書き出せば requirements.txt になる。"
+        ],
+        [
+          "C",
+          "×",
+          "pip show は1つのパッケージの情報（名前・版・依存など）を表示するもので，requirements の形式にならない。"
+        ],
+        [
+          "D",
+          "×",
+          "pip check は入っているパッケージどうしの依存関係が合っているかを調べるコマンドで，一覧を書き出すものではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "書き出す → pip freeze > requirements.txt。入れる → pip install -r requirements.txt。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "-r で渡した requirements.txt に書かれたパッケージを入れるコマンドで，書き出しはしない。"
+    ],
+    [
+      "B",
+      "pip freeze は入っているパッケージを requirements の形式で出力するので，ファイルに書き出せば requirements.txt になる。"
+    ],
+    [
+      "C",
+      "pip show は1つのパッケージの情報（名前・版・依存など）を表示するもので，requirements の形式にならない。"
+    ],
+    [
+      "D",
+      "pip check は入っているパッケージどうしの依存関係が合っているかを調べるコマンドで，一覧を書き出すものではない。"
+    ]
+  ],
+  "syllabus": "pyj-1.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://pip.pypa.io/en/stable/user_guide/",
+      "https://pip.pypa.io/en/stable/cli/pip_freeze/",
+      "https://pip.pypa.io/en/stable/cli/pip_show/",
+      "https://pip.pypa.io/en/stable/cli/pip_check/"
+    ]
+  },
+  "noRun": "パッケージを入れる・書き出すなど環境を変えるコマンドで，Python のコードではないため実行しない。pip の公式の文書で確かめた。"
+}

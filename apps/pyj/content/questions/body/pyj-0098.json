@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0098",
+  "exam": "pyj",
+  "domain": 9,
+  "topic": "os.listdir が返す名前",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import os\n\nos.makedirs(\"pkg/sub\")\nopen(\"pkg/a.txt\", \"w\").close()\nopen(\"pkg/b.py\", \"w\").close()\nnames = sorted(os.listdir(\"pkg\"))\nprint(names, [n for n in names if os.path.isfile(n)])"
+  },
+  "choices": [
+    "['a.txt', 'b.py', 'sub'] ['a.txt', 'b.py']",
+    "['a.txt', 'b.py'] ['a.txt', 'b.py']",
+    "['pkg/a.txt', 'pkg/b.py', 'pkg/sub'] ['pkg/a.txt', 'pkg/b.py']",
+    "['a.txt', 'b.py', 'sub'] []"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

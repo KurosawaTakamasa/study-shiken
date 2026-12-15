@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0120",
+  "exam": "pyj",
+  "domain": 11,
+  "topic": "json.dumps の既定の出力",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import json\n\ndata = {\"name\": \"太郎\", \"ok\": True, \"memo\": None}\nprint(json.dumps(data))"
+  },
+  "choices": [
+    "{'name': '太郎', 'ok': True, 'memo': None}",
+    "{\"name\": \"太郎\", \"ok\": true, \"memo\": null}",
+    "{\"name\": \"\\u592a\\u90ce\", \"ok\": true, \"memo\": null}",
+    "{\"name\": \"\\u592a\\u90ce\", \"ok\": True, \"memo\": None}"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

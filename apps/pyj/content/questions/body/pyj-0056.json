@@ -1,0 +1,20 @@
+{
+  "id": "pyj-0056",
+  "exam": "pyj",
+  "domain": 5,
+  "topic": "型ヒントは実行時に強制されない",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの結果として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def double(n: int) -> int:\n    return n * 2\n\nprint(double(\"ab\"))"
+  },
+  "choices": [
+    "引数が int ではないので，TypeError になる。",
+    "abab と出力される。",
+    "\"ab\" が int に変換できないので，ValueError になる。",
+    "型ヒントと合わないので，実行の前に SyntaxError になる。"
+  ],
+  "answerCount": 1
+}

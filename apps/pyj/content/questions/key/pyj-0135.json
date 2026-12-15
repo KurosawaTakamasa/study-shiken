@@ -1,0 +1,97 @@
+{
+  "id": "pyj-0135",
+  "answer": [
+    "B"
+  ],
+  "explanation": "base64 のエンコードの関数は bytes などのバイト列を受け取り，str を渡すと TypeError です（\"abc\".encode() のように bytes にしてから渡します）。デコードの関数は ASCII だけの str も受け取れます。urlsafe_b64encode は + と / を - と _ にかえ，b16encode は16進数の大文字にします。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "エンコードの関数（b64encode など）は **bytes を受け取り**，**str を渡すと TypeError** です。デコードの関数（b64decode など）は **ASCII だけの str も受け取れ**ます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "+ と / のかわりに - と _ を使って b'-_8=' になる。エラーにならない。"
+        ],
+        [
+          "B",
+          "◯",
+          "b64encode は bytes などを受け取る。str を渡すと TypeError になる。"
+        ],
+        [
+          "C",
+          "×",
+          "b64decode は ASCII だけの str も受け取れるので，b'abc' になる。"
+        ],
+        [
+          "D",
+          "×",
+          "16進数の大文字にして b'0F' になる。エラーにならない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "エンコード：bytes だけ。デコード：bytes か ASCII の str。urlsafe は + / → - _。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "+ と / のかわりに - と _ を使って b'-_8=' になる。エラーにならない。"
+    ],
+    [
+      "B",
+      "b64encode は bytes などを受け取る。str を渡すと TypeError になる。"
+    ],
+    [
+      "C",
+      "b64decode は ASCII だけの str も受け取れるので，b'abc' になる。"
+    ],
+    [
+      "D",
+      "16進数の大文字にして b'0F' になる。エラーにならない。"
+    ]
+  ],
+  "syllabus": "pyj-14.5",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/base64.html#base64.b64encode",
+      "https://docs.python.org/3.14/library/base64.html#base64.b64decode",
+      "https://docs.python.org/3.14/library/base64.html#base64.urlsafe_b64encode",
+      "https://docs.python.org/3.14/library/base64.html#base64.b16encode"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "import base64\n\nprint(base64.urlsafe_b64encode(b\"\\xfb\\xff\"))",
+      "stdout": "b'-_8='"
+    },
+    {
+      "label": "B",
+      "code": "import base64\n\nprint(base64.b64encode(\"abc\"))",
+      "error": "TypeError"
+    },
+    {
+      "label": "C",
+      "code": "import base64\n\nprint(base64.b64decode(\"YWJj\"))",
+      "stdout": "b'abc'"
+    },
+    {
+      "label": "D",
+      "code": "import base64\n\nprint(base64.b16encode(b\"\\x0f\"))",
+      "stdout": "b'0F'"
+    }
+  ]
+}

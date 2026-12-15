@@ -1,0 +1,97 @@
+{
+  "id": "pyj-0010",
+  "answer": [
+    "A"
+  ],
+  "explanation": "contextlib.contextmanager は，yield を1つ持つジェネレーター関数を，with 文で使えるコンテキストマネージャーに変えるデコレーターです。yield の前が with ブロックに入るとき，yield のあとが抜けるときに実行されるので，<b>hi</b> と出ます。closing・suppress・nullcontext は関数を変えるデコレーターではなく，tag がそのクラスのオブジェクトになって呼び出せないので TypeError になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`@contextlib.contextmanager` を付けると，**yield を1つ持つジェネレーター関数**を with 文で使えます。**yield の前が入るとき，yield のあとが抜けるとき**に実行されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "yield の前で <b>，ブロックで hi，yield のあとで </b> が出るので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "closing は close() を持つオブジェクトを包んで，抜けるときに close() を呼ぶクラス。tag が closing のオブジェクトになり，tag(\"b\") と呼べないので TypeError になる。"
+        ],
+        [
+          "C",
+          "×",
+          "suppress は指定した例外を打ち消すクラス。tag が suppress のオブジェクトになり，呼び出せないので TypeError になる。"
+        ],
+        [
+          "D",
+          "×",
+          "nullcontext は何もしないコンテキストマネージャーのクラス。tag が nullcontext のオブジェクトになり，呼び出せないので TypeError になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "@contextmanager ＋ yield 1つ → with で使える。yield の前 ＝ 入るとき，あと ＝ 抜けるとき。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "yield の前で <b>，ブロックで hi，yield のあとで </b> が出るので正しい。"
+    ],
+    [
+      "B",
+      "closing は close() を持つオブジェクトを包んで，抜けるときに close() を呼ぶクラス。tag が closing のオブジェクトになり，tag(\"b\") と呼べないので TypeError になる。"
+    ],
+    [
+      "C",
+      "suppress は指定した例外を打ち消すクラス。tag が suppress のオブジェクトになり，呼び出せないので TypeError になる。"
+    ],
+    [
+      "D",
+      "nullcontext は何もしないコンテキストマネージャーのクラス。tag が nullcontext のオブジェクトになり，呼び出せないので TypeError になる。"
+    ]
+  ],
+  "syllabus": "pyj-3.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/contextlib.html#contextlib.contextmanager",
+      "https://docs.python.org/3.14/library/contextlib.html#contextlib.closing",
+      "https://docs.python.org/3.14/library/contextlib.html#contextlib.suppress",
+      "https://docs.python.org/3.14/library/contextlib.html#contextlib.nullcontext"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "import contextlib\n\n@contextlib.contextmanager\ndef tag(name):\n    print(f\"<{name}>\", end=\"\")\n    yield\n    print(f\"</{name}>\", end=\"\")\n\nwith tag(\"b\"):\n    print(\"hi\", end=\"\")",
+      "stdout": "<b>hi</b>"
+    },
+    {
+      "label": "B",
+      "code": "import contextlib\n\n@contextlib.closing\ndef tag(name):\n    print(f\"<{name}>\", end=\"\")\n    yield\n    print(f\"</{name}>\", end=\"\")\n\nwith tag(\"b\"):\n    print(\"hi\", end=\"\")",
+      "error": "TypeError"
+    },
+    {
+      "label": "C",
+      "code": "import contextlib\n\n@contextlib.suppress\ndef tag(name):\n    print(f\"<{name}>\", end=\"\")\n    yield\n    print(f\"</{name}>\", end=\"\")\n\nwith tag(\"b\"):\n    print(\"hi\", end=\"\")",
+      "error": "TypeError"
+    },
+    {
+      "label": "D",
+      "code": "import contextlib\n\n@contextlib.nullcontext\ndef tag(name):\n    print(f\"<{name}>\", end=\"\")\n    yield\n    print(f\"</{name}>\", end=\"\")\n\nwith tag(\"b\"):\n    print(\"hi\", end=\"\")",
+      "error": "TypeError"
+    }
+  ]
+}

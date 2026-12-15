@@ -1,0 +1,96 @@
+{
+  "id": "pyj-0073",
+  "answer": [
+    "C"
+  ],
+  "explanation": "+? はできるだけ短く一致する（最短一致）量指定子です。<b>(.+?)</b> は最初の </b> で一致を終えるので，2か所に分かれて一致し，グループの部分の ['A', 'B'] が返ります。 A は，+ は最長一致なので，最後の </b> まで一致して ['A</b><b>B'] になる。 B は，グループがないので，一致した全体の ['<b>A</b>', '<b>B</b>'] が返る。 D は，match は文字列の先頭で1回だけ一致を探し，groups() はタプル ('A',) を返す。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`+?` は**できるだけ短く**一致する（最短一致）量指定子です。`<b>(.+?)</b>` は最初の `</b>` で一致を終えるので，2か所に分かれて一致し，グループの部分の `['A', 'B']` が返ります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "+ は最長一致なので，最後の </b> まで一致して ['A</b><b>B'] になる。"
+        ],
+        [
+          "B",
+          "×",
+          "グループがないので，一致した全体の ['<b>A</b>', '<b>B</b>'] が返る。"
+        ],
+        [
+          "C",
+          "◯",
+          "最短一致で2か所に一致し，グループの部分が返るので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "match は文字列の先頭で1回だけ一致を探し，groups() はタプル ('A',) を返す。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "* + ? の後ろに ? を付けると最短一致（*? +? ??）。タグのように同じ区切りが何度も出る文字列で使う。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "+ は最長一致なので，最後の </b> まで一致して ['A</b><b>B'] になる。"
+    ],
+    [
+      "B",
+      "グループがないので，一致した全体の ['<b>A</b>', '<b>B</b>'] が返る。"
+    ],
+    [
+      "C",
+      "最短一致で2か所に一致し，グループの部分が返るので正しい。"
+    ],
+    [
+      "D",
+      "match は文字列の先頭で1回だけ一致を探し，groups() はタプル ('A',) を返す。"
+    ]
+  ],
+  "syllabus": "pyj-6.4",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/re.html#regular-expression-syntax",
+      "https://docs.python.org/3.14/library/re.html#re.findall",
+      "https://docs.python.org/3.14/library/re.html#re.match"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "import re\n\ns = \"<b>A</b><b>B</b>\"\nprint(re.findall(r\"<b>(.+)</b>\", s))",
+      "stdout": "['A</b><b>B']"
+    },
+    {
+      "label": "B",
+      "code": "import re\n\ns = \"<b>A</b><b>B</b>\"\nprint(re.findall(r\"<b>.+?</b>\", s))",
+      "stdout": "['<b>A</b>', '<b>B</b>']"
+    },
+    {
+      "label": "C",
+      "code": "import re\n\ns = \"<b>A</b><b>B</b>\"\nprint(re.findall(r\"<b>(.+?)</b>\", s))",
+      "stdout": "['A', 'B']"
+    },
+    {
+      "label": "D",
+      "code": "import re\n\ns = \"<b>A</b><b>B</b>\"\nprint(re.match(r\"<b>(.+?)</b>\", s).groups())",
+      "stdout": "('A',)"
+    }
+  ]
+}

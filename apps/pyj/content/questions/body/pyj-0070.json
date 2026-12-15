@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0070",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "t-string の結果の型",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Python 3.14 で使えるようになった t-string（t\"Hello {name}\" のように t を付けた文字列リテラル）の説明として，正しいものはどれですか。",
+  "choices": [
+    "結果は str で，同じ中身の f-string と同じ文字列になる。",
+    "結果は Template オブジェクトで，文字列の部分と置き換える部分を別々に持つ。",
+    "{} の中の式は評価されず，式の文字だけが保存される。",
+    "結果を str() に渡すと，{} を値に置き換えた文字列が得られる。"
+  ],
+  "answerCount": 1
+}

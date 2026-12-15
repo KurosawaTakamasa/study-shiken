@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0080",
+  "exam": "pyj",
+  "domain": 7,
+  "topic": "weekday と isoweekday",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "2027年1月1日は金曜日です。次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from datetime import date\n\nd = date(2027, 1, 1)\nprint(d.weekday(), d.isoweekday())"
+  },
+  "choices": [
+    "5 6",
+    "4 4",
+    "4 5",
+    "5 5"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

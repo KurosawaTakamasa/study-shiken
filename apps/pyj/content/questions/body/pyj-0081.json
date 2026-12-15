@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0081",
+  "exam": "pyj",
+  "domain": 7,
+  "topic": "経過時間を測る時計",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "time モジュールで処理にかかった時間を測るときの説明として，正しいものはどれですか。",
+  "choices": [
+    "time.time() の値はシステムの時計を合わせ直しても後戻りしないので，経過時間の測定に最も向いている。",
+    "time.monotonic() の値は1970年1月1日（UTC）からの秒数なので，日時に直して表示できる。",
+    "time.perf_counter() の値には，time.sleep() で止まっていた時間が含まれない。",
+    "time.perf_counter() の値は基準の時点が決まっていないので，2回呼んだ差を経過時間として使う。"
+  ],
+  "answerCount": 1
+}

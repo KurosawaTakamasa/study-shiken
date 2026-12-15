@@ -1,0 +1,73 @@
+{
+  "id": "pyj-0031",
+  "answer": [
+    "D"
+  ],
+  "explanation": "--system-site-packages を付けて作ると，ベースの Python の site-packages も仮想環境から使えます。--clear は既存のディレクトリの中身を消してから作る，--without-pip は pip を入れない，--upgrade-deps は pip を最新版に上げるオプションです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "仮想環境は既定でベースの Python のパッケージから切り離されます。**`--system-site-packages`** を付けると，ベースの site-packages も使えるようになり，`pyvenv.cfg` の `include-system-site-packages` が `true` になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "--clear は，作る場所にすでにあるディレクトリの中身を消してから作るオプション。"
+        ],
+        [
+          "B",
+          "×",
+          "--without-pip は，仮想環境に pip を入れずに作るオプション。"
+        ],
+        [
+          "C",
+          "×",
+          "--upgrade-deps は，仮想環境の pip を PyPI の最新版に上げるオプション。"
+        ],
+        [
+          "D",
+          "◯",
+          "--system-site-packages は，ベースの site-packages を仮想環境から使えるようにするので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "--system-site-packages → ベースのパッケージも使う。--clear → 中身を消して作る。--without-pip → pip なし。--upgrade-deps → pip を最新に。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "--clear は，作る場所にすでにあるディレクトリの中身を消してから作るオプション。"
+    ],
+    [
+      "B",
+      "--without-pip は，仮想環境に pip を入れずに作るオプション。"
+    ],
+    [
+      "C",
+      "--upgrade-deps は，仮想環境の pip を PyPI の最新版に上げるオプション。"
+    ],
+    [
+      "D",
+      "--system-site-packages は，ベースの site-packages を仮想環境から使えるようにするので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-1.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/venv.html"
+    ]
+  },
+  "noRun": "仮想環境を作るシェルのコマンドで，Python のコードではないため実行しない。venv の公式ドキュメントで確かめた。"
+}

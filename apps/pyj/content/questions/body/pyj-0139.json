@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0139",
+  "exam": "pyj",
+  "domain": 13,
+  "topic": "setUpClass・setUp・tearDown の呼ばれる順",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したとき，標準出力に表示されるものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import unittest\n\nclass T(unittest.TestCase):\n    @classmethod\n    def setUpClass(cls):\n        print(\"C\", end=\"\")\n    def setUp(self):\n        print(\"s\", end=\"\")\n    def tearDown(self):\n        print(\"t\", end=\"\")\n    def test_b(self):\n        print(\"b\", end=\"\")\n    def test_a(self):\n        print(\"a\", end=\"\")\n\nunittest.main(argv=[\"x\"], exit=False)\nprint()"
+  },
+  "choices": [
+    "Csbtsat",
+    "Csabt",
+    "CsatCsbt",
+    "Csatsbt"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

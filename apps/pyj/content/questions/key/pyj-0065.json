@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0065",
+  "answer": [
+    "D"
+  ],
+  "explanation": "count: int のように値を書かない注釈は型ヒントを付けるだけで，変数は作りません。値を代入する前に count を使うと NameError になります。型ヒントは実行時に強制されないので，total に文字列を入れてもエラーにはなりません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`count: int` のように**値を書かない注釈は，型ヒントを付けるだけで変数を作りません**。値を代入する前に count を使うと NameError です。また，型ヒントは実行時に強制されないので，int と書いた変数に文字列を入れてもエラーになりません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "total には 0 が入っているので，1 と表示される。"
+        ],
+        [
+          "B",
+          "×",
+          "型ヒントは実行時に強制されないので，int と書いた total に文字列を入れてもエラーにならず zero と表示される。"
+        ],
+        [
+          "C",
+          "×",
+          "注釈だけの count に後から 5 を代入すれば使えるので，5 と表示される。"
+        ],
+        [
+          "D",
+          "◯",
+          "count: int は値を代入しないので count はまだなく，NameError になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "x: int だけでは変数はできない。x: int = 0 のように値を書くと代入される。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "total には 0 が入っているので，1 と表示される。"
+    ],
+    [
+      "B",
+      "型ヒントは実行時に強制されないので，int と書いた total に文字列を入れてもエラーにならず zero と表示される。"
+    ],
+    [
+      "C",
+      "注釈だけの count に後から 5 を代入すれば使えるので，5 と表示される。"
+    ],
+    [
+      "D",
+      "count: int は値を代入しないので count はまだなく，NameError になる。"
+    ]
+  ],
+  "syllabus": "pyj-5.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/reference/simple_stmts.html#annotated-assignment-statements",
+      "https://peps.python.org/pep-0526/"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "total: int = 0\ncount: int\nprint(total + 1)",
+      "stdout": "1"
+    },
+    {
+      "label": "B",
+      "code": "total: int = 0\ncount: int\ntotal = \"zero\"; print(total)",
+      "stdout": "zero"
+    },
+    {
+      "label": "C",
+      "code": "total: int = 0\ncount: int\ncount = 5; print(count)",
+      "stdout": "5"
+    },
+    {
+      "label": "D",
+      "code": "total: int = 0\ncount: int\nprint(count)",
+      "error": "NameError"
+    }
+  ]
+}

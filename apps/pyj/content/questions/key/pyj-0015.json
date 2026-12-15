@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0015",
+  "answer": [
+    "B"
+  ],
+  "explanation": "関数を呼ぶときに **辞書 と書くと，辞書のキーを引数の名前，値を引数の値としてキーワード引数に展開します。**size は area(width=3, height=4) と同じになり 12 です。*size は辞書のキーを位置引数に展開するので，文字どうしの掛け算になって TypeError です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "呼び出しで **`**辞書`** と書くと，**キー ＝ 引数の名前，値 ＝ 引数の値**のキーワード引数に展開されます。`*` は位置引数に展開し，辞書に使うと**キー**が並びます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "*size は辞書のキーを位置引数に展開し，area(\"width\", \"height\") になる。文字どうしの掛け算はできないので TypeError になる。"
+        ],
+        [
+          "B",
+          "◯",
+          "**size は area(width=3, height=4) と同じになり，12 と出るので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "size は辞書1つを width に渡すだけで，height が足りないので TypeError になる。"
+        ],
+        [
+          "D",
+          "×",
+          "** のあとには辞書のようなマッピングが要る。values() はマッピングではないので TypeError になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "*並び → 位置引数に展開。**辞書 → キーワード引数に展開。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "*size は辞書のキーを位置引数に展開し，area(\"width\", \"height\") になる。文字どうしの掛け算はできないので TypeError になる。"
+    ],
+    [
+      "B",
+      "**size は area(width=3, height=4) と同じになり，12 と出るので正しい。"
+    ],
+    [
+      "C",
+      "size は辞書1つを width に渡すだけで，height が足りないので TypeError になる。"
+    ],
+    [
+      "D",
+      "** のあとには辞書のようなマッピングが要る。values() はマッピングではないので TypeError になる。"
+    ]
+  ],
+  "syllabus": "pyj-3.4",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/tutorial/controlflow.html#unpacking-argument-lists",
+      "https://docs.python.org/3.14/reference/expressions.html#calls"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "def area(width, height):\n    return width * height\n\nsize = {\"width\": 3, \"height\": 4}\nprint(area(*size))",
+      "error": "TypeError"
+    },
+    {
+      "label": "B",
+      "code": "def area(width, height):\n    return width * height\n\nsize = {\"width\": 3, \"height\": 4}\nprint(area(**size))",
+      "stdout": "12"
+    },
+    {
+      "label": "C",
+      "code": "def area(width, height):\n    return width * height\n\nsize = {\"width\": 3, \"height\": 4}\nprint(area(size))",
+      "error": "TypeError"
+    },
+    {
+      "label": "D",
+      "code": "def area(width, height):\n    return width * height\n\nsize = {\"width\": 3, \"height\": 4}\nprint(area(**size.values()))",
+      "error": "TypeError"
+    }
+  ]
+}

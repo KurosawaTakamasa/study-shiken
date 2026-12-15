@@ -1,0 +1,20 @@
+{
+  "id": "pyj-0152",
+  "exam": "pyj",
+  "domain": 14,
+  "topic": "logging の既定のレベル",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import logging, sys\n\nlogging.basicConfig(stream=sys.stdout,\n                    format=\"%(levelname)s:%(message)s\")\nlogging.debug(\"d\")\nlogging.info(\"i\")\nlogging.warning(\"w\")\nlogging.error(\"e\")"
+  },
+  "choices": [
+    "「ERROR:e」の1行だけ",
+    "「INFO:i」「WARNING:w」「ERROR:e」の3行",
+    "「DEBUG:d」「INFO:i」「WARNING:w」「ERROR:e」の4行",
+    "「WARNING:w」「ERROR:e」の2行"
+  ],
+  "answerCount": 1
+}

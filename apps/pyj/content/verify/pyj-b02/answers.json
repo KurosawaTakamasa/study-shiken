@@ -1,0 +1,72 @@
+[
+  {
+    "id": "pyj-0016",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "* の付いた名前には，右辺がタプルでも文字列でも常にリストが入る。middle は [2, 3, 4]，rest は ['b']。A・D はタプルになるとした誤り，C は要素1つなら中身だけになるとした誤り。実行して一致。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0017",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "a, b = [1, 2, 3] は値が多すぎて ValueError。B は b が空のリスト [] になる。C は入れ子のアンパックで a=1, b=2, c=3。D は a=['x', 'y'], b='z'。実行して確認。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0018",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "辞書の表示は左から順に入れ，同じキーはあとの値で上書きする。b は d2 の 3，a は最後の 0 で上書きされる。上書きではキーの位置は最初に入れたところのまま（a が先頭）なので {'a': 0, 'b': 3, 'c': 4}。B はキーの順番が変わるとした誤り。実行して一致。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0019",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "for の前の n if n % 2 else 0 は条件式で，要素を絞らずに値を変える。n が奇数なら n，偶数なら 0 なので [0, 1, 0, 3, 0]。A・B は絞り込み（for の後ろの if）と取り違え，C は range(5) を 1〜5 とした誤り。実行して一致。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0020",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "リストは何度でもたどれるので sum(sq) は2回とも 14（9+1+4）。ジェネレーター式は1回たどると使い切られるので，1回目は 14，2回目は 0。実行して一致。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0021",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "next(g) で 3，次の next(g) で 2。list(g) は続きの 1 だけを集めて [1]。引数は左から評価される。B・C は list が最初からやり直すとした誤り，D は next のあとに何も残らないとした誤り。実行して一致。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0022",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "yield from は inner の 1・2 をそのまま外へ渡し，inner が return した 'end' が yield from 式の値になって result に入る。それを yield するので [1, 2, 'end']。D は yield from の値が None とした誤り。実行して一致。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0023",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "デコレーターは下（関数に近いほう）から順に適用され，hello = bold(italic(hello))。呼ぶと外側の bold が italic の結果を包むので <b><i>hi</i></b>。A は適用の順番を逆にした誤り。実行して一致。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0024",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "@functools.wraps(func) で wrapper に func の __name__ などを写すので add.__name__ は add。B は wraps(wrapper) が partial を返して wrapper が partial に置きかわり，__name__ がなく AttributeError。C の cache は wrapper の名前を引き継ぐので 'wrapper 3'。D は update_wrapper に wrapped がなく TypeError。実行して確認。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0025",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "@repeat(2) は定義のときに repeat(2) を呼ぶので，まず 'set 2 ' が出る。返った deco が double を包み，double(5) は func(5)=10 を2回集めて [10, 10]。A は repeat の print が呼び出しのときに出ない／出ないとした誤り，C は掛け算と取り違え，D は func を通さない誤り。実行して一致。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0006",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "try・except・else・finally の実行の順番",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "log = []\n\ndef f(x):\n    try:\n        r = 10 // x\n    except ZeroDivisionError:\n        log.append(\"zero\")\n        return -1\n    else:\n        log.append(\"ok\")\n        return r\n    finally:\n        log.append(\"end\")\n\nprint(f(0), log)"
+  },
+  "choices": [
+    "-1 ['zero']",
+    "-1 ['zero', 'end']",
+    "-1 ['zero', 'ok', 'end']",
+    "None ['zero', 'end']"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

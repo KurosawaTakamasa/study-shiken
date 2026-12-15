@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0052",
+  "exam": "pyj",
+  "domain": 4,
+  "topic": "dataclass が作る __repr__ と __eq__",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from dataclasses import dataclass\n\n@dataclass\nclass Item:\n    name: str\n    price: int = 100\n\na = Item(\"ペン\")\nb = Item(\"ペン\", 100)\nprint(a, a == b)"
+  },
+  "choices": [
+    "Item(name='ペン', price=100) True",
+    "Item(name='ペン', price=100) False",
+    "Item('ペン', 100) True",
+    "{'name': 'ペン', 'price': 100} True"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

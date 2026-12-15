@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0019",
+  "answer": [
+    "D"
+  ],
+  "explanation": "for の前の n if n % 2 else 0 は条件式で，要素を選ぶのではなく，各要素の値を決めます。range(5) の 0〜4 について，奇数（n % 2 が 1 で真）ならそのまま，偶数なら 0 にするので [0, 1, 0, 3, 0] です。要素を選ぶときは for のあとに if を書きます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "for の**前**に書いた `X if 条件 else Y` は**条件式**で，**各要素の値**を決めます（数は減りません）。要素を**選ぶ**ときは for の**あと**に `if 条件` を書きます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "奇数だけを選ぶのは [n for n in range(5) if n % 2] の形。今回は要素を選ばず，5つとも残る。"
+        ],
+        [
+          "B",
+          "×",
+          "偶数を選んでいるのではない。偶数の位置は 0 に置きかわり，奇数はそのまま残る。"
+        ],
+        [
+          "C",
+          "×",
+          "range(5) は 0 から 4 までなので，5 は入らない。0 から始まる。"
+        ],
+        [
+          "D",
+          "◯",
+          "0〜4 の奇数はそのまま，偶数は 0 にした5つの要素になるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "[式 for x in 並び if 条件] → 選ぶ。[A if 条件 else B for x in 並び] → 値を決める。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "奇数だけを選ぶのは [n for n in range(5) if n % 2] の形。今回は要素を選ばず，5つとも残る。"
+    ],
+    [
+      "B",
+      "偶数を選んでいるのではない。偶数の位置は 0 に置きかわり，奇数はそのまま残る。"
+    ],
+    [
+      "C",
+      "range(5) は 0 から 4 までなので，5 は入らない。0 から始まる。"
+    ],
+    [
+      "D",
+      "0〜4 の奇数はそのまま，偶数は 0 にした5つの要素になるので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-3.6",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/tutorial/datastructures.html#list-comprehensions",
+      "https://docs.python.org/3.14/reference/expressions.html#conditional-expressions"
+    ]
+  },
+  "run": [
+    {
+      "code": "print([n if n % 2 else 0 for n in range(5)])",
+      "stdout": "[0, 1, 0, 3, 0]"
+    }
+  ]
+}

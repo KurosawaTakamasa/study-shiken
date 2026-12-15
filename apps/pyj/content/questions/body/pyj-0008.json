@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0008",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "例外処理の節の働き",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Python の try 文についての説明として，正しいものはどれですか。",
+  "choices": [
+    "except 節は上から順に調べられ，最初に合った1つだけが実行される。",
+    "finally 節は，try 節で例外が起きなかったときだけ実行される。",
+    "else 節は，try 節で起きた例外を except 節で処理したあとに実行される。",
+    "except 節の中で raise とだけ書くと，その例外は捨てられて処理が続く。"
+  ],
+  "answerCount": 1
+}

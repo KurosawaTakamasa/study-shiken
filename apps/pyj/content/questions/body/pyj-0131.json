@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0131",
+  "exam": "pyj",
+  "domain": 12,
+  "topic": "urlopen の使い方",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "urllib.request の urlopen の説明として，正しいものはどれですか。",
+  "choices": [
+    "戻り値のレスポンスの read() は bytes を返すので，文字列として扱うには decode() で変換する。",
+    "サーバーが状態コード 404 を返したときは，例外にならず，status が 404 のレスポンスが返る。",
+    "引数には URL の文字列だけを渡せ，Request オブジェクトは渡せない。",
+    "POST で送る内容を引数 data に渡すときは，str のまま渡す。"
+  ],
+  "answerCount": 1
+}

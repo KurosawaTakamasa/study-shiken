@@ -1,0 +1,73 @@
+{
+  "id": "pyj-0057",
+  "answer": [
+    "C"
+  ],
+  "explanation": "dict[K, V] はキーが K，値が V の辞書，list[T] は要素が T のリストを表します。dict[str, list[int]] は，キーが文字列，値が整数のリストの辞書です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`dict[K, V]` は**キーが K，値が V の辞書**，`list[T]` は**要素が T のリスト**です。dict[str, list[int]] は，キーが str，値が list[int]（整数のリスト）の辞書です。例：{\"佐藤\": [80, 90]}。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "dict[K, V] は1つめがキー，2つめが値の型。キーと値が逆になっている。"
+        ],
+        [
+          "B",
+          "×",
+          "dict[...] は辞書の型ヒント。2つの要素を並べたものではない。"
+        ],
+        [
+          "C",
+          "◯",
+          "キーが str，値が list[int] の辞書なので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "いちばん外側は dict なので，全体は辞書を表す。値は辞書ではなく整数のリスト。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "list[int] → 整数のリスト。dict[str, int] → キーが文字列・値が整数の辞書。外側から順に読む。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "dict[K, V] は1つめがキー，2つめが値の型。キーと値が逆になっている。"
+    ],
+    [
+      "B",
+      "dict[...] は辞書の型ヒント。2つの要素を並べたものではない。"
+    ],
+    [
+      "C",
+      "キーが str，値が list[int] の辞書なので正しい。"
+    ],
+    [
+      "D",
+      "いちばん外側は dict なので，全体は辞書を表す。値は辞書ではなく整数のリスト。"
+    ]
+  ],
+  "syllabus": "pyj-5.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/stdtypes.html#types-genericalias",
+      "https://docs.python.org/3.14/library/typing.html#generics"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {"id": "pyj-0096", "answer": ["B"], "confidence": "high", "reasoning": "data/logs はもうあるので exist_ok なしの os.makedirs は FileExistsError。A は exist_ok=True で通る，C は新しいフォルダ，D は親の data があるので mkdir で作れる。4つとも 3.14 で確かめた。", "concerns": []},
+  {"id": "pyj-0097", "answer": ["C"], "confidence": "high", "reasoning": "環境変数の値は文字列なので \"3\" * 2 は \"33\"。TIMEOUT は消してあるので getenv の既定値 \"30\"。3.14 で \"33 30\"。", "concerns": []},
+  {"id": "pyj-0098", "answer": ["D"], "confidence": "high", "reasoning": "listdir は名前だけ（パスなし）でフォルダ sub も含む。isfile(n) は今のフォルダから見た名前で調べるので，pkg の中のファイルは見つからず []。3.14 で一致。", "concerns": []},
+  {"id": "pyj-0099", "answer": ["A"], "confidence": "high", "reasoning": "readline は改行を含めて 'red\\n' を返し，read はその続き，splitlines は改行を除いて ['green', 'blue']。3.14 で一致。", "concerns": []},
+  {"id": "pyj-0100", "answer": ["C"], "confidence": "high", "reasoning": "「日本」は UTF-8 で 6 バイトなので tell() は 6。デコードし直すと 2 文字。3.14 で \"6 2\"。", "concerns": []},
+  {"id": "pyj-0101", "answer": ["B"], "confidence": "high", "reasoning": "sys.argv の要素はすべて文字列（3.14 で '42' を確かめた）。A：argv[0] はスクリプト名。C：print の既定の出力先は sys.stdout。D：sys.path はモジュールの検索パスで PYTHONPATH などから作られ，PATH ではない（docs.python.org/3.14/library/sys.html）。", "concerns": []},
+  {"id": "pyj-0102", "answer": ["A"], "confidence": "high", "reasoning": "warn は標準エラー出力。sys.exit(2) で SystemExit が起き end は書かれない。except で e.code=2。標準出力は \"start code 2\"。3.14 で一致（warn は stderr に出た）。", "concerns": []},
+  {"id": "pyj-0103", "answer": ["D"], "confidence": "high", "reasoning": "name は位置引数で \"sato\"，--count は type=int で 3，2倍で 6。3.14 で \"sato 6\"。", "concerns": []},
+  {"id": "pyj-0104", "answer": ["A"], "confidence": "high", "reasoning": "-v を付けると store_true で True，--dry-run なしで False。B は False False，C は 1 False，D は [True] False。4つとも 3.14 で確かめた。", "concerns": []},
+  {"id": "pyj-0105", "answer": ["B"], "confidence": "high", "reasoning": "1つめは既定 safe，2つめは fast，3つめは choices にない slow で解析のエラー（終了コード 2），4つめは nargs=\"+\" の files がなく同じくエラー 2。argparse のエラーは 2 で終わる。3.14 で一致。", "concerns": []}
+]

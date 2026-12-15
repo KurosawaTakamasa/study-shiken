@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0032",
+  "exam": "pyj",
+  "domain": 1,
+  "topic": "仮想環境の sys.prefix と sys.base_prefix",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "venv で作った仮想環境の中で Python を動かしているときの，sys.prefix と sys.base_prefix の説明として，正しいものはどれですか。",
+  "choices": [
+    "sys.prefix も sys.base_prefix も，仮想環境のディレクトリを指す。",
+    "sys.prefix は仮想環境のディレクトリを，sys.base_prefix は仮想環境を作るのに使ったベースの Python のディレクトリを指す。",
+    "sys.prefix はベースの Python のディレクトリを，sys.base_prefix は仮想環境のディレクトリを指す。",
+    "sys.base_prefix は仮想環境の中でだけあり，仮想環境の外で参照すると AttributeError になる。"
+  ],
+  "answerCount": 1
+}

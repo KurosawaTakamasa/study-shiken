@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0126",
+  "exam": "pyj",
+  "domain": 12,
+  "topic": "urlparse で URL を分ける",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from urllib.parse import urlparse\n\nu = urlparse(\"https://example.com:8080/docs/page.html?q=py&lang=ja#top\")\nprint(u.hostname, u.port, u.query)"
+  },
+  "choices": [
+    "example.com:8080 8080 q=py&lang=ja",
+    "example.com 8080 ?q=py&lang=ja",
+    "example.com 8080 q=py&lang=ja",
+    "example.com 8080 q=py&lang=ja#top"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

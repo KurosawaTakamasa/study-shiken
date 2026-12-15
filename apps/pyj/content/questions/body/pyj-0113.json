@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0113",
+  "exam": "pyj",
+  "domain": 10,
+  "topic": "shutil.copy と shutil.move",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "空のフォルダの中で次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import shutil\nfrom pathlib import Path\n\nPath(\"a.txt\").write_text(\"hello\")\nshutil.copy(\"a.txt\", \"b.txt\")\nshutil.move(\"b.txt\", \"c.txt\")\nprint(sorted(p.name for p in Path(\".\").iterdir()))"
+  },
+  "choices": [
+    "['a.txt', 'b.txt', 'c.txt']",
+    "['a.txt', 'c.txt']",
+    "['c.txt']",
+    "['b.txt', 'c.txt']"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

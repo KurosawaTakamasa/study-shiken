@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0047",
+  "exam": "pyj",
+  "domain": 4,
+  "topic": "__str__ と __repr__ の使い分け",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "class Point:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n\n    def __repr__(self):\n        return f\"Point({self.x}, {self.y})\"\n\n    def __str__(self):\n        return f\"({self.x}, {self.y})\"\n\np = Point(1, 2)\nprint(p, [p])"
+  },
+  "choices": [
+    "(1, 2) [(1, 2)]",
+    "Point(1, 2) [Point(1, 2)]",
+    "(1, 2) [Point(1, 2)]",
+    "Point(1, 2) [(1, 2)]"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

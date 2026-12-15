@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0142",
+  "answer": [
+    "B"
+  ],
+  "explanation": "MagicMock は，__len__ などのマジックメソッドがはじめから使える Mock です（ふつうの Mock では len(m) は TypeError）。return_value は呼んだときに返す値で，call_count は呼ばれた回数です。属性 m.get も子の MagicMock になり，呼ぶたびに 10 を返します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**MagicMock** は，`__len__` などのマジックメソッドがはじめから使える Mock です（ふつうの Mock では `len(m)` は TypeError）。`return_value` は呼んだときに返す値で，`call_count` は呼ばれた回数です。属性 `m.get` も子の MagicMock になり，呼ぶたびに 10 を返します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "__len__ は既定では 0 を返すが，return_value に 3 を設定したので len(m) は 3 になる。"
+        ],
+        [
+          "B",
+          "◯",
+          "len(m) は 3，m.get は呼ぶたびに 10 を返すので 10 + 10 = 20，呼ばれた回数は 2 なので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "m.get は呼ぶたびに return_value の 10 を返す。2回分を足すので 20 になる。"
+        ],
+        [
+          "D",
+          "×",
+          "call_count は呼ばれた回数。m.get は \"a\" と \"b\" で2回呼ばれているので 2 になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "return_value → 呼んだときに返す値。call_count → 呼ばれた回数。MagicMock は len() なども使える。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "__len__ は既定では 0 を返すが，return_value に 3 を設定したので len(m) は 3 になる。"
+    ],
+    [
+      "B",
+      "len(m) は 3，m.get は呼ぶたびに 10 を返すので 10 + 10 = 20，呼ばれた回数は 2 なので正しい。"
+    ],
+    [
+      "C",
+      "m.get は呼ぶたびに return_value の 10 を返す。2回分を足すので 20 になる。"
+    ],
+    [
+      "D",
+      "call_count は呼ばれた回数。m.get は \"a\" と \"b\" で2回呼ばれているので 2 になる。"
+    ]
+  ],
+  "syllabus": "pyj-16.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/unittest.mock.html#unittest.mock.MagicMock",
+      "https://docs.python.org/3.14/library/unittest.mock.html#unittest.mock.Mock.return_value",
+      "https://docs.python.org/3.14/library/unittest.mock.html#unittest.mock.Mock.call_count"
+    ]
+  },
+  "run": [
+    {
+      "code": "from unittest.mock import MagicMock\n\nm = MagicMock()\nm.__len__.return_value = 3\nm.get.return_value = 10\nprint(len(m), m.get(\"a\") + m.get(\"b\"), m.get.call_count)",
+      "stdout": "3 20 2"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0111",
+  "answer": [
+    "C"
+  ],
+  "explanation": "TemporaryFile の既定のモードは \"w+b\"（バイナリの読み書き）です。文字列の \"abc\" を書いて読み直すには，テキストの読み書きのモード \"w+\" を指定します。\"w\" は書くだけのモードなので読めず，バイナリのモードでは str を書けず，encoding も指定できません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`TemporaryFile` の**既定のモードは \"w+b\"（バイナリの読み書き）**です。str を書いて読み直すには **mode=\"w+\"** を指定します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "\"w\" は書くだけのモードなので，read() で io.UnsupportedOperation になる。"
+        ],
+        [
+          "B",
+          "×",
+          "\"w+b\" はバイナリのモードなので，str を書くと TypeError になる（既定のモードもこれ）。"
+        ],
+        [
+          "C",
+          "◯",
+          "テキストの読み書きのモードなので，書いた \"abc\" を seek(0) で先頭に戻って読めるので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "モードは既定の \"w+b\" のまま。バイナリのモードに encoding は指定できず，ValueError になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "TemporaryFile・NamedTemporaryFile の既定のモードは \"w+b\"。str を扱うなら mode=\"w+\" にする。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "\"w\" は書くだけのモードなので，read() で io.UnsupportedOperation になる。"
+    ],
+    [
+      "B",
+      "\"w+b\" はバイナリのモードなので，str を書くと TypeError になる（既定のモードもこれ）。"
+    ],
+    [
+      "C",
+      "テキストの読み書きのモードなので，書いた \"abc\" を seek(0) で先頭に戻って読めるので正しい。"
+    ],
+    [
+      "D",
+      "モードは既定の \"w+b\" のまま。バイナリのモードに encoding は指定できず，ValueError になる。"
+    ]
+  ],
+  "syllabus": "pyj-11.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/tempfile.html#tempfile.TemporaryFile",
+      "https://docs.python.org/3.14/library/functions.html#open"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "import tempfile\n\nwith tempfile.TemporaryFile(mode=\"w\") as f:\n    f.write(\"abc\")\n    f.seek(0)\n    print(f.read())",
+      "error": "UnsupportedOperation"
+    },
+    {
+      "label": "B",
+      "code": "import tempfile\n\nwith tempfile.TemporaryFile(mode=\"w+b\") as f:\n    f.write(\"abc\")\n    f.seek(0)\n    print(f.read())",
+      "error": "TypeError"
+    },
+    {
+      "label": "C",
+      "code": "import tempfile\n\nwith tempfile.TemporaryFile(mode=\"w+\") as f:\n    f.write(\"abc\")\n    f.seek(0)\n    print(f.read())",
+      "stdout": "abc"
+    },
+    {
+      "label": "D",
+      "code": "import tempfile\n\nwith tempfile.TemporaryFile(encoding=\"utf-8\") as f:\n    f.write(\"abc\")\n    f.seek(0)\n    print(f.read())",
+      "error": "ValueError"
+    }
+  ]
+}

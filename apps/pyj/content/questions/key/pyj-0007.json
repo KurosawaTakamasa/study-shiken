@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0007",
+  "answer": [
+    "D"
+  ],
+  "explanation": "raise 新しい例外 from 元の例外 と書くと，元の例外が新しい例外の __cause__ 属性に入ります。int(\"x\") の ValueError が AppError の __cause__ になるので，型の名前は ValueError です。print(e) で出るのは，つかまえた AppError に渡した文字の \"bad\" です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`raise AppError(\"bad\") from e` と書くと，元の例外 e が新しい例外の **`__cause__` 属性**に入ります（例外の連鎖）。つかまえた e は **AppError** で，print で出る文字は作るときに渡した **\"bad\"** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "__cause__ に入るのは from のあとの元の例外（ValueError）で，AppError 自身ではない。"
+        ],
+        [
+          "B",
+          "×",
+          "from e と書いたので __cause__ は None ではない。from を書かずに例外を起こしたときは __cause__ は None になる。"
+        ],
+        [
+          "C",
+          "×",
+          "print(e) の e は AppError なので，出る文字は 'bad'。int() のメッセージは元の ValueError のもの。"
+        ],
+        [
+          "D",
+          "◯",
+          "__cause__ は元の ValueError，e は AppError('bad') なので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "raise 新しい例外 from 元の例外 → 元の例外は __cause__ に入る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "__cause__ に入るのは from のあとの元の例外（ValueError）で，AppError 自身ではない。"
+    ],
+    [
+      "B",
+      "from e と書いたので __cause__ は None ではない。from を書かずに例外を起こしたときは __cause__ は None になる。"
+    ],
+    [
+      "C",
+      "print(e) の e は AppError なので，出る文字は 'bad'。int() のメッセージは元の ValueError のもの。"
+    ],
+    [
+      "D",
+      "__cause__ は元の ValueError，e は AppError('bad') なので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-3.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/tutorial/errors.html#exception-chaining",
+      "https://docs.python.org/3.14/reference/simple_stmts.html#the-raise-statement"
+    ]
+  },
+  "run": [
+    {
+      "code": "class AppError(Exception):\n    pass\n\ndef load(s):\n    try:\n        return int(s)\n    except ValueError as e:\n        raise AppError(\"bad\") from e\n\ntry:\n    load(\"x\")\nexcept AppError as e:\n    print(type(e.__cause__).__name__, e)",
+      "stdout": "ValueError bad"
+    }
+  ]
+}

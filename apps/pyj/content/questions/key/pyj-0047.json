@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0047",
+  "answer": [
+    "C"
+  ],
+  "explanation": "print(p) は str(p) を使うので __str__ の (1, 2) が出ます。リストを文字列にするときは中の要素が repr() で表されるので，[p] は [Point(1, 2)] になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`print(p)` は `str(p)` を使うので **__str__** の結果が出ます。リストを文字列にするときは，**中の要素は repr() で**表されるので，`[p]` の中の p は **__repr__** の結果になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "リストの中の要素は __str__ ではなく __repr__ で表される。"
+        ],
+        [
+          "B",
+          "×",
+          "print(p) は __str__ を使うので，1つめは (1, 2) になる。"
+        ],
+        [
+          "C",
+          "◯",
+          "print(p) は __str__ の (1, 2)，リストの中は __repr__ の Point(1, 2) になるので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "__str__ と __repr__ の使われる場所が逆になっている。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "print()・str()・f-string → __str__。repr()・リストなどの中の要素 → __repr__。__str__ がなければ __repr__ が使われる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "リストの中の要素は __str__ ではなく __repr__ で表される。"
+    ],
+    [
+      "B",
+      "print(p) は __str__ を使うので，1つめは (1, 2) になる。"
+    ],
+    [
+      "C",
+      "print(p) は __str__ の (1, 2)，リストの中は __repr__ の Point(1, 2) になるので正しい。"
+    ],
+    [
+      "D",
+      "__str__ と __repr__ の使われる場所が逆になっている。"
+    ]
+  ],
+  "syllabus": "pyj-4.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/reference/datamodel.html#object.__repr__",
+      "https://docs.python.org/3.14/reference/datamodel.html#object.__str__"
+    ]
+  },
+  "run": [
+    {
+      "code": "class Point:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n\n    def __repr__(self):\n        return f\"Point({self.x}, {self.y})\"\n\n    def __str__(self):\n        return f\"({self.x}, {self.y})\"\n\np = Point(1, 2)\nprint(p, [p])",
+      "stdout": "(1, 2) [Point(1, 2)]"
+    }
+  ]
+}

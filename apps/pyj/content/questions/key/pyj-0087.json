@@ -1,0 +1,96 @@
+{
+  "id": "pyj-0087",
+  "answer": [
+    "C"
+  ],
+  "explanation": "itemgetter(1, 0) は要素の [1] と [0] を取り出したタプルを返すので，数の小さい順，数が同じなら文字の順に並びます。itemgetter(1) だけでは同じ数の要素が元の順番のまま残り，attrgetter に整数を渡すと TypeError になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`itemgetter(1, 0)` は，要素から **[1] と [0] を取り出したタプル**（数, 文字）を返します。タプルは前から順に比べるので，**数の小さい順，数が同じなら文字の順**に並びます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "(文字, 数) の順で比べるので，文字の順に並び [('a', 2), ('b', 2), ('c', 1)] になる。"
+        ],
+        [
+          "B",
+          "×",
+          "数だけで比べるので，数が同じ ('b', 2) と ('a', 2) は元の順番のまま残り，[('c', 1), ('b', 2), ('a', 2)] になる。"
+        ],
+        [
+          "C",
+          "◯",
+          "(数, 文字) のタプルで比べるので，数が同じときは文字の順になり，示された結果と同じになるので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "attrgetter は属性の名前を文字列で受け取る。整数を渡すと TypeError になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "itemgetter(i, j) は (x[i], x[j]) のタプルを返す。複数のキーで並べるときに使う。属性で並べるときは attrgetter(\"名前\")。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "(文字, 数) の順で比べるので，文字の順に並び [('a', 2), ('b', 2), ('c', 1)] になる。"
+    ],
+    [
+      "B",
+      "数だけで比べるので，数が同じ ('b', 2) と ('a', 2) は元の順番のまま残り，[('c', 1), ('b', 2), ('a', 2)] になる。"
+    ],
+    [
+      "C",
+      "(数, 文字) のタプルで比べるので，数が同じときは文字の順になり，示された結果と同じになるので正しい。"
+    ],
+    [
+      "D",
+      "attrgetter は属性の名前を文字列で受け取る。整数を渡すと TypeError になる。"
+    ]
+  ],
+  "syllabus": "pyj-9.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/operator.html#operator.itemgetter",
+      "https://docs.python.org/3.14/library/operator.html#operator.attrgetter",
+      "https://docs.python.org/3.14/howto/sorting.html#operator-module-functions-and-partial-function-evaluation"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "from operator import attrgetter, itemgetter\n\ndata = [(\"b\", 2), (\"a\", 2), (\"c\", 1)]\nprint(sorted(data, key=itemgetter(0, 1)))",
+      "stdout": "[('a', 2), ('b', 2), ('c', 1)]"
+    },
+    {
+      "label": "B",
+      "code": "from operator import attrgetter, itemgetter\n\ndata = [(\"b\", 2), (\"a\", 2), (\"c\", 1)]\nprint(sorted(data, key=itemgetter(1)))",
+      "stdout": "[('c', 1), ('b', 2), ('a', 2)]"
+    },
+    {
+      "label": "C",
+      "code": "from operator import attrgetter, itemgetter\n\ndata = [(\"b\", 2), (\"a\", 2), (\"c\", 1)]\nprint(sorted(data, key=itemgetter(1, 0)))",
+      "stdout": "[('c', 1), ('a', 2), ('b', 2)]"
+    },
+    {
+      "label": "D",
+      "code": "from operator import attrgetter, itemgetter\n\ndata = [(\"b\", 2), (\"a\", 2), (\"c\", 1)]\nprint(sorted(data, key=attrgetter(1, 0)))",
+      "error": "TypeError"
+    }
+  ]
+}

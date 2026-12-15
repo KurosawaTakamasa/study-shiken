@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0034",
+  "exam": "pyj",
+  "domain": 1,
+  "topic": "uv.lock の役割",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "uv で管理しているプロジェクトにある uv.lock の説明として，正しいものはどれですか。",
+  "choices": [
+    "使うパッケージの版を決めるために，開発者が手で書きかえるファイル。",
+    "pip の requirements.txt と同じ形式で，pip でもそのまま読める。",
+    "入れるパッケージの正確な版を記録したファイルで，バージョン管理に入れて共有する。",
+    "仮想環境の .venv と同じく，バージョン管理には入れないファイル。"
+  ],
+  "answerCount": 1
+}

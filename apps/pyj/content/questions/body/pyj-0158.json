@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0158",
+  "exam": "pyj",
+  "domain": 15,
+  "topic": "secrets の関数の戻り値",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの実行結果が「bytes 16」になるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import secrets\n\nx = 【1】\nprint(type(x).__name__, len(x))"
+  },
+  "choices": [
+    "secrets.token_bytes(16)",
+    "secrets.token_hex(16)",
+    "secrets.token_urlsafe(16)",
+    "secrets.randbits(16)"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

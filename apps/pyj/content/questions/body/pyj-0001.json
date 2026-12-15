@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "関数の引数の受け取り方",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
   "code": {
     "lang": "python",

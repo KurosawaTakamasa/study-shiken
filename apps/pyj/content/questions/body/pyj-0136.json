@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0136",
+  "exam": "pyj",
+  "domain": 13,
+  "topic": "doctest の期待する出力の書き方",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，doctest の例が成功するものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def greet(name):\n    \"\"\"\n    >>> greet(\"Py\")\n    【1】\n    \"\"\"\n    return \"Hello, \" + name\n\nimport doctest\nprint(doctest.testmod())"
+  },
+  "choices": [
+    "Hello, Py",
+    "\"Hello, Py\"",
+    "'Hello, Py'",
+    "'Hello, ' + 'Py'"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

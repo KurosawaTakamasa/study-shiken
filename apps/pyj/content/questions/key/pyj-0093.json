@@ -1,0 +1,97 @@
+{
+  "id": "pyj-0093",
+  "answer": [
+    "A"
+  ],
+  "explanation": "product は渡したそれぞれから1つずつ取ったすべての組み合わせを返します。permutations は順列，zip は同じ位置どうしの組，chain はつなげた並びを返します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`product` は，渡したそれぞれから1つずつ取った**すべての組み合わせ**（直積）を返します。入れ子の for ループと同じ順に並びます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "[1, 2] と \"ab\" から1つずつ取る組をすべて作るので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "permutations は1つの並びから要素を選ぶ順列を作るので，[(1, 2), (2, 1)] になる。"
+        ],
+        [
+          "C",
+          "×",
+          "zip は同じ位置の要素どうしを組にするだけなので，[(1, 'a'), (2, 'b')] になる。"
+        ],
+        [
+          "D",
+          "×",
+          "chain は並びをつなげて1つにするので，[1, 2, 'a', 'b'] になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "product → 直積（入れ子の for）。permutations → 順列。combinations → 組み合わせ。chain → つなげる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "[1, 2] と \"ab\" から1つずつ取る組をすべて作るので正しい。"
+    ],
+    [
+      "B",
+      "permutations は1つの並びから要素を選ぶ順列を作るので，[(1, 2), (2, 1)] になる。"
+    ],
+    [
+      "C",
+      "zip は同じ位置の要素どうしを組にするだけなので，[(1, 'a'), (2, 'b')] になる。"
+    ],
+    [
+      "D",
+      "chain は並びをつなげて1つにするので，[1, 2, 'a', 'b'] になる。"
+    ]
+  ],
+  "syllabus": "pyj-9.6",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/itertools.html#itertools.product",
+      "https://docs.python.org/3.14/library/itertools.html#itertools.permutations",
+      "https://docs.python.org/3.14/library/itertools.html#itertools.chain",
+      "https://docs.python.org/3.14/library/functions.html#zip"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "from itertools import chain, permutations, product\n\nprint(list(product([1, 2], \"ab\")))",
+      "stdout": "[(1, 'a'), (1, 'b'), (2, 'a'), (2, 'b')]"
+    },
+    {
+      "label": "B",
+      "code": "from itertools import chain, permutations, product\n\nprint(list(permutations([1, 2], 2)))",
+      "stdout": "[(1, 2), (2, 1)]"
+    },
+    {
+      "label": "C",
+      "code": "from itertools import chain, permutations, product\n\nprint(list(zip([1, 2], \"ab\")))",
+      "stdout": "[(1, 'a'), (2, 'b')]"
+    },
+    {
+      "label": "D",
+      "code": "from itertools import chain, permutations, product\n\nprint(list(chain([1, 2], \"ab\")))",
+      "stdout": "[1, 2, 'a', 'b']"
+    }
+  ]
+}

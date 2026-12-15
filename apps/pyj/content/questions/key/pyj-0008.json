@@ -1,0 +1,74 @@
+{
+  "id": "pyj-0008",
+  "answer": [
+    "A"
+  ],
+  "explanation": "except 節は上から順に調べられ，例外に合った最初の1つだけが実行されます。finally 節は例外が起きても起きなくても実行され，else 節は try 節で例外が起きなかったときに実行されます。except 節の中で raise とだけ書くと，処理中の例外がもう一度送り出されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "except 節は**上から順に**調べられ，**最初に合った1つだけ**が実行されます。そのため，親のクラス（Exception など）の except 節を先に書くと，後ろの子のクラスの except 節は使われません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "except 節は上から順に調べられ，最初に合った1つだけが実行されるので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "finally 節は，例外が起きても起きなくても，最後に必ず実行される。"
+        ],
+        [
+          "C",
+          "×",
+          "else 節は，try 節で例外が起きなかったときに実行される。例外が起きたときは実行されない。"
+        ],
+        [
+          "D",
+          "×",
+          "except 節の中で raise とだけ書くと，処理中の例外がもう一度送り出される。捨てられはしない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "except は上から最初に合った1つ。else は例外なしのとき。finally はいつでも。raise だけ → 同じ例外を送り直す。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "except 節は上から順に調べられ，最初に合った1つだけが実行されるので正しい。"
+    ],
+    [
+      "B",
+      "finally 節は，例外が起きても起きなくても，最後に必ず実行される。"
+    ],
+    [
+      "C",
+      "else 節は，try 節で例外が起きなかったときに実行される。例外が起きたときは実行されない。"
+    ],
+    [
+      "D",
+      "except 節の中で raise とだけ書くと，処理中の例外がもう一度送り出される。捨てられはしない。"
+    ]
+  ],
+  "syllabus": "pyj-3.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/tutorial/errors.html#handling-exceptions",
+      "https://docs.python.org/3.14/reference/compound_stmts.html#the-try-statement",
+      "https://docs.python.org/3.14/reference/simple_stmts.html#the-raise-statement"
+    ]
+  }
+}

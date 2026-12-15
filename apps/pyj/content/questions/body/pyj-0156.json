@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0156",
+  "exam": "pyj",
+  "domain": 15,
+  "topic": "推測されにくい値を作るモジュール",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "パスワードの再設定に使う URL のトークンのように，他人に推測されては困る値を作る方法として，最も適切なものはどれですか。",
+  "choices": [
+    "random モジュールの random.choice() で，文字を1つずつ選んでつなげる。",
+    "secrets モジュールの secrets.token_urlsafe() で作る。",
+    "time.time() で得た今の時刻を，文字列にして使う。",
+    "hashlib.sha256() に決まった文字列を入れて，hexdigest() の結果を使う。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0071",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "t-string の Template を順に処理する",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def render(t):\n    out = []\n    for part in t:\n        if isinstance(part, str):\n            out.append(part)\n        else:\n            out.append(f\"<{part.value}>\")\n    return \"\".join(out)\n\nname = \"Ann\"\nprint(render(t\"Hi {name}!\"))"
+  },
+  "choices": [
+    "Hi <Ann>!",
+    "Hi <name>!",
+    "Hi Ann!",
+    "Hi {name}!"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

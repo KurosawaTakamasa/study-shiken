@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0110",
+  "exam": "pyj",
+  "domain": 10,
+  "topic": "TemporaryDirectory と with 文",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import tempfile\nfrom pathlib import Path\n\nwith tempfile.TemporaryDirectory() as d:\n    p = Path(d) / \"a.txt\"\n    p.write_text(\"x\")\n    print(type(d).__name__, p.exists(), end=\" \")\nprint(p.exists(), Path(d).exists())"
+  },
+  "choices": [
+    "str True True True",
+    "Path True False False",
+    "str True True False",
+    "str True False False"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

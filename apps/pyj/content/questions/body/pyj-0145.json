@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0145",
+  "exam": "pyj",
+  "domain": 13,
+  "topic": "patch で関数を差しかえる",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの実行結果が「/x 1」になるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import os\nfrom unittest.mock import patch\n\ndef where():\n    return os.getcwd()\n\nwith 【1】 as m:\n    print(where(), m.call_count)"
+  },
+  "choices": [
+    "patch(\"getcwd\", return_value=\"/x\")",
+    "patch.object(os, \"getcwd\", \"/x\")",
+    "patch(\"os.getcwd\", side_effect=\"/x\")",
+    "patch(\"os.getcwd\", return_value=\"/x\")"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

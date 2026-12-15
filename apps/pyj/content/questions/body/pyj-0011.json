@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0011",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "構造的パターンマッチのマッピングパターン",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def handle(cmd):\n    match cmd:\n        case {\"action\": \"move\", \"x\": x, \"y\": y}:\n            return f\"move {x},{y}\"\n        case {\"action\": \"stop\"}:\n            return \"stop\"\n        case _:\n            return \"unknown\"\n\nprint(handle({\"action\": \"stop\", \"force\": True}),\n      handle({\"action\": \"move\", \"x\": 1}))"
+  },
+  "choices": [
+    "unknown unknown",
+    "stop unknown",
+    "stop move 1,None",
+    "unknown move 1,None"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

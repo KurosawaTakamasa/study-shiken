@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0115",
+  "exam": "pyj",
+  "domain": 10,
+  "topic": "フォルダへの copy と move",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import shutil\nfrom pathlib import Path\n\nPath(\"in\").mkdir()\nPath(\"out\").mkdir()\nPath(\"in/a.txt\").write_text(\"A\")\nshutil.copy(\"in/a.txt\", \"out\")\nshutil.move(\"in\", \"out\")\nnames = sorted(p.relative_to(\"out\").as_posix() for p in Path(\"out\").rglob(\"*\"))\nprint(names, Path(\"in\").exists())"
+  },
+  "choices": [
+    "['a.txt', 'in', 'in/a.txt'] True",
+    "['a.txt', 'in'] False",
+    "['a.txt'] False",
+    "['a.txt', 'in', 'in/a.txt'] False"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0006",
+  "answer": [
+    "B"
+  ],
+  "explanation": "10 // 0 で ZeroDivisionError が起き，except 節で \"zero\" を記録して -1 を返そうとします。return で関数を抜けるときも finally 節は必ず実行されるので \"end\" も記録されます。else 節は例外が起きなかったときだけ実行されるので，\"ok\" は記録されません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "10 // 0 で **ZeroDivisionError** が起き，except 節に進みます。except 節の **return で関数を抜けるときも，finally 節は必ず実行されます**。else 節は**例外が起きなかったときだけ**実行されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "finally 節は return で抜けるときにも実行されるので，'end' も記録される。"
+        ],
+        [
+          "B",
+          "◯",
+          "except 節で 'zero' を記録し，抜ける前に finally 節で 'end' を記録する。戻り値は except 節の -1 なので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "else 節は try 節で例外が起きなかったときだけ実行される。今回は例外が起きたので 'ok' は記録されない。"
+        ],
+        [
+          "D",
+          "×",
+          "except 節の return -1 が戻り値になる。finally 節は return を書いていないので，戻り値を None に変えない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "例外あり → except → finally。例外なし → else → finally。finally は return で抜けるときも必ず動く。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "finally 節は return で抜けるときにも実行されるので，'end' も記録される。"
+    ],
+    [
+      "B",
+      "except 節で 'zero' を記録し，抜ける前に finally 節で 'end' を記録する。戻り値は except 節の -1 なので正しい。"
+    ],
+    [
+      "C",
+      "else 節は try 節で例外が起きなかったときだけ実行される。今回は例外が起きたので 'ok' は記録されない。"
+    ],
+    [
+      "D",
+      "except 節の return -1 が戻り値になる。finally 節は return を書いていないので，戻り値を None に変えない。"
+    ]
+  ],
+  "syllabus": "pyj-3.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/tutorial/errors.html#handling-exceptions",
+      "https://docs.python.org/3.14/tutorial/errors.html#defining-clean-up-actions",
+      "https://docs.python.org/3.14/reference/compound_stmts.html#the-try-statement"
+    ]
+  },
+  "run": [
+    {
+      "code": "log = []\n\ndef f(x):\n    try:\n        r = 10 // x\n    except ZeroDivisionError:\n        log.append(\"zero\")\n        return -1\n    else:\n        log.append(\"ok\")\n        return r\n    finally:\n        log.append(\"end\")\n\nprint(f(0), log)",
+      "stdout": "-1 ['zero', 'end']"
+    }
+  ]
+}

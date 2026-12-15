@@ -1,0 +1,74 @@
+{
+  "id": "pyj-0035",
+  "answer": [
+    "A"
+  ],
+  "explanation": "uv run はコマンドを動かす前に，プロジェクトのロックと同期を行います。uv lock はロックファイルを作るだけで，環境に入れるのは uv sync です。uv sync は既定で余分なパッケージを消し，uv python pin は .python-version を作ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**`uv run`** は，コマンドを動かす前にプロジェクトを**ロックして同期**します。そのため，pyproject.toml を変えたあとでも，`uv run` だけで合った環境で動かせます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "uv run はコマンドを動かす前に，プロジェクトのロックと同期を行うので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "uv lock はロックファイルを作るコマンドで，環境にパッケージを入れるのは uv sync。"
+        ],
+        [
+          "C",
+          "×",
+          "uv sync は既定で，入れる対象でない余分なパッケージを消す。残すには --inexact を付ける。"
+        ],
+        [
+          "D",
+          "×",
+          "uv python pin が使う Python の版を書くのは .python-version のファイルで，pyproject.toml の requires-python ではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "uv lock → ロックファイルを作る。uv sync → 環境をそろえる（余分は消す）。uv run → ロックと同期をしてから動かす。uv python pin → .python-version。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "uv run はコマンドを動かす前に，プロジェクトのロックと同期を行うので正しい。"
+    ],
+    [
+      "B",
+      "uv lock はロックファイルを作るコマンドで，環境にパッケージを入れるのは uv sync。"
+    ],
+    [
+      "C",
+      "uv sync は既定で，入れる対象でない余分なパッケージを消す。残すには --inexact を付ける。"
+    ],
+    [
+      "D",
+      "uv python pin が使う Python の版を書くのは .python-version のファイルで，pyproject.toml の requires-python ではない。"
+    ]
+  ],
+  "syllabus": "pyj-1.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.astral.sh/uv/concepts/projects/sync/",
+      "https://docs.astral.sh/uv/getting-started/features/",
+      "https://docs.astral.sh/uv/concepts/python-versions/"
+    ]
+  }
+}

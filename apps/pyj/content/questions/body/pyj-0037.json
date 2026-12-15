@@ -1,0 +1,17 @@
+{
+  "id": "pyj-0037",
+  "exam": "pyj",
+  "domain": 2,
+  "topic": "None との比較",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "変数 x が None かどうかを調べる if 文として，PEP 8 に合っているものはどれですか。",
+  "choices": [
+    "if x is None:",
+    "if x == None:",
+    "if not x:",
+    "if None == x:"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

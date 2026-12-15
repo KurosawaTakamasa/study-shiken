@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0158",
+  "answer": [
+    "A"
+  ],
+  "explanation": "token_bytes(16) は16バイトの bytes を返すので bytes 16 と出ます。token_hex と token_urlsafe は文字列を返し，randbits は整数を返すので len() で TypeError になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`token_bytes(n)` は **n バイトの bytes** を返します。ほかの token_ の関数は文字列を，`randbits(k)` は整数を返します。中身は実行のたびに変わりますが，型と長さは変わりません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "16バイトの bytes を返すので，bytes 16 と出て正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "token_hex は16進数の文字列を返すので，str 32 と出る。"
+        ],
+        [
+          "C",
+          "×",
+          "token_urlsafe は Base64 の文字列を返す。16バイトなら str 22 と出る。"
+        ],
+        [
+          "D",
+          "×",
+          "randbits(16) は16ビットの整数を返す。整数には len() が使えないので TypeError になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "型で覚える：token_bytes → bytes，token_hex・token_urlsafe → str，randbits・randbelow → int。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "16バイトの bytes を返すので，bytes 16 と出て正しい。"
+    ],
+    [
+      "B",
+      "token_hex は16進数の文字列を返すので，str 32 と出る。"
+    ],
+    [
+      "C",
+      "token_urlsafe は Base64 の文字列を返す。16バイトなら str 22 と出る。"
+    ],
+    [
+      "D",
+      "randbits(16) は16ビットの整数を返す。整数には len() が使えないので TypeError になる。"
+    ]
+  ],
+  "syllabus": "pyj-18.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/secrets.html#generating-tokens",
+      "https://docs.python.org/3.14/library/secrets.html#secrets.randbits"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "import secrets\n\nx = secrets.token_bytes(16)\nprint(type(x).__name__, len(x))",
+      "stdout": "bytes 16"
+    },
+    {
+      "label": "B",
+      "code": "import secrets\n\nx = secrets.token_hex(16)\nprint(type(x).__name__, len(x))",
+      "stdout": "str 32"
+    },
+    {
+      "label": "C",
+      "code": "import secrets\n\nx = secrets.token_urlsafe(16)\nprint(type(x).__name__, len(x))",
+      "stdout": "str 22"
+    },
+    {
+      "label": "D",
+      "code": "import secrets\n\nx = secrets.randbits(16)\nprint(type(x).__name__, len(x))",
+      "error": "TypeError"
+    }
+  ]
+}

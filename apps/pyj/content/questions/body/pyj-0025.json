@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0025",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "引数を取るデコレーターが動くとき",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def repeat(n):\n    print(\"set\", n, end=\" \")\n    def deco(func):\n        def wrapper(x):\n            return [func(x) for _ in range(n)]\n        return wrapper\n    return deco\n\n@repeat(2)\ndef double(x):\n    return x * 2\n\nprint(double(5))"
+  },
+  "choices": [
+    "[10, 10]",
+    "set 2 [10, 10]",
+    "set 2 20",
+    "set 2 [5, 5]"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

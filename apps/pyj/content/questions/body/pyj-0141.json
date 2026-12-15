@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0141",
+  "exam": "pyj",
+  "domain": 13,
+  "topic": "subTest で続けて確かめる",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import io, unittest\n\nclass T(unittest.TestCase):\n    def test_even(self):\n        for n in [2, 3, 4, 5]:\n            with self.subTest(n=n):\n                self.assertEqual(n % 2, 0)\n\nr = unittest.TextTestRunner(stream=io.StringIO()).run(\n    unittest.TestLoader().loadTestsFromTestCase(T))\nprint(r.testsRun, len(r.failures))"
+  },
+  "choices": [
+    "4 2",
+    "1 1",
+    "1 2",
+    "4 1"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

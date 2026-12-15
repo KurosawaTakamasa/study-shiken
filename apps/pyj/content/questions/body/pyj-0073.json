@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0073",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "正規表現の最短一致",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力が「['A', 'B']」になるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import re\n\ns = \"<b>A</b><b>B</b>\"\nprint(【1】)"
+  },
+  "choices": [
+    "re.findall(r\"<b>(.+)</b>\", s)",
+    "re.findall(r\"<b>.+?</b>\", s)",
+    "re.findall(r\"<b>(.+?)</b>\", s)",
+    "re.match(r\"<b>(.+?)</b>\", s).groups()"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

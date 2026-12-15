@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0053",
+  "exam": "pyj",
+  "domain": 4,
+  "topic": "dataclass のリストのフィールドと default_factory",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの実行結果が「['りんご'] []」になるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from dataclasses import dataclass, field\n\n@dataclass\nclass Cart:\n    owner: str\n    【1】\n\nc1 = Cart(\"A\")\nc2 = Cart(\"B\")\nc1.items.append(\"りんご\")\nprint(c1.items, c2.items)"
+  },
+  "choices": [
+    "items: list = []",
+    "items = []",
+    "items: list = field(default_factory=[])",
+    "items: list = field(default_factory=list)"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

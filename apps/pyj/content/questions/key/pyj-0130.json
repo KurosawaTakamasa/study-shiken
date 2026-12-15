@@ -1,0 +1,94 @@
+{
+  "id": "pyj-0130",
+  "answer": [
+    "C"
+  ],
+  "explanation": "urljoin は，基準の URL に相対 URL をつないで完全な URL にします。基準が /docs/guide/intro.html のとき，api.html は同じ /docs/guide/ の中，../api.html は1つ上の /docs/ の中，/api.html はホストの直下になります。「//」で始まるものはホスト名から置きかわります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`urljoin(基準, 相対)` は，基準の URL から見た相対 URL を完全な URL にします。基準のファイル名（intro.html）を除いた **/docs/guide/** が起点で，**「..」で1つ上**，**「/」で始まるとホストの直下**，**「//」で始まるとホスト名から置きかわり**ます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "「/」で始まるとホストの直下からのパスになり，https://example.com/api.html になる。"
+        ],
+        [
+          "B",
+          "×",
+          "intro.html と同じ /docs/guide/ の中になり，https://example.com/docs/guide/api.html になる。"
+        ],
+        [
+          "C",
+          "◯",
+          "「..」で1つ上の /docs/ に上がるので，https://example.com/docs/api.html になり正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "「//」で始まるとホスト名の指定とみなされ，https://api.html になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "api.html → 同じ階層，../ → 1つ上，/ → ホストの直下，// → ホスト名ごと置きかえ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "「/」で始まるとホストの直下からのパスになり，https://example.com/api.html になる。"
+    ],
+    [
+      "B",
+      "intro.html と同じ /docs/guide/ の中になり，https://example.com/docs/guide/api.html になる。"
+    ],
+    [
+      "C",
+      "「..」で1つ上の /docs/ に上がるので，https://example.com/docs/api.html になり正しい。"
+    ],
+    [
+      "D",
+      "「//」で始まるとホスト名の指定とみなされ，https://api.html になる。"
+    ]
+  ],
+  "syllabus": "pyj-14.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/urllib.parse.html#urllib.parse.urljoin"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "from urllib.parse import urljoin\n\nbase = \"https://example.com/docs/guide/intro.html\"\nprint(urljoin(base, \"/api.html\"))",
+      "stdout": "https://example.com/api.html"
+    },
+    {
+      "label": "B",
+      "code": "from urllib.parse import urljoin\n\nbase = \"https://example.com/docs/guide/intro.html\"\nprint(urljoin(base, \"api.html\"))",
+      "stdout": "https://example.com/docs/guide/api.html"
+    },
+    {
+      "label": "C",
+      "code": "from urllib.parse import urljoin\n\nbase = \"https://example.com/docs/guide/intro.html\"\nprint(urljoin(base, \"../api.html\"))",
+      "stdout": "https://example.com/docs/api.html"
+    },
+    {
+      "label": "D",
+      "code": "from urllib.parse import urljoin\n\nbase = \"https://example.com/docs/guide/intro.html\"\nprint(urljoin(base, \"//api.html\"))",
+      "stdout": "https://api.html"
+    }
+  ]
+}

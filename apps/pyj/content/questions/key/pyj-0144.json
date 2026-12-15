@@ -1,0 +1,96 @@
+{
+  "id": "pyj-0144",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Mock は呼ばれ方を記録し，assert_called_with などで確かめられます。呼び出しは引数の渡し方（位置かキーワードか）まで比べます。m.send は (\"a\", n=1) で呼ばれているので，位置引数の 1 で確かめると一致せず，AssertionError になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Mock は呼ばれ方を記録し，`assert_called_with` などで確かめられます。呼び出しは**引数の渡し方（位置かキーワードか）まで**比べます。`m.send` は `(\"a\", n=1)` で呼ばれているので，位置引数の 1 で確かめると一致せず，AssertionError になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "send は (\"a\", n=1) で1回だけ呼ばれているので成功し，OK になる。"
+        ],
+        [
+          "B",
+          "◯",
+          "実際の呼び出しは n=1 とキーワードで渡している。位置引数の 1 とは一致しないので AssertionError になり，NG になる。"
+        ],
+        [
+          "C",
+          "×",
+          "assert_called は1回以上呼ばれていれば成功するので，OK になる。"
+        ],
+        [
+          "D",
+          "×",
+          "呼ばれたのは子の m.send で，m そのものは呼ばれていない。assert_not_called は成功し，OK になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "assert_called_once_with は「1回だけ・同じ引数の渡し方」で呼ばれたかを確かめる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "send は (\"a\", n=1) で1回だけ呼ばれているので成功し，OK になる。"
+    ],
+    [
+      "B",
+      "実際の呼び出しは n=1 とキーワードで渡している。位置引数の 1 とは一致しないので AssertionError になり，NG になる。"
+    ],
+    [
+      "C",
+      "assert_called は1回以上呼ばれていれば成功するので，OK になる。"
+    ],
+    [
+      "D",
+      "呼ばれたのは子の m.send で，m そのものは呼ばれていない。assert_not_called は成功し，OK になる。"
+    ]
+  ],
+  "syllabus": "pyj-16.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/unittest.mock.html#unittest.mock.Mock.assert_called_once_with",
+      "https://docs.python.org/3.14/library/unittest.mock.html#unittest.mock.Mock.assert_called_with",
+      "https://docs.python.org/3.14/library/unittest.mock.html#unittest.mock.Mock.assert_not_called"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "from unittest.mock import Mock\n\nm = Mock()\nm.send(\"a\", n=1)\ntry:\n    m.send.assert_called_once_with(\"a\", n=1)\n    print(\"OK\")\nexcept AssertionError:\n    print(\"NG\")",
+      "stdout": "OK"
+    },
+    {
+      "label": "B",
+      "code": "from unittest.mock import Mock\n\nm = Mock()\nm.send(\"a\", n=1)\ntry:\n    m.send.assert_called_with(\"a\", 1)\n    print(\"OK\")\nexcept AssertionError:\n    print(\"NG\")",
+      "stdout": "NG"
+    },
+    {
+      "label": "C",
+      "code": "from unittest.mock import Mock\n\nm = Mock()\nm.send(\"a\", n=1)\ntry:\n    m.send.assert_called()\n    print(\"OK\")\nexcept AssertionError:\n    print(\"NG\")",
+      "stdout": "OK"
+    },
+    {
+      "label": "D",
+      "code": "from unittest.mock import Mock\n\nm = Mock()\nm.send(\"a\", n=1)\ntry:\n    m.assert_not_called()\n    print(\"OK\")\nexcept AssertionError:\n    print(\"NG\")",
+      "stdout": "OK"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "pyj-0062",
+  "answer": [
+    "D"
+  ],
+  "explanation": "tuple の型ヒントは，ふつう要素の数と位置ごとの型を書きます（tuple[int, str] は int と str の2つ）。同じ型の要素がいくつでも入るタプルは，型のあとに ... を書いて tuple[int, ...] とします。これは空のタプルも含みます。tuple[int] は int が1つだけのタプルです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "tuple の型ヒントは，list と違って**要素の数と位置ごとの型**を書きます。`tuple[int, str]` は「int と str の2つ」，`tuple[int]` は「int が1つ」です。**同じ型の要素がいくつでも**入るときは，`tuple[int, ...]` のように型のあとに `...` を書きます（空のタプルも含む）。"
+    },
+    {
+      "t": "code",
+      "lang": "python",
+      "text": "a: tuple[int, str] = (1, \"x\")    # 2つ\nb: tuple[int] = (1,)              # 1つ\nc: tuple[int, ...] = (1, 2, 3)    # いくつでも\nd: tuple[int, ...] = ()           # 空でもよい"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "tuple[int, str] は要素が2つで，1つめが int，2つめが str のタプルを表す。数は決まっている。"
+        ],
+        [
+          "B",
+          "×",
+          "... は直前の型（int）がくり返すことを表す。2つめからも int で，どんな型でもよいわけではない。"
+        ],
+        [
+          "C",
+          "×",
+          "tuple[int] は int の要素が1つだけのタプルを表す。いくつでも入るなら tuple[int, ...] と書く。"
+        ],
+        [
+          "D",
+          "◯",
+          "型のあとに ... を書くと，その型の要素がいくつでも入る（0個も含む）ことを表すので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "tuple[int, str] → 2つ。tuple[int] → 1つ。tuple[int, ...] → int がいくつでも（0個も可）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "tuple[int, str] は要素が2つで，1つめが int，2つめが str のタプルを表す。数は決まっている。"
+    ],
+    [
+      "B",
+      "... は直前の型（int）がくり返すことを表す。2つめからも int で，どんな型でもよいわけではない。"
+    ],
+    [
+      "C",
+      "tuple[int] は int の要素が1つだけのタプルを表す。いくつでも入るなら tuple[int, ...] と書く。"
+    ],
+    [
+      "D",
+      "型のあとに ... を書くと，その型の要素がいくつでも入る（0個も含む）ことを表すので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-5.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/typing.html#annotating-tuples",
+      "https://docs.python.org/3.14/library/stdtypes.html#generic-alias-type"
+    ]
+  }
+}

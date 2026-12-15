@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0053",
+  "answer": [
+    "D"
+  ],
+  "explanation": "dataclass では，リストのような変更できる値を既定値に直接書くと ValueError になります。field(default_factory=list) と書くと，インスタンスを作るたびに list() が呼ばれて別のリストができるので，c2.items は空のままです。型ヒントのない items = [] はフィールドにならず，共有のクラス変数になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "dataclass では，リストのような**変更できる値を既定値に直接書けません**。インスタンスごとに新しいリストを作るには，`field(default_factory=list)` のように，**呼ぶと値を作る関数（ここでは list）**を渡します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "list・dict・set などを既定値に直接書くと，クラスを作る時点で ValueError になる。"
+        ],
+        [
+          "B",
+          "×",
+          "型ヒントがないのでフィールドにならず，ただのクラス変数になる。2つのインスタンスが同じリストを使い，['りんご'] ['りんご'] と出る。"
+        ],
+        [
+          "C",
+          "×",
+          "default_factory には関数を渡す。リスト [] を渡すと，インスタンスを作るときに呼ぼうとして TypeError になる。"
+        ],
+        [
+          "D",
+          "◯",
+          "インスタンスを作るたびに list() が呼ばれて別のリストができるので，c2.items は空のままで正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "変更できる値の既定値 → field(default_factory=list)。型ヒントのないクラス変数はフィールドにならない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "list・dict・set などを既定値に直接書くと，クラスを作る時点で ValueError になる。"
+    ],
+    [
+      "B",
+      "型ヒントがないのでフィールドにならず，ただのクラス変数になる。2つのインスタンスが同じリストを使い，['りんご'] ['りんご'] と出る。"
+    ],
+    [
+      "C",
+      "default_factory には関数を渡す。リスト [] を渡すと，インスタンスを作るときに呼ぼうとして TypeError になる。"
+    ],
+    [
+      "D",
+      "インスタンスを作るたびに list() が呼ばれて別のリストができるので，c2.items は空のままで正しい。"
+    ]
+  ],
+  "syllabus": "pyj-4.4",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/dataclasses.html#mutable-default-values",
+      "https://docs.python.org/3.14/library/dataclasses.html#dataclasses.field"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "from dataclasses import dataclass, field\n\n@dataclass\nclass Cart:\n    owner: str\n    items: list = []\n\nc1 = Cart(\"A\")\nc2 = Cart(\"B\")\nc1.items.append(\"りんご\")\nprint(c1.items, c2.items)",
+      "error": "ValueError"
+    },
+    {
+      "label": "B",
+      "code": "from dataclasses import dataclass, field\n\n@dataclass\nclass Cart:\n    owner: str\n    items = []\n\nc1 = Cart(\"A\")\nc2 = Cart(\"B\")\nc1.items.append(\"りんご\")\nprint(c1.items, c2.items)",
+      "stdout": "['りんご'] ['りんご']"
+    },
+    {
+      "label": "C",
+      "code": "from dataclasses import dataclass, field\n\n@dataclass\nclass Cart:\n    owner: str\n    items: list = field(default_factory=[])\n\nc1 = Cart(\"A\")\nc2 = Cart(\"B\")\nc1.items.append(\"りんご\")\nprint(c1.items, c2.items)",
+      "error": "TypeError"
+    },
+    {
+      "label": "D",
+      "code": "from dataclasses import dataclass, field\n\n@dataclass\nclass Cart:\n    owner: str\n    items: list = field(default_factory=list)\n\nc1 = Cart(\"A\")\nc2 = Cart(\"B\")\nc1.items.append(\"りんご\")\nprint(c1.items, c2.items)",
+      "stdout": "['りんご'] []"
+    }
+  ]
+}

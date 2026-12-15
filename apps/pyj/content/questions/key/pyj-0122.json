@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0122",
+  "answer": [
+    "D"
+  ],
+  "explanation": "JSON のオブジェクトのキーは文字列だけなので，json.dumps は int のキー 1 を \"1\" にします。また JSON にはタプルがないので，タプルは配列として書かれ，json.loads ではリストになります。そのため読み戻した辞書は {'1': [10, 20], 'ok': False} で，元の辞書とは等しくありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "JSON のキーは**文字列だけ**なので，int のキー 1 は **\"1\"** になります。JSON には**タプルがない**ので，タプルは配列として書かれ，読み戻すと**リスト**になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "JSON を通すと，int のキーとタプルは元の型に戻らない。"
+        ],
+        [
+          "B",
+          "×",
+          "キーが '1' に，値がリストに変わるので，元の辞書とは等しくなく == は False。"
+        ],
+        [
+          "C",
+          "×",
+          "JSON のオブジェクトのキーは文字列だけなので，int のキー 1 は '1' になる。"
+        ],
+        [
+          "D",
+          "◯",
+          "キーは文字列の '1'，タプルはリストになり，元の辞書と等しくないので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "dumps → loads で元に戻らないもの：int のキー（→ str），タプル（→ list）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "JSON を通すと，int のキーとタプルは元の型に戻らない。"
+    ],
+    [
+      "B",
+      "キーが '1' に，値がリストに変わるので，元の辞書とは等しくなく == は False。"
+    ],
+    [
+      "C",
+      "JSON のオブジェクトのキーは文字列だけなので，int のキー 1 は '1' になる。"
+    ],
+    [
+      "D",
+      "キーは文字列の '1'，タプルはリストになり，元の辞書と等しくないので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-13.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/json.html#py-to-json-table",
+      "https://docs.python.org/3.14/library/json.html#json-to-py-table",
+      "https://docs.python.org/3.14/library/json.html#json.dumps"
+    ]
+  },
+  "run": [
+    {
+      "code": "import json\n\ndata = {1: (10, 20), \"ok\": False}\ns = json.dumps(data)\nprint(json.loads(s) == data, json.loads(s))",
+      "stdout": "False {'1': [10, 20], 'ok': False}"
+    }
+  ]
+}

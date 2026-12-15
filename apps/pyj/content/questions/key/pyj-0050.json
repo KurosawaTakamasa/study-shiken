@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0050",
+  "answer": [
+    "B"
+  ],
+  "explanation": "super() は親クラスのメソッドを呼ぶための代理のオブジェクトを返し，super().__init__(name) では self が自動で渡されます。() のない super.__init__(name)，self を渡さない Animal.__init__(name)，self を余分に渡す super().__init__(self, name) は，どれも TypeError になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`super()` は**親クラスのメソッドを呼ぶための代理のオブジェクト**を返します。`super().__init__(name)` と書くと，self は自動で渡され，Animal の __init__ で self.name が設定されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "super に () がないので，super クラスそのものの __init__ を呼ぶことになり，TypeError になる。"
+        ],
+        [
+          "B",
+          "◯",
+          "親クラス Animal の __init__ に self が自動で渡され，name が設定されるので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "クラスから直接呼ぶときは self を自分で渡す必要がある。Animal.__init__(self, name) でないと TypeError になる。"
+        ],
+        [
+          "D",
+          "×",
+          "super() から呼ぶと self は自動で渡されるので，self を書くと引数が1つ多くなり TypeError になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "super().メソッド(引数) … self は書かない。親クラス名.メソッド(self, 引数) … self を書く。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "super に () がないので，super クラスそのものの __init__ を呼ぶことになり，TypeError になる。"
+    ],
+    [
+      "B",
+      "親クラス Animal の __init__ に self が自動で渡され，name が設定されるので正しい。"
+    ],
+    [
+      "C",
+      "クラスから直接呼ぶときは self を自分で渡す必要がある。Animal.__init__(self, name) でないと TypeError になる。"
+    ],
+    [
+      "D",
+      "super() から呼ぶと self は自動で渡されるので，self を書くと引数が1つ多くなり TypeError になる。"
+    ]
+  ],
+  "syllabus": "pyj-4.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/functions.html#super",
+      "https://docs.python.org/3.14/tutorial/classes.html#inheritance"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def __init__(self, name):\n        super.__init__(name)\n        self.sound = \"ワン\"\n\nd = Dog(\"ポチ\")\nprint(d.name + \":\" + d.sound)",
+      "error": "TypeError"
+    },
+    {
+      "label": "B",
+      "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def __init__(self, name):\n        super().__init__(name)\n        self.sound = \"ワン\"\n\nd = Dog(\"ポチ\")\nprint(d.name + \":\" + d.sound)",
+      "stdout": "ポチ:ワン"
+    },
+    {
+      "label": "C",
+      "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def __init__(self, name):\n        Animal.__init__(name)\n        self.sound = \"ワン\"\n\nd = Dog(\"ポチ\")\nprint(d.name + \":\" + d.sound)",
+      "error": "TypeError"
+    },
+    {
+      "label": "D",
+      "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def __init__(self, name):\n        super().__init__(self, name)\n        self.sound = \"ワン\"\n\nd = Dog(\"ポチ\")\nprint(d.name + \":\" + d.sound)",
+      "error": "TypeError"
+    }
+  ]
+}

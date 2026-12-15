@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0085",
+  "answer": [
+    "A"
+  ],
+  "explanation": "aware な datetime に timedelta を足すと，時計の表示（壁時計の時刻）の上で1日進み，3月14日12時になります。この日時は夏時間なのでずれは -04:00 です。tzinfo が同じ datetime どうしの引き算は，UTC からのずれを見ずに時計の表示の差を返すので，1 day, 0:00:00 になります。 B は，timedelta は時計の表示の上で足されるので，夏時間をまたいでも12時のまま。13時にはならない。 C は，実際に過ぎた時間は23時間だが，tzinfo が同じ datetime どうしの引き算はずれを見ないので 1 day, 0:00:00 になる。23時間を得るには UTC に直してから引く。 D は，3月14日12時は夏時間が始まったあとなので，ずれは -04:00 になる。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "aware な datetime に timedelta を足すと，**時計の表示（壁時計の時刻）の上で**1日進み，3月14日12時になります。この日時は夏時間なのでずれは -04:00 です。**tzinfo が同じ datetime どうしの引き算は，UTC からのずれを見ずに**時計の表示の差を返すので，1 day, 0:00:00 になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "時計の表示で1日進めて12時になり，ずれは夏時間の -04:00，同じ tzinfo どうしの差は 1 day になるので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "timedelta は時計の表示の上で足されるので，夏時間をまたいでも12時のまま。13時にはならない。"
+        ],
+        [
+          "C",
+          "×",
+          "実際に過ぎた時間は23時間だが，tzinfo が同じ datetime どうしの引き算はずれを見ないので 1 day, 0:00:00 になる。23時間を得るには UTC に直してから引く。"
+        ],
+        [
+          "D",
+          "×",
+          "3月14日12時は夏時間が始まったあとなので，ずれは -04:00 になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "同じ tzinfo の datetime の足し算・引き算は時計の表示の上で計算される。実際に過ぎた時間は，UTC に直してから引く。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "時計の表示で1日進めて12時になり，ずれは夏時間の -04:00，同じ tzinfo どうしの差は 1 day になるので正しい。"
+    ],
+    [
+      "B",
+      "timedelta は時計の表示の上で足されるので，夏時間をまたいでも12時のまま。13時にはならない。"
+    ],
+    [
+      "C",
+      "実際に過ぎた時間は23時間だが，tzinfo が同じ datetime どうしの引き算はずれを見ないので 1 day, 0:00:00 になる。23時間を得るには UTC に直してから引く。"
+    ],
+    [
+      "D",
+      "3月14日12時は夏時間が始まったあとなので，ずれは -04:00 になる。"
+    ]
+  ],
+  "syllabus": "pyj-8.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/datetime.html#datetime.datetime",
+      "https://docs.python.org/3.14/library/datetime.html#datetime-objects",
+      "https://docs.python.org/3.14/library/zoneinfo.html"
+    ]
+  },
+  "run": [
+    {
+      "code": "from datetime import datetime, timedelta\nfrom zoneinfo import ZoneInfo\n\nny = ZoneInfo(\"America/New_York\")\na = datetime(2027, 3, 13, 12, tzinfo=ny)\nb = a + timedelta(days=1)\nprint(b, b - a)",
+      "stdout": "2027-03-14 12:00:00-04:00 1 day, 0:00:00"
+    }
+  ]
+}

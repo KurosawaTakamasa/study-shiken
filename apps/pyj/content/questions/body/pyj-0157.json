@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0157",
+  "exam": "pyj",
+  "domain": 15,
+  "topic": "token_hex の長さと型",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import secrets\n\nt = secrets.token_hex(16)\nprint(len(t), type(t).__name__)"
+  },
+  "choices": [
+    "16 str",
+    "16 bytes",
+    "32 bytes",
+    "32 str"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

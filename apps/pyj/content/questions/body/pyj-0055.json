@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0055",
+  "exam": "pyj",
+  "domain": 4,
+  "topic": "getattr・hasattr・setattr の働き",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "組み込み関数 getattr・hasattr・setattr の説明として，正しいものはどれですか。",
+  "choices": [
+    "getattr(obj, \"x\", 0) は，obj に属性 x がないとき，例外を出さずに 0 を返す。",
+    "hasattr(obj, \"x\") は，属性 x があっても，その値が None なら False を返す。",
+    "setattr(obj, \"x\", 1) は，obj に属性 x がまだないときは AttributeError になる。",
+    "getattr(obj, \"x\") は，既定値を渡さないと，属性 x がないとき None を返す。"
+  ],
+  "answerCount": 1
+}

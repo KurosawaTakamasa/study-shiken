@@ -1,0 +1,74 @@
+{
+  "id": "pyj-0131",
+  "answer": [
+    "A"
+  ],
+  "explanation": "urlopen のレスポンスの read() は bytes を返すので，文字列にするには decode() を使います。404 などのエラーの状態コードでは HTTPError が送出されます。urlopen には URL の文字列のほか，ヘッダーやメソッドを指定した Request オブジェクトも渡せます。data は bytes で渡し，str のままでは TypeError です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`urlopen` のレスポンスの **read() は bytes** を返すので，文字列にするには **decode()** を使います。エラーの状態コードでは **HTTPError** が送出されます。URL の文字列のほか **Request オブジェクト**も渡せ，送る **data は bytes** にします。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "read() の戻り値は bytes なので，decode() で文字列にするのは正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "404 のようなエラーの状態コードでは，urllib.error.HTTPError が送出される。"
+        ],
+        [
+          "C",
+          "×",
+          "urlopen は URL の文字列か Request オブジェクトを受け取る。ヘッダーを付けたいときは Request を作って渡す。"
+        ],
+        [
+          "D",
+          "×",
+          "data には bytes などを渡す。str のまま渡すと TypeError になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "read() → bytes（decode() で str に）。4xx・5xx → HTTPError。data は bytes。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "read() の戻り値は bytes なので，decode() で文字列にするのは正しい。"
+    ],
+    [
+      "B",
+      "404 のようなエラーの状態コードでは，urllib.error.HTTPError が送出される。"
+    ],
+    [
+      "C",
+      "urlopen は URL の文字列か Request オブジェクトを受け取る。ヘッダーを付けたいときは Request を作って渡す。"
+    ],
+    [
+      "D",
+      "data には bytes などを渡す。str のまま渡すと TypeError になる。"
+    ]
+  ],
+  "syllabus": "pyj-14.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/urllib.request.html#urllib.request.urlopen",
+      "https://docs.python.org/3.14/library/urllib.request.html#urllib.request.Request",
+      "https://docs.python.org/3.14/library/urllib.error.html#urllib.error.HTTPError"
+    ]
+  }
+}

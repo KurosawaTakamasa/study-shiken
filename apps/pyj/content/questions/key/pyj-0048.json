@@ -1,0 +1,94 @@
+{
+  "id": "pyj-0048",
+  "answer": [
+    "A"
+  ],
+  "explanation": "@property を付けたメソッド c は property オブジェクトになり，代入の処理はその c の setter を使って @c.setter と書いたメソッドで決めます。t.c = -300 で setter が呼ばれ，max により -273 が入ります。@property.setter は TypeError，@setter は NameError，@c.getter では setter がないので代入で AttributeError になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`@property` を付けたメソッド c は，**property オブジェクト c** になります。値を代入したときの処理は，その **c の setter** を使って `@c.setter` と書いたメソッドで決めます。t.c = -300 で setter が呼ばれ，-273 に直されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "property オブジェクト c の setter で代入の処理を足すので正しい。t.c は -273 になる。"
+        ],
+        [
+          "B",
+          "×",
+          "property クラスそのものの setter を関数に使うことになり，TypeError になる。setter は作った property（ここでは c）から呼ぶ。"
+        ],
+        [
+          "C",
+          "×",
+          "setter という名前は定義されていないので，NameError になる。"
+        ],
+        [
+          "D",
+          "×",
+          "getter は値を読むときの処理を置きかえるだけで，setter はないまま。t.c = -300 で AttributeError になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "@property で読み取り用 → @名前.setter で代入用。setter のない property に代入すると AttributeError。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "property オブジェクト c の setter で代入の処理を足すので正しい。t.c は -273 になる。"
+    ],
+    [
+      "B",
+      "property クラスそのものの setter を関数に使うことになり，TypeError になる。setter は作った property（ここでは c）から呼ぶ。"
+    ],
+    [
+      "C",
+      "setter という名前は定義されていないので，NameError になる。"
+    ],
+    [
+      "D",
+      "getter は値を読むときの処理を置きかえるだけで，setter はないまま。t.c = -300 で AttributeError になる。"
+    ]
+  ],
+  "syllabus": "pyj-4.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/functions.html#property"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "class Temperature:\n    def __init__(self):\n        self._c = 0\n\n    @property\n    def c(self):\n        return self._c\n\n    @c.setter\n    def c(self, value):\n        self._c = max(value, -273)\n\nt = Temperature()\nt.c = -300\nprint(t.c)",
+      "stdout": "-273"
+    },
+    {
+      "label": "B",
+      "code": "class Temperature:\n    def __init__(self):\n        self._c = 0\n\n    @property\n    def c(self):\n        return self._c\n\n    @property.setter\n    def c(self, value):\n        self._c = max(value, -273)\n\nt = Temperature()\nt.c = -300\nprint(t.c)",
+      "error": "TypeError"
+    },
+    {
+      "label": "C",
+      "code": "class Temperature:\n    def __init__(self):\n        self._c = 0\n\n    @property\n    def c(self):\n        return self._c\n\n    @setter\n    def c(self, value):\n        self._c = max(value, -273)\n\nt = Temperature()\nt.c = -300\nprint(t.c)",
+      "error": "NameError"
+    },
+    {
+      "label": "D",
+      "code": "class Temperature:\n    def __init__(self):\n        self._c = 0\n\n    @property\n    def c(self):\n        return self._c\n\n    @c.getter\n    def c(self, value):\n        self._c = max(value, -273)\n\nt = Temperature()\nt.c = -300\nprint(t.c)",
+      "error": "AttributeError"
+    }
+  ]
+}

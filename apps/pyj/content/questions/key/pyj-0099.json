@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0099",
+  "answer": [
+    "A"
+  ],
+  "explanation": "io.StringIO は，文字列をファイルのように読み書きできるオブジェクトです。readline() は行の終わりの改行も含めて1行を読み，読んだ位置を先へ進めます。続く read() は残りの \"green\\nblue\\n\" を読み，splitlines() は改行を取り除いて行に分けます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`io.StringIO` は，文字列を**ファイルのように**読み書きできます。`readline()` は**改行も含めて**1行を読み，読んだ位置を先へ進めます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "1行めは改行つきの 'red\\n'，残りは改行を除いた ['green', 'blue'] になるので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "readline() は行の終わりの改行 \\n も含めて返す。"
+        ],
+        [
+          "C",
+          "×",
+          "readline() で1行めを読んで位置が進んだので，read() は2行めから読む。"
+        ],
+        [
+          "D",
+          "×",
+          "splitlines() は改行を取り除いて分ける（残すのは keepends=True のときだけ）。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "readline() は改行つきで1行を読む。読むたびに位置が進み，read() は残りを読む。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "1行めは改行つきの 'red\\n'，残りは改行を除いた ['green', 'blue'] になるので正しい。"
+    ],
+    [
+      "B",
+      "readline() は行の終わりの改行 \\n も含めて返す。"
+    ],
+    [
+      "C",
+      "readline() で1行めを読んで位置が進んだので，read() は2行めから読む。"
+    ],
+    [
+      "D",
+      "splitlines() は改行を取り除いて分ける（残すのは keepends=True のときだけ）。"
+    ]
+  ],
+  "syllabus": "pyj-10.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/io.html#io.StringIO",
+      "https://docs.python.org/3.14/library/io.html#io.TextIOBase.readline",
+      "https://docs.python.org/3.14/library/stdtypes.html#str.splitlines"
+    ]
+  },
+  "run": [
+    {
+      "code": "import io\n\nf = io.StringIO(\"red\\ngreen\\nblue\\n\")\nfirst = f.readline()\nrest = f.read().splitlines()\nprint(repr(first), rest)",
+      "stdout": "'red\\n' ['green', 'blue']"
+    }
+  ]
+}

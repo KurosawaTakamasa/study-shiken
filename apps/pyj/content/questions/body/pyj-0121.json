@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0121",
+  "exam": "pyj",
+  "domain": 11,
+  "topic": "json.loads で読めない文字列",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import json\n\nprint(【1】)"
+  },
+  "choices": [
+    "json.loads('{\"a\": 1}')",
+    "json.loads(\"{'a': 1}\")",
+    "json.loads('[1, 2.5, null]')",
+    "json.loads('\"text\"')"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

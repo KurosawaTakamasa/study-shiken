@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0102",
+  "answer": [
+    "A"
+  ],
+  "explanation": "sys.exit(2) は SystemExit 例外を送り出します。ここでは except SystemExit で受け止めているのでプログラムは終わらず，e.code には sys.exit に渡した 2 が入ります。sys.exit のあとの行は実行されません。また，sys.stderr に書いた \"warn \" は標準エラー出力に出るので，標準出力には出ません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`sys.exit(2)` は **SystemExit 例外**を送り出します。except で受け止めると終わらず，`e.code` に**渡した値（2）**が入ります。`sys.stderr` に書いたものは**標準エラー出力**に出ます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "start のあと，sys.exit の後ろは実行されず，受け止めた e.code の 2 が出るので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "\"warn \" は sys.stderr（標準エラー出力）に書いたので，標準出力には出ない。"
+        ],
+        [
+          "C",
+          "×",
+          "sys.exit(2) で例外が出たあとの \"end \" は実行されない。warn も標準出力には出ない。"
+        ],
+        [
+          "D",
+          "×",
+          "e.code には sys.exit に渡した値（2）が入る。None になるのは引数を省いたとき。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "sys.exit(n) は SystemExit を送り出す（e.code が n）。stdout と stderr は別の出力先。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "start のあと，sys.exit の後ろは実行されず，受け止めた e.code の 2 が出るので正しい。"
+    ],
+    [
+      "B",
+      "\"warn \" は sys.stderr（標準エラー出力）に書いたので，標準出力には出ない。"
+    ],
+    [
+      "C",
+      "sys.exit(2) で例外が出たあとの \"end \" は実行されない。warn も標準出力には出ない。"
+    ],
+    [
+      "D",
+      "e.code には sys.exit に渡した値（2）が入る。None になるのは引数を省いたとき。"
+    ]
+  ],
+  "syllabus": "pyj-10.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/sys.html#sys.exit",
+      "https://docs.python.org/3.14/library/exceptions.html#SystemExit",
+      "https://docs.python.org/3.14/library/sys.html#sys.stderr"
+    ]
+  },
+  "run": [
+    {
+      "code": "import sys\n\ndef main():\n    sys.stdout.write(\"start \")\n    sys.stderr.write(\"warn \")\n    sys.exit(2)\n    sys.stdout.write(\"end \")\n\ntry:\n    main()\nexcept SystemExit as e:\n    print(\"code\", e.code)",
+      "stdout": "start code 2"
+    }
+  ]
+}

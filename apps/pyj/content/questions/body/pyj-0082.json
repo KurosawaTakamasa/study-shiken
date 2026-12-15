@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0082",
+  "exam": "pyj",
+  "domain": 7,
+  "topic": "struct_time の各項目",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "1970年1月1日は木曜日です。次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import time\n\nt = time.gmtime(0)\nprint(t.tm_year, t.tm_mon, t.tm_mday, t.tm_wday, t.tm_yday)"
+  },
+  "choices": [
+    "1970 0 1 4 1",
+    "1970 1 1 3 1",
+    "1970 1 1 4 0",
+    "1970 0 0 3 0"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

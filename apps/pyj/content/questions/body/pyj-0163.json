@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0163",
+  "exam": "pyj",
+  "domain": 15,
+  "topic": "hashlib に渡すデータの型",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import hashlib\n\nprint(【1】)"
+  },
+  "choices": [
+    "hashlib.sha256(b\"abc\").hexdigest()[:8]",
+    "hashlib.sha256(\"abc\".encode()).digest_size",
+    "hashlib.new(\"sha256\", b\"abc\").name",
+    "hashlib.sha256(\"abc\")"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

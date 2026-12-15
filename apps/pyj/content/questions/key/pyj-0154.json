@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0154",
+  "answer": [
+    "A"
+  ],
+  "explanation": "format の %(levelname)s はレベルの名前，%(name)s は getLogger に渡したロガーの名前，%(message)s はメッセージです。warning の2つめ以降の引数は，メッセージの %d などに埋め込まれます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "format の **%(levelname)s** はレベルの名前，**%(name)s** は getLogger に渡したロガーの名前，**%(message)s** はメッセージです。warning の2つめ以降の引数は，メッセージの **%d などに埋め込まれます**。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "レベル名 WARNING，ロガーの名前 shop.cart，引数を埋め込んだ「在庫 3 個」が並ぶので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "root になるのは logging.warning() のようにルートロガーで出したとき。ここでは getLogger(\"shop.cart\") のロガーで出している。"
+        ],
+        [
+          "C",
+          "×",
+          "warning の2つめ以降の引数は，メッセージの %d に埋め込まれる。後ろに並べて表示されるのではない。"
+        ],
+        [
+          "D",
+          "×",
+          "%(name)s はロガーの名前の全体で，\"shop.cart\" になる。最後の部分だけにはならない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "%(name)s → ロガーの名前。log.warning(\"… %d …\", 値) → 値が %d に入る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "レベル名 WARNING，ロガーの名前 shop.cart，引数を埋め込んだ「在庫 3 個」が並ぶので正しい。"
+    ],
+    [
+      "B",
+      "root になるのは logging.warning() のようにルートロガーで出したとき。ここでは getLogger(\"shop.cart\") のロガーで出している。"
+    ],
+    [
+      "C",
+      "warning の2つめ以降の引数は，メッセージの %d に埋め込まれる。後ろに並べて表示されるのではない。"
+    ],
+    [
+      "D",
+      "%(name)s はロガーの名前の全体で，\"shop.cart\" になる。最後の部分だけにはならない。"
+    ]
+  ],
+  "syllabus": "pyj-17.4",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/logging.html#logrecord-attributes",
+      "https://docs.python.org/3.14/library/logging.html#logging.Logger.debug",
+      "https://docs.python.org/3.14/library/logging.html#logging.basicConfig"
+    ]
+  },
+  "run": [
+    {
+      "code": "import logging, sys\n\nlogging.basicConfig(stream=sys.stdout,\n                    format=\"[%(levelname)s] %(name)s: %(message)s\")\nlog = logging.getLogger(\"shop.cart\")\nlog.warning(\"在庫 %d 個\", 3)",
+      "stdout": "[WARNING] shop.cart: 在庫 3 個"
+    }
+  ]
+}

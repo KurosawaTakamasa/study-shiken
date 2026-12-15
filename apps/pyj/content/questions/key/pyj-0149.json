@@ -1,0 +1,74 @@
+{
+  "id": "pyj-0149",
+  "answer": [
+    "D"
+  ],
+  "explanation": "timeit.timeit() は，setup を1回実行したあと，文を number 回実行した合計の時間を，秒の float で返します（number を省くと 1000000 回）。1回あたりの時間が知りたいときは，戻り値を number で割ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`timeit.timeit()` は，**setup を1回実行**したあと，**文を number 回実行した合計の時間**を，**秒の float** で返します（number を省くと 1000000 回）。1回あたりの時間が知りたいときは，戻り値を number で割ります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "1回あたりの平均ではなく，number 回の合計を返す。平均が知りたいときは戻り値を number で割る。"
+        ],
+        [
+          "B",
+          "×",
+          "timeit() は合計の時間を1つ返す。何度か計っていちばん速い値を選ぶときは，timeit.repeat() の結果に min() を使う。"
+        ],
+        [
+          "C",
+          "×",
+          "リストを返すのは timeit.repeat()。timeit() は1つの float を返す。"
+        ],
+        [
+          "D",
+          "◯",
+          "setup を1回実行してから，文を number 回（ここでは1000回）実行した合計の秒数を float で返すので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "timeit.timeit() → number 回の合計の秒数（float）。timeit.repeat() → その合計を repeat 回分並べたリスト。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "1回あたりの平均ではなく，number 回の合計を返す。平均が知りたいときは戻り値を number で割る。"
+    ],
+    [
+      "B",
+      "timeit() は合計の時間を1つ返す。何度か計っていちばん速い値を選ぶときは，timeit.repeat() の結果に min() を使う。"
+    ],
+    [
+      "C",
+      "リストを返すのは timeit.repeat()。timeit() は1つの float を返す。"
+    ],
+    [
+      "D",
+      "setup を1回実行してから，文を number 回（ここでは1000回）実行した合計の秒数を float で返すので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-17.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/timeit.html#timeit.timeit",
+      "https://docs.python.org/3.14/library/timeit.html#timeit.Timer.timeit",
+      "https://docs.python.org/3.14/library/timeit.html#timeit.Timer.repeat"
+    ]
+  }
+}

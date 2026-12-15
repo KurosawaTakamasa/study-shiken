@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0104",
+  "exam": "pyj",
+  "domain": 9,
+  "topic": "argparse の action（store_true など）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの実行結果が「True False」になるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import argparse\n\np = argparse.ArgumentParser()\np.add_argument(\"-v\", \"--verbose\", 【1】)\np.add_argument(\"--dry-run\", action=\"store_true\")\na = p.parse_args([\"-v\"])\nprint(a.verbose, a.dry_run)"
+  },
+  "choices": [
+    "action=\"store_true\"",
+    "action=\"store_false\"",
+    "action=\"count\"",
+    "action=\"append_const\", const=True"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

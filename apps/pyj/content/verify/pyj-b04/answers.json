@@ -1,0 +1,12 @@
+[
+  {"id": "pyj-0036", "answer": ["C"], "confidence": "high", "reasoning": "PEP 8 の Whitespace の節。かっこのすぐ内側（A）、呼び出しのかっこの前（B）、添字のかっこの前（D）に空白を入れない。C は PEP 8 の Correct の例そのまま。", "concerns": []},
+  {"id": "pyj-0037", "answer": ["A"], "confidence": "high", "reasoning": "PEP 8「Comparisons to singletons like None should always be done with is or is not, never the equality operators.」。B・D は ==。C は 0 や空の値でも真になり None の判定にならない。", "concerns": []},
+  {"id": "pyj-0038", "answer": ["B"], "confidence": "high", "reasoning": "PEP 8「When combining an argument annotation with a default value, however, do use spaces around the = sign」。A は = のまわりに空白がない。C はコロンのあとと -> のまわりに空白がない。D はコロンの前に空白がある。", "concerns": []},
+  {"id": "pyj-0039", "answer": ["D"], "confidence": "high", "reasoning": "PEP 8 の Imports の節。標準ライブラリ・サードパーティ・ローカルの順にグループに分け、間に空行。A は1行に1つ、B のワイルドカードは避ける、C は順序が逆。", "concerns": []},
+  {"id": "pyj-0040", "answer": ["A"], "confidence": "high", "reasoning": "PEP 8「Surround top-level function and class definitions with two blank lines.」。B はメソッドは1行。C は関数の中も控えめに空行を使ってよい。D は2行なので誤り。", "concerns": []},
+  {"id": "pyj-0041", "answer": ["C"], "confidence": "high", "reasoning": "PEP 8「Don't compare boolean values to True or False using ==」で Correct は if greeting:、Wrong は == True、Worse は is True。D も == True と比べている。", "concerns": []},
+  {"id": "pyj-0042", "answer": ["B"], "confidence": "high", "reasoning": "ruff format . でフォーマットして書きかえる。A はリンター。C の --check は書きかえずに確認だけ。D はルールの説明を表示する。", "concerns": []},
+  {"id": "pyj-0043", "answer": ["D"], "confidence": "high", "reasoning": "Ruff の文書（The Ruff Linter）「Ruff only applies safe fixes by default」、安全でない修正は --unsafe-fixes が要る。A は ruff format の説明。B は既定では安全なものだけ。C は --fix なしの動き。", "concerns": []},
+  {"id": "pyj-0044", "answer": ["A"], "confidence": "high", "reasoning": "pyproject.toml ではリンターの設定は [tool.ruff.lint]。B はフォーマッターの節。C の [lint] は ruff.toml での書き方で pyproject.toml では使えない。D は tool. がない。", "concerns": []},
+  {"id": "pyj-0045", "answer": ["B"], "confidence": "high", "reasoning": "Ruff の文書「add # noqa: {code} to the end of the line」。A は型チェッカー向け、C はフォーマッター向け、D は別のルール（行の長さ）の指定で F401 は無視されない。", "concerns": []}
+]

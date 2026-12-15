@@ -1,0 +1,74 @@
+{
+  "id": "pyj-0044",
+  "answer": [
+    "A"
+  ],
+  "explanation": "pyproject.toml では，Ruff のリンターの設定を [tool.ruff.lint] に書きます。[tool.ruff.format] はフォーマッターの設定です。[lint] は ruff.toml・.ruff.toml での書き方で，pyproject.toml では tool.ruff を前に付けるので，[ruff.lint] も誤りです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "pyproject.toml では，Ruff の設定は **`[tool.ruff]`**，リンターの設定は **`[tool.ruff.lint]`**，フォーマッターの設定は `[tool.ruff.format]` に書きます。ruff.toml・.ruff.toml では `tool.ruff` を省き，`[lint]`・`[format]` と書きます。`extend-select` は，今のルールの集まりにルールを足す設定です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "pyproject.toml でリンターの設定を書く表の名前なので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "[tool.ruff.format] はフォーマッターの設定を書く表で，リンターのルールはここに書かない。"
+        ],
+        [
+          "C",
+          "×",
+          "[lint] は ruff.toml・.ruff.toml で使う書き方。pyproject.toml では tool.ruff を前に付ける。"
+        ],
+        [
+          "D",
+          "×",
+          "pyproject.toml では，表の名前の前に tool. が要る。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "pyproject.toml → [tool.ruff]・[tool.ruff.lint]・[tool.ruff.format]。ruff.toml → [lint]・[format]。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "pyproject.toml でリンターの設定を書く表の名前なので正しい。"
+    ],
+    [
+      "B",
+      "[tool.ruff.format] はフォーマッターの設定を書く表で，リンターのルールはここに書かない。"
+    ],
+    [
+      "C",
+      "[lint] は ruff.toml・.ruff.toml で使う書き方。pyproject.toml では tool.ruff を前に付ける。"
+    ],
+    [
+      "D",
+      "pyproject.toml では，表の名前の前に tool. が要る。"
+    ]
+  ],
+  "syllabus": "pyj-2.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.astral.sh/ruff/configuration/",
+      "https://docs.astral.sh/ruff/linter/"
+    ]
+  },
+  "noRun": "Ruff の設定ファイル（TOML）の書き方を問う問題で，Python のコードではないため実行しない。Ruff の公式の文書で確かめた。"
+}

@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0128",
+  "answer": [
+    "D"
+  ],
+  "explanation": "quote はスペースを %20 にし，safe の既定が \"/\" なので「/」は残します。パスの部分に向いています。quote_plus はスペースを + にし，safe の既定が空なので「/」も %2F にします。クエリの値に向いています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`quote` は**スペース → %20**，**「/」は残す**（safe の既定が \"/\"）。`quote_plus` は**スペース → +**，**「/」も %2F**（safe の既定が空）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "quote はスペースを %20 にする。+ にするのは quote_plus。"
+        ],
+        [
+          "B",
+          "×",
+          "quote は safe の既定が \"/\" なので「/」をそのまま残す。quote_plus は「/」も %2F にする。"
+        ],
+        [
+          "C",
+          "×",
+          "quote_plus はスペースを %20 ではなく + にする。"
+        ],
+        [
+          "D",
+          "◯",
+          "quote は a%20b/c，quote_plus は a+b%2Fc になるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "パス → quote，クエリの値 → quote_plus。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "quote はスペースを %20 にする。+ にするのは quote_plus。"
+    ],
+    [
+      "B",
+      "quote は safe の既定が \"/\" なので「/」をそのまま残す。quote_plus は「/」も %2F にする。"
+    ],
+    [
+      "C",
+      "quote_plus はスペースを %20 ではなく + にする。"
+    ],
+    [
+      "D",
+      "quote は a%20b/c，quote_plus は a+b%2Fc になるので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-14.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/urllib.parse.html#urllib.parse.quote",
+      "https://docs.python.org/3.14/library/urllib.parse.html#urllib.parse.quote_plus"
+    ]
+  },
+  "run": [
+    {
+      "code": "from urllib.parse import quote, quote_plus\n\ns = \"a b/c\"\nprint(quote(s), quote_plus(s))",
+      "stdout": "a%20b/c a+b%2Fc"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0140",
+  "answer": [
+    "A"
+  ],
+  "explanation": "TestResult は結果を分けて記録します。assert メソッドが通らなかったテストは failures，テストの中でほかの例外が起きたテストは errors，スキップしたテストは skipped に入ります。testsRun はスキップしたテストも含めた，実行を始めたテストの数です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "TestResult は結果を分けて記録します。assert メソッドが通らなかったテストは **failures**，テストの中で**ほかの例外**が起きたテストは **errors**，スキップしたテストは **skipped** に入ります。`testsRun` は**スキップしたテストも含めた**，実行を始めたテストの数です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "4つのテストはスキップも含めて testsRun に数えられる。test_c は failures，KeyError の test_d は errors，test_b は skipped に入るので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "スキップしたテストも testsRun に数えられるので，3 ではなく 4 になる。"
+        ],
+        [
+          "C",
+          "×",
+          "テストの中で KeyError が起きた test_d は，failures ではなく errors に入る。"
+        ],
+        [
+          "D",
+          "×",
+          "testsRun はスキップも数えて 4 になる。また，KeyError の test_d は errors に入る。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "assert の失敗 → failures。ほかの例外 → errors。skip → skipped（testsRun にも数える）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "4つのテストはスキップも含めて testsRun に数えられる。test_c は failures，KeyError の test_d は errors，test_b は skipped に入るので正しい。"
+    ],
+    [
+      "B",
+      "スキップしたテストも testsRun に数えられるので，3 ではなく 4 になる。"
+    ],
+    [
+      "C",
+      "テストの中で KeyError が起きた test_d は，failures ではなく errors に入る。"
+    ],
+    [
+      "D",
+      "testsRun はスキップも数えて 4 になる。また，KeyError の test_d は errors に入る。"
+    ]
+  ],
+  "syllabus": "pyj-16.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/unittest.html#unittest.TestResult",
+      "https://docs.python.org/3.14/library/unittest.html#skipping-tests-and-expected-failures"
+    ]
+  },
+  "run": [
+    {
+      "code": "import io, unittest\n\nclass T(unittest.TestCase):\n    def test_a(self):\n        self.assertEqual(1 + 1, 2)\n    @unittest.skip(\"後で\")\n    def test_b(self):\n        self.fail(\"x\")\n    def test_c(self):\n        self.assertEqual(len(\"abc\"), 4)\n    def test_d(self):\n        {}[\"k\"]\n\nrunner = unittest.TextTestRunner(stream=io.StringIO())\nr = runner.run(unittest.TestLoader().loadTestsFromTestCase(T))\nprint(r.testsRun, len(r.failures), len(r.errors), len(r.skipped))",
+      "stdout": "4 1 1 1"
+    }
+  ]
+}

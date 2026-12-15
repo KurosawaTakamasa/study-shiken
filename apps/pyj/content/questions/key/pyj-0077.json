@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0077",
+  "answer": [
+    "C"
+  ],
+  "explanation": "datetime.strptime(文字列, 書式) は，1つめに日時の文字列，2つめに書式を渡し，書式どおりに読み取った datetime を返します。書式と文字列の形が合わないときは ValueError になります。 A は，datetime() には年・月・日などの整数を渡す。文字列を渡すと TypeError になる。 B は，引数の順番が逆で，書式の文字を日時として読もうとするので ValueError になる。 D は，文字列は - で区切られているのに書式は / なので，形が合わず ValueError になる。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`datetime.strptime(文字列, 書式)` は，**1つめに日時の文字列，2つめに書式**を渡し，書式どおりに読み取った datetime を返します。書式と文字列の形が合わないときは ValueError になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "datetime() には年・月・日などの整数を渡す。文字列を渡すと TypeError になる。"
+        ],
+        [
+          "B",
+          "×",
+          "引数の順番が逆で，書式の文字を日時として読もうとするので ValueError になる。"
+        ],
+        [
+          "C",
+          "◯",
+          "文字列と書式の順で渡し，形も合っているので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "文字列は - で区切られているのに書式は / なので，形が合わず ValueError になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "strptime（文字列 → datetime）は「文字列，書式」の順。strftime（datetime → 文字列）は datetime のメソッドで書式だけを渡す。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "datetime() には年・月・日などの整数を渡す。文字列を渡すと TypeError になる。"
+    ],
+    [
+      "B",
+      "引数の順番が逆で，書式の文字を日時として読もうとするので ValueError になる。"
+    ],
+    [
+      "C",
+      "文字列と書式の順で渡し，形も合っているので正しい。"
+    ],
+    [
+      "D",
+      "文字列は - で区切られているのに書式は / なので，形が合わず ValueError になる。"
+    ]
+  ],
+  "syllabus": "pyj-8.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/datetime.html#datetime.datetime.strptime",
+      "https://docs.python.org/3.14/library/datetime.html#strftime-and-strptime-format-codes"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "from datetime import datetime\n\ns = \"2027-12-25 18:30\"\ndt = datetime(s)\nprint(dt)",
+      "error": "TypeError"
+    },
+    {
+      "label": "B",
+      "code": "from datetime import datetime\n\ns = \"2027-12-25 18:30\"\ndt = datetime.strptime(\"%Y-%m-%d %H:%M\", s)\nprint(dt)",
+      "error": "ValueError"
+    },
+    {
+      "label": "C",
+      "code": "from datetime import datetime\n\ns = \"2027-12-25 18:30\"\ndt = datetime.strptime(s, \"%Y-%m-%d %H:%M\")\nprint(dt)",
+      "stdout": "2027-12-25 18:30:00"
+    },
+    {
+      "label": "D",
+      "code": "from datetime import datetime\n\ns = \"2027-12-25 18:30\"\ndt = datetime.strptime(s, \"%Y/%m/%d %H:%M\")\nprint(dt)",
+      "error": "ValueError"
+    }
+  ]
+}

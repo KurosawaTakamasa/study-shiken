@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0162",
+  "exam": "pyj",
+  "domain": 15,
+  "topic": "update を分けて呼んだときのハッシュ値",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import hashlib\n\na = hashlib.sha256()\na.update(b\"py\")\na.update(b\"thon\")\nb = hashlib.sha256(b\"python\")\nprint(a.hexdigest() == b.hexdigest(), a.digest_size)"
+  },
+  "choices": [
+    "True 32",
+    "False 32",
+    "True 64",
+    "False 64"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

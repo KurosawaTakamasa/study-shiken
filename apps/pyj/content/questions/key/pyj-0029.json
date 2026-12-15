@@ -1,0 +1,73 @@
+{
+  "id": "pyj-0029",
+  "answer": [
+    "C"
+  ],
+  "explanation": "仮想環境は python -m venv .venv のように，venv モジュールに作る場所を渡して作ります。source .venv/bin/activate は作ったあとに有効にするコマンドです。pip install はパッケージを入れるコマンドで，pip に venv というコマンドはありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "仮想環境は **`python -m venv <ディレクトリ>`** で作ります。作ったあと，POSIX のシェルでは `source <ディレクトリ>/bin/activate` で有効にできます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "pip でパッケージを入れるコマンドで，仮想環境は作らない。"
+        ],
+        [
+          "B",
+          "×",
+          "作ったあとの仮想環境を有効にするコマンドで，仮想環境を作ることはできない。"
+        ],
+        [
+          "C",
+          "◯",
+          "venv モジュールを -m で実行し，作る場所に .venv を渡しているので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "pip に venv というコマンドはなく，仮想環境は作れない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "作る → python -m venv .venv。有効にする（POSIX）→ source .venv/bin/activate。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "pip でパッケージを入れるコマンドで，仮想環境は作らない。"
+    ],
+    [
+      "B",
+      "作ったあとの仮想環境を有効にするコマンドで，仮想環境を作ることはできない。"
+    ],
+    [
+      "C",
+      "venv モジュールを -m で実行し，作る場所に .venv を渡しているので正しい。"
+    ],
+    [
+      "D",
+      "pip に venv というコマンドはなく，仮想環境は作れない。"
+    ]
+  ],
+  "syllabus": "pyj-1.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/venv.html"
+    ]
+  },
+  "noRun": "仮想環境を作るシェルのコマンドで，Python のコードではないため実行しない。venv の公式ドキュメントで確かめた。"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0127",
+  "exam": "pyj",
+  "domain": 12,
+  "topic": "urlencode でクエリ文字列を作る",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from urllib.parse import urlencode\n\nparams = {\"q\": \"python 3\", \"page\": 2}\nprint(urlencode(params))"
+  },
+  "choices": [
+    "q=python+3&page=2",
+    "q=python%203&page=2",
+    "q=python 3&page=2",
+    "q=python+3;page=2"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

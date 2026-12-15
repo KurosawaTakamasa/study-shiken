@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0064",
+  "exam": "pyj",
+  "domain": 5,
+  "topic": "戻り値の型ヒント -> None の意味",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def sort_names(names: list[str]) -> None:\n    names.sort()\n\nxs = [\"b\", \"a\"]\nr = sort_names(xs)\nprint(xs, r)"
+  },
+  "choices": [
+    "['b', 'a'] None",
+    "['a', 'b'] ['a', 'b']",
+    "['a', 'b'] None",
+    "None None"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

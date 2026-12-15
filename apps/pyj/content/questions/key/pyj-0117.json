@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0117",
+  "answer": [
+    "D"
+  ],
+  "explanation": "csv.DictReader は，fieldnames を省くとファイルの1行めをキーとして使い，2行めからを辞書で返します。値の型は変えないので，1 も文字列の '1' のままです。csv のファイルは，クォートの中の改行などを正しく扱うため，newline=\"\" を付けて開きます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`csv.DictReader` は，fieldnames を省くと**1行めをキー**にして，2行めから**辞書**で返します。値は**すべて文字列のまま**です。なお，csv のファイルは **newline=\"\"** を付けて開くのが公式の決まりです（クォートの中の改行を正しく読み書きするため）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "DictReader は各行を辞書で返す。リストで返すのは csv.reader。"
+        ],
+        [
+          "B",
+          "×",
+          "csv モジュールは値の型を変えないので，数字も文字列の '1' のまま。"
+        ],
+        [
+          "C",
+          "×",
+          "fieldnames を省くと1行めは見出し（キー）として使われ，データの行としては返らない。"
+        ],
+        [
+          "D",
+          "◯",
+          "1行めの id，name がキーになり，値は文字列のまま入るので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "DictReader → 1行めがキーの辞書。値は str のまま。csv のファイルは newline=\"\" で開く。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "DictReader は各行を辞書で返す。リストで返すのは csv.reader。"
+    ],
+    [
+      "B",
+      "csv モジュールは値の型を変えないので，数字も文字列の '1' のまま。"
+    ],
+    [
+      "C",
+      "fieldnames を省くと1行めは見出し（キー）として使われ，データの行としては返らない。"
+    ],
+    [
+      "D",
+      "1行めの id，name がキーになり，値は文字列のまま入るので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-13.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/csv.html#csv.DictReader",
+      "https://docs.python.org/3.14/library/csv.html"
+    ]
+  },
+  "run": [
+    {
+      "code": "import csv\n\nwith open(\"items.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as f:\n    f.write(\"id,name\\n1,pen\\n2,cup\\n\")\n\nwith open(\"items.csv\", newline=\"\", encoding=\"utf-8\") as f:\n    rows = list(csv.DictReader(f))\nprint(rows[0])",
+      "stdout": "{'id': '1', 'name': 'pen'}"
+    }
+  ]
+}

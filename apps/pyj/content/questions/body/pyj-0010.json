@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0010",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "contextlib.contextmanager でコンテキストマネージャーを作る",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの実行結果が「<b>hi</b>」になるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import contextlib\n\n【1】\ndef tag(name):\n    print(f\"<{name}>\", end=\"\")\n    yield\n    print(f\"</{name}>\", end=\"\")\n\nwith tag(\"b\"):\n    print(\"hi\", end=\"\")"
+  },
+  "choices": [
+    "@contextlib.contextmanager",
+    "@contextlib.closing",
+    "@contextlib.suppress",
+    "@contextlib.nullcontext"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

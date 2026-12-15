@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0085",
+  "exam": "pyj",
+  "domain": 7,
+  "topic": "同じタイムゾーンどうしの計算と夏時間",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "アメリカ東部では2027年3月14日の午前2時に夏時間が始まり，時計が1時間進みます。次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from datetime import datetime, timedelta\nfrom zoneinfo import ZoneInfo\n\nny = ZoneInfo(\"America/New_York\")\na = datetime(2027, 3, 13, 12, tzinfo=ny)\nb = a + timedelta(days=1)\nprint(b, b - a)"
+  },
+  "choices": [
+    "2027-03-14 12:00:00-04:00 1 day, 0:00:00",
+    "2027-03-14 13:00:00-04:00 1 day, 0:00:00",
+    "2027-03-14 12:00:00-04:00 23:00:00",
+    "2027-03-14 12:00:00-05:00 1 day, 0:00:00"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

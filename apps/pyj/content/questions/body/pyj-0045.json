@@ -1,0 +1,17 @@
+{
+  "id": "pyj-0045",
+  "exam": "pyj",
+  "domain": 2,
+  "topic": "noqa で1行の違反を無視する",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Ruff で，import os の行で報告される F401（使われていない import）の違反を，この行に限って無視したい。書きかえたあとの行として正しいものはどれですか。",
+  "choices": [
+    "import os  # type: ignore",
+    "import os  # noqa: F401",
+    "import os  # fmt: skip",
+    "import os  # noqa: E501"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

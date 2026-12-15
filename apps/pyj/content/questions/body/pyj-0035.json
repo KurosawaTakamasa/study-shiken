@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0035",
+  "exam": "pyj",
+  "domain": 1,
+  "topic": "uv run・uv lock・uv sync・uv python pin",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "uv のプロジェクトで使うコマンドの説明として，正しいものはどれですか。",
+  "choices": [
+    "uv run は，コマンドを動かす前に，ロックファイルと環境をプロジェクトの設定に合わせる。",
+    "uv lock は，ロックファイルを作ったうえで，書かれたパッケージを .venv に入れる。",
+    "uv sync は，既定では，ロックファイルにない余分なパッケージを環境に残す。",
+    "uv python pin 3.14 は，pyproject.toml の requires-python を書きかえる。"
+  ],
+  "answerCount": 1
+}

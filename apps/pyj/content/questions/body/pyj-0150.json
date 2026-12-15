@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0150",
+  "exam": "pyj",
+  "domain": 14,
+  "topic": "timeit の globals 引数",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーにならずに ok と表示されるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import timeit\n\ndef double(n):\n    return n * 2\n\nt = timeit.timeit(\"double(3)\", 【1】)\nprint(\"ok\")"
+  },
+  "choices": [
+    "number=100",
+    "setup=\"n = 3\", number=100",
+    "globals=globals(), number=100",
+    "globals={\"double\": 3}, number=100"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

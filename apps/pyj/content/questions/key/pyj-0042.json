@@ -1,0 +1,74 @@
+{
+  "id": "pyj-0042",
+  "answer": [
+    "B"
+  ],
+  "explanation": "ruff format は Ruff のフォーマッターを動かし，ファイルを整えて書きかえます。ruff check はリンターで違反を報告し，ruff format --check は整える必要があるかを調べるだけでファイルを書きかえません。ruff rule はルールの説明を表示するコマンドです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**`ruff format`** は Ruff のフォーマッターを動かし，ファイルを整えて書きかえます。**`ruff check`** はリンターで，ルールの違反を報告します。2つは組み合わせて使うように作られています。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "ruff check はリンターを動かして違反を報告するコマンドで，書き方を整えるものではない。"
+        ],
+        [
+          "B",
+          "◯",
+          "ruff format はフォーマッターを動かし，ファイルを整えて書きかえるので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "--check を付けると，整える必要があるかを調べるだけで，ファイルは書きかえない。"
+        ],
+        [
+          "D",
+          "×",
+          "ruff rule は，ルール（ここでは F401）の説明を表示するコマンド。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "整える → ruff format。調べるだけ → ruff format --check。違反を見つける → ruff check。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ruff check はリンターを動かして違反を報告するコマンドで，書き方を整えるものではない。"
+    ],
+    [
+      "B",
+      "ruff format はフォーマッターを動かし，ファイルを整えて書きかえるので正しい。"
+    ],
+    [
+      "C",
+      "--check を付けると，整える必要があるかを調べるだけで，ファイルは書きかえない。"
+    ],
+    [
+      "D",
+      "ruff rule は，ルール（ここでは F401）の説明を表示するコマンド。"
+    ]
+  ],
+  "syllabus": "pyj-2.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.astral.sh/ruff/formatter/",
+      "https://docs.astral.sh/ruff/configuration/#full-command-line-interface"
+    ]
+  },
+  "noRun": "Ruff（Python のコードを調べる外部のツール）の動きを問う問題で，Python のコードを実行しても確かめられないため実行しない。Ruff の公式の文書で確かめた。"
+}

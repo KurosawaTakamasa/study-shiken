@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0163",
+  "answer": [
+    "D"
+  ],
+  "explanation": "hashlib のハッシュはバイト列を受け取るので，str をそのまま渡した hashlib.sha256(\"abc\") は TypeError になります。b\"abc\" や encode() で作った bytes なら動き，hashlib.new() は名前でアルゴリズムを選べます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "hashlib のハッシュは **bytes などのバイト列**を受け取ります。文字列（str）をそのまま渡すと **TypeError** になるので，`encode()` でバイト列にしてから渡します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "b\"abc\" は bytes なので，ハッシュ値の16進数の先頭8文字 ba7816bf が出る。"
+        ],
+        [
+          "B",
+          "×",
+          "encode() で bytes にしてから渡しているので，digest_size の 32 が出る。"
+        ],
+        [
+          "C",
+          "×",
+          "hashlib.new() はアルゴリズムの名前でハッシュを作る。name は 'sha256' と出る。"
+        ],
+        [
+          "D",
+          "◯",
+          "str をそのまま渡しているので TypeError になる。これが正解。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ハッシュに渡すのはバイト列。文字列は \"…\".encode() か b\"…\" にする。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "b\"abc\" は bytes なので，ハッシュ値の16進数の先頭8文字 ba7816bf が出る。"
+    ],
+    [
+      "B",
+      "encode() で bytes にしてから渡しているので，digest_size の 32 が出る。"
+    ],
+    [
+      "C",
+      "hashlib.new() はアルゴリズムの名前でハッシュを作る。name は 'sha256' と出る。"
+    ],
+    [
+      "D",
+      "str をそのまま渡しているので TypeError になる。これが正解。"
+    ]
+  ],
+  "syllabus": "pyj-18.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/hashlib.html#usage",
+      "https://docs.python.org/3.14/library/hashlib.html#hashlib.new"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "import hashlib\n\nprint(hashlib.sha256(b\"abc\").hexdigest()[:8])",
+      "stdout": "ba7816bf"
+    },
+    {
+      "label": "B",
+      "code": "import hashlib\n\nprint(hashlib.sha256(\"abc\".encode()).digest_size)",
+      "stdout": "32"
+    },
+    {
+      "label": "C",
+      "code": "import hashlib\n\nprint(hashlib.new(\"sha256\", b\"abc\").name)",
+      "stdout": "sha256"
+    },
+    {
+      "label": "D",
+      "code": "import hashlib\n\nprint(hashlib.sha256(\"abc\"))",
+      "error": "TypeError"
+    }
+  ]
+}

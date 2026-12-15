@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0151",
+  "exam": "pyj",
+  "domain": 14,
+  "topic": "timeit の setup と number",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import timeit\n\ncalls = []\nt = timeit.timeit(\"calls.append(1)\", setup=\"calls.append(0)\",\n                  number=4, globals=globals())\nprint(calls.count(0), calls.count(1), type(t).__name__)"
+  },
+  "choices": [
+    "4 4 float",
+    "1 4 float",
+    "0 4 float",
+    "1 4 list"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

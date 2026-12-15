@@ -1,0 +1,78 @@
+{
+  "id": "pyj-0110",
+  "answer": [
+    "D"
+  ],
+  "explanation": "TemporaryDirectory を with 文で使うと，as の変数には作った一時フォルダのパスが文字列（str）で入ります。with のブロックを抜けると，そのフォルダは中のファイルごと消されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`with tempfile.TemporaryDirectory() as d:` の **d はパスの文字列（str）**です。with を抜けると，一時フォルダは**中身ごと消されます**。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "with を抜けると，一時フォルダは中身ごと消える。"
+        ],
+        [
+          "B",
+          "×",
+          "as で受け取るのはパスの文字列（str）で，Path ではない。"
+        ],
+        [
+          "C",
+          "×",
+          "フォルダを中身ごと消すので，中の a.txt も残らない。"
+        ],
+        [
+          "D",
+          "◯",
+          "中では str と True，抜けたあとはファイルもフォルダもないので False False となり正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "TemporaryDirectory を with で使うと，as の変数は str のパス。抜けると中身ごと消える。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "with を抜けると，一時フォルダは中身ごと消える。"
+    ],
+    [
+      "B",
+      "as で受け取るのはパスの文字列（str）で，Path ではない。"
+    ],
+    [
+      "C",
+      "フォルダを中身ごと消すので，中の a.txt も残らない。"
+    ],
+    [
+      "D",
+      "中では str と True，抜けたあとはファイルもフォルダもないので False False となり正しい。"
+    ]
+  ],
+  "syllabus": "pyj-11.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/tempfile.html#tempfile.TemporaryDirectory"
+    ]
+  },
+  "run": [
+    {
+      "code": "import tempfile\nfrom pathlib import Path\n\nwith tempfile.TemporaryDirectory() as d:\n    p = Path(d) / \"a.txt\"\n    p.write_text(\"x\")\n    print(type(d).__name__, p.exists(), end=\" \")\nprint(p.exists(), Path(d).exists())",
+      "stdout": "str True False False"
+    }
+  ]
+}

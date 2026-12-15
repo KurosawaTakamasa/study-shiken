@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0164",
+  "exam": "pyj",
+  "domain": 15,
+  "topic": "パスワードの保存に使う関数",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "hashlib を使ってパスワードを保存するときの説明として，正しいものはどれですか。",
+  "choices": [
+    "hashlib.md5() のハッシュ値にして保存すれば，元のパスワードは分からないので安全である。",
+    "hashlib.pbkdf2_hmac() や hashlib.scrypt() は，ソルトと計算の重さを決めて，パスワードからハッシュを作るのに使える。",
+    "SHA-256 は計算が速いので，総当たりで調べられにくく，パスワードの保存にいちばん向いている。",
+    "hashlib.sha1() に usedforsecurity=False を渡すと，パスワードの保存に使える安全なハッシュになる。"
+  ],
+  "answerCount": 1
+}

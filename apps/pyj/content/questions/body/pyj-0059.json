@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0059",
+  "exam": "pyj",
+  "domain": 5,
+  "topic": "Callable の型ヒントの読み方",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "collections.abc の Callable を使った型ヒント Callable[[int, str], bool] が表すものとして，正しいものはどれですか。",
+  "choices": [
+    "int と str の2つの引数を受け取り，bool を返す呼び出し可能なオブジェクト",
+    "int を1つ受け取り，str か bool を返す呼び出し可能なオブジェクト",
+    "bool を受け取り，int と str のタプルを返す呼び出し可能なオブジェクト",
+    "引数の数も型も問わず，bool を返す呼び出し可能なオブジェクト"
+  ],
+  "answerCount": 1
+}

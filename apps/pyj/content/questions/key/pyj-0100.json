@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0100",
+  "answer": [
+    "C"
+  ],
+  "explanation": "io.BytesIO はバイト列を読み書きするメモリ上のファイルで，書き込めるのは bytes です。\"日本\" を UTF-8 にすると1文字3バイトで6バイトになり，tell() は今の位置をバイト数で返すので 6 です。getvalue() は中身全体の bytes を返し，decode で文字列に戻すと len は文字数を数えるので 2 です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`io.BytesIO` は**バイト列（bytes）**を読み書きするメモリ上のファイルです。`tell()` は位置を**バイト数**で返し，decode した文字列の `len` は**文字数**を数えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "BytesIO の位置はバイトで数える。UTF-8 の「日」「本」は各3バイトなので 2 ではない。"
+        ],
+        [
+          "B",
+          "×",
+          "decode で文字列に戻すと，len は文字数を数えるので 2 になる。"
+        ],
+        [
+          "C",
+          "◯",
+          "書いたのは6バイトで tell() は 6，文字列に戻すと2文字なので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "位置（バイト数）と文字数が逆になっている。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "テキスト（str）は文字で，バイナリ（bytes）はバイトで数える。BytesIO に str を書くと TypeError になる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "BytesIO の位置はバイトで数える。UTF-8 の「日」「本」は各3バイトなので 2 ではない。"
+    ],
+    [
+      "B",
+      "decode で文字列に戻すと，len は文字数を数えるので 2 になる。"
+    ],
+    [
+      "C",
+      "書いたのは6バイトで tell() は 6，文字列に戻すと2文字なので正しい。"
+    ],
+    [
+      "D",
+      "位置（バイト数）と文字数が逆になっている。"
+    ]
+  ],
+  "syllabus": "pyj-10.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/io.html#io.BytesIO",
+      "https://docs.python.org/3.14/library/io.html#io.IOBase.tell",
+      "https://docs.python.org/3.14/library/io.html#io.BytesIO.getvalue"
+    ]
+  },
+  "run": [
+    {
+      "code": "import io\n\nb = io.BytesIO()\nb.write(\"日本\".encode(\"utf-8\"))\nprint(b.tell(), len(b.getvalue().decode(\"utf-8\")))",
+      "stdout": "6 2"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0093",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "itertools の組み合わせを作る関数",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの実行結果が「[(1, 'a'), (1, 'b'), (2, 'a'), (2, 'b')]」になるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from itertools import chain, permutations, product\n\nprint(list(【1】))"
+  },
+  "choices": [
+    "product([1, 2], \"ab\")",
+    "permutations([1, 2], 2)",
+    "zip([1, 2], \"ab\")",
+    "chain([1, 2], \"ab\")"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

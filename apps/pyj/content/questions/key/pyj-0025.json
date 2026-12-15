@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0025",
+  "answer": [
+    "B"
+  ],
+  "explanation": "@repeat(2) は，関数を定義するときにまず repeat(2) を呼び，返ってきた deco で double を包みます。そのため「set 2」は定義のときに1回出ます。double(5) は wrapper(5) で，元の double(5) の 10 を n 回（2回）集めたリストを返すので [10, 10] です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`@repeat(2)` は，**関数を定義するときに** `repeat(2)` を呼び，戻り値の deco で関数を包みます（`double = repeat(2)(double)`）。repeat の中の print は**定義のときに1回**動きます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "repeat(2) は関数を定義するときに呼ばれるので，'set 2' が先に出る。"
+        ],
+        [
+          "B",
+          "◯",
+          "定義のときに 'set 2' が出て，double(5) は 10 を2回集めたリストを返すので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "wrapper は func(x) を n 回呼んだ結果をリストに集める。double(double(5)) のように重ねて呼ぶわけではない。"
+        ],
+        [
+          "D",
+          "×",
+          "func(x) は元の double なので 5 * 2 の 10 になる。x の 5 がそのまま入るわけではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "@deco(引数) → 定義のときに deco(引数) を呼び，その戻り値で関数を包む。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "repeat(2) は関数を定義するときに呼ばれるので，'set 2' が先に出る。"
+    ],
+    [
+      "B",
+      "定義のときに 'set 2' が出て，double(5) は 10 を2回集めたリストを返すので正しい。"
+    ],
+    [
+      "C",
+      "wrapper は func(x) を n 回呼んだ結果をリストに集める。double(double(5)) のように重ねて呼ぶわけではない。"
+    ],
+    [
+      "D",
+      "func(x) は元の double なので 5 * 2 の 10 になる。x の 5 がそのまま入るわけではない。"
+    ]
+  ],
+  "syllabus": "pyj-3.8",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/glossary.html#term-decorator",
+      "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions"
+    ]
+  },
+  "run": [
+    {
+      "code": "def repeat(n):\n    print(\"set\", n, end=\" \")\n    def deco(func):\n        def wrapper(x):\n            return [func(x) for _ in range(n)]\n        return wrapper\n    return deco\n\n@repeat(2)\ndef double(x):\n    return x * 2\n\nprint(double(5))",
+      "stdout": "set 2 [10, 10]"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "pyj-0026",
+  "exam": "pyj",
+  "domain": 1,
+  "topic": "pip freeze で requirements.txt を作る",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "今の環境に入っているパッケージとその版を，requirements.txt に書き出したい。正しいコマンドはどれですか。",
+  "choices": [
+    "python -m pip install -r requirements.txt",
+    "python -m pip freeze > requirements.txt",
+    "python -m pip show example-pkg > requirements.txt",
+    "python -m pip check > requirements.txt"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

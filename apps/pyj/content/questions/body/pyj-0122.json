@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0122",
+  "exam": "pyj",
+  "domain": 11,
+  "topic": "json で往復させたときの型の変化",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import json\n\ndata = {1: (10, 20), \"ok\": False}\ns = json.dumps(data)\nprint(json.loads(s) == data, json.loads(s))"
+  },
+  "choices": [
+    "True {1: (10, 20), 'ok': False}",
+    "True {'1': [10, 20], 'ok': False}",
+    "False {1: [10, 20], 'ok': False}",
+    "False {'1': [10, 20], 'ok': False}"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

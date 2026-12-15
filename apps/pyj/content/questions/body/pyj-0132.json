@@ -1,0 +1,20 @@
+{
+  "id": "pyj-0132",
+  "exam": "pyj",
+  "domain": 12,
+  "topic": "HTTPError と URLError を捕まえる順番",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したとき，サーバーが状態コード 404 を返したとします。出力として正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from urllib.request import urlopen\nfrom urllib.error import HTTPError, URLError\n\ntry:\n    with urlopen(\"https://example.com/missing\", timeout=5) as res:\n        print(\"OK\", res.status)\nexcept URLError:\n    print(\"URLError\")\nexcept HTTPError as e:\n    print(\"HTTPError\", e.code)"
+  },
+  "choices": [
+    "「OK 404」と出力される。",
+    "「URLError」と出力される。",
+    "「HTTPError 404」と出力される。",
+    "何も出力されず，HTTPError の例外で止まる。"
+  ],
+  "answerCount": 1
+}

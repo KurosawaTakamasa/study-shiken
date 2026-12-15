@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0106",
+  "exam": "pyj",
+  "domain": 10,
+  "topic": "PurePath の name・stem・suffix",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from pathlib import PurePosixPath\n\np = PurePosixPath(\"/srv/app/report.tar.gz\")\nprint(p.name, p.stem, p.suffix)"
+  },
+  "choices": [
+    "report.tar.gz report .tar.gz",
+    "report report.tar .gz",
+    "report.tar.gz report.tar .gz",
+    "/srv/app report.tar .gz"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

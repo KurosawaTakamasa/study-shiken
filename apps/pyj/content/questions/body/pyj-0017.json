@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0017",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "アンパックの代入で数が合わないとき",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "【1】\nprint(\"ok\")"
+  },
+  "choices": [
+    "a, b = [1, 2, 3]",
+    "a, *b = [1]",
+    "(a, b), c = (1, 2), 3",
+    "*a, b = \"xyz\""
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

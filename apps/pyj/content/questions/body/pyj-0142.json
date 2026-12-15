@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0142",
+  "exam": "pyj",
+  "domain": 13,
+  "topic": "MagicMock の return_value と call_count",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from unittest.mock import MagicMock\n\nm = MagicMock()\nm.__len__.return_value = 3\nm.get.return_value = 10\nprint(len(m), m.get(\"a\") + m.get(\"b\"), m.get.call_count)"
+  },
+  "choices": [
+    "0 20 2",
+    "3 20 2",
+    "3 10 2",
+    "3 20 1"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

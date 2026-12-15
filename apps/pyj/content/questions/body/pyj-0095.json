@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0095",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "copy モジュールのしくみ",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Python の copy モジュールの説明として，正しいものはどれですか。",
+  "choices": [
+    "b = a と代入すると，a とは別のリストが新しく作られる。",
+    "copy.deepcopy() は，自分自身を中に含むリストをコピーすると RecursionError になる。",
+    "copy.copy() は，クラスに __copy__() を定義しても，それを使わずにコピーする。",
+    "リストに copy.copy() を使うと，a[:] と同じく外側だけが新しくなり，中の要素は同じものを指す。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0097",
+  "exam": "pyj",
+  "domain": 9,
+  "topic": "os.environ と os.getenv",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import os\n\nos.environ[\"RETRY\"] = \"3\"\nos.environ.pop(\"TIMEOUT\", None)\nprint(os.environ[\"RETRY\"] * 2, os.getenv(\"TIMEOUT\", \"30\"))"
+  },
+  "choices": [
+    "6 30",
+    "33 None",
+    "33 30",
+    "6 None"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

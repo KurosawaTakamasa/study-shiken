@@ -1,0 +1,17 @@
+{
+  "id": "pyj-0036",
+  "exam": "pyj",
+  "domain": 2,
+  "topic": "空白の置き方（かっこのまわり）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "PEP 8 の空白の置き方に合っている書き方はどれですか。",
+  "choices": [
+    "spam( ham[1], {eggs: 2} )",
+    "spam (ham[1], {eggs: 2})",
+    "spam(ham[1], {eggs: 2})",
+    "spam(ham [1], {eggs: 2})"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

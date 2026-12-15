@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0084",
+  "answer": [
+    "D"
+  ],
+  "explanation": "ZoneInfo は IANA のタイムゾーンのデータを使い，その日時に当てはまる UTC からのずれを決めます。同じ ZoneInfo でも，1月は -05:00，夏時間の7月は -04:00 になります。tzinfo を付けただけなので，時刻の数字（12時）は変わりません。 A は，7月は夏時間なので，ずれは -05:00 ではなく -04:00 になる。 B は，冬と夏のずれが逆になっている。1月は -05:00，7月は -04:00。 C は，tzinfo を付けただけで UTC に直してはいないので，12時のまま表示される。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ZoneInfo は IANA のタイムゾーンのデータを使い，**その日時に当てはまる UTC からのずれ**を決めます。同じ ZoneInfo でも，1月は -05:00，夏時間の7月は -04:00 になります。tzinfo を付けただけなので，時刻の数字（12時）は変わりません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "7月は夏時間なので，ずれは -05:00 ではなく -04:00 になる。"
+        ],
+        [
+          "B",
+          "×",
+          "冬と夏のずれが逆になっている。1月は -05:00，7月は -04:00。"
+        ],
+        [
+          "C",
+          "×",
+          "tzinfo を付けただけで UTC に直してはいないので，12時のまま表示される。"
+        ],
+        [
+          "D",
+          "◯",
+          "1月は -05:00，夏時間の7月は -04:00 になるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ZoneInfo は日時ごとに夏時間を考えてずれを決める。固定のずれだけなら timezone(timedelta(hours=…)) でもよいが，夏時間のある地域は ZoneInfo を使う（ずれは IANA のタイムゾーンのデータで決まる）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "7月は夏時間なので，ずれは -05:00 ではなく -04:00 になる。"
+    ],
+    [
+      "B",
+      "冬と夏のずれが逆になっている。1月は -05:00，7月は -04:00。"
+    ],
+    [
+      "C",
+      "tzinfo を付けただけで UTC に直してはいないので，12時のまま表示される。"
+    ],
+    [
+      "D",
+      "1月は -05:00，夏時間の7月は -04:00 になるので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-8.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/zoneinfo.html",
+      "https://docs.python.org/3.14/library/datetime.html#datetime.datetime.isoformat"
+    ]
+  },
+  "run": [
+    {
+      "code": "from datetime import datetime\nfrom zoneinfo import ZoneInfo\n\nny = ZoneInfo(\"America/New_York\")\nw = datetime(2027, 1, 15, 12, tzinfo=ny)\ns = datetime(2027, 7, 15, 12, tzinfo=ny)\nprint(w.isoformat(), s.isoformat())",
+      "stdout": "2027-01-15T12:00:00-05:00 2027-07-15T12:00:00-04:00"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0079",
+  "exam": "pyj",
+  "domain": 7,
+  "topic": "naive と aware の datetime の計算",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from datetime import datetime, timedelta, timezone\n\na = datetime(2027, 1, 1, 9, 0)\nb = datetime(2027, 1, 1, 0, 0, tzinfo=timezone.utc)\nprint(【1】)"
+  },
+  "choices": [
+    "a == b",
+    "b.astimezone(timezone(timedelta(hours=9)))",
+    "a.replace(tzinfo=timezone.utc) - b",
+    "a - b"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

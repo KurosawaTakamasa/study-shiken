@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0123",
+  "answer": [
+    "A"
+  ],
+  "explanation": "json.dumps は date のような JSON にできないオブジェクトに出会うと，default に渡した関数を呼び，その戻り値を代わりに書きます。戻り値が数値やリストなら，それが JSON の数値や配列として書かれます。default=str なら str(date(2027, 1, 5)) の \"2027-01-05\" になります。default を指定しないと TypeError です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`json.dumps` は，**JSON にできないオブジェクト**（date など）を **default の関数**に渡し，**その戻り値を JSON にして**書きます。default がなければ **TypeError** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "JSON にできない date が str に渡され，2027-01-05 という文字列になるので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "repr を使うと datetime.date(2027, 1, 5) という文字列になり，結果が違う。"
+        ],
+        [
+          "C",
+          "×",
+          "関数の戻り値の int がそのまま書かれ，{\"day\": 2027} になる。"
+        ],
+        [
+          "D",
+          "×",
+          "関数の戻り値のリストが JSON の配列として書かれ，{\"day\": [2027, 1, 5]} になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "JSON にできない型 → default=関数 で変換する（指定しないと TypeError）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "JSON にできない date が str に渡され，2027-01-05 という文字列になるので正しい。"
+    ],
+    [
+      "B",
+      "repr を使うと datetime.date(2027, 1, 5) という文字列になり，結果が違う。"
+    ],
+    [
+      "C",
+      "関数の戻り値の int がそのまま書かれ，{\"day\": 2027} になる。"
+    ],
+    [
+      "D",
+      "関数の戻り値のリストが JSON の配列として書かれ，{\"day\": [2027, 1, 5]} になる。"
+    ]
+  ],
+  "syllabus": "pyj-13.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/json.html#json.dumps",
+      "https://docs.python.org/3.14/library/json.html#json.JSONEncoder.default"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "import json\nfrom datetime import date\n\ndata = {\"day\": date(2027, 1, 5)}\nprint(json.dumps(data, default=str))",
+      "stdout": "{\"day\": \"2027-01-05\"}"
+    },
+    {
+      "label": "B",
+      "code": "import json\nfrom datetime import date\n\ndata = {\"day\": date(2027, 1, 5)}\nprint(json.dumps(data, default=repr))",
+      "stdout": "{\"day\": \"datetime.date(2027, 1, 5)\"}"
+    },
+    {
+      "label": "C",
+      "code": "import json\nfrom datetime import date\n\ndata = {\"day\": date(2027, 1, 5)}\nprint(json.dumps(data, default=lambda d: d.year))",
+      "stdout": "{\"day\": 2027}"
+    },
+    {
+      "label": "D",
+      "code": "import json\nfrom datetime import date\n\ndata = {\"day\": date(2027, 1, 5)}\nprint(json.dumps(data, default=lambda d: [d.year, d.month, d.day]))",
+      "stdout": "{\"day\": [2027, 1, 5]}"
+    }
+  ]
+}

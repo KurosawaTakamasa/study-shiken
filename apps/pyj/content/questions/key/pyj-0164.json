@@ -1,0 +1,75 @@
+{
+  "id": "pyj-0164",
+  "answer": [
+    "B"
+  ],
+  "explanation": "パスワードのハッシュには，ソルトを使いわざと計算を重くできる関数が向いており，hashlib には pbkdf2_hmac() と scrypt() があります。MD5 や SHA-256 は速いので総当たりに弱く，usedforsecurity=False はセキュリティに使わないことを示す引数です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "パスワードのハッシュには，**ソルト**を使い，**わざと計算を重くできる**関数が向いています。hashlib には `pbkdf2_hmac()`（くり返しの回数を決める）と `scrypt()`（計算とメモリの重さを決める）があります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "MD5 のような速いハッシュは，総当たりや辞書で調べやすい。パスワードの保存には，ソルトを使い計算を重くできる関数を使う。"
+        ],
+        [
+          "B",
+          "◯",
+          "pbkdf2_hmac() と scrypt() はソルトと計算の重さを指定できる，パスワードからの鍵の導出のための関数なので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "計算が速いと，総当たりで多くの候補を短い時間で試せてしまう。パスワードには遅くできる関数が向く。"
+        ],
+        [
+          "D",
+          "×",
+          "usedforsecurity=False は「セキュリティの目的には使わない」と示すための引数で，安全にするものではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "パスワード → ソルト＋計算を重くできる関数（pbkdf2_hmac・scrypt）。速いハッシュ（MD5・SHA-1・SHA-256）をそのまま使わない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "MD5 のような速いハッシュは，総当たりや辞書で調べやすい。パスワードの保存には，ソルトを使い計算を重くできる関数を使う。"
+    ],
+    [
+      "B",
+      "pbkdf2_hmac() と scrypt() はソルトと計算の重さを指定できる，パスワードからの鍵の導出のための関数なので正しい。"
+    ],
+    [
+      "C",
+      "計算が速いと，総当たりで多くの候補を短い時間で試せてしまう。パスワードには遅くできる関数が向く。"
+    ],
+    [
+      "D",
+      "usedforsecurity=False は「セキュリティの目的には使わない」と示すための引数で，安全にするものではない。"
+    ]
+  ],
+  "syllabus": "pyj-18.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/hashlib.html#key-derivation",
+      "https://docs.python.org/3.14/library/hashlib.html#hashlib.pbkdf2_hmac",
+      "https://docs.python.org/3.14/library/hashlib.html#hashlib.scrypt",
+      "https://docs.python.org/3.14/library/hashlib.html#hash-algorithms"
+    ]
+  }
+}

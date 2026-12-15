@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0120",
+  "answer": [
+    "C"
+  ],
+  "explanation": "json.dumps は Python のオブジェクトを JSON の文字列にします。True は true，None は null になり，文字列は二重引用符で囲まれます。ensure_ascii の既定は True なので，「太郎」のような ASCII 以外の文字は \\uXXXX の形でエスケープされます。そのまま出したいときは ensure_ascii=False を指定します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`json.dumps` は，**True → true，None → null**，文字列は**二重引用符**の JSON にします。**ensure_ascii の既定は True** なので，日本語などは **\\uXXXX** の形になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "Python の辞書の表示の形。json.dumps は JSON の書き方（二重引用符・true・null）の文字列にする。"
+        ],
+        [
+          "B",
+          "×",
+          "ensure_ascii=False を指定したときの出力。既定では ASCII 以外の文字は \\uXXXX の形になる。"
+        ],
+        [
+          "C",
+          "◯",
+          "日本語は \\uXXXX になり，True は true，None は null になるので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "True は true，None は null に変換される。Python の書き方のままにはならない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "日本語をそのまま出す → ensure_ascii=False。字下げ → indent，キーを並べる → sort_keys=True。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Python の辞書の表示の形。json.dumps は JSON の書き方（二重引用符・true・null）の文字列にする。"
+    ],
+    [
+      "B",
+      "ensure_ascii=False を指定したときの出力。既定では ASCII 以外の文字は \\uXXXX の形になる。"
+    ],
+    [
+      "C",
+      "日本語は \\uXXXX になり，True は true，None は null になるので正しい。"
+    ],
+    [
+      "D",
+      "True は true，None は null に変換される。Python の書き方のままにはならない。"
+    ]
+  ],
+  "syllabus": "pyj-13.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/json.html#json.dumps",
+      "https://docs.python.org/3.14/library/json.html#py-to-json-table"
+    ]
+  },
+  "run": [
+    {
+      "code": "import json\n\ndata = {\"name\": \"太郎\", \"ok\": True, \"memo\": None}\nprint(json.dumps(data))",
+      "stdout": "{\"name\": \"\\u592a\\u90ce\", \"ok\": true, \"memo\": null}"
+    }
+  ]
+}

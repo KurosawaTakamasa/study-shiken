@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0124",
+  "exam": "pyj",
+  "domain": 11,
+  "topic": "tomllib でできること",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Python 3.14 の標準ライブラリ tomllib の説明として，正しいものはどれですか。",
+  "choices": [
+    "tomllib.load には \"rb\" で開いたファイルを，tomllib.loads には str を渡す。",
+    "tomllib.dump を使うと，辞書を TOML の形でファイルに書き出すことができる。",
+    "TOML の配列は，Python のリストではなくタプルとして読み込まれる。",
+    "TOML のテーブルは，辞書ではなく tomllib の専用のオブジェクトとして読み込まれる。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,96 @@
+{
+  "id": "pyj-0145",
+  "answer": [
+    "D"
+  ],
+  "explanation": "patch(\"os.getcwd\", ...) は，with の間だけ os モジュールの getcwd を MagicMock に差しかえます。対象は「モジュール名.属性名」の文字列で書きます。return_value=\"/x\" なので呼ぶと \"/x\" を返し，呼ばれた回数は 1 です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`patch(\"os.getcwd\", ...)` は，with の間だけ **os モジュールの getcwd を MagicMock に差しかえます**。対象は「モジュール名.属性名」の**文字列**で書きます。`return_value=\"/x\"` なので呼ぶと \"/x\" を返し，呼ばれた回数は 1 です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "patch の対象は \"os.getcwd\" のように「モジュール名.属性名」の文字列で書く。\"getcwd\" だけでは TypeError になる。"
+        ],
+        [
+          "B",
+          "×",
+          "patch.object の3つめの引数は差しかえる値そのもの。os.getcwd が文字列 \"/x\" になり，呼ぶと TypeError になる。"
+        ],
+        [
+          "C",
+          "×",
+          "side_effect に文字列を渡すと，1文字ずつ返す並びとして扱われる。1回目の呼び出しは \"/\" を返すので「/ 1」になる。"
+        ],
+        [
+          "D",
+          "◯",
+          "with の間だけ os.getcwd が MagicMock になり，呼ぶと \"/x\" を返す。呼ばれた回数は 1 なので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "patch(\"モジュール名.属性名\", return_value=…) で，with の間だけ差しかえる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "patch の対象は \"os.getcwd\" のように「モジュール名.属性名」の文字列で書く。\"getcwd\" だけでは TypeError になる。"
+    ],
+    [
+      "B",
+      "patch.object の3つめの引数は差しかえる値そのもの。os.getcwd が文字列 \"/x\" になり，呼ぶと TypeError になる。"
+    ],
+    [
+      "C",
+      "side_effect に文字列を渡すと，1文字ずつ返す並びとして扱われる。1回目の呼び出しは \"/\" を返すので「/ 1」になる。"
+    ],
+    [
+      "D",
+      "with の間だけ os.getcwd が MagicMock になり，呼ぶと \"/x\" を返す。呼ばれた回数は 1 なので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-16.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/unittest.mock.html#unittest.mock.patch",
+      "https://docs.python.org/3.14/library/unittest.mock.html#unittest.mock.patch.object",
+      "https://docs.python.org/3.14/library/unittest.mock.html#unittest.mock.Mock.side_effect"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "import os\nfrom unittest.mock import patch\n\ndef where():\n    return os.getcwd()\n\nwith patch(\"getcwd\", return_value=\"/x\") as m:\n    print(where(), m.call_count)",
+      "error": "TypeError"
+    },
+    {
+      "label": "B",
+      "code": "import os\nfrom unittest.mock import patch\n\ndef where():\n    return os.getcwd()\n\nwith patch.object(os, \"getcwd\", \"/x\") as m:\n    print(where(), m.call_count)",
+      "error": "TypeError"
+    },
+    {
+      "label": "C",
+      "code": "import os\nfrom unittest.mock import patch\n\ndef where():\n    return os.getcwd()\n\nwith patch(\"os.getcwd\", side_effect=\"/x\") as m:\n    print(where(), m.call_count)",
+      "stdout": "/ 1"
+    },
+    {
+      "label": "D",
+      "code": "import os\nfrom unittest.mock import patch\n\ndef where():\n    return os.getcwd()\n\nwith patch(\"os.getcwd\", return_value=\"/x\") as m:\n    print(where(), m.call_count)",
+      "stdout": "/x 1"
+    }
+  ]
+}

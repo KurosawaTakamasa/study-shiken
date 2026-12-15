@@ -1,0 +1,12 @@
+[
+  {"id": "pyj-0136", "answer": ["C"], "confidence": "high", "reasoning": "doctest は対話モードと同じく式の値の repr を期待する出力と比べる。greet は str を返すので 'Hello, Py'（一重引用符）。A は引用符がなく不一致、B は二重引用符で repr と違う、D は式をそのまま書いたもので出力と違う。3.14 で4つとも試し、C だけ failed=0。", "concerns": []},
+  {"id": "pyj-0137", "answer": ["A"], "confidence": "high", "reasoning": "doctest の文書：Traceback の見出しのあとのスタックは無視され、最後の例外の型と内容だけが比べられる（A が正しい）。B は str ではなく repr（対話モードの表示）と比べるので誤り。C は空の行は期待する出力の終わりと見なされるので <BLANKLINE> を書く必要があり誤り。D は verbose が偽（既定で -v なし）のとき失敗だけを表示するので誤り。3.14 でスタックの行を任意の文字にしても成功、空行をそのまま書くと失敗、成功だけのときは何も表示されないことを確かめた。", "concerns": []},
+  {"id": "pyj-0138", "answer": ["B"], "confidence": "high", "reasoning": "assertIn は in で調べ、辞書ではキーを見るので \"a\" in {\"a\": 1} は真で成功。A は別々のリストで is が偽、C は 0.1+0.2 != 0.3、D は空リストが偽で失敗。3.14 で B だけ True。", "concerns": []},
+  {"id": "pyj-0139", "answer": ["D"], "confidence": "high", "reasoning": "setUpClass はクラスで1回、テストメソッドは名前の順（test_a→test_b）に並べられ、それぞれ setUp→本体→tearDown。C s a t s b t で Csatsbt。3.14 で一致。", "concerns": []},
+  {"id": "pyj-0140", "answer": ["A"], "confidence": "high", "reasoning": "skip したテストも testsRun に数えられるので4。test_c は assertEqual の失敗で failures 1、test_d は KeyError でエラー（errors 1）、skipped 1。3.14 で 4 1 1 1。", "concerns": []},
+  {"id": "pyj-0141", "answer": ["C"], "confidence": "high", "reasoning": "subTest はテストを止めずに続け、テストメソッドは1つなので testsRun は1。n=3 と n=5 の2つのサブテストの失敗がそれぞれ failures に入るので 2。3.14 で 1 2。", "concerns": []},
+  {"id": "pyj-0142", "answer": ["B"], "confidence": "high", "reasoning": "MagicMock は __len__ を設定でき return_value=3 で len は3。m.get は2回とも10を返し合計20、call_count は2。3.14 で 3 20 2。", "concerns": []},
+  {"id": "pyj-0143", "answer": ["A"], "confidence": "high", "reasoning": "side_effect に並びを渡すと呼ぶたびに順に返し、例外のインスタンスなら送出する。1、ValueError→'E'、3。例外を出した呼び出しも数えるので call_count は3。3.14 で一致。", "concerns": []},
+  {"id": "pyj-0144", "answer": ["B"], "confidence": "high", "reasoning": "spec のない Mock は位置引数とキーワード引数を区別して比べるので、send(\"a\", n=1) と (\"a\", 1) は一致せず AssertionError で NG。A は1回・同じ引数で OK、C は呼ばれているので OK、D は m 自体は呼ばれていない（子の m.send が呼ばれただけ）ので OK。3.14 で4つとも試し B だけ NG。", "concerns": []},
+  {"id": "pyj-0145", "answer": ["D"], "confidence": "high", "reasoning": "patch(\"os.getcwd\", return_value=\"/x\") で os.getcwd が MagicMock に差しかわり、where() は /x を返し call_count は1。A はドットのない名前で TypeError（Need a valid target to patch）。B は第3引数 new の文字列 \"/x\" に差しかわり呼べずに TypeError。C は side_effect に文字列（反復可能）を渡したので最初の呼び出しで '/' が返り「/ 1」。3.14 で4つとも試し D だけ「/x 1」。", "concerns": []}
+]

@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0067",
+  "answer": [
+    "A"
+  ],
+  "explanation": "safe_substitute() は，値が渡されなかったプレースホルダーを書かれたままの形で残します。substitute() なら KeyError になるところを，エラーにせずに返すのがちがいです。 B は，残るときは書かれた形そのままで，${price} の波かっこは取れない。 C は，値のないプレースホルダーを空の文字列にはしない。書かれた形のまま残す。 D は，値のないプレースホルダーに None を入れることはない。書かれた形のまま残す。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`safe_substitute()` は，値が渡されなかったプレースホルダーを**書かれたままの形で残します**。`substitute()` なら KeyError になるところを，エラーにせずに返すのがちがいです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "値のない ${price} は，書かれた形のまま残るので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "残るときは書かれた形そのままで，${price} の波かっこは取れない。"
+        ],
+        [
+          "C",
+          "×",
+          "値のないプレースホルダーを空の文字列にはしない。書かれた形のまま残す。"
+        ],
+        [
+          "D",
+          "×",
+          "値のないプレースホルダーに None を入れることはない。書かれた形のまま残す。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "substitute() は値が足りないと KeyError。safe_substitute() は足りないプレースホルダーを元の形のまま残す。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "値のない ${price} は，書かれた形のまま残るので正しい。"
+    ],
+    [
+      "B",
+      "残るときは書かれた形そのままで，${price} の波かっこは取れない。"
+    ],
+    [
+      "C",
+      "値のないプレースホルダーを空の文字列にはしない。書かれた形のまま残す。"
+    ],
+    [
+      "D",
+      "値のないプレースホルダーに None を入れることはない。書かれた形のまま残す。"
+    ]
+  ],
+  "syllabus": "pyj-6.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/string.html#string.Template.safe_substitute",
+      "https://docs.python.org/3.14/library/string.html#string.Template.substitute"
+    ]
+  },
+  "run": [
+    {
+      "code": "from string import Template\n\nt = Template(\"$item は ${price}円\")\nprint(t.safe_substitute(item=\"りんご\"))",
+      "stdout": "りんご は ${price}円"
+    }
+  ]
+}

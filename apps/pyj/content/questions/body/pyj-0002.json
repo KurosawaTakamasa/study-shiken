@@ -4,7 +4,7 @@
   "domain": 3,
   "topic": "構造的パターンマッチのシーケンスパターン",
   "level": "advanced",
-  "status": "draft",
+  "status": "reviewed",
   "question": "次のコードの実行結果が「x軸の上 3」になるとき，【1】に入るものとして正しいものはどれですか。",
   "code": {
     "lang": "python",

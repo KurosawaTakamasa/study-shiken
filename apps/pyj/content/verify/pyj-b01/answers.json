@@ -1,0 +1,72 @@
+[
+  {
+    "id": "pyj-0006",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "10 // 0 で ZeroDivisionError。except で 'zero' を足して return -1 に進むが，戻る前に finally が動いて 'end' を足す。else は例外が起きたので動かない。print の引数は f(0) が先に評価され，log は同じリストなので ['zero', 'end']。A は finally を忘れた形，C は else も動くとした誤り，D は return -1 が finally で消えるとした誤り。Python 3.14 で実行して一致。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0007",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "raise AppError(\"bad\") from e で __cause__ に元の ValueError が入る。type(e.__cause__).__name__ は ValueError，e（AppError）の文字列は bad。A は e 自身の型と取り違え，B は from を付けないときの __cause__（None），C は元の例外のメッセージと取り違え。実行して一致。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0008",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "except 節は上から順に調べられ，最初に合った1つだけが実行される（reference/compound_stmts の try 文）。B：finally は例外の有無にかかわらず実行される。C：else は try 節で例外が起きなかったときに実行される。D：引数なしの raise は処理中の例外をもう一度送出する（捨てない）。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0009",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "__enter__ で in を出し，戻り値 'res' が g に入る。本体で res を出したあと 1/0 で例外。__exit__ が out を出して True を返すので例外は抑えられ，with の後ろへ進んで done。A・B・D は順番か out の有無の誤り。実行して一致。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0010",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "yield を1つ含むジェネレーター関数をコンテキストマネージャーにするのは @contextlib.contextmanager。closing・suppress・nullcontext はどれもコンテキストマネージャーのクラスで，デコレーターとして付けると関数がそのインスタンスに置きかわり，tag(\"b\") の呼び出しで TypeError（実行して確認）。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0011",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "マッピングパターンは書いたキーだけを調べ，余分なキー（force）は無視するので1つめは 'stop'。2つめは 'y' がないので1つめの case に合わず，action が stop でもないので _ で 'unknown'。C・D は足りないキーが None で埋まるとした誤り，A・D は余分なキーで失敗するとした誤り。実行して一致。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0012",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "ガードは OR パターン全体にかかる。-1.5 は float で v<0 なので 負。4 は int に合うがガードが偽なので次へ。int(n) は int の自分自身を n に束ねる形で，4 は偶数なので 偶数。-2 は最初の case で 負。'a' は str() に合って 文字。実行して一致。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0013",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "/ の前の a は位置専用なので a=1 とキーワードで渡すと TypeError。* の後ろの c はキーワード専用，b はどちらでもよい。A・B・D は条件を満たし 6 を出す（D はキーワード引数の順番が違うだけ）。実行して確認。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0014",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "既定値の [] は関数を定義したときに1回だけ作られ，呼び出しのあいだで共有される。a と b は同じリストを指すので，最後には両方 [1, 2]。c は新しいリストを渡したので [3]。C は a が呼んだ時点の値で固まるとした誤り。実行して一致。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0015",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "**size で辞書をキーワード引数 width=3, height=4 として渡し 12。*size はキー（'width', 'height'）が位置引数になり文字列どうしのかけ算で TypeError。size は引数が1つ足りない。**size.values() は ** にマッピングでないものを渡すので TypeError。実行して確認。",
+    "concerns": []
+  }
+]

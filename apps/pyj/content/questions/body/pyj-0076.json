@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0076",
+  "exam": "pyj",
+  "domain": 7,
+  "topic": "strftime の書式コード",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from datetime import datetime\n\ndt = datetime(2027, 4, 5, 9, 7)\nprint(dt.strftime(\"%Y/%m/%d %H:%M\"))"
+  },
+  "choices": [
+    "2027/4/5 9:7",
+    "2027/04/05 09:07",
+    "2027/05/04 09:07",
+    "2027/04/05 07:09"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

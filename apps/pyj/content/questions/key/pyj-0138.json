@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0138",
+  "answer": [
+    "B"
+  ],
+  "explanation": "assert メソッドは，それぞれ決まった方法で調べます。assertEqual は ==，assertIs は is，assertIn は in，assertTrue は bool() です。辞書に対する in はキーを調べるので，assertIn(\"a\", {\"a\": 1}) は成功し，wasSuccessful() が True になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "assert メソッドは，それぞれ決まった方法で調べます。**assertEqual は ==，assertIs は is，assertIn は in，assertTrue は bool()** です。辞書に対する `in` はキーを調べるので，`assertIn(\"a\", {\"a\": 1})` は成功し，`wasSuccessful()` が True になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "assertIs は同じオブジェクトかを is で調べる。[1] と [1] は値が等しくても別のリストなので，失敗する。"
+        ],
+        [
+          "B",
+          "◯",
+          "辞書に対する in はキーを調べる。\"a\" はキーにあるので成功する。"
+        ],
+        [
+          "C",
+          "×",
+          "0.1 + 0.2 は浮動小数点数の誤差で 0.30000000000000004 になり，== では等しくないので失敗する。近い値かを調べるときは assertAlmostEqual を使う。"
+        ],
+        [
+          "D",
+          "×",
+          "assertTrue は bool(x) が真かを調べる。空のリストは偽なので，失敗する。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "assertEqual → ==，assertIs → is，assertIn → in，assertTrue → bool()。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "assertIs は同じオブジェクトかを is で調べる。[1] と [1] は値が等しくても別のリストなので，失敗する。"
+    ],
+    [
+      "B",
+      "辞書に対する in はキーを調べる。\"a\" はキーにあるので成功する。"
+    ],
+    [
+      "C",
+      "0.1 + 0.2 は浮動小数点数の誤差で 0.30000000000000004 になり，== では等しくないので失敗する。近い値かを調べるときは assertAlmostEqual を使う。"
+    ],
+    [
+      "D",
+      "assertTrue は bool(x) が真かを調べる。空のリストは偽なので，失敗する。"
+    ]
+  ],
+  "syllabus": "pyj-16.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/unittest.html#assert-methods",
+      "https://docs.python.org/3.14/library/unittest.html#unittest.TestResult.wasSuccessful"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "import unittest\n\nclass T(unittest.TestCase):\n    def test_x(self):\n        self.assertIs([1], [1])\n\nr = unittest.main(argv=[\"x\"], exit=False).result\nprint(r.wasSuccessful())",
+      "stdout": "False"
+    },
+    {
+      "label": "B",
+      "code": "import unittest\n\nclass T(unittest.TestCase):\n    def test_x(self):\n        self.assertIn(\"a\", {\"a\": 1})\n\nr = unittest.main(argv=[\"x\"], exit=False).result\nprint(r.wasSuccessful())",
+      "stdout": "True"
+    },
+    {
+      "label": "C",
+      "code": "import unittest\n\nclass T(unittest.TestCase):\n    def test_x(self):\n        self.assertEqual(0.1 + 0.2, 0.3)\n\nr = unittest.main(argv=[\"x\"], exit=False).result\nprint(r.wasSuccessful())",
+      "stdout": "False"
+    },
+    {
+      "label": "D",
+      "code": "import unittest\n\nclass T(unittest.TestCase):\n    def test_x(self):\n        self.assertTrue([])\n\nr = unittest.main(argv=[\"x\"], exit=False).result\nprint(r.wasSuccessful())",
+      "stdout": "False"
+    }
+  ]
+}

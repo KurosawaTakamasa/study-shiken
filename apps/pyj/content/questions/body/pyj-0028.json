@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0028",
+  "exam": "pyj",
+  "domain": 1,
+  "topic": "pip の制約ファイル（-c）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "pip install の -c オプションで渡す制約ファイル（constraints file）の説明として，正しいものはどれですか。",
+  "choices": [
+    "書かれたパッケージの版だけを決め，そのパッケージを入れるかどうかは決めない。",
+    "書かれたパッケージをすべて入れ，書かれていないパッケージは入れないようにする。",
+    "requirements ファイルとは別の形式（TOML）で書く。",
+    "pip install を実行したあとに，入ったパッケージの版を pip が自動で書き込む。"
+  ],
+  "answerCount": 1
+}

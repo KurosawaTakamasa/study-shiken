@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0101",
+  "exam": "pyj",
+  "domain": 9,
+  "topic": "sys.argv・sys.path・標準出力",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "sys モジュールの説明として，正しいものはどれですか。",
+  "choices": [
+    "sys.argv[0] には，1つめのコマンドライン引数が入る。",
+    "sys.argv の要素は，数字に見えるものも含めてすべて文字列である。",
+    "print() の出力先は，既定では sys.stderr である。",
+    "sys.path は，環境変数 PATH の値をリストにしたものである。"
+  ],
+  "answerCount": 1
+}

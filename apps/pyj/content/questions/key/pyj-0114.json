@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0114",
+  "answer": [
+    "C"
+  ],
+  "explanation": "shutil.copytree はフォルダを中身ごと複製します。コピー先のフォルダがすでにあると FileExistsError になり，dirs_exist_ok=True を渡したときだけ，あるフォルダの中へ複製します。shutil.copy はコピー先がフォルダなら，その中に同じ名前で複製します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`shutil.copytree` は，**コピー先のフォルダがすでにあると FileExistsError** になります。あるフォルダへ複製するときは `dirs_exist_ok=True` を渡します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "dirs_exist_ok=True なので，すでにある dst の中へ複製できる。"
+        ],
+        [
+          "B",
+          "×",
+          "backup はまだないので，新しく作って中身ごと複製できる。"
+        ],
+        [
+          "C",
+          "◯",
+          "dst は作ってあるので，FileExistsError になる。"
+        ],
+        [
+          "D",
+          "×",
+          "shutil.copy はコピー先がフォルダなら，その中に同じ名前（dst/a.txt）で複製する。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "copytree のコピー先はまだないフォルダにする。あるフォルダへ複製するなら dirs_exist_ok=True。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "dirs_exist_ok=True なので，すでにある dst の中へ複製できる。"
+    ],
+    [
+      "B",
+      "backup はまだないので，新しく作って中身ごと複製できる。"
+    ],
+    [
+      "C",
+      "dst は作ってあるので，FileExistsError になる。"
+    ],
+    [
+      "D",
+      "shutil.copy はコピー先がフォルダなら，その中に同じ名前（dst/a.txt）で複製する。"
+    ]
+  ],
+  "syllabus": "pyj-11.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/shutil.html#shutil.copytree",
+      "https://docs.python.org/3.14/library/shutil.html#shutil.copy"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "import shutil\nfrom pathlib import Path\n\nPath(\"src/sub\").mkdir(parents=True)\nPath(\"src/sub/a.txt\").write_text(\"x\")\nPath(\"dst\").mkdir()\nshutil.copytree(\"src\", \"dst\", dirs_exist_ok=True)\nprint(\"ok\")",
+      "stdout": "ok"
+    },
+    {
+      "label": "B",
+      "code": "import shutil\nfrom pathlib import Path\n\nPath(\"src/sub\").mkdir(parents=True)\nPath(\"src/sub/a.txt\").write_text(\"x\")\nPath(\"dst\").mkdir()\nshutil.copytree(\"src\", \"backup\")\nprint(\"ok\")",
+      "stdout": "ok"
+    },
+    {
+      "label": "C",
+      "code": "import shutil\nfrom pathlib import Path\n\nPath(\"src/sub\").mkdir(parents=True)\nPath(\"src/sub/a.txt\").write_text(\"x\")\nPath(\"dst\").mkdir()\nshutil.copytree(\"src\", \"dst\")\nprint(\"ok\")",
+      "error": "FileExistsError"
+    },
+    {
+      "label": "D",
+      "code": "import shutil\nfrom pathlib import Path\n\nPath(\"src/sub\").mkdir(parents=True)\nPath(\"src/sub/a.txt\").write_text(\"x\")\nPath(\"dst\").mkdir()\nshutil.copy(\"src/sub/a.txt\", \"dst\")\nprint(\"ok\")",
+      "stdout": "ok"
+    }
+  ]
+}

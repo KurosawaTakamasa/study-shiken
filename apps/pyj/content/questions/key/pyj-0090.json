@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0090",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Color(2) は値が 2 のメンバー Color.GREEN を返し，print すると Color.GREEN と出ます。.name は名前の文字列 RED，.value は値の 1 です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`Color(2)` は**値が 2 のメンバー** Color.GREEN を返し，print すると `Color.GREEN` と出ます。`.name` は**メンバーの名前の文字列** 'RED'，`.value` は**値** 1 です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "Color(2) は 2 そのものではなく，値が 2 のメンバーを返す。Enum のメンバーを print するとクラス名つきで出る。"
+        ],
+        [
+          "B",
+          "×",
+          "Enum のメンバーを print すると，GREEN ではなく Color.GREEN のようにクラス名つきで出る。"
+        ],
+        [
+          "C",
+          "◯",
+          "Color(2) は Color.GREEN，.name は 'RED'，.value は 1 なので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          ".name はメンバーそのものではなく，名前の文字列 'RED' を返す。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Color(値) → メンバー。Color[\"名前\"] → メンバー。メンバー.name → 名前の文字列。メンバー.value → 値。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Color(2) は 2 そのものではなく，値が 2 のメンバーを返す。Enum のメンバーを print するとクラス名つきで出る。"
+    ],
+    [
+      "B",
+      "Enum のメンバーを print すると，GREEN ではなく Color.GREEN のようにクラス名つきで出る。"
+    ],
+    [
+      "C",
+      "Color(2) は Color.GREEN，.name は 'RED'，.value は 1 なので正しい。"
+    ],
+    [
+      "D",
+      ".name はメンバーそのものではなく，名前の文字列 'RED' を返す。"
+    ]
+  ],
+  "syllabus": "pyj-9.4",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/enum.html#enum.Enum",
+      "https://docs.python.org/3.14/howto/enum.html#programmatic-access-to-enumeration-members-and-their-attributes"
+    ]
+  },
+  "run": [
+    {
+      "code": "from enum import Enum\n\nclass Color(Enum):\n    RED = 1\n    GREEN = 2\n\nprint(Color(2), Color.RED.name, Color.RED.value)",
+      "stdout": "Color.GREEN RED 1"
+    }
+  ]
+}

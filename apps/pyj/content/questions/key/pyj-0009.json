@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0009",
+  "answer": [
+    "C"
+  ],
+  "explanation": "with 文はまず __enter__ を呼び，その戻り値 \"res\" を as のあとの g に入れます。ブロックの中で ZeroDivisionError が起きると __exit__ が呼ばれ，__exit__ が真の値（True）を返したので例外は打ち消され，with 文のあとの print(\"done\") に進みます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "with 文は **`__enter__` の戻り値**を as のあとの変数に入れます。ブロックを抜けるとき（例外のときも）**`__exit__`** が呼ばれ，`__exit__` が**真の値を返すと例外は打ち消されて**，with 文の次に進みます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "g に入るのは __enter__ の戻り値で，ブロックの中の print は __exit__ より先に実行される。"
+        ],
+        [
+          "B",
+          "×",
+          "ブロックを抜けるときは例外が起きても __exit__ が呼ばれるので，'out' も出る。"
+        ],
+        [
+          "C",
+          "◯",
+          "__enter__ → ブロック → __exit__ の順に動き，True を返したので例外が打ち消されて done まで出るので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "with Guard() で最初に __enter__ が呼ばれるので，'in' が先に出る。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "__enter__ の戻り値 → as の変数。__exit__ が True を返す → 例外を打ち消して with の次へ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "g に入るのは __enter__ の戻り値で，ブロックの中の print は __exit__ より先に実行される。"
+    ],
+    [
+      "B",
+      "ブロックを抜けるときは例外が起きても __exit__ が呼ばれるので，'out' も出る。"
+    ],
+    [
+      "C",
+      "__enter__ → ブロック → __exit__ の順に動き，True を返したので例外が打ち消されて done まで出るので正しい。"
+    ],
+    [
+      "D",
+      "with Guard() で最初に __enter__ が呼ばれるので，'in' が先に出る。"
+    ]
+  ],
+  "syllabus": "pyj-3.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/reference/compound_stmts.html#the-with-statement",
+      "https://docs.python.org/3.14/reference/datamodel.html#with-statement-context-managers"
+    ]
+  },
+  "run": [
+    {
+      "code": "class Guard:\n    def __enter__(self):\n        print(\"in\", end=\" \")\n        return \"res\"\n\n    def __exit__(self, exc_type, exc, tb):\n        print(\"out\", end=\" \")\n        return True\n\nwith Guard() as g:\n    print(g, end=\" \")\n    1 / 0\nprint(\"done\")",
+      "stdout": "in res out done"
+    }
+  ]
+}

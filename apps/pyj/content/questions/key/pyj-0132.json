@@ -1,0 +1,75 @@
+{
+  "id": "pyj-0132",
+  "answer": [
+    "B"
+  ],
+  "explanation": "urlopen は 404 のようなエラーの状態コードを受け取ると HTTPError を送出します。HTTPError は URLError のサブクラスで，except は上から順に調べられるので，先に書いた except URLError で捕まり「URLError」と出ます。状態コードで分けたいときは，except HTTPError を先に書きます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "urlopen は 404 で **HTTPError** を送出します。**HTTPError は URLError のサブクラス**で，except は**上から順に**調べられるので，先の **except URLError** で捕まります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "urlopen は 404 のような状態コードでは HTTPError を送出するので，with の中は実行されない。"
+        ],
+        [
+          "B",
+          "◯",
+          "HTTPError は URLError のサブクラスなので，先に書いた except URLError で捕まり正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "except は上から順に調べられる。HTTPError を別に扱うには，except HTTPError を except URLError より前に書く。"
+        ],
+        [
+          "D",
+          "×",
+          "送出された HTTPError は except URLError で捕まるので，例外で止まらない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "HTTPError（状態コードのエラー）を先に，URLError（つながらないなど）を後に書く。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "urlopen は 404 のような状態コードでは HTTPError を送出するので，with の中は実行されない。"
+    ],
+    [
+      "B",
+      "HTTPError は URLError のサブクラスなので，先に書いた except URLError で捕まり正しい。"
+    ],
+    [
+      "C",
+      "except は上から順に調べられる。HTTPError を別に扱うには，except HTTPError を except URLError より前に書く。"
+    ],
+    [
+      "D",
+      "送出された HTTPError は except URLError で捕まるので，例外で止まらない。"
+    ]
+  ],
+  "syllabus": "pyj-14.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/urllib.error.html#urllib.error.HTTPError",
+      "https://docs.python.org/3.14/library/urllib.error.html#urllib.error.URLError",
+      "https://docs.python.org/3.14/library/urllib.request.html#urllib.request.urlopen"
+    ]
+  },
+  "noRun": "urlopen でネットにつなぐので実行しない。404 で HTTPError が送出されること，HTTPError が URLError のサブクラスであることは公式ドキュメントで確かめた（サブクラスであることは手元の Python 3.14 の issubclass でも確かめた）。"
+}

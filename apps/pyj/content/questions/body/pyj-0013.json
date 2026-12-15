@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0013",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "位置専用引数とキーワード専用引数",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def f(a, /, b, *, c):\n    return a + b + c\n\nprint(【1】)"
+  },
+  "choices": [
+    "f(1, 2, c=3)",
+    "f(1, b=2, c=3)",
+    "f(a=1, b=2, c=3)",
+    "f(1, c=3, b=2)"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

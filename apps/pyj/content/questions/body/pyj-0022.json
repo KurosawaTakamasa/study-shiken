@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0022",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "yield from とサブジェネレーターの戻り値",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def inner():\n    yield 1\n    yield 2\n    return \"end\"\n\ndef outer():\n    result = yield from inner()\n    yield result\n\nprint(list(outer()))"
+  },
+  "choices": [
+    "[1, 2]",
+    "['end']",
+    "[1, 2, 'end']",
+    "[1, 2, None]"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

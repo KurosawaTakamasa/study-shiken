@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0011",
+  "answer": [
+    "B"
+  ],
+  "explanation": "マッピングパターンは，パターンに書いたキーがすべてあり，値が合えば一致します。パターンにない余分なキー（\"force\"）は無視されるので，1つめは \"stop\" です。2つめは \"y\" のキーがないので move のパターンに合わず，stop のパターンにも合わないので \"unknown\" になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**マッピングパターン**は，パターンに書いたキーが**すべてあれば**合います。**余分なキーは無視**されますが，**足りないキーがあると合いません**（None で埋めることはしません）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "余分なキー 'force' は無視されるので，1つめは {\"action\": \"stop\"} のパターンに合う。"
+        ],
+        [
+          "B",
+          "◯",
+          "1つめは余分なキーを無視して stop に合い，2つめは 'y' のキーがなくて move に合わず unknown になるので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "キーが足りないとき，パターンの変数に None が入ることはない。'y' がないので move のパターンには合わない。"
+        ],
+        [
+          "D",
+          "×",
+          "1つめは余分なキーを無視して stop に合う。2つめは 'y' のキーがないので move のパターンに合わない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "マッピングパターン：書いたキーが全部あれば合う。余分なキーは無視，足りなければ合わない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "余分なキー 'force' は無視されるので，1つめは {\"action\": \"stop\"} のパターンに合う。"
+    ],
+    [
+      "B",
+      "1つめは余分なキーを無視して stop に合い，2つめは 'y' のキーがなくて move に合わず unknown になるので正しい。"
+    ],
+    [
+      "C",
+      "キーが足りないとき，パターンの変数に None が入ることはない。'y' がないので move のパターンには合わない。"
+    ],
+    [
+      "D",
+      "1つめは余分なキーを無視して stop に合う。2つめは 'y' のキーがないので move のパターンに合わない。"
+    ]
+  ],
+  "syllabus": "pyj-3.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/reference/compound_stmts.html#mapping-patterns",
+      "https://peps.python.org/pep-0636/"
+    ]
+  },
+  "run": [
+    {
+      "code": "def handle(cmd):\n    match cmd:\n        case {\"action\": \"move\", \"x\": x, \"y\": y}:\n            return f\"move {x},{y}\"\n        case {\"action\": \"stop\"}:\n            return \"stop\"\n        case _:\n            return \"unknown\"\n\nprint(handle({\"action\": \"stop\", \"force\": True}),\n      handle({\"action\": \"move\", \"x\": 1}))",
+      "stdout": "stop unknown"
+    }
+  ]
+}

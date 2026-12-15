@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0105",
+  "exam": "pyj",
+  "domain": 9,
+  "topic": "argparse の nargs・choices と解析のエラー",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import argparse\n\np = argparse.ArgumentParser(prog=\"tool\")\np.add_argument(\"files\", nargs=\"+\")\np.add_argument(\"--mode\", choices=[\"fast\", \"safe\"], default=\"safe\")\nresults = []\nfor argv in ([\"a.txt\", \"b.txt\"], [\"--mode\", \"fast\", \"a.txt\"],\n             [\"--mode\", \"slow\", \"a.txt\"], [\"--mode\", \"fast\"]):\n    try:\n        results.append(p.parse_args(argv).mode)\n    except SystemExit as e:\n        results.append(f\"exit {e.code}\")\nprint(results)"
+  },
+  "choices": [
+    "['safe', 'fast', 'slow', 'exit 2']",
+    "['safe', 'fast', 'exit 2', 'exit 2']",
+    "['safe', 'fast', 'exit 2', 'fast']",
+    "['safe', 'fast', 'exit 1', 'exit 1']"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0058",
+  "exam": "pyj",
+  "domain": 5,
+  "topic": "Optional と X | None",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行して True と出力されるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from typing import Optional, Union\n\nt = 【1】\nprint(t == (int | None))"
+  },
+  "choices": [
+    "Union[int]",
+    "int or None",
+    "tuple[int, None]",
+    "Optional[int]"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

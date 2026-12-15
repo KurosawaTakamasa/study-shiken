@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0012",
+  "answer": [
+    "D"
+  ],
+  "explanation": "case は上から順に調べられ，最初に合ったものだけが実行されます。ガード（if 条件）は OR パターン全体のあとに評価されるので，-1.5 は float() に合い，v < 0 も成り立って \"負\" です。-2 は偶数でもありますが，先に1つめの case に合うので \"負\" になります。int(n) のように int に位置のサブパターンを1つ書くと，値そのものが n に入ります。\"a\" は str() に合うので \"文字\" です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "case は**上から順に**調べられ，**最初に合ったもの**だけが実行されます。ガード（`if 条件`）は **OR パターン全体に合ったあと**に評価されます。int・str などの組み込みの型では，`int(n)` のように位置のサブパターンを1つ書くと**値そのもの**が n に入ります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "-2 は偶数でもあるが，先に1つめの case（負の数）に合うので '負' になる。"
+        ],
+        [
+          "B",
+          "×",
+          "\"a\" は str() のクラスパターンに合うので '文字' になる。"
+        ],
+        [
+          "C",
+          "×",
+          "ガードは int() | float() の全体にかかる。-1.5 は float() に合い，v < 0 も成り立つので '負' になる。"
+        ],
+        [
+          "D",
+          "◯",
+          "-1.5 と -2 は1つめの case，4 は2つめ，\"a\" は3つめに合うので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "case は上から最初に合った1つ。ガードは OR パターン全体のあとに評価。int(n) → 値そのものが n に入る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "-2 は偶数でもあるが，先に1つめの case（負の数）に合うので '負' になる。"
+    ],
+    [
+      "B",
+      "\"a\" は str() のクラスパターンに合うので '文字' になる。"
+    ],
+    [
+      "C",
+      "ガードは int() | float() の全体にかかる。-1.5 は float() に合い，v < 0 も成り立つので '負' になる。"
+    ],
+    [
+      "D",
+      "-1.5 と -2 は1つめの case，4 は2つめ，\"a\" は3つめに合うので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-3.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/reference/compound_stmts.html#class-patterns",
+      "https://docs.python.org/3.14/reference/compound_stmts.html#or-patterns",
+      "https://docs.python.org/3.14/reference/compound_stmts.html#guards"
+    ]
+  },
+  "run": [
+    {
+      "code": "def kind(v):\n    match v:\n        case int() | float() if v < 0:\n            return \"負\"\n        case int(n) if n % 2 == 0:\n            return \"偶数\"\n        case str() | bytes():\n            return \"文字\"\n        case _:\n            return \"その他\"\n\nprint(kind(-1.5), kind(4), kind(-2), kind(\"a\"))",
+      "stdout": "負 偶数 負 文字"
+    }
+  ]
+}

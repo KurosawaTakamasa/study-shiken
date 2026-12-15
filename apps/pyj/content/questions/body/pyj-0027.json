@@ -1,0 +1,17 @@
+{
+  "id": "pyj-0027",
+  "exam": "pyj",
+  "domain": 1,
+  "topic": "版の指定子 ~=（互換リリース）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "requirements.txt で，example-pkg の版を「2.2 以上で，2 系の中（3.0 以上は入れない）」に限りたい。この条件に合う書き方はどれですか。",
+  "choices": [
+    "example-pkg==2.*",
+    "example-pkg>=2.2",
+    "example-pkg~=2.2.0",
+    "example-pkg~=2.2"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0149",
+  "exam": "pyj",
+  "domain": 14,
+  "topic": "timeit.timeit の戻り値",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "timeit.timeit(\"sorted(data)\", setup=\"data = [3, 1, 2]\", number=1000) の戻り値の説明として，正しいものはどれですか。",
+  "choices": [
+    "文を1000回実行し，1回あたりにかかった平均の時間を秒で返す。",
+    "文を1000回実行したうち，いちばん速かった1回にかかった時間を秒で返す。",
+    "1000回それぞれの実行にかかった時間を，秒で並べたリストを返す。",
+    "setup を1回実行し，文を1000回実行した合計の秒数を float で返す。"
+  ],
+  "answerCount": 1
+}

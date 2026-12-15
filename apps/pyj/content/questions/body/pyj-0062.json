@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0062",
+  "exam": "pyj",
+  "domain": 5,
+  "topic": "tuple の型ヒントの読み方（要素の数と ...）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "tuple の型ヒントの説明として，正しいものはどれですか。",
+  "choices": [
+    "tuple[int, str] は，int か str の要素がいくつでも入るタプルを表す。",
+    "tuple[int, ...] は，最初の要素が int で，2つめからはどんな型でもよいタプルを表す。",
+    "tuple[int] は，int の要素がいくつでも入るタプルを表す。",
+    "tuple[int, ...] は，int の要素がいくつでも入るタプル（空のタプルも含む）を表す。"
+  ],
+  "answerCount": 1
+}

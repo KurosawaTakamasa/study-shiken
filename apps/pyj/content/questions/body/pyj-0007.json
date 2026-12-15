@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0007",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "raise from による例外の連鎖",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "class AppError(Exception):\n    pass\n\ndef load(s):\n    try:\n        return int(s)\n    except ValueError as e:\n        raise AppError(\"bad\") from e\n\ntry:\n    load(\"x\")\nexcept AppError as e:\n    print(type(e.__cause__).__name__, e)"
+  },
+  "choices": [
+    "AppError bad",
+    "NoneType bad",
+    "ValueError invalid literal for int() with base 10: 'x'",
+    "ValueError bad"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

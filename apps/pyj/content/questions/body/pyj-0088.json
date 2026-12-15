@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0088",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "defaultdict でないキーを読んだとき",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from collections import defaultdict\n\nd = defaultdict(list)\nfor w in [\"apple\", \"avocado\", \"banana\"]:\n    d[w[0]].append(w)\nprint(d[\"a\"], d[\"c\"], len(d))"
+  },
+  "choices": [
+    "['apple', 'avocado'] [] 3",
+    "['apple', 'avocado'] [] 2",
+    "['apple', 'avocado'] None 2",
+    "['avocado'] [] 3"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

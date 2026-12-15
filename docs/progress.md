@@ -1512,3 +1512,10 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - 確認：cert-core の Vitest 116件・cert-content の Vitest 51件・roadmap の Vitest 42件、型チェック（cert-core・cert-content・roadmap・api・fe・portal・gk）が通過。cert-content の eslint も通過。api・portal・fe の変えたファイルの eslint も通過。cert-core・roadmap には eslint の設定がない
   - メモ：この日は、cert-content の Vitest と content:check が途中で止まることが時々あった（同じものを流し直すと1秒で終わる）。メモリが少ないときの手元の環境のことと見ている
   - **残り（PY-4）**：画面で `codeChoices` の選択肢を等幅で出す。`PublicQuestion` に入れたが、回を組むところ・画面はまだ対応していない
+- [x] PY-2 第1弾の問題（2026-12-15）：165問（見本 5問＋b01〜b16 の 160問。各章 10問・3章 20問）がすべて reviewed
+  - 第1弾を 120問から 160問に直した（章ごとの練習の回は、その章に 10問あるとできるため。22-python-jissen.md 3-2）
+  - 作る担当と、正解を見ずに解く担当（別のセッション）で進めた。答えが合わなかった問題は 0問。要確認になったのは 12問：範囲の外に近い型ヒントの3問（0061・0062・0064。type 文の `__value__`・get_type_hints など 5.3 寄り）は作り直して再検証。フォルダの中身を並べる2問（0108・0113）は「空のフォルダの中で」を問題文に足した。uv python pin（0035）と時間帯（0083・0084）は解説を文書の事実に合わせた。残りは確かめる担当の読み違いや、実行で確かめた事実（0160 randbelow(0) の ValueError）
+  - 照合の道具の例外の名前の読み方を直した（python-run.ts の errorNameOf）：例外の後ろの補足の行（3.11 から）と、説明が複数行で字下げされた行（mock の AssertionError）があっても読めるように。Vitest 7件
+  - 確認：content:check pyj はエラーなし（53節）。content:run で 243個のコードがすべて合った（ネットを使う 14問は noRun で、公式ドキュメントで確かめた）
+  - 検証の記録：apps/pyj/content/verify/pyj-b00〜b16（answers.json・report.md。ほかの試験と同じく、確かめに使った work/ はコミットしない）
+  - **次（PY-3）**：校閲担当・予備校講師の役で全体を読み直す（言葉づかい・話題の重なり・難易度の偏り）

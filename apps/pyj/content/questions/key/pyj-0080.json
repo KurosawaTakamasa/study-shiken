@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0080",
+  "answer": [
+    "C"
+  ],
+  "explanation": "weekday() は月曜日を 0，日曜日を 6 とした曜日を返します。isoweekday() は ISO 8601 の数え方で，月曜日を 1，日曜日を 7 とします。金曜日は weekday() が 4，isoweekday() が 5 です。 A は，weekday() は月曜日が 0 なので金曜日は 4 になる。isoweekday() も月曜日が 1 なので 6 にはならない。 B は，isoweekday() は月曜日を 1 から数えるので，金曜日は 5 になる。 D は，weekday() は月曜日を 0 から数えるので，金曜日は 4 になる。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`weekday()` は**月曜日を 0**，日曜日を 6 とした曜日を返します。`isoweekday()` は ISO 8601 の数え方で，**月曜日を 1**，日曜日を 7 とします。金曜日は weekday() が 4，isoweekday() が 5 です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "weekday() は月曜日が 0 なので金曜日は 4 になる。isoweekday() も月曜日が 1 なので 6 にはならない。"
+        ],
+        [
+          "B",
+          "×",
+          "isoweekday() は月曜日を 1 から数えるので，金曜日は 5 になる。"
+        ],
+        [
+          "C",
+          "◯",
+          "weekday() は月曜日 0 から，isoweekday() は月曜日 1 から数えるので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "weekday() は月曜日を 0 から数えるので，金曜日は 4 になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "weekday()：月曜 0〜日曜 6。isoweekday()：月曜 1〜日曜 7。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "weekday() は月曜日が 0 なので金曜日は 4 になる。isoweekday() も月曜日が 1 なので 6 にはならない。"
+    ],
+    [
+      "B",
+      "isoweekday() は月曜日を 1 から数えるので，金曜日は 5 になる。"
+    ],
+    [
+      "C",
+      "weekday() は月曜日 0 から，isoweekday() は月曜日 1 から数えるので正しい。"
+    ],
+    [
+      "D",
+      "weekday() は月曜日を 0 から数えるので，金曜日は 4 になる。"
+    ]
+  ],
+  "syllabus": "pyj-8.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/datetime.html#datetime.date.weekday",
+      "https://docs.python.org/3.14/library/datetime.html#datetime.date.isoweekday"
+    ]
+  },
+  "run": [
+    {
+      "code": "from datetime import date\n\nd = date(2027, 1, 1)\nprint(d.weekday(), d.isoweekday())",
+      "stdout": "4 5"
+    }
+  ]
+}

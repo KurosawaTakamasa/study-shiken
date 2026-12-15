@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0128",
+  "exam": "pyj",
+  "domain": 12,
+  "topic": "quote と quote_plus の違い",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from urllib.parse import quote, quote_plus\n\ns = \"a b/c\"\nprint(quote(s), quote_plus(s))"
+  },
+  "choices": [
+    "a+b/c a+b%2Fc",
+    "a%20b%2Fc a+b/c",
+    "a%20b/c a%20b%2Fc",
+    "a%20b/c a+b%2Fc"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

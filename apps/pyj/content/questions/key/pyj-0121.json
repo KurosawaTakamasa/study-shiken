@@ -1,0 +1,96 @@
+{
+  "id": "pyj-0121",
+  "answer": [
+    "B"
+  ],
+  "explanation": "json.loads は JSON の文字列を Python のオブジェクトにします。JSON では文字列（キーも）を二重引用符で囲む決まりなので，単引用符の {'a': 1} は読めず，json.JSONDecodeError（ValueError のサブクラス）になります。配列や文字列だけの JSON も正しく読めます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`json.loads` は JSON の文字列を Python のオブジェクトにします。JSON の**文字列とキーは二重引用符**で囲む決まりなので，単引用符は読めず **json.JSONDecodeError** になります（**ValueError のサブクラス**なので except ValueError でも捕まえられます）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "正しい JSON のオブジェクトなので，辞書 {'a': 1} になる。"
+        ],
+        [
+          "B",
+          "◯",
+          "JSON の文字列は二重引用符で囲む決まりで，単引用符は使えない。json.JSONDecodeError になる。"
+        ],
+        [
+          "C",
+          "×",
+          "JSON の配列はリスト，null は None になり，[1, 2.5, None] と出る。"
+        ],
+        [
+          "D",
+          "×",
+          "文字列だけの JSON も正しく，str の text になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "JSON として正しくない → json.JSONDecodeError（ValueError の仲間）。単引用符・末尾のカンマは JSON では使えない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "正しい JSON のオブジェクトなので，辞書 {'a': 1} になる。"
+    ],
+    [
+      "B",
+      "JSON の文字列は二重引用符で囲む決まりで，単引用符は使えない。json.JSONDecodeError になる。"
+    ],
+    [
+      "C",
+      "JSON の配列はリスト，null は None になり，[1, 2.5, None] と出る。"
+    ],
+    [
+      "D",
+      "文字列だけの JSON も正しく，str の text になる。"
+    ]
+  ],
+  "syllabus": "pyj-13.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/json.html#json.loads",
+      "https://docs.python.org/3.14/library/json.html#json.JSONDecodeError",
+      "https://docs.python.org/3.14/library/json.html#json-to-py-table"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "import json\n\nprint(json.loads('{\"a\": 1}'))",
+      "stdout": "{'a': 1}"
+    },
+    {
+      "label": "B",
+      "code": "import json\n\nprint(json.loads(\"{'a': 1}\"))",
+      "error": "JSONDecodeError"
+    },
+    {
+      "label": "C",
+      "code": "import json\n\nprint(json.loads('[1, 2.5, null]'))",
+      "stdout": "[1, 2.5, None]"
+    },
+    {
+      "label": "D",
+      "code": "import json\n\nprint(json.loads('\"text\"'))",
+      "stdout": "text"
+    }
+  ]
+}

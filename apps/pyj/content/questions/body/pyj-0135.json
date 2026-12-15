@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0135",
+  "exam": "pyj",
+  "domain": 12,
+  "topic": "base64 の関数に渡すもの",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import base64\n\nprint(【1】)"
+  },
+  "choices": [
+    "base64.urlsafe_b64encode(b\"\\xfb\\xff\")",
+    "base64.b64encode(\"abc\")",
+    "base64.b64decode(\"YWJj\")",
+    "base64.b16encode(b\"\\x0f\")"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

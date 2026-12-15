@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0096",
+  "exam": "pyj",
+  "domain": 9,
+  "topic": "os.makedirs の exist_ok",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import os\n\nos.makedirs(\"data/logs\")\n【1】\nprint(\"ok\")"
+  },
+  "choices": [
+    "os.makedirs(\"data/logs\", exist_ok=True)",
+    "os.makedirs(\"data/logs\")",
+    "os.makedirs(\"data/tmp\")",
+    "os.mkdir(\"data/cache\")"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

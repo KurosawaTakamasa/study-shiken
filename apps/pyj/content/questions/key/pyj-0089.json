@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0089",
+  "answer": [
+    "D"
+  ],
+  "explanation": "maxlen のある deque がいっぱいのときは，足したのと反対の端から要素が捨てられます。append(4) で 1 が捨てられて [2, 3, 4]，appendleft(0) で 4 が捨てられて [0, 2, 3] になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`maxlen` のある deque がいっぱいのときに要素を足すと，**足したのと反対の端**から要素が捨てられます。`append(4)` で左の 1 が捨てられて [2, 3, 4]，`appendleft(0)` で右の 4 が捨てられて [0, 2, 3] になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "appendleft で捨てられるのは左ではなく右の端なので，4 は残らない。"
+        ],
+        [
+          "B",
+          "×",
+          "appendleft(0) でも要素は足される。いっぱいなので右の 4 が捨てられ，0 が左に入る。"
+        ],
+        [
+          "C",
+          "×",
+          "maxlen=3 なので，要素は3つより多くならない。"
+        ],
+        [
+          "D",
+          "◯",
+          "append(4) で 1 が，appendleft(0) で 4 が捨てられ [0, 2, 3] になるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "maxlen のある deque は，右に足すと左から，左に足すと右から捨てる。直近の n 件を残すのに使う。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "appendleft で捨てられるのは左ではなく右の端なので，4 は残らない。"
+    ],
+    [
+      "B",
+      "appendleft(0) でも要素は足される。いっぱいなので右の 4 が捨てられ，0 が左に入る。"
+    ],
+    [
+      "C",
+      "maxlen=3 なので，要素は3つより多くならない。"
+    ],
+    [
+      "D",
+      "append(4) で 1 が，appendleft(0) で 4 が捨てられ [0, 2, 3] になるので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-9.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/collections.html#collections.deque",
+      "https://docs.python.org/3.14/library/collections.html#collections.deque.appendleft"
+    ]
+  },
+  "run": [
+    {
+      "code": "from collections import deque\n\nq = deque([1, 2, 3], maxlen=3)\nq.append(4)\nq.appendleft(0)\nprint(list(q))",
+      "stdout": "[0, 2, 3]"
+    }
+  ]
+}

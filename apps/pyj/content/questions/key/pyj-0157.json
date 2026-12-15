@@ -1,0 +1,78 @@
+{
+  "id": "pyj-0157",
+  "answer": [
+    "D"
+  ],
+  "explanation": "token_hex(n) は n バイトの乱数を16進数の文字列にして返します。1バイトは16進数で2文字なので，16バイトなら32文字の str になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`token_hex(n)` は **n バイト**の乱数を **16進数の文字列**にして返します。1バイトは16進数で2文字なので，16バイトなら **32文字の str** です。中身は実行のたびに変わりますが，長さと型は変わりません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "引数の 16 は文字数ではなくバイト数。1バイトは16進数の2文字になるので32文字になる。"
+        ],
+        [
+          "B",
+          "×",
+          "token_hex は bytes ではなく，16進数の文字列（str）を返す。"
+        ],
+        [
+          "C",
+          "×",
+          "長さは32で合っているが，戻り値は bytes ではなく str。"
+        ],
+        [
+          "D",
+          "◯",
+          "16バイトを16進数の文字列にするので，32文字の str になり正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "token_bytes(n) → n バイトの bytes。token_hex(n) → 2n 文字の str。token_urlsafe(n) → Base64 の str（1バイトあたり約1.3文字）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "引数の 16 は文字数ではなくバイト数。1バイトは16進数の2文字になるので32文字になる。"
+    ],
+    [
+      "B",
+      "token_hex は bytes ではなく，16進数の文字列（str）を返す。"
+    ],
+    [
+      "C",
+      "長さは32で合っているが，戻り値は bytes ではなく str。"
+    ],
+    [
+      "D",
+      "16バイトを16進数の文字列にするので，32文字の str になり正しい。"
+    ]
+  ],
+  "syllabus": "pyj-18.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/secrets.html#secrets.token_hex"
+    ]
+  },
+  "run": [
+    {
+      "code": "import secrets\n\nt = secrets.token_hex(16)\nprint(len(t), type(t).__name__)",
+      "stdout": "32 str"
+    }
+  ]
+}

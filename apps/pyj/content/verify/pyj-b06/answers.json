@@ -1,0 +1,72 @@
+[
+  {
+    "id": "pyj-0056",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "型ヒントは実行時に検査されないので \"ab\" * 2 がそのまま実行され abab。A・C の例外は起きず，D の SyntaxError もない。3.14・3.15・3.13 で実行して 'abab'。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0057",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "dict[K, V] の K は str，V は list[int]。キーが文字列，値が整数のリストの辞書。A はキーと値が逆，B はリスト，D は辞書のリストで構造が違う。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0058",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "Optional[int] は int | None と同じで == が True。A の Union[int] は int そのもの，B の int or None は int を返す，C は tuple の型で False。4つとも 3.14・3.15・3.13 で実行して同じ結果（D だけ True）。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0059",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "Callable[[引数の型の並び], 戻り値の型]。int と str の2つの引数で bool を返す。D は Callable[..., bool] の意味。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0060",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "__annotations__ には引数の注釈と 'return' が入り，既定値（1）は入らない。注釈は文字列ではなくクラス。3.14（PEP 649 の遅延評価）でも __annotations__ を読むと評価されて同じ結果。3.15・3.13 も同じ出力を確認。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0061",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "注釈つきの引数に既定値を付けるときは「名前: 型 = 既定値」の順。B なら sum((1, 2, 3)) * 0.5 = 3.0。A（scale=0.5: float）と C（scale: float: 1.0）は書き方の誤りで SyntaxError。D は nums が位置引数1つだけなので total(1, 2, 3, ...) は TypeError（multiple values for argument 'scale'）。4つとも 3.14（3.13・3.15 も）で実行して B だけ 3.0。頭の中の答えと同じ。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0062",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "docs.python.org/3.14 の typing「Annotating tuples」：tuple[T, ...] は任意の長さで全要素が T，例で x: tuple[int, ...] に () を代入してよい（空も含む）。A：tuple[int, str] は長さ2（1つめ int・2つめ str）。B：... は「同じ型がいくつでも」で，2つめから任意の型ではない。C：tuple[int] は長さ1。work/q62_tuple.py で 3.14 の __args__ も (int,)・(int, Ellipsis) などを確認。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0063",
+    "answer": ["A"],
+    "confidence": "high",
+    "reasoning": "\"int\" | None は str と NoneType の | で，どちらも | を定義していないので TypeError。B・C は types.UnionType を作れる（None 側が左でも int の __ror__ が働く），D も型どうしで OK。4つとも実行して A だけ TypeError。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0064",
+    "answer": ["C"],
+    "confidence": "high",
+    "reasoning": "-> None は「意味のある戻り値を返さない」という注釈。list.sort() はその場で並べかえて None を返し，関数も return がないので r は None。xs は ['a', 'b'] になる。A は並べかえが反映されない，B は戻り値をリストと取り違え，D は xs まで None。3.14（3.13・3.15 も）で実行して ['a', 'b'] None。頭の中の答えと同じ。",
+    "concerns": []
+  },
+  {
+    "id": "pyj-0065",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "count: int は注釈だけで値を代入しないので名前 count はできず，print(count) は NameError。B は注釈と違う型の代入だが実行時には検査されずエラーにならない。4つとも 3.14・3.15・3.13 で実行して D だけ NameError。",
+    "concerns": []
+  }
+]

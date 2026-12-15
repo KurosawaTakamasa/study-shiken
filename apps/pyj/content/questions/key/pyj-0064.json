@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0064",
+  "answer": [
+    "C"
+  ],
+  "explanation": "戻り値の型ヒント -> None は，その関数が意味のある値を返さない（None を返す）ことを表します。sort_names は list.sort() で渡されたリストそのものを並べかえ，return がないので None を返します。xs は ['a', 'b'] に変わり，r は None です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "戻り値の型ヒント **`-> None`** は，その関数が**値を返さない**（return がないか return だけで，呼び出し側には None が返る）ことを表します。結果を返すかわりに，渡されたオブジェクトを**その場で変える**関数によく使います。`list.sort()` もリストそのものを並べかえて None を返します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "list.sort() は渡されたリストそのものを並べかえるので，xs も ['a', 'b'] に変わる。"
+        ],
+        [
+          "B",
+          "×",
+          "sort_names は return を書いていないので None を返す。並べかえたリストは返さない。"
+        ],
+        [
+          "C",
+          "◯",
+          "xs はその場で並べかえられ，戻り値 r は None なので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "xs は None に置きかわらない。None になるのは戻り値の r だけ。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "-> None → 値を返さない関数。引数のリストを変えるだけの関数の戻り値は None。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "list.sort() は渡されたリストそのものを並べかえるので，xs も ['a', 'b'] に変わる。"
+    ],
+    [
+      "B",
+      "sort_names は return を書いていないので None を返す。並べかえたリストは返さない。"
+    ],
+    [
+      "C",
+      "xs はその場で並べかえられ，戻り値 r は None なので正しい。"
+    ],
+    [
+      "D",
+      "xs は None に置きかわらない。None になるのは戻り値の r だけ。"
+    ]
+  ],
+  "syllabus": "pyj-5.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/typing.html#module-typing",
+      "https://docs.python.org/3.14/library/stdtypes.html#list.sort",
+      "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions"
+    ]
+  },
+  "run": [
+    {
+      "code": "def sort_names(names: list[str]) -> None:\n    names.sort()\n\nxs = [\"b\", \"a\"]\nr = sort_names(xs)\nprint(xs, r)",
+      "stdout": "['a', 'b'] None"
+    }
+  ]
+}

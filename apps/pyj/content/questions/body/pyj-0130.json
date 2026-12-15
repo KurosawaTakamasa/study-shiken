@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0130",
+  "exam": "pyj",
+  "domain": 12,
+  "topic": "urljoin で相対 URL をつなぐ",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの実行結果が https://example.com/docs/api.html になるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from urllib.parse import urljoin\n\nbase = \"https://example.com/docs/guide/intro.html\"\nprint(urljoin(base, 【1】))"
+  },
+  "choices": [
+    "\"/api.html\"",
+    "\"api.html\"",
+    "\"../api.html\"",
+    "\"//api.html\""
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0078",
+  "exam": "pyj",
+  "domain": 7,
+  "topic": "負の timedelta の持ち方",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from datetime import timedelta\n\ntd = timedelta(hours=-1)\nprint(td, td.days, td.seconds)"
+  },
+  "choices": [
+    "-1 day, 23:00:00 -1 82800",
+    "-1:00:00 0 -3600",
+    "-1 day, 23:00:00 0 -3600",
+    "-1:00:00 -1 82800"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

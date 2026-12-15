@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0138",
+  "exam": "pyj",
+  "domain": 13,
+  "topic": "assert メソッドの調べ方",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，出力が True になるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import unittest\n\nclass T(unittest.TestCase):\n    def test_x(self):\n        【1】\n\nr = unittest.main(argv=[\"x\"], exit=False).result\nprint(r.wasSuccessful())"
+  },
+  "choices": [
+    "self.assertIs([1], [1])",
+    "self.assertIn(\"a\", {\"a\": 1})",
+    "self.assertEqual(0.1 + 0.2, 0.3)",
+    "self.assertTrue([])"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

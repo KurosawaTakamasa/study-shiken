@@ -1,0 +1,74 @@
+{
+  "id": "pyj-0055",
+  "answer": [
+    "A"
+  ],
+  "explanation": "getattr の第3引数の既定値は，属性がないときに返されます。既定値を渡さないと AttributeError です。hasattr は属性があるかどうかを調べるので値が None でも True，setattr(obj, \"x\", 1) は obj.x = 1 と同じで，属性がなければ新しく作ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`getattr(obj, 名前, 既定値)` は，属性がないとき**既定値を返します**。既定値を渡さなければ **AttributeError** です。`hasattr` は getattr を呼んで AttributeError が出るかどうかで決め，`setattr(obj, \"x\", 1)` は `obj.x = 1` と同じ働きです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "第3引数の既定値は，属性がないときに返される。例外は出ないので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "hasattr は属性があるかどうかを調べるので，値が None でも属性があれば True を返す。"
+        ],
+        [
+          "C",
+          "×",
+          "setattr(obj, \"x\", 1) は obj.x = 1 と同じなので，属性がなければ新しく作られる。"
+        ],
+        [
+          "D",
+          "×",
+          "既定値を渡さずに，ない属性を getattr で読むと AttributeError になる。None は返らない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "getattr(obj, 名前, 既定値) → ないとき既定値。既定値なし → AttributeError。setattr(obj, 名前, 値) ＝ obj.名前 = 値。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "第3引数の既定値は，属性がないときに返される。例外は出ないので正しい。"
+    ],
+    [
+      "B",
+      "hasattr は属性があるかどうかを調べるので，値が None でも属性があれば True を返す。"
+    ],
+    [
+      "C",
+      "setattr(obj, \"x\", 1) は obj.x = 1 と同じなので，属性がなければ新しく作られる。"
+    ],
+    [
+      "D",
+      "既定値を渡さずに，ない属性を getattr で読むと AttributeError になる。None は返らない。"
+    ]
+  ],
+  "syllabus": "pyj-4.5",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/functions.html#getattr",
+      "https://docs.python.org/3.14/library/functions.html#hasattr",
+      "https://docs.python.org/3.14/library/functions.html#setattr"
+    ]
+  }
+}

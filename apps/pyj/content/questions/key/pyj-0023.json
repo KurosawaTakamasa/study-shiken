@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0023",
+  "answer": [
+    "D"
+  ],
+  "explanation": "デコレーターを重ねると，関数に近い下のものから順に適用されます。@bold と @italic を重ねた hello は bold(italic(hello)) と同じです。italic で <i>hi</i> になり，それを bold が包むので <b><i>hi</i></b> です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "デコレーターを重ねると，**関数に近い下のもの**から順に適用されます。`@bold` `@italic` の順に書くと，**`hello = bold(italic(hello))`** と同じです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "下の @italic が先に適用され，上の @bold が外側を包む。i が外側になるのは上下が逆のとき。"
+        ],
+        [
+          "B",
+          "×",
+          "2つのデコレーターは別々に結果を並べるのではなく，内側の結果を外側が包む。"
+        ],
+        [
+          "C",
+          "×",
+          "デコレーターを付けると，hello という名前は包んだ関数に置きかわる。元の 'hi' だけは返らない。"
+        ],
+        [
+          "D",
+          "◯",
+          "bold(italic(hello)) と同じなので，<i>hi</i> の外側を <b> が包んで正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "@A @B def f → f = A(B(f))。下（関数に近い方）から順に包む。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "下の @italic が先に適用され，上の @bold が外側を包む。i が外側になるのは上下が逆のとき。"
+    ],
+    [
+      "B",
+      "2つのデコレーターは別々に結果を並べるのではなく，内側の結果を外側が包む。"
+    ],
+    [
+      "C",
+      "デコレーターを付けると，hello という名前は包んだ関数に置きかわる。元の 'hi' だけは返らない。"
+    ],
+    [
+      "D",
+      "bold(italic(hello)) と同じなので，<i>hi</i> の外側を <b> が包んで正しい。"
+    ]
+  ],
+  "syllabus": "pyj-3.8",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/glossary.html#term-decorator",
+      "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions"
+    ]
+  },
+  "run": [
+    {
+      "code": "def bold(func):\n    def wrapper():\n        return \"<b>\" + func() + \"</b>\"\n    return wrapper\n\ndef italic(func):\n    def wrapper():\n        return \"<i>\" + func() + \"</i>\"\n    return wrapper\n\n@bold\n@italic\ndef hello():\n    return \"hi\"\n\nprint(hello())",
+      "stdout": "<b><i>hi</i></b>"
+    }
+  ]
+}

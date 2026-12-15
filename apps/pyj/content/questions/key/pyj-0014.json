@@ -1,0 +1,84 @@
+{
+  "id": "pyj-0014",
+  "answer": [
+    "A"
+  ],
+  "explanation": "引数の既定値は，関数を定義するときに1回だけ評価されます。そのため items を省いた add(1) と add(2) は同じ1つのリストに追加し，a と b は同じリストを指します。print の時点ではそのリストが [1, 2] なので，a も b も [1, 2] と出ます。add(3, []) は新しいリストを渡したので [3] です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "引数の既定値は**関数を定義するときに1回だけ**評価されます。リストのような変更できる値を既定値にすると，省いた呼び出しどうしで**同じリストを使い回します**。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "add(1) と add(2) は既定値の同じリストを返すので，a と b は同じ [1, 2] を指す。add(3, []) は別のリストなので [3]。正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "既定値のリストは呼び出すたびに作り直されない。add(2) は add(1) と同じリストに追加する。"
+        ],
+        [
+          "C",
+          "×",
+          "a と b は同じリストを指すので，print の時点では a も [1, 2] になっている。"
+        ],
+        [
+          "D",
+          "×",
+          "add(3, []) は新しい空のリストを渡したので，既定値のリストとは別になり [3] になる。"
+        ]
+      ]
+    },
+    {
+      "t": "code",
+      "lang": "python",
+      "text": "def add(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items"
+    },
+    {
+      "t": "point",
+      "text": "既定値は定義のときに1回だけ評価。変更できる値の既定値は None にして，関数の中で作る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "add(1) と add(2) は既定値の同じリストを返すので，a と b は同じ [1, 2] を指す。add(3, []) は別のリストなので [3]。正しい。"
+    ],
+    [
+      "B",
+      "既定値のリストは呼び出すたびに作り直されない。add(2) は add(1) と同じリストに追加する。"
+    ],
+    [
+      "C",
+      "a と b は同じリストを指すので，print の時点では a も [1, 2] になっている。"
+    ],
+    [
+      "D",
+      "add(3, []) は新しい空のリストを渡したので，既定値のリストとは別になり [3] になる。"
+    ]
+  ],
+  "syllabus": "pyj-3.4",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/tutorial/controlflow.html#default-argument-values",
+      "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions"
+    ]
+  },
+  "run": [
+    {
+      "code": "def add(x, items=[]):\n    items.append(x)\n    return items\n\na = add(1)\nb = add(2)\nc = add(3, [])\nprint(a, b, c)",
+      "stdout": "[1, 2] [1, 2] [3]"
+    }
+  ]
+}

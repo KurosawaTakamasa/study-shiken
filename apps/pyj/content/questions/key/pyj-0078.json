@@ -1,0 +1,78 @@
+{
+  "id": "pyj-0078",
+  "answer": [
+    "A"
+  ],
+  "explanation": "timedelta は中で days・seconds・microseconds だけを持ち，seconds は 0 以上 86400 未満にそろえます。マイナス1時間は「−1日 ＋ 23時間（82800秒）」として持たれるので，表示も -1 day, 23:00:00 になります。 B は，seconds は負にならない。マイナスの分は days に回され，表示も -1 day, 23:00:00 になる。 C は，表示のとおり days は -1 で，seconds は 0 以上の 82800 になる。 D は，str() の表示も days と seconds の持ち方どおりで，-1:00:00 とは出ない。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "timedelta は中で **days・seconds・microseconds** だけを持ち，**seconds は 0 以上 86400 未満**にそろえます。マイナス1時間は「−1日 ＋ 23時間（82800秒）」として持たれるので，表示も `-1 day, 23:00:00` になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "days が -1，seconds が 82800（23時間）にそろえて持たれるので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "seconds は負にならない。マイナスの分は days に回され，表示も -1 day, 23:00:00 になる。"
+        ],
+        [
+          "C",
+          "×",
+          "表示のとおり days は -1 で，seconds は 0 以上の 82800 になる。"
+        ],
+        [
+          "D",
+          "×",
+          "str() の表示も days と seconds の持ち方どおりで，-1:00:00 とは出ない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "timedelta は days・seconds（0〜86399）・microseconds に正規化される。負の時間は days が負，seconds は正。合計の秒数は total_seconds() で得る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "days が -1，seconds が 82800（23時間）にそろえて持たれるので正しい。"
+    ],
+    [
+      "B",
+      "seconds は負にならない。マイナスの分は days に回され，表示も -1 day, 23:00:00 になる。"
+    ],
+    [
+      "C",
+      "表示のとおり days は -1 で，seconds は 0 以上の 82800 になる。"
+    ],
+    [
+      "D",
+      "str() の表示も days と seconds の持ち方どおりで，-1:00:00 とは出ない。"
+    ]
+  ],
+  "syllabus": "pyj-8.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/datetime.html#timedelta-objects"
+    ]
+  },
+  "run": [
+    {
+      "code": "from datetime import timedelta\n\ntd = timedelta(hours=-1)\nprint(td, td.days, td.seconds)",
+      "stdout": "-1 day, 23:00:00 -1 82800"
+    }
+  ]
+}

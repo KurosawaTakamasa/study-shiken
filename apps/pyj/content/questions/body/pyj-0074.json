@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0074",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "unicodedata の NFKC 正規化",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import unicodedata\n\ns = \"ﾊﾟｲｿﾝ３\"\nt = unicodedata.normalize(\"NFKC\", s)\nprint(t, len(s), len(t))"
+  },
+  "choices": [
+    "パイソン3 6 5",
+    "パイソン３ 6 5",
+    "ﾊﾟｲｿﾝ3 6 6",
+    "パイソン3 5 5"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

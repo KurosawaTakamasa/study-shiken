@@ -1,0 +1,17 @@
+{
+  "id": "pyj-0041",
+  "exam": "pyj",
+  "domain": 2,
+  "topic": "真偽値と True の比較",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "真偽値（True か False）が入った変数 greeting が真のときに処理する if 文として，PEP 8 が推奨する書き方はどれですか。",
+  "choices": [
+    "if greeting == True:",
+    "if greeting is True:",
+    "if greeting:",
+    "if bool(greeting) == True:"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

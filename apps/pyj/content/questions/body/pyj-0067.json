@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0067",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "string.Template の safe_substitute",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from string import Template\n\nt = Template(\"$item は ${price}円\")\nprint(t.safe_substitute(item=\"りんご\"))"
+  },
+  "choices": [
+    "りんご は ${price}円",
+    "りんご は $price円",
+    "りんご は 円",
+    "りんご は None円"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

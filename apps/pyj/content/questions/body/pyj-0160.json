@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0160",
+  "exam": "pyj",
+  "domain": 15,
+  "topic": "secrets の関数の引数",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import secrets\n\nprint(【1】)"
+  },
+  "choices": [
+    "secrets.choice(\"abc\") in \"abc\"",
+    "secrets.randbelow(0)",
+    "len(secrets.token_bytes(8))",
+    "secrets.SystemRandom().random() < 1"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

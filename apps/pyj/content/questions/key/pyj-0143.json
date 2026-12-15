@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0143",
+  "answer": [
+    "A"
+  ],
+  "explanation": "side_effect にリストなどの並びを渡すと，呼ぶたびに次の要素が返されます。要素が例外のインスタンスなら，返すのではなく送出します。例外を送出した呼び出しも，呼ばれた回数（call_count）に数えられます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`side_effect` にリストなどの並びを渡すと，**呼ぶたびに次の要素**が返されます。要素が**例外のインスタンスなら，返すのではなく送出**します。例外を送出した呼び出しも，呼ばれた回数（`call_count`）に数えられます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "1回目は 1，2回目は ValueError が送出されて \"E\"，3回目は 3。呼ばれた回数は 3 なので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "例外を送出した呼び出しも呼ばれた回数に数えるので，call_count は 3 になる。"
+        ],
+        [
+          "C",
+          "×",
+          "並びの中の例外のインスタンスは，戻り値ではなく送出される。except で受けて \"E\" が入る。"
+        ],
+        [
+          "D",
+          "×",
+          "side_effect に並びを渡すと，呼ぶたびに次の要素が使われる。同じ値をくり返すことはない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "side_effect が並び → 呼ぶたびに次の要素。例外の要素は送出される。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "1回目は 1，2回目は ValueError が送出されて \"E\"，3回目は 3。呼ばれた回数は 3 なので正しい。"
+    ],
+    [
+      "B",
+      "例外を送出した呼び出しも呼ばれた回数に数えるので，call_count は 3 になる。"
+    ],
+    [
+      "C",
+      "並びの中の例外のインスタンスは，戻り値ではなく送出される。except で受けて \"E\" が入る。"
+    ],
+    [
+      "D",
+      "side_effect に並びを渡すと，呼ぶたびに次の要素が使われる。同じ値をくり返すことはない。"
+    ]
+  ],
+  "syllabus": "pyj-16.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/unittest.mock.html#unittest.mock.Mock.side_effect",
+      "https://docs.python.org/3.14/library/unittest.mock.html#unittest.mock.Mock.call_count"
+    ]
+  },
+  "run": [
+    {
+      "code": "from unittest.mock import Mock\n\nm = Mock(side_effect=[1, ValueError(\"x\"), 3])\nout = []\nfor _ in range(3):\n    try:\n        out.append(m())\n    except ValueError:\n        out.append(\"E\")\nprint(out, m.call_count)",
+      "stdout": "[1, 'E', 3] 3"
+    }
+  ]
+}

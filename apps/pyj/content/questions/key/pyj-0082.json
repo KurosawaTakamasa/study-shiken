@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0082",
+  "answer": [
+    "B"
+  ],
+  "explanation": "time.gmtime(0) はエポック（1970年1月1日 0時 UTC）の struct_time を返します。tm_mon（月）は 1〜12，tm_mday（日）は 1〜31，tm_wday（曜日）は月曜日が 0，tm_yday（年の中の何日め）は 1 から数えます。木曜日は tm_wday が 3 です。 A は，tm_mon は 1 から数えるので 1月は 1。tm_wday は月曜日が 0 なので木曜日は 3 になる。 C は，tm_wday は月曜日が 0 なので木曜日は 3。tm_yday は 1 から数えるので1月1日は 1 になる。 D は，tm_mon と tm_mday は 1 から，tm_yday も 1 から数えるので，0 にはならない。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`time.gmtime(0)` はエポック（**1970年1月1日 0時 UTC**）の struct_time を返します。tm_mon（月）は **1〜12**，tm_mday（日）は **1〜31**，tm_wday（曜日）は**月曜日が 0**，tm_yday（年の中の何日め）は **1 から**数えます。木曜日は tm_wday が 3 です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "tm_mon は 1 から数えるので 1月は 1。tm_wday は月曜日が 0 なので木曜日は 3 になる。"
+        ],
+        [
+          "B",
+          "◯",
+          "月・日・年の中の日は 1 から，曜日は月曜日 0 から数えるので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "tm_wday は月曜日が 0 なので木曜日は 3。tm_yday は 1 から数えるので1月1日は 1 になる。"
+        ],
+        [
+          "D",
+          "×",
+          "tm_mon と tm_mday は 1 から，tm_yday も 1 から数えるので，0 にはならない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "struct_time：tm_mon 1〜12・tm_mday 1〜31・tm_wday 0〜6（月曜 0）・tm_yday 1〜366。gmtime() は UTC，localtime() は地元の時刻。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "tm_mon は 1 から数えるので 1月は 1。tm_wday は月曜日が 0 なので木曜日は 3 になる。"
+    ],
+    [
+      "B",
+      "月・日・年の中の日は 1 から，曜日は月曜日 0 から数えるので正しい。"
+    ],
+    [
+      "C",
+      "tm_wday は月曜日が 0 なので木曜日は 3。tm_yday は 1 から数えるので1月1日は 1 になる。"
+    ],
+    [
+      "D",
+      "tm_mon と tm_mday は 1 から，tm_yday も 1 から数えるので，0 にはならない。"
+    ]
+  ],
+  "syllabus": "pyj-8.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/time.html#time.struct_time",
+      "https://docs.python.org/3.14/library/time.html#time.gmtime"
+    ]
+  },
+  "run": [
+    {
+      "code": "import time\n\nt = time.gmtime(0)\nprint(t.tm_year, t.tm_mon, t.tm_mday, t.tm_wday, t.tm_yday)",
+      "stdout": "1970 1 1 3 1"
+    }
+  ]
+}

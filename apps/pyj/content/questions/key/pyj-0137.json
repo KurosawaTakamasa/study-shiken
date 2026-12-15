@@ -1,0 +1,74 @@
+{
+  "id": "pyj-0137",
+  "answer": [
+    "A"
+  ],
+  "explanation": "例外の例は，Traceback (most recent call last): の見出しの行と，最後の例外の型とメッセージの行で比べます。間のスタックの行は doctest が無視するので，ふつうは ... と省略して書きます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "例外の例は，`Traceback (most recent call last):` の見出しの行と，最後の**例外の型とメッセージの行**で比べます。間のスタックの行は doctest が無視するので，ふつうは `...` と省略して書きます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "見出しの行と最後の例外の行で比べ，間のスタックの行の中身は無視されるので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "期待する出力は対話モードでの表示と比べる。式の値は str() ではなく repr() の形で表示される。"
+        ],
+        [
+          "C",
+          "×",
+          "空の行は期待する出力の終わりとみなされる。空の行を期待するときは <BLANKLINE> と書く。"
+        ],
+        [
+          "D",
+          "×",
+          "既定では失敗した例だけを表示する。成功した例も表示するのは，verbose=True を渡したときや，-v をつけて実行したとき。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "例外は「見出しの行＋最後の例外の行」。空の行は <BLANKLINE>。成功の表示は -v のときだけ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "見出しの行と最後の例外の行で比べ，間のスタックの行の中身は無視されるので正しい。"
+    ],
+    [
+      "B",
+      "期待する出力は対話モードでの表示と比べる。式の値は str() ではなく repr() の形で表示される。"
+    ],
+    [
+      "C",
+      "空の行は期待する出力の終わりとみなされる。空の行を期待するときは <BLANKLINE> と書く。"
+    ],
+    [
+      "D",
+      "既定では失敗した例だけを表示する。成功した例も表示するのは，verbose=True を渡したときや，-v をつけて実行したとき。"
+    ]
+  ],
+  "syllabus": "pyj-16.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/doctest.html#what-about-exceptions",
+      "https://docs.python.org/3.14/library/doctest.html#how-are-docstring-examples-recognized",
+      "https://docs.python.org/3.14/library/doctest.html#doctest.testmod"
+    ]
+  }
+}

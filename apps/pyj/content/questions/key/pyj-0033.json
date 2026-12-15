@@ -1,0 +1,76 @@
+{
+  "id": "pyj-0033",
+  "answer": [
+    "C"
+  ],
+  "explanation": "uv add はプロジェクトに依存パッケージを足すコマンドで，pyproject.toml の project.dependencies に記録します。uv pip install は今の環境に入れるだけのコマンド，uv tool install はツールをユーザー全体に入れるコマンド，uv venv は仮想環境を作るコマンドです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**`uv add`** は，プロジェクトに依存パッケージを足すコマンドで，pyproject.toml の `project.dependencies` に書き足します。外すときは `uv remove` を使います。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "uv pip install は今の環境にパッケージを入れる pip と同じ形のコマンドで，プロジェクトの依存として記録するコマンドではない。"
+        ],
+        [
+          "B",
+          "×",
+          "uv tool install はコマンドラインのツールをユーザー全体に入れるもので，プロジェクトとは別の環境に入る。"
+        ],
+        [
+          "C",
+          "◯",
+          "uv add はプロジェクトに依存パッケージを足し，pyproject.toml の project.dependencies に書き足すので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "uv venv は仮想環境を作るコマンドで，この書き方では requests という名前の仮想環境ができる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "プロジェクトの依存を足す → uv add。外す → uv remove。ツールを入れる → uv tool install。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "uv pip install は今の環境にパッケージを入れる pip と同じ形のコマンドで，プロジェクトの依存として記録するコマンドではない。"
+    ],
+    [
+      "B",
+      "uv tool install はコマンドラインのツールをユーザー全体に入れるもので，プロジェクトとは別の環境に入る。"
+    ],
+    [
+      "C",
+      "uv add はプロジェクトに依存パッケージを足し，pyproject.toml の project.dependencies に書き足すので正しい。"
+    ],
+    [
+      "D",
+      "uv venv は仮想環境を作るコマンドで，この書き方では requests という名前の仮想環境ができる。"
+    ]
+  ],
+  "syllabus": "pyj-1.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.astral.sh/uv/concepts/projects/dependencies/",
+      "https://docs.astral.sh/uv/getting-started/features/",
+      "https://docs.astral.sh/uv/concepts/tools/",
+      "https://docs.astral.sh/uv/pip/"
+    ]
+  },
+  "noRun": "uv のコマンドで，Python のコードではなく，ネットへの接続もともなうため実行しない。uv の公式の文書で確かめた。"
+}

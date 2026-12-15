@@ -1,0 +1,12 @@
+[
+  {"id": "pyj-0156", "answer": ["B"], "confidence": "high", "reasoning": "secrets の文書に『password resets, hard-to-guess URLs』向けとある。random はシミュレーション用で安全用途ではない。時刻は推測できる。決まった文字列のハッシュは毎回同じ値。", "concerns": []},
+  {"id": "pyj-0157", "answer": ["D"], "confidence": "high", "reasoning": "token_hex(16) は16バイトを1バイト2桁の16進の文字列にするので長さ32の str。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0158", "answer": ["A"], "confidence": "high", "reasoning": "token_bytes(16) は bytes で長さ16。token_hex は str 32，token_urlsafe は str 22，randbits は int で len が TypeError。4つとも 3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0159", "answer": ["C"], "confidence": "high", "reasoning": "文書に『constant-time compare to reduce the risk of timing attacks』とある。ハッシュにしてから比べる・大文字小文字を無視する・例外を出す，はどれも文書にない（一致しなければ False を返す）。", "concerns": []},
+  {"id": "pyj-0160", "answer": ["B"], "confidence": "high", "reasoning": "randbelow(0) は範囲 [0, 0) が空で ValueError（Upper bound must be positive.）。ほかの3つは乱数に関係なく必ず True・8・True。4つとも 3.14 で実行して確認。", "concerns": ["secrets の文書は randbelow を『[0, exclusive_upper_bound) の int を返す』とだけ書き，0 以下を渡したときに例外になることは書いていない（実行では ValueError）。範囲が空なので推しはかれるが，文書に書かれていない動きが答えを決めている。"]},
+  {"id": "pyj-0161", "answer": ["C"], "confidence": "high", "reasoning": "SHA-256 の digest_size は32バイトで digest() の長さは32，hexdigest() はその2倍の64文字（文書『string object of double length』）。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0162", "answer": ["A"], "confidence": "high", "reasoning": "文書に『m.update(a); m.update(b) is equivalent to m.update(a+b)』とあるので同じハッシュ値。digest_size はバイトで32。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0163", "answer": ["D"], "confidence": "high", "reasoning": "data は bytes-like でなければならず，str を渡すと TypeError（Strings must be encoded before hashing）。ほかは ba7816bf・32・sha256 を出す。4つとも 3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0164", "answer": ["B"], "confidence": "high", "reasoning": "文書の鍵導出の節：pbkdf2_hmac は salt と iterations，scrypt は salt と n・r・p を決める。A の md5・C の SHA-256 は『not resistant against brute-force』『not suitable for hashing passwords』。D の usedforsecurity=False は安全でない用途のための印で安全にはならない。", "concerns": []},
+  {"id": "pyj-0165", "answer": ["A"], "confidence": "high", "reasoning": "file_digest(fileobj, digest) はバイナリの読み込みで開いたファイルオブジェクトを受け取り，ハッシュオブジェクトを返す。B は sha256 にファイルを渡して TypeError，C は str に .hexdigest() で AttributeError，D はファイル名の文字列で ValueError。4つとも 3.14 で実行して確認。", "concerns": []}
+]

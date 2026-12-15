@@ -1,0 +1,12 @@
+[
+  {"id": "pyj-0086", "answer": ["B"], "confidence": "high", "reasoning": "sorted は安定ソートなので，長さが同じ pear・kiwi・plum は元の順のまま。fig(3)→pear,kiwi,plum(4)→apple(5)。A は同じ長さの中をアルファベット順にした誤り。3.14 で実行して一致。", "concerns": []},
+  {"id": "pyj-0087", "answer": ["C"], "confidence": "high", "reasoning": "itemgetter(1, 0) は (数, 文字) の組をキーにするので c1, a2, b2。A は文字順で a,b,c。B は安定ソートで b2 が a2 より先に残る。D は attrgetter に int を渡すと TypeError。4つとも 3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0088", "answer": ["A"], "confidence": "high", "reasoning": "キーは a（apple, avocado）と b（banana）。d[\"c\"] を読むと default_factory で [] が入りキーが増えるので len(d) は 3。print の引数は左から評価されるので len は c が入ったあと。3.14 で実行して確認。", "concerns": ["頭の中の答えと違った（最初は banana の キー b を数え落として B の 2 にした。実行して A に直した）。問題の誤りではなく自分の見落としだが，引っかけの度合いの確認のため書いておく。"]},
+  {"id": "pyj-0089", "answer": ["D"], "confidence": "high", "reasoning": "maxlen=3 で append(4) すると左の 1 が押し出され [2,3,4]。appendleft(0) では右端の 4 が押し出され [0,2,3]。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0090", "answer": ["C"], "confidence": "high", "reasoning": "Color(2) は値からメンバーを引き，str は Color.GREEN。name は 'RED'，value は 1。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0091", "answer": ["B"], "confidence": "high", "reasoning": "Enum のメンバーどうしの大小比較はできず TypeError（HOWTO『Ordered comparisons between enumeration values are not supported』）。Size[\"M\"] は名前で，Size(2) は値で Size.M。auto() は 1 から始まるので Size.S.value + 1 は 2。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0092", "answer": ["D"], "confidence": "high", "reasoning": "groupby は続いている同じ値だけをまとめるので，aa・bbb・a・c の4組。A は全体で数えた誤り。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0093", "answer": ["A"], "confidence": "high", "reasoning": "product は直積で (1,a),(1,b),(2,a),(2,b)。permutations は [(1,2),(2,1)]，zip は2組，chain は [1,2,'a','b']。4つとも 3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0094", "answer": ["A"], "confidence": "high", "reasoning": "b は浅いコピーで内側のリストを共有するので a[0] への append(9) は見えるが，外側への append([4]) は見えない。c は深いコピーで変わらない。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0095", "answer": ["D"], "confidence": "high", "reasoning": "公式文書のとおり，リストの浅いコピーは a[:] と同じで中の要素は同じものを指す（3.14 で確認）。A は代入はコピーしない（『Assignment statements ... do not copy objects』）。B は deepcopy は memo 辞書で再帰を扱い，実行してもエラーにならない。C は __copy__ を定義するとそれが使われる（実行で確認）。", "concerns": []}
+]

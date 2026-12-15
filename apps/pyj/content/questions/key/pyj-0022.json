@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0022",
+  "answer": [
+    "C"
+  ],
+  "explanation": "yield from は，サブジェネレーター inner() が出す値（1 と 2）をそのまま外に出します。inner() が return で終わると，その値 \"end\" が yield from の式の値になって result に入ります。最後に yield result で \"end\" を出すので [1, 2, 'end'] です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`yield from サブジェネレーター` は，サブジェネレーターの値を**そのまま外に出し**，サブジェネレーターが **return した値が yield from の式の値**になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "yield from の式の値（'end'）を，最後の yield result でもう1つ出す。"
+        ],
+        [
+          "B",
+          "×",
+          "yield from は inner() の値を外に出すので，1 と 2 も list に入る。"
+        ],
+        [
+          "C",
+          "◯",
+          "1 と 2 は yield from で外に出て，inner() の return の値 'end' が result に入って最後に出るので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "inner() が return \"end\" で終わったので，result は None ではなく 'end' になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "result = yield from g → g の値をそのまま出し，g の return の値が result に入る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "yield from の式の値（'end'）を，最後の yield result でもう1つ出す。"
+    ],
+    [
+      "B",
+      "yield from は inner() の値を外に出すので，1 と 2 も list に入る。"
+    ],
+    [
+      "C",
+      "1 と 2 は yield from で外に出て，inner() の return の値 'end' が result に入って最後に出るので正しい。"
+    ],
+    [
+      "D",
+      "inner() が return \"end\" で終わったので，result は None ではなく 'end' になる。"
+    ]
+  ],
+  "syllabus": "pyj-3.7",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/reference/expressions.html#yield-expressions",
+      "https://peps.python.org/pep-0380/"
+    ]
+  },
+  "run": [
+    {
+      "code": "def inner():\n    yield 1\n    yield 2\n    return \"end\"\n\ndef outer():\n    result = yield from inner()\n    yield result\n\nprint(list(outer()))",
+      "stdout": "[1, 2, 'end']"
+    }
+  ]
+}

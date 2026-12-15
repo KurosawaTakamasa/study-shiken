@@ -1,0 +1,81 @@
+{
+  "id": "pyj-0109",
+  "answer": [
+    "B"
+  ],
+  "explanation": "write_text は文字列をテキストのモードでファイルに書き，書いた文字数を返します。\"あいう\" は3文字です。stat().st_size はファイルの大きさをバイト数で表し，UTF-8 では「あ」「い」「う」が各3バイトなので 9 です。exists() はパスがあれば True，なければ False を返します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`write_text` は**書いた文字数**を返し，`stat().st_size` は**バイト数**を表します。UTF-8 のひらがなは1文字3バイトです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "write_text が返すのは書いた文字数（3）で，バイト数ではない。"
+        ],
+        [
+          "B",
+          "◯",
+          "書いた文字数は 3，ファイルの大きさは 9 バイト，exists() は True と False なので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "st_size はバイト数。UTF-8 の「あいう」は 9 バイトになる。"
+        ],
+        [
+          "D",
+          "×",
+          "exists() は，パスがないときも None ではなく False を返す。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "write_text は書いた文字数を返し，st_size はバイト数。exists() は True か False を返す。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "write_text が返すのは書いた文字数（3）で，バイト数ではない。"
+    ],
+    [
+      "B",
+      "書いた文字数は 3，ファイルの大きさは 9 バイト，exists() は True と False なので正しい。"
+    ],
+    [
+      "C",
+      "st_size はバイト数。UTF-8 の「あいう」は 9 バイトになる。"
+    ],
+    [
+      "D",
+      "exists() は，パスがないときも None ではなく False を返す。"
+    ]
+  ],
+  "syllabus": "pyj-11.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/pathlib.html#pathlib.Path.write_text",
+      "https://docs.python.org/3.14/library/io.html#io.TextIOBase.write",
+      "https://docs.python.org/3.14/library/pathlib.html#pathlib.Path.stat",
+      "https://docs.python.org/3.14/library/pathlib.html#pathlib.Path.exists"
+    ]
+  },
+  "run": [
+    {
+      "code": "from pathlib import Path\n\np = Path(\"memo.txt\")\nn = p.write_text(\"あいう\", encoding=\"utf-8\")\nprint(n, p.stat().st_size, p.exists(), Path(\"none.txt\").exists())",
+      "stdout": "3 9 True False"
+    }
+  ]
+}

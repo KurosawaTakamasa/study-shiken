@@ -1,0 +1,75 @@
+{
+  "id": "pyj-0081",
+  "answer": [
+    "D"
+  ],
+  "explanation": "time.perf_counter() は短い時間を測るための分解能の高い時計です。値の基準の時点は決まっていないので，値そのものではなく2回呼んだ差だけを使います。sleep で止まっていた時間も含みます。 A は，time.time() はシステムの時計の値なので，時計を合わせ直すと後戻りすることがある。経過時間には perf_counter() や monotonic() を使う。 B は，monotonic() の値の基準の時点は決まっていない。2回の差だけに意味があり，日時には直せない。 C は，perf_counter() は sleep で止まっていた時間も含む。止まっていた時間を含まないのは process_time()。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`time.perf_counter()` は短い時間を測るための**分解能の高い時計**です。値の**基準の時点は決まっていない**ので，値そのものではなく**2回呼んだ差**だけを使います。sleep で止まっていた時間も含みます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "time.time() はシステムの時計の値なので，時計を合わせ直すと後戻りすることがある。経過時間には perf_counter() や monotonic() を使う。"
+        ],
+        [
+          "B",
+          "×",
+          "monotonic() の値の基準の時点は決まっていない。2回の差だけに意味があり，日時には直せない。"
+        ],
+        [
+          "C",
+          "×",
+          "perf_counter() は sleep で止まっていた時間も含む。止まっていた時間を含まないのは process_time()。"
+        ],
+        [
+          "D",
+          "◯",
+          "基準の時点が決まっていないので，2回呼んだ差で経過時間を測る。正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "time()：今の日時（エポック秒。後戻りありうる）。monotonic()・perf_counter()：後戻りしない。差だけ使う。process_time()：CPU 時間（sleep を含まない）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "time.time() はシステムの時計の値なので，時計を合わせ直すと後戻りすることがある。経過時間には perf_counter() や monotonic() を使う。"
+    ],
+    [
+      "B",
+      "monotonic() の値の基準の時点は決まっていない。2回の差だけに意味があり，日時には直せない。"
+    ],
+    [
+      "C",
+      "perf_counter() は sleep で止まっていた時間も含む。止まっていた時間を含まないのは process_time()。"
+    ],
+    [
+      "D",
+      "基準の時点が決まっていないので，2回呼んだ差で経過時間を測る。正しい。"
+    ]
+  ],
+  "syllabus": "pyj-8.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/time.html#time.perf_counter",
+      "https://docs.python.org/3.14/library/time.html#time.monotonic",
+      "https://docs.python.org/3.14/library/time.html#time.time",
+      "https://docs.python.org/3.14/library/time.html#time.process_time"
+    ]
+  }
+}

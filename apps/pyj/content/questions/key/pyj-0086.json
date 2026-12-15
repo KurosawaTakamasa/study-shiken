@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0086",
+  "answer": [
+    "B"
+  ],
+  "explanation": "key=len を渡すと文字数で比べ，短い順に並べます。Python の並べ替えは安定ソートなので，文字数が同じ pear・kiwi・plum は元のリストの順番のまま並びます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`key=len` を渡すと，**文字数**を比べて短い順に並べます。Python の並べ替えは**安定ソート**なので，文字数が同じ 'pear'・'kiwi'・'plum'（4文字）は，元のリストの順番のまま並びます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "4文字の3つが辞書順に並んでいる。key が等しい要素どうしは，文字の順では比べず元の順番を保つ。"
+        ],
+        [
+          "B",
+          "◯",
+          "短い順に並び，同じ4文字の 'pear'・'kiwi'・'plum' は元の順番のままなので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "長い順になっている。これは reverse=True を付けたときの結果で，このコードには付いていない。"
+        ],
+        [
+          "D",
+          "×",
+          "key を付けずに文字列そのものを比べた（辞書順の）結果。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "sorted(…, key=関数) は関数の結果で比べる。結果が等しい要素は元の順番を保つ（安定ソート）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "4文字の3つが辞書順に並んでいる。key が等しい要素どうしは，文字の順では比べず元の順番を保つ。"
+    ],
+    [
+      "B",
+      "短い順に並び，同じ4文字の 'pear'・'kiwi'・'plum' は元の順番のままなので正しい。"
+    ],
+    [
+      "C",
+      "長い順になっている。これは reverse=True を付けたときの結果で，このコードには付いていない。"
+    ],
+    [
+      "D",
+      "key を付けずに文字列そのものを比べた（辞書順の）結果。"
+    ]
+  ],
+  "syllabus": "pyj-9.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/howto/sorting.html#key-functions",
+      "https://docs.python.org/3.14/howto/sorting.html#sort-stability-and-complex-sorts",
+      "https://docs.python.org/3.14/library/functions.html#sorted"
+    ]
+  },
+  "run": [
+    {
+      "code": "words = [\"pear\", \"fig\", \"apple\", \"kiwi\", \"plum\"]\nprint(sorted(words, key=len))",
+      "stdout": "['fig', 'pear', 'kiwi', 'plum', 'apple']"
+    }
+  ]
+}

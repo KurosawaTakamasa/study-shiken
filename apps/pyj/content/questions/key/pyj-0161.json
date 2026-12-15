@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0161",
+  "answer": [
+    "C"
+  ],
+  "explanation": "SHA-256 のハッシュ値は256ビット，つまり32バイトです。digest() は32バイトの bytes，hexdigest() は16進数で64文字の str を返します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "SHA-256 のハッシュ値は **256ビット ＝ 32バイト**です。`digest()` は32バイトの **bytes**，`hexdigest()` はそれを16進数にした **64文字の str** を返します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "digest() と hexdigest() の長さが逆になっている。bytes の digest() が32，16進数の hexdigest() が64。"
+        ],
+        [
+          "B",
+          "×",
+          "hexdigest() は1バイトを16進数の2文字で表すので，32ではなく64文字になる。"
+        ],
+        [
+          "C",
+          "◯",
+          "digest() は32バイト，hexdigest() は64文字なので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "256 はビットの数。digest() の長さはバイトで数えるので32になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "digest() → bytes（digest_size バイト）。hexdigest() → str（その2倍の文字数）。SHA-256 は32バイト。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "digest() と hexdigest() の長さが逆になっている。bytes の digest() が32，16進数の hexdigest() が64。"
+    ],
+    [
+      "B",
+      "hexdigest() は1バイトを16進数の2文字で表すので，32ではなく64文字になる。"
+    ],
+    [
+      "C",
+      "digest() は32バイト，hexdigest() は64文字なので正しい。"
+    ],
+    [
+      "D",
+      "256 はビットの数。digest() の長さはバイトで数えるので32になる。"
+    ]
+  ],
+  "syllabus": "pyj-18.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/hashlib.html#hashlib.hash.digest",
+      "https://docs.python.org/3.14/library/hashlib.html#hashlib.hash.hexdigest",
+      "https://docs.python.org/3.14/library/hashlib.html#hashlib.hash.digest_size"
+    ]
+  },
+  "run": [
+    {
+      "code": "import hashlib\n\nh = hashlib.sha256(b\"abc\")\nprint(len(h.digest()), len(h.hexdigest()))",
+      "stdout": "32 64"
+    }
+  ]
+}

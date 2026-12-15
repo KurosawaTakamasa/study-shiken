@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0147",
+  "answer": [
+    "B"
+  ],
+  "explanation": "組み込み関数 breakpoint() は，sys.breakpointhook() を呼び，渡された引数をそのまま渡します。既定の sys.breakpointhook はデバッガ（pdb）を始めますが，ここでは自分の関数 hook に差しかえたので，hook が呼ばれて表示し，そのあと f は 6 を返します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "組み込み関数 `breakpoint()` は，**sys.breakpointhook() を呼び，渡された引数をそのまま渡します**。既定の sys.breakpointhook はデバッガ（pdb）を始めますが，ここでは自分の関数 hook に差しかえたので，hook が呼ばれて表示し，そのあと f は 6 を返します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "breakpoint() は sys.breakpointhook() を呼ぶ。差しかえた hook が呼ばれるので，hook の表示が出る。"
+        ],
+        [
+          "B",
+          "◯",
+          "位置引数の 3 はタプル (3,)，キーワード引数 tag=\"a\" は辞書 {'tag': 'a'} に入って hook に渡され，f は 6 を返すので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "breakpoint() に渡した引数は捨てられず，そのまま sys.breakpointhook() に渡される。"
+        ],
+        [
+          "D",
+          "×",
+          "tag=\"a\" はキーワード引数なので，args ではなく kws の辞書に入る。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "breakpoint(*args, **kws) → sys.breakpointhook(*args, **kws) を呼ぶ。既定は pdb を始める。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "breakpoint() は sys.breakpointhook() を呼ぶ。差しかえた hook が呼ばれるので，hook の表示が出る。"
+    ],
+    [
+      "B",
+      "位置引数の 3 はタプル (3,)，キーワード引数 tag=\"a\" は辞書 {'tag': 'a'} に入って hook に渡され，f は 6 を返すので正しい。"
+    ],
+    [
+      "C",
+      "breakpoint() に渡した引数は捨てられず，そのまま sys.breakpointhook() に渡される。"
+    ],
+    [
+      "D",
+      "tag=\"a\" はキーワード引数なので，args ではなく kws の辞書に入る。"
+    ]
+  ],
+  "syllabus": "pyj-17.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/functions.html#breakpoint",
+      "https://docs.python.org/3.14/library/sys.html#sys.breakpointhook"
+    ]
+  },
+  "run": [
+    {
+      "code": "import sys\n\ndef hook(*args, **kws):\n    print(\"hook\", args, kws, end=\" \")\n\nsys.breakpointhook = hook\n\ndef f(x):\n    breakpoint(x, tag=\"a\")\n    return x * 2\n\nprint(f(3))",
+      "stdout": "hook (3,) {'tag': 'a'} 6"
+    }
+  ]
+}

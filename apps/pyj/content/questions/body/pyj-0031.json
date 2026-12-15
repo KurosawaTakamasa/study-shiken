@@ -1,0 +1,17 @@
+{
+  "id": "pyj-0031",
+  "exam": "pyj",
+  "domain": 1,
+  "topic": "venv の --system-site-packages",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "仮想環境を作るとき，ベースの Python の site-packages に入っているパッケージも使えるようにしたい。正しいコマンドはどれですか。",
+  "choices": [
+    "python -m venv --clear .venv",
+    "python -m venv --without-pip .venv",
+    "python -m venv --upgrade-deps .venv",
+    "python -m venv --system-site-packages .venv"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

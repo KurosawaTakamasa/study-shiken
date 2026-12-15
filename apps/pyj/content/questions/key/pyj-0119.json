@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0119",
+  "answer": [
+    "C"
+  ],
+  "explanation": "csv.DictWriter は，辞書のキーを fieldnames の順に並べて書きます。辞書に足りないキーは restval（既定は空文字列）で埋めますが，fieldnames にないキーがあると，extrasaction の既定 \"raise\" により ValueError になります。余分なキーを無視したいときは extrasaction=\"ignore\" を指定します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`csv.DictWriter` は，辞書の値を **fieldnames の順**に書きます。**足りないキーは restval（既定は空文字列）で埋まり**ますが，**fieldnames にないキーがあると ValueError** です（extrasaction の既定が \"raise\" のため）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "fieldnames の見出しの行 id,name を書くだけで，エラーにならない。"
+        ],
+        [
+          "B",
+          "×",
+          "足りないキー name は restval（既定は空文字列）で埋まり，1, と書かれる。エラーにならない。"
+        ],
+        [
+          "C",
+          "◯",
+          "fieldnames にないキー price があるので，extrasaction の既定 \"raise\" により ValueError になる。"
+        ],
+        [
+          "D",
+          "×",
+          "複数の辞書をまとめて書く。足りないキーは空文字列で埋まるので，エラーにならない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "足りないキー → 空文字列で埋まる。余分なキー → ValueError（extrasaction=\"ignore\" で無視できる）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "fieldnames の見出しの行 id,name を書くだけで，エラーにならない。"
+    ],
+    [
+      "B",
+      "足りないキー name は restval（既定は空文字列）で埋まり，1, と書かれる。エラーにならない。"
+    ],
+    [
+      "C",
+      "fieldnames にないキー price があるので，extrasaction の既定 \"raise\" により ValueError になる。"
+    ],
+    [
+      "D",
+      "複数の辞書をまとめて書く。足りないキーは空文字列で埋まるので，エラーにならない。"
+    ]
+  ],
+  "syllabus": "pyj-13.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/csv.html#csv.DictWriter",
+      "https://docs.python.org/3.14/library/csv.html#csv.DictWriter.writeheader"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "import csv\nimport io\n\nf = io.StringIO()\nw = csv.DictWriter(f, fieldnames=[\"id\", \"name\"])\nw.writeheader()\nprint(repr(f.getvalue()))",
+      "stdout": "'id,name\\r\\n'"
+    },
+    {
+      "label": "B",
+      "code": "import csv\nimport io\n\nf = io.StringIO()\nw = csv.DictWriter(f, fieldnames=[\"id\", \"name\"])\nw.writerow({\"id\": 1})\nprint(repr(f.getvalue()))",
+      "stdout": "'1,\\r\\n'"
+    },
+    {
+      "label": "C",
+      "code": "import csv\nimport io\n\nf = io.StringIO()\nw = csv.DictWriter(f, fieldnames=[\"id\", \"name\"])\nw.writerow({\"id\": 1, \"name\": \"pen\", \"price\": 100})\nprint(repr(f.getvalue()))",
+      "error": "ValueError"
+    },
+    {
+      "label": "D",
+      "code": "import csv\nimport io\n\nf = io.StringIO()\nw = csv.DictWriter(f, fieldnames=[\"id\", \"name\"])\nw.writerows([{\"name\": \"cup\"}, {\"id\": 2}])\nprint(repr(f.getvalue()))",
+      "stdout": "',cup\\r\\n2,\\r\\n'"
+    }
+  ]
+}

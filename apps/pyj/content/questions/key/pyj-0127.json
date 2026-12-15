@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0127",
+  "answer": [
+    "A"
+  ],
+  "explanation": "urlencode は辞書などを「名前=値」を「&」でつないだクエリ文字列にします。既定では quote_plus でエスケープするので，スペースは + になります。数値の 2 も文字列にして書かれます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`urlencode` は辞書から**「名前=値」を「&」でつないだ**クエリ文字列を作ります。既定の **quote_via は quote_plus** なので，**スペースは +** になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "urlencode は既定で quote_plus を使うので，スペースが + になり正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "スペースが %20 になるのは，quote_via=quote を指定したとき。"
+        ],
+        [
+          "C",
+          "×",
+          "スペースはそのまま残らず，エスケープされる。"
+        ],
+        [
+          "D",
+          "×",
+          "名前と値の組は「&」でつながれる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "urlencode の既定：スペース → +。%20 にしたいときは quote_via=quote。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "urlencode は既定で quote_plus を使うので，スペースが + になり正しい。"
+    ],
+    [
+      "B",
+      "スペースが %20 になるのは，quote_via=quote を指定したとき。"
+    ],
+    [
+      "C",
+      "スペースはそのまま残らず，エスケープされる。"
+    ],
+    [
+      "D",
+      "名前と値の組は「&」でつながれる。"
+    ]
+  ],
+  "syllabus": "pyj-14.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/urllib.parse.html#urllib.parse.urlencode",
+      "https://docs.python.org/3.14/library/urllib.parse.html#urllib.parse.quote_plus"
+    ]
+  },
+  "run": [
+    {
+      "code": "from urllib.parse import urlencode\n\nparams = {\"q\": \"python 3\", \"page\": 2}\nprint(urlencode(params))",
+      "stdout": "q=python+3&page=2"
+    }
+  ]
+}

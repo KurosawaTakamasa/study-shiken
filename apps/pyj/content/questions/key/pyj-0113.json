@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0113",
+  "answer": [
+    "B"
+  ],
+  "explanation": "shutil.copy はファイルを複製するので，元の a.txt は残り b.txt ができます。shutil.move は移動なので，b.txt はなくなり c.txt になります。iterdir() の順番は決まっていないので，sorted で並べています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`shutil.copy` は**複製**（元は残る），`shutil.move` は**移動**（元はなくなる）です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "move は移動なので，元の b.txt は残らない。"
+        ],
+        [
+          "B",
+          "◯",
+          "a.txt は残り，b.txt は c.txt に移動したので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "copy は複製なので，元の a.txt は残る。"
+        ],
+        [
+          "D",
+          "×",
+          "a.txt は copy の元なので消えない。b.txt は move で c.txt になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "copy は複製，move は移動。フォルダの一覧の順番は決まっていないので sorted で並べる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "move は移動なので，元の b.txt は残らない。"
+    ],
+    [
+      "B",
+      "a.txt は残り，b.txt は c.txt に移動したので正しい。"
+    ],
+    [
+      "C",
+      "copy は複製なので，元の a.txt は残る。"
+    ],
+    [
+      "D",
+      "a.txt は copy の元なので消えない。b.txt は move で c.txt になる。"
+    ]
+  ],
+  "syllabus": "pyj-11.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/shutil.html#shutil.copy",
+      "https://docs.python.org/3.14/library/shutil.html#shutil.move",
+      "https://docs.python.org/3.14/library/pathlib.html#pathlib.Path.iterdir"
+    ]
+  },
+  "run": [
+    {
+      "code": "import shutil\nfrom pathlib import Path\n\nPath(\"a.txt\").write_text(\"hello\")\nshutil.copy(\"a.txt\", \"b.txt\")\nshutil.move(\"b.txt\", \"c.txt\")\nprint(sorted(p.name for p in Path(\".\").iterdir()))",
+      "stdout": "['a.txt', 'c.txt']"
+    }
+  ]
+}

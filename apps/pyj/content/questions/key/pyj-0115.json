@@ -1,0 +1,81 @@
+{
+  "id": "pyj-0115",
+  "answer": [
+    "D"
+  ],
+  "explanation": "shutil.copy のコピー先がフォルダのときは，その中に同じ名前で複製されます（out/a.txt）。shutil.move の移動先がすでにあるフォルダのときは，そのフォルダの中へ移動するので，in は out/in になり，元の場所には残りません。rglob(\"*\") はサブフォルダの中まで，フォルダも含めてすべてを返します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`shutil.move` の移動先が**すでにあるフォルダ**なら，その**中へ**移動します（in → out/in）。`shutil.copy` のコピー先がフォルダなら，その中に同じ名前で複製します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "move は移動なので，元の in は残らない（exists() は False）。"
+        ],
+        [
+          "B",
+          "×",
+          "rglob(\"*\") はサブフォルダの中まで探すので，in/a.txt も入る。"
+        ],
+        [
+          "C",
+          "×",
+          "移動先の out はすでにあるので，out が置き換わるのではなく，その中に in が入る。"
+        ],
+        [
+          "D",
+          "◯",
+          "out の中は a.txt・in・in/a.txt になり，元の in はなくなるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "move の移動先がすでにあるフォルダなら，その中へ移動する。copy のコピー先がフォルダなら，その中に同じ名前で複製する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "move は移動なので，元の in は残らない（exists() は False）。"
+    ],
+    [
+      "B",
+      "rglob(\"*\") はサブフォルダの中まで探すので，in/a.txt も入る。"
+    ],
+    [
+      "C",
+      "移動先の out はすでにあるので，out が置き換わるのではなく，その中に in が入る。"
+    ],
+    [
+      "D",
+      "out の中は a.txt・in・in/a.txt になり，元の in はなくなるので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-11.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/shutil.html#shutil.copy",
+      "https://docs.python.org/3.14/library/shutil.html#shutil.move",
+      "https://docs.python.org/3.14/library/pathlib.html#pathlib.Path.rglob",
+      "https://docs.python.org/3.14/library/pathlib.html#pathlib.PurePath.relative_to"
+    ]
+  },
+  "run": [
+    {
+      "code": "import shutil\nfrom pathlib import Path\n\nPath(\"in\").mkdir()\nPath(\"out\").mkdir()\nPath(\"in/a.txt\").write_text(\"A\")\nshutil.copy(\"in/a.txt\", \"out\")\nshutil.move(\"in\", \"out\")\nnames = sorted(p.relative_to(\"out\").as_posix() for p in Path(\"out\").rglob(\"*\"))\nprint(names, Path(\"in\").exists())",
+      "stdout": "['a.txt', 'in', 'in/a.txt'] False"
+    }
+  ]
+}

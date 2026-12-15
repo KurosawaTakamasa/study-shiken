@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0077",
+  "exam": "pyj",
+  "domain": 7,
+  "topic": "strptime で文字列から datetime を作る",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力が「2027-12-25 18:30:00」になるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from datetime import datetime\n\ns = \"2027-12-25 18:30\"\ndt = 【1】\nprint(dt)"
+  },
+  "choices": [
+    "datetime(s)",
+    "datetime.strptime(\"%Y-%m-%d %H:%M\", s)",
+    "datetime.strptime(s, \"%Y-%m-%d %H:%M\")",
+    "datetime.strptime(s, \"%Y/%m/%d %H:%M\")"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

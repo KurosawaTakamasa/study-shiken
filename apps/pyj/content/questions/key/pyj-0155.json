@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0155",
+  "answer": [
+    "B"
+  ],
+  "explanation": "レベルはロガーとハンドラーの両方にあり，メッセージは両方を通ったときだけ出力されます。ロガーは DEBUG なので info も通りますが，ハンドラーが WARNING なので，出力されるのは warning だけです。形はハンドラーに設定した Formatter の format で決まります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "レベルは**ロガー**と**ハンドラー**の両方にあり，メッセージは両方を通ったときだけ出力されます。ロガーは DEBUG なので info も通りますが，ハンドラーが **WARNING** なので，出力されるのは warning だけです。形はハンドラーに設定した **Formatter** の format で決まります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "ロガーは info を通すが，ハンドラーのレベルが WARNING なので INFO のメッセージは出力されない。"
+        ],
+        [
+          "B",
+          "◯",
+          "ロガーとハンドラーの両方を通るのは warning だけで，Formatter の形「レベル名 メッセージ」で出るので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "ロガーに sys.stdout へ出すハンドラーを足しているので，warning はそのハンドラーから出力される。"
+        ],
+        [
+          "D",
+          "×",
+          "「WARNING:job:w」は basicConfig の既定の形。ここではハンドラーに Formatter(\"%(levelname)s %(message)s\") を設定している。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ロガーのレベルとハンドラーのレベルの両方を通ったメッセージだけが出る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ロガーは info を通すが，ハンドラーのレベルが WARNING なので INFO のメッセージは出力されない。"
+    ],
+    [
+      "B",
+      "ロガーとハンドラーの両方を通るのは warning だけで，Formatter の形「レベル名 メッセージ」で出るので正しい。"
+    ],
+    [
+      "C",
+      "ロガーに sys.stdout へ出すハンドラーを足しているので，warning はそのハンドラーから出力される。"
+    ],
+    [
+      "D",
+      "「WARNING:job:w」は basicConfig の既定の形。ここではハンドラーに Formatter(\"%(levelname)s %(message)s\") を設定している。"
+    ]
+  ],
+  "syllabus": "pyj-17.4",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/logging.html#logging.Handler.setLevel",
+      "https://docs.python.org/3.14/library/logging.html#logging.Handler.setFormatter",
+      "https://docs.python.org/3.14/howto/logging.html#logging-flow"
+    ]
+  },
+  "run": [
+    {
+      "code": "import logging, sys\n\nlogger = logging.getLogger(\"job\")\nlogger.setLevel(logging.DEBUG)\nh = logging.StreamHandler(sys.stdout)\nh.setLevel(logging.WARNING)\nh.setFormatter(logging.Formatter(\"%(levelname)s %(message)s\"))\nlogger.addHandler(h)\nlogger.info(\"i\")\nlogger.warning(\"w\")",
+      "stdout": "WARNING w"
+    }
+  ]
+}

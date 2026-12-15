@@ -40,6 +40,17 @@ describe("errorNameOf・isRunnable", () => {
   it("トレースバックの最後の行から、例外の名前を読む", () => {
     expect(errorNameOf(fail("KeyError: 'a'").stderr)).toBe("KeyError");
     expect(errorNameOf("")).toBeNull();
+    // 補足（ノート）の行が後ろに続いても、例外の行を読む
+    const noted = `${fail("TypeError: Object of type date is not JSON serializable").stderr}when serializing dict item 'day'\n`;
+    expect(errorNameOf(noted)).toBe("TypeError");
+    // 構文エラーは、^ の字下げした行のあとに名前が出る
+    expect(errorNameOf('  File "<stdin>", line 1\n    x =\n       ^\nSyntaxError: invalid syntax\n')).toBe("SyntaxError");
+    // 説明が複数行で、2行めが字下げされていても、例外の行を読む（mock の AssertionError）
+    const multi = `${fail("AssertionError: expected call not found.").stderr}Expected: f(1)\n  Actual: f(2)\n`;
+    expect(errorNameOf(multi)).toBe("AssertionError");
+    // 例外が続けて起きたとき（During handling …）は、最後のトレースバックの例外を読む
+    const chained = `${fail("KeyError: 'a'").stderr}\nDuring handling of the above exception, another exception occurred:\n\n${fail("ValueError: x").stderr}`;
+    expect(errorNameOf(chained)).toBe("ValueError");
   });
 
   it("ネット・ほかのプログラムを使うコードは動かさない。ふつうのコードは動かす", () => {

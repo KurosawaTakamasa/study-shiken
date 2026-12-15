@@ -1,0 +1,75 @@
+{
+  "id": "pyj-0112",
+  "answer": [
+    "A"
+  ],
+  "explanation": "mkstemp() は一時ファイルを作り，OS のファイル記述子とパスのタプルを返します。ファイル記述子を閉じることとファイルを消すことは，使う側の仕事です。mkdtemp() のフォルダも自分で消す必要があり，自動で消したいときは TemporaryDirectory を使います。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`mkstemp()` は **(ファイル記述子, パス)** を返し，閉じることと消すことは**使う側の仕事**です。`mkdtemp()` も同じで，自動で消したいときは `TemporaryDirectory` を使います。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "mkstemp() は (ファイル記述子, パス) を返し，閉じることと消すことは使う側が行うので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "mkdtemp() で作ったフォルダは自動では消えない。使い終わったら自分で消す（shutil.rmtree など）。"
+        ],
+        [
+          "C",
+          "×",
+          "NamedTemporaryFile の既定のモードは \"w+b\"（バイナリ）。str を書くには mode=\"w+\" を指定する。"
+        ],
+        [
+          "D",
+          "×",
+          "gettempdir() は一時ファイルを置く場所を返すだけで，新しいフォルダは作らない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "自動で消えるのは TemporaryFile・NamedTemporaryFile・TemporaryDirectory。mkstemp・mkdtemp は自分で消す。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "mkstemp() は (ファイル記述子, パス) を返し，閉じることと消すことは使う側が行うので正しい。"
+    ],
+    [
+      "B",
+      "mkdtemp() で作ったフォルダは自動では消えない。使い終わったら自分で消す（shutil.rmtree など）。"
+    ],
+    [
+      "C",
+      "NamedTemporaryFile の既定のモードは \"w+b\"（バイナリ）。str を書くには mode=\"w+\" を指定する。"
+    ],
+    [
+      "D",
+      "gettempdir() は一時ファイルを置く場所を返すだけで，新しいフォルダは作らない。"
+    ]
+  ],
+  "syllabus": "pyj-11.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/tempfile.html#tempfile.mkstemp",
+      "https://docs.python.org/3.14/library/tempfile.html#tempfile.mkdtemp",
+      "https://docs.python.org/3.14/library/tempfile.html#tempfile.NamedTemporaryFile",
+      "https://docs.python.org/3.14/library/tempfile.html#tempfile.gettempdir"
+    ]
+  }
+}

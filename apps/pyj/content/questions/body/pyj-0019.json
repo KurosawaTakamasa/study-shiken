@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0019",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "内包表記の中の条件式",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "print([n if n % 2 else 0 for n in range(5)])"
+  },
+  "choices": [
+    "[1, 3]",
+    "[0, 2, 4]",
+    "[1, 0, 3, 0, 5]",
+    "[0, 1, 0, 3, 0]"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

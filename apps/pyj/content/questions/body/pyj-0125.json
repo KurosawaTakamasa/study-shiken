@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0125",
+  "exam": "pyj",
+  "domain": 11,
+  "topic": "tomllib.load に渡すファイル",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import tomllib\n\nwith open(\"conf.toml\", \"w\", encoding=\"utf-8\") as f:\n    f.write('name = \"app\"\\n')\n\n【1】\nprint(conf[\"name\"])"
+  },
+  "choices": [
+    "conf = tomllib.load(open(\"conf.toml\", \"rb\"))",
+    "conf = tomllib.loads(open(\"conf.toml\", encoding=\"utf-8\").read())",
+    "conf = tomllib.load(open(\"conf.toml\", encoding=\"utf-8\"))",
+    "conf = tomllib.loads(open(\"conf.toml\", \"rb\").read().decode())"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

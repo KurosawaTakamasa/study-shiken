@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0023",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "デコレーターを重ねたときの順番",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def bold(func):\n    def wrapper():\n        return \"<b>\" + func() + \"</b>\"\n    return wrapper\n\ndef italic(func):\n    def wrapper():\n        return \"<i>\" + func() + \"</i>\"\n    return wrapper\n\n@bold\n@italic\ndef hello():\n    return \"hi\"\n\nprint(hello())"
+  },
+  "choices": [
+    "<i><b>hi</b></i>",
+    "<b>hi</b><i>hi</i>",
+    "hi",
+    "<b><i>hi</i></b>"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

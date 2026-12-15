@@ -1,0 +1,20 @@
+{
+  "id": "pyj-0153",
+  "exam": "pyj",
+  "domain": 14,
+  "topic": "ロガーの階層と実効レベル",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したとき，出力されるメッセージとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import logging, sys\n\nlogging.basicConfig(stream=sys.stdout, level=logging.WARNING,\n                    format=\"%(message)s\")\napp = logging.getLogger(\"app\")\napp.setLevel(logging.DEBUG)\ndb = logging.getLogger(\"app.db\")\ndb.debug(\"a\")\ndb.info(\"b\")\nlogging.getLogger(\"web\").info(\"c\")\nlogging.getLogger(\"web\").warning(\"d\")"
+  },
+  "choices": [
+    "「a」「b」「d」の3行",
+    "「d」の1行だけ",
+    "「b」「d」の2行",
+    "「a」「b」「c」「d」の4行"
+  ],
+  "answerCount": 1
+}

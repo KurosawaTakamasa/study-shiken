@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0057",
+  "exam": "pyj",
+  "domain": 5,
+  "topic": "dict と list の型ヒントの読み方",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "型ヒント dict[str, list[int]] が表すものとして，正しいものはどれですか。",
+  "choices": [
+    "キーが整数のリストで，値が文字列の辞書",
+    "文字列と，整数のリストの2つを要素に持つリスト",
+    "キーが文字列で，値が整数のリストの辞書",
+    "キーが文字列で，値が整数の辞書のリスト"
+  ],
+  "answerCount": 1
+}

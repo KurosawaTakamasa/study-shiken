@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0072",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "re.findall とグループ",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import re\n\ns = \"tel: 03-1234-5678, 090-1111-2222\"\nprint(re.findall(r\"(\\d+)-\\d+-\\d+\", s))"
+  },
+  "choices": [
+    "['03-1234-5678', '090-1111-2222']",
+    "[('03',), ('090',)]",
+    "['03']",
+    "['03', '090']"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0068",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "f-string の幅と精度の指定",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力が「[    3.14]」になるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "x = 3.14159\nprint(f\"[{x【1】}]\")"
+  },
+  "choices": [
+    ":8.2",
+    ":<8.2f",
+    ":^8.2f",
+    ":>8.2f"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

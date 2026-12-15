@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0071",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Template を for で回すと，文字列の部分は str，置き換える部分は Interpolation として順に出てきます。Interpolation の value には式を評価した値（ここでは \"Ann\"）が入っているので，<Ann> に置き換わります。 B は，式の文字 name が入っているのは expression のほう。value には評価した値 \"Ann\" が入る。 C は，Interpolation の部分は render の中で < > で囲んでいるので，Ann だけにはならない。 D は，t-string の {} の中は評価されて Interpolation になる。{name} の文字のまま残ることはない。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Template を for で回すと，**文字列の部分は str**，**置き換える部分は Interpolation** として順に出てきます。Interpolation の `value` には**式を評価した値**（ここでは \"Ann\"）が入っているので，`<Ann>` に置き換わります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "文字列の部分はそのまま，Interpolation は value を < > で囲むので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "式の文字 name が入っているのは expression のほう。value には評価した値 \"Ann\" が入る。"
+        ],
+        [
+          "C",
+          "×",
+          "Interpolation の部分は render の中で < > で囲んでいるので，Ann だけにはならない。"
+        ],
+        [
+          "D",
+          "×",
+          "t-string の {} の中は評価されて Interpolation になる。{name} の文字のまま残ることはない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "for part in template：str なら固定の文字，Interpolation なら value（値）・expression（式の文字）・conversion・format_spec を持つ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "文字列の部分はそのまま，Interpolation は value を < > で囲むので正しい。"
+    ],
+    [
+      "B",
+      "式の文字 name が入っているのは expression のほう。value には評価した値 \"Ann\" が入る。"
+    ],
+    [
+      "C",
+      "Interpolation の部分は render の中で < > で囲んでいるので，Ann だけにはならない。"
+    ],
+    [
+      "D",
+      "t-string の {} の中は評価されて Interpolation になる。{name} の文字のまま残ることはない。"
+    ]
+  ],
+  "syllabus": "pyj-6.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/string.templatelib.html#string.templatelib.Template",
+      "https://docs.python.org/3.14/library/string.templatelib.html#string.templatelib.Interpolation",
+      "https://peps.python.org/pep-0750/"
+    ]
+  },
+  "run": [
+    {
+      "code": "def render(t):\n    out = []\n    for part in t:\n        if isinstance(part, str):\n            out.append(part)\n        else:\n            out.append(f\"<{part.value}>\")\n    return \"\".join(out)\n\nname = \"Ann\"\nprint(render(t\"Hi {name}!\"))",
+      "stdout": "Hi <Ann>!"
+    }
+  ]
+}

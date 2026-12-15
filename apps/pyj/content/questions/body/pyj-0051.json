@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0051",
+  "exam": "pyj",
+  "domain": 4,
+  "topic": "多重継承と MRO（ひし形の継承）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "class A:\n    def hello(self):\n        return \"A\"\n\nclass B(A):\n    def hello(self):\n        return \"B\" + super().hello()\n\nclass C(A):\n    def hello(self):\n        return \"C\" + super().hello()\n\nclass D(B, C):\n    def hello(self):\n        return \"D\" + super().hello()\n\nprint(D().hello())"
+  },
+  "choices": [
+    "DBA",
+    "DBACA",
+    "DBCA",
+    "DCBA"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

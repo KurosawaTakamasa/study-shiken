@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0102",
+  "exam": "pyj",
+  "domain": 9,
+  "topic": "sys.exit と標準エラー出力",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したとき，標準出力に出る内容として正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import sys\n\ndef main():\n    sys.stdout.write(\"start \")\n    sys.stderr.write(\"warn \")\n    sys.exit(2)\n    sys.stdout.write(\"end \")\n\ntry:\n    main()\nexcept SystemExit as e:\n    print(\"code\", e.code)"
+  },
+  "choices": [
+    "start code 2",
+    "start warn code 2",
+    "start warn end code 2",
+    "start code None"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0063",
+  "answer": [
+    "A"
+  ],
+  "explanation": "| は型どうしをつないで「どちらか」を表す型を作り，None も型の位置に書けます。文字列の \"int\" は型ではないので，\"int\" | None は TypeError になります。ほかの3つは型どうしなので，そのまま表示されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`|` は**型どうし**をつないで「どちらか」を表す型（Union）を作ります。None も型の位置に書けます。しかし**文字列の \"int\" は型ではない**ので，`\"int\" | None` は文字列と None の `|` になり TypeError です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "文字列と None の間に | は使えないので，TypeError になる。文字列で書くなら \"int | None\" のように全体を文字列にする。"
+        ],
+        [
+          "B",
+          "×",
+          "int と None をつないだ型ヒントで，int | None と表示される。"
+        ],
+        [
+          "C",
+          "×",
+          "None を先に書いてもよく，None | int と表示される。"
+        ],
+        [
+          "D",
+          "×",
+          "list[int] のような型どうしもつなげて，list[int] | dict[str, int] と表示される。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "X | Y は型どうしをつなぐ。None はそのまま書ける。文字列の型ヒントは全体を文字列にする。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "文字列と None の間に | は使えないので，TypeError になる。文字列で書くなら \"int | None\" のように全体を文字列にする。"
+    ],
+    [
+      "B",
+      "int と None をつないだ型ヒントで，int | None と表示される。"
+    ],
+    [
+      "C",
+      "None を先に書いてもよく，None | int と表示される。"
+    ],
+    [
+      "D",
+      "list[int] のような型どうしもつなげて，list[int] | dict[str, int] と表示される。"
+    ]
+  ],
+  "syllabus": "pyj-5.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/stdtypes.html#types-union",
+      "https://docs.python.org/3.14/library/typing.html#typing.Union"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "print(\"int\" | None)",
+      "error": "TypeError"
+    },
+    {
+      "label": "B",
+      "code": "print(int | None)",
+      "stdout": "int | None"
+    },
+    {
+      "label": "C",
+      "code": "print(None | int)",
+      "stdout": "None | int"
+    },
+    {
+      "label": "D",
+      "code": "print(list[int] | dict[str, int])",
+      "stdout": "list[int] | dict[str, int]"
+    }
+  ]
+}

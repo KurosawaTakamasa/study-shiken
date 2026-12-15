@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0090",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "Enum のメンバーの name と value",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from enum import Enum\n\nclass Color(Enum):\n    RED = 1\n    GREEN = 2\n\nprint(Color(2), Color.RED.name, Color.RED.value)"
+  },
+  "choices": [
+    "2 RED 1",
+    "GREEN RED 1",
+    "Color.GREEN RED 1",
+    "Color.GREEN Color.RED 1"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

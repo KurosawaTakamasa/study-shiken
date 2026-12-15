@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0021",
+  "answer": [
+    "A"
+  ],
+  "explanation": "yield を含む関数を呼ぶとジェネレーターが返ります。next() を呼ぶたびに次の yield まで進んで値を1つ返し，止まった場所を覚えています。next を2回呼んで 3 と 2 を取り出したので，list(g) には残りの 1 だけが入ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "yield を含む関数を呼ぶと**ジェネレーター**が返ります。`next()` のたびに**次の yield まで進んで値を1つ返し**，止まった場所と変数の値を覚えています。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "next で 3 と 2 を取り出したあと，list(g) は残りの 1 だけを集めるので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "list(g) は最初からやり直さない。すでに取り出した 3 と 2 は入らない。"
+        ],
+        [
+          "C",
+          "×",
+          "next のたびに前に止まった yield の続きから進むので，2回めは 2 になる。"
+        ],
+        [
+          "D",
+          "×",
+          "n が 1 のときの yield がまだ残っているので，list(g) は空ではなく [1] になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ジェネレーターは止まった場所から再開する。取り出した値はもう出てこない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "next で 3 と 2 を取り出したあと，list(g) は残りの 1 だけを集めるので正しい。"
+    ],
+    [
+      "B",
+      "list(g) は最初からやり直さない。すでに取り出した 3 と 2 は入らない。"
+    ],
+    [
+      "C",
+      "next のたびに前に止まった yield の続きから進むので，2回めは 2 になる。"
+    ],
+    [
+      "D",
+      "n が 1 のときの yield がまだ残っているので，list(g) は空ではなく [1] になる。"
+    ]
+  ],
+  "syllabus": "pyj-3.7",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/reference/expressions.html#yield-expressions",
+      "https://docs.python.org/3.14/glossary.html#term-generator"
+    ]
+  },
+  "run": [
+    {
+      "code": "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\ng = countdown(3)\nprint(next(g), next(g), list(g))",
+      "stdout": "3 2 [1]"
+    }
+  ]
+}

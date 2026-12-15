@@ -1,0 +1,12 @@
+[
+  {"id": "pyj-0146", "answer": ["A"], "confidence": "high", "reasoning": "pdb の文書：n(ext) は今の関数の次の行まで（呼んだ関数の中では止まらない）。A が正しい。B は s ではなく r(eturn) の説明。C は c はブレークポイントまで続けて実行するので誤り（1行だけは n/s）。D は l はソースを表示するもので、式の値は p。3.14 でも s で関数の中に入り、l でソースが出ることを確かめた。", "concerns": []},
+  {"id": "pyj-0147", "answer": ["B"], "confidence": "high", "reasoning": "breakpoint() は *args・**kws をそのまま sys.breakpointhook に渡す（functions・sys の文書）。hook は (3,) と {'tag': 'a'} を受け取り end=\" \" で同じ行、そのあと f(3) の 6。3.14 で一致。", "concerns": []},
+  {"id": "pyj-0148", "answer": ["C"], "confidence": "high", "reasoning": "sys.breakpointhook の文書：PYTHONBREAKPOINT が \"0\" なら何もせずすぐ戻る（C が正しい）。A は breakpoint() は import pdb が要らない（functions の文書）。B の -O は assert と __debug__ に依る部分を取り除くだけで（cmdline の文書）、breakpoint() は止まる。D の q はデバッガを終えプログラムを中止する（3.14 の inline では確認のあと sys.exit）。3.14 で PYTHONBREAKPOINT=0 は止まらず、-O では止まり、q で終了の確認が出ることを確かめた。", "concerns": []},
+  {"id": "pyj-0149", "answer": ["D"], "confidence": "high", "reasoning": "timeit の文書：Timer.timeit は setup を1回実行し、主の文を number 回実行した時間（既定のタイマーで秒の float）を返す。合計であり平均ではない（A 誤り）。最小を取るのは repeat の結果に min を使うときで timeit 自体ではない（B 誤り）。リストを返すのは repeat（C 誤り）。", "concerns": []},
+  {"id": "pyj-0150", "answer": ["C"], "confidence": "high", "reasoning": "文は既定で timeit の名前空間で実行されるので double が見えず NameError（A・B）。globals=globals() を渡すと double が見えて ok。D は double が 3 になり呼べずに TypeError。3.14 で4つとも試し C だけ ok。", "concerns": []},
+  {"id": "pyj-0151", "answer": ["B"], "confidence": "high", "reasoning": "timeit は setup を1回、文を number=4 回実行し、合計の秒を float で返す。0 が1つ、1 が4つ。3.14 で 1 4 float。", "concerns": []},
+  {"id": "pyj-0152", "answer": ["D"], "confidence": "high", "reasoning": "basicConfig で level を指定しないとルートロガーは既定の WARNING のままなので、debug・info は出ず WARNING:w と ERROR:e の2行。3.14 で一致。", "concerns": []},
+  {"id": "pyj-0153", "answer": ["A"], "confidence": "high", "reasoning": "app.db はレベル未設定なので親 app の DEBUG が実効レベルになり a・b が通る。伝播してルートのハンドラー（レベル NOTSET）で出力される（ルートロガーの WARNING はロガーのレベルなので、子から伝播したレコードには効かない）。web は実効レベルがルートの WARNING なので c は出ず d は出る。3.14 で a b d。", "concerns": []},
+  {"id": "pyj-0154", "answer": ["A"], "confidence": "high", "reasoning": "%(name)s はロガーの名前全体 shop.cart。メッセージは msg % args で組み立てられ「在庫 3 個」。3.14 で一致。", "concerns": []},
+  {"id": "pyj-0155", "answer": ["B"], "confidence": "high", "reasoning": "ロガーは DEBUG なので info も通るが、ハンドラーのレベルが WARNING なので info はハンドラーで捨てられる。フォーマッターは \"%(levelname)s %(message)s\" なので「WARNING w」。ハンドラーが見つかるので lastResort は使われない。3.14 で一致。", "concerns": []}
+]

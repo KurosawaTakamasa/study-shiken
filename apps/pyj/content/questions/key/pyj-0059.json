@@ -1,0 +1,73 @@
+{
+  "id": "pyj-0059",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Callable[[引数の型, …], 戻り値の型] は呼び出せるものを表し，1つめの角かっこが引数の型の並び，2つめが戻り値の型です。Callable[[int, str], bool] は，int と str を受け取って bool を返すものです。引数を問わないときは Callable[..., bool] と書きます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`Callable[[引数の型, …], 戻り値の型]` は，**関数など呼び出せるもの**を表します。1つめの角かっこの中が**引数の型の並び**，2つめが**戻り値の型**です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "引数の並び [int, str] と戻り値 bool の順に読むので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "[int, str] は引数2つの型の並び。戻り値は2つめの bool だけ。"
+        ],
+        [
+          "C",
+          "×",
+          "引数と戻り値が逆になっている。1つめが引数の並び，2つめが戻り値。"
+        ],
+        [
+          "D",
+          "×",
+          "引数の数も型も問わないときは，Callable[..., bool] のように ... を書く。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Callable[[int], str] → int を受け取り str を返す。Callable[..., str] → 引数は何でもよく str を返す。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "引数の並び [int, str] と戻り値 bool の順に読むので正しい。"
+    ],
+    [
+      "B",
+      "[int, str] は引数2つの型の並び。戻り値は2つめの bool だけ。"
+    ],
+    [
+      "C",
+      "引数と戻り値が逆になっている。1つめが引数の並び，2つめが戻り値。"
+    ],
+    [
+      "D",
+      "引数の数も型も問わないときは，Callable[..., bool] のように ... を書く。"
+    ]
+  ],
+  "syllabus": "pyj-5.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/typing.html#annotating-callable-objects",
+      "https://docs.python.org/3.14/library/collections.abc.html#collections.abc.Callable"
+    ]
+  }
+}

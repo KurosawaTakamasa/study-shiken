@@ -1,0 +1,75 @@
+{
+  "id": "pyj-0101",
+  "answer": [
+    "B"
+  ],
+  "explanation": "sys.argv はコマンドライン引数のリストで，要素はすべて文字列です。python app.py 10 と実行すると sys.argv は ['app.py', '10'] になり，数として使うには int() で変換します。sys.argv[0] はスクリプトの名前，print() の既定の出力先は sys.stdout，sys.path はモジュールを探す場所の一覧です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`sys.argv` はコマンドライン引数のリストで，**要素はすべて文字列**です。`python app.py 10` と実行すると `['app.py', '10']` になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "sys.argv[0] はスクリプトの名前。1つめの引数は sys.argv[1] に入る。"
+        ],
+        [
+          "B",
+          "◯",
+          "引数は文字列として渡されるので正しい。数として使うには int() などで変換する。"
+        ],
+        [
+          "C",
+          "×",
+          "print() の既定の出力先は sys.stdout（標準出力）。sys.stderr は標準エラー出力。"
+        ],
+        [
+          "D",
+          "×",
+          "sys.path は import のときにモジュールを探す場所の一覧。コマンドを探す環境変数 PATH とは別のもの。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "sys.argv[0] はスクリプトの名前，引数は sys.argv[1] から（すべて str）。sys.path はモジュールを探す場所。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "sys.argv[0] はスクリプトの名前。1つめの引数は sys.argv[1] に入る。"
+    ],
+    [
+      "B",
+      "引数は文字列として渡されるので正しい。数として使うには int() などで変換する。"
+    ],
+    [
+      "C",
+      "print() の既定の出力先は sys.stdout（標準出力）。sys.stderr は標準エラー出力。"
+    ],
+    [
+      "D",
+      "sys.path は import のときにモジュールを探す場所の一覧。コマンドを探す環境変数 PATH とは別のもの。"
+    ]
+  ],
+  "syllabus": "pyj-10.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/sys.html#sys.argv",
+      "https://docs.python.org/3.14/library/sys.html#sys.path",
+      "https://docs.python.org/3.14/library/sys.html#sys.stdout",
+      "https://docs.python.org/3.14/library/functions.html#print"
+    ]
+  }
+}

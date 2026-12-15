@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0060",
+  "answer": [
+    "C"
+  ],
+  "explanation": "関数の __annotations__ は，引数の名前をキー，型ヒントを値にした辞書です。戻り値の型ヒントは 'return' というキーで入り，既定値の 1 は入りません。値は文字列ではなく，書いたクラス str・int そのものです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "関数の `__annotations__` は，**引数の名前をキー，型ヒントを値**にした辞書です。戻り値の型ヒント（-> の後ろ）は **'return'** というキーで入ります。既定値（= 1）は入りません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "戻り値の型ヒント -> str も，'return' のキーで入る。"
+        ],
+        [
+          "B",
+          "×",
+          "型ヒントに str と書いたので，文字列 'str' ではなくクラス str そのものが入る。"
+        ],
+        [
+          "C",
+          "◯",
+          "引数の型ヒントと，'return' のキーの戻り値の型ヒントが入るので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "既定値は型ヒントではないので __annotations__ には入らない（既定値は __defaults__ に入る）。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "__annotations__ → {引数名: 型ヒント, …, 'return': 戻り値の型ヒント}。既定値は入らない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "戻り値の型ヒント -> str も，'return' のキーで入る。"
+    ],
+    [
+      "B",
+      "型ヒントに str と書いたので，文字列 'str' ではなくクラス str そのものが入る。"
+    ],
+    [
+      "C",
+      "引数の型ヒントと，'return' のキーの戻り値の型ヒントが入るので正しい。"
+    ],
+    [
+      "D",
+      "既定値は型ヒントではないので __annotations__ には入らない（既定値は __defaults__ に入る）。"
+    ]
+  ],
+  "syllabus": "pyj-5.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/reference/datamodel.html#function.__annotations__",
+      "https://docs.python.org/3.14/howto/annotations.html"
+    ]
+  },
+  "run": [
+    {
+      "code": "def greet(name: str, n: int = 1) -> str:\n    return name * n\n\nprint(greet.__annotations__)",
+      "stdout": "{'name': <class 'str'>, 'n': <class 'int'>, 'return': <class 'str'>}"
+    }
+  ]
+}

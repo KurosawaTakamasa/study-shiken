@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0088",
+  "answer": [
+    "A"
+  ],
+  "explanation": "defaultdict(list) は，ないキーを読むと空のリストを作って辞書に入れてから返します。d[\"c\"] を読んだ時点でキー c が足されるので，あとの len(d) は 3 になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`defaultdict(list)` は，ないキーを読むと **list() で空のリストを作り，そのキーで辞書に入れてから**返します。ループのあと，キーは 'a' と 'b' の2つです。print の引数は左から順に評価されるので，`d[\"c\"]` を読んだ時点で 'c' が足され，`len(d)` は 3 になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "'a' のリストに2語が入り，d[\"c\"] で空のリストが足されるので len(d) は 3 になり正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "d[\"c\"] を読むと，キー 'c' が空のリストといっしょに辞書に足される。そのあとの len(d) は 3 になる。"
+        ],
+        [
+          "C",
+          "×",
+          "ないキーを読んだときに返るのは None ではなく，list() で作った空のリスト。"
+        ],
+        [
+          "D",
+          "×",
+          "append はリストに足していくので，前に入れた 'apple' は消えない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "defaultdict はないキーを読むだけでもキーが足される。キーがあるかだけを調べたいときは in を使う。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "'a' のリストに2語が入り，d[\"c\"] で空のリストが足されるので len(d) は 3 になり正しい。"
+    ],
+    [
+      "B",
+      "d[\"c\"] を読むと，キー 'c' が空のリストといっしょに辞書に足される。そのあとの len(d) は 3 になる。"
+    ],
+    [
+      "C",
+      "ないキーを読んだときに返るのは None ではなく，list() で作った空のリスト。"
+    ],
+    [
+      "D",
+      "append はリストに足していくので，前に入れた 'apple' は消えない。"
+    ]
+  ],
+  "syllabus": "pyj-9.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/collections.html#collections.defaultdict",
+      "https://docs.python.org/3.14/library/collections.html#collections.defaultdict.__missing__"
+    ]
+  },
+  "run": [
+    {
+      "code": "from collections import defaultdict\n\nd = defaultdict(list)\nfor w in [\"apple\", \"avocado\", \"banana\"]:\n    d[w[0]].append(w)\nprint(d[\"a\"], d[\"c\"], len(d))",
+      "stdout": "['apple', 'avocado'] [] 3"
+    }
+  ]
+}

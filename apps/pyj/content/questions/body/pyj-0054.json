@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0054",
+  "exam": "pyj",
+  "domain": 4,
+  "topic": "isinstance・issubclass と type の違い",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "class Base:\n    pass\n\nclass Sub(Base):\n    pass\n\ns = Sub()\nprint(isinstance(s, Base), type(s) is Base, issubclass(Sub, (int, Base)))"
+  },
+  "choices": [
+    "True True True",
+    "True False True",
+    "False False True",
+    "True False False"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

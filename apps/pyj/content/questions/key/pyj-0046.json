@@ -1,0 +1,78 @@
+{
+  "id": "pyj-0046",
+  "answer": [
+    "B"
+  ],
+  "explanation": "items = [] はクラスの本体に書いたのでクラス変数で，すべてのインスタンスが同じリストを共有します。self.items.append(x) は新しい属性を作らずそのリストを変えるので，a.add(1) と b.add(2) の値が同じリストに入り，a.items は [1, 2]，Bag.items の長さは 2 になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`items = []` はクラスの本体に書いたので**クラス変数**です。`self.items.append(x)` は新しい属性を作らず，**クラス変数の1つのリストそのものを変えます**。そのため a.items・b.items・Bag.items は，どれも同じリストを指します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "self.items はインスタンスごとのリストではなく，クラス変数の1つのリストを指す。b.add(2) の 2 も同じリストに入る。"
+        ],
+        [
+          "B",
+          "◯",
+          "a.items も b.items も Bag.items と同じリストを指すので，[1, 2] と 2 になり正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "append は新しい属性を作らず，クラス変数のリストそのものを変える。a.items には 2 も入り，Bag.items も空ではない。"
+        ],
+        [
+          "D",
+          "×",
+          "Bag.items は a.items と同じリストなので，長さは 0 ではなく 2 になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "インスタンスごとに別のリストを持たせたいときは，__init__ の中で self.items = [] と書く。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "self.items はインスタンスごとのリストではなく，クラス変数の1つのリストを指す。b.add(2) の 2 も同じリストに入る。"
+    ],
+    [
+      "B",
+      "a.items も b.items も Bag.items と同じリストを指すので，[1, 2] と 2 になり正しい。"
+    ],
+    [
+      "C",
+      "append は新しい属性を作らず，クラス変数のリストそのものを変える。a.items には 2 も入り，Bag.items も空ではない。"
+    ],
+    [
+      "D",
+      "Bag.items は a.items と同じリストなので，長さは 0 ではなく 2 になる。"
+    ]
+  ],
+  "syllabus": "pyj-4.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/tutorial/classes.html#class-and-instance-variables"
+    ]
+  },
+  "run": [
+    {
+      "code": "class Bag:\n    items = []\n\n    def add(self, x):\n        self.items.append(x)\n\na = Bag()\nb = Bag()\na.add(1)\nb.add(2)\nprint(a.items, len(Bag.items))",
+      "stdout": "[1, 2] 2"
+    }
+  ]
+}

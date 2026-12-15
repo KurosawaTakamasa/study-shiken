@@ -1,0 +1,12 @@
+[
+  {"id": "pyj-0126", "answer": ["C"], "confidence": "high", "reasoning": "hostname はポートを含まない example.com、port は int の 8080、query は ? と #fragment を含まない q=py&lang=ja。A は netloc の形、B は ? 付き、D は fragment を含む誤り。実行して一致を確認。", "concerns": []},
+  {"id": "pyj-0127", "answer": ["A"], "confidence": "high", "reasoning": "urlencode の既定は quote_via=quote_plus で空白は +、区切りは &、2 は文字列に変換される。B は quote の形、C は空白をそのまま、D は区切りが ;。実行して q=python+3&page=2 を確認。", "concerns": []},
+  {"id": "pyj-0128", "answer": ["D"], "confidence": "high", "reasoning": "quote は safe='/' が既定で空白→%20、/ は残る。quote_plus は空白→+、safe が '' なので / →%2F。実行して a%20b/c a+b%2Fc を確認。", "concerns": []},
+  {"id": "pyj-0129", "answer": ["B"], "confidence": "high", "reasoning": "parse_qs は値をいつもリストで返し、同じキーはまとめる。値は str のまま。A は最後の値だけ、C は int 変換、D は parse_qsl の形。実行して一致を確認。", "concerns": []},
+  {"id": "pyj-0130", "answer": ["C"], "confidence": "high", "reasoning": "基準は /docs/guide/intro.html なので ../api.html は /docs/api.html。/api.html はルートから、api.html は /docs/guide/api.html、//api.html はホスト名 api.html と解釈される。4つ実行して C だけ一致を確認。", "concerns": []},
+  {"id": "pyj-0131", "answer": ["A"], "confidence": "high", "reasoning": "公式文書（urllib.request）に read() は bytes を返し、必要に応じて decode すると明記。B：HTTPErrorProcessor / HTTPDefaultErrorHandler により 2xx 以外は HTTPError になる。C：url は文字列か Request オブジェクト。D：data は bytes・ファイル風・bytes 風の反復可能オブジェクトで、urlencode の結果も bytes にエンコードしてから渡すと明記。ネットにつなぐコードは動かしていない。", "concerns": []},
+  {"id": "pyj-0132", "answer": ["B"], "confidence": "high", "reasoning": "urlopen は 404 で HTTPError を送出する（HTTPDefaultErrorHandler）。HTTPError は URLError のサブクラス（urllib.error の文書・issubclass で True を確認）なので、先に書いた except URLError が捕まえて「URLError」と出力される。HTTPError の節には届かない。ネットにつなぐコードは動かしていない。", "concerns": []},
+  {"id": "pyj-0133", "answer": ["D"], "confidence": "high", "reasoning": "get_method は method が指定されていればその値、なければ data が None なら GET、あれば POST（公式文書の記述どおり）。実行して GET POST DELETE を確認（Request の作成だけでネットにはつながない）。", "concerns": []},
+  {"id": "pyj-0134", "answer": ["A"], "confidence": "high", "reasoning": "b64encode は bytes を返すので b'...' と表示。3バイト Hi! は4文字 SGkh、2バイト Hi は = 1つのパディングで SGk=。B は bytes の表示でない、C はパディングなし、D は = が多い。実行して一致を確認。", "concerns": []},
+  {"id": "pyj-0135", "answer": ["B"], "confidence": "high", "reasoning": "b64encode は bytes 風オブジェクトが必要で str を渡すと TypeError。b64decode は ASCII だけの str も受け付けるので C は b'abc'。A は b'-_8='、D は b'0F'。4つ実行して B だけエラーを確認。", "concerns": []}
+]

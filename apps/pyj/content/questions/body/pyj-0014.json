@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0014",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "変更できる値を引数の既定値にしたとき",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def add(x, items=[]):\n    items.append(x)\n    return items\n\na = add(1)\nb = add(2)\nc = add(3, [])\nprint(a, b, c)"
+  },
+  "choices": [
+    "[1, 2] [1, 2] [3]",
+    "[1] [2] [3]",
+    "[1] [1, 2] [3]",
+    "[1, 2] [1, 2] [1, 2, 3]"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

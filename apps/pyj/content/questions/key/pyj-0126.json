@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0126",
+  "answer": [
+    "C"
+  ],
+  "explanation": "urlparse は URL を scheme・netloc・path・params・query・fragment に分けます。hostname はホスト名だけ，port はポート番号を int で返します。query は「?」と「#」の間で，「?」自体は入りません。「#」より後ろは fragment です。params の要らないときは urlsplit も使えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`urlparse` は URL を **scheme・netloc・path・params・query・fragment** に分けます。**hostname はホスト名だけ**，**port は int**。**query は「?」と「#」の間**で，記号そのものは入りません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "hostname はポートを含まない。ポートまで含むのは netloc。"
+        ],
+        [
+          "B",
+          "×",
+          "query には先頭の「?」は入らない。"
+        ],
+        [
+          "C",
+          "◯",
+          "hostname は example.com，port は int の 8080，query は q=py&lang=ja になるので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "「#」より後ろは fragment に分かれ，query には入らない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "netloc＝ホスト:ポート，hostname＝ホストだけ，port＝int。query に「?」は入らない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "hostname はポートを含まない。ポートまで含むのは netloc。"
+    ],
+    [
+      "B",
+      "query には先頭の「?」は入らない。"
+    ],
+    [
+      "C",
+      "hostname は example.com，port は int の 8080，query は q=py&lang=ja になるので正しい。"
+    ],
+    [
+      "D",
+      "「#」より後ろは fragment に分かれ，query には入らない。"
+    ]
+  ],
+  "syllabus": "pyj-14.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/urllib.parse.html#urllib.parse.urlparse",
+      "https://docs.python.org/3.14/library/urllib.parse.html#urllib.parse.urlsplit"
+    ]
+  },
+  "run": [
+    {
+      "code": "from urllib.parse import urlparse\n\nu = urlparse(\"https://example.com:8080/docs/page.html?q=py&lang=ja#top\")\nprint(u.hostname, u.port, u.query)",
+      "stdout": "example.com 8080 q=py&lang=ja"
+    }
+  ]
+}

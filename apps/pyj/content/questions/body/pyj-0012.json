@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0012",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "クラスパターン・OR パターンとガード",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def kind(v):\n    match v:\n        case int() | float() if v < 0:\n            return \"負\"\n        case int(n) if n % 2 == 0:\n            return \"偶数\"\n        case str() | bytes():\n            return \"文字\"\n        case _:\n            return \"その他\"\n\nprint(kind(-1.5), kind(4), kind(-2), kind(\"a\"))"
+  },
+  "choices": [
+    "負 偶数 偶数 文字",
+    "負 偶数 負 その他",
+    "その他 偶数 負 文字",
+    "負 偶数 負 文字"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

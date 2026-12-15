@@ -1,0 +1,12 @@
+[
+  {"id": "pyj-0116", "answer": ["B"], "confidence": "high", "reasoning": "既定の quotechar は \" なので \"a,b\" は1つのフィールド a,b になり、引用符は外れる。A は引用符を区切りとして扱わない誤り、C は引用符の中のカンマで分けた誤り、D は行をそのまま返す誤り。3.14 で実行して ['Sato', 'a,b'] を確認。", "concerns": []},
+  {"id": "pyj-0117", "answer": ["D"], "confidence": "high", "reasoning": "DictReader は1行目を見出しとして使い、各行を辞書で返す。値は型変換されず str のまま。A はリスト（reader の形）、B は int に変わっている、C は見出し行を1行目のデータと取り違え。実行して {'id': '1', 'name': 'pen'} を確認。", "concerns": []},
+  {"id": "pyj-0118", "answer": ["A"], "confidence": "high", "reasoning": "writer の既定は QUOTE_MINIMAL で区切り文字を含む b,c だけ引用され、lineterminator は \\r\\n、None は空文字で書かれる。B は改行が \\n、C は引用なし・None がそのまま、D は QUOTE_ALL の形。実行して一致を確認。", "concerns": []},
+  {"id": "pyj-0119", "answer": ["C"], "confidence": "high", "reasoning": "fieldnames にないキー price があり、extrasaction の既定 'raise' で ValueError。足りないキーは restval（既定 ''）で埋まるので B・D はエラーにならず、A は見出しを書くだけ。4つすべて実行して C だけ ValueError を確認。", "concerns": []},
+  {"id": "pyj-0120", "answer": ["C"], "confidence": "high", "reasoning": "dumps の既定は ensure_ascii=True で 太郎 は \\uXXXX にエスケープされ、True→true、None→null。A は Python の repr、B は ensure_ascii=False の形、D は true/null に変わっていない。実行して一致を確認。", "concerns": []},
+  {"id": "pyj-0121", "answer": ["B"], "confidence": "high", "reasoning": "JSON の文字列とキーは二重引用符でなければならず、単一引用符の B は JSONDecodeError。A は辞書、C は null→None を含むリスト、D は最上位が文字列の JSON として読める。4つ実行して B だけエラーを確認。", "concerns": []},
+  {"id": "pyj-0122", "answer": ["D"], "confidence": "high", "reasoning": "JSON のキーは文字列になるので 1→'1'、タプルは配列→リストで戻る。よって元の辞書と等しくなく False、中身は {'1': [10, 20], 'ok': False}。実行して一致を確認。", "concerns": []},
+  {"id": "pyj-0123", "answer": ["A"], "confidence": "high", "reasoning": "default は直列化できないオブジェクトに呼ばれ、str(date) は ISO 形式 2027-01-05。repr は datetime.date(2027, 1, 5)、d.year は 2027、リストは [2027, 1, 5] になる。4つ実行して A だけ一致を確認。", "concerns": []},
+  {"id": "pyj-0124", "answer": ["A"], "confidence": "high", "reasoning": "公式文書どおり load はバイナリで開いたファイル、loads は str を取る。tomllib は読み込み専用で dump はない（hasattr で False を確認）。配列は list、テーブルは dict として読まれる（実行で確認）。", "concerns": []},
+  {"id": "pyj-0125", "answer": ["C"], "confidence": "high", "reasoning": "tomllib.load はバイナリモードのファイルが必要で、テキストモードだと TypeError（File must be opened in binary mode）。A は rb で正しい、B・D は str を loads に渡すので正しい。4つ実行して C だけエラーを確認。", "concerns": []}
+]

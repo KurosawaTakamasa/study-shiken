@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0039",
+  "exam": "pyj",
+  "domain": 2,
+  "topic": "import の書き方",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "PEP 8 の import の書き方として，適切なものはどれですか。",
+  "choices": [
+    "import os, sys のように，複数のモジュールを1行にまとめて書く。",
+    "from モジュール import * を使い，必要な名前をまとめて取りこむ。",
+    "サードパーティのパッケージを先に，標準ライブラリのモジュールを後に書く。",
+    "標準ライブラリ，サードパーティ，自作のものの順にグループに分け，間に空行を入れる。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0049",
+  "exam": "pyj",
+  "domain": 4,
+  "topic": "classmethod と staticmethod の呼び出し",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "class Shape:\n    sides = 0\n\n    @classmethod\n    def make(cls):\n        return cls()\n\n    @staticmethod\n    def area(w, h):\n        return w * h\n\n    def __repr__(self):\n        return f\"{type(self).__name__}({self.sides})\"\n\nclass Tri(Shape):\n    sides = 3\n\nprint(Tri.make(), Tri().area(2, 3))"
+  },
+  "choices": [
+    "Shape(0) 6",
+    "Tri(0) 6",
+    "Shape(3) 6",
+    "Tri(3) 6"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

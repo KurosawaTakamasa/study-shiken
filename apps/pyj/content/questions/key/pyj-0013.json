@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0013",
+  "answer": [
+    "C"
+  ],
+  "explanation": "引数の並びの / より前は位置専用引数で，名前を付けて渡せません。* より後ろはキーワード専用引数で，名前を付けて渡す必要があります。間の b はどちらの渡し方でもかまいません。a=1 と名前を付けて渡すと TypeError になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "引数の並びの **/ より前は位置専用**（名前を付けて渡せない），**\\* より後ろはキーワード専用**（名前を付けて渡す），間はどちらでもかまいません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "a は位置で，b は位置で，c は名前で渡しているので 6 と出る。"
+        ],
+        [
+          "B",
+          "×",
+          "b は位置でも名前でも渡せるので，b=2 でもよい。6 と出る。"
+        ],
+        [
+          "C",
+          "◯",
+          "a は / より前の位置専用引数なので，a=1 と名前で渡すと TypeError になる。"
+        ],
+        [
+          "D",
+          "×",
+          "キーワード引数どうしの順番は自由なので，c=3, b=2 でもよい。6 と出る。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "def f(位置専用, /, どちらでも, *, キーワード専用)。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "a は位置で，b は位置で，c は名前で渡しているので 6 と出る。"
+    ],
+    [
+      "B",
+      "b は位置でも名前でも渡せるので，b=2 でもよい。6 と出る。"
+    ],
+    [
+      "C",
+      "a は / より前の位置専用引数なので，a=1 と名前で渡すと TypeError になる。"
+    ],
+    [
+      "D",
+      "キーワード引数どうしの順番は自由なので，c=3, b=2 でもよい。6 と出る。"
+    ]
+  ],
+  "syllabus": "pyj-3.4",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/tutorial/controlflow.html#special-parameters",
+      "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "def f(a, /, b, *, c):\n    return a + b + c\n\nprint(f(1, 2, c=3))",
+      "stdout": "6"
+    },
+    {
+      "label": "B",
+      "code": "def f(a, /, b, *, c):\n    return a + b + c\n\nprint(f(1, b=2, c=3))",
+      "stdout": "6"
+    },
+    {
+      "label": "C",
+      "code": "def f(a, /, b, *, c):\n    return a + b + c\n\nprint(f(a=1, b=2, c=3))",
+      "error": "TypeError"
+    },
+    {
+      "label": "D",
+      "code": "def f(a, /, b, *, c):\n    return a + b + c\n\nprint(f(1, c=3, b=2))",
+      "stdout": "6"
+    }
+  ]
+}

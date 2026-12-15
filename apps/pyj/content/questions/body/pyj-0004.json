@@ -4,7 +4,7 @@
   "domain": 7,
   "topic": "datetime で作れない日付",
   "level": "basic",
-  "status": "draft",
+  "status": "reviewed",
   "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
   "code": {
     "lang": "python",

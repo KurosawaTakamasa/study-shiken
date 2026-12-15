@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0054",
+  "answer": [
+    "B"
+  ],
+  "explanation": "isinstance() はサブクラスのインスタンスも True にします。type(s) は s を作ったクラス Sub を返すので，type(s) is Base は False です。issubclass の第2引数にはクラスのタプルを書け，どれか1つに当てはまれば True になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`isinstance()` は**サブクラスのインスタンスも True** にします。`type(s)` は s を作ったクラスそのもの（Sub）を返すので，`type(s) is Base` は False です。isinstance・issubclass の第2引数には**クラスのタプル**も書け，どれか1つに当てはまれば True です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "type(s) は Sub なので，type(s) is Base は False になる。"
+        ],
+        [
+          "B",
+          "◯",
+          "isinstance は継承をたどって True，type の比べ方は False，issubclass はタプルの Base に当てはまって True となり正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "Sub は Base のサブクラスなので，isinstance(s, Base) は True になる。"
+        ],
+        [
+          "D",
+          "×",
+          "タプルで渡したときは，どれか1つに当てはまれば True になる。Sub は Base のサブクラス。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "継承も含めて調べる → isinstance・issubclass。クラスそのものを比べる → type(x) is クラス。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "type(s) は Sub なので，type(s) is Base は False になる。"
+    ],
+    [
+      "B",
+      "isinstance は継承をたどって True，type の比べ方は False，issubclass はタプルの Base に当てはまって True となり正しい。"
+    ],
+    [
+      "C",
+      "Sub は Base のサブクラスなので，isinstance(s, Base) は True になる。"
+    ],
+    [
+      "D",
+      "タプルで渡したときは，どれか1つに当てはまれば True になる。Sub は Base のサブクラス。"
+    ]
+  ],
+  "syllabus": "pyj-4.5",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/functions.html#isinstance",
+      "https://docs.python.org/3.14/library/functions.html#issubclass",
+      "https://docs.python.org/3.14/library/functions.html#type"
+    ]
+  },
+  "run": [
+    {
+      "code": "class Base:\n    pass\n\nclass Sub(Base):\n    pass\n\ns = Sub()\nprint(isinstance(s, Base), type(s) is Base, issubclass(Sub, (int, Base)))",
+      "stdout": "True False True"
+    }
+  ]
+}

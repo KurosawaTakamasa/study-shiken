@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0079",
+  "answer": [
+    "D"
+  ],
+  "explanation": "tzinfo のない naive な a と，tzinfo のある aware な b は，引き算や大小の比べ（< など）をすると TypeError になります。== だけはエラーにならず，naive と aware は常に等しくない（False）とされます。 A は，naive と aware の == はエラーにならず，False になる。 B は，aware な b を UTC+9 の時刻に直すので，2027-01-01 09:00:00+09:00 になる。エラーにならない。 C は，replace で a にも UTC を付けると両方 aware になるので，差の 9:00:00 が求まる。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "tzinfo のない **naive** な a と，tzinfo のある **aware** な b は，**引き算や大小の比べ（< など）をすると TypeError** になります。== だけはエラーにならず，naive と aware は**常に等しくない（False）**とされます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "naive と aware の == はエラーにならず，False になる。"
+        ],
+        [
+          "B",
+          "×",
+          "aware な b を UTC+9 の時刻に直すので，2027-01-01 09:00:00+09:00 になる。エラーにならない。"
+        ],
+        [
+          "C",
+          "×",
+          "replace で a にも UTC を付けると両方 aware になるので，差の 9:00:00 が求まる。"
+        ],
+        [
+          "D",
+          "◯",
+          "naive と aware の引き算はできないので，TypeError になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "naive と aware：== は False，< や - は TypeError。計算する前にどちらかにそろえる（replace(tzinfo=…) や astimezone()）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "naive と aware の == はエラーにならず，False になる。"
+    ],
+    [
+      "B",
+      "aware な b を UTC+9 の時刻に直すので，2027-01-01 09:00:00+09:00 になる。エラーにならない。"
+    ],
+    [
+      "C",
+      "replace で a にも UTC を付けると両方 aware になるので，差の 9:00:00 が求まる。"
+    ],
+    [
+      "D",
+      "naive と aware の引き算はできないので，TypeError になる。"
+    ]
+  ],
+  "syllabus": "pyj-8.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/datetime.html#aware-and-naive-objects",
+      "https://docs.python.org/3.14/library/datetime.html#datetime-objects"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "from datetime import datetime, timedelta, timezone\n\na = datetime(2027, 1, 1, 9, 0)\nb = datetime(2027, 1, 1, 0, 0, tzinfo=timezone.utc)\nprint(a == b)",
+      "stdout": "False"
+    },
+    {
+      "label": "B",
+      "code": "from datetime import datetime, timedelta, timezone\n\na = datetime(2027, 1, 1, 9, 0)\nb = datetime(2027, 1, 1, 0, 0, tzinfo=timezone.utc)\nprint(b.astimezone(timezone(timedelta(hours=9))))",
+      "stdout": "2027-01-01 09:00:00+09:00"
+    },
+    {
+      "label": "C",
+      "code": "from datetime import datetime, timedelta, timezone\n\na = datetime(2027, 1, 1, 9, 0)\nb = datetime(2027, 1, 1, 0, 0, tzinfo=timezone.utc)\nprint(a.replace(tzinfo=timezone.utc) - b)",
+      "stdout": "9:00:00"
+    },
+    {
+      "label": "D",
+      "code": "from datetime import datetime, timedelta, timezone\n\na = datetime(2027, 1, 1, 9, 0)\nb = datetime(2027, 1, 1, 0, 0, tzinfo=timezone.utc)\nprint(a - b)",
+      "error": "TypeError"
+    }
+  ]
+}

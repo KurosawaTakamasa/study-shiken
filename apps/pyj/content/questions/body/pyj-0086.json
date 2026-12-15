@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0086",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "sorted の key と安定ソート",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "words = [\"pear\", \"fig\", \"apple\", \"kiwi\", \"plum\"]\nprint(sorted(words, key=len))"
+  },
+  "choices": [
+    "['fig', 'kiwi', 'pear', 'plum', 'apple']",
+    "['fig', 'pear', 'kiwi', 'plum', 'apple']",
+    "['apple', 'pear', 'kiwi', 'plum', 'fig']",
+    "['apple', 'fig', 'kiwi', 'pear', 'plum']"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

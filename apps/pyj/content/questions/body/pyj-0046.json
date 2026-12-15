@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0046",
+  "exam": "pyj",
+  "domain": 4,
+  "topic": "クラス変数に入れたリストの共有",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "class Bag:\n    items = []\n\n    def add(self, x):\n        self.items.append(x)\n\na = Bag()\nb = Bag()\na.add(1)\nb.add(2)\nprint(a.items, len(Bag.items))"
+  },
+  "choices": [
+    "[1] 1",
+    "[1, 2] 2",
+    "[1] 0",
+    "[1, 2] 0"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

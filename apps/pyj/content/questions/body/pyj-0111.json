@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0111",
+  "exam": "pyj",
+  "domain": 10,
+  "topic": "TemporaryFile のモード",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの実行結果が「abc」になるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import tempfile\n\nwith tempfile.TemporaryFile(【1】) as f:\n    f.write(\"abc\")\n    f.seek(0)\n    print(f.read())"
+  },
+  "choices": [
+    "mode=\"w\"",
+    "mode=\"w+b\"",
+    "mode=\"w+\"",
+    "encoding=\"utf-8\""
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

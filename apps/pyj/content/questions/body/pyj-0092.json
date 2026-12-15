@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0092",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "groupby は続く要素だけをまとめる",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from itertools import groupby\n\ndata = \"aabbbac\"\nprint([(k, len(list(g))) for k, g in groupby(data)])"
+  },
+  "choices": [
+    "[('a', 3), ('b', 3), ('c', 1)]",
+    "[('a', 2), ('b', 3), ('c', 1)]",
+    "[('a', 1), ('b', 1), ('a', 1), ('c', 1)]",
+    "[('a', 2), ('b', 3), ('a', 1), ('c', 1)]"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

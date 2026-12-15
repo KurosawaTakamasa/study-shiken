@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0107",
+  "answer": [
+    "A"
+  ],
+  "explanation": "パスのオブジェクトに / 演算子で文字列をつなぐと，区切りを入れた新しいパスになります。with_suffix は最後の拡張子を置き換えた新しいパスを返します。parent は親のパス data/2027 で，その name は最後の部分の 2027 です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "パスに **/ 演算子**で名前をつなぐと，区切りを入れた新しいパスになります。`with_suffix` は拡張子を**置き換え**，`parent` は**親のパス**を返します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "拡張子が .csv に置き換わり，親 data/2027 の name は 2027 なので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "with_suffix は拡張子を足すのではなく，今の拡張子（.txt）を置き換える。"
+        ],
+        [
+          "C",
+          "×",
+          "parent は data/2027 だが，その name をとっているので最後の部分の 2027 になる。"
+        ],
+        [
+          "D",
+          "×",
+          "/ 演算子は文字列をそのままつなぐのではなく，区切りの / を入れてつなぐ。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "パス / \"名前\" でつなぐ。with_suffix は拡張子の置き換え（元のパスは変わらず，新しいパスを返す）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "拡張子が .csv に置き換わり，親 data/2027 の name は 2027 なので正しい。"
+    ],
+    [
+      "B",
+      "with_suffix は拡張子を足すのではなく，今の拡張子（.txt）を置き換える。"
+    ],
+    [
+      "C",
+      "parent は data/2027 だが，その name をとっているので最後の部分の 2027 になる。"
+    ],
+    [
+      "D",
+      "/ 演算子は文字列をそのままつなぐのではなく，区切りの / を入れてつなぐ。"
+    ]
+  ],
+  "syllabus": "pyj-11.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/pathlib.html#operators",
+      "https://docs.python.org/3.14/library/pathlib.html#pathlib.PurePath.with_suffix",
+      "https://docs.python.org/3.14/library/pathlib.html#pathlib.PurePath.parent"
+    ]
+  },
+  "run": [
+    {
+      "code": "from pathlib import PurePosixPath\n\np = PurePosixPath(\"data\") / \"2027\" / \"log.txt\"\nprint(p.with_suffix(\".csv\"), p.parent.name)",
+      "stdout": "data/2027/log.csv 2027"
+    }
+  ]
+}

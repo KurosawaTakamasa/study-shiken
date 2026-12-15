@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0165",
+  "exam": "pyj",
+  "domain": 15,
+  "topic": "file_digest でファイルのハッシュ値を求める",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの実行結果が「True」になるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import hashlib\n\nwith open(\"data.txt\", \"wb\") as f:\n    f.write(b\"hello\")\nwith open(\"data.txt\", \"rb\") as f:\n    d = 【1】\nprint(d.hexdigest() == hashlib.sha256(b\"hello\").hexdigest())"
+  },
+  "choices": [
+    "hashlib.file_digest(f, \"sha256\")",
+    "hashlib.sha256(f)",
+    "hashlib.file_digest(f, \"sha256\").hexdigest()",
+    "hashlib.file_digest(\"data.txt\", \"sha256\")"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

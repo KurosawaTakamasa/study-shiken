@@ -1,0 +1,12 @@
+[
+  {"id": "pyj-0066", "answer": ["C"], "confidence": "high", "reasoning": "strip() で両端の空白だけが消え \"a,b,,c\"。split(\",\") は連続した区切りの間に空文字列を残すので ['a', 'b', '', 'c']。A は空文字列を消している（引数なしの split と混同）。B は strip が効いていない。D は分割していない。3.14 で実行して一致。", "concerns": []},
+  {"id": "pyj-0067", "answer": ["A"], "confidence": "high", "reasoning": "safe_substitute は足りないキーのプレースホルダーを元の形のまま残すので ${price} が残る。B は形が変わっている。C・D のように空や None にはならない（substitute なら KeyError）。3.14 で実行して一致。", "concerns": []},
+  {"id": "pyj-0068", "answer": ["D"], "confidence": "high", "reasoning": "幅8・右寄せ・小数点以下2桁は >8.2f で \"    3.14\"。A は型なしの精度2で有効数字2桁の \"3.1\" になる。B は左寄せ、C は中央寄せ。3.14 で4つとも実行して D だけが [    3.14]。", "concerns": []},
+  {"id": "pyj-0069", "answer": ["B"], "confidence": "high", "reasoning": "{name=} は式の文字と repr を出すので name='Py'。{name:*^{width}} は入れ子の幅6で * を詰めて中央寄せ → **Py**。A は repr でない、C は式の文字がない、D は右寄せ。3.14 で実行して一致。", "concerns": []},
+  {"id": "pyj-0070", "answer": ["B"], "confidence": "high", "reasoning": "t-string（PEP 750）の結果は string.templatelib.Template で、strings と interpolations を別々に持つ。A は誤り（str にならない）。C は誤り（式は評価され value に入る）。D は誤り（str() は Template(...) の表現になり、置き換えはしない）。3.14 で type と str() を確かめた。", "concerns": []},
+  {"id": "pyj-0071", "answer": ["A"], "confidence": "high", "reasoning": "Template を for で回すと空でない文字列部分と Interpolation が順に出る（'Hi ', Interpolation, '!'）。Interpolation の value は評価済みの 'Ann' なので Hi <Ann>!。B は expression と取り違え、C・D は Interpolation の処理を無視している。3.14 で実行して一致。", "concerns": []},
+  {"id": "pyj-0072", "answer": ["D"], "confidence": "high", "reasoning": "グループが1つの findall はそのグループの文字列のリストを返すので ['03', '090']。A はグループなしの場合、B はタプルにならない（グループ2つ以上のとき）、C は search の考え方で1件だけ。3.14 で実行して一致。", "concerns": []},
+  {"id": "pyj-0073", "answer": ["C"], "confidence": "high", "reasoning": "最短一致 .+? とグループで ['A', 'B']。A は最長一致で ['A</b><b>B']。B はグループがないのでタグごと返る。D は最初の1件だけのタプル ('A',)。3.14 で4つとも実行して C だけが一致。", "concerns": []},
+  {"id": "pyj-0074", "answer": ["A"], "confidence": "high", "reasoning": "s は ﾊ・ﾟ・ｲ・ｿ・ﾝ・３ の6文字。NFKC で半角カナは全角になり ﾊ+ﾟ は合成済みの パ 1文字、全角３は半角3になる → パイソン3 の5文字。B は数字が全角のまま、C はカナが変わっていない、D は元の長さが違う。3.14 で実行して一致。", "concerns": []},
+  {"id": "pyj-0075", "answer": ["B"], "confidence": "high", "reasoning": "NFD で が は か＋結合用の濁点の2文字に分解されるので長さ 1 と 2、== は False。NFC で再び合成すると元と等しく True。3.14 で実行して一致。", "concerns": []}
+]

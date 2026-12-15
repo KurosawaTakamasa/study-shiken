@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0160",
+  "answer": [
+    "B"
+  ],
+  "explanation": "randbelow(n) は 0 以上 n 未満の整数を返すので，n が 0 だと ValueError になります。choice は並びから1つ選び，token_bytes(8) は8バイト，SystemRandom().random() は 1 未満の数を返します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`randbelow(n)` は **0 以上 n 未満**の整数を返します。n が 0 だと選べる整数がないので **ValueError** になります。ほかの3つは，乱数の中身は変わっても出力は毎回同じです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "choice は並びから1つを選ぶので，選んだ文字は必ず \"abc\" に入っていて True と出る。"
+        ],
+        [
+          "B",
+          "◯",
+          "0 以上 0 未満の整数はないので，ValueError になる。これが正解。"
+        ],
+        [
+          "C",
+          "×",
+          "token_bytes(8) は8バイトの bytes を返すので，8 と出る。"
+        ],
+        [
+          "D",
+          "×",
+          "SystemRandom は OS の乱数を使う random.Random の仲間で，random() は 0 以上 1 未満の数を返すので True と出る。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "randbelow(n) → 0〜n-1 の整数（n は正の数）。choice(並び) → 1つ選ぶ。SystemRandom → OS の乱数を使う Random。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "choice は並びから1つを選ぶので，選んだ文字は必ず \"abc\" に入っていて True と出る。"
+    ],
+    [
+      "B",
+      "0 以上 0 未満の整数はないので，ValueError になる。これが正解。"
+    ],
+    [
+      "C",
+      "token_bytes(8) は8バイトの bytes を返すので，8 と出る。"
+    ],
+    [
+      "D",
+      "SystemRandom は OS の乱数を使う random.Random の仲間で，random() は 0 以上 1 未満の数を返すので True と出る。"
+    ]
+  ],
+  "syllabus": "pyj-18.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/secrets.html#random-numbers",
+      "https://docs.python.org/3.14/library/random.html#random.SystemRandom"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "import secrets\n\nprint(secrets.choice(\"abc\") in \"abc\")",
+      "stdout": "True"
+    },
+    {
+      "label": "B",
+      "code": "import secrets\n\nprint(secrets.randbelow(0))",
+      "error": "ValueError"
+    },
+    {
+      "label": "C",
+      "code": "import secrets\n\nprint(len(secrets.token_bytes(8)))",
+      "stdout": "8"
+    },
+    {
+      "label": "D",
+      "code": "import secrets\n\nprint(secrets.SystemRandom().random() < 1)",
+      "stdout": "True"
+    }
+  ]
+}

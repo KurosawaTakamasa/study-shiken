@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0161",
+  "exam": "pyj",
+  "domain": 15,
+  "topic": "digest と hexdigest の長さ",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import hashlib\n\nh = hashlib.sha256(b\"abc\")\nprint(len(h.digest()), len(h.hexdigest()))"
+  },
+  "choices": [
+    "64 32",
+    "32 32",
+    "32 64",
+    "256 64"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

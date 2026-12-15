@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0109",
+  "exam": "pyj",
+  "domain": 10,
+  "topic": "write_text の戻り値とファイルの大きさ",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from pathlib import Path\n\np = Path(\"memo.txt\")\nn = p.write_text(\"あいう\", encoding=\"utf-8\")\nprint(n, p.stat().st_size, p.exists(), Path(\"none.txt\").exists())"
+  },
+  "choices": [
+    "9 9 True False",
+    "3 9 True False",
+    "3 3 True False",
+    "3 9 True None"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

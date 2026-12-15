@@ -1,0 +1,17 @@
+{
+  "id": "pyj-0029",
+  "exam": "pyj",
+  "domain": 1,
+  "topic": "venv で仮想環境を作るコマンド",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "標準ライブラリの venv を使って，今のディレクトリに .venv という名前の仮想環境を作りたい。正しいコマンドはどれですか。",
+  "choices": [
+    "python -m pip install .venv",
+    "source .venv/bin/activate",
+    "python -m venv .venv",
+    "python -m pip venv .venv"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

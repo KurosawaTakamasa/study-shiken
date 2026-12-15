@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0152",
+  "answer": [
+    "D"
+  ],
+  "explanation": "レベルは低い順に DEBUG（10）・INFO（20）・WARNING（30）・ERROR（40）・CRITICAL（50） です。basicConfig に level を渡していないので，ルートロガーのレベルは既定の WARNING のままで，WARNING 以上だけが出力されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "レベルは低い順に **DEBUG（10）・INFO（20）・WARNING（30）・ERROR（40）・CRITICAL（50）** です。basicConfig に level を渡していないので，ルートロガーのレベルは**既定の WARNING** のままで，WARNING 以上だけが出力されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "WARNING も既定のレベル以上なので出力される。"
+        ],
+        [
+          "B",
+          "×",
+          "INFO は既定のレベルの WARNING より低いので，出力されない。"
+        ],
+        [
+          "C",
+          "×",
+          "level を渡していないので，レベルは既定の WARNING のまま。DEBUG と INFO は出力されない。"
+        ],
+        [
+          "D",
+          "◯",
+          "WARNING 以上の warning と error だけが，format のとおり「レベル名:メッセージ」で出力されるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "既定のレベルは WARNING。DEBUG・INFO も出したいときは basicConfig(level=logging.DEBUG) などとする。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "WARNING も既定のレベル以上なので出力される。"
+    ],
+    [
+      "B",
+      "INFO は既定のレベルの WARNING より低いので，出力されない。"
+    ],
+    [
+      "C",
+      "level を渡していないので，レベルは既定の WARNING のまま。DEBUG と INFO は出力されない。"
+    ],
+    [
+      "D",
+      "WARNING 以上の warning と error だけが，format のとおり「レベル名:メッセージ」で出力されるので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-17.4",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/logging.html#logging-levels",
+      "https://docs.python.org/3.14/library/logging.html#logging.basicConfig",
+      "https://docs.python.org/3.14/howto/logging.html#a-simple-example"
+    ]
+  },
+  "run": [
+    {
+      "code": "import logging, sys\n\nlogging.basicConfig(stream=sys.stdout,\n                    format=\"%(levelname)s:%(message)s\")\nlogging.debug(\"d\")\nlogging.info(\"i\")\nlogging.warning(\"w\")\nlogging.error(\"e\")",
+      "stdout": "WARNING:w\nERROR:e"
+    }
+  ]
+}

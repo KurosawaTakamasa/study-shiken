@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0134",
+  "exam": "pyj",
+  "domain": 12,
+  "topic": "b64encode とパディング",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import base64\n\nprint(base64.b64encode(b\"Hi!\"), base64.b64encode(b\"Hi\"))"
+  },
+  "choices": [
+    "b'SGkh' b'SGk='",
+    "SGkh SGk=",
+    "b'SGkh' b'SGk'",
+    "b'SGkh' b'SGk=='"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

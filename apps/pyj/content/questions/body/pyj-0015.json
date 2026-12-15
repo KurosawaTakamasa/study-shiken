@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0015",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "辞書を ** で展開して引数に渡す",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの実行結果が「12」になるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def area(width, height):\n    return width * height\n\nsize = {\"width\": 3, \"height\": 4}\nprint(area(【1】))"
+  },
+  "choices": [
+    "*size",
+    "**size",
+    "size",
+    "**size.values()"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

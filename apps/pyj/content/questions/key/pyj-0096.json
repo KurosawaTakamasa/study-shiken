@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0096",
+  "answer": [
+    "B"
+  ],
+  "explanation": "os.makedirs は途中のフォルダもまとめて作る関数です。作ろうとするフォルダがすでにあると FileExistsError になりますが，exist_ok=True を渡すとエラーにせずに進みます。os.mkdir は1段だけ作る関数で，親のフォルダ data があれば作れます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`os.makedirs` は**途中のフォルダもまとめて**作ります。作ろうとするフォルダが**すでにあると FileExistsError** になり，`exist_ok=True` を渡したときだけエラーにせずに進みます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "exist_ok=True なので，data/logs がすでにあってもエラーにならず ok と出る。"
+        ],
+        [
+          "B",
+          "◯",
+          "data/logs は3行めで作ってあるので，FileExistsError になる。"
+        ],
+        [
+          "C",
+          "×",
+          "data は作ってあり，data/tmp はまだないので作れる。"
+        ],
+        [
+          "D",
+          "×",
+          "os.mkdir は1段だけ作る。親の data があるので data/cache を作れる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "makedirs は途中もまとめて作る（すでにあると FileExistsError，exist_ok=True で無視）。mkdir は1段だけ（親がないと FileNotFoundError）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "exist_ok=True なので，data/logs がすでにあってもエラーにならず ok と出る。"
+    ],
+    [
+      "B",
+      "data/logs は3行めで作ってあるので，FileExistsError になる。"
+    ],
+    [
+      "C",
+      "data は作ってあり，data/tmp はまだないので作れる。"
+    ],
+    [
+      "D",
+      "os.mkdir は1段だけ作る。親の data があるので data/cache を作れる。"
+    ]
+  ],
+  "syllabus": "pyj-10.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/os.html#os.makedirs",
+      "https://docs.python.org/3.14/library/os.html#os.mkdir"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "import os\n\nos.makedirs(\"data/logs\")\nos.makedirs(\"data/logs\", exist_ok=True)\nprint(\"ok\")",
+      "stdout": "ok"
+    },
+    {
+      "label": "B",
+      "code": "import os\n\nos.makedirs(\"data/logs\")\nos.makedirs(\"data/logs\")\nprint(\"ok\")",
+      "error": "FileExistsError"
+    },
+    {
+      "label": "C",
+      "code": "import os\n\nos.makedirs(\"data/logs\")\nos.makedirs(\"data/tmp\")\nprint(\"ok\")",
+      "stdout": "ok"
+    },
+    {
+      "label": "D",
+      "code": "import os\n\nos.makedirs(\"data/logs\")\nos.mkdir(\"data/cache\")\nprint(\"ok\")",
+      "stdout": "ok"
+    }
+  ]
+}

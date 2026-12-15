@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0151",
+  "answer": [
+    "B"
+  ],
+  "explanation": "timeit.timeit() は，setup を最初に1回だけ実行し，そのあと文を number 回実行して，その合計の時間を float で返します。globals=globals() なので，どちらも同じリスト calls に追加します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`timeit.timeit()` は，**setup を最初に1回**だけ実行し，そのあと**文を number 回**実行して，その合計の時間を **float** で返します。globals=globals() なので，どちらも同じリスト calls に追加します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "setup は number 回ごとではなく，計る前に1回だけ実行される。0 は1つになる。"
+        ],
+        [
+          "B",
+          "◯",
+          "setup で 0 が1つ，文で 1 が4つ追加され，戻り値は合計の秒数の float なので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "setup も実行されるので，0 が1つ追加される。"
+        ],
+        [
+          "D",
+          "×",
+          "timeit() の戻り値は合計の秒数の float。リストを返すのは timeit.repeat()。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "setup は1回，文は number 回。戻り値は合計の秒数（float）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "setup は number 回ごとではなく，計る前に1回だけ実行される。0 は1つになる。"
+    ],
+    [
+      "B",
+      "setup で 0 が1つ，文で 1 が4つ追加され，戻り値は合計の秒数の float なので正しい。"
+    ],
+    [
+      "C",
+      "setup も実行されるので，0 が1つ追加される。"
+    ],
+    [
+      "D",
+      "timeit() の戻り値は合計の秒数の float。リストを返すのは timeit.repeat()。"
+    ]
+  ],
+  "syllabus": "pyj-17.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/timeit.html#timeit.timeit",
+      "https://docs.python.org/3.14/library/timeit.html#timeit.Timer.timeit"
+    ]
+  },
+  "run": [
+    {
+      "code": "import timeit\n\ncalls = []\nt = timeit.timeit(\"calls.append(1)\", setup=\"calls.append(0)\",\n                  number=4, globals=globals())\nprint(calls.count(0), calls.count(1), type(t).__name__)",
+      "stdout": "1 4 float"
+    }
+  ]
+}

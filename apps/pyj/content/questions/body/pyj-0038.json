@@ -1,0 +1,17 @@
+{
+  "id": "pyj-0038",
+  "exam": "pyj",
+  "domain": 2,
+  "topic": "注釈と既定値のある引数の空白",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "引数に型の注釈と既定値の両方を書くとき，PEP 8 に合っている書き方はどれですか。",
+  "choices": [
+    "def munge(sep: str=\",\") -> str:",
+    "def munge(sep: str = \",\") -> str:",
+    "def munge(sep:str = \",\")->str:",
+    "def munge(sep : str = \",\") -> str:"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

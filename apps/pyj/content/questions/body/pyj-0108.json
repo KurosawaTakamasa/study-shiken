@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0108",
+  "exam": "pyj",
+  "domain": 10,
+  "topic": "Path.glob と Path.rglob",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "空のフォルダの中で次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from pathlib import Path\n\nfor name in [\"a.py\", \"b.txt\", \"src/c.py\", \"src/sub/d.py\"]:\n    path = Path(name)\n    path.parent.mkdir(parents=True, exist_ok=True)\n    path.touch()\n\nprint([p.as_posix() for p in Path(\".\").glob(\"*.py\")], len(list(Path(\".\").rglob(\"*.py\"))))"
+  },
+  "choices": [
+    "['a.py', 'src/c.py'] 3",
+    "['a.py'] 1",
+    "['./a.py'] 3",
+    "['a.py'] 3"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

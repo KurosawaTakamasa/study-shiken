@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0118",
+  "answer": [
+    "A"
+  ],
+  "explanation": "csv.writer の既定は，区切り文字などを含むフィールドだけを「\"」で囲み（QUOTE_MINIMAL），行の終わりに \\r\\n を書きます。None は空文字列として書かれ，数値は str に変換されます。そのため 'a,\"b,c\"\\r\\n1,\\r\\n' になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`csv.writer` の既定は，**カンマなどを含むフィールドだけを「\"」で囲み**（QUOTE_MINIMAL），**行の終わりに \\r\\n** を書きます。**None は空文字列**，数値は文字列に変換されます。\\r\\n を書くので，ファイルに書くときは newline=\"\" で開きます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "カンマを含むフィールドだけが「\"」で囲まれ，None は空文字列，行の終わりは \\r\\n になるので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "行の終わりの既定（lineterminator）は \\n ではなく \\r\\n。"
+        ],
+        [
+          "C",
+          "×",
+          "カンマを含むフィールドは「\"」で囲まれる。また None は文字列の None ではなく空文字列で書かれる。"
+        ],
+        [
+          "D",
+          "×",
+          "すべてのフィールドを囲むのは quoting=csv.QUOTE_ALL を指定したとき。既定（QUOTE_MINIMAL）は必要なときだけ囲む。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "writer の既定：必要なときだけ「\"」で囲む・行の終わりは \\r\\n・None は空文字列。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "カンマを含むフィールドだけが「\"」で囲まれ，None は空文字列，行の終わりは \\r\\n になるので正しい。"
+    ],
+    [
+      "B",
+      "行の終わりの既定（lineterminator）は \\n ではなく \\r\\n。"
+    ],
+    [
+      "C",
+      "カンマを含むフィールドは「\"」で囲まれる。また None は文字列の None ではなく空文字列で書かれる。"
+    ],
+    [
+      "D",
+      "すべてのフィールドを囲むのは quoting=csv.QUOTE_ALL を指定したとき。既定（QUOTE_MINIMAL）は必要なときだけ囲む。"
+    ]
+  ],
+  "syllabus": "pyj-13.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/csv.html#csv.writer",
+      "https://docs.python.org/3.14/library/csv.html#csv.QUOTE_MINIMAL",
+      "https://docs.python.org/3.14/library/csv.html#csv.Dialect.lineterminator"
+    ]
+  },
+  "run": [
+    {
+      "code": "import csv\nimport io\n\nf = io.StringIO()\nw = csv.writer(f)\nw.writerow([\"a\", \"b,c\"])\nw.writerow([1, None])\nprint(repr(f.getvalue()))",
+      "stdout": "'a,\"b,c\"\\r\\n1,\\r\\n'"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0118",
+  "exam": "pyj",
+  "domain": 11,
+  "topic": "csv.writer の既定の書き方",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import csv\nimport io\n\nf = io.StringIO()\nw = csv.writer(f)\nw.writerow([\"a\", \"b,c\"])\nw.writerow([1, None])\nprint(repr(f.getvalue()))"
+  },
+  "choices": [
+    "'a,\"b,c\"\\r\\n1,\\r\\n'",
+    "'a,\"b,c\"\\n1,\\n'",
+    "'a,b,c\\r\\n1,None\\r\\n'",
+    "'\"a\",\"b,c\"\\r\\n\"1\",\"\"\\r\\n'"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

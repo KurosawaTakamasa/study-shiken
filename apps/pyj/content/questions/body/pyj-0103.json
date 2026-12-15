@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0103",
+  "exam": "pyj",
+  "domain": 9,
+  "topic": "argparse の位置引数と type・default",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import argparse\n\np = argparse.ArgumentParser()\np.add_argument(\"name\")\np.add_argument(\"--count\", type=int, default=1)\na = p.parse_args([\"sato\", \"--count\", \"3\"])\nprint(a.name, a.count * 2)"
+  },
+  "choices": [
+    "sato 33",
+    "sato 2",
+    "3 6",
+    "sato 6"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

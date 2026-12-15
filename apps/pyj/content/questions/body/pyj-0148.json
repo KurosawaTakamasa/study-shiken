@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0148",
+  "exam": "pyj",
+  "domain": 14,
+  "topic": "breakpoint() と PYTHONBREAKPOINT",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "組み込み関数 breakpoint() の説明として，正しいものはどれですか。",
+  "choices": [
+    "breakpoint() を使うには，先に import pdb を書いておく必要がある。",
+    "python に -O をつけて実行すると，breakpoint() は無視される。",
+    "環境変数 PYTHONBREAKPOINT を 0 にして実行すると，breakpoint() は何もせずに次の行へ進む。",
+    "breakpoint() で止まったあと q を入力すると，次の breakpoint() まで実行が続く。"
+  ],
+  "answerCount": 1
+}

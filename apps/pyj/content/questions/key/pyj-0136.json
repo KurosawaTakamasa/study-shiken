@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0136",
+  "answer": [
+    "C"
+  ],
+  "explanation": "doctest は >>> の行を対話モードと同じように実行し，そのとき表示されるはずの文字と，次の行に書いた期待する出力を文字として比べます。対話モードでは式の値は repr() で表示されるので，文字列は 'Hello, Py' のように一重引用符つきになります。成功すると TestResults(failed=0, attempted=1) だけが表示されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "doctest は `>>>` の行を**対話モードと同じように実行**し，そのとき表示されるはずの文字と，次の行に書いた**期待する出力を文字として比べます**。対話モードでは式の値は `repr()` で表示されるので，文字列は **'Hello, Py'** のように一重引用符つきになります。成功すると `TestResults(failed=0, attempted=1)` だけが表示されます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "対話モードでは，文字列の値は引用符つきで表示される。引用符のない Hello, Py は print() したときの表示なので一致せず，失敗する。"
+        ],
+        [
+          "B",
+          "×",
+          "repr() は，文字列の中に一重引用符がなければ一重引用符で囲む。二重引用符では文字が一致せず，失敗する。"
+        ],
+        [
+          "C",
+          "◯",
+          "対話モードで greet(\"Py\") を評価したときの表示と同じなので，成功する。"
+        ],
+        [
+          "D",
+          "×",
+          "期待する出力は式として計算されず，書いた文字のまま比べられる。'Hello, ' + 'Py' という文字は表示と一致せず，失敗する。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "doctest の期待する出力は「対話モードで表示されるとおり」に書く。式の値は repr() の形になる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "対話モードでは，文字列の値は引用符つきで表示される。引用符のない Hello, Py は print() したときの表示なので一致せず，失敗する。"
+    ],
+    [
+      "B",
+      "repr() は，文字列の中に一重引用符がなければ一重引用符で囲む。二重引用符では文字が一致せず，失敗する。"
+    ],
+    [
+      "C",
+      "対話モードで greet(\"Py\") を評価したときの表示と同じなので，成功する。"
+    ],
+    [
+      "D",
+      "期待する出力は式として計算されず，書いた文字のまま比べられる。'Hello, ' + 'Py' という文字は表示と一致せず，失敗する。"
+    ]
+  ],
+  "syllabus": "pyj-16.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/doctest.html#how-are-docstring-examples-recognized",
+      "https://docs.python.org/3.14/library/doctest.html#doctest.testmod"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "def greet(name):\n    \"\"\"\n    >>> greet(\"Py\")\n    Hello, Py\n    \"\"\"\n    return \"Hello, \" + name\n\nimport doctest\nprint(doctest.testmod())",
+      "stdout": "**********************************************************************\nFile \"<stdin>\", line 3, in __main__.greet\nFailed example:\n    greet(\"Py\")\nExpected:\n    Hello, Py\nGot:\n    'Hello, Py'\n**********************************************************************\n1 item had failures:\n   1 of   1 in __main__.greet\n***Test Failed*** 1 failure.\nTestResults(failed=1, attempted=1)"
+    },
+    {
+      "label": "B",
+      "code": "def greet(name):\n    \"\"\"\n    >>> greet(\"Py\")\n    \"Hello, Py\"\n    \"\"\"\n    return \"Hello, \" + name\n\nimport doctest\nprint(doctest.testmod())",
+      "stdout": "**********************************************************************\nFile \"<stdin>\", line 3, in __main__.greet\nFailed example:\n    greet(\"Py\")\nExpected:\n    \"Hello, Py\"\nGot:\n    'Hello, Py'\n**********************************************************************\n1 item had failures:\n   1 of   1 in __main__.greet\n***Test Failed*** 1 failure.\nTestResults(failed=1, attempted=1)"
+    },
+    {
+      "label": "C",
+      "code": "def greet(name):\n    \"\"\"\n    >>> greet(\"Py\")\n    'Hello, Py'\n    \"\"\"\n    return \"Hello, \" + name\n\nimport doctest\nprint(doctest.testmod())",
+      "stdout": "TestResults(failed=0, attempted=1)"
+    },
+    {
+      "label": "D",
+      "code": "def greet(name):\n    \"\"\"\n    >>> greet(\"Py\")\n    'Hello, ' + 'Py'\n    \"\"\"\n    return \"Hello, \" + name\n\nimport doctest\nprint(doctest.testmod())",
+      "stdout": "**********************************************************************\nFile \"<stdin>\", line 3, in __main__.greet\nFailed example:\n    greet(\"Py\")\nExpected:\n    'Hello, ' + 'Py'\nGot:\n    'Hello, Py'\n**********************************************************************\n1 item had failures:\n   1 of   1 in __main__.greet\n***Test Failed*** 1 failure.\nTestResults(failed=1, attempted=1)"
+    }
+  ]
+}

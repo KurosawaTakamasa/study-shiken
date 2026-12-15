@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0162",
+  "answer": [
+    "A"
+  ],
+  "explanation": "update() を分けて呼ぶと，渡したデータをつなげて1回で渡したのと同じハッシュ値になるので True です。digest_size はハッシュ値のバイト数で，SHA-256 は32です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`update()` を何回かに分けて呼ぶと，**渡したデータをつなげて1回で渡したのと同じ**ハッシュ値になります。`digest_size` はハッシュ値のバイト数で，SHA-256 は 32 です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "update(b\"py\") と update(b\"thon\") は b\"python\" を1回で渡すのと同じなので True，digest_size は 32 で正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "update を分けて呼んでも，つなげたデータのハッシュ値と同じになるので True になる。"
+        ],
+        [
+          "C",
+          "×",
+          "digest_size はバイト数なので 32。64 は hexdigest() の文字数。"
+        ],
+        [
+          "D",
+          "×",
+          "ハッシュ値は同じになり，digest_size も 32 なので，どちらも誤り。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "m.update(a); m.update(b) は m.update(a + b) と同じ。大きなデータは少しずつ update できる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "update(b\"py\") と update(b\"thon\") は b\"python\" を1回で渡すのと同じなので True，digest_size は 32 で正しい。"
+    ],
+    [
+      "B",
+      "update を分けて呼んでも，つなげたデータのハッシュ値と同じになるので True になる。"
+    ],
+    [
+      "C",
+      "digest_size はバイト数なので 32。64 は hexdigest() の文字数。"
+    ],
+    [
+      "D",
+      "ハッシュ値は同じになり，digest_size も 32 なので，どちらも誤り。"
+    ]
+  ],
+  "syllabus": "pyj-18.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/hashlib.html#hashlib.hash.update",
+      "https://docs.python.org/3.14/library/hashlib.html#hashlib.hash.digest_size"
+    ]
+  },
+  "run": [
+    {
+      "code": "import hashlib\n\na = hashlib.sha256()\na.update(b\"py\")\na.update(b\"thon\")\nb = hashlib.sha256(b\"python\")\nprint(a.hexdigest() == b.hexdigest(), a.digest_size)",
+      "stdout": "True 32"
+    }
+  ]
+}

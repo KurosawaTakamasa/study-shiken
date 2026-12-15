@@ -1,0 +1,74 @@
+{
+  "id": "pyj-0124",
+  "answer": [
+    "A"
+  ],
+  "explanation": "tomllib は TOML を読み込むためのモジュールです。tomllib.load はバイナリモード（\"rb\"）で開いたファイルを，tomllib.loads は文字列を受け取り，辞書を返します。テーブルは dict，配列は list になります。書き出す関数はありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`tomllib` は **TOML を読むだけ**のモジュールです。**load はバイナリモード（\"rb\"）のファイル**，**loads は str** を受け取り，辞書を返します。テーブルは **dict**，配列は **list** になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "load はバイナリモードで開いたファイル，loads は str を受け取るので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "tomllib は読み込みだけのモジュールで，書き出す関数はない。"
+        ],
+        [
+          "C",
+          "×",
+          "TOML の配列は list として読み込まれる。"
+        ],
+        [
+          "D",
+          "×",
+          "TOML のテーブルは dict として読み込まれる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "tomllib：load(\"rb\" のファイル)・loads(str)。読み込みだけで書き出しはない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "load はバイナリモードで開いたファイル，loads は str を受け取るので正しい。"
+    ],
+    [
+      "B",
+      "tomllib は読み込みだけのモジュールで，書き出す関数はない。"
+    ],
+    [
+      "C",
+      "TOML の配列は list として読み込まれる。"
+    ],
+    [
+      "D",
+      "TOML のテーブルは dict として読み込まれる。"
+    ]
+  ],
+  "syllabus": "pyj-13.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/tomllib.html#tomllib.load",
+      "https://docs.python.org/3.14/library/tomllib.html#tomllib.loads",
+      "https://docs.python.org/3.14/library/tomllib.html#conversion-table"
+    ]
+  }
+}
