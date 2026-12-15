@@ -23,6 +23,7 @@
 */
 
 import { Thumb } from "@study-shiken/ui/MobileParts";
+import { PhraseWrap } from "@study-shiken/ui/PhraseWrap";
 
 import { examHref, statusLabel, type ExamCategory, type ExamEntry } from "@/lib/exams";
 import { artMotifOfExam, examLook } from "@/lib/mypage-format";
@@ -56,8 +57,11 @@ function PickBody({ exam }: { exam: ExamEntry }) {
       <span className="flex flex-1 flex-col p-3 mob:p-0">
         {/* 試験名（折り返し方は下の ExamName の説明） */}
         <ExamName name={exam.name} />
-        {/* できることの1つめ（例：本番と同じ65問・90分の模擬試験）。どの試験かを見分ける手がかりになる */}
-        <span className="mt-1 text-xs leading-relaxed text-sub">{exam.features[0]}</span>
+        {/*
+          できることの1つめ（例：本番と同じ65問・90分の模擬試験）。どの試験かを見分ける手がかりになる。
+          PhraseWrap で文節の切れ目で折り返す（「模／擬試験」のように語の途中で折れないように。2026-12-16）
+        */}
+        <PhraseWrap text={exam.features[0]} className="mt-1 text-xs leading-relaxed text-sub" />
       </span>
     </>
   );
@@ -79,10 +83,11 @@ function ExamName({ name }: { name: string }) {
   const at = name.indexOf("（");
   if (at <= 0) {
     /*
-      word-break: auto-phrase ＝ 文節の切れ目で折り返す（「ソリューションアーキ／テクト」のように語の途中で折れないように。Chrome・Edge）。
-      対応していないブラウザ（Safari）では、ふつうの折り返しになる。
+      文節の切れ目で折り返す（「ソリューションアーキ／テクト」のように語の途中で折れないように）。
+      前は CSS の word-break: auto-phrase にしていたが、Chrome・Edge でしか効かず、Mac の Safari では語の途中で折れていた
+      （2026-12-16 開発者の指摘）。PhraseWrap はサーバーで文節の間に折り返しの印を入れるので、どのブラウザでも効く。
     */
-    return <span className={`${cls} [word-break:auto-phrase]`}>{name}</span>;
+    return <PhraseWrap text={name} className={cls} />;
   }
   return (
     <span className={cls}>

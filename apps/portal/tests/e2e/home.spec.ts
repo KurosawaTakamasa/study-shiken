@@ -122,8 +122,8 @@ test.describe("ログインしているとき", () => {
     const cards = member.locator("[data-testid^='home-exam-']");
     await expect(cards).toHaveCount(2);
     await expect(member.locator("ul > li")).toHaveCount(2);
-    // 紺の面のボタンは1つだけ（いちばん最近の試験の「続きを解く」）。ほかは白い面
-    await expect(page.getByTestId("home-resume-aif")).toHaveClass(/bg-navy/);
+    // 2026-12-16：どの行の「続きを解く」も白い面にそろえた（開発者の指摘「G検定だけボタンの色が違う」）
+    await expect(page.getByTestId("home-resume-aif")).not.toHaveClass(/bg-navy/);
     await expect(page.getByTestId("home-resume-fe")).not.toHaveClass(/bg-navy/);
     await expect(cards.nth(0)).toHaveAttribute("data-testid", "home-exam-aif");
     await expect(cards.nth(1)).toHaveAttribute("data-testid", "home-exam-fe");

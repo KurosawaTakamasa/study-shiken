@@ -15,6 +15,7 @@
     "./pwa": "./src/pwa.ts",
     "./InstallAppButton": "./src/InstallAppButton.tsx",
     "./JpPhrase": "./src/JpPhrase.tsx",
+    "./PhraseWrap": "./src/PhraseWrap.tsx",
     "./jp-phrase": "./src/jp-phrase.ts",
     "./PullToRefresh": "./src/PullToRefresh.tsx",
     "./leave-guard": "./src/leave-guard.ts",
