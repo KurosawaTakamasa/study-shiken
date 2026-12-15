@@ -155,10 +155,11 @@ jobs:
       # G検定（gk）は 2026-12-13 に、R2 の入れ物（study-shiken-gk-cache・study-shiken-gk-cache-dev）を作り、
       # 開発者の「本番へのデプロイも進めて」で出すことにしたので、ここから外した（noindex のまま。検索に載せるのは GK-6 の判断のあと）。
       # 出したくないアプリができたら、ここに名前を足す（例 '["xx"]'）。
-      # Python 3 実践試験（pyj）は 2026-12-15 の PY-4 で足した。R2 の入れ物（study-shiken-pyj-cache・study-shiken-pyj-cache-dev）と
-      # 住所（python-jissen.study-shiken.com）を開発者が用意し、出すと決めたら、ここから外す（docs/spec/22-python-jissen.md）。
+      # Python 3 実践試験（pyj）は 2026-12-15 の PY-4 で足し、同じ日に R2 の入れ物（study-shiken-pyj-cache・study-shiken-pyj-cache-dev）を
+      # cf で作り、開発者の「本番に出してOK」で出すことにしたので、ここから外した（noindex のまま。入口のカード・検索は PY-6 の判断のあと）。
+      # 住所 python-jissen.study-shiken.com は wrangler.jsonc の routes（custom_domain）で、最初の本番の deploy で付く。
       # matrix の値は job の if では使えない（matrix に分かれる前に評価される）ので、下の各 step の if で見る
-      HOLD_APPS: '["pyj"]'
+      HOLD_APPS: '[]'
     defaults:
       run:
         working-directory: apps/${{ matrix.app }}
