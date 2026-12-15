@@ -90,7 +90,7 @@ export const CATEGORIES: readonly Category[] = [
   {
     /*
       2026-12-15 に足した（Python 3 エンジニア認定実践試験。docs/spec/22-python-jissen.md 8章 Q4「新しい分野を作る」）。
-      公開中の試験がまだないので、トップには出ない。おすすめの順番（基礎試験 → 実践試験）は、実践試験を公開するとき（PY-6）に足す
+      2026-12-15 に実践試験を公開したので、トップに出る。おすすめの順番（基礎試験 → 実践試験）は、基礎試験のサイトを作るまで書かない
       （path に書いた試験は画面に出るので、公開前の試験は書かない）。
     */
     id: "programming",
@@ -491,13 +491,32 @@ export const NODES: readonly ExamNode[] = [
     level: 2,
     tags: ["programming"],
   },
+  /*
+    実践試験は 2026-12-15 に公開した（開発者の「検索・入口のカードも出して」。docs/spec/22-python-jissen.md の PY-6）。
+    実施は Pythonエンジニア育成推進協会で，このサイトは協会とは関係のない非公式の演習サイトなので，カードの文でも公式に見える言い方をしない。
+    道の ID も記録・API の ID も "pyj"（読みかえは要らない）。第1弾は模擬試験2回（40問・75分）と分野別の練習。
+  */
   {
     id: "pyj",
     name: "Python 3 エンジニア認定実践試験",
-    status: "planned",
+    sub: "Python 3 実践試験（非公式の演習サイト）",
+    url: "https://python-jissen.study-shiken.com",
+    status: "live",
     category: "programming",
     level: 3,
     tags: ["programming", "data"],
+    badges: ["Python 3.14", "第1回は登録なしで解ける"],
+    features: [
+      "本番と同じ40問・75分の模擬試験（章ごとの問題数も公式どおり）",
+      "コードの出力・空欄・エラーを選ぶ問題。答えは Python 3.14 で実行して確かめた",
+      "全問に解説。本番の CBT に近いマーカー・メモの道具つき",
+    ],
+    coverage: {
+      label: "2026年12月からの出題範囲（主教材の改訂新版）に対応",
+      note: "このサイトは Pythonエンジニア育成推進協会とは関係のない、個人の非公式な演習サイトです。",
+      checkedOn: "2026-12-15",
+      sources: [{ title: "Python 3 エンジニア認定実践試験（公式のページ）", url: "https://www.pythonic-exam.com/exam/jissen" }],
+    },
   },
 ];
 

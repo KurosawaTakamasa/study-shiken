@@ -45,6 +45,7 @@ const ORIGINS = {
   aib: "https://aib.study-shiken.com",
   sc: "https://sc.study-shiken.com",
   gk: "https://gkentei.study-shiken.com", // G検定（2026-12-13 に検索に載せた。GK-6）
+  pyj: "https://python-jissen.study-shiken.com", // Python 3 実践試験（2026-12-15 に検索に載せた。PY-6）
 };
 
 /** IndexNow の鍵（apps/fe/scripts/indexnow.ts と、各アプリの public/<鍵>.txt と同じ。公開してよい値） */

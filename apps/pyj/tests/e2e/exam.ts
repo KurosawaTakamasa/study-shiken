@@ -27,12 +27,14 @@ export const SECOND_PRACTICE = { id: "pyj-p3-02", title: "分野3の練習 第2�
 export const SECOND_MOCK = { id: "pyj-mock-02", title: "模擬試験 第2回" };
 /** アプリの名前（ヘッダー・トップの見出し） */
 export const APP_NAME = "Python 3 実践試験 模試";
+/** 解説記事の名前（src/lib/articles.ts の ARTICLES と同じ順。PY-5 の5本） */
+export const ARTICLE_SLUGS = ["pyj-overview", "pyj-chapters", "pyj-study-method", "pyj-python314", "pyj-vs-kiso"] as const;
 /** 非公式の表示（開発者の決定 Q2。src/lib/site.ts の UNOFFICIAL_NOTE と同じ文） */
 export const UNOFFICIAL_NOTE = "このサイトは Pythonエンジニア育成推進協会とは関係のない、個人の非公式な演習サイトです。";
 /** 公式のページ（src/lib/site.ts の officialUrl と同じ） */
 export const OFFICIAL_URL = "https://www.pythonic-exam.com/exam/jissen";
 /**
- * 検索に載せる設定か（src/lib/site.ts の indexable と同じ値にする）。公開（PY-6）までは false。
+ * 検索に載せる設定か（src/lib/site.ts の indexable と同じ値にする）。2026-12-15 の PY-6 で true にした。
  * 公開すると、ページの noindex の印と robots.txt の中身が変わるので、テストの確かめ方もこの値で変える。
  */
-export const INDEXABLE = false;
+export const INDEXABLE = true;

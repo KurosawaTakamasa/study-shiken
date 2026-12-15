@@ -42,8 +42,9 @@ describe("試験の一覧（EXAMS）", () => {
 
   it("ID は重ならず、URL は https のサブドメイン", () => {
     expect(new Set(EXAMS.map((e) => e.id)).size).toBe(EXAMS.length);
-    // G検定だけは、一覧の ID（g-kentei）と住所（gkentei）が違う（2026-12-12 の決定 Q1）
-    for (const e of EXAMS) expect(e.url).toBe(`https://${e.id === "g-kentei" ? "gkentei" : e.id}.study-shiken.com`);
+    // G検定は一覧の ID（g-kentei）と住所（gkentei）が違う（2026-12-12 の決定 Q1）。Python 3 実践試験も pyj と python-jissen（2026-12-15 の決定 Q1）
+    const HOSTS: Record<string, string> = { "g-kentei": "gkentei", pyj: "python-jissen" };
+    for (const e of EXAMS) expect(e.url).toBe(`https://${HOSTS[e.id] ?? e.id}.study-shiken.com`);
   });
 
   it("状態の印は文字でも伝える", () => {
@@ -64,14 +65,15 @@ describe("分野（EXAM_CATEGORIES）と、分野ごとのまとめ（2026-11-29
 
   it("分野の順に並び、試験のない分野（ビジネス・経営）は出さない", () => {
     const groups = groupExamsByCategory();
-    expect(groups.map((g) => g.category.id)).toEqual(["ipa", "cloud-ai", "kyotsu"]);
+    // プログラミングの資格は 2026-12-15 に Python 3 実践試験を公開して出るようになった
+    expect(groups.map((g) => g.category.id)).toEqual(["ipa", "cloud-ai", "programming", "kyotsu"]);
     expect(groups.find((g) => g.category.id === "kyotsu")!.exams.map((e) => e.id)).toEqual(["joho1", "bio"]);
   });
 
   it("試験を足すと、その分野に入る（新しい分野にも入る）", () => {
     const sme = { ...EXAMS[0], id: "sme", name: "中小企業診断士", category: "business" };
     const groups = groupExamsByCategory([...EXAMS, sme]);
-    expect(groups.map((g) => g.category.id)).toEqual(["ipa", "cloud-ai", "business", "kyotsu"]);
+    expect(groups.map((g) => g.category.id)).toEqual(["ipa", "cloud-ai", "programming", "business", "kyotsu"]);
   });
 
   it("AWS 認定は、おすすめの順番（CLF → AIF → SAA）とカードの並びが同じで、その後ろに AI Business Strategist（2026-12-03）と G検定（2026-12-13）", () => {

@@ -8,6 +8,7 @@
 */
 import { EXAMS } from "../../src/lib/exams";
 import { ARTICLE_LINKS } from "../../src/lib/home-content";
+import { NEWS } from "../../src/lib/news";
 // test・expect は、テストごとに別の送り元の IP を名乗る準備をしたもの（./fixtures.ts。手元の API の回数の制限のため）
 import { expect, test } from "./fixtures";
 
@@ -39,8 +40,10 @@ test("トップ：基本情報のカードは fe.study-shiken.com へ、AWS AI �
   await expect(page.getByTestId("category-kyotsu").getByTestId("exam-joho1")).toBeVisible();
   await expect(page.getByTestId("category-kyotsu").getByTestId("exam-bio")).toBeVisible();
 
-  // お知らせは新しいものから決まった数だけ出るので、いちばん新しいお知らせ（支援士の公開）の日付で確かめる
-  await expect(page.getByTestId("news")).toContainText("2026年12月5日");
+  // お知らせは新しいものから決まった数だけ出るので、いちばん新しいお知らせの日付で確かめる。
+  // 前は日付を書いていたが、お知らせを足すたびに古くなるので、news.ts の先頭から作る（2026-12-15）
+  const [y, m, d] = NEWS[0].date.split("-").map(Number);
+  await expect(page.getByTestId("news")).toContainText(`${y}年${m}月${d}日`);
   // 非公式の表記
   await expect(page.locator("footer")).toContainText("関係のない非公式の学習サイト");
 });
@@ -130,7 +133,8 @@ test.describe("分野の札の列（2026-12-06 G-3）", () => {
     await page.goto("/");
     const chips = page.getByTestId("category-chips");
     // 2026-12-13：「AWS」の札は「クラウド・AI」に（この分野に G検定が入ったため）
-    await expect(chips.getByRole("link")).toHaveText(["IT 国家試験", "クラウド・AI", "共通テスト"]);
+    // 2026-12-15：Python 3 実践試験を公開して「プログラミング」の札が増えた
+    await expect(chips.getByRole("link")).toHaveText(["IT 国家試験", "クラウド・AI", "プログラミング", "共通テスト"]);
     await page.getByTestId("goal-cloud-ai").click();
     await expect(page.getByTestId("goal-cloud-ai")).toHaveAttribute("aria-current", "location");
     // 札の列は画面のいちばん上に貼りつき、移った先の見出しは、札の列より下に見える
@@ -181,7 +185,7 @@ test("SEO（2026-11-29）：トップに分野（比べる表は 2026-12-06 G-3 
   await page.goto("/");
   // 2026-12-06 G-3：比べる表を分野の中へ移したので、h2「試験を比べる」はなくなった（表の題名は、分野の中の h3）
   // 2026-12-13：「目的から選ぶ」は「試験を選ぶ」（全部の試験の小さなカードの一覧）に変わった
-  for (const name of ["試験を選ぶ", "情報処理技術者試験（国家試験）", "クラウド・AI の資格", "大学入学共通テスト", "スタディしけんの特長", "よくある質問"]) {
+  for (const name of ["試験を選ぶ", "情報処理技術者試験（国家試験）", "クラウド・AI の資格", "プログラミングの資格", "大学入学共通テスト", "スタディしけんの特長", "よくある質問"]) {
     await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
   }
   await expect(page.getByRole("heading", { name: "基本情報と AWS AI の比べ方", level: 3 })).toBeVisible();

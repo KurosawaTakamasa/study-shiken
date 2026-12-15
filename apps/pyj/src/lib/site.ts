@@ -52,10 +52,10 @@ export const SITE: CertSite = {
   */
   portalOrigin: portalOriginFrom(process.env.NEXT_PUBLIC_PORTAL_ORIGIN),
   /*
-    検索に載せてよいか。公開（PY-6）は開発者が決めるので、それまでは false（すべてのページに noindex が付き、sitemap も知らせない）。
-    公開するときに true にする（22-python-jissen.md 5章の PY-6）。
+    検索に載せてよいか。false の間は、すべてのページに noindex が付き、sitemap も知らせない。
+    2026-12-15 に開発者が「検索・入口のカードも出して」と決めたので true にした（22-python-jissen.md の PY-6）。
   */
-  indexable: false,
+  indexable: true,
   /*
     フッターの表記（決定 Q2）。「本番の問題ではない」ことも、はっきり書く（SC・G検定と同じ考え）。
     「Python」は PSF の商標なので、そのことも書く（official-facts.md の「名前の使い方」）。

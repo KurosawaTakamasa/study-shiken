@@ -46,7 +46,8 @@ describe("データの抜け", () => {
       if (isLive(n)) {
         expect(n.url.startsWith("https://"), n.id).toBe(true);
         // G検定だけは、道の ID（g-kentei）と住所（gkentei）が違う（住所は 2026-12-12 の決定 Q1）
-        const host = n.id === "g-kentei" ? "gkentei" : n.id;
+        // Python 3 実践試験も、道の ID（pyj）と住所（python-jissen）が違う（2026-12-15 の決定 Q1）
+        const host = n.id === "g-kentei" ? "gkentei" : n.id === "pyj" ? "python-jissen" : n.id;
         expect(n.url).toBe(`https://${host}.study-shiken.com`);
         expect(n.features).toHaveLength(3);
         expect(n.badges.length).toBeLessThanOrEqual(2);
@@ -120,6 +121,7 @@ describe("入口の今の表示と同じ（2026-12-06 に apps/portal/src/lib/ex
       ["g-kentei", "G検定（ジェネラリスト検定）"],
       ["joho1", "共通テスト 情報Ⅰ"],
       ["bio", "高校生物（生物基礎）"],
+      ["pyj", "Python 3 エンジニア認定実践試験"],
     ]);
   });
 
@@ -261,11 +263,11 @@ describe("「対応」の札", () => {
   const MAX_AGE_DAYS = 92;
   const ONE_DAY = 86_400_000;
 
-  it("資格の7つの試験に札があり、共通テスト（情報Ⅰ・生物）には付けない", () => {
+  it("資格の8つの試験に札があり、共通テスト（情報Ⅰ・生物）には付けない", () => {
     const withBadge = liveNodes()
       .filter((n) => n.coverage)
       .map((n) => n.id);
-    expect(withBadge).toEqual(["fe", "sc", "clf", "aif", "saa", "aib", "g-kentei"]);
+    expect(withBadge).toEqual(["fe", "sc", "clf", "aif", "saa", "aib", "g-kentei", "pyj"]);
     for (const id of ["joho1", "bio"] as const) {
       const n = getNode(id);
       expect(n && isLive(n) && n.coverage, id).toBeFalsy();
@@ -283,8 +285,8 @@ describe("「対応」の札", () => {
       for (const src of c.sources) {
         expect(src.title.length, n.id).toBeGreaterThan(0);
         // 一次資料だけ（試験を行う団体のページ）。まとめサイトなどを出典にしない
-        // G検定は実施する JDLA のページ（2026-12-13 に足した）
-        expect(src.url, n.id).toMatch(/^https:\/\/(www\.ipa\.go\.jp|aws\.amazon\.com|docs\.aws\.amazon\.com|www\.jdla\.org)\//);
+        // G検定は実施する JDLA のページ（2026-12-13 に足した）。Python 3 実践試験は Pythonエンジニア育成推進協会のページ（2026-12-15）
+        expect(src.url, n.id).toMatch(/^https:\/\/(www\.ipa\.go\.jp|aws\.amazon\.com|docs\.aws\.amazon\.com|www\.jdla\.org|www\.pythonic-exam\.com)\//);
       }
     }
   });

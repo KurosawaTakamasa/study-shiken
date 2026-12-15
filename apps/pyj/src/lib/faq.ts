@@ -9,9 +9,10 @@
     受験者数・合格率は公開されていないので、書きません。
   ■ このサイトのこと
     「Python 3.14 で動かして確かめた」は、このサイトの問題の作り方（22-python-jissen.md 3-5。content:run で全部のコードを実行して照合）です。
-  ■ 構造化データ（FAQPage）は、まだ出しません
-    公開の前（src/lib/site.ts の indexable が false）は検索に載せないので、出しても役に立たないためです。
-    公開と記事（PY-5・PY-6）のときに、G検定のアプリ（apps/gk/src/lib/seo.ts の faqJsonLd）と同じ形で足します。
+  ■ 構造化データ（FAQPage）
+    PY-5（2026-12-15）で、G検定のアプリと同じ形（src/lib/seo.ts の faqJsonLd）をトップに置きました。
+    ただし、公開の前（src/lib/site.ts の indexable が false）は検索に載せないので、部品 JsonLd が何も出しません。
+    公開（PY-6）で indexable を true にすると出るようになります。
 */
 
 import type { FaqItem } from "@study-shiken/cert-ui/pages/Home";

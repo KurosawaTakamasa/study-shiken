@@ -168,8 +168,8 @@ describe("isRecordedExam・notStartedExams・guestOnlyExams", () => {
     expect(isRecordedExam("fe")).toBe(true);
     expect(isRecordedExam("joho1")).toBe(false);
     const rest = notStartedExams([ov("fe", null), ov("aif", null)]).map((e) => e.id);
-    // G検定は入口の一覧では "g-kentei"（記録では "gk"。2026-12-13 に公開）
-    expect(rest).toEqual(["sc", "clf", "saa", "aib", "g-kentei"]);
+    // G検定は入口の一覧では "g-kentei"（記録では "gk"。2026-12-13 に公開）。Python 3 実践試験は "pyj"（2026-12-15 に公開）
+    expect(rest).toEqual(["sc", "clf", "saa", "aib", "g-kentei", "pyj"]);
     expect(guestOnlyExams().map((e) => e.id)).toEqual(["joho1", "bio"]);
   });
 });
