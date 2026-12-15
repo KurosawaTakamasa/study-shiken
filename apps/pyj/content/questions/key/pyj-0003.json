@@ -1,0 +1,42 @@
+{
+  "id": "pyj-0003",
+  "answer": ["C"],
+  "explanation": "Counter は要素ごとの数を数える辞書の仲間です。most_common(n) は，数の多い順に (要素, 数) のタプルを n 個並べたリストを返します。\"banana\" は a が3つ，n が2つ，b が1つなので，[('a', 3), ('n', 2)] になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`Counter` は要素ごとの数を数える，辞書の仲間です。`most_common(n)` は**数の多い順**に **(要素, 数) のタプル**を n 個並べた**リスト**を返します。\"banana\" は a が3つ，n が2つ，b が1つです。"
+    },
+    {
+      "t": "table",
+      "head": ["選択肢", "判定", "理由"],
+      "rows": [
+        ["A", "×", "most_common の戻り値は辞書ではなく，タプルを並べたリスト。"],
+        ["B", "×", "出てきた順ではなく，数の多い順に並ぶ。b は1つしかないので，上位2つに入らない。"],
+        ["C", "◯", "数の多い a（3つ）と n（2つ）が，多い順に並ぶので正しい。"],
+        ["D", "×", "並びは数の多い順なので，a が先に来る。"]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "most_common(n) → [(要素, 数), …] のリスト，数の多い順。"
+    }
+  ],
+  "choiceNotes": [
+    ["A", "most_common の戻り値は辞書ではなく，タプルを並べたリスト。"],
+    ["B", "出てきた順ではなく，数の多い順に並ぶ。b は1つしかないので，上位2つに入らない。"],
+    ["C", "数の多い a（3つ）と n（2つ）が，多い順に並ぶので正しい。"],
+    ["D", "並びは数の多い順なので，a が先に来る。"]
+  ],
+  "syllabus": "pyj-9.2",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": ["https://docs.python.org/3.14/library/collections.html#collections.Counter.most_common"]
+  },
+  "run": [
+    {
+      "code": "from collections import Counter\n\nc = Counter(\"banana\")\nprint(c.most_common(2))",
+      "stdout": "[('a', 3), ('n', 2)]"
+    }
+  ]
+}

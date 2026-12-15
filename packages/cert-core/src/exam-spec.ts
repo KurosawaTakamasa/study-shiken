@@ -37,14 +37,23 @@
     問題のファイルの形・記号（A〜D）は AWS 認定と同じです。違うのは「本番の合格点が公開されていない」ことで、
     換算スコア（scaledPassScore）を持たず、passNote でそのことを出します。
 
+  ■ Python 3 エンジニア認定実践試験（pyj。2026-12-15 に足した。docs/spec/22-python-jissen.md）
+    ファイルの形・記号（A〜D）は G検定と同じです。違うのは2つです。
+      - 分野ごとの問題数が公式に決まっている（主教材の章ごと。合計 40問）。weight には「問題数 × 2.5」の
+        割合（2.5% きざみ）を入れ、模擬試験の分野ごとの数が公式の数とぴったり同じになるようにする
+      - 合格ライン 70% が公式に公開されている（passNote でそのことを出す）
+
   画面にも DB にも触れない純粋なデータと関数なので、ブラウザ・Lambda・スクリプトのどこからでも読めます。
 */
 
 import { CODE_LANGS, KANA_LABELS, LABELS, SC_CODE_LANGS, type CodeLang, type Label } from "./types";
 
 /** 試験の ID（URL・DB の exam の項目・問題の ID の頭に使う） */
-export const EXAM_IDS = ["clf", "saa", "aib", "sc", "gk"] as const;
-/** 試験の ID の型（"clf" | "saa" | "aib" | "sc" | "gk"。sc ＝ 情報処理安全確保支援士〈2026-12-05〉、gk ＝ G検定〈2026-12-12〉） */
+export const EXAM_IDS = ["clf", "saa", "aib", "sc", "gk", "pyj"] as const;
+/**
+ * 試験の ID の型（"clf" | "saa" | "aib" | "sc" | "gk" | "pyj"）。
+ * sc ＝ 情報処理安全確保支援士〈2026-12-05〉、gk ＝ G検定〈2026-12-12〉、pyj ＝ Python 3 エンジニア認定実践試験〈2026-12-15〉
+ */
 export type ExamId = (typeof EXAM_IDS)[number];
 
 /** 分野の番号（1 から。試験ごとに数が違うので、ただの数にして、設定で確かめる） */
@@ -305,8 +314,59 @@ export const GK: ExamSpec = {
   passNote: "G検定の本番の合格基準は公開されていません",
 };
 
+/**
+ * Python 3 エンジニア認定実践試験（2026-12-15 に追加。docs/spec/22-python-jissen.md）
+ *
+ * 値の出どころ（2026-12-15 に一般社団法人Pythonエンジニア育成推進協会の試験のページで確かめた。
+ * docs/research/python-jissen/official-facts.md）
+ *   - 分野 … 主教材『改訂新版 Python実践レシピ』の章のうち、問題数が 1問以上の 15章（2026-12-01 からの出題範囲）。
+ *            0問の章（7・12・15・19章）は分野に入れない（模擬試験にも練習にも出ないため）。
+ *            そのため、分野の番号と主教材の章の番号は 7章から後でずれる（対応は pyj-syllabus.ts の chapter）
+ *   - 重み … 公式の章ごとの問題数 × 2.5（40問 → 100%）。2.5% きざみの小数になるが、
+ *            .5 は2進数で正確に表せるので、合計はちょうど 100 になる。最大剰余法（exam-plan.ts）で 40問に割ると、
+ *            公式の問題数とぴったり同じになる（exam-spec.test.ts で確かめる）
+ *   - 問題数・時間 … 40問・75分
+ *   - 合格 … 正答率 70%（公式に公開されている。1000点中 700点）。換算スコアの試験ではないので scaledPassScore は持たない
+ * 開発者の決定（2026-12-15、8章 Q1〜Q8 は「すべておすすめ」）
+ *   - 模擬試験は4回（40問×4 ＝ 160問を重ねずに使う）・難易度は basic 50%・advanced 50%
+ *   - 選択肢は A〜D の4つから1つ（公式の例題がすべてこの形）。コードは Python（問題のコード・解説のコード）と、出力を見せる text
+ */
+export const PYJ: ExamSpec = {
+  id: "pyj",
+  code: "Python 3 実践試験",
+  name: "Python 3 エンジニア認定実践試験",
+  siteName: "Python 3 実践試験 模試",
+  idPrefix: "pyj",
+  domains: [
+    { id: 1, name: "Pythonの環境", weight: 2.5 },
+    { id: 2, name: "コーディング規約", weight: 5 },
+    { id: 3, name: "Pythonの言語仕様", weight: 17.5 },
+    { id: 4, name: "Pythonのクラス", weight: 7.5 },
+    { id: 5, name: "型ヒント", weight: 5 },
+    { id: 6, name: "テキストの処理", weight: 10 },
+    { id: 7, name: "日付と時刻の処理", weight: 5 },
+    { id: 8, name: "データ型とアルゴリズム", weight: 12.5 },
+    { id: 9, name: "汎用OS・ランタイムサービス", weight: 5 },
+    { id: 10, name: "ファイルとディレクトリへのアクセス", weight: 5 },
+    { id: 11, name: "特定のデータフォーマットを扱う", weight: 5 },
+    { id: 12, name: "インターネット上のデータを扱う", weight: 5 },
+    { id: 13, name: "テスト", weight: 7.5 },
+    { id: 14, name: "デバッグ", weight: 5 },
+    { id: 15, name: "暗号関連", weight: 2.5 },
+  ],
+  mock: { total: 40, minutes: 75, maxSets: 4 },
+  practice: { total: 10 },
+  passRate: 70,
+  levelMix: { basic: 50, advanced: 50 },
+  guestSetLimit: { mock: 1, practice: 1, applied: 1 },
+  maxAnswerCount: 1,
+  labels: LABELS.slice(0, 4),
+  codeLangs: ["python", "text"],
+  passNote: "本番の合格ラインは正答率 70%（1000点中 700点）で、このサイトの目安と同じです",
+};
+
 /** 試験の ID → 設定 */
-export const EXAM_SPECS: Readonly<Record<ExamId, ExamSpec>> = { clf: CLF, saa: SAA, aib: AIB, sc: SC, gk: GK };
+export const EXAM_SPECS: Readonly<Record<ExamId, ExamSpec>> = { clf: CLF, saa: SAA, aib: AIB, sc: SC, gk: GK, pyj: PYJ };
 
 /**
  * 届いた値を試験の ID として読む。

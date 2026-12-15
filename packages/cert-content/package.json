@@ -8,6 +8,8 @@
   "exports": {
     "./check": "./src/check.ts",
     "./gk-syllabus": "./src/gk-syllabus.ts",
+    "./pyj-syllabus": "./src/pyj-syllabus.ts",
+    "./python-run": "./src/python-run.ts",
     "./services": "./src/services.ts",
     "./verify": "./src/verify.ts"
   },
@@ -17,6 +19,7 @@
   "scripts": {
     "content:check": "tsx scripts/check-content.ts",
     "content:compare": "tsx scripts/compare.ts",
+    "content:run": "tsx scripts/run-python.ts",
     "test": "vitest run",
     "lint": "eslint",
     "typecheck": "tsc -p tsconfig.json"

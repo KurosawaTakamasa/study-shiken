@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0003",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "Counter の most_common",
+  "level": "basic",
+  "status": "draft",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from collections import Counter\n\nc = Counter(\"banana\")\nprint(c.most_common(2))"
+  },
+  "choices": [
+    "{'a': 3, 'n': 2}",
+    "[('b', 1), ('a', 3)]",
+    "[('a', 3), ('n', 2)]",
+    "[('n', 2), ('a', 3)]"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

@@ -231,6 +231,8 @@ export const OUT_OF_SCOPE: Readonly<Record<ExamId, readonly OutOfScopeEntry[]>> 
   sc: [],
   // G検定（2026-12-12）も AWS の試験ではないので空の一覧。形式チェック（check.ts）は G検定ではサービスの名前を見ない
   gk: [],
+  // Python 3 エンジニア認定実践試験（2026-12-15）も AWS の試験ではないので空（形式チェックでもサービスの名前を見ない）
+  pyj: [],
 };
 
 /** 文の中に見つかった名前 */

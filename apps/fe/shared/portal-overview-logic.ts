@@ -387,6 +387,11 @@ export function certOverview(input: CertInput): PortalExamOverview | null {
     サイトと API を作った GK-4（2026-12-13）で、ほかの試験と同じく1枚を作るようにした（PortalExamId に gk を足した）。
     入口の画面に出るのは、入口の試験の一覧（roadmap の g-kentei）が公開（GK-6）になってから（入口の examEntry が見つけられないうちは出さない）。
   */
+  /*
+    Python 3 実践試験（pyj）は、試験の設定だけ先に足した（2026-12-15 の PY-1）。G検定のはじめと同じく、
+    サイトと API を作る PY-4 までは1枚を作らない（PortalExamId に pyj を足すのは PY-4）。
+  */
+  if (spec.id === "pyj") return null;
   const exam = spec.id;
   if (attempts.length === 0 && history.length === 0) return null;
 

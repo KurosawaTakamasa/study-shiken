@@ -3,7 +3,7 @@
 - 作った日：2026-12-15
 - 開発者の依頼（2026-12-15）：「Python 3 エンジニア認定実践試験対策も新たに作成したい。まずは試験についても分析を行い、ロードマップを作成して」
 - 公式の事実のまとめ：`docs/research/python-jissen/official-facts.md`（2026-12-15 に公式のページで確認）
-- これまでの決定：なし。`packages/roadmap` にも、まだ入っていない。**8章の Q1〜Q8 を決めてもらってから PY-1 を始める。**
+- **決定（2026-12-15、開発者「Q1〜Q8 はおすすめで進めて」）：8章の Q1〜Q8 は、すべておすすめの案に決まった。** `python-jissen.study-shiken.com`「Python 3 実践試験 模試」・試験の ID `pyj`、非公式の表示（協会の規約と PSF の商標の決まりは公開の前に読む）、250問・模擬試験 4回（第1弾 120問・模擬 2回）、入口に新しい分野「プログラミングの資格」（道は基礎試験 → 実践試験、基本情報からもつなぐ）、Python 3.14、CBT の道具を使う、ゲストはほかの試験と同じ、第1弾を 2027-01-08 ごろ・全部を 2月中。PY-1 から始める。
 
 ## 0. 先に結論（3行）
 
@@ -106,10 +106,12 @@
 | 1・2 | 3 言語仕様 | 内包表記・アンパック・関数の引数・デコレータ・ジェネレータ・例外・with・構造的パターンマッチ・t-string など |
 | 3 | 4・5 | クラス・dataclasses・特殊メソッド・プロパティ・型ヒント・typing |
 | 4 | 6・8 | 文字列・f-string・re・unicodedata・datetime・zoneinfo |
-| 5 | 9・18 | collections・itertools・functools・bisect・heapq・enum・hashlib・secrets・hmac |
-| 6 | 10・11 | sys・os・argparse・logging・pathlib・shutil・tempfile |
-| 7 | 13・14 | csv・json・tomllib・urllib など（注で範囲を確かめる） |
-| 8 | 1・2・16・17 | venv・uv・pip・PEP 8・Ruff・unittest・pytest（注しだい）・doctest・pdb・traceback |
+| 5 | 9・18 | sorted・operator・collections・enum・itertools・copy・secrets・hashlib |
+| 6 | 10・11 | os・io・sys・argparse・pathlib・tempfile・shutil |
+| 7 | 13・14 | csv・json・tomllib・urllib.parse・urllib.request・base64 |
+| 8 | 1・2・16・17 | pip・venv・uv・PEP 8・Ruff・doctest・unittest・unittest.mock・pdb・timeit・logging |
+
+（PY-1 で試験のページの注を確かめ、bisect・pprint・pytest・traceback・click などの「除く」の節を外した。節の一覧は `docs/research/python-jissen/syllabus.md`）
 
 担当には、PY-1 で作る `docs/research/python-jissen/syllabus.md` の担当の章の表だけを渡す。
 
@@ -138,7 +140,7 @@
 | # | 名前 | 中身 | 終わりの条件 | 開発者 | 目安の日 |
 | --- | --- | --- | --- | --- | --- |
 | PY-0 | 計画の確認 | この文書の確認、8章の決定 | 決定を冒頭に書いた | **決める** | 12/15〜 |
-| PY-1 | 範囲と型 | 試験のページの章ごとの注を `syllabus.md` に（ID 付き）。例題の形の分析（形だけ）。exam-spec の設定、形式チェック、実行の照合のスクリプト、作る・確かめるスキルの Python の節。見本 5問 | 見本が形式チェック・実行の照合・検証を通る | 見本の確認 | 12/19 ごろ |
+| PY-1（**済み 2026-12-15**） | 範囲と型 | 試験のページの章ごとの注を `syllabus.md` に（ID 付き）。例題の形の分析（形だけ）。exam-spec の設定、形式チェック、実行の照合のスクリプト、作る・確かめるスキルの Python の節。見本 5問 | 見本が形式チェック・実行の照合・検証を通る | 見本の確認 | 12/19 ごろ |
 | PY-2 | 第1弾の問題 | 120問（模擬 2回分＋練習） | 120問が reviewed | 迷う問題の判断 | 12/26 ごろ |
 | PY-3 | 解説の読み直し（第1弾） | 校閲担当・予備校講師の役で全件 | 直しが済み、照合が合ったまま | なし | 12/28 ごろ |
 | PY-4 | 画面・API・入口 | アプリ、API の POOLS、CI、入口の新しい分野（公開まで出さない）、noindex のまま | E2E（ゲスト・ログインして解く・マイページ・スマホでコードがはみ出さない）。ブラウザ用のファイルに正解・解説がない | なし | 12/30 ごろ |

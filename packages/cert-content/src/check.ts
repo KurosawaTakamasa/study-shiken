@@ -29,6 +29,14 @@
         法律・倫理（分野9・10）は、法律やガイドラインの改正で正解が変わるので、factCheck（確かめた日と出どころ）を必ず書く。
         技術の分野（1〜8）は、人名・年・モデルの名前・数値を使ったときに書く（書いたら同じように確かめる）
 
+  ■ Python 3 エンジニア認定実践試験（pyj。2026-12-15 に足した。docs/spec/22-python-jissen.md 3-3）
+    G検定と同じく AWS のサービスの名前は見ません。かわりに次を見ます。
+      - key の syllabus（出題範囲の節の ID。./pyj-syllabus.ts）を必ず書き、分野と合っているかを見る（「除く」の節は ID がないので止まる）
+      - factCheck は全問に必ず書く。出どころは Python の公式ドキュメント・PEP・pip / uv / Ruff の公式の文書・試験のページ（PYJ_SOURCE_HOSTS）
+      - 問題文か選択肢にコードがある問題は、key の run（Python 3.14 で実行して照合するコード）か noRun（実行できない理由）を必ず書く。
+        run の中身が正しいかは、scripts/run-python.ts（npm run content:run）で本当に実行して確かめる
+      - 選択肢がコードの問題（body の codeChoices）は、選択肢を1行にする
+
   ここで見るのは「形」と「機械で分かること」だけです。内容が正しいか・正解が1つに決まるか・
   他者の問題に似すぎていないかは、別の文脈で解いて確かめる検証の段階（スキル kamokub-cert-question-verify）で見ます。
 */
@@ -38,6 +46,7 @@ import { EXAM_SPECS, LEVELS, type ExamSpec } from "@study-shiken/cert-core/exam-
 import { checkCode, LABELS, type QuestionBody, type QuestionKey } from "@study-shiken/cert-core/types";
 
 import { findGkSyllabusItem } from "./gk-syllabus";
+import { findPyjSyllabusItem } from "./pyj-syllabus";
 import { findLifecycle, findOutOfScope } from "./services";
 
 /** 状態として書いてよい値（types.ts の QuestionStatus と同じ） */
@@ -52,6 +61,9 @@ export const LENGTH_LIMITS = {
   // G検定：145問・100分（1問あたり約40秒）なので，問題文は1〜3文が中心。法律・倫理の「最も不適切」は選択肢が長めの文になる
   // （公式の例題の形。docs/research/g-kentei/example-forms.md）
   gk: { question: 200, choice: 100 },
+  // Python 3 実践試験：40問・75分（1問あたり約1分50秒）。公式の例題は短いコード（2〜4行）と，1行のコードの選択肢
+  // （docs/research/python-jissen/syllabus.md の「例題の形」）。説明を選ぶ問題は選択肢が文になるので，少し長めまで許す
+  pyj: { question: 250, choice: 80 },
 } as const;
 
 /*
@@ -84,6 +96,18 @@ const OFFICIAL_HOSTS = /^https:\/\/(docs\.aws\.amazon\.com|aws\.amazon\.com|repo
  */
 const GK_SOURCE_HOSTS =
   /^https:\/\/([a-z0-9-]+\.)*(go\.jp|jdla\.org|europa\.eu|oecd\.org|unesco\.org|nist\.gov|arxiv\.org|doi\.org|aclanthology\.org|openaccess\.thecvf\.com|proceedings\.neurips\.cc|papers\.nips\.cc|proceedings\.mlr\.press|openreview\.net|nature\.com|science\.org|iso\.org)\//;
+
+/**
+ * Python 3 実践試験の事実の確認の出どころとして認める場所（22-python-jissen.md 2章「正解の決め手」）。
+ *   - Python の公式ドキュメント（docs.python.org）・PEP（peps.python.org）
+ *   - 1章・2章のツールの公式の文書（packaging.python.org・pip.pypa.io・docs.astral.sh〈uv・Ruff〉）
+ *   - 試験のページ（pythonic-exam.com。範囲や試験の形の問題のとき）
+ * 主教材（市販の本）・まとめ記事・問題集は出典にしない（本の中身を写さないため。22-python-jissen.md 3-2）。
+ */
+const PYJ_SOURCE_HOSTS = /^https:\/\/(docs\.python\.org|peps\.python\.org|packaging\.python\.org|pip\.pypa\.io|docs\.astral\.sh|(www\.)?pythonic-exam\.com)\//;
+
+/** 例外の名前の形（TypeError・json.JSONDecodeError など。Python の識別子をドットでつないだもの） */
+const PYTHON_ERROR_NAME = /^[A-Za-z_]\w*(\.[A-Za-z_]\w*)*$/;
 
 /** G検定で factCheck を必ず書く分野（9 ＝ AIに関する法律と契約、10 ＝ AI倫理・AIガバナンス。法律・ガイドラインの改正で正解が変わるため） */
 export const GK_FACT_CHECK_DOMAINS: readonly number[] = [9, 10];
@@ -132,7 +156,7 @@ export function checkQuestion(bodyRaw: unknown, keyRaw: unknown, today: string):
   const spec: ExamSpec | undefined = EXAM_SPECS[body.exam as keyof typeof EXAM_SPECS];
   // 情報処理安全確保支援士（sc。2026-12-05 に試験の設定へ足した）の問題は、別の道具（packages/sc-content の形式チェック）で確かめる
   if (!spec || !Object.hasOwn(LENGTH_LIMITS, spec.id))
-    return { errors: [`body.exam は "clf"・"saa"・"aib"・"gk" のどれかにしてください：${String(body.exam)}`], warnings };
+    return { errors: [`body.exam は "clf"・"saa"・"aib"・"gk"・"pyj" のどれかにしてください：${String(body.exam)}`], warnings };
   // 応用問題は長文の事例なので、長さの目安を別に持つ（APPLIED_LENGTH_LIMITS）
   const limits = body.applied === true ? APPLIED_LENGTH_LIMITS : LENGTH_LIMITS[spec.id as keyof typeof LENGTH_LIMITS];
 
@@ -144,7 +168,7 @@ export function checkQuestion(bodyRaw: unknown, keyRaw: unknown, today: string):
   if (!STATUSES.includes(body.status)) errors.push(`body.status は ${STATUSES.join("・")} のどれかにしてください：${String(body.status)}`);
   if (!isText(body.topic)) errors.push("body.topic（テーマ）が空です");
   if (!isText(body.question)) errors.push("body.question（問題文）が空です");
-  const known = ["id", "exam", "domain", "topic", "level", "status", "question", "code", "choices", "answerCount", "applied"];
+  const known = ["id", "exam", "domain", "topic", "level", "status", "question", "code", "choices", "answerCount", "applied", "codeChoices"];
   const extra = Object.keys(body).filter((k) => !known.includes(k));
   // 知らない項目は、正解のヒント（メモなど）がうっかりブラウザに送られるおそれがあるので止める（CLAUDE.md のルール1）
   if (extra.length > 0) errors.push(`body に使えない項目があります：${extra.join("・")}（正解や作り方のメモは key に書く）`);
@@ -167,7 +191,14 @@ export function checkQuestion(bodyRaw: unknown, keyRaw: unknown, today: string):
     if (body.answerCount === 1 && body.question.includes("つ選択）")) errors.push("択一の問題文に「（◯つ選択）」があります");
     if (/すべて選/.test(body.question)) errors.push("「すべて選ぶ」形は使いません（本番にない形。5-4 の3）");
   }
-  if (body.code !== undefined) errors.push(...checkCode(body.code));
+  // コードの言語は試験の設定の codeLangs で見る（AWS は json・yaml・text、Python 3 実践試験は python・text）
+  if (body.code !== undefined) errors.push(...checkCode(body.code, spec.codeLangs));
+  // 選択肢がコードの印は、Python 3 実践試験だけ・書くなら true だけ。選択肢は1行のコードにする（等幅で1行に出すため）
+  if (body.codeChoices !== undefined) {
+    if (spec.id !== "pyj") errors.push("body.codeChoices は Python 3 実践試験の問題だけに書きます");
+    else if (body.codeChoices !== true) errors.push("body.codeChoices は，書くなら true にしてください");
+    else if (choices.some((c) => typeof c === "string" && c.includes("\n"))) errors.push("選択肢がコードの問題（codeChoices）は，選択肢を1行にしてください");
+  }
 
   // ---- key の形 ----
   if (key.id !== body.id) errors.push(`key.id（${String(key.id)}）が body.id（${String(body.id)}）と違います`);
@@ -178,7 +209,7 @@ export function checkQuestion(bodyRaw: unknown, keyRaw: unknown, today: string):
   if (new Set(answer).size !== answer.length) errors.push("key.answer に同じ記号が2回あります");
   if (!isText(key.explanation)) errors.push("key.explanation（解説の文）が空です");
   if (key.expl === undefined) errors.push("key.expl（読みやすい形の解説）がありません");
-  else errors.push(...checkExpl(key.expl).map((e) => `key.${e}`));
+  else errors.push(...checkExpl(key.expl, spec.codeLangs).map((e) => `key.${e}`));
   // すべての選択肢について「なぜ正しい・なぜ誤り」を書く（5-4 の8。傾向メモの解説の形）
   const notes = Array.isArray(key.choiceNotes) ? key.choiceNotes : [];
   const noted = notes.map((n) => (Array.isArray(n) ? n[0] : undefined));
@@ -187,23 +218,56 @@ export function checkQuestion(bodyRaw: unknown, keyRaw: unknown, today: string):
   if (notes.some((n) => !Array.isArray(n) || n.length !== 2 || !isText(n[1]))) errors.push("key.choiceNotes は [記号, 解説の文] の並びにしてください");
   if (noted.length !== new Set(noted).size || noted.some((l) => !usable.includes(String(l)))) errors.push("key.choiceNotes の記号が重なっているか、選択肢の範囲の外です");
 
-  // ---- シラバスの中項目（G検定だけ。./gk-syllabus.ts）----
+  // ---- シラバスの中項目（G検定。./gk-syllabus.ts）・出題範囲の節（Python 3 実践試験。./pyj-syllabus.ts）----
   const isGk = spec.id === "gk";
+  const isPyj = spec.id === "pyj";
+  // AWS の試験ではない（サービスの名前の一覧を使わない）試験
+  const notAws = isGk || isPyj;
   if (isGk) {
     const item = findGkSyllabusItem(key.syllabus);
     if (key.syllabus === undefined) errors.push("key.syllabus（シラバスの中項目の ID。gk-5-3 の形）がありません");
     else if (!item) errors.push(`key.syllabus がシラバスの中項目の ID ではありません（docs/research/g-kentei/syllabus.md）：${String(key.syllabus)}`);
     else if (item.domain !== body.domain) errors.push(`key.syllabus（${item.id} ${item.name}）が body.domain（${String(body.domain)}）の中項目ではありません`);
+  } else if (isPyj) {
+    const item = findPyjSyllabusItem(key.syllabus);
+    if (key.syllabus === undefined) errors.push("key.syllabus（出題範囲の節の ID。pyj-3.4 の形）がありません");
+    else if (!item) errors.push(`key.syllabus が出題範囲の節の ID ではありません（「除く」の節・出題のない章を含む。docs/research/python-jissen/syllabus.md）：${String(key.syllabus)}`);
+    else if (item.domain !== body.domain) errors.push(`key.syllabus（${item.id} ${item.name}）が body.domain（${String(body.domain)}）の節ではありません（7章から後は分野の番号と章の番号がずれます）`);
   } else if (key.syllabus !== undefined) {
-    errors.push("key.syllabus は G検定の問題だけに書きます");
+    errors.push("key.syllabus は G検定・Python 3 実践試験の問題だけに書きます");
+  }
+
+  // ---- Python のコードの実行の照合（Python 3 実践試験だけ。types.ts の PythonRun）----
+  if (isPyj) {
+    const hasCode = body.code !== undefined || body.codeChoices === true;
+    const runs = Array.isArray(key.run) ? key.run : undefined;
+    if (key.run !== undefined && !runs) errors.push("key.run は [{ code, stdout か error }] の並びにしてください");
+    if (key.noRun !== undefined && !isText(key.noRun)) errors.push("key.noRun（実行できない理由）が空です");
+    if (runs && key.noRun !== undefined) errors.push("key.run と key.noRun は，どちらか一方だけ書いてください");
+    if (hasCode && !runs?.length && key.noRun === undefined) errors.push("コードのある問題には，key.run（Python 3.14 で実行して照合するコード）か key.noRun（実行できない理由）を書いてください");
+    (runs ?? []).forEach((r, i) => {
+      const at = `key.run[${i}]`;
+      if (r === null || typeof r !== "object") return void errors.push(`${at} は { code, stdout か error } の形にしてください`);
+      const extraRun = Object.keys(r).filter((k) => !["label", "code", "stdout", "error"].includes(k));
+      if (extraRun.length > 0) errors.push(`${at} に使えない項目があります：${extraRun.join("・")}`);
+      if (!isText(r.code)) errors.push(`${at}.code（実行するコード）が空です`);
+      if ((r.stdout === undefined) === (r.error === undefined)) errors.push(`${at} は stdout（期待する出力）か error（期待する例外の名前）の，どちらか1つを書いてください`);
+      if (r.stdout !== undefined && typeof r.stdout !== "string") errors.push(`${at}.stdout は文字にしてください`);
+      if (r.error !== undefined && (typeof r.error !== "string" || !PYTHON_ERROR_NAME.test(r.error))) errors.push(`${at}.error は例外の名前（TypeError など）にしてください：${String(r.error)}`);
+      if (r.label !== undefined && !usable.includes(r.label)) errors.push(`${at}.label が選択肢の範囲（${usable.join("・")}）の外です：${String(r.label)}`);
+    });
+  } else if (key.run !== undefined || key.noRun !== undefined) {
+    errors.push("key.run・key.noRun は Python 3 実践試験の問題だけに書きます");
   }
 
   // ---- 事実を確かめた記録（5-1。数値・提供状況・既定の動きは作るたびに公式で確かめる）----
   const fc = key.factCheck;
   // G検定の技術の分野（1〜8）は、人名・年・数値などを使ったときだけ書く（書いたら、下で同じように確かめる）
+  // Python 3 実践試験は全問に書く（中身を主教材ではなく公式ドキュメントから作ったことを残すため）
   const factCheckRequired = !isGk || GK_FACT_CHECK_DOMAINS.includes(body.domain);
   if (!fc) {
-    if (factCheckRequired) errors.push(isGk ? "key.factCheck（確かめた日と，法令・所管の省庁などの一次資料の URL）がありません（分野9・10は必ず書く）" : "key.factCheck（確かめた日と公式の URL）がありません");
+    if (isPyj) errors.push("key.factCheck（確かめた日と，Python の公式ドキュメント・PEP の URL）がありません（全問に書く）");
+    else if (factCheckRequired) errors.push(isGk ? "key.factCheck（確かめた日と，法令・所管の省庁などの一次資料の URL）がありません（分野9・10は必ず書く）" : "key.factCheck（確かめた日と公式の URL）がありません");
   } else {
     if (!isDate(fc.checkedOn)) errors.push(`key.factCheck.checkedOn は YYYY-MM-DD の日付にしてください：${String(fc.checkedOn)}`);
     else if (fc.checkedOn > today) errors.push(`key.factCheck.checkedOn が未来の日付です：${fc.checkedOn}`);
@@ -211,24 +275,26 @@ export function checkQuestion(bodyRaw: unknown, keyRaw: unknown, today: string):
     const sources = Array.isArray(fc.sources) ? fc.sources : [];
     if (sources.length === 0) errors.push("key.factCheck.sources に公式の文書の URL を1つ以上書いてください");
     for (const s of sources) {
-      if (isGk) {
+      if (isPyj) {
+        if (typeof s !== "string" || !PYJ_SOURCE_HOSTS.test(s)) errors.push(`key.factCheck.sources は Python の公式ドキュメント・PEP・pip / uv / Ruff の公式の文書・試験のページ（https）だけにしてください：${String(s)}`);
+      } else if (isGk) {
         if (typeof s !== "string" || !GK_SOURCE_HOSTS.test(s)) errors.push(`key.factCheck.sources は一次資料（e-Gov・省庁などの公の機関・JDLA・原論文。https）だけにしてください：${String(s)}`);
       } else if (typeof s !== "string" || !OFFICIAL_HOSTS.test(s)) errors.push(`key.factCheck.sources は AWS の公式の文書（https）だけにしてください：${String(s)}`);
     }
   }
 
-  // ---- サービスの名前（./services.ts）。G検定は AWS の試験ではないので見ない ----
+  // ---- サービスの名前（./services.ts）。G検定・Python 3 実践試験は AWS の試験ではないので見ない ----
   const questionText = [body.question, body.code?.text ?? ""].join("\n");
   const bodyText = [questionText, ...choices].join("\n");
-  if (!isGk) for (const h of findLifecycle(bodyText, ["never"])) errors.push(`出題しないサービス「${h.name}」が問題文か選択肢にあります（${h.detail}。2-8）`);
-  for (const label of isGk ? [] : answer) {
+  if (!notAws) for (const h of findLifecycle(bodyText, ["never"])) errors.push(`出題しないサービス「${h.name}」が問題文か選択肢にあります（${h.detail}。2-8）`);
+  for (const label of notAws ? [] : answer) {
     const text = choices[(LABELS as readonly string[]).indexOf(label)];
     if (typeof text !== "string") continue;
     for (const h of findLifecycle(text, ["notAnswer"])) errors.push(`正解 ${label} に、正解にしないサービス「${h.name}」があります（${h.detail}。2-8）`);
     for (const h of findLifecycle(text, ["confirm"])) warnings.push(`正解 ${label} に「${h.name}」があります（${h.detail}）。factCheck に確かめた URL を残してください`);
     for (const h of findOutOfScope(spec.id, text)) errors.push(`正解 ${label} に、範囲外のサービス「${h.name}」があります（2-4・2-6・2-7）`);
   }
-  if (!isGk) for (const h of findOutOfScope(spec.id, questionText)) warnings.push(`問題文に範囲外のサービス「${h.name}」があります。範囲内の知識だけで解けるか確かめてください`);
+  if (!notAws) for (const h of findOutOfScope(spec.id, questionText)) warnings.push(`問題文に範囲外のサービス「${h.name}」があります。範囲内の知識だけで解けるか確かめてください`);
 
   // ---- 書き方の目安（警告）----
   if (isText(body.question) && body.question.length > limits.question) {

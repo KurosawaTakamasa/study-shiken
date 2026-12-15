@@ -30,8 +30,8 @@ export function roadmapExamOf(exam: ExamId): RoadmapExamId {
  * cert-core の試験の ID を、ページの頭の絵の模様の名前にする。
  *
  * @param exam cert-core の試験の ID
- * @returns 模様の名前。模様がまだない試験（G検定）は undefined（模様なしで出す）
+ * @returns 模様の名前。模様がまだない試験（G検定・Python 3 実践試験）は undefined（模様なしで出す）
  */
 export function artMotifOf(exam: ExamId): ArtMotif | undefined {
-  return exam === "gk" ? undefined : exam;
+  return exam === "gk" || exam === "pyj" ? undefined : exam;
 }

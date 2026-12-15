@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0002",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "構造的パターンマッチのシーケンスパターン",
+  "level": "advanced",
+  "status": "draft",
+  "question": "次のコードの実行結果が「x軸の上 3」になるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def where(p):\n    match p:\n        case (0, 0):\n            return \"原点\"\n        【1】\n            return f\"x軸の上 {x}\"\n        case _:\n            return \"それ以外\"\n\nprint(where((3, 0)))"
+  },
+  "choices": [
+    "case (0, x):",
+    "case (int, 0):",
+    "case {x: 0}:",
+    "case (x, 0):"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

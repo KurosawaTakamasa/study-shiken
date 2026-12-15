@@ -1,6 +1,6 @@
 /*
   ================================================================
-  AWS 認定（CLF・SAA・AIB）と G検定の問題の形式チェック（npm run content:check -w @study-shiken/cert-content -- <clf|saa|aib|gk> [ID・バッチ名 ...]）
+  AWS 認定（CLF・SAA・AIB）・G検定・Python 3 実践試験の問題の形式チェック（npm run content:check -w @study-shiken/cert-content -- <clf|saa|aib|gk|pyj> [ID・バッチ名 ...]）
   ================================================================
   使い方（リポジトリのいちばん上で）：
     npm run content:check -w @study-shiken/cert-content -- clf              … CLF の全問
@@ -21,12 +21,13 @@ import { getExamSpec, parseExamId } from "@study-shiken/cert-core/exam-spec";
 import { checkQuestion, tallyTable, type TallyItem } from "../src/check";
 import { loadBatch, loadQuestions } from "../src/content";
 import { GK_SYLLABUS, GK_SYLLABUS_VERSION } from "../src/gk-syllabus";
+import { PYJ_SYLLABUS, PYJ_SYLLABUS_VERSION } from "../src/pyj-syllabus";
 import { SERVICES_CHECKED_ON } from "../src/services";
 
 const [examArg, ...rest] = process.argv.slice(2);
 const exam = parseExamId(examArg);
 if (!exam) {
-  console.error("試験を clf・saa・aib・gk のどれかで指定してください（例：npm run content:check -w @study-shiken/cert-content -- clf）");
+  console.error("試験を clf・saa・aib・gk・pyj のどれかで指定してください（例：npm run content:check -w @study-shiken/cert-content -- clf）");
   process.exit(2);
 }
 const spec = getExamSpec(exam);
@@ -64,20 +65,23 @@ const items = targets.filter((q) => !q.error).map((q) => q.body as TallyItem);
 const byStatus = (s: string) => items.filter((q) => q.status === s).length;
 
 // G検定はサービスの一覧を使わず、シラバスの中項目で確かめる（src/check.ts の G検定の節）
-const basis = exam === "gk" ? GK_SYLLABUS_VERSION : `サービスの一覧は ${SERVICES_CHECKED_ON} に確認`;
+// Python 3 実践試験は、出題範囲の節（src/pyj-syllabus.ts）で確かめる
+const basis = exam === "gk" ? GK_SYLLABUS_VERSION : exam === "pyj" ? PYJ_SYLLABUS_VERSION : `サービスの一覧は ${SERVICES_CHECKED_ON} に確認`;
 console.log(`${spec.code}（${spec.id}）の問題：${targets.length} 問を確かめました（${basis}）`);
 console.log(`状態：draft ${byStatus("draft")}・reviewed ${byStatus("reviewed")}・published ${byStatus("published")}`);
 console.log(tallyTable(spec, items).join("\n"));
-// G検定は、中項目ごとの問題の数も出す（まだ問題のない中項目から作るため。21-g-kentei.md 3-2）
-if (exam === "gk") {
+// G検定は中項目ごと、Python 3 実践試験は節ごとの問題の数も出す（まだ問題のないところから作るため。21-g-kentei.md 3-2・22-python-jissen.md 3-2）
+const syllabus = exam === "gk" ? GK_SYLLABUS : exam === "pyj" ? PYJ_SYLLABUS : undefined;
+if (syllabus) {
   const counts = new Map<string, number>();
   for (const q of targets) {
     const s = (q.key as { syllabus?: unknown } | undefined)?.syllabus;
     if (typeof s === "string") counts.set(s, (counts.get(s) ?? 0) + 1);
   }
-  const empty = GK_SYLLABUS.filter((s) => !counts.has(s.id));
-  console.log(`\n中項目：${GK_SYLLABUS.length - empty.length} / ${GK_SYLLABUS.length} に問題があります`);
-  console.log(GK_SYLLABUS.filter((s) => counts.has(s.id)).map((s) => `  ${s.id} ${s.name}：${counts.get(s.id)}問`).join("\n"));
+  const empty = syllabus.filter((s) => !counts.has(s.id));
+  const unit = exam === "gk" ? "中項目" : "節";
+  console.log(`\n${unit}：${syllabus.length - empty.length} / ${syllabus.length} に問題があります`);
+  console.log(syllabus.filter((s) => counts.has(s.id)).map((s) => `  ${s.id} ${s.name}：${counts.get(s.id)}問`).join("\n"));
 }
 if (warnings.length > 0) console.log(`\n警告 ${warnings.length} 件（目安を超えたもの。理由があれば残してよい）\n${warnings.join("\n")}`);
 if (errors.length > 0) {

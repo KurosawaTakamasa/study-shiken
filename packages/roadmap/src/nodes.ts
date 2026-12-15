@@ -32,7 +32,7 @@ import type { Tag } from "./topics";
 /* ---------------------------------------------------------------- 分野 */
 
 /** 分野の id（ページの中の移動先 #cat-<id> にも使うので、一度決めたら変えない） */
-export type CategoryId = "ipa" | "cloud-ai" | "business" | "kyotsu";
+export type CategoryId = "ipa" | "cloud-ai" | "programming" | "business" | "kyotsu";
 
 /**
  * 分野（カテゴリー）。トップでは、分野ごとに見出しを立てて試験のカードをまとめる。
@@ -88,6 +88,17 @@ export const CATEGORIES: readonly Category[] = [
     },
   },
   {
+    /*
+      2026-12-15 に足した（Python 3 エンジニア認定実践試験。docs/spec/22-python-jissen.md 8章 Q4「新しい分野を作る」）。
+      公開中の試験がまだないので、トップには出ない。おすすめの順番（基礎試験 → 実践試験）は、実践試験を公開するとき（PY-6）に足す
+      （path に書いた試験は画面に出るので、公開前の試験は書かない）。
+    */
+    id: "programming",
+    title: "プログラミングの資格",
+    goal: "プログラミングの資格をとりたい",
+    lead: "プログラミング言語の書き方と標準ライブラリの使い方を確かめる資格です。本番と同じ問題数の模擬試験があり、無料の登録をすると結果が記録に残ります（ほかの IT の資格と同じアカウント）。",
+  },
+  {
     id: "business",
     title: "ビジネス・経営の資格",
     goal: "ビジネスや経営の資格をとりたい",
@@ -119,7 +130,10 @@ export type ExamId =
   // ここから下は予定（planned）
   | "ap"
   | "g-kentei"
-  | "sme";
+  | "sme"
+  // Python 3 エンジニア認定試験（2026-12-15）。pyj ＝ 実践試験（cert-core の試験の ID と同じ）、python-kiso ＝ 基礎試験
+  | "pyj"
+  | "python-kiso";
 
 /**
  * やさしい順の目安（1〜4）。このサイトの中で「どれから始めると無理がないか」を並べるための、おおまかな目安です。
@@ -463,6 +477,27 @@ export const NODES: readonly ExamNode[] = [
     category: "business",
     level: 4,
     tags: ["business"],
+  },
+  /*
+    Python 3 エンジニア認定試験（2026-12-15。docs/spec/22-python-jissen.md）。
+    実践試験は 2027-01 に公開する予定（PY-6）。基礎試験は道（基礎 → 実践）の手前として置くだけで、作る予定はまだない。
+    やさしさの目安：基礎試験は文法の入門（2）、実践試験は標準ライブラリまで（3）。このサイトの目安で、公式の比較ではない。
+  */
+  {
+    id: "python-kiso",
+    name: "Python 3 エンジニア認定基礎試験",
+    status: "planned",
+    category: "programming",
+    level: 2,
+    tags: ["programming"],
+  },
+  {
+    id: "pyj",
+    name: "Python 3 エンジニア認定実践試験",
+    status: "planned",
+    category: "programming",
+    level: 3,
+    tags: ["programming", "data"],
   },
 ];
 

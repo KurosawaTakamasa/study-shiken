@@ -60,6 +60,8 @@ const CATEGORY_ACCENTS: Record<CategoryId, ExamCategory["accent"]> = {
   "cloud-ai": { cardTop: "border-t-cat-cloud", headLeft: "border-l-cat-cloud", chip: "border-cat-cloud text-cat-cloud" },
   business: { cardTop: "border-t-cat-biz", headLeft: "border-l-cat-biz", chip: "border-cat-biz text-cat-biz" },
   kyotsu: { cardTop: "border-t-ok", headLeft: "border-l-ok", chip: "border-ok text-ok" },
+  // 2026-12-15（Python 3 実践試験の PY-1）。公開中の試験がまだないので画面には出ない。色は仮で、公開の前（PY-4）に決める
+  programming: { cardTop: "border-t-navy", headLeft: "border-l-navy", chip: "border-navy text-navy" },
 };
 
 /**
@@ -73,6 +75,7 @@ const CATEGORY_SHORT: Record<CategoryId, string> = {
   "cloud-ai": "クラウド・AI",
   business: "ビジネス",
   kyotsu: "共通テスト",
+  programming: "プログラミング",
 };
 
 /**

@@ -1,0 +1,45 @@
+{
+  "id": "pyj-0004",
+  "answer": ["B"],
+  "explanation": "datetime や date は，ない日付を渡すと ValueError になります。2027年はうるう年ではないので2月29日はなく，datetime(2027, 2, 29) はエラーです。2028年はうるう年なので date(2028, 2, 29) は作れます。日時に timedelta を足すと月をまたいだ日時になり，日時どうしを引くと timedelta になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`datetime` や `date` は，**ない日付を渡すと ValueError** になります。2027年はうるう年ではないので，2月29日はありません。"
+    },
+    {
+      "t": "table",
+      "head": ["選択肢", "判定", "理由"],
+      "rows": [
+        ["A", "×", "timedelta(days=1) を足すと，月をまたいで 2027-02-01 00:00:00 になる。エラーにならない。"],
+        ["B", "◯", "2027年2月は28日までなので，ValueError になる。"],
+        ["C", "×", "2028年はうるう年なので，2月29日の date を作れる。"],
+        ["D", "×", "datetime どうしの引き算は timedelta になり，30 days, 0:00:00 と出る。エラーにならない。"]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ない日付 → ValueError。datetime ＋ timedelta → datetime，datetime − datetime → timedelta。"
+    }
+  ],
+  "choiceNotes": [
+    ["A", "timedelta(days=1) を足すと，月をまたいで 2027-02-01 00:00:00 になる。エラーにならない。"],
+    ["B", "2027年2月は28日までなので，ValueError になる。"],
+    ["C", "2028年はうるう年なので，2月29日の date を作れる。"],
+    ["D", "datetime どうしの引き算は timedelta になり，30 days, 0:00:00 と出る。エラーにならない。"]
+  ],
+  "syllabus": "pyj-8.1",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/library/datetime.html#datetime-objects",
+      "https://docs.python.org/3.14/library/datetime.html#timedelta-objects"
+    ]
+  },
+  "run": [
+    { "label": "A", "code": "from datetime import date, datetime, timedelta\n\nprint(datetime(2027, 1, 31) + timedelta(days=1))", "stdout": "2027-02-01 00:00:00" },
+    { "label": "B", "code": "from datetime import date, datetime, timedelta\n\nprint(datetime(2027, 2, 29))", "error": "ValueError" },
+    { "label": "C", "code": "from datetime import date, datetime, timedelta\n\nprint(date(2028, 2, 29))", "stdout": "2028-02-29" },
+    { "label": "D", "code": "from datetime import date, datetime, timedelta\n\nprint(datetime(2027, 1, 31) - datetime(2027, 1, 1))", "stdout": "30 days, 0:00:00" }
+  ]
+}

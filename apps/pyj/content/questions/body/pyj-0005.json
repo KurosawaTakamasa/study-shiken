@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0005",
+  "exam": "pyj",
+  "domain": 2,
+  "topic": "PEP 8 の決まり",
+  "level": "basic",
+  "status": "draft",
+  "question": "Python のスタイルガイド PEP 8 の内容として，適切なものはどれですか。",
+  "choices": [
+    "1行の長さは，最大120文字までにする。",
+    "関数名は，calcTotal のように単語の頭を大文字にしてつなぐ。",
+    "インデントは，1段につきスペース4つにする。",
+    "定数の名前は，max_size のように小文字とアンダースコアで書く。"
+  ],
+  "answerCount": 1
+}

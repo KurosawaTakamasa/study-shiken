@@ -1,6 +1,6 @@
 ---
 name: kamokub-cert-question-author
-description: AWS 認定 クラウドプラクティショナー（CLF-C02）・ソリューションアーキテクト アソシエイト（SAA-C03）の問題（apps/clf・apps/saa の content、ID は clf-0001〜・saa-0001〜）と、G検定の問題（apps/gk の content、ID は gk-0001〜。いちばん下の「G検定」の節）を作る・直すときに使う。10問ずつのバッチで draft を作り、形式チェックを通すまで。作った問題を解いて確かめる作業には使わない（kamokub-cert-question-verify を別のセッションで使う）。基本情報（kamokub-question-author）と AWS AI（apps/aif）の問題には使わない。
+description: AWS 認定 クラウドプラクティショナー（CLF-C02）・ソリューションアーキテクト アソシエイト（SAA-C03）の問題（apps/clf・apps/saa の content、ID は clf-0001〜・saa-0001〜）と、G検定の問題（apps/gk の content、ID は gk-0001〜。「G検定」の節）・Python 3 エンジニア認定実践試験の問題（apps/pyj の content、ID は pyj-0001〜。いちばん下の節）を作る・直すときに使う。10問ずつのバッチで draft を作り、形式チェックを通すまで。作った問題を解いて確かめる作業には使わない（kamokub-cert-question-verify を別のセッションで使う）。基本情報（kamokub-question-author）と AWS AI（apps/aif）の問題には使わない。
 ---
 
 # kamokub-cert-question-author：AWS 認定（CLF・SAA）の問題を作る手順
@@ -110,3 +110,34 @@ G検定（JDLA Deep Learning for GENERAL）の問題も、この手順（10問�
   ```
   見本は `gk-0001`〜`gk-0005`（バッチ `gk-b00`。穴埋め・場面・用語の見分け・計算・最も不適切の形を1つずつ）。
 - 形式チェック：`npm run content:check -w @study-shiken/cert-content -- gk gk-b01`。中項目ごとの数も出るので，問題のない中項目から作る。
+
+## Python 3 エンジニア認定実践試験（pyj。2026-12-15 に足した）
+
+Python 3 実践試験の問題も、この手順（10問ずつのバッチ・draft・形式チェック・別のセッションで検証）で作る。AWS の決まり（2-8 の表・サービス名・定石）は使わない。かわりに次を使う。
+
+- **計画**：`docs/spec/22-python-jissen.md`（冒頭の決定、**3-1 の章ごとの数、3-2 の守ること**、3-3 の形式、3-4 の分担）。作る前に必ず読む。
+- **範囲**：`docs/research/python-jissen/syllabus.md` の節の表だけ。key に節の ID を `"syllabus": "pyj-3.4"` の形で必ず書く。**「除く」の節（mypy・dateutil・bisect・pprint・click・PyYAML・openpyxl・Pillow・Requests・HTTPX・pytest・traceback・cryptography）と、出題のない章（7・12・15・19章）は作らない**。
+  - **分野の番号と章の番号は 7章から後でずれる**（8章 → 分野7、9章 → 分野8 … 18章 → 分野15）。body の domain は syllabus.md の「分野」の列の番号。
+- **主教材（市販の本）を開かない・写さない。** 中身は **Python 3.14 の公式ドキュメント**（docs.python.org/3.14）・PEP・pip / uv / Ruff の公式の文書から作る。公式の例題（試験のページの4問）も開かない（形は syllabus.md の「例題の形」の表だけ）。
+- **形**（syllabus.md の「例題の形」）：
+  - 4択・1つ選ぶだけ（A〜D）。問題文は 250字まで。
+  - 中心は ①コードの出力を選ぶ ②【1】の空欄に入るコードを選ぶ ③エラーになるもの・ならないものを選ぶ ④正しい説明を選ぶ。①〜③で全体の半分ほど。
+  - 本文のコードは `"code": { "lang": "python", "text": "…" }`。空欄は本文のコードの中に `【1】` と書く。15行までを目安に，ふつうは 3〜10行。
+  - **選択肢がコードなら body に `"codeChoices": true`** を書き，選択肢は1行のコードにする（80字まで）。説明の選択肢は文にする（このときは書かない）。
+  - 実行のたびに変わる出力（時刻・乱数・set の順番・メモリの番地・id()）を答えにしない。
+  - 正解の位置（A〜D）はバッチの中で均等に近くする。
+- **実行して確かめる（必須）**：
+  - コードのある問題（`code` か `codeChoices` がある問題）は，key に `"run"` を書く。`[{ "label": "A", "code": "完全なコード", "stdout": "期待する出力" }]` または `"error": "TypeError"`（例外の名前）。空欄の問題は，**4つの選択肢それぞれを埋めたコード**を label つきで書く（正解だけでなく誤りの選択肢が本当に誤りかも機械で確かめるため）。出力を選ぶ問題は，本文のコードを1つ（label なし）。
+  - ネットにつなぐコード（urllib.request など）・ほかのプログラムを起動するコードは動かせないので，`"noRun": "理由"` を書き，公式ドキュメントだけで確かめる。
+  - ファイルを作るコードは，相対パス（実行する一時フォルダの中）だけを使う。
+  - 作ったら **`npm run content:run -w @study-shiken/cert-content -- pyj-b01`** を通す（前もって `uv python install 3.14`）。期待と違えば，問題と解説を直す（run の期待だけを書き換えて合わせない）。
+- **factCheck は全問に必ず書く**（docs.python.org/3.14 の該当の節の URL と確かめた日。PEP 8 は peps.python.org）。形式チェックが認める出どころは `check.ts` の `PYJ_SOURCE_HOSTS`。
+- 解説の expl にコードを入れるときは `{ "t": "code", "lang": "python", "text": "…" }`。
+- **ファイルの場所**：
+  ```
+  apps/pyj/content/questions/body/pyj-0001.json   … 問題文（exam は "pyj"・domain は 1〜15）
+  apps/pyj/content/questions/key/pyj-0001.json    … 正解・解説・syllabus・factCheck・run
+  apps/pyj/content/batches/pyj-b01.json           … バッチ
+  ```
+  見本は `pyj-0001`〜`pyj-0005`（バッチ `pyj-b00`。出力を選ぶ・空欄を埋める・エラーを選ぶ・説明を選ぶの形）。
+- 形式チェック：`npm run content:check -w @study-shiken/cert-content -- pyj pyj-b01`。節ごとの数も出るので，問題のない節から作る。

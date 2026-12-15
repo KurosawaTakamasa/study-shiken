@@ -10,6 +10,7 @@ import { CLF, SAA } from "@study-shiken/cert-core/exam-spec";
 import { checkQuestion, tallyTable } from "./check";
 import { loadQuestions } from "./content";
 import { findGkSyllabusItem, GK_SYLLABUS } from "./gk-syllabus";
+import { findPyjSyllabusItem, PYJ_SYLLABUS } from "./pyj-syllabus";
 import { findLifecycle, findOutOfScope } from "./services";
 import { compareAnswers, reportMarkdown } from "./verify";
 
@@ -250,8 +251,8 @@ describe("compareAnswers：検証の照合", () => {
   });
 });
 
-describe("置いてある問題（apps/clf・apps/saa・apps/gk の content）", () => {
-  it.each(["clf", "saa", "gk"] as const)("%s：すべての問題がエラーなし", (exam) => {
+describe("置いてある問題（apps/clf・apps/saa・apps/gk・apps/pyj の content）", () => {
+  it.each(["clf", "saa", "gk", "pyj"] as const)("%s：すべての問題がエラーなし", (exam) => {
     const questions = loadQuestions(exam);
     expect(questions.length).toBeGreaterThan(0);
     for (const q of questions) {
@@ -355,7 +356,7 @@ describe("G検定（gk）の形式チェック", () => {
     expect(checkQuestion(body, { ...key, syllabus: "gk-9-8" }, TODAY).errors.join("\n")).toMatch(/中項目の ID ではありません/);
     expect(checkQuestion(body, { ...key, syllabus: "gk-5-3" }, TODAY).errors.join("\n")).toMatch(/body.domain（9）の中項目ではありません/);
     const clf = validClf();
-    expect(checkQuestion(clf.body, { ...clf.key, syllabus: "gk-1-1" }, TODAY).errors.join("\n")).toMatch(/G検定の問題だけ/);
+    expect(checkQuestion(clf.body, { ...clf.key, syllabus: "gk-1-1" }, TODAY).errors.join("\n")).toMatch(/G検定・Python 3 実践試験の問題だけ/);
   });
 
   it("factCheck：分野9・10は必ず要る。技術の分野（1〜8）はなくてよいが、書いたら一次資料の URL だけ", () => {
@@ -393,5 +394,101 @@ describe("G検定（gk）の形式チェック", () => {
     expect(findGkSyllabusItem("gk-5-3")?.name).toBe("正規化層");
     expect(findGkSyllabusItem("gk-10-11")?.name).toBe("AIガバナンス");
     expect(findGkSyllabusItem(53)).toBeUndefined();
+  });
+});
+
+/*
+  Python 3 エンジニア認定実践試験（pyj。2026-12-15。docs/spec/22-python-jissen.md 3-3）の形式チェック。
+  出題範囲の節（key.syllabus）・全問の factCheck・コードの実行の照合（key.run / noRun）・選択肢がコードの印（codeChoices）を確かめます。
+*/
+describe("Python 3 実践試験（pyj）の形式チェック", () => {
+  /** 決まりどおりの問題（分野8 ＝ 主教材の9章。コードの出力を選ぶ形） */
+  function validPyj() {
+    const body = {
+      id: "pyj-9001",
+      exam: "pyj",
+      domain: 8,
+      topic: "テスト",
+      level: "basic",
+      status: "draft",
+      question: "次のコードを実行したときの出力として，正しいものはどれですか。",
+      code: { lang: "python", text: "print(sorted([3, 1, 2]))" },
+      choices: ["[1, 2, 3]", "[3, 2, 1]", "[3, 1, 2]", "None"],
+      answerCount: 1,
+      codeChoices: true,
+    };
+    const key = {
+      id: "pyj-9001",
+      answer: ["A"],
+      explanation: "理由。",
+      expl: [{ t: "p", text: "理由。" }, { t: "code", lang: "python", text: "sorted([3, 1, 2])" }],
+      choiceNotes: ["A", "B", "C", "D"].map((l) => [l, "理由。"]),
+      factCheck: { checkedOn: "2026-12-01", sources: ["https://docs.python.org/3.14/howto/sorting.html"] },
+      syllabus: "pyj-9.1",
+      run: [{ code: "print(sorted([3, 1, 2]))", stdout: "[1, 2, 3]" }],
+    };
+    return { body, key };
+  }
+
+  it("決まりどおりなら、エラーも警告もない（python のコード・解説のコードもよい）", () => {
+    const { body, key } = validPyj();
+    expect(checkQuestion(body, key, TODAY)).toEqual({ errors: [], warnings: [] });
+  });
+
+  it("節：ない・「除く」の節（9.3 bisect）・分野と合わない節（章と分野の番号のずれ）はエラー", () => {
+    const { body, key } = validPyj();
+    expect(checkQuestion(body, { ...key, syllabus: undefined }, TODAY).errors.join("\n")).toMatch(/出題範囲の節の ID/);
+    expect(checkQuestion(body, { ...key, syllabus: "pyj-9.3" }, TODAY).errors.join("\n")).toMatch(/節の ID ではありません/);
+    expect(checkQuestion(body, { ...key, syllabus: "pyj-7.1" }, TODAY).errors.join("\n")).toMatch(/節の ID ではありません/);
+    // 9章は分野8。分野9 と書くと合わない
+    expect(checkQuestion({ ...body, domain: 9 }, key, TODAY).errors.join("\n")).toMatch(/body.domain（9）の節ではありません/);
+  });
+
+  it("factCheck：全問に要る。出どころは Python の公式ドキュメント・PEP など（市販の本やまとめ記事は不可）", () => {
+    const { body, key } = validPyj();
+    expect(checkQuestion(body, { ...key, factCheck: undefined }, TODAY).errors.join("\n")).toMatch(/全問に書く/);
+    const book = { checkedOn: "2026-12-01", sources: ["https://gihyo.jp/book/2026/978-4-297-15489-9"] };
+    expect(checkQuestion(body, { ...key, factCheck: book }, TODAY).errors.join("\n")).toMatch(/Python の公式ドキュメント/);
+    for (const url of ["https://peps.python.org/pep-0008/", "https://docs.astral.sh/uv/", "https://pip.pypa.io/en/stable/", "https://www.pythonic-exam.com/exam/jissen"]) {
+      expect(checkQuestion(body, { ...key, factCheck: { checkedOn: "2026-12-01", sources: [url] } }, TODAY).errors, url).toEqual([]);
+    }
+  });
+
+  it("実行の照合：コードがあれば run か noRun が要る。両方・stdout と error の両方・形の違う例外名はエラー", () => {
+    const { body, key } = validPyj();
+    expect(checkQuestion(body, { ...key, run: undefined }, TODAY).errors.join("\n")).toMatch(/key.run（Python 3.14/);
+    expect(checkQuestion(body, { ...key, run: undefined, noRun: "ネットにつなぐため" }, TODAY).errors).toEqual([]);
+    expect(checkQuestion(body, { ...key, noRun: "理由" }, TODAY).errors.join("\n")).toMatch(/どちらか一方/);
+    expect(checkQuestion(body, { ...key, run: [{ code: "x", stdout: "1", error: "TypeError" }] }, TODAY).errors.join("\n")).toMatch(/どちらか1つ/);
+    expect(checkQuestion(body, { ...key, run: [{ code: "x", error: "型のエラー" }] }, TODAY).errors.join("\n")).toMatch(/例外の名前/);
+    expect(checkQuestion(body, { ...key, run: [{ label: "E", code: "x", stdout: "1" }] }, TODAY).errors.join("\n")).toMatch(/範囲.*の外/);
+    // コードのない問題（説明を選ぶ形）は run がなくてよい
+    expect(checkQuestion({ ...body, code: undefined, codeChoices: undefined, choices: ["説明の一", "説明の二", "説明の三", "説明の四"] }, { ...key, run: undefined }, TODAY).errors).toEqual([]);
+  });
+
+  it("codeChoices：Python 3 実践試験だけ・true だけ・選択肢は1行。ほかの試験の run もエラー", () => {
+    const { body, key } = validPyj();
+    expect(checkQuestion({ ...body, codeChoices: false }, key, TODAY).errors.join("\n")).toMatch(/codeChoices は，書くなら true/);
+    expect(checkQuestion({ ...body, choices: ["[1,\n2, 3]", "b", "c", "d"] }, key, TODAY).errors.join("\n")).toMatch(/選択肢を1行/);
+    const clf = validClf();
+    expect(checkQuestion({ ...clf.body, codeChoices: true }, clf.key, TODAY).errors.join("\n")).toMatch(/Python 3 実践試験の問題だけ/);
+    expect(checkQuestion(clf.body, { ...clf.key, run: [] }, TODAY).errors.join("\n")).toMatch(/key.run・key.noRun は Python 3 実践試験/);
+  });
+
+  it("コードの言語：python と text だけ（json は不可）。AWS の試験は今までどおり python は不可", () => {
+    const { body, key } = validPyj();
+    expect(checkQuestion({ ...body, code: { lang: "json", text: "{}" } }, key, TODAY).errors.join("\n")).toMatch(/lang は python・text/);
+    const clf = validClf();
+    expect(checkQuestion({ ...clf.body, code: { lang: "python", text: "print(1)" } }, clf.key, TODAY).errors.join("\n")).toMatch(/lang は json・yaml・text/);
+  });
+
+  it("節の一覧：15分野・53節、ID は重ならない。「除く」の節と出題のない章は入っていない", () => {
+    expect(PYJ_SYLLABUS).toHaveLength(53);
+    expect(new Set(PYJ_SYLLABUS.map((s) => s.id)).size).toBe(53);
+    expect(new Set(PYJ_SYLLABUS.map((s) => s.domain)).size).toBe(15);
+    for (const id of ["pyj-5.2", "pyj-5.3", "pyj-8.4", "pyj-9.3", "pyj-9.5", "pyj-10.5", "pyj-13.4", "pyj-14.3", "pyj-16.4", "pyj-17.3", "pyj-18.3", "pyj-7.1", "pyj-12.1"]) {
+      expect(findPyjSyllabusItem(id), id).toBeUndefined();
+    }
+    expect(findPyjSyllabusItem("pyj-8.3")).toMatchObject({ domain: 7, chapter: 8, name: "zoneinfo" });
   });
 });

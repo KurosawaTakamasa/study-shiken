@@ -1496,3 +1496,19 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - 日記（時間・気分・メモ）は1日1つで、同じ表 StudyDiary。どのサイトで書いても同じものが出る。だれの日記かは API がログインの cookie で決める
   - 各サイトの /api/[...path] は /api/v1/<操作> をそのまま取り次ぐので、足すものはなかった
   - 仮の決定：基本情報以外のサイトでは、ゲストに日記の欄を出さない（すぐ上に「ログインすると、マイページを使えます」の案内があり、同じ案内が2つ並ぶため）。成績を読めなかったときも日記は出す
+
+## Python 3 エンジニア認定実践試験（2026-12-15。docs/spec/22-python-jissen.md。開発者の依頼「Python 3 エンジニア認定実践試験対策も新たに作成したい。まずは試験についても分析を行い、ロードマップを作成して」→「Q1〜Q8 はおすすめで進めて」）
+
+- [x] PY-0 計画：試験の分析（docs/research/python-jissen/official-facts.md）とロードマップ（22-python-jissen.md）。Q1〜Q8 はすべておすすめに決定（`python-jissen.study-shiken.com`・ID `pyj`・250問・模擬4回・Python 3.14・CBT の道具を使う・第1弾 1/8 ごろ）
+- [x] PY-1 範囲と型
+  - 出題範囲の節の一覧：docs/research/python-jissen/syllabus.md と packages/cert-content/src/pyj-syllabus.ts（15分野・53節。「除く」の節と出題のない章は ID なし）。**分野の番号と主教材の章の番号は 7章から後でずれる**
+  - 試験の設定 `PYJ`（cert-core の exam-spec.ts）：weight は章ごとの問題数 × 2.5。模擬試験 40問の割り振りが公式の数とぴったり同じことを exam-spec.test.ts で確かめる。`EXAM_IDS` に `pyj` を足した（services.ts の OUT_OF_SCOPE・apps/fe の古い Lambda の POOLS に空の項目）
+  - 型：body の `codeChoices`（選択肢がコード）、key の `run`（実行の照合）・`noRun`
+  - 形式チェック（check.ts）：節・全問の factCheck（docs.python.org など）・run か noRun・codeChoices。コードの言語を試験の設定の codeLangs で見るようにした
+  - 実行の照合：`npm run content:run -w @study-shiken/cert-content`（scripts/run-python.ts。uv の Python 3.14 で、一時フォルダの中・10秒まで・ネットとほかのプログラムは止める）
+  - スキル：kamokub-cert-question-author・-verify に Python 3 実践試験の節
+  - 見本 5問（apps/pyj/content。バッチ pyj-b00。出力を選ぶ・空欄・エラーを選ぶ・説明を選ぶ）：形式チェックと実行の照合（10個のコード）が通過。状態は draft（検証は PY-2 の始めに、別のセッションで）
+  - 道（packages/roadmap）：分野 `programming`「プログラミングの資格」と、予定の試験 `python-kiso`（基礎試験）・`pyj`（実践試験）を足した。公開中の試験がないのでトップには出ない。入口の分野の色は仮（navy）。API の「途中の回」と入口の1枚（certOverview）は、PY-4 まで pyj を出さない
+  - 確認：cert-core の Vitest 116件・cert-content の Vitest 51件・roadmap の Vitest 42件、型チェック（cert-core・cert-content・roadmap・api・fe・portal・gk）が通過。cert-content の eslint も通過。cert-core・roadmap には eslint の設定がない。api・portal・fe の eslint は回していない
+  - メモ：この日は、cert-content の Vitest と content:check が途中で止まることが時々あった（同じものを流し直すと1秒で終わる）。メモリが少ないときの手元の環境のことと見ている
+  - **残り（PY-4）**：画面で `codeChoices` の選択肢を等幅で出す。`PublicQuestion` に入れたが、回を組むところ・画面はまだ対応していない

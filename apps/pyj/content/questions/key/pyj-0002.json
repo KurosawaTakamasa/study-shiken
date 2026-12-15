@@ -1,0 +1,61 @@
+{
+  "id": "pyj-0002",
+  "answer": ["D"],
+  "explanation": "case (x, 0): は，2つの要素を持ち，2つめが 0 のシーケンスに合い，1つめの要素を変数 x に入れます。(3, 0) はこれに合うので，x に 3 が入り「x軸の上 3」になります。パターンの中の名前（int など）は型の確認ではなく，値を受け取る変数（キャプチャパターン）になる点に注意します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`case (x, 0):` は，**2つめの要素が 0 の2要素のシーケンス**に合い，1つめの要素を変数 **x に入れます**（キャプチャパターン）。(3, 0) は合うので x = 3 となり，「x軸の上 3」になります。"
+    },
+    {
+      "t": "table",
+      "head": ["選択肢", "判定", "理由"],
+      "rows": [
+        ["A", "×", "(0, x) は1つめが 0 のときに合う。(3, 0) は合わず，case _ に進んで「それ以外」になる。"],
+        ["B", "×", "パターンの中の int は型の確認ではなく，値を受け取る変数名になる。int に 3 が入って合うが，x は作られないので NameError になる。"],
+        ["C", "×", "マッピングパターンのキーには，変数名ではなくリテラルなどの値を書く。{x: 0} は構文エラー（SyntaxError）になる。"],
+        ["D", "◯", "2つめが 0 の2要素のシーケンスに合い，x に 3 が入るので正しい。"]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "case の中の「ただの名前」は値の受け取り（キャプチャ）。型で調べたいときは int() のようにクラスパターンで書く。"
+    }
+  ],
+  "choiceNotes": [
+    ["A", "(0, x) は1つめが 0 のときに合う。(3, 0) は合わず，case _ に進んで「それ以外」になる。"],
+    ["B", "パターンの中の int は型の確認ではなく，値を受け取る変数名になる。int に 3 が入って合うが，x は作られないので NameError になる。"],
+    ["C", "マッピングパターンのキーには，変数名ではなくリテラルなどの値を書く。{x: 0} は構文エラー（SyntaxError）になる。"],
+    ["D", "2つめが 0 の2要素のシーケンスに合い，x に 3 が入るので正しい。"]
+  ],
+  "syllabus": "pyj-3.3",
+  "factCheck": {
+    "checkedOn": "2026-12-15",
+    "sources": [
+      "https://docs.python.org/3.14/reference/compound_stmts.html#the-match-statement",
+      "https://peps.python.org/pep-0636/"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "def where(p):\n    match p:\n        case (0, 0):\n            return \"原点\"\n        case (0, x):\n            return f\"x軸の上 {x}\"\n        case _:\n            return \"それ以外\"\n\nprint(where((3, 0)))",
+      "stdout": "それ以外"
+    },
+    {
+      "label": "B",
+      "code": "def where(p):\n    match p:\n        case (0, 0):\n            return \"原点\"\n        case (int, 0):\n            return f\"x軸の上 {x}\"\n        case _:\n            return \"それ以外\"\n\nprint(where((3, 0)))",
+      "error": "NameError"
+    },
+    {
+      "label": "C",
+      "code": "def where(p):\n    match p:\n        case (0, 0):\n            return \"原点\"\n        case {x: 0}:\n            return f\"x軸の上 {x}\"\n        case _:\n            return \"それ以外\"\n\nprint(where((3, 0)))",
+      "error": "SyntaxError"
+    },
+    {
+      "label": "D",
+      "code": "def where(p):\n    match p:\n        case (0, 0):\n            return \"原点\"\n        case (x, 0):\n            return f\"x軸の上 {x}\"\n        case _:\n            return \"それ以外\"\n\nprint(where((3, 0)))",
+      "stdout": "x軸の上 3"
+    }
+  ]
+}

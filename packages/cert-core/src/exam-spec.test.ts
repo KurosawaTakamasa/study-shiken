@@ -4,7 +4,8 @@
 */
 import { describe, expect, it } from "vitest";
 
-import { AIB, CLF, checkExamSpec, domainName, EXAM_SPECS, getExamSpec, GK, parseDomain, parseExamId, questionIdRegex, SAA, SC } from "./exam-spec";
+import { domainCounts } from "./exam-plan";
+import { AIB, CLF, checkExamSpec, domainName, EXAM_SPECS, getExamSpec, GK, parseDomain, parseExamId, PYJ, questionIdRegex, SAA, SC } from "./exam-spec";
 import { LABELS } from "./types";
 
 describe("試験の設定", () => {
@@ -91,6 +92,26 @@ describe("試験の設定", () => {
     expect(GK.passNote).toContain("公開されていません");
     expect(questionIdRegex(GK).test("gk-0001")).toBe(true);
     expect(questionIdRegex(GK).test("gk-1")).toBe(false);
+  });
+
+  it("Python 3 実践試験：問題数のある15章、40問・75分、模擬試験は4回まで、合格 70%（公式）、記号 A〜D・択一、コードは python と text（22-python-jissen.md）", () => {
+    expect(checkExamSpec(PYJ)).toEqual([]);
+    expect(PYJ.domains).toHaveLength(15);
+    expect(PYJ.mock).toEqual({ total: 40, minutes: 75, maxSets: 4 });
+    expect(PYJ.passRate).toBe(70);
+    expect(PYJ.labels).toEqual(["A", "B", "C", "D"]);
+    expect(PYJ.maxAnswerCount).toBe(1);
+    expect([...PYJ.codeLangs]).toEqual(["python", "text"]);
+    expect(PYJ.scaledPassScore).toBeUndefined();
+    expect(PYJ.passNote).toContain("70%");
+    expect(questionIdRegex(PYJ).test("pyj-0001")).toBe(true);
+  });
+
+  it("Python 3 実践試験：模擬試験 40問を分野に割ると、公式の章ごとの問題数とぴったり同じ（weight ＝ 問題数 × 2.5）", () => {
+    // 公式の試験のページの表（2026-12-01 から）の、問題数が1問以上の章の数を、章の順に並べたもの
+    const official = [1, 2, 7, 3, 2, 4, 2, 5, 2, 2, 2, 2, 3, 2, 1];
+    const counts = domainCounts(PYJ, PYJ.mock.total);
+    expect(PYJ.domains.map((d) => counts[d.id])).toEqual(official);
   });
 
   it("合格点の説明（passNote）も合格スコアもない設定は誤り。passNote があれば合格スコアはなくてよい", () => {

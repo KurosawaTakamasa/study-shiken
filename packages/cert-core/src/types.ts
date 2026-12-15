@@ -124,6 +124,28 @@ export type QuestionBody = {
   source?: PastSource;
   choices: string[]; //     択一は4つ（A〜D・ア〜エ）、複数選択は5つ（A〜E）
   answerCount: number; //   正解の数。2なら「（2つ選択）」と出す（本番でも出る情報なので、画面に送ってよい）
+  /**
+   * 選択肢がコードの印（2026-12-15。Python 3 実践試験。docs/research/python-jissen/syllabus.md の「例題の形」）。
+   * true なら、選択肢を等幅の文字で出す（画面の対応は 22-python-jissen.md の PY-4）。選択肢は1行のコードにする。
+   * ふつうの問題には、この項目を書かない。
+   */
+  codeChoices?: true;
+};
+
+/**
+ * Python のコードを実際に動かして、問題・解説に書いた出力が正しいかを確かめるための記録（Python 3 実践試験だけ。2026-12-15）。
+ * key に置き、画面には送りません。packages/cert-content/scripts/run-python.ts が Python 3.14 で code を実行し、
+ * 標準出力が stdout と同じか、または error の名前の例外で止まるかを照合します（22-python-jissen.md 3-5）。
+ */
+export type PythonRun = {
+  /** どの選択肢のためのコードか（空欄を埋めた形など。問題文のコードそのものなら書かない） */
+  label?: Label;
+  /** 実行するコード（自作のものだけ。ネットにつなぐコードは書かない） */
+  code: string;
+  /** 期待する標準出力（最後の改行は比べない）。error と、どちらか1つを書く */
+  stdout?: string;
+  /** 期待する例外の名前（例 "TypeError"）。stdout と、どちらか1つを書く */
+  error?: string;
 };
 
 /** 事実を確かめた記録（数値・提供状況・既定の動きを問題や解説に使ったら必ず書く） */
@@ -151,13 +173,20 @@ export type QuestionKey = {
    * 作業の記録なので key に置き、画面には送らない。
    */
   syllabus?: string;
+  /**
+   * Python のコードの実行の照合（Python 3 実践試験だけ。上の PythonRun）。
+   * 問題文か選択肢にコードがある問題は、run か noRun のどちらかを必ず書く（形式チェック）。
+   */
+  run?: PythonRun[];
+  /** 実行して確かめられない理由（ネットにつなぐ urllib.request の問題など）。この問題は公式ドキュメントだけで確かめる */
+  noRun?: string;
 };
 
 /**
  * 画面に送る問題（body から、画面に要らない項目〈状態・難易度〉を除いたもの）。
  * サーバーから返す値は、画面が必要なものだけにする。
  */
-export type PublicQuestion = Pick<QuestionBody, "id" | "domain" | "topic" | "question" | "code" | "blocks" | "source" | "choices" | "answerCount">;
+export type PublicQuestion = Pick<QuestionBody, "id" | "domain" | "topic" | "question" | "code" | "blocks" | "source" | "choices" | "answerCount" | "codeChoices">;
 
 /**
  * コードのかたまりが決まりどおりかを確かめる（回を組むときと形式チェックで使う）。

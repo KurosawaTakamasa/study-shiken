@@ -127,6 +127,8 @@ describe("入口の今の表示と同じ（2026-12-06 に apps/portal/src/lib/ex
     expect(CATEGORIES.map((c) => [c.id, c.title])).toEqual([
       ["ipa", "情報処理技術者試験（国家試験）"],
       ["cloud-ai", "クラウド・AI の資格"],
+      // 2026-12-15 に足した（Python 3 実践試験）。公開中の試験がないうちは、トップに出ない
+      ["programming", "プログラミングの資格"],
       ["business", "ビジネス・経営の資格"],
       ["kyotsu", "大学入学共通テスト"],
     ]);
