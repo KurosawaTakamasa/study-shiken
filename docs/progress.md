@@ -1509,6 +1509,6 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
   - スキル：kamokub-cert-question-author・-verify に Python 3 実践試験の節
   - 見本 5問（apps/pyj/content。バッチ pyj-b00。出力を選ぶ・空欄・エラーを選ぶ・説明を選ぶ）：形式チェックと実行の照合（10個のコード）が通過。状態は draft（検証は PY-2 の始めに、別のセッションで）
   - 道（packages/roadmap）：分野 `programming`「プログラミングの資格」と、予定の試験 `python-kiso`（基礎試験）・`pyj`（実践試験）を足した。公開中の試験がないのでトップには出ない。入口の分野の色は仮（navy）。API の「途中の回」と入口の1枚（certOverview）は、PY-4 まで pyj を出さない
-  - 確認：cert-core の Vitest 116件・cert-content の Vitest 51件・roadmap の Vitest 42件、型チェック（cert-core・cert-content・roadmap・api・fe・portal・gk）が通過。cert-content の eslint も通過。cert-core・roadmap には eslint の設定がない。api・portal・fe の eslint は回していない
+  - 確認：cert-core の Vitest 116件・cert-content の Vitest 51件・roadmap の Vitest 42件、型チェック（cert-core・cert-content・roadmap・api・fe・portal・gk）が通過。cert-content の eslint も通過。api・portal・fe の変えたファイルの eslint も通過。cert-core・roadmap には eslint の設定がない
   - メモ：この日は、cert-content の Vitest と content:check が途中で止まることが時々あった（同じものを流し直すと1秒で終わる）。メモリが少ないときの手元の環境のことと見ている
   - **残り（PY-4）**：画面で `codeChoices` の選択肢を等幅で出す。`PublicQuestion` に入れたが、回を組むところ・画面はまだ対応していない
