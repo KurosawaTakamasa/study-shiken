@@ -29,7 +29,7 @@ import { portalOriginFrom, type CertSite } from "@study-shiken/cert-ui/site";
  * 「Python 3 エンジニア認定実践試験」は一般社団法人Pythonエンジニア育成推進協会の試験なので、公式・提携のサイトと誤解されないようにするためです。
  * 言い回しは、ほかのサイト（G検定の「このサイトは JDLA とは関係のない、個人の非公式な演習サイトです。」）に合わせた。
  */
-export const UNOFFICIAL_NOTE = "このサイトは Pythonエンジニア育成推進協会とは関係のない、個人の非公式な演習サイトです。";
+export const UNOFFICIAL_NOTE = "このサイトは Pythonエンジニア育成推進協会・Python Software Foundation（PSF）とは関係のない、個人の非公式な演習サイトです。";
 
 /** このサイトの設定 */
 export const SITE: CertSite = {

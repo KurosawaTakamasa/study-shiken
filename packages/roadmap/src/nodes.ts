@@ -513,7 +513,7 @@ export const NODES: readonly ExamNode[] = [
     ],
     coverage: {
       label: "2026年12月からの出題範囲（主教材の改訂新版）に対応",
-      note: "このサイトは Pythonエンジニア育成推進協会とは関係のない、個人の非公式な演習サイトです。",
+      note: "このサイトは Pythonエンジニア育成推進協会・Python Software Foundation（PSF）とは関係のない、個人の非公式な演習サイトです。",
       checkedOn: "2026-12-15",
       sources: [{ title: "Python 3 エンジニア認定実践試験（公式のページ）", url: "https://www.pythonic-exam.com/exam/jissen" }],
     },

@@ -30,7 +30,7 @@ export const APP_NAME = "Python 3 実践試験 模試";
 /** 解説記事の名前（src/lib/articles.ts の ARTICLES と同じ順。PY-5 の5本） */
 export const ARTICLE_SLUGS = ["pyj-overview", "pyj-chapters", "pyj-study-method", "pyj-python314", "pyj-vs-kiso"] as const;
 /** 非公式の表示（開発者の決定 Q2。src/lib/site.ts の UNOFFICIAL_NOTE と同じ文） */
-export const UNOFFICIAL_NOTE = "このサイトは Pythonエンジニア育成推進協会とは関係のない、個人の非公式な演習サイトです。";
+export const UNOFFICIAL_NOTE = "このサイトは Pythonエンジニア育成推進協会・Python Software Foundation（PSF）とは関係のない、個人の非公式な演習サイトです。";
 /** 公式のページ（src/lib/site.ts の officialUrl と同じ） */
 export const OFFICIAL_URL = "https://www.pythonic-exam.com/exam/jissen";
 /**
