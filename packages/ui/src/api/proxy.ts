@@ -28,6 +28,8 @@
     - 本文の大きさは API の側でも確かめます（apps/api/src/lib/request.ts）。
 */
 
+import { stripBasePath } from "../base-path";
+
 /** 取り次ぐ見出しの一覧（小文字） */
 const FORWARD_HEADERS = ["cookie", "content-type", "origin", "user-agent", "accept", "accept-language", "cf-connecting-ip"];
 
@@ -92,7 +94,11 @@ export async function apiFetcher(): Promise<Fetcher | null> {
  */
 export async function proxyToApi(request: Request): Promise<Response> {
   const url = new URL(request.url);
-  const path = apiPathFor(url.pathname, request.method);
+  /*
+    住所の頭（basePath。例："/clf"）が付いた道（/clf/api/v1/getSet）で届くので、頭を外してから見分ける（base-path.ts）。
+    頭のないアプリ（入口など）では、そのまま
+  */
+  const path = apiPathFor(stripBasePath(url.pathname), request.method);
   if (!path) return Response.json({ error: "その操作はありません" }, { status: 404 });
 
   const api = await apiFetcher();

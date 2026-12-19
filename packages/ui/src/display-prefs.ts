@@ -29,6 +29,8 @@
     HTML を読み終えたとき（DOMContentLoaded）にも、もう一度すべての viewport の行を書きかえる。
 */
 
+import { BASE_PATH } from "./base-path";
+
 /** localStorage のキー（表示） */
 export const VIEW_KEY = "ss-view";
 /** localStorage のキー（色） */
@@ -95,7 +97,13 @@ export function parseTheme(raw: string | null): ThemePref {
   覚えるのは「この端末で前にログインしていたか」の印だけ（名前や成績は入れない。サーバーにも送らない）。
   本当にログインしているかは、毎回ホームの部品が API に聞いて確かめ、違っていたら印を外す。
 */
-export const HOME_MEMBER_KEY = "ss-home-member";
+/*
+  試験のサイトを study-shiken.com/clf/ のような住所に移すと、ブラウザの保存場所（localStorage）が入口・全部の試験で1つになる。
+  「情報Ⅰに記録がある」印が、ほかの試験のホームの形まで変えないよう、住所の頭（basePath）があるサイトでは、名前に試験を入れて分ける
+  （例："ss-home-member:clf"）。頭のないサイトは、今までと同じ名前（docs/spec/23-path-migration.md）。
+  画面の色・見た目（ss-view・ss-theme）は、全部の試験で共有する決まり（同計画書 Q5）なので、分けない。
+*/
+export const HOME_MEMBER_KEY = BASE_PATH ? `ss-home-member:${BASE_PATH.slice(1)}` : "ss-home-member";
 
 /**
  * ホームの「あなたの欄」を上に出す印を、付ける・外す（ブラウザの中だけで動く）。

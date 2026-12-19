@@ -13,6 +13,8 @@
 
 import type { MetadataRoute } from "next";
 
+import { withBasePath } from "./base-path";
+
 /**
  * ブラウザの上の帯（アドレスバーなど）と、ホーム画面から起動したときの上の帯の色。
  * ヘッダーと同じ紺色（各アプリの globals.css の --color-navy）。layout.tsx の viewport.themeColor にも使う。
@@ -25,7 +27,10 @@ export const PWA_THEME_COLOR = "#1f3a68";
  */
 export const PWA_BACKGROUND_COLOR = "#eef1f5";
 
-/** オフラインのときの案内のページの URL（public/sw.js の OFFLINE_URL と同じ値にする） */
+/**
+ * オフラインのときの案内のページの URL（public/sw.js の OFFLINE_URL と同じ道）。
+ * next/link や router に渡す値なので、住所の頭（basePath）は付けない（Next.js が付ける）。
+ */
 export const OFFLINE_PATH = "/offline";
 
 /** manifest を作るときに、アプリごとに渡す値 */
@@ -52,10 +57,12 @@ export function buildPwaManifest(input: PwaManifestInput): MetadataRoute.Manifes
     /*
       id ＝ アプリを見分けるための値。start_url を将来変えても、同じアプリとして扱われるように明記しておく。
       start_url ＝ ホーム画面から起動したときに開くページ。scope ＝ アプリとして扱う URL の範囲（サイト全体）。
+      manifest の中の URL には Next.js が住所の頭（basePath）を付けないので、withBasePath で付ける。
+      試験のサイト（例："/clf"）では "/clf/" になり、study-shiken.com の下のほかの試験とは別のアプリとして入る。
     */
-    id: "/",
-    start_url: "/",
-    scope: "/",
+    id: withBasePath("/"),
+    start_url: withBasePath("/"),
+    scope: withBasePath("/"),
     // standalone ＝ ブラウザのアドレスバーなどを出さず、アプリのように画面いっぱいで開く
     display: "standalone",
     background_color: PWA_BACKGROUND_COLOR,
@@ -68,9 +75,9 @@ export function buildPwaManifest(input: PwaManifestInput): MetadataRoute.Manifes
       ふつうの画像（purpose: "any"）と分けて書くのは、1枚を両方に使うと、どちらかで見た目が悪くなるためです。
     */
     icons: [
-      { src: "/pwa-icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
-      { src: "/pwa-icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
-      { src: "/pwa-icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: withBasePath("/pwa-icon-192.png"), sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: withBasePath("/pwa-icon-512.png"), sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: withBasePath("/pwa-icon-maskable-512.png"), sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   };
 }

@@ -14,6 +14,8 @@
     状態番号（status）でも見分けられます（401＝ログインが必要、403＝使えない、404＝見つからない、409＝提出済みなど）。
 */
 
+import { withBasePath } from "../base-path";
+
 /** API が返したエラー */
 export class ApiCallError extends Error {
   /**
@@ -43,7 +45,8 @@ export const NETWORK_ERROR_MESSAGE = "通信できませんでした。インタ
 export async function callApi<T>(op: string, args: Record<string, unknown> = {}): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(`/api/v1/${op}`, {
+    // 住所の頭（basePath。例："/clf"）を付ける。付けないと、入口（study-shiken.com）の /api に届いてしまう（base-path.ts）
+    res = await fetch(withBasePath(`/api/v1/${op}`), {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(args),

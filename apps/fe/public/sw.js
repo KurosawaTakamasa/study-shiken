@@ -47,14 +47,30 @@
     この Service Worker はページ（HTML）をキャッシュしないので、すぐに入れ替えても、古い画面と新しい画面が混ざる心配はありません。
 */
 
+/*
+  ■ 住所の頭（basePath）への対応（2026-12-20。docs/spec/23-path-migration.md）
+    試験のサイトを study-shiken.com/clf/ のような住所に移すと、1つの住所（study-shiken.com）の下に、
+    入口と各試験の Service Worker が並びます。そこで、自分の受け持ちの範囲（scope。登録のときに決めた "/" や "/clf/"）から
+    住所の頭（BASE_PATH。"" や "/clf"）を読み、案内のページ・静的なファイルの道と、キャッシュの名前に使います。
+    キャッシュ（Cache Storage）は1つの住所で共有なので、名前に試験の区別（SCOPE_KEY）を入れないと、
+    ほかの試験のキャッシュを「古い版」とみなして消し合ってしまうためです。
+*/
+/** 住所の頭（"" か "/clf" の形）。登録の範囲 "/clf/" から、最後の "/" を外したもの */
+const BASE_PATH = new URL(self.registration.scope).pathname.replace(/\/$/, "");
+/** キャッシュの名前に入れる、受け持ちの区別（頭がなければ "root"、あれば "clf" など） */
+const SCOPE_KEY = BASE_PATH ? BASE_PATH.slice(1).replace(/\//g, "-") : "root";
 /** キャッシュの版。キャッシュのしかたを変えたら上げる（上の「版と古いキャッシュの片付け」） */
-const CACHE_VERSION = "v1";
-/** キャッシュの名前の頭（ほかの用途のキャッシュと区別して、自分のものだけを片付けるため） */
-const CACHE_PREFIX = "study-shiken-";
+const CACHE_VERSION = "v2";
+/** キャッシュの名前の頭（ほかの用途・ほかの試験のキャッシュと区別して、自分のものだけを片付けるため） */
+const CACHE_PREFIX = `study-shiken-${SCOPE_KEY}-`;
 /** このファイルが使うキャッシュの名前 */
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
-/** オフラインのときの案内のページ（packages/ui/src/pwa.ts の OFFLINE_PATH と同じ値） */
-const OFFLINE_URL = "/offline";
+/** 住所の頭を入れる前の名前（v1 まで。頭のない住所だけにある。片付けの対象） */
+const LEGACY_CACHE_NAME = "study-shiken-v1";
+/** オフラインのときの案内のページ（packages/ui/src/pwa.ts の OFFLINE_PATH に、住所の頭を付けたもの） */
+const OFFLINE_URL = `${BASE_PATH}/offline`;
+/** ビルドで作られる静的なファイルの道の頭 */
+const STATIC_PREFIX = `${BASE_PATH}/_next/static/`;
 /** public/ の画像・フォントとみなす拡張子 */
 const PUBLIC_ASSET_PATTERN = /\.(?:png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf)$/i;
 
@@ -77,7 +93,10 @@ self.addEventListener("install", (event) => {
           1つ取れなくてもインストールは止めない（案内の HTML だけでも、ないよりよい）。
         */
         const html = await response.text();
-        const assets = [...new Set(html.match(/\/_next\/static\/[^"'\s)\\]+/g) ?? [])];
+        // 住所の頭があるサイトでは、HTML の中の道は "/clf/_next/static/…" の形（頭の部分も拾う）
+        const assets = [...new Set(html.match(/(?:\/[A-Za-z0-9-]+)?\/_next\/static\/[^"'\s)\\]+/g) ?? [])].filter((u) =>
+          u.startsWith(STATIC_PREFIX),
+        );
         await Promise.all(assets.map((url) => cache.add(url).catch(() => {})));
       }
       // 待っている古い版があっても、すぐに新しい版に切り替える（ファイル先頭の「更新のタイミング」）
@@ -95,7 +114,14 @@ self.addEventListener("activate", (event) => {
     (async () => {
       const names = await caches.keys();
       await Promise.all(
-        names.filter((name) => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME).map((name) => caches.delete(name)),
+        names
+          .filter(
+            (name) =>
+              (name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME) ||
+              // 頭のない住所（入口など）では、v1 までの名前のキャッシュも片付ける
+              (SCOPE_KEY === "root" && name === LEGACY_CACHE_NAME),
+          )
+          .map((name) => caches.delete(name)),
       );
       await self.clients.claim();
     })(),
@@ -128,13 +154,13 @@ self.addEventListener("fetch", (event) => {
   if (url.searchParams.has("_rsc") || request.headers.get("RSC") === "1") return;
 
   // ビルドで作られる静的なファイル：キャッシュ優先
-  if (url.pathname.startsWith("/_next/static/")) {
+  if (url.pathname.startsWith(STATIC_PREFIX)) {
     event.respondWith(cacheFirst(request));
     return;
   }
 
-  // public/ の画像・フォント：キャッシュをすぐ返し、裏で新しくする
-  if (PUBLIC_ASSET_PATTERN.test(url.pathname)) {
+  // public/ の画像・フォント：キャッシュをすぐ返し、裏で新しくする（自分の住所の頭の下のものだけ）
+  if (PUBLIC_ASSET_PATTERN.test(url.pathname) && url.pathname.startsWith(`${BASE_PATH}/`)) {
     event.respondWith(staleWhileRevalidate(event, request));
   }
   // それ以外（manifest・sitemap・API の Route Handler など）は手を出さない

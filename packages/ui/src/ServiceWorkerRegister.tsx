@@ -26,6 +26,8 @@
 
 import { useEffect } from "react";
 
+import { withBasePath } from "./base-path";
+
 /**
  * Service Worker を登録する（画面には何も出さない）。
  * 受け取る値はありません。返す値は null（何も描かない）。
@@ -51,12 +53,15 @@ export function ServiceWorkerRegister(): null {
     }
 
     /*
-      scope: "/" ＝ サイトのすべてのページを、この Service Worker が受け持つ。
+      scope ＝ この Service Worker が受け持つページの範囲。住所の頭（basePath）がないアプリでは "/"（サイトのすべてのページ）、
+        ある試験のサイト（例："/clf"）では "/clf/" の下だけ。study-shiken.com の下にほかの試験のサイトも並ぶので、
+        ほかの試験のページまで受け持たないように、範囲を自分の頭の下に限る（docs/spec/23-path-migration.md）。
+        sw.js の場所も頭の下（/clf/sw.js）。Service Worker は、自分のファイルの場所より上の範囲は受け持てない決まりなので、これで合う。
       updateViaCache: "none" ＝ sw.js の更新を確かめるときに、ブラウザの HTTP キャッシュを使わない。
         新しい版を出したときに、古い sw.js がブラウザに残って更新が遅れないようにするためです（Next.js の公式の手順と同じ）。
       register は Promise（あとで結果が届く値）を返すので、失敗は .catch で受けて、画面には出さない。
     */
-    navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).catch((error: unknown) => {
+    navigator.serviceWorker.register(withBasePath("/sw.js"), { scope: withBasePath("/"), updateViaCache: "none" }).catch((error: unknown) => {
       console.warn("Service Worker の登録に失敗しました（画面はそのまま使えます）", error);
     });
   }, []);

@@ -25,6 +25,8 @@
     API の側で日本語の文言を返すもの（パスワードの決まりなど）は、そのまま使います。
 */
 
+import { withBasePath } from "../base-path";
+
 /** ログインの出来事の名前（use-auth-status.ts が受け取る） */
 export const AUTH_EVENT = "study-shiken:auth";
 
@@ -73,7 +75,8 @@ const JAPANESE = /[぀-ヿ一-鿿]/;
 async function authRequest<T>(path: string, body?: Record<string, unknown>): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(`/api/auth${path}`, {
+    // 住所の頭（basePath。例："/clf"）を付ける（client.ts と同じ理由。base-path.ts）
+    res = await fetch(withBasePath(`/api/auth${path}`), {
       method: body ? "POST" : "GET",
       headers: body ? { "content-type": "application/json" } : undefined,
       body: body ? JSON.stringify(body) : undefined,
