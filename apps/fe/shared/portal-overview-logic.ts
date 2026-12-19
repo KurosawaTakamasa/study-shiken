@@ -60,7 +60,8 @@ export const DEFAULT_ORIGINS = {
   fe: FE_SITE_ORIGIN,
   aif: "https://aif.study-shiken.com",
   // AWS 認定 CLF・SAA（AWS-7。docs/spec/13-aws-clf-saa.md 1章 Q2 で決めたドメイン）
-  clf: "https://clf.study-shiken.com",
+  // 2026-12-20 に study-shiken.com/clf/ へ移した（docs/spec/23-path-migration.md の PM-2）
+  clf: "https://study-shiken.com/clf",
   saa: "https://saa.study-shiken.com",
   // AWS 認定 AI Business Strategist（2026-12-03。docs/spec/16-aws-aib.md）
   aib: "https://aib.study-shiken.com",

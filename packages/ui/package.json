@@ -27,6 +27,7 @@
     "./ErrorView": "./src/ErrorView.tsx",
     "./AuthScreen": "./src/AuthScreen.tsx",
     "./auth-screen-logic": "./src/auth-screen-logic.ts",
+    "./base-path": "./src/base-path.ts",
     "./api/proxy": "./src/api/proxy.ts",
     "./api/client": "./src/api/client.ts",
     "./api/auth-client": "./src/api/auth-client.ts",

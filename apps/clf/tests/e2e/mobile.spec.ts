@@ -26,7 +26,7 @@ test.describe("スマホの幅（375px）", () => {
   test.use({ viewport: { width: 375, height: 812 } });
 
   test("ヘッダーのメニューは開け閉めでき、Esc で閉じるとフォーカスがボタンに戻る", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/clf");
     const button = page.getByRole("button", { name: "メニュー" });
     await expect(button).toHaveAttribute("aria-expanded", "false");
     await expect(page.getByRole("navigation", { name: "出題モード" })).toBeHidden();
@@ -42,7 +42,7 @@ test.describe("スマホの幅（375px）", () => {
   });
 
   test("解答画面：一覧ボタンで問題番号の板を開き、番号を押すとその問題へ移って閉じる", async ({ page }) => {
-    await page.goto(`/sets/${EXAM}-mock-01`);
+    await page.goto(`/clf/sets/${EXAM}-mock-01`);
     await page.getByRole("button", { name: "模擬試験を始める" }).click();
     await expect(page.getByTestId("question")).toBeVisible();
     const grid = page.getByRole("navigation", { name: "問題番号の一覧" });
@@ -56,7 +56,7 @@ test.describe("スマホの幅（375px）", () => {
   });
 
   test("おもなページが横にはみ出さない", async ({ page }) => {
-    for (const path of ["/", "/mock", "/practice", `/sets/${EXAM}-p1-01`, "/login", "/single", "/mypage"]) {
+    for (const path of ["/clf", "/clf/mock", "/clf/practice", `/clf/sets/${EXAM}-p1-01`, "/clf/login", "/clf/single", "/clf/mypage"]) {
       await page.goto(path);
       await expectNoHorizontalScroll(page);
     }
@@ -67,7 +67,7 @@ test.describe("PC の幅（1280px）", () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
   test("メニューボタンは出ず、ヘッダーにリンクが並ぶ", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/clf");
     await expect(page.getByRole("button", { name: "メニュー" })).toBeHidden();
     const nav = page.getByRole("navigation", { name: "出題モード" });
     for (const name of ["模擬試験", "分野別の練習", "1問ずつ"]) await expect(nav.getByRole("link", { name, exact: true })).toBeVisible();

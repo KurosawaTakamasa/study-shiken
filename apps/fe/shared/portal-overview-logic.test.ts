@@ -289,7 +289,7 @@ describe("portalOverview（まとめ）", () => {
     expect(DEFAULT_ORIGINS).toEqual({
       fe: "https://fe.study-shiken.com",
       aif: "https://aif.study-shiken.com",
-      clf: "https://clf.study-shiken.com",
+      clf: "https://study-shiken.com/clf",
       saa: "https://saa.study-shiken.com",
       aib: "https://aib.study-shiken.com",
       sc: "https://sc.study-shiken.com",

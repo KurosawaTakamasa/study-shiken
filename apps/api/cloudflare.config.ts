@@ -65,7 +65,7 @@ const LOCAL_SITES: Sites = {
   joho1: "http://localhost:3003",
   bio: "http://localhost:3004",
   // AWS 認定の画面（手元のポートは、各アプリの package.json の dev の番号に合わせる）
-  clf: "http://localhost:3005",
+  clf: "http://localhost:3005/clf", // 住所の頭（basePath）/clf の下で動く（PM-2）
   saa: "http://localhost:3006",
   aib: "http://localhost:3007", // AI Business Strategist（2026-12-03。docs/spec/16-aws-aib.md）
   sc: "http://localhost:3008", // 情報処理安全確保支援士 科目A-2（2026-12-05。docs/spec/15-sc.md）
@@ -78,7 +78,7 @@ const DEV_SITES: Sites = {
   aif: `https://study-shiken-aif-dev.${DEV_WORKERS_DEV}`,
   joho1: `https://study-shiken-joho1-dev.${DEV_WORKERS_DEV}`,
   bio: `https://study-shiken-bio-dev.${DEV_WORKERS_DEV}`,
-  clf: `https://study-shiken-clf-dev.${DEV_WORKERS_DEV}`,
+  clf: `https://study-shiken-clf-dev.${DEV_WORKERS_DEV}/clf`,
   saa: `https://study-shiken-saa-dev.${DEV_WORKERS_DEV}`,
   aib: `https://study-shiken-aib-dev.${DEV_WORKERS_DEV}`,
   sc: `https://study-shiken-sc-dev.${DEV_WORKERS_DEV}`,
@@ -91,7 +91,7 @@ const PRODUCTION_SITES: Sites = {
   aif: "https://aif.study-shiken.com",
   joho1: "https://joho1.study-shiken.com",
   bio: "https://bio.study-shiken.com",
-  clf: "https://clf.study-shiken.com",
+  clf: "https://study-shiken.com/clf", // 2026-12-20 に clf.study-shiken.com から移した（docs/spec/23-path-migration.md の PM-2）
   saa: "https://saa.study-shiken.com",
   aib: "https://aib.study-shiken.com",
   sc: "https://sc.study-shiken.com",
@@ -157,7 +157,8 @@ export default defineConfig(({ mode }) => {
       ],
       env: {
         AUTH_BASE_URL: bindings.text(target === "local" ? "http://localhost:8787" : target === "dev" ? sites.portal : "https://study-shiken.com"),
-        TRUSTED_ORIGINS: bindings.text(Object.values(sites).join(",")),
+        // サイトの URL に住所の頭（/clf など）が付いているものがあるので、オリジン（https://〜 のホストまで）に直し、重なりを除く
+        TRUSTED_ORIGINS: bindings.text([...new Set(Object.values(sites).map((s) => new URL(s).origin))].join(",")),
         COOKIE_DOMAIN: bindings.text(target === "production" ? ".study-shiken.com" : ""),
         MAIL_MODE: bindings.text(target === "local" ? "log" : target === "dev" ? DEV_MAIL_MODE : "ses"),
         BETTER_AUTH_SECRET: bindings.secret(),

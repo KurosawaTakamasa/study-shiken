@@ -34,7 +34,7 @@ const ALL_ORIGINS = [
   "https://aif.study-shiken.com",
   "https://joho1.study-shiken.com", // 2026-11-29 公開
   "https://bio.study-shiken.com", // 2026-11-29 公開
-  "https://clf.study-shiken.com", // 2026-12-03 公開
+  "https://study-shiken.com/clf", // 2026-12-03 公開。2026-12-20 に clf.study-shiken.com から移した
   "https://saa.study-shiken.com", // 2026-12-03 公開
   "https://aib.study-shiken.com", // 2026-12-03 公開（AI Business Strategist）
   "https://sc.study-shiken.com", // 2026-12-05 公開（情報処理安全確保支援士 科目A-2）

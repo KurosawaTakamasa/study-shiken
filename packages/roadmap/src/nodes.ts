@@ -297,7 +297,7 @@ export const NODES: readonly ExamNode[] = [
     id: "clf",
     name: "AWS 認定 クラウドプラクティショナー",
     sub: "AWS 認定（CLF-C02）",
-    url: "https://clf.study-shiken.com",
+    url: "https://study-shiken.com/clf", // 2026-12-20 に clf.study-shiken.com から移した（docs/spec/23-path-migration.md の PM-2）
     status: "live",
     category: "cloud-ai",
     level: 1,

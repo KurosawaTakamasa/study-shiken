@@ -35,7 +35,7 @@ export default defineConfig({
         },
         {
           command: "npm run dev",
-          url: "http://localhost:3005",
+          url: "http://localhost:3005/clf", // 住所の頭（basePath）/clf の下で動く（2026-12-20。docs/spec/23-path-migration.md）
           reuseExistingServer: true,
           timeout: 120_000,
         },

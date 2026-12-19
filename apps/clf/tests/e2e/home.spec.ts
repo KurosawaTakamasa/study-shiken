@@ -38,7 +38,7 @@ const IN_PROGRESS = [
 
 test.describe("ログインしていないとき", () => {
   test("登録をすすめる欄が出て、3つのボタンがそれぞれの画面へつながる", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/clf");
     const panel = page.getByTestId("home-guest");
     await expect(panel).toBeVisible();
     await expect(page.getByTestId("home-member")).toHaveCount(0);
@@ -47,7 +47,7 @@ test.describe("ログインしていないとき", () => {
     await expect(page.getByTestId("home-highlights")).toBeVisible();
     expect((await panel.boundingBox())!.y).toBeGreaterThan((await page.locator(".hero-panel").boundingBox())!.y);
     await expect(panel.getByRole("heading", { level: 2 })).toHaveText("無料で登録すると、もっと続けやすく");
-    await expect(panel.getByTestId("home-guest-login")).toHaveAttribute("href", "/login");
+    await expect(panel.getByTestId("home-guest-login")).toHaveAttribute("href", "/clf/login");
     await expect(panel.getByTestId("home-guest-start")).toHaveAttribute("href", `/sets/${EXAM}-mock-01`);
 
     // 「無料で登録」は、はじめから新規登録のタブが開いた画面へ
@@ -57,7 +57,7 @@ test.describe("ログインしていないとき", () => {
   });
 
   test("ヒーローとサムネイルの絵柄は、読み上げない飾りとして入っている", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/clf");
     const heroArt = page.locator(".hero-panel .hero-art");
     await expect(heroArt).toHaveAttribute("aria-hidden", "true");
     await expect(heroArt.locator("svg")).toHaveCount(2);
@@ -68,7 +68,7 @@ test.describe("ログインしているとき", () => {
   test.use({ storageState: AUTH_STATE_FILE });
 
   test("「おかえりなさい」の欄に、連続学習の行とマイページへのリンクが出る", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/clf");
     const panel = page.getByTestId("home-member");
     await expect(panel).toBeVisible();
     // 記録のある人（ログインしている人）には、欄がヒーローより上に出て、ヒーローは題名と短い一文だけになる（packages/ui/src/mobile.css の 7章）
@@ -79,7 +79,7 @@ test.describe("ログインしているとき", () => {
     await expect(page.getByTestId("home-guest")).toHaveCount(0);
     await expect(panel.getByRole("heading", { level: 2 })).toHaveText("おかえりなさい");
     await expect(panel.getByTestId("home-streak")).toContainText("連続学習");
-    await expect(panel.getByRole("link", { name: "マイページで記録を見る" })).toHaveAttribute("href", "/mypage");
+    await expect(panel.getByRole("link", { name: "マイページで記録を見る" })).toHaveAttribute("href", "/clf/mypage");
   });
 
   test("解いている途中の回が、ホームでは1つめを大きく・2つめから3つを小さな行で、マイページでは全部出る（2026-12-06）", async ({ page }) => {
@@ -88,7 +88,7 @@ test.describe("ログインしているとき", () => {
       expect(route.request().postDataJSON()).toEqual({ exam: EXAM });
       await route.fulfill({ json: IN_PROGRESS });
     });
-    await page.goto("/");
+    await page.goto("/clf");
     const resume = page.getByTestId("home-resume");
     await expect(resume).toContainText("模擬試験 第2回");
     await expect(resume).toContainText("12 / 65 問 解答済み");
@@ -99,7 +99,7 @@ test.describe("ログインしているとき", () => {
     await expect(rows.nth(0)).toContainText("分野1の練習 第1回");
     await expect(rows.nth(0)).toHaveAttribute("href", `/sets/${EXAM}-p1-01`);
 
-    await page.goto("/mypage");
+    await page.goto("/clf/mypage");
     const list = page.getByTestId("mypage-in-progress");
     await expect(list).toBeVisible();
     await expect(list.getByTestId("mypage-in-progress-row")).toHaveCount(4);
@@ -108,7 +108,7 @@ test.describe("ログインしているとき", () => {
 
   test("解いている途中の回がなければ、「続きから」は出ない", async ({ page }) => {
     await page.route("**/api/v1/listCertInProgress", (route) => route.fulfill({ json: [] }));
-    await page.goto("/");
+    await page.goto("/clf");
     await expect(page.getByTestId("home-member")).toBeVisible();
     await expect(page.getByTestId("home-resume")).toHaveCount(0);
   });

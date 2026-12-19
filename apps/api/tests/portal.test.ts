@@ -442,7 +442,7 @@ describe("リンクの先の URL", () => {
       const hrefs = (exam: PortalExamOverview["exam"]) => card(o, exam).next.map((n) => n.href);
       expect(hrefs("fe").every((h) => h.startsWith("https://fe.study-shiken.com/"))).toBe(true);
       expect(hrefs("aif").every((h) => h.startsWith("http://localhost:3001/"))).toBe(true);
-      expect(hrefs("clf").every((h) => h.startsWith("https://clf.study-shiken.com/"))).toBe(true);
+      expect(hrefs("clf").every((h) => h.startsWith("https://study-shiken.com/clf/"))).toBe(true);
       expect(hrefs("saa").every((h) => h.startsWith("http://localhost:3006/"))).toBe(true);
       // 「https://」の「//」のほかに「//」がない
       for (const exam of ["fe", "aif", "clf", "saa"] as const) {

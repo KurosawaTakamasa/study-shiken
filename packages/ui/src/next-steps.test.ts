@@ -31,9 +31,9 @@ describe("NextSteps", () => {
   });
 
   it("localizeHref：今いるサイトの URL で始まるものだけ道に直す", () => {
-    expect(localizeHref("https://clf.study-shiken.com/sets/clf-p1-01", "clf")).toBe("/sets/clf-p1-01");
+    expect(localizeHref("https://study-shiken.com/clf/sets/clf-p1-01", "clf")).toBe("/sets/clf-p1-01");
     expect(localizeHref("https://saa.study-shiken.com/sets/saa-p1-01", "clf")).toBe("https://saa.study-shiken.com/sets/saa-p1-01");
-    expect(localizeHref("https://clf.study-shiken.com/sets/clf-p1-01")).toBe("https://clf.study-shiken.com/sets/clf-p1-01");
+    expect(localizeHref("https://study-shiken.com/clf/sets/clf-p1-01")).toBe("https://study-shiken.com/clf/sets/clf-p1-01");
     // 試験のサイトのトップ（末尾に / がない）は、ほかのサイトの入口として、そのまま
     expect(localizeHref("https://saa.study-shiken.com", "clf")).toBe("https://saa.study-shiken.com");
   });

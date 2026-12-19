@@ -40,7 +40,7 @@ const ORIGINS = {
   aif: "https://aif.study-shiken.com",
   joho1: "https://joho1.study-shiken.com",
   bio: "https://bio.study-shiken.com",
-  clf: "https://clf.study-shiken.com",
+  clf: "https://study-shiken.com/clf", // 2026-12-20 に clf.study-shiken.com から移した（住所の頭の下。鍵のファイルも /clf/ の下にある）
   saa: "https://saa.study-shiken.com",
   aib: "https://aib.study-shiken.com",
   sc: "https://sc.study-shiken.com",

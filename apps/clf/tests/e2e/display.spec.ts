@@ -13,7 +13,7 @@ import { expect, test } from "@playwright/test";
 
 test("PC の幅で「スマートフォン」を選ぶと、スマホの見た目になり、読み込み直しても覚えている", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/");
+  await page.goto("/clf");
   const footer = page.getByRole("contentinfo");
   const tabbar = page.getByTestId("bottom-tabbar");
   // 最初は PC の見た目：タブバーは出ず、ヘッダーにリンクが並ぶ
@@ -41,7 +41,7 @@ test("PC の幅で「スマートフォン」を選ぶと、スマホの見た�
 
 test("スマホの幅で「PC」を選ぶと、PC の見た目になり、読み込み直しても覚えている", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/clf");
   const footer = page.getByRole("contentinfo");
   await expect(page.getByTestId("bottom-tabbar")).toBeVisible();
   await footer.getByTestId("view-switch-pc").click();
@@ -55,7 +55,7 @@ test("スマホの幅で「PC」を選ぶと、PC の見た目になり、読み
 
 test("色で「暗い」を選ぶと暗い表示になり、読み込み直しても覚えている", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/");
+  await page.goto("/clf");
   const footer = page.getByRole("contentinfo");
   const html = page.locator("html");
   // PC の見た目では、端末の設定にかかわらず、最初は明るい（開発者の決定「PC は今のまま」）

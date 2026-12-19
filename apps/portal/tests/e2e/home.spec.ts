@@ -175,7 +175,7 @@ test.describe("ログインしているとき", () => {
     const box = strip.getByTestId("home-resume");
     await expect(box).toContainText("CLF");
     await expect(box).toContainText("30 / 65 問 解答済み");
-    await expect(box.getByRole("link", { name: "続きから解く：模擬試験 第2回" })).toHaveAttribute("href", "https://clf.study-shiken.com/sets/clf-mock-02");
+    await expect(box.getByRole("link", { name: "続きから解く：模擬試験 第2回" })).toHaveAttribute("href", "https://study-shiken.com/clf/sets/clf-mock-02");
     const rows = strip.getByTestId("home-resume-row");
     await expect(rows).toHaveCount(1);
     await expect(rows.nth(0)).toContainText("基本情報");

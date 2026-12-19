@@ -38,6 +38,9 @@ on:
       apps:
         description: 関係する変更があった画面のアプリの一覧（JSON の配列。例 ["fe","aif"]）
         value: ${{ jobs.changes.outputs.apps }}
+      redirect:
+        description: 転送用の Worker（apps/redirect）に関係する変更があれば "true"
+        value: ${{ jobs.changes.outputs.redirect }}
   # GitHub の画面（Actions のタブ）から手で動かせるようにする。手で動かしたときは、全部のアプリを流す
   workflow_dispatch:
 
@@ -70,6 +73,7 @@ jobs:
     outputs:
       api: ${{ steps.pick.outputs.api }}
       apps: ${{ steps.pick.outputs.apps }}
+      redirect: ${{ steps.pick.outputs.redirect }}
     steps:
       - uses: actions/checkout@v7
       - id: pick
@@ -89,6 +93,8 @@ jobs:
           #   API          … apps/api/、apps/fe/（API は基本情報の shared/ と content/ を読みこんでいるため）、
           #                   apps/joho1/src/lib/・apps/bio/src/lib/（API は共通テストの記録の扱い方 backup-spec.ts とその読み先を読みこんでいるため。G-6）
           #   各画面       … apps/<アプリ>/
+          #   転送用の Worker … apps/redirect/（古いサブドメインから新しい住所へ 301 で送る。docs/spec/23-path-migration.md）
+          #   scripts/hoist-assets-headers.mjs は画面を組み立てるときに使うので、全部のアプリを流す
           #   それ以外（docs/ など）だけの変更なら、何も流さない
           ALL_APPS='["portal","fe","aif","joho1","bio","clf","saa","aib","sc","gk","pyj"]'
           # CLF・SAA は 2026-12-03 に公開したので足した。AIB（AI Business Strategist）も 2026-12-03 に足した。
@@ -109,6 +115,7 @@ jobs:
             echo "比べる相手がないので、全部のアプリを流します"
             echo "api=true" >> "$GITHUB_OUTPUT"
             echo "apps=$ALL_APPS" >> "$GITHUB_OUTPUT"
+            echo "redirect=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
@@ -118,13 +125,14 @@ jobs:
           echo "$CHANGED"
 
           API=false
+          REDIRECT=false
           PICKED=""
           # PICKED に、まだ入っていなければアプリの名前を足す
           add() { case " $PICKED " in *" $1 "*) ;; *) PICKED="$PICKED $1" ;; esac; }
           while IFS= read -r f; do
             case "$f" in
-              package.json|package-lock.json|.node-version|.github/*|packages/*|apps/api/src/content/*)
-                API=true; for a in portal fe aif joho1 bio clf saa aib sc gk pyj; do add "$a"; done ;;
+              package.json|package-lock.json|.node-version|.github/*|packages/*|apps/api/src/content/*|scripts/hoist-assets-headers.mjs)
+                API=true; REDIRECT=true; for a in portal fe aif joho1 bio clf saa aib sc gk pyj; do add "$a"; done ;;
               apps/api/*) API=true ;;
               apps/fe/*) API=true; add fe ;;
               apps/portal/*) add portal ;;
@@ -140,6 +148,7 @@ jobs:
               apps/sc/*) add sc ;;
               apps/gk/*) add gk ;;
               apps/pyj/*) add pyj ;;
+              apps/redirect/*) REDIRECT=true ;;
             esac
           done <<< "$CHANGED"
 
@@ -148,6 +157,7 @@ jobs:
           echo "API：$API　画面：$APPS"
           echo "api=$API" >> "$GITHUB_OUTPUT"
           echo "apps=$APPS" >> "$GITHUB_OUTPUT"
+          echo "redirect=$REDIRECT" >> "$GITHUB_OUTPUT"
 
   # ----------------------------------------------------------------
   # 2. API（apps/api）

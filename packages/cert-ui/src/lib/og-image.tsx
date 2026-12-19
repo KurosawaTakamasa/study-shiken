@@ -38,6 +38,7 @@ import { join } from "node:path";
 import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 
+import { withBasePath } from "@study-shiken/ui/base-path";
 import { LogoMark } from "@study-shiken/ui/Logo";
 
 import { getExamSpec } from "@study-shiken/cert-core/exam-spec";
@@ -103,7 +104,11 @@ export async function loadFont(fileName: string): Promise<ArrayBuffer> {
     const { env } = await getCloudflareContext({ async: true });
     const assets = (env as { ASSETS?: AssetsFetcher }).ASSETS;
     if (!assets) throw new Error("静的なファイルの置き場所（ASSETS）につなぐ口がありません");
-    const res = await assets.fetch(new Request(`https://assets.local/${FONT_PATH}/${fileName}`));
+    /*
+      住所の頭（basePath。例："/clf"）があるサイトでは、OpenNext が public のファイルを置き場所の /clf/ の下に入れるので、
+      道にも頭を付ける（docs/spec/23-path-migration.md）。頭のないサイトでは、今までどおり /og-fonts/…
+    */
+    const res = await assets.fetch(new Request(`https://assets.local${withBasePath(`/${FONT_PATH}/${fileName}`)}`));
     if (!res.ok) throw new Error(`OGP 画像のフォントが読めません（${fileName}：${res.status}）`);
     return res.arrayBuffer();
   }

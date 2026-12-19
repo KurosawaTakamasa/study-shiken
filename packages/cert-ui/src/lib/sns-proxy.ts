@@ -48,7 +48,12 @@ export function snsProxyResponse(request: NextRequest, content: SnsContent, notF
   */
   const [, kind = "", id = ""] = request.nextUrl.pathname.split("/");
   if (kind !== "q") return null;
-  if (!content.getPublicBody(id)) return NextResponse.rewrite(new URL(notFoundPath, request.url));
+  if (!content.getPublicBody(id)) {
+    // 今の URL を写して道だけを替える（住所の頭〈basePath〉が付いたままになる。docs/spec/23-path-migration.md）
+    const notFound = request.nextUrl.clone();
+    notFound.pathname = notFoundPath;
+    return NextResponse.rewrite(notFound);
+  }
   const response = NextResponse.next();
   if (!content.isExplanationPublic(id, jstToday(now))) response.headers.set("X-Robots-Tag", SNS_UNPUBLISHED_X_ROBOTS_TAG);
   return response;

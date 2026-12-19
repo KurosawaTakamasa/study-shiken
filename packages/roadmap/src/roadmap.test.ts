@@ -48,7 +48,9 @@ describe("データの抜け", () => {
         // G検定だけは、道の ID（g-kentei）と住所（gkentei）が違う（住所は 2026-12-12 の決定 Q1）
         // Python 3 実践試験も、道の ID（pyj）と住所（python-jissen）が違う（2026-12-15 の決定 Q1）
         const host = n.id === "g-kentei" ? "gkentei" : n.id === "pyj" ? "python-jissen" : n.id;
-        expect(n.url).toBe(`https://${host}.study-shiken.com`);
+        // 入口の下（study-shiken.com/<住所>）へ移した試験（2026-12-20〜。docs/spec/23-path-migration.md）
+        const moved = ["clf"];
+        expect(n.url).toBe(moved.includes(n.id) ? `https://study-shiken.com/${host}` : `https://${host}.study-shiken.com`);
         expect(n.features).toHaveLength(3);
         expect(n.badges.length).toBeLessThanOrEqual(2);
       } else {
@@ -219,19 +221,19 @@ describe("recommendNext の決まり", () => {
   it("exclude に渡したリンクは出さず、下の候補から繰り上げる（G-4）", () => {
     // CLF の記事（タグ cloud）：ふつうは練習 p1・p3 が先。p1 を外すと、p3 と次の候補が繰り上がる
     const all = recommendNext({ where: "article", exam: "clf", tags: ["cloud"] }).map((s) => s.href);
-    expect(all[0]).toBe("https://clf.study-shiken.com/sets/clf-p1-01");
+    expect(all[0]).toBe("https://study-shiken.com/clf/sets/clf-p1-01");
     const without = recommendNext({
       where: "article",
       exam: "clf",
       tags: ["cloud"],
       exclude: [stepHref("clf", "/sets/clf-p1-01")!],
     }).map((s) => s.href);
-    expect(without).not.toContain("https://clf.study-shiken.com/sets/clf-p1-01");
-    expect(without[0]).toBe("https://clf.study-shiken.com/sets/clf-p3-01");
+    expect(without).not.toContain("https://study-shiken.com/clf/sets/clf-p1-01");
+    expect(without[0]).toBe("https://study-shiken.com/clf/sets/clf-p3-01");
     expect(without).toHaveLength(3);
     // 「〜とは？」の記事そのものを読んでいるときは、その記事を出さない
     const onOverview = recommendNext({ where: "article", exam: "clf", exclude: [stepHref("clf", "/articles/clf-overview")!] });
-    expect(onOverview.map((s) => s.href)).not.toContain("https://clf.study-shiken.com/articles/clf-overview");
+    expect(onOverview.map((s) => s.href)).not.toContain("https://study-shiken.com/clf/articles/clf-overview");
   });
 
   it("stepHref は公開中の試験だけ URL を作る", () => {

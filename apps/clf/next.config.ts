@@ -4,7 +4,7 @@
 */
 import type { NextConfig } from "next";
 
-import { SITE } from "./src/lib/site";
+import { BASE_PATH, SITE } from "./src/lib/site";
 
 /**
  * 検索に載せないか。公開の前（SITE.indexable が false）と、dev（確かめ用）へ出す組み立てのときは載せない。
@@ -13,6 +13,16 @@ import { SITE } from "./src/lib/site";
 const NOINDEX = !SITE.indexable || process.env.NEXT_PUBLIC_SITE_ENV === "dev";
 
 const nextConfig: NextConfig = {
+  /*
+    ■ 住所の頭（basePath。2026-12-20。docs/spec/23-path-migration.md の PM-2）
+    このサイトは study-shiken.com/clf/ にある。basePath を "/clf" にすると、Next.js が、ページ・/_next/ の部品・画像・
+    next/link のリンクに、自動で "/clf" を付ける。Cloudflare では、study-shiken.com/clf と study-shiken.com/clf/* を
+    この Worker に回している（wrangler.jsonc の routes）。
+    env の NEXT_PUBLIC_BASE_PATH … 同じ値を、共通の部品（packages/ui/src/base-path.ts）にも渡す。
+      Next.js が自動で付けない場所（fetch("/api/…")、Service Worker の登録、manifest の URL）に、部品が自分で付けるため。
+  */
+  basePath: BASE_PATH,
+  env: { NEXT_PUBLIC_BASE_PATH: BASE_PATH },
   /*
     共通の部品のパッケージ（中身は TypeScript のまま）を、このアプリのビルドで変換する指定。
     npm workspaces のパッケージは node_modules からリンクされるので、指定しないと Next.js が変換しない。
@@ -29,8 +39,8 @@ const nextConfig: NextConfig = {
     Cache-Control: no-cache, no-store, must-revalidate … ブラウザや途中のサーバーに sw.js を取っておかせない。
       新しい版を出したときに、利用者のブラウザが古い sw.js を使い続けないようにするためです。
     Content-Security-Policy … sw.js の中から読み込めるものを、このサイト自身（'self'）だけに絞る（よそのスクリプトを読み込ませない）。
-    Service-Worker-Allowed（受け持つ範囲を広げるヘッダー）は、sw.js をサイトのいちばん上（/sw.js）に置いていて、
-    受け持つ範囲も「/」なので、付けていません。
+    Service-Worker-Allowed（受け持つ範囲を広げるヘッダー）は、sw.js をサイトのいちばん上（/clf/sw.js）に置いていて、
+    受け持つ範囲も「/clf/」なので、付けていません。下の source の "/sw.js" には、Next.js が basePath を付けて /clf/sw.js として扱う。
 
     ■ 公開の前と dev の X-Robots-Tag: noindex（上の NOINDEX）
     すべての応答に「検索に載せない」のヘッダーを付けます。ページの <meta name="robots"> は HTML にしか付かないので、

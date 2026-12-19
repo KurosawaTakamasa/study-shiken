@@ -177,7 +177,10 @@ jobs:
         if: github.ref_name == 'main' && !contains(fromJSON(env.HOLD_APPS), matrix.app)
         # opennextjs-cloudflare build ＝ next build をしてから、その結果を Worker 1つで動く形（.open-next/）に変える。
         # 本番では NEXT_PUBLIC_SITE_ENV・NEXT_PUBLIC_PORTAL_ORIGIN を付けない（付けると dev 用の画面〈検索に載せない印など〉になる）
-        run: npx opennextjs-cloudflare build
+        # hoist-assets-headers.mjs ＝ 住所の頭（basePath。例 /clf）があるアプリの _headers を、静的なファイルの置き場所の
+        # いちばん上に移す（Cloudflare はいちばん上の _headers しか読まないため。頭のないアプリでは何もしない。
+        # docs/spec/23-path-migration.md）
+        run: npx opennextjs-cloudflare build && node ../../scripts/hoist-assets-headers.mjs
       - name: Cloudflare に出す（本番）
         if: github.ref_name == 'main' && !contains(fromJSON(env.HOLD_APPS), matrix.app)
         # wrangler.jsonc のいちばん上の設定（本番の Worker。独自ドメイン〈routes〉つき）で出す。
@@ -197,6 +200,42 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           DEV_WORKERS_DEV: ${{ vars.DEV_WORKERS_DEV }}
         run: npm run deploy:dev
+
+  # ----------------------------------------------------------------
+  # 4-2. 転送用の Worker（apps/redirect）を出す（本番だけ。2026-12-20。docs/spec/23-path-migration.md）
+  # ----------------------------------------------------------------
+  # 古い住所（clf.study-shiken.com など）を、新しい住所（study-shiken.com/clf/）へ 301 で送る Worker。
+  # 1つのサブドメインは1つの Worker にしかつなげないので、移した試験のアプリ（サブドメインを外した版）を出し終えてから出す。
+  # dev には出さない（dev には古いサブドメインがないため）
+  redirect:
+    name: 転送用の Worker を出す
+    needs: [test, approve, screens]
+    if: >-
+      always()
+      && github.ref_name == 'main'
+      && needs.approve.result == 'success'
+      && needs.test.outputs.redirect == 'true'
+      && (needs.screens.result == 'success' || needs.screens.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/redirect
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      - name: パッケージを入れる
+        working-directory: .
+        run: npm ci --no-audit --no-fund
+      - name: テスト
+        run: npm test
+      - name: Cloudflare に出す
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy
 
   # ----------------------------------------------------------------
   # 5. 検索エンジンに知らせる（本番だけ。2026-12-13 に、手の作業から自動にした）

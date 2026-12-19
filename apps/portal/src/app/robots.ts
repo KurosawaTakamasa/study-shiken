@@ -21,10 +21,17 @@ import { SITE_ORIGIN } from "@/lib/brand";
   NEXT_PUBLIC_ で始まる環境変数は、ビルドのときに値がプログラムに書き込まれます（秘密の値ではない）。
   本番・手元の組み立てでは入らないので、本番の robots.txt は今までと変わりません。
 */
+/*
+  ■ 入口の下へ移した試験のサイト（2026-12-20〜。docs/spec/23-path-migration.md）
+  study-shiken.com/robots.txt は、このアプリ（入口）が出す1つだけなので、/clf/ などへ移した試験の sitemap.xml の場所もここで伝える。
+  移した試験が増えたら、ここに足す
+*/
+const MOVED_SITE_PATHS = ["/clf"] as const;
+
 const IS_DEV_SITE = process.env.NEXT_PUBLIC_SITE_ENV === "dev";
 
 /** robots.txt の中身（dev の組み立てでは、どこも読まないでほしいと伝える） */
 export default function robots(): MetadataRoute.Robots {
   if (IS_DEV_SITE) return { rules: { userAgent: "*", disallow: "/" } };
-  return { rules: { userAgent: "*", allow: "/" }, sitemap: `${SITE_ORIGIN}/sitemap.xml` };
+  return { rules: { userAgent: "*", allow: "/" }, sitemap: [`${SITE_ORIGIN}/sitemap.xml`, ...MOVED_SITE_PATHS.map((p) => `${SITE_ORIGIN}${p}/sitemap.xml`)] };
 }

@@ -12,7 +12,7 @@ import { EXAM } from "./exam";
 
 /** ゲストで練習の第1回を始める */
 async function start(page: Page) {
-  await page.goto(`/sets/${EXAM}-p1-01`);
+  await page.goto(`/clf/sets/${EXAM}-p1-01`);
   await page.getByRole("button", { name: "練習を始める" }).click();
   await expect(page.getByTestId("question")).toBeVisible();
 }

@@ -1,0 +1,20 @@
+/*
+  転送用の Worker（study-shiken-redirect）の設定。2026-12-20。docs/spec/23-path-migration.md
+  古い住所（試験ごとのサブドメイン）を受けて、新しい住所（study-shiken.com/<試験>/）へ 301 で送るだけの、小さな Worker です。
+  Next.js は使わないので、wrangler でそのまま出します（npm run deploy。CI では deploy.yml の redirect の job）。
+
+  routes … 移し終えた試験の古いサブドメインを、custom_domain でつなぐ。
+    1つのサブドメインは1つの Worker にしかつなげないので、移す試験のアプリの wrangler.jsonc から先に外し、
+    そのアプリを出したあとで、この Worker を出す（deploy.yml で、画面を出す job のあとに動かしている）。
+    足すときは、src/redirect.ts の SUBDOMAIN_TO_PATH にも足す。
+  workers_dev: false … workers.dev の仮の URL では開けないようにする（使わないため）。
+*/
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "study-shiken-redirect",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+  "routes": [{ "pattern": "clf.study-shiken.com", "custom_domain": true }],
+  "workers_dev": false
+}

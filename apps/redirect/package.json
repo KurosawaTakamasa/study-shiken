@@ -1,0 +1,16 @@
+{
+  "name": "redirect",
+  "version": "0.1.0",
+  "private": true,
+  "description": "古い住所（clf.study-shiken.com など）を、新しい住所（study-shiken.com/clf/）へ 301 で送る Worker。docs/spec/23-path-migration.md",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "vitest": "^5.1.0",
+    "wrangler": "^4.170.0"
+  }
+}

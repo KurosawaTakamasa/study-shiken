@@ -44,7 +44,12 @@ describe("試験の一覧（EXAMS）", () => {
     expect(new Set(EXAMS.map((e) => e.id)).size).toBe(EXAMS.length);
     // G検定は一覧の ID（g-kentei）と住所（gkentei）が違う（2026-12-12 の決定 Q1）。Python 3 実践試験も pyj と python-jissen（2026-12-15 の決定 Q1）
     const HOSTS: Record<string, string> = { "g-kentei": "gkentei", pyj: "python-jissen" };
-    for (const e of EXAMS) expect(e.url).toBe(`https://${HOSTS[e.id] ?? e.id}.study-shiken.com`);
+    // 入口の下（study-shiken.com/<住所>）へ移した試験（2026-12-20〜。docs/spec/23-path-migration.md）
+    const MOVED = ["clf"];
+    for (const e of EXAMS) {
+      const host = HOSTS[e.id] ?? e.id;
+      expect(e.url).toBe(MOVED.includes(e.id) ? `https://study-shiken.com/${host}` : `https://${host}.study-shiken.com`);
+    }
   });
 
   it("状態の印は文字でも伝える", () => {

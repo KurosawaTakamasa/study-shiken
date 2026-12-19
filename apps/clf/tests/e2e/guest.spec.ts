@@ -28,7 +28,7 @@ const IS_DEV_SITE = /-dev\./.test(process.env.E2E_BASE_URL ?? "");
 import { answerAllAndSubmit } from "./helpers";
 
 test("トップ：見出し・特長・出題モード・分野が出て、検索に載せるかの印が設定どおり", async ({ page }) => {
-  const res = await page.goto("/");
+  const res = await page.goto("/clf");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(APP_NAME);
   await expect(page.getByTestId("home-highlights")).toContainText("模擬試験 全3回");
   // 「対応」の札（2026-12-06 H-2。cert-ui のトップ）：ヒーローの札と、「試験のかたち」の節の注・確認日・出典
@@ -58,13 +58,13 @@ test("トップ：見出し・特長・出題モード・分野が出て、検�
 });
 
 test("一覧：模擬試験は3回、練習は4つの分野。第1回だけが登録なしで解ける", async ({ page }) => {
-  await page.goto("/mock");
+  await page.goto("/clf/mock");
   const mocks = page.getByTestId("mock-sets").getByRole("listitem");
   await expect(mocks).toHaveCount(3);
   await expect(mocks.nth(0)).toContainText("登録なしで解けます");
   await expect(mocks.nth(1)).toContainText("ログインすると解けます");
   await expect(mocks.nth(0)).toContainText(`65問・${MOCK_MINUTES}分`);
-  await page.goto("/practice");
+  await page.goto("/clf/practice");
   for (const d of [1, 2, 3, 4]) {
     const items = page.getByTestId(`practice-sets-${d}`).getByRole("listitem");
     await expect(items.first()).toContainText("登録なしで解けます");
@@ -73,11 +73,11 @@ test("一覧：模擬試験は3回、練習は4つの分野。第1回だけが�
 
 test("ゲストで分野1の練習 第1回を解くと、採点されて解説が出る（記録には残らない）", async ({ page, request }) => {
   // 解く前のページ（HTML）に、正解・解説の部品が入っていない（解説は採点のあとにだけ届く）
-  const html = await (await request.get(`/sets/${EXAM}-p1-01`)).text();
+  const html = await (await request.get(`/clf/sets/${EXAM}-p1-01`)).text();
   expect(html).not.toContain('"choiceNotes"');
   expect(html).not.toContain('"explanation"');
 
-  await page.goto(`/sets/${EXAM}-p1-01`);
+  await page.goto(`/clf/sets/${EXAM}-p1-01`);
   await expect(page.getByTestId("record-note")).toContainText("記録に残りません");
   await page.getByRole("button", { name: "練習を始める" }).click();
   await expect(page.getByTestId("question")).toBeVisible();
@@ -96,7 +96,7 @@ test("ゲストで分野1の練習 第1回を解くと、採点されて解説�
 });
 
 test("次のステップ（G-4）：「〜とは？」の記事の最後、「関連する記事」の上にカードが出て、その記事そのものはすすめない", async ({ page }) => {
-  await page.goto(`/articles/${EXAM}-overview`);
+  await page.goto(`/clf/articles/${EXAM}-overview`);
   const roadmap = page.getByTestId("roadmap-next");
   await expect(roadmap.getByRole("heading", { name: "次のステップ" })).toBeVisible();
   const cards = roadmap.getByTestId("roadmap-next-card");
@@ -110,7 +110,7 @@ test("次のステップ（G-4）：「〜とは？」の記事の最後、「�
 });
 
 test("差し込む枠（G-5）：記事の最後に PR の枠が1つ出て、中身はこの試験に合う候補のどれか", async ({ page }) => {
-  await page.goto(`/articles/${EXAM}-overview`);
+  await page.goto(`/clf/articles/${EXAM}-overview`);
   const slot = page.getByTestId("promo-slot");
   await expect(slot).toHaveCount(1);
   const shown = slot.locator('[data-promo-shown="true"] [data-testid="promo-slot-item"]');
@@ -126,43 +126,43 @@ test("差し込む枠（G-5）：記事の最後に PR の枠が1つ出て、中
 });
 
 test("模擬試験の第1回は、残り時間が出る", async ({ page }) => {
-  await page.goto(`/sets/${EXAM}-mock-01`);
+  await page.goto(`/clf/sets/${EXAM}-mock-01`);
   await page.getByRole("button", { name: "模擬試験を始める" }).click();
   await expect(page.getByRole("timer")).toContainText(`残り ${MOCK_MINUTES - 1}:`);
   await expect(page.getByText("問1 / 65")).toBeVisible();
 });
 
 test("ゲストが解けない回・1問ずつ・マイページは、ログインの案内になる", async ({ page }) => {
-  await page.goto(`/sets/${EXAM}-mock-02`);
+  await page.goto(`/clf/sets/${EXAM}-mock-02`);
   await expect(page.getByTestId("login-required")).toBeVisible();
-  await page.goto("/single");
+  await page.goto("/clf/single");
   await expect(page.getByTestId("single-login")).toBeVisible();
-  await page.goto("/mypage");
+  await page.goto("/clf/mypage");
   await expect(page.getByTestId("mypage-login")).toBeVisible();
 });
 
 test("知らない回の URL は 404", async ({ page }) => {
-  const res = await page.goto(`/sets/${EXAM}-mock-99`);
+  const res = await page.goto(`/clf/sets/${EXAM}-mock-99`);
   expect(res?.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("ページが見つかりません");
 });
 
 test("robots.txt・sitemap.xml・manifest が出る", async ({ request }) => {
-  const robots = await (await request.get("/robots.txt")).text();
+  const robots = await (await request.get("/clf/robots.txt")).text();
   if (IS_DEV_SITE) {
     // dev は、ロボットに読ませない
     expect(robots).toContain("Disallow: /");
   } else if (INDEXABLE) {
     // 公開したあとは、sitemap の場所を知らせる
-    expect(robots).toContain(`Sitemap: https://${EXAM}.study-shiken.com/sitemap.xml`);
+    expect(robots).toContain(`Sitemap: https://study-shiken.com/${EXAM}/sitemap.xml`);
   } else {
     // 公開の前なので、sitemap は知らせない
     expect(robots).not.toContain("Sitemap");
   }
-  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const sitemap = await (await request.get("/clf/sitemap.xml")).text();
   // 回の開始画面は検索に出さない（noindex, follow）ので、sitemap には載せない（2026-12-13 の SEO の直し）。一覧は載せる
   expect(sitemap).toContain("/mock");
   expect(sitemap).not.toContain("/sets/");
-  const manifest = await (await request.get("/manifest.webmanifest")).json();
+  const manifest = await (await request.get("/clf/manifest.webmanifest")).json();
   expect(manifest.display).toBe("standalone");
 });
