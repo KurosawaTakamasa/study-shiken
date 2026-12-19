@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0198",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "re.MULTILINE で ^ を各行の先頭に合わせる",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import re\n\ntext = \"ok: a\\nng: b\\nok: c\"\nprint(re.findall(r\"^ok: (\\w)\", text), re.findall(r\"^ok: (\\w)\", text, re.M))"
+  },
+  "choices": [
+    "['a'] ['a', 'c']",
+    "['a', 'c'] ['a', 'c']",
+    "[] ['a', 'c']",
+    "['ok: a'] ['ok: a', 'ok: c']"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

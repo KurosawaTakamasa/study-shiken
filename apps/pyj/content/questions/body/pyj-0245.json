@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0245",
+  "exam": "pyj",
+  "domain": 13,
+  "topic": "テストとして実行されるメソッドの名前",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import io, unittest\n\nclass T(unittest.TestCase):\n    def test_one(self):\n        pass\n\n    def check_two(self):\n        self.fail(\"x\")\n\n    def testThree(self):\n        pass\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(T)\nr = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\nprint(r.testsRun, len(r.failures))"
+  },
+  "choices": [
+    "3 1",
+    "2 0",
+    "1 0",
+    "2 1"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

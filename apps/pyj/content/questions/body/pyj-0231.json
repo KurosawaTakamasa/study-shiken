@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0231",
+  "exam": "pyj",
+  "domain": 4,
+  "topic": "field(init=False) と __post_init__",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from dataclasses import dataclass, field\n\n@dataclass\nclass Rect:\n    w: int\n    h: int\n    area: int = field(init=False)\n\n    def __post_init__(self):\n        self.area = self.w * self.h\n\nprint(Rect(2, 3))"
+  },
+  "choices": [
+    "Rect(w=2, h=3, area=6)",
+    "Rect(w=2, h=3)",
+    "Rect(w=2, h=3, area=0)",
+    "Rect(2, 3, 6)"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

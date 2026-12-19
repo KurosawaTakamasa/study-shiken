@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0221",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "accumulate の func と initial",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from itertools import accumulate\nimport operator\n\nprint(list(accumulate([1, 2, 3, 4], operator.mul, initial=10)))"
+  },
+  "choices": [
+    "[10, 20, 60, 240]",
+    "[10, 10, 20, 60, 240]",
+    "[10, 11, 13, 16, 20]",
+    "[1, 2, 6, 24]"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

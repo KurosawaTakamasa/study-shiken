@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0166",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Python 3.14 から，`as` を付けない except 節では，複数の例外を丸かっこなしでカンマで並べられるようになりました（PEP 758）。ただし `as` で名前を付けるときは，今までどおり丸かっこが要ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Python 3.14 から，`as` を付けない except 節では，**複数の例外を丸かっこなしでカンマで並べられる**ようになりました（PEP 758）。ただし `as` で名前を付けるときは，**今までどおり丸かっこが要ります**。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "`as` を付けるときは丸かっこが要る。丸かっこがないので SyntaxError になる。"
+        ],
+        [
+          "B",
+          "×",
+          "丸かっこで囲んだタプルに `as` を付ける，以前からの書き方。None と出る。"
+        ],
+        [
+          "C",
+          "×",
+          "3.14 では `as` がなければ丸かっこを省ける。None と出る。"
+        ],
+        [
+          "D",
+          "×",
+          "丸かっこで囲んだ書き方。`as` がなくても正しく，None と出る。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "`except A, B:` は 3.14 から書ける。`as` を付けるなら `except (A, B) as e:`。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "`as` を付けるときは丸かっこが要る。丸かっこがないので SyntaxError になる。"
+    ],
+    [
+      "B",
+      "丸かっこで囲んだタプルに `as` を付ける，以前からの書き方。None と出る。"
+    ],
+    [
+      "C",
+      "3.14 では `as` がなければ丸かっこを省ける。None と出る。"
+    ],
+    [
+      "D",
+      "丸かっこで囲んだ書き方。`as` がなくても正しく，None と出る。"
+    ]
+  ],
+  "syllabus": "pyj-3.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/reference/compound_stmts.html#except-clause",
+      "https://peps.python.org/pep-0758/"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "def to_int(s):\n    try:\n        return int(s)\n    except ValueError, TypeError as e:\n        return None\n\nprint(to_int(\"x\"))",
+      "error": "SyntaxError"
+    },
+    {
+      "label": "B",
+      "code": "def to_int(s):\n    try:\n        return int(s)\n    except (ValueError, TypeError) as e:\n        return None\n\nprint(to_int(\"x\"))",
+      "stdout": "None"
+    },
+    {
+      "label": "C",
+      "code": "def to_int(s):\n    try:\n        return int(s)\n    except ValueError, TypeError:\n        return None\n\nprint(to_int(\"x\"))",
+      "stdout": "None"
+    },
+    {
+      "label": "D",
+      "code": "def to_int(s):\n    try:\n        return int(s)\n    except (ValueError, TypeError):\n        return None\n\nprint(to_int(\"x\"))",
+      "stdout": "None"
+    }
+  ]
+}

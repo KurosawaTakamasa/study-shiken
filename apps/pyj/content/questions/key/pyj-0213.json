@@ -1,0 +1,78 @@
+{
+  "id": "pyj-0213",
+  "answer": [
+    "B"
+  ],
+  "explanation": "ChainMap は前に渡したマッピングから順にキーを探します。書き込みは最初のマッピングだけに行われ，後ろの辞書は変わりません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ChainMap は**前に渡したマッピングから順に**キーを探します。書き込みは**最初のマッピングだけ**に行われ，後ろの辞書は変わりません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "ChainMap は前に渡したマッピングから順に探す。user に size があるので M ではなく L になる。"
+        ],
+        [
+          "B",
+          "◯",
+          "size は先に渡した user から L が見つかり，書き込みは最初の user だけに入るので defaults は red のままで正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "ChainMap への書き込みは最初のマッピング（user）に入る。defaults の color は変わらない。"
+        ],
+        [
+          "D",
+          "×",
+          "探す順も書き込み先も逆にしている。探すのは user から，書き込むのは user。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ChainMap：読むときは前から順に探す。書く・消すときは最初のマッピングだけが変わる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ChainMap は前に渡したマッピングから順に探す。user に size があるので M ではなく L になる。"
+    ],
+    [
+      "B",
+      "size は先に渡した user から L が見つかり，書き込みは最初の user だけに入るので defaults は red のままで正しい。"
+    ],
+    [
+      "C",
+      "ChainMap への書き込みは最初のマッピング（user）に入る。defaults の color は変わらない。"
+    ],
+    [
+      "D",
+      "探す順も書き込み先も逆にしている。探すのは user から，書き込むのは user。"
+    ]
+  ],
+  "syllabus": "pyj-9.2",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/collections.html#collections.ChainMap"
+    ]
+  },
+  "run": [
+    {
+      "code": "from collections import ChainMap\n\ndefaults = {\"color\": \"red\", \"size\": \"M\"}\nuser = {\"size\": \"L\"}\ncm = ChainMap(user, defaults)\ncm[\"color\"] = \"blue\"\nprint(cm[\"size\"], defaults[\"color\"], user)",
+      "stdout": "L red {'size': 'L', 'color': 'blue'}"
+    }
+  ]
+}

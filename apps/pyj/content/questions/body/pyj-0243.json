@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0243",
+  "exam": "pyj",
+  "domain": 13,
+  "topic": "doctest のオプションのディレクティブ",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "doctest で，例の行の後ろに書くディレクティブ（# doctest: の指定）の説明として，正しいものはどれですか。",
+  "choices": [
+    "# doctest: +ELLIPSIS を付けると，期待する出力の中の ... が，どんな文字列にも合うようになる。",
+    "# doctest: +NORMALIZE_WHITESPACE を付けると，期待する出力の大文字と小文字の違いを無視する。",
+    "# doctest: +SKIP を付けると，例を実行したうえで，結果を比べずに成功として数える。",
+    "ディレクティブを付けなくても，期待する出力の中の ... は，どんな文字列にも合う。"
+  ],
+  "answerCount": 1
+}

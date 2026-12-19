@@ -1,0 +1,12 @@
+[
+  {"id": "pyj-0186", "answer": ["C"], "confidence": "high", "reasoning": "str.join は要素が str でないと TypeError（sequence item 0: expected str instance, int found）。B は str に直している，D は文字列を1文字ずつつなぐ。4つとも 3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0187", "answer": ["A"], "confidence": "high", "reasoning": "rpartition は最後の / で分けて head='img/2027'，tail='cat.png'。partition は最初の . で分けて name='cat'，ext='png'（区切りは含まない）。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0188", "answer": ["D"], "confidence": "high", "reasoning": "maketrans の第3引数の文字は消される。a→x，b→y，c→z，- は消え，d はそのまま。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0189", "answer": ["B"], "confidence": "high", "reasoning": "lstrip の引数は文字の集まりで，a・b・c のどれかが続く限り左から消すので _x。removeprefix は先頭の 'abc' を1回だけ取るので abc_x。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0190", "answer": ["C"], "confidence": "high", "reasoning": ", は3けたごとの区切り，.1% は100倍して小数1けたと % で 4.6%。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0191", "answer": ["A"], "confidence": "high", "reasoning": "-^6 は - で埋めて幅6の中央，>4 は右寄せ幅4，03 は 0 で埋めて幅3。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0192", "answer": ["D"], "confidence": "high", "reasoning": "b・o は接頭辞なし，#x は 0x を付けて小文字，08b は0埋め幅8。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0193", "answer": ["B"], "confidence": "high", "reasoning": "string.templatelib の文書で strings は空の文字列も含み，いつも interpolations より1つ多い（末尾の ''）。expression は { } の中の式の文字列で !r や : の前まで，format_spec は '02d'。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0194", "answer": ["A"], "confidence": "high", "reasoning": "string.templatelib の文書に『Template と str をつなぐことはサポートしない』とあり，Template どうしの + は Template を返す。A だけ TypeError。4つとも 3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0195", "answer": ["C"], "confidence": "high", "reasoning": "re.match は先頭からなので 'id' で失敗，search はどこでもよいので 42 で成功，fullmatch は全体が \\w+: \\d+ に合う。3.14 で実行して確認。", "concerns": []}
+]

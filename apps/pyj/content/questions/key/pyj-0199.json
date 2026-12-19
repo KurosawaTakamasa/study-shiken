@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0199",
+  "answer": [
+    "C"
+  ],
+  "explanation": "`unicodedata.name()` は文字の Unicode の名前を返し，`unicodedata.lookup()` は反対に名前から文字を返します。\"あ\" の名前は HIRAGANA LETTER A で，DIGIT FIVE は文字の 5 です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`unicodedata.name()` は**文字の Unicode の名前**を返し，`unicodedata.lookup()` は反対に**名前から文字**を返します。\"あ\" の名前は HIRAGANA LETTER A で，DIGIT FIVE は文字の 5 です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "lookup は名前を受け取って文字を返す。名前がそのまま出ることはない。"
+        ],
+        [
+          "B",
+          "×",
+          "name は文字そのものではなく，Unicode の名前の文字列を返す。"
+        ],
+        [
+          "C",
+          "◯",
+          "name は名前を，lookup は文字を返すので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "name はコードポイントの番号ではなく，名前を返す。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "name は文字から名前，lookup は名前から文字。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "lookup は名前を受け取って文字を返す。名前がそのまま出ることはない。"
+    ],
+    [
+      "B",
+      "name は文字そのものではなく，Unicode の名前の文字列を返す。"
+    ],
+    [
+      "C",
+      "name は名前を，lookup は文字を返すので正しい。"
+    ],
+    [
+      "D",
+      "name はコードポイントの番号ではなく，名前を返す。"
+    ]
+  ],
+  "syllabus": "pyj-6.5",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/unicodedata.html#unicodedata.name",
+      "https://docs.python.org/3.14/library/unicodedata.html#unicodedata.lookup"
+    ]
+  },
+  "run": [
+    {
+      "code": "import unicodedata\n\nprint(unicodedata.name(\"あ\"), unicodedata.lookup(\"DIGIT FIVE\"))",
+      "stdout": "HIRAGANA LETTER A 5"
+    }
+  ]
+}

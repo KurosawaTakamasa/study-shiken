@@ -1,0 +1,16 @@
+{
+  "id": "gk-0296",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "DENDRAL",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "質量分析などの測定のデータから，未知の有機化合物の分子の構造を推定するために作られた，初期のエキスパートシステムとして，最も適切なものはどれですか。",
+  "choices": [
+    "マイシン（MYCIN）",
+    "イライザ（ELIZA）",
+    "Cyc プロジェクト",
+    "DENDRAL"
+  ],
+  "answerCount": 1
+}

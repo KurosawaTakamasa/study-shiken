@@ -1,0 +1,94 @@
+{
+  "id": "pyj-0168",
+  "answer": [
+    "B"
+  ],
+  "explanation": "`contextlib.suppress` は，指定した例外が with の中で起きたら，それを無視して with の次の文から続けるコンテキストマネージャーです。辞書にないキーを del すると KeyError になるので，`suppress(KeyError)` で無視でき，「done」だけが出ます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`contextlib.suppress` は，**指定した例外が with の中で起きたら，それを無視して with の次の文から続ける**コンテキストマネージャーです。辞書にないキーを del すると KeyError になるので，`suppress(KeyError)` で無視でき，「done」だけが出ます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "起きるのは KeyError なので，ValueError を指定しても無視されず，KeyError で止まる。"
+        ],
+        [
+          "B",
+          "◯",
+          "KeyError が無視され，with の次の print に進むので done だけが出る。"
+        ],
+        [
+          "C",
+          "×",
+          "suppress はクラスで，例外のクラスを渡して作ったものを with に使う。クラスそのものを書くと TypeError になる。"
+        ],
+        [
+          "D",
+          "×",
+          "引数には例外のクラスを渡す。文字列を渡すと，起きた例外と比べるときに TypeError になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "`with suppress(例外クラス):` は「try: … except 例外クラス: pass」と同じ働き。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "起きるのは KeyError なので，ValueError を指定しても無視されず，KeyError で止まる。"
+    ],
+    [
+      "B",
+      "KeyError が無視され，with の次の print に進むので done だけが出る。"
+    ],
+    [
+      "C",
+      "suppress はクラスで，例外のクラスを渡して作ったものを with に使う。クラスそのものを書くと TypeError になる。"
+    ],
+    [
+      "D",
+      "引数には例外のクラスを渡す。文字列を渡すと，起きた例外と比べるときに TypeError になる。"
+    ]
+  ],
+  "syllabus": "pyj-3.2",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/contextlib.html#contextlib.suppress"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "from contextlib import suppress\n\nd = {\"a\": 1}\nwith suppress(ValueError):\n    del d[\"b\"]\nprint(\"done\")",
+      "error": "KeyError"
+    },
+    {
+      "label": "B",
+      "code": "from contextlib import suppress\n\nd = {\"a\": 1}\nwith suppress(KeyError):\n    del d[\"b\"]\nprint(\"done\")",
+      "stdout": "done"
+    },
+    {
+      "label": "C",
+      "code": "from contextlib import suppress\n\nd = {\"a\": 1}\nwith suppress:\n    del d[\"b\"]\nprint(\"done\")",
+      "error": "TypeError"
+    },
+    {
+      "label": "D",
+      "code": "from contextlib import suppress\n\nd = {\"a\": 1}\nwith suppress(\"KeyError\"):\n    del d[\"b\"]\nprint(\"done\")",
+      "error": "TypeError"
+    }
+  ]
+}

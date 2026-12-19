@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0218",
+  "answer": [
+    "D"
+  ],
+  "explanation": "StrEnum で auto() を使うと，値はメンバーの名前を小文字にした文字列になります。メンバーは str でもあるので，文字列と比べたり str のメソッドを使ったりできます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "StrEnum で `auto()` を使うと，値は**メンバーの名前を小文字にした文字列**になります。メンバーは str でもあるので，文字列と比べたり str のメソッドを使ったりできます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "Enum の auto() なら 1，2 になるが，StrEnum の auto() は名前を小文字にした文字列を値にする。"
+        ],
+        [
+          "B",
+          "×",
+          "値は名前そのままではなく，小文字にした \"write\" になる。"
+        ],
+        [
+          "C",
+          "×",
+          "StrEnum のメンバーは str でもあるので，値が \"read\" の Mode.READ は \"read\" と等しい。"
+        ],
+        [
+          "D",
+          "◯",
+          "StrEnum の auto() は名前を小文字にした文字列を値にし，メンバーは str でもあるので比べたり upper() を使ったりでき正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "StrEnum の auto() は名前の小文字。メンバーは str として使える。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Enum の auto() なら 1，2 になるが，StrEnum の auto() は名前を小文字にした文字列を値にする。"
+    ],
+    [
+      "B",
+      "値は名前そのままではなく，小文字にした \"write\" になる。"
+    ],
+    [
+      "C",
+      "StrEnum のメンバーは str でもあるので，値が \"read\" の Mode.READ は \"read\" と等しい。"
+    ],
+    [
+      "D",
+      "StrEnum の auto() は名前を小文字にした文字列を値にし，メンバーは str でもあるので比べたり upper() を使ったりでき正しい。"
+    ]
+  ],
+  "syllabus": "pyj-9.4",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/enum.html#enum.StrEnum",
+      "https://docs.python.org/3.14/library/enum.html#enum.auto"
+    ]
+  },
+  "run": [
+    {
+      "code": "from enum import StrEnum, auto\n\nclass Mode(StrEnum):\n    READ = auto()\n    WRITE = auto()\n\nprint(Mode.WRITE.value, Mode.READ == \"read\", Mode.READ.upper())",
+      "stdout": "write True READ"
+    }
+  ]
+}

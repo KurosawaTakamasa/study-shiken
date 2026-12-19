@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0193",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "t-string の Template の strings と interpolations",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "name = \"Py\"\nn = 3\nt = t\"Hi {name!r}, x{n:02d}\"\nprint(t.strings, [i.expression for i in t.interpolations], t.interpolations[1].format_spec)"
+  },
+  "choices": [
+    "('Hi ', ', x', '') ['Py', 3] 02d",
+    "('Hi ', ', x', '') ['name', 'n'] 02d",
+    "('Hi ', ', x') ['name', 'n'] 02d",
+    "('Hi ', ', x', '') ['name', 'n'] 03"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0239",
+  "answer": [
+    "D"
+  ],
+  "explanation": "urlsafe_b64encode() は，標準の Base64 の + を - に，/ を _ に置きかえた結果を返します。パディングの = は残り，戻り値は bytes です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`urlsafe_b64encode()` は，標準の Base64 の `+` を `-` に，`/` を `_` に置きかえた結果を返します。パディングの `=` は残り，戻り値は **bytes** です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "urlsafe_b64encode() はパディングの = を省かない。"
+        ],
+        [
+          "B",
+          "×",
+          "b64encode() と urlsafe_b64encode() が返すのは str ではなく bytes。"
+        ],
+        [
+          "C",
+          "×",
+          "% を使ったパーセントエンコードは urllib.parse.quote() などの動き。urlsafe_b64encode() は文字を置きかえるだけ。"
+        ],
+        [
+          "D",
+          "◯",
+          "標準の Base64 の + を - に，/ を _ に置きかえ，パディングの = は残し，bytes で返すので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "URL やファイル名に使う Base64 は urlsafe_b64encode()（+ → -，/ → _）。戻り値は bytes。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "urlsafe_b64encode() はパディングの = を省かない。"
+    ],
+    [
+      "B",
+      "b64encode() と urlsafe_b64encode() が返すのは str ではなく bytes。"
+    ],
+    [
+      "C",
+      "% を使ったパーセントエンコードは urllib.parse.quote() などの動き。urlsafe_b64encode() は文字を置きかえるだけ。"
+    ],
+    [
+      "D",
+      "標準の Base64 の + を - に，/ を _ に置きかえ，パディングの = は残し，bytes で返すので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-14.5",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/base64.html#base64.urlsafe_b64encode",
+      "https://docs.python.org/3.14/library/base64.html#base64.b64encode"
+    ]
+  },
+  "run": [
+    {
+      "code": "import base64\n\ndata = bytes([251, 255])\nprint(base64.b64encode(data), base64.urlsafe_b64encode(data))",
+      "stdout": "b'+/8=' b'-_8='"
+    }
+  ]
+}

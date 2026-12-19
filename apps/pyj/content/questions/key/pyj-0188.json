@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0188",
+  "answer": [
+    "D"
+  ],
+  "explanation": "`str.maketrans(x, y, z)` は，x と y の同じ位置の文字どうしを置きかえ，z の文字を消す変換表を作ります。`translate()` はこの表で1文字ずつ変換するので，a・b・c が x・y・z になり，- は消えます。表にない d はそのまま残ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`str.maketrans(x, y, z)` は，**x と y の同じ位置の文字どうしを置きかえ，z の文字を消す**変換表を作ります。`translate()` はこの表で1文字ずつ変換するので，a・b・c が x・y・z になり，- は消えます。表にない d はそのまま残ります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "3つめの引数 \"-\" に書いた文字は消される。残らない。"
+        ],
+        [
+          "B",
+          "×",
+          "a・b・c は表にしたがって x・y・z に置きかわる。"
+        ],
+        [
+          "C",
+          "×",
+          "変換表にない文字は消えずにそのまま残る。d が残る。"
+        ],
+        [
+          "D",
+          "◯",
+          "a・b・c が x・y・z になり，- が消え，d が残るので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "`str.maketrans(置きかえ前, 置きかえ後, 消す文字)`。表にない文字はそのまま。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "3つめの引数 \"-\" に書いた文字は消される。残らない。"
+    ],
+    [
+      "B",
+      "a・b・c は表にしたがって x・y・z に置きかわる。"
+    ],
+    [
+      "C",
+      "変換表にない文字は消えずにそのまま残る。d が残る。"
+    ],
+    [
+      "D",
+      "a・b・c が x・y・z になり，- が消え，d が残るので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-6.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/stdtypes.html#str.maketrans",
+      "https://docs.python.org/3.14/library/stdtypes.html#str.translate"
+    ]
+  },
+  "run": [
+    {
+      "code": "table = str.maketrans(\"abc\", \"xyz\", \"-\")\nprint(\"a-b-c-d\".translate(table))",
+      "stdout": "xyzd"
+    }
+  ]
+}

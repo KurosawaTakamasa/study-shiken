@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0236",
+  "answer": [
+    "B"
+  ],
+  "explanation": "relative_to() は，指定したパスから見た相対パスを返します。相対パスの parts には先頭の / がないので，最初は static です。is_relative_to() は，そのパスの下にあるかを True・False で返します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`relative_to()` は，指定したパスから見た**相対パス**を返します。相対パスの `parts` には先頭の `/` がないので，最初は static です。`is_relative_to()` は，そのパスの下にあるかを True・False で返します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "relative_to() が返すのは相対パスなので，先頭に / は付かず，parts の最初も / にならない。"
+        ],
+        [
+          "B",
+          "◯",
+          "relative_to() は /srv/app から見た相対パスを返し，その parts の最初は static，p は /srv/web の下にないので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "parts の最初が / になるのは絶対パスのとき。r は相対パスなので最初は static。"
+        ],
+        [
+          "D",
+          "×",
+          "p は /srv/app の下にあり，/srv/web の下にはないので is_relative_to() は False。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "relative_to() は相対パスを返す（下にないと ValueError）。下にあるかだけを調べるなら is_relative_to()。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "relative_to() が返すのは相対パスなので，先頭に / は付かず，parts の最初も / にならない。"
+    ],
+    [
+      "B",
+      "relative_to() は /srv/app から見た相対パスを返し，その parts の最初は static，p は /srv/web の下にないので正しい。"
+    ],
+    [
+      "C",
+      "parts の最初が / になるのは絶対パスのとき。r は相対パスなので最初は static。"
+    ],
+    [
+      "D",
+      "p は /srv/app の下にあり，/srv/web の下にはないので is_relative_to() は False。"
+    ]
+  ],
+  "syllabus": "pyj-11.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/pathlib.html#pathlib.PurePath.relative_to",
+      "https://docs.python.org/3.14/library/pathlib.html#pathlib.PurePath.is_relative_to",
+      "https://docs.python.org/3.14/library/pathlib.html#pathlib.PurePath.parts"
+    ]
+  },
+  "run": [
+    {
+      "code": "from pathlib import PurePosixPath\n\np = PurePosixPath(\"/srv/app/static/css/site.css\")\nr = p.relative_to(\"/srv/app\")\nprint(r, r.parts[0], p.is_relative_to(\"/srv/web\"))",
+      "stdout": "static/css/site.css static False"
+    }
+  ]
+}

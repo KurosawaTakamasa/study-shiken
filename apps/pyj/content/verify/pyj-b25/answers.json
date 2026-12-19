@@ -1,0 +1,7 @@
+[
+  {"id": "pyj-0246", "answer": ["A"], "confidence": "high", "reasoning": "int('x') は ValueError なので assertRaises(ValueError) の with で成功。TypeError を指定すると ValueError が抜けてエラー。if の形は文脈マネージャーを作るだけで例外を捕まえない。assertTrue は None を返し with に使えない。4つとも 3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0247", "answer": ["D"], "confidence": "high", "reasoning": "call_args は最後の呼び出し call(2, key='a')。call_args_list は呼び出しの並びで，call(...) と比べられるので True。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0248", "answer": ["B"], "confidence": "high", "reasoning": "spec を渡すと spec にない属性を読むと AttributeError（save）。spec では属性の設定はできる（禁止は spec_set）。spec のない Mock はどんな属性も作る。4つとも 3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0249", "answer": ["C"], "confidence": "high", "reasoning": "patch.dict は with の中だけ値を足し・変え，抜けると元に戻す（足した DEBUG も消える）。3.14 で実行して確認。なお環境変数 DEBUG が元からある環境では最後の値が変わる（問題の前提としては気にならない程度）。", "concerns": []},
+  {"id": "pyj-0250", "answer": ["A"], "confidence": "high", "reasoning": "test_a は予期した失敗，test_b は予期しない成功。unittest の文書：3.4 から unexpectedSuccesses があると wasSuccessful() は False。3.14 で実行して確認。", "concerns": []}
+]

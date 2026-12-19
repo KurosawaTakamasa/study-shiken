@@ -1,0 +1,16 @@
+{
+  "id": "gk-0238",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "Visual Question Answering",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "マルチモーダルのタスクのうち，画像と，その画像についての質問文を入力し，質問への答えを出すものとして，最も適切なものはどれですか。",
+  "choices": [
+    "Image Captioning",
+    "Text-To-Image",
+    "物体検出",
+    "Visual Question Answering"
+  ],
+  "answerCount": 1
+}

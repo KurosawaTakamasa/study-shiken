@@ -1,0 +1,20 @@
+{
+  "id": "pyj-0228",
+  "exam": "pyj",
+  "domain": 4,
+  "topic": "__eq__ だけを定義したクラスと set",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの結果として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "class P:\n    def __init__(self, x):\n        self.x = x\n\n    def __eq__(self, other):\n        return self.x == other.x\n\nprint(P(1) == P(1))\nprint(len({P(1), P(1)}))"
+  },
+  "choices": [
+    "True と 1 を出力して，正常に終わる。",
+    "True と 2 を出力して，正常に終わる。",
+    "True のあと，TypeError で止まる。",
+    "False と 2 を出力して，正常に終わる。"
+  ],
+  "answerCount": 1
+}

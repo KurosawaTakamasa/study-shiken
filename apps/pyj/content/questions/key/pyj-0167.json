@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0167",
+  "answer": [
+    "C"
+  ],
+  "explanation": "except 節は上から順に調べられ，送出された例外が書かれたクラスか，その子クラスのインスタンスなら合います。NotFound は AppError の子クラスなので，最初の `except AppError` で捕まります。e は NotFound のインスタンスのままです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "except 節は上から順に調べられ，送出された例外が**書かれたクラスか，その子クラスのインスタンス**なら合います。NotFound は AppError の子クラスなので，最初の `except AppError` で捕まります。e は NotFound のインスタンスのままです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "e は NotFound のインスタンスのまま。`type(e).__name__` は捕まえた節のクラス名ではなく NotFound になる。"
+        ],
+        [
+          "B",
+          "×",
+          "except 節は上から順に調べられ，最初に合った節だけが実行される。2つめの節には進まない。"
+        ],
+        [
+          "C",
+          "◯",
+          "最初の節で捕まり，クラス名 NotFound と，`str(e)` の id=7 が出る。"
+        ],
+        [
+          "D",
+          "×",
+          "print に例外を渡すと `str(e)` が使われ，引数が1つなら id=7 だけが出る。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "親クラスの except を先に書くと，子クラスの except には届かない。具体的な例外から先に書く。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "e は NotFound のインスタンスのまま。`type(e).__name__` は捕まえた節のクラス名ではなく NotFound になる。"
+    ],
+    [
+      "B",
+      "except 節は上から順に調べられ，最初に合った節だけが実行される。2つめの節には進まない。"
+    ],
+    [
+      "C",
+      "最初の節で捕まり，クラス名 NotFound と，`str(e)` の id=7 が出る。"
+    ],
+    [
+      "D",
+      "print に例外を渡すと `str(e)` が使われ，引数が1つなら id=7 だけが出る。"
+    ]
+  ],
+  "syllabus": "pyj-3.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/tutorial/errors.html#handling-exceptions",
+      "https://docs.python.org/3.14/tutorial/errors.html#user-defined-exceptions"
+    ]
+  },
+  "run": [
+    {
+      "code": "class AppError(Exception):\n    pass\n\nclass NotFound(AppError):\n    pass\n\ntry:\n    raise NotFound(\"id=7\")\nexcept AppError as e:\n    print(type(e).__name__, e)\nexcept NotFound:\n    print(\"not found\")",
+      "stdout": "NotFound id=7"
+    }
+  ]
+}

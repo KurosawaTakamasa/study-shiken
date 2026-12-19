@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0188",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "str.maketrans と translate で文字を置きかえる",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "table = str.maketrans(\"abc\", \"xyz\", \"-\")\nprint(\"a-b-c-d\".translate(table))"
+  },
+  "choices": [
+    "x-y-z-d",
+    "abcd",
+    "xyz",
+    "xyzd"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

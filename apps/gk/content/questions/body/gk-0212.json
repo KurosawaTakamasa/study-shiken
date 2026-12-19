@@ -1,0 +1,16 @@
+{
+  "id": "gk-0212",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "セマンティックセグメンテーションのモデル",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のモデルのうち，主にセマンティックセグメンテーションのために提案されたものとして，最も適切なものはどれですか。",
+  "choices": [
+    "Fast R-CNN",
+    "SSD",
+    "PSPNet",
+    "GoogLeNet"
+  ],
+  "answerCount": 1
+}

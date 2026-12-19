@@ -1,0 +1,78 @@
+{
+  "id": "pyj-0249",
+  "answer": [
+    "C"
+  ],
+  "explanation": "patch.dict() は with の中だけ辞書に値を足したり上書きしたりし，with を出ると元の中身に戻します。足したキー DEBUG も消えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`patch.dict()` は with の中だけ辞書に値を**足したり上書きしたり**し，with を出ると**元の中身に戻します**。足したキー DEBUG も消えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "patch.dict() は with を出ると，辞書を元の中身に戻す。"
+        ],
+        [
+          "B",
+          "×",
+          "patch.dict() に渡した値は，もとからあるキーの値も上書きする。with の中の MODE は test。"
+        ],
+        [
+          "C",
+          "◯",
+          "with の中では MODE が上書きされ DEBUG が足され，with を出ると元の中身に戻って DEBUG も消えるので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "with の中で足したキー DEBUG も，元に戻すときに消える。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "patch.dict(辞書, 値)：with の中だけ変え，出ると元に戻す。環境変数（os.environ）のテストによく使う。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "patch.dict() は with を出ると，辞書を元の中身に戻す。"
+    ],
+    [
+      "B",
+      "patch.dict() に渡した値は，もとからあるキーの値も上書きする。with の中の MODE は test。"
+    ],
+    [
+      "C",
+      "with の中では MODE が上書きされ DEBUG が足され，with を出ると元の中身に戻って DEBUG も消えるので正しい。"
+    ],
+    [
+      "D",
+      "with の中で足したキー DEBUG も，元に戻すときに消える。"
+    ]
+  ],
+  "syllabus": "pyj-16.3",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/unittest.mock.html#patch-dict"
+    ]
+  },
+  "run": [
+    {
+      "code": "import os\nfrom unittest.mock import patch\n\nos.environ[\"MODE\"] = \"prod\"\nwith patch.dict(os.environ, {\"MODE\": \"test\", \"DEBUG\": \"1\"}):\n    inside = os.environ[\"MODE\"], os.environ.get(\"DEBUG\")\nprint(inside, os.environ[\"MODE\"], os.environ.get(\"DEBUG\"))",
+      "stdout": "('test', '1') prod None"
+    }
+  ]
+}

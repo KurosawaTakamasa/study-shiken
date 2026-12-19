@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0195",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "re.match・re.search・re.fullmatch の違い",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import re\n\ns = \"id: 42\"\nprint(bool(re.match(r\"\\d+\", s)), bool(re.search(r\"\\d+\", s)), bool(re.fullmatch(r\"\\w+: \\d+\", s)))"
+  },
+  "choices": [
+    "True True True",
+    "False True False",
+    "False True True",
+    "False False True"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

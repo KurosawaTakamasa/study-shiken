@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0246",
+  "answer": [
+    "A"
+  ],
+  "explanation": "assertRaises(例外) を with 文で使うと，ブロックの中でその例外が起きたときにテストが成功します。起きた例外が指定と違うときや，例外が起きなかったときは成功しません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`assertRaises(例外)` を **with 文**で使うと，ブロックの中でその例外が起きたときにテストが成功します。起きた例外が指定と違うときや，例外が起きなかったときは成功しません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "int(\"x\") が送出する ValueError を with のブロックの中で受け止めるので，テストは成功して True になり正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "起きる例外は TypeError ではなく ValueError。指定と違う例外はそのまま外へ出て，テストはエラーになる。"
+        ],
+        [
+          "C",
+          "×",
+          "with を使わないと例外を受け止められない。int(\"x\") の ValueError でテストはエラーになる。"
+        ],
+        [
+          "D",
+          "×",
+          "assertTrue() は None を返すので，with に使えず TypeError になり，テストはエラーになる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "例外が起きることを確かめる：with self.assertRaises(ValueError): のブロックの中で処理を呼ぶ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "int(\"x\") が送出する ValueError を with のブロックの中で受け止めるので，テストは成功して True になり正しい。"
+    ],
+    [
+      "B",
+      "起きる例外は TypeError ではなく ValueError。指定と違う例外はそのまま外へ出て，テストはエラーになる。"
+    ],
+    [
+      "C",
+      "with を使わないと例外を受け止められない。int(\"x\") の ValueError でテストはエラーになる。"
+    ],
+    [
+      "D",
+      "assertTrue() は None を返すので，with に使えず TypeError になり，テストはエラーになる。"
+    ]
+  ],
+  "syllabus": "pyj-16.2",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/unittest.html#unittest.TestCase.assertRaises",
+      "https://docs.python.org/3.14/library/unittest.html#unittest.TestResult.wasSuccessful"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "import io, unittest\n\nclass T(unittest.TestCase):\n    def test_bad_number(self):\n        with self.assertRaises(ValueError):\n            int(\"x\")\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(T)\nr = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\nprint(r.wasSuccessful())",
+      "stdout": "True"
+    },
+    {
+      "label": "B",
+      "code": "import io, unittest\n\nclass T(unittest.TestCase):\n    def test_bad_number(self):\n        with self.assertRaises(TypeError):\n            int(\"x\")\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(T)\nr = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\nprint(r.wasSuccessful())",
+      "stdout": "False"
+    },
+    {
+      "label": "C",
+      "code": "import io, unittest\n\nclass T(unittest.TestCase):\n    def test_bad_number(self):\n        if self.assertRaises(ValueError):\n            int(\"x\")\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(T)\nr = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\nprint(r.wasSuccessful())",
+      "stdout": "False"
+    },
+    {
+      "label": "D",
+      "code": "import io, unittest\n\nclass T(unittest.TestCase):\n    def test_bad_number(self):\n        with self.assertTrue(ValueError):\n            int(\"x\")\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(T)\nr = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\nprint(r.wasSuccessful())",
+      "stdout": "False"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "gk-0232",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "Pix2Pix",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "線画と，それに色をつけた絵が1組ずつ対になったデータが大量にある。このデータで，線画から色をつけた絵を作るモデルを学習したい。使うモデルとして，最も適切なものはどれですか。",
+  "choices": [
+    "Pix2Pix",
+    "DCGAN",
+    "NeRF",
+    "WaveNet"
+  ],
+  "answerCount": 1
+}

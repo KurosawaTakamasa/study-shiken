@@ -1,0 +1,12 @@
+[
+  {"id": "pyj-0226", "answer": ["D"], "confidence": "high", "reasoning": "self.__secret は _Box__secret に名前修飾される。文字列 \"__secret\" は修飾されないので hasattr は False，_hint は修飾されず True。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0227", "answer": ["A"], "confidence": "high", "reasoning": "setter のない property への代入は AttributeError（property 'area' of 'Square' object has no setter）。ほかは読むだけ・ふつうの属性への代入。4つとも 3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0228", "answer": ["C"], "confidence": "high", "reasoning": "__eq__ だけを定義すると __hash__ が None になり（reference/datamodel の __hash__），set の要素にできない。1行目の print(P(1) == P(1)) は True を出力し，2行目で TypeError（cannot use 'P' as a set element (unhashable type: 'P')）。標準出力が 'True' だけであることも実行で確かめた。", "concerns": []},
+  {"id": "pyj-0229", "answer": ["B"], "confidence": "high", "reasoning": "GrandChild は Child の greet を受け継ぎ，super().greet() は Base の 'base'。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0230", "answer": ["D"], "confidence": "high", "reasoning": "frozen の dataclass の属性への代入は FrozenInstanceError。replace は新しいものを作る，frozen かつ eq なので __hash__ ができ set に入る，== はできる。4つとも 3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0231", "answer": ["A"], "confidence": "high", "reasoning": "init=False のフィールドも repr=True が既定なので repr に出る。__post_init__ で 6 が入る。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0232", "answer": ["C"], "confidence": "high", "reasoning": "vars(i) はインスタンスの __dict__（クラス変数 kind は入らない）。__call__ がないのでインスタンスは呼べず False，クラスは呼べて True。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0233", "answer": ["B"], "confidence": "high", "reasoning": "splitext は最後の . から後ろだけを拡張子にする（.gz）。root は data/2026/report.tar で basename は report.tar。Windows でも区切りが変わるだけで出力は同じ。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0234", "answer": ["A"], "confidence": "high", "reasoning": "初めの値を渡した StringIO は位置0から始まり（io の文書：w+ で開いたように先頭から上書き），XY で ab を上書きして XYcdef。tell は 2，read は残りの cdef。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0235", "answer": ["D"], "confidence": "high", "reasoning": "Path.mkdir は parents=False のとき親がないと FileNotFoundError。A は logs が親としてある，B は exist_ok=True，C は parents=True。4つとも空の一時フォルダで 3.14 で実行して確認。", "concerns": []}
+]

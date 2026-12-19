@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0242",
+  "answer": [
+    "D"
+  ],
+  "explanation": "ロガーに記録すると，そのロガーのハンドラーが出力したあと，propagate が True（既定）なので親のロガー（ここではルート）のハンドラーにも渡ります。ハンドラーが2つあるので，同じ行が2回出ます。%(name)s は記録したロガーの名前なので，どちらも app です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ロガーに記録すると，そのロガーのハンドラーが出力したあと，**propagate が True（既定）なので親のロガー（ここではルート）のハンドラーにも渡ります**。ハンドラーが2つあるので，同じ行が2回出ます。%(name)s は記録したロガーの名前なので，どちらも app です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "propagate は既定で True なので，app のハンドラーのあと，親のルートのハンドラーにも渡る。"
+        ],
+        [
+          "B",
+          "×",
+          "warning() は WARNING のレベルで，ルートの既定のレベル WARNING 以上なので記録される。"
+        ],
+        [
+          "C",
+          "×",
+          "%(name)s は記録したロガーの名前。ルートのハンドラーが出しても app になる。"
+        ],
+        [
+          "D",
+          "◯",
+          "app のハンドラーが出力したあと，propagate が True なのでルートのハンドラーにも渡り，同じ行が2回出るので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "子のロガーと親のロガーの両方にハンドラーを付けると2回出る。止めるなら子の propagate を False にする。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "propagate は既定で True なので，app のハンドラーのあと，親のルートのハンドラーにも渡る。"
+    ],
+    [
+      "B",
+      "warning() は WARNING のレベルで，ルートの既定のレベル WARNING 以上なので記録される。"
+    ],
+    [
+      "C",
+      "%(name)s は記録したロガーの名前。ルートのハンドラーが出しても app になる。"
+    ],
+    [
+      "D",
+      "app のハンドラーが出力したあと，propagate が True なのでルートのハンドラーにも渡り，同じ行が2回出るので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-17.4",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/logging.html#logging.Logger.propagate",
+      "https://docs.python.org/3.14/howto/logging.html#logging-flow"
+    ]
+  },
+  "run": [
+    {
+      "code": "import logging, sys\n\nfmt = logging.Formatter(\"%(name)s:%(message)s\")\nroot = logging.getLogger()\nh1 = logging.StreamHandler(sys.stdout)\nh1.setFormatter(fmt)\nroot.addHandler(h1)\napp = logging.getLogger(\"app\")\nh2 = logging.StreamHandler(sys.stdout)\nh2.setFormatter(fmt)\napp.addHandler(h2)\napp.warning(\"x\")",
+      "stdout": "app:x\napp:x"
+    }
+  ]
+}

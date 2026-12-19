@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0234",
+  "exam": "pyj",
+  "domain": 9,
+  "topic": "初めの値を渡した StringIO への書き込み",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import io\n\ns = io.StringIO(\"abcdef\")\ns.write(\"XY\")\nprint(s.getvalue(), s.tell(), s.read())"
+  },
+  "choices": [
+    "XYcdef 2 cdef",
+    "abcdefXY 8",
+    "XYcdef 2 XYcdef",
+    "XY 2"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

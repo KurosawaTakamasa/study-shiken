@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0176",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "リストと集合の表示の中で * で展開する",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "nums = [1, 2]\ntext = \"ab\"\nprint([*nums, *text], len({*nums, *nums}))"
+  },
+  "choices": [
+    "[[1, 2], 'ab'] 2",
+    "[1, 2, 'a', 'b'] 2",
+    "[1, 2, 'ab'] 4",
+    "[1, 2, 'a', 'b'] 4"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

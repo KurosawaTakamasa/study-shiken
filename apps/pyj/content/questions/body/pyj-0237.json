@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0237",
+  "exam": "pyj",
+  "domain": 11,
+  "topic": "csv.reader の delimiter と skipinitialspace",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import csv, io\n\ntext = \"name; score\\nA; 80\\n\"\nreader = csv.reader(io.StringIO(text), delimiter=\";\",\n                    skipinitialspace=True)\nprint(list(reader))"
+  },
+  "choices": [
+    "[['name', ' score'], ['A', ' 80']]",
+    "[['name; score'], ['A; 80']]",
+    "[['name', 'score'], ['A', '80']]",
+    "[['name', 'score'], ['A', 80]]"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0212",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "OrderedDict の move_to_end と popitem",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from collections import OrderedDict\n\nod = OrderedDict(a=1, b=2, c=3)\nod.move_to_end(\"a\")\nod.popitem(last=False)\nprint(list(od))"
+  },
+  "choices": [
+    "['c', 'a']",
+    "['b', 'c']",
+    "['a', 'b']",
+    "['b', 'c', 'a']"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

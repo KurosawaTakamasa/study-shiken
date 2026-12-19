@@ -1,0 +1,73 @@
+{
+  "id": "gk-0188",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Transformer は，2017年の論文「Attention Is All You Need」で発表されたモデルです。RNN のように順に処理するしくみや畳み込みを使わず，Self-Attention と Source-Target Attention を中心にしたエンコーダとデコーダで系列を変換します。並列に計算しやすく，その後の BERT などの多くのモデルの土台になりました。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "**Transformer** は，2017年の論文「Attention Is All You Need」で発表されたモデルです。RNN のように順に処理するしくみや畳み込みを使わず，Self-Attention と Source-Target Attention を中心にしたエンコーダとデコーダで系列を変換します。並列に計算しやすく，その後の BERT などの多くのモデルの土台になりました。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "Seq2Seq はエンコーダとデコーダで系列を変換する枠組みで，もとは RNN を使うモデルとして提案された。"
+        ],
+        [
+          "B",
+          "◯",
+          "RNN や畳み込みを使わず Attention を中心にしたモデルなので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "LSTM はゲート機構を持つ RNN で，Attention を中心にしたモデルではない。"
+        ],
+        [
+          "D",
+          "×",
+          "ELMo は双方向の LSTM を使って文脈に応じた単語の表現を作るモデルで，RNN を使わないモデルではない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Transformer（2017年）→ RNN・畳み込みを使わず，Attention を中心に系列を変換する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Seq2Seq はエンコーダとデコーダで系列を変換する枠組みで，もとは RNN を使うモデルとして提案された。"
+    ],
+    [
+      "B",
+      "RNN や畳み込みを使わず Attention を中心にしたモデルなので正しい。"
+    ],
+    [
+      "C",
+      "LSTM はゲート機構を持つ RNN で，Attention を中心にしたモデルではない。"
+    ],
+    [
+      "D",
+      "ELMo は双方向の LSTM を使って文脈に応じた単語の表現を作るモデルで，RNN を使わないモデルではない。"
+    ]
+  ],
+  "syllabus": "gk-5-7",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://arxiv.org/abs/1706.03762",
+      "https://arxiv.org/abs/1802.05365"
+    ]
+  }
+}

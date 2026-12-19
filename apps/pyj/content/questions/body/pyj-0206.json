@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0206",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "list.sort() の戻り値",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "nums = [3, 1, 2]\nresult = nums.sort()\nprint(result, nums)"
+  },
+  "choices": [
+    "[1, 2, 3] [1, 2, 3]",
+    "[1, 2, 3] [3, 1, 2]",
+    "None [1, 2, 3]",
+    "None [3, 1, 2]"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

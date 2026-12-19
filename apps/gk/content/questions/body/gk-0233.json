@@ -1,0 +1,16 @@
+{
+  "id": "gk-0233",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "NeRF",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次の文の空欄（　）に入る用語として，最も適切なものはどれですか。\nいくつかの視点から撮った写真をもとに，空間の各点の色と密度をニューラルネットワークで表し，撮っていない新しい視点から見た画像を作る手法を（　）という。",
+  "choices": [
+    "Pix2Pix",
+    "DCGAN",
+    "NeRF",
+    "U-Net"
+  ],
+  "answerCount": 1
+}

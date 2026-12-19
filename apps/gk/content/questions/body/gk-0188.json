@@ -1,0 +1,16 @@
+{
+  "id": "gk-0188",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "Transformer",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次の文の空欄（　）に入る用語として，最も適切なものはどれですか。\n2017年に発表された（　）は，RNN や畳み込みを使わず，Attention を中心にしたエンコーダとデコーダで系列を変換するモデルである。",
+  "choices": [
+    "Seq2Seq",
+    "Transformer",
+    "LSTM",
+    "ELMo"
+  ],
+  "answerCount": 1
+}

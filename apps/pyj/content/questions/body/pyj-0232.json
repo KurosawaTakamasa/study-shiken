@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0232",
+  "exam": "pyj",
+  "domain": 4,
+  "topic": "vars() と callable()",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "class Item:\n    kind = \"tool\"\n\n    def __init__(self, name):\n        self.name = name\n\ni = Item(\"pen\")\ni.price = 100\nprint(vars(i), callable(i), callable(Item))"
+  },
+  "choices": [
+    "{'kind': 'tool', 'name': 'pen', 'price': 100} False True",
+    "{'name': 'pen'} False True",
+    "{'name': 'pen', 'price': 100} False True",
+    "{'name': 'pen', 'price': 100} True True"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

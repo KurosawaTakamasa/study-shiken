@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0183",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "デコレーターが動くとき（定義のとき）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "registry = []\n\ndef register(func):\n    registry.append(func.__name__)\n    return func\n\n@register\ndef a():\n    return \"A\"\n\n@register\ndef b():\n    return \"B\"\n\nprint(registry, b())"
+  },
+  "choices": [
+    "[] B",
+    "['b'] B",
+    "['a', 'b'] B",
+    "['a', 'b', 'b'] B"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

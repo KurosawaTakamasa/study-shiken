@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0181",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "ジェネレーターの send で値を送る",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def acc():\n    total = 0\n    while True:\n        x = yield total\n        total += x\n\ng = acc()\nprint(next(g), g.send(5), g.send(3))"
+  },
+  "choices": [
+    "0 0 5",
+    "0 5 3",
+    "None 5 8",
+    "0 5 8"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

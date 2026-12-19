@@ -1,0 +1,92 @@
+[
+  {
+    "id": "gk-0301",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "機械学習のスパムフィルタは迷惑メールかどうかの印（ラベル）付きデータから特徴とラベルの関係を学ぶ教師あり学習。A はルールベース，C はクラスタリングだけで分類の判断がない，D は知識の全入力。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0302",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "購入・閲覧の記録から関心を持ちそうな商品を推薦するのはレコメンデーションエンジン。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0303",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "LeNet はルカンらの手書き文字認識の CNN で，畳み込み層・プーリング層を誤差逆伝播法で学習。B は AlexNet，C はネオコグニトロン，D は AlphaGo。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0304",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "生成 AI は学習した特徴から新しいコンテンツを作り，ハルシネーションを起こすことがある。A は識別モデル，B はルールベース，D は学習データにない組合せも生成できるので誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0305",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "マカロックとピッツ（1943）は神経細胞を単純化した形式ニューロンを示した。単純パーセプトロンはローゼンブラット（A は誤り），B・C も誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0306",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "期待値 =（1000×2＋100×10＋0×88）/100 = 30 円（python3 で計算）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0307",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "5か月めの3か月移動平均 =（14＋15＋19）/3 = 16（python3 で計算）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0308",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "度数が最大（8人）の階級は10点以上20点未満で，階級値は15。A の 8 は度数そのもの。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0309",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "平均 x=3，y=4。偏差の積の和 = 6，÷5 = 1.2（python3 で計算）。A は割る前の和，C は不偏（÷4）の値。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0310",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "相関係数 = 共分散/（標準偏差の積）= 12/(4×5) = 0.6（python3 で計算）。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "id": "gk-0221",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "CEC",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次の文の空欄（　）に入る用語として，最も適切なものはどれですか。\nLSTM は，記憶セルの中で誤差をほとんど減らさずに過去へ伝える（　）と，情報の出し入れを調節するゲートのしくみにより，長い系列でも勾配消失が起こりにくい。",
+  "choices": [
+    "CEC",
+    "教師強制",
+    "位置エンコーディング",
+    "Self-Attention"
+  ],
+  "answerCount": 1
+}

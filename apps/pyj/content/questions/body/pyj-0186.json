@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0186",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "str.join に文字列でない要素を渡したとき",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "items = [\"a\", \"b\"]\nnums = [1, 2]\nprint(【1】)"
+  },
+  "choices": [
+    "\"-\".join(items)",
+    "\"-\".join(str(n) for n in nums)",
+    "\"-\".join(nums)",
+    "\"-\".join(\"xy\")"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

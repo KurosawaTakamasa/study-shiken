@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0214",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "deque の appendleft と rotate",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from collections import deque\n\nd = deque([1, 2, 3])\nd.appendleft(0)\nd.rotate(1)\nprint(list(d))"
+  },
+  "choices": [
+    "[1, 2, 3, 0]",
+    "[0, 1, 2, 3]",
+    "[2, 3, 0, 1]",
+    "[3, 0, 1, 2]"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

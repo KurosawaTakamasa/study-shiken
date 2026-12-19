@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0177",
+  "answer": [
+    "D"
+  ],
+  "explanation": "for 文の変数にも `*` 付きの名前を書けます。`*vals` は残りの要素をリストで受け取り，残りがなければ空のリストになります。`sum([])` は 0 なので，(\"c\",) は \"c0\" になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "for 文の変数にも `*` 付きの名前を書けます。`*vals` は**残りの要素をリストで受け取り**，残りがなければ**空のリスト**になります。`sum([])` は 0 なので，(\"c\",) は \"c0\" になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "(\"c\",) では name に \"c\" が入り，vals が空のリストになるだけ。飛ばされたりエラーになったりしない。"
+        ],
+        [
+          "B",
+          "×",
+          "vals には2つめから後の要素がすべて入るので，a では 1 + 2 + 3 = 6。"
+        ],
+        [
+          "C",
+          "×",
+          "残りがないとき，vals は None ではなく空のリスト [] で，`sum([])` は 0。"
+        ],
+        [
+          "D",
+          "◯",
+          "a6・b4・c0 の3つが入るので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "`*` 付きの名前は 0 個以上の残りをリストで受け取る。0 個なら []。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "(\"c\",) では name に \"c\" が入り，vals が空のリストになるだけ。飛ばされたりエラーになったりしない。"
+    ],
+    [
+      "B",
+      "vals には2つめから後の要素がすべて入るので，a では 1 + 2 + 3 = 6。"
+    ],
+    [
+      "C",
+      "残りがないとき，vals は None ではなく空のリスト [] で，`sum([])` は 0。"
+    ],
+    [
+      "D",
+      "a6・b4・c0 の3つが入るので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-3.5",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/reference/simple_stmts.html#assignment-statements",
+      "https://docs.python.org/3.14/reference/compound_stmts.html#the-for-statement"
+    ]
+  },
+  "run": [
+    {
+      "code": "rows = [(\"a\", 1, 2, 3), (\"b\", 4), (\"c\",)]\nout = []\nfor name, *vals in rows:\n    out.append(f\"{name}{sum(vals)}\")\nprint(out)",
+      "stdout": "['a6', 'b4', 'c0']"
+    }
+  ]
+}

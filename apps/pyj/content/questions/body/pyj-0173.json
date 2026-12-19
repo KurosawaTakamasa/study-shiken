@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0173",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "同じ引数に値を2回渡したとき",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def f(a, b=2):\n    return a * 10 + b\n\nprint(【1】)"
+  },
+  "choices": [
+    "f(1)",
+    "f(b=3, a=1)",
+    "f(1, 3)",
+    "f(1, a=3)"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

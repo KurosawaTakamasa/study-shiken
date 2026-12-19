@@ -1,0 +1,72 @@
+{
+  "id": "pyj-0241",
+  "answer": [
+    "B"
+  ],
+  "explanation": "logger.exception() は ERROR のレベルで記録し，処理中の例外の情報（トレースバック）を加えます。except 節の中で呼ぶためのメソッドです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`logger.exception()` は **ERROR のレベル**で記録し，**処理中の例外の情報（トレースバック）を加えます**。except 節の中で呼ぶためのメソッドです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "exception() は記録するだけで，例外を送出しない。プログラムは続けて動く。"
+        ],
+        [
+          "B",
+          "◯",
+          "exception() は ERROR のレベルで記録し，例外の情報を加える。except 節の中で呼ぶためのメソッドなので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "記録のレベルは ERROR で，トレースバックも出力する。"
+        ],
+        [
+          "D",
+          "×",
+          "ほかのメソッドと同じく，ロガーのレベルが ERROR より高い（CRITICAL など）と記録されない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "except の中で logger.exception(\"…\") ＝ ERROR のレベル＋トレースバック。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "exception() は記録するだけで，例外を送出しない。プログラムは続けて動く。"
+    ],
+    [
+      "B",
+      "exception() は ERROR のレベルで記録し，例外の情報を加える。except 節の中で呼ぶためのメソッドなので正しい。"
+    ],
+    [
+      "C",
+      "記録のレベルは ERROR で，トレースバックも出力する。"
+    ],
+    [
+      "D",
+      "ほかのメソッドと同じく，ロガーのレベルが ERROR より高い（CRITICAL など）と記録されない。"
+    ]
+  ],
+  "syllabus": "pyj-17.4",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/logging.html#logging.Logger.exception"
+    ]
+  }
+}

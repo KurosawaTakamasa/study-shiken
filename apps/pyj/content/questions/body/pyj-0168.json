@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0168",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "contextlib.suppress で例外を無視する",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの実行結果が「done」だけになるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from contextlib import suppress\n\nd = {\"a\": 1}\n【1】\n    del d[\"b\"]\nprint(\"done\")"
+  },
+  "choices": [
+    "with suppress(ValueError):",
+    "with suppress(KeyError):",
+    "with suppress:",
+    "with suppress(\"KeyError\"):"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

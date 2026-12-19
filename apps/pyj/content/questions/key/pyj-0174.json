@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0174",
+  "answer": [
+    "A"
+  ],
+  "explanation": "`*args` のあとに書いた sep はキーワード専用引数で，sep=\"+\" はここに入ります。2 と 3 は余った位置引数として args にタプルで入り，名前の合わない end と flag だけが `**kw` に入ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`*args` のあとに書いた sep は**キーワード専用引数**で，sep=\"+\" はここに入ります。2 と 3 は余った位置引数として args にタプルで入り，名前の合わない end と flag だけが `**kw` に入ります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "sep に \"+\"，args に (2, 3)，kw に end と flag が入るので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "sep=\"+\" は名前の合う sep に入るので，既定値の - にはならず，kw にも入らない。"
+        ],
+        [
+          "C",
+          "×",
+          "args はリストではなくタプルの (2, 3) になる。"
+        ],
+        [
+          "D",
+          "×",
+          "名前の合う sep は kw に入らない。kw に入るのは end と flag だけ。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "名前のある引数に入らなかったキーワード引数だけが `**kw` に集まる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "sep に \"+\"，args に (2, 3)，kw に end と flag が入るので正しい。"
+    ],
+    [
+      "B",
+      "sep=\"+\" は名前の合う sep に入るので，既定値の - にはならず，kw にも入らない。"
+    ],
+    [
+      "C",
+      "args はリストではなくタプルの (2, 3) になる。"
+    ],
+    [
+      "D",
+      "名前の合う sep は kw に入らない。kw に入るのは end と flag だけ。"
+    ]
+  ],
+  "syllabus": "pyj-3.4",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/tutorial/controlflow.html#keyword-only-arguments",
+      "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions"
+    ]
+  },
+  "run": [
+    {
+      "code": "def show(a, *args, sep=\"-\", **kw):\n    print(a, args, sep, sorted(kw))\n\nshow(1, 2, 3, end=\"!\", sep=\"+\", flag=True)",
+      "stdout": "1 (2, 3) + ['end', 'flag']"
+    }
+  ]
+}

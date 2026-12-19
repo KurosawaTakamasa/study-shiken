@@ -1,0 +1,78 @@
+{
+  "id": "pyj-0204",
+  "answer": [
+    "C"
+  ],
+  "explanation": "timedelta どうしを / で割ると float，// で割ると int になります。27時間を1時間で割ると 27.0，10時間で切り捨てて割ると 2 です。`.seconds` は日を除いた秒の部分（0〜86399）だけなので，3時間ぶんの 10800 です。全体の秒数は `total_seconds()` で求めます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "timedelta どうしを / で割ると **float**，// で割ると **int** になります。27時間を1時間で割ると 27.0，10時間で切り捨てて割ると 2 です。`.seconds` は**日を除いた秒の部分**（0〜86399）だけなので，3時間ぶんの 10800 です。全体の秒数は `total_seconds()` で求めます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "/ の結果は float なので 27.0 になる。また `.seconds` は日の部分を含まない。"
+        ],
+        [
+          "B",
+          "×",
+          "`.seconds` は日を除いた部分だけで 10800。全体の 97200 秒は `total_seconds()` で求める。"
+        ],
+        [
+          "C",
+          "◯",
+          "27.0・2・10800 になるので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "// は切り捨ての割り算で int を返す。2.7 にはならない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "`.seconds` は日を除いた秒。全体の秒数は `total_seconds()`。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "/ の結果は float なので 27.0 になる。また `.seconds` は日の部分を含まない。"
+    ],
+    [
+      "B",
+      "`.seconds` は日を除いた部分だけで 10800。全体の 97200 秒は `total_seconds()` で求める。"
+    ],
+    [
+      "C",
+      "27.0・2・10800 になるので正しい。"
+    ],
+    [
+      "D",
+      "// は切り捨ての割り算で int を返す。2.7 にはならない。"
+    ]
+  ],
+  "syllabus": "pyj-8.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/datetime.html#timedelta-objects"
+    ]
+  },
+  "run": [
+    {
+      "code": "from datetime import timedelta\n\nwork = timedelta(days=1, hours=3)\nprint(work / timedelta(hours=1), work // timedelta(hours=10), work.seconds)",
+      "stdout": "27.0 2 10800"
+    }
+  ]
+}

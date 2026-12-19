@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0199",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "unicodedata の name と lookup",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import unicodedata\n\nprint(unicodedata.name(\"あ\"), unicodedata.lookup(\"DIGIT FIVE\"))"
+  },
+  "choices": [
+    "HIRAGANA LETTER A DIGIT FIVE",
+    "あ 5",
+    "HIRAGANA LETTER A 5",
+    "U+3042 5"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

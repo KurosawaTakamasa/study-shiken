@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0204",
+  "exam": "pyj",
+  "domain": 7,
+  "topic": "timedelta の割り算と seconds 属性",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from datetime import timedelta\n\nwork = timedelta(days=1, hours=3)\nprint(work / timedelta(hours=1), work // timedelta(hours=10), work.seconds)"
+  },
+  "choices": [
+    "27 2 97200",
+    "27.0 2 97200",
+    "27.0 2 10800",
+    "27.0 2.7 10800"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

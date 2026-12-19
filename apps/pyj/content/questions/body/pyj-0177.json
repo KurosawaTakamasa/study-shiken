@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0177",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "for 文の変数で * を使って残りを受け取る",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "rows = [(\"a\", 1, 2, 3), (\"b\", 4), (\"c\",)]\nout = []\nfor name, *vals in rows:\n    out.append(f\"{name}{sum(vals)}\")\nprint(out)"
+  },
+  "choices": [
+    "['a6', 'b4']",
+    "['a1', 'b4', 'c0']",
+    "['a6', 'b4', 'cNone']",
+    "['a6', 'b4', 'c0']"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

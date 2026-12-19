@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0198",
+  "answer": [
+    "A"
+  ],
+  "explanation": "^ はふだん文字列全体の先頭だけに合います。re.M（re.MULTILINE）を付けると，各行の先頭にも合うようになります。また `findall()` はパターンにグループが1つあると，グループに合った部分のリストを返します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "^ はふだん**文字列全体の先頭**だけに合います。re.M（re.MULTILINE）を付けると，**各行の先頭**にも合うようになります。また `findall()` はパターンにグループが1つあると，グループに合った部分のリストを返します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "re.M なしでは1行めだけ，re.M ありでは1行めと3行めに合うので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "re.M がないと ^ は文字列の先頭だけに合う。3行めの ok: c には合わない。"
+        ],
+        [
+          "C",
+          "×",
+          "文字列全体の先頭は \"ok: a\" なので，re.M がなくても a は見つかる。"
+        ],
+        [
+          "D",
+          "×",
+          "パターンにグループが1つあるので，findall はグループに合った部分だけを返す。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "^ と $ を行ごとに効かせるには re.M（re.MULTILINE）を付ける。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "re.M なしでは1行めだけ，re.M ありでは1行めと3行めに合うので正しい。"
+    ],
+    [
+      "B",
+      "re.M がないと ^ は文字列の先頭だけに合う。3行めの ok: c には合わない。"
+    ],
+    [
+      "C",
+      "文字列全体の先頭は \"ok: a\" なので，re.M がなくても a は見つかる。"
+    ],
+    [
+      "D",
+      "パターンにグループが1つあるので，findall はグループに合った部分だけを返す。"
+    ]
+  ],
+  "syllabus": "pyj-6.4",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/re.html#re.MULTILINE",
+      "https://docs.python.org/3.14/library/re.html#re.findall"
+    ]
+  },
+  "run": [
+    {
+      "code": "import re\n\ntext = \"ok: a\\nng: b\\nok: c\"\nprint(re.findall(r\"^ok: (\\w)\", text), re.findall(r\"^ok: (\\w)\", text, re.M))",
+      "stdout": "['a'] ['a', 'c']"
+    }
+  ]
+}

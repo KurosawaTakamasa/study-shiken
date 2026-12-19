@@ -1,0 +1,12 @@
+[
+  {"id": "pyj-0196", "answer": ["D"], "confidence": "high", "reasoning": "置きかえの文字列の \\3 などはグループの中身。区切りは置きかえの文字列の / になる。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0197", "answer": ["B"], "confidence": "high", "reasoning": "re の文書に『パターンにグループがあると区切りの文字も結果に入る』とある。maxsplit=1 は1回だけ分ける。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0198", "answer": ["A"], "confidence": "high", "reasoning": "フラグなしの ^ は文字列の先頭だけ，re.M で各行の先頭にも合う。findall はグループがあるとグループの中身を返す。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0199", "answer": ["C"], "confidence": "high", "reasoning": "name は文字の名前，lookup は名前から文字を返す。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0200", "answer": ["D"], "confidence": "high", "reasoning": "A は Na（狭い），半角カナのｱは H（半角），全角のアは W（広い）。F は全角英数など。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0201", "answer": ["A"], "confidence": "high", "reasoning": "list も tuple も collections.abc.Sequence の仲間で，Sequence[int] がどちらも表す。B は対応づけ，C は list だけ，D は int が1つだけのタプル。範囲：型ヒントの書き方と意味を問うので 5.1 に入ると判断。", "concerns": []},
+  {"id": "pyj-0202", "answer": ["B"], "confidence": "high", "reasoning": "PEP 8 の Programming Recommendations に『空のシーケンスは偽であることを使う（if not seq:）』，型の比べ方は isinstance()，先頭は startswith() を使う，とある。A・C・D はそこで誤りの例に挙がっている書き方。節の名前『プログラミングに関する推奨事項』は Programming Recommendations の訳として問題なし。", "concerns": []},
+  {"id": "pyj-0203", "answer": ["A"], "confidence": "high", "reasoning": "PEP 8 の『Should a Line Break Before or After a Binary Operator?』に『新しいコードでは Knuth のスタイル（演算子の前で改行）を勧める』とある。B は逆。C は Maximum Line Length で丸かっこの中の暗黙の継続を勧めている。D は 79 文字の上限がある。", "concerns": []},
+  {"id": "pyj-0204", "answer": ["C"], "confidence": "high", "reasoning": "timedelta / timedelta は float（27.0），// は int（2）。seconds は日を除いた秒（0〜86399）で 3時間の 10800。days=1 は含まない。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0205", "answer": ["B"], "confidence": "high", "reasoning": "copy() は途中の状態を写すので，a に alice を足すと sha256(b\"user:alice\") と同じ。base は変わらない。3.14 で実行して確認。", "concerns": []}
+]

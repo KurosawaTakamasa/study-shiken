@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0230",
+  "exam": "pyj",
+  "domain": 4,
+  "topic": "frozen の dataclass でできること",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from dataclasses import dataclass, replace\n\n@dataclass(frozen=True)\nclass Point:\n    x: int\n    y: int\n\np = Point(1, 2)\n【1】\nprint(\"ok\")"
+  },
+  "choices": [
+    "q = replace(p, x=10)",
+    "s = {p, Point(1, 2)}",
+    "t = p == Point(1, 2)",
+    "p.x = 10"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

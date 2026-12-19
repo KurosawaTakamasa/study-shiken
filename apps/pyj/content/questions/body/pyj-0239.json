@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0239",
+  "exam": "pyj",
+  "domain": 12,
+  "topic": "urlsafe_b64encode の置きかえ",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import base64\n\ndata = bytes([251, 255])\nprint(base64.b64encode(data), base64.urlsafe_b64encode(data))"
+  },
+  "choices": [
+    "b'+/8=' b'-_8'",
+    "'+/8=' '-_8='",
+    "b'+/8=' b'%2B%2F8%3D'",
+    "b'+/8=' b'-_8='"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

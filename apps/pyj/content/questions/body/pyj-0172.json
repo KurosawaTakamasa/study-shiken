@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0172",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "可変長引数が受け取る値の型",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def f(*args, **kwargs):\n    print(type(args).__name__, type(kwargs).__name__, len(args) + len(kwargs))\n\nf(1, 2, x=3)"
+  },
+  "choices": [
+    "list dict 3",
+    "tuple dict 2",
+    "tuple dict 3",
+    "tuple list 3"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

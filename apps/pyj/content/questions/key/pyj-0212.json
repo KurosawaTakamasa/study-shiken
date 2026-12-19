@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0212",
+  "answer": [
+    "A"
+  ],
+  "explanation": "move_to_end(\"a\") は a を末尾へ移し，popitem(last=False) は先頭の要素を取り除きます。b，c，a の順から b が除かれます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`move_to_end(\"a\")` は a を**末尾**へ移し，`popitem(last=False)` は**先頭**の要素を取り除きます。b，c，a の順から b が除かれます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "move_to_end(\"a\") で b，c，a の順になり，popitem(last=False) が先頭の b を取り除くので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "popitem(last=False) は末尾ではなく先頭から取り除く。末尾から取り除くのは last=True（既定）のとき。"
+        ],
+        [
+          "C",
+          "×",
+          "move_to_end() は既定で末尾へ移す。先頭へ移すのは last=False を渡したとき。"
+        ],
+        [
+          "D",
+          "×",
+          "popitem() は要素を1つ取り除くので，3つは残らない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "OrderedDict：move_to_end() は既定で末尾へ，popitem() は既定で末尾から。last=False で先頭側になる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "move_to_end(\"a\") で b，c，a の順になり，popitem(last=False) が先頭の b を取り除くので正しい。"
+    ],
+    [
+      "B",
+      "popitem(last=False) は末尾ではなく先頭から取り除く。末尾から取り除くのは last=True（既定）のとき。"
+    ],
+    [
+      "C",
+      "move_to_end() は既定で末尾へ移す。先頭へ移すのは last=False を渡したとき。"
+    ],
+    [
+      "D",
+      "popitem() は要素を1つ取り除くので，3つは残らない。"
+    ]
+  ],
+  "syllabus": "pyj-9.2",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/collections.html#collections.OrderedDict.move_to_end",
+      "https://docs.python.org/3.14/library/collections.html#collections.OrderedDict.popitem"
+    ]
+  },
+  "run": [
+    {
+      "code": "from collections import OrderedDict\n\nod = OrderedDict(a=1, b=2, c=3)\nod.move_to_end(\"a\")\nod.popitem(last=False)\nprint(list(od))",
+      "stdout": "['c', 'a']"
+    }
+  ]
+}

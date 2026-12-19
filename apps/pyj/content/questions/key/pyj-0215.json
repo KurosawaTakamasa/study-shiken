@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0215",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Enum のメンバーはほかの型の値と等しくなりません。IntEnum のメンバーは int でもあるので，整数と比べたり計算したりできます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Enum のメンバーは**ほかの型の値と等しくなりません**。IntEnum のメンバーは int でもあるので，整数と比べたり計算したりできます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "Enum のメンバーは整数 1 と等しくならず，IntEnum のメンバーは int として比べたり計算したりできるので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "Enum のメンバーは，値が 1 でも整数 1 とは等しくならない。値と比べるなら Color.RED.value == 1 と書く。"
+        ],
+        [
+          "C",
+          "×",
+          "IntEnum のメンバーは int でもあるので，整数 1 と等しい。"
+        ],
+        [
+          "D",
+          "×",
+          "Enum と IntEnum の動きを逆にしている。整数と等しくなるのは IntEnum のほう。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Enum を値と比べるなら .value を使う。IntEnum は int として比べ・計算できる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Enum のメンバーは整数 1 と等しくならず，IntEnum のメンバーは int として比べたり計算したりできるので正しい。"
+    ],
+    [
+      "B",
+      "Enum のメンバーは，値が 1 でも整数 1 とは等しくならない。値と比べるなら Color.RED.value == 1 と書く。"
+    ],
+    [
+      "C",
+      "IntEnum のメンバーは int でもあるので，整数 1 と等しい。"
+    ],
+    [
+      "D",
+      "Enum と IntEnum の動きを逆にしている。整数と等しくなるのは IntEnum のほう。"
+    ]
+  ],
+  "syllabus": "pyj-9.4",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/enum.html#enum.IntEnum",
+      "https://docs.python.org/3.14/howto/enum.html#comparisons"
+    ]
+  },
+  "run": [
+    {
+      "code": "from enum import Enum, IntEnum\n\nclass Color(Enum):\n    RED = 1\n\nclass Level(IntEnum):\n    LOW = 1\n\nprint(Color.RED == 1, Level.LOW == 1, Level.LOW + 1)",
+      "stdout": "False True 2"
+    }
+  ]
+}

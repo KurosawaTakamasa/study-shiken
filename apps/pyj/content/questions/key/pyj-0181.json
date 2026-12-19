@@ -1,0 +1,78 @@
+{
+  "id": "pyj-0181",
+  "answer": [
+    "D"
+  ],
+  "explanation": "`send(値)` は，止まっている yield 式の値として送ってジェネレーターを再開し，次の yield が出した値を返します。最初は `next()` で最初の yield まで進め，total の 0 を受け取ります。`send(5)` で x = 5，total = 5 となって次の yield が 5 を返し，`send(3)` で 8 になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`send(値)` は，止まっている yield 式の**値として送ってジェネレーターを再開し，次の yield が出した値を返します**。最初は `next()` で最初の yield まで進め，total の 0 を受け取ります。`send(5)` で x = 5，total = 5 となって次の yield が 5 を返し，`send(3)` で 8 になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "send は，足したあとに次の yield が出した total を返す。足す前の値ではない。"
+        ],
+        [
+          "B",
+          "×",
+          "yield が出すのは total で，送った値の x ではない。2回めは 5 + 3 = 8 になる。"
+        ],
+        [
+          "C",
+          "×",
+          "`next(g)` は最初の `yield total` で止まり，total の 0 を返す。"
+        ],
+        [
+          "D",
+          "◯",
+          "0・5・8 の順に返るので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "`next()` で最初の yield まで進めてから `send()`。send の戻り値は次の yield の値。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "send は，足したあとに次の yield が出した total を返す。足す前の値ではない。"
+    ],
+    [
+      "B",
+      "yield が出すのは total で，送った値の x ではない。2回めは 5 + 3 = 8 になる。"
+    ],
+    [
+      "C",
+      "`next(g)` は最初の `yield total` で止まり，total の 0 を返す。"
+    ],
+    [
+      "D",
+      "0・5・8 の順に返るので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-3.7",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/reference/expressions.html#generator.send"
+    ]
+  },
+  "run": [
+    {
+      "code": "def acc():\n    total = 0\n    while True:\n        x = yield total\n        total += x\n\ng = acc()\nprint(next(g), g.send(5), g.send(3))",
+      "stdout": "0 5 8"
+    }
+  ]
+}

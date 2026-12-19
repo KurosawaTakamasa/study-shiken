@@ -1,0 +1,16 @@
+{
+  "id": "gk-0208",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "MobileNet",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "スマートフォンのような計算資源の少ない機器で動かすことを目的に，ふつうの畳み込みを Depthwise Separable Convolution に置きかえて計算量とパラメータの数を減らした画像認識のモデルとして，最も適切なものはどれですか。",
+  "choices": [
+    "VGG",
+    "MobileNet",
+    "Wide ResNet",
+    "AlexNet"
+  ],
+  "answerCount": 1
+}

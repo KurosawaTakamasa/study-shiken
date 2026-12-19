@@ -1,0 +1,16 @@
+{
+  "id": "gk-0294",
+  "exam": "gk",
+  "domain": 2,
+  "topic": "SHRDLU",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次の文の空欄（　）に入る用語として，最も適切なものはどれですか。\n（　）は，テリー・ウィノグラードが開発した，コンピュータの中の「積み木の世界」について，人が英語で出した指示を理解して積み木を動かしたり，質問に答えたりするシステムである。",
+  "choices": [
+    "STRIPS",
+    "SHRDLU",
+    "イライザ（ELIZA）",
+    "DENDRAL"
+  ],
+  "answerCount": 1
+}

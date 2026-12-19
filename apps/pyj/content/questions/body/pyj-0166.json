@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0166",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "except 節で丸かっこを省ける場合（PEP 758）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Python 3.14 で，次のコードの【1】に入れて実行したとき，SyntaxError になるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def to_int(s):\n    try:\n        return int(s)\n    【1】\n        return None\n\nprint(to_int(\"x\"))"
+  },
+  "choices": [
+    "except ValueError, TypeError as e:",
+    "except (ValueError, TypeError) as e:",
+    "except ValueError, TypeError:",
+    "except (ValueError, TypeError):"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

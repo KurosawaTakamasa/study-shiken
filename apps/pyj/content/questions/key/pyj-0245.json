@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0245",
+  "answer": [
+    "B"
+  ],
+  "explanation": "TestLoader が集めるのは，名前が test で始まるメソッドだけです。test_one と testThree の2つが実行され，check_two は呼ばれないので失敗も 0 です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "TestLoader が集めるのは，**名前が test で始まるメソッド**だけです。test_one と testThree の2つが実行され，check_two は呼ばれないので失敗も 0 です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "check_two は名前が test で始まらないので，テストとして実行されない。"
+        ],
+        [
+          "B",
+          "◯",
+          "名前が test で始まる test_one と testThree の2つだけが実行され，check_two は呼ばれないので失敗は 0 になり正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "testThree も名前が test で始まるので実行される。_ がなくてもよい。"
+        ],
+        [
+          "D",
+          "×",
+          "失敗する check_two は実行されないので，失敗の数は 0。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "unittest のテストメソッドは名前を test で始める（testMethodPrefix の既定が \"test\"）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "check_two は名前が test で始まらないので，テストとして実行されない。"
+    ],
+    [
+      "B",
+      "名前が test で始まる test_one と testThree の2つだけが実行され，check_two は呼ばれないので失敗は 0 になり正しい。"
+    ],
+    [
+      "C",
+      "testThree も名前が test で始まるので実行される。_ がなくてもよい。"
+    ],
+    [
+      "D",
+      "失敗する check_two は実行されないので，失敗の数は 0。"
+    ]
+  ],
+  "syllabus": "pyj-16.2",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/unittest.html#basic-example",
+      "https://docs.python.org/3.14/library/unittest.html#unittest.TestLoader.testMethodPrefix"
+    ]
+  },
+  "run": [
+    {
+      "code": "import io, unittest\n\nclass T(unittest.TestCase):\n    def test_one(self):\n        pass\n\n    def check_two(self):\n        self.fail(\"x\")\n\n    def testThree(self):\n        pass\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(T)\nr = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\nprint(r.testsRun, len(r.failures))",
+      "stdout": "2 0"
+    }
+  ]
+}

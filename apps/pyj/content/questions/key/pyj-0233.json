@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0233",
+  "answer": [
+    "B"
+  ],
+  "explanation": "splitext() は最後の . から後ろを拡張子として分けるので，.tar.gz のうち .gz だけが ext になります。basename() はパスの最後の部分を返します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`splitext()` は**最後の . から後ろ**を拡張子として分けるので，`.tar.gz` のうち `.gz` だけが ext になります。`basename()` はパスの**最後の部分**を返します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "splitext() が分けるのは最後の . から後ろだけ。.tar.gz をまとめて拡張子にはしない。"
+        ],
+        [
+          "B",
+          "◯",
+          "splitext() は最後の . から後ろを拡張子として分け，basename() はパスの最後の部分を返すので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "basename() はパスの最後の部分だけを返すので，フォルダの部分は付かない。"
+        ],
+        [
+          "D",
+          "×",
+          "splitext() が返す拡張子には，先頭の . が含まれる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "os.path.splitext() は最後の . で分け，拡張子に . を含む。basename() は最後の部分，dirname() はそれより前。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "splitext() が分けるのは最後の . から後ろだけ。.tar.gz をまとめて拡張子にはしない。"
+    ],
+    [
+      "B",
+      "splitext() は最後の . から後ろを拡張子として分け，basename() はパスの最後の部分を返すので正しい。"
+    ],
+    [
+      "C",
+      "basename() はパスの最後の部分だけを返すので，フォルダの部分は付かない。"
+    ],
+    [
+      "D",
+      "splitext() が返す拡張子には，先頭の . が含まれる。"
+    ]
+  ],
+  "syllabus": "pyj-10.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/os.path.html#os.path.splitext",
+      "https://docs.python.org/3.14/library/os.path.html#os.path.basename",
+      "https://docs.python.org/3.14/library/os.path.html#os.path.join"
+    ]
+  },
+  "run": [
+    {
+      "code": "import os.path\n\np = os.path.join(\"data\", \"2026\", \"report.tar.gz\")\nroot, ext = os.path.splitext(p)\nprint(os.path.basename(root), ext)",
+      "stdout": "report.tar .gz"
+    }
+  ]
+}

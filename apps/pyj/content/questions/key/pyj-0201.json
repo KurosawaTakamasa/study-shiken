@@ -1,0 +1,73 @@
+{
+  "id": "pyj-0201",
+  "answer": [
+    "A"
+  ],
+  "explanation": "collections.abc の Sequence は，添字で取り出せて長さのある並び（list・tuple・str・range など）をまとめて表す抽象基底クラスです。`Sequence[int]` と書けば，list でも tuple でも「int の並び」として受け取れることを表せます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "collections.abc の Sequence は，**添字で取り出せて長さのある並び**（list・tuple・str・range など）をまとめて表す抽象基底クラスです。`Sequence[int]` と書けば，list でも tuple でも「int の並び」として受け取れることを表せます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "list も tuple も Sequence に当てはまるので最も適切。"
+        ],
+        [
+          "B",
+          "×",
+          "Mapping は辞書のようにキーで値を取り出すものを表す。list や tuple は当てはまらない。"
+        ],
+        [
+          "C",
+          "×",
+          "`list[int]` は list だけを表す。tuple は当てはまらない。"
+        ],
+        [
+          "D",
+          "×",
+          "`tuple[int]` は，要素が int 1つだけのタプルを表す。list は当てはまらない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "list も tuple も受け取りたい引数には `Sequence[int]` を使う。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "list も tuple も Sequence に当てはまるので最も適切。"
+    ],
+    [
+      "B",
+      "Mapping は辞書のようにキーで値を取り出すものを表す。list や tuple は当てはまらない。"
+    ],
+    [
+      "C",
+      "`list[int]` は list だけを表す。tuple は当てはまらない。"
+    ],
+    [
+      "D",
+      "`tuple[int]` は，要素が int 1つだけのタプルを表す。list は当てはまらない。"
+    ]
+  ],
+  "syllabus": "pyj-5.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/collections.abc.html#collections.abc.Sequence",
+      "https://docs.python.org/3.14/library/typing.html#generics"
+    ]
+  }
+}

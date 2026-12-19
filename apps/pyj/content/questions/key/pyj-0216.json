@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0216",
+  "answer": [
+    "C"
+  ],
+  "explanation": "同じ値のメンバーを2つ書くと，後のものは最初のメンバーの別名（エイリアス）になります。繰り返しでは別名は出てこず，Status.RUNNING は Status.ACTIVE そのものです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "同じ値のメンバーを2つ書くと，後のものは**最初のメンバーの別名（エイリアス）**になります。繰り返しでは別名は出てこず，`Status.RUNNING` は `Status.ACTIVE` そのものです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "同じ値の2つめのメンバーは独立したメンバーにならず，最初のメンバーの別名になる。"
+        ],
+        [
+          "B",
+          "×",
+          "別名は Enum を繰り返したときに出てこない。"
+        ],
+        [
+          "C",
+          "◯",
+          "RUNNING は ACTIVE の別名になるので，繰り返しには出てこず，Status.RUNNING の name も ACTIVE になるので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "残るのは最初に書いた ACTIVE で，後から書いた RUNNING が別名になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Enum で同じ値を書くと，後のものは最初のメンバーの別名。別名を許さないときは @unique を付ける。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "同じ値の2つめのメンバーは独立したメンバーにならず，最初のメンバーの別名になる。"
+    ],
+    [
+      "B",
+      "別名は Enum を繰り返したときに出てこない。"
+    ],
+    [
+      "C",
+      "RUNNING は ACTIVE の別名になるので，繰り返しには出てこず，Status.RUNNING の name も ACTIVE になるので正しい。"
+    ],
+    [
+      "D",
+      "残るのは最初に書いた ACTIVE で，後から書いた RUNNING が別名になる。"
+    ]
+  ],
+  "syllabus": "pyj-9.4",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/howto/enum.html#duplicating-enum-members-and-values",
+      "https://docs.python.org/3.14/library/enum.html#enum.unique"
+    ]
+  },
+  "run": [
+    {
+      "code": "from enum import Enum\n\nclass Status(Enum):\n    ACTIVE = 1\n    RUNNING = 1\n    STOPPED = 2\n\nprint([s.name for s in Status], Status.RUNNING.name)",
+      "stdout": "['ACTIVE', 'STOPPED'] ACTIVE"
+    }
+  ]
+}

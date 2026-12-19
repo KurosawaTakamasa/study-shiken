@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0225",
+  "answer": [
+    "B"
+  ],
+  "explanation": "self.count += 1 は，self.count = self.count + 1 と同じです。右の self.count はクラス変数の 0 を読みますが，代入はインスタンスの属性を新しく作ります。クラス変数は 0 のままです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`self.count += 1` は，`self.count = self.count + 1` と同じです。右の `self.count` はクラス変数の 0 を読みますが，**代入はインスタンスの属性を新しく作ります**。クラス変数は 0 のままです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "self.count への代入は，クラス変数を変えずに a のインスタンスの属性を作る。"
+        ],
+        [
+          "B",
+          "◯",
+          "self.count += 1 の代入で a にインスタンスの属性 count ができ，クラス変数は 0 のままなので，b と Clicker は 0 になり正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "a.count はインスタンスの属性になり，2回の up() で 2 になる。"
+        ],
+        [
+          "D",
+          "×",
+          "クラス変数 Clicker.count は一度も書きかえられていないので 0 のまま。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "self.名前 への代入は，いつもインスタンスの属性を作る（クラス変数は変わらない）。クラス変数を変えるなら クラス名.名前 に代入する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "self.count への代入は，クラス変数を変えずに a のインスタンスの属性を作る。"
+    ],
+    [
+      "B",
+      "self.count += 1 の代入で a にインスタンスの属性 count ができ，クラス変数は 0 のままなので，b と Clicker は 0 になり正しい。"
+    ],
+    [
+      "C",
+      "a.count はインスタンスの属性になり，2回の up() で 2 になる。"
+    ],
+    [
+      "D",
+      "クラス変数 Clicker.count は一度も書きかえられていないので 0 のまま。"
+    ]
+  ],
+  "syllabus": "pyj-4.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/tutorial/classes.html#class-and-instance-variables",
+      "https://docs.python.org/3.14/reference/simple_stmts.html#augmented-assignment-statements"
+    ]
+  },
+  "run": [
+    {
+      "code": "class Clicker:\n    count = 0\n\n    def up(self):\n        self.count += 1\n\na = Clicker()\na.up()\na.up()\nb = Clicker()\nprint(a.count, b.count, Clicker.count)",
+      "stdout": "2 0 0"
+    }
+  ]
+}

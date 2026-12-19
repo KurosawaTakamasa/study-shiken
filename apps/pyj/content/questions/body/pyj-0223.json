@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0223",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "copy.replace で一部を変えたものを作る",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import copy\nfrom dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass User:\n    name: str\n    age: int\n\nu = User(\"guest\", 20)\nv = copy.replace(u, age=21)\nprint(v, u.age, v is u)"
+  },
+  "choices": [
+    "User(name='guest', age=21) 20 False",
+    "User(name='guest', age=21) 21 True",
+    "User(name='guest', age=21) 21 False",
+    "User(name='guest', age=20) 20 False"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

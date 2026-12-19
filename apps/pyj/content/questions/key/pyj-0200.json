@@ -1,0 +1,78 @@
+{
+  "id": "pyj-0200",
+  "answer": [
+    "D"
+  ],
+  "explanation": "`unicodedata.east_asian_width()` は，文字の東アジアの文字幅の分類を文字列で返します。半角の英字 A は Na（狭い），半角のカナ ｱ は H（半角），全角のカナ ア は W（広い）です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`unicodedata.east_asian_width()` は，文字の**東アジアの文字幅の分類**を文字列で返します。半角の英字 A は Na（狭い），半角のカナ ｱ は H（半角），全角のカナ ア は W（広い）です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "N は「中立」の分類。英字の A は Na（狭い）。"
+        ],
+        [
+          "B",
+          "×",
+          "F は全角の英数字（Ａ など）の分類。半角のカナは H。"
+        ],
+        [
+          "C",
+          "×",
+          "半角のカナ ｱ は W ではなく H。"
+        ],
+        [
+          "D",
+          "◯",
+          "Na・H・W の順になるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Na は狭い，H は半角，W は広い，F は全角，A はあいまい，N は中立。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "N は「中立」の分類。英字の A は Na（狭い）。"
+    ],
+    [
+      "B",
+      "F は全角の英数字（Ａ など）の分類。半角のカナは H。"
+    ],
+    [
+      "C",
+      "半角のカナ ｱ は W ではなく H。"
+    ],
+    [
+      "D",
+      "Na・H・W の順になるので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-6.5",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/unicodedata.html#unicodedata.east_asian_width"
+    ]
+  },
+  "run": [
+    {
+      "code": "import unicodedata\n\nprint([unicodedata.east_asian_width(c) for c in \"Aｱア\"])",
+      "stdout": "['Na', 'H', 'W']"
+    }
+  ]
+}

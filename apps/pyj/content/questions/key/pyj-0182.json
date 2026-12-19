@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0182",
+  "answer": [
+    "A"
+  ],
+  "explanation": "@twice を付けて def inc を書くのは，定義のあとで `inc = twice(inc)` と書くのと同じです。関数そのもの（inc）を twice に渡し，返ってきた wrapper で名前 inc を置きかえます。`inc(5)` は元の inc を2回呼ぶので 7 です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "@twice を付けて def inc を書くのは，**定義のあとで `inc = twice(inc)` と書くのと同じ**です。関数そのもの（inc）を twice に渡し，返ってきた wrapper で名前 inc を置きかえます。`inc(5)` は元の inc を2回呼ぶので 7 です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "関数 inc を twice に渡し，戻り値の wrapper を inc に入れ直す。7 と出る。"
+        ],
+        [
+          "B",
+          "×",
+          "`inc(5)` の結果の 6 を渡してしまう。print の中で 6 を呼び出そうとして TypeError になる。"
+        ],
+        [
+          "C",
+          "×",
+          "戻り値を inc に入れていないので，inc は元のまま。6 と出る。"
+        ],
+        [
+          "D",
+          "×",
+          "@ の行は def や class の直前にしか書けないので，SyntaxError になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "`@deco` を付けた `def f` は，`f = deco(f)` と同じ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "関数 inc を twice に渡し，戻り値の wrapper を inc に入れ直す。7 と出る。"
+    ],
+    [
+      "B",
+      "`inc(5)` の結果の 6 を渡してしまう。print の中で 6 を呼び出そうとして TypeError になる。"
+    ],
+    [
+      "C",
+      "戻り値を inc に入れていないので，inc は元のまま。6 と出る。"
+    ],
+    [
+      "D",
+      "@ の行は def や class の直前にしか書けないので，SyntaxError になる。"
+    ]
+  ],
+  "syllabus": "pyj-3.8",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/glossary.html#term-decorator",
+      "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "def twice(func):\n    def wrapper(x):\n        return func(func(x))\n    return wrapper\n\ndef inc(x):\n    return x + 1\n\ninc = twice(inc)\nprint(inc(5))",
+      "stdout": "7"
+    },
+    {
+      "label": "B",
+      "code": "def twice(func):\n    def wrapper(x):\n        return func(func(x))\n    return wrapper\n\ndef inc(x):\n    return x + 1\n\ninc = twice(inc(5))\nprint(inc(5))",
+      "error": "TypeError"
+    },
+    {
+      "label": "C",
+      "code": "def twice(func):\n    def wrapper(x):\n        return func(func(x))\n    return wrapper\n\ndef inc(x):\n    return x + 1\n\ntwice(inc)\nprint(inc(5))",
+      "stdout": "6"
+    },
+    {
+      "label": "D",
+      "code": "def twice(func):\n    def wrapper(x):\n        return func(func(x))\n    return wrapper\n\ndef inc(x):\n    return x + 1\n\n@twice\nprint(inc(5))",
+      "error": "SyntaxError"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0179",
+  "answer": [
+    "C"
+  ],
+  "explanation": "内包表記に for を2つ書くと，左の for が外側，右の for が内側の入れ子のループと同じ順に回ります。y は range(x) なので x = 0 では何も作られず，(1, 0)・(2, 0)・(2, 1) のうち x + y が 2 の (2, 0) が if で除かれます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "内包表記に for を2つ書くと，**左の for が外側，右の for が内側**の入れ子のループと同じ順に回ります。y は range(x) なので x = 0 では何も作られず，(1, 0)・(2, 0)・(2, 1) のうち x + y が 2 の (2, 0) が if で除かれます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "左の for x が外側で，y は 0 から x - 1 まで。y が x より大きい組はできない。"
+        ],
+        [
+          "B",
+          "×",
+          "(2, 0) は x + y が 2 なので，if で除かれる。"
+        ],
+        [
+          "C",
+          "◯",
+          "(1, 0) と (2, 1) が残るので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "x = 0 のとき range(0) は空なので，(0, 0) は作られない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "`[式 for x in A for y in B]` は，`for x in A:` の中に `for y in B:` を書いたのと同じ順。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "左の for x が外側で，y は 0 から x - 1 まで。y が x より大きい組はできない。"
+    ],
+    [
+      "B",
+      "(2, 0) は x + y が 2 なので，if で除かれる。"
+    ],
+    [
+      "C",
+      "(1, 0) と (2, 1) が残るので正しい。"
+    ],
+    [
+      "D",
+      "x = 0 のとき range(0) は空なので，(0, 0) は作られない。"
+    ]
+  ],
+  "syllabus": "pyj-3.6",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/tutorial/datastructures.html#list-comprehensions",
+      "https://docs.python.org/3.14/reference/expressions.html#displays-for-lists-sets-and-dictionaries"
+    ]
+  },
+  "run": [
+    {
+      "code": "pairs = [(x, y) for x in range(3) for y in range(x) if x + y != 2]\nprint(pairs)",
+      "stdout": "[(1, 0), (2, 1)]"
+    }
+  ]
+}

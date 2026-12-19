@@ -1,0 +1,78 @@
+{
+  "id": "pyj-0169",
+  "answer": [
+    "D"
+  ],
+  "explanation": "1つの with 文に複数のコンテキストマネージャーを並べると，入れ子の with と同じに動きます。`__enter__` は左から順に呼ばれ，`__exit__` は逆の順（後に入ったものから）呼ばれます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "1つの with 文に複数のコンテキストマネージャーを並べると，**入れ子の with と同じ**に動きます。`__enter__` は左から順に呼ばれ，`__exit__` は**逆の順（後に入ったものから）**呼ばれます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "`__exit__` は入った順の逆に呼ばれる。b から先に出る。"
+        ],
+        [
+          "B",
+          "×",
+          "with の本体は1回だけ実行される。a と b の両方に入ってから本体に進む。"
+        ],
+        [
+          "C",
+          "×",
+          "`__enter__` は書いた順（左から）に呼ばれる。a が先に入る。"
+        ],
+        [
+          "D",
+          "◯",
+          "a → b の順に入り，本体のあと b → a の順に出るので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "`with A, B:` は `with A:` の中に `with B:` を書いたのと同じ。出るときは B → A。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "`__exit__` は入った順の逆に呼ばれる。b から先に出る。"
+    ],
+    [
+      "B",
+      "with の本体は1回だけ実行される。a と b の両方に入ってから本体に進む。"
+    ],
+    [
+      "C",
+      "`__enter__` は書いた順（左から）に呼ばれる。a が先に入る。"
+    ],
+    [
+      "D",
+      "a → b の順に入り，本体のあと b → a の順に出るので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-3.2",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/reference/compound_stmts.html#the-with-statement"
+    ]
+  },
+  "run": [
+    {
+      "code": "log = []\n\nclass Tag:\n    def __init__(self, name):\n        self.name = name\n    def __enter__(self):\n        log.append(\"in-\" + self.name)\n        return self\n    def __exit__(self, *exc):\n        log.append(\"out-\" + self.name)\n\nwith Tag(\"a\"), Tag(\"b\"):\n    log.append(\"body\")\nprint(\" \".join(log))",
+      "stdout": "in-a in-b body out-b out-a"
+    }
+  ]
+}

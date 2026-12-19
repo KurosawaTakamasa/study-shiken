@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0229",
+  "answer": [
+    "B"
+  ],
+  "explanation": "GrandChild は greet() を定義していないので，継承の上で近い Child の greet() が使われます。Child の greet() は super().greet() で Base の greet() を呼び，結果をつなげます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "GrandChild は greet() を定義していないので，**継承の上で近い Child の greet()** が使われます。Child の greet() は `super().greet()` で Base の greet() を呼び，結果をつなげます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "GrandChild にいちばん近い greet() は Child のもの。Base の greet() がそのまま使われるわけではない。"
+        ],
+        [
+          "B",
+          "◯",
+          "GrandChild は Child の greet() を受けつぎ，その中の super().greet() が Base の greet() を呼ぶので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "子のクラスで上書きしても，親の Base の greet() は変わらない。Base().greet() は base。"
+        ],
+        [
+          "D",
+          "×",
+          "Child の greet() は，super().greet() の結果をつなげて返す。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "メソッドは MRO の順（子 → 親）に探す。super() は次のクラスのメソッドを呼ぶ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "GrandChild にいちばん近い greet() は Child のもの。Base の greet() がそのまま使われるわけではない。"
+    ],
+    [
+      "B",
+      "GrandChild は Child の greet() を受けつぎ，その中の super().greet() が Base の greet() を呼ぶので正しい。"
+    ],
+    [
+      "C",
+      "子のクラスで上書きしても，親の Base の greet() は変わらない。Base().greet() は base。"
+    ],
+    [
+      "D",
+      "Child の greet() は，super().greet() の結果をつなげて返す。"
+    ]
+  ],
+  "syllabus": "pyj-4.3",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/tutorial/classes.html#inheritance",
+      "https://docs.python.org/3.14/library/functions.html#super"
+    ]
+  },
+  "run": [
+    {
+      "code": "class Base:\n    def greet(self):\n        return \"base\"\n\nclass Child(Base):\n    def greet(self):\n        return \"child+\" + super().greet()\n\nclass GrandChild(Child):\n    pass\n\nprint(GrandChild().greet(), Base().greet())",
+      "stdout": "child+base base"
+    }
+  ]
+}

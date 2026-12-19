@@ -1,0 +1,12 @@
+[
+  {"id": "gk-0236", "answer": ["C"], "confidence": "high", "reasoning": "少量のラベルつきと大量のラベルなしの両方で学ぶのは半教師あり学習。強化学習は報酬，次元削減は分類の学習ではない，マルチタスク学習は複数タスクを同時に学ぶ。", "concerns": []},
+  {"id": "gk-0237", "answer": ["A"], "confidence": "high", "reasoning": "データが少なく似た種類なら，出力に近い層を取りかえ，ほかは固定するか小さな学習率で微調整する（転移学習・ファインチューニング）。B は事前学習の利点を捨てる，C は大きな学習率で重みを壊す，D はクラスが合わない。", "concerns": []},
+  {"id": "gk-0238", "answer": ["D"], "confidence": "high", "reasoning": "画像と質問文から答えを出すのは Visual Question Answering。Image Captioning は画像から説明文，Text-To-Image は文から画像，物体検出は単一モーダル。", "concerns": []},
+  {"id": "gk-0239", "answer": ["B"], "confidence": "high", "reasoning": "基盤モデルは大量で多様なデータで大規模に事前学習し，多くの下流タスクに合わせて使えるモデル（Bommasani ら 2021）。A は逆，C はエキスパートシステム，D はモデルの軽量化。", "concerns": []},
+  {"id": "gk-0240", "answer": ["A"], "confidence": "high", "reasoning": "Flamingo は事前学習済みの画像のエンコーダと言語モデルを固定し，間に Perceiver Resampler とゲートつきのクロスアテンション層を入れ，画像と文がまじった入力から文を作る（Alayrac ら 2022，arXiv:2204.14198）。B は CLIP，C は DALL-E，D は Unified-IO・OFA などの説明。", "concerns": []},
+  {"id": "gk-0241", "answer": ["C"], "confidence": "high", "reasoning": "CRISP-ML(Q) は CRISP-DM をもとに機械学習向けに段階を見直し，各段階に品質保証の手立てと，運用中の監視・保守の段階を加えた（Studer ら，arXiv:2003.05155 の要旨で確認）。A は BPR，B はウォーターフォール，D はコンテナ（Docker）。", "concerns": []},
+  {"id": "gk-0242", "answer": ["D"], "confidence": "high", "reasoning": "業務の流れそのものを根本から見直して作り直すのは BPR。PoC は試しに作って確かめる，MLOps は運用の考え方，オープン・イノベーションは外部との協力。既存の gk-0069 の選択肢 B に同じ言い方の BPR の説明があるが，問う形が違うので重なりとまではいえない。", "concerns": []},
+  {"id": "gk-0243", "answer": ["B"], "confidence": "high", "reasoning": "Web API で公開すると，使う側は決まった形の要求を送るだけで予測を受け取れ，モデルの中身を知らなくてよい。A は学習をし直す必要はない，C はネットワークが要る，D は監視・更新は要る。", "concerns": []},
+  {"id": "gk-0244", "answer": ["A"], "confidence": "high", "reasoning": "オープン・イノベーションは外部と知識や技術を行き来させ，自社だけでは生めない価値を生む考え方（Chesbrough）。B は逆（クローズド），C はオープンソースとの取り違えで法律の決まりでもない，D は外部への丸投げの委託。", "concerns": []},
+  {"id": "gk-0245", "answer": ["D"], "confidence": "high", "reasoning": "再現できるようにするには，データ・コード・ハイパーパラメータ・ライブラリの版をモデルと結びつけて記録する。A・B・C はいずれも再現に要るものを捨てている。既存の gk-0066（運用中の監視と再学習）とは問う点が違い，重ならない。", "concerns": []}
+]

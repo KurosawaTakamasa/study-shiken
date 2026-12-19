@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0185",
+  "answer": [
+    "D"
+  ],
+  "explanation": "`list[int]` のように中身の型まで書いた型ヒント（ジェネリックエイリアス）は，`isinstance()` の2つめの引数に使えず，TypeError になります。`isinstance()` は実行時の型（list かどうか）だけを調べます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`list[int]` のように**中身の型まで書いた型ヒント（ジェネリックエイリアス）は，`isinstance()` の2つめの引数に使えず**，TypeError になります。`isinstance()` は実行時の型（list かどうか）だけを調べます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "x は list のインスタンスなので True と出る。"
+        ],
+        [
+          "B",
+          "×",
+          "`X | Y` の形の型も `isinstance()` に渡せる。True と出る。"
+        ],
+        [
+          "C",
+          "×",
+          "タプルで複数のクラスを渡すと，どれかに当てはまれば True になる。"
+        ],
+        [
+          "D",
+          "◯",
+          "`list[int]` は `isinstance()` に渡せないので，TypeError になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "`isinstance(x, list)` は使えるが，`isinstance(x, list[int])` は TypeError。中身の型は実行時に調べない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "x は list のインスタンスなので True と出る。"
+    ],
+    [
+      "B",
+      "`X | Y` の形の型も `isinstance()` に渡せる。True と出る。"
+    ],
+    [
+      "C",
+      "タプルで複数のクラスを渡すと，どれかに当てはまれば True になる。"
+    ],
+    [
+      "D",
+      "`list[int]` は `isinstance()` に渡せないので，TypeError になる。"
+    ]
+  ],
+  "syllabus": "pyj-5.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/stdtypes.html#generic-alias-type",
+      "https://docs.python.org/3.14/library/functions.html#isinstance"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "x = [1, 2, 3]\nprint(isinstance(x, list))",
+      "stdout": "True"
+    },
+    {
+      "label": "B",
+      "code": "x = [1, 2, 3]\nprint(isinstance(x, list | tuple))",
+      "stdout": "True"
+    },
+    {
+      "label": "C",
+      "code": "x = [1, 2, 3]\nprint(isinstance(x, (list, tuple)))",
+      "stdout": "True"
+    },
+    {
+      "label": "D",
+      "code": "x = [1, 2, 3]\nprint(isinstance(x, list[int]))",
+      "error": "TypeError"
+    }
+  ]
+}

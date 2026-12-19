@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0171",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "シーケンスパターンで残りの要素を受け取る",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def head(seq):\n    match seq:\n        case []:\n            return \"空\"\n        case [x]:\n            return f\"1つ:{x}\"\n        case [x, *rest]:\n            return f\"{x}と{len(rest)}個\"\n\nprint(head([5]), head([1, 2, 3]))"
+  },
+  "choices": [
+    "1つ:5 1と3個",
+    "1つ:5 1と2個",
+    "5と0個 1と2個",
+    "1つ:5 [1]と[2, 3]個"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

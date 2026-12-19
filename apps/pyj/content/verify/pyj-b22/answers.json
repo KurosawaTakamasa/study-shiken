@@ -1,0 +1,12 @@
+[
+  {"id": "pyj-0216", "answer": ["C"], "confidence": "high", "reasoning": "同じ値の2つめ以降は別名（alias）になり，反復には出てこない。Status.RUNNING は Status.ACTIVE そのものなので name は ACTIVE。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0217", "answer": ["B"], "confidence": "high", "reasoning": "auto() の Flag は 1,2,4。R|W は value 3。W は含まれ True，X は含まれず False。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0218", "answer": ["D"], "confidence": "high", "reasoning": "StrEnum の auto() は名前を小文字にした文字列（enum の文書）。値は 'write'，str のサブクラスなので 'read' と等しく，upper() は str のメソッドで 'READ'。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0219", "answer": ["A"], "confidence": "high", "reasoning": "from_iterable は1つの iterable の中の iterable をつなぐ。B は [rows] で入れ子のまま，C は引数が3つで TypeError，D は [3,4,5]。4つとも 3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0220", "answer": ["C"], "confidence": "high", "reasoning": "evens は 10,12,14,16,…。islice(…, 1, 4) は位置1〜3 で 12,14,16。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0221", "answer": ["B"], "confidence": "high", "reasoning": "initial を渡すと最初にその値が出て，要素が1つ増える：10, 10*1, 10*2=20, 20*3=60, 60*4=240。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0222", "answer": ["D"], "confidence": "high", "reasoning": "batched は n 個ずつのタプル。最後の組は短いまま ('G',)（strict=False が既定）で，埋める値は入らない。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0223", "answer": ["A"], "confidence": "high", "reasoning": "copy.replace（3.13 で追加。copy の文書）は dataclass の __replace__ を使って新しいオブジェクトを作る。frozen でも使え，元の u は 20 のまま，別のオブジェクトなので is は False。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0224", "answer": ["C"], "confidence": "high", "reasoning": "deepcopy は memo 辞書で同じオブジェクトを1回だけコピーするので，y[0] と y[1] も同じリスト（copy の文書の memo の説明）。append で両方に 2 が見える。x[0] is x[1] は True。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0225", "answer": ["B"], "confidence": "high", "reasoning": "self.count += 1 は読むときはクラス変数，書くときはインスタンス変数を作る。a は 2，b とクラスは 0。3.14 で実行して確認。", "concerns": []}
+]

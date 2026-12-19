@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0219",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "chain.from_iterable で入れ子をつなぐ",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの実行結果が「[1, 2, 3, 4, 5]」になるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from itertools import chain\n\nrows = [[1, 2], [3], [4, 5]]\nprint(list(【1】))"
+  },
+  "choices": [
+    "chain.from_iterable(rows)",
+    "chain.from_iterable([rows])",
+    "chain.from_iterable(*rows)",
+    "chain.from_iterable(rows[1:])"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

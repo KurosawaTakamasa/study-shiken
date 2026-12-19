@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0192",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "f-string で2進数・8進数・16進数にする",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "n = 10\nprint(f\"{n:b} {n:#x} {n:08b} {n:o}\")"
+  },
+  "choices": [
+    "1010 0xA 00001010 12",
+    "0b1010 0xa 00001010 12",
+    "1010 0xa 00001010 0o12",
+    "1010 0xa 00001010 12"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

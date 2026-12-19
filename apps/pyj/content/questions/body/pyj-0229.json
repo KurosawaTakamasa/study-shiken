@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0229",
+  "exam": "pyj",
+  "domain": 4,
+  "topic": "メソッドの上書きと super() での呼び出し",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "class Base:\n    def greet(self):\n        return \"base\"\n\nclass Child(Base):\n    def greet(self):\n        return \"child+\" + super().greet()\n\nclass GrandChild(Child):\n    pass\n\nprint(GrandChild().greet(), Base().greet())"
+  },
+  "choices": [
+    "base base",
+    "child+base base",
+    "child+base child+base",
+    "child base"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

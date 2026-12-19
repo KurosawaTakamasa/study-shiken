@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0206",
+  "answer": [
+    "C"
+  ],
+  "explanation": "list.sort() は，リストをその場で並べ替え，戻り値は None です。並べた新しいリストを返すのは sorted() です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`list.sort()` は，リストを**その場で並べ替え**，戻り値は **None** です。並べた新しいリストを返すのは `sorted()` です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "sort() は並べたリストを返さない。戻り値は None なので，result は [1, 2, 3] にならない。"
+        ],
+        [
+          "B",
+          "×",
+          "元のリストを変えずに並べたリストを返すのは sorted() の動き。sort() は nums そのものを並べ替え，None を返す。"
+        ],
+        [
+          "C",
+          "◯",
+          "sort() は nums をその場で並べ替えて None を返すので，result は None，nums は [1, 2, 3] になるので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "sort() はその場で並べ替えるので，呼んだあとの nums は [1, 2, 3] に変わっている。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "sort() はその場で並べ替えて None を返す。元を残して並べたリストがほしいときは sorted()。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "sort() は並べたリストを返さない。戻り値は None なので，result は [1, 2, 3] にならない。"
+    ],
+    [
+      "B",
+      "元のリストを変えずに並べたリストを返すのは sorted() の動き。sort() は nums そのものを並べ替え，None を返す。"
+    ],
+    [
+      "C",
+      "sort() は nums をその場で並べ替えて None を返すので，result は None，nums は [1, 2, 3] になるので正しい。"
+    ],
+    [
+      "D",
+      "sort() はその場で並べ替えるので，呼んだあとの nums は [1, 2, 3] に変わっている。"
+    ]
+  ],
+  "syllabus": "pyj-9.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/howto/sorting.html#sorting-basics",
+      "https://docs.python.org/3.14/library/stdtypes.html#list.sort"
+    ]
+  },
+  "run": [
+    {
+      "code": "nums = [3, 1, 2]\nresult = nums.sort()\nprint(result, nums)",
+      "stdout": "None [1, 2, 3]"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0232",
+  "answer": [
+    "C"
+  ],
+  "explanation": "vars(obj) はオブジェクトの __dict__ を返します。インスタンスの __dict__ にはインスタンスに入れた属性だけがあり，クラス変数は入りません。callable() は呼び出せるかを調べ，クラスは呼び出せます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`vars(obj)` はオブジェクトの `__dict__` を返します。インスタンスの `__dict__` には**インスタンスに入れた属性だけ**があり，クラス変数は入りません。`callable()` は呼び出せるかを調べ，クラスは呼び出せます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "kind はクラス変数で，インスタンスの __dict__ には入らない。"
+        ],
+        [
+          "B",
+          "×",
+          "あとから i.price = 100 と入れた属性も，インスタンスの __dict__ に入る。"
+        ],
+        [
+          "C",
+          "◯",
+          "vars(i) はインスタンスに入れた属性だけの辞書を返し，インスタンスは呼び出せず，クラスは呼び出せるので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "Item に __call__() がないので，インスタンス i は呼び出せない。callable(i) は False。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "vars(obj) は obj.__dict__。callable() は () で呼べるか（クラスは呼べる，インスタンスは __call__ があるときだけ）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "kind はクラス変数で，インスタンスの __dict__ には入らない。"
+    ],
+    [
+      "B",
+      "あとから i.price = 100 と入れた属性も，インスタンスの __dict__ に入る。"
+    ],
+    [
+      "C",
+      "vars(i) はインスタンスに入れた属性だけの辞書を返し，インスタンスは呼び出せず，クラスは呼び出せるので正しい。"
+    ],
+    [
+      "D",
+      "Item に __call__() がないので，インスタンス i は呼び出せない。callable(i) は False。"
+    ]
+  ],
+  "syllabus": "pyj-4.5",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/functions.html#vars",
+      "https://docs.python.org/3.14/library/functions.html#callable"
+    ]
+  },
+  "run": [
+    {
+      "code": "class Item:\n    kind = \"tool\"\n\n    def __init__(self, name):\n        self.name = name\n\ni = Item(\"pen\")\ni.price = 100\nprint(vars(i), callable(i), callable(Item))",
+      "stdout": "{'name': 'pen', 'price': 100} False True"
+    }
+  ]
+}

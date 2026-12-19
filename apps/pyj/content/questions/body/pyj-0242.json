@@ -1,0 +1,20 @@
+{
+  "id": "pyj-0242",
+  "exam": "pyj",
+  "domain": 14,
+  "topic": "propagate と親のロガーのハンドラー",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import logging, sys\n\nfmt = logging.Formatter(\"%(name)s:%(message)s\")\nroot = logging.getLogger()\nh1 = logging.StreamHandler(sys.stdout)\nh1.setFormatter(fmt)\nroot.addHandler(h1)\napp = logging.getLogger(\"app\")\nh2 = logging.StreamHandler(sys.stdout)\nh2.setFormatter(fmt)\napp.addHandler(h2)\napp.warning(\"x\")"
+  },
+  "choices": [
+    "「app:x」の1行だけ",
+    "何も出力されない",
+    "「app:x」と「root:x」の2行",
+    "「app:x」の2行"
+  ],
+  "answerCount": 1
+}

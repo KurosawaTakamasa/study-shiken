@@ -1,0 +1,12 @@
+[
+  {"id": "pyj-0206", "answer": ["C"], "confidence": "high", "reasoning": "list.sort() はその場で並べ替えて None を返す（stdtypes の list.sort）。nums は [1, 2, 3]。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0207", "answer": ["A"], "confidence": "high", "reasoning": "howto/sorting に『reverse パラメーターでもソートの安定性は保たれる』とある。2 の組は元の順 a→d，1 の組は b→c。B は安定性が崩れた並び。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0208", "answer": ["D"], "confidence": "high", "reasoning": "key には関数そのものを渡す。str.lower() は引数なしで呼んで TypeError，\"lower\" は呼べず TypeError，len は ['apple', 'cherry', 'Banana']（長さ6が2つで元の順）になり合わない。4つとも 3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0209", "answer": ["B"], "confidence": "high", "reasoning": "辞書を反復するとキー。sorted(d) は ['a','b','c']，key=d.get で値 1,2,3 の順に ['a','c','b']。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0210", "answer": ["C"], "confidence": "high", "reasoning": "namedtuple はタプルなので属性に代入できず AttributeError。_replace は新しいものを返す，アンパック・_asdict はできる。4つとも 3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0211", "answer": ["D"], "confidence": "high", "reasoning": "collections の文書：足し算・引き算の結果から0以下の数は除かれる。a+b は x4,y3,z1，a-b は x2 だけ（y=-1,z=-1 は落ちる）。repr は多い順。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0212", "answer": ["A"], "confidence": "high", "reasoning": "move_to_end('a') で b,c,a。popitem(last=False) は先頭（FIFO）の b を取り出すので c,a。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0213", "answer": ["B"], "confidence": "high", "reasoning": "ChainMap は前から探す（size は user の L）。書き込みは最初のマッピングだけに行くので color は user に入り，defaults は red のまま。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0214", "answer": ["D"], "confidence": "high", "reasoning": "appendleft(0) で [0,1,2,3]，rotate(1) で右へ1つ回して [3,0,1,2]。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0215", "answer": ["A"], "confidence": "high", "reasoning": "Enum のメンバーは整数と等しくならない（False）。IntEnum は int のサブクラスなので == 1 は True，+1 は 2（int）。3.14 で実行して確認。", "concerns": []}
+]

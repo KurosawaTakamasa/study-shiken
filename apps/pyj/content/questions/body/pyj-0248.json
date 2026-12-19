@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0248",
+  "exam": "pyj",
+  "domain": 13,
+  "topic": "spec を渡した Mock",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from unittest.mock import Mock\n\nclass Repo:\n    def get(self, key):\n        return key\n\nm = Mock(spec=Repo)\n【1】\nprint(\"ok\")"
+  },
+  "choices": [
+    "m.get(1)",
+    "m.save(1)",
+    "m.extra = 1",
+    "Mock().save(1)"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

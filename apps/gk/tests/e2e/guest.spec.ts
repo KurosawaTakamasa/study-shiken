@@ -7,7 +7,7 @@
     1. トップ：見出し・特長・出題モードのタブ・分野の一覧が出る。検索に載せない印（noindex）は、
        公開の前（exam.ts の INDEXABLE が false）なら付き、公開したあとは付かない。dev のサイトは公開したあとも、
        ヘッダー（X-Robots-Tag）と robots.txt で検索に載せない
-    2. 一覧：模擬試験は1回（第1弾）、練習は10の分野。第1回だけに「登録なしで解けます」の印
+    2. 一覧：模擬試験は2回（2026-12-20 の第2弾から）、練習は10の分野。第1回だけに「登録なしで解けます」の印
     3. 分野1の練習 第1回をゲストで解いて提出すると、正答率・分野別・解説が出て、「記録に残りません」と出る
        解く前のページ（HTML）には、正解・解説が入っていない（CLAUDE.md のルール1）
     4. 模擬試験の第1回は時間（残り時間）が出る
@@ -58,7 +58,7 @@ test("トップ：見出し・特長・出題モード・分野が出て、検�
   await expect(page.getByTestId("home-mode-practice")).toBeVisible();
 });
 
-test("一覧：模擬試験は1回、練習は10の分野。第1回だけが登録なしで解ける", async ({ page }) => {
+test("一覧：模擬試験は2回、練習は10の分野。第1回だけが登録なしで解ける", async ({ page }) => {
   await page.goto("/mock");
   const mocks = page.getByTestId("mock-sets").getByRole("listitem");
   await expect(mocks).toHaveCount(MOCK_SETS);

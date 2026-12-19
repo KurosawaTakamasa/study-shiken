@@ -1,0 +1,94 @@
+{
+  "id": "pyj-0173",
+  "answer": [
+    "D"
+  ],
+  "explanation": "`f(1, a=3)` は，位置引数で1つめの a に 1 が入ったあと，キーワード引数でもう一度 a=3 を渡しています。同じ引数に値が2つ渡るので TypeError になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`f(1, a=3)` は，位置引数で1つめの a に 1 が入ったあと，キーワード引数でもう一度 a=3 を渡しています。**同じ引数に値が2つ渡るので TypeError** になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "b は既定値の 2 を使い，12 と出る。"
+        ],
+        [
+          "B",
+          "×",
+          "キーワード引数は順番を問わない。a=1，b=3 で 13 と出る。"
+        ],
+        [
+          "C",
+          "×",
+          "位置引数で a=1，b=3 となり，13 と出る。"
+        ],
+        [
+          "D",
+          "◯",
+          "a に位置引数とキーワード引数の両方で値が渡り，TypeError（got multiple values for argument 'a'）になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "1つの引数に，位置引数とキーワード引数の両方で値を渡すと TypeError。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "b は既定値の 2 を使い，12 と出る。"
+    ],
+    [
+      "B",
+      "キーワード引数は順番を問わない。a=1，b=3 で 13 と出る。"
+    ],
+    [
+      "C",
+      "位置引数で a=1，b=3 となり，13 と出る。"
+    ],
+    [
+      "D",
+      "a に位置引数とキーワード引数の両方で値が渡り，TypeError（got multiple values for argument 'a'）になる。"
+    ]
+  ],
+  "syllabus": "pyj-3.4",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/tutorial/controlflow.html#keyword-arguments"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "def f(a, b=2):\n    return a * 10 + b\n\nprint(f(1))",
+      "stdout": "12"
+    },
+    {
+      "label": "B",
+      "code": "def f(a, b=2):\n    return a * 10 + b\n\nprint(f(b=3, a=1))",
+      "stdout": "13"
+    },
+    {
+      "label": "C",
+      "code": "def f(a, b=2):\n    return a * 10 + b\n\nprint(f(1, 3))",
+      "stdout": "13"
+    },
+    {
+      "label": "D",
+      "code": "def f(a, b=2):\n    return a * 10 + b\n\nprint(f(1, a=3))",
+      "error": "TypeError"
+    }
+  ]
+}

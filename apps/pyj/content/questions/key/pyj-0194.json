@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0194",
+  "answer": [
+    "A"
+  ],
+  "explanation": "t-string が作る Template は str ではありません。Template どうしは + でつなげますが，Template と str を + でつなぐと TypeError になります。f-string は str を作るので，str とつなげます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "t-string が作る Template は str ではありません。**Template どうしは + でつなげますが，Template と str を + でつなぐと TypeError** になります。f-string は str を作るので，str とつなげます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "Template と str は + でつなげないので，TypeError になる。"
+        ],
+        [
+          "B",
+          "×",
+          "Template どうしは + でつなげる。結果は Template。"
+        ],
+        [
+          "C",
+          "×",
+          "f-string は str を作るので，str とつなげる。結果は str。"
+        ],
+        [
+          "D",
+          "×",
+          "t-string だけなら Template ができる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Template + Template はよいが，Template + str は TypeError。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Template と str は + でつなげないので，TypeError になる。"
+    ],
+    [
+      "B",
+      "Template どうしは + でつなげる。結果は Template。"
+    ],
+    [
+      "C",
+      "f-string は str を作るので，str とつなげる。結果は str。"
+    ],
+    [
+      "D",
+      "t-string だけなら Template ができる。"
+    ]
+  ],
+  "syllabus": "pyj-6.3",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/string.templatelib.html",
+      "https://peps.python.org/pep-0750/"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "x = 1\nprint(type(t\"{x}\" + \"!\").__name__)",
+      "error": "TypeError"
+    },
+    {
+      "label": "B",
+      "code": "x = 1\nprint(type(t\"{x}\" + t\"!\").__name__)",
+      "stdout": "Template"
+    },
+    {
+      "label": "C",
+      "code": "x = 1\nprint(type(f\"{x}\" + \"!\").__name__)",
+      "stdout": "str"
+    },
+    {
+      "label": "D",
+      "code": "x = 1\nprint(type(t\"{x}\").__name__)",
+      "stdout": "Template"
+    }
+  ]
+}

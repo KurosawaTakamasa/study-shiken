@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0218",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "StrEnum と auto() の値",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from enum import StrEnum, auto\n\nclass Mode(StrEnum):\n    READ = auto()\n    WRITE = auto()\n\nprint(Mode.WRITE.value, Mode.READ == \"read\", Mode.READ.upper())"
+  },
+  "choices": [
+    "2 False READ",
+    "WRITE True READ",
+    "write False READ",
+    "write True READ"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

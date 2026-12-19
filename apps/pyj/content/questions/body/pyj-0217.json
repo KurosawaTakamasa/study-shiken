@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0217",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "Flag の組み合わせと in",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from enum import Flag, auto\n\nclass Perm(Flag):\n    R = auto()\n    W = auto()\n    X = auto()\n\np = Perm.R | Perm.W\nprint(Perm.W in p, Perm.X in p, p.value)"
+  },
+  "choices": [
+    "True False 2",
+    "True False 3",
+    "False False 3",
+    "True True 7"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

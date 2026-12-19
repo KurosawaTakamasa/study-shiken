@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0228",
+  "answer": [
+    "C"
+  ],
+  "explanation": "__eq__() だけを定義して __hash__() を定義しないクラスは，__hash__ が None になり，ハッシュ化できなくなります。そのインスタンスを set に入れようとすると TypeError になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`__eq__()` だけを定義して `__hash__()` を定義しないクラスは，**`__hash__` が None になり，ハッシュ化できなくなります**。そのインスタンスを set に入れようとすると TypeError になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "等しいと判定されても，ハッシュ化できないインスタンスは set に入れられない。"
+        ],
+        [
+          "B",
+          "×",
+          "__eq__() を定義すると，親から受けつぐ __hash__() が使えなくなる。2つの要素の set は作れない。"
+        ],
+        [
+          "C",
+          "◯",
+          "__eq__() だけを定義すると __hash__ が None になり，set に入れられないので，2行めで TypeError になり正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "__eq__() で x どうしを比べるので，1行めは True になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "__eq__ を定義したクラスを set の要素や辞書のキーに使うなら，__hash__ も定義する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "等しいと判定されても，ハッシュ化できないインスタンスは set に入れられない。"
+    ],
+    [
+      "B",
+      "__eq__() を定義すると，親から受けつぐ __hash__() が使えなくなる。2つの要素の set は作れない。"
+    ],
+    [
+      "C",
+      "__eq__() だけを定義すると __hash__ が None になり，set に入れられないので，2行めで TypeError になり正しい。"
+    ],
+    [
+      "D",
+      "__eq__() で x どうしを比べるので，1行めは True になる。"
+    ]
+  ],
+  "syllabus": "pyj-4.2",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/reference/datamodel.html#object.__hash__",
+      "https://docs.python.org/3.14/reference/datamodel.html#object.__eq__"
+    ]
+  },
+  "run": [
+    {
+      "code": "class P:\n    def __init__(self, x):\n        self.x = x\n\n    def __eq__(self, other):\n        return self.x == other.x\n\nprint(P(1) == P(1))\nprint(len({P(1), P(1)}))",
+      "error": "TypeError"
+    }
+  ]
+}

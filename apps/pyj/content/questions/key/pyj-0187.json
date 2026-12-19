@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0187",
+  "answer": [
+    "A"
+  ],
+  "explanation": "`partition(sep)` は最初の sep で，`rpartition(sep)` は最後の sep で文字列を3つ（前・区切り・後ろ）に分け，タプルで返します。区切りの文字は真ん中の要素に入り，前と後ろには含まれません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`partition(sep)` は**最初の** sep で，`rpartition(sep)` は**最後の** sep で文字列を3つ（前・区切り・後ろ）に分け，タプルで返します。区切りの文字は真ん中の要素に入り，前と後ろには含まれません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "最後の \"/\" で分けて img/2027 と cat.png，さらに \".\" で cat と png に分かれるので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "rpartition は最後の \"/\" で分ける。最初の \"/\" で分けるのは partition。"
+        ],
+        [
+          "C",
+          "×",
+          "区切りの \".\" は真ん中の要素に入るので，ext には含まれない。"
+        ],
+        [
+          "D",
+          "×",
+          "区切りの \"/\" は sep に入るので，head には含まれない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "partition は最初の区切りで，rpartition は最後の区切りで3つに分ける。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "最後の \"/\" で分けて img/2027 と cat.png，さらに \".\" で cat と png に分かれるので正しい。"
+    ],
+    [
+      "B",
+      "rpartition は最後の \"/\" で分ける。最初の \"/\" で分けるのは partition。"
+    ],
+    [
+      "C",
+      "区切りの \".\" は真ん中の要素に入るので，ext には含まれない。"
+    ],
+    [
+      "D",
+      "区切りの \"/\" は sep に入るので，head には含まれない。"
+    ]
+  ],
+  "syllabus": "pyj-6.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/stdtypes.html#str.partition",
+      "https://docs.python.org/3.14/library/stdtypes.html#str.rpartition"
+    ]
+  },
+  "run": [
+    {
+      "code": "path = \"img/2027/cat.png\"\nhead, sep, tail = path.rpartition(\"/\")\nname, _, ext = tail.partition(\".\")\nprint(head, name, ext)",
+      "stdout": "img/2027 cat png"
+    }
+  ]
+}

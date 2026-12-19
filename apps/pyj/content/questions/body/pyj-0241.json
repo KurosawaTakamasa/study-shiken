@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0241",
+  "exam": "pyj",
+  "domain": 14,
+  "topic": "logger.exception() の働き",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "logging のロガーの exception() メソッドの説明として，正しいものはどれですか。",
+  "choices": [
+    "記録したあとに例外を送出して，プログラムをその場で止める。",
+    "ERROR のレベルで記録し，処理中の例外のトレースバックも出力する。",
+    "CRITICAL のレベルで記録し，トレースバックは出力しない。",
+    "ロガーのレベルの設定にかかわらず，ERROR のレベルで必ず出力される。"
+  ],
+  "answerCount": 1
+}

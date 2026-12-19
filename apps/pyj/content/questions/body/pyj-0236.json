@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0236",
+  "exam": "pyj",
+  "domain": 10,
+  "topic": "relative_to と is_relative_to",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from pathlib import PurePosixPath\n\np = PurePosixPath(\"/srv/app/static/css/site.css\")\nr = p.relative_to(\"/srv/app\")\nprint(r, r.parts[0], p.is_relative_to(\"/srv/web\"))"
+  },
+  "choices": [
+    "/static/css/site.css / False",
+    "static/css/site.css static False",
+    "static/css/site.css / False",
+    "static/css/site.css static True"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

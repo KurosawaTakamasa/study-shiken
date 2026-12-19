@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0207",
+  "answer": [
+    "A"
+  ],
+  "explanation": "reverse=True は大きい順に並べますが，キーが同じ要素は元の順番のままです（安定ソート）。小さい順の結果を後ろから並べ直すのとは違います。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`reverse=True` は大きい順に並べますが，**キーが同じ要素は元の順番のまま**です（安定ソート）。小さい順の結果を後ろから並べ直すのとは違います。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "数の大きい順に並び，数が同じ要素は元の順番（a の次に d，b の次に c）のまま残るので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "小さい順に並べた結果を後ろから読んだ形。reverse=True でも，キーが同じ要素の順番は元のまま保たれる。"
+        ],
+        [
+          "C",
+          "×",
+          "reverse を付けないときの，数の小さい順の結果。reverse=True なので大きい順になる。"
+        ],
+        [
+          "D",
+          "×",
+          "タプル全体を大きい順に比べたときの結果。key で [1] の数だけを比べている。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "sorted() と sort() は安定。reverse=True にしても，キーが同じ要素の順番は元のまま。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "数の大きい順に並び，数が同じ要素は元の順番（a の次に d，b の次に c）のまま残るので正しい。"
+    ],
+    [
+      "B",
+      "小さい順に並べた結果を後ろから読んだ形。reverse=True でも，キーが同じ要素の順番は元のまま保たれる。"
+    ],
+    [
+      "C",
+      "reverse を付けないときの，数の小さい順の結果。reverse=True なので大きい順になる。"
+    ],
+    [
+      "D",
+      "タプル全体を大きい順に比べたときの結果。key で [1] の数だけを比べている。"
+    ]
+  ],
+  "syllabus": "pyj-9.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/howto/sorting.html#sort-stability-and-complex-sorts",
+      "https://docs.python.org/3.14/library/functions.html#sorted"
+    ]
+  },
+  "run": [
+    {
+      "code": "data = [(\"b\", 1), (\"a\", 2), (\"c\", 1), (\"d\", 2)]\nprint(sorted(data, key=lambda t: t[1], reverse=True))",
+      "stdout": "[('a', 2), ('d', 2), ('b', 1), ('c', 1)]"
+    }
+  ]
+}

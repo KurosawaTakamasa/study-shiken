@@ -1,0 +1,12 @@
+[
+  {"id": "gk-0226", "answer": ["B"], "confidence": "high", "reasoning": "HMM は観測できない音素などの状態の遷移を確率で表し，特徴量の並びから最も確からしい並びを推定する（音響モデル）。A は話者識別，C は WaveNet，D は A-D 変換。", "concerns": []},
+  {"id": "gk-0227", "answer": ["D"], "confidence": "high", "reasoning": "A3C は複数のエージェント（actor-learner）が環境のコピーで並行して経験を集め，共有のパラメータを非同期に更新する（Mnih ら 2016）。A は Ape-X，B は Rainbow，C は TRPO・PPO。", "concerns": []},
+  {"id": "gk-0228", "answer": ["A"], "confidence": "high", "reasoning": "オフライン強化学習は環境と新しくやり取りせず，集めておいたデータだけで方策を学ぶ。B は sim2real，C はマルチエージェント強化学習，D は残差強化学習。", "concerns": []},
+  {"id": "gk-0229", "answer": ["C"], "confidence": "high", "reasoning": "報酬が疎で学習が進まないときに途中の報酬を足して工夫するのは報酬成形（reward shaping）。ドメインランダマイゼーションは sim2real の手法，状態表現学習は状態の表し方を学ぶ，ノイジーネットワークは探索のための手法。", "concerns": []},
+  {"id": "gk-0230", "answer": ["B"], "confidence": "high", "reasoning": "残差強化学習は従来の制御器の出力を土台に，足す補正（残差）だけを強化学習で学ぶ（Johannink ら 2019 など）。A は名前の取り違えを狙った誤り（ResNet のスキップ結合），C はデュエリングネットワーク，D はドメインランダマイゼーション。", "concerns": []},
+  {"id": "gk-0231", "answer": ["D"], "confidence": "high", "reasoning": "DCGAN は生成器と識別器に畳み込みを使い，バッチ正規化などで学習を安定させた（Radford ら 2015）。A は拡散モデル，B は CLIP，C は CycleGAN。", "concerns": []},
+  {"id": "gk-0232", "answer": ["A"], "confidence": "high", "reasoning": "入力と出力が対になったデータで画像から画像への変換を学ぶのは Pix2Pix（Isola ら 2017，条件付き GAN で対の画像を使う）。対がないときに使う CycleGAN は選択肢になく，正解は1つに決まる。DCGAN は条件のない生成，NeRF は新しい視点の画像の生成，WaveNet は音声。既存の gk-0117（CycleGAN が正解，Pix2Pix・DCGAN・NeRF が誤り）と対になる問題で，「対になったデータ」の条件で区別できている。", "concerns": []},
+  {"id": "gk-0233", "answer": ["C"], "confidence": "high", "reasoning": "複数の視点の写真から空間の各点の色と密度をネットワークで表し，新しい視点の画像を作るのは NeRF（Mildenhall ら 2020）。Pix2Pix・DCGAN は画像生成の GAN，U-Net はセグメンテーション。", "concerns": []},
+  {"id": "gk-0234", "answer": ["B"], "confidence": "high", "reasoning": "プロンプトに例をいくつか示し，重みを変えずに解かせるのは Few-shot（文脈内学習）。Zero-shot は例を示さない。ファインチューニング・蒸留は重みを学習する。", "concerns": []},
+  {"id": "gk-0235", "answer": ["D"], "confidence": "high", "reasoning": "自己教師あり学習は人のラベルを使わず，データから作った課題（隠した部分を当てるなど）で表現を学ぶ。A は半教師あり学習（疑似ラベル），B は転移学習・ファインチューニング，C は強化学習。", "concerns": []}
+]

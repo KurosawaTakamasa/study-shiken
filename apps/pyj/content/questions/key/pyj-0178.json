@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0178",
+  "answer": [
+    "A"
+  ],
+  "explanation": "辞書内包表記で同じキーが何度も出ると，後から入れた値で上書きされます。\"b\" のキーは banana のあとに blueberry で上書きされます。集合内包表記は同じ値を1つにまとめるので，長さ 5・7・6・9・6 から 4 個になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "辞書内包表記で同じキーが何度も出ると，**後から入れた値で上書き**されます。\"b\" のキーは banana のあとに blueberry で上書きされます。集合内包表記は**同じ値を1つにまとめる**ので，長さ 5・7・6・9・6 から 4 個になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "\"b\" は後の blueberry で上書きされ，長さの集合は 4 個なので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "同じキーは後から入れた値で上書きされるので，先の banana は残らない。"
+        ],
+        [
+          "C",
+          "×",
+          "集合は同じ値を1つにまとめる。banana と cherry の長さ 6 は1つになり，4 個。"
+        ],
+        [
+          "D",
+          "×",
+          "キーは後勝ちで blueberry，集合は重なりをまとめて 4 個。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "辞書内包表記の同じキーは後勝ち。集合内包表記の同じ値は1つ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "\"b\" は後の blueberry で上書きされ，長さの集合は 4 個なので正しい。"
+    ],
+    [
+      "B",
+      "同じキーは後から入れた値で上書きされるので，先の banana は残らない。"
+    ],
+    [
+      "C",
+      "集合は同じ値を1つにまとめる。banana と cherry の長さ 6 は1つになり，4 個。"
+    ],
+    [
+      "D",
+      "キーは後勝ちで blueberry，集合は重なりをまとめて 4 個。"
+    ]
+  ],
+  "syllabus": "pyj-3.6",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/tutorial/datastructures.html#dictionaries",
+      "https://docs.python.org/3.14/tutorial/datastructures.html#sets"
+    ]
+  },
+  "run": [
+    {
+      "code": "words = [\"apple\", \"avocado\", \"banana\", \"blueberry\", \"cherry\"]\nfirst = {w[0]: w for w in words}\nlens = {len(w) for w in words}\nprint(first[\"b\"], len(lens))",
+      "stdout": "blueberry 4"
+    }
+  ]
+}

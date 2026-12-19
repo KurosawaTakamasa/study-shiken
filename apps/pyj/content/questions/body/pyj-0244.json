@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0244",
+  "exam": "pyj",
+  "domain": 13,
+  "topic": "doctest のしくみ",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "doctest モジュールの説明として，正しいものはどれですか。",
+  "choices": [
+    "期待する出力と実際の出力は，前後の空白や改行の違いを無視して比べる。",
+    "doctest.testmod() は，失敗した例があると例外を送出してプログラムを止める。",
+    "docstring の中の >>> で始まる行を Python のコードとして実行し，そのあとの行に書いた出力と比べる。",
+    "調べるのは関数の docstring だけで，モジュールやクラスの docstring の例は実行しない。"
+  ],
+  "answerCount": 1
+}

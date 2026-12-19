@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0226",
+  "exam": "pyj",
+  "domain": 4,
+  "topic": "名前の先頭の __ と名前修飾",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "class Box:\n    def __init__(self):\n        self.__secret = 1\n        self._hint = 2\n\nb = Box()\nprint(hasattr(b, \"__secret\"), hasattr(b, \"_hint\"), b._Box__secret)"
+  },
+  "choices": [
+    "True True 1",
+    "False False 1",
+    "True False 1",
+    "False True 1"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

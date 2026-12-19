@@ -1,0 +1,96 @@
+{
+  "id": "pyj-0230",
+  "answer": [
+    "D"
+  ],
+  "explanation": "frozen=True の dataclass は，作ったあとにフィールドへ代入すると FrozenInstanceError になります。かわりに eq=True（既定）と合わせて __hash__() が作られるので，set に入れられます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`frozen=True` の dataclass は，作ったあとにフィールドへ代入すると **FrozenInstanceError** になります。かわりに `eq=True`（既定）と合わせて `__hash__()` が作られるので，set に入れられます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "replace() は x を変えた新しいインスタンスを作るので，frozen でもエラーにならない。"
+        ],
+        [
+          "B",
+          "×",
+          "frozen=True と eq=True（既定）のときは __hash__() が作られるので，set に入れられる。"
+        ],
+        [
+          "C",
+          "×",
+          "eq=True（既定）で __eq__() が作られ，フィールドを比べて True になる。"
+        ],
+        [
+          "D",
+          "◯",
+          "frozen=True の dataclass はフィールドに代入できず，FrozenInstanceError になる。これがエラーになる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "frozen=True：代入すると FrozenInstanceError。ハッシュ化できるので set や辞書のキーに使える。変えたものは replace() で作る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "replace() は x を変えた新しいインスタンスを作るので，frozen でもエラーにならない。"
+    ],
+    [
+      "B",
+      "frozen=True と eq=True（既定）のときは __hash__() が作られるので，set に入れられる。"
+    ],
+    [
+      "C",
+      "eq=True（既定）で __eq__() が作られ，フィールドを比べて True になる。"
+    ],
+    [
+      "D",
+      "frozen=True の dataclass はフィールドに代入できず，FrozenInstanceError になる。これがエラーになる。"
+    ]
+  ],
+  "syllabus": "pyj-4.4",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/dataclasses.html#frozen-instances",
+      "https://docs.python.org/3.14/library/dataclasses.html#dataclasses.dataclass",
+      "https://docs.python.org/3.14/library/dataclasses.html#dataclasses.replace"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "from dataclasses import dataclass, replace\n\n@dataclass(frozen=True)\nclass Point:\n    x: int\n    y: int\n\np = Point(1, 2)\nq = replace(p, x=10)\nprint(\"ok\")",
+      "stdout": "ok"
+    },
+    {
+      "label": "B",
+      "code": "from dataclasses import dataclass, replace\n\n@dataclass(frozen=True)\nclass Point:\n    x: int\n    y: int\n\np = Point(1, 2)\ns = {p, Point(1, 2)}\nprint(\"ok\")",
+      "stdout": "ok"
+    },
+    {
+      "label": "C",
+      "code": "from dataclasses import dataclass, replace\n\n@dataclass(frozen=True)\nclass Point:\n    x: int\n    y: int\n\np = Point(1, 2)\nt = p == Point(1, 2)\nprint(\"ok\")",
+      "stdout": "ok"
+    },
+    {
+      "label": "D",
+      "code": "from dataclasses import dataclass, replace\n\n@dataclass(frozen=True)\nclass Point:\n    x: int\n    y: int\n\np = Point(1, 2)\np.x = 10\nprint(\"ok\")",
+      "error": "FrozenInstanceError"
+    }
+  ]
+}

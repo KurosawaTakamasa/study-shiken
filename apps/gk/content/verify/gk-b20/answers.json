@@ -1,0 +1,92 @@
+[
+  {
+    "id": "gk-0216",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "SHAP はシャープレイ値で1つの予測を特徴量ごとの貢献の和に分ける（Lundberg と Lee 2017）。A は LIME，B は Grad-CAM，D は代理モデルの決定木。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0217",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "分散表現は低次元の密なベクトルで，意味の近い語が近くなる。B・C はワンホットベクトルの性質，D は Bag-of-Words。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0218",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "となり合う n 個の文字や単語のまとまりに区切るのは n-gram。例の「人工」「工知」「知能」は文字の 2-gram として正しい。A の BoW は出てくる回数だけで順番を使わない，C の TF-IDF は単語の重みづけ，D のワンホットベクトルは単語を1か所だけ1のベクトルで表す方法。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0219",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ELMo は双方向 LSTM の言語モデルを事前学習し，文脈で変わる単語のベクトルを出す（Peters ら 2018）。A は BERT，B は fastText，C は word2vec の CBOW。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0220",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "GLUE は言いかえ・含意関係の認識などの複数の言語理解タスクを集めたベンチマーク（Wang ら 2018）。A は ImageNet，C は Bag-of-Words，D は TF-IDF。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0221",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "LSTM の記憶セルで誤差を減らさずに流す部分は CEC（Constant Error Carousel）。教師強制は学習時に正解を次の入力にする方法，位置エンコーディング・Self-Attention は Transformer の要素。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0222",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "LLM は大量の文章で次のトークンを予測する事前学習をし，指示と応答の例での追加学習（インストラクションチューニング）や RLHF などで調整する。A はルールベース，B は事前学習を欠く，D は誤り（今の LLM は Transformer）。シラバス 1.4 版で削った「ChatGPT，GPT-n」の名前は使っておらず，決め手にもなっていない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0223",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "A-D 変換は標本化（一定の時間間隔で取り出す）と量子化（決まった段階の数値にする）。A は短時間フーリエ変換（スペクトログラム），B はフォルマント，C はメル尺度。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0224",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "声道の共鳴でスペクトル包絡に出る山はフォルマントで，第1・第2フォルマントで母音を聞き分けられる。音素は音の単位，メル尺度は周波数の目盛り，話者識別はタスク。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0225",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "WaveNet は波形のサンプルを1つずつ自己回帰で生成し，Dilated（Causal）Convolution を重ねる（van den Oord ら 2016）。B は HMM による音声認識，C は CTC，D は MFCC。",
+    "concerns": []
+  }
+]

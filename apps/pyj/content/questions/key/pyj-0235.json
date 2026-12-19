@@ -1,0 +1,94 @@
+{
+  "id": "pyj-0235",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Path.mkdir() は，親のフォルダがないと FileNotFoundError になります。途中のフォルダもまとめて作るには parents=True を，すでにあってもよいときは exist_ok=True を渡します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`Path.mkdir()` は，**親のフォルダがないと FileNotFoundError** になります。途中のフォルダもまとめて作るには `parents=True` を，すでにあってもよいときは `exist_ok=True` を渡します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "親のフォルダ logs は1行めで作ってあるので，logs/old を作れる。"
+        ],
+        [
+          "B",
+          "×",
+          "exist_ok=True なので，logs がすでにあってもエラーにならない。"
+        ],
+        [
+          "C",
+          "×",
+          "parents=True なので，ない親のフォルダ x もいっしょに作る。"
+        ],
+        [
+          "D",
+          "◯",
+          "親のフォルダ a がないので，FileNotFoundError になる。これがエラーになる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Path.mkdir()：親がない → FileNotFoundError（parents=True で作る）。もうある → FileExistsError（exist_ok=True で無視）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "親のフォルダ logs は1行めで作ってあるので，logs/old を作れる。"
+    ],
+    [
+      "B",
+      "exist_ok=True なので，logs がすでにあってもエラーにならない。"
+    ],
+    [
+      "C",
+      "parents=True なので，ない親のフォルダ x もいっしょに作る。"
+    ],
+    [
+      "D",
+      "親のフォルダ a がないので，FileNotFoundError になる。これがエラーになる。"
+    ]
+  ],
+  "syllabus": "pyj-11.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/pathlib.html#pathlib.Path.mkdir"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "from pathlib import Path\n\nPath(\"logs\").mkdir()\nPath(\"logs/old\").mkdir()\nprint(\"ok\")",
+      "stdout": "ok"
+    },
+    {
+      "label": "B",
+      "code": "from pathlib import Path\n\nPath(\"logs\").mkdir()\nPath(\"logs\").mkdir(exist_ok=True)\nprint(\"ok\")",
+      "stdout": "ok"
+    },
+    {
+      "label": "C",
+      "code": "from pathlib import Path\n\nPath(\"logs\").mkdir()\nPath(\"x/y\").mkdir(parents=True)\nprint(\"ok\")",
+      "stdout": "ok"
+    },
+    {
+      "label": "D",
+      "code": "from pathlib import Path\n\nPath(\"logs\").mkdir()\nPath(\"a/b\").mkdir()\nprint(\"ok\")",
+      "error": "FileNotFoundError"
+    }
+  ]
+}

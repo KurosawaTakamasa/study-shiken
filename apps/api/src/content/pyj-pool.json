@@ -105,6 +105,108 @@
       ]
     },
     {
+      "id": "pyj-mock-03",
+      "exam": "pyj",
+      "mode": "mock",
+      "domain": null,
+      "number": 3,
+      "title": "模擬試験 第3回",
+      "minutes": 75,
+      "questionIds": [
+        "pyj-0033",
+        "pyj-0039",
+        "pyj-0203",
+        "pyj-0018",
+        "pyj-0182",
+        "pyj-0179",
+        "pyj-0174",
+        "pyj-0171",
+        "pyj-0180",
+        "pyj-0167",
+        "pyj-0226",
+        "pyj-0054",
+        "pyj-0232",
+        "pyj-0063",
+        "pyj-0184",
+        "pyj-0075",
+        "pyj-0190",
+        "pyj-0189",
+        "pyj-0195",
+        "pyj-0076",
+        "pyj-0084",
+        "pyj-0209",
+        "pyj-0210",
+        "pyj-0207",
+        "pyj-0216",
+        "pyj-0212",
+        "pyj-0101",
+        "pyj-0100",
+        "pyj-0107",
+        "pyj-0115",
+        "pyj-0238",
+        "pyj-0237",
+        "pyj-0240",
+        "pyj-0239",
+        "pyj-0247",
+        "pyj-0249",
+        "pyj-0145",
+        "pyj-0150",
+        "pyj-0154",
+        "pyj-0164"
+      ]
+    },
+    {
+      "id": "pyj-mock-04",
+      "exam": "pyj",
+      "mode": "mock",
+      "domain": null,
+      "number": 4,
+      "title": "模擬試験 第4回",
+      "minutes": 75,
+      "questionIds": [
+        "pyj-0029",
+        "pyj-0041",
+        "pyj-0042",
+        "pyj-0166",
+        "pyj-0176",
+        "pyj-0006",
+        "pyj-0001",
+        "pyj-0168",
+        "pyj-0177",
+        "pyj-0010",
+        "pyj-0051",
+        "pyj-0227",
+        "pyj-0231",
+        "pyj-0062",
+        "pyj-0057",
+        "pyj-0191",
+        "pyj-0199",
+        "pyj-0187",
+        "pyj-0198",
+        "pyj-0204",
+        "pyj-0081",
+        "pyj-0214",
+        "pyj-0222",
+        "pyj-0219",
+        "pyj-0211",
+        "pyj-0221",
+        "pyj-0234",
+        "pyj-0096",
+        "pyj-0108",
+        "pyj-0110",
+        "pyj-0120",
+        "pyj-0123",
+        "pyj-0127",
+        "pyj-0131",
+        "pyj-0243",
+        "pyj-0136",
+        "pyj-0248",
+        "pyj-0153",
+        "pyj-0241",
+        "pyj-0165"
+      ]
+    },
+    {
       "id": "pyj-p1-01",
       "exam": "pyj",
       "mode": "practice",
@@ -189,6 +291,48 @@
       ]
     },
     {
+      "id": "pyj-p3-03",
+      "exam": "pyj",
+      "mode": "practice",
+      "domain": 3,
+      "number": 3,
+      "title": "分野3の練習 第3回",
+      "minutes": null,
+      "questionIds": [
+        "pyj-0179",
+        "pyj-0001",
+        "pyj-0171",
+        "pyj-0167",
+        "pyj-0175",
+        "pyj-0166",
+        "pyj-0181",
+        "pyj-0182",
+        "pyj-0177",
+        "pyj-0172"
+      ]
+    },
+    {
+      "id": "pyj-p3-04",
+      "exam": "pyj",
+      "mode": "practice",
+      "domain": 3,
+      "number": 4,
+      "title": "分野3の練習 第4回",
+      "minutes": null,
+      "questionIds": [
+        "pyj-0176",
+        "pyj-0178",
+        "pyj-0168",
+        "pyj-0170",
+        "pyj-0018",
+        "pyj-0183",
+        "pyj-0173",
+        "pyj-0174",
+        "pyj-0169",
+        "pyj-0180"
+      ]
+    },
+    {
       "id": "pyj-p4-01",
       "exam": "pyj",
       "mode": "practice",
@@ -252,6 +396,27 @@
       ]
     },
     {
+      "id": "pyj-p6-02",
+      "exam": "pyj",
+      "mode": "practice",
+      "domain": 6,
+      "number": 2,
+      "title": "分野6の練習 第2回",
+      "minutes": null,
+      "questionIds": [
+        "pyj-0197",
+        "pyj-0195",
+        "pyj-0192",
+        "pyj-0198",
+        "pyj-0193",
+        "pyj-0199",
+        "pyj-0187",
+        "pyj-0191",
+        "pyj-0190",
+        "pyj-0194"
+      ]
+    },
+    {
       "id": "pyj-p7-01",
       "exam": "pyj",
       "mode": "practice",
@@ -291,6 +456,48 @@
         "pyj-0003",
         "pyj-0089",
         "pyj-0091"
+      ]
+    },
+    {
+      "id": "pyj-p8-02",
+      "exam": "pyj",
+      "mode": "practice",
+      "domain": 8,
+      "number": 2,
+      "title": "分野8の練習 第2回",
+      "minutes": null,
+      "questionIds": [
+        "pyj-0211",
+        "pyj-0217",
+        "pyj-0212",
+        "pyj-0210",
+        "pyj-0216",
+        "pyj-0221",
+        "pyj-0215",
+        "pyj-0218",
+        "pyj-0214",
+        "pyj-0209"
+      ]
+    },
+    {
+      "id": "pyj-p8-03",
+      "exam": "pyj",
+      "mode": "practice",
+      "domain": 8,
+      "number": 3,
+      "title": "分野8の練習 第3回",
+      "minutes": null,
+      "questionIds": [
+        "pyj-0206",
+        "pyj-0224",
+        "pyj-0207",
+        "pyj-0222",
+        "pyj-0220",
+        "pyj-0223",
+        "pyj-0219",
+        "pyj-0090",
+        "pyj-0208",
+        "pyj-0213"
       ]
     },
     {
@@ -13466,6 +13673,6769 @@
         [
           "D",
           "file_digest にはファイル名ではなく，バイナリモードで開いたファイルのオブジェクトを渡す。文字列を渡すと ValueError になる。"
+        ]
+      ]
+    },
+    "pyj-0166": {
+      "id": "pyj-0166",
+      "domain": 3,
+      "topic": "except 節で丸かっこを省ける場合（PEP 758）",
+      "question": "Python 3.14 で，次のコードの【1】に入れて実行したとき，SyntaxError になるものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "def to_int(s):\n    try:\n        return int(s)\n    【1】\n        return None\n\nprint(to_int(\"x\"))"
+      },
+      "choices": [
+        "except ValueError, TypeError as e:",
+        "except (ValueError, TypeError) as e:",
+        "except ValueError, TypeError:",
+        "except (ValueError, TypeError):"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "A"
+      ],
+      "explanation": "Python 3.14 から，`as` を付けない except 節では，複数の例外を丸かっこなしでカンマで並べられるようになりました（PEP 758）。ただし `as` で名前を付けるときは，今までどおり丸かっこが要ります。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "Python 3.14 から，`as` を付けない except 節では，**複数の例外を丸かっこなしでカンマで並べられる**ようになりました（PEP 758）。ただし `as` で名前を付けるときは，**今までどおり丸かっこが要ります**。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "`as` を付けるときは丸かっこが要る。丸かっこがないので SyntaxError になる。"
+            ],
+            [
+              "B",
+              "×",
+              "丸かっこで囲んだタプルに `as` を付ける，以前からの書き方。None と出る。"
+            ],
+            [
+              "C",
+              "×",
+              "3.14 では `as` がなければ丸かっこを省ける。None と出る。"
+            ],
+            [
+              "D",
+              "×",
+              "丸かっこで囲んだ書き方。`as` がなくても正しく，None と出る。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "`except A, B:` は 3.14 から書ける。`as` を付けるなら `except (A, B) as e:`。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "`as` を付けるときは丸かっこが要る。丸かっこがないので SyntaxError になる。"
+        ],
+        [
+          "B",
+          "丸かっこで囲んだタプルに `as` を付ける，以前からの書き方。None と出る。"
+        ],
+        [
+          "C",
+          "3.14 では `as` がなければ丸かっこを省ける。None と出る。"
+        ],
+        [
+          "D",
+          "丸かっこで囲んだ書き方。`as` がなくても正しく，None と出る。"
+        ]
+      ]
+    },
+    "pyj-0167": {
+      "id": "pyj-0167",
+      "domain": 3,
+      "topic": "自作の例外クラスと except 節の順番",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "class AppError(Exception):\n    pass\n\nclass NotFound(AppError):\n    pass\n\ntry:\n    raise NotFound(\"id=7\")\nexcept AppError as e:\n    print(type(e).__name__, e)\nexcept NotFound:\n    print(\"not found\")"
+      },
+      "choices": [
+        "AppError id=7",
+        "not found",
+        "NotFound id=7",
+        "NotFound ('id=7',)"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "C"
+      ],
+      "explanation": "except 節は上から順に調べられ，送出された例外が書かれたクラスか，その子クラスのインスタンスなら合います。NotFound は AppError の子クラスなので，最初の `except AppError` で捕まります。e は NotFound のインスタンスのままです。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "except 節は上から順に調べられ，送出された例外が**書かれたクラスか，その子クラスのインスタンス**なら合います。NotFound は AppError の子クラスなので，最初の `except AppError` で捕まります。e は NotFound のインスタンスのままです。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "e は NotFound のインスタンスのまま。`type(e).__name__` は捕まえた節のクラス名ではなく NotFound になる。"
+            ],
+            [
+              "B",
+              "×",
+              "except 節は上から順に調べられ，最初に合った節だけが実行される。2つめの節には進まない。"
+            ],
+            [
+              "C",
+              "◯",
+              "最初の節で捕まり，クラス名 NotFound と，`str(e)` の id=7 が出る。"
+            ],
+            [
+              "D",
+              "×",
+              "print に例外を渡すと `str(e)` が使われ，引数が1つなら id=7 だけが出る。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "親クラスの except を先に書くと，子クラスの except には届かない。具体的な例外から先に書く。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "e は NotFound のインスタンスのまま。`type(e).__name__` は捕まえた節のクラス名ではなく NotFound になる。"
+        ],
+        [
+          "B",
+          "except 節は上から順に調べられ，最初に合った節だけが実行される。2つめの節には進まない。"
+        ],
+        [
+          "C",
+          "最初の節で捕まり，クラス名 NotFound と，`str(e)` の id=7 が出る。"
+        ],
+        [
+          "D",
+          "print に例外を渡すと `str(e)` が使われ，引数が1つなら id=7 だけが出る。"
+        ]
+      ]
+    },
+    "pyj-0168": {
+      "id": "pyj-0168",
+      "domain": 3,
+      "topic": "contextlib.suppress で例外を無視する",
+      "question": "次のコードの実行結果が「done」だけになるとき，【1】に入るものとして正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from contextlib import suppress\n\nd = {\"a\": 1}\n【1】\n    del d[\"b\"]\nprint(\"done\")"
+      },
+      "choices": [
+        "with suppress(ValueError):",
+        "with suppress(KeyError):",
+        "with suppress:",
+        "with suppress(\"KeyError\"):"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "B"
+      ],
+      "explanation": "`contextlib.suppress` は，指定した例外が with の中で起きたら，それを無視して with の次の文から続けるコンテキストマネージャーです。辞書にないキーを del すると KeyError になるので，`suppress(KeyError)` で無視でき，「done」だけが出ます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`contextlib.suppress` は，**指定した例外が with の中で起きたら，それを無視して with の次の文から続ける**コンテキストマネージャーです。辞書にないキーを del すると KeyError になるので，`suppress(KeyError)` で無視でき，「done」だけが出ます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "起きるのは KeyError なので，ValueError を指定しても無視されず，KeyError で止まる。"
+            ],
+            [
+              "B",
+              "◯",
+              "KeyError が無視され，with の次の print に進むので done だけが出る。"
+            ],
+            [
+              "C",
+              "×",
+              "suppress はクラスで，例外のクラスを渡して作ったものを with に使う。クラスそのものを書くと TypeError になる。"
+            ],
+            [
+              "D",
+              "×",
+              "引数には例外のクラスを渡す。文字列を渡すと，起きた例外と比べるときに TypeError になる。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "`with suppress(例外クラス):` は「try: … except 例外クラス: pass」と同じ働き。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "起きるのは KeyError なので，ValueError を指定しても無視されず，KeyError で止まる。"
+        ],
+        [
+          "B",
+          "KeyError が無視され，with の次の print に進むので done だけが出る。"
+        ],
+        [
+          "C",
+          "suppress はクラスで，例外のクラスを渡して作ったものを with に使う。クラスそのものを書くと TypeError になる。"
+        ],
+        [
+          "D",
+          "引数には例外のクラスを渡す。文字列を渡すと，起きた例外と比べるときに TypeError になる。"
+        ]
+      ]
+    },
+    "pyj-0169": {
+      "id": "pyj-0169",
+      "domain": 3,
+      "topic": "1つの with 文に複数のコンテキストマネージャーを並べたときの順番",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "log = []\n\nclass Tag:\n    def __init__(self, name):\n        self.name = name\n    def __enter__(self):\n        log.append(\"in-\" + self.name)\n        return self\n    def __exit__(self, *exc):\n        log.append(\"out-\" + self.name)\n\nwith Tag(\"a\"), Tag(\"b\"):\n    log.append(\"body\")\nprint(\" \".join(log))"
+      },
+      "choices": [
+        "in-a in-b body out-a out-b",
+        "in-a body out-a in-b body out-b",
+        "in-b in-a body out-a out-b",
+        "in-a in-b body out-b out-a"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "D"
+      ],
+      "explanation": "1つの with 文に複数のコンテキストマネージャーを並べると，入れ子の with と同じに動きます。`__enter__` は左から順に呼ばれ，`__exit__` は逆の順（後に入ったものから）呼ばれます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "1つの with 文に複数のコンテキストマネージャーを並べると，**入れ子の with と同じ**に動きます。`__enter__` は左から順に呼ばれ，`__exit__` は**逆の順（後に入ったものから）**呼ばれます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "`__exit__` は入った順の逆に呼ばれる。b から先に出る。"
+            ],
+            [
+              "B",
+              "×",
+              "with の本体は1回だけ実行される。a と b の両方に入ってから本体に進む。"
+            ],
+            [
+              "C",
+              "×",
+              "`__enter__` は書いた順（左から）に呼ばれる。a が先に入る。"
+            ],
+            [
+              "D",
+              "◯",
+              "a → b の順に入り，本体のあと b → a の順に出るので正しい。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "`with A, B:` は `with A:` の中に `with B:` を書いたのと同じ。出るときは B → A。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "`__exit__` は入った順の逆に呼ばれる。b から先に出る。"
+        ],
+        [
+          "B",
+          "with の本体は1回だけ実行される。a と b の両方に入ってから本体に進む。"
+        ],
+        [
+          "C",
+          "`__enter__` は書いた順（左から）に呼ばれる。a が先に入る。"
+        ],
+        [
+          "D",
+          "a → b の順に入り，本体のあと b → a の順に出るので正しい。"
+        ]
+      ]
+    },
+    "pyj-0170": {
+      "id": "pyj-0170",
+      "domain": 3,
+      "topic": "構造的パターンマッチで定数と比べる（値パターン）",
+      "question": "次のコードの実行結果が「赤 その他」になるとき，【1】に入るものとして正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from enum import Enum\n\nclass Color(Enum):\n    RED = 1\n    BLUE = 2\n\ndef name(c):\n    match c:\n        【1】\n            return \"赤\"\n        case _:\n            return \"その他\"\n\nprint(name(Color.RED), name(Color.BLUE))"
+      },
+      "choices": [
+        "case Color.RED:",
+        "case RED:",
+        "case \"RED\":",
+        "case Color():"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "A"
+      ],
+      "explanation": "case にただの名前（RED）を書くと，値と比べるのではなく，どんな値にも合う受け取り（キャプチャパターン）になります。定数と比べるには，`Color.RED` のようにドット付きの名前（値パターン）で書きます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "case にただの名前（RED）を書くと，値と比べるのではなく，**どんな値にも合う受け取り（キャプチャパターン）**になります。定数と比べるには，`Color.RED` のように**ドット付きの名前（値パターン）**で書きます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "`Color.RED` は値パターンで，`==` で比べる。RED のときだけ合うので「赤 その他」と出る。"
+            ],
+            [
+              "B",
+              "×",
+              "RED は何にでも合うキャプチャパターンになり，後ろの `case _` に届かなくなるので SyntaxError になる。"
+            ],
+            [
+              "C",
+              "×",
+              "`Color.RED` と文字列 \"RED\" は等しくないので，どちらも「その他」になる。"
+            ],
+            [
+              "D",
+              "×",
+              "`Color()` は Color のインスタンスかを調べるクラスパターンで，BLUE にも合うので「赤 赤」になる。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "case で定数と比べるときはドット付きの名前（`case Color.RED:`）。ただの名前は受け取りになる。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "`Color.RED` は値パターンで，`==` で比べる。RED のときだけ合うので「赤 その他」と出る。"
+        ],
+        [
+          "B",
+          "RED は何にでも合うキャプチャパターンになり，後ろの `case _` に届かなくなるので SyntaxError になる。"
+        ],
+        [
+          "C",
+          "`Color.RED` と文字列 \"RED\" は等しくないので，どちらも「その他」になる。"
+        ],
+        [
+          "D",
+          "`Color()` は Color のインスタンスかを調べるクラスパターンで，BLUE にも合うので「赤 赤」になる。"
+        ]
+      ]
+    },
+    "pyj-0171": {
+      "id": "pyj-0171",
+      "domain": 3,
+      "topic": "シーケンスパターンで残りの要素を受け取る",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "def head(seq):\n    match seq:\n        case []:\n            return \"空\"\n        case [x]:\n            return f\"1つ:{x}\"\n        case [x, *rest]:\n            return f\"{x}と{len(rest)}個\"\n\nprint(head([5]), head([1, 2, 3]))"
+      },
+      "choices": [
+        "1つ:5 1と3個",
+        "1つ:5 1と2個",
+        "5と0個 1と2個",
+        "1つ:5 [1]と[2, 3]個"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "B"
+      ],
+      "explanation": "シーケンスパターンの中の `*rest` は，残りの要素をまとめてリストで受け取ります。case は上から順に調べられ，[5] は `[x]` に合い，[1, 2, 3] は `[x, *rest]` に合って x = 1，rest = [2, 3] になります。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "シーケンスパターンの中の `*rest` は，**残りの要素をまとめてリストで受け取ります**。case は上から順に調べられ，[5] は `[x]` に合い，[1, 2, 3] は `[x, *rest]` に合って x = 1，rest = [2, 3] になります。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "`*rest` には，x に入った1つめを除いた残りが入る。[1, 2, 3] では [2, 3] の2個。"
+            ],
+            [
+              "B",
+              "◯",
+              "[5] は `[x]` に，[1, 2, 3] は `[x, *rest]` に合うので正しい。"
+            ],
+            [
+              "C",
+              "×",
+              "case は上から順に調べ，最初に合ったものだけを使う。[5] は先に `[x]` に合う。"
+            ],
+            [
+              "D",
+              "×",
+              "x には要素の 1 が入り，`len(rest)` は数の 2 になる。リストが表示されることはない。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "`case [x, *rest]:` は要素が1つ以上の並びに合い，rest は残りのリストになる。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "`*rest` には，x に入った1つめを除いた残りが入る。[1, 2, 3] では [2, 3] の2個。"
+        ],
+        [
+          "B",
+          "[5] は `[x]` に，[1, 2, 3] は `[x, *rest]` に合うので正しい。"
+        ],
+        [
+          "C",
+          "case は上から順に調べ，最初に合ったものだけを使う。[5] は先に `[x]` に合う。"
+        ],
+        [
+          "D",
+          "x には要素の 1 が入り，`len(rest)` は数の 2 になる。リストが表示されることはない。"
+        ]
+      ]
+    },
+    "pyj-0172": {
+      "id": "pyj-0172",
+      "domain": 3,
+      "topic": "可変長引数が受け取る値の型",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "def f(*args, **kwargs):\n    print(type(args).__name__, type(kwargs).__name__, len(args) + len(kwargs))\n\nf(1, 2, x=3)"
+      },
+      "choices": [
+        "list dict 3",
+        "tuple dict 2",
+        "tuple dict 3",
+        "tuple list 3"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "C"
+      ],
+      "explanation": "`*args` は余った位置引数をタプルで，`**kwargs` は余ったキーワード引数を辞書で受け取ります。`f(1, 2, x=3)` では args = (1, 2)，kwargs = {'x': 3} なので，要素の数の合計は 3 です。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`*args` は**余った位置引数をタプルで**，`**kwargs` は**余ったキーワード引数を辞書で**受け取ります。`f(1, 2, x=3)` では args = (1, 2)，kwargs = {'x': 3} なので，要素の数の合計は 3 です。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "`*args` が受け取るのはリストではなくタプル。"
+            ],
+            [
+              "B",
+              "×",
+              "args に 2 個，kwargs に 1 個入るので，合計は 3。"
+            ],
+            [
+              "C",
+              "◯",
+              "args はタプル，kwargs は辞書で，合計 3 個なので正しい。"
+            ],
+            [
+              "D",
+              "×",
+              "`**kwargs` が受け取るのは，名前と値の組の辞書。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "`*args` は tuple，`**kwargs` は dict で受け取る。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "`*args` が受け取るのはリストではなくタプル。"
+        ],
+        [
+          "B",
+          "args に 2 個，kwargs に 1 個入るので，合計は 3。"
+        ],
+        [
+          "C",
+          "args はタプル，kwargs は辞書で，合計 3 個なので正しい。"
+        ],
+        [
+          "D",
+          "`**kwargs` が受け取るのは，名前と値の組の辞書。"
+        ]
+      ]
+    },
+    "pyj-0173": {
+      "id": "pyj-0173",
+      "domain": 3,
+      "topic": "同じ引数に値を2回渡したとき",
+      "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "def f(a, b=2):\n    return a * 10 + b\n\nprint(【1】)"
+      },
+      "choices": [
+        "f(1)",
+        "f(b=3, a=1)",
+        "f(1, 3)",
+        "f(1, a=3)"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "D"
+      ],
+      "explanation": "`f(1, a=3)` は，位置引数で1つめの a に 1 が入ったあと，キーワード引数でもう一度 a=3 を渡しています。同じ引数に値が2つ渡るので TypeError になります。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`f(1, a=3)` は，位置引数で1つめの a に 1 が入ったあと，キーワード引数でもう一度 a=3 を渡しています。**同じ引数に値が2つ渡るので TypeError** になります。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "b は既定値の 2 を使い，12 と出る。"
+            ],
+            [
+              "B",
+              "×",
+              "キーワード引数は順番を問わない。a=1，b=3 で 13 と出る。"
+            ],
+            [
+              "C",
+              "×",
+              "位置引数で a=1，b=3 となり，13 と出る。"
+            ],
+            [
+              "D",
+              "◯",
+              "a に位置引数とキーワード引数の両方で値が渡り，TypeError（got multiple values for argument 'a'）になる。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "1つの引数に，位置引数とキーワード引数の両方で値を渡すと TypeError。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "b は既定値の 2 を使い，12 と出る。"
+        ],
+        [
+          "B",
+          "キーワード引数は順番を問わない。a=1，b=3 で 13 と出る。"
+        ],
+        [
+          "C",
+          "位置引数で a=1，b=3 となり，13 と出る。"
+        ],
+        [
+          "D",
+          "a に位置引数とキーワード引数の両方で値が渡り，TypeError（got multiple values for argument 'a'）になる。"
+        ]
+      ]
+    },
+    "pyj-0174": {
+      "id": "pyj-0174",
+      "domain": 3,
+      "topic": "可変長引数のあとのキーワード専用引数",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "def show(a, *args, sep=\"-\", **kw):\n    print(a, args, sep, sorted(kw))\n\nshow(1, 2, 3, end=\"!\", sep=\"+\", flag=True)"
+      },
+      "choices": [
+        "1 (2, 3) + ['end', 'flag']",
+        "1 (2, 3) - ['end', 'flag', 'sep']",
+        "1 [2, 3] + ['end', 'flag']",
+        "1 (2, 3) + ['end', 'flag', 'sep']"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "A"
+      ],
+      "explanation": "`*args` のあとに書いた sep はキーワード専用引数で，sep=\"+\" はここに入ります。2 と 3 は余った位置引数として args にタプルで入り，名前の合わない end と flag だけが `**kw` に入ります。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`*args` のあとに書いた sep は**キーワード専用引数**で，sep=\"+\" はここに入ります。2 と 3 は余った位置引数として args にタプルで入り，名前の合わない end と flag だけが `**kw` に入ります。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "sep に \"+\"，args に (2, 3)，kw に end と flag が入るので正しい。"
+            ],
+            [
+              "B",
+              "×",
+              "sep=\"+\" は名前の合う sep に入るので，既定値の - にはならず，kw にも入らない。"
+            ],
+            [
+              "C",
+              "×",
+              "args はリストではなくタプルの (2, 3) になる。"
+            ],
+            [
+              "D",
+              "×",
+              "名前の合う sep は kw に入らない。kw に入るのは end と flag だけ。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "名前のある引数に入らなかったキーワード引数だけが `**kw` に集まる。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "sep に \"+\"，args に (2, 3)，kw に end と flag が入るので正しい。"
+        ],
+        [
+          "B",
+          "sep=\"+\" は名前の合う sep に入るので，既定値の - にはならず，kw にも入らない。"
+        ],
+        [
+          "C",
+          "args はリストではなくタプルの (2, 3) になる。"
+        ],
+        [
+          "D",
+          "名前の合う sep は kw に入らない。kw に入るのは end と flag だけ。"
+        ]
+      ]
+    },
+    "pyj-0175": {
+      "id": "pyj-0175",
+      "domain": 3,
+      "topic": "入れ子のアンパックと値の入れ替え",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "pair = ((1, 2), \"xy\")\n(a, b), (c, d) = pair\na, c = c, a\nprint(a, b, c, d)"
+      },
+      "choices": [
+        "1 2 x y",
+        "x 2 y 1",
+        "x 2 1 y",
+        "2 1 y x"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "C"
+      ],
+      "explanation": "左辺に丸かっこで入れ子の形を書くと，右辺の入れ子の形に合わせて要素を取り出せます。文字列 \"xy\" も2文字の並びなので c = \"x\"，d = \"y\" です。そのあと `a, c = c, a` で a と c が入れ替わります。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "左辺に丸かっこで入れ子の形を書くと，**右辺の入れ子の形に合わせて要素を取り出せます**。文字列 \"xy\" も2文字の並びなので c = \"x\"，d = \"y\" です。そのあと `a, c = c, a` で a と c が入れ替わります。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "`a, c = c, a` で a と c が入れ替わる。入れ替える前の値ではない。"
+            ],
+            [
+              "B",
+              "×",
+              "入れ替わるのは a と c だけ。c には a の 1 が入り，d は \"y\" のまま。"
+            ],
+            [
+              "C",
+              "◯",
+              "a = \"x\"，b = 2，c = 1，d = \"y\" になるので正しい。"
+            ],
+            [
+              "D",
+              "×",
+              "(a, b) には (1, 2) が順に入る。入れ替えのあとも b は 2 のまま。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "`a, b = b, a` は右辺のタプルを先に作るので，一時変数なしで入れ替えられる。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "`a, c = c, a` で a と c が入れ替わる。入れ替える前の値ではない。"
+        ],
+        [
+          "B",
+          "入れ替わるのは a と c だけ。c には a の 1 が入り，d は \"y\" のまま。"
+        ],
+        [
+          "C",
+          "a = \"x\"，b = 2，c = 1，d = \"y\" になるので正しい。"
+        ],
+        [
+          "D",
+          "(a, b) には (1, 2) が順に入る。入れ替えのあとも b は 2 のまま。"
+        ]
+      ]
+    },
+    "pyj-0176": {
+      "id": "pyj-0176",
+      "domain": 3,
+      "topic": "リストと集合の表示の中で * で展開する",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "nums = [1, 2]\ntext = \"ab\"\nprint([*nums, *text], len({*nums, *nums}))"
+      },
+      "choices": [
+        "[[1, 2], 'ab'] 2",
+        "[1, 2, 'a', 'b'] 2",
+        "[1, 2, 'ab'] 4",
+        "[1, 2, 'a', 'b'] 4"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "B"
+      ],
+      "explanation": "リストや集合の表示の中で `*` を付けると，イテラブルの要素を展開して並べられます（PEP 448）。文字列は1文字ずつに分かれます。集合は同じ値を1つにまとめるので，`{*nums, *nums}` は {1, 2} の 2 個です。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "リストや集合の表示の中で `*` を付けると，**イテラブルの要素を展開して並べられます**（PEP 448）。文字列は1文字ずつに分かれます。集合は同じ値を1つにまとめるので，`{*nums, *nums}` は {1, 2} の 2 個です。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "`*` は入れ物ごとではなく，中身の要素を1つずつ並べる。"
+            ],
+            [
+              "B",
+              "◯",
+              "リストは [1, 2, 'a', 'b']，集合は {1, 2} の 2 個なので正しい。"
+            ],
+            [
+              "C",
+              "×",
+              "文字列を展開すると1文字ずつになる。また集合は同じ値をまとめるので 4 にならない。"
+            ],
+            [
+              "D",
+              "×",
+              "集合では同じ値は1つにまとめられるので，要素は 2 個。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "`[*a, *b]` で並びをつなぎ，`{*a, *b}` で和集合を作れる。文字列は1文字ずつになる。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "`*` は入れ物ごとではなく，中身の要素を1つずつ並べる。"
+        ],
+        [
+          "B",
+          "リストは [1, 2, 'a', 'b']，集合は {1, 2} の 2 個なので正しい。"
+        ],
+        [
+          "C",
+          "文字列を展開すると1文字ずつになる。また集合は同じ値をまとめるので 4 にならない。"
+        ],
+        [
+          "D",
+          "集合では同じ値は1つにまとめられるので，要素は 2 個。"
+        ]
+      ]
+    },
+    "pyj-0177": {
+      "id": "pyj-0177",
+      "domain": 3,
+      "topic": "for 文の変数で * を使って残りを受け取る",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "rows = [(\"a\", 1, 2, 3), (\"b\", 4), (\"c\",)]\nout = []\nfor name, *vals in rows:\n    out.append(f\"{name}{sum(vals)}\")\nprint(out)"
+      },
+      "choices": [
+        "['a6', 'b4']",
+        "['a1', 'b4', 'c0']",
+        "['a6', 'b4', 'cNone']",
+        "['a6', 'b4', 'c0']"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "D"
+      ],
+      "explanation": "for 文の変数にも `*` 付きの名前を書けます。`*vals` は残りの要素をリストで受け取り，残りがなければ空のリストになります。`sum([])` は 0 なので，(\"c\",) は \"c0\" になります。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "for 文の変数にも `*` 付きの名前を書けます。`*vals` は**残りの要素をリストで受け取り**，残りがなければ**空のリスト**になります。`sum([])` は 0 なので，(\"c\",) は \"c0\" になります。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "(\"c\",) では name に \"c\" が入り，vals が空のリストになるだけ。飛ばされたりエラーになったりしない。"
+            ],
+            [
+              "B",
+              "×",
+              "vals には2つめから後の要素がすべて入るので，a では 1 + 2 + 3 = 6。"
+            ],
+            [
+              "C",
+              "×",
+              "残りがないとき，vals は None ではなく空のリスト [] で，`sum([])` は 0。"
+            ],
+            [
+              "D",
+              "◯",
+              "a6・b4・c0 の3つが入るので正しい。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "`*` 付きの名前は 0 個以上の残りをリストで受け取る。0 個なら []。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "(\"c\",) では name に \"c\" が入り，vals が空のリストになるだけ。飛ばされたりエラーになったりしない。"
+        ],
+        [
+          "B",
+          "vals には2つめから後の要素がすべて入るので，a では 1 + 2 + 3 = 6。"
+        ],
+        [
+          "C",
+          "残りがないとき，vals は None ではなく空のリスト [] で，`sum([])` は 0。"
+        ],
+        [
+          "D",
+          "a6・b4・c0 の3つが入るので正しい。"
+        ]
+      ]
+    },
+    "pyj-0178": {
+      "id": "pyj-0178",
+      "domain": 3,
+      "topic": "辞書内包表記と集合内包表記で重なりがあるとき",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "words = [\"apple\", \"avocado\", \"banana\", \"blueberry\", \"cherry\"]\nfirst = {w[0]: w for w in words}\nlens = {len(w) for w in words}\nprint(first[\"b\"], len(lens))"
+      },
+      "choices": [
+        "blueberry 4",
+        "banana 4",
+        "blueberry 5",
+        "banana 5"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "A"
+      ],
+      "explanation": "辞書内包表記で同じキーが何度も出ると，後から入れた値で上書きされます。\"b\" のキーは banana のあとに blueberry で上書きされます。集合内包表記は同じ値を1つにまとめるので，長さ 5・7・6・9・6 から 4 個になります。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "辞書内包表記で同じキーが何度も出ると，**後から入れた値で上書き**されます。\"b\" のキーは banana のあとに blueberry で上書きされます。集合内包表記は**同じ値を1つにまとめる**ので，長さ 5・7・6・9・6 から 4 個になります。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "\"b\" は後の blueberry で上書きされ，長さの集合は 4 個なので正しい。"
+            ],
+            [
+              "B",
+              "×",
+              "同じキーは後から入れた値で上書きされるので，先の banana は残らない。"
+            ],
+            [
+              "C",
+              "×",
+              "集合は同じ値を1つにまとめる。banana と cherry の長さ 6 は1つになり，4 個。"
+            ],
+            [
+              "D",
+              "×",
+              "キーは後勝ちで blueberry，集合は重なりをまとめて 4 個。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "辞書内包表記の同じキーは後勝ち。集合内包表記の同じ値は1つ。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "\"b\" は後の blueberry で上書きされ，長さの集合は 4 個なので正しい。"
+        ],
+        [
+          "B",
+          "同じキーは後から入れた値で上書きされるので，先の banana は残らない。"
+        ],
+        [
+          "C",
+          "集合は同じ値を1つにまとめる。banana と cherry の長さ 6 は1つになり，4 個。"
+        ],
+        [
+          "D",
+          "キーは後勝ちで blueberry，集合は重なりをまとめて 4 個。"
+        ]
+      ]
+    },
+    "pyj-0179": {
+      "id": "pyj-0179",
+      "domain": 3,
+      "topic": "for を2つ書いた内包表記の順番",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "pairs = [(x, y) for x in range(3) for y in range(x) if x + y != 2]\nprint(pairs)"
+      },
+      "choices": [
+        "[(0, 1), (1, 2)]",
+        "[(1, 0), (2, 0), (2, 1)]",
+        "[(1, 0), (2, 1)]",
+        "[(0, 0), (1, 0), (2, 1)]"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "C"
+      ],
+      "explanation": "内包表記に for を2つ書くと，左の for が外側，右の for が内側の入れ子のループと同じ順に回ります。y は range(x) なので x = 0 では何も作られず，(1, 0)・(2, 0)・(2, 1) のうち x + y が 2 の (2, 0) が if で除かれます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "内包表記に for を2つ書くと，**左の for が外側，右の for が内側**の入れ子のループと同じ順に回ります。y は range(x) なので x = 0 では何も作られず，(1, 0)・(2, 0)・(2, 1) のうち x + y が 2 の (2, 0) が if で除かれます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "左の for x が外側で，y は 0 から x - 1 まで。y が x より大きい組はできない。"
+            ],
+            [
+              "B",
+              "×",
+              "(2, 0) は x + y が 2 なので，if で除かれる。"
+            ],
+            [
+              "C",
+              "◯",
+              "(1, 0) と (2, 1) が残るので正しい。"
+            ],
+            [
+              "D",
+              "×",
+              "x = 0 のとき range(0) は空なので，(0, 0) は作られない。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "`[式 for x in A for y in B]` は，`for x in A:` の中に `for y in B:` を書いたのと同じ順。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "左の for x が外側で，y は 0 から x - 1 まで。y が x より大きい組はできない。"
+        ],
+        [
+          "B",
+          "(2, 0) は x + y が 2 なので，if で除かれる。"
+        ],
+        [
+          "C",
+          "(1, 0) と (2, 1) が残るので正しい。"
+        ],
+        [
+          "D",
+          "x = 0 のとき range(0) は空なので，(0, 0) は作られない。"
+        ]
+      ]
+    },
+    "pyj-0180": {
+      "id": "pyj-0180",
+      "domain": 3,
+      "topic": "ジェネレーター関数の本体が動くとき",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "log = []\n\ndef gen():\n    log.append(\"start\")\n    yield 1\n    log.append(\"end\")\n\ng = gen()\nlog.append(\"made\")\nlog.append(next(g))\nprint(log)"
+      },
+      "choices": [
+        "['start', 'made', 1]",
+        "['made', 'start', 1]",
+        "['made', 'start', 1, 'end']",
+        "['start', 1, 'made']"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "B"
+      ],
+      "explanation": "ジェネレーター関数を呼び出すと，本体はまだ実行されず，ジェネレーターが返るだけです。`next()` を呼んだときに初めて本体が動き，最初の yield で止まって 1 を返します。\"end\" を足す行は，もう一度 `next()` を呼ぶまで実行されません。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "ジェネレーター関数を呼び出すと，**本体はまだ実行されず**，ジェネレーターが返るだけです。`next()` を呼んだときに初めて本体が動き，最初の yield で止まって 1 を返します。\"end\" を足す行は，もう一度 `next()` を呼ぶまで実行されません。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "`gen()` を呼んだ時点では本体は動かないので，\"start\" は \"made\" より後になる。"
+            ],
+            [
+              "B",
+              "◯",
+              "made → start → 1 の順に入るので正しい。"
+            ],
+            [
+              "C",
+              "×",
+              "`next()` は最初の yield で止まるので，その後の \"end\" を足す行はまだ実行されない。"
+            ],
+            [
+              "D",
+              "×",
+              "本体は `next()` を呼ぶまで動かないので，\"made\" が先に入る。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "ジェネレーターは `next()` のたびに次の yield まで進む。呼び出しただけでは本体は動かない。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "`gen()` を呼んだ時点では本体は動かないので，\"start\" は \"made\" より後になる。"
+        ],
+        [
+          "B",
+          "made → start → 1 の順に入るので正しい。"
+        ],
+        [
+          "C",
+          "`next()` は最初の yield で止まるので，その後の \"end\" を足す行はまだ実行されない。"
+        ],
+        [
+          "D",
+          "本体は `next()` を呼ぶまで動かないので，\"made\" が先に入る。"
+        ]
+      ]
+    },
+    "pyj-0181": {
+      "id": "pyj-0181",
+      "domain": 3,
+      "topic": "ジェネレーターの send で値を送る",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "def acc():\n    total = 0\n    while True:\n        x = yield total\n        total += x\n\ng = acc()\nprint(next(g), g.send(5), g.send(3))"
+      },
+      "choices": [
+        "0 0 5",
+        "0 5 3",
+        "None 5 8",
+        "0 5 8"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "D"
+      ],
+      "explanation": "`send(値)` は，止まっている yield 式の値として送ってジェネレーターを再開し，次の yield が出した値を返します。最初は `next()` で最初の yield まで進め，total の 0 を受け取ります。`send(5)` で x = 5，total = 5 となって次の yield が 5 を返し，`send(3)` で 8 になります。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`send(値)` は，止まっている yield 式の**値として送ってジェネレーターを再開し，次の yield が出した値を返します**。最初は `next()` で最初の yield まで進め，total の 0 を受け取ります。`send(5)` で x = 5，total = 5 となって次の yield が 5 を返し，`send(3)` で 8 になります。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "send は，足したあとに次の yield が出した total を返す。足す前の値ではない。"
+            ],
+            [
+              "B",
+              "×",
+              "yield が出すのは total で，送った値の x ではない。2回めは 5 + 3 = 8 になる。"
+            ],
+            [
+              "C",
+              "×",
+              "`next(g)` は最初の `yield total` で止まり，total の 0 を返す。"
+            ],
+            [
+              "D",
+              "◯",
+              "0・5・8 の順に返るので正しい。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "`next()` で最初の yield まで進めてから `send()`。send の戻り値は次の yield の値。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "send は，足したあとに次の yield が出した total を返す。足す前の値ではない。"
+        ],
+        [
+          "B",
+          "yield が出すのは total で，送った値の x ではない。2回めは 5 + 3 = 8 になる。"
+        ],
+        [
+          "C",
+          "`next(g)` は最初の `yield total` で止まり，total の 0 を返す。"
+        ],
+        [
+          "D",
+          "0・5・8 の順に返るので正しい。"
+        ]
+      ]
+    },
+    "pyj-0182": {
+      "id": "pyj-0182",
+      "domain": 3,
+      "topic": "デコレーターの @ と同じ働きの文",
+      "question": "次のコードの【1】に，inc の定義に @twice を付けたのと同じ働きをする文を入れて，「7」と出したいと考えています。正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "def twice(func):\n    def wrapper(x):\n        return func(func(x))\n    return wrapper\n\ndef inc(x):\n    return x + 1\n\n【1】\nprint(inc(5))"
+      },
+      "choices": [
+        "inc = twice(inc)",
+        "inc = twice(inc(5))",
+        "twice(inc)",
+        "@twice"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "A"
+      ],
+      "explanation": "@twice を付けて def inc を書くのは，定義のあとで `inc = twice(inc)` と書くのと同じです。関数そのもの（inc）を twice に渡し，返ってきた wrapper で名前 inc を置きかえます。`inc(5)` は元の inc を2回呼ぶので 7 です。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "@twice を付けて def inc を書くのは，**定義のあとで `inc = twice(inc)` と書くのと同じ**です。関数そのもの（inc）を twice に渡し，返ってきた wrapper で名前 inc を置きかえます。`inc(5)` は元の inc を2回呼ぶので 7 です。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "関数 inc を twice に渡し，戻り値の wrapper を inc に入れ直す。7 と出る。"
+            ],
+            [
+              "B",
+              "×",
+              "`inc(5)` の結果の 6 を渡してしまう。print の中で 6 を呼び出そうとして TypeError になる。"
+            ],
+            [
+              "C",
+              "×",
+              "戻り値を inc に入れていないので，inc は元のまま。6 と出る。"
+            ],
+            [
+              "D",
+              "×",
+              "@ の行は def や class の直前にしか書けないので，SyntaxError になる。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "`@deco` を付けた `def f` は，`f = deco(f)` と同じ。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "関数 inc を twice に渡し，戻り値の wrapper を inc に入れ直す。7 と出る。"
+        ],
+        [
+          "B",
+          "`inc(5)` の結果の 6 を渡してしまう。print の中で 6 を呼び出そうとして TypeError になる。"
+        ],
+        [
+          "C",
+          "戻り値を inc に入れていないので，inc は元のまま。6 と出る。"
+        ],
+        [
+          "D",
+          "@ の行は def や class の直前にしか書けないので，SyntaxError になる。"
+        ]
+      ]
+    },
+    "pyj-0183": {
+      "id": "pyj-0183",
+      "domain": 3,
+      "topic": "デコレーターが動くとき（定義のとき）",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "registry = []\n\ndef register(func):\n    registry.append(func.__name__)\n    return func\n\n@register\ndef a():\n    return \"A\"\n\n@register\ndef b():\n    return \"B\"\n\nprint(registry, b())"
+      },
+      "choices": [
+        "[] B",
+        "['b'] B",
+        "['a', 'b'] B",
+        "['a', 'b', 'b'] B"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "C"
+      ],
+      "explanation": "デコレーターは，関数を定義したときに1回だけ呼ばれます。a と b の定義の時点で register が動き，名前が registry に入ります。register は func をそのまま返すので，`b()` はふつうに \"B\" を返し，呼び出しても registry は増えません。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "デコレーターは，**関数を定義したときに1回だけ**呼ばれます。a と b の定義の時点で register が動き，名前が registry に入ります。register は func をそのまま返すので，`b()` はふつうに \"B\" を返し，呼び出しても registry は増えません。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "デコレーターは関数を呼んだときではなく，定義したときに動く。print の前に2つ入っている。"
+            ],
+            [
+              "B",
+              "×",
+              "@register は a と b の両方に付いているので，どちらも登録される。"
+            ],
+            [
+              "C",
+              "◯",
+              "定義のときに a と b が登録され，`b()` は \"B\" を返すので正しい。"
+            ],
+            [
+              "D",
+              "×",
+              "register は func をそのまま返すので，`b()` を呼んでも register は動かず，registry は増えない。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "デコレーターは def を実行した時点で動く。呼ぶたびに動くのは，デコレーターが返した関数の中身。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "デコレーターは関数を呼んだときではなく，定義したときに動く。print の前に2つ入っている。"
+        ],
+        [
+          "B",
+          "@register は a と b の両方に付いているので，どちらも登録される。"
+        ],
+        [
+          "C",
+          "定義のときに a と b が登録され，`b()` は \"B\" を返すので正しい。"
+        ],
+        [
+          "D",
+          "register は func をそのまま返すので，`b()` を呼んでも register は動かず，registry は増えない。"
+        ]
+      ]
+    },
+    "pyj-0184": {
+      "id": "pyj-0184",
+      "domain": 5,
+      "topic": "Literal の型ヒントの意味",
+      "question": "typing の Literal を使った型ヒント mode: Literal[\"r\", \"a\"] の説明として，正しいものはどれですか。",
+      "choices": [
+        "mode には，文字列ならどんな値でも渡せることを表す。",
+        "mode には，\"r\" か \"a\" のどちらかの値を渡すことを表す。",
+        "mode に \"r\" と \"a\" 以外を渡すと，実行時に TypeError が送出される。",
+        "mode は，\"r\" と \"a\" の2つの要素を持つリストであることを表す。"
+      ],
+      "answerCount": 1,
+      "answer": [
+        "B"
+      ],
+      "explanation": "`Literal[...]` は，書いた値そのものだけを受け付けることを表す型ヒントです。`Literal[\"r\", \"a\"]` は「\"r\" か \"a\" のどちらか」を表します。ただし型ヒントなので，ほかの値を渡しても実行時にエラーにはなりません（型チェッカーが指摘します）。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`Literal[...]` は，**書いた値そのものだけを受け付ける**ことを表す型ヒントです。`Literal[\"r\", \"a\"]` は「\"r\" か \"a\" のどちらか」を表します。ただし型ヒントなので，ほかの値を渡しても実行時にエラーにはなりません（型チェッカーが指摘します）。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "Literal は型ではなく値を並べる。\"r\" と \"a\" 以外の文字列は当てはまらない。"
+            ],
+            [
+              "B",
+              "◯",
+              "Literal は書いた値のどれかであることを表すので正しい。"
+            ],
+            [
+              "C",
+              "×",
+              "型ヒントは実行時に調べられない。ほかの値を渡してもエラーにはならない。"
+            ],
+            [
+              "D",
+              "×",
+              "Literal の中に並べた値は「どれか1つ」の候補で，リストの要素ではない。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "`Literal[\"r\", \"a\"]` は値の候補を並べる型ヒント。実行時には調べない。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "Literal は型ではなく値を並べる。\"r\" と \"a\" 以外の文字列は当てはまらない。"
+        ],
+        [
+          "B",
+          "Literal は書いた値のどれかであることを表すので正しい。"
+        ],
+        [
+          "C",
+          "型ヒントは実行時に調べられない。ほかの値を渡してもエラーにはならない。"
+        ],
+        [
+          "D",
+          "Literal の中に並べた値は「どれか1つ」の候補で，リストの要素ではない。"
+        ]
+      ]
+    },
+    "pyj-0185": {
+      "id": "pyj-0185",
+      "domain": 5,
+      "topic": "isinstance と中身の型を書いた型ヒント",
+      "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "x = [1, 2, 3]\nprint(【1】)"
+      },
+      "choices": [
+        "isinstance(x, list)",
+        "isinstance(x, list | tuple)",
+        "isinstance(x, (list, tuple))",
+        "isinstance(x, list[int])"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "D"
+      ],
+      "explanation": "`list[int]` のように中身の型まで書いた型ヒント（ジェネリックエイリアス）は，`isinstance()` の2つめの引数に使えず，TypeError になります。`isinstance()` は実行時の型（list かどうか）だけを調べます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`list[int]` のように**中身の型まで書いた型ヒント（ジェネリックエイリアス）は，`isinstance()` の2つめの引数に使えず**，TypeError になります。`isinstance()` は実行時の型（list かどうか）だけを調べます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "x は list のインスタンスなので True と出る。"
+            ],
+            [
+              "B",
+              "×",
+              "`X | Y` の形の型も `isinstance()` に渡せる。True と出る。"
+            ],
+            [
+              "C",
+              "×",
+              "タプルで複数のクラスを渡すと，どれかに当てはまれば True になる。"
+            ],
+            [
+              "D",
+              "◯",
+              "`list[int]` は `isinstance()` に渡せないので，TypeError になる。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "`isinstance(x, list)` は使えるが，`isinstance(x, list[int])` は TypeError。中身の型は実行時に調べない。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "x は list のインスタンスなので True と出る。"
+        ],
+        [
+          "B",
+          "`X | Y` の形の型も `isinstance()` に渡せる。True と出る。"
+        ],
+        [
+          "C",
+          "タプルで複数のクラスを渡すと，どれかに当てはまれば True になる。"
+        ],
+        [
+          "D",
+          "`list[int]` は `isinstance()` に渡せないので，TypeError になる。"
+        ]
+      ]
+    },
+    "pyj-0186": {
+      "id": "pyj-0186",
+      "domain": 6,
+      "topic": "str.join に文字列でない要素を渡したとき",
+      "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "items = [\"a\", \"b\"]\nnums = [1, 2]\nprint(【1】)"
+      },
+      "choices": [
+        "\"-\".join(items)",
+        "\"-\".join(str(n) for n in nums)",
+        "\"-\".join(nums)",
+        "\"-\".join(\"xy\")"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "C"
+      ],
+      "explanation": "`str.join()` は，引数のイテラブルの要素がすべて str のときだけつなげます。int などが入っていると TypeError になります。数をつなぐときは，先に `str()` で文字列にします。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`str.join()` は，引数のイテラブルの要素が**すべて str のときだけ**つなげます。int などが入っていると TypeError になります。数をつなぐときは，先に `str()` で文字列にします。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "要素がすべて str なので，a-b と出る。"
+            ],
+            [
+              "B",
+              "×",
+              "ジェネレーター式で str にしてから渡しているので，1-2 と出る。"
+            ],
+            [
+              "C",
+              "◯",
+              "要素が int なので，TypeError になる。"
+            ],
+            [
+              "D",
+              "×",
+              "文字列もイテラブルで，1文字ずつがつながれて x-y と出る。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "join に渡す要素は str だけ。数は `str()` で直してから渡す。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "要素がすべて str なので，a-b と出る。"
+        ],
+        [
+          "B",
+          "ジェネレーター式で str にしてから渡しているので，1-2 と出る。"
+        ],
+        [
+          "C",
+          "要素が int なので，TypeError になる。"
+        ],
+        [
+          "D",
+          "文字列もイテラブルで，1文字ずつがつながれて x-y と出る。"
+        ]
+      ]
+    },
+    "pyj-0187": {
+      "id": "pyj-0187",
+      "domain": 6,
+      "topic": "str の partition と rpartition",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "path = \"img/2027/cat.png\"\nhead, sep, tail = path.rpartition(\"/\")\nname, _, ext = tail.partition(\".\")\nprint(head, name, ext)"
+      },
+      "choices": [
+        "img/2027 cat png",
+        "img 2027/cat png",
+        "img/2027 cat .png",
+        "img/2027/ cat png"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "A"
+      ],
+      "explanation": "`partition(sep)` は最初の sep で，`rpartition(sep)` は最後の sep で文字列を3つ（前・区切り・後ろ）に分け，タプルで返します。区切りの文字は真ん中の要素に入り，前と後ろには含まれません。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`partition(sep)` は**最初の** sep で，`rpartition(sep)` は**最後の** sep で文字列を3つ（前・区切り・後ろ）に分け，タプルで返します。区切りの文字は真ん中の要素に入り，前と後ろには含まれません。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "最後の \"/\" で分けて img/2027 と cat.png，さらに \".\" で cat と png に分かれるので正しい。"
+            ],
+            [
+              "B",
+              "×",
+              "rpartition は最後の \"/\" で分ける。最初の \"/\" で分けるのは partition。"
+            ],
+            [
+              "C",
+              "×",
+              "区切りの \".\" は真ん中の要素に入るので，ext には含まれない。"
+            ],
+            [
+              "D",
+              "×",
+              "区切りの \"/\" は sep に入るので，head には含まれない。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "partition は最初の区切りで，rpartition は最後の区切りで3つに分ける。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "最後の \"/\" で分けて img/2027 と cat.png，さらに \".\" で cat と png に分かれるので正しい。"
+        ],
+        [
+          "B",
+          "rpartition は最後の \"/\" で分ける。最初の \"/\" で分けるのは partition。"
+        ],
+        [
+          "C",
+          "区切りの \".\" は真ん中の要素に入るので，ext には含まれない。"
+        ],
+        [
+          "D",
+          "区切りの \"/\" は sep に入るので，head には含まれない。"
+        ]
+      ]
+    },
+    "pyj-0188": {
+      "id": "pyj-0188",
+      "domain": 6,
+      "topic": "str.maketrans と translate で文字を置きかえる",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "table = str.maketrans(\"abc\", \"xyz\", \"-\")\nprint(\"a-b-c-d\".translate(table))"
+      },
+      "choices": [
+        "x-y-z-d",
+        "abcd",
+        "xyz",
+        "xyzd"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "D"
+      ],
+      "explanation": "`str.maketrans(x, y, z)` は，x と y の同じ位置の文字どうしを置きかえ，z の文字を消す変換表を作ります。`translate()` はこの表で1文字ずつ変換するので，a・b・c が x・y・z になり，- は消えます。表にない d はそのまま残ります。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`str.maketrans(x, y, z)` は，**x と y の同じ位置の文字どうしを置きかえ，z の文字を消す**変換表を作ります。`translate()` はこの表で1文字ずつ変換するので，a・b・c が x・y・z になり，- は消えます。表にない d はそのまま残ります。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "3つめの引数 \"-\" に書いた文字は消される。残らない。"
+            ],
+            [
+              "B",
+              "×",
+              "a・b・c は表にしたがって x・y・z に置きかわる。"
+            ],
+            [
+              "C",
+              "×",
+              "変換表にない文字は消えずにそのまま残る。d が残る。"
+            ],
+            [
+              "D",
+              "◯",
+              "a・b・c が x・y・z になり，- が消え，d が残るので正しい。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "`str.maketrans(置きかえ前, 置きかえ後, 消す文字)`。表にない文字はそのまま。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "3つめの引数 \"-\" に書いた文字は消される。残らない。"
+        ],
+        [
+          "B",
+          "a・b・c は表にしたがって x・y・z に置きかわる。"
+        ],
+        [
+          "C",
+          "変換表にない文字は消えずにそのまま残る。d が残る。"
+        ],
+        [
+          "D",
+          "a・b・c が x・y・z になり，- が消え，d が残るので正しい。"
+        ]
+      ]
+    },
+    "pyj-0189": {
+      "id": "pyj-0189",
+      "domain": 6,
+      "topic": "lstrip と removeprefix の違い",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "s = \"abcabc_x\"\nprint(s.lstrip(\"abc\"), s.removeprefix(\"abc\"))"
+      },
+      "choices": [
+        "abc_x abc_x",
+        "_x abc_x",
+        "abc_x _x",
+        "_x _x"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "B"
+      ],
+      "explanation": "`lstrip(\"abc\")` の引数は取り除く文字の集まりで，先頭から a・b・c のどれかが続くかぎり取り除きます。`removeprefix(\"abc\")` は，ひとつながりの文字列 \"abc\" が先頭にあれば1回だけ取り除きます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`lstrip(\"abc\")` の引数は**取り除く文字の集まり**で，先頭から a・b・c のどれかが続くかぎり取り除きます。`removeprefix(\"abc\")` は，**ひとつながりの文字列 \"abc\" が先頭にあれば1回だけ**取り除きます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "lstrip は \"abc\" という並びではなく，a・b・c の文字の集まりとして扱い，続くかぎり取り除く。"
+            ],
+            [
+              "B",
+              "◯",
+              "lstrip は abcabc をすべて取り除き，removeprefix は先頭の abc を1回だけ取り除くので正しい。"
+            ],
+            [
+              "C",
+              "×",
+              "lstrip と removeprefix の働きが逆になっている。"
+            ],
+            [
+              "D",
+              "×",
+              "removeprefix は先頭の \"abc\" を1回だけ取り除くので，\"abc_x\" が残る。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "strip の仲間は「文字の集まり」，removeprefix・removesuffix は「ひとつながりの文字列」を1回だけ。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "lstrip は \"abc\" という並びではなく，a・b・c の文字の集まりとして扱い，続くかぎり取り除く。"
+        ],
+        [
+          "B",
+          "lstrip は abcabc をすべて取り除き，removeprefix は先頭の abc を1回だけ取り除くので正しい。"
+        ],
+        [
+          "C",
+          "lstrip と removeprefix の働きが逆になっている。"
+        ],
+        [
+          "D",
+          "removeprefix は先頭の \"abc\" を1回だけ取り除くので，\"abc_x\" が残る。"
+        ]
+      ]
+    },
+    "pyj-0190": {
+      "id": "pyj-0190",
+      "domain": 6,
+      "topic": "f-string の3けた区切りと百分率",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "n = 1234567\nr = 0.0456\nprint(f\"{n:,} {r:.1%}\")"
+      },
+      "choices": [
+        "1234567 4.6%",
+        "1,234,567 0.0%",
+        "1,234,567 4.6%",
+        "1,234,567 4.56%"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "C"
+      ],
+      "explanation": "書式指定の `,` は3けたごとにカンマを入れます。`.1%` は100倍して % を付け，小数点以下を 1 けたにします。0.0456 は 4.56% なので，1 けたに丸めて 4.6% です。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "書式指定の `,` は**3けたごとにカンマ**を入れます。`.1%` は**100倍して % を付け**，小数点以下を 1 けたにします。0.0456 は 4.56% なので，1 けたに丸めて 4.6% です。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "`,` を付けると3けたごとにカンマが入る。"
+            ],
+            [
+              "B",
+              "×",
+              "`%` の書式は値を100倍してから表すので，0.0% にはならない。"
+            ],
+            [
+              "C",
+              "◯",
+              "1,234,567 と 4.6% になるので正しい。"
+            ],
+            [
+              "D",
+              "×",
+              "`.1` は小数点以下 1 けたの指定なので，4.56% ではなく 4.6% になる。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "`{n:,}` で3けた区切り，`{r:.1%}` で100倍した百分率。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "`,` を付けると3けたごとにカンマが入る。"
+        ],
+        [
+          "B",
+          "`%` の書式は値を100倍してから表すので，0.0% にはならない。"
+        ],
+        [
+          "C",
+          "1,234,567 と 4.6% になるので正しい。"
+        ],
+        [
+          "D",
+          "`.1` は小数点以下 1 けたの指定なので，4.56% ではなく 4.6% になる。"
+        ]
+      ]
+    },
+    "pyj-0191": {
+      "id": "pyj-0191",
+      "domain": 6,
+      "topic": "f-string の埋める文字とそろえ方",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "s = \"py\"\nprint(f\"[{s:-^6}][{s:>4}][{7:03}]\")"
+      },
+      "choices": [
+        "[--py--][  py][007]",
+        "[py----][py  ][007]",
+        "[--py--][  py][  7]",
+        "[-py-][  py][007]"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "A"
+      ],
+      "explanation": "書式指定の `-^6` は，「-」で埋めて，幅 6 の中央にそろえる指定です。`>4` は幅 4 の右よせ（埋める文字の既定は空白），`03` は幅 3 で左を 0 で埋める指定です。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "書式指定の `-^6` は，**「-」で埋めて，幅 6 の中央にそろえる**指定です。`>4` は幅 4 の右よせ（埋める文字の既定は空白），`03` は**幅 3 で左を 0 で埋める**指定です。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "中央よせ・右よせ・0 埋めがそれぞれ正しく表されている。"
+            ],
+            [
+              "B",
+              "×",
+              "^ は中央よせ，> は右よせ。左よせは <。"
+            ],
+            [
+              "C",
+              "×",
+              "幅の前の 0 は数を 0 で埋める指定。空白ではなく 007 になる。"
+            ],
+            [
+              "D",
+              "×",
+              "6 は埋めたあとの全体の幅。py の2文字と - の4文字で 6 文字になる。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "`{値:埋める文字 そろえ方(< > ^) 幅}`。数の 0 埋めは `{7:03}`。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "中央よせ・右よせ・0 埋めがそれぞれ正しく表されている。"
+        ],
+        [
+          "B",
+          "^ は中央よせ，> は右よせ。左よせは <。"
+        ],
+        [
+          "C",
+          "幅の前の 0 は数を 0 で埋める指定。空白ではなく 007 になる。"
+        ],
+        [
+          "D",
+          "6 は埋めたあとの全体の幅。py の2文字と - の4文字で 6 文字になる。"
+        ]
+      ]
+    },
+    "pyj-0192": {
+      "id": "pyj-0192",
+      "domain": 6,
+      "topic": "f-string で2進数・8進数・16進数にする",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "n = 10\nprint(f\"{n:b} {n:#x} {n:08b} {n:o}\")"
+      },
+      "choices": [
+        "1010 0xA 00001010 12",
+        "0b1010 0xa 00001010 12",
+        "1010 0xa 00001010 0o12",
+        "1010 0xa 00001010 12"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "D"
+      ],
+      "explanation": "整数の表し方の型の `b` は2進数，`x` は16進数（小文字），`o` は8進数です。`#` を付けたときだけ 0b・0x・0o の頭の文字が付きます。`08b` は，幅 8 で左を 0 で埋めた2進数です。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "整数の表し方の型の `b` は2進数，`x` は16進数（小文字），`o` は8進数です。**`#` を付けたときだけ** 0b・0x・0o の頭の文字が付きます。`08b` は，幅 8 で左を 0 で埋めた2進数です。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "`x` は小文字の16進数。大文字にするのは `X`。"
+            ],
+            [
+              "B",
+              "×",
+              "`{n:b}` には `#` がないので，0b は付かない。"
+            ],
+            [
+              "C",
+              "×",
+              "`{n:o}` には `#` がないので，0o は付かない。"
+            ],
+            [
+              "D",
+              "◯",
+              "4つともそれぞれの指定どおりに表されているので正しい。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "`b`・`o`・`x` で2・8・16進数。`#` を付けると 0b・0o・0x が付く。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "`x` は小文字の16進数。大文字にするのは `X`。"
+        ],
+        [
+          "B",
+          "`{n:b}` には `#` がないので，0b は付かない。"
+        ],
+        [
+          "C",
+          "`{n:o}` には `#` がないので，0o は付かない。"
+        ],
+        [
+          "D",
+          "4つともそれぞれの指定どおりに表されているので正しい。"
+        ]
+      ]
+    },
+    "pyj-0193": {
+      "id": "pyj-0193",
+      "domain": 6,
+      "topic": "t-string の Template の strings と interpolations",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "name = \"Py\"\nn = 3\nt = t\"Hi {name!r}, x{n:02d}\"\nprint(t.strings, [i.expression for i in t.interpolations], t.interpolations[1].format_spec)"
+      },
+      "choices": [
+        "('Hi ', ', x', '') ['Py', 3] 02d",
+        "('Hi ', ', x', '') ['name', 'n'] 02d",
+        "('Hi ', ', x') ['name', 'n'] 02d",
+        "('Hi ', ', x', '') ['name', 'n'] 03"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "B"
+      ],
+      "explanation": "t-string は str ではなく string.templatelib.Template を作ります。strings は置きかえ以外の文字列のタプルで，置きかえの数より必ず1つ多く，最後が置きかえで終わるときは空の文字列 '' が入ります。interpolations の各要素の expression は {} の中に書いた式の文字列，value は値，format_spec は : のあとの書式指定です。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "t-string は str ではなく string.templatelib.Template を作ります。**strings は置きかえ以外の文字列のタプル**で，置きかえの数より必ず1つ多く，最後が置きかえで終わるときは空の文字列 '' が入ります。interpolations の各要素の **expression は {} の中に書いた式の文字列**，value は値，format_spec は : のあとの書式指定です。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "expression は {} の中に書いた式の文字列。値そのものは value に入る。"
+            ],
+            [
+              "B",
+              "◯",
+              "strings・expression・format_spec がすべて正しい。"
+            ],
+            [
+              "C",
+              "×",
+              "strings は置きかえの数より1つ多い。最後が置きかえで終わるので '' が入る。"
+            ],
+            [
+              "D",
+              "×",
+              "format_spec には : のあとの文字列 \"02d\" がそのまま入る。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "Template の strings は置きかえの数＋1 個。Interpolation は value・expression・conversion・format_spec を持つ。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "expression は {} の中に書いた式の文字列。値そのものは value に入る。"
+        ],
+        [
+          "B",
+          "strings・expression・format_spec がすべて正しい。"
+        ],
+        [
+          "C",
+          "strings は置きかえの数より1つ多い。最後が置きかえで終わるので '' が入る。"
+        ],
+        [
+          "D",
+          "format_spec には : のあとの文字列 \"02d\" がそのまま入る。"
+        ]
+      ]
+    },
+    "pyj-0194": {
+      "id": "pyj-0194",
+      "domain": 6,
+      "topic": "t-string と str を + でつなぐとき",
+      "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "x = 1\nprint(type(【1】).__name__)"
+      },
+      "choices": [
+        "t\"{x}\" + \"!\"",
+        "t\"{x}\" + t\"!\"",
+        "f\"{x}\" + \"!\"",
+        "t\"{x}\""
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "A"
+      ],
+      "explanation": "t-string が作る Template は str ではありません。Template どうしは + でつなげますが，Template と str を + でつなぐと TypeError になります。f-string は str を作るので，str とつなげます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "t-string が作る Template は str ではありません。**Template どうしは + でつなげますが，Template と str を + でつなぐと TypeError** になります。f-string は str を作るので，str とつなげます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "Template と str は + でつなげないので，TypeError になる。"
+            ],
+            [
+              "B",
+              "×",
+              "Template どうしは + でつなげる。結果は Template。"
+            ],
+            [
+              "C",
+              "×",
+              "f-string は str を作るので，str とつなげる。結果は str。"
+            ],
+            [
+              "D",
+              "×",
+              "t-string だけなら Template ができる。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "Template + Template はよいが，Template + str は TypeError。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "Template と str は + でつなげないので，TypeError になる。"
+        ],
+        [
+          "B",
+          "Template どうしは + でつなげる。結果は Template。"
+        ],
+        [
+          "C",
+          "f-string は str を作るので，str とつなげる。結果は str。"
+        ],
+        [
+          "D",
+          "t-string だけなら Template ができる。"
+        ]
+      ]
+    },
+    "pyj-0195": {
+      "id": "pyj-0195",
+      "domain": 6,
+      "topic": "re.match・re.search・re.fullmatch の違い",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "import re\n\ns = \"id: 42\"\nprint(bool(re.match(r\"\\d+\", s)), bool(re.search(r\"\\d+\", s)), bool(re.fullmatch(r\"\\w+: \\d+\", s)))"
+      },
+      "choices": [
+        "True True True",
+        "False True False",
+        "False True True",
+        "False False True"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "C"
+      ],
+      "explanation": "`re.match()` は文字列の先頭から，`re.search()` は文字列のどこかで，`re.fullmatch()` は文字列の全体がパターンに合うかを調べます。\"id: 42\" は先頭が数字ではないので，match は None（False）です。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`re.match()` は**文字列の先頭**から，`re.search()` は**文字列のどこか**で，`re.fullmatch()` は**文字列の全体**がパターンに合うかを調べます。\"id: 42\" は先頭が数字ではないので，match は None（False）です。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "match は先頭から調べる。先頭の i は `\\d` に合わないので None になる。"
+            ],
+            [
+              "B",
+              "×",
+              "`\\w+` は id に，\": \" はそのまま，`\\d+` は 42 に合い，全体が合うので fullmatch は True。"
+            ],
+            [
+              "C",
+              "◯",
+              "match は False，search と fullmatch は True なので正しい。"
+            ],
+            [
+              "D",
+              "×",
+              "search は文字列のどこかで合えばよいので，42 に合って True。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "match は先頭，search はどこか，fullmatch は全体で合うかを調べる。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "match は先頭から調べる。先頭の i は `\\d` に合わないので None になる。"
+        ],
+        [
+          "B",
+          "`\\w+` は id に，\": \" はそのまま，`\\d+` は 42 に合い，全体が合うので fullmatch は True。"
+        ],
+        [
+          "C",
+          "match は False，search と fullmatch は True なので正しい。"
+        ],
+        [
+          "D",
+          "search は文字列のどこかで合えばよいので，42 に合って True。"
+        ]
+      ]
+    },
+    "pyj-0196": {
+      "id": "pyj-0196",
+      "domain": 6,
+      "topic": "re.sub の置きかえでグループを使う",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "import re\n\ns = \"2027-01-08\"\nprint(re.sub(r\"(\\d+)-(\\d+)-(\\d+)\", r\"\\3/\\2/\\1\", s))"
+      },
+      "choices": [
+        "2027/01/08",
+        "\\3/\\2/\\1",
+        "08-01-2027",
+        "08/01/2027"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "D"
+      ],
+      "explanation": "`re.sub()` の置きかえの文字列では，`\\1`・`\\2` のように書くとパターンの丸かっこ（グループ）に合った部分を使えます。`\\3` は日，`\\2` は月，`\\1` は年なので，08/01/2027 になります。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`re.sub()` の置きかえの文字列では，`\\1`・`\\2` のように書くと**パターンの丸かっこ（グループ）に合った部分**を使えます。`\\3` は日，`\\2` は月，`\\1` は年なので，08/01/2027 になります。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "グループの番号の順に並べ直すので，年・月・日の順のままにはならない。"
+            ],
+            [
+              "B",
+              "×",
+              "r\"…\" の中の `\\3` などは，置きかえのときにグループに合った文字に変わる。そのまま出ることはない。"
+            ],
+            [
+              "C",
+              "×",
+              "区切りは置きかえの文字列に書いた / になる。- は残らない。"
+            ],
+            [
+              "D",
+              "◯",
+              "日・月・年の順に / でつながるので正しい。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "re.sub の置きかえでは `\\番号` か `\\g<名前>` でグループに合った部分を使う。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "グループの番号の順に並べ直すので，年・月・日の順のままにはならない。"
+        ],
+        [
+          "B",
+          "r\"…\" の中の `\\3` などは，置きかえのときにグループに合った文字に変わる。そのまま出ることはない。"
+        ],
+        [
+          "C",
+          "区切りは置きかえの文字列に書いた / になる。- は残らない。"
+        ],
+        [
+          "D",
+          "日・月・年の順に / でつながるので正しい。"
+        ]
+      ]
+    },
+    "pyj-0197": {
+      "id": "pyj-0197",
+      "domain": 6,
+      "topic": "re.split でグループを使ったときと maxsplit",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "import re\n\nprint(re.split(r\"([,;])\", \"a,b;c\"), re.split(r\"[,;]\", \"a,b;c\", maxsplit=1))"
+      },
+      "choices": [
+        "['a', 'b', 'c'] ['a', 'b;c']",
+        "['a', ',', 'b', ';', 'c'] ['a', 'b;c']",
+        "['a', ',', 'b', ';', 'c'] ['a', 'b', 'c']",
+        "['a,', 'b;', 'c'] ['a', 'b;c']"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "B"
+      ],
+      "explanation": "`re.split()` のパターンに丸かっこ（グループ）があると，区切りに合った文字も結果のリストに入ります。`maxsplit=1` は分ける回数を 1 回までにするので，残りの \"b;c\" はそのまま残ります。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`re.split()` のパターンに**丸かっこ（グループ）があると，区切りに合った文字も結果のリストに入ります**。`maxsplit=1` は分ける回数を 1 回までにするので，残りの \"b;c\" はそのまま残ります。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "1つめのパターンにはグループがあるので，区切りの , と ; もリストに入る。"
+            ],
+            [
+              "B",
+              "◯",
+              "グループのある split は区切りも返し，maxsplit=1 は1回だけ分けるので正しい。"
+            ],
+            [
+              "C",
+              "×",
+              "maxsplit=1 なので分けるのは1回だけ。\"b;c\" は分けられずに残る。"
+            ],
+            [
+              "D",
+              "×",
+              "区切りは前の要素にくっつかず，別の要素としてリストに入る。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "re.split のパターンを ( ) で囲むと区切りも残る。maxsplit で分ける回数を決める。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "1つめのパターンにはグループがあるので，区切りの , と ; もリストに入る。"
+        ],
+        [
+          "B",
+          "グループのある split は区切りも返し，maxsplit=1 は1回だけ分けるので正しい。"
+        ],
+        [
+          "C",
+          "maxsplit=1 なので分けるのは1回だけ。\"b;c\" は分けられずに残る。"
+        ],
+        [
+          "D",
+          "区切りは前の要素にくっつかず，別の要素としてリストに入る。"
+        ]
+      ]
+    },
+    "pyj-0198": {
+      "id": "pyj-0198",
+      "domain": 6,
+      "topic": "re.MULTILINE で ^ を各行の先頭に合わせる",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "import re\n\ntext = \"ok: a\\nng: b\\nok: c\"\nprint(re.findall(r\"^ok: (\\w)\", text), re.findall(r\"^ok: (\\w)\", text, re.M))"
+      },
+      "choices": [
+        "['a'] ['a', 'c']",
+        "['a', 'c'] ['a', 'c']",
+        "[] ['a', 'c']",
+        "['ok: a'] ['ok: a', 'ok: c']"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "A"
+      ],
+      "explanation": "^ はふだん文字列全体の先頭だけに合います。re.M（re.MULTILINE）を付けると，各行の先頭にも合うようになります。また `findall()` はパターンにグループが1つあると，グループに合った部分のリストを返します。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "^ はふだん**文字列全体の先頭**だけに合います。re.M（re.MULTILINE）を付けると，**各行の先頭**にも合うようになります。また `findall()` はパターンにグループが1つあると，グループに合った部分のリストを返します。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "re.M なしでは1行めだけ，re.M ありでは1行めと3行めに合うので正しい。"
+            ],
+            [
+              "B",
+              "×",
+              "re.M がないと ^ は文字列の先頭だけに合う。3行めの ok: c には合わない。"
+            ],
+            [
+              "C",
+              "×",
+              "文字列全体の先頭は \"ok: a\" なので，re.M がなくても a は見つかる。"
+            ],
+            [
+              "D",
+              "×",
+              "パターンにグループが1つあるので，findall はグループに合った部分だけを返す。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "^ と $ を行ごとに効かせるには re.M（re.MULTILINE）を付ける。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "re.M なしでは1行めだけ，re.M ありでは1行めと3行めに合うので正しい。"
+        ],
+        [
+          "B",
+          "re.M がないと ^ は文字列の先頭だけに合う。3行めの ok: c には合わない。"
+        ],
+        [
+          "C",
+          "文字列全体の先頭は \"ok: a\" なので，re.M がなくても a は見つかる。"
+        ],
+        [
+          "D",
+          "パターンにグループが1つあるので，findall はグループに合った部分だけを返す。"
+        ]
+      ]
+    },
+    "pyj-0199": {
+      "id": "pyj-0199",
+      "domain": 6,
+      "topic": "unicodedata の name と lookup",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "import unicodedata\n\nprint(unicodedata.name(\"あ\"), unicodedata.lookup(\"DIGIT FIVE\"))"
+      },
+      "choices": [
+        "HIRAGANA LETTER A DIGIT FIVE",
+        "あ 5",
+        "HIRAGANA LETTER A 5",
+        "U+3042 5"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "C"
+      ],
+      "explanation": "`unicodedata.name()` は文字の Unicode の名前を返し，`unicodedata.lookup()` は反対に名前から文字を返します。\"あ\" の名前は HIRAGANA LETTER A で，DIGIT FIVE は文字の 5 です。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`unicodedata.name()` は**文字の Unicode の名前**を返し，`unicodedata.lookup()` は反対に**名前から文字**を返します。\"あ\" の名前は HIRAGANA LETTER A で，DIGIT FIVE は文字の 5 です。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "lookup は名前を受け取って文字を返す。名前がそのまま出ることはない。"
+            ],
+            [
+              "B",
+              "×",
+              "name は文字そのものではなく，Unicode の名前の文字列を返す。"
+            ],
+            [
+              "C",
+              "◯",
+              "name は名前を，lookup は文字を返すので正しい。"
+            ],
+            [
+              "D",
+              "×",
+              "name はコードポイントの番号ではなく，名前を返す。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "name は文字から名前，lookup は名前から文字。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "lookup は名前を受け取って文字を返す。名前がそのまま出ることはない。"
+        ],
+        [
+          "B",
+          "name は文字そのものではなく，Unicode の名前の文字列を返す。"
+        ],
+        [
+          "C",
+          "name は名前を，lookup は文字を返すので正しい。"
+        ],
+        [
+          "D",
+          "name はコードポイントの番号ではなく，名前を返す。"
+        ]
+      ]
+    },
+    "pyj-0200": {
+      "id": "pyj-0200",
+      "domain": 6,
+      "topic": "unicodedata.east_asian_width で文字の幅を調べる",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "import unicodedata\n\nprint([unicodedata.east_asian_width(c) for c in \"Aｱア\"])"
+      },
+      "choices": [
+        "['N', 'H', 'W']",
+        "['Na', 'F', 'W']",
+        "['Na', 'W', 'W']",
+        "['Na', 'H', 'W']"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "D"
+      ],
+      "explanation": "`unicodedata.east_asian_width()` は，文字の東アジアの文字幅の分類を文字列で返します。半角の英字 A は Na（狭い），半角のカナ ｱ は H（半角），全角のカナ ア は W（広い）です。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`unicodedata.east_asian_width()` は，文字の**東アジアの文字幅の分類**を文字列で返します。半角の英字 A は Na（狭い），半角のカナ ｱ は H（半角），全角のカナ ア は W（広い）です。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "N は「中立」の分類。英字の A は Na（狭い）。"
+            ],
+            [
+              "B",
+              "×",
+              "F は全角の英数字（Ａ など）の分類。半角のカナは H。"
+            ],
+            [
+              "C",
+              "×",
+              "半角のカナ ｱ は W ではなく H。"
+            ],
+            [
+              "D",
+              "◯",
+              "Na・H・W の順になるので正しい。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "Na は狭い，H は半角，W は広い，F は全角，A はあいまい，N は中立。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "N は「中立」の分類。英字の A は Na（狭い）。"
+        ],
+        [
+          "B",
+          "F は全角の英数字（Ａ など）の分類。半角のカナは H。"
+        ],
+        [
+          "C",
+          "半角のカナ ｱ は W ではなく H。"
+        ],
+        [
+          "D",
+          "Na・H・W の順になるので正しい。"
+        ]
+      ]
+    },
+    "pyj-0201": {
+      "id": "pyj-0201",
+      "domain": 5,
+      "topic": "list も tuple も受け取る引数の型ヒント",
+      "question": "引数に list でも tuple でも渡せる「int の並び」を表す型ヒントとして，最も適切なものはどれですか。",
+      "choices": [
+        "collections.abc.Sequence[int]",
+        "collections.abc.Mapping[int, int]",
+        "list[int]",
+        "tuple[int]"
+      ],
+      "answerCount": 1,
+      "answer": [
+        "A"
+      ],
+      "explanation": "collections.abc の Sequence は，添字で取り出せて長さのある並び（list・tuple・str・range など）をまとめて表す抽象基底クラスです。`Sequence[int]` と書けば，list でも tuple でも「int の並び」として受け取れることを表せます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "collections.abc の Sequence は，**添字で取り出せて長さのある並び**（list・tuple・str・range など）をまとめて表す抽象基底クラスです。`Sequence[int]` と書けば，list でも tuple でも「int の並び」として受け取れることを表せます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "list も tuple も Sequence に当てはまるので最も適切。"
+            ],
+            [
+              "B",
+              "×",
+              "Mapping は辞書のようにキーで値を取り出すものを表す。list や tuple は当てはまらない。"
+            ],
+            [
+              "C",
+              "×",
+              "`list[int]` は list だけを表す。tuple は当てはまらない。"
+            ],
+            [
+              "D",
+              "×",
+              "`tuple[int]` は，要素が int 1つだけのタプルを表す。list は当てはまらない。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "list も tuple も受け取りたい引数には `Sequence[int]` を使う。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "list も tuple も Sequence に当てはまるので最も適切。"
+        ],
+        [
+          "B",
+          "Mapping は辞書のようにキーで値を取り出すものを表す。list や tuple は当てはまらない。"
+        ],
+        [
+          "C",
+          "`list[int]` は list だけを表す。tuple は当てはまらない。"
+        ],
+        [
+          "D",
+          "`tuple[int]` は，要素が int 1つだけのタプルを表す。list は当てはまらない。"
+        ]
+      ]
+    },
+    "pyj-0202": {
+      "id": "pyj-0202",
+      "domain": 2,
+      "topic": "空のシーケンスの調べ方（PEP 8）",
+      "question": "PEP 8 の「プログラミングに関する推奨事項」に合う書き方として，適切なものはどれですか。",
+      "choices": [
+        "リストが空かどうかは，if len(items) == 0: のように長さで調べる。",
+        "リストが空かどうかは，if not items: のように真偽値として調べる。",
+        "ある型かどうかは，if type(obj) == type(1): のように type() どうしを比べて調べる。",
+        "文字列の先頭を調べるときは，if s[:3] == \"abc\": のようにスライスで比べる。"
+      ],
+      "answerCount": 1,
+      "answer": [
+        "B"
+      ],
+      "explanation": "PEP 8 は，空のシーケンス（文字列・リスト・タプル）が偽になることを使って `if not seq:` と書くことを勧めています。型を調べるときは `isinstance()`，先頭や末尾を調べるときは `startswith()`・`endswith()` を使うように書かれています。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "PEP 8 は，**空のシーケンス（文字列・リスト・タプル）が偽になることを使って `if not seq:` と書く**ことを勧めています。型を調べるときは `isinstance()`，先頭や末尾を調べるときは `startswith()`・`endswith()` を使うように書かれています。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "長さを 0 と比べるのではなく，空のシーケンスが偽になることを使うよう勧めている。"
+            ],
+            [
+              "B",
+              "◯",
+              "空のシーケンスは偽になるので，`if not items:` と書くのが PEP 8 の勧め。"
+            ],
+            [
+              "C",
+              "×",
+              "型を調べるときは，type() どうしを比べず `isinstance()` を使うよう勧めている。"
+            ],
+            [
+              "D",
+              "×",
+              "先頭を調べるときは，スライスではなく `startswith()` を使うよう勧めている。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "空かどうかは `if not seq:`，型は `isinstance()`，先頭・末尾は `startswith()`・`endswith()`。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "長さを 0 と比べるのではなく，空のシーケンスが偽になることを使うよう勧めている。"
+        ],
+        [
+          "B",
+          "空のシーケンスは偽になるので，`if not items:` と書くのが PEP 8 の勧め。"
+        ],
+        [
+          "C",
+          "型を調べるときは，type() どうしを比べず `isinstance()` を使うよう勧めている。"
+        ],
+        [
+          "D",
+          "先頭を調べるときは，スライスではなく `startswith()` を使うよう勧めている。"
+        ]
+      ]
+    },
+    "pyj-0203": {
+      "id": "pyj-0203",
+      "domain": 2,
+      "topic": "長い式を改行する位置（PEP 8）",
+      "question": "長い式を二項演算子（+ や and など）のところで改行するときの，PEP 8 の勧めとして適切なものはどれですか。",
+      "choices": [
+        "新しいコードでは，演算子の前で改行し，演算子を次の行の先頭に置く。",
+        "演算子は必ず行の末尾に置き，行の先頭に置いてはいけない。",
+        "丸かっこで囲むより，行の末尾にバックスラッシュ（\\）を書いて行をつなぐほうがよい。",
+        "PEP 8 は1行の長さを決めていないので，長い式も改行せずに1行で書く。"
+      ],
+      "answerCount": 1,
+      "answer": [
+        "A"
+      ],
+      "explanation": "PEP 8 は，二項演算子の前と後ろのどちらで改行してもよいとしたうえで，新しいコードでは演算子の前で改行する（演算子を行の先頭に置く）書き方を勧めています。演算子と値の組が行の先頭にそろい，読みやすくなるためです。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "PEP 8 は，二項演算子の前と後ろのどちらで改行してもよいとしたうえで，**新しいコードでは演算子の前で改行する**（演算子を行の先頭に置く）書き方を勧めています。演算子と値の組が行の先頭にそろい，読みやすくなるためです。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "新しいコードには，演算子の前で改行する書き方を勧めているので正しい。"
+            ],
+            [
+              "B",
+              "×",
+              "演算子を行の先頭に置く書き方も認められており，新しいコードではむしろそちらを勧めている。"
+            ],
+            [
+              "C",
+              "×",
+              "長い行は丸かっこの中で改行する書き方を，バックスラッシュより先に使うよう勧めている。"
+            ],
+            [
+              "D",
+              "×",
+              "1行の長さは最大 79 文字までと決めている。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "長い式は丸かっこで囲み，演算子の前で改行する。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "新しいコードには，演算子の前で改行する書き方を勧めているので正しい。"
+        ],
+        [
+          "B",
+          "演算子を行の先頭に置く書き方も認められており，新しいコードではむしろそちらを勧めている。"
+        ],
+        [
+          "C",
+          "長い行は丸かっこの中で改行する書き方を，バックスラッシュより先に使うよう勧めている。"
+        ],
+        [
+          "D",
+          "1行の長さは最大 79 文字までと決めている。"
+        ]
+      ]
+    },
+    "pyj-0204": {
+      "id": "pyj-0204",
+      "domain": 7,
+      "topic": "timedelta の割り算と seconds 属性",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from datetime import timedelta\n\nwork = timedelta(days=1, hours=3)\nprint(work / timedelta(hours=1), work // timedelta(hours=10), work.seconds)"
+      },
+      "choices": [
+        "27 2 97200",
+        "27.0 2 97200",
+        "27.0 2 10800",
+        "27.0 2.7 10800"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "C"
+      ],
+      "explanation": "timedelta どうしを / で割ると float，// で割ると int になります。27時間を1時間で割ると 27.0，10時間で切り捨てて割ると 2 です。`.seconds` は日を除いた秒の部分（0〜86399）だけなので，3時間ぶんの 10800 です。全体の秒数は `total_seconds()` で求めます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "timedelta どうしを / で割ると **float**，// で割ると **int** になります。27時間を1時間で割ると 27.0，10時間で切り捨てて割ると 2 です。`.seconds` は**日を除いた秒の部分**（0〜86399）だけなので，3時間ぶんの 10800 です。全体の秒数は `total_seconds()` で求めます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "/ の結果は float なので 27.0 になる。また `.seconds` は日の部分を含まない。"
+            ],
+            [
+              "B",
+              "×",
+              "`.seconds` は日を除いた部分だけで 10800。全体の 97200 秒は `total_seconds()` で求める。"
+            ],
+            [
+              "C",
+              "◯",
+              "27.0・2・10800 になるので正しい。"
+            ],
+            [
+              "D",
+              "×",
+              "// は切り捨ての割り算で int を返す。2.7 にはならない。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "`.seconds` は日を除いた秒。全体の秒数は `total_seconds()`。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "/ の結果は float なので 27.0 になる。また `.seconds` は日の部分を含まない。"
+        ],
+        [
+          "B",
+          "`.seconds` は日を除いた部分だけで 10800。全体の 97200 秒は `total_seconds()` で求める。"
+        ],
+        [
+          "C",
+          "27.0・2・10800 になるので正しい。"
+        ],
+        [
+          "D",
+          "// は切り捨ての割り算で int を返す。2.7 にはならない。"
+        ]
+      ]
+    },
+    "pyj-0205": {
+      "id": "pyj-0205",
+      "domain": 15,
+      "topic": "ハッシュオブジェクトの copy",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "import hashlib\n\nbase = hashlib.sha256(b\"user:\")\na = base.copy()\na.update(b\"alice\")\nb = hashlib.sha256(b\"user:alice\")\nprint(a.hexdigest() == b.hexdigest(), base.hexdigest() == hashlib.sha256(b\"user:\").hexdigest())"
+      },
+      "choices": [
+        "True False",
+        "True True",
+        "False True",
+        "False False"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "B"
+      ],
+      "explanation": "ハッシュオブジェクトの `copy()` は，それまでに渡したデータの状態を写した，別のオブジェクトを返します。a に b\"alice\" を足しても base は変わらず，a は b\"user:alice\" をまとめて渡したときと同じハッシュ値になります。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "ハッシュオブジェクトの `copy()` は，**それまでに渡したデータの状態を写した，別のオブジェクト**を返します。a に b\"alice\" を足しても base は変わらず，a は b\"user:alice\" をまとめて渡したときと同じハッシュ値になります。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "a に update しても，copy の元の base は変わらない。"
+            ],
+            [
+              "B",
+              "◯",
+              "a は b\"user:alice\" と同じハッシュ値で，base も元のままなので正しい。"
+            ],
+            [
+              "C",
+              "×",
+              "update を分けて渡しても，まとめて渡したときと同じハッシュ値になる。"
+            ],
+            [
+              "D",
+              "×",
+              "a は b\"user:alice\" と同じ値になり，base も変わらないので，どちらも True。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "同じ先頭のデータを何度も使うときは，copy() してから update する。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "a に update しても，copy の元の base は変わらない。"
+        ],
+        [
+          "B",
+          "a は b\"user:alice\" と同じハッシュ値で，base も元のままなので正しい。"
+        ],
+        [
+          "C",
+          "update を分けて渡しても，まとめて渡したときと同じハッシュ値になる。"
+        ],
+        [
+          "D",
+          "a は b\"user:alice\" と同じ値になり，base も変わらないので，どちらも True。"
+        ]
+      ]
+    },
+    "pyj-0206": {
+      "id": "pyj-0206",
+      "domain": 8,
+      "topic": "list.sort() の戻り値",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "nums = [3, 1, 2]\nresult = nums.sort()\nprint(result, nums)"
+      },
+      "choices": [
+        "[1, 2, 3] [1, 2, 3]",
+        "[1, 2, 3] [3, 1, 2]",
+        "None [1, 2, 3]",
+        "None [3, 1, 2]"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "C"
+      ],
+      "explanation": "list.sort() は，リストをその場で並べ替え，戻り値は None です。並べた新しいリストを返すのは sorted() です。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`list.sort()` は，リストを**その場で並べ替え**，戻り値は **None** です。並べた新しいリストを返すのは `sorted()` です。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "sort() は並べたリストを返さない。戻り値は None なので，result は [1, 2, 3] にならない。"
+            ],
+            [
+              "B",
+              "×",
+              "元のリストを変えずに並べたリストを返すのは sorted() の動き。sort() は nums そのものを並べ替え，None を返す。"
+            ],
+            [
+              "C",
+              "◯",
+              "sort() は nums をその場で並べ替えて None を返すので，result は None，nums は [1, 2, 3] になるので正しい。"
+            ],
+            [
+              "D",
+              "×",
+              "sort() はその場で並べ替えるので，呼んだあとの nums は [1, 2, 3] に変わっている。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "sort() はその場で並べ替えて None を返す。元を残して並べたリストがほしいときは sorted()。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "sort() は並べたリストを返さない。戻り値は None なので，result は [1, 2, 3] にならない。"
+        ],
+        [
+          "B",
+          "元のリストを変えずに並べたリストを返すのは sorted() の動き。sort() は nums そのものを並べ替え，None を返す。"
+        ],
+        [
+          "C",
+          "sort() は nums をその場で並べ替えて None を返すので，result は None，nums は [1, 2, 3] になるので正しい。"
+        ],
+        [
+          "D",
+          "sort() はその場で並べ替えるので，呼んだあとの nums は [1, 2, 3] に変わっている。"
+        ]
+      ]
+    },
+    "pyj-0207": {
+      "id": "pyj-0207",
+      "domain": 8,
+      "topic": "reverse=True と安定ソート",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "data = [(\"b\", 1), (\"a\", 2), (\"c\", 1), (\"d\", 2)]\nprint(sorted(data, key=lambda t: t[1], reverse=True))"
+      },
+      "choices": [
+        "[('a', 2), ('d', 2), ('b', 1), ('c', 1)]",
+        "[('d', 2), ('a', 2), ('c', 1), ('b', 1)]",
+        "[('b', 1), ('c', 1), ('a', 2), ('d', 2)]",
+        "[('d', 2), ('c', 1), ('b', 1), ('a', 2)]"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "A"
+      ],
+      "explanation": "reverse=True は大きい順に並べますが，キーが同じ要素は元の順番のままです（安定ソート）。小さい順の結果を後ろから並べ直すのとは違います。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`reverse=True` は大きい順に並べますが，**キーが同じ要素は元の順番のまま**です（安定ソート）。小さい順の結果を後ろから並べ直すのとは違います。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "数の大きい順に並び，数が同じ要素は元の順番（a の次に d，b の次に c）のまま残るので正しい。"
+            ],
+            [
+              "B",
+              "×",
+              "小さい順に並べた結果を後ろから読んだ形。reverse=True でも，キーが同じ要素の順番は元のまま保たれる。"
+            ],
+            [
+              "C",
+              "×",
+              "reverse を付けないときの，数の小さい順の結果。reverse=True なので大きい順になる。"
+            ],
+            [
+              "D",
+              "×",
+              "タプル全体を大きい順に比べたときの結果。key で [1] の数だけを比べている。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "sorted() と sort() は安定。reverse=True にしても，キーが同じ要素の順番は元のまま。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "数の大きい順に並び，数が同じ要素は元の順番（a の次に d，b の次に c）のまま残るので正しい。"
+        ],
+        [
+          "B",
+          "小さい順に並べた結果を後ろから読んだ形。reverse=True でも，キーが同じ要素の順番は元のまま保たれる。"
+        ],
+        [
+          "C",
+          "reverse を付けないときの，数の小さい順の結果。reverse=True なので大きい順になる。"
+        ],
+        [
+          "D",
+          "タプル全体を大きい順に比べたときの結果。key で [1] の数だけを比べている。"
+        ]
+      ]
+    },
+    "pyj-0208": {
+      "id": "pyj-0208",
+      "domain": 8,
+      "topic": "key に関数そのものを渡す",
+      "question": "次のコードの実行結果が「['apple', 'Banana', 'cherry']」になるとき，【1】に入るものとして正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "words = [\"cherry\", \"Banana\", \"apple\"]\nprint(sorted(words, key=【1】))"
+      },
+      "choices": [
+        "str.lower()",
+        "\"lower\"",
+        "len",
+        "str.lower"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "D"
+      ],
+      "explanation": "key には呼び出せるもの（関数）そのものを渡します。str.lower を渡すと，各要素を小文字にした値で比べるので，大文字と小文字を区別しない順になります。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "key には**呼び出せるもの（関数）そのもの**を渡します。`str.lower` を渡すと，各要素を小文字にした値で比べるので，大文字と小文字を区別しない順になります。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "key=の右で str.lower() を呼んでしまう。並べる前に，引数なしで呼ばれた str.lower が TypeError になる。"
+            ],
+            [
+              "B",
+              "×",
+              "key には呼び出せるものを渡す。文字列 \"lower\" を渡すと，要素ごとに呼ぼうとして TypeError になる。"
+            ],
+            [
+              "C",
+              "×",
+              "文字数で比べるので，5文字の apple のあとに6文字の cherry と Banana が元の順番で並び，['apple', 'cherry', 'Banana'] になる。"
+            ],
+            [
+              "D",
+              "◯",
+              "各要素を小文字にした値で比べるので，大文字と小文字を区別しない順になり，示された結果と同じになるので正しい。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "key には関数そのものを渡す（str.lower のようにかっこを付けない）。各要素を1つ受け取って比べる値を返す。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "key=の右で str.lower() を呼んでしまう。並べる前に，引数なしで呼ばれた str.lower が TypeError になる。"
+        ],
+        [
+          "B",
+          "key には呼び出せるものを渡す。文字列 \"lower\" を渡すと，要素ごとに呼ぼうとして TypeError になる。"
+        ],
+        [
+          "C",
+          "文字数で比べるので，5文字の apple のあとに6文字の cherry と Banana が元の順番で並び，['apple', 'cherry', 'Banana'] になる。"
+        ],
+        [
+          "D",
+          "各要素を小文字にした値で比べるので，大文字と小文字を区別しない順になり，示された結果と同じになるので正しい。"
+        ]
+      ]
+    },
+    "pyj-0209": {
+      "id": "pyj-0209",
+      "domain": 8,
+      "topic": "辞書を sorted に渡す",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "d = {\"b\": 3, \"a\": 1, \"c\": 2}\nprint(sorted(d), sorted(d, key=d.get))"
+      },
+      "choices": [
+        "[1, 2, 3] ['a', 'c', 'b']",
+        "['a', 'b', 'c'] ['a', 'c', 'b']",
+        "['a', 'b', 'c'] [1, 2, 3]",
+        "[('a', 1), ('b', 3), ('c', 2)] ['a', 'c', 'b']"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "B"
+      ],
+      "explanation": "sorted() に辞書を渡すと，キーを並べたリストが返ります。key=d.get にすると，キーごとの値で比べてキーを並べます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`sorted()` に辞書を渡すと，**キーを並べたリスト**が返ります。`key=d.get` にすると，キーごとの**値で比べて**キーを並べます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "辞書を繰り返すと出てくるのはキー。sorted(d) は値ではなくキーを並べたリストを返す。"
+            ],
+            [
+              "B",
+              "◯",
+              "sorted(d) はキーを並べ，key=d.get ではキーごとの値（a は 1，c は 2，b は 3）で比べてキーを並べるので正しい。"
+            ],
+            [
+              "C",
+              "×",
+              "key は比べる値を決めるだけで，返すリストの要素は d のキーのまま。値のリストにはならない。"
+            ],
+            [
+              "D",
+              "×",
+              "(キー, 値) のペアを並べるのは sorted(d.items()) のとき。sorted(d) はキーだけを並べる。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "sorted(辞書) はキーのリスト。値の順にキーを並べるなら key=d.get，ペアで並べるなら d.items()。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "辞書を繰り返すと出てくるのはキー。sorted(d) は値ではなくキーを並べたリストを返す。"
+        ],
+        [
+          "B",
+          "sorted(d) はキーを並べ，key=d.get ではキーごとの値（a は 1，c は 2，b は 3）で比べてキーを並べるので正しい。"
+        ],
+        [
+          "C",
+          "key は比べる値を決めるだけで，返すリストの要素は d のキーのまま。値のリストにはならない。"
+        ],
+        [
+          "D",
+          "(キー, 値) のペアを並べるのは sorted(d.items()) のとき。sorted(d) はキーだけを並べる。"
+        ]
+      ]
+    },
+    "pyj-0210": {
+      "id": "pyj-0210",
+      "domain": 8,
+      "topic": "namedtuple のインスタンスは変更できない",
+      "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from collections import namedtuple\n\nPoint = namedtuple(\"Point\", [\"x\", \"y\"])\np = Point(1, 2)\n【1】\nprint(\"ok\")"
+      },
+      "choices": [
+        "p = p._replace(x=5)",
+        "x, y = p",
+        "p.x = 5",
+        "d = p._asdict()"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "C"
+      ],
+      "explanation": "namedtuple で作ったクラスのインスタンスはタプルと同じく変更できないので，p.x = 5 のように属性へ代入すると AttributeError になります。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "namedtuple で作ったクラスのインスタンスは**タプルと同じく変更できない**ので，`p.x = 5` のように属性へ代入すると AttributeError になります。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "_replace() は x だけを変えた新しいインスタンスを返す。それを p に入れ直すだけなのでエラーにならない。"
+            ],
+            [
+              "B",
+              "×",
+              "namedtuple はタプルなので，ふつうのタプルと同じようにアンパックできる。"
+            ],
+            [
+              "C",
+              "◯",
+              "namedtuple のインスタンスはタプルと同じく変更できないので，属性への代入は AttributeError になる。これがエラーになる。"
+            ],
+            [
+              "D",
+              "×",
+              "_asdict() はフィールド名をキーにした辞書を返すメソッドで，エラーにならない。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "namedtuple は変更できない。値を変えたものがほしいときは _replace() で新しいインスタンスを作る。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "_replace() は x だけを変えた新しいインスタンスを返す。それを p に入れ直すだけなのでエラーにならない。"
+        ],
+        [
+          "B",
+          "namedtuple はタプルなので，ふつうのタプルと同じようにアンパックできる。"
+        ],
+        [
+          "C",
+          "namedtuple のインスタンスはタプルと同じく変更できないので，属性への代入は AttributeError になる。これがエラーになる。"
+        ],
+        [
+          "D",
+          "_asdict() はフィールド名をキーにした辞書を返すメソッドで，エラーにならない。"
+        ]
+      ]
+    },
+    "pyj-0211": {
+      "id": "pyj-0211",
+      "domain": 8,
+      "topic": "Counter の足し算と引き算",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from collections import Counter\n\na = Counter(x=3, y=1)\nb = Counter(x=1, y=2, z=1)\nprint(a + b, a - b)"
+      },
+      "choices": [
+        "Counter({'x': 4, 'y': 3, 'z': 1}) Counter({'x': 2, 'y': -1, 'z': -1})",
+        "Counter({'x': 4, 'y': 3, 'z': 1}) Counter({'x': 2, 'y': -1})",
+        "Counter({'x': 4, 'y': 3}) Counter({'x': 2})",
+        "Counter({'x': 4, 'y': 3, 'z': 1}) Counter({'x': 2})"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "D"
+      ],
+      "explanation": "Counter どうしの + と - は数を足し引きしたあと，数が 0 以下になったキーを結果から除きます。負の数も残したいときは subtract() メソッドを使います。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "Counter どうしの `+` と `-` は数を足し引きしたあと，**数が 0 以下になったキーを結果から除きます**。負の数も残したいときは `subtract()` メソッドを使います。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "Counter どうしの - は，結果が 0 以下のキーを残さない。負の数を残すのは subtract() メソッド。"
+            ],
+            [
+              "B",
+              "×",
+              "y の -1 も 0 以下なので結果から除かれる。"
+            ],
+            [
+              "C",
+              "×",
+              "+ では片方にしかないキー z も足されて残る。"
+            ],
+            [
+              "D",
+              "◯",
+              "+ は数を足し，- は引いたあと 0 以下になった y と z を除くので，x の 2 だけが残り正しい。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "Counter の + と - の結果には，数が正のキーだけが残る。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "Counter どうしの - は，結果が 0 以下のキーを残さない。負の数を残すのは subtract() メソッド。"
+        ],
+        [
+          "B",
+          "y の -1 も 0 以下なので結果から除かれる。"
+        ],
+        [
+          "C",
+          "+ では片方にしかないキー z も足されて残る。"
+        ],
+        [
+          "D",
+          "+ は数を足し，- は引いたあと 0 以下になった y と z を除くので，x の 2 だけが残り正しい。"
+        ]
+      ]
+    },
+    "pyj-0212": {
+      "id": "pyj-0212",
+      "domain": 8,
+      "topic": "OrderedDict の move_to_end と popitem",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from collections import OrderedDict\n\nod = OrderedDict(a=1, b=2, c=3)\nod.move_to_end(\"a\")\nod.popitem(last=False)\nprint(list(od))"
+      },
+      "choices": [
+        "['c', 'a']",
+        "['b', 'c']",
+        "['a', 'b']",
+        "['b', 'c', 'a']"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "A"
+      ],
+      "explanation": "move_to_end(\"a\") は a を末尾へ移し，popitem(last=False) は先頭の要素を取り除きます。b，c，a の順から b が除かれます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`move_to_end(\"a\")` は a を**末尾**へ移し，`popitem(last=False)` は**先頭**の要素を取り除きます。b，c，a の順から b が除かれます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "move_to_end(\"a\") で b，c，a の順になり，popitem(last=False) が先頭の b を取り除くので正しい。"
+            ],
+            [
+              "B",
+              "×",
+              "popitem(last=False) は末尾ではなく先頭から取り除く。末尾から取り除くのは last=True（既定）のとき。"
+            ],
+            [
+              "C",
+              "×",
+              "move_to_end() は既定で末尾へ移す。先頭へ移すのは last=False を渡したとき。"
+            ],
+            [
+              "D",
+              "×",
+              "popitem() は要素を1つ取り除くので，3つは残らない。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "OrderedDict：move_to_end() は既定で末尾へ，popitem() は既定で末尾から。last=False で先頭側になる。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "move_to_end(\"a\") で b，c，a の順になり，popitem(last=False) が先頭の b を取り除くので正しい。"
+        ],
+        [
+          "B",
+          "popitem(last=False) は末尾ではなく先頭から取り除く。末尾から取り除くのは last=True（既定）のとき。"
+        ],
+        [
+          "C",
+          "move_to_end() は既定で末尾へ移す。先頭へ移すのは last=False を渡したとき。"
+        ],
+        [
+          "D",
+          "popitem() は要素を1つ取り除くので，3つは残らない。"
+        ]
+      ]
+    },
+    "pyj-0213": {
+      "id": "pyj-0213",
+      "domain": 8,
+      "topic": "ChainMap の探す順と書き込み先",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from collections import ChainMap\n\ndefaults = {\"color\": \"red\", \"size\": \"M\"}\nuser = {\"size\": \"L\"}\ncm = ChainMap(user, defaults)\ncm[\"color\"] = \"blue\"\nprint(cm[\"size\"], defaults[\"color\"], user)"
+      },
+      "choices": [
+        "M red {'size': 'L', 'color': 'blue'}",
+        "L red {'size': 'L', 'color': 'blue'}",
+        "L blue {'size': 'L'}",
+        "M blue {'size': 'L'}"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "B"
+      ],
+      "explanation": "ChainMap は前に渡したマッピングから順にキーを探します。書き込みは最初のマッピングだけに行われ，後ろの辞書は変わりません。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "ChainMap は**前に渡したマッピングから順に**キーを探します。書き込みは**最初のマッピングだけ**に行われ，後ろの辞書は変わりません。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "ChainMap は前に渡したマッピングから順に探す。user に size があるので M ではなく L になる。"
+            ],
+            [
+              "B",
+              "◯",
+              "size は先に渡した user から L が見つかり，書き込みは最初の user だけに入るので defaults は red のままで正しい。"
+            ],
+            [
+              "C",
+              "×",
+              "ChainMap への書き込みは最初のマッピング（user）に入る。defaults の color は変わらない。"
+            ],
+            [
+              "D",
+              "×",
+              "探す順も書き込み先も逆にしている。探すのは user から，書き込むのは user。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "ChainMap：読むときは前から順に探す。書く・消すときは最初のマッピングだけが変わる。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "ChainMap は前に渡したマッピングから順に探す。user に size があるので M ではなく L になる。"
+        ],
+        [
+          "B",
+          "size は先に渡した user から L が見つかり，書き込みは最初の user だけに入るので defaults は red のままで正しい。"
+        ],
+        [
+          "C",
+          "ChainMap への書き込みは最初のマッピング（user）に入る。defaults の color は変わらない。"
+        ],
+        [
+          "D",
+          "探す順も書き込み先も逆にしている。探すのは user から，書き込むのは user。"
+        ]
+      ]
+    },
+    "pyj-0214": {
+      "id": "pyj-0214",
+      "domain": 8,
+      "topic": "deque の appendleft と rotate",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from collections import deque\n\nd = deque([1, 2, 3])\nd.appendleft(0)\nd.rotate(1)\nprint(list(d))"
+      },
+      "choices": [
+        "[1, 2, 3, 0]",
+        "[0, 1, 2, 3]",
+        "[2, 3, 0, 1]",
+        "[3, 0, 1, 2]"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "D"
+      ],
+      "explanation": "appendleft() は左端に足します。rotate(n) は n が正のとき要素を右へ n 個回し，右端の要素が左端へ移ります。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`appendleft()` は**左端**に足します。`rotate(n)` は n が正のとき要素を**右へ** n 個回し，右端の要素が左端へ移ります。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "左へ1つ回した結果。左へ回すのは rotate(-1) で，rotate(1) は右へ回す。"
+            ],
+            [
+              "B",
+              "×",
+              "rotate(1) で要素が1つ動くので，appendleft() のあとのままにはならない。"
+            ],
+            [
+              "C",
+              "×",
+              "右へ2つ回した結果。rotate(1) は1つだけ回す。"
+            ],
+            [
+              "D",
+              "◯",
+              "appendleft(0) で [0, 1, 2, 3] になり，rotate(1) で右へ1つ回して右端の 3 が左端へ移るので正しい。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "deque.rotate(n)：n が正なら右へ，負なら左へ回す。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "左へ1つ回した結果。左へ回すのは rotate(-1) で，rotate(1) は右へ回す。"
+        ],
+        [
+          "B",
+          "rotate(1) で要素が1つ動くので，appendleft() のあとのままにはならない。"
+        ],
+        [
+          "C",
+          "右へ2つ回した結果。rotate(1) は1つだけ回す。"
+        ],
+        [
+          "D",
+          "appendleft(0) で [0, 1, 2, 3] になり，rotate(1) で右へ1つ回して右端の 3 が左端へ移るので正しい。"
+        ]
+      ]
+    },
+    "pyj-0215": {
+      "id": "pyj-0215",
+      "domain": 8,
+      "topic": "Enum と IntEnum の整数との比べ方",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from enum import Enum, IntEnum\n\nclass Color(Enum):\n    RED = 1\n\nclass Level(IntEnum):\n    LOW = 1\n\nprint(Color.RED == 1, Level.LOW == 1, Level.LOW + 1)"
+      },
+      "choices": [
+        "False True 2",
+        "True True 2",
+        "False False 2",
+        "True False 2"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "A"
+      ],
+      "explanation": "Enum のメンバーはほかの型の値と等しくなりません。IntEnum のメンバーは int でもあるので，整数と比べたり計算したりできます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "Enum のメンバーは**ほかの型の値と等しくなりません**。IntEnum のメンバーは int でもあるので，整数と比べたり計算したりできます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "Enum のメンバーは整数 1 と等しくならず，IntEnum のメンバーは int として比べたり計算したりできるので正しい。"
+            ],
+            [
+              "B",
+              "×",
+              "Enum のメンバーは，値が 1 でも整数 1 とは等しくならない。値と比べるなら Color.RED.value == 1 と書く。"
+            ],
+            [
+              "C",
+              "×",
+              "IntEnum のメンバーは int でもあるので，整数 1 と等しい。"
+            ],
+            [
+              "D",
+              "×",
+              "Enum と IntEnum の動きを逆にしている。整数と等しくなるのは IntEnum のほう。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "Enum を値と比べるなら .value を使う。IntEnum は int として比べ・計算できる。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "Enum のメンバーは整数 1 と等しくならず，IntEnum のメンバーは int として比べたり計算したりできるので正しい。"
+        ],
+        [
+          "B",
+          "Enum のメンバーは，値が 1 でも整数 1 とは等しくならない。値と比べるなら Color.RED.value == 1 と書く。"
+        ],
+        [
+          "C",
+          "IntEnum のメンバーは int でもあるので，整数 1 と等しい。"
+        ],
+        [
+          "D",
+          "Enum と IntEnum の動きを逆にしている。整数と等しくなるのは IntEnum のほう。"
+        ]
+      ]
+    },
+    "pyj-0216": {
+      "id": "pyj-0216",
+      "domain": 8,
+      "topic": "Enum の同じ値のメンバー（別名）",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from enum import Enum\n\nclass Status(Enum):\n    ACTIVE = 1\n    RUNNING = 1\n    STOPPED = 2\n\nprint([s.name for s in Status], Status.RUNNING.name)"
+      },
+      "choices": [
+        "['ACTIVE', 'RUNNING', 'STOPPED'] RUNNING",
+        "['ACTIVE', 'RUNNING', 'STOPPED'] ACTIVE",
+        "['ACTIVE', 'STOPPED'] ACTIVE",
+        "['RUNNING', 'STOPPED'] RUNNING"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "C"
+      ],
+      "explanation": "同じ値のメンバーを2つ書くと，後のものは最初のメンバーの別名（エイリアス）になります。繰り返しでは別名は出てこず，Status.RUNNING は Status.ACTIVE そのものです。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "同じ値のメンバーを2つ書くと，後のものは**最初のメンバーの別名（エイリアス）**になります。繰り返しでは別名は出てこず，`Status.RUNNING` は `Status.ACTIVE` そのものです。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "同じ値の2つめのメンバーは独立したメンバーにならず，最初のメンバーの別名になる。"
+            ],
+            [
+              "B",
+              "×",
+              "別名は Enum を繰り返したときに出てこない。"
+            ],
+            [
+              "C",
+              "◯",
+              "RUNNING は ACTIVE の別名になるので，繰り返しには出てこず，Status.RUNNING の name も ACTIVE になるので正しい。"
+            ],
+            [
+              "D",
+              "×",
+              "残るのは最初に書いた ACTIVE で，後から書いた RUNNING が別名になる。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "Enum で同じ値を書くと，後のものは最初のメンバーの別名。別名を許さないときは @unique を付ける。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "同じ値の2つめのメンバーは独立したメンバーにならず，最初のメンバーの別名になる。"
+        ],
+        [
+          "B",
+          "別名は Enum を繰り返したときに出てこない。"
+        ],
+        [
+          "C",
+          "RUNNING は ACTIVE の別名になるので，繰り返しには出てこず，Status.RUNNING の name も ACTIVE になるので正しい。"
+        ],
+        [
+          "D",
+          "残るのは最初に書いた ACTIVE で，後から書いた RUNNING が別名になる。"
+        ]
+      ]
+    },
+    "pyj-0217": {
+      "id": "pyj-0217",
+      "domain": 8,
+      "topic": "Flag の組み合わせと in",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from enum import Flag, auto\n\nclass Perm(Flag):\n    R = auto()\n    W = auto()\n    X = auto()\n\np = Perm.R | Perm.W\nprint(Perm.W in p, Perm.X in p, p.value)"
+      },
+      "choices": [
+        "True False 2",
+        "True False 3",
+        "False False 3",
+        "True True 7"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "B"
+      ],
+      "explanation": "Flag の auto() は 1，2，4 のような2のべきを割り当てます。| でまとめたものに in を使うと，そのフラグを含むかが分かります。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "Flag の `auto()` は **1，2，4 のような2のべき**を割り当てます。`|` でまとめたものに `in` を使うと，そのフラグを**含むか**が分かります。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "p の値は R と W を合わせた値。Flag の auto() は 1，2，4 を割り当てるので 1 | 2 で 3 になる。"
+            ],
+            [
+              "B",
+              "◯",
+              "R は 1，W は 2 になり，p は R と W を含み X を含まないので，値は 1 と 2 を合わせた 3 になり正しい。"
+            ],
+            [
+              "C",
+              "×",
+              "in は，そのフラグが p に含まれるかを調べる。W は含まれるので True になる。"
+            ],
+            [
+              "D",
+              "×",
+              "p は R と W だけをまとめたもので，X（4）は含まない。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "Flag：auto() は 1，2，4，…。| でまとめ，in で含むかを調べる。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "p の値は R と W を合わせた値。Flag の auto() は 1，2，4 を割り当てるので 1 | 2 で 3 になる。"
+        ],
+        [
+          "B",
+          "R は 1，W は 2 になり，p は R と W を含み X を含まないので，値は 1 と 2 を合わせた 3 になり正しい。"
+        ],
+        [
+          "C",
+          "in は，そのフラグが p に含まれるかを調べる。W は含まれるので True になる。"
+        ],
+        [
+          "D",
+          "p は R と W だけをまとめたもので，X（4）は含まない。"
+        ]
+      ]
+    },
+    "pyj-0218": {
+      "id": "pyj-0218",
+      "domain": 8,
+      "topic": "StrEnum と auto() の値",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from enum import StrEnum, auto\n\nclass Mode(StrEnum):\n    READ = auto()\n    WRITE = auto()\n\nprint(Mode.WRITE.value, Mode.READ == \"read\", Mode.READ.upper())"
+      },
+      "choices": [
+        "2 False READ",
+        "WRITE True READ",
+        "write False READ",
+        "write True READ"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "D"
+      ],
+      "explanation": "StrEnum で auto() を使うと，値はメンバーの名前を小文字にした文字列になります。メンバーは str でもあるので，文字列と比べたり str のメソッドを使ったりできます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "StrEnum で `auto()` を使うと，値は**メンバーの名前を小文字にした文字列**になります。メンバーは str でもあるので，文字列と比べたり str のメソッドを使ったりできます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "Enum の auto() なら 1，2 になるが，StrEnum の auto() は名前を小文字にした文字列を値にする。"
+            ],
+            [
+              "B",
+              "×",
+              "値は名前そのままではなく，小文字にした \"write\" になる。"
+            ],
+            [
+              "C",
+              "×",
+              "StrEnum のメンバーは str でもあるので，値が \"read\" の Mode.READ は \"read\" と等しい。"
+            ],
+            [
+              "D",
+              "◯",
+              "StrEnum の auto() は名前を小文字にした文字列を値にし，メンバーは str でもあるので比べたり upper() を使ったりでき正しい。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "StrEnum の auto() は名前の小文字。メンバーは str として使える。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "Enum の auto() なら 1，2 になるが，StrEnum の auto() は名前を小文字にした文字列を値にする。"
+        ],
+        [
+          "B",
+          "値は名前そのままではなく，小文字にした \"write\" になる。"
+        ],
+        [
+          "C",
+          "StrEnum のメンバーは str でもあるので，値が \"read\" の Mode.READ は \"read\" と等しい。"
+        ],
+        [
+          "D",
+          "StrEnum の auto() は名前を小文字にした文字列を値にし，メンバーは str でもあるので比べたり upper() を使ったりでき正しい。"
+        ]
+      ]
+    },
+    "pyj-0219": {
+      "id": "pyj-0219",
+      "domain": 8,
+      "topic": "chain.from_iterable で入れ子をつなぐ",
+      "question": "次のコードの実行結果が「[1, 2, 3, 4, 5]」になるとき，【1】に入るものとして正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from itertools import chain\n\nrows = [[1, 2], [3], [4, 5]]\nprint(list(【1】))"
+      },
+      "choices": [
+        "chain.from_iterable(rows)",
+        "chain.from_iterable([rows])",
+        "chain.from_iterable(*rows)",
+        "chain.from_iterable(rows[1:])"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "A"
+      ],
+      "explanation": "chain.from_iterable(rows) は，rows から取り出した各リストの要素を順につなげて返します。開かれるのは渡したものの1段めだけなので，[rows] のように包むと中のリストがそのまま出てきます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`chain.from_iterable(rows)` は，rows から取り出した**各リストの要素を順につなげて**返します。開かれるのは**渡したものの1段めだけ**なので，`[rows]` のように包むと中のリストがそのまま出てきます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "rows の中の各リストの要素を順につなげるので，[1, 2, 3, 4, 5] になり正しい。"
+            ],
+            [
+              "B",
+              "×",
+              "rows を1つだけ入れたリストを渡すので，開かれるのは外側だけで，中のリストがそのまま出て [[1, 2], [3], [4, 5]] になる。"
+            ],
+            [
+              "C",
+              "×",
+              "`*rows` で3つの引数を渡すことになる。from_iterable() は引数を1つだけ受け取るので TypeError になる。"
+            ],
+            [
+              "D",
+              "×",
+              "rows[1:] は最初の [1, 2] を除いた部分なので，[3, 4, 5] になる。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "chain(a, b) は引数を順につなぐ。リストのリストをつなぐときは chain.from_iterable(rows)。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "rows の中の各リストの要素を順につなげるので，[1, 2, 3, 4, 5] になり正しい。"
+        ],
+        [
+          "B",
+          "rows を1つだけ入れたリストを渡すので，開かれるのは外側だけで，中のリストがそのまま出て [[1, 2], [3], [4, 5]] になる。"
+        ],
+        [
+          "C",
+          "`*rows` で3つの引数を渡すことになる。from_iterable() は引数を1つだけ受け取るので TypeError になる。"
+        ],
+        [
+          "D",
+          "rows[1:] は最初の [1, 2] を除いた部分なので，[3, 4, 5] になる。"
+        ]
+      ]
+    },
+    "pyj-0220": {
+      "id": "pyj-0220",
+      "domain": 8,
+      "topic": "count と islice で無限の並びから取り出す",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from itertools import count, islice\n\nevens = (n for n in count(10) if n % 2 == 0)\nprint(list(islice(evens, 1, 4)))"
+      },
+      "choices": [
+        "[10, 12, 14]",
+        "[12, 14, 16, 18]",
+        "[12, 14, 16]",
+        "[10, 12, 14, 16]"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "C"
+      ],
+      "explanation": "count(10) は 10 から1ずつ終わりなく数を作ります。islice(it, 1, 4) はスライスの [1:4] と同じく，番号 1〜3 の3つだけを取り出すので，無限に続くイテレーターにも使えます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`count(10)` は 10 から1ずつ**終わりなく**数を作ります。`islice(it, 1, 4)` はスライスの `[1:4]` と同じく，**番号 1〜3 の3つ**だけを取り出すので，無限に続くイテレーターにも使えます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "start の 1 で最初の 10 が飛ばされる。[10, 12, 14] は islice(evens, 3) の結果。"
+            ],
+            [
+              "B",
+              "×",
+              "stop の 4 は含まない。スライスの [1:4] と同じく3つだけ取り出す。"
+            ],
+            [
+              "C",
+              "◯",
+              "evens は 10，12，14，… と続き，islice(evens, 1, 4) は番号 1〜3 の3つを取り出すので正しい。"
+            ],
+            [
+              "D",
+              "×",
+              "start の 1 と stop の 4 の両方を読み違えている。番号 1 から 3 までの3つになる。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "islice(it, start, stop) はスライスと同じ範囲を取り出す。無限のイテレーターにも使える（負の数は使えない）。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "start の 1 で最初の 10 が飛ばされる。[10, 12, 14] は islice(evens, 3) の結果。"
+        ],
+        [
+          "B",
+          "stop の 4 は含まない。スライスの [1:4] と同じく3つだけ取り出す。"
+        ],
+        [
+          "C",
+          "evens は 10，12，14，… と続き，islice(evens, 1, 4) は番号 1〜3 の3つを取り出すので正しい。"
+        ],
+        [
+          "D",
+          "start の 1 と stop の 4 の両方を読み違えている。番号 1 から 3 までの3つになる。"
+        ]
+      ]
+    },
+    "pyj-0221": {
+      "id": "pyj-0221",
+      "domain": 8,
+      "topic": "accumulate の func と initial",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from itertools import accumulate\nimport operator\n\nprint(list(accumulate([1, 2, 3, 4], operator.mul, initial=10)))"
+      },
+      "choices": [
+        "[10, 20, 60, 240]",
+        "[10, 10, 20, 60, 240]",
+        "[10, 11, 13, 16, 20]",
+        "[1, 2, 6, 24]"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "B"
+      ],
+      "explanation": "accumulate() は途中までの計算の結果を順に返します。func に operator.mul を渡すと掛け算になり，initial を渡すとその値が最初の要素として出力に入ります。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`accumulate()` は途中までの計算の結果を順に返します。func に `operator.mul` を渡すと掛け算になり，`initial` を渡すと**その値が最初の要素として出力に入ります**。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "initial を渡すと，その値も最初の要素として出力に入る。要素は5つになる。"
+            ],
+            [
+              "B",
+              "◯",
+              "最初に initial の 10 が出て，そのあと 10×1，10×2，20×3，60×4 と掛けた結果が続くので正しい。"
+            ],
+            [
+              "C",
+              "×",
+              "足し算で計算した結果。func に operator.mul を渡しているので掛け算になる。"
+            ],
+            [
+              "D",
+              "×",
+              "initial を使わずに掛けた結果。initial=10 から計算が始まる。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "accumulate(it, func, initial=x)：x から始めて func で順に計算した途中の結果を返す。x 自身も最初に出る。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "initial を渡すと，その値も最初の要素として出力に入る。要素は5つになる。"
+        ],
+        [
+          "B",
+          "最初に initial の 10 が出て，そのあと 10×1，10×2，20×3，60×4 と掛けた結果が続くので正しい。"
+        ],
+        [
+          "C",
+          "足し算で計算した結果。func に operator.mul を渡しているので掛け算になる。"
+        ],
+        [
+          "D",
+          "initial を使わずに掛けた結果。initial=10 から計算が始まる。"
+        ]
+      ]
+    },
+    "pyj-0222": {
+      "id": "pyj-0222",
+      "domain": 8,
+      "topic": "batched で n 個ずつに分ける",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from itertools import batched\n\nprint(list(batched(\"ABCDEFG\", 3)))"
+      },
+      "choices": [
+        "[('A', 'B', 'C'), ('D', 'E', 'F')]",
+        "['ABC', 'DEF', 'G']",
+        "[('A', 'B', 'C'), ('D', 'E', 'F'), ('G', None, None)]",
+        "[('A', 'B', 'C'), ('D', 'E', 'F'), ('G',)]"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "D"
+      ],
+      "explanation": "batched(it, n) は要素を n 個ずつのタプルに分けます。最後の組は n 個に足りなくても，残った要素だけのタプルとして出てきます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`batched(it, n)` は要素を **n 個ずつのタプル**に分けます。最後の組は n 個に足りなくても，**残った要素だけのタプル**として出てきます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "n 個に足りない最後の組も捨てずに出てくる。"
+            ],
+            [
+              "B",
+              "×",
+              "batched() が返すのは文字列ではなくタプル。"
+            ],
+            [
+              "C",
+              "×",
+              "足りない分を埋めることはしない。None で埋めて長さをそろえるのは zip_longest() のような動き。"
+            ],
+            [
+              "D",
+              "◯",
+              "3個ずつのタプルに分け，最後は残った G だけのタプルになるので正しい。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "batched(it, n) は n 個ずつのタプル。最後は短くてもよい（strict=True なら足りないと ValueError）。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "n 個に足りない最後の組も捨てずに出てくる。"
+        ],
+        [
+          "B",
+          "batched() が返すのは文字列ではなくタプル。"
+        ],
+        [
+          "C",
+          "足りない分を埋めることはしない。None で埋めて長さをそろえるのは zip_longest() のような動き。"
+        ],
+        [
+          "D",
+          "3個ずつのタプルに分け，最後は残った G だけのタプルになるので正しい。"
+        ]
+      ]
+    },
+    "pyj-0223": {
+      "id": "pyj-0223",
+      "domain": 8,
+      "topic": "copy.replace で一部を変えたものを作る",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "import copy\nfrom dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass User:\n    name: str\n    age: int\n\nu = User(\"guest\", 20)\nv = copy.replace(u, age=21)\nprint(v, u.age, v is u)"
+      },
+      "choices": [
+        "User(name='guest', age=21) 20 False",
+        "User(name='guest', age=21) 21 True",
+        "User(name='guest', age=21) 21 False",
+        "User(name='guest', age=20) 20 False"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "A"
+      ],
+      "explanation": "copy.replace()（3.13 で追加）は，指定したフィールドだけを変えた新しいオブジェクトを作ります。元のオブジェクトは変わらないので，frozen の dataclass にも使えます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`copy.replace()`（3.13 で追加）は，**指定したフィールドだけを変えた新しいオブジェクト**を作ります。元のオブジェクトは変わらないので，frozen の dataclass にも使えます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "copy.replace() は age だけを変えた新しいオブジェクトを作り，u は変わらないので正しい。"
+            ],
+            [
+              "B",
+              "×",
+              "copy.replace() は元のオブジェクトを書きかえず，新しいオブジェクトを返す。frozen の u は変えられない。"
+            ],
+            [
+              "C",
+              "×",
+              "v は新しいオブジェクトなので，u.age は 20 のまま。"
+            ],
+            [
+              "D",
+              "×",
+              "age=21 を渡しているので，v の age は 21 になる。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "copy.replace(obj, 名前=値) は一部を変えた新しいオブジェクトを返す（dataclass・namedtuple・datetime などで使える）。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "copy.replace() は age だけを変えた新しいオブジェクトを作り，u は変わらないので正しい。"
+        ],
+        [
+          "B",
+          "copy.replace() は元のオブジェクトを書きかえず，新しいオブジェクトを返す。frozen の u は変えられない。"
+        ],
+        [
+          "C",
+          "v は新しいオブジェクトなので，u.age は 20 のまま。"
+        ],
+        [
+          "D",
+          "age=21 を渡しているので，v の age は 21 になる。"
+        ]
+      ]
+    },
+    "pyj-0224": {
+      "id": "pyj-0224",
+      "domain": 8,
+      "topic": "deepcopy は同じオブジェクトを1回だけコピーする",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "import copy\n\na = [1]\nx = [a, a]\ny = copy.deepcopy(x)\ny[0].append(2)\nprint(y, x[0] is x[1], y[0] is y[1])"
+      },
+      "choices": [
+        "[[1, 2], [1]] True False",
+        "[[1, 2], [1, 2]] False False",
+        "[[1, 2], [1, 2]] True True",
+        "[[1], [1]] True True"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "C"
+      ],
+      "explanation": "deepcopy() は，コピーの途中で同じオブジェクトに2回出会うと，1回めに作ったコピーを使い回します（memo という辞書で覚えています）。そのため y の中でも2つの要素は同じリストを指します。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`deepcopy()` は，コピーの途中で**同じオブジェクトに2回出会うと，1回めに作ったコピーを使い回します**（memo という辞書で覚えています）。そのため y の中でも2つの要素は同じリストを指します。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "deepcopy() は，同じオブジェクトに2回出会うと1回めのコピーを使う。y[0] と y[1] は別のリストにならない。"
+            ],
+            [
+              "B",
+              "×",
+              "x[0] と x[1] はどちらも a そのものなので，x[0] is x[1] は True。"
+            ],
+            [
+              "C",
+              "◯",
+              "deepcopy() は同じ a を1回だけコピーして使い回すので，y の2つの要素も同じリストを指し，両方に 2 が入って正しい。"
+            ],
+            [
+              "D",
+              "×",
+              "y[0].append(2) で y の中のリストに 2 が足される。コピーなので変わらないのは x のほう。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "deepcopy() は元の「同じものを指す」関係をコピーでも保つ。x は変わらない。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "deepcopy() は，同じオブジェクトに2回出会うと1回めのコピーを使う。y[0] と y[1] は別のリストにならない。"
+        ],
+        [
+          "B",
+          "x[0] と x[1] はどちらも a そのものなので，x[0] is x[1] は True。"
+        ],
+        [
+          "C",
+          "deepcopy() は同じ a を1回だけコピーして使い回すので，y の2つの要素も同じリストを指し，両方に 2 が入って正しい。"
+        ],
+        [
+          "D",
+          "y[0].append(2) で y の中のリストに 2 が足される。コピーなので変わらないのは x のほう。"
+        ]
+      ]
+    },
+    "pyj-0225": {
+      "id": "pyj-0225",
+      "domain": 4,
+      "topic": "self.x += 1 とクラス変数",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "class Clicker:\n    count = 0\n\n    def up(self):\n        self.count += 1\n\na = Clicker()\na.up()\na.up()\nb = Clicker()\nprint(a.count, b.count, Clicker.count)"
+      },
+      "choices": [
+        "2 2 2",
+        "2 0 0",
+        "0 0 0",
+        "2 0 2"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "B"
+      ],
+      "explanation": "self.count += 1 は，self.count = self.count + 1 と同じです。右の self.count はクラス変数の 0 を読みますが，代入はインスタンスの属性を新しく作ります。クラス変数は 0 のままです。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`self.count += 1` は，`self.count = self.count + 1` と同じです。右の `self.count` はクラス変数の 0 を読みますが，**代入はインスタンスの属性を新しく作ります**。クラス変数は 0 のままです。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "self.count への代入は，クラス変数を変えずに a のインスタンスの属性を作る。"
+            ],
+            [
+              "B",
+              "◯",
+              "self.count += 1 の代入で a にインスタンスの属性 count ができ，クラス変数は 0 のままなので，b と Clicker は 0 になり正しい。"
+            ],
+            [
+              "C",
+              "×",
+              "a.count はインスタンスの属性になり，2回の up() で 2 になる。"
+            ],
+            [
+              "D",
+              "×",
+              "クラス変数 Clicker.count は一度も書きかえられていないので 0 のまま。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "self.名前 への代入は，いつもインスタンスの属性を作る（クラス変数は変わらない）。クラス変数を変えるなら クラス名.名前 に代入する。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "self.count への代入は，クラス変数を変えずに a のインスタンスの属性を作る。"
+        ],
+        [
+          "B",
+          "self.count += 1 の代入で a にインスタンスの属性 count ができ，クラス変数は 0 のままなので，b と Clicker は 0 になり正しい。"
+        ],
+        [
+          "C",
+          "a.count はインスタンスの属性になり，2回の up() で 2 になる。"
+        ],
+        [
+          "D",
+          "クラス変数 Clicker.count は一度も書きかえられていないので 0 のまま。"
+        ]
+      ]
+    },
+    "pyj-0226": {
+      "id": "pyj-0226",
+      "domain": 4,
+      "topic": "名前の先頭の __ と名前修飾",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "class Box:\n    def __init__(self):\n        self.__secret = 1\n        self._hint = 2\n\nb = Box()\nprint(hasattr(b, \"__secret\"), hasattr(b, \"_hint\"), b._Box__secret)"
+      },
+      "choices": [
+        "True True 1",
+        "False False 1",
+        "True False 1",
+        "False True 1"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "D"
+      ],
+      "explanation": "クラスの中で __secret のように先頭に _ を2つ付けた名前は，_Box__secret という名前に変えられます（名前修飾）。_hint のように _ が1つの名前は変えられず，そのまま使えます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "クラスの中で `__secret` のように**先頭に _ を2つ**付けた名前は，`_Box__secret` という名前に変えられます（名前修飾）。`_hint` のように _ が1つの名前は変えられず，そのまま使えます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "クラスの中の __secret は _Box__secret に変えられるので，\"__secret\" という名前の属性はない。"
+            ],
+            [
+              "B",
+              "×",
+              "_ が1つの名前は，使わないでほしいという慣習の印で，名前は変えられない。hasattr(b, \"_hint\") は True。"
+            ],
+            [
+              "C",
+              "×",
+              "名前が変わるのは _ が2つの __secret のほう。_hint はそのまま使える。"
+            ],
+            [
+              "D",
+              "◯",
+              "__secret は _Box__secret という名前に変えられ，_hint はそのまま残るので正しい。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "__名前 は _クラス名__名前 に変わる（名前修飾）。_名前 は慣習の印だけで，名前は変わらない。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "クラスの中の __secret は _Box__secret に変えられるので，\"__secret\" という名前の属性はない。"
+        ],
+        [
+          "B",
+          "_ が1つの名前は，使わないでほしいという慣習の印で，名前は変えられない。hasattr(b, \"_hint\") は True。"
+        ],
+        [
+          "C",
+          "名前が変わるのは _ が2つの __secret のほう。_hint はそのまま使える。"
+        ],
+        [
+          "D",
+          "__secret は _Box__secret という名前に変えられ，_hint はそのまま残るので正しい。"
+        ]
+      ]
+    },
+    "pyj-0227": {
+      "id": "pyj-0227",
+      "domain": 4,
+      "topic": "setter のない property への代入",
+      "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "class Square:\n    def __init__(self, side):\n        self.side = side\n\n    @property\n    def area(self):\n        return self.side ** 2\n\ns = Square(3)\n【1】\nprint(s.area)"
+      },
+      "choices": [
+        "s.area = 10",
+        "s.side = 5",
+        "print(s.area + 1)",
+        "a = s.area"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "A"
+      ],
+      "explanation": "@property だけを付けたメソッドは，読み出し専用の属性になります。setter を定義していないので，s.area = 10 と代入すると AttributeError になります。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`@property` だけを付けたメソッドは，**読み出し専用の属性**になります。setter を定義していないので，`s.area = 10` と代入すると AttributeError になります。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "area は setter のない property なので，代入すると AttributeError になる。これがエラーになる。"
+            ],
+            [
+              "B",
+              "×",
+              "side はふつうのインスタンスの属性なので，代入できる。そのあとの s.area は 25 になる。"
+            ],
+            [
+              "C",
+              "×",
+              "s.area は () を付けずに読むと 9 になり，1 を足して 10 を出力する。"
+            ],
+            [
+              "D",
+              "×",
+              "property は読み出しはできるので，a に 9 が入るだけでエラーにならない。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "property は setter を定義しないと読み出し専用。代入できるようにするには @area.setter を書く。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "area は setter のない property なので，代入すると AttributeError になる。これがエラーになる。"
+        ],
+        [
+          "B",
+          "side はふつうのインスタンスの属性なので，代入できる。そのあとの s.area は 25 になる。"
+        ],
+        [
+          "C",
+          "s.area は () を付けずに読むと 9 になり，1 を足して 10 を出力する。"
+        ],
+        [
+          "D",
+          "property は読み出しはできるので，a に 9 が入るだけでエラーにならない。"
+        ]
+      ]
+    },
+    "pyj-0228": {
+      "id": "pyj-0228",
+      "domain": 4,
+      "topic": "__eq__ だけを定義したクラスと set",
+      "question": "次のコードを実行したときの結果として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "class P:\n    def __init__(self, x):\n        self.x = x\n\n    def __eq__(self, other):\n        return self.x == other.x\n\nprint(P(1) == P(1))\nprint(len({P(1), P(1)}))"
+      },
+      "choices": [
+        "True と 1 を出力して，正常に終わる。",
+        "True と 2 を出力して，正常に終わる。",
+        "True のあと，TypeError で止まる。",
+        "False と 2 を出力して，正常に終わる。"
+      ],
+      "answerCount": 1,
+      "answer": [
+        "C"
+      ],
+      "explanation": "__eq__() だけを定義して __hash__() を定義しないクラスは，__hash__ が None になり，ハッシュ化できなくなります。そのインスタンスを set に入れようとすると TypeError になります。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`__eq__()` だけを定義して `__hash__()` を定義しないクラスは，**`__hash__` が None になり，ハッシュ化できなくなります**。そのインスタンスを set に入れようとすると TypeError になります。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "等しいと判定されても，ハッシュ化できないインスタンスは set に入れられない。"
+            ],
+            [
+              "B",
+              "×",
+              "__eq__() を定義すると，親から受けつぐ __hash__() が使えなくなる。2つの要素の set は作れない。"
+            ],
+            [
+              "C",
+              "◯",
+              "__eq__() だけを定義すると __hash__ が None になり，set に入れられないので，2行めで TypeError になり正しい。"
+            ],
+            [
+              "D",
+              "×",
+              "__eq__() で x どうしを比べるので，1行めは True になる。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "__eq__ を定義したクラスを set の要素や辞書のキーに使うなら，__hash__ も定義する。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "等しいと判定されても，ハッシュ化できないインスタンスは set に入れられない。"
+        ],
+        [
+          "B",
+          "__eq__() を定義すると，親から受けつぐ __hash__() が使えなくなる。2つの要素の set は作れない。"
+        ],
+        [
+          "C",
+          "__eq__() だけを定義すると __hash__ が None になり，set に入れられないので，2行めで TypeError になり正しい。"
+        ],
+        [
+          "D",
+          "__eq__() で x どうしを比べるので，1行めは True になる。"
+        ]
+      ]
+    },
+    "pyj-0229": {
+      "id": "pyj-0229",
+      "domain": 4,
+      "topic": "メソッドの上書きと super() での呼び出し",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "class Base:\n    def greet(self):\n        return \"base\"\n\nclass Child(Base):\n    def greet(self):\n        return \"child+\" + super().greet()\n\nclass GrandChild(Child):\n    pass\n\nprint(GrandChild().greet(), Base().greet())"
+      },
+      "choices": [
+        "base base",
+        "child+base base",
+        "child+base child+base",
+        "child base"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "B"
+      ],
+      "explanation": "GrandChild は greet() を定義していないので，継承の上で近い Child の greet() が使われます。Child の greet() は super().greet() で Base の greet() を呼び，結果をつなげます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "GrandChild は greet() を定義していないので，**継承の上で近い Child の greet()** が使われます。Child の greet() は `super().greet()` で Base の greet() を呼び，結果をつなげます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "GrandChild にいちばん近い greet() は Child のもの。Base の greet() がそのまま使われるわけではない。"
+            ],
+            [
+              "B",
+              "◯",
+              "GrandChild は Child の greet() を受けつぎ，その中の super().greet() が Base の greet() を呼ぶので正しい。"
+            ],
+            [
+              "C",
+              "×",
+              "子のクラスで上書きしても，親の Base の greet() は変わらない。Base().greet() は base。"
+            ],
+            [
+              "D",
+              "×",
+              "Child の greet() は，super().greet() の結果をつなげて返す。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "メソッドは MRO の順（子 → 親）に探す。super() は次のクラスのメソッドを呼ぶ。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "GrandChild にいちばん近い greet() は Child のもの。Base の greet() がそのまま使われるわけではない。"
+        ],
+        [
+          "B",
+          "GrandChild は Child の greet() を受けつぎ，その中の super().greet() が Base の greet() を呼ぶので正しい。"
+        ],
+        [
+          "C",
+          "子のクラスで上書きしても，親の Base の greet() は変わらない。Base().greet() は base。"
+        ],
+        [
+          "D",
+          "Child の greet() は，super().greet() の結果をつなげて返す。"
+        ]
+      ]
+    },
+    "pyj-0230": {
+      "id": "pyj-0230",
+      "domain": 4,
+      "topic": "frozen の dataclass でできること",
+      "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from dataclasses import dataclass, replace\n\n@dataclass(frozen=True)\nclass Point:\n    x: int\n    y: int\n\np = Point(1, 2)\n【1】\nprint(\"ok\")"
+      },
+      "choices": [
+        "q = replace(p, x=10)",
+        "s = {p, Point(1, 2)}",
+        "t = p == Point(1, 2)",
+        "p.x = 10"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "D"
+      ],
+      "explanation": "frozen=True の dataclass は，作ったあとにフィールドへ代入すると FrozenInstanceError になります。かわりに eq=True（既定）と合わせて __hash__() が作られるので，set に入れられます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`frozen=True` の dataclass は，作ったあとにフィールドへ代入すると **FrozenInstanceError** になります。かわりに `eq=True`（既定）と合わせて `__hash__()` が作られるので，set に入れられます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "replace() は x を変えた新しいインスタンスを作るので，frozen でもエラーにならない。"
+            ],
+            [
+              "B",
+              "×",
+              "frozen=True と eq=True（既定）のときは __hash__() が作られるので，set に入れられる。"
+            ],
+            [
+              "C",
+              "×",
+              "eq=True（既定）で __eq__() が作られ，フィールドを比べて True になる。"
+            ],
+            [
+              "D",
+              "◯",
+              "frozen=True の dataclass はフィールドに代入できず，FrozenInstanceError になる。これがエラーになる。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "frozen=True：代入すると FrozenInstanceError。ハッシュ化できるので set や辞書のキーに使える。変えたものは replace() で作る。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "replace() は x を変えた新しいインスタンスを作るので，frozen でもエラーにならない。"
+        ],
+        [
+          "B",
+          "frozen=True と eq=True（既定）のときは __hash__() が作られるので，set に入れられる。"
+        ],
+        [
+          "C",
+          "eq=True（既定）で __eq__() が作られ，フィールドを比べて True になる。"
+        ],
+        [
+          "D",
+          "frozen=True の dataclass はフィールドに代入できず，FrozenInstanceError になる。これがエラーになる。"
+        ]
+      ]
+    },
+    "pyj-0231": {
+      "id": "pyj-0231",
+      "domain": 4,
+      "topic": "field(init=False) と __post_init__",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from dataclasses import dataclass, field\n\n@dataclass\nclass Rect:\n    w: int\n    h: int\n    area: int = field(init=False)\n\n    def __post_init__(self):\n        self.area = self.w * self.h\n\nprint(Rect(2, 3))"
+      },
+      "choices": [
+        "Rect(w=2, h=3, area=6)",
+        "Rect(w=2, h=3)",
+        "Rect(w=2, h=3, area=0)",
+        "Rect(2, 3, 6)"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "A"
+      ],
+      "explanation": "field(init=False) のフィールドは __init__() の引数にならず，__post_init__() の中で値を入れられます。__repr__() には，init=False のフィールドも出ます（repr=True が既定のため）。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`field(init=False)` のフィールドは `__init__()` の引数にならず，`__post_init__()` の中で値を入れられます。`__repr__()` には，**init=False のフィールドも出ます**（repr=True が既定のため）。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "area は __init__() の引数にならず，__post_init__() で 6 が入り，repr にも出るので正しい。"
+            ],
+            [
+              "B",
+              "×",
+              "init=False は __init__() の引数にしないだけで，repr には出る。repr から外すのは repr=False。"
+            ],
+            [
+              "C",
+              "×",
+              "__post_init__() は __init__() の最後に呼ばれ，area に w×h の 6 を入れる。"
+            ],
+            [
+              "D",
+              "×",
+              "dataclass が作る __repr__() は，フィールドの名前=値 の形で出す。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "__post_init__() は，dataclass が作る __init__() の最後に呼ばれる。ほかのフィールドから計算する値を入れるのに使う。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "area は __init__() の引数にならず，__post_init__() で 6 が入り，repr にも出るので正しい。"
+        ],
+        [
+          "B",
+          "init=False は __init__() の引数にしないだけで，repr には出る。repr から外すのは repr=False。"
+        ],
+        [
+          "C",
+          "__post_init__() は __init__() の最後に呼ばれ，area に w×h の 6 を入れる。"
+        ],
+        [
+          "D",
+          "dataclass が作る __repr__() は，フィールドの名前=値 の形で出す。"
+        ]
+      ]
+    },
+    "pyj-0232": {
+      "id": "pyj-0232",
+      "domain": 4,
+      "topic": "vars() と callable()",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "class Item:\n    kind = \"tool\"\n\n    def __init__(self, name):\n        self.name = name\n\ni = Item(\"pen\")\ni.price = 100\nprint(vars(i), callable(i), callable(Item))"
+      },
+      "choices": [
+        "{'kind': 'tool', 'name': 'pen', 'price': 100} False True",
+        "{'name': 'pen'} False True",
+        "{'name': 'pen', 'price': 100} False True",
+        "{'name': 'pen', 'price': 100} True True"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "C"
+      ],
+      "explanation": "vars(obj) はオブジェクトの __dict__ を返します。インスタンスの __dict__ にはインスタンスに入れた属性だけがあり，クラス変数は入りません。callable() は呼び出せるかを調べ，クラスは呼び出せます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`vars(obj)` はオブジェクトの `__dict__` を返します。インスタンスの `__dict__` には**インスタンスに入れた属性だけ**があり，クラス変数は入りません。`callable()` は呼び出せるかを調べ，クラスは呼び出せます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "kind はクラス変数で，インスタンスの __dict__ には入らない。"
+            ],
+            [
+              "B",
+              "×",
+              "あとから i.price = 100 と入れた属性も，インスタンスの __dict__ に入る。"
+            ],
+            [
+              "C",
+              "◯",
+              "vars(i) はインスタンスに入れた属性だけの辞書を返し，インスタンスは呼び出せず，クラスは呼び出せるので正しい。"
+            ],
+            [
+              "D",
+              "×",
+              "Item に __call__() がないので，インスタンス i は呼び出せない。callable(i) は False。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "vars(obj) は obj.__dict__。callable() は () で呼べるか（クラスは呼べる，インスタンスは __call__ があるときだけ）。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "kind はクラス変数で，インスタンスの __dict__ には入らない。"
+        ],
+        [
+          "B",
+          "あとから i.price = 100 と入れた属性も，インスタンスの __dict__ に入る。"
+        ],
+        [
+          "C",
+          "vars(i) はインスタンスに入れた属性だけの辞書を返し，インスタンスは呼び出せず，クラスは呼び出せるので正しい。"
+        ],
+        [
+          "D",
+          "Item に __call__() がないので，インスタンス i は呼び出せない。callable(i) は False。"
+        ]
+      ]
+    },
+    "pyj-0233": {
+      "id": "pyj-0233",
+      "domain": 9,
+      "topic": "os.path の splitext と basename",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "import os.path\n\np = os.path.join(\"data\", \"2026\", \"report.tar.gz\")\nroot, ext = os.path.splitext(p)\nprint(os.path.basename(root), ext)"
+      },
+      "choices": [
+        "report .tar.gz",
+        "report.tar .gz",
+        "data/2026/report.tar .gz",
+        "report.tar gz"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "B"
+      ],
+      "explanation": "splitext() は最後の . から後ろを拡張子として分けるので，.tar.gz のうち .gz だけが ext になります。basename() はパスの最後の部分を返します。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`splitext()` は**最後の . から後ろ**を拡張子として分けるので，`.tar.gz` のうち `.gz` だけが ext になります。`basename()` はパスの**最後の部分**を返します。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "splitext() が分けるのは最後の . から後ろだけ。.tar.gz をまとめて拡張子にはしない。"
+            ],
+            [
+              "B",
+              "◯",
+              "splitext() は最後の . から後ろを拡張子として分け，basename() はパスの最後の部分を返すので正しい。"
+            ],
+            [
+              "C",
+              "×",
+              "basename() はパスの最後の部分だけを返すので，フォルダの部分は付かない。"
+            ],
+            [
+              "D",
+              "×",
+              "splitext() が返す拡張子には，先頭の . が含まれる。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "os.path.splitext() は最後の . で分け，拡張子に . を含む。basename() は最後の部分，dirname() はそれより前。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "splitext() が分けるのは最後の . から後ろだけ。.tar.gz をまとめて拡張子にはしない。"
+        ],
+        [
+          "B",
+          "splitext() は最後の . から後ろを拡張子として分け，basename() はパスの最後の部分を返すので正しい。"
+        ],
+        [
+          "C",
+          "basename() はパスの最後の部分だけを返すので，フォルダの部分は付かない。"
+        ],
+        [
+          "D",
+          "splitext() が返す拡張子には，先頭の . が含まれる。"
+        ]
+      ]
+    },
+    "pyj-0234": {
+      "id": "pyj-0234",
+      "domain": 9,
+      "topic": "初めの値を渡した StringIO への書き込み",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "import io\n\ns = io.StringIO(\"abcdef\")\ns.write(\"XY\")\nprint(s.getvalue(), s.tell(), s.read())"
+      },
+      "choices": [
+        "XYcdef 2 cdef",
+        "abcdefXY 8",
+        "XYcdef 2 XYcdef",
+        "XY 2"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "A"
+      ],
+      "explanation": "初めの値を渡した StringIO は，位置が先頭のまま作られます。そのため write() は先頭から上書きし，位置は書いた文字数の分だけ進みます。read() は今の位置から後ろを読みます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "初めの値を渡した StringIO は，**位置が先頭のまま**作られます。そのため `write()` は**先頭から上書き**し，位置は書いた文字数の分だけ進みます。`read()` は今の位置から後ろを読みます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "位置が先頭のまま write() するので ab が XY に上書きされ，位置は 2 になり，read() はそこから後ろを読むので正しい。"
+            ],
+            [
+              "B",
+              "×",
+              "初めの値を渡した StringIO の位置は末尾ではなく先頭。write() は後ろに足さず，先頭から上書きする。"
+            ],
+            [
+              "C",
+              "×",
+              "read() は今の位置（2）から後ろを読む。先頭から読むのは seek(0) をしたあと。"
+            ],
+            [
+              "D",
+              "×",
+              "write() は書いた分だけを上書きし，残りの cdef は消えない。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "StringIO(\"…\") の位置は先頭。後ろに足すなら先に seek(0, io.SEEK_END) で末尾へ動かす。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "位置が先頭のまま write() するので ab が XY に上書きされ，位置は 2 になり，read() はそこから後ろを読むので正しい。"
+        ],
+        [
+          "B",
+          "初めの値を渡した StringIO の位置は末尾ではなく先頭。write() は後ろに足さず，先頭から上書きする。"
+        ],
+        [
+          "C",
+          "read() は今の位置（2）から後ろを読む。先頭から読むのは seek(0) をしたあと。"
+        ],
+        [
+          "D",
+          "write() は書いた分だけを上書きし，残りの cdef は消えない。"
+        ]
+      ]
+    },
+    "pyj-0235": {
+      "id": "pyj-0235",
+      "domain": 10,
+      "topic": "Path.mkdir と parents・exist_ok",
+      "question": "空のフォルダの中で，次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from pathlib import Path\n\nPath(\"logs\").mkdir()\n【1】\nprint(\"ok\")"
+      },
+      "choices": [
+        "Path(\"logs/old\").mkdir()",
+        "Path(\"logs\").mkdir(exist_ok=True)",
+        "Path(\"x/y\").mkdir(parents=True)",
+        "Path(\"a/b\").mkdir()"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "D"
+      ],
+      "explanation": "Path.mkdir() は，親のフォルダがないと FileNotFoundError になります。途中のフォルダもまとめて作るには parents=True を，すでにあってもよいときは exist_ok=True を渡します。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`Path.mkdir()` は，**親のフォルダがないと FileNotFoundError** になります。途中のフォルダもまとめて作るには `parents=True` を，すでにあってもよいときは `exist_ok=True` を渡します。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "親のフォルダ logs は1行めで作ってあるので，logs/old を作れる。"
+            ],
+            [
+              "B",
+              "×",
+              "exist_ok=True なので，logs がすでにあってもエラーにならない。"
+            ],
+            [
+              "C",
+              "×",
+              "parents=True なので，ない親のフォルダ x もいっしょに作る。"
+            ],
+            [
+              "D",
+              "◯",
+              "親のフォルダ a がないので，FileNotFoundError になる。これがエラーになる。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "Path.mkdir()：親がない → FileNotFoundError（parents=True で作る）。もうある → FileExistsError（exist_ok=True で無視）。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "親のフォルダ logs は1行めで作ってあるので，logs/old を作れる。"
+        ],
+        [
+          "B",
+          "exist_ok=True なので，logs がすでにあってもエラーにならない。"
+        ],
+        [
+          "C",
+          "parents=True なので，ない親のフォルダ x もいっしょに作る。"
+        ],
+        [
+          "D",
+          "親のフォルダ a がないので，FileNotFoundError になる。これがエラーになる。"
+        ]
+      ]
+    },
+    "pyj-0236": {
+      "id": "pyj-0236",
+      "domain": 10,
+      "topic": "relative_to と is_relative_to",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from pathlib import PurePosixPath\n\np = PurePosixPath(\"/srv/app/static/css/site.css\")\nr = p.relative_to(\"/srv/app\")\nprint(r, r.parts[0], p.is_relative_to(\"/srv/web\"))"
+      },
+      "choices": [
+        "/static/css/site.css / False",
+        "static/css/site.css static False",
+        "static/css/site.css / False",
+        "static/css/site.css static True"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "B"
+      ],
+      "explanation": "relative_to() は，指定したパスから見た相対パスを返します。相対パスの parts には先頭の / がないので，最初は static です。is_relative_to() は，そのパスの下にあるかを True・False で返します。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`relative_to()` は，指定したパスから見た**相対パス**を返します。相対パスの `parts` には先頭の `/` がないので，最初は static です。`is_relative_to()` は，そのパスの下にあるかを True・False で返します。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "relative_to() が返すのは相対パスなので，先頭に / は付かず，parts の最初も / にならない。"
+            ],
+            [
+              "B",
+              "◯",
+              "relative_to() は /srv/app から見た相対パスを返し，その parts の最初は static，p は /srv/web の下にないので正しい。"
+            ],
+            [
+              "C",
+              "×",
+              "parts の最初が / になるのは絶対パスのとき。r は相対パスなので最初は static。"
+            ],
+            [
+              "D",
+              "×",
+              "p は /srv/app の下にあり，/srv/web の下にはないので is_relative_to() は False。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "relative_to() は相対パスを返す（下にないと ValueError）。下にあるかだけを調べるなら is_relative_to()。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "relative_to() が返すのは相対パスなので，先頭に / は付かず，parts の最初も / にならない。"
+        ],
+        [
+          "B",
+          "relative_to() は /srv/app から見た相対パスを返し，その parts の最初は static，p は /srv/web の下にないので正しい。"
+        ],
+        [
+          "C",
+          "parts の最初が / になるのは絶対パスのとき。r は相対パスなので最初は static。"
+        ],
+        [
+          "D",
+          "p は /srv/app の下にあり，/srv/web の下にはないので is_relative_to() は False。"
+        ]
+      ]
+    },
+    "pyj-0237": {
+      "id": "pyj-0237",
+      "domain": 11,
+      "topic": "csv.reader の delimiter と skipinitialspace",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "import csv, io\n\ntext = \"name; score\\nA; 80\\n\"\nreader = csv.reader(io.StringIO(text), delimiter=\";\",\n                    skipinitialspace=True)\nprint(list(reader))"
+      },
+      "choices": [
+        "[['name', ' score'], ['A', ' 80']]",
+        "[['name; score'], ['A; 80']]",
+        "[['name', 'score'], ['A', '80']]",
+        "[['name', 'score'], ['A', 80]]"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "C"
+      ],
+      "explanation": "delimiter=\";\" でフィールドの区切りを ; にし，skipinitialspace=True で区切りのすぐあとの空白を捨てます。csv.reader は値をすべて文字列で返します。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`delimiter=\";\"` でフィールドの区切りを `;` にし，`skipinitialspace=True` で**区切りのすぐあとの空白を捨てます**。csv.reader は値を**すべて文字列**で返します。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "skipinitialspace=True なので，区切りのすぐあとの空白は値に入らない。"
+            ],
+            [
+              "B",
+              "×",
+              "delimiter=\";\" を渡しているので，; でフィールドに分ける。"
+            ],
+            [
+              "C",
+              "◯",
+              "; で区切り，区切りのすぐあとの空白を捨て，値はすべて文字列で返すので正しい。"
+            ],
+            [
+              "D",
+              "×",
+              "csv.reader は数に見える値も変換せず，文字列のまま返す。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "csv.reader：区切りは delimiter，区切りのあとの空白を捨てるのは skipinitialspace=True。値は文字列のまま。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "skipinitialspace=True なので，区切りのすぐあとの空白は値に入らない。"
+        ],
+        [
+          "B",
+          "delimiter=\";\" を渡しているので，; でフィールドに分ける。"
+        ],
+        [
+          "C",
+          "; で区切り，区切りのすぐあとの空白を捨て，値はすべて文字列で返すので正しい。"
+        ],
+        [
+          "D",
+          "csv.reader は数に見える値も変換せず，文字列のまま返す。"
+        ]
+      ]
+    },
+    "pyj-0238": {
+      "id": "pyj-0238",
+      "domain": 11,
+      "topic": "json.loads と同じキー・object_pairs_hook",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "import json\n\ns = '{\"a\": 1, \"b\": 2, \"a\": 3}'\nprint(json.loads(s), json.loads(s, object_pairs_hook=list))"
+      },
+      "choices": [
+        "{'a': 3, 'b': 2} [('a', 1), ('b', 2), ('a', 3)]",
+        "{'a': 1, 'b': 2} [('a', 1), ('b', 2), ('a', 3)]",
+        "{'a': 3, 'b': 2} [('a', 3), ('b', 2)]",
+        "{'b': 2, 'a': 3} [('a', 1), ('b', 2), ('a', 3)]"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "A"
+      ],
+      "explanation": "JSON のオブジェクトに同じキーが2回あると，json.loads() は後の値を使います（キーの位置は最初に出てきたところ）。object_pairs_hook を渡すと，(キー, 値) のペアの並びがそのまま渡されるので，重複も見えます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "JSON のオブジェクトに同じキーが2回あると，json.loads() は**後の値を使います**（キーの位置は最初に出てきたところ）。`object_pairs_hook` を渡すと，**(キー, 値) のペアの並び**がそのまま渡されるので，重複も見えます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "同じキー a は後の 3 が使われ，object_pairs_hook=list には (キー, 値) のペアの並びがそのまま渡るので正しい。"
+            ],
+            [
+              "B",
+              "×",
+              "同じキーが2回あるとき，json.loads() は最初ではなく後の値を使う。"
+            ],
+            [
+              "C",
+              "×",
+              "object_pairs_hook には重複を除く前のペアの並びが渡るので，('a', 1) も入る。"
+            ],
+            [
+              "D",
+              "×",
+              "値は上書きされるが，キー a の位置は最初に出てきたところのまま。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "json.loads() は同じキーなら後の値。ペアの並びのまま受け取るには object_pairs_hook。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "同じキー a は後の 3 が使われ，object_pairs_hook=list には (キー, 値) のペアの並びがそのまま渡るので正しい。"
+        ],
+        [
+          "B",
+          "同じキーが2回あるとき，json.loads() は最初ではなく後の値を使う。"
+        ],
+        [
+          "C",
+          "object_pairs_hook には重複を除く前のペアの並びが渡るので，('a', 1) も入る。"
+        ],
+        [
+          "D",
+          "値は上書きされるが，キー a の位置は最初に出てきたところのまま。"
+        ]
+      ]
+    },
+    "pyj-0239": {
+      "id": "pyj-0239",
+      "domain": 12,
+      "topic": "urlsafe_b64encode の置きかえ",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "import base64\n\ndata = bytes([251, 255])\nprint(base64.b64encode(data), base64.urlsafe_b64encode(data))"
+      },
+      "choices": [
+        "b'+/8=' b'-_8'",
+        "'+/8=' '-_8='",
+        "b'+/8=' b'%2B%2F8%3D'",
+        "b'+/8=' b'-_8='"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "D"
+      ],
+      "explanation": "urlsafe_b64encode() は，標準の Base64 の + を - に，/ を _ に置きかえた結果を返します。パディングの = は残り，戻り値は bytes です。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`urlsafe_b64encode()` は，標準の Base64 の `+` を `-` に，`/` を `_` に置きかえた結果を返します。パディングの `=` は残り，戻り値は **bytes** です。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "urlsafe_b64encode() はパディングの = を省かない。"
+            ],
+            [
+              "B",
+              "×",
+              "b64encode() と urlsafe_b64encode() が返すのは str ではなく bytes。"
+            ],
+            [
+              "C",
+              "×",
+              "% を使ったパーセントエンコードは urllib.parse.quote() などの動き。urlsafe_b64encode() は文字を置きかえるだけ。"
+            ],
+            [
+              "D",
+              "◯",
+              "標準の Base64 の + を - に，/ を _ に置きかえ，パディングの = は残し，bytes で返すので正しい。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "URL やファイル名に使う Base64 は urlsafe_b64encode()（+ → -，/ → _）。戻り値は bytes。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "urlsafe_b64encode() はパディングの = を省かない。"
+        ],
+        [
+          "B",
+          "b64encode() と urlsafe_b64encode() が返すのは str ではなく bytes。"
+        ],
+        [
+          "C",
+          "% を使ったパーセントエンコードは urllib.parse.quote() などの動き。urlsafe_b64encode() は文字を置きかえるだけ。"
+        ],
+        [
+          "D",
+          "標準の Base64 の + を - に，/ を _ に置きかえ，パディングの = は残し，bytes で返すので正しい。"
+        ]
+      ]
+    },
+    "pyj-0240": {
+      "id": "pyj-0240",
+      "domain": 12,
+      "topic": "urlsplit の結果を _replace で変える",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from urllib.parse import urlsplit\n\nu = urlsplit(\"https://example.com/list?page=1#top\")\nv = u._replace(query=\"page=2\", fragment=\"\")\nprint(u.query, v.geturl())"
+      },
+      "choices": [
+        "?page=1 https://example.com/list?page=2",
+        "page=2 https://example.com/list?page=2",
+        "page=1 https://example.com/list?page=2",
+        "page=1 https://example.com/list?page=2#"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "C"
+      ],
+      "explanation": "urlsplit() の結果は名前付きタプルなので，_replace() で一部を変えた新しい結果を作れます。geturl() で URL の文字列に戻し，空のフラグメントには # を付けません。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "urlsplit() の結果は**名前付きタプル**なので，`_replace()` で一部を変えた**新しい結果**を作れます。`geturl()` で URL の文字列に戻し，空のフラグメントには # を付けません。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "urlsplit() の query には，区切りの ? は含まれない。"
+            ],
+            [
+              "B",
+              "×",
+              "_replace() は名前付きタプルの新しいインスタンスを返し，u は変わらない。"
+            ],
+            [
+              "C",
+              "◯",
+              "query には ? を含まず，_replace() は新しい結果を作って u は変わらず，空のフラグメントには # が付かないので正しい。"
+            ],
+            [
+              "D",
+              "×",
+              "geturl() は，フラグメントが空のときは # を付けない。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "urlsplit() の結果は名前付きタプル。_replace() で部品を変え，geturl() で文字列に戻す。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "urlsplit() の query には，区切りの ? は含まれない。"
+        ],
+        [
+          "B",
+          "_replace() は名前付きタプルの新しいインスタンスを返し，u は変わらない。"
+        ],
+        [
+          "C",
+          "query には ? を含まず，_replace() は新しい結果を作って u は変わらず，空のフラグメントには # が付かないので正しい。"
+        ],
+        [
+          "D",
+          "geturl() は，フラグメントが空のときは # を付けない。"
+        ]
+      ]
+    },
+    "pyj-0241": {
+      "id": "pyj-0241",
+      "domain": 14,
+      "topic": "logger.exception() の働き",
+      "question": "logging のロガーの exception() メソッドの説明として，正しいものはどれですか。",
+      "choices": [
+        "記録したあとに例外を送出して，プログラムをその場で止める。",
+        "ERROR のレベルで記録し，処理中の例外のトレースバックも出力する。",
+        "CRITICAL のレベルで記録し，トレースバックは出力しない。",
+        "ロガーのレベルの設定にかかわらず，ERROR のレベルで必ず出力される。"
+      ],
+      "answerCount": 1,
+      "answer": [
+        "B"
+      ],
+      "explanation": "logger.exception() は ERROR のレベルで記録し，処理中の例外の情報（トレースバック）を加えます。except 節の中で呼ぶためのメソッドです。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`logger.exception()` は **ERROR のレベル**で記録し，**処理中の例外の情報（トレースバック）を加えます**。except 節の中で呼ぶためのメソッドです。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "exception() は記録するだけで，例外を送出しない。プログラムは続けて動く。"
+            ],
+            [
+              "B",
+              "◯",
+              "exception() は ERROR のレベルで記録し，例外の情報を加える。except 節の中で呼ぶためのメソッドなので正しい。"
+            ],
+            [
+              "C",
+              "×",
+              "記録のレベルは ERROR で，トレースバックも出力する。"
+            ],
+            [
+              "D",
+              "×",
+              "ほかのメソッドと同じく，ロガーのレベルが ERROR より高い（CRITICAL など）と記録されない。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "except の中で logger.exception(\"…\") ＝ ERROR のレベル＋トレースバック。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "exception() は記録するだけで，例外を送出しない。プログラムは続けて動く。"
+        ],
+        [
+          "B",
+          "exception() は ERROR のレベルで記録し，例外の情報を加える。except 節の中で呼ぶためのメソッドなので正しい。"
+        ],
+        [
+          "C",
+          "記録のレベルは ERROR で，トレースバックも出力する。"
+        ],
+        [
+          "D",
+          "ほかのメソッドと同じく，ロガーのレベルが ERROR より高い（CRITICAL など）と記録されない。"
+        ]
+      ]
+    },
+    "pyj-0242": {
+      "id": "pyj-0242",
+      "domain": 14,
+      "topic": "propagate と親のロガーのハンドラー",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "import logging, sys\n\nfmt = logging.Formatter(\"%(name)s:%(message)s\")\nroot = logging.getLogger()\nh1 = logging.StreamHandler(sys.stdout)\nh1.setFormatter(fmt)\nroot.addHandler(h1)\napp = logging.getLogger(\"app\")\nh2 = logging.StreamHandler(sys.stdout)\nh2.setFormatter(fmt)\napp.addHandler(h2)\napp.warning(\"x\")"
+      },
+      "choices": [
+        "「app:x」の1行だけ",
+        "何も出力されない",
+        "「app:x」と「root:x」の2行",
+        "「app:x」の2行"
+      ],
+      "answerCount": 1,
+      "answer": [
+        "D"
+      ],
+      "explanation": "ロガーに記録すると，そのロガーのハンドラーが出力したあと，propagate が True（既定）なので親のロガー（ここではルート）のハンドラーにも渡ります。ハンドラーが2つあるので，同じ行が2回出ます。%(name)s は記録したロガーの名前なので，どちらも app です。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "ロガーに記録すると，そのロガーのハンドラーが出力したあと，**propagate が True（既定）なので親のロガー（ここではルート）のハンドラーにも渡ります**。ハンドラーが2つあるので，同じ行が2回出ます。%(name)s は記録したロガーの名前なので，どちらも app です。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "propagate は既定で True なので，app のハンドラーのあと，親のルートのハンドラーにも渡る。"
+            ],
+            [
+              "B",
+              "×",
+              "warning() は WARNING のレベルで，ルートの既定のレベル WARNING 以上なので記録される。"
+            ],
+            [
+              "C",
+              "×",
+              "%(name)s は記録したロガーの名前。ルートのハンドラーが出しても app になる。"
+            ],
+            [
+              "D",
+              "◯",
+              "app のハンドラーが出力したあと，propagate が True なのでルートのハンドラーにも渡り，同じ行が2回出るので正しい。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "子のロガーと親のロガーの両方にハンドラーを付けると2回出る。止めるなら子の propagate を False にする。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "propagate は既定で True なので，app のハンドラーのあと，親のルートのハンドラーにも渡る。"
+        ],
+        [
+          "B",
+          "warning() は WARNING のレベルで，ルートの既定のレベル WARNING 以上なので記録される。"
+        ],
+        [
+          "C",
+          "%(name)s は記録したロガーの名前。ルートのハンドラーが出しても app になる。"
+        ],
+        [
+          "D",
+          "app のハンドラーが出力したあと，propagate が True なのでルートのハンドラーにも渡り，同じ行が2回出るので正しい。"
+        ]
+      ]
+    },
+    "pyj-0243": {
+      "id": "pyj-0243",
+      "domain": 13,
+      "topic": "doctest のオプションのディレクティブ",
+      "question": "doctest で，例の行の後ろに書くディレクティブ（# doctest: の指定）の説明として，正しいものはどれですか。",
+      "choices": [
+        "# doctest: +ELLIPSIS を付けると，期待する出力の中の ... が，どんな文字列にも合うようになる。",
+        "# doctest: +NORMALIZE_WHITESPACE を付けると，期待する出力の大文字と小文字の違いを無視する。",
+        "# doctest: +SKIP を付けると，例を実行したうえで，結果を比べずに成功として数える。",
+        "ディレクティブを付けなくても，期待する出力の中の ... は，どんな文字列にも合う。"
+      ],
+      "answerCount": 1,
+      "answer": [
+        "A"
+      ],
+      "explanation": "doctest は既定で出力をそのまま比べます。ELLIPSIS を有効にすると，期待する出力の ... がどんな文字列にも合うようになり，長い出力の途中を省けます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "doctest は既定で出力を**そのまま**比べます。`ELLIPSIS` を有効にすると，期待する出力の `...` が**どんな文字列にも合う**ようになり，長い出力の途中を省けます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "ELLIPSIS は期待する出力の ... を，どんな文字列にも合う印にするので正しい。"
+            ],
+            [
+              "B",
+              "×",
+              "NORMALIZE_WHITESPACE は，空白や改行の並びを同じものとみなす指定。大文字と小文字は区別したまま。"
+            ],
+            [
+              "C",
+              "×",
+              "SKIP を付けた例は実行そのものをしない。"
+            ],
+            [
+              "D",
+              "×",
+              "ELLIPSIS は既定では有効でない。付けないと ... はそのままの文字として比べられる。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "ELLIPSIS は ... を何にでも合わせる。NORMALIZE_WHITESPACE は空白の並びをそろえる。SKIP は実行しない。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "ELLIPSIS は期待する出力の ... を，どんな文字列にも合う印にするので正しい。"
+        ],
+        [
+          "B",
+          "NORMALIZE_WHITESPACE は，空白や改行の並びを同じものとみなす指定。大文字と小文字は区別したまま。"
+        ],
+        [
+          "C",
+          "SKIP を付けた例は実行そのものをしない。"
+        ],
+        [
+          "D",
+          "ELLIPSIS は既定では有効でない。付けないと ... はそのままの文字として比べられる。"
+        ]
+      ]
+    },
+    "pyj-0244": {
+      "id": "pyj-0244",
+      "domain": 13,
+      "topic": "doctest のしくみ",
+      "question": "doctest モジュールの説明として，正しいものはどれですか。",
+      "choices": [
+        "期待する出力と実際の出力は，前後の空白や改行の違いを無視して比べる。",
+        "doctest.testmod() は，失敗した例があると例外を送出してプログラムを止める。",
+        "docstring の中の >>> で始まる行を Python のコードとして実行し，そのあとの行に書いた出力と比べる。",
+        "調べるのは関数の docstring だけで，モジュールやクラスの docstring の例は実行しない。"
+      ],
+      "answerCount": 1,
+      "answer": [
+        "C"
+      ],
+      "explanation": "doctest は，docstring の中の対話モードの形で書いた例（>>> で始まる行）を実行し，続く行に書いた期待する出力と比べます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "doctest は，docstring の中の**対話モードの形で書いた例**（`>>>` で始まる行）を実行し，**続く行に書いた期待する出力と比べます**。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "既定では出力をそのまま比べる。空白の違いを無視するのは NORMALIZE_WHITESPACE を付けたとき。"
+            ],
+            [
+              "B",
+              "×",
+              "testmod() は失敗を報告し，失敗の数と例の数を返す。既定では例外を送出しない。"
+            ],
+            [
+              "C",
+              "◯",
+              "doctest は対話モードの形で書いた例を実行し，続く行の期待する出力と比べるので正しい。"
+            ],
+            [
+              "D",
+              "×",
+              "testmod() はモジュールの docstring と，その中の関数・クラス・メソッドの docstring を調べる。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "doctest：>>> の行を実行し，次の行の出力とそのまま比べる。testmod() はモジュールの中の docstring をまとめて調べる。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "既定では出力をそのまま比べる。空白の違いを無視するのは NORMALIZE_WHITESPACE を付けたとき。"
+        ],
+        [
+          "B",
+          "testmod() は失敗を報告し，失敗の数と例の数を返す。既定では例外を送出しない。"
+        ],
+        [
+          "C",
+          "doctest は対話モードの形で書いた例を実行し，続く行の期待する出力と比べるので正しい。"
+        ],
+        [
+          "D",
+          "testmod() はモジュールの docstring と，その中の関数・クラス・メソッドの docstring を調べる。"
+        ]
+      ]
+    },
+    "pyj-0245": {
+      "id": "pyj-0245",
+      "domain": 13,
+      "topic": "テストとして実行されるメソッドの名前",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "import io, unittest\n\nclass T(unittest.TestCase):\n    def test_one(self):\n        pass\n\n    def check_two(self):\n        self.fail(\"x\")\n\n    def testThree(self):\n        pass\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(T)\nr = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\nprint(r.testsRun, len(r.failures))"
+      },
+      "choices": [
+        "3 1",
+        "2 0",
+        "1 0",
+        "2 1"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "B"
+      ],
+      "explanation": "TestLoader が集めるのは，名前が test で始まるメソッドだけです。test_one と testThree の2つが実行され，check_two は呼ばれないので失敗も 0 です。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "TestLoader が集めるのは，**名前が test で始まるメソッド**だけです。test_one と testThree の2つが実行され，check_two は呼ばれないので失敗も 0 です。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "check_two は名前が test で始まらないので，テストとして実行されない。"
+            ],
+            [
+              "B",
+              "◯",
+              "名前が test で始まる test_one と testThree の2つだけが実行され，check_two は呼ばれないので失敗は 0 になり正しい。"
+            ],
+            [
+              "C",
+              "×",
+              "testThree も名前が test で始まるので実行される。_ がなくてもよい。"
+            ],
+            [
+              "D",
+              "×",
+              "失敗する check_two は実行されないので，失敗の数は 0。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "unittest のテストメソッドは名前を test で始める（testMethodPrefix の既定が \"test\"）。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "check_two は名前が test で始まらないので，テストとして実行されない。"
+        ],
+        [
+          "B",
+          "名前が test で始まる test_one と testThree の2つだけが実行され，check_two は呼ばれないので失敗は 0 になり正しい。"
+        ],
+        [
+          "C",
+          "testThree も名前が test で始まるので実行される。_ がなくてもよい。"
+        ],
+        [
+          "D",
+          "失敗する check_two は実行されないので，失敗の数は 0。"
+        ]
+      ]
+    },
+    "pyj-0246": {
+      "id": "pyj-0246",
+      "domain": 13,
+      "topic": "assertRaises を with 文で使う",
+      "question": "次のコードの【1】に入れて実行したとき，出力が True になるものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "import io, unittest\n\nclass T(unittest.TestCase):\n    def test_bad_number(self):\n        【1】\n            int(\"x\")\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(T)\nr = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\nprint(r.wasSuccessful())"
+      },
+      "choices": [
+        "with self.assertRaises(ValueError):",
+        "with self.assertRaises(TypeError):",
+        "if self.assertRaises(ValueError):",
+        "with self.assertTrue(ValueError):"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "A"
+      ],
+      "explanation": "assertRaises(例外) を with 文で使うと，ブロックの中でその例外が起きたときにテストが成功します。起きた例外が指定と違うときや，例外が起きなかったときは成功しません。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`assertRaises(例外)` を **with 文**で使うと，ブロックの中でその例外が起きたときにテストが成功します。起きた例外が指定と違うときや，例外が起きなかったときは成功しません。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "int(\"x\") が送出する ValueError を with のブロックの中で受け止めるので，テストは成功して True になり正しい。"
+            ],
+            [
+              "B",
+              "×",
+              "起きる例外は TypeError ではなく ValueError。指定と違う例外はそのまま外へ出て，テストはエラーになる。"
+            ],
+            [
+              "C",
+              "×",
+              "with を使わないと例外を受け止められない。int(\"x\") の ValueError でテストはエラーになる。"
+            ],
+            [
+              "D",
+              "×",
+              "assertTrue() は None を返すので，with に使えず TypeError になり，テストはエラーになる。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "例外が起きることを確かめる：with self.assertRaises(ValueError): のブロックの中で処理を呼ぶ。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "int(\"x\") が送出する ValueError を with のブロックの中で受け止めるので，テストは成功して True になり正しい。"
+        ],
+        [
+          "B",
+          "起きる例外は TypeError ではなく ValueError。指定と違う例外はそのまま外へ出て，テストはエラーになる。"
+        ],
+        [
+          "C",
+          "with を使わないと例外を受け止められない。int(\"x\") の ValueError でテストはエラーになる。"
+        ],
+        [
+          "D",
+          "assertTrue() は None を返すので，with に使えず TypeError になり，テストはエラーになる。"
+        ]
+      ]
+    },
+    "pyj-0247": {
+      "id": "pyj-0247",
+      "domain": 13,
+      "topic": "call_args と call_args_list",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from unittest.mock import Mock, call\n\nm = Mock(return_value=0)\nm(1)\nm(2, key=\"a\")\nprint(m.call_args, m.call_args_list == [call(1), call(2, key=\"a\")])"
+      },
+      "choices": [
+        "call(1) True",
+        "call(2, key='a') False",
+        "[call(1), call(2, key='a')] True",
+        "call(2, key='a') True"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "D"
+      ],
+      "explanation": "call_args は最後の呼び出しの引数を，call_args_list はすべての呼び出しの引数を順に並べたリストを持ちます。call() で作ったものと == で比べられます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`call_args` は**最後の呼び出し**の引数を，`call_args_list` は**すべての呼び出し**の引数を順に並べたリストを持ちます。`call()` で作ったものと == で比べられます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "call_args が持つのは最初ではなく最後の呼び出しの引数。"
+            ],
+            [
+              "B",
+              "×",
+              "call_args_list は [call(1), call(2, key='a')] と同じなので，== の結果は True。"
+            ],
+            [
+              "C",
+              "×",
+              "すべての呼び出しを持つのは call_args_list。call_args は最後の1回だけ。"
+            ],
+            [
+              "D",
+              "◯",
+              "call_args は最後の呼び出しの引数で，call_args_list はすべての呼び出しを順に並べたリストなので正しい。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "Mock：最後の呼び出しは call_args，全部は call_args_list。call(…) と比べて確かめる。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "call_args が持つのは最初ではなく最後の呼び出しの引数。"
+        ],
+        [
+          "B",
+          "call_args_list は [call(1), call(2, key='a')] と同じなので，== の結果は True。"
+        ],
+        [
+          "C",
+          "すべての呼び出しを持つのは call_args_list。call_args は最後の1回だけ。"
+        ],
+        [
+          "D",
+          "call_args は最後の呼び出しの引数で，call_args_list はすべての呼び出しを順に並べたリストなので正しい。"
+        ]
+      ]
+    },
+    "pyj-0248": {
+      "id": "pyj-0248",
+      "domain": 13,
+      "topic": "spec を渡した Mock",
+      "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "from unittest.mock import Mock\n\nclass Repo:\n    def get(self, key):\n        return key\n\nm = Mock(spec=Repo)\n【1】\nprint(\"ok\")"
+      },
+      "choices": [
+        "m.get(1)",
+        "m.save(1)",
+        "m.extra = 1",
+        "Mock().save(1)"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "B"
+      ],
+      "explanation": "spec を渡した Mock は，spec のオブジェクトにない属性を読むと AttributeError になります。m.save(1) は Repo に save がないので止まります。属性への代入まで止めるのは spec_set です。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`spec` を渡した Mock は，**spec のオブジェクトにない属性を読むと AttributeError** になります。`m.save(1)` は Repo に save がないので止まります。属性への代入まで止めるのは `spec_set` です。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "get は Repo にあるので呼び出せる。戻り値は新しい Mock になる。"
+            ],
+            [
+              "B",
+              "◯",
+              "Repo に save がないので，spec を渡した Mock では AttributeError になる。これがエラーになる。"
+            ],
+            [
+              "C",
+              "×",
+              "spec は読むことを制限するだけで，属性への代入はできる。代入まで止めるのは spec_set。"
+            ],
+            [
+              "D",
+              "×",
+              "spec のない Mock は，どんな名前の属性も自動で作るので，エラーにならない。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "Mock(spec=クラス)：ない属性を読むと AttributeError。代入も止めるなら spec_set。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "get は Repo にあるので呼び出せる。戻り値は新しい Mock になる。"
+        ],
+        [
+          "B",
+          "Repo に save がないので，spec を渡した Mock では AttributeError になる。これがエラーになる。"
+        ],
+        [
+          "C",
+          "spec は読むことを制限するだけで，属性への代入はできる。代入まで止めるのは spec_set。"
+        ],
+        [
+          "D",
+          "spec のない Mock は，どんな名前の属性も自動で作るので，エラーにならない。"
+        ]
+      ]
+    },
+    "pyj-0249": {
+      "id": "pyj-0249",
+      "domain": 13,
+      "topic": "patch.dict で辞書を一時的に変える",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "import os\nfrom unittest.mock import patch\n\nos.environ[\"MODE\"] = \"prod\"\nwith patch.dict(os.environ, {\"MODE\": \"test\", \"DEBUG\": \"1\"}):\n    inside = os.environ[\"MODE\"], os.environ.get(\"DEBUG\")\nprint(inside, os.environ[\"MODE\"], os.environ.get(\"DEBUG\"))"
+      },
+      "choices": [
+        "('test', '1') test 1",
+        "('prod', '1') prod None",
+        "('test', '1') prod None",
+        "('test', '1') prod 1"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "C"
+      ],
+      "explanation": "patch.dict() は with の中だけ辞書に値を足したり上書きしたりし，with を出ると元の中身に戻します。足したキー DEBUG も消えます。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`patch.dict()` は with の中だけ辞書に値を**足したり上書きしたり**し，with を出ると**元の中身に戻します**。足したキー DEBUG も消えます。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "×",
+              "patch.dict() は with を出ると，辞書を元の中身に戻す。"
+            ],
+            [
+              "B",
+              "×",
+              "patch.dict() に渡した値は，もとからあるキーの値も上書きする。with の中の MODE は test。"
+            ],
+            [
+              "C",
+              "◯",
+              "with の中では MODE が上書きされ DEBUG が足され，with を出ると元の中身に戻って DEBUG も消えるので正しい。"
+            ],
+            [
+              "D",
+              "×",
+              "with の中で足したキー DEBUG も，元に戻すときに消える。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "patch.dict(辞書, 値)：with の中だけ変え，出ると元に戻す。環境変数（os.environ）のテストによく使う。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "patch.dict() は with を出ると，辞書を元の中身に戻す。"
+        ],
+        [
+          "B",
+          "patch.dict() に渡した値は，もとからあるキーの値も上書きする。with の中の MODE は test。"
+        ],
+        [
+          "C",
+          "with の中では MODE が上書きされ DEBUG が足され，with を出ると元の中身に戻って DEBUG も消えるので正しい。"
+        ],
+        [
+          "D",
+          "with の中で足したキー DEBUG も，元に戻すときに消える。"
+        ]
+      ]
+    },
+    "pyj-0250": {
+      "id": "pyj-0250",
+      "domain": 13,
+      "topic": "expectedFailure と予期しない成功",
+      "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+      "code": {
+        "lang": "python",
+        "text": "import io, unittest\n\nclass T(unittest.TestCase):\n    @unittest.expectedFailure\n    def test_a(self):\n        self.assertEqual(1, 2)\n\n    @unittest.expectedFailure\n    def test_b(self):\n        self.assertEqual(1, 1)\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(T)\nr = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\nprint(len(r.expectedFailures), len(r.unexpectedSuccesses), r.wasSuccessful())"
+      },
+      "choices": [
+        "1 1 False",
+        "1 1 True",
+        "2 0 True",
+        "1 0 False"
+      ],
+      "answerCount": 1,
+      "codeChoices": true,
+      "answer": [
+        "A"
+      ],
+      "explanation": "expectedFailure を付けたテストは，失敗すると予期した失敗として数えられます。反対に成功すると予期しない成功になり，wasSuccessful() は False を返します。",
+      "expl": [
+        {
+          "t": "p",
+          "text": "`expectedFailure` を付けたテストは，失敗すると**予期した失敗**として数えられます。反対に成功すると**予期しない成功**になり，`wasSuccessful()` は False を返します。"
+        },
+        {
+          "t": "table",
+          "head": [
+            "選択肢",
+            "判定",
+            "理由"
+          ],
+          "rows": [
+            [
+              "A",
+              "◯",
+              "失敗した test_a は予期した失敗，成功した test_b は予期しない成功になり，予期しない成功があると wasSuccessful() は False なので正しい。"
+            ],
+            [
+              "B",
+              "×",
+              "予期しない成功があると，wasSuccessful() は False を返す（3.4 から）。"
+            ],
+            [
+              "C",
+              "×",
+              "test_b は成功しているので，予期した失敗ではなく予期しない成功として数えられる。"
+            ],
+            [
+              "D",
+              "×",
+              "expectedFailure を付けたテストが成功すると，予期しない成功（unexpectedSuccesses）に入る。"
+            ]
+          ]
+        },
+        {
+          "t": "point",
+          "text": "expectedFailure：失敗 → expectedFailures，成功 → unexpectedSuccesses（wasSuccessful() が False になる）。"
+        }
+      ],
+      "choiceNotes": [
+        [
+          "A",
+          "失敗した test_a は予期した失敗，成功した test_b は予期しない成功になり，予期しない成功があると wasSuccessful() は False なので正しい。"
+        ],
+        [
+          "B",
+          "予期しない成功があると，wasSuccessful() は False を返す（3.4 から）。"
+        ],
+        [
+          "C",
+          "test_b は成功しているので，予期した失敗ではなく予期しない成功として数えられる。"
+        ],
+        [
+          "D",
+          "expectedFailure を付けたテストが成功すると，予期しない成功（unexpectedSuccesses）に入る。"
         ]
       ]
     }

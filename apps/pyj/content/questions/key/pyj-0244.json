@@ -1,0 +1,74 @@
+{
+  "id": "pyj-0244",
+  "answer": [
+    "C"
+  ],
+  "explanation": "doctest は，docstring の中の対話モードの形で書いた例（>>> で始まる行）を実行し，続く行に書いた期待する出力と比べます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "doctest は，docstring の中の**対話モードの形で書いた例**（`>>>` で始まる行）を実行し，**続く行に書いた期待する出力と比べます**。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "既定では出力をそのまま比べる。空白の違いを無視するのは NORMALIZE_WHITESPACE を付けたとき。"
+        ],
+        [
+          "B",
+          "×",
+          "testmod() は失敗を報告し，失敗の数と例の数を返す。既定では例外を送出しない。"
+        ],
+        [
+          "C",
+          "◯",
+          "doctest は対話モードの形で書いた例を実行し，続く行の期待する出力と比べるので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "testmod() はモジュールの docstring と，その中の関数・クラス・メソッドの docstring を調べる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "doctest：>>> の行を実行し，次の行の出力とそのまま比べる。testmod() はモジュールの中の docstring をまとめて調べる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "既定では出力をそのまま比べる。空白の違いを無視するのは NORMALIZE_WHITESPACE を付けたとき。"
+    ],
+    [
+      "B",
+      "testmod() は失敗を報告し，失敗の数と例の数を返す。既定では例外を送出しない。"
+    ],
+    [
+      "C",
+      "doctest は対話モードの形で書いた例を実行し，続く行の期待する出力と比べるので正しい。"
+    ],
+    [
+      "D",
+      "testmod() はモジュールの docstring と，その中の関数・クラス・メソッドの docstring を調べる。"
+    ]
+  ],
+  "syllabus": "pyj-16.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/doctest.html",
+      "https://docs.python.org/3.14/library/doctest.html#doctest.testmod",
+      "https://docs.python.org/3.14/library/doctest.html#which-docstrings-are-examined"
+    ]
+  }
+}

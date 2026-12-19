@@ -1,0 +1,16 @@
+{
+  "id": "gk-0266",
+  "exam": "gk",
+  "domain": 3,
+  "topic": "Actor-Critic の2つの役割",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次の文の空欄（あ）（い）に入る語の組み合わせとして，最も適切なものはどれですか。\nActor-Critic では，Actor が（あ）を学んで行動を選び，Critic が（い）を学んでその行動のよさを評価し，その評価を Actor の更新に使う。",
+  "choices": [
+    "（あ）価値関数　（い）方策",
+    "（あ）方策　（い）価値関数",
+    "（あ）方策　（い）割引率",
+    "（あ）損失関数　（い）学習率"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "gk-0346",
+  "exam": "gk",
+  "domain": 10,
+  "topic": "公平性の定義",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある銀行は，融資の審査 AI の公平性を確かめるため，実際に期限どおり返済できた人だけを対象に，男女それぞれで AI が「承認」と判定した割合が等しいかを調べることにした。この考え方に最も近い公平性の定義として，最も適切なものはどれですか。",
+  "choices": [
+    "デモグラフィック・パリティ（Demographic Parity）",
+    "個人の公平性（Individual Fairness）",
+    "機会の均等（Equal Opportunity）",
+    "較正（Calibration）"
+  ],
+  "answerCount": 1
+}

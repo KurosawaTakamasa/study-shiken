@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0217",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Flag の auto() は 1，2，4 のような2のべきを割り当てます。| でまとめたものに in を使うと，そのフラグを含むかが分かります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Flag の `auto()` は **1，2，4 のような2のべき**を割り当てます。`|` でまとめたものに `in` を使うと，そのフラグを**含むか**が分かります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "p の値は R と W を合わせた値。Flag の auto() は 1，2，4 を割り当てるので 1 | 2 で 3 になる。"
+        ],
+        [
+          "B",
+          "◯",
+          "R は 1，W は 2 になり，p は R と W を含み X を含まないので，値は 1 と 2 を合わせた 3 になり正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "in は，そのフラグが p に含まれるかを調べる。W は含まれるので True になる。"
+        ],
+        [
+          "D",
+          "×",
+          "p は R と W だけをまとめたもので，X（4）は含まない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Flag：auto() は 1，2，4，…。| でまとめ，in で含むかを調べる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "p の値は R と W を合わせた値。Flag の auto() は 1，2，4 を割り当てるので 1 | 2 で 3 になる。"
+    ],
+    [
+      "B",
+      "R は 1，W は 2 になり，p は R と W を含み X を含まないので，値は 1 と 2 を合わせた 3 になり正しい。"
+    ],
+    [
+      "C",
+      "in は，そのフラグが p に含まれるかを調べる。W は含まれるので True になる。"
+    ],
+    [
+      "D",
+      "p は R と W だけをまとめたもので，X（4）は含まない。"
+    ]
+  ],
+  "syllabus": "pyj-9.4",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/enum.html#enum.Flag",
+      "https://docs.python.org/3.14/library/enum.html#enum.auto"
+    ]
+  },
+  "run": [
+    {
+      "code": "from enum import Flag, auto\n\nclass Perm(Flag):\n    R = auto()\n    W = auto()\n    X = auto()\n\np = Perm.R | Perm.W\nprint(Perm.W in p, Perm.X in p, p.value)",
+      "stdout": "True False 3"
+    }
+  ]
+}

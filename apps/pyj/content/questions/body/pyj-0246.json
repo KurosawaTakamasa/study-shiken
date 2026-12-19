@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0246",
+  "exam": "pyj",
+  "domain": 13,
+  "topic": "assertRaises を with 文で使う",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，出力が True になるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import io, unittest\n\nclass T(unittest.TestCase):\n    def test_bad_number(self):\n        【1】\n            int(\"x\")\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(T)\nr = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\nprint(r.wasSuccessful())"
+  },
+  "choices": [
+    "with self.assertRaises(ValueError):",
+    "with self.assertRaises(TypeError):",
+    "if self.assertRaises(ValueError):",
+    "with self.assertTrue(ValueError):"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

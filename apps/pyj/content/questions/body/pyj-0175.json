@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0175",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "入れ子のアンパックと値の入れ替え",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "pair = ((1, 2), \"xy\")\n(a, b), (c, d) = pair\na, c = c, a\nprint(a, b, c, d)"
+  },
+  "choices": [
+    "1 2 x y",
+    "x 2 y 1",
+    "x 2 1 y",
+    "2 1 y x"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

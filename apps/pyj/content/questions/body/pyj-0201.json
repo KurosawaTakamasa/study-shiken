@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0201",
+  "exam": "pyj",
+  "domain": 5,
+  "topic": "list も tuple も受け取る引数の型ヒント",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "引数に list でも tuple でも渡せる「int の並び」を表す型ヒントとして，最も適切なものはどれですか。",
+  "choices": [
+    "collections.abc.Sequence[int]",
+    "collections.abc.Mapping[int, int]",
+    "list[int]",
+    "tuple[int]"
+  ],
+  "answerCount": 1
+}

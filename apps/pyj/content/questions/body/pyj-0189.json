@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0189",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "lstrip と removeprefix の違い",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "s = \"abcabc_x\"\nprint(s.lstrip(\"abc\"), s.removeprefix(\"abc\"))"
+  },
+  "choices": [
+    "abc_x abc_x",
+    "_x abc_x",
+    "abc_x _x",
+    "_x _x"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

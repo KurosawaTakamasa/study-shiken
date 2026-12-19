@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0237",
+  "answer": [
+    "C"
+  ],
+  "explanation": "delimiter=\";\" でフィールドの区切りを ; にし，skipinitialspace=True で区切りのすぐあとの空白を捨てます。csv.reader は値をすべて文字列で返します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`delimiter=\";\"` でフィールドの区切りを `;` にし，`skipinitialspace=True` で**区切りのすぐあとの空白を捨てます**。csv.reader は値を**すべて文字列**で返します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "skipinitialspace=True なので，区切りのすぐあとの空白は値に入らない。"
+        ],
+        [
+          "B",
+          "×",
+          "delimiter=\";\" を渡しているので，; でフィールドに分ける。"
+        ],
+        [
+          "C",
+          "◯",
+          "; で区切り，区切りのすぐあとの空白を捨て，値はすべて文字列で返すので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "csv.reader は数に見える値も変換せず，文字列のまま返す。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "csv.reader：区切りは delimiter，区切りのあとの空白を捨てるのは skipinitialspace=True。値は文字列のまま。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "skipinitialspace=True なので，区切りのすぐあとの空白は値に入らない。"
+    ],
+    [
+      "B",
+      "delimiter=\";\" を渡しているので，; でフィールドに分ける。"
+    ],
+    [
+      "C",
+      "; で区切り，区切りのすぐあとの空白を捨て，値はすべて文字列で返すので正しい。"
+    ],
+    [
+      "D",
+      "csv.reader は数に見える値も変換せず，文字列のまま返す。"
+    ]
+  ],
+  "syllabus": "pyj-13.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/csv.html#csv.reader",
+      "https://docs.python.org/3.14/library/csv.html#csv.Dialect.delimiter",
+      "https://docs.python.org/3.14/library/csv.html#csv.Dialect.skipinitialspace"
+    ]
+  },
+  "run": [
+    {
+      "code": "import csv, io\n\ntext = \"name; score\\nA; 80\\n\"\nreader = csv.reader(io.StringIO(text), delimiter=\";\",\n                    skipinitialspace=True)\nprint(list(reader))",
+      "stdout": "[['name', 'score'], ['A', '80']]"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0215",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "Enum と IntEnum の整数との比べ方",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from enum import Enum, IntEnum\n\nclass Color(Enum):\n    RED = 1\n\nclass Level(IntEnum):\n    LOW = 1\n\nprint(Color.RED == 1, Level.LOW == 1, Level.LOW + 1)"
+  },
+  "choices": [
+    "False True 2",
+    "True True 2",
+    "False False 2",
+    "True False 2"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

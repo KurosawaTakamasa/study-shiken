@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0238",
+  "answer": [
+    "A"
+  ],
+  "explanation": "JSON のオブジェクトに同じキーが2回あると，json.loads() は後の値を使います（キーの位置は最初に出てきたところ）。object_pairs_hook を渡すと，(キー, 値) のペアの並びがそのまま渡されるので，重複も見えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "JSON のオブジェクトに同じキーが2回あると，json.loads() は**後の値を使います**（キーの位置は最初に出てきたところ）。`object_pairs_hook` を渡すと，**(キー, 値) のペアの並び**がそのまま渡されるので，重複も見えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "同じキー a は後の 3 が使われ，object_pairs_hook=list には (キー, 値) のペアの並びがそのまま渡るので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "同じキーが2回あるとき，json.loads() は最初ではなく後の値を使う。"
+        ],
+        [
+          "C",
+          "×",
+          "object_pairs_hook には重複を除く前のペアの並びが渡るので，('a', 1) も入る。"
+        ],
+        [
+          "D",
+          "×",
+          "値は上書きされるが，キー a の位置は最初に出てきたところのまま。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "json.loads() は同じキーなら後の値。ペアの並びのまま受け取るには object_pairs_hook。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "同じキー a は後の 3 が使われ，object_pairs_hook=list には (キー, 値) のペアの並びがそのまま渡るので正しい。"
+    ],
+    [
+      "B",
+      "同じキーが2回あるとき，json.loads() は最初ではなく後の値を使う。"
+    ],
+    [
+      "C",
+      "object_pairs_hook には重複を除く前のペアの並びが渡るので，('a', 1) も入る。"
+    ],
+    [
+      "D",
+      "値は上書きされるが，キー a の位置は最初に出てきたところのまま。"
+    ]
+  ],
+  "syllabus": "pyj-13.2",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/json.html#repeated-names-within-an-object",
+      "https://docs.python.org/3.14/library/json.html#json.loads"
+    ]
+  },
+  "run": [
+    {
+      "code": "import json\n\ns = '{\"a\": 1, \"b\": 2, \"a\": 3}'\nprint(json.loads(s), json.loads(s, object_pairs_hook=list))",
+      "stdout": "{'a': 3, 'b': 2} [('a', 1), ('b', 2), ('a', 3)]"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "gk-0214",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "Permutation Importance",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "学習を終えたモデルについて，検証データの中のある特徴量の値だけをランダムに並べかえ，予測の精度がどれだけ下がるかを調べて，その特徴量の重要度とする手法として，最も適切なものはどれですか。",
+  "choices": [
+    "Permutation Importance",
+    "Grad-CAM",
+    "LIME",
+    "CAM"
+  ],
+  "answerCount": 1
+}

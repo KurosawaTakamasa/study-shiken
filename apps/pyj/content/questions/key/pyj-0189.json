@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0189",
+  "answer": [
+    "B"
+  ],
+  "explanation": "`lstrip(\"abc\")` の引数は取り除く文字の集まりで，先頭から a・b・c のどれかが続くかぎり取り除きます。`removeprefix(\"abc\")` は，ひとつながりの文字列 \"abc\" が先頭にあれば1回だけ取り除きます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`lstrip(\"abc\")` の引数は**取り除く文字の集まり**で，先頭から a・b・c のどれかが続くかぎり取り除きます。`removeprefix(\"abc\")` は，**ひとつながりの文字列 \"abc\" が先頭にあれば1回だけ**取り除きます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "lstrip は \"abc\" という並びではなく，a・b・c の文字の集まりとして扱い，続くかぎり取り除く。"
+        ],
+        [
+          "B",
+          "◯",
+          "lstrip は abcabc をすべて取り除き，removeprefix は先頭の abc を1回だけ取り除くので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "lstrip と removeprefix の働きが逆になっている。"
+        ],
+        [
+          "D",
+          "×",
+          "removeprefix は先頭の \"abc\" を1回だけ取り除くので，\"abc_x\" が残る。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "strip の仲間は「文字の集まり」，removeprefix・removesuffix は「ひとつながりの文字列」を1回だけ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "lstrip は \"abc\" という並びではなく，a・b・c の文字の集まりとして扱い，続くかぎり取り除く。"
+    ],
+    [
+      "B",
+      "lstrip は abcabc をすべて取り除き，removeprefix は先頭の abc を1回だけ取り除くので正しい。"
+    ],
+    [
+      "C",
+      "lstrip と removeprefix の働きが逆になっている。"
+    ],
+    [
+      "D",
+      "removeprefix は先頭の \"abc\" を1回だけ取り除くので，\"abc_x\" が残る。"
+    ]
+  ],
+  "syllabus": "pyj-6.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/stdtypes.html#str.lstrip",
+      "https://docs.python.org/3.14/library/stdtypes.html#str.removeprefix"
+    ]
+  },
+  "run": [
+    {
+      "code": "s = \"abcabc_x\"\nprint(s.lstrip(\"abc\"), s.removeprefix(\"abc\"))",
+      "stdout": "_x abc_x"
+    }
+  ]
+}

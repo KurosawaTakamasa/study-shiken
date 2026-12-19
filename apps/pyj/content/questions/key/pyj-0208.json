@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0208",
+  "answer": [
+    "D"
+  ],
+  "explanation": "key には呼び出せるもの（関数）そのものを渡します。str.lower を渡すと，各要素を小文字にした値で比べるので，大文字と小文字を区別しない順になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "key には**呼び出せるもの（関数）そのもの**を渡します。`str.lower` を渡すと，各要素を小文字にした値で比べるので，大文字と小文字を区別しない順になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "key=の右で str.lower() を呼んでしまう。並べる前に，引数なしで呼ばれた str.lower が TypeError になる。"
+        ],
+        [
+          "B",
+          "×",
+          "key には呼び出せるものを渡す。文字列 \"lower\" を渡すと，要素ごとに呼ぼうとして TypeError になる。"
+        ],
+        [
+          "C",
+          "×",
+          "文字数で比べるので，5文字の apple のあとに6文字の cherry と Banana が元の順番で並び，['apple', 'cherry', 'Banana'] になる。"
+        ],
+        [
+          "D",
+          "◯",
+          "各要素を小文字にした値で比べるので，大文字と小文字を区別しない順になり，示された結果と同じになるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "key には関数そのものを渡す（str.lower のようにかっこを付けない）。各要素を1つ受け取って比べる値を返す。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "key=の右で str.lower() を呼んでしまう。並べる前に，引数なしで呼ばれた str.lower が TypeError になる。"
+    ],
+    [
+      "B",
+      "key には呼び出せるものを渡す。文字列 \"lower\" を渡すと，要素ごとに呼ぼうとして TypeError になる。"
+    ],
+    [
+      "C",
+      "文字数で比べるので，5文字の apple のあとに6文字の cherry と Banana が元の順番で並び，['apple', 'cherry', 'Banana'] になる。"
+    ],
+    [
+      "D",
+      "各要素を小文字にした値で比べるので，大文字と小文字を区別しない順になり，示された結果と同じになるので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-9.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/howto/sorting.html#key-functions",
+      "https://docs.python.org/3.14/library/stdtypes.html#str.lower"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "words = [\"cherry\", \"Banana\", \"apple\"]\nprint(sorted(words, key=str.lower()))",
+      "error": "TypeError"
+    },
+    {
+      "label": "B",
+      "code": "words = [\"cherry\", \"Banana\", \"apple\"]\nprint(sorted(words, key=\"lower\"))",
+      "error": "TypeError"
+    },
+    {
+      "label": "C",
+      "code": "words = [\"cherry\", \"Banana\", \"apple\"]\nprint(sorted(words, key=len))",
+      "stdout": "['apple', 'cherry', 'Banana']"
+    },
+    {
+      "label": "D",
+      "code": "words = [\"cherry\", \"Banana\", \"apple\"]\nprint(sorted(words, key=str.lower))",
+      "stdout": "['apple', 'Banana', 'cherry']"
+    }
+  ]
+}

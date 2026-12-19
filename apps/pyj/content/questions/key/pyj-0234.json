@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0234",
+  "answer": [
+    "A"
+  ],
+  "explanation": "初めの値を渡した StringIO は，位置が先頭のまま作られます。そのため write() は先頭から上書きし，位置は書いた文字数の分だけ進みます。read() は今の位置から後ろを読みます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "初めの値を渡した StringIO は，**位置が先頭のまま**作られます。そのため `write()` は**先頭から上書き**し，位置は書いた文字数の分だけ進みます。`read()` は今の位置から後ろを読みます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "位置が先頭のまま write() するので ab が XY に上書きされ，位置は 2 になり，read() はそこから後ろを読むので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "初めの値を渡した StringIO の位置は末尾ではなく先頭。write() は後ろに足さず，先頭から上書きする。"
+        ],
+        [
+          "C",
+          "×",
+          "read() は今の位置（2）から後ろを読む。先頭から読むのは seek(0) をしたあと。"
+        ],
+        [
+          "D",
+          "×",
+          "write() は書いた分だけを上書きし，残りの cdef は消えない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "StringIO(\"…\") の位置は先頭。後ろに足すなら先に seek(0, io.SEEK_END) で末尾へ動かす。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "位置が先頭のまま write() するので ab が XY に上書きされ，位置は 2 になり，read() はそこから後ろを読むので正しい。"
+    ],
+    [
+      "B",
+      "初めの値を渡した StringIO の位置は末尾ではなく先頭。write() は後ろに足さず，先頭から上書きする。"
+    ],
+    [
+      "C",
+      "read() は今の位置（2）から後ろを読む。先頭から読むのは seek(0) をしたあと。"
+    ],
+    [
+      "D",
+      "write() は書いた分だけを上書きし，残りの cdef は消えない。"
+    ]
+  ],
+  "syllabus": "pyj-10.2",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/io.html#io.StringIO",
+      "https://docs.python.org/3.14/library/io.html#io.TextIOBase.write"
+    ]
+  },
+  "run": [
+    {
+      "code": "import io\n\ns = io.StringIO(\"abcdef\")\ns.write(\"XY\")\nprint(s.getvalue(), s.tell(), s.read())",
+      "stdout": "XYcdef 2 cdef"
+    }
+  ]
+}

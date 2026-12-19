@@ -1,0 +1,16 @@
+{
+  "id": "gk-0218",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "n-gram",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次の文の空欄（　）に入る用語として，最も適切なものはどれですか。\n文章を，となり合う n 個の文字や単語のまとまりに区切って扱う方法を（　）という。たとえば n が 2 のとき，「人工知能」は「人工」「工知」「知能」に区切られる。",
+  "choices": [
+    "BoW（Bag-of-Words）",
+    "n-gram",
+    "TF-IDF",
+    "ワンホットベクトル"
+  ],
+  "answerCount": 1
+}

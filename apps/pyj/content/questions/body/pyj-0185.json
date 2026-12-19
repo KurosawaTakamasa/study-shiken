@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0185",
+  "exam": "pyj",
+  "domain": 5,
+  "topic": "isinstance と中身の型を書いた型ヒント",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "x = [1, 2, 3]\nprint(【1】)"
+  },
+  "choices": [
+    "isinstance(x, list)",
+    "isinstance(x, list | tuple)",
+    "isinstance(x, (list, tuple))",
+    "isinstance(x, list[int])"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

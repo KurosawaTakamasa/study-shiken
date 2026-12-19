@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0202",
+  "exam": "pyj",
+  "domain": 2,
+  "topic": "空のシーケンスの調べ方（PEP 8）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "PEP 8 の「プログラミングに関する推奨事項」に合う書き方として，適切なものはどれですか。",
+  "choices": [
+    "リストが空かどうかは，if len(items) == 0: のように長さで調べる。",
+    "リストが空かどうかは，if not items: のように真偽値として調べる。",
+    "ある型かどうかは，if type(obj) == type(1): のように type() どうしを比べて調べる。",
+    "文字列の先頭を調べるときは，if s[:3] == \"abc\": のようにスライスで比べる。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "gk-0234",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "Few-shot",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "大規模言語モデルに問題を解かせるとき，プロンプトの中に問題と答えの例をいくつか示してから，解かせたい問題を続けて書く方法がある。モデルの重みは変えない。この方法として，最も適切なものはどれですか。",
+  "choices": [
+    "Zero-shot",
+    "Few-shot",
+    "ファインチューニング",
+    "蒸留"
+  ],
+  "answerCount": 1
+}

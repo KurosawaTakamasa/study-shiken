@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0240",
+  "answer": [
+    "C"
+  ],
+  "explanation": "urlsplit() の結果は名前付きタプルなので，_replace() で一部を変えた新しい結果を作れます。geturl() で URL の文字列に戻し，空のフラグメントには # を付けません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "urlsplit() の結果は**名前付きタプル**なので，`_replace()` で一部を変えた**新しい結果**を作れます。`geturl()` で URL の文字列に戻し，空のフラグメントには # を付けません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "urlsplit() の query には，区切りの ? は含まれない。"
+        ],
+        [
+          "B",
+          "×",
+          "_replace() は名前付きタプルの新しいインスタンスを返し，u は変わらない。"
+        ],
+        [
+          "C",
+          "◯",
+          "query には ? を含まず，_replace() は新しい結果を作って u は変わらず，空のフラグメントには # が付かないので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "geturl() は，フラグメントが空のときは # を付けない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "urlsplit() の結果は名前付きタプル。_replace() で部品を変え，geturl() で文字列に戻す。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "urlsplit() の query には，区切りの ? は含まれない。"
+    ],
+    [
+      "B",
+      "_replace() は名前付きタプルの新しいインスタンスを返し，u は変わらない。"
+    ],
+    [
+      "C",
+      "query には ? を含まず，_replace() は新しい結果を作って u は変わらず，空のフラグメントには # が付かないので正しい。"
+    ],
+    [
+      "D",
+      "geturl() は，フラグメントが空のときは # を付けない。"
+    ]
+  ],
+  "syllabus": "pyj-14.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/urllib.parse.html#urllib.parse.urlsplit",
+      "https://docs.python.org/3.14/library/urllib.parse.html#structured-parse-results"
+    ]
+  },
+  "run": [
+    {
+      "code": "from urllib.parse import urlsplit\n\nu = urlsplit(\"https://example.com/list?page=1#top\")\nv = u._replace(query=\"page=2\", fragment=\"\")\nprint(u.query, v.geturl())",
+      "stdout": "page=1 https://example.com/list?page=2"
+    }
+  ]
+}

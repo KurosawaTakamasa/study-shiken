@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0195",
+  "answer": [
+    "C"
+  ],
+  "explanation": "`re.match()` は文字列の先頭から，`re.search()` は文字列のどこかで，`re.fullmatch()` は文字列の全体がパターンに合うかを調べます。\"id: 42\" は先頭が数字ではないので，match は None（False）です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`re.match()` は**文字列の先頭**から，`re.search()` は**文字列のどこか**で，`re.fullmatch()` は**文字列の全体**がパターンに合うかを調べます。\"id: 42\" は先頭が数字ではないので，match は None（False）です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "match は先頭から調べる。先頭の i は `\\d` に合わないので None になる。"
+        ],
+        [
+          "B",
+          "×",
+          "`\\w+` は id に，\": \" はそのまま，`\\d+` は 42 に合い，全体が合うので fullmatch は True。"
+        ],
+        [
+          "C",
+          "◯",
+          "match は False，search と fullmatch は True なので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "search は文字列のどこかで合えばよいので，42 に合って True。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "match は先頭，search はどこか，fullmatch は全体で合うかを調べる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "match は先頭から調べる。先頭の i は `\\d` に合わないので None になる。"
+    ],
+    [
+      "B",
+      "`\\w+` は id に，\": \" はそのまま，`\\d+` は 42 に合い，全体が合うので fullmatch は True。"
+    ],
+    [
+      "C",
+      "match は False，search と fullmatch は True なので正しい。"
+    ],
+    [
+      "D",
+      "search は文字列のどこかで合えばよいので，42 に合って True。"
+    ]
+  ],
+  "syllabus": "pyj-6.4",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/re.html#re.match",
+      "https://docs.python.org/3.14/library/re.html#search-vs-match"
+    ]
+  },
+  "run": [
+    {
+      "code": "import re\n\ns = \"id: 42\"\nprint(bool(re.match(r\"\\d+\", s)), bool(re.search(r\"\\d+\", s)), bool(re.fullmatch(r\"\\w+: \\d+\", s)))",
+      "stdout": "False True True"
+    }
+  ]
+}

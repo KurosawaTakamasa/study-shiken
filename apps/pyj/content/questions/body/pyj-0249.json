@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0249",
+  "exam": "pyj",
+  "domain": 13,
+  "topic": "patch.dict で辞書を一時的に変える",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import os\nfrom unittest.mock import patch\n\nos.environ[\"MODE\"] = \"prod\"\nwith patch.dict(os.environ, {\"MODE\": \"test\", \"DEBUG\": \"1\"}):\n    inside = os.environ[\"MODE\"], os.environ.get(\"DEBUG\")\nprint(inside, os.environ[\"MODE\"], os.environ.get(\"DEBUG\"))"
+  },
+  "choices": [
+    "('test', '1') test 1",
+    "('prod', '1') prod None",
+    "('test', '1') prod None",
+    "('test', '1') prod 1"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

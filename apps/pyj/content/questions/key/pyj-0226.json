@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0226",
+  "answer": [
+    "D"
+  ],
+  "explanation": "クラスの中で __secret のように先頭に _ を2つ付けた名前は，_Box__secret という名前に変えられます（名前修飾）。_hint のように _ が1つの名前は変えられず，そのまま使えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "クラスの中で `__secret` のように**先頭に _ を2つ**付けた名前は，`_Box__secret` という名前に変えられます（名前修飾）。`_hint` のように _ が1つの名前は変えられず，そのまま使えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "クラスの中の __secret は _Box__secret に変えられるので，\"__secret\" という名前の属性はない。"
+        ],
+        [
+          "B",
+          "×",
+          "_ が1つの名前は，使わないでほしいという慣習の印で，名前は変えられない。hasattr(b, \"_hint\") は True。"
+        ],
+        [
+          "C",
+          "×",
+          "名前が変わるのは _ が2つの __secret のほう。_hint はそのまま使える。"
+        ],
+        [
+          "D",
+          "◯",
+          "__secret は _Box__secret という名前に変えられ，_hint はそのまま残るので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "__名前 は _クラス名__名前 に変わる（名前修飾）。_名前 は慣習の印だけで，名前は変わらない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "クラスの中の __secret は _Box__secret に変えられるので，\"__secret\" という名前の属性はない。"
+    ],
+    [
+      "B",
+      "_ が1つの名前は，使わないでほしいという慣習の印で，名前は変えられない。hasattr(b, \"_hint\") は True。"
+    ],
+    [
+      "C",
+      "名前が変わるのは _ が2つの __secret のほう。_hint はそのまま使える。"
+    ],
+    [
+      "D",
+      "__secret は _Box__secret という名前に変えられ，_hint はそのまま残るので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-4.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/tutorial/classes.html#private-variables",
+      "https://docs.python.org/3.14/reference/expressions.html#private-name-mangling"
+    ]
+  },
+  "run": [
+    {
+      "code": "class Box:\n    def __init__(self):\n        self.__secret = 1\n        self._hint = 2\n\nb = Box()\nprint(hasattr(b, \"__secret\"), hasattr(b, \"_hint\"), b._Box__secret)",
+      "stdout": "False True 1"
+    }
+  ]
+}

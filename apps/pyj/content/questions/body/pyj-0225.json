@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0225",
+  "exam": "pyj",
+  "domain": 4,
+  "topic": "self.x += 1 とクラス変数",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "class Clicker:\n    count = 0\n\n    def up(self):\n        self.count += 1\n\na = Clicker()\na.up()\na.up()\nb = Clicker()\nprint(a.count, b.count, Clicker.count)"
+  },
+  "choices": [
+    "2 2 2",
+    "2 0 0",
+    "0 0 0",
+    "2 0 2"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

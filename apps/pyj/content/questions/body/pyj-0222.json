@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0222",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "batched で n 個ずつに分ける",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from itertools import batched\n\nprint(list(batched(\"ABCDEFG\", 3)))"
+  },
+  "choices": [
+    "[('A', 'B', 'C'), ('D', 'E', 'F')]",
+    "['ABC', 'DEF', 'G']",
+    "[('A', 'B', 'C'), ('D', 'E', 'F'), ('G', None, None)]",
+    "[('A', 'B', 'C'), ('D', 'E', 'F'), ('G',)]"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

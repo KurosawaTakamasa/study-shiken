@@ -1,0 +1,16 @@
+{
+  "id": "gk-0319",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "微分と最小値",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "関数 f(x) ＝ x の2乗 − 6x ＋ 5 が最小になる x の値として，最も適切なものはどれですか。",
+  "choices": [
+    "1",
+    "3",
+    "5",
+    "6"
+  ],
+  "answerCount": 1
+}

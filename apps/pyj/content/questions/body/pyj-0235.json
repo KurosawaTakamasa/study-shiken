@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0235",
+  "exam": "pyj",
+  "domain": 10,
+  "topic": "Path.mkdir と parents・exist_ok",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "空のフォルダの中で，次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from pathlib import Path\n\nPath(\"logs\").mkdir()\n【1】\nprint(\"ok\")"
+  },
+  "choices": [
+    "Path(\"logs/old\").mkdir()",
+    "Path(\"logs\").mkdir(exist_ok=True)",
+    "Path(\"x/y\").mkdir(parents=True)",
+    "Path(\"a/b\").mkdir()"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

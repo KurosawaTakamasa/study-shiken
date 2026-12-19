@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0247",
+  "exam": "pyj",
+  "domain": 13,
+  "topic": "call_args と call_args_list",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from unittest.mock import Mock, call\n\nm = Mock(return_value=0)\nm(1)\nm(2, key=\"a\")\nprint(m.call_args, m.call_args_list == [call(1), call(2, key=\"a\")])"
+  },
+  "choices": [
+    "call(1) True",
+    "call(2, key='a') False",
+    "[call(1), call(2, key='a')] True",
+    "call(2, key='a') True"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

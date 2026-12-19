@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0169",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "1つの with 文に複数のコンテキストマネージャーを並べたときの順番",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "log = []\n\nclass Tag:\n    def __init__(self, name):\n        self.name = name\n    def __enter__(self):\n        log.append(\"in-\" + self.name)\n        return self\n    def __exit__(self, *exc):\n        log.append(\"out-\" + self.name)\n\nwith Tag(\"a\"), Tag(\"b\"):\n    log.append(\"body\")\nprint(\" \".join(log))"
+  },
+  "choices": [
+    "in-a in-b body out-a out-b",
+    "in-a body out-a in-b body out-b",
+    "in-b in-a body out-a out-b",
+    "in-a in-b body out-b out-a"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0233",
+  "exam": "pyj",
+  "domain": 9,
+  "topic": "os.path の splitext と basename",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import os.path\n\np = os.path.join(\"data\", \"2026\", \"report.tar.gz\")\nroot, ext = os.path.splitext(p)\nprint(os.path.basename(root), ext)"
+  },
+  "choices": [
+    "report .tar.gz",
+    "report.tar .gz",
+    "data/2026/report.tar .gz",
+    "report.tar gz"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

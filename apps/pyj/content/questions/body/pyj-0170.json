@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0170",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "構造的パターンマッチで定数と比べる（値パターン）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードの実行結果が「赤 その他」になるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from enum import Enum\n\nclass Color(Enum):\n    RED = 1\n    BLUE = 2\n\ndef name(c):\n    match c:\n        【1】\n            return \"赤\"\n        case _:\n            return \"その他\"\n\nprint(name(Color.RED), name(Color.BLUE))"
+  },
+  "choices": [
+    "case Color.RED:",
+    "case RED:",
+    "case \"RED\":",
+    "case Color():"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

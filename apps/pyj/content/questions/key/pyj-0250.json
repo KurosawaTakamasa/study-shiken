@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0250",
+  "answer": [
+    "A"
+  ],
+  "explanation": "expectedFailure を付けたテストは，失敗すると予期した失敗として数えられます。反対に成功すると予期しない成功になり，wasSuccessful() は False を返します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`expectedFailure` を付けたテストは，失敗すると**予期した失敗**として数えられます。反対に成功すると**予期しない成功**になり，`wasSuccessful()` は False を返します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "失敗した test_a は予期した失敗，成功した test_b は予期しない成功になり，予期しない成功があると wasSuccessful() は False なので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "予期しない成功があると，wasSuccessful() は False を返す（3.4 から）。"
+        ],
+        [
+          "C",
+          "×",
+          "test_b は成功しているので，予期した失敗ではなく予期しない成功として数えられる。"
+        ],
+        [
+          "D",
+          "×",
+          "expectedFailure を付けたテストが成功すると，予期しない成功（unexpectedSuccesses）に入る。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "expectedFailure：失敗 → expectedFailures，成功 → unexpectedSuccesses（wasSuccessful() が False になる）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "失敗した test_a は予期した失敗，成功した test_b は予期しない成功になり，予期しない成功があると wasSuccessful() は False なので正しい。"
+    ],
+    [
+      "B",
+      "予期しない成功があると，wasSuccessful() は False を返す（3.4 から）。"
+    ],
+    [
+      "C",
+      "test_b は成功しているので，予期した失敗ではなく予期しない成功として数えられる。"
+    ],
+    [
+      "D",
+      "expectedFailure を付けたテストが成功すると，予期しない成功（unexpectedSuccesses）に入る。"
+    ]
+  ],
+  "syllabus": "pyj-16.2",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/unittest.html#unittest.expectedFailure",
+      "https://docs.python.org/3.14/library/unittest.html#unittest.TestResult.wasSuccessful"
+    ]
+  },
+  "run": [
+    {
+      "code": "import io, unittest\n\nclass T(unittest.TestCase):\n    @unittest.expectedFailure\n    def test_a(self):\n        self.assertEqual(1, 2)\n\n    @unittest.expectedFailure\n    def test_b(self):\n        self.assertEqual(1, 1)\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(T)\nr = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\nprint(len(r.expectedFailures), len(r.unexpectedSuccesses), r.wasSuccessful())",
+      "stdout": "1 1 False"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "pyj-0184",
+  "exam": "pyj",
+  "domain": 5,
+  "topic": "Literal の型ヒントの意味",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "typing の Literal を使った型ヒント mode: Literal[\"r\", \"a\"] の説明として，正しいものはどれですか。",
+  "choices": [
+    "mode には，文字列ならどんな値でも渡せることを表す。",
+    "mode には，\"r\" か \"a\" のどちらかの値を渡すことを表す。",
+    "mode に \"r\" と \"a\" 以外を渡すと，実行時に TypeError が送出される。",
+    "mode は，\"r\" と \"a\" の2つの要素を持つリストであることを表す。"
+  ],
+  "answerCount": 1
+}

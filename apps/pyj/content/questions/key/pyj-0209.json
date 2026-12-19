@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0209",
+  "answer": [
+    "B"
+  ],
+  "explanation": "sorted() に辞書を渡すと，キーを並べたリストが返ります。key=d.get にすると，キーごとの値で比べてキーを並べます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`sorted()` に辞書を渡すと，**キーを並べたリスト**が返ります。`key=d.get` にすると，キーごとの**値で比べて**キーを並べます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "辞書を繰り返すと出てくるのはキー。sorted(d) は値ではなくキーを並べたリストを返す。"
+        ],
+        [
+          "B",
+          "◯",
+          "sorted(d) はキーを並べ，key=d.get ではキーごとの値（a は 1，c は 2，b は 3）で比べてキーを並べるので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "key は比べる値を決めるだけで，返すリストの要素は d のキーのまま。値のリストにはならない。"
+        ],
+        [
+          "D",
+          "×",
+          "(キー, 値) のペアを並べるのは sorted(d.items()) のとき。sorted(d) はキーだけを並べる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "sorted(辞書) はキーのリスト。値の順にキーを並べるなら key=d.get，ペアで並べるなら d.items()。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "辞書を繰り返すと出てくるのはキー。sorted(d) は値ではなくキーを並べたリストを返す。"
+    ],
+    [
+      "B",
+      "sorted(d) はキーを並べ，key=d.get ではキーごとの値（a は 1，c は 2，b は 3）で比べてキーを並べるので正しい。"
+    ],
+    [
+      "C",
+      "key は比べる値を決めるだけで，返すリストの要素は d のキーのまま。値のリストにはならない。"
+    ],
+    [
+      "D",
+      "(キー, 値) のペアを並べるのは sorted(d.items()) のとき。sorted(d) はキーだけを並べる。"
+    ]
+  ],
+  "syllabus": "pyj-9.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/functions.html#sorted",
+      "https://docs.python.org/3.14/library/stdtypes.html#dict.get",
+      "https://docs.python.org/3.14/howto/sorting.html#key-functions"
+    ]
+  },
+  "run": [
+    {
+      "code": "d = {\"b\": 3, \"a\": 1, \"c\": 2}\nprint(sorted(d), sorted(d, key=d.get))",
+      "stdout": "['a', 'b', 'c'] ['a', 'c', 'b']"
+    }
+  ]
+}

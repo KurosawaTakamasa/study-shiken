@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0180",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "ジェネレーター関数の本体が動くとき",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "log = []\n\ndef gen():\n    log.append(\"start\")\n    yield 1\n    log.append(\"end\")\n\ng = gen()\nlog.append(\"made\")\nlog.append(next(g))\nprint(log)"
+  },
+  "choices": [
+    "['start', 'made', 1]",
+    "['made', 'start', 1]",
+    "['made', 'start', 1, 'end']",
+    "['start', 1, 'made']"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0216",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "Enum の同じ値のメンバー（別名）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from enum import Enum\n\nclass Status(Enum):\n    ACTIVE = 1\n    RUNNING = 1\n    STOPPED = 2\n\nprint([s.name for s in Status], Status.RUNNING.name)"
+  },
+  "choices": [
+    "['ACTIVE', 'RUNNING', 'STOPPED'] RUNNING",
+    "['ACTIVE', 'RUNNING', 'STOPPED'] ACTIVE",
+    "['ACTIVE', 'STOPPED'] ACTIVE",
+    "['RUNNING', 'STOPPED'] RUNNING"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

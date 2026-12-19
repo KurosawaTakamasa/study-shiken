@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0248",
+  "answer": [
+    "B"
+  ],
+  "explanation": "spec を渡した Mock は，spec のオブジェクトにない属性を読むと AttributeError になります。m.save(1) は Repo に save がないので止まります。属性への代入まで止めるのは spec_set です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`spec` を渡した Mock は，**spec のオブジェクトにない属性を読むと AttributeError** になります。`m.save(1)` は Repo に save がないので止まります。属性への代入まで止めるのは `spec_set` です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "get は Repo にあるので呼び出せる。戻り値は新しい Mock になる。"
+        ],
+        [
+          "B",
+          "◯",
+          "Repo に save がないので，spec を渡した Mock では AttributeError になる。これがエラーになる。"
+        ],
+        [
+          "C",
+          "×",
+          "spec は読むことを制限するだけで，属性への代入はできる。代入まで止めるのは spec_set。"
+        ],
+        [
+          "D",
+          "×",
+          "spec のない Mock は，どんな名前の属性も自動で作るので，エラーにならない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Mock(spec=クラス)：ない属性を読むと AttributeError。代入も止めるなら spec_set。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "get は Repo にあるので呼び出せる。戻り値は新しい Mock になる。"
+    ],
+    [
+      "B",
+      "Repo に save がないので，spec を渡した Mock では AttributeError になる。これがエラーになる。"
+    ],
+    [
+      "C",
+      "spec は読むことを制限するだけで，属性への代入はできる。代入まで止めるのは spec_set。"
+    ],
+    [
+      "D",
+      "spec のない Mock は，どんな名前の属性も自動で作るので，エラーにならない。"
+    ]
+  ],
+  "syllabus": "pyj-16.3",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/unittest.mock.html#unittest.mock.Mock",
+      "https://docs.python.org/3.14/library/unittest.mock.html#autospeccing"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "from unittest.mock import Mock\n\nclass Repo:\n    def get(self, key):\n        return key\n\nm = Mock(spec=Repo)\nm.get(1)\nprint(\"ok\")",
+      "stdout": "ok"
+    },
+    {
+      "label": "B",
+      "code": "from unittest.mock import Mock\n\nclass Repo:\n    def get(self, key):\n        return key\n\nm = Mock(spec=Repo)\nm.save(1)\nprint(\"ok\")",
+      "error": "AttributeError"
+    },
+    {
+      "label": "C",
+      "code": "from unittest.mock import Mock\n\nclass Repo:\n    def get(self, key):\n        return key\n\nm = Mock(spec=Repo)\nm.extra = 1\nprint(\"ok\")",
+      "stdout": "ok"
+    },
+    {
+      "label": "D",
+      "code": "from unittest.mock import Mock\n\nclass Repo:\n    def get(self, key):\n        return key\n\nm = Mock(spec=Repo)\nMock().save(1)\nprint(\"ok\")",
+      "stdout": "ok"
+    }
+  ]
+}

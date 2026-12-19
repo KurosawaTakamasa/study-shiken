@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0221",
+  "answer": [
+    "B"
+  ],
+  "explanation": "accumulate() は途中までの計算の結果を順に返します。func に operator.mul を渡すと掛け算になり，initial を渡すとその値が最初の要素として出力に入ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`accumulate()` は途中までの計算の結果を順に返します。func に `operator.mul` を渡すと掛け算になり，`initial` を渡すと**その値が最初の要素として出力に入ります**。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "initial を渡すと，その値も最初の要素として出力に入る。要素は5つになる。"
+        ],
+        [
+          "B",
+          "◯",
+          "最初に initial の 10 が出て，そのあと 10×1，10×2，20×3，60×4 と掛けた結果が続くので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "足し算で計算した結果。func に operator.mul を渡しているので掛け算になる。"
+        ],
+        [
+          "D",
+          "×",
+          "initial を使わずに掛けた結果。initial=10 から計算が始まる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "accumulate(it, func, initial=x)：x から始めて func で順に計算した途中の結果を返す。x 自身も最初に出る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "initial を渡すと，その値も最初の要素として出力に入る。要素は5つになる。"
+    ],
+    [
+      "B",
+      "最初に initial の 10 が出て，そのあと 10×1，10×2，20×3，60×4 と掛けた結果が続くので正しい。"
+    ],
+    [
+      "C",
+      "足し算で計算した結果。func に operator.mul を渡しているので掛け算になる。"
+    ],
+    [
+      "D",
+      "initial を使わずに掛けた結果。initial=10 から計算が始まる。"
+    ]
+  ],
+  "syllabus": "pyj-9.6",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/itertools.html#itertools.accumulate",
+      "https://docs.python.org/3.14/library/operator.html#operator.mul"
+    ]
+  },
+  "run": [
+    {
+      "code": "from itertools import accumulate\nimport operator\n\nprint(list(accumulate([1, 2, 3, 4], operator.mul, initial=10)))",
+      "stdout": "[10, 10, 20, 60, 240]"
+    }
+  ]
+}

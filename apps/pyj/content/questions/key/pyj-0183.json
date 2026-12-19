@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0183",
+  "answer": [
+    "C"
+  ],
+  "explanation": "デコレーターは，関数を定義したときに1回だけ呼ばれます。a と b の定義の時点で register が動き，名前が registry に入ります。register は func をそのまま返すので，`b()` はふつうに \"B\" を返し，呼び出しても registry は増えません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "デコレーターは，**関数を定義したときに1回だけ**呼ばれます。a と b の定義の時点で register が動き，名前が registry に入ります。register は func をそのまま返すので，`b()` はふつうに \"B\" を返し，呼び出しても registry は増えません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "デコレーターは関数を呼んだときではなく，定義したときに動く。print の前に2つ入っている。"
+        ],
+        [
+          "B",
+          "×",
+          "@register は a と b の両方に付いているので，どちらも登録される。"
+        ],
+        [
+          "C",
+          "◯",
+          "定義のときに a と b が登録され，`b()` は \"B\" を返すので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "register は func をそのまま返すので，`b()` を呼んでも register は動かず，registry は増えない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "デコレーターは def を実行した時点で動く。呼ぶたびに動くのは，デコレーターが返した関数の中身。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "デコレーターは関数を呼んだときではなく，定義したときに動く。print の前に2つ入っている。"
+    ],
+    [
+      "B",
+      "@register は a と b の両方に付いているので，どちらも登録される。"
+    ],
+    [
+      "C",
+      "定義のときに a と b が登録され，`b()` は \"B\" を返すので正しい。"
+    ],
+    [
+      "D",
+      "register は func をそのまま返すので，`b()` を呼んでも register は動かず，registry は増えない。"
+    ]
+  ],
+  "syllabus": "pyj-3.8",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/glossary.html#term-decorator",
+      "https://docs.python.org/3.14/reference/compound_stmts.html#function-definitions"
+    ]
+  },
+  "run": [
+    {
+      "code": "registry = []\n\ndef register(func):\n    registry.append(func.__name__)\n    return func\n\n@register\ndef a():\n    return \"A\"\n\n@register\ndef b():\n    return \"B\"\n\nprint(registry, b())",
+      "stdout": "['a', 'b'] B"
+    }
+  ]
+}

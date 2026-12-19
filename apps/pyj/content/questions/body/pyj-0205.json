@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0205",
+  "exam": "pyj",
+  "domain": 15,
+  "topic": "ハッシュオブジェクトの copy",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import hashlib\n\nbase = hashlib.sha256(b\"user:\")\na = base.copy()\na.update(b\"alice\")\nb = hashlib.sha256(b\"user:alice\")\nprint(a.hexdigest() == b.hexdigest(), base.hexdigest() == hashlib.sha256(b\"user:\").hexdigest())"
+  },
+  "choices": [
+    "True False",
+    "True True",
+    "False True",
+    "False False"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

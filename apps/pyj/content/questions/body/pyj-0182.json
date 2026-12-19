@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0182",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "デコレーターの @ と同じ働きの文",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの【1】に，inc の定義に @twice を付けたのと同じ働きをする文を入れて，「7」と出したいと考えています。正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "def twice(func):\n    def wrapper(x):\n        return func(func(x))\n    return wrapper\n\ndef inc(x):\n    return x + 1\n\n【1】\nprint(inc(5))"
+  },
+  "choices": [
+    "inc = twice(inc)",
+    "inc = twice(inc(5))",
+    "twice(inc)",
+    "@twice"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

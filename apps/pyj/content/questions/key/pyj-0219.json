@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0219",
+  "answer": [
+    "A"
+  ],
+  "explanation": "chain.from_iterable(rows) は，rows から取り出した各リストの要素を順につなげて返します。開かれるのは渡したものの1段めだけなので，[rows] のように包むと中のリストがそのまま出てきます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`chain.from_iterable(rows)` は，rows から取り出した**各リストの要素を順につなげて**返します。開かれるのは**渡したものの1段めだけ**なので，`[rows]` のように包むと中のリストがそのまま出てきます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "rows の中の各リストの要素を順につなげるので，[1, 2, 3, 4, 5] になり正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "rows を1つだけ入れたリストを渡すので，開かれるのは外側だけで，中のリストがそのまま出て [[1, 2], [3], [4, 5]] になる。"
+        ],
+        [
+          "C",
+          "×",
+          "`*rows` で3つの引数を渡すことになる。from_iterable() は引数を1つだけ受け取るので TypeError になる。"
+        ],
+        [
+          "D",
+          "×",
+          "rows[1:] は最初の [1, 2] を除いた部分なので，[3, 4, 5] になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "chain(a, b) は引数を順につなぐ。リストのリストをつなぐときは chain.from_iterable(rows)。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "rows の中の各リストの要素を順につなげるので，[1, 2, 3, 4, 5] になり正しい。"
+    ],
+    [
+      "B",
+      "rows を1つだけ入れたリストを渡すので，開かれるのは外側だけで，中のリストがそのまま出て [[1, 2], [3], [4, 5]] になる。"
+    ],
+    [
+      "C",
+      "`*rows` で3つの引数を渡すことになる。from_iterable() は引数を1つだけ受け取るので TypeError になる。"
+    ],
+    [
+      "D",
+      "rows[1:] は最初の [1, 2] を除いた部分なので，[3, 4, 5] になる。"
+    ]
+  ],
+  "syllabus": "pyj-9.6",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/itertools.html#itertools.chain",
+      "https://docs.python.org/3.14/library/itertools.html#itertools.chain.from_iterable"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "from itertools import chain\n\nrows = [[1, 2], [3], [4, 5]]\nprint(list(chain.from_iterable(rows)))",
+      "stdout": "[1, 2, 3, 4, 5]"
+    },
+    {
+      "label": "B",
+      "code": "from itertools import chain\n\nrows = [[1, 2], [3], [4, 5]]\nprint(list(chain.from_iterable([rows])))",
+      "stdout": "[[1, 2], [3], [4, 5]]"
+    },
+    {
+      "label": "C",
+      "code": "from itertools import chain\n\nrows = [[1, 2], [3], [4, 5]]\nprint(list(chain.from_iterable(*rows)))",
+      "error": "TypeError"
+    },
+    {
+      "label": "D",
+      "code": "from itertools import chain\n\nrows = [[1, 2], [3], [4, 5]]\nprint(list(chain.from_iterable(rows[1:])))",
+      "stdout": "[3, 4, 5]"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "pyj-0186",
+  "answer": [
+    "C"
+  ],
+  "explanation": "`str.join()` は，引数のイテラブルの要素がすべて str のときだけつなげます。int などが入っていると TypeError になります。数をつなぐときは，先に `str()` で文字列にします。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`str.join()` は，引数のイテラブルの要素が**すべて str のときだけ**つなげます。int などが入っていると TypeError になります。数をつなぐときは，先に `str()` で文字列にします。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "要素がすべて str なので，a-b と出る。"
+        ],
+        [
+          "B",
+          "×",
+          "ジェネレーター式で str にしてから渡しているので，1-2 と出る。"
+        ],
+        [
+          "C",
+          "◯",
+          "要素が int なので，TypeError になる。"
+        ],
+        [
+          "D",
+          "×",
+          "文字列もイテラブルで，1文字ずつがつながれて x-y と出る。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "join に渡す要素は str だけ。数は `str()` で直してから渡す。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "要素がすべて str なので，a-b と出る。"
+    ],
+    [
+      "B",
+      "ジェネレーター式で str にしてから渡しているので，1-2 と出る。"
+    ],
+    [
+      "C",
+      "要素が int なので，TypeError になる。"
+    ],
+    [
+      "D",
+      "文字列もイテラブルで，1文字ずつがつながれて x-y と出る。"
+    ]
+  ],
+  "syllabus": "pyj-6.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/stdtypes.html#str.join"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "items = [\"a\", \"b\"]\nnums = [1, 2]\nprint(\"-\".join(items))",
+      "stdout": "a-b"
+    },
+    {
+      "label": "B",
+      "code": "items = [\"a\", \"b\"]\nnums = [1, 2]\nprint(\"-\".join(str(n) for n in nums))",
+      "stdout": "1-2"
+    },
+    {
+      "label": "C",
+      "code": "items = [\"a\", \"b\"]\nnums = [1, 2]\nprint(\"-\".join(nums))",
+      "error": "TypeError"
+    },
+    {
+      "label": "D",
+      "code": "items = [\"a\", \"b\"]\nnums = [1, 2]\nprint(\"-\".join(\"xy\"))",
+      "stdout": "x-y"
+    }
+  ]
+}

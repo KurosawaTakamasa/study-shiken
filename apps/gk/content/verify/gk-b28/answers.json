@@ -1,0 +1,92 @@
+[
+  {
+    "id": "gk-0291",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "深さ優先探索は1つの枝を深くたどり行き止まりで戻る（バックトラック）。A・D は幅優先探索の特徴（D は幅優先の方がメモリを多く使うので逆）。B の最短手数の保証は幅優先探索。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0292",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "最少の移動回数は 2^n−1。n=3 で 7 回（python3 で計算）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0293",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ブルートフォースは全候補をしらみつぶしに調べるので解があれば必ず見つかるが組合せ爆発で終わらない。A はヒューリスティック探索，B は Mini-Max 法，C はモンテカルロ法。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0294",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ウィノグラードの積み木の世界の自然言語理解システムは SHRDLU。STRIPS は行動計画，ELIZA は対話，DENDRAL は化学構造推定のエキスパートシステム。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0295",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "相手は自分に最も不利な手を選ぶので X は min(3,7)=3，Y は min(5,4)=4。大きいほうの Y・評価値4（python3 で確認）。A は相手の最善を考えない誤り，D は相手が有利な手を選ぶと仮定した誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0296",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "質量分析のデータから有機化合物の構造を推定する初期のエキスパートシステムは DENDRAL。MYCIN は感染症の診断，ELIZA は対話，Cyc は一般常識の知識ベース化。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0297",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "part-of は全体と部分の関係で，推移律が成り立たない場合がある（is-a は推移律が成り立つ）。A は is-a，C は属性（性質）の関係，D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0298",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ライトウェイトオントロジーは正しさより使えることを重視し，データからコンピュータで自動的に概念間の関係を取り出す。B はヘビーウェイトオントロジー，C はデータマイニング（アソシエーション分析），D は対話のパターン。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0299",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "専門家への質問を重ねて知識獲得を支援するのはインタビューシステム（知識獲得のボトルネック対策）。ほかは知識表現・Web の技術で役割が違う。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0300",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "大量のデータから未知の規則や傾向を見つける技術はデータマイニング。オントロジーは概念体系，エキスパートシステムは専門家の知識での推論，Question-Answering は質問応答。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0224",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "deepcopy は同じオブジェクトを1回だけコピーする",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import copy\n\na = [1]\nx = [a, a]\ny = copy.deepcopy(x)\ny[0].append(2)\nprint(y, x[0] is x[1], y[0] is y[1])"
+  },
+  "choices": [
+    "[[1, 2], [1]] True False",
+    "[[1, 2], [1, 2]] False False",
+    "[[1, 2], [1, 2]] True True",
+    "[[1], [1]] True True"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

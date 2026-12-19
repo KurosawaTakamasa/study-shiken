@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0172",
+  "answer": [
+    "C"
+  ],
+  "explanation": "`*args` は余った位置引数をタプルで，`**kwargs` は余ったキーワード引数を辞書で受け取ります。`f(1, 2, x=3)` では args = (1, 2)，kwargs = {'x': 3} なので，要素の数の合計は 3 です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`*args` は**余った位置引数をタプルで**，`**kwargs` は**余ったキーワード引数を辞書で**受け取ります。`f(1, 2, x=3)` では args = (1, 2)，kwargs = {'x': 3} なので，要素の数の合計は 3 です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "`*args` が受け取るのはリストではなくタプル。"
+        ],
+        [
+          "B",
+          "×",
+          "args に 2 個，kwargs に 1 個入るので，合計は 3。"
+        ],
+        [
+          "C",
+          "◯",
+          "args はタプル，kwargs は辞書で，合計 3 個なので正しい。"
+        ],
+        [
+          "D",
+          "×",
+          "`**kwargs` が受け取るのは，名前と値の組の辞書。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "`*args` は tuple，`**kwargs` は dict で受け取る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "`*args` が受け取るのはリストではなくタプル。"
+    ],
+    [
+      "B",
+      "args に 2 個，kwargs に 1 個入るので，合計は 3。"
+    ],
+    [
+      "C",
+      "args はタプル，kwargs は辞書で，合計 3 個なので正しい。"
+    ],
+    [
+      "D",
+      "`**kwargs` が受け取るのは，名前と値の組の辞書。"
+    ]
+  ],
+  "syllabus": "pyj-3.4",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/tutorial/controlflow.html#arbitrary-argument-lists",
+      "https://docs.python.org/3.14/tutorial/controlflow.html#keyword-arguments"
+    ]
+  },
+  "run": [
+    {
+      "code": "def f(*args, **kwargs):\n    print(type(args).__name__, type(kwargs).__name__, len(args) + len(kwargs))\n\nf(1, 2, x=3)",
+      "stdout": "tuple dict 3"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "pyj-0247",
+  "answer": [
+    "D"
+  ],
+  "explanation": "call_args は最後の呼び出しの引数を，call_args_list はすべての呼び出しの引数を順に並べたリストを持ちます。call() で作ったものと == で比べられます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`call_args` は**最後の呼び出し**の引数を，`call_args_list` は**すべての呼び出し**の引数を順に並べたリストを持ちます。`call()` で作ったものと == で比べられます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "call_args が持つのは最初ではなく最後の呼び出しの引数。"
+        ],
+        [
+          "B",
+          "×",
+          "call_args_list は [call(1), call(2, key='a')] と同じなので，== の結果は True。"
+        ],
+        [
+          "C",
+          "×",
+          "すべての呼び出しを持つのは call_args_list。call_args は最後の1回だけ。"
+        ],
+        [
+          "D",
+          "◯",
+          "call_args は最後の呼び出しの引数で，call_args_list はすべての呼び出しを順に並べたリストなので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Mock：最後の呼び出しは call_args，全部は call_args_list。call(…) と比べて確かめる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "call_args が持つのは最初ではなく最後の呼び出しの引数。"
+    ],
+    [
+      "B",
+      "call_args_list は [call(1), call(2, key='a')] と同じなので，== の結果は True。"
+    ],
+    [
+      "C",
+      "すべての呼び出しを持つのは call_args_list。call_args は最後の1回だけ。"
+    ],
+    [
+      "D",
+      "call_args は最後の呼び出しの引数で，call_args_list はすべての呼び出しを順に並べたリストなので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-16.3",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/unittest.mock.html#unittest.mock.Mock.call_args",
+      "https://docs.python.org/3.14/library/unittest.mock.html#unittest.mock.Mock.call_args_list",
+      "https://docs.python.org/3.14/library/unittest.mock.html#unittest.mock.call"
+    ]
+  },
+  "run": [
+    {
+      "code": "from unittest.mock import Mock, call\n\nm = Mock(return_value=0)\nm(1)\nm(2, key=\"a\")\nprint(m.call_args, m.call_args_list == [call(1), call(2, key=\"a\")])",
+      "stdout": "call(2, key='a') True"
+    }
+  ]
+}

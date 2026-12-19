@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0180",
+  "answer": [
+    "B"
+  ],
+  "explanation": "ジェネレーター関数を呼び出すと，本体はまだ実行されず，ジェネレーターが返るだけです。`next()` を呼んだときに初めて本体が動き，最初の yield で止まって 1 を返します。\"end\" を足す行は，もう一度 `next()` を呼ぶまで実行されません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ジェネレーター関数を呼び出すと，**本体はまだ実行されず**，ジェネレーターが返るだけです。`next()` を呼んだときに初めて本体が動き，最初の yield で止まって 1 を返します。\"end\" を足す行は，もう一度 `next()` を呼ぶまで実行されません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "`gen()` を呼んだ時点では本体は動かないので，\"start\" は \"made\" より後になる。"
+        ],
+        [
+          "B",
+          "◯",
+          "made → start → 1 の順に入るので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "`next()` は最初の yield で止まるので，その後の \"end\" を足す行はまだ実行されない。"
+        ],
+        [
+          "D",
+          "×",
+          "本体は `next()` を呼ぶまで動かないので，\"made\" が先に入る。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ジェネレーターは `next()` のたびに次の yield まで進む。呼び出しただけでは本体は動かない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "`gen()` を呼んだ時点では本体は動かないので，\"start\" は \"made\" より後になる。"
+    ],
+    [
+      "B",
+      "made → start → 1 の順に入るので正しい。"
+    ],
+    [
+      "C",
+      "`next()` は最初の yield で止まるので，その後の \"end\" を足す行はまだ実行されない。"
+    ],
+    [
+      "D",
+      "本体は `next()` を呼ぶまで動かないので，\"made\" が先に入る。"
+    ]
+  ],
+  "syllabus": "pyj-3.7",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/reference/expressions.html#yield-expressions",
+      "https://docs.python.org/3.14/glossary.html#term-generator"
+    ]
+  },
+  "run": [
+    {
+      "code": "log = []\n\ndef gen():\n    log.append(\"start\")\n    yield 1\n    log.append(\"end\")\n\ng = gen()\nlog.append(\"made\")\nlog.append(next(g))\nprint(log)",
+      "stdout": "['made', 'start', 1]"
+    }
+  ]
+}

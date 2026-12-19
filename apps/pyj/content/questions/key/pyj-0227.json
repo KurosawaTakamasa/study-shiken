@@ -1,0 +1,94 @@
+{
+  "id": "pyj-0227",
+  "answer": [
+    "A"
+  ],
+  "explanation": "@property だけを付けたメソッドは，読み出し専用の属性になります。setter を定義していないので，s.area = 10 と代入すると AttributeError になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`@property` だけを付けたメソッドは，**読み出し専用の属性**になります。setter を定義していないので，`s.area = 10` と代入すると AttributeError になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "area は setter のない property なので，代入すると AttributeError になる。これがエラーになる。"
+        ],
+        [
+          "B",
+          "×",
+          "side はふつうのインスタンスの属性なので，代入できる。そのあとの s.area は 25 になる。"
+        ],
+        [
+          "C",
+          "×",
+          "s.area は () を付けずに読むと 9 になり，1 を足して 10 を出力する。"
+        ],
+        [
+          "D",
+          "×",
+          "property は読み出しはできるので，a に 9 が入るだけでエラーにならない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "property は setter を定義しないと読み出し専用。代入できるようにするには @area.setter を書く。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "area は setter のない property なので，代入すると AttributeError になる。これがエラーになる。"
+    ],
+    [
+      "B",
+      "side はふつうのインスタンスの属性なので，代入できる。そのあとの s.area は 25 になる。"
+    ],
+    [
+      "C",
+      "s.area は () を付けずに読むと 9 になり，1 を足して 10 を出力する。"
+    ],
+    [
+      "D",
+      "property は読み出しはできるので，a に 9 が入るだけでエラーにならない。"
+    ]
+  ],
+  "syllabus": "pyj-4.2",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/functions.html#property"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "class Square:\n    def __init__(self, side):\n        self.side = side\n\n    @property\n    def area(self):\n        return self.side ** 2\n\ns = Square(3)\ns.area = 10\nprint(s.area)",
+      "error": "AttributeError"
+    },
+    {
+      "label": "B",
+      "code": "class Square:\n    def __init__(self, side):\n        self.side = side\n\n    @property\n    def area(self):\n        return self.side ** 2\n\ns = Square(3)\ns.side = 5\nprint(s.area)",
+      "stdout": "25"
+    },
+    {
+      "label": "C",
+      "code": "class Square:\n    def __init__(self, side):\n        self.side = side\n\n    @property\n    def area(self):\n        return self.side ** 2\n\ns = Square(3)\nprint(s.area + 1)\nprint(s.area)",
+      "stdout": "10\n9"
+    },
+    {
+      "label": "D",
+      "code": "class Square:\n    def __init__(self, side):\n        self.side = side\n\n    @property\n    def area(self):\n        return self.side ** 2\n\ns = Square(3)\na = s.area\nprint(s.area)",
+      "stdout": "9"
+    }
+  ]
+}

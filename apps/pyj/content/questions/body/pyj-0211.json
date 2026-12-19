@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0211",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "Counter の足し算と引き算",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from collections import Counter\n\na = Counter(x=3, y=1)\nb = Counter(x=1, y=2, z=1)\nprint(a + b, a - b)"
+  },
+  "choices": [
+    "Counter({'x': 4, 'y': 3, 'z': 1}) Counter({'x': 2, 'y': -1, 'z': -1})",
+    "Counter({'x': 4, 'y': 3, 'z': 1}) Counter({'x': 2, 'y': -1})",
+    "Counter({'x': 4, 'y': 3}) Counter({'x': 2})",
+    "Counter({'x': 4, 'y': 3, 'z': 1}) Counter({'x': 2})"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

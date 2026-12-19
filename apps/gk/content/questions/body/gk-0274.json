@@ -1,0 +1,16 @@
+{
+  "id": "gk-0274",
+  "exam": "gk",
+  "domain": 4,
+  "topic": "分類の誤差関数",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "画像を「犬」「猫」「鳥」の3つのクラスに分けるニューラルネットワークで，出力層にソフトマックス関数を使う。このとき学習に使う誤差関数として，最も適切なものはどれですか。",
+  "choices": [
+    "平均二乗誤差関数",
+    "交差エントロピー",
+    "Triplet Loss",
+    "Contrastive Loss"
+  ],
+  "answerCount": 1
+}

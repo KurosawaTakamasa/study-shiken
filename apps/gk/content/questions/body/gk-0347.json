@@ -1,0 +1,16 @@
+{
+  "id": "gk-0347",
+  "exam": "gk",
+  "domain": 10,
+  "topic": "Adversarial Examples",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "運用中の画像認識 AI に入力する画像に，人の目ではほとんど気づけないほど小さなノイズを加えることで，AI に誤った分類をさせることができる。このように細工された入力を表す用語として，最も適切なものはどれですか。",
+  "choices": [
+    "Adversarial Examples（敵対的サンプル）",
+    "データ汚染（データポイズニング）",
+    "モデル窃取",
+    "データ拡張（Data Augmentation）"
+  ],
+  "answerCount": 1
+}

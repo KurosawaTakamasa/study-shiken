@@ -1,0 +1,78 @@
+{
+  "id": "pyj-0222",
+  "answer": [
+    "D"
+  ],
+  "explanation": "batched(it, n) は要素を n 個ずつのタプルに分けます。最後の組は n 個に足りなくても，残った要素だけのタプルとして出てきます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`batched(it, n)` は要素を **n 個ずつのタプル**に分けます。最後の組は n 個に足りなくても，**残った要素だけのタプル**として出てきます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "n 個に足りない最後の組も捨てずに出てくる。"
+        ],
+        [
+          "B",
+          "×",
+          "batched() が返すのは文字列ではなくタプル。"
+        ],
+        [
+          "C",
+          "×",
+          "足りない分を埋めることはしない。None で埋めて長さをそろえるのは zip_longest() のような動き。"
+        ],
+        [
+          "D",
+          "◯",
+          "3個ずつのタプルに分け，最後は残った G だけのタプルになるので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "batched(it, n) は n 個ずつのタプル。最後は短くてもよい（strict=True なら足りないと ValueError）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "n 個に足りない最後の組も捨てずに出てくる。"
+    ],
+    [
+      "B",
+      "batched() が返すのは文字列ではなくタプル。"
+    ],
+    [
+      "C",
+      "足りない分を埋めることはしない。None で埋めて長さをそろえるのは zip_longest() のような動き。"
+    ],
+    [
+      "D",
+      "3個ずつのタプルに分け，最後は残った G だけのタプルになるので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-9.6",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/itertools.html#itertools.batched"
+    ]
+  },
+  "run": [
+    {
+      "code": "from itertools import batched\n\nprint(list(batched(\"ABCDEFG\", 3)))",
+      "stdout": "[('A', 'B', 'C'), ('D', 'E', 'F'), ('G',)]"
+    }
+  ]
+}

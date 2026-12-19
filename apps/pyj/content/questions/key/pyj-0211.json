@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0211",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Counter どうしの + と - は数を足し引きしたあと，数が 0 以下になったキーを結果から除きます。負の数も残したいときは subtract() メソッドを使います。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Counter どうしの `+` と `-` は数を足し引きしたあと，**数が 0 以下になったキーを結果から除きます**。負の数も残したいときは `subtract()` メソッドを使います。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "Counter どうしの - は，結果が 0 以下のキーを残さない。負の数を残すのは subtract() メソッド。"
+        ],
+        [
+          "B",
+          "×",
+          "y の -1 も 0 以下なので結果から除かれる。"
+        ],
+        [
+          "C",
+          "×",
+          "+ では片方にしかないキー z も足されて残る。"
+        ],
+        [
+          "D",
+          "◯",
+          "+ は数を足し，- は引いたあと 0 以下になった y と z を除くので，x の 2 だけが残り正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "Counter の + と - の結果には，数が正のキーだけが残る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Counter どうしの - は，結果が 0 以下のキーを残さない。負の数を残すのは subtract() メソッド。"
+    ],
+    [
+      "B",
+      "y の -1 も 0 以下なので結果から除かれる。"
+    ],
+    [
+      "C",
+      "+ では片方にしかないキー z も足されて残る。"
+    ],
+    [
+      "D",
+      "+ は数を足し，- は引いたあと 0 以下になった y と z を除くので，x の 2 だけが残り正しい。"
+    ]
+  ],
+  "syllabus": "pyj-9.2",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/collections.html#collections.Counter",
+      "https://docs.python.org/3.14/library/collections.html#collections.Counter.subtract"
+    ]
+  },
+  "run": [
+    {
+      "code": "from collections import Counter\n\na = Counter(x=3, y=1)\nb = Counter(x=1, y=2, z=1)\nprint(a + b, a - b)",
+      "stdout": "Counter({'x': 4, 'y': 3, 'z': 1}) Counter({'x': 2})"
+    }
+  ]
+}

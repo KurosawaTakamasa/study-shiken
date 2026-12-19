@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0197",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "re.split でグループを使ったときと maxsplit",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import re\n\nprint(re.split(r\"([,;])\", \"a,b;c\"), re.split(r\"[,;]\", \"a,b;c\", maxsplit=1))"
+  },
+  "choices": [
+    "['a', 'b', 'c'] ['a', 'b;c']",
+    "['a', ',', 'b', ';', 'c'] ['a', 'b;c']",
+    "['a', ',', 'b', ';', 'c'] ['a', 'b', 'c']",
+    "['a,', 'b;', 'c'] ['a', 'b;c']"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

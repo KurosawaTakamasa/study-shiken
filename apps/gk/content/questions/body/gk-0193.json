@@ -1,0 +1,16 @@
+{
+  "id": "gk-0193",
+  "exam": "gk",
+  "domain": 5,
+  "topic": "CutMix",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ある画像の長方形の領域を切り取り，そこに別の画像の同じ位置の領域を貼り付け，正解のラベルも貼り付けた面積の割合に応じて混ぜ合わせるデータ拡張の手法として，最も適切なものはどれですか。",
+  "choices": [
+    "Random Erasing",
+    "CutMix",
+    "Mixup",
+    "Rotate"
+  ],
+  "answerCount": 1
+}

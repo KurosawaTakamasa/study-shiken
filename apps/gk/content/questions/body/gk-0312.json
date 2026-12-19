@@ -1,0 +1,16 @@
+{
+  "id": "gk-0312",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "最小二乗法による直線の当てはめ",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "3組のデータ（x，y）が（1，2），（2，3），（3，7）である。最小二乗法で直線 y ＝ ax ＋ b を当てはめたときの直線として，最も適切なものはどれですか。",
+  "choices": [
+    "y ＝ 2x",
+    "y ＝ 2.5x − 1",
+    "y ＝ 1.5x ＋ 1",
+    "y ＝ 2.5x ＋ 1"
+  ],
+  "answerCount": 1
+}

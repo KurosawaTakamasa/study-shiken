@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0223",
+  "answer": [
+    "A"
+  ],
+  "explanation": "copy.replace()（3.13 で追加）は，指定したフィールドだけを変えた新しいオブジェクトを作ります。元のオブジェクトは変わらないので，frozen の dataclass にも使えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`copy.replace()`（3.13 で追加）は，**指定したフィールドだけを変えた新しいオブジェクト**を作ります。元のオブジェクトは変わらないので，frozen の dataclass にも使えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "copy.replace() は age だけを変えた新しいオブジェクトを作り，u は変わらないので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "copy.replace() は元のオブジェクトを書きかえず，新しいオブジェクトを返す。frozen の u は変えられない。"
+        ],
+        [
+          "C",
+          "×",
+          "v は新しいオブジェクトなので，u.age は 20 のまま。"
+        ],
+        [
+          "D",
+          "×",
+          "age=21 を渡しているので，v の age は 21 になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "copy.replace(obj, 名前=値) は一部を変えた新しいオブジェクトを返す（dataclass・namedtuple・datetime などで使える）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "copy.replace() は age だけを変えた新しいオブジェクトを作り，u は変わらないので正しい。"
+    ],
+    [
+      "B",
+      "copy.replace() は元のオブジェクトを書きかえず，新しいオブジェクトを返す。frozen の u は変えられない。"
+    ],
+    [
+      "C",
+      "v は新しいオブジェクトなので，u.age は 20 のまま。"
+    ],
+    [
+      "D",
+      "age=21 を渡しているので，v の age は 21 になる。"
+    ]
+  ],
+  "syllabus": "pyj-9.7",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/copy.html#copy.replace",
+      "https://docs.python.org/3.14/library/dataclasses.html#dataclasses.replace"
+    ]
+  },
+  "run": [
+    {
+      "code": "import copy\nfrom dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass User:\n    name: str\n    age: int\n\nu = User(\"guest\", 20)\nv = copy.replace(u, age=21)\nprint(v, u.age, v is u)",
+      "stdout": "User(name='guest', age=21) 20 False"
+    }
+  ]
+}

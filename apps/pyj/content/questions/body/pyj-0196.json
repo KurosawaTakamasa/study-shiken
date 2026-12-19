@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0196",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "re.sub の置きかえでグループを使う",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import re\n\ns = \"2027-01-08\"\nprint(re.sub(r\"(\\d+)-(\\d+)-(\\d+)\", r\"\\3/\\2/\\1\", s))"
+  },
+  "choices": [
+    "2027/01/08",
+    "\\3/\\2/\\1",
+    "08-01-2027",
+    "08/01/2027"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

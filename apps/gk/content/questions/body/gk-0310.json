@@ -1,0 +1,16 @@
+{
+  "id": "gk-0310",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "相関係数の計算",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "2つの変数 x と y について，x の標準偏差が 4，y の標準偏差が 5，x と y の共分散が 12 であった。x と y の相関係数として，最も適切なものはどれですか。",
+  "choices": [
+    "0.6",
+    "0.48",
+    "0.75",
+    "3.0"
+  ],
+  "answerCount": 1
+}

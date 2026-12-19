@@ -1,0 +1,12 @@
+[
+  {"id": "pyj-0166", "answer": ["A"], "confidence": "high", "reasoning": "3.14 の言語リファレンス（8.4.1 except 節）に『as を使わないときは丸かっこを省ける』（PEP 758，Changed in version 3.14）とある。as を付けて丸かっこを省いた A だけが SyntaxError。C は 3.14 で使える書き方，B・D は以前から使える。4つとも 3.14 で実行して確認（A は multiple exception types must be parenthesized when using 'as'）。", "concerns": []},
+  {"id": "pyj-0167", "answer": ["C"], "confidence": "high", "reasoning": "except 節は上から順に見るので，NotFound は親の AppError の節で捕まる。type(e).__name__ は実際の型の NotFound，str(e) は id=7。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0168", "answer": ["B"], "confidence": "high", "reasoning": "del d[\"b\"] は KeyError なので suppress(KeyError)。A は KeyError が漏れる，C は suppress を呼んでいないので TypeError，D は文字列を渡して TypeError。4つとも 3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0169", "answer": ["D"], "confidence": "high", "reasoning": "with A, B: は入れ子の with と同じで，入るのは a→b，出るのは逆の b→a。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0170", "answer": ["A"], "confidence": "high", "reasoning": "ドットの付いた名前は値パターンで == で比べる。B は名前をとらえるパターンで以降が届かず SyntaxError，C は文字列と比べるので両方その他，D はクラスパターンで両方赤。4つとも 3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0171", "answer": ["B"], "confidence": "high", "reasoning": "[5] は [x] に合って『1つ:5』。[1,2,3] は [x, *rest] で x=1，rest=[2,3]（長さ2）。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0172", "answer": ["C"], "confidence": "high", "reasoning": "*args はタプル，**kwargs は辞書。位置2つ＋キーワード1つで3。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0173", "answer": ["D"], "confidence": "high", "reasoning": "f(1, a=3) は a に位置とキーワードの両方で値を渡すので TypeError（got multiple values for argument 'a'）。ほかは 12・13・13。4つとも 3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0174", "answer": ["A"], "confidence": "high", "reasoning": "*args のあとの sep はキーワード専用で sep=\"+\" を受け取り，kw には end と flag だけが入る。args はタプル。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0175", "answer": ["C"], "confidence": "high", "reasoning": "(a, b) = (1, 2)，(c, d) = \"xy\" で c='x'，d='y'。a, c = c, a で a='x'，c=1。出力は x 2 1 y。3.14 で実行して確認。", "concerns": []}
+]

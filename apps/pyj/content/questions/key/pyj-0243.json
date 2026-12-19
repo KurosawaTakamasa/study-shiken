@@ -1,0 +1,75 @@
+{
+  "id": "pyj-0243",
+  "answer": [
+    "A"
+  ],
+  "explanation": "doctest は既定で出力をそのまま比べます。ELLIPSIS を有効にすると，期待する出力の ... がどんな文字列にも合うようになり，長い出力の途中を省けます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "doctest は既定で出力を**そのまま**比べます。`ELLIPSIS` を有効にすると，期待する出力の `...` が**どんな文字列にも合う**ようになり，長い出力の途中を省けます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "ELLIPSIS は期待する出力の ... を，どんな文字列にも合う印にするので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "NORMALIZE_WHITESPACE は，空白や改行の並びを同じものとみなす指定。大文字と小文字は区別したまま。"
+        ],
+        [
+          "C",
+          "×",
+          "SKIP を付けた例は実行そのものをしない。"
+        ],
+        [
+          "D",
+          "×",
+          "ELLIPSIS は既定では有効でない。付けないと ... はそのままの文字として比べられる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "ELLIPSIS は ... を何にでも合わせる。NORMALIZE_WHITESPACE は空白の並びをそろえる。SKIP は実行しない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ELLIPSIS は期待する出力の ... を，どんな文字列にも合う印にするので正しい。"
+    ],
+    [
+      "B",
+      "NORMALIZE_WHITESPACE は，空白や改行の並びを同じものとみなす指定。大文字と小文字は区別したまま。"
+    ],
+    [
+      "C",
+      "SKIP を付けた例は実行そのものをしない。"
+    ],
+    [
+      "D",
+      "ELLIPSIS は既定では有効でない。付けないと ... はそのままの文字として比べられる。"
+    ]
+  ],
+  "syllabus": "pyj-16.1",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/doctest.html#doctest.ELLIPSIS",
+      "https://docs.python.org/3.14/library/doctest.html#doctest.NORMALIZE_WHITESPACE",
+      "https://docs.python.org/3.14/library/doctest.html#doctest.SKIP",
+      "https://docs.python.org/3.14/library/doctest.html#directives"
+    ]
+  }
+}

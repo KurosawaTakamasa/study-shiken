@@ -1,0 +1,96 @@
+{
+  "id": "pyj-0170",
+  "answer": [
+    "A"
+  ],
+  "explanation": "case にただの名前（RED）を書くと，値と比べるのではなく，どんな値にも合う受け取り（キャプチャパターン）になります。定数と比べるには，`Color.RED` のようにドット付きの名前（値パターン）で書きます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "case にただの名前（RED）を書くと，値と比べるのではなく，**どんな値にも合う受け取り（キャプチャパターン）**になります。定数と比べるには，`Color.RED` のように**ドット付きの名前（値パターン）**で書きます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "`Color.RED` は値パターンで，`==` で比べる。RED のときだけ合うので「赤 その他」と出る。"
+        ],
+        [
+          "B",
+          "×",
+          "RED は何にでも合うキャプチャパターンになり，後ろの `case _` に届かなくなるので SyntaxError になる。"
+        ],
+        [
+          "C",
+          "×",
+          "`Color.RED` と文字列 \"RED\" は等しくないので，どちらも「その他」になる。"
+        ],
+        [
+          "D",
+          "×",
+          "`Color()` は Color のインスタンスかを調べるクラスパターンで，BLUE にも合うので「赤 赤」になる。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "case で定数と比べるときはドット付きの名前（`case Color.RED:`）。ただの名前は受け取りになる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "`Color.RED` は値パターンで，`==` で比べる。RED のときだけ合うので「赤 その他」と出る。"
+    ],
+    [
+      "B",
+      "RED は何にでも合うキャプチャパターンになり，後ろの `case _` に届かなくなるので SyntaxError になる。"
+    ],
+    [
+      "C",
+      "`Color.RED` と文字列 \"RED\" は等しくないので，どちらも「その他」になる。"
+    ],
+    [
+      "D",
+      "`Color()` は Color のインスタンスかを調べるクラスパターンで，BLUE にも合うので「赤 赤」になる。"
+    ]
+  ],
+  "syllabus": "pyj-3.3",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/reference/compound_stmts.html#value-patterns",
+      "https://docs.python.org/3.14/reference/compound_stmts.html#capture-patterns",
+      "https://peps.python.org/pep-0636/"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "from enum import Enum\n\nclass Color(Enum):\n    RED = 1\n    BLUE = 2\n\ndef name(c):\n    match c:\n        case Color.RED:\n            return \"赤\"\n        case _:\n            return \"その他\"\n\nprint(name(Color.RED), name(Color.BLUE))",
+      "stdout": "赤 その他"
+    },
+    {
+      "label": "B",
+      "code": "from enum import Enum\n\nclass Color(Enum):\n    RED = 1\n    BLUE = 2\n\ndef name(c):\n    match c:\n        case RED:\n            return \"赤\"\n        case _:\n            return \"その他\"\n\nprint(name(Color.RED), name(Color.BLUE))",
+      "error": "SyntaxError"
+    },
+    {
+      "label": "C",
+      "code": "from enum import Enum\n\nclass Color(Enum):\n    RED = 1\n    BLUE = 2\n\ndef name(c):\n    match c:\n        case \"RED\":\n            return \"赤\"\n        case _:\n            return \"その他\"\n\nprint(name(Color.RED), name(Color.BLUE))",
+      "stdout": "その他 その他"
+    },
+    {
+      "label": "D",
+      "code": "from enum import Enum\n\nclass Color(Enum):\n    RED = 1\n    BLUE = 2\n\ndef name(c):\n    match c:\n        case Color():\n            return \"赤\"\n        case _:\n            return \"その他\"\n\nprint(name(Color.RED), name(Color.BLUE))",
+      "stdout": "赤 赤"
+    }
+  ]
+}

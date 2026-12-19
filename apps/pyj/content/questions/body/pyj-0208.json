@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0208",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "key に関数そのものを渡す",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの実行結果が「['apple', 'Banana', 'cherry']」になるとき，【1】に入るものとして正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "words = [\"cherry\", \"Banana\", \"apple\"]\nprint(sorted(words, key=【1】))"
+  },
+  "choices": [
+    "str.lower()",
+    "\"lower\"",
+    "len",
+    "str.lower"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

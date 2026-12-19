@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0231",
+  "answer": [
+    "A"
+  ],
+  "explanation": "field(init=False) のフィールドは __init__() の引数にならず，__post_init__() の中で値を入れられます。__repr__() には，init=False のフィールドも出ます（repr=True が既定のため）。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`field(init=False)` のフィールドは `__init__()` の引数にならず，`__post_init__()` の中で値を入れられます。`__repr__()` には，**init=False のフィールドも出ます**（repr=True が既定のため）。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "◯",
+          "area は __init__() の引数にならず，__post_init__() で 6 が入り，repr にも出るので正しい。"
+        ],
+        [
+          "B",
+          "×",
+          "init=False は __init__() の引数にしないだけで，repr には出る。repr から外すのは repr=False。"
+        ],
+        [
+          "C",
+          "×",
+          "__post_init__() は __init__() の最後に呼ばれ，area に w×h の 6 を入れる。"
+        ],
+        [
+          "D",
+          "×",
+          "dataclass が作る __repr__() は，フィールドの名前=値 の形で出す。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "__post_init__() は，dataclass が作る __init__() の最後に呼ばれる。ほかのフィールドから計算する値を入れるのに使う。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "area は __init__() の引数にならず，__post_init__() で 6 が入り，repr にも出るので正しい。"
+    ],
+    [
+      "B",
+      "init=False は __init__() の引数にしないだけで，repr には出る。repr から外すのは repr=False。"
+    ],
+    [
+      "C",
+      "__post_init__() は __init__() の最後に呼ばれ，area に w×h の 6 を入れる。"
+    ],
+    [
+      "D",
+      "dataclass が作る __repr__() は，フィールドの名前=値 の形で出す。"
+    ]
+  ],
+  "syllabus": "pyj-4.4",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/dataclasses.html#post-init-processing",
+      "https://docs.python.org/3.14/library/dataclasses.html#dataclasses.field"
+    ]
+  },
+  "run": [
+    {
+      "code": "from dataclasses import dataclass, field\n\n@dataclass\nclass Rect:\n    w: int\n    h: int\n    area: int = field(init=False)\n\n    def __post_init__(self):\n        self.area = self.w * self.h\n\nprint(Rect(2, 3))",
+      "stdout": "Rect(w=2, h=3, area=6)"
+    }
+  ]
+}

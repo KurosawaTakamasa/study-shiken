@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0187",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "str の partition と rpartition",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "path = \"img/2027/cat.png\"\nhead, sep, tail = path.rpartition(\"/\")\nname, _, ext = tail.partition(\".\")\nprint(head, name, ext)"
+  },
+  "choices": [
+    "img/2027 cat png",
+    "img 2027/cat png",
+    "img/2027 cat .png",
+    "img/2027/ cat png"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

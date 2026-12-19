@@ -826,14 +826,17 @@ describe("G検定（gk）", () => {
     expect((await api.call("getCertReview", { exam, attemptId: s.json.attemptId }, other)).status).toBe(404);
   });
 
-  it("模擬試験の第1回は 145問・100分（本文の minutes・deadline は使わない）。第2回はまだない", async () => {
-    const r = await api.call<Started>("startCertSession", { exam, setId: "gk-mock-01", minutes: 9999, deadline: "2999-01-01T00:00:00.000Z" }, member);
-    expect(r.status).toBe(200);
-    expect(r.json.questions).toHaveLength(145);
-    expect(r.json.minutes).toBe(100);
-    expect(Date.parse(r.json.deadline!) - Date.parse(r.json.startedAt)).toBe(100 * 60_000);
-    expect(JSON.stringify(r.json)).not.toMatch(KEY_FIELDS);
-    expect((await api.call("startCertSession", { exam, setId: "gk-mock-02" }, member)).status).toBe(404);
+  // 2026-12-20：第2弾（GK-7）で 360問になり、模擬試験が上限の2回になった
+  it("模擬試験の第1回・第2回は 145問・100分（本文の minutes・deadline は使わない）。第3回はない", async () => {
+    for (const setId of ["gk-mock-01", "gk-mock-02"]) {
+      const r = await api.call<Started>("startCertSession", { exam, setId, minutes: 9999, deadline: "2999-01-01T00:00:00.000Z" }, member);
+      expect(r.status, setId).toBe(200);
+      expect(r.json.questions).toHaveLength(145);
+      expect(r.json.minutes).toBe(100);
+      expect(Date.parse(r.json.deadline!) - Date.parse(r.json.startedAt)).toBe(100 * 60_000);
+      expect(JSON.stringify(r.json)).not.toMatch(KEY_FIELDS);
+    }
+    expect((await api.call("startCertSession", { exam, setId: "gk-mock-03" }, member)).status).toBe(404);
   });
 
   it("1問ずつ：問題文だけが返り、採点すると正解・解説が返って記録に残る", async () => {
@@ -945,8 +948,9 @@ describe("Python 3 実践試験（pyj）", () => {
     expect(r.json.questions.filter((q) => q.codeChoices === undefined).length).toBeGreaterThan(0);
   });
 
-  it("模擬試験の第1回・第2回は 40問・75分（本文の minutes・deadline は使わない）。第3回はまだない", async () => {
-    for (const setId of ["pyj-mock-01", "pyj-mock-02"]) {
+  // 2026-12-20：第2弾（PY-7）で 250問になり、模擬試験が上限の4回になった
+  it("模擬試験の第1回〜第4回は 40問・75分（本文の minutes・deadline は使わない）。第5回はない", async () => {
+    for (const setId of ["pyj-mock-01", "pyj-mock-02", "pyj-mock-03", "pyj-mock-04"]) {
       const r = await api.call<Started>("startCertSession", { exam, setId, minutes: 9999, deadline: "2999-01-01T00:00:00.000Z" }, member);
       expect(r.status, setId).toBe(200);
       expect(r.json.questions).toHaveLength(40);
@@ -954,7 +958,7 @@ describe("Python 3 実践試験（pyj）", () => {
       expect(Date.parse(r.json.deadline!) - Date.parse(r.json.startedAt)).toBe(75 * 60_000);
       expect(JSON.stringify(r.json)).not.toMatch(KEY_FIELDS);
     }
-    expect((await api.call("startCertSession", { exam, setId: "pyj-mock-03" }, member)).status).toBe(404);
+    expect((await api.call("startCertSession", { exam, setId: "pyj-mock-05" }, member)).status).toBe(404);
   });
 
   it("1問ずつ：問題文だけが返り（1問ずつ選べる）、採点すると正解・解説が返って記録に残る", async () => {

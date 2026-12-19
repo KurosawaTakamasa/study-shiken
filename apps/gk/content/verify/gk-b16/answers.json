@@ -1,0 +1,12 @@
+[
+  {"id": "gk-0176", "answer": ["B"], "confidence": "high", "reasoning": "2×2 の4つの領域の最大値は，左上 {1,3,4,2}→4，右上 {2,0,1,5}→5，左下 {0,1,2,6}→6，右下 {3,2,1,1}→3 で，上の行「4・5」・下の行「6・3」（work/calc.py で計算し直した）。A は平均値プーリング，D は下の行の左右の取り違え，C は左上の値。", "concerns": []},
+  {"id": "gk-0177", "answer": ["D"], "confidence": "high", "reasoning": "小さな位置のずれに強くなる性質はプーリングによる不変性の獲得。ほかは無関係の用語。", "concerns": []},
+  {"id": "gk-0178", "answer": ["A"], "confidence": "high", "reasoning": "GAP はチャネルごとに特徴マップ全体を平均して1つの値にするので，全結合層に比べパラメータ数が大きく減り，過学習を抑えやすい。B は縦横を保たない，C は学習する重みを持たない，D は逆で入力の大きさを固定しなくてよくなる。", "concerns": []},
+  {"id": "gk-0179", "answer": ["C"], "confidence": "high", "reasoning": "残差学習では出力を F(x) + x とし，層は残差 F(x) = H(x) − x を学習する。", "concerns": []},
+  {"id": "gk-0180", "answer": ["D"], "confidence": "high", "reasoning": "訓練誤差まで悪化するのは過学習ではなく劣化問題（degradation）で，深いほど最適化が難しくなることが原因。ResNet はスキップ結合で恒等写像を学びやすくして対処した。A は過学習の説明で訓練誤差の悪化と合わない，B・C は「だけ」が言い過ぎ。", "concerns": []},
+  {"id": "gk-0181", "answer": ["B"], "confidence": "high", "reasoning": "RNN は順番に意味のある時系列データ（気温の推移・文章）に向く。A は表のデータ，C は CNN 向き，D は順番に意味がない集合。", "concerns": []},
+  {"id": "gk-0182", "answer": ["A"], "confidence": "high", "reasoning": "GRU は更新ゲートとリセットゲートの2つを持ち，セルを持たない。忘却・出力・入力ゲートは LSTM のゲート。", "concerns": []},
+  {"id": "gk-0183", "answer": ["C"], "confidence": "high", "reasoning": "BPTT では時刻をさかのぼるたびに同じ重み行列と活性化関数の微分が掛け合わされ，勾配が指数関数的に小さくなる。A は逆（重みは共有），B の教師強制は勾配を 0 にしない，D は RNN の定義と矛盾。", "concerns": []},
+  {"id": "gk-0184", "answer": ["D"], "confidence": "high", "reasoning": "双方向 RNN は後ろからの情報も使うので，系列の全体がそろっている必要がある。話し終わるのを待たずに逐次表示する場面（ストリーミング）では未来の入力がないので使いにくい。A〜C は全体がそろっている。", "concerns": []},
+  {"id": "gk-0185", "answer": ["B"], "confidence": "high", "reasoning": "RNN の Seq2Seq は入力の文全体を1つの固定長ベクトルに詰め込むため長い文で精度が落ち，Attention（Bahdanau ら 2014）で各時刻の隠れ状態を参照できるようにした。C の教師強制は学習の方法で別の話，A・D は原因が違う。", "concerns": []}
+]

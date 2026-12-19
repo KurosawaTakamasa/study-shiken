@@ -1,0 +1,79 @@
+{
+  "id": "pyj-0214",
+  "answer": [
+    "D"
+  ],
+  "explanation": "appendleft() は左端に足します。rotate(n) は n が正のとき要素を右へ n 個回し，右端の要素が左端へ移ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "`appendleft()` は**左端**に足します。`rotate(n)` は n が正のとき要素を**右へ** n 個回し，右端の要素が左端へ移ります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "左へ1つ回した結果。左へ回すのは rotate(-1) で，rotate(1) は右へ回す。"
+        ],
+        [
+          "B",
+          "×",
+          "rotate(1) で要素が1つ動くので，appendleft() のあとのままにはならない。"
+        ],
+        [
+          "C",
+          "×",
+          "右へ2つ回した結果。rotate(1) は1つだけ回す。"
+        ],
+        [
+          "D",
+          "◯",
+          "appendleft(0) で [0, 1, 2, 3] になり，rotate(1) で右へ1つ回して右端の 3 が左端へ移るので正しい。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "deque.rotate(n)：n が正なら右へ，負なら左へ回す。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "左へ1つ回した結果。左へ回すのは rotate(-1) で，rotate(1) は右へ回す。"
+    ],
+    [
+      "B",
+      "rotate(1) で要素が1つ動くので，appendleft() のあとのままにはならない。"
+    ],
+    [
+      "C",
+      "右へ2つ回した結果。rotate(1) は1つだけ回す。"
+    ],
+    [
+      "D",
+      "appendleft(0) で [0, 1, 2, 3] になり，rotate(1) で右へ1つ回して右端の 3 が左端へ移るので正しい。"
+    ]
+  ],
+  "syllabus": "pyj-9.2",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/collections.html#collections.deque.appendleft",
+      "https://docs.python.org/3.14/library/collections.html#collections.deque.rotate"
+    ]
+  },
+  "run": [
+    {
+      "code": "from collections import deque\n\nd = deque([1, 2, 3])\nd.appendleft(0)\nd.rotate(1)\nprint(list(d))",
+      "stdout": "[3, 0, 1, 2]"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0210",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "namedtuple のインスタンスは変更できない",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from collections import namedtuple\n\nPoint = namedtuple(\"Point\", [\"x\", \"y\"])\np = Point(1, 2)\n【1】\nprint(\"ok\")"
+  },
+  "choices": [
+    "p = p._replace(x=5)",
+    "x, y = p",
+    "p.x = 5",
+    "d = p._asdict()"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

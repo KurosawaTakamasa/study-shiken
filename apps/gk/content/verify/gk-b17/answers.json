@@ -1,0 +1,12 @@
+[
+  {"id": "gk-0186", "answer": ["A"], "confidence": "high", "reasoning": "Self-Attention は離れた位置どうしを直接結び，位置ごとの計算を並列にできる。B は RNN の性質（Self-Attention は位置エンコーディングが要る），C は逆で計算量は系列の長さの2乗で増える，D は Q・K・V の重みを学習する。", "concerns": []},
+  {"id": "gk-0187", "answer": ["C"], "confidence": "high", "reasoning": "デコーダは自己回帰的に生成するので，学習のときにまだ生成していない未来の単語を見ないようにマスクする。A・B・D は目的が違う（D の Source-Target Attention はエンコーダを参照する）。", "concerns": []},
+  {"id": "gk-0188", "answer": ["B"], "confidence": "high", "reasoning": "2017年の「Attention Is All You Need」で発表された，RNN・畳み込みを使わない Attention 中心のモデルは Transformer。Seq2Seq・LSTM は RNN を使う，ELMo は双方向 LSTM の言語モデル（2018）。", "concerns": []},
+  {"id": "gk-0189", "answer": ["D"], "confidence": "high", "reasoning": "重みはクエリとキーの内積（を √d_k で割ったもの）をソフトマックスで変換した値で，合計は 1。A はキーとバリューの取り違えで合計も違う，B は入力ごとに変わる，C は hard attention のような説明。", "concerns": []},
+  {"id": "gk-0190", "answer": ["C"], "confidence": "high", "reasoning": "中間層を入力より少なくし（ボトルネック），入力を復元するように学習した中間層の値を低次元の表現として使う。A は次元を増やす，B は教師あり分類，D は特徴選択の説明。", "concerns": []},
+  {"id": "gk-0191", "answer": ["A"], "confidence": "high", "reasoning": "z = μ + σ ⊙ ε（ε は標準正規分布）として，サンプリングを微分できる形にし誤差逆伝播で勾配を求める（Kingma & Welling 2013）。B は VQ-VAE，C・D は無関係。", "concerns": []},
+  {"id": "gk-0192", "answer": ["D"], "confidence": "high", "reasoning": "正常品だけで学習したオートエンコーダは正常品をよく復元し，不良品は復元誤差が大きくなりやすいので，誤差が大きいものを不良とみなす。A は中間層は変わらない，B はラベルを出さない，C は逆。", "concerns": []},
+  {"id": "gk-0193", "answer": ["B"], "confidence": "high", "reasoning": "長方形の領域を別の画像の同じ位置の領域で置きかえ，ラベルを面積の割合で混ぜるのは CutMix。Random Erasing はランダムな値で塗りつぶす，Mixup は画像全体を重ね合わせる，Rotate は回転。", "concerns": []},
+  {"id": "gk-0194", "answer": ["A"], "confidence": "high", "reasoning": "RandAugment は変換の候補から N 個を一様にランダムに選び，強さを共通の M で決めるので，探索する値が N と M の2つで済む。B は Mixup，C は Random Erasing，D は AutoAugment。", "concerns": []},
+  {"id": "gk-0195", "answer": ["D"], "confidence": "high", "reasoning": "雑音を加えた音声を足すのは，雑音のある環境でも認識できるように頑健性・汎化性能を高めるため。A〜C は noising の目的ではない。", "concerns": []}
+]

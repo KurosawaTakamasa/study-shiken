@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0194",
+  "exam": "pyj",
+  "domain": 6,
+  "topic": "t-string と str を + でつなぐとき",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "x = 1\nprint(type(【1】).__name__)"
+  },
+  "choices": [
+    "t\"{x}\" + \"!\"",
+    "t\"{x}\" + t\"!\"",
+    "f\"{x}\" + \"!\"",
+    "t\"{x}\""
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

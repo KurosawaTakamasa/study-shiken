@@ -1,0 +1,12 @@
+[
+  {"id": "gk-0206", "answer": ["A"], "confidence": "high", "reasoning": "縮める部分と戻す部分を同じ解像度どうしのスキップ結合でつなぐ U 字型で，医用画像のセグメンテーション向けに提案されたのは U-Net（Ronneberger ら 2015）。SegNet もエンコーダ・デコーダだが，つなぐのはプーリングの位置で，医用画像向けではない。YOLO は物体検出，GoogLeNet は画像分類。", "concerns": []},
+  {"id": "gk-0207", "answer": ["C"], "confidence": "high", "reasoning": "Mask R-CNN は Faster R-CNN に領域ごとのマスクを予測する枝を足したインスタンスセグメンテーションのモデル（He ら 2017）。A は YOLO，B は FCN，D は SSD の説明。", "concerns": []},
+  {"id": "gk-0208", "answer": ["B"], "confidence": "high", "reasoning": "Depthwise Separable Convolution で計算量を減らしたモバイル向けのモデルは MobileNet。VGG・AlexNet はふつうの畳み込み，Wide ResNet は幅を広げた ResNet。", "concerns": []},
+  {"id": "gk-0209", "answer": ["D"], "confidence": "high", "reasoning": "SENet は GAP で squeeze し，チャンネルごとの重みを求めて掛け直す（excitation）。A は DenseNet，B は GoogLeNet（Inception），C は VGG。", "concerns": []},
+  {"id": "gk-0210", "answer": ["B"], "confidence": "high", "reasoning": "関節の位置を推定して骨格をつなぐのは姿勢推定（OpenPose など）。ほかは分類・画素ごとのクラス付け・一般物体認識で，関節の位置は求めない。", "concerns": []},
+  {"id": "gk-0211", "answer": ["A"], "confidence": "high", "reasoning": "NAS はネットワークの構造を強化学習などで自動で探す（Zoph と Le 2017）。B はプルーニング，C はグリッドサーチ，D は EfficientNet の複合スケーリング。", "concerns": []},
+  {"id": "gk-0212", "answer": ["C"], "confidence": "high", "reasoning": "PSPNet（Zhao ら 2017）はピラミッドプーリングで大域の文脈を取り入れるシーン解析（セマンティックセグメンテーション）のモデル。Fast R-CNN・SSD は物体検出，GoogLeNet は画像分類。既存の gk-0077（Dilated Convolution の穴埋め）とは問う点が違い，重なりはない。PSPNet を扱うほかの問題もない。", "concerns": []},
+  {"id": "gk-0213", "answer": ["D"], "confidence": "high", "reasoning": "エッジ AI の利点は通信の遅れの影響を受けにくい即時性と，データを外へ出さないこと。A は計算資源の制約を無視，B は配布の手間はむしろ増える，C はあり得ない。", "concerns": []},
+  {"id": "gk-0214", "answer": ["A"], "confidence": "high", "reasoning": "特徴量の値を並べかえて精度の下がり方で重要度とするのは Permutation Importance。Grad-CAM・CAM は画像の注目箇所，LIME は局所の線形近似。正解の名前だけが長いが，用語を答える問題で名前の長さは変えられず，Grad-CAM・CAM が画像向けなので長さに頼らなくても絞れる。なお既存の gk-0121（LIME が正解）と選択肢の4語がまったく同じで，正解を入れかえた対の問題になっている（気になるなら CAM を SHAP に替える案がある）。", "concerns": []},
+  {"id": "gk-0215", "answer": ["B"], "confidence": "high", "reasoning": "CAM は GAP のあとに全結合層を置く構造が前提で，Grad-CAM は勾配で重みを求めるのでその構造に限らず使える（Selvaraju ら 2017）。A は逆（CAM は勾配を使わない）で，隠して調べるのは Occlusion。C は誤り（CAM は画像向け）。D は SHAP と LIME の説明。", "concerns": []}
+]

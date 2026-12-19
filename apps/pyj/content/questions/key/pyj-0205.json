@@ -1,0 +1,78 @@
+{
+  "id": "pyj-0205",
+  "answer": [
+    "B"
+  ],
+  "explanation": "ハッシュオブジェクトの `copy()` は，それまでに渡したデータの状態を写した，別のオブジェクトを返します。a に b\"alice\" を足しても base は変わらず，a は b\"user:alice\" をまとめて渡したときと同じハッシュ値になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ハッシュオブジェクトの `copy()` は，**それまでに渡したデータの状態を写した，別のオブジェクト**を返します。a に b\"alice\" を足しても base は変わらず，a は b\"user:alice\" をまとめて渡したときと同じハッシュ値になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "a に update しても，copy の元の base は変わらない。"
+        ],
+        [
+          "B",
+          "◯",
+          "a は b\"user:alice\" と同じハッシュ値で，base も元のままなので正しい。"
+        ],
+        [
+          "C",
+          "×",
+          "update を分けて渡しても，まとめて渡したときと同じハッシュ値になる。"
+        ],
+        [
+          "D",
+          "×",
+          "a は b\"user:alice\" と同じ値になり，base も変わらないので，どちらも True。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "同じ先頭のデータを何度も使うときは，copy() してから update する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "a に update しても，copy の元の base は変わらない。"
+    ],
+    [
+      "B",
+      "a は b\"user:alice\" と同じハッシュ値で，base も元のままなので正しい。"
+    ],
+    [
+      "C",
+      "update を分けて渡しても，まとめて渡したときと同じハッシュ値になる。"
+    ],
+    [
+      "D",
+      "a は b\"user:alice\" と同じ値になり，base も変わらないので，どちらも True。"
+    ]
+  ],
+  "syllabus": "pyj-18.2",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/hashlib.html#hashlib.hash.copy"
+    ]
+  },
+  "run": [
+    {
+      "code": "import hashlib\n\nbase = hashlib.sha256(b\"user:\")\na = base.copy()\na.update(b\"alice\")\nb = hashlib.sha256(b\"user:alice\")\nprint(a.hexdigest() == b.hexdigest(), base.hexdigest() == hashlib.sha256(b\"user:\").hexdigest())",
+      "stdout": "True True"
+    }
+  ]
+}

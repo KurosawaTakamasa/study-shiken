@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0213",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "ChainMap の探す順と書き込み先",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "from collections import ChainMap\n\ndefaults = {\"color\": \"red\", \"size\": \"M\"}\nuser = {\"size\": \"L\"}\ncm = ChainMap(user, defaults)\ncm[\"color\"] = \"blue\"\nprint(cm[\"size\"], defaults[\"color\"], user)"
+  },
+  "choices": [
+    "M red {'size': 'L', 'color': 'blue'}",
+    "L red {'size': 'L', 'color': 'blue'}",
+    "L blue {'size': 'L'}",
+    "M blue {'size': 'L'}"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

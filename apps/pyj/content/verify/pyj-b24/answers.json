@@ -1,0 +1,12 @@
+[
+  {"id": "pyj-0236", "answer": ["B"], "confidence": "high", "reasoning": "relative_to の結果は相対パス static/css/site.css，parts[0] は 'static'。/srv/web の下ではないので is_relative_to は False。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0237", "answer": ["C"], "confidence": "high", "reasoning": "delimiter=';' で分け，skipinitialspace=True で区切りの直後の空白を捨てる。csv.reader は文字列だけを返すので '80' は str。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0238", "answer": ["A"], "confidence": "high", "reasoning": "json の文書：同じ名前があると最後の組だけを残す。キー 'a' は最初に入った位置のまま値が 3 に変わる。object_pairs_hook=list はペアの並びをそのまま list に渡す。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0239", "answer": ["D"], "confidence": "high", "reasoning": "0xFB 0xFF は 6 ビットずつ 62,63,60 で '+/8' と = 1つ。urlsafe は + を -，/ を _ にするだけでパディングは残る（base64 の文書）。戻り値は bytes。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0240", "answer": ["C"], "confidence": "high", "reasoning": "u.query は ? を含まない 'page=1'。_replace で作った v の fragment は空なので geturl に # は付かない。元の u は変わらない。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0241", "answer": ["B"], "confidence": "high", "reasoning": "logging の文書：exception() は『level ERROR で記録し，例外の情報を加える。例外ハンドラーの中からだけ呼ぶ』。例外を送出しない，CRITICAL ではない，ロガーのレベルの判定は受ける（D は誤り）。", "concerns": []},
+  {"id": "pyj-0242", "answer": ["D"], "confidence": "high", "reasoning": "app のハンドラーで app:x，propagate=True なので root のハンドラーにも渡り，%(name)s は記録したロガーの名前なのでまた app:x（logging の文書：祖先のハンドラーに直接渡る）。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0243", "answer": ["A"], "confidence": "high", "reasoning": "doctest の文書：ELLIPSIS は『... が実際の出力のどんな部分文字列にも合う（空も含む）』。NORMALIZE_WHITESPACE は空白の並びを同じとみなす（大文字小文字ではない），SKIP は『例をまったく実行しない』，ELLIPSIS は既定では無効。", "concerns": []},
+  {"id": "pyj-0244", "answer": ["C"], "confidence": "high", "reasoning": "doctest の文書：>>> の行を実行して続く行の期待する出力と比べる。比べ方は完全一致（空白も），testmod は既定（raise_on_error=False）では例外を出さず (failed, attempted) を返す，モジュール・クラス・メソッドの docstring も調べる。", "concerns": []},
+  {"id": "pyj-0245", "answer": ["B"], "confidence": "high", "reasoning": "TestLoader は名前が 'test' で始まるメソッドだけをテストにする（testMethodPrefix）。test_one と testThree の2つ，check_two は実行されないので失敗 0。3.14 で実行して確認。", "concerns": []}
+]

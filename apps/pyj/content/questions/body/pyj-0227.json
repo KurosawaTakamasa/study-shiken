@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0227",
+  "exam": "pyj",
+  "domain": 4,
+  "topic": "setter のない property への代入",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードの【1】に入れて実行したとき，エラーになるものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "class Square:\n    def __init__(self, side):\n        self.side = side\n\n    @property\n    def area(self):\n        return self.side ** 2\n\ns = Square(3)\n【1】\nprint(s.area)"
+  },
+  "choices": [
+    "s.area = 10",
+    "s.side = 5",
+    "print(s.area + 1)",
+    "a = s.area"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

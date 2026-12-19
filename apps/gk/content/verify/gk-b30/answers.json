@@ -1,0 +1,92 @@
+[
+  {
+    "id": "gk-0311",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "偏相関係数は x と y のそれぞれから z の影響を取り除いて求める相関係数。A はピアソンの相関係数，B はスピアマンの順位相関係数，C は層別の相関。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0312",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "平均 x=2，y=4。Sxy=5，Sxx=2 より a=2.5，b=4−2.5×2=−1。y=2.5x−1（python3 で計算）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0313",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "二項分布の尤度 p^7(1−p)^3 を最大にする p は 7/10=0.7。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0314",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "50〜70点は平均±1標準偏差で，約68%（python3 で erf(1/√2)=0.683 を確認）。B は±2σ，D は±3σ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0315",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ポアソン分布は平均と分散がともに λ。分散は 3。B は標準偏差。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0316",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "相互情報量は一方を知ることで他方の不確かさ（エントロピー）がどれだけ減るか。独立なら 0，非負で対称。A・D は誤り，C は相関係数の説明。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0317",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "一様分布 U(0,0.5) の確率密度は 1/(0.5−0) = 2（面積が1になる）。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0318",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "aX+b の標準偏差は |a|×元の標準偏差。2×4 = 8。足した 3 は影響しない。D は分散の倍率と取り違え。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0319",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "f'(x)=2x−6=0 より x=3。A・C は f(x)=0 となる解。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0320",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "w ← w − 0.25×2(1−4) = 1＋1.5 = 2.5（python3 で計算）。B は最適解，A は符号を逆にした値。",
+    "concerns": []
+  }
+]

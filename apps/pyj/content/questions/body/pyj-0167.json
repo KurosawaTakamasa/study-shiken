@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0167",
+  "exam": "pyj",
+  "domain": 3,
+  "topic": "自作の例外クラスと except 節の順番",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "class AppError(Exception):\n    pass\n\nclass NotFound(AppError):\n    pass\n\ntry:\n    raise NotFound(\"id=7\")\nexcept AppError as e:\n    print(type(e).__name__, e)\nexcept NotFound:\n    print(\"not found\")"
+  },
+  "choices": [
+    "AppError id=7",
+    "not found",
+    "NotFound id=7",
+    "NotFound ('id=7',)"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

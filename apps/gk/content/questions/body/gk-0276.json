@@ -1,0 +1,16 @@
+{
+  "id": "gk-0276",
+  "exam": "gk",
+  "domain": 4,
+  "topic": "Contrastive Loss",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次の文の空欄（　）に入る用語として，最も適切なものはどれですか。\n2つのデータの組を入力し，同じ種類の組なら特徴の距離を小さく，違う種類の組なら距離が一定の値以上になるように学ぶ誤差関数を（　）という。",
+  "choices": [
+    "Contrastive Loss",
+    "交差エントロピー",
+    "平均二乗誤差関数",
+    "ソフトマックス関数"
+  ],
+  "answerCount": 1
+}

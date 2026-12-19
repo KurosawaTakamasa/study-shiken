@@ -1,0 +1,12 @@
+[
+  {"id": "pyj-0176", "answer": ["B"], "confidence": "high", "reasoning": "[*nums, *text] は要素を展開して [1, 2, 'a', 'b']。{*nums, *nums} は重なりが消えて {1, 2} で長さ2。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0177", "answer": ["D"], "confidence": "high", "reasoning": "*vals は残りをリストで受け取り，(\"c\",) では空のリスト。sum([]) は 0。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0178", "answer": ["A"], "confidence": "high", "reasoning": "辞書内包表記はキーが重なるとあとの値で上書きされ，b は blueberry。長さは 5・7・6・9・6 で集合は {5, 6, 7, 9} の4つ。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0179", "answer": ["C"], "confidence": "high", "reasoning": "左の for が外側。x=0 は range(0) が空，x=1 は (1,0)，x=2 は (2,0) が和2で除かれ (2,1)。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0180", "answer": ["B"], "confidence": "high", "reasoning": "gen() を呼んだだけでは本体は動かず，next で最初の yield まで進む。end は2回目の next まで動かない。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0181", "answer": ["D"], "confidence": "high", "reasoning": "next で最初の yield total（0）まで。send(5) で x=5，total=5 を返す。send(3) で total=8。引数は左から評価される。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0182", "answer": ["A"], "confidence": "high", "reasoning": "@twice は inc = twice(inc) と同じ。inc(5) は 5+1+1=7。B は int を渡して TypeError，C は結果を捨てるので 6，D は def の前でないので SyntaxError。4つとも 3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0183", "answer": ["C"], "confidence": "high", "reasoning": "デコレーターは def を実行したとき（定義のとき）に1回だけ呼ばれ，呼び出しのたびには動かない。3.14 で実行して確認。", "concerns": []},
+  {"id": "pyj-0184", "answer": ["B"], "confidence": "high", "reasoning": "typing の文書で Literal は『その値のどれかであること』を型チェッカーに示すもの。実行時には検査しないので C は誤り。A・D は意味の取り違え。", "concerns": []},
+  {"id": "pyj-0185", "answer": ["D"], "confidence": "high", "reasoning": "stdtypes の Generic Alias Type に『isinstance() と issubclass() は第2引数に GenericAlias を受け付けない』（TypeError: isinstance() argument 2 cannot be a parameterized generic）とある。B は Union 型を受け付ける（同じ文書の Union Type）。4つとも 3.14 で実行して確認。範囲：list[int] の書き方と意味（実行時に中身の型は調べない）を問うので 5.1 に入ると判断（isinstance は 4.5 にもかかる）。", "concerns": []}
+]

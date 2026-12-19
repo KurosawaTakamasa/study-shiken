@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0238",
+  "exam": "pyj",
+  "domain": 11,
+  "topic": "json.loads と同じキー・object_pairs_hook",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import json\n\ns = '{\"a\": 1, \"b\": 2, \"a\": 3}'\nprint(json.loads(s), json.loads(s, object_pairs_hook=list))"
+  },
+  "choices": [
+    "{'a': 3, 'b': 2} [('a', 1), ('b', 2), ('a', 3)]",
+    "{'a': 1, 'b': 2} [('a', 1), ('b', 2), ('a', 3)]",
+    "{'a': 3, 'b': 2} [('a', 3), ('b', 2)]",
+    "{'b': 2, 'a': 3} [('a', 1), ('b', 2), ('a', 3)]"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

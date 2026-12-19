@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0209",
+  "exam": "pyj",
+  "domain": 8,
+  "topic": "辞書を sorted に渡す",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "d = {\"b\": 3, \"a\": 1, \"c\": 2}\nprint(sorted(d), sorted(d, key=d.get))"
+  },
+  "choices": [
+    "[1, 2, 3] ['a', 'c', 'b']",
+    "['a', 'b', 'c'] ['a', 'c', 'b']",
+    "['a', 'b', 'c'] [1, 2, 3]",
+    "[('a', 1), ('b', 3), ('c', 2)] ['a', 'c', 'b']"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

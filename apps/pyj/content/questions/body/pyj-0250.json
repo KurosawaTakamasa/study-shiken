@@ -1,0 +1,21 @@
+{
+  "id": "pyj-0250",
+  "exam": "pyj",
+  "domain": 13,
+  "topic": "expectedFailure と予期しない成功",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "次のコードを実行したときの出力として，正しいものはどれですか。",
+  "code": {
+    "lang": "python",
+    "text": "import io, unittest\n\nclass T(unittest.TestCase):\n    @unittest.expectedFailure\n    def test_a(self):\n        self.assertEqual(1, 2)\n\n    @unittest.expectedFailure\n    def test_b(self):\n        self.assertEqual(1, 1)\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(T)\nr = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\nprint(len(r.expectedFailures), len(r.unexpectedSuccesses), r.wasSuccessful())"
+  },
+  "choices": [
+    "1 1 False",
+    "1 1 True",
+    "2 0 True",
+    "1 0 False"
+  ],
+  "answerCount": 1,
+  "codeChoices": true
+}

@@ -1,0 +1,95 @@
+{
+  "id": "pyj-0210",
+  "answer": [
+    "C"
+  ],
+  "explanation": "namedtuple で作ったクラスのインスタンスはタプルと同じく変更できないので，p.x = 5 のように属性へ代入すると AttributeError になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "namedtuple で作ったクラスのインスタンスは**タプルと同じく変更できない**ので，`p.x = 5` のように属性へ代入すると AttributeError になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A",
+          "×",
+          "_replace() は x だけを変えた新しいインスタンスを返す。それを p に入れ直すだけなのでエラーにならない。"
+        ],
+        [
+          "B",
+          "×",
+          "namedtuple はタプルなので，ふつうのタプルと同じようにアンパックできる。"
+        ],
+        [
+          "C",
+          "◯",
+          "namedtuple のインスタンスはタプルと同じく変更できないので，属性への代入は AttributeError になる。これがエラーになる。"
+        ],
+        [
+          "D",
+          "×",
+          "_asdict() はフィールド名をキーにした辞書を返すメソッドで，エラーにならない。"
+        ]
+      ]
+    },
+    {
+      "t": "point",
+      "text": "namedtuple は変更できない。値を変えたものがほしいときは _replace() で新しいインスタンスを作る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "_replace() は x だけを変えた新しいインスタンスを返す。それを p に入れ直すだけなのでエラーにならない。"
+    ],
+    [
+      "B",
+      "namedtuple はタプルなので，ふつうのタプルと同じようにアンパックできる。"
+    ],
+    [
+      "C",
+      "namedtuple のインスタンスはタプルと同じく変更できないので，属性への代入は AttributeError になる。これがエラーになる。"
+    ],
+    [
+      "D",
+      "_asdict() はフィールド名をキーにした辞書を返すメソッドで，エラーにならない。"
+    ]
+  ],
+  "syllabus": "pyj-9.2",
+  "factCheck": {
+    "checkedOn": "2026-12-20",
+    "sources": [
+      "https://docs.python.org/3.14/library/collections.html#collections.namedtuple",
+      "https://docs.python.org/3.14/library/collections.html#collections.somenamedtuple._replace"
+    ]
+  },
+  "run": [
+    {
+      "label": "A",
+      "code": "from collections import namedtuple\n\nPoint = namedtuple(\"Point\", [\"x\", \"y\"])\np = Point(1, 2)\np = p._replace(x=5)\nprint(\"ok\")",
+      "stdout": "ok"
+    },
+    {
+      "label": "B",
+      "code": "from collections import namedtuple\n\nPoint = namedtuple(\"Point\", [\"x\", \"y\"])\np = Point(1, 2)\nx, y = p\nprint(\"ok\")",
+      "stdout": "ok"
+    },
+    {
+      "label": "C",
+      "code": "from collections import namedtuple\n\nPoint = namedtuple(\"Point\", [\"x\", \"y\"])\np = Point(1, 2)\np.x = 5\nprint(\"ok\")",
+      "error": "AttributeError"
+    },
+    {
+      "label": "D",
+      "code": "from collections import namedtuple\n\nPoint = namedtuple(\"Point\", [\"x\", \"y\"])\np = Point(1, 2)\nd = p._asdict()\nprint(\"ok\")",
+      "stdout": "ok"
+    }
+  ]
+}
