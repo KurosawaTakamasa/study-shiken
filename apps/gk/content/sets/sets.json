@@ -798,6 +798,27 @@
       ]
     },
     {
+      "id": "gk-p6-07",
+      "exam": "gk",
+      "mode": "practice",
+      "domain": 6,
+      "number": 7,
+      "title": "分野6の練習 第7回",
+      "minutes": null,
+      "questionIds": [
+        "gk-0396",
+        "gk-0400",
+        "gk-0402",
+        "gk-0390",
+        "gk-0403",
+        "gk-0395",
+        "gk-0388",
+        "gk-0399",
+        "gk-0397",
+        "gk-0401"
+      ]
+    },
+    {
       "id": "gk-p7-01",
       "exam": "gk",
       "mode": "practice",
@@ -879,6 +900,27 @@
         "gk-0318",
         "gk-0311",
         "gk-0307"
+      ]
+    },
+    {
+      "id": "gk-p8-03",
+      "exam": "gk",
+      "mode": "practice",
+      "domain": 8,
+      "number": 3,
+      "title": "分野8の練習 第3回",
+      "minutes": null,
+      "questionIds": [
+        "gk-0380",
+        "gk-0379",
+        "gk-0375",
+        "gk-0378",
+        "gk-0315",
+        "gk-0317",
+        "gk-0316",
+        "gk-0381",
+        "gk-0376",
+        "gk-0377"
       ]
     },
     {
@@ -1026,6 +1068,27 @@
         "gk-0341",
         "gk-0343",
         "gk-0358"
+      ]
+    },
+    {
+      "id": "gk-p10-05",
+      "exam": "gk",
+      "mode": "practice",
+      "domain": 10,
+      "number": 5,
+      "title": "分野10の練習 第5回",
+      "minutes": null,
+      "questionIds": [
+        "gk-0419",
+        "gk-0422",
+        "gk-0405",
+        "gk-0421",
+        "gk-0414",
+        "gk-0416",
+        "gk-0418",
+        "gk-0423",
+        "gk-0417",
+        "gk-0415"
       ]
     }
   ]

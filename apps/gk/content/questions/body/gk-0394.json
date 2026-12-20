@@ -1,0 +1,16 @@
+{
+  "id": "gk-0394",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "IoU の計算",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "物体検出で，予測した枠の面積が 60，正解の枠の面積が 40，2つの枠が重なった部分の面積が 20 であった。このときの IoU（Intersection over Union）の値として，最も適切なものはどれですか。",
+  "choices": [
+    "0.2",
+    "0.25",
+    "約 0.33",
+    "0.5"
+  ],
+  "answerCount": 1
+}

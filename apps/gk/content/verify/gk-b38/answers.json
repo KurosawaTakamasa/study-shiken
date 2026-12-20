@@ -1,0 +1,85 @@
+[
+  {
+    "id": "gk-0391",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Inception モジュール・22層・ILSVRC 2014 の分類と検出で最高の成績は GoogLeNet（Szegedy et al. 2014, arXiv:1409.4842 の要旨に「22 layers deep」「new state of the art for classification and detection」とある）。AlexNet は 2012 年の優勝。VGG は 2014 年の分類で2位（単純に 3x3 を重ねる）。ResNet は 2015 年でスキップ結合。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0393",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "FCN（Long et al. 2015）は全結合層を畳み込み層に置きかえ，任意の大きさの入力から画素ごとのクラスを出す。A は YOLO，B は Faster R-CNN（RPN），C は GoogLeNet（Inception）の説明。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0394",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "計算し直した：和集合 = 60 + 40 − 20 = 80，IoU = 20 / 80 = 0.25。0.2 は重なりを引かずに 20/100，約 0.33 は 20/60（予測の枠だけで割る），0.5 は 20/40（正解の枠だけで割る）の誤り。IoU はキーワードにないが，gk-6-1 の物体検出の評価として範囲内と判断。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0395",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "word2vec の分散表現では「王様 − 男性 ＋ 女性 ≈ 女王」のように意味の関係が差に表れる（Mikolov et al. 2013）。A は逆（意味が近いほど内積・コサイン類似度が大きい）。B はワンホットベクトル。C は ELMo・BERT のような文脈に応じた埋め込みで，word2vec は単語ごとに1つのベクトル。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0396",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "事実でない内容をもっともらしく生成するのはハルシネーション。破滅的忘却は追加学習で前に学んだことを忘れる現象，過学習は訓練データに合いすぎて汎化しない現象，勾配消失は学習中に勾配が小さくなる問題。キーワードにはないが gk-6-2 の LLM（大規模言語モデル）の範囲。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0397",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "RAG は外部の文書を検索し，取り出した内容を入力に加えて生成する（Lewis et al. 2020）。A は LoRA，B は RLHF，C は蒸留。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0398",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "AlphaZero（Silver et al. 2017, arXiv:1712.01815）の要旨に「given no domain knowledge except the game rules」とあり，チェス・将棋・囲碁でそれぞれ世界チャンピオンのプログラムに勝った。アルファ碁は人間の棋譜も使い囲碁だけ。MuZero はルールも与えずに環境のモデルを学ぶ。AlphaStar は StarCraft II。",
+    "concerns": [
+      "今の問題 gk-0029 と一部重なる：gk-0029（アルファ碁のしくみ）の誤りの選択肢が「人間の棋譜を学習に一切使わず，囲碁のルールだけを与えて，自分どうしで打つ自己対局による強化学習だけで強くなった」で，この問題の問題文とほぼ同じ内容（あちらはアルファ碁ではないとして誤り）。聞き方は違うが，内容の重なりを確認してほしい。"
+    ]
+  },
+  {
+    "id": "gk-0399",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "パラメータ数・データ量・計算量に対して損失がべき乗則で下がるのはスケーリング則（Kaplan et al. 2020）。ノーフリーランチの定理はどの問題にも最良の万能のアルゴリズムはないという定理，二重降下現象はモデルを大きくすると誤差がいったん悪化してから再び下がる現象，宝くじ仮説は大きなネットワークの中に単独でよく学習できる部分ネットワークがあるという仮説。スケーリング則はキーワードにないが gk-6-2 の LLM の範囲。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0400",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "事前学習済みの重みを固定し，低ランクの小さな行列の組を足してそこだけ学習するのは LoRA（Hu et al. 2021）。RAG は検索して入力に加える方法で学習しない。RLHF は人の比較による強化学習。プルーニングは重みを削る軽量化。",
+    "concerns": []
+  }
+]

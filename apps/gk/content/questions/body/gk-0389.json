@@ -1,0 +1,16 @@
+{
+  "id": "gk-0389",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "Grad-CAM",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "画像を分類する学習済みの CNN が，ある画像を「猫」と判定した。モデルの構造を変えたり学習し直したりせずに，最後の畳み込み層の特徴マップと「猫」の出力についての勾配を使って，判定に効いた画像の領域をヒートマップで示したい。使う手法として，最も適切なものはどれですか。",
+  "choices": [
+    "Grad-CAM",
+    "Permutation Importance",
+    "蒸留",
+    "LIME"
+  ],
+  "answerCount": 1
+}
