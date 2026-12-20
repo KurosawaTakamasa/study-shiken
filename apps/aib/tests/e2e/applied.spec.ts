@@ -22,16 +22,16 @@ const APPLIED_TOTAL = 5;
 const APPLIED_SETS = 8;
 
 test("トップ：応用問題のタブから、一覧へ進める", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/aib");
   await page.getByRole("tab", { name: "応用問題" }).click();
   const button = page.getByTestId("home-mode-applied");
   await expect(button).toBeVisible();
   await expect(button).toContainText(`全${APPLIED_SETS}回`);
-  await expect(button).toHaveAttribute("href", "/practice#applied");
+  await expect(button).toHaveAttribute("href", "/aib/practice#applied");
 });
 
 test("一覧：応用問題は8回。各分野の第1回だけが登録なしで解ける", async ({ page }) => {
-  await page.goto("/practice");
+  await page.goto("/aib/practice");
   const items = page.getByTestId("applied-sets").getByRole("listitem");
   await expect(items).toHaveCount(APPLIED_SETS);
   // 並びは 分野1 第1回 → 分野1 第2回 → 分野2 第1回 …
@@ -40,18 +40,18 @@ test("一覧：応用問題は8回。各分野の第1回だけが登録なしで
   await expect(items.nth(1)).toContainText("分野1の応用問題 第2回");
   await expect(items.nth(1)).toContainText("ログインすると解けます");
   // 1問ずつのモードで応用問題だけを解く入口がある（?applied=1 で「応用問題だけ」を選んでおく。2026-12-09）
-  await expect(page.getByTestId("applied-single-link")).toHaveAttribute("href", "/single?applied=1");
+  await expect(page.getByTestId("applied-single-link")).toHaveAttribute("href", "/aib/single?applied=1");
   // 応用問題の回は、分野別の練習の欄には並ばない
   await expect(page.getByTestId("practice-sets-1")).not.toContainText("応用問題");
 });
 
 test("ゲストで分野1の応用問題 第1回を解くと、採点されて解説が出る", async ({ page, request }) => {
   // 解く前のページ（HTML）に、正解・解説の部品が入っていない（解説は採点のあとにだけ届く）
-  const html = await (await request.get(`/sets/${EXAM}-a1-01`)).text();
+  const html = await (await request.get(`/aib/sets/${EXAM}-a1-01`)).text();
   expect(html).not.toContain('"choiceNotes"');
   expect(html).not.toContain('"explanation"');
 
-  await page.goto(`/sets/${EXAM}-a1-01`);
+  await page.goto(`/aib/sets/${EXAM}-a1-01`);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("分野1の応用問題 第1回");
   await page.getByRole("button", { name: "応用問題を始める" }).click();
   await expect(page.getByTestId("question")).toBeVisible();
@@ -66,6 +66,6 @@ test("ゲストで分野1の応用問題 第1回を解くと、採点されて�
 });
 
 test("応用問題の第2回は、ゲストにはログインの案内になる", async ({ page }) => {
-  await page.goto(`/sets/${EXAM}-a1-02`);
+  await page.goto(`/aib/sets/${EXAM}-a1-02`);
   await expect(page.getByTestId("login-required")).toBeVisible();
 });

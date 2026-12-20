@@ -28,10 +28,18 @@ import { portalOriginFrom, type CertSite } from "@study-shiken/cert-ui/site";
  */
 export const UNOFFICIAL_NOTE = "このサイトは JDLA とは関係のない、個人の非公式な演習サイトです。";
 
+/**
+ * このサイトの住所の頭（Next.js の basePath。next.config.ts が読む）。
+ * 2026-12-21 に gkentei.study-shiken.com から study-shiken.com/gkentei/ へ移した（docs/spec/23-path-migration.md の PM-3）。
+ * 古い住所は、転送用の Worker（apps/redirect）が 301 で新しい住所へ送る。
+ */
+export const BASE_PATH = "/gkentei";
+
 /** このサイトの設定 */
 export const SITE: CertSite = {
   exam: "gk",
-  siteOrigin: "https://gkentei.study-shiken.com",
+  // サイトの住所（頭まで含める）。canonical・sitemap・構造化データの URL は、ここに道をつないで作る
+  siteOrigin: `https://study-shiken.com${BASE_PATH}`,
   appName: "G検定 模試",
   // ホーム画面のアイコンの下に出る短い名前（もともと短いので、正式の名前と同じ）
   shortName: "G検定 模試",

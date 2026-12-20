@@ -4,7 +4,7 @@
 */
 import type { NextConfig } from "next";
 
-import { SITE } from "./src/lib/site";
+import { BASE_PATH, SITE } from "./src/lib/site";
 
 /**
  * 検索に載せないか。公開の前（SITE.indexable が false）と、dev（確かめ用）へ出す組み立てのときは載せない。
@@ -13,6 +13,16 @@ import { SITE } from "./src/lib/site";
 const NOINDEX = !SITE.indexable || process.env.NEXT_PUBLIC_SITE_ENV === "dev";
 
 const nextConfig: NextConfig = {
+  /*
+    ■ 住所の頭（basePath。2026-12-21。docs/spec/23-path-migration.md の PM-3）
+    このサイトは study-shiken.com/python-jissen/ にある。basePath を "/python-jissen" にすると、Next.js が、ページ・/_next/ の部品・画像・
+    next/link のリンクに、自動で "/python-jissen" を付ける。Cloudflare では、study-shiken.com/python-jissen と study-shiken.com/python-jissen/* を
+    この Worker に回している（wrangler.jsonc の routes）。
+    env の NEXT_PUBLIC_BASE_PATH … 同じ値を、共通の部品（packages/ui/src/base-path.ts）にも渡す。
+      Next.js が自動で付けない場所（fetch("/api/…")、Service Worker の登録、manifest の URL）に、部品が自分で付けるため。
+  */
+  basePath: BASE_PATH,
+  env: { NEXT_PUBLIC_BASE_PATH: BASE_PATH },
   /*
     共通の部品のパッケージ（中身は TypeScript のまま）を、このアプリのビルドで変換する指定。
     npm workspaces のパッケージは node_modules からリンクされるので、指定しないと Next.js が変換しない。

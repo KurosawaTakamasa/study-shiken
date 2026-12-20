@@ -57,7 +57,7 @@ export const WEBSITE = {
   "@type": "WebSite",
   "@id": `${SITE.siteOrigin}/#website`,
   name: `${SITE.appName}｜${SITE_NAME}`,
-  url: `${SITE.siteOrigin}/`,
+  url: SITE.siteOrigin, // 最後に / を付けない（住所の頭の下では /<住所>/ が /<住所> へ転送されるため）
   inLanguage: "ja",
   publisher: ORGANIZATION,
 };

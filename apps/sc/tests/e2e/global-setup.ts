@@ -61,7 +61,7 @@ async function saveLoginState(baseURL: string, user: LocalTestUser): Promise<voi
   // request.newContext ＝ ブラウザを開かずに HTTP を送る道具。受け取った cookie を覚え、storageState で書き出せる
   const ctx = await request.newContext({ baseURL });
   try {
-    const res = await ctx.post("/api/auth/sign-in/email", {
+    const res = await ctx.post("/sc/api/auth/sign-in/email", {
       data: { email: user.email, password: user.password, rememberMe: true },
       // ログインのしくみは、送り元のサイト（origin）が決まったものかを確かめるので、画面のサイトを付ける
       headers: { origin: new URL(baseURL).origin },
@@ -85,7 +85,7 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
   // 1. /api を温める（本番などの URL に向けて流すとき＝E2E_BASE_URL は、next dev ではないので要らない）
   if (!process.env.E2E_BASE_URL) {
     // 初めて組み立てるときは時間がかかるので、最大2分待つ（AbortSignal.timeout ＝ 決まった時間で通信をやめる合図）
-    const res = await fetch(new URL("/api/auth/get-session", baseURL), { signal: AbortSignal.timeout(120_000) });
+    const res = await fetch(new URL("/sc/api/auth/get-session", baseURL), { signal: AbortSignal.timeout(120_000) });
     if (!res.ok) {
       throw new Error(`開発サーバーの /api に届きませんでした（状態番号 ${res.status}。apps/api で npm run dev が動いているか確かめてください）`);
     }

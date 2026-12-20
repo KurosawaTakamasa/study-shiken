@@ -41,11 +41,11 @@ const ORIGINS = {
   joho1: "https://joho1.study-shiken.com",
   bio: "https://bio.study-shiken.com",
   clf: "https://study-shiken.com/clf", // 2026-12-20 に clf.study-shiken.com から移した（住所の頭の下。鍵のファイルも /clf/ の下にある）
-  saa: "https://saa.study-shiken.com",
-  aib: "https://aib.study-shiken.com",
-  sc: "https://sc.study-shiken.com",
-  gk: "https://gkentei.study-shiken.com", // G検定（2026-12-13 に検索に載せた。GK-6）
-  pyj: "https://python-jissen.study-shiken.com", // Python 3 実践試験（2026-12-15 に検索に載せた。PY-6）
+  saa: "https://study-shiken.com/saa",
+  aib: "https://study-shiken.com/aib",
+  sc: "https://study-shiken.com/sc",
+  gk: "https://study-shiken.com/gkentei", // G検定（2026-12-13 に検索に載せた。GK-6）
+  pyj: "https://study-shiken.com/python-jissen", // Python 3 実践試験（2026-12-15 に検索に載せた。PY-6）
 };
 
 /** IndexNow の鍵（apps/fe/scripts/indexnow.ts と、各アプリの public/<鍵>.txt と同じ。公開してよい値） */

@@ -24,14 +24,14 @@ describe("試験の一覧（EXAMS）", () => {
     const aib = EXAMS.find((e) => e.id === "aib")!;
     expect(aib.status).toBe("open");
     expect(aib.category).toBe("cloud-ai");
-    expect(examHref(aib)).toBe("https://aib.study-shiken.com");
+    expect(examHref(aib)).toBe("https://study-shiken.com/aib");
   });
 
   it("情報処理安全確保支援士（科目A-2）は公開中で、分野は情報処理技術者試験（基本情報の横）。リンク先は sc.study-shiken.com（2026-12-05）", () => {
     const sc = EXAMS.find((e) => e.id === "sc")!;
     expect(sc.status).toBe("open");
     expect(sc.category).toBe("ipa");
-    expect(examHref(sc)).toBe("https://sc.study-shiken.com");
+    expect(examHref(sc)).toBe("https://study-shiken.com/sc");
     expect(groupExamsByCategory().find((g) => g.category.id === "ipa")!.exams.map((e) => e.id)).toEqual(["fe", "sc"]);
   });
 
@@ -45,7 +45,7 @@ describe("試験の一覧（EXAMS）", () => {
     // G検定は一覧の ID（g-kentei）と住所（gkentei）が違う（2026-12-12 の決定 Q1）。Python 3 実践試験も pyj と python-jissen（2026-12-15 の決定 Q1）
     const HOSTS: Record<string, string> = { "g-kentei": "gkentei", pyj: "python-jissen" };
     // 入口の下（study-shiken.com/<住所>）へ移した試験（2026-12-20〜。docs/spec/23-path-migration.md）
-    const MOVED = ["clf"];
+    const MOVED = ["clf", "aib", "saa", "sc", "g-kentei", "pyj"];
     for (const e of EXAMS) {
       const host = HOSTS[e.id] ?? e.id;
       expect(e.url).toBe(MOVED.includes(e.id) ? `https://study-shiken.com/${host}` : `https://${host}.study-shiken.com`);

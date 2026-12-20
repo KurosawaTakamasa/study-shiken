@@ -27,7 +27,7 @@ async function expectNoHorizontalScroll(page: Page) {
 }
 
 test("記事の一覧に5本が並び、それぞれの記事へ進める", async ({ page }) => {
-  await page.goto("/articles");
+  await page.goto("/python-jissen/articles");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("解説記事");
   const items = page.getByTestId("article-list").getByRole("listitem");
   await expect(items).toHaveCount(ARTICLE_SLUGS.length);
@@ -40,7 +40,7 @@ test("記事の一覧に5本が並び、それぞれの記事へ進める", asyn
 
 for (const slug of ARTICLE_SLUGS) {
   test(`記事 ${slug}：題名・非公式の表示・目次・出典があり、metadata と検索の印が設定どおり`, async ({ page }) => {
-    const res = await page.goto(`/articles/${slug}`);
+    const res = await page.goto(`/python-jissen/articles/${slug}`);
     expect(res?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).not.toBeEmpty();
     await expect(page.getByTestId("article-unofficial")).toHaveText(UNOFFICIAL_NOTE);
@@ -71,7 +71,7 @@ for (const slug of ARTICLE_SLUGS) {
 }
 
 test("Python 3.14 の記事のコードは、等幅のかたまり（<pre>）で出る", async ({ page }) => {
-  await page.goto("/articles/pyj-python314");
+  await page.goto("/python-jissen/articles/pyj-python314");
   const blocks = page.getByTestId("code-block");
   expect(await blocks.count()).toBeGreaterThan(0);
   // t-string の例のコードが、そのままの文字で出る（HTML として読まれていない）
@@ -79,13 +79,13 @@ test("Python 3.14 の記事のコードは、等幅のかたまり（<pre>）で
 });
 
 test("sitemap.xml に記事の一覧と全記事が載る", async ({ request }) => {
-  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const sitemap = await (await request.get("/python-jissen/sitemap.xml")).text();
   expect(sitemap).toContain(`https://${SITE_HOST}/articles</loc>`);
   for (const slug of ARTICLE_SLUGS) expect(sitemap).toContain(`https://${SITE_HOST}/articles/${slug}</loc>`);
 });
 
 test("トップの構造化データは、公開の前は出ず、公開のあとは WebSite・FAQPage が出る", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/python-jissen");
   const jsonLd = page.locator('script[type="application/ld+json"]');
   if (INDEXABLE) {
     const types = (await jsonLd.allTextContents()).map((t) => JSON.parse(t)["@type"]);
@@ -100,7 +100,7 @@ test.describe("スマホの幅（375px）", () => {
 
   test("記事の一覧と記事のページが横にはみ出さない", async ({ page }) => {
     for (const path of ["/articles", ...ARTICLE_SLUGS.map((slug) => `/articles/${slug}`)]) {
-      await page.goto(path);
+      await page.goto(path === "/" ? "/python-jissen" : `/python-jissen${path}`);
       await expectNoHorizontalScroll(page);
     }
   });

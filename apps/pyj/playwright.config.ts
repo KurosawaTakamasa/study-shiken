@@ -34,7 +34,7 @@ export default defineConfig({
         },
         {
           command: "npm run dev",
-          url: "http://localhost:3010",
+          url: "http://localhost:3010/python-jissen", // 住所の頭（basePath）/python-jissen の下で動く（2026-12-21。docs/spec/23-path-migration.md）
           reuseExistingServer: true,
           timeout: 120_000,
         },

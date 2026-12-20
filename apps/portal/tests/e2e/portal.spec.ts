@@ -200,11 +200,11 @@ test("SEO（2026-11-29）：トップに分野（比べる表は 2026-12-06 G-3 
   await expect(feRest).toBeVisible();
   await expect(page.locator('a[href="https://aif.study-shiken.com/articles/aif-overview"]')).toHaveCount(1);
   // 情報処理安全確保支援士の記事も、情報処理技術者試験の分野の中に並ぶ（2026-12-05）
-  await expect(page.locator('a[href="https://sc.study-shiken.com/articles/sc-overview"]')).toHaveCount(1);
+  await expect(page.locator('a[href="https://study-shiken.com/sc/articles/sc-overview"]')).toHaveCount(1);
   // CLF・SAA の記事も、AWS 認定の分野の中に並ぶ（2026-12-03）
   await expect(page.locator('a[href="https://study-shiken.com/clf/articles/clf-overview"]')).toHaveCount(1);
-  await expect(page.locator('a[href="https://saa.study-shiken.com/articles/saa-overview"]')).toHaveCount(1);
-  await expect(page.locator('a[href="https://aib.study-shiken.com/articles/aib-overview"]')).toHaveCount(1);
+  await expect(page.locator('a[href="https://study-shiken.com/saa/articles/saa-overview"]')).toHaveCount(1);
+  await expect(page.locator('a[href="https://study-shiken.com/aib/articles/aib-overview"]')).toHaveCount(1);
   await expect(page.locator('a[href="https://bio.study-shiken.com/articles/kiso-study-plan"]')).toHaveCount(1);
   // SEO を落とさない（2026-12-06 G-3）：どの試験の、どの記事へのリンクも、トップの HTML にちょうど1つある
   for (const { examId, items } of ARTICLE_LINKS) {

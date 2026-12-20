@@ -61,10 +61,24 @@ export function proxy(request: NextRequest): NextResponse {
   */
   const setId = request.nextUrl.pathname.split("/")[2] ?? "";
   if (SET_IDS.has(setId)) return NextResponse.next();
-  return NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url));
+  return NextResponse.rewrite(notFoundUrl(request));
 }
 
 /** Proxy を動かす URL（/sets/<ID> だけ。値は、ビルドのときに読めるよう、決まった文字で書く） */
 export const config = {
   matcher: ["/sets/:setId"],
 };
+
+/**
+ * 404 の画面の URL を作る。request.nextUrl.clone() で今の URL を写し、道だけを替える。
+ * こうすると、住所の頭（basePath の "/python-jissen"）が自動で付いたままになる（new URL(道, request.url) だと頭が落ち、
+ * study-shiken.com/__unknown-set のような、入口のサイトの道になってしまう。docs/spec/23-path-migration.md）
+ *
+ * @param request 届いた要求
+ * @returns 404 の画面の URL
+ */
+function notFoundUrl(request: NextRequest): URL {
+  const url = request.nextUrl.clone();
+  url.pathname = NOT_FOUND_PATH;
+  return url;
+}

@@ -23,7 +23,7 @@ describe("構造化データ", () => {
   });
 
   it("サイト（WebSite）は、このサイトの URL で、発行者は運営者", () => {
-    expect(WEBSITE.url).toBe(`${SITE.siteOrigin}/`);
+    expect(WEBSITE.url).toBe(SITE.siteOrigin);
     expect(WEBSITE.publisher).toBe(ORGANIZATION);
   });
 

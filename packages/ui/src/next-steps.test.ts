@@ -24,7 +24,7 @@ describe("NextSteps", () => {
     const steps = recommendNext({ where: "result", exam: "clf", passed: true });
     const html = renderToStaticMarkup(createElement(NextSteps, { steps, currentExam: "clf" }));
     expect(html).toContain("次のステップ");
-    expect(html).toContain('href="https://saa.study-shiken.com"');
+    expect(html).toContain('href="https://study-shiken.com/saa"');
     expect(html).toContain("ほかの試験");
     expect(html).toContain(steps[0].reason);
     expect(html.match(/data-testid="roadmap-next-card"/g)).toHaveLength(steps.length);
@@ -32,9 +32,9 @@ describe("NextSteps", () => {
 
   it("localizeHref：今いるサイトの URL で始まるものだけ道に直す", () => {
     expect(localizeHref("https://study-shiken.com/clf/sets/clf-p1-01", "clf")).toBe("/sets/clf-p1-01");
-    expect(localizeHref("https://saa.study-shiken.com/sets/saa-p1-01", "clf")).toBe("https://saa.study-shiken.com/sets/saa-p1-01");
+    expect(localizeHref("https://study-shiken.com/saa/sets/saa-p1-01", "clf")).toBe("https://study-shiken.com/saa/sets/saa-p1-01");
     expect(localizeHref("https://study-shiken.com/clf/sets/clf-p1-01")).toBe("https://study-shiken.com/clf/sets/clf-p1-01");
     // 試験のサイトのトップ（末尾に / がない）は、ほかのサイトの入口として、そのまま
-    expect(localizeHref("https://saa.study-shiken.com", "clf")).toBe("https://saa.study-shiken.com");
+    expect(localizeHref("https://study-shiken.com/saa", "clf")).toBe("https://study-shiken.com/saa");
   });
 });
