@@ -1,0 +1,40 @@
+{
+  "id": "bio-0246",
+  "exam": "bio",
+  "subject": "kiso",
+  "field": 2,
+  "lec": "2-5",
+  "style": "short",
+  "status": "reviewed",
+  "topic": "アンチコドンから DNA の鋳型鎖を求める",
+  "parts": [
+    {
+      "no": 1,
+      "skill": "understanding",
+      "stem": [
+        {
+          "t": "p",
+          "text": "ある遺伝子の翻訳で，リボソームに次の順に tRNA が結合し，アミノ酸が3つつながった。それぞれの tRNA のアンチコドンは，左から順に次のとおりであった。ただし，アンチコドンはコドンと向きをそろえて書くものとする。"
+        },
+        {
+          "t": "point",
+          "text": "UAC　→　AAA　→　GGC"
+        },
+        {
+          "t": "p",
+          "text": "この部分の DNA の鋳型鎖の塩基配列として最も適当なものを，次の①〜④のうちから一つ選べ。"
+        }
+      ],
+      "choices": {
+        "t": "list",
+        "items": [
+          "ATG TTT CCG",
+          "AUG UUU CCG",
+          "UAC AAA GGC",
+          "TAC AAA GGC"
+        ]
+      },
+      "marks": 1
+    }
+  ]
+}

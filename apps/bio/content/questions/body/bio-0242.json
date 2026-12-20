@@ -1,0 +1,40 @@
+{
+  "id": "bio-0242",
+  "exam": "bio",
+  "subject": "kiso",
+  "field": 2,
+  "lec": "2-5",
+  "style": "short",
+  "status": "reviewed",
+  "topic": "鋳型ではない鎖の配列から mRNA を求める",
+  "parts": [
+    {
+      "no": 1,
+      "skill": "understanding",
+      "stem": [
+        {
+          "t": "p",
+          "text": "ある遺伝子の DNA の2本の鎖のうち，鋳型鎖では**ない**ほうの鎖の一部の塩基配列は，左から次のとおりである。"
+        },
+        {
+          "t": "point",
+          "text": "ATG CCA TTT GGC"
+        },
+        {
+          "t": "p",
+          "text": "この部分の鋳型鎖から転写される mRNA の塩基配列として最も適当なものを，次の①〜④のうちから一つ選べ。ただし，向かい合う塩基を左から順に書くものとする。"
+        }
+      ],
+      "choices": {
+        "t": "list",
+        "items": [
+          "AUG CCA UUU GGC",
+          "UAC GGU AAA CCG",
+          "TAC GGT AAA CCG",
+          "ATG CCA TTT GGC"
+        ]
+      },
+      "marks": 1
+    }
+  ]
+}

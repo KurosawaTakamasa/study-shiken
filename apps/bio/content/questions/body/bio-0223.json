@@ -1,0 +1,34 @@
+{
+  "id": "bio-0223",
+  "exam": "bio",
+  "subject": "kiso",
+  "field": 2,
+  "lec": "2-1",
+  "style": "short",
+  "status": "reviewed",
+  "topic": "A＋T と G＋C の比から塩基の割合を求める",
+  "fictional": true,
+  "parts": [
+    {
+      "no": 1,
+      "skill": "calc",
+      "stem": [
+        {
+          "t": "p",
+          "text": "ある生物の2本鎖 DNA を調べたところ，アデニン（A）とチミン（T）の数の和は，グアニン（G）とシトシン（C）の数の和の1.5倍であった。この DNA の全塩基に占める G の割合は何％か。最も適当なものを，次の①〜⑤のうちから一つ選べ。"
+        }
+      ],
+      "choices": {
+        "t": "list",
+        "items": [
+          "40％",
+          "30％",
+          "約33％",
+          "60％",
+          "20％"
+        ]
+      },
+      "marks": 1
+    }
+  ]
+}

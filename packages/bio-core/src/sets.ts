@@ -216,15 +216,19 @@ export function buildSets(
       if (cur && marks + p.marks <= PRACTICE_MAX_MARKS) cur.push(p);
       else chunks.push([p]);
     }
+    // 回の番号は、残した回の続きから数える（作らなかった回で番号を飛ばすと、次に組み直したときに番号が重なるため）
+    let number = Math.max(0, ...keptHere.map((s) => s.number));
     chunks.forEach((chunk, i) => {
       const preview = chunk.some((p) => !publishable(p));
       const marks = chunk.reduce((s, q) => s + q.marks, 0);
-      // 数が足りない回は、見本でない限り、まだ作らない（あとで問題が増えたときに中身が変わらないように）
-      if (!preview && marks < PRACTICE_MIN_MARKS) {
+      // 数が足りない最後の回は、見本でない限り、まだ作らない（あとで問題が増えたときに中身が変わらないように）。
+      // 途中の回は、次の問題が大きくて入らなかっただけなので、少なくても作る（中身はもう変わらない）
+      const isLast = i === chunks.length - 1;
+      if (!preview && isLast && marks < PRACTICE_MIN_MARKS) {
         warnings.push(`第${f.id}章：解答番号が ${marks} 個しかないので、練習の回をまだ作りません（${PRACTICE_MIN_MARKS} 個から）`);
         return;
       }
-      const number = keptHere.length + i + 1;
+      number += 1;
       const sections = [{ title: "", entries: chunk.map((p, j) => ({ label: String(j + 1), questionId: p.id })) }];
       chapters.push({
         id: `bio-kiso-c${f.id}-${two(number)}`,

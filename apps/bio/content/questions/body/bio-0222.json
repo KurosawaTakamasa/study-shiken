@@ -1,0 +1,34 @@
+{
+  "id": "bio-0222",
+  "exam": "bio",
+  "subject": "kiso",
+  "field": 2,
+  "lec": "2-1",
+  "style": "short",
+  "status": "reviewed",
+  "topic": "2本鎖 DNA の塩基の数の計算",
+  "fictional": true,
+  "parts": [
+    {
+      "no": 1,
+      "skill": "calc",
+      "stem": [
+        {
+          "t": "p",
+          "text": "500塩基対からなる2本鎖 DNA がある。この DNA の全塩基に占めるアデニン（A）の割合は30％であった。この DNA に含まれるグアニン（G）の数は何個か。最も適当なものを，次の①〜⑤のうちから一つ選べ。"
+        }
+      ],
+      "choices": {
+        "t": "list",
+        "items": [
+          "100個",
+          "150個",
+          "300個",
+          "200個",
+          "400個"
+        ]
+      },
+      "marks": 1
+    }
+  ]
+}

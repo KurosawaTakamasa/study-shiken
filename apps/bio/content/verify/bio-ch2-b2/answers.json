@@ -1,0 +1,371 @@
+[
+ {
+  "id": "bio-0221",
+  "answer": [
+   [
+    2
+   ],
+   [
+    0
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "相補的な塩基 G-C・A-T で CTAAGTCG（python で確認）。外側は糖とリン酸の鎖、内側は塩基対、塩基どうしは弱い結合でほどける。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0222",
+  "answer": [
+   [
+    3
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "500塩基対＝1000塩基。A＝T＝30％、G＝C＝20％ → G＝200個（python）。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0223",
+  "answer": [
+   [
+    4
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "(A+T)＝1.5(G+C)、合わせて100％ → G+C＝40％、G＝20％（python）。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0224",
+  "answer": [
+   [
+    5
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "濃い食塩水は DNA とタンパク質を離れやすくする（膜を壊すのは中性洗剤）。DNA はエタノールに溶けにくく白い繊維状に集まる。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0225",
+  "answer": [
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "書ける＝b（塩基の並び）、写せる＝c（相補性）、守れる＝a（内側に収まる）。4^6＝4096（python）。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0226",
+  "answer": [
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "染色体は DNA とタンパク質。2 m＝2,000,000 µm ÷ 10 µm ＝ 20万倍（python）。",
+  "concerns": [
+   "問2 の問題文が「①〜⑤のうちから」だが、選択肢は4つ（①〜④）しかない"
+  ]
+ },
+ {
+  "id": "bio-0227",
+  "answer": [
+   [
+    0
+   ],
+   [
+    3
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "30億×0.015＝4500万（python）。調節に関わる部分がある④が正。大腸菌はゲノムの大部分が遺伝子なので②は誤り。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0228",
+  "answer": [
+   [
+    4
+   ],
+   [
+    1
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "精子1組・受精卵2組・体細胞2組。G2期は 30億×2組×2倍＝120億塩基対（python）。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0229",
+  "answer": [
+   [
+    5
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "遺伝子＝1つのレシピ、ゲノム＝1組の遺伝情報（レシピ以外も含む本1冊）。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0230",
+  "answer": [
+   [
+    0
+   ],
+   [
+    3
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "G1＝DNA 合成の準備、S＝複製、G2＝分裂の準備。分化して分裂しない細胞は周期から外れる（G0）。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0231",
+  "answer": [
+   [
+    5
+   ],
+   [
+    0
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "図：Q＝前期（核膜あり・X字）、S＝中期（赤道面に並ぶ）、P＝後期（両極へ）、R＝終期（くびれ・核の再形成）。娘細胞は母細胞と同じ4本、DNA 量は G1 と同じ1。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0232",
+  "answer": [
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "間期が長いので多い。1000×1/20＝50個（python）。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0233",
+  "answer": [
+   [
+    4
+   ],
+   [
+    0
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "もとの2本の鎖は別々の DNA に1本ずつ → 2組。3回で 16本中2本＝1/8（python で複製をたどった）。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0234",
+  "answer": [
+   [
+    3
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "体細胞分裂では1個あたり 1 のまま、8個で 8。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0235",
+  "answer": [
+   [
+    1
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "G2期は G1期の2倍。前期に複製された2本がくっついた染色体が凝縮して見える。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0236",
+  "answer": [
+   [
+    2
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "最も多いのは水、水を除くとタンパク質が最大。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0237",
+  "answer": [
+   [
+    1,
+    4
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "ヘモグロビンとケラチンがタンパク質。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0238",
+  "answer": [
+   [
+    3
+   ],
+   [
+    0
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "B は加えた液・量の影響を除く対照。強い酸で立体構造が変性し、中性に戻しても戻らない。",
+  "concerns": [
+   "問2「元にもどらず」は問題文の結果（A で反応がほとんど起こらない）から推論でき、答えは1つに決まる。②（ペプチド結合がすべて切れる）は強すぎる言い方で誤りと判断できる"
+  ]
+ },
+ {
+  "id": "bio-0239",
+  "answer": [
+   [
+    4
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "ア＝酵素、イ＝アミノ酸の並び、ウ＝形質。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0240",
+  "answer": [
+   [
+    5
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "リボース・A U G C・1本鎖。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0241",
+  "answer": [
+   [
+    5
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "複製は両方の鎖、転写は片方だけ、鋳型の A には U。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0242",
+  "answer": [
+   [
+    0
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "mRNA は鋳型ではない鎖の T を U にしたもの：AUG CCA UUU GGC（python）。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0243",
+  "answer": [
+   [
+    1
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "最初の AUG は3文字目から。AUG UUU CCG GGC UAA → メチオニン－フェニルアラニン－プロリン－グリシン（python）。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0244",
+  "answer": [
+   [
+    1,
+    5
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "tRNA がアミノ酸を運ぶ、遺伝暗号はほぼ共通。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0245",
+  "answer": [
+   [
+    4
+   ],
+   [
+    2
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "鋳型の C＝mRNA の G＝19％。鋳型の A＝34・非鋳型の A＝22 → 全体 28％（python）。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0246",
+  "answer": [
+   [
+    3
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "アンチコドン UAC→コドン AUG→鋳型 TAC。TAC AAA GGC（python）。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0247",
+  "answer": [
+   [
+    1
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "ゲノムは同じ、発現する遺伝子が違うので mRNA・タンパク質が異なる。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0248",
+  "answer": [
+   [
+    2
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "発生が移植した核の遺伝情報だけによると言えるようにするため。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0249",
+  "answer": [
+   [
+    5
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "転写→翻訳→ヘモグロビンが大量に→赤血球。",
+  "concerns": []
+ },
+ {
+  "id": "bio-0250",
+  "answer": [
+   [
+    2
+   ]
+  ],
+  "confidence": "high",
+  "reasoning": "a 正、b 誤（片方の鎖だけ）、c 正。",
+  "concerns": []
+ }
+]
