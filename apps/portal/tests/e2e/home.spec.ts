@@ -40,7 +40,7 @@ const SAMPLE: PortalOverview = {
       recentRate: 74,
       pass: { unit: "%", value: 75, target: 70 },
       weak: null,
-      next: [{ label: "分野3の練習を解く", href: "https://aif.study-shiken.com/sets/aif-p3-01" }],
+      next: [{ label: "分野3の練習を解く", href: "https://study-shiken.com/aif/sets/aif-p3-01" }],
     },
   ],
 };

@@ -30,6 +30,7 @@ export const SUBDOMAIN_TO_PATH: Readonly<Record<string, string>> = {
   "sc.study-shiken.com": "/sc",
   "gkentei.study-shiken.com": "/gkentei",
   "python-jissen.study-shiken.com": "/python-jissen",
+  "aif.study-shiken.com": "/aif",
 };
 
 /**

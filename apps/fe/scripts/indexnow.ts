@@ -31,7 +31,7 @@ import { PORTAL_ORIGIN, SITE_ORIGIN } from "../shared/brand";
 const ALL_ORIGINS = [
   SITE_ORIGIN,
   PORTAL_ORIGIN,
-  "https://aif.study-shiken.com",
+  "https://study-shiken.com/aif",
   "https://joho1.study-shiken.com", // 2026-11-29 公開
   "https://bio.study-shiken.com", // 2026-11-29 公開
   "https://study-shiken.com/clf", // 2026-12-03 公開。2026-12-20 に clf.study-shiken.com から移した

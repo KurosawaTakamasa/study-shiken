@@ -44,7 +44,8 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
       "@type": "ListItem",
       position: i + 1, // 1 から数える（schema.org の決まり）
       name: item.name,
-      item: `${SITE_ORIGIN}${item.href === "/" ? "/" : item.href}`,
+      // いちばん上は最後に / を付けない（住所の頭の下では /aif/ が /aif へ転送されるため）
+      item: `${SITE_ORIGIN}${item.href === "/" ? "" : item.href}`,
     })),
   };
 

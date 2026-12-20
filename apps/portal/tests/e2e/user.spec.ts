@@ -64,7 +64,7 @@ const SAMPLE: PortalOverview = {
       recentRate: 74,
       pass: { unit: "%", value: 75, target: 70 },
       weak: { label: "分野3：基盤モデルのアプリケーション", rate: 61 },
-      next: [{ label: "分野3の練習を解く", href: "https://aif.study-shiken.com/sets/aif-p3-01" }],
+      next: [{ label: "分野3の練習を解く", href: "https://study-shiken.com/aif/sets/aif-p3-01" }],
     },
   ],
 };
@@ -204,7 +204,7 @@ test("どの試験もまだ勉強していなければ、試験を選ぶ案内�
   const none = page.getByTestId("no-exams");
   await expect(none).toBeVisible();
   await expect(none.getByRole("link", { name: "基本情報技術者試験 科目B" })).toHaveAttribute("href", "https://fe.study-shiken.com");
-  await expect(none.getByRole("link", { name: "AWS 認定 AI プラクティショナー" })).toHaveAttribute("href", "https://aif.study-shiken.com");
+  await expect(none.getByRole("link", { name: "AWS 認定 AI プラクティショナー" })).toHaveAttribute("href", "https://study-shiken.com/aif");
   await expect(page.getByTestId("exam-card-fe")).toHaveCount(0);
   // 勉強している試験がないので、次のステップも出ない
   await expect(page.getByTestId("portal-roadmap")).toHaveCount(0);

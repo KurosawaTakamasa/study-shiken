@@ -61,7 +61,7 @@ type Sites = {
 const LOCAL_SITES: Sites = {
   portal: "http://localhost:3002",
   fe: "http://localhost:3000",
-  aif: "http://localhost:3001",
+  aif: "http://localhost:3001/aif",
   joho1: "http://localhost:3003",
   bio: "http://localhost:3004",
   // AWS 認定の画面（手元のポートは、各アプリの package.json の dev の番号に合わせる）
@@ -75,7 +75,7 @@ const LOCAL_SITES: Sites = {
 const DEV_SITES: Sites = {
   portal: `https://study-shiken-portal-dev.${DEV_WORKERS_DEV}`,
   fe: `https://study-shiken-fe-dev.${DEV_WORKERS_DEV}`,
-  aif: `https://study-shiken-aif-dev.${DEV_WORKERS_DEV}`,
+  aif: `https://study-shiken-aif-dev.${DEV_WORKERS_DEV}/aif`,
   joho1: `https://study-shiken-joho1-dev.${DEV_WORKERS_DEV}`,
   bio: `https://study-shiken-bio-dev.${DEV_WORKERS_DEV}`,
   clf: `https://study-shiken-clf-dev.${DEV_WORKERS_DEV}/clf`,
@@ -88,7 +88,7 @@ const DEV_SITES: Sites = {
 const PRODUCTION_SITES: Sites = {
   portal: "https://study-shiken.com",
   fe: "https://fe.study-shiken.com",
-  aif: "https://aif.study-shiken.com",
+  aif: "https://study-shiken.com/aif",
   joho1: "https://joho1.study-shiken.com",
   bio: "https://bio.study-shiken.com",
   clf: "https://study-shiken.com/clf", // 2026-12-20 に clf.study-shiken.com から移した（docs/spec/23-path-migration.md の PM-2）

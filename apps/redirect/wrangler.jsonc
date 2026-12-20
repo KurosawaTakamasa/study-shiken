@@ -22,7 +22,8 @@
     { "pattern": "saa.study-shiken.com", "custom_domain": true },
     { "pattern": "sc.study-shiken.com", "custom_domain": true },
     { "pattern": "gkentei.study-shiken.com", "custom_domain": true },
-    { "pattern": "python-jissen.study-shiken.com", "custom_domain": true }
+    { "pattern": "python-jissen.study-shiken.com", "custom_domain": true },
+    { "pattern": "aif.study-shiken.com", "custom_domain": true }
   ],
   "workers_dev": false
 }

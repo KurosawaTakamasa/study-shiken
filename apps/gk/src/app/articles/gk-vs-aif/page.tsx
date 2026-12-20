@@ -23,7 +23,7 @@ export const metadata = articleMetadata(SLUG);
 const LINK = "text-navy underline underline-offset-4 hover:no-underline";
 
 /** 同じスタディしけんの、AWS 認定 AI プラクティショナーの演習サイト */
-const AIF_SITE = "https://aif.study-shiken.com";
+const AIF_SITE = "https://study-shiken.com/aif";
 /** 同じスタディしけんの、AWS 認定 AI Business Strategist の演習サイト */
 const AIB_SITE = "https://study-shiken.com/aib";
 

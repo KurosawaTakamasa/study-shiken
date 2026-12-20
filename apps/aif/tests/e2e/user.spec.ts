@@ -58,7 +58,7 @@ async function fillLogin(page: Page) {
  * ログイン画面を通るので、「ログイン中なら、すぐに戻り先へ移る」動き（LoginScreen.tsx）も毎回確かめられる。
  */
 async function login(page: Page, next: string) {
-  await page.goto(`/login?next=${encodeURIComponent(next)}`);
+  await page.goto(`/aif/login?next=${encodeURIComponent(next)}`);
   await expect(page).toHaveURL(new RegExp(`${next.replace(/[?]/g, "\\?")}$`));
   await expect(page.getByRole("button", { name: "ログアウト" })).toBeVisible();
 }
@@ -66,7 +66,7 @@ async function login(page: Page, next: string) {
 test("ログインして、ゲストでは解けない回を解いて提出すると、記録に残り、マイページに出る", async ({ page }) => {
   // ログイン（共通のログイン画面 AuthScreen）。画面からのログインを確かめるので、使い回しのログインの印を消してから入る
   await page.context().clearCookies();
-  await page.goto("/login?next=%2Fsets%2Faif-p1-02");
+  await page.goto("/aif/login?next=%2Fsets%2Faif-p1-02");
   await fillLogin(page);
 
   // 戻り先（分野1の練習 第2回）に移動し、ヘッダーがログイン中の形になる
@@ -98,7 +98,7 @@ test("ログインして、ゲストでは解けない回を解いて提出す�
   await page.getByRole("button", { name: "ログアウト" }).click();
   // ヘッダー（banner）の中で探す（ログアウト後のトップには、「あなたの欄」の「ログイン」のボタンもあるため。2026-12-06）
   await expect(page.getByRole("banner").getByRole("link", { name: "ログイン", exact: true })).toBeVisible();
-  await page.goto("/mypage");
+  await page.goto("/aif/mypage");
   await expect(page.getByTestId("mypage-login")).toBeVisible();
 });
 
@@ -122,7 +122,7 @@ test("途中で画面を閉じても、続きから再開でき、マイペー�
   await page.getByRole("button", { name: "提出する", exact: true }).click();
   await page.getByTestId("confirm-submit").getByRole("button", { name: "提出する（採点）" }).click();
   await expect(page.getByTestId("save-note")).toContainText("記録に残りました");
-  await page.goto("/mypage");
+  await page.goto("/aif/mypage");
   await page.getByTestId("history").getByRole("link").first().click();
   await expect(page).toHaveURL(/\/result\/[0-9a-f-]{36}$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("分野2の練習 第2回 の見直し");
@@ -229,7 +229,7 @@ test("1問ずつで解くと、マイページの「1問ずつの記録」に出
     await page.getByRole("button", { name: "次の問題へ" }).click();
   }
 
-  await page.goto("/mypage");
+  await page.goto("/aif/mypage");
   const record = page.getByTestId("single-record");
   await expect(record).toBeVisible();
   await expect(record.getByRole("heading", { name: "1問ずつの記録" })).toBeVisible();
@@ -262,7 +262,7 @@ test("ログインのあとの戻り先に外のサイト（//・タブ入り）
   for (const next of ["//evil.example/", "/\t/evil.example/"]) {
     // 画面からログインするので、使い回しのログインの印を消してから入る
     await page.context().clearCookies();
-    await page.goto(`/login?next=${encodeURIComponent(next)}`);
+    await page.goto(`/aif/login?next=${encodeURIComponent(next)}`);
     await fillLogin(page);
     await expect(page).toHaveURL(/\/mypage$/);
     // このサイト（baseURL）の中にいること（外のサイトへ移っていないこと）

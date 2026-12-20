@@ -32,5 +32,6 @@ export async function GET(_request: Request, { params }: RouteContext<"/q/[quest
   const { questionId } = await params;
   const body = SNS.getPublicBody(questionId);
   if (!body) return new Response("Not Found", { status: 404 });
-  return renderSnsImage(body, new URL(SITE_ORIGIN).host);
+  // 下の帯には「study-shiken.com/aif」と出す（住所の頭の下へ移したので、host だけだと試験が分からない）
+  return renderSnsImage(body, SITE_ORIGIN.replace(/^https?:\/\//, ""));
 }

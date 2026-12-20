@@ -17,7 +17,7 @@ describe("試験の一覧（EXAMS）", () => {
   it("AWS AI プラクティショナーは公開中で、リンク先は aif.study-shiken.com（2026-11-29 に公開）", () => {
     const aif = EXAMS.find((e) => e.id === "aif")!;
     expect(aif.status).toBe("open");
-    expect(examHref(aif)).toBe("https://aif.study-shiken.com");
+    expect(examHref(aif)).toBe("https://study-shiken.com/aif");
   });
 
   it("AWS 認定 AI Business Strategist は公開中で、リンク先は aib.study-shiken.com（2026-12-03）", () => {
@@ -45,7 +45,7 @@ describe("試験の一覧（EXAMS）", () => {
     // G検定は一覧の ID（g-kentei）と住所（gkentei）が違う（2026-12-12 の決定 Q1）。Python 3 実践試験も pyj と python-jissen（2026-12-15 の決定 Q1）
     const HOSTS: Record<string, string> = { "g-kentei": "gkentei", pyj: "python-jissen" };
     // 入口の下（study-shiken.com/<住所>）へ移した試験（2026-12-20〜。docs/spec/23-path-migration.md）
-    const MOVED = ["clf", "aib", "saa", "sc", "g-kentei", "pyj"];
+    const MOVED = ["clf", "aib", "saa", "sc", "g-kentei", "pyj", "aif"];
     for (const e of EXAMS) {
       const host = HOSTS[e.id] ?? e.id;
       expect(e.url).toBe(MOVED.includes(e.id) ? `https://study-shiken.com/${host}` : `https://${host}.study-shiken.com`);

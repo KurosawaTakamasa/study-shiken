@@ -52,7 +52,8 @@ export function breadcrumbJsonLd(items: readonly BreadcrumbItem[]) {
       "@type": "ListItem",
       position: i + 1, // 1 から数える（schema.org の決まり）
       name: item.name,
-      item: `${SITE.siteOrigin}${item.href}`,
+      // いちばん上は最後に / を付けない（住所の頭の下では /<住所>/ が /<住所> へ転送されるため）
+      item: `${SITE.siteOrigin}${item.href === "/" ? "" : item.href}`,
     })),
   };
 }

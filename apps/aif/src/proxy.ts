@@ -74,7 +74,14 @@ export function proxy(request: NextRequest): NextResponse {
   */
   const setId = request.nextUrl.pathname.split("/")[2] ?? "";
   if (SET_IDS.has(setId)) return NextResponse.next();
-  return NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url));
+  /*
+    request.nextUrl.clone() で今の URL を写し、道だけを 404 の画面に替える。
+    こうすると、住所の頭（basePath の "/aif"）が自動で付いたままになる（new URL(道, request.url) だと頭が落ち、
+    study-shiken.com/__unknown-set という、入口のサイトの道になってしまう。docs/spec/23-path-migration.md）
+  */
+  const notFound = request.nextUrl.clone();
+  notFound.pathname = NOT_FOUND_PATH;
+  return NextResponse.rewrite(notFound);
 }
 
 /** Proxy を動かす URL（/sets/<ID> と /q/<ID> だけ。値は、ビルドのときに読めるよう、決まった文字で書く） */

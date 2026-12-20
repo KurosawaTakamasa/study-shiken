@@ -79,7 +79,7 @@ describe("OverviewView", () => {
     expect(html).not.toContain("4つめ（出さない）");
     expect(html).toContain('href="https://fe.study-shiken.com/mypage"');
     // 次にやることがない試験（AWS AI）は、「続きを解く」がその試験のサイトの入口へ
-    expect(html).toContain('href="https://aif.study-shiken.com"');
+    expect(html).toContain('href="https://study-shiken.com/aif"');
   });
 
   it("まだ解いていない試験と、登録なしで使う試験の一文", () => {

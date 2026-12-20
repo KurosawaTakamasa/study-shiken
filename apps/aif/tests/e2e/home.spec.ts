@@ -13,12 +13,12 @@ import { AUTH_STATE_FILE } from "./local-user";
 
 test.describe("ログインしていないとき", () => {
   test("登録とログインをすすめる欄が出て、「無料で登録」で新規登録のタブが開く", async ({ page }) => {
-    await page.goto("/");
+    await page.goto(("/aif"));
     const panel = page.getByTestId("home-guest");
     await expect(panel).toBeVisible();
     await expect(page.getByTestId("home-member")).toHaveCount(0);
-    await expect(panel.getByRole("link", { name: "無料で登録" })).toHaveAttribute("href", "/login?tab=signup");
-    await expect(panel.getByRole("link", { name: "ログイン", exact: true })).toHaveAttribute("href", "/login");
+    await expect(panel.getByRole("link", { name: "無料で登録" })).toHaveAttribute("href", "/aif/login?tab=signup");
+    await expect(panel.getByRole("link", { name: "ログイン", exact: true })).toHaveAttribute("href", "/aif/login");
     // 「先に…を解いてみる」は、ログインなしで解ける模擬試験の第1回へ
     await expect(panel.getByTestId("home-guest-start")).toHaveAttribute("href", /^\/sets\//);
 
@@ -33,7 +33,7 @@ test.describe("ログインしているとき", () => {
   test.use({ storageState: AUTH_STATE_FILE });
 
   test("あいさつと連続学習日数の欄が出て、登録の案内は出ない", async ({ page }) => {
-    await page.goto("/");
+    await page.goto(("/aif"));
     const panel = page.getByTestId("home-member");
     await expect(panel).toBeVisible();
     // 記録のある人（ログインしている人）には、欄がヒーローより上に出て、ヒーローは題名と短い一文だけになる（packages/ui/src/mobile.css の 7章）
@@ -43,7 +43,7 @@ test.describe("ログインしているとき", () => {
     expect((await panel.boundingBox())!.y).toBeLessThan((await page.locator(".hero-panel").boundingBox())!.y);
     await expect(panel.getByRole("heading", { name: "おかえりなさい" })).toBeVisible();
     await expect(panel.getByTestId("home-streak")).toContainText("連続学習");
-    await expect(panel.getByRole("link", { name: "マイページで成績を見る" })).toHaveAttribute("href", "/mypage");
+    await expect(panel.getByRole("link", { name: "マイページで成績を見る" })).toHaveAttribute("href", "/aif/mypage");
     await expect(page.getByTestId("home-guest")).toHaveCount(0);
   });
 
@@ -69,15 +69,15 @@ test.describe("ログインしているとき", () => {
         ],
       }),
     );
-    await page.goto("/");
+    await page.goto(("/aif"));
     const resume = page.getByTestId("home-resume");
     await expect(resume).toContainText("分野2の練習 第1回");
     await expect(resume).toContainText("4 / 10 問 解答済み");
-    await expect(resume.getByRole("link", { name: "続きから解く" })).toHaveAttribute("href", "/sets/aif-p2-01");
+    await expect(resume.getByRole("link", { name: "続きから解く" })).toHaveAttribute("href", "/aif/sets/aif-p2-01");
     await expect(page.getByTestId("home-resume-row")).toHaveCount(1);
-    await expect(page.getByTestId("home-resume-row")).toHaveAttribute("href", "/sets/aif-mock-03");
+    await expect(page.getByTestId("home-resume-row")).toHaveAttribute("href", "/aif/sets/aif-mock-03");
 
-    await page.goto("/mypage");
+    await page.goto("/aif/mypage");
     await expect(page.getByTestId("mypage-in-progress-row")).toHaveCount(2);
   });
 });
