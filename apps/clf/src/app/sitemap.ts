@@ -19,7 +19,8 @@ const HOME_UPDATED = "2026-12-03";
 /** sitemap.xml の中身 */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: `${SITE.siteOrigin}/`, lastModified: HOME_UPDATED },
+    // トップは最後に / を付けない（住所の頭 /clf の下では「/clf/」が「/clf」へ転送されるため。2026-12-20）
+    { url: SITE.siteOrigin, lastModified: HOME_UPDATED },
     { url: `${SITE.siteOrigin}/mock`, lastModified: UPDATED },
     { url: `${SITE.siteOrigin}/practice`, lastModified: UPDATED },
     // 回の開始画面（/sets/…）は載せない。よく似たページが多く、検索に出さない（noindex）ことにしたため（2026-12-13。docs/research/seo-gsc-2026-12-13.md）

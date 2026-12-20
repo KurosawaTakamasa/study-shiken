@@ -57,7 +57,7 @@ export const WEBSITE = {
   "@type": "WebSite",
   "@id": `${SITE.siteOrigin}/#website`,
   name: `${SITE.appName}｜${SITE_NAME}`,
-  url: `${SITE.siteOrigin}/`,
+  url: SITE.siteOrigin, // 最後に / を付けない（/clf/ は /clf へ転送されるため。2026-12-20）
   inLanguage: "ja",
   publisher: ORGANIZATION,
 };
