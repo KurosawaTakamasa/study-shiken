@@ -319,7 +319,7 @@ export const NODES: readonly ExamNode[] = [
     id: "aif",
     name: "AWS 認定 AI プラクティショナー",
     sub: "AWS 認定（AIF-C01）",
-    url: "https://aif.study-shiken.com",
+    url: "https://study-shiken.com/aif",
     status: "live",
     category: "cloud-ai",
     level: 1,

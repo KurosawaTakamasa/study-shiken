@@ -49,7 +49,7 @@ describe("データの抜け", () => {
         // Python 3 実践試験も、道の ID（pyj）と住所（python-jissen）が違う（2026-12-15 の決定 Q1）
         const host = n.id === "g-kentei" ? "gkentei" : n.id === "pyj" ? "python-jissen" : n.id;
         // 入口の下（study-shiken.com/<住所>）へ移した試験（2026-12-20〜。docs/spec/23-path-migration.md）
-        const moved = ["clf", "aib", "saa", "sc", "g-kentei", "pyj"];
+        const moved = ["clf", "aib", "saa", "sc", "g-kentei", "pyj", "aif"];
         expect(n.url).toBe(moved.includes(n.id) ? `https://study-shiken.com/${host}` : `https://${host}.study-shiken.com`);
         expect(n.features).toHaveLength(3);
         expect(n.badges.length).toBeLessThanOrEqual(2);

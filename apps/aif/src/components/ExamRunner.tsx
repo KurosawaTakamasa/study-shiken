@@ -36,6 +36,8 @@ import { domainName } from "@study-shiken/aif-core/domains";
 import type { AnswerMap, GradedSet } from "@study-shiken/aif-core/grading";
 import { LABELS, type Label, type PublicQuestion } from "@study-shiken/aif-core/types";
 import { AnnotatedChoice, AnnotatedText, CbtColorArea, CbtToolbar, useCbtTools } from "@study-shiken/ui/cbt/CbtTools";
+// withBasePath ＝ 住所の頭（/aif）を付ける関数。ふつうの <a> には Next.js が頭を付けないため（2026-12-21）
+import { withBasePath } from "@study-shiken/ui/base-path";
 import { useLeaveGuard } from "@study-shiken/ui/leave-guard";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
@@ -388,7 +390,7 @@ export function ExamRunner({
           ) : authStatus === "unauthenticated" ? (
             <>
               ログインしないで解くと、結果は記録に残りません。{" "}
-              <a href={loginHref} className="font-bold text-navy underline underline-offset-4">
+              <a href={withBasePath(loginHref)} className="font-bold text-navy underline underline-offset-4">
                 ログインして解く
               </a>
             </>

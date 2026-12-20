@@ -1,14 +1,28 @@
 import type { NextConfig } from "next";
 
+import { BASE_PATH } from "./src/lib/brand";
+
 /** dev（確かめ用）の Worker へ出す組み立てかどうか（package.json の deploy:dev が NEXT_PUBLIC_SITE_ENV=dev を入れる） */
 const IS_DEV_SITE = process.env.NEXT_PUBLIC_SITE_ENV === "dev";
 
 const nextConfig: NextConfig = {
   /*
+    ■ 住所の頭（basePath。2026-12-21。docs/spec/23-path-migration.md の PM-3）
+    このサイトは study-shiken.com/aif/ にある。basePath を "/aif" にすると、Next.js が、ページ・/_next/ の部品・画像・
+    next/link のリンクに、自動で "/aif" を付ける。Cloudflare では、study-shiken.com/aif と study-shiken.com/aif/* を
+    この Worker に回している（wrangler.jsonc の routes）。
+  */
+  basePath: BASE_PATH,
+  /*
     dev ブランチのビルドだけ、入口のサイトの URL を dev のものにする（src の brand の PORTAL_ORIGIN。2026-11-29）。
     AWS_BRANCH は Amplify Hosting がビルドのときに入れるブランチの名前。手元では入らないので、何も足さない。
   */
-  env: process.env.AWS_BRANCH === "dev" ? { NEXT_PUBLIC_PORTAL_ORIGIN: "https://dev.study-shiken.com" } : {},
+  // NEXT_PUBLIC_BASE_PATH … basePath と同じ値を、共通の部品（packages/ui/src/base-path.ts）にも渡す。
+  //   Next.js が自動で付けない場所（fetch("/api/…")、Service Worker の登録、manifest の URL）に、部品が自分で付けるため。
+  env: {
+    NEXT_PUBLIC_BASE_PATH: BASE_PATH,
+    ...(process.env.AWS_BRANCH === "dev" ? { NEXT_PUBLIC_PORTAL_ORIGIN: "https://dev.study-shiken.com" } : {}),
+  },
   /*
     共通の部品のパッケージ（packages/ui・packages/aif-core。中身は TypeScript のまま）を、このアプリのビルドで変換する指定（MX-4・MX-7 後半）。
     npm workspaces のパッケージは node_modules からリンクされるので、指定しないと Next.js が変換しない。
@@ -22,8 +36,8 @@ const nextConfig: NextConfig = {
     Cache-Control: no-cache, no-store, must-revalidate … ブラウザや途中のサーバーに sw.js を取っておかせない。
       新しい版を出したときに、利用者のブラウザが古い sw.js を使い続けないようにするためです。
     Content-Security-Policy … sw.js の中から読み込めるものを、このサイト自身（'self'）だけに絞る（よそのスクリプトを読み込ませない）。
-    Service-Worker-Allowed（受け持つ範囲を広げるヘッダー）は、sw.js をサイトのいちばん上（/sw.js）に置いていて、
-    受け持つ範囲も「/」なので、付けていません。
+    Service-Worker-Allowed（受け持つ範囲を広げるヘッダー）は、sw.js をサイトのいちばん上（/aif/sw.js）に置いていて、
+    受け持つ範囲も「/aif/」なので、付けていません。下の source の "/sw.js" には、Next.js が basePath を付けて /aif/sw.js として扱う。
   */
   async headers() {
     return [

@@ -16,7 +16,7 @@ test.describe("スマホの幅（375px）", () => {
   test.use({ viewport: { width: 375, height: 812 } });
 
   test("ヘッダーは1段で、リンクはメニューボタンで開け閉めでき、Esc で閉じるとフォーカスがボタンに戻る", async ({ page }) => {
-    await page.goto("/");
+    await page.goto(("/aif"));
     const button = page.getByRole("button", { name: "メニュー" });
     await expect(button).toBeVisible();
     await expect(button).toHaveAttribute("aria-expanded", "false");
@@ -51,7 +51,7 @@ test.describe("スマホの幅（375px）", () => {
   });
 
   test("解答画面：問題番号の一覧は「一覧」ボタンで開き、番号を押すとその問題へ移って閉じる", async ({ page }) => {
-    await page.goto("/sets/aif-p1-01");
+    await page.goto("/aif/sets/aif-p1-01");
     await page.getByRole("button", { name: "練習を始める" }).click();
     await expect(page.getByTestId("question")).toBeVisible();
     const grid = page.getByRole("navigation", { name: "問題番号の一覧" });
@@ -83,7 +83,7 @@ test.describe("スマホの幅（375px）", () => {
         window.dispatchEvent(e);
       };
     });
-    await page.goto("/");
+    await page.goto(("/aif"));
     await page.getByRole("button", { name: "メニュー" }).click();
     await expect(page.getByTestId("mobile-menu")).toBeVisible();
     await page.evaluate(() => (window as unknown as { __firePrompt: () => void }).__firePrompt());
@@ -98,7 +98,7 @@ test.describe("PC の幅（1280px）", () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
   test("メニューボタンは出ず、ヘッダーにリンクが並ぶ（今までどおり）", async ({ page }) => {
-    await page.goto("/");
+    await page.goto(("/aif"));
     await expect(page.getByRole("button", { name: "メニュー" })).toBeHidden();
     const nav = page.getByRole("navigation", { name: "出題モード" });
     await expect(nav.getByRole("link", { name: "模擬試験" })).toBeVisible();

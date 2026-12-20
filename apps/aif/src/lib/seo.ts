@@ -41,7 +41,7 @@ export const WEBSITE = {
   "@type": "WebSite",
   "@id": `${SITE_ORIGIN}/#website`,
   name: `${APP_NAME}｜${SITE_NAME}`,
-  url: `${SITE_ORIGIN}/`,
+  url: SITE_ORIGIN, // 最後に / を付けない（/aif/ は /aif へ転送されるため）
   inLanguage: "ja",
   publisher: ORGANIZATION,
 };
@@ -136,7 +136,7 @@ type PageMetaInput = {
  * ■ 正規の URL（canonical）
  *   「このページの本当の URL はこれです」と検索エンジンに伝える印。?utm_source=… のようなクエリが付いた URL で
  *   開かれても、クエリのない URL を指すので、同じページが別々に数えられずに済みます。
- *   頭のドメインは layout.tsx の metadataBase（本番の https://aif.study-shiken.com）。
+ *   頭のドメインは layout.tsx の metadataBase（本番の https://study-shiken.com/aif）。
  *
  * @param input 題名・説明・パスなど（PageMetaInput の説明）
  * @returns Next.js の metadata
@@ -149,12 +149,12 @@ export function pageMetadata(input: PageMetaInput): Metadata {
     // absolute ＝ layout.tsx の title.template を使わず、この題名をそのまま <title> にする
     title: { absolute: fullTitle },
     description: input.description,
-    alternates: { canonical: input.path },
+    alternates: { canonical: pageUrl(input.path) },
     openGraph: {
       type: isArticle ? "article" : "website",
       siteName: SITE_NAME,
       locale: "ja_JP",
-      url: input.path,
+      url: pageUrl(input.path),
       title: social,
       description: input.description,
       ...(isArticle ? { publishedTime: input.published, modifiedTime: input.modified } : {}),
@@ -167,4 +167,16 @@ export function pageMetadata(input: PageMetaInput): Metadata {
       images: [{ url: "/twitter-image", width: 1200, height: 630, alt: OG_IMAGE_ALT }],
     },
   };
+}
+
+/**
+ * ページの正規の URL（canonical・og:url）。
+ * トップ（"/"）だけは、サイトの住所をそのまま使う。"/" のままだと metadataBase とつないで「…/aif/」（最後に / あり）になり、
+ * Next.js がその住所を「/aif」へ転送するので、正規の URL が転送先を指す形になってしまう（2026-12-21。docs/spec/23-path-migration.md）。
+ *
+ * @param path ページの道（例 "/mock"）
+ * @returns metadata に渡す URL（トップはサイトの住所、ほかは道のまま）
+ */
+function pageUrl(path: string): string {
+  return path === "/" ? SITE_ORIGIN : path;
 }

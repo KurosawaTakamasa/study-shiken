@@ -9,8 +9,14 @@
 
 /** サイトの名前（すべての試験で共通） */
 export const SITE_NAME = "スタディしけん";
-/** このサイトの正規の URL（2026-11-29 に公開。正規の URL・sitemap・robots.txt に使う） */
-export const SITE_ORIGIN = "https://aif.study-shiken.com";
+/**
+ * このサイトの住所の頭（Next.js の basePath。next.config.ts が読む）。
+ * 2026-12-21 に aif.study-shiken.com から study-shiken.com/aif/ へ移した（docs/spec/23-path-migration.md の PM-3）。
+ * 古い住所は、転送用の Worker（apps/redirect）が 301 で新しい住所へ送る。
+ */
+export const BASE_PATH = "/aif";
+/** このサイトの正規の URL（頭まで含める。2026-11-29 に公開。正規の URL・sitemap・robots.txt に使う） */
+export const SITE_ORIGIN = `https://study-shiken.com${BASE_PATH}`;
 /** このアプリの名前（仮） */
 export const APP_NAME = "AWS AI プラクティショナー模試";
 
