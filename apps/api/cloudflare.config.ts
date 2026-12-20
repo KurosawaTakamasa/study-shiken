@@ -66,11 +66,11 @@ const LOCAL_SITES: Sites = {
   bio: "http://localhost:3004",
   // AWS 認定の画面（手元のポートは、各アプリの package.json の dev の番号に合わせる）
   clf: "http://localhost:3005/clf", // 住所の頭（basePath）/clf の下で動く（PM-2）
-  saa: "http://localhost:3006",
-  aib: "http://localhost:3007", // AI Business Strategist（2026-12-03。docs/spec/16-aws-aib.md）
-  sc: "http://localhost:3008", // 情報処理安全確保支援士 科目A-2（2026-12-05。docs/spec/15-sc.md）
-  gk: "http://localhost:3009", // G検定（2026-12-13 の GK-4。docs/spec/21-g-kentei.md）
-  pyj: "http://localhost:3010", // Python 3 実践試験（2026-12-15 の PY-4。docs/spec/22-python-jissen.md）
+  saa: "http://localhost:3006/saa",
+  aib: "http://localhost:3007/aib", // AI Business Strategist（2026-12-03。docs/spec/16-aws-aib.md）
+  sc: "http://localhost:3008/sc", // 情報処理安全確保支援士 科目A-2（2026-12-05。docs/spec/15-sc.md）
+  gk: "http://localhost:3009/gkentei", // G検定（2026-12-13 の GK-4。docs/spec/21-g-kentei.md）
+  pyj: "http://localhost:3010/python-jissen", // Python 3 実践試験（2026-12-15 の PY-4。docs/spec/22-python-jissen.md）
 };
 const DEV_SITES: Sites = {
   portal: `https://study-shiken-portal-dev.${DEV_WORKERS_DEV}`,
@@ -79,11 +79,11 @@ const DEV_SITES: Sites = {
   joho1: `https://study-shiken-joho1-dev.${DEV_WORKERS_DEV}`,
   bio: `https://study-shiken-bio-dev.${DEV_WORKERS_DEV}`,
   clf: `https://study-shiken-clf-dev.${DEV_WORKERS_DEV}/clf`,
-  saa: `https://study-shiken-saa-dev.${DEV_WORKERS_DEV}`,
-  aib: `https://study-shiken-aib-dev.${DEV_WORKERS_DEV}`,
-  sc: `https://study-shiken-sc-dev.${DEV_WORKERS_DEV}`,
-  gk: `https://study-shiken-gk-dev.${DEV_WORKERS_DEV}`,
-  pyj: `https://study-shiken-pyj-dev.${DEV_WORKERS_DEV}`,
+  saa: `https://study-shiken-saa-dev.${DEV_WORKERS_DEV}/saa`,
+  aib: `https://study-shiken-aib-dev.${DEV_WORKERS_DEV}/aib`,
+  sc: `https://study-shiken-sc-dev.${DEV_WORKERS_DEV}/sc`,
+  gk: `https://study-shiken-gk-dev.${DEV_WORKERS_DEV}/gkentei`,
+  pyj: `https://study-shiken-pyj-dev.${DEV_WORKERS_DEV}/python-jissen`,
 };
 const PRODUCTION_SITES: Sites = {
   portal: "https://study-shiken.com",
@@ -92,19 +92,19 @@ const PRODUCTION_SITES: Sites = {
   joho1: "https://joho1.study-shiken.com",
   bio: "https://bio.study-shiken.com",
   clf: "https://study-shiken.com/clf", // 2026-12-20 に clf.study-shiken.com から移した（docs/spec/23-path-migration.md の PM-2）
-  saa: "https://saa.study-shiken.com",
-  aib: "https://aib.study-shiken.com",
-  sc: "https://sc.study-shiken.com",
+  saa: "https://study-shiken.com/saa",
+  aib: "https://study-shiken.com/aib",
+  sc: "https://study-shiken.com/sc",
   /*
     G検定（2026-12-13 の GK-4）。住所は「gkentei」（試験の ID の gk ではない。21-g-kentei.md 1章の決定 Q1）。
     この住所を Worker に割り当てるのは開発者の手作業（GK-6 の公開のとき）。それまでは、この URL を開いても何も出ない
   */
-  gk: "https://gkentei.study-shiken.com",
+  gk: "https://study-shiken.com/gkentei",
   /*
     Python 3 実践試験（2026-12-15 の PY-4）。住所は「python-jissen」（試験の ID の pyj ではない。22-python-jissen.md の冒頭の決定 Q1）。
     この住所を Worker に割り当てるのは開発者の手作業（PY-6 の公開のとき）。それまでは、この URL を開いても何も出ない
   */
-  pyj: "https://python-jissen.study-shiken.com",
+  pyj: "https://study-shiken.com/python-jissen",
 };
 
 /*

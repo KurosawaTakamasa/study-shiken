@@ -30,7 +30,17 @@
     { "binding": "API", "service": "study-shiken-api" }
   ],
   "observability": { "enabled": true },
-  "routes": [{ "pattern": "sc.study-shiken.com", "custom_domain": true }],
+  /*
+    ■ 住所（2026-12-21 に study-shiken.com/sc/ へ移した。docs/spec/23-path-migration.md の PM-3）
+    zone の Routes で、study-shiken.com/sc と study-shiken.com/sc/* をこの Worker に回す。
+    study-shiken.com は入口の Worker の Custom Domain だが、同じホスト名なら Route のほうが先に使われる（Cloudflare の決まり）。
+    "study-shiken.com/sc*" と1つで書くと、似た名前の道も拾うので、2つに分けている。
+    前の sc.study-shiken.com（custom_domain）は外し、転送用の Worker（apps/redirect）につなぎ直した。
+  */
+  "routes": [
+    { "pattern": "study-shiken.com/sc", "zone_name": "study-shiken.com" },
+    { "pattern": "study-shiken.com/sc/*", "zone_name": "study-shiken.com" }
+  ],
   // 本番の Worker を workers.dev の仮の URL では開けないようにしておく（上の説明）
   "workers_dev": false,
   /*

@@ -62,15 +62,15 @@ export const DEFAULT_ORIGINS = {
   // AWS 認定 CLF・SAA（AWS-7。docs/spec/13-aws-clf-saa.md 1章 Q2 で決めたドメイン）
   // 2026-12-20 に study-shiken.com/clf/ へ移した（docs/spec/23-path-migration.md の PM-2）
   clf: "https://study-shiken.com/clf",
-  saa: "https://saa.study-shiken.com",
+  saa: "https://study-shiken.com/saa",
   // AWS 認定 AI Business Strategist（2026-12-03。docs/spec/16-aws-aib.md）
-  aib: "https://aib.study-shiken.com",
+  aib: "https://study-shiken.com/aib",
   // 情報処理安全確保支援士 科目A-2（2026-12-05。docs/spec/15-sc.md）
-  sc: "https://sc.study-shiken.com",
+  sc: "https://study-shiken.com/sc",
   // G検定（2026-12-13 の GK-4。docs/spec/21-g-kentei.md 1章の決定 Q1）
-  gk: "https://gkentei.study-shiken.com",
+  gk: "https://study-shiken.com/gkentei",
   // Python 3 エンジニア認定実践試験（2026-12-15 の PY-4。docs/spec/22-python-jissen.md の冒頭の決定 Q1）
-  pyj: "https://python-jissen.study-shiken.com",
+  pyj: "https://study-shiken.com/python-jissen",
 } as const;
 
 /**

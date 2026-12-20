@@ -8,7 +8,7 @@
 /** 試験の ID（回の ID の頭） */
 export const EXAM = "gk";
 /** 本番のサイトの住所（試験の ID の gk ではなく gkentei。docs/spec/21-g-kentei.md 1章の決定 Q1） */
-export const SITE_HOST = "gkentei.study-shiken.com";
+export const SITE_HOST = "study-shiken.com/gkentei"; // 2026-12-21 に gkentei.study-shiken.com から移した（PM-3）
 /** 今ある模擬試験の回の数（第1弾は1回。2026-12-20 の第2弾〈GK-7〉で上限の2回。content/sets/sets.json） */
 export const MOCK_SETS = 2;
 /** 模擬試験の問題の数（オンライン試験と同じ145問） */

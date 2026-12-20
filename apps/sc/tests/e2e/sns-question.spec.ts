@@ -18,7 +18,7 @@ import { expect, test } from "@playwright/test";
 const KEYS = JSON.parse(fs.readFileSync(path.join(process.cwd(), "content", "sns", "keys.generated.json"), "utf8")) as { id: string; explanation: string }[];
 
 test("配信の問題：解く前は正解・解説がなく、解答すると採点の結果と解説が出る", async ({ page }) => {
-  const res = await page.goto("/q/sc-sns-0001");
+  const res = await page.goto("/sc/q/sc-sns-0001");
   expect(res?.status()).toBe(200);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("今日の1問 No.1");
   const explanation = KEYS.find((k) => k.id === "sc-sns-0001")?.explanation ?? "";
@@ -31,18 +31,18 @@ test("配信の問題：解く前は正解・解説がなく、解答すると�
   await expect(result).toContainText(/正解|不正解/);
   await expect(result.getByTestId("answer-sections")).toContainText("解説");
   // ほかの問題への案内（模擬試験・分野別の練習）
-  await expect(page.getByTestId("sns-next").getByRole("link", { name: "模擬試験を解く" })).toHaveAttribute("href", "/mock");
+  await expect(page.getByTestId("sns-next").getByRole("link", { name: "模擬試験を解く" })).toHaveAttribute("href", "/sc/mock");
 });
 
 test("練習・模擬試験の問題の ID は、ページも画像も 404", async ({ page, request }) => {
-  const res = await page.goto("/q/sc-a2-0001");
+  const res = await page.goto("/sc/q/sc-a2-0001");
   expect(res?.status()).toBe(404);
-  expect((await request.get("/q/sc-a2-0001/x-image")).status()).toBe(404);
-  expect((await request.get("/q/sc-sns-9999")).status()).toBe(404);
+  expect((await request.get("/sc/q/sc-a2-0001/x-image")).status()).toBe(404);
+  expect((await request.get("/sc/q/sc-sns-9999")).status()).toBe(404);
 });
 
 test("投稿の画像は PNG", async ({ request }) => {
-  const res = await request.get("/q/sc-sns-0001/x-image");
+  const res = await request.get("/sc/q/sc-sns-0001/x-image");
   expect(res.status()).toBe(200);
   expect(res.headers()["content-type"]).toContain("image/png");
 });

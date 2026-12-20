@@ -360,7 +360,7 @@ export default function KamokuBSecurityArticle() {
         */}
         <p className="text-sm text-sub">
           基本情報のあとに、セキュリティの専門の試験（情報処理安全確保支援士）をめざす人は、
-          <a href="https://sc.study-shiken.com/articles/sc-a2-topics" className={LINK}>
+          <a href="https://study-shiken.com/sc/articles/sc-a2-topics" className={LINK}>
             支援士 科目A-2（午前Ⅱ）の頻出論点と勉強のしかた
           </a>
           の記事も参考にしてください（スタディしけんの支援士のサイトです）。

@@ -24,7 +24,7 @@ test.use({ storageState: AUTH_STATE_FILE });
  * @param next 開く画面
  */
 async function login(page: Page, next: string) {
-  await page.goto(`/login?next=${encodeURIComponent(next)}`);
+  await page.goto(`/python-jissen/login?next=${encodeURIComponent(next)}`);
   await expect(page).toHaveURL(new RegExp(`${next.replace(/[?]/g, "\\?")}$`));
   await expect(page.getByRole("button", { name: "ログアウト" })).toBeVisible();
 }
@@ -32,7 +32,7 @@ async function login(page: Page, next: string) {
 test("画面からログインして、ゲストでは解けない回を解くと、記録に残り、マイページと見直しに出る", async ({ page }) => {
   const user = e2eUser();
   await page.context().clearCookies();
-  await page.goto(`/login?next=%2Fsets%2F${SECOND_PRACTICE.id}`);
+  await page.goto(`/python-jissen/login?next=%2Fsets%2F${SECOND_PRACTICE.id}`);
   await page.getByLabel("メールアドレス", { exact: true }).fill(user.email);
   await page.getByLabel("パスワード", { exact: true }).fill(user.password);
   await page.getByRole("button", { name: "ログイン", exact: true }).click();
@@ -99,7 +99,7 @@ test("1問ずつ：分野を選んで解くと正解と解説が出て、終了�
   await expect(page.getByTestId("single-result").getByTestId("answer-sections")).toBeVisible();
   await page.getByRole("button", { name: "終了する" }).click();
   await expect(page.getByTestId("single-summary-stats")).toContainText("1問");
-  await page.goto("/mypage");
+  await page.goto("/python-jissen/mypage");
   await expect(page.getByTestId("single-record")).toBeVisible();
 });
 
@@ -107,6 +107,6 @@ test("ログアウトすると、マイページはログインの案内にな�
   await login(page, "/mypage");
   await page.getByRole("button", { name: "ログアウト" }).click();
   await expect(page.getByRole("banner").getByRole("link", { name: "ログイン", exact: true })).toBeVisible();
-  await page.goto("/mypage");
+  await page.goto("/python-jissen/mypage");
   await expect(page.getByTestId("mypage-login")).toBeVisible();
 });

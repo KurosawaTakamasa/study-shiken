@@ -8,7 +8,7 @@
 /** 試験の ID（回の ID の頭） */
 export const EXAM = "pyj";
 /** 本番のサイトの住所（試験の ID の pyj ではなく python-jissen。docs/spec/22-python-jissen.md の冒頭の決定 Q1） */
-export const SITE_HOST = "python-jissen.study-shiken.com";
+export const SITE_HOST = "study-shiken.com/python-jissen"; // 2026-12-21 に python-jissen.study-shiken.com から移した（PM-3）
 /** 今ある模擬試験の回の数（第1弾は2回。2026-12-20 の第2弾〈PY-7〉で上限の4回。content/sets/sets.json） */
 export const MOCK_SETS = 4;
 /** 模擬試験の問題の数（本番と同じ40問） */

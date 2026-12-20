@@ -194,7 +194,7 @@ test("次のステップ（G-4。サンプルのデータ）：いちばん最�
   const cards = roadmap.getByTestId("portal-roadmap-card");
   await expect(cards).toHaveCount(3);
   // AWS AI の次は SAA（一段上の認定）。入口は試験のサイトではないので、リンクは本番の URL のまま
-  await expect(cards.first()).toHaveAttribute("href", "https://saa.study-shiken.com");
+  await expect(cards.first()).toHaveAttribute("href", "https://study-shiken.com/saa");
   await expect(cards.first()).toContainText("ほかの試験");
 });
 

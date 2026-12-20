@@ -35,7 +35,7 @@ export default defineConfig({
         },
         {
           command: "npm run dev",
-          url: "http://localhost:3008",
+          url: "http://localhost:3008/sc", // 住所の頭（basePath）/sc の下で動く（2026-12-21。docs/spec/23-path-migration.md）
           reuseExistingServer: true,
           timeout: 120_000,
         },

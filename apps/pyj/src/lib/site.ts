@@ -31,10 +31,18 @@ import { portalOriginFrom, type CertSite } from "@study-shiken/cert-ui/site";
  */
 export const UNOFFICIAL_NOTE = "このサイトは Pythonエンジニア育成推進協会・Python Software Foundation（PSF）とは関係のない、個人の非公式な演習サイトです。";
 
+/**
+ * このサイトの住所の頭（Next.js の basePath。next.config.ts が読む）。
+ * 2026-12-21 に python-jissen.study-shiken.com から study-shiken.com/python-jissen/ へ移した（docs/spec/23-path-migration.md の PM-3）。
+ * 古い住所は、転送用の Worker（apps/redirect）が 301 で新しい住所へ送る。
+ */
+export const BASE_PATH = "/python-jissen";
+
 /** このサイトの設定 */
 export const SITE: CertSite = {
   exam: "pyj",
-  siteOrigin: "https://python-jissen.study-shiken.com",
+  // サイトの住所（頭まで含める）。canonical・sitemap・構造化データの URL は、ここに道をつないで作る
+  siteOrigin: `https://study-shiken.com${BASE_PATH}`,
   appName: "Python 3 実践試験 模試",
   // ホーム画面のアイコンの下に出る短い名前（長いと「…」で切れるので短くした）
   shortName: "Python実践 模試",

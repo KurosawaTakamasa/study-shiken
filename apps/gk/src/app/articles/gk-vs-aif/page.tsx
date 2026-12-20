@@ -25,7 +25,7 @@ const LINK = "text-navy underline underline-offset-4 hover:no-underline";
 /** 同じスタディしけんの、AWS 認定 AI プラクティショナーの演習サイト */
 const AIF_SITE = "https://aif.study-shiken.com";
 /** 同じスタディしけんの、AWS 認定 AI Business Strategist の演習サイト */
-const AIB_SITE = "https://aib.study-shiken.com";
+const AIB_SITE = "https://study-shiken.com/aib";
 
 /** よくある質問（画面と構造化データの両方に、この配列から出す） */
 const FAQ: FaqItem[] = [
