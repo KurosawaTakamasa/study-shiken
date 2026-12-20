@@ -1,0 +1,16 @@
+{
+  "id": "gk-0398",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "AlphaZero",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "人間の棋譜を使わず，ゲームのルールだけを与えて自己対戦による強化学習で学び，囲碁・将棋・チェスの3つのゲームで，それぞれの強いプログラムに勝ったモデルとして，最も適切なものはどれですか。",
+  "choices": [
+    "アルファ碁（AlphaGo）",
+    "AlphaZero",
+    "MuZero",
+    "アルファスター（AlphaStar）"
+  ],
+  "answerCount": 1
+}

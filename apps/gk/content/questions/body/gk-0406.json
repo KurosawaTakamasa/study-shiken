@@ -1,0 +1,16 @@
+{
+  "id": "gk-0406",
+  "exam": "gk",
+  "domain": 7,
+  "topic": "Python のライブラリ",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AI の開発では，Python と目的別のライブラリがよく使われる。ライブラリと主な用途の組み合わせとして，最も適切なものはどれですか。",
+  "choices": [
+    "NumPy：コンテナを使って，開発した環境と本番の環境をそろえる",
+    "pandas：表の形のデータを読み込み，集計や欠損値の処理などの加工を行う",
+    "scikit-learn：ブラウザでコードと実行結果をまとめて記録するノートブックを作る",
+    "Matplotlib：学習済みモデルを Web API として公開するサーバーを動かす"
+  ],
+  "answerCount": 1
+}

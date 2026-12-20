@@ -1,0 +1,16 @@
+{
+  "id": "gk-0375",
+  "exam": "gk",
+  "domain": 8,
+  "topic": "偏微分の計算",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "関数 f(x, y) ＝ 3 × x の2乗 ＋ 2 × x × y ＋ y の2乗 を，x について偏微分したものとして，最も適切なものはどれですか。",
+  "choices": [
+    "6x",
+    "2x ＋ 2y",
+    "6x ＋ 2y",
+    "6x ＋ 4y"
+  ],
+  "answerCount": 1
+}

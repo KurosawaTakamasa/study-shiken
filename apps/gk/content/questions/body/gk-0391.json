@@ -1,0 +1,16 @@
+{
+  "id": "gk-0391",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "GoogLeNet",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "次の文の空欄（　）に入る用語として，最も適切なものはどれですか。\n大きさの違う畳み込みとプーリングを並列に行って結果をつなぐ Inception モジュールを重ねた22層のネットワークで，2014年の ILSVRC の画像分類と物体検出で当時の最高の成績を示したモデルを（　）という。",
+  "choices": [
+    "GoogLeNet",
+    "AlexNet",
+    "VGG",
+    "ResNet"
+  ],
+  "answerCount": 1
+}

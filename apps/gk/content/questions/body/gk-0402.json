@@ -1,0 +1,16 @@
+{
+  "id": "gk-0402",
+  "exam": "gk",
+  "domain": 6,
+  "topic": "Chain-of-Thought",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "大規模言語モデルに文章題の計算を解かせるとき，プロンプトの例に答えだけでなく途中の考え方の手順も含めて示し，途中の推論を順に書かせてから答えを出させると，正答率が上がることがある。この工夫として，最も適切なものはどれですか。",
+  "choices": [
+    "RAG",
+    "蒸留",
+    "Chain-of-Thought",
+    "インストラクションチューニング"
+  ],
+  "answerCount": 1
+}

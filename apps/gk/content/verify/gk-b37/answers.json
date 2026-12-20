@@ -1,0 +1,83 @@
+[
+  {
+    "id": "gk-0381",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "エントロピーは等確率で最大となり，4通りなら log2 4＝2ビット。B・D は最小（0）になる場合で逆，C も逆。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0382",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "正負の連続値の回帰は恒等関数，2値分類はシグモイド，多クラス（1つ選ぶ）はソフトマックス。D は ReLU だと負の変化を出せない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0383",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ランダムに選んだ1件・一部のデータで勾配を求めるのが「確率的」。A は該当せず，B はドロップアウト，D はソフトマックス。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0384",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "重みとバイアスは学習で決まるパラメータ。学習率・ミニバッチの大きさ・エポック数はハイパーパラメータ。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0385",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "出力＝(64＋2p−5)/1＋1＝64 より p＝2。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0386",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "重み 1×1×256×64＝16384，バイアス 64，合計 16448。16384 はバイアスなし，320 はチャネル数の和，147520 は 3×3 のときの数。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0388",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "生成器と識別器を競わせるのが GAN。A は拡散モデル，B は VAE，D は CLIP。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0389",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "最後の畳み込み層の特徴マップと出力クラスについての勾配からヒートマップを作るのは Grad-CAM。Permutation Importance は特徴量の重要度，蒸留は軽量化，LIME は局所線形近似で勾配を使わない。",
+    "concerns": []
+  },
+  {
+    "id": "gk-0390",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "OpenPose はボトムアップで部位の位置（信頼度マップ）と Part Affinity Fields を求め，複数人の骨格を組み立てる。B は Mask R-CNN，C は ViT，D は U-Net。",
+    "concerns": []
+  }
+]
