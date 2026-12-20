@@ -1,0 +1,71 @@
+{
+  "id": "j1-0395",
+  "exam": "joho1",
+  "status": "reviewed",
+  "kind": "shomon",
+  "slot": "1",
+  "title": "くり返し出てくる文字列を記号に置き換える",
+  "area": 2,
+  "topics": [
+    "D08",
+    "D06"
+  ],
+  "indexBase": null,
+  "points": 5,
+  "blocks": [
+    {
+      "t": "p",
+      "text": "文字列の中で何度も出てくる部分を，1文字の記号に置き換えて短くすることを考える。置き換えた記号が何を表すかは，「#=PQR」のような対応表（ここでは4文字と数える）を，データの先頭に付けて残す。"
+    },
+    {
+      "t": "p",
+      "text": "13文字の文字列「PQRPQRPQRSPQR」の「PQR」をすべて「#」に置き換えると，置き換えたあとの文字列と対応表「#=PQR」を合わせて，全部で {{ア}} 文字になる。"
+    },
+    {
+      "t": "p",
+      "text": "この方法で，置き換えたあとの文字列と対応表を合わせた文字数が，もとの文字列より **長くなる** ものは {{イ}} である。ただし，どれも「PQR」を「#」に置き換えるものとする。"
+    },
+    {
+      "t": "group",
+      "id": "g1",
+      "title": "イ の解答群",
+      "choices": [
+        "PQRPQRPQRPQR",
+        "PQRPQRSS",
+        "PQRSTUVW",
+        "SPQRPQRPQR"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "また，対応表が「#=PQR」で，置き換えたあとの文字列が「#S##」であるとき，もとの文字列は {{ウ}} である。"
+    },
+    {
+      "t": "group",
+      "id": "g2",
+      "title": "ウ の解答群",
+      "choices": [
+        "PQRSPQRPQR",
+        "PQRSPQR",
+        "PQRPQRSPQR",
+        "#SPQRPQR"
+      ]
+    }
+  ],
+  "blanks": [
+    {
+      "id": "ア",
+      "type": "digit"
+    },
+    {
+      "id": "イ",
+      "type": "choice",
+      "group": "g1"
+    },
+    {
+      "id": "ウ",
+      "type": "choice",
+      "group": "g2"
+    }
+  ]
+}

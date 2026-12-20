@@ -1,0 +1,52 @@
+{
+  "id": "j1-0393",
+  "exam": "joho1",
+  "status": "reviewed",
+  "kind": "shomon",
+  "slot": "1",
+  "title": "3人の多数決を決める回路",
+  "area": 3,
+  "topics": [
+    "C05",
+    "C04"
+  ],
+  "indexBase": null,
+  "points": 5,
+  "blocks": [
+    {
+      "t": "p",
+      "text": "3人の委員 A・B・C が，賛成なら 1，反対なら 0 を入力する。賛成が2人以上なら 1，そうでなければ 0 を出力する回路（多数決回路）を作りたい。ただし，論理積を AND，論理和を OR で表す。"
+    },
+    {
+      "t": "p",
+      "text": "この回路の出力を表す式として正しいものは {{ア}} である。"
+    },
+    {
+      "t": "group",
+      "id": "g1",
+      "title": "ア の解答群",
+      "choices": [
+        "(A AND B) OR C",
+        "(A OR B) AND C",
+        "A AND B AND C",
+        "(A AND B) OR (B AND C) OR (C AND A)",
+        "A OR B OR C"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "また，A・B・C の入力の組合せは全部で 8 通りあり，そのうちこの回路の出力が 1 になるのは {{イ}} 通りである。"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "ア",
+      "type": "choice",
+      "group": "g1"
+    },
+    {
+      "id": "イ",
+      "type": "digit"
+    }
+  ]
+}
