@@ -10,7 +10,7 @@ import { SITE } from "./site";
 
 describe("構造化データ", () => {
   it("WebSite はこのサイトの URL で、発行者はスタディしけん全体の運営者", () => {
-    expect(WEBSITE).toMatchObject({ "@type": "WebSite", url: `${SITE.siteOrigin}/`, inLanguage: "ja", publisher: ORGANIZATION });
+    expect(WEBSITE).toMatchObject({ "@type": "WebSite", url: SITE.siteOrigin, inLanguage: "ja", publisher: ORGANIZATION });
   });
 
   it("運営者・書き手の @id は入口のサイトのもの（ほかの試験のサイトと同じ）で、書き手は名前を出さない", () => {

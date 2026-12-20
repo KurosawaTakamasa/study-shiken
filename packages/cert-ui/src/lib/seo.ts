@@ -15,6 +15,8 @@
 
 import type { Metadata } from "next";
 
+import { BASE_PATH } from "@study-shiken/ui/base-path";
+
 import { SITE_NAME, type CertSite } from "../site";
 
 /*
@@ -71,18 +73,25 @@ export type PageMetaInput = {
  * @param input 題名・説明・パス
  * @returns Next.js の metadata
  */
-export function pageMetadata(site: Pick<CertSite, "ogImageAlt">, input: PageMetaInput): Metadata {
+export function pageMetadata(site: Pick<CertSite, "ogImageAlt" | "siteOrigin">, input: PageMetaInput): Metadata {
   const fullTitle = searchTitle(input.title);
+  /*
+    住所の頭（basePath。例 /clf）の下にあるサイトのトップは、"/" のままだと metadataBase とつないで
+    「https://study-shiken.com/clf/」（最後に / あり）になる。Next.js はこの住所を「/clf」へ転送するので、
+    正規の URL が転送先を指す形になり、検索エンジンが迷う。そこでトップだけは、サイトの住所をそのまま使う
+    （2026-12-20。docs/spec/23-path-migration.md）
+  */
+  const url = input.path === "/" && BASE_PATH ? site.siteOrigin : input.path;
   return {
     // absolute ＝ layout.tsx の title.template を使わず、この題名をそのまま <title> にする
     title: { absolute: fullTitle },
     description: input.description,
-    alternates: { canonical: input.path },
+    alternates: { canonical: url },
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
       locale: "ja_JP",
-      url: input.path,
+      url,
       title: fullTitle,
       description: input.description,
       images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.ogImageAlt }],
