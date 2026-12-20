@@ -15,6 +15,13 @@ describe("newLocationFor", () => {
       "https://study-shiken.com/clf/sets/clf-mock-01?from=x",
     );
   });
+  it("PM-3 で移した試験も、それぞれの住所へ（G検定・Python は住所の名前が試験の ID と違う）", () => {
+    expect(newLocationFor(new URL("https://aib.study-shiken.com/mock"))).toBe("https://study-shiken.com/aib/mock");
+    expect(newLocationFor(new URL("https://saa.study-shiken.com/mock"))).toBe("https://study-shiken.com/saa/mock");
+    expect(newLocationFor(new URL("https://sc.study-shiken.com/mock"))).toBe("https://study-shiken.com/sc/mock");
+    expect(newLocationFor(new URL("https://gkentei.study-shiken.com/mock"))).toBe("https://study-shiken.com/gkentei/mock");
+    expect(newLocationFor(new URL("https://python-jissen.study-shiken.com/mock"))).toBe("https://study-shiken.com/python-jissen/mock");
+  });
   it("知らないホストは null", () => {
     expect(newLocationFor(new URL("https://evil.example.com/"))).toBeNull();
     expect(newLocationFor(new URL("https://fe.study-shiken.com/"))).toBeNull();

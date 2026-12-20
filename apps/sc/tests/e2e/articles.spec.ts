@@ -38,7 +38,7 @@ const DOMAIN_ARTICLE_PRACTICE: Record<string, string[]> = {
 
 for (const a of ARTICLES) {
   test(`記事 ${a.slug}：h1・canonical・構造化データ`, async ({ page }) => {
-    const res = await page.goto(`/articles/${a.slug}`);
+    const res = await page.goto(`/sc/articles/${a.slug}`);
     expect(res?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(a.title);
@@ -54,18 +54,18 @@ for (const a of ARTICLES) {
 }
 
 test("練習の一覧に分野ごとの解説記事、模擬試験の一覧に記事の案内が出て、パンくずの構造化データがある", async ({ page }) => {
-  await page.goto("/practice");
+  await page.goto("/sc/practice");
   const practice = page.getByTestId("practice-articles");
   await expect(practice.locator('a[href="/articles/sc-a2-crypto-auth"]')).toBeVisible();
   expect((await jsonLds(page)).map((j) => j["@type"])).toContain("BreadcrumbList");
 
-  await page.goto("/mock");
+  await page.goto("/sc/mock");
   await expect(page.getByTestId("mock-articles").locator('a[href="/articles/sc-a2-study-plan"]')).toBeVisible();
   expect((await jsonLds(page)).map((j) => j["@type"])).toContain("BreadcrumbList");
 });
 
 test("回のページにパンくずの構造化データがあり、題名の空白が1つ", async ({ page }) => {
-  await page.goto("/sets/sc-mock-01");
+  await page.goto("/sc/sets/sc-mock-01");
   expect((await jsonLds(page)).map((j) => j["@type"])).toContain("BreadcrumbList");
   await expect(page).toHaveTitle(/^支援士 模擬試験 第1回｜/);
 });
@@ -76,7 +76,7 @@ test.describe("スマホの幅（375px）", () => {
   // 記事には表（例題の解答群など）が多いので、スマホの幅で横にはみ出さないかを、記事ごとに確かめる（mobile.spec.ts と同じ確かめ方）
   test("どの記事も横にはみ出さない", async ({ page }) => {
     for (const a of ARTICLES) {
-      await page.goto(`/articles/${a.slug}`);
+      await page.goto(`/sc/articles/${a.slug}`);
       const [scroll, client] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
       expect(scroll, a.slug).toBeLessThanOrEqual(client);
     }
@@ -84,7 +84,7 @@ test.describe("スマホの幅（375px）", () => {
 });
 
 test("差し込む枠（G-5）：ネットワークの記事の最後に PR の枠が1つ出て、本（テキスト）と話題に合う道具が1件ずつ並ぶ", async ({ page }) => {
-  await page.goto("/articles/sc-a2-network");
+  await page.goto("/sc/articles/sc-a2-network");
   const slot = page.getByTestId("promo-slot");
   await expect(slot).toHaveCount(1);
   // 2026-12-07 から棚の形：まとまり（テキスト・勉強の道具）ごとに1件ずつ見せる（ほかの候補は、場所だけ取って見えない）
@@ -118,6 +118,6 @@ test("差し込む枠（G-5）：ネットワークの記事の最後に PR の�
 });
 
 test("sitemap.xml に、すべての記事が載っている", async ({ request }) => {
-  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const sitemap = await (await request.get("/sc/sitemap.xml")).text();
   for (const a of ARTICLES) expect(sitemap, a.slug).toContain(`/articles/${a.slug}<`);
 });

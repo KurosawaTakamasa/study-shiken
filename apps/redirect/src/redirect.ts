@@ -24,6 +24,12 @@ export const NEW_ORIGIN = "https://study-shiken.com";
  */
 export const SUBDOMAIN_TO_PATH: Readonly<Record<string, string>> = {
   "clf.study-shiken.com": "/clf",
+  // 2026-12-21 の PM-3 で足した
+  "aib.study-shiken.com": "/aib",
+  "saa.study-shiken.com": "/saa",
+  "sc.study-shiken.com": "/sc",
+  "gkentei.study-shiken.com": "/gkentei",
+  "python-jissen.study-shiken.com": "/python-jissen",
 };
 
 /**

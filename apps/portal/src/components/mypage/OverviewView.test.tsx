@@ -93,7 +93,7 @@ describe("OverviewView", () => {
     expect(html).toContain('data-testid="portal-roadmap-m"');
     expect(html).toContain("いちばん最近解いたAWS AIから、次に進む道です。");
     // AWS AI の次は SAA（step-up の道）。入口は試験のサイトではないので、リンクは完全な URL のまま
-    expect(html).toContain('href="https://saa.study-shiken.com"');
+    expect(html).toContain('href="https://study-shiken.com/saa"');
     expect(html).toContain("ほかの試験");
   });
 

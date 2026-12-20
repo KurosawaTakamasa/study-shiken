@@ -49,7 +49,7 @@ describe("データの抜け", () => {
         // Python 3 実践試験も、道の ID（pyj）と住所（python-jissen）が違う（2026-12-15 の決定 Q1）
         const host = n.id === "g-kentei" ? "gkentei" : n.id === "pyj" ? "python-jissen" : n.id;
         // 入口の下（study-shiken.com/<住所>）へ移した試験（2026-12-20〜。docs/spec/23-path-migration.md）
-        const moved = ["clf"];
+        const moved = ["clf", "aib", "saa", "sc", "g-kentei", "pyj"];
         expect(n.url).toBe(moved.includes(n.id) ? `https://study-shiken.com/${host}` : `https://${host}.study-shiken.com`);
         expect(n.features).toHaveLength(3);
         expect(n.badges.length).toBeLessThanOrEqual(2);
@@ -143,7 +143,7 @@ describe("入口の今の表示と同じ（2026-12-06 に apps/portal/src/lib/ex
 describe("recommendNext の決まり", () => {
   it("結果で目安に届いた → step-up の次の試験が先（CLF → SAA、基本情報 → 支援士）", () => {
     const clf = recommendNext({ where: "result", exam: "clf", passed: true });
-    expect(clf[0]).toMatchObject({ kind: "exam", examId: "saa", href: "https://saa.study-shiken.com" });
+    expect(clf[0]).toMatchObject({ kind: "exam", examId: "saa", href: "https://study-shiken.com/saa" });
     expect(clf[1]).toMatchObject({ kind: "exam", examId: "aif" }); // related はそのあと
 
     const fe = recommendNext({ where: "result", exam: "fe", passed: true });
@@ -153,16 +153,16 @@ describe("recommendNext の決まり", () => {
   it("結果で目安に届いた → 次の試験の「〜とは？」の記事も出す", () => {
     const fe = recommendNext({ where: "result", exam: "fe", passed: true });
     expect(fe.map((s) => s.kind)).toEqual(["exam", "article", "practice"]);
-    expect(fe[1].href).toBe("https://sc.study-shiken.com/articles/sc-overview");
+    expect(fe[1].href).toBe("https://study-shiken.com/sc/articles/sc-overview");
   });
 
   it("結果で届いていない → 同じ試験の話題の練習だけ（ほかの試験は出さない）", () => {
     const steps = recommendNext({ where: "result", exam: "sc", passed: false, tags: ["network"] });
     expect(steps.every((s) => s.examId === "sc")).toBe(true);
     expect(steps.map((s) => s.href)).toEqual([
-      "https://sc.study-shiken.com/sets/sc-p3-01",
-      "https://sc.study-shiken.com/sets/sc-p6-01",
-      "https://sc.study-shiken.com/articles/sc-overview",
+      "https://study-shiken.com/sc/sets/sc-p3-01",
+      "https://study-shiken.com/sc/sets/sc-p6-01",
+      "https://study-shiken.com/sc/articles/sc-overview",
     ]);
   });
 

@@ -122,7 +122,7 @@ describe("examEntry・examMyPageUrl", () => {
     expect(examMyPageUrl(examEntry("aif")!)).toBe("https://aif.study-shiken.com/mypage");
     // G検定は記録の "gk" から一覧の "g-kentei" を探せる（見つからないと、ホームに空のます目ができていた。2026-12-13）
     const gk = examEntry("gk")!;
-    expect(examMyPageUrl(gk)).toBe("https://gkentei.study-shiken.com/mypage");
+    expect(examMyPageUrl(gk)).toBe("https://study-shiken.com/gkentei/mypage");
     expect(examLook(gk)).toEqual({ mark: "GK", color: "var(--color-exam-gk)", exam: "gk" });
   });
 });

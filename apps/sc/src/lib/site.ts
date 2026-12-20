@@ -17,10 +17,18 @@
 
 import { portalOriginFrom, type CertSite } from "@study-shiken/cert-ui/site";
 
+/**
+ * このサイトの住所の頭（Next.js の basePath。next.config.ts が読む）。
+ * 2026-12-21 に sc.study-shiken.com から study-shiken.com/sc/ へ移した（docs/spec/23-path-migration.md の PM-3）。
+ * 古い住所は、転送用の Worker（apps/redirect）が 301 で新しい住所へ送る。
+ */
+export const BASE_PATH = "/sc";
+
 /** このサイトの設定 */
 export const SITE: CertSite = {
   exam: "sc",
-  siteOrigin: "https://sc.study-shiken.com",
+  // サイトの住所（頭まで含める）。canonical・sitemap・構造化データの URL は、ここに道をつないで作る
+  siteOrigin: `https://study-shiken.com${BASE_PATH}`,
   appName: "情報処理安全確保支援士 模試",
   // ホーム画面のアイコンの下に出る短い名前（長いと「…」で切れるので短く）
   shortName: "支援士 模試",

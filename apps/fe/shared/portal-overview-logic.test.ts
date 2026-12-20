@@ -290,13 +290,13 @@ describe("portalOverview（まとめ）", () => {
       fe: "https://fe.study-shiken.com",
       aif: "https://aif.study-shiken.com",
       clf: "https://study-shiken.com/clf",
-      saa: "https://saa.study-shiken.com",
-      aib: "https://aib.study-shiken.com",
-      sc: "https://sc.study-shiken.com",
+      saa: "https://study-shiken.com/saa",
+      aib: "https://study-shiken.com/aib",
+      sc: "https://study-shiken.com/sc",
       // G検定（2026-12-13 の GK-4）。住所は試験の ID の gk ではなく gkentei
-      gk: "https://gkentei.study-shiken.com",
+      gk: "https://study-shiken.com/gkentei",
       // Python 3 実践試験（2026-12-15 の PY-4）。住所は試験の ID の pyj ではなく python-jissen
-      pyj: "https://python-jissen.study-shiken.com",
+      pyj: "https://study-shiken.com/python-jissen",
     });
   });
 });

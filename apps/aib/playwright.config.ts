@@ -35,7 +35,7 @@ export default defineConfig({
         },
         {
           command: "npm run dev",
-          url: "http://localhost:3007",
+          url: "http://localhost:3007/aib", // 住所の頭（basePath）/aib の下で動く（2026-12-21。docs/spec/23-path-migration.md）
           reuseExistingServer: true,
           timeout: 120_000,
         },

@@ -14,7 +14,7 @@ import { EXAM } from "./exam";
 import { answerAllAndSubmit } from "./helpers";
 
 test("用語集の一覧：分類ごとに並び、文字を入れると合う語だけが残る", async ({ page }) => {
-  await page.goto("/glossary");
+  await page.goto("/sc/glossary");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("用語集");
   const items = page.getByTestId("glossary-item");
   const total = await items.count();
@@ -43,7 +43,7 @@ test("用語集の一覧：分類ごとに並び、文字を入れると合う�
 });
 
 test("用語のページ：詳しい解説・関係する用語・練習・出典が出る。知らない slug は 404", async ({ page, request }) => {
-  await page.goto("/glossary/aes");
+  await page.goto("/sc/glossary/aes");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("AESとは");
   await expect(page.getByTestId("glossary-summary")).not.toBeEmpty();
   await expect(page.getByTestId("explanation")).toBeVisible();
@@ -58,12 +58,12 @@ test("用語のページ：詳しい解説・関係する用語・練習・出�
   await expect(page).toHaveURL(/\/glossary\/[a-z0-9-]+$/);
   await expect(page.getByTestId("glossary-term")).toBeVisible();
 
-  const res = await request.get("/glossary/no-such-term");
+  const res = await request.get("/sc/glossary/no-such-term");
   expect(res.status()).toBe(404);
 });
 
 test("ゲストで分野1の練習 第1回を解くと、解説の中の用語が用語集へのリンクになる", async ({ page }) => {
-  await page.goto(`/sets/${EXAM}-p1-01`);
+  await page.goto(`/sc/sets/${EXAM}-p1-01`);
   await page.getByRole("button", { name: "練習を始める" }).click();
   await expect(page.getByTestId("question")).toBeVisible();
   await answerAllAndSubmit(page, 10);
@@ -83,9 +83,9 @@ test("ゲストで分野1の練習 第1回を解くと、解説の中の用語�
 });
 
 test("フッターと記事の一覧から、用語集へ行ける", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.locator("footer").getByRole("link", { name: "用語集" })).toHaveAttribute("href", "/glossary");
-  await page.goto("/articles");
+  await page.goto("/sc");
+  await expect(page.locator("footer").getByRole("link", { name: "用語集" })).toHaveAttribute("href", "/sc/glossary");
+  await page.goto("/sc/articles");
   await page.getByTestId("article-list-glossary").getByRole("link").click();
   await expect(page).toHaveURL(/\/glossary$/);
 });
