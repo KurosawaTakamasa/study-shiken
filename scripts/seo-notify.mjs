@@ -37,7 +37,7 @@
 const ORIGINS = {
   portal: "https://study-shiken.com",
   fe: "https://fe.study-shiken.com",
-  aif: "https://aif.study-shiken.com",
+  aif: "https://study-shiken.com/aif",
   joho1: "https://joho1.study-shiken.com",
   bio: "https://bio.study-shiken.com",
   clf: "https://study-shiken.com/clf", // 2026-12-20 に clf.study-shiken.com から移した（住所の頭の下。鍵のファイルも /clf/ の下にある）

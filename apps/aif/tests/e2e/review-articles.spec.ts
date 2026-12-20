@@ -24,7 +24,7 @@ const SHOT_DIR = process.env.REVIEW_SHOT_DIR;
  * @param page ブラウザのページ
  */
 async function submitBlank(page: Page) {
-  await page.goto(`/sets/${EXAM}-p1-01`);
+  await page.goto(`/aif/sets/${EXAM}-p1-01`);
   await page.getByRole("button", { name: "練習を始める" }).click();
   await expect(page.getByTestId("question")).toBeVisible();
   await page.getByRole("button", { name: "提出する", exact: true }).click();

@@ -33,6 +33,8 @@
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+// 静的なファイルは、住所の頭（/aif）の下に置かれる（2026-12-21。docs/spec/23-path-migration.md）
+import { withBasePath } from "@study-shiken/ui/base-path";
 
 import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
@@ -100,7 +102,7 @@ async function loadFont(fileName: string): Promise<ArrayBuffer> {
     const { env } = await getCloudflareContext({ async: true });
     const assets = (env as { ASSETS?: AssetsFetcher }).ASSETS;
     if (!assets) throw new Error("静的なファイルの置き場所（ASSETS）につなぐ口がありません");
-    const res = await assets.fetch(new Request(`https://assets.local/${FONT_PATH}/${fileName}`));
+    const res = await assets.fetch(new Request(`https://assets.local${withBasePath(`/${FONT_PATH}/${fileName}`)}`));
     if (!res.ok) throw new Error(`OGP 画像のフォントが読めません（${fileName}：${res.status}）`);
     return res.arrayBuffer();
   }

@@ -16,7 +16,7 @@
 import { expect, test, type APIRequestContext } from "@playwright/test";
 
 /** 本番の URL（src/lib/brand.ts の SITE_ORIGIN と同じ） */
-const ORIGIN = "https://aif.study-shiken.com";
+const ORIGIN = "https://study-shiken.com/aif";
 /** 検索結果の題名の幅の上限（src/lib/seo.ts の SEARCH_TITLE_MAX_WIDTH と同じ） */
 const TITLE_MAX_WIDTH = 33;
 /** 人ごとのページ（検索に載せない） */
@@ -40,7 +40,7 @@ function meta(head: string, key: string): string | undefined {
 
 /** sitemap.xml に載っているページのパスの一覧 */
 async function sitemapPaths(request: APIRequestContext): Promise<string[]> {
-  const res = await request.get("/sitemap.xml");
+  const res = await request.get("/aif/sitemap.xml");
   expect(res.status()).toBe(200);
   const xml = await res.text();
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(ORIGIN, "") || "/");
@@ -54,7 +54,7 @@ test("sitemap.xml のすべてのページに、題名・説明・正規の URL�
   const descriptions = new Map<string, string>();
 
   for (const path of paths) {
-    const res = await request.get(path);
+    const res = await request.get(path === "/" ? "/aif" : `/aif${path}`); // 住所の頭 /aif を付けて開く（2026-12-21）
     expect(res.status(), path).toBe(200);
     const html = await res.text();
     const head = html.split("</head>")[0];
@@ -72,7 +72,7 @@ test("sitemap.xml のすべてのページに、題名・説明・正規の URL�
     descriptions.set(description, path);
 
     /*
-      トップだけは、Next.js が「https://aif.study-shiken.com」（最後の / なし）と書き、sitemap.xml は「…/」と書く。
+      トップだけは、Next.js が「https://study-shiken.com/aif」（最後の / なし）と書き、sitemap.xml は「…/」と書く。
       URL の決まりでは、ドメインのあとが空なのと「/」は同じ URL なので、最後の / をそろえてから比べる。
     */
     const canonical = head.match(/<link rel="canonical" href="([^"]*)"/)?.[1]?.replace(/\/$/, "");
@@ -98,7 +98,7 @@ test("人ごとのページは noindex で、sitemap.xml に載っていない",
   const paths = await sitemapPaths(request);
   for (const path of PRIVATE_PATHS) {
     expect(paths, `${path} が sitemap.xml にある`).not.toContain(path);
-    const html = await (await request.get(path)).text();
+    const html = await (await request.get(`/aif${path}`)).text();
     expect(meta(html.split("</head>")[0], "robots") ?? "", `${path} の robots`).toContain("noindex");
   }
   // 見直し（/result/…）は1つも載せない
@@ -109,8 +109,8 @@ test("回の開始画面は noindex, follow で、sitemap.xml に載っていな
   const paths = await sitemapPaths(request);
   expect(paths.some((p) => p.startsWith("/sets/")), "回の開始画面が sitemap.xml にある").toBe(false);
   // 一覧（/mock）の最初の回のリンクを開き、robots を確かめる（回の ID をここに書き写さないため）
-  const mock = await (await request.get("/mock")).text();
-  const setPath = mock.match(/href="(\/sets\/[^"]+)"/)?.[1];
+  const mock = await (await request.get("/aif/mock")).text();
+  const setPath = mock.match(/href="(\/aif\/sets\/[^"]+)"/)?.[1]; // リンクには住所の頭 /aif が付いている
   expect(setPath, "/mock に回へのリンクがある").toBeTruthy();
   const head = (await (await request.get(setPath!)).text()).split("</head>")[0];
   expect(meta(head, "robots") ?? "", `${setPath} の robots`).toBe("noindex, follow");
@@ -124,17 +124,17 @@ test("知らない URL・知らない回・知らない記事は、HTTP の番�
   */
   const paths = ["/no-such-page", "/articles/no-such-article", ...(process.env.E2E_BASE_URL ? ["/sets/no-such-set"] : [])];
   for (const path of paths) {
-    const res = await request.get(path);
+    const res = await request.get(path === "/" ? "/aif" : `/aif${path}`); // 住所の頭 /aif を付けて開く（2026-12-21）
     expect(res.status(), path).toBe(404);
     expect(await res.text()).toContain("ページが見つかりません");
   }
 });
 
 test("robots.txt が sitemap.xml の場所を伝え、SNS のカードの画像が 200 で返る", async ({ request }) => {
-  const robots = await (await request.get("/robots.txt")).text();
+  const robots = await (await request.get("/aif/robots.txt")).text();
   expect(robots).toContain(`Sitemap: ${ORIGIN}/sitemap.xml`);
   for (const path of ["/opengraph-image", "/twitter-image"]) {
-    const res = await request.get(path);
+    const res = await request.get(path === "/" ? "/aif" : `/aif${path}`); // 住所の頭 /aif を付けて開く（2026-12-21）
     expect(res.status(), path).toBe(200);
     expect(res.headers()["content-type"]).toContain("image/png");
   }

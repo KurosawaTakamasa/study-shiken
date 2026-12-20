@@ -59,7 +59,7 @@ async function marked(page: Page): Promise<boolean> {
 }
 
 test("いちばん上で下へ引っぱって離すと、読み込み直す", async ({ page }) => {
-  await page.goto("/");
+  await page.goto(("/aif"));
   await mark(page);
   const loaded = page.waitForEvent("load");
   await pull(page, 160);
@@ -68,7 +68,7 @@ test("いちばん上で下へ引っぱって離すと、読み込み直す", as
 });
 
 test("引っぱりが足りないとき・横に動かしたときは、読み込み直さない", async ({ page }) => {
-  await page.goto("/");
+  await page.goto(("/aif"));
   await mark(page);
   await pull(page, 40); // 足りない
   await pull(page, 60, 200); // 横の動きのほうが大きい
@@ -82,7 +82,7 @@ test("解いている途中は確認が出る。やめると残り、更新す�
     dialogs.push(d.type());
     await d.accept();
   });
-  await page.goto("/sets/aif-p1-01");
+  await page.goto("/aif/sets/aif-p1-01");
   await page.getByRole("button", { name: "練習を始める" }).click();
   await expect(page.getByTestId("question")).toBeVisible();
   await page.getByTestId("question").getByRole("button").first().click(); // 1問選んでおく
@@ -114,7 +114,7 @@ test("解いている途中は確認が出る。やめると残り、更新す�
 });
 
 test("問題一覧の板が開いているあいだは、引っぱっても反応しない", async ({ page }) => {
-  await page.goto("/sets/aif-p1-01");
+  await page.goto("/aif/sets/aif-p1-01");
   await page.getByRole("button", { name: "練習を始める" }).click();
   await expect(page.getByTestId("question")).toBeVisible();
   await page.getByRole("button", { name: "一覧", exact: true }).click();

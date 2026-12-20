@@ -58,7 +58,7 @@ import { SUB_CATEGORY_LABELS, type SubCategory } from "./types/question";
  */
 export const DEFAULT_ORIGINS = {
   fe: FE_SITE_ORIGIN,
-  aif: "https://aif.study-shiken.com",
+  aif: "https://study-shiken.com/aif",
   // AWS 認定 CLF・SAA（AWS-7。docs/spec/13-aws-clf-saa.md 1章 Q2 で決めたドメイン）
   // 2026-12-20 に study-shiken.com/clf/ へ移した（docs/spec/23-path-migration.md の PM-2）
   clf: "https://study-shiken.com/clf",
@@ -295,7 +295,7 @@ export type AifInput = {
   attempts: readonly AttemptRecord[]; //  本人の受験（AifAttempt。並び順は問わない）
   history: readonly AifHistoryRow[]; //   本人の解答の記録（模擬試験・練習・1問ずつのすべて。AifAnswerHistory）
   sets: readonly Pick<AifSet, "id" | "mode" | "domain" | "number" | "title">[]; // 回の一覧（Lambda に同梱した aif-pool.json）
-  origin: string; //                      AWS AI のサイトの URL（例："https://aif.study-shiken.com"）
+  origin: string; //                      AWS AI のサイトの URL（例："https://study-shiken.com/aif"）
 };
 
 /**

@@ -198,7 +198,7 @@ test("SEO（2026-11-29）：トップに分野（比べる表は 2026-12-06 G-3 
   await expect(feRest).toHaveCount(1);
   await page.getByTestId("articles-ipa").locator("summary").click();
   await expect(feRest).toBeVisible();
-  await expect(page.locator('a[href="https://aif.study-shiken.com/articles/aif-overview"]')).toHaveCount(1);
+  await expect(page.locator('a[href="https://study-shiken.com/aif/articles/aif-overview"]')).toHaveCount(1);
   // 情報処理安全確保支援士の記事も、情報処理技術者試験の分野の中に並ぶ（2026-12-05）
   await expect(page.locator('a[href="https://study-shiken.com/sc/articles/sc-overview"]')).toHaveCount(1);
   // CLF・SAA の記事も、AWS 認定の分野の中に並ぶ（2026-12-03）

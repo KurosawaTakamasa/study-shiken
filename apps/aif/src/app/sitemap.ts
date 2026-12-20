@@ -15,7 +15,7 @@ const UPDATED = "2026-11-29";
 /** sitemap.xml の中身 */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: `${SITE_ORIGIN}/`, lastModified: UPDATED },
+    { url: SITE_ORIGIN, lastModified: UPDATED },
     { url: `${SITE_ORIGIN}/mock`, lastModified: UPDATED },
     { url: `${SITE_ORIGIN}/practice`, lastModified: UPDATED },
     { url: `${SITE_ORIGIN}/articles`, lastModified: ARTICLES.map((a) => a.updated).sort().at(-1) ?? UPDATED },

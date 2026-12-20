@@ -21,6 +21,7 @@ describe("newLocationFor", () => {
     expect(newLocationFor(new URL("https://sc.study-shiken.com/mock"))).toBe("https://study-shiken.com/sc/mock");
     expect(newLocationFor(new URL("https://gkentei.study-shiken.com/mock"))).toBe("https://study-shiken.com/gkentei/mock");
     expect(newLocationFor(new URL("https://python-jissen.study-shiken.com/mock"))).toBe("https://study-shiken.com/python-jissen/mock");
+    expect(newLocationFor(new URL("https://aif.study-shiken.com/mock"))).toBe("https://study-shiken.com/aif/mock");
   });
   it("知らないホストは null", () => {
     expect(newLocationFor(new URL("https://evil.example.com/"))).toBeNull();
