@@ -37,14 +37,15 @@ async function apiIsUp(): Promise<boolean> {
 }
 
 test("ゲストには、案内と入口のログインへのリンクだけが出る（戻り先はこのページの #account）", async ({ page, baseURL }) => {
-  await page.goto("/history");
+  await page.goto("/bio/history");
   const panel = page.getByTestId("account-sync");
   await expect(panel).toContainText("アカウントに保存（任意）");
   await expect(panel).toContainText("登録しなくても、今までどおり使えます");
   const href = await page.getByTestId("account-sync-login").getAttribute("href");
   const url = new URL(href!);
   expect(url.pathname).toBe("/login");
-  expect(url.searchParams.get("next")).toBe(`${new URL(baseURL!).origin}/history#account`);
+  // 戻り先には住所の頭（/bio）も入る（2026-12-21。入口のログインは「オリジン＋住所の頭」で戻ってよいかを確かめる）
+  expect(url.searchParams.get("next")).toBe(`${new URL(baseURL!).origin}/bio/history#account`);
   await expect(page.getByTestId("account-sync-save")).toHaveCount(0);
   await expect(page.getByTestId("account-sync-load")).toHaveCount(0);
   // ファイルの書き出し・読み込み（G-1）は、今までどおり使える
@@ -59,13 +60,13 @@ test("ログインして、保存 → 端末の記録を消す → 読み込む 
   await localSql(`DELETE FROM KyotsuRecord WHERE userId = (SELECT id FROM "user" WHERE email = ?)`, [user.email]);
 
   // ログイン（このサイトの /api/auth を通す。page.request の cookie はブラウザと共有される）
-  const res = await page.request.post("/api/auth/sign-in/email", {
+  const res = await page.request.post("/bio/api/auth/sign-in/email", {
     data: { email: user.email, password: user.password, rememberMe: true },
     headers: { origin },
   });
   expect(res.ok()).toBe(true);
 
-  await page.goto("/history");
+  await page.goto("/bio/history");
   await page.evaluate((seed) => {
     for (const [k, v] of Object.entries(seed)) window.localStorage.setItem(k, JSON.stringify(v));
   }, SEED);

@@ -1,5 +1,5 @@
 /*
-  共通テスト「情報Ⅰ」（joho1.study-shiken.com）を Cloudflare Workers で動かす設定（Cloudflare 移行の CF-8。入口・AWS AI と同じ形）。
+  共通テスト「情報Ⅰ」（study-shiken.com/joho1。2026-12-21 までは joho1.study-shiken.com）を Cloudflare Workers で動かす設定（Cloudflare 移行の CF-8。入口・AWS AI と同じ形）。
   OpenNext（@opennextjs/cloudflare）が Next.js のビルドの結果を、Worker 1つで動く形（.open-next/）に変えます。
     main   … Worker の入口のプログラム（OpenNext が作る）
     assets … 画像・CSS・OGP 画像のフォント（public/og-fonts）などの、そのまま配るファイル（OpenNext が .open-next/assets に集める）。
@@ -31,7 +31,16 @@
     2026-12-02 の切り替え（CF-10）で、Amplify（CloudFront）からつなぎ替えた。
     workers_dev: false … 本番の Worker を workers.dev の仮の URL では開けないようにする（同じページが2か所にあると、検索の評価が割れるため）
   */
-  "routes": [{ "pattern": "joho1.study-shiken.com", "custom_domain": true }],
+  /*
+    ■ 住所（2026-12-21 に study-shiken.com/joho1/ へ移した。docs/spec/23-path-migration.md の PM-4）
+    zone の Routes で、study-shiken.com/joho1 と study-shiken.com/joho1/* をこの Worker に回す。
+    study-shiken.com は入口の Worker の Custom Domain だが、同じホスト名なら Route のほうが先に使われる（Cloudflare の決まり）。
+    前の joho1.study-shiken.com（custom_domain）は外し、転送用の Worker（apps/redirect）につなぎ直した。
+  */
+  "routes": [
+    { "pattern": "study-shiken.com/joho1", "zone_name": "study-shiken.com" },
+    { "pattern": "study-shiken.com/joho1/*", "zone_name": "study-shiken.com" }
+  ],
   "workers_dev": false,
   /*
     env.dev … dev（確かめ用。CF-8）の Worker。npx opennextjs-cloudflare deploy --env dev で出す（package.json の deploy:dev）。

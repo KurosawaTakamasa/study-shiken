@@ -13,7 +13,7 @@ const PORTAL = expectedPortalOrigin();
 
 test("トップページが開ける", async ({ page }) => {
   // async / await ＝ 時間のかかる処理（ページの読み込みなど）が終わるのを待ってから次へ進む書き方
-  const response = await page.goto("/");
+  const response = await page.goto("/fe");
   expect(response?.ok()).toBe(true);
   await expect(page.locator("body")).toBeVisible();
 });
@@ -24,7 +24,7 @@ test("トップページが開ける", async ({ page }) => {
 */
 test("公開された画面では、開発用の問題プレビュー（/preview）が 404 になる", async ({ page }) => {
   test.skip(!process.env.E2E_BASE_URL, "手元の開発サーバーでは表示するため");
-  const response = await page.goto("/preview");
+  const response = await page.goto("/fe/preview");
   expect(response?.status()).toBe(404);
 });
 
@@ -38,7 +38,7 @@ test("公開された画面では、開発用の問題プレビュー（/preview
   （手元の開発サーバーから本物の入口のサイトへは移らない）。
 */
 test("フッターに、入口のサイト（試験を選ぶ）と、入口の利用規約・プライバシーポリシーへのリンクがある", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/fe");
   const footer = page.getByRole("contentinfo");
   await expect(footer.getByTestId("portal-link")).toHaveAttribute("href", PORTAL);
   await expect(footer.getByRole("link", { name: "利用規約" })).toHaveAttribute("href", `${PORTAL}/legal/terms`);
@@ -51,7 +51,7 @@ test("フッターに、入口のサイト（試験を選ぶ）と、入口の�
 test("今までの規約・ポリシーの URL（/legal/…）は、入口のサイトのページへ恒久的に転送される", async ({ request }) => {
   for (const name of ["terms", "privacy"]) {
     // maxRedirects: 0 ＝ 転送先へは移らず、転送の返事そのものを確かめる
-    const res = await request.get(`/legal/${name}`, { maxRedirects: 0 });
+    const res = await request.get(`/fe/legal/${name}`, { maxRedirects: 0 });
     expect(res.status()).toBe(308);
     expect(res.headers()["location"]).toBe(`https://study-shiken.com/legal/${name}`);
   }
@@ -66,9 +66,9 @@ test("今までの規約・ポリシーの URL（/legal/…）は、入口のサ
 */
 test("模擬試験・練習・セットの開始画面・擬似言語・今日の1問の一覧の本文に、解説記事へのリンクがある", async ({ page }) => {
   for (const path of ["/mock", "/practice", "/sets/mock-01", "/playground", "/q"]) {
-    await page.goto(path);
+    await page.goto(`/fe${path}`); // 住所の頭 /fe を付けて開く（2026-12-21）
     // href^="/articles/" ＝ 行き先が「/articles/」で始まるリンク（一覧 /articles ではなく、個々の記事）
-    const links = page.getByRole("main").locator('a[href^="/articles/"]');
+    const links = page.getByRole("main").locator('a[href^="/fe/articles/"]');
     await expect(links.first(), path).toBeVisible();
     // 開くと記事が出る（リンク切れでない）ことも、1本目で確かめる
     const href = await links.first().getAttribute("href");
@@ -87,7 +87,7 @@ test("模擬試験・練習・セットの開始画面・擬似言語・今日�
 */
 test("セットの開始画面は noindex で sitemap.xml になく、模擬試験・練習の一覧は検索に出す（SEO）", async ({ request }) => {
   const robotsMeta = async (path: string) => {
-    const html = await (await request.get(path)).text();
+    const html = await (await request.get(`/fe${path}`)).text(); // 住所の頭 /fe を付けて開く（2026-12-21）
     return html.match(/<meta name="robots" content="([^"]*)"/)?.[1] ?? null;
   };
   expect(await robotsMeta("/sets/mock-01")).toBe("noindex, follow");
@@ -95,7 +95,7 @@ test("セットの開始画面は noindex で sitemap.xml になく、模擬試�
   expect(await robotsMeta("/mock")).toBeNull();
   expect(await robotsMeta("/practice")).toBeNull();
 
-  const xml = await (await request.get("/sitemap.xml")).text();
+  const xml = await (await request.get("/fe/sitemap.xml")).text();
   expect(xml).not.toContain("/sets/");
   expect(xml).toMatch(/\/mock<\/loc>/);
   expect(xml).toMatch(/\/practice<\/loc>/);
@@ -104,7 +104,7 @@ test("セットの開始画面は noindex で sitemap.xml になく、模擬試�
 test("模擬試験・練習の一覧に、各回の内訳と選び方の説明がある", async ({ page }) => {
   for (const mode of ["mock", "practice"] as const) {
     const count = setsJson.sets.filter((s) => s.mode === mode).length;
-    await page.goto(`/${mode}`);
+    await page.goto(`/fe/${mode}`);
     // どの回のカードにも、内訳の文（「難易度は基礎◯問・…」）がある
     const features = page.getByTestId("set-feature");
     await expect(features).toHaveCount(count);
@@ -126,7 +126,7 @@ test("模擬試験・練習の一覧に、各回の内訳と選び方の説明�
 test("模擬試験の一覧：まだ解いていない最初の回を「次に解く回」として目立たせ、上にその回へのボタンを出す", async ({
   page,
 }) => {
-  await page.goto("/mock");
+  await page.goto("/fe/mock");
   // まだ1回も解いていないときは第1回に印が付き、ボタンは出さない（第1回はいちばん上にあるため）
   await expect(page.locator('[data-next="true"]')).toHaveAttribute("data-set-id", "mock-01");
   await expect(page.getByTestId("next-set-jump")).toHaveCount(0);
@@ -156,7 +156,7 @@ test("模擬試験の一覧：まだ解いていない最初の回を「次に�
 */
 test("スマホ幅（375px）のヘッダーで、メニューのボタンがロゴと同じ段に並ぶ", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto("/mock");
+  await page.goto("/fe/mock");
   const header = page.getByRole("banner");
   const logo = await header.getByRole("link", { name: /スタディしけん/ }).boundingBox();
   const menu = await header.getByRole("button", { name: "メニュー" }).boundingBox();
@@ -172,7 +172,7 @@ test("スマホ幅（375px）のヘッダーで、メニューのボタンがロ
   「登録なしで解ける」の案内は、ボタンのすぐ上の札の1か所だけ（2026-12-06 に、ボタンの下の「会員登録をしなくても…」の文は消した）。
 */
 test("トップのいちばん上のボタンが、まだ解いていない最初の模擬試験の回になる", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/fe");
   await expect(page.getByTestId("next-mock-button")).toHaveText("模擬試験 第1回を解く");
   await expect(page.getByTestId("home-facts")).toContainText("登録なしで解ける");
   // 「対応」の札（2026-12-06 H-2）：ヒーローの札と、「科目Bの試験の概要」の節の注・確認日・出典（IPA の公式のページ）
@@ -192,7 +192,7 @@ test("トップのいちばん上のボタンが、まだ解いていない最�
   await page.reload();
   const button = page.getByTestId("next-mock-button");
   await expect(button).toHaveText("模擬試験 第2回を解く");
-  await expect(button).toHaveAttribute("href", "/sets/mock-02");
+  await expect(button).toHaveAttribute("href", "/fe/sets/mock-02");
 });
 
 /*
@@ -208,7 +208,7 @@ test("主要公開ページ（/mock・/practice・/single・/playground・/artic
     ["/playground", "擬似言語をオンラインで実行（科目B・トレース表つき）"],
     ["/articles", "科目Bの解説記事"],
   ]) {
-    await page.goto(path);
+    await page.goto(`/fe${path}`); // 住所の頭 /fe を付けて開く（2026-12-21）
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", expectedTitle);
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", new RegExp(`${path}$`));
     await expect(page.getByRole("navigation", { name: "パンくず" })).toBeVisible();
@@ -225,14 +225,14 @@ test("主要公開ページ（/mock・/practice・/single・/playground・/artic
   見出し（h2「3つの出題モード」）は今までどおり残っている。
 */
 test("トップの出題モードは、模擬試験・練習・1問ずつのタブで切り替えられる", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/fe");
   await expect(page.getByRole("heading", { level: 2, name: "3つの出題モード" })).toBeVisible();
   const tabs = page.getByRole("tablist", { name: "出題の入口" });
   await expect(tabs.getByRole("tab")).toHaveText(["模擬試験", "練習", "1問ずつ"]);
   // はじめは模擬試験のパネル。回のリンクと、一覧への大きなボタンがある
   const mockPanel = page.locator('[data-tabpanel="mock"]');
-  await expect(mockPanel.getByRole("link", { name: "模擬試験 第1回" })).toHaveAttribute("href", "/sets/mock-01");
-  await expect(page.getByTestId("home-mode-mock")).toHaveAttribute("href", "/mock");
+  await expect(mockPanel.getByRole("link", { name: "模擬試験 第1回" })).toHaveAttribute("href", "/fe/sets/mock-01");
+  await expect(page.getByTestId("home-mode-mock")).toHaveAttribute("href", "/fe/mock");
   // 選んでいないパネルも HTML には入っている（hidden で隠しているだけ）
   await expect(page.getByTestId("home-mode-single")).toBeAttached();
   await expect(page.getByTestId("home-mode-single")).toBeHidden();
@@ -240,12 +240,12 @@ test("トップの出題モードは、模擬試験・練習・1問ずつのタ�
   await tabs.getByRole("tab", { name: "練習" }).click();
   await expect(page.locator('[data-tabpanel="practice"]').getByRole("link", { name: "練習 第1回" })).toHaveAttribute(
     "href",
-    "/sets/practice-01",
+    "/fe/sets/practice-01",
   );
 
   // キーボードの → で次のタブへ移る。1問ずつのパネルには、分野を選んだ状態で開くリンクがある
   await tabs.getByRole("tab", { name: "練習" }).press("ArrowRight");
   await expect(tabs.getByRole("tab", { name: "1問ずつ" })).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByRole("link", { name: "配列の問題" })).toHaveAttribute("href", "/single?sub=array");
-  await expect(page.getByTestId("home-mode-single")).toHaveAttribute("href", "/single");
+  await expect(page.getByRole("link", { name: "配列の問題" })).toHaveAttribute("href", "/fe/single?sub=array");
+  await expect(page.getByTestId("home-mode-single")).toHaveAttribute("href", "/fe/single");
 });

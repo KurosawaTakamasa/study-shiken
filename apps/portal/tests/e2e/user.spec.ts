@@ -50,10 +50,10 @@ const SAMPLE: PortalOverview = {
       pass: { unit: "点", value: 550, target: 600, basis: "recent-mocks", mockCount: 3, min: 500, max: 600 },
       weak: { label: "整列（ソート）", rate: 33 },
       next: [
-        { label: "苦手な「整列（ソート）」を1問ずつ解く", href: "https://fe.study-shiken.com/single?sub=sort" },
-        { label: "模擬試験 第3回を解く", href: "https://fe.study-shiken.com/mock/3" },
-        { label: "間違えた問題を解き直す", href: "https://fe.study-shiken.com/single?order=wrong" },
-        { label: "4つめ（出さない）", href: "https://fe.study-shiken.com/" },
+        { label: "苦手な「整列（ソート）」を1問ずつ解く", href: "https://study-shiken.com/fe/single?sub=sort" },
+        { label: "模擬試験 第3回を解く", href: "https://study-shiken.com/fe/mock/3" },
+        { label: "間違えた問題を解き直す", href: "https://study-shiken.com/fe/single?order=wrong" },
+        { label: "4つめ（出さない）", href: "https://study-shiken.com/fe/" },
       ],
     },
     {
@@ -130,7 +130,7 @@ test("ログインすると、マイページに連続学習日数と、勉強�
   await openRow(fe);
   /*
     リンク先は、基本情報のサイトのマイページ。サイトの URL は API の env の FE_ORIGIN で決まり、手元では http://localhost:3000 のはずですが、
-    2026-12-02 の時点の cf dev では FE_ORIGIN が空で届き、API が既定の本番の URL（https://fe.study-shiken.com）を使っています
+    2026-12-02 の時点の cf dev では FE_ORIGIN が空で届き、API が既定の本番の URL（https://study-shiken.com/fe）を使っています
     （apps/api/src/routes/portal.ts の originsOf）。どちらでも「基本情報のサイトの /mypage」であることを確かめます。
   */
   await expect(fe.getByRole("link", { name: /のマイページを見る$/ })).toHaveAttribute(
@@ -160,7 +160,7 @@ test("試験の行の並びと中身（サンプルのデータ）：合格の�
   // 「続きを解く」は、次にやることの1つめへ（読み上げでは、何を解くのかまで伝える）
   await expect(fe.getByRole("link", { name: "続きを解く：苦手な「整列（ソート）」を1問ずつ解く" })).toHaveAttribute(
     "href",
-    "https://fe.study-shiken.com/single?sub=sort",
+    "https://study-shiken.com/fe/single?sub=sort",
   );
   await openRow(fe);
   await expect(fe).toContainText("2026年11月28日");
@@ -172,8 +172,8 @@ test("試験の行の並びと中身（サンプルのデータ）：合格の�
   await expect(fe.getByTestId("weak")).toContainText("整列（ソート）（正答率 33%）");
   await expect(fe.getByRole("listitem").filter({ hasText: /解く|解き直す|出さない/ })).toHaveCount(3);
   // 「続きを解く：…」のリンクと区別するため exact で探す
-  await expect(fe.getByRole("link", { name: "模擬試験 第3回を解く", exact: true })).toHaveAttribute("href", "https://fe.study-shiken.com/mock/3");
-  await expect(fe.getByRole("link", { name: /のマイページを見る$/ })).toHaveAttribute("href", "https://fe.study-shiken.com/mypage");
+  await expect(fe.getByRole("link", { name: "模擬試験 第3回を解く", exact: true })).toHaveAttribute("href", "https://study-shiken.com/fe/mock/3");
+  await expect(fe.getByRole("link", { name: /のマイページを見る$/ })).toHaveAttribute("href", "https://study-shiken.com/fe/mypage");
 
   const aif = page.getByTestId("exam-card-aif");
   await openRow(aif);
@@ -203,7 +203,7 @@ test("どの試験もまだ勉強していなければ、試験を選ぶ案内�
   await login(page);
   const none = page.getByTestId("no-exams");
   await expect(none).toBeVisible();
-  await expect(none.getByRole("link", { name: "基本情報技術者試験 科目B" })).toHaveAttribute("href", "https://fe.study-shiken.com");
+  await expect(none.getByRole("link", { name: "基本情報技術者試験 科目B" })).toHaveAttribute("href", "https://study-shiken.com/fe");
   await expect(none.getByRole("link", { name: "AWS 認定 AI プラクティショナー" })).toHaveAttribute("href", "https://study-shiken.com/aif");
   await expect(page.getByTestId("exam-card-fe")).toHaveCount(0);
   // 勉強している試験がないので、次のステップも出ない

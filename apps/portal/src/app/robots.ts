@@ -26,7 +26,8 @@ import { SITE_ORIGIN } from "@/lib/brand";
   study-shiken.com/robots.txt は、このアプリ（入口）が出す1つだけなので、/clf/ などへ移した試験の sitemap.xml の場所もここで伝える。
   移した試験が増えたら、ここに足す
 */
-const MOVED_SITE_PATHS = ["/clf", "/aib", "/saa", "/sc", "/gkentei", "/python-jissen", "/aif"] as const;
+// 2026-12-21 の PM-4 で、基本情報・情報Ⅰ・生物を足した
+const MOVED_SITE_PATHS = ["/clf", "/aib", "/saa", "/sc", "/gkentei", "/python-jissen", "/aif", "/fe", "/joho1", "/bio"] as const;
 
 const IS_DEV_SITE = process.env.NEXT_PUBLIC_SITE_ENV === "dev";
 

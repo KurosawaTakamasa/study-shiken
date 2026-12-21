@@ -25,8 +25,15 @@ export const SITE_PUBLIC = true; // 2026-11-29 公開（開発者の指示）
 
 /** サイトの名前（すべての試験で共通） */
 export const SITE_NAME = "スタディしけん";
-/** このサイトの正規の URL（正規の URL・sitemap・robots.txt に使う） */
-export const SITE_ORIGIN = "https://joho1.study-shiken.com";
+/**
+ * このサイトの住所の頭（Next.js の basePath。next.config.ts が読む）。
+ * 2026-12-21 に joho1.study-shiken.com から study-shiken.com/joho1/ へ移した（docs/spec/23-path-migration.md の PM-4）。
+ * 古い住所は、転送用の Worker（apps/redirect）が 301 で新しい住所へ送る。ゲストの記録（localStorage）は、
+ * 新しい住所を初めて開いたときに、古い住所から写す（packages/ui/src/GuestDataMigration.tsx。layout.tsx に置いている）。
+ */
+export const BASE_PATH = "/joho1";
+/** このサイトの正規の URL（頭まで含める。正規の URL・sitemap・robots.txt に使う） */
+export const SITE_ORIGIN = `https://study-shiken.com${BASE_PATH}`;
 /** このアプリの名前（2026-11-29 開発者の決定） */
 export const APP_NAME = "共通テスト 情報Ⅰ 模試";
 /**

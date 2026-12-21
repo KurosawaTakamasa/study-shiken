@@ -15,16 +15,18 @@ vi.mock("server-only", () => ({}));
 
 describe("sitemapEntries", () => {
   it("公開の前（false）はトップだけ", () => {
-    expect(sitemapEntries(false).map((e) => e.url)).toEqual(["https://joho1.study-shiken.com/"]);
+    // トップは最後に / を付けない（2026-12-21 に study-shiken.com/joho1 へ移した。/joho1/ は /joho1 へ転送されるため）
+    expect(sitemapEntries(false).map((e) => e.url)).toEqual(["https://study-shiken.com/joho1"]);
   });
   it("公開のあと（true）は、用語・論点・記事を含むすべての公開ページ。記録とオフラインは載せない", () => {
     const urls = sitemapEntries(true).map((e) => e.url);
-    for (const p of ["/", "/mock", "/practice", "/words", "/words/cards", "/words/quiz", "/topics", "/articles"]) {
-      expect(urls).toContain(`https://joho1.study-shiken.com${p}`);
+    expect(urls).toContain("https://study-shiken.com/joho1");
+    for (const p of ["/mock", "/practice", "/words", "/words/cards", "/words/quiz", "/topics", "/articles"]) {
+      expect(urls).toContain(`https://study-shiken.com/joho1${p}`);
     }
-    for (const w of WORDS) expect(urls).toContain(`https://joho1.study-shiken.com/words/${w.slug}`);
-    for (const t of topicsWithPage()) expect(urls).toContain(`https://joho1.study-shiken.com/topics/${t.id}`);
-    for (const a of ARTICLES) expect(urls).toContain(`https://joho1.study-shiken.com/articles/${a.slug}`);
+    for (const w of WORDS) expect(urls).toContain(`https://study-shiken.com/joho1/words/${w.slug}`);
+    for (const t of topicsWithPage()) expect(urls).toContain(`https://study-shiken.com/joho1/topics/${t.id}`);
+    for (const a of ARTICLES) expect(urls).toContain(`https://study-shiken.com/joho1/articles/${a.slug}`);
     expect(urls.some((u) => u.includes("/record") || u.includes("/offline"))).toBe(false);
     expect(new Set(urls).size).toBe(urls.length); // 同じ URL を2回載せない
   });

@@ -1,14 +1,28 @@
 import type { NextConfig } from "next";
 
+import { BASE_PATH } from "./shared/brand";
+
 /** dev（確かめ用）の Worker へ出す組み立てかどうか（package.json の deploy:dev が NEXT_PUBLIC_SITE_ENV=dev を入れる） */
 const IS_DEV_SITE = process.env.NEXT_PUBLIC_SITE_ENV === "dev";
 
 const nextConfig: NextConfig = {
   /*
+    ■ 住所の頭（basePath。2026-12-21。docs/spec/23-path-migration.md の PM-4）
+    このサイトは study-shiken.com/fe/ にある。basePath を "/fe" にすると、Next.js が、ページ・/_next/ の部品・画像・
+    next/link のリンク・router の移動に、自動で "/fe" を付ける。Cloudflare では、study-shiken.com/fe と study-shiken.com/fe/* を
+    この Worker に回している（wrangler.jsonc の routes）。
+  */
+  basePath: BASE_PATH,
+  /*
     dev ブランチのビルドだけ、入口のサイトの URL を dev のものにする（src の brand の PORTAL_ORIGIN。2026-11-29）。
     AWS_BRANCH は Amplify Hosting がビルドのときに入れるブランチの名前。手元では入らないので、何も足さない。
   */
-  env: process.env.AWS_BRANCH === "dev" ? { NEXT_PUBLIC_PORTAL_ORIGIN: "https://dev.study-shiken.com" } : {},
+  // NEXT_PUBLIC_BASE_PATH … basePath と同じ値を、共通の部品（packages/ui/src/base-path.ts）にも渡す。
+  //   Next.js が自動で付けない場所（fetch("/api/…")、Service Worker の登録、manifest の URL、ゲストの記録の引き継ぎ）に、部品が自分で付けるため。
+  env: {
+    NEXT_PUBLIC_BASE_PATH: BASE_PATH,
+    ...(process.env.AWS_BRANCH === "dev" ? { NEXT_PUBLIC_PORTAL_ORIGIN: "https://dev.study-shiken.com" } : {}),
+  },
   /*
     共通の部品のパッケージ（packages/ui。中身は TypeScript のまま）を、このアプリのビルドで変換する指定（MX-4）。
     npm workspaces のパッケージは node_modules からリンクされるので、指定しないと Next.js が変換しない。
@@ -26,6 +40,8 @@ const nextConfig: NextConfig = {
     ■ 利用規約・プライバシーポリシーの引っ越し（2026-11-29。開発者の指示）
     規約とポリシーは、すべてのサイトで共通の文書として、入口のサイト（study-shiken.com）で管理することにしました。
     今までの URL（このアプリの /legal/terms・/legal/privacy）を開いた人を、入口のページへ転送します。
+    下の source には、Next.js が basePath を付けて /fe/legal/terms として扱う（2026-12-21。前の fe.study-shiken.com/legal/terms は、
+    転送用の Worker が study-shiken.com/fe/legal/terms へ送り、ここでさらに入口のページへ送る）。
     登録のときに同意したページへのリンクや、ほかのサイトからのリンク・検索の評価が切れないようにするためです。
     permanent: true ＝ 恒久的な転送（308）。検索エンジンに「こちらに引っ越した」と伝える。
   */
@@ -41,8 +57,8 @@ const nextConfig: NextConfig = {
     Cache-Control: no-cache, no-store, must-revalidate … ブラウザや途中のサーバーに sw.js を取っておかせない。
       新しい版を出したときに、利用者のブラウザが古い sw.js を使い続けないようにするためです。
     Content-Security-Policy … sw.js の中から読み込めるものを、このサイト自身（'self'）だけに絞る（よそのスクリプトを読み込ませない）。
-    Service-Worker-Allowed（受け持つ範囲を広げるヘッダー）は、sw.js をサイトのいちばん上（/sw.js）に置いていて、
-    受け持つ範囲も「/」なので、付けていません。
+    Service-Worker-Allowed（受け持つ範囲を広げるヘッダー）は、sw.js をサイトのいちばん上（/fe/sw.js）に置いていて、
+    受け持つ範囲も「/fe/」なので、付けていません。下の source の "/sw.js" には、Next.js が basePath を付けて /fe/sw.js として扱う。
   */
   async headers() {
     return [

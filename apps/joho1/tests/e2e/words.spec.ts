@@ -24,7 +24,7 @@ async function jsonLd(page: Page): Promise<Record<string, unknown>[]> {
 }
 
 test("カード：めくって「覚えた」「まだ」で進み、記録が端末に残る", async ({ page }) => {
-  await page.goto("/words/cards");
+  await page.goto("/joho1/words/cards");
   await expect(page.getByTestId("word-local-note")).toContainText("この端末のブラウザの中だけ");
   await page.getByRole("button", { name: /カードで覚える/ }).click();
   const term1 = await page.getByTestId("card-term").textContent();
@@ -50,7 +50,7 @@ test("カード：めくって「覚えた」「まだ」で進み、記録が�
 });
 
 test("4択：選ぶと正誤が出て、記録が残る。?topic= で範囲がその論点になる", async ({ page }) => {
-  await page.goto("/words/quiz?topic=A02");
+  await page.goto("/joho1/words/quiz?topic=A02");
   await expect(page.getByTestId("scope-name")).toContainText("A02");
   await page.getByRole("button", { name: "用語から意味を選ぶ" }).click();
   await page.getByRole("button", { name: /4択で確かめる/ }).click();
@@ -64,16 +64,16 @@ test("4択：選ぶと正誤が出て、記録が残る。?topic= で範囲が�
 });
 
 test("用語のページ：意味・出典・論点への道と、構造化データ・正規の URL・SNS の画像", async ({ page, request }) => {
-  await page.goto("/words/array");
+  await page.goto("/joho1/words/array");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("とは");
   await expect(page.getByTestId("word-meaning")).not.toBeEmpty();
   await expect(page.getByTestId("word-sources").getByRole("link").first()).toHaveAttribute("href", /^https:\/\//);
-  await expect(page.getByRole("link", { name: /^P01 / }).first()).toHaveAttribute("href", "/topics/P01");
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://joho1.study-shiken.com/words/array");
+  await expect(page.getByRole("link", { name: /^P01 / }).first()).toHaveAttribute("href", "/joho1/topics/P01");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://study-shiken.com/joho1/words/array");
 
   const ld = await jsonLd(page);
   const term = ld.find((x) => x["@type"] === "DefinedTerm");
-  expect(term?.inDefinedTermSet).toBe("https://joho1.study-shiken.com/words#termset");
+  expect(term?.inDefinedTermSet).toBe("https://study-shiken.com/joho1/words#termset");
   expect(ld.some((x) => x["@type"] === "BreadcrumbList")).toBe(true);
   expect(ld.some((x) => x["@type"] === "FAQPage")).toBe(true);
 
@@ -85,7 +85,7 @@ test("用語のページ：意味・出典・論点への道と、構造化デ�
 });
 
 test("用語集・論点・記事のページの構造化データ", async ({ page }) => {
-  await page.goto("/words");
+  await page.goto("/joho1/words");
   const set = (await jsonLd(page)).find((x) => x["@type"] === "DefinedTermSet") as Record<string, unknown> & {
     hasDefinedTerm: unknown[];
     publisher: { "@id": string };
@@ -94,18 +94,18 @@ test("用語集・論点・記事のページの構造化データ", async ({ pa
   // 入口のサイトの URL は、dev の Worker に当てるときは dev の入口になる（portal-origin.ts）
   expect(set.publisher["@id"]).toBe(`${expectedPortalOrigin()}/#organization`);
 
-  await page.goto("/topics/P01");
-  await expect(page.getByTestId("topic-words").getByRole("link").first()).toHaveAttribute("href", /^\/words\//);
+  await page.goto("/joho1/topics/P01");
+  await expect(page.getByTestId("topic-words").getByRole("link").first()).toHaveAttribute("href", /^\/joho1\/words\//);
   expect((await jsonLd(page)).some((x) => x["@type"] === "BreadcrumbList")).toBe(true);
 
-  await page.goto("/articles/joho1-overview");
+  await page.goto("/joho1/articles/joho1-overview");
   const types = (await jsonLd(page)).map((x) => x["@type"]);
   expect(types).toEqual(expect.arrayContaining(["Article", "BreadcrumbList", "FAQPage"]));
 });
 
 test("公開のあと（2026-11-29〜）：用語・論点・記事のページは検索に載せる（noindex がない）", async ({ page }) => {
   for (const path of ["/words", "/words/array", "/topics", "/topics/P01", "/articles", "/articles/joho1-overview"]) {
-    await page.goto(path);
+    await page.goto(path === "/" ? "/joho1" : `/joho1${path}`); // 住所の頭 /joho1 を付けて開く（2026-12-21）
     // robots のメタタグがないページもあるので、待たずに今ある分だけを読む（なければ空の文字）
     const robots = await page.evaluate(() => document.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "");
     expect(robots, path).not.toMatch(/noindex/);
@@ -118,10 +118,10 @@ test.describe("スマホ幅（375px）", () => {
   test("用語の画面・用語のページ・論点・記事が横にはみ出さない", async ({ page }) => {
     const noOverflow = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
     for (const path of ["/words", "/words/array", "/topics", "/topics/P01", "/articles/joho1-program-notation"]) {
-      await page.goto(path);
+      await page.goto(path === "/" ? "/joho1" : `/joho1${path}`); // 住所の頭 /joho1 を付けて開く（2026-12-21）
       expect(await noOverflow(), path).toBe(true);
     }
-    await page.goto("/words/cards");
+    await page.goto("/joho1/words/cards");
     expect(await noOverflow()).toBe(true);
     await page.getByRole("button", { name: /カードで覚える/ }).click();
     await page.getByRole("button", { name: "めくって意味を見る" }).click();
@@ -129,7 +129,7 @@ test.describe("スマホ幅（375px）", () => {
     // 答えのボタンは大きい（高さ 56px 以上。親指で押しやすく）
     const box = await page.getByRole("button", { name: "覚えた", exact: true }).boundingBox();
     expect(box!.height).toBeGreaterThanOrEqual(56);
-    await page.goto("/words/quiz");
+    await page.goto("/joho1/words/quiz");
     await page.getByRole("button", { name: /4択で確かめる/ }).click();
     expect(await noOverflow()).toBe(true);
   });

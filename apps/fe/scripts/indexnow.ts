@@ -7,7 +7,7 @@
   https://www.indexnow.org/documentation
 
   ■ 手順
-    1. 本番の sitemap.xml（https://fe.study-shiken.com/sitemap.xml）を読み、載っている URL をすべて集める
+    1. 本番の sitemap.xml（https://study-shiken.com/fe/sitemap.xml）を読み、載っている URL をすべて集める
     2. それを1回の POST で https://api.indexnow.org/indexnow に送る
   ■ ほかのサイト（2026-11-29）
     npm run seo:indexnow -- --all とすると、入口（study-shiken.com）・AWS AI（aif）・情報Ⅰ（joho1）・生物（bio）・CLF・SAA・AIB・情報処理安全確保支援士（sc）にも、
@@ -32,8 +32,8 @@ const ALL_ORIGINS = [
   SITE_ORIGIN,
   PORTAL_ORIGIN,
   "https://study-shiken.com/aif",
-  "https://joho1.study-shiken.com", // 2026-11-29 公開
-  "https://bio.study-shiken.com", // 2026-11-29 公開
+  "https://study-shiken.com/joho1", // 2026-11-29 公開。2026-12-21 に joho1.study-shiken.com から移した
+  "https://study-shiken.com/bio", // 2026-11-29 公開。2026-12-21 に bio.study-shiken.com から移した
   "https://study-shiken.com/clf", // 2026-12-03 公開。2026-12-20 に clf.study-shiken.com から移した
   "https://study-shiken.com/saa", // 2026-12-03 公開
   "https://study-shiken.com/aib", // 2026-12-03 公開（AI Business Strategist）
@@ -46,7 +46,7 @@ const KEY = "f423444a1372db4512438db7b12deb17";
 /**
  * 1つのサイトの sitemap.xml の URL を、IndexNow に送る。
  *
- * @param origin サイトの頭の URL（例：https://fe.study-shiken.com）
+ * @param origin サイトの頭の URL（例：https://study-shiken.com/fe）
  */
 async function submit(origin: string): Promise<void> {
   const sitemap = await (await fetch(`${origin}/sitemap.xml`)).text();

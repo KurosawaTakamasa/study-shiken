@@ -33,10 +33,10 @@ const SAMPLE: PortalOverview = {
       pass: { unit: "点", value: 550, target: 600, basis: "recent-mocks", mockCount: 3, min: 500, max: 600 },
       weak: { label: "整列（ソート）", rate: 33 },
       next: [
-        { label: "模擬試験 第3回を解く", href: "https://fe.study-shiken.com/mock/3" },
-        { label: "2つめ", href: "https://fe.study-shiken.com/2" },
-        { label: "3つめ", href: "https://fe.study-shiken.com/3" },
-        { label: "4つめ（出さない）", href: "https://fe.study-shiken.com/4" },
+        { label: "模擬試験 第3回を解く", href: "https://study-shiken.com/fe/mock/3" },
+        { label: "2つめ", href: "https://study-shiken.com/fe/2" },
+        { label: "3つめ", href: "https://study-shiken.com/fe/3" },
+        { label: "4つめ（出さない）", href: "https://study-shiken.com/fe/4" },
       ],
     },
     {
@@ -77,7 +77,7 @@ describe("OverviewView", () => {
     expect(html).toContain("整列（ソート）（正答率 <span");
     expect(html).toContain("3つめ");
     expect(html).not.toContain("4つめ（出さない）");
-    expect(html).toContain('href="https://fe.study-shiken.com/mypage"');
+    expect(html).toContain('href="https://study-shiken.com/fe/mypage"');
     // 次にやることがない試験（AWS AI）は、「続きを解く」がその試験のサイトの入口へ
     expect(html).toContain('href="https://study-shiken.com/aif"');
   });

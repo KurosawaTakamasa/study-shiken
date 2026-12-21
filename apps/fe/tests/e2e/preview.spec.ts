@@ -26,7 +26,7 @@ test("全問が表示され、エラーが出ない", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
 
-  await page.goto("/preview");
+  await page.goto("/fe/preview");
 
   await expect(page.locator("article[data-question-id]")).toHaveCount(bodyCount);
   expect(bodyCount).toBeGreaterThanOrEqual(135);
@@ -41,7 +41,7 @@ test("全問が表示され、エラーが出ない", async ({ page }) => {
 });
 
 test("解説を開くと、正解と選択肢ごとの解説が表示される", async ({ page }) => {
-  await page.goto("/preview");
+  await page.goto("/fe/preview");
   const first = page.locator("article[data-question-id]").first();
   await first.getByText("正解と解説").click();
   await expect(first.getByText("出題のねらい")).toBeVisible();
@@ -55,7 +55,7 @@ test("解説を開くと、正解と選択肢ごとの解説が表示される",
   （結果画面・1問ずつモードも同じ ExplanationView を使う）。
 */
 test("トレース表がある問題は、解説の中に表で表示される", async ({ page }) => {
-  await page.goto("/preview");
+  await page.goto("/fe/preview");
   // alg-0001 のトレース表：題「reverse({1, 2, 3, 4, 5}) の交換のようす」、見出し「i」「交換する要素番号」「交換後の data」
   const article = page.locator('article[data-question-id="alg-0001"]');
   await article.getByText("正解と解説").click();
@@ -67,7 +67,7 @@ test("トレース表がある問題は、解説の中に表で表示される",
 });
 
 test("トレース表がない問題には、トレース表の見出しを出さない", async ({ page }) => {
-  await page.goto("/preview");
+  await page.goto("/fe/preview");
   const article = page.locator('article[data-question-id="sec-0001"]');
   await article.getByText("正解と解説").click();
   await expect(article.getByText("出題のねらい")).toBeVisible();
@@ -76,7 +76,7 @@ test("トレース表がない問題には、トレース表の見出しを出�
 
 test("スマホ幅（375px）で、長いトレース表があってもページが横にはみ出さない", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto("/preview");
+  await page.goto("/fe/preview");
   // alg-0124 は列が多く、長いセル（51文字）もある表。表だけが横にスクロールすればよい
   const article = page.locator('article[data-question-id="alg-0124"]');
   await article.getByText("正解と解説").click();
@@ -104,7 +104,7 @@ test("スマホ幅（375px）で、問題文と選択肢ごとの解説の長い
   // sec-0048 は、問題文の枠と選択肢カの解説に、空白のない長いパス（"/srv/map/public/" など）がある。
   // 結果画面・1問ずつモードも同じ部品なので、ここで直っていれば、どの画面でもはみ出さない
   await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto("/preview");
+  await page.goto("/fe/preview");
   const article = page.locator('article[data-question-id="sec-0048"]');
   await article.getByText("正解と解説").click();
   // 同じパスは問題文の表にもあるので、解説が開いたことは見出しで確かめる

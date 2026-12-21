@@ -51,7 +51,7 @@ async function marked(page: Page): Promise<boolean> {
 }
 
 test("いちばん上で下へ引っぱって離すと、読み込み直す", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/fe");
   await mark(page);
   const loaded = page.waitForEvent("load");
   await pull(page, 160);
@@ -65,7 +65,7 @@ test("解答画面では確認が出る。やめると残り、更新すると�
     dialogs.push(d.type());
     await d.accept();
   });
-  await page.goto("/sets/practice-01");
+  await page.goto("/fe/sets/practice-01");
   await page.getByRole("button", { name: "開始する" }).click();
   await expect(page).toHaveURL(/\/exam\//);
   const choice = page.getByRole("button", { name: "ア", exact: true });

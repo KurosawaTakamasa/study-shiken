@@ -15,7 +15,7 @@ export default defineConfig({
     ? undefined
     : {
         command: "npm run dev",
-        url: "http://localhost:3003",
+        url: "http://localhost:3003/joho1", // 住所の頭（basePath）/joho1 の下で動く（2026-12-21。docs/spec/23-path-migration.md）
         reuseExistingServer: true,
         timeout: 120_000,
       },

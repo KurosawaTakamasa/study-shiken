@@ -2,7 +2,7 @@
   ================================================================
   画面の Worker から API の Worker へ、リクエストを取り次ぐ（Cloudflare 移行の CF-6。サーバー側だけで使う）
   ================================================================
-  ブラウザは、いま開いているサイトの /api/… を呼びます（例：https://fe.study-shiken.com/api/v1/getSet）。
+  ブラウザは、いま開いているサイトの /api/… を呼びます（例：https://study-shiken.com/fe/api/v1/getSet）。
   各アプリの src/app/api/[...path]/route.ts がこの関数を呼び、API の Worker（apps/api）へ取り次ぎます。
 
     /api/v1/<操作の名前>  → API の /v1/<操作の名前>（POST だけ）

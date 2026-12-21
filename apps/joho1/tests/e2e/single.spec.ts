@@ -74,7 +74,7 @@ test("1問ずつ：解答の前に正解は届かず、3問解くと記録のペ
     if (r.request().method() === "POST") posts.push(await r.text().catch(() => ""));
   });
 
-  await page.goto("/single");
+  await page.goto("/joho1/single");
   // 1. 開いただけでは読み込まない
   await expect(page.getByTestId("single-setup")).toBeVisible();
   await expect(page.getByTestId("single-setup-counts")).toContainText(`この範囲の問題 ${TOTAL}問`);
@@ -140,7 +140,7 @@ test("分野をチェックの枠で選ぶ：何も選ばないと開始でき�
   const start = page.getByRole("button", { name: "開始する" });
 
   // ?area= がなければ、すべての分野を選んだ状態。各分野の問題の数も出る
-  await page.goto("/single");
+  await page.goto("/joho1/single");
   for (const n of [1, 2, 3, 4]) await expect(box(n)).toBeChecked();
   await expect(page.locator('[data-check-tiles="single-areas"]')).toContainText(/分野\(1\) 情報社会の問題解決\d+問/);
 
@@ -154,12 +154,12 @@ test("分野をチェックの枠で選ぶ：何も選ばないと開始でき�
   await expect(page.getByTestId("single-start-note")).toHaveCount(0);
 
   // 今までの形（?area=3）：その分野だけ
-  await page.goto("/single?area=3");
+  await page.goto("/joho1/single?area=3");
   await expect(box(3)).toBeChecked();
   for (const n of [1, 2, 4]) await expect(box(n)).not.toBeChecked();
 
   // 複数（?area=1,3）：2つの分野。開始して終了すると、結果に2つの分野が出る
-  await page.goto("/single?area=1,3");
+  await page.goto("/joho1/single?area=1,3");
   for (const n of [1, 3]) await expect(box(n)).toBeChecked();
   for (const n of [2, 4]) await expect(box(n)).not.toBeChecked();
   await start.click();
@@ -176,7 +176,7 @@ test("未解答の問題の順番：おすすめ順・未解答だけのとき�
   const order = (id: string) => page.locator(`input[name="single-order"][value="${id}"]`);
 
   // 既定：おすすめ順で、選択が出て「順番どおり」
-  await page.goto("/single");
+  await page.goto("/joho1/single");
   await expect(order("recommended")).toBeChecked();
   await expect(choice).toBeVisible();
   await expect(inOrder).toBeChecked();
@@ -196,7 +196,7 @@ test("未解答の問題の順番：おすすめ順・未解答だけのとき�
   await page.getByRole("button", { name: "終了する" }).click();
 
   // URL の ?shuffle=1 でランダムを選んでおける
-  await page.goto("/single?order=unanswered&shuffle=1");
+  await page.goto("/joho1/single?order=unanswered&shuffle=1");
   await expect(order("unanswered")).toBeChecked();
   await expect(random).toBeChecked();
   // 選び直せる（画面が操作できる状態になったことも、ここで確かめる）
@@ -218,16 +218,16 @@ test("未解答の問題の順番：おすすめ順・未解答だけのとき�
   expect(await card.getAttribute("data-qid")).not.toBe(firstInOrder);
 
   // 知らない値は「順番どおり」。選べない出し方（間違えただけ）なら、?shuffle=1 でも選択は出ない
-  await page.goto("/single?order=unanswered&shuffle=yes");
+  await page.goto("/joho1/single?order=unanswered&shuffle=yes");
   await expect(inOrder).toBeChecked();
-  await page.goto("/single?order=wrong&shuffle=1");
+  await page.goto("/joho1/single?order=wrong&shuffle=1");
   await expect(choice).toHaveCount(0);
 });
 
 test("記録がなければ、記録のページに案内と1問ずつへのリンクが出る", async ({ page }) => {
-  await page.goto("/record");
-  await expect(page.getByTestId("single-record-empty").getByRole("link", { name: "1問ずつ解く" })).toHaveAttribute("href", "/single");
-  await page.goto("/single?order=unanswered");
+  await page.goto("/joho1/record");
+  await expect(page.getByTestId("single-record-empty").getByRole("link", { name: "1問ずつ解く" })).toHaveAttribute("href", "/joho1/single");
+  await page.goto("/joho1/single?order=unanswered");
   await expect(page.getByRole("radio", { name: /未解答の問題だけ/ })).toBeChecked();
 });
 
@@ -236,7 +236,7 @@ test.describe("スマホ幅（375px）", () => {
 
   test("1問ずつの画面と記録のページが横にはみ出さない", async ({ page }) => {
     const noOverflow = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
-    await page.goto("/single");
+    await page.goto("/joho1/single");
     expect(await noOverflow()).toBe(true);
     await page.getByRole("button", { name: "開始する" }).click();
     await expect(page.getByTestId("question")).toBeVisible();
@@ -245,7 +245,7 @@ test.describe("スマホ幅（375px）", () => {
     expect(await noOverflow()).toBe(true);
     await page.getByRole("button", { name: "終了する" }).click();
     expect(await noOverflow()).toBe(true);
-    await page.goto("/record");
+    await page.goto("/joho1/record");
     await expect(page.getByTestId("single-record-stats")).toBeVisible();
     expect(await noOverflow()).toBe(true);
   });

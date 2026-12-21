@@ -27,6 +27,8 @@
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+// withBasePath ＝ 住所の頭（/fe）を付ける関数（2026-12-21。docs/spec/23-path-migration.md）
+import { withBasePath } from "@study-shiken/ui/base-path";
 
 /** フォントのファイルを置いたフォルダ（public の中。URL では /og-fonts/…） */
 const FONT_PATH = "og-fonts";
@@ -64,7 +66,8 @@ async function loadFont(fileName: string): Promise<ArrayBuffer> {
     const { env } = await getCloudflareContext({ async: true });
     const assets = (env as { ASSETS?: AssetsFetcher }).ASSETS;
     if (!assets) throw new Error("静的なファイルの置き場所（ASSETS）につなぐ口がありません");
-    const res = await assets.fetch(new Request(`https://assets.local/${FONT_PATH}/${fileName}`));
+    // 静的なファイルは、住所の頭（/fe）の下に置かれる（2026-12-21。docs/spec/23-path-migration.md）
+    const res = await assets.fetch(new Request(`https://assets.local${withBasePath(`/${FONT_PATH}/${fileName}`)}`));
     if (!res.ok) throw new Error(`画像のフォントが読めません（${fileName}：${res.status}）`);
     return res.arrayBuffer();
   }

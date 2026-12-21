@@ -27,7 +27,8 @@ const UPDATED = "2026-11-29";
  */
 export function sitemapEntries(): MetadataRoute.Sitemap {
   return [
-    { url: `${SITE_ORIGIN}/`, lastModified: UPDATED },
+    // トップは最後に / を付けない（住所の頭の下では /bio/ が /bio へ転送されるため。2026-12-21）
+    { url: SITE_ORIGIN, lastModified: UPDATED },
     { url: `${SITE_ORIGIN}/mock`, lastModified: UPDATED },
     { url: `${SITE_ORIGIN}/practice`, lastModified: UPDATED },
     ...loadSets().map((s) => ({ url: `${SITE_ORIGIN}/sets/${s.id}`, lastModified: UPDATED })),

@@ -79,12 +79,21 @@ export const CONTACT_EMAIL = "support@study-shiken.com";
 export const NOREPLY_EMAIL = "noreply@study-shiken.com";
 
 /**
+ * このサイトの住所の頭（Next.js の basePath。next.config.ts が読む）。
+ * 2026-12-21 に fe.study-shiken.com から study-shiken.com/fe/ へ移した（docs/spec/23-path-migration.md の PM-4）。
+ * 古い住所は、転送用の Worker（apps/redirect）が 301 で新しい住所へ送る。ゲストの記録（localStorage の "kamokub:…"）は、
+ * 新しい住所を初めて開いたときに、古い住所から写す（packages/ui/src/GuestDataMigration.tsx。src/app/layout.tsx に置いている）。
+ */
+export const BASE_PATH = "/fe";
+
+/**
  * 本番のサイトの URL（M7。2026-11-10 開発者が決定）。
+ * 2026-12-21 から、住所の頭まで含めた https://study-shiken.com/fe（最後に / を付けない。docs/spec/23-path-migration.md の PM-4）。
  * ほかの試験のアプリも同じドメインに載せる予定なので、試験ごとにサブドメインを分ける（基本情報技術者試験＝fe）。
  * ルートの study-shiken.com は、将来の試験の一覧のページのために空けている。
  * 使う場所：管理者へのメールや X の投稿に書くリンク（amplify/backend.ts の APP_ORIGINS）、sitemap.xml など。
  */
-export const SITE_ORIGIN = "https://fe.study-shiken.com";
+export const SITE_ORIGIN = "https://study-shiken.com/fe";
 
 /** 入口のサイト（試験を選ぶページ。2026-11-29。各試験のアプリのフッターからリンクする） */
 /*

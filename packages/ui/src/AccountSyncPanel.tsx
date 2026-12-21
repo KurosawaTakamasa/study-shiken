@@ -153,6 +153,8 @@ export function AccountSyncPanel({
     /*
       ログインのあとに戻ってくる先（このページの #id）。この枝はブラウザでログイン状態を確かめたあとにだけ通るので、window を使える。
       ?・# の後ろ（検索の条件など）は入れない（戻り先の URL を短く、決まった形にするため）
+      pathname には住所の頭も入っている（2026-12-21 から、例："https://study-shiken.com/joho1/record#account"）。
+      入口のログイン画面は、この「オリジン＋住所の頭」で戻ってよいサイトかを確かめる（apps/portal/src/lib/safe-next.ts の CROSS_SITE_BASES）
     */
     const back = `${window.location.origin}${window.location.pathname}#${id}`;
     return (

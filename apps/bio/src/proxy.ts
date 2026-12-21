@@ -97,7 +97,14 @@ export function isKnownPath(pathname: string): boolean {
  */
 export function proxy(request: NextRequest): NextResponse {
   if (isKnownPath(request.nextUrl.pathname)) return NextResponse.next();
-  return NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url));
+  /*
+    request.nextUrl.clone() で今の URL を写し、道だけを 404 の画面に替える。
+    こうすると、住所の頭（basePath の "/bio"）が自動で付いたままになる（new URL(道, request.url) だと頭が落ち、
+    study-shiken.com/__unknown-page という、入口のサイトの道になってしまう。docs/spec/23-path-migration.md）
+  */
+  const notFound = request.nextUrl.clone();
+  notFound.pathname = NOT_FOUND_PATH;
+  return NextResponse.rewrite(notFound);
 }
 
 /*

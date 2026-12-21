@@ -123,7 +123,16 @@ export function proxy(request: NextRequest): NextResponse {
   const [, kind = "", id = ""] = request.nextUrl.pathname.split("/");
   const known = kind === "sets" ? SET_IDS.has(id) : kind === "share" ? isShareId(id) : PUBLIC_SNS_IDS.has(id);
   // 知らない ID は、ページを作らせずに 404 の画面の中身を返す（ファイル先頭の「知らない ID」の説明）
-  if (!known) return NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url));
+  if (!known) {
+    /*
+      request.nextUrl.clone() で今の URL を写し、道だけを 404 の画面に替える。
+      こうすると、住所の頭（basePath の "/fe"）が自動で付いたままになる（new URL(道, request.url) だと頭が落ち、
+      study-shiken.com/__unknown-page という、入口のサイトの道になってしまう。docs/spec/23-path-migration.md）
+    */
+    const notFound = request.nextUrl.clone();
+    notFound.pathname = NOT_FOUND_PATH;
+    return NextResponse.rewrite(notFound);
+  }
   // 回・シェアのページには、ほかに手を加えることはない
   if (kind !== "q") return NextResponse.next();
 

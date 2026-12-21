@@ -24,6 +24,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+// withBasePath ＝ 住所の頭（/fe）を付ける関数。ふつうの <img> には Next.js が頭を付けないため（2026-12-21）
+import { withBasePath } from "@study-shiken/ui/base-path";
+
 import { SITE_NAME } from "../../../../shared/brand";
 import { correctRate, SHARE_IMAGE_SIZE, SHARE_MODE_LABEL, shareHeadline } from "../../../../shared/share-card";
 import { LinkButton } from "@/components/ui/Button";
@@ -94,7 +97,7 @@ async function ShareCardView({ shareId }: { shareId: string }) {
       */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={`/share/${shareId}/image`}
+        src={withBasePath(`/share/${shareId}/image`)}
         width={SHARE_IMAGE_SIZE.width}
         height={SHARE_IMAGE_SIZE.height}
         alt={`結果カード。${shareHeadline(card)}、正答率${correctRate(card.correctCount, card.total)}%`}
