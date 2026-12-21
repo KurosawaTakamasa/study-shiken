@@ -1,0 +1,16 @@
+{
+  "id": "dva-0386",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "ビルドログ（ビルドのデバッグ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ローカル環境では通るテストが，CodeBuild の pre_build フェーズの後だけで失敗します。ビルドログだけでは原因が分からないため，ビルドの途中でコンテナの中に入り，ファイルや環境変数を直接確認したいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "buildspec に codebuild-breakpoint を入れ，Session Manager でビルド環境に接続する。",
+    "ビルドプロジェクトにキーペアを設定し，ビルドホストに SSH で接続する。",
+    "ビルドのタイムアウトを延ばし，buildspec に sleep を入れて，その間にログを確認する。",
+    "CloudWatch Logs へのログ出力を有効にする。"
+  ],
+  "answerCount": 1
+}

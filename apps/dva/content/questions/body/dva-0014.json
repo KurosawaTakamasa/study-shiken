@@ -1,0 +1,16 @@
+{
+  "id": "dva-0014",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "再試行モード",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "あるバッチアプリケーションは，1つのDynamoDBテーブルに対して大量の書き込みを行います。スロットリングが頻発しますが，処理が多少遅くなることは許容されます。AWS SDKの再試行の設定として最も適切なものはどれですか。",
+  "choices": [
+    "retry_modeをlegacyに設定する",
+    "retry_modeをadaptiveに設定する",
+    "retry_modeをstandardにし，max_attemptsを1にする",
+    "再試行を無効にし，アプリケーションで例外を発生させて処理を止める"
+  ],
+  "answerCount": 1
+}

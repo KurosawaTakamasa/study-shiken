@@ -1,0 +1,16 @@
+{
+  "id": "dva-0143",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "Cognitoユーザープール（Cognito IDプール）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は写真共有モバイルアプリを開発しています。ユーザーはメールアドレスとパスワードでサインアップ・サインインし，サインイン後はアプリから直接 Amazon S3 バケットに写真をアップロードします。アプリにはAWSの長期的なアクセスキーを埋め込みたくありません。この要件を満たす構成はどれですか。",
+  "choices": [
+    "Amazon Cognito ユーザープールで認証し，取得したIDトークンを Amazon Cognito IDプールで一時的なAWS認証情報に交換して S3 にアクセスする",
+    "Amazon Cognito ユーザープールだけを使い，発行されたアクセストークンを S3 の PutObject リクエストに Authorization ヘッダーとして付ける",
+    "Amazon Cognito IDプールだけを使い，ゲスト（未認証）IDにS3への書き込み権限を付与する",
+    "ユーザーごとにIAMユーザーを作成し，そのアクセスキーをサインイン時にアプリへ配布する"
+  ],
+  "answerCount": 1
+}

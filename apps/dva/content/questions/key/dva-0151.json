@@ -1,0 +1,107 @@
+{
+  "id": "dva-0151",
+  "answer": [
+    "A"
+  ],
+  "explanation": "aws:MultiFactorAuthPresent キーはMFAで取得した一時的な認証情報にだけ含まれ，IAMユーザーやルートユーザーの長期的なアクセスキーには含まれません。GetSessionToken にMFAデバイスのシリアル番号（または仮想デバイスのARN）とTOTPコードを渡して一時的な認証情報を取得し，その認証情報でAPIを呼び出します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "aws:MultiFactorAuthPresent キーはMFAで取得した一時的な認証情報にだけ含まれ，IAMユーザーやルートユーザーの長期的なアクセスキーには含まれません。GetSessionToken にMFAデバイスのシリアル番号（または仮想デバイスのARN）とTOTPコードを渡して一時的な認証情報を取得し，その認証情報でAPIを呼び出します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0151.svg",
+      "alt": "図：［CLI：開発者のCLI →（長期キー＋MFAコード）→ STS GetSessionToken →（MFA情報付き）→ 一時認証情報 →（条件を満たして許可）→ EC2 StopInstances］",
+      "caption": "MFA付き一時認証情報の取得"
+    },
+    {
+      "t": "table",
+      "head": [
+        "認証情報",
+        "MFA情報",
+        "Bool 条件の結果"
+      ],
+      "rows": [
+        [
+          "IAMユーザーの長期アクセスキー",
+          "キーが存在しない",
+          "一致しない（拒否）"
+        ],
+        [
+          "MFA付き GetSessionToken の一時認証情報",
+          "true",
+          "一致（許可）"
+        ]
+      ],
+      "caption": "認証情報の種類と aws:MultiFactorAuthPresent"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（get-session-token に …）",
+          "◯",
+          "MFA付きで取得した一時的な認証情報には MFA の情報が含まれ，条件を満たします。"
+        ],
+        [
+          "B（IAMユーザーに仮想MFAデバイスを登録…）",
+          "×",
+          "MFAデバイスの登録だけでは，アクセスキーでのAPI呼び出しにMFA情報は付きません。"
+        ],
+        [
+          "C（ポリシーの条件を BoolIfExist…）",
+          "×",
+          "長期キーではキー自体が存在しないため条件が true になり，MFAなしでも許可されてしまいます。要件を骨抜きにします。"
+        ],
+        [
+          "D（aws configure で新しいアク…）",
+          "×",
+          "長期的なアクセスキーにはMFAの情報が含まれないため，何度設定し直しても条件を満たしません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "TOTPはMFAアプリなどが30秒ごとに表示する6桁のワンタイムパスワードです。GetSessionToken はIAMユーザーのMFA付き一時認証情報を取得するAPIです。"
+    },
+    {
+      "t": "point",
+      "text": "MFA必須のAPIは GetSessionToken（または AssumeRole）にMFAコードを渡して得た一時認証情報で呼ぶ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "MFA付きで取得した一時的な認証情報には MFA の情報が含まれ，条件を満たします。"
+    ],
+    [
+      "B",
+      "MFAデバイスの登録だけでは，アクセスキーでのAPI呼び出しにMFA情報は付きません。"
+    ],
+    [
+      "C",
+      "長期キーではキー自体が存在しないため条件が true になり，MFAなしでも許可されてしまいます。要件を骨抜きにします。"
+    ],
+    [
+      "D",
+      "長期的なアクセスキーにはMFAの情報が含まれないため，何度設定し直しても条件を満たしません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_configure-api-require.html",
+      "https://docs.aws.amazon.com/STS/latest/APIReference/API_GetSessionToken.html"
+    ]
+  }
+}

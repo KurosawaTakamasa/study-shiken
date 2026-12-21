@@ -1,0 +1,116 @@
+{
+  "id": "dva-0042",
+  "answer": [
+    "B",
+    "C"
+  ],
+  "explanation": "DynamoDBの低レベルAPI（DynamoDB JSON）では，型を表すキー（N・S・BOOLなど）と値の組で表し，数値も精度を保つために文字列で送ります。Firehoseの変換用Lambdaは，recordId・resultとともに，Base64エンコードしたdataを返す必要があります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "DynamoDBの低レベルAPI（DynamoDB JSON）では，型を表すキー（N・S・BOOLなど）と値の組で表し，数値も精度を保つために文字列で送ります。Firehoseの変換用Lambdaは，recordId・resultとともに，Base64エンコードしたdataを返す必要があります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "場面",
+        "表現"
+      ],
+      "rows": [
+        [
+          "DynamoDB低レベルAPIの数値",
+          "{\"N\": \"123\"}"
+        ],
+        [
+          "Kinesis→Lambdaのレコード",
+          "dataがBase64"
+        ],
+        [
+          "Firehose変換Lambdaの戻り値",
+          "dataをBase64で返す"
+        ],
+        [
+          "SNS→SQS（raw 配信なし）",
+          "メタデータ付きJSONのMessageに本文"
+        ]
+      ],
+      "caption": "サービスごとのデータ表現"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（DynamoDBの低レベルAPIでは，数…）",
+          "×",
+          "N型の値は文字列で指定します。"
+        ],
+        [
+          "B（DynamoDBの低レベルAPIでは，数…）",
+          "◯",
+          "数値でも文字列で表現します。"
+        ],
+        [
+          "C（Firehoseのデータ変換用Lambd…）",
+          "◯",
+          "dataは変換後のデータをBase64エンコードしたものです。"
+        ],
+        [
+          "D（SNSのraw メッセージ配信を無効にし…）",
+          "×",
+          "raw 配信が無効だと，SNSのメタデータ付きのJSONに包まれて届きます。"
+        ],
+        [
+          "E（Boto3でKinesisにPutRec…）",
+          "×",
+          "SDKはバイト列を受け取り，送信時のエンコードを自動で行います。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "サービスによって「型情報付きのJSON」「Base64エンコードされたバイナリ」など，データの表現方法が異なります。受け取ったデータが何で包まれているかを意識するとエラーを防げます。"
+    },
+    {
+      "t": "point",
+      "text": "DynamoDB JSONの数値は文字列，Firehose変換の戻り値dataはBase64。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "N型の値は文字列で指定します。"
+    ],
+    [
+      "B",
+      "数値でも文字列で表現します。"
+    ],
+    [
+      "C",
+      "dataは変換後のデータをBase64エンコードしたものです。"
+    ],
+    [
+      "D",
+      "raw 配信が無効だと，SNSのメタデータ付きのJSONに包まれて届きます。"
+    ],
+    [
+      "E",
+      "SDKはバイト列を受け取り，送信時のエンコードを自動で行います。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/boto3/latest/_modules/boto3/dynamodb/types.html",
+      "https://docs.aws.amazon.com/firehose/latest/dev/data-transformation-status-model.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0260",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "AgentCore Identity（OAuth）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Amazon Bedrock AgentCore Runtime上のエージェントが，ログインしたユーザー本人の代わりにそのユーザーのGoogleドライブを読み取る機能を作ります。ユーザーはAmazon Cognitoでサインインします。認証情報をコードに埋め込まず，ユーザーごとに適切な権限でアクセスさせたい場合，最も適切な構成はどれですか。",
+  "choices": [
+    "GoogleのOAuthクライアントシークレットとリフレッシュトークンをコンテナの環境変数に設定し，全ユーザーで共有する。",
+    "インバウンド認証を無効にして誰でも呼び出せるようにし，エージェント内でユーザー名を入力させる。",
+    "Amazon Bedrockの長期APIキーを発行し，Googleドライブへのアクセスにも使う。",
+    "インバウンドは Cognito の JWT オーソライザー，アウトバウンドは AgentCore Identity でユーザーごとのトークンを得る。"
+  ],
+  "answerCount": 1
+}

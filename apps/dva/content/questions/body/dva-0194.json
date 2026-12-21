@@ -1,0 +1,16 @@
+{
+  "id": "dva-0194",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "名前付きプロファイル（MFA）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は，IAMユーザーの認証情報（プロファイル cli-user）から本番用ロール prod-admin を引き受けて AWS CLI を使います。ロールの信頼ポリシーではMFAが必須です。コマンドごとに手動で aws sts assume-role を実行して環境変数を設定する手間をなくしたいと考えています。最も適切な ~/.aws/config の設定はどれですか。",
+  "choices": [
+    "[profile prod] に prod-admin のアクセスキーとシークレットキーを直接書く",
+    "[profile prod] に role_arn と credential_source = Ec2InstanceMetadata を設定する",
+    "[profile prod] に role_arn・source_profile・mfa_serial を設定し，--profile prod で実行する",
+    "[profile prod] に sso_start_url を設定し，aws sso login を実行する"
+  ],
+  "answerCount": 1
+}

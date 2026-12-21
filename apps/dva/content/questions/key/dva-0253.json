@@ -1,0 +1,86 @@
+{
+  "id": "dva-0253",
+  "answer": [
+    "A"
+  ],
+  "explanation": "ApplyGuardrail APIを使うと，基盤モデルを呼び出さずに任意のテキストをガードレールで評価できます。source でユーザー入力（INPUT）かモデル出力（OUTPUT）かを指定し，action（GUARDRAIL_INTERVENED / NONE）と outputs（マスク後のテキストやブロックメッセージ）を見て処理します。ガードレールを ApplyGuardrail だけで使う場合，必要な権限は bedrock:ApplyGuardrail です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ApplyGuardrail APIを使うと，基盤モデルを呼び出さずに任意のテキストをガードレールで評価できます。source でユーザー入力（INPUT）かモデル出力（OUTPUT）かを指定し，action（GUARDRAIL_INTERVENED / NONE）と outputs（マスク後のテキストやブロックメッセージ）を見て処理します。ガードレールを ApplyGuardrail だけで使う場合，必要な権限は bedrock:ApplyGuardrail です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0253.svg",
+      "alt": "図：［入力：ユーザー入力 → ApplyGuardrail（INPUT） →（NONE なら続行）→ ナレッジ検索］／［出力：EC2上の自社モデル →（生成結果）→ ApplyGuardrail（OUTPUT） →（NONE なら返却）→ ユーザーへ返す］",
+      "caption": "ApplyGuardrail を使った検査ポイント"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ApplyGuardrail で入力は …）",
+          "◯",
+          "ApplyGuardrail は基盤モデルを呼び出さずにテキストをガードレールで評価できるAPIで，アプリのどの段階でも使えます。"
+        ],
+        [
+          "B（Converse APIの guardr…）",
+          "×",
+          "Converse の guardrailConfig はBedrockでのモデル推論に組み込んで使う方法で，EC2上の自社モデルの出力の評価には使えません。"
+        ],
+        [
+          "C（検査のためだけに安価なBedrockモデ…）",
+          "×",
+          "不要なモデル呼び出しのコストと遅延が増えます。モデルを呼ばずに評価できる ApplyGuardrail を使うべきです。"
+        ],
+        [
+          "D（CloudWatch Logsのデータ保…）",
+          "×",
+          "データ保護ポリシーはログに取り込まれたデータをマスクする機能で，アプリの入出力をリアルタイムにフィルタリングするものではありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "RAG（検索拡張生成）は，質問に関連する文書を検索してプロンプトに含め，モデルに回答させる手法です。"
+    },
+    {
+      "t": "point",
+      "text": "モデル呼び出しと切り離してガードレールを使うなら ApplyGuardrail API（source = INPUT / OUTPUT）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ApplyGuardrail は基盤モデルを呼び出さずにテキストをガードレールで評価できるAPIで，アプリのどの段階でも使えます。"
+    ],
+    [
+      "B",
+      "Converse の guardrailConfig はBedrockでのモデル推論に組み込んで使う方法で，EC2上の自社モデルの出力の評価には使えません。"
+    ],
+    [
+      "C",
+      "不要なモデル呼び出しのコストと遅延が増えます。モデルを呼ばずに評価できる ApplyGuardrail を使うべきです。"
+    ],
+    [
+      "D",
+      "データ保護ポリシーはログに取り込まれたデータをマスクする機能で，アプリの入出力をリアルタイムにフィルタリングするものではありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-permissions.html"
+    ]
+  }
+}

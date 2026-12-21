@@ -1,0 +1,111 @@
+{
+  "id": "dva-0012",
+  "answer": [
+    "D"
+  ],
+  "explanation": ".waitForTaskToken（コールバックパターン）を使うと，Step Functionsはタスクトークンを外部に渡して一時停止し，そのトークン付きでSendTaskSuccess（またはSendTaskFailure）が呼ばれた時点で再開します。待っている間はポーリングが不要で，長期間の待機にも対応できます。HeartbeatSecondsを設定すると，応答が途絶えた場合にタイムアウトさせられます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": ".waitForTaskToken（コールバックパターン）を使うと，Step Functionsはタスクトークンを外部に渡して一時停止し，そのトークン付きでSendTaskSuccess（またはSendTaskFailure）が呼ばれた時点で再開します。待っている間はポーリングが不要で，長期間の待機にも対応できます。HeartbeatSecondsを設定すると，応答が途絶えた場合にタイムアウトさせられます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0012.svg",
+      "alt": "図：［依頼：Step Functions →（トークン付きで送信）→ Amazon SQS →（受信して処理）→ 社外システム］／［再開：社外システム →（SendTaskSuccess（トークン））→ Step Functions →（再開）→ 次のステート］",
+      "caption": "コールバックパターン"
+    },
+    {
+      "t": "table",
+      "head": [
+        "パターン",
+        "書き方",
+        "いつ次へ進むか"
+      ],
+      "rows": [
+        [
+          "リクエストレスポンス",
+          "（接尾辞なし）",
+          "HTTP応答を受け取ったらすぐ"
+        ],
+        [
+          "ジョブの実行",
+          ".sync",
+          "対応サービスのジョブ完了時"
+        ],
+        [
+          "コールバック",
+          ".waitForTaskToken",
+          "SendTaskSuccess／Failureが呼ばれた時"
+        ]
+      ],
+      "caption": "Step Functionsのサービス統合パターン"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Waitステートで1分待ってから状態を確…）",
+          "×",
+          "動きはしますが，確認のための状態遷移や処理が増え，完了検知も遅れます。"
+        ],
+        [
+          "B（Lambda関数を同期的に呼び出し，関数…）",
+          "×",
+          "Lambdaの最大実行時間を超える待機はできず，待っている間も料金がかかります。"
+        ],
+        [
+          "C（SQSのsendMessageタスクに.…）",
+          "×",
+          ".sync（ジョブの実行）はAWS BatchやECSなど対応サービスのジョブ完了を待つパターンで，外部システムの完了は検知できません。"
+        ],
+        [
+          "D（sendMessageタスクに.wait…）",
+          "◯",
+          "外部システムの完了を待つときはコールバックパターン（タスクトークン）を使います。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "タスクトークンは「この作業の受付番号」のようなものです。外部システムがその番号を添えて「終わりました」と報告すると，ワークフローが続きから再開します。"
+    },
+    {
+      "t": "point",
+      "text": "外部の人・システムの完了を待つ→.waitForTaskToken＋SendTaskSuccess／SendTaskFailure。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "動きはしますが，確認のための状態遷移や処理が増え，完了検知も遅れます。"
+    ],
+    [
+      "B",
+      "Lambdaの最大実行時間を超える待機はできず，待っている間も料金がかかります。"
+    ],
+    [
+      "C",
+      ".sync（ジョブの実行）はAWS BatchやECSなど対応サービスのジョブ完了を待つパターンで，外部システムの完了は検知できません。"
+    ],
+    [
+      "D",
+      "外部システムの完了を待つときはコールバックパターン（タスクトークン）を使います。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html"
+    ]
+  }
+}

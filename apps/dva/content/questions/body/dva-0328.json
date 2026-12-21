@@ -1,0 +1,16 @@
+{
+  "id": "dva-0328",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "組み込み関数（Fn::Sub）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "CloudFormation テンプレートで S3 バケット名を「app-logs-<アカウントID>-<リージョン>」の形にしたいと考えています。アカウントやリージョンが変わってもテンプレートを変更せずに使えるようにするには，BucketName にどの値を指定するのが最も適切ですか。",
+  "choices": [
+    "!Sub 'app-logs-${AWS::AccountId}-${AWS::Region}'",
+    "!Sub 'app-logs-${!AWS::AccountId}-${!AWS::Region}'",
+    "!Ref 'app-logs-AWS::AccountId-AWS::Region'",
+    "!GetAtt AWS::Region.AccountId"
+  ],
+  "answerCount": 1
+}

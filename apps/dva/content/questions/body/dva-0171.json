@@ -1,0 +1,17 @@
+{
+  "id": "dva-0171",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "CloudFront署名付きURL（カスタムポリシー）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は Amazon CloudFront の署名付きURLで限定コンテンツを配信します。「公開日時になるまではアクセスさせない」ことと「社内ネットワークのIPアドレス範囲からのみアクセスさせる」ことが要件です。これらを実現するために必要なことはどれですか。（2つ選択）",
+  "choices": [
+    "URLを短くするため，署名付きURLに含めるポリシーを省略する",
+    "缶詰ポリシー（canned policy）で開始日時とIPアドレスを指定する",
+    "カスタムポリシーを使い，DateGreaterThan（アクセス開始日時）を指定する",
+    "オリジンの S3 バケットポリシーに aws:SourceIp 条件を追加すれば，CloudFront 経由の利用者のIPで制限できる",
+    "カスタムポリシーを使い，IpAddress（送信元IPアドレス範囲）を指定する"
+  ],
+  "answerCount": 2
+}

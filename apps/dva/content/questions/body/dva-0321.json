@@ -1,0 +1,17 @@
+{
+  "id": "dva-0321",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "タスク定義（Fargate）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は EC2 起動タイプ用に作ったタスク定義を AWS Fargate でも動かせるように修正します。Fargate で実行するタスク定義として必要な設定はどれですか。（2つ選択）",
+  "choices": [
+    "networkMode を awsvpc にする。",
+    "cpu と memory をタスクレベルで，Fargate が対応する組み合わせ（例: 256 と 512）で指定する。",
+    "コンテナ定義で privileged を true にする。",
+    "placementConstraints でタスクを置くアベイラビリティーゾーンを指定する。",
+    "ログドライバーに syslog を指定する。"
+  ],
+  "answerCount": 2
+}

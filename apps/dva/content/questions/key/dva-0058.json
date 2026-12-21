@@ -1,0 +1,105 @@
+{
+  "id": "dva-0058",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Lambda は VPC 接続のために Hyperplane ENI（ネットワークインターフェイス）を作成・管理します。そのため実行ロールに ec2:CreateNetworkInterface などの権限が必要で，AWS 管理ポリシー AWSLambdaVPCAccessExecutionRole にまとまっています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Lambda は VPC 接続のために Hyperplane ENI（ネットワークインターフェイス）を作成・管理します。そのため実行ロールに ec2:CreateNetworkInterface などの権限が必要で，AWS 管理ポリシー AWSLambdaVPCAccessExecutionRole にまとまっています。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "ポリシー",
+        "主な権限",
+        "使う場面"
+      ],
+      "rows": [
+        [
+          "AWSLambdaBasicExecutionRole",
+          "logs:CreateLogGroup / CreateLogStream / PutLogEvents",
+          "ログを CloudWatch Logs に出す"
+        ],
+        [
+          "AWSLambdaVPCAccessExecutionRole",
+          "ec2:CreateNetworkInterface / DescribeNetworkInterfaces / DeleteNetworkInterface など",
+          "VPC に接続する"
+        ],
+        [
+          "AWSLambdaSQSQueueExecutionRole",
+          "sqs:ReceiveMessage / DeleteMessage / GetQueueAttributes",
+          "SQS をイベントソースにする"
+        ]
+      ],
+      "caption": "Lambda 用の主な AWS 管理ポリシー"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Lambda 関数のリソースベースポリシ…）",
+          "×",
+          "リソースベースポリシーは「誰がこの関数を呼び出せるか」を決めるもので，ネットワークインターフェイスの作成とは関係ありません。"
+        ],
+        [
+          "B（実行ロールに AWS 管理ポリシー AW…）",
+          "◯",
+          "このポリシーには ec2:CreateNetworkInterface，ec2:DescribeNetworkInterfaces，ec2:DeleteNetworkInterface など，ENI の作成・管理に必要な権限が含まれます。"
+        ],
+        [
+          "C（関数のセキュリティグループのインバウンド…）",
+          "×",
+          "セキュリティグループは通信の許可であり，IAM の権限エラーは解決しません。"
+        ],
+        [
+          "D（AWSLambdaBasicExecut…）",
+          "×",
+          "CloudWatch Logs の権限は既に Basic ロールに含まれており，VPC 接続とは関係ありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "実行ロールは「Lambda 関数が他の AWS サービスを操作するときに使う IAM ロール」です。ENI はサブネット内に作られる仮想的なネットワークカードです。"
+    },
+    {
+      "t": "point",
+      "text": "VPC 接続には実行ロールに ENI 操作の EC2 権限（AWSLambdaVPCAccessExecutionRole）が必要。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "リソースベースポリシーは「誰がこの関数を呼び出せるか」を決めるもので，ネットワークインターフェイスの作成とは関係ありません。"
+    ],
+    [
+      "B",
+      "このポリシーには ec2:CreateNetworkInterface，ec2:DescribeNetworkInterfaces，ec2:DeleteNetworkInterface など，ENI の作成・管理に必要な権限が含まれます。"
+    ],
+    [
+      "C",
+      "セキュリティグループは通信の許可であり，IAM の権限エラーは解決しません。"
+    ],
+    [
+      "D",
+      "CloudWatch Logs の権限は既に Basic ロールに含まれており，VPC 接続とは関係ありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+    ]
+  }
+}

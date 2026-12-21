@@ -1,0 +1,16 @@
+{
+  "id": "dva-0119",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "ストレージクラス（アーカイブ）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "医療画像のアーカイブを Amazon S3 に保存します。画像は長期間保存され，参照は四半期に 1 回程度ですが，参照するときは診療中のためミリ秒単位で即座に表示する必要があります。この要件を満たし，ストレージコストが最も低いストレージクラスはどれですか。",
+  "choices": [
+    "S3 Glacier Deep Archive",
+    "S3 Standard",
+    "S3 Glacier Instant Retrieval",
+    "S3 Glacier Flexible Retrieval"
+  ],
+  "answerCount": 1
+}

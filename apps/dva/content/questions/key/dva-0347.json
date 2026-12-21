@@ -1,0 +1,112 @@
+{
+  "id": "dva-0347",
+  "answer": [
+    "C"
+  ],
+  "explanation": "SAM の DeploymentPreference を使うと，CodeDeploy によって Lambda のトラフィックを段階的に新しいバージョンへ移せます。AutoPublishAlias でバージョンの発行とエイリアスの作成・更新を自動化し，Type で Canary・Linear・AllAtOnce を選びます。Alarms で指定した CloudWatch アラームが発火したり，PreTraffic/PostTraffic フックが失敗したりすると自動でロールバックします。初回は移行元のバージョンがないため，2 段階でデプロイします。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "SAM の DeploymentPreference を使うと，CodeDeploy によって Lambda のトラフィックを段階的に新しいバージョンへ移せます。AutoPublishAlias でバージョンの発行とエイリアスの作成・更新を自動化し，Type で Canary・Linear・AllAtOnce を選びます。Alarms で指定した CloudWatch アラームが発火したり，PreTraffic/PostTraffic フックが失敗したりすると自動でロールバックします。初回は移行元のバージョンがないため，2 段階でデプロイします。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0347.svg",
+      "alt": "図：［トラフィック移行：エイリアス live →（PreTraffic フック成功）→ 旧バージョン 90% ／ 新バージョン 10% → 10 分間アラームを監視 →（問題なし）→ 新バージョン 100%］",
+      "caption": "2 回目以降のカナリアデプロイ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "種類",
+        "例",
+        "動き"
+      ],
+      "rows": [
+        [
+          "Canary",
+          "Canary10Percent10Minutes",
+          "10% を移し，10 分後に残りを一度に移す"
+        ],
+        [
+          "Linear",
+          "Linear10PercentEvery1Minute",
+          "1 分ごとに 10% ずつ移す"
+        ],
+        [
+          "AllAtOnce",
+          "AllAtOnce",
+          "すぐにすべて移す"
+        ]
+      ],
+      "caption": "DeploymentPreference の Type の例"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Canary10Percent10Min…）",
+          "×",
+          "Canary10Percent10Minutes は Lambda 向けの値です。ECS 向けは ECSCanary10Percent5Minutes などの名前です。"
+        ],
+        [
+          "B（AutoPublishAlias を設定…）",
+          "×",
+          "段階的デプロイには AutoPublishAlias が必須で，併用するのが正しい設定です。"
+        ],
+        [
+          "C（段階的デプロイでは移行元の以前のバージョ…）",
+          "◯",
+          "公式ドキュメントでは，初回は DeploymentPreference なしで AutoPublishAlias だけを設定してデプロイし，2 回目以降で DeploymentPreference を追加する 2 段階の手順を案内しています。"
+        ],
+        [
+          "D（Alarms を指定していないため，Co…）",
+          "×",
+          "Alarms は問題発生時にロールバックするための任意の設定で，なくても段階的デプロイは行われます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Canary10Percent10Minutes は「最初に 10% を移し，10 分後に残り 90% を移す」，Linear10PercentEvery1Minute は「1 分ごとに 10% ずつ移す」という意味です。"
+    },
+    {
+      "t": "point",
+      "text": "SAM の段階的デプロイは「AutoPublishAlias ＋ DeploymentPreference」。初回は移行元がないので段階移行されない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Canary10Percent10Minutes は Lambda 向けの値です。ECS 向けは ECSCanary10Percent5Minutes などの名前です。"
+    ],
+    [
+      "B",
+      "段階的デプロイには AutoPublishAlias が必須で，併用するのが正しい設定です。"
+    ],
+    [
+      "C",
+      "公式ドキュメントでは，初回は DeploymentPreference なしで AutoPublishAlias だけを設定してデプロイし，2 回目以降で DeploymentPreference を追加する 2 段階の手順を案内しています。"
+    ],
+    [
+      "D",
+      "Alarms は問題発生時にロールバックするための任意の設定で，なくても段階的デプロイは行われます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html",
+      "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0122",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "DAX（インメモリキャッシュ）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "読み取りが非常に多い Amazon DynamoDB のアプリケーションで，GetItem の応答をさらに高速化（マイクロ秒単位）したいと考えています。既存の DynamoDB API 呼び出しの書き方をほぼ変えずに，キャッシュの整合性管理もできるだけ自分で実装したくありません。最も適した方法はどれですか。",
+  "choices": [
+    "Amazon CloudFront を DynamoDB の前段に配置して GetItem の結果をキャッシュする",
+    "DynamoDB Accelerator（DAX）クラスターを作成し，アプリケーションで DAX クライアントを使ってクラスターエンドポイントに接続する",
+    "Amazon ElastiCache（Memcached）を置き，遅延読み込みと書き込みスルーをアプリケーションで実装する",
+    "すべての GetItem を強力な整合性のある読み込みに変更する"
+  ],
+  "answerCount": 1
+}

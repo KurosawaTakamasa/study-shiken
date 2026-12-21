@@ -1,0 +1,16 @@
+{
+  "id": "dva-0280",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "パイプライントリガー（モノレポ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発チームは1つの GitHub リポジトリに services/api と services/web の2つのアプリケーションを置いている（モノレポ）。api 用に，GitHub への接続（AWS CodeConnections）をソースとする AWS CodePipeline の V2 タイプのパイプラインを作成した。main ブランチへのプッシュで services/api 配下のファイルが変更されたときだけパイプラインを起動し，README.md だけの変更では起動しないようにしたい。最も適切な方法はどれですか。",
+  "choices": [
+    "ソースアクションの FullRepositoryId を 所有者/リポジトリ名/services/api のようにパス付きで指定する。",
+    "トリガーは設定せず，buildspec の最初で変更ファイルを調べ，services/api 以外の変更ならビルドを途中で終了させる。",
+    "branches: main，filePaths の includes: services/api/**，excludes: **/README.md の push トリガー",
+    "filePaths の includes と excludes の両方に services/api/** を指定する（両方に一致すれば includes が優先）。"
+  ],
+  "answerCount": 1
+}

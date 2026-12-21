@@ -1,0 +1,121 @@
+{
+  "id": "dva-0335",
+  "answer": [
+    "C"
+  ],
+  "explanation": "ECS のブルー/グリーンデプロイでは，BeforeInstall，AfterInstall，AfterAllowTestTraffic，BeforeAllowTraffic，AfterAllowTraffic の各フックに Lambda 関数を指定できます。フック関数は putLifecycleEventHookExecutionStatus で Succeeded または Failed を CodeDeploy に通知する必要があり，1 時間以内に通知がないとデプロイは失敗扱いになります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ECS のブルー/グリーンデプロイでは，BeforeInstall，AfterInstall，AfterAllowTestTraffic，BeforeAllowTraffic，AfterAllowTraffic の各フックに Lambda 関数を指定できます。フック関数は putLifecycleEventHookExecutionStatus で Succeeded または Failed を CodeDeploy に通知する必要があり，1 時間以内に通知がないとデプロイは失敗扱いになります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0335.svg",
+      "alt": "図：［テスト：置き換えタスクセット作成 → テスト用リスナー →（テストトラフィック）→ AfterAllowTestTraffic（統合テスト） →（Succeeded を通知）→ 本番トラフィックの移行］",
+      "caption": "ECS ブルー/グリーンの流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "フック",
+        "タイミング",
+        "ロールバック"
+      ],
+      "rows": [
+        [
+          "BeforeInstall",
+          "置き換えタスクセットの作成前",
+          "できない"
+        ],
+        [
+          "AfterInstall",
+          "置き換えタスクセット作成・ターゲットグループ関連付けの後",
+          "できる"
+        ],
+        [
+          "AfterAllowTestTraffic",
+          "テスト用リスナーがトラフィックを流した後",
+          "できる"
+        ],
+        [
+          "BeforeAllowTraffic",
+          "本番トラフィックを移す前",
+          "できる"
+        ],
+        [
+          "AfterAllowTraffic",
+          "本番トラフィックを移した後",
+          "できる"
+        ]
+      ],
+      "caption": "ECS デプロイのフック"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（BeforeInstall）",
+          "×",
+          "置き換えタスクセットが作成される前に実行されるため，テスト対象がまだ存在しません。この時点ではロールバックもできません。"
+        ],
+        [
+          "B（AfterAllowTraffic）",
+          "×",
+          "本番トラフィックを置き換えタスクセットに移した後に実行されるため，「本番に流す前にテストする」という要件に合いません。"
+        ],
+        [
+          "C（AfterAllowTestTraffic）",
+          "◯",
+          "テスト用リスナーが置き換えタスクセットにトラフィックを流し始めた後に実行されるフックで，失敗するとロールバックできます。"
+        ],
+        [
+          "D（ValidateService）",
+          "×",
+          "ValidateService は EC2/オンプレミス向けのイベントで，ECS のデプロイでは使えません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "テスト用リスナーは，本番用とは別のポートで置き換えタスクセットにだけトラフィックを流し，本番に切り替える前に動作を確認するためのリスナーです。"
+    },
+    {
+      "t": "point",
+      "text": "本番前のテストは AfterAllowTestTraffic。フック関数は必ず putLifecycleEventHookExecutionStatus で結果を返す。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "置き換えタスクセットが作成される前に実行されるため，テスト対象がまだ存在しません。この時点ではロールバックもできません。"
+    ],
+    [
+      "B",
+      "本番トラフィックを置き換えタスクセットに移した後に実行されるため，「本番に流す前にテストする」という要件に合いません。"
+    ],
+    [
+      "C",
+      "テスト用リスナーが置き換えタスクセットにトラフィックを流し始めた後に実行されるフックで，失敗するとロールバックできます。"
+    ],
+    [
+      "D",
+      "ValidateService は EC2/オンプレミス向けのイベントで，ECS のデプロイでは使えません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html"
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "dva-0112",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Valkey や Redis OSS のソート済みセット（Sorted Set）は，要素の一意性と順序を保証し，要素を追加するたびにリアルタイムで順位が付け直されます。順位計算をアプリケーションからクラスター側に移せるため，リーダーボードに最適です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Valkey や Redis OSS のソート済みセット（Sorted Set）は，要素の一意性と順序を保証し，要素を追加するたびにリアルタイムで順位が付け直されます。順位計算をアプリケーションからクラスター側に移せるため，リーダーボードに最適です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0112.svg",
+      "alt": "図：ゲームサーバー →（ZADD でスコア更新）→ ElastiCache（Valkey） →（ZREVRANGEBYSCORE）→ 上位 100 人を返す",
+      "caption": "リーダーボードの構成"
+    },
+    {
+      "t": "table",
+      "head": [
+        "コマンド",
+        "用途"
+      ],
+      "rows": [
+        [
+          "ZADD",
+          "メンバーとスコアを追加・更新"
+        ],
+        [
+          "ZREVRANGEBYSCORE",
+          "スコアの高い順に取得"
+        ],
+        [
+          "ZREVRANK",
+          "スコアの高い順での順位（0 始まり）を取得"
+        ]
+      ],
+      "caption": "ソート済みセットの主なコマンド"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon ElastiCache（M…）",
+          "×",
+          "Memcached は単純なデータ型のみで，ソート済みセットをサポートしていません。"
+        ],
+        [
+          "B（Amazon S3 にスコアを JSON…）",
+          "×",
+          "S3 はオブジェクトストレージで，頻繁な更新と順位計算には向きません。"
+        ],
+        [
+          "C（Amazon ElastiCache（V…）",
+          "◯",
+          "ZADD でスコアを登録し，ZREVRANGEBYSCORE や ZREVRANK で上位や順位を取得できます。"
+        ],
+        [
+          "D（Amazon RDS のテーブルにスコア…）",
+          "×",
+          "数百万件を毎回並べ替えると負荷とレイテンシーが大きくなります。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "ソート済みセットは，メンバーとスコアの組を，スコア順に並んだ状態で保持するデータ型です。インメモリのため，取得はサブミリ秒レベルで行えます。"
+    },
+    {
+      "t": "point",
+      "text": "リアルタイムランキング → ElastiCache（Valkey/Redis OSS）のソート済みセット。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Memcached は単純なデータ型のみで，ソート済みセットをサポートしていません。"
+    ],
+    [
+      "B",
+      "S3 はオブジェクトストレージで，頻繁な更新と順位計算には向きません。"
+    ],
+    [
+      "C",
+      "ZADD でスコアを登録し，ZREVRANGEBYSCORE や ZREVRANK で上位や順位を取得できます。"
+    ],
+    [
+      "D",
+      "数百万件を毎回並べ替えると負荷とレイテンシーが大きくなります。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-use-cases.html",
+      "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html"
+    ]
+  }
+}

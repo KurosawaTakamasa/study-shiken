@@ -1,0 +1,17 @@
+{
+  "id": "dva-0101",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "関数URL（クロスアカウント）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "アカウント A の Lambda 関数に，AuthType = AWS_IAM の関数 URL を作成しました。アカウント B の IAM ロールから，この関数 URL を呼び出せるようにしたいと考えています。必要な設定はどれですか。（2つ選択）",
+  "choices": [
+    "関数 URL の AuthType を NONE に変更する。",
+    "関数 URL に API キーを発行し，アカウント B に渡す。",
+    "アカウント B のロールの ID ベースのポリシーで，lambda:InvokeFunctionUrl と InvokeFunction を許可する。",
+    "アカウント A の関数のリソースベースポリシーで，B のロールに InvokeFunctionUrl と InvokeFunction を許可する。",
+    "関数 URL に Amazon Cognito オーソライザーを設定する。"
+  ],
+  "answerCount": 2
+}

@@ -1,0 +1,108 @@
+{
+  "id": "dva-0383",
+  "answer": [
+    "D"
+  ],
+  "explanation": "ApplicationStop，BeforeBlockTraffic，AfterBlockTraffic のスクリプトは，前回成功したデプロイの AppSpec のものが実行されます。そのスクリプトが失敗し続ける場合は，--ignore-application-stop-failures を指定してデプロイします。修正済みのスクリプトを含むリビジョンが一度デプロイされれば，以降のデプロイは成功するようになります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ApplicationStop，BeforeBlockTraffic，AfterBlockTraffic のスクリプトは，前回成功したデプロイの AppSpec のものが実行されます。そのスクリプトが失敗し続ける場合は，--ignore-application-stop-failures を指定してデプロイします。修正済みのスクリプトを含むリビジョンが一度デプロイされれば，以降のデプロイは成功するようになります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "フック",
+        "実行されるスクリプト"
+      ],
+      "rows": [
+        [
+          "ApplicationStop",
+          "前回成功したリビジョン"
+        ],
+        [
+          "BeforeBlockTraffic",
+          "前回成功したリビジョン"
+        ],
+        [
+          "AfterBlockTraffic",
+          "前回成功したリビジョン"
+        ],
+        [
+          "その他（AfterInstall など）",
+          "今回のリビジョン"
+        ]
+      ],
+      "caption": "どの AppSpec のスクリプトが実行されるか"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（新しいリビジョンの AppSpec で …）",
+          "×",
+          "ApplicationStop は前回成功したリビジョンの AppSpec のスクリプトが実行されるため，新しいリビジョンの設定を変えても効果がありません。"
+        ],
+        [
+          "B（インスタンスの CodeDeploy エ…）",
+          "×",
+          "エージェントの問題ではなく，前回のリビジョンのスクリプト自体の不具合が原因です。"
+        ],
+        [
+          "C（デプロイグループを削除して作り直す）",
+          "×",
+          "手間がかかるうえ，前回のリビジョンのスクリプトが実行される仕組みは変わりません。"
+        ],
+        [
+          "D（create-deployment に …）",
+          "◯",
+          "ApplicationStop などの失敗を無視して続行できるので，修正済みのスクリプトを含むリビジョンをデプロイできます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "ApplicationStop は，新しいリビジョンをインストールする前に，動いているアプリケーションを止めるためのフックです。止めるのは今動いている（前回の）アプリケーションなので，前回のスクリプトが使われます。"
+    },
+    {
+      "t": "point",
+      "text": "ApplicationStop の失敗が続くときは --ignore-application-stop-failures。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ApplicationStop は前回成功したリビジョンの AppSpec のスクリプトが実行されるため，新しいリビジョンの設定を変えても効果がありません。"
+    ],
+    [
+      "B",
+      "エージェントの問題ではなく，前回のリビジョンのスクリプト自体の不具合が原因です。"
+    ],
+    [
+      "C",
+      "手間がかかるうえ，前回のリビジョンのスクリプトが実行される仕組みは変わりません。"
+    ],
+    [
+      "D",
+      "ApplicationStop などの失敗を無視して続行できるので，修正済みのスクリプトを含むリビジョンをデプロイできます。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0333"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/codedeploy/latest/userguide/troubleshooting-deployments.html"
+    ]
+  }
+}

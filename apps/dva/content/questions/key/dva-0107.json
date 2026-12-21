@@ -1,0 +1,120 @@
+{
+  "id": "dva-0107",
+  "answer": [
+    "A",
+    "E"
+  ],
+  "explanation": "古いバージョン（非現行バージョン）は NoncurrentVersionExpiration で，未完了のマルチパートアップロードは AbortIncompleteMultipartUpload で，それぞれライフサイクルルールにより自動で片付けられます。どちらもアプリケーションの変更は不要です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "古いバージョン（非現行バージョン）は NoncurrentVersionExpiration で，未完了のマルチパートアップロードは AbortIncompleteMultipartUpload で，それぞれライフサイクルルールにより自動で片付けられます。どちらもアプリケーションの変更は不要です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "要素",
+        "対象",
+        "効果"
+      ],
+      "rows": [
+        [
+          "Transition",
+          "現行バージョン",
+          "別ストレージクラスへ移行"
+        ],
+        [
+          "Expiration",
+          "現行バージョン",
+          "失効（バージョニング有効時は削除マーカーを追加）"
+        ],
+        [
+          "NoncurrentVersionExpiration",
+          "非現行バージョン",
+          "一定日数後に完全削除"
+        ],
+        [
+          "AbortIncompleteMultipartUpload",
+          "未完了のマルチパートアップロード",
+          "一定日数後に中止"
+        ]
+      ],
+      "caption": "ライフサイクルルールの主なアクション"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（NoncurrentVersionExp…）",
+          "◯",
+          "NoncurrentDays（必要なら NewerNoncurrentVersions）で古いバージョンの削除条件を指定します。"
+        ],
+        [
+          "B（バケットのバージョニングを一時停止し，既…）",
+          "×",
+          "バージョニングを停止しても既存の古いバージョンは削除されません。"
+        ],
+        [
+          "C（Transition アクションで現行バ…）",
+          "×",
+          "現行バージョンを移行しても，古いバージョンや未完了アップロードは残ります。"
+        ],
+        [
+          "D（Expiration アクションで現行バ…）",
+          "×",
+          "バージョニング有効バケットで Expiration は現行バージョンに削除マーカーを付けるだけで，古いバージョンには影響しません。"
+        ],
+        [
+          "E（AbortIncompleteMulti…）",
+          "◯",
+          "進行中のまま残るマルチパートアップロードのパートも料金の対象なので，一定日数で中止させます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "バージョニングを有効にすると，上書きや削除のたびに以前のバージョンが「非現行バージョン」として保持され，その分のストレージ料金がかかります。マルチパートアップロードは大きなファイルを分割してアップロードする方式で，完了しないとパートだけが残ります。"
+    },
+    {
+      "t": "point",
+      "text": "古いバージョン → NoncurrentVersionExpiration，未完了 MPU → AbortIncompleteMultipartUpload。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "NoncurrentDays（必要なら NewerNoncurrentVersions）で古いバージョンの削除条件を指定します。"
+    ],
+    [
+      "B",
+      "バージョニングを停止しても既存の古いバージョンは削除されません。"
+    ],
+    [
+      "C",
+      "現行バージョンを移行しても，古いバージョンや未完了アップロードは残ります。"
+    ],
+    [
+      "D",
+      "バージョニング有効バケットで Expiration は現行バージョンに削除マーカーを付けるだけで，古いバージョンには影響しません。"
+    ],
+    [
+      "E",
+      "進行中のまま残るマルチパートアップロードのパートも料金の対象なので，一定日数で中止させます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html"
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "id": "dva-0334",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Lambda のデプロイでは，CodeDeploy がエイリアスの指すバージョンを currentversion から targetversion へ切り替えることでトラフィックを移行します。AppSpec の resources には name，alias，currentversion，targetversion の 4 つを指定し，バージョンは正の整数で指定します。検証用の Lambda 関数は hooks の BeforeAllowTraffic と AfterAllowTraffic に指定します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Lambda のデプロイでは，CodeDeploy がエイリアスの指すバージョンを currentversion から targetversion へ切り替えることでトラフィックを移行します。AppSpec の resources には name，alias，currentversion，targetversion の 4 つを指定し，バージョンは正の整数で指定します。検証用の Lambda 関数は hooks の BeforeAllowTraffic と AfterAllowTraffic に指定します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0334.svg",
+      "alt": "図：［トラフィック移行：呼び出し元 →（live を呼び出す）→ エイリアス live →（CodeDeploy が向き先を切り替え）→ バージョン 7 → バージョン 8］",
+      "caption": "エイリアスの切り替え"
+    },
+    {
+      "t": "table",
+      "head": [
+        "プラットフォーム",
+        "必須のプロパティ"
+      ],
+      "rows": [
+        [
+          "AWS Lambda",
+          "name，alias，currentversion，targetversion"
+        ],
+        [
+          "Amazon ECS",
+          "TaskDefinition，LoadBalancerInfo（ContainerName，ContainerPort）"
+        ]
+      ],
+      "caption": "AppSpec の resources の比較"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（name: payment，target…）",
+          "×",
+          "alias と currentversion も必須です。CodeDeploy はエイリアスが指すバージョンを切り替えてトラフィックを移します。"
+        ],
+        [
+          "B（name: payment，alias:…）",
+          "◯",
+          "Lambda 向けの AppSpec では，関数名・エイリアス・現在のバージョン・移行先のバージョンの 4 つがすべて必須です。"
+        ],
+        [
+          "C（name: payment，alias:…）",
+          "×",
+          "トラフィック移行はエイリアスに対して行います。$LATEST はエイリアスではありません。"
+        ],
+        [
+          "D（TaskDefinition: paym…）",
+          "×",
+          "これは Amazon ECS 向けの AppSpec に書く内容です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "エイリアスは，特定のバージョンを指す名前付きのポインタです。呼び出し元がエイリアスを使っていれば，エイリアスの向き先を変えるだけで新しいバージョンに切り替えられます。"
+    },
+    {
+      "t": "point",
+      "text": "Lambda の AppSpec は「name・alias・currentversion・targetversion」，ECS は「TaskDefinition・ContainerName・ContainerPort」。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "alias と currentversion も必須です。CodeDeploy はエイリアスが指すバージョンを切り替えてトラフィックを移します。"
+    ],
+    [
+      "B",
+      "Lambda 向けの AppSpec では，関数名・エイリアス・現在のバージョン・移行先のバージョンの 4 つがすべて必須です。"
+    ],
+    [
+      "C",
+      "トラフィック移行はエイリアスに対して行います。$LATEST はエイリアスではありません。"
+    ],
+    [
+      "D",
+      "これは Amazon ECS 向けの AppSpec に書く内容です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-resources.html",
+      "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html"
+    ]
+  }
+}

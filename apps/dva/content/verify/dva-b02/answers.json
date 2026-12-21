@@ -1,0 +1,328 @@
+[
+  {
+    "id": "dva-0037",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Table リソースは Number を Decimal で返すので json.dumps の default で変換する D。A は不要。B の低レベルクライアントは {\"N\":\"…\"} の文字列で返す。C は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0038",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Kinesis のイベントの data は Base64 でエンコードされているので，デコードしてから json.loads。B・C・D は原因と合わない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0039",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "SNS→SQS の封筒（Type・Message など）を外して本文だけ届けるのは raw メッセージ配信。A・C・D は形式を変えない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0040",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Table リソースは float を受け付けないので Decimal(str(…)) に変換。A は数値でなくなる。B の低レベル API では N は文字列で渡す。D は値が変わる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0041",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "プロキシ統合の body は文字列でなければならないので json.dumps する。statusCode は数値でよく，headers は省略可で原因でない。C は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0042",
+    "answer": [
+      "B",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "低レベル API の数値は文字列で表す（B），Firehose の変換用 Lambda が返す data は Base64（C）。A は誤り，D は無効なら封筒つきで届く，E は SDK が自動でエンコードする。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0043",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "同じバケットへの書き込みが再びイベントを起こす再帰呼び出しなので，プレフィックスで分ける A（別のバケットでもよい）。B・C・D は連鎖を止めない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0044",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "複数の種類のターゲットに細かい条件で振り分けるのは S3 の EventBridge 通知＋ルール。A はコードの管理が要る。C・D はリアルタイムでなく手間。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0045",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "本文の項目で絞るので FilterPolicyScope=MessageBody のフィルターポリシー。A は無駄，B は発行側を変える，D のアクセスポリシーは本文で絞れない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0046",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "数値の比較は numeric 演算子，値は配列で書く D。A は文字列の比較，B は前方一致，C は currency が配列でなく不正。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0047",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "顧客ごとの順序と並列は MessageGroupId＝顧客 ID，送信の再試行での重複は FIFO の重複排除。B・D は順序保証なし，C は全体が1列で並列にならない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0048",
+    "answer": [
+      "C",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "アーカイブのイベントは元のイベントバスにだけリプレイでき（C），リプレイしたイベントには replay-name が付く（D）。A の既定はメッセージ属性，B は非同期，E は削除されない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0049",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Kiro のスペックは requirements.md・design.md・tasks.md を作る。C はステアリングの基本ファイル。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0050",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "プロジェクトの前提を常に伝えるのは .kiro/steering/ のステアリングファイル。A・D は自動で使われる保証がない，B は目的が違う。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0051",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ファイル保存などのイベントで自動実行するのはエージェントフック。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0052",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Converse API はモデル共通の形式で，modelId を変えるだけで切り替えられる。A は書き換えが要る，C はバッチ，D は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0053",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "生成されたものから順に表示するのは ConverseStream。A は待ち時間が変わらない，B・D はバッチ推論。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0054",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "検索と生成・引用をまとめて行うのは RetrieveAndGenerate。B は検索だけで生成は自分で書く。C・D は根拠を示せず不適切。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0055",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "リアルタイム不要の大量処理は JSONL を S3 に置くバッチ推論ジョブ。A は Lambda のタイムアウトと手間，B はストリーミングの用途違い，C は費用が高い。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0056",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "サーバー管理なしでセッションを分けて動かすのは AgentCore Runtime，Lambda や API を MCP のツールにするのは AgentCore Gateway。A は管理が要る，C・D は用途違い。問題文の Strands Agents は場面の説明だけで，答えの決め手ではない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0057",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "VPC 接続の Lambda はパブリック IP を持たないので，NAT ゲートウェイ経由にする A。B・C はパブリック IP がないため通れない。D は原因を直さない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0058",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "VPC 接続には ENI を作る EC2 の権限が要るので AWSLambdaVPCAccessExecutionRole。A・C・D は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0059",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "S3 のゲートウェイエンドポイントは無料でルートテーブルに関連付ける。A は NAT の費用がかかる，B は Lambda 用で S3 に届かない，D は RDS に届かなくなる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0060",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Secrets Manager はインターフェイスエンドポイント（プライベート DNS）。A のゲートウェイ型は S3 と DynamoDB だけ。B は危険，C はセキュリティグループでドメイン名は指定できない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0061",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "接続の急増は RDS Proxy で接続をプールする。B・C は接続数を減らさず，D は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0062",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "DB 側のインバウンドで送信元に sg-lambda を指定するのが最小権限。A は広すぎ，C は向きが逆，D は不適切。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0063",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Hyperplane ENI はサブネットとセキュリティグループの組み合わせが同じ関数で共有される。A は昔の動き，B は IP を前提にしない，D はすぐには消えない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0064",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "作成・更新のときに lambda:VpcIds が Null なら Deny する IAM ポリシーで強制するのが公式の例。A・B・C は作成時に強制できない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0065",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "VPC 接続の Lambda の IPv6 の外向き通信は，デュアルスタックのサブネットと Ipv6AllowedForDualStack が要る。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0066",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Lambda の API はインターフェイスエンドポイントで呼べる。A は呼び出しの経路と無関係，C のゲートウェイ型はない，D はプライベートサブネットでは通れない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0067",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "公式は lambda:SourceFunctionArn の条件で関数のコードからの EC2 API 呼び出しを Deny することを勧めている。A は VPC 接続が壊れる，B・D は効かない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0068",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "VPC 接続の関数は作成時に Hyperplane ENI を作るあいだ Pending で，Active まで呼び出せない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0069",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "既定のタイムアウトは3秒なので，処理時間に合わせて延ばす。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0070",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Lambda の CPU はメモリに比例して割り当てられるので，メモリを増やす。vCPU は直接設定できない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0071",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "/tmp は512 MB〜10,240 MB で設定でき，メモリとは別。B の EBS は付けられない，D のレイヤーは読み取り専用で一時ファイルに向かない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0072",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "環境変数は合計4 KB までなので，分けても Base64 でも収まらない。Parameter Store から初期化時に読むのが適切。",
+    "concerns": []
+  }
+]

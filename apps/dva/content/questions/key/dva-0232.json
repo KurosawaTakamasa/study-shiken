@@ -1,0 +1,122 @@
+{
+  "id": "dva-0232",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Parameter Store の標準パラメータは値が最大 4 KB，アドバンスドパラメータは最大 8 KB です。6 KB の値を保存するにはアドバンスドティアで作成します。ただし，アドバンスドパラメータは料金がかかり，一度アドバンスドにすると標準ティアに戻せない点に注意します（不要になったら削除して標準として作り直します）。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Parameter Store の標準パラメータは値が最大 4 KB，アドバンスドパラメータは最大 8 KB です。6 KB の値を保存するにはアドバンスドティアで作成します。ただし，アドバンスドパラメータは料金がかかり，一度アドバンスドにすると標準ティアに戻せない点に注意します（不要になったら削除して標準として作り直します）。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0232.svg",
+      "alt": "図：［標準：PutParameter →（値（4 KB まで））→ KMS Encrypt →（kms:Encrypt）→ 暗号化して保存］／［アドバンスド：PutParameter →（値（8 KB まで））→ KMS GenerateDataKey →（kms:GenerateDataKey）→ エンベロープ暗号化して保存］",
+      "caption": "SecureString の暗号化方式"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "標準",
+        "アドバンスド"
+      ],
+      "rows": [
+        [
+          "値の最大サイズ",
+          "4 KB",
+          "8 KB"
+        ],
+        [
+          "パラメータ数（アカウント・リージョンごと）",
+          "10,000",
+          "100,000"
+        ],
+        [
+          "パラメータポリシー",
+          "使えない",
+          "使える"
+        ],
+        [
+          "料金",
+          "追加料金なし",
+          "かかる"
+        ],
+        [
+          "ティアの変更",
+          "アドバンスドへ変更可能",
+          "標準へは戻せない"
+        ]
+      ],
+      "caption": "Parameter Store のティア"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（標準ティアのまま，サービスクォータの引き上げ…）",
+          "×",
+          "値のサイズはティアで決まり，標準ティアの 4 KB をクォータ申請で増やすことはできない。"
+        ],
+        [
+          "B（タイプを SecureString から S…）",
+          "×",
+          "サイズの上限はタイプ（String / SecureString）ではなくティアで決まる。また機密値を String で保存するのは不適切。"
+        ],
+        [
+          "C（アドバンスドティアで保存し，不要になったら標…）",
+          "×",
+          "アドバンスドパラメータは標準に戻せない。料金を止めるには削除して標準として作り直す。"
+        ],
+        [
+          "D（パラメータをアドバンスドティアで作成し，最大…）",
+          "◯",
+          "標準パラメータの値は最大 4 KB，アドバンスドパラメータは最大 8 KB。アドバンスドは有料で，標準ティアには戻せない点に注意する。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "SecureString は KMS キーで暗号化して保存されます。標準の SecureString は KMS の Encrypt で直接暗号化され，アドバンスドの SecureString は AWS Encryption SDK によるエンベロープ暗号化（kms:GenerateDataKey）を使います。取得時に復号するには kms:Decrypt 権限が必要です。"
+    },
+    {
+      "t": "point",
+      "text": "Parameter Store：標準 4 KB（無料），アドバンスド 8 KB（有料・標準に戻せない）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "値のサイズはティアで決まり，標準ティアの 4 KB をクォータ申請で増やすことはできない。"
+    ],
+    [
+      "B",
+      "サイズの上限はタイプ（String / SecureString）ではなくティアで決まる。また機密値を String で保存するのは不適切。"
+    ],
+    [
+      "C",
+      "アドバンスドパラメータは標準に戻せない。料金を止めるには削除して標準として作り直す。"
+    ],
+    [
+      "D",
+      "標準パラメータの値は最大 4 KB，アドバンスドパラメータは最大 8 KB。アドバンスドは有料で，標準ティアには戻せない点に注意する。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-advanced-parameters.html",
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/secure-string-parameter-kms-encryption.html"
+    ]
+  }
+}

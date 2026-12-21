@@ -1,0 +1,16 @@
+{
+  "id": "dva-0320",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "ローリング更新（デプロイ設定）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Amazon ECS のサービス（EC2 起動タイプ，必要数 4）をローリング更新でデプロイします。クラスターに空き容量がなく，5 個目以降のタスクを起動する余裕はありません。デプロイ中も少なくとも 2 個のタスクは動かし続けたいと考えています。デプロイ設定として最も適切なものはどれですか。",
+  "choices": [
+    "minimumHealthyPercent を 100，maximumPercent を 200 にする（既定値のまま）。",
+    "minimumHealthyPercent を 50，maximumPercent を 100 にする。",
+    "minimumHealthyPercent を 100，maximumPercent を 100 にする。",
+    "minimumHealthyPercent を 0，maximumPercent を 100 にする。"
+  ],
+  "answerCount": 1
+}

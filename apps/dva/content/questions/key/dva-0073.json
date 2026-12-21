@@ -1,0 +1,111 @@
+{
+  "id": "dva-0073",
+  "answer": [
+    "B",
+    "D"
+  ],
+  "explanation": "Lambda はランタイムの情報（AWS_REGION，AWS_LAMBDA_FUNCTION_NAME，_HANDLER など）や実行ロールの一時認証情報（AWS_ACCESS_KEY_ID など）を予約済みの環境変数として設定します。これらは開発者が上書きできません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Lambda はランタイムの情報（AWS_REGION，AWS_LAMBDA_FUNCTION_NAME，_HANDLER など）や実行ロールの一時認証情報（AWS_ACCESS_KEY_ID など）を予約済みの環境変数として設定します。これらは開発者が上書きできません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "分類",
+        "例"
+      ],
+      "rows": [
+        [
+          "予約済み（設定不可）",
+          "AWS_REGION，AWS_LAMBDA_FUNCTION_NAME，AWS_LAMBDA_FUNCTION_MEMORY_SIZE，_HANDLER，AWS_ACCESS_KEY_ID"
+        ],
+        [
+          "予約されていない（設定可）",
+          "PATH，LANG，TZ，LD_LIBRARY_PATH，PYTHONPATH，NODE_OPTIONS"
+        ],
+        [
+          "独自の変数",
+          "LOG_LEVEL，TABLE_NAME など"
+        ]
+      ],
+      "caption": "環境変数の分類"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（TZ）",
+          "×",
+          "TZ は予約されていない変数で，タイムゾーンの指定などに設定できます。"
+        ],
+        [
+          "B（AWS_REGION）",
+          "◯",
+          "関数が動いているリージョンを示す予約済みの変数で，ランタイムが設定します。"
+        ],
+        [
+          "C（LOG_LEVEL）",
+          "×",
+          "アプリケーション独自の変数名なので自由に設定できます。"
+        ],
+        [
+          "D（AWS_LAMBDA_FUNCTION_…）",
+          "◯",
+          "関数名を示す予約済みの変数です。"
+        ],
+        [
+          "E（PYTHONPATH）",
+          "×",
+          "PYTHONPATH は予約されていない変数で，値を追加・変更できます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "予約されていない変数（PATH，LANG，TZ，PYTHONPATH，NODE_OPTIONS など）は，必要に応じて値を設定・拡張できます。"
+    },
+    {
+      "t": "point",
+      "text": "AWS_REGION などの予約済み環境変数は上書きできず，コードから読むだけ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "TZ は予約されていない変数で，タイムゾーンの指定などに設定できます。"
+    ],
+    [
+      "B",
+      "関数が動いているリージョンを示す予約済みの変数で，ランタイムが設定します。"
+    ],
+    [
+      "C",
+      "アプリケーション独自の変数名なので自由に設定できます。"
+    ],
+    [
+      "D",
+      "関数名を示す予約済みの変数です。"
+    ],
+    [
+      "E",
+      "PYTHONPATH は予約されていない変数で，値を追加・変更できます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html"
+    ]
+  }
+}

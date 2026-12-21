@@ -1,0 +1,16 @@
+{
+  "id": "dva-0285",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "Parameter Store（Secrets Manager参照）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるアプリケーションは，設定値をすべて AWS Systems Manager Parameter Store の GetParameter API で読み込む共通ライブラリを使っている。データベースのパスワードは自動ローテーションのために AWS Secrets Manager に保存することになった。共通ライブラリの呼び出し方を大きく変えずに，Secrets Manager のシークレットも読めるようにしたい。最も適切な方法はどれですか。",
+  "choices": [
+    "シークレットの値を Parameter Store の String パラメータにコピーしておき，ローテーションのたびに手作業で更新する。",
+    "GetParameter で /aws/reference/secretsmanager/シークレット名 を指定し，復号を有効にして取得する。",
+    "put-parameter で /aws/reference/secretsmanager/シークレット名 のパラメータを作成してから GetParameter で読む。",
+    "GetParametersByPath で /aws/reference/secretsmanager/ を指定し，すべてのシークレットをまとめて読み込む。"
+  ],
+  "answerCount": 1
+}

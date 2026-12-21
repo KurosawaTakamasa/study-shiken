@@ -1,0 +1,16 @@
+{
+  "id": "dva-0031",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "パーティションキー（シャード）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "IoTセンサーのデータをAmazon Kinesis Data Streamsに送信しています。同じセンサー（デバイスID）から届いたデータは，送信した順番どおりに処理する必要があります。プロデューサー側で行うべき設定として最も適切なものはどれですか。",
+  "choices": [
+    "レコードごとにランダムな値をパーティションキーに指定する",
+    "レコードごとにランダムなExplicitHashKeyを指定する",
+    "デバイスIDをパーティションキーに指定する",
+    "Kinesis Data StreamsではなくSQS標準キューに送信する"
+  ],
+  "answerCount": 1
+}

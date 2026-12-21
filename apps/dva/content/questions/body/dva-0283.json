@@ -1,0 +1,17 @@
+{
+  "id": "dva-0283",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "パラメータ階層（Parameter Store）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は1つの AWS Lambda 関数のコードを dev・stg・prod の3つの環境で使い回す。環境ごとの設定（データベースのエンドポイント，上限値など十数個）は AWS Systems Manager Parameter Store に保存し，関数は自分の環境の設定を一度にまとめて取得したい。また，prod 環境の関数の実行ロールが dev や stg の値を読めないようにしたい。適切な方法はどれですか。（2つ選択）",
+  "choices": [
+    "/aws/reference/secretsmanager/ に GetParametersByPath を実行すれば，シークレットもまとめて取れる。",
+    "各環境の実行ロールの Resource を parameter/myapp/prod/* のように自分の階層に限って読み取りを許可する。",
+    "GetParametersByPath の権限は各パラメータごとに評価されるので，/myapp/ を許可しても dev の値は返らない。",
+    "/myapp/prod/db-endpoint のように環境名の階層で名前を付け，GetParametersByPath で /myapp/prod/ をまとめて取る。",
+    "パラメータの階層は何段でも作れるので，/myapp/prod/region/az/team/... のように必要なだけ深くしてよい。"
+  ],
+  "answerCount": 2
+}

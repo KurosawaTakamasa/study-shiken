@@ -1,0 +1,313 @@
+[
+  {
+    "id": "dva-0109",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Deep Archive のオブジェクトは先に復元して一時コピーを作り，Standard を指定して自分自身にコピーする。A は直接変えられない，C は Deep Archive に効かない，D のライフサイクルは下の階層へしか移さない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0110",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ルートユーザーも含め誰も消せないのはコンプライアンスモードの Object Lock（バージョニングが要る）。B のガバナンスモードは権限で外せる。C・D は防げない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0111",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "CloudWatch Logs の既定は無期限保持（A），RDS の自動バックアップは0〜35日で0で無効（D）。B の PITR は最大35日，C の CLI の既定は1日，E はすぐ消えるとは限らない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0112",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "順位付けはソート済みセット（ZADD・ZREVRANGE・ZRANK）がそのまま使える。A の Memcached には並べ替えの型がない。B・D は計算が重い。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0113",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "キーでの取得・更新だけで，増減が大きく1桁ミリ秒・管理不要なら DynamoDB。A・B は管理とスケールの手間，D は用途違い。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0114",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "結合・トランザクション・予測しにくいクエリで MySQL のまま移すなら Aurora MySQL 互換。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0115",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "セッションの外部化は DynamoDB か ElastiCache。A・C はインスタンスごとで消える，D は取り出しに時間がかかる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0116",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "項目は400 KB までなので画像は S3 に置いてキーを保存する。B は必ずしも収まらない，C・D は上限を変えない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0117",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Aurora レプリカを足し，リーダーエンドポイントで読み取りを分散する（接続先の変更だけ）。B は分離にならない，C は自前の実装，D は全面の書き換え。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0118",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "アクセスが予測できず取り出し料金なしで自動で最適化するのは Intelligent-Tiering。A・D は取り出し料金がある。B は即時に読めない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0119",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "四半期に1回ほどでミリ秒で読む必要があり最も安いのは Glacier Instant Retrieval。A・D は取り出しに時間がかかる，B は高い。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0120",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "遅延読み込みはミスのたびに3回の往復と古いデータが残る問題がある。A・C は書き込みスルーの話，B は遅延読み込みなら空でも動く。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0121",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "書き込みスルーに遅延読み込みを組み合わせて新しいノードのミスを補い，TTL で読まれないデータを消す。A は手間，B は悪化，C は無意味。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0122",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "API の書き方をほぼ変えずにマイクロ秒の読み取りは DAX。A は使えない，C は自前の整合性管理，D は速くならない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0123",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "強力な整合性のある読み込みは DAX を素通りして DynamoDB に渡され，キャッシュされない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0124",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "DAX のクエリキャッシュは項目の更新で無効化されず，TTL まで古い結果が返る。GetItem で返るので項目キャッシュは更新されている（A・C は誤り）。D は Query に対応している。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0125",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "TTL の既定は300秒・最大3600秒・0で無効（B），Cache-Control: max-age=0 でエントリを更新でき IAM で制御できる（E）。A は既定で GET だけ，C の最大は1時間，D は料金がかかる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0126",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "自動フェイルオーバーとバックアップ・復元があるのは Valkey（Redis OSS）。Memcached にはない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0127",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "静的ファイルを近くから配信し，キャッシュキーを単純にしてヒット率を上げるのは CloudFront＋CachingOptimized。A はキャッシュしない，B・C は不適切。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0128",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "値の種類が多く均等なデバイス ID をパーティションキー，測定時刻をソートキーにする。A は日ごとに集中，B・C は値が少ない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0129",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ホットパーティションは書き込みシャーディング（サフィックス）で分散し，集計はサフィックスごとに Query する。B はパーティションの上限で解決しない，C は無関係，D は同じキーに集中したまま。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0130",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "6 KB は4 KB 単位で2，強力な整合性で2×100＝200 RCU。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0131",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "10 KB は4 KB 単位で3，結果整合性は半分で1.5×80＝120 RCU。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0132",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "1.5 KB は1 KB 単位で2 WCU，トランザクションは2倍で4×40＝160 WCU。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0133",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "パーティションキーの等価とソートキーの BETWEEN をキー条件式にした Query が最も効率的。A は読み取り量が減らない，B・D は Scan のまま。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0134",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "フィルター式は読み取った後に適用されるので消費は変わらず（E），1 MB の上限もフィルター前に適用される（B）。A・C・D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0135",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "LastEvaluatedKey を ExclusiveStartKey にして繰り返す。B でも1 MB の上限がある，C・D は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0136",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "並列スキャンは TotalSegments と Segment を指定する。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0137",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "強力な整合性の読み込みは LSI だけで，LSI はテーブル作成時に定義する。B は GetItem でインデックスを使えない，C は非効率，D の GSI は強力な整合性に対応しない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0138",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "GSI は後から追加でき（A），GSI の書き込みキャパシティが足りないとテーブルの書き込みもスロットリングされる（C）。B は独自のスループットがある，D は取ってこない，E は一意でなくてよい。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0139",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "未対応のものにだけ属性を持たせるスパースインデックスで，インデックスもキャパシティも小さくなる。A は値が2つで偏りインデックスも大きい，B は全項目が入る，C は Scan。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0140",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "version 属性と条件式による楽観的ロックで競合を検出する。A・B・C は上書きを防がない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0141",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "UnprocessedKeys はエクスポネンシャルバックオフで再リクエストする。A は負荷を上げる，C の上限は100項目，D は非効率。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0142",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "予測できない急増とゼロに近い時間帯，見積もり不要・使った分だけなのはオンデマンド。",
+    "concerns": []
+  }
+]

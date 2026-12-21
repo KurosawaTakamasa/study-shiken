@@ -1,0 +1,16 @@
+{
+  "id": "dva-0295",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "CDKアサーション（単体テスト）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "チームはAWS CDK（TypeScript）でインフラを定義し，Jestでテストしています。現在はテンプレート全体を保存済みのものと比較するスナップショットテストだけを使っていますが，CDKのバージョンを上げるたびにテストが失敗し，本当に問題がある変更かどうか判断しにくくなっています。「Lambda関数のランタイムとタイムアウトが要件どおりであること」だけを確実に検証したい場合，最も適切な方法はどれですか。",
+  "choices": [
+    "Match.objectEquals() でLambda関数の Properties 全体を完全一致で検証する。",
+    "スナップショットを毎回自動で更新する設定にして，テストが常に成功するようにする。",
+    "テスト用アカウントに cdk deploy し，AWS CLIで関数の設定を取得して確認するテストに置き換える。",
+    "Template.fromStack() のテンプレートに hasResourceProperties で必要な値だけを検証する。"
+  ],
+  "answerCount": 1
+}

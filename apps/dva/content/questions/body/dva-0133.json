@@ -1,0 +1,16 @@
+{
+  "id": "dva-0133",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "Query（Scan）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Orders テーブルはパーティションキーが customerId，ソートキーが orderDate です。現在アプリケーションは，特定の顧客の 2026 年の注文を取得するために，テーブル全体を Scan してから customerId と orderDate を条件にしたフィルター式で絞り込んでおり，レイテンシーとコストが大きくなっています。最も効率的な方法はどれですか。",
+  "choices": [
+    "Query を使い，キー条件式に customerId だけを指定し，orderDate はフィルター式で絞り込む",
+    "Scan の Limit パラメータを小さくして，1 回あたりの読み取り量を減らす",
+    "Query を使い，キー条件式で customerId の等価条件と orderDate の BETWEEN 条件を指定する",
+    "並列スキャンにして Segment と TotalSegments を指定する"
+  ],
+  "answerCount": 1
+}

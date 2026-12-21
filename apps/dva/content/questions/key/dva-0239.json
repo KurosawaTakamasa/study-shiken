@@ -1,0 +1,106 @@
+{
+  "id": "dva-0239",
+  "answer": [
+    "D"
+  ],
+  "explanation": "クロスリージョン推論プロファイルは，リクエストを複数リージョンの基盤モデルにルーティングします。そのためIAMでは，プロファイルのARNに加えて，プロファイルに関連付けられた各リージョンの基盤モデルARNへの InvokeModel も許可する必要があります。基盤モデルを許可する文に bedrock:InferenceProfileArn 条件を付けると，その基盤モデルはプロファイル経由でしか呼び出せなくなります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "クロスリージョン推論プロファイルは，リクエストを複数リージョンの基盤モデルにルーティングします。そのためIAMでは，プロファイルのARNに加えて，プロファイルに関連付けられた各リージョンの基盤モデルARNへの InvokeModel も許可する必要があります。基盤モデルを許可する文に bedrock:InferenceProfileArn 条件を付けると，その基盤モデルはプロファイル経由でしか呼び出せなくなります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0239.svg",
+      "alt": "図：［許可される経路：アプリ（us-west-2） →（InvokeModel）→ 推論プロファイル →（ルーティング）→ us-east-1 の基盤モデル］／［拒否される経路：アプリ →（InvokeModel）→ 基盤モデルを直接指定 →（InferenceProfileArn条件に不一致）→ AccessDenied］",
+      "caption": "クロスリージョン推論の流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "ステートメント",
+        "Resource",
+        "Condition"
+      ],
+      "rows": [
+        [
+          "1",
+          "inference-profile/us.<モデルID>",
+          "なし"
+        ],
+        [
+          "2",
+          "各リージョン（例: us-east-1, us-west-2）の foundation-model/<モデルID>",
+          "bedrock:InferenceProfileArn = 対象プロファイルARN"
+        ]
+      ],
+      "caption": "ポリシーに必要な2つのステートメント"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Action に bedrock:*，R…）",
+          "×",
+          "エラーは解消しますが，すべてのモデル・操作を許可してしまい最小権限ではありません。モデルの直接呼び出しも防げません。"
+        ],
+        [
+          "B（bedrock:CreateInfere…）",
+          "×",
+          "プロファイル作成の権限は，既存プロファイル経由の推論で足りない権限（各リージョンの基盤モデルへの InvokeModel）を補いません。"
+        ],
+        [
+          "C（実行ロールの信頼ポリシーに，推論プロファ…）",
+          "×",
+          "信頼ポリシーはロールを引き受けられる主体を決めるもので，推論の許可とは無関係です。"
+        ],
+        [
+          "D（各リージョンの foundation-m…）",
+          "◯",
+          "推論プロファイルをResourceに指定する場合は，関連する各リージョンの基盤モデルも指定する必要があります。bedrock:InferenceProfileArn 条件を付ければ，プロファイル経由以外での直接呼び出しを防げます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "推論プロファイルは「どのモデルを，どのリージョン群で処理するか」をまとめた定義です。システム定義のプロファイルは inference-profile，ユーザーが作るものは application-inference-profile というリソース名で始まります。"
+    },
+    {
+      "t": "point",
+      "text": "推論プロファイルを許可するときは，関連する各リージョンの基盤モデルも許可する（直接呼び出しを防ぐなら bedrock:InferenceProfileArn 条件）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "エラーは解消しますが，すべてのモデル・操作を許可してしまい最小権限ではありません。モデルの直接呼び出しも防げません。"
+    ],
+    [
+      "B",
+      "プロファイル作成の権限は，既存プロファイル経由の推論で足りない権限（各リージョンの基盤モデルへの InvokeModel）を補いません。"
+    ],
+    [
+      "C",
+      "信頼ポリシーはロールを引き受けられる主体を決めるもので，推論の許可とは無関係です。"
+    ],
+    [
+      "D",
+      "推論プロファイルをResourceに指定する場合は，関連する各リージョンの基盤モデルも指定する必要があります。bedrock:InferenceProfileArn 条件を付ければ，プロファイル経由以外での直接呼び出しを防げます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-prereq.html"
+    ]
+  }
+}

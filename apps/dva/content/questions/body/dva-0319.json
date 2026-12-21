@@ -1,0 +1,16 @@
+{
+  "id": "dva-0319",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "コンテナイメージ（パッケージタイプ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "運用中の Lambda 関数 orders-api は .zip 形式で作成されています。依存関係が増えたため，開発者はコンテナイメージ形式に切り替えようと，ECR にイメージをプッシュしてから aws lambda update-function-code --image-uri を実行しましたが，エラーになりました。呼び出し元への影響を抑えつつ切り替える方法として最も適切なものはどれですか。",
+  "choices": [
+    "update-function-configuration でパッケージタイプを Image に変えてから，update-function-code を実行する。",
+    "関数のランタイムを provided.al2023 に変更すれば，イメージ URI を指定できるようになる。",
+    "新しいバージョンを発行してから，そのバージョンに対して update-function-code --image-uri を実行する。",
+    "イメージ形式で新しい関数を作成してテストし，API Gateway などの呼び出し元やイベントソースを新しい関数に切り替える。"
+  ],
+  "answerCount": 1
+}

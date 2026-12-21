@@ -1,0 +1,16 @@
+{
+  "id": "dva-0326",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "SAM テンプレート（Transform）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は AWS::Serverless::Function を使ったテンプレートを，AWS CloudFormation のコンソールから直接スタックとして作成しようとしました。ところが「AWS::Serverless::Function は認識できないリソースタイプである」という趣旨のエラーで失敗しました。最も適切な修正方法はどれですか。",
+  "choices": [
+    "Globals セクションを追加して，Function の共通設定を書く。",
+    "SAM のリソースは CloudFormation では使えないので，すべて AWS::Lambda::Function に書き換える。",
+    "テンプレートの先頭に Transform: AWS::Serverless-2016-10-31 を追加する。",
+    "スタック作成時に CAPABILITY_IAM を指定する。"
+  ],
+  "answerCount": 1
+}

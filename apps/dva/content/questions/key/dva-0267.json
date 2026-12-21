@@ -1,0 +1,122 @@
+{
+  "id": "dva-0267",
+  "answer": [
+    "B",
+    "D"
+  ],
+  "explanation": "C/C++ を含むパッケージは，Lambda の Linux 環境と関数のアーキテクチャに合わせたバイナリが必要です。公式ドキュメントは，pip の --platform と --only-binary=:all: を使って Linux 用のビルド済みホイールを取得する方法を推奨しています。AWS SAM の sam build --use-container でも，Lambda に近いコンテナ内でビルドできます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "C/C++ を含むパッケージは，Lambda の Linux 環境と関数のアーキテクチャに合わせたバイナリが必要です。公式ドキュメントは，pip の --platform と --only-binary=:all: を使って Linux 用のビルド済みホイールを取得する方法を推奨しています。AWS SAM の sam build --use-container でも，Lambda に近いコンテナ内でビルドできます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0267.svg",
+      "alt": "図：［pip：macOS の開発PC →（pip install --platform ...）→ Linux 用ホイール →（ルート直下に配置）→ my_deployment_package.zip →（デプロイ）→ Lambda（x86_64）］／［SAM：sam build --use-container →（Lambda に近い環境で）→ ビルド用コンテナ →（sam deploy）→ Lambda（x86_64）］",
+      "caption": "Lambda 向けにビルドして .zip を作る流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "方法",
+        "どこでビルドするか",
+        "ポイント"
+      ],
+      "rows": [
+        [
+          "pip --platform manylinux_2_28_x86_64 --only-binary=:all:",
+          "手元のPC（Linux 用ホイールを取得）",
+          "ソース配布しかないパッケージには使えない"
+        ],
+        [
+          "sam build --use-container",
+          "Lambda に近い Docker コンテナ",
+          "Docker が必要"
+        ],
+        [
+          "手元の pip install をそのまま .zip 化",
+          "手元の OS 向け",
+          "macOS/Windows では動かないことがある"
+        ]
+      ],
+      "caption": "ネイティブ依存関係のビルド方法"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（関数のランタイムを Python 3.1…）",
+          "×",
+          "ランタイムを変えても実行環境は Linux であり，macOS 向けにビルドされたネイティブバイナリは動かない。"
+        ],
+        [
+          "B（AWS SAM を使い，sam buil…）",
+          "◯",
+          "--use-container はネイティブコンパイルが必要な依存関係を Lambda に近い環境でビルドするためのオプションである。"
+        ],
+        [
+          "C（手元でビルドしたときにできた __pyc…）",
+          "×",
+          "別の OS やアーキテクチャでコンパイルされたバイトコードは互換性がない場合があり，公式ドキュメントでも含めないよう案内されている。"
+        ],
+        [
+          "D（pip install に --plat…）",
+          "◯",
+          "Lambda の公式手順どおり，手元の OS ではなく Lambda の OS とアーキテクチャに合ったホイールを取得できる。"
+        ],
+        [
+          "E（requirements.txt を .…）",
+          "×",
+          "Lambda は .zip 内の requirements.txt を読んで自動インストールすることはない。依存関係は .zip（またはレイヤー）に入れておく必要がある。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "ホイール（.whl）は，特定の OS と CPU アーキテクチャ向けにコンパイル済みのバイナリを含む ZIP 形式のパッケージです。Python 3.12 以降のランタイム（Amazon Linux 2023）では manylinux_2_28，3.11 以前では manylinux2014 のタグを使います。"
+    },
+    {
+      "t": "point",
+      "text": "ネイティブ依存関係は「Lambda の OS とアーキテクチャ向け」にビルドする（pip --platform / sam build --use-container）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ランタイムを変えても実行環境は Linux であり，macOS 向けにビルドされたネイティブバイナリは動かない。"
+    ],
+    [
+      "B",
+      "--use-container はネイティブコンパイルが必要な依存関係を Lambda に近い環境でビルドするためのオプションである。"
+    ],
+    [
+      "C",
+      "別の OS やアーキテクチャでコンパイルされたバイトコードは互換性がない場合があり，公式ドキュメントでも含めないよう案内されている。"
+    ],
+    [
+      "D",
+      "Lambda の公式手順どおり，手元の OS ではなく Lambda の OS とアーキテクチャに合ったホイールを取得できる。"
+    ],
+    [
+      "E",
+      "Lambda は .zip 内の requirements.txt を読んで自動インストールすることはない。依存関係は .zip（またはレイヤー）に入れておく必要がある。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/python-package.html",
+      "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-build.html"
+    ]
+  }
+}

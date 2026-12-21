@@ -1,0 +1,16 @@
+{
+  "id": "dva-0231",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "Secrets Manager（Parameter Store・自動ローテーション）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は Amazon RDS for MySQL に接続するアプリケーション用ユーザーのパスワードを安全に保管したい。パスワードは定期的に自動でローテーションし，アプリケーションはコードを変更せずに常に最新の値を取得したい。最も適切な保管先はどれですか。",
+  "choices": [
+    "Parameter Store の SecureString に保存して有効期限のポリシーを付ければ，新しいパスワードが自動で生成される。",
+    "AWS Secrets Manager にシークレットとして保存し，Lambda ローテーション関数による自動ローテーションを有効にする。",
+    "Lambda 関数の環境変数に保存し，毎月 CloudFormation で値を更新する。",
+    "SSE-KMS で暗号化した S3 オブジェクトにパスワードを保存し，アプリケーションの起動時に読み込む。"
+  ],
+  "answerCount": 1
+}

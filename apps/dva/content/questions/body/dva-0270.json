@@ -1,0 +1,16 @@
+{
+  "id": "dva-0270",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "buildspec（ビルド時の環境変数）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は AWS CodeBuild の統合テストで，テスト用データベースの接続先（AWS Systems Manager Parameter Store の /myapp/test/db-url）と外部 API のキー（AWS Secrets Manager のシークレット）を環境変数として使いたい。これらの値をリポジトリにコミットしたくない。最も適切な方法はどれですか。",
+  "choices": [
+    "buildspec.yml の env セクションの variables に接続先と API キーを直接書く。",
+    "接続先と API キーを書いた .env ファイルをリポジトリにコミットし，ビルド時に読み込む。",
+    "buildspec.yml の env で parameter-store と secrets-manager から値を参照し，サービスロールに読み取り権限を付ける。",
+    "環境変数名を CODEBUILD_API_KEY のように CODEBUILD_ で始めると，CodeBuild が自動で暗号化して保存する。"
+  ],
+  "answerCount": 1
+}

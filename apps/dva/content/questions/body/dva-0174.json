@@ -1,0 +1,16 @@
+{
+  "id": "dva-0174",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "SigV4署名（IAM認可）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "社内の管理ツール（Amazon EC2 上で稼働）が，Amazon API Gateway の REST API を呼び出します。APIのメソッドは認可タイプを AWS_IAM に設定しました。管理ツールからの呼び出しを成功させるために必要なことはどれですか。",
+  "choices": [
+    "APIキーを発行し，x-api-key ヘッダーに付けて呼び出す",
+    "Amazon Cognito ユーザープールのIDトークンを Authorization ヘッダーに付ける",
+    "EC2 のIAMロールに execute-api:Invoke を許可し，その認証情報でリクエストに SigV4 署名する",
+    "EC2 のIAMロールに apigateway:GET を許可し，署名せずに呼び出す"
+  ],
+  "answerCount": 1
+}

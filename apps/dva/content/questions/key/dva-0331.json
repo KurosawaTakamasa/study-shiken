@@ -1,0 +1,115 @@
+{
+  "id": "dva-0331",
+  "answer": [
+    "C"
+  ],
+  "explanation": "CloudFormation や SAM で IAM リソースを作成するときは，意図して作成することを確認するため Capabilities の指定が必要です。名前を指定した IAM リソースを含む場合は CAPABILITY_NAMED_IAM を指定し，指定しないと InsufficientCapabilities エラーになります。sam deploy では，--no-execute-changeset で変更内容の確認だけを行うことや，--config-env で samconfig.toml の環境ごとの設定を切り替えることもできます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CloudFormation や SAM で IAM リソースを作成するときは，意図して作成することを確認するため Capabilities の指定が必要です。名前を指定した IAM リソースを含む場合は CAPABILITY_NAMED_IAM を指定し，指定しないと InsufficientCapabilities エラーになります。sam deploy では，--no-execute-changeset で変更内容の確認だけを行うことや，--config-env で samconfig.toml の環境ごとの設定を切り替えることもできます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0331.svg",
+      "alt": "図：［指定不足：sam deploy（CAPABILITY_IAM） → 名前付き IAM ロールを含むテンプレート →（確認）→ InsufficientCapabilities］／［修正後：sam deploy（CAPABILITY_NAMED_IAM） → 変更セットの作成・実行 →（実行）→ スタック更新成功］",
+      "caption": "Capabilities の確認"
+    },
+    {
+      "t": "table",
+      "head": [
+        "オプション",
+        "用途"
+      ],
+      "rows": [
+        [
+          "--guided",
+          "対話形式でデプロイし，設定を samconfig.toml に保存"
+        ],
+        [
+          "--capabilities",
+          "CAPABILITY_IAM / CAPABILITY_NAMED_IAM を指定"
+        ],
+        [
+          "--no-execute-changeset",
+          "変更セットを作成するだけで適用しない"
+        ],
+        [
+          "--resolve-s3",
+          "パッケージ用の S3 バケットを自動作成"
+        ],
+        [
+          "--config-env",
+          "samconfig.toml の環境（既定は default）を選ぶ"
+        ]
+      ],
+      "caption": "sam deploy の主なオプション"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（--no-execute-changes…）",
+          "×",
+          "このオプションは変更セットを作るだけで適用しないもので，権限の確認エラーは解消しません。"
+        ],
+        [
+          "B（--resolve-s3 を付けて，パッ…）",
+          "×",
+          "--resolve-s3 はアーティファクトを置く S3 バケットに関するオプションで，IAM リソースの作成許可とは関係がありません。"
+        ],
+        [
+          "C（--capabilities に CAP…）",
+          "◯",
+          "名前を指定した IAM リソースを作成する場合は CAPABILITY_NAMED_IAM の指定が必要です。"
+        ],
+        [
+          "D（--parameter-override…）",
+          "×",
+          "パラメータで名前を変えようとするのは根本的な解決ではありません。名前付き IAM リソースを作る許可（CAPABILITY_NAMED_IAM）を明示する必要があります。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "samconfig.toml は sam deploy のオプションを保存しておく設定ファイルで，--guided で対話的にデプロイすると作成できます。"
+    },
+    {
+      "t": "point",
+      "text": "名前付き IAM リソースは CAPABILITY_NAMED_IAM。指定しないと InsufficientCapabilities。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "このオプションは変更セットを作るだけで適用しないもので，権限の確認エラーは解消しません。"
+    ],
+    [
+      "B",
+      "--resolve-s3 はアーティファクトを置く S3 バケットに関するオプションで，IAM リソースの作成許可とは関係がありません。"
+    ],
+    [
+      "C",
+      "名前を指定した IAM リソースを作成する場合は CAPABILITY_NAMED_IAM の指定が必要です。"
+    ],
+    [
+      "D",
+      "パラメータで名前を変えようとするのは根本的な解決ではありません。名前付き IAM リソースを作る許可（CAPABILITY_NAMED_IAM）を明示する必要があります。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-deploy.html"
+    ]
+  }
+}

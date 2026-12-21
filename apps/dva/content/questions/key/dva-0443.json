@@ -1,0 +1,107 @@
+{
+  "id": "dva-0443",
+  "answer": [
+    "C"
+  ],
+  "explanation": "CloudWatch Lambda Insights は，Lambda レイヤーとして提供される CloudWatch の拡張機能で，呼び出しごとに性能ログイベントを出力します。CloudWatch は埋め込みメトリクスフォーマットでそこからメトリクスを取り出し，CPU 時間，メモリ，ディスク，ネットワーク，コールドスタートなどを確認できるようにします。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CloudWatch Lambda Insights は，Lambda レイヤーとして提供される CloudWatch の拡張機能で，呼び出しごとに性能ログイベントを出力します。CloudWatch は埋め込みメトリクスフォーマットでそこからメトリクスを取り出し，CPU 時間，メモリ，ディスク，ネットワーク，コールドスタートなどを確認できるようにします。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0443.svg",
+      "alt": "図：［収集：Lambda 関数＋Insights 拡張機能（レイヤー） →（呼び出しごとに出力）→ 性能ログイベント →（埋め込みメトリクスフォーマットで抽出）→ CloudWatch メトリクス］",
+      "caption": "Lambda Insights の仕組み"
+    },
+    {
+      "t": "table",
+      "head": [
+        "手段",
+        "分かること"
+      ],
+      "rows": [
+        [
+          "標準メトリクス",
+          "呼び出し数，実行時間，エラー，スロットリングなど"
+        ],
+        [
+          "Lambda Insights",
+          "CPU 時間，メモリ，ディスク，ネットワーク，コールドスタート"
+        ],
+        [
+          "X-Ray",
+          "リクエストの流れと各区間の所要時間"
+        ]
+      ],
+      "caption": "Lambda の監視手段"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS CloudTrail のデータイ…）",
+          "×",
+          "CloudTrail は API 呼び出しの記録で，関数内部のリソース使用量は分かりません。"
+        ],
+        [
+          "B（Lambda の標準メトリクス（Invo…）",
+          "×",
+          "標準メトリクスには，メモリ使用量やネットワークなどのシステムレベルの値は含まれません。"
+        ],
+        [
+          "C（CloudWatch Lambda In…）",
+          "◯",
+          "Lambda Insights は CPU 時間，メモリ，ディスク，ネットワークなどのシステムレベルのメトリクスと，コールドスタートなどの診断情報を収集します。"
+        ],
+        [
+          "D（VPC フローログを有効にして，関数の通…）",
+          "×",
+          "フローログはネットワークの通信記録で，CPU やメモリの使用量，コールドスタートは分かりません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Lambda Insights の料金は，使用したメトリクスとログの分と，拡張機能の実行時間の分がかかります。Amazon Linux 2 と Amazon Linux 2023 ベースのランタイムで使えます。"
+    },
+    {
+      "t": "point",
+      "text": "Lambda のメモリ・CPU・コールドスタートを見るなら CloudWatch Lambda Insights（レイヤーの拡張機能）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "CloudTrail は API 呼び出しの記録で，関数内部のリソース使用量は分かりません。"
+    ],
+    [
+      "B",
+      "標準メトリクスには，メモリ使用量やネットワークなどのシステムレベルの値は含まれません。"
+    ],
+    [
+      "C",
+      "Lambda Insights は CPU 時間，メモリ，ディスク，ネットワークなどのシステムレベルのメトリクスと，コールドスタートなどの診断情報を収集します。"
+    ],
+    [
+      "D",
+      "フローログはネットワークの通信記録で，CPU やメモリの使用量，コールドスタートは分かりません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Lambda-Insights.html"
+    ]
+  }
+}

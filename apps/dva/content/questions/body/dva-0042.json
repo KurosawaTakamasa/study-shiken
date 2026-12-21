@@ -1,0 +1,17 @@
+{
+  "id": "dva-0042",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "データ形式（Base64）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "AWSサービスとのデータのやり取りにおける形式（シリアライズ）について，正しい説明はどれですか。（2つ選択）",
+  "choices": [
+    "DynamoDBの低レベルAPIでは，数値は {\"N\": 123} のように数値型のまま送る",
+    "DynamoDBの低レベルAPIでは，数値は {\"N\": \"123\"} のように文字列で表現する",
+    "Firehoseのデータ変換用Lambda関数が返すdataは，変換後のデータをBase64エンコードした文字列にする",
+    "SNSのraw メッセージ配信を無効にしていると，SQSには発行したメッセージ本文がそのまま届く",
+    "Boto3でKinesisにPutRecordするときは，Dataに渡す前に必ず自分でBase64エンコードしなければならない"
+  ],
+  "answerCount": 2
+}

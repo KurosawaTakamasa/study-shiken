@@ -1,0 +1,96 @@
+{
+  "id": "dva-0048",
+  "answer": [
+    "C",
+    "D"
+  ],
+  "explanation": "EventBridgeのアーカイブは1つのイベントバスを元に作成され，リプレイ先も元のイベントバスに限られます。リプレイ時には各イベントにreplay-nameフィールドが追加されます。リプレイしてもアーカイブからイベントは削除されないため，何度でもリプレイできます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "EventBridgeのアーカイブは1つのイベントバスを元に作成され，リプレイ先も元のイベントバスに限られます。リプレイ時には各イベントにreplay-nameフィールドが追加されます。リプレイしてもアーカイブからイベントは削除されないため，何度でもリプレイできます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0048.svg",
+      "alt": "図：［保存：イベントバス →（パターンに一致したイベントを保存）→ アーカイブ］／［リプレイ：アーカイブ →（replay-nameを付けて再送）→ 元のイベントバス →（通常どおり配信）→ ルール→ターゲット］",
+      "caption": "EventBridgeのアーカイブとリプレイ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（SNSのサブスクリプションフィルターポリ…）",
+          "×",
+          "デフォルトのFilterPolicyScopeはMessageAttributes（メッセージ属性）です。"
+        ],
+        [
+          "B（S3イベント通知は，Lambda関数を同…）",
+          "×",
+          "S3はLambdaを非同期で呼び出します。"
+        ],
+        [
+          "C（EventBridgeのアーカイブに保存…）",
+          "◯",
+          "リプレイ先は元のイベントバスだけです。"
+        ],
+        [
+          "D（EventBridgeでリプレイされたイ…）",
+          "◯",
+          "replay-nameで通常のイベントと区別できます。"
+        ],
+        [
+          "E（EventBridgeでリプレイを実行す…）",
+          "×",
+          "リプレイしてもアーカイブのイベントは残るので，複数回リプレイできます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "アーカイブは「イベントの録画」，リプレイは「録画の再生」のようなものです。不具合を直したあとに同じイベントで処理し直したり，新機能のテストに使ったりできます。"
+    },
+    {
+      "t": "point",
+      "text": "EventBridgeのリプレイ先は元のバスのみ，replay-nameで識別，アーカイブからは消えない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "デフォルトのFilterPolicyScopeはMessageAttributes（メッセージ属性）です。"
+    ],
+    [
+      "B",
+      "S3はLambdaを非同期で呼び出します。"
+    ],
+    [
+      "C",
+      "リプレイ先は元のイベントバスだけです。"
+    ],
+    [
+      "D",
+      "replay-nameで通常のイベントと区別できます。"
+    ],
+    [
+      "E",
+      "リプレイしてもアーカイブのイベントは残るので，複数回リプレイできます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive.html",
+      "https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering-scope.html"
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "id": "dva-0372",
+  "answer": [
+    "D",
+    "E"
+  ],
+  "explanation": "REPORT 行は呼び出しごとの実行結果のまとめです。Init Duration が出ているのは新しい実行環境での最初の要求（コールドスタート）のときだけです。Max Memory Used が Memory Size に近い場合はメモリ不足の危険があります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "REPORT 行は呼び出しごとの実行結果のまとめです。Init Duration が出ているのは新しい実行環境での最初の要求（コールドスタート）のときだけです。Max Memory Used が Memory Size に近い場合はメモリ不足の危険があります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0372.svg",
+      "alt": "図：［最初の要求：実行環境の作成 → 初期化（Init） →（Init Duration）→ ハンドラーの実行（Duration）］",
+      "caption": "コールドスタート時の流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "意味",
+        "今回の値"
+      ],
+      "rows": [
+        [
+          "Duration",
+          "ハンドラーがイベントを処理した時間",
+          "2875.41 ms"
+        ],
+        [
+          "Billed Duration",
+          "課金対象の時間",
+          "3688 ms"
+        ],
+        [
+          "Memory Size",
+          "割り当てたメモリ量",
+          "512 MB"
+        ],
+        [
+          "Max Memory Used",
+          "使用したメモリ量（最大）",
+          "508 MB"
+        ],
+        [
+          "Init Duration",
+          "最初の要求での初期化時間",
+          "812.37 ms"
+        ]
+      ],
+      "caption": "REPORT 行の各項目"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（この呼び出しはタイムアウトで終了した）",
+          "×",
+          "REPORT 行にはタイムアウトを示す情報がなく，この行だけではタイムアウトとは判断できません。"
+        ],
+        [
+          "B（Duration の 2875.41 m…）",
+          "×",
+          "Duration はハンドラーがイベントを処理した時間で，コールドスタートの時間は含みません。"
+        ],
+        [
+          "C（Memory Size は，この呼び出し…）",
+          "×",
+          "Memory Size は関数に割り当てたメモリ量で，実際の使用量は Max Memory Used です。"
+        ],
+        [
+          "D（この呼び出しは新しい実行環境で最初に処理…）",
+          "◯",
+          "Init Duration は最初の要求のときに，ランタイムの読み込みとハンドラー外のコードの実行にかかった時間です。"
+        ],
+        [
+          "E（使用メモリが割り当てメモリにほぼ達してい…）",
+          "◯",
+          "Max Memory Used（508 MB）が Memory Size（512 MB）に近く，余裕がほとんどありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Lambda は呼び出しごとに START，END，REPORT の行をログに出力します。REPORT には処理時間，課金対象の時間，割り当てメモリ，使用メモリなどが含まれます。"
+    },
+    {
+      "t": "point",
+      "text": "REPORT 行の Init Duration はコールドスタート，Max Memory Used と Memory Size の比較でメモリの余裕を判断する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "REPORT 行にはタイムアウトを示す情報がなく，この行だけではタイムアウトとは判断できません。"
+    ],
+    [
+      "B",
+      "Duration はハンドラーがイベントを処理した時間で，コールドスタートの時間は含みません。"
+    ],
+    [
+      "C",
+      "Memory Size は関数に割り当てたメモリ量で，実際の使用量は Max Memory Used です。"
+    ],
+    [
+      "D",
+      "Init Duration は最初の要求のときに，ランタイムの読み込みとハンドラー外のコードの実行にかかった時間です。"
+    ],
+    [
+      "E",
+      "Max Memory Used（508 MB）が Memory Size（512 MB）に近く，余裕がほとんどありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/python-logging.html",
+      "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html"
+    ]
+  }
+}

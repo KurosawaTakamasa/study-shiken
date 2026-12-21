@@ -1,0 +1,16 @@
+{
+  "id": "dva-0147",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "開発者認証ID（Cognito IDプール）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，独自に開発した既存の会員認証システムを持っています。このシステムで認証された会員に，モバイルアプリから Amazon DynamoDB を直接読み書きさせたいと考えています。会員情報を Amazon Cognito ユーザープールへ移行する予定はありません。最も適切な方法はどれですか。",
+  "choices": [
+    "会員ごとにIAMロールを作成し，アプリから AssumeRole を呼び出す",
+    "IDプールの未認証ロールに DynamoDB の読み書き権限を与え，アプリ側で会員かどうかを判定する",
+    "アプリ自身が GetOpenIdTokenForDeveloperIdentity を呼べるよう，開発者用のアクセスキーを埋め込む",
+    "IDプールの開発者認証IDを使い，自社のバックエンドが取得したトークンでアプリが一時的な認証情報を受け取る"
+  ],
+  "answerCount": 1
+}

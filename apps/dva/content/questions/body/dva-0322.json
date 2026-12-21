@@ -1,0 +1,16 @@
+{
+  "id": "dva-0322",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "タスク実行ロール（タスクロール）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Fargate で新しい ECS サービスをデプロイしたところ，タスクが起動時にプライベート ECR リポジトリからイメージを取得できず停止しました。タスク定義には，S3 の読み取りと ECR の読み取り権限を持つロールが taskRoleArn にだけ設定されています。最も適切な修正方法はどれですか。",
+  "choices": [
+    "タスク定義の taskRoleArn のロールに ecr:GetAuthorizationToken を追加する。",
+    "ECR リポジトリをパブリックに変更して，認証なしで取得できるようにする。",
+    "AmazonECSTaskExecutionRolePolicy を付けたロールを executionRoleArn に指定する。",
+    "コンテナ定義の環境変数に IAM ユーザーのアクセスキーを設定する。"
+  ],
+  "answerCount": 1
+}

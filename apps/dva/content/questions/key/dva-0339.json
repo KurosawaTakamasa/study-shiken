@@ -1,0 +1,112 @@
+{
+  "id": "dva-0339",
+  "answer": [
+    "A"
+  ],
+  "explanation": "CodePipeline の実行モードには SUPERSEDED（既定），QUEUED，PARALLEL があります。SUPERSEDED では，ロックされたステージの前で待つ実行が新しい実行に追い越されます。QUEUED では到着順に 1 つずつ処理され，PARALLEL では実行どうしが独立して同時に動きます。QUEUED と PARALLEL は V2 パイプラインが必要で，PARALLEL ではステージのロールバックが使えません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CodePipeline の実行モードには SUPERSEDED（既定），QUEUED，PARALLEL があります。SUPERSEDED では，ロックされたステージの前で待つ実行が新しい実行に追い越されます。QUEUED では到着順に 1 つずつ処理され，PARALLEL では実行どうしが独立して同時に動きます。QUEUED と PARALLEL は V2 パイプラインが必要で，PARALLEL ではステージのロールバックが使えません。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0339.svg",
+      "alt": "図：［SUPERSEDED：実行 A 処理中 → 実行 B 待機 → 実行 C が到着 →（B は処理されない）→ C が B を追い越す］／［QUEUED：実行 A 処理中 → 実行 B 待機 → 実行 C が到着 →（キューに並ぶ）→ B → C の順に処理］",
+      "caption": "SUPERSEDED と QUEUED"
+    },
+    {
+      "t": "table",
+      "head": [
+        "モード",
+        "動き",
+        "必要なパイプラインの種類"
+      ],
+      "rows": [
+        [
+          "SUPERSEDED（既定）",
+          "待っている実行は新しい実行に追い越される",
+          "V1・V2"
+        ],
+        [
+          "QUEUED",
+          "到着順に 1 つずつ処理",
+          "V2"
+        ],
+        [
+          "PARALLEL",
+          "実行どうしが独立して同時に動く（ステージのロールバック不可）",
+          "V2"
+        ]
+      ],
+      "caption": "実行モードの比較"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（パイプラインの実行モードを QUEUED…）",
+          "◯",
+          "QUEUED モードでは，実行はキューに並んだ順に 1 つずつ処理され，待っている実行が追い越されることはありません。"
+        ],
+        [
+          "B（実行モードを PARALLEL に変更する）",
+          "×",
+          "PARALLEL は複数の実行を同時に独立して動かすモードで，順番どおりに 1 つずつ処理するものではありません。"
+        ],
+        [
+          "C（実行モードを SUPERSEDED のま…）",
+          "×",
+          "SUPERSEDED（既定）では，待っている実行は新しい実行に追い越されます。"
+        ],
+        [
+          "D（パイプラインの種類を V1 に変更する）",
+          "×",
+          "QUEUED や PARALLEL モードは V2 パイプラインでのみ使えます。V1 にすると選べなくなります。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "ステージは同時に 1 つの実行しか処理できないため，処理中はロックされます。後から来た実行は，ステージの前で待つことになります。"
+    },
+    {
+      "t": "point",
+      "text": "順番どおり全部処理したいなら QUEUED，最新だけでよいなら SUPERSEDED，同時に動かすなら PARALLEL。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "QUEUED モードでは，実行はキューに並んだ順に 1 つずつ処理され，待っている実行が追い越されることはありません。"
+    ],
+    [
+      "B",
+      "PARALLEL は複数の実行を同時に独立して動かすモードで，順番どおりに 1 つずつ処理するものではありません。"
+    ],
+    [
+      "C",
+      "SUPERSEDED（既定）では，待っている実行は新しい実行に追い越されます。"
+    ],
+    [
+      "D",
+      "QUEUED や PARALLEL モードは V2 パイプラインでのみ使えます。V1 にすると選べなくなります。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts-how-it-works.html",
+      "https://docs.aws.amazon.com/codepipeline/latest/userguide/pipeline-types-planning.html"
+    ]
+  }
+}

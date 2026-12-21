@@ -1,0 +1,126 @@
+{
+  "id": "dva-0227",
+  "answer": [
+    "A",
+    "C"
+  ],
+  "explanation": "Session Manager を使うと，SSH や RDP のインバウンドポートを開けず，踏み台ホストや SSH 鍵も管理せずにインスタンスへ接続できます。アクセスは IAM ポリシーで一元管理し，セッションの操作ログを S3 や CloudWatch Logs に保存できます。通信はデフォルトで TLS 1.2 で暗号化されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Session Manager を使うと，SSH や RDP のインバウンドポートを開けず，踏み台ホストや SSH 鍵も管理せずにインスタンスへ接続できます。アクセスは IAM ポリシーで一元管理し，セッションの操作ログを S3 や CloudWatch Logs に保存できます。通信はデフォルトで TLS 1.2 で暗号化されます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0227.svg",
+      "alt": "図：［接続：開発者（IAM 認証） →（セッション開始）→ Systems Manager →（TLS で暗号化された通信）→ SSM Agent（EC2）］／［ログ：セッション →（操作内容を記録（KMS で暗号化可））→ S3 / CloudWatch Logs］",
+      "caption": "Session Manager の接続経路"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "SSH（22番ポート）",
+        "Session Manager"
+      ],
+      "rows": [
+        [
+          "インバウンドポート",
+          "必要",
+          "不要"
+        ],
+        [
+          "SSH 鍵の配布・管理",
+          "必要",
+          "不要"
+        ],
+        [
+          "アクセス制御",
+          "鍵の所持＋セキュリティグループ",
+          "IAM ポリシー"
+        ],
+        [
+          "操作ログ",
+          "自前で仕組みが必要",
+          "S3 / CloudWatch Logs に保存可能"
+        ]
+      ],
+      "caption": "SSH 直接接続と Session Manager の比較"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（インバウンドポートを開けたり，踏み台ホス…）",
+          "◯",
+          "Session Manager はインバウンドの SSH ポートや踏み台ホスト，SSH 鍵の管理を不要にする。"
+        ],
+        [
+          "B（セッションのデータは暗号化されないため，…）",
+          "×",
+          "セッションのデータはデフォルトで TLS 1.2 により暗号化され，さらに KMS キーで暗号化することもできる。"
+        ],
+        [
+          "C（誰がどのインスタンスにセッションを開始で…）",
+          "◯",
+          "アクセス制御は IAM ポリシーで行い，セッションのアクティビティを S3 や CloudWatch Logs に記録できる（KMS での暗号化も可能）。"
+        ],
+        [
+          "D（Session Manager で接続す…）",
+          "×",
+          "Session Manager は SSH 鍵を必要としない。"
+        ],
+        [
+          "E（ポートフォワーディングや SSH を使う…）",
+          "×",
+          "ポートフォワーディングや SSH を使うセッションでは Session Manager はトンネルとして動くだけなので，セッションログは利用できない。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Session Manager はインスタンス上の SSM Agent が AWS 側へ接続する仕組みなので，インスタンス側でインバウンドの通信を受け付ける必要がありません。"
+    },
+    {
+      "t": "point",
+      "text": "Session Manager：ポート開放・踏み台・SSH 鍵が不要，IAM で制御，セッションログを保存できる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Session Manager はインバウンドの SSH ポートや踏み台ホスト，SSH 鍵の管理を不要にする。"
+    ],
+    [
+      "B",
+      "セッションのデータはデフォルトで TLS 1.2 により暗号化され，さらに KMS キーで暗号化することもできる。"
+    ],
+    [
+      "C",
+      "アクセス制御は IAM ポリシーで行い，セッションのアクティビティを S3 や CloudWatch Logs に記録できる（KMS での暗号化も可能）。"
+    ],
+    [
+      "D",
+      "Session Manager は SSH 鍵を必要としない。"
+    ],
+    [
+      "E",
+      "ポートフォワーディングや SSH を使うセッションでは Session Manager はトンネルとして動くだけなので，セッションログは利用できない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html"
+    ]
+  }
+}

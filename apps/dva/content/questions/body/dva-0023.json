@@ -1,0 +1,16 @@
+{
+  "id": "dva-0023",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "REST API（HTTP API）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "新しいAPIを作成するにあたり，開発チームはコストの低いHTTP APIの採用を検討しています。しかし要件として，AWS WAFとの連携，APIレスポンスのキャッシュ，AWS X-Rayによるトレースが必要です。選択すべきAPIの種類はどれですか。",
+  "choices": [
+    "REST API",
+    "HTTP API",
+    "WebSocket API",
+    "Lambda関数URL"
+  ],
+  "answerCount": 1
+}

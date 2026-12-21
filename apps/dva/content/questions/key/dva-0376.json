@@ -1,0 +1,114 @@
+{
+  "id": "dva-0376",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Logs Insights は Lambda のログから @duration，@billedDuration，@maxMemoryUsed，@memorySize，@type などのフィールドを自動で取り出します。REPORT 行に絞り込み（filter @type = \"REPORT\"），stats で max や pct を使えば，メモリと処理時間の傾向を集計できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Logs Insights は Lambda のログから @duration，@billedDuration，@maxMemoryUsed，@memorySize，@type などのフィールドを自動で取り出します。REPORT 行に絞り込み（filter @type = \"REPORT\"），stats で max や pct を使えば，メモリと処理時間の傾向を集計できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "フィールド",
+        "意味"
+      ],
+      "rows": [
+        [
+          "@type",
+          "ログ行の種類（REPORT など）"
+        ],
+        [
+          "@duration",
+          "処理時間"
+        ],
+        [
+          "@billedDuration",
+          "課金対象の時間"
+        ],
+        [
+          "@memorySize",
+          "割り当てメモリ量"
+        ],
+        [
+          "@maxMemoryUsed",
+          "使用したメモリの最大値"
+        ],
+        [
+          "@requestId",
+          "リクエスト ID"
+        ]
+      ],
+      "caption": "Lambda ログで自動で取り出される主なフィールド"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（filter @type = \"REPO…）",
+          "×",
+          "@memorySize は割り当てたメモリ量なので，実際に使ったメモリの最大値にはなりません。"
+        ],
+        [
+          "B（filter @type = \"REPO…）",
+          "×",
+          "Logs Insights のパーセンタイル関数は pct です。"
+        ],
+        [
+          "C（filter @type = \"REPO…）",
+          "◯",
+          "REPORT 行から自動で取り出される @maxMemoryUsed と @duration を使い，pct 関数でパーセンタイル値を求めています。"
+        ],
+        [
+          "D（filter @message like…）",
+          "×",
+          "START 行には処理時間や使用メモリが含まれないため，値を集計できません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "パーセンタイル（pct）は，値を小さい順に並べたときに指定した割合の位置にある値です。pct(@duration, 99) は「99% の呼び出しがこの時間より短い」という値になります。"
+    },
+    {
+      "t": "point",
+      "text": "Lambda のメモリ・時間の分析は filter @type = \"REPORT\" と @maxMemoryUsed・@duration。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "@memorySize は割り当てたメモリ量なので，実際に使ったメモリの最大値にはなりません。"
+    ],
+    [
+      "B",
+      "Logs Insights のパーセンタイル関数は pct です。"
+    ],
+    [
+      "C",
+      "REPORT 行から自動で取り出される @maxMemoryUsed と @duration を使い，pct 関数でパーセンタイル値を求めています。"
+    ],
+    [
+      "D",
+      "START 行には処理時間や使用メモリが含まれないため，値を集計できません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_AnalyzeLogData-discoverable-fields.html",
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-examples.html"
+    ]
+  }
+}

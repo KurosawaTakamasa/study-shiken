@@ -1,0 +1,333 @@
+[
+  {
+    "id": "dva-0001",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "在庫サービスが止まっていても注文を受け付けたいので，SQS で間を切り離す B。A・D は停止時の問題を解かない。C はタイムアウトを長くしても停止中は失敗する。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0002",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "同じデータを3つが独立に受け取り，受け手が増えても発行側を変えないのは SNS→サービスごとの SQS のファンアウト C。A は1通を1つの受け手しか処理しない。B は同期で影響が及ぶ。D はスキャンで非効率。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0003",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "内容で受け手を振り分け，受け手を後から足すのは EventBridge のルール D。A・B・C はいずれも発行側のコード変更が要る。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0004",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "数十MB は SQS の上限（1 MiB）を超えるので，拡張クライアントライブラリで本体を S3 に置く A（Java 向け）。B は上限を超えて設定できない。C は「必ず」収まらない。D は標準キューで順序が保証されず結合が崩れる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0005",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "数時間・取り消し処理・実行の履歴なので Standard ワークフロー＋Catch の C。D の Express は最長5分で履歴も残りにくい。A は Lambda のタイムアウトと二重課金。B は取り消しと進み具合の確認が難しい。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0006",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "疎結合で受け手停止中も送れる A，独立してスケールできる D。B は必ず短くはならない。C は標準キューなどで順序保証なし。E は結果整合になる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0007",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "非同期にしてジョブ ID を返しポーリングさせる A。B は Lambda を延ばしても API Gateway の統合タイムアウトで504。C はサーバー側の制限は変わらない。D のエッジ最適化は統合タイムアウトを延ばせない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0008",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "非同期呼び出しは InvocationType=Event。RequestResponse は同期，DryRun は検証のみ，Async という値はない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0009",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "非同期呼び出しの既定は最大2回の再試行（最大6時間保持），失敗時の送信先や DLQ がなければ破棄。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0010",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "コードなしで SQS に入れるのは REST API の AWS サービス統合（SendMessage）。A はコードが要る。B の ALB は SQS をターゲットにできない。D のモック統合はデータを保存しない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0011",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "S3 のイベント通知と SNS は非同期呼び出し。ALB と API Gateway は同期，SQS はイベントソースマッピング（ポーリング）。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0012",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "外部の完了を待って再開するのはコールバック（.waitForTaskToken）。C の .sync は SQS では外部処理の完了を待てない。A・B はポーリングで無駄が多く，B は Lambda のタイムアウトに当たる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0013",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS 推奨は指数バックオフ＋ジッター。B・C はスロットリングを悪化させる。D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0014",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "多少遅くてもよくスロットリングが多いので，クライアント側でレートを調整する adaptive モード。legacy は推奨されない。max_attempts=1 は再試行なし。D は処理が止まる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0015",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "短いタイムアウトと既定の内容でのフォールバックが緩やかな縮退。A・B は全体を巻き込む。D は負荷をさらに上げる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0016",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "標準キューは少なくとも1回の配信なので，冪等キーで重複を弾く D。A は重複を増やす。B は何度も処理される。C は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0017",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "標準の再試行はスロットリングと一時的なエラー（503 など）を再試行する。AccessDenied・Validation・ResourceNotFound は再試行しない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0018",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ターゲットの再試行ポリシーと DLQ でイベントを失わない。A は無関係，C は全部失敗する，E は手作業で確実でない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0019",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "API Gateway のリクエストバリデーター＋モデルで Lambda の前に弾く A。B は Lambda が呼ばれる。C はレート制限。D の HTTP API にはリクエスト検証がない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0020",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "本文の形式の変換は REST API の非プロキシ統合のマッピングテンプレート。A・B のプロキシ統合は変換しない。D の HTTP API のパラメータマッピングは本文を変えられない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0021",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ペイロード形式2.0では statusCode のない有効な JSON を返すと，200・application/json・その JSON を本文として返す。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0022",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "取引先ごとの秒間レートと月の上限は API キー＋使用量プラン。A の HTTP API には使用量プランがない。B・C は取引先ごとに分けられない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0023",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "WAF・キャッシュ・X-Ray を全部使えるのは REST API。HTTP API はこれらに対応していない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0024",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "マッピングテンプレートは VTL で Content-Type ごとに選ばれる（C），パラメータマッピングでヘッダー名を変えられる（E）。A のプロキシ統合ではテンプレートを使えない。B の HTTP API はテンプレートなし。D は存在の確認だけ。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0025",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "1回の上限は1,000件なのでページネーター。A の MaxKeys は1,000を超えられない。C はバケットの一覧。D は無駄。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0026",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "インスタンスプロファイルの IAM ロールなら SDK が自動で一時認証情報を使い，コード変更も少ない。A・B・D は長期のアクセスキーが残る。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0027",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "BatchWriteItem は1回25件まで，UnprocessedItems はバックオフして再送する。A は件数超過，B は書かれない，C は BatchWriteItem で条件式を使えない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0028",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "大きなファイルで失敗したパートだけやり直すのはマルチパートアップロード。B は単一 PUT の上限5GBを超える。C・D は不適切。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0029",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "attribute_not_exists の条件付き書き込みで原子的に重複を防ぐ。A は競合状態がある。C・D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0030",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "クライアントはハンドラーの外で作って再利用（A），状態の変化はウェイターで待つ（D）。B は遅い，C は危険，E は不適切。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0031",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "同じパーティションキーは同じシャードに入り順序が保たれる。A・B は散らばる。D の標準キューは順序保証なし。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0032",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ホットシャードは偏ったパーティションキーが原因なので，値の種類が多いキーに変える。B・C・D は書き込みの偏りを直さない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0033",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "拡張ファンアウトはコンシューマーごとに専用の読み取り（シャードあたり2MB/秒）とプッシュで低遅延。A は悪化，B は無関係，C は手間とコスト。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0034",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "サーバー管理なしで変換して S3 に届けるのは Firehose＋Lambda 変換。A は EC2 の管理，C はほぼリアルタイムでない，D は保管場所として不適切。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0035",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "KCL はアプリケーションごとの DynamoDB のリーステーブルにリースとチェックポイントを保存する。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0036",
+    "answer": [
+      "A",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "保持期間は既定24時間・最大365日（A），オンデマンドは自動でスケール（E）。B は上限あり，C は削除の概念がない，D はシャード内だけの順序。",
+    "concerns": []
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0175",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "SigV4署名（セッショントークン）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は，SDK が提供されていない組み込み機器向けの言語で，AWS API のリクエストに SigV4 署名を付ける処理を自作しています。IAMユーザーのアクセスキーでは成功していた処理を，AssumeRole で取得した一時的な認証情報に切り替えたところ，認証エラーになりました。追加で必要な対応はどれですか。",
+  "choices": [
+    "AssumeRole で返された Expiration をリクエストに含める",
+    "セッショントークンを X-Amz-Security-Token としてリクエストに含め，署名の対象にも含める",
+    "シークレットアクセスキーをリクエストヘッダーにそのまま付ける",
+    "署名アルゴリズムを AWS4-HMAC-SHA256 から AWS4-HMAC-SHA1 に変更する"
+  ],
+  "answerCount": 1
+}

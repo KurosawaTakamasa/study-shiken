@@ -1,0 +1,122 @@
+{
+  "id": "dva-0281",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AppConfig のデプロイ戦略は，デプロイの種類（線形・指数），ステップの割合（成長係数），デプロイ時間，ベイク時間で構成されます。ベイク時間は配信が100%に達した後に CloudWatch アラームを監視する時間で，その間にアラームが発生すると AppConfig が設定をロールバックします。定義済み戦略のうち Linear20PercentEvery6Minutes と Canary10Percent20Minutes が本番向けに推奨されています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AppConfig のデプロイ戦略は，デプロイの種類（線形・指数），ステップの割合（成長係数），デプロイ時間，ベイク時間で構成されます。ベイク時間は配信が100%に達した後に CloudWatch アラームを監視する時間で，その間にアラームが発生すると AppConfig が設定をロールバックします。定義済み戦略のうち Linear20PercentEvery6Minutes と Canary10Percent20Minutes が本番向けに推奨されています。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0281.svg",
+      "alt": "図：［配信：0% →（6分）→ 20% →（6分）→ 40% →（6分）→ 60% →（6分）→ 80% →（6分）→ 100%］／［ベイク：100% 到達 → アラーム監視（30分） →（アラーム発生でロールバック）→ 完了またはロールバック］",
+      "caption": "Linear20PercentEvery6Minutes の進み方"
+    },
+    {
+      "t": "table",
+      "head": [
+        "戦略",
+        "配信の仕方",
+        "デプロイ時間",
+        "ベイク時間／用途"
+      ],
+      "rows": [
+        [
+          "Linear20PercentEvery6Minutes",
+          "6分ごとに20%",
+          "30分",
+          "30分／本番（推奨）"
+        ],
+        [
+          "Canary10Percent20Minutes",
+          "成長係数10%の指数",
+          "20分",
+          "10分／本番（推奨）"
+        ],
+        [
+          "AllAtOnce",
+          "すべてに即時",
+          "即時",
+          "10分／急ぎの反映"
+        ],
+        [
+          "Linear50PercentEvery30Seconds",
+          "30秒ごとに50%",
+          "1分",
+          "1分／テスト・デモ"
+        ]
+      ],
+      "caption": "AppConfig の定義済みデプロイ戦略"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AppConfig.AllAtOnce …）",
+          "×",
+          "すべての対象に即時に配信する戦略で，段階的な配信にならない。"
+        ],
+        [
+          "B（AppConfig.Linear50Pe…）",
+          "×",
+          "デプロイ時間・ベイク時間が1分と短く，テストやデモ向けの戦略である。"
+        ],
+        [
+          "C（ベイク時間を0分にしたカスタム戦略を作る…）",
+          "×",
+          "ベイク時間は配信が100%に達した後にアラームを監視する時間で，0にすると配信完了後の監視とロールバックの機会がなくなる。"
+        ],
+        [
+          "D（AppConfig.Linear20Pe…）",
+          "◯",
+          "6分ごとに20%ずつ配信し（デプロイ時間30分），その後30分のベイク時間にアラームを監視してロールバックできる，本番向けの推奨戦略である。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "機能フラグは，コードを再デプロイせずに機能のオン・オフを切り替えるための設定です。アラームによる自動ロールバックには，AppConfig がアラームを参照するための権限設定も必要です。"
+    },
+    {
+      "t": "point",
+      "text": "AppConfig のベイク時間は配信完了後のアラーム監視時間。本番推奨は Linear20PercentEvery6Minutes と Canary10Percent20Minutes。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "すべての対象に即時に配信する戦略で，段階的な配信にならない。"
+    ],
+    [
+      "B",
+      "デプロイ時間・ベイク時間が1分と短く，テストやデモ向けの戦略である。"
+    ],
+    [
+      "C",
+      "ベイク時間は配信が100%に達した後にアラームを監視する時間で，0にすると配信完了後の監視とロールバックの機会がなくなる。"
+    ],
+    [
+      "D",
+      "6分ごとに20%ずつ配信し（デプロイ時間30分），その後30分のベイク時間にアラームを監視してロールバックできる，本番向けの推奨戦略である。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-deployment-strategy-predefined.html",
+      "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-environment.html"
+    ]
+  }
+}

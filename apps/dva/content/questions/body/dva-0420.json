@@ -1,0 +1,16 @@
+{
+  "id": "dva-0420",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "コンテナヘルスチェック（タスク定義）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は，Dockerfile に HEALTHCHECK 命令を書いたコンテナイメージを，Amazon ECSのサービス（Fargate）で実行しています。ところがECSコンソールではコンテナのヘルスステータスが常に UNKNOWN と表示され，アプリが応答しなくなってもタスクが置き換えられません。最も適切な対処はどれですか。",
+  "choices": [
+    "コンテナを essential=false にして，ヘルスチェックの判定対象から外す。",
+    "サービスのヘルスチェックの猶予期間（healthCheckGracePeriodSeconds）を0にする。",
+    "Dockerfile の HEALTHCHECK の間隔を短くして，イメージを再ビルドする。",
+    "タスク定義のコンテナ定義に healthCheck（CMD-SHELL で curl -f を実行するなど）を指定する。"
+  ],
+  "answerCount": 1
+}

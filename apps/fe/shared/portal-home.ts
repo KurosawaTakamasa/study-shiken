@@ -21,8 +21,11 @@
 
 import type { PortalExamId } from "./portal-overview";
 
-/** 記録が残る試験の ID の一覧（並び順の値を確かめるのに使う。pyj ＝ Python 3 実践試験は 2026-12-15 の PY-4 に足した） */
-export const PORTAL_EXAM_IDS: readonly PortalExamId[] = ["fe", "aif", "clf", "saa", "aib", "sc", "gk", "pyj"];
+/**
+ * 記録が残る試験の ID の一覧（並び順の値を確かめるのに使う。pyj ＝ Python 3 実践試験は 2026-12-15 の PY-4 に足した。
+ * dva ＝ AWS デベロッパー アソシエイトは 2026-12-21 に足した）
+ */
+export const PORTAL_EXAM_IDS: readonly PortalExamId[] = ["fe", "aif", "clf", "saa", "aib", "sc", "gk", "pyj", "dva"];
 
 /** 入口のホームの「いま取り組んでいる試験」の並べ方 */
 export type PortalHomeLayout = {

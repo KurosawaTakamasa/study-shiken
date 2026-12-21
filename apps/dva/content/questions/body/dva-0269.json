@@ -1,0 +1,16 @@
+{
+  "id": "dva-0269",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "パッケージリポジトリ（外部接続）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発チームは社内向けの npm パッケージを共有したい。また，AWS CodeBuild でのビルドでは npmjs.com の公開パッケージも使っており，一度取得したパッケージはチーム内で再利用したい。認証情報をビルド設定に固定で書き込むことは避けたい。最も適切な方法はどれですか。",
+  "choices": [
+    "aws codeartifact get-authorization-token で一度だけトークンを取得し，buildspec.yml に直接書いて以後のビルドで使い回す。",
+    "リポジトリに外部接続 public:npmjs を関連付け，ビルドの最初に aws codeartifact login --tool npm を実行する。",
+    "Amazon ECR のリポジトリを作成し，npm の registry 設定に ECR のリポジトリ URI を指定する。",
+    "node_modules ディレクトリを丸ごと zip にして Amazon S3 に保存し，ビルドのたびにダウンロードして展開する。"
+  ],
+  "answerCount": 1
+}

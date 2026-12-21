@@ -1,0 +1,16 @@
+{
+  "id": "dva-0019",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "リクエスト検証（モデル）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "REST APIでLambda関数を呼び出しています。不正なリクエスト（必須のクエリ文字列パラメータがない，JSON本文が決められた構造になっていない）もLambda関数まで届いてしまい，無駄な実行と料金が発生しています。Lambda関数が呼ばれる前にこれらを拒否する最も適切な方法はどれですか。",
+  "choices": [
+    "リクエストバリデーターを設定し，JSONスキーマのモデルで本文を検証する",
+    "Lambda関数の先頭にJSONスキーマ検証のコードを追加する",
+    "AWS WAFのレートベースのルールを追加する",
+    "HTTP APIに移行し，HTTP APIのリクエスト検証機能を使う"
+  ],
+  "answerCount": 1
+}

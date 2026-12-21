@@ -1,0 +1,16 @@
+{
+  "id": "dva-0144",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "Cognito IDプール（拡張認証フロー）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は Amazon Cognito IDプールを拡張（簡略化）認証フローで利用するアプリを実装しています。ユーザープールでサインイン済みのユーザーのIDトークンから一時的なAWS認証情報を取得するとき，アプリが呼び出すAPIの順序として正しいものはどれですか。",
+  "choices": [
+    "InitiateAuth → AssumeRole",
+    "GetId → GetCredentialsForIdentity",
+    "GetId → GetOpenIdToken → GetSessionToken",
+    "GetOpenIdToken → AssumeRoleWithWebIdentity"
+  ],
+  "answerCount": 1
+}

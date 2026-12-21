@@ -57,6 +57,8 @@ const POOLS: Readonly<Record<ExamId, PoolFile>> = {
   gk: { exam: "gk", sets: [], questions: {} } as unknown as PoolFile,
   // Python 3 エンジニア認定実践試験（2026-12-15）。G検定と同じく、この Lambda では出さないので、型を満たすための空の中身
   pyj: { exam: "pyj", sets: [], questions: {} } as unknown as PoolFile,
+  // AWS 認定 デベロッパー アソシエイト（2026-12-21）。Cloudflare の API だけで動かすので、型を満たすための空の中身
+  dva: { exam: "dva", sets: [], questions: {} } as unknown as PoolFile,
 };
 
 /**

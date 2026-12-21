@@ -1,0 +1,101 @@
+{
+  "id": "dva-0195",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AssumeRole の RoleSessionName は，引き受けたロールのセッションを識別する名前です。セッションARNは arn:aws:sts::アカウントID:assumed-role/ロール名/セッション名 の形式になり，CloudTrail にも記録されます。さらに強い追跡が必要な場合は，ロールの連鎖でも引き継がれる SourceIdentity を使い，信頼ポリシーの sts:SourceIdentity 条件で設定を必須にすることもできます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AssumeRole の RoleSessionName は，引き受けたロールのセッションを識別する名前です。セッションARNは arn:aws:sts::アカウントID:assumed-role/ロール名/セッション名 の形式になり，CloudTrail にも記録されます。さらに強い追跡が必要な場合は，ロールの連鎖でも引き継がれる SourceIdentity を使い，信頼ポリシーの sts:SourceIdentity 条件で設定を必須にすることもできます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "値",
+        "指定方法",
+        "特徴"
+      ],
+      "rows": [
+        [
+          "RoleSessionName",
+          "AssumeRole のパラメータ / role_session_name",
+          "セッションARNに含まれ CloudTrail に記録"
+        ],
+        [
+          "SourceIdentity",
+          "AssumeRole のパラメータ",
+          "ロールの連鎖でも引き継がれ，sts:SourceIdentity 条件で必須化できる"
+        ]
+      ],
+      "caption": "ロールのセッションを識別する値"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（OpsRole の権限ポリシーに担当者名…）",
+          "×",
+          "ロールのタグは全員に共通で，誰が引き受けたかの区別にはなりません。"
+        ],
+        [
+          "B（AssumeRole の Duratio…）",
+          "×",
+          "有効期間を変えても，誰が操作したかは分かりません。"
+        ],
+        [
+          "C（AssumeRole の RoleSes…）",
+          "◯",
+          "セッション名はロールのセッションARNに含まれ，CloudTrail のログに記録されます。"
+        ],
+        [
+          "D（担当者ごとに，OpsRole と同じ権限…）",
+          "×",
+          "区別はできますが，ロールが増えて管理の手間がかかります。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "CloudTrail はAWSアカウントで行われたAPI呼び出しを記録するサービスです。誰が・いつ・何をしたかを後から確認できます。"
+    },
+    {
+      "t": "point",
+      "text": "同じロールを複数人で使うときは RoleSessionName（必要に応じて SourceIdentity）で操作者を識別する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ロールのタグは全員に共通で，誰が引き受けたかの区別にはなりません。"
+    ],
+    [
+      "B",
+      "有効期間を変えても，誰が操作したかは分かりません。"
+    ],
+    [
+      "C",
+      "セッション名はロールのセッションARNに含まれ，CloudTrail のログに記録されます。"
+    ],
+    [
+      "D",
+      "区別はできますが，ロールが増えて管理の手間がかかります。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html",
+      "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html"
+    ]
+  }
+}

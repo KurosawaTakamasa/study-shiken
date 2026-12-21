@@ -1,0 +1,111 @@
+{
+  "id": "dva-0109",
+  "answer": [
+    "B"
+  ],
+  "explanation": "S3 Lifecycle では S3 Glacier Deep Archive から他のストレージクラスへ移行できません。ストレージクラスを戻すには，まずオブジェクトを復元して一時コピーを作り，そのうえで新しいストレージクラスを指定してオブジェクトを自分自身にコピーします（この操作は CLI，SDK，REST API で行います）。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "S3 Lifecycle では S3 Glacier Deep Archive から他のストレージクラスへ移行できません。ストレージクラスを戻すには，まずオブジェクトを復元して一時コピーを作り，そのうえで新しいストレージクラスを指定してオブジェクトを自分自身にコピーします（この操作は CLI，SDK，REST API で行います）。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0109.svg",
+      "alt": "図：Deep Archive のオブジェクト →（RestoreObject）→ 一時コピー →（ストレージクラス指定で CopyObject）→ S3 Standard のオブジェクト",
+      "caption": "Deep Archive から S3 Standard へ戻す手順"
+    },
+    {
+      "t": "table",
+      "head": [
+        "移行元",
+        "移行先として選べるもの"
+      ],
+      "rows": [
+        [
+          "S3 Standard",
+          "Standard-IA，Intelligent-Tiering，One Zone-IA，Glacier 各クラス"
+        ],
+        [
+          "S3 Glacier Instant Retrieval",
+          "Glacier Flexible Retrieval，Glacier Deep Archive"
+        ],
+        [
+          "S3 Glacier Flexible Retrieval",
+          "Glacier Deep Archive のみ"
+        ],
+        [
+          "S3 Glacier Deep Archive",
+          "なし（ライフサイクルでは移行不可）"
+        ]
+      ],
+      "caption": "ライフサイクルで可能な移行（抜粋）"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（S3 コンソールでオブジェクトのストレー…）",
+          "×",
+          "アーカイブされたオブジェクトはまず復元が必要で，コンソールはこのコピー操作をサポートしていません。"
+        ],
+        [
+          "B（オブジェクトを復元（RestoreObj…）",
+          "◯",
+          "復元してからストレージクラスを指定してコピーするのが公式の手順です。"
+        ],
+        [
+          "C（S3 Intelligent-Tieri…）",
+          "×",
+          "Intelligent-Tiering は別のストレージクラスであり，Deep Archive にあるオブジェクトを S3 Standard に戻す機能ではありません。"
+        ],
+        [
+          "D（ライフサイクルルールに S3 Glaci…）",
+          "×",
+          "ライフサイクルの移行は「より安いクラスへ」の一方向で，Deep Archive からは移行できません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "S3 Glacier Flexible Retrieval と S3 Glacier Deep Archive のオブジェクトは，読み出す前に「復元」して一時的なコピーを作る必要があります。最小保存期間は Flexible Retrieval が 90 日，Deep Archive が 180 日です。"
+    },
+    {
+      "t": "point",
+      "text": "Lifecycle の移行は一方向。Deep Archive から戻すには「復元 → ストレージクラス指定でコピー」。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "アーカイブされたオブジェクトはまず復元が必要で，コンソールはこのコピー操作をサポートしていません。"
+    ],
+    [
+      "B",
+      "復元してからストレージクラスを指定してコピーするのが公式の手順です。"
+    ],
+    [
+      "C",
+      "Intelligent-Tiering は別のストレージクラスであり，Deep Archive にあるオブジェクトを S3 Standard に戻す機能ではありません。"
+    ],
+    [
+      "D",
+      "ライフサイクルの移行は「より安いクラスへ」の一方向で，Deep Archive からは移行できません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html"
+    ]
+  }
+}

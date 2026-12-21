@@ -1,0 +1,16 @@
+{
+  "id": "dva-0130",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "読み込みキャパシティユニット（キャパシティ計算）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "プロビジョニング済みキャパシティモードの Amazon DynamoDB テーブルで，1 項目あたり 6 KB の項目を毎秒 100 回，強力な整合性のある読み込みで GetItem します。必要な読み込みキャパシティユニット（RCU）はいくつですか。",
+  "choices": [
+    "100 RCU",
+    "200 RCU",
+    "150 RCU",
+    "600 RCU"
+  ],
+  "answerCount": 1
+}

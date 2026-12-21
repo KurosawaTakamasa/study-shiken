@@ -1,0 +1,86 @@
+{
+  "id": "dva-0140",
+  "answer": [
+    "D"
+  ],
+  "explanation": "楽観的ロックでは，項目に version 属性を持たせ，書き込み時に「version が読み取ったときの値と同じ」という条件式を付けます。他のプロセスが先に更新していれば条件が失敗して ConditionalCheckFailedException が返るので，項目を読み直して再試行します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "楽観的ロックでは，項目に version 属性を持たせ，書き込み時に「version が読み取ったときの値と同じ」という条件式を付けます。他のプロセスが先に更新していれば条件が失敗して ConditionalCheckFailedException が返るので，項目を読み直して再試行します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0140.svg",
+      "alt": "図：［成功：GetItem（version=1） → UpdateItem 条件: version=1 →（条件成立）→ version=2 で保存］／［競合：他者が先に更新（version=2） → UpdateItem 条件: version=1 →（条件不成立）→ ConditionalCheckFailedException］",
+      "caption": "楽観的ロックの流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（すべての読み取りを強力な整合性のある読み…）",
+          "×",
+          "最新の値を読めても，読み取りから書き込みまでの間に他の更新が入ることは防げません。"
+        ],
+        [
+          "B（DynamoDB Streams を有効…）",
+          "×",
+          "事後に検出するだけで，更新の消失を防ぐことはできません。"
+        ],
+        [
+          "C（PutItem の ReturnValu…）",
+          "×",
+          "上書き前の値は分かりますが，上書き自体は防げません。"
+        ],
+        [
+          "D（項目に version 属性を持たせ，U…）",
+          "◯",
+          "AWS SDK for Java 2.x の拡張クライアントでは @DynamoDbVersionAttribute でこの処理を自動化できます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "PutItem や UpdateItem は既定では無条件に上書きします。条件式（ConditionExpression）を付けると，条件が真のときだけ書き込みが成功します。新規登録で既存の項目を上書きしたくない場合は attribute_not_exists 関数を使います。"
+    },
+    {
+      "t": "point",
+      "text": "更新の消失対策 → version 属性＋条件式（楽観的ロック）。失敗時は ConditionalCheckFailedException。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "最新の値を読めても，読み取りから書き込みまでの間に他の更新が入ることは防げません。"
+    ],
+    [
+      "B",
+      "事後に検出するだけで，更新の消失を防ぐことはできません。"
+    ],
+    [
+      "C",
+      "上書き前の値は分かりますが，上書き自体は防げません。"
+    ],
+    [
+      "D",
+      "AWS SDK for Java 2.x の拡張クライアントでは @DynamoDbVersionAttribute でこの処理を自動化できます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_OptimisticLocking.html",
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html"
+    ]
+  }
+}

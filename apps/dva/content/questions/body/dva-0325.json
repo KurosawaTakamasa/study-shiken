@@ -1,0 +1,16 @@
+{
+  "id": "dva-0325",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "Kubernetes マニフェスト（ローリング更新）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Amazon EKS 上の Deployment を CodePipeline の EKS デプロイアクションで更新しています。マニフェストには image: 123456789012.dkr.ecr.ap-northeast-1.amazonaws.com/web:$IMAGE_TAG と書かれています。新しいビルド v2 をローリング更新で展開するための方法として最も適切なものはどれですか。",
+  "choices": [
+    "マニフェストの spec.replicas を増やして適用し，新しい Pod を起動させる。",
+    "IMAGE_TAG に v2 を渡し，Pod テンプレート（spec.template）内のコンテナイメージを置き換えて適用する。",
+    "Deployment の metadata（Pod テンプレートの外）にビルド番号のラベルを追加して適用する。",
+    "同じマニフェストのまま，ECR の既存タグ $IMAGE_TAG を上書きプッシュする。"
+  ],
+  "answerCount": 1
+}

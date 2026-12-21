@@ -1,0 +1,115 @@
+{
+  "id": "dva-0150",
+  "answer": [
+    "B",
+    "C"
+  ],
+  "explanation": "IDプール用ロールの信頼ポリシーでは，Principal に Federated: cognito-identity.amazonaws.com を指定し，アクションは sts:AssumeRoleWithWebIdentity とします。そのうえで aud 条件で対象のIDプールを，amr 条件で認証済み/未認証を限定します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "IDプール用ロールの信頼ポリシーでは，Principal に Federated: cognito-identity.amazonaws.com を指定し，アクションは sts:AssumeRoleWithWebIdentity とします。そのうえで aud 条件で対象のIDプールを，amr 条件で認証済み/未認証を限定します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "条件キー",
+        "意味",
+        "例"
+      ],
+      "rows": [
+        [
+          "cognito-identity.amazonaws.com:aud",
+          "対象のIDプール",
+          "us-west-2:abcdefg-..."
+        ],
+        [
+          "cognito-identity.amazonaws.com:amr",
+          "認証済み/未認証",
+          "authenticated"
+        ],
+        [
+          "cognito-identity.amazonaws.com:sub",
+          "特定ユーザー（identity ID）",
+          "us-east-1:1234..."
+        ]
+      ],
+      "caption": "IDプール用の条件キー"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（aws:SourceIp をモバイル端末…）",
+          "×",
+          "拡張フローでは Cognito がアプリに代わって引き受けを行うため，送信元IPは端末と一致しません。ドキュメントでも使用しないよう案内されています。"
+        ],
+        [
+          "B（cognito-identity.ama…）",
+          "◯",
+          "amr で認証済みか未認証（ゲスト）かを区別します。"
+        ],
+        [
+          "C（cognito-identity.ama…）",
+          "◯",
+          "aud で，どのIDプールからの引き受けかを限定します（IDプールのプリンシパルでは必須とされています）。"
+        ],
+        [
+          "D（aws:MultiFactorAuthP…）",
+          "×",
+          "これはIAMユーザーなどのMFA認証を確認するキーで，IDプールのフェデレーションには使えません。"
+        ],
+        [
+          "E（sts:ExternalId に IDプ…）",
+          "×",
+          "外部IDはサードパーティによるクロスアカウントの AssumeRole で使う値で，IDプールの信頼ポリシーには使いません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "信頼ポリシーは「誰がこのロールを引き受けられるか」を決めるロール側のリソースベースポリシーです。権限ポリシー（何ができるか）とは別物です。"
+    },
+    {
+      "t": "point",
+      "text": "IDプール用ロールの信頼ポリシーは aud（どのIDプールか）と amr（認証済みか）で絞り込む。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "拡張フローでは Cognito がアプリに代わって引き受けを行うため，送信元IPは端末と一致しません。ドキュメントでも使用しないよう案内されています。"
+    ],
+    [
+      "B",
+      "amr で認証済みか未認証（ゲスト）かを区別します。"
+    ],
+    [
+      "C",
+      "aud で，どのIDプールからの引き受けかを限定します（IDプールのプリンシパルでは必須とされています）。"
+    ],
+    [
+      "D",
+      "これはIAMユーザーなどのMFA認証を確認するキーで，IDプールのフェデレーションには使えません。"
+    ],
+    [
+      "E",
+      "外部IDはサードパーティによるクロスアカウントの AssumeRole で使う値で，IDプールの信頼ポリシーには使いません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html"
+    ]
+  }
+}

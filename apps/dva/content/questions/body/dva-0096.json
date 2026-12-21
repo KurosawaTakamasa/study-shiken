@@ -1,0 +1,16 @@
+{
+  "id": "dva-0096",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "イベントソースマッピング（実行ロール）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Amazon SQS キューをイベントソースとして Lambda 関数に設定しようとしたところ，権限不足のエラーになりました。必要な権限の付け方として正しいものはどれですか。",
+  "choices": [
+    "関数のリソースベースポリシーで，プリンシパル sqs.amazonaws.com に lambda:InvokeFunction を許可する。",
+    "SQS キューのアクセスポリシーで，Lambda 関数に sqs:SendMessage を許可する。",
+    "関数の実行ロールに sqs:ReceiveMessage・DeleteMessage・GetQueueAttributes を許可する。",
+    "呼び出しを行う開発者の IAM ユーザーに sqs:ReceiveMessage を許可する。"
+  ],
+  "answerCount": 1
+}

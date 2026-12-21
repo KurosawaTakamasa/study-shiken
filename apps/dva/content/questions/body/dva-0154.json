@@ -1,0 +1,16 @@
+{
+  "id": "dva-0154",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "Cognitoオーソライザー（OAuthスコープ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Amazon API Gateway の REST API に Amazon Cognito ユーザープールのオーソライザーを設定しました。GET /orders メソッドには認可スコープ orders-api/orders.read を設定しています。クライアントがサインイン後に受け取ったIDトークンを Authorization ヘッダーに付けて呼び出したところ，401 Unauthorized が返りました。原因と対処として正しいものはどれですか。",
+  "choices": [
+    "認可スコープがあるメソッドはアクセストークンで認可されるため，必要な scope を含むアクセストークンを送る",
+    "Authorization ヘッダーではなく x-api-key ヘッダーにIDトークンを入れる必要がある",
+    "Cognito オーソライザーは REST API では使えないため，Lambda オーソライザーに置き換える必要がある",
+    "IDトークンの有効期限は最大5分なので，毎回サインインし直す必要がある"
+  ],
+  "answerCount": 1
+}

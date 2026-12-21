@@ -1,0 +1,17 @@
+{
+  "id": "dva-0182",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "クロスアカウントアクセス（バケットポリシー）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "アカウントA（111111111111）の Lambda 関数の実行ロール report-role が，アカウントB（222222222222）の S3 バケット shared-data からオブジェクトを読み取る必要があります。ロールの引き受けは使わずに，リソースベースポリシーで実現します。必要な設定はどれですか。（2つ選択）",
+  "choices": [
+    "アカウントBのバケットポリシーで，Principal に report-role のARNを指定し s3:GetObject を許可する",
+    "アカウントBのバケットのパブリックアクセスブロックを無効にする",
+    "バケットポリシーで許可すれば，report-role 側のポリシーは不要である",
+    "アカウントAの report-role のポリシーで，shared-data/* への s3:GetObject を許可する",
+    "アカウントBにIAMユーザーを作成し，そのアクセスキーを Lambda の環境変数に設定する"
+  ],
+  "answerCount": 2
+}

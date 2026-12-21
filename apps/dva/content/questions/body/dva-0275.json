@@ -1,0 +1,16 @@
+{
+  "id": "dva-0275",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "プルスルーキャッシュ（コンテナイメージ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発チームの AWS CodeBuild プロジェクトと Amazon ECS タスクは，Docker Hub の公式イメージ（python など）を直接 pull している。最近 Docker Hub のレート制限によってビルドが失敗することが増えた。Docker Hub のイメージを自分たちの Amazon ECR プライベートレジストリにキャッシュし，以後は ECR から取得するようにしたい。運用負荷が最も少ない方法はどれですか。",
+  "choices": [
+    "EventBridge のスケジュールで毎晩 CodeBuild を起動し，Docker Hub のイメージを pull して ECR に push する。",
+    "ECR のレジストリのレプリケーション設定で，レプリケーション元として Docker Hub を指定する。",
+    "ECR に Docker Hub を上流とするプルスルーキャッシュルールを作り，認証情報を ecr-pullthroughcache/ で始まる名前のシークレットに保存する。",
+    "プルスルーキャッシュルールを作り，Docker Hub の認証情報を任意の名前のシークレットに保存して KMS キーで暗号化する。"
+  ],
+  "answerCount": 1
+}

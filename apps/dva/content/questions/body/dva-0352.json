@@ -1,0 +1,16 @@
+{
+  "id": "dva-0352",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "デプロイサーキットブレーカー（自動ロールバック）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "ローリング更新を使う ECS サービスで，新しいタスク定義のコンテナが起動直後に異常終了を繰り返し，デプロイがいつまでも終わらないことがありました。今後は，こうした失敗を自動で検知して，最後に完了したデプロイに戻したいと考えています。最も運用負荷の少ない方法はどれですか。",
+  "choices": [
+    "デプロイコントローラーを CODE_DEPLOY に変更し，サーキットブレーカーを有効にする。",
+    "EventBridge で SERVICE_DEPLOYMENT_FAILED を検知し，運用者がタスク定義を手で戻す。",
+    "サービスのデプロイ設定で，デプロイサーキットブレーカーを enable=true，rollback=true で有効にする。",
+    "minimumHealthyPercent を 0 にして，古いタスクをすぐに停止させる。"
+  ],
+  "answerCount": 1
+}

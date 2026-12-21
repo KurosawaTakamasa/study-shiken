@@ -1,0 +1,16 @@
+{
+  "id": "dva-0225",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "EC2キーペア（Parameter Store）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は AWS CloudFormation テンプレートで AWS::EC2::KeyPair リソースを定義し，新しいキーペアを作成した（PublicKeyMaterial は指定していない）。作成された秘密鍵を開発用 PC に取得する方法として正しいものはどれですか。",
+  "choices": [
+    "Parameter Store のパラメータ /ec2/keypair/<キーペアID> を --with-decryption で取得する。",
+    "スタックの出力（Outputs）タブに秘密鍵が自動で表示されるので，そこからコピーする。",
+    "AWS Secrets Manager に /ec2/keypair/ で始まる名前のシークレットとして保存されるので，GetSecretValue で取得する。",
+    "EC2 コンソールのキーペア画面で「秘密鍵をダウンロード」を選択する。"
+  ],
+  "answerCount": 1
+}

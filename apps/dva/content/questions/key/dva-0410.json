@@ -1,0 +1,112 @@
+{
+  "id": "dva-0410",
+  "answer": [
+    "B"
+  ],
+  "explanation": "CloudWatchは一部のリソースやAPIの利用量を AWS/Usage 名前空間に発行しており，Service Quotasと連携しています。数式 SERVICE_QUOTA(m1) でクォータの線をグラフに表示でき，m1/SERVICE_QUOTA(m1)*100 で利用率を計算してアラームにできます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CloudWatchは一部のリソースやAPIの利用量を AWS/Usage 名前空間に発行しており，Service Quotasと連携しています。数式 SERVICE_QUOTA(m1) でクォータの線をグラフに表示でき，m1/SERVICE_QUOTA(m1)*100 で利用率を計算してアラームにできます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0410.svg",
+      "alt": "図：［流れ：AWS/Usage（m1） → 数式で利用率を計算 →（m1/SERVICE_QUOTA(m1)*100）→ 80%超でALARM →（アクション）→ SNS通知］",
+      "caption": "クォータ利用率のアラーム"
+    },
+    {
+      "t": "table",
+      "head": [
+        "要素",
+        "役割"
+      ],
+      "rows": [
+        [
+          "AWS/Usage 名前空間",
+          "リソースやAPIの利用量メトリクス"
+        ],
+        [
+          "SERVICE_QUOTA(m1)",
+          "m1 に対応するクォータ値を返す数式関数"
+        ],
+        [
+          "m1/SERVICE_QUOTA(m1)*100",
+          "利用率（%）"
+        ],
+        [
+          "SNSトピック",
+          "ALARM時の通知先"
+        ]
+      ],
+      "caption": "クォータ監視に使う要素"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS Budgetsでコスト予算を作成…）",
+          "×",
+          "Budgetsは料金を監視するもので，サービスクォータの利用率は監視できません。"
+        ],
+        [
+          "B（AWS/Usage のメトリクス m1 …）",
+          "◯",
+          "SERVICE_QUOTA 関数は利用量メトリクスに対応するクォータ値を返すため，利用率（%）にアラームを設定できます。Service Quotasコンソールのクォータ画面からも，しきい値を選んでCloudWatchアラームを作成できます。"
+        ],
+        [
+          "C（AWS CloudTrailで Thro…）",
+          "×",
+          "クォータに達して失敗した後の事後対応になり，事前に通知するという要件を満たしません。"
+        ],
+        [
+          "D（毎月1日に，すべてのクォータの引き上げリ…）",
+          "×",
+          "必要のない引き上げを繰り返すことになり，利用量に応じた通知という要件も満たしません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "サービスクォータ（旧称: サービス制限）は，アカウントで使えるリソースやAPI呼び出しの上限です。多くは申請によって引き上げられます。"
+    },
+    {
+      "t": "point",
+      "text": "クォータに近づいたら通知するなら，AWS/Usage のメトリクスと SERVICE_QUOTA() で利用率を計算してアラーム（Service Quotasコンソールからも作成可）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Budgetsは料金を監視するもので，サービスクォータの利用率は監視できません。"
+    ],
+    [
+      "B",
+      "SERVICE_QUOTA 関数は利用量メトリクスに対応するクォータ値を返すため，利用率（%）にアラームを設定できます。Service Quotasコンソールのクォータ画面からも，しきい値を選んでCloudWatchアラームを作成できます。"
+    ],
+    [
+      "C",
+      "クォータに達して失敗した後の事後対応になり，事前に通知するという要件を満たしません。"
+    ],
+    [
+      "D",
+      "必要のない引き上げを繰り返すことになり，利用量に応じた通知という要件も満たしません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Quotas-Visualize-Alarms.html",
+      "https://docs.aws.amazon.com/servicequotas/latest/userguide/configure-cloudwatch.html"
+    ]
+  }
+}

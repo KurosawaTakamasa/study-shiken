@@ -1,0 +1,16 @@
+{
+  "id": "dva-0409",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "デプロイ通知（イベントパターン）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発チームはAWS CodeDeployでアプリをデプロイしています。デプロイが成功または失敗したときに，自動でチャットツールとメールに通知したいと考えています。最も運用負荷が少ない方法はどれですか。",
+  "choices": [
+    "AWS CloudTrailの証跡をS3に保存し，1時間ごとにAmazon Athenaでデプロイの結果を集計して送る。",
+    "EventBridge で source が aws.codedeploy の状態変更イベントに一致するルールを作り，SNS に送る。",
+    "デプロイグループに登録したCloudWatchアラームが，デプロイ完了時に自動でSNS通知を送るように設定する。",
+    "appspec.yml のすべてのライフサイクルフックに，メールを送るスクリプトを追加する。"
+  ],
+  "answerCount": 1
+}

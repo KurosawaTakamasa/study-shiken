@@ -1,0 +1,16 @@
+{
+  "id": "dva-0065",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "VPC接続（IPv6）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "VPC に接続した Lambda 関数から，IPv6 で外部のサービスに接続したいと考えています。VPC にはエグレスオンリーインターネットゲートウェイが用意されています。Lambda 側で必要な設定として正しいものはどれですか。",
+  "choices": [
+    "デュアルスタックのサブネットに接続し，Ipv6AllowedForDualStack を有効にする。",
+    "関数を IPv6 のみのサブネットに接続し直す。",
+    "関数を VPC から外し，IPv6 を有効にする設定を追加する。",
+    "NAT ゲートウェイを経由させれば，追加の設定なしで IPv6 の通信になる。"
+  ],
+  "answerCount": 1
+}

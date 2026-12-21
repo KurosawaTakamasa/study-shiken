@@ -1,0 +1,122 @@
+{
+  "id": "dva-0097",
+  "answer": [
+    "A",
+    "B"
+  ],
+  "explanation": "DynamoDB Streams は項目の変更を時系列で記録し，StreamViewType で記録する内容（KEYS_ONLY，NEW_IMAGE，OLD_IMAGE，NEW_AND_OLD_IMAGES）を選びます。Lambda はイベントソースマッピングでストリームをポーリングするため，実行ロールにストリームの読み取り権限が必要です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "DynamoDB Streams は項目の変更を時系列で記録し，StreamViewType で記録する内容（KEYS_ONLY，NEW_IMAGE，OLD_IMAGE，NEW_AND_OLD_IMAGES）を選びます。Lambda はイベントソースマッピングでストリームをポーリングするため，実行ロールにストリームの読み取り権限が必要です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0097.svg",
+      "alt": "図：［更新時：アプリ →（UpdateItem）→ DynamoDB テーブル →（変更を記録）→ DynamoDB Streams →（イベントソースマッピング）→ Lambda（監査ログ）］",
+      "caption": "DynamoDB Streams から Lambda へ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "値",
+        "含まれる内容"
+      ],
+      "rows": [
+        [
+          "KEYS_ONLY",
+          "変更された項目のキー属性のみ"
+        ],
+        [
+          "NEW_IMAGE",
+          "変更後の項目全体"
+        ],
+        [
+          "OLD_IMAGE",
+          "変更前の項目全体"
+        ],
+        [
+          "NEW_AND_OLD_IMAGES",
+          "変更前と変更後の両方"
+        ]
+      ],
+      "caption": "StreamViewType の種類"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（テーブルのストリームを StreamVi…）",
+          "◯",
+          "各レコードに OldImage（変更前）と NewImage（変更後）が含まれます。"
+        ],
+        [
+          "B（実行ロールに dynamodb:GetR…）",
+          "◯",
+          "Lambda はこれらの権限でストリームを読み取ります。"
+        ],
+        [
+          "C（テーブルのストリームを StreamVi…）",
+          "×",
+          "キー属性しか含まれないため，変更前後の値を比較できません。"
+        ],
+        [
+          "D（関数のリソースベースポリシーで，プリンシ…）",
+          "×",
+          "DynamoDB Streams はイベントソースマッピングで Lambda がポーリングするため，この許可は不要です。"
+        ],
+        [
+          "E（ストリームを作成した後で，StreamV…）",
+          "×",
+          "StreamViewType はストリームを作った後に変更できません。変える場合はストリームを無効にして作り直します。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "ストリームのレコードは 24 時間保持されます。StreamViewType は後から変えられないので，最初に用途に合わせて選びます。"
+    },
+    {
+      "t": "point",
+      "text": "変更前後の値が要るなら NEW_AND_OLD_IMAGES。ストリームの読み取りは実行ロールの権限。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "各レコードに OldImage（変更前）と NewImage（変更後）が含まれます。"
+    ],
+    [
+      "B",
+      "Lambda はこれらの権限でストリームを読み取ります。"
+    ],
+    [
+      "C",
+      "キー属性しか含まれないため，変更前後の値を比較できません。"
+    ],
+    [
+      "D",
+      "DynamoDB Streams はイベントソースマッピングで Lambda がポーリングするため，この許可は不要です。"
+    ],
+    [
+      "E",
+      "StreamViewType はストリームを作った後に変更できません。変える場合はストリームを無効にして作り直します。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html",
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/iam-policy-example-lamda-process-dynamodb-streams.html"
+    ]
+  }
+}

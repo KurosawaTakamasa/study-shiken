@@ -1,0 +1,16 @@
+{
+  "id": "dva-0367",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "X-Rayトレース（アノテーション）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は，会員ランク（tier）ごとに遅いリクエストを調べるため，X-Ray SDK で tier の値をメタデータとして記録しています。しかし，「premium 会員で応答時間が 3 秒を超えたトレース」をコンソールで絞り込めません。最も適切な方法はどれですか。",
+  "choices": [
+    "メタデータのまま，フィルター式に metadata[tier] = \"premium\" を指定する。",
+    "tier をアノテーションとして記録し，フィルター式 annotation[tier] = \"premium\" で検索する。",
+    "サンプリングルールを変更し，すべてのリクエストをトレースする。",
+    "http.status != 200 のフィルター式で検索する。"
+  ],
+  "answerCount": 1
+}

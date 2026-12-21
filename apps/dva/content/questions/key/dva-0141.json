@@ -1,0 +1,109 @@
+{
+  "id": "dva-0141",
+  "answer": [
+    "B"
+  ],
+  "explanation": "BatchGetItem は，レスポンスサイズの上限超過やプロビジョニング済みスループットの超過などがあると部分的な結果を返し，未処理のキーを UnprocessedKeys に入れます。すぐに再試行すると再びスロットリングされる可能性があるため，AWS はエクスポネンシャルバックオフでの再試行を強く推奨しています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "BatchGetItem は，レスポンスサイズの上限超過やプロビジョニング済みスループットの超過などがあると部分的な結果を返し，未処理のキーを UnprocessedKeys に入れます。すぐに再試行すると再びスロットリングされる可能性があるため，AWS はエクスポネンシャルバックオフでの再試行を強く推奨しています。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0141.svg",
+      "alt": "図：BatchGetItem →（部分的な結果）→ UnprocessedKeys あり → バックオフで待機 →（UnprocessedKeys を渡す）→ 再リクエスト",
+      "caption": "再試行の流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "API",
+        "1 回あたりの上限",
+        "未処理分の返し方"
+      ],
+      "rows": [
+        [
+          "BatchGetItem",
+          "100 項目・16 MB",
+          "UnprocessedKeys"
+        ],
+        [
+          "BatchWriteItem",
+          "25 リクエスト・16 MB",
+          "UnprocessedItems"
+        ]
+      ],
+      "caption": "バッチ API の上限"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（UnprocessedKeys をすぐに…）",
+          "×",
+          "待たずに再試行すると，テーブルのスロットリングで再び失敗しやすくなります。"
+        ],
+        [
+          "B（UnprocessedKeys が空でな…）",
+          "◯",
+          "UnprocessedKeys はそのまま次の BatchGetItem に渡せます。"
+        ],
+        [
+          "C（1 回のリクエストを 200 項目に増や…）",
+          "×",
+          "BatchGetItem は 1 回あたり最大 100 項目（合計 16 MB）で，超えると ValidationException になります。"
+        ],
+        [
+          "D（BatchGetItem をやめ，Sca…）",
+          "×",
+          "キャパシティを大量に消費し，非効率です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "エクスポネンシャルバックオフとは，再試行のたびに待ち時間を 2 倍などに伸ばしていく方法です。混雑しているサービスに負荷をかけ続けず，成功の可能性を高めます。"
+    },
+    {
+      "t": "point",
+      "text": "BatchGetItem は部分成功あり。UnprocessedKeys をバックオフ付きで再試行する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "待たずに再試行すると，テーブルのスロットリングで再び失敗しやすくなります。"
+    ],
+    [
+      "B",
+      "UnprocessedKeys はそのまま次の BatchGetItem に渡せます。"
+    ],
+    [
+      "C",
+      "BatchGetItem は 1 回あたり最大 100 項目（合計 16 MB）で，超えると ValidationException になります。"
+    ],
+    [
+      "D",
+      "キャパシティを大量に消費し，非効率です。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0027"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html"
+    ]
+  }
+}

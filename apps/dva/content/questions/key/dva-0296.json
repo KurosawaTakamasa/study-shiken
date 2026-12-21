@@ -1,0 +1,112 @@
+{
+  "id": "dva-0296",
+  "answer": [
+    "B"
+  ],
+  "explanation": "cfn-lint（AWS CloudFormation Linter）は，JSON/YAMLテンプレートをリソースプロバイダースキーマと追加ルールに照らして検証し，不正なプロパティ，サポートされていない値，壊れた参照などを見つけます。pre-commit フックやエディタと連携でき，AWS SAMテンプレートは sam validate --lint で検証できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "cfn-lint（AWS CloudFormation Linter）は，JSON/YAMLテンプレートをリソースプロバイダースキーマと追加ルールに照らして検証し，不正なプロパティ，サポートされていない値，壊れた参照などを見つけます。pre-commit フックやエディタと連携でき，AWS SAMテンプレートは sam validate --lint で検証できます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0296.svg",
+      "alt": "図：［コミット前：テンプレート編集 →（git commit）→ pre-commit（cfn-lint） →（エラーなし）→ コミット →（CI/CD）→ デプロイ］",
+      "caption": "cfn-lint を使った早期検出"
+    },
+    {
+      "t": "table",
+      "head": [
+        "方法",
+        "実行場所",
+        "タイミング"
+      ],
+      "rows": [
+        [
+          "cfn-lint（エディタ・pre-commit）",
+          "ローカル",
+          "書いているとき・コミット前"
+        ],
+        [
+          "sam validate --lint",
+          "ローカル",
+          "デプロイ前"
+        ],
+        [
+          "デプロイ前検証（変更セット作成時など）",
+          "AWS",
+          "テンプレート送信後・リソース作成前"
+        ]
+      ],
+      "caption": "テンプレートの誤りを見つけるタイミング"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（変更セットを作成して，エラーが出るかどう…）",
+          "×",
+          "変更セットの作成はAWSにテンプレートを送ってから行う操作で，「送る前・コミット前にローカルで」という要件に合いません。"
+        ],
+        [
+          "B（cfn-lint を pre-commi…）",
+          "◯",
+          "cfn-lint はリソースプロバイダースキーマに照らして不正なプロパティや値をローカルで検出でき，pre-commit で変更したテンプレートをコミット前に検証できます。"
+        ],
+        [
+          "C（AWS CloudTrail を有効にし…）",
+          "×",
+          "CloudTrailは実行されたAPI呼び出しの記録で，デプロイ前にテンプレートの誤りを見つける仕組みではありません。"
+        ],
+        [
+          "D（スタックの終了保護を有効にして，失敗した…）",
+          "×",
+          "終了保護はスタックの誤削除を防ぐ設定で，テンプレートの誤りの検出とは関係ありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "リンター（linter）は，プログラムを実行する前にソースを静的に調べて誤りや問題を指摘するツールです。pre-commit は，Gitのコミット直前に決めたチェックを自動で実行する仕組みです。"
+    },
+    {
+      "t": "point",
+      "text": "テンプレートの誤りを送る前に見つけるのは cfn-lint（SAMなら sam validate --lint）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "変更セットの作成はAWSにテンプレートを送ってから行う操作で，「送る前・コミット前にローカルで」という要件に合いません。"
+    ],
+    [
+      "B",
+      "cfn-lint はリソースプロバイダースキーマに照らして不正なプロパティや値をローカルで検出でき，pre-commit で変更したテンプレートをコミット前に検証できます。"
+    ],
+    [
+      "C",
+      "CloudTrailは実行されたAPI呼び出しの記録で，デプロイ前にテンプレートの誤りを見つける仕組みではありません。"
+    ],
+    [
+      "D",
+      "終了保護はスタックの誤削除を防ぐ設定で，テンプレートの誤りの検出とは関係ありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-lint.html",
+      "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/validate-cfn-lint.html"
+    ]
+  }
+}

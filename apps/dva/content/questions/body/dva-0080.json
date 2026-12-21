@@ -1,0 +1,16 @@
+{
+  "id": "dva-0080",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "SnapStart（コールドスタート）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Java 21 マネージドランタイムで動く Lambda 関数は，Spring フレームワークの初期化に時間がかかり，コールドスタートで数秒の遅延が発生しています。追加料金をかけずにコールドスタートを短縮したい場合，最も適切な方法はどれですか。",
+  "choices": [
+    "公開バージョンで SnapStart を有効にし，エイリアスで呼び出す。",
+    "プロビジョニングされた同時実行を設定する。",
+    "$LATEST で SnapStart を有効にする。",
+    "メモリを 128 MB に減らして，初期化を軽くする。"
+  ],
+  "answerCount": 1
+}

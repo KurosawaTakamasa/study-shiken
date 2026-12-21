@@ -1,0 +1,110 @@
+{
+  "id": "dva-0203",
+  "answer": [
+    "A"
+  ],
+  "explanation": "CloudFront でビューワー向けの HTTPS に ACM 証明書を使う場合，証明書は米国東部（バージニア北部）リージョン（us-east-1）でリクエストまたはインポートする必要があります。アプリケーション本体（オリジン）がどのリージョンにあっても同じです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CloudFront でビューワー向けの HTTPS に ACM 証明書を使う場合，証明書は米国東部（バージニア北部）リージョン（us-east-1）でリクエストまたはインポートする必要があります。アプリケーション本体（オリジン）がどのリージョンにあっても同じです。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0203.svg",
+      "alt": "図：［構成：ユーザー →（HTTPS（www.example.com））→ CloudFront（us-east-1 の証明書） →（オリジンへ転送）→ オリジン（東京の ALB）］",
+      "caption": "CloudFront 経由の HTTPS 構成"
+    },
+    {
+      "t": "table",
+      "head": [
+        "利用先",
+        "証明書のリージョン"
+      ],
+      "rows": [
+        [
+          "CloudFront（ビューワー向け HTTPS）",
+          "us-east-1"
+        ],
+        [
+          "API Gateway エッジ最適化カスタムドメイン",
+          "us-east-1"
+        ],
+        [
+          "API Gateway リージョンカスタムドメイン",
+          "API と同じリージョン"
+        ]
+      ],
+      "caption": "ACM 証明書を用意するリージョン"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（米国東部（バージニア北部）リージョン（u…）",
+          "◯",
+          "ビューワーと CloudFront の間の HTTPS に使う ACM 証明書は us-east-1 でリクエスト（またはインポート）する必要がある。"
+        ],
+        [
+          "B（CloudFront は ACM 証明書…）",
+          "×",
+          "CloudFront は ACM 証明書に対応している。問題は証明書のリージョン。"
+        ],
+        [
+          "C（証明書の検証方法をメール検証から DNS…）",
+          "×",
+          "検証方法は更新の自動化には影響するが，CloudFront で選べるかどうかはリージョンで決まる。"
+        ],
+        [
+          "D（東京リージョンの証明書を ExportC…）",
+          "×",
+          "エクスポートする必要はなく，us-east-1 で証明書を用意すればよい。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "ACM 証明書はリージョン単位のリソースです。グローバルに配信する CloudFront は us-east-1 の証明書を参照する決まりになっています。"
+    },
+    {
+      "t": "point",
+      "text": "CloudFront（および API Gateway のエッジ最適化カスタムドメイン）用の ACM 証明書は us-east-1 で用意する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ビューワーと CloudFront の間の HTTPS に使う ACM 証明書は us-east-1 でリクエスト（またはインポート）する必要がある。"
+    ],
+    [
+      "B",
+      "CloudFront は ACM 証明書に対応している。問題は証明書のリージョン。"
+    ],
+    [
+      "C",
+      "検証方法は更新の自動化には影響するが，CloudFront で選べるかどうかはリージョンで決まる。"
+    ],
+    [
+      "D",
+      "エクスポートする必要はなく，us-east-1 で証明書を用意すればよい。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0289"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0170",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "CloudFront署名付きCookie（プライベートコンテンツ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "動画配信サービスでは，有料会員だけが Amazon CloudFront 経由で HLS 形式の動画を視聴できるようにします。HLS の動画は1本あたり多数のセグメントファイルとプレイリストで構成されており，既存のプレイヤーが参照するURLは変更したくありません。最も適切な方法はどれですか。",
+  "choices": [
+    "CloudFront 署名付きCookieを会員のブラウザに設定し，動画のパスへのアクセスを許可する",
+    "セグメントファイルごとに CloudFront 署名付きURLを発行し，プレイリストを書き換える",
+    "S3 の署名付きURLをプレイヤーに渡し，CloudFront を経由せずに配信する",
+    "CloudFront の地理的制限を有効にし，会員の国からのアクセスだけを許可する"
+  ],
+  "answerCount": 1
+}

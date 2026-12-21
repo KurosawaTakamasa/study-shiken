@@ -1,0 +1,107 @@
+{
+  "id": "dva-0154",
+  "answer": [
+    "A"
+  ],
+  "explanation": "API Gateway は，メソッドに認可スコープが設定されていない場合は送られたトークンをIDトークンとして検証し，スコープが設定されている場合はアクセストークンのスコープと照合します。一致するスコープがなければ 401 Unauthorized になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "API Gateway は，メソッドに認可スコープが設定されていない場合は送られたトークンをIDトークンとして検証し，スコープが設定されている場合はアクセストークンのスコープと照合します。一致するスコープがなければ 401 Unauthorized になります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0154.svg",
+      "alt": "図：［認可：クライアント →（Authorization: アクセストークン）→ API Gateway →（scope を照合）→ Cognitoオーソライザー →（一致すれば転送）→ バックエンド］",
+      "caption": "スコープ付きメソッドの呼び出し"
+    },
+    {
+      "t": "table",
+      "head": [
+        "メソッドの認可スコープ",
+        "送るトークン",
+        "検証内容"
+      ],
+      "rows": [
+        [
+          "設定なし",
+          "IDトークン",
+          "ユーザープールが発行した有効なIDか"
+        ],
+        [
+          "設定あり",
+          "アクセストークン",
+          "scope に一致するスコープがあるか"
+        ]
+      ],
+      "caption": "メソッドの設定と必要なトークン"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（認可スコープがあるメソッドはアクセストー…）",
+          "◯",
+          "スコープはアクセストークンの scope クレームに含まれ，メソッドのスコープと一致した場合に呼び出しが成功します。"
+        ],
+        [
+          "B（Authorization ヘッダーでは…）",
+          "×",
+          "x-api-key は API キー用のヘッダーで，Cognito オーソライザーのトークン送信先ではありません。"
+        ],
+        [
+          "C（Cognito オーソライザーは RES…）",
+          "×",
+          "Cognito ユーザープールのオーソライザー（COGNITO_USER_POOLS）は REST API で利用できます。"
+        ],
+        [
+          "D（IDトークンの有効期限は最大5分なので，…）",
+          "×",
+          "IDトークンの有効期限は5分〜1日の範囲で設定できます。今回の原因はトークンの種類です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "IDトークンは「ユーザーが誰か」を表す属性（メールアドレスなど）を持ち，アクセストークンは「何を許可されているか」を表す scope を持ちます。"
+    },
+    {
+      "t": "point",
+      "text": "メソッドにOAuthスコープを設定したら，クライアントはアクセストークンを送る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "スコープはアクセストークンの scope クレームに含まれ，メソッドのスコープと一致した場合に呼び出しが成功します。"
+    ],
+    [
+      "B",
+      "x-api-key は API キー用のヘッダーで，Cognito オーソライザーのトークン送信先ではありません。"
+    ],
+    [
+      "C",
+      "Cognito ユーザープールのオーソライザー（COGNITO_USER_POOLS）は REST API で利用できます。"
+    ],
+    [
+      "D",
+      "IDトークンの有効期限は5分〜1日の範囲で設定できます。今回の原因はトークンの種類です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-enable-cognito-user-pool.html",
+      "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-with-identity-providers.html"
+    ]
+  }
+}

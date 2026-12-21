@@ -1,0 +1,16 @@
+{
+  "id": "dva-0013",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "指数バックオフ（ジッター）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "アプリケーションからAmazon DynamoDBへの書き込みで，アクセスが集中する時間帯にThrottlingExceptionやProvisionedThroughputExceededExceptionが断続的に発生しています。アプリケーション側の対処として，AWSが推奨する方法はどれですか。",
+  "choices": [
+    "指数バックオフとジッター（ランダムな待ち時間）を組み合わせて再試行する",
+    "エラーが出たら待たずにすぐ再試行し，成功するまでループする",
+    "すべてのクライアントが固定で1秒待ってから一斉に再試行する",
+    "例外を無視して，クライアントには成功を返す"
+  ],
+  "answerCount": 1
+}

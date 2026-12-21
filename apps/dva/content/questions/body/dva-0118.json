@@ -1,0 +1,16 @@
+{
+  "id": "dva-0118",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "ストレージクラス（アクセスパターン）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるアプリケーションは，ユーザーがアップロードしたファイルを Amazon S3 に保存します。ファイルによってアクセス頻度が大きく異なり，どのファイルがいつ参照されるか予測できません。取り出し料金を気にせず，アクセスパターンに応じてストレージコストを自動で最適化したい場合，どのストレージクラスを選ぶべきですか。",
+  "choices": [
+    "S3 Standard-IA",
+    "S3 Glacier Flexible Retrieval",
+    "S3 Intelligent-Tiering",
+    "S3 One Zone-IA"
+  ],
+  "answerCount": 1
+}

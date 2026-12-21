@@ -1,0 +1,16 @@
+{
+  "id": "dva-0195",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "ロールセッション名（監査）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "複数の運用担当者が同じIAMロール OpsRole を引き受けて作業しています。AWS CloudTrail のログで，どの担当者がどの操作を行ったのかを区別できるようにしたいと考えています。最も簡単な方法はどれですか。",
+  "choices": [
+    "OpsRole の権限ポリシーに担当者名をタグとして追加する",
+    "AssumeRole の DurationSeconds を担当者ごとに変える",
+    "AssumeRole の RoleSessionName に，担当者を識別できる名前を指定する",
+    "担当者ごとに，OpsRole と同じ権限を持つ別のロールを作成する"
+  ],
+  "answerCount": 1
+}

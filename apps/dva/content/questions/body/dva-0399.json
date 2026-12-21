@@ -1,0 +1,16 @@
+{
+  "id": "dva-0399",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "埋め込みメトリクスフォーマット（EMF）（カスタムメトリクス）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Lambda関数で，注文1件ごとの「注文金額」をCloudWatchのカスタムメトリクスとして記録し，グラフやアラームに使いたいと考えています。呼び出しのたびに PutMetricData APIを同期的に呼ぶと，処理時間が延びるうえAPI呼び出しの料金もかかります。最も適切な方法はどれですか。",
+  "choices": [
+    "ログに「金額=1200」のようなテキストを出力すれば，CloudWatchが自動でメトリクスに変換する。",
+    "埋め込みメトリクスフォーマット（EMF）のJSONをログとして標準出力に書き，CloudWatch Logsにメトリクスを抽出させる。",
+    "X-Rayのアノテーションに金額を記録すれば，CloudWatchメトリクスとしてグラフ化される。",
+    "CloudWatch Logs Insights のクエリを1分ごとに手動で実行し，結果をダッシュボードに貼り付ける。"
+  ],
+  "answerCount": 1
+}

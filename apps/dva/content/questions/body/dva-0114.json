@@ -1,0 +1,16 @@
+{
+  "id": "dva-0114",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "リレーショナルデータベース（アクセスパターン）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "既存の受発注システムを AWS に移行します。アプリケーションは MySQL を使っており，複数テーブルの結合を伴うアドホックな検索や，在庫と注文を同時に更新するトランザクションを多用しています。将来のクエリパターンも予測しにくい状況です。コード変更を最小にして移行する場合，最も適したデータストアはどれですか。",
+  "choices": [
+    "Amazon DynamoDB",
+    "Amazon Aurora MySQL 互換エディション",
+    "Amazon ElastiCache（Valkey）",
+    "Amazon S3"
+  ],
+  "answerCount": 1
+}

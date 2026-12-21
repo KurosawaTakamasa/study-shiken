@@ -1,0 +1,85 @@
+{
+  "id": "dva-0226",
+  "answer": [
+    "B"
+  ],
+  "explanation": "EC2 Instance Connect の SendSSHPublicKey は，指定した OS ユーザー用に公開鍵をインスタンスへ一時的に登録する API で，鍵は 60 秒間だけ有効です。誰がどのインスタンスにこの API を呼べるかを IAM で制御できるため，長期間有効な鍵を配布・管理する必要がなくなります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "EC2 Instance Connect の SendSSHPublicKey は，指定した OS ユーザー用に公開鍵をインスタンスへ一時的に登録する API で，鍵は 60 秒間だけ有効です。誰がどのインスタンスにこの API を呼べるかを IAM で制御できるため，長期間有効な鍵を配布・管理する必要がなくなります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0226.svg",
+      "alt": "図：［鍵の送信：開発者 →（SendSSHPublicKey（IAM で認可））→ EC2 Instance Connect API →（公開鍵を 60 秒間有効化）→ EC2 インスタンス］／［接続：開発者（秘密鍵） →（60 秒以内に SSH 接続）→ EC2 インスタンス］",
+      "caption": "EC2 Instance Connect による接続"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（送信した公開鍵はインスタンスの auth…）",
+          "×",
+          "鍵は一時的に有効になるだけで，恒久的に登録されるわけではない。"
+        ],
+        [
+          "B（送信した公開鍵はインスタンスで 60 秒…）",
+          "◯",
+          "SendSSHPublicKey で送った公開鍵は 60 秒間だけ有効。InstanceId，InstanceOSUser，SSHPublicKey を指定し，IAM ポリシーで誰が呼べるかを制御できる。"
+        ],
+        [
+          "C（SendSSHPublicKey には秘…）",
+          "×",
+          "送るのは公開鍵で，秘密鍵は利用者の手元に置いたまま接続に使う。"
+        ],
+        [
+          "D（送信した公開鍵は 24 時間有効なので，…）",
+          "×",
+          "有効期間は 60 秒間。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "必須パラメータは InstanceId（インスタンス ID），InstanceOSUser（ログインする OS ユーザー名），SSHPublicKey（公開鍵）で，AvailabilityZone は省略できます。"
+    },
+    {
+      "t": "point",
+      "text": "EC2 Instance Connect の SendSSHPublicKey で送った公開鍵は 60 秒間だけ有効。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "鍵は一時的に有効になるだけで，恒久的に登録されるわけではない。"
+    ],
+    [
+      "B",
+      "SendSSHPublicKey で送った公開鍵は 60 秒間だけ有効。InstanceId，InstanceOSUser，SSHPublicKey を指定し，IAM ポリシーで誰が呼べるかを制御できる。"
+    ],
+    [
+      "C",
+      "送るのは公開鍵で，秘密鍵は利用者の手元に置いたまま接続に使う。"
+    ],
+    [
+      "D",
+      "有効期間は 60 秒間。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/ec2-instance-connect/latest/APIReference/API_SendSSHPublicKey.html"
+    ]
+  }
+}

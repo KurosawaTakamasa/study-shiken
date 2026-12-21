@@ -1,0 +1,111 @@
+{
+  "id": "dva-0224",
+  "answer": [
+    "C"
+  ],
+  "explanation": "EC2 のキーペアは，RSA（Linux・Windows）と ED25519（Linux のみ）に対応しています。ssh-keygen など外部ツールで作成した鍵は，公開鍵だけを import-key-pair（コンソールの「キーペアをインポート」）で EC2 に登録し，秘密鍵は手元で保管します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "EC2 のキーペアは，RSA（Linux・Windows）と ED25519（Linux のみ）に対応しています。ssh-keygen など外部ツールで作成した鍵は，公開鍵だけを import-key-pair（コンソールの「キーペアをインポート」）で EC2 に登録し，秘密鍵は手元で保管します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0224.svg",
+      "alt": "図：［インポート：開発者 PC（ssh-keygen） →（import-key-pair（公開鍵））→ EC2（公開鍵を登録） →（起動時にキーペアを指定）→ Linux インスタンス］／［接続：開発者 PC（秘密鍵） →（ssh -i 秘密鍵）→ Linux インスタンス］",
+      "caption": "外部で作成した鍵のインポート"
+    },
+    {
+      "t": "table",
+      "head": [
+        "キーの種類",
+        "Linux",
+        "Windows"
+      ],
+      "rows": [
+        [
+          "RSA",
+          "対応",
+          "対応"
+        ],
+        [
+          "ED25519",
+          "対応",
+          "非対応"
+        ],
+        [
+          "DSA",
+          "非対応",
+          "非対応"
+        ]
+      ],
+      "caption": "EC2 キーペアの種類と対応 OS"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ED25519 の公開鍵を EC2 にイ…）",
+          "×",
+          "ED25519 キーは Windows インスタンスではサポートされていない。"
+        ],
+        [
+          "B（EC2 にインポートするのは秘密鍵で，公…）",
+          "×",
+          "インポートするのは公開鍵で，秘密鍵は手元に保管する。"
+        ],
+        [
+          "C（ED25519 キーは Linux イン…）",
+          "◯",
+          "EC2 は Linux・Windows 両方で RSA を，Linux のみで ED25519 をサポートする。外部で作成した鍵は公開鍵だけをインポートする。"
+        ],
+        [
+          "D（EC2 は DSA キーにも対応している…）",
+          "×",
+          "EC2 は DSA キーを受け付けない。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "秘密鍵ファイルの形式は，OpenSSH 用が .pem，PuTTY 用が .ppk です。どちらの形式で使うかは接続に使うツールで決まります。"
+    },
+    {
+      "t": "point",
+      "text": "ED25519 は Linux のみ，Windows は RSA。外部で作った鍵は公開鍵だけをインポートする。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ED25519 キーは Windows インスタンスではサポートされていない。"
+    ],
+    [
+      "B",
+      "インポートするのは公開鍵で，秘密鍵は手元に保管する。"
+    ],
+    [
+      "C",
+      "EC2 は Linux・Windows 両方で RSA を，Linux のみで ED25519 をサポートする。外部で作成した鍵は公開鍵だけをインポートする。"
+    ],
+    [
+      "D",
+      "EC2 は DSA キーを受け付けない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html"
+    ]
+  }
+}

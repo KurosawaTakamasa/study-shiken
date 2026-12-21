@@ -1,0 +1,16 @@
+{
+  "id": "dva-0066",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "インターフェイスエンドポイント（Lambda呼び出し）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "プライベートサブネットの Amazon EC2 インスタンスで動くアプリケーションが，AWS SDK で Lambda 関数を呼び出す（Invoke）必要があります。サブネットにはインターネットへの経路がありません。インターネットを経由せずに呼び出す方法はどれですか。",
+  "choices": [
+    "呼び出される Lambda 関数を同じ VPC に接続する。",
+    "Lambda のインターフェイス VPC エンドポイントを作成し，プライベート DNS 名を有効にする。",
+    "Lambda 用のゲートウェイ VPC エンドポイントを作成する。",
+    "EC2 インスタンスに Elastic IP を割り当て，プライベートサブネットのまま使う。"
+  ],
+  "answerCount": 1
+}

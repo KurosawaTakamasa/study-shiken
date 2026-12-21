@@ -1,0 +1,16 @@
+{
+  "id": "dva-0132",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "書き込みキャパシティユニット（トランザクション）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "決済処理で TransactWriteItems を使い，1 項目あたり 1.5 KB の項目を合計で毎秒 40 項目書き込みます。プロビジョニング済みキャパシティモードで必要な書き込みキャパシティユニット（WCU）はいくつですか。",
+  "choices": [
+    "160 WCU",
+    "60 WCU",
+    "80 WCU",
+    "120 WCU"
+  ],
+  "answerCount": 1
+}

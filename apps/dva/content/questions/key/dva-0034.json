@@ -1,0 +1,107 @@
+{
+  "id": "dva-0034",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Amazon Data Firehoseは，データを受け取ってバッファリングし，S3などの送信先に自動で配信するフルマネージドサービスです。Lambdaによるデータ変換を有効にすると，各レコードを変換してから配信できます。変換用Lambdaは，各レコードについてrecordId・result（Ok／Dropped／ProcessingFailed）・data（Base64エンコード）を返す必要があります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Amazon Data Firehoseは，データを受け取ってバッファリングし，S3などの送信先に自動で配信するフルマネージドサービスです。Lambdaによるデータ変換を有効にすると，各レコードを変換してから配信できます。変換用Lambdaは，各レコードについてrecordId・result（Ok／Dropped／ProcessingFailed）・data（Base64エンコード）を返す必要があります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0034.svg",
+      "alt": "図：［配信：Webサイト →（クリックデータ）→ Data Firehose →（レコードを渡す）→ 変換用Lambda →（変換結果を配信）→ Amazon S3］",
+      "caption": "Firehoseによる変換と配信"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "内容"
+      ],
+      "rows": [
+        [
+          "recordId",
+          "入力と同じレコードID（一致しないと変換失敗扱い）"
+        ],
+        [
+          "result",
+          "Ok／Dropped／ProcessingFailed"
+        ],
+        [
+          "data",
+          "変換後のデータ（Base64エンコード）"
+        ]
+      ],
+      "caption": "Firehoseの変換用Lambdaが返す項目"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Kinesis Data Streams…）",
+          "×",
+          "動きはしますが，EC2とコンシューマーアプリケーションの運用が必要です。"
+        ],
+        [
+          "B（Amazon Data Firehose…）",
+          "◯",
+          "サーバー管理なしで，変換からS3への配信までを実現できます。"
+        ],
+        [
+          "C（データをSQSに送り，1時間ごとのcro…）",
+          "×",
+          "1時間ごとでは「ほぼリアルタイム」の要件を満たしません。"
+        ],
+        [
+          "D（Kinesis Data Streams…）",
+          "×",
+          "ストリームは一時的なデータの通り道で，分析用の長期保存先には向きません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Firehoseはデータを一定のサイズまたは時間ためてからまとめて送る（バッファリング）ため，「リアルタイム」ではなく「ほぼリアルタイム」と表現されます。"
+    },
+    {
+      "t": "point",
+      "text": "ストリーミングデータを変換してS3へ，コード最小・サーバーなし→Data Firehose＋Lambda変換。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "動きはしますが，EC2とコンシューマーアプリケーションの運用が必要です。"
+    ],
+    [
+      "B",
+      "サーバー管理なしで，変換からS3への配信までを実現できます。"
+    ],
+    [
+      "C",
+      "1時間ごとでは「ほぼリアルタイム」の要件を満たしません。"
+    ],
+    [
+      "D",
+      "ストリームは一時的なデータの通り道で，分析用の長期保存先には向きません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/firehose/latest/dev/data-transformation-status-model.html"
+    ]
+  }
+}

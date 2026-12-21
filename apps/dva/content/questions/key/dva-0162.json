@@ -1,0 +1,111 @@
+{
+  "id": "dva-0162",
+  "answer": [
+    "B"
+  ],
+  "explanation": "EKS Pod Identity では，IAMロールを Kubernetes のサービスアカウントに関連付け，そのサービスアカウントを使うPodだけがロールの権限を得ます。OIDCプロバイダーを使わないため IRSA より設定がシンプルで，1つのロールを複数クラスターで再利用しやすくなります。各ノードで Pod Identity Agent（DaemonSet）が動作して認証情報を配布します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "EKS Pod Identity では，IAMロールを Kubernetes のサービスアカウントに関連付け，そのサービスアカウントを使うPodだけがロールの権限を得ます。OIDCプロバイダーを使わないため IRSA より設定がシンプルで，1つのロールを複数クラスターで再利用しやすくなります。各ノードで Pod Identity Agent（DaemonSet）が動作して認証情報を配布します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0162.svg",
+      "alt": "図：［認証情報：Pod（SDK） →（ノード内で要求）→ Pod Identity Agent →（関連付けを確認）→ EKS Auth →（ロールを引き受け）→ IAMロールの一時認証情報］",
+      "caption": "EKS Pod Identity の流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "方法",
+        "OIDCプロバイダー",
+        "権限の単位"
+      ],
+      "rows": [
+        [
+          "ノードのIAMロール",
+          "不要",
+          "ノード上の全Pod"
+        ],
+        [
+          "IRSA",
+          "クラスターごとに必要",
+          "サービスアカウント"
+        ],
+        [
+          "EKS Pod Identity",
+          "不要",
+          "サービスアカウント"
+        ]
+      ],
+      "caption": "Pod に権限を与える方法の比較"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ノードのIAMロールに S3 の権限を付…）",
+          "×",
+          "ノードロールの権限は全Podが使えるため，権限の分離になりません。"
+        ],
+        [
+          "B（EKS Pod Identity Age…）",
+          "◯",
+          "Pod Identity はOIDCプロバイダーを使わず，サービスアカウント単位でロールを関連付けられます。"
+        ],
+        [
+          "C（Pod の環境変数にIAMユーザーのアク…）",
+          "×",
+          "長期的な認証情報を配布することになり推奨されません。"
+        ],
+        [
+          "D（クラスターごとにIAMのOIDCプロバイ…）",
+          "×",
+          "IRSA でも権限は分離できますが，要件の「OIDCプロバイダーの作成・管理を省く」を満たしません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "サービスアカウントは，Kubernetes でPodに割り当てるIDです。Pod Identity では「サービスアカウント ↔ IAMロール」の関連付けを EKS 側で管理します。"
+    },
+    {
+      "t": "point",
+      "text": "EKS の Pod 単位の権限は Pod Identity（OIDCプロバイダー不要）または IRSA で付与する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ノードロールの権限は全Podが使えるため，権限の分離になりません。"
+    ],
+    [
+      "B",
+      "Pod Identity はOIDCプロバイダーを使わず，サービスアカウント単位でロールを関連付けられます。"
+    ],
+    [
+      "C",
+      "長期的な認証情報を配布することになり推奨されません。"
+    ],
+    [
+      "D",
+      "IRSA でも権限は分離できますが，要件の「OIDCプロバイダーの作成・管理を省く」を満たしません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html"
+    ]
+  }
+}

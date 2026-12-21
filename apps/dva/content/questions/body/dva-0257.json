@@ -1,0 +1,16 @@
+{
+  "id": "dva-0257",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "リソースベースポリシー（混乱した代理）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は，Amazon Bedrock Agentsのエージェント（ID: AGENT123）のアクショングループから呼び出されるLambda関数を作成しました。このLambda関数を，自分のアカウントのこのエージェントだけが呼び出せるようにし，「混乱した代理（confused deputy）」問題も防ぎたいと考えています。Lambda関数に付けるリソースベースポリシーとして最も適切なものはどれですか。",
+  "choices": [
+    "Principal に \"*\"，Action に lambda:InvokeFunction を指定し，条件は付けない。",
+    "Principal に bedrock.amazonaws.com，Action に lambda:InvokeFunction を指定し，条件は付けない。",
+    "Principal に bedrock.amazonaws.com を指定し，条件 AWS:SourceAccount と AWS:SourceArn でエージェントに限る。",
+    "リソースベースポリシーは付けず，エージェントのサービスロールに lambda:InvokeFunction を許可する。"
+  ],
+  "answerCount": 1
+}

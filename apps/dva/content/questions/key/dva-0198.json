@@ -1,0 +1,111 @@
+{
+  "id": "dva-0198",
+  "answer": [
+    "D"
+  ],
+  "explanation": "aws:SecureTransport はリクエストが HTTPS（TLS）で送られたかどうかを示すグローバル条件キーです。値が false のリクエストを Deny すれば，HTTP によるアクセスをすべて拒否できます。Resource にはバケット自体の ARN と「バケット ARN/*」の両方を指定します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "aws:SecureTransport はリクエストが HTTPS（TLS）で送られたかどうかを示すグローバル条件キーです。値が false のリクエストを Deny すれば，HTTP によるアクセスをすべて拒否できます。Resource にはバケット自体の ARN と「バケット ARN/*」の両方を指定します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0198.svg",
+      "alt": "図：［HTTP：クライアント →（http://）→ バケットポリシー →（SecureTransport=false → Deny）→ 拒否（403）］／［HTTPS：クライアント →（https://）→ バケットポリシー →（許可）→ オブジェクト］",
+      "caption": "aws:SecureTransport による判定"
+    },
+    {
+      "t": "table",
+      "head": [
+        "条件キー",
+        "判定する内容",
+        "主な用途"
+      ],
+      "rows": [
+        [
+          "aws:SecureTransport",
+          "HTTPS（TLS）で送られたか",
+          "HTTP アクセスの拒否"
+        ],
+        [
+          "s3:TlsVersion",
+          "クライアントが使う TLS のバージョン",
+          "古い TLS バージョンの拒否"
+        ],
+        [
+          "s3:x-amz-server-side-encryption",
+          "PutObject の暗号化ヘッダー",
+          "保存時の暗号化方式の強制"
+        ]
+      ],
+      "caption": "S3 のバケットポリシーでよく使う条件キー"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（条件 \"Bool\": {\"aws:Sec…）",
+          "×",
+          "true のときに拒否すると，逆に HTTPS のリクエストがすべて拒否されてしまう。"
+        ],
+        [
+          "B（バケットのデフォルト暗号化を SSE-K…）",
+          "×",
+          "デフォルト暗号化は保存時の暗号化の設定であり，通信経路（転送中）の暗号化を強制するものではない。"
+        ],
+        [
+          "C（条件 \"Null\": {\"s3:x-am…）",
+          "×",
+          "これは PutObject で暗号化ヘッダーを要求する（保存時の暗号化を強制する）条件であり，HTTP 通信の拒否にはならない。"
+        ],
+        [
+          "D（条件 \"Bool\": {\"aws:Sec…）",
+          "◯",
+          "aws:SecureTransport が false（＝HTTPS ではない）のリクエストを拒否することで，HTTP アクセスを禁止できる。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "「転送中の暗号化（encryption in transit）」は通信経路上のデータを TLS などで暗号化することです。S3 は HTTP と HTTPS の両方を受け付けるため，HTTPS を強制したい場合はポリシーで拒否する必要があります。"
+    },
+    {
+      "t": "point",
+      "text": "S3 で HTTPS を強制するには aws:SecureTransport=false を条件に Deny する（特定の TLS バージョン以上を求めるなら s3:TlsVersion）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "true のときに拒否すると，逆に HTTPS のリクエストがすべて拒否されてしまう。"
+    ],
+    [
+      "B",
+      "デフォルト暗号化は保存時の暗号化の設定であり，通信経路（転送中）の暗号化を強制するものではない。"
+    ],
+    [
+      "C",
+      "これは PutObject で暗号化ヘッダーを要求する（保存時の暗号化を強制する）条件であり，HTTP 通信の拒否にはならない。"
+    ],
+    [
+      "D",
+      "aws:SecureTransport が false（＝HTTPS ではない）のリクエストを拒否することで，HTTP アクセスを禁止できる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.html"
+    ]
+  }
+}

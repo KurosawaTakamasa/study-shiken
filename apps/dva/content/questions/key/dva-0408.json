@@ -1,0 +1,116 @@
+{
+  "id": "dva-0408",
+  "answer": [
+    "B"
+  ],
+  "explanation": "CloudWatchアラームは，データが欠けたときの扱いを notBreaching（正常扱い）・breaching（違反扱い）・ignore（現在の状態を維持）・missing（すべて欠落ならINSUFFICIENT_DATA）から選べます。既定値は missing です（AWS/DynamoDB 名前空間のアラームは ignore）。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CloudWatchアラームは，データが欠けたときの扱いを notBreaching（正常扱い）・breaching（違反扱い）・ignore（現在の状態を維持）・missing（すべて欠落ならINSUFFICIENT_DATA）から選べます。既定値は missing です（AWS/DynamoDB 名前空間のアラームは ignore）。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0408.svg",
+      "alt": "図：［missing（既定）：夜間：データなし → アラーム評価 →（すべて欠落）→ INSUFFICIENT_DATA］／［notBreaching：夜間：データなし → アラーム評価 →（正常として扱う）→ OK］",
+      "caption": "夜間の欠落データの扱い"
+    },
+    {
+      "t": "table",
+      "head": [
+        "設定",
+        "欠落データの扱い",
+        "向いている例"
+      ],
+      "rows": [
+        [
+          "notBreaching",
+          "正常として扱う",
+          "失敗時だけ発行するメトリクス"
+        ],
+        [
+          "breaching",
+          "違反として扱う",
+          "ハートビートが途絶えたら異常"
+        ],
+        [
+          "ignore",
+          "現在の状態を維持",
+          "一時的な欠落を無視したい"
+        ],
+        [
+          "missing（既定）",
+          "すべて欠落ならINSUFFICIENT_DATA",
+          "特に意味づけしない場合"
+        ]
+      ],
+      "caption": "欠落データの処理の比較"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（欠落データの処理を missing（既定…）",
+          "×",
+          "missing では評価範囲のデータがすべて欠落するとINSUFFICIENT_DATAになるため，問題が解決しません。"
+        ],
+        [
+          "B（欠落データの処理（TreatMissin…）",
+          "◯",
+          "notBreaching にすると，欠落したデータポイントはしきい値の範囲内（正常）として扱われます。"
+        ],
+        [
+          "C（メトリクスを高解像度に変更する）",
+          "×",
+          "解像度を上げても，データが発行されない時間帯があることは変わりません。"
+        ],
+        [
+          "D（欠落データの処理を breaching …）",
+          "×",
+          "欠落データをしきい値違反として扱うため，データがない夜間にALARMになってしまいます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "失敗したときだけ値を送るメトリクスは，正常な間はデータが「ない」状態になります。データがないことが正常なのか異常なのかは，メトリクスの性質によって変わるため，設定で明示します。"
+    },
+    {
+      "t": "point",
+      "text": "「データが来ない＝正常」なら notBreaching，「データが来ない＝異常」なら breaching。既定値は missing。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "missing では評価範囲のデータがすべて欠落するとINSUFFICIENT_DATAになるため，問題が解決しません。"
+    ],
+    [
+      "B",
+      "notBreaching にすると，欠落したデータポイントはしきい値の範囲内（正常）として扱われます。"
+    ],
+    [
+      "C",
+      "解像度を上げても，データが発行されない時間帯があることは変わりません。"
+    ],
+    [
+      "D",
+      "欠落データをしきい値違反として扱うため，データがない夜間にALARMになってしまいます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html"
+    ]
+  }
+}

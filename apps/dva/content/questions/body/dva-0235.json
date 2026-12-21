@@ -1,0 +1,17 @@
+{
+  "id": "dva-0235",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "Lambda拡張機能（シークレットのキャッシュ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Lambda 関数が呼び出しのたびに Secrets Manager の GetSecretValue を呼んでおり，レイテンシーとコストが増えている。そこで AWS Parameters and Secrets Lambda Extension を導入する。この拡張機能について正しい説明はどれですか。（2つ選択）",
+  "choices": [
+    "拡張機能は Lambda レイヤーとして関数に追加し，関数コードからは localhost のポート 2773（デフォルト）に HTTP リクエストを送って値を取得する。",
+    "拡張機能はシークレットの変更を検知して即座にキャッシュを更新するため，TTL を考慮する必要はない。",
+    "拡張機能は独自の認証情報で動作するため，関数の実行ロールにシークレット取得の権限を付与する必要はない。",
+    "リクエストの X-Aws-Parameters-Secrets-Token ヘッダーにセッショントークンを設定する。TTL の既定は 300 秒。",
+    "キャッシュは同じアカウントのすべての Lambda 関数と実行環境で1つに共有される。"
+  ],
+  "answerCount": 2
+}

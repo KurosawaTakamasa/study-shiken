@@ -1,0 +1,16 @@
+{
+  "id": "dva-0164",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "GetCallerIdentity（認証情報のトラブルシューティング）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は複数のプロファイルや環境変数を使い分けているため，AWS CLI が今どのIAMユーザーまたはロールの認証情報を使っているのか確認したいと考えています。IAMポリシーで権限を追加しなくても実行できるコマンドはどれですか。",
+  "choices": [
+    "aws sts get-caller-identity",
+    "aws configure list-profiles",
+    "aws sts decode-authorization-message",
+    "aws iam get-user"
+  ],
+  "answerCount": 1
+}

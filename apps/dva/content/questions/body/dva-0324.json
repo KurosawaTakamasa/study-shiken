@@ -1,0 +1,16 @@
+{
+  "id": "dva-0324",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "EKS デプロイアクション（アクセスエントリ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "チームは AWS CodePipeline（V2）に Amazon EKS デプロイアクションを追加し，Kubernetes マニフェストをクラスターに適用しようとしています。パイプラインのサービスロールには eks:DescribeCluster や ENI 作成などの必要な IAM 権限を付けましたが，アクションはクラスターへの認可エラーで失敗します。最も適切な対処はどれですか。",
+  "choices": [
+    "CodePipeline のサービスロールを EKS クラスターのアクセスエントリとして追加する。",
+    "パイプラインの種類を V1 に変更する。",
+    "サービスロールに AdministratorAccess ポリシーを付ける。",
+    "クラスターのエンドポイントをパブリックアクセスに変更する。"
+  ],
+  "answerCount": 1
+}

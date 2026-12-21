@@ -1,0 +1,116 @@
+{
+  "id": "dva-0363",
+  "answer": [
+    "D"
+  ],
+  "explanation": "エラーの主体は assumed-role/order-fn-role，つまり関数が引き受けた実行ロールです。「because no identity-based policy allows」は，アイデンティティベースのポリシーにその操作の許可がない（暗黙的な拒否）ことを意味します。実行ロールに必要な権限を追加すれば解決します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "エラーの主体は assumed-role/order-fn-role，つまり関数が引き受けた実行ロールです。「because no identity-based policy allows」は，アイデンティティベースのポリシーにその操作の許可がない（暗黙的な拒否）ことを意味します。実行ロールに必要な権限を追加すれば解決します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0363.svg",
+      "alt": "図：［書き込み：Lambda 関数 order-fn →（ロールを引き受ける）→ 実行ロール order-fn-role →（s3:PutObject（許可なし））→ Amazon S3］",
+      "caption": "権限が評価される流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "メッセージの文言",
+        "意味",
+        "主な修正箇所"
+      ],
+      "rows": [
+        [
+          "because no identity-based policy allows",
+          "ID ベースのポリシーに許可がない",
+          "ロールやユーザーのポリシーに Allow を追加"
+        ],
+        [
+          "with an explicit deny in an identity-based policy",
+          "ID ベースのポリシーに Deny がある",
+          "その Deny を見直す"
+        ],
+        [
+          "with an explicit deny in a resource-based policy",
+          "バケットポリシーなどに Deny がある",
+          "リソース側のポリシーを見直す"
+        ],
+        [
+          "with an explicit deny in a service control policy",
+          "組織の SCP で拒否",
+          "組織の管理者に相談"
+        ]
+      ],
+      "caption": "アクセス拒否メッセージの読み方"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（バケットポリシーにある明示的な Deny…）",
+          "×",
+          "明示的な拒否が原因なら「with an explicit deny in a resource-based policy」という文言になります。"
+        ],
+        [
+          "B（Lambda 関数のリソースベースのポリ…）",
+          "×",
+          "関数のリソースベースのポリシーは「誰がこの関数を呼び出せるか」を決めるもので，関数から S3 への書き込み権限ではありません。"
+        ],
+        [
+          "C（関数をデプロイした開発者の IAM ユー…）",
+          "×",
+          "実行時に使われるのは実行ロールの権限で，デプロイした人の権限ではありません。"
+        ],
+        [
+          "D（実行ロール order-fn-role …）",
+          "◯",
+          "メッセージは「アイデンティティベースのポリシーで許可されていない（暗黙的な拒否）」ことを示しており，関数が引き受けている実行ロールに許可を追加します。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "IAM のアクセス拒否メッセージは，拒否の種類（明示的か暗黙的か）とポリシーの種類を示します。「with an explicit deny in ...」は明示的な拒否，「because no ... policy allows ...」は許可がないことによる暗黙的な拒否です。"
+    },
+    {
+      "t": "point",
+      "text": "アクセス拒否メッセージの「誰が（assumed-role）」「どのポリシーの種類か」を読んで修正箇所を決める。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "明示的な拒否が原因なら「with an explicit deny in a resource-based policy」という文言になります。"
+    ],
+    [
+      "B",
+      "関数のリソースベースのポリシーは「誰がこの関数を呼び出せるか」を決めるもので，関数から S3 への書き込み権限ではありません。"
+    ],
+    [
+      "C",
+      "実行時に使われるのは実行ロールの権限で，デプロイした人の権限ではありません。"
+    ],
+    [
+      "D",
+      "メッセージは「アイデンティティベースのポリシーで許可されていない（暗黙的な拒否）」ことを示しており，関数が引き受けている実行ロールに許可を追加します。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_access-denied.html"
+    ]
+  }
+}

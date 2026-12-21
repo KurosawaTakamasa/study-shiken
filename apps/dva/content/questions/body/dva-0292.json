@@ -1,0 +1,16 @@
+{
+  "id": "dva-0292",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "sam local invoke（環境変数）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者はAWS SAMで，環境変数 TABLE_NAME を読み取ってDynamoDBテーブルにアクセスするLambda関数（論理ID: GetItemsFunction）を開発しています。ローカルPCで動作確認するとき，テンプレートを書き換えずに TABLE_NAME だけを開発用テーブル名に差し替えて関数を実行したいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "TABLE_NAME を関数の論理 ID ごとに書いた env.json を作り，sam local invoke に --env-vars env.json を付ける。",
+    "sam local invoke GetItemsFunction --event env.json で，TABLE_NAME を含むJSONファイルを渡す。",
+    "テンプレートの値を書き換えて sam deploy し，デプロイ後に sam local invoke を実行する。",
+    "sam local invoke GetItemsFunction TABLE_NAME=dev-items のように，コマンドの後ろに値を並べる。"
+  ],
+  "answerCount": 1
+}

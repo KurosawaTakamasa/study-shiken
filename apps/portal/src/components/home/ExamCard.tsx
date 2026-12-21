@@ -35,6 +35,8 @@ const EXAM_CARD_TOP: Record<string, string> = {
   "g-kentei": "border-t-exam-gk",
   // Python 3 実践試験（2026-12-15 の PY-4。道の id も "pyj"）。公開（PY-6）までは準備中なので、カードは出ない
   pyj: "border-t-exam-pyj",
+  // AWS デベロッパー アソシエイト（2026-12-21。道の id も "dva"）。問題がそろって公開するまでは planned なので、カードは出ない
+  dva: "border-t-exam-dva",
   joho1: "border-t-exam-joho1",
   bio: "border-t-exam-bio",
 };

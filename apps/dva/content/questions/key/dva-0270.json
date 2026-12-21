@@ -1,0 +1,111 @@
+{
+  "id": "dva-0270",
+  "answer": [
+    "C"
+  ],
+  "explanation": "buildspec の env セクションには，平文の variables に加えて parameter-store と secrets-manager があります。parameter-store には Parameter Store のパラメータ名を，secrets-manager には「シークレットID:JSONキー」などを指定すると，ビルド時に値を取得して環境変数にできます。CodeBuild のサービスロールに取得権限（Parameter Store なら ssm:GetParameters など）が必要です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "buildspec の env セクションには，平文の variables に加えて parameter-store と secrets-manager があります。parameter-store には Parameter Store のパラメータ名を，secrets-manager には「シークレットID:JSONキー」などを指定すると，ビルド時に値を取得して環境変数にできます。CodeBuild のサービスロールに取得権限（Parameter Store なら ssm:GetParameters など）が必要です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0270.svg",
+      "alt": "図：［取得：CodeBuild →（サービスロールで読み取り）→ Parameter Store / Secrets Manager →（ビルドコマンドで利用）→ 環境変数 DB_URL / API_KEY］",
+      "caption": "ビルド時に設定値を取得する流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "キー",
+        "値の取得元",
+        "機密情報"
+      ],
+      "rows": [
+        [
+          "variables",
+          "buildspec に直接記述（平文）",
+          "不向き"
+        ],
+        [
+          "parameter-store",
+          "Systems Manager Parameter Store",
+          "SecureString で可"
+        ],
+        [
+          "secrets-manager",
+          "Secrets Manager（シークレットID:JSONキー:...）",
+          "向いている"
+        ]
+      ],
+      "caption": "buildspec の env セクション"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（buildspec.yml の env …）",
+          "×",
+          "variables は平文のキーと値で，buildspec と一緒にリポジトリにコミットされてしまう。機密情報には推奨されない。"
+        ],
+        [
+          "B（接続先と API キーを書いた .env…）",
+          "×",
+          "機密情報がリポジトリの履歴に残り，コミットしたくないという要件を満たさない。"
+        ],
+        [
+          "C（buildspec.yml の env …）",
+          "◯",
+          "buildspec の env/parameter-store と env/secrets-manager で，ビルド時に値を取得して環境変数として使える。値自体はリポジトリに含まれない。"
+        ],
+        [
+          "D（環境変数名を CODEBUILD_API…）",
+          "×",
+          "CODEBUILD_ で始まる名前は内部用に予約されており，独自の変数名には使えない。自動暗号化される仕組みもない。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "buildspec.yml は CodeBuild のビルド手順を書く YAML ファイルで，デフォルトではソースのルートに置きます。secrets-manager ではバージョンステージを省略すると AWSCURRENT が使われます。"
+    },
+    {
+      "t": "point",
+      "text": "ビルド時の機密値は buildspec の env/parameter-store・env/secrets-manager で参照し，リポジトリには書かない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "variables は平文のキーと値で，buildspec と一緒にリポジトリにコミットされてしまう。機密情報には推奨されない。"
+    ],
+    [
+      "B",
+      "機密情報がリポジトリの履歴に残り，コミットしたくないという要件を満たさない。"
+    ],
+    [
+      "C",
+      "buildspec の env/parameter-store と env/secrets-manager で，ビルド時に値を取得して環境変数として使える。値自体はリポジトリに含まれない。"
+    ],
+    [
+      "D",
+      "CODEBUILD_ で始まる名前は内部用に予約されており，独自の変数名には使えない。自動暗号化される仕組みもない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html"
+    ]
+  }
+}

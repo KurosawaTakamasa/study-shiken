@@ -1,0 +1,110 @@
+{
+  "id": "dva-0094",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS のサービス（API Gateway，S3 など）が Lambda 関数を呼び出すには，関数のリソースベースポリシーでそのサービスに lambda:InvokeFunction を許可します。add-permission で --principal と --source-arn（または --source-account）を指定すると，特定のリソースからの呼び出しだけに絞れます。コンソールで統合を作ると，この権限は自動で追加されることがあります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS のサービス（API Gateway，S3 など）が Lambda 関数を呼び出すには，関数のリソースベースポリシーでそのサービスに lambda:InvokeFunction を許可します。add-permission で --principal と --source-arn（または --source-account）を指定すると，特定のリソースからの呼び出しだけに絞れます。コンソールで統合を作ると，この権限は自動で追加されることがあります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0094.svg",
+      "alt": "図：［呼び出し：API Gateway →（lambda:InvokeFunction）→ リソースベースポリシーの確認 →（apigateway.amazonaws.com＋source-arn が一致）→ Lambda 関数］",
+      "caption": "API Gateway から Lambda を呼び出すときの権限"
+    },
+    {
+      "t": "table",
+      "head": [
+        "権限",
+        "向き",
+        "例"
+      ],
+      "rows": [
+        [
+          "リソースベースポリシー",
+          "他者 → 関数",
+          "API Gateway や S3 が関数を呼び出す"
+        ],
+        [
+          "実行ロール",
+          "関数 → 他のサービス",
+          "関数が DynamoDB や S3 を操作する"
+        ]
+      ],
+      "caption": "2 種類の権限の違い"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（関数の実行ロールに lambda:Inv…）",
+          "×",
+          "実行ロールは関数が他のサービスを呼ぶための権限です。API Gateway が関数を呼ぶ権限は，関数のリソースベースポリシーで与えます。"
+        ],
+        [
+          "B（add-permission で api…）",
+          "◯",
+          "関数のリソースベースポリシーに，この API からの呼び出しだけを許可するステートメントが追加されます。"
+        ],
+        [
+          "C（関数のリソースベースポリシーで，プリンシ…）",
+          "×",
+          "誰でも関数を呼び出せるようになり，最小権限に反します。"
+        ],
+        [
+          "D（関数を VPC に接続し，API Gat…）",
+          "×",
+          "権限の問題であり，ネットワークの設定では解決しません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "リソースベースポリシーは「この関数を誰が呼べるか」，実行ロールは「この関数が何を呼べるか」を決めます。方向が逆である点が重要です。"
+    },
+    {
+      "t": "point",
+      "text": "サービスから Lambda を呼ばせるには，関数のリソースベースポリシー（add-permission）で許可する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "実行ロールは関数が他のサービスを呼ぶための権限です。API Gateway が関数を呼ぶ権限は，関数のリソースベースポリシーで与えます。"
+    ],
+    [
+      "B",
+      "関数のリソースベースポリシーに，この API からの呼び出しだけを許可するステートメントが追加されます。"
+    ],
+    [
+      "C",
+      "誰でも関数を呼び出せるようになり，最小権限に反します。"
+    ],
+    [
+      "D",
+      "権限の問題であり，ネットワークの設定では解決しません。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0284",
+    "dva-0185"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html"
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "id": "dva-0283",
+  "answer": [
+    "B",
+    "D"
+  ],
+  "explanation": "Parameter Store ではスラッシュで区切った階層でパラメータに名前を付けられ，GetParametersByPath でパス配下のパラメータをまとめて取得できます。環境名を階層に含めれば，同じコードのまま環境ごとの設定を切り替えられます。IAM ポリシーの Resource に階層（parameter/myapp/prod/*）を指定すれば，環境ごとに読める範囲を分けられます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Parameter Store ではスラッシュで区切った階層でパラメータに名前を付けられ，GetParametersByPath でパス配下のパラメータをまとめて取得できます。環境名を階層に含めれば，同じコードのまま環境ごとの設定を切り替えられます。IAM ポリシーの Resource に階層（parameter/myapp/prod/*）を指定すれば，環境ごとに読める範囲を分けられます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0283.svg",
+      "alt": "図：［prod の関数：環境変数 APP_ENV=prod →（初期化時に参照）→ Lambda 関数 →（GetParametersByPath）→ Parameter Store /myapp/prod/］／［権限：prod の実行ロール →（IAM ポリシー）→ parameter/myapp/prod/* のみ許可］",
+      "caption": "環境名で設定を切り替える"
+    },
+    {
+      "t": "table",
+      "head": [
+        "環境",
+        "パラメータ名の例",
+        "実行ロールに許可する Resource"
+      ],
+      "rows": [
+        [
+          "dev",
+          "/myapp/dev/db-endpoint",
+          "parameter/myapp/dev/*"
+        ],
+        [
+          "stg",
+          "/myapp/stg/db-endpoint",
+          "parameter/myapp/stg/*"
+        ],
+        [
+          "prod",
+          "/myapp/prod/db-endpoint",
+          "parameter/myapp/prod/*"
+        ]
+      ],
+      "caption": "環境ごとのパラメータ設計"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（/aws/reference/secre…）",
+          "×",
+          "Secrets Manager を参照するパラメータで使えるのは GetParameter と GetParameters だけで，GetParametersByPath は使えない。"
+        ],
+        [
+          "B（各環境の実行ロールの Resource …）",
+          "◯",
+          "IAM ポリシーの Resource にパラメータの階層を指定すると，読み取れる範囲を環境ごとに限定できる。"
+        ],
+        [
+          "C（GetParametersByPath …）",
+          "×",
+          "GetParametersByPath は要求したパスに対して認可され，/myapp/ を許可するとその配下のパラメータはすべて返される。"
+        ],
+        [
+          "D（/myapp/prod/db-endpo…）",
+          "◯",
+          "階層で名前を付けると，パスを指定して配下のパラメータをまとめて取得でき，コードは環境名だけを切り替えればよい。"
+        ],
+        [
+          "E（パラメータの階層は何段でも作れるので，/…）",
+          "×",
+          "階層は最大15レベルまでである。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "GetParametersByPath は要求したパスに対して認可されるため，上位のパス（/myapp/ や /）を許可すると下位の値もすべて読めてしまいます。SecureString の値を読むには，暗号化に使った KMS キーの kms:Decrypt 権限も必要です。"
+    },
+    {
+      "t": "point",
+      "text": "環境別の設定は Parameter Store の階層（/アプリ/環境/キー）にまとめ，GetParametersByPath と階層を指定した IAM ポリシーで読み分ける。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Secrets Manager を参照するパラメータで使えるのは GetParameter と GetParameters だけで，GetParametersByPath は使えない。"
+    ],
+    [
+      "B",
+      "IAM ポリシーの Resource にパラメータの階層を指定すると，読み取れる範囲を環境ごとに限定できる。"
+    ],
+    [
+      "C",
+      "GetParametersByPath は要求したパスに対して認可され，/myapp/ を許可するとその配下のパラメータはすべて返される。"
+    ],
+    [
+      "D",
+      "階層で名前を付けると，パスを指定して配下のパラメータをまとめて取得でき，コードは環境名だけを切り替えればよい。"
+    ],
+    [
+      "E",
+      "階層は最大15レベルまでである。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-paramstore-hierarchies.html",
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-setting-up.html"
+    ]
+  }
+}

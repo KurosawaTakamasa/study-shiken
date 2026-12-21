@@ -1,0 +1,111 @@
+{
+  "id": "dva-0395",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Powertools の Logger は，ハンドラーに inject_lambda_context を付けるだけで関数名やコールドスタートなどのコンテキストをログに加えます。correlation_id_path を使うと，呼び出し元のリクエストIDなどを全ログ行に付けられます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Powertools の Logger は，ハンドラーに inject_lambda_context を付けるだけで関数名やコールドスタートなどのコンテキストをログに加えます。correlation_id_path を使うと，呼び出し元のリクエストIDなどを全ログ行に付けられます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0395.svg",
+      "alt": "図：［流れ：API Gateway →（requestContext.requestId）→ Lambda（Logger） →（correlation_idを全行に付与）→ CloudWatch Logs］",
+      "caption": "相関IDの付与"
+    },
+    {
+      "t": "table",
+      "head": [
+        "方法",
+        "付く範囲",
+        "用途"
+      ],
+      "rows": [
+        [
+          "correlation_id_path",
+          "以降のすべてのログ",
+          "リクエストIDなどの相関ID"
+        ],
+        [
+          "append_keys()",
+          "以降のすべてのログ",
+          "注文IDなど任意のキー"
+        ],
+        [
+          "extra= / キーワード引数",
+          "その1行だけ",
+          "一時的な情報"
+        ]
+      ],
+      "caption": "キーの付け方の比較（Powertools Logger）"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（logger.info() を呼ぶたびに…）",
+          "×",
+          "extra はその1行にだけ付くキーなので，全ログに付けるには毎回書く必要があり，付け忘れも起きます。"
+        ],
+        [
+          "B（@logger.inject_lambd…）",
+          "◯",
+          "correlation_id_path にJMESPath式を指定すると，イベントから値を取り出して correlation_id キーに設定します。API Gateway REST用の組み込み式 correlation_paths.API_GATEWAY_REST は requestContext.requestId を指します。"
+        ],
+        [
+          "C（Lambda関数のアクティブトレースを有…）",
+          "×",
+          "トレースを有効にすると xray_trace_id キーが付きますが，API GatewayのリクエストIDを correlation_id にする機能ではありません。"
+        ],
+        [
+          "D（環境変数 POWERTOOLS_LOGG…）",
+          "×",
+          "イベントは1行記録されますが，ほかのログ行にIDは付きません。イベントに機密情報が含まれる可能性もあるため既定では無効です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "相関ID（correlation ID）は，複数のログやサービスにまたがる1つの処理をひも付けるための共通IDです。これで検索すれば，関係するログだけを集められます。"
+    },
+    {
+      "t": "point",
+      "text": "全ログ行に同じIDを付けたいなら Powertools の correlation_id_path。1行だけなら extra。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "extra はその1行にだけ付くキーなので，全ログに付けるには毎回書く必要があり，付け忘れも起きます。"
+    ],
+    [
+      "B",
+      "correlation_id_path にJMESPath式を指定すると，イベントから値を取り出して correlation_id キーに設定します。API Gateway REST用の組み込み式 correlation_paths.API_GATEWAY_REST は requestContext.requestId を指します。"
+    ],
+    [
+      "C",
+      "トレースを有効にすると xray_trace_id キーが付きますが，API GatewayのリクエストIDを correlation_id にする機能ではありません。"
+    ],
+    [
+      "D",
+      "イベントは1行記録されますが，ほかのログ行にIDは付きません。イベントに機密情報が含まれる可能性もあるため既定では無効です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/powertools/python/3.28.0/core/logger/"
+    ]
+  }
+}

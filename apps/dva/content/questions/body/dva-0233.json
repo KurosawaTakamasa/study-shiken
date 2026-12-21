@@ -1,0 +1,16 @@
+{
+  "id": "dva-0233",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "ローテーション関数（ステージングラベル）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は AWS Secrets Manager のカスタムローテーション関数を実装している。testSecret ステップで使う値と，finishSecret ステップで行う処理の組み合わせとして正しいものはどれですか。",
+  "choices": [
+    "testSecret では AWSCURRENT の値で接続を試し，finishSecret では AWSPENDING のバージョンを削除する。",
+    "testSecret では AWSPENDING の値で接続を試し，finishSecret では AWSCURRENT を新しいバージョンに移す。",
+    "testSecret では AWSPREVIOUS の値で接続を試し，finishSecret では AWSPREVIOUS を新しいバージョンに付ける。",
+    "testSecret では接続テストを行わず，finishSecret でデータベースのパスワードを新しい値に変更する。"
+  ],
+  "answerCount": 1
+}

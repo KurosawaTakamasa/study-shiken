@@ -1,0 +1,115 @@
+{
+  "id": "dva-0076",
+  "answer": [
+    "B"
+  ],
+  "explanation": "レイヤーの内容は実行環境の /opt に展開されます。Python の場合は zip の最上位に python/（または python/lib/python3.x/site-packages/）を置くと，ランタイムがそのパスからライブラリを読み込めます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "レイヤーの内容は実行環境の /opt に展開されます。Python の場合は zip の最上位に python/（または python/lib/python3.x/site-packages/）を置くと，ランタイムがそのパスからライブラリを読み込めます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0076.svg",
+      "alt": "図：［Python の場合：レイヤー zip（python/requests） →（関数の初期化時）→ /opt に展開 → /opt/python/requests → import requests］",
+      "caption": "レイヤーが読み込まれるまで"
+    },
+    {
+      "t": "table",
+      "head": [
+        "ランタイム",
+        "zip 内のパス",
+        "展開後のパス"
+      ],
+      "rows": [
+        [
+          "Python",
+          "python/",
+          "/opt/python"
+        ],
+        [
+          "Python",
+          "python/lib/python3.x/site-packages",
+          "/opt/python/lib/python3.x/site-packages"
+        ],
+        [
+          "Node.js",
+          "nodejs/node_modules",
+          "/opt/nodejs/node_modules"
+        ]
+      ],
+      "caption": "ランタイム別のレイヤーのパス"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（zip の最上位に lib/reques…）",
+          "×",
+          "lib/ は Python レイヤーとして認識されるパスではないため，そのままでは import できません。"
+        ],
+        [
+          "B（zip の最上位に python/req…）",
+          "◯",
+          "展開後は /opt/python/requests となり，Python ランタイムの検索パスに含まれます。"
+        ],
+        [
+          "C（zip の最上位に nodejs/nod…）",
+          "×",
+          "nodejs/node_modules は Node.js 用のパスです。"
+        ],
+        [
+          "D（zip の最上位に opt/python…）",
+          "×",
+          "/opt はレイヤーの展開先なので，zip に opt/ を含めると /opt/opt/python になってしまいます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "レイヤーは，ライブラリや共通コードを関数本体とは別にパッケージにして，複数の関数で共有する仕組みです。"
+    },
+    {
+      "t": "point",
+      "text": "Python のレイヤーは zip の最上位に python/ を置く（→ /opt/python）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "lib/ は Python レイヤーとして認識されるパスではないため，そのままでは import できません。"
+    ],
+    [
+      "B",
+      "展開後は /opt/python/requests となり，Python ランタイムの検索パスに含まれます。"
+    ],
+    [
+      "C",
+      "nodejs/node_modules は Node.js 用のパスです。"
+    ],
+    [
+      "D",
+      "/opt はレイヤーの展開先なので，zip に opt/ を含めると /opt/opt/python になってしまいます。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0266"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/packaging-layers.html",
+      "https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0304",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "テストイベント（sam local invoke）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は，API Gateway（HTTP API）から呼び出されるLambda関数をローカルでテストしたいと考えています。関数は event の requestContext や headers を参照するため，本物に近い形のJSONイベントが必要です。最も手早くイベントを用意する方法はどれですか。",
+  "choices": [
+    "sam local invoke --no-event で実行し，足りない値は関数の中で補う。",
+    "AWS CloudTrail のイベント履歴から，API 呼び出しのログをコピーして編集し，イベントのファイルにする。",
+    "イベントは常に空のJSON {} でよいので，ファイルを作らずに実行する。",
+    "sam local generate-event でイベントを生成・編集し，--event で渡して実行する。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0213",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "SSE-KMS（S3 API）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "SSE-KMS で暗号化されたオブジェクトを取得するコードで，GetObject リクエストに x-amz-server-side-encryption: aws:kms ヘッダーを付けたところ，HTTP 400 Bad Request が返された。正しい修正はどれですか。",
+  "choices": [
+    "x-amz-server-side-encryption-aws-kms-key-id ヘッダーも追加して，使用する KMS キーを明示する。",
+    "SSE-C と同様に，鍵の MD5 ダイジェストを示すヘッダーを追加する。",
+    "HTTPS ではなく HTTP でリクエストを送るように変更する。",
+    "GetObject では暗号化ヘッダーを送らない。S3 が自動で復号し，s3:GetObject と kms:Decrypt の権限があればよい。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,119 @@
+{
+  "id": "dva-0194",
+  "answer": [
+    "C"
+  ],
+  "explanation": "~/.aws/config のプロファイルに role_arn と source_profile を設定すると，CLI は source_profile の認証情報で sts:AssumeRole を呼び出し，ロールの一時的な認証情報でコマンドを実行します。mfa_serial を設定するとMFAコードの入力を求められます。取得した認証情報は ~/.aws/cli/cache にキャッシュされ，期限切れまで再利用されます。クロスアカウントで外部IDが必要な場合は external_id も設定できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "~/.aws/config のプロファイルに role_arn と source_profile を設定すると，CLI は source_profile の認証情報で sts:AssumeRole を呼び出し，ロールの一時的な認証情報でコマンドを実行します。mfa_serial を設定するとMFAコードの入力を求められます。取得した認証情報は ~/.aws/cli/cache にキャッシュされ，期限切れまで再利用されます。クロスアカウントで外部IDが必要な場合は external_id も設定できます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0194.svg",
+      "alt": "図：［CLI 実行：aws s3 ls --profile prod →（source_profile）→ cli-user の認証情報 →（mfa_serial）→ AssumeRole（MFAコード） →（~/.aws/cli/cache に保存）→ prod-admin の一時認証情報］",
+      "caption": "プロファイルによる自動 AssumeRole"
+    },
+    {
+      "t": "table",
+      "head": [
+        "設定",
+        "意味"
+      ],
+      "rows": [
+        [
+          "role_arn",
+          "引き受けるロールのARN"
+        ],
+        [
+          "source_profile",
+          "AssumeRole を呼ぶ元の認証情報のプロファイル"
+        ],
+        [
+          "credential_source",
+          "元の認証情報を環境変数/EC2/ECSから得る"
+        ],
+        [
+          "mfa_serial",
+          "MFAデバイスのARNまたはシリアル番号"
+        ],
+        [
+          "external_id",
+          "外部ID"
+        ],
+        [
+          "role_session_name",
+          "セッション名（CloudTrail に記録）"
+        ]
+      ],
+      "caption": "ロール用プロファイルの主な設定"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（[profile prod] に pro…）",
+          "×",
+          "ロールには固定のアクセスキーはありません。ロールは引き受けて一時的な認証情報を得て使います。"
+        ],
+        [
+          "B（[profile prod] に rol…）",
+          "×",
+          "credential_source = Ec2InstanceMetadata は EC2 のインスタンスプロファイルの認証情報を元にする設定で，開発者のPCでは使えません。"
+        ],
+        [
+          "C（[profile prod] に rol…）",
+          "◯",
+          "CLI が自動で AssumeRole を呼び出し，MFAコードの入力を求め，取得した認証情報をキャッシュして再利用します。"
+        ],
+        [
+          "D（[profile prod] に sso…）",
+          "×",
+          "IAM Identity Center を使う場合の設定で，IAMユーザーからロールを引き受ける今回の構成とは異なります。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "source_profile の代わりに credential_source（Environment，Ec2InstanceMetadata，EcsContainer）を指定すると，環境変数やEC2/ECSの認証情報を元にロールを引き受けられます。"
+    },
+    {
+      "t": "point",
+      "text": "CLI でロールを使うなら role_arn＋source_profile（MFA必須なら mfa_serial）をプロファイルに設定する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ロールには固定のアクセスキーはありません。ロールは引き受けて一時的な認証情報を得て使います。"
+    ],
+    [
+      "B",
+      "credential_source = Ec2InstanceMetadata は EC2 のインスタンスプロファイルの認証情報を元にする設定で，開発者のPCでは使えません。"
+    ],
+    [
+      "C",
+      "CLI が自動で AssumeRole を呼び出し，MFAコードの入力を求め，取得した認証情報をキャッシュして再利用します。"
+    ],
+    [
+      "D",
+      "IAM Identity Center を使う場合の設定で，IAMユーザーからロールを引き受ける今回の構成とは異なります。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html"
+    ]
+  }
+}

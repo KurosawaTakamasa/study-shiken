@@ -1,0 +1,17 @@
+{
+  "id": "dva-0248",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "VPCエンドポイント（Bedrock Agents）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "インターネットへの経路を持たないVPC内のアプリケーションが，(1) Amazon Bedrock Agentsのエージェントを InvokeAgent APIで呼び出し，(2) 別の処理でConverse APIを使って基盤モデルを直接呼び出します。エージェントやモデルの作成・更新は別のCI/CD環境で行います。このアプリケーションのために作成すべきインターフェイスVPCエンドポイントはどれですか。（2つ選択）",
+  "choices": [
+    "com.amazonaws.<リージョン>.bedrock-agent-runtime",
+    "com.amazonaws.<リージョン>.bedrock-agent",
+    "com.amazonaws.<リージョン>.bedrock-runtime",
+    "com.amazonaws.<リージョン>.bedrock",
+    "Amazon S3 のゲートウェイVPCエンドポイント"
+  ],
+  "answerCount": 2
+}

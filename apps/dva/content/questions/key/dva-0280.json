@@ -1,0 +1,110 @@
+{
+  "id": "dva-0280",
+  "answer": [
+    "C"
+  ],
+  "explanation": "CodePipeline のトリガーを使うと，接続を使うソースアクション（GitHub，GitLab，Bitbucket など）について，プッシュやプルリクエストのイベントをブランチ・ファイルパス・タグで絞り込んでパイプラインを起動できます。パターンは glob 形式で，includes と excludes を指定し，同じパターンが両方にあれば excludes が優先されます。トリガーの設定は V2 タイプのパイプラインで追加された機能です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CodePipeline のトリガーを使うと，接続を使うソースアクション（GitHub，GitLab，Bitbucket など）について，プッシュやプルリクエストのイベントをブランチ・ファイルパス・タグで絞り込んでパイプラインを起動できます。パターンは glob 形式で，includes と excludes を指定し，同じパターンが両方にあれば excludes が優先されます。トリガーの設定は V2 タイプのパイプラインで追加された機能です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0280.svg",
+      "alt": "図：［api の変更：main へ push（services/api/app.py） → トリガー判定 →（includes に一致）→ api パイプライン起動］／［README のみ：main へ push（README.md） → トリガー判定 →（excludes に一致）→ 起動しない］",
+      "caption": "ファイルパスで絞り込むトリガー"
+    },
+    {
+      "t": "table",
+      "head": [
+        "イベント",
+        "フィルターできる項目",
+        "実行に使うコミット"
+      ],
+      "rows": [
+        [
+          "push",
+          "branches / filePaths / tags",
+          "プッシュ先ブランチのコミット"
+        ],
+        [
+          "pullRequest",
+          "branches（マージ先）/ filePaths / events（OPENED・UPDATED・CLOSED）",
+          "変更元ブランチのコミット"
+        ]
+      ],
+      "caption": "トリガーのフィルター"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ソースアクションの FullReposi…）",
+          "×",
+          "FullRepositoryId は 所有者/リポジトリ名 を指定する項目で，ディレクトリを指定して起動条件を絞ることはできない。"
+        ],
+        [
+          "B（トリガーは設定せず，buildspec …）",
+          "×",
+          "パイプラインは毎回起動してしまい，余計な実行と処理の作り込みが必要になる。"
+        ],
+        [
+          "C（branches: main，fileP…）",
+          "◯",
+          "トリガーのフィルターでブランチ，ファイルパス，タグを glob パターンで指定でき，パイプラインの起動そのものを絞り込める。"
+        ],
+        [
+          "D（filePaths の includes…）",
+          "×",
+          "同じパターンが includes と excludes の両方にある場合は excludes が優先される。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "モノレポは，複数のアプリケーションを1つのリポジトリで管理する方法です。ブランチでフィルターするトリガーを使う場合，ソースアクションの BranchName は手動実行時の既定値としてだけ使われます。"
+    },
+    {
+      "t": "point",
+      "text": "モノレポで特定パスの変更だけパイプラインを起動するなら，トリガーの filePaths フィルター（excludes 優先）を使う。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "FullRepositoryId は 所有者/リポジトリ名 を指定する項目で，ディレクトリを指定して起動条件を絞ることはできない。"
+    ],
+    [
+      "B",
+      "パイプラインは毎回起動してしまい，余計な実行と処理の作り込みが必要になる。"
+    ],
+    [
+      "C",
+      "トリガーのフィルターでブランチ，ファイルパス，タグを glob パターンで指定でき，パイプラインの起動そのものを絞り込める。"
+    ],
+    [
+      "D",
+      "同じパターンが includes と excludes の両方にある場合は excludes が優先される。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0357"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-filter.html",
+      "https://docs.aws.amazon.com/codepipeline/latest/userguide/pipeline-types.html"
+    ]
+  }
+}

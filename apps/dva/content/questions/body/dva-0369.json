@@ -1,0 +1,16 @@
+{
+  "id": "dva-0369",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "CloudWatchメトリクス（レイテンシー）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "REST API の応答が遅いという報告を受け，開発者は API Gateway のメトリクスを確認しました。p99 で Latency が 2,950 ミリ秒，IntegrationLatency が 2,900 ミリ秒でした。この結果から言えることとして最も適切なものはどれですか。",
+  "choices": [
+    "遅延のほとんどはバックエンド（統合先）の応答時間なので，Lambda 関数などバックエンド側を調べる。",
+    "API Gateway 自体の処理（オーソライザーなどのオーバーヘッド）が遅延の大部分を占めている。",
+    "クライアントと API Gateway の間のネットワークが遅延の主な原因である。",
+    "キャッシュミスが多いことが遅延の主な原因である。"
+  ],
+  "answerCount": 1
+}

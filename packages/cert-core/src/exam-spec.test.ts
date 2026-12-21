@@ -5,7 +5,7 @@
 import { describe, expect, it } from "vitest";
 
 import { domainCounts } from "./exam-plan";
-import { AIB, CLF, checkExamSpec, domainName, EXAM_SPECS, getExamSpec, GK, parseDomain, parseExamId, PYJ, questionIdRegex, SAA, SC } from "./exam-spec";
+import { AIB, CLF, checkExamSpec, domainName, DVA, EXAM_SPECS, getExamSpec, GK, parseDomain, parseExamId, PYJ, questionIdRegex, SAA, SC } from "./exam-spec";
 import { LABELS } from "./types";
 
 describe("試験の設定", () => {
@@ -112,6 +112,25 @@ describe("試験の設定", () => {
     const official = [1, 2, 7, 3, 2, 4, 2, 5, 2, 2, 2, 2, 3, 2, 1];
     const counts = domainCounts(PYJ, PYJ.mock.total);
     expect(PYJ.domains.map((d) => counts[d.id])).toEqual(official);
+  });
+
+  it("DVA：4分野 30/26/22/22%（DVA-C03）、65問・130分、模擬試験は3回まで、目安 72%・合格スコア 720、難易度 35:65、記号 A〜E（25-aws-dva.md）", () => {
+    expect(checkExamSpec(DVA)).toEqual([]);
+    expect(DVA.code).toBe("DVA-C03");
+    expect(DVA.domains.map((d) => d.weight)).toEqual([30, 26, 22, 22]);
+    expect(DVA.domains.map((d) => d.name)).toEqual(["AWS のサービスによる開発", "セキュリティ", "テストとデプロイ", "トラブルシューティングと最適化"]);
+    expect(DVA.mock).toEqual({ total: 65, minutes: 130, maxSets: 3 });
+    expect(DVA.passRate).toBe(72);
+    expect(DVA.scaledPassScore).toBe(720);
+    expect(DVA.levelMix).toEqual({ basic: 35, advanced: 65 });
+    expect(DVA.labels).toEqual(LABELS);
+    expect(DVA.maxAnswerCount).toBe(2);
+    expect(questionIdRegex(DVA).test("dva-0001")).toBe(true);
+    // 模擬試験 65問の分野ごとの数（最大剰余法）：30% → 19.5、26% → 16.9、22% → 14.3 ×2 → 20・17・14・14
+    const counts = domainCounts(DVA, DVA.mock.total);
+    expect(DVA.domains.map((d) => counts[d.id])).toEqual([20, 17, 14, 14]);
+    expect(parseExamId("dva")).toBe("dva");
+    expect(getExamSpec("dva")).toBe(DVA);
   });
 
   it("合格点の説明（passNote）も合格スコアもない設定は誤り。passNote があれば合格スコアはなくてよい", () => {

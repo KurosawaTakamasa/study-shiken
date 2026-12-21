@@ -1,0 +1,16 @@
+{
+  "id": "dva-0052",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "Converse API（モデルの切り替え）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "社内チャットボットでAmazon Bedrockを使っています。用途に応じて複数の基盤モデルを試し，切り替えていく予定です。モデルごとにリクエスト本文の形式が異なるため，切り替えのたびにコードを書き換えるのを避けたいと考えています。最も適切なAPIはどれですか。",
+  "choices": [
+    "InvokeModel APIで，モデルごとに異なる形式のリクエスト本文を作成する",
+    "Converse APIで共通の形式でリクエストし，modelIdだけを切り替える",
+    "バッチ推論ジョブ（CreateModelInvocationJob）を使う",
+    "Amazon ComprehendのDetectSentiment APIを使う"
+  ],
+  "answerCount": 1
+}

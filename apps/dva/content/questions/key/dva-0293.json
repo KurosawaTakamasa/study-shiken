@@ -1,0 +1,107 @@
+{
+  "id": "dva-0293",
+  "answer": [
+    "B"
+  ],
+  "explanation": "sam local start-api は，関数コードの変更は再起動なしで反映しますが，AWS SAMテンプレートを更新したときは SAM CLI の再起動が必要です。また，sam build で .aws-sam ディレクトリを作っている場合は，コードを直すたびに sam build をやり直す必要があります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "sam local start-api は，関数コードの変更は再起動なしで反映しますが，AWS SAMテンプレートを更新したときは SAM CLI の再起動が必要です。また，sam build で .aws-sam ディレクトリを作っている場合は，コードを直すたびに sam build をやり直す必要があります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0293.svg",
+      "alt": "図：［リクエスト：ブラウザ →（127.0.0.1:3000）→ ローカルHTTPサーバー →（関数を呼び出す）→ Dockerコンテナ（Lambda）］",
+      "caption": "sam local start-api の仕組み"
+    },
+    {
+      "t": "table",
+      "head": [
+        "変更内容",
+        "必要な操作"
+      ],
+      "rows": [
+        [
+          "関数コード（.aws-sam なし・インタープリタ言語）",
+          "不要（自動で反映）"
+        ],
+        [
+          "関数コード（sam build で .aws-sam あり）",
+          "sam build をやり直す"
+        ],
+        [
+          "AWS SAMテンプレート",
+          "SAM CLIを再起動"
+        ]
+      ],
+      "caption": "変更の種類と必要な操作（sam local start-api）"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ファイルを保存し直せば，テンプレートの変…）",
+          "×",
+          "自動で反映されるのは関数コードの変更です。テンプレートの変更は再起動しないと反映されません。"
+        ],
+        [
+          "B（sam local start-api …）",
+          "◯",
+          "AWS SAMテンプレートを更新したときは，SAM CLIの再起動が必要です。"
+        ],
+        [
+          "C（--warm-containers ea…）",
+          "×",
+          "--warm-containers はコンテナを起動時にまとめて読み込むか（eager），初回呼び出し時に読み込むか（lazy）を決めるオプションで，テンプレートの再読み込みとは関係ありません。"
+        ],
+        [
+          "D（sam deploy でクラウドにデプロ…）",
+          "×",
+          "sam local start-api はローカルのテンプレートを読み込んでAPIを再現します。クラウドへのデプロイは必要ありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "sam local start-api は，API Gatewayのエンドポイントをローカルに再現するHTTPサーバーを起動するコマンドです。リクエストを受けると，対応するLambda関数をDockerコンテナで実行します。"
+    },
+    {
+      "t": "point",
+      "text": "start-api はコード変更なら自動反映，テンプレート変更なら再起動，sam build 利用時はビルドし直し。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "自動で反映されるのは関数コードの変更です。テンプレートの変更は再起動しないと反映されません。"
+    ],
+    [
+      "B",
+      "AWS SAMテンプレートを更新したときは，SAM CLIの再起動が必要です。"
+    ],
+    [
+      "C",
+      "--warm-containers はコンテナを起動時にまとめて読み込むか（eager），初回呼び出し時に読み込むか（lazy）を決めるオプションで，テンプレートの再読み込みとは関係ありません。"
+    ],
+    [
+      "D",
+      "sam local start-api はローカルのテンプレートを読み込んでAPIを再現します。クラウドへのデプロイは必要ありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-start-api.html"
+    ]
+  }
+}

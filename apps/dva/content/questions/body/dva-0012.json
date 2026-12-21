@@ -1,0 +1,16 @@
+{
+  "id": "dva-0012",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "コールバック（タスクトークン）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Step Functionsのワークフローの途中で，社外のシステムにSQS経由で処理を依頼しています。社外システムの処理は数分〜数日かかり，完了したタイミングでワークフローを再開させたいと考えています。最も適切な実装はどれですか。",
+  "choices": [
+    "Waitステートで1分待ってから状態を確認するループを作る",
+    "Lambda関数を同期的に呼び出し，関数の中でsleepしながら外部の処理の完了を待つ",
+    "SQSのsendMessageタスクに.sync を付けて，外部の処理が完了するまで待つ",
+    "sendMessageタスクに.waitForTaskTokenを付け，トークンを返してもらう"
+  ],
+  "answerCount": 1
+}

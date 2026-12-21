@@ -20,7 +20,8 @@
 /** 試験の ID（入口の apps/portal/src/lib/exams.ts の id と同じ） */
 // gk ＝ G検定（2026-12-13 の GK-4）。入口の一覧（roadmap）の id は "g-kentei" なので、gk だけは exams.ts の id と違う
 // pyj ＝ Python 3 実践試験（2026-12-15 の PY-4）。道（roadmap）の id も "pyj" で同じ
-export type InProgressExamId = "fe" | "aif" | "clf" | "saa" | "aib" | "sc" | "gk" | "pyj";
+// dva ＝ AWS デベロッパー アソシエイト（2026-12-21）。道（roadmap）の id も "dva" で同じ
+export type InProgressExamId = "fe" | "aif" | "clf" | "saa" | "aib" | "sc" | "gk" | "pyj" | "dva";
 
 /** 解いている途中の回1つ分 */
 export type InProgressItem = {

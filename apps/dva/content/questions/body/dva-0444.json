@@ -1,0 +1,16 @@
+{
+  "id": "dva-0444",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "Container Insights（ボトルネックの特定）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Amazon EKS クラスターで動くマイクロサービスの応答が遅くなっています。開発者は，クラスター，ノード，ポッド，サービスの各レベルで CPU・メモリ・ネットワークの使用状況を集計し，コンテナの再起動失敗などの診断情報もあわせて確認して，どこがボトルネックかを特定したいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "AWS CloudTrail で EKS の API 呼び出しを記録する。",
+    "Amazon VPC フローログだけを有効にして通信量を調べる。",
+    "各ポッドのアプリケーションログを CloudWatch Logs に送り，手作業で集計する。",
+    "CloudWatch Container Insights を有効にする。"
+  ],
+  "answerCount": 1
+}

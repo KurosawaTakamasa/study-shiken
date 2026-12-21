@@ -1,0 +1,16 @@
+{
+  "id": "dva-0034",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "データ変換（ストリーミング配信）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Webサイトのクリックストリームデータを，ほぼリアルタイムでAmazon S3に保存したいと考えています。保存前に不要な項目を削除し，形式を整える必要があります。コンシューマーアプリケーションやサーバーの管理は避けたいです。最も適切な構成はどれですか。",
+  "choices": [
+    "Kinesis Data StreamsとEC2上のKCLアプリケーションで変換してS3に書き込む",
+    "Amazon Data FirehoseのストリームでLambdaによるデータ変換を有効にし，送信先をS3にする",
+    "データをSQSに送り，1時間ごとのcronジョブでまとめてS3に書き込む",
+    "Kinesis Data Streamsの保持期間を365日にして，ストリームを直接データ保管場所として使う"
+  ],
+  "answerCount": 1
+}

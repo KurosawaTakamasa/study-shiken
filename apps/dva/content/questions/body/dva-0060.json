@@ -1,0 +1,16 @@
+{
+  "id": "dva-0060",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "VPCエンドポイント（インターフェイスエンドポイント）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "プライベートサブネットに接続された Lambda 関数が，起動時に AWS Secrets Manager からデータベースの認証情報を取得します。セキュリティ方針により，この VPC からインターネットへの経路（NAT ゲートウェイなど）は作れません。関数が Secrets Manager にアクセスできるようにする方法として最も適切なものはどれですか。",
+  "choices": [
+    "Secrets Manager 用のゲートウェイ VPC エンドポイントを作成する。",
+    "認証情報を関数の環境変数に平文で設定し，Secrets Manager を使わないようにする。",
+    "関数のセキュリティグループのアウトバウンドルールで secretsmanager.amazonaws.com を許可する。",
+    "Secrets Manager のインターフェイス VPC エンドポイントを作成し，プライベート DNS を有効にする。"
+  ],
+  "answerCount": 1
+}

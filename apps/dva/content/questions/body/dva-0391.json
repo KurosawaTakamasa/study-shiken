@@ -1,0 +1,16 @@
+{
+  "id": "dva-0391",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "Logs Insightsクエリ（クエリ結果の要約）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は Logs Insights でエラーログを検索した後，「Summarize results」を選んで，結果を自然言語で要約させようとしました。しかしアクセス権限のエラーになります。開発者の IAM ポリシーは，logs:StartQuery，logs:GetQueryResults，logs:DescribeQueries，logs:FilterLogEvents と cloudwatch:GenerateQuery だけを許可するカスタムポリシーです。要約を使えるようにするために追加すべきアクションはどれですか。",
+  "choices": [
+    "logs:CreateExportTask",
+    "bedrock:CreateModelCustomizationJob",
+    "logs:PutQueryDefinition",
+    "cloudwatch:GenerateQueryResultsSummary"
+  ],
+  "answerCount": 1
+}

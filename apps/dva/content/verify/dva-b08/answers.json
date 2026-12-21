@@ -1,0 +1,280 @@
+[
+  {
+    "id": "dva-0236",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "クロスアカウントで読むにはシークレットをカスタマーマネージドキーで暗号化し（AWS マネージドキーは不可）、リソースポリシーで B の実行ロールに GetSecretValue を許可する。A は完全な ARN が必要、C・E は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0237",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ManageMasterUserPassword で RDS が Secrets Manager にパスワードを生成・保管・ローテーションさせる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0238",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Converse（ストリーミングなし）は bedrock:InvokeModel の権限。特定モデルの ARN に限るのが最小権限。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0239",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "推論プロファイル経由では、プロファイルに加え各リージョンの基盤モデルへの InvokeModel が必要。bedrock:InferenceProfileArn 条件でプロファイル経由だけに限れる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0240",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "本番では短期 API キーや IAM ロールの一時的な認証情報が推奨。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0241",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "bedrock:CallWithBearerToken を Deny すると API キーでの呼び出しを止められる。長期 API キーはサービス固有の認証情報で iam:ServiceSpecificCredentialAgeDays 条件で期間を制限できる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0242",
+    "answer": [
+      "B"
+    ],
+    "confidence": "medium",
+    "reasoning": "Marketplace の製品 ID を持つモデルは、Marketplace の権限を持つユーザーが一度呼び出すとアカウント全体で有効になる。開発者ロールに恒久的に aws-marketplace:* を付ける A より最小権限。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0243",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "推論は bedrock-runtime のインターフェイスエンドポイント。プライベート DNS でコード変更不要。Bedrock にゲートウェイエンドポイントはない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0244",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "既定のエンドポイントポリシーはフルアクセス。ポリシーで絞る。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0245",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "Bedrock は入出力をトレーニングに使わずプロバイダーと共有しない。モデルは Bedrock 運用のデプロイアカウントで動きプロバイダーは見られない。A は既定で無効、D は TLS 1.2 以上が必要。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0246",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "キーの利用監査とアクセス取り消しにはカスタマー管理キー。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0247",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "VPC エンドポイント経由では aws:SourceIp が使えないので aws:SourceVpce で制御する。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0248",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "InvokeAgent は bedrock-agent-runtime、Converse は bedrock-runtime。bedrock・bedrock-agent はコントロールプレーンで作成は別環境。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0249",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "要約は出して PII だけ置き換えるのはマスク（ANONYMIZE）。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0250",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "プロンプト攻撃フィルターは入力タグで囲んだユーザー入力に適用される。ランダムなサフィックスでタグの偽装を防ぐ。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0251",
+    "answer": [
+      "C",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "投資助言は拒否トピック（定義とサンプルフレーズ）、銀行名はワードフィルターのカスタム単語。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0252",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ポリシーのアクションを検出（何もしない）にしてトレースで確かめてからブロックにする。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0253",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ApplyGuardrail はモデルを呼ばずに INPUT/OUTPUT を評価でき、自社ホストのモデルの出力にも使える。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0254",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "bedrock:GuardrailIdentifier 条件キーで指定のガードレール以外（省略を含む）の呼び出しを Deny する。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0255",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "アクショングループの関数のユーザー確認（requireConfirmation）で CONFIRM/DENY を求める。指示文だけでは確実でない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0256",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Return of Control でアプリ自身がユーザーのトークンで API を呼ぶ。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0257",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "bedrock.amazonaws.com を Principal にし AWS:SourceAccount と AWS:SourceArn で限る。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0258",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "AgentCore Runtime はセッション ID ごとに分離される。ユーザー・会話ごとに一意の ID を使い、同じ会話では使い回す。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0259",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "AgentCore Policy は Cedar のポリシーを Gateway で実行前にコード外で評価し、既定で拒否、forbid が優先。A・C は誤り、E は自然言語からの作成もできる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0260",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "インバウンドは Cognito の JWT、アウトバウンドは AgentCore Identity でユーザーごとの OAuth トークン。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0261",
+    "answer": [
+      "B"
+    ],
+    "confidence": "medium",
+    "reasoning": "モデル呼び出しログには元のリクエストが記録され、ガードレールのマスクはログに及ばない。ロググループのデータ保護ポリシーでマスクする。A・C・D は効果がない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0262",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "SSE-KMS のバケットに Bedrock がログを書くにはキーポリシーで bedrock.amazonaws.com に kms:GenerateDataKey を許可する。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0263",
+    "answer": [
+      "B"
+    ],
+    "confidence": "medium",
+    "reasoning": "CloudWatch Logs の暗号化には対称キーを使い、キーポリシーで logs.<リージョン>.amazonaws.com に許可してロググループに関連付ける。C は非対称キー不可、A・D は要件に合わない。",
+    "concerns": [
+      "要件の「そのキーはこのロググループの暗号化にしか使えないようにする」を満たすには、キーポリシーに kms:EncryptionContext:aws:logs:arn 条件でこのロググループの ARN に限る記述が要るが、正解 B の文にそれがない。消去法では B に決まるが、B に条件のことを足すとよい。"
+    ]
+  },
+  {
+    "id": "dva-0264",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ログ出力を直し、漏れたキーを無効化・削除する。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0265",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ガードレールのトレースの match に元の PII が入る。ログに出す項目を絞り、データ保護ポリシーも使う。",
+    "concerns": []
+  }
+]

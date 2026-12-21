@@ -1,0 +1,17 @@
+{
+  "id": "dva-0073",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "環境変数（予約済み環境変数）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者が Lambda 関数に環境変数を設定しようとしています。Lambda が予約しているため，開発者が独自に値を設定できない環境変数はどれですか。（2つ選択）",
+  "choices": [
+    "TZ",
+    "AWS_REGION",
+    "LOG_LEVEL",
+    "AWS_LAMBDA_FUNCTION_NAME",
+    "PYTHONPATH"
+  ],
+  "answerCount": 2
+}

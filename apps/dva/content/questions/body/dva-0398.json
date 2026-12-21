@@ -1,0 +1,16 @@
+{
+  "id": "dva-0398",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "Powertools for AWS Lambda（ログレベル）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "本番環境のLambda関数で，Powertools for AWS Lambda（Python）の Logger を使っています。Lambdaの高度なログ設定によるログレベルの絞り込みは使っていません。通常はINFOレベルで運用しつつ，問題の傾向をつかむため，およそ10%の呼び出しだけDEBUGログも出力したいと考えています。コード変更を最小限にする方法はどれですか。",
+  "choices": [
+    "環境変数 POWERTOOLS_LOG_LEVEL を DEBUG に設定する。",
+    "ロググループのメトリクスフィルターで，DEBUGログの10%だけを保存するよう設定する。",
+    "環境変数 POWERTOOLS_LOGGER_SAMPLE_RATE を 0.1 に設定する。",
+    "AWS X-Ray のサンプリングルールで，固定レートを10%に設定する。"
+  ],
+  "answerCount": 1
+}

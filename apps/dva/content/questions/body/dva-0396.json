@@ -1,0 +1,17 @@
+{
+  "id": "dva-0396",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "Powertools for AWS Lambda（構造化ログ）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Powertools for AWS Lambda（Python）の Logger で，ハンドラーに @logger.inject_lambda_context を付けました。オプションを何も指定しない場合，各ログ行に自動で追加されるキーはどれですか。（2つ選択）",
+  "choices": [
+    "function_request_id（呼び出しのリクエストID）",
+    "関数の実行ロールのARN",
+    "cold_start（コールドスタートかどうか）",
+    "請求対象の実行時間（Billed Duration）",
+    "受信したイベント全体"
+  ],
+  "answerCount": 2
+}

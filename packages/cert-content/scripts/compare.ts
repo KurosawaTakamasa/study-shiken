@@ -1,6 +1,6 @@
 /*
   ================================================================
-  検証の照合（npm run content:compare -w @study-shiken/cert-content -- <clf|saa|aib|gk|pyj> <バッチ名> [--apply]）
+  検証の照合（npm run content:compare -w @study-shiken/cert-content -- <clf|saa|aib|gk|pyj|dva> <バッチ名> [--apply]）
   ================================================================
   検証の担当が書いた apps/<試験>/content/verify/<バッチ名>/answers.json を、key の正解と比べ、
   同じフォルダに report.md を書きます（比べ方は src/verify.ts）。
@@ -26,7 +26,7 @@ const apply = args.includes("--apply");
 const [examArg, batchName] = args.filter((a) => a !== "--apply");
 const exam = parseExamId(examArg);
 if (!exam || !batchName) {
-  console.error("使い方：npm run content:compare -w @study-shiken/cert-content -- <clf|saa|aib|gk|pyj> <バッチ名> [--apply]");
+  console.error("使い方：npm run content:compare -w @study-shiken/cert-content -- <clf|saa|aib|gk|pyj|dva> <バッチ名> [--apply]");
   process.exit(2);
 }
 const p = contentPaths(exam);

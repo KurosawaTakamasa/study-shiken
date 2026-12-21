@@ -1,0 +1,120 @@
+{
+  "id": "dva-0373",
+  "answer": [
+    "C"
+  ],
+  "explanation": "部分一致で探すときは filter に like（または正規表現の =~）を使います。新しい順にするには sort @timestamp desc，件数の制限には limit を使います。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "部分一致で探すときは filter に like（または正規表現の =~）を使います。新しい順にするには sort @timestamp desc，件数の制限には limit を使います。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0373.svg",
+      "alt": "図：［パイプライン：全ログイベント → filter →（ERROR を含むものだけ）→ sort →（新しい順）→ limit］",
+      "caption": "クエリの処理の流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "コマンド",
+        "役割",
+        "例"
+      ],
+      "rows": [
+        [
+          "fields",
+          "表示するフィールドを選ぶ",
+          "fields @timestamp, @message"
+        ],
+        [
+          "filter",
+          "条件に合うイベントだけ残す",
+          "filter @message like /ERROR/"
+        ],
+        [
+          "sort",
+          "並べ替える",
+          "sort @timestamp desc"
+        ],
+        [
+          "limit",
+          "件数を制限する",
+          "limit 20"
+        ]
+      ],
+      "caption": "基本コマンド"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（fields @timestamp, @…）",
+          "×",
+          "asc は昇順なので，指定した期間の中で古いほうから 20 件が表示されます。"
+        ],
+        [
+          "B（fields @timestamp, @…）",
+          "×",
+          "= はメッセージ全体が「ERROR」と完全に一致するものだけを返すため，ERROR を含む行を取り出せません。"
+        ],
+        [
+          "C（fields @timestamp, @…）",
+          "◯",
+          "ERROR を含むイベントに絞り込み，時刻の降順（新しい順）に並べて 20 件に制限しています。"
+        ],
+        [
+          "D（filter @message like…）",
+          "×",
+          "5 分ごとの件数を集計するクエリで，個々のログメッセージは表示されません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Logs Insights のクエリは，コマンドをパイプ（|）でつないで，左から順にデータを絞り込んだり並べ替えたりします。@timestamp や @message は自動で用意されるフィールドです。"
+    },
+    {
+      "t": "point",
+      "text": "「新しい N 件」は sort @timestamp desc | limit N。部分一致は like。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "asc は昇順なので，指定した期間の中で古いほうから 20 件が表示されます。"
+    ],
+    [
+      "B",
+      "= はメッセージ全体が「ERROR」と完全に一致するものだけを返すため，ERROR を含む行を取り出せません。"
+    ],
+    [
+      "C",
+      "ERROR を含むイベントに絞り込み，時刻の降順（新しい順）に並べて 20 件に制限しています。"
+    ],
+    [
+      "D",
+      "5 分ごとの件数を集計するクエリで，個々のログメッセージは表示されません。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0378"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Filter.html",
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-examples.html"
+    ]
+  }
+}

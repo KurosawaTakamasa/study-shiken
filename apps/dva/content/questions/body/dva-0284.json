@@ -1,0 +1,16 @@
+{
+  "id": "dva-0284",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "ステージ変数（Lambdaエイリアス）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は Amazon API Gateway の REST API に dev と prod の2つのステージを作成した。Lambda 統合の関数を my-function:${stageVariables.lambdaAlias} と設定し，ステージ変数 lambdaAlias を dev ステージでは dev，prod ステージでは prod にした。dev ステージは正常に動くが，prod ステージを呼び出すと 500 Internal Server Error が返る。最も可能性の高い原因と対処はどれですか。",
+  "choices": [
+    "ステージ変数の値には関数名ではなく，arn:aws:lambda:...:function:my-function:prod のような完全な ARN を指定しなければならない。",
+    "prod ステージだけ統合タイプを HTTP プロキシ統合に切り替えるよう，ステージ変数を追加する。",
+    "ステージ変数は Lambda 統合では使えないため，ステージごとに別の API を作成する。",
+    "prod エイリアスに API Gateway からの呼び出し許可がない。my-function:prod に add-permission で許可を足す。"
+  ],
+  "answerCount": 1
+}

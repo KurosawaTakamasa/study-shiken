@@ -1,0 +1,111 @@
+{
+  "id": "dva-0328",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Fn::Sub は，文字列の中の ${変数名} をスタック作成・更新時の値に置き換えます。変数にはテンプレートのパラメータや論理 ID（Ref と同じ値），${MyInstance.PublicIp} のようなリソース属性（GetAtt と同じ値），${AWS::Region} などの疑似パラメータ，変数マップのキーを使えます。${!Literal} と書くと ${Literal} という文字そのものが出力されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Fn::Sub は，文字列の中の ${変数名} をスタック作成・更新時の値に置き換えます。変数にはテンプレートのパラメータや論理 ID（Ref と同じ値），${MyInstance.PublicIp} のようなリソース属性（GetAtt と同じ値），${AWS::Region} などの疑似パラメータ，変数マップのキーを使えます。${!Literal} と書くと ${Literal} という文字そのものが出力されます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0328.svg",
+      "alt": "図：［東京リージョンでデプロイ：app-logs-${AWS::AccountId}-${AWS::Region} →（デプロイ時に置き換え）→ app-logs-123456789012-ap-northeast-1］",
+      "caption": "Fn::Sub の置き換え"
+    },
+    {
+      "t": "table",
+      "head": [
+        "書き方",
+        "置き換わる値"
+      ],
+      "rows": [
+        [
+          "${ParamName} / ${LogicalId}",
+          "Ref と同じ値"
+        ],
+        [
+          "${MyInstance.PublicIp}",
+          "Fn::GetAtt と同じ値"
+        ],
+        [
+          "${AWS::Region}，${AWS::AccountId}",
+          "疑似パラメータの値"
+        ],
+        [
+          "${!Literal}",
+          "${Literal} という文字そのもの"
+        ]
+      ],
+      "caption": "Fn::Sub で使える変数"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（!Sub 'app-logs-${AWS…）",
+          "◯",
+          "Fn::Sub の文字列の中で疑似パラメータ AWS::AccountId と AWS::Region を ${} で参照すると，デプロイ時の値に置き換えられます。"
+        ],
+        [
+          "B（!Sub 'app-logs-${!AW…）",
+          "×",
+          "${! の形は「${} をそのまま文字として出力する」ための書き方なので，値に置き換えられません。"
+        ],
+        [
+          "C（!Ref 'app-logs-AWS::…）",
+          "×",
+          "Ref はパラメータや論理 ID を参照する関数で，文字列の中の変数を置き換える機能はありません。"
+        ],
+        [
+          "D（!GetAtt AWS::Region.…）",
+          "×",
+          "GetAtt はリソースの属性を取得する関数で，疑似パラメータに対しては使えません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "疑似パラメータは，CloudFormation があらかじめ用意している値です。AWS::AccountId（アカウント ID），AWS::Region（リージョン），AWS::StackName（スタック名）などがあります。"
+    },
+    {
+      "t": "point",
+      "text": "文字列に値を埋め込むなら !Sub と ${AWS::Region} などの疑似パラメータ。${! は「そのまま出力」。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Fn::Sub の文字列の中で疑似パラメータ AWS::AccountId と AWS::Region を ${} で参照すると，デプロイ時の値に置き換えられます。"
+    ],
+    [
+      "B",
+      "${! の形は「${} をそのまま文字として出力する」ための書き方なので，値に置き換えられません。"
+    ],
+    [
+      "C",
+      "Ref はパラメータや論理 ID を参照する関数で，文字列の中の変数を置き換える機能はありません。"
+    ],
+    [
+      "D",
+      "GetAtt はリソースの属性を取得する関数で，疑似パラメータに対しては使えません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-sub.html"
+    ]
+  }
+}

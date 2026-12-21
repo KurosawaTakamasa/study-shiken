@@ -233,6 +233,29 @@ export const OUT_OF_SCOPE: Readonly<Record<ExamId, readonly OutOfScopeEntry[]>> 
   gk: [],
   // Python 3 エンジニア認定実践試験（2026-12-15）も AWS の試験ではないので空（形式チェックでもサービスの名前を見ない）
   pyj: [],
+  /*
+    AWS 認定 デベロッパー アソシエイト（DVA-C03。2026-12-21 に足した。docs/spec/25-aws-dva.md 2-4）。
+    試験ガイドの付録「対象外の AWS サービス」（日本語版を 2026-12-21 に確認）
+    https://docs.aws.amazon.com/ja_jp/aws-certification/latest/developer-associate-03/dva-03-out-of-scope-services.html
+    Elastic Transcoder・Application Discovery Service・Snow Family は LIFECYCLE のほうで見るので書かない。
+    Amazon Quick（範囲内）と Amazon Quick Sight（範囲外）を取りちがえないよう、Quick Sight だけに当たる型にする。
+  */
+  dva: [
+    { name: "Amazon Quick Sight", pattern: /Quick\s*Sight/i },
+    { name: "Amazon Connect", pattern: /Amazon Connect\b/i },
+    { name: "Amazon WorkMail", pattern: /WorkMail/i },
+    { name: "Amazon WorkSpaces", pattern: /WorkSpaces/i },
+    { name: "Amazon GameLift", pattern: /GameLift/i },
+    { name: "Amazon Polly", pattern: /\bPolly\b/i },
+    { name: "Amazon Rekognition", pattern: /Rekognition/i },
+    { name: "Amazon SageMaker AI", pattern: /SageMaker/i },
+    { name: "Strands Agents", pattern: /Strands Agents/i },
+    { name: "AWS Managed Services（AMS）", pattern: /AWS Managed Services|\bAMS\b/ },
+    { name: "AWS Application Migration Service", pattern: /Application Migration Service|\bMGN\b/ },
+    { name: "AWS Transfer Family", pattern: /Transfer Family/i },
+    { name: "AWS Shield（Standard・Advanced）", pattern: /\bShield\b/i },
+    { name: "AWS Storage Gateway", pattern: /Storage Gateway/i },
+  ],
 };
 
 /** 文の中に見つかった名前 */

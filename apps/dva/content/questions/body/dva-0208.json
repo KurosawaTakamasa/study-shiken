@@ -1,0 +1,17 @@
+{
+  "id": "dva-0208",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "ACM証明書（ワイルドカード証明書・証明書の更新）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "AWS Certificate Manager（ACM）が発行するパブリック証明書について正しい説明はどれですか。（2つ選択）",
+  "choices": [
+    "*.example.com のワイルドカード証明書は，test.login.example.com のように2階層下のサブドメインもカバーする。",
+    "ACM 証明書はグローバルリソースのため，1回発行すればすべてのリージョンの ALB で使える。",
+    "DNS 検証で発行した証明書は，ELB などの AWS サービスに関連付けられていればマネージド更新により自動で更新される。",
+    "インポートした証明書でも，DNS 検証用のレコードを登録しておけば ACM が自動更新する。",
+    "*.example.com のワイルドカード証明書は example.com（ルートドメイン）自体をカバーしないため，必要なら別途ドメイン名として追加する。"
+  ],
+  "answerCount": 2
+}

@@ -1,0 +1,110 @@
+{
+  "id": "dva-0257",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Bedrock Agentsがアクショングループの関数を呼び出すには，Lambda関数側にリソースベースポリシーが必要です。Principal を bedrock.amazonaws.com とし，AWS:SourceAccount と AWS:SourceArn（特定のエージェントARN）の条件を付けることで，意図したエージェントからの呼び出しだけを許可できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Bedrock Agentsがアクショングループの関数を呼び出すには，Lambda関数側にリソースベースポリシーが必要です。Principal を bedrock.amazonaws.com とし，AWS:SourceAccount と AWS:SourceArn（特定のエージェントARN）の条件を付けることで，意図したエージェントからの呼び出しだけを許可できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "要素",
+        "設定値",
+        "役割"
+      ],
+      "rows": [
+        [
+          "Principal",
+          "bedrock.amazonaws.com",
+          "Bedrockサービスを許可"
+        ],
+        [
+          "Action",
+          "lambda:InvokeFunction",
+          "関数の呼び出しのみ許可"
+        ],
+        [
+          "AWS:SourceAccount",
+          "自分のアカウントID",
+          "他アカウントからの利用を防ぐ"
+        ],
+        [
+          "AWS:SourceArn",
+          "特定のエージェントARN",
+          "対象エージェントに限定"
+        ]
+      ],
+      "caption": "リソースベースポリシーの要素"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Principal に \"*\"，Acti…）",
+          "×",
+          "誰でも関数を呼び出せる状態になり，非常に危険です。"
+        ],
+        [
+          "B（Principal に bedrock.…）",
+          "×",
+          "Bedrockサービス経由であれば，ほかのアカウントのエージェントからも呼び出される余地があり，混乱した代理を防げません。"
+        ],
+        [
+          "C（Principal に bedrock.…）",
+          "◯",
+          "サービスプリンシパルに加えて呼び出し元のアカウントとエージェントARNを条件で固定することで，ほかのアカウントやエージェントからの呼び出しを防げます。"
+        ],
+        [
+          "D（リソースベースポリシーは付けず，エージェ…）",
+          "×",
+          "エージェントがLambda関数を使うには，関数にリソースベースポリシーを付けてエージェントに権限を与える必要があります。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "混乱した代理（confused deputy）とは，権限を持つサービス（代理人）が，本来権限のない第三者の依頼で利用者のリソースを操作してしまう問題です。SourceAccount / SourceArn 条件はその対策です。"
+    },
+    {
+      "t": "point",
+      "text": "サービスからLambdaを呼ばせるときは，サービスプリンシパル＋SourceAccount＋SourceArn で呼び出し元を絞る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "誰でも関数を呼び出せる状態になり，非常に危険です。"
+    ],
+    [
+      "B",
+      "Bedrockサービス経由であれば，ほかのアカウントのエージェントからも呼び出される余地があり，混乱した代理を防げません。"
+    ],
+    [
+      "C",
+      "サービスプリンシパルに加えて呼び出し元のアカウントとエージェントARNを条件で固定することで，ほかのアカウントやエージェントからの呼び出しを防げます。"
+    ],
+    [
+      "D",
+      "エージェントがLambda関数を使うには，関数にリソースベースポリシーを付けてエージェントに権限を与える必要があります。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-permissions.html"
+    ]
+  }
+}

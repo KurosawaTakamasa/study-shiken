@@ -1,0 +1,17 @@
+{
+  "id": "dva-0267",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "ネイティブ依存関係（デプロイパッケージ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は Apple シリコン搭載の macOS で，C 拡張を含む Python ライブラリ（numpy など）を使う AWS Lambda 関数（Python 3.12，x86_64）を作成し，手元で pip install した依存関係ごと .zip にしてデプロイした。関数を呼び出すと，ネイティブモジュールを読み込めないエラーで失敗する。関数のコードを変えずに，この問題を解決する方法として適切なものはどれですか。（2つ選択）",
+  "choices": [
+    "関数のランタイムを Python 3.11 に変更すれば，macOS 用のバイナリもそのまま動作する。",
+    "AWS SAM を使い，sam build --use-container で Lambda に近い Docker コンテナの中で依存関係をビルドする。",
+    "手元でビルドしたときにできた __pycache__ フォルダも含めて .zip にし，起動を高速化する。",
+    "pip install に --platform manylinux_2_28_x86_64 と --only-binary=:all: を付け，Linux 用のホイールを入れる。",
+    "requirements.txt を .zip に同梱すれば，Lambda が初回呼び出し時に自動で pip install してくれる。"
+  ],
+  "answerCount": 2
+}

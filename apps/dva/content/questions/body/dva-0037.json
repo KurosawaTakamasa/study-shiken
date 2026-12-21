@@ -1,0 +1,16 @@
+{
+  "id": "dva-0037",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "Decimal型（JSONシリアライズ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "PythonのLambda関数で，Boto3のTableリソースのget_itemで取得した項目を json.dumps() でJSON文字列にしてAPIのレスポンスとして返そうとしたところ，「TypeError: Object of type Decimal is not JSON serializable」というエラーになりました。原因と対処として最も適切なものはどれですか。",
+  "choices": [
+    "DynamoDBのNumber型はJSONに変換できないため，テーブルを作り直して数値を文字列型で保存するしかない",
+    "低レベルのBoto3クライアント（boto3.client）に切り替えれば，数値がfloatで返されるので解決する",
+    "json.dumps() にensure_ascii=Falseを指定する",
+    "数値がDecimal型で返るので，json.dumps() のdefaultにintやfloatへ変換する関数を渡す"
+  ],
+  "answerCount": 1
+}

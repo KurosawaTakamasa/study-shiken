@@ -1,0 +1,17 @@
+{
+  "id": "dva-0441",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "キャッシュヒット率（Cache-Control・ファイルのバージョニング）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Amazon S3 をオリジンとする Amazon CloudFront ディストリビューションで，CSS・JavaScript・画像などの静的ファイルを配信しています。オリジンへのリクエストが多く，キャッシュヒット率を高めたいと考えています。また，ファイルは週に数回更新されます。効果的な方法はどれですか。（2つ選択）",
+  "choices": [
+    "静的ファイルのキャッシュ動作でも，すべての Cookie をキャッシュキーに含める。",
+    "ファイルを更新するときは app.v2.js のようにファイル名にバージョンを付け，HTML から新しい名前を参照する。",
+    "オリジンのオブジェクトに，実用上できるだけ長い Cache-Control の max-age を設定する。",
+    "User-Agent ヘッダーをキャッシュキーに含め，ブラウザーごとにキャッシュする。",
+    "更新を確実に反映するため，すべての静的ファイルに Cache-Control: max-age=0 を設定する。"
+  ],
+  "answerCount": 2
+}

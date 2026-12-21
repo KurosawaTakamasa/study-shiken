@@ -1,0 +1,17 @@
+{
+  "id": "dva-0011",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "同期呼び出し（非同期呼び出し）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は，Lambda関数を呼び出す各サービスについて，呼び出しの方式によってエラー時の再試行の仕組みが変わることを理解しようとしています。次のうち，Lambda関数を非同期で呼び出すものはどれですか。（2つ選択）",
+  "choices": [
+    "Application Load Balancer",
+    "Amazon S3のイベント通知",
+    "Amazon SQSのイベントソースマッピング",
+    "Amazon API GatewayのREST API（Lambdaプロキシ統合）",
+    "Amazon SNS"
+  ],
+  "answerCount": 2
+}

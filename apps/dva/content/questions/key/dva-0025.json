@@ -1,0 +1,85 @@
+{
+  "id": "dva-0025",
+  "answer": [
+    "B"
+  ],
+  "explanation": "多くのAWSのList系APIは，1回の応答で返す件数に上限があり，続きはトークン（S3ではContinuationToken）で取得します。Boto3のページネーターはこのトークンの受け渡しを自動で行い，全ページを順に取得してくれます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "多くのAWSのList系APIは，1回の応答で返す件数に上限があり，続きはトークン（S3ではContinuationToken）で取得します。Boto3のページネーターはこのトークンの受け渡しを自動で行い，全ページを順に取得してくれます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0025.svg",
+      "alt": "図：［自動取得：paginate() →（ListObjectsV2）→ 1ページ目（1,000件） →（ContinuationTokenで続き）→ 2ページ目 →（IsTruncated=falseで終了）→ …最終ページ］",
+      "caption": "ページネーターの動き"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（list_objects_v2 の Ma…）",
+          "×",
+          "ListObjectsV2は1回の応答で最大1,000個までしか返さないため，5000を指定しても一度には取得できません。"
+        ],
+        [
+          "B（list_objects_v2 のページ…）",
+          "◯",
+          "ページネーターが続きのページを自動で取得します。"
+        ],
+        [
+          "C（list_buckets を使ってバケッ…）",
+          "×",
+          "list_bucketsはバケットの一覧を返すAPIで，オブジェクトは取得できません。"
+        ],
+        [
+          "D（バケットを5つに分けて，それぞれ1,00…）",
+          "×",
+          "アプリケーションの都合でデータ配置を変えるのは本末転倒です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "「ページネーション」は大量の結果をページ（分割）単位で返す仕組みです。IsTruncatedがtrueなら続きがある，というサインです。"
+    },
+    {
+      "t": "point",
+      "text": "List系APIで結果が途中までしか返らない→SDKのページネーターを使う。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ListObjectsV2は1回の応答で最大1,000個までしか返さないため，5000を指定しても一度には取得できません。"
+    ],
+    [
+      "B",
+      "ページネーターが続きのページを自動で取得します。"
+    ],
+    [
+      "C",
+      "list_bucketsはバケットの一覧を返すAPIで，オブジェクトは取得できません。"
+    ],
+    [
+      "D",
+      "アプリケーションの都合でデータ配置を変えるのは本末転倒です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/botocore/latest/reference/services/s3/paginator/ListObjectsV2.html"
+    ]
+  }
+}

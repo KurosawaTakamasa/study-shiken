@@ -1,0 +1,116 @@
+{
+  "id": "dva-0295",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS CDKのテストには，テンプレートの特定の部分を検証するきめ細かなアサーション（fine-grained assertions）と，テンプレート全体を基準と比較するスナップショットテストがあります。CDKのアップグレードでも合成結果は変わるため，スナップショットだけに頼れません。hasResourceProperties は既定で深い部分一致なので，必要なプロパティだけを検証できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS CDKのテストには，テンプレートの特定の部分を検証するきめ細かなアサーション（fine-grained assertions）と，テンプレート全体を基準と比較するスナップショットテストがあります。CDKのアップグレードでも合成結果は変わるため，スナップショットだけに頼れません。hasResourceProperties は既定で深い部分一致なので，必要なプロパティだけを検証できます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0295.svg",
+      "alt": "図：［テスト：CDKアプリ（スタック） →（Template.fromStack()）→ CloudFormationテンプレート →（hasResourceProperties()）→ アサーション →（判定）→ 成功／失敗］",
+      "caption": "CDKの単体テストの流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "API・マッチャー",
+        "検証内容"
+      ],
+      "rows": [
+        [
+          "hasResourceProperties()",
+          "リソースの Properties を深い部分一致で検証"
+        ],
+        [
+          "hasResource()",
+          "DependsOn などを含むリソース定義全体を検証"
+        ],
+        [
+          "resourceCountIs()",
+          "指定した種類のリソースの数"
+        ],
+        [
+          "Match.objectEquals()",
+          "完全一致を要求"
+        ],
+        [
+          "Match.absent()",
+          "その値が存在しないこと"
+        ]
+      ],
+      "caption": "CDKのおもなアサーションAPI"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Match.objectEquals()…）",
+          "×",
+          "完全一致では，検証したい項目以外のプロパティが変わっただけでも失敗するため，目的に合いません。"
+        ],
+        [
+          "B（スナップショットを毎回自動で更新する設定…）",
+          "×",
+          "常に新しい基準を受け入れるとテストの意味がなくなり，意図しない変更を見逃します。"
+        ],
+        [
+          "C（テスト用アカウントに cdk deplo…）",
+          "×",
+          "確認はできますが，デプロイに時間がかかり，要件の検証だけなら合成したテンプレートに対するアサーションで十分です。"
+        ],
+        [
+          "D（Template.fromStack()…）",
+          "◯",
+          "hasResourceProperties は既定で深い部分一致を行うため，指定したプロパティだけを検証でき，他のプロパティの変化に影響されません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "合成（synth）とは，CDKのコードからCloudFormationテンプレートを生成することです。aws-cdk-lib/assertions モジュールは，この合成されたテンプレートに対してテストを書くためのライブラリです。"
+    },
+    {
+      "t": "point",
+      "text": "CDKのテストは「きめ細かなアサーションが中心，スナップショットはリファクタリング用に控えめに」。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "完全一致では，検証したい項目以外のプロパティが変わっただけでも失敗するため，目的に合いません。"
+    ],
+    [
+      "B",
+      "常に新しい基準を受け入れるとテストの意味がなくなり，意図しない変更を見逃します。"
+    ],
+    [
+      "C",
+      "確認はできますが，デプロイに時間がかかり，要件の検証だけなら合成したテンプレートに対するアサーションで十分です。"
+    ],
+    [
+      "D",
+      "hasResourceProperties は既定で深い部分一致を行うため，指定したプロパティだけを検証でき，他のプロパティの変化に影響されません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/cdk/v2/guide/testing.html",
+      "https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.assertions-readme.html"
+    ]
+  }
+}

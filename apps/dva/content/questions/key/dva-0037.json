@@ -1,0 +1,111 @@
+{
+  "id": "dva-0037",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Boto3のTypeDeserializerは，DynamoDBのNumber（N）型の値をPythonのDecimal型に変換します。Pythonの標準のjsonモジュールはDecimalを扱えないため，default引数で変換方法を指定する（例: 整数ならint，小数ならfloatやstrに変換）必要があります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Boto3のTypeDeserializerは，DynamoDBのNumber（N）型の値をPythonのDecimal型に変換します。Pythonの標準のjsonモジュールはDecimalを扱えないため，default引数で変換方法を指定する（例: 整数ならint，小数ならfloatやstrに変換）必要があります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0037.svg",
+      "alt": "図：［変換：DynamoDB（N型） →（get_item）→ Boto3 →（デシリアライズ）→ Decimal →（intやfloatに変換）→ json.dumps（default指定） →（シリアライズ）→ JSON文字列］",
+      "caption": "DecimalがJSONになるまで"
+    },
+    {
+      "t": "table",
+      "head": [
+        "DynamoDBの型",
+        "低レベルAPIの表現",
+        "Boto3（Tableリソース）での型"
+      ],
+      "rows": [
+        [
+          "Number（N）",
+          "{\"N\": \"123\"}（文字列）",
+          "Decimal"
+        ],
+        [
+          "String（S）",
+          "{\"S\": \"abc\"}",
+          "str"
+        ],
+        [
+          "Boolean（BOOL）",
+          "{\"BOOL\": true}",
+          "bool"
+        ]
+      ],
+      "caption": "Boto3とDynamoDBの型の対応（抜粋）"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（DynamoDBのNumber型はJSO…）",
+          "×",
+          "シリアライズ時の変換で解決でき，テーブル設計を変える必要はありません。"
+        ],
+        [
+          "B（低レベルのBoto3クライアント（bot…）",
+          "×",
+          "低レベルクライアントでは {'N': '123'} のように型情報付きの文字列で返るため，さらに変換が必要です。"
+        ],
+        [
+          "C（json.dumps() にensure…）",
+          "×",
+          "ensure_asciiは日本語などの非ASCII文字の扱いを変えるだけで，Decimalの問題とは無関係です。"
+        ],
+        [
+          "D（数値がDecimal型で返るので，jso…）",
+          "◯",
+          "Decimalを変換する関数をdefaultに渡せばJSONにできます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "「シリアライズ」はプログラム内のデータをJSONなどの文字列やバイト列に変換すること，「デシリアライズ」はその逆です。DynamoDBは精度を落とさないため，数値をDecimalで扱います。"
+    },
+    {
+      "t": "point",
+      "text": "Boto3でDynamoDBの数値はDecimalで返る→json.dumpsのdefaultで変換する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "シリアライズ時の変換で解決でき，テーブル設計を変える必要はありません。"
+    ],
+    [
+      "B",
+      "低レベルクライアントでは {'N': '123'} のように型情報付きの文字列で返るため，さらに変換が必要です。"
+    ],
+    [
+      "C",
+      "ensure_asciiは日本語などの非ASCII文字の扱いを変えるだけで，Decimalの問題とは無関係です。"
+    ],
+    [
+      "D",
+      "Decimalを変換する関数をdefaultに渡せばJSONにできます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/boto3/latest/_modules/boto3/dynamodb/types.html"
+    ]
+  }
+}

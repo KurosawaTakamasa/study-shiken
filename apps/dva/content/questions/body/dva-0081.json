@@ -1,0 +1,16 @@
+{
+  "id": "dva-0081",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "ハンドラー（関数の設定）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Python ランタイムの Lambda 関数で，ファイル app.py の中に定義した関数 main をハンドラーとして実行したいと考えています。関数のランタイム設定で指定するハンドラーの値はどれですか。",
+  "choices": [
+    "main.app",
+    "app.main",
+    "app.py:main",
+    "lambda_function.lambda_handler"
+  ],
+  "answerCount": 1
+}

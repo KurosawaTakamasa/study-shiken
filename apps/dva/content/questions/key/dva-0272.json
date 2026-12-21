@@ -1,0 +1,119 @@
+{
+  "id": "dva-0272",
+  "answer": [
+    "B",
+    "E"
+  ],
+  "explanation": "ECR のライフサイクルポリシーは，ルールごとに selection（tagStatus，タグの条件，countType，countNumber など）と action（expire など）を定義します。件数で残すなら imageCountMoreThan，日数で消すなら sinceImagePushed（countUnit: days）を使います。ルールは rulePriority の小さい順に適用され，期限切れは条件を満たしてから24時間以内に行われます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ECR のライフサイクルポリシーは，ルールごとに selection（tagStatus，タグの条件，countType，countNumber など）と action（expire など）を定義します。件数で残すなら imageCountMoreThan，日数で消すなら sinceImagePushed（countUnit: days）を使います。ルールは rulePriority の小さい順に適用され，期限切れは条件を満たしてから24時間以内に行われます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0272.svg",
+      "alt": "図：［手順：ルールを作成 → プレビューで対象を確認 →（問題なければ）→ ポリシーとして適用 →（条件を満たすと）→ 24時間以内に期限切れ］",
+      "caption": "ライフサイクルポリシーの適用手順"
+    },
+    {
+      "t": "table",
+      "head": [
+        "要件",
+        "tagStatus",
+        "条件",
+        "countType / countNumber"
+      ],
+      "rows": [
+        [
+          "prod- を10個だけ残す",
+          "tagged",
+          "tagPatternList: [\"prod-*\"]",
+          "imageCountMoreThan / 10"
+        ],
+        [
+          "タグなしは14日で削除",
+          "untagged",
+          "（なし）",
+          "sinceImagePushed / 14（countUnit: days）"
+        ]
+      ],
+      "caption": "要件とライフサイクルルールの対応"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（rulePriority の数値が大きい…）",
+          "×",
+          "rulePriority は数値が小さいほど優先度が高い（1 は 2 より優先）。"
+        ],
+        [
+          "B（1つ目のルール：tagged，tagPa…）",
+          "◯",
+          "imageCountMoreThan はプッシュ日時の新しい順に並べ，指定数を超えた古いイメージを期限切れにする。"
+        ],
+        [
+          "C（ポリシーを保存すると，条件に一致するイメ…）",
+          "×",
+          "条件を満たしたイメージは，ポリシー作成後おおむね24時間以内に期限切れになる。適用前にはプレビューで対象を確認するのがよい。"
+        ],
+        [
+          "D（1つのルールに tagPrefixLis…）",
+          "×",
+          "1つのルールには tagPrefixList と tagPatternList のどちらか一方しか指定できない。"
+        ],
+        [
+          "E（2つ目のルール：untagged，sin…）",
+          "◯",
+          "sinceImagePushed はプッシュから指定日数を過ぎたイメージを対象にする。countUnit は時間ベースの countType でだけ使う。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "tagPatternList や tagPrefixList は tagStatus が tagged のときだけ使えます。ライフサイクルポリシーのプレビューを使うと，実際に削除される前に対象イメージを確認できます。"
+    },
+    {
+      "t": "point",
+      "text": "ECR ライフサイクルポリシーは imageCountMoreThan（件数）と sinceImagePushed（日数）を使い分け，rulePriority は小さいほど優先。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "rulePriority は数値が小さいほど優先度が高い（1 は 2 より優先）。"
+    ],
+    [
+      "B",
+      "imageCountMoreThan はプッシュ日時の新しい順に並べ，指定数を超えた古いイメージを期限切れにする。"
+    ],
+    [
+      "C",
+      "条件を満たしたイメージは，ポリシー作成後おおむね24時間以内に期限切れになる。適用前にはプレビューで対象を確認するのがよい。"
+    ],
+    [
+      "D",
+      "1つのルールには tagPrefixList と tagPatternList のどちらか一方しか指定できない。"
+    ],
+    [
+      "E",
+      "sinceImagePushed はプッシュから指定日数を過ぎたイメージを対象にする。countUnit は時間ベースの countType でだけ使う。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html"
+    ]
+  }
+}

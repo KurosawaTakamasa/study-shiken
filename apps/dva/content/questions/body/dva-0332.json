@@ -1,0 +1,16 @@
+{
+  "id": "dva-0332",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "AppSpec ファイル（リビジョン）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は EC2 インスタンスへのインプレースデプロイのため，アプリケーションのソースを .zip にまとめて S3 に置きました。.zip の中は app/，scripts/，deploy/appspec.yml という構成です。デプロイを開始するとすぐに失敗します。最も適切な修正方法はどれですか。",
+  "choices": [
+    "ファイル名を appspec.json に変更し，JSON 形式で書き直す。",
+    "CodeDeploy エージェントの設定ファイルに，AppSpec ファイルのパスとして deploy/appspec.yml を登録する。",
+    "デプロイ設定を CodeDeployDefault.AllAtOnce に変更する。",
+    "appspec.yml をリビジョン（.zip）の最上位（ルート）に移動する。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,287 @@
+[
+  {
+    "id": "dva-0174",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS_IAM 認可は execute-api:Invoke の許可と SigV4 署名が要る。A は API キー（認可ではない）、B は Cognito オーソライザー用、D は管理 API の権限で署名なしは不可。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0175",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "一時的な認証情報ではセッショントークンを X-Amz-Security-Token で送り署名対象に含める。A・C・D は誤り（SHA1 の SigV4 はない）。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0176",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "SigV4 は時刻のずれが5分を超えると拒否される。時刻同期が正しい対処。A〜C は原因に効かない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0177",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "署名キーは kSecret→日付→リージョン→サービス→aws4_request の順に HMAC で導出するため、リージョンが違うと署名が変わる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0178",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "マルチリージョンアクセスポイントは SigV4a（非対称）を使い、SDK/CLI が自動で使う。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0179",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "SDK は署名を自動で行う。自作は SDK がない場合など。B・C・D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0180",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "認証情報スコープは 日付/リージョン/サービス/aws4_request。選択肢ではリージョンコードとサービスコード。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0181",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "明示的な Deny は常に Allow より優先。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0182",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "クロスアカウントはリソースポリシー（B 側）とアイデンティティポリシー（A 側）の両方で許可が要る。C は同一アカウントの場合だけ。B・E は不要・不適切。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0183",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "iam:PermissionsBoundary 条件で境界付きのロール作成だけを許し、境界の変更・削除を拒否するのが権限委任の定石。B は境界をグループにアタッチできない。C ではロールに権限を付けられない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0184",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "既存ロールを Lambda に渡すには iam:PassRole が要る。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0185",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "S3 からの呼び出しは add-permission で s3.amazonaws.com に許可し、source-arn と source-account で混乱した代理を防ぐ。B は実行ロールの信頼ポリシーで無関係、C は条件なしで危険、D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0186",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Cognito ID プールでは ${cognito-identity.amazonaws.com:sub} 変数でユーザーごとのプレフィックスに限れる。D の aws:username はフェデレーションでは使えない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0187",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ABAC はタグの一致で1つのポリシーを全プロジェクトに使え、新しいリソースはタグ付けだけで済む。A（フェデレーションでもセッションタグで使える）・C・E は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0188",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "sts decode-authorization-message で拒否理由をデコードする。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0189",
+    "answer": [
+      "A",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "信頼ポリシーで開発アカウントを Principal にし、dev-user 側で sts:AssumeRole を許可する。C・D・B は不要・誤り。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0190",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "外部 ID は第三者（SaaS 企業）が顧客ごとに一意に発行し、信頼ポリシーの sts:ExternalId 条件に設定する。D は自社生成・秘密扱いで誤り。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0191",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ロールの連鎖ではセッションが最大1時間に制限される。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0192",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "最大セッション期間（既定1時間）を延ばしたうえで DurationSeconds を指定する。C は最大セッション期間を超えられない。D は GetSessionToken ではロールの権限にならない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0193",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "セッションポリシーは権限を絞るだけで広げない。テナントのプレフィックスに限るポリシーを Policy パラメータで渡す。D は権限を追加できない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0194",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "role_arn・source_profile・mfa_serial を設定すると CLI が自動で AssumeRole し MFA を尋ね、キャッシュする。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0195",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "RoleSessionName は CloudTrail の assumed-role ARN に出るので担当者を区別できる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0196",
+    "answer": [
+      "D",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "AssumeRole の応答の Credentials はアクセスキー ID・シークレット・SessionToken・Expiration。A・B・C は含まれない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0197",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "2023年1月から全バケットの新規オブジェクトは SSE-S3 で自動暗号化。既存の未暗号化オブジェクトは変わらないので Batch Operations などで暗号化する。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0198",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "aws:SecureTransport が false のリクエストを Deny するのが定石。A は HTTPS を拒否してしまう。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0199",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "キーポリシーを自社で管理し無効化できるのはカスタマーマネージドキー。AWS マネージドキーのキーポリシーは編集できない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0200",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "SQS の SSE はメッセージ本文だけを暗号化し、メッセージ属性・キューのメタデータは暗号化しない。D も誤り。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0201",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ALB は SNI で複数証明書をリスナーに付けられる。D のワイルドカードは example.org を覆わない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0202",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "環境変数は保存時に常に KMS で暗号化（既定は AWS マネージドキー）。暗号化ヘルパーはクライアント側暗号化なのでコードで Decrypt が要る。C はカスタマーマネージドキーでは kms:Decrypt がないと表示できない。E の 4KB 上限は引き上げ不可。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0203",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "CloudFront の証明書は us-east-1 の ACM にある必要がある。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0204",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "リージョン API のカスタムドメインは同じリージョンの ACM 証明書を使う。",
+    "concerns": []
+  }
+]

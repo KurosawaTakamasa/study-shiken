@@ -1,0 +1,16 @@
+{
+  "id": "dva-0137",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "ローカルセカンダリインデックス（読み込み整合性）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "新しく作成する Forum テーブルは，パーティションキーが forumName，ソートキーが subject です。同じフォーラムのスレッドを「最終投稿日時の新しい順」でも取得する必要があり，投稿直後に最新の結果が返るよう強力な整合性のある読み込みが必須です。どのように設計すべきですか。",
+  "choices": [
+    "テーブル作成時に，ソートキーを lastPostDateTime とする LSI を定義し，ConsistentRead=true で Query する",
+    "LSI を作成し，GetItem に IndexName を指定して取得する",
+    "テーブルを Scan し，アプリケーションで lastPostDateTime の降順に並べ替える",
+    "テーブル作成後に，ソートキーを lastPostDateTime とする GSI を追加し，ConsistentRead=true で Query する"
+  ],
+  "answerCount": 1
+}

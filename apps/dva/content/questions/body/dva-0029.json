@@ -1,0 +1,16 @@
+{
+  "id": "dva-0029",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "条件付き書き込み（条件式）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ユーザー登録APIで，同じユーザーIDのデータが二重に作成されたり，既存ユーザーのデータが上書きされたりする不具合が発生しています。同時に複数のリクエストが来ても，既に存在するユーザーIDの項目は作成されないようにしたいと考えています。最も適切な実装はどれですか。",
+  "choices": [
+    "GetItemで項目の存在を確認し，存在しなければPutItemを呼び出す",
+    "PutItemの条件式にattribute_not_exists(userId)を指定し，条件不成立を重複として扱う",
+    "BatchWriteItemで書き込み，UnprocessedItemsを重複とみなす",
+    "UpdateItemでReturnValuesにALL_OLDを指定し，古い値が返ってきたら項目を削除する"
+  ],
+  "answerCount": 1
+}

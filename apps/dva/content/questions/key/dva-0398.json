@@ -1,0 +1,116 @@
+{
+  "id": "dva-0398",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Powertools の Logger は POWERTOOLS_LOGGER_SAMPLE_RATE（0〜1）で，一部の呼び出しだけDEBUGレベルにできます。なお，Lambdaの高度なログ設定でアプリケーションログレベルを設定している場合，その値（AWS_LAMBDA_LOG_LEVEL）が最優先され，それより詳細なログはLambdaに落とされるため，両者をそろえておく必要があります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Powertools の Logger は POWERTOOLS_LOGGER_SAMPLE_RATE（0〜1）で，一部の呼び出しだけDEBUGレベルにできます。なお，Lambdaの高度なログ設定でアプリケーションログレベルを設定している場合，その値（AWS_LAMBDA_LOG_LEVEL）が最優先され，それより詳細なログはLambdaに落とされるため，両者をそろえておく必要があります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0398.svg",
+      "alt": "図：［約90%の呼び出し：呼び出し → Logger（INFO） → INFO以上を出力］／［約10%の呼び出し：呼び出し → Logger（DEBUGに切替） →（sampling_rateキー付き）→ DEBUG以上を出力］",
+      "caption": "サンプリングでのログレベル"
+    },
+    {
+      "t": "table",
+      "head": [
+        "環境変数",
+        "役割",
+        "既定値"
+      ],
+      "rows": [
+        [
+          "POWERTOOLS_SERVICE_NAME",
+          "service キーの値",
+          "service_undefined"
+        ],
+        [
+          "POWERTOOLS_LOG_LEVEL",
+          "ログレベル",
+          "INFO"
+        ],
+        [
+          "POWERTOOLS_LOGGER_SAMPLE_RATE",
+          "DEBUGにする呼び出しの割合",
+          "0"
+        ],
+        [
+          "POWERTOOLS_LOGGER_LOG_EVENT",
+          "受信イベントを記録するか",
+          "false"
+        ]
+      ],
+      "caption": "Powertools Logger の主な環境変数"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（環境変数 POWERTOOLS_LOG_…）",
+          "×",
+          "すべての呼び出しでDEBUGログが出るため，ログ量とコストが大きく増えます。"
+        ],
+        [
+          "B（ロググループのメトリクスフィルターで，D…）",
+          "×",
+          "メトリクスフィルターはログからメトリクスを作る機能で，ログを間引いて保存する機能ではありません。"
+        ],
+        [
+          "C（環境変数 POWERTOOLS_LOGG…）",
+          "◯",
+          "Logger のサンプリング機能を使うと，指定した割合の呼び出しだけログレベルがDEBUGになり，そのログには sampling_rate キーが付きます。既定値は0（無効）です。"
+        ],
+        [
+          "D（AWS X-Ray のサンプリングルール…）",
+          "×",
+          "X-Rayのサンプリングルールはトレースを記録する割合を決めるもので，ログレベルには影響しません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "サンプリングは「全部ではなく一部だけを記録する」考え方です。詳しい情報を残しつつ，量とコストを抑えられます。"
+    },
+    {
+      "t": "point",
+      "text": "一部の呼び出しだけDEBUGログを出すなら POWERTOOLS_LOGGER_SAMPLE_RATE。全体をDEBUGにするのは POWERTOOLS_LOG_LEVEL。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "すべての呼び出しでDEBUGログが出るため，ログ量とコストが大きく増えます。"
+    ],
+    [
+      "B",
+      "メトリクスフィルターはログからメトリクスを作る機能で，ログを間引いて保存する機能ではありません。"
+    ],
+    [
+      "C",
+      "Logger のサンプリング機能を使うと，指定した割合の呼び出しだけログレベルがDEBUGになり，そのログには sampling_rate キーが付きます。既定値は0（無効）です。"
+    ],
+    [
+      "D",
+      "X-Rayのサンプリングルールはトレースを記録する割合を決めるもので，ログレベルには影響しません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/powertools/python/3.28.0/core/logger/"
+    ]
+  }
+}

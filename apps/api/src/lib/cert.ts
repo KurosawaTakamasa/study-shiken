@@ -4,10 +4,11 @@
   （Cloudflare 移行の CF-5）
   ================================================================
   今の Lambda の部品 apps/fe/amplify/functions/_lib/cert.ts・cert-attempts.ts を、API の Worker に移したものです。
-  関数はどれも、最初に「どの試験か」（ExamId："clf" | "saa" | "aib" | "sc" | "gk" | "pyj"）を受け取ります。
+  関数はどれも、最初に「どの試験か」（ExamId："clf" | "saa" | "aib" | "sc" | "gk" | "pyj" | "dva"）を受け取ります。
   情報処理安全確保支援士（sc ＝ 科目A-2。2026-12-05）も、同じ関数・同じ表で扱います（記号が ア〜エ なのは試験の設定の labels で決まる）。
   G検定（gk。2026-12-13 の GK-4）も同じです（記号は A〜D の4つ。docs/spec/21-g-kentei.md）。
   Python 3 エンジニア認定実践試験（pyj。2026-12-15 の PY-4）も同じです（記号は A〜D の4つ。docs/spec/22-python-jissen.md）。
+  AWS 認定 デベロッパー アソシエイト（dva。2026-12-21）も同じです（SAA と同じ形。docs/spec/25-aws-dva.md）。
 
   ■ 問題は Worker に同梱している
     問題（問題文・正解・解説）と回の組は、DB ではなく src/content/clf-pool.json・saa-pool.json・aib-pool.json・sc-pool.json・gk-pool.json・pyj-pool.json から読みます（AI Business Strategist の aib は 2026-12-03、情報処理安全確保支援士の sc は 2026-12-05、G検定の gk は 2026-12-13、Python 3 実践試験の pyj は 2026-12-15 に足した）。
@@ -38,6 +39,7 @@ import aibPoolJson from "../content/aib-pool.json";
 import scPoolJson from "../content/sc-pool.json";
 import gkPoolJson from "../content/gk-pool.json";
 import pyjPoolJson from "../content/pyj-pool.json";
+import dvaPoolJson from "../content/dva-pool.json";
 import { parseJson, toBool } from "./db";
 import { ApiError } from "./errors";
 
@@ -64,13 +66,18 @@ const POOLS: Readonly<Partial<Record<ExamId, PoolFile>>> = {
   gk: gkPoolJson as unknown as PoolFile,
   // Python 3 実践試験（2026-12-15 の PY-4）。reviewed の 165問から、模擬試験 第1回・第2回（40問ずつ）と分野別の練習の回を組んだファイル
   pyj: pyjPoolJson as unknown as PoolFile,
+  /*
+    AWS デベロッパー アソシエイト（2026-12-21）。問題を変換して reviewed になるまでは、回も問題も空のファイル
+    （AIB・SC のはじめと同じ。どの回の ID も「見つからない」になる）。問題がそろったら、回を組むスクリプトで作り直す
+  */
+  dva: dvaPoolJson as unknown as PoolFile,
 };
 
 /**
  * 画面から届いた試験の ID を確かめる。知らない値・まだ API で出していない試験なら例外にする（その先の処理をさせない）。
  *
  * @param value 画面から届いた値
- * @returns 試験の ID（"clf" | "saa" | "aib" | "sc" | "gk" | "pyj"。同梱したファイルがある試験だけ）
+ * @returns 試験の ID（"clf" | "saa" | "aib" | "sc" | "gk" | "pyj" | "dva"。同梱したファイルがある試験だけ）
  */
 export function requireExam(value: unknown): ExamId {
   const exam = parseExamId(value);

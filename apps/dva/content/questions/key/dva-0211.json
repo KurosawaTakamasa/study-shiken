@@ -1,0 +1,101 @@
+{
+  "id": "dva-0211",
+  "answer": [
+    "A"
+  ],
+  "explanation": "現在，新しく作成した汎用バケットでは SSE-C がデフォルトでブロックされており，SSE-C を指定した PutObject・CopyObject・マルチパートアップロードなどは HTTP 403 AccessDenied で失敗します。SSE-C が必要なアプリケーションは，PutBucketEncryption でデフォルト暗号化設定の BlockedEncryptionTypes を NONE にしてオプトインします。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "現在，新しく作成した汎用バケットでは SSE-C がデフォルトでブロックされており，SSE-C を指定した PutObject・CopyObject・マルチパートアップロードなどは HTTP 403 AccessDenied で失敗します。SSE-C が必要なアプリケーションは，PutBucketEncryption でデフォルト暗号化設定の BlockedEncryptionTypes を NONE にしてオプトインします。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "状態",
+        "SSE-C を指定した書き込み",
+        "補足"
+      ],
+      "rows": [
+        [
+          "ブロック中（新しい汎用バケットのデフォルト）",
+          "403 AccessDenied",
+          "IAM 権限があっても失敗する"
+        ],
+        [
+          "BlockedEncryptionTypes = NONE",
+          "受け付ける",
+          "鍵は各リクエストで指定（デフォルト暗号化にはならない）"
+        ]
+      ],
+      "caption": "SSE-C のブロック設定"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（新しいバケットでは SSE-C がデフォ…）",
+          "◯",
+          "新しい汎用バケットでは SSE-C がデフォルトで無効化されており，ブロック中は SSE-C を指定した書き込みが 403 AccessDenied になる。"
+        ],
+        [
+          "B（SSE-C を使うには，KMS キーポリ…）",
+          "×",
+          "SSE-C は KMS を使わない。鍵はリクエストで利用者が渡す。"
+        ],
+        [
+          "C（PutBucketEncryption …）",
+          "×",
+          "PutBucketEncryption は SSE-C を許可するかどうかを制御するだけで，SSE-C をデフォルト暗号化にはできない。各リクエストで鍵の指定が必要。"
+        ],
+        [
+          "D（SSE-C はコンソールからのアップロー…）",
+          "×",
+          "逆で，S3 コンソールは SSE-C オブジェクトのアップロードや更新に対応していない。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "SSE-C は鍵を他のユーザーやサービスと共有しにくく，AWS のマネージドサービスでネイティブに復号できないため，現在の多くのワークロードでは SSE-S3 や SSE-KMS が使われています。"
+    },
+    {
+      "t": "point",
+      "text": "新しい汎用バケットでは SSE-C はデフォルトでブロック。使うなら BlockedEncryptionTypes を NONE にする。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "新しい汎用バケットでは SSE-C がデフォルトで無効化されており，ブロック中は SSE-C を指定した書き込みが 403 AccessDenied になる。"
+    ],
+    [
+      "B",
+      "SSE-C は KMS を使わない。鍵はリクエストで利用者が渡す。"
+    ],
+    [
+      "C",
+      "PutBucketEncryption は SSE-C を許可するかどうかを制御するだけで，SSE-C をデフォルト暗号化にはできない。各リクエストで鍵の指定が必要。"
+    ],
+    [
+      "D",
+      "逆で，S3 コンソールは SSE-C オブジェクトのアップロードや更新に対応していない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-s3-c-encryption.html"
+    ]
+  }
+}

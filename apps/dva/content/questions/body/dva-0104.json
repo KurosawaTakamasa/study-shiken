@@ -1,0 +1,16 @@
+{
+  "id": "dva-0104",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "TTL（データライフサイクル）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は，Amazon DynamoDB の Sessions テーブルで有効期限切れのセッションを自動削除するために TTL を有効化し，TTL 属性として expiresAt を指定しました。アプリケーションは expiresAt に \"2026-12-20T10:00:00Z\" のような ISO 8601 形式の文字列を書き込んでいます。数週間たっても期限切れの項目が削除されません。開発者はどのように修正すべきですか。",
+  "choices": [
+    "TTL を無効化し，Lambda 関数で 1 分ごとに Scan して期限切れ項目を DeleteItem する",
+    "expiresAt の値をミリ秒単位の Unix エポック時間を表す文字列に変更する",
+    "expiresAt を Number 型にし，有効期限を Unix エポック時間（秒）で書き込む",
+    "テーブルのキャパシティモードをオンデマンドに変更し，TTL の削除処理に必要な書き込みキャパシティを確保する"
+  ],
+  "answerCount": 1
+}

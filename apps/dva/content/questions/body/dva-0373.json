@@ -1,0 +1,16 @@
+{
+  "id": "dva-0373",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "Logs Insightsクエリ（filter・sort）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は CloudWatch Logs Insights で，アプリケーションのロググループから「ERROR を含むログのうち，新しいもの 20 件」を時刻とメッセージ付きで表示したいと考えています。最も適切なクエリはどれですか。",
+  "choices": [
+    "fields @timestamp, @message | filter @message like /ERROR/ | sort @timestamp asc | limit 20",
+    "fields @timestamp, @message | filter @message = \"ERROR\" | sort @timestamp desc | limit 20",
+    "fields @timestamp, @message | filter @message like /ERROR/ | sort @timestamp desc | limit 20",
+    "filter @message like /ERROR/ | stats count(*) by bin(5m)"
+  ],
+  "answerCount": 1
+}

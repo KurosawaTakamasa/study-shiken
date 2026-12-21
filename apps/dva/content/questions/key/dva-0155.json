@@ -1,0 +1,105 @@
+{
+  "id": "dva-0155",
+  "answer": [
+    "B"
+  ],
+  "explanation": "更新トークンのローテーションを有効にすると，更新のたびに新しいID・アクセス・更新トークンが返され，元の更新トークンは無効になります。この機能は REFRESH_TOKEN_AUTH と互換性がないため，GetTokensFromRefreshToken を使います。OAuthのトークンエンドポイント（grant_type=refresh_token）はローテーションの有無にかかわらず使えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "更新トークンのローテーションを有効にすると，更新のたびに新しいID・アクセス・更新トークンが返され，元の更新トークンは無効になります。この機能は REFRESH_TOKEN_AUTH と互換性がないため，GetTokensFromRefreshToken を使います。OAuthのトークンエンドポイント（grant_type=refresh_token）はローテーションの有無にかかわらず使えます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "更新方法",
+        "ローテーション無効",
+        "ローテーション有効"
+      ],
+      "rows": [
+        [
+          "InitiateAuth（REFRESH_TOKEN_AUTH）",
+          "◯",
+          "×"
+        ],
+        [
+          "GetTokensFromRefreshToken",
+          "◯",
+          "◯"
+        ],
+        [
+          "/oauth2/token（grant_type=refresh_token）",
+          "◯",
+          "◯（新しい更新トークンも返る）"
+        ]
+      ],
+      "caption": "トークン更新方法とローテーションの対応"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（更新トークンの有効期間を10年に延ばして…）",
+          "×",
+          "有効期間を延ばしても，REFRESH_TOKEN_AUTH とローテーションが両立しない問題は解決しません。"
+        ],
+        [
+          "B（トークンの更新に GetTokensFr…）",
+          "◯",
+          "ローテーション有効時は REFRESH_TOKEN_AUTH は使えず，GetTokensFromRefreshToken を使う必要があります。"
+        ],
+        [
+          "C（ローテーションを有効にしたまま，古い更新…）",
+          "×",
+          "ローテーション有効時は更新のたびに古い更新トークンが無効化されます（猶予期間は最大60秒）。"
+        ],
+        [
+          "D（アクセストークンを更新トークンの代わりに…）",
+          "×",
+          "アクセストークンでは新しいトークンを取得できません。更新には更新トークンが必要です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "更新トークンは，ユーザーに再サインインさせずに新しいIDトークン・アクセストークンを取得するためのトークンです。既定の有効期間は30日で，60分〜10年の範囲で設定できます。"
+    },
+    {
+      "t": "point",
+      "text": "更新トークンのローテーション有効時は GetTokensFromRefreshToken を使う（REFRESH_TOKEN_AUTH は不可）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "有効期間を延ばしても，REFRESH_TOKEN_AUTH とローテーションが両立しない問題は解決しません。"
+    ],
+    [
+      "B",
+      "ローテーション有効時は REFRESH_TOKEN_AUTH は使えず，GetTokensFromRefreshToken を使う必要があります。"
+    ],
+    [
+      "C",
+      "ローテーション有効時は更新のたびに古い更新トークンが無効化されます（猶予期間は最大60秒）。"
+    ],
+    [
+      "D",
+      "アクセストークンでは新しいトークンを取得できません。更新には更新トークンが必要です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-refresh-token.html"
+    ]
+  }
+}

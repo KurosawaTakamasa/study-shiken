@@ -1,0 +1,118 @@
+{
+  "id": "dva-0210",
+  "answer": [
+    "A",
+    "D"
+  ],
+  "explanation": "SSE-C では，利用者がリクエストごとに 256 ビットの鍵をヘッダーで渡し，S3 がその鍵で暗号化・復号します。鍵は S3 に保存されない（照合用のソルト付き HMAC のみ保存）ため，取得時も同じ鍵を毎回送る必要があり，HTTPS が必須です。鍵を失うとデータも失われます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "SSE-C では，利用者がリクエストごとに 256 ビットの鍵をヘッダーで渡し，S3 がその鍵で暗号化・復号します。鍵は S3 に保存されない（照合用のソルト付き HMAC のみ保存）ため，取得時も同じ鍵を毎回送る必要があり，HTTPS が必須です。鍵を失うとデータも失われます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0210.svg",
+      "alt": "図：［PUT：クライアント →（データ＋鍵（HTTPS））→ S3 →（鍵で暗号化）→ 暗号化して保存（鍵は破棄）］／［GET：クライアント →（同じ鍵（HTTPS））→ S3 →（鍵を照合して復号）→ 復号したデータ］",
+      "caption": "SSE-C の書き込みと読み取り"
+    },
+    {
+      "t": "table",
+      "head": [
+        "ヘッダー",
+        "値"
+      ],
+      "rows": [
+        [
+          "x-amz-server-side-encryption-customer-algorithm",
+          "AES256"
+        ],
+        [
+          "x-amz-server-side-encryption-customer-key",
+          "Base64 エンコードした 256 ビットの鍵"
+        ],
+        [
+          "x-amz-server-side-encryption-customer-key-MD5",
+          "鍵の MD5 ダイジェスト（Base64，整合性チェック用）"
+        ]
+      ],
+      "caption": "SSE-C のリクエストヘッダー"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（SSE-C のヘッダーを含むリクエストは…）",
+          "◯",
+          "SSE-C ではリクエストに鍵が含まれるため HTTPS が必須。誤って HTTP で送った鍵は漏えいしたものとして扱いローテーションすべき。"
+        ],
+        [
+          "B（S3 は受け取った鍵を AWS KMS …）",
+          "×",
+          "S3 は鍵を保存せず（検証用にソルト付き HMAC のみ保存），KMS も使わない。"
+        ],
+        [
+          "C（SSE-C で暗号化したオブジェクトの署…）",
+          "×",
+          "SSE-C の署名付き URL でもクライアントが暗号化ヘッダーを送る必要があるため，ブラウザに貼るだけでは使えずプログラムから利用する。"
+        ],
+        [
+          "D（S3 は鍵そのものを保存しないため，Ge…）",
+          "◯",
+          "GET・HEAD でも algorithm（AES256），key（Base64 の 256 ビット鍵），key-MD5 の3ヘッダーを送る。"
+        ],
+        [
+          "E（鍵を紛失しても，AWS サポートに依頼す…）",
+          "×",
+          "鍵を紛失するとオブジェクトも失われる。どの鍵でどのオブジェクトを暗号化したかは利用者が管理する。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "SSE-C の3つのリクエストヘッダーは x-amz-server-side-encryption-customer-algorithm，x-amz-server-side-encryption-customer-key，x-amz-server-side-encryption-customer-key-MD5 です。"
+    },
+    {
+      "t": "point",
+      "text": "SSE-C：HTTPS 必須，鍵は S3 に保存されない，GET でも毎回同じ鍵を3ヘッダーで送る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "SSE-C ではリクエストに鍵が含まれるため HTTPS が必須。誤って HTTP で送った鍵は漏えいしたものとして扱いローテーションすべき。"
+    ],
+    [
+      "B",
+      "S3 は鍵を保存せず（検証用にソルト付き HMAC のみ保存），KMS も使わない。"
+    ],
+    [
+      "C",
+      "SSE-C の署名付き URL でもクライアントが暗号化ヘッダーを送る必要があるため，ブラウザに貼るだけでは使えずプログラムから利用する。"
+    ],
+    [
+      "D",
+      "GET・HEAD でも algorithm（AES256），key（Base64 の 256 ビット鍵），key-MD5 の3ヘッダーを送る。"
+    ],
+    [
+      "E",
+      "鍵を紛失するとオブジェクトも失われる。どの鍵でどのオブジェクトを暗号化したかは利用者が管理する。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-s3-c-encryption.html",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html"
+    ]
+  }
+}

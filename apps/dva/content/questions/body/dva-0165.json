@@ -1,0 +1,17 @@
+{
+  "id": "dva-0165",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "認証情報の優先順位（認証情報プロバイダーチェーン）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "AWS CLI が認証情報を探す順序のうち，共有認証情報ファイル（~/.aws/credentials）よりも先に確認されるものはどれですか。（2つ選択）",
+  "choices": [
+    "設定ファイル（~/.aws/config）",
+    "Amazon EC2 インスタンスプロファイルの認証情報",
+    "環境変数（AWS_ACCESS_KEY_ID など）",
+    "Amazon ECS のコンテナ認証情報",
+    "ロールの引き受け（assume role）の設定"
+  ],
+  "answerCount": 2
+}

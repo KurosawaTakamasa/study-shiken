@@ -1,0 +1,17 @@
+{
+  "id": "dva-0370",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "CloudWatchメトリクス（キューの滞留）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "EC2 上のワーカーが Amazon SQS 標準キューのメッセージを処理する注文システムで，「注文の反映が遅い」という問い合わせが増えています。ワーカーの処理がメッセージの到着に追いついていないかを判断するために見るべき CloudWatch メトリクスはどれですか。（2つ選択）",
+  "choices": [
+    "Lambda の IteratorAge",
+    "ApproximateNumberOfMessagesVisible",
+    "NumberOfMessagesReceived",
+    "ApproximateNumberOfMessagesNotVisible",
+    "ApproximateAgeOfOldestMessage"
+  ],
+  "answerCount": 2
+}

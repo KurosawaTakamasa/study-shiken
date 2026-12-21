@@ -1,0 +1,16 @@
+{
+  "id": "dva-0347",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "DeploymentPreference（カナリアデプロイ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は新しい SAM アプリケーションの関数に AutoPublishAlias: live と DeploymentPreference（Type: Canary10Percent10Minutes）を設定して，初めてデプロイしました。ところが，トラフィックが 10% ずつ段階的に移行される様子は見られませんでした。この理由として最も適切なものはどれですか。",
+  "choices": [
+    "Canary10Percent10Minutes は Lambda では使えず，ECS 専用の設定である。",
+    "AutoPublishAlias を設定すると DeploymentPreference が無視される。",
+    "段階的デプロイでは移行元の以前のバージョンが必要なため，初回デプロイではトラフィックの段階的な移行が行われない。",
+    "Alarms を指定していないため，CodeDeploy がデプロイを開始しない。"
+  ],
+  "answerCount": 1
+}

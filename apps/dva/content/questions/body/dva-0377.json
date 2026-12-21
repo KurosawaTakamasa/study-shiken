@@ -1,0 +1,16 @@
+{
+  "id": "dva-0377",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "Logs Insightsクエリ（構造化ログ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "バックエンドのアプリケーションは，1 リクエストごとに {\"level\":\"INFO\",\"path\":\"/orders\",\"statusCode\":503,\"latencyMs\":120} のような JSON 形式のログを出力しています。直近 1 時間で 5xx エラーが多いパスの上位 5 件を求めるクエリとして正しいものはどれですか。",
+  "choices": [
+    "sort statusCode desc | filter statusCode >= 500 | stats count(*) by path | limit 5",
+    "filter statusCode >= 500 | stats count(*) as errors by path | sort errors desc | limit 5",
+    "stats count(*) as errors by path | sort errors desc | limit 5",
+    "filter level = \"ERROR\" | dedup path | limit 5"
+  ],
+  "answerCount": 1
+}

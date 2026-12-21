@@ -1,0 +1,16 @@
+{
+  "id": "dva-0315",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "ステアリング（AIによるテスト生成）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "チームはKiroにPythonの単体テストを書かせています。「pytestを使う」「boto3の呼び出しはmotoでモックする」「テストはArrange-Act-Assertの形で書く」という規約を，テストファイル（tests 配下）を扱うときにだけKiroに守らせたいと考えています。規約はリポジトリでチーム全員と共有します。最も適切な方法はどれですか。",
+  "choices": [
+    ".kiro/steering/ に規約を置き，inclusion: fileMatch と tests 配下の fileMatchPattern を指定する。",
+    "~/.kiro/steering/ に testing-standards.md を置く。",
+    ".kiro/steering/testing-standards.md に inclusion: manual を指定する。",
+    "規約を各スペックの tasks.md に毎回書き写す。"
+  ],
+  "answerCount": 1
+}

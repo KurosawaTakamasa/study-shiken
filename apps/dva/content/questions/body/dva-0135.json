@@ -1,0 +1,16 @@
+{
+  "id": "dva-0135",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "ページネーション（Query）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者が SDK で Query を 1 回呼び出すと，条件に合う項目が 5,000 件あるはずなのに，一部しか返されません。レスポンスには LastEvaluatedKey が含まれています。すべての結果を取得するにはどうすべきですか。",
+  "choices": [
+    "LastEvaluatedKey を次の ExclusiveStartKey に指定し，返されなくなるまで繰り返す",
+    "Limit パラメータに 5000 を指定して，1 回の呼び出しですべての項目を取得する",
+    "ConsistentRead を true にして，すべての項目を 1 回で返させる",
+    "Query を Scan に変更すると，1 回の呼び出しで 1 MB を超える結果を取得できる"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,111 @@
+{
+  "id": "dva-0219",
+  "answer": [
+    "D"
+  ],
+  "explanation": "ReEncrypt は，暗号文を KMS の内部で復号して別の KMS キー（または別の暗号化コンテキスト）で再暗号化する API です。平文がアプリケーションに渡らないため，キーの切り替えや手動ローテーション後の再暗号化に適しています。元のキーに kms:ReEncryptFrom，宛先のキーに kms:ReEncryptTo が必要です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ReEncrypt は，暗号文を KMS の内部で復号して別の KMS キー（または別の暗号化コンテキスト）で再暗号化する API です。平文がアプリケーションに渡らないため，キーの切り替えや手動ローテーション後の再暗号化に適しています。元のキーに kms:ReEncryptFrom，宛先のキーに kms:ReEncryptTo が必要です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0219.svg",
+      "alt": "図：［再暗号化：アプリ →（古い暗号文＋DestinationKeyId）→ KMS（内部で復号→再暗号化） →（平文は KMS の外に出ない）→ 新しいキーの暗号文］",
+      "caption": "ReEncrypt の処理"
+    },
+    {
+      "t": "table",
+      "head": [
+        "方法",
+        "アプリに平文が出るか",
+        "必要な権限"
+      ],
+      "rows": [
+        [
+          "ReEncrypt",
+          "出ない",
+          "kms:ReEncryptFrom（元）／kms:ReEncryptTo（先）"
+        ],
+        [
+          "Decrypt → Encrypt",
+          "出る",
+          "kms:Decrypt（元）／kms:Encrypt（先）"
+        ],
+        [
+          "自動キーローテーション",
+          "―（同じキーのまま）",
+          "別キーへの移行にはならない"
+        ]
+      ],
+      "caption": "暗号文を新しいキーで保護し直す方法"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Decrypt で平文を取得し，新しい …）",
+          "×",
+          "結果は同じだが，平文がアプリケーションのメモリ上に出てしまう。"
+        ],
+        [
+          "B（古い KMS キーの自動キーローテーショ…）",
+          "×",
+          "自動ローテーションは同じ KMS キーのキーマテリアルを更新するだけで，別の KMS キーに移すものではない。"
+        ],
+        [
+          "C（エイリアスを新しい KMS キーに付け替…）",
+          "×",
+          "エイリアスを付け替えても，既存の暗号文は元のキーで暗号化されたままである。"
+        ],
+        [
+          "D（ReEncrypt で Destinat…）",
+          "◯",
+          "ReEncrypt は KMS の内部で復号と再暗号化を行うため，平文がアプリケーションに渡らない。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "ReEncrypt が扱えるのは Encrypt や GenerateDataKey など KMS の操作で作った暗号文です。AWS Encryption SDK や S3 クライアント側暗号化の出力は直接扱えません。"
+    },
+    {
+      "t": "point",
+      "text": "平文を出さずに別の KMS キーへ移すのは ReEncrypt（kms:ReEncryptFrom / kms:ReEncryptTo）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "結果は同じだが，平文がアプリケーションのメモリ上に出てしまう。"
+    ],
+    [
+      "B",
+      "自動ローテーションは同じ KMS キーのキーマテリアルを更新するだけで，別の KMS キーに移すものではない。"
+    ],
+    [
+      "C",
+      "エイリアスを付け替えても，既存の暗号文は元のキーで暗号化されたままである。"
+    ],
+    [
+      "D",
+      "ReEncrypt は KMS の内部で復号と再暗号化を行うため，平文がアプリケーションに渡らない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/kms/latest/APIReference/API_ReEncrypt.html"
+    ]
+  }
+}

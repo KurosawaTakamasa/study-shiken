@@ -1,0 +1,16 @@
+{
+  "id": "dva-0365",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "スロットリング（予約された同時実行）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "別のサービスから AWS SDK で同期的に呼び出している Lambda 関数で，ピーク時に TooManyRequestsException（Rate Exceeded）が返るようになりました。CloudWatch では，この関数の ConcurrentExecutions が常に 5 で頭打ちになっており，Throttles が増えています。アカウント全体の同時実行には十分な空きがあります。最も可能性が高い原因と対処はどれですか。",
+  "choices": [
+    "関数のメモリが不足しているので，メモリを増やして処理を速くする。",
+    "関数のタイムアウトが短すぎるので，タイムアウトを延ばして再試行を減らす。",
+    "予約された同時実行 5 が設定されているので，必要な値まで引き上げる。",
+    "プロビジョニングされた同時実行を 5 に設定する。"
+  ],
+  "answerCount": 1
+}

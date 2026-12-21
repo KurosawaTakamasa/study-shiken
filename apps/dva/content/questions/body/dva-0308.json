@@ -1,0 +1,16 @@
+{
+  "id": "dva-0308",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "共有可能なテストイベント（sam remote invoke）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は手元に order-created.json というイベントファイルを持っています。このイベントを，コンソールを使うチームメンバーも選べる共有テストイベントとして登録し，さらにCLIからそのイベント名を指定して，クラウド上の関数（スタック shop-app の OrderFunction）を呼び出したいと考えています。運用の手間が最も少ないコマンドの組み合わせはどれですか。",
+  "choices": [
+    "sam local invoke OrderFunction --event order-created.json --share を実行する。",
+    "sam remote test-event put で共有テストイベントとして保存し，sam remote invoke の --test-event-name で指定する。",
+    "sam local generate-event でイベントをスキーマレジストリに直接書き込み，sam local start-lambda で呼び出す。",
+    "イベントファイルをS3にアップロードし，aws lambda invoke --payload で S3 のURLを渡す。"
+  ],
+  "answerCount": 1
+}

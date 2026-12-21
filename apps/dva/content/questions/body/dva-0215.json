@@ -1,0 +1,16 @@
+{
+  "id": "dva-0215",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "エンベロープ暗号化（GenerateDataKey・Encryptの上限）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は AWS Lambda 関数内で，約 2 MB の PDF ファイルを AWS KMS の Encrypt API で直接暗号化しようとしたところエラーになった。対称暗号化 KMS キーを使っている。最も適切な方法はどれですか。",
+  "choices": [
+    "KMS キーを非対称キー（RSA_4096）に変更して Encrypt を呼び出す。",
+    "サービスクォータの引き上げを申請して，Encrypt で扱えるデータサイズを増やす。",
+    "GenerateDataKey のデータキーでローカルで暗号化し，暗号化されたデータキーを一緒に保存する。",
+    "ファイルを Base64 エンコードしてから Encrypt に渡す。"
+  ],
+  "answerCount": 1
+}

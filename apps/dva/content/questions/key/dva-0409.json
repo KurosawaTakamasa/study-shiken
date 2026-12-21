@@ -1,0 +1,106 @@
+{
+  "id": "dva-0409",
+  "answer": [
+    "B"
+  ],
+  "explanation": "CodeDeployのイベントには「CodeDeploy Deployment State-change Notification」（デプロイ単位）と「CodeDeploy Instance State-change Notification」（インスタンス単位）があります。デプロイの状態は FAILURE・START・STOP・QUEUED・READY・SUCCESS です。EventBridgeルールのターゲットにはLambda，SNS，SQS，Kinesisなどを指定できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CodeDeployのイベントには「CodeDeploy Deployment State-change Notification」（デプロイ単位）と「CodeDeploy Instance State-change Notification」（インスタンス単位）があります。デプロイの状態は FAILURE・START・STOP・QUEUED・READY・SUCCESS です。EventBridgeルールのターゲットにはLambda，SNS，SQS，Kinesisなどを指定できます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0409.svg",
+      "alt": "図：［流れ：CodeDeploy →（状態変化イベント）→ EventBridgeルール →（SUCCESS/FAILUREに一致）→ SNSトピック →（配信）→ メール・チャット］",
+      "caption": "デプロイ結果の通知"
+    },
+    {
+      "t": "table",
+      "head": [
+        "detail-type",
+        "対象",
+        "主な状態"
+      ],
+      "rows": [
+        [
+          "CodeDeploy Deployment State-change Notification",
+          "デプロイ",
+          "START / SUCCESS / FAILURE / STOP / QUEUED / READY"
+        ],
+        [
+          "CodeDeploy Instance State-change Notification",
+          "インスタンス",
+          "START / SUCCESS / FAILURE / READY"
+        ]
+      ],
+      "caption": "CodeDeployのイベントの種類"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS CloudTrailの証跡をS3…）",
+          "×",
+          "リアルタイムに通知できず，集計の仕組みを作る手間もかかります。"
+        ],
+        [
+          "B（EventBridge で source…）",
+          "◯",
+          "CodeDeployはデプロイやインスタンスの状態変化をEventBridgeにイベントとして送ります。状態（START・SUCCESS・FAILUREなど）で絞り込むルールを作れば，SNSやLambdaに自動で通知できます。"
+        ],
+        [
+          "C（デプロイグループに登録したCloudWa…）",
+          "×",
+          "デプロイグループのアラームは，メトリクスの悪化を検知してデプロイを停止（ロールバック）するためのもので，完了の通知機能ではありません。"
+        ],
+        [
+          "D（appspec.yml のすべてのライフ…）",
+          "×",
+          "フックはデプロイの各段階でスクリプトを実行する仕組みで，失敗の仕方によっては通知用のフックが実行されないこともあり，確実ではありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Amazon EventBridgeは，AWSサービスなどで起きた「イベント」を受け取り，ルール（イベントパターン）に一致したものを指定のターゲットへ届けるサービスです。"
+    },
+    {
+      "t": "point",
+      "text": "デプロイ完了・失敗の通知は「EventBridgeルール（aws.codedeploy の状態変化）→ SNS/Lambda」。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "リアルタイムに通知できず，集計の仕組みを作る手間もかかります。"
+    ],
+    [
+      "B",
+      "CodeDeployはデプロイやインスタンスの状態変化をEventBridgeにイベントとして送ります。状態（START・SUCCESS・FAILUREなど）で絞り込むルールを作れば，SNSやLambdaに自動で通知できます。"
+    ],
+    [
+      "C",
+      "デプロイグループのアラームは，メトリクスの悪化を検知してデプロイを停止（ロールバック）するためのもので，完了の通知機能ではありません。"
+    ],
+    [
+      "D",
+      "フックはデプロイの各段階でスクリプトを実行する仕組みで，失敗の仕方によっては通知用のフックが実行されないこともあり，確実ではありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/codedeploy/latest/userguide/monitoring-cloudwatch-events.html"
+    ]
+  }
+}

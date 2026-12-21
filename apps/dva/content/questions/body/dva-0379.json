@@ -1,0 +1,16 @@
+{
+  "id": "dva-0379",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "Logs Insightsクエリ（パターン分析）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "障害の調査中，ロググループに大量のエラーログがあります。メッセージにはリクエスト ID や時刻などの値が入っているため，同じ種類のエラーでも文面が少しずつ違います。どの種類のエラーが多いかをまとめて把握するのに最も適したクエリはどれですか。",
+  "choices": [
+    "filter @message like /ERROR/ | stats count(*) by @message",
+    "filter @message like /ERROR/ | pattern @message",
+    "filter @message like /ERROR/ | dedup @message",
+    "filter @message like /ERROR/ | sort @timestamp desc | limit 100"
+  ],
+  "answerCount": 1
+}

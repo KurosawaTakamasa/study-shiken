@@ -1,0 +1,17 @@
+{
+  "id": "dva-0372",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "Lambdaログ（コールドスタート）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Lambda 関数の CloudWatch Logs に次の行がありました。\nREPORT RequestId: 3f2a... Duration: 2875.41 ms Billed Duration: 3688 ms Memory Size: 512 MB Max Memory Used: 508 MB Init Duration: 812.37 ms\nこの行から読み取れることとして正しいものはどれですか。（2つ選択）",
+  "choices": [
+    "この呼び出しはタイムアウトで終了した。",
+    "Duration の 2875.41 ms には Init Duration の時間が含まれている。",
+    "Memory Size は，この呼び出しで実際に使用したメモリ量である。",
+    "この呼び出しは新しい実行環境で最初に処理された要求で，関数の初期化に約 0.8 秒かかった。",
+    "使用メモリが割り当てメモリにほぼ達しているので，メモリ不足に注意し割り当ての増加を検討する。"
+  ],
+  "answerCount": 2
+}

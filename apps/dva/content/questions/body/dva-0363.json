@@ -1,0 +1,16 @@
+{
+  "id": "dva-0363",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "IAM権限エラー（実行ロール）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Lambda 関数 order-fn が S3 バケットにファイルを書き込む処理で失敗しました。ログには次のエラーが出ています。\n「User: arn:aws:sts::123456789012:assumed-role/order-fn-role/order-fn is not authorized to perform: s3:PutObject because no identity-based policy allows the s3:PutObject action」\n最も適切な修正はどれですか。",
+  "choices": [
+    "バケットポリシーにある明示的な Deny を削除する。",
+    "Lambda 関数のリソースベースのポリシーに s3.amazonaws.com からの呼び出し許可を追加する。",
+    "関数をデプロイした開発者の IAM ユーザーに s3:PutObject を付与する。",
+    "実行ロール order-fn-role のポリシーに，対象バケットへの s3:PutObject の許可を追加する。"
+  ],
+  "answerCount": 1
+}

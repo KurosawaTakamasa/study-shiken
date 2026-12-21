@@ -1,0 +1,17 @@
+{
+  "id": "dva-0389",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "CloudWatch調査（調査グループ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は CloudWatch 調査の調査グループを設定しています。調査のときに AI が「直前のデプロイや設定変更」と「サービス間の呼び出し関係（トポロジー）」も考慮して仮説を出せるようにしたいと考えています。調査グループの設定として適切なものはどれですか。（2つ選択）",
+  "choices": [
+    "アプリケーションごとに調査グループを追加で作成する。",
+    "CloudTrail のイベント履歴を通じて CloudTrail の変更イベントへのアクセスを許可する設定を有効にする。",
+    "調査グループの IAM ロールの信頼ポリシーで lambda.amazonaws.com を信頼する。",
+    "調査グループの IAM ロールに AIOpsAssistantPolicy を付け，X-Ray と Application Signals のデータを使えるようにする。",
+    "すべてのロググループを Amazon S3 にエクスポートしておく。"
+  ],
+  "answerCount": 2
+}

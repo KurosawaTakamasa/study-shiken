@@ -1,0 +1,116 @@
+{
+  "id": "dva-0424",
+  "answer": [
+    "A"
+  ],
+  "explanation": "CloudWatch Syntheticsのcanaryは，Node.js・Python・Javaのスクリプトで，アカウント内にLambda関数として作られます。1回だけ，または最短1分ごとに，rate式やcron式で実行でき，CloudWatchSynthetics 名前空間にメトリクスを出すのでアラームを設定できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CloudWatch Syntheticsのcanaryは，Node.js・Python・Javaのスクリプトで，アカウント内にLambda関数として作られます。1回だけ，または最短1分ごとに，rate式やcron式で実行でき，CloudWatchSynthetics 名前空間にメトリクスを出すのでアラームを設定できます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0424.svg",
+      "alt": "図：［流れ：canary（5分ごと） →（読み取り・書き込み）→ API Gateway（REST API） →（成功・失敗を記録）→ CloudWatchSyntheticsメトリクス →（失敗時）→ アラーム→SNS通知］",
+      "caption": "canaryによる外形監視"
+    },
+    {
+      "t": "table",
+      "head": [
+        "ブループリント",
+        "内容"
+      ],
+      "rows": [
+        [
+          "ハートビートモニタリング",
+          "URLを読み込み，スクリーンショットとHARファイルを保存"
+        ],
+        [
+          "API canary",
+          "REST APIの基本的な読み取り・書き込みをテスト"
+        ],
+        [
+          "リンク切れチェッカー",
+          "ページ内のリンクを集めて404などを検出"
+        ],
+        [
+          "ビジュアルモニタリング",
+          "基準のスクリーンショットとの差分を比較"
+        ],
+        [
+          "マルチチェック",
+          "JSON設定でHTTP・DNS・SSL・TCPを確認"
+        ]
+      ],
+      "caption": "canaryの主なブループリント"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（CloudWatch Synthetic…）",
+          "◯",
+          "canaryはスケジュールに従って実行されるスクリプトで，利用者のトラフィックがなくても利用者と同じ操作を確認できます。API canaryはREST APIの基本的な読み取りと書き込みをテストできます。"
+        ],
+        [
+          "B（API Gatewayのアクセスログを有…）",
+          "×",
+          "夜間はもともと利用が少ないため，ログが出ないことが障害なのか利用がないだけなのか区別できません。"
+        ],
+        [
+          "C（CloudWatch Synthetic…）",
+          "×",
+          "ハートビートはURLを読み込んでスクリーンショットとHARファイルを保存するもので，Webページの監視に向いています。APIの読み取り・書き込みのテストにはAPI canaryを使います。"
+        ],
+        [
+          "D（CloudWatch Synthetic…）",
+          "×",
+          "リンク切れチェッカーはページ内の a タグのリンクを集めて404などを検出するもので，APIのテストではありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "合成監視（Synthetic monitoring）とは，本物の利用者の代わりにプログラムが定期的にアクセスして，サービスが正しく動いているかを確かめる監視方法です。"
+    },
+    {
+      "t": "point",
+      "text": "利用者がいなくても外形監視したいならCloudWatch Syntheticsのcanary。REST APIの確認はAPI canaryのブループリント。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "canaryはスケジュールに従って実行されるスクリプトで，利用者のトラフィックがなくても利用者と同じ操作を確認できます。API canaryはREST APIの基本的な読み取りと書き込みをテストできます。"
+    ],
+    [
+      "B",
+      "夜間はもともと利用が少ないため，ログが出ないことが障害なのか利用がないだけなのか区別できません。"
+    ],
+    [
+      "C",
+      "ハートビートはURLを読み込んでスクリーンショットとHARファイルを保存するもので，Webページの監視に向いています。APIの読み取り・書き込みのテストにはAPI canaryを使います。"
+    ],
+    [
+      "D",
+      "リンク切れチェッカーはページ内の a タグのリンクを集めて404などを検出するもので，APIのテストではありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html",
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries_Blueprints.html"
+    ]
+  }
+}

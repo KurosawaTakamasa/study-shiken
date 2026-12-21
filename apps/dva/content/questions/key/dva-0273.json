@@ -1,0 +1,111 @@
+{
+  "id": "dva-0273",
+  "answer": [
+    "B"
+  ],
+  "explanation": "docker で ECR にプッシュ・プルするには，先に ECR の認可トークンで docker login します。aws ecr get-login-password で取得したトークンを --password-stdin で渡し，ユーザー名には AWS を指定します。このリージョン用トークンは発行したリージョンで12時間有効です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "docker で ECR にプッシュ・プルするには，先に ECR の認可トークンで docker login します。aws ecr get-login-password で取得したトークンを --password-stdin で渡し，ユーザー名には AWS を指定します。このリージョン用トークンは発行したリージョンで12時間有効です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0273.svg",
+      "alt": "図：［pre_build：CodeBuild →（get-login-password）→ ECR 認可トークン →（--username AWS --password-stdin）→ docker login 済み］／［build/post_build：docker build →（イメージ作成）→ docker tag →（docker push）→ ECR リポジトリ］",
+      "caption": "CodeBuild から ECR へのプッシュ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "内容"
+      ],
+      "rows": [
+        [
+          "トークンの取得",
+          "aws ecr get-login-password"
+        ],
+        [
+          "ユーザー名",
+          "AWS"
+        ],
+        [
+          "有効期間",
+          "リージョン用トークンは12時間"
+        ],
+        [
+          "対象",
+          "レジストリ（アカウント×リージョン）ごと"
+        ]
+      ],
+      "caption": "ECR への docker login のポイント"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（docker login --usern…）",
+          "×",
+          "IAM のアクセスキーは docker login のパスワードとしては使えない。ECR の認可トークンを使う。"
+        ],
+        [
+          "B（aws ecr get-login-pa…）",
+          "◯",
+          "ECR の認可トークンを取得し，ユーザー名 AWS でレジストリに docker login する公式の手順である。"
+        ],
+        [
+          "C（docker login --usern…）",
+          "×",
+          "ユーザー名は AWS を指定する。また，リージョン用の認可トークンは12時間で失効するため，保存したトークンを使い回すことはできない。"
+        ],
+        [
+          "D（aws ecr create-repos…）",
+          "×",
+          "リポジトリを作成しても docker の認証情報は設定されない。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "認証はレジストリ（アカウントID.dkr.ecr.リージョン.amazonaws.com）ごとに行います。毎回コマンドを実行する代わりに，Amazon ECR 認証情報ヘルパー（credential helper）を使う方法もあります。"
+    },
+    {
+      "t": "point",
+      "text": "ECR へのログインは get-login-password を docker login --username AWS --password-stdin に渡す。トークンは12時間で失効。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "IAM のアクセスキーは docker login のパスワードとしては使えない。ECR の認可トークンを使う。"
+    ],
+    [
+      "B",
+      "ECR の認可トークンを取得し，ユーザー名 AWS でレジストリに docker login する公式の手順である。"
+    ],
+    [
+      "C",
+      "ユーザー名は AWS を指定する。また，リージョン用の認可トークンは12時間で失効するため，保存したトークンを使い回すことはできない。"
+    ],
+    [
+      "D",
+      "リポジトリを作成しても docker の認証情報は設定されない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonECR/latest/userguide/registry_auth.html"
+    ]
+  }
+}

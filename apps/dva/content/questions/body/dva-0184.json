@@ -1,0 +1,16 @@
+{
+  "id": "dva-0184",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "iam:PassRole（実行ロール）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者が AWS CLI で aws lambda create-function を実行し，既存のIAMロール order-fn-role を実行ロールに指定したところ，AccessDenied エラーになりました。開発者には lambda:CreateFunction の権限があります。不足している権限として最も可能性が高いものはどれですか。",
+  "choices": [
+    "iam:CreateRole",
+    "order-fn-role に対する sts:AssumeRole",
+    "lambda:InvokeFunction",
+    "order-fn-role に対する iam:PassRole"
+  ],
+  "answerCount": 1
+}

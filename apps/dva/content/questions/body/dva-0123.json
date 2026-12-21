@@ -1,0 +1,16 @@
+{
+  "id": "dva-0123",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "DAX（読み込み整合性）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は DynamoDB の前段に DAX を導入しましたが，ある API だけレイテンシーがまったく改善しません。その API は在庫数を正確に表示するため，GetItem に ConsistentRead=true を指定しています。原因として正しい説明はどれですか。",
+  "choices": [
+    "DAX は GetItem をサポートしておらず，Query と Scan だけをキャッシュする",
+    "強力な整合性のある読み込みは DAX のクエリキャッシュに保存されるため，項目キャッシュが使われない",
+    "強力な整合性のある読み込みは DAX から DynamoDB にそのまま渡され，その結果は DAX にキャッシュされない",
+    "DAX の項目キャッシュの TTL が 0 秒に固定されているため，すべての読み取りがミスになる"
+  ],
+  "answerCount": 1
+}

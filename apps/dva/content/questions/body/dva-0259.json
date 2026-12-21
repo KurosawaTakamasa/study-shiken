@@ -1,0 +1,17 @@
+{
+  "id": "dva-0259",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "AgentCore Policy（ツール実行の認可）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，Amazon Bedrock AgentCore Gatewayを通じてエージェントに社内ツール（返金処理など）を提供しています。エージェントのコードやプロンプトに依存せず，「どのユーザーが，どのツールを，どんな入力条件なら呼び出せるか」を決定的に制御するため，Policy in Amazon Bedrock AgentCoreの導入を検討しています。この機能について正しい説明はどれですか。（2つ選択）",
+  "choices": [
+    "ポリシーはエージェントのシステムプロンプトに埋め込まれ，モデルが内容を読んで従うことで適用される。",
+    "ポリシーエンジンに保存したポリシー（Cedar言語）をGatewayに関連付けると，Gatewayを通るツール呼び出しはエージェントのコードの外で，実行前に評価される。",
+    "Gatewayを経由せず，エージェントがツールのAPIを直接呼び出した場合にも自動的に適用される。",
+    "ポリシーエンジンは既定で拒否（default-deny）し，forbid（禁止）のポリシーが permit（許可）より優先される。",
+    "ポリシーはIAMのJSONポリシー形式でしか記述できず，自然言語からの作成はできない。"
+  ],
+  "answerCount": 2
+}

@@ -1,0 +1,103 @@
+{
+  "id": "dva-0021",
+  "answer": [
+    "B"
+  ],
+  "explanation": "HTTP APIのペイロード形式2.0では，Lambda関数が有効なJSONを返しstatusCodeを含めない場合，API Gatewayがレスポンスを推測します。具体的には，statusCodeは200，content-typeはapplication/json，isBase64Encodedはfalse，関数の戻り値全体が本文になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "HTTP APIのペイロード形式2.0では，Lambda関数が有効なJSONを返しstatusCodeを含めない場合，API Gatewayがレスポンスを推測します。具体的には，statusCodeは200，content-typeはapplication/json，isBase64Encodedはfalse，関数の戻り値全体が本文になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "API",
+        "statusCodeなしの有効なJSON",
+        "必要な形式"
+      ],
+      "rows": [
+        [
+          "HTTP API（形式2.0）",
+          "200・application/jsonと推測",
+          "省略可（カスタマイズ時は指定）"
+        ],
+        [
+          "REST API（Lambdaプロキシ）",
+          "形式不正として502",
+          "statusCode・headers・body（文字列）"
+        ]
+      ],
+      "caption": "Lambdaプロキシ統合のレスポンスの扱い"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（502 Bad Gatewayが返る（形…）",
+          "×",
+          "REST APIのLambdaプロキシ統合で形式が不正な場合は502になりますが，HTTP APIの形式2.0では推測が働きます。"
+        ],
+        [
+          "B（200で，本文 {\"message\": …）",
+          "◯",
+          "形式2.0ではstatusCodeがないと200・application/jsonとみなされます。"
+        ],
+        [
+          "C（204 No Contentが返る（本文…）",
+          "×",
+          "本文があるため204にはなりません。"
+        ],
+        [
+          "D（500 Internal Server …）",
+          "×",
+          "関数はエラーを返していないため500にはなりません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Lambdaプロキシ統合では，Lambda関数がHTTPレスポンスの形（statusCode・headers・body）を返すのが基本です。HTTP APIの形式2.0だけは，省略時に自動で補ってくれます。"
+    },
+    {
+      "t": "point",
+      "text": "HTTP API形式2.0はstatusCode省略時に200・application/jsonを推測。REST APIのプロキシ統合では推測されない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "REST APIのLambdaプロキシ統合で形式が不正な場合は502になりますが，HTTP APIの形式2.0では推測が働きます。"
+    ],
+    [
+      "B",
+      "形式2.0ではstatusCodeがないと200・application/jsonとみなされます。"
+    ],
+    [
+      "C",
+      "本文があるため204にはなりません。"
+    ],
+    [
+      "D",
+      "関数はエラーを返していないため500にはなりません。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0093"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html"
+    ]
+  }
+}

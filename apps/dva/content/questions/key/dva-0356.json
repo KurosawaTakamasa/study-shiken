@@ -1,0 +1,111 @@
+{
+  "id": "dva-0356",
+  "answer": [
+    "C"
+  ],
+  "explanation": "CodeBuild の Webhook フィルターグループでは，EVENT（PUSH，PULL_REQUEST_CREATED など）と，HEAD_REF，BASE_REF，FILE_PATH，COMMIT_MESSAGE などのフィルターを組み合わせます。1 つのグループ内のフィルターはすべて一致したとき（AND）に true になり，いずれかのグループが true になるとビルドが始まります（OR）。パターンは RE2 の正規表現で書きます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CodeBuild の Webhook フィルターグループでは，EVENT（PUSH，PULL_REQUEST_CREATED など）と，HEAD_REF，BASE_REF，FILE_PATH，COMMIT_MESSAGE などのフィルターを組み合わせます。1 つのグループ内のフィルターはすべて一致したとき（AND）に true になり，いずれかのグループが true になるとビルドが始まります（OR）。パターンは RE2 の正規表現で書きます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0356.svg",
+      "alt": "図：［グループ 1：EVENT: PUSH →（AND）→ HEAD_REF: ^refs/tags/v.* →（AND）→ 両方一致でビルド開始］",
+      "caption": "フィルターグループの評価"
+    },
+    {
+      "t": "table",
+      "head": [
+        "フィルター",
+        "一致させる対象"
+      ],
+      "rows": [
+        [
+          "HEAD_REF",
+          "ヘッド参照（refs/heads/…，refs/tags/…）"
+        ],
+        [
+          "BASE_REF",
+          "プルリクエストのマージ先（プルリクエストのみ）"
+        ],
+        [
+          "FILE_PATH",
+          "変更されたファイルのパス"
+        ],
+        [
+          "COMMIT_MESSAGE",
+          "ヘッドコミットのメッセージ"
+        ]
+      ],
+      "caption": "主な Webhook フィルター"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（EVENT に PUSH，HEAD_RE…）",
+          "×",
+          "refs/heads/ はブランチを表します。タグは refs/tags/ です。"
+        ],
+        [
+          "B（EVENT に PULL_REQUEST…）",
+          "×",
+          "BASE_REF はプルリクエストのマージ先を表すもので，タグのプッシュを検知する設定ではありません。"
+        ],
+        [
+          "C（EVENT に PUSH，HEAD_RE…）",
+          "◯",
+          "HEAD_REF は refs/heads/ブランチ名 や refs/tags/タグ名 のようなヘッド参照に一致させるフィルターで，タグのプッシュを絞り込めます。"
+        ],
+        [
+          "D（EVENT に PUSH，FILE_PA…）",
+          "×",
+          "FILE_PATH は変更されたファイルのパスに一致させるフィルターで，タグ名とは関係がありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "refs/heads/ はブランチ，refs/tags/ はタグを表す Git の参照の名前です。"
+    },
+    {
+      "t": "point",
+      "text": "タグでビルド→ HEAD_REF に ^refs/tags/...。ブランチなら ^refs/heads/...。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "refs/heads/ はブランチを表します。タグは refs/tags/ です。"
+    ],
+    [
+      "B",
+      "BASE_REF はプルリクエストのマージ先を表すもので，タグのプッシュを検知する設定ではありません。"
+    ],
+    [
+      "C",
+      "HEAD_REF は refs/heads/ブランチ名 や refs/tags/タグ名 のようなヘッド参照に一致させるフィルターで，タグのプッシュを絞り込めます。"
+    ],
+    [
+      "D",
+      "FILE_PATH は変更されたファイルのパスに一致させるフィルターで，タグ名とは関係がありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/codebuild/latest/userguide/github-webhook.html"
+    ]
+  }
+}

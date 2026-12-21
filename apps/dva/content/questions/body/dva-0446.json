@@ -1,0 +1,16 @@
+{
+  "id": "dva-0446",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "Contributor Insights（ホットパーティション・スロットリング）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Amazon DynamoDB テーブルで，テーブル全体の消費キャパシティには余裕があるのに，ときどき ProvisionedThroughputExceededException（スロットリング）が発生しています。開発者は特定のパーティションキーにアクセスが集中しているのではないかと考え，スロットリングされたキーを特定したいと考えています。正常にアクセスされたリクエストは分析の対象にせず，追加の料金をできるだけ抑えたいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "テーブルで CloudWatch Contributor Insights for DynamoDB をアクセスおよびスロットリングされたキーのモードで有効にする。",
+    "テーブルで CloudWatch Contributor Insights for DynamoDB をスロットリングされたキーのモードで有効にする。",
+    "DynamoDB Accelerator（DAX）を導入し，DAX のメトリクスでキーごとのアクセス数を確認する。",
+    "テーブルの ConsumedReadCapacityUnits と ConsumedWriteCapacityUnits のメトリクスを 1 分単位で確認する。"
+  ],
+  "answerCount": 1
+}

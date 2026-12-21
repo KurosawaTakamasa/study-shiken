@@ -1,0 +1,17 @@
+{
+  "id": "dva-0189",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "クロスアカウントアクセス（信頼ポリシー）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発アカウント（111122223333）のIAMユーザー dev-user が，本番アカウント（444455556666）のIAMロール UpdateApp を引き受けてデプロイ作業を行えるようにします。必要な設定はどれですか。（2つ選択）",
+  "choices": [
+    "本番アカウントの UpdateApp の信頼ポリシーで，開発アカウントを Principal にして sts:AssumeRole を許可する",
+    "本番アカウントに dev-user と同じ名前のIAMユーザーを作成する",
+    "開発アカウントの dev-user に iam:PassRole を許可する",
+    "UpdateApp の権限ポリシーに sts:AssumeRole を追加する",
+    "開発アカウントで dev-user に，本番アカウントの UpdateApp に対する sts:AssumeRole を許可する"
+  ],
+  "answerCount": 2
+}

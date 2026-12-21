@@ -1,0 +1,16 @@
+{
+  "id": "dva-0076",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "レイヤー（依存関係の管理）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は，複数の Python ランタイムの Lambda 関数で共通して使うライブラリ requests をレイヤーにまとめようとしています。関数のコードから import requests でそのまま読み込めるようにするには，レイヤーの .zip ファイルをどの構成にすればよいですか。",
+  "choices": [
+    "zip の最上位に lib/requests/ を置く。",
+    "zip の最上位に python/requests/ を置く。",
+    "zip の最上位に nodejs/node_modules/requests/ を置く。",
+    "zip の最上位に opt/python/requests/ を置く。"
+  ],
+  "answerCount": 1
+}

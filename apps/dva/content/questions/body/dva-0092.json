@@ -1,0 +1,16 @@
+{
+  "id": "dva-0092",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "同期呼び出し（送信先）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は Lambda 関数のオンフェイル送信先に SQS キューを設定しました。しかし，Amazon API Gateway（Lambda プロキシ統合）経由で呼び出されて失敗したリクエストは，キューに 1 件も記録されません。この理由として正しいものはどれですか。",
+  "choices": [
+    "送信先の SQS キューが FIFO キューではないから。",
+    "API Gateway からの呼び出しでは，Lambda が自動で 2 回再試行してから送信先に送るため，時間がかかっているから。",
+    "実行ロールに sqs:ReceiveMessage 権限がないから。",
+    "API Gateway からの呼び出しは同期呼び出しであり，送信先は非同期呼び出し（とストリーム型のイベントソースマッピング）の失敗に対して使われる仕組みだから。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,115 @@
+{
+  "id": "dva-0355",
+  "answer": [
+    "B"
+  ],
+  "explanation": "トリガーのフィルターでは，ブランチやファイルパスなどの種類ごとに includes と excludes を指定でき，excludes が includes より優先されます。1 つのフィルターの中で branches と filePaths を組み合わせると AND で評価され，プッシュとプルリクエストのフィルターどうしは OR で評価されます。また，1 つのソースアクションに設定できるトリガーは 1 つです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "トリガーのフィルターでは，ブランチやファイルパスなどの種類ごとに includes と excludes を指定でき，excludes が includes より優先されます。1 つのフィルターの中で branches と filePaths を組み合わせると AND で評価され，プッシュとプルリクエストのフィルターどうしは OR で評価されます。また，1 つのソースアクションに設定できるトリガーは 1 つです。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0355.svg",
+      "alt": "図：［判定：プッシュされたブランチ → excludes に一致？ →（いいえ）→ includes に一致？ →（はい）→ パイプライン起動］",
+      "caption": "フィルターの評価順"
+    },
+    {
+      "t": "table",
+      "head": [
+        "ブランチ名",
+        "includes（release*）",
+        "excludes（release-test*）",
+        "結果"
+      ],
+      "rows": [
+        [
+          "release-1.0",
+          "一致",
+          "不一致",
+          "起動する"
+        ],
+        [
+          "release-test-42",
+          "一致",
+          "一致",
+          "起動しない"
+        ],
+        [
+          "feature-a",
+          "不一致",
+          "不一致",
+          "起動しない"
+        ]
+      ],
+      "caption": "ブランチ名ごとの判定"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（起動する。includes に一致してい…）",
+          "×",
+          "excludes のほうが優先されます。"
+        ],
+        [
+          "B（起動しない。includes と exc…）",
+          "◯",
+          "フィルターの種類ごとに includes と excludes を設定でき，excludes に一致した場合は includes に一致していても起動しません。"
+        ],
+        [
+          "C（起動する。includes と excl…）",
+          "×",
+          "同じフィルターの中では excludes が優先され，OR で評価されるわけではありません。"
+        ],
+        [
+          "D（設定エラーになる。includes と …）",
+          "×",
+          "重なるパターンは指定でき，そのときは excludes が優先されるのが仕様です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "glob 形式のパターンでは，* が任意の文字列を表します。release* は release で始まる名前すべてに一致します。"
+    },
+    {
+      "t": "point",
+      "text": "トリガーのフィルターは「excludes が優先」「同じフィルター内の branches と filePaths は AND」。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "excludes のほうが優先されます。"
+    ],
+    [
+      "B",
+      "フィルターの種類ごとに includes と excludes を設定でき，excludes に一致した場合は includes に一致していても起動しません。"
+    ],
+    [
+      "C",
+      "同じフィルターの中では excludes が優先され，OR で評価されるわけではありません。"
+    ],
+    [
+      "D",
+      "重なるパターンは指定でき，そのときは excludes が優先されるのが仕様です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-triggers.html"
+    ]
+  }
+}

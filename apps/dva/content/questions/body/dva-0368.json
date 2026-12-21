@@ -1,0 +1,16 @@
+{
+  "id": "dva-0368",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "CloudWatchメトリクス（スロットリング）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Lambda 関数を呼び出しているクライアントから「ときどき失敗する」と報告がありました。しかし CloudWatch の Errors メトリクスは 0 のままで，Invocations はクライアントが送った要求数より少なくなっています。原因を調べるために最初に確認すべきメトリクスはどれですか。",
+  "choices": [
+    "Duration",
+    "IteratorAge",
+    "DeadLetterErrors",
+    "Throttles"
+  ],
+  "answerCount": 1
+}

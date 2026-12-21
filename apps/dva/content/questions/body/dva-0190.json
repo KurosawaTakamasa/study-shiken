@@ -1,0 +1,16 @@
+{
+  "id": "dva-0190",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "外部ID（サードパーティアクセス）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるSaaS企業の監視サービスに，自社のAWSアカウントのリソースを読み取らせるため，SaaS企業のアカウントが引き受けるIAMロールを作成します。SaaS企業は多くの顧客のアカウントにアクセスしており，他の顧客が自社のロールARNを指定して SaaS 企業にアクセスさせる「混乱した代理」問題を防ぎたいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "信頼ポリシーで aws:MultiFactorAuthPresent を必須にする",
+    "SaaS企業に自社のIAMユーザーのアクセスキーを渡す",
+    "SaaS企業が顧客ごとに発行した外部IDを，信頼ポリシーの sts:ExternalId 条件に設定する",
+    "自社でランダムな文字列を生成して外部IDとし，パスワードと同じく秘密に管理する"
+  ],
+  "answerCount": 1
+}

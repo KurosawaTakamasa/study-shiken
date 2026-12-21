@@ -1,0 +1,16 @@
+{
+  "id": "dva-0058",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "VPC接続（実行ロール）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は AWS CLI で既存の Lambda 関数に VPC 設定（サブネットとセキュリティグループ）を追加しようとしましたが，実行ロールの権限不足を示すエラーで失敗しました。実行ロールには AWSLambdaBasicExecutionRole だけがアタッチされています。最も適切な対処はどれですか。",
+  "choices": [
+    "Lambda 関数のリソースベースポリシーで ec2.amazonaws.com に lambda:InvokeFunction を許可する。",
+    "実行ロールに AWS 管理ポリシー AWSLambdaVPCAccessExecutionRole をアタッチする。",
+    "関数のセキュリティグループのインバウンドルールで，すべての通信を許可する。",
+    "AWSLambdaBasicExecutionRole に logs:CreateLogGroup を追加する。"
+  ],
+  "answerCount": 1
+}

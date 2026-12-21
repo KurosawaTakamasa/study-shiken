@@ -1,0 +1,16 @@
+{
+  "id": "dva-0226",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "EC2 Instance Connect（SSHキー）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発チームは，長期間有効な SSH 鍵を各インスタンスに配布せず，IAM の権限で制御された一時的な SSH 接続を使いたい。EC2 Instance Connect の SendSSHPublicKey API について正しい説明はどれですか。",
+  "choices": [
+    "送信した公開鍵はインスタンスの authorized_keys に恒久的に追加される。",
+    "送信した公開鍵はインスタンスで 60 秒間だけ有効になるため，その間に対応する秘密鍵を使って SSH 接続する。",
+    "SendSSHPublicKey には秘密鍵を送信し，AWS が代わりに SSH 認証を行う。",
+    "送信した公開鍵は 24 時間有効なので，1日に1回だけ呼び出せばよい。"
+  ],
+  "answerCount": 1
+}

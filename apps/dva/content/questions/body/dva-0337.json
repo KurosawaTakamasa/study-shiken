@@ -1,0 +1,16 @@
+{
+  "id": "dva-0337",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "デプロイ設定（インプレースデプロイ）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "EC2 インスタンス 10 台に CodeDeploy でインプレースデプロイを行います。開発者はデプロイグループにデプロイ設定を指定しませんでした。このときのデプロイの動きとして正しいものはどれですか。",
+  "choices": [
+    "CodeDeployDefault.AllAtOnce が使われ，全台に同時にデプロイされる。",
+    "CodeDeployDefault.HalfAtATime が使われ，5 台ずつデプロイされる。",
+    "デプロイ設定は必須のため，デプロイを開始できない。",
+    "CodeDeployDefault.OneAtATime が使われ，1 台ずつデプロイされる。"
+  ],
+  "answerCount": 1
+}

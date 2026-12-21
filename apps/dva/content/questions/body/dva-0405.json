@@ -1,0 +1,16 @@
+{
+  "id": "dva-0405",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "Powertools for AWS Lambda（埋め込みメトリクスフォーマット（EMF））",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Powertools for AWS Lambda（Python）の Metrics で，予約成功数のメトリクス BookingSuccess を記録しています。予約ID（booking_id）も一緒に記録して後でログから検索できるようにしたいのですが，予約IDごとにメトリクスが増えて料金が上がるのは避けたいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "metrics.add_metadata(key=\"booking_id\", value=booking_id) で，メタデータとして記録する。",
+    "予約ごとに single_metric を使って，booking_id をディメンションにした別のメトリクスを発行する。",
+    "metrics.add_dimension(name=\"booking_id\", value=booking_id) で，ディメンションとして記録する。",
+    "@metrics.log_metrics(capture_cold_start_metric=True) を指定する。"
+  ],
+  "answerCount": 1
+}

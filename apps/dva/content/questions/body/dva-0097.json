@@ -1,0 +1,17 @@
+{
+  "id": "dva-0097",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "DynamoDB Streams（イベントソースマッピング）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "DynamoDB テーブルの項目が更新されるたびに，変更前と変更後の値を比較して監査ログを残す Lambda 関数を作ります。必要な設定はどれですか。（2つ選択）",
+  "choices": [
+    "テーブルのストリームを StreamViewType = NEW_AND_OLD_IMAGES で有効にし，そのストリームを Lambda のイベントソースマッピングに設定する。",
+    "実行ロールに dynamodb:GetRecords・GetShardIterator・DescribeStream・ListStreams を許可する。",
+    "テーブルのストリームを StreamViewType = KEYS_ONLY で有効にする。",
+    "関数のリソースベースポリシーで，プリンシパル dynamodb.amazonaws.com に lambda:InvokeFunction を許可する。",
+    "ストリームを作成した後で，StreamViewType を NEW_AND_OLD_IMAGES に変更する。"
+  ],
+  "answerCount": 2
+}

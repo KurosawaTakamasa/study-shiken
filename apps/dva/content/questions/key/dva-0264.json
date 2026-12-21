@@ -1,0 +1,110 @@
+{
+  "id": "dva-0264",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Bedrock APIキーは認可ヘッダーとして渡され，CloudTrailには記録されません。しかしアプリが自分でヘッダーをログに出すと，ログを閲覧できる人にキーが漏れます。漏えいした長期キーは，UpdateServiceSpecificCredential（Inactive）での無効化，ResetServiceSpecificCredentialでのリセット，DeleteServiceSpecificCredentialでの削除で対処します。短期キーの場合は，生成元セッションを無効化するか，CallWithBearerToken を拒否するポリシーを付けます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Bedrock APIキーは認可ヘッダーとして渡され，CloudTrailには記録されません。しかしアプリが自分でヘッダーをログに出すと，ログを閲覧できる人にキーが漏れます。漏えいした長期キーは，UpdateServiceSpecificCredential（Inactive）での無効化，ResetServiceSpecificCredentialでのリセット，DeleteServiceSpecificCredentialでの削除で対処します。短期キーの場合は，生成元セッションを無効化するか，CallWithBearerToken を拒否するポリシーを付けます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "キーの種類",
+        "対処",
+        "API"
+      ],
+      "rows": [
+        [
+          "長期",
+          "無効化",
+          "UpdateServiceSpecificCredential（Status=Inactive）"
+        ],
+        [
+          "長期",
+          "リセット",
+          "ResetServiceSpecificCredential"
+        ],
+        [
+          "長期",
+          "削除",
+          "DeleteServiceSpecificCredential"
+        ],
+        [
+          "短期",
+          "セッション無効化 / CallWithBearerToken を Deny",
+          "—"
+        ]
+      ],
+      "caption": "漏えいしたAPIキーへの対処"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Authorization ヘッダーをロ…）",
+          "◯",
+          "原因（ログ出力）を取り除くと同時に，すでに漏えいしたキーを無効化・リセット・削除して使えないようにする必要があります。"
+        ],
+        [
+          "B（CloudTrailの証跡を削除して，A…）",
+          "×",
+          "APIキーは認可ヘッダーで渡されるためCloudTrailには記録されません。証跡の削除は監査能力を失うだけです。"
+        ],
+        [
+          "C（CloudTrailのログからAPIキー…）",
+          "×",
+          "CloudTrailにはAPIキーの値自体は記録されません。また，キーを無効化しない限り悪用の危険が続きます。"
+        ],
+        [
+          "D（ロググループの保持期間を短くして，古いロ…）",
+          "×",
+          "保持期間内は閲覧でき，すでに見られたキーは使えるままです。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "ログには「後から調べるのに必要な情報」だけを出し，パスワードやトークンなどの認証情報は出力しないのが基本です。"
+    },
+    {
+      "t": "point",
+      "text": "認証情報はログに出さない。漏えいした長期APIキーは無効化・リセット・削除する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "原因（ログ出力）を取り除くと同時に，すでに漏えいしたキーを無効化・リセット・削除して使えないようにする必要があります。"
+    ],
+    [
+      "B",
+      "APIキーは認可ヘッダーで渡されるためCloudTrailには記録されません。証跡の削除は監査能力を失うだけです。"
+    ],
+    [
+      "C",
+      "CloudTrailにはAPIキーの値自体は記録されません。また，キーを無効化しない限り悪用の危険が続きます。"
+    ],
+    [
+      "D",
+      "保持期間内は閲覧でき，すでに見られたキーは使えるままです。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html"
+    ]
+  }
+}

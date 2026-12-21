@@ -1,0 +1,119 @@
+{
+  "id": "dva-0056",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AgentCore Runtimeは，AIエージェントやツールをデプロイ・スケールするための安全なサーバーレス環境で，セッションの分離を提供し，オープンソースのフレームワークや任意の基盤モデルに対応します。AgentCore Gatewayは，API・Lambda関数・既存のサービスをMCP互換のツールに変換し，既存のMCPサーバーにも接続できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AgentCore Runtimeは，AIエージェントやツールをデプロイ・スケールするための安全なサーバーレス環境で，セッションの分離を提供し，オープンソースのフレームワークや任意の基盤モデルに対応します。AgentCore Gatewayは，API・Lambda関数・既存のサービスをMCP互換のツールに変換し，既存のMCPサーバーにも接続できます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0056.svg",
+      "alt": "図：［呼び出し：ユーザー →（リクエスト）→ AgentCore Runtime（エージェント） →（MCPでツール呼び出し）→ AgentCore Gateway →（変換して実行）→ Lambda関数／社内API］",
+      "caption": "AgentCoreを使ったエージェントの構成"
+    },
+    {
+      "t": "table",
+      "head": [
+        "コンポーネント",
+        "役割"
+      ],
+      "rows": [
+        [
+          "Runtime",
+          "エージェントやツールをセッション分離されたサーバーレス環境で実行"
+        ],
+        [
+          "Memory",
+          "会話の短期記憶と，セッションをまたぐ長期記憶"
+        ],
+        [
+          "Gateway",
+          "API・Lambda関数などをMCP互換のツールに変換"
+        ],
+        [
+          "Identity",
+          "エージェントのIDやアクセス，認証の管理"
+        ],
+        [
+          "Code Interpreter",
+          "コードを実行する隔離されたサンドボックス"
+        ],
+        [
+          "Observability",
+          "トレースやモニタリング（OpenTelemetry互換）"
+        ]
+      ],
+      "caption": "Amazon Bedrock AgentCoreの主なコンポーネント"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（EC2のAuto Scalingグループ…）",
+          "×",
+          "動きはしますが，サーバーの管理やセッション分離，MCPサーバーの実装をすべて自前で行う必要があります。"
+        ],
+        [
+          "B（AgentCore Runtimeでエー…）",
+          "◯",
+          "ホスティングはRuntime，ツール化はGatewayの役割です。"
+        ],
+        [
+          "C（Amazon Bedrockのバッチ推論…）",
+          "×",
+          "バッチ推論は大量のデータを一括で推論する機能で，エージェントのホスティングには使えません。"
+        ],
+        [
+          "D（AgentCore Code Inter…）",
+          "×",
+          "Code Interpreterはエージェントがコードを実行するための隔離されたサンドボックスで，エージェント自体をホストする機能ではありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "MCP（Model Context Protocol）は，AIエージェントが外部のツールやデータに接続するための共通の規格です。AgentCoreは，エージェントを本番運用するための部品（Runtime・Memory・Gateway・Identity・Observabilityなど）を提供します。"
+    },
+    {
+      "t": "point",
+      "text": "エージェントのホスティング＝AgentCore Runtime，既存API・LambdaのMCPツール化＝AgentCore Gateway。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "動きはしますが，サーバーの管理やセッション分離，MCPサーバーの実装をすべて自前で行う必要があります。"
+    ],
+    [
+      "B",
+      "ホスティングはRuntime，ツール化はGatewayの役割です。"
+    ],
+    [
+      "C",
+      "バッチ推論は大量のデータを一括で推論する機能で，エージェントのホスティングには使えません。"
+    ],
+    [
+      "D",
+      "Code Interpreterはエージェントがコードを実行するための隔離されたサンドボックスで，エージェント自体をホストする機能ではありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+    ]
+  }
+}

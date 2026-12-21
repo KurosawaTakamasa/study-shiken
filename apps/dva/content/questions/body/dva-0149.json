@@ -1,0 +1,16 @@
+{
+  "id": "dva-0149",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "基本認証フロー（Cognito IDプール）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は Amazon Cognito IDプールから取得する一時的な認証情報の有効期間を，アプリ側で独自の長さに設定したいと考えています。このIDプールにはロールマッピング（ルールによるロール選択）は設定されていません。この要件を満たす方法はどれですか。",
+  "choices": [
+    "IAMロールの最大セッション期間を変更するだけで，拡張フローの認証情報も自動的に延びる",
+    "ユーザープールのアプリクライアントで IDトークンの有効期間を変更する",
+    "基本（クラシック）フローを有効にし，AssumeRoleWithWebIdentity で DurationSeconds を指定する",
+    "拡張フローの GetCredentialsForIdentity に DurationSeconds を指定する"
+  ],
+  "answerCount": 1
+}

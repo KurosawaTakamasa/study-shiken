@@ -1,0 +1,16 @@
+{
+  "id": "dva-0141",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "BatchGetItem（エクスポネンシャルバックオフ）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は BatchGetItem で 1 回に 100 項目を取得しています。負荷の高い時間帯に，レスポンスが成功（HTTP 200）にもかかわらず一部の項目が返ってこないことがあります。最も適切な実装はどれですか。",
+  "choices": [
+    "UnprocessedKeys をすぐに同じ間隔で何度も再リクエストし，すべて取得できるまでループする",
+    "UnprocessedKeys が空でなければ，エクスポネンシャルバックオフで待ってからその分を再リクエストする",
+    "1 回のリクエストを 200 項目に増やし，不足分を補う",
+    "BatchGetItem をやめ，Scan で全件を取得してアプリケーションで必要な項目を選ぶ"
+  ],
+  "answerCount": 1
+}

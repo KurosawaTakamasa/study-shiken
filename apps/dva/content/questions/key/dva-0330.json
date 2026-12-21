@@ -1,0 +1,116 @@
+{
+  "id": "dva-0330",
+  "answer": [
+    "B"
+  ],
+  "explanation": "CloudFormation デプロイアクションの CHANGE_SET_REPLACE は変更セットを作成（既にあれば作り直し）するだけで，スタックには変更を加えません。CHANGE_SET_EXECUTE が変更セットを実行して初めてスタックが更新されます。この 2 つの間に手動承認を置けば，変更セットの内容をレビューしてから反映できます。なお変更セットは更新の成功を保証するものではありません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CloudFormation デプロイアクションの CHANGE_SET_REPLACE は変更セットを作成（既にあれば作り直し）するだけで，スタックには変更を加えません。CHANGE_SET_EXECUTE が変更セットを実行して初めてスタックが更新されます。この 2 つの間に手動承認を置けば，変更セットの内容をレビューしてから反映できます。なお変更セットは更新の成功を保証するものではありません。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0330.svg",
+      "alt": "図：［本番ステージ：CHANGE_SET_REPLACE →（変更セットを確認）→ 手動承認 →（承認）→ CHANGE_SET_EXECUTE →（反映）→ スタック更新］",
+      "caption": "承認付きのスタック更新"
+    },
+    {
+      "t": "table",
+      "head": [
+        "ActionMode",
+        "動作"
+      ],
+      "rows": [
+        [
+          "CREATE_UPDATE",
+          "スタックがなければ作成，あれば更新"
+        ],
+        [
+          "CHANGE_SET_REPLACE",
+          "変更セットを作成（既存なら削除して作り直す）"
+        ],
+        [
+          "CHANGE_SET_EXECUTE",
+          "変更セットを実行してスタックを変更"
+        ],
+        [
+          "REPLACE_ON_FAILURE",
+          "失敗状態なら削除して作り直す（テスト用途向け）"
+        ],
+        [
+          "DELETE_ONLY",
+          "スタックを削除"
+        ]
+      ],
+      "caption": "CloudFormation デプロイアクションの ActionMode"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ActionMode を CREATE_…）",
+          "×",
+          "CREATE_UPDATE はすぐにスタックを作成・更新するため，承認より前に変更が反映されてしまいます。"
+        ],
+        [
+          "B（CHANGE_SET_REPLACE で…）",
+          "◯",
+          "変更セットの作成だけではスタックは変わりません。承認後に実行アクションで反映できます。"
+        ],
+        [
+          "C（ActionMode を REPLACE…）",
+          "×",
+          "REPLACE_ON_FAILURE は失敗状態のスタックを削除して作り直すモードで，公式にはテスト用途での使用が推奨されています。変更内容のレビューには使えません。"
+        ],
+        [
+          "D（ActionMode を DELETE_…）",
+          "×",
+          "本番のスタックを削除するとリソースが失われます。変更内容の事前確認にもなりません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "変更セット（チェンジセット）は，スタックを更新したときにどのリソースが追加・変更・削除されるかを事前に確認するための仕組みです。"
+    },
+    {
+      "t": "point",
+      "text": "「作成＝CHANGE_SET_REPLACE → 承認 → 実行＝CHANGE_SET_EXECUTE」でレビュー付きデプロイ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "CREATE_UPDATE はすぐにスタックを作成・更新するため，承認より前に変更が反映されてしまいます。"
+    ],
+    [
+      "B",
+      "変更セットの作成だけではスタックは変わりません。承認後に実行アクションで反映できます。"
+    ],
+    [
+      "C",
+      "REPLACE_ON_FAILURE は失敗状態のスタックを削除して作り直すモードで，公式にはテスト用途での使用が推奨されています。変更内容のレビューには使えません。"
+    ],
+    [
+      "D",
+      "本番のスタックを削除するとリソースが失われます。変更内容の事前確認にもなりません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CloudFormation.html",
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
+    ]
+  }
+}

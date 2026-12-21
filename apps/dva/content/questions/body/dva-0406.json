@@ -1,0 +1,16 @@
+{
+  "id": "dva-0406",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "CloudWatchアラーム（通知）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発チームは，本番環境のLambda関数でエラーが発生したら，すぐにチーム全員へメールで知らせたいと考えています。関数のコードは変更したくありません。最も適切な方法はどれですか。",
+  "choices": [
+    "CloudWatch Logsのロググループの保持期間を短くし，エラーログを目立たせる。",
+    "AWS CloudTrailの証跡を有効にし，Invoke APIの記録をメールで送る。",
+    "関数のコードにSMTPでメールを送る処理を追加し，例外発生時に送信する。",
+    "Errors メトリクスに CloudWatch アラームを作り，メールを購読した SNS トピックに通知する。"
+  ],
+  "answerCount": 1
+}

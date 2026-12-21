@@ -1,0 +1,111 @@
+{
+  "id": "dva-0285",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Parameter Store の /aws/reference/secretsmanager/ で始まる名前を指定すると，Systems Manager は Parameter Store ではなく Secrets Manager から値を取得します。使える API は GetParameter と GetParameters だけで，作成・変更や GetParametersByPath，DescribeParameters，パラメータのバージョン履歴は使えません。Parameter Store を使う既存のコードのまま，シークレットの管理とローテーションは Secrets Manager に任せられます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Parameter Store の /aws/reference/secretsmanager/ で始まる名前を指定すると，Systems Manager は Parameter Store ではなく Secrets Manager から値を取得します。使える API は GetParameter と GetParameters だけで，作成・変更や GetParametersByPath，DescribeParameters，パラメータのバージョン履歴は使えません。Parameter Store を使う既存のコードのまま，シークレットの管理とローテーションは Secrets Manager に任せられます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0285.svg",
+      "alt": "図：［流れ：共通ライブラリ →（GetParameter /aws/reference/secretsmanager/db-password）→ Parameter Store →（そのまま問い合わせ）→ Secrets Manager］",
+      "caption": "Parameter Store 経由でシークレットを読む"
+    },
+    {
+      "t": "table",
+      "head": [
+        "操作",
+        "使えるか"
+      ],
+      "rows": [
+        [
+          "GetParameter / GetParameters",
+          "使える"
+        ],
+        [
+          "GetParametersByPath / DescribeParameters",
+          "使えない"
+        ],
+        [
+          "PutParameter などの変更操作",
+          "使えない"
+        ],
+        [
+          "Parameter Store のバージョン履歴",
+          "使えない"
+        ]
+      ],
+      "caption": "Secrets Manager 参照パスで使える操作"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（シークレットの値を Parameter …）",
+          "×",
+          "パスワードが平文で保存され，ローテーションのたびに同期する手間と漏れが生じる。"
+        ],
+        [
+          "B（GetParameter で /aws/…）",
+          "◯",
+          "Parameter Store の予約パス /aws/reference/secretsmanager/ を使うと，GetParameter（または GetParameters）で Secrets Manager のシークレットを取得できる。"
+        ],
+        [
+          "C（put-parameter で /aws…）",
+          "×",
+          "参照用のパスは作成不要で，Parameter Store 側での作成・変更操作はサポートされていない。"
+        ],
+        [
+          "D（GetParametersByPath …）",
+          "×",
+          "Secrets Manager を参照するパスでは GetParametersByPath や DescribeParameters は使えない。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Parameter Store は値を保存せず，Secrets Manager にそのまま問い合わせるだけです。そのため，呼び出し元には Secrets Manager のシークレットを読む権限も必要です。名前の末尾に :AWSCURRENT のようなバージョンステージや，バージョン ID を付けることもできます。"
+    },
+    {
+      "t": "point",
+      "text": "GetParameter で /aws/reference/secretsmanager/ を指定すると Secrets Manager のシークレットを読める（GetParametersByPath は不可）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "パスワードが平文で保存され，ローテーションのたびに同期する手間と漏れが生じる。"
+    ],
+    [
+      "B",
+      "Parameter Store の予約パス /aws/reference/secretsmanager/ を使うと，GetParameter（または GetParameters）で Secrets Manager のシークレットを取得できる。"
+    ],
+    [
+      "C",
+      "参照用のパスは作成不要で，Parameter Store 側での作成・変更操作はサポートされていない。"
+    ],
+    [
+      "D",
+      "Secrets Manager を参照するパスでは GetParametersByPath や DescribeParameters は使えない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/integration-ps-secretsmanager.html"
+    ]
+  }
+}

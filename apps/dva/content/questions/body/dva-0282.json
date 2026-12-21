@@ -1,0 +1,16 @@
+{
+  "id": "dva-0282",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "AppConfig Agent Lambda拡張機能（設定のキャッシュ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "AWS Lambda 関数が，呼び出されるたびにハンドラー内で AWS AppConfig の StartConfigurationSession と GetLatestConfiguration を呼び出して設定データを取得している。API 呼び出しの回数が多く，応答時間も長くなっている。AppConfig で配信した変更は，数十秒〜1分程度で関数に反映されればよい。コードの変更を最小限にして改善する最も適切な方法はどれですか。",
+  "choices": [
+    "AppConfig の設定データを Lambda の環境変数にコピーし，関数からは環境変数を読む。",
+    "初期化コードで設定を1回だけ取得してグローバル変数に保存し，以後は一切取得しない。",
+    "設定データを Amazon S3 に置き，呼び出しごとに GetObject で取得する。",
+    "AppConfig Agent Lambda 拡張機能を追加し，localhost に HTTP で設定を問い合わせる。"
+  ],
+  "answerCount": 1
+}

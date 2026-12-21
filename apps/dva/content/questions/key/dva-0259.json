@@ -1,0 +1,122 @@
+{
+  "id": "dva-0259",
+  "answer": [
+    "B",
+    "D"
+  ],
+  "explanation": "Policy in Amazon Bedrock AgentCoreは，ポリシーエンジンに保存したCedarポリシーをGatewayに関連付けて，エージェントからツールへの呼び出しを実行前に評価します。ユーザーの属性やツールの入力パラメータに基づく細かい制御ができ，評価結果はCloudWatchのメトリクスやログで監査できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Policy in Amazon Bedrock AgentCoreは，ポリシーエンジンに保存したCedarポリシーをGatewayに関連付けて，エージェントからツールへの呼び出しを実行前に評価します。ユーザーの属性やツールの入力パラメータに基づく細かい制御ができ，評価結果はCloudWatchのメトリクスやログで監査できます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0259.svg",
+      "alt": "図：エージェント →（ツール呼び出し）→ AgentCore Gateway →（評価を依頼）→ ポリシーエンジン（Cedar） →（permit の場合のみ実行）→ ツール（返金API）",
+      "caption": "Policy in AgentCore の評価位置"
+    },
+    {
+      "t": "table",
+      "head": [
+        "方法",
+        "決定的か",
+        "エージェントの改ざんへの強さ"
+      ],
+      "rows": [
+        [
+          "プロンプトで指示する",
+          "いいえ",
+          "弱い（プロンプトインジェクションで上書きされうる）"
+        ],
+        [
+          "エージェントのコード内でチェック",
+          "はい",
+          "実装ごとにばらつく"
+        ],
+        [
+          "AgentCore Gateway＋Policy",
+          "はい",
+          "強い（エージェントの外の境界で評価）"
+        ]
+      ],
+      "caption": "ツール呼び出しの制御方法の比較"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ポリシーはエージェントのシステムプロンプ…）",
+          "×",
+          "モデルの判断に頼らず，エージェントの外側の境界で決定的に評価されることがこの機能の特長です。"
+        ],
+        [
+          "B（ポリシーエンジンに保存したポリシー（Ce…）",
+          "◯",
+          "Policy in AgentCoreはGatewayを通るすべてのエージェントのリクエストを横取りし，ツールへのアクセスを許可する前にポリシーで評価します。"
+        ],
+        [
+          "C（Gatewayを経由せず，エージェントが…）",
+          "×",
+          "ポリシーはAgentCore Gatewayを通るトラフィックに対して評価されます。"
+        ],
+        [
+          "D（ポリシーエンジンは既定で拒否（defau…）",
+          "◯",
+          "ポリシーエンジンは default-deny と forbid-wins の考え方を自動的に適用します。"
+        ],
+        [
+          "E（ポリシーはIAMのJSONポリシー形式で…）",
+          "×",
+          "Cedarで直接書くほか，自然言語で書いた内容からCedarポリシーを生成・検証する機能もあります。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Cedarは，AWSが開発したオープンソースの認可ポリシー言語です。「誰が（principal），何を（action），どのリソースに（resource），どんな条件で」実行できるかを permit / forbid で書きます。"
+    },
+    {
+      "t": "point",
+      "text": "エージェントのツール呼び出しはAgentCore Gateway＋Policy（Cedar，default-deny，forbid優先）で，コードの外から決定的に制御する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "モデルの判断に頼らず，エージェントの外側の境界で決定的に評価されることがこの機能の特長です。"
+    ],
+    [
+      "B",
+      "Policy in AgentCoreはGatewayを通るすべてのエージェントのリクエストを横取りし，ツールへのアクセスを許可する前にポリシーで評価します。"
+    ],
+    [
+      "C",
+      "ポリシーはAgentCore Gatewayを通るトラフィックに対して評価されます。"
+    ],
+    [
+      "D",
+      "ポリシーエンジンは default-deny と forbid-wins の考え方を自動的に適用します。"
+    ],
+    [
+      "E",
+      "Cedarで直接書くほか，自然言語で書いた内容からCedarポリシーを生成・検証する機能もあります。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html",
+      "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-core-concepts.html"
+    ]
+  }
+}

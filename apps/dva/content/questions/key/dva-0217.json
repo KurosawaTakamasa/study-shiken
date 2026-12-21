@@ -1,0 +1,116 @@
+{
+  "id": "dva-0217",
+  "answer": [
+    "C"
+  ],
+  "explanation": "GenerateDataKeyWithoutPlaintext は，KMS キーで暗号化されたデータキーだけを返す API です。データキーを先に用意しておき，実際に暗号化するときに Decrypt で平文に戻して使う，という役割分担ができます。生成側のコンポーネントは平文のデータキーを一度も受け取りません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "GenerateDataKeyWithoutPlaintext は，KMS キーで暗号化されたデータキーだけを返す API です。データキーを先に用意しておき，実際に暗号化するときに Decrypt で平文に戻して使う，という役割分担ができます。生成側のコンポーネントは平文のデータキーを一度も受け取りません。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0217.svg",
+      "alt": "図：［準備：キー管理コンポーネント →（GenerateDataKeyWithoutPlaintext）→ KMS →（CiphertextBlob のみ）→ 暗号化データキーを保管］／［利用：暗号化コンポーネント →（CiphertextBlob を送信）→ KMS Decrypt →（平文データキーを取得）→ 平文データキーで暗号化］",
+      "caption": "役割を分けたデータキーの利用"
+    },
+    {
+      "t": "table",
+      "head": [
+        "API",
+        "返すもの",
+        "主な用途"
+      ],
+      "rows": [
+        [
+          "GenerateDataKey",
+          "平文データキー＋暗号化データキー",
+          "すぐにデータを暗号化する"
+        ],
+        [
+          "GenerateDataKeyWithoutPlaintext",
+          "暗号化データキーのみ",
+          "後で使うデータキーを用意する"
+        ],
+        [
+          "Decrypt",
+          "平文データキー",
+          "暗号化データキーを平文に戻す"
+        ],
+        [
+          "GenerateRandom",
+          "ランダムなバイト列",
+          "乱数が必要なとき（KMS キーで保護されない）"
+        ]
+      ],
+      "caption": "データキー関連の KMS API"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（GenerateDataKey を呼び出…）",
+          "×",
+          "保存しなくても，応答として平文のデータキーを受け取ってしまうため要件を満たさない。"
+        ],
+        [
+          "B（GenerateRandom で乱数を生…）",
+          "×",
+          "GenerateRandom の値をそのまま保管すると，平文の鍵が保存されることになる。"
+        ],
+        [
+          "C（GenerateDataKeyWitho…）",
+          "◯",
+          "GenerateDataKeyWithoutPlaintext は暗号化されたデータキーだけを返すため，呼び出し側が平文のデータキーに触れることがない。"
+        ],
+        [
+          "D（暗号化するデータごとに CreateKe…）",
+          "×",
+          "データごとに KMS キーを作るのはコストや管理の面で現実的でなく，データキーの考え方にも合わない。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "GenerateDataKey は平文と暗号化済みの両方のデータキーを返し，GenerateDataKeyWithoutPlaintext は暗号化済みのみを返します。どちらも対称暗号化 KMS キーが必要です。"
+    },
+    {
+      "t": "point",
+      "text": "「今は平文のデータキーが要らない」なら GenerateDataKeyWithoutPlaintext。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "保存しなくても，応答として平文のデータキーを受け取ってしまうため要件を満たさない。"
+    ],
+    [
+      "B",
+      "GenerateRandom の値をそのまま保管すると，平文の鍵が保存されることになる。"
+    ],
+    [
+      "C",
+      "GenerateDataKeyWithoutPlaintext は暗号化されたデータキーだけを返すため，呼び出し側が平文のデータキーに触れることがない。"
+    ],
+    [
+      "D",
+      "データごとに KMS キーを作るのはコストや管理の面で現実的でなく，データキーの考え方にも合わない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/kms/latest/APIReference/API_GenerateDataKey.html"
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "dva-0148",
+  "answer": [
+    "A"
+  ],
+  "explanation": "ユーザープールのグループにロールを設定すると，IDトークンに cognito:roles（候補のロール一覧）と cognito:preferred_role（優先ロール）が含まれます。優先ロールは Precedence の値が最も小さいグループのものです。IDプールは CustomRoleArn の指定がなければ cognito:preferred_role を使います。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ユーザープールのグループにロールを設定すると，IDトークンに cognito:roles（候補のロール一覧）と cognito:preferred_role（優先ロール）が含まれます。優先ロールは Precedence の値が最も小さいグループのものです。IDプールは CustomRoleArn の指定がなければ cognito:preferred_role を使います。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "順番",
+        "条件",
+        "結果"
+      ],
+      "rows": [
+        [
+          "1",
+          "CustomRoleArn が cognito:roles に含まれる",
+          "そのロール（含まれなければ拒否）"
+        ],
+        [
+          "2",
+          "cognito:preferred_role がある",
+          "優先ロールを使用"
+        ],
+        [
+          "3",
+          "どちらもない（あいまい）",
+          "ロールの解決設定（既定ロール or 拒否）"
+        ]
+      ],
+      "caption": "ロールの決まり方（トークンから選択の場合）"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（admins のロール。優先順位の値が最…）",
+          "◯",
+          "cognito:preferred_role には Precedence の値が最も小さいグループのロールが設定され，それが使われます。"
+        ],
+        [
+          "B（IDプールの既定の認証済みロール。複数の…）",
+          "×",
+          "既定ロール（またはリクエスト拒否）が使われるのは，優先ロールが決まらないなどロールがあいまいな場合です。"
+        ],
+        [
+          "C（両方のロールの権限を合わせた一時的な認証…）",
+          "×",
+          "IDプールが発行する認証情報は1つのロールに対するもので，複数ロールの権限が合算されることはありません。"
+        ],
+        [
+          "D（editors グループのロール。優先順…）",
+          "×",
+          "逆です。Precedence は値が小さいほど優先されます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "グループの Precedence（優先順位）は0以上の整数で，小さいほど優先度が高くなります。ロールが一意に決まらない場合は「ロールの解決」設定（既定の認証済みロール または リクエストを拒否）が適用されます。"
+    },
+    {
+      "t": "point",
+      "text": "トークンベースのロール選択では，Precedence が最小のグループのロールが cognito:preferred_role になる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "cognito:preferred_role には Precedence の値が最も小さいグループのロールが設定され，それが使われます。"
+    ],
+    [
+      "B",
+      "既定ロール（またはリクエスト拒否）が使われるのは，優先ロールが決まらないなどロールがあいまいな場合です。"
+    ],
+    [
+      "C",
+      "IDプールが発行する認証情報は1つのロールに対するもので，複数ロールの権限が合算されることはありません。"
+    ],
+    [
+      "D",
+      "逆です。Precedence は値が小さいほど優先されます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/cognito/latest/developerguide/role-based-access-control.html"
+    ]
+  }
+}

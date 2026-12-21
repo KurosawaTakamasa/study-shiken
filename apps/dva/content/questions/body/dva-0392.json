@@ -1,0 +1,16 @@
+{
+  "id": "dva-0392",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "構造化ログ（ログレベル・高度なログ設定）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は，Python 3.12 のLambda関数で標準の logging ライブラリを使ってログを出力しています。現在のログはプレーンテキストで，CloudWatch Logsでの検索がしにくく，本番環境でDEBUGログを止める仕組みもありません。コードの変更を最小限にして，ログを構造化し，ログレベルによる絞り込みをLambda側で行いたいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "CloudWatch Logsのサブスクリプションフィルターで別のLambda関数にログを送り，JSONに変換して別のロググループに書き戻す。",
+    "関数に独自の環境変数 LOG_FORMAT=JSON を追加し，Lambdaランタイムに出力形式を切り替えさせる。",
+    "関数のログ設定（LoggingConfig）でログ形式をJSONにし，アプリケーションログレベルを必要なレベル（例: INFO）に設定する。",
+    "ロググループの保持期間を1日に短くし，DEBUGログがすぐ削除されるようにする。"
+  ],
+  "answerCount": 1
+}

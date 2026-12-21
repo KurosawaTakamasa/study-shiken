@@ -1,0 +1,16 @@
+{
+  "id": "dva-0400",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "埋め込みメトリクスフォーマット（EMF）（ディメンション）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者はLambda関数から次のEMFログを出力しています。{\"_aws\": {\"Timestamp\": 1764583200000, \"CloudWatchMetrics\": [{\"Namespace\": \"OrderApp\", \"Dimensions\": [[\"requestId\"]], \"Metrics\": [{\"Name\": \"Latency\", \"Unit\": \"Milliseconds\"}]}]}, \"requestId\": \"989ffbf8-...\", \"service\": \"order\", \"Latency\": 120}。リリース後，CloudWatchの請求額が急増しました。最も適切な対処はどれですか。",
+  "choices": [
+    "_aws.Timestamp を削除し，CloudWatch に同じ時刻の重複したデータを排除させる。",
+    "Namespace を呼び出しごとに変えて，メトリクスを分散させる。",
+    "メトリクス定義に StorageResolution: 1 を追加し，集計を細かくする。",
+    "requestId をディメンションから外して通常のプロパティにし，値の種類が少ない項目をディメンションにする。"
+  ],
+  "answerCount": 1
+}

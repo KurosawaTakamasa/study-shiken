@@ -1,0 +1,16 @@
+{
+  "id": "dva-0211",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "SSE-C（デフォルト暗号化）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は新しく作成した Amazon S3 汎用バケットに，既存アプリケーションと同じコードで SSE-C ヘッダー付きの PutObject を送ったところ，HTTP 403 AccessDenied が返された。IAM のアクセス許可には問題がない。原因と対処として最も適切なものはどれですか。",
+  "choices": [
+    "新しいバケットでは SSE-C がデフォルトでブロックされるため，デフォルト暗号化の設定で SSE-C を許可する。",
+    "SSE-C を使うには，KMS キーポリシーで呼び出し元に kms:GenerateDataKey を許可する必要がある。",
+    "PutBucketEncryption でバケットのデフォルト暗号化を SSE-C に設定すれば，ヘッダーなしの PutObject でも SSE-C で暗号化される。",
+    "SSE-C はコンソールからのアップロードでのみサポートされるため，SDK を使わずコンソールからアップロードする。"
+  ],
+  "answerCount": 1
+}

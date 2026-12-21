@@ -1,0 +1,106 @@
+{
+  "id": "dva-0100",
+  "answer": [
+    "B"
+  ],
+  "explanation": "DynamoDB Streams のイベントソースマッピングでは StartingPosition に TRIM_HORIZON か LATEST を指定します。マッピングの作成・更新には数分かかることがあるため，LATEST だとその間のイベントを取りこぼす可能性があり，取りこぼしを避けたい場合は TRIM_HORIZON を使います。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "DynamoDB Streams のイベントソースマッピングでは StartingPosition に TRIM_HORIZON か LATEST を指定します。マッピングの作成・更新には数分かかることがあるため，LATEST だとその間のイベントを取りこぼす可能性があり，取りこぼしを避けたい場合は TRIM_HORIZON を使います。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "値",
+        "読み始める位置",
+        "対応ソース"
+      ],
+      "rows": [
+        [
+          "TRIM_HORIZON",
+          "残っている最も古いレコード",
+          "DynamoDB Streams，Kinesis"
+        ],
+        [
+          "LATEST",
+          "最新のレコード以降",
+          "DynamoDB Streams，Kinesis"
+        ],
+        [
+          "AT_TIMESTAMP",
+          "指定した時刻",
+          "Kinesis"
+        ]
+      ],
+      "caption": "StartingPosition の比較"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（LATEST）",
+          "×",
+          "マッピングの作成や更新でポーリングの開始に数分かかることがあり，その間のイベントを取りこぼす可能性があります。"
+        ],
+        [
+          "B（TRIM_HORIZON）",
+          "◯",
+          "ストリームに残っている最も古いレコードから読み始めるため，取りこぼしを防げます。"
+        ],
+        [
+          "C（AT_TIMESTAMP）",
+          "×",
+          "AT_TIMESTAMP は Kinesis のイベントソースマッピングで使える値で，DynamoDB Streams では指定できません。"
+        ],
+        [
+          "D（指定しない（省略する））",
+          "×",
+          "StartingPosition はストリームのイベントソースマッピングでは必須です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "TRIM_HORIZON は「残っている一番古い位置から」，LATEST は「今から先の新しい位置から」読み始める指定です。TRIM_HORIZON では過去 24 時間分のレコードも処理されるため，関数は重複に強い（冪等な）作りにします。"
+    },
+    {
+      "t": "point",
+      "text": "取りこぼしを避けるなら StartingPosition は TRIM_HORIZON。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "マッピングの作成や更新でポーリングの開始に数分かかることがあり，その間のイベントを取りこぼす可能性があります。"
+    ],
+    [
+      "B",
+      "ストリームに残っている最も古いレコードから読み始めるため，取りこぼしを防げます。"
+    ],
+    [
+      "C",
+      "AT_TIMESTAMP は Kinesis のイベントソースマッピングで使える値で，DynamoDB Streams では指定できません。"
+    ],
+    [
+      "D",
+      "StartingPosition はストリームのイベントソースマッピングでは必須です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/with-ddb.html",
+      "https://docs.aws.amazon.com/lambda/latest/dg/services-ddb-params.html"
+    ]
+  }
+}

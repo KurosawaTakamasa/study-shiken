@@ -1,0 +1,16 @@
+{
+  "id": "dva-0424",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "CloudWatch Synthetics（Canary）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業のREST API（API Gateway）は夜間ほとんど利用されないため，夜間に障害が起きても朝まで気づけませんでした。利用者がいない時間帯でも，5分ごとに外部からAPIを呼び出して読み取りと書き込みが正常に動くかを確認し，失敗したら通知したいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "CloudWatch Synthetics の API canary を5分ごとに実行し，canary のメトリクスにアラームを設定する。",
+    "API Gatewayのアクセスログを有効にし，ログが出力されない時間が続いたら異常とみなす。",
+    "CloudWatch Synthetics のハートビートモニタリングのブループリントで，APIのURLを開いてスクリーンショットを保存する。",
+    "CloudWatch Synthetics のリンク切れチェッカーのブループリントで，APIのURLに含まれるリンクを確認する。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,129 @@
+{
+  "id": "dva-0196",
+  "answer": [
+    "D",
+    "E"
+  ],
+  "explanation": "AssumeRole のレスポンスには，Credentials（AccessKeyId，SecretAccessKey，SessionToken，Expiration）と，引き受けたセッションを表す AssumedRoleUser（Arn と AssumedRoleId）などが含まれます。新しいクライアントを作るときは，アクセスキーID・シークレットアクセスキー・セッショントークンの3つを必ずセットで渡します。セッショントークンのサイズは固定ではないため，最大サイズを前提にしないよう注意します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AssumeRole のレスポンスには，Credentials（AccessKeyId，SecretAccessKey，SessionToken，Expiration）と，引き受けたセッションを表す AssumedRoleUser（Arn と AssumedRoleId）などが含まれます。新しいクライアントを作るときは，アクセスキーID・シークレットアクセスキー・セッショントークンの3つを必ずセットで渡します。セッショントークンのサイズは固定ではないため，最大サイズを前提にしないよう注意します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0196.svg",
+      "alt": "図：［SDK：アプリ →（RoleArn, RoleSessionName）→ STS AssumeRole →（返却）→ Credentials →（3つの値を設定）→ 新しいSDKクライアント］",
+      "caption": "AssumeRole の結果を使う"
+    },
+    {
+      "t": "table",
+      "head": [
+        "要素",
+        "内容"
+      ],
+      "rows": [
+        [
+          "Credentials.AccessKeyId",
+          "一時的なアクセスキーID"
+        ],
+        [
+          "Credentials.SecretAccessKey",
+          "一時的なシークレットアクセスキー"
+        ],
+        [
+          "Credentials.SessionToken",
+          "セッショントークン"
+        ],
+        [
+          "Credentials.Expiration",
+          "有効期限"
+        ],
+        [
+          "AssumedRoleUser",
+          "セッションのARN（セッション名を含む）とID"
+        ],
+        [
+          "SourceIdentity",
+          "指定した場合のソースID"
+        ]
+      ],
+      "caption": "AssumeRole の主なレスポンス要素"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ロールのアクセス許可の境界ポリシーのJSON）",
+          "×",
+          "ポリシーの内容は返されません。"
+        ],
+        [
+          "B（ロールを引き受けるためのコンソールのパス…）",
+          "×",
+          "パスワードは返されません。"
+        ],
+        [
+          "C（Amazon Cognito の更新トー…）",
+          "×",
+          "更新トークンは Cognito ユーザープールのトークンで，STS のレスポンスには含まれません。"
+        ],
+        [
+          "D（認証情報の有効期限（Expiration））",
+          "◯",
+          "Credentials に含まれ，いつまで使えるかが分かります。"
+        ],
+        [
+          "E（セッショントークン（SessionTok…）",
+          "◯",
+          "Credentials に，アクセスキーID・シークレットアクセスキーとともに含まれます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "一時的な認証情報は有効期限が来ると使えなくなります。SDK の認証情報プロバイダー（ロールの引き受けを設定したプロファイルなど）を使うと，更新を自動化できます。"
+    },
+    {
+      "t": "point",
+      "text": "AssumeRole の結果はキーID・シークレット・セッショントークン・有効期限の4点セット＋AssumedRoleUser。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ポリシーの内容は返されません。"
+    ],
+    [
+      "B",
+      "パスワードは返されません。"
+    ],
+    [
+      "C",
+      "更新トークンは Cognito ユーザープールのトークンで，STS のレスポンスには含まれません。"
+    ],
+    [
+      "D",
+      "Credentials に含まれ，いつまで使えるかが分かります。"
+    ],
+    [
+      "E",
+      "Credentials に，アクセスキーID・シークレットアクセスキーとともに含まれます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html"
+    ]
+  }
+}

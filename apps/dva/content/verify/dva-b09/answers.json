@@ -1,0 +1,297 @@
+[
+  {
+    "id": "dva-0266",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Python のレイヤーは python/ に置いた .zip から作り、関数にバージョンを付けて追加する。D はバージョン指定が必須で自動反映されない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0267",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Linux 用にビルドする必要がある。sam build --use-container か pip の --platform manylinux…_x86_64 と --only-binary=:all:。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0268",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "展開後 250MB を超えるならコンテナイメージ（最大10GB）。D はイメージの関数にレイヤーは使えない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0269",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "CodeArtifact の外部接続 public:npmjs と codeartifact login（12時間のトークンを毎回取得）。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0270",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "buildspec の env の parameter-store / secrets-manager で参照し、サービスロールに権限を付ける。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0271",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "IMMUTABLE_WITH_EXCLUSION で latest を除外フィルターに入れる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0272",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "tagged＋tagPatternList prod-*＋imageCountMoreThan 10、untagged＋sinceImagePushed 14 days。A は数値が小さいほど優先、C は即時ではない、D は両方指定不可。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0273",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "aws ecr get-login-password を docker login --username AWS --password-stdin に渡す。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0274",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS 提供のベースイメージ、CMD でハンドラー、linux/amd64、同じリージョンの ECR。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0275",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Docker Hub のプルスルーキャッシュは認証情報を ecr-pullthroughcache/ で始まる名前のシークレットに置く必要がある。D は名前が任意なので誤り。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0276",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "medium",
+    "reasoning": "レプリケーションはレジストリの設定でプレフィックスでフィルターでき、設定後にプッシュされたイメージだけが対象。A（設定はコピーされない）・C（削除は複製されない）は誤り。E は複製されたイメージはさらに複製されない（連鎖しない）と理解している。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0277",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "CloudFormation で作った接続は PENDING のままで、コンソールで「保留中の接続を更新」して認可を完了する必要がある。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0278",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "CODEBUILD_CLONE_REF でフルクローンを渡せる。CodeBuild のロールに codeconnections:UseConnection が要る。B は CodeBuild でしか使えない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0279",
+    "answer": [
+      "A",
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "PULL_REQUEST_CREATED/UPDATED と BASE_REF ^refs/heads/main$。グループ内は AND、グループ間は OR。C は先読み非対応、E の HEAD_REF は作業ブランチ。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0280",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "V2 パイプラインの push トリガーで branches と filePaths の includes/excludes を使う。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0281",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "本番向けの推奨は AppConfig.Linear20PercentEvery6Minutes（ベイク時間30分）とアラームのモニター。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0282",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "AppConfig Agent Lambda 拡張機能が設定をキャッシュ・ポーリングし localhost で返す。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0283",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "環境の階層で名前を付けて GetParametersByPath でまとめて取得し、IAM の Resource を自分の階層に限る。C はパスの権限で下位がすべて返る、E は最大15階層、A は reference は GetParametersByPath に使えない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0284",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ステージ変数でエイリアスを切り替える場合、エイリアスごとに API Gateway からの呼び出し許可（add-permission）が要る。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0285",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "/aws/reference/secretsmanager/<名前> を GetParameter（WithDecryption）で読める。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0286",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "同じリージョンの利用者と自前の CloudFront にはリージョンエンドポイント。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0287",
+    "answer": [
+      "B",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "プライベート API には execute-api のインターフェイスエンドポイントと、リソースポリシー（デプロイ要）が必要。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0288",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "変更はデプロイしてステージに関連付けないと反映されない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0289",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "エッジ最適化のカスタムドメインは us-east-1 の証明書。ベースパスマッピングと Route 53 エイリアス。A はリージョンなら同じリージョンの証明書なので誤り。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0290",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "disableExecuteApiEndpoint を true にして再デプロイする（REST API は再デプロイが必要）。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0291",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ステージのカナリア設定で percentTraffic とステージ変数の上書きを使い、確認後に昇格する。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0292",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "--env-vars で論理 ID ごとの環境変数の JSON を渡す。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0293",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "テンプレートを変えたら sam local start-api を再起動する必要がある（SAM の開発者ガイドで確認）。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0294",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "sam remote invoke は論理 ID とスタック名で呼べる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0295",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Template.fromStack と hasResourceProperties（部分一致）で必要な値だけを検証する。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0296",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "cfn-lint を pre-commit に入れ、SAM は sam validate --lint。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0297",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "変更セットでアクションと置き換えを確認。変更セット作成時のデプロイ前検証（構文・名前の競合）を describe-events やコンソールで確認できる（2025-11 の機能）。A・C・E は誤り。",
+    "concerns": []
+  }
+]

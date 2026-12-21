@@ -1,0 +1,16 @@
+{
+  "id": "dva-0109",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "S3 ライフサイクル（アーカイブ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，7 年保存が必要な文書を S3 Lifecycle で S3 Glacier Deep Archive に移行しています。ある案件で古い文書を頻繁に参照する必要が出たため，該当する数件のオブジェクトを S3 Standard に戻したいと考えています。正しい方法はどれですか。",
+  "choices": [
+    "S3 コンソールでオブジェクトのストレージクラスを S3 Standard に変更するだけでよい",
+    "オブジェクトを復元（RestoreObject）して一時コピーを作成し，その後 S3 Standard ストレージクラスを指定してオブジェクトを自分自身にコピーする",
+    "S3 Intelligent-Tiering を有効にし，アクセスされたオブジェクトを自動的に S3 Standard に戻させる",
+    "ライフサイクルルールに S3 Glacier Deep Archive から S3 Standard への Transition アクションを追加する"
+  ],
+  "answerCount": 1
+}

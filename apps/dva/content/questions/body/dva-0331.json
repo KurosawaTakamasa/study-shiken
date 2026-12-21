@@ -1,0 +1,16 @@
+{
+  "id": "dva-0331",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "sam deploy（CAPABILITY_NAMED_IAM）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "SAM テンプレートに RoleName を指定した AWS::IAM::Role を追加し，sam deploy --capabilities CAPABILITY_IAM でデプロイしたところ InsufficientCapabilities エラーになりました。最も適切な対処はどれですか。",
+  "choices": [
+    "--no-execute-changeset を付けてデプロイする。",
+    "--resolve-s3 を付けて，パッケージ用の S3 バケットを自動作成する。",
+    "--capabilities に CAPABILITY_NAMED_IAM を指定してデプロイする。",
+    "--parameter-overrides で RoleName を空にする。"
+  ],
+  "answerCount": 1
+}

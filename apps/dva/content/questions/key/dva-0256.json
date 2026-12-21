@@ -1,0 +1,106 @@
+{
+  "id": "dva-0256",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Return of Control（制御の返却）を設定すると，エージェントはLambda関数を呼び出す代わりに，ユーザーから聞き出したパラメータを InvokeAgent の応答（invocationInputs と invocationId）でアプリに返します。アプリは自分の権限でAPIを実行し，結果を returnControlInvocationResults として，同じ invocationId とアクショングループ名で返します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Return of Control（制御の返却）を設定すると，エージェントはLambda関数を呼び出す代わりに，ユーザーから聞き出したパラメータを InvokeAgent の応答（invocationInputs と invocationId）でアプリに返します。アプリは自分の権限でAPIを実行し，結果を returnControlInvocationResults として，同じ invocationId とアクショングループ名で返します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0256.svg",
+      "alt": "図：エージェント →（invocationInputs と invocationId）→ アプリ →（ユーザーのトークンで呼び出し）→ 予約API →（結果を sessionState で返す）→ エージェント",
+      "caption": "Return of Control の流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "方式",
+        "APIを実行する主体",
+        "使う認証情報"
+      ],
+      "rows": [
+        [
+          "Lambda関数",
+          "Lambda関数",
+          "Lambdaの実行ロールなど"
+        ],
+        [
+          "Return of Control",
+          "アプリ",
+          "アプリやユーザー本人の認証情報"
+        ]
+      ],
+      "caption": "アクションの実行方法の比較"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ユーザーの認証トークンをエージェントの指…）",
+          "×",
+          "秘密情報をプロンプトに含めることになり，漏えいの危険があります。"
+        ],
+        [
+          "B（ユーザーの認証トークンを promptS…）",
+          "×",
+          "要件である「Lambda関数やエージェント側にトークンを渡さない」に反します。"
+        ],
+        [
+          "C（すべてのユーザーの予約を操作できる管理者…）",
+          "×",
+          "過剰な権限を与えることになり，ユーザー本人の権限での実行にもなりません。"
+        ],
+        [
+          "D（アクショングループで RETURN_CO…）",
+          "◯",
+          "Return of Control では，エージェントは実行すべきAPIや関数のパラメータを返すだけで，実際の呼び出しはアプリ側が自分の認証情報で行います。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Return of Controlを使うと，ツールの実行と認可をアプリ側に残したまま，会話や計画立案はエージェントに任せられます。"
+    },
+    {
+      "t": "point",
+      "text": "ツールの実行をアプリ側の認証情報で行いたいなら Return of Control（customControl = RETURN_CONTROL）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "秘密情報をプロンプトに含めることになり，漏えいの危険があります。"
+    ],
+    [
+      "B",
+      "要件である「Lambda関数やエージェント側にトークンを渡さない」に反します。"
+    ],
+    [
+      "C",
+      "過剰な権限を与えることになり，ユーザー本人の権限での実行にもなりません。"
+    ],
+    [
+      "D",
+      "Return of Control では，エージェントは実行すべきAPIや関数のパラメータを返すだけで，実際の呼び出しはアプリ側が自分の認証情報で行います。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-returncontrol.html"
+    ]
+  }
+}

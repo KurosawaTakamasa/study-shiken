@@ -1,0 +1,111 @@
+{
+  "id": "dva-0369",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Latency は API Gateway がクライアントから要求を受け取ってから応答を返すまでの時間で，IntegrationLatency と API Gateway のオーバーヘッドを含みます。IntegrationLatency はバックエンドに要求を渡してから応答を受け取るまでの時間です。両者がほぼ同じなら，遅いのはバックエンドです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Latency は API Gateway がクライアントから要求を受け取ってから応答を返すまでの時間で，IntegrationLatency と API Gateway のオーバーヘッドを含みます。IntegrationLatency はバックエンドに要求を渡してから応答を受け取るまでの時間です。両者がほぼ同じなら，遅いのはバックエンドです。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0369.svg",
+      "alt": "図：［1 回の要求：クライアント →（Latency の始まり）→ API Gateway →（IntegrationLatency（大部分））→ Lambda（バックエンド）］",
+      "caption": "時間の内訳"
+    },
+    {
+      "t": "table",
+      "head": [
+        "メトリクス",
+        "測っている区間",
+        "今回の値（p99）"
+      ],
+      "rows": [
+        [
+          "Latency",
+          "API Gateway が要求を受けてから応答を返すまで",
+          "2,950 ms"
+        ],
+        [
+          "IntegrationLatency",
+          "バックエンドに渡してから応答を受け取るまで",
+          "2,900 ms"
+        ],
+        [
+          "差（オーバーヘッド）",
+          "API Gateway 内部の処理",
+          "約 50 ms"
+        ]
+      ],
+      "caption": "API Gateway のレイテンシー系メトリクス"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（遅延のほとんどはバックエンド（統合先）の…）",
+          "◯",
+          "IntegrationLatency が Latency のほとんどを占めているので，統合先の処理が遅いと判断できます。"
+        ],
+        [
+          "B（API Gateway 自体の処理（オー…）",
+          "×",
+          "Latency と IntegrationLatency の差は約 50 ミリ秒しかなく，API Gateway 側のオーバーヘッドは小さいといえます。"
+        ],
+        [
+          "C（クライアントと API Gateway …）",
+          "×",
+          "Latency は API Gateway が要求を受け取ってから応答を返すまでの時間で，クライアント側のネットワーク時間は含みません。"
+        ],
+        [
+          "D（キャッシュミスが多いことが遅延の主な原因…）",
+          "×",
+          "キャッシュの状況は CacheHitCount や CacheMissCount で確認するもので，この 2 つの値からは判断できません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "p99 は「99% のリクエストがこの値以下に収まる」というパーセンタイル値で，一部の遅いリクエストの傾向をつかむのに使います。"
+    },
+    {
+      "t": "point",
+      "text": "Latency ≒ IntegrationLatency ならバックエンドが遅い。差が大きければ API Gateway 側を疑う。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "IntegrationLatency が Latency のほとんどを占めているので，統合先の処理が遅いと判断できます。"
+    ],
+    [
+      "B",
+      "Latency と IntegrationLatency の差は約 50 ミリ秒しかなく，API Gateway 側のオーバーヘッドは小さいといえます。"
+    ],
+    [
+      "C",
+      "Latency は API Gateway が要求を受け取ってから応答を返すまでの時間で，クライアント側のネットワーク時間は含みません。"
+    ],
+    [
+      "D",
+      "キャッシュの状況は CacheHitCount や CacheMissCount で確認するもので，この 2 つの値からは判断できません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-metrics-and-dimensions.html"
+    ]
+  }
+}

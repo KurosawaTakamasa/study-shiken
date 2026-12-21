@@ -1,0 +1,124 @@
+{
+  "id": "dva-0333",
+  "answer": [
+    "A"
+  ],
+  "explanation": "ApplicationStop は，新しいリビジョンをダウンロードする前に実行されるイベントです。このとき使われる AppSpec ファイルとスクリプトは，前回正常にデプロイされたリビジョンのものです。そのため，壊れた停止スクリプトが前回成功したリビジョンに含まれていると，新しいリビジョンで直しても同じ失敗が続きます。また初回デプロイでは ApplicationStop は実行されません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ApplicationStop は，新しいリビジョンをダウンロードする前に実行されるイベントです。このとき使われる AppSpec ファイルとスクリプトは，前回正常にデプロイされたリビジョンのものです。そのため，壊れた停止スクリプトが前回成功したリビジョンに含まれていると，新しいリビジョンで直しても同じ失敗が続きます。また初回デプロイでは ApplicationStop は実行されません。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0333.svg",
+      "alt": "図：［2 回目以降のデプロイ：前回成功したリビジョン（壊れた stop.sh） →（スクリプトを実行）→ ApplicationStop →（失敗するとここで停止）→ 新リビジョンのダウンロード →（成功時のみ進む）→ BeforeInstall 以降（新しいスクリプト）］",
+      "caption": "ApplicationStop で使われるスクリプト"
+    },
+    {
+      "t": "table",
+      "head": [
+        "順番",
+        "イベント",
+        "主な用途"
+      ],
+      "rows": [
+        [
+          "1",
+          "ApplicationStop",
+          "アプリの停止（前回成功リビジョンのスクリプト）"
+        ],
+        [
+          "2",
+          "BeforeInstall",
+          "バックアップ，復号などの準備"
+        ],
+        [
+          "3",
+          "AfterInstall",
+          "設定変更，権限変更"
+        ],
+        [
+          "4",
+          "ApplicationStart",
+          "アプリの起動"
+        ],
+        [
+          "5",
+          "ValidateService",
+          "デプロイ結果の確認"
+        ]
+      ],
+      "caption": "EC2/オンプレミスのフック（スクリプトを実行できるもの）"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ApplicationStop では，前…）",
+          "◯",
+          "ApplicationStop はリビジョンをダウンロードする前に実行されるイベントで，インスタンス上にある前回成功したリビジョンのスクリプトを使います。"
+        ],
+        [
+          "B（ApplicationStop は初回デ…）",
+          "×",
+          "逆に，初回デプロイではインスタンスに AppSpec ファイルがないため ApplicationStop は実行されません。"
+        ],
+        [
+          "C（スクリプトの timeout の既定値が…）",
+          "×",
+          "timeout の既定値は 3600 秒（1 時間）で，これが 1 つのイベントのスクリプト実行時間の上限でもあります。"
+        ],
+        [
+          "D（ApplicationStop で実行さ…）",
+          "×",
+          "ApplicationStop はスクリプトを実行できるイベントです。エージェント専用でスクリプトを実行できないのは DownloadBundle，Install などです。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "ライフサイクルイベントフックは，デプロイの決まったタイミングで任意のスクリプトを実行するための AppSpec の設定です。"
+    },
+    {
+      "t": "point",
+      "text": "ApplicationStop は「前回成功したリビジョンのスクリプト」を使い，「初回デプロイでは実行されない」。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ApplicationStop はリビジョンをダウンロードする前に実行されるイベントで，インスタンス上にある前回成功したリビジョンのスクリプトを使います。"
+    ],
+    [
+      "B",
+      "逆に，初回デプロイではインスタンスに AppSpec ファイルがないため ApplicationStop は実行されません。"
+    ],
+    [
+      "C",
+      "timeout の既定値は 3600 秒（1 時間）で，これが 1 つのイベントのスクリプト実行時間の上限でもあります。"
+    ],
+    [
+      "D",
+      "ApplicationStop はスクリプトを実行できるイベントです。エージェント専用でスクリプトを実行できないのは DownloadBundle，Install などです。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0383"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html"
+    ]
+  }
+}

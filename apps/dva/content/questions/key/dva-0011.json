@@ -1,0 +1,116 @@
+{
+  "id": "dva-0011",
+  "answer": [
+    "B",
+    "E"
+  ],
+  "explanation": "Lambdaの非同期呼び出しを行う代表例はAmazon S3とAmazon SNSです。これらはイベントをLambdaに渡すとすぐに完了し，エラー時の再試行はLambda側（最大2回）が担当します。API GatewayやALBはクライアントに応答を返すため同期呼び出しです。SQSはLambdaがキューをポーリングするイベントソースマッピングという別の方式です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Lambdaの非同期呼び出しを行う代表例はAmazon S3とAmazon SNSです。これらはイベントをLambdaに渡すとすぐに完了し，エラー時の再試行はLambda側（最大2回）が担当します。API GatewayやALBはクライアントに応答を返すため同期呼び出しです。SQSはLambdaがキューをポーリングするイベントソースマッピングという別の方式です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "方式",
+        "代表的な呼び出し元",
+        "エラー時の再試行"
+      ],
+      "rows": [
+        [
+          "同期",
+          "API Gateway，ALB",
+          "呼び出し元（クライアント）が判断"
+        ],
+        [
+          "非同期",
+          "S3，SNS",
+          "Lambdaが最大2回"
+        ],
+        [
+          "イベントソースマッピング",
+          "SQS，Kinesis",
+          "Lambdaのポーラーがソースの設定に従い再処理"
+        ]
+      ],
+      "caption": "Lambdaの呼び出し方式と再試行"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Application Load Bal…）",
+          "×",
+          "ALBはHTTPリクエストへの応答を返す必要があるため同期呼び出しです。"
+        ],
+        [
+          "B（Amazon S3のイベント通知）",
+          "◯",
+          "S3は非同期呼び出しでLambdaを起動します。"
+        ],
+        [
+          "C（Amazon SQSのイベントソースマッ…）",
+          "×",
+          "SQSはLambda側がポーリングしてバッチで関数を同期的に呼び出すイベントソースマッピングです。"
+        ],
+        [
+          "D（Amazon API GatewayのR…）",
+          "×",
+          "API Gatewayはクライアントに結果を返すため同期呼び出しです。"
+        ],
+        [
+          "E（Amazon SNS）",
+          "◯",
+          "SNSも非同期呼び出しでLambdaを起動します。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Lambdaの呼び出し方式は大きく「同期」「非同期」「イベントソースマッピング（ポーリング）」の3つです。方式によって再試行を誰が行うかが変わります。"
+    },
+    {
+      "t": "point",
+      "text": "S3・SNS・EventBridge→非同期，API Gateway・ALB→同期，SQS・Kinesis→イベントソースマッピング。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ALBはHTTPリクエストへの応答を返す必要があるため同期呼び出しです。"
+    ],
+    [
+      "B",
+      "S3は非同期呼び出しでLambdaを起動します。"
+    ],
+    [
+      "C",
+      "SQSはLambda側がポーリングしてバッチで関数を同期的に呼び出すイベントソースマッピングです。"
+    ],
+    [
+      "D",
+      "API Gatewayはクライアントに結果を返すため同期呼び出しです。"
+    ],
+    [
+      "E",
+      "SNSも非同期呼び出しでLambdaを起動します。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html",
+      "https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html"
+    ]
+  }
+}

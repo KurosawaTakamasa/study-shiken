@@ -96,11 +96,13 @@ jobs:
           #   転送用の Worker … apps/redirect/（古いサブドメインから新しい住所へ 301 で送る。docs/spec/23-path-migration.md）
           #   scripts/hoist-assets-headers.mjs は画面を組み立てるときに使うので、全部のアプリを流す
           #   それ以外（docs/ など）だけの変更なら、何も流さない
-          ALL_APPS='["portal","fe","aif","joho1","bio","clf","saa","aib","sc","gk","pyj"]'
+          ALL_APPS='["portal","fe","aif","joho1","bio","clf","saa","aib","sc","gk","pyj","dva"]'
           # CLF・SAA は 2026-12-03 に公開したので足した。AIB（AI Business Strategist）も 2026-12-03 に足した。
           # SC（情報処理安全確保支援士 科目A-2）は 2026-12-05 に足した。G検定（gk）は 2026-12-13 の GK-4 に足した
           # （テストは流すが、公開〈GK-6〉までは deploy.yml の HOLD_APPS で出さない）。
-          # Python 3 実践試験（pyj）は 2026-12-15 の PY-4 に足した（テストは流すが、deploy.yml の HOLD_APPS で出さない）。アプリを足すときは、上の ALL_APPS と、
+          # Python 3 実践試験（pyj）は 2026-12-15 の PY-4 に足した。
+          # AWS デベロッパー アソシエイト（dva）は 2026-12-21 に足した（テストは流すが、問題がそろうまで deploy.yml の HOLD_APPS で出さない）。
+          # アプリを足すときは、上の ALL_APPS と、
           # 下の case の for の並びと、アプリごとの行に足す
 
           BASE=""
@@ -132,7 +134,7 @@ jobs:
           while IFS= read -r f; do
             case "$f" in
               package.json|package-lock.json|.node-version|.github/*|packages/*|apps/api/src/content/*|scripts/hoist-assets-headers.mjs)
-                API=true; REDIRECT=true; for a in portal fe aif joho1 bio clf saa aib sc gk pyj; do add "$a"; done ;;
+                API=true; REDIRECT=true; for a in portal fe aif joho1 bio clf saa aib sc gk pyj dva; do add "$a"; done ;;
               apps/api/*) API=true ;;
               apps/fe/*) API=true; add fe ;;
               apps/portal/*) add portal ;;
@@ -148,6 +150,7 @@ jobs:
               apps/sc/*) add sc ;;
               apps/gk/*) add gk ;;
               apps/pyj/*) add pyj ;;
+              apps/dva/*) add dva ;;
               apps/redirect/*) REDIRECT=true ;;
             esac
           done <<< "$CHANGED"

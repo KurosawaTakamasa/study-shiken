@@ -1,0 +1,16 @@
+{
+  "id": "dva-0263",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "ログの暗号化（キーポリシー）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Amazon Bedrockのモデル呼び出しログを出力しているCloudWatch Logsのロググループについて，監査要件により「カスタマー管理のKMSキーで暗号化し，そのキーはこのロググループの暗号化にしか使えないようにする」ことが求められました。最も適切な対応はどれですか。",
+  "choices": [
+    "既定のAES-256 GCMで暗号化されているため，KMSキーは使わず，IAMポリシーでこのロググループを読める担当者だけに限る。",
+    "対称KMSキーのキーポリシーでCloudWatch Logsに使用を許可し，kms:EncryptionContext:aws:logs:arn をこのロググループのARNに限る。",
+    "非対称KMSキーを作成し，キーポリシーで kms:EncryptionContext:aws:logs:arn をこのロググループのARNに限って関連付ける。",
+    "ロググループのログをS3バケットへ定期的にエクスポートし，バケットでSSE-S3を有効にして，バケットポリシーで読み取りを担当者だけに限る。"
+  ],
+  "answerCount": 1
+}

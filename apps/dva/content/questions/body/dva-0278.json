@@ -1,0 +1,16 @@
+{
+  "id": "dva-0278",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "出力アーティファクト形式（ソースリポジトリ連携）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "AWS CodePipeline のソースステージで GitHub のリポジトリ（接続経由）を取得し，後続の AWS CodeBuild アクションでビルドしている。開発者は，ビルド中に git describe --tags を実行して Git のタグからバージョン番号を作りたいが，ビルド環境に .git ディレクトリがないためコマンドが失敗する。最も適切な対応はどれですか。",
+  "choices": [
+    "OutputArtifactFormat は CODE_ZIP のままにし，buildspec の最初で git init を実行する。",
+    "OutputArtifactFormat を CODEBUILD_CLONE_REF にし，その出力を CodeDeploy のデプロイアクションに渡す。",
+    "ソースアクションの DetectChanges を false にすると，ソースが ZIP ではなく Git リポジトリとして渡される。",
+    "OutputArtifactFormat を CODEBUILD_CLONE_REF にし，CodeBuild のサービスロールに接続を使う権限を足す。"
+  ],
+  "answerCount": 1
+}

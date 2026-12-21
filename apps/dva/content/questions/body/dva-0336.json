@@ -1,0 +1,17 @@
+{
+  "id": "dva-0336",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "コンピューティングプラットフォーム（ブルー/グリーンデプロイ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "チームは AWS CodeDeploy を，EC2 インスタンス，オンプレミスサーバー，AWS Lambda，Amazon ECS のアプリケーションで使う予定です。デプロイタイプについて正しい説明はどれですか。（2つ選択）",
+  "choices": [
+    "AWS Lambda と Amazon ECS のデプロイは，すべてブルー/グリーンデプロイである。",
+    "EC2/オンプレミスのブルー/グリーンデプロイは EC2 インスタンスでのみ使え，オンプレミスのサーバーでは使えない。",
+    "Amazon ECS では，既存のタスクを停止して同じタスクに新しいコードをコピーするインプレースデプロイが使える。",
+    "AWS Lambda のデプロイでは，CodeDeployDefault.HalfAtATime などのデプロイ設定で，関数を半分ずつ更新する。",
+    "オンプレミスのサーバーには CodeDeploy エージェントが不要である。"
+  ],
+  "answerCount": 2
+}

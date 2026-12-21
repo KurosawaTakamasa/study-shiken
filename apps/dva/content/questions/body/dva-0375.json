@@ -1,0 +1,16 @@
+{
+  "id": "dva-0375",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "Logs Insightsクエリ（parse）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "アプリケーションは次のようなテキスト形式のログを出力しています。\n2026-12-01T10:00:00Z INFO user=alice action=login result=FAILED\nログイン失敗の回数が多いユーザーの上位 10 人を求めるクエリとして正しいものはどれですか。",
+  "choices": [
+    "parse @message \"user=* action=* result=*\" as user, action, result | filter result = \"FAILED\" | stats count(*) as failures by user | sort failures desc | limit 10",
+    "filter @message like /FAILED/ | stats count(*) as failures by user | sort failures desc | limit 10",
+    "parse @message \"user=* action=* result=*\" as user, result | filter result = \"FAILED\" | stats count(*) as failures by user | sort failures desc | limit 10",
+    "parse @message \"user=* action=* result=*\" as user, action, result | sort @timestamp desc | stats count(*) as failures by user | limit 10"
+  ],
+  "answerCount": 1
+}

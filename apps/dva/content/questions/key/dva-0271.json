@@ -1,0 +1,111 @@
+{
+  "id": "dva-0271",
+  "answer": [
+    "B"
+  ],
+  "explanation": "ECR のタグのイミュータビリティを有効にすると，既存のタグと同じタグでプッシュしたときに ImageTagAlreadyExistsException が返され，上書きが防がれます。IMMUTABLE はすべてのタグに効くため，一部のタグだけ更新を許可したい場合は IMMUTABLE_WITH_EXCLUSION と除外フィルター（タグ名やワイルドカード）を使います。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ECR のタグのイミュータビリティを有効にすると，既存のタグと同じタグでプッシュしたときに ImageTagAlreadyExistsException が返され，上書きが防がれます。IMMUTABLE はすべてのタグに効くため，一部のタグだけ更新を許可したい場合は IMMUTABLE_WITH_EXCLUSION と除外フィルター（タグ名やワイルドカード）を使います。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0271.svg",
+      "alt": "図：［v1.4.0：CI（同じタグで再プッシュ） →（docker push :v1.4.0）→ ECR（IMMUTABLE_WITH_EXCLUSION） →（既存タグなので拒否）→ ImageTagAlreadyExistsException］／［latest：CI →（docker push :latest）→ ECR（IMMUTABLE_WITH_EXCLUSION） →（除外フィルターに一致）→ latest が新イメージを指す］",
+      "caption": "イミュータブルなリポジトリへのプッシュ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "設定",
+        "既存タグへのプッシュ",
+        "使いどころ"
+      ],
+      "rows": [
+        [
+          "MUTABLE",
+          "上書きされる",
+          "プルスルーキャッシュを使うリポジトリなど"
+        ],
+        [
+          "IMMUTABLE",
+          "ImageTagAlreadyExistsException",
+          "すべてのタグを固定したい"
+        ],
+        [
+          "IMMUTABLE_WITH_EXCLUSION",
+          "除外フィルターに一致するタグだけ上書き可",
+          "latest だけ更新したい"
+        ]
+      ],
+      "caption": "ECR のタグのイミュータビリティ設定"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（タグのイミュータビリティを IMMUTA…）",
+          "×",
+          "IMMUTABLE はリポジトリ内のすべてのタグに効き，latest も上書きできなくなる。"
+        ],
+        [
+          "B（リポジトリのタグのイミュータビリティを …）",
+          "◯",
+          "イミュータブル（上書き不可）にしたうえで，除外フィルターに指定した latest だけは更新できる。"
+        ],
+        [
+          "C（ライフサイクルポリシーで tagPref…）",
+          "×",
+          "ライフサイクルポリシーは古いイメージを期限切れ（削除）にする仕組みで，タグの上書きは防げない。"
+        ],
+        [
+          "D（タグのイミュータビリティは MUTABL…）",
+          "×",
+          "PutImage を拒否するとイメージのプッシュ自体ができなくなり，latest の更新も止まってしまう。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "タグはイメージに付ける名前で，同じイメージに複数付けられます。中身を一意に指すのはイメージダイジェスト（sha256:...）で，タグを上書きすると同じタグ名で別の中身を指すようになります。"
+    },
+    {
+      "t": "point",
+      "text": "タグの上書き防止は「タグのイミュータビリティ」。一部のタグだけ許可するなら IMMUTABLE_WITH_EXCLUSION。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "IMMUTABLE はリポジトリ内のすべてのタグに効き，latest も上書きできなくなる。"
+    ],
+    [
+      "B",
+      "イミュータブル（上書き不可）にしたうえで，除外フィルターに指定した latest だけは更新できる。"
+    ],
+    [
+      "C",
+      "ライフサイクルポリシーは古いイメージを期限切れ（削除）にする仕組みで，タグの上書きは防げない。"
+    ],
+    [
+      "D",
+      "PutImage を拒否するとイメージのプッシュ自体ができなくなり，latest の更新も止まってしまう。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html"
+    ]
+  }
+}

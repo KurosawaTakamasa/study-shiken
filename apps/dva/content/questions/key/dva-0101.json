@@ -1,0 +1,116 @@
+{
+  "id": "dva-0101",
+  "answer": [
+    "C",
+    "D"
+  ],
+  "explanation": "関数 URL の AuthType には AWS_IAM と NONE があります。AWS_IAM では呼び出し元の IAM 権限で認証・認可され，lambda:InvokeFunctionUrl と lambda:InvokeFunction の両方が必要です。同じアカウントならどちらかのポリシーで足りますが，別アカウントからは ID ベースのポリシーとリソースベースのポリシーの両方で許可します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "関数 URL の AuthType には AWS_IAM と NONE があります。AWS_IAM では呼び出し元の IAM 権限で認証・認可され，lambda:InvokeFunctionUrl と lambda:InvokeFunction の両方が必要です。同じアカウントならどちらかのポリシーで足りますが，別アカウントからは ID ベースのポリシーとリソースベースのポリシーの両方で許可します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0101.svg",
+      "alt": "図：［許可の確認：アカウント B のロール →（署名付き HTTPS）→ ID ベースのポリシー確認 → 関数 URL → リソースベースポリシー確認 →（許可）→ Lambda 関数］",
+      "caption": "クロスアカウントでの関数 URL 呼び出し"
+    },
+    {
+      "t": "table",
+      "head": [
+        "AuthType",
+        "認証",
+        "必要なポリシー"
+      ],
+      "rows": [
+        [
+          "AWS_IAM",
+          "IAM（署名付きリクエスト）",
+          "同一アカウント: ID ベースかリソースベースのどちらか／別アカウント: 両方"
+        ],
+        [
+          "NONE",
+          "なし（公開）",
+          "リソースベースポリシーで公開アクセスを許可"
+        ]
+      ],
+      "caption": "関数 URL の AuthType"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（関数 URL の AuthType を …）",
+          "×",
+          "認証がなくなり，誰でも呼び出せる状態になってしまいます。"
+        ],
+        [
+          "B（関数 URL に API キーを発行し，…）",
+          "×",
+          "関数 URL には API キーの機能はありません。API キーは API Gateway の機能です。"
+        ],
+        [
+          "C（アカウント B のロールの ID ベース…）",
+          "◯",
+          "クロスアカウントでは，呼び出し側の ID ベースのポリシーが必要です。"
+        ],
+        [
+          "D（アカウント A の関数のリソースベースポ…）",
+          "◯",
+          "クロスアカウントでは，関数側のリソースベースポリシーでも許可が必要です。"
+        ],
+        [
+          "E（関数 URL に Amazon Cogn…）",
+          "×",
+          "関数 URL の認証方式は AWS_IAM か NONE で，Cognito オーソライザーは設定できません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "関数 URL は，Lambda 関数に専用の HTTPS エンドポイントを付ける機能です。AWS_IAM の URL を呼び出すリクエストは，IAM の認証情報で署名して送ります。"
+    },
+    {
+      "t": "point",
+      "text": "AWS_IAM の関数 URL をクロスアカウントで呼ぶには ID ベースとリソースベースの両方で許可する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "認証がなくなり，誰でも呼び出せる状態になってしまいます。"
+    ],
+    [
+      "B",
+      "関数 URL には API キーの機能はありません。API キーは API Gateway の機能です。"
+    ],
+    [
+      "C",
+      "クロスアカウントでは，呼び出し側の ID ベースのポリシーが必要です。"
+    ],
+    [
+      "D",
+      "クロスアカウントでは，関数側のリソースベースポリシーでも許可が必要です。"
+    ],
+    [
+      "E",
+      "関数 URL の認証方式は AWS_IAM か NONE で，Cognito オーソライザーは設定できません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html"
+    ]
+  }
+}

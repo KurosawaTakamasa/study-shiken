@@ -1,0 +1,113 @@
+{
+  "id": "dva-0284",
+  "answer": [
+    "D"
+  ],
+  "explanation": "ステージ変数はステージに付けるキーと値の組で，環境変数のように API の設定から ${stageVariables.名前} で参照できます。Lambda 統合では関数名やエイリアスをステージごとに切り替えられますが，その場合 API Gateway に関数を呼び出す権限は自動で付与されません。ステージ変数に入る関数ごとに add-permission で許可しないと，呼び出し時に 500 Internal Server Error になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ステージ変数はステージに付けるキーと値の組で，環境変数のように API の設定から ${stageVariables.名前} で参照できます。Lambda 統合では関数名やエイリアスをステージごとに切り替えられますが，その場合 API Gateway に関数を呼び出す権限は自動で付与されません。ステージ変数に入る関数ごとに add-permission で許可しないと，呼び出し時に 500 Internal Server Error になります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0284.svg",
+      "alt": "図：［dev：/dev/items → API Gateway（lambdaAlias=dev） →（呼び出し許可あり）→ my-function:dev］／［prod：/prod/items → API Gateway（lambdaAlias=prod） →（許可がないと 500）→ my-function:prod］",
+      "caption": "ステージ変数で呼び先を切り替える"
+    },
+    {
+      "t": "table",
+      "head": [
+        "ステージ",
+        "lambdaAlias",
+        "呼び出される関数",
+        "必要な許可"
+      ],
+      "rows": [
+        [
+          "dev",
+          "dev",
+          "my-function:dev",
+          "my-function:dev への add-permission"
+        ],
+        [
+          "prod",
+          "prod",
+          "my-function:prod",
+          "my-function:prod への add-permission"
+        ]
+      ],
+      "caption": "ステージ変数による Lambda の切り替え"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ステージ変数の値には関数名ではなく，ar…）",
+          "×",
+          "ステージ変数に関数を指定するときは，my-function や my-function:prod のようなローカル名を使い，ARN は使わない。"
+        ],
+        [
+          "B（prod ステージだけ統合タイプを HT…）",
+          "×",
+          "ステージ変数で統合タイプを切り替えることはできない。また，500 エラーの原因でもない。"
+        ],
+        [
+          "C（ステージ変数は Lambda 統合では使…）",
+          "×",
+          "ステージ変数は Lambda 統合の関数名（エイリアスやバージョンを含む）の指定に使える。"
+        ],
+        [
+          "D（prod エイリアスに API Gate…）",
+          "◯",
+          "ステージ変数で関数を指定する場合，API Gateway への呼び出し許可は自動では付かず，ステージ変数に入る関数（エイリアス）ごとに手動で付与する必要がある。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Lambda のエイリアスは，特定のバージョンを指す名前（dev，prod など）です。ステージ変数は認証情報などの機密データを入れる用途には向かず，機密データを統合に渡すには Lambda オーソライザーの出力を使います。"
+    },
+    {
+      "t": "point",
+      "text": "ステージ変数で Lambda を切り替えるときは，値にローカル名（関数名:エイリアス）を使い，入りうる関数ごとに add-permission を実行する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ステージ変数に関数を指定するときは，my-function や my-function:prod のようなローカル名を使い，ARN は使わない。"
+    ],
+    [
+      "B",
+      "ステージ変数で統合タイプを切り替えることはできない。また，500 エラーの原因でもない。"
+    ],
+    [
+      "C",
+      "ステージ変数は Lambda 統合の関数名（エイリアスやバージョンを含む）の指定に使える。"
+    ],
+    [
+      "D",
+      "ステージ変数で関数を指定する場合，API Gateway への呼び出し許可は自動では付かず，ステージ変数に入る関数（エイリアス）ごとに手動で付与する必要がある。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0094"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-set-stage-variables-aws-console.html",
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.html"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "dva-0180",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "SigV4署名（認証情報スコープ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "SigV4 で署名したリクエストの Authorization ヘッダーには，Credential=AKIAIOSFODNN7EXAMPLE/20260830/ap-northeast-1/dynamodb/aws4_request のような認証情報スコープが含まれます。この認証情報スコープに含まれる値はどれですか。（2つ選択）",
+  "choices": [
+    "IAMユーザー名",
+    "サービスコード",
+    "HTTPメソッド",
+    "AWSアカウントID",
+    "リージョンコード"
+  ],
+  "answerCount": 2
+}

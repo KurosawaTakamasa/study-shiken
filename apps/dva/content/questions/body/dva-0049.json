@@ -1,0 +1,16 @@
+{
+  "id": "dva-0049",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "仕様駆動開発（スペック）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発チームはKiroのスペック（Specs）機能を使い，新機能を「要件→設計→タスク」の順に整理してから実装する，仕様駆動開発を始めようとしています。Kiroのスペックが作成する3つのファイルの組み合わせとして正しいものはどれですか。",
+  "choices": [
+    "README.md，CHANGELOG.md，LICENSE",
+    "requirements.md，design.md，tasks.md",
+    "product.md，tech.md，structure.md",
+    "buildspec.yml，appspec.yml，template.yaml"
+  ],
+  "answerCount": 1
+}

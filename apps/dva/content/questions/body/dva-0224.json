@@ -1,0 +1,16 @@
+{
+  "id": "dva-0224",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "EC2キーペア（キーのインポート）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発チームは ssh-keygen で作成した ED25519 の鍵ペアを使い，Linux と Windows の両方の EC2 インスタンスに接続したいと考えている。正しい説明はどれですか。",
+  "choices": [
+    "ED25519 の公開鍵を EC2 にインポートすれば，Windows インスタンスでも同じキーペアを使用できる。",
+    "EC2 にインポートするのは秘密鍵で，公開鍵は利用者の手元に保管する。",
+    "ED25519 キーは Linux インスタンスでしか使えないため，Windows 用には RSA キーペアを用意する。",
+    "EC2 は DSA キーにも対応しているため，Windows 用には DSA キーを作成すればよい。"
+  ],
+  "answerCount": 1
+}

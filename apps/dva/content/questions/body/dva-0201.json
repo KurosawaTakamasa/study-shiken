@@ -1,0 +1,16 @@
+{
+  "id": "dva-0201",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "転送中の暗号化（SNI・ACM証明書）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は1つの Application Load Balancer（ALB）で，app.example.com と api.example.org の2つのドメインを HTTPS で提供したい。証明書は AWS Certificate Manager（ACM）で発行する。最も運用負荷が少ない構成はどれですか。",
+  "choices": [
+    "ドメインごとに ALB を1台ずつ作成し，それぞれのリスナーに証明書を設定する。",
+    "ALB のリスナーを HTTP にして，各 EC2 インスタンス上で TLS を終端する。",
+    "HTTPS リスナーに一方をデフォルト証明書として設定し，もう一方を証明書リストに追加して SNI で切り替える。",
+    "ワイルドカード証明書 *.example.com を1枚だけリスナーに設定する。"
+  ],
+  "answerCount": 1
+}

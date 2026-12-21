@@ -1,0 +1,106 @@
+{
+  "id": "dva-0192",
+  "answer": [
+    "A"
+  ],
+  "explanation": "各ロールには1〜12時間で設定できる最大セッション期間があり，AssumeRole の DurationSeconds（900〜43200秒，既定3600秒）はその値以下でなければなりません。長時間の処理には，ロールの最大セッション期間を延ばしたうえで DurationSeconds を指定します。SDK の認証情報プロバイダーで自動更新する設計も有効です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "各ロールには1〜12時間で設定できる最大セッション期間があり，AssumeRole の DurationSeconds（900〜43200秒，既定3600秒）はその値以下でなければなりません。長時間の処理には，ロールの最大セッション期間を延ばしたうえで DurationSeconds を指定します。SDK の認証情報プロバイダーで自動更新する設計も有効です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "範囲",
+        "既定値"
+      ],
+      "rows": [
+        [
+          "ロールの最大セッション期間",
+          "1〜12時間",
+          "1時間"
+        ],
+        [
+          "AssumeRole の DurationSeconds",
+          "900〜43200秒（ロールの最大値まで）",
+          "3600秒"
+        ],
+        [
+          "GetSessionToken（IAMユーザー）",
+          "900〜129600秒",
+          "43200秒"
+        ]
+      ],
+      "caption": "セッション期間に関する値"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AnalyticsRole の最大セッシ…）",
+          "◯",
+          "DurationSeconds はロールの最大セッション期間以下である必要があります。"
+        ],
+        [
+          "B（ロールの信頼ポリシーに aws:Mult…）",
+          "×",
+          "MFAの経過時間の条件で，セッション期間は延びません。"
+        ],
+        [
+          "C（AssumeRole の Duratio…）",
+          "×",
+          "ロールの最大セッション期間（既定1時間）を超える値を指定すると，AssumeRole は失敗します。"
+        ],
+        [
+          "D（GetSessionToken で36時…）",
+          "×",
+          "GetSessionToken の認証情報はIAMユーザー自身の権限で，ロールの権限にはなりません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "GetSessionToken はIAMユーザーの一時的な認証情報（IAMユーザーは最大36時間）を返すAPIで，ロールを引き受けるものではありません。"
+    },
+    {
+      "t": "point",
+      "text": "DurationSeconds はロールの最大セッション期間（1〜12時間）を超えられない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "DurationSeconds はロールの最大セッション期間以下である必要があります。"
+    ],
+    [
+      "B",
+      "MFAの経過時間の条件で，セッション期間は延びません。"
+    ],
+    [
+      "C",
+      "ロールの最大セッション期間（既定1時間）を超える値を指定すると，AssumeRole は失敗します。"
+    ],
+    [
+      "D",
+      "GetSessionToken の認証情報はIAMユーザー自身の権限で，ロールの権限にはなりません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_manage-assume.html"
+    ]
+  }
+}

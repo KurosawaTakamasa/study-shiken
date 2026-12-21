@@ -1,0 +1,86 @@
+{
+  "id": "dva-0135",
+  "answer": [
+    "A"
+  ],
+  "explanation": "1 回の Query（および Scan）が返すデータは最大 1 MB です。続きがある場合はレスポンスに LastEvaluatedKey が含まれるので，その値を次のリクエストの ExclusiveStartKey に渡して続きを取得します。LastEvaluatedKey がないことが，結果がすべて返されたことを示す唯一の合図です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "1 回の Query（および Scan）が返すデータは最大 1 MB です。続きがある場合はレスポンスに LastEvaluatedKey が含まれるので，その値を次のリクエストの ExclusiveStartKey に渡して続きを取得します。LastEvaluatedKey がないことが，結果がすべて返されたことを示す唯一の合図です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0135.svg",
+      "alt": "図：Query（1 回目） →（最大 1 MB）→ 結果＋LastEvaluatedKey →（続きを要求）→ Query（ExclusiveStartKey 指定） →（繰り返す）→ LastEvaluatedKey なし＝完了",
+      "caption": "ページングの流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（LastEvaluatedKey を次の…）",
+          "◯",
+          "多くの SDK にはこの処理を自動で行うページネーターも用意されています。"
+        ],
+        [
+          "B（Limit パラメータに 5000 を指…）",
+          "×",
+          "Limit は評価する項目数の上限であり，1 MB の上限を超えることはできません。"
+        ],
+        [
+          "C（ConsistentRead を tru…）",
+          "×",
+          "整合性の設定は 1 MB の上限と関係ありません。"
+        ],
+        [
+          "D（Query を Scan に変更すると，…）",
+          "×",
+          "Scan にも同じ 1 MB の上限があります。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "ページネーション（ページング）とは，大量の結果を複数回に分けて取得する仕組みです。DynamoDB では「どこまで読んだか」を LastEvaluatedKey で受け取り，次回の開始位置として渡します。"
+    },
+    {
+      "t": "point",
+      "text": "1 回の Query/Scan は最大 1 MB。続きは LastEvaluatedKey → ExclusiveStartKey。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "多くの SDK にはこの処理を自動で行うページネーターも用意されています。"
+    ],
+    [
+      "B",
+      "Limit は評価する項目数の上限であり，1 MB の上限を超えることはできません。"
+    ],
+    [
+      "C",
+      "整合性の設定は 1 MB の上限と関係ありません。"
+    ],
+    [
+      "D",
+      "Scan にも同じ 1 MB の上限があります。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html",
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html"
+    ]
+  }
+}

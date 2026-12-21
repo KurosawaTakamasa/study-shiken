@@ -1,0 +1,119 @@
+{
+  "id": "dva-0396",
+  "answer": [
+    "A",
+    "C"
+  ],
+  "explanation": "inject_lambda_context は Lambda のコンテキストオブジェクトから情報を取り出し，cold_start・function_name・function_memory_size・function_arn・function_request_id をログに加えます。イベント全体の記録は log_event=True を指定したときだけです。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "inject_lambda_context は Lambda のコンテキストオブジェクトから情報を取り出し，cold_start・function_name・function_memory_size・function_arn・function_request_id をログに加えます。イベント全体の記録は log_event=True を指定したときだけです。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "キー",
+        "内容"
+      ],
+      "rows": [
+        [
+          "cold_start",
+          "コールドスタートかどうか"
+        ],
+        [
+          "function_name",
+          "関数名"
+        ],
+        [
+          "function_memory_size",
+          "メモリサイズ"
+        ],
+        [
+          "function_arn",
+          "関数のARN"
+        ],
+        [
+          "function_request_id",
+          "呼び出しのリクエストID"
+        ]
+      ],
+      "caption": "inject_lambda_context が追加する主なキー"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（function_request_id（…）",
+          "◯",
+          "呼び出しごとのリクエストIDが追加され，1回の呼び出しのログを絞り込めます。"
+        ],
+        [
+          "B（関数の実行ロールのARN）",
+          "×",
+          "実行ロールのARNは inject_lambda_context が追加するキーではありません。"
+        ],
+        [
+          "C（cold_start（コールドスタートか…）",
+          "◯",
+          "初回の呼び出し（コールドスタート）かどうかを示す真偽値が追加されます。"
+        ],
+        [
+          "D（請求対象の実行時間（Billed Dur…）",
+          "×",
+          "請求対象の実行時間は，Lambdaが出力するREPORT（システムログ）に含まれる情報で，Logger が付けるキーではありません。"
+        ],
+        [
+          "E（受信したイベント全体）",
+          "×",
+          "イベントの記録は log_event オプションで有効にするもので，機密情報を含みうるため既定では無効です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Powertools for AWS Lambda は，ログ・メトリクス・トレースなどのベストプラクティスを簡単に実装するためのAWS公式のライブラリです。Python，TypeScript，Java，.NETなどがあります。"
+    },
+    {
+      "t": "point",
+      "text": "inject_lambda_context でコールドスタート・関数名・リクエストIDなどがログに付く。イベント全体は既定では記録しない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "呼び出しごとのリクエストIDが追加され，1回の呼び出しのログを絞り込めます。"
+    ],
+    [
+      "B",
+      "実行ロールのARNは inject_lambda_context が追加するキーではありません。"
+    ],
+    [
+      "C",
+      "初回の呼び出し（コールドスタート）かどうかを示す真偽値が追加されます。"
+    ],
+    [
+      "D",
+      "請求対象の実行時間は，Lambdaが出力するREPORT（システムログ）に含まれる情報で，Logger が付けるキーではありません。"
+    ],
+    [
+      "E",
+      "イベントの記録は log_event オプションで有効にするもので，機密情報を含みうるため既定では無効です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/powertools/python/3.28.0/core/logger/"
+    ]
+  }
+}

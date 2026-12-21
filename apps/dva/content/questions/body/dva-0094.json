@@ -1,0 +1,16 @@
+{
+  "id": "dva-0094",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "リソースベースポリシー（Lambdaプロキシ統合）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は AWS CLI で API Gateway の REST API を作成し，既存の Lambda 関数を統合先に設定しました。ところが API を呼び出すと，API Gateway が関数を呼び出す権限がないというエラーになります。最小権限で問題を解決する方法はどれですか。",
+  "choices": [
+    "関数の実行ロールに lambda:InvokeFunction を追加し，API Gateway から呼べるようにする。",
+    "add-permission で apigateway.amazonaws.com に許可し，--source-arn に API の ARN を指定する。",
+    "関数のリソースベースポリシーで，プリンシパル * に lambda:InvokeFunction を許可する。",
+    "関数を VPC に接続し，API Gateway と同じネットワークに置く。"
+  ],
+  "answerCount": 1
+}

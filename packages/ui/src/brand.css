@@ -79,6 +79,12 @@
   /* Python 3 実践試験 … 飴色（2026-12-15 の PY-4。仮の色。Python の公式のロゴの青と黄には寄せず、まだ使っていない茶の系統にした。brand.md の 8章） */
   --color-exam-pyj: #b5762f;
   --color-exam-pyj-ink: #8a5418;
+  /*
+    AWS デベロッパー アソシエイト … 鈍色（にびいろ。少し青みの灰色。2026-12-21。仮の色。公開の前に開発者が確かめる。brand.md の 8章）。
+    AWS の4つの試験の青・空色・赤紫・若草のどれとも違う向きで、まだ使っていない「色みの少ない」系統にした
+  */
+  --color-exam-dva: #6b7f95;
+  --color-exam-dva-ink: #4c5d6e;
   --color-exam-joho1: #e0607a; /*    共通テスト 情報Ⅰ … 珊瑚 */
   --color-exam-joho1-ink: #b23652;
   --color-exam-bio: #3fa156; /*      高校生物 … 緑 */

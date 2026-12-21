@@ -147,7 +147,7 @@ jobs:
       fail-fast: false
       matrix:
         # test.yml の changes が決めた一覧（例 ["fe","aif"]）。
-        # 全部のときは ["portal","fe","aif","joho1","bio","clf","saa","aib","sc","gk","pyj"]。アプリを足すときは、test.yml の changes に足す
+        # 全部のときは ["portal","fe","aif","joho1","bio","clf","saa","aib","sc","gk","pyj","dva"]。アプリを足すときは、test.yml の changes に足す
         # （ここは一覧を受け取るだけなので、直さなくてよい）
         app: ${{ fromJSON(needs.test.outputs.apps) }}
     env:
@@ -158,8 +158,12 @@ jobs:
       # Python 3 実践試験（pyj）は 2026-12-15 の PY-4 で足し、同じ日に R2 の入れ物（study-shiken-pyj-cache・study-shiken-pyj-cache-dev）を
       # cf で作り、開発者の「本番に出してOK」で出すことにしたので、ここから外した（noindex のまま。入口のカード・検索は PY-6 の判断のあと）。
       # 住所 python-jissen.study-shiken.com は wrangler.jsonc の routes（custom_domain）で、最初の本番の deploy で付く。
+      # AWS デベロッパー アソシエイト（dva）は 2026-12-21 に足した。問題（451問）と R2 の入れ物（study-shiken-dva-cache・
+      # study-shiken-dva-cache-dev）は同じ日にそろったが、開発者が「本番に出してよい」と言うまでは、ここに入れて本番に出さない
+      # （docs/spec/25-aws-dva.md の 6章）。
+      # 2026-12-21 から、ここに入れたアプリも dev には出す（本番の前に dev の画面で確かめられるように）。止めるのは main だけ。
       # matrix の値は job の if では使えない（matrix に分かれる前に評価される）ので、下の各 step の if で見る
-      HOLD_APPS: '[]'
+      HOLD_APPS: '["dva"]'
     defaults:
       run:
         working-directory: apps/${{ matrix.app }}
@@ -170,7 +174,7 @@ jobs:
           node-version-file: .node-version
           # cache は付けない（API の job と同じ理由）
       - name: パッケージを入れる
-        if: ${{ !contains(fromJSON(env.HOLD_APPS), matrix.app) }}
+        if: ${{ github.ref_name == 'dev' || !contains(fromJSON(env.HOLD_APPS), matrix.app) }}
         working-directory: .
         run: npm ci --no-audit --no-fund
       - name: 組み立てる（本番）
@@ -190,7 +194,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx opennextjs-cloudflare deploy
       - name: 組み立てて出す（dev）
-        if: github.ref_name == 'dev' && !contains(fromJSON(env.HOLD_APPS), matrix.app)
+        if: github.ref_name == 'dev'
         # 各アプリの package.json の deploy:dev を、そのまま使う（dev の入口へのリンク、検索に載せない印〈NEXT_PUBLIC_SITE_ENV=dev〉、
         # wrangler.jsonc の env.dev〈-dev の Worker・workers.dev の URL〉）。
         # 命令をここに書き写すと、アプリ側で deploy:dev を直したときに食い違うので、呼ぶだけにする。

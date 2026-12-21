@@ -1,0 +1,117 @@
+{
+  "id": "dva-0230",
+  "answer": [
+    "B",
+    "D"
+  ],
+  "explanation": "CloudWatch Logs のデータ保護ポリシーは，取り込み時に機密データを検出してマスクするため，設定前のログは対象外です。ポリシーは Audit（監査結果を CloudWatch Logs・Firehose・S3 に送信）と Deidentify（マスク）の2つのステートメントで構成され，アカウントレベルとロググループレベルのポリシーは累積的に適用されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CloudWatch Logs のデータ保護ポリシーは，取り込み時に機密データを検出してマスクするため，設定前のログは対象外です。ポリシーは Audit（監査結果を CloudWatch Logs・Firehose・S3 に送信）と Deidentify（マスク）の2つのステートメントで構成され，アカウントレベルとロググループレベルのポリシーは累積的に適用されます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0230.svg",
+      "alt": "図：［マスク：アプリ →（ログイベント）→ ロググループ（取り込み時に検出） →（Deidentify）→ マスク済みで保存］／［監査：ロググループ →（Audit（CloudWatch Logs / Firehose / S3））→ 監査結果の送信先］",
+      "caption": "データ保護ポリシーの処理"
+    },
+    {
+      "t": "table",
+      "head": [
+        "操作",
+        "内容"
+      ],
+      "rows": [
+        [
+          "Audit",
+          "機密データを検出し，監査結果を CloudWatch Logs・Firehose・S3 に送信"
+        ],
+        [
+          "Deidentify（MaskConfig）",
+          "取り込み時に機密データをマスク"
+        ]
+      ],
+      "caption": "データ保護ポリシーの2つの操作"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ロググループレベルのポリシーとアカウント…）",
+          "×",
+          "両方ある場合は累積的に適用され，どちらかのポリシーで指定された機密データはすべて監査・マスクされる。"
+        ],
+        [
+          "B（機密データのマスクはログの取り込み時に行…）",
+          "◯",
+          "マスクは取り込み時に行われるため，ポリシー設定前のログイベントには適用されない。"
+        ],
+        [
+          "C（logs:Unmask 権限があっても，…）",
+          "×",
+          "logs:Unmask 権限があれば，Logs Insights の unmask コマンドや GetLogEvents の unmask パラメータでマスク前の値を確認できる。"
+        ],
+        [
+          "D（監査の結果（findings）の送信先と…）",
+          "◯",
+          "Audit 操作の FindingsDestination に CloudWatch Logs，Firehose，S3 を指定できる。"
+        ],
+        [
+          "E（機密データが検出された件数を監視するには…）",
+          "×",
+          "検出時には AWS/Logs 名前空間に LogEventsWithFindings メトリクスが自動で出力される（無料のベンダーメトリクス）。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "データ保護ポリシーの監査結果を KMS で保護された S3 バケットに送る場合は，結果を書き込めるようにキーポリシーの設定が必要です。"
+    },
+    {
+      "t": "point",
+      "text": "データ保護ポリシーのマスクは取り込み時のみ（過去ログは対象外）。監査結果は CloudWatch Logs・Firehose・S3 へ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "両方ある場合は累積的に適用され，どちらかのポリシーで指定された機密データはすべて監査・マスクされる。"
+    ],
+    [
+      "B",
+      "マスクは取り込み時に行われるため，ポリシー設定前のログイベントには適用されない。"
+    ],
+    [
+      "C",
+      "logs:Unmask 権限があれば，Logs Insights の unmask コマンドや GetLogEvents の unmask パラメータでマスク前の値を確認できる。"
+    ],
+    [
+      "D",
+      "Audit 操作の FindingsDestination に CloudWatch Logs，Firehose，S3 を指定できる。"
+    ],
+    [
+      "E",
+      "検出時には AWS/Logs 名前空間に LogEventsWithFindings メトリクスが自動で出力される（無料のベンダーメトリクス）。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0229"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDataProtectionPolicy.html",
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html"
+    ]
+  }
+}

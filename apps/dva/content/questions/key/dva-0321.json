@@ -1,0 +1,121 @@
+{
+  "id": "dva-0321",
+  "answer": [
+    "A",
+    "B"
+  ],
+  "explanation": "Fargate 用のタスク定義では，requiresCompatibilities に FARGATE を指定し，ネットワークモードは awsvpc，CPU とメモリはタスクレベルで有効な組み合わせを指定します。privileged，placementConstraints，links，gpu などは Fargate では使えません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Fargate 用のタスク定義では，requiresCompatibilities に FARGATE を指定し，ネットワークモードは awsvpc，CPU とメモリはタスクレベルで有効な組み合わせを指定します。privileged，placementConstraints，links，gpu などは Fargate では使えません。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0321.svg",
+      "alt": "図：［起動：タスク定義（FARGATE, awsvpc） →（RunTask / サービス）→ Amazon ECS →（CPU・メモリを確保）→ Fargate 上のタスク →（awsvpc）→ ENI（サブネット・SG）］",
+      "caption": "Fargate タスクの起動"
+    },
+    {
+      "t": "table",
+      "head": [
+        "CPU",
+        "メモリ"
+      ],
+      "rows": [
+        [
+          "256（0.25 vCPU）",
+          "512 MiB，1 GB，2 GB"
+        ],
+        [
+          "512（0.5 vCPU）",
+          "1〜4 GB"
+        ],
+        [
+          "1024（1 vCPU）",
+          "2〜8 GB"
+        ],
+        [
+          "2048（2 vCPU）",
+          "4〜16 GB（1 GB 単位）"
+        ]
+      ],
+      "caption": "Fargate の CPU とメモリの組み合わせ（Linux の一部）"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（networkMode を awsvpc…）",
+          "◯",
+          "Fargate のタスクは常に awsvpc ネットワークモードを使います。"
+        ],
+        [
+          "B（cpu と memory をタスクレベル…）",
+          "◯",
+          "Fargate ではタスクレベルの CPU とメモリの指定が必須で，決められた組み合わせから選びます。"
+        ],
+        [
+          "C（コンテナ定義で privileged を…）",
+          "×",
+          "privileged は Fargate では使えないパラメータです。"
+        ],
+        [
+          "D（placementConstraints…）",
+          "×",
+          "placementConstraints は Fargate では使えないパラメータです。"
+        ],
+        [
+          "E（ログドライバーに syslog を指定する）",
+          "×",
+          "Fargate で使えるログドライバーは awslogs，splunk，awsfirelens です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Fargate はサーバー（EC2 インスタンス）を管理せずにコンテナを動かせるサービスです。awsvpc モードでは，タスクごとに Elastic Network Interface が割り当てられます。"
+    },
+    {
+      "t": "point",
+      "text": "Fargate のタスク定義は「awsvpc ＋ タスクレベルの cpu/memory」。privileged などは使えない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Fargate のタスクは常に awsvpc ネットワークモードを使います。"
+    ],
+    [
+      "B",
+      "Fargate ではタスクレベルの CPU とメモリの指定が必須で，決められた組み合わせから選びます。"
+    ],
+    [
+      "C",
+      "privileged は Fargate では使えないパラメータです。"
+    ],
+    [
+      "D",
+      "placementConstraints は Fargate では使えないパラメータです。"
+    ],
+    [
+      "E",
+      "Fargate で使えるログドライバーは awslogs，splunk，awsfirelens です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-tasks-services.html"
+    ]
+  }
+}

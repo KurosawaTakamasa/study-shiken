@@ -1,0 +1,117 @@
+{
+  "id": "dva-0274",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS のベースイメージ（public.ecr.aws/lambda/python:3.12 など）にはランタイムが含まれており，コードと依存関係を ${LAMBDA_TASK_ROOT} にコピーし，CMD にハンドラーを指定します。Lambda と互換にするため --provenance=false を付け，関数のアーキテクチャに合わせて --platform を指定してビルドします。イメージは関数と同じリージョンの ECR に置きます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS のベースイメージ（public.ecr.aws/lambda/python:3.12 など）にはランタイムが含まれており，コードと依存関係を ${LAMBDA_TASK_ROOT} にコピーし，CMD にハンドラーを指定します。Lambda と互換にするため --provenance=false を付け，関数のアーキテクチャに合わせて --platform を指定してビルドします。イメージは関数と同じリージョンの ECR に置きます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0274.svg",
+      "alt": "図：［流れ：Dockerfile →（buildx build --provenance=false）→ イメージ（linux/amd64） →（docker push）→ ECR（ap-northeast-1） →（同じリージョンから参照）→ Lambda（ap-northeast-1）］",
+      "caption": "Lambda 用イメージのビルドからデプロイまで"
+    },
+    {
+      "t": "table",
+      "head": [
+        "命令",
+        "例",
+        "役割"
+      ],
+      "rows": [
+        [
+          "FROM",
+          "public.ecr.aws/lambda/python:3.12",
+          "ランタイム入りのベースイメージ"
+        ],
+        [
+          "COPY / RUN",
+          "COPY requirements.txt ${LAMBDA_TASK_ROOT} → RUN pip install -r requirements.txt",
+          "依存関係の追加"
+        ],
+        [
+          "COPY",
+          "COPY lambda_function.py ${LAMBDA_TASK_ROOT}",
+          "関数コードの追加"
+        ],
+        [
+          "CMD",
+          "[ \"lambda_function.handler\" ]",
+          "ハンドラーの指定"
+        ]
+      ],
+      "caption": "Lambda 用 Dockerfile（AWS ベースイメージ）"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（public.ecr.aws/lambd…）",
+          "◯",
+          "公式ドキュメントの手順どおりで，ハンドラー指定，アーキテクチャ，リージョンのいずれも正しい。"
+        ],
+        [
+          "B（FROM python:3.12 を指定…）",
+          "×",
+          "一般的な Python イメージには Lambda のランタイムインターフェースが含まれず，スクリプトとして起動しても Lambda のイベントを受け取れない。AWS のベースイメージでは CMD にハンドラーを指定する。"
+        ],
+        [
+          "C（x86_64 と arm64 の両方を含…）",
+          "×",
+          "Lambda はマルチアーキテクチャのコンテナイメージを使う関数をサポートしない。イメージはどちらか一方のアーキテクチャ向けにビルドする。"
+        ],
+        [
+          "D（イメージを us-west-2 の EC…）",
+          "×",
+          "ECR リポジトリは Lambda 関数と同じリージョンにある必要がある。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Dockerfile はコンテナイメージの作り方を書いたファイルです。FROM で土台のイメージ，COPY でファイルの追加，RUN でコマンドの実行，CMD で起動時の引数（Lambda ではハンドラー）を指定します。"
+    },
+    {
+      "t": "point",
+      "text": "Lambda のコンテナイメージは「単一アーキテクチャ」「同じリージョンの ECR」「CMD にハンドラー」。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "公式ドキュメントの手順どおりで，ハンドラー指定，アーキテクチャ，リージョンのいずれも正しい。"
+    ],
+    [
+      "B",
+      "一般的な Python イメージには Lambda のランタイムインターフェースが含まれず，スクリプトとして起動しても Lambda のイベントを受け取れない。AWS のベースイメージでは CMD にハンドラーを指定する。"
+    ],
+    [
+      "C",
+      "Lambda はマルチアーキテクチャのコンテナイメージを使う関数をサポートしない。イメージはどちらか一方のアーキテクチャ向けにビルドする。"
+    ],
+    [
+      "D",
+      "ECR リポジトリは Lambda 関数と同じリージョンにある必要がある。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/python-image.html",
+      "https://docs.aws.amazon.com/lambda/latest/dg/images-create.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0340",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "パイプライン変数（名前空間）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "パイプラインのソースアクション（GitHub への接続）の出力変数 CommitId を，後続の CodeBuild アクションの環境変数に渡そうとしています。ビルドアクションに #{SourceVariables.CommitId} と書きましたが，変数を解決できないというエラーになります。最も可能性の高い原因はどれですか。",
+  "choices": [
+    "CommitId は CodeBuild アクションでは使えない変数である。",
+    "ソースアクションに名前空間 SourceVariables が設定されていない。",
+    "変数の書き方は ${SourceVariables.CommitId} でなければならない。",
+    "出力変数は同じステージ内でしか参照できない。"
+  ],
+  "answerCount": 1
+}

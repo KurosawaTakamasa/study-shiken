@@ -1,0 +1,16 @@
+{
+  "id": "dva-0383",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "ライフサイクルフック（デプロイ失敗）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "前回成功したリビジョンの ApplicationStop スクリプトにバグがあり，新しいリビジョンでスクリプトを修正したにもかかわらず，EC2 へのデプロイが毎回 ApplicationStop で失敗します。最も適切な対処はどれですか。",
+  "choices": [
+    "新しいリビジョンの AppSpec で ApplicationStop の timeout を延ばす。",
+    "インスタンスの CodeDeploy エージェントを再インストールする。",
+    "デプロイグループを削除して作り直す。",
+    "create-deployment に --ignore-application-stop-failures を付けてデプロイする。"
+  ],
+  "answerCount": 1
+}

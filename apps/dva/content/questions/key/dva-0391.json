@@ -1,0 +1,107 @@
+{
+  "id": "dva-0391",
+  "answer": [
+    "D"
+  ],
+  "explanation": "クエリ結果の要約は，Amazon Bedrock を使ってクエリ結果を人が読める文章にまとめる機能です。カスタムポリシーで使う場合は cloudwatch:GenerateQueryResultsSummary，logs:GetQueryResults，logs:DescribeQueries，logs:FilterLogEvents が必要です。cloudwatch:GenerateQuery はクエリ生成用の権限なので，要約には使えません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "クエリ結果の要約は，Amazon Bedrock を使ってクエリ結果を人が読める文章にまとめる機能です。カスタムポリシーで使う場合は cloudwatch:GenerateQueryResultsSummary，logs:GetQueryResults，logs:DescribeQueries，logs:FilterLogEvents が必要です。cloudwatch:GenerateQuery はクエリ生成用の権限なので，要約には使えません。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0391.svg",
+      "alt": "図：［操作：クエリを実行 → 結果が表示される →（選択）→ Summarize results →（Amazon Bedrock で生成）→ 自然言語の要約］",
+      "caption": "結果の要約の流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "機能",
+        "操作",
+        "必要な IAM アクション（カスタムポリシーの場合）"
+      ],
+      "rows": [
+        [
+          "クエリ生成",
+          "Generate query",
+          "cloudwatch:GenerateQuery"
+        ],
+        [
+          "結果の要約",
+          "Summarize results",
+          "cloudwatch:GenerateQueryResultsSummary ほか読み取り権限"
+        ]
+      ],
+      "caption": "Logs Insights の AI 機能と権限"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（logs:CreateExportTask）",
+          "×",
+          "ロググループを S3 にエクスポートするための権限で，結果の要約とは関係ありません。"
+        ],
+        [
+          "B（bedrock:CreateModelC…）",
+          "×",
+          "モデルのカスタマイズ（ファインチューニング）用の権限で，要約機能の利用には必要ありません。"
+        ],
+        [
+          "C（logs:PutQueryDefinit…）",
+          "×",
+          "クエリを保存するための権限で，結果の要約とは関係ありません。"
+        ],
+        [
+          "D（cloudwatch:GenerateQ…）",
+          "◯",
+          "カスタムポリシーで要約機能を使うには，このアクションと logs:GetQueryResults などの読み取り権限が必要です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Logs Insights の AI 機能には，自然言語から「クエリを作る」機能と，実行した「結果を要約する」機能があり，それぞれ別の IAM アクションで許可します。"
+    },
+    {
+      "t": "point",
+      "text": "結果の要約は cloudwatch:GenerateQueryResultsSummary，クエリ生成は cloudwatch:GenerateQuery と覚え分ける。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ロググループを S3 にエクスポートするための権限で，結果の要約とは関係ありません。"
+    ],
+    [
+      "B",
+      "モデルのカスタマイズ（ファインチューニング）用の権限で，要約機能の利用には必要ありません。"
+    ],
+    [
+      "C",
+      "クエリを保存するための権限で，結果の要約とは関係ありません。"
+    ],
+    [
+      "D",
+      "カスタムポリシーで要約機能を使うには，このアクションと logs:GetQueryResults などの読み取り権限が必要です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs-Insights-Query-Results-Summary.html",
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs-Insights-Query-Assist.html"
+    ]
+  }
+}

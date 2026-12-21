@@ -1,0 +1,16 @@
+{
+  "id": "dva-0242",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "モデルアクセス（最小権限）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるアカウントで初めて，AWS Marketplaceの製品IDを持つサードパーティ製の基盤モデルを使うことになりました。開発者のロールには対象モデルへの bedrock:InvokeModel だけが許可されており，呼び出すと AccessDeniedException になります。最小権限の原則を守りながらモデルを使えるようにする方法として最も適切なものはどれですか。",
+  "choices": [
+    "モデルを呼び出すすべての開発者ロールに，aws-marketplace:* を恒久的に付与する。",
+    "Marketplace の権限を持つ管理者が一度だけモデルを呼び出して有効にする。",
+    "呼び出し元を VPC エンドポイント経由に変更する。",
+    "別のリージョンに切り替えれば，Marketplaceの手続きなしで呼び出せる。"
+  ],
+  "answerCount": 1
+}

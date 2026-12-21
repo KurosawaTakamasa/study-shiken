@@ -1,0 +1,86 @@
+{
+  "id": "dva-0053",
+  "answer": [
+    "C"
+  ],
+  "explanation": "ConverseStreamやInvokeModelWithResponseStreamは，モデルの応答をストリームとして返します。ConverseStreamでは，コンテンツブロックの開始イベント，テキストなどの差分を含む1つ以上のデルタイベント，終了イベントの順に届くため，届いた部分からすぐに表示できます。ConverseStreamを使うにはbedrock:InvokeModelWithResponseStreamの権限が必要です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ConverseStreamやInvokeModelWithResponseStreamは，モデルの応答をストリームとして返します。ConverseStreamでは，コンテンツブロックの開始イベント，テキストなどの差分を含む1つ以上のデルタイベント，終了イベントの順に届くため，届いた部分からすぐに表示できます。ConverseStreamを使うにはbedrock:InvokeModelWithResponseStreamの権限が必要です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0053.svg",
+      "alt": "図：［ストリーム：ContentBlockStart →（開始）→ ContentBlockDelta（複数回） →（テキストの差分）→ ContentBlockStop →（終了）→ metadata（使用量）］",
+      "caption": "ConverseStreamのイベントの流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Converse APIで全文を受け取っ…）",
+          "×",
+          "全文の生成を待つ時間は変わらないため，最初の表示までの待ち時間は短くなりません。"
+        ],
+        [
+          "B（バッチ推論ジョブで回答を生成する）",
+          "×",
+          "バッチ推論は非同期の一括処理で，対話には使えません。"
+        ],
+        [
+          "C（ConverseStream APIを使…）",
+          "◯",
+          "生成された部分から順に受け取り，表示できます。"
+        ],
+        [
+          "D（GetModelInvocationJo…）",
+          "×",
+          "GetModelInvocationJobはバッチ推論ジョブの状態を取得するAPIです。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "ストリーミングは，データを全部そろってから送るのではなく，できた部分から少しずつ送る方式です。ユーザーが最初の文字を目にするまでの時間（体感速度）が大きく改善します。"
+    },
+    {
+      "t": "point",
+      "text": "生成中の回答を順に表示→ConverseStream／InvokeModelWithResponseStream（権限はbedrock:InvokeModelWithResponseStream）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "全文の生成を待つ時間は変わらないため，最初の表示までの待ち時間は短くなりません。"
+    ],
+    [
+      "B",
+      "バッチ推論は非同期の一括処理で，対話には使えません。"
+    ],
+    [
+      "C",
+      "生成された部分から順に受け取り，表示できます。"
+    ],
+    [
+      "D",
+      "GetModelInvocationJobはバッチ推論ジョブの状態を取得するAPIです。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html",
+      "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModelWithResponseStream.html"
+    ]
+  }
+}

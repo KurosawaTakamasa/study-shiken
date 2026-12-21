@@ -1,0 +1,16 @@
+{
+  "id": "dva-0445",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "Contributor Insights（トップコントリビューター・アクセスログ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Amazon API Gateway の REST API は，JSON 形式のアクセスログを CloudWatch Logs に出力しています。API のレイテンシーが時間帯によって悪化しており，開発者は「どのクライアント IP アドレスからのリクエストが特に多いのか」を上位から順に，時系列のグラフで把握したいと考えています。クライアントの IP アドレスは数万種類あります。最も適切な方法はどれですか。",
+  "choices": [
+    "アクセスログに Contributor Insights のルールを作り，キーに IP のフィールドを指定する。",
+    "メトリクスフィルターでアクセスログ全体の件数を数えるカスタムメトリクスを作る。",
+    "AWS CloudTrail の管理イベントを検索して，API を呼び出したクライアントを調べる。",
+    "AWS X-Ray のトレースマップで API Gateway のノードを確認する。"
+  ],
+  "answerCount": 1
+}

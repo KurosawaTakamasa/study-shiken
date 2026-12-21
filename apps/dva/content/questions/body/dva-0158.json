@@ -1,0 +1,17 @@
+{
+  "id": "dva-0158",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "APIキー（APIの認可）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は Amazon API Gateway の REST API で，使用量プランとAPIキーを使って利用量の上限を管理しています。上司から「APIキーがあれば誰が呼んでいるか分かるので，APIキーをアクセス制御（認可）にも使えばよい」と提案されました。AWSのベストプラクティスに従い，APIへのアクセス制御に使うべきものはどれですか。（2つ選択）",
+  "choices": [
+    "APIのエンドポイントURLを推測されにくい名前にする",
+    "使用量プランに紐づけたAPIキーのみ",
+    "Amazon Cognito ユーザープールのオーソライザー",
+    "ステージ変数に許可するユーザー名を保存し，統合リクエストで比較する",
+    "IAM認可（AWS_IAM）と SigV4 署名"
+  ],
+  "answerCount": 2
+}

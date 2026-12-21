@@ -1,0 +1,16 @@
+{
+  "id": "dva-0131",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "読み込みキャパシティユニット（読み込み整合性）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "1 項目あたり 10 KB の商品データを，毎秒 80 回，結果整合性のある読み込み（GetItem）で取得します。プロビジョニング済みキャパシティモードで必要な読み込みキャパシティユニット（RCU）はいくつですか。",
+  "choices": [
+    "240 RCU",
+    "400 RCU",
+    "100 RCU",
+    "120 RCU"
+  ],
+  "answerCount": 1
+}

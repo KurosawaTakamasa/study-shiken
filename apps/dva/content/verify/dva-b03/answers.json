@@ -1,0 +1,337 @@
+[
+  {
+    "id": "dva-0073",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "公式の一覧で AWS_REGION と AWS_LAMBDA_FUNCTION_NAME は予約されている。TZ・PYTHONPATH は予約されていない（設定できる）一覧にあり，LOG_LEVEL は独自の変数。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0074",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "予約済み同時実行は追加料金なしで同時実行の上限にもなる。B は料金がかかり上限にならない。C・D は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0075",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "プロビジョニングされた同時実行はバージョンかエイリアスに設定し $LATEST には不可（C），超えた分はオンデマンドでコールドスタートがありうる（E）。B は無関係，D は料金がかかる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0076",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Python のレイヤーは python/ の下に置くと /opt/python が sys.path に入る。D は /opt/opt/python になる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0077",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "レイヤーは関数あたり最大5つ（A），コンテナイメージの関数ではレイヤーを使えない（D）。B のレイヤーは250 MB に含まれる，C のバージョンは変えられない，E の展開先は /opt。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0078",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Parameters and Secrets Lambda Extension がキャッシュ（TTL 設定可）を自分で書かずに提供する。A は手作業，B は自前の実装，D は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0079",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "外部拡張機能は同じ実行環境で CPU・メモリを共有し，その実行時間も Duration に入る。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0080",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "Java のマネージドランタイムの SnapStart は追加料金なしで，公開バージョン（とそのエイリアス）でだけ使える。B は料金がかかる，C は $LATEST では使えない，D は遅くなる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0081",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Python のハンドラーは「ファイル名.関数名」で app.main。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0082",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "非同期呼び出しの MaximumRetryAttempts を0にすれば再試行しない。A は全部止まる，B は無関係，C は再試行のあとに送るだけ。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0083",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "送信先なら成功と失敗を分けて送れ，失敗のレコードには応答（エラー）と元のイベントが入る。B・C の DLQ は失敗だけで応答の内容がない。D は手作業。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0084",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "S3 バケットは失敗時の送信先にだけ使える（B），FIFO キューは送信先にも DLQ にも使えない（E）。A の DLQ は SQS・SNS だけ，C の DLQ は元のイベントだけ，D の SQS のイベントソースではキュー側にリドライブポリシーを付ける。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0085",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "SQS のイベントソースマッピングでは，ソースのキューのリドライブポリシー（maxReceiveCount）で DLQ に移す。A・C は非同期呼び出しの設定で効かない，D は悪化する。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0086",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "部分バッチレスポンスでは batchItemFailures の itemIdentifier に messageId を入れる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0087",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "例外を投げるとバッチ全体の失敗とみなされる。空のリストは全件成功の意味で正しい。B は推奨どおり，C は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0088",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "既定は再試行が無制限なので MaximumRetryAttempts を有限にし（B），捨てるバッチの情報をオンフェイル送信先に残す（E）。A は詰まりを解消しない，C は取りこぼす，D はストリームには効かない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0089",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS はキューの可視性タイムアウトを関数のタイムアウトの6倍以上（＋バッチウィンドウ）にすることを勧めている。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0090",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Lambda の再帰ループ検出は約16回で次の呼び出しを止め，RecursiveInvocationsDropped を記録する。X-Ray は要らない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0091",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "オンデマンドの関数の Init フェーズは10秒が上限で，超えると Status: timeout になる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0092",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "API Gateway からは同期呼び出しで，送信先は非同期呼び出しなどの失敗に使われる。B の再試行は同期では起きない，A・C は原因でない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0093",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "REST API のプロキシ統合では statusCode と文字列の body を返す必要がある。B・C は502 などになる，D は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0094",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "API Gateway に呼ばせるには関数のリソースベースポリシーで apigateway.amazonaws.com を許可し，source-arn で API に絞るのが最小権限。A は実行ロールで無関係，C は広すぎ，D は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0095",
+    "answer": [
+      "D",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "S3 は非同期に呼び，Lambda が再試行する（D）。関数のリソースベースポリシーで s3.amazonaws.com を許可する（E）。A はポーリングでない，B の権限は存在せず実行ロールでもない，C は待たない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0096",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "イベントソースマッピングは Lambda がポーリングするので，実行ロールに ReceiveMessage・DeleteMessage・GetQueueAttributes が要る。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0097",
+    "answer": [
+      "A",
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "変更前後の比較には NEW_AND_OLD_IMAGES（A），ポーリングのため実行ロールにストリームの読み取り権限（B）。C はキーだけ，D は不要，E のビュータイプは後から変えられない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0098",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "SQS のフィルター条件は body のキーで書く。B の data は Kinesis の書き方。A は関数が起動する，C は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0099",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ParallelizationFactor でシャードあたりの同時バッチを増やせ，同じパーティションキー内の順序は保たれる。B は遅くなる，C は取りこぼす，D は制限になる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0100",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "LATEST は作成中のイベントを取りこぼすことがあると公式にあり，取りこぼさないには TRIM_HORIZON。AT_TIMESTAMP は DynamoDB Streams では使えず，D は必須の項目。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0101",
+    "answer": [
+      "C",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS_IAM の関数 URL をクロスアカウントで呼ぶには，呼ぶ側の ID ベースのポリシーと関数のリソースベースポリシーの両方で InvokeFunctionUrl（と InvokeFunction）を許可する。A は認証がなくなる，B・E は関数 URL にない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0102",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "標準キューのバッチサイズは最大10,000（A），10件を超えるにはバッチウィンドウ1秒以上が要る（C）。B の上限は300秒，D は6 MB で切られる，E の FIFO はグループ内の順序を保つ。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0103",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "パスのパラメータは event['pathParameters']['id']。A はクエリ文字列，B の body は文字列で GET では空，C はリクエスト ID。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0104",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "TTL 属性は Number 型の Unix エポック秒でなければ無視される。B は文字列でミリ秒，A は手間，D は無関係（TTL の削除は WCU を消費しない）。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0105",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "期限切れの項目は数日以内に消えるまで読み取りに出るので（E），フィルター式で除く（B）。A は更新できる，C はちょうどには消えない，D の TTL 削除は WCU を消費しない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0106",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "TTL の削除もストリームに出るので，OLD_IMAGE を含むビューで Lambda が S3 に書く。A は手間，C は削除後で GetItem できない，D は DynamoDB に使えない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0107",
+    "answer": [
+      "A",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "古いバージョンは NoncurrentVersionExpiration（A），未完了のアップロードは AbortIncompleteMultipartUpload（E）。B は既存を消さない，C は古いバージョンが残る，D は現行の失効で削除マーカーが付くだけ。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0108",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "2024年9月から，ライフサイクルは既定で128 KB 未満のオブジェクトを移行しない。A は既存にも適用，B は不要，D は直接移行できる。",
+    "concerns": []
+  }
+]

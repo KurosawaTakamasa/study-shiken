@@ -1,0 +1,17 @@
+{
+  "id": "dva-0419",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "ヘルスチェック（ターゲットグループ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は，Application Load Balancer（ALB）のターゲットグループのヘルスチェックの動作を確認しています。正しい説明はどれですか。（2つ選択）",
+  "choices": [
+    "ターゲットグループに登録されたターゲットがすべてunhealthyの場合，ALBはヘルスの状態に関係なく，すべてのターゲットにリクエストを振り分ける（フェイルオープン）。",
+    "ターゲットを登録すると，ヘルスチェックに1回合格した時点でhealthyとみなされる。",
+    "ヘルスチェックはWebSocketに対応しており，WebSocketの接続で正常性を確認できる。",
+    "HTTPSのヘルスチェックでは，ALBはPOSTメソッドでリクエストを送る。",
+    "健全のしきい値（HealthyThresholdCount）の既定値は2で，2回続けて成功すればhealthyに戻る。"
+  ],
+  "answerCount": 2
+}

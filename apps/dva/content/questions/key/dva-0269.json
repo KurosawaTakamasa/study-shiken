@@ -1,0 +1,108 @@
+{
+  "id": "dva-0269",
+  "answer": [
+    "B"
+  ],
+  "explanation": "AWS CodeArtifact は npm，pip，Maven などに対応したマネージドなパッケージリポジトリです。外部接続（public:npmjs など）を設定すると，リポジトリにないパッケージを公開リポジトリから取得して保存し，以降は CodeArtifact から再利用できます。aws codeartifact login は GetAuthorizationToken でトークンを取得し，パッケージマネージャーにエンドポイントとトークンを設定します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS CodeArtifact は npm，pip，Maven などに対応したマネージドなパッケージリポジトリです。外部接続（public:npmjs など）を設定すると，リポジトリにないパッケージを公開リポジトリから取得して保存し，以降は CodeArtifact から再利用できます。aws codeartifact login は GetAuthorizationToken でトークンを取得し，パッケージマネージャーにエンドポイントとトークンを設定します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0269.svg",
+      "alt": "図：［取得：CodeBuild →（codeartifact login → npm install）→ CodeArtifact リポジトリ →（未保存なら外部接続で取得）→ npmjs.com］／［再利用：別のビルド →（保存済みパッケージを取得）→ CodeArtifact リポジトリ］",
+      "caption": "CodeBuild から CodeArtifact 経由で依存関係を取得"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "内容"
+      ],
+      "rows": [
+        [
+          "外部接続",
+          "public:npmjs，public:pypi，public:maven-central など。1リポジトリに1つ"
+        ],
+        [
+          "認可トークン",
+          "デフォルト12時間，15分〜12時間で設定可能"
+        ],
+        [
+          "aws codeartifact login",
+          "トークン取得＋npm/pip/twine などを自動設定"
+        ]
+      ],
+      "caption": "CodeArtifact の主なポイント"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（aws codeartifact get…）",
+          "×",
+          "CodeArtifact の認可トークンの有効期間はデフォルト12時間（15分〜12時間）で，使い回せない。トークンを buildspec に書くのも安全ではない。"
+        ],
+        [
+          "B（リポジトリに外部接続 public:np…）",
+          "◯",
+          "外部接続により，リポジトリにないパッケージは npmjs.com から取得されて CodeArtifact に保存される。login コマンドは認可トークンを取得して npm を設定する。"
+        ],
+        [
+          "C（Amazon ECR のリポジトリを作成…）",
+          "×",
+          "Amazon ECR はコンテナイメージ用のレジストリで，npm パッケージのレジストリとしては使えない。"
+        ],
+        [
+          "D（node_modules ディレクトリを…）",
+          "×",
+          "パッケージ単位のバージョン管理や公開ができず，社内パッケージの共有にも向かない。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "1つのリポジトリに設定できる外部接続は1つだけです。複数の公開リポジトリを使う場合は，上流（アップストリーム）リポジトリを組み合わせます。"
+    },
+    {
+      "t": "point",
+      "text": "依存パッケージの社内リポジトリ／公開リポジトリのプロキシには CodeArtifact。トークンは最長12時間なので毎回 login で取得する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "CodeArtifact の認可トークンの有効期間はデフォルト12時間（15分〜12時間）で，使い回せない。トークンを buildspec に書くのも安全ではない。"
+    ],
+    [
+      "B",
+      "外部接続により，リポジトリにないパッケージは npmjs.com から取得されて CodeArtifact に保存される。login コマンドは認可トークンを取得して npm を設定する。"
+    ],
+    [
+      "C",
+      "Amazon ECR はコンテナイメージ用のレジストリで，npm パッケージのレジストリとしては使えない。"
+    ],
+    [
+      "D",
+      "パッケージ単位のバージョン管理や公開ができず，社内パッケージの共有にも向かない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/codeartifact/latest/ug/external-connection.html",
+      "https://docs.aws.amazon.com/codeartifact/latest/ug/tokens-authentication.html"
+    ]
+  }
+}

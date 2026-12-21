@@ -1,0 +1,16 @@
+{
+  "id": "dva-0314",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "エージェントフック（テストの自動実行）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者はKiroのエージェントに実装を任せています。エージェントが src フォルダの TypeScript ファイルを変更して保存するたびに，自動で npm test を実行し，テストの失敗にすぐ気付けるようにしたいと考えています。最も適切な設定はどれですか。",
+  "choices": [
+    "Prompt Submit トリガーのフックで npm test を実行する。",
+    "File Save トリガーのフックで，src 配下の .ts ファイルを対象に npm test を実行する。",
+    "ステアリングファイルに「保存したら npm test を実行すること」と書き，inclusion: always にする。",
+    "Session Start トリガーのフックで npm test を実行する。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0264",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "Bedrock APIキー（認証情報の漏えい）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Lambda関数は，Amazon Bedrockの長期APIキーを Authorization: Bearer ヘッダーに付けてBedrockを呼び出しています。デバッグのため，HTTPリクエストのヘッダーをすべてCloudWatch Logsに出力するコードが本番環境に残っており，ロググループを閲覧できる多くの社員がAPIキーを見られる状態でした。最も適切な対応はどれですか。",
+  "choices": [
+    "Authorization ヘッダーをログに出さないよう直し，漏えいした長期APIキーを無効化または削除する。",
+    "CloudTrailの証跡を削除して，APIキーの記録が残らないようにする。",
+    "CloudTrailのログからAPIキーの値を検索し，悪用されたかどうかを確認するだけにする。",
+    "ロググループの保持期間を短くして，古いログが自動削除されるのを待つ。"
+  ],
+  "answerCount": 1
+}

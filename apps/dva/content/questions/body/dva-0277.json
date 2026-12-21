@@ -1,0 +1,16 @@
+{
+  "id": "dva-0277",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "CodeConnections（ソースリポジトリ連携）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は AWS CloudFormation で，GitHub への接続（AWS CodeConnections の接続）と，それをソースに使う AWS CodePipeline のパイプラインを作成した。スタックの作成は成功したが，パイプラインのソースステージが失敗する。接続のステータスを確認すると PENDING になっていた。この問題を解決する方法として最も適切なものはどれですか。",
+  "choices": [
+    "AWS CLI でステータスを AVAILABLE に更新するコマンドを実行する。",
+    "スタックを削除して作り直す。2回目の作成では接続が自動的に AVAILABLE になる。",
+    "コンソールの［設定］＞［接続］で保留中の接続を選び，［保留中の接続を更新］で GitHub アプリの認可を完了する。",
+    "パイプラインのサービスロールに codeconnections:UseConnection を許可する。"
+  ],
+  "answerCount": 1
+}

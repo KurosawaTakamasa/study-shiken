@@ -1,0 +1,107 @@
+{
+  "id": "dva-0277",
+  "answer": [
+    "C"
+  ],
+  "explanation": "CodeConnections の接続は，GitHub や GitLab などのサードパーティの Git リポジトリを CodePipeline などから使うための仕組みです。AWS CLI や CloudFormation で作成した接続は PENDING 状態で作られ，プロバイダー側での認可（アプリのインストールとアクセス許可）が終わるまで使えません。保留中の接続の更新はコンソールでしか行えません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CodeConnections の接続は，GitHub や GitLab などのサードパーティの Git リポジトリを CodePipeline などから使うための仕組みです。AWS CLI や CloudFormation で作成した接続は PENDING 状態で作られ，プロバイダー側での認可（アプリのインストールとアクセス許可）が終わるまで使えません。保留中の接続の更新はコンソールでしか行えません。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0277.svg",
+      "alt": "図：［手順：CloudFormation / CLI で作成 → PENDING → コンソールで GitHub アプリを認可 →（接続の更新を完了）→ AVAILABLE］",
+      "caption": "接続を使えるようにする流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "ステータス",
+        "意味",
+        "必要な対応"
+      ],
+      "rows": [
+        [
+          "PENDING",
+          "作成済みだがプロバイダーで未認可",
+          "コンソールで［保留中の接続を更新］"
+        ],
+        [
+          "AVAILABLE",
+          "ハンドシェイク完了",
+          "パイプラインなどから利用可能"
+        ]
+      ],
+      "caption": "接続のステータスと対応"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS CLI でステータスを AVAI…）",
+          "×",
+          "保留中の接続は AWS CLI では更新できず，コンソールで更新する必要がある。"
+        ],
+        [
+          "B（スタックを削除して作り直す。2回目の作成…）",
+          "×",
+          "作り直しても CLI や CloudFormation で作られた接続は PENDING のままで，コンソールでの操作が必要になる。"
+        ],
+        [
+          "C（コンソールの［設定］＞［接続］で保留中の…）",
+          "◯",
+          "CLI や CloudFormation で作成した接続は PENDING で作られ，コンソールでプロバイダーとのハンドシェイクを完了する必要がある。"
+        ],
+        [
+          "D（パイプラインのサービスロールに code…）",
+          "×",
+          "パイプラインが接続を使うにはこの権限も必要だが，権限を付けても接続の PENDING 状態は解消されない。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "接続はプロバイダーの種類ごとに1つ作れば，そのプロバイダーの複数のリポジトリで使えます。パイプラインのソースアクション（CodeStarSourceConnection）では，接続の ARN，FullRepositoryId（所有者/リポジトリ名），ブランチ名を指定します。"
+    },
+    {
+      "t": "point",
+      "text": "CLI や CloudFormation で作った CodeConnections の接続は PENDING。コンソールでハンドシェイクを完了して AVAILABLE にする。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "保留中の接続は AWS CLI では更新できず，コンソールで更新する必要がある。"
+    ],
+    [
+      "B",
+      "作り直しても CLI や CloudFormation で作られた接続は PENDING のままで，コンソールでの操作が必要になる。"
+    ],
+    [
+      "C",
+      "CLI や CloudFormation で作成した接続は PENDING で作られ，コンソールでプロバイダーとのハンドシェイクを完了する必要がある。"
+    ],
+    [
+      "D",
+      "パイプラインが接続を使うにはこの権限も必要だが，権限を付けても接続の PENDING 状態は解消されない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/dtconsole/latest/userguide/connections-update.html",
+      "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CodestarConnectionSource.html"
+    ]
+  }
+}

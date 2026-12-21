@@ -1,0 +1,17 @@
+{
+  "id": "dva-0230",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "データ保護ポリシー（ログのマスキング）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は CloudWatch Logs のデータ保護ポリシーを本番のロググループに導入しようとしている。データ保護ポリシーについて正しい説明はどれですか。（2つ選択）",
+  "choices": [
+    "ロググループレベルのポリシーとアカウントレベルのポリシーが両方ある場合は，ロググループレベルのポリシーだけが適用される。",
+    "機密データのマスクはログの取り込み時に行われるため，ポリシーを設定する前に取り込まれたログイベントはマスクされない。",
+    "logs:Unmask 権限があっても，CloudWatch Logs Insights のクエリではマスクを解除して表示できない。",
+    "監査の結果（findings）の送信先として，CloudWatch Logs のロググループ，Amazon Data Firehose，Amazon S3 を指定できる。",
+    "機密データが検出された件数を監視するには，アプリケーションから PutMetricData でカスタムメトリクスを送る必要がある。"
+  ],
+  "answerCount": 2
+}

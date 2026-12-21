@@ -1,0 +1,121 @@
+{
+  "id": "dva-0422",
+  "answer": [
+    "A",
+    "B"
+  ],
+  "explanation": "今回のアプリでは，起動時間のばらつきには startup probe，キャッシュの再読み込み中の一時的な不調には readiness probe，プロセスの応答停止（デッドロック）には liveness probe を使い分けます。HTTPのプローブでは200〜399の応答で正常とみなされます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "今回のアプリでは，起動時間のばらつきには startup probe，キャッシュの再読み込み中の一時的な不調には readiness probe，プロセスの応答停止（デッドロック）には liveness probe を使い分けます。HTTPのプローブでは200〜399の応答で正常とみなされます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0422.svg",
+      "alt": "図：［起動から運用まで：startup probe（起動待ち） →（成功）→ liveness / readiness 開始 → 運用中の監視］",
+      "caption": "プローブが働く順番"
+    },
+    {
+      "t": "table",
+      "head": [
+        "プローブ",
+        "目的",
+        "失敗したとき"
+      ],
+      "rows": [
+        [
+          "liveness",
+          "デッドロックなど応答停止の検知",
+          "Podを終了して置き換え"
+        ],
+        [
+          "readiness",
+          "一時的に処理できない状態の検知",
+          "トラフィックを止める（再起動しない）"
+        ],
+        [
+          "startup",
+          "起動が遅いアプリの起動待ち",
+          "成功しないままならPodを置き換え"
+        ]
+      ],
+      "caption": "3つのプローブの比較"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（readiness probe が失敗し…）",
+          "◯",
+          "readiness probe は一時的に処理できない状態を検知し，その間はトラフィックを止めます。Podは再起動されません。"
+        ],
+        [
+          "B（startup probe が成功するま…）",
+          "◯",
+          "startup probe は起動に時間がかかるアプリのために，ほかのプローブを遅らせます。起動時間が決まっているなら initialDelaySeconds で足ります。"
+        ],
+        [
+          "C（readiness probe が失敗し…）",
+          "×",
+          "readiness probe の失敗ではPodは作り直されず，トラフィックの送信先から外れるだけです。"
+        ],
+        [
+          "D（liveness probe が失敗した…）",
+          "×",
+          "liveness probe が失敗し続けると，kubeletはPodを終了して置き換えます。"
+        ],
+        [
+          "E（startup probe は起動後もP…）",
+          "×",
+          "デッドロックの検知は liveness probe の役割です。startup probe は起動完了までの間に使うものです。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Serviceは，複数のPodに共通の入り口（宛先）を用意するKubernetesのしくみです。readiness probe に成功したPodだけがServiceの振り分け先になります。"
+    },
+    {
+      "t": "point",
+      "text": "再起動するのは liveness，トラフィックを止めるだけなのは readiness，起動待ちは startup。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "readiness probe は一時的に処理できない状態を検知し，その間はトラフィックを止めます。Podは再起動されません。"
+    ],
+    [
+      "B",
+      "startup probe は起動に時間がかかるアプリのために，ほかのプローブを遅らせます。起動時間が決まっているなら initialDelaySeconds で足ります。"
+    ],
+    [
+      "C",
+      "readiness probe の失敗ではPodは作り直されず，トラフィックの送信先から外れるだけです。"
+    ],
+    [
+      "D",
+      "liveness probe が失敗し続けると，kubeletはPodを終了して置き換えます。"
+    ],
+    [
+      "E",
+      "デッドロックの検知は liveness probe の役割です。startup probe は起動完了までの間に使うものです。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/eks/latest/best-practices/application.html"
+    ]
+  }
+}

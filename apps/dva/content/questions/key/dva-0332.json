@@ -1,0 +1,107 @@
+{
+  "id": "dva-0332",
+  "answer": [
+    "D"
+  ],
+  "explanation": "EC2/オンプレミスのデプロイでは，AppSpec ファイルは YAML 形式で appspec.yml という名前にし，アプリケーションのソースのディレクトリ構造のルートに置く必要があります。そうでないとデプロイは失敗します。AppSpec には files（コピー元とコピー先），permissions，hooks（ライフサイクルイベントで実行するスクリプト）などを書きます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "EC2/オンプレミスのデプロイでは，AppSpec ファイルは YAML 形式で appspec.yml という名前にし，アプリケーションのソースのディレクトリ構造のルートに置く必要があります。そうでないとデプロイは失敗します。AppSpec には files（コピー元とコピー先），permissions，hooks（ライフサイクルイベントで実行するスクリプト）などを書きます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0332.svg",
+      "alt": "図：［デプロイ：revision.zip（ルートに appspec.yml） →（アップロード）→ Amazon S3 →（リビジョンを指定）→ CodeDeploy →（files と hooks を実行）→ EC2 上のエージェント］",
+      "caption": "リビジョンの正しい構成"
+    },
+    {
+      "t": "table",
+      "head": [
+        "プラットフォーム",
+        "AppSpec で指定する主な内容"
+      ],
+      "rows": [
+        [
+          "EC2/オンプレミス",
+          "files，permissions，hooks（スクリプト）。YAML の appspec.yml をリビジョンのルートに置く"
+        ],
+        [
+          "AWS Lambda",
+          "デプロイする関数のバージョン，検証用のフック関数"
+        ],
+        [
+          "Amazon ECS",
+          "タスク定義，ロードバランサー情報，検証用のフック関数"
+        ]
+      ],
+      "caption": "コンピューティングプラットフォーム別の AppSpec"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ファイル名を appspec.json …）",
+          "×",
+          "EC2/オンプレミス向けの AppSpec ファイルは YAML 形式の appspec.yml です。"
+        ],
+        [
+          "B（CodeDeploy エージェントの設定…）",
+          "×",
+          "エージェント側で AppSpec のパスを登録するしくみはありません。リビジョンのルートに置きます。"
+        ],
+        [
+          "C（デプロイ設定を CodeDeployDe…）",
+          "×",
+          "デプロイ設定は同時に何台へ配布するかを決めるもので，AppSpec ファイルが見つからない問題は解決しません。"
+        ],
+        [
+          "D（appspec.yml をリビジョン（.…）",
+          "◯",
+          "EC2/オンプレミス向けの AppSpec ファイルは appspec.yml という名前で，リビジョンのルートに置かなければデプロイが失敗します。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "リビジョンとは，CodeDeploy がデプロイする 1 回分のアプリケーション（ソースファイルと AppSpec ファイルのまとまり）のことです。"
+    },
+    {
+      "t": "point",
+      "text": "EC2 向けは「YAML の appspec.yml をリビジョンのルートに置く」。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "EC2/オンプレミス向けの AppSpec ファイルは YAML 形式の appspec.yml です。"
+    ],
+    [
+      "B",
+      "エージェント側で AppSpec のパスを登録するしくみはありません。リビジョンのルートに置きます。"
+    ],
+    [
+      "C",
+      "デプロイ設定は同時に何台へ配布するかを決めるもので，AppSpec ファイルが見つからない問題は解決しません。"
+    ],
+    [
+      "D",
+      "EC2/オンプレミス向けの AppSpec ファイルは appspec.yml という名前で，リビジョンのルートに置かなければデプロイが失敗します。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file.html"
+    ]
+  }
+}

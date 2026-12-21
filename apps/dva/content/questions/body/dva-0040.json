@@ -1,0 +1,16 @@
+{
+  "id": "dva-0040",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "Decimal型（シリアライズ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "PythonでBoto3のTableリソースを使い，商品の価格（例: 1.5）を含む項目をput_itemで書き込もうとしたところ，「TypeError: Float types are not supported. Use Decimal types instead.」というエラーが発生しました。価格を数値として正確に保存するための対処として最も適切なものはどれですか。",
+  "choices": [
+    "価格を文字列に変換してString型の属性として保存する",
+    "低レベルクライアントで {'N': 1.5} と数値のまま指定する",
+    "Decimal(str(1.5)) のようにDecimal型に変換してから書き込む",
+    "価格はすべて四捨五入して整数にしてから保存する"
+  ],
+  "answerCount": 1
+}

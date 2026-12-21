@@ -1,0 +1,287 @@
+[
+  {
+    "id": "dva-0143",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ユーザープールで認証し，ID プールで一時的な AWS 認証情報に交換する。B のユーザープールのトークンでは S3 に署名できない，C は誰でも書ける，D は長期のキーを配る。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0144",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "拡張フローは GetId → GetCredentialsForIdentity。C・D は基本フローの手順（GetSessionToken は誤り）。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0145",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "未認証 ID で読み取りだけ，認証済みロールで書き込みも許可する。A・C は危険，D の未確認ユーザーは無関係。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0146",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "GitHub の OIDC プロバイダーを登録し，sub 条件でリポジトリとブランチに絞ったロールを引き受ける。A は Principal に IP を書けない，B は長期のキーが残る，D は用途違い。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0147",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "自社の認証は ID プールの開発者認証 ID で，バックエンドが GetOpenIdTokenForDeveloperIdentity を呼ぶ。C はアプリに鍵を埋め込む，A・B は不適切。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0148",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "複数のグループに属すと，優先順位の値が最も小さいグループのロールが cognito:preferred_role に入り，それが使われる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0149",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "拡張フローの認証情報の期間は固定で指定できず，基本フローの AssumeRoleWithWebIdentity なら DurationSeconds を指定できる。D にはその引数がない，A・B は効かない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0150",
+    "answer": [
+      "B",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "aud で ID プールを限定し（C），amr で authenticated を確認する（B）のが Cognito の信頼ポリシーの形。A・D・E は該当しない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0151",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "長期のアクセスキーの呼び出しには MFA の情報がないので，get-session-token に MFA を付けて一時的な認証情報を得る。B は自動では付かない，C は要件に反する，D は変わらない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0152",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "BoolIfExists はキーがないとき条件を真とみなすので，長期キー（キーなし）も MFA なしの一時認証情報（false）も拒否される。MFA 付きは true で拒否されない。IfExists は Deny で使える。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0153",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "全員に必須で SMS を避けるなら MFA を必須にして TOTP を有効にする。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0154",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "認可スコープを設定したメソッドはアクセストークン（scope を含む）で検証され，ID トークンでは401。B・C・D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0155",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "更新トークンのローテーションを有効にすると REFRESH_TOKEN_AUTH は使えず，GetTokensFromRefreshToken（またはトークンエンドポイント）を使う（公式の文書で確認）。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0156",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ヘッダーとクエリ文字列の両方を使うのは REQUEST タイプで，ID ソースがキャッシュのキーになる。B・C・D はクエリ文字列を扱えないか要件に合わない（TOKEN の TTL の上限は3600秒）。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0157",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "ユーザー自身はアクセストークンで GlobalSignOut（C），管理者は AWS 認証情報で AdminUserGlobalSignOut（E）。A・D は他の端末を止めない，B は無関係。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0158",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "API キーは認可に使わず，Cognito オーソライザーか IAM 認可（SigV4）で制御するのが推奨。A・B・D は認可にならない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0159",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "CLI は環境変数を共有認証情報ファイルより先に使う。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0160",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "アプリのコードの権限はタスクロール。実行ロールは ECR からの取得とログ送信用。C は長期のキー，D は ECS 自体のため。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0161",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Identity Center があるなら aws configure sso と aws sso login で一時的な認証情報を使う。A・B・C は長期のキーで不適切。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0162",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Pod ごとに権限を分け，OIDC プロバイダーの管理も不要なのは EKS Pod Identity。D の IRSA は OIDC プロバイダーが要る，A はノード全体，C は長期のキー。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0163",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "オンプレミスで証明書を使って一時的な認証情報を得るのは IAM Roles Anywhere。B は長期のキーが残る，A は用途違い，D は EC2 だけ。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0164",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "sts get-caller-identity は権限なしで今の認証情報の ARN を返す。B は一覧だけ，C・D は権限が要る。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0165",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "CLI の公式の優先順位はコマンドラインのオプション→環境変数→ロールの引き受け→Web ID でのロール引き受け→IAM Identity Center→認証情報ファイル→…→設定ファイル→コンテナ→EC2 の順なので，環境変数と assume role が先。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0166",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "aws s3 presign の --expires-in の既定は3600秒，最大604800秒（7日）。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0167",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "一時的な認証情報で署名した URL は，その認証情報の期限が切れると使えなくなる（Lambda の実行ロールの認証情報は6時間より短い）。A・C・D は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0168",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "署名付き URL は署名者の権限で評価されるので，app-signer に GetObject がないか，バケットポリシーで拒否されている。A は GET には不要，B は不要，C は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0169",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ブラウザのフォームから直接，プレフィックスとサイズを制限するのは POST ポリシー（starts-with と content-length-range）。A はクライアント側の確認で強制できない，B・C は不適切。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0170",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "多数のファイルで URL を変えたくないなら署名付き Cookie。B は URL の書き換えが要る，C は CloudFront を通らない，D は会員の判定にならない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0171",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "開始日時と IP の制限は缶詰ポリシーではできず，カスタムポリシーの DateGreaterThan（C）と IpAddress（E）を使う。D のバケットポリシーでは CloudFront の IP しか見えない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0172",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "信頼されたキーグループは IAM で管理でき，ルートユーザーが要らないので推奨。B はルートユーザーが要る，C・D は署名に使えない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0173",
+    "answer": [
+      "C",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "署名に使ったキーを無効にすると期限前でも使えなくなり（C），期限内なら何度でも使える（D）。A は誤り，B は開始済みの転送は続く，E は S3 は発行を記録しない（署名はローカルで作られる）。",
+    "concerns": []
+  }
+]

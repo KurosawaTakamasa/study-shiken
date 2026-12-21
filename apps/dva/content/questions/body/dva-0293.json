@@ -1,0 +1,16 @@
+{
+  "id": "dva-0293",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "sam local start-api（ローカルテスト）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は sam local start-api でローカルにAPIを起動し，ブラウザから http://127.0.0.1:3000 にアクセスして動作確認をしています。関数コード（Python）を直したときは再起動しなくても反映されていましたが，template.yaml に新しいパス /orders のイベントを追加したところ，/orders へのアクセスが反映されません。.aws-sam ディレクトリは使っていません。最も適切な対応はどれですか。",
+  "choices": [
+    "ファイルを保存し直せば，テンプレートの変更も自動で反映されるので待つだけでよい。",
+    "sam local start-api をいったん停止して，もう一度起動する。",
+    "--warm-containers eager を付けて起動中のプロセスに設定を追加する。",
+    "sam deploy でクラウドにデプロイしないと，ローカルのAPIにもルートは追加されない。"
+  ],
+  "answerCount": 1
+}

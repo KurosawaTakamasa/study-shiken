@@ -1,0 +1,16 @@
+{
+  "id": "dva-0438",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "イベントソースマッピング（バッチウィンドウ・バッチサイズ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Amazon SQS 標準キューをイベントソースとする AWS Lambda 関数が，1 回の呼び出しで 1～2 件しかメッセージを受け取っておらず，呼び出し回数が非常に多くなっています。処理には数秒の遅れが許容されます。1 回の呼び出しでより多くのメッセージをまとめて処理したいと考えています。最も適切な設定はどれですか。",
+  "choices": [
+    "バッチサイズを 100，MaximumBatchingWindowInSeconds を 10 秒にし，可視性タイムアウトも見直す。",
+    "バッチサイズを 100 にし，MaximumBatchingWindowInSeconds は 0 秒のままにする。",
+    "関数の予約済み同時実行を 1 に設定して，メッセージがたまるのを待つ。",
+    "キューの DelaySeconds を 60 秒に設定して，メッセージをまとめて配信させる。"
+  ],
+  "answerCount": 1
+}

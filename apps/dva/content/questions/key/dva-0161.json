@@ -1,0 +1,100 @@
+{
+  "id": "dva-0161",
+  "answer": [
+    "D"
+  ],
+  "explanation": "aws configure sso を実行すると，~/.aws/config に sso-session セクション（開始URLとリージョン）と，アカウントIDとロール名を持つプロファイルが作成されます。aws sso login でサインインすると，トークンが ~/.aws/sso/cache にキャッシュされ，CLI は一時的な認証情報を取得します。作業後は aws sso logout でキャッシュを削除できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "aws configure sso を実行すると，~/.aws/config に sso-session セクション（開始URLとリージョン）と，アカウントIDとロール名を持つプロファイルが作成されます。aws sso login でサインインすると，トークンが ~/.aws/sso/cache にキャッシュされ，CLI は一時的な認証情報を取得します。作業後は aws sso logout でキャッシュを削除できます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "セクション",
+        "主な設定",
+        "役割"
+      ],
+      "rows": [
+        [
+          "[sso-session my-sso]",
+          "sso_start_url, sso_region",
+          "サインイン先の情報"
+        ],
+        [
+          "[profile dev]",
+          "sso_session, sso_account_id, sso_role_name",
+          "どのアカウントのどのロールを使うか"
+        ]
+      ],
+      "caption": "~/.aws/config の設定例"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（IAMユーザーのアクセスキーを開発者ごと…）",
+          "×",
+          "長期的なアクセスキーをなくすという要件を満たしません。"
+        ],
+        [
+          "B（ルートユーザーのアクセスキーを作成し，M…）",
+          "×",
+          "ルートユーザーのアクセスキーは作成しないことがベストプラクティスです。"
+        ],
+        [
+          "C（開発者全員で共有のIAMユーザーを1つ作…）",
+          "×",
+          "共有の長期キーは誰が操作したか追跡できず，漏えいリスクも高い最悪の方法です。"
+        ],
+        [
+          "D（aws configure sso でプ…）",
+          "◯",
+          "CLI は Identity Center 経由で短期の認証情報を取得し，セッションが有効な間は自動的に更新します。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "IAM Identity Center は，複数のAWSアカウントへのアクセスを一元管理するサービスです。権限は「許可セット」で管理します。"
+    },
+    {
+      "t": "point",
+      "text": "人がCLIを使うときは IAM Identity Center（aws sso login）で一時認証情報を使い，アクセスキーを保存しない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "長期的なアクセスキーをなくすという要件を満たしません。"
+    ],
+    [
+      "B",
+      "ルートユーザーのアクセスキーは作成しないことがベストプラクティスです。"
+    ],
+    [
+      "C",
+      "共有の長期キーは誰が操作したか追跡できず，漏えいリスクも高い最悪の方法です。"
+    ],
+    [
+      "D",
+      "CLI は Identity Center 経由で短期の認証情報を取得し，セッションが有効な間は自動的に更新します。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html"
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "id": "dva-0237",
+  "answer": [
+    "A"
+  ],
+  "explanation": "RDS の ManageMasterUserPassword を有効にすると，RDS がマスターユーザーのパスワードを生成して Secrets Manager のシークレットとして管理し，デフォルトで7日ごとに自動ローテーションします（スケジュールは変更可能）。アプリケーションは接続時にシークレットから認証情報を取得します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "RDS の ManageMasterUserPassword を有効にすると，RDS がマスターユーザーのパスワードを生成して Secrets Manager のシークレットとして管理し，デフォルトで7日ごとに自動ローテーションします（スケジュールは変更可能）。アプリケーションは接続時にシークレットから認証情報を取得します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0237.svg",
+      "alt": "図：［作成：RDS（ManageMasterUserPassword） →（パスワードを生成して保存）→ Secrets Manager シークレット］／［利用：アプリ →（GetSecretValue）→ Secrets Manager →（取得した認証情報）→ RDS に接続］",
+      "caption": "RDS 管理のマスターユーザーパスワード"
+    },
+    {
+      "t": "table",
+      "head": [
+        "方法",
+        "パスワード生成",
+        "ローテーション",
+        "運用負荷"
+      ],
+      "rows": [
+        [
+          "ManageMasterUserPassword（RDS＋Secrets Manager）",
+          "RDS が自動生成",
+          "自動（デフォルト7日ごと）",
+          "低い"
+        ],
+        [
+          "Parameter Store＋自作 Lambda",
+          "自作",
+          "自作",
+          "高い"
+        ],
+        [
+          "テンプレートに直接記述",
+          "人が決める",
+          "手動",
+          "高い（漏えいリスクも）"
+        ]
+      ],
+      "caption": "マスターユーザーパスワードの管理方法"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（DB インスタンスの作成時に Manag…）",
+          "◯",
+          "RDS がパスワードを生成して Secrets Manager で管理し，デフォルトで7日ごとに自動ローテーションする。"
+        ],
+        [
+          "B（CloudFormation テンプレー…）",
+          "×",
+          "テンプレートにパスワードが平文で残り，ローテーションも手動になる。"
+        ],
+        [
+          "C（Parameter Store の Se…）",
+          "×",
+          "実現はできるが，ローテーションの仕組みを自作・保守する必要があり運用負荷が高い。"
+        ],
+        [
+          "D（Lambda 関数の環境変数にパスワード…）",
+          "×",
+          "パスワードの生成・ローテーションの仕組みがなく，人の目にも触れやすい。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "CloudFormation でパスワードを扱う場合は，{{resolve:secretsmanager:...}} の動的参照を使うとテンプレートにパスワードを書かずに済みます。バージョンを指定しない参照にすると，ローテーション後も最新の値（AWSCURRENT）が使われます。"
+    },
+    {
+      "t": "point",
+      "text": "RDS のマスターパスワードは ManageMasterUserPassword で Secrets Manager に任せるのが最も手軽（デフォルト7日ごとにローテーション）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "RDS がパスワードを生成して Secrets Manager で管理し，デフォルトで7日ごとに自動ローテーションする。"
+    ],
+    [
+      "B",
+      "テンプレートにパスワードが平文で残り，ローテーションも手動になる。"
+    ],
+    [
+      "C",
+      "実現はできるが，ローテーションの仕組みを自作・保守する必要があり運用負荷が高い。"
+    ],
+    [
+      "D",
+      "パスワードの生成・ローテーションの仕組みがなく，人の目にも触れやすい。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html",
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references-secretsmanager.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0408",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "CloudWatchアラーム（欠落データの処理）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "夜間はほとんどリクエストがないバッチ用APIで，カスタムメトリクス FailedJobs（失敗したジョブがあるときだけ値を発行）にCloudWatchアラームを設定しました。夜間はデータが発行されない時間帯が続き，アラームが頻繁にINSUFFICIENT_DATAになって運用担当者が混乱しています。データがない期間は正常とみなしたいと考えています。最も適切な設定はどれですか。",
+  "choices": [
+    "欠落データの処理を missing（既定値）のままにし，評価期間を長くする。",
+    "欠落データの処理（TreatMissingData）を notBreaching にする。",
+    "メトリクスを高解像度に変更する。",
+    "欠落データの処理を breaching にする。"
+  ],
+  "answerCount": 1
+}

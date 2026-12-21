@@ -1,0 +1,16 @@
+{
+  "id": "dva-0349",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "ロールバックトリガー（CloudWatch アラーム）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は CloudFormation でアプリケーションのスタックを更新しています。更新の完了後もしばらくエラー率を監視し，CloudWatch アラームが ALARM 状態になったら自動的に更新前の状態に戻したいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "スタックの更新時にロールバックトリガーとして CloudWatch アラームを指定し，モニタリング時間を設定する。",
+    "スタック作成時に --disable-rollback を指定する。",
+    "スタックポリシーで Update:* を Deny にする。",
+    "アラームのアクションで Lambda 関数を呼び，delete-stack を実行する。"
+  ],
+  "answerCount": 1
+}

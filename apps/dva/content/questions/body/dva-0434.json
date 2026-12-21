@@ -1,0 +1,17 @@
+{
+  "id": "dva-0434",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "バッチ処理（API呼び出しの削減）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "アプリケーションは Amazon SQS にメッセージを 1 件ずつ SendMessage で送り，受信側も 1 件ずつ受信・削除しています。メッセージは 1 件あたり数 KB です。API 呼び出しの回数を減らしてコストとスループットを改善したいと考えています。有効な方法はどれですか。（2つ選択）",
+  "choices": [
+    "SendMessageBatch で 100 件ずつまとめて送信する。",
+    "キューの可視性タイムアウトを 12 時間にして，受信の回数を減らす。",
+    "受信側で MaxNumberOfMessages を 10 にして受信し，処理済みのメッセージを DeleteMessageBatch でまとめて削除する。",
+    "SQS をやめて，すべてのメッセージを Amazon SNS トピックに直接発行する。",
+    "送信側で SendMessageBatch を使い，最大 10 件のメッセージ（合計 1 MiB 以内）をまとめて送る。"
+  ],
+  "answerCount": 2
+}

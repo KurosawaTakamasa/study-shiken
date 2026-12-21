@@ -1,0 +1,111 @@
+{
+  "id": "dva-0090",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Lambda は，関数が自分を呼び出すサービス（SQS，SNS，S3，EventBridge のカスタムイベントバス，Lambda）に書き込むことで起きる無限ループを検出します。同じきっかけの連鎖が約 16 回に達すると次の呼び出しを止め，RecursiveInvocationsDropped メトリクスを出します。意図的な再帰が必要な場合は PutFunctionRecursionConfig で Allow に変更できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Lambda は，関数が自分を呼び出すサービス（SQS，SNS，S3，EventBridge のカスタムイベントバス，Lambda）に書き込むことで起きる無限ループを検出します。同じきっかけの連鎖が約 16 回に達すると次の呼び出しを止め，RecursiveInvocationsDropped メトリクスを出します。意図的な再帰が必要な場合は PutFunctionRecursionConfig で Allow に変更できます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0090.svg",
+      "alt": "図：［誤った実装：SQS キュー A →（イベントソースマッピング）→ Lambda 関数 →（SendMessage（同じキュー））→ SQS キュー A］",
+      "caption": "意図しない再帰ループ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "内容"
+      ],
+      "rows": [
+        [
+          "検出対象",
+          "Lambda，SQS，S3，SNS，EventBridge カスタムイベントバス"
+        ],
+        [
+          "止めるタイミング",
+          "同じ連鎖で約 16 回"
+        ],
+        [
+          "通知",
+          "RecursiveInvocationsDropped メトリクス，Health Dashboard，メール"
+        ],
+        [
+          "無効化",
+          "PutFunctionRecursionConfig（Allow／Terminate）"
+        ]
+      ],
+      "caption": "再帰ループ検出のまとめ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（キュー A のメッセージ保持期間が切れた…）",
+          "×",
+          "メッセージの保持期間とは関係なく，Lambda の再帰ループ検出が働いています。"
+        ],
+        [
+          "B（Lambda の再帰ループ検出により，同…）",
+          "◯",
+          "止められたメッセージは，キュー側のリドライブポリシーで DLQ に移せます。"
+        ],
+        [
+          "C（アカウントの同時実行数の上限に達したため…）",
+          "×",
+          "スロットリングでは RecursiveInvocationsDropped は記録されません。"
+        ],
+        [
+          "D（この機能を使うには X-Ray のアクテ…）",
+          "×",
+          "再帰ループ検出はデフォルトで有効で，X-Ray のアクティブトレースを有効にする必要はありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "ループを見つけたら，予約済み同時実行数を 0 にして止め，トリガーを無効にし，書き込み先と読み取り元が同じにならないようコードを直します。DynamoDB を挟むループは検出の対象外です。"
+    },
+    {
+      "t": "point",
+      "text": "Lambda は SQS／SNS／S3 などを介した再帰ループを約 16 回で止める。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "メッセージの保持期間とは関係なく，Lambda の再帰ループ検出が働いています。"
+    ],
+    [
+      "B",
+      "止められたメッセージは，キュー側のリドライブポリシーで DLQ に移せます。"
+    ],
+    [
+      "C",
+      "スロットリングでは RecursiveInvocationsDropped は記録されません。"
+    ],
+    [
+      "D",
+      "再帰ループ検出はデフォルトで有効で，X-Ray のアクティブトレースを有効にする必要はありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html"
+    ]
+  }
+}

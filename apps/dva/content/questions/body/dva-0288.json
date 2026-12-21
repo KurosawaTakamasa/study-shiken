@@ -1,0 +1,16 @@
+{
+  "id": "dva-0288",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "デプロイとステージ（呼び出しURL）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は Amazon API Gateway の REST API に新しいリソース /orders と GET メソッドを追加し，Lambda 統合を設定した。コンソールのテスト機能では正常に動作したが，https://abc123.execute-api.ap-northeast-1.amazonaws.com/prod/orders を呼び出すと，/orders が存在しないかのようなエラーになる。最も適切な対応はどれですか。",
+  "choices": [
+    "API の新しいデプロイを作成し，prod ステージに関連付ける。",
+    "URL からステージ名を取り除き，https://abc123.execute-api.ap-northeast-1.amazonaws.com/orders を呼び出す。",
+    "変更が全リージョンに伝わるまで数時間待つ。",
+    "Lambda 関数の実行ロールに apigateway:GET を許可する。"
+  ],
+  "answerCount": 1
+}

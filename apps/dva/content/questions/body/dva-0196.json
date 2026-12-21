@@ -1,0 +1,17 @@
+{
+  "id": "dva-0196",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "AssumeRole（一時的な認証情報）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は AWS SDK で STS の AssumeRole を呼び出し，返された値を使って別のSDKクライアントを作成しようとしています。AssumeRole のレスポンスに含まれるものはどれですか。（2つ選択）",
+  "choices": [
+    "ロールのアクセス許可の境界ポリシーのJSON",
+    "ロールを引き受けるためのコンソールのパスワード",
+    "Amazon Cognito の更新トークン（RefreshToken）",
+    "認証情報の有効期限（Expiration）",
+    "セッショントークン（SessionToken）"
+  ],
+  "answerCount": 2
+}

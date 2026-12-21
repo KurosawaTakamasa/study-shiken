@@ -1,0 +1,16 @@
+{
+  "id": "dva-0238",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "IAMポリシー（最小権限）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は，Lambda関数からAmazon BedrockのConverse API（ストリーミングなし）を使い，us-east-1 の特定の基盤モデル1つだけを呼び出すアプリケーションを作成しています。Lambda関数の実行ロールに付与するポリシーとして，最小権限の原則を満たすものはどれですか。",
+  "choices": [
+    "Action に bedrock:InvokeModel，Resource に対象の foundation-model の ARN を指定した Allow。",
+    "AWS管理ポリシー AmazonBedrockFullAccess を実行ロールにアタッチする。",
+    "Action に bedrock:InvokeModelWithResponseStream だけ，Resource に対象モデルのARNを指定する。",
+    "Action に bedrock:ApplyGuardrail，Resource に \"*\" を指定する。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,107 @@
+{
+  "id": "dva-0382",
+  "answer": [
+    "A"
+  ],
+  "explanation": "EC2/オンプレミスのデプロイでは，CodeDeploy エージェントがインスタンス上でフックのスクリプトを実行し，その出力をデプロイごとの scripts.log に記録します。エージェント自体の動作は codedeploy-agent.log，デプロイ全体の記録は codedeploy-agent-deployments.log で確認できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "EC2/オンプレミスのデプロイでは，CodeDeploy エージェントがインスタンス上でフックのスクリプトを実行し，その出力をデプロイごとの scripts.log に記録します。エージェント自体の動作は codedeploy-agent.log，デプロイ全体の記録は codedeploy-agent-deployments.log で確認できます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0382.svg",
+      "alt": "図：［デプロイ：CodeDeploy →（指示）→ CodeDeploy エージェント →（実行）→ AfterInstall スクリプト →（出力を記録）→ scripts.log］",
+      "caption": "スクリプトの出力の行き先"
+    },
+    {
+      "t": "table",
+      "head": [
+        "ログ",
+        "パス"
+      ],
+      "rows": [
+        [
+          "エージェントのログ",
+          "/var/log/aws/codedeploy-agent/codedeploy-agent.log"
+        ],
+        [
+          "デプロイのログ",
+          "/opt/codedeploy-agent/deployment-root/deployment-logs/codedeploy-agent-deployments.log"
+        ],
+        [
+          "スクリプトのログ（デプロイごと）",
+          "/opt/codedeploy-agent/deployment-root/デプロイグループ ID/デプロイ ID/logs/scripts.log"
+        ]
+      ],
+      "caption": "CodeDeploy のログファイル（Amazon Linux など）"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（インスタンスの CodeDeploy エ…）",
+          "◯",
+          "デプロイごとのスクリプトのログで，フックのスクリプトの出力を確認できます。"
+        ],
+        [
+          "B（インスタンスの /var/log/clo…）",
+          "×",
+          "インスタンス起動時のユーザーデータなどの出力で，CodeDeploy のライフサイクルフックのスクリプトの出力ではありません。"
+        ],
+        [
+          "C（AWS CloudTrail のイベント…）",
+          "×",
+          "API の呼び出し履歴で，インスタンス内で実行したスクリプトの出力は記録されません。"
+        ],
+        [
+          "D（AWS CodeBuild のビルドプロ…）",
+          "×",
+          "ビルドの実行ログで，デプロイ先のインスタンスで動いたスクリプトの出力ではありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "CodeDeploy エージェントは，デプロイ先のインスタンスにインストールして動かすソフトウェアで，AppSpec ファイルに書かれたフックのスクリプトを実行します。"
+    },
+    {
+      "t": "point",
+      "text": "フックのスクリプトの出力は deployment-root の下のデプロイごとの scripts.log。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "デプロイごとのスクリプトのログで，フックのスクリプトの出力を確認できます。"
+    ],
+    [
+      "B",
+      "インスタンス起動時のユーザーデータなどの出力で，CodeDeploy のライフサイクルフックのスクリプトの出力ではありません。"
+    ],
+    [
+      "C",
+      "API の呼び出し履歴で，インスタンス内で実行したスクリプトの出力は記録されません。"
+    ],
+    [
+      "D",
+      "ビルドの実行ログで，デプロイ先のインスタンスで動いたスクリプトの出力ではありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-view-logs.html"
+    ]
+  }
+}

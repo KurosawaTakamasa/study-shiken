@@ -1,0 +1,16 @@
+{
+  "id": "dva-0290",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "既定エンドポイントの無効化（カスタムドメイン名）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は REST API をカスタムドメイン名 api.example.com で公開している。クライアントには必ずカスタムドメイン名経由で呼び出させたいが，既定の https://API ID.execute-api.ap-northeast-1.amazonaws.com/... を直接呼び出しているクライアントが見つかった。既定のエンドポイントからの呼び出しを止める方法として最も適切なものはどれですか。",
+  "choices": [
+    "disableExecuteApiEndpoint を true にする。この設定は保存した時点で全ステージに即時反映されるので，再デプロイは不要である。",
+    "カスタムドメイン名のベースパスマッピングを削除する。",
+    "prod ステージを削除して作り直す。",
+    "API の設定で既定のエンドポイントを無効（disableExecuteApiEndpoint を true）にし，API を再デプロイする。"
+  ],
+  "answerCount": 1
+}

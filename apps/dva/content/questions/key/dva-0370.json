@@ -1,0 +1,121 @@
+{
+  "id": "dva-0370",
+  "answer": [
+    "B",
+    "E"
+  ],
+  "explanation": "処理の遅れは「どれだけ古いメッセージが残っているか」と「どれだけのメッセージが待っているか」で判断します。ApproximateAgeOfOldestMessage と ApproximateNumberOfMessagesVisible が増え続けていれば，ワーカーの台数を増やすなど処理能力を上げる必要があります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "処理の遅れは「どれだけ古いメッセージが残っているか」と「どれだけのメッセージが待っているか」で判断します。ApproximateAgeOfOldestMessage と ApproximateNumberOfMessagesVisible が増え続けていれば，ワーカーの台数を増やすなど処理能力を上げる必要があります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0370.svg",
+      "alt": "図：［流れ：送信 → Visible（待機） →（ワーカーが受信）→ NotVisible（処理中） →（処理成功）→ 削除］",
+      "caption": "メッセージの状態"
+    },
+    {
+      "t": "table",
+      "head": [
+        "メトリクス",
+        "意味"
+      ],
+      "rows": [
+        [
+          "ApproximateAgeOfOldestMessage",
+          "未処理の最も古いメッセージの経過時間（秒）"
+        ],
+        [
+          "ApproximateNumberOfMessagesVisible",
+          "取得して処理できるメッセージ数"
+        ],
+        [
+          "ApproximateNumberOfMessagesNotVisible",
+          "受信済みで未削除の処理中メッセージ数"
+        ],
+        [
+          "NumberOfMessagesReceived",
+          "ReceiveMessage で返されたメッセージ数"
+        ]
+      ],
+      "caption": "SQS の主なメトリクス"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Lambda の IteratorAge）",
+          "×",
+          "ストリーム（Kinesis や DynamoDB Streams）を読む Lambda のメトリクスで，SQS と EC2 ワーカーの構成には当てはまりません。"
+        ],
+        [
+          "B（ApproximateNumberOfM…）",
+          "◯",
+          "取得して処理できる状態で待っているメッセージ数で，増え続けていれば滞留していると分かります。"
+        ],
+        [
+          "C（NumberOfMessagesRece…）",
+          "×",
+          "ReceiveMessage で返されたメッセージ数で，可視性タイムアウト後に戻った分も含むため，遅れの判断には向きません。"
+        ],
+        [
+          "D（ApproximateNumberOfM…）",
+          "×",
+          "受信済みでまだ削除されていない処理中のメッセージ数で，これだけでは待ち行列の長さは分かりません。"
+        ],
+        [
+          "E（ApproximateAgeOfOlde…）",
+          "◯",
+          "まだ処理されていない最も古いメッセージの経過時間で，増え続けていれば処理が遅れていると分かります。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "SQS のメッセージは「受信可能（Visible）」「処理中で見えない（NotVisible）」の状態を行き来します。処理が終わって削除されるとキューから消えます。"
+    },
+    {
+      "t": "point",
+      "text": "SQS の滞留は ApproximateAgeOfOldestMessage と ApproximateNumberOfMessagesVisible で見る。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ストリーム（Kinesis や DynamoDB Streams）を読む Lambda のメトリクスで，SQS と EC2 ワーカーの構成には当てはまりません。"
+    ],
+    [
+      "B",
+      "取得して処理できる状態で待っているメッセージ数で，増え続けていれば滞留していると分かります。"
+    ],
+    [
+      "C",
+      "ReceiveMessage で返されたメッセージ数で，可視性タイムアウト後に戻った分も含むため，遅れの判断には向きません。"
+    ],
+    [
+      "D",
+      "受信済みでまだ削除されていない処理中のメッセージ数で，これだけでは待ち行列の長さは分かりません。"
+    ],
+    [
+      "E",
+      "まだ処理されていない最も古いメッセージの経過時間で，増え続けていれば処理が遅れていると分かります。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html"
+    ]
+  }
+}

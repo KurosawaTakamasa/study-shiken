@@ -1,0 +1,107 @@
+{
+  "id": "dva-0278",
+  "answer": [
+    "D"
+  ],
+  "explanation": "接続を使うソースアクションの出力アーティファクト形式は，既定の CODE_ZIP と CODEBUILD_CLONE_REF（完全クローン）から選べます。CODE_ZIP はトリガーになったコミットの内容の ZIP で，どの後続アクションでも使えます。CODEBUILD_CLONE_REF はリポジトリへの参照を含む JSON を出力し，後続の CodeBuild が Git コマンドを直接実行できるようになりますが，CodeBuild アクション専用です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "接続を使うソースアクションの出力アーティファクト形式は，既定の CODE_ZIP と CODEBUILD_CLONE_REF（完全クローン）から選べます。CODE_ZIP はトリガーになったコミットの内容の ZIP で，どの後続アクションでも使えます。CODEBUILD_CLONE_REF はリポジトリへの参照を含む JSON を出力し，後続の CodeBuild が Git コマンドを直接実行できるようになりますが，CodeBuild アクション専用です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0278.svg",
+      "alt": "図：［流れ：GitHub →（接続経由で検出）→ ソースアクション →（CODEBUILD_CLONE_REF）→ CodeBuild →（リポジトリをクローン）→ git describe --tags］",
+      "caption": "完全クローンを使うビルド"
+    },
+    {
+      "t": "table",
+      "head": [
+        "形式",
+        "中身",
+        "使える後続アクション"
+      ],
+      "rows": [
+        [
+          "CODE_ZIP（既定）",
+          "コミット時点のファイルの ZIP（Git の履歴なし）",
+          "どのアクションでも可"
+        ],
+        [
+          "CODEBUILD_CLONE_REF",
+          "リポジトリへの参照（JSON）。CodeBuild がクローンする",
+          "CodeBuild アクションのみ"
+        ]
+      ],
+      "caption": "ソースアクションの出力アーティファクト形式"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（OutputArtifactFormat…）",
+          "×",
+          "CODE_ZIP は指定したコミットのファイルを ZIP にしたもので，git init しても元のリポジトリの履歴やタグは得られない。"
+        ],
+        [
+          "B（OutputArtifactFormat…）",
+          "×",
+          "CODEBUILD_CLONE_REF の出力は後続が CodeBuild アクションの場合にだけ使える。ほかのアクションに渡すとエラーになる。"
+        ],
+        [
+          "C（ソースアクションの DetectChan…）",
+          "×",
+          "DetectChanges は新しいコミットでパイプラインを自動起動するかどうかの設定で，アーティファクトの形式は変わらない。"
+        ],
+        [
+          "D（OutputArtifactFormat…）",
+          "◯",
+          "CODEBUILD_CLONE_REF ではリポジトリへの参照が渡され，CodeBuild がリポジトリをクローンするので Git のメタデータを使えるようになる。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "git describe --tags は直近のタグとそこからのコミット数を表示するコマンドで，Git の履歴（.git）が必要です。CODEBUILD_CLONE_REF を使うときは，パイプラインのサービスロールに接続の UseConnection 権限も必要です。"
+    },
+    {
+      "t": "point",
+      "text": "ビルドで Git の履歴やタグが必要なら，ソースの出力形式を CODEBUILD_CLONE_REF にする（後続は CodeBuild のみ）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "CODE_ZIP は指定したコミットのファイルを ZIP にしたもので，git init しても元のリポジトリの履歴やタグは得られない。"
+    ],
+    [
+      "B",
+      "CODEBUILD_CLONE_REF の出力は後続が CodeBuild アクションの場合にだけ使える。ほかのアクションに渡すとエラーになる。"
+    ],
+    [
+      "C",
+      "DetectChanges は新しいコミットでパイプラインを自動起動するかどうかの設定で，アーティファクトの形式は変わらない。"
+    ],
+    [
+      "D",
+      "CODEBUILD_CLONE_REF ではリポジトリへの参照が渡され，CodeBuild がリポジトリをクローンするので Git のメタデータを使えるようになる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CodestarConnectionSource.html",
+      "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CodeCommit.html"
+    ]
+  }
+}

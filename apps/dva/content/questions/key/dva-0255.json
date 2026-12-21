@@ -1,0 +1,86 @@
+{
+  "id": "dva-0255",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Bedrock Agentsのユーザー確認機能は，指定したアクションを実行する前にエンドユーザーの明示的な同意を求める仕組みです。エージェントは InvokeAgent の応答で，実行しようとしている関数とパラメータを invocationId と共に返し，アプリはユーザーの選択（CONFIRM / DENY）を confirmationState として次の InvokeAgent リクエストで返します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Bedrock Agentsのユーザー確認機能は，指定したアクションを実行する前にエンドユーザーの明示的な同意を求める仕組みです。エージェントは InvokeAgent の応答で，実行しようとしている関数とパラメータを invocationId と共に返し，アプリはユーザーの選択（CONFIRM / DENY）を confirmationState として次の InvokeAgent リクエストで返します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0255.svg",
+      "alt": "図：エージェント →（実行予定の関数とパラメータ）→ アプリ（確認画面） →（CONFIRM / DENY を選択）→ ユーザー →（confirmationState を返送）→ エージェント",
+      "caption": "ユーザー確認の流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（エージェントの指示文（instructi…）",
+          "×",
+          "モデルへの指示は確実に守られる保証がなく，プロンプトインジェクションで上書きされるおそれがあります。"
+        ],
+        [
+          "B（アクショングループの関数でユーザー確認を…）",
+          "◯",
+          "ユーザー確認を有効にすると，関数を実行する前に確認が求められ，CONFIRM なら実行，DENY なら実行されません。"
+        ],
+        [
+          "C（エージェントのアイドルセッションのタイム…）",
+          "×",
+          "セッションの有効時間を短くしても，悪意のある指示による関数の実行は防げません。"
+        ],
+        [
+          "D（振替を実行するLambda関数のタイムア…）",
+          "×",
+          "Lambdaのタイムアウトは処理時間の上限で，実行の承認とは関係ありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "ヒューマンインザループ（human-in-the-loop）とは，AIの処理の途中に人間の判断・承認を挟む設計のことです。"
+    },
+    {
+      "t": "point",
+      "text": "重要な操作の前に人の承認を挟むなら，アクショングループのユーザー確認（requireConfirmation）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "モデルへの指示は確実に守られる保証がなく，プロンプトインジェクションで上書きされるおそれがあります。"
+    ],
+    [
+      "B",
+      "ユーザー確認を有効にすると，関数を実行する前に確認が求められ，CONFIRM なら実行，DENY なら実行されません。"
+    ],
+    [
+      "C",
+      "セッションの有効時間を短くしても，悪意のある指示による関数の実行は防げません。"
+    ],
+    [
+      "D",
+      "Lambdaのタイムアウトは処理時間の上限で，実行の承認とは関係ありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-userconfirmation.html",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-injection.html"
+    ]
+  }
+}

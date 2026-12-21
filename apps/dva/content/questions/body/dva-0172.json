@@ -1,0 +1,16 @@
+{
+  "id": "dva-0172",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "CloudFront署名付きURL（信頼されたキーグループ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発チームは Amazon CloudFront の署名付きURLを導入します。署名用キーの登録やローテーションを CI/CD パイプラインから自動化し，IAMポリシーで操作できる人を制限したいと考えています。また，ルートユーザーの使用は避けたいです。署名者として設定すべきものはどれですか。",
+  "choices": [
+    "公開鍵を CloudFront に登録して信頼されたキーグループを作り，キャッシュ動作に設定する",
+    "ルートユーザーで作成した CloudFront キーペアを，信頼された署名者として設定する",
+    "AWS Certificate Manager のSSL/TLS証明書の秘密鍵で署名する",
+    "IAMユーザーのアクセスキーを CloudFront に登録する"
+  ],
+  "answerCount": 1
+}

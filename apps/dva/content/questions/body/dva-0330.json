@@ -1,0 +1,16 @@
+{
+  "id": "dva-0330",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "変更セット（CloudFormation デプロイアクション）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "チームは CodePipeline で CloudFormation スタックを更新しています。本番環境では，どのリソースが変更・置き換えされるかをレビュー担当者が確認し，承認してから反映したいと考えています。パイプラインの構成として最も適切なものはどれですか。",
+  "choices": [
+    "ActionMode を CREATE_UPDATE にし，その後ろに手動承認アクションを置く。",
+    "CHANGE_SET_REPLACE で変更セットを作成し，手動承認のあとに CHANGE_SET_EXECUTE で実行する。",
+    "ActionMode を REPLACE_ON_FAILURE にして，失敗したときだけスタックを作り直す。",
+    "ActionMode を DELETE_ONLY にして古いスタックを削除してから，新しいスタックを作成する。"
+  ],
+  "answerCount": 1
+}

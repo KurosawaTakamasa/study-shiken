@@ -1,0 +1,16 @@
+{
+  "id": "dva-0136",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "並列スキャン（Scan）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "夜間バッチで，数百 GB ある Amazon DynamoDB テーブルの全項目を読み取って Amazon S3 に書き出す処理を自作しています。1 つのワーカーで Scan を順番に実行すると時間がかかりすぎます。複数のワーカーで処理時間を短縮するには，Scan リクエストに何を指定すべきですか。",
+  "choices": [
+    "各ワーカーで，全ワーカー数を TotalSegments に，0 から始まるワーカー番号を Segment に指定する",
+    "各ワーカーで同じ ExclusiveStartKey を指定し，同時に Scan を開始する",
+    "ConsistentRead を true にして，各ワーカーが重複なく読み取れるようにする",
+    "各ワーカーで Limit に異なる値を指定し，読み取り範囲を分割する"
+  ],
+  "answerCount": 1
+}

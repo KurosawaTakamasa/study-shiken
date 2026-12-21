@@ -1,0 +1,16 @@
+{
+  "id": "dva-0161",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "IAM Identity Center（一時的な認証情報）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある会社では，開発者がそれぞれのPCの ~/.aws/credentials にIAMユーザーのアクセスキーを保存して AWS CLI を使っています。会社は AWS IAM Identity Center を導入済みで，長期的なアクセスキーをなくしたいと考えています。開発者の CLI 利用方法として最も適切なものはどれですか。",
+  "choices": [
+    "IAMユーザーのアクセスキーを開発者ごとに作り，90日ごとにローテーションする運用ルールを作る",
+    "ルートユーザーのアクセスキーを作成し，MFAを有効にしたうえで開発に使う",
+    "開発者全員で共有のIAMユーザーを1つ作り，アクセスキーを社内Wikiに掲載する",
+    "aws configure sso でプロファイルを設定し，aws sso login でサインインする"
+  ],
+  "answerCount": 1
+}

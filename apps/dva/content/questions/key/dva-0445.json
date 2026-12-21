@@ -1,0 +1,117 @@
+{
+  "id": "dva-0445",
+  "answer": [
+    "A"
+  ],
+  "explanation": "CloudWatch Contributor Insights は，ログのフィールド（例: IpAddress）をキーにしてコントリビューターを分類し，上位 N 件のコントリビューター，ユニークなコントリビューターの総数，その使用量を時系列で示します。「最も多くのエラーを出している URL」や「最も通信量の多い利用者」のように，システムの性能に影響している相手を見つけるのに使います。ルールは届いたログをリアルタイムで分析します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CloudWatch Contributor Insights は，ログのフィールド（例: IpAddress）をキーにしてコントリビューターを分類し，上位 N 件のコントリビューター，ユニークなコントリビューターの総数，その使用量を時系列で示します。「最も多くのエラーを出している URL」や「最も通信量の多い利用者」のように，システムの性能に影響している相手を見つけるのに使います。ルールは届いたログをリアルタイムで分析します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0445.svg",
+      "alt": "図：［分析：API Gateway →（JSON ログ出力）→ CloudWatch Logs（アクセスログ） →（リアルタイムで評価）→ Contributor Insights ルール →（時系列グラフ）→ 上位 N 件のレポート］",
+      "caption": "Contributor Insights の流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "意味",
+        "この問題での例"
+      ],
+      "rows": [
+        [
+          "LogGroupNames",
+          "分析するロググループ",
+          "API Gateway のアクセスログ"
+        ],
+        [
+          "LogFormat",
+          "JSON または CLF",
+          "JSON"
+        ],
+        [
+          "Keys",
+          "コントリビューターを分ける最大 4 つのフィールド",
+          "$.ip"
+        ],
+        [
+          "AggregateOn",
+          "Count（件数）か Sum（合計）",
+          "Count"
+        ]
+      ],
+      "caption": "Contributor Insights ルールの主な項目"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（アクセスログに Contributor …）",
+          "◯",
+          "Contributor Insights はログのフィールドをキーにして，上位 N 件のコントリビューターとその件数を時系列で示します。値の種類が多い（高カーディナリティ）データの分析に向いています。"
+        ],
+        [
+          "B（メトリクスフィルターでアクセスログ全体の…）",
+          "×",
+          "全体の件数は分かりますが，どの IP アドレスが多いかという内訳とランキングは分かりません。"
+        ],
+        [
+          "C（AWS CloudTrail の管理イベ…）",
+          "×",
+          "CloudTrail は AWS API の操作記録で，REST API に届く利用者のリクエストごとの記録ではありません。"
+        ],
+        [
+          "D（AWS X-Ray のトレースマップで …）",
+          "×",
+          "トレースマップはサービス間の呼び出しとレイテンシーを示すもので，クライアント IP ごとの上位ランキングは表示しません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "ルールでは LogFormat（JSON または CLF），Keys（最大 4 つのフィールド），Filters（最大 4 つ，AND 条件），AggregateOn（Count＝件数 か Sum＝ValueOf で指定した数値の合計）を指定します。料金はルールに一致したログイベントの件数に応じてかかります。"
+    },
+    {
+      "t": "point",
+      "text": "「上位の IP・URL・利用者は誰か」を高カーディナリティのログから見つけるなら CloudWatch Contributor Insights。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Contributor Insights はログのフィールドをキーにして，上位 N 件のコントリビューターとその件数を時系列で示します。値の種類が多い（高カーディナリティ）データの分析に向いています。"
+    ],
+    [
+      "B",
+      "全体の件数は分かりますが，どの IP アドレスが多いかという内訳とランキングは分かりません。"
+    ],
+    [
+      "C",
+      "CloudTrail は AWS API の操作記録で，REST API に届く利用者のリクエストごとの記録ではありません。"
+    ],
+    [
+      "D",
+      "トレースマップはサービス間の呼び出しとレイテンシーを示すもので，クライアント IP ごとの上位ランキングは表示しません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContributorInsights.html",
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContributorInsights-RuleSyntax.html"
+    ]
+  }
+}

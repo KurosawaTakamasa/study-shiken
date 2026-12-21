@@ -1,0 +1,16 @@
+{
+  "id": "dva-0169",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "署名付きPOST（POSTポリシー）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Webアプリで，ユーザーがブラウザのHTMLフォームから直接 Amazon S3 に画像をアップロードできるようにします。アップロード先は uploads/ プレフィックスの下に限定し，ファイルサイズは最大10MiBに制限したいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "PUT 用の署名付きURLを発行し，ブラウザ側のJavaScriptでファイルサイズをチェックする",
+    "Amazon CloudFront の署名付きURLでアップロードを許可する",
+    "バケットをパブリック書き込み可能にし，Lambda で10MiBを超えるファイルを後から削除する",
+    "POST ポリシーの条件に，キーのプレフィックス uploads/ と content-length-range を含める"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0192",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "セッション期間（最大セッション期間）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "データ分析チームは，IAMユーザーの認証情報で AssumeRole を呼び出してロール AnalyticsRole を引き受け，約4時間かかるバッチ処理を実行します。現在は1時間で認証情報が切れて処理が失敗します。ロールの連鎖は行っていません。最も適切な対処はどれですか。",
+  "choices": [
+    "AnalyticsRole の最大セッション期間を4時間以上にし，DurationSeconds に 14400 を指定する",
+    "ロールの信頼ポリシーに aws:MultiFactorAuthAge を追加する",
+    "AssumeRole の DurationSeconds に 14400 を指定するだけでよい。最大セッション期間の設定は関係ない",
+    "GetSessionToken で36時間の認証情報を取得し，それでロールの権限を使う"
+  ],
+  "answerCount": 1
+}

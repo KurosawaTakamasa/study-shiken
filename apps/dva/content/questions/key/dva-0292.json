@@ -1,0 +1,112 @@
+{
+  "id": "dva-0292",
+  "answer": [
+    "A"
+  ],
+  "explanation": "sam local invoke の --env-vars オプションには，関数の論理IDをキーとして環境変数を並べたJSONファイル（または .env ファイル）を渡せます。テンプレートを書き換えずに，ローカル実行のときだけ環境変数の値を差し替えられます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "sam local invoke の --env-vars オプションには，関数の論理IDをキーとして環境変数を並べたJSONファイル（または .env ファイル）を渡せます。テンプレートを書き換えずに，ローカル実行のときだけ環境変数の値を差し替えられます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0292.svg",
+      "alt": "図：［ローカル実行：env.json →（--env-vars）→ sam local invoke →（関数を起動）→ Dockerコンテナ →（TABLE_NAME=dev-items）→ 実行結果（stdout）］",
+      "caption": "--env-vars を使ったローカル実行"
+    },
+    {
+      "t": "table",
+      "head": [
+        "オプション",
+        "指定するもの"
+      ],
+      "rows": [
+        [
+          "--event（-e）",
+          "関数に渡すイベントのJSONファイル（- で標準入力）"
+        ],
+        [
+          "--env-vars（-n）",
+          "環境変数のJSONまたは .env ファイル"
+        ],
+        [
+          "--parameter-overrides",
+          "テンプレートのパラメータの上書き"
+        ],
+        [
+          "--no-event",
+          "空のイベントで実行"
+        ]
+      ],
+      "caption": "sam local invoke のおもなオプション"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（TABLE_NAME を関数の論理 ID…）",
+          "◯",
+          "--env-vars（-n）には関数の論理IDをキーにした環境変数のJSON（または .env）ファイルを渡せるので，テンプレートを変えずに値を差し替えられます。"
+        ],
+        [
+          "B（sam local invoke Get…）",
+          "×",
+          "--event は関数ハンドラーに渡すイベント（event引数）を指定するオプションで，環境変数は設定されません。"
+        ],
+        [
+          "C（テンプレートの値を書き換えて sam d…）",
+          "×",
+          "テンプレートを書き換えずに試すという要件に反します。また，ローカル実行のためにデプロイする必要はありません。"
+        ],
+        [
+          "D（sam local invoke Get…）",
+          "×",
+          "--skip-pull-image はランタイムの最新Dockerイメージの取得を省略するオプションで，環境変数の指定とは関係ありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "sam local invoke は，Dockerを使ってLambdaの実行環境をまねたコンテナをローカルに起動し，関数を1回だけ実行するコマンドです。関数の実行結果は標準出力（stdout）に，ログは標準エラー出力（stderr）に出ます。"
+    },
+    {
+      "t": "point",
+      "text": "ローカル実行で環境変数を差し替えるのは --env-vars，イベント（入力データ）を渡すのは --event と区別する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "--env-vars（-n）には関数の論理IDをキーにした環境変数のJSON（または .env）ファイルを渡せるので，テンプレートを変えずに値を差し替えられます。"
+    ],
+    [
+      "B",
+      "--event は関数ハンドラーに渡すイベント（event引数）を指定するオプションで，環境変数は設定されません。"
+    ],
+    [
+      "C",
+      "テンプレートを書き換えずに試すという要件に反します。また，ローカル実行のためにデプロイする必要はありません。"
+    ],
+    [
+      "D",
+      "--skip-pull-image はランタイムの最新Dockerイメージの取得を省略するオプションで，環境変数の指定とは関係ありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-invoke.html",
+      "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-local-invoke.html"
+    ]
+  }
+}

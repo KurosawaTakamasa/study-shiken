@@ -1,0 +1,127 @@
+{
+  "id": "dva-0392",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Lambdaの高度なログ設定（LoggingConfig）では，ログ形式をJSONにでき，JSON形式のときだけアプリケーションログとシステムログのレベルで絞り込めます。Python 3.8以降の標準 logging ライブラリなど対応する組み込みのログ出力方法なら，コードを書き換えずに timestamp・level・message・requestId を持つJSONになります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Lambdaの高度なログ設定（LoggingConfig）では，ログ形式をJSONにでき，JSON形式のときだけアプリケーションログとシステムログのレベルで絞り込めます。Python 3.8以降の標準 logging ライブラリなど対応する組み込みのログ出力方法なら，コードを書き換えずに timestamp・level・message・requestId を持つJSONになります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0392.svg",
+      "alt": "図：［ログ出力：関数コード（logging） →（logger.info()など）→ Lambda（JSON化・レベル判定） →（設定レベル以上だけ送信）→ CloudWatch Logs］",
+      "caption": "JSON形式とログレベルの流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "レベル",
+        "WARNを選んだとき",
+        "説明"
+      ],
+      "rows": [
+        [
+          "TRACE",
+          "送信しない",
+          "最も詳細"
+        ],
+        [
+          "DEBUG",
+          "送信しない",
+          "開発時の調査用"
+        ],
+        [
+          "INFO",
+          "送信しない",
+          "既定値"
+        ],
+        [
+          "WARN",
+          "送信する",
+          "選んだレベル"
+        ],
+        [
+          "ERROR",
+          "送信する",
+          "より重要"
+        ],
+        [
+          "FATAL",
+          "送信する",
+          "最も重要"
+        ]
+      ],
+      "caption": "アプリケーションログレベル（詳細→簡潔）"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（CloudWatch Logsのサブスク…）",
+          "×",
+          "変換用の関数とロググループが増えて運用負荷が大きく，ログレベルの絞り込みも自前で作ることになります。"
+        ],
+        [
+          "B（関数に独自の環境変数 LOG_FORMA…）",
+          "×",
+          "出力形式はLambdaのログ設定で決まります。独自に作った環境変数を追加してもランタイムの動作は変わりません（Lambdaは設定に応じて AWS_LAMBDA_LOG_FORMAT を自分でセットします）。"
+        ],
+        [
+          "C（関数のログ設定（LoggingConfi…）",
+          "◯",
+          "Lambdaの高度なログ設定でログ形式をJSONにすると，Python 3.8以降の標準 logging ライブラリはコード変更なしでJSONのログを出力し，アプリケーションログレベルで絞り込みもできます。"
+        ],
+        [
+          "D（ロググループの保持期間を1日に短くし，D…）",
+          "×",
+          "保持期間はログの保存期間を決めるだけで，DEBUGログの出力そのものは止まらず，取り込みの料金もかかります。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "構造化ログとは，ログを「キーと値」のJSONなど決まった形式で出すことです。項目名で検索・集計できるので，文字列を目で探すより調査が速くなります。"
+    },
+    {
+      "t": "point",
+      "text": "Lambdaでログを構造化し，レベルで絞るなら「ログ形式=JSON＋アプリケーションログレベル」。レベルの絞り込みはJSON形式が前提。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "変換用の関数とロググループが増えて運用負荷が大きく，ログレベルの絞り込みも自前で作ることになります。"
+    ],
+    [
+      "B",
+      "出力形式はLambdaのログ設定で決まります。独自に作った環境変数を追加してもランタイムの動作は変わりません（Lambdaは設定に応じて AWS_LAMBDA_LOG_FORMAT を自分でセットします）。"
+    ],
+    [
+      "C",
+      "Lambdaの高度なログ設定でログ形式をJSONにすると，Python 3.8以降の標準 logging ライブラリはコード変更なしでJSONのログを出力し，アプリケーションログレベルで絞り込みもできます。"
+    ],
+    [
+      "D",
+      "保持期間はログの保存期間を決めるだけで，DEBUGログの出力そのものは止まらず，取り込みの料金もかかります。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-logformat.html",
+      "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-log-level.html"
+    ]
+  }
+}

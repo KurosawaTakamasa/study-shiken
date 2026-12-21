@@ -1,6 +1,6 @@
 /*
   ================================================================
-  AWS 認定（CLF・SAA・AIB）・G検定・Python 3 実践試験の問題の形式チェック（npm run content:check -w @study-shiken/cert-content -- <clf|saa|aib|gk|pyj> [ID・バッチ名 ...]）
+  AWS 認定（CLF・SAA・AIB）・G検定・Python 3 実践試験の問題の形式チェック（npm run content:check -w @study-shiken/cert-content -- <clf|saa|aib|gk|pyj|dva> [ID・バッチ名 ...]）
   ================================================================
   使い方（リポジトリのいちばん上で）：
     npm run content:check -w @study-shiken/cert-content -- clf              … CLF の全問
@@ -28,7 +28,7 @@ import { SERVICES_CHECKED_ON } from "../src/services";
 const [examArg, ...rest] = process.argv.slice(2);
 const exam = parseExamId(examArg);
 if (!exam) {
-  console.error("試験を clf・saa・aib・gk・pyj のどれかで指定してください（例：npm run content:check -w @study-shiken/cert-content -- clf）");
+  console.error("試験を clf・saa・aib・gk・pyj・dva のどれかで指定してください（例：npm run content:check -w @study-shiken/cert-content -- clf）");
   process.exit(2);
 }
 const spec = getExamSpec(exam);

@@ -1,0 +1,17 @@
+{
+  "id": "dva-0413",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "アクティブトレース（実行ロール）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は，AWS SAMで定義したLambda関数の処理時間の内訳や呼び出し先をAWS X-Rayで確認したいと考えています。CLIやテンプレートで設定する場合に必要な作業はどれですか。（2つ選択）",
+  "choices": [
+    "関数の設定で，X-Rayのサンプリングレートを100%に変更する。",
+    "関数のトレース設定をアクティブ（SAMでは Tracing: Active，CloudFormationでは TracingConfig の Mode: Active）にする。",
+    "実行ロールに xray:PutTraceSegments と xray:PutTelemetryRecords を許可する。",
+    "Lambda関数の実行環境にX-Rayデーモンをインストールするレイヤーを必ず追加する。",
+    "関数をVPCに接続し，X-RayのVPCエンドポイントを作成する。"
+  ],
+  "answerCount": 2
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0443",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "Lambda Insights（システムレベルメトリクス）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は AWS Lambda 関数の性能問題を調査するため，呼び出しごとの CPU 時間，メモリ使用量，ディスク，ネットワークといったシステムレベルのメトリクスと，コールドスタートの発生状況を CloudWatch で確認したいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "AWS CloudTrail のデータイベントを有効にして，Invoke API の呼び出しを記録する。",
+    "Lambda の標準メトリクス（Invocations，Duration，Errors）だけを確認する。",
+    "CloudWatch Lambda Insights を有効にし，Lambda レイヤーとして提供される拡張機能を関数に追加する。",
+    "VPC フローログを有効にして，関数の通信量を確認する。"
+  ],
+  "answerCount": 1
+}

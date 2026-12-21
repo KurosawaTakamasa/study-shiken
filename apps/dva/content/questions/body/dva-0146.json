@@ -1,0 +1,16 @@
+{
+  "id": "dva-0146",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "OIDCフェデレーション（信頼ポリシー）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発チームは GitHub Actions のワークフローから AWS にデプロイしています。現在は GitHub のシークレットにIAMユーザーのアクセスキーを保存していますが，長期的な認証情報を廃止したいと考えています。また，自社の特定リポジトリの main ブランチからのワークフローだけにデプロイを許可したいです。最も適切な方法はどれですか。",
+  "choices": [
+    "信頼ポリシーの Principal に GitHub のIPアドレス範囲を指定したIAMロールを作成する",
+    "IAMユーザーのアクセスキーを毎日自動ローテーションし，GitHub のシークレットを更新する",
+    "GitHub の OIDC プロバイダーをIAMに登録し，sub 条件でリポジトリとブランチを限定したロールを引き受ける",
+    "Amazon Cognito ユーザープールに GitHub のユーザーを登録し，ワークフローからサインインさせる"
+  ],
+  "answerCount": 1
+}

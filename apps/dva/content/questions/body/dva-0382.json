@@ -1,0 +1,16 @@
+{
+  "id": "dva-0382",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "デプロイログ（ライフサイクルフック）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "EC2 インスタンス（Amazon Linux）へのインプレースデプロイが，AfterInstall のスクリプトの失敗（ScriptFailed）で失敗しました。スクリプトが出力した標準出力・標準エラーの内容を確認するには，インスタンス上のどのファイルを見ればよいですか。",
+  "choices": [
+    "インスタンスの CodeDeploy エージェントの logs/scripts.log",
+    "インスタンスの /var/log/cloud-init-output.log",
+    "AWS CloudTrail のイベント履歴の API 呼び出し",
+    "AWS CodeBuild のビルドプロジェクトのビルドログ"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,108 @@
+{
+  "id": "dva-0304",
+  "answer": [
+    "D"
+  ],
+  "explanation": "sam local generate-event は，API GatewayやS3などのサービスがLambdaに渡すイベントの雛形を生成するサブコマンドです。生成したファイルを必要に応じて編集し，sam local invoke の --event で渡すと，本番に近い入力でテストできます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "sam local generate-event は，API GatewayやS3などのサービスがLambdaに渡すイベントの雛形を生成するサブコマンドです。生成したファイルを必要に応じて編集し，sam local invoke の --event で渡すと，本番に近い入力でテストできます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0304.svg",
+      "alt": "図：［手順：sam local generate-event →（apigateway http-api-proxy）→ events/api.json →（値を編集して --event）→ sam local invoke →（stdout）→ 結果を確認］",
+      "caption": "生成したイベントでのローカルテスト"
+    },
+    {
+      "t": "table",
+      "head": [
+        "指定方法",
+        "例"
+      ],
+      "rows": [
+        [
+          "ファイル",
+          "--event events/api.json"
+        ],
+        [
+          "標準入力",
+          "cat events/s3.json | sam local invoke --event - 関数名"
+        ],
+        [
+          "空のイベント",
+          "--no-event"
+        ]
+      ],
+      "caption": "テストイベントの渡し方（sam local invoke）"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（sam local invoke --n…）",
+          "×",
+          "--no-event は空のイベントで実行するオプションで，requestContext などを参照する関数のテストになりません。"
+        ],
+        [
+          "B（AWS CloudTrail のイベント…）",
+          "×",
+          "CloudTrailの記録はAWS APIの呼び出し履歴で，API GatewayがLambdaに渡すイベントの形式とは異なります。"
+        ],
+        [
+          "C（イベントは常に空のJSON {} でよい…）",
+          "×",
+          "API Gatewayから渡されるイベントには決まった構造があり，それを前提とした関数は空のJSONでは正しくテストできません。"
+        ],
+        [
+          "D（sam local generate-e…）",
+          "◯",
+          "sam local generate-event でサービスごとのイベントの雛形を生成でき，--event で関数に渡せます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Lambda関数は，呼び出し元のサービスごとに決まった形のJSON（イベント）を受け取ります。テストではこのJSON（テストイベント，JSONペイロード）を用意することが大切です。"
+    },
+    {
+      "t": "point",
+      "text": "本物に近いテストイベントは sam local generate-event で作り，--event で渡す。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "--no-event は空のイベントで実行するオプションで，requestContext などを参照する関数のテストになりません。"
+    ],
+    [
+      "B",
+      "CloudTrailの記録はAWS APIの呼び出し履歴で，API GatewayがLambdaに渡すイベントの形式とは異なります。"
+    ],
+    [
+      "C",
+      "API Gatewayから渡されるイベントには決まった構造があり，それを前提とした関数は空のJSONでは正しくテストできません。"
+    ],
+    [
+      "D",
+      "sam local generate-event でサービスごとのイベントの雛形を生成でき，--event で関数に渡せます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-invoke.html",
+      "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-local-invoke.html"
+    ]
+  }
+}

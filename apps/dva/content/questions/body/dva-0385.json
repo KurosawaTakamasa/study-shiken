@@ -1,0 +1,16 @@
+{
+  "id": "dva-0385",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "ビルドログ（ビルド環境）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "CodeBuild のビルドで docker build を実行するように buildspec を書きましたが，ビルドログに「Cannot connect to the Docker daemon at unix:/var/run/docker.sock. Is the docker daemon running?」と出力されて失敗しました。最も適切な対処はどれですか。",
+  "choices": [
+    "CodeBuild のサービスロールに Amazon ECR への権限を追加する。",
+    "ビルドプロジェクトの環境で特権モード（Privileged）を有効にする。",
+    "コンピューティングタイプを大きいものに変更する。",
+    "buildspec の runtime-versions に docker を追加する。"
+  ],
+  "answerCount": 1
+}

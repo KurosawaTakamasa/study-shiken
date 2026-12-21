@@ -1,0 +1,16 @@
+{
+  "id": "dva-0053",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "ストリーミング応答（ConverseStream）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "生成AIを使ったチャット画面で，回答が長いと全文が生成されるまで何も表示されず，ユーザーが待たされています。生成された部分から順に画面に表示したいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "Converse APIで全文を受け取ってから，画面側で1文字ずつ表示する",
+    "バッチ推論ジョブで回答を生成する",
+    "ConverseStream APIを使い，届いたテキストの差分を順に画面に表示する",
+    "GetModelInvocationJobを1秒ごとに呼び出して，生成の進み具合を確認する"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0273",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "ECRの認証（docker push）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は AWS CodeBuild でビルドしたコンテナイメージを Amazon ECR のプライベートリポジトリにプッシュしたい。buildspec で docker push を実行すると，認証情報がないというエラーで失敗する。docker push の前に実行するコマンドとして最も適切なものはどれですか。",
+  "choices": [
+    "docker login --username アクセスキーID --password シークレットアクセスキー レジストリ URI",
+    "aws ecr get-login-password | docker login --username AWS --password-stdin レジストリ URI",
+    "docker login --username IAMユーザー名 --password-stdin レジストリ URI（パスワードは以前に保存したトークン）",
+    "aws ecr create-repository を実行する。リポジトリを作り直すと，自動的に docker の認証情報が設定される。"
+  ],
+  "answerCount": 1
+}

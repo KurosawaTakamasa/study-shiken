@@ -1,0 +1,16 @@
+{
+  "id": "dva-0067",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "VPC接続（最小権限）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "VPC 接続の Lambda 関数の実行ロールには，ENI を管理するための EC2 権限（ec2:CreateNetworkInterface など）が付いています。セキュリティ担当者から「関数のコードがこれらの EC2 API を直接呼び出せてしまう」と指摘されました。VPC 接続を維持したまま，関数のコードからの呼び出しだけを防ぐ方法として公式ドキュメントで推奨されているものはどれですか。",
+  "choices": [
+    "実行ロールから EC2 権限をすべて削除する。",
+    "関数のセキュリティグループのアウトバウンドをすべて拒否する。",
+    "条件キー lambda:SourceFunctionArn で，関数からの EC2 API 呼び出しを Deny する。",
+    "関数の環境変数から AWS_ACCESS_KEY_ID を削除して，認証情報を渡さないようにする。"
+  ],
+  "answerCount": 1
+}

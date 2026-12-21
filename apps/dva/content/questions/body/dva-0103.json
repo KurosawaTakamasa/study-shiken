@@ -1,0 +1,16 @@
+{
+  "id": "dva-0103",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "Lambdaプロキシ統合（イベントの構造）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "API Gateway の REST API で，リソース /users/{id} の GET メソッドを Lambda プロキシ統合で Python の関数に接続しました。リクエスト GET /users/123?detail=true を受け取ったとき，関数で id の値 \"123\" を取り出すコードはどれですか。",
+  "choices": [
+    "event['queryStringParameters']['id']",
+    "event['body']['id']",
+    "context.aws_request_id",
+    "event['pathParameters']['id']"
+  ],
+  "answerCount": 1
+}

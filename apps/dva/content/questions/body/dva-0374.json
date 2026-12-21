@@ -1,0 +1,16 @@
+{
+  "id": "dva-0374",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "Logs Insightsクエリ（stats）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "障害の発生時間帯を調べるため，ERROR を含むログの件数を 5 分ごとに集計し，Logs Insights の折れ線グラフで確認したいと考えています。適切なクエリはどれですか。",
+  "choices": [
+    "filter @message like /ERROR/ | sort @timestamp desc | limit 5",
+    "filter @message like /ERROR/ | stats count(*) by @logStream",
+    "filter @message like /ERROR/ | dedup @message",
+    "filter @message like /ERROR/ | stats count(*) by bin(5m)"
+  ],
+  "answerCount": 1
+}

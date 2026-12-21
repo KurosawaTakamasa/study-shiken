@@ -1,0 +1,129 @@
+{
+  "id": "dva-0235",
+  "answer": [
+    "A",
+    "D"
+  ],
+  "explanation": "AWS Parameters and Secrets Lambda Extension は，Parameter Store のパラメータや Secrets Manager のシークレットを取得してキャッシュする Lambda 拡張機能です。レイヤーとして追加し，関数からは localhost:2773 に HTTP で問い合わせます。キャッシュにより API 呼び出しの回数が減り，レイテンシーとコストを抑えられます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS Parameters and Secrets Lambda Extension は，Parameter Store のパラメータや Secrets Manager のシークレットを取得してキャッシュする Lambda 拡張機能です。レイヤーとして追加し，関数からは localhost:2773 に HTTP で問い合わせます。キャッシュにより API 呼び出しの回数が減り，レイテンシーとコストを抑えられます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0235.svg",
+      "alt": "図：［キャッシュあり：関数コード →（HTTP GET＋トークンヘッダー）→ 拡張機能（localhost:2773） →（TTL 内）→ キャッシュから返却］／［キャッシュなし：拡張機能 →（GetSecretValue（実行ロール））→ Secrets Manager →（値を返す）→ キャッシュに保存］",
+      "caption": "拡張機能によるシークレット取得"
+    },
+    {
+      "t": "table",
+      "head": [
+        "環境変数",
+        "内容",
+        "デフォルト"
+      ],
+      "rows": [
+        [
+          "SECRETS_MANAGER_TTL",
+          "シークレットのキャッシュ有効期間（0〜300 秒）",
+          "300"
+        ],
+        [
+          "SSM_PARAMETER_STORE_TTL",
+          "パラメータのキャッシュ有効期間（0〜300 秒）",
+          "300"
+        ],
+        [
+          "PARAMETERS_SECRETS_EXTENSION_HTTP_PORT",
+          "ローカル HTTP サーバーのポート",
+          "2773"
+        ],
+        [
+          "PARAMETERS_SECRETS_EXTENSION_CACHE_ENABLED",
+          "キャッシュの有効/無効",
+          "TRUE"
+        ]
+      ],
+      "caption": "拡張機能の主な環境変数"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（拡張機能は Lambda レイヤーとして…）",
+          "◯",
+          "拡張機能はレイヤーとして追加し，ローカルの HTTP エンドポイント（デフォルトのポート 2773）で値を返す。"
+        ],
+        [
+          "B（拡張機能はシークレットの変更を検知して即…）",
+          "×",
+          "拡張機能は TTL が切れるまで変更を検知・更新しない。頻繁に変わる値は TTL を短く設定する。"
+        ],
+        [
+          "C（拡張機能は独自の認証情報で動作するため，…）",
+          "×",
+          "拡張機能は関数の実行ロールの認証情報を使うため，実行ロールに取得権限（および必要に応じて kms:Decrypt）が必要。"
+        ],
+        [
+          "D（リクエストの X-Aws-Paramet…）",
+          "◯",
+          "リクエストには X-Aws-Parameters-Secrets-Token ヘッダーが必要で，キャッシュの TTL はデフォルト 300 秒（SECRETS_MANAGER_TTL などで変更可）。"
+        ],
+        [
+          "E（キャッシュは同じアカウントのすべての L…）",
+          "×",
+          "キャッシュは Lambda の実行環境ごとに持つ（Lambda Managed Instances では同じ環境内の同時呼び出しで共有）。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Lambda 拡張機能は，関数と同じ実行環境の中で動く補助プログラムです。SECRETS_MANAGER_TTL や SSM_PARAMETER_STORE_TTL（0〜300 秒），ポート番号などは環境変数で設定します。"
+    },
+    {
+      "t": "point",
+      "text": "Parameters and Secrets Lambda Extension：レイヤーで追加，localhost:2773，トークンヘッダー必須，TTL デフォルト 300 秒。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "拡張機能はレイヤーとして追加し，ローカルの HTTP エンドポイント（デフォルトのポート 2773）で値を返す。"
+    ],
+    [
+      "B",
+      "拡張機能は TTL が切れるまで変更を検知・更新しない。頻繁に変わる値は TTL を短く設定する。"
+    ],
+    [
+      "C",
+      "拡張機能は関数の実行ロールの認証情報を使うため，実行ロールに取得権限（および必要に応じて kms:Decrypt）が必要。"
+    ],
+    [
+      "D",
+      "リクエストには X-Aws-Parameters-Secrets-Token ヘッダーが必要で，キャッシュの TTL はデフォルト 300 秒（SECRETS_MANAGER_TTL などで変更可）。"
+    ],
+    [
+      "E",
+      "キャッシュは Lambda の実行環境ごとに持つ（Lambda Managed Instances では同じ環境内の同時呼び出しで共有）。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0078"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-integration-lambda-extensions.html"
+    ]
+  }
+}

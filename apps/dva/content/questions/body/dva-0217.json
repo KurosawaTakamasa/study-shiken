@@ -1,0 +1,16 @@
+{
+  "id": "dva-0217",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "GenerateDataKeyWithoutPlaintext（エンベロープ暗号化）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "あるシステムでは，キー管理用のコンポーネントがあらかじめデータキーを生成して保管し，実際のデータ暗号化は後で別のコンポーネントが行う。キー管理用のコンポーネントには平文のデータキーを一切扱わせたくない。キー管理用のコンポーネントが呼び出すべき API はどれですか。",
+  "choices": [
+    "GenerateDataKey を呼び出し，応答の Plaintext フィールドは保存せずに無視する。",
+    "GenerateRandom で乱数を生成し，それをデータキーとしてそのまま保管する。",
+    "GenerateDataKeyWithoutPlaintext で暗号化されたデータキーだけを取得して保管する。",
+    "暗号化するデータごとに CreateKey で新しい KMS キーを作成する。"
+  ],
+  "answerCount": 1
+}

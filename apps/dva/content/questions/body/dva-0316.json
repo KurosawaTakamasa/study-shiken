@@ -1,0 +1,16 @@
+{
+  "id": "dva-0316",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "バグ修正スペック（回帰テスト）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者はKiroのバグ修正スペック（Bugfix Spec）で，割引計算のバグを直そうとしています。修正によって「会員でない利用者の料金計算は今までどおり」であることが壊れないよう，Kiroに回帰を防ぐテストを作らせたいと考えています。この内容は bugfix.md のどのセクションに書くべきですか。",
+  "choices": [
+    "Current Behavior（Defect）のセクション",
+    "Expected Behavior（Correct）のセクション",
+    "design.md の根本原因分析のセクション",
+    "Unchanged Behavior（Regression Prevention）"
+  ],
+  "answerCount": 1
+}

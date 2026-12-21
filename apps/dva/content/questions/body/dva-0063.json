@@ -1,0 +1,16 @@
+{
+  "id": "dva-0063",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "Hyperplane ENI（VPC接続）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発チームが VPC 接続の Lambda 関数の仕組みについて調べています。Hyperplane ENI に関する説明として正しいものはどれですか。",
+  "choices": [
+    "関数の同時実行が 1 つ増えるたびに，新しい ENI が 1 つ作成される。",
+    "一度作られた ENI は削除されないため，ENI の IP アドレスを固定の値として設計に組み込んでよい。",
+    "同じアカウント内で，サブネットとセキュリティグループの組み合わせが同じ関数は，同じ Hyperplane ENI を共有する。",
+    "関数を VPC から外すと，ENI はその場ですぐに削除される。"
+  ],
+  "answerCount": 1
+}

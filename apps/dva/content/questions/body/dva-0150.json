@@ -1,0 +1,17 @@
+{
+  "id": "dva-0150",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "信頼ポリシー（Cognito IDプール）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は Amazon Cognito IDプールの認証済みユーザー用IAMロールの信頼ポリシーを作成しています。このロールを，特定のIDプールでサインイン済みのユーザーだけが引き受けられるようにするために，信頼ポリシーに含めるべき条件はどれですか。（2つ選択）",
+  "choices": [
+    "aws:SourceIp をモバイル端末のIPアドレス範囲に限定する条件",
+    "cognito-identity.amazonaws.com:amr に authenticated が含まれることを確認する条件",
+    "cognito-identity.amazonaws.com:aud を対象IDプールのIDと StringEquals で比較する条件",
+    "aws:MultiFactorAuthPresent が true であることを確認する条件",
+    "sts:ExternalId に IDプールのIDを指定する条件"
+  ],
+  "answerCount": 2
+}

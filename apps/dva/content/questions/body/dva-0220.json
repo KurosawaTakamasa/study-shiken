@@ -1,0 +1,17 @@
+{
+  "id": "dva-0220",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "KMSクォータ（データキーキャッシュ・スロットリング）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "アプリケーションは AWS Encryption SDK を使い，メッセージごとに新しいデータキーを生成して毎秒大量の暗号化を行っている。同じアカウントとリージョンでは Amazon S3 の SSE-KMS も多用されている。最近，KMS から ThrottlingException が返されるようになった。有効な対策はどれですか。（2つ選択）",
+  "choices": [
+    "Encrypt と GenerateDataKey は別々のクォータなので，GenerateDataKey をやめてすべてのデータを Encrypt で直接暗号化する。",
+    "AWS Encryption SDK のデータキーキャッシュを使い，最大有効期間などのセキュリティしきい値を設定したうえでデータキーを再利用する。",
+    "S3 の SSE-KMS による KMS 呼び出しは利用者のクォータに含まれないため，S3 側の設定は見直さなくてよい。",
+    "KMS キーにエイリアスを複数作成し，エイリアスごとにリクエストを分散させる。",
+    "SDK のリトライを指数バックオフで構成し，必要に応じて暗号化オペレーションのリクエストクォータの引き上げを申請する。"
+  ],
+  "answerCount": 2
+}

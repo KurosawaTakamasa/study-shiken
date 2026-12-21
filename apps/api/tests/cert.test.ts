@@ -1001,3 +1001,55 @@ describe("Python 3 実践試験（pyj）", () => {
     expect(gk.json.attemptCount).toBe(0);
   });
 });
+
+/*
+  AWS デベロッパー アソシエイト（dva。2026-12-21。docs/spec/25-aws-dva.md）。
+  2026-12-21 に Duet の問題 451問を入れて回を組み直し、模擬試験は上限の3回（65問・130分）になった。
+  ゲストは断り、解いた結果はデベロッパー アソシエイトの記録として残り、ない回は 404 になることを確かめる。
+*/
+describe("AWS デベロッパー アソシエイト（dva）", () => {
+  const exam = "dva";
+  const member = "dva-member";
+
+  it("ゲストはデベロッパー アソシエイトの操作も使えない（401）", async () => {
+    for (const [op, body] of OPS) {
+      const r = await api.call(op, { ...body, exam });
+      expect(r.status, op).toBe(401);
+    }
+  });
+
+  it("マイページは、記録がなければ0（ほかの試験の記録は数えない）", async () => {
+    const mine = await api.call<MyStats>("getCertMyStats", { exam }, member);
+    expect(mine.status).toBe(200);
+    expect(mine.json.exam).toBe("dva");
+    expect(mine.json.attemptCount).toBe(0);
+  });
+
+  it("模擬試験の第1回は 65問・130分。問題文だけが返り、提出するとサーバーで採点して記録に残る", async () => {
+    const r = await api.call<Started>("startCertSession", { exam, setId: "dva-mock-01", minutes: 9999 }, member);
+    expect(r.status).toBe(200);
+    const started = r.json;
+    expect(started.exam).toBe("dva");
+    expect(started.questions).toHaveLength(65);
+    expect(started.minutes).toBe(130);
+    // 正解・解説が入っていない
+    expect(JSON.stringify(started)).not.toMatch(KEY_FIELDS);
+    expect(started.questions.every((q) => q.id.startsWith("dva-"))).toBe(true);
+
+    // 正解どおりに答えると 100%（正解は、テストの中で同梱のファイルから読む。画面には届かない値）
+    const answers = Object.fromEntries(started.questions.map((q) => [q.id, getCertQuestion("dva", q.id)!.answer]));
+    const s = await api.call<Submitted>("submitCertAttempt", { exam, sessionId: started.sessionId, answers }, member);
+    expect(s.status).toBe(200);
+    expect(s.json).toMatchObject({ exam: "dva", setId: "dva-mock-01", total: 65, correct: 65, rate: 100 });
+    expect(await count("CertAttempt WHERE id = ? AND exam = 'dva' AND userId = ?", s.json.attemptId, member)).toBe(1);
+  });
+
+  it("第4回の模擬試験と、ほかの試験の回の ID は「回が見つかりません」（404）", async () => {
+    const r = await api.call<{ error: string }>("startCertSession", { exam, setId: "dva-mock-04" }, member);
+    expect(r.status).toBe(404);
+    expect(r.json.error).toMatch(/回が見つかりません/);
+    // ほかの試験の回の ID を渡しても、デベロッパー アソシエイトの回としては見つからない（試験の取り違えを防ぐ）
+    const saa = await api.call("startCertSession", { exam, setId: "saa-mock-01" }, member);
+    expect(saa.status).toBe(404);
+  });
+});

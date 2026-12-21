@@ -1,0 +1,16 @@
+[
+  {
+    "id": "dva-0232",
+    "answer": ["D"],
+    "confidence": "high",
+    "reasoning": "Parameter Store の値の上限は標準ティアが 4 KB、アドバンスドティアが 8 KB で、SecureString はどちらのティアでも使える。6 KB を保存するにはアドバンスドティアにするしかない。A：値の最大サイズはクォータの引き上げで変えられない。B：String でも標準ティアの上限は 4 KB なので解決しないうえ、機密値を暗号化しなくなる。C：アドバンスドから標準へは戻せず（6 KB の値は標準に収まらない）、誤り。D が正しい。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0263",
+    "answer": ["B"],
+    "confidence": "high",
+    "reasoning": "CloudWatch Logs のロググループの暗号化に使えるのは対称の KMS キーだけ。キーポリシーで CloudWatch Logs のサービスプリンシパル（logs.<リージョン>.amazonaws.com）に使用を許可し、条件 kms:EncryptionContext:aws:logs:arn をそのロググループの ARN に限ると、そのキーはこのロググループにしか使えない。A：既定の暗号化はカスタマー管理キーではない。C：非対称キーは CloudWatch Logs で使えない。D：ロググループ自体の暗号化の要件を満たさない。B が正しい。",
+    "concerns": []
+  }
+]

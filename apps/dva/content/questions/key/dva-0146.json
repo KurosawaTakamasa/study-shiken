@@ -1,0 +1,106 @@
+{
+  "id": "dva-0146",
+  "answer": [
+    "C"
+  ],
+  "explanation": "IAMのOIDCアイデンティティプロバイダーに GitHub を登録すると，ワークフローは AssumeRoleWithWebIdentity で一時的な認証情報を取得できます。AWSのドキュメントは sub 条件を特定の組織・リポジトリ・ブランチに限定することを推奨しており，限定しないと他者のリポジトリからロールを引き受けられるおそれがあると警告しています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "IAMのOIDCアイデンティティプロバイダーに GitHub を登録すると，ワークフローは AssumeRoleWithWebIdentity で一時的な認証情報を取得できます。AWSのドキュメントは sub 条件を特定の組織・リポジトリ・ブランチに限定することを推奨しており，限定しないと他者のリポジトリからロールを引き受けられるおそれがあると警告しています。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0146.svg",
+      "alt": "図：［OIDC：GitHub Actions →（発行）→ OIDCトークン →（AssumeRoleWithWebIdentity）→ AWS STS →（sub/aud を検証）→ IAMロールの一時認証情報］",
+      "caption": "GitHub Actions から AWS への認証"
+    },
+    {
+      "t": "table",
+      "head": [
+        "条件キー",
+        "設定例",
+        "意味"
+      ],
+      "rows": [
+        [
+          "token.actions.githubusercontent.com:aud",
+          "sts.amazonaws.com",
+          "トークンの宛先がAWS STSであること"
+        ],
+        [
+          "token.actions.githubusercontent.com:sub",
+          "repo:組織/リポジトリ:ref:refs/heads/main",
+          "実行元のリポジトリとブランチを限定"
+        ]
+      ],
+      "caption": "GitHub OIDC 用信頼ポリシーの主な条件"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（信頼ポリシーの Principal に …）",
+          "×",
+          "Principal にIPアドレスは指定できません。また，IPアドレスでは特定リポジトリやブランチの区別ができません。"
+        ],
+        [
+          "B（IAMユーザーのアクセスキーを毎日自動ロ…）",
+          "×",
+          "ローテーションしても長期的なアクセスキーを使い続けることに変わりはなく，要件を満たしません。"
+        ],
+        [
+          "C（GitHub の OIDC プロバイダー…）",
+          "◯",
+          "ワークフローごとに発行されるOIDCトークンを一時的なAWS認証情報に交換でき，sub 条件で実行元を絞り込めます。"
+        ],
+        [
+          "D（Amazon Cognito ユーザープ…）",
+          "×",
+          "ワークフロー（機械）の認証には向かず，AWS認証情報を得るにはさらにIDプールが必要で複雑です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "OIDC（OpenID Connect）は，外部のIDプロバイダーが発行した署名付きトークン（JWT）で「誰か」を証明するしくみです。aud はトークンの宛先，sub はトークンの主体（GitHub ではリポジトリやブランチ）を表します。"
+    },
+    {
+      "t": "point",
+      "text": "CI/CD からのアクセスはOIDCフェデレーションで一時認証情報を使い，sub 条件で実行元を限定する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Principal にIPアドレスは指定できません。また，IPアドレスでは特定リポジトリやブランチの区別ができません。"
+    ],
+    [
+      "B",
+      "ローテーションしても長期的なアクセスキーを使い続けることに変わりはなく，要件を満たしません。"
+    ],
+    [
+      "C",
+      "ワークフローごとに発行されるOIDCトークンを一時的なAWS認証情報に交換でき，sub 条件で実行元を絞り込めます。"
+    ],
+    [
+      "D",
+      "ワークフロー（機械）の認証には向かず，AWS認証情報を得るにはさらにIDプールが必要で複雑です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html"
+    ]
+  }
+}

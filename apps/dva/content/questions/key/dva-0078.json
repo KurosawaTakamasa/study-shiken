@@ -1,0 +1,119 @@
+{
+  "id": "dva-0078",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS Parameters and Secrets Lambda Extension は，Parameter Store と Secrets Manager の値を実行環境ごとにキャッシュする拡張機能です。関数は localhost のポート 2773 に HTTP で問い合わせ，ヘッダー X-Aws-Parameters-Secrets-Token にセッショントークンを付けます。キャッシュの TTL はデフォルト 300 秒で，SSM_PARAMETER_STORE_TTL で変更できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS Parameters and Secrets Lambda Extension は，Parameter Store と Secrets Manager の値を実行環境ごとにキャッシュする拡張機能です。関数は localhost のポート 2773 に HTTP で問い合わせ，ヘッダー X-Aws-Parameters-Secrets-Token にセッショントークンを付けます。キャッシュの TTL はデフォルト 300 秒で，SSM_PARAMETER_STORE_TTL で変更できます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0078.svg",
+      "alt": "図：［キャッシュがない／期限切れ：関数コード →（HTTP GET＋トークン）→ 拡張機能（localhost:2773） →（ssm:GetParameter）→ Parameter Store］／［キャッシュがある：関数コード →（キャッシュから即応答）→ 拡張機能（localhost:2773）］",
+      "caption": "拡張機能経由のパラメータ取得"
+    },
+    {
+      "t": "table",
+      "head": [
+        "環境変数",
+        "デフォルト",
+        "意味"
+      ],
+      "rows": [
+        [
+          "SSM_PARAMETER_STORE_TTL",
+          "300 秒",
+          "パラメータのキャッシュ期間（0 でキャッシュしない）"
+        ],
+        [
+          "SECRETS_MANAGER_TTL",
+          "300 秒",
+          "シークレットのキャッシュ期間"
+        ],
+        [
+          "PARAMETERS_SECRETS_EXTENSION_HTTP_PORT",
+          "2773",
+          "ローカル HTTP サーバーのポート"
+        ],
+        [
+          "PARAMETERS_SECRETS_EXTENSION_CACHE_ENABLED",
+          "TRUE",
+          "キャッシュの有効／無効"
+        ]
+      ],
+      "caption": "拡張機能の主な設定（環境変数）"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Parameter Store の値をす…）",
+          "×",
+          "手作業での更新が必要になり，運用負荷が増えます。"
+        ],
+        [
+          "B（Amazon ElastiCache ク…）",
+          "×",
+          "実現はできますが，キャッシュ処理の実装とクラスターの運用が必要です。"
+        ],
+        [
+          "C（Parameters and Secre…）",
+          "◯",
+          "拡張機能がキャッシュを持ち，デフォルトの有効期限（TTL）は 300 秒なので要件に合います。"
+        ],
+        [
+          "D（関数のプロビジョニングされた同時実行を増やす）",
+          "×",
+          "コールドスタートは減りますが，Parameter Store への呼び出し回数は減りません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "拡張機能（Extension）は，関数と同じ実行環境で動く補助プログラムで，レイヤーとして追加します。ここでは「キャッシュ付きのローカル窓口」として働きます。"
+    },
+    {
+      "t": "point",
+      "text": "Parameter Store／Secrets Manager の値をキャッシュするなら Parameters and Secrets Lambda Extension（ポート 2773，TTL 300 秒）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "手作業での更新が必要になり，運用負荷が増えます。"
+    ],
+    [
+      "B",
+      "実現はできますが，キャッシュ処理の実装とクラスターの運用が必要です。"
+    ],
+    [
+      "C",
+      "拡張機能がキャッシュを持ち，デフォルトの有効期限（TTL）は 300 秒なので要件に合います。"
+    ],
+    [
+      "D",
+      "コールドスタートは減りますが，Parameter Store への呼び出し回数は減りません。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0235"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-integration-lambda-extensions.html"
+    ]
+  }
+}

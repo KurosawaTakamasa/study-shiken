@@ -1,0 +1,112 @@
+{
+  "id": "dva-0184",
+  "answer": [
+    "D"
+  ],
+  "explanation": "iam:PassRole は，AWSサービスにIAMロールを渡して，後でサービスがそのロールを引き受けて動作できるようにするための権限です。Lambda の実行ロールの指定や EC2 のインスタンスプロファイルの設定などで必要になります。iam:PassedToService 条件で渡し先のサービスを限定できます。なお，ロールの信頼ポリシーで lambda.amazonaws.com を信頼していることも必要です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "iam:PassRole は，AWSサービスにIAMロールを渡して，後でサービスがそのロールを引き受けて動作できるようにするための権限です。Lambda の実行ロールの指定や EC2 のインスタンスプロファイルの設定などで必要になります。iam:PassedToService 条件で渡し先のサービスを限定できます。なお，ロールの信頼ポリシーで lambda.amazonaws.com を信頼していることも必要です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0184.svg",
+      "alt": "図：［設定時：開発者 →（呼び出し）→ lambda:CreateFunction →（同時に必要）→ iam:PassRole（order-fn-role）］／［実行時：Lambda サービス →（信頼ポリシーで許可）→ order-fn-role を引き受け →（実行ロールの権限）→ AWSリソース］",
+      "caption": "PassRole の関係"
+    },
+    {
+      "t": "table",
+      "head": [
+        "操作",
+        "渡すロール",
+        "信頼ポリシーのプリンシパル"
+      ],
+      "rows": [
+        [
+          "Lambda 関数の作成・更新",
+          "実行ロール",
+          "lambda.amazonaws.com"
+        ],
+        [
+          "EC2 インスタンスへのロール設定",
+          "インスタンスプロファイルのロール",
+          "ec2.amazonaws.com"
+        ],
+        [
+          "Cognito IDプールのロール設定",
+          "認証済み/未認証ロール",
+          "cognito-identity.amazonaws.com"
+        ]
+      ],
+      "caption": "iam:PassRole が必要になる代表例"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（iam:CreateRole）",
+          "×",
+          "既存のロールを指定しているため，ロールの作成権限は不要です。"
+        ],
+        [
+          "B（order-fn-role に対する s…）",
+          "×",
+          "ロールを引き受けるのは Lambda サービスで，開発者がロールを引き受けるわけではありません。"
+        ],
+        [
+          "C（lambda:InvokeFunction）",
+          "×",
+          "関数の呼び出し権限で，関数の作成には関係しません。"
+        ],
+        [
+          "D（order-fn-role に対する i…）",
+          "◯",
+          "サービスにロールを渡す（設定する）には，そのロールに対する iam:PassRole が必要です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "PassRole は API 呼び出しではないため，CloudTrail に単独のイベントは記録されません。どのロールを渡したかは CreateFunction などのイベントで確認します。"
+    },
+    {
+      "t": "point",
+      "text": "サービスにロールを設定する操作には，そのロールへの iam:PassRole が必要。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "既存のロールを指定しているため，ロールの作成権限は不要です。"
+    ],
+    [
+      "B",
+      "ロールを引き受けるのは Lambda サービスで，開発者がロールを引き受けるわけではありません。"
+    ],
+    [
+      "C",
+      "関数の呼び出し権限で，関数の作成には関係しません。"
+    ],
+    [
+      "D",
+      "サービスにロールを渡す（設定する）には，そのロールに対する iam:PassRole が必要です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html",
+      "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html"
+    ]
+  }
+}

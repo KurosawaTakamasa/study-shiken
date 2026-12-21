@@ -1,0 +1,112 @@
+{
+  "id": "dva-0096",
+  "answer": [
+    "C"
+  ],
+  "explanation": "SQS のイベントソースマッピングでは，Lambda がキューをポーリングしてメッセージを取得し，処理が成功したら削除します。この操作には関数の実行ロールの権限（sqs:ReceiveMessage，sqs:DeleteMessage，sqs:GetQueueAttributes）が使われます。キューが KMS で暗号化されている場合は kms:Decrypt も必要です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "SQS のイベントソースマッピングでは，Lambda がキューをポーリングしてメッセージを取得し，処理が成功したら削除します。この操作には関数の実行ロールの権限（sqs:ReceiveMessage，sqs:DeleteMessage，sqs:GetQueueAttributes）が使われます。キューが KMS で暗号化されている場合は kms:Decrypt も必要です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0096.svg",
+      "alt": "図：［ポーリング：SQS キュー →（ReceiveMessage（実行ロールの権限））→ イベントソースマッピング →（バッチで同期呼び出し）→ Lambda 関数］／［成功後：イベントソースマッピング →（DeleteMessage）→ SQS キュー］",
+      "caption": "SQS イベントソースマッピングの動き"
+    },
+    {
+      "t": "table",
+      "head": [
+        "アクション",
+        "用途"
+      ],
+      "rows": [
+        [
+          "sqs:ReceiveMessage",
+          "メッセージを受け取る"
+        ],
+        [
+          "sqs:DeleteMessage",
+          "処理済みメッセージを削除する"
+        ],
+        [
+          "sqs:GetQueueAttributes",
+          "キューの属性を確認する"
+        ],
+        [
+          "logs:CreateLogGroup／CreateLogStream／PutLogEvents",
+          "ログを出力する"
+        ]
+      ],
+      "caption": "AWSLambdaSQSQueueExecutionRole の内容"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（関数のリソースベースポリシーで，プリンシ…）",
+          "×",
+          "SQS が関数を呼び出すのではなく，Lambda がキューをポーリングするため，この設定では解決しません。"
+        ],
+        [
+          "B（SQS キューのアクセスポリシーで，La…）",
+          "×",
+          "関数はキューからメッセージを受け取る側なので，送信の権限は関係ありません。"
+        ],
+        [
+          "C（関数の実行ロールに sqs:Receiv…）",
+          "◯",
+          "イベントソースマッピングは関数の実行ロールの権限でキューを読み取り，処理済みのメッセージを削除します。"
+        ],
+        [
+          "D（呼び出しを行う開発者の IAM ユーザー…）",
+          "×",
+          "ポーリングに使われるのは関数の実行ロールで，開発者の権限ではありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "イベントソースマッピングは，Lambda のサービス側にある「読み取り係」です。読み取り係は関数の実行ロールを借りて動きます。"
+    },
+    {
+      "t": "point",
+      "text": "SQS／ストリームのイベントソースマッピングに必要なのは実行ロールの読み取り権限。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "SQS が関数を呼び出すのではなく，Lambda がキューをポーリングするため，この設定では解決しません。"
+    ],
+    [
+      "B",
+      "関数はキューからメッセージを受け取る側なので，送信の権限は関係ありません。"
+    ],
+    [
+      "C",
+      "イベントソースマッピングは関数の実行ロールの権限でキューを読み取り，処理済みのメッセージを削除します。"
+    ],
+    [
+      "D",
+      "ポーリングに使われるのは関数の実行ロールで，開発者の権限ではありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html",
+      "https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSLambdaSQSQueueExecutionRole.html"
+    ]
+  }
+}

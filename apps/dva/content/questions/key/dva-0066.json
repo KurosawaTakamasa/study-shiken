@@ -1,0 +1,106 @@
+{
+  "id": "dva-0066",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Lambda のインターフェイス VPC エンドポイントを作ると，VPC 内のリソースから Lambda のあらゆる API 操作を PrivateLink 経由で呼び出せます。プライベート DNS を有効にすると，SDK の既定のエンドポイント名がそのまま使えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Lambda のインターフェイス VPC エンドポイントを作ると，VPC 内のリソースから Lambda のあらゆる API 操作を PrivateLink 経由で呼び出せます。プライベート DNS を有効にすると，SDK の既定のエンドポイント名がそのまま使えます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0066.svg",
+      "alt": "図：［Invoke：EC2（プライベートサブネット） →（lambda.<region>.amazonaws.com）→ インターフェイスエンドポイント →（PrivateLink）→ AWS Lambda］",
+      "caption": "VPC 内から Lambda を呼び出す経路"
+    },
+    {
+      "t": "table",
+      "head": [
+        "やりたいこと",
+        "必要な設定"
+      ],
+      "rows": [
+        [
+          "Lambda 関数 → VPC 内の RDS など",
+          "関数の VPC 設定（サブネット・セキュリティグループ）"
+        ],
+        [
+          "VPC 内の EC2 → Lambda API（Invoke）",
+          "Lambda のインターフェイス VPC エンドポイント"
+        ]
+      ],
+      "caption": "向きによる設定の違い"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（呼び出される Lambda 関数を同じ …）",
+          "×",
+          "関数の VPC 接続は，関数から VPC 内のリソースに接続するための設定で，EC2 から Lambda API を呼ぶ経路にはなりません。"
+        ],
+        [
+          "B（Lambda のインターフェイス VPC…）",
+          "◯",
+          "PrivateLink 経由で Lambda API（Invoke を含む）を VPC 内から呼び出せます。"
+        ],
+        [
+          "C（Lambda 用のゲートウェイ VPC …）",
+          "×",
+          "ゲートウェイエンドポイントは S3 と DynamoDB のみ対応です。"
+        ],
+        [
+          "D（EC2 インスタンスに Elastic …）",
+          "×",
+          "インターネットへのルートがないため，Elastic IP だけでは外に出られず，要件の「インターネットを経由しない」にも反します。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "「関数を VPC に接続する」と「VPC から関数を呼び出す」は別の話です。前者は関数→VPC 内リソース，後者は VPC 内リソース→Lambda API の方向です。"
+    },
+    {
+      "t": "point",
+      "text": "VPC 内から Lambda を呼ぶのは「Lambda のインターフェイス VPC エンドポイント」。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "関数の VPC 接続は，関数から VPC 内のリソースに接続するための設定で，EC2 から Lambda API を呼ぶ経路にはなりません。"
+    ],
+    [
+      "B",
+      "PrivateLink 経由で Lambda API（Invoke を含む）を VPC 内から呼び出せます。"
+    ],
+    [
+      "C",
+      "ゲートウェイエンドポイントは S3 と DynamoDB のみ対応です。"
+    ],
+    [
+      "D",
+      "インターネットへのルートがないため，Elastic IP だけでは外に出られず，要件の「インターネットを経由しない」にも反します。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0243"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc-endpoints.html"
+    ]
+  }
+}

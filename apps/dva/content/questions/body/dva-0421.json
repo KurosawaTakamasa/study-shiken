@@ -1,0 +1,16 @@
+{
+  "id": "dva-0421",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "liveness probe（readiness probe）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Amazon EKSで動くWebアプリのPodには，Amazon RDSのデータベースに接続できるかを確認する liveness probe が設定されています。データベースのメンテナンスで数分間接続できなくなったとき，すべてのPodが同時に再起動を繰り返し，アプリ全体が停止しました。AWSのベストプラクティスに沿った改善策として最も適切なものはどれですか。",
+  "choices": [
+    "liveness probe は，データベースなどPodの外部の要素に依存せず，アプリのプロセス自体が応答できるかだけを確認するエンドポイントにする。",
+    "liveness probe の exec コマンドで，データベースにSQLを発行して確認するようにする。",
+    "Podのレプリカ数を増やして，再起動されるPodの割合を下げる。",
+    "liveness probe をやめて，データベースへの接続を確認する readiness probe だけにする。"
+  ],
+  "answerCount": 1
+}

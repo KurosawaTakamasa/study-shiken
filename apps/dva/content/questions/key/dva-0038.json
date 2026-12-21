@@ -1,0 +1,111 @@
+{
+  "id": "dva-0038",
+  "answer": [
+    "A"
+  ],
+  "explanation": "LambdaがKinesisから受け取るイベントでは，レコードのデータ（data）はBase64エンコードされた文字列になっています。そのため，base64.b64decode() でバイト列に戻し，UTF-8でデコードしてからJSONとして読み込む必要があります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "LambdaがKinesisから受け取るイベントでは，レコードのデータ（data）はBase64エンコードされた文字列になっています。そのため，base64.b64decode() でバイト列に戻し，UTF-8でデコードしてからJSONとして読み込む必要があります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0038.svg",
+      "alt": "図：［手順：kinesis.data（Base64） →（b64decode）→ バイト列 →（decode('utf-8')）→ 文字列 →（json.loads）→ Pythonのdict］",
+      "caption": "Kinesisレコードのデコード"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "内容"
+      ],
+      "rows": [
+        [
+          "kinesis.data",
+          "Base64エンコードされたデータ"
+        ],
+        [
+          "kinesis.partitionKey",
+          "パーティションキー"
+        ],
+        [
+          "kinesis.sequenceNumber",
+          "シャード内のシーケンス番号"
+        ],
+        [
+          "eventSourceARN",
+          "ストリームのARN"
+        ]
+      ],
+      "caption": "Lambdaが受け取るKinesisレコードの主な項目"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（data をBase64デコードし，文字…）",
+          "◯",
+          "AWSのサンプルコードも base64.b64decode(...).decode('utf-8') でデコードしています。"
+        ],
+        [
+          "B（json.loads() を2回続けて適…）",
+          "×",
+          "中身はBase64文字列なので，JSONとして何度読んでも解釈できません。"
+        ],
+        [
+          "C（gzipで解凍してからjson.load…）",
+          "×",
+          "圧縮されているわけではありません（プロデューサーが圧縮していない限り）。"
+        ],
+        [
+          "D（プロデューサーにJSONではなくXMLで…）",
+          "×",
+          "形式の問題ではなく，Base64エンコードされていることが原因です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Base64はバイナリデータをアルファベットと数字などの文字だけで表すための変換方式です。JSONのイベントにバイナリを安全に載せるために使われます。"
+    },
+    {
+      "t": "point",
+      "text": "Kinesis→Lambdaのdataは Base64→バイト列→UTF-8→JSONの順でデコード。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "AWSのサンプルコードも base64.b64decode(...).decode('utf-8') でデコードしています。"
+    ],
+    [
+      "B",
+      "中身はBase64文字列なので，JSONとして何度読んでも解釈できません。"
+    ],
+    [
+      "C",
+      "圧縮されているわけではありません（プロデューサーが圧縮していない限り）。"
+    ],
+    [
+      "D",
+      "形式の問題ではなく，Base64エンコードされていることが原因です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/with-kinesis-example.html"
+    ]
+  }
+}

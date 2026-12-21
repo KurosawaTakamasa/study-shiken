@@ -1,0 +1,111 @@
+{
+  "id": "dva-0417",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Application SignalsはJava，Python，Node.js，.NETに対応し，EKS・ECS・EC2で検証・サポートされています（Lambdaでの有効化手順も用意されています）。計装にはAWS Distro for OpenTelemetry（ADOT）などを使い，サービスの健全性をSLI・SLOとして追跡できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Application SignalsはJava，Python，Node.js，.NETに対応し，EKS・ECS・EC2で検証・サポートされています（Lambdaでの有効化手順も用意されています）。計装にはAWS Distro for OpenTelemetry（ADOT）などを使い，サービスの健全性をSLI・SLOとして追跡できます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0417.svg",
+      "alt": "図：［流れ：マイクロサービス（EKS/ECS） → OpenTelemetry（ADOT）で自動計装 →（メトリクスとトレース）→ Application Signals（指標・マップ・SLO）］",
+      "caption": "Application Signalsの仕組み"
+    },
+    {
+      "t": "table",
+      "head": [
+        "機能",
+        "内容"
+      ],
+      "rows": [
+        [
+          "標準メトリクス",
+          "呼び出し数・可用性・レイテンシー・障害・エラー"
+        ],
+        [
+          "アプリケーションマップ",
+          "サービスと依存関係のトポロジーを自動検出"
+        ],
+        [
+          "SLO",
+          "目標の作成とSLIの状態の追跡"
+        ],
+        [
+          "対応言語",
+          "Java・Python・Node.js・.NET"
+        ]
+      ],
+      "caption": "Application Signals で得られるもの"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（各サービスで PutMetricData…）",
+          "×",
+          "実装と保守の負担が大きく，依存関係の可視化やSLOの機能も自分で作ることになります。"
+        ],
+        [
+          "B（各サービスのロググループに，レイテンシー…）",
+          "×",
+          "サービスごとに設定が必要で，依存関係の可視化やSLOの管理はできません。"
+        ],
+        [
+          "C（Amazon CloudWatch Ap…）",
+          "◯",
+          "Application SignalsはCloudWatchのアプリケーションパフォーマンス監視（APM）機能で，コードを書かずに呼び出し数・可用性・レイテンシー・障害・エラーを収集し，アプリケーションマップで依存関係を表示し，SLOの作成と監視もできます。"
+        ],
+        [
+          "D（AWS CloudTrailのイベント履…）",
+          "×",
+          "CloudTrailはAWS APIの操作履歴で，アプリケーションのレイテンシーやエラーは分かりません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "SLO（サービスレベル目標）は「99.9%のリクエストを500ミリ秒以内に返す」のような，サービスの品質の目標値です。SLI はその目標を測るための指標（実際の値）です。"
+    },
+    {
+      "t": "point",
+      "text": "標準的なアプリ指標・依存関係マップ・SLOをまとめて自動で得たいなら CloudWatch Application Signals。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "実装と保守の負担が大きく，依存関係の可視化やSLOの機能も自分で作ることになります。"
+    ],
+    [
+      "B",
+      "サービスごとに設定が必要で，依存関係の可視化やSLOの管理はできません。"
+    ],
+    [
+      "C",
+      "Application SignalsはCloudWatchのアプリケーションパフォーマンス監視（APM）機能で，コードを書かずに呼び出し数・可用性・レイテンシー・障害・エラーを収集し，アプリケーションマップで依存関係を表示し，SLOの作成と監視もできます。"
+    ],
+    [
+      "D",
+      "CloudTrailはAWS APIの操作履歴で，アプリケーションのレイテンシーやエラーは分かりません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Application-Monitoring-Sections.html"
+    ]
+  }
+}

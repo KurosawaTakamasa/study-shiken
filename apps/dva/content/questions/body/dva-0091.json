@@ -1,0 +1,16 @@
+{
+  "id": "dva-0091",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "実行環境のライフサイクル（初期化フェーズ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある Lambda 関数（オンデマンド）は，ハンドラーの外で大きな機械学習モデルを読み込んでいます。CloudWatch Logs に「INIT_REPORT Init Duration: ... Phase: init Status: timeout」という行が記録されるようになりました。この状況の説明として正しいものはどれですか。",
+  "choices": [
+    "関数のタイムアウト設定が短すぎるため，Invoke フェーズが打ち切られた。",
+    "ハンドラーの外のコードは毎回の呼び出しで実行されるため，処理が重複している。",
+    "オンデマンドの関数の Init フェーズは 10 秒が上限で，それを超えた。",
+    "Shutdown フェーズで拡張機能が応答しなかったため，強制終了された。"
+  ],
+  "answerCount": 1
+}

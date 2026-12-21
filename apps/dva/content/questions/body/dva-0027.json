@@ -1,0 +1,16 @@
+{
+  "id": "dva-0027",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "バッチ書き込み（UnprocessedItems）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は100件の商品データをDynamoDBテーブルにまとめて登録するため，BatchWriteItemを使うコードを書いています。正しい実装方法はどれですか。",
+  "choices": [
+    "100件をまとめて1回のBatchWriteItemで送信する",
+    "レスポンスのUnprocessedItemsは後でDynamoDBが自動的に書き込むので，無視してよい",
+    "各PutRequestにConditionExpressionを付けて，既存の項目を上書きしないようにする",
+    "25件ずつに分けて送信し，レスポンスにUnprocessedItemsがあれば指数バックオフを入れて再送する"
+  ],
+  "answerCount": 1
+}

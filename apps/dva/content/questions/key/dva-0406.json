@@ -1,0 +1,107 @@
+{
+  "id": "dva-0406",
+  "answer": [
+    "D"
+  ],
+  "explanation": "CloudWatchのメトリクスアラームは，1つのメトリクス（または数式）をしきい値と比べ，状態がOK・ALARM・INSUFFICIENT_DATAの間で変わったときにアクションを実行します。代表的なアクションはAmazon SNSトピックへの通知で，SNSからメール・SMS・Lambdaなどに配信できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CloudWatchのメトリクスアラームは，1つのメトリクス（または数式）をしきい値と比べ，状態がOK・ALARM・INSUFFICIENT_DATAの間で変わったときにアクションを実行します。代表的なアクションはAmazon SNSトピックへの通知で，SNSからメール・SMS・Lambdaなどに配信できます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0406.svg",
+      "alt": "図：［流れ：Lambda（Errorsメトリクス） →（自動で送信）→ CloudWatchアラーム →（ALARMに変化）→ SNSトピック →（配信）→ チームのメール］",
+      "caption": "エラー通知の流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "状態",
+        "意味"
+      ],
+      "rows": [
+        [
+          "OK",
+          "しきい値の範囲内"
+        ],
+        [
+          "ALARM",
+          "しきい値を超えた状態が続いている"
+        ],
+        [
+          "INSUFFICIENT_DATA",
+          "判断に必要なデータが足りない"
+        ]
+      ],
+      "caption": "アラームの状態"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（CloudWatch Logsのロググル…）",
+          "×",
+          "保持期間はログの保存期間で，通知の仕組みではありません。"
+        ],
+        [
+          "B（AWS CloudTrailの証跡を有効…）",
+          "×",
+          "CloudTrailはAPIの呼び出し履歴を記録するサービスで，関数内部のエラーを検知する用途ではありません。"
+        ],
+        [
+          "C（関数のコードにSMTPでメールを送る処理…）",
+          "×",
+          "コードの変更が必要で，通知処理自体の失敗や重複送信など新たな問題も生まれます。"
+        ],
+        [
+          "D（Errors メトリクスに CloudW…）",
+          "◯",
+          "Lambdaは Errors などの標準メトリクスを自動でCloudWatchに送ります。そのメトリクスにアラームを設定し，SNSトピック（メールの購読付き）をアクションにすれば，コード変更なしで通知できます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Amazon SNS（Simple Notification Service）は，1つのメッセージを複数の購読者に配信する通知サービスです。メールアドレスを購読者として登録すると，アラームの通知をメールで受け取れます。"
+    },
+    {
+      "t": "point",
+      "text": "「メトリクス → CloudWatchアラーム → SNSトピック → メール」がAWSでの通知の基本形。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "保持期間はログの保存期間で，通知の仕組みではありません。"
+    ],
+    [
+      "B",
+      "CloudTrailはAPIの呼び出し履歴を記録するサービスで，関数内部のエラーを検知する用途ではありません。"
+    ],
+    [
+      "C",
+      "コードの変更が必要で，通知処理自体の失敗や重複送信など新たな問題も生まれます。"
+    ],
+    [
+      "D",
+      "Lambdaは Errors などの標準メトリクスを自動でCloudWatchに送ります。そのメトリクスにアラームを設定し，SNSトピック（メールの購読付き）をアクションにすれば，コード変更なしで通知できます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html"
+    ]
+  }
+}

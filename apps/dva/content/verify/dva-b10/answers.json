@@ -1,0 +1,297 @@
+[
+  {
+    "id": "dva-0298",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Mock 統合で統合レスポンスのテンプレートからサンプル JSON を返すのが最小の手間。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0299",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "モック統合では統合リクエストのテンプレートで statusCode を出し分ける。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0300",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "500 のメソッドレスポンスと 5\\d{2} の統合レスポンスを対応付ける必要がある。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0301",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "テスト呼び出しは実際にバックエンドを呼ぶので書き込みも起きる。ステージ変数は指定できる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0302",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "メソッドレスポンスにヘッダーを宣言し、統合レスポンスでマッピングする。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0303",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "マッピングテンプレートでステージ変数を参照できる。大きなレスポンステンプレートには向かない。A・C・E は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0304",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "sam local generate-event でイベントを作り --event で渡す。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0305",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "共有可能なテストイベントにする。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0306",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "共有可能なテストイベントは EventBridge スキーマレジストリに保存され、schemas の権限が要る（Lambda 開発者ガイドで確認）。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0307",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "関数を削除してもスキーマは消えないので EventBridge のコンソールで手動で消す（Lambda 開発者ガイドで確認）。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0308",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "sam remote test-event put で保存し、sam remote invoke --test-event-name で呼ぶ。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0309",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "コンソールのテストは同期呼び出し。保存しないとセッションの間だけの未保存イベントになる（Lambda 開発者ガイドで確認）。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0310",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "加重エイリアスの2つのバージョンは同じ実行ロール（と同じ DLQ 設定）が必要で、発行済みのバージョン（$LATEST 不可）。最大2つなので C は誤り。B・E は条件でない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0311",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ブランチの自動検出とパターン、自動検出ブランチのアクセス制御。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0312",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Web プレビューは各 PR がアプリあたり50ブランチのクォータに数えられる。パブリックリポジトリでは IAM サービスロールが不要なアプリだけ（Amplify Hosting ユーザーガイドで確認）。C は PR を閉じると削除、E は一時バックエンドはプライベートリポジトリだけ。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0313",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Kiro スペックのプロパティベーステスト。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0314",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "File Save トリガーのフックで対象パターンを指定する。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0315",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "ワークスペースの .kiro/steering/ に fileMatch と fileMatchPattern。B はグローバルで共有されない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0316",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "バグ修正スペックの bugfix.md の Unchanged Behavior（回帰防止）。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0317",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "前提（moto・フィクスチャ）を具体的に伝え、シナリオを先に出させてから生成し、レビューしてから使う。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0318",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "直接アップロードは .zip 50MB まで。S3 経由なら展開後 250MB まで。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0319",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "既存の関数のパッケージタイプは変えられない。新しい関数を作って呼び出し元を切り替える。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0320",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "空きがないので maximumPercent 100、最低2個なので minimumHealthyPercent 50。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0321",
+    "answer": [
+      "A",
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Fargate は awsvpc とタスクレベルの cpu/memory が必須。privileged 不可、配置制約・syslog は不可。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0322",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "イメージの取得はタスク実行ロール（executionRoleArn）の権限。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0323",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "--force-new-deployment で新しいタスクを起動し最新の latest を取得させる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0324",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "EKS デプロイアクションではサービスロールをクラスターのアクセスエントリに追加する必要がある。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0325",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "Pod テンプレートのイメージが変わるとローリング更新が起きる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0326",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "SAM リソースには Transform: AWS::Serverless-2016-10-31 が要る。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0327",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "Globals とリソースの Environment.Variables はマージされ、重複はリソース側が優先。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0328",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "!Sub で擬似パラメータを埋め込む。B の ${!…} はリテラル。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0329",
+    "answer": [
+      "A",
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "インポート中は削除・値の変更不可。同じアカウント・リージョン内に限る。C（リージョン内で一意）・D・E は誤り。",
+    "concerns": []
+  }
+]

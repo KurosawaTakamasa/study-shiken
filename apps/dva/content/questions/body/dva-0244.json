@@ -1,0 +1,16 @@
+{
+  "id": "dva-0244",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "エンドポイントポリシー（VPCエンドポイント）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は bedrock-runtime のインターフェイスVPCエンドポイントを作成しましたが，エンドポイントポリシーはまだ設定していません。セキュリティチームは，このエンドポイント経由で実行できる操作を，特定ロールによる InvokeModel と InvokeModelWithResponseStream に限定したいと考えています。正しい説明と対応はどれですか。",
+  "choices": [
+    "既定のエンドポイントポリシーはフルアクセスを許可するため，Principal・Action・Resource を絞ったポリシーを付ける。",
+    "エンドポイントに関連付けたセキュリティグループで，InvokeModel 以外のAPIアクションを拒否する。",
+    "エンドポイントポリシーを設定すると，呼び出し元ロールのIAMポリシーは評価されなくなるため，IAMポリシーを削除してよい。",
+    "プライベートDNSを無効にすれば，エンドポイント経由で実行できる操作が推論APIだけに制限される。"
+  ],
+  "answerCount": 1
+}

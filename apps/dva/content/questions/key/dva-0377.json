@@ -1,0 +1,112 @@
+{
+  "id": "dva-0377",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Logs Insights は JSON 形式のログのフィールドを自動で取り出すので，statusCode や path をそのまま条件や集計に使えます。上位 N 件を求めるときは stats で集計した結果に sort と limit を続けます。sort と limit は最後の stats より後に置かなければなりません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Logs Insights は JSON 形式のログのフィールドを自動で取り出すので，statusCode や path をそのまま条件や集計に使えます。上位 N 件を求めるときは stats で集計した結果に sort と limit を続けます。sort と limit は最後の stats より後に置かなければなりません。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0377.svg",
+      "alt": "図：［処理：JSON ログ →（statusCode を自動で取り出す）→ filter →（5xx だけ）→ stats →（パスごとの件数）→ sort / limit］",
+      "caption": "集計の流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "部分",
+        "役割"
+      ],
+      "rows": [
+        [
+          "filter statusCode >= 500",
+          "5xx のリクエストに絞る"
+        ],
+        [
+          "stats count(*) as errors by path",
+          "パスごとに件数を数える"
+        ],
+        [
+          "sort errors desc",
+          "件数の多い順に並べる"
+        ],
+        [
+          "limit 5",
+          "上位 5 件だけ表示する"
+        ]
+      ],
+      "caption": "クエリの各部分の役割"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（sort statusCode desc…）",
+          "×",
+          "sort は最後の stats の後に置く必要があり，stats の前に sort があるクエリは無効です。"
+        ],
+        [
+          "B（filter statusCode >=…）",
+          "◯",
+          "JSON のフィールドは自動で取り出されるので，statusCode で絞り込み，path ごとに数えて多い順に 5 件表示できます。"
+        ],
+        [
+          "C（stats count(*) as er…）",
+          "×",
+          "エラーに絞り込んでいないため，すべてのリクエストの件数になってしまいます。"
+        ],
+        [
+          "D（filter level = \"ERRO…）",
+          "×",
+          "dedup は重複を取り除くだけで件数は数えず，level が ERROR でない 5xx も漏れます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "ログを JSON などの決まった形で出力することを構造化ログといいます。入れ子の項目はドット記法（例: request.path）で参照できます。"
+    },
+    {
+      "t": "point",
+      "text": "JSON ログはフィールドをそのまま使える。上位 N は stats → sort desc → limit N の順。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "sort は最後の stats の後に置く必要があり，stats の前に sort があるクエリは無効です。"
+    ],
+    [
+      "B",
+      "JSON のフィールドは自動で取り出されるので，statusCode で絞り込み，path ごとに数えて多い順に 5 件表示できます。"
+    ],
+    [
+      "C",
+      "エラーに絞り込んでいないため，すべてのリクエストの件数になってしまいます。"
+    ],
+    [
+      "D",
+      "dedup は重複を取り除くだけで件数は数えず，level が ERROR でない 5xx も漏れます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Stats.html",
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_AnalyzeLogData-discoverable-fields.html"
+    ]
+  }
+}

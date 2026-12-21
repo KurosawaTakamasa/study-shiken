@@ -1,0 +1,16 @@
+{
+  "id": "dva-0046",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "イベントパターン（コンテンツフィルタリング）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "EventBridgeのルールで，カスタムイベントのうち detail.amount が10000より大きく，かつ detail.currency が \"JPY\" のイベントだけに一致させたいと考えています。正しいイベントパターンはどれですか。",
+  "choices": [
+    "{\"detail\": {\"amount\": [\">10000\"], \"currency\": [\"JPY\"]}}",
+    "{\"detail\": {\"amount\": [{\"prefix\": \"10000\"}], \"currency\": [\"JPY\"]}}",
+    "{\"detail\": {\"amount\": [{\"numeric\": [\">\", 10000]}], \"currency\": \"JPY\"}}",
+    "{\"detail\": {\"amount\": [{\"numeric\": [\">\", 10000]}], \"currency\": [\"JPY\"]}}"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0228",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "SSHキー（秘密鍵の権限）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は macOS のターミナルで ssh -i my-key.pem ec2-user@<パブリック DNS> を実行したところ，「UNPROTECTED PRIVATE KEY FILE」というエラーで接続できなかった。最も適切な対処はどれですか。",
+  "choices": [
+    "セキュリティグループで 22 番ポートを 0.0.0.0/0 に開放する。",
+    "秘密鍵ファイルを .ppk 形式に変換してから ssh コマンドで指定する。",
+    "公開鍵を EC2 に再インポートする。",
+    "chmod 400 my-key.pem で，秘密鍵ファイルを自分だけが読み取れるようにする。"
+  ],
+  "answerCount": 1
+}

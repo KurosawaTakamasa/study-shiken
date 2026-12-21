@@ -1,0 +1,106 @@
+{
+  "id": "dva-0381",
+  "answer": [
+    "C"
+  ],
+  "explanation": "UPDATE_ROLLBACK_FAILED は，依存するリソースを元の状態に戻せずロールバックが失敗した状態です。原因を直したうえで，コンソールや CLI からロールバックを続行します。戻せないリソースは ResourcesToSkip で飛ばせます。スキップしたリソースは UPDATE_COMPLETE とされ，テンプレートと状態が合わなくなるので，次の更新の前に整合させます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "UPDATE_ROLLBACK_FAILED は，依存するリソースを元の状態に戻せずロールバックが失敗した状態です。原因を直したうえで，コンソールや CLI からロールバックを続行します。戻せないリソースは ResourcesToSkip で飛ばせます。スキップしたリソースは UPDATE_COMPLETE とされ，テンプレートと状態が合わなくなるので，次の更新の前に整合させます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0381.svg",
+      "alt": "図：［手順：UPDATE_ROLLBACK_FAILED → 原因の確認・修正 → ロールバックを続行 →（必要なら ResourcesToSkip）→ UPDATE_ROLLBACK_COMPLETE］",
+      "caption": "復旧の流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "状態",
+        "意味",
+        "主な対応"
+      ],
+      "rows": [
+        [
+          "UPDATE_ROLLBACK_FAILED",
+          "更新のロールバックに失敗",
+          "ContinueUpdateRollback（ResourcesToSkip）"
+        ],
+        [
+          "DELETE_FAILED",
+          "削除できないリソースがある",
+          "RetainResources を指定して削除をやり直す"
+        ]
+      ],
+      "caption": "失敗系のスタックの状態と対応"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ドリフト検出を実行すれば，削除されたリソ…）",
+          "×",
+          "ドリフト検出は差分を表示するだけで，リソースの修復は行いません。"
+        ],
+        [
+          "B（--disable-rollback を…）",
+          "×",
+          "ロールバックの無効化は次の操作での失敗時の動作の設定で，すでに UPDATE_ROLLBACK_FAILED になったスタックを戻す手段ではありません。"
+        ],
+        [
+          "C（ContinueUpdateRollba…）",
+          "◯",
+          "ContinueUpdateRollback でロールバックを続けられ，戻せないリソースはスキップできます。スキップしたリソースは状態が合わなくなるので後で整合させます。"
+        ],
+        [
+          "D（しばらく待てば，CloudFormati…）",
+          "×",
+          "UPDATE_ROLLBACK_FAILED のスタックは，利用者がロールバックの続行を指示する必要があります。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "スタックの外で（コンソールなどから手作業で）リソースを変更・削除すると，CloudFormation が把握している状態と実際の状態がずれ，更新やロールバックが失敗する原因になります。"
+    },
+    {
+      "t": "point",
+      "text": "UPDATE_ROLLBACK_FAILED は「原因を直す → ContinueUpdateRollback（必要なら ResourcesToSkip）」。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ドリフト検出は差分を表示するだけで，リソースの修復は行いません。"
+    ],
+    [
+      "B",
+      "ロールバックの無効化は次の操作での失敗時の動作の設定で，すでに UPDATE_ROLLBACK_FAILED になったスタックを戻す手段ではありません。"
+    ],
+    [
+      "C",
+      "ContinueUpdateRollback でロールバックを続けられ，戻せないリソースはスキップできます。スキップしたリソースは状態が合わなくなるので後で整合させます。"
+    ],
+    [
+      "D",
+      "UPDATE_ROLLBACK_FAILED のスタックは，利用者がロールバックの続行を指示する必要があります。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html"
+    ]
+  }
+}

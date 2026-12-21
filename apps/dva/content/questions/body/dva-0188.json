@@ -1,0 +1,16 @@
+{
+  "id": "dva-0188",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "認可エラーの解析（DecodeAuthorizationMessage）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者が AWS CLI で EC2 インスタンスを起動しようとしたところ，UnauthorizedOperation エラーとともに長いエンコードされたメッセージが返されました。どのポリシーのどの条件で拒否されたのかを調べたいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "エンコードされたメッセージを Base64 デコードすればそのまま読める",
+    "aws sts decode-authorization-message を実行し，拒否の理由を確認する",
+    "aws sts get-caller-identity を実行すれば，拒否の理由がそのまま表示される",
+    "AWS Support に問い合わせないと内容は確認できない"
+  ],
+  "answerCount": 1
+}

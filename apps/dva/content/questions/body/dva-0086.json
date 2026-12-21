@@ -1,0 +1,16 @@
+{
+  "id": "dva-0086",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "部分バッチレスポンス（イベントソースマッピング）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "SQS をイベントソースとする Lambda 関数で，イベントソースマッピングの FunctionResponseTypes に ReportBatchItemFailures を設定しました。バッチ内の一部のメッセージだけが処理に失敗したとき，失敗したメッセージだけを再処理させるには，関数は何を返せばよいですか。",
+  "choices": [
+    "{\"batchItemFailures\": [{\"itemIdentifier\": \"<失敗したメッセージの receiptHandle>\"}]}",
+    "{\"failedMessages\": [\"<失敗したメッセージの messageId>\"]}",
+    "{\"batchItemFailures\": [{\"itemIdentifier\": \"<失敗したメッセージの messageId>\"}]}",
+    "失敗したメッセージの messageId をエラーメッセージに含めて例外をスローする。"
+  ],
+  "answerCount": 1
+}

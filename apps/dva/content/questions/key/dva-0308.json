@@ -1,0 +1,112 @@
+{
+  "id": "dva-0308",
+  "answer": [
+    "B"
+  ],
+  "explanation": "sam remote test-event コマンドには put（ローカルファイルからスキーマレジストリに保存），get，list，delete があり，共有可能なテストイベントをCLIから管理できます。sam remote invoke の --test-event-name を使うと，共有テストイベントを指定してクラウド上のLambda関数を呼び出せます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "sam remote test-event コマンドには put（ローカルファイルからスキーマレジストリに保存），get，list，delete があり，共有可能なテストイベントをCLIから管理できます。sam remote invoke の --test-event-name を使うと，共有テストイベントを指定してクラウド上のLambda関数を呼び出せます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0308.svg",
+      "alt": "図：［登録：order-created.json →（ファイルを指定）→ sam remote test-event put →（保存）→ lambda-testevent-schemas］／［呼び出し：sam remote invoke →（--test-event-name）→ OrderFunction（クラウド） →（実行）→ 応答］",
+      "caption": "CLIでの共有テストイベントの利用"
+    },
+    {
+      "t": "table",
+      "head": [
+        "サブコマンド",
+        "内容"
+      ],
+      "rows": [
+        [
+          "put",
+          "ローカルファイルのイベントをスキーマレジストリに保存"
+        ],
+        [
+          "get",
+          "共有テストイベントを取得"
+        ],
+        [
+          "list",
+          "関数の共有テストイベントを一覧表示"
+        ],
+        [
+          "delete",
+          "共有テストイベントを削除"
+        ]
+      ],
+      "caption": "sam remote test-event のサブコマンド"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（sam local invoke Ord…）",
+          "×",
+          "sam local invoke はローカル実行用で，イベントを共有テストイベントとして登録する機能はありません。"
+        ],
+        [
+          "B（sam remote test-even…）",
+          "◯",
+          "sam remote test-event put はローカルファイルのイベントをスキーマレジストリに保存し，sam remote invoke の --test-event-name で共有テストイベントを使えます。"
+        ],
+        [
+          "C（sam local generate-e…）",
+          "×",
+          "generate-event はイベントの雛形を出力するだけです。start-lambda はローカルのエンドポイントで，クラウドの関数は呼び出しません。"
+        ],
+        [
+          "D（イベントファイルをS3にアップロードし，…）",
+          "×",
+          "S3のURLを渡しても，それはただの文字列として関数に届くだけで，共有テストイベントにはなりません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "共有可能なテストイベントはスキーマレジストリに保存されるので，コンソールで作ったものとCLIで作ったものを同じように使えます。"
+    },
+    {
+      "t": "point",
+      "text": "共有テストイベントをCLIで扱うなら sam remote test-event（put/get/list/delete）と sam remote invoke --test-event-name。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "sam local invoke はローカル実行用で，イベントを共有テストイベントとして登録する機能はありません。"
+    ],
+    [
+      "B",
+      "sam remote test-event put はローカルファイルのイベントをスキーマレジストリに保存し，sam remote invoke の --test-event-name で共有テストイベントを使えます。"
+    ],
+    [
+      "C",
+      "generate-event はイベントの雛形を出力するだけです。start-lambda はローカルのエンドポイントで，クラウドの関数は呼び出しません。"
+    ],
+    [
+      "D",
+      "S3のURLを渡しても，それはただの文字列として関数に届くだけで，共有テストイベントにはなりません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-remote-test-event.html",
+      "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-remote-invoke.html"
+    ]
+  }
+}

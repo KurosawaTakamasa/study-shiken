@@ -1,0 +1,127 @@
+{
+  "id": "dva-0088",
+  "answer": [
+    "B",
+    "E"
+  ],
+  "explanation": "ストリーム型のイベントソースでは，失敗したバッチが成功するか期限切れになるまで，そのシャードの処理が止まります。BisectBatchOnFunctionError で問題のレコードを切り分け，MaximumRetryAttempts や MaximumRecordAgeInSeconds で再試行を打ち切り，オンフェイル送信先で記録を残します。SQS や SNS の送信先にはレコード本体ではなくメタデータだけが送られるため，必要ならストリームの保持期間内にレコードを取り出します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ストリーム型のイベントソースでは，失敗したバッチが成功するか期限切れになるまで，そのシャードの処理が止まります。BisectBatchOnFunctionError で問題のレコードを切り分け，MaximumRetryAttempts や MaximumRecordAgeInSeconds で再試行を打ち切り，オンフェイル送信先で記録を残します。SQS や SNS の送信先にはレコード本体ではなくメタデータだけが送られるため，必要ならストリームの保持期間内にレコードを取り出します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0088.svg",
+      "alt": "図：［エラー処理の流れ：失敗したバッチ →（BisectBatchOnFunctionError）→ 半分に分割して再試行 →（MaximumRetryAttempts）→ 再試行の上限に到達 →（メタデータを送信）→ オンフェイル送信先（SQS）］",
+      "caption": "不正なレコードの切り分け"
+    },
+    {
+      "t": "table",
+      "head": [
+        "パラメータ",
+        "デフォルト",
+        "範囲・意味"
+      ],
+      "rows": [
+        [
+          "BisectBatchOnFunctionError",
+          "false",
+          "失敗したバッチを 2 つに分けて再試行"
+        ],
+        [
+          "MaximumRetryAttempts",
+          "-1（無限）",
+          "0 〜 10,000"
+        ],
+        [
+          "MaximumRecordAgeInSeconds",
+          "-1（無限）",
+          "最大 604,800 秒"
+        ],
+        [
+          "DestinationConfig（OnFailure）",
+          "なし",
+          "SQS 標準キューまたは SNS 標準トピックなど"
+        ]
+      ],
+      "caption": "ストリームのエラー処理の設定"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ParallelizationFacto…）",
+          "×",
+          "シャードあたりの同時処理数が増えるだけで，失敗し続けるバッチは解消しません。"
+        ],
+        [
+          "B（MaximumRetryAttempts…）",
+          "◯",
+          "デフォルトは -1（無限）で，レコードが期限切れになるまで再試行が続きます。"
+        ],
+        [
+          "C（StartingPosition を L…）",
+          "×",
+          "開始位置はマッピング作成時の読み始めの位置で，失敗したバッチの扱いは変わりません。"
+        ],
+        [
+          "D（関数の非同期呼び出しの設定でデッドレター…）",
+          "×",
+          "ストリームからの呼び出しには関数の DLQ は使われません。"
+        ],
+        [
+          "E（オンフェイル送信先に Amazon SQ…）",
+          "◯",
+          "破棄されたバッチの情報（シャード ID やシーケンス番号などのメタデータ）が送られます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "DynamoDB Streams のデータ保持期間は 24 時間です。デフォルト設定のままだと，1 件の不正レコードがシャードを最大 1 日止めてしまうことがあります。"
+    },
+    {
+      "t": "point",
+      "text": "ストリームの毒レコード対策は「分割・再試行の上限・オンフェイル送信先」の 3 点セット。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "シャードあたりの同時処理数が増えるだけで，失敗し続けるバッチは解消しません。"
+    ],
+    [
+      "B",
+      "デフォルトは -1（無限）で，レコードが期限切れになるまで再試行が続きます。"
+    ],
+    [
+      "C",
+      "開始位置はマッピング作成時の読み始めの位置で，失敗したバッチの扱いは変わりません。"
+    ],
+    [
+      "D",
+      "ストリームからの呼び出しには関数の DLQ は使われません。"
+    ],
+    [
+      "E",
+      "破棄されたバッチの情報（シャード ID やシーケンス番号などのメタデータ）が送られます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-errors.html",
+      "https://docs.aws.amazon.com/lambda/latest/dg/services-ddb-params.html"
+    ]
+  }
+}

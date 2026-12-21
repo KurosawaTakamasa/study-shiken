@@ -1,0 +1,16 @@
+{
+  "id": "dva-0355",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "ブランチ（トリガーのフィルタリング）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "V2 パイプラインのプッシュトリガーに，ブランチのフィルターとして includes: [\"release*\"]，excludes: [\"release-test*\"] を設定しました。開発者が release-test-42 ブランチにプッシュしたとき，パイプラインはどうなりますか。",
+  "choices": [
+    "起動する。includes に一致しているため，excludes は無視される。",
+    "起動しない。includes と excludes の両方に一致した場合は excludes が優先される。",
+    "起動する。includes と excludes は OR で評価される。",
+    "設定エラーになる。includes と excludes に重なるパターンは指定できない。"
+  ],
+  "answerCount": 1
+}

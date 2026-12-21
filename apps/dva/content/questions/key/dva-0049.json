@@ -1,0 +1,111 @@
+{
+  "id": "dva-0049",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Kiroのスペックは，requirements.md（ユーザーストーリーと受け入れ基準をEARS記法で記述），design.md（技術的なアーキテクチャやシーケンス図など），tasks.md（追跡可能なタスクに分けた実装計画）の3つのファイルを作成します。各フェーズを順に完了させてから次に進みます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Kiroのスペックは，requirements.md（ユーザーストーリーと受け入れ基準をEARS記法で記述），design.md（技術的なアーキテクチャやシーケンス図など），tasks.md（追跡可能なタスクに分けた実装計画）の3つのファイルを作成します。各フェーズを順に完了させてから次に進みます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0049.svg",
+      "alt": "図：［流れ：要件 →（requirements.md）→ 設計 →（design.md）→ 実装計画 →（tasks.md）→ 実行］",
+      "caption": "スペックのフェーズ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "ファイル",
+        "内容"
+      ],
+      "rows": [
+        [
+          "requirements.md",
+          "ユーザーストーリーと受け入れ基準（EARS記法）"
+        ],
+        [
+          "design.md",
+          "アーキテクチャ，シーケンス図，実装上の考慮点"
+        ],
+        [
+          "tasks.md",
+          "追跡可能なタスクに分けた実装計画"
+        ]
+      ],
+      "caption": "Kiroのスペックのファイル"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（README.md，CHANGELOG.…）",
+          "×",
+          "一般的なリポジトリの説明用ファイルで，スペックとは関係ありません。"
+        ],
+        [
+          "B（requirements.md，desi…）",
+          "◯",
+          "要件・設計・タスクの3ファイルで構成されます。"
+        ],
+        [
+          "C（product.md，tech.md，s…）",
+          "×",
+          "これはKiroのステアリングの基本ファイル（プロダクト，技術スタック，構成）です。"
+        ],
+        [
+          "D（buildspec.yml，appspe…）",
+          "×",
+          "CodeBuild，CodeDeploy，SAM（CloudFormation）の設定ファイルです。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "仕様駆動開発（spec-driven development）は，AIにいきなりコードを書かせるのではなく，まず要件と設計を文書として固め，それに沿ってタスクを実装していく進め方です。"
+    },
+    {
+      "t": "point",
+      "text": "Kiroのスペック＝requirements.md（EARS）・design.md・tasks.md。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "一般的なリポジトリの説明用ファイルで，スペックとは関係ありません。"
+    ],
+    [
+      "B",
+      "要件・設計・タスクの3ファイルで構成されます。"
+    ],
+    [
+      "C",
+      "これはKiroのステアリングの基本ファイル（プロダクト，技術スタック，構成）です。"
+    ],
+    [
+      "D",
+      "CodeBuild，CodeDeploy，SAM（CloudFormation）の設定ファイルです。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0449"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://kiro.dev/docs/specs/",
+      "https://kiro.dev/docs/specs/feature-specs/"
+    ]
+  }
+}

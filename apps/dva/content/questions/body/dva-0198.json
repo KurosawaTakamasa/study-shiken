@@ -1,0 +1,16 @@
+{
+  "id": "dva-0198",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "転送中の暗号化（バケットポリシー・aws:SecureTransport）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "セキュリティ監査で「Amazon S3 バケットへの暗号化されていない HTTP でのアクセスをすべて拒否すること」を求められた。開発者が追加すべきバケットポリシーのステートメントとして最も適切なものはどれですか。",
+  "choices": [
+    "条件 \"Bool\": {\"aws:SecureTransport\": \"true\"} で，バケットと配下のオブジェクトへの s3:* を Deny する。",
+    "バケットのデフォルト暗号化を SSE-KMS に設定し，カスタマーマネージドキーを指定する。",
+    "条件 \"Null\": {\"s3:x-amz-server-side-encryption\": \"true\"} で，s3:PutObject を Deny する。",
+    "条件 \"Bool\": {\"aws:SecureTransport\": \"false\"} で，バケットと配下のオブジェクトへの s3:* を Deny する。"
+  ],
+  "answerCount": 1
+}

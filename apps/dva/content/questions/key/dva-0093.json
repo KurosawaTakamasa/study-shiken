@@ -1,0 +1,120 @@
+{
+  "id": "dva-0093",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Lambda プロキシ統合では，API Gateway がリクエスト全体を event として関数に渡し，関数の戻り値をそのまま HTTP レスポンスに変換します。戻り値は statusCode，headers（または multiValueHeaders），body（文字列），isBase64Encoded を持つ JSON である必要があり，形式が違うと 502 Bad Gateway になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Lambda プロキシ統合では，API Gateway がリクエスト全体を event として関数に渡し，関数の戻り値をそのまま HTTP レスポンスに変換します。戻り値は statusCode，headers（または multiValueHeaders），body（文字列），isBase64Encoded を持つ JSON である必要があり，形式が違うと 502 Bad Gateway になります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0093.svg",
+      "alt": "図：［正しい形式：クライアント →（HTTPS リクエスト）→ API Gateway →（event（リクエスト全体））→ Lambda →（statusCode／body を返す）→ HTTP 200 応答］／［形式が違う：クライアント →（HTTPS リクエスト）→ API Gateway →（event）→ Lambda →（{\"message\": \"ok\"}）→ 502 Bad Gateway］",
+      "caption": "Lambda プロキシ統合の流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "キー",
+        "内容",
+        "必須"
+      ],
+      "rows": [
+        [
+          "statusCode",
+          "HTTP ステータスコード（数値）",
+          "必要"
+        ],
+        [
+          "headers／multiValueHeaders",
+          "レスポンスヘッダー",
+          "任意"
+        ],
+        [
+          "body",
+          "レスポンス本文（文字列。JSON は json.dumps で文字列化）",
+          "任意"
+        ],
+        [
+          "isBase64Encoded",
+          "バイナリを Base64 で返すときに true",
+          "任意"
+        ]
+      ],
+      "caption": "プロキシ統合の戻り値"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（return {\"statusCode\"…）",
+          "◯",
+          "プロキシ統合では，決められた JSON 形式（statusCode，headers，body など）で返す必要があり，body は文字列にします。"
+        ],
+        [
+          "B（return \"ok\" のように，sta…）",
+          "×",
+          "決められた形式ではないため，やはり 502 になります。"
+        ],
+        [
+          "C（raise Exception(\"ok\"…）",
+          "×",
+          "例外はエラー応答になり，正常な結果は返せません。"
+        ],
+        [
+          "D（API Gateway の統合タイプは変…）",
+          "×",
+          "原因は応答の形式なので，タイムアウトを延ばしても解決しません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "プロキシ統合は，API Gateway 側でマッピングを書かずに，リクエストとレスポンスの変換をすべて関数のコードで行う方式です。CORS を使う場合は headers に Access-Control-Allow-Origin を含めます。"
+    },
+    {
+      "t": "point",
+      "text": "プロキシ統合の戻り値は statusCode と文字列の body を含む形式。違うと 502。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "プロキシ統合では，決められた JSON 形式（statusCode，headers，body など）で返す必要があり，body は文字列にします。"
+    ],
+    [
+      "B",
+      "決められた形式ではないため，やはり 502 になります。"
+    ],
+    [
+      "C",
+      "例外はエラー応答になり，正常な結果は返せません。"
+    ],
+    [
+      "D",
+      "原因は応答の形式なので，タイムアウトを延ばしても解決しません。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0021",
+    "dva-0041"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html"
+    ]
+  }
+}

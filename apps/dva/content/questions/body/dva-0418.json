@@ -1,0 +1,16 @@
+{
+  "id": "dva-0418",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "ヘルスチェック（ターゲットグループ）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Application Load Balancer（ALB）の背後にあるEC2上のWebアプリをデプロイしたところ，ターゲットがすべて unhealthy になりました。ターゲットのヘルスの理由コードは Target.ResponseCodeMismatch で，「Health checks failed with these codes: [302]」と表示されています。ヘルスチェックのパスは既定値のままで，アプリは未ログインのアクセスを / からログイン画面へリダイレクトします。最も適切な対処はどれですか。",
+  "choices": [
+    "ログイン不要で200を返す /health を用意し，ヘルスチェックパスをそこに変更する。",
+    "ヘルスチェックの間隔を最大の300秒に延ばし，チェックの回数を減らす。",
+    "ヘルスチェックのプロトコルをTCPに変更し，ポートが開いているかだけを確認する。",
+    "非正常のしきい値（UnhealthyThresholdCount）を最大の10に引き上げる。"
+  ],
+  "answerCount": 1
+}

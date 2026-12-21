@@ -1,0 +1,107 @@
+{
+  "id": "dva-0306",
+  "answer": [
+    "D"
+  ],
+  "explanation": "共有可能なテストイベントを表示・共有・編集するには，EventBridgeスキーマレジストリのAPI操作（CreateRegistry，CreateSchema，DeleteSchema，DeleteSchemaVersion，DescribeRegistry，DescribeSchema，GetDiscoveredSchema，ListSchemaVersions，UpdateSchema）すべての権限が必要です。権限があるのに使えない場合は，レジストリのリソースベースポリシーで制限されていないかも確認します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "共有可能なテストイベントを表示・共有・編集するには，EventBridgeスキーマレジストリのAPI操作（CreateRegistry，CreateSchema，DeleteSchema，DeleteSchemaVersion，DescribeRegistry，DescribeSchema，GetDiscoveredSchema，ListSchemaVersions，UpdateSchema）すべての権限が必要です。権限があるのに使えない場合は，レジストリのリソースベースポリシーで制限されていないかも確認します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0306.svg",
+      "alt": "図：［権限あり：開発者 →（テストタブ）→ Lambdaコンソール →（schemas:Describe*）→ lambda-testevent-schemas →（成功）→ イベント表示］／［権限なし：開発者 →（テストタブ）→ Lambdaコンソール →（AccessDenied）→ lambda-testevent-schemas →（失敗）→ 表示できない］",
+      "caption": "権限の有無による違い"
+    },
+    {
+      "t": "table",
+      "head": [
+        "症状",
+        "確認すること"
+      ],
+      "rows": [
+        [
+          "共有テストイベントが表示されない",
+          "スキーマレジストリのAPI操作の権限"
+        ],
+        [
+          "権限があっても表示されない",
+          "レジストリのリソースベースポリシー"
+        ],
+        [
+          "プライベートイベントを他人が見られない",
+          "仕様どおり（作成者のみ）"
+        ]
+      ],
+      "caption": "症状と確認すること"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（lambda:InvokeAsync 権…）",
+          "×",
+          "テストイベントの表示に必要なのはスキーマレジストリの権限で，非同期呼び出しの権限ではありません。"
+        ],
+        [
+          "B（events:PutEvents 権限を…）",
+          "×",
+          "PutEvents はイベントバスにイベントを送る権限で，スキーマレジストリのテストイベントを読む権限ではありません。"
+        ],
+        [
+          "C（関数のバージョンを発行し，バージョンを指…）",
+          "×",
+          "バージョンの発行は共有テストイベントへのアクセス権とは関係ありません。"
+        ],
+        [
+          "D（EventBridge スキーマレジスト…）",
+          "◯",
+          "共有可能なテストイベントの表示・共有・編集には，スキーマレジストリの一連のAPI操作の権限が必要です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "IAMポリシーでは，操作は「サービスの接頭辞:API名」の形で書きます。EventBridgeのスキーマ関連の操作は schemas: で始まります。"
+    },
+    {
+      "t": "point",
+      "text": "共有テストイベントが見えないときは，Lambdaの権限ではなくスキーマレジストリ（schemas:*系）の権限を確認する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "テストイベントの表示に必要なのはスキーマレジストリの権限で，非同期呼び出しの権限ではありません。"
+    ],
+    [
+      "B",
+      "PutEvents はイベントバスにイベントを送る権限で，スキーマレジストリのテストイベントを読む権限ではありません。"
+    ],
+    [
+      "C",
+      "バージョンの発行は共有テストイベントへのアクセス権とは関係ありません。"
+    ],
+    [
+      "D",
+      "共有可能なテストイベントの表示・共有・編集には，スキーマレジストリの一連のAPI操作の権限が必要です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/testing-functions.html"
+    ]
+  }
+}

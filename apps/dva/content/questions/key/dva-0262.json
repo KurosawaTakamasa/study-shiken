@@ -1,0 +1,109 @@
+{
+  "id": "dva-0262",
+  "answer": [
+    "D"
+  ],
+  "explanation": "モデル呼び出しログをSSE-KMSで暗号化したS3バケットに出力する場合，バケットポリシー（s3:PutObject）に加えて，KMSキーポリシーでBedrockに kms:GenerateDataKey を許可する必要があります。100KBを超えるJSON本文やバイナリデータ（画像など）はS3にのみ出力されるため，S3側の保護は特に重要です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "モデル呼び出しログをSSE-KMSで暗号化したS3バケットに出力する場合，バケットポリシー（s3:PutObject）に加えて，KMSキーポリシーでBedrockに kms:GenerateDataKey を許可する必要があります。100KBを超えるJSON本文やバイナリデータ（画像など）はS3にのみ出力されるため，S3側の保護は特に重要です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0262.svg",
+      "alt": "図：Bedrock（呼び出しログ） →（GenerateDataKey）→ AWS KMS →（暗号化して PutObject）→ S3バケット（SSE-KMS）",
+      "caption": "呼び出しログのS3出力"
+    },
+    {
+      "t": "table",
+      "head": [
+        "ポリシー",
+        "Principal",
+        "Action",
+        "条件"
+      ],
+      "rows": [
+        [
+          "バケットポリシー",
+          "bedrock.amazonaws.com",
+          "s3:PutObject",
+          "aws:SourceAccount / aws:SourceArn"
+        ],
+        [
+          "KMSキーポリシー",
+          "bedrock.amazonaws.com",
+          "kms:GenerateDataKey",
+          "aws:SourceAccount / aws:SourceArn"
+        ]
+      ],
+      "caption": "S3出力に必要な許可"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ログ出力先を，別アカウントにある専用のロ…）",
+          "×",
+          "モデル呼び出しログの出力先は，ログ設定と同じアカウント・同じリージョンのものだけがサポートされます。"
+        ],
+        [
+          "B（バケットのブロックパブリックアクセスを無…）",
+          "×",
+          "機密データを含むログのバケットを公開するのは重大なセキュリティリスクで，原因の解決にもなりません。"
+        ],
+        [
+          "C（KMSキーを非対称キーに作り直し，ログ出…）",
+          "×",
+          "S3のSSE-KMSで使うのは対称キーです。キーの種類ではなく，Bedrockへのキー利用許可が不足していることが原因です。"
+        ],
+        [
+          "D（キーポリシーで bedrock.amaz…）",
+          "◯",
+          "SSE-KMSのバケットへ書き込むには，Bedrockがデータキーを生成できる必要があります。条件キーで自分のアカウントからの利用に限定するのが推奨です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "SSE-KMSでは，オブジェクトを書き込む主体がKMSでデータキーを生成し，そのキーでデータを暗号化します。そのため書き込む主体にKMSキーの利用許可が必要です。"
+    },
+    {
+      "t": "point",
+      "text": "SSE-KMSのS3へBedrockのログを出すには，バケットポリシーとKMSキーポリシーの両方でBedrockを許可する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "モデル呼び出しログの出力先は，ログ設定と同じアカウント・同じリージョンのものだけがサポートされます。"
+    ],
+    [
+      "B",
+      "機密データを含むログのバケットを公開するのは重大なセキュリティリスクで，原因の解決にもなりません。"
+    ],
+    [
+      "C",
+      "S3のSSE-KMSで使うのは対称キーです。キーの種類ではなく，Bedrockへのキー利用許可が不足していることが原因です。"
+    ],
+    [
+      "D",
+      "SSE-KMSのバケットへ書き込むには，Bedrockがデータキーを生成できる必要があります。条件キーで自分のアカウントからの利用に限定するのが推奨です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0335",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "ライフサイクルイベントフック（テストトラフィック）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "CodeDeploy による Amazon ECS のブルー/グリーンデプロイで，テスト用リスナーを設定しています。置き換えタスクセットにテスト用リスナー経由のトラフィックが流れるようになった時点で統合テストを実行し，失敗したら本番トラフィックを移す前にロールバックしたいと考えています。テスト用の Lambda 関数を指定するフックとして最も適切なものはどれですか。",
+  "choices": [
+    "BeforeInstall",
+    "AfterAllowTraffic",
+    "AfterAllowTestTraffic",
+    "ValidateService"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,17 @@
+{
+  "id": "dva-0236",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "クロスアカウントアクセス（リソースポリシー・キーポリシー）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "アカウント A の AWS Secrets Manager に保存したシークレットを，アカウント B の Lambda 関数から GetSecretValue で読み取りたい。アカウント A のカスタマーマネージドキーのキーポリシーで kms:Decrypt を許可することと，アカウント B のロールの IAM ポリシーは，別の担当が設定する。このほかに必要な設定はどれですか。（2つ選択）",
+  "choices": [
+    "アカウント B から呼び出すときは，シークレットの完全な ARN ではなくシークレット名だけを指定する。",
+    "シークレットを，アカウント A のカスタマーマネージド KMS キーで暗号化する。",
+    "アカウント B の Lambda 実行ロールに kms:GenerateDataKey を付与する。",
+    "アカウント A のシークレットのリソースポリシーで，アカウント B の Lambda 実行ロールに secretsmanager:GetSecretValue を許可する。",
+    "AWS マネージドキー（aws/secretsmanager）のキーポリシーを編集して，アカウント B からの利用を許可する。"
+  ],
+  "answerCount": 2
+}

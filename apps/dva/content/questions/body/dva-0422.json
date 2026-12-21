@@ -1,0 +1,17 @@
+{
+  "id": "dva-0422",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "liveness probe（readiness probe・startup probe）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Amazon EKSで動くJavaアプリは，起動にかかる時間が環境によって1〜3分とばらつきます。また，起動後にキャッシュを再読み込みする間は一時的にリクエストを処理できません。Kubernetesのプローブの説明として正しいものはどれですか。（2つ選択）",
+  "choices": [
+    "readiness probe が失敗したPodは，再起動されずにServiceからのトラフィックの送信先から外れ，成功すると再びトラフィックを受け取る。",
+    "startup probe が成功するまでは，liveness probe と readiness probe は無効になるため，起動時間が予測できないアプリに向いている。",
+    "readiness probe が失敗し続けると，kubeletはPodを終了して作り直す。",
+    "liveness probe が失敗したPodは，再起動されずにトラフィックの送信先から外れるだけである。",
+    "startup probe は起動後もPodが動いている間ずっと実行され，デッドロックを検知する。"
+  ],
+  "answerCount": 2
+}

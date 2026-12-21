@@ -1,0 +1,107 @@
+{
+  "id": "dva-0064",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Lambda には lambda:VpcIds，lambda:SubnetIds，lambda:SecurityGroupIds という IAM 条件キーがあり，CreateFunction と UpdateFunctionConfiguration の VPC 設定を制御できます。lambda:VpcIds が Null のときに Deny すれば，VPC 接続のない関数を作れなくなります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Lambda には lambda:VpcIds，lambda:SubnetIds，lambda:SecurityGroupIds という IAM 条件キーがあり，CreateFunction と UpdateFunctionConfiguration の VPC 設定を制御できます。lambda:VpcIds が Null のときに Deny すれば，VPC 接続のない関数を作れなくなります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0064.svg",
+      "alt": "図：［拒否される例：開発者 → CreateFunction（VPC 設定なし） →（lambda:VpcIds が Null）→ IAM ポリシー評価 →（Deny に一致）→ 拒否］／［許可される例：開発者 → CreateFunction（VPC 設定あり） →（lambda:VpcIds あり）→ IAM ポリシー評価 →（Deny に一致しない）→ 作成成功］",
+      "caption": "VPC 接続を強制する流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "条件キー",
+        "使い方の例"
+      ],
+      "rows": [
+        [
+          "lambda:VpcIds",
+          "Null のとき Deny → VPC 接続を必須にする"
+        ],
+        [
+          "lambda:SubnetIds",
+          "許可したサブネット以外を Deny"
+        ],
+        [
+          "lambda:SecurityGroupIds",
+          "許可したセキュリティグループ以外を Deny"
+        ]
+      ],
+      "caption": "VPC 設定を制御する条件キー"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（各関数のリソースベースポリシーで，VPC…）",
+          "×",
+          "リソースベースポリシーは呼び出し側の制御で，関数が VPC に接続されているかどうかは強制できません。"
+        ],
+        [
+          "B（実行ロールから ec2:CreateNe…）",
+          "×",
+          "これでは VPC 接続そのものができなくなり，目的と逆の結果になります。"
+        ],
+        [
+          "C（毎日 1 回，VPC 設定のない関数を一…）",
+          "×",
+          "見つけることはできますが，作成時点で防ぐことはできません。"
+        ],
+        [
+          "D（関数の作成・更新で lambda:Vpc…）",
+          "◯",
+          "VPC 設定を含まない作成・更新リクエストを拒否できます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "IAM ポリシーの Condition で Null 演算子を使うと「そのキーがリクエストに含まれていないか」を判定できます。"
+    },
+    {
+      "t": "point",
+      "text": "Lambda の VPC 接続を強制するなら条件キー lambda:VpcIds（Null で Deny）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "リソースベースポリシーは呼び出し側の制御で，関数が VPC に接続されているかどうかは強制できません。"
+    ],
+    [
+      "B",
+      "これでは VPC 接続そのものができなくなり，目的と逆の結果になります。"
+    ],
+    [
+      "C",
+      "見つけることはできますが，作成時点で防ぐことはできません。"
+    ],
+    [
+      "D",
+      "VPC 設定を含まない作成・更新リクエストを拒否できます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+    ]
+  }
+}

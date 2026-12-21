@@ -1,0 +1,111 @@
+{
+  "id": "dva-0086",
+  "answer": [
+    "C"
+  ],
+  "explanation": "部分バッチレスポンスを有効にすると，関数は失敗したメッセージの messageId を batchItemFailures の itemIdentifier として返します。Lambda はそれ以外のメッセージを成功としてキューから削除し，失敗したものだけが可視性タイムアウト後に再処理されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "部分バッチレスポンスを有効にすると，関数は失敗したメッセージの messageId を batchItemFailures の itemIdentifier として返します。Lambda はそれ以外のメッセージを成功としてキューから削除し，失敗したものだけが可視性タイムアウト後に再処理されます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0086.svg",
+      "alt": "図：［5 件中 2 件失敗：SQS（id1〜id5） →（バッチで取得）→ Lambda →（batchItemFailures を返す）→ 失敗の報告（id2, id4） →（id1, id3, id5 は削除）→ id2, id4 だけ再表示］",
+      "caption": "部分バッチレスポンスの動き"
+    },
+    {
+      "t": "table",
+      "head": [
+        "関数の戻り値",
+        "扱い"
+      ],
+      "rows": [
+        [
+          "batchItemFailures に失敗分の messageId",
+          "その分だけ再処理"
+        ],
+        [
+          "空のリスト／null／空の応答",
+          "すべて成功"
+        ],
+        [
+          "不正な JSON，空文字や存在しない itemIdentifier",
+          "すべて失敗（バッチ全体を再処理）"
+        ],
+        [
+          "未処理の例外",
+          "すべて失敗（バッチ全体を再処理）"
+        ]
+      ],
+      "caption": "戻り値と扱われ方"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（{\"batchItemFailures\"…）",
+          "×",
+          "itemIdentifier には messageId を指定します。存在しない ID とみなされると，バッチ全体が失敗扱いになります。"
+        ],
+        [
+          "B（{\"failedMessages\": […）",
+          "×",
+          "キー名が違います。決められた形式でないと，バッチ全体が失敗として扱われます。"
+        ],
+        [
+          "C（{\"batchItemFailures\"…）",
+          "◯",
+          "ここに含めたメッセージだけがキューで再び見えるようになります。"
+        ],
+        [
+          "D（失敗したメッセージの messageId…）",
+          "×",
+          "未処理の例外が起きると，バッチ全体が失敗として扱われます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "空のリストや null を返すと「すべて成功」と扱われます。一方，不正な JSON，空文字や存在しない itemIdentifier を返すと「すべて失敗」と扱われます。"
+    },
+    {
+      "t": "point",
+      "text": "部分バッチレスポンスでは batchItemFailures に失敗した messageId を itemIdentifier として返す。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "itemIdentifier には messageId を指定します。存在しない ID とみなされると，バッチ全体が失敗扱いになります。"
+    ],
+    [
+      "B",
+      "キー名が違います。決められた形式でないと，バッチ全体が失敗として扱われます。"
+    ],
+    [
+      "C",
+      "ここに含めたメッセージだけがキューで再び見えるようになります。"
+    ],
+    [
+      "D",
+      "未処理の例外が起きると，バッチ全体が失敗として扱われます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html"
+    ]
+  }
+}

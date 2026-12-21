@@ -43,16 +43,22 @@
         割合（2.5% きざみ）を入れ、模擬試験の分野ごとの数が公式の数とぴったり同じになるようにする
       - 合格ライン 70% が公式に公開されている（passNote でそのことを出す）
 
+  ■ AWS 認定 デベロッパー アソシエイト（dva。2026-12-21 に足した。docs/spec/25-aws-dva.md）
+    SAA と同じアソシエイトの試験で、問題数・時間・合格スコア（65問・130分・720）も同じです。
+    違うのは分野（開発・セキュリティ・テストとデプロイ・トラブルシューティングと最適化）と配点だけなので、
+    ほかの値（模擬試験は3回・難易度 35:65・複数選択は2つまで）は SAA にならいます。
+
   画面にも DB にも触れない純粋なデータと関数なので、ブラウザ・Lambda・スクリプトのどこからでも読めます。
 */
 
 import { CODE_LANGS, KANA_LABELS, LABELS, SC_CODE_LANGS, type CodeLang, type Label } from "./types";
 
 /** 試験の ID（URL・DB の exam の項目・問題の ID の頭に使う） */
-export const EXAM_IDS = ["clf", "saa", "aib", "sc", "gk", "pyj"] as const;
+export const EXAM_IDS = ["clf", "saa", "aib", "sc", "gk", "pyj", "dva"] as const;
 /**
- * 試験の ID の型（"clf" | "saa" | "aib" | "sc" | "gk" | "pyj"）。
- * sc ＝ 情報処理安全確保支援士〈2026-12-05〉、gk ＝ G検定〈2026-12-12〉、pyj ＝ Python 3 エンジニア認定実践試験〈2026-12-15〉
+ * 試験の ID の型（"clf" | "saa" | "aib" | "sc" | "gk" | "pyj" | "dva"）。
+ * sc ＝ 情報処理安全確保支援士〈2026-12-05〉、gk ＝ G検定〈2026-12-12〉、pyj ＝ Python 3 エンジニア認定実践試験〈2026-12-15〉、
+ * dva ＝ AWS 認定 デベロッパー アソシエイト〈2026-12-21〉
  */
 export type ExamId = (typeof EXAM_IDS)[number];
 
@@ -365,8 +371,43 @@ export const PYJ: ExamSpec = {
   passNote: "本番の合格ラインは正答率 70%（1000点中 700点）で、このサイトの目安と同じです",
 };
 
+/**
+ * AWS 認定 デベロッパー アソシエイト（DVA-C03。2026-12-21 に追加。docs/spec/25-aws-dva.md）
+ *
+ * 値の出どころ（2026-12-21 に AWS の公式の日本語の試験ガイド〈developer-associate-03〉と認定のページで確かめた）
+ *   - 版 … DVA-C03（2026-12-01 から。前の DVA-C02 は 2026-11-30 で終わった）
+ *   - 分野と配点 … 試験ガイドの「試験内容の概要」の4分野（30・26・22・22%）。名前は日本語の試験ガイドのまま
+ *   - 問題数・時間 … 65問（採点される50問＋採点されない15問）・130分（SAA と同じ。65問すべてを採点する考え方も同じ）
+ *   - 合格 … 100〜1,000 の換算スコアで 720。換算のしかたは公開されていないので、このサイトの目安は正答率 72%（SAA と同じ考え）
+ * SAA にならったこと（開発者の依頼「SAA と同じ作りで」。決めたことは 25-aws-dva.md 1章）
+ *   - 模擬試験は3回まで・難易度は basic 35%・advanced 65%・ゲストは第1回・複数選択は「2つ選ぶ」まで
+ */
+export const DVA: ExamSpec = {
+  id: "dva",
+  code: "DVA-C03",
+  name: "AWS Certified Developer - Associate",
+  siteName: "AWS デベロッパー アソシエイト模試",
+  idPrefix: "dva",
+  domains: [
+    { id: 1, name: "AWS のサービスによる開発", weight: 30 },
+    { id: 2, name: "セキュリティ", weight: 26 },
+    { id: 3, name: "テストとデプロイ", weight: 22 },
+    { id: 4, name: "トラブルシューティングと最適化", weight: 22 },
+  ],
+  mock: { total: 65, minutes: 130, maxSets: 3 },
+  practice: { total: 10 },
+  passRate: 72,
+  // 試験ガイドの「試験の結果」：合格スコアは 720（2026-12-21 に確かめた）
+  scaledPassScore: 720,
+  levelMix: { basic: 35, advanced: 65 },
+  guestSetLimit: { mock: 1, practice: 1, applied: 1 },
+  maxAnswerCount: 2,
+  labels: LABELS,
+  codeLangs: CODE_LANGS,
+};
+
 /** 試験の ID → 設定 */
-export const EXAM_SPECS: Readonly<Record<ExamId, ExamSpec>> = { clf: CLF, saa: SAA, aib: AIB, sc: SC, gk: GK, pyj: PYJ };
+export const EXAM_SPECS: Readonly<Record<ExamId, ExamSpec>> = { clf: CLF, saa: SAA, aib: AIB, sc: SC, gk: GK, pyj: PYJ, dva: DVA };
 
 /**
  * 届いた値を試験の ID として読む。

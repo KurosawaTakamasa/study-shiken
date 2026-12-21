@@ -1,0 +1,17 @@
+{
+  "id": "dva-0287",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "プライベートAPI（リソースポリシー）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は社内システム向けの REST API を，特定の VPC 内からだけ呼び出せるようにしたい。Amazon API Gateway でエンドポイントタイプがプライベートの API を作成した。この API を VPC から呼び出せるようにするために必要な作業はどれですか。（2つ選択）",
+  "choices": [
+    "VPC のプライベートサブネットに NAT ゲートウェイを作成し，インターネット経由でプライベート API に接続させる。",
+    "VPC に execute-api サービス用のインターフェイス VPC エンドポイントを作成する。",
+    "aws:SourceVpce などの条件で VPC からの execute-api:Invoke を許可するリソースポリシーを付けてデプロイする。",
+    "execute-api 用のゲートウェイ VPC エンドポイントを作成し，ルートテーブルに追加する。",
+    "API のエンドポイントタイプをエッジ最適化に変換し，CloudFront 経由で VPC からアクセスさせる。"
+  ],
+  "answerCount": 2
+}

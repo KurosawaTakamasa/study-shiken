@@ -1,0 +1,115 @@
+{
+  "id": "dva-0368",
+  "answer": [
+    "D"
+  ],
+  "explanation": "スロットリングされた要求や他の呼び出しエラーは，Invocations にも Errors にも数えられません。そのため「Errors は 0 なのに失敗がある」「Invocations が要求数より少ない」ときは，Throttles を確認するのが近道です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "スロットリングされた要求や他の呼び出しエラーは，Invocations にも Errors にも数えられません。そのため「Errors は 0 なのに失敗がある」「Invocations が要求数より少ない」ときは，Throttles を確認するのが近道です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0368.svg",
+      "alt": "図：［受け付け：クライアントの要求 → 実行された →（成功・失敗とも数える）→ Invocations］／［拒否：クライアントの要求 → スロットリング →（Invocations・Errors には入らない）→ Throttles］",
+      "caption": "要求の行き先"
+    },
+    {
+      "t": "table",
+      "head": [
+        "メトリクス",
+        "意味"
+      ],
+      "rows": [
+        [
+          "Invocations",
+          "関数コードが実行された回数（スロットリングは含まない）"
+        ],
+        [
+          "Errors",
+          "関数エラーになった実行の回数"
+        ],
+        [
+          "Throttles",
+          "スロットリングされた要求の回数"
+        ],
+        [
+          "Duration",
+          "関数コードがイベントを処理した時間"
+        ],
+        [
+          "IteratorAge",
+          "ストリームのレコードが関数に渡されるまでの遅れ"
+        ]
+      ],
+      "caption": "Lambda の主なメトリクス"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Duration）",
+          "×",
+          "関数コードの処理時間を表すメトリクスで，呼び出しが受け付けられなかったことは分かりません。"
+        ],
+        [
+          "B（IteratorAge）",
+          "×",
+          "DynamoDB や Kinesis などのストリームから読み込むときの遅れを表すメトリクスです。"
+        ],
+        [
+          "C（DeadLetterErrors）",
+          "×",
+          "非同期呼び出しで DLQ への送信に失敗した回数で，今回の現象の説明にはなりません。"
+        ],
+        [
+          "D（Throttles）",
+          "◯",
+          "スロットリングされた要求は Invocations にも Errors にも数えられないため，この現象と一致します。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Invocations は関数コードが実行された回数（課金される要求数），Errors はそのうち関数エラーになった回数です。そもそも実行されなかった要求はどちらにも入りません。"
+    },
+    {
+      "t": "point",
+      "text": "Errors が 0 でも失敗するなら Throttles を見る（スロットリングは Invocations・Errors に入らない）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "関数コードの処理時間を表すメトリクスで，呼び出しが受け付けられなかったことは分かりません。"
+    ],
+    [
+      "B",
+      "DynamoDB や Kinesis などのストリームから読み込むときの遅れを表すメトリクスです。"
+    ],
+    [
+      "C",
+      "非同期呼び出しで DLQ への送信に失敗した回数で，今回の現象の説明にはなりません。"
+    ],
+    [
+      "D",
+      "スロットリングされた要求は Invocations にも Errors にも数えられないため，この現象と一致します。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0410",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "Service Quotas（CloudWatchアラーム）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "あるアプリは，利用量がアカウントのサービスクォータに近づくと処理が失敗するおそれがあります。開発者は，利用量がクォータの80%を超えたら事前に通知を受け取り，引き上げを申請したいと考えています。対象のクォータはCloudWatchアラームに対応しています。最も適切な方法はどれですか。",
+  "choices": [
+    "AWS Budgetsでコスト予算を作成し，予算の80%で通知する。",
+    "AWS/Usage のメトリクス m1 の数式 m1/SERVICE_QUOTA(m1)*100 が80を超えたら鳴るアラームを作る。",
+    "AWS CloudTrailで ThrottlingException が記録されたら，手動で確認する運用にする。",
+    "毎月1日に，すべてのクォータの引き上げリクエストを自動で送信するスクリプトを実行する。"
+  ],
+  "answerCount": 1
+}

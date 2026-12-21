@@ -1,0 +1,121 @@
+{
+  "id": "dva-0434",
+  "answer": [
+    "C",
+    "E"
+  ],
+  "explanation": "SQS のバッチアクション（SendMessageBatch，DeleteMessageBatch，ChangeMessageVisibilityBatch）を使うと，最大 10 件のメッセージを 1 回の呼び出しで扱えます。受信も MaxNumberOfMessages で最大 10 件まとめて取得できます。API 呼び出しの回数が減り，コストとスループットが改善します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "SQS のバッチアクション（SendMessageBatch，DeleteMessageBatch，ChangeMessageVisibilityBatch）を使うと，最大 10 件のメッセージを 1 回の呼び出しで扱えます。受信も MaxNumberOfMessages で最大 10 件まとめて取得できます。API 呼び出しの回数が減り，コストとスループットが改善します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0434.svg",
+      "alt": "図：［送信：プロデューサー → SendMessageBatch（10 件） →（1 回の呼び出し）→ SQS キュー］／［受信：SQS キュー → ReceiveMessage（最大 10 件） →（処理後）→ DeleteMessageBatch］",
+      "caption": "バッチで呼び出しを減らす"
+    },
+    {
+      "t": "table",
+      "head": [
+        "アクション",
+        "まとめられる件数",
+        "用途"
+      ],
+      "rows": [
+        [
+          "SendMessageBatch",
+          "最大 10 件（合計 1 MiB まで）",
+          "送信"
+        ],
+        [
+          "DeleteMessageBatch",
+          "最大 10 件",
+          "処理済みメッセージの削除"
+        ],
+        [
+          "ChangeMessageVisibilityBatch",
+          "最大 10 件",
+          "可視性タイムアウトの変更"
+        ]
+      ],
+      "caption": "SQS のバッチアクション"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（SendMessageBatch で 1…）",
+          "×",
+          "1 回のバッチで扱えるのは最大 10 件です。"
+        ],
+        [
+          "B（キューの可視性タイムアウトを 12 時間…）",
+          "×",
+          "可視性タイムアウトは呼び出し回数とは関係なく，処理に失敗したメッセージの再処理が遅れるだけです。"
+        ],
+        [
+          "C（受信側で MaxNumberOfMess…）",
+          "◯",
+          "受信も削除もまとめて行うことで，呼び出し回数とコストを減らせます。"
+        ],
+        [
+          "D（SQS をやめて，すべてのメッセージを …）",
+          "×",
+          "SNS はプッシュ型の配信でキューのように蓄積しないため，受信側で順番に取り出して処理する用途の置き換えにはなりません。"
+        ],
+        [
+          "E（送信側で SendMessageBatc…）",
+          "◯",
+          "バッチアクションで最大 10 件を 1 回の呼び出しで扱えます。1 回の SendMessageBatch の合計サイズは 1 MiB までです。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "SQS の料金はリクエスト（API 呼び出し）数にもとづくため，まとめて処理するとコストが下がります。ロングポーリングと組み合わせると，さらに無駄な呼び出しを減らせます。"
+    },
+    {
+      "t": "point",
+      "text": "SQS のバッチは「最大 10 件・送信は合計 1 MiB まで」。送信・受信・削除をまとめて呼び出し回数を減らす。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "1 回のバッチで扱えるのは最大 10 件です。"
+    ],
+    [
+      "B",
+      "可視性タイムアウトは呼び出し回数とは関係なく，処理に失敗したメッセージの再処理が遅れるだけです。"
+    ],
+    [
+      "C",
+      "受信も削除もまとめて行うことで，呼び出し回数とコストを減らせます。"
+    ],
+    [
+      "D",
+      "SNS はプッシュ型の配信でキューのように蓄積しないため，受信側で順番に取り出して処理する用途の置き換えにはなりません。"
+    ],
+    [
+      "E",
+      "バッチアクションで最大 10 件を 1 回の呼び出しで扱えます。1 回の SendMessageBatch の合計サイズは 1 MiB までです。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-batch-api-actions.html"
+    ]
+  }
+}

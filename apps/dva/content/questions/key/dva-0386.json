@@ -1,0 +1,111 @@
+{
+  "id": "dva-0386",
+  "answer": [
+    "A"
+  ],
+  "explanation": "CodeBuild は Session Manager によるビルドのデバッグに対応しています。buildspec に codebuild-breakpoint を書いてビルドを一時停止させ，セッション接続を有効にしてビルドすると，コンソールのリンクや aws ssm start-session でコンテナに入れます。セッション接続を有効にしないと，codebuild-breakpoint と codebuild-resume は無視されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CodeBuild は Session Manager によるビルドのデバッグに対応しています。buildspec に codebuild-breakpoint を書いてビルドを一時停止させ，セッション接続を有効にしてビルドすると，コンソールのリンクや aws ssm start-session でコンテナに入れます。セッション接続を有効にしないと，codebuild-breakpoint と codebuild-resume は無視されます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0386.svg",
+      "alt": "図：［手順：ビルド開始 → codebuild-breakpoint で一時停止 → Session Manager で接続・調査 → codebuild-resume で再開］",
+      "caption": "デバッグの流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "内容"
+      ],
+      "rows": [
+        [
+          "一時停止",
+          "buildspec に codebuild-breakpoint"
+        ],
+        [
+          "必要な設定",
+          "セッション接続を有効にする"
+        ],
+        [
+          "接続",
+          "コンソールのリンク，または aws ssm start-session"
+        ],
+        [
+          "再開",
+          "コンテナ内で codebuild-resume"
+        ]
+      ],
+      "caption": "Session Manager でのビルドのデバッグ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（buildspec に codebuil…）",
+          "◯",
+          "Session Manager を使ってビルドを一時停止した状態のコンテナに接続でき，調べ終わったら codebuild-resume で続行できます。"
+        ],
+        [
+          "B（ビルドプロジェクトにキーペアを設定し，ビ…）",
+          "×",
+          "CodeBuild のビルド環境にキーペアを設定して SSH で接続するしくみはありません。"
+        ],
+        [
+          "C（ビルドのタイムアウトを延ばし，build…）",
+          "×",
+          "待つだけではコンテナの中に入れないので，状態を確認できません。"
+        ],
+        [
+          "D（CloudWatch Logs へのログ…）",
+          "×",
+          "ログは確認できますが，ビルド中のコンテナに入って直接調べることはできません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Session Manager は Systems Manager の機能で，SSH のポートやキーペアなしにサーバーやコンテナのシェルに接続できます。CodeBuild の場合，サービスロールに ssmmessages の権限が必要です（Windows 環境では使えません）。"
+    },
+    {
+      "t": "point",
+      "text": "ビルド中のコンテナを調べるなら codebuild-breakpoint＋Session Manager，再開は codebuild-resume。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Session Manager を使ってビルドを一時停止した状態のコンテナに接続でき，調べ終わったら codebuild-resume で続行できます。"
+    ],
+    [
+      "B",
+      "CodeBuild のビルド環境にキーペアを設定して SSH で接続するしくみはありません。"
+    ],
+    [
+      "C",
+      "待つだけではコンテナの中に入れないので，状態を確認できません。"
+    ],
+    [
+      "D",
+      "ログは確認できますが，ビルド中のコンテナに入って直接調べることはできません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/codebuild/latest/userguide/session-manager.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0384",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "ライフサイクルフック（デプロイ失敗）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "AWS SAM で Lambda 関数を段階的にデプロイし，BeforeAllowTraffic フックとして検証用の Lambda 関数を設定しました。検証関数のログではテストが成功していますが，デプロイは進行中のまま止まり，約 1 時間後に失敗します。最も可能性が高い原因はどれですか。",
+  "choices": [
+    "検証関数のタイムアウトが短すぎて，テストの途中で止まっている。",
+    "デプロイ設定を Canary から AllAtOnce に変える必要がある。",
+    "新しいバージョンの関数にエイリアスが設定されていない。",
+    "検証関数が，テストの結果を CodeDeploy に通知していない。"
+  ],
+  "answerCount": 1
+}

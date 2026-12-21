@@ -1,0 +1,116 @@
+{
+  "id": "dva-0052",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Converse APIは，メッセージをサポートするすべてのBedrockのモデルで使える一貫したAPIです。一度コードを書けば，modelIdを変えるだけで別のモデルを使えます。会話の履歴（roleがuser／assistantのmessages），システムプロンプト，ツール使用，ガードレールにも対応し，モデル固有のパラメータはadditionalModelRequestFieldsで渡せます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Converse APIは，メッセージをサポートするすべてのBedrockのモデルで使える一貫したAPIです。一度コードを書けば，modelIdを変えるだけで別のモデルを使えます。会話の履歴（roleがuser／assistantのmessages），システムプロンプト，ツール使用，ガードレールにも対応し，モデル固有のパラメータはadditionalModelRequestFieldsで渡せます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0052.svg",
+      "alt": "図：［モデルA：アプリ（共通コード） →（messages）→ Converse API →（modelId=A）→ モデルA］／［モデルB：アプリ（共通コード） →（messages）→ Converse API →（modelId=B）→ モデルB］",
+      "caption": "Converse APIによるモデルの切り替え"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "InvokeModel",
+        "Converse"
+      ],
+      "rows": [
+        [
+          "リクエスト形式",
+          "モデルごとに異なる",
+          "全モデル共通（messages等）"
+        ],
+        [
+          "モデル固有のパラメータ",
+          "本文に直接書く",
+          "additionalModelRequestFieldsで渡す"
+        ],
+        [
+          "ストリーミング版",
+          "InvokeModelWithResponseStream",
+          "ConverseStream"
+        ],
+        [
+          "必要なIAM権限",
+          "bedrock:InvokeModel",
+          "bedrock:InvokeModel"
+        ]
+      ],
+      "caption": "InvokeModelとConverseの比較"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（InvokeModel APIで，モデル…）",
+          "×",
+          "InvokeModelはモデル固有の形式で本文を書くため，モデルを変えるたびにコードの修正が必要です。"
+        ],
+        [
+          "B（Converse APIで共通の形式でリ…）",
+          "◯",
+          "共通の形式で書けるので，モデルの切り替えが容易です。"
+        ],
+        [
+          "C（バッチ推論ジョブ（CreateModel…）",
+          "×",
+          "バッチ推論は大量のデータを非同期でまとめて処理する機能で，対話型のチャットボットには向きません。"
+        ],
+        [
+          "D（Amazon ComprehendのDe…）",
+          "×",
+          "Comprehendは感情分析などの自然言語処理サービスで，生成AIのチャットには使えません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "基盤モデル（FM）は大量のデータで事前学習された大規模なAIモデルです。Bedrockでは複数の企業のモデルを同じAPIから使えます。"
+    },
+    {
+      "t": "point",
+      "text": "モデルを切り替えやすくしたい→Converse API（共通形式，modelIdを変えるだけ）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "InvokeModelはモデル固有の形式で本文を書くため，モデルを変えるたびにコードの修正が必要です。"
+    ],
+    [
+      "B",
+      "共通の形式で書けるので，モデルの切り替えが容易です。"
+    ],
+    [
+      "C",
+      "バッチ推論は大量のデータを非同期でまとめて処理する機能で，対話型のチャットボットには向きません。"
+    ],
+    [
+      "D",
+      "Comprehendは感情分析などの自然言語処理サービスで，生成AIのチャットには使えません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0099",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "イベントソースマッピング（並列化係数）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Kinesis Data Streams（シャード数 4）をイベントソースとする Lambda 関数の処理が追いつかず，IteratorAge が増え続けています。シャード数は変えずに，同じパーティションキー内の順序を保ったままスループットを上げたいと考えています。最も適切な設定はどれですか。",
+  "choices": [
+    "イベントソースマッピングの ParallelizationFactor を増やす。",
+    "イベントソースマッピングのバッチサイズを 1 に下げる。",
+    "StartingPosition を LATEST に変更する。",
+    "関数の予約済み同時実行数を 4 に設定する。"
+  ],
+  "answerCount": 1
+}

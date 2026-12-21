@@ -1,0 +1,16 @@
+{
+  "id": "dva-0274",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "Dockerfile（コンテナイメージ）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は AWS 提供のベースイメージを使い，Python 3.12 の AWS Lambda 関数をコンテナイメージとして作成している。関数は東京リージョン（ap-northeast-1）の x86_64 アーキテクチャで動かす。イメージの作り方として正しいものはどれですか。",
+  "choices": [
+    "public.ecr.aws/lambda/python:3.12 をベースに CMD でハンドラーを指定し，linux/amd64 でビルドして同じリージョンの ECR に置く。",
+    "FROM python:3.12 を指定し，CMD [\"python\", \"lambda_function.py\"] でスクリプトとして起動して ECR にプッシュする。",
+    "x86_64 と arm64 の両方を含むマルチアーキテクチャイメージを1つ作り，両方のアーキテクチャの関数で共有する。",
+    "イメージを us-west-2 の ECR リポジトリにプッシュし，ap-northeast-1 の関数からそのイメージ URI を指定する。"
+  ],
+  "answerCount": 1
+}

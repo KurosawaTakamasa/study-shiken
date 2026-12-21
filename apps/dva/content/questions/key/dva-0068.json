@@ -1,0 +1,85 @@
+{
+  "id": "dva-0068",
+  "answer": [
+    "D"
+  ],
+  "explanation": "VPC 設定付きの関数を作成すると，Lambda は Hyperplane ENI を作成します。その間，関数は Pending 状態で呼び出せず，ENI の準備ができると Active になります。既存の関数で VPC 設定を変えた場合は，公開済みのバージョンは引き続き呼び出せます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "VPC 設定付きの関数を作成すると，Lambda は Hyperplane ENI を作成します。その間，関数は Pending 状態で呼び出せず，ENI の準備ができると Active になります。既存の関数で VPC 設定を変えた場合は，公開済みのバージョンは引き続き呼び出せます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0068.svg",
+      "alt": "図：［作成直後：関数を作成 →（ENI 作成開始）→ Pending →（ENI 準備完了）→ Active］／［長期間未使用：Active →（14 日間呼び出しなし）→ Inactive →（次の呼び出し（失敗））→ Pending］",
+      "caption": "VPC 接続関数の状態の移り変わり"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（予約済み同時実行数が設定されていないため…）",
+          "×",
+          "予約済み同時実行数は任意の設定で，未設定でも関数は呼び出せます。"
+        ],
+        [
+          "B（関数にレイヤーが追加されていないため，ラ…）",
+          "×",
+          "レイヤーは任意の機能で，Pending 状態とは関係ありません。"
+        ],
+        [
+          "C（関数の環境変数が KMS で暗号化される…）",
+          "×",
+          "環境変数の暗号化で Pending 状態になることはありません。"
+        ],
+        [
+          "D（VPC 接続用の ENI を作成中で，関…）",
+          "◯",
+          "ENI の作成には数分かかることがあり，その間は Pending 状態です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Lambda 関数には Pending，Active，Inactive，Failed などの状態があります。14 日間呼び出しがないと ENI が回収されて Inactive になり，次の呼び出しは失敗して再び Pending になります。"
+    },
+    {
+      "t": "point",
+      "text": "VPC 接続の関数は ENI 作成中は Pending で呼び出せない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "予約済み同時実行数は任意の設定で，未設定でも関数は呼び出せます。"
+    ],
+    [
+      "B",
+      "レイヤーは任意の機能で，Pending 状態とは関係ありません。"
+    ],
+    [
+      "C",
+      "環境変数の暗号化で Pending 状態になることはありません。"
+    ],
+    [
+      "D",
+      "ENI の作成には数分かかることがあり，その間は Pending 状態です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html"
+    ]
+  }
+}

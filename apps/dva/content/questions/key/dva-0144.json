@@ -1,0 +1,111 @@
+{
+  "id": "dva-0144",
+  "answer": [
+    "B"
+  ],
+  "explanation": "拡張フローでは，GetId でIDを確立したあと，同じ認証情報（IDトークンなど）を添えて GetCredentialsForIdentity を呼び出すと，IDプールの設定に従ってロールが選ばれ一時的な認証情報が返されます。API呼び出しが少なく，アプリがロール選択や STS 呼び出しを持たないため，AWSはこちらを推奨しています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "拡張フローでは，GetId でIDを確立したあと，同じ認証情報（IDトークンなど）を添えて GetCredentialsForIdentity を呼び出すと，IDプールの設定に従ってロールが選ばれ一時的な認証情報が返されます。API呼び出しが少なく，アプリがロール選択や STS 呼び出しを持たないため，AWSはこちらを推奨しています。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0144.svg",
+      "alt": "図：［拡張フロー：アプリ →（IDトークン）→ GetId →（identity ID）→ GetCredentialsForIdentity →（ロール選択はIDプール）→ 一時認証情報］",
+      "caption": "拡張フローの呼び出し"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "拡張（簡略化）フロー",
+        "基本（クラシック）フロー"
+      ],
+      "rows": [
+        [
+          "API",
+          "GetId → GetCredentialsForIdentity",
+          "GetId → GetOpenIdToken → AssumeRoleWithWebIdentity"
+        ],
+        [
+          "ロール選択",
+          "IDプール側の設定",
+          "アプリ側で指定"
+        ],
+        [
+          "推奨度",
+          "推奨",
+          "必要なときだけ有効化"
+        ]
+      ],
+      "caption": "IDプールの認証フロー比較"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（InitiateAuth → Assum…）",
+          "×",
+          "InitiateAuth はユーザープールのサインインAPIです。AssumeRole はIAMプリンシパルの認証情報が必要で，IDプールの手順ではありません。"
+        ],
+        [
+          "B（GetId → GetCredentia…）",
+          "◯",
+          "GetId でID（identity ID）を取得し，GetCredentialsForIdentity で一時的なAWS認証情報を受け取ります。"
+        ],
+        [
+          "C（GetId → GetOpenIdTok…）",
+          "×",
+          "GetSessionToken はIAMユーザーがMFA付き一時認証情報を得るためのAPIで，IDプールのフローには含まれません。"
+        ],
+        [
+          "D（GetOpenIdToken → Ass…）",
+          "×",
+          "これは基本（クラシック）フローの後半の手順です。拡張フローではアプリが STS を直接呼び出しません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "IDプールには「拡張（簡略化）フロー」と「基本（クラシック）フロー」の2種類があります。違いは，ロールの選択をIDプール側で行うか，アプリ側で行うかです。"
+    },
+    {
+      "t": "point",
+      "text": "拡張フローは GetId → GetCredentialsForIdentity の2ステップで，推奨される方式。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "InitiateAuth はユーザープールのサインインAPIです。AssumeRole はIAMプリンシパルの認証情報が必要で，IDプールの手順ではありません。"
+    ],
+    [
+      "B",
+      "GetId でID（identity ID）を取得し，GetCredentialsForIdentity で一時的なAWS認証情報を受け取ります。"
+    ],
+    [
+      "C",
+      "GetSessionToken はIAMユーザーがMFA付き一時認証情報を得るためのAPIで，IDプールのフローには含まれません。"
+    ],
+    [
+      "D",
+      "これは基本（クラシック）フローの後半の手順です。拡張フローではアプリが STS を直接呼び出しません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.html"
+    ]
+  }
+}

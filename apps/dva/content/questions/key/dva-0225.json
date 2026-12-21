@@ -1,0 +1,86 @@
+{
+  "id": "dva-0225",
+  "answer": [
+    "A"
+  ],
+  "explanation": "CloudFormation で AWS::EC2::KeyPair を使って新しいキーペアを作成すると，秘密鍵は Systems Manager Parameter Store の /ec2/keypair/{key_pair_id} というパラメータに保存されます。キーペア ID を調べ，get-parameter に --with-decryption を付けて取得します。スタックがキーペアを削除すると，このパラメータも削除されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CloudFormation で AWS::EC2::KeyPair を使って新しいキーペアを作成すると，秘密鍵は Systems Manager Parameter Store の /ec2/keypair/{key_pair_id} というパラメータに保存されます。キーペア ID を調べ，get-parameter に --with-decryption を付けて取得します。スタックがキーペアを削除すると，このパラメータも削除されます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0225.svg",
+      "alt": "図：［作成：CloudFormation スタック →（AWS::EC2::KeyPair）→ EC2 キーペア（公開鍵）］／［秘密鍵：CloudFormation スタック →（秘密鍵を保存）→ Parameter Store /ec2/keypair/ID →（get-parameter --with-decryption）→ 開発者 PC（.pem）］",
+      "caption": "CloudFormation で作成したキーペア"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Parameter Store のパラメ…）",
+          "◯",
+          "CloudFormation で新しく作成したキーペアの秘密鍵は Parameter Store の /ec2/keypair/{key_pair_id} に保存される。"
+        ],
+        [
+          "B（スタックの出力（Outputs）タブに秘…）",
+          "×",
+          "秘密鍵がスタックの出力に自動で表示されることはない。"
+        ],
+        [
+          "C（AWS Secrets Manager …）",
+          "×",
+          "保存先は Secrets Manager ではなく Systems Manager Parameter Store。"
+        ],
+        [
+          "D（EC2 コンソールのキーペア画面で「秘密…）",
+          "×",
+          "EC2 コンソールから秘密鍵を後でダウンロードする機能はない。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "PublicKeyMaterial を指定して既存の公開鍵をインポートした場合は，CloudFormation は秘密鍵を作成・保存しません（秘密鍵は利用者が持っているため）。"
+    },
+    {
+      "t": "point",
+      "text": "CloudFormation で作ったキーペアの秘密鍵は Parameter Store の /ec2/keypair/キーペアID。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "CloudFormation で新しく作成したキーペアの秘密鍵は Parameter Store の /ec2/keypair/{key_pair_id} に保存される。"
+    ],
+    [
+      "B",
+      "秘密鍵がスタックの出力に自動で表示されることはない。"
+    ],
+    [
+      "C",
+      "保存先は Secrets Manager ではなく Systems Manager Parameter Store。"
+    ],
+    [
+      "D",
+      "EC2 コンソールから秘密鍵を後でダウンロードする機能はない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-keypair.html",
+      "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html"
+    ]
+  }
+}

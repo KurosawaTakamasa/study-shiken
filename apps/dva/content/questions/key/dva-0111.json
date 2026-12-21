@@ -1,0 +1,112 @@
+{
+  "id": "dva-0111",
+  "answer": [
+    "A",
+    "D"
+  ],
+  "explanation": "CloudWatch Logs のログデータはデフォルトで無期限に保存されるため，ロググループごとに保持期間を設定する必要があります。RDS の DB インスタンスの自動バックアップ保持期間は 0〜35 日で，0 にすると自動バックアップが無効になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CloudWatch Logs のログデータはデフォルトで無期限に保存されるため，ロググループごとに保持期間を設定する必要があります。RDS の DB インスタンスの自動バックアップ保持期間は 0〜35 日で，0 にすると自動バックアップが無効になります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "サービス",
+        "設定範囲・既定値"
+      ],
+      "rows": [
+        [
+          "CloudWatch Logs",
+          "既定は無期限（Never Expire）。ロググループごとに設定"
+        ],
+        [
+          "RDS 自動バックアップ",
+          "0〜35 日（0 で無効）。既定は CLI/API 1 日，コンソール 7 日"
+        ],
+        [
+          "DynamoDB PITR",
+          "1〜35 日（既定 35 日），秒単位で復元ポイント"
+        ]
+      ],
+      "caption": "主なサービスの保持期間設定"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（CloudWatch Logs のロググ…）",
+          "◯",
+          "コンソールでも既定値は「Never Expire（失効しない）」です。"
+        ],
+        [
+          "B（DynamoDB のポイントインタイムリ…）",
+          "×",
+          "DynamoDB PITR の復旧期間（RecoveryPeriodInDays）は 1〜35 日で，既定は 35 日です。"
+        ],
+        [
+          "C（Amazon RDS の自動バックアップ…）",
+          "×",
+          "API や AWS CLI で保持期間を指定せずに作成した場合の既定は 1 日で，コンソールで作成した場合は 7 日です。"
+        ],
+        [
+          "D（Amazon RDS の DB インスタ…）",
+          "◯",
+          "なおリードレプリカがあるソース DB では 0 にする前にレプリカの昇格または削除が必要です。"
+        ],
+        [
+          "E（CloudWatch Logs は保持期…）",
+          "×",
+          "保持期間に達したログイベントは削除対象としてマークされますが，実際の削除までには通常最大 72 時間程度かかります。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "データの保持期間（リテンション）は，ログやバックアップをいつまで残すかの設定です。長すぎるとコストが増え，短すぎると調査や復旧ができなくなるため，要件に合わせて決めます。"
+    },
+    {
+      "t": "point",
+      "text": "CloudWatch Logs は既定で無期限，RDS 自動バックアップは 0〜35 日，DynamoDB PITR は 1〜35 日。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "コンソールでも既定値は「Never Expire（失効しない）」です。"
+    ],
+    [
+      "B",
+      "DynamoDB PITR の復旧期間（RecoveryPeriodInDays）は 1〜35 日で，既定は 35 日です。"
+    ],
+    [
+      "C",
+      "API や AWS CLI で保持期間を指定せずに作成した場合の既定は 1 日で，コンソールで作成した場合は 7 日です。"
+    ],
+    [
+      "D",
+      "なおリードレプリカがあるソース DB では 0 にする前にレプリカの昇格または削除が必要です。"
+    ],
+    [
+      "E",
+      "保持期間に達したログイベントは削除対象としてマークされますが，実際の削除までには通常最大 72 時間程度かかります。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html",
+      "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html"
+    ]
+  }
+}

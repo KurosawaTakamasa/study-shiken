@@ -1,0 +1,16 @@
+{
+  "id": "dva-0106",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "TTL（DynamoDB Streams・アーカイブ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある EC サイトは注文履歴を Amazon DynamoDB に保存し，TTL で 1 年後に自動削除しています。監査のため，TTL で削除される注文の内容をすべて Amazon S3 に保管する必要があります。最も運用負荷が少ない方法はどれですか。",
+  "choices": [
+    "毎日 Lambda 関数で Scan を実行し，翌日に期限切れになる項目を S3 にコピーする",
+    "Streams をビュータイプ OLD_IMAGE（または NEW_AND_OLD_IMAGES）で有効にし，Lambda で削除レコードを S3 に書き込む",
+    "Streams をビュータイプ KEYS_ONLY で有効にし，Lambda で削除された項目を GetItem してから S3 に書き込む",
+    "TTL を無効にし，S3 ライフサイクルルールで DynamoDB の項目を 1 年後に S3 Glacier Deep Archive へ移行する"
+  ],
+  "answerCount": 1
+}

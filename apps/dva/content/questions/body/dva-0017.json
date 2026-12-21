@@ -1,0 +1,17 @@
+{
+  "id": "dva-0017",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "再試行（エラーの分類）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は，AWS SDKを使ったアプリケーションで発生するエラーのうち，どれが自動的に再試行され，どれが即座にアプリケーションに返されるかを整理しています。AWS SDKの標準の再試行で自動的に再試行されるエラーはどれですか。（2つ選択）",
+  "choices": [
+    "ThrottlingException",
+    "AccessDeniedException",
+    "エラーコードを伴わないHTTP 503（Service Unavailable）",
+    "ValidationException",
+    "ResourceNotFoundException"
+  ],
+  "answerCount": 2
+}

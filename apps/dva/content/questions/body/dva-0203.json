@@ -1,0 +1,16 @@
+{
+  "id": "dva-0203",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "ACM証明書（証明書のリージョン）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は東京リージョン（ap-northeast-1）でアプリケーションを運用しており，Amazon CloudFront ディストリビューションに独自ドメイン www.example.com を設定したい。東京リージョンの ACM で証明書を発行したが，CloudFront の設定画面で証明書を選択できない。最も適切な対処はどれですか。",
+  "choices": [
+    "米国東部（バージニア北部）リージョン（us-east-1）の ACM で証明書をリクエストし直し，それを CloudFront に設定する。",
+    "CloudFront は ACM 証明書に対応していないため，IAM にサーバー証明書をアップロードする。",
+    "証明書の検証方法をメール検証から DNS 検証に変更する。",
+    "東京リージョンの証明書を ExportCertificate でエクスポートし，CloudFront にインポートする。"
+  ],
+  "answerCount": 1
+}

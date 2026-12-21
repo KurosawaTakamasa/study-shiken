@@ -1,0 +1,16 @@
+{
+  "id": "dva-0078",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "拡張機能（パラメータのキャッシュ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Lambda 関数が呼び出しのたびに AWS Systems Manager Parameter Store から設定値を取得しているため，API 呼び出し回数と応答時間が増えています。設定値の変更は 5 分以内に反映されれば十分です。キャッシュ処理を自分で実装せずに改善する方法として最も適切なものはどれですか。",
+  "choices": [
+    "Parameter Store の値をすべて環境変数にコピーし，値が変わるたびに手動で更新する。",
+    "Amazon ElastiCache クラスターを作成し，設定値をキャッシュするコードを書く。",
+    "Parameters and Secrets Lambda Extension を追加し，値をキャッシュして取得する。",
+    "関数のプロビジョニングされた同時実行を増やす。"
+  ],
+  "answerCount": 1
+}

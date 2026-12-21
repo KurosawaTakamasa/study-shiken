@@ -1,0 +1,16 @@
+{
+  "id": "dva-0376",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "Logs Insightsクエリ（Lambdaログ）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Lambda 関数のロググループに対して，1 時間ごとに「使用メモリの最大値」と「処理時間の 99 パーセンタイル」を求めたいと考えています。正しいクエリはどれですか。",
+  "choices": [
+    "filter @type = \"REPORT\" | stats max(@memorySize), pct(@duration, 99) by bin(1h)",
+    "filter @type = \"REPORT\" | stats max(@maxMemoryUsed), percentile(@duration, 99) by bin(1h)",
+    "filter @type = \"REPORT\" | stats max(@maxMemoryUsed), pct(@duration, 99) by bin(1h)",
+    "filter @message like /START/ | stats max(@maxMemoryUsed), pct(@duration, 99) by bin(1h)"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,17 @@
+{
+  "id": "dva-0216",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "エンベロープ暗号化（GenerateDataKey）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は AWS SDK を使ってエンベロープ暗号化を自分で実装している。正しい手順はどれですか。（2つ選択）",
+  "choices": [
+    "復号するときに備えて，GenerateDataKey が返した平文のデータキーを暗号化データと一緒に保存しておく。",
+    "GenerateDataKey の応答に含まれる CiphertextBlob（暗号化されたデータキー）を，暗号化したデータと一緒に保存する。",
+    "復号するときは，暗号化したデータ本体を KMS の Decrypt に渡して復号してもらう。",
+    "平文のデータキー（Plaintext）は，ローカルでの暗号化に使ったらできるだけ早くメモリから消去する。",
+    "データキーを生成するときは，非対称 KMS キーを指定する。"
+  ],
+  "answerCount": 2
+}

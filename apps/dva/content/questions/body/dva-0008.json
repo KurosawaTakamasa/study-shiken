@@ -1,0 +1,16 @@
+{
+  "id": "dva-0008",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "非同期呼び出し（呼び出しタイプ）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者はAWS SDKを使って，あるLambda関数から別のLambda関数を呼び出しています。呼び出し先の処理結果を待つ必要はなく，イベントを渡したらすぐに次の処理に進みたいと考えています。Invoke APIで指定すべき設定はどれですか。",
+  "choices": [
+    "InvocationTypeにRequestResponseを指定する",
+    "InvocationTypeにDryRunを指定する",
+    "InvocationTypeにAsyncを指定する",
+    "InvocationTypeにEventを指定する"
+  ],
+  "answerCount": 1
+}

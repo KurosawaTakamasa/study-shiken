@@ -1,0 +1,107 @@
+{
+  "id": "dva-0444",
+  "answer": [
+    "D"
+  ],
+  "explanation": "CloudWatch Container Insights は，Amazon EKS，Amazon ECS，Kubernetes on EC2 などのコンテナ環境から，CPU，メモリ，ディスク，ネットワークのメトリクスを自動で収集し，クラスター／ノード／ポッド／タスク／サービスの各レベルで集計します。再起動失敗などの診断情報もあり，アラームも設定できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CloudWatch Container Insights は，Amazon EKS，Amazon ECS，Kubernetes on EC2 などのコンテナ環境から，CPU，メモリ，ディスク，ネットワークのメトリクスを自動で収集し，クラスター／ノード／ポッド／タスク／サービスの各レベルで集計します。再起動失敗などの診断情報もあり，アラームも設定できます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0444.svg",
+      "alt": "図：［集計：クラスター → ノード → ポッド／サービス → コンテナ］",
+      "caption": "Container Insights の集計レベル"
+    },
+    {
+      "t": "table",
+      "head": [
+        "機能",
+        "主な用途"
+      ],
+      "rows": [
+        [
+          "Container Insights",
+          "クラスター〜ポッドのリソース使用状況と診断"
+        ],
+        [
+          "X-Ray のトレースマップ",
+          "サービス間の呼び出しとレイテンシー"
+        ],
+        [
+          "CloudWatch Logs Insights",
+          "ログの検索・集計"
+        ]
+      ],
+      "caption": "コンテナの監視で使う機能"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AWS CloudTrail で EKS…）",
+          "×",
+          "CloudTrail はコントロールプレーンの API 操作の記録で，コンテナのリソース使用量は分かりません。"
+        ],
+        [
+          "B（Amazon VPC フローログだけを有…）",
+          "×",
+          "ネットワークの通信記録は取れますが，CPU やメモリの使用状況は分かりません。"
+        ],
+        [
+          "C（各ポッドのアプリケーションログを Clo…）",
+          "×",
+          "手間がかかり，ノードやポッドの単位でのリソース使用量を体系的に把握できません。"
+        ],
+        [
+          "D（CloudWatch Container…）",
+          "◯",
+          "Container Insights はクラスター，ノード，ポッド，タスク，サービスの各レベルで CPU，メモリ，ディスク，ネットワークのメトリクスを集計し，コンテナの再起動失敗などの診断情報も提供します。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Container Insights は埋め込みメトリクスフォーマットの性能ログイベントとしてデータを集め，そこから集計メトリクスを作ります。より細かい分析は CloudWatch Logs Insights で生のイベントを調べます。"
+    },
+    {
+      "t": "point",
+      "text": "コンテナ環境のリソース使用状況を階層的に見るなら CloudWatch Container Insights。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "CloudTrail はコントロールプレーンの API 操作の記録で，コンテナのリソース使用量は分かりません。"
+    ],
+    [
+      "B",
+      "ネットワークの通信記録は取れますが，CPU やメモリの使用状況は分かりません。"
+    ],
+    [
+      "C",
+      "手間がかかり，ノードやポッドの単位でのリソース使用量を体系的に把握できません。"
+    ],
+    [
+      "D",
+      "Container Insights はクラスター，ノード，ポッド，タスク，サービスの各レベルで CPU，メモリ，ディスク，ネットワークのメトリクスを集計し，コンテナの再起動失敗などの診断情報も提供します。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContainerInsights.html"
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "dva-0040",
+  "answer": [
+    "C"
+  ],
+  "explanation": "Boto3のTypeSerializerはPythonのfloatを受け付けず，intかDecimalを数値（N型）として扱います。浮動小数点の誤差を避けるため，Decimal(str(値)) のように文字列を経由してDecimalに変換するのが一般的です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Boto3のTypeSerializerはPythonのfloatを受け付けず，intかDecimalを数値（N型）として扱います。浮動小数点の誤差を避けるため，Decimal(str(値)) のように文字列を経由してDecimalに変換するのが一般的です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Pythonの型",
+        "結果"
+      ],
+      "rows": [
+        [
+          "int",
+          "N型として保存"
+        ],
+        [
+          "Decimal",
+          "N型として保存"
+        ],
+        [
+          "float",
+          "TypeError（Decimalを使うよう指示）"
+        ],
+        [
+          "Infinity／NaN",
+          "TypeError"
+        ]
+      ],
+      "caption": "Boto3のTypeSerializerの数値の扱い"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（価格を文字列に変換してString型の属…）",
+          "×",
+          "保存はできますが，数値として比較や計算（条件式での大小比較など）ができなくなります。"
+        ],
+        [
+          "B（低レベルクライアントで {'N': 1.…）",
+          "×",
+          "低レベルAPIではN型の値は '1.5' のように文字列で指定する必要があります。"
+        ],
+        [
+          "C（Decimal(str(1.5)) のよ…）",
+          "◯",
+          "DecimalならBoto3がN型として正しくシリアライズします。"
+        ],
+        [
+          "D（価格はすべて四捨五入して整数にしてから保…）",
+          "×",
+          "価格の精度が失われ，データが変わってしまいます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "floatは2進数で小数を近似するため，0.1のような値でもわずかな誤差が出ます。Decimalは10進数で正確に表せるので，金額などに向いています。"
+    },
+    {
+      "t": "point",
+      "text": "Boto3でDynamoDBに小数を書く→floatではなくDecimal（Decimal(str(x))）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "保存はできますが，数値として比較や計算（条件式での大小比較など）ができなくなります。"
+    ],
+    [
+      "B",
+      "低レベルAPIではN型の値は '1.5' のように文字列で指定する必要があります。"
+    ],
+    [
+      "C",
+      "DecimalならBoto3がN型として正しくシリアライズします。"
+    ],
+    [
+      "D",
+      "価格の精度が失われ，データが変わってしまいます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/boto3/latest/_modules/boto3/dynamodb/types.html"
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "dva-0218",
+  "answer": [
+    "A"
+  ],
+  "explanation": "暗号化コンテキストは，暗号文に暗号学的に結び付けられる秘密ではないキーと値のペア（追加認証データ: AAD）です。復号時には暗号化時と完全に同じ暗号化コンテキストを渡す必要があり，一致しないと InvalidCiphertextException で失敗します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "暗号化コンテキストは，暗号文に暗号学的に結び付けられる秘密ではないキーと値のペア（追加認証データ: AAD）です。復号時には暗号化時と完全に同じ暗号化コンテキストを渡す必要があり，一致しないと InvalidCiphertextException で失敗します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "内容"
+      ],
+      "rows": [
+        [
+          "秘密情報か",
+          "秘密ではない（CloudTrail に平文で記録）"
+        ],
+        [
+          "復号時",
+          "暗号化時と完全一致が必要（大文字・小文字を区別）"
+        ],
+        [
+          "ポリシーでの利用",
+          "kms:EncryptionContext:キー名 などの条件キーで制御できる"
+        ],
+        [
+          "対応するキー",
+          "対称暗号化 KMS キーのみ"
+        ]
+      ],
+      "caption": "暗号化コンテキストの性質"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Decrypt の呼び出しで，暗号化時と…）",
+          "◯",
+          "暗号化コンテキストは追加認証データ（AAD）として暗号文に結び付けられ，復号時に完全一致で指定しないと InvalidCiphertextException になる。"
+        ],
+        [
+          "B（対称暗号化 KMS キーで Decryp…）",
+          "×",
+          "対称キーの暗号文にはキー ID が含まれているため，Decrypt で KeyId を指定しなくても復号できる。"
+        ],
+        [
+          "C（暗号化コンテキストは機密情報として扱われ…）",
+          "×",
+          "そのような権限はない。暗号化コンテキストは秘密情報ではなく，CloudTrail に平文で記録される。"
+        ],
+        [
+          "D（暗号化コンテキストを付けて暗号化したデー…）",
+          "×",
+          "同じ暗号化コンテキストを指定すれば Decrypt で直接復号できる。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "暗号化コンテキストは CloudTrail に平文で記録されるため，機密情報を入れてはいけません。一方で kms:EncryptionContext:キー名 という条件キーで，キーポリシーや IAM ポリシーの条件にも使えます。"
+    },
+    {
+      "t": "point",
+      "text": "Decrypt では暗号化時と完全一致の暗号化コンテキストが必要。不一致なら InvalidCiphertextException。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "暗号化コンテキストは追加認証データ（AAD）として暗号文に結び付けられ，復号時に完全一致で指定しないと InvalidCiphertextException になる。"
+    ],
+    [
+      "B",
+      "対称キーの暗号文にはキー ID が含まれているため，Decrypt で KeyId を指定しなくても復号できる。"
+    ],
+    [
+      "C",
+      "そのような権限はない。暗号化コンテキストは秘密情報ではなく，CloudTrail に平文で記録される。"
+    ],
+    [
+      "D",
+      "同じ暗号化コンテキストを指定すれば Decrypt で直接復号できる。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/kms/latest/APIReference/API_Encrypt.html",
+      "https://docs.aws.amazon.com/kms/latest/developerguide/encrypt_context.html"
+    ]
+  }
+}

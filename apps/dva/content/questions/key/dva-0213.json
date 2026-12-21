@@ -1,0 +1,111 @@
+{
+  "id": "dva-0213",
+  "answer": [
+    "D"
+  ],
+  "explanation": "SSE-KMS のオブジェクトを取得するとき，暗号化に関するリクエストヘッダーは送りません（送ると 400 Bad Request）。S3 がオブジェクトに保存された情報から KMS を呼び出して自動で復号するため，呼び出し元には s3:GetObject と，対象キーへの kms:Decrypt 権限が必要です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "SSE-KMS のオブジェクトを取得するとき，暗号化に関するリクエストヘッダーは送りません（送ると 400 Bad Request）。S3 がオブジェクトに保存された情報から KMS を呼び出して自動で復号するため，呼び出し元には s3:GetObject と，対象キーへの kms:Decrypt 権限が必要です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0213.svg",
+      "alt": "図：［取得：アプリ →（GetObject（HTTPS・暗号化ヘッダーなし））→ S3 →（Decrypt（データキー））→ KMS →（S3 が復号して返す）→ 平文のオブジェクト］",
+      "caption": "SSE-KMS オブジェクトの GetObject"
+    },
+    {
+      "t": "table",
+      "head": [
+        "操作",
+        "必要な KMS 権限",
+        "暗号化ヘッダー"
+      ],
+      "rows": [
+        [
+          "PutObject",
+          "kms:GenerateDataKey",
+          "送る（デフォルト暗号化に任せる場合は省略可）"
+        ],
+        [
+          "GetObject / HeadObject",
+          "kms:Decrypt",
+          "送らない（送ると 400）"
+        ],
+        [
+          "マルチパートアップロード",
+          "kms:GenerateDataKey と kms:Decrypt",
+          "開始時に送る"
+        ]
+      ],
+      "caption": "SSE-KMS の操作ごとの要件"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（x-amz-server-side-en…）",
+          "×",
+          "GET で暗号化ヘッダーを送ること自体がエラーの原因なので，ヘッダーを増やしても解決しない。"
+        ],
+        [
+          "B（SSE-C と同様に，鍵の MD5 ダイ…）",
+          "×",
+          "鍵の MD5 ヘッダーは SSE-C 用で，SSE-KMS では使わない。"
+        ],
+        [
+          "C（HTTPS ではなく HTTP でリクエ…）",
+          "×",
+          "SSE-KMS で保護されたオブジェクトの GET / PUT は HTTPS（SSL/TLS）で送る必要がある。"
+        ],
+        [
+          "D（GetObject では暗号化ヘッダーを…）",
+          "◯",
+          "SSE-KMS のオブジェクトに対する GET / HEAD で暗号化ヘッダーを送ると 400 エラーになる。ヘッダーは不要で，権限があれば透過的に復号される。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "暗号化ヘッダーを指定するのはアップロード（PutObject，CopyObject，マルチパートアップロード開始）のときです。SSE-KMS のリクエストは HTTPS と署名付きリクエスト（署名バージョン4）が必要です。"
+    },
+    {
+      "t": "point",
+      "text": "SSE-KMS の GET/HEAD では暗号化ヘッダーを送らない。必要なのは kms:Decrypt 権限。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "GET で暗号化ヘッダーを送ること自体がエラーの原因なので，ヘッダーを増やしても解決しない。"
+    ],
+    [
+      "B",
+      "鍵の MD5 ヘッダーは SSE-C 用で，SSE-KMS では使わない。"
+    ],
+    [
+      "C",
+      "SSE-KMS で保護されたオブジェクトの GET / PUT は HTTPS（SSL/TLS）で送る必要がある。"
+    ],
+    [
+      "D",
+      "SSE-KMS のオブジェクトに対する GET / HEAD で暗号化ヘッダーを送ると 400 エラーになる。ヘッダーは不要で，権限があれば透過的に復号される。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html"
+    ]
+  }
+}

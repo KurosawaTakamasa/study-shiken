@@ -1,0 +1,112 @@
+{
+  "id": "dva-0288",
+  "answer": [
+    "A"
+  ],
+  "explanation": "REST API のメソッドやリソースの変更は，それだけではクライアントから呼び出せません。デプロイ（API のスナップショット）を作成してステージに関連付けると，そのステージの URL から呼び出せるようになります。ステージは特定のデプロイを指す名前付きの入口で，ステージのアクティブなデプロイを以前のものに切り替えればロールバックもできます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "REST API のメソッドやリソースの変更は，それだけではクライアントから呼び出せません。デプロイ（API のスナップショット）を作成してステージに関連付けると，そのステージの URL から呼び出せるようになります。ステージは特定のデプロイを指す名前付きの入口で，ステージのアクティブなデプロイを以前のものに切り替えればロールバックもできます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0288.svg",
+      "alt": "図：［公開：API 定義を変更 → デプロイ作成（d2） →（ステージに関連付け）→ prod ステージ → /prod/orders で呼び出し可］／［ロールバック：prod ステージ →（アクティブなデプロイを切り替え）→ 以前のデプロイ（d1）］",
+      "caption": "変更を公開するまで"
+    },
+    {
+      "t": "table",
+      "head": [
+        "用語",
+        "意味",
+        "例"
+      ],
+      "rows": [
+        [
+          "デプロイ",
+          "その時点の API 定義のスナップショット",
+          "deploymentId: d1, d2"
+        ],
+        [
+          "ステージ",
+          "デプロイを指す名前付きの入口",
+          "dev, prod"
+        ],
+        [
+          "呼び出し URL",
+          "ステージごとの URL",
+          "https://abc123.execute-api.ap-northeast-1.amazonaws.com/prod/"
+        ]
+      ],
+      "caption": "デプロイとステージの関係"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（API の新しいデプロイを作成し，pro…）",
+          "◯",
+          "デプロイは API のスナップショットで，メソッドやリソースの変更は新しいデプロイをステージに関連付けたときに呼び出せるようになる。"
+        ],
+        [
+          "B（URL からステージ名を取り除き，htt…）",
+          "×",
+          "既定の呼び出し URL は https://API ID.execute-api.リージョン.amazonaws.com/ステージ名/ の形式で，ステージ名が必要である。"
+        ],
+        [
+          "C（変更が全リージョンに伝わるまで数時間待つ）",
+          "×",
+          "時間がたっても，デプロイしなければ変更はステージに反映されない。"
+        ],
+        [
+          "D（Lambda 関数の実行ロールに api…）",
+          "×",
+          "Lambda の実行ロールの権限は，API にリソースが見えない問題とは関係がない。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "既定の呼び出し URL は https://API ID.execute-api.リージョン.amazonaws.com/ステージ名/ です。CLI では aws apigateway create-deployment --rest-api-id ID --stage-name prod のように，デプロイの作成とステージへの関連付けを行えます。"
+    },
+    {
+      "t": "point",
+      "text": "REST API の変更はデプロイしてステージに関連付けるまで反映されない。URL は /ステージ名/ を含む。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "デプロイは API のスナップショットで，メソッドやリソースの変更は新しいデプロイをステージに関連付けたときに呼び出せるようになる。"
+    ],
+    [
+      "B",
+      "既定の呼び出し URL は https://API ID.execute-api.リージョン.amazonaws.com/ステージ名/ の形式で，ステージ名が必要である。"
+    ],
+    [
+      "C",
+      "時間がたっても，デプロイしなければ変更はステージに反映されない。"
+    ],
+    [
+      "D",
+      "Lambda の実行ロールの権限は，API にリソースが見えない問題とは関係がない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-deployments.html",
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-call-api.html"
+    ]
+  }
+}

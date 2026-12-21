@@ -1,0 +1,16 @@
+{
+  "id": "dva-0100",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "DynamoDB Streams（開始位置）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は，既に書き込みが続いている DynamoDB テーブルのストリームに，新しく Lambda のイベントソースマッピングを作成します。マッピングの作成直後に書き込まれたイベントも取りこぼさないようにしたい場合，StartingPosition はどれを指定すべきですか。",
+  "choices": [
+    "LATEST",
+    "TRIM_HORIZON",
+    "AT_TIMESTAMP",
+    "指定しない（省略する）"
+  ],
+  "answerCount": 1
+}

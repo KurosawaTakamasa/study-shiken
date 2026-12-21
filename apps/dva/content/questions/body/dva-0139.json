@@ -1,0 +1,16 @@
+{
+  "id": "dva-0139",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "スパースインデックス（グローバルセカンダリインデックス）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Tickets テーブルには数千万件のサポートチケットがあり，そのうち「未対応」のものは数百件だけです。担当者画面では未対応チケットだけを素早く一覧表示したいと考えています。キャパシティ消費とインデックスのサイズを最小にする設計はどれですか。",
+  "choices": [
+    "status 属性（OPEN または CLOSED）をパーティションキーとする GSI を作成し，status = OPEN で Query する",
+    "すべてのチケットに openSince 属性を持たせ，完了したチケットには 0 を設定して，GSI を Query する際に 0 を除外するフィルター式を使う",
+    "テーブルを Scan し，status = OPEN のフィルター式で絞り込む",
+    "未対応のチケットにだけ openSince 属性を持たせ，openSince をキーとする GSI を作成する。対応完了時に openSince 属性を削除する"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0206",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "プライベート証明書（AWS Private CA）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は VPC 内の社内向けマイクロサービス（例: orders.internal.corp）同士の通信を TLS で暗号化したい。internal.corp はインターネットに公開されていない社内ドメインである。証明書の発行方法として最も適切なものはどれですか。",
+  "choices": [
+    "ACM でパブリック証明書をリクエストし，internal.corp ドメインを DNS 検証する。",
+    "AWS Private CA で発行したプライベート証明書はブラウザや OS にデフォルトで信頼されるため，そのまま利用する。",
+    "自己署名証明書を作成して ACM にインポートし，ACM のマネージド更新に更新を任せる。",
+    "AWS Private CA でプライベート CA を作り，ACM でプライベート証明書を発行し，クライアントに CA 証明書を配る。"
+  ],
+  "answerCount": 1
+}

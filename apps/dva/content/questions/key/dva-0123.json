@@ -1,0 +1,106 @@
+{
+  "id": "dva-0123",
+  "answer": [
+    "C"
+  ],
+  "explanation": "DAX がキャッシュするのは結果整合性のある読み込みだけです。ConsistentRead=true の GetItem・BatchGetItem・Query・Scan は DynamoDB にパススルーされ，DAX は結果をクライアントに返しますがキャッシュはしません。TransactGetItems も同様です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "DAX がキャッシュするのは結果整合性のある読み込みだけです。ConsistentRead=true の GetItem・BatchGetItem・Query・Scan は DynamoDB にパススルーされ，DAX は結果をクライアントに返しますがキャッシュはしません。TransactGetItems も同様です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "リクエスト",
+        "DAX の動作"
+      ],
+      "rows": [
+        [
+          "GetItem / BatchGetItem（結果整合性）",
+          "項目キャッシュを使用"
+        ],
+        [
+          "Query / Scan（結果整合性）",
+          "クエリキャッシュを使用"
+        ],
+        [
+          "ConsistentRead=true の読み取り",
+          "DynamoDB にパススルー，キャッシュしない"
+        ],
+        [
+          "TransactGetItems",
+          "DynamoDB にパススルー，キャッシュしない"
+        ]
+      ],
+      "caption": "DAX での読み取りの扱い"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（DAX は GetItem をサポートし…）",
+          "×",
+          "GetItem と BatchGetItem の結果は項目キャッシュに保存されます。"
+        ],
+        [
+          "B（強力な整合性のある読み込みは DAX の…）",
+          "×",
+          "強力な整合性のある読み込みはどちらのキャッシュにも保存されません。"
+        ],
+        [
+          "C（強力な整合性のある読み込みは DAX か…）",
+          "◯",
+          "強力な整合性が必要な読み取りは DAX の恩恵を受けません。"
+        ],
+        [
+          "D（DAX の項目キャッシュの TTL が …）",
+          "×",
+          "項目キャッシュの TTL の既定値は 5 分で，固定で 0 秒ではありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "結果整合性のある読み込みは，直前の書き込みがまだ反映されていない可能性がある読み取りです。強力な整合性のある読み込みは，それまでに成功したすべての書き込みを反映した最新の値を返します。"
+    },
+    {
+      "t": "point",
+      "text": "DAX がキャッシュするのは結果整合性の読み込みだけ。ConsistentRead=true は素通り。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "GetItem と BatchGetItem の結果は項目キャッシュに保存されます。"
+    ],
+    [
+      "B",
+      "強力な整合性のある読み込みはどちらのキャッシュにも保存されません。"
+    ],
+    [
+      "C",
+      "強力な整合性が必要な読み取りは DAX の恩恵を受けません。"
+    ],
+    [
+      "D",
+      "項目キャッシュの TTL の既定値は 5 分で，固定で 0 秒ではありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html",
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.html"
+    ]
+  }
+}

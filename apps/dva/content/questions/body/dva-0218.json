@@ -1,0 +1,16 @@
+{
+  "id": "dva-0218",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "暗号化コンテキスト（Decrypt）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は KMS の Encrypt を暗号化コンテキスト {\"tenant\": \"A\"} 付きで呼び出し，データベースの値を暗号化した。別のサービスがこの暗号文を Decrypt で復号しようとしたところ，InvalidCiphertextException が発生した。Decrypt では KeyId を指定していない。対称暗号化 KMS キーを使っている。最も可能性の高い原因はどれですか。",
+  "choices": [
+    "Decrypt の呼び出しで，暗号化時と完全に一致する（大文字・小文字も含めて同じ）暗号化コンテキストを指定していない。",
+    "対称暗号化 KMS キーで Decrypt を呼び出すときは KeyId の指定が必須である。",
+    "暗号化コンテキストは機密情報として扱われるため，復号するには呼び出し元に kms:ViewEncryptionContext 権限が必要である。",
+    "暗号化コンテキストを付けて暗号化したデータは，ReEncrypt を経由しないと復号できない。"
+  ],
+  "answerCount": 1
+}

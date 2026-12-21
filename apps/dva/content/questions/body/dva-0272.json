@@ -1,0 +1,17 @@
+{
+  "id": "dva-0272",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "ライフサイクルポリシー（イメージタグ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Amazon ECR のリポジトリにイメージがたまり，ストレージ料金が増えている。開発者は次の要件でライフサイクルポリシーを作成したい。「prod- で始まるタグのイメージは新しいものから10個だけ残す」「タグのないイメージはプッシュから14日たったら削除する」。正しい設定・説明はどれですか。（2つ選択）",
+  "choices": [
+    "rulePriority の数値が大きいルールほど優先して適用される。",
+    "1つ目のルール：tagged，tagPatternList [\"prod-*\"]，imageCountMoreThan，countNumber 10",
+    "ポリシーを保存すると，条件に一致するイメージはその瞬間にすべて削除される。",
+    "1つのルールに tagPrefixList と tagPatternList の両方を指定すると，より確実に prod- のイメージを選択できる。",
+    "2つ目のルール：untagged，sinceImagePushed，countUnit days，countNumber 14"
+  ],
+  "answerCount": 2
+}

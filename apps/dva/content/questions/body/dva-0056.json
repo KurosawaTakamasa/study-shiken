@@ -1,0 +1,16 @@
+{
+  "id": "dva-0056",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "AIエージェント（MCP）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発チームは，オープンソースのフレームワーク（Strands AgentsやLangGraph）でAIエージェントを作成しました。このエージェントを，サーバーを管理せずにセッションごとに分離された環境で本番運用したいと考えています。さらに，既存のLambda関数や社内のREST APIを，エージェントが呼び出せるMCP対応のツールとして公開したいです。最も適切な組み合わせはどれですか。",
+  "choices": [
+    "EC2のAuto Scalingグループでエージェントを動かし，MCPサーバーを自前で実装する",
+    "AgentCore Runtimeでエージェントを動かし，AgentCore GatewayでAPIをMCPのツールにする",
+    "Amazon Bedrockのバッチ推論ジョブでエージェントを実行する",
+    "AgentCore Code Interpreterだけを使ってエージェントを実行する"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0387",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "CloudWatch調査（根本原因分析）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "本番環境の注文 API でエラー率が急に上がりました。開発チームはメトリクス，ログ，デプロイイベント，CloudTrail の変更イベント，X-Ray のトレースなどを一つずつ手作業で見比べており，原因の特定に時間がかかっています。生成 AI にテレメトリをまとめて調べさせ，根本原因の仮説を提示させたいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "CloudWatch Logs Insights のパターン分析を実行し，ログのパターンを一覧表示する。",
+    "CloudTrail の証跡を作成し，Amazon Athena で API 呼び出しの履歴を SQL で検索する。",
+    "メトリクスかアラームから CloudWatch 調査を開始し，提案や根本原因の仮説を確認する。",
+    "X-Ray のトレースマップを開き，エラーの多いノードを目で探す。"
+  ],
+  "answerCount": 1
+}

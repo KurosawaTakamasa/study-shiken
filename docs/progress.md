@@ -1617,6 +1617,13 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - reviewed の題（topic）の「）」を直した：gk-0431〜0433・0483〜0486。
 - 全1238問・模擬試験2回・練習118回。apps/gk の単体テスト 58件、API の cert のテスト 60件が通った。
 
+## 2026-12-21 AWS デベロッパー アソシエイト（DVA-C03）のサイトの土台 DVA-0（docs/spec/25-aws-dva.md）
+
+- 公式の試験ガイドを見て計画を書いた（65問・130分・720点・分野 30/26/22/22%）。dva-500.json の分け方（domain・task・skill）は公式と同じ。3つ選ぶ問題 13問と範囲外のサービスの問題は変換のときに直すか外す。
+- apps/saa を写して apps/dva を作った（/dva・ポート 3011・色は仮の鈍色）。問題は 0問。0問でもビルド・テストが通るようにした。
+- cert-core・cert-content・cert-ui・roadmap（planned）・portal・API（dva-pool.json）・CI に dva を足した。deploy.yml の `HOLD_APPS` で本番には出さない。
+- テスト: cert-core 16件・cert-content 49件・roadmap 42件・API（cert 60件・portal 20件・in-progress 10件）・fe 36件・portal 33件・ui 12件・apps/dva 38件（6件は 0問のため飛ばし）が通った。apps/dva の型チェック・ESLint・next build も通った。
+
 ## 2026-12-21 DI（SAA・CLF）：Duet の問題の取り込み
 
 - 変換：SAA は 500問のうち 212問を saa-0306〜0517（バッチ saa-b31〜b37）、CLF は 500問のうち 267問を clf-0306〜0572（clf-b31〜b38）として足した。ほかは今ある問題との重なり・範囲外で外した。記録は apps/<試験>/content/verify/duet-import/（report.md・decisions.json・id-map.json・fixes.md）。変換のスクリプトは packages/cert-content/scripts/import-duet-aws.py。
@@ -1624,3 +1631,11 @@ Claude Code は、マイルストーンを終えるたびにここを更新す�
 - 検証：別の担当が正解を見ずに全問を解き、答えはすべて key と合った。指摘のあった問題のうち、ほかとほぼ同じ SAA の4問（saa-0353・0407・0410・0495）は外し、9問（saa-0314・0375・0386・0397・0402・0424・0436、clf-0406・0571）は直して解き直し、合った。
 - Lambda の関数のタイムアウトの上限は今の公式で通常30分（条件つきで90分）。「15分」と書いていた saa-0385・0458・0475・0506・0507・0515、clf-0487 を直した（答えは変わらない）。
 - SAA は 513問・練習50回、CLF は 572問・練習55回になった（模擬試験はどちらも上限の3回のまま）。apps/saa 59件・apps/clf 57件・API の cert 60件のテストが通った。
+
+## 2026-12-21 DI（DVA）：Duet の問題の取り込み
+
+- dva-500.json のうち 451問を dva-0001〜0451（バッチ dva-b01〜b14）として変換した。外したのは 49問（範囲外 21・重なり 28）。3つ選ぶ問題 13問は正解を1つ外して2つ選ぶ形にした。図は SVG 358枚。記録は apps/dva/content/verify/duet-import/。変換は packages/cert-content/scripts/import-duet-aws.py（dva の処理を足した）。
+- 検証の前に 243問の長さ・制約・改名を直した（警告 357件→7件）。cert-content のチェックで、DVA だけ factCheck に kiro.dev の URL を認めた（Kiro の問題は出典が Kiro の公式の文書しかないため）。
+- 別の担当が正解を見ずに全問を解き、答えはすべて key と合った。指摘の dva-0232・0263 は直して解き直し、合った。dva-0261 は公式の文書で正解を確かめて factCheck を足した。451問すべて reviewed、模擬試験3回・練習44回。
+- R2 の入れ物（study-shiken-dva-cache・study-shiken-dva-cache-dev）を cf で作った。deploy.yml を、HOLD_APPS のアプリも dev には出すように変えた（本番は止めたまま）。
+- API の dva のテストを「回がない」前提から「模擬試験を解いて記録に残る」に書き直した。apps/dva 42件・API の dva 4件が通った。

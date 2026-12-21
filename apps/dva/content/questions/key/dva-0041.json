@@ -1,0 +1,120 @@
+{
+  "id": "dva-0041",
+  "answer": [
+    "D"
+  ],
+  "explanation": "REST APIのLambdaプロキシ統合では，Lambda関数はisBase64Encoded・statusCode・headers・bodyを持つ決められた形式で返す必要があり，bodyは文字列でなければなりません。dictのまま返すと形式不正となり，API Gatewayは502を返します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "REST APIのLambdaプロキシ統合では，Lambda関数はisBase64Encoded・statusCode・headers・bodyを持つ決められた形式で返す必要があり，bodyは文字列でなければなりません。dictのまま返すと形式不正となり，API Gatewayは502を返します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0041.svg",
+      "alt": "図：［NG：Lambda（bodyがdict） →（戻り値）→ API Gateway →（形式不正）→ 502 Bad Gateway］／［OK：Lambda（bodyが文字列） →（戻り値）→ API Gateway →（HTTPレスポンスに変換）→ 200 OK］",
+      "caption": "bodyの型によるレスポンスの違い"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "型",
+        "必須"
+      ],
+      "rows": [
+        [
+          "statusCode",
+          "数値",
+          "必要"
+        ],
+        [
+          "headers",
+          "オブジェクト",
+          "任意"
+        ],
+        [
+          "body",
+          "文字列（JSONはシリアライズする）",
+          "任意"
+        ],
+        [
+          "isBase64Encoded",
+          "真偽値",
+          "バイナリを返すときtrue"
+        ]
+      ],
+      "caption": "Lambdaプロキシ統合で返す項目"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（statusCodeを文字列の \"200…）",
+          "×",
+          "statusCodeは数値で指定します。"
+        ],
+        [
+          "B（headersを削除して返す）",
+          "×",
+          "headersは省略可能ですが，502の原因はbodyの型です。"
+        ],
+        [
+          "C（Lambda関数のタイムアウトを延ばす）",
+          "×",
+          "タイムアウトであれば504になります。"
+        ],
+        [
+          "D（bodyをjson.dumps() で文…）",
+          "◯",
+          "bodyをJSON文字列にすれば正しい形式になります。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Lambdaプロキシ統合では，API Gatewayは関数の戻り値をそのままHTTPレスポンスに組み立てます。そのため，形式が少しでも違うと502（不正な応答）になります。"
+    },
+    {
+      "t": "point",
+      "text": "REST APIのLambdaプロキシ統合はbodyを必ず文字列に（json.dumps）。形式不正は502。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "statusCodeは数値で指定します。"
+    ],
+    [
+      "B",
+      "headersは省略可能ですが，502の原因はbodyの型です。"
+    ],
+    [
+      "C",
+      "タイムアウトであれば504になります。"
+    ],
+    [
+      "D",
+      "bodyをJSON文字列にすれば正しい形式になります。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0093"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://repost.aws/knowledge-center/malformed-502-api-gateway",
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html"
+    ]
+  }
+}

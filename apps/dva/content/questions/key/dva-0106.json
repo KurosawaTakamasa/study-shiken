@@ -1,0 +1,112 @@
+{
+  "id": "dva-0106",
+  "answer": [
+    "B"
+  ],
+  "explanation": "TTL で削除された項目は，DynamoDB Streams に（ユーザーによる削除ではなく）サービスによる削除として記録されます。ストリームビュータイプを OLD_IMAGE か NEW_AND_OLD_IMAGES にすると，削除前の項目全体がストリームレコードに含まれるため，Lambda でそのまま S3 に保存できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "TTL で削除された項目は，DynamoDB Streams に（ユーザーによる削除ではなく）サービスによる削除として記録されます。ストリームビュータイプを OLD_IMAGE か NEW_AND_OLD_IMAGES にすると，削除前の項目全体がストリームレコードに含まれるため，Lambda でそのまま S3 に保存できます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0106.svg",
+      "alt": "図：TTL 期限切れ →（サービスによる削除）→ DynamoDB Streams →（イベントソースマッピング）→ Lambda →（PutObject）→ S3",
+      "caption": "TTL 削除のアーカイブ構成"
+    },
+    {
+      "t": "table",
+      "head": [
+        "タイプ",
+        "レコードに含まれる内容"
+      ],
+      "rows": [
+        [
+          "KEYS_ONLY",
+          "変更された項目のキー属性のみ"
+        ],
+        [
+          "NEW_IMAGE",
+          "変更後の項目全体"
+        ],
+        [
+          "OLD_IMAGE",
+          "変更前の項目全体"
+        ],
+        [
+          "NEW_AND_OLD_IMAGES",
+          "変更前と変更後の両方"
+        ]
+      ],
+      "caption": "ストリームビュータイプ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（毎日 Lambda 関数で Scan を…）",
+          "×",
+          "毎日の全件 Scan はキャパシティを大きく消費し，TTL の削除タイミング（期限後数日以内）ともずれが生じます。"
+        ],
+        [
+          "B（Streams をビュータイプ OLD_…）",
+          "◯",
+          "削除前のイメージがレコードに含まれるので，追加の読み取りなしでアーカイブできます。"
+        ],
+        [
+          "C（Streams をビュータイプ KEYS…）",
+          "×",
+          "KEYS_ONLY ではキー属性しか届かず，項目はすでに削除済みなので GetItem しても内容を取得できません。"
+        ],
+        [
+          "D（TTL を無効にし，S3 ライフサイクル…）",
+          "×",
+          "S3 ライフサイクルは S3 オブジェクトに対する機能であり，DynamoDB の項目には適用できません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "DynamoDB Streams は，テーブルの項目の変更（追加・更新・削除）を時系列で記録する機能です。ストリームビュータイプで，レコードにキーだけ・変更後・変更前・両方のどれを含めるかを選びます。"
+    },
+    {
+      "t": "point",
+      "text": "TTL 削除のアーカイブは「Streams（OLD_IMAGE 系）＋ Lambda → S3」。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "毎日の全件 Scan はキャパシティを大きく消費し，TTL の削除タイミング（期限後数日以内）ともずれが生じます。"
+    ],
+    [
+      "B",
+      "削除前のイメージがレコードに含まれるので，追加の読み取りなしでアーカイブできます。"
+    ],
+    [
+      "C",
+      "KEYS_ONLY ではキー属性しか届かず，項目はすでに削除済みなので GetItem しても内容を取得できません。"
+    ],
+    [
+      "D",
+      "S3 ライフサイクルは S3 オブジェクトに対する機能であり，DynamoDB の項目には適用できません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html",
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html"
+    ]
+  }
+}

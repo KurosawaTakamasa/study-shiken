@@ -1,0 +1,16 @@
+{
+  "id": "dva-0062",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "VPC接続（セキュリティグループ）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Lambda 関数（セキュリティグループ sg-lambda）を VPC に接続し，同じ VPC の Amazon RDS for PostgreSQL（セキュリティグループ sg-db，ポート 5432）へ接続させたいと考えています。最小権限の原則に従った設定はどれですか。",
+  "choices": [
+    "sg-db のインバウンドルールで，ポート 5432 の送信元に 0.0.0.0/0 を指定する。",
+    "sg-db のインバウンドで，ポート 5432 の送信元に sg-lambda のセキュリティグループ ID を指定する。",
+    "sg-lambda のインバウンドルールで，ポート 5432 の送信元に sg-db を指定する。",
+    "ネットワーク ACL だけでポート 5432 を許可し，セキュリティグループはすべて許可にする。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,121 @@
+{
+  "id": "dva-0248",
+  "answer": [
+    "A",
+    "C"
+  ],
+  "explanation": "BedrockのAPIは，コントロールプレーン（bedrock），ランタイム（bedrock-runtime），エージェント構築時（bedrock-agent），エージェント実行時（bedrock-agent-runtime）でエンドポイントが分かれています。アプリケーションが実際に呼び出すAPIに対応するエンドポイントだけを作成します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "BedrockのAPIは，コントロールプレーン（bedrock），ランタイム（bedrock-runtime），エージェント構築時（bedrock-agent），エージェント実行時（bedrock-agent-runtime）でエンドポイントが分かれています。アプリケーションが実際に呼び出すAPIに対応するエンドポイントだけを作成します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0248.svg",
+      "alt": "図：［エージェント：アプリ →（InvokeAgent）→ bedrock-agent-runtime エンドポイント →（PrivateLink）→ Bedrock Agents］／［直接推論：アプリ →（Converse）→ bedrock-runtime エンドポイント →（PrivateLink）→ 基盤モデル］",
+      "caption": "VPC内アプリからの経路"
+    },
+    {
+      "t": "table",
+      "head": [
+        "API",
+        "エンドポイント"
+      ],
+      "rows": [
+        [
+          "InvokeModel / Converse",
+          "bedrock-runtime"
+        ],
+        [
+          "InvokeAgent",
+          "bedrock-agent-runtime"
+        ],
+        [
+          "CreateAgent など",
+          "bedrock-agent"
+        ],
+        [
+          "モデル管理など",
+          "bedrock"
+        ]
+      ],
+      "caption": "APIと対応するエンドポイント"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（com.amazonaws.<リージョン…）",
+          "◯",
+          "InvokeAgent などのエージェント実行時APIはこのエンドポイントを使います。"
+        ],
+        [
+          "B（com.amazonaws.<リージョン…）",
+          "×",
+          "エージェントの作成・更新などの構築時APIのエンドポイントです。この構成ではアプリから呼び出しません。"
+        ],
+        [
+          "C（com.amazonaws.<リージョン…）",
+          "◯",
+          "Converse や InvokeModel などの推論APIはこのエンドポイントを使います。"
+        ],
+        [
+          "D（com.amazonaws.<リージョン…）",
+          "×",
+          "モデル管理などのコントロールプレーンAPI用で，推論やエージェント実行には使いません。"
+        ],
+        [
+          "E（Amazon S3 のゲートウェイVPC…）",
+          "×",
+          "要件の2つのAPI呼び出しには関係しません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "「構築時」はリソースを作る・変更するAPI，「実行時（ランタイム）」はアプリが日常的に呼び出すAPIだと考えると区別しやすくなります。"
+    },
+    {
+      "t": "point",
+      "text": "InvokeAgent は bedrock-agent-runtime，InvokeModel / Converse は bedrock-runtime。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "InvokeAgent などのエージェント実行時APIはこのエンドポイントを使います。"
+    ],
+    [
+      "B",
+      "エージェントの作成・更新などの構築時APIのエンドポイントです。この構成ではアプリから呼び出しません。"
+    ],
+    [
+      "C",
+      "Converse や InvokeModel などの推論APIはこのエンドポイントを使います。"
+    ],
+    [
+      "D",
+      "モデル管理などのコントロールプレーンAPI用で，推論やエージェント実行には使いません。"
+    ],
+    [
+      "E",
+      "要件の2つのAPI呼び出しには関係しません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html"
+    ]
+  }
+}

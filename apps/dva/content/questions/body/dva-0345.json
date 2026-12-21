@@ -1,0 +1,16 @@
+{
+  "id": "dva-0345",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "トラフィック分割（カナリアデプロイ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Elastic Beanstalk 環境（Application Load Balancer を使用）で，新しいバージョンをまず一部の利用者にだけ公開し，一定時間エラーが増えないことを確認してから全体に切り替えたいと考えています。問題があれば元のインスタンスへすぐ戻せることも求められています。最も適切なデプロイポリシーはどれですか。",
+  "choices": [
+    "ローリング（Rolling）",
+    "トラフィック分割（Traffic splitting）",
+    "一度にすべて（All at once）",
+    "追加バッチによるローリング（Rolling with additional batch）"
+  ],
+  "answerCount": 1
+}

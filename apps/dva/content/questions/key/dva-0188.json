@@ -1,0 +1,106 @@
+{
+  "id": "dva-0188",
+  "answer": [
+    "B"
+  ],
+  "explanation": "一部のAWS操作は，認可に失敗するとエンコードされたメッセージを返します。DecodeAuthorizationMessage でこれを解読すると，明示的な拒否によるものか許可がないことによるものか，リクエストしたプリンシパル・アクション・リソース，リクエスト時の条件キーの値が分かります。このAPIを使うには sts:DecodeAuthorizationMessage の権限が必要です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "一部のAWS操作は，認可に失敗するとエンコードされたメッセージを返します。DecodeAuthorizationMessage でこれを解読すると，明示的な拒否によるものか許可がないことによるものか，リクエストしたプリンシパル・アクション・リソース，リクエスト時の条件キーの値が分かります。このAPIを使うには sts:DecodeAuthorizationMessage の権限が必要です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "分かること"
+      ],
+      "rows": [
+        [
+          "拒否の種類",
+          "明示的な拒否か，許可がないためか"
+        ],
+        [
+          "プリンシパル",
+          "誰がリクエストしたか"
+        ],
+        [
+          "アクションとリソース",
+          "何に対して何をしようとしたか"
+        ],
+        [
+          "条件キーの値",
+          "リクエスト時のコンテキスト"
+        ]
+      ],
+      "caption": "デコード結果に含まれる情報"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（エンコードされたメッセージを Base6…）",
+          "×",
+          "メッセージは特権的な情報を含むため暗号化された形式でエンコードされており，STS の API で解読します。"
+        ],
+        [
+          "B（aws sts decode-autho…）",
+          "◯",
+          "明示的な拒否か許可の欠如か，プリンシパル，アクション，リソース，条件キーの値などが分かります。"
+        ],
+        [
+          "C（aws sts get-caller-i…）",
+          "×",
+          "呼び出し元の情報が分かるだけで，拒否の理由は分かりません。"
+        ],
+        [
+          "D（AWS Support に問い合わせない…）",
+          "×",
+          "STS の DecodeAuthorizationMessage で自分で確認できます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "ポリシーを事前に検証したい場合は IAM ポリシーシミュレーターも使えます。実際のリクエストは送らずに，許可/拒否の結果だけを確認できます。"
+    },
+    {
+      "t": "point",
+      "text": "エンコードされた認可エラーは sts decode-authorization-message で解読する（専用の権限が必要）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "メッセージは特権的な情報を含むため暗号化された形式でエンコードされており，STS の API で解読します。"
+    ],
+    [
+      "B",
+      "明示的な拒否か許可の欠如か，プリンシパル，アクション，リソース，条件キーの値などが分かります。"
+    ],
+    [
+      "C",
+      "呼び出し元の情報が分かるだけで，拒否の理由は分かりません。"
+    ],
+    [
+      "D",
+      "STS の DecodeAuthorizationMessage で自分で確認できます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/STS/latest/APIReference/API_DecodeAuthorizationMessage.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html"
+    ]
+  }
+}

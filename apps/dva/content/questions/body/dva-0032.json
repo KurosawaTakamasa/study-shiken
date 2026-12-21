@@ -1,0 +1,16 @@
+{
+  "id": "dva-0032",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "ホットシャード（パーティションキー）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "プロビジョンドモードで4シャードのKinesis Data Streamsを使っています。全体の書き込み量はストリームの容量内なのに，PutRecordsでProvisionedThroughputExceededExceptionが頻発しています。調べると，パーティションキーに「店舗の地域名」（3種類）を使っており，ほとんどのレコードが1つの地域に集中していました。最も効果的な対策はどれですか。",
+  "choices": [
+    "注文IDなど，値の種類が多く均等に分散するパーティションキーに変更する",
+    "データの保持期間を7日に延長する",
+    "すべてのコンシューマーを拡張ファンアウトに変更する",
+    "コンシューマーのGetRecordsの呼び出し頻度を上げる"
+  ],
+  "answerCount": 1
+}

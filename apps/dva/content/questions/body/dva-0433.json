@@ -1,0 +1,16 @@
+{
+  "id": "dva-0433",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "ロングポーリング（空のレスポンス）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Amazon EC2 上のワーカーが，Amazon SQS キューに対して ReceiveMessage をループで呼び出しています。メッセージが少ない時間帯でも API 呼び出しが大量に発生し，ほとんどが空のレスポンスになっています。コードの変更を最小限にして，空のレスポンスと API 呼び出しの回数を減らしたいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "キューの属性 ReceiveMessageWaitTimeSeconds を 20 に設定し，ロングポーリングにする。",
+    "キューの可視性タイムアウトを 0 秒に設定する。",
+    "キューに遅延（DelaySeconds）を設定して，メッセージの配信を遅らせる。",
+    "MaxNumberOfMessages を 1 にして，より短い間隔で ReceiveMessage を呼び出す。"
+  ],
+  "answerCount": 1
+}

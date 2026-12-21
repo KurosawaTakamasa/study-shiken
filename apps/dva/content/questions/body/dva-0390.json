@@ -1,0 +1,16 @@
+{
+  "id": "dva-0390",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "Logs Insightsクエリ（クエリ生成）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Logs Insights のクエリ構文に慣れていない開発者が，障害調査のために「最も遅い 10 件のリクエスト」をロググループから探したいと考えています。構文を調べずに，自然言語の指示からクエリを作り，その内容も理解したいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "ロググループを Amazon S3 にエクスポートし，Amazon Athena で SQL を書いて検索する。",
+    "ロググループにメトリクスフィルターを作成し，遅いリクエストの件数をメトリクスとして表示する。",
+    "Logs Insights のクエリエディタでロググループを選び，「Generate query」に自然言語のプロンプトを入力してクエリを生成する。",
+    "ロググループのサブスクリプションフィルターで Amazon OpenSearch Service にログを送り，ダッシュボードを作成する。"
+  ],
+  "answerCount": 1
+}

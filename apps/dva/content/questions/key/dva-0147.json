@@ -1,0 +1,89 @@
+{
+  "id": "dva-0147",
+  "answer": [
+    "D"
+  ],
+  "explanation": "開発者認証IDでは，自社のバックエンドが会員を認証したあと，AWS認証情報で署名した GetOpenIdTokenForDeveloperIdentity を呼び出します。Amazon Cognito はこの署名付きリクエストを信頼するため，その認証情報はユーザーに秘密にしておく必要があります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "開発者認証IDでは，自社のバックエンドが会員を認証したあと，AWS認証情報で署名した GetOpenIdTokenForDeveloperIdentity を呼び出します。Amazon Cognito はこの署名付きリクエストを信頼するため，その認証情報はユーザーに秘密にしておく必要があります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0147.svg",
+      "alt": "図：［認証：モバイルアプリ →（会員ID/パスワード）→ 自社バックエンド →（GetOpenIdTokenForDeveloperIdentity（署名付き））→ Cognito IDプール］／［AWSアクセス：モバイルアプリ →（トークンを交換）→ 一時認証情報 →（署名付きリクエスト）→ Amazon DynamoDB］",
+      "caption": "開発者認証IDの流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（会員ごとにIAMロールを作成し，アプリか…）",
+          "×",
+          "AssumeRole にはIAMプリンシパルの認証情報が必要で，会員はIAMプリンシパルではありません。ロール数も膨大になります。"
+        ],
+        [
+          "B（IDプールの未認証ロールに Dynamo…）",
+          "×",
+          "未認証ロールは誰でも取得できるため，会員以外もデータにアクセスできてしまいます。"
+        ],
+        [
+          "C（アプリ自身が GetOpenIdToke…）",
+          "×",
+          "このAPIはAWS認証情報で署名する必要があり，その認証情報はユーザーに渡してはいけません。バックエンドで呼び出します。"
+        ],
+        [
+          "D（IDプールの開発者認証IDを使い，自社の…）",
+          "◯",
+          "独自の認証システムをIDプールのIDプロバイダーとして扱うためのしくみです。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "IDプールが信頼できるIDプロバイダーには，ユーザープール，ソーシャル，SAML，OIDCに加えて，自社の認証システム（開発者認証ID）があります。"
+    },
+    {
+      "t": "point",
+      "text": "独自認証システムをIDプールにつなぐには開発者認証IDを使い，トークン取得APIはバックエンドで呼ぶ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "AssumeRole にはIAMプリンシパルの認証情報が必要で，会員はIAMプリンシパルではありません。ロール数も膨大になります。"
+    ],
+    [
+      "B",
+      "未認証ロールは誰でも取得できるため，会員以外もデータにアクセスできてしまいます。"
+    ],
+    [
+      "C",
+      "このAPIはAWS認証情報で署名する必要があり，その認証情報はユーザーに渡してはいけません。バックエンドで呼び出します。"
+    ],
+    [
+      "D",
+      "独自の認証システムをIDプールのIDプロバイダーとして扱うためのしくみです。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0149"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flow.html",
+      "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html"
+    ]
+  }
+}

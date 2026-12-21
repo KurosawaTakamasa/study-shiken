@@ -1,0 +1,112 @@
+{
+  "id": "dva-0156",
+  "answer": [
+    "A"
+  ],
+  "explanation": "REQUEST タイプはヘッダー，クエリ文字列，ステージ変数，$context 変数などを入力として受け取れ，AWSも推奨しています。キャッシュを有効にすると，指定したIDソースからキャッシュキーが作られます。AuthorizerResultTtlInSeconds の既定は 300 秒，最大は 3600 秒で，0 にするとキャッシュは無効になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "REQUEST タイプはヘッダー，クエリ文字列，ステージ変数，$context 変数などを入力として受け取れ，AWSも推奨しています。キャッシュを有効にすると，指定したIDソースからキャッシュキーが作られます。AuthorizerResultTtlInSeconds の既定は 300 秒，最大は 3600 秒で，0 にするとキャッシュは無効になります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0156.svg",
+      "alt": "図：［初回：クライアント →（ヘッダー＋クエリ）→ API Gateway →（IDソースを渡す）→ Lambdaオーソライザー →（Allow/Deny を返す）→ IAMポリシー］／［TTL内の再呼び出し：クライアント →（同じIDソース）→ API Gateway →（Lambdaを呼ばずに判定）→ キャッシュ済みポリシー］",
+      "caption": "Lambda オーソライザーの判定"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "TOKEN",
+        "REQUEST"
+      ],
+      "rows": [
+        [
+          "入力",
+          "単一のトークン（ヘッダー）",
+          "ヘッダー/クエリ文字列/ステージ変数/$context"
+        ],
+        [
+          "キャッシュキー",
+          "トークンのヘッダー値",
+          "指定したIDソースの組み合わせ"
+        ],
+        [
+          "推奨",
+          "単一トークン方式向け",
+          "推奨"
+        ]
+      ],
+      "caption": "Lambda オーソライザーのタイプ比較"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（REQUEST タイプのオーソライザーで…）",
+          "◯",
+          "REQUEST タイプは複数のIDソースを受け取れ，それらからキャッシュキーが作られます。"
+        ],
+        [
+          "B（COGNITO_USER_POOLS タ…）",
+          "×",
+          "Cognito オーソライザーはユーザープールのトークンを検証するもので，任意のパラメータによる独自判定はできません。"
+        ],
+        [
+          "C（TOKEN タイプのオーソライザーでTT…）",
+          "×",
+          "TTLを0にするとキャッシュが無効になり，毎回Lambdaが呼ばれます。また TOKEN タイプではクエリ文字列を受け取れません。"
+        ],
+        [
+          "D（TOKEN タイプのオーソライザーを使い…）",
+          "×",
+          "TOKEN タイプは単一のトークンしか受け取れず，クエリ文字列を使えません。またTTLの最大値は 3600 秒です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Lambda オーソライザーは，APIの呼び出し元を独自のLambda関数で判定し，execute-api:Invoke を許可/拒否するIAMポリシーを返すしくみです。"
+    },
+    {
+      "t": "point",
+      "text": "複数の値で認可するなら REQUEST タイプ。キャッシュTTLは既定300秒・最大3600秒。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "REQUEST タイプは複数のIDソースを受け取れ，それらからキャッシュキーが作られます。"
+    ],
+    [
+      "B",
+      "Cognito オーソライザーはユーザープールのトークンを検証するもので，任意のパラメータによる独自判定はできません。"
+    ],
+    [
+      "C",
+      "TTLを0にするとキャッシュが無効になり，毎回Lambdaが呼ばれます。また TOKEN タイプではクエリ文字列を受け取れません。"
+    ],
+    [
+      "D",
+      "TOKEN タイプは単一のトークンしか受け取れず，クエリ文字列を使えません。またTTLの最大値は 3600 秒です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html",
+      "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-apigateway-authorizer.html"
+    ]
+  }
+}

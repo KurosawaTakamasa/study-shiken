@@ -1,0 +1,111 @@
+{
+  "id": "dva-0008",
+  "answer": [
+    "D"
+  ],
+  "explanation": "InvocationTypeをEventにすると非同期呼び出しになります。Lambdaはイベントを内部キューに入れてすぐに成功（ステータスコード202）を返し，別のプロセスがキューから取り出して関数を実行します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "InvocationTypeをEventにすると非同期呼び出しになります。Lambdaはイベントを内部キューに入れてすぐに成功（ステータスコード202）を返し，別のプロセスがキューから取り出して関数を実行します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0008.svg",
+      "alt": "図：［Event：呼び出し元 →（Invoke（202を即返却））→ Lambdaの内部キュー →（別プロセスが実行）→ 呼び出し先関数］",
+      "caption": "非同期呼び出しの流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "値",
+        "動き",
+        "戻り値"
+      ],
+      "rows": [
+        [
+          "RequestResponse",
+          "同期。処理完了まで待つ",
+          "関数の戻り値（200）"
+        ],
+        [
+          "Event",
+          "非同期。内部キューに入れてすぐ返る",
+          "202（結果は含まない）"
+        ],
+        [
+          "DryRun",
+          "権限などの検証のみ",
+          "204"
+        ]
+      ],
+      "caption": "InvocationTypeの値"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（InvocationTypeにReque…）",
+          "×",
+          "RequestResponseは同期呼び出し（デフォルト）で，関数の処理完了まで待ちます。"
+        ],
+        [
+          "B（InvocationTypeにDryRu…）",
+          "×",
+          "DryRunは呼び出し権限などの検証だけを行い，関数は実行されません。"
+        ],
+        [
+          "C（InvocationTypeにAsync…）",
+          "×",
+          "Asyncという値は存在しません。"
+        ],
+        [
+          "D（InvocationTypeにEvent…）",
+          "◯",
+          "Eventで非同期呼び出しになり，結果を待たずに202が返ります。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "同期呼び出しは「電話（相手が出るまで待つ）」，非同期呼び出しは「メール（送ったら次の作業へ）」のイメージです。"
+    },
+    {
+      "t": "point",
+      "text": "Lambdaの非同期呼び出しはInvocationType=Event，レスポンスは202。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "RequestResponseは同期呼び出し（デフォルト）で，関数の処理完了まで待ちます。"
+    ],
+    [
+      "B",
+      "DryRunは呼び出し権限などの検証だけを行い，関数は実行されません。"
+    ],
+    [
+      "C",
+      "Asyncという値は存在しません。"
+    ],
+    [
+      "D",
+      "Eventで非同期呼び出しになり，結果を待たずに202が返ります。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html"
+    ]
+  }
+}

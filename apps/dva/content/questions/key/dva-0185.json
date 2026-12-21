@@ -1,0 +1,110 @@
+{
+  "id": "dva-0185",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Lambda 関数のリソースベースポリシーは，他のアカウントやAWSサービスに関数の呼び出しなどを許可します。サービスプリンシパルに許可するときは aws:SourceArn や aws:SourceAccount の条件を付けて，自分のリソースからの呼び出しだけに限定します。これは「混乱した代理（confused deputy）問題」への対策です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Lambda 関数のリソースベースポリシーは，他のアカウントやAWSサービスに関数の呼び出しなどを許可します。サービスプリンシパルに許可するときは aws:SourceArn や aws:SourceAccount の条件を付けて，自分のリソースからの呼び出しだけに限定します。これは「混乱した代理（confused deputy）問題」への対策です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0185.svg",
+      "alt": "図：［イベント：uploads-bucket →（オブジェクト作成）→ Amazon S3（サービス） →（SourceArn/SourceAccount を検証して呼び出し）→ thumbnail 関数］",
+      "caption": "S3 イベントによる呼び出し"
+    },
+    {
+      "t": "table",
+      "head": [
+        "権限",
+        "設定場所",
+        "決めること"
+      ],
+      "rows": [
+        [
+          "リソースベースポリシー",
+          "関数（add-permission）",
+          "誰が関数を呼び出せるか"
+        ],
+        [
+          "実行ロール",
+          "IAMロール",
+          "関数が何にアクセスできるか"
+        ]
+      ],
+      "caption": "Lambda の2種類の権限"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（add-permission で s3.…）",
+          "◯",
+          "aws:SourceArn と aws:SourceAccount で，呼び出し元を特定のバケットとアカウントに限定できます。"
+        ],
+        [
+          "B（Lambda の実行ロールの信頼ポリシー…）",
+          "×",
+          "実行ロールは関数が他サービスにアクセスするためのもので，誰が関数を呼び出せるかは関数のリソースベースポリシーで制御します。"
+        ],
+        [
+          "C（リソースベースポリシーで Princip…）",
+          "×",
+          "条件がないと，S3 のサービスプリンシパルを経由して他のアカウントのバケットからも呼び出せてしまうおそれがあります。"
+        ],
+        [
+          "D（S3 バケットポリシーで lambda:…）",
+          "×",
+          "関数の呼び出し許可は，呼び出される側（Lambda 関数）のリソースベースポリシーで設定します。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "混乱した代理問題とは，権限を持たない者が，権限を持つサービスなどを利用して本来できない操作をさせてしまう問題です。"
+    },
+    {
+      "t": "point",
+      "text": "サービスプリンシパルに許可するときは aws:SourceArn / aws:SourceAccount で発信元を限定する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "aws:SourceArn と aws:SourceAccount で，呼び出し元を特定のバケットとアカウントに限定できます。"
+    ],
+    [
+      "B",
+      "実行ロールは関数が他サービスにアクセスするためのもので，誰が関数を呼び出せるかは関数のリソースベースポリシーで制御します。"
+    ],
+    [
+      "C",
+      "条件がないと，S3 のサービスプリンシパルを経由して他のアカウントのバケットからも呼び出せてしまうおそれがあります。"
+    ],
+    [
+      "D",
+      "関数の呼び出し許可は，呼び出される側（Lambda 関数）のリソースベースポリシーで設定します。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0094"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html"
+    ]
+  }
+}

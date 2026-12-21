@@ -1,0 +1,16 @@
+{
+  "id": "dva-0112",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "リーダーボード（インメモリデータストア）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "オンラインゲームの開発者は，数百万人のプレイヤーのスコアをリアルタイムに順位付けし，上位 100 人と各プレイヤーの現在順位を低レイテンシーで返すリーダーボードを作ります。アプリケーション側の計算を最小にしたい場合，最も適したデータストアはどれですか。",
+  "choices": [
+    "Amazon ElastiCache（Memcached）に全プレイヤーのスコアを 1 つのキーで保存",
+    "Amazon S3 にスコアを JSON ファイルで保存し，取得時にアプリケーションで並べ替える",
+    "Amazon ElastiCache（Valkey または Redis OSS）のソート済みセット",
+    "Amazon RDS のテーブルにスコアを保存し，リクエストのたびに ORDER BY で全件を並べ替える"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0243",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "VPCエンドポイント（プライベート接続）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "VPCのプライベートサブネットで動くLambda関数から，Amazon BedrockのInvokeModel APIを呼び出す必要があります。セキュリティ要件により，トラフィックはインターネットを経由してはならず，NATゲートウェイも使えません。アプリケーションコードの変更も最小限にしたいと考えています。どの構成が適切ですか。",
+  "choices": [
+    "Amazon Bedrock用のゲートウェイVPCエンドポイントを作成し，ルートテーブルに追加する。",
+    "bedrock（コントロールプレーン）のインターフェイスVPCエンドポイントだけを作成する。",
+    "パブリックサブネットにNATゲートウェイを置き，Lambda関数のルートを向ける。",
+    "bedrock-runtime のインターフェイスVPCエンドポイントを作成し，プライベートDNSを有効にする。"
+  ],
+  "answerCount": 1
+}

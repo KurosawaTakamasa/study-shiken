@@ -64,6 +64,8 @@ export const LENGTH_LIMITS = {
   // Python 3 実践試験：40問・75分（1問あたり約1分50秒）。公式の例題は短いコード（2〜4行）と，1行のコードの選択肢
   // （docs/research/python-jissen/syllabus.md の「例題の形」）。説明を選ぶ問題は選択肢が文になるので，少し長めまで許す
   pyj: { question: 250, choice: 80 },
+  // AWS デベロッパー アソシエイト（2026-12-21）：SAA と同じアソシエイトの試験で、65問・130分も同じなので、SAA と同じ目安にする
+  dva: { question: 400, choice: 90 },
 } as const;
 
 /*
@@ -84,6 +86,13 @@ export const FACT_CHECK_MAX_AGE_DAYS = 92;
 
 /** 事実の確認の出どころとして認める場所（AWS の公式の文書だけ。他社のまとめ記事や問題集は出典にしない） */
 const OFFICIAL_HOSTS = /^https:\/\/(docs\.aws\.amazon\.com|aws\.amazon\.com|repost\.aws|d1\.awsstatic\.com)\//;
+
+/**
+ * DVA（2026-12-21）だけ、出どころとして Kiro の公式の文書（kiro.dev）も認める。
+ * DVA-C03 の試験ガイドは Kiro を範囲に入れているが、Kiro の文書は AWS のドメインではなく kiro.dev にあるため
+ * （docs/spec/25-aws-dva.md 2-3）。ほかの試験は今までどおり AWS の公式の文書だけ。
+ */
+const DVA_EXTRA_HOSTS = /^https:\/\/kiro\.dev\//;
 
 /**
  * G検定の事実の確認の出どころとして認める場所（21-g-kentei.md 2章「正解の決め手」）。
@@ -191,7 +200,7 @@ export function checkQuestion(bodyRaw: unknown, keyRaw: unknown, today: string):
   const spec: ExamSpec | undefined = EXAM_SPECS[body.exam as keyof typeof EXAM_SPECS];
   // 情報処理安全確保支援士（sc。2026-12-05 に試験の設定へ足した）の問題は、別の道具（packages/sc-content の形式チェック）で確かめる
   if (!spec || !Object.hasOwn(LENGTH_LIMITS, spec.id))
-    return { errors: [`body.exam は "clf"・"saa"・"aib"・"gk"・"pyj" のどれかにしてください：${String(body.exam)}`], warnings };
+    return { errors: [`body.exam は "clf"・"saa"・"aib"・"gk"・"pyj"・"dva" のどれかにしてください：${String(body.exam)}`], warnings };
   // 応用問題は長文の事例なので、長さの目安を別に持つ（APPLIED_LENGTH_LIMITS）
   const limits = body.applied === true ? APPLIED_LENGTH_LIMITS : LENGTH_LIMITS[spec.id as keyof typeof LENGTH_LIMITS];
 
@@ -320,7 +329,8 @@ export function checkQuestion(bodyRaw: unknown, keyRaw: unknown, today: string):
         if (typeof s !== "string" || !PYJ_SOURCE_HOSTS.test(s)) errors.push(`key.factCheck.sources は Python の公式ドキュメント・PEP・pip / uv / Ruff の公式の文書・試験のページ（https）だけにしてください：${String(s)}`);
       } else if (isGk) {
         if (typeof s !== "string" || !GK_SOURCE_HOSTS.test(s)) errors.push(`key.factCheck.sources は一次資料（e-Gov・省庁などの公の機関・JDLA・原論文。https）だけにしてください：${String(s)}`);
-      } else if (typeof s !== "string" || !OFFICIAL_HOSTS.test(s)) errors.push(`key.factCheck.sources は AWS の公式の文書（https）だけにしてください：${String(s)}`);
+      } else if (typeof s !== "string" || !(OFFICIAL_HOSTS.test(s) || (spec.id === "dva" && DVA_EXTRA_HOSTS.test(s))))
+        errors.push(`key.factCheck.sources は AWS の公式の文書（https。DVA は Kiro の公式の文書も可）だけにしてください：${String(s)}`);
     }
   }
 

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0256",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "Return of Control（ツール実行の認可）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Amazon Bedrock Agentsのエージェントが，社内の予約APIを呼び出すアクションを使います。この予約APIは，フロントエンドアプリが保持しているログインユーザー本人の認証トークンで呼び出す必要があり，セキュリティ上の理由からLambda関数やエージェント側にユーザーのトークンを渡したくありません。最も適切な構成はどれですか。",
+  "choices": [
+    "ユーザーの認証トークンをエージェントの指示文に埋め込み，Lambda関数から予約APIを呼び出す。",
+    "ユーザーの認証トークンを promptSessionAttributes に入れてLambda関数に渡す。",
+    "すべてのユーザーの予約を操作できる管理者権限のIAMロールをLambda関数に付与する。",
+    "アクショングループで RETURN_CONTROL を指定し，アプリ自身が予約APIを呼び出して結果を返す。"
+  ],
+  "answerCount": 1
+}

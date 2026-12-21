@@ -1,0 +1,16 @@
+{
+  "id": "dva-0038",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "Base64（デシリアライズ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "プロデューサーはJSON文字列をKinesis Data Streamsに送信しています。このストリームをイベントソースとするPythonのLambda関数で，record['kinesis']['data'] をjson.loads() で読み込もうとするとエラーになります。正しい処理はどれですか。",
+  "choices": [
+    "data をBase64デコードし，文字列にしてから json.loads() する",
+    "json.loads() を2回続けて適用し，エスケープされた文字列を展開する",
+    "gzipで解凍してからjson.loads() で読み込む",
+    "プロデューサーにJSONではなくXMLで送るよう依頼する"
+  ],
+  "answerCount": 1
+}

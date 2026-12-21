@@ -1,0 +1,16 @@
+{
+  "id": "dva-0286",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "エンドポイントタイプ（リージョンエンドポイント）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は Amazon API Gateway で REST API を公開する。API の利用者は，主に同じリージョンの Amazon EC2 上で動く社内サービスである。また，将来は自分たちで管理する Amazon CloudFront ディストリビューションを API の前に置き，キャッシュなどを細かく制御したい。最も適切なエンドポイントタイプはどれですか。",
+  "choices": [
+    "リージョンエンドポイント",
+    "エッジ最適化エンドポイント（REST API の既定）",
+    "プライベートエンドポイント",
+    "エッジ最適化エンドポイントにし，その前に自前の CloudFront ディストリビューションを置く。"
+  ],
+  "answerCount": 1
+}

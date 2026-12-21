@@ -1,0 +1,115 @@
+{
+  "id": "dva-0174",
+  "answer": [
+    "C"
+  ],
+  "explanation": "メソッドの認可タイプを AWS_IAM にすると，呼び出し元はAWS認証情報で署名したリクエストを送る必要があります。権限は execute-api:Invoke アクションで，リソースは arn:aws:execute-api:リージョン:アカウントID:API ID/ステージ/メソッド/リソースパス の形式で指定します。API の管理操作（apigateway:*）とは別の権限です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "メソッドの認可タイプを AWS_IAM にすると，呼び出し元はAWS認証情報で署名したリクエストを送る必要があります。権限は execute-api:Invoke アクションで，リソースは arn:aws:execute-api:リージョン:アカウントID:API ID/ステージ/メソッド/リソースパス の形式で指定します。API の管理操作（apigateway:*）とは別の権限です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0174.svg",
+      "alt": "図：［リクエスト：管理ツール（EC2ロール） →（一時認証情報）→ SigV4 署名 →（Authorization ヘッダー）→ API Gateway →（execute-api:Invoke を評価）→ バックエンド］",
+      "caption": "IAM認可の呼び出し"
+    },
+    {
+      "t": "table",
+      "head": [
+        "部分",
+        "値の例"
+      ],
+      "rows": [
+        [
+          "API ID",
+          "abcdef1234"
+        ],
+        [
+          "ステージ",
+          "prod"
+        ],
+        [
+          "HTTPメソッド",
+          "GET"
+        ],
+        [
+          "リソースパス",
+          "pets"
+        ],
+        [
+          "ARN全体",
+          "arn:aws:execute-api:us-east-1:123456789012:abcdef1234/prod/GET/pets"
+        ]
+      ],
+      "caption": "execute-api:Invoke のリソース指定例"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（APIキーを発行し，x-api-key …）",
+          "×",
+          "APIキーはIAM認可の代わりにはなりません。AWS_IAM のメソッドでは署名が必要です。"
+        ],
+        [
+          "B（Amazon Cognito ユーザープ…）",
+          "×",
+          "それは Cognito オーソライザー（COGNITO_USER_POOLS）の場合の方法です。"
+        ],
+        [
+          "C（EC2 のIAMロールに execute…）",
+          "◯",
+          "AWS_IAM 認可では，SigV4（または SigV4a）で署名されたリクエストと execute-api:Invoke の許可が必要です。"
+        ],
+        [
+          "D（EC2 のIAMロールに apigate…）",
+          "×",
+          "apigateway:* はAPIの管理（作成・更新など）の権限です。呼び出しには execute-api:Invoke と署名が必要です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "API Gateway の権限には「APIを管理する権限（apigateway:*）」と「APIを呼び出す権限（execute-api:Invoke）」の2種類があります。"
+    },
+    {
+      "t": "point",
+      "text": "AWS_IAM 認可の API は execute-api:Invoke の許可＋SigV4 署名で呼ぶ。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "APIキーはIAM認可の代わりにはなりません。AWS_IAM のメソッドでは署名が必要です。"
+    ],
+    [
+      "B",
+      "それは Cognito オーソライザー（COGNITO_USER_POOLS）の場合の方法です。"
+    ],
+    [
+      "C",
+      "AWS_IAM 認可では，SigV4（または SigV4a）で署名されたリクエストと execute-api:Invoke の許可が必要です。"
+    ],
+    [
+      "D",
+      "apigateway:* はAPIの管理（作成・更新など）の権限です。呼び出しには execute-api:Invoke と署名が必要です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/permissions.html"
+    ]
+  }
+}

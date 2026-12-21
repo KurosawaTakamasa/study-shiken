@@ -1,0 +1,16 @@
+{
+  "id": "dva-0334",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "AppSpec ファイル（Lambda エイリアス）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は CodeDeploy で Lambda 関数 payment のトラフィックをバージョン 7 から 8 へ移行させます。AppSpec ファイルの resources セクションに書く properties の組み合わせとして正しいものはどれですか。",
+  "choices": [
+    "name: payment，targetversion: 8 のみ（エイリアスは自動で作成される）",
+    "name: payment，alias: live，currentversion: 7，targetversion: 8",
+    "name: payment，alias: $LATEST，currentversion: 7，targetversion: 8",
+    "TaskDefinition: payment:8，ContainerName: payment，ContainerPort: 8080"
+  ],
+  "answerCount": 1
+}

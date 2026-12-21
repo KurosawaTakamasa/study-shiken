@@ -1,0 +1,112 @@
+{
+  "id": "dva-0407",
+  "answer": [
+    "D"
+  ],
+  "explanation": "アラームは期間（Period）ごとにデータポイントを作り，評価期間（Evaluation Periods）の数だけ直近のデータポイントを見ます。そのうちアラームを実行するデータポイント（Datapoints to Alarm）の数以上がしきい値を超えるとALARMになります。例えば「3 out of 5」は Datapoints to Alarm=3，Evaluation Periods=5 です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "アラームは期間（Period）ごとにデータポイントを作り，評価期間（Evaluation Periods）の数だけ直近のデータポイントを見ます。そのうちアラームを実行するデータポイント（Datapoints to Alarm）の数以上がしきい値を超えるとALARMになります。例えば「3 out of 5」は Datapoints to Alarm=3，Evaluation Periods=5 です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0407.svg",
+      "alt": "図：［例：5個のデータポイント →（直近5分）→ 超過3個以上か判定 →（条件を満たす）→ ALARM］",
+      "caption": "3 out of 5 の判定"
+    },
+    {
+      "t": "table",
+      "head": [
+        "設定",
+        "意味",
+        "今回の値"
+      ],
+      "rows": [
+        [
+          "Period（期間）",
+          "1データポイントの集計時間",
+          "1分"
+        ],
+        [
+          "Evaluation Periods（N）",
+          "見る直近データポイントの数",
+          "5"
+        ],
+        [
+          "Datapoints to Alarm（M）",
+          "ALARMに必要な超過数",
+          "3"
+        ]
+      ],
+      "caption": "アラーム評価の設定項目"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（欠落データの処理を breaching …）",
+          "×",
+          "データが欠けたときの扱いを決める設定で，一時的な跳ね上がりによる誤報は減りません。"
+        ],
+        [
+          "B（評価期間を3，アラームを実行するデータポ…）",
+          "×",
+          "MとNが逆です。アラームを実行するデータポイントは評価期間以下でなければなりません。"
+        ],
+        [
+          "C（期間（Period）を3分に変更し，評価…）",
+          "×",
+          "3分間の平均などで評価することになり，「5回のうち3回」という条件にはなりません。"
+        ],
+        [
+          "D（評価期間を5，アラームを実行するデータポ…）",
+          "◯",
+          "「N個のうちM個」の評価では，Nが評価期間，Mがアラームを実行するデータポイントです。5個のうち3個がしきい値を超えたときだけALARMになります。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "一時的なスパイク（瞬間的な値の跳ね上がり）で毎回通知すると，本当に重要な通知が埋もれてしまいます。条件を「持続的な異常」に合わせることが大切です。"
+    },
+    {
+      "t": "point",
+      "text": "「N個中M個」のアラームは Evaluation Periods=N，Datapoints to Alarm=M。誤報を減らす定番の設定。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "データが欠けたときの扱いを決める設定で，一時的な跳ね上がりによる誤報は減りません。"
+    ],
+    [
+      "B",
+      "MとNが逆です。アラームを実行するデータポイントは評価期間以下でなければなりません。"
+    ],
+    [
+      "C",
+      "3分間の平均などで評価することになり，「5回のうち3回」という条件にはなりません。"
+    ],
+    [
+      "D",
+      "「N個のうちM個」の評価では，Nが評価期間，Mがアラームを実行するデータポイントです。5個のうち3個がしきい値を超えたときだけALARMになります。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarms-and-missing-data.html",
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html"
+    ]
+  }
+}

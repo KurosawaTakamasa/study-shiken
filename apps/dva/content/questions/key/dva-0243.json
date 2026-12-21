@@ -1,0 +1,114 @@
+{
+  "id": "dva-0243",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS PrivateLinkによるインターフェイスVPCエンドポイントを使うと，VPCからBedrockへインターネットを経由せずに接続できます。推論APIは bedrock-runtime，モデル管理などのコントロールプレーンは bedrock，エージェントは bedrock-agent / bedrock-agent-runtime と，APIごとにエンドポイント名が分かれています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS PrivateLinkによるインターフェイスVPCエンドポイントを使うと，VPCからBedrockへインターネットを経由せずに接続できます。推論APIは bedrock-runtime，モデル管理などのコントロールプレーンは bedrock，エージェントは bedrock-agent / bedrock-agent-runtime と，APIごとにエンドポイント名が分かれています。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0243.svg",
+      "alt": "図：Lambda（プライベートサブネット） →（プライベートDNSで名前解決）→ インターフェイスVPCエンドポイント →（PrivateLink）→ Bedrock Runtime",
+      "caption": "プライベート接続の経路"
+    },
+    {
+      "t": "table",
+      "head": [
+        "サービス名",
+        "用途"
+      ],
+      "rows": [
+        [
+          "bedrock",
+          "コントロールプレーンAPI"
+        ],
+        [
+          "bedrock-runtime",
+          "推論などのランタイムAPI"
+        ],
+        [
+          "bedrock-agent",
+          "エージェントの構築時API"
+        ],
+        [
+          "bedrock-agent-runtime",
+          "エージェントの実行時API"
+        ]
+      ],
+      "caption": "Bedrockの主なVPCエンドポイントサービス名"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon Bedrock用のゲートウ…）",
+          "×",
+          "ゲートウェイ型のVPCエンドポイントはAmazon S3とDynamoDB用です。BedrockはインターフェイスVPCエンドポイント（PrivateLink）を使います。"
+        ],
+        [
+          "B（bedrock（コントロールプレーン）の…）",
+          "×",
+          "bedrock はコントロールプレーンAPI用です。InvokeModel などの推論は bedrock-runtime を使います。"
+        ],
+        [
+          "C（パブリックサブネットにNATゲートウェイ…）",
+          "×",
+          "NATゲートウェイはインターネット経由の通信になり，要件を満たしません。"
+        ],
+        [
+          "D（bedrock-runtime のインタ…）",
+          "◯",
+          "推論（ランタイム）APIは bedrock-runtime エンドポイントで提供されます。プライベートDNSを有効にすれば，既定のDNS名のままエンドポイント経由になり，コード変更は不要です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "プライベートDNSを有効にすると，bedrock-runtime.<リージョン>.amazonaws.com という通常のDNS名がVPC内ではエンドポイントのプライベートIPに解決されます。無効の場合はSDKで endpoint_url を明示する必要があります。"
+    },
+    {
+      "t": "point",
+      "text": "推論APIをプライベートに呼ぶなら bedrock-runtime のインターフェイスVPCエンドポイント＋プライベートDNS。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ゲートウェイ型のVPCエンドポイントはAmazon S3とDynamoDB用です。BedrockはインターフェイスVPCエンドポイント（PrivateLink）を使います。"
+    ],
+    [
+      "B",
+      "bedrock はコントロールプレーンAPI用です。InvokeModel などの推論は bedrock-runtime を使います。"
+    ],
+    [
+      "C",
+      "NATゲートウェイはインターネット経由の通信になり，要件を満たしません。"
+    ],
+    [
+      "D",
+      "推論（ランタイム）APIは bedrock-runtime エンドポイントで提供されます。プライベートDNSを有効にすれば，既定のDNS名のままエンドポイント経由になり，コード変更は不要です。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0066"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html"
+    ]
+  }
+}

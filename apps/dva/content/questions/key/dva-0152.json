@@ -1,0 +1,110 @@
+{
+  "id": "dva-0152",
+  "answer": [
+    "D"
+  ],
+  "explanation": "IfExists 付きの演算子は「キーがあれば指定どおりに評価し，キーがなければ条件を true とみなす」動作です。aws:MultiFactorAuthPresent は長期的なアクセスキーには含まれないため，拒否ステートメントで BoolIfExists を使うと，キーがない場合も拒否の対象にできます。逆に許可ステートメントで BoolIfExists を true と組み合わせると，キーがない長期キーまで許可してしまう点に注意が必要です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "IfExists 付きの演算子は「キーがあれば指定どおりに評価し，キーがなければ条件を true とみなす」動作です。aws:MultiFactorAuthPresent は長期的なアクセスキーには含まれないため，拒否ステートメントで BoolIfExists を使うと，キーがない場合も拒否の対象にできます。逆に許可ステートメントで BoolIfExists を true と組み合わせると，キーがない長期キーまで許可してしまう点に注意が必要です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "リクエストの認証情報",
+        "aws:MultiFactorAuthPresent",
+        "条件",
+        "結果"
+      ],
+      "rows": [
+        [
+          "長期アクセスキー",
+          "存在しない",
+          "true とみなす",
+          "拒否"
+        ],
+        [
+          "MFAなしの一時認証情報",
+          "false",
+          "一致",
+          "拒否"
+        ],
+        [
+          "MFA付きの一時認証情報",
+          "true",
+          "不一致",
+          "拒否されない"
+        ]
+      ],
+      "caption": "BoolIfExists(false) を使った Deny の評価"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（MFA付き一時認証情報でのリクエストも拒…）",
+          "×",
+          "MFA付きの場合はキーの値が true なので false と一致せず，この拒否は適用されません。"
+        ],
+        [
+          "B（IfExists 演算子は Deny ス…）",
+          "×",
+          "IfExists は Null 条件以外のどの演算子にも付けられ，Deny でも使えます。"
+        ],
+        [
+          "C（長期的なアクセスキーでのリクエストは，キ…）",
+          "×",
+          "IfExists はキーが存在しない場合に条件を true として扱うため，長期キーのリクエストにも拒否が適用されます。"
+        ],
+        [
+          "D（長期のアクセスキーはキーがないので tr…）",
+          "◯",
+          "拒否ステートメントでは BoolIfExists により「キーなし」も含めて拒否でき，意図どおりに動作します。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "明示的な拒否（Deny）は，どんな許可よりも優先されます。条件演算子に IfExists を付けると「キーが存在しない場合」の扱いが変わります。"
+    },
+    {
+      "t": "point",
+      "text": "IfExists は「キーがなければ true」。Allow で使うと抜け穴，Deny で使うと取りこぼし防止になる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "MFA付きの場合はキーの値が true なので false と一致せず，この拒否は適用されません。"
+    ],
+    [
+      "B",
+      "IfExists は Null 条件以外のどの演算子にも付けられ，Deny でも使えます。"
+    ],
+    [
+      "C",
+      "IfExists はキーが存在しない場合に条件を true として扱うため，長期キーのリクエストにも拒否が適用されます。"
+    ],
+    [
+      "D",
+      "拒否ステートメントでは BoolIfExists により「キーなし」も含めて拒否でき，意図どおりに動作します。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_configure-api-require.html"
+    ]
+  }
+}

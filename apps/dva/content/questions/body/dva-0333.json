@@ -1,0 +1,16 @@
+{
+  "id": "dva-0333",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "ライフサイクルイベントフック（ApplicationStop）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "EC2 へのインプレースデプロイが ApplicationStop イベントで失敗しました。原因は scripts/stop.sh のバグだと分かったので，修正した stop.sh を含む新しいリビジョンでデプロイし直しましたが，再び ApplicationStop で同じエラーになります。この現象の説明として最も適切なものはどれですか。",
+  "choices": [
+    "ApplicationStop では，前回正常にデプロイされたリビジョンの AppSpec ファイルとスクリプトが使われるため，修正した新しい stop.sh はまだ実行されない。",
+    "ApplicationStop は初回デプロイ時にしか実行されないため，2 回目以降の失敗は別のイベントが原因である。",
+    "スクリプトの timeout の既定値が 60 秒なので，時間切れで失敗している。",
+    "ApplicationStop で実行されるのは CodeDeploy エージェント組み込みの処理だけで，ユーザーのスクリプトは実行できない。"
+  ],
+  "answerCount": 1
+}

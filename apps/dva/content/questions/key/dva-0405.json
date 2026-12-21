@@ -1,0 +1,116 @@
+{
+  "id": "dva-0405",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Powertools の Metrics は，add_metric で値，add_dimension でディメンション，add_metadata で検索用の付加情報を追加し，@metrics.log_metrics でハンドラー終了時にEMFとして出力します。メタデータは高カーディナリティな値（予約IDなど）の記録に向いています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Powertools の Metrics は，add_metric で値，add_dimension でディメンション，add_metadata で検索用の付加情報を追加し，@metrics.log_metrics でハンドラー終了時にEMFとして出力します。メタデータは高カーディナリティな値（予約IDなど）の記録に向いています。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0405.svg",
+      "alt": "図：［流れ：Lambda（Powertools Metrics） →（log_metricsで出力）→ EMFログ（booking_idを含む） →（booking_idはログ検索用）→ メトリクスはBookingSuccessのみ］",
+      "caption": "add_metadata の行き先"
+    },
+    {
+      "t": "table",
+      "head": [
+        "メソッド",
+        "用途",
+        "メトリクス数への影響"
+      ],
+      "rows": [
+        [
+          "add_metric",
+          "メトリクスの値を追加",
+          "メトリクス名ごとに1つ"
+        ],
+        [
+          "add_dimension",
+          "切り口（環境など）を追加",
+          "値の種類だけ増える"
+        ],
+        [
+          "add_metadata",
+          "検索用の補足情報",
+          "増えない"
+        ],
+        [
+          "single_metric",
+          "別のディメンションで単独出力",
+          "その分増える"
+        ]
+      ],
+      "caption": "Powertools Metrics の主なメソッド"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（metrics.add_metadata…）",
+          "◯",
+          "add_metadata で追加した値はEMFのログに含まれて検索できますが，メトリクスのディメンションにはならないため，メトリクスは増えません。"
+        ],
+        [
+          "B（予約ごとに single_metric …）",
+          "×",
+          "single_metric は別のディメンションで単独のメトリクスを出す機能で，予約IDをディメンションにすれば同じくメトリクスが増えます。"
+        ],
+        [
+          "C（metrics.add_dimensio…）",
+          "×",
+          "予約IDの値ごとに別のメトリクスが作られ，料金が大きく増えます。"
+        ],
+        [
+          "D（@metrics.log_metrics…）",
+          "×",
+          "コールドスタートの回数を ColdStart メトリクスとして出す設定で，予約IDの記録とは関係ありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "メタデータは「メトリクスにはしないが，ログとして残しておきたい補足情報」です。グラフでは使えませんが，ログ検索で個別の予約を追えます。"
+    },
+    {
+      "t": "point",
+      "text": "高カーディナリティな値は add_dimension ではなく add_metadata。メトリクスを増やさずログで検索できる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "add_metadata で追加した値はEMFのログに含まれて検索できますが，メトリクスのディメンションにはならないため，メトリクスは増えません。"
+    ],
+    [
+      "B",
+      "single_metric は別のディメンションで単独のメトリクスを出す機能で，予約IDをディメンションにすれば同じくメトリクスが増えます。"
+    ],
+    [
+      "C",
+      "予約IDの値ごとに別のメトリクスが作られ，料金が大きく増えます。"
+    ],
+    [
+      "D",
+      "コールドスタートの回数を ColdStart メトリクスとして出す設定で，予約IDの記録とは関係ありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/powertools/python/3.28.0/core/metrics/"
+    ]
+  }
+}

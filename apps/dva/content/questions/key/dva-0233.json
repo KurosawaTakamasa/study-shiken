@@ -1,0 +1,107 @@
+{
+  "id": "dva-0233",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Secrets Manager のローテーション関数は4つのステップで動作します。createSecret で新しい値を AWSPENDING として保存し，setSecret でデータベース側のパスワードを変更，testSecret で AWSPENDING の値で接続を確認し，finishSecret で AWSCURRENT を新しいバージョンに移します。旧バージョンには自動で AWSPREVIOUS が付きます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Secrets Manager のローテーション関数は4つのステップで動作します。createSecret で新しい値を AWSPENDING として保存し，setSecret でデータベース側のパスワードを変更，testSecret で AWSPENDING の値で接続を確認し，finishSecret で AWSCURRENT を新しいバージョンに移します。旧バージョンには自動で AWSPREVIOUS が付きます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0233.svg",
+      "alt": "図：［ステップ：createSecret →（AWSPENDING を作成）→ setSecret →（DB に新しい値を設定）→ testSecret →（AWSPENDING で接続確認）→ finishSecret］",
+      "caption": "ローテーション関数の4ステップ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "ラベル",
+        "意味"
+      ],
+      "rows": [
+        [
+          "AWSCURRENT",
+          "現在の値（GetSecretValue がデフォルトで返す）"
+        ],
+        [
+          "AWSPENDING",
+          "ローテーション中の新しい値"
+        ],
+        [
+          "AWSPREVIOUS",
+          "1つ前の AWSCURRENT（最後の正常な値）"
+        ]
+      ],
+      "caption": "ステージングラベル"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（testSecret では AWSCUR…）",
+          "×",
+          "テストすべきなのは新しい値（AWSPENDING）。また AWSPENDING を別途削除するとローテーション未完了と見なされる場合がある。"
+        ],
+        [
+          "B（testSecret では AWSPEN…）",
+          "◯",
+          "新しい認証情報は AWSPENDING として作成・設定・テストされ，finishSecret で AWSCURRENT が新しいバージョンに移動する。"
+        ],
+        [
+          "C（testSecret では AWSPRE…）",
+          "×",
+          "AWSPREVIOUS は以前の正常な値を示すラベルで，ローテーション完了時に旧バージョンへ自動で付く。"
+        ],
+        [
+          "D（testSecret では接続テストを行…）",
+          "×",
+          "データベースのパスワード変更は setSecret ステップで行い，testSecret で新しい値を検証する。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "ステージングラベルはシークレットのバージョンに付ける目印です。アプリが特に指定せずに GetSecretValue を呼ぶと AWSCURRENT の値が返ります。いずれかのステップが失敗すると，Secrets Manager はローテーション全体を再試行します。"
+    },
+    {
+      "t": "point",
+      "text": "ローテーションは createSecret → setSecret → testSecret → finishSecret。テストは AWSPENDING，完了時に AWSCURRENT を移動。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "テストすべきなのは新しい値（AWSPENDING）。また AWSPENDING を別途削除するとローテーション未完了と見なされる場合がある。"
+    ],
+    [
+      "B",
+      "新しい認証情報は AWSPENDING として作成・設定・テストされ，finishSecret で AWSCURRENT が新しいバージョンに移動する。"
+    ],
+    [
+      "C",
+      "AWSPREVIOUS は以前の正常な値を示すラベルで，ローテーション完了時に旧バージョンへ自動で付く。"
+    ],
+    [
+      "D",
+      "データベースのパスワード変更は setSecret ステップで行い，testSecret で新しい値を検証する。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotate-secrets_lambda-functions.html"
+    ]
+  }
+}

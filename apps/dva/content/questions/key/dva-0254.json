@@ -1,0 +1,108 @@
+{
+  "id": "dva-0254",
+  "answer": [
+    "C"
+  ],
+  "explanation": "IAMの bedrock:GuardrailIdentifier 条件キーを使うと，推論API（InvokeModel，InvokeModelWithResponseStream，Converse，ConverseStream）の呼び出し時に特定のガードレールの使用を強制できます。値はガードレールのARNに「:バージョン番号」を付けた形式で指定し，一致しない場合はアクセス拒否になります。なお，このような制限付きロールを InvokeAgent や RetrieveAndGenerate に使うと内部の呼び出しが拒否されることがあるため，別のロールを使うよう案内されています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "IAMの bedrock:GuardrailIdentifier 条件キーを使うと，推論API（InvokeModel，InvokeModelWithResponseStream，Converse，ConverseStream）の呼び出し時に特定のガードレールの使用を強制できます。値はガードレールのARNに「:バージョン番号」を付けた形式で指定し，一致しない場合はアクセス拒否になります。なお，このような制限付きロールを InvokeAgent や RetrieveAndGenerate に使うと内部の呼び出しが拒否されることがあるため，別のロールを使うよう案内されています。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0254.svg",
+      "alt": "図：［ガードレールあり：アプリ → Converse（guardrail abc123:2） →（IAM条件一致）→ 推論実行］／［ガードレールなし：アプリ → Converse（指定なし） →（IAM条件不一致）→ AccessDenied］",
+      "caption": "条件キーによる強制"
+    },
+    {
+      "t": "table",
+      "head": [
+        "値の例",
+        "意味"
+      ],
+      "rows": [
+        [
+          ".../guardrail/abc123",
+          "ドラフト（DRAFT）"
+        ],
+        [
+          ".../guardrail/abc123:2",
+          "バージョン2"
+        ],
+        [
+          ".../guardrail/abc123:*",
+          "任意の番号付きバージョン"
+        ]
+      ],
+      "caption": "bedrock:GuardrailIdentifier の値の書き方"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ロールに bedrock:ApplyGu…）",
+          "×",
+          "ApplyGuardrail の許可はガードレールを使えるようにするだけで，推論時のガードレール指定を強制しません。"
+        ],
+        [
+          "B（ガードレールに「mandatory=tr…）",
+          "×",
+          "タグを付けても，推論リクエストへのガードレール適用は強制されません。"
+        ],
+        [
+          "C（GuardrailIdentifier …）",
+          "◯",
+          "bedrock:GuardrailIdentifier 条件キーを使うと，指定したガードレールが付いていない推論リクエストをアクセス拒否にできます。"
+        ],
+        [
+          "D（モデル呼び出しログを有効にし，ガードレー…）",
+          "×",
+          "事後の確認であり，ガードレールなしの呼び出しを失敗させる要件を満たしません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "ガードレールの値は，サフィックスなしならドラフト，「:1」なら特定のバージョン，「:*」なら任意の番号付きバージョンを表します。"
+    },
+    {
+      "t": "point",
+      "text": "ガードレールの使用をIAMで強制するには bedrock:GuardrailIdentifier 条件キー。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ApplyGuardrail の許可はガードレールを使えるようにするだけで，推論時のガードレール指定を強制しません。"
+    ],
+    [
+      "B",
+      "タグを付けても，推論リクエストへのガードレール適用は強制されません。"
+    ],
+    [
+      "C",
+      "bedrock:GuardrailIdentifier 条件キーを使うと，指定したガードレールが付いていない推論リクエストをアクセス拒否にできます。"
+    ],
+    [
+      "D",
+      "事後の確認であり，ガードレールなしの呼び出しを失敗させる要件を満たしません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-guardrails-announces-iam-policy-based-enforcement-to-deliver-safe-ai-interactions/",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-permissions.html"
+    ]
+  }
+}

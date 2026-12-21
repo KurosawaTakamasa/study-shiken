@@ -1,0 +1,16 @@
+{
+  "id": "dva-0185",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "リソースベースポリシー（混乱した代理問題）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "S3 バケット uploads-bucket（アカウント 111122223333）にオブジェクトが作成されたら Lambda 関数 thumbnail を呼び出すように設定します。他のアカウントのバケットから関数が呼び出されないよう，最も安全に権限を設定する方法はどれですか。",
+  "choices": [
+    "add-permission で s3.amazonaws.com に許可し，--source-arn と --source-account を指定する",
+    "Lambda の実行ロールの信頼ポリシーに s3.amazonaws.com を追加する",
+    "リソースベースポリシーで Principal に s3.amazonaws.com を指定して呼び出しを許可し，条件は付けない",
+    "S3 バケットポリシーで lambda:InvokeFunction を許可する"
+  ],
+  "answerCount": 1
+}

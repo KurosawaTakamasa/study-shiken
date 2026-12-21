@@ -1,0 +1,16 @@
+{
+  "id": "dva-0237",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "マスターユーザーパスワード（自動ローテーション）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は新しく作成する Amazon RDS for PostgreSQL の DB インスタンスについて，マスターユーザーのパスワードを人が見ない形で生成・保管し，定期的にローテーションしたい。最も運用負荷が少ない方法はどれですか。",
+  "choices": [
+    "DB インスタンスの作成時に ManageMasterUserPassword を有効にし，RDS に Secrets Manager でパスワードを管理させる。",
+    "CloudFormation テンプレートの MasterUserPassword プロパティにパスワードを直接記述し，変更時はテンプレートを更新する。",
+    "Parameter Store の SecureString にパスワードを保存し，パスワードを変更する Lambda 関数を自作して EventBridge で定期実行する。",
+    "Lambda 関数の環境変数にパスワードを保存し，アプリケーションから参照する。"
+  ],
+  "answerCount": 1
+}

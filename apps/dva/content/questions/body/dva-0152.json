@@ -1,0 +1,16 @@
+{
+  "id": "dva-0152",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "MFA（IAMポリシーの条件）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "管理者は「MFA認証をしていない場合は機密バケットの削除操作を拒否する」ために，次の明示的な拒否ステートメントを作成しました。\n\"Effect\": \"Deny\", \"Action\": \"s3:DeleteObject\", \"Condition\": {\"BoolIfExists\": {\"aws:MultiFactorAuthPresent\": \"false\"}}\nこのポリシーの動作の説明として正しいものはどれですか。",
+  "choices": [
+    "MFA付き一時認証情報でのリクエストも拒否される",
+    "IfExists 演算子は Deny ステートメントでは使えないため，ポリシーの作成に失敗する",
+    "長期的なアクセスキーでのリクエストは，キーが存在しないため条件が一致せず許可されてしまう",
+    "長期のアクセスキーはキーがないので true とみなされて拒否され，MFAなしの一時認証情報も拒否される"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,111 @@
+{
+  "id": "dva-0122",
+  "answer": [
+    "B"
+  ],
+  "explanation": "DAX は DynamoDB 専用のインメモリキャッシュで，DynamoDB と互換性のある API を DAX クライアント経由で使えます。GetItem・BatchGetItem・Query・Scan は可能な場合 DAX が直接応答し，書き込みは DynamoDB に書いてから DAX のキャッシュを更新するライトスルーで処理されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "DAX は DynamoDB 専用のインメモリキャッシュで，DynamoDB と互換性のある API を DAX クライアント経由で使えます。GetItem・BatchGetItem・Query・Scan は可能な場合 DAX が直接応答し，書き込みは DynamoDB に書いてから DAX のキャッシュを更新するライトスルーで処理されます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0122.svg",
+      "alt": "図：アプリ（DAX クライアント） →（DynamoDB 互換 API）→ DAX クラスター →（ミス時・書き込み時）→ DynamoDB テーブル",
+      "caption": "DAX の配置"
+    },
+    {
+      "t": "table",
+      "head": [
+        "観点",
+        "DAX",
+        "ElastiCache"
+      ],
+      "rows": [
+        [
+          "対象",
+          "DynamoDB 専用",
+          "任意のデータストア"
+        ],
+        [
+          "API",
+          "DynamoDB 互換（DAX クライアント）",
+          "Valkey/Redis OSS/Memcached のコマンド"
+        ],
+        [
+          "キャッシュ管理",
+          "DAX が自動（ライトスルー）",
+          "アプリケーションで実装"
+        ]
+      ],
+      "caption": "DAX と ElastiCache の比較"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Amazon CloudFront を …）",
+          "×",
+          "CloudFront は HTTP コンテンツを配信する CDN で，DynamoDB API の前段に置くキャッシュではありません。"
+        ],
+        [
+          "B（DynamoDB Accelerator…）",
+          "◯",
+          "コード変更を最小に，キャッシュ管理を DAX に任せられます。"
+        ],
+        [
+          "C（Amazon ElastiCache（M…）",
+          "×",
+          "実現は可能ですが，キャッシュの読み書きと整合性の管理をアプリケーションで実装する必要があります。"
+        ],
+        [
+          "D（すべての GetItem を強力な整合性…）",
+          "×",
+          "強力な整合性のある読み込みは消費キャパシティが 2 倍になり，高速化にもなりません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "DAX（DynamoDB Accelerator）は，DynamoDB の前に置く完全マネージド型のキャッシュクラスターです。テーブル作成などの管理系 API は DAX ではサポートされないため，DynamoDB に直接呼び出します。"
+    },
+    {
+      "t": "point",
+      "text": "DynamoDB の読み取りを最小のコード変更でマイクロ秒に → DAX。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "CloudFront は HTTP コンテンツを配信する CDN で，DynamoDB API の前段に置くキャッシュではありません。"
+    ],
+    [
+      "B",
+      "コード変更を最小に，キャッシュ管理を DAX に任せられます。"
+    ],
+    [
+      "C",
+      "実現は可能ですが，キャッシュの読み書きと整合性の管理をアプリケーションで実装する必要があります。"
+    ],
+    [
+      "D",
+      "強力な整合性のある読み込みは消費キャパシティが 2 倍になり，高速化にもなりません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0205",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "証明書の更新（インポート証明書）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は外部の認証局で購入した SSL/TLS 証明書を ACM にインポートし，ALB で使用している。証明書の期限切れによる障害を防ぐ仕組みとして最も適切なものはどれですか。",
+  "choices": [
+    "ACM のマネージド更新によりインポートした証明書も期限前に自動更新されるため，何もする必要はない。",
+    "期限が近いことを知らせる ACM のイベントを EventBridge ルールで受け取り，SNS で通知する。",
+    "「ACM Certificate Expired」イベントを EventBridge で受け取り，期限の30日前に通知する。",
+    "ALB のリスナー設定で証明書の自動更新オプションを有効にする。"
+  ],
+  "answerCount": 1
+}

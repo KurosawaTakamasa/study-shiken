@@ -1,0 +1,112 @@
+{
+  "id": "dva-0044",
+  "answer": [
+    "B"
+  ],
+  "explanation": "バケットでEventBridgeへの通知を有効にすると，S3のイベントがEventBridgeに送られます。EventBridgeのルールのイベントパターン（例: detail.object.size に対するnumeric条件）で細かく絞り込み，複数のターゲットに振り分けられます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "バケットでEventBridgeへの通知を有効にすると，S3のイベントがEventBridgeに送られます。EventBridgeのルールのイベントパターン（例: detail.object.size に対するnumeric条件）で細かく絞り込み，複数のターゲットに振り分けられます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0044.svg",
+      "alt": "図：［スキャン：S3バケット →（イベント）→ EventBridge →（パターン一致）→ ルールA →（ターゲット）→ スキャン用Lambda］／［登録：S3バケット →（イベント）→ EventBridge →（パターン一致）→ ルールB →（ターゲット）→ Step Functions］／［監査：S3バケット →（イベント）→ EventBridge →（パターン一致）→ ルールC →（ターゲット）→ SQSキュー］",
+      "caption": "EventBridge経由のS3イベント"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "S3イベント通知（直接）",
+        "EventBridge経由"
+      ],
+      "rows": [
+        [
+          "送信先",
+          "Lambda・SQS・SNS",
+          "EventBridgeのルールで多数のターゲット"
+        ],
+        [
+          "絞り込み",
+          "プレフィックス・サフィックス",
+          "イベントパターン（numeric・prefixなど）"
+        ],
+        [
+          "イベントの選択",
+          "イベントの種類を選んで設定",
+          "全イベントが送られ，ルールで選ぶ"
+        ]
+      ],
+      "caption": "S3イベントの配信方法の比較"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（S3イベント通知の送信先をLambda関…）",
+          "×",
+          "振り分け用のコードを自前で書いて保守する必要があり，密結合になります。"
+        ],
+        [
+          "B（バケットでEventBridgeへの通知…）",
+          "◯",
+          "EventBridgeのルールで複数ターゲット・細かい条件の振り分けができます。"
+        ],
+        [
+          "C（CloudTrailのログを1時間ごとに…）",
+          "×",
+          "リアルタイム性がなく，運用も複雑です。"
+        ],
+        [
+          "D（S3インベントリレポートを毎日出力して，…）",
+          "×",
+          "日次のレポートなので，イベント駆動の処理にはなりません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "S3からEventBridgeへの通知を有効にすると，送信するイベントの種類を個別に選ぶ必要はなく，対象のイベントがすべてEventBridgeに送られます。どれを使うかはルール側で決めます。"
+    },
+    {
+      "t": "point",
+      "text": "S3イベントを複数ターゲットに細かい条件で配る→S3のEventBridge通知＋ルール。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "振り分け用のコードを自前で書いて保守する必要があり，密結合になります。"
+    ],
+    [
+      "B",
+      "EventBridgeのルールで複数ターゲット・細かい条件の振り分けができます。"
+    ],
+    [
+      "C",
+      "リアルタイム性がなく，運用も複雑です。"
+    ],
+    [
+      "D",
+      "日次のレポートなので，イベント駆動の処理にはなりません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventBridge.html",
+      "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-pattern-operators.html"
+    ]
+  }
+}

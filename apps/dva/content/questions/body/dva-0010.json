@@ -1,0 +1,16 @@
+{
+  "id": "dva-0010",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "AWSサービス統合（非同期処理）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "問い合わせフォームの送信内容を受け付けるAPIを作ります。送信内容は後でバッチ処理するため，APIはデータを受け取ったことだけをすぐに返せば十分です。開発者は，Lambda関数などのコードを書かずに，受け付けたデータをAmazon SQSキューに格納したいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "HTTP APIにLambdaプロキシ統合を設定し，Lambda関数からSQSにメッセージを送信する",
+    "Application Load Balancerのターゲットグループに直接SQSキューを登録する",
+    "REST APIのAWSサービス統合でSQSのSendMessageを呼び，マッピングテンプレートで本文を渡す",
+    "REST APIのモック統合を使い，受け付けたデータを保存する"
+  ],
+  "answerCount": 1
+}

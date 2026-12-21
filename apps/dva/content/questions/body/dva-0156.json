@@ -1,0 +1,16 @@
+{
+  "id": "dva-0156",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "Lambdaオーソライザー（オーソライザーのキャッシュ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は Amazon API Gateway の REST API に Lambda オーソライザーを追加します。認可の判断には，Authorization ヘッダーの値に加えて tenant というクエリ文字列パラメータも必要です。また，同じ呼び出し元の判定結果を一定時間再利用してLambdaの呼び出し回数を減らしたいと考えています。適切な設定はどれですか。",
+  "choices": [
+    "REQUEST タイプのオーソライザーで，ID ソースにヘッダーとクエリ文字列を指定し，キャッシュTTLを設定する",
+    "COGNITO_USER_POOLS タイプのオーソライザーを使い，クエリ文字列をトークンとして送る",
+    "TOKEN タイプのオーソライザーでTTLを0にし，Lambda 関数内で結果をキャッシュする",
+    "TOKEN タイプのオーソライザーを使い，TTLを 7200 秒に設定する"
+  ],
+  "answerCount": 1
+}

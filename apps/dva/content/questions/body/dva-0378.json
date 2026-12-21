@@ -1,0 +1,17 @@
+{
+  "id": "dva-0378",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "Logs Insightsクエリ（正規表現）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "複数のライブラリが，タイムアウトを「Timeout」「timeout」「TIMEOUT」とばらばらの大文字・小文字で出力しています。大文字・小文字を区別せずに，これらをすべて含むログイベントを取り出せるクエリはどれですか。（2つ選択）",
+  "choices": [
+    "fields @timestamp, @message | filter @message like \"timeout\"",
+    "fields @timestamp, @message | filter @message like /timeout/",
+    "fields @timestamp, @message | filter @message like /(?i)timeout/",
+    "fields @timestamp, @message | filter @message not like /(?i)timeout/",
+    "fields @timestamp, @message | filter @message =~ /(?i)timeout/"
+  ],
+  "answerCount": 2
+}

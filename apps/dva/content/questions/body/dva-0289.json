@@ -1,0 +1,16 @@
+{
+  "id": "dva-0289",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "カスタムドメイン名（エッジ最適化エンドポイント）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は東京リージョン（ap-northeast-1）にあるエッジ最適化エンドポイントの REST API を，カスタムドメイン名 api.example.com で公開したい。AWS Certificate Manager（ACM）で ap-northeast-1 に証明書を発行したが，カスタムドメイン名の作成画面でその証明書を選べない。最も適切な対応はどれですか。",
+  "choices": [
+    "エンドポイントタイプをリージョンに変更する。リージョンのカスタムドメイン名でも，証明書は us-east-1 にある必要がある。",
+    "証明書は使わず，Route 53 で api.example.com の CNAME を既定の execute-api のホスト名に向ける。",
+    "ap-northeast-1 の証明書を API のステージ設定に直接アタッチする。",
+    "us-east-1 の ACM 証明書でカスタムドメイン名を作り，ベースパスマッピングでステージに関連付けて Route 53 のエイリアスを作る。"
+  ],
+  "answerCount": 1
+}

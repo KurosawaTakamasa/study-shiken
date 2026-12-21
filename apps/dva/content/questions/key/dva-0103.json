@@ -1,0 +1,116 @@
+{
+  "id": "dva-0103",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Lambda プロキシ統合では，HTTP リクエストの内容が event にまとめて渡されます。パスの変数は pathParameters，クエリ文字列は queryStringParameters，ヘッダーは headers，本文は body（文字列）に入ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Lambda プロキシ統合では，HTTP リクエストの内容が event にまとめて渡されます。パスの変数は pathParameters，クエリ文字列は queryStringParameters，ヘッダーは headers，本文は body（文字列）に入ります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0103.svg",
+      "alt": "図：［GET /users/123?detail=true：クライアント →（HTTPS）→ API Gateway（/users/{id}） →（pathParameters と queryStringParameters に分解）→ Lambda の event］",
+      "caption": "リクエストが event になるまで"
+    },
+    {
+      "t": "table",
+      "head": [
+        "フィールド",
+        "GET /users/123?detail=true の場合"
+      ],
+      "rows": [
+        [
+          "httpMethod",
+          "\"GET\""
+        ],
+        [
+          "path",
+          "\"/users/123\""
+        ],
+        [
+          "pathParameters",
+          "{\"id\": \"123\"}"
+        ],
+        [
+          "queryStringParameters",
+          "{\"detail\": \"true\"}"
+        ],
+        [
+          "body",
+          "null（GET のため）"
+        ]
+      ],
+      "caption": "プロキシ統合の event の主なフィールド"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（event['queryStringPa…）",
+          "×",
+          "クエリ文字列（?detail=true）が入る場所です。id はパスの一部なので入っていません。"
+        ],
+        [
+          "B（event['body']['id']）",
+          "×",
+          "GET リクエストの本文には id は入っておらず，body はそもそも文字列です。"
+        ],
+        [
+          "C（context.aws_request_id）",
+          "×",
+          "これは Lambda の呼び出しごとのリクエスト ID で，URL のパスの値ではありません。"
+        ],
+        [
+          "D（event['pathParameter…）",
+          "◯",
+          "パスの {id} の部分は pathParameters に入ります。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "context はイベントではなく実行時の情報（関数名，残り時間を返す get_remaining_time_in_millis()，aws_request_id など）を持つオブジェクトです。"
+    },
+    {
+      "t": "point",
+      "text": "プロキシ統合ではパス変数は pathParameters，クエリは queryStringParameters。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "クエリ文字列（?detail=true）が入る場所です。id はパスの一部なので入っていません。"
+    ],
+    [
+      "B",
+      "GET リクエストの本文には id は入っておらず，body はそもそも文字列です。"
+    ],
+    [
+      "C",
+      "これは Lambda の呼び出しごとのリクエスト ID で，URL のパスの値ではありません。"
+    ],
+    [
+      "D",
+      "パスの {id} の部分は pathParameters に入ります。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html",
+      "https://docs.aws.amazon.com/lambda/latest/dg/python-context.html"
+    ]
+  }
+}

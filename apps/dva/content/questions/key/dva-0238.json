@@ -1,0 +1,101 @@
+{
+  "id": "dva-0238",
+  "answer": [
+    "A"
+  ],
+  "explanation": "Converse APIの呼び出しには bedrock:InvokeModel，ConverseStreamの呼び出しには bedrock:InvokeModelWithResponseStream の権限が使われます。リソースには基盤モデルのARN（アカウントIDを含まない形式）を指定して，使うモデルだけに絞ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Converse APIの呼び出しには bedrock:InvokeModel，ConverseStreamの呼び出しには bedrock:InvokeModelWithResponseStream の権限が使われます。リソースには基盤モデルのARN（アカウントIDを含まない形式）を指定して，使うモデルだけに絞ります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "呼び出すAPI",
+        "必要なIAMアクション"
+      ],
+      "rows": [
+        [
+          "InvokeModel / Converse",
+          "bedrock:InvokeModel"
+        ],
+        [
+          "InvokeModelWithResponseStream / ConverseStream",
+          "bedrock:InvokeModelWithResponseStream"
+        ],
+        [
+          "ApplyGuardrail（ガードレール単体）",
+          "bedrock:ApplyGuardrail"
+        ]
+      ],
+      "caption": "API と必要なIAMアクション"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Action に bedrock:Inv…）",
+          "◯",
+          "bedrock:InvokeModel はInvokeModelとConverse APIの呼び出しを許可するアクションで，リソースを特定の基盤モデルARNに絞れば最小権限になります。"
+        ],
+        [
+          "B（AWS管理ポリシー AmazonBedr…）",
+          "×",
+          "動作はしますが，モデル管理やガードレール作成なども含む広い権限で，最小権限ではありません。"
+        ],
+        [
+          "C（Action に bedrock:Inv…）",
+          "×",
+          "このアクションはInvokeModelWithResponseStreamとConverseStream（ストリーミング）用です。ストリーミングしないConverseには bedrock:InvokeModel が必要です。"
+        ],
+        [
+          "D（Action に bedrock:App…）",
+          "×",
+          "ApplyGuardrailはガードレール単体でテキストを評価するためのアクションで，モデル推論の権限ではありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "基盤モデルはAWSが提供するリソースのため，ARNは arn:aws:bedrock:<リージョン>::foundation-model/<モデルID> のようにアカウントID部分が空になります。"
+    },
+    {
+      "t": "point",
+      "text": "Converse→bedrock:InvokeModel，ConverseStream→bedrock:InvokeModelWithResponseStream。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "bedrock:InvokeModel はInvokeModelとConverse APIの呼び出しを許可するアクションで，リソースを特定の基盤モデルARNに絞れば最小権限になります。"
+    ],
+    [
+      "B",
+      "動作はしますが，モデル管理やガードレール作成なども含む広い権限で，最小権限ではありません。"
+    ],
+    [
+      "C",
+      "このアクションはInvokeModelWithResponseStreamとConverseStream（ストリーミング）用です。ストリーミングしないConverseには bedrock:InvokeModel が必要です。"
+    ],
+    [
+      "D",
+      "ApplyGuardrailはガードレール単体でテキストを評価するためのアクションで，モデル推論の権限ではありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-prereq.html"
+    ]
+  }
+}

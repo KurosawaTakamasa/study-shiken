@@ -1,0 +1,125 @@
+{
+  "id": "dva-0419",
+  "answer": [
+    "A",
+    "B"
+  ],
+  "explanation": "ALBは，unhealthyのしきい値の回数だけ続けて失敗したターゲットを振り分けから外し，healthyのしきい値の回数だけ続けて成功したら戻します。ただし全ターゲットがunhealthyになった場合は，サービスを完全に止めないようにフェイルオープンします。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ALBは，unhealthyのしきい値の回数だけ続けて失敗したターゲットを振り分けから外し，healthyのしきい値の回数だけ続けて成功したら戻します。ただし全ターゲットがunhealthyになった場合は，サービスを完全に止めないようにフェイルオープンします。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "状態",
+        "意味",
+        "主な理由コード"
+      ],
+      "rows": [
+        [
+          "initial",
+          "登録中・初回チェック中",
+          "Elb.RegistrationInProgress / Elb.InitialHealthChecking"
+        ],
+        [
+          "healthy",
+          "正常",
+          "-"
+        ],
+        [
+          "unhealthy",
+          "応答なし・チェック失敗",
+          "Target.ResponseCodeMismatch / Target.Timeout"
+        ],
+        [
+          "draining",
+          "登録解除中（接続のドレイン中）",
+          "Target.DeregistrationInProgress"
+        ],
+        [
+          "unavailable",
+          "ヘルスチェックが無効",
+          "Target.HealthCheckDisabled"
+        ]
+      ],
+      "caption": "ターゲットのヘルスの状態"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ターゲットグループに登録されたターゲット…）",
+          "◯",
+          "すべての有効なアベイラビリティーゾーンでターゲットが同時にヘルスチェックに失敗すると，ALBはフェイルオープンし，ヘルスの状態にかかわらず全ターゲットへ振り分けます。"
+        ],
+        [
+          "B（ターゲットを登録すると，ヘルスチェックに…）",
+          "◯",
+          "登録直後のターゲットはinitialの状態で，ヘルスチェックに1回合格するとhealthyとみなされます。"
+        ],
+        [
+          "C（ヘルスチェックはWebSocketに対応…）",
+          "×",
+          "ヘルスチェックはWebSocketをサポートしていません。"
+        ],
+        [
+          "D（HTTPSのヘルスチェックでは，ALBは…）",
+          "×",
+          "HTTPでもHTTPSでも，ヘルスチェックはGETメソッドで送られます。"
+        ],
+        [
+          "E（健全のしきい値（HealthyThres…）",
+          "×",
+          "HealthyThresholdCount の既定値は5（範囲2〜10）です。既定値が2なのは UnhealthyThresholdCount です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "フェイルオープンとは「判断の仕組みが全滅したときは，止めるのではなく通す」動作です。ヘルスチェックの設定ミスで全台が異常と判定されても，アプリが完全には止まりません。"
+    },
+    {
+      "t": "point",
+      "text": "ALBは全ターゲットがunhealthyならフェイルオープン。既定のしきい値は healthy=5・unhealthy=2，メソッドはGET。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "すべての有効なアベイラビリティーゾーンでターゲットが同時にヘルスチェックに失敗すると，ALBはフェイルオープンし，ヘルスの状態にかかわらず全ターゲットへ振り分けます。"
+    ],
+    [
+      "B",
+      "登録直後のターゲットはinitialの状態で，ヘルスチェックに1回合格するとhealthyとみなされます。"
+    ],
+    [
+      "C",
+      "ヘルスチェックはWebSocketをサポートしていません。"
+    ],
+    [
+      "D",
+      "HTTPでもHTTPSでも，ヘルスチェックはGETメソッドで送られます。"
+    ],
+    [
+      "E",
+      "HealthyThresholdCount の既定値は5（範囲2〜10）です。既定値が2なのは UnhealthyThresholdCount です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
+    ]
+  }
+}

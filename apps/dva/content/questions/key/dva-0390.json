@@ -1,0 +1,107 @@
+{
+  "id": "dva-0390",
+  "answer": [
+    "C"
+  ],
+  "explanation": "CloudWatch Logs Insights のクエリ生成機能では，クエリエディタで「Generate query」を選び，「Find the 10 slowest requests」のような自然言語のプロンプトを入力するとクエリが生成されます。生成されたクエリには，どのように動くかを説明するコメントが行ごとに付きます。Logs Insights のクエリ言語だけでなく，OpenSearch Service の PPL や SQL にも対応しています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CloudWatch Logs Insights のクエリ生成機能では，クエリエディタで「Generate query」を選び，「Find the 10 slowest requests」のような自然言語のプロンプトを入力するとクエリが生成されます。生成されたクエリには，どのように動くかを説明するコメントが行ごとに付きます。Logs Insights のクエリ言語だけでなく，OpenSearch Service の PPL や SQL にも対応しています。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0390.svg",
+      "alt": "図：［操作：自然言語のプロンプト →（入力）→ Generate query →（生成）→ クエリと説明 →（プロンプトを修正）→ Update query で調整］",
+      "caption": "クエリ生成の流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "行",
+        "意味"
+      ],
+      "rows": [
+        [
+          "fields @timestamp, @message, @duration",
+          "表示するフィールドを選ぶ"
+        ],
+        [
+          "| sort @duration desc",
+          "処理時間の長い順に並べる"
+        ],
+        [
+          "| limit 10",
+          "上位 10 件だけ表示する"
+        ]
+      ],
+      "caption": "生成されるクエリの例"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ロググループを Amazon S3 にエ…）",
+          "×",
+          "エクスポートや SQL の作成が必要で，自然言語からクエリを作る要件を満たしません。"
+        ],
+        [
+          "B（ロググループにメトリクスフィルターを作成…）",
+          "×",
+          "メトリクスフィルターは件数などの数値を集計するもので，遅いリクエストそのものを一覧で探すことはできません。"
+        ],
+        [
+          "C（Logs Insights のクエリエデ…）",
+          "◯",
+          "自然言語のプロンプトからクエリが生成され，各行が何をしているかの説明も付きます。プロンプトを修正して「Update query」でクエリを更新することもできます。"
+        ],
+        [
+          "D（ロググループのサブスクリプションフィルタ…）",
+          "×",
+          "新たな構成づくりが必要で，自然言語からその場でクエリを作る方法ではありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Logs Insights のクエリは fields・filter・sort・stats などのコマンドを | でつなげて書きます。生成機能を使うと，構文を覚えていなくても出発点となるクエリを作れます。"
+    },
+    {
+      "t": "point",
+      "text": "構文が分からないときは「Generate query」で自然言語からクエリを生成し，「Update query」で調整できる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "エクスポートや SQL の作成が必要で，自然言語からクエリを作る要件を満たしません。"
+    ],
+    [
+      "B",
+      "メトリクスフィルターは件数などの数値を集計するもので，遅いリクエストそのものを一覧で探すことはできません。"
+    ],
+    [
+      "C",
+      "自然言語のプロンプトからクエリが生成され，各行が何をしているかの説明も付きます。プロンプトを修正して「Update query」でクエリを更新することもできます。"
+    ],
+    [
+      "D",
+      "新たな構成づくりが必要で，自然言語からその場でクエリを作る方法ではありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs-Insights-Query-Assist.html"
+    ]
+  }
+}

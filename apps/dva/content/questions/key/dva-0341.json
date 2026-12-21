@@ -1,0 +1,112 @@
+{
+  "id": "dva-0341",
+  "answer": [
+    "C"
+  ],
+  "explanation": "buildspec の env/exported-variables に列挙した環境変数は，CodeBuild アクションの出力変数として CodePipeline の後続アクションに渡せます。値は post_build フェーズが終わった時点で確定します。CodeBuild アクションに名前空間を設定し，#{名前空間.変数名} で参照します。機密情報はパイプライン変数に直接書かず，Secrets Manager などを使います。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "buildspec の env/exported-variables に列挙した環境変数は，CodeBuild アクションの出力変数として CodePipeline の後続アクションに渡せます。値は post_build フェーズが終わった時点で確定します。CodeBuild アクションに名前空間を設定し，#{名前空間.変数名} で参照します。機密情報はパイプライン変数に直接書かず，Secrets Manager などを使います。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0341.svg",
+      "alt": "図：［受け渡し：CodeBuild（IMAGE_TAG を exported-variables に） →（post_build 後に確定）→ 名前空間 BuildVariables →（参照）→ デプロイアクション（#{BuildVariables.IMAGE_TAG}）］",
+      "caption": "イメージタグの受け渡し"
+    },
+    {
+      "t": "table",
+      "head": [
+        "設定",
+        "用途"
+      ],
+      "rows": [
+        [
+          "variables",
+          "平文の環境変数（機密情報は置かない）"
+        ],
+        [
+          "parameter-store",
+          "パラメータストアの値をビルドに読み込む"
+        ],
+        [
+          "secrets-manager",
+          "Secrets Manager の値をビルドに読み込む"
+        ],
+        [
+          "exported-variables",
+          "環境変数をパイプラインの後続アクションへ渡す"
+        ]
+      ],
+      "caption": "buildspec の env の設定"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（buildspec.yml の env …）",
+          "×",
+          "parameter-store は Systems Manager パラメータストアの値をビルドに読み込む設定で，パイプラインへ値を渡すものではありません。"
+        ],
+        [
+          "B（ビルドの build フェーズで exp…）",
+          "×",
+          "ビルド内で export しただけではパイプラインの変数になりません。exported-variables に指定する必要があります。"
+        ],
+        [
+          "C（exported-variables に…）",
+          "◯",
+          "exported-variables に指定した環境変数が CodeBuild アクションの出力変数になり，名前空間を通じて後続のアクションから参照できます。"
+        ],
+        [
+          "D（artifacts の discard-…）",
+          "×",
+          "discard-paths は出力ファイルのディレクトリ構造を平らにする設定で，変数の受け渡しとは関係がありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "buildspec.yml は CodeBuild のビルド手順を書くファイルで，既定ではソースのルートに置きます。phases には install，pre_build，build，post_build があります。"
+    },
+    {
+      "t": "point",
+      "text": "CodeBuild からパイプラインへ値を渡すなら buildspec の exported-variables ＋ アクションの名前空間。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "parameter-store は Systems Manager パラメータストアの値をビルドに読み込む設定で，パイプラインへ値を渡すものではありません。"
+    ],
+    [
+      "B",
+      "ビルド内で export しただけではパイプラインの変数になりません。exported-variables に指定する必要があります。"
+    ],
+    [
+      "C",
+      "exported-variables に指定した環境変数が CodeBuild アクションの出力変数になり，名前空間を通じて後続のアクションから参照できます。"
+    ],
+    [
+      "D",
+      "discard-paths は出力ファイルのディレクトリ構造を平らにする設定で，変数の受け渡しとは関係がありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html",
+      "https://docs.aws.amazon.com/codepipeline/latest/userguide/reference-variables.html"
+    ]
+  }
+}

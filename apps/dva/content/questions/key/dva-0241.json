@@ -1,0 +1,110 @@
+{
+  "id": "dva-0241",
+  "answer": [
+    "A",
+    "D"
+  ],
+  "explanation": "APIキーの「生成」と「利用」は別々のIAMアクションで制御します。長期キーの生成は iam:CreateServiceSpecificCredential（期限は iam:ServiceSpecificCredentialAgeDays で制限），キーを使った呼び出しは bedrock:CallWithBearerToken（bedrock:bearerTokenType 条件で SHORT_TERM / LONG_TERM を区別可能）です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "APIキーの「生成」と「利用」は別々のIAMアクションで制御します。長期キーの生成は iam:CreateServiceSpecificCredential（期限は iam:ServiceSpecificCredentialAgeDays で制限），キーを使った呼び出しは bedrock:CallWithBearerToken（bedrock:bearerTokenType 条件で SHORT_TERM / LONG_TERM を区別可能）です。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "目的",
+        "アクション",
+        "条件キー"
+      ],
+      "rows": [
+        [
+          "長期キーの作成を制御",
+          "iam:CreateServiceSpecificCredential",
+          "iam:ServiceSpecificCredentialAgeDays"
+        ],
+        [
+          "キーでの呼び出しを制御",
+          "bedrock:CallWithBearerToken",
+          "bedrock:bearerTokenType（SHORT_TERM / LONG_TERM）"
+        ]
+      ],
+      "caption": "APIキー制御に使うIAMアクションと条件キー"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（本番用ロールに，bedrock:Call…）",
+          "◯",
+          "bedrock:CallWithBearerToken はAPIキー（ベアラートークン）でBedrockエンドポイントを呼び出すことを制御するアクションで，Denyすればキーでの呼び出しを防げます。"
+        ],
+        [
+          "B（本番用ロールに，bedrock:Invo…）",
+          "×",
+          "APIキーだけでなく，通常のSigV4署名による呼び出しまですべて拒否してしまいます。"
+        ],
+        [
+          "C（開発者に iam:CreateAcces…）",
+          "×",
+          "CreateAccessKeyはIAMユーザーのアクセスキー作成用で，Bedrock APIキーの作成とは別物です。"
+        ],
+        [
+          "D（開発者に iam:CreateServi…）",
+          "◯",
+          "長期APIキーはサービス固有の認証情報として作成されるため，この条件キーで有効期限の上限を制限できます。"
+        ],
+        [
+          "E（本番用ロールで aws:MultiFac…）",
+          "×",
+          "MFAの有無はAPIキー利用の可否を区別する条件ではなく，要件(1)(2)を満たしません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "長期APIキーの実体は，IAMユーザーに紐づく「サービス固有の認証情報」です。そのため作成はIAMのアクションで制御します。"
+    },
+    {
+      "t": "point",
+      "text": "APIキーの生成は iam:CreateServiceSpecificCredential，利用は bedrock:CallWithBearerToken で制御する。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "bedrock:CallWithBearerToken はAPIキー（ベアラートークン）でBedrockエンドポイントを呼び出すことを制御するアクションで，Denyすればキーでの呼び出しを防げます。"
+    ],
+    [
+      "B",
+      "APIキーだけでなく，通常のSigV4署名による呼び出しまですべて拒否してしまいます。"
+    ],
+    [
+      "C",
+      "CreateAccessKeyはIAMユーザーのアクセスキー作成用で，Bedrock APIキーの作成とは別物です。"
+    ],
+    [
+      "D",
+      "長期APIキーはサービス固有の認証情報として作成されるため，この条件キーで有効期限の上限を制限できます。"
+    ],
+    [
+      "E",
+      "MFAの有無はAPIキー利用の可否を区別する条件ではなく，要件(1)(2)を満たしません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html"
+    ]
+  }
+}

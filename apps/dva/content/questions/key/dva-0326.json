@@ -1,0 +1,121 @@
+{
+  "id": "dva-0326",
+  "answer": [
+    "C"
+  ],
+  "explanation": "AWS SAM テンプレートには Transform: AWS::Serverless-2016-10-31 の宣言が必須です。この宣言によって，テンプレートが SAM テンプレートとして識別されます。必須のセクションは Transform と Resources の 2 つで，Resources には SAM リソースと CloudFormation リソースを混在させることができます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS SAM テンプレートには Transform: AWS::Serverless-2016-10-31 の宣言が必須です。この宣言によって，テンプレートが SAM テンプレートとして識別されます。必須のセクションは Transform と Resources の 2 つで，Resources には SAM リソースと CloudFormation リソースを混在させることができます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0326.svg",
+      "alt": "図：［処理の流れ：SAM テンプレート →（CloudFormation が受け取る）→ Transform（AWS::Serverless-2016-10-31） →（Lambda・IAM ロールなどに展開）→ 展開された CloudFormation テンプレート →（作成）→ スタック］",
+      "caption": "Transform による変換"
+    },
+    {
+      "t": "table",
+      "head": [
+        "セクション",
+        "必須",
+        "内容"
+      ],
+      "rows": [
+        [
+          "Transform",
+          "必須",
+          "AWS::Serverless-2016-10-31"
+        ],
+        [
+          "Globals",
+          "任意",
+          "関数・API などの共通設定（SAM 独自）"
+        ],
+        [
+          "Parameters / Mappings / Conditions",
+          "任意",
+          "CloudFormation と同じ"
+        ],
+        [
+          "Resources",
+          "必須",
+          "SAM リソースと CloudFormation リソースを混在できる"
+        ],
+        [
+          "Outputs",
+          "任意",
+          "CloudFormation と同じ"
+        ]
+      ],
+      "caption": "SAM テンプレートのセクション（推奨順）"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Globals セクションを追加して，F…）",
+          "×",
+          "Globals は SAM テンプレートで使う共通設定の場所であり，Transform の宣言がなければ SAM テンプレートとして認識されません。"
+        ],
+        [
+          "B（SAM のリソースは CloudForm…）",
+          "×",
+          "Transform を宣言すれば SAM のリソースを CloudFormation でデプロイできます。書き換えは必須ではありません。"
+        ],
+        [
+          "C（テンプレートの先頭に Transform…）",
+          "◯",
+          "この宣言があると CloudFormation がテンプレートを SAM テンプレートとして扱い，SAM のリソースを通常の CloudFormation リソースに変換してから処理します。"
+        ],
+        [
+          "D（スタック作成時に CAPABILITY_…）",
+          "×",
+          "CAPABILITY_IAM は IAM リソースを作る許可の確認であり，SAM リソースタイプの認識とは関係がありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Transform（変換）は，CloudFormation がテンプレートを処理する前に，テンプレートを書き換えるしくみです。SAM の短い書き方が，Lambda 関数や IAM ロールなどの通常のリソース定義に展開されます。"
+    },
+    {
+      "t": "point",
+      "text": "SAM テンプレートの必須セクションは「Transform（AWS::Serverless-2016-10-31）」と「Resources」。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Globals は SAM テンプレートで使う共通設定の場所であり，Transform の宣言がなければ SAM テンプレートとして認識されません。"
+    ],
+    [
+      "B",
+      "Transform を宣言すれば SAM のリソースを CloudFormation でデプロイできます。書き換えは必須ではありません。"
+    ],
+    [
+      "C",
+      "この宣言があると CloudFormation がテンプレートを SAM テンプレートとして扱い，SAM のリソースを通常の CloudFormation リソースに変換してから処理します。"
+    ],
+    [
+      "D",
+      "CAPABILITY_IAM は IAM リソースを作る許可の確認であり，SAM リソースタイプの認識とは関係がありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0327",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "Globals（環境変数）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "SAM テンプレートの Globals セクションで，Function の Environment.Variables に STAGE: prod と TABLE_NAME: common-table を設定しました。関数 OrderFunction のリソース側では Environment.Variables に TABLE_NAME: orders-table と QUEUE_URL: https://sqs.example を設定しています。デプロイ後，OrderFunction に設定される環境変数として正しいものはどれですか。",
+  "choices": [
+    "TABLE_NAME=orders-table と QUEUE_URL=https://sqs.example の 2 つだけ（Globals の値はすべて上書きされる）。",
+    "STAGE=prod と TABLE_NAME=common-table の 2 つだけ（Globals の値が優先される）。",
+    "キーが重複しているため，デプロイ時にテンプレートの検証エラーになる。",
+    "STAGE=prod，TABLE_NAME=orders-table，QUEUE_URL=https://sqs.example の 3 つ。"
+  ],
+  "answerCount": 1
+}

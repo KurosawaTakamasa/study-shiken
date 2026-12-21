@@ -1,0 +1,107 @@
+{
+  "id": "dva-0399",
+  "answer": [
+    "B"
+  ],
+  "explanation": "EMF（Embedded Metric Format）は，ログの中にメトリクスの定義を埋め込むJSON形式です。ルートの _aws.CloudWatchMetrics に名前空間・ディメンション・メトリクス名を書くと，CloudWatch Logsが値を取り出してカスタムメトリクスにします。Powertools の Metrics もこの形式で出力します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "EMF（Embedded Metric Format）は，ログの中にメトリクスの定義を埋め込むJSON形式です。ルートの _aws.CloudWatchMetrics に名前空間・ディメンション・メトリクス名を書くと，CloudWatch Logsが値を取り出してカスタムメトリクスにします。Powertools の Metrics もこの形式で出力します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0399.svg",
+      "alt": "図：［流れ：Lambda関数 →（EMFのJSONを出力）→ CloudWatch Logs →（メトリクスを抽出）→ CloudWatchメトリクス］",
+      "caption": "EMFでメトリクスが作られる流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "方法",
+        "関数からのAPI呼び出し",
+        "特徴"
+      ],
+      "rows": [
+        [
+          "PutMetricData",
+          "必要（同期）",
+          "どこからでも送れるが，呼び出しごとに課金"
+        ],
+        [
+          "EMF（ログに書く）",
+          "不要",
+          "非同期に抽出され，ログも残る"
+        ]
+      ],
+      "caption": "カスタムメトリクスの送り方の比較"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ログに「金額=1200」のようなテキスト…）",
+          "×",
+          "決まった形式（EMF）でないテキストは自動ではメトリクスになりません。テキストから数値を取り出すにはメトリクスフィルターの設定が必要です。"
+        ],
+        [
+          "B（埋め込みメトリクスフォーマット（EMF）…）",
+          "◯",
+          "EMFのJSONをログに書くと，CloudWatch Logsが非同期にメトリクスを取り出します。関数からメトリクスAPIを呼ぶ必要がなく，元のログも詳細情報として残ります。"
+        ],
+        [
+          "C（X-Rayのアノテーションに金額を記録す…）",
+          "×",
+          "アノテーションはトレースを検索するための索引付きの値で，CloudWatchメトリクスは作られません。"
+        ],
+        [
+          "D（CloudWatch Logs Insi…）",
+          "×",
+          "メトリクスとして保存されないためアラームに使えず，手作業の運用負荷も大きくなります。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "カスタムメトリクスは，AWSサービスが自動で出す標準メトリクスとは別に，アプリ側で独自に送る数値データです。売上件数や処理時間など，業務に合わせた監視に使います。"
+    },
+    {
+      "t": "point",
+      "text": "Lambdaからカスタムメトリクスを低コスト・低遅延で出すならEMF（ログに書くだけで，APIを呼ばない）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "決まった形式（EMF）でないテキストは自動ではメトリクスになりません。テキストから数値を取り出すにはメトリクスフィルターの設定が必要です。"
+    ],
+    [
+      "B",
+      "EMFのJSONをログに書くと，CloudWatch Logsが非同期にメトリクスを取り出します。関数からメトリクスAPIを呼ぶ必要がなく，元のログも詳細情報として残ります。"
+    ],
+    [
+      "C",
+      "アノテーションはトレースを検索するための索引付きの値で，CloudWatchメトリクスは作られません。"
+    ],
+    [
+      "D",
+      "メトリクスとして保存されないためアラームに使えず，手作業の運用負荷も大きくなります。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format_Specification.html",
+      "https://docs.aws.amazon.com/powertools/python/3.28.0/core/metrics/"
+    ]
+  }
+}

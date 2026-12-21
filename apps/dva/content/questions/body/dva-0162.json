@@ -1,0 +1,16 @@
+{
+  "id": "dva-0162",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "EKS Pod Identity（Pod への権限付与）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Amazon EKS クラスターで動くPodから Amazon S3 にアクセスさせたいと考えています。ノードのIAMロールに S3 の権限を付けると，同じノードの全Podが S3 にアクセスできてしまうため避けたいです。また，クラスターごとにIAMのOIDCプロバイダーを作成・管理する手間も省きたいです。最も適切な方法はどれですか。",
+  "choices": [
+    "ノードのIAMロールに S3 の権限を付け，Kubernetes の NetworkPolicy で S3 への通信を制限する",
+    "EKS Pod Identity Agent を入れ，pods.eks.amazonaws.com を信頼するロールをサービスアカウントに関連付ける",
+    "Pod の環境変数にIAMユーザーのアクセスキーを Kubernetes Secret 経由で渡す",
+    "クラスターごとにIAMのOIDCプロバイダーを作成し，IAM roles for service accounts（IRSA）を設定する"
+  ],
+  "answerCount": 1
+}

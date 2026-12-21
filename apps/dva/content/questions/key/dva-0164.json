@@ -1,0 +1,105 @@
+{
+  "id": "dva-0164",
+  "answer": [
+    "A"
+  ],
+  "explanation": "GetCallerIdentity は呼び出し元のアカウントID（Account），ARN（Arn），一意のID（UserId）を返します。このAPIには権限が不要で，管理者が明示的に拒否しても実行できます。ロールの場合は arn:aws:sts::アカウントID:assumed-role/ロール名/セッション名 の形式のARNが返ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "GetCallerIdentity は呼び出し元のアカウントID（Account），ARN（Arn），一意のID（UserId）を返します。このAPIには権限が不要で，管理者が明示的に拒否しても実行できます。ロールの場合は arn:aws:sts::アカウントID:assumed-role/ロール名/セッション名 の形式のARNが返ります。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "IAMユーザーの場合",
+        "ロールの場合"
+      ],
+      "rows": [
+        [
+          "Account",
+          "123456789012",
+          "123456789012"
+        ],
+        [
+          "Arn",
+          "arn:aws:iam::123456789012:user/Alice",
+          "arn:aws:sts::123456789012:assumed-role/ロール名/セッション名"
+        ],
+        [
+          "UserId",
+          "AIDA...（ユーザーの一意ID）",
+          "AROA...:セッション名"
+        ]
+      ],
+      "caption": "get-caller-identity の出力例"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（aws sts get-caller-i…）",
+          "◯",
+          "権限なしで実行でき，アカウントID，ARN，ユーザーIDが返されます。"
+        ],
+        [
+          "B（aws configure list-p…）",
+          "×",
+          "設定済みのプロファイル名を一覧表示するだけで，実際に使われている認証情報の主体は分かりません。"
+        ],
+        [
+          "C（aws sts decode-autho…）",
+          "×",
+          "エンコードされた認可エラーメッセージを解読するコマンドで，sts:DecodeAuthorizationMessage の権限が必要です。"
+        ],
+        [
+          "D（aws iam get-user）",
+          "×",
+          "IAMの読み取り権限が必要で，ロールの認証情報では呼び出し元を確認できません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "ARN（Amazon Resource Name）は，AWSのリソースやIAMプリンシパルを一意に識別する名前です。"
+    },
+    {
+      "t": "point",
+      "text": "「今どの認証情報で動いているか」は sts get-caller-identity で確認する（権限不要）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "権限なしで実行でき，アカウントID，ARN，ユーザーIDが返されます。"
+    ],
+    [
+      "B",
+      "設定済みのプロファイル名を一覧表示するだけで，実際に使われている認証情報の主体は分かりません。"
+    ],
+    [
+      "C",
+      "エンコードされた認可エラーメッセージを解読するコマンドで，sts:DecodeAuthorizationMessage の権限が必要です。"
+    ],
+    [
+      "D",
+      "IAMの読み取り権限が必要で，ロールの認証情報では呼び出し元を確認できません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCallerIdentity.html"
+    ]
+  }
+}

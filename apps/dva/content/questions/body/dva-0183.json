@@ -1,0 +1,16 @@
+{
+  "id": "dva-0183",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "アクセス許可の境界（権限の委任）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "管理者は，開発者が自分の Lambda 関数用の実行ロールを自由に作成できるようにしたいと考えています。ただし，開発者が自分より強い権限（たとえばIAMの管理権限）を持つロールを作って権限昇格することは防ぎたいです。最も適切な方法はどれですか。",
+  "choices": [
+    "開発者に AdministratorAccess を付与し，CloudTrail で作成されたロールを後から確認する",
+    "アクセス許可の境界を開発者のIAMグループにアタッチする",
+    "開発者に iam:CreateRole だけを許可し，iam:PutRolePolicy は許可しない",
+    "iam:PermissionsBoundary 条件で承認済みの境界が付くときだけロール作成を許可し，境界の変更は拒否する"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,17 @@
+{
+  "id": "dva-0241",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "Bedrock APIキー（IAMポリシー）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "管理者は，Amazon BedrockのAPIキー利用について次の2つのルールをIAMで実装したいと考えています。(1) 本番用の特定のIAMロールは，どの種類のBedrock APIキーでもBedrockを呼び出せないようにする。(2) 開発者が長期APIキーを作成する場合，有効期限は90日以内に制限する。これらを満たす設定はどれですか。（2つ選択）",
+  "choices": [
+    "本番用ロールに，bedrock:CallWithBearerToken を Deny するポリシーをアタッチする。",
+    "本番用ロールに，bedrock:InvokeModel を Deny するポリシーをアタッチする。",
+    "開発者に iam:CreateAccessKey を許可し，条件で有効期限を90日に制限する。",
+    "開発者に iam:CreateServiceSpecificCredential を許可し，ServiceSpecificCredentialAgeDays を90以下に制限する。",
+    "本番用ロールで aws:MultiFactorAuthPresent が true の場合のみ InvokeModel を許可する。"
+  ],
+  "answerCount": 2
+}

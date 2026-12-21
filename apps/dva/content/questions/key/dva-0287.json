@@ -1,0 +1,122 @@
+{
+  "id": "dva-0287",
+  "answer": [
+    "B",
+    "C"
+  ],
+  "explanation": "プライベート REST API は，インターフェイス VPC エンドポイント（AWS PrivateLink）経由でだけ呼び出せる API です。作成直後はどの VPC からもアクセスできないため，aws:SourceVpc や aws:SourceVpce を条件にしたリソースポリシーで，許可する VPC や VPC エンドポイントを指定してからデプロイします。1つの VPC エンドポイントで複数のプライベート API にアクセスできます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "プライベート REST API は，インターフェイス VPC エンドポイント（AWS PrivateLink）経由でだけ呼び出せる API です。作成直後はどの VPC からもアクセスできないため，aws:SourceVpc や aws:SourceVpce を条件にしたリソースポリシーで，許可する VPC や VPC エンドポイントを指定してからデプロイします。1つの VPC エンドポイントで複数のプライベート API にアクセスできます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0287.svg",
+      "alt": "図：［VPC 内：EC2 / Lambda（VPC） →（HTTPS）→ インターフェイス VPC エンドポイント →（PrivateLink）→ API Gateway（プライベート） →（リソースポリシーで許可）→ バックエンド］",
+      "caption": "プライベート API の呼び出し経路"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "内容"
+      ],
+      "rows": [
+        [
+          "接続経路",
+          "execute-api のインターフェイス VPC エンドポイント"
+        ],
+        [
+          "リソースポリシー",
+          "aws:SourceVpc / aws:SourceVpce で許可（付けないとデプロイ不可）"
+        ],
+        [
+          "プライベート DNS 有効時",
+          "ヘッダーなしで呼べるが，その VPC から公開 API の既定エンドポイントは不可"
+        ],
+        [
+          "制約",
+          "REST API のみ。TLS 1.2。エッジ最適化には変換不可"
+        ]
+      ],
+      "caption": "プライベート API に必要なもの"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（VPC のプライベートサブネットに NA…）",
+          "×",
+          "プライベート API はインターネットから呼び出せない。通信は VPC エンドポイント経由で AWS のネットワーク内にとどまる。"
+        ],
+        [
+          "B（VPC に execute-api サー…）",
+          "◯",
+          "プライベート API へは，インターフェイス VPC エンドポイント（AWS PrivateLink）経由でアクセスする。"
+        ],
+        [
+          "C（aws:SourceVpce などの条件…）",
+          "◯",
+          "リソースポリシーを付けるまでプライベート API はどの VPC からもアクセスできず，デプロイもできない。"
+        ],
+        [
+          "D（execute-api 用のゲートウェイ…）",
+          "×",
+          "プライベート API で使うのはインターフェイス VPC エンドポイントで，ゲートウェイ型ではない。"
+        ],
+        [
+          "E（API のエンドポイントタイプをエッジ最…）",
+          "×",
+          "プライベート API はエッジ最適化に変換できず，変換しても VPC 内からだけに限定する要件を満たせない。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "VPC エンドポイントでプライベート DNS を有効にすると，Host ヘッダーや x-apigw-api-id ヘッダーを付けずに呼び出せますが，その VPC から公開 API の既定のエンドポイントにはアクセスできなくなります。Direct Connect で VPC につながったオンプレミスからも呼び出せます。"
+    },
+    {
+      "t": "point",
+      "text": "プライベート API は execute-api のインターフェイス VPC エンドポイント＋aws:SourceVpce などのリソースポリシーが必須。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "プライベート API はインターネットから呼び出せない。通信は VPC エンドポイント経由で AWS のネットワーク内にとどまる。"
+    ],
+    [
+      "B",
+      "プライベート API へは，インターフェイス VPC エンドポイント（AWS PrivateLink）経由でアクセスする。"
+    ],
+    [
+      "C",
+      "リソースポリシーを付けるまでプライベート API はどの VPC からもアクセスできず，デプロイもできない。"
+    ],
+    [
+      "D",
+      "プライベート API で使うのはインターフェイス VPC エンドポイントで，ゲートウェイ型ではない。"
+    ],
+    [
+      "E",
+      "プライベート API はエッジ最適化に変換できず，変換しても VPC 内からだけに限定する要件を満たせない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-private-api-create.html",
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-private-apis.html"
+    ]
+  }
+}

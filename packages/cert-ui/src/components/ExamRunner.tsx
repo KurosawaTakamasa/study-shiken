@@ -77,9 +77,10 @@ export type GuestActions = {
  * AWS の本番の試験（テストセンターの CBT）の画面に合わせたもの。
  * Python 3 実践試験（pyj）も、本番がテストセンターのパソコンで受ける CBT なので出す（2026-12-15 の PY-4。開発者の決定 Q6。
  * docs/spec/22-python-jissen.md）。本番では筆記用具・メモ帳を持ち込めないので、画面の中のメモの道具が役に立つ。
+ * AWS デベロッパー アソシエイト（dva。2026-12-21）も、ほかの AWS 認定と同じ本番の画面なので出す。
  * 支援士・G検定は本番の画面が違うので、出さない（packages/ui/src/cbt/CbtTools.tsx）。
  */
-const CBT_TOOL_EXAMS: readonly ExamId[] = ["clf", "saa", "aib", "pyj"];
+const CBT_TOOL_EXAMS: readonly ExamId[] = ["clf", "saa", "aib", "pyj", "dva"];
 
 /** 途中保存までの待ち時間（ミリ秒）。選ぶたびにすぐ送ると通信が多すぎるので、選び終わって少し待ってから送る */
 const SAVE_DELAY_MS = 1500;

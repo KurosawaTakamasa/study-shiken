@@ -1,0 +1,125 @@
+{
+  "id": "dva-0023",
+  "answer": [
+    "A"
+  ],
+  "explanation": "AWS WAF連携，キャッシュ，X-Rayトレースは，いずれもREST APIでのみ利用できる機能です。HTTP APIは機能を絞った分だけ低コスト・低レイテンシですが，これらの要件を満たせません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS WAF連携，キャッシュ，X-Rayトレースは，いずれもREST APIでのみ利用できる機能です。HTTP APIは機能を絞った分だけ低コスト・低レイテンシですが，これらの要件を満たせません。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "機能",
+        "REST API",
+        "HTTP API"
+      ],
+      "rows": [
+        [
+          "AWS WAF",
+          "○",
+          "×"
+        ],
+        [
+          "キャッシュ",
+          "○",
+          "×"
+        ],
+        [
+          "X-Rayトレース",
+          "○",
+          "×"
+        ],
+        [
+          "リクエスト検証",
+          "○",
+          "×"
+        ],
+        [
+          "APIキー・使用量プラン",
+          "○",
+          "×"
+        ],
+        [
+          "JWTオーソライザー",
+          "○",
+          "○"
+        ],
+        [
+          "パラメータマッピング",
+          "○",
+          "○"
+        ]
+      ],
+      "caption": "REST APIとHTTP APIの機能比較（抜粋）"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（REST API）",
+          "◯",
+          "WAF・キャッシュ・X-Rayのすべてに対応しています。"
+        ],
+        [
+          "B（HTTP API）",
+          "×",
+          "HTTP APIはWAF連携，キャッシュ，X-Rayトレースをサポートしていません。"
+        ],
+        [
+          "C（WebSocket API）",
+          "×",
+          "WebSocket APIは双方向のリアルタイム通信用で，要件とは用途が異なります。"
+        ],
+        [
+          "D（Lambda関数URL）",
+          "×",
+          "Lambda関数URLは関数に直接HTTPSエンドポイントを付ける機能で，API Gatewayのキャッシュなどの機能はありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "API GatewayにはREST API・HTTP API・WebSocket APIの3種類があります。公式ドキュメントでは「APIキー，クライアントごとのスロットリング，リクエスト検証，WAF連携，プライベートエンドポイントが必要ならREST API」とされています。"
+    },
+    {
+      "t": "point",
+      "text": "WAF・キャッシュ・X-Ray・リクエスト検証・使用量プラン・プライベートAPIが必要→REST API。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "WAF・キャッシュ・X-Rayのすべてに対応しています。"
+    ],
+    [
+      "B",
+      "HTTP APIはWAF連携，キャッシュ，X-Rayトレースをサポートしていません。"
+    ],
+    [
+      "C",
+      "WebSocket APIは双方向のリアルタイム通信用で，要件とは用途が異なります。"
+    ],
+    [
+      "D",
+      "Lambda関数URLは関数に直接HTTPSエンドポイントを付ける機能で，API Gatewayのキャッシュなどの機能はありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html"
+    ]
+  }
+}

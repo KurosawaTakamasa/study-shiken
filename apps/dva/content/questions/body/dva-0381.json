@@ -1,0 +1,16 @@
+{
+  "id": "dva-0381",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "UPDATE_ROLLBACK_FAILED（ロールバック）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "スタックの更新が失敗し，ロールバックも失敗して UPDATE_ROLLBACK_FAILED になりました。原因は，スタックが管理していたリソースの一部を担当者が手作業で削除していたため，元の状態に戻せないことでした。スタックを使える状態に戻すための最も適切な方法はどれですか。",
+  "choices": [
+    "ドリフト検出を実行すれば，削除されたリソースが自動的に作り直される。",
+    "--disable-rollback を付けて同じ更新をもう一度実行する。",
+    "ContinueUpdateRollback を実行し，戻せないリソースは飛ばす。",
+    "しばらく待てば，CloudFormation が自動的にロールバックを再試行する。"
+  ],
+  "answerCount": 1
+}

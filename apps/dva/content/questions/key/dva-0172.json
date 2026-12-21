@@ -1,0 +1,116 @@
+{
+  "id": "dva-0172",
+  "answer": [
+    "A"
+  ],
+  "explanation": "CloudFront の署名者には「信頼されたキーグループ（推奨）」と「CloudFront キーペア（ルートユーザーが必要）」があります。キーグループはCloudFront API で管理できるため自動化やIAMによる制御が可能で，ディストリビューションごとに既定で4つのキーグループ，1グループあたり5つの公開鍵を使えるためローテーションも容易です。アプリは秘密鍵で署名し，CloudFront は公開鍵で検証します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "CloudFront の署名者には「信頼されたキーグループ（推奨）」と「CloudFront キーペア（ルートユーザーが必要）」があります。キーグループはCloudFront API で管理できるため自動化やIAMによる制御が可能で，ディストリビューションごとに既定で4つのキーグループ，1グループあたり5つの公開鍵を使えるためローテーションも容易です。アプリは秘密鍵で署名し，CloudFront は公開鍵で検証します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0172.svg",
+      "alt": "図：［配信：アプリ（秘密鍵） →（署名）→ 署名付きURL →（視聴者がアクセス）→ CloudFront（公開鍵） →（検証して配信）→ コンテンツ］",
+      "caption": "署名と検証"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "信頼されたキーグループ",
+        "CloudFront キーペア"
+      ],
+      "rows": [
+        [
+          "管理できる人",
+          "CloudFront API 権限を持つIAMプリンシパル",
+          "ルートユーザーのみ"
+        ],
+        [
+          "自動化",
+          "◯（API）",
+          "×（コンソール）"
+        ],
+        [
+          "鍵の数",
+          "既定で4グループ×5公開鍵",
+          "アカウントあたり有効なキーペア2つ"
+        ],
+        [
+          "推奨",
+          "推奨",
+          "非推奨"
+        ]
+      ],
+      "caption": "署名者の種類"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（公開鍵を CloudFront に登録し…）",
+          "◯",
+          "キーグループはIAMで操作を制御でき，CloudFront API で鍵の作成やローテーションを自動化できます。"
+        ],
+        [
+          "B（ルートユーザーで作成した CloudFr…）",
+          "×",
+          "CloudFront キーペアはルートユーザーがコンソールで管理する必要があり，自動化やIAMでの制御ができません。"
+        ],
+        [
+          "C（AWS Certificate Mana…）",
+          "×",
+          "ACM の証明書はHTTPS（TLS）通信用で，CloudFront の署名付きURLの署名者としては登録できません。"
+        ],
+        [
+          "D（IAMユーザーのアクセスキーを Clou…）",
+          "×",
+          "CloudFront の署名付きURLの検証には公開鍵を使います。IAMのアクセスキーは使いません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "署名付きURLの鍵は RSA 2048 または ECDSA 256 の鍵ペアです。秘密鍵はアプリ側で厳重に保管し，公開鍵だけを CloudFront に登録します。"
+    },
+    {
+      "t": "point",
+      "text": "CloudFront の署名者はルートユーザー不要の「信頼されたキーグループ」を使う。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "キーグループはIAMで操作を制御でき，CloudFront API で鍵の作成やローテーションを自動化できます。"
+    ],
+    [
+      "B",
+      "CloudFront キーペアはルートユーザーがコンソールで管理する必要があり，自動化やIAMでの制御ができません。"
+    ],
+    [
+      "C",
+      "ACM の証明書はHTTPS（TLS）通信用で，CloudFront の署名付きURLの署名者としては登録できません。"
+    ],
+    [
+      "D",
+      "CloudFront の署名付きURLの検証には公開鍵を使います。IAMのアクセスキーは使いません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-trusted-signers.html"
+    ]
+  }
+}

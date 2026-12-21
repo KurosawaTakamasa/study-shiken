@@ -1,0 +1,107 @@
+{
+  "id": "dva-0375",
+  "answer": [
+    "A"
+  ],
+  "explanation": "parse コマンドは，ログの文字列から値を取り出して新しいフィールドを作ります。glob モードでは * の位置の値を as の後の別名に順に割り当てるため，* の数と別名の数を一致させます。集計の後で並べ替えるときは，sort と limit を最後の stats の後に置きます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "parse コマンドは，ログの文字列から値を取り出して新しいフィールドを作ります。glob モードでは * の位置の値を as の後の別名に順に割り当てるため，* の数と別名の数を一致させます。集計の後で並べ替えるときは，sort と limit を最後の stats の後に置きます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0375.svg",
+      "alt": "図：［処理：@message →（user・action・result を取り出す）→ parse →（FAILED だけ）→ filter →（ユーザーごとに数える）→ stats →（多い順に 10 件）→ sort / limit］",
+      "caption": "正しいクエリの流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "モード",
+        "書き方の例",
+        "ポイント"
+      ],
+      "rows": [
+        [
+          "glob",
+          "parse @message \"user=* action=*\" as user, action",
+          "* の数と別名の数を合わせる"
+        ],
+        [
+          "正規表現",
+          "parse @message /user=(?<user>\\S+)/",
+          "名前付きキャプチャグループで取り出す"
+        ]
+      ],
+      "caption": "parse の 2 つのモード"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（parse @message \"user…）",
+          "◯",
+          "parse で 3 つの値を取り出し，失敗だけに絞ってユーザーごとに数え，多い順に 10 件表示しています。"
+        ],
+        [
+          "B（filter @message like…）",
+          "×",
+          "テキスト形式のログでは user というフィールドは自動では作られないので，ユーザーごとに集計できません。"
+        ],
+        [
+          "C（parse @message \"user…）",
+          "×",
+          "* が 3 つあるのに別名が 2 つしかありません。* の数と別名の数は一致させる必要があります。"
+        ],
+        [
+          "D（parse @message \"user…）",
+          "×",
+          "sort や limit は最後の stats の後に置く必要があり，stats の前に sort があるクエリは無効です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "parse には glob モード（* を使う）と正規表現モード（名前付きキャプチャグループ (?<名前>...) を使う）があります。パターンに合わないイベントも結果には残り，取り出したフィールドが空になります。"
+    },
+    {
+      "t": "point",
+      "text": "テキストログは parse で項目を取り出してから stats。* の数＝別名の数。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "parse で 3 つの値を取り出し，失敗だけに絞ってユーザーごとに数え，多い順に 10 件表示しています。"
+    ],
+    [
+      "B",
+      "テキスト形式のログでは user というフィールドは自動では作られないので，ユーザーごとに集計できません。"
+    ],
+    [
+      "C",
+      "* が 3 つあるのに別名が 2 つしかありません。* の数と別名の数は一致させる必要があります。"
+    ],
+    [
+      "D",
+      "sort や limit は最後の stats の後に置く必要があり，stats の前に sort があるクエリは無効です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Parse.html",
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Stats.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0151",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "MFA（一時的な認証情報）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "セキュリティチームは，IAMユーザーが AWS CLI から本番の Amazon EC2 インスタンスを停止する操作について，MFA認証を必須にしました。IAMポリシーには \"Bool\": {\"aws:MultiFactorAuthPresent\": \"true\"} の条件が付いています。開発者は長期的なアクセスキーを設定した CLI で操作しようとして AccessDenied になりました。開発者が取るべき手順はどれですか。",
+  "choices": [
+    "get-session-token に MFA デバイスとコードを指定して一時的な認証情報を取得し，それで操作する",
+    "IAMユーザーに仮想MFAデバイスを登録すれば，アクセスキーでの呼び出しにも自動的にMFAが適用される",
+    "ポリシーの条件を BoolIfExists に変更して，MFAなしでも許可されるようにする",
+    "aws configure で新しいアクセスキーを設定し直す"
+  ],
+  "answerCount": 1
+}

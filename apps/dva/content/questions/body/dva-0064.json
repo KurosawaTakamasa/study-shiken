@@ -1,0 +1,16 @@
+{
+  "id": "dva-0064",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "VPC接続（IAM条件キー）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業では，アカウント内で新しく作成・更新されるすべての Lambda 関数を必ず VPC に接続させるルールを，作成時点で強制したいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "各関数のリソースベースポリシーで，VPC 外からの lambda:InvokeFunction を拒否する。",
+    "実行ロールから ec2:CreateNetworkInterface の権限を取り除く。",
+    "毎日 1 回，VPC 設定のない関数を一覧にするスクリプトを実行する。",
+    "関数の作成・更新で lambda:VpcIds が Null のときに Deny する IAM ポリシーを開発者に適用する。"
+  ],
+  "answerCount": 1
+}

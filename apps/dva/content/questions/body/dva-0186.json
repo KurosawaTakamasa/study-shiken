@@ -1,0 +1,16 @@
+{
+  "id": "dva-0186",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "ポリシー変数（ユーザーごとのアクセス制御）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "モバイルアプリのユーザーが Amazon Cognito IDプールの認証済みロールで Amazon S3 にアクセスします。各ユーザーが user-files バケット内の自分専用のフォルダ（プレフィックス）だけを読み書きできるようにしたいです。ロールは全ユーザーで1つにしたいと考えています。最も適切なIAMポリシーの書き方はどれですか。",
+  "choices": [
+    "ユーザーごとにIAMロールを作成し，それぞれのフォルダを固定で指定する",
+    "Resource に user-files/* を指定し，アプリ側で他人のフォルダにアクセスしないよう制御する",
+    "Resource に user-files/${cognito-identity.amazonaws.com:sub}/* を指定する",
+    "Resource に arn:aws:s3:::user-files/${aws:username}/* を指定する"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0395",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "Powertools for AWS Lambda（相関ID・構造化ログ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "API Gateway（REST API）から呼び出されるLambda関数で，Powertools for AWS Lambda（Python）の Logger を使っています。障害調査のときに，API Gatewayの1回のリクエストに対応するログ行をすべて1つのIDで検索できるようにしたいと考えています。最も手間の少ない方法はどれですか。",
+  "choices": [
+    "logger.info() を呼ぶたびに，extra 引数でイベントから取り出したIDを手作業で渡す。",
+    "@logger.inject_lambda_context に correlation_id_path を指定し，リクエスト ID を全ログに付ける。",
+    "Lambda関数のアクティブトレースを有効にすると，Logger が API Gateway のリクエストIDを correlation_id として自動で付ける。",
+    "環境変数 POWERTOOLS_LOGGER_LOG_EVENT を true にし，受信イベント全体をログに出力する。"
+  ],
+  "answerCount": 1
+}

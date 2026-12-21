@@ -1,0 +1,16 @@
+{
+  "id": "dva-0356",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "Webhook フィルター（Git タグ）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "GitHub リポジトリに接続した CodeBuild プロジェクトで，v から始まるタグがプッシュされたときだけビルドを開始したいと考えています。Webhook のフィルターグループの設定として最も適切なものはどれですか。",
+  "choices": [
+    "EVENT に PUSH，HEAD_REF に ^refs/heads/v.* を指定する。",
+    "EVENT に PULL_REQUEST_CREATED，BASE_REF に ^refs/tags/v.* を指定する。",
+    "EVENT に PUSH，HEAD_REF に ^refs/tags/v.* を指定したフィルターグループを作成する。",
+    "EVENT に PUSH，FILE_PATH に ^v.* を指定する。"
+  ],
+  "answerCount": 1
+}

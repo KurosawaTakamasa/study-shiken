@@ -1,0 +1,106 @@
+{
+  "id": "dva-0029",
+  "answer": [
+    "B"
+  ],
+  "explanation": "PutItemは同じ主キーの項目があると上書きします。条件式attribute_not_exists(主キー)を付けると，同じ主キーの項目が存在しない場合だけ書き込みが行われ，存在する場合は「The conditional request failed」というエラーになります。チェックと書き込みがDynamoDB側で1回の操作として行われるため，同時アクセスでも安全です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "PutItemは同じ主キーの項目があると上書きします。条件式attribute_not_exists(主キー)を付けると，同じ主キーの項目が存在しない場合だけ書き込みが行われ，存在する場合は「The conditional request failed」というエラーになります。チェックと書き込みがDynamoDB側で1回の操作として行われるため，同時アクセスでも安全です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0029.svg",
+      "alt": "図：［新規：PutItem（条件付き） →（評価）→ 項目なし →（条件成立）→ 書き込み成功］／［重複：PutItem（条件付き） →（評価）→ 項目あり →（条件不成立）→ ConditionalCheckFailedException］",
+      "caption": "条件付き書き込みの結果"
+    },
+    {
+      "t": "table",
+      "head": [
+        "方法",
+        "同時リクエストで安全か",
+        "理由"
+      ],
+      "rows": [
+        [
+          "GetItem→PutItem",
+          "安全でない",
+          "確認と書き込みの間に割り込まれる"
+        ],
+        [
+          "PutItem＋attribute_not_exists",
+          "安全",
+          "DynamoDBが確認と書き込みを1回で行う"
+        ]
+      ],
+      "caption": "重複防止の方法の比較"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（GetItemで項目の存在を確認し，存在…）",
+          "×",
+          "確認と書き込みの間に別のリクエストが割り込む可能性があり（競合状態），重複を防げません。"
+        ],
+        [
+          "B（PutItemの条件式にattribut…）",
+          "◯",
+          "条件付き書き込みで，存在確認と書き込みを1回の操作で行えます。"
+        ],
+        [
+          "C（BatchWriteItemで書き込み，…）",
+          "×",
+          "BatchWriteItemは条件を指定できず，UnprocessedItemsはスループット超過などで処理されなかった項目です。"
+        ],
+        [
+          "D（UpdateItemでReturnVal…）",
+          "×",
+          "一度上書きしてしまうため，元のデータが失われます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "「競合状態（レースコンディション）」とは，複数の処理が同時に動くことで，確認した時点と書き込む時点で状態が変わってしまう問題です。"
+    },
+    {
+      "t": "point",
+      "text": "上書き・重複作成を防ぐ→PutItem＋attribute_not_exists（条件付き書き込み）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "確認と書き込みの間に別のリクエストが割り込む可能性があり（競合状態），重複を防げません。"
+    ],
+    [
+      "B",
+      "条件付き書き込みで，存在確認と書き込みを1回の操作で行えます。"
+    ],
+    [
+      "C",
+      "BatchWriteItemは条件を指定できず，UnprocessedItemsはスループット超過などで処理されなかった項目です。"
+    ],
+    [
+      "D",
+      "一度上書きしてしまうため，元のデータが失われます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0281",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "デプロイ戦略（機能フラグ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発チームは AWS AppConfig で機能フラグを管理している。本番環境への設定変更は，一度に全体へ反映するのではなく段階的に配信し，全体への配信が終わった後もしばらく Amazon CloudWatch アラームを監視して，アラームが発生したら自動的にロールバックしたい。AWS が本番向けに推奨している定義済みのデプロイ戦略を使う場合，最も適切なものはどれですか。",
+  "choices": [
+    "AppConfig.AllAtOnce を使う。",
+    "AppConfig.Linear50PercentEvery30Seconds を使う。",
+    "ベイク時間を0分にしたカスタム戦略を作る。ベイク時間がなくても，配信完了後のアラーム監視は自動で続く。",
+    "AppConfig.Linear20PercentEvery6Minutes とアラームのモニターを使う。"
+  ],
+  "answerCount": 1
+}

@@ -1,0 +1,112 @@
+{
+  "id": "dva-0316",
+  "answer": [
+    "D"
+  ],
+  "explanation": "バグ修正スペックでは，要件ドキュメントの代わりに bugfix.md を作り，Current Behavior（現在の不具合），Expected Behavior（正しい結果），Unchanged Behavior（変えてはいけない動作）を書きます。Unchanged Behavior は SHALL CONTINUE TO の形で書き，Kiroは「バグが再現する」「バグが直った」「回帰が起きていない」を確かめるプロパティベーステストをタスクに含めます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "バグ修正スペックでは，要件ドキュメントの代わりに bugfix.md を作り，Current Behavior（現在の不具合），Expected Behavior（正しい結果），Unchanged Behavior（変えてはいけない動作）を書きます。Unchanged Behavior は SHALL CONTINUE TO の形で書き，Kiroは「バグが再現する」「バグが直った」「回帰が起きていない」を確かめるプロパティベーステストをタスクに含めます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0316.svg",
+      "alt": "図：［流れ：bugfix.md（バグ分析） →（設計）→ design.md（根本原因・修正方針） →（タスク化）→ tasks（修正とPBT）］／［PBTで確かめること：バグが再現する →（修正）→ バグが直る →（確認）→ 回帰がない］",
+      "caption": "バグ修正スペックの3フェーズ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "セクション",
+        "書く内容",
+        "書き方"
+      ],
+      "rows": [
+        [
+          "Current Behavior（Defect）",
+          "今起きている不具合",
+          "WHEN … THEN …"
+        ],
+        [
+          "Expected Behavior（Correct）",
+          "修正後の正しい結果",
+          "… SHALL …"
+        ],
+        [
+          "Unchanged Behavior（Regression Prevention）",
+          "修正後も変わらず動くべきこと",
+          "… SHALL CONTINUE TO …"
+        ]
+      ],
+      "caption": "bugfix.md の3つのセクション"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Current Behavior（Def…）",
+          "×",
+          "このセクションはバグの現在の振る舞いを WHEN/THEN の形で書く場所で，変えてはいけない動作を書く場所ではありません。"
+        ],
+        [
+          "B（Expected Behavior（Co…）",
+          "×",
+          "このセクションは修正後に期待される正しい結果を SHALL の形で書く場所です。"
+        ],
+        [
+          "C（design.md の根本原因分析のセク…）",
+          "×",
+          "design.md には根本原因の分析や修正方針，テストするプロパティを書きます。変えてはいけない動作は bugfix.md 側に書きます。"
+        ],
+        [
+          "D（Unchanged Behavior（R…）",
+          "◯",
+          "SHALL CONTINUE TO の形で「修正後も変わらず動くべきこと」を書くセクションで，回帰を防ぐテストの元になります。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "回帰（リグレッション）とは，ある修正によって，それまで正しく動いていた別の機能が壊れることです。回帰テストはそれを防ぐためのテストです。"
+    },
+    {
+      "t": "point",
+      "text": "Bugfix Spec の Unchanged Behavior（SHALL CONTINUE TO）が回帰防止のテストの元になる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "このセクションはバグの現在の振る舞いを WHEN/THEN の形で書く場所で，変えてはいけない動作を書く場所ではありません。"
+    ],
+    [
+      "B",
+      "このセクションは修正後に期待される正しい結果を SHALL の形で書く場所です。"
+    ],
+    [
+      "C",
+      "design.md には根本原因の分析や修正方針，テストするプロパティを書きます。変えてはいけない動作は bugfix.md 側に書きます。"
+    ],
+    [
+      "D",
+      "SHALL CONTINUE TO の形で「修正後も変わらず動くべきこと」を書くセクションで，回帰を防ぐテストの元になります。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://kiro.dev/docs/specs/bugfix-specs/",
+      "https://kiro.dev/docs/specs/"
+    ]
+  }
+}

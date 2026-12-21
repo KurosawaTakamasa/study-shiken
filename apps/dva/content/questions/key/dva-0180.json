@@ -1,0 +1,120 @@
+{
+  "id": "dva-0180",
+  "answer": [
+    "B",
+    "E"
+  ],
+  "explanation": "認証情報スコープは，アクセスキーID，YYYYMMDD形式の日付，リージョンコード，サービスコード，終端文字列 aws4_request をスラッシュで区切ったものです。リージョンコード，サービスコード，終端文字列は小文字で指定します。Authorization ヘッダーには，アルゴリズム（AWS4-HMAC-SHA256），Credential，SignedHeaders（署名対象ヘッダーの一覧），Signature（署名）が含まれます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "認証情報スコープは，アクセスキーID，YYYYMMDD形式の日付，リージョンコード，サービスコード，終端文字列 aws4_request をスラッシュで区切ったものです。リージョンコード，サービスコード，終端文字列は小文字で指定します。Authorization ヘッダーには，アルゴリズム（AWS4-HMAC-SHA256），Credential，SignedHeaders（署名対象ヘッダーの一覧），Signature（署名）が含まれます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "要素",
+        "例",
+        "意味"
+      ],
+      "rows": [
+        [
+          "アルゴリズム",
+          "AWS4-HMAC-SHA256",
+          "署名方式"
+        ],
+        [
+          "Credential",
+          "AKIA.../20260830/ap-northeast-1/dynamodb/aws4_request",
+          "認証情報スコープ"
+        ],
+        [
+          "SignedHeaders",
+          "host;x-amz-date",
+          "署名対象のヘッダー"
+        ],
+        [
+          "Signature",
+          "16進数の文字列",
+          "計算した署名"
+        ]
+      ],
+      "caption": "Authorization ヘッダーの構成要素"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（IAMユーザー名）",
+          "×",
+          "ユーザー名は含まれません。アクセスキーIDで呼び出し元が識別されます。"
+        ],
+        [
+          "B（サービスコード）",
+          "◯",
+          "dynamodb の部分がサービスコードです。"
+        ],
+        [
+          "C（HTTPメソッド）",
+          "×",
+          "HTTPメソッドは正規リクエストの一部として署名の計算に使われますが，認証情報スコープには含まれません。"
+        ],
+        [
+          "D（AWSアカウントID）",
+          "×",
+          "アカウントIDは認証情報スコープに含まれません。"
+        ],
+        [
+          "E（リージョンコード）",
+          "◯",
+          "ap-northeast-1 の部分がリージョンコードです。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "SignedHeaders には host;x-amz-date のように，署名の計算に含めたヘッダー名をセミコロン区切りで並べます。"
+    },
+    {
+      "t": "point",
+      "text": "認証情報スコープ＝アクセスキーID/日付/リージョン/サービス/aws4_request。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ユーザー名は含まれません。アクセスキーIDで呼び出し元が識別されます。"
+    ],
+    [
+      "B",
+      "dynamodb の部分がサービスコードです。"
+    ],
+    [
+      "C",
+      "HTTPメソッドは正規リクエストの一部として署名の計算に使われますが，認証情報スコープには含まれません。"
+    ],
+    [
+      "D",
+      "アカウントIDは認証情報スコープに含まれません。"
+    ],
+    [
+      "E",
+      "ap-northeast-1 の部分がリージョンコードです。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-signing-elements.html"
+    ]
+  }
+}

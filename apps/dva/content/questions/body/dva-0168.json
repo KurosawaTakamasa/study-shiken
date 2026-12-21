@@ -1,0 +1,16 @@
+{
+  "id": "dva-0168",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "署名付きURL（403エラー）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "バックエンドのAPIが，IAMロール app-signer の認証情報で S3 オブジェクトの GET 用署名付きURLを生成しています。URLは正しく生成されますが，ブラウザでアクセスすると 403 Forbidden になります。署名の有効期限内で，時刻のずれもありません。最も可能性が高い原因はどれですか。",
+  "choices": [
+    "URLの生成には s3:PutObject の権限が必要だが，app-signer ロールに付与されていない",
+    "ブラウザ側にAWSの認証情報が設定されていないため，署名を検証できない",
+    "署名付きURLは，発行したのと同じVPC内からしか使えない",
+    "app-signer ロールに s3:GetObject の権限がないか，バケットポリシーで拒否されている"
+  ],
+  "answerCount": 1
+}

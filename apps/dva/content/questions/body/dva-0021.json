@@ -1,0 +1,16 @@
+{
+  "id": "dva-0021",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "Lambdaプロキシ統合（ペイロード形式）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "HTTP APIでLambdaプロキシ統合（ペイロード形式バージョン2.0）を使っています。Lambda関数はstatusCodeを含めず，次のJSONをそのまま返しています。\n{\"message\": \"ok\"}\nクライアントが受け取るレスポンスとして正しいものはどれですか。",
+  "choices": [
+    "502 Bad Gatewayが返る（形式が不正なため）",
+    "200で，本文 {\"message\": \"ok\"}，JSON として返る",
+    "204 No Contentが返る（本文なしとして扱う）",
+    "500 Internal Server Errorが返る"
+  ],
+  "answerCount": 1
+}

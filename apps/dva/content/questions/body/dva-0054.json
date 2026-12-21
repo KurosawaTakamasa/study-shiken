@@ -1,0 +1,16 @@
+{
+  "id": "dva-0054",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "ナレッジベース（RAG）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "社内規程の質問に答えるアプリケーションを作ります。回答は社内文書の内容に基づき，どの文書のどの部分を根拠にしたかを示す必要があります。開発者はAmazon Bedrockのナレッジベースを作成済みで，アプリケーションのコードの量は最小にしたいと考えています。使うべきAPIはどれですか。",
+  "choices": [
+    "RetrieveAndGenerate API",
+    "Retrieve API",
+    "毎日社内文書でモデルをファインチューニングし，InvokeModelで質問する",
+    "すべての社内文書をシステムプロンプトに入れてConverse APIで質問する"
+  ],
+  "answerCount": 1
+}

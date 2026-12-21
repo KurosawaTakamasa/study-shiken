@@ -1,0 +1,116 @@
+{
+  "id": "dva-0294",
+  "answer": [
+    "C"
+  ],
+  "explanation": "sam remote invoke は，クラウドにデプロイ済みのリソースを呼び出してテストするコマンドです。--stack-name を指定すると論理IDでリソースを特定でき，イベントは --event（コマンドライン）か --event-file（ファイル）で渡せます。イベントを省略すると空のイベントが送られます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "sam remote invoke は，クラウドにデプロイ済みのリソースを呼び出してテストするコマンドです。--stack-name を指定すると論理IDでリソースを特定でき，イベントは --event（コマンドライン）か --event-file（ファイル）で渡せます。イベントを省略すると空のイベントが送られます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0294.svg",
+      "alt": "図：［クラウドテスト：開発者のPC →（--stack-name）→ CloudFormationスタック sam-app →（論理IDから特定）→ Lambda関数 →（--event-file の内容で実行）→ 応答］",
+      "caption": "sam remote invoke の流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "コマンド",
+        "実行場所",
+        "おもな用途"
+      ],
+      "rows": [
+        [
+          "sam local invoke",
+          "ローカル（Docker）",
+          "関数を1回実行"
+        ],
+        [
+          "sam local start-api",
+          "ローカル（Docker）",
+          "APIをローカルで再現"
+        ],
+        [
+          "sam remote invoke",
+          "AWSクラウド",
+          "デプロイ済みリソースを呼び出す"
+        ],
+        [
+          "sam remote invoke --parameter InvocationType=\"DryRun\"",
+          "AWSクラウド",
+          "関数を実行せずにパラメータと権限を確認"
+        ]
+      ],
+      "caption": "ローカルテストとクラウドテストの比較"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（sam local invoke Hel…）",
+          "×",
+          "sam local invoke はローカルのDockerコンテナで実行するため，クラウド上の関数やその実行ロールの権限は確認できません。"
+        ],
+        [
+          "B（aws lambda invoke --…）",
+          "×",
+          "aws lambda invoke は実際の関数名かARNが必要です。論理IDだけでは関数を特定できません。"
+        ],
+        [
+          "C（sam remote invoke He…）",
+          "◯",
+          "sam remote invoke は --stack-name を指定すれば論理IDでデプロイ済みリソースを特定でき，--event-file でイベントを渡せます。"
+        ],
+        [
+          "D（sam local start-lamb…）",
+          "×",
+          "sam local start-lambda はLambdaをまねたローカルのエンドポイントを起動するもので，クラウド上の関数は呼び出しません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "論理IDはテンプレート内でのリソース名，物理IDは実際にAWS上で作られた名前です。sam remote invoke はLambdaのほか，Step Functions，Amazon SQS，Kinesis Data Streams にも対応しています。"
+    },
+    {
+      "t": "point",
+      "text": "デプロイ済みリソースをCLIからテストするなら sam remote invoke ＋ --stack-name ＋ 論理ID。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "sam local invoke はローカルのDockerコンテナで実行するため，クラウド上の関数やその実行ロールの権限は確認できません。"
+    ],
+    [
+      "B",
+      "aws lambda invoke は実際の関数名かARNが必要です。論理IDだけでは関数を特定できません。"
+    ],
+    [
+      "C",
+      "sam remote invoke は --stack-name を指定すれば論理IDでデプロイ済みリソースを特定でき，--event-file でイベントを渡せます。"
+    ],
+    [
+      "D",
+      "sam local start-lambda はLambdaをまねたローカルのエンドポイントを起動するもので，クラウド上の関数は呼び出しません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-remote-invoke.html"
+    ]
+  }
+}

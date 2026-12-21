@@ -1,0 +1,16 @@
+{
+  "id": "dva-0160",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "タスクロール（タスク実行ロール）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "AWS Fargate 上の Amazon ECS タスクで動くアプリが Amazon DynamoDB テーブルを読み書きします。コンテナイメージは Amazon ECR から取得し，ログは Amazon CloudWatch Logs に送ります。アプリのコードが DynamoDB にアクセスするための権限はどこに付与すべきですか。",
+  "choices": [
+    "タスク定義のタスク実行ロール（executionRoleArn）",
+    "タスク定義のタスクロール（taskRoleArn）",
+    "コンテナの環境変数に設定したIAMユーザーのアクセスキー",
+    "ECS サービスにリンクされたロール"
+  ],
+  "answerCount": 1
+}

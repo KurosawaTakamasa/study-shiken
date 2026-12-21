@@ -1,0 +1,112 @@
+{
+  "id": "dva-0282",
+  "answer": [
+    "D"
+  ],
+  "explanation": "AWS AppConfig Agent Lambda 拡張機能は，関数と並行して動き，設定データの取得・キャッシュ・更新を代わりに行います。関数は localhost:2772 の HTTP エンドポイントから設定を読み，キャッシュにない場合や前回の取得からポーリング間隔を過ぎた場合だけ拡張機能が AppConfig を呼び出します。セッションの開始やトークンの管理も拡張機能が担当するため，コードは単純になります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "AWS AppConfig Agent Lambda 拡張機能は，関数と並行して動き，設定データの取得・キャッシュ・更新を代わりに行います。関数は localhost:2772 の HTTP エンドポイントから設定を読み，キャッシュにない場合や前回の取得からポーリング間隔を過ぎた場合だけ拡張機能が AppConfig を呼び出します。セッションの開始やトークンの管理も拡張機能が担当するため，コードは単純になります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0282.svg",
+      "alt": "図：［呼び出し時：ハンドラー →（localhost:2772 に GET）→ AppConfig Agent 拡張機能 →（キャッシュから返す）→ ローカルキャッシュ］／［更新：AppConfig Agent 拡張機能 →（ポーリング間隔を過ぎたら取得）→ AWS AppConfig］",
+      "caption": "拡張機能による設定の取得"
+    },
+    {
+      "t": "table",
+      "head": [
+        "環境変数",
+        "既定値",
+        "意味"
+      ],
+      "rows": [
+        [
+          "AWS_APPCONFIG_EXTENSION_HTTP_PORT",
+          "2772",
+          "ローカル HTTP サーバーのポート"
+        ],
+        [
+          "AWS_APPCONFIG_EXTENSION_POLL_INTERVAL_SECONDS",
+          "45",
+          "新しい設定を確認する間隔"
+        ],
+        [
+          "AWS_APPCONFIG_EXTENSION_PREFETCH_LIST",
+          "なし",
+          "起動時に先に取得する設定（コールドスタート短縮）"
+        ]
+      ],
+      "caption": "AppConfig Agent Lambda 拡張機能の主な環境変数"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（AppConfig の設定データを La…）",
+          "×",
+          "環境変数を変えるたびに関数の設定更新が必要になり，AppConfig の段階的な配信やロールバックも使えなくなる。"
+        ],
+        [
+          "B（初期化コードで設定を1回だけ取得してグロ…）",
+          "×",
+          "実行環境が使い回される間は古い設定のままになり，AppConfig で配信した変更が反映されない。"
+        ],
+        [
+          "C（設定データを Amazon S3 に置き…）",
+          "×",
+          "呼び出しごとの API 呼び出しは減らず，AppConfig の検証やデプロイ戦略も使えなくなる。"
+        ],
+        [
+          "D（AppConfig Agent Lamb…）",
+          "◯",
+          "拡張機能が設定データをキャッシュし，ポーリング間隔（既定45秒）を過ぎたら AppConfig から新しいデータを取得して更新する。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "拡張機能のキャッシュは Lambda の実行環境ごとに持ちます。ポーリング間隔は環境変数 AWS_APPCONFIG_EXTENSION_POLL_INTERVAL_SECONDS（既定45秒）で，ポートは AWS_APPCONFIG_EXTENSION_HTTP_PORT（既定2772）で変更できます。"
+    },
+    {
+      "t": "point",
+      "text": "Lambda から AppConfig の設定を効率よく読むなら AppConfig Agent Lambda 拡張機能（localhost:2772，キャッシュ＋ポーリング）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "環境変数を変えるたびに関数の設定更新が必要になり，AppConfig の段階的な配信やロールバックも使えなくなる。"
+    ],
+    [
+      "B",
+      "実行環境が使い回される間は古い設定のままになり，AppConfig で配信した変更が反映されない。"
+    ],
+    [
+      "C",
+      "呼び出しごとの API 呼び出しは減らず，AppConfig の検証やデプロイ戦略も使えなくなる。"
+    ],
+    [
+      "D",
+      "拡張機能が設定データをキャッシュし，ポーリング間隔（既定45秒）を過ぎたら AppConfig から新しいデータを取得して更新する。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-integration-lambda-extensions-how-it-works.html",
+      "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-integration-lambda-extensions-config.html"
+    ]
+  }
+}

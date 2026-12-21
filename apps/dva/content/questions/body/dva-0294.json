@@ -1,0 +1,16 @@
+{
+  "id": "dva-0294",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "sam remote invoke（クラウドでのテスト）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は sam deploy でスタック sam-app をデプロイしました。ローカルのDockerでは再現できない権限まわりも含めて確認するため，クラウド上にデプロイ済みの関数（論理ID: HelloWorldFunction）を，手元の event.json を使ってCLIから呼び出したいと考えています。物理名（関数名）を調べずに実行できる最も適切な方法はどれですか。",
+  "choices": [
+    "sam local invoke HelloWorldFunction --event event.json --template template.yaml を実行する。",
+    "aws lambda invoke --function-name HelloWorldFunction を実行する。",
+    "sam remote invoke HelloWorldFunction --stack-name sam-app --event-file event.json を実行する。",
+    "sam local start-lambda を起動し，そこに向けて event.json を送る。"
+  ],
+  "answerCount": 1
+}

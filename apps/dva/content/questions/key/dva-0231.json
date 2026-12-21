@@ -1,0 +1,117 @@
+{
+  "id": "dva-0231",
+  "answer": [
+    "B"
+  ],
+  "explanation": "データベースの認証情報のように定期的なローテーションが必要な機密情報は AWS Secrets Manager に保存します。Secrets Manager はローテーションスケジュールに従ってローテーション関数を呼び出し，シークレットと DB のパスワードを更新します。アプリは GetSecretValue で常に最新の値を取得します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "データベースの認証情報のように定期的なローテーションが必要な機密情報は AWS Secrets Manager に保存します。Secrets Manager はローテーションスケジュールに従ってローテーション関数を呼び出し，シークレットと DB のパスワードを更新します。アプリは GetSecretValue で常に最新の値を取得します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0231.svg",
+      "alt": "図：［ローテーション：Secrets Manager（スケジュール） →（呼び出し）→ ローテーション関数 →（新しいパスワードを設定）→ RDS のパスワード更新］／［取得：アプリ →（GetSecretValue）→ Secrets Manager →（AWSCURRENT を返す）→ 最新のパスワード］",
+      "caption": "Secrets Manager の自動ローテーション"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "Secrets Manager",
+        "Parameter Store（SecureString）"
+      ],
+      "rows": [
+        [
+          "自動ローテーション",
+          "あり（ローテーション関数／マネージドローテーション）",
+          "なし"
+        ],
+        [
+          "値の最大サイズ",
+          "65,536 バイト",
+          "標準 4 KB／アドバンスド 8 KB"
+        ],
+        [
+          "料金",
+          "シークレットごと・API 呼び出しごとに課金",
+          "標準パラメータは追加料金なし"
+        ],
+        [
+          "別アカウントからのアクセス",
+          "リソースポリシーで許可",
+          "アドバンスドパラメータで共有可能"
+        ]
+      ],
+      "caption": "Secrets Manager と Parameter Store の比較"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Parameter Store の Se…）",
+          "×",
+          "Parameter Store には DB のパスワードを自動で生成・変更するローテーション機能はない。"
+        ],
+        [
+          "B（AWS Secrets Manager …）",
+          "◯",
+          "Secrets Manager はローテーション関数を使った自動ローテーションに対応し，アプリは GetSecretValue で常に現在のバージョン（AWSCURRENT）を取得できる。"
+        ],
+        [
+          "C（Lambda 関数の環境変数に保存し，毎…）",
+          "×",
+          "手動運用になり，更新のたびにデプロイが必要。AWS も DB の認証情報は Secrets Manager の利用を推奨している。"
+        ],
+        [
+          "D（SSE-KMS で暗号化した S3 オブ…）",
+          "×",
+          "暗号化はできるが，ローテーションの仕組みはなく自前で作る必要がある。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Parameter Store は設定値や SecureString の保管に便利で，標準パラメータは追加料金なしで使えますが，Secrets Manager のような組み込みの自動ローテーション機能はありません。"
+    },
+    {
+      "t": "point",
+      "text": "自動ローテーションが必要な DB 認証情報は Secrets Manager。Parameter Store には自動ローテーション機能がない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "Parameter Store には DB のパスワードを自動で生成・変更するローテーション機能はない。"
+    ],
+    [
+      "B",
+      "Secrets Manager はローテーション関数を使った自動ローテーションに対応し，アプリは GetSecretValue で常に現在のバージョン（AWSCURRENT）を取得できる。"
+    ],
+    [
+      "C",
+      "手動運用になり，更新のたびにデプロイが必要。AWS も DB の認証情報は Secrets Manager の利用を推奨している。"
+    ],
+    [
+      "D",
+      "暗号化はできるが，ローテーションの仕組みはなく自前で作る必要がある。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_limits.html",
+      "https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-advanced-parameters.html"
+    ]
+  }
+}

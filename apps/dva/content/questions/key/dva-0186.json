@@ -1,0 +1,111 @@
+{
+  "id": "dva-0186",
+  "answer": [
+    "C"
+  ],
+  "explanation": "ポリシー変数を使うと，リクエストの情報（ユーザーのIDなど）をポリシーの中で参照できます。Cognito IDプールでは ${cognito-identity.amazonaws.com:sub} がユーザーの identity ID に置き換わるため，各ユーザーは自分のIDのプレフィックスにだけアクセスできます。ポリシー変数は Version が 2012-10-17 のポリシーでだけ使え，古いバージョンでは文字列としてそのまま扱われます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ポリシー変数を使うと，リクエストの情報（ユーザーのIDなど）をポリシーの中で参照できます。Cognito IDプールでは ${cognito-identity.amazonaws.com:sub} がユーザーの identity ID に置き換わるため，各ユーザーは自分のIDのプレフィックスにだけアクセスできます。ポリシー変数は Version が 2012-10-17 のポリシーでだけ使え，古いバージョンでは文字列としてそのまま扱われます。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "変数",
+        "値が入るプリンシパル",
+        "例"
+      ],
+      "rows": [
+        [
+          "${aws:username}",
+          "IAMユーザーのみ",
+          "Alice"
+        ],
+        [
+          "${aws:userid}",
+          "IAMユーザー，ロールのセッションなど",
+          "AROA...:セッション名"
+        ],
+        [
+          "${cognito-identity.amazonaws.com:sub}",
+          "Cognito IDプールのユーザー",
+          "us-east-1:1234abcd-..."
+        ],
+        [
+          "${aws:PrincipalTag/キー}",
+          "タグを持つプリンシパル",
+          "department の値"
+        ]
+      ],
+      "caption": "主なポリシー変数"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（ユーザーごとにIAMロールを作成し，それ…）",
+          "×",
+          "ユーザー数だけロールが必要になり，管理できません。"
+        ],
+        [
+          "B（Resource に user-file…）",
+          "×",
+          "アプリが改ざんされると他人のファイルにアクセスできてしまいます。権限はAWS側で強制すべきです。"
+        ],
+        [
+          "C（Resource に user-file…）",
+          "◯",
+          "ポリシー変数がユーザーごとの identity ID に置き換わり，1つのポリシーで各自のフォルダだけを許可できます。"
+        ],
+        [
+          "D（Resource に arn:aws:s…）",
+          "×",
+          "aws:username はIAMユーザーにだけ存在するキーで，IDプールのフェデレーションユーザーには値がありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "s3:ListBucket の場合は Resource にバケットを指定し，Condition の s3:prefix で ${cognito-identity.amazonaws.com:sub}/* に限定します。"
+    },
+    {
+      "t": "point",
+      "text": "ユーザーごとのS3プレフィックスはポリシー変数（Cognitoなら ${cognito-identity.amazonaws.com:sub}）で1つのポリシーにまとめる。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ユーザー数だけロールが必要になり，管理できません。"
+    ],
+    [
+      "B",
+      "アプリが改ざんされると他人のファイルにアクセスできてしまいます。権限はAWS側で強制すべきです。"
+    ],
+    [
+      "C",
+      "ポリシー変数がユーザーごとの identity ID に置き換わり，1つのポリシーで各自のフォルダだけを許可できます。"
+    ],
+    [
+      "D",
+      "aws:username はIAMユーザーにだけ存在するキーで，IDプールのフェデレーションユーザーには値がありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html",
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.html"
+    ]
+  }
+}

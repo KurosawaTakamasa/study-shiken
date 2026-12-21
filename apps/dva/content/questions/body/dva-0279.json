@@ -1,0 +1,17 @@
+{
+  "id": "dva-0279",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "ウェブフック（フィルターグループ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は GitHub のリポジトリに AWS CodeBuild のウェブフックを設定する。要件は「main ブランチに向けたプルリクエストが作成されたときと，更新されたときだけビルドを実行する」である。設定・説明として正しいものはどれですか。（2つ選択）",
+  "choices": [
+    "イベントを PULL_REQUEST_CREATED と PULL_REQUEST_UPDATED，BASE_REF を ^refs/heads/main$ にする。",
+    "グループ内のフィルターはすべて一致（AND）で，複数のグループはどれか1つの一致（OR）でビルドが始まる。",
+    "フィルターのパターンには (?!...) のような先読みを含む正規表現も使えるので，main 以外を除外する式を1つで書ける。",
+    "同じフィルターグループのイベントに PUSH も追加しておくと，プルリクエスト以外のビルドを防げる。",
+    "HEAD_REF フィルターに ^refs/heads/main$ を指定する。"
+  ],
+  "answerCount": 2
+}

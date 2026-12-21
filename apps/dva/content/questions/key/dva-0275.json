@@ -1,0 +1,112 @@
+{
+  "id": "dva-0275",
+  "answer": [
+    "C"
+  ],
+  "explanation": "ECR のプルスルーキャッシュは，外部（上流）レジストリのイメージを自分のプライベートレジストリ経由で pull できるようにする機能です。キャッシュされていないイメージを ECR の URI で pull すると，ECR がリポジトリを作成してイメージをキャッシュします。Docker Hub のように認証が必要な上流には，ecr-pullthroughcache/ で始まる名前の Secrets Manager シークレット（同じアカウント・リージョン）が必要です。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "ECR のプルスルーキャッシュは，外部（上流）レジストリのイメージを自分のプライベートレジストリ経由で pull できるようにする機能です。キャッシュされていないイメージを ECR の URI で pull すると，ECR がリポジトリを作成してイメージをキャッシュします。Docker Hub のように認証が必要な上流には，ecr-pullthroughcache/ で始まる名前の Secrets Manager シークレット（同じアカウント・リージョン）が必要です。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0275.svg",
+      "alt": "図：［初回：CodeBuild →（ECR の URI で pull）→ ECR（キャッシュルール） →（シークレットで認証して取得）→ Docker Hub］／［2回目以降：CodeBuild / ECS →（ECR から取得（上流確認は少なくとも24時間に1回））→ ECR のキャッシュ済みイメージ］",
+      "caption": "プルスルーキャッシュでの初回 pull"
+    },
+    {
+      "t": "table",
+      "head": [
+        "上流レジストリの例",
+        "認証",
+        "準備するもの"
+      ],
+      "rows": [
+        [
+          "Amazon ECR Public / Quay / Kubernetes のレジストリ",
+          "不要",
+          "ルールのみ"
+        ],
+        [
+          "Docker Hub / GitHub Container Registry / Azure Container Registry など",
+          "必要",
+          "ecr-pullthroughcache/ で始まるシークレット"
+        ],
+        [
+          "別アカウントの Amazon ECR",
+          "必要",
+          "IAM ロール"
+        ]
+      ],
+      "caption": "プルスルーキャッシュの上流レジストリと認証"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（EventBridge のスケジュールで…）",
+          "×",
+          "動作はするが，複製するイメージやタグの管理，ジョブの保守が必要になり，運用負荷が大きい。"
+        ],
+        [
+          "B（ECR のレジストリのレプリケーション設…）",
+          "×",
+          "ECR のレプリケーションはプライベートレジストリのイメージを別リージョンや別アカウントに複製する機能で，外部レジストリを元にはできない。"
+        ],
+        [
+          "C（ECR に Docker Hub を上流…）",
+          "◯",
+          "初回の pull で ECR がリポジトリを自動作成してイメージをキャッシュし，その後も少なくとも24時間に1回は上流の新しいバージョンを確認して更新する。"
+        ],
+        [
+          "D（プルスルーキャッシュルールを作り，Doc…）",
+          "×",
+          "シークレット名には ecr-pullthroughcache/ プレフィックスが必要で，暗号化キーは既定の aws/secretsmanager を使う必要がある（カスタマー管理キーは非対応）。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "上流レジストリとは，イメージの元の置き場所（Docker Hub，Amazon ECR Public，Quay など）のことです。キャッシュ済みのイメージは，上流に接続できないときでも最後にキャッシュしたものが返されます。"
+    },
+    {
+      "t": "point",
+      "text": "外部レジストリのイメージを ECR にキャッシュするのはプルスルーキャッシュ。Docker Hub は ecr-pullthroughcache/ プレフィックスのシークレットが必要。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "動作はするが，複製するイメージやタグの管理，ジョブの保守が必要になり，運用負荷が大きい。"
+    ],
+    [
+      "B",
+      "ECR のレプリケーションはプライベートレジストリのイメージを別リージョンや別アカウントに複製する機能で，外部レジストリを元にはできない。"
+    ],
+    [
+      "C",
+      "初回の pull で ECR がリポジトリを自動作成してイメージをキャッシュし，その後も少なくとも24時間に1回は上流の新しいバージョンを確認して更新する。"
+    ],
+    [
+      "D",
+      "シークレット名には ecr-pullthroughcache/ プレフィックスが必要で，暗号化キーは既定の aws/secretsmanager を使う必要がある（カスタマー管理キーは非対応）。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonECR/latest/userguide/pull-through-cache.html",
+      "https://docs.aws.amazon.com/AmazonECR/latest/userguide/pull-through-cache-creating-secret.html"
+    ]
+  }
+}

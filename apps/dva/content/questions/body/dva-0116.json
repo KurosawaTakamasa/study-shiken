@@ -1,0 +1,16 @@
+{
+  "id": "dva-0116",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "項目サイズ上限（大きなデータの保存）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は Amazon DynamoDB の Products テーブルに，商品情報と一緒に高解像度の商品画像（1 枚あたり 2〜5 MB）を Binary 属性として保存しようとしたところ，書き込みが ValidationException で失敗しました。最も適切な設計はどれですか。",
+  "choices": [
+    "画像を Amazon S3 に保存し，DynamoDB の項目には S3 のオブジェクトキーを保存する",
+    "画像を GZIP で圧縮すれば，どのサイズの画像でも 1 つの項目に保存できる",
+    "テーブルのキャパシティモードをオンデマンドに変更し，大きな項目を書き込めるようにする",
+    "BatchWriteItem を使えば 16 MB まで 1 つの項目に書き込める"
+  ],
+  "answerCount": 1
+}

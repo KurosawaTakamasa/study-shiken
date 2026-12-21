@@ -1,0 +1,16 @@
+{
+  "id": "dva-0193",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "セッションポリシー（権限の絞り込み）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "マルチテナントのSaaSアプリでは，共通のIAMロール TenantAccessRole が S3 バケット全体への読み書き権限を持っています。アプリはリクエストごとに AssumeRole でこのロールを引き受け，そのテナントのプレフィックス（tenant-a/ など）だけにアクセスできる認証情報を作りたいと考えています。ロールをテナントごとに作らずに実現する方法はどれですか。",
+  "choices": [
+    "AssumeRole の RoleSessionName にテナント名を入れると，自動的にそのプレフィックスに制限される",
+    "AssumeRole の DurationSeconds を短くすれば，アクセスできる範囲も狭くなる",
+    "AssumeRole の Policy パラメータに，対象テナントのプレフィックスだけを許可するセッションポリシーを渡す",
+    "AssumeRole の Policy パラメータで，ロールにない Amazon DynamoDB の権限を追加する"
+  ],
+  "answerCount": 1
+}

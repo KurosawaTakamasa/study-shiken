@@ -1,0 +1,17 @@
+{
+  "id": "dva-0095",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "S3イベント通知（非同期呼び出し）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "Amazon S3 バケットに画像がアップロードされたときに Lambda 関数でサムネイルを作る構成を設計しています。この構成についての正しい説明はどれですか。（2つ選択）",
+  "choices": [
+    "S3 は Lambda のイベントソースマッピングによってポーリングされる。",
+    "関数の実行ロールに s3:InvokeFunction 権限を追加すれば，S3 から呼び出せるようになる。",
+    "S3 は関数の処理が終わるまで，アップロードのリクエストの応答を待つ。",
+    "S3 は Lambda 関数を非同期に呼び出すため，関数がエラーになると Lambda による自動の再試行が行われる。",
+    "関数のリソースベースポリシーで，プリンシパル s3.amazonaws.com に lambda:InvokeFunction を許可する必要がある。"
+  ],
+  "answerCount": 2
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dva-0318",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "デプロイパッケージ（.zipアーカイブ）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は Python の AWS Lambda 関数を依存ライブラリごと .zip ファイルにまとめました。圧縮後のサイズは 80 MB，展開後は 200 MB です。AWS CLI の update-function-code に --zip-file オプションでこのファイルを直接指定したところ，サイズが大きすぎるというエラーで失敗しました。コードを変更せずにデプロイする方法として最も適切なものはどれですか。",
+  "choices": [
+    ".zip を同じリージョンの S3 バケットに置き，update-function-code の --s3-bucket と --s3-key で指定する。",
+    "関数のメモリを 3,008 MB 以上に増やしてから，もう一度 --zip-file でアップロードする。",
+    ".zip ファイルを 2 つに分割して別々にアップロードし，ハンドラーの中で結合する。",
+    "50 MB を超える場合はコンテナイメージ形式に必ず変更しなければならないため，Dockerfile を作成して Amazon ECR にプッシュする。"
+  ],
+  "answerCount": 1
+}

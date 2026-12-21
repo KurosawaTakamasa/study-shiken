@@ -1,0 +1,103 @@
+{
+  "id": "dva-0039",
+  "answer": [
+    "B"
+  ],
+  "explanation": "raw メッセージ配信が無効（デフォルト）の場合，SNSはメッセージをメタデータ付きのJSON（Type，MessageId，TopicArn，Subject，Message，Timestamp，署名情報など）で包んで配信します。有効にするとSNSのメタデータが取り除かれ，発行したメッセージがそのまま届きます。サブスクリプション属性RawMessageDeliveryをtrueにするだけで設定できます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "raw メッセージ配信が無効（デフォルト）の場合，SNSはメッセージをメタデータ付きのJSON（Type，MessageId，TopicArn，Subject，Message，Timestamp，署名情報など）で包んで配信します。有効にするとSNSのメタデータが取り除かれ，発行したメッセージがそのまま届きます。サブスクリプション属性RawMessageDeliveryをtrueにするだけで設定できます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0039.svg",
+      "alt": "図：［無効：発行した注文JSON →（Publish）→ SNS →（SQSへ配信）→ メタデータで包んだJSON］／［有効：発行した注文JSON →（Publish）→ SNS →（SQSへ配信）→ 注文JSONそのまま］",
+      "caption": "raw メッセージ配信の違い"
+    },
+    {
+      "t": "table",
+      "head": [
+        "設定",
+        "SQSメッセージの本文"
+      ],
+      "rows": [
+        [
+          "無効（デフォルト）",
+          "{\"Type\":\"Notification\", \"MessageId\":..., \"Message\":\"<元の本文>\", ...}"
+        ],
+        [
+          "有効",
+          "<元の本文>そのもの"
+        ]
+      ],
+      "caption": "raw メッセージ配信の有無によるSQSの本文"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（SQSキューをFIFOキューに変更する）",
+          "×",
+          "FIFOかどうかはメッセージの包み方とは関係ありません。"
+        ],
+        [
+          "B（raw メッセージ配信を有効にする）",
+          "◯",
+          "発行した本文がそのままSQSのメッセージ本文になります。"
+        ],
+        [
+          "C（サブスクリプションにフィルターポリシーを…）",
+          "×",
+          "フィルターポリシーは届けるメッセージを選ぶ機能で，形式は変わりません。"
+        ],
+        [
+          "D（SQSキューの最大メッセージサイズを大き…）",
+          "×",
+          "サイズの問題ではありません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "raw メッセージ配信に対応している送信先は，Amazon SQS，Firehose，HTTP/Sエンドポイントです。raw 配信を有効にしたSQSサブスクリプションでは，送れるメッセージ属性は最大10個です。"
+    },
+    {
+      "t": "point",
+      "text": "SNS→SQSでメタデータ付きJSONに包まれる→RawMessageDeliveryを有効にすれば本文がそのまま届く。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "FIFOかどうかはメッセージの包み方とは関係ありません。"
+    ],
+    [
+      "B",
+      "発行した本文がそのままSQSのメッセージ本文になります。"
+    ],
+    [
+      "C",
+      "フィルターポリシーは届けるメッセージを選ぶ機能で，形式は変わりません。"
+    ],
+    [
+      "D",
+      "サイズの問題ではありません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/sns/latest/dg/sns-large-payload-raw-message-delivery.html"
+    ]
+  }
+}

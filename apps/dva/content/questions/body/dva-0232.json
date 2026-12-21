@@ -1,0 +1,16 @@
+{
+  "id": "dva-0232",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "Parameter Store（アドバンスドパラメータ・SecureString）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者は機密値を含む約 6 KB の設定用 JSON を，Systems Manager Parameter Store に SecureString として保存しようとしたところエラーになった。最も適切な対応はどれですか。",
+  "choices": [
+    "標準ティアのまま，サービスクォータの引き上げを申請して値の最大サイズを 8 KB に増やす。",
+    "タイプを SecureString から String に変え，標準ティアのまま 8 KB まで保存する。",
+    "アドバンスドティアで保存し，不要になったら標準ティアにダウングレードして料金を抑える。",
+    "パラメータをアドバンスドティアで作成し，最大 8 KB までの値として SecureString で保存する。"
+  ],
+  "answerCount": 1
+}

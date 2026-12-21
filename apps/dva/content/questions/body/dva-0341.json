@@ -1,0 +1,16 @@
+{
+  "id": "dva-0341",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "exported-variables（buildspec）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "CodeBuild アクションでコンテナイメージをビルドし，ビルド中に決めたイメージタグを，次のステージのデプロイアクションに渡したいと考えています。buildspec.yml とパイプラインの設定として最も適切なものはどれですか。",
+  "choices": [
+    "buildspec.yml の env の parameter-store に IMAGE_TAG を指定する。",
+    "ビルドの build フェーズで export IMAGE_TAG=... を実行すれば，次のステージにも自動で引き継がれる。",
+    "exported-variables に IMAGE_TAG を指定し，名前空間を付けて #{BuildVariables.IMAGE_TAG} で参照する。",
+    "artifacts の discard-paths を yes にして，IMAGE_TAG をアーティファクト名に含める。"
+  ],
+  "answerCount": 1
+}

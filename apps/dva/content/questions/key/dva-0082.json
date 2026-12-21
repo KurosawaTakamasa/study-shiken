@@ -1,0 +1,105 @@
+{
+  "id": "dva-0082",
+  "answer": [
+    "D"
+  ],
+  "explanation": "非同期呼び出しの再試行回数（MaximumRetryAttempts，0〜2）とイベントの最大有効期間（MaximumEventAgeInSeconds，最大 6 時間）は，関数・バージョン・エイリアスごとに設定できます。put-function-event-invoke-config は既存の設定を上書きし，update-function-event-invoke-config は指定した項目だけを変更します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "非同期呼び出しの再試行回数（MaximumRetryAttempts，0〜2）とイベントの最大有効期間（MaximumEventAgeInSeconds，最大 6 時間）は，関数・バージョン・エイリアスごとに設定できます。put-function-event-invoke-config は既存の設定を上書きし，update-function-event-invoke-config は指定した項目だけを変更します。"
+    },
+    {
+      "t": "table",
+      "head": [
+        "設定",
+        "範囲",
+        "意味"
+      ],
+      "rows": [
+        [
+          "MaximumRetryAttempts",
+          "0 〜 2",
+          "関数エラー時の再試行回数"
+        ],
+        [
+          "MaximumEventAgeInSeconds",
+          "最大 21,600 秒（6 時間）",
+          "キュー内のイベントを保持する最大時間"
+        ],
+        [
+          "DestinationConfig",
+          "OnSuccess／OnFailure",
+          "処理結果の送信先"
+        ]
+      ],
+      "caption": "非同期呼び出しの設定"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（関数の予約済み同時実行数を 0 に設定する）",
+          "×",
+          "予約済み同時実行数を 0 にすると，関数がまったく実行されなくなります。"
+        ],
+        [
+          "B（関数のタイムアウトを最小の 1 秒にする）",
+          "×",
+          "処理が途中で打ち切られるだけで，再試行は止まりません。"
+        ],
+        [
+          "C（関数にデッドレターキューを設定する）",
+          "×",
+          "DLQ は失敗したイベントの保管先で，再試行の回数は変わりません。"
+        ],
+        [
+          "D（MaximumRetryAttempts…）",
+          "◯",
+          "非同期呼び出しの再試行回数は 0〜2 回の範囲で設定できます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "冪等（べきとう）とは，同じ処理を何回実行しても結果が 1 回のときと同じになる性質です。冪等でない処理を再試行すると，二重請求などの問題が起こります。"
+    },
+    {
+      "t": "point",
+      "text": "非同期呼び出しの再試行を止めるには MaximumRetryAttempts を 0 に。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "予約済み同時実行数を 0 にすると，関数がまったく実行されなくなります。"
+    ],
+    [
+      "B",
+      "処理が途中で打ち切られるだけで，再試行は止まりません。"
+    ],
+    [
+      "C",
+      "DLQ は失敗したイベントの保管先で，再試行の回数は変わりません。"
+    ],
+    [
+      "D",
+      "非同期呼び出しの再試行回数は 0〜2 回の範囲で設定できます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-configuring.html"
+    ]
+  }
+}

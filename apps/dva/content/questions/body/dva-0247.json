@@ -1,0 +1,16 @@
+{
+  "id": "dva-0247",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "VPCエンドポイント（IAM条件キー）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は，Amazon Bedrockの呼び出しを社内VPCからのものだけに制限するため，IAMポリシーに「aws:SourceIp がVPCのCIDR範囲でない場合は bedrock:InvokeModel を Deny する」という条件を追加しました。VPC内のアプリケーションは bedrock-runtime のインターフェイスVPCエンドポイント経由で呼び出していますが，すべての呼び出しが AccessDeniedException になりました。最も適切な修正はどれですか。",
+  "choices": [
+    "NATゲートウェイを作成し，そのElastic IPアドレスを aws:SourceIp の条件に指定する。",
+    "aws:RequestedRegion 条件で，利用リージョンだけを許可する。",
+    "IAM条件はすべて削除し，VPCエンドポイントのセキュリティグループだけで制御する。",
+    "aws:SourceIp の条件をやめ，aws:SourceVpce が特定のエンドポイントIDと一致しない場合に Deny する。"
+  ],
+  "answerCount": 1
+}

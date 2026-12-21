@@ -1,0 +1,107 @@
+{
+  "id": "dva-0384",
+  "answer": [
+    "D"
+  ],
+  "explanation": "Lambda のデプロイのフック関数は，検証が終わったら PutLifecycleEventHookExecutionStatus を呼び，Succeeded または Failed を CodeDeploy に返す必要があります。1 時間以内に通知がなければ，デプロイは失敗とみなされます。フック関数の実行ロールにこの API を呼ぶ権限があるかもあわせて確認します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Lambda のデプロイのフック関数は，検証が終わったら PutLifecycleEventHookExecutionStatus を呼び，Succeeded または Failed を CodeDeploy に返す必要があります。1 時間以内に通知がなければ，デプロイは失敗とみなされます。フック関数の実行ロールにこの API を呼ぶ権限があるかもあわせて確認します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0384.svg",
+      "alt": "図：［正しい流れ：CodeDeploy →（呼び出し）→ BeforeAllowTraffic 関数 →（検証後に結果を通知）→ PutLifecycleEventHookExecutionStatus →（Succeeded なら続行）→ トラフィック移行］",
+      "caption": "フックの流れ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "値",
+        "入手元"
+      ],
+      "rows": [
+        [
+          "deploymentId",
+          "イベントの DeploymentId"
+        ],
+        [
+          "lifecycleEventHookExecutionId",
+          "イベントの LifecycleEventHookExecutionId"
+        ],
+        [
+          "status",
+          "Succeeded または Failed"
+        ]
+      ],
+      "caption": "フック関数が通知に使う値"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（検証関数のタイムアウトが短すぎて，テスト…）",
+          "×",
+          "ログでテストは成功しているので，検証関数自体は最後まで動いています。"
+        ],
+        [
+          "B（デプロイ設定を Canary から Al…）",
+          "×",
+          "トラフィックの移し方の違いで，フックの結果の通知がないという問題は解決しません。"
+        ],
+        [
+          "C（新しいバージョンの関数にエイリアスが設定…）",
+          "×",
+          "SAM の段階的デプロイはエイリアスを使って行われ，フックが呼ばれている時点でエイリアスは使われています。"
+        ],
+        [
+          "D（検証関数が，テストの結果を CodeDe…）",
+          "◯",
+          "フック関数は検証結果を CodeDeploy に通知する必要があり，1 時間以内に通知がないとデプロイは失敗とみなされます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "フック関数はイベントとして DeploymentId と LifecycleEventHookExecutionId を受け取り，それを使って結果を通知します。"
+    },
+    {
+      "t": "point",
+      "text": "Lambda デプロイのフック関数は PutLifecycleEventHookExecutionStatus で結果を返す。返さないと 1 時間後に失敗。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ログでテストは成功しているので，検証関数自体は最後まで動いています。"
+    ],
+    [
+      "B",
+      "トラフィックの移し方の違いで，フックの結果の通知がないという問題は解決しません。"
+    ],
+    [
+      "C",
+      "SAM の段階的デプロイはエイリアスを使って行われ，フックが呼ばれている時点でエイリアスは使われています。"
+    ],
+    [
+      "D",
+      "フック関数は検証結果を CodeDeploy に通知する必要があり，1 時間以内に通知がないとデプロイは失敗とみなされます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html"
+    ]
+  }
+}

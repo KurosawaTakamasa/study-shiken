@@ -1,0 +1,16 @@
+{
+  "id": "dva-0239",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "推論プロファイル（IAMポリシー）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は us-west-2 から，システム定義のクロスリージョン推論プロファイル（us. で始まるプロファイル）を指定してモデルを呼び出しています。IAMポリシーでは推論プロファイルのARNに対する bedrock:InvokeModel のみを許可していたため，AccessDeniedException が発生しました。最小権限を保ちつつ，さらに「その基盤モデルは推論プロファイル経由でしか呼び出せない」ようにしたい場合，どのようにポリシーを修正すべきですか。",
+  "choices": [
+    "Action に bedrock:*，Resource に \"*\" を指定して，どのリージョンからでも呼び出せるようにする。",
+    "bedrock:CreateInferenceProfile を許可し，アプリケーション用の推論プロファイルを自分で作成させる。",
+    "実行ロールの信頼ポリシーに，推論プロファイルのARNを Principal として追加して呼び出せるようにする。",
+    "各リージョンの foundation-model への InvokeModel を許可し，InferenceProfileArn 条件で限る。"
+  ],
+  "answerCount": 1
+}

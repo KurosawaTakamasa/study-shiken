@@ -1,0 +1,17 @@
+{
+  "id": "dva-0088",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "DynamoDB Streams（エラー処理）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "DynamoDB Streams をイベントソースとする Lambda 関数で，不正な形式のレコードが 1 件含まれるバッチが失敗し続け，そのシャードの後続レコードの処理が止まっています。イベントソースマッピングの設定はすべてデフォルトです。処理を先に進め，失敗の記録を残すために設定すべきものはどれですか。（2つ選択）",
+  "choices": [
+    "ParallelizationFactor を 10 に増やす。",
+    "MaximumRetryAttempts を有限の値（例: 2）にする。",
+    "StartingPosition を LATEST に変更する。",
+    "関数の非同期呼び出しの設定でデッドレターキューを指定する。",
+    "オンフェイル送信先に Amazon SQS キューを設定する。"
+  ],
+  "answerCount": 2
+}

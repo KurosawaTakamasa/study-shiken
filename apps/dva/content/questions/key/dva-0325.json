@@ -1,0 +1,107 @@
+{
+  "id": "dva-0325",
+  "answer": [
+    "B"
+  ],
+  "explanation": "Kubernetes の Deployment は，Pod テンプレート（.spec.template）のラベルやコンテナイメージが変わったときにだけロールアウトします。スケーリングなどの変更ではロールアウトしません。CodePipeline の EKS デプロイアクションでは，環境変数でマニフェストや Helm の values ファイル中のイメージタグを置き換えられ，パイプライン変数やアクションの出力変数も値に使えます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "Kubernetes の Deployment は，Pod テンプレート（.spec.template）のラベルやコンテナイメージが変わったときにだけロールアウトします。スケーリングなどの変更ではロールアウトしません。CodePipeline の EKS デプロイアクションでは，環境変数でマニフェストや Helm の values ファイル中のイメージタグを置き換えられ，パイプライン変数やアクションの出力変数も値に使えます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0325.svg",
+      "alt": "図：［流れ：ビルド（v2 をプッシュ） →（パイプライン変数）→ EKS アクション（IMAGE_TAG=v2） →（マニフェストを置換）→ spec.template のイメージ変更 →（kubectl apply）→ ローリング更新］",
+      "caption": "イメージタグの置き換えとロールアウト"
+    },
+    {
+      "t": "table",
+      "head": [
+        "変更箇所",
+        "ロールアウト"
+      ],
+      "rows": [
+        [
+          "spec.template のコンテナイメージ",
+          "起きる"
+        ],
+        [
+          "spec.template のラベル",
+          "起きる"
+        ],
+        [
+          "spec.replicas",
+          "起きない（スケーリング）"
+        ]
+      ],
+      "caption": "Deployment の変更とロールアウト"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（マニフェストの spec.replica…）",
+          "×",
+          "レプリカ数の変更はスケーリングであり，ロールアウト（新しいバージョンへの更新）は起きません。"
+        ],
+        [
+          "B（IMAGE_TAG に v2 を渡し，P…）",
+          "◯",
+          "Deployment のロールアウトは Pod テンプレート（.spec.template）が変わったときにだけ始まります。イメージを置き換えればローリング更新が行われます。"
+        ],
+        [
+          "C（Deployment の metadat…）",
+          "×",
+          "Pod テンプレートの外側の変更ではロールアウトは始まりません。"
+        ],
+        [
+          "D（同じマニフェストのまま，ECR の既存タ…）",
+          "×",
+          "マニフェスト中の $IMAGE_TAG は置き換え用の変数であり，イメージを上書きしても Pod テンプレートが変わらないためロールアウトは起きません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Deployment は Pod の望ましい状態を宣言する Kubernetes のリソースで，既定ではローリング更新で Pod を入れ替えます。"
+    },
+    {
+      "t": "point",
+      "text": "ロールアウトのきっかけは .spec.template の変更だけ。replicas の変更はスケーリング。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "レプリカ数の変更はスケーリングであり，ロールアウト（新しいバージョンへの更新）は起きません。"
+    ],
+    [
+      "B",
+      "Deployment のロールアウトは Pod テンプレート（.spec.template）が変わったときにだけ始まります。イメージを置き換えればローリング更新が行われます。"
+    ],
+    [
+      "C",
+      "Pod テンプレートの外側の変更ではロールアウトは始まりません。"
+    ],
+    [
+      "D",
+      "マニフェスト中の $IMAGE_TAG は置き換え用の変数であり，イメージを上書きしても Pod テンプレートが変わらないためロールアウトは起きません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-EKS.html"
+    ]
+  }
+}

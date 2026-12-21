@@ -1,0 +1,16 @@
+{
+  "id": "dva-0041",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "Lambdaプロキシ統合（JSONシリアライズ）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "REST APIのLambdaプロキシ統合で，PythonのLambda関数が次の値を返しています。\nreturn {\"statusCode\": 200, \"headers\": {\"Content-Type\": \"application/json\"}, \"body\": {\"result\": \"ok\"}}\nクライアントには502エラー（Malformed Lambda proxy response）が返ります。修正方法として正しいものはどれですか。",
+  "choices": [
+    "statusCodeを文字列の \"200\" にする",
+    "headersを削除して返す",
+    "Lambda関数のタイムアウトを延ばす",
+    "bodyをjson.dumps() で文字列にして返す"
+  ],
+  "answerCount": 1
+}

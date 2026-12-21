@@ -1,0 +1,16 @@
+{
+  "id": "dva-0253",
+  "exam": "dva",
+  "domain": 2,
+  "topic": "ApplyGuardrail API（入出力フィルタリング）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，RAGアプリケーションでナレッジ検索の前にユーザー入力を検査したいと考えています。さらに，Amazon EC2上で自社ホストしている別のモデルの出力にも，Amazon Bedrockで作成済みの同じガードレールのポリシーを適用したいと考えています。最も適切な方法はどれですか。",
+  "choices": [
+    "ApplyGuardrail で入力は INPUT，出力は OUTPUT として評価し，action が GUARDRAIL_INTERVENED かで分ける。",
+    "Converse APIの guardrailConfig にガードレールを指定し，自社ホストのモデルを modelId に指定する。",
+    "検査のためだけに安価なBedrockモデルを毎回呼び出し，そのリクエストにガードレールを付ける。",
+    "CloudWatch Logsのデータ保護ポリシーで，入力と出力をマスクする。"
+  ],
+  "answerCount": 1
+}

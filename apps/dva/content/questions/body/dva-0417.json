@@ -1,0 +1,16 @@
+{
+  "id": "dva-0417",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "Application Signals（SLO）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "ある企業は，Amazon EKSとAmazon ECSで動く多数のJavaとPythonのマイクロサービスを運用しています。サービスごとにダッシュボードを手作りする負担をなくし，呼び出し数・レイテンシー・障害（fault）・エラーなどの標準的な指標と，サービス間の依存関係を自動で可視化したいと考えています。また，サービスレベル目標（SLO）を設定して達成状況を追跡したいです。最も適切な方法はどれですか。",
+  "choices": [
+    "各サービスで PutMetricData を呼ぶコードを追加し，CloudWatchダッシュボードを手作業で作る。",
+    "各サービスのロググループに，レイテンシーを抽出するメトリクスフィルターを個別に作成する。",
+    "Amazon CloudWatch Application Signals を有効にする。",
+    "AWS CloudTrailのイベント履歴で，各サービスのAPI呼び出し回数を集計する。"
+  ],
+  "answerCount": 1
+}

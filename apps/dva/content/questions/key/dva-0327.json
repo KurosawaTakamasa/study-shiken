@@ -1,0 +1,111 @@
+{
+  "id": "dva-0327",
+  "answer": [
+    "D"
+  ],
+  "explanation": "SAM の Globals では，値の種類によって上書きのしかたが決まっています。文字列や数値などのプリミティブ値はリソース側の値で置き換えられ，マップはマージされて重複キーはリソース側が優先され，リストは Globals の要素がリソース側のリストの前に追加されます。また，リソース側で Globals のプロパティを削除することはできません。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "SAM の Globals では，値の種類によって上書きのしかたが決まっています。文字列や数値などのプリミティブ値はリソース側の値で置き換えられ，マップはマージされて重複キーはリソース側が優先され，リストは Globals の要素がリソース側のリストの前に追加されます。また，リソース側で Globals のプロパティを削除することはできません。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0327.svg",
+      "alt": "図：［マージ：Globals（STAGE, TABLE_NAME=common） →（リソース側とマージ）→ OrderFunction（TABLE_NAME=orders, QUEUE_URL） →（重複キーはリソース優先）→ 結果（STAGE, TABLE_NAME=orders, QUEUE_URL）］",
+      "caption": "環境変数のマージ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "値の種類",
+        "例",
+        "結果"
+      ],
+      "rows": [
+        [
+          "プリミティブ",
+          "Runtime",
+          "リソース側の値で置き換え"
+        ],
+        [
+          "マップ",
+          "Environment.Variables",
+          "マージ。重複キーはリソース側が優先"
+        ],
+        [
+          "リスト",
+          "VpcConfig.SecurityGroupIds",
+          "Globals の要素がリソースのリストの前に追加"
+        ]
+      ],
+      "caption": "Globals とリソースの値の組み合わせ方"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（TABLE_NAME=orders-ta…）",
+          "×",
+          "マップは丸ごと置き換えられるのではなく，Globals の値とマージされます。STAGE も残ります。"
+        ],
+        [
+          "B（STAGE=prod と TABLE_N…）",
+          "×",
+          "重複したキーはリソース側の値が優先されます。Globals が優先されるわけではありません。"
+        ],
+        [
+          "C（キーが重複しているため，デプロイ時にテン…）",
+          "×",
+          "重複はエラーにならず，リソース側の値で上書きされるのが仕様です。"
+        ],
+        [
+          "D（STAGE=prod，TABLE_NAM…）",
+          "◯",
+          "環境変数のようなマップはマージされ，キーが重複した場合はリソース側の値が優先されます。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "Globals は，複数の関数に共通するランタイムやタイムアウトなどを 1 か所にまとめて書くための SAM 独自のセクションです。Events のように Globals に書けないプロパティもあります。"
+    },
+    {
+      "t": "point",
+      "text": "Globals の上書きルールは「プリミティブ＝置換，マップ＝マージ（リソース優先），リスト＝Globals を前に追加」。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "マップは丸ごと置き換えられるのではなく，Globals の値とマージされます。STAGE も残ります。"
+    ],
+    [
+      "B",
+      "重複したキーはリソース側の値が優先されます。Globals が優先されるわけではありません。"
+    ],
+    [
+      "C",
+      "重複はエラーにならず，リソース側の値で上書きされるのが仕様です。"
+    ],
+    [
+      "D",
+      "環境変数のようなマップはマージされ，キーが重複した場合はリソース側の値が優先されます。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy-globals.html"
+    ]
+  }
+}

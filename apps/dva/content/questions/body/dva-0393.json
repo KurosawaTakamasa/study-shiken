@@ -1,0 +1,16 @@
+{
+  "id": "dva-0393",
+  "exam": "dva",
+  "domain": 4,
+  "topic": "ログレベル（高度なログ設定）",
+  "level": "advanced",
+  "status": "reviewed",
+  "question": "開発者は，Lambda関数（Python）のログ形式をJSONにし，コンソールでアプリケーションログレベルをWARNに設定しました。ログの取り込み料金を減らすためにINFOログを出さないつもりでしたが，CloudWatch LogsにはINFOログが出力され続けています。関数コードには logger.setLevel(logging.INFO) が書かれています。原因として最も適切なものはどれですか。",
+  "choices": [
+    "コード内で設定したログレベルが，コンソールやAPIで設定したログレベルより優先されるため。",
+    "アプリケーションログレベルは，Lambdaが出力するSTARTやREPORTなどのシステムログにだけ適用されるため。",
+    "WARNを選ぶと，それより詳細なINFOやDEBUGも含めて送信される仕様のため。",
+    "ログレベルによる絞り込みは，ログ形式がプレーンテキストのときにだけ機能するため。"
+  ],
+  "answerCount": 1
+}

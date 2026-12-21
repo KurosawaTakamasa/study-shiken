@@ -198,6 +198,7 @@ const SHORT_LABELS: Record<PortalExamId, string> = {
   aib: "AIB",
   gk: "G検定", // 2026-12-13 の GK-4
   pyj: "Python 実践", // 2026-12-15 の PY-4
+  dva: "DVA", // 2026-12-21（AWS デベロッパー アソシエイト。SAA と同じく試験コードの頭の3文字）
 };
 
 /**
@@ -233,7 +234,8 @@ export function examMyPageUrl(entry: ExamEntry): string {
  */
 // gk（G検定。2026-12-13）は記録が残る。入口の一覧の id は "g-kentei" なので、examIdOfRoadmap で "gk" に読みかえてから調べる
 // pyj（Python 3 実践試験。2026-12-15 の PY-4）も記録が残る。道の id も "pyj"。公開（PY-6）までは道で planned なので、入口には出ない
-const RECORDED: Record<PortalExamId, true> = { fe: true, sc: true, clf: true, aif: true, saa: true, aib: true, gk: true, pyj: true };
+// dva（AWS デベロッパー アソシエイト。2026-12-21）も記録が残る。道の id も "dva"。問題がそろって公開するまでは道で planned なので、入口には出ない
+const RECORDED: Record<PortalExamId, true> = { fe: true, sc: true, clf: true, aif: true, saa: true, aib: true, gk: true, pyj: true, dva: true };
 
 /**
  * その試験の記録がアカウントに残るか（＝入口のマイページに出せる試験か）。
@@ -360,14 +362,15 @@ export function examLook(entry: ExamEntry): { mark: string; color: string; exam:
 
 /**
  * 記録の試験の ID を、ページの絵柄（packages/ui の ExamArt）の模様の名前にする（2026-12-13 の GK-4）。
- * G検定（gk）・Python 3 実践試験（pyj。2026-12-15）は、まだ絵柄の模様がない（packages/cert-ui の artMotifOf と同じ）ので undefined（模様なしで出す）。
+ * G検定（gk）・Python 3 実践試験（pyj。2026-12-15）・AWS デベロッパー アソシエイト（dva。2026-12-21）は、まだ絵柄の模様がない
+ * （packages/cert-ui の artMotifOf と同じ）ので undefined（模様なしで出す）。
  * ほかの試験は、記録の ID と模様の名前が同じ文字。
  *
  * @param exam 記録の試験の ID
  * @returns 模様の名前。ない試験は undefined
  */
 export function artMotifOfExam(exam: PortalExamId): ArtMotif | undefined {
-  return exam === "gk" || exam === "pyj" ? undefined : exam;
+  return exam === "gk" || exam === "pyj" || exam === "dva" ? undefined : exam;
 }
 
 /**

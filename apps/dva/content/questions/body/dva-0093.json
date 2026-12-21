@@ -1,0 +1,16 @@
+{
+  "id": "dva-0093",
+  "exam": "dva",
+  "domain": 1,
+  "topic": "Lambdaプロキシ統合（レスポンス形式）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "Amazon API Gateway の REST API と Lambda 関数を Lambda プロキシ統合で接続しました。関数は Python で return {\"message\": \"ok\"} を返していますが，クライアントには 502 Bad Gateway が返ります。関数をどう修正すればよいですか。",
+  "choices": [
+    "return {\"statusCode\": 200, \"body\": json.dumps({\"message\": \"ok\"})} の形式で返す。",
+    "return \"ok\" のように，statusCode を含めずに本文の文字列だけを返す。",
+    "raise Exception(\"ok\") のように，処理の結果を例外として API Gateway の呼び出し元に返す。",
+    "API Gateway の統合タイプは変えずに，関数のタイムアウトとメモリを増やす。"
+  ],
+  "answerCount": 1
+}

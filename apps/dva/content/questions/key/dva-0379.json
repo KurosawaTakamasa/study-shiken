@@ -1,0 +1,111 @@
+{
+  "id": "dva-0379",
+  "answer": [
+    "B"
+  ],
+  "explanation": "pattern コマンドは，ログを繰り返し現れる文面（パターン）ごとに自動でまとめます。リクエスト ID や時刻のように変わる部分はトークンとして扱われるので，文面が少しずつ違っても同じ種類のエラーとして集計できます。結果には @pattern，@sampleCount，@ratio，@severityLabel が含まれます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "pattern コマンドは，ログを繰り返し現れる文面（パターン）ごとに自動でまとめます。リクエスト ID や時刻のように変わる部分はトークンとして扱われるので，文面が少しずつ違っても同じ種類のエラーとして集計できます。結果には @pattern，@sampleCount，@ratio，@severityLabel が含まれます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0379.svg",
+      "alt": "図：［例：Timeout calling db (req=a1) → Timeout calling db (req=b2) →（同じパターンにまとめる）→ Timeout calling db (req=<Token-1>)］",
+      "caption": "パターンへのまとめ方"
+    },
+    {
+      "t": "table",
+      "head": [
+        "フィールド",
+        "意味"
+      ],
+      "rows": [
+        [
+          "@pattern",
+          "共通の文面（変化する部分は <Token-1> などのトークン）"
+        ],
+        [
+          "@sampleCount",
+          "そのパターンに一致したイベント数"
+        ],
+        [
+          "@ratio",
+          "全体に対する割合"
+        ],
+        [
+          "@severityLabel",
+          "ログレベル（Error，Warning など）"
+        ]
+      ],
+      "caption": "pattern の出力フィールド"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（filter @message like…）",
+          "×",
+          "ID や時刻が違うと別のメッセージとして数えられるため，同じ種類のエラーがまとまりません。"
+        ],
+        [
+          "B（filter @message like…）",
+          "◯",
+          "pattern は共通の文面ごとにログをまとめ，変化する部分をトークンにして件数（@sampleCount）と割合（@ratio）を示します。"
+        ],
+        [
+          "C（filter @message like…）",
+          "×",
+          "完全に同じメッセージの重複を取り除くだけで，値の違うメッセージはまとまらず，件数も分かりません。"
+        ],
+        [
+          "D（filter @message like…）",
+          "×",
+          "新しい 100 件を並べるだけで，種類ごとの件数は分かりません。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "pattern の入力には @message のほか，parse で取り出したフィールドや文字列関数で加工した値も使えます。"
+    },
+    {
+      "t": "point",
+      "text": "値が混ざったログを種類ごとにまとめるなら pattern コマンド。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ID や時刻が違うと別のメッセージとして数えられるため，同じ種類のエラーがまとまりません。"
+    ],
+    [
+      "B",
+      "pattern は共通の文面ごとにログをまとめ，変化する部分をトークンにして件数（@sampleCount）と割合（@ratio）を示します。"
+    ],
+    [
+      "C",
+      "完全に同じメッセージの重複を取り除くだけで，値の違うメッセージはまとまらず，件数も分かりません。"
+    ],
+    [
+      "D",
+      "新しい 100 件を並べるだけで，種類ごとの件数は分かりません。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Pattern.html"
+    ]
+  }
+}

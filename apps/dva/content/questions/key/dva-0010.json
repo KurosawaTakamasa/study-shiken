@@ -1,0 +1,116 @@
+{
+  "id": "dva-0010",
+  "answer": [
+    "C"
+  ],
+  "explanation": "REST APIの「AWSサービス統合」を使うと，API GatewayからSQSなどのAWSサービスのAPIを直接呼び出せます。API GatewayにSQSへの送信を許可するIAMロールを設定し，マッピングテンプレート（例: Action=SendMessage&MessageBody=$input.body）でリクエスト本文をSendMessageの形式に変換します。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "REST APIの「AWSサービス統合」を使うと，API GatewayからSQSなどのAWSサービスのAPIを直接呼び出せます。API GatewayにSQSへの送信を許可するIAMロールを設定し，マッピングテンプレート（例: Action=SendMessage&MessageBody=$input.body）でリクエスト本文をSendMessageの形式に変換します。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0010.svg",
+      "alt": "図：［受付：クライアント →（POST）→ API Gateway（AWS統合） →（SendMessage（IAMロール））→ Amazon SQS →（後で受信）→ バッチ処理］",
+      "caption": "API Gatewayから直接SQSへ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "統合タイプ",
+        "バックエンド",
+        "コード"
+      ],
+      "rows": [
+        [
+          "Lambdaプロキシ",
+          "Lambda関数",
+          "必要"
+        ],
+        [
+          "AWSサービス",
+          "SQS・DynamoDBなどのAWS API",
+          "不要（マッピングテンプレートで変換）"
+        ],
+        [
+          "HTTP",
+          "任意のHTTPエンドポイント",
+          "バックエンド側に必要"
+        ],
+        [
+          "モック",
+          "なし（固定応答）",
+          "不要"
+        ]
+      ],
+      "caption": "API Gatewayの主な統合タイプ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（HTTP APIにLambdaプロキシ統…）",
+          "×",
+          "動作はしますが，Lambda関数のコードが必要になり要件に反します。"
+        ],
+        [
+          "B（Application Load Bal…）",
+          "×",
+          "ALBのターゲットにSQSキューは指定できません。"
+        ],
+        [
+          "C（REST APIのAWSサービス統合でS…）",
+          "◯",
+          "コードなしでAPI Gateway→SQSの非同期受付を実現できます。"
+        ],
+        [
+          "D（REST APIのモック統合を使い，受け…）",
+          "×",
+          "モック統合はバックエンドに何も送らず，固定の応答を返すだけです。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "API Gatewayの統合タイプには，Lambda（プロキシ／非プロキシ），HTTP，AWSサービス，モックなどがあります。AWSサービス統合は「API Gatewayが代わりにAWSのAPIを呼ぶ」方式です。"
+    },
+    {
+      "t": "point",
+      "text": "コードなしでAPIの受付をキューに入れる→REST APIのAWSサービス統合（SQS SendMessage）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "動作はしますが，Lambda関数のコードが必要になり要件に反します。"
+    ],
+    [
+      "B",
+      "ALBのターゲットにSQSキューは指定できません。"
+    ],
+    [
+      "C",
+      "コードなしでAPI Gateway→SQSの非同期受付を実現できます。"
+    ],
+    [
+      "D",
+      "モック統合はバックエンドに何も送らず，固定の応答を返すだけです。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-data-transformations.html"
+    ]
+  }
+}

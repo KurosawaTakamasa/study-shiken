@@ -1,0 +1,114 @@
+{
+  "id": "dva-0027",
+  "answer": [
+    "D"
+  ],
+  "explanation": "BatchWriteItemは1回の呼び出しで最大25件のPut／Delete，合計16MBまでです。スループット超過などで処理されなかった項目はUnprocessedItemsとして返されるため，AWSは指数バックオフを使ってそれらを再送することを強く推奨しています。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "BatchWriteItemは1回の呼び出しで最大25件のPut／Delete，合計16MBまでです。スループット超過などで処理されなかった項目はUnprocessedItemsとして返されるため，AWSは指数バックオフを使ってそれらを再送することを強く推奨しています。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0027.svg",
+      "alt": "図：［ループ：25件ずつ送信 →（呼び出し）→ BatchWriteItem →（一部未処理）→ UnprocessedItemsあり →（指数バックオフ）→ 待機して再送］",
+      "caption": "UnprocessedItemsの再送ループ"
+    },
+    {
+      "t": "table",
+      "head": [
+        "項目",
+        "内容"
+      ],
+      "rows": [
+        [
+          "1回あたりの件数",
+          "最大25件（Put／Delete）"
+        ],
+        [
+          "1回あたりのサイズ",
+          "最大16MB"
+        ],
+        [
+          "条件式",
+          "指定できない"
+        ],
+        [
+          "失敗した項目",
+          "UnprocessedItemsで返る→バックオフして再送"
+        ]
+      ],
+      "caption": "BatchWriteItemの制約"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（100件をまとめて1回のBatchWri…）",
+          "×",
+          "1回の呼び出しは最大25件までです。"
+        ],
+        [
+          "B（レスポンスのUnprocessedIte…）",
+          "×",
+          "UnprocessedItemsは書き込まれていないので，アプリケーションが再送する必要があります。"
+        ],
+        [
+          "C（各PutRequestにConditio…）",
+          "×",
+          "BatchWriteItemでは個々のリクエストに条件を指定できません。条件付きで書く場合はPutItemやTransactWriteItemsを使います。"
+        ],
+        [
+          "D（25件ずつに分けて送信し，レスポンスにU…）",
+          "◯",
+          "上限を守って分割し，未処理分をバックオフ付きで再送します。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "BatchWriteItemの中の各Put／Deleteはそれぞれアトミックですが，バッチ全体としてはアトミックではありません。一部だけ成功することがあるのはそのためです。"
+    },
+    {
+      "t": "point",
+      "text": "BatchWriteItemは最大25件・16MB。UnprocessedItemsは指数バックオフで再送。条件式は使えない。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "1回の呼び出しは最大25件までです。"
+    ],
+    [
+      "B",
+      "UnprocessedItemsは書き込まれていないので，アプリケーションが再送する必要があります。"
+    ],
+    [
+      "C",
+      "BatchWriteItemでは個々のリクエストに条件を指定できません。条件付きで書く場合はPutItemやTransactWriteItemsを使います。"
+    ],
+    [
+      "D",
+      "上限を守って分割し，未処理分をバックオフ付きで再送します。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0141"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html"
+    ]
+  }
+}

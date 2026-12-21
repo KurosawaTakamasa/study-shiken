@@ -1,0 +1,110 @@
+{
+  "id": "dva-0289",
+  "answer": [
+    "D"
+  ],
+  "explanation": "エッジ最適化のカスタムドメイン名には，API のリージョンに関係なく us-east-1 の ACM 証明書が必要です。カスタムドメイン名を作成したら，ベースパスマッピングで API とステージを対応付け，DNS（Route 53 のエイリアス A レコードなど）を API Gateway が用意した CloudFront ディストリビューションのドメイン名に向けます。リージョンのカスタムドメイン名では，API と同じリージョンの証明書を使い，DNS はリージョンのドメイン名に向けます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "エッジ最適化のカスタムドメイン名には，API のリージョンに関係なく us-east-1 の ACM 証明書が必要です。カスタムドメイン名を作成したら，ベースパスマッピングで API とステージを対応付け，DNS（Route 53 のエイリアス A レコードなど）を API Gateway が用意した CloudFront ディストリビューションのドメイン名に向けます。リージョンのカスタムドメイン名では，API と同じリージョンの証明書を使い，DNS はリージョンのドメイン名に向けます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0289.svg",
+      "alt": "図：［名前解決と転送：api.example.com → Route 53 エイリアス A → CloudFront（xxxx.cloudfront.net） →（ベースパスマッピング）→ API の prod ステージ］／［証明書：ACM（us-east-1） →（関連付け）→ カスタムドメイン名］",
+      "caption": "エッジ最適化カスタムドメイン名の構成"
+    },
+    {
+      "t": "table",
+      "head": [
+        "種類",
+        "ACM 証明書のリージョン",
+        "DNS の向き先"
+      ],
+      "rows": [
+        [
+          "エッジ最適化",
+          "us-east-1（バージニア北部）",
+          "CloudFront ディストリビューションのドメイン名"
+        ],
+        [
+          "リージョン",
+          "API と同じリージョン",
+          "リージョンのドメイン名（d-xxxx.execute-api.リージョン.amazonaws.com）"
+        ]
+      ],
+      "caption": "カスタムドメイン名の種類と証明書"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（エンドポイントタイプをリージョンに変更す…）",
+          "×",
+          "リージョンのカスタムドメイン名の証明書は，API と同じリージョンに必要である。"
+        ],
+        [
+          "B（証明書は使わず，Route 53 で a…）",
+          "×",
+          "既定エンドポイントの証明書のホスト名と api.example.com が一致せず，HTTPS で正しく接続できない。カスタムドメイン名の機能を使う必要がある。"
+        ],
+        [
+          "C（ap-northeast-1 の証明書を…）",
+          "×",
+          "証明書はステージではなくカスタムドメイン名に設定する。また，エッジ最適化では us-east-1 の証明書が必要である。"
+        ],
+        [
+          "D（us-east-1 の ACM 証明書で…）",
+          "◯",
+          "エッジ最適化のカスタムドメイン名の証明書は us-east-1 にある必要があり，DNS は API Gateway が用意する CloudFront ディストリビューションのドメイン名に向ける。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "ベースパスマッピングは，カスタムドメインのパス（例: /petstore）と API・ステージの組み合わせを対応付ける設定です。ベースパスを空にすると，ドメインのルートに API を割り当てられます。"
+    },
+    {
+      "t": "point",
+      "text": "エッジ最適化のカスタムドメインは us-east-1 の証明書，リージョンのカスタムドメインは API と同じリージョンの証明書。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "リージョンのカスタムドメイン名の証明書は，API と同じリージョンに必要である。"
+    ],
+    [
+      "B",
+      "既定エンドポイントの証明書のホスト名と api.example.com が一致せず，HTTPS で正しく接続できない。カスタムドメイン名の機能を使う必要がある。"
+    ],
+    [
+      "C",
+      "証明書はステージではなくカスタムドメイン名に設定する。また，エッジ最適化では us-east-1 の証明書が必要である。"
+    ],
+    [
+      "D",
+      "エッジ最適化のカスタムドメイン名の証明書は us-east-1 にある必要があり，DNS は API Gateway が用意する CloudFront ディストリビューションのドメイン名に向ける。"
+    ]
+  ],
+  "overlapWith": [
+    "dva-0203"
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-edge-optimized-custom-domain-name.html",
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-regional-api-custom-domain-create.html"
+    ]
+  }
+}

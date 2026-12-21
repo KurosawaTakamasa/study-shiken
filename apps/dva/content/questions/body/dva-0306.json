@@ -1,0 +1,16 @@
+{
+  "id": "dva-0306",
+  "exam": "dva",
+  "domain": 3,
+  "topic": "共有可能なテストイベント（IAMポリシー）",
+  "level": "basic",
+  "status": "reviewed",
+  "question": "開発者Aは，同僚が作成した共有可能なテストイベントをLambdaコンソールで表示できません。同僚には表示されており，開発者Aは関数の閲覧と呼び出しの権限を持っています。最も考えられる原因と対処はどれですか。",
+  "choices": [
+    "lambda:InvokeAsync 権限を追加し，テストイベントを呼び出せるようにする。",
+    "events:PutEvents 権限を追加し，テストイベントを EventBridge に送れるようにする。",
+    "関数のバージョンを発行し，バージョンを指定してコンソールを開き直す。",
+    "EventBridge スキーマレジストリの API（schemas:DescribeSchema など）の権限を付与する。"
+  ],
+  "answerCount": 1
+}

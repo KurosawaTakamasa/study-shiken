@@ -1,0 +1,107 @@
+{
+  "id": "dva-0290",
+  "answer": [
+    "D"
+  ],
+  "explanation": "REST API は既定で execute-api のエンドポイントから呼び出せます。カスタムドメイン名だけを使わせたい場合は，API の設定で既定のエンドポイントを無効（disableExecuteApiEndpoint）にします。この変更は API をデプロイしたときに反映され，API のすべてのステージに適用されます。無効化後に既定のエンドポイントを呼び出すと 403 Forbidden が返ります。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "REST API は既定で execute-api のエンドポイントから呼び出せます。カスタムドメイン名だけを使わせたい場合は，API の設定で既定のエンドポイントを無効（disableExecuteApiEndpoint）にします。この変更は API をデプロイしたときに反映され，API のすべてのステージに適用されます。無効化後に既定のエンドポイントを呼び出すと 403 Forbidden が返ります。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0290.svg",
+      "alt": "図：［手順：disableExecuteApiEndpoint=true → 再デプロイ →（全ステージに反映）→ 既定エンドポイントは 403］／［利用：クライアント → api.example.com →（ベースパスマッピング）→ API］",
+      "caption": "既定エンドポイントの無効化"
+    },
+    {
+      "t": "table",
+      "head": [
+        "呼び出し方",
+        "結果"
+      ],
+      "rows": [
+        [
+          "https://API ID.execute-api.リージョン.amazonaws.com/prod/...",
+          "403 Forbidden"
+        ],
+        [
+          "https://api.example.com/...",
+          "通常どおり呼び出せる"
+        ],
+        [
+          "設定の反映",
+          "再デプロイ後，全ステージに適用"
+        ]
+      ],
+      "caption": "既定エンドポイントを無効にしたときの動作"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（disableExecuteApiEnd…）",
+          "×",
+          "この設定は API を再デプロイする（またはステージの設定を更新する）まで反映されない。"
+        ],
+        [
+          "B（カスタムドメイン名のベースパスマッピング…）",
+          "×",
+          "カスタムドメイン名からの呼び出しができなくなるだけで，既定のエンドポイントは呼び出せたままになる。"
+        ],
+        [
+          "C（prod ステージを削除して作り直す）",
+          "×",
+          "ステージを作り直しても既定のエンドポイントは有効なままで，一時的に API 全体が使えなくなる。"
+        ],
+        [
+          "D（API の設定で既定のエンドポイントを無…）",
+          "◯",
+          "設定はデプロイ後に反映され，既定のエンドポイントを呼ぶクライアントには 403 Forbidden が返る。カスタムドメイン名経由の呼び出しには影響しない。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "既定のエンドポイントは API を作成すると自動で用意される URL です。CLI では aws apigateway update-rest-api のパッチ操作で /disableExecuteApiEndpoint を True に置き換えます。"
+    },
+    {
+      "t": "point",
+      "text": "カスタムドメイン名だけを使わせるには disableExecuteApiEndpoint を有効にして再デプロイ（既定エンドポイントは 403）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "この設定は API を再デプロイする（またはステージの設定を更新する）まで反映されない。"
+    ],
+    [
+      "B",
+      "カスタムドメイン名からの呼び出しができなくなるだけで，既定のエンドポイントは呼び出せたままになる。"
+    ],
+    [
+      "C",
+      "ステージを作り直しても既定のエンドポイントは有効なままで，一時的に API 全体が使えなくなる。"
+    ],
+    [
+      "D",
+      "設定はデプロイ後に反映され，既定のエンドポイントを呼ぶクライアントには 403 Forbidden が返る。カスタムドメイン名経由の呼び出しには影響しない。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-disable-default-endpoint.html"
+    ]
+  }
+}

@@ -1,0 +1,290 @@
+[
+  {
+    "id": "dva-0205",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "インポートした証明書はマネージド更新の対象外。ACM は期限が近づくと（既定45日前から）ACM Certificate Approaching Expiration イベントを出すので EventBridge→SNS で通知する。C は失効後のイベント名で予防にならない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0206",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "社内ドメインは Private CA＋ACM のプライベート証明書。クライアントに CA 証明書を信頼させる必要がある。B・C は誤り、A は検証できない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0207",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "ACM のエクスポート可能なパブリック証明書（2025年〜）は秘密鍵ごとエクスポートできる。更新後の再配置は利用者が行うので C は誤り。A は通常の証明書から鍵を取り出せない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0208",
+    "answer": [
+      "C",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "DNS 検証で使用中の証明書はマネージド更新される。ワイルドカードはルートドメインを含まない。A（1階層だけ）・B（リージョン単位）・D（インポートは自動更新なし）は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0209",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "AWS に平文を渡さないのはクライアント側暗号化だけ。SSE-C も S3 に平文と鍵を送る。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0210",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "SSE-C は HTTPS 必須で、S3 は鍵を保存しないので GET でも同じ鍵を3つのヘッダーで送る。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0211",
+    "answer": [
+      "A"
+    ],
+    "confidence": "medium",
+    "reasoning": "2026年4月から新しい汎用バケットでは SSE-C が既定で無効になり、SSE-C 付きの書き込みは 403 AccessDenied。PutBucketEncryption の BlockedEncryptionTypes を NONE にして許可する（S3 ユーザーガイドの SSE-C のページで確認）。C はデフォルト暗号化に SSE-C は選べない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0212",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "キーの利用を CloudTrail で追い、キーポリシーで復号者を限るにはカスタマーマネージドキーの SSE-KMS。D の AWS マネージドキーはキーポリシーを編集できない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0213",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "GET では暗号化ヘッダーを送らない（送ると 400）。権限は s3:GetObject と kms:Decrypt。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0214",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "S3 バケットキーで KMS 呼び出しを大幅に減らせる。暗号化コンテキストがバケット ARN になる点に注意。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0215",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "KMS Encrypt は 4KB まで。大きなデータはエンベロープ暗号化。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0216",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "暗号化されたデータキーをデータと一緒に保存し、平文のデータキーは使ったらすぐ消す。A・C・E は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0217",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "GenerateDataKeyWithoutPlaintext は暗号化されたデータキーだけを返す。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0218",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "暗号化コンテキストが完全一致しないと InvalidCiphertextException。対称キーの Decrypt は KeyId 省略可。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0219",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "ReEncrypt は KMS 内で復号・再暗号化し平文を外に出さない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0220",
+    "answer": [
+      "B",
+      "E"
+    ],
+    "confidence": "high",
+    "reasoning": "データキーキャッシュで GenerateDataKey を減らし、指数バックオフとクォータ引き上げで対処。S3 の SSE-KMS の呼び出しもアカウントのクォータに数えるので C は誤り。A・D は効果なし。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0221",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "自動ローテーションでもキー ID・ARN は変わらない。非対称・インポートしたキーは不可、AWS マネージドキーの期間は変えられない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0222",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "マルチリージョンキーはプライマリを作ってレプリカを作る。既存の単一リージョンキーを変換することはできないので A は誤り。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0223",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "EC2 は公開鍵だけを持つので秘密鍵は再ダウンロードできない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0224",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "ED25519 は Windows インスタンスでは使えない。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0225",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "CloudFormation などで作ったキーペアの秘密鍵は Parameter Store の /ec2/keypair/<キーペアID> に SecureString で保存される。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0226",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "SendSSHPublicKey の公開鍵は60秒だけ有効。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0227",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "Session Manager はインバウンドポート・踏み台不要、IAM で制御しログを S3／CloudWatch Logs に保存できる。E はポートフォワーディング・SSH のセッションはコマンドが記録されないので誤り。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0228",
+    "answer": [
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "秘密鍵ファイルの権限が広すぎる。chmod 400。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0229",
+    "answer": [
+      "A"
+    ],
+    "confidence": "high",
+    "reasoning": "データ保護ポリシーでマスクし、logs:Unmask を持つ人だけが元の値を見られる。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0230",
+    "answer": [
+      "B",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "マスクは取り込み時でポリシー前のログはマスクされない。監査結果の送信先は CloudWatch Logs・Firehose・S3。A は両方のポリシーが適用されるので誤り、C は Logs Insights で unmask できる、E は LogEventsWithFindings メトリクスが自動で出る（CloudWatch Logs ユーザーガイドで確認）。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0231",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "自動ローテーションは Secrets Manager。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0232",
+    "answer": [
+      "D"
+    ],
+    "confidence": "medium",
+    "reasoning": "標準ティアは 4KB、アドバンスドは 8KB。アドバンスドから標準には戻せない。C はダウングレード不可で誤り。",
+    "concerns": [
+      "正解の D だけが「料金がかかり，後から標準ティアに戻せない点に注意する」という補足付きで目立って長い。C がその誤り版なので解ける人は解けるが、補足は解説へ移すとよい。"
+    ]
+  },
+  {
+    "id": "dva-0233",
+    "answer": [
+      "B"
+    ],
+    "confidence": "high",
+    "reasoning": "testSecret は AWSPENDING で接続を試し、finishSecret で AWSCURRENT を新バージョンへ移す。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0234",
+    "answer": [
+      "C"
+    ],
+    "confidence": "high",
+    "reasoning": "交代ユーザー戦略ならローテーション中も一方のユーザーが有効。",
+    "concerns": []
+  },
+  {
+    "id": "dva-0235",
+    "answer": [
+      "A",
+      "D"
+    ],
+    "confidence": "high",
+    "reasoning": "拡張機能はレイヤーで追加し localhost:2773 に問い合わせる。X-Aws-Parameters-Secrets-Token にセッショントークン、TTL 既定300秒。B（TTL まで古い値）・C（実行ロールの権限が要る）・E（実行環境ごとのキャッシュ）は誤り。",
+    "concerns": []
+  }
+]

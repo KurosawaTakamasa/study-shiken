@@ -1,0 +1,86 @@
+{
+  "id": "dva-0060",
+  "answer": [
+    "D"
+  ],
+  "explanation": "インターネットへの経路がない VPC から Secrets Manager に接続するには，インターフェイス VPC エンドポイント（PrivateLink）を使います。プライベート DNS を有効にすると，SDK が使う通常のエンドポイント名（secretsmanager.<region>.amazonaws.com）が VPC 内のエンドポイントに解決されます。",
+  "expl": [
+    {
+      "t": "p",
+      "text": "インターネットへの経路がない VPC から Secrets Manager に接続するには，インターフェイス VPC エンドポイント（PrivateLink）を使います。プライベート DNS を有効にすると，SDK が使う通常のエンドポイント名（secretsmanager.<region>.amazonaws.com）が VPC 内のエンドポイントに解決されます。"
+    },
+    {
+      "t": "figure",
+      "src": "/figures/dva/dva-0060.svg",
+      "alt": "図：［認証情報取得：Lambda（プライベートサブネット） →（HTTPS（プライベート DNS））→ インターフェイスエンドポイント（ENI） →（PrivateLink）→ AWS Secrets Manager］",
+      "caption": "インターフェイスエンドポイント経由の Secrets Manager アクセス"
+    },
+    {
+      "t": "table",
+      "head": [
+        "選択肢",
+        "判定",
+        "理由"
+      ],
+      "rows": [
+        [
+          "A（Secrets Manager 用のゲー…）",
+          "×",
+          "ゲートウェイエンドポイントが使えるのは S3 と DynamoDB だけです。"
+        ],
+        [
+          "B（認証情報を関数の環境変数に平文で設定し，…）",
+          "×",
+          "動作はしますが，AWS は認証情報には環境変数ではなく Secrets Manager の利用を推奨しており，方針上も望ましくありません。"
+        ],
+        [
+          "C（関数のセキュリティグループのアウトバウン…）",
+          "×",
+          "セキュリティグループにはドメイン名を指定できず，そもそも VPC の外へ出る経路がないため届きません。"
+        ],
+        [
+          "D（Secrets Manager のインタ…）",
+          "◯",
+          "PrivateLink 経由で Secrets Manager に接続でき，プライベート DNS を有効にすればコードの変更も不要です。"
+        ]
+      ]
+    },
+    {
+      "t": "h",
+      "text": "前提の知識"
+    },
+    {
+      "t": "p",
+      "text": "PrivateLink は，AWS のサービスを自分の VPC の中にプライベート IP で「引き込む」仕組みです。通信は AWS のネットワーク内にとどまります。"
+    },
+    {
+      "t": "point",
+      "text": "S3・DynamoDB 以外の AWS サービスに閉域で接続するならインターフェイス VPC エンドポイント（PrivateLink）。"
+    }
+  ],
+  "choiceNotes": [
+    [
+      "A",
+      "ゲートウェイエンドポイントが使えるのは S3 と DynamoDB だけです。"
+    ],
+    [
+      "B",
+      "動作はしますが，AWS は認証情報には環境変数ではなく Secrets Manager の利用を推奨しており，方針上も望ましくありません。"
+    ],
+    [
+      "C",
+      "セキュリティグループにはドメイン名を指定できず，そもそも VPC の外へ出る経路がないため届きません。"
+    ],
+    [
+      "D",
+      "PrivateLink 経由で Secrets Manager に接続でき，プライベート DNS を有効にすればコードの変更も不要です。"
+    ]
+  ],
+  "factCheck": {
+    "checkedOn": "2026-12-21",
+    "sources": [
+      "https://docs.aws.amazon.com/secretsmanager/latest/userguide/vpc-endpoint-overview.html",
+      "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+    ]
+  }
+}
